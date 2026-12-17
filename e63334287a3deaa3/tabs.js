@@ -24,18 +24,21 @@
  * The open tab gets aria-selected="true" and tabindex 0 (the others -1, so Tab goes straight past the bar); Left,
  * Right, Up, Down, Home and End move between tabs and open them. The bubble (.gs-bub) slides to the open tab, and the
  * bar gets data-on="<id>" (for each tab's colour) and data-tone from the open tab's data-tone (a, b or i: kit.css).
- * Swiping: on a touch screen, a sideways swipe on the open tab's content goes to the tab next to it, like turning a
- * page. The content follows the finger and the next tab's content slides in right beside it, so you can see both
- * tabs' games at once; the bubble slides between the two tabs as you go and the bar scrolls along with it. Let go past
- * a quarter of the way (or with a quick flick) and the next tab opens where its copy was, otherwise both spring back.
+ * Swiping: on a touch screen, a sideways swipe on the open tab's content goes to the tab next to it, like pages side
+ * by side. The content follows the finger and the next tab's content slides in right beside it, from wherever you've
+ * scrolled to (its top lines up just under the bar), so you can stop halfway and see both; the bubble slides between
+ * the two tabs as you go and the bar scrolls along with it. Let go past a fifth of the way (or with a quick flick) and
+ * the next tab opens exactly where its copy was, otherwise both spring back. The tabs next to the open one fetch their
+ * first pictures in idle moments, so they're ready. Touches are pointer events with touch-action: pan-y on the tab
+ * panels and no listener that can cancel, so scrolling up and down never waits for this script.
  * A sideways two-finger swipe on a trackpad does the same. Swipes that start on something that scrolls sideways by
  * itself, a text box, a slider, a canvas or anything marked data-no-swipe are left alone, and nothing happens while
  * the game search (gamesearch.js) has text in it, because then every tab's games show at once.
  *   swipe  false: no swiping
  *   panels function (): the elements that are the open tab's content (by default the open tab's aria-controls panel)
  *   peek   function (id): a copy (not in the page) of tab id's content, shown beside the open tab while you swipe
- *          (by default a copy of its aria-controls panel). tabs.js puts it in a .gs-peek box (kit.css) next to the
- *          open tab's first panel, takes the ids out and hides it from screen readers and taps.
+ *          (by default a copy of its aria-controls panel). tabs.js puts it in a fixed box (.gs-ghost) on <body>, inside
+ *          copies of its panel's parents so the page's styles apply, and hides it from screen readers and taps.
  * kit.css keeps the bar stuck to the top of the window while you scroll down a long tab (.gs-nav is sticky), so the
  * bar is always there to see and use; picking a tab while scrolled down puts the new tab's top just under the bar.
  * After every pick the bar fires a `brtabs:change` event ({ id }). init() returns { pick(id, opts), current(), slide() }
@@ -68,10 +71,10 @@
     if (!btns.length) return null;
     var bub = nav.querySelector('.gs-bub');
     if (!bub) { bub = document.createElement('span'); bub.className = 'gs-bub'; bub.setAttribute('aria-hidden', 'true'); nav.insertBefore(bub, nav.firstChild); }
-    var cur = null, drag = null;
+    var cur = null;
     function byId(id) { for (var i = 0; i < btns.length; i++) if (idOf(btns[i]) === id) return btns[i]; return null; }
 
-    function slide() { if (!drag || !drag.on) bubble(cur, cur, 0); }
+    function slide() { if (!drag || !drag.on) bubble(cur, cur, 0); }   // (drag: the swipe below, while a finger is on it)
     // the bubble f of the way from tab a to tab b (0: on a, 1: on b); slide() puts it on the open tab
     function bubble(a, b, f) {
       if (!a || !a.offsetWidth || !b) return;
@@ -110,6 +113,8 @@
       if (!b) return false;
       var was = cur;
       cur = b;
+      // a tab that opens from a swipe is already in place: no entrance animation (kit.css)
+      document.documentElement.classList.toggle('gs-swiped', !!o.swipe);
       btns.forEach(function (x) {
         var on = x === b;
         x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
@@ -155,21 +160,38 @@
     if (opts.hash) addEventListener('hashchange', function () { var h = HASH_RE.exec(location.hash); if (h && byId(h[1])) pick(h[1], { quiet: true }); });
 
     // ---------------- Swiping between tabs ----------------
+    // Like pages side by side: the open tab's content follows the finger, and a copy of the next tab's content (a
+    // "ghost", drawn over the page from wherever you've scrolled to) slides in beside it. When the swipe completes,
+    // the real tab opens exactly where its copy was and the copy goes. Touches use pointer events with
+    // touch-action: pan-y on the tab panels, so the browser keeps scrolling up and down on its own without waiting for
+    // this script (a touchmove listener that can cancel would make every scroll on the page wait for it).
+    var W = 0, drag = null, settle = null, noClick = 0, quiet = 0, ghosts = [];
+    function contentOf(b) { return b && document.getElementById(b.getAttribute('aria-controls') || ''); }
     function panels() {
-      var a = opts.panels ? opts.panels() : [document.getElementById((cur && cur.getAttribute('aria-controls')) || '')];
+      var a = opts.panels ? opts.panels() : [contentOf(cur)];
       return Array.prototype.filter.call(a || [], function (p) { return p && p.getClientRects().length; });
     }
     function searching() {
       var q = document.querySelector('.gsearch input');
       return !!(q && q.value.trim());
     }
+    // Just under the bar where it sticks (its sticky top + its height + its margin). Not where the bar is right now: a
+    // long tab swapped for a short one can leave the bar's own section, and so the bar, above the window for a moment.
+    function underBar() {
+      var cs = getComputedStyle(nav), t = parseFloat(cs.top);
+      return (isNaN(t) ? 0 : t) + nav.offsetHeight + (parseFloat(cs.marginBottom) || 16);
+    }
+    // where a tab's content starts on screen once it opens: where the open one starts, or just under the stuck bar
+    function topFor(ps) {
+      var t = ps.length ? ps[0].getBoundingClientRect().top : 0;
+      return Math.max(t, underBar());
+    }
     // The bar is sticky (kit.css): while it is stuck to the top with the window scrolled down into the open tab,
     // scroll so the new tab's content starts just under the bar.
     function toTop() {
       var ps = panels(); if (!ps.length) return;
-      var nr = nav.getBoundingClientRect(), top = ps[0].getBoundingClientRect().top;
-      var gap = parseFloat(getComputedStyle(nav).marginBottom) || 16;
-      if (top < nr.bottom + gap - 1) scrollBy(0, top - nr.bottom - gap);
+      var top = ps[0].getBoundingClientRect().top, under = underBar();
+      if (top < under - 1) scrollBy(0, top - under);
     }
     // a swipe that starts on any of these is theirs, not the tabs'
     function theirs(t, stop) {
@@ -180,196 +202,190 @@
       }
       return false;
     }
+    function insidePanel(t) {
+      var ps = panels();
+      for (var i = 0; i < ps.length; i++) if (ps[i].contains(t)) return ps[i];
+      return null;
+    }
     function neighbour(d) { var i = btns.indexOf(cur) + d; return i >= 0 && i < btns.length ? btns[i] : null; }
-    var anims = [], busy = false, quiet = 0, GAP = 24;
-    function stopAnims() { anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); anims = []; }
-    function setMove(ps, x, o) {
-      ps.forEach(function (p) { p.style.transform = x ? 'translate3d(' + x + 'px,0,0)' : ''; p.style.opacity = o < 1 ? String(o) : ''; });
+    function tx(el, x) { el.style.transform = x ? 'translate3d(' + x + 'px,0,0)' : ''; }
+
+    // A copy of tab b's content (opts.peek's, or its panel's), in a fixed box over the page that starts at `top` and
+    // runs to the bottom of the window. It's added to <body>, away from what Edit layout and the search watch, and sits
+    // inside copies of its panel's parents (same tags and classes, nothing else), so the page's styles (.br-games .gc,
+    // .wrap) dress it exactly like the real thing.
+    // The copy is built ahead, in idle moments, for the tabs next to the open one (ready), so a swipe only has to put
+    // it on the page; one built at the moment a finger starts moving could stall that first move on a slow phone.
+    var ready = {};
+    function build(b) {
+      var src = contentOf(b); if (!src) return null;
+      var c = opts.peek ? opts.peek(idOf(b)) : src.cloneNode(true);
+      if (!c) return null;
+      c.removeAttribute('id'); c.hidden = false; c.classList.remove('is-off'); c.style.transform = ''; c.style.willChange = ''; c.style.touchAction = '';
+      var inner = c, root = c;
+      for (var p = src.parentNode; p && p !== document.body && p.nodeType === 1; p = p.parentNode) {
+        var s = document.createElement(p.tagName);
+        if (p.className && typeof p.className === 'string') s.className = p.className;
+        s.appendChild(root); root = s;
+      }
+      root.className = (root.className ? root.className + ' ' : '') + 'gs-ghost';
+      root.setAttribute('aria-hidden', 'true'); root.inert = true;
+      root.style.cssText = 'position:fixed;left:0;top:0;width:100%;margin:0;overflow:hidden;pointer-events:none;z-index:7;background:var(--ground);will-change:transform;contain:layout paint;visibility:hidden';
+      return { root: root, inner: inner };
     }
-    function clip(ps, on) { document.documentElement.classList.toggle('gs-swiping', on); }
-    function play(ps, from, to, ms, ease, keep) {
-      return Promise.all(ps.map(function (p) {
-        if (!p.animate) return Promise.resolve();
-        var a = p.animate([from, to], { duration: ms, easing: ease, fill: keep ? 'forwards' : 'none' });
-        anims.push(a);
-        return new Promise(function (ok) { a.onfinish = a.oncancel = ok; });
-      }));
+    function makeGhost(b, top) {
+      var id = idOf(b), made = ready[id] || build(b); delete ready[id];
+      if (!made) return null;
+      var root = made.root, inner = made.inner;
+      document.body.appendChild(root);
+      // measured where it lies untransformed, then lined up with the open tab: same left edge, its top at `top`
+      var rr = root.getBoundingClientRect(), cr = inner.getBoundingClientRect();
+      var ref = panels()[0], left = ref ? ref.getBoundingClientRect().left - (parseFloat(ref.style.transform.replace(/^translate3d\(/, '')) || 0) : cr.left;
+      var y = top - (cr.top - rr.top);
+      root.style.top = y + 'px'; root.style.left = (left - cr.left) + 'px';
+      root.style.height = Math.max(0, innerHeight - y) + 'px';
+      tx(root, -2 * W); root.style.visibility = '';
+      ghosts.push(root);
+      return root;
     }
-    // The tab next door, seen beside the open one while you swipe (a "peek"): a copy of its content that isn't part of
-    // the page (no ids, hidden from screen readers, can't be tapped), laid next to the open tab's content and moved
-    // with it, so both tabs' games show at once, like turning a page. When the page turns the real tab takes its place
-    // in the same spot and the copy goes. opts.peek(id) can give the copy (an element not in the page); by default it
-    // is a copy of that tab's aria-controls panel, shown.
-    function peekOf(b) {
-      if (!b) return null;
-      var node = null;
-      try {
-        if (opts.peek) node = opts.peek(idOf(b));
-        else {
-          var p = document.getElementById(b.getAttribute('aria-controls') || '');
-          if (p) { node = p.cloneNode(true); node.hidden = false; node.classList.remove('is-off'); }
-        }
-      } catch (e) { node = null; }
-      if (!node || node.nodeType !== 1) return null;
-      var g = document.createElement('div');
-      g.className = 'gs-peek'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
-      g.appendChild(node);
-      Array.prototype.forEach.call(g.querySelectorAll('[id],[aria-controls],[aria-labelledby],[role]'), function (e) {
-        e.removeAttribute('id'); e.removeAttribute('aria-controls'); e.removeAttribute('aria-labelledby'); e.removeAttribute('role');
-      });
-      Array.prototype.forEach.call(g.querySelectorAll('[tabindex],a,button,input,select,textarea'), function (e) { e.tabIndex = -1; });
-      return g;
+    function dropGhosts(but) {
+      ghosts = ghosts.filter(function (g) { if (g === but) return true; if (g.parentNode) g.parentNode.removeChild(g); return false; });
     }
-    // the peek for this side (-1: the next tab, on the right; 1: the one before, on the left), made the first time
-    function peekFor(d, s) {
-      var k = s < 0 ? 'next' : 'prev';
-      if (k in d.pk) return d.pk[k];
-      var g = d.pk[k] = peekOf(d[k]), p = d.ps[0];
-      if (!g || !p || !p.parentNode) return (d.pk[k] = null);
-      p.parentNode.insertBefore(g, p.nextSibling);
-      // its top where the open tab's starts, or, scrolled down into a long tab, just under the stuck bar (where the
-      // new tab's top will be once the page turns, toTop)
-      var gr = g.getBoundingClientRect(), pr = d.pr, nr = nav.getBoundingClientRect();
-      var gap = parseFloat(getComputedStyle(nav).marginBottom) || 16;
-      var top = pr.top < nr.bottom + gap - 1 ? nr.bottom + gap : pr.top;
-      g.style.left = (pr.left - gr.left) + 'px';
-      g.style.top = (top - gr.top) + 'px';
-      g.style.width = pr.width + 'px';
-      // no taller than what can be seen (and the open tab), so the page never grows while you swipe
-      var h = Math.max(pr.bottom - top, innerHeight - top);
-      if (g.offsetHeight > h) g.style.height = Math.max(0, h) + 'px';
-      return g;
-    }
-    function dropPeeks(d) {
-      if (!d || !d.pk) return;
-      ['next', 'prev'].forEach(function (k) { var g = d.pk[k]; if (g && g.parentNode) g.parentNode.removeChild(g); });
-      d.pk = {};
-    }
-    function off(d, s) { return -s * (d.w + GAP); }   // where side s's peek sits while the open tab is in place
-    function showPeeks(d, dx) {
-      var s = dx < 0 ? -1 : 1, g = peekFor(d, s), o = d.pk[s < 0 ? 'prev' : 'next'];
-      if (o) o.style.visibility = 'hidden';
-      if (!g) return;
-      g.style.visibility = '';
-      g.style.transform = 'translate3d(' + (dx + off(d, s)) + 'px,0,0)';
-    }
-    // The tab content's CSS entrance (a fade up, games.css and the phone page) is taken off: one that is kept at its end
-    // (fill-mode both) would hold the content in place while the swipe moves it, and a tab that slides in from a swipe
-    // is already there. Cancelling it leaves the content as it ends up anyway.
-    function settle(ps) {
-      ps.forEach(function (p) {
-        if (!p.getAnimations) return;
-        p.getAnimations({ subtree: true }).forEach(function (a) {
-          var t = a.effect && a.effect.target;
-          if (t && (t === p || t.parentNode === p) && a.animationName) { try { a.cancel(); } catch (e) {} }
+    // Pictures for the tabs next to the open one, fetched while nothing else is happening, so they're ready when you
+    // swipe or tap across (the page's own pictures only load once their tab shows).
+    function preload() {
+      if (drag || settle) return;
+      // copies only for these two, built afresh after each pick (a tab's games can change while it's closed)
+      var keep = {}; [neighbour(-1), neighbour(1)].forEach(function (b) { if (b) keep[idOf(b)] = 1; });
+      Object.keys(ready).forEach(function (k) { if (!keep[k]) delete ready[k]; });
+      Object.keys(keep).forEach(function (k) { if (!ready[k]) ready[k] = build(byId(k)); });
+      [neighbour(-1), neighbour(1)].forEach(function (b) {
+        var src = contentOf(b); if (!src || src.__pre === idOf(b)) return;
+        src.__pre = idOf(b);
+        var id = idOf(b), list = src.querySelector('[data-mode]') ? src.querySelectorAll('[data-mode="' + id + '"] img') : src.querySelectorAll('img');
+        Array.prototype.slice.call(list, 0, 8).forEach(function (im) {
+          if (im.complete && im.naturalWidth) return;
+          var p = new Image();
+          var sz = (im.getAttribute('sizes') || '').replace(/^\s*auto\s*,?\s*/, '');
+          if (im.getAttribute('srcset')) { if (sz) p.sizes = sz; p.srcset = im.getAttribute('srcset'); }
+          p.src = im.currentSrc || im.getAttribute('src') || '';
         });
       });
     }
-    function begin(x) {
-      stopAnims();
-      if (lastPeek) { dropPeeks(lastPeek); lastPeek = null; }
-      drag.on = true; drag.ps = panels(); drag.x = x; drag.pk = {};
-      setMove(drag.ps, 0, 1); settle(drag.ps);
-      drag.pr = drag.ps[0] ? drag.ps[0].getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, bottom: innerHeight };
-      drag.w = Math.max(200, (drag.ps[0] && drag.ps[0].offsetWidth) || innerWidth);
-      drag.prev = neighbour(-1); drag.next = neighbour(1); drag.sl = nav.scrollLeft;
+    function later(fn) { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else setTimeout(fn, 400); }
+
+    function begin() {
+      endSettle();
+      dropGhosts();
+      drag.on = true; drag.ps = panels(); W = innerWidth;
+      drag.geo = btns.map(function (b) { return [b.offsetLeft, b.offsetTop, b.offsetWidth, b.offsetHeight]; });
+      drag.i = btns.indexOf(cur); drag.prev = neighbour(-1); drag.next = neighbour(1); drag.sl = nav.scrollLeft;
       drag.to = { prev: drag.prev && revealTo(drag.prev, drag.sl), next: drag.next && revealTo(drag.next, drag.sl) };
-      nav.classList.add('gs-drag'); clip(drag.ps, true);
+      drag.top = topFor(drag.ps); drag.g = {};
+      // the open tab's CSS entrance animation (fill-mode both) would hold it still over the swipe's transform: cancel it
+      drag.ps.forEach(function (p) {
+        p.style.willChange = 'transform';
+        if (p.getAnimations) p.getAnimations().forEach(function (a) { if (window.CSSAnimation && a instanceof CSSAnimation) a.cancel(); });
+      });
+      nav.classList.add('gs-drag');
     }
-    var lastPeek = null;   // a swipe whose peeks are still springing back out of sight
+    function geoBubble(j, f) {   // the bubble f of the way from the open tab to tab j, from sizes measured once
+      var a = drag.geo[drag.i], b = drag.geo[j]; if (!a || !b) return;
+      function l(k) { return a[k] + (b[k] - a[k]) * f; }
+      nav.style.setProperty('--bx', l(0) + 'px'); nav.style.setProperty('--by', l(1) + 'px');
+      nav.style.setProperty('--bw', l(2) + 'px'); nav.style.setProperty('--bh', l(3) + 'px');
+    }
     // dx: how far the content has been pulled (negative: to the left, toward the next tab)
     function move(dx) {
       drag.dx = dx;
-      var nb = dx < 0 ? drag.next : dx > 0 ? drag.prev : null, f = Math.min(1, Math.abs(dx) / drag.w);
-      if (!nb) {   // no tab that way: a little give (or not moved yet)
-        setMove(drag.ps, dx / (2.5 + Math.abs(dx) / 60), 1); bubble(cur, cur, 0);
-        ['next', 'prev'].forEach(function (k) { if (drag.pk[k]) drag.pk[k].style.visibility = 'hidden'; });
-        return;
+      var side = dx < 0 ? 'next' : 'prev', nb = drag[side], f = Math.min(1, Math.abs(dx) / W);
+      var other = drag.g[side === 'next' ? 'prev' : 'next']; if (other) tx(other, -2 * W);
+      if (!nb) {   // no tab that way: a little give
+        drag.ps.forEach(function (p) { tx(p, dx / (2.5 + Math.abs(dx) / 60)); });
+        geoBubble(drag.i, 0); return;
       }
-      setMove(drag.ps, dx, 1 - f * 0.45);
-      showPeeks(drag, dx);
-      bubble(cur, nb, f);
-      var to = dx < 0 ? drag.to.next : drag.to.prev;
+      drag.ps.forEach(function (p) { tx(p, dx); });
+      var g = drag.g[side] || (drag.g[side] = makeGhost(nb, drag.top));
+      if (g) tx(g, dx + (dx < 0 ? W : -W));
+      geoBubble(btns.indexOf(nb), f);
+      var to = drag.to[side];
       if (to !== null && to !== undefined) nav.scrollLeft = drag.sl + (to - drag.sl) * f;
     }
+    function animate(el, from, to, ms) {
+      if (!el.animate || ms <= 0) { tx(el, to); return null; }
+      tx(el, to);
+      return el.animate([{ transform: 'translate3d(' + from + 'px,0,0)' }, { transform: 'translate3d(' + to + 'px,0,0)' }], { duration: ms, easing: 'cubic-bezier(.22,.8,.3,1)' });
+    }
+    function endSettle() { if (settle) { var s = settle; settle = null; s(); } }
     function finish(v) {
       var d = drag; drag = null; if (!d || !d.on) return;
-      var dx = d.dx || 0, nb = dx < 0 ? d.next : d.prev, s = dx < 0 ? -1 : 1;
-      var go = nb && (Math.abs(dx) > d.w * 0.25 || (Math.abs(dx) > 30 && v * s > 0.35));
-      var x = d.ps.length ? d.ps[0].style.transform : '', o = d.ps.length ? (d.ps[0].style.opacity || '1') : '1';
-      var from = { transform: x || 'none', opacity: o };
-      var g = nb ? d.pk[s < 0 ? 'next' : 'prev'] : null;
-      var gFrom = g ? { transform: g.style.transform || 'none' } : null;
-      setMove(d.ps, 0, 1);
+      noClick = performance.now() + 350;
+      var dx = d.dx || 0, side = dx < 0 ? 'next' : 'prev', nb = d[side], s = dx < 0 ? -1 : 1, g = d.g[side];
+      var go = !!(nb && g && (Math.abs(dx) > W * 0.22 || (Math.abs(dx) > 24 && v * s > 0.3)));
+      var end = go ? s * W : 0, left = Math.abs(end - dx);
+      var ms = still() ? 0 : Math.round(Math.max(140, Math.min(320, left / Math.max(Math.abs(v), 1.4))));
       nav.classList.remove('gs-drag');
-      if (!go) {   // back to where it was, and the peek back out of sight
-        slide();
-        try { nav.scrollTo({ left: d.sl, behavior: 'smooth' }); } catch (e) { nav.scrollLeft = d.sl; }
-        lastPeek = d;
-        var back = [play(d.ps, from, { transform: 'none', opacity: 1 }, still() ? 0 : 260, 'cubic-bezier(.2,.9,.3,1)')];
-        if (g) back.push(play([g], gFrom, { transform: 'translate3d(' + off(d, s) + 'px,0,0)' }, still() ? 0 : 260, 'cubic-bezier(.2,.9,.3,1)', true));
-        Promise.all(back).then(function () { if (lastPeek === d) { dropPeeks(d); lastPeek = null; } if (!drag) clip(d.ps, false); });
-        return;
-      }
-      bubble(nb, nb, 0);   // the bubble glides the rest of the way while the page turns
-      busy = true;
-      var left = d.w + GAP - Math.abs(dx);
-      var ms = still() ? 0 : Math.max(140, Math.min(320, left / Math.max(1.6, Math.abs(v))));
-      var ease = 'cubic-bezier(.2,.8,.3,1)';
-      var turn = [play(d.ps, from, { transform: 'translate3d(' + (s * (d.w + GAP)) + 'px,0,0)', opacity: 0.55 }, ms, ease, true)];
-      if (g) turn.push(play([g], gFrom, { transform: 'none' }, ms, ease, true));
-      else turn.push(Promise.resolve());
-      Promise.all(turn).then(function () {
-        // the real tab takes the peek's place in the same moment, so nothing jumps
-        pick(nb);
-        var ps = panels();
-        settle(ps);
+      if (go) bubble(nb, nb, 0); else slide();
+      if (!go) { try { nav.scrollTo({ left: d.sl, behavior: 'smooth' }); } catch (e) { nav.scrollLeft = d.sl; } }
+      var anims = [], from = nb ? dx : dx / (2.5 + Math.abs(dx) / 60);
+      d.ps.forEach(function (p) { anims.push(animate(p, from, end, ms)); });
+      if (g) anims.push(animate(g, dx + (dx < 0 ? W : -W), end + (dx < 0 ? W : -W), ms));
+      var done = false;
+      function after() {
+        if (done) return; done = true; settle = null;
+        anims.forEach(function (a) { if (a) try { a.cancel(); } catch (e) {} });
+        d.ps.forEach(function (p) { tx(p, 0); p.style.willChange = ''; });
+        if (!go) { dropGhosts(); later(preload); return; }
+        // the real tab opens under its copy, then the copy goes a moment later (its pictures are already loaded)
+        pick(nb, { swipe: true });
         toTop();
-        stopAnims();
-        dropPeeks(d);
-        if (g) { busy = false; if (!drag) { clip(d.ps, false); clip(ps, false); } return; }
-        // no peek (a tab with no content of its own to copy): the new tab slides in after the old one, as before
-        clip(ps, true);
-        play(ps, { transform: 'translate3d(' + (-s * d.w * 0.3) + 'px,0,0)', opacity: 0 }, { transform: 'none', opacity: 1 }, still() ? 0 : 280, 'cubic-bezier(.2,.9,.3,1)').then(function () {
-          busy = false;
-          if (!drag) { clip(d.ps, false); clip(ps, false); }
-        });
-      });
-    }
-    if (opts.swipe !== false) {
-      // touch: decide after a few pixels whether it's a sideways swipe (ours) or a scroll up or down (the page's)
-      document.addEventListener('touchstart', function (e) {
-        drag = null;
-        if (busy || e.touches.length !== 1 || !nav.offsetWidth || searching()) return;
-        var ps = panels(), t = e.target, inside = null;
-        for (var i = 0; i < ps.length; i++) if (ps[i].contains(t)) { inside = ps[i]; break; }
-        if (!inside || theirs(t, inside)) return;
-        var c = e.touches[0];
-        if (c.clientX < 14 || c.clientX > innerWidth - 14) return;   // the screen's edge is the browser's (Back)
-        drag = { on: false, x0: c.clientX, y0: c.clientY, hist: [[performance.now(), c.clientX]] };
-      }, { passive: true });
-      document.addEventListener('touchmove', function (e) {
-        if (!drag || e.touches.length !== 1) { if (drag && drag.on) finish(0); drag = null; return; }
-        var c = e.touches[0], dx = c.clientX - drag.x0, dy = c.clientY - drag.y0;
-        if (!drag.on) {
-          if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return;
-          if (Math.abs(dx) <= Math.abs(dy) * 1.2) { drag = null; return; }   // a scroll: leave it to the page
-          begin(c.clientX);
-        }
-        if (e.cancelable) e.preventDefault();
-        var now = performance.now();
-        drag.hist.push([now, c.clientX]); while (drag.hist.length > 2 && now - drag.hist[0][0] > 100) drag.hist.shift();
-        move(c.clientX - drag.x);
-      }, { passive: false });
-      function release() {
-        if (!drag) return;
-        if (!drag.on) { drag = null; return; }
-        var h = drag.hist, a = h[0], b = h[h.length - 1], dt = b[0] - a[0];
-        finish(dt > 0 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / dt : 0);
+        dropGhosts(g);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { if (!settle && !drag) dropGhosts(); }, 60); }); });
       }
-      document.addEventListener('touchend', release, { passive: true });
-      document.addEventListener('touchcancel', release, { passive: true });
-      // a trackpad's sideways two-finger swipe: the content follows, and the tab turns once the fingers stop
+      settle = after;
+      if (ms <= 0) after(); else setTimeout(after, ms);
+    }
+
+    if (opts.swipe !== false && window.PointerEvent) {
+      // the panels keep vertical scrolling and pinch-zoom for the browser, and give sideways moves to this script
+      btns.forEach(function (b) { var p = contentOf(b); if (p) p.style.touchAction = 'pan-y pinch-zoom'; });
+      document.documentElement.classList.add('gs-pager');
+      document.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' || !e.isPrimary) return;
+        if (drag && drag.on) return;
+        drag = null;
+        if (!nav.offsetWidth || searching()) return;
+        var inside = insidePanel(e.target);
+        if (!inside || theirs(e.target, inside)) return;
+        if (e.clientX < 14 || e.clientX > innerWidth - 14) return;   // the screen's edge is the browser's (Back)
+        drag = { id: e.pointerId, on: false, x0: e.clientX, y0: e.clientY, hist: [] };
+      }, { passive: true });
+      document.addEventListener('pointermove', function (e) {
+        if (!drag || drag.wheel || e.pointerId !== drag.id) return;
+        var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+        if (!drag.on) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dx) <= Math.abs(dy)) { drag = null; return; }   // a scroll: the browser's
+          drag.x = e.clientX; begin();
+        }
+        var now = performance.now();
+        drag.hist.push([now, e.clientX]); while (drag.hist.length > 2 && now - drag.hist[0][0] > 90) drag.hist.shift();
+        move(e.clientX - drag.x);
+      }, { passive: true });
+      function release(e) {
+        if (!drag || drag.wheel || e.pointerId !== drag.id) return;
+        if (!drag.on) { drag = null; return; }
+        var h = drag.hist, a = h[0], b = h[h.length - 1], dt = b ? b[0] - a[0] : 0;
+        finish(e.type === 'pointerup' && dt > 0 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / dt : 0);
+      }
+      document.addEventListener('pointerup', release, { passive: true });
+      document.addEventListener('pointercancel', release, { passive: true });
+      // a tap that ends a swipe isn't a click on the card under it
+      document.addEventListener('click', function (e) { if (performance.now() < noClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+      // a trackpad's sideways two-finger swipe: the content follows, and the tab turns once the fingers stop. The
+      // listener is passive (it never holds up scrolling); kit.css's overscroll-behavior-x stops the browser's own
+      // Back and Forward swipe on these pages.
       var wt = 0;
       document.addEventListener('wheel', function (e) {
         if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2) return;
@@ -377,34 +393,35 @@
         if (!drag) {
           // the trackpad keeps sending a swipe's tail for a while after the fingers lift: it doesn't turn another page
           var now = performance.now();
-          if (busy || now < quiet) { quiet = Math.max(quiet, now + 200); if (now < quiet) e.preventDefault(); return; }
+          if (settle || now < quiet) { quiet = Math.max(quiet, now + 200); return; }
           if (Math.abs(e.deltaX) < 4 || !nav.offsetWidth || searching()) return;
-          var ps = panels(), t = e.target, inside = null;
-          for (var i = 0; i < ps.length; i++) if (ps[i].contains(t)) { inside = ps[i]; break; }
-          if (!inside || theirs(t, inside)) return;
-          drag = { on: false, wheel: true, acc: 0, x0: 0, hist: [] };
-          begin(0);
+          var inside = insidePanel(e.target);
+          if (!inside || theirs(e.target, inside)) return;
+          drag = { on: false, wheel: true, acc: 0, hist: [] };
+          begin();
         }
-        e.preventDefault();   // and no Back or Forward from the browser's own swipe
         var d = e.deltaX * (e.deltaMode === 1 ? 16 : 1);
-        drag.acc = Math.max(-drag.w, Math.min(drag.w, drag.acc - d));
+        drag.acc = Math.max(-W, Math.min(W, drag.acc - d));
         move(drag.acc);
         clearTimeout(wt);
         wt = setTimeout(function () {
           if (!drag || !drag.wheel) return;
           var a = Math.abs(drag.acc);
-          // a trackpad swipe is short: a fifth of the way is enough
-          if (a > drag.w * 0.12 && a <= drag.w * 0.25) drag.dx = (drag.acc < 0 ? -1 : 1) * (drag.w * 0.26);
+          // a trackpad swipe is short: an eighth of the way is enough
+          if (a > W * 0.12 && a <= W * 0.22) drag.dx = (drag.acc < 0 ? -1 : 1) * (W * 0.23);
           quiet = performance.now() + 450;
           finish(0);
         }, 140);
-      }, { passive: false });
+      }, { passive: true });
+      nav.addEventListener('brtabs:change', function () { ready = {}; later(preload); });
+      later(preload);
     }
     // .gs-stuck while the bar is stuck to the top of the window (kit.css)
-    var sq = 0;
+    var sq = 0, stickTop = NaN;
     function stuck() {
       sq = 0;
-      var top = parseFloat(getComputedStyle(nav).top), r = nav.getBoundingClientRect();
+      if (isNaN(stickTop)) stickTop = parseFloat(getComputedStyle(nav).top);
+      var top = stickTop, r = nav.getBoundingClientRect();
       nav.classList.toggle('gs-stuck', !isNaN(top) && scrollY > 0 && r.height > 0 && Math.abs(r.top - top) < 1.5);
     }
     addEventListener('scroll', function () { if (!sq) sq = requestAnimationFrame(stuck); }, { passive: true });
@@ -417,7 +434,7 @@
       if ((d < 0 && nav.scrollLeft <= 0) || (d > 0 && nav.scrollLeft >= max - 1)) return;
       e.preventDefault(); nav.scrollLeft += d;
     }, { passive: false });
-    addEventListener('resize', function () { slide(); edges(); });
+    addEventListener('resize', function () { stickTop = NaN; slide(); edges(); });
     if (window.ResizeObserver) new ResizeObserver(function () { slide(); edges(); if (cur) reveal(cur); }).observe(nav);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(slide, function () {});
     // the bubble only animates once it is in place, so it doesn't fly in from the left as the page opens

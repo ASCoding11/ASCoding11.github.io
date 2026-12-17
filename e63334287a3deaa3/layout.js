@@ -407,8 +407,8 @@
   }
   // Even again when a card is shown or hidden (the search), its size wish changes, or cards come and go. Only class
   // changes and added or removed children are watched; evenGrid writes attributes and styles, never classes.
-  // tabs.js lays a copy of the next tab beside the open one while you swipe (.gs-peek): it comes and goes, and isn't
-  // part of the layout
+  // A copy of a tab marked .gs-peek comes and goes and isn't part of the layout. (tabs.js now puts its swipe copy,
+  // .gs-ghost, on <body>, outside everything watched here, so this is only a safety net.)
   function isPeek(n) { return n.nodeType === 1 && n.classList.contains('gs-peek'); }
   function peekOnly(m) {
     if (m.type !== 'childList') return !!(m.target.closest && m.target.closest('.gs-peek'));
@@ -1025,7 +1025,7 @@
   function withTabs(fn) {
     if (window.BRTabs) { fn(); return; }
     // the home page's reveal() loads this file without tabs.js: fetch it from this file's own folder
-    var s = el('script'); s.src = (ME ? ME.replace(/[^\/]*$/, '') : HERE) + 'tabs.js?v=20261217a';
+    var s = el('script'); s.src = (ME ? ME.replace(/[^\/]*$/, '') : HERE) + 'tabs.js?v=20261217b';
     s.onload = function () { if (window.BRTabs) fn(); };
     doc.head.appendChild(s);
   }
