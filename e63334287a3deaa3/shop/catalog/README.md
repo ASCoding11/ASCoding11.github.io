@@ -1,0 +1,58 @@
+# Back-end items (`shop/catalog/`)
+
+One file per game, named after the game's folder (`boostball.js`, `trivium.js`, ...): the items the game will sell
+later, already named and priced, but **not on sale yet**. Nobody can buy, gift, open or wear them, and no page shows
+them.
+
+- **Nothing on the site loads these files.** Only `shop/tools/server-data.js` reads them (in name order, after
+  `cosmetics.js` and `wallet.js`), and writes every item into `functions/_catalog.js` with its price and a 1 at the end
+  that means "not on sale yet". The wallet refuses those items with reason `soon` (buy and gift), `owned.js` never counts
+  them, and no pack may hold one.
+- A file whose name starts with `_` is skipped: `_example.js` is the template.
+- After changing a file, run `node e63334287a3deaa3/shop/tools/server-data.js` from the repo root and commit
+  `functions/_catalog.js` with it (`--check` fails until you do). `--prices <game>` prints a game's price list
+  (dollars and mangos by rarity, per slot) and checks everything, writing nothing.
+
+## The format
+
+Each file starts with two comment lines (the game, "new items for later, not on sale yet", and what it is priced
+like, in which currency), then is one call:
+
+```js
+(window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
+  game: 'trivium', name: 'Trivium', prefix: 'tv', like: 'Trivia Crack', bench: 'usd',
+  prices: { frame: [0.99, 1.99, 2.99, 4.99, 7.99] },
+  slots: [
+    ['frame', 'Answer frames', 'c: Chalk Line, Graph Paper | u: Gold Leaf #FFC93C #7A5410 | r: ... | e: ... | l: ...']
+  ]
+});
+```
+
+- `game`: the game's folder name. A game that already sells items keeps its entry in `GAMES` in `cosmetics.js` (its
+  name and prefix come from there). A game with no items yet gives its `name` and a two-character `prefix`
+  (a-z, 0-9) that no other game uses.
+- `like`, `bench`: the real game its prices copy, and that game's premium currency (a `BENCH` key in `cosmetics.js`:
+  `vbucks`, `robux`, `credits`, ... or `usd` for games that charge dollars). A game that already has a `PRICEBOOK` entry
+  keeps that one.
+- `prices`: a row for each slot that has none in `PRICEBOOK` yet: five amounts, for common, uncommon, rare, epic and
+  legendary, in that currency, set to what the real game charges for that kind of thing. They become dollars at the
+  currency's smallest regular pack price, snap to the nearest `LADDER` price ($0.49 to $49.99), and then become mangos
+  the way every price does (`usdToMangos`).
+- `slots`: `[slot, label, list, from]`.
+  - `slot`: lower-case letters and digits, starting with a letter, up to 12.
+  - `list`: the items in rarity runs, `c:` common, `u:` uncommon, `r:` rare, `e:` epic, `l:` legendary, separated by `|`,
+    names separated by commas. A name may end with its two colours for the shop picture (`Name #RRGGBB #RRGGBB`);
+    otherwise they come from colour words in the name (`Crimson`, `Frost`, `Gold`...) or from the name itself.
+  - `from`: the first item number. 1 for a new slot; for a slot that already has items on sale, a round number past
+    its highest (**101**, or 201 for Battle Royale's outfits), so the numbers games draw by never move.
+- Ids are `<prefix>-<slot>-<name in lower case with dashes>`, the same as the items on sale, so two items in one slot
+  can't share a name. Names are our own: no brands, real people, or other games' item and character names.
+
+## Putting a game's items on sale (later)
+
+1. Make the game draw the new items (by slot and number, the way it draws its items now).
+2. Add `live: true` to its file, load the file on the game's page and the shop page straight after `cosmetics.js`,
+   and run `server-data.js`: the items lose their "not on sale yet" mark and sell at the price-book price.
+3. From then on, never rename, reorder or remove one of its items: players own them by id.
+
+Prices for everything (on sale or not) are explained in `shop/PRICING.md`.

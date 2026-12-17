@@ -31,10 +31,14 @@
  *                paints, so a game can use it as a THREE.CanvasTexture).
  *   ACCESSORIES  59 extras (24-59 added 19 Nov 2026), each in one SLOT (hat, glasses, cape, trail, aura, pet): one per slot can be worn with any skin.
  *                Each also has `three`, a small description a 3D game can build it from (see "For 3D games" below).
- *   Prices       By rarity, the same for skins, accessories and game items (PRICE, whole mangos; 17 mangos = 1 emerald):
- *                set in dollars (PRICE_USD) and converted: common $0.49 (59 mangos),
- *                uncommon $0.99 (7 emeralds), rare $2.99 (21), epic $4.99 (35), legendary $7.99 (56). Every item can
- *                be bought on its own (buy('item:<id>')), and packs cost the sum of their items' prices.
+ *   Prices       The price book (PRICEBOOK, below; 17 Dec 2026): every game's items cost what the real game that inspired
+ *                it charges for the same kind of thing, by slot and rarity, in that game's own currency (V-Bucks, Robux,
+ *                Rocket League credits...) turned into dollars at its smallest pack, rounded to a store price and then
+ *                to emeralds and mangos (itemPrice; 17 mangos = 1 emerald). The Back Room's own skins and accessories
+ *                use the Roblox Avatar Shop. PRICE_SCALE (1) scales everything at once. Every item can be bought on its
+ *                own (buy('item:<id>')), and packs cost the sum of their items' prices.
+ *   Back end     shop/catalog/<game>.js: one file per game with items that are priced and on the server's list but not
+ *                on sale yet (SOON_ITEMS), because no game draws them yet. No page loads those files yet; see addCatalog.
  *   Chests       (the internal names still say draw: pack ids draw-1/5/10, kind 'draws', draw(), got.draws.) A chest costs
  *                CHEST_PRICE mangos (7 emeralds) and gives one skin at the RARITY odds: common 60%, uncommon 20%, rare 12.5%,
  *                epic 5%, legendary 2.5% (weights out of 10,000, picked with an unbiased whole-number roll: crypto in play,
@@ -95,10 +99,178 @@
     if (usd >= 0.99) return Math.round(usd * 7 / 0.99) * 17;
     return Math.max(1, Math.round(usd * 119 / 0.99));
   }
-  // Prices by rarity, set in US dollars, for skins, accessories and game items alike (Dec 2026: about half what big games
-  // charge, see shop/PRICING.md). PRICE is the same in whole mangos: 59, 119 (7 emeralds), 357 (21), 595 (35), 952 (56).
-  var PRICE_USD = { common: 0.49, uncommon: 0.99, rare: 2.99, epic: 4.99, legendary: 7.99 };
-  var PRICE = {}; Object.keys(PRICE_USD).forEach(function (r) { PRICE[r] = usdToMangos(PRICE_USD[r]); });
+  // ---------------- Prices: the price book (17 Dec 2026) ----------------
+  // Every item is priced like the real game that inspired its game (the owners' rule since 17 Dec 2026: prices "similar to
+  // real games"; until then everything was about half of that, set by rarity alone). PRICEBOOK has one entry per game: the
+  // real game it is compared with (like), the premium currency that game sells (bench, a key of BENCH) and, for each of its
+  // slots, what that game charges for that kind of thing at our five rarities [common, uncommon, rare, epic, legendary], in
+  // its own currency. A slot's list may end with another BENCH key, for that slot alone. 'locker' is the Back Room's own
+  // skins (slot 'skin') and accessories (their slots); a game's '*' row is for any slot it doesn't list.
+  //   real price  = amount × the currency's dollar rate at its smallest regular pack (BENCH: e.g. 800 V-Bucks for $8.99)
+  //   our price   = the nearest LADDER price to (real price × PRICE_SCALE), never below $0.49
+  //   in the shop = usdToMangos(our price): whole emeralds from $0.99 up, whole mangos below
+  // PRICE_SCALE 1 is real-game prices; 0.5 brings back the old half-price rule; every item follows it. The cheapest price
+  // is $0.49 (59 mangos) on purpose: a duplicate pays back DUP_REFUND (48 mangos), which must stay below every price.
+  // After changing anything here, run node e63334287a3deaa3/shop/tools/server-data.js and commit functions/_catalog.js
+  // (the server only charges what that file lists). shop/PRICING.md has every table beside its benchmark. Games whose
+  // items are still only on the back end bring their own rows in their catalogue file (shop/catalog/<game>.js, `prices`),
+  // added here when the file is read.
+  var PRICE_SCALE = 1;
+  // Each real game's premium currency: n of it for usd dollars, its smallest regular pack (the list price; bigger packs
+  // give more per dollar, as our own emerald packs do). Checked December 2026 (shop/PRICING.md has the sources).
+  var BENCH = {
+    usd: { name: 'US dollars (app stores and Steam)', n: 1, usd: 1 },
+    robux: { name: 'Robux (Roblox, in the app)', n: 400, usd: 4.99 },
+    vbucks: { name: 'V-Bucks (Fortnite)', n: 800, usd: 8.99 },
+    credits: { name: 'Credits (Rocket League)', n: 500, usd: 4.99 },
+    showbucks: { name: 'Show-Bucks (Fall Guys)', n: 800, usd: 8.99 },
+    pitcoin: { name: 'PitCoin (EA Sports F1)', n: 2000, usd: 1.99 },
+    eagles: { name: 'Golden Eagles (War Thunder)', n: 150, usd: 0.99 },
+    kr: { name: 'KR (Krunker)', n: 300, usd: 0.99 },
+    eggs: { name: 'Golden Eggs (Shell Shockers)', n: 30000, usd: 3 },
+    tokens: { name: 'Tokens (Disney Speedstorm)', n: 200, usd: 1.99 },
+    cod: { name: 'COD Points (Call of Duty)', n: 200, usd: 1.99 },
+    fc: { name: 'FC Points (EA Sports FC)', n: 100, usd: 0.99 },
+    vc: { name: 'VC (NBA 2K)', n: 5000, usd: 1.99 },
+    madden: { name: 'Madden Points (Madden NFL)', n: 500, usd: 4.99 },
+    auric: { name: 'Auric Cells (Dead by Daylight)', n: 500, usd: 4.99 },
+    gta: { name: 'GTA$ (GTA Online, Tiger Shark Card)', n: 250000, usd: 4.99 },
+    mammoth: { name: 'Mammoth Coins (Brawlhalla)', n: 140, usd: 5.99 },
+    golfgems: { name: 'Gems (Golf Clash)', n: 80, usd: 0.99 }
+  };
+  // The prices we use, in dollars: the store prices real games use.
+  var LADDER = [0.49, 0.99, 1.49, 1.99, 2.49, 2.99, 3.49, 3.99, 4.49, 4.99, 5.99, 6.99, 7.99, 8.99, 9.99, 11.99, 12.99, 14.99,
+    17.99, 19.99, 24.99, 29.99, 34.99, 39.99, 49.99];
+  function snapUsd(usd) {
+    var best = LADDER[0];
+    LADDER.forEach(function (p) { if (Math.abs(p - usd) < Math.abs(best - usd) - 1e-9) best = p; });   // a tie keeps the lower
+    return best;
+  }
+  var RARITY_IX = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4 };
+  // [common, uncommon, rare, epic, legendary] in the game's bench currency. Real games rarely sell anything "common", so
+  // a common row usually starts at the real game's cheapest tier.
+  var PRICEBOOK = {
+    // The Back Room's avatar skins and accessories: the Roblox Avatar Shop (bundles 250-1,600 R$, accessories 60-1,200 R$).
+    locker: { like: 'Roblox Avatar Shop', bench: 'robux', slots: {
+      skin: [250, 450, 700, 1000, 1600], hat: [80, 150, 250, 400, 750], glasses: [60, 100, 175, 300, 500],
+      cape: [100, 200, 300, 500, 900], trail: [75, 150, 250, 400, 700], aura: [100, 200, 350, 550, 900], pet: [150, 300, 450, 700, 1200] } },
+    // Rocket League's Item Shop: Rare 50-150 credits, Very Rare 100-200, Import 300-900, Exotic 700-800, Black Market decals
+    // and goal explosions 2,000-2,200; toppers, antennas, engine audio, banners and finishes about 100-500.
+    boostball: { like: 'Rocket League', bench: 'credits', slots: {
+      decal: [100, 200, 400, 800, 2000], trail: [100, 200, 400, 800, 2000], goal: [200, 300, 500, 800, 2000],
+      topper: [100, 150, 300, 500, 800], hat: [100, 150, 300, 500, 800], wheels: [200, 300, 500, 800, 1500], engine: [100, 200, 300, 400, 500] } },
+    // EA Sports F1's PitCoin store: liveries about 3,000 PitCoin, caps 2,750, newer helmets and liveries up to 7,500.
+    slipstream: { like: 'EA Sports F1', bench: 'pitcoin', slots: {
+      sponsor: [1000, 1500, 2500, 4000, 6000], livery: [2000, 3000, 4500, 6000, 7500], helmet: [1500, 2750, 4000, 5500, 7500],
+      effect: [1000, 2000, 3000, 4500, 6000], smoke: [1000, 1500, 2500, 3500, 5000], podium: [1500, 2500, 3500, 5000, 7500] } },
+    // Snake.io and slither.io style skins, sold in plain dollars in app stores.
+    coil: { like: 'Snake.io / slither.io', bench: 'usd', slots: {
+      color: [0.49, 0.99, 1.49, 1.99, 2.99], animal: [0.99, 1.49, 1.99, 2.99, 4.99], design: [0.99, 1.49, 1.99, 2.99, 4.99],
+      object: [0.99, 1.99, 2.99, 3.99, 5.99], head: [0.49, 0.99, 1.49, 1.99, 2.99], trail: [0.99, 1.49, 1.99, 2.99, 4.99],
+      burst: [0.99, 1.49, 1.99, 2.99, 4.99] } },
+    // Roblox climbing towers: skins 99-799 R$, backpacks and trails 49-650 R$.
+    updraft: { like: 'Roblox tower climbs', bench: 'robux', slots: {
+      skin: [99, 199, 349, 499, 799], pack: [75, 150, 250, 400, 650], reward: [99, 199, 349, 499, 799],
+      scream: [49, 99, 149, 249, 399], trail: [49, 99, 149, 249, 399] } },
+    // A kart racer's shop (Disney Speedstorm, 200 tokens $1.99; its Golden Pass was 990 tokens): racers like a battle
+    // royale's outfits, karts and wheels below them, horns and effects the cheapest.
+    'rumble-karts': { like: 'Disney Speedstorm (kart racer)', bench: 'tokens', slots: {
+      driver: [500, 800, 1200, 1500, 2000], kart: [300, 500, 800, 1200, 1500], wheels: [200, 300, 500, 800, 1000],
+      horn: [100, 200, 300, 400, 500], wreck: [200, 300, 500, 800, 1000] } },
+    // Fall Guys' store: full Legendary costumes about 800-1,200 Show-Bucks, emotes and celebrations 300-500 (its common
+    // pieces, colours and nameplates cost Kudos, which players earn; ours start low instead).
+    'tumble-trials': { like: 'Fall Guys', bench: 'showbucks', slots: {
+      colour: [150, 200, 250, 300, 400], premium: [300, 400, 500, 600, 800], pattern: [200, 300, 400, 500, 700],
+      pants: [100, 150, 200, 300, 500], hat: [200, 300, 500, 700, 1000], face: [200, 300, 400, 500, 700],
+      costume: [500, 700, 800, 1000, 1200], dance: [200, 300, 300, 400, 500], scream: [100, 200, 300, 400, 500],
+      splash: [200, 300, 400, 500, 600] } },
+    // Shell Shockers: 30,000 Golden Eggs for $3, weapon skins 7,500-25,000 eggs, a premium Egg Shack gun about $5.
+    'shell-crackers': { like: 'Shell Shockers', bench: 'eggs', slots: {
+      egg: [7500, 10000, 15000, 25000, 50000], hat: [5000, 7500, 10000, 15000, 25000], gun: [7500, 10000, 15000, 25000, 50000],
+      crack: [5000, 7500, 10000, 15000, 25000] } },
+    // Endless runners (Subway Surfers): characters $1.99-$4.99, trails and boards $0.49-$2.99.
+    'asteroid-run': { like: 'Subway Surfers / Run 3', bench: 'usd', slots: {
+      alien: [0.99, 1.99, 2.99, 3.99, 4.99], trail: [0.49, 0.99, 1.49, 1.99, 2.99], tunnel: [0.49, 0.99, 1.49, 1.99, 2.99] } },
+    // Stunt racers sold on Steam (Hot Wheels Unleashed): a car $1.99-$7.99, paints and parts $0.49-$3.99.
+    rampline: { like: 'Hot Wheels Unleashed / Trackmania', bench: 'usd', slots: {
+      car: [1.99, 2.99, 3.99, 4.99, 7.99], paint: [0.49, 0.99, 1.49, 1.99, 2.99], wheels: [0.99, 1.49, 1.99, 2.99, 3.99],
+      smoke: [0.49, 0.99, 1.49, 1.99, 2.99], horn: [0.49, 0.99, 1.49, 1.99, 2.99] } },
+    // Roblox hide-and-seek games: hats 75-650 R$, tools 99-699 R$, effects 49-499 R$.
+    chromaflage: { like: 'Roblox hide and seek', bench: 'robux', slots: {
+      hat: [75, 150, 250, 400, 650], tool: [99, 199, 299, 449, 699], splash: [49, 99, 199, 299, 499], caught: [49, 99, 199, 299, 499] } },
+    // Roblox prop hunt: outfits 149-899 R$, tools 99-699 R$, taunts and effects 49-499 R$.
+    'odd-one-out': { like: 'Roblox prop hunt', bench: 'robux', slots: {
+      outfit: [149, 249, 399, 599, 899], tool: [99, 199, 299, 449, 699], taunt: [49, 99, 149, 249, 399], poof: [49, 99, 199, 299, 499] } },
+    // Fortnite's Item Shop: outfits 800 / 1,200 / 1,500 / 2,000 V-Bucks, back blings 200-400, pickaxes and gliders
+    // 500 / 800 / 1,200 (1,500), emotes 200 / 500 / 800, wraps 300 / 500 / 700, contrails 400-600.
+    'drop-zone': { like: 'Fortnite', bench: 'vbucks', slots: {
+      outfit: [800, 800, 1200, 1500, 2000], pack: [200, 200, 300, 400, 400], glider: [500, 500, 800, 1200, 1500],
+      trail: [400, 400, 500, 500, 600], wrap: [300, 300, 500, 700, 700], build: [300, 300, 500, 700, 700],
+      emote: [200, 200, 500, 800, 800], victory: [200, 200, 500, 800, 800], pick: [500, 500, 800, 1200, 1500] } },
+    // Fortnite build-fight maps (the same Item Shop).
+    'backrooms-1v1': { like: 'Fortnite (1v1 build fights)', bench: 'vbucks', slots: {
+      outfit: [800, 800, 1200, 1500, 2000], wrap: [300, 300, 500, 700, 700], build: [300, 300, 500, 700, 700],
+      elim: [200, 200, 500, 800, 800], celebrate: [200, 200, 500, 800, 800] } },
+    // War Thunder: a camouflage or decal usually 200 Golden Eagles, decorations 500.
+    'sky-duel': { like: 'War Thunder', bench: 'eagles', slots: {
+      paint: [150, 200, 400, 700, 1200], nose: [100, 200, 300, 500, 800], trail: [100, 200, 300, 500, 800], boom: [150, 250, 400, 600, 1000] } },
+    // Krunker: spins 50-500 KR (300 KR $0.99); its skins trade between players, from a few hundred KR to many thousands.
+    blockstorm: { like: 'Krunker', bench: 'kr', slots: {
+      outfit: [300, 750, 1500, 3000, 6000], hat: [150, 300, 750, 1500, 3000], gun: [300, 750, 1500, 3000, 6000] } },
+    // Retro platformers and arcade games on phones: $0.49-$4.99 a look (these three games are archived).
+    tidewick: { like: 'mobile retro platformers', bench: 'usd', slots: {
+      outfit: [0.99, 1.49, 1.99, 2.99, 4.99], '*': [0.49, 0.99, 1.49, 1.99, 2.99] } },
+    'patchwork-tower': { like: 'mobile arcade games', bench: 'usd', slots: {
+      paint: [0.99, 1.49, 1.99, 2.99, 4.99], '*': [0.49, 0.99, 1.49, 1.99, 2.99] } },
+    flickerwood: { like: 'mobile maze games', bench: 'usd', slots: {
+      kit: [0.99, 1.49, 1.99, 2.99, 4.99], '*': [0.49, 0.99, 1.49, 1.99, 2.99] } },
+    // Tetris on phones (themes and block skins $0.99-$4.99).
+    stackfall: { like: 'Tetris (mobile)', bench: 'usd', slots: {
+      blocks: [0.99, 1.49, 1.99, 2.99, 4.99], board: [0.99, 1.49, 1.99, 2.99, 3.99], clear: [0.49, 0.99, 1.49, 1.99, 2.99] } },
+    // Suika-style merge games on phones (fruit sets $0.99-$4.99).
+    'melon-merge': { like: 'Suika Game (mobile merge games)', bench: 'usd', slots: {
+      fruit: [0.99, 1.99, 2.99, 3.99, 4.99], wall: [0.49, 0.99, 1.49, 1.99, 2.99], pop: [0.49, 0.99, 1.49, 1.99, 2.99] } },
+    // 2048 apps (tile themes $0.99-$3.99).
+    '2048': { like: '2048 (mobile)', bench: 'usd', slots: {
+      tiles: [0.99, 1.49, 1.99, 2.99, 3.99], board: [0.49, 0.99, 1.49, 1.99, 2.99] } },
+    // Block Blast and 1010! (block skins and themes $0.99-$3.99).
+    gridpop: { like: 'Block Blast / 1010!', bench: 'usd', slots: {
+      blocks: [0.99, 1.49, 1.99, 2.99, 3.99], board: [0.49, 0.99, 1.49, 1.99, 2.99] } },
+    // Poker apps (Zynga Poker, WSOP): table themes, card decks and avatar items $0.99-$7.99.
+    showdown: { like: 'Zynga Poker / WSOP', bench: 'usd', slots: {
+      seat: [0.99, 1.99, 2.99, 4.99, 7.99], back: [0.99, 1.49, 1.99, 2.99, 4.99], felt: [0.99, 1.99, 2.99, 3.99, 5.99],
+      win: [0.99, 1.49, 1.99, 2.99, 4.99] } },
+    // Roblox word games (Word Bomb): hats 75-650 R$, effects 49-699 R$.
+    'puffer-party': { like: 'Roblox Word Bomb', bench: 'robux', slots: {
+      hat: [75, 150, 250, 400, 650], trail: [49, 99, 149, 249, 399], pop: [49, 99, 199, 299, 499], win: [99, 199, 299, 449, 699] } },
+    // Roblox tower defense (Tower Defense Simulator): banners and effects 49-699 R$.
+    lanternhold: { like: 'Roblox Tower Defense Simulator', bench: 'robux', slots: {
+      banner: [75, 150, 250, 400, 650], lantern: [99, 199, 299, 449, 699], flame: [49, 99, 199, 299, 499], burst: [49, 99, 199, 299, 499] } },
+    // Roblox obbies: outfits 99-799 R$, celebrations 49-499 R$.
+    spire: { like: 'Roblox obbies', bench: 'robux', slots: { outfit: [99, 199, 349, 499, 799], cheer: [49, 99, 199, 299, 499] } },
+    'turbo-trail': { like: 'Roblox speedrun obbies', bench: 'robux', slots: { outfit: [99, 199, 349, 499, 799], cheer: [49, 99, 199, 299, 499] } },
+    escapade: { like: 'Roblox escape obbies', bench: 'robux', slots: { outfit: [99, 199, 349, 499, 799], cheer: [49, 99, 199, 299, 499] } }
+  };
+  // The price row for one slot of one game: { bench, amounts: [5] }, or null when the game has none.
+  function priceRow(game, slot) {
+    var g = PRICEBOOK[game]; if (!g || !g.slots) return null;
+    var row = g.slots[slot] || g.slots['*']; if (!row) return null;
+    var bench = typeof row[5] === 'string' ? row[5] : g.bench;
+    return BENCH[bench] ? { bench: bench, amounts: row.slice(0, 5) } : null;
+  }
+  // An item's price in dollars: skins and accessories by the locker's rows, game items by their game's. An item without
+  // a row of its own (server-data.js refuses to write a catalogue with one) costs what a locker skin of its rarity costs.
+  function priceUsd(it) {
+    var ix = it ? RARITY_IX[it.rarity] : null; if (ix == null) return 0;
+    var row = (it.game ? priceRow(it.game, it.slot) : priceRow('locker', it.slot || 'skin')) || priceRow('locker', 'skin');
+    var b = BENCH[row.bench];
+    return snapUsd(row.amounts[ix] * b.usd / b.n * PRICE_SCALE);
+  }
+  function itemPrice(it) { return usdToMangos(priceUsd(it)); }
+  // A locker skin's price by rarity, in dollars and in whole mangos (what the shop's price note and the chest's odds
+  // table show; game items and accessories have their own rows above).
+  var PRICE_USD = {}, PRICE = {};
+  Object.keys(RARITY_IX).forEach(function (r) { PRICE_USD[r] = priceUsd({ rarity: r }); PRICE[r] = usdToMangos(PRICE_USD[r]); });
   var CHEST_USD = 0.99;
   var CHEST_PRICE = usdToMangos(CHEST_USD);   // 119 mangos (7 emeralds) for one chest
   var DUP_REFUND = Math.round(CHEST_PRICE * 40 / 100);   // 48 mangos: 40% of a chest, back for a skin (or pack item) already owned
@@ -2436,7 +2608,142 @@
   function itemPack(id, game, name, desc, ids) { ids = itemIds(ids); return { id: id, kind: 'items', game: game, name: name, desc: desc, price: sumPrice(ids), contents: { items: ids } }; }
   // Any skin, accessory or game item by id, and the sum of their prices (whole mangos).
   function anyItem(id) { return SKINS_BY_ID[id] || ACC_BY_ID[id] || ITEM_BY_ID[id] || null; }
-  function sumPrice(ids) { return ids.reduce(function (t, id) { return t + PRICE[anyItem(id).rarity]; }, 0); }
+  function sumPrice(ids) { return ids.reduce(function (t, id) { return t + itemPrice(anyItem(id)); }, 0); }
+
+  // ---------------- Items on the back end: shop/catalog/<game>.js ----------------
+  // Every game has a catalogue file there with more items: priced by the price book and on the server's list, but not on
+  // sale yet ("soon": the server refuses them, nobody can buy, gift or wear them) because no game draws them yet. Nothing on
+  // the site loads these files yet; shop/tools/server-data.js reads them all for the server. A file is one call:
+  //   (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({ game, name, prefix, like, bench, prices, slots })
+  // game     the game's id (its folder, as in GAMES and the Leaderboards); name, prefix (two letters, for ids) for a game
+  //          that isn't in GAMES yet
+  // like, bench, prices   its price-book rows (see PRICEBOOK), for its slots that don't have one yet
+  // slots    [[slot, label, list, from], ...]. list holds the items in rarity runs: 'c: Name, Name | u: Name | r: Name |
+  //          e: Name | l: Name' (common, uncommon, rare, epic, legendary). Items are numbered in the order written,
+  //          from `from` (default 1; a slot that already has items on sale here starts at 101). A name may end with its
+  //          two colours for the shop's picture ('Name #RRGGBB #RRGGBB'); otherwise they come from its words.
+  //          Add new items at the end of a list (a new run is fine) and never reorder or rename one: numbers and ids
+  //          are permanent, like the items above.
+  // live     true once the game draws them: the file's items are then on sale like the ones above (and the page that
+  //          sells them must load the file after cosmetics.js).
+  var SOON_ITEMS = [], SOON_BY_ID = {}, BACKEND = {};
+  var RUN_RARITY = { c: 'common', u: 'uncommon', r: 'rare', e: 'epic', l: 'legendary' };
+  function parseRuns(list) {
+    var out = [];
+    String(list || '').split('|').forEach(function (run) {
+      if (!run.trim()) return;
+      var m = /^\s*([curel])\s*:([\s\S]*)$/.exec(run);
+      if (!m) throw new Error('catalog: a run must start with c:, u:, r:, e: or l: ("' + run.trim().slice(0, 30) + '")');
+      m[2].split(',').forEach(function (raw) {
+        var s = raw.replace(/\s+/g, ' ').trim(); if (!s) return;
+        var cols = s.match(/#[0-9A-Fa-f]{6}\b/g) || [];
+        out.push({ name: s.replace(/#[0-9A-Fa-f]{6}\b/g, '').trim(), rarity: RUN_RARITY[m[1]], c1: cols[0], c2: cols[1] });
+      });
+    });
+    return out;
+  }
+  // The shop picture's two colours from the words in a name ("Crimson Comet": crimson), or from the name itself.
+  var WORD_COLORS = {
+    red: ['#E8453C', '#7A1712'], crimson: ['#C0182F', '#5A0A16'], ruby: ['#B3123B', '#FF6F8E'], scarlet: ['#FF2400', '#7A0F00'],
+    cherry: ['#D2042D', '#FFB3C1'], rose: ['#FF5E8A', '#FFD1DC'], pink: ['#FF7AB6', '#FFD6E8'], bubblegum: ['#FF8FC8', '#7FE0FF'],
+    magenta: ['#E5259D', '#5B0A3D'], purple: ['#8A3FFC', '#2E1065'], violet: ['#9B5CFF', '#EBDDFF'], lavender: ['#B9A3FF', '#F1EBFF'],
+    plum: ['#8E3B76', '#3A0F30'], grape: ['#6B2FA3', '#C9A2F2'], indigo: ['#4B3BFF', '#1A1466'], navy: ['#1C2E5A', '#C9D6F0'],
+    blue: ['#2F7BFF', '#0B2A66'], cobalt: ['#0047AB', '#9EC3FF'], azure: ['#3FA9F5', '#E6F5FF'], sky: ['#7CC8FF', '#FFFFFF'],
+    ice: ['#BFEFFF', '#5BB5E6'], icy: ['#BFEFFF', '#5BB5E6'], frost: ['#DDF4FF', '#6FB7F0'], frozen: ['#CFF1FF', '#4F9FD9'],
+    glacier: ['#A7E3F5', '#2F7FA8'], arctic: ['#E8F7FF', '#8FC9E8'], polar: ['#F2FBFF', '#7FB8D9'], teal: ['#14A3A1', '#073D3C'],
+    aqua: ['#2BE0D6', '#0B5C59'], cyan: ['#00D8FF', '#00404D'], turquoise: ['#30D5C8', '#0E5F59'], mint: ['#7CF0BE', '#1E6B4E'],
+    jade: ['#00A86B', '#003D27'], emerald: ['#10B26C', '#053D24'], green: ['#3FBF5F', '#134D22'], lime: ['#A6F03C', '#3D5C0F'],
+    forest: ['#2E6B3A', '#0F2914'], olive: ['#7A7F2E', '#2F3112'], moss: ['#6B8E3A', '#2A3816'], jungle: ['#2E8B57', '#F2C94C'],
+    camo: ['#5C6B4A', '#2E3A2A'], army: ['#4B5320', '#C2B280'], gold: ['#FFC93C', '#7A5410'], golden: ['#FFC93C', '#7A5410'],
+    yellow: ['#FFE04A', '#7A6410'], lemon: ['#FFF15C', '#8A7F10'], honey: ['#F6B93B', '#7A4F10'], amber: ['#FFB020', '#6E3F00'],
+    orange: ['#FF8A1F', '#6E3300'], tangerine: ['#FF9A3D', '#FFD9A8'], copper: ['#C46A2F', '#5C2A0A'], bronze: ['#CD7F32', '#5C3810'],
+    rust: ['#A5521E', '#5C2E12'], brown: ['#8B5A2B', '#3D2410'], chocolate: ['#6B3E26', '#2B160C'], coffee: ['#6F4E37', '#D9B99B'],
+    caramel: ['#C98A3B', '#5C3A12'], sand: ['#E6C98F', '#8A6A3A'], desert: ['#E0B872', '#8A5A2A'], dune: ['#D9A55B', '#7A4A1E'],
+    ivory: ['#FFF8E7', '#C9B98F'], cream: ['#FFF3D6', '#C9A86B'], white: ['#F7F9FC', '#AEB9C8'], snow: ['#FFFFFF', '#BFD9F2'],
+    pearl: ['#F4F1EA', '#C9C2B3'], silver: ['#C9D1DB', '#6B7785'], chrome: ['#DDE4EC', '#7A8899'], steel: ['#8A99AB', '#2E3742'],
+    iron: ['#6B7380', '#2A2F36'], grey: ['#9AA5B1', '#3D4652'], gray: ['#9AA5B1', '#3D4652'], slate: ['#5B6B7C', '#1F2933'],
+    charcoal: ['#36404A', '#11161C'], black: ['#1B1F24', '#5B6470'], onyx: ['#14161F', '#4A5160'], obsidian: ['#1A1426', '#6B4FA3'],
+    shadow: ['#2A2F3A', '#6B7385'], midnight: ['#14213D', '#4A6FA5'], night: ['#0F1A33', '#5C7CFA'], dusk: ['#5B4B8A', '#F28C6B'],
+    dawn: ['#FFB38A', '#8AA7FF'], sunset: ['#FF7A45', '#7A2E8E'], sunrise: ['#FFB347', '#FF6F61'], neon: ['#39FF14', '#FF2FB3'],
+    glow: ['#B6FF3C', '#1A2A0A'], lava: ['#FF5A1F', '#2A1410'], magma: ['#FF4500', '#3D0C02'], fire: ['#FF5722', '#FFC107'],
+    flame: ['#FF6A00', '#FFD23F'], ember: ['#FF7A3D', '#3D1408'], inferno: ['#FF3D00', '#4A0F00'], blaze: ['#FF8C1A', '#FFE066'],
+    ocean: ['#1E88E5', '#0B3D66'], sea: ['#2BB5C9', '#0B4A57'], wave: ['#3FC1E8', '#FFFFFF'], tide: ['#2B9FC9', '#E6F7FF'],
+    coral: ['#FF7F6E', '#FFD3C9'], reef: ['#FF8A80', '#2BC4C4'], toxic: ['#A6FF00', '#2A3A00'], acid: ['#C6FF1A', '#3A4A00'],
+    plasma: ['#C850FF', '#3DE0FF'], galaxy: ['#5B2A9E', '#FF7AE0'], cosmic: ['#3B1C6E', '#7FD4FF'], nebula: ['#7A3FBF', '#FF6FD8'],
+    star: ['#FFE45C', '#1A2140'], stars: ['#FFE45C', '#1A2140'], starry: ['#FFE45C', '#1A2140'], comet: ['#BFE3FF', '#3B4F99'],
+    lunar: ['#D9DDE6', '#5B6478'], moon: ['#D9DDE6', '#5B6478'], solar: ['#FFC233', '#FF7A1A'], sun: ['#FFC233', '#FF7A1A'],
+    candy: ['#FF8FC8', '#FFE08A'], cotton: ['#FFC6E6', '#BDE8FF'], rainbow: ['#FF5C5C', '#5CC8FF'], prism: ['#FF7AE0', '#7AF0FF'],
+    holo: ['#B8F2FF', '#F7B8FF'], holographic: ['#B8F2FF', '#F7B8FF'], crystal: ['#CFF5FF', '#8FC9FF'], diamond: ['#E6FBFF', '#7FD4FF'],
+    storm: ['#4A5A7A', '#C9D6F0'], thunder: ['#3D4A6B', '#FFE45C'], lightning: ['#FFE45C', '#5B6BFF'], bolt: ['#FFE45C', '#5B6BFF'],
+    ghost: ['#E8EEF7', '#8FA3B8'], phantom: ['#6B7AA3', '#D6DDF0'], spooky: ['#FF8A1F', '#2A1A33'], haunted: ['#5C4A7A', '#B6FF3C'],
+    pumpkin: ['#FF8A1F', '#2E7D32'], autumn: ['#D9822B', '#7A3B12'], spring: ['#8FE07A', '#FFB3D9'], summer: ['#FFD23F', '#2BC4F0'],
+    winter: ['#DDF4FF', '#2F6FB0'], sakura: ['#FFC1D9', '#7A3B5C'], blossom: ['#FFB7D5', '#FFFFFF'], berry: ['#A3245A', '#FF6FA3'],
+    banana: ['#FFE66B', '#7A6410'], watermelon: ['#FF5C6F', '#3FBF5F'], peach: ['#FFB38A', '#FFE3D3'], vanilla: ['#FFF1C9', '#C9A86B'],
+    mango: ['#FFB020', '#FF7A1A'], cola: ['#5C2A12', '#E8453C'], ink: ['#1B1513', '#5B6470'], paper: ['#FAF6EC', '#C9BFA8'],
+    retro: ['#FF6B6B', '#4ECDC4'], pixel: ['#5CE1FF', '#FF5CAA'], arcade: ['#FF2FB3', '#39D0FF'], vapor: ['#FF71CE', '#01CDFE'],
+    synth: ['#B967FF', '#05FFA1'], cyber: ['#00F0FF', '#FF2079'], circuit: ['#4FF0C0', '#123B36'], carbon: ['#2A2F3A', '#4A5160'],
+    royal: ['#4B2BB3', '#FFC93C'], king: ['#FFC93C', '#7A1712'], queen: ['#B3123B', '#FFC93C'], dragon: ['#3A7D5C', '#FFE45C'],
+    tiger: ['#FF9A3D', '#14161F'], zebra: ['#FFFFFF', '#14161F'], leopard: ['#E0B060', '#4A3010'], panda: ['#FFFFFF', '#14161F'],
+    fox: ['#FF7A2F', '#FFFFFF'], wolf: ['#8A99AB', '#2E3742'], shark: ['#7A8899', '#FFFFFF'], frog: ['#5CC85C', '#1E5C1E'],
+    bee: ['#FFC93C', '#14161F'], jelly: ['#FF9AE0', '#9AE0FF'], bubble: ['#BDE8FF', '#FFFFFF'], cloud: ['#F2F7FF', '#AFC6E9'],
+    rain: ['#7FA7D9', '#2F4A73'], marble: ['#F2F2F2', '#9AA5B1'], stone: ['#9A9387', '#4A453D'], granite: ['#8C8C8C', '#3D3D3D'],
+    wood: ['#B98A52', '#6E4A26'], wooden: ['#B98A52', '#6E4A26'], oak: ['#A47A4A', '#5C3D1E'], bamboo: ['#C9D96B', '#5C7A2A'],
+    leaf: ['#6BBF4A', '#2A5C1E'], grass: ['#4CAF50', '#1B5E20'], flower: ['#FF7AB6', '#FFE45C'], sunflower: ['#FFC93C', '#6B3E26'],
+    lily: ['#F7F0FF', '#B9A3FF'], cactus: ['#4C9A5C', '#E8F5E0'], blood: ['#8A0F1A', '#2A0508'], bone: ['#EDE6D6', '#6B6455'],
+    skull: ['#EDE6D6', '#1B1F24'], toy: ['#FF5C5C', '#3FA9F5'], disco: ['#C9D1DB', '#FF2FB3'], velvet: ['#7A1E3A', '#2A0A14'],
+    denim: ['#3B5B8C', '#C9D6F0'], leather: ['#6B3E26', '#C98A3B'], tartan: ['#B3123B', '#1C2E5A'], plaid: ['#B3123B', '#1C2E5A']
+  };
+  var PICTURE = ['#E8453C', '#FF8A1F', '#FFC93C', '#A6F03C', '#3FBF5F', '#14A3A1', '#2BE0D6', '#2F7BFF', '#4B3BFF', '#8A3FFC',
+    '#E5259D', '#FF7AB6', '#8B5A2B', '#5B6B7C', '#36404A', '#C9D1DB'];
+  function nameColors(name) {
+    var words = String(name).toLowerCase().split(/[^a-z]+/), hit = [];
+    words.forEach(function (w) { var c = WORD_COLORS[w] || (/s$/.test(w) && WORD_COLORS[w.slice(0, -1)]); if (c) hit.push(c); });
+    if (hit.length > 1) return [hit[0][0], hit[1][0]];
+    if (hit.length) return hit[0].slice();
+    var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    var a = PICTURE[h % PICTURE.length], b = PICTURE[(h >>> 5) % PICTURE.length];
+    return [a, b === a ? PICTURE[(h + 7) % PICTURE.length] : b];
+  }
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function addCatalog(def) {
+    if (!def || typeof def.game !== 'string' || !Array.isArray(def.slots)) throw new Error('catalog: a file needs game and slots');
+    var g = def.game, known = GAMES[g], prefix = (known && known.prefix) || def.prefix;
+    if (!/^[a-z0-9]{2}$/.test(prefix || '')) throw new Error('catalog ' + g + ': needs a two-letter prefix');
+    if (known && def.prefix && def.prefix !== known.prefix) throw new Error('catalog ' + g + ': its prefix is ' + known.prefix);
+    var B = BACKEND[g] || (BACKEND[g] = { game: g, name: def.name || (known && known.name) || g, prefix: prefix, live: !!def.live, slots: [] });
+    if (def.prices) {
+      var pb = PRICEBOOK[g] || (PRICEBOOK[g] = { like: def.like || '', bench: def.bench || 'usd', slots: {} });
+      if (def.bench && def.bench !== pb.bench) throw new Error('catalog ' + g + ': its price book currency is ' + pb.bench);
+      if (!BENCH[pb.bench]) throw new Error('catalog ' + g + ': unknown currency ' + pb.bench);
+      Object.keys(def.prices).forEach(function (s) {
+        if (pb.slots[s]) throw new Error('catalog ' + g + ': the price book already has a row for ' + s);
+        pb.slots[s] = def.prices[s];
+      });
+    }
+    def.slots.forEach(function (sl) {
+      var slot = sl[0], label = sl[1], items = parseRuns(sl[2]);
+      if (!/^[a-z][a-z0-9]{0,11}$/.test(slot || '') || !label) throw new Error('catalog ' + g + ': bad slot ' + slot);
+      var top = 0; GAME_ITEMS.concat(SOON_ITEMS).forEach(function (it) { if (it.game === g && it.slot === slot && it.no > top) top = it.no; });
+      var from = sl[3] || 1;
+      if (top >= from) throw new Error('catalog ' + g + ': ' + slot + ' already has items up to ' + top + ' (start this list after it, at 101 for a slot with items on sale)');
+      if (!B.slots.some(function (x) { return x[0] === slot; })) B.slots.push([slot, label]);
+      items.forEach(function (x, i) {
+        if (!x.name) throw new Error('catalog ' + g + ': an empty name in ' + slot);
+        var cc = nameColors(x.name);
+        var it = { game: g, slot: slot, no: from + i, id: prefix + '-' + slot + '-' + slug(x.name), name: x.name, rarity: x.rarity,
+          c1: x.c1 || cc[0], c2: x.c2 || x.c1 || cc[1], desc: '' };
+        if (ITEM_BY_ID[it.id] || SOON_BY_ID[it.id] || SKINS_BY_ID[it.id] || ACC_BY_ID[it.id]) throw new Error('catalog: two items share the id ' + it.id);
+        if (B.live) { GAME_ITEMS.push(it); ITEM_BY_ID[it.id] = it; } else { it.soon = true; SOON_ITEMS.push(it); SOON_BY_ID[it.id] = it; }
+      });
+      if (B.live) {
+        var G = GAMES[g] || (GAMES[g] = { name: B.name, prefix: prefix, slots: [] });
+        if (!G.slots.some(function (x) { return x[0] === slot; })) G.slots.push([slot, label]);
+      }
+    });
+    return B;
+  }
+  // Every item of one game, on sale or not (the back end's view; gameItems() above lists only what is on sale).
+  function catalogItems(game, slot) { return GAME_ITEMS.concat(SOON_ITEMS).filter(function (it) { return it.game === game && (!slot || it.slot === slot); }); }
 
   // ---------------- Packs ----------------
   // kind: 'draws' (chests: contents.draws), 'skins' (contents.skins), 'accessories' (contents.acc), 'items' (contents.items:
@@ -2517,8 +2824,8 @@
   // Skin and accessory packs cost the sum of their items' prices, like the game item packs.
   PACKS.forEach(function (p) { if (p.kind === 'skins' || p.kind === 'accessories') p.price = sumPrice(p.contents.skins || p.contents.acc); });
   var PACKS_BY_ID = {}; PACKS.forEach(function (p) { PACKS_BY_ID[p.id] = p; });
-  // A pack by id, or one item on its own as 'item:<id>' (at its rarity's PRICE). Items a game hands over itself (give) are
-  // not sold. Emerald pack ids (wallet.js) give null here.
+  // A pack by id, or one item on its own as 'item:<id>' (at its price-book price, itemPrice). Items a game hands over itself
+  // (give) are not sold, and nor are the items still on the back end (SOON_ITEMS). Emerald pack ids (wallet.js) give null here.
   var ONE = {};
   function pack(id) {
     if (PACKS_BY_ID[id]) return PACKS_BY_ID[id];
@@ -2526,7 +2833,7 @@
     if (!it || it.give) return null;
     if (!ONE[id]) {
       var c = SKINS_BY_ID[it.id] ? { skins: [it.id] } : ACC_BY_ID[it.id] ? { acc: [it.id] } : { items: [it.id] };
-      ONE[id] = { id: id, kind: 'one', game: it.game, name: it.name, desc: it.desc, price: PRICE[it.rarity], contents: c };
+      ONE[id] = { id: id, kind: 'one', game: it.game, name: it.name, desc: it.desc, price: itemPrice(it), contents: c };
     }
     return ONE[id];
   }
@@ -3278,6 +3585,9 @@
     roll: roll, seeded: seeded, below: below,
     owned: function () { if (!on()) return { skins: [], accessories: [], items: [] }; var L = load(); return { skins: L.s.slice(), accessories: L.a.slice(), items: L.g.slice() }; },
     GAMES: GAMES, GAME_ITEMS: GAME_ITEMS, GAME_ITEMS_BY_ID: ITEM_BY_ID, ITEM_PRICE: PRICE, gameItems: gameItems, gameEquipped: gameEquipped, itemSvg: itemSvg,
+    // The price book and the back end (see "Prices" and "Items on the back end" above).
+    PRICEBOOK: PRICEBOOK, BENCH: BENCH, LADDER: LADDER, PRICE_SCALE: PRICE_SCALE, priceRow: priceRow, priceUsd: priceUsd, itemPrice: itemPrice, snapUsd: snapUsd,
+    SOON_ITEMS: SOON_ITEMS, SOON_BY_ID: SOON_BY_ID, BACKEND: BACKEND, catalogItems: catalogItems, addCatalog: addCatalog, nameColors: nameColors,
     grant: grant,
     equip: equip, unequip: unequip, equipped: equipped,
     preview: preview, buy: buy, _receive: receive, captain: cap,
@@ -3287,6 +3597,10 @@
     _mirror: function () { return on() ? mirror() : null; }, _join: join, _adopt: adopt
   };
   window.BackRoomCosmetics = api;
+  // Catalogue files read before this one waited in an array; from now on each one is added as it is read.
+  var queued = window.BACKROOM_CATALOG;
+  window.BACKROOM_CATALOG = { push: function () { for (var i = 0; i < arguments.length; i++) addCatalog(arguments[i]); return 0; } };
+  if (Array.isArray(queued)) queued.forEach(function (d) { try { addCatalog(d); } catch (e) { try { console.error(e); } catch (e2) {} } });
   if (navigator.webdriver) window.__cos = { load: load, toMask: toMask, fromMask: fromMask, parseEq: parseEq, eqString: eqString, reset: function () { ls(KEY, null); } };
   if (HUB) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hubChip); else hubChip(); }
 })();
