@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261217b"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
+<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261217c"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
 <script src="/e63334287a3deaa3/feedback.js" defer></script>
 <script src="/e63334287a3deaa3/archive.js" defer></script> <!-- the Archive tab's list, from feedback.js's ARCHIVED (archive.js) -->
 <script src="/e63334287a3deaa3/news.js?v=20261210b" defer></script>
@@ -33,8 +33,8 @@
 <script src="/e63334287a3deaa3/cosmetics.js" data-hub defer></script>
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
-<script src="/e63334287a3deaa3/layout.js?v=20261215a" defer></script>
-<script src="/e63334287a3deaa3/gamesearch.js?v=20261217a" defer></script>
+<script src="/e63334287a3deaa3/layout.js?v=20261217c" defer></script>
+<script src="/e63334287a3deaa3/gamesearch.js?v=20261217c" defer></script>
 <script src="/e63334287a3deaa3/newest.js" defer></script> <!-- which games go in the New tab, from What's new (newest.js) -->
 <script src="/e63334287a3deaa3/door.js" defer></script> <!-- the secret door to the admin page (see door.js) -->
 <style>
@@ -194,7 +194,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   <iframe id="frame" title="Game" allow="fullscreen; autoplay; gamepad; clipboard-write; web-share" allowfullscreen></iframe>
 </div>
 
-<script src="/e63334287a3deaa3/tabs.js?v=20261217b"></script> <!-- the bar of tabs (kit.css has its look) -->
+<script src="/e63334287a3deaa3/tabs.js?v=20261217c"></script> <!-- the bar of tabs (kit.css has its look) -->
 <script>
 (function(){
   // land: plays best with the phone turned sideways
@@ -445,16 +445,10 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
     document.querySelectorAll('.wrap [data-mode]').forEach(function(e){e.classList.toggle('m-off',e.getAttribute('data-mode')!==m)});
     $('lists').setAttribute('aria-labelledby','mt-'+m);
   }
-  // while you swipe, the type next door shows beside the open one (tabs.js): a copy of the list with only that type's rows
-  function peekMode(m){
-    var c=$('lists').cloneNode(true);c.removeAttribute('id');c.classList.add('lists-peek');
-    c.querySelectorAll('[data-mode]').forEach(function(e){if(e.getAttribute('data-mode')!==m)e.remove();else e.classList.remove('m-off')});
-    return c;
-  }
   // Favorites first whenever the player has some; with none, the first game type (an empty tab is no way to start)
   var startMode=favGrid.children.length?'favs':modeOrder.filter(function(m){return m!=='favs'&&m!=='new'})[0];   // New isn't where the page starts
   if(startMode==='favs')store.set('m:tab','favs');else if(store.get('m:tab')==='favs')try{localStorage.removeItem('m:tab')}catch(e){}
-  var tabs=window.BRTabs?BRTabs.init(gnav,{key:'m:tab',hash:true,def:startMode,show:showMode,peek:peekMode,panels:function(){return [$('lists')].concat(Array.prototype.slice.call(document.querySelectorAll('.wrap > [data-mode]:not(.m-off)')))}}):null;
+  var tabs=window.BRTabs?BRTabs.init(gnav,{key:'m:tab',hash:true,def:startMode,show:showMode,panels:function(){return [$('lists')].concat(Array.prototype.slice.call(document.querySelectorAll('.wrap > [data-mode]:not(.m-off)')))}}):null;
   if(!tabs)showMode(startMode);
   // Edit layout (layout.js) clones a type's heading when its rows are split up: give a new copy the open tab's state
   if(window.MutationObserver)new MutationObserver(function(ms){
