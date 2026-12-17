@@ -6,7 +6,7 @@
  *
  * PACING. A new player taps the first miner and sees coins straight away (every tap chips a nugget, worth a third of a
  * second of that shaft's digging, which flies to the cash counter), sells the first crate about 3 s in, can afford the
- * first upgrade a few seconds later and the first manager inside a minute. The second shaft opens in about 2 minutes;
+ * first upgrade a few seconds later and the first manager inside a minute. The second shaft opens in about 3.5 minutes;
  * from then on prices grow faster than output (cost x1.15 a level against output +1 level and x2 at milestones), so
  * each new shaft takes noticeably longer. test.js runs a pacing bot and checks those times.
  */
@@ -23,7 +23,7 @@
   // Output of shaft i at level L ($/s): mine.mult * P0 * PG^i * L * 2^milestones. Upgrade: C0 * PG^i * G^(L-1).
   D.SHAFT = {
     walk: 0.6, dig: 1.2,                          // seconds at normal speed; a trip is walk + dig + walk = 2.4 s
-    P0: 1, PG: 8,                                  // output of a level-1 first shaft and the step to the next shaft
+    P0: 0.84, PG: 8,                               // output of a level-1 first shaft ($0.84/s: 16% under the old $1, to go with the slower 2.4 s trip) and the step to the next shaft
     C0: 4, G: 1.15,                                // first upgrade price and growth per level
     crateSec: 45,                                  // the crate holds this many seconds of output (x2 with Deep Bins)
     unlock0: 2500, unlockG: 12,                      // building shaft i (i >= 1) costs mult * unlock0 * unlockG^(i-1)

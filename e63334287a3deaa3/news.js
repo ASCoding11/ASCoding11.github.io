@@ -117,6 +117,27 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.111', title: 'Leaderboards: Ranked, Unranked and Total boards', kind: 'feature',
+     tags: ['Leaderboards'], items: [
+      'Every score board has a new filter: Ranked, Unranked or Total.',
+      'Unranked play now keeps its own scores, so practice shows up on the Unranked boards from today.',
+      'Total puts ranked and unranked together: counts add up, bests take the better one.',
+      'If another player\'s Ranked choice makes your match ranked, its wins and kills count as ranked too, not just your rating.',
+      'Badges, tiers and miles still go by the Ranked boards.']},
+    {date: '2026-12-17', version: '2.110', title: 'Search finds games even with typos', kind: 'feature',
+     items: [
+      'The game search now understands typos: "slipstrem", "shoter" or "suduko" still find the right game.',
+      'Search by what a game is, not just its name: try "fps", "sports", "obby", "scary" or "chess".']},
+    {date: '2026-12-17', version: '2.109', title: 'Swipe between game types', kind: 'feature',
+     items: [
+      'On a phone, swipe sideways on the games to jump to the next game type, and the tab bar follows your finger.',
+      'The tab bar now stays at the top while you scroll down, so you can switch types from anywhere.']},
+    {date: '2026-12-17', version: '2.108', title: 'Scribble Live: smooth drawing, start to finish', kind: 'feature',
+     cover: 'Smoother drawing', tags: ['Scribble Live', 'Drawing', 'Online'], items: [
+      'Your pen keeps up with your finger all turn: big, detailed pictures no longer slow down as they fill the page.',
+      'Drawing now does about four times less work, so older phones and school laptops stay smooth too.',
+      'Everyone watching still sees exactly the same picture, pixel for pixel.',
+      'Play a round with 2 to 12 friends at ascoding11.com/sketchy.']},
     {date: '2026-12-17', version: '2.107', title: 'Golf Tour: sharper detail everywhere', kind: 'feature',
      cover: 'Rebuilt in detail', tags: ['Golf Tour', 'Graphics'], items: [
       'A new golfer: a real face, a knit polo with collar and buttons, creased trousers, saddle shoes and hands that grip the club.',
@@ -588,7 +609,7 @@
       'Online wins and knockouts go on the Leaderboards.']},
     {date: '2026-12-10', version: '2.53', title: 'New game: Sketchy', kind: 'game',
      games: ['Sketchy'], img: 'm/thumbs/sketchy.jpg', tags: ['Sketchy', 'Drawing', 'Online'], items: [
-      'Sketchy is a drawing and guessing party game for 2 to 12 players: take turns drawing a word while everyone else guesses in the chat.',
+      'Scribble Live is a drawing and guessing party game for 2 to 12 players: take turns drawing a word while everyone else guesses in the chat.',
       'Guess fast for more points. You\'re told when you\'re close, and letters show up as hints as time runs out.',
       '1,000 words in 16 topics. Play them all, or make a private room and pick only the topics you want, or add your own words.',
       'Press Play! to join a public room, or create a private room and send friends the invite link.',

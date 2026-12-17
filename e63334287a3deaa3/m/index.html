@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261215a"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
+<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261217a"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
 <script src="/e63334287a3deaa3/feedback.js" defer></script>
 <script src="/e63334287a3deaa3/archive.js" defer></script> <!-- the Archive tab's list, from feedback.js's ARCHIVED (archive.js) -->
 <script src="/e63334287a3deaa3/news.js?v=20261210b" defer></script>
@@ -34,7 +34,7 @@
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
 <script src="/e63334287a3deaa3/layout.js?v=20261215a" defer></script>
-<script src="/e63334287a3deaa3/gamesearch.js" defer></script>
+<script src="/e63334287a3deaa3/gamesearch.js?v=20261217a" defer></script>
 <script src="/e63334287a3deaa3/newest.js" defer></script> <!-- which games go in the New tab, from What's new (newest.js) -->
 <script src="/e63334287a3deaa3/door.js" defer></script> <!-- the secret door to the admin page (see door.js) -->
 <style>
@@ -194,7 +194,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   <iframe id="frame" title="Game" allow="fullscreen; autoplay; gamepad; clipboard-write; web-share" allowfullscreen></iframe>
 </div>
 
-<script src="/e63334287a3deaa3/tabs.js?v=20261210c"></script> <!-- the bar of tabs (kit.css has its look) -->
+<script src="/e63334287a3deaa3/tabs.js?v=20261217a"></script> <!-- the bar of tabs (kit.css has its look) -->
 <script>
 (function(){
   // land: plays best with the phone turned sideways
@@ -417,7 +417,9 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   $('count').textContent=total+' games · made for touch';
   // The game types as tabs, most played first, like the Back Room page: one bar (kit.css, tabs.js) with the type's
   // icon, name and number of games. One type shows at a time; the pick is remembered between visits (localStorage
-  // m:tab) and #tab=<type> opens a type straight away (#tab=puzzles). The list (#lists) is the tab panel.
+  // m:tab) and #tab=<type> opens a type straight away (#tab=puzzles). The list (#lists) is the tab panel. Swiping
+  // sideways on a type's games goes to the next or previous type (tabs.js): the list moves, and any of the open type's
+  // rows Edit layout has put outside it.
   var ICON={favs:'<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/>',new:'<path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',cars:'<path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/>',
     shooters:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 1.8v4.4M12 17.8v4.4M1.8 12h4.4M17.8 12h4.4"/>',
     parkour:'<circle cx="15.5" cy="4.5" r="2"/><path d="M9.5 9.2l4.2-1.7 2.6 3.6 3 1.2"/><path d="M13.7 7.5l-2.2 6.3 3.6 2.6-.9 5.1"/><path d="M11.5 13.8l-3.3 2.4-3.4-.9"/><path d="M9.5 9.2L7 12"/>',
@@ -446,7 +448,7 @@ body .wrap > :is(#hotnow,#climbing,#playingnow,#party,#online):has(~ :is(#climbi
   // Favorites first whenever the player has some; with none, the first game type (an empty tab is no way to start)
   var startMode=favGrid.children.length?'favs':modeOrder.filter(function(m){return m!=='favs'&&m!=='new'})[0];   // New isn't where the page starts
   if(startMode==='favs')store.set('m:tab','favs');else if(store.get('m:tab')==='favs')try{localStorage.removeItem('m:tab')}catch(e){}
-  var tabs=window.BRTabs?BRTabs.init(gnav,{key:'m:tab',hash:true,def:startMode,show:showMode}):null;
+  var tabs=window.BRTabs?BRTabs.init(gnav,{key:'m:tab',hash:true,def:startMode,show:showMode,panels:function(){return [$('lists')].concat(Array.prototype.slice.call(document.querySelectorAll('.wrap > [data-mode]:not(.m-off)')))}}):null;
   if(!tabs)showMode(startMode);
   // Edit layout (layout.js) clones a type's heading when its rows are split up: give a new copy the open tab's state
   if(window.MutationObserver)new MutationObserver(function(ms){

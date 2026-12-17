@@ -593,14 +593,22 @@ function parseOps(D){
 const cv=$('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
 const Paint={
   str:'',ops:[],oi:0,pi:0,
-  reset(){this.str='';this.ops=[];this.oi=0;this.pi=0;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H)},
+  // fix: the ops of str up to its last ';' (cut), which never change while the picture only grows, so each update
+  // parses just the new tail instead of the whole picture (which made drawing slower and slower as it filled up)
+  fix:[],cut:0,
+  reset(){this.str='';this.ops=[];this.oi=0;this.pi=0;this.fix=[];this.cut=0;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H)},
   // set the picture to D; instant draws all of it now (a late joiner, an undo), otherwise step() draws it over a few frames
   set(D,instant){
     if(D===this.str)return;
     if(!D.startsWith(this.str)){this.reset();instant=true}
-    this.str=D;this.ops=parseOps(D);
-    if(this.oi>this.ops.length){this.reset();this.str=D;this.ops=parseOps(D);instant=true}
+    this.parse(D);
+    if(this.oi>this.ops.length){this.reset();this.parse(D);instant=true}
     if(instant)this.step(Infinity);
+  },
+  parse(D){
+    const nc=D.lastIndexOf(';')+1;
+    if(nc>this.cut){for(const o of parseOps(D.slice(this.cut,nc)))this.fix.push(o);this.cut=nc}
+    this.str=D;this.ops=nc<D.length?this.fix.concat(parseOps(D.slice(nc))):this.fix.slice();
   },
   pending(){let n=0;for(let i=this.oi;i<this.ops.length;i++){const o=this.ops[i];n+=o.t==='F'?10:(o.pts.length/2-(i===this.oi?this.pi:0))}return n},
   step(budget){
@@ -652,30 +660,32 @@ function floodFill(x0,y0,hex){
 //  Drawing (the artist's side)
 // =====================================================================
 const Pen={
-  tool:'brush',col:13,size:1,ops:[],live:'',lx:0,ly:0,down:false,pid:null,sentT:0,sendTimer:0,dirty:false,full:false,
-  D(){return this.ops.join('')+this.live},
+  tool:'brush',col:13,size:1,ops:[],done:'',live:'',lx:0,ly:0,down:false,pid:null,sentT:0,sendTimer:0,dirty:false,full:false,
+  D(){return this.done+this.live},   // done is ops.join(''), kept up to date by redo()
+  redo(){this.done=this.ops.join('')},
   canDraw(){return G.rs&&G.rs.ph==='draw'&&G.rs.dr===Net.uid&&Net.refs},
   begin(x,y){
     if(this.D().length>MAX_D-200){if(!this.full)toast('The picture is full. Undo or clear to draw more.');this.full=true;return false}
     this.full=false;
-    if(this.tool==='fill'){this.ops.push('F'+B64[this.col]+e2(x)+e2(y)+';');this.changed(true);return false}
+    if(this.tool==='fill'){this.ops.push('F'+B64[this.col]+e2(x)+e2(y)+';');this.redo();this.changed(true);return false}
     const c=this.tool==='eraser'?0:this.col;
     this.live='S'+B64[c]+B64[this.size]+e2(x)+e2(y);this.lx=x;this.ly=y;this.down=true;this.changed();return true;
   },
-  move(x,y){
-    if(!this.down)return;
+  // quiet: don't redraw yet (the pointer handler adds all of an event's points, then redraws once)
+  move(x,y,quiet){
+    if(!this.down)return false;
     let dx=x-this.lx,dy=y-this.ly;const dist=Math.hypot(dx,dy);
-    if(dist<(SIZES[this.size]>12?3:2))return;
-    if(this.live.length>MAX_D/2){this.end();this.begin(x,y);return}
+    if(dist<(SIZES[this.size]>12?3:2))return false;
+    if(this.live.length>MAX_D/2){this.end();this.begin(x,y);return false}
     const steps=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/31);
     let px=this.lx,py=this.ly;
     for(let s=1;s<=steps;s++){const nx=Math.round(this.lx+dx*s/steps),ny=Math.round(this.ly+dy*s/steps);this.live+=B64[nx-px+32]+B64[ny-py+32];px=nx;py=ny}
-    this.lx=x;this.ly=y;this.changed();
+    this.lx=x;this.ly=y;if(!quiet)this.changed();return true;
   },
-  end(){if(!this.down)return;this.down=false;this.ops.push(this.live+';');this.live='';this.changed(true)},
-  undo(){if(this.down||!this.ops.length)return;this.ops.pop();this.changed(true)},
-  clear(){if(this.down)this.end();if(!this.ops.length)return;this.ops=[];this.changed(true)},
-  resetFor(){this.ops=[];this.live='';this.down=false;this.full=false},
+  end(){if(!this.down)return;this.down=false;this.ops.push(this.live+';');this.live='';this.redo();this.changed(true)},
+  undo(){if(this.down||!this.ops.length)return;this.ops.pop();this.redo();this.changed(true)},
+  clear(){if(this.down)this.end();if(!this.ops.length)return;this.ops=[];this.redo();this.changed(true)},
+  resetFor(){this.ops=[];this.done='';this.live='';this.down=false;this.full=false},
   changed(now){
     Paint.set(this.D(),false);Paint.step(Infinity);
     this.dirty=true;
@@ -705,7 +715,9 @@ cv.addEventListener('pointermove',e=>{
   if(!Pen.down||e.pointerId!==Pen.pid)return;
   if(!Pen.canDraw()){Pen.end();return}
   const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
-  for(const ev of (evs.length?evs:[e])){const [x,y]=canvasXY(ev);Pen.move(x,y)}
+  let moved=false;
+  for(const ev of (evs.length?evs:[e])){const [x,y]=canvasXY(ev);if(Pen.move(x,y,true))moved=true}
+  if(moved&&Pen.down)Pen.changed();
 });
 const penUp=e=>{if(Pen.down&&e.pointerId===Pen.pid)Pen.end()};
 cv.addEventListener('pointerup',penUp);cv.addEventListener('pointercancel',penUp);cv.addEventListener('lostpointercapture',penUp);

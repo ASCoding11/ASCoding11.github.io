@@ -30,8 +30,8 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(i.n === T.maxBuy(4, D.SHAFT.G, 1, 1e6, D.MAXL - 1) && i.cost <= 1e6, 'Max buys what the cash covers');
   const before = c.S.cash, n = c.buyUp(0, 'shaft', 0, 10);
   ok(n === 10 && c.S.mines[0].shafts[0].L === 11 && near(before - c.S.cash, T.bulk(4, D.SHAFT.G, 1, 10)), 'buyUp adds levels and charges exactly');
-  ok(near(c.rateAt(0, 0, 9), 9) && near(c.rateAt(0, 0, 10), 20) && near(c.rateAt(0, 0, 25), 100), 'output is level x 2^milestones (10 and 25 double)');
-  ok(near(c.rateAt(0, 1, 1), D.SHAFT.PG) && near(c.rateAt(1, 0, 1), D.MINES[1].mult), 'deeper shafts and later mines are worth more');
+  ok(near(c.rateAt(0, 0, 9), 9 * D.SHAFT.P0) && near(c.rateAt(0, 0, 10), 20 * D.SHAFT.P0) && near(c.rateAt(0, 0, 25), 100 * D.SHAFT.P0), 'output is level x 2^milestones (10 and 25 double)');
+  ok(near(c.rateAt(0, 1, 1), D.SHAFT.PG * D.SHAFT.P0) && near(c.rateAt(1, 0, 1), D.MINES[1].mult * D.SHAFT.P0), 'deeper shafts and later mines are worth more');
   ok(c.miners(1) === 1 && c.miners(10) === 2 && c.miners(200) === 6 && c.wagons(25) === 3, 'miners and wagons join at their levels');
   const L0 = c.S.mines[0].lift.L; c.buyUp(0, 'lift', 0, 1); c.buyUp(0, 'yard', 0, 1);
   ok(c.S.mines[0].lift.L === L0 + 1 && c.S.mines[0].yard.L === 2, 'lift and minecart level up');
@@ -402,7 +402,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(ev.mgr0m0 >= 15 && ev.mgr0m0 <= 60, 'the first manager is bought within 15-60 s');
   ok(ev.liftBoss0 < 180 && ev.yardBoss0 < 240, 'the lift operator and minecart driver come in the first few minutes');
   ok(ev.yardUp < 30 && ev.liftUp < 60, 'the slow minecart and lift are the first things holding the mine back (their first upgrades come early)');
-  ok(ev.s2m0 < 180 && ev.s2m0 > 60, 'shaft 2 between 1 and 3 minutes');
+  ok(ev.s2m0 < 240 && ev.s2m0 > 90, 'shaft 2 between 1.5 and 4 minutes');
   ok(ev.s6m0 > 20 * 60, 'shaft 6 takes more than 20 minutes');
   const gaps = [ev.s3m0 - ev.s2m0, ev.s4m0 - ev.s3m0, ev.s5m0 - ev.s4m0, ev.s6m0 - ev.s5m0];
   // shafts 2 to 5 come before Ruby Ridge; once it opens its money makes Sunny Hollow's last shafts cheap, so shaft 6 is not held to the trend
@@ -504,12 +504,13 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   s.S.mines[1].shafts[0].L = 30; s.S.mines[1].lift.L = 20; s.S.mines[1].yard.L = 20; ok(s.mineShares()[1] > 0.9, 'a new mine at a modest level earns over 90% of the money');
 }
 
-// ---- the long game: a bot plays six 20-minute runs, cashing in after each and spending its Stars on powers.
+// ---- the long game: a bot plays six 20-minute runs (stretched by 1 / SHAFT.P0, the pace: at 0.85 a run is 23.5 min), cashing in after each and spending its Stars on powers.
 // Every run must go clearly further than the one before, each new mine must take over the income, and the deep
 // mines must arrive one at a time instead of all at once.
 {
   let seed = 4242; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const c = MLCore.create(null, { random: rng }), S = c.S; let t = 0, runStart = 0, run = 1;
+  const RUN = 1200 / D.SHAFT.P0, MIN = 60 / D.SHAFT.P0;    // a run, and "a minute", at the game's pace
   const opened = {}, took = {}, runs = [];
   c.on(e => { if (e.k === 'mine') { opened[run + ':' + e.m] = t - runStart; if (took[e.m] == null) took[e.m] = { run, at: t }; } });
   let tapT = 0, dT = 0;
@@ -537,9 +538,9 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
           if (!best || !c.buyUp(m, best[0], best[1], 1)) break;
         }
       });
-      for (const m in took) if (took[m].share == null && t - took[m].at >= 300) took[m].share = c.mineShares()[m];
+      for (const m in took) if (took[m].share == null && t - took[m].at >= 5 * MIN) took[m].share = c.mineShares()[m];
     }
-    if (t - runStart >= 1200) {
+    if (t - runStart >= RUN) {
       const sh = c.mineShares(), top = S.mines.reduce((a, M, m) => (M.open ? m : a), 0);
       runs.push({ earn: S.runEarn, gain: c.starGainMult(), ready: c.starReady(), mines: top + 1, topShare: sh[top], shafts: S.mines.map(M => M.shafts.length) });
       c.prestige(); run++; runStart = t;
@@ -551,7 +552,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(runs[0].earn > 5e7 && runs[0].gain >= 1.8 && runs[0].ready, 'a first 20-minute run is worth about x2 income, and the game says so');
   ok(runs.every((r, k) => k === 0 || r.earn > runs[k - 1].earn * 100), 'every run earns over 100 times the one before');
   ok(runs.every(r => r.gain >= 1.5 && r.gain < 8), 'each cash-in multiplies income by 1.5 to 8: a clear step, never a leap to the end');
-  ok(opened['2:1'] < 1200 && opened['3:1'] < opened['2:1'] / 2 && opened['4:1'] < opened['3:1'] / 2 && opened['4:1'] < 60, 'Ruby Ridge comes at least twice as fast each run, and inside a minute by run 4');
+  ok(opened['2:1'] < RUN && opened['3:1'] < opened['2:1'] / 2 && opened['4:1'] < opened['3:1'] / 2 && opened['4:1'] < MIN, 'Ruby Ridge comes at least twice as fast each run, and inside a minute by run 4');
   ok(runs.every((r, k) => k === 0 || r.mines >= runs[k - 1].mines) && runs.every((r, k) => k === 0 || r.mines <= runs[k - 1].mines + 1), 'at most one new mine per run');
   ok(took[3] && took[3].run >= 4 && took[3].run <= 6 && !took[5], 'Cinder Gorge opens around run 5; Prism Deep is still far off after six');
   ok([1, 2, 3].every(m => took[m] && took[m].share > (m === 1 ? 0.5 : 0.75)), 'five minutes after it opens, a new mine already earns most of the money (over three quarters from Frostfang on)');
