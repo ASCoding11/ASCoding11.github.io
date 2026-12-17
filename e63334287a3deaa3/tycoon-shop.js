@@ -84,7 +84,9 @@
     { id: 'crew3', name: 'Extra Hands III', rbx: 199, ico: 'crew', desc: 'One more of every helper on top of that.' },
     { id: 'mega', name: 'Mega Profits', rbx: 799, ico: 'x2', desc: 'Another 2x on every sale. With 2x Profits, that is 4x.' }
   ];
-  Object.keys(PASSES).forEach(function (g) { PASSES[g] = PASSES[g].concat(SHARED); });
+  // Each game gets its own copy of the shared passes, so a live price change for one game's pass (reprice, below) stays in
+  // that game.
+  Object.keys(PASSES).forEach(function (g) { PASSES[g] = PASSES[g].concat(SHARED.map(function (x) { var c = {}; for (var k in x) c[k] = x[k]; return c; })); });
 
   var PRODUCTS = [
     { id: 'cash5', name: 'Cash Bag', rbx: 25, ico: 'cash', cash: 5, desc: '5 minutes of your income, now.' },
@@ -106,7 +108,21 @@
   function priced(it) { it.usd = Math.round(it.rbx * ROBUX_USD * SCALE * 100) / 100; var m = usdToMangos(it.usd); if (m % MPE === 0 && it.usd >= 0.99) it.em = m / MPE; else it.mg = m; }
   Object.keys(PASSES).forEach(function (g) { PASSES[g].forEach(priced); });
   PRODUCTS.forEach(priced);
-  var CATALOG = { usdToMangos: usdToMangos, MPE: MPE, GAMES: GAMES, PASSES: PASSES, PRODUCTS: PRODUCTS };
+  // Live prices from the admin page's Pricing tab (functions/_prices.js): the wallet's state carries the changes in force,
+  // in dollars: 'ty:<game>:<pass>' for one game's pass, 'ty:<product>' for a product in every game. Anything without one
+  // goes back to its price above.
+  function reprice(O) {
+    var u = O && typeof O === 'object' && O.k === 'prices' && O.usd && typeof O.usd === 'object' ? O.usd : {};
+    function set(it, usd) {
+      delete it.em; delete it.mg;
+      if (typeof usd !== 'number' || !(usd > 0)) return priced(it);
+      it.usd = usd; var m = usdToMangos(usd); if (m % MPE === 0 && usd >= 0.99) it.em = m / MPE; else it.mg = m;
+    }
+    Object.keys(PASSES).forEach(function (g) { PASSES[g].forEach(function (it) { set(it, Object.prototype.hasOwnProperty.call(u, 'ty:' + g + ':' + it.id) ? u['ty:' + g + ':' + it.id] : null); }); });
+    PRODUCTS.forEach(function (it) { set(it, Object.prototype.hasOwnProperty.call(u, 'ty:' + it.id) ? u['ty:' + it.id] : null); });
+  }
+  // reprice(O): the live prices O (or null) on every pass and product above (the admin page's Pricing tab uses it too).
+  var CATALOG = { usdToMangos: usdToMangos, MPE: MPE, GAMES: GAMES, PASSES: PASSES, PRODUCTS: PRODUCTS, reprice: reprice };
 
   var api = window.TycoonShop = { CATALOG: CATALOG };
   if (!window.document || !document.createElement || !window.localStorage || /^build$/.test((window.location || {}).hostname)) return;   // server-data.js reads CATALOG only
@@ -164,6 +180,7 @@
   }
   function adopt(st) {
     if (!st || typeof st.balance !== 'number') return;
+    if (Object.prototype.hasOwnProperty.call(st, 'prices')) reprice(st.prices);
     SV.ready = true; SV.signedIn = true; SV.closed = false; SV.error = '';
     SV.balance = st.balance; SV.captain = !!st.captain; SV.test = !!st.test;
     SV.owned = Array.isArray(st.owned) ? st.owned.filter(function (x) { return typeof x === 'string' && x.indexOf('ty:') === 0; }) : [];
@@ -363,14 +380,17 @@
     var parts = k.split(':'), what = parts[1], isPass = parts[0] === 'pass', item = isPass ? passOf(G.game, what) : prodOf(what);
     if (!item) return;
     busy = true; render(); msg(L('Buying…'));
-    call('wallet/tycoon', { game: G.game, what: what, req: rid() }).then(function (d) {
+    // expect: the price shown; if an owner has raised it since, nothing is charged and the new prices come back (409 price).
+    call('wallet/tycoon', { game: G.game, what: what, req: rid(), expect: mangosOf(item) }).then(function (d) {
       busy = false;
       if (d.state) adopt(d.state);                       // passes switch on and the grant is applied and claimed in adopt()
       if (isPass) say(L('{n} is yours', { n: L(item.name) }));
       if (q) { close(); try { q.fn && q.fn(); } catch (e) {} return; }   // instant buy: the cash is in, so the game finishes the purchase
       msg(L('Done. Thanks for supporting the site!'));
     }, function (e) {
-      busy = false; render();
+      busy = false;
+      if (e.reason === 'price' && e.data && Object.prototype.hasOwnProperty.call(e.data, 'prices')) reprice(e.data.prices);
+      render();
       if (e.reason === 'funds') msg(L(q ? 'You need {n} more.' : 'You need {n} more. Get emeralds below.', { n: balStr((e.data && e.data.need) || 0) }), true);
       else if (e.reason === 'signin') { SV.signedIn = false; render(); }
       else msg(e.message, true);

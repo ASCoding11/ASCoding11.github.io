@@ -234,6 +234,20 @@ These are already in dollars and unchanged:
 
 ## Changing a price
 
+There are two ways. A change made on the admin page wins over the code until it's removed there.
+
+**Live, on the admin page's Pricing tab** (`d06440218d1813a3/pricing.js`; the admin page in `README.md` has the details). No new version of the site is needed.
+- It shows every price: the scale, each currency's smallest pack, every game's rows (five amounts in that game's own currency), every item, Golf Tour's XP packs, every tycoon pass and product, and what each pack comes to.
+- It changes any of those. An item or product gets a store price ($0.49 to $49.99); a tycoon pass or product gets any price from $0.01 to $200, in whole cents.
+- It can't change the chest, the duplicate refund or the emerald packs (Stripe's prices); those stay in the code.
+- **Save** signs the list of changes with the admin key. The server (`functions/_prices.js`) checks it and keeps it in Firestore `prices/live`, and every save in `prices_log`, which the tab's History lists (Load brings one back).
+- The wallet charges the new prices within 15 seconds, and the shop, lockers and tycoon games show them, because they come with every wallet state.
+- A purchase sends the price the page showed, and the server never charges more than that. If the price went up, the server refuses ("The price just changed"), and the page then shows the new price.
+- To undo a change, press Reset on its row, or the item's "By its row", or "Back to the code's prices", then Save.
+
+**In the code** (a new version of the site):
+
 1. Change the row: a game's slot in `PRICEBOOK` (or `BENCH` for a currency, `PRICE_SCALE` for everything) in `cosmetics.js`; a game that only has back-end items keeps its rows in its own `shop/catalog/<game>.js` (`prices`), and its products there too (`products`: Golf Tour's XP packs); a tycoon item's `rbx` (or `SCALE`) in `tycoon-shop.js`; `CHEST_USD` for the chest.
 2. Run `node e63334287a3deaa3/shop/tools/server-data.js`. It refuses an item priced at or under the 48-mango duplicate refund, a pack that isn't the sum of its items, and anything else that would let mangos be made.
 3. Commit `functions/_catalog.js` too. The server only charges what that file lists.
+4. If the admin page has a change in force for that price, it still wins: the Pricing tab's "Not the code's price" filter lists every price the admin page changes.

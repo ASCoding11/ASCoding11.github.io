@@ -207,6 +207,50 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 .eng-tbl summary{cursor:pointer;color:var(--ink-2);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .eng-tbl td,.eng-tbl th{padding:4px 8px;font-variant-numeric:tabular-nums}
 .empty-l{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--ink-2);text-align:center}
+/* Pricing (pricing.js): a sticky bar with the unsaved changes and Save; boxes and price lists; amber marks a change not saved yet. */
+.pz-bar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#121e2b}
+.pz-bar.on{border-color:#fcd34d}
+.pz-n{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+.pz-fx{flex:1 1 240px;min-width:0;font-size:13.5px;color:var(--ink-2)}
+.sm.pz-save:not([disabled]){color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.pz input[type=text]{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px;width:100%;min-width:0}
+.pz input[type=text]:focus,.pz select:focus{outline:2px solid var(--accent);outline-offset:0}
+.pz input[aria-invalid="true"]{border-color:var(--down);box-shadow:0 0 0 1px var(--down)}
+.pz input::placeholder{color:rgba(195,206,219,.42)}
+.pz-t input[type=text]{min-width:6em}
+.pz select{font-family:var(--body);font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px;max-width:100%}
+.pz .filters input.pz-scale{width:7em}
+.pz-usd{display:flex;align-items:center;gap:4px;font-family:var(--mono);color:var(--ink-2)}
+.pz-usd input[type=text]{width:7.5em}
+.pz-nm{font-weight:600;color:var(--ink)}
+.pz small.pz-id{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-2);overflow-wrap:anywhere}
+.pz-dim{font-size:13px;color:var(--ink-2)}
+.pz-was{display:block;font-size:12px;color:#fcd34d;min-height:0}
+.pz-was:empty{display:none}
+.pz-out{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.pz-h3{margin:16px 0 4px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.pz-rows{display:grid;gap:10px}
+.pz-row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel-2);min-width:0}
+.pz-row.pz-set{border-color:var(--accent)}
+.pz-row.pz-uns,.card.pz-uns{box-shadow:inset 3px 0 0 #fcd34d}
+.pz-rh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}
+.pz-rh small.pz-id{display:inline}
+.pz-rh .sm{margin-left:auto;min-height:32px;padding:4px 10px}
+.pz-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pz-cell{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pz-rar{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.pz-t td{vertical-align:middle}
+.pz-t tr.pz-set td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.pz-t tr.pz-uns td:first-child{box-shadow:inset 3px 0 0 #fcd34d}
+.pz-t td .badge{display:inline-block;margin-top:4px}
+.pz-t .sm{min-height:32px;padding:4px 10px}
+.pz-items select{min-width:10.5em}
+.pz-fixed{margin:0 0 12px;padding-left:18px;color:var(--ink-2);font-size:14px;display:grid;gap:6px}
+.pz-fixed b{color:var(--ink);font-weight:600}
+.pz details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin:0 0 8px}
+.pz .item.pz-h{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.pz .item.pz-h .meta{flex:0 1 auto}
+.pz .item.pz-h p{flex:1 1 220px;margin:0}
 @media (max-width:600px){
   header{padding:26px 0 18px}
   .filters label{flex:1 1 40%}
@@ -219,6 +263,11 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   .act{max-width:none}.actl{max-width:none}
   th,td{padding:8px 6px}
   .item{padding:12px}
+  .pz-cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pz-bar{gap:6px 8px;padding:8px 10px}
+  .pz-n{flex:1 1 auto}
+  .pz-fx{order:5;flex-basis:100%;font-size:12.5px}
+  .pz-items select{min-width:0;max-width:9.5em}
 }
 </style>
 </head>
@@ -262,6 +311,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
         <button type="button" role="tab" id="t-chat" aria-controls="p-chat" data-tab="chat">Chat</button>
         <button type="button" role="tab" id="t-fb" aria-controls="p-fb" data-tab="fb">Feedback</button>
         <button type="button" role="tab" id="t-aisles" aria-controls="p-aisles" data-tab="aisles">Aisles</button>
+        <button type="button" role="tab" id="t-prices" aria-controls="p-prices" data-tab="prices">Pricing</button>
       </div>
 
       <!-- Stats: the Leaderboards' data (rooms/lb-all/players, written by stats.js inside each game), one read, checked like leaderboard.js. -->
@@ -381,6 +431,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 
       <!-- Aisles (aisles.js): every Aisle, and Remove for an Aisle with a bad name (Captains only, signed with the admin key). -->
       <div role="tabpanel" id="p-aisles" aria-labelledby="t-aisles" hidden></div>
+
+      <!-- Pricing (pricing.js): every price in the shop and live changes to them (saved on the server, signed with the admin key). -->
+      <div role="tabpanel" id="p-prices" aria-labelledby="t-prices" hidden></div>
     </div>
   </section>
 </div>
@@ -395,6 +448,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 <script src="/e63334287a3deaa3/adminkey.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script>
 <script src="/e63334287a3deaa3/aisles.js" data-admin></script>
+<script src="pricing.js"></script>
 <script>
 (function(){
   'use strict';
@@ -543,11 +597,11 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   };
 
   // ---------- Tabs ----------
-  var TABS=['stats','players','chat','fb','aisles'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
+  var TABS=['stats','players','chat','fb','aisles','prices'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
   function showTab(t){
     tab=t;store('bra:tab',t);
     TABS.forEach(function(x){var b=$('t-'+x),on=x===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$('p-'+x).hidden=!on});
-    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles})[t]()}
+    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles,prices:loadPrices})[t]()}
   }
   document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
   document.querySelector('.tabs').addEventListener('keydown',function(e){
@@ -560,6 +614,12 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     var A=window.BackRoomAisles;if(!A||!A.admin){$('p-aisles').textContent='Couldn\'t load aisles.js.';return}
     A.admin($('p-aisles'),{boot:function(){return boot().then(function(u){return {db:rtdb,uid:u}})},now:Date.now.bind(Date),
       sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to remove or put back an Aisle.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
+  }
+
+  // ================= Pricing (pricing.js draws the tab; a save is signed here with the admin key) =================
+  function loadPrices(){
+    var P=window.BackRoomPricing;if(!P||!P.admin){$('p-prices').textContent='Couldn\'t load pricing.js.';return}
+    P.admin($('p-prices'),{sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to save prices.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
   }
 
   // ================= Stats =================

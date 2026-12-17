@@ -147,6 +147,15 @@
     return best;
   }
   var RARITY_IX = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4 };
+  // Live prices: changes an owner made on the admin page's Pricing tab, without a new version of the site (the format is in
+  // functions/_prices.js). The server charges them and sends them with the wallet's state; wallet.js hands them to
+  // setPrices() (below), and every price here follows: rows, single items, currencies, the scale, packs and products.
+  // null: the prices written in this file.
+  var LIVE = null;
+  function own(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
+  function liveUsd(k) { return LIVE && own(LIVE.usd, k) && typeof LIVE.usd[k] === 'number' ? LIVE.usd[k] : null; }
+  function liveBench(k) { return LIVE && own(LIVE.bench, k) ? { n: LIVE.bench[k][0], usd: LIVE.bench[k][1] } : BENCH[k]; }
+  function liveScale() { return LIVE && typeof LIVE.scale === 'number' ? LIVE.scale : PRICE_SCALE; }
   // [common, uncommon, rare, epic, legendary] in the game's bench currency. Real games rarely sell anything "common", so
   // a common row usually starts at the real game's cheapest tier.
   var PRICEBOOK = {
@@ -251,20 +260,23 @@
     'turbo-trail': { like: 'Roblox speedrun obbies', bench: 'robux', slots: { outfit: [99, 199, 349, 499, 799], cheer: [49, 99, 199, 299, 499] } },
     escapade: { like: 'Roblox escape obbies', bench: 'robux', slots: { outfit: [99, 199, 349, 499, 799], cheer: [49, 99, 199, 299, 499] } }
   };
-  // The price row for one slot of one game: { bench, amounts: [5] }, or null when the game has none.
+  // The price row for one slot of one game: { bench, amounts: [5] }, or null when the game has none. A live change to the
+  // row ('game:slot', or 'game:*' for the row of any other slot) replaces its amounts.
   function priceRow(game, slot) {
     var g = PRICEBOOK[game]; if (!g || !g.slots) return null;
-    var row = g.slots[slot] || g.slots['*']; if (!row) return null;
-    var bench = typeof row[5] === 'string' ? row[5] : g.bench;
-    return BENCH[bench] ? { bench: bench, amounts: row.slice(0, 5) } : null;
+    var key = g.slots[slot] ? slot : '*', row = g.slots[key]; if (!row) return null;
+    var bench = typeof row[5] === 'string' ? row[5] : g.bench, o = LIVE && own(LIVE.rows, game + ':' + key) ? LIVE.rows[game + ':' + key] : null;
+    return BENCH[bench] ? { bench: bench, amounts: (o || row).slice(0, 5) } : null;
   }
-  // An item's price in dollars: skins and accessories by the locker's rows, game items by their game's. An item without
-  // a row of its own (server-data.js refuses to write a catalogue with one) costs what a locker skin of its rarity costs.
+  // An item's price in dollars: its own live price if it has one; otherwise skins and accessories by the locker's rows, game
+  // items by their game's. An item without a row of its own (server-data.js refuses to write a catalogue with one) costs
+  // what a locker skin of its rarity costs.
   function priceUsd(it) {
     var ix = it ? RARITY_IX[it.rarity] : null; if (ix == null) return 0;
+    var o = it.id ? liveUsd('item:' + it.id) : null; if (o !== null) return o;
     var row = (it.game ? priceRow(it.game, it.slot) : priceRow('locker', it.slot || 'skin')) || priceRow('locker', 'skin');
-    var b = BENCH[row.bench];
-    return snapUsd(row.amounts[ix] * b.usd / b.n * PRICE_SCALE);
+    var b = liveBench(row.bench);
+    return snapUsd(row.amounts[ix] * b.usd / b.n * liveScale());
   }
   function itemPrice(it) { return usdToMangos(priceUsd(it)); }
   // A locker skin's price by rarity, in dollars and in whole mangos (what the shop's price note and the chest's odds
@@ -2758,7 +2770,7 @@
   // Every item of one game, on sale or not (the back end's view; gameItems() above lists only what is on sale).
   function catalogItems(game, slot) { return GAME_ITEMS.concat(SOON_ITEMS).filter(function (it) { return it.game === game && (!slot || it.slot === slot); }); }
   // A product's price (see `products` above): its amount in its currency, in dollars on the LADDER like an item's, then mangos.
-  function productUsd(p) { var b = BENCH[p.bench]; return snapUsd(p.amount * b.usd / b.n * PRICE_SCALE); }
+  function productUsd(p) { var o = liveUsd('pr:' + p.game + ':' + p.id); if (o !== null) return o; var b = liveBench(p.bench); return snapUsd(p.amount * b.usd / b.n * liveScale()); }
   function productPrice(p) { return usdToMangos(productUsd(p)); }
   function catalogProducts(game) { var B = BACKEND[game]; return B ? B.products.slice() : []; }
 
@@ -2853,6 +2865,19 @@
       ONE[id] = { id: id, kind: 'one', game: it.game, name: it.name, desc: it.desc, price: itemPrice(it), contents: c };
     }
     return ONE[id];
+  }
+  // Live prices (see LIVE above): O as the server sends it (the wallet's state.prices), or null for the prices written here.
+  // Works every price out again (PRICE, PRICE_USD, packs, single items) and tells the page with a 'backroom:prices' event.
+  // -> true when anything changed.
+  function setPrices(O) {
+    var next = O && typeof O === 'object' && O.k === 'prices' && O.v === 1 ? O : null;
+    if (JSON.stringify(next) === JSON.stringify(LIVE)) return false;
+    LIVE = next;
+    Object.keys(RARITY_IX).forEach(function (r) { PRICE_USD[r] = priceUsd({ rarity: r }); PRICE[r] = usdToMangos(PRICE_USD[r]); });
+    PACKS.forEach(function (p) { var ids = p.contents.skins || p.contents.acc || p.contents.items; if (ids) p.price = sumPrice(ids); });
+    ONE = {};
+    try { document.dispatchEvent(new CustomEvent('backroom:prices')); } catch (e) {}
+    return true;
   }
 
   // ---------------- Random numbers ----------------
@@ -3606,6 +3631,8 @@
     PRICEBOOK: PRICEBOOK, BENCH: BENCH, LADDER: LADDER, PRICE_SCALE: PRICE_SCALE, priceRow: priceRow, priceUsd: priceUsd, itemPrice: itemPrice, snapUsd: snapUsd,
     SOON_ITEMS: SOON_ITEMS, SOON_BY_ID: SOON_BY_ID, BACKEND: BACKEND, catalogItems: catalogItems, addCatalog: addCatalog, nameColors: nameColors,
     catalogProducts: catalogProducts, productUsd: productUsd, productPrice: productPrice,
+    // Live prices from the admin page's Pricing tab (wallet.js passes the server's; see setPrices).
+    setPrices: setPrices, livePrices: function () { return LIVE; },
     grant: grant,
     equip: equip, unequip: unequip, equipped: equipped,
     preview: preview, buy: buy, _receive: receive, captain: cap,

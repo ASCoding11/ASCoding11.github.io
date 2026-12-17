@@ -1,8 +1,9 @@
 /*
  * The server wallet's copy of the shop's numbers, made from the browser files so the two can't drift apart.
  *
- *   node e63334287a3deaa3/shop/tools/server-data.js          writes functions/_catalog.js, _captains.js and _namefilter.js
- *   node e63334287a3deaa3/shop/tools/server-data.js --check  writes nothing; fails (exit 1) if either file is out of date
+ *   node e63334287a3deaa3/shop/tools/server-data.js          writes functions/_catalog.js, _captains.js, _namefilter.js and
+ *                                                  _adminkey.js, and e63334287a3deaa3/shop/catalog/files.json
+ *   node e63334287a3deaa3/shop/tools/server-data.js --check  writes nothing; fails (exit 1) if any of them is out of date
  *   node e63334287a3deaa3/shop/tools/server-data.js --prices [game]   writes nothing; checks everything, then prints each
  *                                                  game's price list (or one game's): dollars and mangos by rarity, per slot
  *
@@ -21,6 +22,11 @@
  *   tycoon-shop.js the tycoon games' passes and products and their prices in emeralds (CATALOG.TYCOON, in mangos)
  *   miles.js       OWNERS (captains: never charged, own everything, never paid rewards). Vice Captains are not included,
  *                  the same as captains.js.
+ *   adminkey.js    the admin key's public half (_adminkey.js), which the server checks the admin page's live price changes
+ *                  against (functions/_prices.js)
+ * It also gives the server the price book itself (CATALOG.PRICING, and each item's price-book row as ITEMS[id][6]), so a
+ * live price change made on the admin page's Pricing tab is worked out there exactly as cosmetics.js works it out, and
+ * lists the catalogue files (shop/catalog/files.json) for the Pricing tab, which can't list a folder itself.
  * The browser files are run in a sandbox the way a page runs them (no libraries); nothing else is read.
  */
 'use strict';
@@ -30,6 +36,8 @@ const BR = path.join(ROOT, 'e63334287a3deaa3');
 const OUT_CAT = path.join(ROOT, 'functions', '_catalog.js');
 const OUT_CAP = path.join(ROOT, 'functions', '_captains.js');
 const OUT_NF = path.join(ROOT, 'functions', '_namefilter.js');
+const OUT_KEY = path.join(ROOT, 'functions', '_adminkey.js');
+const OUT_FILES = path.join(BR, 'shop', 'catalog', 'files.json');
 
 // The word lists from /namefilter.js, as written there (ROT13): each `var NAME = <literal>` is evaluated on its own.
 function nameFilterData() {
@@ -88,8 +96,21 @@ function build() {
   const files = catalogFiles();
   files.forEach(f => { try { run(ctx, f); } catch (e) { throw new Error(f + ': ' + e.message); } });
   const items = {};
+  // The price book's rows, for the server (functions/_prices.js): ROWS[i] = [game ('locker' for the Back Room's skins and
+  // accessories), slot ('*' for a game's row for any other slot), currency (a BENCH key), [five amounts]].
+  const rows = [], rowIx = {};
+  Object.keys(C.PRICEBOOK).forEach(g => { const b = C.PRICEBOOK[g];
+    Object.keys(b.slots).forEach(sl => { const r = b.slots[sl]; rowIx[g + ':' + sl] = rows.length; rows.push([g, sl, typeof r[5] === 'string' ? r[5] : b.bench, r.slice(0, 5)]); }); });
+  // The row an item is priced by, the way cosmetics.js's priceUsd finds it: a game item by its game's row for its slot (or
+  // the game's '*' row), a skin or accessory by the locker's, and anything without one by the locker's skin row.
+  const rowOf = (it) => {
+    const g = it.game || 'locker', sl = it.game ? it.slot : (it.slot || 'skin'), b = C.PRICEBOOK[g];
+    const k = b && b.slots[sl] ? g + ':' + sl : b && b.slots['*'] ? g + ':*' : 'locker:skin';
+    return rowIx[k];
+  };
   // ITEMS: { id: [rarity, kind ('s' skin, 'a' accessory, 'g' game item), name, give ('free' / 'earned': never sold; ''
-  //          otherwise), price (whole mangos, from the price book), 1 when it is only on the back end (soon: not on sale)] }
+  //          otherwise), price (whole mangos, from the price book), 1 when it is only on the back end (soon: not on sale)
+  //          or 0, its price-book row (an index into PRICING.ROWS)] }
   const add = (it, kind, soon) => {
     const id = it.id;
     if (items[id]) throw new Error('two items share the id ' + id + ' (the server keeps one owned list for all of them)');
@@ -99,7 +120,13 @@ function build() {
     if (!(Number.isInteger(price) && price > C.DUP_REFUND && price <= 17 * 2000)) throw new Error(id + ': price ' + price + ' mangos is outside ' + (C.DUP_REFUND + 1) + ' to 34000');
     if (C.LADDER.indexOf(C.priceUsd(it)) < 0) throw new Error(id + ': $' + C.priceUsd(it) + ' is not a LADDER price');
     if (soon && it.give) throw new Error(id + ': a back-end item can\'t be a give item');
-    items[id] = [it.rarity, kind, it.name, it.give || '', price].concat(soon ? [1] : []);
+    const ri = rowOf(it);
+    if (ri === undefined) throw new Error(id + ': no price-book row');
+    const r = rows[ri], b = C.BENCH[r[2]];
+    // The server works a live price out from the row (functions/_prices.js); with no live changes it must come to this price.
+    if (W.usdToMangos(C.snapUsd(r[3][['common', 'uncommon', 'rare', 'epic', 'legendary'].indexOf(it.rarity)] * b.usd / b.n * C.PRICE_SCALE)) !== price)
+      throw new Error(id + ': its price-book row ' + r[0] + ':' + r[1] + ' doesn\'t give its price ' + price + ' (priceRow and rowOf in server-data.js disagree)');
+    items[id] = [it.rarity, kind, it.name, it.give || '', price, soon ? 1 : 0, ri];
   };
   C.SKINS.forEach(s => add(s, 's'));
   C.ACCESSORIES.forEach(a => add(a, 'a'));
@@ -178,7 +205,7 @@ function build() {
       const usd = C.productUsd(p), mg = C.productPrice(p);
       if (C.LADDER.indexOf(usd) < 0) throw new Error(g + ':' + p.id + ': $' + usd + ' is not a LADDER price');
       if (!(Number.isInteger(mg) && mg > C.DUP_REFUND && mg <= 17 * 2000)) throw new Error(g + ':' + p.id + ': price ' + mg + ' mangos is outside ' + (C.DUP_REFUND + 1) + ' to 34000');
-      products[g][p.id] = p.live ? { name: p.name, price: mg } : { name: p.name, price: mg, soon: 1 };
+      products[g][p.id] = Object.assign({ name: p.name, price: mg, amount: p.amount, bench: p.bench }, p.live ? {} : { soon: 1 });
     });
     const own = gameProducts(g), d = GAME_PRODUCTS[g], ids = own.packs.map(x => x && x.id);
     own.packs.forEach(x => {
@@ -202,7 +229,10 @@ function build() {
     PACKS: packs,
     EMERALDS: emeralds,
     TYCOON: tycoon,
-    PRODUCTS: products
+    PRODUCTS: products,
+    // The price book, so the server can work out a live price change (functions/_prices.js) the way cosmetics.js does:
+    // SCALE (PRICE_SCALE), LADDER (the store prices, in dollars), BENCH { currency: [n, dollars] } and ROWS (above).
+    PRICING: { SCALE: C.PRICE_SCALE, LADDER: C.LADDER.slice(), BENCH: Object.keys(C.BENCH).reduce((o, k) => { o[k] = [C.BENCH[k].n, C.BENCH[k].usd]; return o; }, {}), ROWS: rows }
   };
   C.RARITY.forEach(r => { if (!C.SKINS.some(s => s.rarity === r.id)) throw new Error('no skin is ' + r.id + ': a chest roll could not be paid out'); });
   // No purchase may pay back as much as it costs, or a loop of buys and gifts would make mangos from nothing: a
@@ -219,14 +249,24 @@ function build() {
   if (!owners.length) throw new Error('miles.js has no OWNERS');
 
   const head = '// GENERATED by e63334287a3deaa3/shop/tools/server-data.js: do not edit by hand. Run that script after changing ';
-  const catJs = head + 'cosmetics.js\n// or wallet.js, and commit this file; its --check fails while the two disagree. Read by functions/_wallet.js.\n' +
+  const catJs = head + 'cosmetics.js\n// or wallet.js, and commit this file; its --check fails while the two disagree. Read by functions/_wallet.js and _prices.js.\n' +
     'export const CATALOG = ' + JSON.stringify(cat, null, 1).replace(/\n\s*/g, ' ').replace(/\{ "/g, '{"') + ';\n';
   const nf = nameFilterData();
   const nfJs = head + "/namefilter.js's\n// word lists, and commit this file. ROT13 like namefilter.js. Read by functions/_wallet.js (cleanNote).\n" +
     'export const NAMEFILTER = ' + JSON.stringify(nf) + ';\n';
   const capJs = head + "miles.js's\n// OWNERS (the captains: never charged, own everything, never paid rewards), and commit this file.\n" +
     'export const OWNERS = ' + JSON.stringify(owners.slice()) + ';\n';
-  return { catJs, capJs, nfJs, cat, owners, C };
+  // The admin key's public half (adminkey.js): only the admin page, unlocked with the two codes, can sign with its private
+  // half, so the server takes a live price change only when this key checks its signature.
+  const kctx = sandbox();
+  run(kctx, 'adminkey.js');
+  const K = kctx.BackRoomAdminKey && kctx.BackRoomAdminKey.pub;
+  if (!K || K.kty !== 'EC' || K.crv !== 'P-256' || !/^[\w-]{43}$/.test(K.x || '') || !/^[\w-]{43}$/.test(K.y || '')) throw new Error('adminkey.js: pub must be a P-256 public key (JWK)');
+  const keyJs = head + "adminkey.js's\n// public half (pub), and commit this file. functions/_prices.js checks the admin page's signatures with it.\n" +
+    'export const ADMIN_PUB = ' + JSON.stringify({ kty: 'EC', crv: 'P-256', x: K.x, y: K.y }) + ';\n';
+  // The catalogue files, for the admin page's Pricing tab (a page can't list a folder).
+  const filesJson = JSON.stringify(files.map(f => f.replace(/^shop\/catalog\//, ''))) + '\n';
+  return { catJs, capJs, nfJs, keyJs, filesJson, cat, owners, C };
 }
 
 // One game's price list (or every game's), from the price book: what each slot costs by rarity, and how many items it has.
@@ -261,7 +301,7 @@ if (require.main === module) {
     console.log('\nserver-data: everything checks out (' + Object.keys(out.cat.ITEMS).length + ' items, ' + soon + ' of them not on sale yet). Nothing written.');
     process.exit(0);
   }
-  const files = [[OUT_CAT, out.catJs], [OUT_CAP, out.capJs], [OUT_NF, out.nfJs]];
+  const files = [[OUT_CAT, out.catJs], [OUT_CAP, out.capJs], [OUT_NF, out.nfJs], [OUT_KEY, out.keyJs], [OUT_FILES, out.filesJson]];
   if (check) {
     let bad = 0;
     for (const [f, want] of files) {
@@ -270,12 +310,12 @@ if (require.main === module) {
     }
     if (bad) process.exit(1);
     const soon = Object.values(out.cat.ITEMS).filter(x => x[5]).length;
-    console.log('server-data: functions/_catalog.js, _captains.js and _namefilter.js match the browser files (' + Object.keys(out.cat.ITEMS).length + ' items, ' + soon + ' of them not on sale yet, ' +
+    console.log('server-data: functions/_catalog.js, _captains.js, _namefilter.js, _adminkey.js and shop/catalog/files.json match the browser files (' + Object.keys(out.cat.ITEMS).length + ' items, ' + soon + ' of them not on sale yet, ' +
       Object.keys(out.cat.PACKS).length + ' packs, ' + Object.keys(out.cat.EMERALDS).length + ' emerald packs, ' + out.owners.length + ' captains; PAYMENTS.enabled ' + out.cat.PUBLIC + ').');
   } else {
     for (const [f, want] of files) fs.writeFileSync(f, want);
     const soon = Object.values(out.cat.ITEMS).filter(x => x[5]).length;
-    console.log('server-data: wrote functions/_catalog.js, _captains.js and _namefilter.js (' + Object.keys(out.cat.ITEMS).length + ' items, ' + soon + ' of them not on sale yet)');
+    console.log('server-data: wrote functions/_catalog.js, _captains.js, _namefilter.js, _adminkey.js and shop/catalog/files.json (' + Object.keys(out.cat.ITEMS).length + ' items, ' + soon + ' of them not on sale yet)');
   }
 }
 module.exports = { build };

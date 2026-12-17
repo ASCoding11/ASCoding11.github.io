@@ -17,6 +17,7 @@ import * as buy from '../../../functions/api/wallet/buy.js';
 import * as chest from '../../../functions/api/wallet/chest.js';
 import * as gift from '../../../functions/api/wallet/gift.js';
 import * as seen from '../../../functions/api/wallet/seen.js';
+import { _useAdminKey, resetPricesCache, usdToMangos } from '../../../functions/_prices.js';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
@@ -28,8 +29,19 @@ const FAKE_SK = 'sk_' + 'test_' + 'not-a-real-key', FAKE_WH = 'wh' + 'sec_' + 'n
 let env = { STRIPE_SECRET_KEY: FAKE_SK, STRIPE_WEBHOOK_SECRET: FAKE_WH, FIREBASE_SERVICE_ACCOUNT: keys.serviceAccount, ALLOWED_ORIGINS: BASE };
 const PRICES = {}; Object.entries(CATALOG.EMERALDS).forEach(([k, e]) => { PRICES[k] = { id: 'price_' + k, unit_amount: e.cents, currency: 'usd', type: 'one_time' }; });
 let fs, st;
-function world() { fs = fakeFirestore(); st = fakeStripe(JSON.parse(JSON.stringify(PRICES))); }
+function world() { fs = fakeFirestore(); st = fakeStripe(JSON.parse(JSON.stringify(PRICES))); resetPricesCache(); }
 world();
+// Live prices (functions/_prices.js), signed the way the admin page's Pricing tab signs them, with a key made for this run
+// (the real admin key's private half is never in the repo). Stored as prices/live, as if this Cloudflare instance's 15 s
+// cache of it had just run out.
+const ADMIN = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+_useAdminKey(await crypto.subtle.exportKey('jwk', ADMIN.publicKey));
+async function livePrice(usd, t) {
+  const r = JSON.stringify({ k: 'prices', v: 1, t, usd });
+  const sig = Buffer.from(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, ADMIN.privateKey, new TextEncoder().encode(r))).toString('base64');
+  fs.docs.set('prices/live', { fields: encFields({ r, sig, t }), v: 1 });
+  resetPricesCache();
+}
 globalThis.fetch = (u, o) => fakeFetch(keys, fs, st)(u, o);
 const ROUTES = { 'checkout': checkout, 'wallet': wallet, 'wallet/buy': buy, 'wallet/chest': chest, 'wallet/gift': gift, 'wallet/seen': seen };
 const apiCalls = [];
@@ -204,6 +216,33 @@ for (const [sz, vp] of SIZES) {
     assert.deepEqual(await noOverlap(page), []);
     await shot(page, sz + '-signed-out');
     assert.equal(fs.writes, 0);
+    await browser.close();
+  });
+
+  test(sz + ': live prices: the shop shows the price set on the admin page, and a price raised while the page is open is refused, not charged, until the page shows it', async () => {
+    world(); CATALOG.PUBLIC = true; seed(ALICE, { balance: 5000 });
+    const M1 = usdToMangos(9.99), M2 = usdToMangos(14.99);   // 1207 and 1802 mangos: 71 and 106 emeralds
+    assert.notEqual(M1, CATALOG.ITEMS[RARE][4]);
+    await livePrice({ ['item:' + RARE]: 9.99 }, Date.now() - 2000);
+    const { browser, page } = await open(vp, { uid: ALICE, paymentsOn: true });
+    await openShop(page, {});
+    await page.click('.tabs button[data-tab="locker"]');
+    const sel = `button.ibuy[data-pack="item:${RARE}"]`, title = () => page.$eval(sel + ' .p', e => e.title);
+    assert.equal(await title(), M1 / 17 + ' emeralds');
+    // An owner raises it while the page is open: the buy at the price the page showed is refused, and nothing is charged.
+    await livePrice({ ['item:' + RARE]: 14.99 }, Date.now() - 1000);
+    await twoTap(page, sel);
+    await page.waitForFunction(() => /price just changed/.test(document.getElementById('toast').textContent), null, { timeout: 8000 });
+    assert.equal(bal(ALICE), 5000); assert.equal(await page.evaluate(() => window.BackRoomWallet.balance()), 5000);
+    // The page now shows the new price (the refusal carries the prices in force) ...
+    await page.waitForFunction(([s, t]) => { const p = document.querySelector(s + ' .p'); return !!p && p.title === t; }, [sel, M2 / 17 + ' emeralds'], { timeout: 8000 });
+    assert.deepEqual(await noOverlap(page), []);
+    await shot(page, sz + '-live-price');
+    // ... and buying again, at that price, charges exactly it.
+    await twoTap(page, sel);
+    await page.waitForFunction(n => window.BackRoomWallet.balance() === n, 5000 - M2, { timeout: 8000 });
+    assert.equal(bal(ALICE), 5000 - M2);
+    assert.equal(await page.$eval(`.item[data-item="${RARE}"]`, e => e.classList.contains('locked')), false, 'now owned in the locker');
     await browser.close();
   });
 }
