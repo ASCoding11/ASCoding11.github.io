@@ -248,7 +248,12 @@ for (const [sz, vp] of SIZES) {
 }
 
 test('everything off: the shop and the Back Room page are the same as before this change', async () => {
-  const base = execFileSync('git', ['merge-base', 'HEAD', 'origin/coin-economy']).toString().trim();
+  // "Before": the last commit before the server wallet was added (coin-economy's "Emerald packs: the owner's numbers",
+  // 19 November 2026), which is in main's history. That branch is gone, so the commit is named here; a shallow checkout
+  // fetches just that commit.
+  const base = 'e6cd3cd1ed0c82fb40f9956b7111f01b83bfe1a8';
+  try { execFileSync('git', ['cat-file', '-e', base + '^{commit}'], { stdio: 'ignore' }); }
+  catch (e) { execFileSync('git', ['fetch', '-q', '--depth=1', 'origin', base]); }
   const old = {};
   for (const f of ['e63334287a3deaa3/cosmetics.js', 'e63334287a3deaa3/wallet.js', 'e63334287a3deaa3/shop/index.html', 'e63334287a3deaa3/slipstream/garage.js'])
     old['/' + f] = execFileSync('git', ['show', base + ':' + f], { maxBuffer: 1 << 26 }).toString();

@@ -119,6 +119,37 @@ test('webhook refuses a mismatched amount or currency: nothing credited, order m
   const r3 = await event(session({ payment_status: 'unpaid', id: 'cs_test_unpaid' }));
   assert.equal(r3.status, 200); assert.equal(doc('orders/cs_test_unpaid'), null);
 });
+test('Adaptive Pricing: a player paying in their own currency is credited in either shape Stripe sends; a refund takes back its share', async () => {
+  world(); CATALOG.PUBLIC = true;
+  const E = CATALOG.EMERALDS.emeralds_39, M = 39 * 17, md = { uid: ALICE, sku: 'emeralds_39', kind: 'emeralds' };
+  // A session made since March 2025: our dollars at the top, the player's Canadian dollars in presentment_details.
+  const s1 = session({ id: 'cs_test_ap1', payment_intent: 'pi_ap1', amount_total: E.cents, currency: 'usd', metadata: md,
+    presentment_details: { presentment_amount: 685, presentment_currency: 'cad' } });
+  W.st.paid.push(s1);
+  assert.equal((await event(s1)).data.credited, M);
+  // An older Stripe API version: the player's currency at the top, ours in currency_conversion.
+  const s2 = session({ id: 'cs_test_ap2', payment_intent: 'pi_ap2', amount_total: 685, currency: 'cad', metadata: md,
+    currency_conversion: { amount_subtotal: E.cents, amount_total: E.cents, fx_rate: '1.3727', source_currency: 'usd' } });
+  W.st.paid.push(s2);
+  assert.equal((await event(s2)).data.credited, M);
+  assert.equal(bal(ALICE), 2 * M);
+  // Only exactly the pack's price in dollars counts.
+  const bad = [{ amount_total: 100, source_currency: 'usd' }, { amount_total: E.cents, source_currency: 'eur' }, 'usd', null];
+  for (let i = 0; i < bad.length; i++) {
+    const r = await event(session({ id: 'cs_test_apx' + i, amount_total: 685, currency: 'cad', metadata: md, currency_conversion: bad[i] }));
+    assert.equal(r.data.refused, 'amount', JSON.stringify(bad[i]));
+  }
+  assert.equal(bal(ALICE), 2 * M);
+  // Refunds are worked out from the charge's own amounts, whichever currency it is in: half back takes half the mangos
+  // (rounded up), all of it takes them all.
+  await event(charge('pi_ap2', 343, 685), 'charge.refunded');
+  assert.equal(bal(ALICE), 2 * M - Math.ceil(M * 343 / 685));
+  await event(charge('pi_ap2', 685, 685), 'charge.refunded');
+  assert.equal(bal(ALICE), M); assert.equal(doc('orders/cs_test_ap2').status, 'refunded');
+  await event(charge('pi_ap1', 250, 499), 'charge.refunded');
+  assert.equal(bal(ALICE), M - Math.ceil(M * 250 / 499)); assert.equal(doc('orders/cs_test_ap1').status, 'partly-refunded');
+  CATALOG.PUBLIC = false;
+});
 test('emerald checkout: consumable, captains only while closed, price checked, session id in the return address', async () => {
   world(); CATALOG.PUBLIC = false;
   const back = 'https://ascoding11.github.io/e63334287a3deaa3/shop/';
