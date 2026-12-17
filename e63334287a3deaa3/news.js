@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.115', title: 'Parties can play every game, with a search, and one-page swipes', kind: 'feature',
+     items: [
+      'Party leaders can pick any game in the Back Room now, solo games and daily puzzles included.',
+      'Scribble Live and Golf Tour join one room together, like the other online games.',
+      'A search box over Pick a game and the vote finds a game as you type.',
+      'The games search sticks right above the game types while you scroll.',
+      'Swiping between game types turns one page at a time again, with the tabs sliding along.']},
     {date: '2026-12-17', version: '2.114', title: 'Golf Tour: up to 8 players on one device, and a smoother, greener course', kind: 'feature',
      cover: 'Local multiplayer added', tags: ['Golf Tour'], items: [
       'Play with up to 8 friends on one computer or phone: everyone tees off in turn, then whoever is farthest from the hole plays next.',
