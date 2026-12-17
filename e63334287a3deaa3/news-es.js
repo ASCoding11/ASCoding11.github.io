@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "App icon: logo centred": "Icono de la app: logo centrado",
+    "The tiger and bird logo now sits in the middle of the app icon on your home screen instead of leaning left.": "El logo del tigre y el pájaro ahora queda en el centro del icono de la app en tu pantalla de inicio, en lugar de inclinarse a la izquierda.",
     "Golf Tour: Wardrobe and better hands": "Golf Tour: vestuario y mejores manos",
     "New golf outfits": "Nueva ropa de golf",
     "Golf Tour": "Golf Tour",

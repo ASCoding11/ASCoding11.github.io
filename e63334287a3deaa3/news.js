@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.116.1', title: 'App icon: logo centred', kind: 'fix',
+     items: [
+      'The tiger and bird logo now sits in the middle of the app icon on your home screen instead of leaning left.']},
     {date: '2026-12-17', version: '2.116', title: 'Golf Tour: Wardrobe and better hands', kind: 'feature',
      cover: 'New golf outfits', tags: ['Golf Tour'], items: [
       'Open Wardrobe from the title screen to dress your golfer.',
