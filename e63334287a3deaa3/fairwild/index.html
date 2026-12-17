@@ -1053,6 +1053,62 @@ function resize() {
 }
 window.addEventListener('resize', resize); resize();
 
+// ---------- the finishing pass (High graphics on computers) ----------
+// The way WWII: Frontline finishes its picture, retuned for daylight. The scene is first drawn into a picture that
+// can hold light far brighter than white; a soft glow is gathered from its brightest parts (sunlit sand, cloud edges,
+// the sun on the water) through a chain of ever smaller copies; and one last pass adds the glow back, sharpens a
+// little, tone maps (the same curve as before), and grades the colour: cooler shadows, warmer highlights.
+// Phones and Low graphics skip all of it and draw straight to the screen as before.
+const POST = (() => {
+  if (!(renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'))) return null;
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), sc = new THREE.Scene(); quad.frustumCulled = false; sc.add(quad);
+  const VS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', HEAD = 'uniform sampler2D tA;uniform vec2 uPx;varying vec2 vUv;';
+  const mk = (fs, extra, add) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms: Object.assign({ tA: { value: null }, uPx: { value: new THREE.Vector2() } }, extra), depthTest: false, depthWrite: false, toneMapped: false, blending: add ? THREE.AdditiveBlending : THREE.NoBlending });
+  // the bright parts only, averaged so that one very bright pixel cannot flicker
+  const mPre = mk(HEAD + 'uniform float uThr;vec3 s(vec2 o){return min(texture2D(tA,vUv+o*uPx).rgb,vec3(40.));}float kw(vec3 c){return 1./(1.+max(c.r,max(c.g,c.b)));}' +
+    'void main(){vec3 a=s(vec2(-1.)),b=s(vec2(1.,-1.)),c=s(vec2(-1.,1.)),d=s(vec2(1.));float wa=kw(a),wb=kw(b),wc=kw(c),wd=kw(d);vec3 col=(a*wa+b*wb+c*wc+d*wd)/(wa+wb+wc+wd);' +
+    'float l=max(col.r,max(col.g,col.b));gl_FragColor=vec4(col*smoothstep(uThr,uThr*2.4,l),1.);}', { uThr: { value: 0.8 } });
+  const mDown = mk(HEAD + 'void main(){vec3 c=texture2D(tA,vUv).rgb*4.+texture2D(tA,vUv+uPx).rgb+texture2D(tA,vUv-uPx).rgb+texture2D(tA,vUv+vec2(uPx.x,-uPx.y)).rgb+texture2D(tA,vUv+vec2(-uPx.x,uPx.y)).rgb;gl_FragColor=vec4(c/8.,1.);}');
+  const mUp = mk(HEAD + 'void main(){vec3 c=texture2D(tA,vUv+vec2(uPx.x,0.)).rgb+texture2D(tA,vUv-vec2(uPx.x,0.)).rgb+texture2D(tA,vUv+vec2(0.,uPx.y)).rgb+texture2D(tA,vUv-vec2(0.,uPx.y)).rgb;gl_FragColor=vec4((c*.125+texture2D(tA,vUv).rgb*.5)*.85,1.);}', null, true);
+  const mFinal = mk('#include <common>\n' + THREE.ShaderChunk.tonemapping_pars_fragment.replace(/toneMappingExposure/g, 'uExp') + HEAD + [
+    'uniform sampler2D tB;uniform float uBloom,uSharp,uTime;const vec3 LU=vec3(.2126,.7152,.0722);',
+    'float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    'void main(){vec3 c=texture2D(tA,vUv).rgb;',
+    'vec3 nb=texture2D(tA,vUv+vec2(uPx.x,0.)).rgb+texture2D(tA,vUv-vec2(uPx.x,0.)).rgb+texture2D(tA,vUv+vec2(0.,uPx.y)).rgb+texture2D(tA,vUv-vec2(0.,uPx.y)).rgb;',
+    'c=max(c+clamp(c-nb*.25,-.25,.25)*uSharp,0.);', // a touch of sharpening, held back at hard edges
+    'c+=texture2D(tB,vUv).rgb*uBloom;',
+    'float l=dot(c,LU);c=max(mix(vec3(l),c,1.06),0.);',
+    'vec3 t=ACESFilmicToneMapping(c);float tl=dot(t,LU);',
+    't=mix(vec3(tl),t,1.-.16*smoothstep(.68,1.,tl));', // the brightest things lose a little colour, as on film
+    't+=vec3(-.007,.002,.013)*(1.-smoothstep(0.,.3,tl));t*=mix(vec3(1.),vec3(1.03,1.,.955),smoothstep(.45,1.,tl));', // cool shadows, warm highlights
+    't=mix(t*12.92,1.055*pow(max(t,vec3(0.)),vec3(1./2.4))-.055,step(vec3(.0031308),t));',
+    't+=(hs(vUv*vec2(1920.,1080.)+fract(uTime)*91.7)-.5)*.011;', // fine grain, which also hides banding in the sky
+    'gl_FragColor=vec4(t,1.);}'].join('\n'), { tB: { value: null }, uBloom: { value: 0.2 }, uSharp: { value: 0.45 }, uExp: { value: 1 }, uTime: { value: 0 } });
+  let rt = null, lv = [], W = 0, H = 0; const sz = new THREE.Vector2();
+  const pass = (m, src, dst, pw, ph) => { quad.material = m; m.uniforms.tA.value = src; m.uniforms.uPx.value.set(1 / pw, 1 / ph); renderer.setRenderTarget(dst); renderer.render(sc, cam); };
+  function targets(w, h) {
+    if (rt) { rt.dispose(); lv.forEach((t) => t.dispose()); }
+    W = w; H = h;
+    rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4, depthBuffer: true, stencilBuffer: true });
+    lv = []; for (let i = 0, a = w >> 1, b = h >> 1; i < 5 && a > 8 && b > 8; i++, a >>= 1, b >>= 1) lv.push(new THREE.WebGLRenderTarget(a, b, { type: THREE.HalfFloatType, depthBuffer: false }));
+  }
+  return { mFinal, render(scene, camera, t) {
+    renderer.getDrawingBufferSize(sz); if (sz.x !== W || sz.y !== H) targets(sz.x, sz.y); // the resolution can change under us (autores.js)
+    renderer.setRenderTarget(rt); renderer.render(scene, camera);
+    pass(mPre, rt.texture, lv[0], W, H);
+    for (let i = 1; i < lv.length; i++) pass(mDown, lv[i - 1].texture, lv[i], lv[i - 1].width, lv[i - 1].height);
+    renderer.autoClear = false; for (let i = lv.length - 1; i > 0; i--) pass(mUp, lv[i].texture, lv[i - 1], lv[i].width, lv[i].height); renderer.autoClear = true;
+    mFinal.uniforms.tB.value = lv[0].texture; mFinal.uniforms.uExp.value = renderer.toneMappingExposure; mFinal.uniforms.uTime.value = t;
+    pass(mFinal, rt.texture, null, W, H);
+  } };
+})();
+renderer.info.autoReset = false; // one frame is several draws now; count them all
+function drawFrame() {
+  renderer.info.reset();
+  if (POST && !TOUCH && GFX() === 'high') POST.render(scene, camera, skyU.uTime.value % 100);
+  else { renderer.setRenderTarget(null); renderer.render(scene, camera); }
+}
+
 // ---------- air and sky ----------
 // One model of the air for everything far away: haze that is thick low down and thin high up (so peaks stand clear
 // of the valleys), warm towards the sun and cool away from it. The sky uses the same colour at its horizon, so the
@@ -1662,7 +1718,7 @@ const TUFT = tuftGeo();
 const holeGroup = new THREE.Group(); scene.add(holeGroup);
 let terrainMat = null, tuftMat = null, tuftShader = null, flagGeo = null;
 function disposeGroup(g) {
-  g.traverse((o) => { if (o.geometry && !Object.values(geoCache).includes(o.geometry) && o.geometry !== TUFT) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (m.userData.keep) return; if (m.map) m.map.dispose(); if (m.userData.mask) m.userData.mask.dispose(); if (m !== terrainMatShared) m.dispose(); }); } });
+  g.traverse((o) => { if (o.geometry && !Object.values(geoCache).includes(o.geometry) && o.geometry !== TUFT) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (m.userData.keep) return; if (m.map) m.map.dispose(); if (m.userData.mask) m.userData.mask.dispose(); if (m.userData.mask2) m.userData.mask2.dispose(); if (m !== terrainMatShared) m.dispose(); }); } });
   while (g.children.length) g.remove(g.children[0]);
 }
 const terrainMatShared = null;
@@ -1886,10 +1942,10 @@ function buildTerrain(H, look, tex) {
         // close-up ground: blades of grass, grains of sand, gravel and pine needles, fading out with distance
         'vec2 gPN=vec2(0.);{float cd=length(vViewPosition),nr=1.-smoothstep(18.,95.,cd),md=1.-smoothstep(60.,330.,cd);',
         'vec2 m2=texture2D(uMask2,uvc).rg*ins;float turf=min(1.,mk.r+mk.g+mk.b),wS=m2.r,wR=m2.g*(1.-turf),wD=max(0.,1.-turf-wS-wR);',
-        'vec4 gf=texture2D(uGrass,wp/.62),gc=texture2D(uGrass,wp.yx/2.3+.31),gm=texture2D(uGrass,wp/9.7+.57);vec3 gn=texture2D(uGrain,wp/1.45).rgb,gn2=texture2D(uGrain,wp.yx/5.9+.23).rgb;',
+        'vec4 gf=texture2D(uGrass,wp/.95),gc=texture2D(uGrass,wp.yx/3.1+.31),gm=texture2D(uGrass,wp/9.7+.57);vec3 gn=texture2D(uGrain,wp/1.45).rgb,gn2=texture2D(uGrain,wp.yx/5.9+.23).rgb;',
         'float fine=mk.g*.5+(mk.r+mk.b)*.8+wR*.35,coarse=wR*1.+wD*uWild.x+mk.r*.12;',
-        'float lum=(gf.b-.5)*fine*.42*nr+(gc.b-.5)*coarse*.62*nr+(gm.b-.5)*(coarse*.5+fine*.16)*md;',
-        'lum+=((gn.r-.5)*.34*nr+(gn2.r-.5)*.2*md)*wS+((gn.g-.5)*nr+(gn2.g-.5)*.6*md)*wD*uWild.y*.8+((gn.b-.5)*nr+(gn2.b-.5)*.5*md)*wD*uWild.z*.8;',
+        'float lum=(gf.b-.5)*fine*.6*nr+(gc.b-.5)*coarse*.85*nr+(gm.b-.5)*(coarse*.5+fine*.16)*md;',
+        'lum+=((gn.r-.5)*.5*nr+(gn2.r-.5)*.3*md)*wS+((gn.g-.5)*nr+(gn2.g-.5)*.6*md)*wD*uWild.y*1.1+((gn.b-.5)*nr+(gn2.b-.5)*.5*md)*wD*uWild.z*.8;',
         'gcol*=1.+lum;gcol+=vec3(.05,.04,-.01)*(gc.b-.5)*coarse*nr;',
         'gPN=((gf.rg-.5)*fine*.9+(gc.rg-.5)*coarse*1.5)*nr+(gm.rg-.5)*coarse*.6*md;}',
         // sandstone bands on the faces of the mesas
@@ -3481,7 +3537,7 @@ function frame(now) {
   meterUI();
   drawMini();
   updateAmb();
-  renderer.render(scene, camera);
+  drawFrame();
 }
 function playback(dt) {
   const s = GS.sim;
