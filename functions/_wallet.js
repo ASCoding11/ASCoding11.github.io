@@ -378,7 +378,13 @@ export async function creditEmeralds(env, s, at) {
   const uid = String(md.uid || '');
   if (!E || !/^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return { skipped: 'not an emerald pack' };
   if (md.kind !== 'emeralds' || !UID_RE.test(uid)) return recordUnclaimed(env, s, at, 'not from our checkout');
-  const paidOk = s.amount_total === E.cents && String(s.currency || '').toLowerCase() === E.currency;
+  // Exactly the pack's price must have been paid, in its own currency (dollars). With Stripe's Adaptive Pricing a player
+  // abroad pays in their own currency: a session made since 30 March 2025 still has our amount and currency at the top
+  // (theirs is in presentment_details), but an older Stripe API version shows theirs at the top and ours in
+  // currency_conversion. Either shape counts; anything else is a mismatch and credits nothing.
+  const lc = (x) => String(x || '').toLowerCase(), cc = s.currency_conversion;
+  const paidOk = (s.amount_total === E.cents && lc(s.currency) === E.currency) ||
+    (!!cc && typeof cc === 'object' && cc.amount_total === E.cents && lc(cc.source_currency) === E.currency);
   return transact(env, async get => {
     const op = docPath('orders', s.id);
     if (await get(op)) return { writes: [], result: { already: true } };
@@ -433,9 +439,14 @@ export async function reverseEmeralds(env, ev, at, fetchFn) {
     const order = (await get(op)) || { uid, sku, kind: 'emeralds', status: 'reversed', mangos: 0, created: at, pi,
       amount: int(s.amount_total) ? s.amount_total : 0, currency: String(s.currency || '') };
     order.clawed = int(order.clawed) ? order.clawed : 0;
-    if (!isDispute) order.refunded = Math.max(int(order.refunded) ? order.refunded : 0, int(o.amount_refunded) ? o.amount_refunded : 0);
+    if (!isDispute) {
+      order.refunded = Math.max(int(order.refunded) ? order.refunded : 0, int(o.amount_refunded) ? o.amount_refunded : 0);
+      // The share is worked out against the charge's own total, which is in the same currency as amount_refunded (a player
+      // abroad may have paid in their own currency; see creditEmeralds). The session's amount is the fallback.
+      if (int(o.amount) && o.amount > 0) order.charged = o.amount;
+    }
     else if (!int(order.disputeAt) || evAt >= order.disputeAt) { order.dispute = String(o.status || 'needs_response').slice(0, 30); order.disputeAt = evAt; }
-    const m = int(order.mangos) && order.mangos > 0 ? order.mangos : 0, amt = int(order.amount) && order.amount > 0 ? order.amount : 0;
+    const m = int(order.mangos) && order.mangos > 0 ? order.mangos : 0, amt = int(order.charged) && order.charged > 0 ? order.charged : int(order.amount) && order.amount > 0 ? order.amount : 0;
     const disputed = !!order.dispute && DISPUTE_FREE.indexOf(order.dispute) < 0;
     const share = disputed ? m : amt ? Math.min(m, Math.ceil(m * Math.min(order.refunded || 0, amt) / amt)) : 0;
     const delta = share - order.clawed;
