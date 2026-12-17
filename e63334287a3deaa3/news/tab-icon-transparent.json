@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Tab icon: no black box, bigger logo",
+  "items": [
+    "The tiger and bird in your browser tab now sit on a clear background and fill the whole icon."
+  ],
+  "es": {
+    "Tab icon: no black box, bigger logo": "Icono de pestaña: sin caja negra, logo más grande",
+    "The tiger and bird in your browser tab now sit on a clear background and fill the whole icon.": "El tigre y el pájaro de la pestaña del navegador ahora tienen fondo transparente y llenan todo el icono."
+  }
+}
