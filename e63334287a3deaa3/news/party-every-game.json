@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Parties can play every game, with a search, and one-page swipes",
+  "items": [
+    "Party leaders can pick any game in the Back Room now, solo games and daily puzzles included.",
+    "Scribble Live and Golf Tour join one room together, like the other online games.",
+    "A search box over Pick a game and the vote finds a game as you type.",
+    "The games search sticks right above the game types while you scroll.",
+    "Swiping between game types turns one page at a time again, with the tabs sliding along."
+  ],
+  "es": {
+    "Parties can play every game, with a search, and one-page swipes": "Los grupos pueden jugar a todos los juegos, con buscador, y deslizar de a una página",
+    "Party leaders can pick any game in the Back Room now, solo games and daily puzzles included.": "El líder del grupo ahora puede elegir cualquier juego de The Back Room, incluidos los juegos individuales y los acertijos diarios.",
+    "Scribble Live and Golf Tour join one room together, like the other online games.": "Scribble Live y Golf Tour entran todos en la misma sala, como los demás juegos en línea.",
+    "A search box over Pick a game and the vote finds a game as you type.": "Un buscador sobre Elige un juego y la votación encuentra un juego mientras escribes.",
+    "The games search sticks right above the game types while you scroll.": "El buscador de juegos queda fijo justo encima de los tipos de juego mientras te desplazas.",
+    "Swiping between game types turns one page at a time again, with the tabs sliding along.": "Deslizar entre tipos de juego vuelve a pasar de a una página, con las pestañas siguiéndote."
+  }
+}

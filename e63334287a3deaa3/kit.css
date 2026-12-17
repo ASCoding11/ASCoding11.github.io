@@ -77,17 +77,18 @@ html.br-look ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparen
 /* The bar stays stuck to the top of the window while you scroll down a tab, so it's always there to see and use. While
    you swipe between tabs (tabs.js) the bubble follows your finger exactly (.gs-drag: no easing). On pages that swipe
    (html.gs-pager) the page clips what slides past the screen's sides, so the window never scrolls sideways, and the
-   browser's own sideways Back/Forward swipe is off. The next tab's copy (.gs-ghost) and a tab opened by a swipe
-   (html.gs-swiped) skip their entrance animations: they're already in place. Stuck to the top
+   browser's own sideways Back/Forward swipe is off. A tab opened by a swipe (html.gs-swiped) skips its CSS entrance
+   animation: tabs.js slides it in from the side instead. Where the game search (gamesearch.js) sits right above the
+   bar, it sticks too and the bar sticks just under it (--gs-above). Stuck to the top
    (.gs-stuck), the bar drops the fades at its ends and gets a shadow. Edit layout
    (html.lay-editing, layout.js) has its own sticky bar, so the tabs don't stick then. */
-.gs-nav{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:8;transition:box-shadow .2s}
+.gs-nav{position:sticky;top:calc(8px + env(safe-area-inset-top,0px) + var(--gs-above,0px) + var(--gs-above-gap,0px));z-index:8;transition:box-shadow .2s}
+.gsearch + .gs-nav{--gs-above-gap:6px}   /* the game search (gamesearch.js) sticks above the bar: --gs-above is its height */
 html .gs-nav.gs-stuck{box-shadow:0 10px 28px -10px rgba(0,0,0,.6);-webkit-mask-image:none;mask-image:none}   /* stuck (tabs.js): solid ends, so no games show through the fades */
 html.lay-editing .gs-nav{position:relative;top:auto}
 .gs-nav.gs-drag .gs-bub{transition:background-color .35s}
 html.gs-pager{overscroll-behavior-x:none}
 html.gs-pager body{overflow-x:clip}
-.gs-ghost,.gs-ghost *{animation:none!important;transition:none!important}
 html.gs-swiped .gs,html.gs-swiped [data-mode]{animation:none!important}
 .gs-nb{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:max-content;height:50px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 16px/1 var(--head);letter-spacing:-.012em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
 .gs-nb svg{flex:none;width:18px;height:18px}

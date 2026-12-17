@@ -24,21 +24,17 @@
  * The open tab gets aria-selected="true" and tabindex 0 (the others -1, so Tab goes straight past the bar); Left,
  * Right, Up, Down, Home and End move between tabs and open them. The bubble (.gs-bub) slides to the open tab, and the
  * bar gets data-on="<id>" (for each tab's colour) and data-tone from the open tab's data-tone (a, b or i: kit.css).
- * Swiping: on a touch screen, a sideways swipe on the open tab's content goes to the tab next to it, like pages side
- * by side. The content follows the finger and the next tab's content slides in right beside it, from wherever you've
- * scrolled to (its top lines up just under the bar), so you can stop halfway and see both; the bubble slides between
- * the two tabs as you go and the bar scrolls along with it. Let go past a fifth of the way (or with a quick flick) and
- * the next tab opens exactly where its copy was, otherwise both spring back. The tabs next to the open one fetch their
- * first pictures in idle moments, so they're ready. Touches are pointer events with touch-action: pan-y on the tab
- * panels and no listener that can cancel, so scrolling up and down never waits for this script.
+ * Swiping: on a touch screen, a sideways swipe on the open tab's content turns to the tab next to it, one page at a
+ * time. The content follows the finger and fades, the bubble slides between the two tabs as you go and the bar scrolls
+ * along with it. Let go past a fifth of the way (or with a quick flick) and the next tab slides in from the side, its
+ * top just under the bar; otherwise the page springs back. The tabs next to the open one fetch their first pictures in
+ * idle moments, so they're ready. Touches are pointer events with touch-action: pan-y on the tab panels and no
+ * listener that can cancel, so scrolling up and down never waits for this script.
  * A sideways two-finger swipe on a trackpad does the same. Swipes that start on something that scrolls sideways by
  * itself, a text box, a slider, a canvas or anything marked data-no-swipe are left alone, and nothing happens while
  * the game search (gamesearch.js) has text in it, because then every tab's games show at once.
  *   swipe  false: no swiping
  *   panels function (): the elements that are the open tab's content (by default the open tab's aria-controls panel)
- *   peek   function (id): a copy (not in the page) of tab id's content, shown beside the open tab while you swipe
- *          (by default a copy of its aria-controls panel). tabs.js puts it in a fixed box (.gs-ghost) on <body>, inside
- *          copies of its panel's parents so the page's styles apply, and hides it from screen readers and taps.
  * kit.css keeps the bar stuck to the top of the window while you scroll down a long tab (.gs-nav is sticky), so the
  * bar is always there to see and use; picking a tab while scrolled down puts the new tab's top just under the bar.
  * After every pick the bar fires a `brtabs:change` event ({ id }). init() returns { pick(id, opts), current(), slide() }
@@ -160,12 +156,12 @@
     if (opts.hash) addEventListener('hashchange', function () { var h = HASH_RE.exec(location.hash); if (h && byId(h[1])) pick(h[1], { quiet: true }); });
 
     // ---------------- Swiping between tabs ----------------
-    // Like pages side by side: the open tab's content follows the finger, and a copy of the next tab's content (a
-    // "ghost", drawn over the page from wherever you've scrolled to) slides in beside it. When the swipe completes,
-    // the real tab opens exactly where its copy was and the copy goes. Touches use pointer events with
-    // touch-action: pan-y on the tab panels, so the browser keeps scrolling up and down on its own without waiting for
-    // this script (a touchmove listener that can cancel would make every scroll on the page wait for it).
-    var W = 0, drag = null, settle = null, noClick = 0, quiet = 0, ghosts = [];
+    // One page at a time, like turning a page: the open tab's content follows the finger (fading as it goes) while the
+    // bubble slides toward the tab it's heading for and the bar scrolls along. Let go far enough and the page goes,
+    // and the next tab slides in from the side, starting at its top just under the bar; otherwise it springs back.
+    // Touches use pointer events with touch-action: pan-y on the tab panels, so the browser keeps scrolling up and down
+    // on its own without waiting for this script (a touchmove listener that can cancel would make every scroll wait).
+    var W = 0, drag = null, busy = false, noClick = 0, quiet = 0, anims = [];
     function contentOf(b) { return b && document.getElementById(b.getAttribute('aria-controls') || ''); }
     function panels() {
       var a = opts.panels ? opts.panels() : [contentOf(cur)];
@@ -180,11 +176,6 @@
     function underBar() {
       var cs = getComputedStyle(nav), t = parseFloat(cs.top);
       return (isNaN(t) ? 0 : t) + nav.offsetHeight + (parseFloat(cs.marginBottom) || 16);
-    }
-    // where a tab's content starts on screen once it opens: where the open one starts, or just under the stuck bar
-    function topFor(ps) {
-      var t = ps.length ? ps[0].getBoundingClientRect().top : 0;
-      return Math.max(t, underBar());
     }
     // The bar is sticky (kit.css): while it is stuck to the top with the window scrolled down into the open tab,
     // scroll so the new tab's content starts just under the bar.
@@ -208,57 +199,23 @@
       return null;
     }
     function neighbour(d) { var i = btns.indexOf(cur) + d; return i >= 0 && i < btns.length ? btns[i] : null; }
-    function tx(el, x) { el.style.transform = x ? 'translate3d(' + x + 'px,0,0)' : ''; }
-
-    // A copy of tab b's content (opts.peek's, or its panel's), in a fixed box over the page that starts at `top` and
-    // runs to the bottom of the window. It's added to <body>, away from what Edit layout and the search watch, and sits
-    // inside copies of its panel's parents (same tags and classes, nothing else), so the page's styles (.br-games .gc,
-    // .wrap) dress it exactly like the real thing.
-    // The copy is built ahead, in idle moments, for the tabs next to the open one (ready), so a swipe only has to put
-    // it on the page; one built at the moment a finger starts moving could stall that first move on a slow phone.
-    var ready = {};
-    function build(b) {
-      var src = contentOf(b); if (!src) return null;
-      var c = opts.peek ? opts.peek(idOf(b)) : src.cloneNode(true);
-      if (!c) return null;
-      c.removeAttribute('id'); c.hidden = false; c.classList.remove('is-off'); c.style.transform = ''; c.style.willChange = ''; c.style.touchAction = '';
-      var inner = c, root = c;
-      for (var p = src.parentNode; p && p !== document.body && p.nodeType === 1; p = p.parentNode) {
-        var s = document.createElement(p.tagName);
-        if (p.className && typeof p.className === 'string') s.className = p.className;
-        s.appendChild(root); root = s;
-      }
-      root.className = (root.className ? root.className + ' ' : '') + 'gs-ghost';
-      root.setAttribute('aria-hidden', 'true'); root.inert = true;
-      root.style.cssText = 'position:fixed;left:0;top:0;width:100%;margin:0;overflow:hidden;pointer-events:none;z-index:7;background:var(--ground);will-change:transform;contain:layout paint;visibility:hidden';
-      return { root: root, inner: inner };
+    function setMove(ps, x, o) {
+      ps.forEach(function (p) { p.style.transform = x ? 'translate3d(' + x + 'px,0,0)' : ''; p.style.opacity = o < 1 ? String(o) : ''; });
     }
-    function makeGhost(b, top) {
-      var id = idOf(b), made = ready[id] || build(b); delete ready[id];
-      if (!made) return null;
-      var root = made.root, inner = made.inner;
-      document.body.appendChild(root);
-      // measured where it lies untransformed, then lined up with the open tab: same left edge, its top at `top`
-      var rr = root.getBoundingClientRect(), cr = inner.getBoundingClientRect();
-      var ref = panels()[0], left = ref ? ref.getBoundingClientRect().left - (parseFloat(ref.style.transform.replace(/^translate3d\(/, '')) || 0) : cr.left;
-      var y = top - (cr.top - rr.top);
-      root.style.top = y + 'px'; root.style.left = (left - cr.left) + 'px';
-      root.style.height = Math.max(0, innerHeight - y) + 'px';
-      tx(root, -2 * W); root.style.visibility = '';
-      ghosts.push(root);
-      return root;
-    }
-    function dropGhosts(but) {
-      ghosts = ghosts.filter(function (g) { if (g === but) return true; if (g.parentNode) g.parentNode.removeChild(g); return false; });
+    function stopAnims() { anims.forEach(function (a) { try { a.cancel(); } catch (e) {} }); anims = []; }
+    function play(ps, from, to, ms, ease) {
+      if (ms <= 0) return Promise.resolve();
+      return Promise.all(ps.map(function (p) {
+        if (!p.animate) return Promise.resolve();
+        var a = p.animate([from, to], { duration: ms, easing: ease });
+        anims.push(a);
+        return new Promise(function (ok) { a.onfinish = a.oncancel = ok; });
+      }));
     }
     // Pictures for the tabs next to the open one, fetched while nothing else is happening, so they're ready when you
     // swipe or tap across (the page's own pictures only load once their tab shows).
     function preload() {
-      if (drag || settle) return;
-      // copies only for these two, built afresh after each pick (a tab's games can change while it's closed)
-      var keep = {}; [neighbour(-1), neighbour(1)].forEach(function (b) { if (b) keep[idOf(b)] = 1; });
-      Object.keys(ready).forEach(function (k) { if (!keep[k]) delete ready[k]; });
-      Object.keys(keep).forEach(function (k) { if (!ready[k]) ready[k] = build(byId(k)); });
+      if (drag || busy) return;
       [neighbour(-1), neighbour(1)].forEach(function (b) {
         var src = contentOf(b); if (!src || src.__pre === idOf(b)) return;
         src.__pre = idOf(b);
@@ -275,16 +232,15 @@
     function later(fn) { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else setTimeout(fn, 400); }
 
     function begin() {
-      endSettle();
-      dropGhosts();
+      stopAnims();
       drag.on = true; drag.ps = panels(); W = innerWidth;
+      drag.w = Math.max(200, (drag.ps[0] && drag.ps[0].offsetWidth) || W);
       drag.geo = btns.map(function (b) { return [b.offsetLeft, b.offsetTop, b.offsetWidth, b.offsetHeight]; });
       drag.i = btns.indexOf(cur); drag.prev = neighbour(-1); drag.next = neighbour(1); drag.sl = nav.scrollLeft;
       drag.to = { prev: drag.prev && revealTo(drag.prev, drag.sl), next: drag.next && revealTo(drag.next, drag.sl) };
-      drag.top = topFor(drag.ps); drag.g = {};
       // the open tab's CSS entrance animation (fill-mode both) would hold it still over the swipe's transform: cancel it
       drag.ps.forEach(function (p) {
-        p.style.willChange = 'transform';
+        p.style.willChange = 'transform,opacity';
         if (p.getAnimations) p.getAnimations().forEach(function (a) { if (window.CSSAnimation && a instanceof CSSAnimation) a.cancel(); });
       });
       nav.classList.add('gs-drag');
@@ -298,52 +254,39 @@
     // dx: how far the content has been pulled (negative: to the left, toward the next tab)
     function move(dx) {
       drag.dx = dx;
-      var side = dx < 0 ? 'next' : 'prev', nb = drag[side], f = Math.min(1, Math.abs(dx) / W);
-      var other = drag.g[side === 'next' ? 'prev' : 'next']; if (other) tx(other, -2 * W);
-      if (!nb) {   // no tab that way: a little give
-        drag.ps.forEach(function (p) { tx(p, dx / (2.5 + Math.abs(dx) / 60)); });
-        geoBubble(drag.i, 0); return;
-      }
-      drag.ps.forEach(function (p) { tx(p, dx); });
-      var g = drag.g[side] || (drag.g[side] = makeGhost(nb, drag.top));
-      if (g) tx(g, dx + (dx < 0 ? W : -W));
+      var nb = dx < 0 ? drag.next : drag.prev, f = Math.min(1, Math.abs(dx) / drag.w);
+      if (!nb) { setMove(drag.ps, dx / (2.5 + Math.abs(dx) / 60), 1); geoBubble(drag.i, 0); return; }   // no tab that way: a little give
+      setMove(drag.ps, dx, 1 - f * 0.7);
       geoBubble(btns.indexOf(nb), f);
-      var to = drag.to[side];
+      var to = dx < 0 ? drag.to.next : drag.to.prev;
       if (to !== null && to !== undefined) nav.scrollLeft = drag.sl + (to - drag.sl) * f;
     }
-    function animate(el, from, to, ms) {
-      if (!el.animate || ms <= 0) { tx(el, to); return null; }
-      tx(el, to);
-      return el.animate([{ transform: 'translate3d(' + from + 'px,0,0)' }, { transform: 'translate3d(' + to + 'px,0,0)' }], { duration: ms, easing: 'cubic-bezier(.22,.8,.3,1)' });
-    }
-    function endSettle() { if (settle) { var s = settle; settle = null; s(); } }
     function finish(v) {
       var d = drag; drag = null; if (!d || !d.on) return;
       noClick = performance.now() + 350;
-      var dx = d.dx || 0, side = dx < 0 ? 'next' : 'prev', nb = d[side], s = dx < 0 ? -1 : 1, g = d.g[side];
-      var go = !!(nb && g && (Math.abs(dx) > W * 0.22 || (Math.abs(dx) > 24 && v * s > 0.3)));
-      var end = go ? s * W : 0, left = Math.abs(end - dx);
-      var ms = still() ? 0 : Math.round(Math.max(140, Math.min(320, left / Math.max(Math.abs(v), 1.4))));
+      var dx = d.dx || 0, nb = dx < 0 ? d.next : d.prev, s = dx < 0 ? -1 : 1;
+      var go = !!(nb && (Math.abs(dx) > d.w * 0.2 || (Math.abs(dx) > 24 && v * s > 0.3)));
+      var from = { transform: (d.ps[0] && d.ps[0].style.transform) || 'none', opacity: (d.ps[0] && d.ps[0].style.opacity) || '1' };
+      setMove(d.ps, 0, 1);
       nav.classList.remove('gs-drag');
-      if (go) bubble(nb, nb, 0); else slide();
-      if (!go) { try { nav.scrollTo({ left: d.sl, behavior: 'smooth' }); } catch (e) { nav.scrollLeft = d.sl; } }
-      var anims = [], from = nb ? dx : dx / (2.5 + Math.abs(dx) / 60);
-      d.ps.forEach(function (p) { anims.push(animate(p, from, end, ms)); });
-      if (g) anims.push(animate(g, dx + (dx < 0 ? W : -W), end + (dx < 0 ? W : -W), ms));
-      var done = false;
-      function after() {
-        if (done) return; done = true; settle = null;
-        anims.forEach(function (a) { if (a) try { a.cancel(); } catch (e) {} });
-        d.ps.forEach(function (p) { tx(p, 0); p.style.willChange = ''; });
-        if (!go) { dropGhosts(); later(preload); return; }
-        // the real tab opens under its copy, then the copy goes a moment later (its pictures are already loaded)
+      var calm = still();
+      function clean(ps) { ps.forEach(function (p) { p.style.willChange = ''; }); }
+      if (!go) {   // back to where it was
+        slide();
+        try { nav.scrollTo({ left: d.sl, behavior: 'smooth' }); } catch (e) { nav.scrollLeft = d.sl; }
+        play(d.ps, from, { transform: 'none', opacity: 1 }, calm ? 0 : 240, 'cubic-bezier(.2,.9,.3,1)').then(function () { anims = []; clean(d.ps); later(preload); });
+        return;
+      }
+      bubble(nb, nb, 0);   // the bubble glides the rest of the way while the page turns
+      busy = true;
+      var rest = Math.max(80, Math.min(170, (d.w - Math.abs(dx)) / Math.max(1.4, Math.abs(v))));
+      play(d.ps, from, { transform: 'translate3d(' + (s * d.w * 0.55) + 'px,0,0)', opacity: 0 }, calm ? 0 : rest, 'ease-in').then(function () {
+        anims = []; clean(d.ps);
         pick(nb, { swipe: true });
         toTop();
-        dropGhosts(g);
-        requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { if (!settle && !drag) dropGhosts(); }, 60); }); });
-      }
-      settle = after;
-      if (ms <= 0) after(); else setTimeout(after, ms);
+        var ps = panels();
+        return play(ps, { transform: 'translate3d(' + (-s * d.w * 0.35) + 'px,0,0)', opacity: 0 }, { transform: 'none', opacity: 1 }, calm ? 0 : 260, 'cubic-bezier(.2,.9,.3,1)');
+      }).then(function () { anims = []; busy = false; later(preload); });
     }
 
     if (opts.swipe !== false && window.PointerEvent) {
@@ -352,7 +295,7 @@
       document.documentElement.classList.add('gs-pager');
       document.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'mouse' || !e.isPrimary) return;
-        if (drag && drag.on) return;
+        if ((drag && drag.on) || busy) return;
         drag = null;
         if (!nav.offsetWidth || searching()) return;
         var inside = insidePanel(e.target);
@@ -393,7 +336,7 @@
         if (!drag) {
           // the trackpad keeps sending a swipe's tail for a while after the fingers lift: it doesn't turn another page
           var now = performance.now();
-          if (settle || now < quiet) { quiet = Math.max(quiet, now + 200); return; }
+          if (busy || now < quiet) { quiet = Math.max(quiet, now + 200); return; }
           if (Math.abs(e.deltaX) < 4 || !nav.offsetWidth || searching()) return;
           var inside = insidePanel(e.target);
           if (!inside || theirs(e.target, inside)) return;
@@ -401,27 +344,27 @@
           begin();
         }
         var d = e.deltaX * (e.deltaMode === 1 ? 16 : 1);
-        drag.acc = Math.max(-W, Math.min(W, drag.acc - d));
+        drag.acc = Math.max(-drag.w, Math.min(drag.w, drag.acc - d));
         move(drag.acc);
         clearTimeout(wt);
         wt = setTimeout(function () {
           if (!drag || !drag.wheel) return;
           var a = Math.abs(drag.acc);
           // a trackpad swipe is short: an eighth of the way is enough
-          if (a > W * 0.12 && a <= W * 0.22) drag.dx = (drag.acc < 0 ? -1 : 1) * (W * 0.23);
+          if (a > drag.w * 0.1 && a <= drag.w * 0.2) drag.dx = (drag.acc < 0 ? -1 : 1) * (drag.w * 0.21);
           quiet = performance.now() + 450;
           finish(0);
         }, 140);
       }, { passive: true });
-      nav.addEventListener('brtabs:change', function () { ready = {}; later(preload); });
+      nav.addEventListener('brtabs:change', function () { later(preload); });
       later(preload);
     }
     // .gs-stuck while the bar is stuck to the top of the window (kit.css)
-    var sq = 0, stickTop = NaN;
+    var sq = 0;
     function stuck() {
       sq = 0;
-      if (isNaN(stickTop)) stickTop = parseFloat(getComputedStyle(nav).top);
-      var top = stickTop, r = nav.getBoundingClientRect();
+      // read each time: the sticky top moves with the search box above the bar (kit.css, --gs-above)
+      var top = parseFloat(getComputedStyle(nav).top), r = nav.getBoundingClientRect();
       nav.classList.toggle('gs-stuck', !isNaN(top) && scrollY > 0 && r.height > 0 && Math.abs(r.top - top) < 1.5);
     }
     addEventListener('scroll', function () { if (!sq) sq = requestAnimationFrame(stuck); }, { passive: true });
@@ -434,7 +377,7 @@
       if ((d < 0 && nav.scrollLeft <= 0) || (d > 0 && nav.scrollLeft >= max - 1)) return;
       e.preventDefault(); nav.scrollLeft += d;
     }, { passive: false });
-    addEventListener('resize', function () { stickTop = NaN; slide(); edges(); });
+    addEventListener('resize', function () { slide(); edges(); });
     if (window.ResizeObserver) new ResizeObserver(function () { slide(); edges(); if (cur) reveal(cur); }).observe(nav);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(slide, function () {});
     // the bubble only animates once it is in place, so it doesn't fly in from the left as the page opens

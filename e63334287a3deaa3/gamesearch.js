@@ -2,6 +2,9 @@
  * Game search (Back Room): a search box right under the Online panel, above the row of game types, that filters
  * the games as you type.
  *
+ * The box sticks to the top of the window as you scroll, with the bar of game types stuck right under it, so the search
+ * and the tabs are always right above the games.
+ *
  * Loaded with one <script defer> line on the Back Room page and the phone page, and by the home page's reveal()
  * (which copies the Back Room's games but doesn't run its scripts). The box always sits right before the row of
  * game types (.gs-nav on the Back Room page, .gnav on the phone page); Edit layout (layout.js) can move that row,
@@ -231,7 +234,10 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.gsearch{margin:0 0 16px;position:relative}' +
+    // Stuck to the top of the window, like the bar of game types under it (kit.css puts the bar just under the box:
+    // --gs-above, the box's height, set below), so the search is always right above the games while you scroll.
+    '.gsearch{margin:0 0 16px;position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:9}' +
+    'html.lay-editing .gsearch{position:relative;top:auto}' +
     '#lists~.gsearch,.wrap>.gsearch{margin:14px 0 0}' +
     '.gsearch label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
     '.gsearch .gs-box{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 8px 0 14px;min-height:50px;transition:border-color .15s,box-shadow .15s}' +
@@ -243,7 +249,7 @@
     '.gsearch .gs-x{flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--ink-2);font-size:22px;line-height:1;cursor:pointer}' +
     '.gsearch .gs-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}' +
     '.gsearch kbd{flex:0 0 auto;font:inherit;font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:2px 7px}' +
-    '.gsearch .gs-msg{margin:8px 2px 0;font-size:14px;color:var(--ink-2)}' +
+    '.gsearch .gs-msg{margin:6px 0 0;padding:5px 12px;font-size:14px;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:12px;width:fit-content;max-width:100%}' +
     '.gsearch .gs-msg button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}' +
     '@media (pointer:coarse){.gsearch kbd{display:none}}' +
     '.gs-hide{display:none!important}';
@@ -407,8 +413,12 @@
     e.preventDefault(); q.focus(); q.select();
   });
 
+  // The bar of game types sticks just under the box (kit.css reads --gs-above from their shared parent).
+  function above() { var p = wrap.parentNode; if (p && p.style) p.style.setProperty('--gs-above', Math.ceil(wrap.offsetHeight) + 'px'); }
   function start() {
     if (!place()) { setTimeout(start, 200); return; }
+    above();
+    if (window.ResizeObserver) new ResizeObserver(above).observe(wrap);
     // Keep the box in front of the row of game types if Edit layout moves it, and re-run a search when the phone
     // page's lists are rebuilt or new cards arrive.
     // Only what happens outside the box counts (its own "3 games match" line changing must not start another pass), and
@@ -423,7 +433,7 @@
         if (inGames(m.target) && !(m.target.closest && m.target.closest('.onl, #party, #playingnow'))) again = true;
       }
       if (!any || busy) return; busy = true;
-      requestAnimationFrame(function () { busy = false; place(); if (again) { again = false; if (q.value) run(); } });
+      requestAnimationFrame(function () { busy = false; place(); above(); if (again) { again = false; if (q.value) run(); } });
     }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
