@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.114', title: 'Golf Tour: up to 8 players on one device, and a smoother, greener course', kind: 'feature',
+     cover: 'Local multiplayer added', tags: ['Golf Tour'], items: [
+      'Play with up to 8 friends on one computer or phone: everyone tees off in turn, then whoever is farthest from the hole plays next.',
+      'Each player gets their own colour, shirt, ball on the course and row on the scorecard, with a live leaderboard.',
+      'Balls fly through leaves and bushes now, slowing down a little instead of stopping dead.',
+      'Smoother play: aiming no longer slows the game down, and trees out of view are no longer drawn.',
+      'Forests and scrub now stretch past every hole, the turf looks like real grass, and tees sit on a collar of rough.']},
     {date: '2026-12-17', version: '2.113.3', title: 'Smoother swiping between game types', kind: 'fix',
      items: [
       'Swiping between game types is smooth now: the next type slides in beside your finger, even halfway down a list.',

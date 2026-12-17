@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: up to 8 players on one device, and a smoother, greener course": "Golf Tour: hasta 8 jugadores en un dispositivo, y un campo más fluido y más verde",
+    "Local multiplayer added": "Multijugador local",
+    "Golf Tour": "Golf Tour",
+    "Play with up to 8 friends on one computer or phone: everyone tees off in turn, then whoever is farthest from the hole plays next.": "Juega con hasta 8 amigos en una computadora o un teléfono: todos salen por turnos y luego juega quien esté más lejos del hoyo.",
+    "Each player gets their own colour, shirt, ball on the course and row on the scorecard, with a live leaderboard.": "Cada jugador tiene su propio color, camiseta, bola en el campo y fila en la tarjeta, con una clasificación en vivo.",
+    "Balls fly through leaves and bushes now, slowing down a little instead of stopping dead.": "Ahora las bolas atraviesan hojas y arbustos y solo frenan un poco en vez de pararse en seco.",
+    "Smoother play: aiming no longer slows the game down, and trees out of view are no longer drawn.": "Juego más fluido: apuntar ya no ralentiza el juego y los árboles fuera de la vista ya no se dibujan.",
+    "Forests and scrub now stretch past every hole, the turf looks like real grass, and tees sit on a collar of rough.": "Ahora hay bosques y matorrales más allá de cada hoyo, el césped parece hierba de verdad y los tees están rodeados de rough.",
     "Smoother swiping between game types": "Deslizar entre tipos de juego, más fluido",
     "Swiping between game types is smooth now: the next type slides in beside your finger, even halfway down a list.": "Deslizar entre tipos de juego ahora es fluido: el siguiente tipo entra junto a tu dedo, incluso a mitad de una lista.",
     "Scrolling up and down no longer stutters, and the next type's games are loaded before you get there.": "Subir y bajar ya no da tirones, y los juegos del siguiente tipo se cargan antes de que llegues.",
