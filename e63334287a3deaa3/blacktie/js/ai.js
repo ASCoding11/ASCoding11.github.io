@@ -540,7 +540,8 @@
       a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || a.dead || g.ko) a.update(dt); return; }
       var rel = M.wrap(g.moveYaw - g.yaw);
-      var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : 'holdPistol';
+      // a pistol stays down at the side until there is trouble (on post or on patrol the arms hang and swing)
+      var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? null : 'holdPistol';
       a.setUpper(up, 0.25);
       a.drive({ speed: g.speed, dir: rel, strafe: g.state === 'combat' ? 1 : 0, stealth: g.crouch || 0, sprint: 0, turnRate: 0 });
       if (g.state === 'combat' && g.lastSeen) {
