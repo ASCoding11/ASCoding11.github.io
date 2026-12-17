@@ -151,6 +151,15 @@ kbd{font-family:var(--f-b);font-weight:700;font-size:12px;padding:1px 6px;border
 .pips i{flex:0 0 auto;width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
 .pips i.on{background:var(--gold)}
 .up .btn{min-height:40px;padding:8px 14px;font-size:14px;grid-row:1/3;grid-column:2;white-space:nowrap}
+.up .lvpick{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:4px}
+.up .lvpick .btn{grid-row:auto;grid-column:auto;min-width:42px;padding:8px 0;font-size:20px;line-height:1}
+.up>div:first-child{min-width:0}
+.up .pips i{flex:0 1 14px;min-width:5px;width:auto}
+.up .lvpick span{min-width:40px;text-align:center;font-weight:700;font-size:14px;white-space:nowrap}
+#perkRow{margin:10px 0 2px;padding:10px 12px;border-radius:12px;border:1px solid var(--gold)}
+#perkRow .seg{margin:6px 0 4px}
+#perkRow .row{margin-top:6px}
+#perkRow .row>.btn{flex:1 1 100px}
 .btn[disabled]{opacity:.45;cursor:default}
 .btn[disabled]:hover{background:rgba(255,255,255,.08)}
 .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
@@ -302,6 +311,7 @@ body.touch #hint{display:none}
   <div class="card">
     <div class="cardhead"><h2>Upgrades</h2><span class="xpchip" id="shopXp">0 XP</span></div>
     <p class="sub">Every hole you finish earns XP, with more for birdies, eagles, longer rounds, harder difficulty and online matches. Spend it here. Each upgrade you own makes every other one cost more, so maxing everything takes a long career: pick what your game needs.</p>
+    <div id="perkRow" hidden><div class="lbl" style="margin-top:0">Owner perks</div><div class="seg" id="perkSeg"><button data-v="1">On</button><button data-v="0">Off</button></div><p class="sub" id="perkNote"></p><div class="row" id="perkAll"><button class="btn" id="perkMax">All max</button><button class="btn" id="perkOff">All stock</button></div></div>
     <div class="lbl">Your game</div>
     <div id="upStats"></div>
     <div class="lbl">Your clubs</div>
@@ -5370,27 +5380,50 @@ function holeXp(strokes, par, pickedUp) {
   let x = XP_HOLE + (d <= -2 ? XP_EAGLE : XP_SCORE[d] || 0) + (strokes === 1 ? XP_ACE : 0);
   return Math.round(x * xpMul());
 }
-// The site's two owners (the Captains in captains.js: the Google account signed in on the site) play with every
-// upgrade and club set at its top level, and unlimited XP (shown as ∞, never spent; their saved number is left as it
-// is, so signing out shows the real balance again). Like captains.js says, this is not a lock: it runs in the browser.
-const isCaptain = () => !!(window.BackRoomCaptains && window.BackRoomCaptains.captain());
+// The site's two owners (the Captains in captains.js: the Google account signed in on the site) get owner perks:
+// unlimited XP (shown as ∞, never spent; their saved number is left as it is, so signing out shows the real balance
+// again) and, in the shop, a free − / + picker that sets every upgrade and club set to any level, so an owner can play
+// with less power on purpose. The first time an owner signs in on a browser everything starts maxed (capMax marks it
+// done, so levels they lower stay lowered). The Owner perks On / Off switch at the top of the shop is captains.js's
+// shared one (br-perks:golf): Off plays on the saved levels with the real XP and normal prices, like anyone else.
+// Like captains.js says, none of this is a lock: it runs in the browser.
+const isOwner = () => !!(window.BackRoomCaptains && window.BackRoomCaptains.captain());
+const isCaptain = () => { const C = window.BackRoomCaptains; return !!(C && (C.perks ? C.perks('golf') : C.captain())); };
 const xpTxt = () => isCaptain() ? '∞' : CAR.xp.toLocaleString();
 const canPay = (cost) => isCaptain() || CAR.xp >= cost;
+let capDone = !!store.get('capMax', 0);
 function captainMax() {
-  if (isCaptain()) { let ch = false; UPG_ALL.forEach((u) => { if (CAR.lv[u.id] < u.max) { CAR.lv[u.id] = u.max; ch = true; } }); if (ch) saveCareer(); }
+  if (isCaptain() && !capDone) {
+    UPG_ALL.forEach((u) => { CAR.lv[u.id] = u.max; }); saveCareer();
+    capDone = true; if (!TEST || QS.get('save')) store.set('capMax', 1);
+  }
   xpLine(); if (!$('shop').hidden) openShop(); // signing in or out changes the balance shown (∞ or the real one)
 }
-if (window.BackRoomCaptains) { BackRoomCaptains.ready.then(captainMax); BackRoomCaptains.onChange(captainMax); }
+if (window.BackRoomCaptains) { BackRoomCaptains.ready.then(captainMax); BackRoomCaptains.onChange(captainMax); if (BackRoomCaptains.onPerks) BackRoomCaptains.onPerks((g) => { if (g === 'golf') captainMax(); }); }
+function setLevel(id, l) {
+  const u = UPG_ALL.find((x) => x.id === id); if (!u || !isCaptain()) return;
+  l = clamp(l, 0, u.max); if (l === CAR.lv[id]) return;
+  CAR.lv[id] = l; saveCareer(); sfx('cupdrop'); openShop(); xpLine();
+}
 function xpLine() { const n = owned(); $('xpInfo').innerHTML = `<span class="xpchip">${xpTxt()} XP${n ? ' · ' + n + ' upgrade' + (n === 1 ? '' : 's') : ''}</span>`; }
 function pipsHTML(l, max) { let h = '<div class="pips">'; for (let i = 0; i < max; i++) h += `<i class="${i < l ? 'on' : ''}"></i>`; return h + '</div>'; }
 function upHTML(u, tier) {
   const l = CAR.lv[u.id], cost = upCost(u), maxed = l >= u.max;
+  const pick = isCaptain();
   return `<div class="up"><div><b>${u.n}</b>${tier ? `<span class="tier">${TIERS[l]}</span>` : ''}${pipsHTML(l, u.max)}</div>` +
-    `<button class="btn${!maxed && canPay(cost) ? ' pri' : ''}" data-up="${u.id}"${maxed || !canPay(cost) ? ' disabled' : ''}>${maxed ? 'Maxed' : (tier ? TIERS[l + 1] + ' · ' : 'Upgrade · ') + cost.toLocaleString() + ' XP'}</button>` +
+    (pick ? `<div class="lvpick"><button class="btn" data-lv="${u.id}" data-d="-1" aria-label="Lower ${u.n}"${l <= 0 ? ' disabled' : ''}>−</button><span>${l} / ${u.max}</span><button class="btn" data-lv="${u.id}" data-d="1" aria-label="Raise ${u.n}"${maxed ? ' disabled' : ''}>+</button></div>` :
+    `<button class="btn${!maxed && canPay(cost) ? ' pri' : ''}" data-up="${u.id}"${maxed || !canPay(cost) ? ' disabled' : ''}>${maxed ? 'Maxed' : (tier ? TIERS[l + 1] + ' · ' : 'Upgrade · ') + cost.toLocaleString() + ' XP'}</button>`) +
     `<p>${u.d} <span class="fx">${l ? 'Now: ' + u.fx(l) : 'Not upgraded'}${maxed ? '' : ' → ' + u.fx(l + 1)}</span></p></div>`;
 }
 function openShop(back) {
   $('shopXp').textContent = xpTxt() + ' XP';
+  const own = isOwner(), on = isCaptain();
+  $('perkRow').hidden = !own;
+  if (own) {
+    [...$('perkSeg').children].forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === on)));
+    $('perkNote').textContent = on ? 'XP never runs out, and − / + sets each upgrade to any level for free, so you can play with less power whenever you like.' : 'Off: you play on your saved levels with your real XP and normal prices, like everyone else.';
+    $('perkAll').hidden = !on;
+  }
   $('upStats').innerHTML = UPG.map((u) => upHTML(u, false)).join('');
   $('upClubs').innerHTML = SETS.map((u) => upHTML(u, true)).join('');
   $('upPacks').innerHTML = XP_PACKS.packs.map((p, i) => `<div class="pack">${p.xp.toLocaleString()} XP<button class="btn" data-pack="${i}"${XP_PACKS.enabled ? '' : ' disabled'}>${XP_PACKS.enabled ? 'Buy' : 'Coming soon'}</button></div>`).join('');
@@ -5408,7 +5441,14 @@ function buyXp(i) {
   // Switched off (XP_PACKS.enabled). When payments go live this hands the pack to the server wallet and waits for it.
   if (!XP_PACKS.enabled || !XP_PACKS.packs[i]) return;
 }
-$('upStats').onclick = $('upClubs').onclick = (e) => { const b = e.target.closest('[data-up]'); if (b && !b.disabled) buyUpgrade(b.dataset.up); };
+$('upStats').onclick = $('upClubs').onclick = (e) => {
+  const p = e.target.closest('[data-lv]'); if (p) { if (!p.disabled) setLevel(p.dataset.lv, CAR.lv[p.dataset.lv] + (+p.dataset.d)); return; }
+  const b = e.target.closest('[data-up]'); if (b && !b.disabled) buyUpgrade(b.dataset.up);
+};
+$('perkSeg').onclick = (e) => { const b = e.target.closest('[data-v]'); const C = window.BackRoomCaptains; if (b && C && C.setPerks && isOwner()) { C.setPerks('golf', b.dataset.v === '1'); xpLine(); openShop(); } };
+const allLevels = (top) => { if (!isCaptain()) return; UPG_ALL.forEach((u) => { CAR.lv[u.id] = top ? u.max : 0; }); saveCareer(); sfx('cupdrop'); openShop(); xpLine(); };
+$('perkMax').onclick = () => allLevels(1);
+$('perkOff').onclick = () => allLevels(0);
 $('upPacks').onclick = (e) => { const b = e.target.closest('[data-pack]'); if (b && !b.disabled) buyXp(+b.dataset.pack); };
 const lvStr = () => UPG_ALL.map((u) => CAR.lv[u.id].toString(36)).join('');
 const lvSum = (s) => typeof s === 'string' ? [...s.slice(0, UPG_ALL.length)].reduce((a, ch) => a + clamp(parseInt(ch, 36) || 0, 0, 10), 0) : 0;

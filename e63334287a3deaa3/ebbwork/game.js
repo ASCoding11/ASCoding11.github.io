@@ -44,7 +44,9 @@ function owned(){return GEAR.filter(function(g){return g.slot&&save.gear[g.id]})
 // Captains (BackRoomCaptains in ../captains.js: the site's captains, or ?floodcap=1 on localhost and in test browsers)
 // can play any job straight away, with every tool that job needs on the bar. Nothing about it is saved: an ordinary
 // player's game is unchanged, and a captain's own save keeps only the stars and pay they really earn.
-function captain(){try{return !!(window.BackRoomCaptains&&BackRoomCaptains.may(false,'floodcap','floodcap'))}catch(e){return false}}
+function captain(){try{var C=window.BackRoomCaptains;return !!(C&&((C.perks?C.perks('floodcrew'):C.captain())||C.test('floodcap','floodcap')))}catch(e){return false}}
+// a captain can switch those perks off and on in Settings (captains.js setPerks('floodcrew'), kept in this browser)
+function perkRow(){var C=window.BackRoomCaptains,r=$('sPerkRow');if(!r)return;r.hidden=!(C&&C.captain&&C.captain());if(r.hidden)return;var on=C.perksOn?C.perksOn('floodcrew'):true;[].forEach.call($('sPerk').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.v==='1'===on))})}
 function starred(id){return !!(save.jobs[id]&&save.jobs[id].stars)}
 // Each story's jobs open one after another. The first story's first job is open from the start (and its order is the one
 // the game always had); every other story's first job opens once Marlow Row has a star.
@@ -745,6 +747,9 @@ function seg(id,key,after){var el=$(id);function paint(){[].forEach.call(el.chil
 $('sSens').value=save.set.sens;$('sVol').value=save.set.vol;
 $('sSens').oninput=function(){save.set.sens=+this.value;persist()};$('sVol').oninput=function(){save.set.vol=+this.value;persist();if(master)master.gain.value=save.set.vol};
 seg('sQ','q',function(){resize();fitShadow()});seg('sInv','inv');
+[].forEach.call($('sPerk').children,function(b){b.onclick=function(){var C=window.BackRoomCaptains;if(C&&C.setPerks)C.setPerks('floodcrew',b.dataset.v==='1')}});
+function perksChanged(){perkRow();if(state!=='play')try{drawBoard()}catch(e){}}
+if(window.BackRoomCaptains){if(BackRoomCaptains.onChange)BackRoomCaptains.onChange(perksChanged);if(BackRoomCaptains.ready)BackRoomCaptains.ready.then(perkRow);if(BackRoomCaptains.onPerks)BackRoomCaptains.onPerks(function(g){if(g==='floodcrew')perksChanged()})}perkRow();
 
 // ---------------------------------------------------------------- keyboard and mouse
 addEventListener('keydown',function(e){
