@@ -151,6 +151,12 @@ kbd{font-family:var(--f-b);font-weight:700;font-size:12px;padding:1px 6px;border
 .pips i{flex:0 0 auto;width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
 .pips i.on{background:var(--gold)}
 .up .btn{min-height:40px;padding:8px 14px;font-size:14px;grid-row:1/3;grid-column:2;white-space:nowrap}
+#ward{justify-content:flex-end;background:linear-gradient(90deg,rgba(8,22,15,0) 0,rgba(8,22,15,0) 38%,rgba(8,22,15,.72) 70%)}
+#ward .card{width:min(470px,100%)}
+.sw{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.28);padding:0}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--gold)}
+@media (max-aspect-ratio:1/1){#ward{align-items:flex-end;padding:10px;background:linear-gradient(180deg,rgba(8,22,15,0) 0,rgba(8,22,15,0) 40%,rgba(8,22,15,.7) 60%)}#ward .card{max-height:56%;padding:16px}}
 .up .lvpick{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:4px}
 .up .lvpick .btn{grid-row:auto;grid-column:auto;min-width:42px;padding:8px 0;font-size:20px;line-height:1}
 .up>div:first-child{min-width:0}
@@ -299,6 +305,7 @@ body.touch #hint{display:none}
       <button class="btn pri" id="tNew">New round</button>
       <button class="btn" id="tOnline">Play online</button>
       <button class="btn" id="tShop">Upgrades</button>
+      <button class="btn" id="tWard">Wardrobe</button>
       <button class="btn" id="tHelp">How to play</button>
       <button class="btn" id="tSet">Settings</button>
     </div>
@@ -307,6 +314,18 @@ body.touch #hint{display:none}
   </div>
 </div>
 
+<div id="ward" class="screen" hidden>
+  <div class="card">
+    <div class="cardhead"><h2>Wardrobe</h2></div>
+    <p class="sub">Pick a look, or make your own. Course kit wears each course's colours. In local matches your top takes each player's colour.</p>
+    <div class="lbl">Looks</div><div class="seg" id="wFits"></div>
+    <div class="lbl">Hat</div><div class="seg" id="wHat"></div><div class="sw" id="wHatC"></div>
+    <div class="lbl">Top</div><div class="seg" id="wTop"></div><div class="sw" id="wTopC"></div>
+    <div class="lbl" id="wShirtL">Shirt</div><div class="sw" id="wShirt"></div>
+    <div class="lbl">Trousers</div><div class="sw" id="wTrou"></div>
+    <div class="row"><button class="btn pri" id="wDone">Done</button></div>
+  </div>
+</div>
 <div id="shop" class="screen" hidden>
   <div class="card">
     <div class="cardhead"><h2>Upgrades</h2><span class="xpchip" id="shopXp">0 XP</span></div>
@@ -3713,10 +3732,10 @@ const golfer = new THREE.Group();
   };
 
   // ---- colours: every vertex remembers its palette entry and its own shade, so the outfit can be repainted later ----
-  const SHIRT = 0, COLLAR = 1, TROU = 2, CAP = 3, SKIN = 4, HAIR = 5, WHITE = 6, DARK = 7, STEEL = 8, BELT = 9, BRIM = 10, EYE = 11, IRIS = 12, SADDLE = 13, CROWN = 14, GRAPH = 15, SOCK = 16, LIP = 17;
-  const PAL = [0x2a6aa6, 0x1f5486, 0xd6cfba, 0xf4f2ea, 0xb87850, 0x33241a, 0xf2f0e8, 0x1d1f23, 0xb4bac2, 0x3a2a1c, 0xd9d6cc, 0xe9e4dc, 0x3d2616, 0x2a3140, 0x101114, 0x2c2e33, 0xe6e3dc, 0x8e4236].map((h) => new THREE.Color(h));
+  const SHIRT = 0, COLLAR = 1, TROU = 2, CAP = 3, SKIN = 4, HAIR = 5, WHITE = 6, DARK = 7, STEEL = 8, BELT = 9, BRIM = 10, EYE = 11, IRIS = 12, SADDLE = 13, CROWN = 14, GRAPH = 15, SOCK = 16, LIP = 17, JKT = 18, JTRIM = 19, CREST = 20;
+  const PAL = [0x2a6aa6, 0x1f5486, 0xd6cfba, 0xf4f2ea, 0xb87850, 0x33241a, 0xf2f0e8, 0x1d1f23, 0xb4bac2, 0x3a2a1c, 0xd9d6cc, 0xe9e4dc, 0x3d2616, 0x2a3140, 0x101114, 0x2c2e33, 0xe6e3dc, 0x8e4236, 0x1f6b3a, 0x174f2c, 0xd8b45a].map((h) => new THREE.Color(h));
   // which picture each palette entry is drawn with (0 knit, 1 twill, 2 skin, 3 leather, 4 creases only, 5 plain) and how shiny it is
-  const DEF = [[0, 0], [0, 0], [1, 0], [1, 0], [2, 0.13], [4, 0.25], [3, 0.36], [3, 0.2], [5, 0.92], [3, 0.3], [1, 0], [5, 0.7], [5, 0.75], [3, 0.36], [5, 0.97], [5, 0.7], [0, 0], [2, 0.3]];
+  const DEF = [[0, 0], [0, 0], [1, 0], [1, 0], [2, 0.13], [4, 0.25], [3, 0.36], [3, 0.2], [5, 0.92], [3, 0.3], [1, 0], [5, 0.7], [5, 0.75], [3, 0.36], [5, 0.97], [5, 0.7], [0, 0], [2, 0.3], [1, 0.05], [1, 0.05], [5, 0.75]];
   const geos = [];
   const paint = () => { for (const g of geos) { const c = g.attributes.color.array, r = g.userData.roles, t = g.userData.tint; for (let i = 0, j = 0; i < r.length; i++, j += 3) { const p = PAL[r[i]]; c[j] = p.r * t[j]; c[j + 1] = p.g * t[j + 1]; c[j + 2] = p.b * t[j + 2]; } g.attributes.color.needsUpdate = true; } };
 
@@ -3859,6 +3878,8 @@ const golfer = new THREE.Group();
     }
   }
   const pelvis = piece();
+  let chest, head, hairTop, poloCollar;
+  const hats = {}, tops = {}, sleeves = {};
   // torso in a polo shirt: tucked into the belt and bloused over it in folds, a chest and shoulder blades, the yoke out to
   // the shoulders, a collar that stands off the neck with its leaf folded down, a placket with three buttons, and the neck
   {
@@ -3872,13 +3893,48 @@ const golfer = new THREE.Group();
     use(WHITE, 5, 0.6); for (const y of [0.322, 0.368, 0.414]) { const p = sf(y, 0, 0.0035); ball(p[0], p[1], p[2], 0.002, 0.0055, 0.0055, 7, 0.95); }
     use(COLLAR); decal(sf, (u, v) => [mix(0.3, 0.318, v), -mix(0.5, 0.62, u)], 2, 2, 0.0015, 1);      // a small badge on the chest
     use(SKIN); tube(smooth([[0.4, -0.006, 0.05, 0.054, 0.056], [0.47, 0, 0.048, 0.052, 0.052], [0.54, 0.01, 0.048, 0.05, 0.05], [0.615, 0.018, 0.046, 0.048, 0.049]], 2), NS(14), (a, y) => (1 - 0.3 * sst(0.5, 0.58, y) * sat(Math.cos(a) + 0.3)) * (1 - 0.18 * sst(0.5, 0.44, y)), { cap1: 1 });
+    chest = piece();
     xf(tm.makeTranslation(0, 0.45, 0).multiply(t1.makeRotationZ(-0.24)).multiply(t1.makeTranslation(0, -0.45, 0)));      // the collar sits lower at the front
     use(COLLAR); tube([[0.42, 0.002, 0.07, 0.072, 0.08], [0.455, 0.004, 0.062, 0.064, 0.066], [0.486, 0.006, 0.0585, 0.06, 0.0605]], NS(18), (a, y) => 0.78 + 0.22 * sst(0.44, 0.48, y));
     { const g = [], nc = NS(20); for (let j = 0; j < 4; j++) { const row = [], v = j / 3; for (let i = 0; i <= nc; i++) { const a = 0.3 + (PI2 - 0.6) * i / nc, k = sat(1 - Math.min(a, PI2 - a) / 1.1), r = mix(0.061, 0.09 + 0.012 * k, v ** 0.8), y = 0.488 - (0.04 + 0.034 * k * k) * v * v + 0.004 * Math.sin(Math.PI * v); row.push([0.006 + r * Math.cos(a), y, r * 1.03 * Math.sin(a)]); } g.push(row); }
       sheet(g, 0.004, (r) => r === 3 ? 0.9 : 1.04, undefined, 0.62, { from: [0, 0.3, 0] }); }
     xf(null);
+    poloCollar = piece();      // its own piece: a quarter-zip or a windbreaker hides it
+    // ---- the tops worn over the polo (wear() shows one at a time). Each is a shell a little off the shirt, hanging
+    //      straight over the belt instead of tucked in; rows as above. JKT is the top's colour, JTRIM a darker shade of it.
+    const upper = [[0.08, 0.004, 0.124, 0.122, 0.172], [0.16, 0.008, 0.127, 0.122, 0.178], [0.23, 0.01, 0.134, 0.124, 0.192], [0.3, 0.012, 0.136, 0.129, 0.204], [0.36, 0.006, 0.123, 0.125, 0.209], [0.4, 0, 0.109, 0.113, 0.211], [0.428, -0.004, 0.09, 0.097, 0.196], [0.446, -0.004, 0.076, 0.082, 0.146]];
+    const JR = smooth([[-0.118, -0.008, 0.138, 0.154, 0.19], [-0.06, -0.006, 0.142, 0.154, 0.19], [0, -0.002, 0.138, 0.138, 0.184], ...upper], 2), sfJ = surf(JR, E);
+    const PR = smooth([[-0.078, -0.006, 0.134, 0.15, 0.182], [-0.052, -0.006, 0.137, 0.152, 0.185], [0, -0.002, 0.134, 0.136, 0.18], ...upper.map((r) => [r[0], r[1], r[2] - 0.002, r[3] - 0.002, r[4] - 0.002])], 2), sfP = surf(PR, E);
+    const sh = (hemTop, hemBot) => (a, y) => (1 - 0.2 * sat((Math.abs(Math.sin(a)) - 0.8) / 0.2) * bell(y, 0.27, 0.1)) * (1 - 0.12 * sst(0.42, 0.446, y)) * (1 - 0.12 * bell(wrapA(a, Math.PI), 0, 0.2) * sst(0.4, 0.25, y)) * (y < hemTop ? 0.86 : 1) * (y < hemBot ? 0.8 : 1);
+    const rib = (a, y) => 0.0011 * Math.sin(a * 60) * (y < -0.05 ? 1 : 0);
+    // the champion's jacket: single breasted, a V of shirt at the front with lapels either side, two buttons, a crest
+    // on the breast pocket
+    use(JKT, 1, 0.06); tube(JR, n, sh(-0.11, -0.2), { e: E, cap0: 0.4 });
+    use(SHIRT); decal(sfJ, (u, v) => [mix(0.215, 0.446, v), (u - 0.5) * 2 * mix(0.02, 0.6, v ** 1.15)], 4, 8, 0.0007, (r, c) => c === 0 || c === 4 ? 0.8 : 1);
+    for (const s of [-1, 1]) { use(JTRIM, 1, 0.08);
+      decal(sfJ, (u, v) => { const w0 = mix(0.02, 0.6, v ** 1.15); return [mix(0.205, 0.446, v), s * (w0 + mix(0.03, 0.34, sst(0, 0.75, v) * (1 - 0.35 * sst(0.8, 1, v))) * u)]; }, 2, 8, 0.0028, (r, c) => c === 0 ? 1.08 : c === 2 ? 0.8 : 0.96); }
+    use(JTRIM, 1, 0.08); decal(sfJ, (u, v) => [0.282 + 0.004 * v, -mix(0.36, 0.66, u)], 4, 1, 0.0012, 0.7);      // breast pocket
+    use(CREST); decal(sfJ, (u, v) => [0.292 + 0.036 * v, -mix(0.43, 0.59, u)], 3, 3, 0.0016, (r, c) => (r + c) % 2 ? 0.86 : 1.06);
+    for (const y of [0.19, 0.125]) { const q = sfJ(y, 0, 0.0035); use(CREST, 5, 0.8); ball(q[0], q[1], q[2], 0.0035, 0.0075, 0.0075, 8, 0.95); }
+    for (const s of [-1, 1]) { use(JTRIM, 1, 0.06); decal(sfJ, (u, v) => [0.02 + 0.005 * v, s * mix(0.72, 1.18, u)], 4, 1, 0.0012, 0.7); }      // pocket flaps
+    tops.jacket = piece();
+    // quarter-zip pullover: fine knit, a ribbed hem, a stand-up collar zipped part way down
+    const collar = (top) => tube(smooth([[0.43, -0.004, 0.089, 0.095, 0.172], [0.446, -0.004, 0.08, 0.086, 0.142], [0.458, -0.005, 0.075, 0.08, 0.116], [0.47, -0.005, 0.07, 0.073, 0.088], [top, -0.004, 0.066, 0.068, 0.074]], 2), n, (a, y) => 0.92 + 0.1 * sst(0.45, top, y), { e: E });
+    const zip = (y0, sf2, glow) => { const path = []; for (let k = 0; k <= 10; k++) { const y = mix(y0, 0.446, k / 10); path.push(sf2(y, 0, 0.0015)); } for (const y of [0.46, 0.48, 0.5]) { const q = [-0.004 + 0.066 + 0.0016, y, 0]; path.push(q); }
+      use(STEEL, 5, glow); tubeP(path, 0.0017, 5, 1); const t = path[path.length - 1]; box(0.004, 0.014, 0.007, tm.makeTranslation(t[0] + 0.003, t[1] - 0.012, 0)); };
+    use(JKT, 0, 0.02); tube(PR, n, sh(-0.052, -0.3), { e: E, cap0: 0.4, bump: rib }); collar(0.5); zip(0.36, sfP, 0.85);
+    tops.qzip = piece();
+    // windbreaker: smooth shiny nylon, zipped all the way, a darker hem and collar
+    use(JKT, 5, 0.32); tube(PR, n, sh(-0.052, -0.3), { e: E, cap0: 0.4 }); use(JTRIM, 5, 0.25); collar(0.505);
+    use(JTRIM, 5, 0.25); for (const s of [-1, 1]) decal(sfP, (u, v) => [mix(0.19, 0.36, v), s * mix(1.2, 1.28, u)], 1, 4, 0.0012, 0.9);      // seams down the sides
+    zip(-0.07, sfP, 0.8);
+    tops.wind = piece();
+    // sweater vest: knit, no sleeves, a V-neck with ribbed trim
+    use(JKT, 0, 0); tube(PR, n, sh(-0.052, -0.3), { e: E, cap0: 0.4, bump: rib });
+    use(SHIRT); decal(sfP, (u, v) => [mix(0.3, 0.446, v), (u - 0.5) * 2 * mix(0.02, 0.5, v)], 4, 6, 0.0007, 1);
+    use(JTRIM, 0, 0); for (const s of [-1, 1]) decal(sfP, (u, v) => [mix(0.29, 0.446, v), s * (mix(0.02, 0.5, v) + 0.07 * u)], 1, 6, 0.0018, 0.9);
+    tops.vest = piece();
   }
-  const chest = piece();
   // head: one skin over the skull, jaw and face (brow, eye sockets, nose with its bridge, tip and wings, cheekbones, lips,
   // chin), then eyes with lids and lashes, eyebrows, ears, hair at the sides and nape, and a six-panel cap with a stiff
   // curved brim, a button on top, a badge and a strap across the opening at the back
@@ -3926,6 +3982,8 @@ const golfer = new THREE.Group();
       for (let r = 0; r <= nr; r++) { const row = [], v = r / nr, a0 = mix(80, 58, sst(0.45, 0.85, v)); for (let c = 0; c <= nc; c++) { const ad = mix(a0, 360 - a0, c / nc), a = ad * DEG, da = Math.abs(ad - 180), yl = mix(-0.066, -0.01, sst(50, 95, da)), y = mix(yl, 0.066, v);
         row.push(headPt(y, a, 0.0012 + 0.0058 * Math.sin(Math.PI * Math.min(1, v * 0.8 + 0.2)) * sst(0, 3, Math.min(c, nc - c)) * (1 - 0.85 * bell(da, 82, 16) * bell(y, -0.014, 0.032)))); } g.push(row); }
       use(HAIR); patch(g, (r, c) => streak[c] * (0.72 + 0.28 * sst(0, 2, r)), { from: [0, 0, 0] }); }
+    head = piece();
+    // the hats: wear() shows one (or none). Each is its own piece, posed with the head.
     // cap
     xf(tm.makeTranslation(0, 0.04, 0).multiply(t1.makeRotationZ(0.1)));
     { const EC = 0.94, n = NS(24), seam = (a) => { let m = 0; for (let k = 0; k < 6; k++) m = Math.max(m, bell(wrapA(a, k * Math.PI / 3), 0, 0.05)); return m; };
@@ -3942,8 +4000,42 @@ const golfer = new THREE.Group();
       use(STEEL); { const p = sf(0.0075, Math.PI, 0.004); ball(p[0], p[1], p[2], 0.002, 0.0062, 0.008, 6); }
       use(COLLAR); decal(sf, (u, v) => [0.03 + 0.022 * v, (u - 0.5) * 0.21], 2, 2, 0.0013, 1); }
     xf(null);
+    hats.cap = piece();
+    // a stiff curved peak like the cap's: len how far it reaches, dip how much its sides droop, y0 its height
+    const peak = (len, dip, y0, r0, rz0) => { const g = [], nu = TOUCH ? 4 : 6, nv = TOUCH ? 8 : 14; for (let i = 0; i <= nu; i++) { const row = [], u = i / nu; for (let j = 0; j <= nv; j++) { const v = j / nv * 2 - 1, p = v * 1.2, ln = len * Math.cos(v * Math.PI / 2) ** 0.72 * u;
+      row.push([-0.01 + r0 * Math.cos(p) + ln, y0 - 0.013 * u - dip * v * v * (0.35 + 0.65 * u), rz0 * Math.sin(p) + ln * 0.2 * Math.sin(p)]); } g.push(row); }
+      sheet(g, 0.0045, (r) => 1 - 0.08 * (r % 2), BRIM, 0.78, { from: [0, -0.3, 0] }); };
+    // visor: the peak on a band round the head, the hair showing over it
+    xf(tm.makeTranslation(0, 0.04, 0).multiply(t1.makeRotationZ(0.1)));
+    { const n = NS(24), band = [[-0.002, -0.01, 0.1005, 0.1015, 0.0845], [0.012, -0.01, 0.1005, 0.1015, 0.0845], [0.024, -0.0105, 0.0995, 0.1005, 0.084]];
+      use(CAP); tube(band, n, (a, y) => y < 0.004 ? 0.82 : 1, { e: 0.94 }); tube(band.map((r) => [r[0], r[1], r[2] - 0.003, r[3] - 0.003, r[4] - 0.003]), n, 0.55, { e: 0.94, to: [-0.01, 0.011, 0] });
+      skin([hoop(0.024, -0.0105, 0, 0.0995, 0.1005, 0.084, 0.94, n, 0.9), hoop(0.024, -0.0105, 0, 0.0965, 0.0975, 0.081, 0.94, n, 0.9)], { from: [-0.01, -0.2, 0] });
+      use(CAP); peak(0.09, 0.021, 0.007, 0.0985, 0.085); }
+    xf(null); hats.visor = piece();
+    // bucket hat: a soft round crown with a stitched band and a brim sloping down all the way round
+    xf(tm.makeTranslation(0, 0.034, 0).multiply(t1.makeRotationZ(0.05)));
+    { const n = NS(24), rows = smooth([[0, -0.01, 0.105, 0.106, 0.09], [0.03, -0.011, 0.102, 0.103, 0.088], [0.058, -0.012, 0.095, 0.096, 0.082], [0.076, -0.013, 0.083, 0.084, 0.072], [0.085, -0.013, 0.06, 0.06, 0.052], [0.088, -0.013, 0.03, 0.03, 0.026]], 2);
+      use(CAP, 1, 0); tube(rows, n, (a, y) => (y < 0.006 ? 0.84 : 1) * (1 - 0.12 * bell(y, 0.028, 0.0035)) * (1 - 0.06 * bell(y, 0.017, 0.0025)), { e: 0.94, cap1: 0.95, apex1: [-0.013, 0.0895, 0] });
+      const g = [], nc = NS(28); for (let r = 0; r <= 3; r++) { const row = [], v = r / 3; for (let c = 0; c <= nc; c++) { const a = Math.PI + c / nc * PI2, co = Math.cos(a), si = Math.sin(a);
+        row.push([-0.01 + (0.104 + 0.052 * v) * spow(co, 0.94), 0.002 - 0.03 * v - 0.004 * v * v, (0.089 + 0.052 * v) * spow(si, 0.94)]); } g.push(row); }
+      sheet(g, 0.003, (r) => r === 3 ? 0.88 : 1 - 0.07 * (r % 2), BRIM, 0.72, { from: [0, -0.3, 0] }); }
+    xf(null); hats.bucket = piece();
+    // flat cap: a low crown in tweed pulled forward over a short stiff peak
+    xf(tm.makeTranslation(0, 0.038, 0).multiply(t1.makeRotationZ(0.03)));
+    { const n = NS(24), rows = smooth([[0, -0.009, 0.1015, 0.1025, 0.0865], [0.016, -0.004, 0.106, 0.1, 0.089], [0.032, 0.006, 0.106, 0.09, 0.087], [0.045, 0.016, 0.092, 0.072, 0.076], [0.052, 0.02, 0.064, 0.05, 0.054], [0.055, 0.021, 0.03, 0.025, 0.026]], 2);
+      use(CAP, 1, 0.04); tube(rows, n, (a, y) => (y < 0.005 ? 0.84 : 1) * (1 - 0.1 * bell(wrapA(a, 0), 0, 0.04) * sst(0.02, 0.04, y)), { e: 0.94, cap1: 0.95, apex1: [0.021, 0.056, 0] });
+      use(CAP, 1, 0.04); peak(0.042, 0.008, 0.004, 0.1, 0.086); }
+    xf(null); hats.flat = piece();
+    // hair over the top of the head, for no hat or a visor: short and neat, a hairline at the front, thinning to
+    // nothing where it meets the hair at the sides
+    { const g = [], nc = NS(26), nr = TOUCH ? 6 : 9; let h = 11; const streak = []; for (let c = 0; c <= nc; c++) { h = h * 16807 % 2147483647; streak.push(0.86 + 0.28 * h / 2147483647); }
+      for (let r = 0; r <= nr; r++) { const row = [], v = r / nr; for (let c = 0; c <= nc; c++) { const a = Math.PI + c / nc * PI2, ca = Math.cos(a), y0 = mix(0.03, 0.05, sst(-0.2, 0.8, ca)); let q;
+          if (v <= 0.5) { const y = mix(y0, 0.066, v / 0.5); q = headPt(y, a, 0.0012 + 0.0062 * sst(0, 0.35, v)); }
+          else { const k = (v - 0.5) / 0.5, an = k * Math.PI / 2, b = headPt(0.066, a, 0.0074), cx = -0.011 + 0.006 * k; q = [cx + (b[0] - cx) * Math.cos(an), 0.066 + 0.046 * Math.sin(an), b[2] * Math.cos(an)]; }
+          row.push(q); } g.push(row); }
+      use(HAIR); patch(g, (r, c) => streak[c] * (0.74 + 0.26 * sst(0, 2, r)), { from: [-0.01, 0, 0] }); }
+    hairTop = piece();
   }
-  const head = piece();
   // legs: thigh and shin in trousers (the inside of each leg in shade, a pressed crease down the front, the cuff breaking
   // over the shoe), a sock, and a saddle shoe: a shaped last, laces, a pale midsole and a dark sole
   const leg = (s) => {
@@ -3999,22 +4091,44 @@ const golfer = new THREE.Group();
     return piece();
   };
   const foreL = forearm(true), foreR = forearm(false);
-  // fingers and thumb, closed round the grip. Modelled about the shaft (+Y up it): the back of the hand is on +Z, the four
+  // long sleeves for the quarter-zip, windbreaker and jacket: over the polo's short sleeve to the elbow, then down the
+  // forearm to a cuff at the wrist (JKT, the top's colour; repainted for each top's cloth in wear())
+  {
+    const n = NS(16);
+    use(JKT, 1, 0.06); tube(domed(smooth([[-UARM - 0.022, 0, 0.051, 0.051, 0.05], [-0.22, 0, 0.056, 0.057, 0.055], [-0.11, 0, 0.0615, 0.0615, 0.06], [0, 0, 0.0632, 0.0632, 0.0625]], 2), 0, 0.06), n,
+      (a, y) => (1 - 0.12 * sat(-Math.sin(a)) * sst(-0.1, -0.28, y)) * (1 - 0.06 * Math.sin(a * 3 + y * 40) * bell(y, -0.29, 0.03)), { cap0: 0.5 });
+    sleeves.u = piece();
+    use(JKT, 1, 0.06); tube(smooth([[-0.238, 0, 0.0405, 0.0405, 0.0385], [-0.222, 0, 0.0415, 0.0415, 0.0395], [-0.19, 0, 0.0445, 0.0445, 0.042], [-0.12, 0, 0.0505, 0.0505, 0.048], [-0.05, 0, 0.0535, 0.0535, 0.051], [0.02, 0, 0.052, 0.052, 0.051]], 2), n,
+      (a, y) => (y < -0.222 ? 0.8 : 1) * (1 - 0.14 * sat(-Math.sin(a)) * sst(-0.05, -0.2, y)) * (1 - 0.05 * Math.sin(a * 3 - y * 50) * bell(y, -0.06, 0.04)), { cap0: 0.45 });
+    sleeves.f = piece();
+  }
+  const sleeveUL = sleeves.u, sleeveUR = piece(sleeves.u.geometry), sleeveFL = sleeves.f, sleeveFR = piece(sleeves.f.geometry);
+  // fingers and thumb, closed round the grip. Modelled about the shaft (+Y up it): the back of the hand is on +Z, the
   // fingers start there, go round under the shaft and come back up the other side, and the thumb lies along the top of
-  // the grip toward the club head. The left hand is the mirror image.
+  // the grip toward the club head. The left hand is the mirror image. The four fingers are one smooth wrap (they used to
+  // be four fat tubes, which read as sausages): a ridge for each finger with a crease between, the index reaching
+  // furthest round and the little finger least, every edge and fingertip tucking into the grip.
   const fist = (s, glove) => {
     xf(s < 0 ? tm.makeScale(1, 1, -1) : null); use(glove ? WHITE : SKIN);
-    const add = glove ? 0.0012 : 0, nf = NS(8), ns = TOUCH ? 6 : 10;
-    [[-0.028, 0.0104, 0.0182, 235], [-0.0095, 0.0106, 0.0187, 240], [0.009, 0.0102, 0.0182, 235], [0.0265, 0.0094, 0.0174, 218]].forEach(([y, r, R, sp]) => { const path = [], rad = [];
-      for (let k = 0; k <= ns; k++) { const f = k / ns, a = (102 + sp * f) * DEG, rr = R + add + 0.0055 * (1 - sst(0, 0.22, f)); path.push([rr * Math.cos(a), y - 0.004 * f, rr * Math.sin(a)]); rad.push((r + add) * (1.12 - 0.3 * f)); }
-      tubeP(path, rad, nf, (k, a) => (1 - 0.2 * Math.cos(a) * Math.cos(a)) * (1 - 0.16 * (bell(k / ns, 0.42, 0.06) + bell(k / ns, 0.74, 0.05))), { nrm: [0, 1, 0], flat: 0.8 }); });
-    tubeP([[0.027, 0.022, 0.017], [0.0238, 0.004, 0.01], [0.0215, -0.016, 0.005], [0.0205, -0.036, 0.002], [0.0198, -0.05, 0.001]], [0.0118 + add, 0.0108 + add, 0.0098 + add, 0.009 + add, 0.0075 + add], nf, (k) => 1 - 0.1 * (k === 2));
-    ball(0.022, 0.016, 0.016, 0.013, 0.02, 0.011, nf, 0.95);
-    ball(0.005, 0, 0.0225, 0.027, 0.042, 0.0135 + add, NS(10), 1);      // the back of the hand, and its knuckles
-    for (const y of [-0.028, -0.0095, 0.009, 0.0265]) ball(-0.012, y, 0.0295 + add, 0.0085, 0.0088, 0.0075, nf, 0.97);
+    const add = glove ? 0.0011 : 0, nf = NS(8), na = TOUCH ? 10 : 18, ny = TOUCH ? 12 : 22;
+    const FY = [-0.0272, -0.0092, 0.0088, 0.0258], SP = [232, 240, 233, 212], Y0 = -0.0365, Y1 = 0.0345;
+    const lenAt = (y) => { if (y <= FY[0]) return SP[0]; for (let i = 0; i < 3; i++) if (y <= FY[i + 1]) return mix(SP[i], SP[i + 1], ease((y - FY[i]) / (FY[i + 1] - FY[i]))); return SP[3]; };
+    const prof = (y) => { let p = 0; for (const c of FY) p = Math.max(p, Math.sqrt(Math.max(0, 1 - ((y - c) / 0.0092) ** 2))); return p; };
+    const g = [];
+    for (let k = 0; k <= na; k++) { const f = k / na, row = [];
+      for (let j = 0; j <= ny; j++) { const v = j / ny, y = mix(Y0, Y1, v), u = 2 * v - 1, edge = Math.sqrt(Math.max(0, 1 - u ** 6));
+        const a = (100 + lenAt(y) * f) * DEG, tip = f > 0.8 ? Math.sqrt(Math.max(0, 1 - ((f - 0.8) / 0.2) ** 2)) : 1;
+        const rr = 0.0102 + (0.0124 + add) * (0.6 + 0.4 * prof(y)) * edge * tip * (1 + 0.2 * (1 - sst(0, 0.25, f)));
+        row.push([rr * Math.cos(a), y - 0.004 * f, rr * Math.sin(a)]); }
+      g.push(row); }
+    patch(g, (r, c) => { const y = mix(Y0, Y1, c / ny), f = r / na; return (0.66 + 0.34 * prof(y)) * (1 - 0.1 * bell(f, 0.45, 0.06) - 0.08 * bell(f, 0.72, 0.05)); }, { from: [0, 0, 0] });
+    tubeP([[0.026, 0.021, 0.016], [0.023, 0.004, 0.0098], [0.0208, -0.015, 0.005], [0.0198, -0.033, 0.002], [0.0192, -0.046, 0.001]], [0.0104 + add, 0.0094 + add, 0.0085 + add, 0.0078 + add, 0.0064 + add], nf, (k) => 1 - 0.08 * (k === 2));
+    ball(0.021, 0.015, 0.015, 0.012, 0.019, 0.0102, nf, 0.95);      // the pad at the root of the thumb
+    ball(0.004, 0, 0.0215, 0.025, 0.04, 0.0122 + add, NS(10), 1);      // the back of the hand
     return piece();
   };
   const fistL = fist(-1, true), fistR = fist(1, false);
+  golfer.userData.fists = [fistL, fistR];      // for the close-up checks
 
   // ---- clubs: iron, wood and putter. Each is set up so that at address its head sits just behind the ball ----
   // L = hands to the foot of the shaft, lie = shaft angle from the ground, hx/hy/hz = where the shaft meets the head,
@@ -4067,6 +4181,9 @@ const golfer = new THREE.Group();
   }
   paint();
 
+  // the clothes that can be swapped, and the body part each one moves with
+  const FOL = [...Object.values(hats).map((m) => [m, head]), [hairTop, head], ...Object.values(tops).map((m) => [m, chest]), [poloCollar, chest],
+    [sleeveUL, armL], [sleeveUR, armR], [sleeveFL, foreL], [sleeveFR, foreR]];
   // ---- posing ----
   const mP = pelvis.matrix, mC = chest.matrix, mH = head.matrix;
   const v0 = V(), v1 = V(), hipL = V(), hipR = V(), shL = V(), shR = V(), G = V(), G2 = V(), c = V(), g = V(), B = V(), E = V(), pole = V(), hA = V(), hN = V();
@@ -4160,17 +4277,100 @@ const golfer = new THREE.Group();
     const hs = ease((f - 0.12) / 0.6);
     rot(mH, (-10 * e + 82 * hs) * DEG, mix(K.lean + 12, -4, hs) * DEG, tilt * 0.5).setPosition(0, 0, 0);
     put(v1, mH, 0.012, 0.075, 0); mH.setPosition(put(v0, mC, 0.016, 0.55, 0).add(v1));
+    for (const [m, src] of FOL) m.matrix.copy(src.matrix);      // hats, hair, tops and sleeves ride on their body part
   };
   // new clothes: shirt (the collar a shade darker), trousers and cap (the under-brim a shade darker)
   golfer.userData.outfit = (shirt, trousers, cap) => {
     PAL[SHIRT].set(shirt); PAL[COLLAR].set(shirt).multiplyScalar(0.72); PAL[TROU].set(trousers); PAL[CAP].set(cap); PAL[BRIM].set(cap).multiplyScalar(0.8); paint();
   };
+  // what is worn: hat ('cap', 'visor', 'bucket', 'flat' or 'none'), top ('polo', 'qzip', 'wind', 'jacket' or 'vest') and the
+  // top's colour (the polo itself takes the shirt colour from outfit()). The sleeves take the top's cloth.
+  const CLOTH = { qzip: [0, 0.02], wind: [5, 0.32], jacket: [1, 0.06] };
+  golfer.userData.wear = (hat, top, topC) => {
+    for (const k in hats) hats[k].visible = k === hat;
+    hairTop.visible = hat === 'none' || hat === 'visor';
+    for (const k in tops) tops[k].visible = k === top;
+    poloCollar.visible = top !== 'qzip' && top !== 'wind';
+    const cl = CLOTH[top];
+    for (const m of [sleeveUL, sleeveUR, sleeveFL, sleeveFR]) m.visible = !!cl;
+    if (cl) for (const g of [sleeveUL.geometry, sleeveFL.geometry]) { const a = g.attributes.aS; if (a.array[0] !== cl[0] || a.array[1] !== cl[1]) { for (let i = 0; i < a.count; i++) { a.array[i * 2] = cl[0]; a.array[i * 2 + 1] = cl[1]; } a.needsUpdate = true; } }
+    PAL[JKT].set(topC === undefined ? 0x1f6b3a : topC); PAL[JTRIM].copy(PAL[JKT]).multiplyScalar(top === 'wind' ? 0.68 : 0.8); paint();
+  };
+  golfer.userData.wear('cap', 'polo');
   // set each club up once: sink the hips a little until both hands reach the grip with the head behind the ball
   for (const k of ['putter', 'wood', 'iron']) do { KINDS[k].g = null; golfer.userData.pose(0, k); } while (strain > -0.004 && (KINDS[k].py -= 0.004) > 0.85);
   golfer.userData.buildMs = performance.now() - T0; golfer.userData.texMs = T1 - T0;
 }
 function golferPose(a, kind) { golfer.userData.pose(a, kind); }
 function golferOutfit(shirt, trousers, cap) { golfer.userData.outfit(shirt, trousers, cap); }
+function golferWear(hat, top, topC) { golfer.userData.wear(hat, top, topC); }
+// ---------- wardrobe ----------
+// What the golfer wears, picked in Wardrobe (title screen). Saved as fairwild:wardrobe { v: 1, fit, hat, hatC, top, topC,
+// shirt, trou }: fit is 'course' (each course's own kit: L.kit, a cap and a polo; the default, so a player who never opens
+// Wardrobe looks as before), one of WARD_FITS' ids (a ready-made look) or 'custom' (the rest of the fields). Colours are
+// numbers (0xrrggbb). In a local match the top (the polo, or whatever is over it) takes each player's colour (lpDress).
+const WARD_HATS = [['cap', 'Cap'], ['visor', 'Visor'], ['bucket', 'Bucket'], ['flat', 'Flat cap'], ['none', 'No hat']];
+const WARD_TOPS = [['polo', 'Polo'], ['qzip', 'Quarter-zip'], ['wind', 'Windbreaker'], ['vest', 'Sweater vest'], ['jacket', 'Blazer']];
+const WARD_COL = {
+  hatC: [[0xf4f2ea, 'White'], [0x16181c, 'Black'], [0x1f2a44, 'Navy'], [0xb8282e, 'Red'], [0x1e5a34, 'Green'], [0xd6cfba, 'Stone'], [0x8a8f96, 'Grey'], [0x2a6aa6, 'Blue'], [0x6e6252, 'Tweed']],
+  topC: [[0x1a5a33, 'Champion green'], [0x1f2a44, 'Navy'], [0x16181c, 'Black'], [0x8a8f96, 'Grey'], [0xf1eee6, 'Cream'], [0x7a1f2b, 'Burgundy'], [0x6b5a3e, 'Tan'], [0x2f6bb5, 'Blue'], [0xb8382e, 'Red'], [0x2d4a3c, 'Forest']],
+  shirt: [[0xf4f2ea, 'White'], [0x1f2a44, 'Navy'], [0x16181c, 'Black'], [0xb8282e, 'Red'], [0x2a6aa6, 'Blue'], [0xa6cbe8, 'Sky'], [0xf2b6c6, 'Pink'], [0xe8d36a, 'Yellow'], [0x1e5a34, 'Green'], [0x7a4fa0, 'Purple'], [0xe2634a, 'Coral'], [0x8a8f96, 'Grey']],
+  trou: [[0xd6cfba, 'Khaki'], [0xf4f2ea, 'White'], [0x3a3f47, 'Charcoal'], [0x16181c, 'Black'], [0x1f2a44, 'Navy'], [0x8a8f96, 'Grey'], [0x6b5a3e, 'Brown'], [0x6e7d5a, 'Olive']]
+};
+const WARD_FITS = [
+  { id: 'green', n: 'Champion green', hat: 'cap', hatC: 0xf4f2ea, top: 'jacket', topC: 0x1a5a33, shirt: 0xf4f2ea, trou: 0x3a3f47 },
+  { id: 'club', n: 'Clubhouse', hat: 'cap', hatC: 0x1f2a44, top: 'qzip', topC: 0x1f2a44, shirt: 0xf4f2ea, trou: 0xd6cfba },
+  { id: 'links', n: 'Old links', hat: 'flat', hatC: 0x6e6252, top: 'vest', topC: 0x6b5a3e, shirt: 0xf4f2ea, trou: 0x3a3f47 },
+  { id: 'rain', n: 'Rain ready', hat: 'bucket', hatC: 0x16181c, top: 'wind', topC: 0x2f6bb5, shirt: 0xf4f2ea, trou: 0x16181c },
+  { id: 'final', n: 'Final round', hat: 'cap', hatC: 0x16181c, top: 'polo', topC: 0x16181c, shirt: 0xb8282e, trou: 0x16181c },
+  { id: 'summer', n: 'Summer', hat: 'visor', hatC: 0xf4f2ea, top: 'polo', topC: 0xf4f2ea, shirt: 0xf2b6c6, trou: 0xf4f2ea }
+];
+const WARD = (() => {
+  const w = store.get('wardrobe', null) || {}, col = (v, d) => Number.isInteger(v) && v >= 0 && v <= 0xffffff ? v : d, one = (v, list, d) => list.some((x) => x[0] === v) ? v : d;
+  return { v: 1, fit: w.fit === 'custom' || WARD_FITS.some((f) => f.id === w.fit) ? w.fit : 'course', hat: one(w.hat, WARD_HATS, 'cap'), top: one(w.top, WARD_TOPS, 'polo'),
+    hatC: col(w.hatC, 0xf4f2ea), topC: col(w.topC, 0x1a5a33), shirt: col(w.shirt, 0x2a6aa6), trou: col(w.trou, 0xd6cfba) };
+})();
+// the look being worn: the course's kit, a ready-made look or the player's own
+function wardLook() {
+  if (WARD.fit === 'course') { const k = LOOKc.kit; return { hat: 'cap', hatC: k[2], top: 'polo', topC: k[0], shirt: k[0], trou: k[1] }; }
+  return WARD_FITS.find((f) => f.id === WARD.fit) || WARD;
+}
+function dressGolfer(lpCol) {
+  const o = wardLook(); let shirt = o.shirt, topC = o.topC;
+  if (lpCol !== undefined) { if (o.top === 'polo') shirt = lpCol; else topC = lpCol; }
+  golferOutfit(shirt, o.trou, o.hatC); golferWear(o.hat, o.top, topC);
+}
+function openWard() {
+  if (!H) return;
+  const t = H.pointAt(0); golfer.position.set(t.x, H.h(t.x, t.z), t.z); golfer.rotation.y = Math.atan2(-H.teeDir.x, -H.teeDir.z);
+  GS.follow = 0; golferPose(0, 'iron'); golfer.visible = true;
+  GS.mode = 'ward'; GS.titleT = Math.atan2(H.teeDir.z, H.teeDir.x) + 0.9; snapCam = true;
+  wardUI(); dressGolfer(); showScreen('ward', 'title');
+}
+function closeWard() {
+  if (!TEST || QS.get('save')) store.set('wardrobe', WARD);
+  snapCam = true; dressGolfer(); openTitle();
+}
+function wardUI() {
+  const o = wardLook();
+  seg($('wFits'), [['course', 'Course kit'], ...WARD_FITS.map((f) => [f.id, f.n]), ['custom', 'Your own']], WARD.fit, (v) => {
+    if (v !== 'custom' && v !== 'course') Object.assign(WARD, WARD_FITS.find((f) => f.id === v), { fit: v });
+    else if (v === 'custom' && WARD.fit !== 'custom') Object.assign(WARD, wardLook(), { fit: 'custom' });
+    else WARD.fit = v;
+    delete WARD.id; delete WARD.n; wardUI(); dressGolfer();
+  });
+  // changing anything makes it the player's own look, starting from the one being worn
+  const set = (k, v) => { if (WARD.fit !== 'custom') Object.assign(WARD, wardLook(), { fit: 'custom' }); delete WARD.id; delete WARD.n; WARD[k] = v; wardUI(); dressGolfer(); };
+  seg($('wHat'), WARD_HATS, o.hat, (v) => set('hat', v));
+  seg($('wTop'), WARD_TOPS, o.top, (v) => set('top', v));
+  const sw = (el, key, cur) => { el.innerHTML = ''; for (const [c, n] of WARD_COL[key]) { const b = document.createElement('button'); b.style.background = '#' + c.toString(16).padStart(6, '0'); b.title = n; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', String(c === cur)); b.onclick = () => set(key, c); el.appendChild(b); } };
+  sw($('wHatC'), 'hatC', o.hatC); $('wHatC').hidden = o.hat === 'none';
+  sw($('wTopC'), 'topC', o.topC); $('wTopC').hidden = o.top === 'polo';
+  sw($('wShirt'), 'shirt', o.shirt); $('wShirtL').textContent = o.top === 'polo' ? 'Polo' : 'Shirt underneath';
+  $('wShirt').hidden = $('wShirtL').hidden = o.top === 'qzip' || o.top === 'wind';
+  sw($('wTrou'), 'trou', o.trou);
+}
+$('wDone').onclick = () => closeWard();
 const clubKind = (c) => c.putter ? 'putter' : c.wood ? 'wood' : 'iron';
 scene.add(golfer);
 // The golfer's shadow: the same shapes laid flat on the ground away from the sun. It is sharp where the shadow map is
@@ -4184,7 +4384,7 @@ const gShadow = [];
 const _pm = new THREE.Matrix4();
 function updateGolferShadow() {
   const on = golfer.visible && !!H;
-  for (const m of gShadow) m.visible = on;
+  for (const m of gShadow) m.visible = on && m.userData.src.visible;
   if (!on) return;
   golfer.updateMatrixWorld(true);
   const L = skyU.uSunDir.value, p = golfer.position, hl = Math.hypot(L.x, L.z) || 1, ux = -L.x / hl, uz = -L.z / hl;
@@ -4531,7 +4731,7 @@ function setCourseLook(course, H2) {
   COURSE = course; LOOKc = LOOK[course.style];
   const L = LOOKc;
   skyU.uTop.value.set(L.top); skyU.uMid.value.set(L.mid); skyU.uSun.value.set(L.sun); skyU.uCloud.value = L.clouds;
-  skyU.uSkyFx.value.fromArray(L.sky || [0, 0, 0, 0]); golferOutfit(L.kit[0], L.kit[1], L.kit[2]); skyU.uHazeC.value.set(L.hazeC); skyU.uHazeW.value.set(L.hazeW); skyU.uAtm.value.set(L.atm[0], L.atm[1], L.atm[2], L.atm[3]);
+  skyU.uSkyFx.value.fromArray(L.sky || [0, 0, 0, 0]); dressGolfer(); skyU.uHazeC.value.set(L.hazeC); skyU.uHazeW.value.set(L.hazeW); skyU.uAtm.value.set(L.atm[0], L.atm[1], L.atm[2], L.atm[3]);
   renderer.setClearColor(L.hazeC); renderer.toneMappingExposure = L.expo;
   hemi.color.set(L.hemiS); hemi.groundColor.set(L.hemiG); hemi.intensity = L.hemiI;
   sun.color.set(L.sun); sun.intensity = L.sunI;
@@ -4693,7 +4893,7 @@ function lpNext() {
   for (const i of left) { const b = L.ps[i].b, d = b ? Math.hypot(b.x - GS.pin.x, b.z - GS.pin.z) : 0; if (d > bd + 0.01) { bd = d; best = i; } }
   return best;
 }
-function lpDress() { const L = GS.round.local, k = LOOKc.kit; golferOutfit(new THREE.Color(L.ps[L.cur].c).getHex(), k[1], k[2]); }
+function lpDress() { const L = GS.round.local; dressGolfer(new THREE.Color(L.ps[L.cur].c).getHex()); }
 function lpAnnounce() { const L = GS.round.local, p = L.ps[L.cur]; banner(p.n + ' to play', p.st ? `Shot ${p.st + 1} · ${fmtShort(distPin())} to the pin` : `Hole ${H.num} · tee shot`); hud(); }
 function lpTurn() {
   lpSave();
@@ -4769,7 +4969,12 @@ function targetCam() {
 }
 function updateCam(dt) {
   const m = GS.mode;
-  if (m === 'title') {
+  if (m === 'ward') {      // the wardrobe: circle the golfer on the tee, keeping it clear of the card
+    GS.titleT += dt * 0.22;
+    const a = GS.titleT, p = golfer.position, port = innerHeight > innerWidth, D = port ? 4.4 : innerHeight < 520 ? 4.4 : 3.5, k = port ? 0 : 0.95;
+    tPos.set(p.x + Math.cos(a) * D, p.y + (port ? 0.75 : 1.2), p.z + Math.sin(a) * D);
+    tLook.set(p.x + Math.sin(a) * k, p.y + (port ? 0.15 : 0.95), p.z - Math.cos(a) * k);
+  } else if (m === 'title') {
     GS.titleT += dt * 0.05;
     const a = GS.titleT, g = H.green;
     tPos.set(g.x + Math.cos(a) * 110 - H.app.x * 60, GS.pin.y + 34, g.z + Math.sin(a) * 110 - H.app.z * 60);
@@ -4957,12 +5162,12 @@ function showCard() {
 }
 
 // ---------- screens ----------
-const SCREENS = ['title', 'setup', 'pause', 'settings', 'help', 'card', 'end', 'shop', 'online'];
+const SCREENS = ['title', 'setup', 'pause', 'settings', 'help', 'card', 'end', 'shop', 'online', 'ward'];
 let screenBack = null;
 function showScreen(id, back) {
   SCREENS.forEach((s) => { $(s).hidden = s !== id; });
   screenBack = back || null;
-  if (id && ['setup', 'pause', 'settings', 'help', 'card', 'end', 'shop'].includes(id)) { const b = $(id).querySelector('.btn.pri'); if (b && !TOUCH) setTimeout(() => b.focus(), 30); }
+  if (id && ['setup', 'pause', 'settings', 'help', 'card', 'end', 'shop', 'ward'].includes(id)) { const b = $(id).querySelector('.btn.pri'); if (b && !TOUCH) setTimeout(() => b.focus(), 30); }
 }
 function seg(el, items, cur, on) {
   el.innerHTML = '';
@@ -5058,7 +5263,7 @@ window.addEventListener('keydown', (e) => {
   const scr = SCREENS.find((s) => !$(s).hidden);
   if (k === 'Escape') {
     e.preventDefault();
-    if (scr === 'pause') unpause(); else if (scr === 'setup' || scr === 'online') showScreen('title'); else if (scr === 'shop') closeScreen(); else if (scr === 'card' || scr === 'help' || scr === 'settings') closeScreen(); else if (!scr) { if (GS.mode === 'swing') cancelSwing(); else if (GS.view === 'target') { GS.view = 'address'; $('bView').classList.remove('on'); } else pause(); }
+    if (scr === 'pause') unpause(); else if (scr === 'setup' || scr === 'online') showScreen('title'); else if (scr === 'shop') closeScreen(); else if (scr === 'ward') closeWard(); else if (scr === 'card' || scr === 'help' || scr === 'settings') closeScreen(); else if (!scr) { if (GS.mode === 'swing') cancelSwing(); else if (GS.view === 'target') { GS.view = 'address'; $('bView').classList.remove('on'); } else pause(); }
     return;
   }
   if (scr) { if (scr === 'card' && k === 'Tab') { e.preventDefault(); closeScreen(); } return; }
@@ -5133,6 +5338,7 @@ $('tNew').onclick = () => { ensureAudio(); openSetup(); };
 $('tResume').onclick = () => { ensureAudio(); const s = store.get('round', null); if (!s) return; GS.round = s; if (s.local) s.scores = s.local.ps[s.local.cur].sc; SET.course = s.course; startHole(!s.strokes); };
 $('tHelp').onclick = () => showScreen('help', 'title');
 $('tShop').onclick = () => openShop('title');
+$('tWard').onclick = () => openWard();
 $('tOnline').onclick = () => { ensureAudio(); openOnline(); };
 $('shopDone').onclick = () => { closeScreen(); xpLine(); };
 $('endShop').onclick = () => openShop('end');
@@ -5711,7 +5917,7 @@ function shotSetup(kind) {
   }
   snapCam = true;
 }
-if (TEST) window.__fw = { GS, get H() { return H; }, CLUBS, COURSES, genHole, simulateShot, strike, swingPress, prepareShot, newRound, startHole, renderer, camera, scene, setPower, doStrike, store, info: () => renderer.info.render, frameMs: () => frameMs, endFlyover, nextHole, shotResult, flatCarry, speedFor, CAR, UPG_ALL, upCost, buyUpgrade, effCarry, winMul, downSpeed, openShop, Net, MP, startMatch, matchPlayers, onNode, holeOut };
+if (TEST) window.__fw = { GS, get H() { return H; }, golfer, golferWear, golferOutfit, golferPose, CLUBS, COURSES, genHole, simulateShot, strike, swingPress, prepareShot, newRound, startHole, renderer, camera, scene, setPower, doStrike, store, info: () => renderer.info.render, frameMs: () => frameMs, endFlyover, nextHole, shotResult, flatCarry, speedFor, CAR, UPG_ALL, upCost, buyUpgrade, effCarry, winMul, downSpeed, openShop, Net, MP, startMatch, matchPlayers, onNode, holeOut };
 requestAnimationFrame(frame);
 setTimeout(boot, 30);
 </script>
