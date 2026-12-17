@@ -1192,6 +1192,53 @@ function detailTex() {
   return t;
 }
 const DETAIL = detailTex();
+// Close-up ground. Two tiling textures painted once at load and laid over the ground near the camera by the ground shader:
+// GRASS is a mat of grass blades seen from above (red/green: which way the surface leans, for the light; blue: how
+// bright), GRAIN holds three bare surfaces, one per channel (red: raked and wind-rippled sand, green: gravel and
+// pebbles, blue: fallen pine needles). Each wraps without a seam, and each channel averages mid-grey so it only adds detail.
+function tileCanvas(n, fill) { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'); x.fillStyle = fill; x.fillRect(0, 0, n, n); return [c, x]; }
+// draw something that may hang over an edge four times, so the picture wraps
+const wrap4 = (n, px, py, fn) => { for (const ox of [0, -n]) for (const oy of [0, -n]) fn(px + ox, py + oy); };
+function levelChannel(d, ch) { let m = 0; const n = d.length / 4; for (let i = 0; i < n; i++) m += d[i * 4 + ch]; m /= n; for (let i = 0; i < n; i++) d[i * 4 + ch] = clamp((d[i * 4 + ch] - m) * 1.0 + 128, 0, 255); }
+function grassTex() {
+  const N = 512, [c, x] = tileCanvas(N, 'rgb(58,58,58)'), R = rng(7717); x.lineCap = 'round';
+  for (let k = 0; k < 15000; k++) {
+    const px = R() * N, py = R() * N, a = R() * 6.283, L = 5 + R() * R() * 16, w = 0.9 + R() * 1.1, t = k / 15000, v0 = 40 + 70 * t + R() * 30, v1 = 120 + 135 * t * (0.5 + R() * 0.5);
+    const bend = (R() - 0.5) * 0.9, mx = Math.cos(a + bend) * L * 0.55, my = Math.sin(a + bend) * L * 0.55, ex = Math.cos(a) * L, ey = Math.sin(a) * L;
+    wrap4(N, px, py, (X, Y) => { const g = x.createLinearGradient(X, Y, X + ex, Y + ey); g.addColorStop(0, 'rgb(' + (v0 | 0) + ',' + (v0 | 0) + ',' + (v0 | 0) + ')'); g.addColorStop(1, 'rgb(' + (v1 | 0) + ',' + (v1 | 0) + ',' + (v1 | 0) + ')'); x.strokeStyle = g; x.lineWidth = w; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + mx, Y + my, X + ex, Y + ey); x.stroke(); });
+  }
+  const im = x.getImageData(0, 0, N, N), d = im.data, hgt = new Float32Array(N * N);
+  levelChannel(d, 0);
+  for (let i = 0; i < N * N; i++) hgt[i] = d[i * 4] / 255;
+  const at = (i, j) => hgt[((j + N) % N) * N + ((i + N) % N)];
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const o = (j * N + i) * 4, dx = (at(i + 1, j) - at(i - 1, j)) + 0.5 * (at(i + 2, j) - at(i - 2, j)), dy = (at(i, j + 1) - at(i, j - 1)) + 0.5 * (at(i, j + 2) - at(i, j - 2));
+    d[o + 2] = d[o]; d[o] = clamp(128 - dx * 150, 0, 255); d[o + 1] = clamp(128 - dy * 150, 0, 255); d[o + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t;
+}
+function grainTex() {
+  const N = 512, R = rng(9931), out = document.createElement('canvas'); out.width = out.height = N; const ox = out.getContext('2d'), res = ox.createImageData(N, N);
+  const g = (v) => { v = clamp(v, 0, 255) | 0; return 'rgb(' + v + ',' + v + ',' + v + ')'; };
+  // sand: grains, then soft ripples and a few rake lines worked in by hand below
+  { const [c, x] = tileCanvas(N, g(128)); for (let k = 0; k < 26000; k++) { x.fillStyle = g(128 + (R() - 0.5) * 150); x.fillRect(R() * N, R() * N, 1 + R() * 1.6, 1 + R() * 1.6); }
+    const d = x.getImageData(0, 0, N, N).data; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = i / N * 6.283, v = j / N * 6.283, rip = Math.sin(v * 9 + Math.sin(u * 2) * 1.6 + Math.sin(u * 5 + v) * 0.5); res.data[(j * N + i) * 4] = clamp(d[(j * N + i) * 4] + rip * 34, 0, 255); } }
+  // gravel: stones of every size, each lit from one side with a dark crack round it
+  { const [c, x] = tileCanvas(N, g(92));
+    for (let k = 0; k < 5200; k++) { const t = k / 5200, r = (1 - t) * (1 - t) * 9 + 1.2 + R() * 1.5, px = R() * N, py = R() * N, v = 110 + R() * 110, sq = 0.6 + R() * 0.4, a = R() * 3.14;
+      wrap4(N, px, py, (X, Y) => { x.fillStyle = g(40); x.beginPath(); x.ellipse(X + r * 0.18, Y + r * 0.22, r * 1.08, r * sq * 1.08, a, 0, 7); x.fill(); const gr = x.createRadialGradient(X - r * 0.35, Y - r * 0.35, r * 0.1, X, Y, r * 1.1); gr.addColorStop(0, g(v + 45)); gr.addColorStop(1, g(v - 45)); x.fillStyle = gr; x.beginPath(); x.ellipse(X, Y, r, r * sq, a, 0, 7); x.fill(); }); }
+    const d = x.getImageData(0, 0, N, N).data; for (let i = 0; i < N * N; i++) res.data[i * 4 + 1] = d[i * 4]; }
+  // pine straw: long dry needles lying every way, pale ones on top
+  { const [c, x] = tileCanvas(N, g(70)); x.lineCap = 'round';
+    for (let k = 0; k < 7000; k++) { const t = k / 7000, px = R() * N, py = R() * N, a = R() * 6.283, L = 18 + R() * 30, v = 70 + 150 * t * (0.45 + R() * 0.55), bend = (R() - 0.5) * 14;
+      wrap4(N, px, py, (X, Y) => { x.strokeStyle = g(v); x.lineWidth = 0.9 + R() * 0.7; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + Math.cos(a) * L * 0.5 - Math.sin(a) * bend, Y + Math.sin(a) * L * 0.5 + Math.cos(a) * bend, X + Math.cos(a) * L, Y + Math.sin(a) * L); x.stroke(); }); }
+    const d = x.getImageData(0, 0, N, N).data; for (let i = 0; i < N * N; i++) { res.data[i * 4 + 2] = d[i * 4]; res.data[i * 4 + 3] = 255; } }
+  levelChannel(res.data, 0); levelChannel(res.data, 1); levelChannel(res.data, 2);
+  ox.putImageData(res, 0, 0);
+  const t = new THREE.CanvasTexture(out); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t;
+}
+const GRASS = grassTex(), GRAIN = grainTex();
 waterU.uDetail.value = DETAIL;
 
 // ---------- geometry helpers ----------
@@ -1713,6 +1760,19 @@ function paintSurface(H, look, size) {
   for (const p of H.ponds) for (const l of p.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx * 1.04, l.rz * 1.04, l.rot, 0, 7); x.fill(); }
   if (H.creek) { x.strokeStyle = '#000'; x.lineWidth = H.creek.w + 1; x.lineCap = 'round'; x.beginPath(); for (let i = 0; i < H.creek.n; i++) x[i ? 'lineTo' : 'moveTo'](H.creek.p[2 * i], H.creek.p[2 * i + 1]); x.stroke(); }
   c.mask = mc;
+  // a second mask for the close-up ground: red sand (bunkers, washes, the beach), green the mown rough
+  const m2 = document.createElement('canvas'); m2.width = mc.width; m2.height = mc.height;
+  x = m2.getContext('2d'); x.setTransform(k / 2, 0, 0, k / 2, -b.x0 * k / 2, -b.z0 * k / 2);
+  x.fillStyle = '#000'; x.fillRect(b.x0, b.z0, W, L);
+  if (H.style === 'links') { band(-200, H.len + 200, (s, sg) => sg === H.seaSide ? H.seaSide * (H.seaD + 200) : H.seaSide * (H.seaD - 22)); x.fillStyle = '#f00'; x.fill(); }
+  if (band(4, H.len + H.ga + 16, (s, sg) => H.off(s) + sg * H.roughHW(s, sg))) { x.fillStyle = '#0f0'; x.fill(); }
+  if (H.wash) { band(H.wash.s - H.wash.w * 0.6, H.wash.s + H.wash.w * 0.6, (s, sg) => sg * 130); x.fillStyle = '#f00'; x.fill(); }
+  if (band(H.fs0 - 2, H.fsEnd + 8, fairLat)) { x.fillStyle = '#000'; x.fill(); }
+  x.fillStyle = '#000'; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.ga + 1.8, H.gb + 1.8, gr, 0, 7); x.fill();
+  x.save(); x.rotate(H.teeRot); x.fillRect(-10, -5, 16, 10); x.restore();
+  x.fillStyle = '#f00'; for (const l of H.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx, l.rz, l.rot, 0, 7); x.fill(); }
+  x.fillStyle = '#000'; for (const p of H.ponds) for (const l of p.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx * 1.04, l.rz * 1.04, l.rot, 0, 7); x.fill(); }
+  c.mask2 = m2;
   return c;
 }
 
@@ -1793,14 +1853,17 @@ function buildTerrain(H, look, tex) {
   const t = new THREE.CanvasTexture(tex); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
   const mk = new THREE.CanvasTexture(tex.mask); mk.flipY = false; mk.wrapS = mk.wrapT = THREE.ClampToEdgeWrapping;
   const m = new THREE.MeshLambertMaterial({ map: t, vertexColors: true });
-  m.userData.mask = mk; if (hi) m.defines = { FW_HI: 1 };
+  const mk2 = new THREE.CanvasTexture(tex.mask2); mk2.flipY = false; mk2.wrapS = mk2.wrapT = THREE.ClampToEdgeWrapping;
+  m.userData.mask = mk; m.userData.mask2 = mk2; if (hi) m.defines = { FW_HI: 1 };
   let eTop = -1e9; for (let s = 0; s <= H.len; s += 20) { const p = H.pointAt(s); eTop = Math.max(eTop, H.h(p.x, p.z)); }
   const ga = Math.atan2(H.app.z, H.app.x);
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, { uDetail: { value: DETAIL }, uMask: { value: mk }, uTime: skyU.uTime,
+    // what the wild ground is made of here: x grass, y gravel, z pine straw
+    const wild = { links: [0.75, 0, 0], mountain: [0.6, 0, 0.25], desert: [0, 0.7, 0], coast: [0.7, 0.1, 0], park: [0.2, 0, 0.7] }[H.style];
+    Object.assign(sh.uniforms, { uDetail: { value: DETAIL }, uMask: { value: mk }, uMask2: { value: mk2 }, uGrass: { value: GRASS }, uGrain: { value: GRAIN }, uWild: { value: new THREE.Vector3(wild[0], wild[1], wild[2]) }, uTime: skyU.uTime,
       uMow: { value: new THREE.Vector4(H.teeDir.x, H.teeDir.z, Math.cos(ga), Math.sin(ga)) },
       uFx: { value: new THREE.Vector4(H.style === 'links' || H.style === 'coast' ? 1 : 0, hi ? (H.style === 'desert' ? 0.5 : 1) : 0, H.style === 'desert' ? 1 : H.style === 'coast' ? 2 : 0, eTop + 9) } });
-    sh.fragmentShader = 'uniform sampler2D uDetail,uMask;uniform vec4 uMow,uFx;uniform float uTime;\n' + STRATA + sh.fragmentShader
+    sh.fragmentShader = 'uniform sampler2D uDetail,uMask,uMask2,uGrass,uGrain;uniform vec4 uMow,uFx;uniform vec3 uWild;uniform float uTime;\n' + STRATA + sh.fragmentShader
       .replace('#include <map_fragment>', [
         'vec2 uvm=vMapUv;vec2 uvc=clamp(uvm,.0005,.9995);vec4 sc=texture2D(map,uvc);',
         'float edg=min(min(uvm.x,1.-uvm.x),min(uvm.y,1.-uvm.y));float ins=smoothstep(0.,.045,edg);',
@@ -1820,6 +1883,15 @@ function buildTerrain(H, look, tex) {
         'float g1=dot(wp,uMow.zw)/2.1;float gw=fwidth(g1)*1.2;',
         'mow+=(smoothstep(.25-gw,.25+gw,abs(fract(g1)-.5))-.5)*.12*clamp(1.-gw*2.2,0.,1.)*(mk.g+mk.b);',
         'gcol*=1.+mow;',
+        // close-up ground: blades of grass, grains of sand, gravel and pine needles, fading out with distance
+        'vec2 gPN=vec2(0.);{float cd=length(vViewPosition),nr=1.-smoothstep(18.,95.,cd),md=1.-smoothstep(60.,330.,cd);',
+        'vec2 m2=texture2D(uMask2,uvc).rg*ins;float turf=min(1.,mk.r+mk.g+mk.b),wS=m2.r,wR=m2.g*(1.-turf),wD=max(0.,1.-turf-wS-wR);',
+        'vec4 gf=texture2D(uGrass,wp/.62),gc=texture2D(uGrass,wp.yx/2.3+.31),gm=texture2D(uGrass,wp/9.7+.57);vec3 gn=texture2D(uGrain,wp/1.45).rgb,gn2=texture2D(uGrain,wp.yx/5.9+.23).rgb;',
+        'float fine=mk.g*.5+(mk.r+mk.b)*.8+wR*.35,coarse=wR*1.+wD*uWild.x+mk.r*.12;',
+        'float lum=(gf.b-.5)*fine*.42*nr+(gc.b-.5)*coarse*.62*nr+(gm.b-.5)*(coarse*.5+fine*.16)*md;',
+        'lum+=((gn.r-.5)*.34*nr+(gn2.r-.5)*.2*md)*wS+((gn.g-.5)*nr+(gn2.g-.5)*.6*md)*wD*uWild.y*.8+((gn.b-.5)*nr+(gn2.b-.5)*.5*md)*wD*uWild.z*.8;',
+        'gcol*=1.+lum;gcol+=vec3(.05,.04,-.01)*(gc.b-.5)*coarse*nr;',
+        'gPN=((gf.rg-.5)*fine*.9+(gc.rg-.5)*coarse*1.5)*nr+(gm.rg-.5)*coarse*.6*md;}',
         // sandstone bands on the faces of the mesas
         'if(uFx.z>.5){vec3 fn=normalize(cross(dFdx(vAtW),dFdy(vAtW)));',
         'if(uFx.z<1.5){float cliff=smoothstep(.86,.58,abs(fn.y))*smoothstep(uFx.w,uFx.w+7.,vAtW.y);',
@@ -1837,7 +1909,8 @@ function buildTerrain(H, look, tex) {
         'float fo=smoothstep(.09,0.,abs(vAtW.y-wv)-.03)*(.45+.55*texture2D(uDetail,wp/3.1+uTime*.02).r);gcol=mix(gcol,vec3(.93,.96,.95),fo*.85);}',
         'diffuseColor.rgb=gcol;'
       ].join('\n'))
-      .replace('#include <color_fragment>', '');
+      .replace('#include <color_fragment>', '')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+mat3(viewMatrix)*vec3(gPN.x,0.,gPN.y));');
     atmo(sh);
   };
   const mesh = new THREE.Mesh(g, m);
