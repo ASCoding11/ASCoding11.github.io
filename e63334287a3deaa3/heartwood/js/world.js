@@ -50,19 +50,39 @@
       var g = new THREE.Mesh(new THREE.PlaneGeometry(w, d), groundMat(AREA_COL[a.id], w, d, 21 + ai)); g.rotation.x = -Math.PI / 2; g.position.set((r[0] + r[1]) / 2, 0, (r[2] + r[3]) / 2); g.receiveShadow = true; scene.add(g);
       // a shade over areas still to open
       var shade = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.basic('#ffffff', { transparent: true, opacity: 0.3, depthWrite: false })); shade.rotation.x = -Math.PI / 2; shade.position.set((r[0] + r[1]) / 2, 0.015, (r[2] + r[3]) / 2); scene.add(shade);
-      areaFx[a.id] = { ground: g, shade: shade, fences: [] };
+      areaFx[a.id] = { ground: g, shade: shade };
     });
-    // fences between the meadow and the closed areas
-    function addFence(aid, x1, z1, x2, z2) {
+    // fences: one on every border between two areas (and round the outside), shown until both sides of it are open,
+    // so two closed neighbours share a single fence. Built from D.AREAS, so a new area gets its fences by itself.
+    // The south edge has none: the stream runs there.
+    var FENCES = [];
+    function addFence(a, b, x1, z1, x2, z2) {
       var len = Math.hypot(x2 - x1, z2 - z1), f = M.fence(len); f.position.set((x1 + x2) / 2, 0, (z1 + z2) / 2); f.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
-      scene.add(f); areaFx[aid].fences.push(f);
+      scene.add(f); FENCES.push({ f: f, a: a, b: b });
     }
-    addFence('forest', 12, -10, 12, 12); addFence('forest', 12, -12, 34, -12); addFence('forest', 34, -12, 34, 12);
-    addFence('hills', -12, -10, -12, 12); addFence('hills', -34, -12, -12, -12); addFence('hills', -34, -12, -34, 12);
-    addFence('redwoods', -12, -10, 12, -10); addFence('redwoods', -16, -38, 16, -38); addFence('redwoods', -16, -38, -16, -10); addFence('redwoods', 16, -38, 16, -10);
-    // the far areas, a step inside their own edge so two closed neighbours never share a fence line
-    addFence('frost', 16.3, -38, 16.3, -12.3); addFence('frost', 16.3, -12.3, 40, -12.3); addFence('frost', 40, -38, 40, -12.3); addFence('frost', 16.3, -38, 40, -38);
-    addFence('ember', -16.3, -38, -16.3, -12.3); addFence('ember', -40, -12.3, -16.3, -12.3); addFence('ember', -40, -38, -40, -12.3); addFence('ember', -40, -38, -16.3, -38);
+    (function () {
+      var south = Math.max.apply(null, D.AREAS.map(function (a) { return a.rect[3]; }));
+      D.AREAS.forEach(function (a, ai) {
+        var r = a.rect;
+        // each side: the line it lies on (x or z = c), its extent, and which rect side of a neighbour touches it
+        [['z', r[2], r[0], r[1], 3], ['z', r[3], r[0], r[1], 2], ['x', r[0], r[2], r[3], 1], ['x', r[1], r[2], r[3], 0]].forEach(function (sd) {
+          var onZ = sd[0] === 'z', c = sd[1], lo = sd[2], hi = sd[3], cuts = [lo, hi];
+          var nb = D.AREAS.filter(function (o) { return o !== a && o.rect[sd[4]] === c; });
+          nb.forEach(function (o) { var q = onZ ? [o.rect[0], o.rect[1]] : [o.rect[2], o.rect[3]]; q.forEach(function (v) { if (v > lo && v < hi) cuts.push(v); }); });
+          cuts.sort(function (u, v) { return u - v; });
+          for (var i = 0; i + 1 < cuts.length; i++) {
+            var u = cuts[i], v = cuts[i + 1], mid = (u + v) / 2;
+            if (v - u < 0.01) continue;
+            var o = null;
+            nb.forEach(function (n) { var q = onZ ? [n.rect[0], n.rect[1]] : [n.rect[2], n.rect[3]]; if (mid > q[0] && mid < q[1]) o = n; });
+            if (o && D.AREAS.indexOf(o) < ai) continue;      // that border was built from the other side
+            if (!o && onZ && c === south) continue;          // the stream
+            if (!o && !a.pad) continue;                       // the meadow is never fenced in
+            if (onZ) addFence(a.id, o && o.id, u, c, v, c); else addFence(a.id, o && o.id, c, u, c, v);
+          }
+        });
+      });
+    })();
     // the south edge: a stream with a little bridge, flowers beyond
     var stream = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.4), M.basic('#4fc3ff')); stream.rotation.x = -Math.PI / 2; stream.position.set(0, 0.01, 14.6); scene.add(stream);
     var bankA = new THREE.Mesh(new THREE.PlaneGeometry(120, 0.5), M.basic('#e9d38f')); bankA.rotation.x = -Math.PI / 2; bankA.position.set(0, 0.012, 12.75); scene.add(bankA);
@@ -124,7 +144,7 @@
       var cones = [], balls = [];
       for (var i = 0; i < 900 && cones.length + balls.length < 420; i++) {
         var x = -70 + r() * 140, z = -70 + r() * 110;
-        var inside = (x > -36 && x < 36 && z > -40 && z < 12.5) || (x > -42 && x < 42 && z > -40 && z < -10);
+        var inside = x > -42 && x < 42 && z > -40 && z < 12.5;
         if (inside || (z > 12 && z < 19 && Math.abs(x) < 70)) continue;
         (r() < 0.55 ? cones : balls).push([x, z, 0.8 + r() * 0.8, r()]);
       }
@@ -738,18 +758,20 @@
         pd.g.userData.dash.material.opacity = onIt ? 1 : 0.8 + 0.2 * Math.sin(t * 4);
         pd.g.userData.base.material.opacity = onIt ? 0.45 : 0.28;
       });
-      // areas opening: fences drop away, the shade lifts
+      // areas opening: the shade lifts, and the fences between it and open land drop away
       D.AREAS.forEach(function (a) {
         var fx = areaFx[a.id], open = core.areaOpen(a.id);
         if (fx.opening > 0 && fx.opening < 1) {
           fx.opening = Math.min(1, fx.opening + dt * 1.2);
-          fx.fences.forEach(function (f) { f.position.y = -1.2 * ease(fx.opening); });
           fx.shade.material.opacity = 0.3 * (1 - fx.opening);
-          if (fx.opening >= 1) fx.fences.forEach(function (f) { f.visible = false; });
         } else if (!(fx.opening > 0)) {
-          fx.fences.forEach(function (f) { f.visible = !open; f.position.y = 0; });
           fx.shade.visible = !open; fx.shade.material.opacity = 0.3;
         }
+      });
+      FENCES.forEach(function (fe) {
+        if (!core.areaOpen(fe.a) || (fe.b && !core.areaOpen(fe.b))) { fe.f.visible = true; fe.f.position.y = 0; return; }
+        var op = 0; [fe.a, fe.b].forEach(function (id) { var o = id && areaFx[id].opening; if (o > 0 && o < 1) op = Math.max(op, o); });
+        fe.f.visible = op > 0; fe.f.position.y = -1.2 * ease(op);
       });
       // the workshop's pad sits where the workshop goes: don't draw both
       // things in the air

@@ -32,12 +32,14 @@
   // what each kind of item is worth, times its log's value
   D.KINDS = { log: { name: 'Logs', mult: 1 }, plank: { name: 'Planks', mult: 3 }, furn: { name: 'Furniture', mult: 9 } };
 
-  // walkable areas; the meadow is open from the start, the rest open with their pad
+  // walkable areas; the meadow is open from the start, the rest open with their pad. They tile one rectangle with no
+  // overlaps (x -40..40, z -38..12): a south row (hills, meadow, forest) and a north row (ember, redwoods, frost) that
+  // meet along z = -12. world.js draws one fence on every border until both sides of it are open.
   D.AREAS = [
-    { id: 'meadow',   name: 'Sunny Meadow',   rect: [-12, 12, -10, 12] },
-    { id: 'forest',   name: 'Oak Forest',     rect: [12, 34, -12, 12],  pad: 'forest' },
-    { id: 'hills',    name: 'Autumn Hills',   rect: [-34, -12, -12, 12], pad: 'hills' },
-    { id: 'redwoods', name: 'Giant Redwoods', rect: [-16, 16, -38, -10], pad: 'redwoods' },
+    { id: 'meadow',   name: 'Sunny Meadow',   rect: [-12, 12, -12, 12] },
+    { id: 'forest',   name: 'Oak Forest',     rect: [12, 40, -12, 12],  pad: 'forest' },
+    { id: 'hills',    name: 'Autumn Hills',   rect: [-40, -12, -12, 12], pad: 'hills' },
+    { id: 'redwoods', name: 'Giant Redwoods', rect: [-16, 16, -38, -12], pad: 'redwoods' },
     { id: 'frost',    name: 'Frost Ridge',    rect: [16, 40, -38, -12],  pad: 'frost' },
     { id: 'ember',    name: 'Ember Canyon',   rect: [-40, -16, -38, -12], pad: 'ember' }
   ];
@@ -96,7 +98,7 @@
     { id: 'boots',    kind: 'boots',  name: 'Boots',        x: 0.4,    z: 10.2,   a: 'meadow',   req: ['jack1'],    c: 40,    g: 1.65, max: 12, grp: 'gear' },
     { id: 'jack1',    kind: 'jack',   name: 'Hire a lumberjack',   x: -4.2, z: -7.8,  a: 'meadow',   req: ['trees1'],   c: 35,    g: 6,    max: 3, grove: 'meadow' },
     { id: 'saw',      kind: 'spd',    name: 'Saw speed',          x: 2,    z: -0.6, a: 'meadow',   req: ['jack1'],    c: 60,    g: 1.7,  max: 25, st: 'saw' },
-    { id: 'carry',    kind: 'carry',  name: 'Hire a carrier',      x: 8.2,  z: 0.0,  a: 'meadow',   req: ['jack1'],    c: 80,    g: 6,    max: 4 },
+    { id: 'carry',    kind: 'carry',  name: 'Hire a carrier',      x: 8.4,  z: -0.6,  a: 'meadow',   req: ['jack1'],    c: 80,    g: 6,    max: 4 },
     { id: 'cashier',  kind: 'cashier', name: 'Hire a cashier',     x: 10.6, z: -3.2, a: 'meadow',   req: ['forest'],   c: 2500 },
     { id: 'till',     kind: 'till',   name: 'Serving speed',      x: 5.4,  z: 10.2,   a: 'meadow',   req: ['@sold'],    c: 60,    g: 1.8,  max: 15, grp: 'shop' },
     { id: 'sign',     kind: 'sign',   name: 'Bigger sign',        x: 10.6, z: 10.2,   a: 'meadow',   req: ['carry'],    c: 300,   g: 3,    max: 4, grp: 'shop' },
@@ -117,8 +119,8 @@
     { id: 'jack3',    kind: 'jack',   name: 'Hire a lumberjack',   x: -15,  z: 8,    a: 'hills',    req: ['hills'],    c: 150000, g: 8,    max: 3, grove: 'hills' },
     { id: 'redwoods', kind: 'area',   name: 'Open the Giant Redwoods', x: -1.2, z: -8.7, a: 'meadow', req: ['hills'], c: 4e6, area: 'redwoods' },
     { id: 'cherry',   kind: 'wood',   name: 'Plant cherry trees', x: 23.6, z: 10.4, a: 'forest',   req: ['hills'],    c: 600000 },
-    { id: 'golden',   kind: 'wood',   name: 'Plant golden trees', x: -5.0, z: -13.2, a: 'redwoods', req: ['redwoods'], c: 4e7 },
-    { id: 'jack4',    kind: 'jack',   name: 'Hire a lumberjack',   x: 4.6,  z: -12.5, a: 'redwoods', req: ['redwoods'], c: 3e7,  g: 8,    max: 3, grove: 'redwoods' },
+    { id: 'golden',   kind: 'wood',   name: 'Plant golden trees', x: -5.0, z: -14.6, a: 'redwoods', req: ['redwoods'], c: 4e7 },
+    { id: 'jack4',    kind: 'jack',   name: 'Hire a lumberjack',   x: 4.6,  z: -14.6, a: 'redwoods', req: ['redwoods'], c: 3e7,  g: 8,    max: 3, grove: 'redwoods' },
     { id: 'frost',    kind: 'area',   name: 'Open Frost Ridge',    x: 13.4, z: -16.5, a: 'redwoods', req: ['redwoods'],   c: 2e8, area: 'frost' },
     { id: 'jack5',    kind: 'jack',   name: 'Hire a lumberjack',   x: 18.6, z: -22.6, a: 'frost',    req: ['frost'],    c: 1.5e8,  g: 8,     max: 3, grove: 'frost' },
     { id: 'ember',    kind: 'area',   name: 'Open Ember Canyon',   x: -13.4, z: -31,  a: 'redwoods', req: ['frost'],    c: 2.5e9, area: 'ember' },
