@@ -1030,8 +1030,10 @@ function Sprites(n,parent,renderer,camera){
     transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor
   });
   const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;pts.visible=false;pts.renderOrder=5;parent.add(pts);
-  let alive=0,clock=0;const _c=new THREE.Color();
+  let alive=0,clock=0,dLo=0,dHi=0,dK=1;const _c=new THREE.Color();
   const S={n,pts,floor:.14,
+    // sprites lo to hi are drawn k times as strong (1 is as usual): a set piece fades its last ones out with this
+    dim(lo,hi,k){dLo=lo;dHi=hi;dK=k},
     // R is the share of the pool to use: {lo, hi, i}
     emit(R,x,y,z,vx,vy,vz,lf,sz,cell,hex,o){
       const i=R.i;R.i=i+1>=R.hi?R.lo:i+1;const j=i*3;
@@ -1056,7 +1058,7 @@ function Sprites(n,parent,renderer,camera){
         misc[k+2]+=spin[i]*dt;
         misc[k]=size[i]*Math.max(0,1+o.grow*age);misc[k+1]=o.flap?cell0[i]+(Math.floor(clock*o.flap+seed[i])&1):cell0[i];
         col[k]=rgb[j];col[k+1]=rgb[j+1];col[k+2]=rgb[j+2];
-        col[k+3]=o.a*(o.fade===0?1-age:o.fade===2?Math.sin(age*Math.PI)*(.55+.45*Math.sin(seed[i]*9+clock*26)):Math.min(1,age*14,(1-age)*4));
+        col[k+3]=o.a*(o.fade===0?1-age:o.fade===2?Math.sin(age*Math.PI)*(.55+.45*Math.sin(seed[i]*9+clock*26)):Math.min(1,age*14,(1-age)*4))*(i>=dLo&&i<dHi?dK:1);
       }
       alive=live;
       geo.attributes.position.needsUpdate=geo.attributes.aCol.needsUpdate=geo.attributes.aMisc.needsUpdate=true;
@@ -1193,11 +1195,18 @@ function Build(){
     tor:(R,r,col,x,y,z,rx,ry,rz)=>add(new THREE.TorusGeometry(R,r,6,22),col,x,y,z,rx,ry,rz),
     mesh:mat=>new THREE.Mesh(G.joinGeoms(L),mat||vcMat())};
 }
+const _wp=new V3();
 function Stage(parent,spr,R,main,camera){
   const root=new THREE.Group();root.visible=false;parent.add(root);
   const ball=new THREE.Mesh(G.ballMesh.geometry,G.ballMesh.material);ball.visible=false;root.add(ball);
   const rings=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.RingGeometry(.82,1,48),glowMat(0xffffff,0));m.visible=false;m.renderOrder=4;root.add(m);rings.push({m,t:0,d:0,r0:0,r1:0,a:1})}
   const _p=new V3();
+  // How a set piece leaves. Whatever a piece still shows in its last EXIT seconds shrinks away to nothing (after the
+  // piece has set its own size for the frame, and put back before it does so again), and the sprites still in the air
+  // when it is cleared fade over the FADE seconds before that: nothing is cut off at full size.
+  const EXIT=.22,FADE=.3,exitL=[];
+  const unshrink=()=>{for(const m of exitL)m.scale.copy(m.userData.xs);exitL.length=0};
+  const shrink=(m,k)=>{if(!m.visible)return;(m.userData.xs||(m.userData.xs=new V3())).copy(m.scale);m.scale.multiplyScalar(k);exitL.push(m)};
   const S={root,spr,R,main,ball,cam:camera,t:0,dt:0,prev:0,no:0,def:null,q:1,sg:1,ox:0,oz:0,B:new V3(),x0:0,team:0,T:null,col:0,models:{},d:{},
     // sizes in a set piece are written at car scale and drawn BIG times larger, so they read from across the pitch
     em(x,y,z,vx,vy,vz,life,size,cell,hex,o){spr.emit(R,S.ox+S.sg*x,y,S.oz+S.sg*z,S.sg*vx,vy,S.sg*vz,life,size*BIG,cell,hex,o)},
@@ -1214,9 +1223,9 @@ function Stage(parent,spr,R,main,camera){
     at(time){return S.prev<time&&S.t>=time},
     model(name,make){let m=S.models[name];if(!m){m=S.models[name]=make();root.add(m)}m.visible=true;return m},
     world(x,y,z){return _p.set(S.ox+S.sg*x,y,S.oz+S.sg*z)},
-    shake(a){if(main){const d=G.camera.position.distanceTo(S.world(S.x0,3,3));G.shake(a*clamp(1.3-d/70,.25,1))}},
-    flash(a){if(main){const d=G.camera.position.distanceTo(S.world(S.x0,3,3));G.flash(a*clamp(1.2-d/150,.25,1))}},
-    snd(fn){const A=G.audio();if(A)try{fn(A,A.actx.currentTime,main?1:.6)}catch(e){}},
+    shake(a){if(main&&!S.mute){const d=G.camera.position.distanceTo(S.world(S.x0,3,3));G.shake(a*clamp(1.3-d/70,.25,1))}},
+    flash(a){if(main&&!S.mute){const d=G.camera.position.distanceTo(S.world(S.x0,3,3));G.flash(a*clamp(1.2-d/150,.25,1))}},
+    snd(fn){const A=S.mute?null:G.audio();if(A)try{fn(A,A.actx.currentTime,main?1:.6)}catch(e){}},
     play(no,p,team){
       const def=GOALS[no];if(!def||def.gift)return false;
       S.stop();
@@ -1231,12 +1240,27 @@ function Stage(parent,spr,R,main,camera){
     step(dt){
       if(!S.def)return;
       S.prev=S.t;S.t+=dt;S.dt=dt;
-      if(S.t<S.def.dur)S.def.step(S,S.t,dt);
-      else if(S.t>=Math.min(S.def.dur+.9,3.3)||!spr.alive){S.stop();return}
-      else{for(const k in S.models)S.models[k].visible=false;ball.visible=false} // the models go at the end; the last sprites finish falling
+      const dur=S.def.dur,cut=Math.min(dur+.9,3.3);
+      if(S.t<dur){
+        unshrink();S.def.step(S,S.t,dt);
+        if(S.t>dur-EXIT){const u=1-(dur-S.t)/EXIT,k=Math.max(.001,1-u*u*(3-2*u));for(const n in S.models)shrink(S.models[n],k);shrink(ball,k)}
+      }
+      else if(S.t>=cut||!spr.alive){S.stop();return}
+      else{for(const k in S.models)S.models[k].visible=false;ball.visible=false} // the models have gone; the last sprites finish falling
+      spr.dim(R.lo,R.hi,clamp((cut-S.t)/FADE,0,1));
       for(const r of rings)if(r.m.visible){r.t+=dt;const k=r.t/r.d;if(k>=1){r.m.visible=false;continue}const e=Math.sqrt(k);r.m.scale.setScalar(lerp(r.r0,r.r1,e));r.m.material.opacity=r.a*(1-k);if(!r.flat)r.m.lookAt(camera.position)}
     },
-    stop(){S.def=null;root.visible=false;ball.visible=false;for(const k in S.models)S.models[k].visible=false;for(const r of rings)r.m.visible=false;spr.clear(R.lo,R.hi)},
+    // Builds a set piece ahead of time: plays it through once, silently and unseen (no sound, shake or flash), so every
+    // model it makes along the way exists, then draws the lot once (G.warmDraw) so the programs are built and the
+    // geometry is on the card. After this a goal makes nothing new.
+    warm(no,team){
+      const def=GOALS[no];if(!def||def.gift||S.def)return false;
+      S.mute=true;
+      try{S.play(no,_wp.set(0,3,G.AL),team);while(S.def&&S.t+.05<def.dur)S.step(.05);if(G.warmDraw)G.warmDraw([root,spr.pts],parent,camera)}
+      catch(e){console.error(e)}
+      S.mute=false;S.stop();return true;
+    },
+    stop(){unshrink();spr.dim(0,0,1);S.def=null;root.visible=false;ball.visible=false;for(const k in S.models)S.models[k].visible=false;for(const r of rings)r.m.visible=false;spr.clear(R.lo,R.hi)},
     get live(){return !!S.def}
   };
   return S;
@@ -1578,9 +1602,11 @@ const GOALS=[null,
       w.scale.setScalar(Math.max(.01,R0*backOut(seg(t,0,.3))*(1-seg(t,2.5,2.9))));
       if(t<.95){const k=seg(t,.1,.8);S.ball.position.set(lerp(S.d.b0.x,c.x,k),lerp(S.d.b0.y,BR*.7,k)+Math.sin(t*7)*.25,lerp(S.d.b0.z,c.z,k));S.ball.rotation.z=Math.sin(t*5)*.3}
       else if(t<1.36){const k=seg(t,.95,1.36);S.ball.position.set(c.x,lerp(BR*.7,12,1-(1-k)*(1-k)),c.z);S.ball.rotation.x+=dt*9}else S.ball.visible=false;
-      if(t<.95){const a=t*6.5;s.position.set(c.x+Math.cos(a)*5.2,-3.9,c.z+Math.sin(a)*5.2);s.rotation.set(0,-a,0);if(Math.random()<.6)S.em(s.position.x,.3,s.position.z,rand(-1,1),rand(2,4),rand(-1,1),.4,rand(.3,.5),CELL.drop,0xcfeaff,oDrop)}
-      else if(t<2.15){const a=seg(t,.95,2.15)*Math.PI;s.position.set(c.x-Math.cos(a)*6.5,Math.sin(a)*13-3,c.z);s.rotation.set(-Math.atan2(13*Math.cos(a),6.5*Math.sin(a)),Math.PI/2,0)}
-      else s.position.y=-30;
+      // the fin's circle ends on the side the shark leaps from, and it slips under just before; the leap starts from
+      // below the floor and the dive carries on down, so the shark never jumps from one place to another
+      if(t<.95){const a=Math.PI+(t-.95)*6.5,dip=seg(t,.8,.95);s.position.set(c.x+Math.cos(a)*5.2,-3.9-dip*dip*4,c.z+Math.sin(a)*5.2);s.rotation.set(0,-a,0);if(t<.85&&Math.random()<.6)S.em(s.position.x,.3,s.position.z,rand(-1,1),rand(2,4),rand(-1,1),.4,rand(.3,.5),CELL.drop,0xcfeaff,oDrop)}
+      else if(t<2.15){const a=seg(t,.95,2.15)*Math.PI,d=1-seg(t,.95,1.07);s.position.set(c.x-Math.cos(a)*6.5,Math.sin(a)*13-3-d*d*5,c.z);s.rotation.set(-Math.atan2(13*Math.cos(a),6.5*Math.sin(a)),Math.PI/2,0)}
+      else s.position.set(c.x+6.5,-3-(t-2.15)*34,c.z);
       const splash=(x,n)=>{S.burst(x,.4,c.z,n,8,22,1.1,.4,.9,[CELL.drop,CELL.disc],[0xcfeaff,0x5cc8ff,0xffffff],oDrop,.8);S.ring(x,.2,c.z,0xcfeaff,1,13,.6,1);S.shake(.6);S.snd((A,tt,v)=>{A.noise(tt,.5,900,.6,.4*v);A.noise(tt,.3,300,.7,.3*v,'lowpass')})};
       if(S.at(.97))splash(c.x-6,70);if(S.at(1.36))S.snd((A,tt,v)=>{A.noise(tt,.09,700,1,.4*v);A.tone(tt,.1,'square',140,70,.1*v)});if(S.at(2.05))splash(c.x+6,90);
     }
@@ -1918,7 +1944,7 @@ const GOALS=[null,
     dur:2.5,
     go(S){
       const A=area(S);
-      S.d.f=S.model('disco',()=>{const g=new THREE.Group(),W=A.w*2-6,L=A.l*.62,geo=new THREE.PlaneGeometry(W,L);geo.rotateX(-Math.PI/2);geo.translate(0,0,L/2);
+      S.d.f=S.model('discoFloor',()=>{const g=new THREE.Group(),W=A.w*2-6,L=A.l*.62,geo=new THREE.PlaneGeometry(W,L);geo.rotateX(-Math.PI/2);geo.translate(0,0,L/2);
         const fl=new THREE.Mesh(geo,fxShader('varying vec2 vP;void main(){vP=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
           'varying vec2 vP;uniform float uR,uA,uB,uTile;uniform vec3 uC[4];float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
           'vec3 pk(float k){return k<.25?uC[0]:k<.5?uC[1]:k<.75?uC[2]:uC[3];}'+
@@ -2169,6 +2195,17 @@ function goal(no,p,team){
   if(!mainStage)mainStage=Stage(G.scene,spr,{lo:TRAIL_SLOTS*TRAIL_MAX,hi:spr.n,i:TRAIL_SLOTS*TRAIL_MAX},true,G.camera);
   return mainStage.play(no,p,team);
 }
+// see kitWarm in index.html: one explosion, for one team's colour, built before anyone scores with it
+const warmDone=new Set(),warmKey=(no,team)=>no+':'+(G.TEAM[team]?G.TEAM[team].col:team);
+const warmed=(no,team)=>!GOALS[no]||!!GOALS[no].gift||warmDone.has(warmKey(no,team));
+function warmGoal(no,team){
+  if(warmed(no,team))return true;
+  const spr=sprites();
+  if(!mainStage)mainStage=Stage(G.scene,spr,{lo:TRAIL_SLOTS*TRAIL_MAX,hi:spr.n,i:TRAIL_SLOTS*TRAIL_MAX},true,G.camera);
+  if(mainStage.live)return false;
+  warmDone.add(warmKey(no,team));
+  return mainStage.warm(no,team);
+}
 function update(dt){frameNo++;if(mainStage)mainStage.step(dt);if(mainSpr){mainSpr.cap(G.low()?90:150);mainSpr.update(dt)}}
 function clearGoal(){if(mainStage)mainStage.stop()}
 // =====================================================================
@@ -2294,7 +2331,7 @@ function garageFrame(Gr,dt){
   return false;
 }
 
-return{has,dress,wheel,release,trail,goal,update,clearGoal,garageFrame,mine,menu,botKit,preview,engine,TOPPERS,HATS,WHEELS,ENGINES,
+return{has,dress,wheel,release,trail,goal,warmGoal,warmed,get stage(){return mainStage},update,clearGoal,garageFrame,mine,menu,botKit,preview,engine,TOPPERS,HATS,WHEELS,ENGINES,
   DECALS,TRAILS,GOALS,CELL,paintDecal,decalSwatch,sheet,get stage(){return mainStage},get sprites(){return mainSpr},get pv(){return pv},get cur(){return cur},setTab(i){tab=i;paintMenu()},
   counts:()=>LISTS.map(L=>L.length-1)};
 };

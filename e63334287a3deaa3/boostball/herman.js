@@ -140,6 +140,7 @@ function Effect(o){
       for(const m of [glow,flash,faceM,wordM])m.material.uniforms.uA.value=0;
       o.scene.add(group);o.renderer.compile(o.scene,o.camera());
       if(o.renderer.initTexture){o.renderer.initTexture(word);if(faceOk)o.renderer.initTexture(face)}
+      if(G.warmDraw)G.warmDraw(group,o.scene,o.camera(),o.renderer);
     }catch(e){}
     o.scene.remove(group);
   }

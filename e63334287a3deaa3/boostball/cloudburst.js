@@ -188,7 +188,7 @@ function Effect(o){
   }
 
   // compile the shaders ahead of time, so the first goal does not stall a frame
-  function warm(){try{o.scene.add(group);o.renderer.compile(o.scene,o.camera())}catch(e){}o.scene.remove(group)}
+  function warm(){try{o.scene.add(group);o.renderer.compile(o.scene,o.camera());if(G.warmDraw)G.warmDraw(group,o.scene,o.camera(),o.renderer)}catch(e){}o.scene.remove(group)}
 
   // ---- the sound: thunder, then the roar of the rain, all quiet ----
   let voices=[];
