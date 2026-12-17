@@ -372,7 +372,7 @@
   function evRoot() { return phone ? wrap : games && games.parentNode; }
   function evGrids() {
     var r = evRoot();
-    return r ? Array.prototype.slice.call(r.querySelectorAll(phone ? '.grid' : '.br-games .gc-grid, .br-games .pz-grid')) : [];
+    return r ? Array.prototype.filter.call(r.querySelectorAll(phone ? '.grid' : '.br-games .gc-grid, .br-games .pz-grid'), function (g) { return !g.closest('.gs-peek'); }) : [];
   }
   // A grid's shown cards, and where something that spans the whole row splits them.
   function evParts(grid) {
@@ -407,10 +407,19 @@
   }
   // Even again when a card is shown or hidden (the search), its size wish changes, or cards come and go. Only class
   // changes and added or removed children are watched; evenGrid writes attributes and styles, never classes.
+  // tabs.js lays a copy of the next tab beside the open one while you swipe (.gs-peek): it comes and goes, and isn't
+  // part of the layout
+  function isPeek(n) { return n.nodeType === 1 && n.classList.contains('gs-peek'); }
+  function peekOnly(m) {
+    if (m.type !== 'childList') return !!(m.target.closest && m.target.closest('.gs-peek'));
+    var a = Array.prototype.slice.call(m.addedNodes).concat(Array.prototype.slice.call(m.removedNodes));
+    return a.length > 0 && a.every(isPeek);
+  }
   function evWatch() {
     var r = evRoot();
     if (evObs || !r || !window.MutationObserver) return;
     evObs = new MutationObserver(function (ms) {
+      ms = ms.filter(function (m) { return !peekOnly(m); });
       for (var i = 0; i < ms.length; i++) {
         var t = ms[i].target, g = ms[i].type === 'childList' ? t : t.parentNode;
         if (g && g.nodeType === 1 && (g.matches('.gc-grid, .pz-grid, .grid') || (ms[i].type === 'childList' && g.querySelector && g.querySelector('.gc-grid, .pz-grid, .grid')))) { evenAll(); return; }
@@ -628,7 +637,7 @@
     applySizes(readSize());
   }
   function observe() {
-    if (!obs) obs = new MutationObserver(function () { sync(); });
+    if (!obs) obs = new MutationObserver(function (ms) { if (!ms.every(peekOnly)) sync(); });
     obs.observe(wrap, { childList: true });
     obs.observe(phone ? lists : games, { childList: true });
   }

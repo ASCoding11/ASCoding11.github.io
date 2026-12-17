@@ -1,0 +1,11 @@
+{
+  "kind": "feature",
+  "title": "Swipe between game types and see both at once",
+  "items": [
+    "Swiping between game types now slides the next type's games in right beside the ones you're on, so you can see both while you swipe."
+  ],
+  "es": {
+    "Swipe between game types and see both at once": "Desliza entre tipos de juego y ve los dos a la vez",
+    "Swiping between game types now slides the next type's games in right beside the ones you're on, so you can see both while you swipe.": "Al deslizar entre tipos de juego, los juegos del siguiente tipo entran justo al lado de los que estás viendo, así ves los dos mientras deslizas."
+  }
+}

@@ -84,6 +84,10 @@ html .gs-nav.gs-stuck{box-shadow:0 10px 28px -10px rgba(0,0,0,.6);-webkit-mask-i
 html.lay-editing .gs-nav{position:relative;top:auto}
 .gs-nav.gs-drag .gs-bub{transition:background-color .35s}
 html.gs-swiping body{overflow-x:clip}
+/* the tab next door, seen beside the open one while you swipe (tabs.js): a copy laid next to it, on the page's own
+   ground so nothing under a short tab shows through, and still (no entrance animations of its own) */
+.gs-peek{position:absolute;left:0;top:0;z-index:1;overflow:hidden;pointer-events:none;background:var(--ground);will-change:transform}
+.gs-peek *{animation:none!important;transition:none!important}
 .gs-nb{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:max-content;height:50px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 16px/1 var(--head);letter-spacing:-.012em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
 .gs-nb svg{flex:none;width:18px;height:18px}
 .gs-nb b{font-weight:600}
