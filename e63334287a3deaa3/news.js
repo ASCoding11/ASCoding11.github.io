@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.113', title: 'Swipe between game types and see both at once', kind: 'feature',
+     items: [
+      'Swiping between game types now slides the next type\'s games in right beside the ones you\'re on, so you can see both while you swipe.']},
     {date: '2026-12-17', version: '2.112.2', title: 'The app is now called ASCoding', kind: 'fix',
      items: [
       'Installing the site as an app now names it ASCoding on your home screen, dock and app list.']},

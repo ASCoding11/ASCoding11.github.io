@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Swipe between game types and see both at once": "Desliza entre tipos de juego y ve los dos a la vez",
+    "Swiping between game types now slides the next type's games in right beside the ones you're on, so you can see both while you swipe.": "Al deslizar entre tipos de juego, los juegos del siguiente tipo entran justo al lado de los que estás viendo, así ves los dos mientras deslizas.",
     "The app is now called ASCoding": "La app ahora se llama ASCoding",
     "Installing the site as an app now names it ASCoding on your home screen, dock and app list.": "Al instalar el sitio como app, ahora se llama ASCoding en tu pantalla de inicio, dock y lista de apps.",
     "New ASCoding icon": "Nuevo icono de ASCoding",
