@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.115.1', title: 'Golf Tour: greens stay out of the water', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Ponds no longer run into the greens, so no pin sits at the water\'s edge (Peachwood Glen\'s 3rd most of all).',
+      'Water is smooth again, without the flickering blocks.',
+      'Rough now wraps all the way round every green.',
+      'The golfer no longer gets stuck in the follow-through after a quick shot.']},
     {date: '2026-12-17', version: '2.115', title: 'Parties can play every game, with a search, and one-page swipes', kind: 'feature',
      items: [
       'Party leaders can pick any game in the Back Room now, solo games and daily puzzles included.',

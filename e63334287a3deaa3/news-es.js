@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: greens stay out of the water": "Golf Tour: los greens ya no se meten en el agua",
+    "Golf Tour": "Golf Tour",
+    "Ponds no longer run into the greens, so no pin sits at the water's edge (Peachwood Glen's 3rd most of all).": "Los lagos ya no invaden los greens, así que ninguna bandera queda al borde del agua (sobre todo en el hoyo 3 de Peachwood Glen).",
+    "Water is smooth again, without the flickering blocks.": "El agua vuelve a verse lisa, sin los bloques que parpadeaban.",
+    "Rough now wraps all the way round every green.": "Ahora el rough rodea por completo cada green.",
+    "The golfer no longer gets stuck in the follow-through after a quick shot.": "El golfista ya no se queda congelado al terminar el swing tras un golpe rápido.",
     "Parties can play every game, with a search, and one-page swipes": "Los grupos pueden jugar a todos los juegos, con buscador, y deslizar de a una página",
     "Party leaders can pick any game in the Back Room now, solo games and daily puzzles included.": "El líder del grupo ahora puede elegir cualquier juego de The Back Room, incluidos los juegos individuales y los acertijos diarios.",
     "Scribble Live and Golf Tour join one room together, like the other online games.": "Scribble Live y Golf Tour entran todos en la misma sala, como los demás juegos en línea.",
