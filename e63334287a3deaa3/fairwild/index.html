@@ -908,6 +908,40 @@ function genHole(course, num) {
     }
     H.creek = { p: pts2, n: pts2.length / 2, w: 5 + R() * 2, s };
   }
+  // Keep every pond, and the bank that runs down into it, off the green. A lobe that reaches the green, its fringe or
+  // the few metres of grass round it slides away from the green (and shrinks if sliding is not enough) until its bank
+  // ends outside them, so no green tips into the water and no pin stands at the water's edge. This draws no numbers,
+  // so the rest of the hole (bunkers, creek, trees) comes out exactly as before.
+  // (the trees are still placed against the ponds as first laid out, so they come out the same; any that would now
+  // stand in the water are taken out at the end)
+  const ponds0 = H.ponds.map((p) => ({ x: p.x, z: p.z, r: p.r, lobes: p.lobes.map((l) => Object.assign({}, l)) }));
+  {
+    const RA = ga + 5, RW = gb + 5, BANK = 1.45;
+    const vmin = (l, ox2, oz2) => {
+      let m = 9;
+      for (let u = -RA; u <= RA; u += 1) for (let w = -RW; w <= RW; w += 1) {
+        if ((u / RA) ** 2 + (w / RW) ** 2 > 1) continue;
+        const dx = gcx + u * ax + w * az - (l.x + ox2), dz = gcz + u * az - w * ax - (l.z + oz2);
+        const v = Math.hypot((dx * l.c + dz * l.s) / l.rx, (-dx * l.s + dz * l.c) / l.rz); if (v < m) m = v;
+      }
+      return m;
+    };
+    for (const p of H.ponds) {
+      for (const l of p.lobes) {
+        if (Math.hypot(l.x - gcx, l.z - gcz) > l.r * BANK + Math.max(RA, RW) + 1) continue;
+        let dx = l.x - gcx, dz = l.z - gcz, dl = Math.hypot(dx, dz);
+        if (dl < 1) { dx = -ax; dz = -az; dl = 1; }
+        dx /= dl; dz /= dl;
+        let d = 0, v = vmin(l, 0, 0);
+        while (v < BANK && d < 16) { d += 1; v = vmin(l, dx * d, dz * d); }
+        l.x += dx * d; l.z += dz * d;
+        if (v < BANK) { const f = v / BANK; l.rx *= f; l.rz *= f; l.r = Math.max(l.rx, l.rz); }
+      }
+      p.lobes = p.lobes.filter((l) => l.rx > 3 && l.rz > 3);
+      for (const l of p.lobes) p.r = Math.max(p.r, Math.hypot(l.x - p.x, l.z - p.z) + l.r * 1.4); // only ever wider: it is just the quick box test
+    }
+    H.ponds = H.ponds.filter((p) => p.lobes.length);
+  }
 
   // ---- heights ----
   const mesaAt = (x, z) => { const m = fbm((x + ox) * 0.0035, (z + oz) * 0.0035, 3); return sstep(0.12, 0.2, m) * (55 + 25 * vnoise(x * 0.01, z * 0.01)) + sstep(0.3, 0.36, m) * 30; };
@@ -1015,9 +1049,16 @@ function genHole(course, num) {
   H.normal = (x, z, out) => { const e = 0.25, gx = (h(x + e, z) - h(x - e, z)) / (2 * e), gz = (h(x, z + e) - h(x, z - e)) / (2 * e); const l = Math.hypot(gx, 1, gz); out.x = -gx / l; out.y = 1 / l; out.z = -gz / l; out.gx = gx; out.gz = gz; return out; };
 
   // ---- surface ----
-  function surf(x, z) {
+  // rough all the way round the green, so the grass behind it does not stop in a straight line where the centre line
+  // ends (as wide as the rough beside the green, so it carries on from it without a step)
+  const grA = ga + rwBase * 0.6 + 3, grW = gb + rwBase + 3;
+  H.grA = grA; H.grW = grW;
+  // raw: the surface as the hole was first laid out, without that collar (the trees are placed with it, so they stand
+  // where they always have)
+  function surf(x, z, raw) {
     // water first
-    for (let k = 0; k < H.ponds.length; k++) { const p = H.ponds[k]; if (Math.abs(x - p.x) < p.r + 5 && Math.abs(z - p.z) < p.r + 5 && pondQ(p, x, z) < 1) return S_WATER; }
+    const PD = raw ? ponds0 : H.ponds;
+    for (let k = 0; k < PD.length; k++) { const p = PD[k]; if (Math.abs(x - p.x) < p.r + 5 && Math.abs(z - p.z) < p.r + 5 && pondQ(p, x, z) < 1) return S_WATER; }
     if (H.creek && creekDist(x, z) < H.creek.w / 2 && h(x, z) < H.creek.level) return S_WATER;
     const c = cl(x, z);
     if (st === 'links' && c.d * H.seaSide > H.seaD - 30 && h(x, z) < 0.05) return S_WATER;
@@ -1037,9 +1078,20 @@ function genHole(course, num) {
       if (al < H.roughHW(c.s, sg)) return S_ROUGH;
     }
     if (st === 'links' && c.d * H.seaSide > H.seaD - 20) return S_SAND; // the beach
+    if (!raw) { const [u, w] = H.gLocal(x, z); if ((u / grA) ** 2 + (w / grW) ** 2 < 1) return S_ROUGH; }
     return S_DEEP;
   }
   H.surf = surf;
+  // every pin spot stands on the putting surface with a couple of metres of it all round: one that a bunker or the
+  // water comes too close to moves in towards the middle of the green (none of the others move)
+  for (const pn of H.pins) {
+    for (let t = 0; t < 30; t++) {
+      let ok = surf(pn.x, pn.z) === S_GREEN;
+      for (let a = 0; ok && a < 12; a++) { const sf = surf(pn.x + Math.cos(a * 0.5236) * 2.5, pn.z + Math.sin(a * 0.5236) * 2.5); if (sf === S_WATER || sf === S_SAND) ok = false; }
+      if (ok) break;
+      pn.x += (gcx - pn.x) * 0.15; pn.z += (gcz - pn.z) * 0.15;
+    }
+  }
   H.isOB = (x, z) => {
     const c = cl(x, z);
     if (c.b < -30 || c.b > ga + 55) return true;
@@ -1058,7 +1110,7 @@ function genHole(course, num) {
   const okTree = (x, z, clear) => {
     const c = cl(x, z);
     if (c.s < 70 && Math.abs(c.d) < 26 + c.s * 0.1 && c.b <= 0) return false; // keep the tee chute open
-    const sfc = surf(x, z);
+    const sfc = surf(x, z, 1);
     if (sfc !== S_DEEP && sfc !== S_OUT) return false;
     const lat = Math.abs(c.d - H.off(c.s));
     if (c.b === 0 && lat < H.roughHW(c.s, 1) + clear) return false;
@@ -1081,7 +1133,7 @@ function genHole(course, num) {
       addT(R() < 0.82 ? 0 : 1, x, z, 0.75 + R() * 0.7);
     }
     // a few lone trees guarding corners
-    for (let k = 0; k < 5; k++) { const s = 180 + R() * (Sg - 260), sg = R() < 0.5 ? -1 : 1; const p = atLine(s, H.off(s) + sg * (H.roughHW(s, sg) - 2)); if (surf(p.x, p.z) === S_ROUGH) addT(1, p.x, p.z, 0.9 + R() * 0.4); }
+    for (let k = 0; k < 5; k++) { const s = 180 + R() * (Sg - 260), sg = R() < 0.5 ? -1 : 1; const p = atLine(s, H.off(s) + sg * (H.roughHW(s, sg) - 2)); if (surf(p.x, p.z, 1) === S_ROUGH) addT(1, p.x, p.z, 0.9 + R() * 0.4); }
   } else if (st === 'coast') {
     // cypress in wind-bent groves, and scrub, lupine and pampas grass over the open ground between
     const bw = box.x1 - box.x0, bl = box.z1 - box.z0;
@@ -1146,6 +1198,7 @@ function genHole(course, num) {
       addT(R2() < 0.6 ? 10 : 4, x, z, 0.75 + R2() * 0.6); // palo verde trees, and more scrub round them
     }
   }
+  for (let i = T.length - 1; i >= 0; i--) if (surf(T[i].x, T[i].z) === S_WATER) T.splice(i, 1); // where a pond moved over them
   return H;
 }
 
@@ -1339,7 +1392,7 @@ function waterMat(deep, scale, shore) {
       'float sp=max(dot(R,uSunDir),0.);',
       'col+=uSun*(pow(sp,380.)*9.+pow(sp,36.)*.55*(.35+.65*smoothstep(.1,.5,a.x+a.y+.45)));',
       'float al=1.;',
-      'if(uShore>.5){float r=length(vUv-.5)*2.;float sh=smoothstep(.78,.5,r);al=mix(.5,1.,sh);col=mix(col+vec3(.03,.1,.08)*(1.-fr),col,sh);}',
+      'if(uShore>.5){float r=vUv.x/1.3;if(r>1.)discard;float sh=smoothstep(.78,.5,r);al=mix(.5,1.,sh);col=mix(col+vec3(.03,.1,.08)*(1.-fr),col,sh);}',
       'col=mix(col,atmoCol(-V),atmoFog(tv));',
       'gl_FragColor=vec4(col,al);',
       '#include <tonemapping_fragment>',
@@ -2263,6 +2316,8 @@ function paintSurface(H, look, size) {
   if (H.style === 'park') { blotch(Math.min(1600, W * L / 200), ['#b08a56', '#6a5236', '#a37c48'], 2, 9, 0.32); blotch(Math.min(1100, W * L / 300), ['#4c8436', '#3f7532', '#5a8e3c'], 4, 15, 0.4); } // drifts of fresh and old pine straw
   // rough
   if (band(4, H.len + H.ga + 16, (s, sg) => H.off(s) + sg * H.roughHW(s, sg))) { x.save(); x.fillStyle = look.rough; x.fill(); x.clip(); blotch(1800, [look.fair2, '#0000001a', look.deep2], 0.6, 3, 0.25); x.restore(); }
+  // and on round the back of the green (surf()'s collar), so the rough does not end in a straight cut behind it
+  { x.save(); x.fillStyle = look.rough; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.grA, H.grW, Math.atan2(H.app.z, H.app.x), 0, 7); x.fill(); x.clip(); blotch(260, [look.fair2, '#0000001a', look.deep2], 0.6, 3, 0.25); x.restore(); }
   if (H.wash) { band(H.wash.s - H.wash.w * 0.6, H.wash.s + H.wash.w * 0.6, (s, sg) => sg * 130); x.fillStyle = look.sand; x.fill(); }
   // fairway, with a lighter first cut round it (the mowing pattern itself is drawn by the ground shader from the mask)
   const fairLat = (s, sg) => H.off(s) + sg * H.fairHW(s, sg);
@@ -2352,6 +2407,7 @@ function paintSurface(H, look, size) {
   x.fillStyle = '#000'; x.fillRect(b.x0, b.z0, W, L);
   if (H.style === 'links') { band(-200, H.len + 200, (s, sg) => sg === H.seaSide ? H.seaSide * (H.seaD + 200) : H.seaSide * (H.seaD - 22)); x.fillStyle = '#f00'; x.fill(); }
   if (band(4, H.len + H.ga + 16, (s, sg) => H.off(s) + sg * H.roughHW(s, sg))) { x.fillStyle = '#0f0'; x.fill(); }
+  x.fillStyle = '#0f0'; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.grA, H.grW, gr, 0, 7); x.fill();
   if (H.wash) { band(H.wash.s - H.wash.w * 0.6, H.wash.s + H.wash.w * 0.6, (s, sg) => sg * 130); x.fillStyle = '#f00'; x.fill(); }
   if (band(H.fs0 - 2, H.fsEnd + 8, fairLat)) { x.fillStyle = '#000'; x.fill(); }
   x.fillStyle = '#000'; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.ga + 1.8, H.gb + 1.8, gr, 0, 7); x.fill();
@@ -3112,8 +3168,20 @@ function buildLodge(H) {
 function buildWater(H) {
   const out = [];
   const deepC = H.style === 'desert' ? 0x1d5a5c : H.style === 'mountain' ? 0x17434f : 0x1c4a52, mat = waterMat(deepC, 1.6, 1);
-  for (const p of H.ponds) for (const l of p.lobes) {
-    const g = new THREE.CircleGeometry(1, 40); g.rotateX(-Math.PI / 2); g.scale(l.rx * 1.3, 1, l.rz * 1.3); g.rotateY(-l.rot); g.translate(l.x, p.level, l.z);
+  // One surface per pond. Its lobes used to be a disc each, lying in the same plane where they overlapped, so the
+  // see-through edges flickered and fought over the same pixels in blocks. Now a single grid covers the pond and
+  // carries how far each corner is from the water's edge (uv.x, in lobe radii), and the shader fades the shore from it.
+  for (const p of H.ponds) {
+    let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    for (const l of p.lobes) { const r = l.r * 1.32; x0 = Math.min(x0, l.x - r); x1 = Math.max(x1, l.x + r); z0 = Math.min(z0, l.z - r); z1 = Math.max(z1, l.z + r); }
+    const st = 1.2, nx = Math.ceil((x1 - x0) / st) + 1, nz = Math.ceil((z1 - z0) / st) + 1, pos = [], uv = [], idx = [], q = [];
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = x0 + i * st, z = z0 + j * st, v = H.pondQ(p, x, z); pos.push(x, p.level, z); uv.push(v, 0); q.push(v); }
+    for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) {
+      const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1;
+      if (Math.min(q[a], q[b], q[c], q[d]) > 1.3) continue;
+      idx.push(a, c, b, b, c, d);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeBoundingSphere();
     const pm = new THREE.Mesh(g, mat); pm.renderOrder = 1; out.push(pm);
   }
   if (H.creek) {
@@ -4421,6 +4489,9 @@ function placeGolfer() {
   golfer.position.set(gx, H.h(gx, gz), gz);
   golfer.rotation.y = Math.atan2(-d.x, -d.z);
   golfer.visible = true;
+  // a follow-through still playing from the last shot (a short putt, a drop, the next player or hole came up within
+  // its 2.2 s) is stopped here: it used to carry on over the new address and then freeze in the finish
+  if (GS.mode === 'aim' || GS.mode === 'swing') GS.follow = 0;
   golferPose(0, clubKind(c));
   golfer.scale.setScalar(1);
 }
@@ -4567,7 +4638,7 @@ function showEnd() {
   $('endT').textContent = e.local ? (e.local.length > 1 && e.local[1].tot === e.local[0].tot ? 'A tie at the top' : `${e.local[0].n} wins`) + ` · ${e.strokes} strokes` : `${toParStr(e.tp)} · ${e.strokes} strokes`;
   $('endS').textContent = `${c.name}, ${modeName(r.mode, c).toLowerCase()} on ${DIFFS[r.diff].n}. ` + (e.local ? `${e.local.length} players on one device.` : r.match ? (r.even ? 'Even field match.' : 'Own stats match.') : e.isBest ? (e.prev ? `A new best, beating ${e.prev.s}.` : 'Your first round here, so it is your best so far.') : e.prev ? `Your best here is ${e.prev.s} (${toParStr(e.prev.tp)}).` : '') + ` You earned ${r.xp || 0} XP.`;
   $('endTables').innerHTML = cardHTML(r);
-  $('endXp').textContent = `Balance: ${CAR.xp.toLocaleString()} XP.`;
+  $('endXp').textContent = `Balance: ${xpTxt()} XP.`;
   $('endMatch').innerHTML = e.local ? `<table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>To par</th></tr>${e.local.map((p, i) => `<tr${i === 0 ? ' class="tot"' : ''}><td>${i + 1}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.c};margin-right:6px"></span>${esc(p.n)}</td><td>${p.tot}</td><td>${toParStr(p.tp)}</td></tr>`).join('')}</table>` : '';
   $('endMenu').textContent = r.match ? 'Back to the room' : 'Back to the clubhouse';
   $('endAgain').textContent = r.match ? 'Leave the room' : 'Play this again';
@@ -5064,7 +5135,7 @@ $('pHelp').onclick = () => showScreen('help', 'pause');
 $('pSet').onclick = () => openSettings('pause');
 $('pQuit').onclick = () => { if (GS.round && GS.round.match) { Net.leave(); GS.paused = false; GS.round = null; titleScene(); return; } saveRound(); GS.paused = false; GS.round = null; titleScene(); };
 $('pAbandon').onclick = () => { if (!confirm('Give up this round? It will not be saved.')) return; store.set('round', null); GS.paused = false; GS.round = null; titleScene(); };
-function closeScreen() { if (screenBack === 'pause') showScreen('pause'); else if (screenBack === 'title') { showScreen('title'); xpLine(); } else if (screenBack === 'end') { showScreen('end'); $('endXp').textContent = `Balance: ${CAR.xp.toLocaleString()} XP.`; } else { showScreen(null); GS.paused = false; } }
+function closeScreen() { if (screenBack === 'pause') showScreen('pause'); else if (screenBack === 'title') { showScreen('title'); xpLine(); } else if (screenBack === 'end') { showScreen('end'); $('endXp').textContent = `Balance: ${xpTxt()} XP.`; } else { showScreen(null); GS.paused = false; } }
 $('setDone').onclick = closeScreen;
 $('helpDone').onclick = closeScreen;
 $('cardDone').onclick = closeScreen;
@@ -5161,7 +5232,7 @@ function frame(now) {
       if (turned) placeGolfer();
     }
     if (m === 'swing') updateSwing(dt);
-    if (GS.follow > 0) { GS.follow += dt; const c = GS.sim ? GS.sim.club : clubObj(); golferPose(Math.min(1, GS.follow / (c.putter ? 0.35 : 0.42)) * (c.putter ? 0.5 : 2.5), clubKind(c)); if (GS.follow > 2.2) GS.follow = 0; }
+    if (GS.follow > 0) { GS.follow += dt; const c = GS.sim ? GS.sim.club : clubObj(); golferPose(Math.min(1, GS.follow / (c.putter ? 0.35 : 0.42)) * (c.putter ? 0.5 : 2.5), clubKind(c)); if (GS.follow > 2.2) { GS.follow = 0; if (GS.mode === 'aim') placeGolfer(); } }
     if (m === 'flight') playback(dt);
     if (m === 'done') { GS.holeDone -= dt; if (GS.holeDone <= 0) { GS.mode = 'between'; nextHole(); } }
   }
@@ -5300,24 +5371,26 @@ function holeXp(strokes, par, pickedUp) {
   return Math.round(x * xpMul());
 }
 // The site's two owners (the Captains in captains.js: the Google account signed in on the site) play with every
-// upgrade and club set at its top level. Like captains.js says, this is not a lock: it runs in the browser.
+// upgrade and club set at its top level, and unlimited XP (shown as ∞, never spent; their saved number is left as it
+// is, so signing out shows the real balance again). Like captains.js says, this is not a lock: it runs in the browser.
+const isCaptain = () => !!(window.BackRoomCaptains && window.BackRoomCaptains.captain());
+const xpTxt = () => isCaptain() ? '∞' : CAR.xp.toLocaleString();
+const canPay = (cost) => isCaptain() || CAR.xp >= cost;
 function captainMax() {
-  const C = window.BackRoomCaptains; if (!C || !C.captain()) return;
-  let ch = false; UPG_ALL.forEach((u) => { if (CAR.lv[u.id] < u.max) { CAR.lv[u.id] = u.max; ch = true; } });
-  if (!ch) return;
-  saveCareer(); xpLine(); if (!$('shop').hidden) openShop();
+  if (isCaptain()) { let ch = false; UPG_ALL.forEach((u) => { if (CAR.lv[u.id] < u.max) { CAR.lv[u.id] = u.max; ch = true; } }); if (ch) saveCareer(); }
+  xpLine(); if (!$('shop').hidden) openShop(); // signing in or out changes the balance shown (∞ or the real one)
 }
 if (window.BackRoomCaptains) { BackRoomCaptains.ready.then(captainMax); BackRoomCaptains.onChange(captainMax); }
-function xpLine() { const n = owned(); $('xpInfo').innerHTML = `<span class="xpchip">${CAR.xp.toLocaleString()} XP${n ? ' · ' + n + ' upgrade' + (n === 1 ? '' : 's') : ''}</span>`; }
+function xpLine() { const n = owned(); $('xpInfo').innerHTML = `<span class="xpchip">${xpTxt()} XP${n ? ' · ' + n + ' upgrade' + (n === 1 ? '' : 's') : ''}</span>`; }
 function pipsHTML(l, max) { let h = '<div class="pips">'; for (let i = 0; i < max; i++) h += `<i class="${i < l ? 'on' : ''}"></i>`; return h + '</div>'; }
 function upHTML(u, tier) {
   const l = CAR.lv[u.id], cost = upCost(u), maxed = l >= u.max;
   return `<div class="up"><div><b>${u.n}</b>${tier ? `<span class="tier">${TIERS[l]}</span>` : ''}${pipsHTML(l, u.max)}</div>` +
-    `<button class="btn${!maxed && CAR.xp >= cost ? ' pri' : ''}" data-up="${u.id}"${maxed || CAR.xp < cost ? ' disabled' : ''}>${maxed ? 'Maxed' : (tier ? TIERS[l + 1] + ' · ' : 'Upgrade · ') + cost.toLocaleString() + ' XP'}</button>` +
+    `<button class="btn${!maxed && canPay(cost) ? ' pri' : ''}" data-up="${u.id}"${maxed || !canPay(cost) ? ' disabled' : ''}>${maxed ? 'Maxed' : (tier ? TIERS[l + 1] + ' · ' : 'Upgrade · ') + cost.toLocaleString() + ' XP'}</button>` +
     `<p>${u.d} <span class="fx">${l ? 'Now: ' + u.fx(l) : 'Not upgraded'}${maxed ? '' : ' → ' + u.fx(l + 1)}</span></p></div>`;
 }
 function openShop(back) {
-  $('shopXp').textContent = CAR.xp.toLocaleString() + ' XP';
+  $('shopXp').textContent = xpTxt() + ' XP';
   $('upStats').innerHTML = UPG.map((u) => upHTML(u, false)).join('');
   $('upClubs').innerHTML = SETS.map((u) => upHTML(u, true)).join('');
   $('upPacks').innerHTML = XP_PACKS.packs.map((p, i) => `<div class="pack">${p.xp.toLocaleString()} XP<button class="btn" data-pack="${i}"${XP_PACKS.enabled ? '' : ' disabled'}>${XP_PACKS.enabled ? 'Buy' : 'Coming soon'}</button></div>`).join('');
@@ -5326,8 +5399,9 @@ function openShop(back) {
 }
 function buyUpgrade(id) {
   const u = UPG_ALL.find((x) => x.id === id); if (!u) return;
-  const cost = upCost(u); if (!cost || CAR.xp < cost) return;
-  CAR.xp -= cost; CAR.lv[id]++; saveCareer(); sfx('cupdrop');
+  const cost = upCost(u); if (!cost || !canPay(cost)) return;
+  if (!isCaptain()) CAR.xp -= cost;
+  CAR.lv[id]++; saveCareer(); sfx('cupdrop');
   openShop(); xpLine();
 }
 function buyXp(i) {
@@ -5559,7 +5633,7 @@ function renderMatchEnd() {
   }
   if (MP.bonus && MP.paid) bonus = ' ' + MP.bonus;
   $('endMatch').innerHTML = `<p>${all ? (ps.length > 1 ? 'Final standings.' : 'Nobody else finished this match.') : 'Waiting for the others to finish. Stay here to collect the win bonus.'}${bonus}</p><table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>To par</th><th></th></tr>${rows}</table>`;
-  $('endXp').textContent = `Balance: ${CAR.xp.toLocaleString()} XP.`;
+  $('endXp').textContent = `Balance: ${xpTxt()} XP.`;
 }
 
 // ---------- start ----------
