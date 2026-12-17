@@ -53,6 +53,16 @@
  * site's Firebase project), add the item to cosmetics.js with give: 'exclusive', and make its game draw it only when
  * gift(item, scorer) is true. See README, captains.js.
  *
+ * OWNER PERKS: a few games give the captains more than looks (Golf Tour: every upgrade and unlimited XP; Flood Crew:
+ * every job open and all the gear). A captain can switch them off and on again, game by game, from that game's own
+ * screen; the choice is kept in this browser (localStorage 'br-perks:<game>' = 'off').
+ *   perks(game)                 a captain with this game's perks switched on (the default)
+ *   perksOn(game)               the switch alone, for drawing it (true unless switched off)
+ *   setPerks(game, on)          switch them; tells onPerks listeners on this page and in other tabs
+ *   onPerks(fn)                 fn(game, on) whenever a switch changes
+ *   PERK_GAMES                  the games that have perks: { id, name, what }
+ * A new game with perks for the captains asks perks('<id>') instead of captain() and adds itself to PERK_GAMES.
+ *
  * THIS IS NOT A LOCK. The check runs in the visitor's own browser and the account ids are public, so someone who
  * edits the page in their browser can still open these screens. It keeps the options out of sight; nothing on the
  * server enforces it. What a player wears is looks only in every game.
@@ -202,6 +212,19 @@
     document.addEventListener('DOMContentLoaded', hook);
   }
 
+  // ---------------- Owner perks, game by game ----------------
+  var PERK_GAMES = [
+    { id: 'golf', name: 'Golf Tour', what: 'Every upgrade at the level you pick, and unlimited XP' },
+    { id: 'floodcrew', name: 'Flood Crew', what: 'Every job open, and all the gear in the van' }
+  ], perkListeners = [];
+  function perksOn(game) { try { return localStorage.getItem('br-perks:' + game) !== 'off'; } catch (e) { return true; } }
+  function tellPerks(game, on) { perkListeners.forEach(function (f) { try { f(game, on); } catch (e) { try { console.error(e); } catch (_) {} } }); }
+  function setPerks(game, on) {
+    try { if (on) localStorage.removeItem('br-perks:' + game); else localStorage.setItem('br-perks:' + game, 'off'); } catch (e) {}
+    tellPerks(game, !!on);
+  }
+  window.addEventListener('storage', function (e) { if (e.key && e.key.indexOf('br-perks:') === 0) tellPerks(e.key.slice(9), e.newValue !== 'off'); });
+
   window.BackRoomCaptains = {
     may: function (open, name, remember) { return !!open || cap || test(name, remember); },
     open: function (open, name, remember) { return !!open || test(name, remember); },
@@ -214,7 +237,12 @@
     gift: gift,
     giftsReady: function () { return lists().then(function () {}, function () {}); },
     account: function () { return uid; },
-    onAccount: function (f) { if (typeof f === 'function') accountListeners.push(f); }
+    onAccount: function (f) { if (typeof f === 'function') accountListeners.push(f); },
+    perks: function (game) { return cap && perksOn(game); },
+    perksOn: perksOn,
+    setPerks: setPerks,
+    onPerks: function (f) { if (typeof f === 'function') perkListeners.push(f); },
+    PERK_GAMES: PERK_GAMES
   };
   // Test hook (automated browsers only): stand in for the signed-in account. as(uid) a Google account, as(uid, false)
   // a guest (anonymous) account, as(null) signed out, real() the browser's own again. Each returns a promise for the check.
