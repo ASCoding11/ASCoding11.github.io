@@ -346,6 +346,7 @@
   function start() {
     if (!on()) return;
     if (server()) {                                           // the server wallet: just read it, now and on coming back
+      if (hubOnly()) return;                                  // a captain on a hub page: the chip shows ∞, nothing to read
       refresh();
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refresh(); });
       return;
@@ -745,6 +746,7 @@
   var API = /(^|\.)ascoding11\.com$/.test(location.hostname) ? '/api/' : 'https://ascoding11.com/api/';
   var SV = { ready: false, signedIn: null, closed: false, error: '', balance: 0, owned: [], recent: [], notices: [], captain: false, test: false };
   function server() { try { var C = window.BackRoomCosmetics; return !!(C && C.server && C.server()); } catch (e) { return false; } }
+  function hubOnly() { try { var C = window.BackRoomCosmetics; return !!(C && C.hubPreview && C.hubPreview()); } catch (e) { return false; } }
   var storeP = null;
   function store() {
     if (window.Store) return Promise.resolve(window.Store);

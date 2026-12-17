@@ -44,6 +44,10 @@
   var MAX = { s: NAMES.skin.length - 1, p: NAMES.pack.length - 1, r: 3, x: NAMES.scream.length - 1, t: NAMES.trail.length - 1 };
   var KEYS = ['s', 'p', 'r', 'x', 't'];
   function earned(h) { var n = 0; for (var i = 1; i < REWARD_AT.length; i++) if (h >= REWARD_AT[i]) n = i; return n; }
+  // Captains (the site's owners, ../captains.js) may wear every height reward before their best height reaches it (the
+  // owners' rule since 17 Dec 2026). That is their own climber on their own page: other players still draw a reward only
+  // once the sender's best height (b) has reached it, as below.
+  function capt() { try { var c = window.BackRoomCaptains; return !!(c && c.captain && c.captain()); } catch (e) { return false; } }
   // a look from anywhere (storage, another player): whole numbers in range, anything else is the default
   function clean(o, h) {
     var L = {}; o = o && typeof o === 'object' ? o : {};
@@ -927,7 +931,10 @@
     }
 
     // ---------------- My look ----------------
-    var access = false, mine = clean(X.store.get('gear', null), X.best.h), lvl = earned(X.best.h);
+    // reach(): the height the rewards are checked against here (every reward for a captain); lvl stays the real one, for
+    // the "New in your Gear" line when a height is really reached.
+    function reach() { return capt() ? Infinity : X.best.h; }
+    var access = false, mine = clean(X.store.get('gear', null), reach()), lvl = earned(X.best.h);
     function myLook() { return access ? mine : null; }
     function apply() { dress(X.myAv, access ? mine : null); if (X.changed) X.changed(); }
     function save() { X.store.set('gear', { s: mine.s, p: mine.p, r: mine.r, x: mine.x, t: mine.t }); }
@@ -1075,7 +1082,7 @@
       ui.scroll.onclick = function (e) {
         var b = e.target.closest && e.target.closest('.gt'); if (!b) return;
         var k = b.dataset.k, n = +b.dataset.n;
-        if (k === 'r' && n > earned(X.best.h)) { showDesc('reward', n); X.sfx('bonk'); return; }
+        if (k === 'r' && n > earned(reach())) { showDesc('reward', n); X.sfx('bonk'); return; }
         mine[k] = n; save(); apply(); render(); X.sfx('ui');
         if (k === 'x' || k === 't') { demo.until = performance.now() / 1000 + 2.2; demo.t = mine.t; if (k === 'x' && n) { X.initAudio(); scream(n, .5); } }
       };
@@ -1100,7 +1107,7 @@
     }
     function showDesc(k, n) {
       var txt = DESC[k][n], nm = NAMES[k][n];
-      if (k === 'reward' && n) { var need = REWARD_AT[n], h = Math.floor(X.best.h); txt = TX(txt) + ' ' + (n > earned(X.best.h) ? TX('Reach {a} m ({w}) to earn it. Your best: {b} m.', { a: NUM(need), w: TX(REWARD_WHERE[n]), b: NUM(h) }) : TX('Earned.')); } else txt = TX(txt);
+      if (k === 'reward' && n) { var need = REWARD_AT[n], h = Math.floor(X.best.h); txt = TX(txt) + ' ' + (n > earned(X.best.h) ? (capt() ? TX('Yours as a captain. Players earn it at {a} m.', { a: NUM(need) }) : TX('Reach {a} m ({w}) to earn it. Your best: {b} m.', { a: NUM(need), w: TX(REWARD_WHERE[n]), b: NUM(h) })) : TX('Earned.')); } else txt = TX(txt);
       ui.desc.innerHTML = '<b>' + esc(TX(nm)) + '.</b> ' + esc(txt);
     }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1115,7 +1122,7 @@
       Array.prototype.forEach.call(ui.sec.querySelectorAll('.gtabs button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.tab === ui.tab)); b.setAttribute('aria-selected', String(b.dataset.tab === ui.tab)); });
       var S = ui.scroll; S.textContent = '';
       var grid = function (label) { if (label) S.appendChild(el('div', 'glab', label)); var g = el('div', 'ggrid'); S.appendChild(g); return g; };
-      var g, i, lv = earned(X.best.h);
+      var g, i, lv = earned(reach());
       if (ui.tab === 'skin') {
         g = grid('Classic'); g.appendChild(tile('s', 0, NAMES.skin[0]));
         g = grid('Adventurers'); for (i = 1; i <= ADVENTURERS; i++) g.appendChild(tile('s', i, NAMES.skin[i]));
@@ -1224,7 +1231,7 @@
       on = !!on;
       if (on === access) { if (on) addButtons(); return; }
       access = on;
-      if (on) { mine = clean(X.store.get('gear', null), X.best.h); lvl = earned(X.best.h); addButtons(); }
+      if (on) { mine = clean(X.store.get('gear', null), reach()); lvl = earned(X.best.h); addButtons(); }
       else removeUI();
       apply();
     }
@@ -1234,7 +1241,7 @@
       get look() { return myLook(); }, get isOpen() { return !!(ui && !ui.sec.hidden); },
       // tests (automated browsers): every item by slot and number, the screen, a look by hand
       NAMES: NAMES, REWARD_AT: REWARD_AT, earned: earned, clean: clean, codeOf: code, partsFor: partsFor, scream: scream,
-      set: function (L) { mine = clean(L, X.best.h); save(); apply(); if (ui && !ui.sec.hidden) render(); },
+      set: function (L) { mine = clean(L, reach()); save(); apply(); if (ui && !ui.sec.hidden) render(); },
       demo: function (t) { demo.until = performance.now() / 1000 + 2.2; demo.t = t; },
       _trails: function () { var n = 0; states.forEach(function (S) { if (S.mesh && S.mesh.visible) n++; }); return n; }, get _screams() { return screams; }
     };

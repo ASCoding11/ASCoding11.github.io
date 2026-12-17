@@ -2079,7 +2079,10 @@ function setView(v,quiet){
 const toggleView=()=>setView(G.view==='fp'?'tp':'fp');
 
 let myHat=store.get('hat','');
-function hatOwned(h){return !!h&&(h.coins?profile.hats.indexOf(h.id)>=0:levelOf(profile.xp).l>=h.lv)}
+// Captains (the site's owners, ../captains.js) wear every hat, level and coin hats alike, without the level or the coins
+// (the owners' rule since 17 Dec 2026). Nothing is bought or saved for it: the profile is left as it is.
+function capHats(){try{const c=window.BackRoomCaptains;return !!(c&&c.captain&&c.captain())}catch(e){return false}}
+function hatOwned(h){return !!h&&(capHats()||(h.coins?profile.hats.indexOf(h.id)>=0:levelOf(profile.xp).l>=h.lv))}
 if(!hatOwned(HATS.find(h=>h.id===myHat)))myHat='';
 function makeMe(){
   if(G.av)G.av.dispose();
@@ -3251,6 +3254,16 @@ function wrSync(){
   WR.menu(wardrobeOn());wrDressMe();ents.forEach(wrDressEnt);wrSend();
 }
 if(CAPTAINS)CAPTAINS.onChange(wrSync);
+// A captain's saved hat comes back once captains.js knows the account (at load it doesn't yet), and goes again if they
+// sign out and haven't earned it.
+function hatsForCaptain(){
+  const want=store.get('hat','');let id=myHat;
+  if(want!==myHat&&hatOwned(HATS.find(h=>h.id===want)))id=want;
+  else if(myHat&&!hatOwned(HATS.find(h=>h.id===myHat)))id='';
+  if(id!==myHat){myHat=id;if(G.av)G.av.setHat(id);if(Net.refs)Net.upd({k:id})}
+  renderHats();
+}
+if(CAPTAINS)CAPTAINS.onChange(hatsForCaptain);
 
 // Test hook (automated browsers only): step the simulation without waiting for frames, check modules, drive the climber.
 if(navigator.webdriver)window.__tw={G,PHYS,MODS,WORLDS,OBBY_STAGES,get me(){return me},ents,Net,onNode,KB,keys,tAct,tMove,
