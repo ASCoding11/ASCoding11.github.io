@@ -758,6 +758,9 @@
     var md = RP.Chars.MOVES[move];
     p.melee = { move: move, def: md, t: 0, speed: speed, dmg: dmg, reach: reach, knock: knock, hit: false, blade: !!(d.id === 'knife' || d.id === 'machete'), weapon: d, withGun: !!withGun };
     p.actor.move(move, { speed: speed, side: 1 });
+    // the kick is the library's front push kick (the code move alone only lifted a knee); its contact point stays on
+    // the code move's hit window
+    if (move === 'kick') p.actor.playFull('breachKick', { speed: 1.55, fade: 0.08 });
     p.guardT = 3; p.comboT = md.dur / speed + 0.45;
     // soft lock: turn to the nearest enemy in front
     var tgt = nearestEnemy(p, 3.2, 120);
