@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.116.2', title: 'App icon: bigger logo', kind: 'fix',
+     items: [
+      'The tiger and bird logo is bigger on the app icon, so it\'s easier to spot on your home screen.']},
     {date: '2026-12-17', version: '2.116.1', title: 'App icon: logo centred', kind: 'fix',
      items: [
       'The tiger and bird logo now sits in the middle of the app icon on your home screen instead of leaning left.']},

@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "App icon: bigger logo": "Icono de la app: logo más grande",
+    "The tiger and bird logo is bigger on the app icon, so it's easier to spot on your home screen.": "El logo del tigre y el pájaro es más grande en el icono de la app, así que se ve mejor en tu pantalla de inicio.",
     "App icon: logo centred": "Icono de la app: logo centrado",
     "The tiger and bird logo now sits in the middle of the app icon on your home screen instead of leaning left.": "El logo del tigre y el pájaro ahora queda en el centro del icono de la app en tu pantalla de inicio, en lugar de inclinarse a la izquierda.",
     "Golf Tour: Wardrobe and better hands": "Golf Tour: vestuario y mejores manos",
