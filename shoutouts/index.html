@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>College Shoutouts – Committed, Admitted, Early | ASCoding</title>
+<meta name="description" content="A wall of college shoutouts: post where you committed or got in, and cheer on everyone else's acceptances.">
+<link rel="canonical" href="https://ascoding11.github.io/shoutouts/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASCoding">
+<meta property="og:title" content="College Shoutouts | ASCoding">
+<meta property="og:description" content="Post where you committed or got in, and cheer on everyone else's acceptances.">
+<meta property="og:url" content="https://ascoding11.github.io/shoutouts/">
+<meta property="og:image" content="https://ascoding11.github.io/icons/app-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
+<script src="/namefilter.js"></script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css"> <!-- the home page's look (see README) -->
+<style>
+/* College Shoutouts only; everything else comes from site.css and pages.css. The server side is functions/_shoutouts.js. */
+button.btn{font:inherit;font-weight:600;color:inherit;cursor:pointer}
+button.btn.primary{color:var(--accent-ink)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.so-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.so-bar .push{margin-left:auto}
+.so-filters{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-bottom:18px}
+@media (max-width:640px){.so-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.so-filters input{grid-column:1/-1}.so-bar .push{margin-left:0}}
+.so-in,.so-filters input,.so-filters select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%;min-width:0}
+textarea.so-in{min-height:84px;resize:vertical}
+.so-stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;font:500 13px/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
+.so-stats b{color:var(--ink);font-family:var(--head);font-size:20px;letter-spacing:-.02em;margin-right:6px}
+.so-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+@media (max-width:560px){.so-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
+/* A card is a pennant: the college's colour (worked out from its name, so every card for one college matches) down the left. */
+.so-card{--hue:24;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px 22px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
+.so-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:hsl(var(--hue) 70% 50%)}
+.so-card.new{animation:pop .5s var(--ease)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.so-card .col{font:700 23px/1.08 var(--head);letter-spacing:-.03em;margin:2px 0 0;overflow-wrap:anywhere}
+.so-card .who{font-weight:600;overflow-wrap:anywhere}
+.so-card .who span{font-weight:400;color:var(--ink-2)}
+.so-card q{display:block;color:var(--ink-2);overflow-wrap:anywhere;quotes:"“" "”"}
+.so-card .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px;font-size:13px;color:var(--ink-2)}
+.so-card .foot .t{margin-right:auto}
+.chip{display:inline-block;align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--ink-2);white-space:nowrap}
+.chip.committed{border-color:var(--up);color:var(--up)}
+.chip.admitted,.chip.early{border-color:var(--accent);color:var(--accent)}
+.cheer{font:600 14px/1 var(--body);display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.cheer[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.cheer:active{transform:translateY(1px)}
+.mini{font:inherit;font-size:13px;color:var(--ink-2);background:none;border:0;padding:6px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.box.hi{border-color:var(--accent)}
+.box h3{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.02em;margin:0}
+.box p{margin:0}
+.so-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.so-form label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+.so-form label small{font-weight:400;color:var(--ink-2)}
+.so-form .wide{grid-column:1/-1}
+@media (max-width:640px){.so-form{grid-template-columns:minmax(0,1fr)}}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.kinds label{flex-direction:row;align-items:center;gap:8px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.kinds input{accent-color:var(--accent);margin:0}
+.kinds label:has(input:checked){border-color:var(--accent)}
+.empty{color:var(--ink-2);padding:30px 0}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 32px));width:max-content;background:var(--tape);color:var(--tape-ink);border-radius:10px;padding:12px 16px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast[hidden]{display:none}
+.rules{margin-top:40px;font-size:15px;color:var(--ink-2);max-width:70ch}
+.rules summary{cursor:pointer;font-weight:600;color:var(--ink)}
+/* Confetti when you post or cheer: a few squares, gone in a second. */
+.confetti{position:fixed;pointer-events:none;z-index:70;width:8px;height:8px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){.so-card.new{animation:none}.confetti{display:none}}
+</style>
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="wordmark" href="../">ASCoding</a>
+    <nav class="nav" aria-label="Site"><a href="../">Home</a><a href="../projects/">Web Development Projects</a><a href="../productivity/">Productivity</a><a href="../engineering/">Engineering Projects</a><a href="../marketplace/">Marketplace</a></nav>
+  </div>
+  <header>
+    <p class="kicker">Decision season</p>
+    <h1>College Shoutouts</h1>
+    <p class="intro">Got in? Committed? Put it on the wall. Post where you're headed, and cheer on everyone else's acceptances with a 🎉.</p>
+  </header>
+
+  <section aria-label="College shoutouts">
+    <div class="so-bar">
+      <button class="btn primary" type="button" data-act="compose">Give a shoutout</button>
+    </div>
+    <div id="compose"></div>
+    <div class="so-stats" id="stats" aria-live="polite"></div>
+    <div class="so-filters">
+      <input type="search" id="q" placeholder="Search a college or name" aria-label="Search a college or name">
+      <select id="fKind" aria-label="Show">
+        <option value="">Everything</option>
+        <option value="committed">Committed</option>
+        <option value="admitted">Admitted</option>
+        <option value="early">Early (ED / EA)</option>
+        <option value="waitlist">Waitlisted</option>
+      </select>
+      <select id="fYear" aria-label="Class year"><option value="">Any class</option></select>
+    </div>
+    <div id="wall" aria-live="polite"><p class="note">Loading…</p></div>
+  </section>
+
+  <details class="rules">
+    <summary>Rules</summary>
+    <p>Shoutouts are public, so only post your own news, or a friend's if they've said it's fine. A first name is enough. Keep phone numbers, emails, links and usernames out, and keep it kind: no digs at other people or other colleges.</p>
+    <p>You can have up to five shoutouts up at once and take yours down any time. Shoutouts that get reported are hidden.</p>
+  </details>
+
+  <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="/analytics/tracker.js" data-site="shoutouts" defer></script>
+<script src="/account/account.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  // The server side only runs on ascoding11.com (Cloudflare); on ascoding11.github.io the page calls it there, like the Marketplace.
+  var API = /(^|\.)ascoding11\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? '/api/shoutouts/' : 'https://ascoding11.com/api/shoutouts/';
+  var KINDS = { committed: 'Committed', admitted: 'Admitted', early: 'Early admit', waitlist: 'Waitlisted' };
+  var VERB = { committed: 'is going to', admitted: 'got into', early: 'got in early to', waitlist: 'is on the waitlist at' };
+  var YEAR = new Date().getFullYear();
+  var wall = document.getElementById('wall'), compose = document.getElementById('compose'), toastEl = document.getElementById('toast');
+  var me = null, rows = null, admin = false, toastTimer = 0, open = false, fresh = '';
+  var f = { q: '', kind: '', year: '' };
+
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ago(t) {
+    var s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+    if (s < 86400 * 14) return Math.floor(s / 86400) + ' d ago';
+    return new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+  // The same college always gets the same colour on its pennant.
+  function hue(name) { var h = 0, s = String(name).toLowerCase().replace(/[^a-z]/g, ''); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+  function toast(msg) {
+    clearTimeout(toastTimer);
+    toastEl.textContent = msg || ''; toastEl.hidden = !msg;
+    if (msg) toastTimer = setTimeout(function () { toastEl.hidden = true; }, 6000);
+  }
+  function call(action, body) {
+    return (me ? me.getIdToken() : Promise.resolve('')).then(function (t) {
+      var h = {}; if (t) h.Authorization = 'Bearer ' + t; if (body) h['Content-Type'] = 'application/json';
+      return fetch(API + action, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) throw new Error(d.error || 'Something went wrong. Try again in a minute.');
+        return d;
+      });
+    }, function () { throw new Error('Couldn’t reach the shoutout wall. Check your connection and try again.'); });
+  }
+  function confetti(x, y) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (var i = 0; i < 26; i++) {
+      var c = document.createElement('i'); c.className = 'confetti';
+      c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.background = 'hsl(' + Math.floor(Math.random() * 360) + ' 85% 58%)';
+      document.body.appendChild(c);
+      var a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90;
+      c.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * d + 'px,' + (Math.sin(a) * d + 60) + 'px) rotate(' + (Math.random() * 540) + 'deg)', opacity: 0 }],
+        { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = (function (el) { return function () { el.remove(); }; })(c);
+    }
+  }
+
+  // ---------- the wall ----------
+  function load() {
+    return call('list').then(function (d) { rows = d.shoutouts || []; admin = !!d.admin; years(); draw(); },
+      function (e) { if (!rows) wall.innerHTML = '<p class="empty">' + esc(e.message) + '</p>'; });
+  }
+  function years() {
+    var sel = document.getElementById('fYear'), have = {}, opts = '<option value="">Any class</option>';
+    rows.forEach(function (r) { have[r.year] = 1; });
+    Object.keys(have).sort().forEach(function (y) { opts += '<option value="' + y + '"' + (String(f.year) === y ? ' selected' : '') + '>Class of ' + y + '</option>'; });
+    sel.innerHTML = opts;
+  }
+  function card(r) {
+    var line = esc(r.name) + ' <span>' + VERB[r.kind] + '</span>';
+    return '<article class="so-card' + (r.id === fresh ? ' new' : '') + '" style="--hue:' + hue(r.college) + '" data-id="' + esc(r.id) + '">' +
+      '<span class="chip ' + esc(r.kind) + '">' + esc(KINDS[r.kind] || r.kind) + ' · Class of ' + esc(r.year) + '</span>' +
+      '<div class="who">' + line + '</div>' +
+      '<h2 class="col">' + esc(r.college) + '</h2>' +
+      (r.msg ? '<q>' + esc(r.msg) + '</q>' : '') +
+      '<div class="foot"><span class="t">' + ago(r.created) + '</span>' +
+      (r.mine || admin ? '<button class="mini" type="button" data-act="remove">Remove</button>' : (me ? '<button class="mini" type="button" data-act="report">Report</button>' : '')) +
+      '<button class="cheer" type="button" data-act="cheer" aria-pressed="' + (r.cheered ? 'true' : 'false') + '" aria-label="Cheer, ' + (r.cheers || 0) + ' so far">🎉 <span>' + (r.cheers || 0) + '</span></button>' +
+      '</div></article>';
+  }
+  function draw() {
+    if (!rows) return;
+    var q = f.q.trim().toLowerCase();
+    var show = rows.filter(function (r) {
+      return (!f.kind || r.kind === f.kind) && (!f.year || String(r.year) === String(f.year)) &&
+        (!q || (r.college + ' ' + r.name).toLowerCase().indexOf(q) !== -1);
+    });
+    var colleges = {}; rows.forEach(function (r) { colleges[r.college.toLowerCase()] = 1; });
+    document.getElementById('stats').innerHTML = rows.length ? '<span><b>' + rows.length + '</b>shoutout' + (rows.length === 1 ? '' : 's') + '</span><span><b>' +
+      Object.keys(colleges).length + '</b>college' + (Object.keys(colleges).length === 1 ? '' : 's') + '</span><span><b>' +
+      rows.filter(function (r) { return r.kind === 'committed'; }).length + '</b>committed</span>' : '';
+    wall.innerHTML = show.length ? '<div class="so-grid">' + show.map(card).join('') + '</div>'
+      : '<p class="empty">' + (rows.length ? 'No shoutouts match that yet.' : 'No shoutouts yet. Be the first: tap Give a shoutout.') + '</p>';
+    fresh = '';
+  }
+
+  // ---------- posting ----------
+  function drawCompose() {
+    if (!open) { compose.innerHTML = ''; return; }
+    if (!me) {
+      compose.innerHTML = '<div class="box hi"><p>Sign in with Google to post a shoutout. Only the name you type below is shown, never your email.</p><div><button class="btn primary" type="button" data-act="signin">Sign in with Google</button> <button class="btn" type="button" data-act="close">Cancel</button></div></div>';
+      return;
+    }
+    var first = String(me.displayName || '').split(' ')[0];
+    var yrs = ''; for (var y = YEAR - 1; y <= YEAR + 4; y++) yrs += '<option' + (y === YEAR + (new Date().getMonth() >= 7 ? 1 : 0) ? ' selected' : '') + '>' + y + '</option>';
+    compose.innerHTML = '<form class="box hi" id="soForm" novalidate><h3>Give a shoutout</h3><div class="so-form">' +
+      '<label>Name to show <small>A first name is fine.</small><input class="so-in" name="name" maxlength="40" required data-name-filter value="' + esc(first) + '"></label>' +
+      '<label>College<small>Its full name, so cards for the same college match.</small><input class="so-in" name="college" maxlength="70" required placeholder="e.g. University of Michigan" list="colleges"></label>' +
+      '<div class="wide"><div class="kinds" role="radiogroup" aria-label="What happened">' +
+      Object.keys(KINDS).map(function (k, i) { return '<label><input type="radio" name="kind" value="' + k + '"' + (i === 0 ? ' checked' : '') + '>' + KINDS[k] + '</label>'; }).join('') +
+      '</div></div>' +
+      '<label>Class of<select class="so-in" name="year">' + yrs + '</select></label>' +
+      '<label class="wide">A few words <small>Optional, up to 160 characters.</small><textarea class="so-in" name="msg" maxlength="160" placeholder="Go Blue!"></textarea></label>' +
+      '</div><div><button class="btn primary" type="submit">Post it</button> <button class="btn" type="button" data-act="close">Cancel</button></div></form>';
+    var dl = document.getElementById('colleges') || document.body.appendChild(Object.assign(document.createElement('datalist'), { id: 'colleges' }));
+    var seen = {}; dl.innerHTML = (rows || []).filter(function (r) { var k = r.college.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; })
+      .map(function (r) { return '<option value="' + esc(r.college) + '">'; }).join('');
+    compose.querySelector('[name=college]').focus();
+  }
+  compose.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target, btn = form.querySelector('[type=submit]'), d = new FormData(form);
+    var body = { name: d.get('name'), college: d.get('college'), kind: d.get('kind'), year: Number(d.get('year')), msg: d.get('msg') };
+    if (window.NameFilter) { body.name = NameFilter.clean(String(body.name || '')); }
+    if (!String(body.college || '').trim()) return toast('Add the college.');
+    btn.disabled = true;
+    call('create', body).then(function (r) {
+      open = false; drawCompose();
+      rows = [r.shoutout].concat(rows || []); fresh = r.shoutout.id; years(); draw();
+      var b = wall.querySelector('.so-card'); if (b) { var bb = b.getBoundingClientRect(); confetti(bb.left + bb.width / 2, bb.top + 30); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      toast('You’re on the wall. Congrats!');
+    }, function (err) { btn.disabled = false; toast(err.message); });
+  });
+
+  // ---------- buttons ----------
+  var acts = {
+    compose: function () { open = true; drawCompose(); },
+    close: function () { open = false; drawCompose(); },
+    signin: function () {
+      var s = window.SiteAccount;
+      if (!s) return toast('Sign-in is still loading. Try again in a moment.');
+      s.signIn().catch(function () { s.boot().then(function () { if (!me) toast('Ready: tap Sign in again.'); }, function () { toast('Couldn’t load sign-in. Check your connection.'); }); });
+    },
+    cheer: function (el, id) {
+      if (!me) { open = true; drawCompose(); compose.scrollIntoView({ block: 'nearest' }); return toast('Sign in to cheer.'); }
+      var r = rows.filter(function (x) { return x.id === id; })[0];
+      if (!r || r.cheered) return;
+      r.cheered = true; r.cheers = (r.cheers || 0) + 1;
+      el.setAttribute('aria-pressed', 'true'); el.querySelector('span').textContent = r.cheers;
+      var bb = el.getBoundingClientRect(); confetti(bb.left + bb.width / 2, bb.top);
+      call('cheer', { id: id }).then(function (d) { r.cheers = d.cheers; el.querySelector('span').textContent = d.cheers; }, function (e) { r.cheered = false; r.cheers--; draw(); toast(e.message); });
+    },
+    remove: function (el, id) {
+      el.disabled = true;
+      call('remove', { id: id }).then(function () { rows = rows.filter(function (x) { return x.id !== id; }); draw(); toast('Taken down.'); }, function (e) { el.disabled = false; toast(e.message); });
+    },
+    report: function (el, id) {
+      el.disabled = true;
+      call('report', { id: id }).then(function () { el.textContent = 'Reported'; toast('Thanks. Shoutouts with a few reports are hidden.'); }, function (e) { el.disabled = false; toast(e.message); });
+    }
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]'); if (!el || !acts[el.dataset.act]) return;
+    var c = el.closest('[data-id]');
+    acts[el.dataset.act](el, c ? c.dataset.id : '');
+  });
+  document.getElementById('q').addEventListener('input', function (e) { f.q = e.target.value; draw(); });
+  document.getElementById('fKind').addEventListener('change', function (e) { f.kind = e.target.value; draw(); });
+  document.getElementById('fYear').addEventListener('change', function (e) { f.year = e.target.value; draw(); });
+
+  // ---------- start ----------
+  function setUser(u) {
+    var was = me && me.uid; me = u || null;
+    if ((me && me.uid) === was) return;
+    drawCompose(); load();
+  }
+  if (/#(post|new)$/.test(location.hash)) open = true;
+  document.addEventListener('DOMContentLoaded', function () {
+    load(); drawCompose();   // reading works signed out, straight away
+    var s = window.SiteAccount;
+    if (!s) return;
+    s.onChange(setUser);
+    s.boot().then(setUser, function () {});
+  });
+})();
+</script>
+</body>
+</html>

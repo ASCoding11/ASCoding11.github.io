@@ -348,6 +348,23 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   .soon-copy{position:relative}
 }
 
+/* ---------- College Shoutouts band, above the games: the newest shoutouts drift past (shoutouts/, functions/_shoutouts.js) ---------- */
+.so-band{margin-top:clamp(64px,9vw,112px);padding:clamp(24px,3.6vw,44px);border-radius:24px;border:1px solid var(--line);background:var(--panel);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:end}
+.so-band h2{font:700 clamp(40px,6vw,72px)/.9 var(--head);letter-spacing:-.05em;text-transform:none;margin:0}
+.so-band p{margin:12px 0 0;max-width:52ch;color:var(--ink-2);font-size:17px}
+.so-band .hm-btn{min-height:52px;font-size:16px;border-radius:14px}
+.so-strip{grid-column:1/-1;display:flex;gap:12px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.so-strip[hidden]{display:none}
+.so-track{display:flex;gap:12px;flex:none;animation:so-drift var(--so-t,60s) linear infinite}
+.so-strip:hover .so-track{animation-play-state:paused}
+@keyframes so-drift{to{transform:translateX(calc(-100% - 12px))}}
+.so-pill{flex:none;display:flex;flex-direction:column;gap:2px;max-width:280px;padding:12px 16px 12px 20px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);position:relative;overflow:hidden;text-decoration:none;color:var(--ink)}
+.so-pill::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:hsl(var(--hue,24) 70% 50%)}
+.so-pill b{font:700 18px/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.so-pill span{font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.so-band{grid-template-columns:minmax(0,1fr)}.so-band .hm-btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.so-track{animation:none}.so-strip{overflow-x:auto}}
+
 /* ---------- the games, at the bottom ---------- */
 .br-door{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(64px,9vw,112px);padding:clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 32px;
   background:
@@ -511,6 +528,17 @@ section#work{padding-top:clamp(36px,6vh,72px)}
       </div>
     </div>
   </section>
+
+  <!-- College Shoutouts: the newest shoutouts drift past (filled in by the script at the bottom from /api/shoutouts/list;
+       the strip stays hidden if there are none yet or the server can't be reached). The wall itself is shoutouts/. -->
+  <div class="so-band rise" id="soBand">
+    <div>
+      <h2>College Shoutouts</h2>
+      <p>Got in? Committed? Put it on the wall, and cheer on everyone else's acceptances.</p>
+    </div>
+    <a class="hm-btn go" href="shoutouts/#post">Give a shoutout <span class="arr" aria-hidden="true">→</span></a>
+    <div class="so-strip" id="soStrip" hidden><div class="so-track"></div></div>
+  </div>
 
   <!-- The games, at the bottom. The button opens the Back Room here without the code (the last script below), like the
        code does; the code (triple-click the © in the footer) still works too. It is a button, not a link, on purpose:
@@ -1475,7 +1503,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
     document.querySelectorAll('.nav a[aria-current]').forEach(function(a){a.removeAttribute('aria-current')});
     shown=true;base=dir;history.pushState({br:1},'',location.href);window.scrollTo(0,0);
     try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe, the countdown)
-    var door=document.querySelector('.br-door');if(door)door.style.display='none';
+    document.querySelectorAll('.br-door,.so-band').forEach(function(el){el.style.display='none'});
     var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261217c';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261217c';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
     var av=document.createElement('script');av.src=dir+'avatar.js';document.body.appendChild(av); // avatars and status tiers by names (avatar.js, miles.js)
     var mi=document.createElement('script');mi.src=dir+'miles.js';document.body.appendChild(mi);
@@ -1585,6 +1613,29 @@ section#work{padding-top:clamp(36px,6vh,72px)}
       if(++miss>=3)close();
     });
   });
+})();
+</script>
+<script>
+// ---------- College Shoutouts band: the newest shoutouts (see the band above the games, and shoutouts/) ----------
+(function(){
+  var strip=document.getElementById('soStrip');if(!strip||!window.fetch)return;
+  var api=/(^|\.)ascoding11\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'/api/shoutouts/list':'https://ascoding11.com/api/shoutouts/list';
+  var KIND={committed:'Committed',admitted:'Admitted',early:'Early admit',waitlist:'Waitlisted'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function hue(n){var h=0,s=String(n).toLowerCase().replace(/[^a-z]/g,'');for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+  function go(){
+    fetch(api).then(function(r){return r.ok?r.json():null}).then(function(d){
+      var rows=(d&&d.shoutouts||[]).slice(0,14);if(!rows.length)return;
+      var list=rows;while(list.length<10)list=list.concat(rows);   // enough cards to fill a wide screen, so the loop has no gap
+      var html=list.map(function(r){return '<a class="so-pill" href="shoutouts/" style="--hue:'+hue(r.college)+'"><b>'+esc(r.college)+'</b><span>'+esc(r.name)+' · '+(KIND[r.kind]||'')+' · Class of '+esc(r.year)+'</span></a>'}).join('');
+      var t=strip.querySelector('.so-track');t.innerHTML=html;
+      // A second copy (hidden from screen readers) so the drift loops with no gap.
+      var t2=t.cloneNode(true);t2.setAttribute('aria-hidden','true');t2.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});strip.appendChild(t2);
+      strip.style.setProperty('--so-t',Math.max(30,list.length*5)+'s');
+      strip.hidden=false;
+    }).catch(function(){});
+  }
+  if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});
 })();
 </script>
 </body>

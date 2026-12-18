@@ -1,0 +1,13 @@
+{
+  "kind": "feature",
+  "title": "College Shoutouts on the home page",
+  "items": [
+    "Got in or committed? Post it on the new College Shoutouts wall, linked from the home page.",
+    "Cheer on everyone else's acceptances with a 🎉."
+  ],
+  "es": {
+    "College Shoutouts on the home page": "Menciones universitarias en la página de inicio",
+    "Got in or committed? Post it on the new College Shoutouts wall, linked from the home page.": "¿Te admitieron o ya te comprometiste? Publícalo en el nuevo muro de menciones universitarias, enlazado desde la página de inicio.",
+    "Cheer on everyone else's acceptances with a 🎉.": "Celebra las admisiones de los demás con un 🎉."
+  }
+}
