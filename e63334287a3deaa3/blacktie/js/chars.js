@@ -1191,8 +1191,10 @@
     this._pathStrike(ax);
     if (this.held) this._placeWeapon(dt);
     // Low ready. The library's long-gun hold carries the gun straight out in front at arm's length, level, like a
-    // tray. Carried, a rifle hangs across the body: the grip hand in front of the right hip with the elbow back, the
-    // muzzle down and across to the left (the left hand follows the fore-grip by its IK below), bobbing with a run.
+    // tray. Carried, a rifle lies across the body: the grip hand in front of the lower chest, the stock under the right
+    // arm, the muzzle down and across to the left, bobbing with a run. The fore-grip ends up in front of the left hip,
+    // within the left arm's reach, so the left hand (its IK below) holds it: lower down, with the grip at the right
+    // hip, the fore-grip was 0.7 m from the left shoulder on a 0.57 m arm and the hand hung open beside the gun.
     var lrT = 0;
     if (this.held && !this.held.userData.oneHand && this.held.parent === b.weapon_r && b.upperarm_r) {
       for (var ui = 0; ui < this.upper.length; ui++) { var ue = this.upper[ui]; if (ue.name === 'holdRifle') lrT = Math.max(lrT, ue.w); else if (ue.once) lrT *= 1 - ue.w; }
@@ -1201,11 +1203,11 @@
     if (lrT > 0.01) {
       var lh = this.height / 1.8, gu = Math.abs(this._gu || 0), rn = M.clamp((st.speed - 2) / 2, 0, 1);
       b.upperarm_r.getWorldPosition(_lhP);
-      _rlA.copy(_lhP).add(_lhD.set(-0.01 * lh, -(0.43 + 0.03 * rn * gu) * lh, 0.15 * lh).applyQuaternion(rq));
-      _lhP.add(_lhD.set(-0.4, -0.5, -0.55).applyQuaternion(rq));
+      _rlA.copy(_lhP).add(_lhD.set(0.035 * lh, -(0.22 + 0.03 * rn * gu) * lh, 0.25 * lh).applyQuaternion(rq));
+      _lhP.add(_lhD.set(-0.4, -0.5, -0.45).applyQuaternion(rq));
       ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _rlA, _lhP, lrT);
       this.held.updateMatrixWorld(true);
-      _wf.set(0.7, -0.5 - 0.08 * rn, 0.5).normalize().applyQuaternion(rq);
+      _wf.set(0.75, -0.55 - 0.06 * rn, 0.35).normalize().applyQuaternion(rq);
       _wr.crossVectors(_wf, ax.y).normalize(); _wu.crossVectors(_wr, _wf).normalize();
       _wq.setFromRotationMatrix(_wm.makeBasis(_wr.negate(), _wu, _wf));
       _wq.multiply(this.held.getWorldQuaternion(_pq).invert());
@@ -1288,14 +1290,17 @@
     } else
     if (this.lhW > 0.02 && held && b.upperarm_l) {
       held.updateMatrixWorld(true);
-      var tp = _lhT;
-      if (held.userData.gripL) held.userData.gripL.getWorldPosition(tp);
-      else tp.set(0.034, -0.045, -0.01).applyMatrix4(held.matrixWorld);   // pistols: the support hand wraps the grip
+      var tp = _lhT, fore = held.userData.gripL;
+      // long guns: the wrist sits below, left of and a little behind the fore-grip point (which is on the gun's
+      // axis), so the palm cups the handguard from underneath instead of the wrist being on the barrel line
+      if (fore) tp.copy(fore.position).add(_lhD.set(0.068, -0.058, -0.035)).applyMatrix4(held.matrixWorld);
+      else tp.set(0.06, -0.02, -0.055).applyMatrix4(held.matrixWorld);   // pistols: the support palm on the grip's left side
       // elbow pole: down and out to the left of the character, a little behind the hand
       var rq2 = this.root.quaternion;
       b.upperarm_l.getWorldPosition(_lhP);
       _lhP.add(_lhD.set(0.45, -0.9, -0.15).applyQuaternion(rq2));
       ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, tp, _lhP, this.lhW);
+      foreHand(b, held, this.lhW, !fore);
     }
     this._grip(dt);
     this._feet(dt, F);
@@ -1304,7 +1309,7 @@
   // hand closes on the grip whenever something is held (trigger finger laid along the guard; a fist round a bat or a
   // knife), and the left hand closes on the fore-grip as its IK pulls it on. Each joint is set from its rest pose,
   // curled about its own bend axis (found once per body: the bone-local axis that folds the fingertip toward the
-  // wrist, or the thumb toward the middle knuckle), and blended over the clip by the grip's weight.
+  // palm, or the thumb toward the middle knuckle), and blended over the clip by the grip's weight.
   var FINGERS = ['index', 'middle', 'ring', 'pinky', 'thumb'];
   var GRIP_GUN = { index: [0.3, 0.4, 0.25], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.3, 0.45, 0.35] };
   var GRIP_FIST = { index: [1.0, 1.2, 0.8], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.35, 0.55, 0.45] };
@@ -1318,15 +1323,28 @@
     tpl.updateMatrixWorld(true);
     ['r', 'l'].forEach(function (side) {
       var hand = tb['hand_' + side]; if (!hand) return;
+      // the palm's side: across the fingers (index minus pinky) crossed with along them gives the palm of a left hand
+      // and the back of a right one (the thumb sits 5 cm out on that side). A finger curls about whichever of its
+      // joint's axes carries its tip furthest toward the palm. (Picking the axis that brought the tip nearest the
+      // wrist, as the thumb still does, was a toss-up for the fingers: the wrist lies on a finger's own line, so a
+      // sideways swing shortens that distance as much as a curl, and fingers bent sideways or backwards, the hands
+      // open on the gun.)
+      var hp = hand.getWorldPosition(new T.Vector3()), mid = tb['middle_01_' + side], ixb = tb['index_01_' + side], pkb = tb['pinky_01_' + side], palm = null;
+      if (mid && ixb && pkb) {
+        var fa = mid.getWorldPosition(new T.Vector3()).sub(hp).normalize(), ia = ixb.getWorldPosition(new T.Vector3()).sub(pkb.getWorldPosition(new T.Vector3())).normalize();
+        palm = new T.Vector3().crossVectors(fa, ia).normalize().multiplyScalar(side === 'l' ? 1 : -1);
+      }
       FINGERS.forEach(function (f) {
         var tip = tb[f + '_04_leaf_' + side], aim = f === 'thumb' ? tb['middle_01_' + side] : hand; if (!tip || !aim) return;
         aim.getWorldPosition(_hw2);
+        var toPalm = f !== 'thumb' && palm;
         for (var j = 1; j <= 3; j++) {
           var bn = tb[f + '_0' + j + '_' + side]; if (!bn) continue;
-          var q0 = bn.quaternion.clone(), best = GAX[0], bd = 1e9;
+          var q0 = bn.quaternion.clone(), best = GAX[0], bd = 1e9, t0 = tip.getWorldPosition(new T.Vector3());
           GAX.forEach(function (axis) {
             bn.quaternion.copy(q0).multiply(_hq.setFromAxisAngle(axis, 0.9)); bn.updateMatrixWorld(true);
-            var d = tip.getWorldPosition(_hv2).distanceTo(_hw2); if (d < bd) { bd = d; best = axis; }
+            tip.getWorldPosition(_hv2);
+            var d = toPalm ? -_hv2.sub(t0).dot(palm) : _hv2.distanceTo(_hw2); if (d < bd) { bd = d; best = axis; }
           });
           bn.quaternion.copy(q0); bn.updateMatrixWorld(true);
           rig[side].push({ n: bn.name, f: f, j: j - 1, rest: q0, axis: best });
@@ -1395,6 +1413,32 @@
   // Two-bone IK with a pole: the elbow (knee) is placed in the plane through the root, the target and the pole point,
   // then the upper and lower bones are swung onto it (their twist is kept from the animation).
   var _ia = new T.Vector3(), _ib = new T.Vector3(), _ic = new T.Vector3(), _it = new T.Vector3(), _ie = new T.Vector3(), _iu = new T.Vector3(), _iv = new T.Vector3(), _iq = new T.Quaternion(), _iq0 = new T.Quaternion(), _iq1 = new T.Quaternion();
+  // The support hand on a long gun's handguard (or a pistol's grip). The IK above only places the wrist; the hand kept whatever turn the
+  // forearm gave it, so the palm stood open beside the barrel. Turned here so the fingers run under the handguard
+  // and up its right side (the curl in _grip closes them round it), the index finger forward along the barrel and
+  // the thumb along its left side. Hand frame: middle_01's offset is the fingers' direction, index_01 minus pinky_01
+  // the across-the-palm one (read off the skeleton, so every body works).
+  var _fhL = new T.Matrix4(), _fhW = new T.Matrix4(), _fq = new T.Quaternion(), _fx = new T.Vector3(), _fy = new T.Vector3(), _fz = new T.Vector3();
+  function handBasis(f, ip, out) {
+    _fy.copy(f).normalize(); _fz.copy(ip).addScaledVector(_fy, -ip.dot(_fy)).normalize(); _fx.crossVectors(_fy, _fz);
+    return out.makeBasis(_fx, _fy, _fz);
+  }
+  function foreHand(b, held, w, pistol) {
+    var h = b.hand_l, mid = b.middle_01_l, ix = b.index_01_l, pk = b.pinky_01_l;
+    if (!h || !mid || !ix || !pk || mid.parent !== h || w < 0.01) return;
+    handBasis(_hv.copy(mid.position), _wv.subVectors(ix.position, pk.position), _fhL);
+    held.getWorldQuaternion(_fq);
+    // gun frame: +X its left, +Y up, +Z along the barrel
+    // a pistol: the palm flat on the left of the grip over the shooting hand's fingers, the fingers down and forward
+    // round the front of it (index finger under the trigger guard), the thumb forward along the frame
+    if (pistol) { _hv.set(-0.15, -0.6, 0.78).applyQuaternion(_fq); _wv.set(0, 0.8, 0.6).applyQuaternion(_fq); }
+    else { _hv.set(-0.72, 0.42, 0.4).applyQuaternion(_fq); _wv.set(0, 0.2, 1).applyQuaternion(_fq); }
+    handBasis(_hv, _wv, _fhW);
+    _fq.setFromRotationMatrix(_fhW.multiply(_fhL.transpose()));   // wanted world turn of the hand
+    _pq.copy(h.getWorldQuaternion(_wq)).invert(); _fq.multiply(_pq);
+    if (w < 1) _fq.slerp(_qI, 1 - w);
+    rotWorld(h, _fq);
+  }
   function ikPole(A, Bn, Cn, target, pole, w) {
     if (w <= 0) return;
     _iq0.copy(A.quaternion); _iq1.copy(Bn.quaternion);
