@@ -372,6 +372,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
       <div class="setting"><span>Invert look</span><div class="seg" id="invSeg"><button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button></div></div>
       <div class="setting"><span>Screen</span><button class="btn sm" id="fsBtn" type="button">Full screen</button></div>
       <div class="setting"><span>Language</span><div data-lang-toggle></div></div>
+      <div class="setting" id="perkRow" hidden title="Every height reward in Gear for free. Off: earn them by climbing, like everyone else."><span>Owner perks</span><div class="seg" id="perkSeg"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
       <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn go" id="setDone" type="button">Done</button></div>
     </div>
   </section>
@@ -4430,7 +4431,12 @@ function syncSettings(){
   for(const b of $('gfxSeg').children)b.setAttribute('aria-pressed',String(b.dataset.q===gfx));
   for(const b of $('invSeg').children)b.setAttribute('aria-pressed',String(b.dataset.v===(invY?'1':'0')));
   $('fsBtn').textContent=document.fullscreenElement?'Leave full screen':'Full screen';
+  perkSync();
 }
+// Owner perks (captains only): every height reward in Gear for free; Off plays like everyone else (captains.js perks('updraft')).
+function perkSync(){const C=window.BackRoomCaptains,r=$('perkRow');r.hidden=!(C&&C.captain&&C.captain()&&C.perksOn);if(r.hidden)return;const on=C.perksOn('updraft');for(const b of $('perkSeg').children)b.setAttribute('aria-pressed',String((b.dataset.v==='1')===on))}
+$('perkSeg').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v,C=window.BackRoomCaptains;if(v==null||!C||!C.setPerks)return;C.setPerks('updraft',v==='1');perkSync()};
+if(window.BackRoomCaptains&&BackRoomCaptains.onChange){BackRoomCaptains.onChange(perkSync);if(BackRoomCaptains.onPerks)BackRoomCaptains.onPerks(perkSync)}
 $('sens').oninput=()=>{sens=+$('sens').value;store.set('sens',sens);syncSettings()};
 $('vol').oninput=()=>{volume=+$('vol').value;store.set('vol',volume);if(master)master.gain.value=volume;syncSettings()};
 $('mus').oninput=()=>{music=+$('mus').value;store.set('mus',music);if(musBus)musBus.gain.value=music*.55;syncSettings()};
