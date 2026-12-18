@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-17', version: '2.117', title: 'Bed Battles: classic block textures', kind: 'feature',
+     cover: 'Classic block look', tags: ['Bed Battles'], items: [
+      'Every block has a new natural texture: green grass, brown dirt, grey stone, wooden planks, red bricks, dark basalt, leafy trees and woolly team felt.',
+      'Swords, picks and axes now come in wood, stone grey, steel and moon colours on dark wooden handles.']},
     {date: '2026-12-17', version: '2.116.2', title: 'App icon: bigger logo', kind: 'fix',
      items: [
       'The tiger and bird logo is bigger on the app icon, so it\'s easier to spot on your home screen.']},

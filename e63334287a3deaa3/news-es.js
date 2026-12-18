@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: classic block textures": "Bed Battles: texturas de bloques clásicas",
+    "Classic block look": "Estilo de bloques clásico",
+    "Bed Battles": "Bed Battles",
+    "Every block has a new natural texture: green grass, brown dirt, grey stone, wooden planks, red bricks, dark basalt, leafy trees and woolly team felt.": "Cada bloque tiene una nueva textura natural: hierba verde, tierra marrón, piedra gris, tablones de madera, ladrillos rojos, basalto oscuro, árboles frondosos y fieltro de equipo como lana.",
+    "Swords, picks and axes now come in wood, stone grey, steel and moon colours on dark wooden handles.": "Espadas, picos y hachas ahora vienen en madera, gris piedra, acero y luna, con mangos de madera oscura.",
     "App icon: bigger logo": "Icono de la app: logo más grande",
     "The tiger and bird logo is bigger on the app icon, so it's easier to spot on your home screen.": "El logo del tigre y el pájaro es más grande en el icono de la app, así que se ve mejor en tu pantalla de inicio.",
     "App icon: logo centred": "Icono de la app: logo centrado",
