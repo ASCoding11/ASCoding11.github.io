@@ -617,6 +617,14 @@ function hslHex(H, S, L) { const f = n => { const k = (n + H * 12) % 12, a = S *
 // hue-shifted tone: darker leans violet and richer, lighter leans warm and softer
 function tone(h, k) { let [H, S, L] = hexHsl(h); const tg = k < 0 ? 0.72 : 0.14, d = ((tg - H + 1.5) % 1) - 0.5; H = (H + d * Math.abs(k) * 0.045 + 1) % 1; L = Math.max(0, Math.min(1, L + k * 0.085)); S = Math.max(0, Math.min(1, S * (k < 0 ? 1 - 0.04 * k : 1 - 0.1 * k))); return hslHex(H, S, L); }
 function ramp(h) { return [tone(h, -2.6), tone(h, -1.3), h, tone(h, 1), tone(h, 1.9)]; }   // 0 deep, 1 shadow, 2 base, 3 light, 4 highlight
+// natural tones for the block textures, darkest first (the islands and sky keep the pastel PAL)
+const TEX = {
+  grass: ['#4f7f2f', '#5e9137', '#6ba33f', '#7bb24a', '#8ec25a'], dirt: ['#5e3f2a', '#6f4b31', '#7f5838', '#8f6541', '#a07450'],
+  stone: ['#6a6a6e', '#77777b', '#828286', '#8f8f93', '#9c9ca0'], gem: ['#2f9f93', '#47bfb1', '#6fdccd', '#9aefe2', '#c9fbf3'],
+  plank: ['#6e5233', '#93713f', '#a5804b', '#b38e57', '#c39d63'], brick: ['#7a3a2c', '#934533', '#a6503b', '#b45e47', '#c36f56'], mortar: ['#a8a29a', '#bfb9b0'],
+  basalt: ['#1d1a26', '#25212f', '#2e2939', '#3f3650', '#5a4d73'], leaf: ['#2a4f1f', '#355f25', '#41712c', '#4e8234', '#5e943d'],
+  bark: ['#3e2c1c', '#4f3923', '#5f462b', '#6d5233', '#7c5f3c']
+};
 function paintTiles(PAL, TEAMS) {
   const c = document.createElement('canvas'); c.width = ACOLS * CELL; c.height = AROWS * CELL; const x = c.getContext('2d');
   let seed = 7; const R = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
@@ -642,46 +650,52 @@ function paintTiles(PAL, TEAMS) {
     for (const [y, xx, k] of corners) if (id[y][xx] === k) g[y][xx] = rp[4];   // the glint sits just inside a rounded corner
     return id;
   }
-  const T = {};
-  // 0 turf top: grass with short blade strokes
-  tile(0, g => { const r = [tone(PAL.turf, -0.75), PAL.turf, tone(PAL.turf, 0.6)]; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) g[y][xx] = r[1]; for (let n = 0; n < 11; n++) { const px = Math.floor(R() * PX), py = Math.floor(R() * PX); g[py][px] = r[0]; g[W(py + 1)][px] = r[0]; g[py][W(px + 1)] = r[2]; if (R() < 0.5) g[W(py - 1)][W(px + 1)] = r[2]; } });
-  // dirt helper: base with pebble clusters
-  function dirt(g, r) { for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) g[y][xx] = r[2]; for (let n = 0; n < 7; n++) { const px = Math.floor(R() * PX), py = Math.floor(R() * PX); g[py][px] = r[3]; g[py][W(px + 1)] = r[2]; g[W(py + 1)][px] = r[1]; g[W(py + 1)][W(px + 1)] = r[1]; if (R() < 0.5) g[py][W(px + 1)] = r[3]; } for (let n = 0; n < 10; n++) { const px = Math.floor(R() * PX), py = Math.floor(R() * PX); g[py][px] = r[1]; if (R() < 0.5) g[py][W(px + 1)] = r[1]; } }
-  // 1 turf side: dirt with a grass lip hanging over the top
-  tile(1, g => { const r = ramp(PAL.loam), q = ramp(PAL.turf); dirt(g, r); for (let xx = 0; xx < PX; xx++) { const d = 3 + ((xx * 7 + 3) % 5 === 0 ? 2 : (xx * 5 % 3 === 0 ? 1 : 0)); for (let y = 0; y < d; y++) g[y][xx] = y === 0 ? q[3] : (y === d - 1 ? q[1] : q[2]); g[d][xx] = r[0]; } });
-  // 2 loam
-  tile(2, g => dirt(g, ramp(PAL.loam)));
-  // 3 rock: large worn stones
-  tile(3, g => { const r = [tone(PAL.rock, -1.7), tone(PAL.rock, -0.7), PAL.rock, tone(PAL.rock, 0.7), tone(PAL.rock, 1.4)], m = ['2222232222222122','2233322222221112','2232222224222122','2222222000322222','1222220222222332','1122202222223342','2222022222222222','2222222222122222','2222222221112222','2332222222122220','2343222222222203','2222222222222032','2222111222222222','2222211222233222','2222222222232222','2221222222222222']; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) g[y][xx] = r[+m[y][xx]]; });   // smooth stone: soft flecks and two hairline cracks, drawn by hand
-  // 4 crystal: faceted gem plates
-  tile(4, g => { const r = ramp(PAL.crystal); r[0] = tone(PAL.crystal, -2); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const qx = xx & 7, qy = y & 7, d = qx + qy; g[y][xx] = (qx === 7 || qy === 7) ? r[1] : d < 4 ? r[4] : d < 7 ? r[3] : d > 11 ? r[1] : r[2]; if (qx === 1 && qy === 1) g[y][xx] = '#ffffff'; } });
-  // 5-8 felt (wool): soft weave with an outlined block edge so builds read clearly
-  TEAMS.forEach((tm, i) => tile(5 + i, g => { const r = ramp(tm.col), [eh, es, el] = hexHsl(tone(tm.col, -1.5)), edge = hslHex(eh, es * 0.6, el); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const w = (y % 4 === 1 && (xx + (y >> 2) * 2) % 4 === 0) ? 1 : (y % 4 === 3 && (xx + 2 + (y >> 2) * 2) % 4 === 0) ? 3 : 2; g[y][xx] = r[w]; if (xx === 0 || y === 0) g[y][xx] = r[3]; if (xx === PX - 1 || y === PX - 1) g[y][xx] = edge; } g[0][0] = r[4]; }));
-  // 9 plank: four boards, seams staggered, grain streaks and nails
-  tile(9, g => { const r = ramp(PAL.plank); for (let b = 0; b < 4; b++) { const y0 = b * 4, cut = (b * 9 + 3) % 16; for (let dy = 0; dy < 4; dy++) for (let xx = 0; xx < PX; xx++) g[y0 + dy][xx] = dy === 3 ? r[0] : dy === 0 ? r[3] : r[2]; for (let dy = 0; dy < 3; dy++) g[y0 + dy][cut] = r[0]; g[y0][W(cut + 1)] = r[4]; const gs = Math.floor(R() * 10) + 2; for (let k = 0; k < 4; k++) g[y0 + 1 + (k > 1 ? 1 : 0)][W(cut + gs + k)] = r[1]; g[y0 + 1][W(cut + 2)] = r[0]; g[y0 + 1][W(cut - 2)] = r[0]; } });
-  // 10 brick: staggered courses with cream mortar
-  tile(10, g => { const r = ramp(PAL.brick), m = tone(PAL.cream, -1.2), md = tone(PAL.cream, -2.2); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const row = y >> 2, dy = y & 3, off = row % 2 ? 4 : 0, dx = (xx + off) & 7; let c = r[2]; if (dy === 3) c = m; else if (dx === 7) c = md; else if (dy === 0 && dx < 6) c = r[3]; else if (dy === 2 || dx === 6) c = r[1]; if (dy === 0 && dx === 0) c = r[4]; g[y][xx] = c; } g[5][2] = r[1]; g[9][11] = r[1]; g[13][5] = r[3]; });
-  // 11 basalt: dark polished tiles, sharp cracks
-  tile(11, g => { const bs = tone(PAL.basalt, 0.7), r = [tone(PAL.basalt, -1.2), PAL.basalt, bs, tone(bs, 1.1), tone(bs, 2)]; cellTile(g, ['AAAAAAABBBBBBBBA', 'AAAAAAABBBBBBBBA', 'AAAAAAABBBBBBBBA', 'AAAAAAACCBBBBBBA', 'DDDDCCCCCCCBBDDD', 'DDDDCCCCCCCCDDDD', 'DDDDCCCCCCCCDDDD', 'DDDDCCCCCCCCDDDD', 'DDDDCCCCCCCCDDDD', 'DDDDEEEECCCFFDDD', 'DDDEEEEEEEFFFFDD', 'AAEEEEEEEEFFFFAA', 'AAAEEEEEEEFFFFAA', 'AAAAEEEEEEFFFFAA', 'AAAAAEEEEBBBBBBA', 'AAAAAAABBBBBBBBA'], r, { crack: 0, dimShare: 0.5, round: 1 }); });
-  // 12 leaf (blossom): petal clusters with deep gaps
-  tile(12, g => { const r = [tone(PAL.leaf2, -1.3), tone(PAL.leaf2, -0.3), PAL.leaf, tone(PAL.leaf, 0.8), tone(PAL.leaf, 1.6)]; cellTile(g, cells(10, 3.4), r, { crack: 0, dimShare: 0.35, round: 1 }); });
-  // 13 trunk side: bark with vertical grooves
-  tile(13, g => { const r = ramp(tone(PAL.trunk, 1.6)); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const band = xx >> 2, br = (y + band * 5) % 9, col = xx & 3; g[y][xx] = col === 0 ? (br === 0 ? r[2] : r[0]) : col === 1 ? r[3] : col === 3 ? r[1] : r[2]; if (br === 1 && col !== 0) g[y][xx] = r[1]; } });
-  // 14 trunk top: rings
-  tile(14, g => { const r = ramp(tone(PAL.trunk, 1.6)), p = ramp(PAL.plank); for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const dx = xx - 7.5, dy = y - 7.5, d = Math.max(Math.abs(dx), Math.abs(dy)) * 0.6 + Math.hypot(dx, dy) * 0.4; g[y][xx] = d > 6.6 ? (dx + dy < 0 ? r[3] : r[1]) : (d > 6 ? r[0] : (Math.floor(d) % 3 === 1 ? p[1] : (dx + dy < -2 ? p[3] : p[2]))); } g[7][7] = p[3]; g[7][8] = p[3]; });
+  // Block-game style: every tile is a full field of mottled pixels in 4-6 natural tones (no flat areas, no outlines),
+  // with structure (stones, boards, bricks, grain) drawn on top. Colours come from TEX; nothing is copied from any game.
+  const P = TEX;
+  // mottled fill: per-pixel randomness mixed with 2x2 clumps so it reads as texture, not static; tones run dark -> light
+  function mottle(g, tones, w, clump) {
+    const blk = []; for (let i = 0; i < 64; i++) blk.push(R());
+    const cw = []; let t = 0; for (const v of w) cw.push(t += v);
+    for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) {
+      const v = (R() * (1 - clump) + blk[(y >> 1) * 8 + (xx >> 1)] * clump) * t;
+      let k = 0; while (k < cw.length - 1 && v > cw[k]) k++; g[y][xx] = tones[k];
+    }
+  }
+  const W5 = [1, 3, 5, 3, 1];
+  // 0 grass top
+  tile(0, g => mottle(g, P.grass, W5, 0.45));
+  // dirt: mottled brown with a few dark pebbles and light grit
+  function dirt(g) { mottle(g, P.dirt, W5, 0.5); for (let n = 0; n < 5; n++) { const x = Math.floor(R() * PX), y = Math.floor(R() * PX); g[y][x] = P.dirt[0]; g[y][W(x + 1)] = P.dirt[1]; g[W(y - 1)][x] = P.dirt[4]; } }
+  // 1 grass side: dirt with a ragged grass fringe hanging over the top
+  tile(1, g => { dirt(g); const hang = [3, 4, 3, 2, 3, 5, 4, 3, 2, 3, 4, 3, 3, 5, 3, 2]; for (let xx = 0; xx < PX; xx++) for (let y = 0; y < hang[xx]; y++) g[y][xx] = P.grass[y === hang[xx] - 1 ? 1 : 1 + Math.floor(R() * 4)]; });
+  // 2 dirt
+  tile(2, g => dirt(g));
+  // 3 stone: grey mottle with a few darker smears and lighter flecks
+  tile(3, g => { mottle(g, P.stone, [1, 4, 6, 4, 1], 0.6); for (let n = 0; n < 4; n++) { const x = Math.floor(R() * PX), y = Math.floor(R() * PX), l = 2 + Math.floor(R() * 3); for (let i = 0; i < l; i++) g[y][W(x + i)] = P.stone[1]; g[W(y - 1)][x] = P.stone[3]; } });
+  // 4 moonstone: a gem block, bevelled frame around faceted panels
+  tile(4, g => { const r = P.gem; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const qx = xx & 7, qy = y & 7, d = qx + qy; g[y][xx] = (qx === 7 || qy === 7) ? r[1] : d < 4 ? r[4] : d < 7 ? r[3] : d > 11 ? r[1] : r[2]; if (qx === 0 || qy === 0) g[y][xx] = r[3]; if (qx === 1 && qy === 1) g[y][xx] = '#ffffff'; } });
+  // 5-8 felt: soft wool, fine mottle with a faint woven curl, in the team colour
+  TEAMS.forEach((tm, i) => tile(5 + i, g => { const r = [tone(tm.col, -1.1), tone(tm.col, -0.5), tm.col, tone(tm.col, 0.45), tone(tm.col, 0.9)]; mottle(g, r, [1, 3, 6, 3, 1], 0.3); for (let y = 0; y < PX; y += 4) for (let xx = (y >> 2) % 2 * 2; xx < PX; xx += 4) { g[y][xx] = r[1]; g[y][W(xx + 1)] = r[3]; g[W(y + 1)][W(xx + 1)] = r[1]; } }));
+  // 9 planks: four boards with dark seams, staggered butt joints and streaky grain
+  tile(9, g => { const r = P.plank; for (let bd = 0; bd < 4; bd++) { const y0 = bd * 4, cut = [3, 11, 7, 14][bd]; for (let dy = 0; dy < 4; dy++) for (let xx = 0; xx < PX; xx++) { let k = dy === 3 ? 0 : 2 + (R() < 0.25 ? (R() < 0.5 ? -1 : 1) : 0); if (dy === 0 && R() < 0.5) k = 3; g[y0 + dy][xx] = r[k]; } for (let n = 0; n < 2; n++) { const gx = Math.floor(R() * PX), gy = y0 + 1 + Math.floor(R() * 2), l = 3 + Math.floor(R() * 4); for (let i = 0; i < l; i++) g[gy][W(gx + i)] = r[1]; } for (let dy = 0; dy < 3; dy++) g[y0 + dy][cut] = r[0]; } });
+  // 10 bricks: red-brown bricks with grey mortar, each brick mottled
+  tile(10, g => { const r = P.brick, m = P.mortar; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const row = y >> 2, dy = y & 3, dx = (xx + (row % 2 ? 4 : 0)) & 7; g[y][xx] = dy === 3 || dx === 7 ? m[R() < 0.7 ? 1 : 0] : (dy === 0 ? r[R() < 0.6 ? 3 : 2] : dy === 2 ? r[R() < 0.6 ? 1 : 2] : r[1 + Math.floor(R() * 3)]); } });
+  // 11 basalt: near-black volcanic glass with violet streaks and glints
+  tile(11, g => { mottle(g, P.basalt, [2, 5, 4, 2, 1], 0.55); for (let n = 0; n < 5; n++) { const x = Math.floor(R() * PX), y = Math.floor(R() * PX); g[y][x] = P.basalt[4]; g[y][W(x + 1)] = P.basalt[3]; g[W(y + 1)][x] = P.basalt[3]; } });
+  // 12 leaves: dense clumps of leaves with deep shadow between them
+  tile(12, g => { mottle(g, P.leaf, [3, 3, 4, 3, 1], 0.55); for (let n = 0; n < 9; n++) { const x = Math.floor(R() * PX), y = Math.floor(R() * PX); g[y][x] = P.leaf[0]; g[y][W(x + 1)] = P.leaf[0]; g[W(y + 1)][x] = P.leaf[1]; } });
+  // 13 log side: bark in long vertical streaks
+  tile(13, g => { const r = P.bark; for (let xx = 0; xx < PX; xx++) { let k = [2, 1, 3, 2, 0, 2, 3, 1, 2, 2, 0, 3, 2, 1, 3, 2][xx]; for (let y = 0; y < PX; y++) { if (R() < 0.18) k = Math.max(0, Math.min(4, k + (R() < 0.5 ? -1 : 1))); g[y][xx] = r[k]; } } });
+  // 14 log end: bark rim around pale wood rings
+  tile(14, g => { const r = P.bark, p = P.plank; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const d = Math.max(Math.abs(xx - 7.5), Math.abs(y - 7.5)); g[y][xx] = d > 6.5 ? r[1 + Math.floor(R() * 3)] : (Math.floor(d) % 2 ? p[1] : p[R() < 0.8 ? 3 : 2]); } });
   return c;
 }
 const atlasCanvas = paintTiles(PAL, TEAMS);
 const atlas = (function () {
-  // the page renders without colour management (hex values are used as they are) under bright pastel lights, so the
-  // texture copy is deepened with a gentle curve to keep the tiles' colours from washing out in daylight
-  const c = document.createElement('canvas'); c.width = atlasCanvas.width; c.height = atlasCanvas.height;
-  const x = c.getContext('2d'); x.drawImage(atlasCanvas, 0, 0);
-  const d = x.getImageData(0, 0, c.width, c.height), lut = new Uint8ClampedArray(256);
-  for (let i = 0; i < 256; i++) lut[i] = Math.round(255 * (i / 255) * (0.5 + 0.5 * i / 255));
-  for (let i = 0; i < d.data.length; i += 4) { d.data[i] = lut[d.data[i]]; d.data[i + 1] = lut[d.data[i + 1]]; d.data[i + 2] = lut[d.data[i + 2]]; }
-  x.putImageData(d, 0, 0);
-  const t = new THREE.CanvasTexture(c); t.anisotropy = 4;
+  // the page renders without colour management (hex values are used as they are), and the tiles' natural tones are
+  // already mid-dark, so the atlas goes in as painted
+  const t = new THREE.CanvasTexture(atlasCanvas); t.anisotropy = 4;
   t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
 })();
@@ -711,16 +725,16 @@ function blockSvg(t) {
 const col3 = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 const BCOL = {};
 function initColors() {
-  BCOL[B.TURF] = { top: col3(PAL.turf), side: col3(PAL.loam), sideTop: col3(PAL.turf) };
-  BCOL[B.LOAM] = { top: col3(PAL.loam), side: col3(PAL.loam) };
-  BCOL[B.ROCK] = { top: col3(PAL.rock), side: col3(PAL.rock) };
+  BCOL[B.TURF] = { top: col3(TEX.grass[2]), side: col3(TEX.dirt[2]), sideTop: col3(TEX.grass[2]) };
+  BCOL[B.LOAM] = { top: col3(TEX.dirt[2]), side: col3(TEX.dirt[2]) };
+  BCOL[B.ROCK] = { top: col3(TEX.stone[2]), side: col3(TEX.stone[2]) };
   BCOL[B.CRYSTAL] = { top: col3(PAL.crystal), side: col3(PAL.crystal), glow: 1 };
   TEAMS.forEach((t, i) => { BCOL[B.FELT + i] = { top: col3(t.col), side: col3(t.col) }; });
-  BCOL[B.PLANK] = { top: col3(PAL.plank), side: col3(PAL.plank) };
-  BCOL[B.BRICK] = { top: col3(PAL.brick), side: col3(PAL.brick) };
-  BCOL[B.BASALT] = { top: col3(PAL.basalt), side: col3(PAL.basalt) };
-  BCOL[B.LEAF] = { top: col3(PAL.leaf), side: col3(PAL.leaf2) };
-  BCOL[B.TRUNK] = { top: col3(PAL.trunk), side: col3(PAL.trunk) };
+  BCOL[B.PLANK] = { top: col3(TEX.plank[2]), side: col3(TEX.plank[2]) };
+  BCOL[B.BRICK] = { top: col3(TEX.brick[2]), side: col3(TEX.brick[2]) };
+  BCOL[B.BASALT] = { top: col3(TEX.basalt[3]), side: col3(TEX.basalt[3]) };
+  BCOL[B.LEAF] = { top: col3(TEX.leaf[2]), side: col3(TEX.leaf[2]) };
+  BCOL[B.TRUNK] = { top: col3(TEX.bark[2]), side: col3(TEX.bark[2]) };
 }
 initColors();
 const blockMat = new THREE.MeshLambertMaterial({ map: atlas, vertexColors: true });
@@ -948,8 +962,8 @@ seed: ['................','.........ll.....','........lL......','.......LL......
 bun: ['................','................','................','.....hhhhhh.....','...hhbbbbbbhh...','..hbbcbbbbcbbd..','..hbbbbbcbbbbd..','.hbbcbbbbbbcbbd.','.bbbbbbbbbbbbbd.','.dddddddddddddd.','.ffffffffffffff.','.FFFFFFFFFFFFFF.','..FFFFFFFFFFFF..','................','................','................'],
 vest: ['................','................','...bb......bb...','..hbbb....bbbd..','..hbbbbbbbbbbd..','..hbbbbbbbbbbd..','...hbbbbbbbbd...','...hbbbbbbbbd...','...hbbbbbbbbd...','...hbbbbbbbbd...','...hbbbbbbbbd...','...hbbbbbbbbd...','...dddddddddd...','................','................','................']
 };
-const OUTLINE = '#241a38', WOOD = '#9a6a45', BRASS = '#c9a24a';
-const TIER_COL = ['#bfa27e', '#9fa6bb', '#e3e9f4', '#5fe3cf'];   // wood-stick, flint, steel, moon
+const OUTLINE = '#241a1e', WOOD = '#7a5530', BRASS = '#c9a24a';
+const TIER_COL = ['#a8834f', '#8e8e94', '#e2e2e6', '#4fe0d0'];   // wood, flint (stone grey), steel, moon   // wood-stick, flint, steel, moon
 const VEST_COL = ['#ffffff', '#e9c7a0', '#cfd4e2', '#5fe3cf'];
 function sprPal(name, tier, team) {
   const m = TIER_COL[tier || 0];
