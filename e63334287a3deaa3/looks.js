@@ -74,7 +74,7 @@
     'Sandworm':'Gusano de arena','Blowing sand':'Arena al viento','Spice glow':'Brillo de especia','Day and night':'Día y noche',
     'Keep the season look':'Seguir con el estilo de temporada','Basic (no theme)':'Básico (sin tema)','Close':'Cerrar','Themes':'Temas','Day':'Día','Night':'Noche',
     'Pick a theme for the page':'Elegí un tema para la página','Make your choice':'Elegí tu lado','Change it any time with 🎨 at the bottom of the page.':'Cambialo cuando quieras con 🎨 al final de la página.',
-    'arrives in':'llega en','Out now':'Ya salió','Happy birthday, Grey Zittman!':'¡Feliz cumpleaños, Grey Zittman!','Happy birthday, Khoren Andrews!':'¡Feliz cumpleaños, Khoren Andrews!'
+    'arrives in':'llega en','Out now':'Ya salió','Happy birthday, Grey Zittman!':'¡Feliz cumpleaños, Grey Zittman!','Happy birthday, Khoren Andrews!':'¡Feliz cumpleaños, Khoren Andrews!','Congrats, Willem Appleton, on Chapman University!':'¡Felicidades, Willem Appleton, por Chapman University!'
   })})(0);
 
   /* ---------- small helpers ---------- */
@@ -640,9 +640,11 @@
   // A small note at the top of the page for one day, Eastern time: each entry in BDAYS shows from its from until its
   // to, then goes away by itself (a page left open swaps or removes it at midnight). It takes the look's style when
   // one is on. To add one: a line from that day's midnight Eastern (05:00 UTC in winter) to the next midnight, and
-  // the same text in the Spanish list near the top of this file.
+  // the same text in the Spanish list near the top of this file. icon (optional) replaces the cake, for shoutouts
+  // that aren't birthdays.
   var BDAYS=[
     {from:Date.UTC(2026,11,15,5,0,0),to:Date.UTC(2026,11,16,5,0,0),text:'Happy birthday, Grey Zittman!'},
+    {from:Date.UTC(2026,11,18,5,0,0),to:Date.UTC(2026,11,19,5,0,0),text:'Congrats, Willem Appleton, on Chapman University!',icon:'🎓'},
     {from:Date.UTC(2026,11,19,5,0,0),to:Date.UTC(2026,11,20,5,0,0),text:'Happy birthday, Khoren Andrews!'}
   ],bday=null;
   var BDAY_CSS='@keyframes lkBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}'+
@@ -664,7 +666,7 @@
     if(!document.getElementById('lk-bday-css')){var st=document.createElement('style');st.id='lk-bday-css';st.textContent=BDAY_CSS;document.head.appendChild(st)}
     if(!bday){
       bday=document.createElement('div');bday.className='lk-bday';bday.setAttribute('role','note');bday.setAttribute('data-for',BDAY_TEXT);
-      bday.innerHTML='<span class="lk-cake" aria-hidden="true">🎂</span><b></b><span class="lk-cake" aria-hidden="true">🎉</span>';
+      bday.innerHTML='<span class="lk-cake" aria-hidden="true">'+(cur.icon||'🎂')+'</span><b></b><span class="lk-cake" aria-hidden="true">🎉</span>';
       bday.querySelector('b').textContent=BDAY_TEXT;
     }
     // just under the suggestion box (feedback.js's #fbk, which can arrive later), else at the top of the page
