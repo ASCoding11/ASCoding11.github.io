@@ -47,7 +47,8 @@
   // Captains (the site's owners, ../captains.js) may wear every height reward before their best height reaches it (the
   // owners' rule since 17 Dec 2026). That is their own climber on their own page: other players still draw a reward only
   // once the sender's best height (b) has reached it, as below.
-  function capt() { try { var c = window.BackRoomCaptains; return !!(c && c.captain && c.captain()); } catch (e) { return false; } }
+  // A captain can switch this off (captains.js perks('updraft'): Settings, or the admin page) to earn them like anyone else.
+  function capt() { try { var c = window.BackRoomCaptains; return !!(c && (c.perks ? c.perks('updraft') : c.captain && c.captain())); } catch (e) { return false; } }
   // a look from anywhere (storage, another player): whole numbers in range, anything else is the default
   function clean(o, h) {
     var L = {}; o = o && typeof o === 'object' ? o : {};
@@ -1227,6 +1228,9 @@
       A.root.visible = true;
     }
 
+    // The owner perks switch (captains.js perks('updraft')): a reward worn only as a captain comes off when it's switched
+    // off and back on when it's switched on again (the saved choice isn't changed).
+    try { var C = window.BackRoomCaptains; if (C && C.onPerks) C.onPerks(function (g) { if (g !== 'updraft' || !access) return; mine = clean(X.store.get('gear', null), reach()); apply(); if (ui && !ui.sec.hidden) render(); }); } catch (e) {}
     function setAccess(on) {
       on = !!on;
       if (on === access) { if (on) addButtons(); return; }

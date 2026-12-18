@@ -61,7 +61,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'With checkpoints off, red sends you to the bottom.': 'Sin puntos de control, lo rojo te manda al principio.',
   '{a} / {b} XP to level {c}': '{a} / {b} XP para el nivel {c}', 'Towers': 'Torres', 'Best tower': 'Mejor torre', 'Falls': 'Caídas',
   'Your colour': 'Tu color', 'Colour {c}': 'Color {c}', 'Hat': 'Sombrero', 'Your hat': 'Tu sombrero', 'Sensitivity': 'Sensibilidad', 'Camera sensitivity': 'Sensibilidad de la cámara',
-  'Invert Y': 'Invertir Y', 'Graphics': 'Gráficos', 'Fast': 'Rápidos', 'Pretty': 'Lindos', 'Guide arrow': 'Flecha guía',
+  'Invert Y': 'Invertir Y', 'Graphics': 'Gráficos', 'Fast': 'Rápidos', 'Pretty': 'Lindos', 'Guide arrow': 'Flecha guía', 'Owner perks': 'Ventajas de dueño',
   'Move': 'Muévete', 'with WASD,': 'con WASD,', 'jump': 'salta',
   'with Space (hold it to keep jumping). Click the game and the mouse turns the camera; Esc lets it go.': 'con Espacio (mantenlo para seguir saltando). Haz clic en el juego y el mouse gira la cámara; Esc lo suelta.',
   'with the stick and tap JUMP. Drag anywhere else to turn the camera, pinch to zoom.': 'con el joystick y toca SALTA. Arrastra en cualquier otro lado para girar la cámara; pellizca para hacer zoom.',

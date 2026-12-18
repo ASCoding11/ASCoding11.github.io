@@ -31,7 +31,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'of 75 stars': 'de 75 estrellas', 'gold medals': 'medallas de oro', 'best full run': 'mejor carrera completa', 'sum of bests': 'suma de récords',
   'Garage': 'Garaje', 'Speed': 'Velocidad', 'Sensitivity': 'Sensibilidad', 'Camera sensitivity': 'Sensibilidad de la cámara',
   'Invert Y': 'Invertir Y', 'Off': 'No', 'On': 'Sí', 'Camera': 'Cámara', 'Follows you': 'Te sigue', 'Free': 'Libre',
-  'Best ghost': 'Fantasma del récord', 'Graphics': 'Gráficos', 'Fast': 'Rápidos', 'Pretty': 'Lindos', 'Language': 'Idioma',
+  'Best ghost': 'Fantasma del récord', 'Owner perks': 'Ventajas de dueño', 'Graphics': 'Gráficos', 'Fast': 'Rápidos', 'Pretty': 'Lindos', 'Language': 'Idioma',
   ': reach the portal at the end of each level. Your time starts when you start moving, and a fall or anything glowing red sends you straight back to the start of the level.':
     ': llega al portal al final de cada nivel. Tu tiempo arranca cuando empiezas a moverte; si te caes o tocas algo rojo brillante, vuelves al inicio del nivel.',
   'Medals': 'Medallas',

@@ -149,12 +149,16 @@
   // page loads) the last answer this browser saw does: the server's, or the cache's cap. Products stay as they are (free
   // for captains, the server's rule).
   function capKnown() { try { var c = window.BackRoomCaptains; return !!(c && c.known && c.known()); } catch (e) { return false; } }
-  function allPasses() {
+  // A captain can switch the free passes off for a game (captains.js perksOn(game), 'br-perks:<game>'), to play it with
+  // only what the account really owns, like everyone else.
+  function capPerksOn(game) { try { var c = window.BackRoomCaptains; return !(c && c.perksOn) || c.perksOn(game); } catch (e) { return true; } }
+  function allPasses(game) {
+    if (!capPerksOn(game)) return false;
     if (captain()) return true;
     if (capKnown()) return false;                      // captains.js has answered: not a captain (or signed out)
     return !!(SV.ready && SV.signedIn && !SV.closed && SV.captain) || lsGet().cap === 1;
   }
-  function hasPass(game, id) { return allPasses() || SV.owned.indexOf('ty:' + game + ':' + id) >= 0; }
+  function hasPass(game, id) { return allPasses(game) || SV.owned.indexOf('ty:' + game + ':' + id) >= 0; }
 
   // The passes this browser last saw on the account (localStorage), as core.setPerks() wants them. all: every pass (a
   // captain: allPasses(), so a captain's offline earnings count them too).
@@ -163,7 +167,7 @@
     (PASSES[game] || []).forEach(function (p) { out[p.id] = !!all || owned.indexOf('ty:' + game + ':' + p.id) >= 0; });
     return out;
   }
-  api.perksNow = function (game) { var c = lsGet(); return perksFrom(Array.isArray(c.owned) ? c.owned : [], game, allPasses()); };
+  api.perksNow = function (game) { var c = lsGet(); return perksFrom(Array.isArray(c.owned) ? c.owned : [], game, allPasses(game)); };
 
   // ---------------------------------------------------------------- the server
   var storeP = null;
@@ -214,7 +218,7 @@
   }
 
   // ---------------------------------------------------------------- applying
-  function applyPerks() { if (G && G.core && G.core.setPerks) try { G.core.setPerks(perksFrom(SV.owned, G.game, allPasses())); } catch (e) {} }
+  function applyPerks() { if (G && G.core && G.core.setPerks) try { G.core.setPerks(perksFrom(SV.owned, G.game, allPasses(G.game))); } catch (e) {} }
   function applyProduct(k) {
     var p = prodOf(k), c = G.core; if (!p) return '';
     if (p.cash) { var amt = Math.max(0, +c.cashFor(p.cash * 60) || 0); c.grant(amt, p.name); return L('{n}: +{m}', { n: L(p.name), m: money(amt) }); }
@@ -287,6 +291,7 @@
     '.ts-gate{padding:22px 6px;text-align:center}.ts-gate p{margin:0 0 12px;color:#c9d6cf;font-weight:500}' +
     '.ts-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483001;background:#12301f;color:#bfffd9;border:1px solid rgba(60,220,140,.5);border-radius:999px;padding:8px 16px;font:700 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .4s}' +
     '.ts-small{width:min(400px,100%)}.ts-q{padding:4px 2px 2px}.ts-q p{margin:0 0 12px;color:#dfe9e3;font-weight:600;font-size:15px}.ts-q .ts-it{margin-bottom:12px}.ts-row{display:flex;gap:8px;flex-wrap:wrap}.ts-row .ts-b{flex:1;min-height:42px;font-size:15px}' +
+    '.ts-perk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px;padding:9px 11px;border:1px solid rgba(255,211,77,.45);border-radius:12px;background:rgba(255,211,77,.07)}.ts-perk b{font-size:14px}.ts-perk small{flex:1 1 220px;color:#c9d6cf;font-weight:500;font-size:12.5px}.ts-seg{display:flex;gap:4px}.ts-seg .ts-b{min-height:32px;padding:5px 14px}.ts-seg .ts-b[aria-pressed="false"]{background:rgba(255,255,255,.08);color:#dfe9e3}' +
     '@media (max-width:520px){.ts-card{padding:12px}.ts-grid{grid-template-columns:1fr}.ts-hd h2{font-size:18px}}';
   var ov = null, msgT = 0, sure = '', sureT = 0, qb = null;
   function ensureCss() { if (document.getElementById('ts-css')) return; var s = document.createElement('style'); s.id = 'ts-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -338,6 +343,12 @@
     if (SV.signedIn && !SV.closed) h += '<span class="ts-bal">' + svg('gem') + esc(balStr(SV.balance)) + '</span>';
     if (SV.test) h += '<span class="ts-tag">' + esc(L('Test mode')) + '</span>';
     h += '<button type="button" class="ts-x" data-a="close" aria-label="' + esc(L('Close')) + '">&times;</button></div>';
+    // A captain's switch for the free passes, whatever the wallet says (it is this browser's choice only).
+    if (captain() && !qb) {
+      var pOn = capPerksOn(game);
+      h += '<div class="ts-perk"><b>' + esc(L('Owner passes')) + '</b><small>' + esc(pOn ? L('On: as a captain you own every pass here for free.') : L('Off: you play with only what your account bought, like everyone else.')) + '</small>' +
+        '<div class="ts-seg"><button type="button" class="ts-b" data-a="perks" data-v="1" aria-pressed="' + pOn + '">' + esc(L('On')) + '</button><button type="button" class="ts-b" data-a="perks" data-v="0" aria-pressed="' + !pOn + '">' + esc(L('Off')) + '</button></div></div>';
+    }
     if (!SV.ready) h += '<div class="ts-gate"><p>' + esc(L('Opening your wallet…')) + '</p></div>';
     else if (SV.signedIn === false) h += '<div class="ts-gate"><p>' + esc(L('Passes and boosts belong to your Google account, so they work on every device you sign in on.')) + '</p><button type="button" class="ts-b" data-a="signin">' + esc(L('Sign in with Google')) + '</button></div>';
     else if (SV.closed) h += '<div class="ts-gate"><p>' + esc(L('The shop isn’t open yet.')) + '</p></div>';
@@ -374,6 +385,7 @@
     var b = e.target.closest && e.target.closest('[data-a]'); if (!b) return;
     var a = b.getAttribute('data-a');
     if (a === 'close') return close();
+    if (a === 'perks') { var C = window.BackRoomCaptains; if (C && C.setPerks && captain()) C.setPerks(G.game, b.getAttribute('data-v') === '1'); return; }
     if (a === 'retry') { SV.ready = false; render(); return refresh(); }
     if (a === 'full') { qb = null; want = 'cash'; render(); return; }
     if (a === 'qbuy') { var o = qb && quickOffer(qb.short); if (o) buy('prod:' + o.id, qb); return; }
@@ -467,6 +479,7 @@
       if (payOpen() || captain()) refresh(); else showButtons();
     }
     try { if (window.BackRoomCaptains && BackRoomCaptains.onChange) BackRoomCaptains.onChange(function () { go(); }); } catch (e) {}
+    try { if (window.BackRoomCaptains && BackRoomCaptains.onPerks) BackRoomCaptains.onPerks(function (g) { if (G && g === G.game) { applyPerks(); render(); } }); } catch (e) {}
     if (document.readyState === 'complete') setTimeout(go, 400); else addEventListener('load', function () { setTimeout(go, 400); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && SV.signedIn) refresh(); });
     // Coming back from buying emeralds on the shop page in another tab.
@@ -478,6 +491,9 @@
   // ---------------------------------------------------------------- Spanish
   if (window.BackRoomLang) BackRoomLang.add({
     '{g} Shop': 'Tienda de {g}', 'Close': 'Cerrar', 'Test mode': 'Modo de prueba', 'Captain: free': 'Capitán: gratis',
+    'Owner passes': 'Pases de dueño', 'On': 'Sí', 'Off': 'No',
+    'On: as a captain you own every pass here for free.': 'Sí: como capitán tienes gratis todos los pases de este juego.',
+    'Off: you play with only what your account bought, like everyone else.': 'No: juegas solo con lo que compró tu cuenta, como todos los demás.',
     '{n} emerald': '{n} esmeralda', '{n} emeralds': '{n} esmeraldas', '{e} emeralds {m} mangos': '{e} esmeraldas {m} mangos',
     'Opening your wallet…': 'Abriendo tu billetera…', 'Sign in with Google': 'Iniciar sesión con Google', 'Try again': 'Reintentar',
     'Passes and boosts belong to your Google account, so they work on every device you sign in on.': 'Los pases y potenciadores son de tu cuenta de Google, así que funcionan en cualquier dispositivo donde inicies sesión.',

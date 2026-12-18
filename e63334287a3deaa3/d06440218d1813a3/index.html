@@ -62,6 +62,15 @@ button,input,select{font:inherit;color:inherit}
 .pv-n{padding:9px 12px 2px;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .pv-n i{font-style:normal;font-size:10.5px;color:var(--accent);margin-left:4px}
 .pv-d{padding:0 12px 11px;font-size:13px;line-height:1.35;color:var(--ink-2)}
+/* Owner perks: one On/Off per game that gives the captains free things (captains.js PERK_GAMES) */
+.perks{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.perks-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}.perks-hd b{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;flex:1;min-width:140px}
+.perks .hint{margin:0 0 8px}
+.perks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px}
+.perks li{display:flex;align-items:center;gap:10px;min-width:0;padding:5px 0;border-top:1px solid var(--line)}
+.perks li span{flex:1;min-width:0;font-size:13.5px}.perks li small{display:block;color:var(--ink-2);font-size:12px}
+.perks .seg{display:flex;gap:4px;flex:none}.perks .seg button{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.perks .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 @media (max-width:480px){.pvs{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-n{font-size:12px}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
 .tabs button{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
@@ -305,6 +314,11 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
         <a class="pv" id="hwPreview" href="/e63334287a3deaa3/heartwood/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('tycoons:preview','1');localStorage.setItem('tycoons:preview','1')}catch(e){}"><img src="thumbs/heartwood.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Idle Woodshop Tycoon <i>preview</i></span><span class="pv-d">Forestry tycoon: lumberjacks and a sawmill</span></a>
         <a class="pv" id="ghPreview" href="/e63334287a3deaa3/gearhead/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('tycoons:preview','1');localStorage.setItem('tycoons:preview','1')}catch(e){}"><img src="thumbs/gearhead.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Idle Garage Tycoon <i>preview</i></span><span class="pv-d">Garage tycoon: fix and sell cars</span></a>
       </div>
+      <div class="perks" id="perks" aria-label="Owner perks">
+        <div class="perks-hd"><b>Owner perks</b><div class="seg" id="perksAll"><button type="button" data-v="1">All on</button><button type="button" data-v="0">All off</button></div></div>
+        <p class="hint">What a captain gets free in each game. Turn a game off to play it like everyone else. Kept in this browser, for this address only (ascoding11.com and ascoding11.github.io each keep their own). Each game also has its own switch: in Settings, or in a tycoon's shop.</p>
+        <ul id="perksList"></ul>
+      </div>
       <div class="tabs" role="tablist" aria-label="Admin">
         <button type="button" role="tab" id="t-stats" aria-controls="p-stats" data-tab="stats">Stats</button>
         <button type="button" role="tab" id="t-players" aria-controls="p-players" data-tab="players">Players</button>
@@ -449,6 +463,24 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 <script src="/e63334287a3deaa3/captains.js"></script>
 <script src="/e63334287a3deaa3/aisles.js" data-admin></script>
 <script src="pricing.js"></script>
+<script>
+// Owner perks strip (above the tabs): captains.js's per-game switches (br-perks:<game> in localStorage), all in one place.
+(function(){
+  var C=window.BackRoomCaptains,ul=document.getElementById('perksList');
+  if(!C||!C.PERK_GAMES||!ul){var box=document.getElementById('perks');if(box)box.hidden=true;return}
+  function seg(id,on){return '<div class="seg" data-g="'+id+'"><button type="button" data-v="1" aria-pressed="'+on+'">On</button><button type="button" data-v="0" aria-pressed="'+!on+'">Off</button></div>'}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function draw(){
+    ul.innerHTML=C.PERK_GAMES.map(function(g){return '<li><span>'+esc(g.name)+'<small>'+esc(g.what)+'</small></span>'+seg(g.id,C.perksOn(g.id))+'</li>'}).join('');
+    var all=C.PERK_GAMES.map(function(g){return C.perksOn(g.id)});
+    [].forEach.call(document.querySelectorAll('#perksAll button'),function(b){b.setAttribute('aria-pressed',String(all.every(function(x){return x===(b.dataset.v==='1')})))});
+  }
+  ul.addEventListener('click',function(e){var b=e.target.closest('button[data-v]'),s=b&&b.parentNode;if(!s||!s.dataset.g)return;C.setPerks(s.dataset.g,b.dataset.v==='1');draw()});
+  document.getElementById('perksAll').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;C.setAllPerks(b.dataset.v==='1');draw()});
+  if(C.onPerks)C.onPerks(draw);
+  draw();
+})();
+</script>
 <script>
 (function(){
   'use strict';
