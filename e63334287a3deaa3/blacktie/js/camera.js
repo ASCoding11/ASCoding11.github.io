@@ -81,11 +81,24 @@
     });
     return list;
   }
+  // Turn the view toward c so it ends up under the crosshair (the centre of the screen). The camera orbits the pivot
+  // over the shoulder, so turning it also moves it: the angles are worked out from where the camera will be once
+  // it has turned and settled into the aim view (a few rounds of angle -> position -> angle), not from where it is
+  // now. Aiming from its current spot (still pulling in from the hip view when assist snaps) and with a fixed 2
+  // degree nudge to the side left the target well right of the crosshair.
   function aimAt(c, k, dt) {
-    var cam = RP.R.camera, to = c.clone().sub(cam.position);
-    var y = Math.atan2(to.x, to.z), pch = Math.atan2(to.y, Math.hypot(to.x, to.z));
+    var cam = RP.R.camera, ox = cam.position.x, oy = cam.position.y, oz = cam.position.z, y = 0, pch = 0;
+    var settle = !C.fp && !C.scoped && C._gD != null, n = settle ? 4 : 1;
+    for (var i = 0; i < n; i++) {
+      var dx = c.x - ox, dy = c.y - oy, dz = c.z - oz;
+      y = Math.atan2(dx, dz); pch = Math.atan2(dy, Math.hypot(dx, dz));
+      if (i === n - 1) break;
+      // where update() puts the camera for this yaw and pitch: across from the pivot to the shoulder, then back
+      var S = Math.max(0, Math.abs(C._gSh) - (C.shCut || 0)) * (C._gSh < 0 ? -1 : 1), L = Math.max(0.05, C._gD - (C.dCut || 0)), cp = Math.cos(pch);
+      ox = cur.x - Math.cos(y) * S - Math.sin(y) * cp * L; oy = cur.y - Math.sin(pch) * L; oz = cur.z + Math.sin(y) * S - Math.cos(y) * cp * L;
+    }
     // camera looks along (sin yaw, ., cos yaw): adjust yaw/pitch toward the target
-    C.yaw = M.dampAngle(C.yaw, y + 0.035 * C.side, k, dt); C.pitch = M.damp(C.pitch, pch, k, dt);
+    C.yaw = M.dampAngle(C.yaw, y, k, dt); C.pitch = M.damp(C.pitch, pch, k, dt);
   }
   function assist(p, dt) {
     var I = RP.In, mode = RP.settings.targeting;
@@ -206,6 +219,7 @@
     // a narrow screen (a phone held upright) brings the shoulder in, so the player isn't at the edge of the view; less
     // when aiming, so the body stays clear of the crosshair
     var na = RP.R.camera.aspect / 1.3; if (na < 1) sh *= M.clamp(na, M.lerp(0.35, 0.6, aim), 1);
+    C._gSh = sh * side; C._gD = dist;   // where the camera is heading (aimAt aims from there)
     C.dist = M.damp(C.dist, dist, 9, dt); C.fov = M.damp(C.fov, fov, 10, dt); C.shoulder = M.damp(C.shoulder, sh, 9, dt); C.h = M.damp(C.h, h, 8, dt);
     var cam = RP.R.camera;
     var fwd = new T.Vector3(Math.sin(C.yaw) * Math.cos(C.pitch), Math.sin(C.pitch), Math.cos(C.yaw) * Math.cos(C.pitch));
