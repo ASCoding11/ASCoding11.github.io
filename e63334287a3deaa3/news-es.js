@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Our games can now show up in Google search": "Nuestros juegos ya pueden aparecer en Google",
+    "Search for a game's name on Google and you can open it straight from the results.": "Busca el nombre de un juego en Google y podrás abrirlo directamente desde los resultados.",
     "Bed Battles: classic block textures": "Bed Battles: texturas de bloques clásicas",
     "Classic block look": "Estilo de bloques clásico",
     "Bed Battles": "Bed Battles",

@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-20', version: '2.117.1', title: 'Our games can now show up in Google search', kind: 'fix',
+     items: [
+      'Search for a game\'s name on Google and you can open it straight from the results.']},
     {date: '2026-12-17', version: '2.117', title: 'Bed Battles: classic block textures', kind: 'feature',
      cover: 'Classic block look', tags: ['Bed Battles'], items: [
       'Every block has a new natural texture: green grass, brown dirt, grey stone, wooden planks, red bricks, dark basalt, leafy trees and woolly team felt.',
