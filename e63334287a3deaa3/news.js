@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.123', title: 'Comet, Viper and Brick are all new', kind: 'feature',
+     cover: 'Three redesigned cars', tags: ['Boostball'], items: [
+      'Comet is now a sleek coupe, Viper a low supercar with a tall wing, and Brick a chunky off-roader with a light bar and a bull bar',
+      'All three have a rocket at the back, and your boost flame shoots right out of it',
+      'New five-spoke wheels in your accent colour, plus doors, mirrors, lights and windows all round',
+      'Same hitbox, same speed, same handling: they only look different']},
     {date: '2026-12-21', version: '2.122', title: 'Rampline: new cars and scenery', kind: 'feature',
      cover: 'Redesigned cars and tracks', tags: ['Rampline'], items: [
       'All three cars are rebuilt: Pebble is a proper little hatchback, Dart a winged hypercar, and Hopper an open buggy with a roll cage, big springs and a driver in a helmet',

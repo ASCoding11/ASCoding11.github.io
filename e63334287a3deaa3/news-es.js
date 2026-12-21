@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Comet, Viper and Brick are all new": "Comet, Viper y Brick son nuevos por completo",
+    "Three redesigned cars": "Tres autos rediseñados",
+    "Comet is now a sleek coupe, Viper a low supercar with a tall wing, and Brick a chunky off-roader with a light bar and a bull bar": "Comet ahora es un cupé elegante, Viper un superdeportivo bajo con un alerón alto, y Brick un todoterreno robusto con barra de luces y defensa delantera",
+    "All three have a rocket at the back, and your boost flame shoots right out of it": "Los tres llevan un cohete atrás, y la llama del turbo sale justo de ahí",
+    "New five-spoke wheels in your accent colour, plus doors, mirrors, lights and windows all round": "Nuevas ruedas de cinco radios en tu color de detalle, además de puertas, espejos, luces y ventanas por todos lados",
+    "Same hitbox, same speed, same handling: they only look different": "La misma zona de impacto, la misma velocidad y el mismo manejo: solo cambia el aspecto",
+    "Boostball": "Boostball",
     "Rampline: new cars and scenery": "Rampline: coches y paisajes nuevos",
     "Redesigned cars and tracks": "Coches y pistas rediseñados",
     "All three cars are rebuilt: Pebble is a proper little hatchback, Dart a winged hypercar, and Hopper an open buggy with a roll cage, big springs and a driver in a helmet": "Los tres coches son nuevos: Pebble es un compacto de verdad, Dart un hiperdeportivo con alerón y Hopper un buggy abierto con jaula, muelles a la vista y un piloto con casco",
