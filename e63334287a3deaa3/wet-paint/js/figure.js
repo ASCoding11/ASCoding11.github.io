@@ -1,0 +1,768 @@
+/*
+ * Wet Paint: figures (WP.Figure). Every character is modelled, painted and animated here, in code: no model files.
+ *
+ * THE LOOK (see the style brief at the top of ../index.html): tall, tapered people with long legs, small heads, bead
+ * eyes set wide apart and a big nose, each built on one simple shape (bar, barrel, pear, box, wedge). Flat colour,
+ * three bands of cel shading and a dark ink line round every part.
+ *
+ * ONE CHARACTER = ONE SKINNED MESH (plus the same geometry again, inside out and a little fatter, for the ink line):
+ * two draw calls, however many clothes, hats and bags it wears. buildTemplate() makes a character once from its entry
+ * in cast.js (WP.CAST): the body from `build` (a torso profile, limb sizes, a head), the face from `face`, and the
+ * hair, hats and props from its `extras(X)` function, which gets the small modelling kit below. Colours go on a
+ * 1024 x 1024 canvas (the atlas): plain parts point at a small swatch, the torso, arms, legs, head and skirt get a
+ * region each that the character's `paint` functions draw stripes, buttons and pockets on. Every copy of a character
+ * shares its template's geometry, texture and materials.
+ *
+ *   var f = WP.Figure.create(def)        def is an entry of WP.CAST
+ *   scene.add(f.root)                    a Group: position = feet on the floor, rotation.y = facing (+Z at 0)
+ *   f.play('walk')                       idle, admire, walk, run, sneak, reach, kneel, sit, caught, cheer (cross-fades)
+ *   f.update(dt)                         once a frame
+ *   f.height, f.walkSpeed, f.runSpeed    metres, and metres a second that match the feet
+ *
+ * UNITS AND AXES: metres, feet at the origin, facing +Z, +X is the character's LEFT. Bones are axis-aligned at rest
+ * (arms and legs straight down), so a pose is just angles: rotation about X swings a hanging limb back (+) or
+ * forward (-) and bends the spine forward (+); about Z lifts the left arm out (+) and the right arm out (-).
+ *
+ * ANIMATION is code too: each entry of ANIM fills a pose (angles per bone, face values, hip offset) from the time
+ * and the character's `gait`, so the same walk comes out as a shuffle, a strut or a lope. update() cross-fades
+ * between poses, stands the lowest foot on the floor (so crouching and tiptoes need no hand-set heights), blinks,
+ * and swings the three hanging bones (tail, dangle, bag) like pendulums that stay plumb.
+ */
+(function () {
+  'use strict';
+  var T = THREE, PI = Math.PI, TAU = PI * 2;
+  var WP = window.WP = window.WP || {};
+  var Fig = WP.Figure = {};
+  var INK = Fig.INK = '#231b24';
+  var OUTLINE = 0.009;      // ink line, metres (a part's `ow` scales it: small things get a finer line)
+
+  var BONES = ['root', 'hips', 'spine', 'chest', 'neck', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR',
+    'thighL', 'shinL', 'footL', 'thighR', 'shinR', 'footR', 'browL', 'browR', 'eyeL', 'eyeR', 'mouth', 'mouthO', 'tail', 'dangle', 'bag'];
+  var PARENT = { hips: 'root', spine: 'hips', chest: 'spine', neck: 'chest', head: 'neck', armL: 'chest', foreL: 'armL', handL: 'foreL',
+    armR: 'chest', foreR: 'armR', handR: 'foreR', thighL: 'hips', shinL: 'thighL', footL: 'shinL', thighR: 'hips', shinR: 'thighR', footR: 'shinR',
+    browL: 'head', browR: 'head', eyeL: 'head', eyeR: 'head', mouth: 'head', mouthO: 'head', tail: 'head', dangle: 'chest', bag: 'foreL' };
+  // rotation order: the trunk turns, then nods, then tilts; an upper arm or thigh spins about its own length first
+  var ORDER = { hips: 'YXZ', spine: 'YXZ', chest: 'YXZ', neck: 'YXZ', head: 'YXZ', armL: 'XZY', armR: 'XZY', thighL: 'XZY', thighR: 'XZY' };
+  var POSED = ['hips', 'spine', 'chest', 'neck', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'thighL', 'shinL', 'footL', 'thighR', 'shinR', 'footR'];
+  var SCAL = ['px', 'py', 'pz', 'ground', 'seat', 'browY', 'browA', 'smile', 'open', 'eye', 'blink'];
+  var BI = {}, SWAP = [];
+  BONES.forEach(function (n, i) { BI[n] = i; });
+  BONES.forEach(function (n, i) { var o = /L$/.test(n) ? n.slice(0, -1) + 'R' : /R$/.test(n) ? n.slice(0, -1) + 'L' : n; SWAP[i] = BI[o] === undefined ? i : BI[o]; });
+  Fig.BONES = BONES;
+
+  // ------------------------------------------------------------------ small maths
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function smooth(k) { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }
+  function spow(v, e) { return v < 0 ? -Math.pow(-v, e) : Math.pow(v, e); }
+  function selli(x, n) { x = Math.abs(x); return x >= 1 ? 0 : Math.pow(1 - Math.pow(x, n), 1 / n); }   // superellipse: y for x
+  function noise(x) { return Math.sin(x) * 0.6 + Math.sin(x * 2.3 + 1.7) * 0.3 + Math.sin(x * 4.1 + 0.3) * 0.1; }
+  function dwell(t, period, hold) { var x = (t / period) % 1; if (x < 0) x += 1; var tri = x < 0.5 ? x * 2 : 2 - x * 2; return smooth((tri - 0.5) / Math.max(0.05, 1 - hold) + 0.5); }
+  function hex(c) { var n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function mix(a, b, k) { a = hex(a); b = hex(b); return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(lerp(a[i], b[i], k)).toString(16)).slice(-2); }).join(''); }
+  Fig.mix = mix;
+
+  // ------------------------------------------------------------------ parts: plain arrays in model space
+  // { pos, uv, idx, skin } where skin is one array per vertex of [bone, weight, bone, weight ...], or part.bone = one bone.
+  function newPart() { return { pos: [], uv: [], idx: [], skin: [] }; }
+  function grid(part, rows, n) {
+    for (var j = 0; j < rows - 1; j++) for (var i = 0; i < n - 1; i++) { var a = j * n + i, b = a + 1, c = a + n, d = c + 1; part.idx.push(a, b, d, a, d, c); }
+    return part;
+  }
+  // loft: a skin over rings stacked upwards (ascending y). ring = { x, y, z, rx, rz, sq, v, w }.
+  // u runs round the ring: 0.5 is the front (+Z), 0.75 the character's left (+X), the seam is at the back.
+  function loft(rings, segs) {
+    var part = newPart();
+    rings.forEach(function (r, j) {
+      var e = 2 / (r.sq || 2);
+      for (var i = 0; i <= segs; i++) {
+        var u = i / segs, th = (u - 0.5) * TAU, sx = spow(Math.sin(th), e), cz = spow(Math.cos(th), e);
+        part.pos.push((r.x || 0) + sx * r.rx, r.y, (r.z || 0) + cz * r.rz);
+        part.uv.push(u, r.v === undefined ? j / (rings.length - 1) : r.v);
+        part.skin.push(typeof r.w === 'function' ? r.w(th) : (r.w || null));
+      }
+    });
+    return grid(part, rings.length, segs + 1);
+  }
+  // ball: an ellipsoid, or with sq > 2 a rounded box. taper > 0 makes it wider below the middle.
+  function ball(o) {
+    var nr = o.rings || 10, e = 2 / (o.sq || 2), rings = [];
+    var a0 = o.lat0 === undefined ? -PI / 2 : o.lat0, a1 = o.lat1 === undefined ? PI / 2 : o.lat1;
+    for (var j = 0; j <= nr; j++) {
+      var a = lerp(a0, a1, j / nr), c = Math.max(1e-5, spow(Math.cos(a), e)), s = spow(Math.sin(a), e), tp = 1 - (o.taper || 0) * s;
+      rings.push({ y: s * o.ry, rx: c * o.rx * tp, rz: c * o.rz, sq: o.sq, v: (s + 1) / 2 });
+    }
+    return loft(rings, o.segs || 14);
+  }
+  // lathe: profile of [radius, y] pairs, ascending y
+  function lathe(prof, o) {
+    o = o || {};
+    return loft(prof.map(function (p, i) { return { y: p[1], rx: Math.max(1e-5, p[0]), rz: Math.max(1e-5, p[0] * (o.depth || 1)), sq: o.sq, v: i / (prof.length - 1) }; }), o.segs || 16);
+  }
+  // tube along a line of points; r is a number or a function of 0..1 along it; o.closed joins the ends; o.w(t) gives skin
+  function tube(pts, r, o) {
+    o = o || {};
+    var rs = o.rs || 6, P = pts.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); }), n = P.length, i, k;
+    if (o.closed) { P.push(P[0].clone()); n++; }
+    var tan = P.map(function (p, i) {
+      var a = P[o.closed ? (i - 1 + n - 1) % (n - 1) : Math.max(0, i - 1)], b = P[o.closed ? (i + 1) % (n - 1) : Math.min(n - 1, i + 1)];
+      return b.clone().sub(a).normalize();
+    });
+    var up = Math.abs(tan[0].y) < 0.9 ? new T.Vector3(0, 1, 0) : new T.Vector3(1, 0, 0), N = up.addScaledVector(tan[0], -up.dot(tan[0])).normalize();
+    var rings = [];
+    for (i = 0; i < n; i++) {
+      N.addScaledVector(tan[i], -N.dot(tan[i])).normalize();
+      var t = i / (n - 1);
+      rings.push({ c: P[i], N: N.clone(), B: new T.Vector3().crossVectors(tan[i], N), r: typeof r === 'function' ? r(t) : r, t: t });
+    }
+    if (!o.closed && o.caps !== false) {
+      var f = rings[0], l = rings[n - 1];
+      rings.unshift({ c: f.c.clone().addScaledVector(tan[0], -f.r * 0.7), N: f.N, B: f.B, r: 1e-5, t: 0 });
+      rings.push({ c: l.c.clone().addScaledVector(tan[n - 1], l.r * 0.7), N: l.N, B: l.B, r: 1e-5, t: 1 });
+    }
+    var part = newPart(), v = new T.Vector3();
+    rings.forEach(function (g) {
+      for (k = 0; k <= rs; k++) {
+        var a = k / rs * TAU;
+        v.copy(g.c).addScaledVector(g.N, Math.cos(a) * g.r).addScaledVector(g.B, Math.sin(a) * g.r);
+        part.pos.push(v.x, v.y, v.z); part.uv.push(k / rs, g.t); part.skin.push(o.w ? o.w(g.t) : null);
+      }
+    });
+    return grid(part, rings.length, rs + 1);
+  }
+  // xf: scale, then turn, then move a part. o = { p: [x,y,z], r: [x,y,z], s: number | [x,y,z] }
+  function xf(part, o) {
+    var s = o.s === undefined ? [1, 1, 1] : typeof o.s === 'number' ? [o.s, o.s, o.s] : o.s, r = o.r || [0, 0, 0], p = o.p || [0, 0, 0];
+    var m = new T.Matrix4().compose(new T.Vector3(p[0], p[1], p[2]), new T.Quaternion().setFromEuler(new T.Euler(r[0], r[1], r[2], o.order || 'XYZ')), new T.Vector3(s[0], s[1], s[2]));
+    var v = new T.Vector3();
+    for (var i = 0; i < part.pos.length; i += 3) { v.set(part.pos[i], part.pos[i + 1], part.pos[i + 2]).applyMatrix4(m); part.pos[i] = v.x; part.pos[i + 1] = v.y; part.pos[i + 2] = v.z; }
+    return part;
+  }
+  function warp(part, fn) {
+    for (var i = 0; i < part.pos.length; i += 3) { var q = fn(part.pos[i], part.pos[i + 1], part.pos[i + 2]); part.pos[i] = q[0]; part.pos[i + 1] = q[1]; part.pos[i + 2] = q[2]; }
+    return part;
+  }
+  // mirror: the same part on the character's other side (bones swapped left for right)
+  function mirror(part) {
+    var q = { pos: part.pos.slice(), uv: part.uv.slice(), idx: [], ow: part.ow, bone: part.bone === undefined ? undefined : SWAP[part.bone] }, i;
+    q.skin = part.skin.map(function (s) { if (!s) return s; var o = s.slice(); for (var k = 0; k < o.length; k += 2) o[k] = SWAP[o[k]]; return o; });
+    for (i = 0; i < q.pos.length; i += 3) q.pos[i] = -q.pos[i];
+    for (i = 0; i < part.idx.length; i += 3) q.idx.push(part.idx[i], part.idx[i + 2], part.idx[i + 1]);
+    return q;
+  }
+  // smooth normals, welded where vertices share a place (seams and poles), so shading and the ink line have no cracks
+  function normals(part) {
+    var p = part.pos, n = new Float32Array(p.length), acc = {}, keys = [], i, a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+    for (i = 0; i < p.length; i += 3) { var k = Math.round(p[i] * 1e4) + ',' + Math.round(p[i + 1] * 1e4) + ',' + Math.round(p[i + 2] * 1e4); keys.push(k); if (!acc[k]) acc[k] = [0, 0, 0]; }
+    for (i = 0; i < part.idx.length; i += 3) {
+      var i0 = part.idx[i] * 3, i1 = part.idx[i + 1] * 3, i2 = part.idx[i + 2] * 3;
+      a.set(p[i0], p[i0 + 1], p[i0 + 2]); b.set(p[i1], p[i1 + 1], p[i1 + 2]).sub(a); c.set(p[i2], p[i2 + 1], p[i2 + 2]).sub(a); b.cross(c);
+      [i0, i1, i2].forEach(function (ix) { var t = acc[keys[ix / 3]]; t[0] += b.x; t[1] += b.y; t[2] += b.z; });
+    }
+    for (i = 0; i < p.length; i += 3) { var t = acc[keys[i / 3]], l = Math.sqrt(t[0] * t[0] + t[1] * t[1] + t[2] * t[2]) || 1; n[i] = t[0] / l; n[i + 1] = t[1] / l; n[i + 2] = t[2] / l; }
+    return n;
+  }
+
+  // ------------------------------------------------------------------ the atlas: one canvas per character
+  // Sizes below are in 512ths of the canvas; AK scales them, so the atlas can be made sharper or lighter in one place.
+  var AT = 1024, AK = AT / 512;
+  function Atlas() {
+    var c = this.canvas = document.createElement('canvas'); c.width = c.height = AT;
+    this.ctx = c.getContext('2d'); this.ctx.fillStyle = '#808080'; this.ctx.fillRect(0, 0, AT, AT);
+    this.sw = {}; this.n = 0; this.x = 6 * AK; this.y = 56 * AK; this.rowH = 0;
+  }
+  Atlas.prototype.swatch = function (color) {        // a 16 px square of one colour: three rows of 32 along the top
+    if (this.sw[color]) return this.sw[color];
+    var i = this.n++, q = 16 * AK, cx = (i % 32) * q, cy = Math.floor(i / 32) * q;
+    this.ctx.fillStyle = color; this.ctx.fillRect(cx, cy, q, q);
+    return (this.sw[color] = [(cx + q / 2) / AT, 1 - (cy + q / 2) / AT]);
+  };
+  Atlas.prototype.region = function (w, h) {
+    w *= AK; h *= AK;
+    if (this.x + w + 6 * AK > AT) { this.x = 6 * AK; this.y += this.rowH + 12 * AK; this.rowH = 0; }
+    var r = { x: this.x, y: this.y, w: w, h: h }; this.x += w + 12 * AK; this.rowH = Math.max(this.rowH, h);
+    return r;
+  };
+  // Painter: draws on one region in the part's own coordinates. u 0..1 goes round (0.5 = front, 0.75 = the character's
+  // left), v 0..1 goes up. Sizes in px are 512ths of the atlas (P.k turns them into real pixels for your own drawing in
+  // clip()). Everything is clipped to the region plus a small bleed, so mipmaps don't pull in neighbours.
+  function Painter(atlas, r) { this.c = atlas.ctx; this.r = r; this.k = AK; }
+  Painter.prototype = {
+    X: function (u) { return this.r.x + u * this.r.w; },
+    Y: function (v) { return this.r.y + (1 - v) * this.r.h; },
+    clip: function (fn) { var c = this.c, r = this.r; c.save(); c.beginPath(); c.rect(r.x - 5 * AK, r.y - 5 * AK, r.w + 10 * AK, r.h + 10 * AK); c.clip(); fn(c); c.restore(); return this; },
+    fill: function (col) { return this.clip(function (c) { c.fillStyle = col; c.fillRect(0, 0, AT, AT); }); },
+    rect: function (u0, v0, u1, v1, col) {
+      var s = this, e = 6 * AK, b0 = u0 <= 0 ? e : 0, b1 = u1 >= 1 ? e : 0, t0 = v0 <= 0 ? e : 0, t1 = v1 >= 1 ? e : 0;
+      return this.clip(function (c) { c.fillStyle = col; c.fillRect(s.X(u0) - b0, s.Y(v1) - t1, s.X(u1) - s.X(u0) + b0 + b1, s.Y(v0) - s.Y(v1) + t0 + t1); });
+    },
+    band: function (v0, v1, col) { return this.rect(0, v0, 1, v1, col); },
+    vstripes: function (n, col, duty, v0, v1, shift) {         // n stripes all the way round
+      for (var i = 0; i < n; i++) { var u = (i + (shift || 0)) / n; this.rect(u, v0 === undefined ? 0 : v0, u + (duty || 0.5) / n, v1 === undefined ? 1 : v1, col); }
+      return this;
+    },
+    hstripes: function (v0, v1, n, col, duty) {
+      for (var i = 0; i < n; i++) { var v = v0 + (v1 - v0) * i / n; this.band(v, v + (v1 - v0) / n * (duty || 0.5), col); }
+      return this;
+    },
+    dot: function (u, v, px, col, soft) {
+      var s = this; px *= AK;
+      return this.clip(function (c) {
+        var x = s.X(u), y = s.Y(v);
+        if (soft) { var g = c.createRadialGradient(x, y, 0, x, y, px); g.addColorStop(0, col); g.addColorStop(1, col.length === 7 ? col + '00' : col); c.fillStyle = g; } else c.fillStyle = col;
+        c.beginPath(); c.arc(x, y, px, 0, TAU); c.fill();
+      });
+    },
+    line: function (pts, px, col) {
+      var s = this;
+      return this.clip(function (c) { c.strokeStyle = col; c.lineWidth = px * AK; c.lineCap = c.lineJoin = 'round'; c.beginPath(); pts.forEach(function (p, i) { c[i ? 'lineTo' : 'moveTo'](s.X(p[0]), s.Y(p[1])); }); c.stroke(); });
+    },
+    poly: function (pts, col) {
+      var s = this;
+      return this.clip(function (c) { c.fillStyle = col; c.beginPath(); pts.forEach(function (p, i) { c[i ? 'lineTo' : 'moveTo'](s.X(p[0]), s.Y(p[1])); }); c.closePath(); c.fill(); });
+    }
+  };
+
+  // ------------------------------------------------------------------ shared materials
+  var ramp = null, uOutline = { value: OUTLINE }, outlineMat = null;
+  function toonRamp() {
+    if (ramp) return ramp;
+    var steps = [112, 112, 112, 112, 186, 255, 255, 255], d = new Uint8Array(steps.length * 4);     // shadow, a half tone, light
+    steps.forEach(function (v, i) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; });
+    ramp = new T.DataTexture(d, steps.length, 1, T.RGBAFormat);
+    ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true;
+    return ramp;
+  }
+  function inkMaterial() {
+    if (outlineMat) return outlineMat;
+    outlineMat = new T.MeshBasicMaterial({ color: new T.Color(INK).convertSRGBToLinear(), side: T.BackSide });
+    outlineMat.onBeforeCompile = function (sh) {       // push every vertex out along its normal before the bones move it
+      sh.uniforms.uOutline = uOutline;
+      sh.vertexShader = 'uniform float uOutline;\nattribute float ow;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\ttransformed += normalize( normal ) * uOutline * ow;');
+    };
+    return outlineMat;
+  }
+
+  // ------------------------------------------------------------------ build a character once
+  var TEMPLATES = {};
+  Fig.template = function (def) { return TEMPLATES[def.id] || (TEMPLATES[def.id] = buildTemplate(def)); };
+
+  function buildTemplate(def) {
+    var b = def.build, f = def.face, col = def.colors, A = new Atlas(), parts = [], rest = {};
+    var hipY = b.leg, shY = hipY + b.torso, capH = b.cap === undefined ? 0.05 : b.cap, crotch = 0.09;
+    var neckY = shY + capH, headY = neckY + b.neck[0], hd = b.head, hcy = headY + hd.ry * 0.82, hcz = hd.z === undefined ? 0.012 : hd.z;
+    var spineY = hipY + 0.28 * b.torso, chestY = hipY + 0.6 * b.torso;
+
+    function add(part, paint, bone, ow) {
+      var i, uv = part.uv;
+      if (ow !== undefined) part.ow = ow;
+      if (bone !== undefined && bone !== null) part.bone = typeof bone === 'string' ? BI[bone] : bone;
+      if (typeof paint === 'string') { var s = A.swatch(paint); for (i = 0; i < uv.length; i += 2) { uv[i] = s[0]; uv[i + 1] = s[1]; } }
+      else if (paint) for (i = 0; i < uv.length; i += 2) { uv[i] = (paint.x + clamp(uv[i], 0, 1) * paint.w) / AT; uv[i + 1] = 1 - (paint.y + (1 - clamp(uv[i + 1], 0, 1)) * paint.h) / AT; }
+      parts.push(part); return part;
+    }
+    function sym(part, paint, bone, ow) { var a = add(part, paint, bone, ow); add(mirror(a), null); return a; }
+
+    // ---- torso: a profile of [t, half width, half depth, forward shift], t = 0 at the hips, 1 at the shoulders
+    var shape = b.shape;
+    function shapeAt(t) {
+      t = clamp(t, 0, 1);
+      var i = 0; while (i < shape.length - 2 && shape[i + 1][0] < t) i++;
+      var p0 = shape[Math.max(0, i - 1)], p1 = shape[i], p2 = shape[i + 1], p3 = shape[Math.min(shape.length - 1, i + 2)], dt = p2[0] - p1[0], k = (t - p1[0]) / dt, out = [];
+      var k2 = k * k, k3 = k2 * k, h00 = 2 * k3 - 3 * k2 + 1, h10 = k3 - 2 * k2 + k, h01 = -2 * k3 + 3 * k2, h11 = k3 - k2;
+      for (var c = 1; c < 4; c++) {
+        var m1 = (p2[c] - p0[c]) / ((p2[0] - p0[0]) || 1), m2 = (p3[c] - p1[c]) / ((p3[0] - p1[0]) || 1);
+        out.push(h00 * p1[c] + h10 * dt * m1 + h01 * p2[c] + h11 * dt * m2);
+      }
+      return out;
+    }
+    function torsoAt(y) { var s = shapeAt((y - hipY) / b.torso); return { rx: s[0], rz: s[1], z: s[2], sq: b.sq || 2 }; }
+    function torsoPt(x, y, pad) { var s = torsoAt(y); return s.z + (s.rz + (pad || 0)) * selli(x / (s.rx + (pad || 0)), s.sq); }
+    function torsoW(y) {
+      var d = 0.11 * b.torso, wc = smooth((y - (chestY - d)) / (2 * d)), ws = (1 - wc) * smooth((y - (spineY - d)) / (2 * d));
+      return [BI.hips, 1 - wc - ws, BI.spine, ws, BI.chest, wc];
+    }
+    var yBot = hipY - crotch, yTop = neckY, s0 = shapeAt(0), s1 = shapeAt(1), nr = b.neck[1], rings = [], j;
+    function tv(y) { return (y - yBot) / (yTop - yBot); }
+    [[1, 1e-4, 1e-4], [0.93, 0.42, 0.5], [0.55, 0.82, 0.85], [0.25, 0.95, 0.96]].forEach(function (c) {
+      var y = hipY - crotch * c[0];
+      rings.push({ y: y, rx: s0[0] * c[1], rz: s0[1] * c[2], z: s0[2], sq: b.sq, v: tv(y), w: [BI.hips, 1] });
+    });
+    for (j = 0; j <= 14; j++) {
+      var tt = j / 14, s = shapeAt(tt), y = hipY + tt * b.torso;
+      rings.push({ y: y, rx: s[0], rz: s[1], z: s[2], sq: b.sq, v: tv(y), w: torsoW(y) });
+    }
+    [0.45, 0.8, 1].forEach(function (k) {          // the shoulders round over into the neck
+      var a = k * PI / 2, y = shY + capH * Math.sin(a), rr = nr * 1.12;
+      rings.push({ y: y, rx: rr + (s1[0] - rr) * Math.cos(a), rz: rr + (s1[1] - rr) * Math.cos(a), z: s1[2], sq: lerp(b.sq || 2, 2, k), v: tv(y), w: [BI.chest, 1] });
+    });
+    var rT = A.region(256, 192), PT = new Painter(A, rT);
+    PT.t = function (t) { return tv(hipY + t * b.torso); };
+    PT.x = function (x, t) { return 0.5 + Math.asin(clamp(x / shapeAt(t)[0], -1, 1)) / TAU; };      // u for a place x metres to the character's left of centre, on the front
+    PT.fill(col.top); PT.band(0, PT.t(b.waist === undefined ? 0.1 : b.waist), col.bottom);
+    if (def.paint && def.paint.torso) def.paint.torso.call(def, PT);
+    add(loft(rings, 24), rT);
+
+    // ---- neck and head
+    add(loft([
+      { y: neckY - 0.035, rx: nr * 1.05, rz: nr * 1.05, z: s1[2], w: [BI.chest, 1] },
+      { y: neckY + 0.005, rx: nr, rz: nr, z: s1[2], w: [BI.chest, 0.5, BI.neck, 0.5] },
+      { y: lerp(neckY, headY, 0.5), rx: nr * 0.96, rz: nr * 0.96, z: lerp(s1[2], hcz - 0.006, 0.5), w: [BI.neck, 1] },
+      { y: headY + 0.035, rx: nr, rz: nr, z: hcz - 0.006, w: [BI.head, 1] }
+    ], 10), col.neck || def.skin);
+
+    var n = hd.sq || 2;
+    function headC(y) { return selli(clamp((y - hcy) / hd.ry, -0.985, 0.985), n); }
+    function headRx(y) { var s = clamp((y - hcy) / hd.ry, -0.985, 0.985); return hd.rx * headC(y) * (1 - (hd.taper || 0) * s); }
+    function headPt(x, y) { return hcz + hd.rz * headC(y) * selli(x / headRx(y), n); }      // z of the face at (x, y)
+    var rH = A.region(128, 128), PH = new Painter(A, rH);
+    PH.at = function (x, y) { return [0.5 + Math.asin(clamp(x / headRx(y), -1, 1)) / TAU, ((y - hcy) / hd.ry + 1) / 2]; };
+    PH.fill(def.skin);
+    var eyeY = hcy + f.eyeY, eyeX = f.eyeX;
+    if (f.blush) [1, -1].forEach(function (k) { var q = PH.at(k * (eyeX + 0.014), eyeY - 0.042); PH.dot(q[0], q[1], 11, f.blush, true); });
+    if (def.paint && def.paint.head) def.paint.head.call(def, PH, { eyeX: eyeX, eyeY: eyeY });
+    add(xf(ball({ rx: hd.rx, ry: hd.ry, rz: hd.rz, sq: hd.sq, taper: hd.taper, rings: 14, segs: 20 }), { p: [0, hcy, hcz] }), rH, 'head');
+
+    // ---- face: bead eyes, brows, nose, mouth, ears
+    var er = f.eyeR || 1, eyeZ = headPt(eyeX, eyeY), eyeTurn = Math.asin(clamp(eyeX / headRx(eyeY), -1, 1)) * 0.8, ink = def.ink || INK;
+    sym(xf(ball({ rx: 0.0155 * er, ry: 0.0215 * er, rz: 0.011, rings: 6, segs: 8 }), { p: [eyeX, eyeY, eyeZ - 0.002], r: [0, eyeTurn, 0] }), ink, 'eyeL', 0.25);
+    add(xf(ball({ rx: 0.0042 * er, ry: 0.0042 * er, rz: 0.003, rings: 4, segs: 6 }), { p: [eyeX + 0.0045 * er, eyeY + 0.0075 * er, eyeZ + 0.0085] }), '#ffffff', 'eyeL', 0);
+    add(xf(ball({ rx: 0.0042 * er, ry: 0.0042 * er, rz: 0.003, rings: 4, segs: 6 }), { p: [-eyeX + 0.0045 * er, eyeY + 0.0075 * er, eyeZ + 0.0085] }), '#ffffff', 'eyeR', 0);
+    rest.eyeL = [eyeX, eyeY, eyeZ]; rest.eyeR = [-eyeX, eyeY, eyeZ];
+    var br = f.brow || [0.03, 0.0045, 0], browY = eyeY + (f.browY || 0.04), bp = [];
+    for (j = 0; j <= 4; j++) { var bx = eyeX + (j / 4 - 0.5) * br[0], by = browY + (j / 4 - 0.5) * 2 * br[2] - Math.pow(j / 2 - 1, 2) * 0.003; bp.push([bx, by, headPt(bx, by) + 0.003]); }
+    sym(tube(bp, br[1], { rs: 5 }), f.browCol || def.hair, 'browL', 0.3);
+    rest.browL = [eyeX, browY, headPt(eyeX, browY)]; rest.browR = [-eyeX, browY, rest.browL[2]];
+    var nose = f.nose, noseY = hcy + f.noseY, noseZ = headPt(0, noseY), noseCol = f.noseCol || mix(def.skin, '#d4614f', 0.28), np;
+    if (nose.kind === 'ball') np = xf(ball({ rx: nose.r * (nose.w || 1), ry: nose.r * (nose.h || 1), rz: nose.r, rings: 8, segs: 10 }), { p: [0, noseY, noseZ + nose.r * 0.45] });
+    else {       // a cone pointing forwards; `droop` tips it down (+) or up (-), `flat` squashes it into a wedge
+      var L = nose.len, R = nose.r;
+      np = xf(lathe([[R, -0.012], [R * 0.96, L * 0.25], [R * 0.72, L * 0.62], [R * 0.42, L * 0.9], [1e-5, L]], { segs: 10, depth: nose.flat || 1 }), { p: [0, noseY, noseZ - 0.004], r: [PI / 2 + (nose.droop || 0), 0, 0] });
+    }
+    add(np, noseCol, 'head', 0.7);
+    var mY = hcy + f.mouthY, mw = f.mouthW, mp = [];
+    for (j = 0; j <= 8; j++) { var mx = (j / 8 - 0.5) * mw, my = mY + 0.011 * (Math.pow(2 * mx / mw, 2) - 0.5); mp.push([mx, my, headPt(mx, my) + (f.mouthZ || 0) + 0.0025]); }
+    add(tube(mp, f.lipR || 0.0042, { rs: 5 }), f.lip || mix(def.skin, '#4a1c22', 0.78), 'mouth', 0.3);
+    add(xf(ball({ rx: 0.015, ry: 0.019, rz: 0.006, rings: 6, segs: 8 }), { p: [0, mY - 0.003, headPt(0, mY) + (f.mouthZ || 0) + 0.002] }), '#4a1c26', 'mouthO', 0.3);
+    rest.mouth = rest.mouthO = [0, mY, headPt(0, mY)];
+    var earY = eyeY - 0.012, earX = headRx(earY);
+    if (f.ear) sym(xf(ball({ rx: 0.011 * f.ear, ry: 0.027 * f.ear, rz: 0.019 * f.ear, rings: 6, segs: 8 }), { p: [earX * 0.99 + 0.004 * f.ear, earY, hcz - 0.012], r: [0, -0.35, 0] }), def.skin, 'head', 0.7);
+
+    // ---- limbs: a tube with two bones, cloth down to `cover` (a fraction of its length from the top) and skin below
+    function limb(o) {
+      var len = o.y1 - o.y0, ext = (o.ext || 0) / len, fs = [], rr = [], i, fj = (o.y1 - o.yj) / len, cover = o.cover, r = o.r, bl = (o.blend || 0.075) * len;
+      for (i = 0; i <= 10; i++) fs.push(i / 10 * (1 + ext));
+      fs.push(fj - 0.08, fj - 0.035, fj + 0.035, fj + 0.08);
+      var hem = cover > 0.03 && cover < 1 + ext - 0.03;
+      if (hem) fs.push(cover - 0.007, cover + 0.007);
+      fs.sort(function (a, b) { return a - b; });
+      fs = fs.filter(function (v, i) { return !i || v - fs[i - 1] > 0.0035; });
+      function skinR(v) { v = Math.min(v, 1); return v < fj ? lerp(r[0], r[1], smooth(v / fj)) : lerp(r[1], r[2], smooth((v - fj) / (1 - fj))); }
+      function radius(v) { return v <= cover ? skinR(v) + o.cloth + (o.flare || 0) * Math.pow(v / Math.max(cover, 0.01), 2.2) : skinR(v); }
+      function ring(y, rad, v) {
+        var wl = smooth((o.yj + bl - y) / (2 * bl));
+        return { x: o.x, z: o.z, y: y, rx: rad, rz: rad, v: clamp(v, 0, 1), w: [o.upper, 1 - wl, o.lower, wl] };
+      }
+      var total = 1 + ext, last = fs[fs.length - 1];
+      rr.push(ring(o.y1 - last * len - 0.004, 1e-5, 0));
+      for (i = fs.length - 1; i >= 0; i--) rr.push(ring(o.y1 - fs[i] * len, radius(fs[i]), 1 - fs[i] / total));
+      var R0 = radius(0);
+      [0.5, 1, 1.35].forEach(function (a) { rr.push(ring(o.y1 + R0 * Math.sin(a) * 0.9, R0 * Math.cos(a), 1)); });
+      rr.push(ring(o.y1 + R0 * 0.9, 1e-5, 1));
+      return loft(rr, o.segs || 10);
+    }
+    var ar = b.arm, shx = s1[0] - ar.r0 * (ar.inset === undefined ? 0.3 : ar.inset), shy = shY - ar.r0 * 0.3, shz = s1[2];
+    var ye = shy - ar.len * 0.5, yw = shy - ar.len, sleeve = ar.sleeve, aext = sleeve > 1 ? (sleeve - 1) * ar.len : 0;
+    var rA = A.region(64, 128), PA = new Painter(A, rA);
+    PA.s = function (k) { return 1 - k * ar.len / (ar.len + aext); };       // k = fraction of the arm down from the shoulder
+    PA.fill(def.skin); PA.band(PA.s(sleeve), 1, col.sleeve || col.top);
+    if (def.paint && def.paint.arm) def.paint.arm.call(def, PA);
+    sym(limb({ x: shx, z: shz, y1: shy, yj: ye, y0: yw, r: [ar.r0, lerp(ar.r0, ar.r1, 0.6), ar.r1], cover: sleeve, cloth: ar.cuff || 0.006, flare: ar.flare, ext: aext, upper: BI.armL, lower: BI.foreL }), rA);
+    var hs = b.hand || 1, handCol = col.hand || def.skin;
+    sym(xf(ball({ rx: 0.023 * hs, ry: 0.05 * hs, rz: 0.037 * hs, rings: 7, segs: 10 }), { p: [shx, yw - 0.034 * hs, shz + 0.004] }), handCol, 'handL');
+    sym(xf(ball({ rx: 0.0115 * hs, ry: 0.022 * hs, rz: 0.0125 * hs, rings: 5, segs: 8 }), { p: [shx - 0.005, yw - 0.02 * hs, shz + 0.036 * hs], r: [0.55, 0, 0] }), handCol, 'handL');
+
+    var hx = b.hipGap, ya = b.ankle || 0.075, yk = ya + (hipY - ya) * 0.52;
+    var rL = A.region(64, 160), PL = new Painter(A, rL);
+    PL.s = function (k) { return 1 - k; };                                  // k = fraction of the leg down from the hip
+    PL.fill(col.leg || def.skin); if (col.sock) PL.band(0, PL.s(col.sockTop || 0.82), col.sock);
+    PL.band(PL.s(b.trouser), 1, col.bottom);
+    if (def.paint && def.paint.leg) def.paint.leg.call(def, PL);
+    sym(limb({ x: hx, z: 0, y1: hipY, yj: yk, y0: ya, r: b.legR, cover: b.trouser, cloth: b.trouserR || 0.006, flare: b.hem, upper: BI.thighL, lower: BI.shinL, blend: 0.06 }), rL);
+    var sh = b.shoe, heel = sh.heel || 0.07;
+    var shoe = ball({ rx: sh.w / 2, ry: sh.h * 0.62, rz: sh.len / 2, sq: 2.5, rings: 9, segs: 12 });
+    warp(shoe, function (x, y, z) {
+      var k = z / (sh.len / 2);
+      if (sh.kind === 'point') x *= 1 - 0.72 * Math.pow(Math.max(0, k), 1.6);
+      if (k > 0) y = Math.min(y, sh.h * 0.62 * (1 - (sh.kind === 'boot' ? 0.2 : 0.42) * k * k));                // the toe is lower than the instep
+      return [x, Math.max(y, -sh.h * 0.38), z];
+    });
+    sym(xf(shoe, { p: [hx, sh.h * 0.38, sh.len / 2 - heel] }), sh.color, 'footL');
+    sym(xf(ball({ rx: sh.w / 2 * (sh.kind === 'point' ? 0.9 : 1.05), ry: 0.013, rz: sh.len / 2 * 1.03, sq: 2.5, rings: 4, segs: 12 }), { p: [hx, 0.012, sh.len / 2 - heel] }), sh.sole || INK, 'footL');
+    if (sh.kind === 'boot') sym(xf(lathe([[b.legR[2] + 0.012, ya - 0.02], [b.legR[2] + 0.02, ya + 0.03], [b.legR[2] + 0.021, ya + 0.075], [b.legR[2] + 0.012, ya + 0.082]], { segs: 10 }), { p: [hx, 0, 0] }), sh.color, 'shinL');
+
+    // ---- skirt or coat tails: hangs from the hips, and swings with whichever thigh is nearer
+    if (b.skirt) {
+      var sk = b.skirt, yT = hipY + sk.from * b.torso, sT = shapeAt(sk.from), sr = [];
+      for (j = 0; j <= 7; j++) {
+        var k = j / 7, yy = lerp(sk.to, yT, k), d = 1 - k, e = Math.pow(d, sk.curve || 0.75);
+        sr.push({ y: yy, rx: lerp(sT[0] - 0.004, sk.r, e), rz: lerp(sT[1] - 0.004, sk.rz, e), z: lerp(sT[2], sk.z || 0, d), sq: sk.sq || b.sq, v: k,
+          w: (function (d) { return function (th) { var kk = clamp(d * (sk.swing === undefined ? 0.8 : sk.swing), 0, 0.9), l = 0.5 + 0.5 * Math.sin(th); return [BI.hips, 1 - kk, BI.thighL, kk * l, BI.thighR, kk * (1 - l)]; }; })(d) });
+      }
+      var rS = A.region(256, 128), PS = new Painter(A, rS);
+      PS.fill(col.skirt || col.bottom);
+      if (def.paint && def.paint.skirt) def.paint.skirt.call(def, PS);
+      add(loft(sr, 24), rS);
+    }
+
+    // ---- resting places of the bones
+    rest.root = [0, 0, 0]; rest.hips = [0, hipY, 0]; rest.spine = [0, spineY, 0]; rest.chest = [0, chestY, 0]; rest.neck = [0, neckY, s1[2]]; rest.head = [0, headY, hcz - 0.006];
+    rest.armL = [shx, shy, shz]; rest.foreL = [shx, ye, shz]; rest.handL = [shx, yw, shz];
+    rest.thighL = [hx, hipY, 0]; rest.shinL = [hx, yk, 0]; rest.footL = [hx, ya, 0];
+    ['arm', 'fore', 'hand', 'thigh', 'shin', 'foot'].forEach(function (k) { var l = rest[k + 'L']; rest[k + 'R'] = [-l[0], l[1], l[2]]; });
+    rest.tail = [0, hcy, hcz - hd.rz]; rest.dangle = [0, neckY - 0.02, s1[2] + s1[1]]; rest.bag = [shx, lerp(ye, yw, 0.55), shz];
+
+    var m = { hipY: hipY, shY: shY, neckY: neckY, headY: headY, H: hcy + hd.ry, spineY: spineY, chestY: chestY, torso: b.torso,
+      head: { cx: 0, cy: hcy, cz: hcz, rx: hd.rx, ry: hd.ry, rz: hd.rz }, sh: { x: shx, y: shy, z: shz }, elbowY: ye, wristY: yw, neckR: nr,
+      hipX: hx, kneeY: yk, ankleY: ya, thighLen: hipY - yk, shinLen: yk - ya, heel: heel + 0.01, toe: sh.len - heel - 0.02,
+      eye: { x: eyeX, y: eyeY, z: eyeZ }, mouthY: mY, noseY: noseY, noseZ: noseZ, earX: earX, earY: earY, dangles: {} };
+
+    // ---- hair, hats and props: the character's own function, with this kit
+    var X = { m: m, def: def, ball: ball, lathe: lathe, tube: tube, loft: loft, xf: xf, warp: warp, mirror: mirror, add: add, sym: sym, mix: mix,
+      headPt: headPt, headRx: headRx, torsoAt: torsoAt, torsoPt: torsoPt,
+      // a shell that hugs the skull: hair, a beanie, a bandana. front/back/side set the edge (-1 chin .. 1 crown), band keeps only a strip
+      shell: function (o) {
+        var sc = o.scale || 1.05, e = 2 / n, nrg = o.rings || 9, segs = o.segs || 20, part = newPart();
+        function lat(y) { return Math.asin(clamp(spow(clamp(y, -1, 1), 1 / e), -1, 1)); }
+        for (var j = 0; j <= nrg; j++) for (var i = 0; i <= segs; i++) {
+          var u = i / segs, th = (u - 0.5) * TAU, y0 = o.line ? o.line(th) : lerp(o.front, o.back, (1 - Math.cos(th)) / 2) + (o.side || 0) * Math.pow(Math.sin(th), 2);
+          var y1 = o.band ? Math.min(1, y0 + o.band) : 1, a = lerp(lat(y0), lat(y1), j / nrg), c = Math.max(1e-5, spow(Math.cos(a), e)), s = spow(Math.sin(a), e);
+          part.pos.push(spow(Math.sin(th), e) * c * hd.rx * (1 - (hd.taper || 0) * s) * sc, hcy + s * hd.ry * sc, hcz + spow(Math.cos(th), e) * c * hd.rz * sc);
+          part.uv.push(u, j / nrg); part.skin.push(null);
+        }
+        return grid(part, nrg + 1, segs + 1);
+      },
+      // a band that hugs the torso at a height: belts, straps round the waist
+      belt: function (y, h, pad, color, bone, ow) {
+        var a = torsoAt(y - h / 2), c = torsoAt(y + h / 2);
+        return add(loft([{ y: y - h / 2, rx: a.rx - 0.004, rz: a.rz - 0.004, z: a.z, sq: a.sq }, { y: y - h / 2, rx: a.rx + pad, rz: a.rz + pad, z: a.z, sq: a.sq },
+          { y: y + h / 2, rx: c.rx + pad, rz: c.rz + pad, z: c.z, sq: c.sq }, { y: y + h / 2, rx: c.rx - 0.004, rz: c.rz - 0.004, z: c.z, sq: c.sq }], 24), color, bone || 'hips', ow === undefined ? 0.6 : ow);
+      },
+      // where a hanging bone is hung from, and how long the thing on it is (for its swing)
+      pivot: function (name, p, len) { rest[name] = p; m.dangles[name] = len || 0.2; }
+    };
+    if (def.extras) def.extras.call(def, X);
+
+    // ---- one geometry
+    var nv = 0, ni = 0;
+    parts.forEach(function (p) { nv += p.pos.length / 3; ni += p.idx.length; });
+    var pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), si = new Uint16Array(nv * 4), sw = new Float32Array(nv * 4), ow = new Float32Array(nv);
+    var idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), vo = 0, io = 0;
+    parts.forEach(function (p) {
+      var c = p.pos.length / 3, i, k;
+      pos.set(p.pos, vo * 3); nor.set(normals(p), vo * 3); uv.set(p.uv, vo * 2);
+      for (i = 0; i < c; i++) {
+        var s = p.skin[i], o = (vo + i) * 4;
+        ow[vo + i] = p.ow === undefined ? 1 : p.ow;
+        if (!s) { si[o] = p.bone === undefined ? BI.root : p.bone; sw[o] = 1; continue; }
+        var pairs = []; for (k = 0; k < s.length; k += 2) if (s[k + 1] > 0.001) pairs.push([s[k], s[k + 1]]);
+        pairs.sort(function (a, b) { return b[1] - a[1]; }); pairs.length = Math.min(4, pairs.length);
+        var sum = pairs.reduce(function (t, q) { return t + q[1]; }, 0);
+        pairs.forEach(function (q, k) { si[o + k] = q[0]; sw[o + k] = q[1] / sum; });
+      }
+      for (i = 0; i < p.idx.length; i++) idx[io + i] = p.idx[i] + vo;
+      vo += c; io += p.idx.length;
+    });
+    var geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.BufferAttribute(nor, 3)); geo.setAttribute('uv', new T.BufferAttribute(uv, 2));
+    geo.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new T.BufferAttribute(sw, 4)); geo.setAttribute('ow', new T.BufferAttribute(ow, 1)); geo.setIndex(new T.BufferAttribute(idx, 1));
+    geo.boundingSphere = new T.Sphere(new T.Vector3(0, m.H * 0.5, 0), m.H * 0.85);
+    geo.boundingBox = new T.Box3(new T.Vector3(-m.H * 0.6, -0.1, -m.H * 0.6), new T.Vector3(m.H * 0.6, m.H * 1.3, m.H * 0.6));
+
+    var tex = new T.CanvasTexture(A.canvas);
+    tex.encoding = T.sRGBEncoding; tex.anisotropy = 4;
+    var mat = new T.MeshToonMaterial({ map: tex, gradientMap: toonRamp() });
+    return { geo: geo, tex: tex, mat: mat, rest: rest, m: m, verts: nv, tris: ni / 3, atlas: A.canvas };
+  }
+
+  // ------------------------------------------------------------------ gait: how one character carries itself
+  var GAIT = { cadence: 0.92, stride: 0.42, knee: 0.95, kneeLift: 0, bounce: 0, sway: 0.012, drop: 0.035, twist: 0.09, lean: 0.03,
+    armSwing: 0.4, armOut: 0.1, elbow: 0.18, elbowSwing: 0.35, toe: 0.07, arms: 'swing', stoop: 0, neck: 0, chin: 0, runCad: 1,
+    admire: 'gaze', smile: 0.45, headBob: 0.02, lapel: [-0.5, -1.0, 0.3, 2.3] };   // lapel: [swing, twist, out, elbow] of the hand-on-lapel arm
+
+  // ------------------------------------------------------------------ poses
+  function newPose() { var p = { post: 1 }; POSED.forEach(function (n) { p[n] = [0, 0, 0]; }); return p; }
+  function resetPose(p, g) {
+    POSED.forEach(function (n) { var a = p[n]; a[0] = a[1] = a[2] = 0; });
+    p.px = p.py = p.pz = 0; p.ground = 1; p.seat = 0; p.browY = 0; p.browA = 0; p.smile = g.smile; p.open = 0; p.eye = 1; p.blink = 0; p.post = 1;
+  }
+  // arm(): values are for the LEFT arm (ry < 0 turns the elbow's bend in towards the body, rz > 0 lifts it out); the right mirrors
+  function arm(p, S, rx, ry, rz, el, hand) {
+    var k = S === 'L' ? 1 : -1, a = p['arm' + S];
+    a[0] = rx; a[1] = k * ry; a[2] = k * rz; p['fore' + S][0] = -el; if (hand !== undefined) p['hand' + S][0] = hand;
+  }
+  function hang(p, g, swL, swR, elbow, free) {       // the arms as this character carries them when nothing else is asked of them
+    var st = free ? 'swing' : g.arms, o = g.armOut;
+    arm(p, 'L', swL, 0, o, elbow + Math.max(0, -swL) * g.elbowSwing);
+    arm(p, 'R', swR, 0, o, elbow + Math.max(0, -swR) * g.elbowSwing);
+    if (st === 'pocket') { arm(p, 'L', -0.3 + swL * 0.1, -1.0, o + 0.1, 1.5); arm(p, 'R', -0.3 + swR * 0.1, -1.0, o + 0.1, 1.5); }
+    else if (st === 'behind') { arm(p, 'L', 0.4 + swL * 0.08, -1.9, 0.12, 1.2); arm(p, 'R', 0.4 + swR * 0.08, -1.9, 0.12, 1.2); }
+    else if (st === 'lapel') { var lp = g.lapel; arm(p, 'R', lp[0] + swR * 0.06, lp[1], lp[2], lp[3]); }
+    if (g.arms === 'bag') arm(p, 'L', -0.1 + swL * 0.15, -0.35, o, 1.45);           // she never lets go of it, even running
+  }
+  function legIK(p, S, m, dz, dy) {                    // put a foot dz forward and dy below its hip, flat
+    var L1 = m.thighLen, L2 = m.shinLen, d = clamp(Math.sqrt(dz * dz + dy * dy), 0.05, L1 + L2 - 0.003);
+    var kn = PI - Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1)), th = -(Math.atan2(dz, dy) + Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)));
+    p['thigh' + S][0] = th; p['shin' + S][0] = kn; p['foot' + S][0] = -(th + kn);
+  }
+  function stand(p, t, g, f, calm) {                   // weight from foot to foot, breathing, a wandering look
+    var w = Math.sin(t * 0.55 + f.seed * 9), k = calm === undefined ? 1 : calm;
+    p.hips[2] = 0.035 * w * k; p.px = -0.014 * w * k; p.spine[2] = -0.03 * w * k;
+    p.thighL[2] = p.thighR[2] = -0.035 * w * k; p.thighL[1] = g.toe; p.thighR[1] = -g.toe;
+    p.thighL[0] = p.thighR[0] = -0.03; p.shinL[0] = p.shinR[0] = 0.06; p.footL[0] = p.footR[0] = -0.03;
+    p.chest[0] = 0.016 * Math.sin(t * 1.5 + f.seed * 5);
+    p.head[1] = 0.3 * noise(t * 0.23 + f.seed * 20) * k; p.head[0] = 0.05 * noise(t * 0.31 + f.seed * 7) * k;
+    hang(p, g, 0.03 * Math.sin(t * 0.9), 0.03 * Math.sin(t * 0.9 + 1), g.elbow);
+  }
+  function locomote(p, t, g, run) {
+    var cad = g.cadence * (run ? 1.5 * g.runCad : 1), ph = t * cad * TAU, s = Math.sin(ph), c = Math.cos(ph);
+    var A = run ? clamp(g.stride * 1.75, 0.6, 0.95) : g.stride, kneeK = run ? 1.75 : g.knee, lift = run ? 0.32 + g.kneeLift : g.kneeLift;
+    ['L', 'R'].forEach(function (S, i) {
+      var a = ph + i * PI, sa = Math.sin(a), sw = Math.max(0, Math.cos(a + 0.35));        // sw: 0..1 through this leg's swing
+      var th = -A * sa - lift * sw, kn = (run ? 0.22 : 0.05) + kneeK * Math.pow(sw, 1.3) + 0.14 * A * Math.max(0, Math.sin(a - 0.6));
+      var ft = -0.3 * Math.pow(Math.max(0, sa), 2) + 0.5 * Math.pow(Math.max(0, -sa), 1.5) + 0.28 * sw;      // toes up to land, heel up to push off
+      p['thigh' + S][0] = th; p['thigh' + S][1] = (i ? -1 : 1) * g.toe; p['shin' + S][0] = kn; p['foot' + S][0] = ft - th - kn;
+    });
+    p.hips[1] = -g.twist * s * (run ? 1.5 : 1); p.hips[2] = -g.drop * c;
+    p.px = -g.sway * c * (run ? 0.6 : 1); p.py = run ? 0.06 * s * s + g.bounce : g.bounce * Math.max(0, Math.cos(2 * ph));
+    p.spine[0] = run ? 0.2 + g.lean * 1.4 : g.lean; p.spine[2] = g.drop * c * 0.8;
+    p.chest[1] = g.twist * s * (run ? 3.2 : 2); p.head[1] = -g.twist * s * (run ? 1.7 : 1);
+    p.head[0] = (run ? -0.14 : 0) + g.headBob * Math.cos(2 * ph);
+    var S = run ? Math.max(0.8, g.armSwing * 1.7) : g.armSwing;
+    hang(p, g, S * s, -S * s, run ? 1.3 : g.elbow, run);
+    if (run) { p.smile = 0; p.open = 0.25; p.browY = 0.5; }
+  }
+
+  var ANIM = Fig.ANIM = {};
+  ANIM.idle = function (p, t, g, f) { stand(p, t, g, f); };
+  ANIM.walk = function (p, t, g) { locomote(p, t, g, false); };
+  ANIM.run = function (p, t, g) { locomote(p, t, g, true); };
+  ANIM.sneak = function (p, t, g) {                   // the tiptoe: bent low, knees high, hands up like paws, head darting
+    var ph = t * 0.78 * TAU;
+    ['L', 'R'].forEach(function (S, i) {
+      var a = ph + i * PI, sa = Math.sin(a), sw = Math.max(0, Math.cos(a + 0.3)), th = -(0.62 + 0.38 * sa) - 0.45 * sw, kn = 1.05 + 0.75 * Math.pow(sw, 1.2);
+      p['thigh' + S][0] = th; p['shin' + S][0] = kn; p['foot' + S][0] = 0.45 * sw + 0.3 * Math.max(0, -sa) - th - kn - 0.05; p['thigh' + S][1] = (i ? -1 : 1) * 0.12;
+      arm(p, S, -0.55 + 0.1 * sa, -0.35, 0.3, 1.95, 0.9);
+    });
+    p.spine[0] = 0.42; p.neck[0] = -0.2; p.head[0] = -0.2; p.head[1] = 0.55 * dwell(t + 0.4, 2.6, 0.55) * 2 - 0.55;
+    p.hips[1] = -0.08 * Math.sin(ph); p.px = -0.02 * Math.cos(ph);
+    p.post = 0.3; p.browA = 0.28; p.browY = -0.3; p.smile = 0.1; p.eye = 0.85;
+  };
+  ANIM.reach = function (p, t, g, f) {                // up on tiptoe, one hand working high, the other steadying
+    stand(p, t, g, f, 0.25);
+    var w = Math.sin(t * 5.5);
+    arm(p, 'R', -2.55 + 0.05 * w, 0, 0.12, 0.22 + 0.16 * w, 0.2 * w); arm(p, 'L', -1.95, 0, 0.22, 0.55);
+    p.footL[0] += 0.62; p.footR[0] += 0.62; p.spine[0] = -0.06; p.neck[0] = -0.2; p.head[0] = -0.3; p.head[1] = -0.08;
+    p.post = 0.2; p.browY = 0.4; p.smile = 0.05;
+  };
+  ANIM.kneel = function (p, t, g, f) {                // down on one knee, working on the floor
+    var m = f.m, w = Math.sin(t * 5), c = Math.cos(t * 5);
+    p.ground = 0; p.seat = m.thighLen + 0.05;
+    p.thighR[0] = 0.12; p.shinR[0] = 1.5; p.footR[0] = 1.15;
+    legIK(p, 'L', m, m.thighLen * 0.72, p.seat - m.ankleY);
+    p.spine[0] = 0.42; p.chest[0] = 0.2; p.neck[0] = 0.1; p.head[0] = 0.1 + 0.12 * noise(t * 0.5);
+    arm(p, 'L', -0.7 + 0.1 * w, -0.3, 0.1 + 0.07 * c, 0.5); arm(p, 'R', -0.85 - 0.1 * w, -0.3, 0.1 - 0.07 * c, 0.4);
+    p.post = 0.2; p.browA = 0.15; p.smile = 0.1;
+  };
+  ANIM.sit = function (p, t, g, f) {                  // on a bench 45 cm high
+    var m = f.m;
+    p.ground = 0; p.seat = 0.54;
+    legIK(p, 'L', m, m.thighLen * 0.96, p.seat - m.ankleY); legIK(p, 'R', m, m.thighLen * 0.96, p.seat - m.ankleY);
+    p.thighL[1] = 0.1; p.thighR[1] = -0.1;
+    p.spine[0] = 0.07; p.chest[0] = 0.016 * Math.sin(t * 1.5);
+    p.head[1] = 0.35 * noise(t * 0.25 + f.seed * 20); p.head[0] = 0.06 * noise(t * 0.3);
+    arm(p, 'L', -0.62, -0.25, 0.1, 0.72); arm(p, 'R', -0.62, -0.25, 0.1, 0.72);
+    if (g.arms === 'bag') arm(p, 'L', -0.5, -0.5, 0.1, 1.3);
+    p.post = 0.6;
+  };
+  ANIM.caught = function (p, t, g, f) {               // hands up, knees knocking
+    stand(p, t, g, f, 0);
+    var q = Math.sin(t * 34) * 0.012;
+    arm(p, 'L', -0.25, 0, 2.5 + q * 3, 0.55); arm(p, 'R', -0.25, 0, 2.5 - q * 3, 0.55);
+    p.thighL[0] = -0.3; p.thighR[0] = -0.3; p.shinL[0] = 0.6 + q * 6; p.shinR[0] = 0.6 - q * 6; p.footL[0] = -0.3; p.footR[0] = -0.3;
+    p.thighL[2] = -0.14; p.thighR[2] = 0.14; p.thighL[1] = -0.2; p.thighR[1] = 0.2;
+    p.px = q * 0.5; p.spine[0] = -0.05; p.head[1] = 0.5 * Math.sin(t * 3.1); p.head[0] = -0.05;
+    p.post = 0.3; p.browY = 1.2; p.browA = -0.3; p.open = 1; p.eye = 1.3; p.smile = -0.6;
+  };
+  ANIM.cheer = function (p, t, g, f) {                // got away with it
+    stand(p, t, g, f, 0);
+    var ph = t * 5.2, h = Math.abs(Math.sin(ph)), low = 1 - h, w = Math.sin(ph);
+    p.py = 0.15 * h * h; p.hips[1] = 0.45 * Math.sin(t * 2.6);
+    p.thighL[0] = p.thighR[0] = -0.5 * low; p.shinL[0] = p.shinR[0] = 0.95 * low; p.footL[0] = p.footR[0] = -0.45 * low + 0.6 * h;
+    arm(p, 'L', -0.2, 0, 2.3 + 0.35 * w, 0.6 - 0.45 * w); arm(p, 'R', -0.2, 0, 2.3 - 0.35 * w, 0.6 + 0.45 * w);
+    p.spine[0] = -0.1 + 0.1 * low; p.head[0] = -0.2; p.head[2] = 0.12 * w;
+    p.post = 0.2; p.browY = 0.9; p.smile = 1; p.open = 0.75;
+  };
+  // admire: what each character does in front of a painting. A thief can do it too, to pass for one of the crowd.
+  var ADMIRE = {
+    gaze: function (p, t) { p.head[0] = -0.1; },
+    sketch: function (p, t) {                         // a pad on the left arm, quick strokes with the right, eyes up and down
+      var up = dwell(t, 3.2, 0.5), w = Math.sin(t * 9);
+      arm(p, 'L', -0.45, -0.75, 0.1, 1.5); arm(p, 'R', -0.55 + 0.05 * w, -0.85 + 0.12 * Math.cos(t * 9), 0.16, 1.55 + 0.08 * w, 0.2 * w);
+      p.head[0] = lerp(0.42, -0.14, up); p.head[1] = lerp(0.14, 0, up); p.browA = 0.12; p.smile = 0.2;
+    },
+    snap: function (p, t) {                           // camera held at his belly: frames the shot looking down, clicks, beams up at the result
+      var k = dwell(t, 4.4, 0.55), click = Math.max(0, Math.sin(t * TAU / 4.4 * 2)) * (1 - k);
+      arm(p, 'L', -0.35 - 0.05 * k, -0.6, 0.3, 1.2 + 0.08 * k + 0.03 * click); arm(p, 'R', -0.35 - 0.05 * k, -0.6, 0.3, 1.2 + 0.08 * k + 0.03 * click);
+      p.spine[0] = lerp(0.1, -0.1, k); p.neck[0] = 0.12 * (1 - k); p.head[0] = lerp(0.4, -0.1, k); p.smile = lerp(0.3, 1, k); p.browY = 0.6 * k; p.eye = lerp(0.8, 1, k);
+    },
+    peer: function (p, t) {                           // nose almost on the canvas, a hand at her glasses
+      var k = dwell(t, 5, 0.6);
+      p.spine[0] = 0.3 * k; p.neck[0] = 0.22 * k; p.head[0] = -0.3 * k; p.head[2] = 0.1 * Math.sin(t * 0.7);
+      arm(p, 'R', lerp(-0.2, -1.15, k), -0.7, 0.18, lerp(0.6, 2.25, k)); p.eye = lerp(1, 0.6, k); p.browA = 0.15 * k; p.smile = 0.3;
+    },
+    phone: function (p, t) {                          // on his phone; glances up now and then, unimpressed
+      var up = dwell(t + 1, 6, 0.8), w = Math.sin(t * 7);
+      arm(p, 'R', -0.42, -0.9, 0.12, 1.75, 0.08 * w); arm(p, 'L', -0.2, -0.95, 0.18, 1.12);
+      p.head[0] = lerp(0.5, -0.08, up); p.neck[0] = 0.12 * (1 - up); p.browY = lerp(-0.4, 0.3, up); p.smile = 0.05;
+    },
+    chin: function (p, t) {                           // one arm folded, fingers at her chin, head tipping one way then the other
+      var k = dwell(t, 7, 0.7) * 2 - 1;
+      arm(p, 'L', -0.15, -1.35, 0.12, 1.55); arm(p, 'R', -0.5, -1.0, 0.1, 2.4);
+      p.head[2] = 0.16 * k; p.head[0] = -0.12; p.spine[0] = -0.05; p.browY = 0.5 + 0.4 * Math.max(0, k); p.browA = 0.14; p.smile = -0.25; p.eye = 0.8;
+    },
+    map: function (p, t) {                            // map held out in both hands; down at the map, up at the wall, round the room
+      var up = dwell(t, 5.5, 0.55), lost = Math.sin(t * 0.9) * up;
+      arm(p, 'L', -0.62, -0.42, 0.14, 1.2); arm(p, 'R', -0.62, -0.42, 0.14, 1.2);
+      p.head[0] = lerp(0.45, -0.1, up); p.head[1] = 0.5 * lost; p.browY = 0.5 * up; p.browA = -0.12 * up; p.smile = 0.15;
+    },
+    twirl: function (p, t) {                          // weight on one leg, a fist on the hip, the other hand at his moustache
+      var w = Math.sin(t * 4);
+      arm(p, 'L', 0.2, -1.55, 0.72, 1.7); arm(p, 'R', -0.75 + 0.04 * w, -1.0, 0.12, 2.35 + 0.06 * Math.cos(t * 4), 0.3 * w);
+      p.hips[2] = 0.09; p.spine[2] = -0.1; p.px = -0.03; p.thighL[2] = p.thighR[2] = -0.09; p.thighR[0] = -0.16; p.shinR[0] = 0.3; p.footR[0] = 0.1;
+      p.head[2] = -0.12; p.head[0] = -0.16; p.browY = 0.8; p.smile = 0.8;
+    },
+    frame: function (p, t) {                          // arms straight out, thumbs making a frame, one eye shut
+      var k = dwell(t, 6, 0.65), w = Math.sin(t * 0.8);
+      arm(p, 'L', lerp(-0.3, -1.42, k), -0.2, 0.06 + 0.05 * w * k, lerp(0.6, 0.3, k), -0.9 * k); arm(p, 'R', lerp(-0.3, -1.42, k), -0.2, 0.06 - 0.05 * w * k, lerp(0.6, 0.3, k), -0.9 * k);
+      p.spine[0] = -0.08 * k; p.head[2] = 0.14 * k; p.winkL = k; p.browA = 0.2 * k; p.smile = 0.3;
+    },
+    rock: function (p, t) {                           // hands behind his back, rocking heel to toe, a slow look left and right
+      var r = Math.sin(t * 1.3);
+      p.footL[0] += 0.16 * Math.max(0, r) - 0.1 * Math.max(0, -r); p.footR[0] = p.footL[0]; p.pz = 0.02 * r;
+      arm(p, 'L', 0.4, -1.9, 0.12, 1.2); arm(p, 'R', 0.4, -1.9, 0.12, 1.2);
+      p.head[1] = 0.6 * Math.sin(t * 0.45); p.head[0] = -0.06; p.spine[0] = -0.06; p.browA = 0.18; p.browY = -0.2; p.smile = -0.3;
+    },
+    cap: function (p, t) {                            // pushes the cap back up, snaps to attention, peeks round, and it slides again
+      var k = dwell(t, 4.2, 0.6);
+      arm(p, 'R', lerp(-0.1, -1.6, k), -0.5, 0.25, lerp(0.3, 2.3, k)); arm(p, 'L', 0, 0, 0.06, 0.05);
+      p.spine[0] = -0.08; p.head[0] = lerp(0.05, -0.25, k); p.head[1] = 0.45 * Math.sin(t * 1.1) * (1 - k); p.browY = 0.8 * k; p.smile = 0.7;
+    }
+  };
+  ANIM.admire = function (p, t, g, f) { stand(p, t, g, f, 0.35); (ADMIRE[g.admire] || ADMIRE.gaze)(p, t, g, f); };
+
+  Fig.ANIMS = ['idle', 'admire', 'walk', 'run', 'sneak', 'reach', 'kneel', 'sit', 'caught', 'cheer'];
+
+  // ------------------------------------------------------------------ a figure in the world
+  var E = new T.Euler(), Q = new T.Quaternion(), QA = new T.Quaternion(), QB = new T.Quaternion(), QC = new T.Quaternion(), V = new T.Vector3(), VA = new T.Vector3(), VB = new T.Vector3();
+
+  function Figure(def, opts) {
+    opts = opts || {};
+    var tp = Fig.template(def), self = this, rest = tp.rest;
+    this.def = def; this.m = tp.m; this.template = tp; this.height = tp.m.H;
+    this.g = {}; Object.keys(GAIT).forEach(function (k) { self.g[k] = def.gait && def.gait[k] !== undefined ? def.gait[k] : GAIT[k]; });
+    this.seed = opts.seed === undefined ? Math.random() : opts.seed;
+    this.bones = {};
+    var list = BONES.map(function (n) { var bn = new T.Bone(); bn.name = n; self.bones[n] = bn; return bn; });
+    BONES.forEach(function (n) {
+      var p = PARENT[n], r = rest[n], bn = self.bones[n];
+      if (!p) { bn.position.set(r[0], r[1], r[2]); return; }
+      bn.position.set(r[0] - rest[p][0], r[1] - rest[p][1], r[2] - rest[p][2]); self.bones[p].add(bn);
+    });
+    this.bones.root.updateMatrixWorld(true);
+    this.skeleton = new T.Skeleton(list);
+    this.mesh = new T.SkinnedMesh(tp.geo, tp.mat); this.mesh.add(this.bones.root); this.mesh.bind(this.skeleton);
+    this.mesh.castShadow = true; this.mesh.boundingSphere = tp.geo.boundingSphere.clone();
+    this.root = new T.Group(); this.root.add(this.mesh);
+    if (opts.outline !== false) { this.ink = new T.SkinnedMesh(tp.geo, inkMaterial()); this.ink.bind(this.skeleton, this.mesh.bindMatrix); this.ink.boundingSphere = tp.geo.boundingSphere.clone(); this.root.add(this.ink); }
+    this.off = { thigh: new T.Vector3(tp.m.hipX, 0, 0), shin: new T.Vector3(0, -tp.m.thighLen, 0), foot: new T.Vector3(0, -tp.m.shinLen, 0) };
+    this.browRest = this.bones.browL.position.y;
+    this.pose = newPose(); this.q = POSED.map(function () { return new T.Quaternion(); }); this.qFrom = POSED.map(function () { return new T.Quaternion(); });
+    this.s = {}; this.sFrom = {}; SCAL.forEach(function (k) { self.s[k] = self.sFrom[k] = 0; });
+    this.anim = opts.anim || 'idle'; this.t = this.seed * 10; this.life = this.seed * 10; this.rate = 1; this.fade = 0; this.fadeT = 0; this.blinkAt = this.life + 1 + this.seed * 3;
+    this.dangles = Object.keys(tp.m.dangles).map(function (n) {
+      return { bone: self.bones[n], len: tp.m.dangles[n], ax: 0, az: 0, ox: 0, oz: 0, last: new T.Vector3(), vel: new T.Vector3(), acc: new T.Vector3(), init: false };
+    });
+    var st = 4 * tp.m.thighLen * 2 * Math.sin(this.g.stride) * 0.92;       // ground covered by one full cycle (two steps)
+    this.walkSpeed = st * this.g.cadence;
+    this.runSpeed = 4 * tp.m.thighLen * 2 * Math.sin(clamp(this.g.stride * 1.75, 0.6, 0.95)) * 1.05 * this.g.cadence * 1.5 * this.g.runCad;
+    this.update(0);
+  }
+  Figure.prototype.play = function (name, fade) {
+    if (name === this.anim || !ANIM[name]) return this;
+    for (var i = 0; i < POSED.length; i++) this.qFrom[i].copy(this.q[i]);
+    var self = this; SCAL.forEach(function (k) { self.sFrom[k] = self.s[k]; });
+    this.anim = name; this.fade = fade === undefined ? 0.3 : fade; this.fadeT = 0;
+    return this;
+  };
+  Figure.prototype.update = function (dt) {
+    dt = Math.min(dt, 0.1);
+    var p = this.pose, g = this.g, self = this, i, name, a, k = 1, s = this.s, bn = this.bones;
+    this.t += dt * this.rate; this.life += dt;
+    resetPose(p, g); p.winkL = 0;
+    ANIM[this.anim](p, this.t, g, this);
+    p.spine[0] += g.stoop * p.post; p.neck[0] += g.neck * p.post; p.head[0] += g.chin * p.post;
+    if (this.fade > 0) { this.fadeT += dt; k = smooth(this.fadeT / this.fade); if (k >= 1) this.fade = 0; }
+    for (i = 0; i < POSED.length; i++) {
+      name = POSED[i]; a = p[name]; E.set(a[0], a[1], a[2], ORDER[name] || 'XYZ'); Q.setFromEuler(E);
+      if (k < 1) Q.copy(QA.copy(this.qFrom[i]).slerp(Q, k));
+      this.q[i].copy(Q); bn[name].quaternion.copy(Q);
+    }
+    SCAL.forEach(function (n) { s[n] = k < 1 ? lerp(self.sFrom[n], p[n], k) : p[n]; });
+
+    // stand the lowest heel or toe on the floor
+    var low = 1e9, qh = this.q[0];
+    for (i = 0; i < 2; i++) {
+      var o = 11 + i * 3, sg = i ? -1 : 1;
+      QA.copy(qh).multiply(this.q[o]); QB.copy(QA).multiply(this.q[o + 1]); QC.copy(QB).multiply(this.q[o + 2]);
+      V.copy(this.off.thigh); V.x *= sg; V.applyQuaternion(qh);
+      V.add(VA.copy(this.off.shin).applyQuaternion(QA)).add(VA.copy(this.off.foot).applyQuaternion(QB));
+      low = Math.min(low, V.y + VA.set(0, -this.m.ankleY, -this.m.heel).applyQuaternion(QC).y, V.y + VB.set(0, -this.m.ankleY, this.m.toe).applyQuaternion(QC).y);
+    }
+    bn.hips.position.set(s.px, lerp(s.seat, -low, s.ground) + s.py, s.pz);
+
+    // face
+    if (this.life > this.blinkAt + 0.14) this.blinkAt = this.life + 1.8 + Math.random() * 3.5;
+    var bl = Math.max(s.blink, this.life > this.blinkAt ? Math.sin((this.life - this.blinkAt) / 0.14 * PI) : 0), ex = lerp(1, s.eye, 0.5);
+    bn.eyeL.scale.set(ex, Math.max(0.07, s.eye * (1 - Math.max(bl, p.winkL))), 1); bn.eyeR.scale.set(ex, Math.max(0.07, s.eye * (1 - bl)), 1);
+    bn.browL.position.y = bn.browR.position.y = this.browRest + s.browY * 0.011;
+    bn.browL.rotation.z = s.browA; bn.browR.rotation.z = -s.browA;
+    var arc = s.open > 0.6 ? 0.001 : 1;
+    bn.mouth.scale.set((1 - 0.4 * s.open) * arc, Math.max(0.1, Math.abs(s.smile)) * arc, arc); bn.mouth.rotation.z = s.smile < 0 ? PI : 0;
+    bn.mouthO.scale.setScalar(Math.max(0.001, s.open));
+
+    // hanging things: plumb, and swung by how their hook is thrown about
+    if (this.dangles.length && dt > 0) {
+      this.root.updateMatrixWorld(true);
+      this.root.getWorldQuaternion(QA);
+      this.dangles.forEach(function (d) {
+        d.bone.getWorldPosition(V);
+        if (!d.init) { d.last.copy(V); d.init = true; }
+        VA.copy(V).sub(d.last).divideScalar(dt); VB.copy(VA).sub(d.vel).divideScalar(dt); d.vel.copy(VA); d.last.copy(V);
+        d.acc.lerp(VB.clampLength(0, 40), 0.3);
+        VB.copy(d.acc).applyQuaternion(QB.copy(QA).invert());
+        var w2 = 9.8 / d.len * 2.2;
+        d.ox += (-w2 * d.ax - 5 * d.ox + VB.z / d.len) * dt; d.ax = clamp(d.ax + d.ox * dt, -1, 1);
+        d.oz += (-w2 * d.az - 5 * d.oz - VB.x / d.len) * dt; d.az = clamp(d.az + d.oz * dt, -1, 1);
+        d.bone.parent.getWorldQuaternion(QB);
+        d.bone.quaternion.copy(QB.invert()).multiply(QA).multiply(QC.setFromEuler(E.set(d.ax, 0, d.az, 'XYZ')));
+      });
+    }
+    return this;
+  };
+  Figure.prototype.dispose = function () { this.skeleton.dispose(); if (this.root.parent) this.root.parent.remove(this.root); };
+
+  Fig.create = function (def, opts) { return new Figure(def, opts); };
+  Fig.heightOf = function (def) { return Fig.template(def).m.H; };
+  Fig.setOutline = function (w) { uOutline.value = w; };
+})();
