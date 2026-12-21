@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.117.2', title: 'Boostball: a little sharper, a little less bright', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'On Pretty graphics the picture is a touch sharper: the edges of cars, the grass and the banners are crisper.',
+      'The whole stadium is slightly less bright, on Fast graphics too.']},
     {date: '2026-12-20', version: '2.117.1', title: 'Our games can now show up in Google search', kind: 'fix',
      items: [
       'Search for a game\'s name on Google and you can open it straight from the results.']},

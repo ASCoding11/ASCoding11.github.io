@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: a little sharper, a little less bright": "Boostball: un poco más nítido y un poco menos brillante",
+    "Boostball": "Boostball",
+    "On Pretty graphics the picture is a touch sharper: the edges of cars, the grass and the banners are crisper.": "Con los gráficos Lindo la imagen es un poco más nítida: los bordes de los coches, el césped y los carteles se ven más definidos.",
+    "The whole stadium is slightly less bright, on Fast graphics too.": "Todo el estadio es un poco menos brillante, también con los gráficos Rápido.",
     "Our games can now show up in Google search": "Nuestros juegos ya pueden aparecer en Google",
     "Search for a game's name on Google and you can open it straight from the results.": "Busca el nombre de un juego en Google y podrás abrirlo directamente desde los resultados.",
     "Bed Battles: classic block textures": "Bed Battles: texturas de bloques clásicas",
