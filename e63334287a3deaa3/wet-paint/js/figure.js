@@ -1,19 +1,20 @@
 /*
  * Wet Paint: figures (WP.Figure). Every character is modelled, painted and animated here, in code: no model files.
  *
- * THE LOOK (see the style brief at the top of ../index.html): tall, tapered people with long legs, small heads, bead
- * eyes set wide apart and a big nose, each built on one simple shape (bar, barrel, pear, box, wedge). Flat colour,
- * three bands of cel shading and a dark ink line round every part.
+ * THE LOOK (see the style brief at the top of ../index.html): flat colour, three bands of cel shading and a dark ink
+ * line round every part. Two kinds of body are built here: the game's round one (build.round: a big ball for the body
+ * and a smaller ball for the head, smoothed into one shell with no neck; see roundShape below) and the tall, tapered
+ * people of the saved museum models (a torso profile, a neck and a separate head).
  *
  * ONE CHARACTER = ONE SKINNED MESH (plus the same geometry again, inside out and a little fatter, for the ink line):
  * two draw calls, however many clothes, hats and bags it wears. buildTemplate() makes a character once from its entry
- * in cast.js (WP.CAST): the body from `build` (a torso profile, limb sizes, a head), the face from `face`, and the
+ * (the base body in basebody.js, the tall saved set in museummodels.js): the body from `build`, the face from `face`, and the
  * hair, hats and props from its `extras(X)` function, which gets the small modelling kit below. Colours go on a
  * 1024 x 1024 canvas (the atlas): plain parts point at a small swatch, the torso, arms, legs, head and skirt get a
  * region each that the character's `paint` functions draw stripes, buttons and pockets on. Every copy of a character
  * shares its template's geometry, texture and materials.
  *
- *   var f = WP.Figure.create(def)        def is an entry of WP.CAST
+ *   var f = WP.Figure.create(def)        def is a character's description
  *   scene.add(f.root)                    a Group: position = feet on the floor, rotation.y = facing (+Z at 0)
  *   f.play('walk')                       idle, admire, walk, run, sneak, reach, kneel, sit, caught, cheer (cross-fades)
  *   f.update(dt)                         once a frame
@@ -244,14 +245,65 @@
   }
 
   // ------------------------------------------------------------------ build a character once
+  // A round body (build.round) is body and head in one shell: a big ball below (radius `belly`), a smaller ball on top
+  // (radius `head`) sunk `sink` of its own height into the big one, and the two smoothed into each other (`blend`: 0 leaves
+  // the crease of two balls, 1 and more fills it in). No neck. The balls are true circles when the body's height h equals
+  // roundDims().H; a taller or shorter h stretches both. depth / headDepth = how deep each is for its width, fwd = how far
+  // the belly sticks out in front.
+  // roundDims(rd): where things sit, as fractions of the height (0 base .. 1 crown): tb / th the two centres, tj the join
+  function roundDims(rd) {
+    var H = 2 * rd.belly + 2 * rd.head * (1 - rd.sink), cb = rd.belly, ch = H - rd.head, D = Math.max(ch - cb, 1e-3);
+    var yj = cb + (D * D + rd.belly * rd.belly - rd.head * rd.head) / (2 * D);
+    return { H: H, cb: cb, ch: ch, tb: cb / H, th: ch / H, tj: clamp(yj / H, 0.2, 0.9),
+      k: Math.max(1e-4, Math.min((rd.blend || 0) * rd.head, ch - rd.head, H - 2 * rd.belly)) };      // the smoothing never reaches the base or the crown, so both stay closed
+  }
+  // roundShape(rd, t): [half width, half depth, forward shift] at t = 0 (its base) .. 1 (its crown)
+  function roundShape(rd, t) {
+    t = clamp(t, 0, 1);
+    var d = roundDims(rd), y = t * d.H, lo = 0, hi = Math.max(rd.belly, rd.head) + d.k, i, x, a, c, h;
+    for (i = 0; i < 22; i++) {            // the edge of the two balls' smooth union at this height, by halving
+      x = (lo + hi) / 2;
+      a = Math.sqrt(x * x + (y - d.cb) * (y - d.cb)) - rd.belly; c = Math.sqrt(x * x + (y - d.ch) * (y - d.ch)) - rd.head;
+      h = Math.max(d.k - Math.abs(a - c), 0) / d.k;
+      if (Math.min(a, c) - h * h * d.k / 4 < 0) lo = x; else hi = x;
+    }
+    x = (lo + hi) / 2;
+    var dep = lerp(rd.depth, rd.headDepth === undefined ? rd.depth : rd.headDepth, smooth((t - d.tb) / Math.max(d.th - d.tb, 1e-3)));
+    return [x, x * dep, (rd.fwd || 0) * Math.exp(-Math.pow((t - d.tb) / 0.3, 2))];
+  }
+  Fig.roundDims = roundDims;
+  // armCurve(len, a1, a2): the line of an arm at rest whose upper half leans out by a1 and whose forearm hangs at a2
+  // (radians from straight down), easing from one to the other through the elbow. Returns f(d) = [across, down (negative),
+  // angle there] for a point d metres along the arm from the shoulder.
+  function armCurve(len, a1, a2) {
+    var N = 48, L = len * 1.6, de = len * 0.5, w = len * 0.22, tab = [[0, 0]], i, a, x = 0, y = 0;
+    function ang(d) { return lerp(a1, a2, smooth((d - (de - w)) / (2 * w))); }
+    for (i = 1; i <= N; i++) { a = ang((i - 0.5) * L / N); x += Math.sin(a) * L / N; y -= Math.cos(a) * L / N; tab.push([x, y]); }
+    return function (d) {
+      if (d <= 0) return [d * Math.sin(a1), -d * Math.cos(a1), a1];
+      var f = Math.min(d, L) / L * N, i0 = Math.min(N - 1, Math.floor(f)), k = f - i0;
+      return [lerp(tab[i0][0], tab[i0 + 1][0], k), lerp(tab[i0][1], tab[i0 + 1][1], k), ang(d)];
+    };
+  }
+  Fig.armCurve = armCurve;
+  Fig.roundShape = roundShape;
   var TEMPLATES = {};
   Fig.template = function (def) { return TEMPLATES[def.id] || (TEMPLATES[def.id] = buildTemplate(def)); };
+  // forget(id): drop a built character and free its geometry, texture and material. Dispose its figures first.
+  Fig.forget = function (id) { var t = TEMPLATES[id]; if (!t) return; t.geo.dispose(); t.tex.dispose(); t.mat.dispose(); delete TEMPLATES[id]; };
 
   function buildTemplate(def) {
-    var b = def.build, f = def.face, col = def.colors, A = new Atlas(), parts = [], rest = {};
+    var b = def.build, f = def.face, col = def.colors, A = new Atlas(), parts = [], rest = {}, rd = b.round, rdBot = 0, rdD = rd && roundDims(rd);
+    function roundAt(y) { return roundShape(rd, (y - rdBot) / rd.h); }
+    if (rd) {             // stand-ins, so the rest of the builder finds the torso, neck and head it expects
+      rdBot = b.leg - (rd.drop === undefined ? 0.09 : rd.drop);
+      var rdTop = rdBot + rd.h, rdSh = rdBot + rd.h * (rd.shoulderT === undefined ? rdD.tj - 0.05 : rd.shoulderT), rdFace = rdBot + rd.h * (rd.faceT === undefined ? rdD.th : rd.faceT), rdF = roundAt(rdFace);
+      b = Object.assign({}, b, { torso: rdSh - b.leg, cap: 0, sq: rd.sq || 2, neck: [0, roundAt(rdSh)[0] * 0.8], head: { rx: rdF[0], ry: rdTop - rdFace, rz: rdF[1], z: rdF[2], sq: rd.sq || 2, taper: 0 } });
+    }
     var hipY = b.leg, shY = hipY + b.torso, capH = b.cap === undefined ? 0.05 : b.cap, crotch = 0.09;
-    var neckY = shY + capH, headY = neckY + b.neck[0], hd = b.head, hcy = headY + hd.ry * 0.82, hcz = hd.z === undefined ? 0.012 : hd.z;
+    var neckY = shY + capH, headY = neckY + b.neck[0], hd = b.head, hcy = rd ? rdFace : headY + hd.ry * 0.82, hcz = hd.z === undefined ? 0.012 : hd.z;
     var spineY = hipY + 0.28 * b.torso, chestY = hipY + 0.6 * b.torso;
+    if (rd) { spineY = rdBot + rd.h * rdD.tj * 0.46; chestY = rdBot + rd.h * rdD.tj * 0.72; neckY = rdBot + rd.h * (rdD.tj - 0.08); headY = rdBot + rd.h * (rdD.tj - 0.03); }
 
     function add(part, paint, bone, ow) {
       var i, uv = part.uv;
@@ -266,6 +318,7 @@
     // ---- torso: a profile of [t, half width, half depth, forward shift], t = 0 at the hips, 1 at the shoulders
     var shape = b.shape;
     function shapeAt(t) {
+      if (rd) return roundAt(hipY + t * b.torso);
       t = clamp(t, 0, 1);
       var i = 0; while (i < shape.length - 2 && shape[i + 1][0] < t) i++;
       var p0 = shape[Math.max(0, i - 1)], p1 = shape[i], p2 = shape[i + 1], p3 = shape[Math.min(shape.length - 1, i + 2)], dt = p2[0] - p1[0], k = (t - p1[0]) / dt, out = [];
@@ -282,46 +335,69 @@
       var d = 0.11 * b.torso, wc = smooth((y - (chestY - d)) / (2 * d)), ws = (1 - wc) * smooth((y - (spineY - d)) / (2 * d));
       return [BI.hips, 1 - wc - ws, BI.spine, ws, BI.chest, wc];
     }
-    var yBot = hipY - crotch, yTop = neckY, s0 = shapeAt(0), s1 = shapeAt(1), nr = b.neck[1], rings = [], j;
+    var yBot = rd ? rdBot : hipY - crotch, yTop = rd ? rdBot + rd.h : neckY, s0 = shapeAt(0), s1 = shapeAt(1), nr = b.neck[1], rings = [], j;
     function tv(y) { return (y - yBot) / (yTop - yBot); }
-    [[1, 1e-4, 1e-4], [0.93, 0.42, 0.5], [0.55, 0.82, 0.85], [0.25, 0.95, 0.96]].forEach(function (c) {
-      var y = hipY - crotch * c[0];
-      rings.push({ y: y, rx: s0[0] * c[1], rz: s0[1] * c[2], z: s0[2], sq: b.sq, v: tv(y), w: [BI.hips, 1] });
-    });
-    for (j = 0; j <= 14; j++) {
-      var tt = j / 14, s = shapeAt(tt), y = hipY + tt * b.torso;
-      rings.push({ y: y, rx: s[0], rz: s[1], z: s[2], sq: b.sq, v: tv(y), w: torsoW(y) });
-    }
-    [0.45, 0.8, 1].forEach(function (k) {          // the shoulders round over into the neck
-      var a = k * PI / 2, y = shY + capH * Math.sin(a), rr = nr * 1.12;
-      rings.push({ y: y, rx: rr + (s1[0] - rr) * Math.cos(a), rz: rr + (s1[1] - rr) * Math.cos(a), z: s1[2], sq: lerp(b.sq || 2, 2, k), v: tv(y), w: [BI.chest, 1] });
-    });
-    var rT = A.region(256, 192), PT = new Painter(A, rT);
-    PT.t = function (t) { return tv(hipY + t * b.torso); };
-    PT.x = function (x, t) { return 0.5 + Math.asin(clamp(x / shapeAt(t)[0], -1, 1)) / TAU; };      // u for a place x metres to the character's left of centre, on the front
-    PT.fill(col.top); PT.band(0, PT.t(b.waist === undefined ? 0.1 : b.waist), col.bottom);
-    if (def.paint && def.paint.torso) def.paint.torso.call(def, PT);
-    add(loft(rings, 24), rT);
-
-    // ---- neck and head
-    add(loft([
-      { y: neckY - 0.035, rx: nr * 1.05, rz: nr * 1.05, z: s1[2], w: [BI.chest, 1] },
-      { y: neckY + 0.005, rx: nr, rz: nr, z: s1[2], w: [BI.chest, 0.5, BI.neck, 0.5] },
-      { y: lerp(neckY, headY, 0.5), rx: nr * 0.96, rz: nr * 0.96, z: lerp(s1[2], hcz - 0.006, 0.5), w: [BI.neck, 1] },
-      { y: headY + 0.035, rx: nr, rz: nr, z: hcz - 0.006, w: [BI.head, 1] }
-    ], 10), col.neck || def.skin);
-
-    var n = hd.sq || 2;
+    var n = hd.sq || 2, rT, PT, rH, PH;
     function headC(y) { return selli(clamp((y - hcy) / hd.ry, -0.985, 0.985), n); }
-    function headRx(y) { var s = clamp((y - hcy) / hd.ry, -0.985, 0.985); return hd.rx * headC(y) * (1 - (hd.taper || 0) * s); }
-    function headPt(x, y) { return hcz + hd.rz * headC(y) * selli(x / headRx(y), n); }      // z of the face at (x, y)
-    var rH = A.region(128, 128), PH = new Painter(A, rH);
-    PH.at = function (x, y) { return [0.5 + Math.asin(clamp(x / headRx(y), -1, 1)) / TAU, ((y - hcy) / hd.ry + 1) / 2]; };
-    PH.fill(def.skin);
+    function headRx(y) { if (rd) return roundAt(y)[0]; var s = clamp((y - hcy) / hd.ry, -0.985, 0.985); return hd.rx * headC(y) * (1 - (hd.taper || 0) * s); }
+    function headPt(x, y) { if (rd) return torsoPt(x, y); return hcz + hd.rz * headC(y) * selli(x / headRx(y), n); }      // z of the face at (x, y)
     var eyeY = hcy + f.eyeY, eyeX = f.eyeX;
+    if (rd) {
+      // ---- the round body: one shell from the base to the crown, with extra rings where the head meets the body.
+      // hips below, the middle on spine and chest, everything above the join on the head
+      var tRing = [], tq;
+      for (j = 0; j <= 30; j++) tRing.push((1 - Math.cos(PI * j / 30)) / 2);
+      for (j = 0; j <= 8; j++) tRing.push(clamp(rdD.tj - 0.09 + j * 0.0225, 0.01, 0.99));
+      tRing.sort(function (p, q) { return p - q; });
+      for (j = 0, tq = -1; j < tRing.length; j++) {
+        var te = tRing[j]; if (te - tq < 0.008 && te < 1) continue; tq = te;
+        var ye = rdBot + te * rd.h, se = roundAt(ye);
+        var wh = smooth((te - (rdD.tj - 0.11)) / 0.2), wc = (1 - wh) * smooth((te - rdD.tj * 0.52) / 0.16), wsp = (1 - wh - wc) * smooth((te - rdD.tj * 0.22) / 0.16);
+        rings.push({ y: ye, rx: Math.max(se[0], 1e-4), rz: Math.max(se[1], 1e-4), z: se[2], sq: b.sq, v: te, w: [BI.hips, 1 - wh - wc - wsp, BI.spine, wsp, BI.chest, wc, BI.head, wh] });
+      }
+      rT = rH = A.region(384, 256); PT = PH = new Painter(A, rT);
+      PT.t = function (t) { return tv(hipY + t * b.torso); };
+      PT.y = function (y) { return tv(y); };                                    // v for a height in metres
+      PT.x = function (x, t) { return 0.5 + Math.asin(clamp(x / shapeAt(t)[0], -1, 1)) / TAU; };
+      PT.at = function (x, y) { return [0.5 + Math.asin(clamp(x / roundAt(y)[0], -1, 1)) / TAU, tv(y)]; };
+      PT.fill(col.top); PT.band(0, tv(rdBot + rd.h * (b.waist === undefined ? rdD.tb * 0.85 : b.waist)), col.bottom);
+      PT.band(tv(rdBot + rd.h * (b.collar === undefined ? rdD.tj : b.collar)), 1, def.skin);              // above the join it is all head
+      if (def.paint && def.paint.torso) def.paint.torso.call(def, PT);
+    } else {
+      [[1, 1e-4, 1e-4], [0.93, 0.42, 0.5], [0.55, 0.82, 0.85], [0.25, 0.95, 0.96]].forEach(function (c) {
+        var y = hipY - crotch * c[0];
+        rings.push({ y: y, rx: s0[0] * c[1], rz: s0[1] * c[2], z: s0[2], sq: b.sq, v: tv(y), w: [BI.hips, 1] });
+      });
+      for (j = 0; j <= 14; j++) {
+        var tt = j / 14, s = shapeAt(tt), y = hipY + tt * b.torso;
+        rings.push({ y: y, rx: s[0], rz: s[1], z: s[2], sq: b.sq, v: tv(y), w: torsoW(y) });
+      }
+      [0.45, 0.8, 1].forEach(function (k) {          // the shoulders round over into the neck
+        var a = k * PI / 2, y = shY + capH * Math.sin(a), rr = nr * 1.12;
+        rings.push({ y: y, rx: rr + (s1[0] - rr) * Math.cos(a), rz: rr + (s1[1] - rr) * Math.cos(a), z: s1[2], sq: lerp(b.sq || 2, 2, k), v: tv(y), w: [BI.chest, 1] });
+      });
+      rT = A.region(256, 192); PT = new Painter(A, rT);
+      PT.t = function (t) { return tv(hipY + t * b.torso); };
+      PT.x = function (x, t) { return 0.5 + Math.asin(clamp(x / shapeAt(t)[0], -1, 1)) / TAU; };      // u for a place x metres to the character's left of centre, on the front
+      PT.fill(col.top); PT.band(0, PT.t(b.waist === undefined ? 0.1 : b.waist), col.bottom);
+      if (def.paint && def.paint.torso) def.paint.torso.call(def, PT);
+      add(loft(rings, 24), rT);
+
+      // ---- neck and head
+      add(loft([
+        { y: neckY - 0.035, rx: nr * 1.05, rz: nr * 1.05, z: s1[2], w: [BI.chest, 1] },
+        { y: neckY + 0.005, rx: nr, rz: nr, z: s1[2], w: [BI.chest, 0.5, BI.neck, 0.5] },
+        { y: lerp(neckY, headY, 0.5), rx: nr * 0.96, rz: nr * 0.96, z: lerp(s1[2], hcz - 0.006, 0.5), w: [BI.neck, 1] },
+        { y: headY + 0.035, rx: nr, rz: nr, z: hcz - 0.006, w: [BI.head, 1] }
+      ], 10), col.neck || def.skin);
+
+      rH = A.region(128, 128); PH = new Painter(A, rH);
+      PH.at = function (x, y) { return [0.5 + Math.asin(clamp(x / headRx(y), -1, 1)) / TAU, ((y - hcy) / hd.ry + 1) / 2]; };
+      PH.fill(def.skin);
+    }
     if (f.blush) [1, -1].forEach(function (k) { var q = PH.at(k * (eyeX + 0.014), eyeY - 0.042); PH.dot(q[0], q[1], 11, f.blush, true); });
     if (def.paint && def.paint.head) def.paint.head.call(def, PH, { eyeX: eyeX, eyeY: eyeY });
-    add(xf(ball({ rx: hd.rx, ry: hd.ry, rz: hd.rz, sq: hd.sq, taper: hd.taper, rings: 14, segs: 20 }), { p: [0, hcy, hcz] }), rH, 'head');
+    if (rd) add(loft(rings, 28), rT); else add(xf(ball({ rx: hd.rx, ry: hd.ry, rz: hd.rz, sq: hd.sq, taper: hd.taper, rings: 14, segs: 20 }), { p: [0, hcy, hcz] }), rH, 'head');
 
     // ---- face: bead eyes, brows, nose, mouth, ears
     var er = f.eyeR || 1, eyeZ = headPt(eyeX, eyeY), eyeTurn = Math.asin(clamp(eyeX / headRx(eyeY), -1, 1)) * 0.8, ink = def.ink || INK;
@@ -377,10 +453,16 @@
     PA.s = function (k) { return 1 - k * ar.len / (ar.len + aext); };       // k = fraction of the arm down from the shoulder
     PA.fill(def.skin); PA.band(PA.s(sleeve), 1, col.sleeve || col.top);
     if (def.paint && def.paint.arm) def.paint.arm.call(def, PA);
-    sym(limb({ x: shx, z: shz, y1: shy, yj: ye, y0: yw, r: [ar.r0, lerp(ar.r0, ar.r1, 0.6), ar.r1], cover: sleeve, cloth: ar.cuff || 0.006, flare: ar.flare, ext: aext, upper: BI.armL, lower: BI.foreL }), rA);
+    // The arm need not rest straight down: the upper arm can lean out from the shoulder by `tilt` and the forearm hang at
+    // `hang` (radians from straight down; hang defaults to tilt), curving through the elbow, so the arm lies round a body
+    // that is wider lower down. Every pose then starts from there.
+    var tl = ar.tilt || 0, tl2 = ar.hang === undefined ? tl : ar.hang, bendArm = armCurve(ar.len, tl, tl2);
+    function out(q) { var c = bendArm(shy - q[1]), ox = q[0] - shx; return [shx + c[0] + ox * Math.cos(c[2]), shy + c[1] + ox * Math.sin(c[2]), q[2]]; }
+    function lean(part) { return tl || tl2 ? warp(part, function (x, y, z) { return out([x, y, z]); }) : part; }
+    sym(lean(limb({ x: shx, z: shz, y1: shy, yj: ye, y0: yw, r: [ar.r0, lerp(ar.r0, ar.r1, 0.6), ar.r1], cover: sleeve, cloth: ar.cuff || 0.006, flare: ar.flare, ext: aext, upper: BI.armL, lower: BI.foreL })), rA);
     var hs = b.hand || 1, handCol = col.hand || def.skin;
-    sym(xf(ball({ rx: 0.023 * hs, ry: 0.05 * hs, rz: 0.037 * hs, rings: 7, segs: 10 }), { p: [shx, yw - 0.034 * hs, shz + 0.004] }), handCol, 'handL');
-    sym(xf(ball({ rx: 0.0115 * hs, ry: 0.022 * hs, rz: 0.0125 * hs, rings: 5, segs: 8 }), { p: [shx - 0.005, yw - 0.02 * hs, shz + 0.036 * hs], r: [0.55, 0, 0] }), handCol, 'handL');
+    sym(lean(xf(ball({ rx: 0.023 * hs, ry: 0.05 * hs, rz: 0.037 * hs, rings: 7, segs: 10 }), { p: [shx, yw - 0.034 * hs, shz + 0.004] })), handCol, 'handL');
+    sym(lean(xf(ball({ rx: 0.0115 * hs, ry: 0.022 * hs, rz: 0.0125 * hs, rings: 5, segs: 8 }), { p: [shx - 0.005, yw - 0.02 * hs, shz + 0.036 * hs], r: [0.55, 0, 0] })), handCol, 'handL');
 
     var hx = b.hipGap, ya = b.ankle || 0.075, yk = ya + (hipY - ya) * 0.52;
     var rL = A.region(64, 160), PL = new Painter(A, rL);
@@ -417,10 +499,10 @@
 
     // ---- resting places of the bones
     rest.root = [0, 0, 0]; rest.hips = [0, hipY, 0]; rest.spine = [0, spineY, 0]; rest.chest = [0, chestY, 0]; rest.neck = [0, neckY, s1[2]]; rest.head = [0, headY, hcz - 0.006];
-    rest.armL = [shx, shy, shz]; rest.foreL = [shx, ye, shz]; rest.handL = [shx, yw, shz];
+    rest.armL = [shx, shy, shz]; rest.foreL = out([shx, ye, shz]); rest.handL = out([shx, yw, shz]);
     rest.thighL = [hx, hipY, 0]; rest.shinL = [hx, yk, 0]; rest.footL = [hx, ya, 0];
     ['arm', 'fore', 'hand', 'thigh', 'shin', 'foot'].forEach(function (k) { var l = rest[k + 'L']; rest[k + 'R'] = [-l[0], l[1], l[2]]; });
-    rest.tail = [0, hcy, hcz - hd.rz]; rest.dangle = [0, neckY - 0.02, s1[2] + s1[1]]; rest.bag = [shx, lerp(ye, yw, 0.55), shz];
+    rest.tail = [0, hcy, hcz - hd.rz]; rest.dangle = [0, neckY - 0.02, s1[2] + s1[1]]; rest.bag = out([shx, lerp(ye, yw, 0.55), shz]);
 
     var m = { hipY: hipY, shY: shY, neckY: neckY, headY: headY, H: hcy + hd.ry, spineY: spineY, chestY: chestY, torso: b.torso,
       head: { cx: 0, cy: hcy, cz: hcz, rx: hd.rx, ry: hd.ry, rz: hd.rz }, sh: { x: shx, y: shy, z: shz }, elbowY: ye, wristY: yw, neckR: nr,
@@ -433,6 +515,16 @@
       // a shell that hugs the skull: hair, a beanie, a bandana. front/back/side set the edge (-1 chin .. 1 crown), band keeps only a strip
       shell: function (o) {
         var sc = o.scale || 1.05, e = 2 / n, nrg = o.rings || 9, segs = o.segs || 20, part = newPart();
+        if (rd) {       // on a round body the cap follows the head's own top: -1 .. 1 run from as far below the face as the crown is above it
+          var topY = rdBot + rd.h;
+          for (var jj = 0; jj <= nrg; jj++) for (var ii = 0; ii <= segs; ii++) {
+            var uu = ii / segs, ang = (uu - 0.5) * TAU, l0 = o.line ? o.line(ang) : lerp(o.front, o.back, (1 - Math.cos(ang)) / 2) + (o.side || 0) * Math.pow(Math.sin(ang), 2);
+            var l1 = o.band ? Math.min(1, l0 + o.band) : 1, lv = lerp(l0, l1, Math.sin(jj / nrg * PI / 2)), yy = Math.min(hcy + lv * hd.ry, topY - 1e-4), q = roundAt(yy);
+            part.pos.push(spow(Math.sin(ang), e) * q[0] * sc, hcy + (yy - hcy) * sc, q[2] + spow(Math.cos(ang), e) * q[1] * sc);
+            part.uv.push(uu, jj / nrg); part.skin.push(null);
+          }
+          return grid(part, nrg + 1, segs + 1);
+        }
         function lat(y) { return Math.asin(clamp(spow(clamp(y, -1, 1), 1 / e), -1, 1)); }
         for (var j = 0; j <= nrg; j++) for (var i = 0; i <= segs; i++) {
           var u = i / segs, th = (u - 0.5) * TAU, y0 = o.line ? o.line(th) : lerp(o.front, o.back, (1 - Math.cos(th)) / 2) + (o.side || 0) * Math.pow(Math.sin(th), 2);
