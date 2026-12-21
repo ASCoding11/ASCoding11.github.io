@@ -344,6 +344,7 @@
    *   socks   { c, h: 0..1 up the shin }     shoes { c, sole, trim, high }     gloves  colour     bands  [left, right] wrist colours
    *   sleeve  [left, right] colours of a tight arm sleeve            legs [left, right] colours of tight leg sleeves
    *   map     a kit texture: see MK.kit         mat  a material to share (else one is made)
+   *   torso   (rings) => { ... } changes the ten rings of the body, hips to neck, before the shirt goes on it (shoulder pads)
    *   extra   (add, J) => { add(geometry, bone name) } for anything else: pads, bags, hats (in metres, standing pose)
    */
   const BN = ['hips', 'spine', 'chest', 'neck', 'head', 'shL', 'elL', 'haL', 'shR', 'elR', 'haR', 'thL', 'knL', 'ftL', 'thR', 'knR', 'ftR'];
@@ -437,6 +438,7 @@
       { y: 0.505, w: 0.088 * hp, f: 0.056 * hp, b: 0.066 * hp, n: 2.3 }, { y: 0.545, w: 0.091 * hp, f: 0.057 * hp, b: 0.064 * hp, n: 2.3 }, { y: 0.60, w: 0.077 * wa, f: 0.054 * wa, b: 0.048 * wa, n: 2.3 },
       { y: 0.655, w: 0.083 * (wa + c) / 2, f: 0.060 * (wa + c) / 2, b: 0.052 * c, n: 2.4 }, { y: 0.715, w: 0.095 * c, f: 0.068 * c, b: 0.057 * c, n: 2.6 }, { y: 0.765, w: 0.099 * c * (0.5 + 0.5 * s), f: 0.065 * c, b: 0.060 * c, n: 2.6 },
       { y: 0.802, w: 0.0925 * s, f: 0.051 * c, b: 0.056 * c, n: 2.3 }, { y: 0.826, w: 0.070 * s, f: 0.040, b: 0.047, n: 2.1 }, { y: 0.846, w: 0.046 * s, f: 0.033, b: 0.040 }, { y: 0.862, w: 0.036 * b.neck, f: 0.030 * b.neck, b: 0.036 * b.neck }];
+    if (o.torso) o.torso(torso); // reshape the body under the shirt: shoulder pads, a big belly, armour
     const tuck = top.tuck == null ? top.kind === 'tank' || bot.kind === 'shorts' : top.tuck, hem = (i) => cl * (tuck ? 1 : i === 0 ? 1.13 : i === 1 ? 1.10 : i === 2 ? 1.08 : 1);
     const wide = torso.map((r, i) => Object.assign({}, r, { w: r.w * hem(i), f: r.f * hem(i), b: r.b * hem(i) })); if (!tuck) wide[0].y = 0.487;
     const wTorso = (x, y) => {
@@ -624,9 +626,57 @@
    * drop the resolution a long way, half of them are left out.
    * seats: [{ x, y, z, ry, s }], y = the seat. opts: shirts (colours, repeated ones are more common), stand (they stand),
    * near (rounder, for the front rows), more (material settings, such as color to dim them), rand (a 0..1 function)
+   * far: true draws each fan as a little picture on two triangles that turns to the camera: use it for stands more than about
+   * 25 m away, where thousands of fans cost less than a hundred modelled ones. Their y is the seat too.
    */
+  let farTex = null;
+  function farCrowd(seats, o) {
+    // four pictures of one fan, seen from the front: sitting, leaning, clapping, both arms up. Red marks the shirt, green
+    // the skin, blue the hair and legs, each as light as that part should be, so every fan can be coloured one by one.
+    if (!farTex) {
+      const c = document.createElement('canvas'), W = 64, Hh = 96; c.width = W * 4; c.height = Hh; const g = c.getContext('2d');
+      const el = (x, y, rx, ry, col, r) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, r || 0, 0, TAU); g.fill(); };
+      const limb = (p, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); };
+      for (let k = 0; k < 4; k++) {
+        g.save(); g.translate(W * k, 0); const x = 32 + (k === 1 ? 3 : 0), y = 34;
+        limb([[24, 80], [23, 92]], 12, '#0000a0'); limb([[40, 80], [41, 92]], 12, '#0000a0');
+        g.fillStyle = '#d00000'; g.beginPath(); g.moveTo(x - 15, y + 20); g.quadraticCurveTo(x, y + 9, x + 15, y + 20); g.lineTo(46, 80); g.lineTo(18, 80); g.closePath(); g.fill();
+        g.fillStyle = 'rgba(255,0,0,.8)'; g.beginPath(); g.moveTo(x - 13, y + 19); g.quadraticCurveTo(x, y + 9, x + 13, y + 19); g.lineTo(x + 7, y + 34); g.lineTo(x - 9, y + 36); g.closePath(); g.fill();
+        const arm = (s) => { const X = (v) => x + s * v; if (k < 2) { limb([[X(15), y + 23], [X(19), y + 38], [X(8), y + 46]], 7, '#b00000'); el(X(6), y + 46, 4, 3.6, '#00d000'); } else if (k === 2) { limb([[X(15), y + 23], [X(18), y + 34], [X(5), y + 26]], 7, '#b80000'); el(X(3), y + 24, 4, 5, '#00e000'); } else { limb([[X(15), y + 22], [X(22), y + 6], [X(19), y - 14]], 7, '#c80000'); el(X(19), y - 20, 4.4, 5, '#00e800'); } };
+        arm(1); arm(-1); limb([[x, y + 14], [x, y + 8]], 8, '#00b000'); el(x, y, 8.6, 10.6, '#00e000'); el(x - 2, y + 1, 5, 7, '#00ff00');
+        g.fillStyle = '#0000ff'; g.beginPath(); g.ellipse(x, y - 3, 9.4, 9.6, 0, PI * 0.96, PI * 2.04); g.closePath(); g.fill(); g.restore();
+      }
+      farTex = new T.CanvasTexture(c); farTex.generateMipmaps = true; farTex.minFilter = T.LinearMipmapLinearFilter; farTex.anisotropy = 4;
+    }
+    const R = o.rand || Math.random, n = seats.length, G = new T.PlaneGeometry(1, 1), uni = { uT: { value: 0 }, uC: { value: 0 } };
+    seats = seats.slice(); for (let i = n - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)), t = seats[i]; seats[i] = seats[j]; seats[j] = t; }
+    const shirts = o.shirts || ['#c64b3b', '#3c66c4', '#e2b04c', '#e7dfe9', '#2a9b96', '#4d4456'], skins = ['#8d5a3b', '#c68a62', '#5e3a26', '#e0b08c', '#a86f4a', '#f0c8a4'];
+    const sh = new Float32Array(n * 3), sk = new Float32Array(n * 3), who = new Float32Array(n * 2), mat = new T.MeshBasicMaterial(Object.assign({ map: farTex, alphaTest: 0.45 }, o.more));
+    mat.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, uni);
+      s.vertexShader = 'attribute vec3 aShirt;\nattribute vec3 aSkin;\nattribute vec2 aWho;\nuniform float uT;\nuniform float uC;\nvarying vec3 vShirt;\nvarying vec3 vSkin;\nvarying vec2 vFar;\n' + s.vertexShader.replace('#include <begin_vertex>', `
+ float ex = clamp(uC * 1.6 - aWho.y * 0.6, 0.0, 1.0), beat = uT * (4.0 + 3.0 * aWho.y) + aWho.x * 6.2832;
+ float fr = ex > 0.45 ? 3.0 : ex > 0.12 ? 2.0 + floor(fract(beat * 0.35) + 0.5) : fract(uT * 0.05 + aWho.x) > 0.8 ? 2.0 : floor(aWho.y * 2.0);
+ vFar = vec2((uv.x + fr) * 0.25, uv.y); vShirt = aShirt; vSkin = aSkin;
+ vec3 mid = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz, toC = cameraPosition - mid; vec2 rt = normalize(vec2(toC.z, -toC.x) + vec2(1e-5, 0.0));
+ float px = position.x * (aWho.x > 0.5 ? 0.74 : -0.74);
+ vec3 transformed = vec3(rt.x * px, position.y * 1.1 + 0.42 + ex * abs(sin(beat)) * 0.24, rt.y * px);`);
+      s.fragmentShader = 'varying vec3 vShirt;\nvarying vec3 vSkin;\nvarying vec2 vFar;\n' + s.fragmentShader.replace('#include <map_fragment>', ' vec4 ft = texture2D(map, vFar); diffuseColor.a *= ft.a; diffuseColor.rgb *= (vShirt * ft.r * ft.r + vSkin * ft.g * ft.g + vec3(0.035, 0.03, 0.045) * ft.b) * (0.55 + 0.45 * smoothstep(0.1, 0.75, vFar.y));');
+    };
+    mat.customProgramCacheKey = () => 'mkfar1'; mat.side = T.DoubleSide;
+    const mesh = new T.InstancedMesh(G, mat, n), D = new T.Matrix4();
+    seats.forEach((p, i) => { const k = (p.s || 1) * (0.92 + R() * 0.16), b = 0.7 + R() * 0.45; D.makeScale(k, k, k); D.setPosition(p.x, p.y, p.z); mesh.setMatrixAt(i, D); const a = MK.rgb(shirts[Math.floor(R() * shirts.length)]), c = MK.rgb(skins[Math.floor(R() * skins.length)]); for (let j = 0; j < 3; j++) { sh[i * 3 + j] = a[j] * b; sk[i * 3 + j] = c[j]; } who[i * 2] = R(); who[i * 2 + 1] = R(); });
+    G.setAttribute('aShirt', new T.InstancedBufferAttribute(sh, 3)); G.setAttribute('aSkin', new T.InstancedBufferAttribute(sk, 3)); G.setAttribute('aWho', new T.InstancedBufferAttribute(who, 2));
+    mesh.instanceMatrix.needsUpdate = true; mesh.frustumCulled = false;
+    return crowdKit(mesh, uni, n, n * 2);
+  }
+  function crowdKit(mesh, uni, n, tris) {
+    let want = 0;
+    return { mesh, tris, cheer(k) { want = Math.max(want, k); }, tick(dt) { uni.uT.value += dt; uni.uC.value += (Math.min(1, want) - uni.uC.value) * Math.min(1, dt * 5); want = Math.max(0, want - dt * 0.45); if (window.AutoRes && AutoRes.scale <= 0.7) mesh.count = Math.ceil(n / 2); } };
+  }
   MK.crowd = function (seats, o) {
-    o = o || {}; const R = o.rand || Math.random, L = [], part = (g, p, arm) => { const n = g.attributes.position.count, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { a[i * 2] = p; a[i * 2 + 1] = arm; } g.setAttribute('part', new T.BufferAttribute(a, 2)); L.push(g); };
+    o = o || {}; if (o.far) return farCrowd(seats, o);
+    const R = o.rand || Math.random, L = [], part = (g, p, arm) => { const n = g.attributes.position.count, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { a[i * 2] = p; a[i * 2 + 1] = arm; } g.setAttribute('part', new T.BufferAttribute(a, 2)); L.push(g); };
     const near = o.near ? 1 : 0, sg6 = near ? 7 : 5;
     part(MK.loft([{ y: 0.0, w: 0.17, f: 0.12 }].concat(near ? [{ y: 0.30, w: 0.19, f: 0.125 }] : []).concat([{ y: 0.47, w: 0.20, f: 0.105 }, { y: 0.56, w: 0.07, f: 0.06 }]), { seg: sg6, sub: 1, cap: 'none' }), 0, 0);
     part(MK.at(MK.blob(sg6, near ? 5 : 3, (d) => [d[0] * 0.095, d[1] * 0.125, d[2] * 0.105]), 0, 0.69, 0.01), 1, 0); part(MK.at(MK.blob(sg6, near ? 4 : 3, (d) => [d[0] * 0.106, Math.max(d[1], -0.12) * 0.112, d[2] * 0.110]), 0, 0.738, -0.018), 2, 0);
@@ -658,7 +708,7 @@
     });
     G.setAttribute('aShirt', new T.InstancedBufferAttribute(sh, 3)); G.setAttribute('aSkin', new T.InstancedBufferAttribute(sk, 3)); G.setAttribute('aWho', new T.InstancedBufferAttribute(who, 2));
     mesh.instanceMatrix.needsUpdate = true; mesh.frustumCulled = false;
-    let want = 0; return { mesh, tris: ni / 3 * n, cheer(k) { want = Math.max(want, k); }, tick(dt) { uni.uT.value += dt; uni.uC.value += (Math.min(1, want) - uni.uC.value) * Math.min(1, dt * 5); want = Math.max(0, want - dt * 0.45); if (window.AutoRes && AutoRes.scale <= 0.7) mesh.count = Math.ceil(n / 2); } };
+    return crowdKit(mesh, uni, n, ni / 3 * n);
   };
 
   window.MK = MK;
