@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.122', title: 'Rampline: new cars and scenery', kind: 'feature',
+     cover: 'Redesigned cars and tracks', tags: ['Rampline'], items: [
+      'All three cars are rebuilt: Pebble is a proper little hatchback, Dart a winged hypercar, and Hopper an open buggy with a roll cage, big springs and a driver in a helmet',
+      'Your paint, stripes, two-tone and rims all carry over, and the paint now shines',
+      'New pine trees, boulders, ridged hills and puffy clouds on every track, with snow on the pines in Snowy pass',
+      'The driving is exactly the same, so every best time and ghost still counts']},
     {date: '2026-12-21', version: '2.121', title: 'Pitchside: new players and packed stands', kind: 'feature',
      cover: 'New players, packed stands', tags: ['Pitchside'], items: [
       'All six clubs get redrawn players in proper soccer kit: a pattern for each club, a crest, numbers, long socks and bright boots.',
