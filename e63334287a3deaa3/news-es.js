@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak: new players and a packed arena": "Fastbreak: jugadores nuevos y un estadio lleno",
+    "New players, packed arena": "Jugadores nuevos, estadio lleno",
+    "Fastbreak": "Fastbreak",
+    "Every player looks like a real person now, with their own face, hair, number and team kit.": "Cada jugador parece ahora una persona de verdad, con su cara, su pelo, su número y el uniforme de su equipo.",
+    "New moves: a low guard stance, crossover dribbles, jump shots with a follow-through, and one-handed dunks.": "Movimientos nuevos: defensa agachada, cambios de mano, tiros en salto con la muñeca extendida y mates a una mano.",
+    "The stands are full of fans who jump up when you score.": "Las gradas están llenas de aficionados que saltan cuando anotas.",
+    "New hoops, glass backboards, rails and scrolling light boards all the way round the court.": "Canastas nuevas, tableros de cristal, barandas y paneles de luz en movimiento alrededor de la cancha.",
     "Deepword: 300,000 more answers count": "Deepword: 300.000 respuestas más cuentan",
     "Even more answers": "Aún más respuestas",
     "Deepword": "Deepword",

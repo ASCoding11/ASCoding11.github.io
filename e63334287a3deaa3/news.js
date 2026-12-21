@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.119', title: 'Fastbreak: new players and a packed arena', kind: 'feature',
+     cover: 'New players, packed arena', tags: ['Fastbreak'], items: [
+      'Every player looks like a real person now, with their own face, hair, number and team kit.',
+      'New moves: a low guard stance, crossover dribbles, jump shots with a follow-through, and one-handed dunks.',
+      'The stands are full of fans who jump up when you score.',
+      'New hoops, glass backboards, rails and scrolling light boards all the way round the court.']},
     {date: '2026-12-21', version: '2.118', title: 'Deepword: 300,000 more answers count', kind: 'feature',
      cover: 'Even more answers', tags: ['Deepword'], items: [
       'Over 300,000 more right answers across 560 prompts, from rare sports and salad dressings to rainforest animals.',
