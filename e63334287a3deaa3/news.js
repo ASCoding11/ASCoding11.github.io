@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.120', title: 'Blitzline: new players and a full stadium', kind: 'feature',
+     cover: 'New players, packed stadium', tags: ['Blitzline'], items: [
+      'Every player now wears real football kit: shoulder pads, a face mask, cleats and a helmet painted with the team\'s own badge.',
+      'Quarterbacks drop back with the ball by their ear, receivers\' hands go to the ball, and linemen lock onto each other\'s pads.',
+      'Two decks of fans all the way round the field stand up and wave after a big play.',
+      'Benches, teammates and staff line both sidelines in team colors.']},
     {date: '2026-12-21', version: '2.119', title: 'Fastbreak: new players and a packed arena', kind: 'feature',
      cover: 'New players, packed arena', tags: ['Fastbreak'], items: [
       'Every player looks like a real person now, with their own face, hair, number and team kit.',
