@@ -21,19 +21,23 @@ window.WP_PREVIEW = true;
 </script>
 <!--
   WET PAINT (working title). A museum heist: thieves hide in a crowd of visitors, guards try to tell who is who.
-  THIS PAGE: the base body. Everyone in the game is one round body, a big ball with a smaller ball for a head smoothed
-  into it (js/basebody.js, built by js/figure.js); the page
-  shows it from four sides with sliders for its shape, so the shape can be agreed before any character is dressed.
-  The game itself is not built yet. The first, tall cast is kept as a saved set on museummodels.html.
+  THIS PAGE: the museum. The whole building to walk around: twelve public rooms, the staff rooms behind them, the
+  forecourt and the loading yard (js/map.js is the plan, js/world.js builds it, js/props.js furnishes it, js/art.js
+  paints every picture, js/museum.js is the player, camera, controls and map). There is no game yet: no visitors,
+  guards or goals. The body the player walks as is tuned on basebody.html; the first, tall cast is kept on
+  museummodels.html.
 
-  STYLE BRIEF
+  STYLE BRIEF (for every page of the game)
   1. Mood: hushed, sly, playful.
-  2. Palette: warm plaster and paper for the room (--paper, --wall, --floor); ink (--ink) for line and type; brass
-     (--brass) as the accent; oxblood (--ox) is the danger colour, kept for the guards. The unpainted base body is
-     modelling-clay grey (WP.BASE.CLAY), so nothing but its shape shows.
-  3. Shape language: round. A big ball for the body and a smaller one for the head, smoothed into one, no neck, stubby arms and legs, soft ends; the UI uses the same
-     soft corners.
-  4. Lighting: cel-shaded, three flat bands from one warm key light, with a dark ink line round every part.
+  2. Palette: warm plaster and paper (--paper, --wall, --floor); ink (--ink) for line and type; brass (--brass) as
+     the accent; oxblood (--ox) is the danger colour, kept for the guards and for staff-only signs. Each gallery has
+     one wall colour of its own, so a room is known at a glance (WP.MAP.PAL in js/map.js names every building
+     colour; the pictures use the paint-box in js/art.js, the furniture the one in js/props.js). The unpainted base
+     body is modelling-clay grey (WP.BASE.CLAY).
+  3. Shape language: round. A big ball for the body and a smaller one for the head, smoothed into one; furniture has
+     soft, chunky proportions to match; the UI uses the same soft corners.
+  4. Lighting: cel-shaded, three flat bands from one warm key light, with a dark ink line round every part. Walls and
+     floors are flat colour with painted-in shade where they meet.
   5. Realism: stylized.
   6. Type: DM Serif Display for names and titles, like a museum label; DM Sans for everything else.
 -->
@@ -48,199 +52,41 @@ window.WP_PREVIEW = true;
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="wp.css">
 </head>
-<body class="base">
-<canvas id="gl" aria-label="The base body, seen from several sides"></canvas>
-<header id="top">
-  <div class="mark"><b data-noi18n>Wet Paint</b><span>The base body</span></div>
-  <div id="lang" data-lang-toggle></div>
+<body class="museum">
+<canvas id="gl" aria-label="The museum, seen from above"></canvas>
+<header id="hud">
+  <div id="plate" data-noi18n><span id="plateNo"></span><b id="roomName"></b></div>
+  <button type="button" id="mini" aria-label="Open the map" data-no-ad-refresh><canvas id="miniC"></canvas><span>Map</span></button>
 </header>
-<div id="tags" aria-hidden="true"></div>
-<section id="card">
-  <p class="kind"><i></i><b>Step one: the shape</b><span id="cH" data-noi18n></span></p>
-  <h1>Base body</h1>
-  <p class="bio">A big round body with a smaller round head on top, smoothed into one. No neck, short arms and shorter legs. Every character will be this body with its own face, hair and clothes. Move the sliders until the shape is right.</p>
-  <div id="sliders"></div>
-  <div class="chips" id="views" role="group" aria-label="View"></div>
-  <div class="chips" id="anims" role="group" aria-label="Animation"></div>
-  <div class="nav">
-    <button type="button" id="reset" class="grow">Reset shape</button>
-    <button type="button" id="copy">Copy numbers</button>
+<div id="label" data-noi18n role="status"><b id="lblTitle"></b><span id="lblBy"></span></div>
+<p id="hint"><span class="k">WASD or the arrow keys to walk. Hold Shift to run. M opens the map.</span><span class="t">Drag anywhere to walk. Push further to run.</span></p>
+<div id="touch" aria-hidden="true"><div id="stick"><i id="nub"></i></div></div>
+
+<section id="mapview" hidden role="dialog" aria-modal="true" aria-label="Map of the museum">
+  <header>
+    <div class="mark"><b>Brindle Museum</b><span>Map of the museum</span></div>
+    <div id="lang" data-lang-toggle></div>
+    <button type="button" id="mapClose">Close</button>
+  </header>
+  <div class="sheet">
+    <canvas id="mapC"></canvas>
+    <div class="legend">
+      <div><h2>Galleries</h2><ol id="legPublic"></ol></div>
+      <div><h2>Behind the scenes</h2><ol id="legStaff"></ol></div>
+      <p class="more"><b>The workshop</b><a href="basebody.html">The base body</a><a href="museummodels.html">The tall museum models</a></p>
+    </div>
   </div>
-  <p id="said" role="status" data-noi18n></p>
-  <p class="more"><a href="museummodels.html">The tall museum models are saved here</a></p>
 </section>
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="js/figure.js"></script>
-<script src="js/stage.js"></script>
 <script src="js/basebody.js"></script>
-<script>
-(function () {
-  'use strict';
-  if (window.WP_LOCKED) return;
-  var T = THREE, Fig = WP.Figure, BASE = WP.BASE, L = window.BackRoomLang, PI = Math.PI;
-  var $ = function (id) { return document.getElementById(id); };
-  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-
-  L.add({
-    'The base body': 'El cuerpo base', 'The tall museum models are saved here': 'Los modelos altos de museo están guardados aquí', 'Step one: the shape': 'Paso uno: la forma', 'Base body': 'Cuerpo base',
-    'A big round body with a smaller round head on top, smoothed into one. No neck, short arms and shorter legs. Every character will be this body with its own face, hair and clothes. Move the sliders until the shape is right.':
-      'Un cuerpo grande y redondo con una cabeza redonda más pequeña encima, unidos en una sola forma. Sin cuello, con brazos cortos y piernas aún más cortas. Cada personaje será este cuerpo con su propia cara, pelo y ropa. Mueve los controles hasta que la forma quede bien.',
-    'Height': 'Altura', 'Body width': 'Ancho del cuerpo', 'Head width': 'Ancho de la cabeza', 'Head sunk in': 'Cabeza hundida', 'Smoothing': 'Suavizado', 'Depth': 'Fondo', 'Legs': 'Piernas', 'Arms': 'Brazos', 'Limb width': 'Grosor',
-    'Front': 'Frente', 'Three-quarter': 'Tres cuartos', 'Side': 'Lado', 'Back': 'Espalda', 'View': 'Vista', 'Animation': 'Animación',
-    'Idle': 'Quieto', 'Walk': 'Caminar', 'Run': 'Correr', 'Sneak': 'Sigilo', 'Reach': 'Alcanzar', 'Caught': 'Atrapado', 'Cheer': 'Festejo',
-    'Reset shape': 'Restablecer forma', 'Copy numbers': 'Copiar números', 'Copied. Paste them wherever you like.': 'Copiados. Pégalos donde quieras.'
-  });
-
-  var S = WP.stage($('gl')), renderer = S.renderer, scene = S.scene, camera = S.camera;
-
-  // ---------------------------------------------------------------- the shape being tried (kept in this browser between visits)
-  var KEY = 'wetpaint:baseshape', shape = {}, k;
-  for (k in BASE.SHAPE) shape[k] = BASE.SHAPE[k];
-  try {
-    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    // a shape saved against older default numbers is dropped, so a change to the defaults shows
-    if (saved && saved.v === BASE.VERSION) for (k in BASE.SHAPE) if (typeof saved[k] === 'number' && isFinite(saved[k])) shape[k] = clamp(saved[k], BASE.RANGE[k][0], BASE.RANGE[k][1]);
-  } catch (e) {}
-  function keep() { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({ v: BASE.VERSION }, shape))); } catch (e) {} }
-
-  var LABEL = { height: 'Height', belly: 'Body width', head: 'Head width', sink: 'Head sunk in', blend: 'Smoothing', depth: 'Depth', leg: 'Legs', arm: 'Arms', limb: 'Limb width' };
-  function shows(k, v) {                    // the number beside a slider, in units a person would use
-    if (k === 'height' || k === 'leg' || k === 'arm') return Math.round(v * 100) + ' cm';
-    if (k === 'belly' || k === 'head') return Math.round(v * 200) + ' cm';
-    return Math.round(v * 100) + '%';
-  }
-  var inputs = {}, outs = {}, dirty = true;
-  Object.keys(BASE.SHAPE).forEach(function (k) {
-    var r = BASE.RANGE[k], lab = document.createElement('label'), inp = document.createElement('input'), out = document.createElement('output');
-    lab.textContent = LABEL[k]; lab.htmlFor = 's-' + k;
-    inp.type = 'range'; inp.id = 's-' + k; inp.min = r[0]; inp.max = r[1]; inp.step = r[2]; inp.value = shape[k];
-    out.setAttribute('data-noi18n', ''); out.htmlFor = inp.id; out.textContent = shows(k, shape[k]);
-    inp.addEventListener('input', function () { shape[k] = +inp.value; out.textContent = shows(k, shape[k]); dirty = true; $('said').textContent = ''; });
-    inp.addEventListener('change', keep);
-    inputs[k] = inp; outs[k] = out;
-    $('sliders').appendChild(lab); $('sliders').appendChild(inp); $('sliders').appendChild(out);
-  });
-  $('reset').addEventListener('click', function () {
-    for (var k in BASE.SHAPE) { shape[k] = BASE.SHAPE[k]; inputs[k].value = shape[k]; outs[k].textContent = shows(k, shape[k]); }
-    keep(); dirty = true; $('said').textContent = '';
-  });
-  $('copy').addEventListener('click', function () {
-    var o = {}, said = $('said'); Object.keys(shape).forEach(function (k) { o[k] = Math.round(shape[k] * 1000) / 1000; });
-    var text = JSON.stringify(o);
-    function plain() { said.textContent = text; }                           // no clipboard: show them, to be selected by hand
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { said.textContent = L.t('Copied. Paste them wherever you like.'); }, plain);
-    else plain();
-  });
-  document.addEventListener('backroom:lang', function () { Object.keys(outs).forEach(function (k) { outs[k].textContent = shows(k, shape[k]); }); $('said').textContent = ''; });
-
-  // ---------------------------------------------------------------- one body, seen from up to four sides at once
-  var VIEWS = [{ n: 'Front', yaw: 0 }, { n: 'Three-quarter', yaw: 0.72 }, { n: 'Side', yaw: PI / 2 }, { n: 'Back', yaw: PI }];
-  var SETS = { 1: [0], 2: [0, 2], 3: [0, 2, 3], 4: [0, 1, 2, 3] }, SPACE = 1;
-  var ANIMS = ['idle', 'walk', 'run', 'sneak', 'reach', 'caught', 'cheer'], NAMES = { idle: 'Idle', walk: 'Walk', run: 'Run', sneak: 'Sneak', reach: 'Reach', caught: 'Caught', cheer: 'Cheer' };
-  var figs = [], shown = 4, one = 0, spin = 0, spinGoal = 0, anim = 'idle';
-  var view = { w: 1, h: 1, portrait: false }, cam = { x: 0, y: 1, z: 9, tx: 0, ty: 0.7 }, goal = { x: 0, y: 1, z: 9, tx: 0, ty: 0.7 };
-  var tags = VIEWS.map(function () {
-    var d = document.createElement('div'), b = document.createElement('b'); d.className = 'tagn view'; d.appendChild(b); $('tags').appendChild(d);
-    return { el: d, b: b, text: '' };
-  });
-  function pressed(box, key, val) { Array.prototype.forEach.call(box.children, function (b) { b.setAttribute('aria-pressed', b.dataset[key] === String(val) ? 'true' : 'false'); }); }
-  VIEWS.forEach(function (v, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = v.n; b.dataset.v = i;
-    b.addEventListener('click', function () { one = i; spinGoal = 0; pressed($('views'), 'v', one); });
-    $('views').appendChild(b);
-  });
-  ANIMS.forEach(function (a) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = NAMES[a]; b.dataset.a = a;
-    b.addEventListener('click', function () { setAnim(a); });
-    $('anims').appendChild(b);
-  });
-  function setAnim(a) { anim = a; figs.forEach(function (f) { f.play(a); }); pressed($('anims'), 'a', a); }
-  pressed($('views'), 'v', one); pressed($('anims'), 'a', anim);
-
-  function rebuild() {                      // the shape changed: make the body again and stand it back where it was
-    var was = figs[0];
-    figs.forEach(function (f) { f.dispose(); });
-    Fig.forget('base-body');
-    var def = BASE.base(shape);
-    figs = VIEWS.map(function () {
-      var f = Fig.create(def, { seed: 0.31, anim: anim });
-      if (was) { f.t = was.t; f.life = was.life; f.update(0); }
-      scene.add(f.root); return f;
-    });
-    $('cH').textContent = Math.round(figs[0].height * 100) + ' cm';
-    dirty = false; frame();
-  }
-
-  function frame() {                        // how many views fit beside (or above) the card, and where the camera stands
-    var th = Math.tan(camera.fov * PI / 360), hh = th * camera.aspect, card = $('card').getBoundingClientRect();
-    var H = figs.length ? figs[0].height : 1.3, need = H + (view.portrait ? 0.32 : 0.6), d, d0, freeW = 1, freeH = 1, taken = 0, visH, visW, n;
-    SPACE = 2 * shape.belly + 0.38;                                       // room for the body and its arms
-    if (view.portrait) {                    // the card is a sheet along the bottom
-      freeH = clamp(1 - card.height / view.h - 0.07, 0.25, 1);
-      d0 = need / freeH / (2 * th);
-    } else {                                // the card is on the left
-      taken = clamp((card.right + 12) / view.w, 0, 0.7); freeW = 1 - taken;
-      d0 = (need + 0.2) / (2 * th);
-    }
-    for (n = 4; n >= 1; n--) {              // as many views as fit without the body getting small
-      d = Math.max(d0, (n * SPACE + 0.1) / (2 * hh * freeW));
-      if (n === 1 || H / (2 * d * th) * view.h >= Math.max(150, 0.25 * view.h)) break;        // the body's height on screen, in px
-    }
-    shown = n; visH = 2 * d * th; visW = 2 * d * hh;
-    document.body.classList.toggle('one', shown === 1);
-    goal.z = d; goal.x = goal.tx = -visW * taken / 2;
-    if (view.portrait) { goal.ty = H * 0.5 + 0.02 - visH * (card.height / view.h) / 2 + visH * 0.03; goal.y = goal.ty + d * 0.03; }
-    else { goal.ty = H * 0.5 + 0.02; goal.y = goal.ty + d * 0.035; }
-  }
-  function resize() {
-    view.w = window.innerWidth; view.h = window.innerHeight; view.portrait = view.w <= 760 && view.h > view.w;
-    renderer.setSize(view.w, view.h, false); camera.aspect = view.w / view.h; camera.updateProjectionMatrix(); frame();
-  }
-
-  // drag to turn the body: with one view it stays where you leave it, with several it swings back
-  var ptr = null, gl = $('gl');
-  gl.addEventListener('pointerdown', function (e) { ptr = { id: e.pointerId, x: e.clientX, from: spinGoal }; gl.classList.add('drag'); try { gl.setPointerCapture(e.pointerId); } catch (err) {} });
-  gl.addEventListener('pointermove', function (e) { if (ptr && e.pointerId === ptr.id) spinGoal = ptr.from + (e.clientX - ptr.x) * 0.012; });
-  function drop(e) { if (!ptr || e.pointerId !== ptr.id) return; ptr = null; gl.classList.remove('drag'); if (shown > 1) spinGoal = 0; }
-  gl.addEventListener('pointerup', drop); gl.addEventListener('pointercancel', drop);
-
-  var last = performance.now(), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, V = new T.Vector3();
-  function tick(now) {
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (dirty) rebuild();
-    var kc = 1 - Math.exp(-dt * (calm ? 60 : 7)), set = SETS[shown];
-    ['x', 'y', 'z', 'tx', 'ty'].forEach(function (n) { cam[n] += (goal[n] - cam[n]) * kc; });
-    camera.position.set(cam.x, cam.y, cam.z); camera.lookAt(cam.tx, cam.ty, 0);
-    if (shown > 1 && !ptr) spinGoal = 0;
-    spin += (spinGoal - spin) * (1 - Math.exp(-dt * 12));
-    document.body.classList.toggle('spun', Math.abs(spin) > 0.08);
-    figs.forEach(function (f, i) {
-      var j = set.indexOf(i), tag = tags[i];
-      f.root.visible = j >= 0; tag.el.style.display = j >= 0 ? '' : 'none';
-      if (j < 0) return;
-      var v = VIEWS[shown === 1 ? one : i];
-      f.root.position.x = (j - (shown - 1) / 2) * SPACE; f.root.rotation.y = v.yaw + spin;
-      f.update(dt);
-      if (tag.text !== v.n) tag.b.textContent = tag.text = v.n;
-    });
-    renderer.render(scene, camera);
-    figs.forEach(function (f, i) {
-      if (!f.root.visible) return;
-      V.set(f.root.position.x, -0.07, 0.1).project(camera);
-      tags[i].el.style.transform = 'translate(' + ((V.x + 1) / 2 * view.w).toFixed(1) + 'px,' + ((1 - V.y) / 2 * view.h).toFixed(1) + 'px) translate(-50%,0)';
-    });
-    requestAnimationFrame(tick);
-  }
-  window.addEventListener('resize', resize);
-  rebuild(); resize();
-  ['x', 'y', 'z', 'tx', 'ty'].forEach(function (n) { cam[n] = goal[n]; });
-  requestAnimationFrame(tick);
-
-  WP.viewer = { figs: function () { return figs; }, shape: shape, set: function (k, v) { shape[k] = v; inputs[k].value = v; outs[k].textContent = shows(k, v); dirty = true; }, anim: setAnim,
-    renderer: renderer, scene: scene, camera: camera, cam: cam, goal: goal, shown: function () { return shown; } };   // for tests
-})();
-</script>
+<script src="js/map.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/art.js"></script>
+<script src="js/world.js"></script>
+<script src="js/props.js"></script>
+<script src="js/museum.js"></script>
 </body>
 </html>

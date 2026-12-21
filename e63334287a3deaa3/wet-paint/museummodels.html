@@ -22,9 +22,9 @@ window.WP_PREVIEW = true;
 <!--
   MUSEUM MODELS. A saved set of ten tall characters (js/museummodels.js): eight visitors and two guards, in a line-up
   you can walk along, with a card and every animation for each. They were the first cast made for Wet Paint; the game
-  now builds its people from the round base body on index.html, and these are kept, whole and working, for
-  another game. Styles are in wp.css and the room is js/stage.js, both shared with index.html, whose style brief
-  (palette, type, lighting) this page follows. The one difference is the shape language: these are tall and tapered,
+  now builds its people from the round base body on basebody.html, and these are kept, whole and working, for
+  another game. Styles are in wp.css and the room is js/stage.js, both shared with basebody.html; this page follows
+  the style brief on index.html (palette, type, lighting). The one difference is the shape language: these are tall and tapered,
   long legs, small heads, bead eyes set wide, each one a simple shape (bar, barrel, pear, box, wedge).
 -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -41,7 +41,7 @@ window.WP_PREVIEW = true;
 <body>
 <canvas id="gl" aria-label="The ten museum models standing in a line-up"></canvas>
 <header id="top">
-  <div class="mark"><b data-noi18n>Museum models</b><a href="./">Back to the base body</a></div>
+  <div class="mark"><b data-noi18n>Museum models</b><a href="basebody.html">Back to the base body</a></div>
   <div id="lang" data-lang-toggle></div>
 </header>
 <div id="tags" aria-hidden="true"></div>

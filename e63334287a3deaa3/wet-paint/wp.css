@@ -1,5 +1,5 @@
-/* Wet Paint: one stylesheet for the base body page (index.html) and the saved museum models (museummodels.html).
-   The palette and type are the style brief at the top of index.html. */
+/* Wet Paint: one stylesheet for the museum (index.html), the base body page (basebody.html) and the saved museum
+   models (museummodels.html). The palette and type are the style brief at the top of index.html. */
 :root{
   --paper:#f6f0e3; --wall:#ece3d2; --floor:#d9cdb6; --rule:#cfc3ab; --ink:#231b24; --ink-dim:rgba(35,27,36,.64); --line:rgba(35,27,36,.16);
   --brass:#b8862a; --ox:#8e2f3a; --bench:#9b7b5c; --card:rgba(250,246,237,.94);
@@ -90,7 +90,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* links between the two pages */
 .mark a{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);text-underline-offset:3px}
 .mark a:hover,.more a:hover{color:var(--ink)}
-.more{margin:10px 0 0;font-size:13px}
+.more{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:13px}
 .more a{color:var(--ink-dim);text-underline-offset:3px}
 a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
@@ -128,3 +128,82 @@ body.one #views{display:flex}
   .chips button{flex:none;min-height:32px;padding:0 10px;font-size:12.5px}
   body.base .mark{visibility:hidden}
 }
+
+/* ------------------------------------------------------------------ the museum (index.html) */
+body.museum #gl{cursor:default}
+#hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 0 calc(16px + env(safe-area-inset-left,0px));pointer-events:none}
+/* where you are: a brass-edged plate, oxblood behind the scenes */
+#plate{display:flex;flex-direction:column;gap:3px;min-width:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:10px;padding:9px 18px 10px 14px;box-shadow:0 8px 24px rgba(35,27,36,.16)}
+#plate span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+#plate b{font-family:var(--f-title);font-weight:400;font-size:26px;line-height:1.05}
+#plate.staff{border-left-color:var(--ox)}
+#plate.staff span{color:var(--ox)}
+#plate.in{animation:plate .45s ease-out}
+@keyframes plate{from{transform:translateY(-6px);opacity:.35}to{transform:none;opacity:1}}
+/* the plan in the corner: press it for the map */
+#mini{pointer-events:auto;position:relative;flex:none;display:block;padding:5px;border-radius:10px;border:1px solid var(--line);background:var(--card);box-shadow:0 8px 24px rgba(35,27,36,.16)}
+#mini:hover{border-color:var(--ink)}
+#miniC{display:block;width:126px;height:120px}
+#mini span{position:absolute;right:9px;top:7px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+/* the label of the picture you are standing at */
+#label{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:min(440px,calc(100% - 32px));text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 20px 11px;box-shadow:0 8px 24px rgba(35,27,36,.2)}
+#label.on{opacity:1;transform:translate(-50%,0)}
+#label b{display:block;font-family:var(--f-title);font-weight:400;font-size:21px;line-height:1.15}
+#label span{display:block;margin-top:3px;font-size:12.5px;color:var(--ink-dim)}
+body.museum #hint{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px);pointer-events:none}
+body.museum #hint .t,body.touch #hint .k{display:none}
+body.touch #hint .t{display:inline}
+body.moved #hint,#label.on~#hint{opacity:0}
+/* the thumb-stick: it rests in the corner and jumps to wherever a finger lands */
+#touch{position:fixed;inset:0;pointer-events:none;display:none}
+body.touch #touch{display:block}
+#stick{position:absolute;left:calc(26px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:112px;height:112px;border-radius:50%;border:2px solid rgba(250,246,237,.8);background:rgba(35,27,36,.2);opacity:.5}
+#stick.on{bottom:auto;transform:translate(-50%,-50%);opacity:.9}
+#nub{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);transform:translate(-50%,-50%)}
+body.touch #label{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+body.touch #hint{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+
+/* the map screen */
+#mapview{position:fixed;inset:0;z-index:5;overflow:auto;background:var(--wall);padding:calc(16px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px))}
+#mapview>header{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto 14px}
+#mapview .mark{margin-right:auto}
+#mapClose{flex:none;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:14px;font-weight:500}
+.sheet{display:grid;grid-template-columns:minmax(0,min(1.7fr,calc((100vh - 120px)*1.05))) minmax(230px,1fr);gap:28px;align-items:start;max-width:1240px;margin:0 auto}
+#mapC{display:block;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+.legend{display:grid;gap:16px}
+.legend h2{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+.legend ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;font-size:14px}
+.legend li{display:flex;align-items:center;gap:8px;min-height:28px}
+.legend li b{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:11.5px;font-weight:700}
+#legStaff li b{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
+.legend li.here span{font-weight:700}
+.legend li.here b{background:var(--brass);border-color:var(--brass);color:var(--paper)}
+.legend .more{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding-top:14px;border-top:1px solid var(--line)}
+.legend .more b{flex:0 0 100%;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+.legend .more a{display:inline-flex;align-items:center;min-height:32px}
+@media (max-width:760px){
+  #mapview{padding-left:calc(14px + env(safe-area-inset-left,0px));padding-right:calc(14px + env(safe-area-inset-right,0px))}
+  #mapview>header{gap:10px}
+  #mapview .mark b{font-size:21px;white-space:nowrap}
+  #mapview .mark span{display:none}
+  #mapClose{padding:0 14px}
+  #plate{padding:7px 14px 8px 11px}
+  #plate b{font-size:21px}#plate span{font-size:10px}
+  #miniC{width:100px;height:95px}
+  #mini span{display:none}
+  #label b{font-size:18px}
+  .sheet{grid-template-columns:1fr;gap:16px}
+}
+@media (max-height:520px){
+  #hud{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+  #plate{padding:6px 14px 7px 11px}
+  #plate b{font-size:20px}#plate span{font-size:10px}
+  #miniC{width:92px;height:88px}
+  #mini span{display:none}
+  #stick{width:96px;height:96px}
+  body.touch #label,body.touch #hint{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px))}        /* the stick and the body own the bottom of a phone on its side */
+  #label{padding:7px 16px 8px}#label b{font-size:17px}
+  #mapview{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+  .sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){#label{transition:none}#plate.in{animation:none}}
