@@ -21,6 +21,10 @@
   if (!T || !MK || MK.car) return;
   const { clamp, lerp, smooth, bump } = MK, PI = Math.PI;
 
+  // A game with its own materials (team paint, clear coat, decals) asks for `parts: true` and gets the pieces apart
+  // instead of one shape: paint, second (the accent colour), glass, trim (everything else, coloured per vertex), lamp.
+  const tag = (g, t) => { g.userData.tag = t; return g; };
+  function split(list) { const by = {}, res = {}; for (const g of list) (by[g.userData.tag || 'trim'] = by[g.userData.tag || 'trim'] || []).push(g); for (const k in by) res[k] = MK.join(by[k]); return res; }
   // a curve through [x, y] points that never overshoots them
   function curve(pts) {
     const n = pts.length - 1, X = pts.map((p) => p[0]), Y = pts.map((p) => p[1]), d = [], m = [];
@@ -91,7 +95,7 @@
     }
     const s = Object.assign({ ww: 0.24, detail: 1, paint: '#d8342b', trim: '#15181d', glass: '#101a26', grille: 'slim' }, base, o);
     const BX = s.detail ? MK.box : (w, h, d) => new T.BoxGeometry(w, h, d).deleteAttribute('uv'), BL = (x, y, z, n) => MK.ball(x, y, z, s.detail ? n : 8); // far away, plain boxes do
-    const D = s.detail, L = s.L, hw = s.W / 2, zF = L / 2, zR = -L / 2, sq = s.square ? 1 : 0, out = [], tail = [], put = (g, c, m) => { if (g) out.push(MK.paint(g, c, m)); };
+    const D = s.detail, L = s.L, hw = s.W / 2, zF = L / 2, zR = -L / 2, sq = s.square ? 1 : 0, out = [], tail = [], put = (g, c, m) => { if (g) out.push(tag(MK.paint(g, c, m), m === GL ? 'glass' : m && m.e >= 0.3 ? 'lamp' : c === s.paint ? 'paint' : s.second && c === s.second ? 'second' : 'trim')); };
     const PM = s.shine || { r: 0.26, m: 0.35 }, TR = { r: 0.7, m: 0.1 }, GL = { r: 0.05, m: 0.75 }, CH = { r: 0.16, m: 0.95 }, dark = s.trim, cut = MK.mix(s.paint, '#000000', 0.72), lampC = '#fff6dc';
     // ---- outlines ----
     const topC = curve(s.top), botC = typeof s.bot === 'number' ? curve([[zR, s.bot + 0.14], [zR + 0.5, s.bot], [zF - 0.55, s.bot], [zF, s.bot + 0.07]]) : curve(s.bot);
@@ -197,7 +201,7 @@
       const mz = zc[0] - 0.40, my = topC(mz) + 0.095, mx = hw * cb.w[0]; put(MK.at(BX(0.17, 0.115, 0.09, 0.035, D > 1 ? 2 : 1), sg * (mx + 0.115), my, mz, 0, sg * -0.15), s.mirror || s.paint, PM); put(MK.at(BX(0.10, 0.035, 0.05, 0.012), sg * (mx + 0.03), my - 0.05, mz), dark, TR);
       // sills
       if (!s.clad && D) { const n = 8, za = s.wb[1] + Ra + 0.03, zb = s.wb[0] - Ra - 0.03, p = []; for (let i = 0; i <= n; i++) { const q = side(lerp(za, zb, i / n), 0.02, sg, 0.004); p.push(q); } put(MK.tube(p, 0.028, 5, { straight: true }), dark, TR); }
-      if (s.intakes) { const p = side(-0.62, 0.62, sg, -0.02); put(MK.at(BX(0.07, 0.20, 0.46, 0.03), p[0], p[1], p[2], 0, sg * 0.10, 0), '#0b0d10', { r: 0.9 }); }
+      if (s.intakes) { const p = side(-0.62 * kz, 0.62, sg, -0.02); put(MK.at(BX(0.07, 0.20 * Math.min(1, kz + 0.2), 0.46 * kz, 0.03), p[0], p[1], p[2], 0, sg * 0.10, 0), '#0b0d10', { r: 0.9 }); }
     }
     if (D && !s.bed) for (const z of [zc[0] + 0.05, zc[3] - 0.06]) { if (z > zF - 0.4 || z < zR + 0.25 || (s.open && z < 0) || (z > 0 && s.intakes)) continue; const A = [], B = []; for (let i = 0; i <= 10; i++) { const x = lerp(-0.80, 0.80, i / 10) * hw, p = over(z + (z > 0 ? 0.05 : -0.04), x, 0.004); A.push([p[0], p[1], p[2] - 0.006]); B.push([p[0], p[1], p[2] + 0.006]); } put(sheet([A, B], () => 'l', true).l, cut, { r: 0.8 }); }
     // racing stripes follow the bodywork
@@ -256,6 +260,7 @@
     }
     if (o.extra) o.extra((g, c, m) => put(g, c, m), { side, over, front, topC, secn, zF, zR, hw, beltAt, dark, PM, TR, CH, tail });
     const wheels = []; for (const [i, z] of s.wb.entries()) for (const sg of [1, -1]) wheels.push({ x: sg * (hw - s.ww / 2 - 0.03), y: s.wr, z, r: s.wr, w: s.ww, front: i === 0 });
+    if (o.parts) return { parts: split(out), tail: MK.join(tail), wheels, spec: s };
     const g = MK.join(out), t = MK.join(tail);
     return { geo: g, tail: t, wheels, spec: s, tris: (g.index.count + t.index.count) / 3 };
   };
@@ -266,7 +271,7 @@
    * driver false for an empty seat, detail 0..2 */
   MK.buggy = function (o) {
     const s = Object.assign({ L: 3.5, W: 2.2, H: 1.72, wb: [1.15, -1.15], wr: 0.46, ww: 0.42, paint: '#2f9bff', trim: '#1d2027', second: '#f3efe6', seat: '#2b2f38', driver: true, detail: 1 }, o);
-    const D = s.detail, out = [], tail = [], put = (g, c, m) => { if (g) out.push(MK.paint(g, c, m)); }, PM = s.shine || { r: 0.26, m: 0.3 }, TB = { r: 0.38, m: 0.55 }, TR = { r: 0.75, m: 0.05 }, ST = { r: 0.25, m: 0.9 }, dark = s.trim;
+    const D = s.detail, out = [], tail = [], put = (g, c, m) => { if (g) out.push(tag(MK.paint(g, c, m), m && m.e >= 0.3 ? 'lamp' : c === s.paint ? 'paint' : c === s.second ? 'second' : 'trim')); }, PM = s.shine || { r: 0.26, m: 0.3 }, TB = { r: 0.38, m: 0.55 }, TR = { r: 0.75, m: 0.05 }, ST = { r: 0.25, m: 0.9 }, dark = s.trim;
     const kz = s.L / 3.5, y0 = s.wr * 0.86, top = s.H, tseg = D ? 8 : 5, BX = D ? MK.box : (w, h, d) => new T.BoxGeometry(w, h, d).deleteAttribute('uv'), seg = [12, 20, 28][D];
     const bar = (pts, r, c, m, o2) => put(MK.tube(pts, r || 0.033, tseg, o2 || (D ? { sub: 4 } : { straight: true })), c || dark, m || TB), both = (f) => { f(1); f(-1); };
     const F = (x, y, z) => [x, y, z * kz];
@@ -320,15 +325,16 @@
     }
     if (o && o.extra) o.extra(put, { y0, top, tail });
     const wheels = []; s.wb.forEach((z, i) => both((g) => wheels.push({ x: g * (s.W / 2 - s.ww / 2), y: s.wr, z, r: s.wr, w: s.ww, front: i === 0 })));
+    if (s.parts) return { parts: split(out), tail: MK.join(tail), wheels, spec: s };
     const g = MK.join(out), t = MK.join(tail); return { geo: g, tail: t, wheels, spec: s, tris: (g.index.count + t.index.count) / 3 };
   };
 
   /* r radius, w width, rim: 'five' | 'multi' | 'steel' | 'dish' | 'turbine' | 'aero' | 'wire', c rim colour, tyre colour,
-   * knob true for off-road tread, detail 0..2, hub colour, sides 1 for a wheel only seen from its +x side (half the
+   * parts true for { tyre, rim, dark } apart, knob true for off-road tread, detail 0..2, hub colour, sides 1 for a wheel only seen from its +x side (half the
    * triangles; turn it round for the other side of the car) */
   MK.wheel = function (o) {
     o = Object.assign({ r: 0.33, w: 0.24, rim: 'five', c: '#c9d0d8', tyre: '#17181b', detail: 1 }, o);
-    const r = o.r, h = o.w / 2, D = o.detail, seg = [14, 22, 32][D], G = [], ri = r * (o.size || 0.68), add = (g, c, m) => G.push(MK.paint(g, c, m)), M = { r: 0.28, m: 0.85 };
+    const r = o.r, h = o.w / 2, D = o.detail, seg = [14, 22, 32][D], G = [], ri = r * (o.size || 0.68), add = (g, c, m) => G.push(tag(MK.paint(g, c, m), c === o.tyre ? 'tyre' : c === o.c ? 'rim' : 'dark')), M = { r: 0.28, m: 0.85 };
     add(MK.wheelTurn([[ri * 0.98, -h * 0.86], [ri * 1.02, -h * 0.97], [r * 0.86, -h], [r * 0.955, -h * 0.90], [r * 0.99, -h * 0.70], [r, -h * 0.4], [r, h * 0.4], [r * 0.99, h * 0.70], [r * 0.955, h * 0.90], [r * 0.86, h], [ri * 1.02, h * 0.97], [ri * 0.98, h * 0.86]], seg, { crease: 30 }), o.tyre, { r: 0.92 });
     if (o.knob) { const n = [12, 18, 24][D]; for (let i = 0; i < n; i++) for (const sg of [1, -1]) { const a = (i + (sg > 0 ? 0.5 : 0)) / n * PI * 2; add(MK.at(MK.at(new T.BoxGeometry(h * 0.85, r * 0.09, r * 0.16).deleteAttribute('uv'), sg * h * 0.52, r * 1.0, 0), 0, 0, 0, a), o.tyre, { r: 0.95 }); } }
     if (o.sides === 1) add(MK.wheelTurn([[ri * 0.99, -h * 0.80], [0, -h * 0.70]], seg), '#111317', { r: 0.8 });
@@ -351,6 +357,6 @@
         if (D && o.rim === 'five') for (let i = 0; i < 5; i++) { const a = (i + 0.5) / 5 * PI * 2; add(MK.at(MK.ball(0.008, ri * 0.028, ri * 0.028, 5), sg * h * 0.88, Math.cos(a) * ri * 0.145, Math.sin(a) * ri * 0.145), '#3a3f46', { r: 0.4, m: 0.8 }); }
       }
     }
-    return MK.join(G);
+    return o.parts ? split(G) : MK.join(G);
   };
 })();

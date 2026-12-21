@@ -43,6 +43,8 @@ examples.
   triangles, and turns by half a circle for the other side. `MK.CARS` lists the ready kinds, and `MK.buggy()` is an open buggy with a driver. `extra(put, body)` adds
   parts of your own, with helpers for where the bodywork is (`body.topC(z)`, `body.hw`). Keep finished shapes in a
   table by kind, colour and look, so a street of the same car is built once. Garage Tycoon is the example.
+  `parts: true` gives one shape per material instead (`parts.paint`, `second`, `glass`, `trim`, `lamp`; a wheel gives `tyre`,
+  `rim`, `dark`), for games that put team colours or decals on the paint themselves (Boostball).
 
 A person faces +z, and their own left is +x. A car's nose is +z and its wheels stand on y = 0.
 
