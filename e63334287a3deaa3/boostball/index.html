@@ -391,6 +391,8 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../modelkit.js"></script> <!-- shapes for the cars and wheels (see README) -->
+<script src="../carkit.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -1719,10 +1721,10 @@ function box(g,w,h,d,x,y,z,mat,rx,ry){const m=new THREE.Mesh(new THREE.BoxGeomet
 // wheels and tapers at the nose and tail, a cabin of dark glass that leans in toward the top, and a painted roof.
 // All three bodies fill the same hitbox (CAR_HX/HY/HZ): only the look differs.
 const SHARED_G=new Set();
-const tyreG=(()=>{const g=new THREE.LatheGeometry([[.2,-.15],[.31,-.15],[.35,-.11],[.36,-.05],[.36,.05],[.35,.11],[.31,.15],[.2,.15]].map(([r,y])=>new THREE.Vector2(r,y)),28);g.rotateZ(Math.PI/2);return g})();
-const wheelG=tyreG;
-const hubG=new THREE.CylinderGeometry(.235,.235,.27,20);hubG.rotateZ(Math.PI/2);
-const spokeG=new THREE.BoxGeometry(.3,.44,.06),capG=new THREE.CylinderGeometry(.07,.07,.32,10);capG.rotateZ(Math.PI/2);
+// The wheel is ../carkit.js's: a tyre, a rim in the accent colour, and the dark parts behind the spokes.
+MK.linear=false; // colours here go to the screen as they are written
+const WHL=MK.wheel({r:.36,w:.3,rim:'five',size:.72,detail:1,parts:true,tyre:'#0c0e16',c:'#ffffff'});
+const tyreG=WHL.tyre,wheelG=tyreG,hubCapG=WHL.rim,spokesG=WHL.dark;
 // ---- fewer pieces to draw ----
 // A car used to be about 42 separate meshes (three body shells, a dozen trim boxes, six parts in each wheel), and every
 // one is a separate job for the graphics card, done twice on Pretty graphics (once more for the shadow). Six cars came
@@ -1755,10 +1757,7 @@ function joinMeshes(parent){ // welds parent's own meshes by material; returns t
   }
   return out;
 }
-// the wheel's hub and cap share a material, and so do its three spokes: one shape each, shared by every wheel
-const hubCapG=joinGeoms([[hubG,null],[capG,null]]);
-const spokesG=joinGeoms([0,1,2].map(k=>[spokeG,new THREE.Matrix4().makeRotationX(k*Math.PI/3)]));
-[tyreG,hubG,spokeG,capG,hubCapG,spokesG].forEach(g=>SHARED_G.add(g));
+[tyreG,hubCapG,spokesG].forEach(g=>SHARED_G.add(g));
 // loft(): a smooth solid through a row of cross-sections. keys are [z, half width, bottom y, top y] from tail to nose; each
 // cross-section is a rounded box (n sets how square), narrower toward the top by taper (the way a car's cabin leans in),
 // and the values are eased between keys so the surface flows. This is what shapes the body, the glass and the roof.
@@ -1843,23 +1842,18 @@ function carKit(inner,mats){
   return k;
 }
 const BODY_SHAPES=[
+  // car: what ../carkit.js builds it from (metres, wheels on the ground, so CAR_Y below the middle of the car here)
   { // Comet: the all-rounder
-    low:[[-1.25,.66,-.2,.1],[-1.14,.76,-.29,.19],[-.78,.82,-.3,.21],[-.3,.775,-.3,.2],[.3,.775,-.3,.17],[.78,.82,-.3,.11],[1.1,.76,-.29,.01],[1.24,.66,-.24,-.05]],
-    cab:[[-1.0,.5,.02,.12],[-.72,.6,.02,.4],[-.4,.63,.02,.55],[.12,.61,.02,.55],[.5,.57,.02,.3],[.78,.5,.0,.06]],
-    roof:[[-.56,.44,.49,.555],[-.4,.5,.5,.575],[.1,.5,.5,.575],[.24,.44,.49,.55]],
-    wing:[1.62,.06,.36,.56,-1.06,.34],lightY:-.14,tailY:-.02,lx:.4
+    car:{kind:'coupe',L:2.6,W:1.84,H:1.12,wb:[.72,-.78],wr:.33,ww:.27,wing:1,lip:false},
+    wheels:[[.71,.72,.92],[-.71,.72,.92],[.75,-.78,.92],[-.75,-.78,.92]],glow:[.62,-.03,1.26,.02,-1.5]
   },
   { // Viper: long and low
-    low:[[-1.27,.68,-.21,.05],[-1.14,.79,-.29,.13],[-.78,.83,-.3,.14],[-.2,.775,-.3,.11],[.4,.775,-.3,.05],[.8,.82,-.3,-.01],[1.12,.75,-.29,-.09],[1.27,.64,-.25,-.15]],
-    cab:[[-1.02,.46,-.04,.06],[-.72,.56,-.04,.28],[-.4,.58,-.04,.4],[.0,.56,-.04,.39],[.34,.52,-.04,.2],[.58,.46,-.08,-.02]],
-    roof:[[-.54,.4,.34,.4],[-.4,.46,.35,.42],[-.02,.46,.35,.415],[.1,.4,.34,.39]],
-    wing:[1.72,.06,.4,.44,-1.12,.3],lightY:-.2,tailY:-.07,lx:.42
+    car:{kind:'hyper',L:2.68,W:1.88,H:1,wb:[.72,-.8],wr:.33,ww:.27,wing:2,fin:false},
+    wheels:[[.68,.72,.92],[-.68,.72,.92],[.75,-.8,.92],[-.75,-.8,.92]],glow:[.62,-.13,1.3,.02,-1.52]
   },
   { // Brick: tall and boxy
-    low:[[-1.23,.72,-.24,.2],[-1.12,.79,-.3,.29],[-.78,.83,-.3,.3],[0,.795,-.3,.3],[.56,.795,-.3,.28],[.8,.83,-.3,.26],[1.1,.79,-.3,.18],[1.23,.72,-.27,.08]],
-    cab:[[-1.14,.62,.16,.3],[-1.0,.71,.16,.7],[-.6,.72,.16,.77],[.36,.71,.16,.77],[.58,.69,.16,.5],[.76,.64,.16,.26]],
-    roof:[[-1.04,.6,.71,.775],[-.9,.68,.72,.8],[.34,.68,.72,.8],[.48,.6,.71,.77]],roofAccent:1,
-    bar:1,lightY:-.06,tailY:.0,lx:.46
+    car:{kind:'offroad',L:2.5,W:1.84,H:1.42,wb:[.74,-.78],wr:.35,ww:.28,rails:true,bar:true,spare:false},
+    wheels:[[.73,.74,.97],[-.73,.74,.97],[.75,-.78,.97],[-.75,-.78,.97]],glow:[.62,.12,1.24,.1,-1.46]
   }
 ];
 // ---- the hidden garage bodies (see garageOn) ----
@@ -2058,6 +2052,19 @@ BODY_SHAPES.push(
     }
   }
 );
+// the pieces of one of the first three bodies, by material; made once each for Pretty and Fast graphics
+const partCache={};
+const JET_Y=[-.06,-.12,-.06]; // how high the rocket at the back of each sits (the garage bodies: .02)
+function carParts(body,gl){
+  const key=body+(gl?'g':'');if(partCache[key])return partCache[key];
+  const B=BODY_SHAPES[body].car,ac='#80807e'; // (a stand-in: whatever is this colour gets the accent material)
+  const extra=(put,o)=>{ // the rocket the boost flame comes out of, and for the Brick a bull bar
+    put(MK.at(MK.wheelTurn([[.07,.16],[.1,-.06],[.17,-.02],[.2,.1],[.19,.15],[.165,.15],[.14,.075],[0,.07]],gl?20:10),0,JET_Y[body]+CAR_Y,o.zR+.03,0,Math.PI/2),'#8b93a3',{r:.3,m:.8});
+    if(body===2){const y=.62;put(MK.tube([[-.56,y-.2,o.zF+.03],[-.5,y+.12,o.zF+.09],[.5,y+.12,o.zF+.09],[.56,y-.2,o.zF+.03]],.035,gl?8:5),ac,o.PM);put(MK.tube([[-.52,y-.04,o.zF+.08],[.52,y-.04,o.zF+.08]],.028,gl?8:5,{straight:true}),ac,o.PM)}
+  };
+  const c=MK.car(Object.assign({paint:'#7e8080',second:ac,wingC:ac,roof:body===2?ac:null,trim:'#161a28',glass:'#0b1222',detail:gl?1:0,parts:true,extra},B)),P=c.parts;P.tail=c.tail;
+  for(const k in P){P[k].translate(0,-CAR_Y,0);SHARED_G.add(P[k])}return (partCache[key]=P);
+}
 function buildCarModel(team,body,accent,kit){
   const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);
   const T=TEAM[team],gl=glossOn(),aHex=new THREE.Color(ACCENTS[accent]||ACCENTS[0]).getHex(),K=KIT&&kit?kit:null;
@@ -2065,34 +2072,20 @@ function buildCarModel(team,body,accent,kit){
   const mT=gl?std(0x0c0e16,.92,0):lam(0x0c0e16),mR=gl?std(aHex,.25,.8):lam(aHex);
   const mG=gl?std(0x0b1222,.06,.9,{emissive:0x0c1c3a}):(matCache.glass||(matCache.glass=new THREE.MeshLambertMaterial({color:0x0b1222,emissive:0x0c1c3a})));
   const head=bas(0xfff3c4),tail=bas(0xff3048);
-  const B=BODY_SHAPES[body]||BODY_SHAPES[0],zN=B.make?0:B.low[B.low.length-1][0],zT=B.make?0:B.low[0][0];
+  const B=BODY_SHAPES[body]||BODY_SHAPES[0];
   if(B.make){
     // a garage body builds itself from the kit; its trim is one vertex-coloured material (see carKit)
     const mTr=gl?(matCache.trimS||(matCache.trimS=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.5,metalness:.3,envMap:stadiumEnv(),envMapIntensity:1}))):(matCache.trimL||(matCache.trimL=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true})));
     B.make(carKit(inner,{B:mB,G:mG,A:mA,H:head,T:tail,trim:mTr}));
-  }else{
-  loft(inner,B.low,mB,{n:4.5,taper:.07});
-  loft(inner,B.cab,mG,{n:3.2,taper:.2,s:24});
-  loft(inner,B.roof,B.roofAccent?mA:mB,{n:4,taper:.06,s:10,m:20});
-  box(inner,1.42,.1,2.2,0,-.33,0,mD);                                     // underbody
-  box(inner,1.46,.06,.24,0,-.31,zN-.1,mD);                                // front splitter
-  box(inner,1.3,.11,.1,0,-.22,zT+.03,mD);                                 // rear diffuser
-  box(inner,.9,.1,.03,0,B.lightY-.02,zN+.004,mD);                         // grille
-  for(const sx of [-1,1]){
-    box(inner,.26,.075,.04,sx*B.lx,B.lightY+.06,zN-.012,head);
-    box(inner,.04,.07,1.0,sx*.79,-.29,0,mD);                              // side skirts
-  }
-  box(inner,1.1,.06,.04,0,B.tailY+.04,zT-.004,tail);                      // tail light bar
-  if(B.wing){
-    const [ww,wh,wd,wy,wz,sh]=B.wing;
-    box(inner,ww,wh,wd,0,wy,wz,mA);box(inner,.06,.16,wd+.04,-ww/2,wy+.04,wz,mA);box(inner,.06,.16,wd+.04,ww/2,wy+.04,wz,mA);
-    box(inner,.09,sh,.12,-.5,wy-sh/2,wz+.02,mD);box(inner,.09,sh,.12,.5,wy-sh/2,wz+.02,mD);
-  }
-  if(B.bar){box(inner,1.5,.1,.08,0,-.14,zN+.03,mA);box(inner,.9,.05,.5,0,.82,-.3,mD)}
   }
   // Everything so far is fixed to the body: weld it into one mesh per material (see joinMeshes). The lights don't cast a
   // shadow (they sit flush on the body, inside its outline).
   for(const m of joinMeshes(inner))m.castShadow=m.material!==head&&m.material!==tail;
+  if(B.car){ // the three bodies everyone has: one shape per material already, shared by every car that wears it
+    const C=carParts(body,gl),add=(k,mat,sh)=>{if(!C[k])return;const m=new THREE.Mesh(C[k],mat);m.castShadow=sh;inner.add(m)};
+    const mTr=gl?(matCache.partG||(matCache.partG=MK.mat({env:1,more:{envMap:stadiumEnv()}}))):(matCache.trimL||(matCache.trimL=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true})));
+    add('paint',mB,true);add('second',mA,true);add('glass',mG,true);add('trim',mTr,true);add('lamp',head,false);add('tail',tail,false);
+  }
   // the kit: a decal on the paint, an antenna topper and a roof hat (welded in), other wheels (kit.js)
   const skin=K?KIT.dress(inner,K,{team,body,aHex,gl,mB}):null,wk=K?KIT.wheel(K[5],{gl,aHex,mT,mR,mD}):null;
   const wG=wk?wk.g:[wheelG,hubCapG,spokesG],wM=wk?wk.m:[mT,mR,mD];
@@ -2108,13 +2101,13 @@ function buildCarModel(team,body,accent,kit){
     inner.add(w);wheels.push({g:w,spin,front:z>0,y0:w.position.y,sz});
   }
   const flame=new THREE.Mesh(new THREE.ConeGeometry(.24,1.4,10),new THREE.MeshBasicMaterial({color:T.flame[0],transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
-  flame.rotation.x=-Math.PI/2;flame.position.set(0,.02,-1.6);flame.visible=false;inner.add(flame);
+  flame.rotation.x=-Math.PI/2;const jy=B.car?JET_Y[body]:.02;flame.position.set(0,jy,-1.6);flame.visible=false;inner.add(flame);
   let boostGlow=null;
   if(gl){
-    const [hx,hy,hz,ty,tz]=B.glow||[B.lx,B.lightY+.06,zN+.05,B.tailY+.04,zT-.05]; // where the head and tail lights glow
+    const [hx,hy,hz,ty,tz]=B.glow; // where the head and tail lights glow
     for(const sx of [-1,1]){const h=glowSprite(0xfff3c4,.5,.9);h.position.set(sx*hx,hy,hz);inner.add(h)}
     const t=glowSprite(0xff3048,.45,1.5);t.position.set(0,ty,tz);inner.add(t);
-    boostGlow=glowSprite(T.flame[0],.7,3.2);boostGlow.position.set(0,.02,-1.7);boostGlow.visible=false;inner.add(boostGlow);
+    boostGlow=glowSprite(T.flame[0],.7,3.2);boostGlow.position.set(0,jy,-1.7);boostGlow.visible=false;inner.add(boostGlow);
   }
   return{g,inner,wheels,flame,boostGlow,skin,kitTrail:!!(K&&KIT.has(1,K[1]))};
 }
