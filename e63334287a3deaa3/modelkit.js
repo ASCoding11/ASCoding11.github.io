@@ -401,14 +401,14 @@
     const lash = '#17110e', lip = face.lips || MK.mix(skin, '#8a3030', 0.42);
     if (det) {
       put(MK.paint(MK.loft([{ y: 0.013 * k, z: 0.0445 * k, w: 0.0034 * k, f: 0.004 * k, b: 0.004 * k }, { y: 0.002 * k, z: 0.046 * k, w: 0.004 * k, f: 0.0062 * k, b: 0.004 * k }, { y: -0.0085 * k, z: 0.047 * k, w: 0.0072 * k, f: 0.0098 * k, b: 0.005 * k }, { y: -0.0135 * k, z: 0.047 * k, w: 0.0064 * k, f: 0.006 * k, b: 0.004 * k }], { seg: 8, sub: det }), skin, { r: 0.55 }));
-      put(MK.paint(MK.at(MK.ball(0.0125 * k, 0.0026 * k, 0.004 * k, 8), 0, -0.0305 * k, 0.0462 * k), lip, { r: 0.45 }));
+      put(MK.paint(MK.tube([[-0.0122 * k, -0.0288 * k, 0.0440 * k], [-0.005 * k, -0.0306 * k, 0.0478 * k], [0.005 * k, -0.0306 * k, 0.0478 * k], [0.0122 * k, -0.0288 * k, 0.0440 * k]], [0.0013 * k, 0.0026 * k, 0.0026 * k, 0.0013 * k], 6, { sub: 1 }), lip, { r: 0.45 }));
     }
     for (const s of [-1, 1]) {
       put(MK.paint(MK.at(MK.ball(0.0088 * k, 0.0056 * k, 0.005 * k, det ? 10 : 6), s * 0.0162 * k, 0.0045 * k, 0.0412 * k, 0, s * 0.22, 0), '#f3efe8', { r: 0.25 }));
       put(MK.paint(MK.at(MK.ball(0.0042 * k, 0.0046 * k, 0.0026 * k, det ? 8 : 5), s * 0.0158 * k, 0.0045 * k, 0.0452 * k, 0, s * 0.2, 0), face.eyes || '#2b1c12', { r: 0.15 }));
       if (det) {
-        put(MK.paint(MK.at(MK.ball(0.0094 * k, 0.0017 * k, 0.0046 * k, 8), s * 0.0162 * k, 0.0096 * k, 0.0422 * k, 0, s * 0.24, s * -0.06), lash, { r: 0.6 }));
-        put(MK.paint(MK.at(MK.box(0.0175 * k, 0.0036 * k, 0.005 * k, 0.0015 * k), s * 0.0168 * k, 0.0185 * k, 0.0442 * k, -0.12, s * 0.3, s * (face.brow || 0.04)), hc === '#bald' ? lash : MK.mix(hc, lash, 0.35), { r: 0.8 }));
+        put(MK.paint(MK.at(MK.ball(0.0094 * k, 0.0017 * k, 0.0046 * k, 8), s * 0.0162 * k, 0.0098 * k, 0.0422 * k, 0, s * 0.24, s * 0.05), lash, { r: 0.6 }));
+        put(MK.paint(MK.at(MK.box(0.0160 * k, 0.0036 * k, 0.005 * k, 0.0015 * k), s * 0.0165 * k, 0.0192 * k, 0.0442 * k, -0.12, s * 0.3, s * (face.brow == null ? 0.11 : face.brow)), hc === '#bald' ? lash : MK.mix(hc, lash, 0.35), { r: 0.8 }));
       }
       put(MK.paint(MK.at(MK.ball(0.0048 * k, 0.0128 * k, 0.0082 * k, det ? 8 : 6), s * 0.0392 * k, -0.002 * k, -0.004 * k, 0.12, s * 0.35, 0), skin, { r: 0.6 }));
     }
@@ -439,7 +439,7 @@
       { y: 0.655, w: 0.083 * (wa + c) / 2, f: 0.060 * (wa + c) / 2, b: 0.052 * c, n: 2.4 }, { y: 0.715, w: 0.095 * c, f: 0.068 * c, b: 0.057 * c, n: 2.6 }, { y: 0.765, w: 0.099 * c * (0.5 + 0.5 * s), f: 0.065 * c, b: 0.060 * c, n: 2.6 },
       { y: 0.802, w: 0.0925 * s, f: 0.051 * c, b: 0.056 * c, n: 2.3 }, { y: 0.826, w: 0.070 * s, f: 0.040, b: 0.047, n: 2.1 }, { y: 0.846, w: 0.046 * s, f: 0.033, b: 0.040 }, { y: 0.862, w: 0.036 * b.neck, f: 0.030 * b.neck, b: 0.036 * b.neck }];
     if (o.torso) o.torso(torso); // reshape the body under the shirt: shoulder pads, a big belly, armour
-    const tuck = top.tuck == null ? top.kind === 'tank' || bot.kind === 'shorts' : top.tuck, hem = (i) => cl * (tuck ? 1 : i === 0 ? 1.13 : i === 1 ? 1.10 : i === 2 ? 1.08 : 1);
+    const tuck = top.tuck == null ? top.kind === 'tank' || bot.kind === 'shorts' : top.tuck, hem = (i) => cl * (tuck ? 1 : i === 0 ? 1.24 : i === 1 ? 1.17 : i === 2 ? 1.09 : 1);
     const wide = torso.map((r, i) => Object.assign({}, r, { w: r.w * hem(i), f: r.f * hem(i), b: r.b * hem(i) })); if (!tuck) wide[0].y = 0.487;
     const wTorso = (x, y) => {
       if (y < J.hip + 0.035) return [BI.hips, 1];
@@ -504,7 +504,7 @@
       add(MK.paint(MK.loft(lr, { seg: aseg, sub, cap: ['round', pants ? 'flat' : 'round'] }), ls ? (x, y) => (y < sockY ? sock.c : y < J.hip - 0.11 ? ls : legCol) : legCol, { r: pants || tight ? 0.85 : 0.56 }), wLeg);
       if (sock && !pants) { const f0 = leg.filter((r) => r.y < sockY - 0.01), at = f0[0] || leg[8], sr = [{ y: sockY, x: lx, w: at.w * 1.0, f: at.f, b: at.b }].concat(f0).map((r) => Object.assign({}, r, { w: r.w + 0.0022, f: r.f + 0.0022, b: r.b + 0.0022 })); if (sr.length > 1) { add(MK.paint(MK.loft(sr, { seg: aseg, sub, cap: 'none' }), sock.c, { r: 0.92 }), wLeg); if (sock.trim) add(MK.paint(MK.band([sr[0], sr[1]], 0.08, 0.3, 0.0012, { seg: aseg }), sock.trim, { r: 0.9 }), wLeg); } }
       if (bot.kind === 'shorts') {
-        const len = bot.len || 0.175, fl = bot.flare || 1, sr = [{ y: J.hip + 0.03, x: lx * 0.92, w: 0.049 * hp, f: 0.055 * hp, b: 0.062 * hp, n: 2.2 }, { y: J.hip - 0.035, x: lx * 1.03, w: 0.0565 * lg, f: 0.062 * lg, b: 0.066 * lg, n: 2.2 }, { y: J.hip - len * 0.6, x: lx * 1.08, w: 0.0585 * lg * fl, f: 0.064 * lg * fl, b: 0.0625 * lg * fl, n: 2.2 }, { y: J.hip - len, x: lx * 1.1, w: 0.0605 * lg * fl, f: 0.067 * lg * fl, b: 0.063 * lg * fl, n: 2.2 }];
+        const len = bot.len || 0.175, fl = bot.flare || 1, un = tuck ? 1 : 0.86, sr = [{ y: J.hip + 0.03 * un, x: lx * 0.92, w: 0.049 * hp * un, f: 0.055 * hp * un, b: 0.062 * hp * un, n: 2.2 }, { y: J.hip - (tuck ? 0.035 : 0.05), x: lx * 1.03, w: 0.0565 * lg, f: 0.062 * lg * (tuck ? 1 : 0.95), b: 0.066 * lg * (tuck ? 1 : 0.95), n: 2.2 }, { y: J.hip - len * 0.6, x: lx * 1.08, w: 0.0585 * lg * fl, f: 0.064 * lg * fl, b: 0.0625 * lg * fl, n: 2.2 }, { y: J.hip - len, x: lx * 1.1, w: 0.0605 * lg * fl, f: 0.067 * lg * fl, b: 0.063 * lg * fl, n: 2.2 }];
         add(MK.paint(MK.loft(sr, { seg: Math.max(aseg, 8), sub, cap: ['round', 'flat'], uv: uvOn ? [i ? 0.5 : 0, 0.36, i ? 1 : 0.5, 0.08] : null }), uvOn ? '#ffffff' : bot.c, { r: 0.85 }), (x, y) => { const t = smooth(J.hip + 0.03, J.hip - 0.06, y); return [BI.hips, 1 - t, BI[th], t]; });
         if (bot.trim) add(MK.paint(MK.band([sr[2], sr[3]], 0.72, 0.97, 0.0014, { seg: Math.max(aseg, 8) }), bot.trim, { r: 0.85 }), th);
       }
