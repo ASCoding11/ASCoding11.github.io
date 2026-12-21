@@ -1,7 +1,7 @@
 /*
  * Wet Paint: figures (WP.Figure). Every character is modelled, painted and animated here, in code: no model files.
  *
- * THE LOOK (see the style brief at the top of ../index.html): flat colour, three bands of cel shading and a dark ink
+ * THE LOOK (see the style brief at the top of ../index.html, the museum page): flat colour, three bands of cel shading and a dark ink
  * line round every part. Two kinds of body are built here: the game's round one (build.round: a big ball for the body
  * and a smaller ball for the head, smoothed into one shell with no neck; see roundShape below) and the tall, tapered
  * people of the saved museum models (a torso profile, a neck and a separate head).
@@ -272,6 +272,7 @@
     return [x, x * dep, (rd.fwd || 0) * Math.exp(-Math.pow((t - d.tb) / 0.3, 2))];
   }
   Fig.roundDims = roundDims;
+  Fig.toonRamp = toonRamp;      // the three bands, shared with the museum's props (js/kit.js)
   // armCurve(len, a1, a2): the line of an arm at rest whose upper half leans out by a1 and whose forearm hangs at a2
   // (radians from straight down), easing from one to the other through the elbow. Returns f(d) = [across, down (negative),
   // angle there] for a point d metres along the arm from the shoulder.
