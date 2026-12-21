@@ -1164,8 +1164,8 @@ const scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0x0b1433,240,640);
 const camera=new THREE.PerspectiveCamera(74,1,.25,1600);
 camera.position.set(0,30,-70);
-scene.add(new THREE.HemisphereLight(0xcfe0ff,0x1a2a22,.82));
-const sun=new THREE.DirectionalLight(0xffffff,.62);sun.position.set(30,80,-20);scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xcfe0ff,0x1a2a22,.78));
+const sun=new THREE.DirectionalLight(0xffffff,.59);sun.position.set(30,80,-20);scene.add(sun);
 // Pretty graphics: the sun moves almost straight overhead and casts real shadows of the cars and the ball onto the pitch, so
 // a shadow sits under the thing that casts it (which is also how you judge the ball's height). One shadow map covers the
 // whole pitch; only cars and the ball are drawn into it, so it costs a handful of draw calls.
@@ -1174,7 +1174,7 @@ const sun=new THREE.DirectionalLight(0xffffff,.62);sun.position.set(30,80,-20);s
   c.left=-hx;c.right=hx;c.top=hz;c.bottom=-hz;c.near=20;c.far=140;
   sun.shadow.mapSize.set(2048,3072);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=2;
 })();
-const fill=new THREE.DirectionalLight(0x9fb8ff,.25);fill.position.set(-40,30,60);scene.add(fill);
+const fill=new THREE.DirectionalLight(0x9fb8ff,.24);fill.position.set(-40,30,60);scene.add(fill);
 let gfx=store.get('gfx','high');
 function resize(){
   const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;
@@ -1480,7 +1480,7 @@ const bloom=(function(){
   const bright=mk('uniform vec2 px;void main(){vec3 c=(texture2D(t,vUv+px*vec2(-1.,-1.)).rgb+texture2D(t,vUv+px*vec2(1.,-1.)).rgb+texture2D(t,vUv+px*vec2(-1.,1.)).rgb+texture2D(t,vUv+px).rgb)*.25;float m=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.86,1.,m),1.);}',{px:{value:new THREE.Vector2()}});
   const blur=mk('uniform vec2 d;void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+d*1.385).rgb+texture2D(t,vUv-d*1.385).rgb)*.316;c+=(texture2D(t,vUv+d*3.231).rgb+texture2D(t,vUv-d*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}',{d:{value:new THREE.Vector2()}});
   // the last pass redraws the frame with the glow added, a little more colour and contrast, and darker corners
-  const mix=mk('uniform sampler2D b;uniform sampler2D b2;uniform float k;uniform float k2;void main(){vec3 c=clamp(texture2D(t,vUv).rgb+texture2D(b2,vUv).rgb*k2+texture2D(b,vUv).rgb*k,0.,1.);float l=dot(c,vec3(.2126,.7152,.0722));c=clamp(mix(vec3(l),c,1.1),0.,1.);c=mix(c,c*c*(3.-2.*c),.35);vec2 q=vUv-.5;c*=1.-dot(q,q)*.6;gl_FragColor=vec4(c,1.);}',{b:{value:null},b2:{value:null},k:{value:.3},k2:{value:.32}});
+  const mix=mk('uniform sampler2D b;uniform sampler2D b2;uniform float k;uniform float k2;uniform vec2 px;uniform float sh;void main(){vec3 s=texture2D(t,vUv).rgb;vec3 n=(texture2D(t,vUv+vec2(px.x,0.)).rgb+texture2D(t,vUv-vec2(px.x,0.)).rgb+texture2D(t,vUv+vec2(0.,px.y)).rgb+texture2D(t,vUv-vec2(0.,px.y)).rgb)*.25;s+=clamp(s-n,-.1,.1)*sh;vec3 c=clamp(s+texture2D(b2,vUv).rgb*k2+texture2D(b,vUv).rgb*k,0.,1.);float l=dot(c,vec3(.2126,.7152,.0722));c=clamp(mix(vec3(l),c,1.1),0.,1.);c=mix(c,c*c*(3.-2.*c),.35);vec2 q=vUv-.5;c*=1.-dot(q,q)*.6;gl_FragColor=vec4(c,1.);}',{b:{value:null},b2:{value:null},k:{value:.3},k2:{value:.32},px:{value:new THREE.Vector2()},sh:{value:.3}});
   const cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),bright),sc=new THREE.Scene();sc.add(quad);quad.frustumCulled=false;
   const sz=new THREE.Vector2(),zero=new THREE.Vector2();let tex=null,a=null,b=null,ha=null,hb=null,w=0,h=0,dead=false;
   function pass(m,src,dst){quad.material=m;m.uniforms.t.value=src;renderer.setRenderTarget(dst);renderer.render(sc,cam)}
@@ -1504,7 +1504,7 @@ const bloom=(function(){
       blur.uniforms.d.value.set(1/ha.width,0);pass(blur,ha.texture,hb);blur.uniforms.d.value.set(0,1/ha.height);pass(blur,hb.texture,ha);
       blur.uniforms.d.value.set(1/a.width,0);pass(blur,ha.texture,b);blur.uniforms.d.value.set(0,1/a.height);pass(blur,b.texture,a);
       blur.uniforms.d.value.set(2.2/a.width,0);pass(blur,a.texture,b);blur.uniforms.d.value.set(0,2.2/a.height);pass(blur,b.texture,a);
-      mix.uniforms.b.value=a.texture;mix.uniforms.b2.value=ha.texture;pass(mix,tex,null);
+      mix.uniforms.b.value=a.texture;mix.uniforms.b2.value=ha.texture;mix.uniforms.px.value.set(1/w,1/h);pass(mix,tex,null);
     }catch(e){dead=true;renderer.setRenderTarget(null);renderer.autoClear=true}
   }
   return{run};
