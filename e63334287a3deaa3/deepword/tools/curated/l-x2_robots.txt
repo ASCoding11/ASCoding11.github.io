@@ -976,3 +976,381 @@ Frost Walrus
 Split Mushroom
 Dark Dizzy
 Gate
+AZI-3
+R2-KT
+OOM-9
+TC-14
+TC-16
+L0-LA59|Lola
+IG-12
+R1 unit
+R3-S6|Goldie
+CZ-3
+LEP droid
+Power droid
+Pit droid
+Astromech droid
+Protocol droid
+Interrogator droid
+Dwarf spider droid
+Octuptarra droid
+Crab droid
+Commando droid
+Hailfire droid
+Spider droid
+KX security droid
+Kaytoo
+Nanny droid
+Hot Shot
+Nemesis Prime
+Shockblast
+Mudflap
+Jolt
+Sideways
+Demolishor
+Chromia
+Moonracer
+Firestar
+Elita One
+Windblade
+Nautica
+Slug
+Strafe
+Scorn
+Junkheap
+Soundblaster
+Megatronus
+Nova Prime
+Vector Prime
+Solus Prime
+Quickstrike
+Stratosphere
+Quintessons
+Sky Lynx
+Volcanicus
+Leader-1
+Cy-Kill
+Turbo
+Scooter
+Bugbite
+Zod
+Voltron Lion Force
+Black Lion
+Red Lion
+Green Lion
+Blue Lion
+Yellow Lion
+Vehicle Voltron
+Robotech Valkyrie
+Macross
+VF-1S
+VF-25 Messiah
+Mazinkaiser
+Mazinger
+Getter Robo G
+Combattler
+Voltes
+Trider G7
+Zambot 3
+Daitarn
+Gaiking
+Grendizer U
+Dancougar
+Raideen
+Danguard Ace
+Baldios
+Ideon
+Xabungle
+L-Gaim
+Votoms|Scopedog
+Dragonar
+Granzort
+Brave Exkaiser
+Fighbird
+Da Garn
+Might Gaine
+J-Decker
+Goldran
+Dagwon
+Getter Arc
+Big Zam
+Zeong
+Psyco Gundam
+The O
+Quin Mantha
+Hi-Nu Gundam
+Gundam Mk-II
+Zaku II
+GM
+Guncannon
+Guntank
+Acguy
+Z'Gok
+Gyan
+Rick Dias
+Methuss
+ZZ Gundam
+Full Armor Gundam
+Gundam Ez8
+Gundam Unicorn
+Banshee
+Sinanju
+Kshatriya
+Xi Gundam
+Penelope
+Crossbone Gundam
+Victory Gundam
+V2 Gundam
+Burning Gundam
+Gundam X
+Gundam Deathscythe Hell
+Altron Gundam
+Strike Gundam
+Aegis Gundam
+Buster Gundam
+Duel Gundam
+Blitz Gundam
+Infinite Justice
+Destiny Gundam
+Impulse Gundam
+Akatsuki
+Gundam Dynames
+Gundam Kyrios
+Gundam Virtue
+Cherudim
+Arios
+Seravee
+Gundam AGE-1
+Reconguista G-Self
+Gundam Barbatos Lupus Rex
+Gusion
+Kimaris
+Bael
+Calibarn
+Pharact
+Darilbalde
+Unit-04
+Mark.06
+Unit-08
+Unit-13
+Jet Alone
+Armitage
+Chi
+Plum
+Astro
+Cobalt
+Tetsuwan Atom
+King Joe
+Windom
+Mechagodzilla 1974
+Kiryu Mechagodzilla
+MechaGodzilla 2021
+Romeo Blue
+Horizon Brave
+Tacit Ronin
+Lucky Seven
+Echo Saber
+Vulcan Specter
+Mammoth Apex
+November Ajax
+Metro
+Axelrod
+Short Circuit robot
+S.A.I.N.T.
+Max
+Tobor
+Kronos
+Killbots
+Huey
+Dewey
+Louie
+Drones
+Robot Monster
+Ro-Man
+Futura
+SID 6.7
+Vicky
+NS-5
+NS-4
+NDR-114
+OS1
+Pris Stratton
+Nexus-7
+Nexus-9
+Sapper Morton
+Freysa
+Replicant
+MU-TH-UR 6000
+Annalee Call
+T-850
+T-5000
+T-600
+T-1000000
+Carl
+Pops
+Marcus
+John Henry
+Catherine Weaver
+Cromartie
+Genisys
+HK Aerial
+Hunter-Killer
+Moto-Terminator
+Harvester
+EM-208
+Otomo
+Snacky
+Scutters
+Juliana Tainer
+Soong-type android
+Vic
+Rayna
+Andrea
+Vaal
+Control
+Hugh
+Seven
+Borg drone
+Soji Asha
+Dahj Asha
+Badgey
+Holo-Janeway
+Yellow Devil
+CWU-01P
+Rock Monster
+Alia
+Layer
+Pallette
+Signas
+Infinity Mijinion
+Vanishing Gungaroo
+Commander Yammark
+Ground Scaravich
+Blaze Heatnix
+Blizzard Wolfang
+Metal Shark Player
+Rainy Turtloid
+Shield Sheldon
+Optic Sunflower
+Gravity Antonion
+Tornado Tonion
+Burn Rooster
+Avalanche Yeti
+Bamboo Pandamonium
+Spiral Pegasus
+Dark Mantis
+Ground Dino
+Wind Crowrang
+Omega Zero
+Craft
+Pandora
+Model A
+Grey
+GutsMan.EXE
+Bass.EXE
+Mega Man Star Force
+Chaos Gamma
+Motobug
+Buzz Bomber
+Crabmeat
+Chopper Badnik
+Caterkiller
+Newtron
+Tails Doll
+Shard
+Metal Overlord
+Robo Bowser
+Golurk
+Golett
+Smoke
+Triborg
+Jack-6
+Jack-7
+Combot
+Alisa Bosconovitch
+Prototype Jack
+Gun Jack
+Mechagon
+Null Sector
+MEKA
+Wrecking Ball
+Camille Ferros
+Rumble's mech
+Constructor
+Felicity
+Morality Core
+Curiosity Core
+Anger Core
+Animal King
+Defective Turret
+Cave Johnson AI
+The Many
+Durandal
+Leela
+Tycho
+Serina
+Isabel
+Promethean Knight
+Sentinel Halo
+Penitent Tangent
+Geth Prime
+Nazara
+Catalyst
+Glyph
+SAM
+Vigil
+21O
+Pod 042
+Pod 153
+Engels
+Simone
+Beauvoir
+Hegel
+Grun
+Operator 6O
+Operator 21O
+Machine lifeform
+Weltall
+Xenogears
+Brigandier
+Heimdal
+Stier
+Seibzehn
+Yggdrasil
+Omega Xenogears
+Alkanshel
+Chrono Trigger Robo|Prometheus Robo
+R66-Y
+Atropos XR
+Mother Brain
+Golbez's Giant of Babil
+Giant of Babil
+Cait Sith
+Roche
+Magitek Armor
+Miss Nanny
+Securitron
+Mr. House
+Automatron
+Cronk
+Zephyr
+B2 Battle Droid
+IG-100 MagnaGuard
+Octuptarra
+Hyena bomber
+MSE-6
+GNK power droid
+Treadwell
+ID10
+ID9
+KX-series
+Death Star droid
+R5-D2
+Q9-0 Zero
+CB-23
+CT-6LO
+Mister Bones
+8D8
+IG-88B
+DUM series
+GoBots|Go-Bots

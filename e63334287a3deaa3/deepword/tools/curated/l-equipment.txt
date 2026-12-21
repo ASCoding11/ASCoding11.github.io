@@ -378,7 +378,7 @@ Wind gauge
 Grips
 Hand grips
 Rhythmic gymnastics ball
-Rhythmic gymnastics clubs|clubs
+Rhythmic gymnastics clubs
 Rhythmic gymnastics hoop
 Rhythmic gymnastics rope
 Air track
@@ -1158,6 +1158,388 @@ Pogo stick|pogo
 # "Sports bag" (the British gym bag) is an answer of its own that nobody ranks: as a spelling of the gym bag, a
 # typed "sports bra", "sports car" or "sports day" was read as a misspelling of it and shown as Gym bag.
 Sports bag
+gap wedge
+utility iron
+rescue club
+jo staff
+escrima sticks
+kama
+sai
+tonfa
+obi
+dobok
+girdle
+rib guard
+visor for football
+facemask cage
+goalie skates
+jock
+garter belt for hockey
+hockey socks
+pitchers rubber
+fastpitch bat
+slowpitch bat
+t ball bat
+wicketkeeping gloves
+inner gloves
+golf pencil holder
+ball washer
+push cart
+court shoes
+golf spikes
+track spikes for sprinting
+cross country spikes
+long jump spikes
+high jump shoes
+throwing shoes
+boxing shoes
+kayak helmet
+cricket ball machine
+sled hockey sled
+snow skates
+nordic skis
+alpine skis
+freestyle skis
+backcountry skis
+powder skis
+twin tip skis
+splitboard
+snowblade
+monoski
+sit ski
+stick bag
+goalie leg pads
+goalie chest protector
+sweep oar
+coxswain megaphone
+sup paddle
+surf ski
+wave ski
+fish surfboard
+gun surfboard
+soft top surfboard
+knee board
+slalom ski
+tow tube
+wakesurf board
+windsurf board
+windsurf sail
+centreboard|centerboard
+daggerboard
+rudder
+dry bag
+spray jacket
+sailing gloves
+sailing boots
+hiking straps
+grappling dummy
+bjj gi
+bag gloves
+reflex bag
+wall bag
+maize bag
+aqua bag
+shin instep guards
+squat stand
+cable crossover
+ez curl bar
+fractional plates
+spring collars
+flat bench
+incline bench
+decline bench
+adjustable bench
+captain's chair
+push up bars
+pull up rings
+climbing rope for crossfit
+sled push|prowler
+weight sled
+power bag
+bulgarian bag
+gada
+vibration plate
+mini stepper
+treadmill mat
+peanut ball
+foam block
+cork block
+meditation cushion
+zafu
+yoga blanket
+yoga towel
+yoga swing
+aerial silks
+aerial hoop|lyra
+pole for pole fitness
+trapeze
+circus trapeze
+tightrope
+unicycle for circus
+rope for climbing
+autobelay
+atc belay device
+prusik
+daisy chain
+locking carabiner
+nut tool
+ice axe leash
+via ferrata kit
+fat bike
+fixie
+recumbent bicycle
+handcycle
+velodrome bike
+electric bike|e bike
+longboard skateboard
+stunt scooter
+mini ramp
+vert ramp
+roller skis
+ski poles for nordic
+snowshoe poles
+nocks
+broadheads
+field points
+chest guard for archery
+bow stringer
+archery boss
+target face
+sling for archery
+dartboard cabinet
+throw line
+darts case
+pool cue case
+cue tip
+bridge rest
+spider rest
+bowling bag
+bowling wrist support
+lane conditioner
+curling delivery stick
+gripper
+slider shoe
+discus cage
+hammer throw cage
+hammer throw hammer
+javelin for training
+vortex
+turbo jav
+steeplechase barrier
+water jump
+pole for vaulting
+long jump board
+tape measure
+anemometer
+lap bell
+finish post
+spike wrench
+racing flats
+singlet for running
+running shorts
+running belt
+running vest
+tracksuit
+neck gaiter
+balaclava
+arm band for phone
+fitness tracker
+pedometer
+bike lights
+bike bell
+bike mirror
+water bottle cage
+cyclometer
+smart trainer
+spin shoes
+paddle board pump
+leash for paddleboard
+deck pad
+pool buoy
+swim fins short
+zoomers
+swim snorkel center
+ear band
+mirrored goggles
+anti fog spray
+swim bag
+pull float
+swim tether
+resistance parachute for swimming
+water polo net
+snorkelling set
+octopus regulator
+depth gauge
+dive slate
+reef hook
+surface marker buoy
+dive flag
+spear gun
+pole spear
+sling spear
+fishing tackle
+spinning rod
+baitcaster
+spinning reel
+fly line
+tippet
+leader line
+swivel
+jig
+spinner
+spoon lure
+crankbait
+soft plastic lure
+fly box
+rod holder
+fish finder
+creel
+keepnet
+bait bucket
+hunting rifle
+bow for hunting
+decoy
+duck call
+tree stand
+hunting blind
+paintball gun|paintball marker
+paintball mask
+paintball hopper
+airsoft gun
+laser tag gun
+nerf blaster
+saddle cloth
+numnah
+stirrup leathers
+breastplate
+crupper
+horse boots
+bell boots
+fly mask
+lunge line
+lunge whip
+dressage whip
+riding gloves
+body protector
+air vest
+chaps
+half chaps
+hackamore
+bitless bridle
+snaffle bit
+curb bit
+cavesson
+noseband
+horse rug
+cross country fence
+water tray
+cavaletti
+dressage letters
+mounting block
+western saddle
+english saddle
+roping dummy
+bull riding vest
+bareback rigging
+goat tying string
+rodeo chaps
+polo mallet head
+polocrosse racquet
+hurley bas
+gaelic goalposts
+rugby post pads
+corner post
+contact suit
+ruck pad
+rugby tee
+holding block
+agility poles
+speed bands
+resistance sled
+pole for limbo
+limbo bar
+long jump rope
+cheer pom pons
+cheer bow
+cheerleading mat
+landing mat for gymnastics
+balance beam low
+floor exercise mat|spring floor
+springboard for diving
+diving block
+dive stick
+dive rings
+ringo ring
+quoit ring
+deck quoits
+deck shuffleboard
+bocce set
+lawn bowls jack
+bowls mat
+bowls measure
+croquet hoop|croquet wicket
+tchoukball
+molkky
+skittle pins
+candlepins
+duckpins
+duckpin bowling ball
+pinsetter
+steel tip darts
+soft tip darts
+dart board surround
+portable hoop
+mini hoop
+shot trainer
+dribble goggles
+headband for basketball
+volleyball knee pads
+volleyball shoes
+ball cart for volleyball
+setter trainer
+handball goal
+handball shoes
+resin for handball
+netball ring
+korfball post
+lacrosse head
+lacrosse mesh
+lacrosse shaft
+lacrosse arm pads
+goalie throat guard
+lacrosse goalie stick
+squash ball yellow dot
+badminton shuttle
+racquet string
+replacement grip
+tennis ball can
+umpire's chair
+net post
+singles sticks
+court divider
+court squeegee
+roll dodger
+line tape
+court line marker
+field marker
+line marking machine
+field goal posts
+crossbar for soccer
+goalkeeper jersey
+captain armband
+referee watch
+linesman flag|assistant referee flag
+vanishing spray
+substitution board
+futsal goal
+marker discs
+flat markers
+dome cones
+training poles
+mannequin
+free kick wall
+training dummy
+bobber
 
 [drop]
 # (nothing: the list has no data answers)

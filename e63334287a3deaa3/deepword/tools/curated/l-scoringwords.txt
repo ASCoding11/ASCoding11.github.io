@@ -1203,6 +1203,522 @@ Grey cup
 Sam maguire
 Liam maccarthy
 Premiership flag|flag
+Reverse dunk
+Poster dunk|posterizer
+Reverse layup
+Finger roll
+Euro step layup
+Three point play
+Logo three
+Step back three
+Dagger
+Mid range jumper
+Interception return touchdown
+Walk off field goal
+Fifty yard field goal
+One point safety
+Scorpion kick
+Chip shot goal
+Curler|curled shot
+Back heel goal
+Silver goal
+Direct free kick goal
+Counter attack goal
+Set piece goal
+Near post header
+Far post header
+Thunderbolt
+Daisy cutter
+Nutmeg goal
+Deflected goal
+First time finish
+One on one finish
+Penalty shot goal
+Between the legs goal
+Michigan goal|lacrosse style goal
+Spin o rama
+Breakaway goal
+Pinch hit home run
+Stolen base
+Bases loaded triple
+Triple in baseball
+Double in baseball
+Bunt for a hit
+Love hold
+Straight sets win
+Five set win
+Approach shot winner
+Lob winner
+Drop volley
+Stop volley
+Swinging volley
+Kick serve ace
+Serve and volley
+Jumping smash
+Ace down the t
+Roll shot
+Pipe attack
+Quick attack
+Back row attack
+Jump serve ace
+Float serve ace
+Setter dump
+Pitch in
+Holed putt
+Shooting your age
+Greenie
+Sandie
+Barkie
+Arnie
+Chippie
+Bingo bango bongo
+Caught and bowled
+Caught at slip
+Quadruple century
+Maiden century
+Fastest fifty
+Super over win
+Penalty goal
+Maul try
+Chip and chase try
+Bonus point win
+Checkside punt
+Goal from the boundary
+Point from play
+Sideline cut point
+Remise
+Stop hit
+Counter attack in fencing
+Coupe
+Ko|k.o.
+Technical decision
+Corner retirement
+Referee stops the contest|rsc
+Uppercut knockout
+Liver shot
+Counterpunch knockout
+Guillotine choke
+Ankle lock
+Arm triangle choke
+Darce choke
+Anaconda choke
+Kneebar
+Omoplata
+Gogoplata
+Americana
+Ezekiel choke
+North south choke
+Von flue choke
+Tap out
+Verbal submission
+Flying knee knockout
+Head kick knockout
+Spinning back fist
+Superman punch
+Elbow knockout
+Slam knockout
+Powerbomb
+Piledriver
+Suplex
+Ddt
+Sharpshooter
+Figure four leglock|figure four
+Stone cold stunner|stunner
+Rko
+Chokeslam
+Tombstone piledriver
+F5
+Spear
+Frog splash
+Moonsault
+Shooting star press
+450 splash
+Superkick
+Elbow drop
+Leg drop
+Peoples elbow
+Five knuckle shuffle
+Attitude adjustment
+Pedigree
+Sweet chin music
+Go to sleep
+Curb stomp
+Codebreaker
+Rainmaker
+Ladder match win|grabbing the belt
+Royal rumble win
+Money in the bank cash in
+Battle royal win
+Osoto gari
+Harai goshi
+Tai otoshi
+O goshi
+Kesa gatame
+Juji gatame
+Hansoku make
+Yorikiri
+Oshidashi
+Hatakikomi
+Uwatenage
+Tsukiotoshi
+Hikiotoshi
+Yoritaoshi
+Oshitaoshi
+Tsukidashi
+Sotogake
+Kotenage
+Kinboshi
+World record
+Personal best|pb
+Olympic record
+Season best
+National record
+Fosbury flop
+Western roll
+Scissors jump
+First attempt clearance
+Bump and run
+Drafting pass
+Dive bomb pass
+Win the pole
+Fuel mileage win
+Daytona 500 win
+Indy 500 win|indianapolis 500 win
+Le mans win
+Monaco grand prix win
+No scope
+Quick scope
+360 no scope
+Trickshot|trick shot
+Collateral
+Hexakill
+Rampage
+Unstoppable
+Godlike
+Shutdown
+Hardpoint
+Domination
+Search and destroy win
+Frag
+Kill confirmed
+Backdoor
+Inhibitor kill
+Roshan kill
+Ultra kill
+Monster kill
+Megakill
+Speedrun world record
+100 percent completion
+Platinum trophy
+Achievement unlocked
+Tactical nuke
+Nuke killstreak|nuke
+Five in a row|gomoku
+Atari capture
+World domination
+Victory points
+Longest road
+Largest army
+Longest route
+Correct accusation
+Correct guess
+Getting home in sorry
+Getting home in ludo|ludo home
+Candy land castle
+Reaching home in trouble
+Crazy eights win
+Winning the war
+Slapjack slap
+Ratscrew slap
+Shooting the moon in hearts
+Pinochle meld
+Marriage in pinochle
+Double pinochle
+Trump card
+Five card charlie
+Ace high
+High card
+The nuts
+Ron
+Tsumo
+Riichi
+Thirteen orphans
+Farkle
+Hot dice
+Natural in craps
+Hard eight
+Freeze tag
+Red rover
+King of the hill
+Four square king
+Musical chairs win
+Rock paper scissors win
+Thumb war pin
+Simon says win
+Ton
+Ton forty
+Bull finish
+Ton plus checkout
+Double sixteen
+Around the clock
+Frame ball
+Frame win
+Break and dish
+Snooker
+Seven ten pickup
+300 game
+Brooklyn strike
+Pocket strike
+Honor score
+800 series
+Five bagger
+Candlepin strike
+Raise takeout
+Hit and roll
+Draw to the button
+Freeze in curling
+Pick three
+Pick four
+Pick five
+Win bet
+Across the board
+Kentucky derby win
+Grand national win
+Quick stick goal
+Dive shot
+Air gait goal
+Bounce shot
+Underhand shot
+Sidearm shot
+Overhand shot
+Two point goal in lacrosse
+Crease dive
+Backhand goal
+Kempa trick|kempa
+Spin shot
+Seven meter throw
+Empty goal
+Super shot
+Centre pass goal|center pass goal
+Neck shot
+Tail shot
+Raid point
+Super raid
+Tackle point
+Super tackle
+Do or die raid
+Roll spike
+Sunback spike
+Scoober
+Hammer throw in ultimate
+Carreau
+Pointing shot
+Reverse stick goal
+Tomahawk shot
+Bucket|buckets
+Camel spin
+Sit spin
+Layback spin
+Flying camel
+Step sequence
+Split jump
+Waltz jump
+Triple lutz
+Quad lutz
+Ina bauer
+Spread eagle
+Hydroblade
+Cantilever
+Yurchenko
+Amanar
+Produnova
+Tsukahara
+Kovacs
+Tkatchev
+Iron cross
+Maltese cross
+Flair
+Biles
+Armstand dive
+Reverse dive
+Inward dive
+Tre flip|360 flip
+Hardflip
+Varial flip
+Pop shove it
+Boardslide
+50 50 grind
+5 0 grind
+Crooked grind
+Nosegrind
+Smith grind
+Feeble grind
+Lipslide
+Manual
+Nose manual
+Impossible
+Casper
+Boneless
+Frontside air
+Backside air
+Mctwist
+Indy grab
+Method air
+Melon grab
+Stalefish
+Japan air
+Christ air
+Nollie
+Laser flip
+Inward heelflip
+Bigspin
+Rock to fakie
+Axle stall
+Blunt slide
+Tailslide
+Noseslide
+Cork
+Double cork
+Triple cork
+Rodeo flip
+Misty flip
+1440
+1260
+1620
+Underflip
+Haakon flip
+Crippler
+Lincoln loop
+Mute grab
+Tail grab
+Nose grab
+Truck driver grab
+No hander
+Can can
+Turndown
+360 tailwhip
+Cash roll
+Double tailwhip
+Frontflip
+Heel clicker
+Nac nac
+Cliffhanger
+Kiss of death
+Lazy boy
+Rock solid
+Seat grab
+Hart attack
+Whip
+Carve
+Bottom turn
+Roundhouse cutback
+Layback
+Full rotation
+Kerrupt flip
+Robin hood
+Shoot off win
+Clay kill|dead bird
+Perfect 25|straight in trap
+Multiball
+Super jackpot
+Replay
+Extra ball
+Wizard mode
+Skill shot
+Free game
+Extra life|1up
+Perfect bonus
+Super bowl win
+World series win
+Nba finals win
+Champions league win
+Wimbledon win
+Masters win
+Tour de france win
+Euros win
+Copa america win
+French open win
+Australian open win
+Us open win
+March madness win
+National championship
+Conference title
+Division title
+Pennant
+Wild card win
+Bowl win
+Rose bowl win
+Gold medal
+Personal record|pr
+Fastest time
+Course record
+Track record
+Lap record
+Victory
+Triumph
+Conquest
+Shellacking
+Knockout blow
+Haymaker
+Cross counter
+Left hook knockout
+Body shot knockout
+Standing eight
+Jab
+Combination punch
+Clinch win
+Dying length
+Trickle boast
+Reverse boast
+Crosscourt nick
+Volley nick
+Jump smash
+Net shot
+Stick smash
+Crosscourt smash
+Spinning net shot
+Forehand loop
+Power loop
+Counter loop
+Pendulum serve
+Reverse pendulum serve
+Tomahawk serve
+Ghost serve
+Net cord winner|net ball
+Around the net shot|around the post shot
+Hat trick of goals
+Four goal haul
+Five goal haul
+Hat trick of hat tricks
+Perfect round
+Clean round
+Shot clock buzzer beater
+Bonus free throw
+Technical free throw
+Flagrant free throws
+And one free throw
+Charge drawn
+Punt single|rouge single
+Fifty five yard field goal
+Rugby drop kick
+Penalty kick goal
+Kickoff touchdown
+Hook and ladder
+Fumblerooski
+Philly special
+Double reverse
+Halfback pass
+Wildcat touchdown
+Qb sneak touchdown
+Fade route touchdown
+Jump ball touchdown
+Goal line stand
+Two point conversion pass
+Onside kick recovery
+Interception
+Fumble recovery
+Sack
+Hat trick of sacks
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

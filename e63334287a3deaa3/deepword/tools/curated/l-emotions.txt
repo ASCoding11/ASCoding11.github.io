@@ -178,6 +178,22 @@ runners high
 [deep]
 
 [add]
+rejected feeling
+inspired feeling
+ominous feeling
+tense feeling
+protective feeling
+uncertain feeling
+imposter feeling
+homesick feeling
+nostalgic feeling
+mushy feeling
+needy feeling
+helpless feeling
+hopeless feeling
+lost feeling
+angry|mad|angered|angry feeling
+worried|anxiety|worry|worrying|fretful|fretting|anxiousness|anxious feeling
 # plural spellings that belong to the singular answer
 blah|blahs
 faint
@@ -382,7 +398,6 @@ solitude
 outcast
 alienated
 estranged
-rejected feeling
 sick at heart
 injured feelings
 aggrieved
@@ -397,7 +412,6 @@ taken aback
 caught off guard
 blindsided
 stirred
-inspired feeling
 uplifted
 elevated
 exalted
@@ -430,13 +444,10 @@ knot in the stomach
 pit in the stomach
 gut wrenching
 foreboding sense
-ominous feeling
 nervous excitement
 anticipatory
 impatient waiting
 on pins and needles
-tense feeling
-protective feeling
 jealous rage
 saudade
 sehnsucht
@@ -461,9 +472,7 @@ alexithymia
 limerence
 sonder
 emotional rollercoaster
-uncertain feeling
 wavering
-imposter feeling
 fear of failure
 fear of rejection
 loss
@@ -493,18 +502,13 @@ funk
 test anxiety
 social anxiety
 separation anxiety
-homesick feeling
 bereft
 meditative
-nostalgic feeling
 sentimentality
 reminiscent
 bittersweetness
 poignant
-mushy feeling
 lovey dovey
-needy feeling
-helpless feeling
 overprotective
 imprisoned
 persecuted
@@ -513,10 +517,8 @@ put upon
 passed over
 second best
 irrelevant
-hopeless feeling
 pointless
 meaningless
-lost feeling
 unmoored
 displaced
 fish out of water
@@ -541,7 +543,6 @@ gung ho
 # ---- other forms of feelings the list already has (noun, adjective, common misspellings)
 happy|happiness|happily|happyness|hapy
 sad|unhapy
-angry|mad|angered|angry feeling
 scared|frightened|fright|scared stiff|scarred
 excited|excitement|exited|excitment|exciting
 nervous|nervousness|nerves|nervy|first day nerves|the jitters before a test
@@ -551,7 +552,6 @@ confused|confusion|confuzzled|mixed up
 proud|proudness
 jealous|jealousy|jelous|green with envy|green eyed monster
 embarrassed|embarrassment|embarassed|embarrased|embarassment
-worried|anxiety|worry|worrying|fretful|fretting|anxiousness|anxious feeling
 tired|sleepy|sleepiness|drowsy|drowsiness|tiredness|weary|weariness|fatigue|fatigued
 lonely|lonesome|alone|all alone
 calm|calmness|calmed|calming
@@ -981,6 +981,219 @@ Jet lagged|jet lag|jetlag|jetlagged
 Healthy|well|fit|in good health
 Childlike|youthful|young|like a kid again|young at heart
 Old|aged|over the hill
+anxious
+afraid
+diffident
+meek
+blithe
+untroubled
+settled
+treasured
+rueful
+chagrin
+discomfiture
+sheepishness
+spiteful
+displeasure
+disgruntlement
+grumbling
+hot-tempered|hot tempered
+ratty
+narky
+stroppy
+mardy
+heated
+steamed
+nettled
+put out
+marveling|marvelling
+disorientation
+irresolute
+self-doubting
+cagey
+confrontational
+quarrelsome
+argumentative
+disgusted
+detestation
+odium
+rancour
+inconsolable
+dismal
+cheerless
+joyless
+lugubrious
+plaintive
+afflicted
+bruised ego
+world-weary|world weary
+lackadaisical
+unenthused
+flat
+dead inside
+solitary
+friendless
+shunned
+ostracized|ostracised
+unfeeling
+doting
+true love
+amorousness
+thankful
+indebtedness
+obliged
+assurance
+peace of mind
+equanimity
+in a good mood
+in a bad mood
+irritableness
+rapt
+weighed down
+flurried
+in a flap
+in a panic
+in a tizzy
+in a state
+beside oneself
+punchy
+rebelliousness
+willful|wilful
+spunky
+plucky
+gutsy
+boldness
+audacity
+recklessness
+reckless
+impulsive
+unruffled
+imperturbable
+forbearance
+humbleness
+modesty
+dishonour|dishonor
+guilt trip
+penitence
+unburdened
+reinvigorated
+anxiety attack
+unrest
+fluttering
+flutter
+pang
+twinge
+abashed
+acrimony
+aflutter
+agog
+alienation
+amiable
+animated
+appeased
+ardour
+attentiveness
+avid
+beguiled
+bemusement
+berserk
+blissed out
+blushing
+bouncy
+breezy
+brokenness
+cautious optimism
+chastened
+cheered
+cocksure
+commiseration
+compunction
+conscience-stricken
+crabbiness
+cut up
+denial
+deprived
+disaffected
+disbelieving
+discontentment
+disquieted
+disregarded
+earnest
+enamoured
+encouragement
+enthused
+envying
+expectancy
+exultance
+fainthearted|faint-hearted
+fatalistic
+fazed
+fidgeting
+flighty
+fraught
+fretfulness
+frisky
+grouchiness
+gushing
+hankering
+harmonious
+impish
+in shock
+inhibited
+irascible
+jaunty
+jocular
+jovial
+joviality
+jubilance
+languor
+liveliness
+lovingness
+mirthful
+mystification
+negativity
+nonplussed
+obstinacy
+open-hearted|openhearted
+pacified
+petrification
+placated
+pleased as punch
+positivity
+pugnacious
+rebuffed
+rejuvenation
+relish
+remorsefulness
+restive
+ruffled
+sated
+saturnine
+scorned
+self-critical
+self-righteous
+sick of it
+skittishness
+soulful
+startlement
+stirred up
+sulkiness
+tenseness
+terror-stricken|terror stricken
+thrilled to bits
+trepidatious
+trustfulness
+unconfident
+unfulfilled
+unimpressed
+unsatisfied
+unsupported
+unworthy
+vengefulness
+vigour|vigor
+weak-kneed|weak kneed
+woebegone
+worn down
 
 [drop]
 # Words about feelings rather than feelings, and two that are not school answers or not feelings at all.

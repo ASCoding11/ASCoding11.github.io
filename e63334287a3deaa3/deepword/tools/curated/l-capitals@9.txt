@@ -120,5 +120,10 @@ ashgabat
 aden
 ramallah
 east jerusalem
+erbil
+north nicosia
+episkopi cantonment
+sukhumi
+tskhinvali
 
 [drop]

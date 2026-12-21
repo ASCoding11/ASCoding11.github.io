@@ -802,3 +802,308 @@ Grody
 Mid
 Shonky
 Crook
+Crappy
+Craptastic
+Garbage tier
+Stank
+Skeevy
+Skeezy
+Scuzzy
+Scummy
+Grungy
+Crusty
+Dreck|dreckish
+Schlock
+Wack sauce
+Ratchet
+Low end
+Bottom end
+Down market|downmarket
+Cut rate
+Cheapo
+Chintzy
+Cheapjack
+Gimcrack
+Tinny
+Flimsy
+Godawful|god awful
+Gosh awful
+Off putting|off-putting
+Infamous
+Notorious
+Disreputable
+Ill famed
+Ignominious
+Inglorious
+Discreditable
+Hooky
+Bent
+On the take
+Venal
+Bribable
+Corruptible
+Greedy
+Selfish
+Self serving
+Petty
+Small minded
+Narrow minded
+Bigoted
+Prejudiced
+Intolerant
+Unjust
+Unfair
+Inequitable
+Biased
+One sided
+Discriminatory
+Tyrannical
+Despotic
+Harsh hearted
+Hardhearted|hard hearted
+Stonyhearted|stony hearted
+Unfeeling
+Uncaring
+Unsympathetic
+Insensitive
+Thoughtless
+Inconsiderate
+Unthinking
+Tactless
+Boorish
+Churlish
+Loutish
+Oafish
+Uncouth
+Ill bred
+Uncivil
+Ungentlemanly
+Unladylike
+Unsporting|unsportsmanlike
+Dirty play
+Foul play
+Unchivalrous
+Disloyal
+Faithless
+Perfidious
+Traitorous
+Treasonous
+Duplicitous
+Double dealing
+False hearted
+Insincere
+Hypocritical
+Mendacious
+Untruthful
+Cheating
+Swindling
+Thieving
+Larcenous
+Light fingered
+Sticky fingered
+Predatory
+Exploitative
+Manipulative
+Machiavellian
+Crafty
+Sly
+Guileful
+Wolfish
+Snaky
+Reptilian
+Slimy
+Oily
+Smarmy
+Unctuous
+Creepy
+Ghoulish
+Vampiric
+Demonical
+Hellborn
+Mephistophelian
+Luciferian
+Unregenerate
+Reprobative
+Graceless
+Damned
+Benighted
+Wanton
+Profligate
+Licentious
+Libertine
+Rakish
+Raffish
+Louche
+Seamy
+Low life|lowlife
+Scurrilous
+Scabrous
+Defamatory
+Slanderous
+Libelous
+Insulting
+Abusive
+Derogatory
+Disparaging
+Belittling
+Demeaning
+Degrading
+Humiliating
+Mortifying
+Embarrassing
+Cringeworthy|cringe worthy
+Awkward
+Uncomfortable
+Unpleasurable
+Joyless
+Cheerless
+Dreary
+Drab
+Dingy
+Grubby
+Grimy
+Soiled
+Stained
+Smeared
+Smudged
+Muddy
+Mucky
+Sludgy
+Sullied
+Besmirched
+Tarnished
+Defiled
+Desecrated
+Vitiated
+Adulterated
+Out of sorts
+Peaky
+Peely wally
+Green around the gills
+Queasy
+Nauseous
+Bilious
+Ailing
+Sickly
+Unforgiving
+Grating
+Jarring
+Abrasive
+Fraught
+Stressful
+Nerve racking|nerve wracking
+Hair raising
+Scary
+Frightening
+Terrifying
+Petrifying
+Spine chilling
+Bloodcurdling
+Chilling
+Unnatural
+Aberrant
+Deviant
+Glitchy
+Buggy
+Laggy
+Clunky
+Bugged
+Malfunctioning
+Inoperative
+Out of action
+Out of commission
+On the fritz
+On the blink
+Haywire
+Up the spout
+Down the drain
+Down the tubes
+Down the toilet
+Up the creek
+In a bad way
+In a mess
+In a state
+In trouble
+Unprofitable
+Uneconomic
+Loss making
+Overpriced
+Overrated
+Overhyped
+Rip off|ripoff
+Raw deal
+Low blow
+Below the belt
+Not on
+Wrongheaded|wrong headed
+Misleading
+Deceptive
+Spurious
+Specious
+Sham
+Ersatz
+Knockoff|knock off
+Forged
+Unfounded
+Groundless
+Baseless
+Untenable
+Poor show
+Not cricket
+Poor taste
+Tasteless
+Gaudy
+Garish
+Tawdry
+Meretricious
+Kitsch
+Unfashionable
+Dated
+Old hat
+Passe|passé
+Uncool
+Lame o|lameo
+Dopey
+Dozy
+Dim
+Dense
+Thick
+Slow witted
+Dimwitted
+Halfwitted
+Witless
+Mindless
+Asinine
+Inane
+Fatuous
+Puerile
+Childish
+Juvenile
+Immature
+Infantile
+Sophomoric
+Overripe
+Overcooked
+Undercooked
+Burnt|burned
+Soggy
+Wilted
+Withered
+Flavourless|flavorless
+Unappetizing|unappetising
+Nasty tasting
+Foul tasting
+Acrid
+Rancorous
+Embittered
+Resentful
+Surly
+Grumpy
+Crabby
+Cranky
+Crotchety
+Irritable
+Snide
+Scathing
+Vitriolic
+Wounding

@@ -937,6 +937,401 @@ Pain in your side|side pain|pain in the side|stitch in your side
 Foot pain|sore feet|aching feet
 Aching bones|bone pain|bone ache|sore bones
 Losing interest in things|loss of interest|no motivation|not wanting to do anything|not wanting to get out of bed
+Anorexia
+Arthralgia
+Cephalalgia
+Epistaxis
+Hemoptysis|haemoptysis
+Hematemesis|haematemesis
+Hematuria|haematuria
+Melena|melaena
+Hematochezia
+Dysuria
+Polyuria
+Nocturia
+Oliguria
+Anuria
+Polydipsia
+Polyphagia
+Pyrexia
+Diaphoresis
+Syncope
+Presyncope
+Otalgia
+Otorrhea|otorrhoea
+Rhinorrhea|rhinorrhoea
+Phonophobia
+Diplopia
+Scotoma
+Nystagmus
+Ptosis
+Ageusia
+Dysgeusia
+Xerostomia
+Odynophagia
+Dyspepsia
+Tenesmus
+Steatorrhea
+Ascites
+Splenomegaly
+Hepatomegaly
+Lymphadenopathy
+Paresthesia|paraesthesia
+Hypoesthesia
+Hyperesthesia
+Allodynia
+Dysesthesia
+Myoclonus
+Fasciculations
+Spasticity
+Rigidity
+Bradykinesia
+Akathisia
+Dystonia
+Chorea
+Athetosis
+Asterixis
+Dysmetria
+Orthopnea
+Paroxysmal nocturnal dyspnea
+Tachypnea|tachypnoea
+Hyperventilation
+Hypoxia
+Apnea|apnoea
+Rales
+Rhonchi
+Pleuritic pain
+Angina
+Claudication
+Raynaud's|raynauds
+Purpura
+Ecchymosis
+Papules
+Vesicles
+Macules
+Nodules
+Plaques
+Desquamation
+Alopecia
+Hirsutism
+Gynecomastia
+Galactorrhea
+Amenorrhea
+Menorrhagia
+Dysmenorrhea
+Metrorrhagia
+Hypersomnia
+Somnolence
+Cachexia
+Enuresis
+Delusions
+Catatonia
+Mutism
+Amnesia
+Stupor
+Coma
+Aura
+Sciatica
+Lumbago
+Torticollis
+Trismus
+Glossitis
+Cheilitis
+Stomatitis
+Chemosis
+Epiphora
+Blepharospasm
+Night blindness|nyctalopia
+Dysphonia
+Aphonia
+Icterus
+Hyperhidrosis
+Hypothermia
+Excoriation
+Anasarca
+Heart murmur
+Orthostatic hypotension
+Arrhythmia
+Exercise intolerance
+Breathlessness on exertion
+Streaming nose
+Achy legs
+Feeling shaky|shakiness
+Jitters
+Lump in the neck
+Raw throat
+Can't eat|cant eat
+Feeling bloated
+Itchy bum
+Throbbing ear
+Black tongue
+Hairy tongue
+Burning eyes and nose
+Dull headache
+Gnawing pain
+Colicky pain
+Referred pain
+Nerve pain
+Upper back pain
+Tailbone pain
+Hand pain
+Hand numbness
+Swollen abdomen
+Ear popping
+Sore throat when swallowing
+Hoarse throat
+Night cough
+Smoker's cough
+Low pulse
+Feeling faint and sick
+Agitated
+Poor memory
+Daydreaming
+Grogginess
+Yawning a lot
+Hot sweats
+Feeling clammy
+Sore skin
+Tender skin
+Weals
+Lumps under the skin
+Swelling under the jaw
+Sore neck glands
+Weepy eyes
+Dry nose and lips
+Cracked nose
+Constant cough
+Spitting blood
+Bloody urine
+Dark poo
+Pale poo
+Runny poo
+Hard poo
+Urgency
+Leaking
+Painful peeing
+Stinging when peeing
+Burning pee
+Pee smells
+Achy back
+Achy all over
+Aching all over
+Feeling achy
+Tender glands
+Tender belly
+Tender ribs
+Sore ribs
+Sore hands
+Sore teeth
+Sore lips
+Sore eyes and head
+Weak arms
+Cold shivers
+Temperature spikes
+Lack of energy
+Burnout
+Feeling wiped out
+Feeling flat
+Hopelessness
+Worrying
+Feeling tense
+Feeling wired
+Can't settle
+Not yourself
+Sore groin
+Sore heel
+Sore ankle
+Sore wrist
+Sore elbow
+Sore calf
+Sore thigh
+Sore toe
+Sore finger
+Sore thumb
+Sore collarbone
+Sore sinuses
+Sore scalp
+Sore eyelids
+Swollen knees
+Swollen wrists
+Swollen calf
+Swollen arm
+Swollen lymph glands
+Swollen jaw
+Swollen nose
+Swollen ear
+Itchy arms
+Itchy legs
+Itchy back
+Itchy chest
+Itchy neck
+Itchy face
+Itchy groin
+Numb hands
+Numb feet
+Numb arm
+Numb leg
+Numb face
+Numb chin
+Numb cheek
+Numb foot
+Painful muscles
+Painful ears
+Painful bowel movements
+Painful periods
+Painful glands
+Painful gums
+Painful teeth
+Painful legs
+Painful feet
+Painful hands
+Painful back
+Painful neck
+Painful chest
+Painful stomach
+Painful skin
+Painful lump
+Painful rash
+Stiff fingers
+Stiff knees
+Stiff hips
+Stiff legs
+Weak voice
+Weak hands
+Weak knees
+Weak ankles
+Aching arms
+Aching back
+Aching neck
+Aching head
+Aching shoulders
+Aching hips
+Aching teeth
+Aching jaw
+Oral thrush
+Feeling terrible
+Feeling dreadful
+Feeling grotty
+Feeling crummy
+Feeling sick to your stomach
+Queasy stomach
+Churning stomach
+Butterflies in the stomach
+Gut pain
+Colic
+Spitting up
+Bringing up food
+Bile
+Vomiting bile
+Throwing up bile
+Coffee ground vomit
+Sore after eating
+Burning stomach
+Acid stomach
+Water brash
+Lump in the stomach
+Feeling hungry all the time
+Craving salt
+Craving ice|pica
+Losing weight fast
+Bald patches
+Itchy rash on the body
+Spots on the face
+Spots on the back
+Bumps on the tongue
+Swollen taste buds
+Mouth swelling
+Voice changes
+Deep voice
+Whispery voice
+Head cold feeling
+Pressure in the ears
+Ear blockage
+Ear wax build up
+Earache and fever
+Painful ear lobe
+Itchy eyelids
+Eye floaters
+Glare
+Squinting eyes
+Red eyelids
+Crusty eyelids
+Yellow discharge
+Green discharge
+Discharge
+Nasal discharge
+Thick mucus
+Clear mucus
+Yellow mucus
+Bloody mucus
+Bloody phlegm
+Rust coloured phlegm
+Frothy sputum
+Coughing up green
+Chest pain when coughing
+Rib pain when coughing
+Side pain when breathing
+Can't catch your breath
+Air hunger
+Feeling suffocated
+Feeling smothered
+Slow breathing
+Irregular breathing
+Breath holding
+Sighing a lot
+Heart pounding
+Heart skipping
+Chest flutters
+Neck pulse throbbing
+Throbbing temples
+Throbbing head
+Temple pain
+Forehead pain
+Scalp tenderness
+Head tenderness
+Trigger points
+Knots in muscles
+Muscle knots
+Growing pains
+Foot cramps
+Hand cramps
+Toe cramps
+Night cramps
+Restless arms
+Jumpy legs
+Twitchy muscles
+Eyelid twitching
+Lip twitching
+Shivering fits
+Feeling chilled
+Cold all over
+Hot all over
+Running a fever
+Spiking a fever
+Waking early
+Sleeping badly
+Tired all the time
+Constant tiredness
+Extreme tiredness
+Weariness
+Feeling heavy
+Sluggishness
+Slowness
+Slowed thinking
+Muddled thinking
+Feeling dazed
+Daze
+Feeling weird
+Feeling strange
+Feeling not right
+Feeling peaky
+Peakiness
+Looking grey
+Looking yellow
+Looking flushed
+Looking tired
+Heavy eyes
+Swollen under the eyes
 
 [drop]
 

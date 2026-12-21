@@ -1125,6 +1125,581 @@ Monsoon flood|monsoon floods
 Pineapple Express
 El Nino drought
 Marine heatwave
+ice fog
+hoarfrost
+rime ice
+snowmelt flood
+spring flood
+pluvial flood
+ice dam flood
+dam burst
+earthflow
+slope failure
+wet snow avalanche
+powder avalanche
+slab avalanche
+cornice collapse
+icefall
+ice storm warning
+hail storm damage
+funnel cloud
+multiple vortex tornado
+wedge tornado
+rope tornado
+firenado
+pyrocumulonimbus
+ember storm
+scrub fire
+prairie fire
+coal seam fire
+underground fire
+zombie fire
+smoke event
+bushfire smoke
+volcanic smog
+vog
+laze
+volcanic lightning
+volcanic plume
+lava lake overflow
+lava dome collapse
+block and ash flow
+base surge
+jokull flood
+cryovolcano
+geyser eruption
+mud volcano eruption
+mud volcano
+sinkhole collapse
+cover collapse sinkhole
+earth fissure
+ground crack
+fault creep
+slow slip event
+mainshock
+deep earthquake
+induced earthquake
+intraplate earthquake
+strike slip earthquake
+thrust earthquake
+tsunami earthquake
+volcanic earthquake
+tectonic earthquake
+blind thrust earthquake
+tidal flood
+spring tide flood
+sunny day flooding
+nuisance flooding
+high tide flood
+wave surge
+flood tide
+dune erosion
+river erosion
+gully erosion
+cyclone storm surge
+severe tropical storm
+severe cyclonic storm
+super cyclonic storm
+willy willy
+baguio
+cut off low
+heat burst
+hydrological drought
+agricultural drought
+harvest failure
+wet bulb event
+humidity wave
+cold air outbreak
+siberian high
+polar outbreak
+blue norther
+norther
+pampero
+buran
+purga
+bise
+tramontane
+levante
+leveche
+berg wind
+zonda
+puelche
+helm wind
+sundowner wind
+nor wester
+kalbaisakhi
+loo
+shamal
+sharav
+haboob wall
+black blizzard
+brown snow
+red rain
+blood rain
+mud rain
+dust haze
+saharan dust
+yellow dust
+asian dust
+kosa
+southeast asian haze
+inversion smog
+photochemical smog
+winter smog
+killer fog
+whiteout conditions
+graupel storm
+snow drought
+rain on snow event
+sandstorm event
+gust front
+straight line winds
+bow echo
+mesoscale convective system
+thunderstorm complex
+dry thunderstorm
+lightning fire
+cloud to ground lightning
+positive lightning
+megaflash
+solar superstorm
+cosmic ray burst
+gamma ray burst
+impact winter
+bolide
+fireball
+meteorite fall
+smallpox epidemic
+cholera epidemic
+yellow fever epidemic
+influenza pandemic
+asian flu
+hong kong flu
+russian flu
+swine flu
+bird flu
+avian influenza
+sars
+mers
+zika outbreak
+dengue outbreak
+malaria epidemic
+measles outbreak
+polio epidemic
+typhus epidemic
+pneumonic plague
+great plague of london
+plague of athens
+antonine plague
+cocoliztli epidemic
+third plague pandemic
+mpox outbreak
+foot and mouth outbreak
+mad cow disease
+chestnut blight
+dutch elm disease
+phylloxera
+wheat rust
+panama disease
+desert locust swarm
+crown of thorns starfish outbreak
+jellyfish bloom
+coral bleaching
+mass coral bleaching
+mass stranding
+mass die off
+bee colony collapse
+insect apocalypse
+bark beetle outbreak
+mountain pine beetle
+spruce budworm
+army worm invasion
+fall armyworm
+termite swarm
+fire ant invasion
+cane toad invasion
+rabbit invasion
+mice plague
+rat flood
+mautam
+bamboo flowering famine
+79 ad vesuvius eruption
+2010 eyjafjallajokull eruption
+1902 mount pelee eruption
+fukushima tsunami
+2017 mexico earthquake
+2025 los angeles wildfires
+1930s dust bowl
+great irish famine
+covid 19 pandemic
+2014 ebola epidemic
+west african ebola epidemic
+1989 daulatpur tornado
+1952 london smog
+1975 banqiao dam
+camp mystic flood
+2023 chile fires
+2017 portugal fires
+2010 russian wildfires
+2015 indonesian haze
+2020 california wildfires
+2024 jasper fire
+2023 rhodes fires
+2003 canberra fires
+1983 ash wednesday
+1939 black friday fires
+1967 black tuesday fires
+tangiwai disaster
+2021 chamoli flood
+2003 darfur drought
+2011 east africa drought
+2017 cape town drought
+2012 us drought
+2018 european drought
+2022 european drought
+2022 yangtze drought
+2006 australian drought
+2010 amazon drought
+2023 amazon drought
+1936 north american heat wave
+2010 russian heat wave
+2022 uk heat wave
+2024 hajj heat wave
+2023 mexico heat wave
+1896 eastern us heat wave
+hurricane alex
+hurricane arlene
+hurricane bertha
+hurricane bonnie
+hurricane cesar
+hurricane cleo
+hurricane dolly
+hurricane earl
+hurricane edouard
+hurricane gaston
+hurricane gonzalo
+hurricane gordon
+hurricane hortense
+hurricane humberto
+hurricane igor
+hurricane ingrid
+hurricane isidore
+hurricane jose
+hurricane karl
+hurricane katia
+hurricane keith
+hurricane kyle
+hurricane larry
+hurricane luis
+hurricane marilyn
+hurricane michelle
+hurricane nadine
+hurricane omar
+hurricane oscar
+hurricane paula
+hurricane philippe
+hurricane richard
+hurricane sam
+hurricane sergio
+hurricane teddy
+hurricane tammy
+hurricane vince
+hurricane walter
+hurricane alberto
+hurricane barry
+hurricane chris
+hurricane claudette
+hurricane danielle
+hurricane elsa
+hurricane fay
+hurricane gert
+hurricane ernesto
+hurricane franklin
+hurricane hector
+hurricane iselle
+hurricane john
+hurricane kenna
+hurricane madeline
+hurricane norbert
+hurricane olivia
+hurricane rosa
+hurricane ioke
+hurricane genevieve
+hurricane douglas
+hurricane kiko
+hurricane orlene
+hurricane roslyn
+hurricane rick
+hurricane pauline
+hurricane liza
+hurricane tico
+hurricane allison
+tropical storm allison
+tropical storm alberto
+tropical storm bill
+tropical storm claudette
+tropical storm fay
+tropical storm imelda
+tropical storm lee
+tropical storm agnes
+tropical storm hermine
+tropical storm cindy
+tropical storm gordon
+tropical storm alma
+tropical storm agatha
+tropical storm ketsana
+tropical storm ondoy
+tropical storm sendong
+tropical storm megi
+tropical storm trami
+tropical storm nalgae
+tropical storm kristine
+tropical storm hilary
+tropical storm harvey
+typhoon ondoy
+typhoon pablo
+typhoon ulysses
+typhoon rolly
+typhoon glenda
+typhoon ruby
+typhoon karding
+typhoon egay
+typhoon carina
+typhoon pepeng
+typhoon reming
+typhoon milenyo
+typhoon frank
+typhoon sendong
+typhoon pedring
+typhoon lando
+typhoon koppu
+typhoon ompong
+typhoon kammuri
+typhoon phanfone
+typhoon ursula
+typhoon molave
+typhoon quinta
+typhoon man yi
+typhoon usagi
+typhoon toraji
+typhoon trami
+typhoon shanshan
+typhoon khanun
+typhoon lan
+typhoon prapiroon
+typhoon maria
+typhoon talas
+typhoon roke
+typhoon chaba
+typhoon malakas
+typhoon nida
+typhoon haima
+typhoon sarika
+typhoon damrey
+typhoon tembin
+typhoon hato
+typhoon pakhar
+typhoon higos
+typhoon kujira
+typhoon parma
+typhoon xangsane
+typhoon chebi
+typhoon bilis
+typhoon nabi
+typhoon tokage
+typhoon dujuan
+typhoon imbudo
+typhoon chataan
+typhoon nari
+typhoon bart
+typhoon zeb
+typhoon paka
+typhoon winnie
+typhoon herb
+typhoon angela
+typhoon gay
+typhoon mireille
+typhoon omar
+typhoon flo
+typhoon ike
+typhoon nancy
+typhoon karen
+typhoon kit
+typhoon wanda
+typhoon rose
+typhoon hope
+typhoon ellen
+typhoon wynne
+typhoon kathleen
+typhoon ida 1958
+typhoon marie
+typhoon emma
+toya maru disaster
+cyclone bulbul
+cyclone titli
+cyclone vayu
+cyclone nisarga
+cyclone nivar
+cyclone burevi
+cyclone jawad
+cyclone asani
+cyclone sitrang
+cyclone mandous
+cyclone hamoon
+cyclone midhili
+cyclone montha
+cyclone shakti
+cyclone thane
+cyclone nilam
+cyclone helen
+cyclone lehar
+cyclone madi
+cyclone komen
+cyclone roanu
+cyclone mora
+cyclone kyant
+cyclone nada
+cyclone luban
+cyclone mekunu
+cyclone sagar
+cyclone kyarr
+cyclone maha
+cyclone hikaa
+cyclone shaheen
+cyclone guba
+cyclone giri
+cyclone mala
+cyclone ava
+cyclone enawo
+cyclone dineo
+cyclone favio
+cyclone jokwe
+cyclone haruna
+cyclone giovanna
+cyclone hellen
+cyclone fantala
+cyclone belna
+cyclone emnati
+cyclone ana
+cyclone gombe
+cyclone jasmine
+cyclone dikeledi
+cyclone garance
+cyclone belal
+cyclone gamede
+cyclone dina
+cyclone hollanda
+cyclone ivan 2008
+cyclone phet
+cyclone ilsa
+cyclone seroja
+cyclone yasa
+cyclone lola
+cyclone mal
+cyclone tomas
+cyclone percy
+cyclone olaf
+cyclone ului
+cyclone hamish
+cyclone monica
+cyclone ingrid
+cyclone george
+cyclone glenda
+cyclone vance
+cyclone althea
+cyclone mahina
+cyclone ada
+cyclone wanda
+cyclone joy
+cyclone rona
+cyclone steve
+cyclone oswald
+cyclone ita
+cyclone nathan
+cyclone marcus
+cyclone veronica
+cyclone trevor
+cyclone niran
+cyclone jasper
+cyclone megan
+cyclone zelia
+cyclone tam
+cyclone anthony
+cyclone dovi
+cyclone fehi
+cyclone cook
+cyclone giselle
+wahine storm
+storm agnes
+storm amy
+storm barra
+storm bella
+storm brendan
+storm callum
+storm caroline
+storm christoph
+storm conall
+storm diana
+storm ellen
+storm emma
+storm evert
+storm francis
+storm frank
+storm gareth
+storm gertrude
+storm hannah
+storm hector
+storm imogen
+storm jocelyn
+storm jorge
+storm kathleen
+storm lilian
+storm otto
+storm pia
+storm angus
+storm abigail
+storm barney
+storm clodagh
+storm ruby
+storm alex
+storm aline
+storm justine
+storm herminia
+storm filomena
+storm gloria
+storm elsa
+storm fabien
+storm ylenia
+storm zeynep
+storm dudley
+storm friederike
+storm xaver
+storm sabine
+storm vaia
+storm adrian
+storm alfa
+storm ianos
+medicane ianos
+medicane zorbas
+storm bettina
+storm atiyah
+storm st jude
+st jude storm
+storm uwe
+storm daria
+storm vivian
+storm wiebke
+storm anatol
+storm martin
+storm dagmar
+storm berit
+storm hilde
+storm gorm
+storm ingunn
+storm floris
+great storm of 1987 uk
+october storm
+burns night storm
 
 [drop]
 

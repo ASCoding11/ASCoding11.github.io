@@ -284,6 +284,555 @@ Mid Rim|the mid rim
 Unknown Regions|the unknown regions
 Wild Space
 Hutt Space
+Tibanna gas mine
+Carbon freezing chamber
+Chalmun's Cantina
+Jabba's sail barge
+Khetanna
+Dune Sea of Tatooine
+Bestine
+Mos Entha
+Mos Shuuta
+Mos Taike
+Wayfar
+Tusken camp
+Jundland
+Xelric Draw
+Watto's shop
+Mos Espa Arena
+Owen Lars homestead
+Skywalker homestead
+Death Star trench
+Death Star throne room
+Death Star reactor core
+Detention block AA-23
+Trash compactor
+Emperor's throne room
+Sanctuary Moon
+Kef Bir Death Star wreck
+Yavin Prime
+Rebel base on Yavin 4
+Echo Base on Hoth
+Wampa cave
+Hoth ice plains
+Yoda's hut on Dagobah
+Ugnaught Surface
+Gungan Sacred Place
+Lake Varykino
+Moenia
+Keren
+Kaadara
+Spinnaker
+Senate Rotunda
+Jedi Temple Coruscant
+Room of a Thousand Fountains
+The Works
+Uscru District
+Coco Town
+Federal District
+Imperial Palace
+Palace of the Republic
+Jedi High Council chamber
+Umate Mountain
+Manarai Mountains
+Geonosian droid foundry
+Stalgasin hive
+Klegger Corp mining facility
+Wawaatt Archipelago
+Shadowlands
+Rwookrrorro
+Cato Neimoidia Bridge Cities
+Aldera
+Royal Palace of Alderaan
+Crevasse City
+Scarif Shield Gate
+D'Qar Resistance base
+Mirror cave
+Crait salt flats
+Jakku Graveyard of Giants
+Starship Graveyard
+Tuanul village
+Blowback Town
+Sith throne room
+Kijimi City
+Ajan Kloss base
+Kessel spice mines
+Vandor-1
+Fort Ypso Lodge
+Living Waters of Mandalore
+Keldabe
+Tarkintown
+Old Jho's Pit Stop
+Atollon Chopper Base
+Malachor Sith temple
+Aldhani dam
+Narkina 5 prison
+Ghorman Front
+Palmo Plaza
+Kenari forest
+Bogano vault
+Zeffo tomb
+Ilum crystal caves
+Crystal Caves of Ilum
+Arkanis sector
+Arkanis
+Abednedo
+Bilbringi shipyards
+Imperial City
+Jedi Enclave
+Hapes Consortium
+Fountain Palace
+Jedi Praxeum
+Coruscant Jedi Academy
+Ossus Great Jedi Library
+Valley of the Dark Lords
+Moraband
+Kaas City
+Taris Upper City
+Taris Undercity
+Ahto City
+Citadel Station
+Nar Shaddaa Refugee Sector
+Dxun jungle
+Peragus mining facility
+Unknown World
+Voss-Ka
+Belsavis prison
+Zakuul Spire
+Mek-Sha
+Khoonda
+Crystal Moon
+Drev'starn
+Pinnacle Base
+Dac
+Coral City
+Timira City
+Derem City
+Ruusan battlefield
+Valley of the Jedi
+Corellian Run
+Hydian Way
+Perlemian Trade Route
+Rimma Trade Route
+Corellian Trade Spine
+Triellus Trade Route
+Shipwrights' Trace
+Gamor Run
+Deep Core
+Colonies
+Inner Rim
+Expansion Region
+Western Reaches
+Slice
+Corporate Sector
+Tingel Arm
+Hutt Cartel space
+Chiss Ascendancy
+Galactic Core
+Galactic Rim
+Mandalore sector
+Anoat sector
+Moddell sector
+Corellian sector
+Sluis sector
+Kessel sector
+Seswenna sector
+Dalonbian sector
+Ash Worlds
+Cyax
+Andrata
+Ruusan system
+Yavin system
+Endor system
+Hoth system
+Alderaan system
+Coruscant system
+Naboo system
+Tatooine system
+Kuat system
+Kuat shipyards
+Fondor shipyards
+Corellian shipyards
+Mon Calamari shipyards
+Sluis Van shipyards
+Rendili StarDrive
+Coruscant Senate District
+Sith Temple
+Dark Temple
+Monastery of Mortis
+Well of the Dark Side
+Tomb of Marka Ragnos
+Tomb of Ajunta Pall
+Tomb of Naga Sadow
+Tomb of Tulak Hord
+Tomb of Freedon Nadd
+Temple of Exar Kun
+Fane of Exar Kun
+B'omarr Monastery
+Jabba's Palace dungeon
+Rancor pit
+Bilbousa
+First Light
+Crystal City
+Nabat
+Hondo's pirate base
+Anaxes shipyards
+Fort Anaxes
+79's bar
+Wasskah
+Lake Sah'ot
+Bestoon
+Lanai village
+Snoke's throne room
+Supremacy throne room
+Death Star I
+Death Star III
+Maw Installation
+Corellian system
+Talus
+Tralus
+Double Worlds
+Five Brothers
+Treasure Ship Row
+Bestine Township
+Cloud City Port Town
+Tibannopolis
+Iokath
+Wellspring of Life
+Cratertown
+Ziro's palace
+Kamino cloning facility
+Nightsister Lair
+Mandalorian covert
+Eadu research facility
+Black Sun headquarters
+Galactic City
+Republic Executive Building
+Monument Plaza
+Hutt Council chamber
+Wobani labor camp
+Lothal Imperial Complex
+Aeten II
+Agomar
+Ammuud
+Anobis
+Antemeridias
+Arcan IV
+Ardos
+Aurea
+Barkhesh
+Beheboth
+Belgaroth
+Bosph
+Bpfassh
+Brigia
+Cadomai
+Carratos
+Chad
+Chandaar
+Chorios
+Circarpous V
+Cona
+Corfai
+Coruscant Undercity
+Cularin
+Dagu
+Dalchon
+Dantus
+Deyer
+Duros system
+Dweem
+Ebaq 9
+Elshandruu Pica
+Endregaad
+Enisca
+Eol Sha
+Esseles system
+Etti IV
+Exodeen
+Gala
+Galantos
+Gamorr
+Gand system
+Garnib
+Garos
+Gelgelar
+Gentes
+Gosfambling
+Gyndine system
+H'ratth
+Hijarna
+Hoth asteroid field
+Ingo
+Ithor Tafanda Bay
+Iridonia system
+Jandoon
+Jaresh
+Jubilar
+Kalarba system
+Kamar
+Kashyyyk system
+Kegan
+Kelada system
+Kessel system
+Khomm system
+Kintan
+Kirtarkin
+Kooriva system
+Korriban system
+Kothlis system
+Kubindi system
+Lamaredd
+Lannik system
+Lantillies system
+Liinade III
+Lwhekk system
+Maramere
+Mimban system
+Mobus
+Muunilinst system
+Mytaranor
+Nam Chorios
+Naos III
+Nar Bo Sholla
+New Bornalex
+New Plympto
+Nim Drovis
+Nirauan system
+Nkllon system
+Noquivzor
+Nubia
+Oorn Tchis
+Orron III
+Osarian
+Ossel II
+Pakrik Minor
+Pammant
+Panatha
+Pantolomin system
+Peppel
+Praesitlyn
+Pyria
+Quarzite system
+Ralltiir system
+Recopia
+Rhinnal
+Riflor system
+Roche
+Rodia system
+Roon system
+Rudrig
+Ruan
+Sacorria
+Saijo system
+Sanyassa
+Sel Zonn
+Selaggis
+Selvaris
+Siskeen system
+Skor II
+Socorro system
+Spintir
+Storinal
+Sullust system
+Sy Myrth system
+Taanab system
+Tatoo I
+Tatoo II
+Teyr system
+Thokos
+Tholatin
+Tierfon
+Toprawa system
+Trulalis
+Tsoss Beacon
+Tralus system
+Trammis III
+Ukio system
+Utapau system
+Velusia
+Vergesso asteroids
+Vinsoth system
+Vortex system
+Wroona system
+Xa Fel
+Xyquine II
+Y'Toub
+Yag'Dhul system
+Yavin 8
+Yavin 13
+Ylix
+Yinchorr system
+Zeltros system
+Zhanox
+Zolan system
+Zonama Sekot system
+Zygerria system
+Abregado
+Alaris Prime
+Almas
+Altyr V
+Ando system
+Aquaris system
+Atravis
+Baros system
+Bespin system
+Bonadan system
+Bothan Space
+Brentaal
+Caamas system
+Carosi
+Castell system
+Cato Neimoidia system
+Celanon City
+Chalacta system
+Chazwa system
+Ciutric
+Hesperidium
+Centax 1
+Centax 2
+Centax 3
+Crollia
+Dorlo system
+Druckenwell system
+Dubrillion system
+Elom system
+Empress Teta
+Koros Major
+Falleen system
+Farrfin
+Gallinore
+Gorse
+Cynda
+Hypori system
+Jebble
+Kabal system
+Karthakk
+Khuiumin
+Lazerian IV
+Lucazec system
+Malrev IV
+Manaan system
+Mandalore system
+Mantooine
+Mrlsst
+Nelvaan system
+Neral
+Onderon system
+Ord Mantell system
+Orinda system
+Ossus system
+Pakuuni system
+Pantora system
+Phaeda system
+Qeen
+Raioballo
+Rattatak system
+Rhinnal system
+Ryloth system
+Sarka system
+Shaum Hii system
+Shili system
+Sriluur system
+Stenos
+Sulon system
+Svivren system
+Taris system
+Telos system
+Thyferra system
+Toola system
+Trandosha system
+Tython system
+Umbara system
+Vjun system
+Wayland system
+Yaga Minor system
+Ziost system
+Akiva system
+Ansion system
+Atollon system
+Batonn
+Cardota
+Coyerti
+Devaron system
+Dur Sabon
+Elrood sector
+Ession
+Garel system
+Gerrard V
+Haidoral Prime
+Hosnian Cataract
+Jaguada
+Jaresh system
+Kerkoidia system
+Kiros system
+Lothal system
+Mokivj system
+Mustafar system
+Nixus system
+Oseon
+Ord Ibanna system
+Orvax IV
+Parwa
+Port Haven
+Quila
+Raada
+Rori
+Sarrish system
+Shu-Torun system
+Sibensko system
+Takodana system
+Thabeska
+Uquine
+Vardos system
+Wrea
+Yarma system
+Section X
+CZ-198
+Darvannis
+Ruhnuk
+Yavin Station
+Sith Academy
+Korriban Sith Academy
+Imperial Citadel
+Kaas Citadel
+Stygian Caldera
+Cron Drift
+Kathol Rift
+Koornacht Cluster
+Hapes Cluster
+Rishi Maze
+Minos Cluster
+Senex sector
+Juvex sector
+Graveyard of Alderaan
+Cronese Sea
+Naboo Royal Palace
+Theed hangar
+Skystrike Academy
+Imperial Academy
+Adumar
+Borgo Prime
+Eiattu
+Helska
+Yuuzhan'tar
+Mos Ila
+Jalath
+Kothal city
+Tafanda Bay
+Tipoca
+Timira
+Lessu City
+Ezra's tower
+Jedi Holocron Vault
+Tantiss base
+Glavis Ring
+Plazir
+Aldhani Eye
+Eye of Aldhani
+Rix Road
+Massassi Station
+Scarif Data Vault
 
 [drop]
 # The same place twice: the second name is now a spelling of the first (see [add]).

@@ -185,6 +185,12 @@ Brooklyn Lions
 Brooklyn Tigers
 Boston Bulldogs
 Newark Tornadoes
+# pass 2: more real answers
+Racine Tornadoes
+Buffalo Bisons
+Buffalo Rangers
+Cleveland Tigers
+Brooklyn Horsemen
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

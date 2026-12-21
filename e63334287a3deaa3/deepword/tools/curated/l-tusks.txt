@@ -251,6 +251,150 @@ Desmostylus
 Astrapotherium
 Coryphodon
 Pyrotherium
+Arnouxs beaked whale
+Northern bottlenose whale
+Southern bottlenose whale
+Shepherds beaked whale
+Ramaris beaked whale
+Flores warty pig
+Heudes pig|vietnamese warty pig
+Banded pig
+Japanese boar
+Ryukyu boar
+Formosan wild boar
+Kunekune
+Mangalica|mangalitsa
+Meishan pig
+Tamworth pig
+Berkshire pig
+Duroc
+Hampshire pig
+Large Black pig
+Ossabaw Island hog
+Mulefoot hog
+Red Wattle hog
+Gloucestershire Old Spot
+Pot-bellied pig|vietnamese pot bellied pig|potbellied pig
+Iberian pig
+Juliana pig
+Guinea hog
+Large White pig|yorkshire pig
+Landrace pig
+Pietrain
+British Saddleback
+Middle White
+Oxford Sandy and Black
+Iron Age pig
+Gottingen minipig
+Chester White
+Poland China
+Sardinian mammoth
+Cretan dwarf mammoth
+Maltese dwarf elephant
+Tilos dwarf elephant
+Borsons mastodon
+Palaeoloxodon namadicus
+Stegolophodon
+Mammuthus subplanifrons
+Mammuthus rumanus
+Gnathabelodon
+Eritreum
+Losodokodon
+Aphanobelodon
+Paratetralophodon
+Stegoloxodon
+Stegodibelodon
+Arcanotherium
+Flores dwarf stegodon|stegodon florensis
+Valenictus
+Dusignathus
+Gomphotaria
+Ontocetus
+Hippopotamus gorgops
+Maltese dwarf hippopotamus
+Sicilian dwarf hippopotamus
+Hexaprotodon
+Archaeopotamus
+Williamsons mouse deer
+Java mouse deer
+Yellow striped chevrotain
+Vietnam mouse deer
+Sumatran muntjac
+Southern red muntjac
+Northern red muntjac
+Western tree hyrax
+Southern tree hyrax
+Eastern tree hyrax
+Rytiodus
+Dioplotherium
+Corystosiren
+Domningia
+Bharatisiren
+Xenosiren
+Daeodon
+Archaeotherium
+Entelodon
+Paraentelodon
+Eobasileus
+Tetheopsis
+Parastrapotherium
+Granastrapotherium
+Xenastrapotherium
+Paleoparadoxia
+Cornwallius
+Behemotops
+Ashoroa
+Eodicynodon
+Robertia
+Pristerodon
+Emydops
+Dicynodontoides
+Daptocephalus
+Dinanomodon
+Vivaxosaurus
+Gordonia
+Jimusaria
+Turfanodon
+Dolichuranus
+Rhinodicynodon
+Rechnisaurus
+Uralokannemeyeria
+Rhadiodromus
+Vinceria
+Zambiasaurus
+Moghreberia
+Pentasaurus
+Sangusaurus
+Xiyukannemeyeria
+Tiarajudens
+Orange dotted tuskfish
+Venus tuskfish
+Blue tuskfish
+Elephant tusk shell
+Northland tusked weta
+Mercury Islands tusked weta
+Raukumara tusked weta
+Heterodontosaurus
+Tianyulong
+Pegomastax
+Fruitadens
+Lycorhinus
+Kaprosuchus
+Paraceratherium
+Chilotherium
+Aceratherium
+Teleoceras
+Metamynodon
+Nyanzachoerus
+Tetraconodon
+Conohyus
+Listriodon
+Bunolistriodon
+Microstonyx
+Propotamochoerus
+Hippopotamodon
+Flat-headed peccary|platygonus
+Long-nosed peccary|mylohyus
 
 [drop]
 # Local races and doubles of an answer above: their names are spellings there now.

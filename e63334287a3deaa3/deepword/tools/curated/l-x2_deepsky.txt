@@ -806,3 +806,941 @@ NGC 7793
 NGC 1569
 NGC 2976
 NGC 4605
+Tulip Nebula
+Toby Jug Nebula
+Lower's Nebula
+Cygnus Wall
+Shark Nebula
+Angel Nebula
+Little Gem Nebula
+Glowing Eye Nebula
+Bear Paw Galaxy
+Integral Sign Galaxy
+Southern Owl Nebula
+Caroline's Rose Cluster
+Caroline's Haystack
+Eye of Sauron Galaxy
+Seahorse Nebula
+Cosmic Bat Nebula
+Mystic Mountain
+Cosmic Cliffs
+Cosmic Tornado
+Hand of God Nebula
+Cygnus X
+Cygnus Rift
+eROSITA Bubbles
+North Polar Spur
+Loop I Bubble
+Orion-Eridanus Superbubble
+Eridanus Loop
+High-Velocity Cloud
+Leading Arm
+Magellanic Bridge
+Sagittarius Stream
+Monoceros Ring
+Gaia-Enceladus|gaia sausage
+Kraken Galaxy
+Hercules Dwarf
+Canes Venatici I
+Canes Venatici II
+Leo IV
+Leo V
+Ursa Major I
+Ursa Major II
+Willman 1
+Coma Berenices Dwarf
+Pisces II
+Reticulum II
+Tucana II
+Horologium I
+Grus I
+Eridanus II
+Pictor II
+Hydrus I
+Carina II
+Carina III
+Triangulum II
+Segue 2
+Bootes II
+Bootes III
+Andromeda I
+Andromeda V
+Andromeda VI
+Andromeda VII|cassiopeia dwarf
+Andromeda IX
+Andromeda X
+Andromeda XIX
+Antlia Dwarf
+Sextans A
+Sextans B
+Leo A
+Cetus Dwarf
+Magellanic Clouds
+3C 186
+3C 295
+3C 147
+3C 196
+3C 31
+3C 345
+3C 454.3
+PKS 2155-304
+PKS 0637-752
+PKS 1510-089
+Markarian 231
+Markarian 335
+Markarian 766
+ULAS J1342+0928
+ULAS J1120+0641
+SDSS J0100+2802
+HE 0450-2958
+H1821+643
+CTA 102
+1ES 1959+650
+Gaia BH2
+XTE J1650-500
+GRO J0422+32
+LMC X-1
+LMC X-3
+M33 X-7
+IC 10 X-1
+NGC 300 X-1
+MAXI J1820+070
+GX 339-4
+4U 1543-47
+Nova Muscae 1991
+V4641 Sagittarii
+HLX-1
+M82 X-1
+Powehi
+GW190521
+GW190814
+GW151226
+GW170104
+GW170814
+GW230529
+UHZ1
+GHZ9
+CEERS 1019
+Little Red Dots
+LID-568
+PSR J0740+6620
+PSR J0952-0607
+PSR J1748-2446ad
+PSR B1919+21|cp 1919
+PSR J0437-4715
+PSR J0348+0432
+Geminga
+RX J1856.5-3754
+Magnificent Seven
+SGR 1900+14
+SGR 1935+2154
+Swift J1818.0-1607
+XTE J1810-197
+4U 0142+61
+PSR J1614-2230
+Black Widow Pulsar
+Calvera
+Vela X-1
+Centaurus X-3
+Cygnus X-2
+GX 5-1
+Rapid Burster
+SAX J1808.4-3658
+LS I +61 303
+LS 5039
+PSR B1509-58
+PSR J0108-1431
+SN 1885A
+SN 1993J
+SN 2011fe
+SN 2023ixf
+SN 2008D
+SN 1998bw
+SN 2005ap
+SN 2016aps
+SN 1181
+SN 185
+ASASSN-15lh
+AT2018cow|the cow
+iPTF14hls
+SN Refsdal
+SN Requiem
+SN H0pe
+G1.9+0.3
+RCW 86
+RCW 103
+W44
+W49B
+HB 9
+CTB 1
+MSH 15-52
+N132D
+N63A
+N49
+DEM L71
+SNR 0509-67.5
+Vela Junior
+Kes 75
+GRB 221009A|the boat
+GRB 090423
+GRB 080319B
+GRB 130427A
+GRB 970228
+GRB 170817A
+GRB 230307A
+GRB 211211A
+FRB 121102
+FRB 20200428
+FRB 180916
+Lorimer Burst
+FRB 20220610A
+Train Wreck Cluster|abell 520
+Abell 754
+Abell 1835
+Abell 2142
+Abell 2199
+Abell 2256
+Abell 3266
+Abell 3376
+Abell 3667
+Abell 2597
+Abell 85
+Abell 383
+Abell 1795
+Abell 2667
+Abell S1063
+Abell 2390
+Abell 1703
+Abell 2163
+MACS J0416
+MACS J1149
+MACS J0717
+MACS J1206
+Baby Bullet Cluster|macs j0025
+RX J1347.5-1145
+CL 0024+17
+SPT-CL J2106-5844
+XMMXCS 2215
+JKCS 041
+SPT2349-56
+Hyperion Proto-Supercluster
+Ursa Major Cluster
+Eridanus Cluster
+Dorado Group
+NGC 5044 Group
+Pegasus II Cluster
+Cancer Cluster
+Pavo-Indus Supercluster
+Corona Borealis Supercluster
+Bootes Supercluster
+Leo Supercluster
+Sculptor Wall
+Sculptor Supercluster
+Lynx Supercluster
+Vela Supercluster
+Ophiuchus Supercluster
+BOSS Great Wall
+Quipu
+Ho'oleilana
+Northern Local Supervoid
+Southern Local Supervoid
+Sculptor Void
+Capricornus Void
+Cosmos Redshift 7
+EGSY8p7
+EGS-zs8-1
+JADES-GS-z13-0
+MoM-z14
+UDFy-38135539
+Sparkler Galaxy
+Firefly Sparkle
+Cosmic Gems Arc
+Sunrise Arc
+Dragon Arc
+Pictor A
+Hydra A
+Virgo A
+Jellyfish Galaxy|eso 137-001
+Mayall's Object
+Burbidge Chain
+Hickson Compact Group 31
+Hickson Compact Group 7
+Arp 81
+Arp 240
+Arp 271
+Arp 274
+Arp 107
+Arp 116
+Arp 194
+Arp 302
+Arp 18
+Arp 91
+Arp 193
+Arp 256
+Arp 286
+Arp 104
+Arp 77
+Arp 78
+Arp 105
+Arp 120
+Arp 214
+Arp 232
+Arp 263
+Arp 1
+Arp 6
+UGC 12158
+UGC 1810
+UGC 1382
+UGC 9391
+Bullseye Galaxy|leda 1313424
+ESO 510-G13
+ESO 325-G004
+ESO 498-G5
+NGC 4697
+Gliese 710
+Scholz's Star
+Ross 154
+Ross 248
+Ross 128
+Lacaille 9352
+Lalande 21185
+Groombridge 34
+Struve 2398
+61 Cygni
+Epsilon Indi
+Gliese 1061
+YZ Ceti
+Wolf 1061
+Teegarden's Star
+UV Ceti|luyten 726-8
+DX Cancri
+EZ Aquarii
+Gliese 15
+Gliese 674
+Gliese 687
+Gliese 832
+Gliese 876
+Gliese 436
+Gliese 1214
+AD Leonis
+EV Lacertae
+HD 10180
+HD 69830
+HD 40307
+HD 85512
+HD 209458
+HD 80606
+HD 149026
+HD 162826
+HD 186302
+HIP 11915
+HIP 13044
+18 Scorpii
+HR 5171
+NML Cygni
+VX Sagittarii
+KY Cygni
+V354 Cephei
+Westerlund 1-26
+RW Cephei
+Przybylski's Star
+Godzilla Star
+Mothra Star
+Sanduleak -69 202
+Zeta Reticuli
+Dimidium
+Draugr
+Poltergeist
+Phobetor
+Galileo planet
+Brahe
+Lipperhey
+Janssen
+Harriot
+Quijote
+Rocinante
+Arion
+Arkas
+Orbitar
+Saffar
+Samh
+Majriti
+Tadmor
+Thestias
+Hypatia
+Fortitudo
+Sancho
+Spe
+Aegir
+Smertrios
+Amateru
+Osiris|hd 209458 b
+Kepler-10b
+Kepler-62f
+Kepler-62e
+Kepler-69c
+Kepler-438b
+Kepler-1649c
+Kepler-7b
+Kepler-11
+Kepler-90
+Kepler-444
+Kepler-1625b
+TRAPPIST-1b
+TRAPPIST-1c
+TRAPPIST-1d
+TRAPPIST-1e
+TRAPPIST-1f
+TRAPPIST-1g
+TRAPPIST-1h
+Gliese 581g
+Gliese 581c
+Gliese 667 Cc
+Gliese 1214 b
+Gliese 436 b
+Gliese 12 b
+Ross 128 b
+Teegarden's Star b
+Wolf 1061c
+LTT 1445
+WASP-17b
+WASP-39b
+WASP-76b
+WASP-121b
+WASP-96b
+KELT-9b
+HAT-P-7b
+HAT-P-11b
+CoRoT-7b
+TOI-270
+TOI-1338 b
+TOI-715 b
+LP 791-18 d
+K2-141b
+Proxima c
+Proxima d
+Barnard's Star b
+2M1207b
+Beta Pictoris b
+GJ 504 b
+51 Eridani b
+PDS 70
+PDS 70b
+HIP 65426 b
+Epsilon Indi Ab
+Epsilon Eridani b
+Tau Bootis b
+Upsilon Andromedae
+Absolutno
+Achird
+Acrab
+Acubens
+Adhafera
+Adhil
+Ain
+Ainalrami
+Aladfar
+Albaldah
+Albali
+Alchiba
+Alderamin
+Aldhanab
+Aldhibah
+Aldulfin
+Alfirk
+Algorab
+Aljanah
+Alkalurops
+Alkaphrah
+Alkarab
+Alkes
+Almaaz
+Alniyat
+Alpherg
+Alrakis
+Alrescha
+Alruba
+Alsafi
+Alsciaukat
+Alsephina
+Alshat
+Altais
+Alterf
+Aludra
+Alula Australis
+Alula Borealis
+Alya
+Alzirr
+Ancha
+Angetenar
+Anser
+Arkab Posterior
+Arkab Prior
+Ascella
+Asellus Australis
+Asellus Borealis
+Ashlesha
+Aspidiske
+Atik
+Azelfafage
+Azha
+Azmidi
+Baekdu
+Baten Kaitos
+Beemim
+Beid
+Belenos
+Bharani
+Bibha
+Biham
+Bosona
+Botein
+Brachium
+Bubup
+Buna
+Bunda
+Castula
+Cebalrai
+Ceibo
+Cervantes star
+Chalawan
+Chamukuy
+Chara
+Chertan
+Copernicus star
+Cujam
+Dabih
+Dalim
+Diadem
+Dziban
+Edasich
+Elgafar
+Elkurud
+Errai
+Fafnir
+Fang
+Fawaris
+Felis
+Fulu
+Fumalsamakah
+Furud
+Fuyue
+Giausar
+Ginan
+Gomeisa
+Grumium
+Haedus
+Hassaleh
+Hatysa
+Helvetios
+Heze
+Homam
+Iklil
+Imai
+Intercrus
+Jabbah
+Jishui
+Kaffaljidhma
+Kang
+Kaus Borealis
+Kaus Media
+Keid
+Khambalia
+Kitalpha
+Kornephoros
+Kraz
+Kurhah
+La Superba
+Larawag
+Libertas
+Lich
+Lilii Borea
+Maasym
+Mahasim
+Marfik
+Markeb
+Marsic
+Matar
+Mebsuta
+Meissa
+Mekbuda
+Meleph
+Menkent
+Menkib
+Merga
+Meridiana
+Mesarthim
+Minchir
+Minelauva
+Miram
+Misam
+Mothallah
+Muliphein
+Muscida
+Musica
+Nahn
+Nashira
+Nekkar
+Nembus
+Nihal
+Nusakan
+Ogma
+Okab
+Pherkad
+Piautos
+Pipirima
+Poerava
+Polaris Australis
+Polis
+Praecipua
+Prima Hyadum
+Propus
+Ran
+Rasalas
+Rastaban
+Revati
+Rotanev
+Rukbat
+Sabik
+Saclateni
+Sadachbia
+Sadalbari
+Sagarmatha
+Salm
+Sarin
+Sceptrum
+Secunda Hyadum
+Segin
+Seginus
+Sham
+Sheratan
+Situla
+Skat
+Sualocin
+Subra
+Syrma
+Tabit
+Taiyangshou
+Taiyi
+Talitha
+Tania Australis
+Tania Borealis
+Tegmine
+Tejat
+Terebellum
+Tiaki
+Tianguan
+Tianyi
+Titawin
+Toliman
+Tonatiuh
+Torcular
+Tureis
+Ukdah
+Unurgunite
+Veritate
+Wasat
+Wazn
+Wurren
+Xamidimura
+Xuange
+Yed Posterior
+Yed Prior
+Yildun
+Zaniah
+Zaurak
+Zavijava
+Zhang
+Zibal
+Zubenelhakrabi
+NGC 1232
+NGC 1398
+NGC 1433
+NGC 1672
+NGC 2775
+NGC 3370
+NGC 3982
+NGC 4027
+NGC 4088
+NGC 4151
+NGC 4216
+NGC 4302
+NGC 4402
+NGC 4622
+NGC 4696
+NGC 4710
+NGC 5010
+NGC 5101
+NGC 5257
+NGC 5584
+NGC 5643
+NGC 6050
+NGC 6052
+NGC 6217
+NGC 6503
+NGC 7318
+NGC 7320
+NGC 7714
+NGC 772
+NGC 925
+NGC 1042
+NGC 1087
+NGC 1291
+NGC 1309
+NGC 1350
+NGC 1427A
+NGC 1559
+NGC 2276
+NGC 2336
+NGC 2397
+NGC 2525
+NGC 2608
+NGC 2623
+NGC 2685
+NGC 2770
+NGC 3079
+NGC 3147
+NGC 3190
+NGC 3256
+NGC 3310
+NGC 3314
+NGC 3486
+NGC 3741
+NGC 3949
+NGC 4013
+NGC 4030
+NGC 4100
+NGC 4123
+NGC 4157
+NGC 4244
+NGC 4261
+NGC 4298
+NGC 4314
+NGC 4388
+NGC 4394
+NGC 4438
+NGC 4522
+NGC 4526
+NGC 4536
+NGC 4571
+NGC 4618
+NGC 4634
+NGC 4651
+NGC 4666
+NGC 4753
+NGC 4911
+NGC 4921
+NGC 5005
+NGC 5078
+NGC 5248
+NGC 5364
+NGC 5474
+NGC 5468
+NGC 5679
+NGC 5754
+NGC 5775
+NGC 6015
+NGC 6118
+NGC 6384
+NGC 6814
+NGC 7049
+NGC 7090
+NGC 7424
+NGC 7496
+NGC 7541
+NGC 7552
+NGC 7582
+NGC 7590
+NGC 7599
+NGC 7640
+NGC 7678
+NGC 663
+NGC 752
+NGC 1491
+NGC 1502
+NGC 1514
+NGC 1532
+NGC 1788
+NGC 1850
+NGC 1866
+NGC 1893
+NGC 1931
+NGC 1999
+NGC 2023
+NGC 2158
+NGC 2362
+NGC 2467
+NGC 2477
+NGC 2516
+NGC 2547
+NGC 2808
+NGC 3195
+NGC 3201
+NGC 3582
+NGC 3699
+NGC 5367
+NGC 5466
+NGC 5822
+NGC 5986
+NGC 6067
+NGC 6087
+NGC 6188
+NGC 6193
+NGC 6231
+NGC 6388
+NGC 6441
+NGC 6559
+NGC 6563
+NGC 6629
+NGC 6712
+NGC 6781
+NGC 6791
+NGC 6804
+NGC 6819
+NGC 6871
+NGC 6905
+NGC 6939
+NGC 7129
+NGC 7160
+NGC 7789
+NGC 7822
+NGC 6751
+NGC 6572
+NGC 1360
+NGC 2346
+NGC 2371
+NGC 2438
+NGC 4361
+NGC 6445
+NGC 6818
+NGC 7026
+NGC 7048
+NGC 7139
+NGC 7354
+NGC 1501
+NGC 2022
+NGC 2867
+NGC 5882
+NGC 6153
+NGC 6309
+NGC 6326
+NGC 247
+IC 4665
+IC 59
+IC 348
+IC 3583
+IC 5201
+IC 4701
+IC 1590
+IC 1274
+IC 2149
+IC 3568
+IC 4997
+IC 289
+IC 1295
+IC 5148
+IC 4756
+IC 2391
+IC 2395
+IC 4651
+IC 1311
+IC 1871
+IC 4499
+IC 4662
+IC 5152
+IC 3418
+Sh2-188
+Sh2-132
+Sh2-171
+Sh2-199
+Sh2-216
+Sh2-27
+Sh2-1
+Sh2-86
+Soft gamma repeater
+X-ray binary
+Low-mass X-ray binary
+High-mass X-ray binary
+Cataclysmic variable
+Nova
+Recurrent nova
+Dwarf nova
+Symbiotic star
+Contact binary
+Eclipsing binary
+Spectroscopic binary
+Herbig Ae/Be star
+FU Orionis star
+Be star
+Subdwarf
+Subgiant
+Hypergiant
+Red hypergiant
+Yellow supergiant
+Helium star
+Hot subdwarf
+Ap star
+Mira variable
+Semiregular variable
+Delta Scuti variable
+Flare star
+BY Draconis variable
+RS Canum Venaticorum variable
+Millisecond pulsar
+Binary pulsar
+X-ray pulsar
+Redback pulsar
+Rotating radio transient
+Tidal disruption event
+Luminous red nova
+Superluminous supernova
+Pair-instability supernova
+Type Ia supernova
+Type II supernova
+Core-collapse supernova
+Fast blue optical transient
+Pulsar wind nebula
+H II region|hii region
+Bipolar nebula
+Protoplanetary nebula
+Giant molecular cloud
+Infrared dark cloud
+Cometary globule
+Evaporating gaseous globule
+Proplyd
+Debris disk
+Superbubble
+Stellar stream
+Tidal tail
+Polar ring galaxy
+Dwarf spheroidal galaxy
+Dwarf elliptical galaxy
+Ultra diffuse galaxy
+Ultra-compact dwarf galaxy
+Low surface brightness galaxy
+Blue compact dwarf galaxy
+Lyman-break galaxy
+Submillimetre galaxy|submillimeter galaxy
+Luminous infrared galaxy
+Ultraluminous infrared galaxy
+Shell galaxy
+Interacting galaxies
+Galaxy merger
+Satellite galaxy
+Brightest cluster galaxy
+cD galaxy
+Grand design spiral galaxy
+Flocculent spiral galaxy
+Magellanic spiral
+Peculiar galaxy
+BL Lac object
+LINER galaxy
+Compact galaxy group
+Galaxy group
+Fossil group
+Protocluster
+Large quasar group
+Dark galaxy
+Intracluster medium
+Galactic disk
+Spiral arm

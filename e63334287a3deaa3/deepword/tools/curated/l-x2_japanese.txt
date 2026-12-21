@@ -690,3 +690,610 @@ Hakkeyoi
 Shiko
 Chanko
 Chankonabe|chanko nabe
+Onsen tamago
+Gyukatsu
+Menchi katsu
+Ebi fry
+Tenkasu
+Agedama
+Okayu
+Kitsune soba
+Tanuki udon
+Nabeyaki udon
+Curry udon
+Yaki udon
+Tsukune
+Negima
+Shio pan
+Shokupan
+Yuzu kosho
+Awamori
+Chuhai
+Kare pan
+Yatai
+Teishoku
+Obento
+Kyaraben
+Onigirazu
+Monjayaki
+Yakimeshi
+Chahan
+Abura soba
+Mazesoba
+Basashi
+Jingisukan
+Horumon
+Kushiage
+Nanbanzuke
+Chicken nanban
+Tatsuta age
+Dengaku
+Nasu dengaku
+Misoshiru
+Osuimono
+Zoni
+Osechi
+Toshikoshi soba
+Mochitsuki
+Kagami mochi
+Goma
+Gomae
+Goma dare
+Kabayaki
+Tsuyu
+Mentsuyu
+Nikuman
+Butaman
+Oyaki
+Takikomi gohan
+Gohan
+Mochigome
+Genmai
+Gunkan maki
+Oshizushi
+Inarizushi
+Battera
+Hosomaki
+Tekkamaki
+Negitoro
+Aburi
+Usuzukuri
+Shojin ryori
+Arame
+Mozuku
+Kokumi
+Nameko
+Sudachi
+Kabosu
+Iyokan
+Ponkan
+Hassaku
+Amanatsu
+Shiranui
+Hachiya
+Fuyu persimmon
+Mizuna
+Komatsuna
+Shungiku
+Myoga
+Takenoko
+Nagaimo
+Satoimo
+Fuki
+Udo
+Warabi
+Zenmai
+Sakaki
+Kaya
+Aucuba
+Skimmia
+Sasanqua
+Akebia
+Kiri
+Shikoku dog
+Tosa Inu
+Taisho Sanke
+Showa Sanshoku
+Utsuri
+Bekko
+Asagi
+Shusui
+Goshiki
+Ogon
+Chagoi
+Kumonryu
+Doitsu
+Kin Gin Rin
+Ochiba
+Tosakin
+Jikin
+Wakin
+Shubunkin
+Demekin
+Onagadori
+Shamo
+Chabo
+Haibun
+Haiga
+Kigo
+Kireji
+Hokku
+Suibokuga
+Nihonga
+Yamato-e
+Ojime
+Makimono
+Urushi
+Maki-e
+Raden
+Shippo
+Mokume-gane
+Shakudo
+Shibuichi
+Kakiemon
+Arita ware
+Hagi ware
+Oribe
+Shino ware
+Tenmoku|temmoku
+Shakkei
+Ishidoro
+Sukiya
+Minka
+Machiya
+Minshuku
+Shotengai
+Orizuru
+Kosode
+Nagajuban|juban
+Kitsuke
+Obijime
+Obiage
+Sukajan
+Gakuran
+Seifuku
+Randoseru
+Uwabaki
+Hina ningyo
+Ningyo
+Karakuri
+Teru teru bozu
+Baku
+Nue
+Jorogumo
+Nurikabe
+Kodama
+Zashiki-warashi
+Kasa-obake
+Noppera-bo
+Umibozu
+Funayurei
+Yuki-onna
+Futakuchi-onna
+Hitotsume-kozo
+Ittan-momen
+Tsuchigumo
+Inugami
+Kirin
+Ninjato
+Shoto
+Uchigatana
+Hanbo
+Jo
+Tessen
+Kusari-fundo
+Kyoketsu-shoge
+Yawara
+Shuko
+Neko te
+Kanabo
+Tetsubo
+Bo-shuriken
+Shaken
+Shorin-ryu
+Kudo
+Kendoka
+Judoka
+Karateka
+Aikidoka
+Uke
+Tori
+Nage
+Shihan
+Hanshi
+Kyoshi
+Renshi
+Soke
+Rei
+Dojo kun
+Matte
+Tsuki
+Geri
+Mae geri
+Mawashi geri
+Yoko geri
+Ushiro geri
+Gedan barai
+Shuto
+Seiken
+Nukite
+Uraken
+Empi
+O-goshi
+Seoi nage
+Uchi mata
+Osoto gari
+Ouchi gari
+Kouchi gari
+Harai goshi
+Tomoe nage
+Sumi gaeshi
+Tai otoshi
+De ashi barai
+Kesa gatame
+Juji gatame
+Shime waza
+Kansetsu waza
+Newaza
+Tachi waza
+Nage waza
+Katame waza
+Kuzushi
+Shido
+Hansoku make
+Iyashikei
+Bishonen
+Bishoujo
+Onii-chan
+Onee-chan
+Baka
+Sugoi
+Kakkoii
+Itadakimasu
+Gochisousama
+Arigato
+Konnichiwa
+Moshi moshi
+Kanpai|kampai
+Sumimasen
+Gomen
+Oishii
+Domo
+Nakama
+Tsukkomi
+Boke
+Hafu
+Nikkei
+Issei
+Nisei
+Sansei
+Yonsei
+Kibei
+Kempeitai
+Ekiden
+Keirin
+Mura
+Muri
+Seiri
+Seiton
+Seiso
+Seiketsu
+Hoshin kanri
+Genchi genbutsu
+Kaikaku
+Obeya
+Chaku-chaku
+Shojinka
+Yokoten
+Amakudari
+Shunto
+Sarakin
+Zaitech
+Endaka
+Sogo shosha
+Hashiwokakero
+Masyu
+Hitori
+Shikaku
+KenKen
+Heyawake
+Futoshiki
+Kakurasu
+Akari
+Tentaisho
+Gomoku
+Renju
+Karuta
+Sugoroku
+Kemari
+Daifugo
+Oicho-kabu
+Koi-koi
+Janken
+Atari
+Sente
+Gote
+Ko
+Joseki
+Fuseki
+Tesuji
+Hane
+Komi
+Seki
+Shicho
+Miai
+Tenuki
+Moyo
+Hoshi
+Tengen
+Sabaki
+Kikashi
+Nakade
+Byoyomi
+Goban
+Goishi
+Sekiwake
+Komusubi
+Maegashira
+Juryo
+Makuuchi
+Makushita
+Sandanme
+Jonidan
+Jonokuchi
+Sanyaku
+Kimarite
+Yorikiri
+Oshidashi
+Hatakikomi
+Uwatenage
+Tsukiotoshi
+Heya
+Oyakata
+Yusho
+Kinboshi
+Shikiri
+Matta
+Dohyo-iri
+Tsuna
+Sumotori
+Sekitori
+Kachikoshi
+Makekoshi
+Okurigana
+Kun'yomi|kunyomi
+On'yomi|onyomi
+Man'yogana|manyogana
+Kokuji
+Jukujikun
+Ateji
+Gairaigo
+Wasei-eigo
+Keigo
+Sonkeigo
+Kenjogo
+Teineigo
+Hyojungo
+Kansai-ben
+Yamanba
+Decora
+Yankii
+Bosozoku
+Sukeban
+Chinpira
+Kumicho
+Wakagashira
+Yubitsume
+Boryokudan
+Tekiya
+Bakuto
+Kabukimono
+Kugyo
+Gokenin
+Jito
+Shikken
+Kanrei
+Kampaku
+Sessho
+Shoen
+Sankin-kotai
+Sakoku
+Goshi
+Bugyo
+Metsuke
+Karo
+Koku
+Ryo
+Mon
+Kokutai
+Hakko ichiu
+Ohka
+Shinyo
+Tokko
+Gyokusai
+Junshi
+Kaishakunin
+Jigai
+Kuji-kiri
+Kuji-in
+Butsudan
+Ihai
+Kaimyo
+Jizo
+Higan
+Nembutsu
+Daimoku
+Gongyo
+Juzu
+Mikoshi
+Shinbutsu-shugo
+Kegare
+Misogi
+Harae
+Norito
+Goshintai
+Honden
+Haiden
+Shide
+Tamagushi
+Haraigushi
+Gohei
+Shugendo
+Tendai
+Shingon
+Rinzai
+Soto
+Obaku
+Jodo Shinshu
+Kinhin
+Dokusan
+Teisho
+Roshi
+Unsui
+Zendo
+Kyosaku
+Rakusu
+Oryoki
+Enso
+Ryuteki
+Sho
+Kakko
+Kotsuzumi
+Otsuzumi
+Shime-daiko
+Nagado-daiko
+Mokugyo
+Nohkan
+Yokobue
+Kagurabue
+Honkyoku
+Gidayu
+Nagauta
+Jiuta
+Kayokyoku
+J-rock
+Anison
+Akiba-kei
+Shibuya-kei
+Jinrikisha
+Teppan
+Robatayaki
+Gyutan
+Kakuni
+Buta kakuni
+Shogayaki
+Ika geso
+Yakizakana
+Shioyaki
+Saikyo yaki
+Kamameshi
+Kayu
+Tsukudani
+Shiokara
+Kusaya
+Funazushi
+Narezushi
+Tako senbei
+Norimaki senbei
+Yatsuhashi
+Kuri kinton
+Kurimanju
+Momiji manju
+Kibi dango
+Mitarashi dango
+Hanami dango
+Chimaki
+Tamago kake gohan
+Hiyamugi
+Kishimen
+Inaniwa udon
+Sanuki udon
+Hoto
+Okinawa soba
+Goya champuru
+Champuru
+Rafute
+Sata andagi
+Mozuku su
+Umibudo
+Jimami tofu
+Shima rakkyo
+Kokuto
+Chinsuko
+Beni imo
+Satsumaimo
+Yakiimo
+Daigaku imo
+Imo kenpi
+Hoshigaki
+Ama ebi
+Botan ebi
+Kuruma ebi
+Sakura ebi
+Shirasu
+Chirimen jako
+Niboshi
+Hokke
+Kinmedai
+Nodoguro
+Buri
+Kanpachi
+Hirasaba
+Kohada
+Sayori
+Isaki
+Tai
+Madai
+Tessa
+Tecchiri
+Ankimo
+Kawahagi
+Hamo
+Dojo nabe
+Yudofu
+Agedashi
+Atsuage
+Aburaage
+Ganmodoki
+Koya dofu
+Kinugoshi
+Momen tofu
+Oboro tofu
+Inari age
+Shiro miso
+Aka miso
+Awase miso
+Hatcho miso
+Saikyo miso
+Usukuchi
+Koikuchi
+Shiro shoyu
+Kuromame
+Kuri gohan
+Sekihan
+Okowa
+Mazegohan
+Sanshoku dango
+Uiro mochi
+Kuzu
+Hishi mochi
+Chitose ame
+Hiyashi ame
+Mugi
+Mugi miso
+Mugi shochu
+Imo shochu
+Kome shochu
+Kokuto shochu
+Junmai
+Ginjo
+Daiginjo
+Honjozo
+Nigori
+Namazake
+Koshu
+Taruzake
+Tokkuri
+Ochoko
+Masu
+Sakazuki

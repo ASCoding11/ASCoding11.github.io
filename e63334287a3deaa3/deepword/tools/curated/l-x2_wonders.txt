@@ -1019,3 +1019,829 @@ Northern lights|Aurora Borealis
 Ha Long Bay|Halong Bay
 Easter Island|Rapa Nui|moai
 Lake Baikal
+Great Pyramid of Khufu
+Pyramid of Khafre
+Pyramid of Menkaure
+Step Pyramid of Djoser
+Bent Pyramid
+Red Pyramid
+Meidum Pyramid
+Saqqara
+Dahshur
+Giza Necropolis
+Temple of Hatshepsut
+Deir el Bahari
+Colossi of Memnon
+Valley of the Queens
+Edfu Temple
+Temple of Edfu
+Kom Ombo
+Dendera Temple
+Temple of Hathor
+Avenue of Sphinxes
+Ramesseum
+Medinet Habu
+Meroe Pyramids
+Pyramids of Meroe
+Nubian Pyramids
+Kerma
+Gebel Barkal
+Mount Kilimanjaro glaciers
+Kibo
+Lake Nakuru
+Lake Bogoria
+Hells Gate National Park
+Maasai Mara
+Great Migration
+Amboseli
+Tsavo
+Mount Meru
+Ol Doinyo Lengai
+Lake Manyara
+Zanzibar Stone Town
+Kilwa Kisiwani
+Lamu Old Town
+Gedi Ruins
+Fort Jesus
+Bale Mountains
+Lake Tana
+Fasil Ghebbi
+Harar Jugol
+Tiya stelae
+Tigray rock churches
+Abuna Yemata Guh
+Debre Damo
+Sof Omar Caves
+Blue Nile Gorge
+Lake Assal
+Lac Abbe
+Djinguereber Mosque
+Sankore Mosque
+Bandiagara Escarpment
+Cliffs of Bandiagara
+Tomb of Askia
+Agadez Mosque
+Air Mountains
+Tenere Desert
+Tassili nAjjer
+Ahaggar Mountains
+Hoggar Mountains
+Timgad
+Djemila
+Tipasa
+Kasbah of Algiers
+Amphitheatre of El Jem
+El Djem
+Dougga
+Kairouan Great Mosque
+Medina of Tunis
+Chott el Djerid
+Matmata
+Ghadames
+Cyrene
+Sabratha
+Acacus Mountains
+Ubari Lakes
+Waw an Namus
+Gilf Kebir
+Cave of Swimmers
+Great Sand Sea
+Western Desert
+Qattara Depression
+Fayoum Oasis
+Wadi Al Hitan
+Valley of the Whales
+Ras Mohammed
+Blue Hole Dahab
+Mount Catherine
+Saint Catherines Monastery
+Coloured Canyon
+Lake Nasser
+Aswan High Dam
+Aswan Dam
+Unfinished Obelisk
+Qaitbay Citadel
+Citadel of Cairo
+Muhammad Ali Mosque
+Al Azhar Mosque
+Khan el Khalili
+Grand Egyptian Museum
+Egyptian Museum
+Cairo Tower
+Koutoubia Mosque
+Hassan II Mosque
+Jemaa el Fnaa
+Fes el Bali
+Medina of Fez
+Al Qarawiyyin
+Majorelle Garden
+Bahia Palace
+Dades Gorge
+Ouzoud Falls
+Merzouga dunes
+Erg Chigaga
+Rock of Gibraltar
+Mount Toubkal
+Draa Valley
+Tomb of the Askia
+Niger Inland Delta
+Sine Saloum Delta
+Goree Island
+Pink Lake Senegal
+Bijagos Islands
+Mount Cameroon
+Korup
+Dja Faunal Reserve
+Sangha Trinational
+Lope National Park
+Loango
+Odzala
+Salonga
+Garamba
+Kahuzi Biega
+Okapi Wildlife Reserve
+Congo River
+Congo Rainforest
+Inga Falls
+Livingstone Falls
+Boyoma Falls
+Tugela Falls
+Augrabies Falls
+Howick Falls
+Lisbon Falls
+Bourkes Luck Potholes
+Three Rondavels
+Gods Window
+Kruger National Park
+Table Mountain National Park
+Cape Point
+Boulders Beach
+Lions Head
+Chapmans Peak
+Cango Caves
+Sudwala Caves
+Sterkfontein Caves
+Cradle of Humankind
+Mapungubwe
+Vredefort Crater
+Vredefort Dome
+Richtersveld
+Namaqualand flowers
+Wild Coast
+Hole in the Wall
+iSimangaliso Wetland Park
+Golden Gate Highlands
+Amphitheatre Drakensberg
+Sani Pass
+Maletsunyane Falls
+Thaba Bosiu
+Mlilwane
+Chobe National Park
+Makgadikgadi Pans
+Tsodilo Hills
+Central Kalahari
+Deadvlei
+Big Daddy dune
+Dune 45
+Spitzkoppe
+Twyfelfontein
+Kolmanskop
+Epupa Falls
+Hoba meteorite
+Brandberg
+Etosha
+Ruacana Falls
+Kalandula Falls
+Tundavala Gap
+Lake Kariba
+Kariba Dam
+Mana Pools
+Hwange
+Matobo Hills
+Chinhoyi Caves
+Khami Ruins
+Livingstone Island
+Batoka Gorge
+South Luangwa
+Kafue
+Lake Bangweulu
+Kalambo Falls
+Liwonde
+Mount Mulanje
+Zomba Plateau
+Lake Chilwa
+Bazaruto Archipelago
+Ilha de Mozambique
+Gorongosa
+Cahora Bassa
+Mount Gorongosa
+Ngorongoro Conservation Area
+Olduvai Gorge
+Laetoli
+Selous
+Nyerere National Park
+Ruaha
+Gombe Stream
+Mahale Mountains
+Lake Eyasi
+Mafia Island
+Pemba Island
+Murchison Falls National Park
+Queen Elizabeth National Park
+Source of the Nile
+Sipi Falls
+Lake Bunyonyi
+Volcanoes National Park
+Nyungwe Forest
+Mount Karisimbi
+Mount Elgon
+Lake Turkana
+Sibiloi
+Chalbi Desert
+Kakum Canopy Walk
+Cape Coast Castle
+Elmina Castle
+Lake Volta
+Akosombo Dam
+Wli Falls
+Mole National Park
+Osun Osogbo Sacred Grove
+Sukur Cultural Landscape
+Olumo Rock
+Zuma Rock
+Yankari
+Erin Ijesha Waterfalls
+Gashaka Gumti
+Benin City walls
+Walls of Benin
+Lake Chad
+Zakouma
+Ennedi Plateau
+Aloba Arch
+Tibesti Mountains
+Emi Koussi
+Lakes of Ounianga
+Jebel Marra
+Sanganeb
+Suakin
+Nuri pyramids
+Dinder
+Sudd
+Boma National Park
+Comoros Karthala
+Mount Karthala
+Nosy Be
+Isalo National Park
+Ranomafana
+Masoala
+Andringitra
+Morne Seychellois
+Vallee de Mai
+Anse Source dArgent
+Le Morne Brabant
+Chamarel Seven Coloured Earths
+Seven Coloured Earth
+Piton de la Fournaise
+Piton des Neiges
+Cirque de Mafate
+Cirque de Cilaos
+Reunion Island
+Saint Helena
+Tristan da Cunha
+Bouvet Island
+Socotra dragon blood trees
+Wadi Shab
+Wahiba Sands
+Jebel Shams
+Musandam fjords
+Sultan Qaboos Grand Mosque
+Nizwa Fort
+Bahla Fort
+Empty Quarter
+Rub al Khali
+Hegra
+Mada in Saleh
+AlUla
+Edge of the World Saudi Arabia
+Diriyah
+At Turaif
+Masjid an Nabawi
+Prophets Mosque
+Mount Arafat
+Jabal al Nour
+Cave of Hira
+Al Masmak Fort
+Shibam
+Old City of Sanaa
+Dar al Hajar
+Marib Dam
+Great Dam of Marib
+Bahrain Fort
+Tree of Life Bahrain
+Museum of Islamic Art Doha
+Kuwait Towers
+Jerash
+Umm Qais
+Dana Biosphere
+Dead Sea Scrolls caves
+Qumran
+Masada
+Church of the Holy Sepulchre
+Church of the Nativity
+Mount of Olives
+Sea of Galilee
+Jordan River
+Bahai Gardens
+Baha i Gardens Haifa
+Rosh HaNikra
+Ramon Crater
+Makhtesh Ramon
+Caesarea
+Acre old city
+Byblos
+Cedars of Lebanon
+Qadisha Valley
+Tyre
+Krak des Chevaliers
+Umayyad Mosque
+Citadel of Aleppo
+Bosra
+Dura Europos
+Hatra
+Nineveh
+Nimrud
+Erbil Citadel
+Samarra minaret
+Great Mosque of Samarra
+Malwiya
+Ctesiphon
+Taq Kasra
+Ishtar Gate
+Mesopotamian Marshes
+Ahwar
+Imam Reza Shrine
+Nasir al Mulk Mosque
+Pink Mosque
+Shah Mosque
+Sheikh Lotfollah Mosque
+Si o se pol
+Khaju Bridge
+Golestan Palace
+Azadi Tower
+Milad Tower
+Tomb of Cyrus
+Pasargadae
+Naqsh e Rustam
+Bam Citadel
+Arg e Bam
+Chogha Zanbil
+Shushtar water system
+Behistun Inscription
+Mount Damavand
+Alamut Castle
+Lut Desert
+Dasht e Lut
+Kaluts
+Badab e Surt
+Hormuz Island
+Kandovan
+Masuleh
+Yazd windcatchers
+Tabriz Bazaar
+Gonbad e Qabus
+Soltaniyeh Dome
+Minaret of Jam
+Bamiyan Buddhas
+Band e Amir
+Blue Mosque Mazar i Sharif
+Wakhan Corridor
+Badshahi Mosque
+Lahore Fort
+Shalimar Gardens
+Faisal Mosque
+Mohenjo daro
+Harappa
+Taxila
+Rohtas Fort
+Makli Necropolis
+Deosai Plains
+Attabad Lake
+Passu Cones
+Karakoram Highway
+Khunjerab Pass
+Baltoro Glacier
+Concordia
+Trango Towers
+Rakaposhi
+Broad Peak
+Gasherbrum
+Tirich Mir
+Ratti Gali Lake
+Saiful Muluk Lake
+Ranikot Fort
+Derawar Fort
+Ziarat
+Hingol National Park
+Registan
+Shah i Zinda
+Bibi Khanym Mosque
+Gur e Amir
+Khiva Itchan Kala
+Ark of Bukhara
+Kalyan Minaret
+Poi Kalyan
+Aral Sea ship graveyard
+Gates of Hell
+Merv
+Nisa
+Kow Ata
+Yangikala Canyon
+Charyn Canyon
+Big Almaty Lake
+Kolsai Lakes
+Kaindy Lake
+Baiterek
+Khan Shatyr
+Issyk Kul
+Song Kol
+Ala Archa
+Tash Rabat
+Burana Tower
+Iskanderkul
+Pamir Highway
+Fann Mountains
+Ismoil Somoni Peak
+Lenin Peak
+Khan Tengri
+Pobeda Peak
+Lake Khovsgol
+Flaming Cliffs
+Khongoryn Els
+Orkhon Valley
+Erdene Zuu
+Genghis Khan Equestrian Statue
+Altai Tavan Bogd
+Terelj
+Yolyn Am
+Kazan Kremlin
+Kul Sharif Mosque
+Lenins Mausoleum
+Bolshoi Theatre
+Cathedral of Christ the Saviour
+Moscow State University
+Ostankino Tower
+Winter Palace
+Peter and Paul Fortress
+Church of the Savior on Spilled Blood
+St Isaacs Cathedral
+Catherine Palace
+Amber Room
+Golden Ring
+Suzdal
+Sergiev Posad
+Valaam
+Solovetsky Islands
+Kungur Ice Cave
+Manpupuner
+Manpupuner rock formations
+Putorana Plateau
+Mount Belukha
+Kurile Islands
+Klyuchevskaya Sopka
+Mount Elbrus summit
+Dargavs
+Curonian Spit
+Lake Onega
+Kola Superdeep Borehole
+Yamal Peninsula
+Batagaika crater
+Oymyakon
+Wrangel Island
+Commander Islands
+Motherland Calls
+Mamayev Kurgan
+Motherland Monument Kyiv
+Kyiv Pechersk Lavra
+St Sophias Cathedral Kyiv
+Golden Gate Kyiv
+Tunnel of Love Klevan
+Kamianets Podilskyi Castle
+Sofiyivka Park
+Chernobyl
+Pripyat
+Lviv old town
+Swallows Nest
+Livadia Palace
+Askania Nova
+Bakhchisaray Palace
+Mir Castle
+Nesvizh Castle
+Brest Fortress
+Bialowieza Forest
+Hill of Crosses
+Trakai Island Castle
+Riga old town
+House of the Blackheads
+Gauja
+Rundale Palace
+Toompea
+Lahemaa
+Saaremaa
+Kaali crater
+Suomenlinna
+Helsinki Cathedral
+Temppeliaukio Church
+Rock Church
+Saimaa
+Koli
+Lapland
+Santa Claus Village
+Olavinlinna
+Kvarken Archipelago
+Vasa Museum
+Vasa ship
+Stockholm Palace
+Drottningholm Palace
+Gamla stan
+Icehotel
+Kiruna mine
+Abisko
+Lapporten
+Visby
+Ales Stenar
+Kebnekaise
+Hoga Kusten
+High Coast
+Sarek
+Laponia
+Trolltunga
+Preikestolen
+Pulpit Rock
+Kjeragbolten
+Lofoten Islands
+Reinebringen
+Nordkapp
+North Cape
+Svalbard
+Svalbard Global Seed Vault
+Bryggen
+Urnes Stave Church
+Borgund Stave Church
+Heddal Stave Church
+Atlantic Road
+Trollstigen
+Naeroyfjord
+Sognefjord
+Lysefjord
+Hardangerfjord
+Vigeland Park
+Oslo Opera House
+Holmenkollen
+Jostedalsbreen
+Briksdalsbreen
+Vettisfossen
+Langfossen
+Seven Sisters waterfall
+Senja
+Hamnoy
+Lake Mjosa
+Mount Galdhopiggen
+Roros
+Kronborg Castle
+Frederiksborg Castle
+Tivoli Gardens
+Little Mermaid
+Nyhavn
+Mons Klint
+Stevns Klint
+Rabjerg Mile
+Jelling stones
+Roskilde Cathedral
+Wadden Sea
+Faroe Islands
+Mulafossur
+Sorvagsvatn
+Gasadalur
+Drangarnir
+Hallgrimskirkja
+Harpa
+Seljalandsfoss
+Skogafoss
+Dettifoss
+Godafoss
+Svartifoss
+Diamond Beach
+Reynisfjara
+Reynisdrangar
+Kirkjufell
+Landmannalaugar
+Myvatn
+Eldfell
+Eyjafjallajokull
+Katla
+Hekla
+Askja
+Fagradalsfjall
+Silfra
+Snaefellsjokull
+Dimmuborgir
+Fjadrargljufur
+Studlagil Canyon
+Hraunfossar
+Westfjords
+Dynjandi
+Asbyrgi
+Surtsey
+Laki
+Grimsvotn
+Lake Thingvallavatn
+Ilulissat
+Disko Bay
+Uummannaq
+Scoresby Sund
+Petermann Glacier
+Jakobshavn Glacier
+Mount Thorbjorn
+Northeast Greenland National Park
+Cape Farewell
+Cliffs of Etretat
+Etretat
+Gorges du Verdon
+Verdon Gorge
+Dune of Pilat
+Calanques
+Mont Ventoux
+Pic du Midi
+Aiguille du Midi
+Mer de Glace
+Lake Annecy
+Cirque de Gavarnie
+Gavarnie Falls
+Gouffre de Padirac
+Aven Armand
+Millau Bridge
+Rocamadour
+Chateau de Chambord
+Chambord
+Chenonceau
+Loire Valley chateaux
+Chateau de Versailles Hall of Mirrors
+Hall of Mirrors
+Sacre Coeur
+Sainte Chapelle
+Pantheon Paris
+Les Invalides
+Musee dOrsay
+Centre Pompidou
+La Defense
+Grande Arche
+Opera Garnier
+Palais Garnier
+Champs Elysees
+Pont Alexandre III
+Place de la Concorde
+Luxor Obelisk
+Catacombs of Paris
+Paris Catacombs
+Reims Cathedral
+Amiens Cathedral
+Bourges Cathedral
+Strasbourg Cathedral
+Rouen Cathedral
+Albi Cathedral
+Palais des Papes
+Papal Palace Avignon
+Pont dAvignon
+Pont Saint Benezet
+Arles Amphitheatre
+Nimes Arena
+Maison Carree
+Orange Theatre
+Roman Theatre of Orange
+Carnac stones
+Alignements de Carnac
+Abbaye de Senanque
+Lavender fields of Provence
+Gorges du Tarn
+Puy de Dome
+Chaine des Puys
+Lascaux IV
+Font de Gaume
+Cosquer Cave
+Chateau de Pierrefonds
+Chateau Gaillard
+Fort Boyard
+Mont Aiguille
+Corsica Scandola
+Scandola
+Calanques de Piana
+Bonifacio cliffs
+Lavezzi Islands
+Monaco
+Monte Carlo Casino
+Oceanographic Museum Monaco
+Eze village
+Andorra Madriu valley
+Ordesa
+Ordesa y Monte Perdido
+Aneto
+Montserrat
+Montserrat Monastery
+Park Guell
+Casa Batllo
+Casa Mila
+La Pedrera
+Hospital de Sant Pau
+Palau de la Musica Catalana
+Montjuic
+Tarragona Amphitheatre
+Poblet Monastery
+Toledo
+Toledo Cathedral
+El Escorial
+Royal Palace of Madrid
+Prado Museum
+Retiro Park
+Plaza Mayor Madrid
+Valley of the Fallen
+Cuenca hanging houses
+Casas Colgadas
+Ronda
+Puente Nuevo
+Mezquita of Cordoba
+Great Mosque of Cordoba
+Medina Azahara
+Generalife
+Real Alcazar
+Alcazar of Seville
+Plaza de Espana Seville
+Giralda
+Metropol Parasol
+Alcazar of Segovia
+Walls of Avila
+Avila walls
+Santiago de Compostela Cathedral
+Camino de Santiago
+Tower of Hercules
+Cathedral Beach
+Playa de las Catedrales
+Cies Islands
+Lugo Roman Walls
+Salamanca old city
+Burgos Cathedral
+Leon Cathedral
+Las Medulas
+City of Arts and Sciences
+Ciudad de las Artes y las Ciencias
+Lonja de la Seda
+Alhambra Palace
+Sierra Nevada Spain
+Torcal de Antequera
+El Torcal
+Antequera dolmens
+Doñana|Donana
+Tabernas Desert
+Bardenas Reales
+Roque Nublo
+Garajonay
+Los Gigantes
+Caldera de Taburiente
+Teide National Park
+Mount Teide
+Lanzarote Jameos del Agua
+Jameos del Agua
+Cueva de los Verdes
+Formentera
+Es Vedra
+Caves of Drach
+Cuevas del Drach
+Serra de Tramuntana
+Sintra
+Pena Palace
+Quinta da Regaleira
+Moorish Castle Sintra
+Belem Tower
+Jeronimos Monastery
+25 de Abril Bridge
+Cristo Rei
+Batalha Monastery
+Alcobaca Monastery
+Convent of Christ Tomar
+University of Coimbra
+Douro Valley
+Dom Luis I Bridge
+Livraria Lello
+Nazare
+Cabo da Roca
+Ponta da Piedade
+Sete Cidades
+Furnas
+Mount Pico
+Pico Island
+Laurisilva of Madeira
+Cabo Girao
+Evora Roman Temple
+Chapel of Bones
+Monsanto Portugal
+Peneda Geres
+Serra da Estrela

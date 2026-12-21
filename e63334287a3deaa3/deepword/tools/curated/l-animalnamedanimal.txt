@@ -1023,6 +1023,166 @@ Phalene
 Lykoi
 Owl pigeon
 Swallow pigeon
+tiger snail
+bear animalcule
+monkey grasshopper
+sheep louse
+cat louse
+goat louse
+horse louse
+crab louse
+elephant louse
+goliath bird eater
+tiger pistol shrimp
+scorpion mud turtle
+cat squirrel
+spiny dogfish
+lesser spotted dogfish
+greater spotted dogfish
+chain dogfish
+blackmouth catshark
+small spotted catshark
+pyjama catshark
+tiger catshark
+puffadder shyshark
+rabbit eared bandicoot
+rat opossum
+crow butterfly
+peacock eel
+cuckoo catfish
+sea unicorn
+river wolf
+water louse
+water ouzel
+tree lobster
+cat's eye snail|cats eye snail
+dog faced water snake
+dogwinkle
+horsehead grasshopper
+horsefish
+horse ant
+bulldog rat
+tiger centipede
+tiger longwing
+tiger bee fly
+tiger crane fly
+tiger botia
+tiger finch
+zebra waxbill
+zebra crab
+zebra angelfish
+zebra goby
+elephant tusk shell
+elephant weevil
+rhinoceros chameleon
+rhinoceros katydid
+mole lizard
+mole kingsnake
+shrew tenrec
+shrew hedgehog
+butterfly bat
+butterfly mackerel
+fish eating rat
+crab eating mongoose
+snail eating turtle
+alligator pipefish
+frog beetle
+monkey beetle
+toad grasshopper
+spider fish
+spider tailed horned viper
+peacock pheasant
+peacock blenny
+pigeon tremex
+robin accentor
+swallow plover
+grasshopper sparrow
+grasshopper warbler
+whale headed stork
+cuckoo finch
+cuckoo bumblebee
+sparrow weaver
+magpie shrike
+magpie tanager
+magpie moth
+magpie pigeon
+starling pigeon
+meadowlark
+spiderhunter
+gnateater
+moorhen
+swamphen
+waterhen
+native hen
+hazel hen
+heath hen
+turken
+swift moth
+swallowtail moth
+lunar hornet moth
+hornet robber fly
+bee assassin
+aphid lion
+aphid wolf
+mosquito eater
+slug moth
+bark louse|barklouse
+swallow bug
+turtle barnacle
+cockatoo squid
+bumblebee cichlid
+panda garra
+sheepshead minnow
+leopard torpedo
+worm salamander
+rabbit rat
+chinchilla rat
+rock badger
+native cat
+monkey lemur
+Falkland Islands wolf|warrah
+buckeye butterfly
+beefalo
+cama
+yakow
+zebroid
+jaglion
+pumapard
+coywolf
+coydog
+narluga
+iguanodon
+dromiceiomimus
+anserimimus
+deinosuchus
+sarcosuchus
+suchomimus
+basilosaurus
+hyaenodon
+hyracotherium
+cynognathus
+ichthyornis
+Swedish elkhound|jamthund
+Olde English bulldogge
+Australian bulldog
+Continental bulldog
+miniature bull terrier
+Australian stumpy tail cattle dog
+English coonhound
+Keeshond|wolfspitz
+Kunming wolfdog
+Tahltan bear dog
+African lion hound
+Pyrenean sheepdog
+Bergamasco sheepdog
+Croatian sheepdog
+Dutch sheepdog|schapendoes
+Maremma sheepdog
+Belgian sheepdog
+Cheetoh cat
+lion lop
+Swiss fox rabbit
+chinchilla rabbit
 
 [drop]
 

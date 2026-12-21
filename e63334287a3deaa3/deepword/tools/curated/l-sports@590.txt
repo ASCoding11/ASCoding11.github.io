@@ -191,5 +191,157 @@ Sport Fencing
 Epee
 Foil Fencing
 Sabre Fencing
+Cowboy polo
+Rink bandy
+Spongee
+Ice cricket
+Poc fada
+Composite rules shinty hurling
+Choctaw stickball
+Double ball
+Knattleikr
+Danish longball
+British baseball
+Palant
+Schlagball
+Bete-ombro
+Plaquita
+French cricket
+Continuous cricket
+Backyard cricket
+One day cricket
+T10 cricket
+First class cricket
+Village cricket
+Wheelchair cricket
+Deaf cricket
+Little League
+Vitilla
+Half rubber
+Fuzzball
+Indian ball
+Blitzball
+Home run derby
+16 inch softball
+Indoor hockey
+Hockey5s
+Floor hockey
+Knee hockey
+Beach hockey
+Bando
+Cammag
+Ritinis
+Khong kangjei
+Beikou
+Palin
+Genna
+Sixes lacrosse
+Indoor lacrosse
+Touchtennis
+Mini tennis
+Road tennis
+Speed badminton
+Air badminton
+Battledore and shuttlecock
+Hardbat
+Sandpaper table tennis
+Qianball
+Matkot
+Smashball
+Remonte
+Pala corta
+Doubles squash
+Stické
+Swingball
+Spec tennis
+Squash tennis
+Fling golf
+Snag golf
+Par 3 golf
+Park golf
+Ground golf
+Woodball
+Mallet golf
+Golf croquet
+Association croquet
+Roque
+Garden croquet
+Pall mall
+Trucco
+Kolf
+Beugelen
+Gorodki
+Kyykka
+Deck shuffleboard
+Silambam
+Lathi khela
+Elle
+Krabi krabong
+Jodo
+Donga
+Nguni stick fighting
+Tahtib
+Maculele
+Calinda
+Juego del palo
+Jogo do pau
+Baton francais
+Stick fighting
+Ten ball
+Six red snooker
+Balkline
+Straight rail
+Five pin billiards
+Kaisa
+Blackball
+Bumper pool
+Cutthroat pool
+Bank pool
+Speed pool
+Novuss
+Trobriand cricket
+Pelota purepecha
+Tamboreu
+rackets sport
+old cat
+brannboll
+softball slowpitch
+womens cricket
+hardcourt tennis
+artistic billiards
+squash 57
+Women's ice hockey
+Powerchair hockey
+Roller polo
+Auto polo
+Wheelchair pickleball
+Wheelchair padel
+Blind tennis
+Sphairee
+Tennis ball cricket
+Hickory golf
+Beach golf
+Arena polo
+Beach polo
+Chovgan
+3 on 3 hockey
+Ice polo
+Wheelchair lacrosse
+Motorcycle polo
+russian pyramid
+bagatelle
+wheelchair tennis
+la canne
+Joko garbi
+Rebote
+Pala larga
+Longue paume
+Hanetsuki
+Chuiwan
+Rouliqiu
+Sagol kangjei
+Trugo
+Abula
+Salto del pastor
 
 [drop]

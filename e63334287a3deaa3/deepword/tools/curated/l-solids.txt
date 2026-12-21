@@ -444,6 +444,136 @@ Menger sponge
 Sierpinski tetrahedron|tetrix|sierpinski pyramid
 Mandelbulb
 Jerusalem cube
+heptadecagonal prism
+heptadecagonal pyramid
+heptadecagonal antiprism
+heptadecagonal bipyramid
+heptadecagonal trapezohedron
+heptadecagonal frustum
+octadecagonal prism
+octadecagonal pyramid
+octadecagonal antiprism
+octadecagonal bipyramid
+octadecagonal trapezohedron
+octadecagonal frustum
+enneadecagonal prism
+enneadecagonal pyramid
+enneadecagonal antiprism
+enneadecagonal bipyramid
+enneadecagonal trapezohedron
+enneadecagonal frustum
+icositetragonal prism
+icositetragonal pyramid
+icositetragonal antiprism
+icositetragonal bipyramid
+icositetragonal trapezohedron
+icositetragonal frustum
+triacontagonal prism
+triacontagonal pyramid
+triacontagonal antiprism
+triacontagonal bipyramid
+triacontagonal trapezohedron
+triacontagonal frustum
+pentagrammic trapezohedron
+pentagrammic pyramid
+heptagrammic antiprism
+heptagrammic crossed antiprism
+heptagrammic bipyramid
+heptagrammic trapezohedron
+heptagrammic pyramid
+octagrammic antiprism
+octagrammic crossed antiprism
+octagrammic bipyramid
+octagrammic trapezohedron
+octagrammic pyramid
+decagrammic antiprism
+decagrammic crossed antiprism
+decagrammic bipyramid
+decagrammic trapezohedron
+decagrammic pyramid
+enneagrammic prism
+dodecagrammic prism
+square bifrustum
+pentagonal bifrustum
+pentagonal cupolarotunda
+hexagonal bifrustum
+heptagonal bifrustum
+octagonal bifrustum
+Tristetrahedron
+Trapezoidal icositetrahedron
+Rhombic dipyramid
+Ditetragonal prism
+Ditetragonal dipyramid
+Dihexagonal prism
+Dihexagonal dipyramid
+Ditrigonal prism
+Ditrigonal dipyramid
+Ditrigonal pyramid
+Dihexagonal pyramid
+Ditetragonal pyramid
+Trigonal dipyramid
+Trigonal scalenohedron
+Hexagonal scalenohedron
+Tetragonal scalenohedron
+Tetragonal disphenoid
+Rhombic disphenoid
+Digonal disphenoid
+Stellated dodecahedron
+Stellated icosahedron
+Compound of six tetrahedra
+Compound of four octahedra
+Compound of ten octahedra
+Compound of six cubes
+Compound of five truncated tetrahedra
+Compound of five cuboctahedra
+Compound of twenty octahedra
+Compound of two cubes
+Compound of four cubes
+Compound of three tetrahedra
+Hexacube
+Heptacube
+Octacube
+Dicube
+Bedlam cube
+Figure eight knot
+Conical shell
+Ellipsoidal shell
+Elliptic hyperboloid
+Parabolic cylinder
+Hyperbolic cylinder
+Spherical lune
+Cylinder segment
+Cylindrical segment
+Elliptic paraboloid cap
+Spindle
+Square cuboid
+Oblique circular cone
+Ellipsoidal cone
+Cone frustum
+Tetrahedral kite
+Tetragonal antiwedge
+Onion dome
+Cylindrical pipe
+Annular cylinder
+Spring helix
+Helical spring
+Toroidal helix
+Twisted torus
+Breather surface
+Kuen's surface
+Torispherical head
+Ellipsoidal head
+Hemispherical head
+Dished end
+Paraboloid dish
+Biconcave lens
+Plano convex lens
+Meniscus lens
+Disk
+Polyhedral dice
+D100
+Zocchihedron
+Truncated triangular bipyramid
 
 [drop]
 # Not 3D shapes: a map grid system, 3D-modelling terms, an idea about pairs of polyhedra, a colouring scheme, a

@@ -371,3 +371,590 @@ Latex cap
 Olympic trials
 Nationals
 Wetsuit boots
+# second pass: stroke technique, turns and starts, meet and timing words, kit, lifesaving, scuba and freediving, diving dives and positions, water polo and artistic swimming
+Breaststroke kick
+Pull out
+Glide phase
+Arm pull
+Insweep
+Outsweep
+Downsweep
+Upsweep
+Entry phase
+Hand entry
+Early vertical forearm
+Underwater recovery
+Breath
+Breathing pattern
+Every third stroke
+Breathe
+Exhale
+Inhale
+Rotation
+Hip rotation
+Kick board
+Flutterboard
+Short fins
+Zoomers
+Snorkel set
+Swim snorkel
+Ankle band
+Parachute
+Drag chute
+Tempo trainer
+Stopwatch
+Lap counter
+Pace
+Stroke rate
+Stroke count
+Distance per stroke
+Swolf
+Streamline position
+Tight streamline
+Push and glide
+Wall push off
+Somersault turn
+Bucket turn
+Crossover turn
+Backstroke turn
+Breaststroke turn
+Two hand touch
+One hand touch
+Finish touch
+Backstroke ledge
+Backstroke wedge
+Recall rope
+Wave killer
+Lane 4
+Centre lane
+Outside lane
+Swim lane
+Heat sheet
+Psych sheet
+Entry time
+Qualifying time
+Cut time
+Time standard
+Seed
+Seeding
+Circle seeding
+Timed final
+A final
+B final
+Swim off race
+Consolation final
+Reaction
+Touch pad
+Electronic timing
+Hand timing
+Backup button
+Official
+Turn judge
+Inspector of turns
+Chief judge
+Starter's gun
+Starting horn
+Take your marks
+Starting signal
+Starting platform
+Dive start
+In water start
+Changeover
+Lead off leg
+Leg
+Freestyle relay
+Mixed relay
+Medley order
+Butterfly leg
+Backstroke leg
+Breaststroke leg
+Freestyle leg
+50 free
+100 free
+200 free
+400 free
+800 free
+1500 free
+Mile
+Metric mile
+Distance free
+Sprint free
+Length of the pool
+Lap swimming
+Pool length
+Fifty metre pool
+Twenty five metre pool
+Olympic size
+Short course yards
+Short course metres
+Long course metres
+Masters
+Age group
+Club swimming
+High school swimming
+College swimming
+Swim scholarship
+Swim camp
+Swim school
+Swim instructor
+Swim teacher
+Swim parent
+Swim mom
+Swimming coach
+Head coach
+Pool manager
+Lifeguard whistle
+Lifesaver
+Lifesaving award
+Bronze medallion
+Rescue can
+Torpedo buoy
+Reaching pole
+Shepherd's crook
+Throw bag
+Throw ring
+Ring buoy
+Personal flotation device
+PFD
+Swim ring
+Swim vest
+Float suit
+Pool float
+Lilo
+Inflatable
+Beach ball
+Pool toy
+Dive sticks
+Dive rings
+Torpedo
+Water gun
+Pool volleyball
+Pool basketball
+Chicken fight
+Sharks and minnows
+Handstand
+Underwater handstand
+Tea party
+Mermaid tail
+Swim race
+Breath holding
+Underwater swimming
+Free dive
+Static apnea
+Dynamic apnea
+Constant weight
+No limits
+Blackout
+Shallow water blackout
+Samba
+Lung squeeze
+Ear squeeze
+Mask squeeze
+Valsalva
+Frenzel
+Equalizing
+Clearing your ears
+Fins kick
+Frog kicking
+Flutter kicking
+Scissor kicking
+Finning
+Bubble ring
+Second stage
+First stage
+Cylinder
+Air cylinder
+Pressure gauge
+SPG
+Compass
+Dive watch
+Dive reel
+Guide line
+Mooring line
+Anchor line
+Descent line
+Shot line
+Dive ladder
+Dive platform
+Swim platform
+Liveaboard
+Dive resort
+Dive instructor
+Open water diver
+Advanced open water
+Rescue diver
+Master scuba diver
+PADI
+Logbook
+Dive plan
+Dive briefing
+Buddy check
+Buddy system
+OK signal
+Out of air
+Low on air
+Ascend
+Descend
+Rapid ascent
+Controlled ascent
+Emergency ascent
+CESA
+Decompression stop
+Deco
+Deco stop
+No decompression limit
+NDL
+Repetitive dive
+Residual nitrogen
+Narcosis
+Rapture of the deep
+Barotrauma
+Oxygen toxicity
+Hypothermia
+Visibility
+Viz
+Current
+Drift
+Thermocline
+Slack tide
+Coral reef
+Kelp forest
+Wreck
+Shipwreck
+Wall dive
+Cavern
+Cenote
+Blue hole
+Muck diving
+Underwater photography
+Underwater camera
+Underwater scooter
+DPV
+Technical diving
+Tech diving
+Trimix
+Heliox
+Sidemount
+Backmount
+Twinset
+Doubles
+Stage bottle
+Saturation diving
+Commercial diving
+Hard hat diving
+Diving helmet
+Diving bell
+Diving suit
+Atmospheric diving suit
+Snorkel tube
+Purge valve
+Dry snorkel
+Full face mask
+Fin strap
+Open heel fins
+Full foot fins
+Split fins
+Neoprene
+Shorty
+Rash guard
+Rash vest
+Swim shirt
+Bikini
+Tankini
+Swimming trunks
+Bathing suit
+Bathing costume
+Budgie smugglers
+Kneeskin
+Bodysuit
+Legskin
+Swim skin
+Swim brief
+Swim jammer
+Double cap
+Goggle strap
+Nose piece
+Mirrored goggles
+Tinted goggles
+Prescription goggles
+Swedish goggles
+Swim mask
+Nose plug
+Microfibre towel
+Parka
+Deck parka
+Flip flops
+Pool shoes
+Water shoes
+Kickboard drill
+Fingertip drag
+Zipper drill
+Single arm drill
+Six kick switch
+Fist drill
+Sculling drill
+Vertical kick
+Side kick
+Superman glide
+Torpedo kick
+Streamline kick
+Pull buoy set
+Ladder set
+Pyramid set
+Broken swim
+Descending set
+Test set
+Threshold
+Aerobic set
+Anaerobic
+Lactate
+Recovery swim
+Easy swim
+Loosen up
+Taper meet
+Championship meet
+Dual meet
+Invitational
+Time trial
+Relay meet
+Swimming carnival
+Swim carnival
+Diving competition
+Diving meet
+Dive score
+Diving judge
+Judges' scores
+Synchro diving
+Platform diving
+Tower
+High board
+Low board
+Five metre platform
+Seven and a half metre platform
+Diving tower
+Board
+Fulcrum wheel
+Hurdle step
+Armswing
+Press handstand
+Front dive
+Back somersault
+Inward somersault
+Reverse somersault
+Twister
+Forward two and a half
+Reverse two and a half
+Inward one and a half
+Forward four and a half
+Back three and a half
+Armstand back
+Armstand somersault
+Dive group
+Forward group
+Back group
+Reverse group
+Inward group
+Twisting group
+Armstand group
+Pike position
+Tuck position
+Straight dive
+Free dive position
+Open pike
+Open tuck
+Kick out
+Come out
+Splash free
+Clean entry
+Flat entry
+Over rotation
+Under rotation
+Balk
+Failed dive
+Dive number
+Difficulty
+DD
+Execution score
+Synchronisation score
+Bubble machine
+Sparger
+Splash hose
+Spotting belt
+Trampoline
+Dry land
+Dryland training
+Dry board
+Diving pit
+Foam pit
+Diving harness
+Cliff diver
+High diver
+Acapulco
+Clavadista
+La Quebrada
+Tombstone
+Tombstoning
+Coastering
+Penny drop
+Swan
+Swallow dive
+Running jump
+Belly smacker
+Back flop
+Flop
+Can opener jump
+Ripper
+Shallow dive
+Racing dive
+Flat dive
+Surface dive
+Feet first surface dive
+Head first surface dive
+Shallow water
+Deep water
+Treading
+Eggbeater kick
+Water polo cap
+Water polo ball
+Shot clock
+Exclusion
+Ejection
+Penalty throw
+Five metre penalty
+Centre forward
+Hole set
+Goalie
+Sprint for the ball
+Swim off for the ball
+Counterattack
+Man up
+Man down
+Power play
+Synchro swimming
+Figures
+Technical routine
+Free routine
+Team routine
+Duet
+Solo
+Mixed duet
+Highlight
+Boost jump
+Rocket split
+Barracuda twist
+Thrust
+Underwater speaker
+Platform lift
+Throw lift
+Pool deck walk
+Deck work
+Deckwork
+Lifting
+Water ballet
+Aquacade
+Aqua fitness
+Aquafit
+Aqua zumba
+Aqua cycling
+Deep water running
+Water walking
+Pool walking
+Hydro pool
+Hydrotherapy pool
+Whirlpool
+Jacuzzi
+Spa pool
+Infinity pool
+Rooftop pool
+Ocean pool
+Rock pool
+Tidal pool
+Sea pool
+Swimming hole
+Swimming lake
+Bathing lake
+Breakers
+Undertow
+Rip tide
+Between the flags
+Lifeguard flags
+Swimmer's itch
+Swimmer's shoulder
+Swimmer's knee
+Breaststroker's knee
+Swimmer's build
+Shoulder injury
+Sinus
+Water up the nose
+Waterlogged
+Prune fingers
+Green hair
+Red eyes
+Goggle eyes
+Chlorine burn
+Mesh bag
+Water bottle
+Swimming certificate
+Swim badge
+Distance badge
+Swim level
+Learner pool
+Teaching pool
+Toddler pool
+Baby pool
+Baby swimming
+Parent and baby swim
+Water babies
+Float time
+Free swim
+Family swim
+Adult swim
+Open swim
+Lane swim
+Rec swim
+Pool rules
+Deep end sign
+No bombing
+Lifeguard on duty
+Pool closed
+Pool chemicals
+pH
+Pool shock
+Chlorinator
+Skimmer
+Pool pump
+Pool heater
+Pool liner
+Black line
+T mark
+Bulkhead
+Moveable floor
+Block wedge
+Back plate
+Kick plate
+Track start position
+Swing start
+Relay start
+Step through start
+Four point start
+Rocket start
+Body position
+Hips up
+Head position
+Neutral head
+Eyes down
+Chin tuck
+Feel for the water
+Water feel
+Hold water
+Drag
+Frontal drag
+Resistance
+Propulsion
+Lift force
+Bow wave
+Turbulence
+Water resistance
+synchronized swimming|synchronised swimming
+belly flop|bellyflop
+jackknife|jack knife

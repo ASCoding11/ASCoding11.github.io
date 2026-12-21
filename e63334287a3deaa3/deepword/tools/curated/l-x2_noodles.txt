@@ -934,3 +934,451 @@ Cheesy pasta
 Garlic butter pasta
 Lemon garlic pasta
 Pasta e piselli
+Spaghetti all'amatriciana
+Spaghetti alla Norma
+Spaghetti alla Vesuviana
+Spaghetti alla Siracusana
+Spaghetti all'ubriaco|drunken spaghetti
+Spaghetti alla Carlofortina
+Spaghetti alla San Giuannin
+Spaghetti al pomodoro crudo
+Spaghetti cozze e vongole
+Spaghetti alle cozze
+Spaghetti al ragu di polpo
+Spaghetti alla Luciana
+Spaghetti alla pescatora
+Spaghetti al limone
+Spaghetti alla colatura di alici
+Spaghetti con zucchine
+Spaghetti alla poverella
+Spaghetti alla Caruso
+Spaghetti al pesto
+Bucatini cacio e pepe
+Bucatini con le sarde
+Tonnarelli cacio e pepe
+Rigatoni alla gricia
+Rigatoni all'arrabbiata
+Rigatoni al forno
+Rigatoni alla vodka
+Penne al salmone
+Penne alla Norma
+Penne with broccoli
+Penne alla boscaiola
+Penne al pesto
+Penne pomodoro
+Chicken penne alfredo
+Fusilli alla Napoletana
+Fusilli al ferretto
+Orecchiette al ragu
+Orecchiette alle braciole
+Corzetti al pesto
+Testaroli al pesto
+Pansotti with walnut sauce
+Mandilli de saea
+Croxetti
+Agnolotti del plin
+Tortelli di zucca
+Cappelletti in brodo
+Anolini in brodo
+Casoncelli
+Casunziei
+Raviolo al uovo
+Mezzelune
+Tortelloni
+Cappellacci di zucca
+Ravioli di ricotta
+Ravioli Caprese
+Ravioli di magro
+Agnolotti
+Tortellini alla panna
+Tortelli maremmani
+Fagottini
+Sacchetti pasta
+Toasted ravioli
+Maccheroni alla chitarra
+Maccheroncini di Campofilone
+Maccheroni con le sarde
+Tagliatelle con prosciutto
+Tagliatelle al salmone
+Tagliatelle verdi
+Pappardelle ai funghi
+Pappardelle al ragu d'anatra|duck ragu pappardelle
+Pizzoccheri
+Bigoli con l'anatra
+Strozzapreti
+Garganelli
+Cavatelli
+Lagane e ceci
+Scialatielli ai frutti di mare
+Paccheri al ragu
+Paccheri con ricotta
+Pasta chi vruoccoli arriminati
+Busiate al pesto trapanese
+Pasta fritta
+Pasta e zucca
+Pasta e cavolfiore
+Pasta mista con patate e provola|pasta e patate con provola
+Pasta allo scarpariello
+Pasta alla papalina
+Fettuccine alla papalina
+Fettuccine alla romana
+Pinci
+Ciriole
+Tagliolini al nero
+Linguine al nero di seppia
+Pastina|pastina with egg and butter
+Italian wedding soup
+Stelline soup
+Acini di pepe soup
+Passatelli in brodo
+Pasta grattata
+Kasespatzle|cheese spaetzle
+Kasspatzen
+Krautspatzle
+Linsen mit Spatzle
+Maultaschen
+Maultaschensuppe
+Schinkennudeln
+Nudelsalat
+Schinkenfleckerl
+Topfennudeln
+Mohnnudeln
+Grenadiermarsch
+Turos csusza
+Kaposztas teszta
+Dios teszta
+Makos teszta
+Grizes teszta
+Lebbencsleves
+Nudle s makem
+Rosol z makaronem
+Makarony po-flotski|navy style macaroni
+Lokshina
+Kritharaki
+Firin makarna
+Sehriye corbasi
+Farfel
+Kreplach soup
+Hiyashi tanuki
+Ankake udon
+Chikara udon
+Kare nanban
+Tori nanban soba
+Yaki ramen
+Kagoshima ramen
+Tenri ramen
+Takaida ramen
+Hachioji ramen
+Taiwan mazesoba
+Morioka reimen
+Morioka jajamen
+Hegi soba
+Izumo soba
+Itasoba
+Kawara soba
+Sobameshi
+Omusoba
+Ramen burger
+Sutamina ramen
+Gyokai tonkotsu ramen
+Mentaiko udon
+Carbonara udon
+Kijoyu udon
+Shippoku udon
+Goto udon
+Himokawa udon
+Yoshida udon
+Yaeyama soba
+Somen champuru
+Ulmyeon
+Yeolmu naengmyeon
+Chik naengmyeon
+Dongchimi guksu
+Memil guksu
+Neoguri
+Jin ramen
+Samyang ramen
+Paldo bibimmyeon
+Haemul jjamppong
+Udong
+Beijing zhajiangmian
+Mao er duo|cat ear noodles
+Youmian kaolaolao
+Yibin ranmian
+Sweet water noodles|tian shui mian
+Wanza mian
+Douhua mian
+Majiang mian
+Changde rice noodles
+Laoyou fen
+Nanchang banfen
+Shacha noodles|satay noodles xiamen
+Fuzhou fish ball noodles
+Chaozhou fish ball noodles
+Cart noodles
+Beef brisket noodles
+Jook-sing noodles|bamboo pole noodles
+Shrimp roe noodles
+Er si
+Xiaoguo mixian
+Zunyi mutton noodles
+Huaxi beef noodles
+Dapanji|big plate chicken
+Huangyu mian
+Wenzhou fish noodles
+Hakka ban tiao
+Taiwanese sesame noodles
+Mee goreng basah
+Mee soto
+Mee siput
+Laksa Kelantan
+Laksa Terengganu
+Laksa Perlis
+Laksa Sabah
+Tuaran mee
+Ngiu chap noodles
+Sang har mee|freshwater prawn noodles
+Hakka mee
+Kway teow th'ng
+Fish head noodles
+Fish soup bee hoon
+Mee siam goreng
+Sen yai noodles
+Sen lek noodles
+Kanom jeen nam prik
+Feu|lao pho
+Mee kola
+Banh hoi
+Bun mam nem
+Bun sua
+Bun hen
+Pho kho Gia Lai
+Banh canh ghe
+Hu tieu go
+Bun nuoc leo
+Bun kho
+Kyay oh
+Meeshay
+Panthay khao swe
+Pancit chami
+Pancit puti
+Pancit buko
+Pancit estacion
+Pancit langlang
+Pancit bam-i
+Mie tektek
+Mie gomak
+Mie Bangka
+Mie Belitung
+Mie lendir
+Mie cakalang
+Mie Sedaap
+Supermi
+Sarimi
+Pop Mie
+Nepali chow mein
+Wai Wai
+Rara noodles
+Naryn
+Manpar
+Shivit oshi
+Tukmach
+Salma noodles
+Tsuivan
+Guriltai shol
+Spaghetti tacos
+Macaroni and tomatoes|tomato macaroni
+Chicken stroganoff
+Mushroom stroganoff
+Mei fun
+Pork lo mein
+Espagueti verde|mexican green spaghetti
+Espagueti rojo
+Sopa de pasta
+Ensalada de coditos
+Tallarines a la huancaina
+Sopa a la minuta
+Tallarines con tuco|fideos con tuco
+Sorrentinos
+Capeletis a la Caruso
+Miojo
+Porotos con riendas
+Dominican spaghetti|espaguetis a la dominicana
+Haitian spaghetti
+Jollof spaghetti|spaghetti jollof
+Seffa|seffa medfouna
+Trida
+Coquillettes jambon
+Gratin de macaronis
+Croziflette
+Crozets
+Canelons
+Massada de peixe
+Aletria
+Spaghetti hoops
+Spaghetti on toast
+Doll instant noodles
+Sapporo Ichiban
+Nongshim
+Lucky Me pancit canton
+Mamee
+Koka noodles
+Prima Taste
+Vifon
+Hao Hao
+Master Kong
+Ottogi
+Chikin Ramen|chicken ramen nissin
+Demae Ramen
+Myojo Charumera
+Mister Noodles
+Super Noodles
+Easy Mac
+Velveeta shells and cheese
+Annie's mac and cheese
+Pasta Roni
+Campbell's chicken noodle soup
+Lipton noodle soup
+Shrimp fra diavolo
+Lobster fra diavolo
+Linguine fra diavolo
+Chicken carbonara
+Chicken parmesan pasta
+Pasta alla vodka
+Spaghetti alla bolognese
+Shrimp pad thai
+Tofu pad thai
+Beef pad see ew
+Seafood chow mein
+Hong Kong chow mein
+Crispy chow mein
+Soft chow mein
+Pork chow mein
+Shrimp chow mein
+Vegetable chow mein
+Chicken chow fun
+Seafood chow fun
+Singapore mei fun
+Chicken mei fun
+Shrimp udon
+Chicken udon
+Beef ramen
+Chicken ramen
+Pork ramen
+Miso udon
+Spicy udon
+Curry soba
+Duck soba
+Shrimp tempura udon
+Chicken pho
+Beef pho
+Seafood pho
+Vegetarian pho
+Oxtail pho
+Brisket pho
+Rare beef pho
+Meatball pho
+Chicken laksa
+Prawn laksa
+Seafood laksa
+Vegetarian laksa
+Chicken khao soi
+Beef khao soi
+Pork khao soi
+Chicken pad see ew
+Drunken noodles with chicken
+Shrimp drunken noodles
+Beef drunken noodles
+Chicken yakisoba
+Pork yakisoba
+Seafood yakisoba
+Beef yakisoba
+Shrimp yakisoba
+Beef japchae
+Vegetable japchae
+Seafood japchae
+Chicken dan dan noodles
+Pork dan dan noodles
+Vegetarian dan dan noodles
+Beef stir fry noodles
+Chicken stir fry noodles
+Shrimp stir fry noodles
+Pork noodles
+Beef noodles
+Spicy noodles
+Pesto noodles
+Garlic butter noodles
+Butter garlic noodles
+Ginger noodles
+Scallion noodles
+Mushroom noodles
+Tofu noodles
+Egg fried noodles
+Chili noodles
+Cumin lamb noodles
+Lamb noodles
+Duck noodles
+Crab noodle soup
+Lobster noodle soup
+Shrimp noodle soup
+Prawn noodle soup
+Chicken udon soup
+Beef udon soup
+Spicy noodle soup
+Kimchi noodle soup
+Coconut noodle soup
+Korean cold noodles
+Funchoza
+Kuay teow nam
+Kuay teow haeng
+Ba mee kiew
+Ba mee nam
+Kuay teow neua|thai beef noodle soup
+Kuay teow moo
+Sukhothai noodles
+Banh canh cha ca
+Braised pork noodles
+Tomato beef noodles
+Sour soup noodles
+Tarako spaghetti
+Uni pasta
+Spicy vodka pasta|pasta alla gigi
+Marry me chicken pasta
+Baked feta pasta|feta pasta
+Greek pasta salad
+Italian pasta salad
+Caprese pasta salad
+Tortellini salad
+Ham and cheese pasta bake
+Smoked mac and cheese
+Southern mac and cheese
+Jalapeno mac and cheese
+Crab mac and cheese
+Bacon mac and cheese
+Swedish meatballs with noodles
+Chicken alfredo bake
+Taco pasta
+Pizza pasta bake
+One pot pasta
+Chicken bacon ranch pasta
+Tuscan chicken pasta
+Pasta e vongole
+Pasta al tonno
+Pasta al salmone
+Pasta con le zucchine
+Pasta con broccoli
+Pasta alla crudaiola
+Pasta fredda
+Pasta alla checca
+Pasta caprese
+Pasta salad with tuna
+Ramen carbonara
+Ramen stir fry
+Birria ramen
+Shin ramyun black
+Buldak carbonara
+Rose tteokbokki noodles
+Lobster ramen
+Truffle ramen
+Noodle kugel with raisins
+Sweet noodle kugel

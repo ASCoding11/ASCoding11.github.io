@@ -851,3 +851,713 @@ Wader
 Seabird
 Waterfowl
 Wildfowl
+Cocoi heron
+White-necked heron|Pacific heron
+Pied heron
+Black-headed heron
+Humblot's heron|Madagascar heron
+White-bellied heron|Imperial heron
+Great-billed heron
+Sumatran heron
+Western reef heron|Western reef egret
+Eastern reef egret
+Chinese egret|Swinhoe's egret
+Slaty egret
+Little blue egret
+Pied egret
+Plumed egret
+Eastern great egret
+Western cattle egret
+Eastern cattle egret
+Javan pond heron
+Malagasy pond heron|Madagascar pond heron
+Rufous-bellied heron
+Zigzag heron
+Lava heron|Galapagos heron
+Nankeen night heron|Rufous night heron
+White-backed night heron
+Japanese night heron
+Malayan night heron
+White-eared night heron
+Bare-throated tiger heron
+Fasciated tiger heron
+White-crested tiger heron
+Forest bittern
+Pinnated bittern
+Stripe-backed bittern
+Cinnamon bittern
+Black bittern
+Dwarf bittern
+Schrenck's bittern|Von Schrenck's bittern
+Black-backed bittern|Australian little bittern
+Green-backed heron
+Wurdemann's heron
+Great white heron
+Kotuku|White heron
+Rusty grebe
+Colombian grebe
+Tricolored grebe
+Pacific diver
+Puna ibis
+Buff-necked ibis
+Black-faced ibis
+Green ibis
+Bare-faced ibis|Whispering ibis
+Plumbeous ibis
+Sharp-tailed ibis
+Southern bald ibis
+Wattled ibis
+Olive ibis
+Spot-breasted ibis
+Madagascar ibis|Madagascar crested ibis
+Crested ibis|Japanese crested ibis|Toki
+Giant ibis
+White-shouldered ibis
+Black-headed ibis|Oriental white ibis
+Red-naped ibis|Indian black ibis
+Malagasy sacred ibis
+African openbill
+Abdim's stork
+Storm's stork
+Maguari stork
+Oriental stork
+Milky stork
+Asian woolly-necked stork
+African woolly-necked stork
+Pink flamingo
+Wattled jacana
+Lesser jacana
+Madagascar jacana
+Greater painted snipe
+Australian painted snipe
+South American painted snipe
+Magellanic plover
+Egyptian plover
+Black-faced sheathbill
+Blackish oystercatcher
+African oystercatcher|African black oystercatcher
+Magellanic oystercatcher
+Chatham oystercatcher
+South Island oystercatcher|South Island pied oystercatcher
+Canary Islands oystercatcher
+Andean avocet
+White-headed stilt|Pied stilt
+White-backed stilt
+Hawaiian stilt|Aeo
+Kaki
+Long-billed plover
+Collared plover
+Puna plover
+Two-banded plover
+Three-banded plover
+Forbes's plover
+Kittlitz's plover
+White-fronted plover
+Chestnut-banded plover
+Javan plover
+Malaysian plover
+Greater sand plover
+Lesser sand plover|Mongolian plover
+Caspian plover
+Oriental plover
+Rufous-chested dotterel|Rufous-chested plover
+Tawny-throated dotterel
+Diademed sandpiper-plover|Diademed plover
+Red-kneed dotterel
+Black-fronted dotterel
+Inland dotterel
+New Zealand dotterel|Tuturiwhatu
+Banded dotterel
+Shore plover|Shore dotterel
+Madagascar plover
+St Helena plover|Wirebird
+White-faced plover
+Thick-billed plover
+Long-toed lapwing
+White-crowned lapwing|White-headed lapwing
+African wattled lapwing
+Black-headed lapwing
+Crowned lapwing|Crowned plover
+Senegal lapwing
+Black-winged lapwing
+Spot-breasted lapwing
+Brown-chested lapwing
+Grey-headed lapwing
+Yellow-wattled lapwing
+Banded lapwing
+Sociable lapwing|Sociable plover
+White-tailed lapwing|White-tailed plover
+Pied lapwing|Pied plover
+Andean lapwing
+Javan lapwing
+Blacksmith plover
+Oriental pratincole
+Black-winged pratincole
+Rock pratincole
+Grey pratincole
+Small pratincole|Little pratincole
+Australian pratincole
+Madagascar pratincole
+Beach thick-knee|Beach stone-curlew
+Great thick-knee|Great stone-curlew
+Senegal thick-knee
+Bush stone-curlew
+Little curlew
+Hudsonian whimbrel
+Eurasian whimbrel
+Eastern curlew
+Asian dowitcher
+Nordmann's greenshank|Spotted greenshank
+Tuamotu sandpiper
+Broad-billed sandpiper
+Cox's sandpiper
+Spoonbill sandpiper
+Peep
+Stint
+Tattler
+Bartram's sandpiper
+Subantarctic snipe
+Chatham snipe
+Snares snipe
+Latham's snipe|Japanese snipe
+Swinhoe's snipe
+Pin-tailed snipe|Pintail snipe
+Solitary snipe
+Wood snipe
+African snipe|Ethiopian snipe
+Madagascar snipe
+South American snipe|Magellanic snipe
+Pantanal snipe
+Noble snipe
+Giant snipe
+Andean snipe
+Imperial snipe
+Jameson's snipe
+Fuegian snipe
+Puna snipe
+Amami woodcock
+Bukidnon woodcock
+Javan woodcock
+Sulawesi woodcock
+Moluccan woodcock
+New Guinea woodcock
+Timberdoodle
+Northern phalarope
+Plains-wanderer
+Seedsnipe
+Least seedsnipe
+Belcher's gull|Band-tailed gull
+Olrog's gull
+Black-billed gull
+Red-billed gull
+Hartlaub's gull
+Grey-headed gull|Grey-hooded gull
+Brown-headed gull
+Brown-hooded gull
+Andean gull
+Saunders's gull
+Relict gull
+Pallas's gull|Great black-headed gull
+Sooty gull
+White-eyed gull
+Yellow-footed gull
+Armenian gull
+Vega gull
+Mongolian gull
+American herring gull
+European herring gull
+Kumlien's gull
+Heuglin's gull
+Kamchatka gull
+Cape gull
+Dominican gull
+Southern black-backed gull|Karoro
+Baltic gull
+Steppe gull
+Simeon gull
+Black-backed gull
+Sea mew
+Trudeau's tern|Snowy-crowned tern
+Large-billed tern
+Yellow-billed tern
+Peruvian tern
+Saunders's tern
+Damara tern
+Black-fronted tern
+Black-bellied tern
+Black-naped tern
+White-fronted tern
+White-cheeked tern
+South American tern
+Kerguelen tern
+Cabot's tern
+Lesser crested tern
+Greater crested tern|Swift tern
+Chinese crested tern
+Grey-backed tern|Spectacled tern
+Lesser noddy
+Blue noddy|Blue-grey noddy
+Grey noddy
+White noddy
+Australian fairy tern
+Angel tern
+Brown skua|Antarctic skua|Subantarctic skua
+Chilean skua
+Spectacled guillemot
+Scripps's murrelet
+Guadalupe murrelet
+Craveri's murrelet
+Japanese murrelet|Crested murrelet
+Long-billed murrelet
+Xantus's murrelet
+Sea pigeon
+Tammy norrie
+Northern rockhopper penguin
+Southern rockhopper penguin
+Eastern rockhopper penguin
+White-flippered penguin
+Crested penguin
+Hoiho
+Tawaki
+Korora
+Solan goose
+Christmas frigatebird|Christmas Island frigatebird
+Iwa
+Great pelican|Rosy pelican
+White pelican
+Desertas petrel
+Barau's petrel
+Trindade petrel
+Henderson petrel
+Gould's petrel
+Collared petrel
+Stejneger's petrel
+De Filippi's petrel|Masatierra petrel
+Bonin petrel
+White-necked petrel
+Vanuatu petrel
+Providence petrel
+Magenta petrel|Chatham Island taiko
+Grey-faced petrel
+White-headed petrel
+Mascarene petrel
+Beck's petrel
+Fiji petrel
+Parkinson's petrel
+Black-bellied storm petrel
+White-bellied storm petrel
+New Zealand storm petrel
+Monteiro's storm petrel
+Cape Verde storm petrel
+Madeiran storm petrel
+Matsudaira's storm petrel
+Guadalupe storm petrel
+Townsend's storm petrel
+Ainley's storm petrel
+Pincoya storm petrel
+British storm petrel
+Mother Carey's chicken
+Stormy petrel
+Hutton's shearwater
+Fluttering shearwater
+Newell's shearwater
+Hawaiian shearwater
+Heinroth's shearwater
+Persian shearwater
+Tropical shearwater
+Barolo shearwater|Macaronesian shearwater
+Boyd's shearwater
+Subantarctic shearwater
+Galapagos shearwater
+Bannerman's shearwater
+Bryan's shearwater
+Rapa shearwater
+Cape Verde shearwater
+Greater shearwater
+Slender-billed shearwater
+Thin-billed prion
+MacGillivray's prion
+Whalebird
+Indian yellow-nosed albatross
+Atlantic yellow-nosed albatross
+White-capped albatross
+Gibson's albatross
+Snowy albatross
+Light-mantled sooty albatross
+Dark-mantled sooty albatross
+Galapagos albatross
+Steller's albatross
+Gooney bird
+Toroa
+Hall's giant petrel
+Nelly
+White-breasted cormorant
+Black-faced cormorant
+Bronze shag|Otago shag
+Foveaux shag
+Auckland shag
+Antarctic shag
+South Georgia shag
+Macquarie shag
+Heard Island shag
+Crozet shag
+New Zealand king shag|Rough-faced shag
+Pitt shag
+Red-faced cormorant
+Spectacled cormorant|Pallas's cormorant
+Little cormorant
+Long-tailed cormorant
+Olivaceous cormorant
+Magellanic cormorant
+Black shag
+Pied shag
+Little shag
+Temminck's cormorant
+Water turkey
+American darter
+Red-tailed bosun bird
+Bosun bird|Boatswain bird
+Longtail
+Black duck
+Grey duck|Parera
+Indian spot-billed duck
+Eastern spot-billed duck
+Florida duck
+Bronze-winged duck|Spectacled duck
+Salvadori's duck
+Baikal duck
+Brazilian teal|Brazilian duck
+Blue-winged shoveler
+Northern shoveller
+Spoonbill duck|Spoonie
+Greenhead
+Bluebill
+Butterball
+Sawbill
+Lord and lady duck
+Stejneger's scoter|Siberian scoter
+American scoter
+Skunk-head coot
+Labrador duck
+Pink-headed duck
+Auckland merganser
+Madagascar pochard
+Southern pochard
+Rosy-billed pochard|Rosybill
+Hardhead|White-eyed duck
+Ferruginous pochard
+Andean duck
+Flying steamer duck
+Fuegian steamer duck|Flightless steamer duck
+Falkland steamer duck
+Chubut steamer duck|White-headed steamer duck
+Maned duck|Australian wood duck
+White-backed duck
+West Indian whistling duck
+Spotted whistling duck
+Tree duck
+Fulvous tree duck
+Black-bellied tree duck
+Burdekin duck
+Mountain duck
+Putangitangi
+Cape shelduck
+Raja shelduck
+Pygmy goose
+Cotton teal
+Speckled goose
+Blue goose
+Lesser snow goose
+Greater snow goose
+Grey goose
+Pink-foot
+Lesser Canada goose
+Richardson's goose
+Vancouver Canada goose
+Taverner's cackling goose
+Pacific brant
+Magellan goose
+Cereopsis goose
+Pied goose
+Knob-nosed goose
+Whooper
+Polish swan
+Black-billed swan
+Domestic duck
+Domestic goose
+White Pekin
+Abacot ranger
+Blue Swedish duck
+Black East Indian duck
+Ancona duck
+Orpington duck
+Campbell duck
+Duclair duck
+Pomeranian duck
+Shetland duck
+Silver bantam duck
+Bali duck
+Hook bill duck|Hookbill duck
+Golden Cascade duck
+Dutch hookbill
+Mulard|Moulard
+American Buff goose
+Pomeranian goose
+Brecon Buff goose
+West of England goose
+Steinbacher goose
+Shetland goose
+Cotton Patch goose
+Tufted Roman goose
+Landes goose
+Czech goose
+Huoyan goose
+Kholmogory goose
+Tula goose
+Brown-cheeked rail
+Bogota rail
+Austral rail
+Plumbeous rail
+Blackish rail
+Spotted rail
+Mangrove rail
+Aztec rail
+Light-footed rail
+Lewin's rail
+Slaty-breasted rail
+Okinawa rail
+Guam rail|Ko'ko'
+Lord Howe woodhen
+Inaccessible Island rail
+African rail
+Madagascar rail
+Rouget's rail
+Banded rail
+Barred rail
+Chestnut rail
+Invisible rail
+Zapata rail
+Galapagos rail|Galapagos crake
+Henderson crake
+Spotless crake
+Black crake
+African crake
+Ruddy-breasted crake
+Band-bellied crake
+Red-legged crake
+Slaty-legged crake
+White-browed crake
+Australian crake|Australian spotted crake
+Ruddy crake
+Yellow-breasted crake
+Paint-billed crake
+Ash-throated crake
+Grey-breasted crake
+Rufous-sided crake
+Russet-crowned crake
+Uniform crake
+Striped crake
+Dot-winged crake
+Laysan rail
+Hawaiian rail
+Carolina rail
+Giant wood rail
+Grey-cowled wood rail|Grey-necked wood rail
+Rufous-necked wood rail
+Slaty-breasted wood rail
+Red-winged wood rail
+Brown wood rail
+Little wood rail
+White-breasted waterhen
+Watercock
+Black-tailed nativehen|Black-tailed native hen
+Tasmanian nativehen|Tasmanian native hen
+Lesser moorhen
+Spot-flanked gallinule
+Azure gallinule
+Allen's gallinule
+American purple gallinule
+Florida gallinule
+Hawaiian gallinule|Alae ula
+Hawaiian coot|Alae keokeo
+Caribbean coot
+White-winged coot
+Red-gartered coot
+Red-fronted coot
+Andean coot|Slate-colored coot
+Australian coot
+Common coot
+Western swamphen
+African swamphen
+Grey-headed swamphen
+Australasian swamphen
+Black-backed swamphen
+Philippine swamphen
+South Island takahe
+Swamp hen
+Sultana bird
+Waterhen
+Marsh chicken
+Flufftail
+Red-chested flufftail
+White-winged flufftail
+Nkulengu rail
+Corn crake
+Sora rail
+Rallid
+Blue-winged kookaburra
+Laughing kookaburra
+Torresian kingfisher
+Beach kingfisher
+Pacific kingfisher
+Chattering kingfisher
+Tuamotu kingfisher
+Micronesian kingfisher|Guam kingfisher
+White-breasted kingfisher|Smyrna kingfisher
+Javan kingfisher
+Brown-winged kingfisher
+Blue-breasted kingfisher
+African pygmy kingfisher
+African dwarf kingfisher
+White-bellied kingfisher
+Malagasy kingfisher|Madagascar kingfisher
+Bismarck kingfisher
+Silvery kingfisher
+Variable dwarf kingfisher
+Blue-banded kingfisher
+Small blue kingfisher
+Lesser pied kingfisher
+Green-backed kingfisher
+Halcyon
+Kotare|New Zealand kingfisher
+Bald eagle
+Fish eagle
+White-tailed sea eagle|Erne
+Fishing eagle
+Western osprey
+Eastern osprey
+Western marsh harrier
+Eastern marsh harrier
+Swamp harrier|Australasian harrier|Kahu
+African marsh harrier
+Slender-billed kite
+Everglade kite
+Rufous crab hawk
+Common black hawk|Mangrove black hawk
+Great black hawk
+Fishing buzzard
+Palm-nut vulture
+Fishing owl
+Marsh owl
+Black-capped donacobius
+Swamp sparrow
+Marsh sparrow
+LeConte's sparrow
+Common yellowthroat
+Mangrove warbler
+Swainson's warbler
+Aquatic warbler
+Moustached warbler
+Paddyfield warbler
+Blyth's reed warbler
+Clamorous reed warbler
+Oriental reed warbler
+Australian reed warbler
+Eurasian reed warbler
+Lesser swamp warbler
+African reed warbler
+Grasshopper warbler
+River warbler
+Zitting cisticola
+Penduline tit
+Bluethroat
+Citrine wagtail
+Yellow wagtail
+Pied wagtail
+White wagtail
+Mountain wagtail
+Cape wagtail
+African pied wagtail
+Japanese wagtail
+Mekong wagtail
+White-browed wagtail
+Wagtail
+Buff-bellied pipit|American pipit
+Tree swallow
+Cliff swallow
+White-winged swallow
+White-throated swallow
+Wire-tailed swallow
+Rough-winged swallow
+Black phoebe
+Eastern phoebe
+Vermilion flycatcher
+Torrent tyrannulet
+Many-colored rush tyrant
+Pied water tyrant
+Masked water tyrant
+White-headed marsh tyrant
+Black-backed water tyrant
+Tricolored blackbird
+Rusty blackbird
+Boat-tailed grackle
+Great-tailed grackle
+Scarlet-headed blackbird
+Yellow-winged blackbird
+Chestnut-capped blackbird
+Unicolored blackbird
+Rufous-throated dipper
+White-capped dipper
+White-capped redstart|White-capped water redstart
+Plumbeous water redstart|Plumbeous redstart
+River chat
+Forktail
+Spotted forktail
+Slaty-backed forktail
+Little forktail
+White-crowned forktail
+Black-backed forktail
+Blue whistling thrush
+Riverside wren
+Zapata wren
+Reed parrotbill
+Streaked weaver
+Golden weaver
+Thick-billed weaver
+Southern red bishop
+Fan-tailed widowbird
+Swamp boubou
+Papyrus gonolek
+Papyrus yellow warbler
+White-winged swamp warbler
+Greater swamp warbler
+Carruthers's cisticola
+Swamp flycatcher
+Mangrove robin
+Mangrove honeyeater
+Mangrove whistler
+Mangrove cuckoo
+Mangrove finch
+Mangrove pitta
+Mangrove vireo
+Mangrove gerygone
+Mangrove golden whistler
+Sea sparrow
+Cape Sable seaside sparrow
+Dusky seaside sparrow
+Ipswich sparrow
+Belding's sparrow
+Hoatzin
+Northern screamer|Black-necked screamer
+Crested screamer
+Seaside cinclodes|Chilean seaside cinclodes
+Surf cinclodes|Peruvian seaside cinclodes
+Blackish cinclodes|Tussacbird
+Dark-bellied cinclodes
+Cinclodes
+Wren-like rushbird
+Curve-billed reedhaunter
+Straight-billed reedhaunter
+Sulphur-bearded reedhaunter
+Yellow-chinned spinetail
+Red-and-white spinetail

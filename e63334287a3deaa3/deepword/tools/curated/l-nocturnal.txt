@@ -1017,6 +1017,634 @@ Headlight beetle
 Anopheles mosquito
 Antbear
 Lesser mouse deer
+Whiskered screech owl
+Tropical screech owl
+Pacific screech owl
+Balsas screech owl
+Bearded screech owl
+Vermiculated screech owl
+Oriental scops owl
+Eurasian scops owl
+Collared scops owl
+Indian scops owl
+Sunda scops owl
+Palawan scops owl
+Seychelles scops owl
+Madagascar scops owl
+African scops owl
+White faced owl
+Southern white faced owl
+Northern white faced owl
+Short eared owl
+Marsh owl
+Abyssinian owl
+Madagascar owl
+Australian masked owl
+Lesser sooty owl
+Greater sooty owl
+Eastern grass owl
+African grass owl
+Ashy faced owl
+Golden masked owl
+Bay owl
+Oriental bay owl
+Congo bay owl
+Brown fish owl
+Tawny fish owl
+Buffy fish owl
+Vermiculated fishing owl
+Rufous fishing owl
+Spotted wood owl
+Mottled wood owl
+Himalayan owl
+Hume's owl
+African wood owl
+Rusty barred owl
+Fulvous owl
+Black and white owl
+Black banded owl
+Chaco owl
+Rufous legged owl
+Rufous banded owl
+Band bellied owl
+Tawny bellied screech owl
+Magellanic horned owl
+Bengal eagle owl
+Indian eagle owl
+Pharaoh eagle owl
+Cape eagle owl
+Fraser's eagle owl
+Shelley's eagle owl
+Akun eagle owl
+Barred eagle owl
+Dusky eagle owl
+Philippine eagle owl
+Spot bellied eagle owl
+Usambara eagle owl
+Greyish eagle owl
+Forest eagle owl
+Brown hawk owl
+Southern boobook
+Rufous boobook
+Northern boobook
+Sumba boobook
+Christmas boobook
+Spotted owlet
+Forest owlet
+Unspotted saw whet owl
+Buff fronted owl
+Long whiskered owlet
+Striated owl
+American barn owl
+Western barn owl
+Eastern barn owl
+Northern long eared owl
+Madagascar long eared owl
+Greater horseshoe bat
+Lesser horseshoe bat
+Mediterranean horseshoe bat
+Blasius's horseshoe bat
+Mehely's horseshoe bat
+Intermediate horseshoe bat
+Rufous horseshoe bat
+Roundleaf bat
+Commerson's leaf nosed bat
+Trident bat
+Sundevall's roundleaf bat
+Common pipistrelle
+Soprano pipistrelle
+Nathusius pipistrelle
+Kuhl's pipistrelle
+Savi's pipistrelle
+Eastern pipistrelle
+Western pipistrelle
+Canyon bat
+Tricolored bat
+Brown long eared bat
+Grey long eared bat
+Townsend's big eared bat
+Rafinesque's big eared bat
+Lesser noctule
+Greater noctule
+Leisler's bat
+Parti coloured bat
+Northern bat
+Brandt's bat
+Whiskered bat
+Bechstein's bat
+Geoffroy's bat
+Pond bat
+Long fingered bat
+Northern long eared bat
+Eastern small footed bat
+Western small footed bat
+Southeastern myotis
+Yuma myotis
+California myotis
+Fringed myotis
+Long legged myotis
+Cave myotis
+Evening bat
+Seminole bat
+Eastern red bat
+Western red bat
+Northern yellow bat
+Southern yellow bat
+Western yellow bat
+Pocketed free tailed bat
+Big free tailed bat
+Brazilian free tailed bat
+European free tailed bat
+Wrinkle lipped free tailed bat
+Florida bonneted bat
+Western mastiff bat
+Black mastiff bat
+Velvety free tailed bat
+Ghost faced bat
+Mustached bat
+Parnell's mustached bat
+Greater bulldog bat
+Lesser bulldog bat
+Fisherman bat
+Funnel eared bat
+Thumbless bat
+Smoky bat
+Sucker footed bat
+New zealand lesser short tailed bat
+New zealand long tailed bat
+Wrinkle faced bat
+Jamaican fruit bat
+Artibeus
+Great fruit eating bat
+Seba's short tailed bat
+Short tailed fruit bat
+Yellow shouldered bat
+Little yellow shouldered bat
+Spear nosed bat
+Greater spear nosed bat
+Spectral bat
+Fringe lipped bat
+Frog eating bat
+Big eared woolly bat
+Sword nosed bat
+White winged vampire bat
+Common vampire bat
+Lesser long nosed bat
+Mexican long tongued bat
+Pallas's long tongued bat
+Nectar bat
+Tube lipped nectar bat
+Long tongued bat
+Hairy big eyed bat
+Visored bat
+Honduran tent bat
+Little white shouldered bat
+Woolly bat
+Painted bat
+Hodgson's bat
+Bamboo bat
+Lesser bamboo bat
+Disk footed bat
+Club footed bat
+Harlequin bat
+Particolored bat
+Asian particolored bat
+Greater mouse tailed bat
+Mouse tailed bat
+Lesser mouse tailed bat
+Hog nosed bat
+Kitti's hog nosed bat
+Yellow winged bat
+Heart nosed bat
+Australian ghost bat
+Greater false vampire bat
+Lesser false vampire bat
+Egyptian slit faced bat
+Hollow faced bat
+Tomb bat
+Egyptian tomb bat
+Black bearded tomb bat
+Proboscis bat
+Northern ghost bat
+Greater sac winged bat
+Lesser sac winged bat
+Sac winged bat
+Shaggy bat
+Straw coloured fruit bat
+Hammerhead bat
+Franquet's epauletted fruit bat
+Wahlberg's epauletted fruit bat
+Gambian epauletted fruit bat
+Dwarf epauletted fruit bat
+Little collared fruit bat
+Egyptian rousette
+Geoffroy's rousette
+Leschenault's rousette
+Short nosed fruit bat
+Greater short nosed fruit bat
+Lesser short nosed fruit bat
+Cave nectar bat
+Dawn bat
+Blossom bat
+Common blossom bat
+Northern blossom bat
+Long tongued fruit bat
+Dagger toothed flower bat
+Tube nosed fruit bat
+Spotted winged fruit bat
+Black flying fox
+Spectacled flying fox
+Little red flying fox
+Indian flying fox
+Large flying fox
+Malayan flying fox
+Lyle's flying fox
+Rodrigues flying fox
+Mauritian flying fox
+Seychelles flying fox
+Madagascan flying fox
+Mariana fruit bat
+Samoa flying fox
+Tongan flying fox
+Bismarck masked flying fox
+Giant golden crowned flying fox
+Monkey faced bat
+Bare backed fruit bat
+Fijian monkey faced bat
+Large eared horseshoe bat
+Least horseshoe bat
+Big eared horseshoe bat
+Formosan woolly horseshoe bat
+Woolly horseshoe bat
+Eastern horseshoe bat
+Orange leaf nosed bat
+Diadem leaf nosed bat
+Great roundleaf bat
+Dusky leaf nosed bat
+Fawn leaf nosed bat
+Pratt's roundleaf bat
+Stoliczka's trident bat
+Persian trident bat
+Short eared trident bat
+Large slit faced bat
+Hairy slit faced bat
+Malayan slit faced bat
+Australian false vampire|ghost bat australia
+Yellow eared bat
+Brown tube nosed bat
+Round eared tube nosed bat
+Ussuri tube nosed bat
+Hairy winged bat
+Bent winged bat
+Common bent wing bat
+Schreiber's bat
+Long winged bat
+Eastern bent winged bat
+Large footed bat
+Rickett's big footed bat
+Fishing myotis
+Water bat
+Gould's wattled bat
+Chocolate wattled bat
+Wattled bat
+Lesser long eared bat
+Gould's long eared bat
+Greater broad nosed bat
+Broad nosed bat
+Eastern falsistrelle
+Forest bat
+Little forest bat
+Large forest bat
+Southern forest bat
+Inland forest bat
+Cave bat
+Large eared pied bat
+Eastern cave bat
+Orange horseshoe bat
+Coastal sheath tailed bat
+White striped free tailed bat
+Southern free tailed bat
+Northern freetail bat
+Beccari's free tailed bat
+Little mastiff bat
+Wroughton's free tailed bat
+Angolan free tailed bat
+Little free tailed bat
+Midas free tailed bat
+Giant mastiff bat
+Peter's wrinkle lipped bat
+Dwarf dog faced bat
+Cinnamon dog faced bat
+Sooty mustached bat
+Big crested mastiff bat
+Banana bat
+Butterfly bat
+Moloney's mimic bat
+Cape serotine
+Isabelline serotine
+Botta's serotine
+Bobrinski's serotine
+Big eared bat
+Lump nosed bat
+Allen's big eared bat
+Mexican big eared bat
+California leaf nosed bat
+Waterhouse's leaf nosed bat
+Jamaican leaf nosed bat
+Antillean fruit eating bat
+Red fruit bat
+Buffy flower bat
+Antillean ghost faced bat
+Thomas's fruit eating bat
+Toltec fruit eating bat
+Lesser fruit eating bat
+Pygmy fruit eating bat
+Great stripe faced bat
+Little big eared bat
+Tomes's sword nosed bat
+Orange nectar bat
+Chestnut long tongued bat
+Godman's long tailed bat
+Brown long nosed bat
+Peters's ghost faced bat
+Large yellow underwing
+Lesser yellow underwing
+Broad bordered yellow underwing
+Setaceous hebrew character
+Hebrew character moth
+Heart and dart
+Dark arches
+Large emerald
+Light emerald
+Swallow tailed moth
+Brimstone moth
+Magpie moth
+Mottled umber
+Winter moth
+Pale tussock
+Vapourer moth
+Spongy moth
+Brown tail moth
+Yellow tail moth
+White ermine
+Buff ermine
+Muslin moth
+Ruby tiger
+Jersey tiger
+Cream spot tiger
+Clouded border
+Canary shouldered thorn
+Early thorn
+Purple thorn
+Scalloped oak
+Feathered thorn
+December moth
+Eyed hawk moth
+Small elephant hawk moth
+Striped hawk moth
+Spurge hawk moth
+Bedstraw hawk moth
+Laurel sphinx
+Great ash sphinx
+Waved sphinx
+Walnut sphinx
+Small eyed sphinx
+Twin spotted sphinx
+Abbott's sphinx
+Achemon sphinx
+Banded sphinx
+Catalpa sphinx
+Pink spotted hawk moth
+Giant sphinx
+Rustic sphinx
+Ello sphinx
+Tersa sphinx
+Luna silk moth
+Io silk moth
+Calleta silkmoth
+Pine devil moth
+Honey locust moth
+Spiny oakworm moth
+Rosy maple
+Orange striped oakworm moth
+Tulip tree silkmoth
+Spicebush silkmoth
+Columbia silkmoth
+Glover's silkmoth
+Ceanothus silkmoth
+Domestic silkmoth|silkworm moth
+Wild silk moth
+Tussar silkmoth
+Muga silkmoth
+Eri silkmoth
+Chinese oak silkmoth
+Japanese oak silkmoth
+Giant peacock moth
+Great peacock moth
+Tau emperor
+Spanish moon moth
+African moon moth
+Golden emperor moth
+Cabbage moth
+Diamondback moth
+Clothes moth
+Webbing clothes moth
+Case bearing clothes moth
+Carpet moth
+Almond moth
+Mediterranean flour moth
+Angoumois grain moth
+Bella moth
+Ornate moth
+Lichen moth
+Banded tussock moth
+Hickory tussock moth
+White marked tussock moth
+Sycamore tussock moth
+Milkweed tussock moth
+Fall webworm moth
+Salt marsh moth
+Acrea moth
+Virgin tiger moth
+Giant leopard moth
+Harnessed tiger moth
+Dogbane tiger moth
+Grape leaf folder
+Beet armyworm moth
+Fall armyworm moth
+True armyworm moth
+Black cutworm moth
+Dingy cutworm moth
+Variegated cutworm moth
+Ilia underwing
+Darling underwing
+Sweetheart underwing
+Once married underwing
+Tearful underwing
+Widow underwing
+Little underwing
+Mother underwing
+Clouded underwing
+Green silver lines
+Beautiful golden y
+Burnished brass
+Spectacle moth
+Blusher moth
+Merveille du jour
+Grey dagger
+Sycamore moth
+Alder moth
+Poplar grey
+Dagger moth
+American dagger moth
+Smeared dagger moth
+Unicorn caterpillar moth
+White furcula
+Kitten moth
+Sallow kitten
+Iron prominent
+Pebble prominent
+Swallow prominent
+Pale prominent
+Coxcomb prominent
+Maple prominent
+Black etched prominent
+Chocolate tip
+Figure of eight
+Oak processionary
+Pine processionary
+Hook tip
+Oak hook tip
+Pebble hook tip
+Peach blossom moth
+Buff arches
+Frosted orange
+Rosy rustic
+Flame shoulder
+Large ranunculus
+Brindled beauty
+Oak beauty
+Pale brindled beauty
+Willow beauty
+Engrailed
+Mottled beauty
+Scalloped hazel
+Lilac beauty
+Orange moth
+Blood vein
+Silver ground carpet
+Garden carpet
+Green carpet
+Common marbled carpet
+Pug moth
+Lime speck pug
+Wave moth
+Riband wave
+Common wave
+Small fan footed wave
+Snout moth
+Bee moth
+Lesser wax moth
+Greater wax moth
+Box tree moth
+Mother of pearl moth
+Small magpie moth
+Gold fringe moth
+Twenty plume moth
+Many plumed moth
+White plume moth
+Common swift moth
+Gold swift
+Map winged swift
+Orange swift
+Festoon moth
+Lackey moth
+Small eggar
+Pine tree lappet
+Grass eggar
+Bagworm moth
+Evergreen bagworm
+Henkel's leaf tailed gecko
+Mossy leaf tailed gecko
+Lined leaf tailed gecko
+Spearpoint leaf tailed gecko
+Mossy prehensile tailed gecko
+New caledonian giant gecko
+Golden gecko
+Bent toed gecko
+Kuhl's flying gecko
+Parachute gecko
+Tiger gecko
+Cave gecko
+Chinese cave gecko
+Vietnamese cave gecko
+Japanese gecko
+Mourning gecko
+Tropical house gecko
+Flat tailed house gecko
+Indo pacific gecko
+Stump toed gecko
+Sand gecko
+Turkish gecko
+Kotschy's gecko
+Mediterranean house gecko
+Wall gecko
+Ringed wall gecko
+Moroccan gecko
+Tarentola
+Canary island gecko
+Tenerife gecko
+Ground gecko
+Web footed gecko
+Namib web footed gecko
+Palmato gecko
+Giant ground gecko
+Frog eyed sand gecko
+Golden spotted ground gecko
+Southern african ground gecko
+Thick toed gecko
+Tiger thick toed gecko
+Bibron's gecko
+Turner's thick toed gecko
+Smooth knob tailed gecko
+Rough knob tailed gecko
+Centralian knob tailed gecko
+Pernatty knob tailed gecko
+Thick tailed gecko
+Spiny tailed gecko
+Golden tailed gecko
+Northern spiny tailed gecko
+Jewelled gecko
+Marbled velvet gecko
+Southern spotted velvet gecko
+Robust velvet gecko
+Ocelot gecko
+Beaded gecko
+Tree dtella
+Dtella
+Bynoe's gecko
+Prickly gecko
+Box patterned gecko
+Clawless gecko
+Pygmy gecko
+Western spiny tailed gecko
+Eyelash gecko
+Rough snouted giant gecko
+Short fingered gecko
+Elegant gecko
+Gaboon gecko
+Banded tailed gecko
+Texas banded gecko
+Coleonyx
+Reef gecko
+Ashy gecko
+Yellow headed gecko
+Turnip tailed gecko
+Thecadactylus
+Leaf toed gecko
+Big bend gecko
+Ocellated gecko
+Common wall gecko
 
 [drop]
 

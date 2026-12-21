@@ -160,6 +160,37 @@ Sled dog racing|dog sled racing|dogsled racing|dog sled|dogsledding|dog sled rac
 Bandy
 Winter pentathlon
 Ice stock sport|ice stock|bavarian curling
+# pass 2: more real answers
+Speed skating 1000m
+Speed skating 1500m
+Speed skating 3000m
+Speed skating 5000m
+Speed skating all-round|allround speed skating
+Short track 3000m relay
+Short track 5000m relay
+Cross-country 10 km|10 km cross country|10k cross country
+Cross-country 15 km|15 km cross country
+Cross-country 18 km|18 km cross country
+Cross-country 30 km|30 km cross country|30k cross country
+Cross-country 4x10 km relay|4x10 km relay|cross country relay
+Ski jumping super team|super team
+Womens ski jumping|womens normal hill
+Nordic combined normal hill
+Nordic combined large hill
+Mens singles luge
+Womens doubles luge
+Skeleton mixed team|mixed team skeleton
+Two woman bobsleigh
+Snowboard cross mixed team|mixed team snowboard cross
+Snowboard giant slalom
+Biathlon mixed relay
+Biathlon 15 km individual
+Curling mens tournament|mens curling
+Curling womens tournament|womens curling
+Compulsory figures|school figures
+Disabled skiing|disabled alpine skiing
+Five man bobsleigh
+Womens ice hockey tournament
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

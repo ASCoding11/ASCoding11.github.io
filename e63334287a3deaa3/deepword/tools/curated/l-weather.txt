@@ -730,6 +730,316 @@ sea breeze front
 backdoor cold front
 arctic front
 polar front
+Windy
+Squally
+Sizzling
+Searing
+Torrid
+Stifling
+Sticky heat
+Humid heat
+Heat spell
+Frosty morning
+Bracing
+Fresh
+Summery
+Springlike
+Autumnal
+Tropical
+Polar
+Desert heat
+Moist
+Sodden
+Waterlogged
+Rain soaked
+Dripping
+Teeming
+Fine rain
+Misty rain
+Spits of rain
+Snowstorm
+Lake snow
+Wet snow storm
+Blizzard conditions
+Glaze
+Verglas
+Jack Frost
+Frozen
+Below freezing
+Cold air outbreak
+Cold day
+Warm day
+Nice day
+Windy day
+Snowy day
+Foggy day
+Cloudy day
+Grey day
+Hazy day
+Humid day
+Muggy day
+Sea mist
+Hill fog
+Frost fog
+Low visibility
+Cloudless sky
+Fair skies
+Dark clouds
+Snow clouds
+Black clouds
+Puffy clouds
+Fluffy clouds
+River flood
+Floodwaters
+Rainburst
+Washout
+Storm front
+Sandstorm
+Twister
+Cyclonic storm
+Category 5 hurricane
+Major hurricane
+Severe tropical cyclone
+Subtropical storm
+Post tropical cyclone
+Bordoisila
+Western disturbance
+Loo wind
+Triple rainbow
+Ring around the moon
+Solar halo
+Lunar corona
+Heiligenschein
+Heat shimmer
+Shimmer
+Humidity
+Muggy heat
+Dampness
+Precipitation
+Chill
+Snap freeze
+Ice glaze
+Silver thaw
+Silver frost
+Freezing mist
+Frozen fog
+Snow rollers
+Snow donuts
+Sudden stratospheric warming
+Record heat
+Record cold
+Freezing weather
+Bright weather
+Grey weather
+Dull weather
+Clear weather
+Summer weather
+Spring weather
+Autumn weather|Fall weather
+Winter weather
+Tropical weather
+Golf weather
+Barbecue weather
+Kite weather
+Ski weather
+Swimming weather
+Sledding weather
+Brass monkey weather
+Typhoon season
+Nor'easter storm
+Snow thunder
+Sleet and snow
+Mixed precipitation
+Ice rain
+Rain on snow
+Hail and rain
+Rain and wind
+Wind and rain
+Driving snow
+Horizontal rain
+Fine mist
+Heavy drizzle
+Pelting hail
+Golf ball hail
+Baseball sized hail
+Macroburst
+Waterspout tornado
+Bushfire weather
+Sunshine
+Bright sunshine
+Glorious sunshine
+Bitter wind
+Icy wind
+Biting wind
+Howling wind
+Whistling wind
+Cool breeze
+Warm breeze
+Lake breeze
+Ocean breeze
+Mountain wind
+Valley wind
+Desert wind
+Polar wind
+Arctic wind
+Gusting winds
+Puff of wind
+Air current
+Updraught
+Downdraft
+Turbulence
+Clear air turbulence
+Rumbling thunder
+Thunderbolt
+Peal of thunder
+Crack of thunder
+Clap of thunder
+Abrolhos
+Austru
+Bayamo
+Belat
+Buran
+Purga
+Cordonazo
+Crivetz
+Joran
+Kloof wind
+Kossava|Kosava
+Lodos
+Poyraz
+Imbat
+Maestro wind
+Nashi
+Reshabar
+Sansar
+Sharki
+Solano
+Sukhovey|Sukhovei
+Vardar wind|Vardarac
+Virazon
+Yamase
+Oroshi
+Rokko oroshi
+Karakaze
+Seistan
+Tivano
+Breva
+Ora wind
+Maloja wind
+Bise noire
+Black northeaster
+Kaus
+Coromell
+Chubasco
+Collada
+Southerly burster
+Snowmageddon
+Snowpocalypse
+Snowzilla
+Needle ice
+Hair ice
+Frost feathers
+Radiation frost
+Advection frost
+Hoar
+Ice needles
+Spring shower
+Summer shower
+Summer rain
+Winter rain
+Autumn rain
+Cold rain
+Warm rain
+Drenching rain
+Soaking rain
+Gentle rain
+Steady drizzle
+Blowing dust
+Blowing sand
+Drifting sand
+Rain of animals|animal rain
+Fish rain|raining fish
+Frog rain|raining frogs
+Freak storm
+Freak weather
+Perfect storm
+Storm of the century
+Hundred year storm
+Thundery showers
+Heavy showers
+Unseasonable warmth
+Unseasonably warm
+Unseasonably cold
+Windswept
+Rain swept
+Monsoon depression
+Tropical low
+Hurricane eye
+Calm before the storm
+Lake effect squall
+Snow haze
+Ice haze
+Blue haze
+Wind blown snow
+Polar storm
+Arctic chill
+Big chill
+Deep cold
+Bitter chill
+Heavy frost
+Light frost
+Patchy frost
+Light fog
+Light snowfall
+Record snowfall
+Rain shadow
+Dry air
+Moist air
+Warm air
+Cold air
+Sticky air
+Muggy air
+Damp air
+Humid air
+Heavy weather
+Dirty weather
+Filthy weather
+Dusty
+Hot wind
+Cold wind
+Warm wind
+Dry wind
+Wet wind
+North wind
+South wind
+East wind
+West wind
+Northeast wind
+Northwest wind
+Southeast wind
+Southwest wind
+Bitter northerly
+Hot northerly
+Cool change
+Black blizzard
+Devil wind
+Witch wind
+Wind devil
+Fire devil
+Sand devil
+Dust spout
+Sand auger
+Sea squall
+White squall
+Black squall
+Arched squall
+Rain squall
+Hail squall
+Ice crystal haze
+Glazed frost
+Frozen dew
+Frost dew
+Freezing dew
 
 [drop]
 

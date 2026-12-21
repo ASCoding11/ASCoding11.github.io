@@ -1077,3 +1077,453 @@ route 1|us route 1|us 1
 A1 road|a1
 Papago Freeway
 Lower Broadway|broadway nashville
+Arizona Trail
+Colorado Trail
+Benton MacKaye Trail
+Pinhoti Trail
+Florida Trail
+North Country Trail
+Superior Hiking Trail
+Pacific Northwest Trail
+Hayduke Trail
+Grand Enchantment Trail
+Ouachita Trail
+Ozark Highlands Trail
+Sheltowee Trace
+Mountains-to-Sea Trail
+Foothills Trail
+Art Loeb Trail
+Allegheny Trail
+Tuscarora Trail
+Mid State Trail
+Finger Lakes Trail
+Northville-Placid Trail
+Cohos Trail
+Presidential Traverse
+Great Range Traverse
+Wonderland Trail
+Timberline Trail
+Tahoe Rim Trail
+High Sierra Trail
+Rae Lakes Loop
+Mist Trail
+Half Dome trail
+Bright Angel Trail
+South Kaibab Trail
+North Kaibab Trail
+Rim to Rim
+Angels Landing
+The Narrows
+Grinnell Glacier Trail
+Teton Crest Trail
+Wind River High Route
+Sierra High Route
+Lost Coast Trail
+Skyline-to-the-Sea Trail
+Ocean to Lake Trail
+Lone Star Hiking Trail
+Mason-Dixon Trail
+Trail of the Coeur d'Alenes
+Hiawatha Trail
+Route of the Hiawatha
+Mickelson Trail
+Great Divide Mountain Bike Route
+TransAmerica Trail
+Trans-America Bicycle Trail
+East Coast Greenway
+Empire State Trail
+Erie Canal
+Erie Canalway Trail
+C&O Canal Towpath
+Chesapeake and Ohio Canal
+Illinois and Michigan Canal
+Panama Canal
+Suez Canal
+Kiel Canal
+Corinth Canal
+Welland Canal
+Rideau Canal
+Saint Lawrence Seaway
+Intracoastal Waterway
+Inside Passage
+Northwest Passage
+Northeast Passage
+Northern Sea Route
+Cape Horn route
+Clipper route
+Triangular trade
+Middle Passage
+Trans-Saharan trade route
+Indian Ocean trade route
+Varangian route
+Route from the Varangians to the Greeks
+Volga trade route
+Via Baltica
+Via Carolina
+Via Imperii
+Via Sebaste
+Via Nova Traiana
+Via Julia Augusta
+Via Valeria
+Via Tiburtina
+Via Ostiense
+Via Portuensis
+Via Nomentana
+Via Prenestina
+Via Casilina
+Via Labicana
+Via Severiana
+Grapevine
+Cajon Pass
+Donner Pass
+Sonora Pass
+Ebbetts Pass
+Carson Pass
+Monitor Pass
+Teton Pass
+Loveland Pass
+Berthoud Pass
+Wolf Creek Pass
+Raton Pass
+Cumberland Gap
+Great Trading Path
+Great Indian Warpath
+Old Post Road
+Albany Post Road
+Upper Post Road
+Lower Post Road
+Old King's Road
+Three Notch Road
+El Camino Real de los Tejas
+Old San Antonio Road
+Chihuahua Trail
+Camino Real de California
+Mission Trail
+Juan Bautista de Anza Trail
+Cherokee Trail
+Smoky Hill Trail
+Platte River Road
+Great Platte River Road
+Bozeman Pass
+Nez Perce National Historic Trail
+Butterfield Stage
+Southern Emigrant Trail
+Victory Highway
+Arrowhead Trail
+Midland Trail
+Evergreen Highway
+Ventura Highway
+Big Sur coast
+Avenue of the Giants
+Redwood Highway
+Klamath Highway
+Oregon Coast Highway
+Chinook Scenic Byway
+Mount Baker Highway
+Stevens Pass
+Snoqualmie Pass
+Chief Joseph Highway
+Bighorn Scenic Byway
+Cody Road
+Teton Park Road
+Badlands Loop
+Black Hills Parkway
+Spearfish Canyon Scenic Byway
+Peter Norbeck Scenic Byway
+Door County Coastal Byway
+M-22
+M-119
+US Route 41|US 41
+US Route 191|US 191
+US Route 93|US 93
+US Route 12|US 12
+US Route 40|US 40
+US Route 80|US 80
+US Route 90|US 90
+Interstate 65|I-65|I 65
+Interstate 25|I-25|I 25
+Interstate 76|I-76|I 76
+Interstate 84|I-84|I 84
+Interstate 87|I-87|I 87
+Interstate 91|I-91|I 91
+Interstate 93|I-93|I 93
+Interstate 195|I-195|I 195
+Interstate 280|I-280|I 280
+Interstate 610|I-610|I 610
+Interstate 635|I-635|I 635
+Interstate 285|I-285|I 285
+Interstate 495|I-495|I 495
+Interstate 695|I-695|I 695
+Interstate 275|I-275|I 275
+Interstate 20|I-20|I 20
+Interstate 30|I-30|I 30
+Interstate 44|I-44|I 44
+Interstate 55|I-55|I 55
+Interstate 57|I-57|I 57
+Interstate 64|I-64|I 64
+Interstate 69|I-69|I 69
+Interstate 74|I-74|I 74
+Interstate 77|I-77|I 77
+Interstate 79|I-79|I 79
+Interstate 85|I-85|I 85
+Interstate 29|I-29|I 29
+Interstate 39|I-39|I 39
+Interstate 43|I-43|I 43
+Interstate 71|I-71|I 71
+Interstate 73|I-73|I 73
+Interstate 26|I-26|I 26
+Interstate 24|I-24|I 24
+Interstate 22|I-22|I 22
+Interstate 17|I-17|I 17
+Interstate 19|I-19|I 19
+Interstate 8|I-8|I 8
+Interstate 82|I-82|I 82
+Interstate 86|I-86|I 86
+Interstate 88|I-88|I 88
+Interstate 89|I-89|I 89
+Interstate 99|I-99|I 99
+H-1
+H-3
+Beltway
+Washington Beltway
+Atlanta Perimeter
+Loop 610
+Sam Houston Tollway
+Katy Freeway
+Lyndon B. Johnson Freeway
+Central Expressway
+Dallas North Tollway
+President George Bush Turnpike
+Florida Keys Overseas Highway
+Shenandoah Valley Pike
+Valley Pike
+Great Smoky Mountains Parkway
+Deal's Gap
+Moonshiner 28
+Cape Cod Rail Trail
+Minuteman Bikeway
+Hudson River Greenway
+Manhattan Waterfront Greenway
+Brooklyn Bridge Park Greenway
+Rockaway Boardwalk
+Jones Beach Causeway
+Ocean Parkway Long Island
+Sunrise Highway
+Montauk Highway
+Northern State Parkway
+Southern State Parkway
+Saw Mill River Parkway
+Hutchinson River Parkway
+Sprain Brook Parkway
+New York State Thruway
+Northway
+Adirondack Northway
+Atlantic City Expressway
+Schuylkill Expressway
+Roosevelt Boulevard
+Benjamin Franklin Parkway
+Broad Street
+Market Street Philadelphia
+South Street
+Delaware Avenue
+Charles Street
+Light Street
+Massachusetts Avenue
+Constitution Avenue
+Independence Avenue
+K Street
+U Street
+H Street
+M Street
+Wisconsin Avenue
+Connecticut Avenue
+Embassy Row
+National Mall
+Mount Vernon Trail
+W&OD Trail
+Capital Crescent Trail
+Rock Creek Trail
+Anacostia Riverwalk
+Charles River Esplanade
+Commonwealth Avenue
+Newbury Street
+Boylston Street
+Beacon Street
+Tremont Street
+Hanover Street
+Acorn Street
+Storrow Drive
+Memorial Drive
+Jamaicaway
+Emerald Necklace
+Rose Kennedy Greenway
+West Highland Railway
+Jacobite route
+Settle-Carlisle Railway
+Flying Scotsman route
+West Coast Main Line
+East Coast Main Line
+Great Western Main Line
+Orient Express route
+Venice Simplon Orient Express
+Trans-Mongolian Railway
+Trans-Manchurian Railway
+Qinghai–Tibet Railway
+Indian Pacific
+The Ghan
+The Canadian
+California Zephyr
+Coast Starlight
+Empire Builder
+Southwest Chief
+Sunset Limited
+Rocky Mountaineer
+Blue Train
+Rovos Rail
+Darjeeling Himalayan Railway
+Kalka–Shimla Railway
+Nilgiri Mountain Railway
+Konkan Railway
+Cusco to Machu Picchu railway
+Tren a las Nubes
+Flåm Railway
+Bergen Line
+Inlandsbanan
+Rhaetian Railway
+Semmering Railway
+Jungfrau Railway
+Albula Line
+Cinque Terre railway
+Hokkaido Shinkansen
+Tokaido Shinkansen
+Hejaz Railway
+Baghdad Railway
+Mombasa–Nairobi railway
+Panama Railway
+Trans-Australian Railway
+Puffing Billy
+Durango and Silverton
+Mount Washington Cog Railway
+Pikes Peak Cog Railway
+Transcontinental Railroad
+Canadian Pacific Railway
+Grand Trunk Railway
+Atchison Topeka and Santa Fe
+Freedom Riders route
+Selma to Montgomery
+Long Walk
+Long March
+Salt March
+Bataan Death March
+Via Turonensis
+Via Lemovicensis
+Via Tolosana
+Chemin de Stevenson
+Paris–Roubaix
+Milan–San Remo
+Tour of Flanders
+Liège–Bastogne–Liège
+Dakar Rally
+Mille Miglia
+Targa Florio
+Carrera Panamericana
+Cannonball Run
+Snaefell Mountain Course
+Monaco street circuit
+Circuit de la Sarthe
+Yukon Quest
+Boston Marathon route
+London Marathon route
+New York City Marathon route
+Comrades Marathon
+Western States Trail
+Badwater
+Marathon des Sables
+Hardrock
+Leadville Trail
+Barkley Marathons
+Paris–Brest–Paris
+Race Across America
+Tour Divide
+EuroVelo 1
+EuroVelo 3
+EuroVelo 5
+EuroVelo 8
+EuroVelo 15
+Rhine Cycle Route
+Loire à Vélo
+La Vélodyssée
+ViaRhôna
+Canal du Midi
+Mosel cycle path
+Lake Constance Cycle Path
+Shimanami Kaido cycle route
+Taiwan Cycling Route 1
+Great Taste Trail
+Hauraki Rail Trail
+Munda Biddi Trail
+Mawson Trail
+Lilydale to Warburton Rail Trail
+Murray to Mountains Rail Trail
+Great Victorian Rail Trail
+Bicentennial National Trail
+Great North Walk
+Hume and Hovell Walking Track
+Jatbula Trail
+Kalbarri Loop
+K'gari Great Walk
+Gold Coast Hinterland Great Walk
+Wilsons Promontory Circuit
+Freycinet Circuit
+Frenchmans Cap
+Western Arthurs Traverse
+South Coast Track
+Ruta de las Flores
+Ruta del Café
+Ruta Puuc
+Ruta de los Cenotes
+Copper Canyon Railway
+Carretera Federal 200
+Espinazo del Diablo
+Darién Gap
+Trampolín de la Muerte
+Ruta del Spondylus
+Avenue of the Volcanoes
+Trans-Chaco Highway
+Ruta 5
+Quebrada de las Conchas
+Cuesta del Obispo
+Cuesta de Miranda
+Paso Agua Negra
+Paso San Francisco
+BR-163
+Estrada da Graciosa
+Serra do Rio do Rastro
+Caminho do Ouro
+Caminho da Fé
+Rota das Emoções
+Rio–Santos Highway
+Linha Verde
+Avenida Brasil
+Ipanema promenade
+Rua Oscar Freire
+Avenida Presidente Vargas
+Avenida Rio Branco
+Paseo Colón
+Avenida Revolución
+Rambla de Montevideo
+Avenida 18 de Julio
+Calle Serrano
+Calle Preciados
+Calle de Toledo
+Carrer de Ferran
+Portal de l'Àngel
+Passeig del Born
+Calle Sierpes
+Calle Larios
+Calle Laurel
+Avenida da Boavista
+Rua de Santa Catarina
+Avenida dos Aliados
+Rua Garrett
+Avenida Almirante Reis

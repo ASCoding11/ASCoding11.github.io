@@ -875,6 +875,1005 @@ French Polynesia
 Rarotonga
 Aitutaki
 Saipan
+Hawaii Kai
+Waimea Bay
+Haleiwa
+Ko Olina
+Hilo
+Poipu
+Princeville
+Kihei
+Napili
+Kapalua
+Paia
+Hana
+Punaluu
+Hapuna Beach
+Waikoloa
+Mauna Kea Beach
+Tunnels Beach
+Ka'anapali Beach
+Big Sur
+Morro Bay
+Cayucos
+Avila Beach
+Carpinteria
+Point Dume
+El Matador
+Leo Carrillo
+Will Rogers Beach
+Muscle Beach
+Marina del Rey
+Playa del Rey
+El Segundo
+Palos Verdes
+Seal Beach
+Sunset Beach
+Bolsa Chica
+Corona del Mar
+Balboa Island
+Crystal Cove
+Doheny
+Trestles
+Imperial Beach
+Ocean Beach
+Solana Beach
+Cardiff by the Sea
+Leucadia
+Moonlight Beach
+Swami's
+Torrey Pines
+Black's Beach
+Silver Strand
+Capitola
+Aptos
+Pajaro Dunes
+Pacifica
+Bodega Bay
+Mendocino
+Point Reyes
+Muir Beach
+Ocean Beach San Francisco
+Baker Beach
+Lincoln City
+Florence Oregon
+Bandon
+Gold Beach
+Brookings
+Astoria
+Long Beach Washington
+Westport
+La Push
+Port Townsend
+San Juan Islands
+Orcas Island
+Whidbey Island
+Galveston Island
+Surfside Beach
+Port Isabel
+Mustang Island
+Rockport
+Crystal Beach
+Bolivar Peninsula
+Gulfport
+Ocean Springs
+Pass Christian
+Grand Isle
+Fort Morgan
+Perdido Key
+Navarre Beach
+Okaloosa Island
+Miramar Beach
+Seaside Florida
+Rosemary Beach
+Alys Beach
+WaterColor
+Grayton Beach
+Mexico Beach
+Port St Joe
+St George Island
+Cape San Blas
+Apalachicola
+Cedar Key
+Crystal River
+Honeymoon Island
+Caladesi Island
+Dunedin
+Treasure Island
+Madeira Beach
+Indian Rocks Beach
+Pass a Grille
+Fort De Soto
+Longboat Key
+Lido Key
+Venice Florida
+Englewood
+Boca Grande
+Gasparilla Island
+Bonita Springs
+Vanderbilt Beach
+Everglades City
+Marathon
+Big Pine Key
+Bahia Honda
+Duck Key
+Islamorada Key
+Key Biscayne
+Sunny Isles
+Bal Harbour
+Surfside
+Hallandale Beach
+Dania Beach
+Pompano Beach
+Deerfield Beach
+Lauderdale by the Sea
+Boynton Beach
+Lake Worth Beach
+Juno Beach
+Jupiter
+Hobe Sound
+Stuart
+Jensen Beach
+Hutchinson Island
+Fort Pierce
+Sebastian
+Melbourne Beach
+Indialantic
+Satellite Beach
+Cape Canaveral
+Ormond Beach
+Flagler Beach
+Palm Coast
+Crescent Beach
+Vilano Beach
+Ponte Vedra Beach
+Neptune Beach
+Atlantic Beach
+Fernandina Beach
+Cumberland Island
+Sea Island
+Fripp Island
+Edisto Beach
+Sullivan's Island
+Seabrook Island
+Pawleys Island
+Litchfield Beach
+Murrells Inlet
+Garden City Beach
+North Myrtle Beach
+Cherry Grove
+Ocean Isle Beach
+Holden Beach
+Oak Island
+Bald Head Island
+Kure Beach
+Pine Knoll Shores
+Beaufort
+Crystal Coast
+Corolla
+Duck
+Southern Shores
+Kill Devil Hills
+Rodanthe
+Avon
+Buxton
+Hatteras Island
+Sandbridge
+Fenwick Island
+Lewes
+Cape Henlopen
+Stone Harbor
+Sea Isle City
+Margate City
+Ventnor
+Brigantine
+Long Beach Island
+Beach Haven
+Lavallette
+Belmar
+Spring Lake
+Manasquan
+Sea Girt
+Bay Head
+Long Branch
+Sandy Hook
+Island Beach
+Robert Moses Beach
+Westhampton Beach
+Southampton
+Amagansett
+Sag Harbor
+Shelter Island
+Orient Point
+Watch Hill
+Misquamicut
+Westerly
+Matunuck
+Chatham
+Hyannis
+Wellfleet
+Truro
+Duxbury
+Nahant
+Revere Beach
+Crane Beach
+Plum Island
+Salisbury Beach
+Rye Beach
+York Beach
+Wells
+Kennebunk
+Higgins Beach
+Popham Beach
+Bar Harbor
+Lake George
+Put in Bay
+Saugatuck
+South Haven
+Holland Michigan
+Grand Haven
+Mackinac Island
+Traverse City
+Door County
+Gulf Islands
+Lake Havasu
+Lake of the Ozarks
+Cavendish Beach
+Lawrencetown
+Parlee Beach
+Shediac
+Ingonish
+Magdalen Islands
+Long Beach Tofino
+Chesterman Beach
+Qualicum Beach
+Parksville
+White Rock
+English Bay
+Kitsilano Beach
+Wasaga
+Ipperwash
+Bayfield
+Port Elgin
+Turkey Point
+Crystal Beach Ontario
+San Jose del Cabo
+Todos Santos
+Loreto
+Mulege
+Bahia de los Angeles
+San Felipe
+Bahia Kino
+Guaymas
+San Carlos
+Topolobampo
+Bucerias
+Punta Mita
+San Pancho
+Lo de Marcos
+Chacala
+Rincon de Guayabitos
+Barra de Navidad
+Melaque
+Costalegre
+Careyes
+Troncones
+Pie de la Cuesta
+Mazunte
+Zipolite
+San Agustinillo
+Chacahua
+Bahias de Huatulco
+Veracruz
+Tecolutla
+Costa Esmeralda
+Puerto Morelos
+Akumal
+Xpu Ha
+Puerto Aventuras
+Bacalar
+Mahahual
+Xcalak
+Celestun
+Progreso
+Sisal
+El Cuyo
+Isla Contoy
+Costa Maya
+Chetumal
+Punta Allen
+Sian Ka'an
+Cancun Hotel Zone
+Playa Norte
+Playa Delfines
+Elbow Beach
+Tobacco Bay
+Abaco
+Andros
+Long Island Bahamas
+Cat Island
+Berry Islands
+Staniel Cay
+Treasure Cay
+Green Turtle Cay
+Rum Cay
+San Salvador
+Inagua
+Grand Turk
+North Caicos
+Middle Caicos
+Salt Cay
+Parrot Cay
+Pine Cay
+Cayman Brac
+Little Cayman
+Rum Point
+Runaway Bay
+Discovery Bay
+Treasure Beach
+Port Antonio
+Frenchman's Cove
+Doctor's Cave Beach
+Cap Cana
+Uvero Alto
+Macao Beach
+Bayahibe
+Juan Dolio
+Boca Chica
+Las Terrenas
+Las Galeras
+Cabrera
+Rio San Juan
+Saona Island
+Haiti
+Labadie
+Jacmel
+Cote des Arcadins
+Playa Pesquero
+Playa Esmeralda
+Cayo Santa Maria
+Cayo Guillermo
+Playa Ancon
+Trinidad Cuba
+Cayo Levisa
+Maria la Gorda
+Isla de la Juventud
+Playas del Este
+Santa Lucia Cuba
+Isabela
+Luquillo
+Fajardo
+Dorado
+Aguadilla
+Cabo Rojo
+Ponce
+Ocean Park
+Magens Bay
+Trunk Bay
+Cinnamon Bay
+Cruz Bay
+Red Hook
+Christiansted
+Frederiksted
+Buck Island
+Anegada
+Cane Garden Bay
+The Baths
+Necker Island
+Norman Island
+Shoal Bay
+Meads Bay
+Rendezvous Bay
+Maundays Bay
+Orient Bay
+Maho Beach
+Simpson Bay
+Philipsburg
+Grand Case
+Gustavia
+St Jean
+Saba
+Frigate Bay
+Pinney's Beach
+Montserrat
+Barbuda
+Dickenson Bay
+Jolly Harbour
+English Harbour
+Pink Sand Beach
+Deshaies
+Sainte Anne
+Saint Francois
+Marie Galante
+Les Saintes
+Grande Terre
+Basse Terre
+Fort de France
+Les Trois Ilets
+Sainte Luce
+Le Diamant
+Dominica
+Soufriere
+Rodney Bay
+Reduit Beach
+Marigot Bay
+Anse Chastanet
+Sugar Beach
+Canouan
+Union Island
+Tobago Cays
+Palm Island
+Petit St Vincent
+Carriacou
+Petite Martinique
+Grand Anse Beach
+Morne Rouge
+St George's
+Bathsheba
+Holetown
+Speightstown
+Carlisle Bay
+Bottom Bay
+Mullins Bay
+Accra Beach
+Dover Beach
+Pigeon Point
+Store Bay
+Castara
+Speyside
+Maracas Bay
+Las Cuevas
+Eagle Beach
+Palm Beach Aruba
+Baby Beach
+Arashi Beach
+Willemstad
+Cas Abao
+Grote Knip
+Kralendijk
+Klein Bonaire
+Klein Curacao
+Puerto Cabello
+Choroni
+Morrocoy
+Mochima
+Palomino
+Capurgana
+Isla Baru
+Rosario Islands
+Providencia
+Taganga
+Bahia Solano
+Nuqui
+Isla Contadora
+Pearl Islands
+Coronado Panama
+Santa Catalina
+Pedasi
+Playa Venao
+Isla Colon
+Isla Bastimentos
+Red Frog Beach
+Corn Islands
+Little Corn Island
+Big Corn Island
+Popoyo
+Playa Maderas
+Las Penitas
+Utila
+Guanaja
+Tela
+Trujillo
+West Bay Roatan
+El Tunco
+El Zonte
+La Libertad
+Monterrico
+Livingston Guatemala
+Hopkins
+Tobacco Caye
+Laughing Bird Caye
+Dangriga
+Nosara
+Playa Guiones
+Samara
+Montezuma
+Mal Pais
+Playa Hermosa
+Playa Conchal
+Playa Flamingo
+Playa Grande
+Playa del Coco
+Papagayo
+Dominical
+Uvita
+Ojochal
+Cahuita
+Punta Uva
+Drake Bay
+Osa Peninsula
+Golfito
+Pavones
+Quepos
+St Eustatius|Statia
+Sitia
+Rethymno
+Heraklion
+Agios Nikolaos
+Hersonissos
+Stalis
+Balos
+Falasarna
+Matala
+Plakias
+Elounda
+Kalamata
+Peloponnese
+Monemvasia
+Nafplio
+Porto Heli
+Hydra
+Spetses
+Aegina
+Poros
+Tinos
+Syros
+Sifnos
+Serifos
+Folegandros
+Amorgos
+Kythira
+Ithaca
+Paxos
+Antiparos
+Koufonisia
+Astypalea
+Symi
+Patmos
+Leros
+Kalymnos
+Lindos
+Lesbos
+Chios
+Ikaria
+Lemnos
+Skyros
+Alonissos
+Sithonia
+Kassandra
+Preveza
+Syvota
+Lefkas
+Assos
+Myrtos Beach
+Fiskardo
+Argostoli
+Laganas
+Tsilivi
+Kassiopi
+Sidari
+Paleokastritsa
+Glyfada
+Vouliagmeni
+Athens Riviera
+Fig Tree Bay
+Coral Bay
+Polis
+Latchi
+Pissouri
+Famagusta
+Sliema
+St Julian's
+Bugibba
+Golden Bay
+Marsaxlokk
+Makarska Riviera
+Brela
+Bol
+Vis
+Mljet
+Lopud
+Cavtat
+Trogir
+Omis
+Primosten
+Vodice
+Sibenik
+Crikvenica
+Opatija
+Krk
+Rab
+Losinj
+Porec
+Umag
+Medulin
+Novigrad
+Kotor
+Herceg Novi
+Ulcinj
+Petrovac
+Becici
+Tivat
+Neum
+Gythio
+Obzor
+Primorsko
+Kiten
+Lozenets
+Sinemorets
+Saints Constantine and Helena
+Vama Veche
+Eforie
+Neptun
+Mangalia
+Costinesti
+Arcadia Odesa
+Gelendzhik
+Adler
+Kobuleti
+Ureki
+Anaklia
+Amasra
+Kumkoy
+Kilyos
+Sile
+Bozcaada
+Gokceada
+Ayvalik
+Sarimsakli
+Didim
+Altinkum
+Turgutreis
+Gumbet
+Yalikavak
+Gocek
+Datca
+Patara
+Kabak
+Olympos
+Cirali
+Kizkalesi
+Lara Beach
+Konyaalti
+Manavgat
+Sarigerme
+Akyaka
+Bitez
+Torba
+Isla Cristina
+Matalascanas
+Punta Umbria
+Chiclana
+Conil de la Frontera
+Zahara de los Atunes
+Bolonia
+Barbate
+Rota
+Chipiona
+Sanlucar de Barrameda
+Cabo de Gata
+Mojacar
+Roquetas de Mar
+Aguadulce
+Almunecar
+Salobrena
+Motril
+La Herradura
+Torrox
+Rincon de la Victoria
+Mijas
+Calahonda
+Puerto Banus
+Sotogrande
+Manilva
+Casares
+La Manga
+Mar Menor
+Aguilas
+Mazarron
+San Javier
+Santa Pola
+Guardamar
+Orihuela Costa
+La Zenia
+Benicassim
+Peniscola
+Oropesa del Mar
+Vinaros
+Cullera
+Altea
+Albir
+El Campello
+San Juan Alicante
+Villajoyosa
+Moraira
+Torredembarra
+Calafell
+Castelldefels
+Blanes
+Platja d'Aro
+Begur
+Palamos
+Roses
+L'Estartit
+Llafranc
+Calella
+Malgrat de Mar
+Pineda de Mar
+Santa Susanna
+Arenys de Mar
+Costa Maresme
+Costa Calida
+Costa Tropical
+Costa Almeria
+Costa Azahar
+Costa Verde
+Costa Cantabrica
+Costa da Morte
+Rias Baixas
+Sanxenxo
+Cies Islands
+Baiona
+Gijon
+Llanes
+Ribadesella
+Santander
+Laredo
+Noja
+Zarautz
+Hondarribia
+Mundaka
+Bakio
+Puerto Pollensa
+Pollenca
+Soller
+Cala d'Or
+Cala Millor
+Cala Ratjada
+Can Picafort
+Santa Ponsa
+Paguera
+Port d'Andratx
+Playa de Palma
+El Arenal
+Colonia de Sant Jordi
+Es Trenc
+Ciutadella
+Mahon
+Cala Galdana
+Son Bou
+Cala en Porter
+San Antonio Ibiza
+Sant Antoni
+Santa Eulalia
+Playa d'en Bossa
+Cala Comte
+Portinatx
+Es Cana
+Cala Llonga
+La Gomera
+El Hierro
+La Graciosa
+Playa Blanca
+Puerto de la Cruz
+Los Gigantes
+Puerto de Mogan
+Las Palmas
+Las Canteras
+Morro Jable
+Costa Calma
+Caleta de Fuste
+Jandia
+El Medano
+Golf del Sur
+Funchal
+Calheta
+Machico
+Ponta Delgada
+Sao Miguel
+Terceira
+Faial
+Pico
+Carvoeiro
+Armacao de Pera
+Alvor
+Quarteira
+Olhos de Agua
+Vale do Lobo
+Quinta do Lago
+Monte Gordo
+Manta Rota
+Cabanas de Tavira
+Ilha de Tavira
+Fuseta
+Olhao
+Culatra
+Aljezur
+Arrifana
+Odeceixe
+Vila Nova de Milfontes
+Zambujeira do Mar
+Sines
+Troia
+Sesimbra
+Costa da Caparica
+Arrabida
+Figueira da Foz
+Aveiro
+Costa Nova
+Povoa de Varzim
+Vila do Conde
+Espinho
+Foz do Douro
+Viana do Castelo
+Moledo
+Baleal
+Sao Martinho do Porto
+Praia del Rey
+Saint Raphael
+Frejus
+Sainte Maxime
+Hyeres
+Porquerolles
+Le Lavandou
+Bandol
+Sanary sur Mer
+La Ciotat
+Villefranche sur Mer
+Beaulieu sur Mer
+Eze
+Saint Jean Cap Ferrat
+Cap d'Antibes
+Mandelieu
+Theoule sur Mer
+Agay
+Ramatuelle
+Pampelonne
+Cavalaire
+Gassin
+Port Grimaud
+Le Grau du Roi
+La Grande Motte
+Palavas les Flots
+Sete
+Narbonne Plage
+Gruissan
+Valras Plage
+Argeles sur Mer
+Canet en Roussillon
+Banyuls
+Port Vendres
+Saint Cyprien
+Leucate
+Port Leucate
+Calvi
+Porto Vecchio
+Bonifacio
+Ajaccio
+Propriano
+Ile Rousse
+Saint Florent
+Palombaggia
+Santa Giulia
+Biscarrosse
+Mimizan
+Lacanau
+Montalivet
+Soulac sur Mer
+Royan
+Ile d'Oleron
+Chatelaillon
+Saint Jean de Monts
+Noirmoutier
+Le Croisic
+Quiberon
+Carnac
+Belle Ile
+Concarneau
+Benodet
+Crozon
+Perros Guirec
+Saint Quay Portrieux
+Erquy
+Dinard
+Saint Lunaire
+Cancale
+Granville
+Etretat
+Trouville
+Cabourg
+Houlgate
+Honfleur
+Fecamp
+Dieppe
+Le Treport
+Berck
+Wimereux
+Hardelot
+Malo les Bains
+De Haan
+Nieuwpoort
+Middelkerke
+Koksijde
+Oostduinkerke
+Bredene
+Wenduine
+Cadzand
+Vlissingen
+Renesse
+Egmond aan Zee
+Bergen aan Zee
+Castricum
+Callantsoog
+Katwijk
+Hoek van Holland
+Ameland
+Terschelling
+Vlieland
+Schiermonnikoog
+Juist
+Borkum
+Langeoog
+Spiekeroog
+Wangerooge
+Baltrum
+Cuxhaven
+Busum
+Amrum
+Fohr
+Westerland
+Wenningstedt
+Scharbeutz
+Gromitz
+Kuhlungsborn
+Zingst
+Prerow
+Sassnitz
+Ahlbeck
+Bansin
+Graal Muritz
+Fehmarn
+Damp
+Heiligenhafen
+Grenaa
+Blokhus
+Lokken
+Hvide Sande
+Henne Strand
+Romo
+Fano
+Marielyst
+Hornbaek
+Tisvildeleje
+Skanor
+Falsterbo
+Tylosand
+Bastad
+Varberg
+Mollesand
+Ystad
+Oland
+Smogen
+Marstrand
+Hanko
+Yyteri
+Kalajoki
+Narva Joesuu
+Saaremaa
+Hiiumaa
+Liepaja
+Ventspils
+Klaipeda
+Leba
+Hel
+Jastarnia
+Gdynia
+Miedzyzdroje
+Ustka
+Darlowo
+Mielno
+Jastrzebia Gora
+Wladyslawowo
 
 [drop]
 # Data spellings that are not a name anyone uses for the resort today: ancient names, a transliteration of a

@@ -1052,3 +1052,575 @@ Hockey fan
 Hockey season
 Preseason
 Regular season
+Kansas City Scouts
+Colorado Rockies
+Atlanta Flames
+California Golden Seals|Oakland Seals
+Cleveland Barons
+Montreal Maroons
+Montreal Wanderers
+Ottawa Silver Seven
+Hamilton Tigers
+Pittsburgh Pirates
+Philadelphia Quakers
+New York Americans
+Brooklyn Americans
+Detroit Cougars
+Detroit Falcons
+Toronto Arenas
+Toronto St. Patricks
+Quebec Bulldogs
+Mighty Ducks of Anaheim
+Phoenix Coyotes
+Utah Hockey Club
+WHA
+World Hockey Association
+Houston Aeros
+New England Whalers
+Cincinnati Stingers
+Birmingham Bulls
+Indianapolis Racers
+Cleveland Crusaders
+Minnesota Fighting Saints
+San Diego Mariners
+Hershey Bears
+Rochester Americans
+Providence Bruins
+Hartford Wolf Pack
+Bridgeport Islanders
+Charlotte Checkers
+Springfield Thunderbirds
+Lehigh Valley Phantoms
+Wilkes-Barre Scranton Penguins
+Cleveland Monsters
+Toronto Marlies
+Laval Rocket
+Belleville Senators
+Syracuse Crunch
+Utica Comets
+Grand Rapids Griffins
+Chicago Wolves
+Milwaukee Admirals
+Rockford IceHogs
+Iowa Wild
+Manitoba Moose
+Texas Stars
+San Antonio Rampage
+Tucson Roadrunners
+Ontario Reign
+San Diego Gulls
+Bakersfield Condors
+Coachella Valley Firebirds
+Henderson Silver Knights
+San Jose Barracuda
+Abbotsford Canucks
+Calgary Wranglers
+Colorado Eagles
+Stockton Heat
+Binghamton Devils
+Allen Americans
+Idaho Steelheads
+Florida Everblades
+South Carolina Stingrays
+Toledo Walleye
+Kalamazoo Wings
+Fort Wayne Komets
+Cincinnati Cyclones
+Wheeling Nailers
+Reading Royals
+Maine Mariners
+Worcester Railers
+Adirondack Thunder
+Greenville Swamp Rabbits
+Atlanta Gladiators
+Orlando Solar Bears
+Jacksonville Icemen
+Norfolk Admirals
+Savannah Ghost Pirates
+Rapid City Rush
+Kansas City Mavericks
+Wichita Thunder
+Tulsa Oilers
+Utah Grizzlies
+Indy Fuel
+Iowa Heartlanders
+Bloomington Bison
+Trois-Rivieres Lions
+London Knights
+Oshawa Generals
+Kitchener Rangers
+Peterborough Petes
+Sault Ste. Marie Greyhounds
+Ottawa 67's
+Kingston Frontenacs
+Belleville Bulls
+Sudbury Wolves
+Windsor Spitfires
+Sarnia Sting
+Erie Otters
+Guelph Storm
+Owen Sound Attack
+Barrie Colts
+Niagara IceDogs
+Mississauga Steelheads
+North Bay Battalion
+Hamilton Bulldogs
+Flint Firebirds
+Saginaw Spirit
+Medicine Hat Tigers
+Kamloops Blazers
+Portland Winterhawks
+Seattle Thunderbirds
+Spokane Chiefs
+Everett Silvertips
+Tri-City Americans
+Kelowna Rockets
+Vancouver Giants
+Victoria Royals
+Prince George Cougars
+Regina Pats
+Saskatoon Blades
+Moose Jaw Warriors
+Swift Current Broncos
+Brandon Wheat Kings
+Prince Albert Raiders
+Lethbridge Hurricanes
+Red Deer Rebels
+Calgary Hitmen
+Edmonton Oil Kings
+Wenatchee Wild
+Rimouski Oceanic
+Quebec Remparts
+Halifax Mooseheads
+Saint John Sea Dogs
+Moncton Wildcats
+Chicoutimi Sagueneens
+Shawinigan Cataractes
+Drummondville Voltigeurs
+Gatineau Olympiques
+Val-d'Or Foreurs
+Rouyn-Noranda Huskies
+Baie-Comeau Drakkar
+Victoriaville Tigres
+Sherbrooke Phoenix
+Blainville-Boisbriand Armada
+Charlottetown Islanders
+Cape Breton Eagles
+CSKA Moscow
+SKA Saint Petersburg
+Dynamo Moscow
+Spartak Moscow
+Ak Bars Kazan
+Metallurg Magnitogorsk
+Avangard Omsk
+Salavat Yulaev
+Lokomotiv Yaroslavl
+Traktor Chelyabinsk
+Jokerit
+HIFK
+Tappara
+Karpat
+TPS
+Ilves
+Frolunda
+Djurgarden
+Farjestad
+Lulea
+Skelleftea
+HV71
+Brynas
+Leksand
+Malmo Redhawks
+Rogle
+Davos
+HC Davos
+SC Bern
+ZSC Lions
+Lugano
+Fribourg-Gotteron
+Geneve-Servette
+EV Zug
+Eisbaren Berlin
+Adler Mannheim
+Kolner Haie
+Red Bull Munich
+Sparta Prague
+Slavia Prague
+HC Kometa Brno
+Dukla Trencin
+Slovan Bratislava
+Belfast Giants
+Sheffield Steelers
+Nottingham Panthers
+Cardiff Devils
+Fife Flyers
+Dinamo Riga
+Dinamo Minsk
+Barys Astana
+Kunlun Red Star
+Red Bull Salzburg
+Vienna Capitals
+KAC|Klagenfurt
+Elite Ice Hockey League
+DEL
+National League Switzerland
+Czech Extraliga
+Swiss League
+Allsvenskan hockey
+Mestis
+ICEHL
+Champions Hockey League
+Continental Cup
+Gagarin Cup
+Le Mat Trophy
+Kanada-malja
+Lester Patrick Trophy
+Mark Messier Leadership Award
+King Clancy Memorial Trophy
+Pearson Award
+Wales Conference
+Campbell Conference
+Eastern Conference
+Western Conference
+Atlantic Division
+Metropolitan Division
+Central Division
+Pacific Division
+Smythe Division
+Norris Division
+Adams Division
+Patrick Division
+Northeast Division
+Southeast Division
+Northwest Division
+O'Brien Cup
+Patty Kazmaier Award
+Hockey East
+ECAC Hockey
+Big Ten hockey
+NCHC
+CCHA
+Atlantic Hockey
+U Sports hockey
+Junior A
+Junior B
+BCHL
+AJHL
+SJHL
+MJHL
+OJHL
+CCHL
+NAHL
+NTDP
+USNTDP
+Prep school hockey
+High school hockey
+Minor hockey
+Under-17 Challenge
+Hlinka Gretzky Cup
+Ivan Hlinka Memorial
+World Under-18 Championship
+Women's World Championship
+4 Nations Cup
+Deutschland Cup
+Karjala Cup
+Channel One Cup
+Euro Hockey Tour
+Beijing Olympics hockey
+Lake Placid
+Stanley Cup parade
+Stanley Cup rings
+Day with the Cup
+Engraving
+Stanley Cup engraving
+Keeper of the Cup
+Cup Keeper
+Lord Stanley's Mug
+Silver chalice
+Cup ring
+Draft combine
+Draft day
+Draft floor
+Second round pick
+Late round pick
+Sleeper pick
+Compensatory pick
+Conditional pick
+Future considerations
+Cap space
+Cap hit
+LTIR relief
+Dead cap
+Retained salary
+Salary retention
+CBA
+Collective bargaining agreement
+Lockout
+NHLPA
+Players association
+Commissioner
+Department of Player Safety
+Supplementary discipline
+Suspension
+Player safety video
+Situation room
+Hockey operations
+Front office
+Assistant GM
+Director of scouting
+Amateur scout
+Pro scout
+Analytics department
+Strength coach
+Conditioning coach
+Equipment staff
+Team doctor
+Athletic therapist
+Massage therapist
+Skate sharpener
+Stick rack
+Stick bag
+Water bottle
+Squirt bottle
+Towel
+Bench door
+Penalty box door
+Penalty box attendant
+Off-ice officials
+Official scorer
+Statistician
+Real time scorer
+Video goal judge
+Goal camera
+Puck tracking
+Player tracking
+Puck bucket
+Practice pucks
+Commemorative puck
+Puck bag
+Puck flip
+Puck bounce
+Puck tumbling
+Rolling puck
+Puck on edge
+Bouncing puck
+Knuckle puck
+Fluttering puck
+Changeup shot
+Toe drag snipe
+Curl and drag
+Drag shot
+Catch and release
+Quick release
+One touch pass
+Give and go
+Backdoor pass
+Royal road pass
+Saucer pass across
+Stretch man pass
+Lob pass
+Flip pass
+Flip out
+Flip dump
+High flip
+Bat down
+Bat in
+Batting the puck
+Kicking the puck
+Skate pass
+Skate deflection
+Kicked puck
+Goal off a skate
+Own goal
+Shorthanded breakaway goal
+Penalty shot goal
+Michigan goal
+Savard spin
+Between the legs shot
+Tweener
+Behind the back pass
+No look pass
+Drop pass play
+Saucer feed
+Playmaking center
+Shooter's mentality
+Sniper's touch
+Soft hands
+Silky mitts
+Mitts
+Wheels
+C cut
+Two foot stop
+One foot stop
+Backwards crossovers
+Transition skating
+Mohawk turn
+Skating stride
+Hockey stance
+Gap
+Tight gap
+Loose gap
+Stick on stick
+Active stick
+Stick in the lane
+Stick lane
+Passing lane
+Shooting lane block
+Block the shot
+Shot blocking
+Lay out
+Sliding block
+Box out
+Clear the crease
+Net front
+Bumper
+Bumper position
+Half wall man
+Down low
+Below the dots
+Weak side
+Strong side
+Back pressure
+High forward
+Inside position
+Angle off
+Track back
+Backtracking
+Puck support player
+Outlet
+Breakout pass
+Reverse breakout
+Wheel the net
+Wheel behind the net
+Rim around
+Ring around
+Hard around
+Soft dump
+Cross corner dump
+Hard dump
+Soft chip
+Chip past
+Chip out
+Get it deep
+Get pucks in
+Behind the defense
+Dump and change
+Long shift
+Stuck on the ice
+Hemmed in
+Heavy pressure
+Forechecker
+Two man forecheck
+One man forecheck
+1-1-3
+1-2-2 forecheck
+2-1-2 forecheck
+Left lock
+Clutch and grab
+Dead puck era
+Obstruction
+Hooking call
+Holding call
+Tripping call
+Diving call
+Embellishment fine
+Matching minors
+Offsetting penalties
+Penalty call
+Non-call
+Make-up call
+Even-up call
+Phantom call
+Ref show
+Swallowing the whistle
+Let them play
+Playoff hockey
+Playoff intensity
+Playoff format
+All-Star break
+Olympic break
+Roster freeze
+Expansion draft
+Expansion team
+Relocation
+Contraction
+Six team era
+Broad Street Bullies
+Big Bad Bruins
+Flying Frenchmen
+Production Line
+French Connection
+Legion of Doom
+Kid Line
+Triple Crown Line
+Russian Five
+Punch Line
+GAG Line
+Grind Line
+West Coast Express
+Kraut Line
+Scooter Line
+Miracle on Manchester
+Easter Epic
+Too many men on the ice
+Brodeur rule
+Trapezoid rule
+Crosby rule
+Avery rule
+Goalie goal
+Goalie fight
+Goalie assist
+Goalie interference review
+Butterfly style
+Hybrid style
+Reverse VH
+RVH
+VH
+Paddle down
+Post integration
+Post lean
+T-push
+Shuffle
+Butterfly slide
+Tracking the puck
+Read the play
+Squared up
+Square to the shooter
+Challenge the shooter
+Blocker hand
+Glove hand
+Five-hole goal
+Through the five hole
+Short side goal
+Far side goal
+Bad goal
+Soft goal
+Weak goal
+Pulled goalie
+Relief appearance
+Relief goalie
+In relief
+Shutout streak
+Goalie win
+Goalie loss
+Quality start
+GSAx|goals saved above expected
+High danger save
+Tandem
+1A 1B
+Goalie equipment
+Chest protector
+Arm pads
+Goalie blocker
+Goalie catcher
+Goalie skates
+Goalie cage
+Goalie helmet
+Throat guard
+Pad straps
+Toe ties
+Knee pads
+Thigh guards
+Goalie pants
+Goalie jock
+Goalie cup

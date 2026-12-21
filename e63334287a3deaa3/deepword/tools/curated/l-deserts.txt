@@ -369,6 +369,186 @@ Ogaden|ogaden desert
 Bayuda Desert|bayuda
 Grand Bara|grand bara desert|bara desert
 Hami Desert
+Blue Desert
+Selima Sand Sea
+Farafra Sand Sea
+Ghard Abu Muharrik|abu muharrik dunes
+Atbai
+Marmarica
+Tenere du Tafassasset
+Erg Er Raoui
+Erg Atouila
+Erg Ouarane
+Erg Azefal
+Erg Makteir
+Erg Trarza
+Erg Mehedjibat
+Erg Bourarhet
+Erg Titersine
+Erg Killian
+Erg In Sakkane
+Erg Tin Merzouga
+Tadrart Rouge
+Erg Lihoudi
+Erg Ezzahar
+Erg Kanem
+Erg El Atchane
+Erg Znaigui
+Souf desert|el oued desert
+Hamada of Tindouf
+Sirte Desert
+Namib Sand Sea
+Tankwa Karoo
+Knersvlakte
+Bushmanland
+Koroli Desert
+Didi Galgalu Desert
+Eritrean coastal desert
+Red Sea coastal desert
+Atlantic coastal desert
+Spiny desert|madagascar spiny desert
+Viana Desert|deserto de viana
+Corralejo dunes
+Tihamah
+Nafud al Sirr|nafud as sirr
+Nafud ath Thuwayrat
+Nafud al Urayq
+Uruq Bani Maarid
+Ramlat Dahm
+Jiddat al Harasis
+Lahbab Desert
+Al Marmoom Desert
+Al Qudra desert
+Al Badayer desert
+Mleiha desert
+Sweihan desert
+Al Dibdibah|dibdibba
+Al Hajarah desert
+Al Jazira desert
+Samawah desert
+Anbar desert
+Southern Desert of Iraq
+Wilderness of Etham
+Wilderness of Kadesh
+Wilderness of Ziph
+Wilderness of Maon
+Wilderness of Tekoa
+Wilderness of En Gedi
+Wilderness of Beersheba
+Rig e Yalan
+Rig e Zarrin
+Varzaneh Desert
+Abuzeydabad desert
+Bafgh Desert
+Shahdad Desert|kaluts
+Tabas desert
+Halvan Desert
+Khara Desert
+Polond Desert
+Bajestan desert|kavir e bajestan
+Sadeq Abad desert
+Dasht e Leili
+Sarfaranga Cold Desert|sarfaranga desert
+Hunder desert|hunder sand dunes|nubra cold desert
+Changthang cold desert
+Sam Sand Dunes
+Khuri dunes
+Talakadu desert
+Theri desert|teri dunes|theri kaadu
+Barsuki desert|greater barsuki|big barsuki
+Lesser Barsuki|small barsuki
+Mangyshlak desert|mangystau desert
+Karynzharyk
+Sam sands
+Bostankum
+Tuyesu sands
+Senek sands
+Taysoygan sands
+Volga Ural sands
+Zaunguz Karakum|trans unguz karakum
+Central Karakum
+Southeastern Karakum
+Yazyavan desert|central fergana desert
+Trans Altai Gobi
+Galba Gobi
+Borzon Gobi
+Sharga Gobi
+Khuisiin Gobi
+Gashun Gobi|black gobi
+Beishan desert
+Elsen Tasarkhai|mini gobi
+Bor Khyar dunes
+Boorog Deliin Els
+Altan Els
+Moltsog Els
+Tottori Sand Dunes|tottori desert
+Nakatajima Sand Dunes
+Mui Ne sand dunes
+Ilocos Sand Dunes|la paz sand dunes
+Kumkol Desert|kumkuli desert
+Bayin Wenduer desert
+Yamalike desert
+Songnen Sandy Land
+Gonghe sandy land
+Tukulan sands
+West Desert
+Arco Desert
+Bruneau Desert
+Little Sahara
+Great Sand Dunes
+Coral Pink Sand Dunes
+Kelso Dunes
+Eureka Dunes
+Monahans Sandhills
+Bruneau Dunes
+Christmas Valley Sand Dunes
+Killpecker Sand Dunes
+St Anthony Sand Dunes
+Juniper Dunes
+Samalayuca Dunes|samalayuca desert
+Zone of Silence|mapimi silent zone
+San Felipe Desert
+Central Desert of Baja California|desierto central
+Athabasca Sand Dunes
+Great Sandhills
+Paracas desert
+Huacachina desert
+Candelaria desert|desierto de la candelaria
+Taroa Dunes
+Medanos de Apure
+Medanos del Chaco
+Lavalle Desert
+Desierto del Diablo|devils desert
+Sarigua desert|sarigua
+Bani Dunes|dunas de bani
+Gorafe Desert
+Mahoya desert|abanilla desert
+Oltenian Sahara
+Pobiti Kamani|stone desert
+Durdevac Sands|croatian sahara
+Slowinski dunes|polish sahara|leba dunes
+Lemnos desert|pachies ammoudies|ammothines
+Desert of Wales
+Piscinas dunes
+Skeidararsandur
+Myrdalssandur
+Perry Sandhills
+Ramlat Zallaf
+Tinfou dunes
+Sperrgebiet
+Hantam Karoo
+Moordenaars Karoo
+Roggeveld Karoo
+Mesquite Flat Sand Dunes
+Ibex Dunes
+Panamint Dunes
+Dumont Dunes
+Cadiz Dunes
+Sand Mountain
+Amargosa Dunes|big dune
+Winnemucca Sand Dunes
+Great Kobuk Sand Dunes|kobuk sand dunes
+Nogahabara Dunes
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

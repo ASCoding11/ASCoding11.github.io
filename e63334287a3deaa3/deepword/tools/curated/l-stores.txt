@@ -1099,6 +1099,352 @@ RV dealership|caravan dealer|motorhome dealer|camper dealer|rv dealer
 Electronics components shop|radio shop|electronic parts store
 Ink shop|ink refill shop|cartridge shop|printer ink shop
 Hi-fi shop|audio store|stereo shop|hifi shop|home cinema store|hi fi shop
+Monogram shop
+Spectacles shop
+Prosthetics shop
+Euro store
+Salvage grocery
+Station kiosk
+Automat
+Club store
+Grocery outlet
+Game dealer
+Egg stand
+Konditorei
+Dairy bar
+Bottle store
+Hosier
+Glover
+Shirtmaker
+Bespoke tailor
+Costumier
+Fast fashion store
+Children's boutique
+Tuxedo rental shop
+Suit rental shop
+Bootmaker
+Clog shop
+Door shop
+Window shop
+Ukulele shop
+Brass instrument shop
+Woodwind shop
+Antiquarian bookseller
+Paper store
+Horse tack shop
+Equestrian store
+Bookmaker
+Betting shop
+Mail center
+Boucherie
+Epicerie
+Tabac
+Pulperia
+Almacen
+Dagashi shop
+Depachika
+Gold buyer
+Scrap dealer
+Rag shop
+Remnant store
+Flag shop
+Banner shop
+Badge shop
+Garage
+Trailer dealer
+Golf cart dealer
+Mobility scooter shop
+Car accessory shop
+Mail order
+Dropshipping store
+Swap shop
+Exchange store
+Furniture rental store
+Franchise store
+Anchor store
+Canteen
+Ship's store
+Hotel gift shop
+Zoo gift shop
+Theme park shop
+Cart vendor
+Food truck
+Ice cream truck
+Ice cream van
+Flower cart
+Bakery truck
+Fish van
+Hawker centre
+Food court
+Kopitiam
+Night bazaar
+Fish market hall
+Antique market
+Book market
+Vintage market
+Record fair
+Comic con stall
+Craft fair stall
+Christmas fair
+Vegetable stall
+Egg shop
+Rice shop
+Noodle stall
+Cafe
+Donut stand
+Bagel stand
+Corn stand
+Chestnut stand
+Peanut vendor
+Lemonade cart
+Shaved ice stand
+Soft serve stand
+Frozen yogurt bar
+Cereal bar
+Salad bar
+Poke shop
+Acai shop
+Wing shop
+Chicken shop
+Fried chicken shop
+Burger stand
+Burger joint
+Fish fry shack
+Crab shack
+Lobster shack
+Clam shack
+Pasty shop
+Sausage roll shop
+Bun shop
+Bao shop
+Mochi shop
+Taiyaki stand
+Bubble waffle stand
+Churreria
+Gofres shop
+Poffertjes stand
+Stroopwafel stand
+Gelato stand
+Kulfi stand
+Chai stall
+Chai shop
+Lassi shop
+Sweet mart|mithai shop
+Halwai
+Paan shop
+Kombucha shop
+Health bar
+Protein shop
+Naturopathy shop
+Homeopathy shop
+Ayurvedic shop
+Wax shop
+Towel shop
+Air conditioner store
+Heater shop
+Wood stove store
+Swimming pool store
+Trampoline store
+Playground store
+Shed store
+Garage door store
+Fence store
+Gate shop
+Brick yard
+Sand and gravel yard
+Roofing supply store
+Insulation store
+Door and window store
+Cabinet shop
+Countertop shop
+Veil shop
+Bow tie shop
+Cufflink shop
+Shoe store chain
+Slipper shop
+Hosiery store
+Pajama shop
+Beachwear shop
+Raincoat shop
+Coat shop
+Jacket shop
+Knitwear shop
+Sweater shop
+Cardigan shop
+Shirt shop
+Blouse shop
+Skirt shop
+Evening wear store
+Cocktail dress shop
+Plus size boutique
+Petite store
+Tall store
+Kids shoe shop
+Toddler store
+Tween store
+Teen store
+Junior store
+Scrubs shop
+Safety boot shop
+Chef wear shop
+Nurse uniform shop
+Police supply store
+Military store
+Camo shop
+Hunting gear store
+Sail shop
+Sailmaker
+Rope shop
+Fastener store
+Welding supply store
+Gas supply store
+Propane store
+Oil shop
+Coal merchant
+Firewood shop
+Toy and hobby shop
+Wrapping paper shop
+Gift wrap shop
+Personalised gift shop|personalized gift shop
+Engraved gift shop
+Globe shop
+Antique map shop
+Book exchange
+Graphic novel store
+Chess shop
+Easter shop
+Valentine's shop
+Seasonal store
+Lawn and garden store
+Nursery and garden center
+Greenhouse shop
+Cactus and succulent shop
+Terrarium shop
+Hydroponics store
+Grow shop
+Mushroom shop
+Seed and bulb shop
+Dog shop
+Cat shop
+Pet bakery
+Aquarium supply store
+Animal feed store
+Ranch store
+Cap shop
+Beanie shop
+Optical store
+Contact lens shop
+Hearing aid center
+Dental shop
+Wheelchair shop
+Orthotic shop
+Shoe fitting shop
+Badminton shop
+Squash shop
+Table tennis shop
+Board store
+Bmx shop
+E bike store
+Motorcycle parts store
+Car accessories store
+Wheel shop
+Battery shop
+Exhaust shop
+Car stereo shop
+Car audio store
+Tint shop
+Detailing shop
+Wrap shop
+Boat supply store
+Climbing store
+Ski store
+Snow sports shop
+Water sports shop
+Dive store
+Kayak store
+Canoe store
+Paddleboard shop
+Bike and ski shop
+Boxing shop
+Combat sports store
+Fencing shop
+Archery store
+Riding shop
+Gymnastics store
+Cheer shop
+Cheerleading store
+Band shop
+Music instrument store
+Bass shop
+Keyboard shop
+Synth shop
+Percussion shop
+Violin store
+String shop
+Harp shop
+Accordion shop
+Bagpipe shop
+Flute shop
+Saxophone shop
+Trumpet shop
+Sheet music shop
+Music book store
+Vinyl record store
+Cassette store
+Speaker store
+Phone accessory shop
+Laptop store
+Console shop
+Retro gaming shop
+Arcade shop
+Pinball shop
+Film camera store
+Lens shop
+Optics shop
+Binocular shop
+Telescope shop
+Science store
+Lab supply store
+Chemistry shop
+Meteorite shop
+Jewelry making shop
+Office shop
+Shipping shop
+Packaging store
+Box shop
+Moving supply store
+Storage store
+Container store
+Organization store
+Closet store
+Bath and kitchen store
+Coffee store
+Tea and coffee shop
+Spice merchant
+Herb store
+Salt shop
+Oil and vinegar shop
+Gourmet store
+Specialty grocer
+Fine food shop
+Snack shop
+Lolly store
+Toffee store
+Fudge kitchen
+Bakery shop
+Pie house
+Cake decorating store
+Baking supply store
+Dairy store
+Milk shop
+Jerky shop
+Chicken store
+Egg store
+Produce shop
+Fruit and vegetable store
+Superette
+Town store
+Feed shop
 
 [show]
 hobby shops|Hobby shop

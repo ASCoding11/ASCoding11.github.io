@@ -468,6 +468,37 @@ Uracoan rattlesnake
 # ---- other snakes people name
 Cat-eyed snake|cat eyed snake
 Parrot snake
+Murray Darling carpet python
+Halmahera python
+Ramsay's python
+Royal python
+Sumatran blood python
+Brongersma's short tailed python
+Kyaiktiyo python
+Mexican boa
+Sonoran boa
+Nicaraguan boa
+Short tailed boa
+Suriname boa
+Annulated boa
+Baja rosy boa
+Desert rosy boa
+Coastal rosy boa
+Mexican rosy boa
+Northern rubber boa
+Calabar boa
+Greek meadow viper
+Balkan adder
+Kenya mountain viper
+Forest night adder
+Red tailed bamboo pit viper
+Kimberley death adder
+Eastern massasauga rattlesnake
+Durango rock rattlesnake
+Tamaulipan rock rattlesnake
+Oaxacan black tailed rattlesnake
+Green rock rattlesnake
+Sidewinder rattlesnake|horned rattlesnake
 
 [drop]
 # Not names of a kind of snake: a word for most of the snake family tree, and a science word for a group the

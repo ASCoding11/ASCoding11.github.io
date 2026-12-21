@@ -651,6 +651,245 @@ Variance|sigma squared|var|variance sign
 Chi squared|chi-squared|chi square|chi squared sign
 Null hypothesis|h0|h nought|h zero|h naught|h sub zero
 Estimate hat|p hat|y hat|hat symbol|estimator hat
+Underbrace
+Overbrace
+Bra
+Ket
+Iverson bracket
+Double square brackets
+Open interval
+Half-open interval|Half open interval
+Interval notation
+Set-builder notation|Set builder notation
+Ordered pair
+Tuple
+Cardinality
+Euler-Mascheroni constant|Euler Mascheroni constant
+Tilde operator
+Corresponds to
+Estimates
+Questioned equal to
+Equiangular to
+Star equals
+Geometrically equivalent
+Approaches the limit
+Geometrically equal to
+Image of
+Ring equal to
+All equal to
+Not equivalent
+Square cap
+Square cup
+Square subset
+Big cup
+Big cap
+N-ary union|Nary union
+N-ary intersection|Nary intersection
+Multiset union
+Top
+Bottom
+Tautology
+Sheffer stroke
+Peirce arrow
+Quine corners
+Diamond operator
+Necessity
+Possibility
+Lambda abstraction
+Converse implication
+Strict implication
+dx
+Lagrange notation
+Differential
+Infinitesimal
+Definite integral
+Indefinite integral
+Evaluation bar
+Div
+Rot
+Jacobian
+Hessian
+Wronskian
+Variation
+Functional derivative
+Material derivative
+Square symbol
+Circle symbol
+Parallelogram symbol
+Ray
+Line symbol
+Vector
+LCM|Lowest common multiple
+Mobius function|Moebius function
+Prime counting function
+Von Mangoldt function
+Riemann zeta function
+Beta function
+Bessel function
+Digamma
+Polygamma
+Error function
+erf
+erfc
+Logarithmic integral
+Exponential integral
+Gudermannian
+Lambert W
+s squared
+Standard deviation
+Correlation coefficient
+r squared
+Cov
+Covariance
+Conditional probability
+Distributed as
+Identity matrix
+Zero matrix
+Inverse
+Rank
+Span
+Dim
+Null space
+Hom
+Aut
+Coker
+Im
+Re
+Adj
+Diag
+Kronecker product
+Algebraic numbers
+Irrational numbers
+Prime numbers
+f
+g
+k
+t
+m
+a
+b
+Kleene star
+Quadruple integral
+Clockwise integral
+Wreath product
+Semidirect product
+Free product
+Smash product
+Bowtie
+Join
+Meet
+Normal subgroup
+Isomorphic
+Homeomorphic
+Homotopic
+Quotient
+Ordinal omega
+Epsilon nought|Epsilon zero
+Continuum
+Aleph two
+Beth two
+Repeating decimal bar
+Unary minus
+Second sign
+Reciprocal
+Negative infinity|Minus infinity
+Positive infinity|Plus infinity
+Implied by
+Long double arrow
+Harpoon
+Injection arrow
+Surjection arrow
+Bijection
+Weak convergence
+Knuth arrow
+Conway chained arrow
+Gamma constant
+Catalan's constant|Catalans constant
+Apery's constant|Aperys constant
+Feigenbaum constant
+Pythagoras' constant|Pythagoras constant
+Silver ratio
+Plastic number
+Archimedes' constant|Archimedes constant
+Equals sign with dot
+Not parallel to
+Increment
+Nabla operator
+Vertical tilde
+Reversed tilde
+Not almost equal to
+Almost equal or equal to
+Triple tilde
+Proportion colon
+Excess
+Homothetic
+Plus sign in circle
+Circled minus
+Circled dot
+Circled slash
+Squared plus
+Squared times
+Squared minus
+Squared dot
+Right normal factor semidirect product
+Left normal factor semidirect product
+Curly logical or
+Curly logical and
+Double subset
+Double superset
+Pitchfork
+Equal and parallel to
+Spherical angle sign
+Right angle with arc
+Script f
+Script h
+Blackboard bold n
+Blackboard bold z
+Blackboard bold q
+Blackboard bold r
+Blackboard bold c
+Dotless i
+Dotless j
+Planck constant over two pi
+Angstrom sign
+Micro sign
+Estimated sign
+Ohm sign
+Mho
+Kelvin sign
+Degree Celsius sign
+Inverted ohm
+Turned f
+Turned g
+Turned sans serif capital y
+Common logarithm
+Binary logarithm|lb
+lg
+Iterated logarithm|log star
+Sum of divisors
+Number of divisors
+Carmichael function
+Dedekind psi function
+Liouville function
+Mertens function
+Pochhammer symbol
+Falling factorial
+Rising factorial
+Multinomial coefficient
+Gaussian binomial coefficient
+Hypergeometric function
+Jacobi theta
+Weierstrass sigma
+Dedekind eta
+Kronecker symbol
+Hilbert symbol
+Soft O
+Theta notation
+Omega notation
+Tetration
+Pentation
+Hyperoperation
+Steinhaus-Moser notation|Steinhaus Moser notation
 
 [drop]
 

@@ -719,3 +719,795 @@ Warship|war ship
 Naval ship
 Workboat|work boat
 Excursion boat
+S'ciopon|sciopon
+Topo boat|topa
+Gondolino
+Sanpierota
+Bragagna
+Moliceiro
+Rabelo|barco rabelo
+Saveiro
+Xavega
+Varino
+Fragata do Tejo
+Catraio
+Xabeque
+Falucho
+Trainera
+Txalupa
+Gamela
+Dorna
+Polacra
+Toue
+Futreau
+Sinagot
+Misainier
+Flambart
+Dundee
+Forban
+Chaloupe
+Yole
+Tartana
+Leudo
+Navicello
+Burchio
+Burchiello
+Trechantiri
+Perama
+Varka
+Mavna
+Piyade
+Shui
+Badan
+Zaruq
+Battil
+Mashua
+Tarrada
+Dahabiya|dahabeah
+Naggar
+Mtumbwi
+Guangchuan
+Louchuan
+Mengchong
+Doujian
+Zouge
+Haihu
+Wasen
+Maruki bune
+Chokibune
+Sengokubune
+Higaki kaisen
+Taruki kaisen
+Basket boat|thung chai
+Ghe bau
+Lambo
+Palari
+Patorani
+Sandeq
+Lepa lepa
+Salisipan
+Djenging
+Casco
+Camakau
+Tipairua
+Waka hourua
+Popao
+Hawaiian canoe
+Tomol
+Strug
+Nasad
+Kayuk
+Rasshiva
+Dubas
+Kolomenka
+Strandebarmer
+Sjekte
+Skoyte
+Gleoiteog
+Pucan
+Loch Fyne skiff
+Shetland model
+Yoal
+Orkney yole
+Norfolk keel
+Humber sloop
+Severn trow
+Mersey flat
+Thames lighter
+Peter boat
+Hastings lugger
+Deal galley
+Morecambe Bay prawner
+Falmouth working boat
+Itchen ferry
+Bristol Channel pilot cutter
+Brixham trawler
+Lowestoft smack
+Celtic longboat
+St Ayles skiff
+Coxed four
+Coxed pair
+Coxless pair
+Octuple scull
+Randan
+Stand up paddleboard|paddleboard|sup
+Formula 1 powerboat
+Unlimited hydroplane
+Drag boat
+Tunnel boat
+Jet sprint boat
+Jet boat
+WASZP
+Nacra 17
+AC72
+DN iceboat
+Skeeter iceboat
+DUKW
+Amphicar
+LCM
+LCU
+LHD
+LHA
+LPD
+SSN
+SSBN
+SSK
+DDG
+FFG
+Monohull
+Multihull
+Cat ketch
+Staysail schooner
+Topsail schooner
+Gaff ketch
+Bermuda sloop
+Gaff rigged sloop
+Masthead sloop
+Fractional sloop
+Albacore dinghy
+Comet dinghy
+Phantom dinghy
+Supernova dinghy
+Streaker dinghy
+Blaze dinghy
+Contender dinghy
+OK dinghy
+Europe dinghy
+Splash dinghy
+RS Tera
+RS200
+RS400
+RS800
+RS100
+RS Quest
+RS Vision
+RS Zest
+RS21
+Laser Stratos
+Hartley 12
+Hartley 16
+Wanderer dinghy
+Lark dinghy
+Osprey dinghy
+Hornet dinghy
+Kestrel dinghy
+Javelin dinghy
+Scorpion dinghy
+Flying Fifteen
+Sonata keelboat
+Hunter 707
+Melges 24
+Melges 20
+J/70|j70
+J/80|j80
+J/22|j22
+J/105|j105
+SB20
+Viper 640
+Tempest keelboat
+Yngling
+Elliott 6m
+29er
+Cherub dinghy
+Tasar
+Sabot
+Manly Junior
+Flying Ant
+Pacer dinghy
+Mosquito catamaran
+Hobie 16
+Hobie 14
+Prindle
+Dart 18
+Formula 18
+A class catamaran
+SL16
+Topcat
+Shearwater catamaran
+Unicorn catamaran
+Vanguard 15
+Club 420
+Force 5
+Megabyte dinghy
+Puffer dinghy
+Lido 14
+Capri 14
+Hobie Getaway
+Precision 15
+O'Day Mariner
+Catalina 22
+Catalina 27
+Catalina 30
+Hunter 26
+MacGregor 26
+Com-Pac
+West Wight Potter
+Montgomery 17
+Cal 20
+Ensign keelboat
+Pearson Triton
+Alberg 30
+Islander 36
+Tartan yacht
+Hylas
+Valiant 40
+Westsail 32
+Pacific Seacraft
+Island Packet
+Cape Dory
+Bristol Channel Cutter
+Vertue
+Contessa 26
+Westerly
+Sadler
+Moody yacht
+Southerly yacht
+Dufour
+Beneteau
+Jeanneau
+Bavaria yacht
+Hanse yacht
+Dehler
+X-Yacht
+Elan yacht
+Najad
+Malo yacht
+Amel
+Garcia yacht
+Allures
+Outremer
+Lagoon catamaran
+Leopard catamaran
+Fountaine Pajot
+Nautitech
+Catana
+Prout catamaran
+Wharram catamaran
+Seawind catamaran
+Bali catamaran
+Excess catamaran
+HH catamaran
+Boston Whaler
+Bayliner
+Sea Ray
+Chris-Craft|chris craft
+Grady-White|grady white
+MasterCraft
+Malibu boat
+Nautique
+Centurion boat
+Supra boat
+Moomba
+Tige
+Axis boat
+Cobalt boat
+Chaparral
+Four Winns
+Glastron
+Regal boat
+Formula boat
+Scarab
+Fountain powerboat
+Donzi
+Baja boat
+Sunseeker
+Princess yacht
+Fairline
+Azimut
+Ferretti
+Pershing
+Benetti
+Feadship
+Lurssen
+Heesen
+Westport yacht
+Hatteras
+Bertram
+Ocean Alexander
+Tiara yacht
+Back Cove
+Sabre yacht
+Nordic Tug
+Ranger Tug
+Cutwater
+Swift Trawler
+Merry Fisher
+Quicksilver boat
+Parker boat
+Sea Hunt
+Sportsman boat
+Robalo
+Pursuit boat
+Yellowfin boat
+Regulator boat
+Everglades boat
+SeaVee
+Invincible boat
+Hydra-Sports
+Mako boat
+Key West boat
+Carolina Skiff
+Tracker boat
+Bass Cat
+Ranger boat
+Skeeter boat
+Nitro boat
+Triton boat
+Lund boat
+Crestliner
+Alumacraft
+Starcraft boat
+Princecraft
+Smoker Craft
+G3 boat
+Xpress boat
+War Eagle boat
+Bennington
+Harris pontoon
+Avalon pontoon
+Sylvan
+Godfrey pontoon
+Manitou pontoon
+Barletta
+Lowe boat
+Sun Tracker
+Avon inflatable
+Highfield RIB
+AB inflatable
+Brig inflatable
+Sea-Doo Spark
+Old Town canoe
+Wenonah canoe
+Mad River canoe
+Grumman canoe
+Perception kayak
+Pelican kayak
+Wilderness Systems kayak
+Necky kayak
+Current Designs kayak
+Dagger kayak
+Pyranha kayak
+Jackson kayak
+Klepper
+Feathercraft
+Oru kayak
+Intex boat
+Sevylor
+Nimitz class|nimitz
+Gerald R Ford class|ford class
+Arleigh Burke class|arleigh burke
+Ohio class
+Virginia class
+Los Angeles class
+Typhoon class
+Kirov class
+Yamato class
+Iowa class
+Bismarck class
+Fletcher class
+Gato class
+Type VII U-boat|type vii
+Type XXI
+Flower class corvette
+Town class
+Hunt class
+Daring class
+Type 45 destroyer
+Type 23 frigate
+Type 26 frigate
+Queen Elizabeth class
+Kuznetsov class
+Kiev class
+Slava class
+Udaloy class
+Sovremenny class
+Akula class
+Oscar class
+Kilo class
+Seawolf class
+Columbia class
+Zumwalt class
+Ticonderoga class
+Spruance class
+Oliver Hazard Perry class
+Wasp class
+America class
+San Antonio class
+Freedom class
+Independence class
+Constellation class
+Essex class
+Yorktown class
+Lexington class
+Midway class
+Forrestal class
+Kitty Hawk class
+Vanguard class
+Astute class
+Dreadnought class submarine
+Trafalgar class
+Borei class
+Yasen class
+Balao class
+Tench class
+Sumner class
+Gearing class
+Clemson class
+Wickes class
+Benson class
+Gleaves class
+Atlanta class
+Cleveland class
+Baltimore class
+Alaska class
+North Carolina class
+South Dakota class
+Colorado class
+Nevada class
+King George V class
+Nelson class
+Revenge class
+Scharnhorst class
+Deutschland class
+Admiral Hipper class
+Littorio class
+Richelieu class
+Dunkerque class
+Kongo class
+Nagato class
+Fuso class
+Ise class
+Shokaku class
+Casablanca class
+Bogue class
+Fubuki class
+Kagero class
+Yugumo class
+Akizuki class
+Mogami class
+Takao class
+Myoko class
+Tone class
+Izumo class
+Hyuga class
+Kongo class destroyer
+Atago class
+Maya class
+Sejong the Great class
+Type 055 destroyer
+Type 052D destroyer
+Type 054A frigate
+Type 076
+Type 075
+Mistral class
+FREMM frigate
+Horizon class
+Sachsen class
+Baden-Wurttemberg class
+De Zeven Provincien class
+Iver Huitfeldt class
+Fridtjof Nansen class
+Visby class
+Gotland class submarine
+Type 212 submarine
+Type 214 submarine
+Scorpene class
+Collins class
+Hobart class
+Anzac class
+Halifax class
+Kolkata class
+Visakhapatnam class
+Shivalik class
+Arihant class
+Talwar class
+Kalvari class
+Steregushchiy class
+Admiral Gorshkov class
+Buyan class
+Karakurt class
+Lada class
+Ivan Gren class
+Ropucha class
+Krivak class
+Grisha class
+Nanuchka class
+Tarantul class
+Osa class
+Komar class
+Zubr class
+Iwo Jima class
+Tarawa class
+Whidbey Island class
+Harpers Ferry class
+Austin class
+Blue Ridge class
+Mercy class
+Henry J Kaiser class
+Lewis and Clark class
+Avenger class
+Cyclone class
+Island class patrol boat
+Sentinel class cutter
+Legend class cutter
+Hamilton class cutter
+Reliance class cutter
+Polar class icebreaker
+Arktika class
+Hacker-Craft|hacker craft
+Century boat
+Correct Craft
+Lyman boat
+Thompson boat
+Penn Yan
+Larson boat
+Crownline
+Monterey boat
+Rinker
+Stingray boat
+Yamaha boat
+Scout boat
+Boston Whaler Montauk
+Intrepid powerboat
+Midnight Express
+Nor-Tech
+Outerlimits
+Cigarette Racing
+Mystic powerboat
+Hinckley
+Morris yacht
+Sabre 38
+Herreshoff
+Concordia yawl
+Alden schooner
+Hunter 33
+Catalina 36
+Beneteau Oceanis
+Jeanneau Sun Odyssey
+Bavaria Cruiser
+Hanse 458
+Dufour Grand Large
+Lagoon 42
+Leopard 45
+Fountaine Pajot Saona
+Sunseeker Manhattan
+Princess V class
+Azimut Grande
+Ferretti 720
+Riva Rivamare
+Pershing 9X
+Wally yacht
+Baltic yacht
+Nautor Swan 48
+Oyster 565
+Contest yacht
+Grand Soleil
+Solaris yacht
+Marlow-Hunter
+Tayana 37
+Hans Christian 33
+Valiant 42
+Pacific Seacraft 37
+Shannon yacht
+Caliber yacht
+Passport yacht
+Gozzo sorrentino
+Apreamare
+Invictus yacht
+Axopar
+Saxdor
+Nimbus boat
+Paragon yacht
+Delta powerboat
+Windy boat
+Goldfish boat
+Anytec
+Buster boat
+Finnmaster
+Bella boat
+Yamarin
+XO boat
+Targa
+Botnia Targa
+Marino boat
+Quarken
+Hallberg-Rassy 31
+Najad 355
+Sweden Yachts
+Arcona
+Faurby
+Linjett
+Maxi 84
+Albin 25
+Nimbus 26
+Viksund
+Grand Banks 42
+Kadey-Krogen 48
+Defever
+Marine Trader
+Ocean Alexander 70
+Mainship
+Beneteau Antares
+Merry Fisher 795
+Quicksilver Activ
+Boston Whaler Dauntless
+Sea Ray Sundancer
+Chris-Craft Launch
+Bayliner Element
+Tahoe boat
+Glastron GT
+Four Winns Horizon
+Cobalt R7
+MasterCraft X24
+Malibu Wakesetter
+Nautique G23
+Ski Nautique
+Supra SE
+Centurion Ri
+Axis A24
+Moomba Mojo
+Tige R23
+Heyday boat
+ATX boat
+Sanger boat
+Gekko boat
+Bryant boat
+Campion boat
+Doral boat
+Hourston boat
+Thunder Craft
+Lund Pro-V
+Tracker Pro Team
+Ranger Z520
+Skeeter FX
+Nitro Z21
+Triton TrX
+Bass Cat Puma
+Phoenix bass boat
+Legend boat
+Charger boat
+Xpress H20
+G3 Sportsman
+Crestliner Fish Hawk
+Alumacraft Competitor
+Lowe Stinger
+Grumman jon boat
+Gator Trax
+SeaArk
+Excel boat
+Havoc boat
+Gator Tail
+Mud Buddy
+Go-Devil|go devil
+Pro-Drive boat
+Gheenoe
+Mokai
+Hobie Pro Angler
+Old Town Predator
+NuCanoe
+Native Watercraft
+Bonafide kayak
+Feelfree kayak
+Lifetime kayak
+Sun Dolphin
+Ocean Kayak
+Emotion kayak
+Point 65
+Eddyline
+Delta kayak
+Valley kayak
+P&H kayak
+NDK kayak
+Tahe kayak
+Nordkapp
+Romany kayak
+Epic kayak
+Stellar kayak
+Fenn surfski
+Nelo kayak
+Vajda kayak
+Plastex kayak
+Mohican canoe
+Prijon kayak
+Exo kayak
+Wave Sport
+Liquidlogic Remix
+Pyranha Machno
+Jackson Zen
+Dagger Mamba
+Riot kayak
+Esquif canoe
+Nova Craft canoe
+Swift canoe
+Souris River canoe
+Northstar canoe
+Bell canoe
+Hemlock canoe
+Placid Boatworks
+Hornbeck canoe
+Kevlar canoe
+Aluminum canoe
+Royalex canoe
+Pack canoe
+Wood canvas canoe
+Ojibwe canoe
+Chippewa canoe
+Haida canoe
+Nootka canoe
+Salish canoe
+Tlingit canoe
+Iroquois elm bark canoe
+Elm bark canoe
+Spruce bark canoe
+Sealskin kayak
+Aleut kayak
+Greenland kayak
+Inuit kayak
+Klepper Aerius
+Feathercraft K1
+Oru Bay
+Advanced Elements AdvancedFrame
+Aquaglide
+Sea Eagle
+Intex Explorer
+Intex Excursion
+Bestway boat
+Zodiac Milpro
+Zodiac Medline
+Avon Rover
+Achilles inflatable
+West Marine RIB
+Walker Bay
+Porta-Bote
+Sportyak
+Livingston boat
+Puddle Duck Racer
+Optimist pram
+El Toro
+Naples Sabot
+Holder 14
+Bic Open|o'pen bic
+Hobie Bravo
+Hobie Wave
+Hobie Tiger
+Hobie Dragoon
+Topaz dinghy
+Laser 4000
+Laser 3000
+Laser 5000
+Laser EPS
+RS Aero 7
+RS Feva XL
+RS 600
+RS 700
+Musto Skiff
+B14
+International Canoe
+Comet Trio
+Wayfarer Mk4
+Drascombe Lugger
+Drascombe Coaster
+Cornish Shrimper
+Cornish Crabber
+Swallow Boats
+Tamar 15

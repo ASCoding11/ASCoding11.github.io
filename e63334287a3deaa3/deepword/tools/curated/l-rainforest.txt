@@ -1644,6 +1644,228 @@ Chabert vanga
 Madagascar magpie-robin
 Madagascar pond heron
 Mangrove kingfisher
+Kissing bug
+Heliconius butterfly|longwing butterfly
+Giant snail|giant african land snail
+Discus fish
+Oscar fish
+Arrau turtle
+Blue tongued skink
+Roseate spoonbill
+Shoebill
+Grey crowned crane
+African pitta
+Hairy woodpecker
+Mantled howler
+Sumatran elephant
+Bornean elephant|pygmy elephant
+Forest elephant|african forest elephant
+Giant rat
+Paca
+Bennett's tree kangaroo|bennetts tree kangaroo
+Northern quoll|spotted tailed quoll
+Cat eyed snake
+Tiger rat snake
+Sumatran pit viper
+Bornean keeled pit viper
+Jumping viper
+Speckled forest pit viper
+Two striped forest pit viper
+Boelen's python|boelens python
+Calabar python
+Garden tree boa
+Brown tree snake
+Earless monitor lizard
+Northern caiman lizard
+Gold tegu
+Turnip tailed gecko
+Leachianus gecko|new caledonian giant gecko
+Cat gecko
+Bent toed gecko
+Forest skink
+Crocodile skink
+Emerald tree skink
+Borneo short tailed python
+Black wood turtle
+Forest hinge back tortoise|hingeback tortoise
+Impressed tortoise
+Elongated tortoise
+Malaysian giant turtle
+Painted terrapin
+River terrapin
+Fringed leaf frog
+Borneo eared frog|file eared tree frog
+Tungara frog
+Bornean flat headed frog
+White lipped tree frog
+Green eyed tree frog
+Waterfall frog
+Crowned tree frog
+Narrow mouthed toad
+Leaf litter toad
+Crested forest toad
+Rubber eel
+Mushroom tongue salamander
+Giant ditch frog|mountain chicken
+Fringe lipped bat
+Disc winged bat
+Great fruit eating bat
+Nectar bat
+Painted bat
+Roundleaf bat
+Dawn bat
+Giant golden crowned flying fox
+Philippine colugo
+African palm civet
+Banded linsang
+Spotted linsang
+African linsang
+Servaline genet
+Giant genet
+Aquatic genet
+Long nosed mongoose
+Yellow throated marten
+Hog badger
+Ferret badger
+Greater grison
+Hairy nosed otter
+Indochinese leopard
+Javan leopard
+African leopard
+Mountain coati
+Bornean sun bear
+Red panda
+Golden headed lion tamarin
+Black lion tamarin
+Saddleback tamarin
+Moustached tamarin
+Red handed tamarin|golden handed tamarin
+Pied tamarin
+Geoffroy's tamarin|geoffroys tamarin
+Black tufted marmoset
+Silvery marmoset
+Buffy headed marmoset
+White fronted capuchin
+Weeper capuchin|wedge capped capuchin
+Golden bellied capuchin
+Blond capuchin
+Common squirrel monkey
+Red backed squirrel monkey|central american squirrel monkey
+Monk saki
+Red bearded saki
+Black uakari
+Dusky titi
+Coppery titi|red titi
+Masked titi
+Collared titi
+White bellied spider monkey
+Northern muriqui
+Southern muriqui
+Humboldt's woolly monkey|common woolly monkey
+Yellow tailed woolly monkey
+Brown howler
+Guatemalan black howler
+Grey shanked douc
+Maroon leaf monkey|red leaf monkey
+Banded surili|banded leaf monkey
+Thomas's langur|thomas leaf monkey
+Phayre's leaf monkey|phayres langur
+Booted macaque
+Putty nosed monkey
+Red eared guenon
+Lesser spot nosed monkey
+Sun tailed monkey
+Preuss's monkey
+Wolf's mona monkey|wolfs monkey
+Campbell's monkey|campbells mona monkey
+Sykes' monkey|sykes monkey
+Dryas monkey
+Mantled guereza|guereza
+Udzungwa red colobus
+Western red colobus
+Müller's gibbon|mullers gibbon|bornean gibbon
+Pileated gibbon
+Kloss's gibbon|kloss gibbon
+White cheeked gibbon
+Yellow cheeked gibbon
+Hainan gibbon
+Thick tailed bushbaby|greater galago
+Needle clawed bushbaby
+White fronted lemur
+Milne-Edwards' sifaka|milne edwards sifaka
+Madame Berthe's mouse lemur
+Goodman's mouse lemur
+Weasel sportive lemur
+Blue throated macaw
+Red bellied macaw
+Blue headed parrot
+Yellow crowned amazon
+Red lored amazon
+Orange winged amazon
+Festive amazon
+White bellied caique
+Pesquet's parrot|pesquets parrot|vulturine parrot
+Salmon crested cockatoo|moluccan cockatoo
+White throated toucan
+Choco toucan
+Chestnut eared aracari
+Plate billed mountain toucan|mountain toucan
+Knobbed hornbill
+Yellow casqued hornbill
+Rufous hornbill
+Bushy crested hornbill
+Papuan hornbill|blyth's hornbill
+Crowned woodnymph
+Rufous tailed hummingbird
+Snowcap
+Rufous motmot
+Great jacamar
+Golden headed manakin
+Blue crowned manakin
+White bearded manakin
+Bare necked fruitcrow|fruitcrow
+Pompadour cotinga
+Bearded bellbird
+Blue grey tanager
+Scarlet rumped tanager
+Golden hooded tanager
+Bay headed tanager
+Rufous potoo
+Black and white owl
+Mottled owl
+Rufous nightjar
+Grey headed kite
+Black and white hawk eagle
+Long crested eagle
+Congo serpent eagle
+Papuan eagle|new guinea harpy eagle
+Black curassow
+Wattled curassow
+Marbled wood quail|wood quail
+Zigzag heron
+Hamerkop
+African finfoot
+Horned screamer
+Ringed kingfisher
+Pygmy kingfisher
+Shovel billed kookaburra
+Blue winged pitta
+Noisy pitta
+Racket tailed drongo
+Bali myna
+Superb fruit dove
+Emerald dove
+Pink pigeon
+Hoopoe
+African grey hornbill
+Grey necked rockfowl|picathartes|rockfowl
+African green pigeon
+Black bee eater
+Blue headed bee eater
+Chocolate backed kingfisher
+African emerald cuckoo
+Congo bay owl
+Vermiculated fishing owl|fishing owl
 
 [drop]
 

@@ -830,6 +830,103 @@ New Britain Trench
 New England Seamounts
 New Zealand Plateau
 New Siberian Archipelago
+New Hedges
+New Moat
+New Broughton
+New Arley
+New Botley
+Newbiggin-on-Lune
+Newby Wiske
+Newbold on Avon
+Newbold Pacey
+Newnham on Severn
+Newton on Ouse
+Newton Kyme
+Newton Valence
+Newtimber
+Newsells
+Newington Bagpath
+Newtowncashel
+Newbawn
+Newtowngore
+Newrybar
+New Courland
+New Navarre
+Newport Coast
+New Monmouth
+New Hill
+Newberry Springs
+New Delhi Railway Station
+New York Bight
+New Amsterdam Theatre
+New Victory Theater
+New Yankee Stadium
+Newgate Street
+New Cross Road
+Newington Causeway
+New Change
+New Bridge Street
+New Meadowlands Stadium
+New Jersey Palisades
+New Orleans French Quarter
+New Melones Lake
+New Bullards Bar Reservoir
+New Hogan Lake
+New Don Pedro Reservoir
+New Exchequer Dam
+New Waddell Dam
+New River State Park
+New Market Battlefield
+New Echota State Historic Site
+New Salem State Historic Site
+New Harmony Historic District
+New Castle Historic District
+Newport Transporter Bridge
+Newcastle Quayside
+Newcastle Castle
+Newmarket Heath
+Newlands Stadium
+Newlands Cricket Ground
+New Wanderers Stadium
+New Road Worcester
+New Douglas Park
+New Houlka
+New Creek
+New Manchester
+Newburg West Virginia
+New Burlington
+Newman Grove
+New Chapel Hill
+New Church
+New Limerick
+New England Ville
+Newcastle Airport
+Newquay Airport
+New York Life Building
+New York Times Building
+New York City Hall
+New Mexico State Capitol
+New Haven Green
+New London Ledge Light
+New Town Hall
+New Den
+New Lawn
+New York Stadium
+New Jersey Performing Arts Center
+New World Stages
+New York State Theater
+New Theatre Oxford
+New Alexandra Theatre
+New York University|nyu
+University of New Mexico
+University of New Hampshire
+New Mexico State University
+New School
+New Kings Road|new king's road
+New Inn Hall Street
+New Walk
+New Haven Harbor
+Newhaven Harbour
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

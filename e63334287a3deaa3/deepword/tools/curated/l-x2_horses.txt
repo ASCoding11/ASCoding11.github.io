@@ -565,3 +565,339 @@ Dongolawi
 Anatolian horse
 Kohband
 Qatgani horse
+American Paint Horse
+American Quarter Horse
+American Saddlebred
+Spanish horse
+Drum horse
+Belgian draft|Belgian Brabant
+Welsh cob
+Welsh mountain pony section A
+Dutch Warmblood KWPN|KWPN
+Swedish Warmblood SWB
+Gayo pony
+Kuda Padi
+Flores pony
+Lombok pony
+Sulawesi pony
+Makassar pony
+Philippine pony
+Native Philippine horse
+Vietnamese Hmong horse
+H'Mong horse
+Thai pony
+Chinese Mongolian horse
+Ningqiang pony
+Debao pony
+Guanzhong horse
+Erlunchun horse
+Heilongjiang horse
+Tieling draft
+Jinjiang horse
+Wenshan horse
+Lichuan horse
+Jianchang horse
+Hokkaido Washu
+Japanese native horse
+Halla horse
+Korean horse
+Siberian horse
+Kuznetsk horse
+Tavda horse
+Mezen horse
+Pechora horse
+Zabaikal horse
+Transbaikal horse
+Priob horse
+Russian Riding horse
+Russian Warmblood
+Orlov Rostopchin
+Strelets Arabian
+Budenny
+Yomud horse
+Persian Arabian
+Darashoori
+Kurd horse
+Persian horse
+Afghan horse
+Kabuli horse
+Hazara horse
+Waziri horse
+Chummarti
+Bhimthadi
+Halfbred
+Arabian Egyptian|Egyptian Arabian
+Straight Egyptian Arabian
+Polish Arabian
+Crabbet Arabian
+Saklawi
+Kuhaylan
+Muniqi
+Hamdani
+Hadban
+Abeyan
+Arab Barb|Arabe Barbe
+Algerian Barb
+Tunisian Barb
+Libyan Barb
+Hausa horse
+Nigerian horse
+Sudanese horse
+Ethiopian horse
+Oromo horse
+Selale horse
+Kundudo horse
+Horro horse
+Galla horse
+South African Boerperd
+Namibian Wild Horse
+Senegalese horse
+Foutanké
+Mossi horse
+Hodh horse
+Kotokoli horse
+Logone horse
+Moroccan horse
+Colonial Spanish Mustang
+Outer Banks horse
+Shackleford pony
+Cracker horse
+Cherokee horse
+Sulphur
+Pryor
+Cerbat
+Lac La Croix pony|Ojibwe horse
+Canadian Rustic Pony
+Canadian Warmblood
+American Cream
+Cream Draft
+American Drum Horse
+Tennessee Walker|Walking horse
+Missouri Fox Trotting Horse|Fox Trotter
+Kentucky Mountain
+McCurdy Plantation Horse
+Peruvian Horse|Peruvian
+Colombian Paso Fino
+Colombian Criollo
+Venezuelan Criollo
+Brazilian Criollo
+Brazilian Sport Horse BH
+Petiso Argentino
+Falabella
+Uruguayan Criollo
+Paraguayan horse
+Bolivian horse
+Morochuco horse
+Andean horse
+Ecuadorian horse
+Mexican Azteca
+Mexican Criollo
+Caballo Pantanero
+Nicaraguan horse
+Cuban Trotter
+Puerto Rican Paso
+Dominican horse
+Haitian horse
+Jamaican horse
+Trinidad horse
+Australian Pony
+Australian Saddle Pony
+New Zealand Warmblood
+New Zealand Stock Horse
+Anglo Trakehner
+Anglo Argentino
+Arabo Haflinger
+Arab Friesian
+Arabian Saddlebred
+Half Arabian
+Part Arabian
+Knabstrup
+Danish Knabstrup
+Dole Trotter|Coldblood trotter
+Estonian Draft
+Latvian Harness Horse
+Lithuanian
+Zemaitukai
+Lithuanian Heavy Draft
+Polish Draft
+Sokolka
+Polish Coldblood
+Polish Halfbred
+Slovak Sport Pony
+Moravian horse
+Hungarian Sport Horse
+Kisber Halfbred|Kisberi
+North Star
+Shagya Arab
+Mezohegyes Halfbred
+Muraköz|Murakozi
+Hungarian Draft
+Hungarian Dun
+Croatian Posavac
+Posavina horse
+Medimurje horse|Medjimurje horse
+Slovenian Warmblood
+Lipica horse
+Serbian horse
+Montenegrin horse
+Macedonian Mountain Pony
+Bulgarian horse
+Danube horse
+Romanian Hucul
+Romanian Draft
+Romanian Trotter
+Moldovan horse
+Novoalexandrovsk Draft
+Soviet Heavy Draught
+Vladimir Heavy Draught
+Bityug
+Klepper
+Estonian Klepper
+Mugalzhar horse
+Naiman horse
+New Kyrgyz|Novokirgiz horse
+Tajik horse
+Uzbek horse
+Azerbaijani horse|Azeri horse
+Guba horse
+Shirvan horse
+Georgian horse|Tushetian horse|Tushuri
+Megrel horse|Megruli
+Javakhetian horse
+Armenian horse
+Kabardino
+Lezgian horse
+Chechen horse
+Ossetian horse
+Turkish horse
+Hinis horse
+Ciukurova horse|Cukurova horse
+Canik horse
+Zakynthos horse
+Cretan horse
+Rhodes horse
+Sicilian horse
+Sardinian horse
+Italian Saddle horse
+Sella Italiano
+Italian Heavy Draught
+Monterufoli pony
+Napoletano|Neapolitan horse
+Tiro Pesante Rapido
+Purosangue Arabo
+Trottatore Italiano
+Anglo Arabe
+Castillonais
+Camarguais
+Postier
+Henson horse
+French Riding Pony|Poney Francais de Selle
+Barraquand horse
+Burguete
+Pottoka
+Caballo de Deporte Espanol|Spanish Sport Horse
+Portuguese Sport Horse
+Belgian Ardennes
+Belgian Heavy horse
+Belgian Trotter
+Belgian Riding Pony
+Flemish horse|Flanders horse
+Dutch Heavy Draft|Dutch Draught
+Friesian Sport Horse
+Dutch Riding Pony|NRPS
+Dutch Pony
+Limburger horse
+Luxembourg Warmblood
+Einsiedler horse
+Abtenau horse
+Rhenish Warmblood|Rhineland Warmblood|Rheinlander
+Westfalen horse
+Hessian warmblood
+Zweibrücker horse
+Wurttemberg horse|Württemberger horse
+Saxony Anhaltiner
+Sachsen Anhaltiner
+Thuringian horse
+Alt Oldenburger
+Schleswig horse
+Schwarzwälder Fuchs|Black Forest Fox|Black Forest coldblood
+Saxon Thuringian Coldblood
+Dülmener|Dulmener
+Arenberg Nordkirchener
+German Riding Pony horse
+Leutstettener horse
+Edelbluthaflinger
+Beberbecker
+Scottish Galloway
+Highland Garron|Garron
+Lincolnshire Black
+Irish Hunter
+Irish Draught Sport Horse
+Cushendall pony
+Welsh Pony Section B
+Welsh Part Bred
+Draft horse|Draught horse|Heavy horse
+Stock horse
+Kiso uma
+Taishuba
+Misaki uma
+Tsushima horse
+Mongolian wild horse|Takhi
+Botai horse
+Cheval de Merens
+Fjording
+Westerwald pony
+Eifel horse
+Dülmen wild horse
+Liebenthaler horse|Liebenthaler
+Sorraia mustang
+Doñana horse
+Agua Clara horse
+Ainu horse
+Curly Sporthorse
+American Spotted Paso
+American Show Horse
+American Classic Shetland
+Gold Champagne horse
+Rangerbred
+Kentucky Natural Gaited Horse
+Spotted Mountain Horse
+Appaloosa Sport Horse
+Pintaloosa
+Chinese Kazakh
+Yushu horse
+Tibetan Nangchen
+Bhutanese horse|Yuta horse
+Nepalese pony
+Tattu
+Chummarti horse
+Kumaoni pony
+Gharwal pony
+Manipuri Polo Pony
+Bhimthadi horse
+Poitou horse
+Waziri
+Gaddi horse
+Qazal horse
+Mezen pony
+Kuznetsk
+Tuvan horse
+Mongol horse
+Mongolian Darkhad horse
+Galshar horse
+Tes horse
+Delgertsogt horse
+Ujumqin horse|Wuzhumuqin horse
+Abaga horse
+Baicha horse
+Xinihe horse
+Keerqin horse
+Russian Arabian
+Spanish Arabian
+American Arabian
+Australian Arabian
+Desert Arabian
+Bedouin Arabian
+Asil Arabian
+Nejdi|Najdi
+Kehilan

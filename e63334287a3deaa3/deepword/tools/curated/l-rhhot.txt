@@ -502,6 +502,191 @@ monoglot
 terawatt
 superyacht|super yacht
 Lancelot|sir lancelot
+taikonaut
+cybernaut
+internaut
+psychonaut
+spationaut
+vyomanaut
+hydronaut
+afronaut
+gastronaut
+wyandotte
+cachalot
+bloodknot
+chocolate pot
+sugar pot
+ceramic pot
+brass pot
+silver pot
+gold pot
+salt pot
+mint pot
+basil pot
+tomato pot
+noodle pot
+dumpling pot
+mini pot
+tiny pot
+big pot
+huge pot
+giant pot
+pirate pot
+treasure pot
+tip pot
+charity pot
+office pot
+team pot
+family pot
+lottery pot
+smudge pot
+glitter pot
+coal pot
+camp pot
+sprout pot
+compost pot
+window pot
+balcony pot
+pitch pot
+paint spot
+ink spot
+oil spot
+coffee spot
+tea spot
+wine spot
+juice spot
+water spot
+snow spot
+surfing spot
+date spot
+dinner spot
+lunch spot
+brunch spot
+party spot
+hangout spot
+chill spot
+quiet spot
+secret spot
+favorite spot
+lucky spot
+happy spot
+second spot
+third spot
+prime spot
+perfect spot
+choice spot
+nice spot
+cozy spot
+windy spot
+cold spot
+warm spot
+dry spot
+cheetah spot
+ladybug spot
+dalmatian spot
+acne spot
+pimple spot
+pitch shot
+tee shot
+drive shot
+approach shot
+bunker shot
+slice shot
+smash shot
+volley shot
+passing shot
+pull shot
+wrist shot
+power shot
+chance shot
+lucky shot
+vitamin shot
+protein shot
+lemon shot
+insulin shot
+glucose shot
+gray dot
+brown dot
+gold dot
+silver dot
+center dot
+middle dot
+tiny dot
+little dot
+big dot
+sailor knot
+shoe knot
+rope knot
+string knot
+fishing knot
+pumpkin lot
+whole lot
+side plot
+memory slot
+key slot
+ad slot
+tv slot
+radio slot
+speaking slot
+guest slot
+starting slot
+top slot
+open slot
+free slot
+empty slot
+landing slot
+tooth rot
+crown rot
+stem rot
+bud rot
+fruit rot
+soft rot
+black rot
+white rot
+hospital cot
+twitter bot
+discord bot
+music bot
+trading bot
+help bot
+news bot
+game bot
+party yacht
+goblet squat
+sumo squat
+jump squat
+front squat
+back squat
+split squat
+pistol squat
+air squat
+box squat
+wall squat
+deep squat
+Western blot
+Southern blot
+Northern blot
+Figure eight knot
+Brain rot
+Believe it or not
+Ready or not
+Like it or not
+On the dot
+Join the dots
+Connect the dots
+Hit the spot
+Give it a shot
+Call the shots
+Take a shot
+Best shot
+Worth a shot
+Last shot
+First shot
+Wat Arun
+Wat Pho
+Wat Phra Kaew
+Laugh a lot
+Hatch a plot
 
 [drop]
 # Data answers that do not end in the sound of "hot".

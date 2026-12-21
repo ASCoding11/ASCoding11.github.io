@@ -149,6 +149,71 @@ coton de tulear
 entlebucher mountain dog
 
 [add]
+alapaha blue blood bulldog
+alicant dog
+bavarian schweisshund
+bichon havanais
+bichon maltais
+bichon tenerife
+black and tan virginia foxhound
+blue gascony basset
+bosnian tornjak
+brazilian fila
+braque dariege
+braque saint germain
+braque francais
+braque belge
+chien francais blanc et noir
+chien francais blanc et orange
+anglo francais de petite venerie
+canadian cur
+denmark feist
+fuegian dog
+kanawar dog
+lobito herreno
+nootka dog
+old croatian sighthound
+old danish pointer
+pachon navarro
+ramanathapuram mandai dog
+ramanadhapuram mandai
+sarail hound
+seskar seal dog
+shelburne terrier
+shikoku inu
+shropshre terrier
+slovakian hound
+slovensky kopov
+smithfield
+targhee hound
+tripuri dog
+valdueza
+white greek sheepdog
+gos datura aranes
+sealyham
+molossian hound
+lottatore brindisino
+branchiero siciliano
+dogo sardesco
+pandikona
+koshi
+double nosed andean tiger hound
+waeller
+marxdorfer wolfshund
+beskydsky bundas
+deltari ilir
+boca preta sertanejo
+dogue brasileiro
+rastreador brasileiro
+original fila brasileiro
+donggyeongi
+odis
+sabueso espanol
+klamath indian dog
+clallam indian dog
+african village dog
+common indian dog
+berner
 abyssinian sand terrier
 adirondack pointing dog
 albanian mountain dog
@@ -467,6 +532,99 @@ corsican dog
 sicilian sheepdog
 macedonian shepherd dog
 romanian mioritic shepherd dog
+Banjara Hound|vanjari hound
+Brabanter Bullenbeisser
+Bouvier de Roulers
+Bouvier de Moerman
+Bouvier de Paret
+Berger du Languedoc|farou
+Baladi Dog|egyptian baladi
+Bagirmi Dog
+Blue Bay Shepherd
+Sage Mazandarani|mazandarani dog
+Santal Hound
+Sardinian Greyhound|levriero sardo
+Sinhala Hound
+Singapore Special
+South Russian Steppe Hound|stepnaya borzaya
+Swinford Bandog
+Sealydale Terrier
+Alpine Spaniel
+Alaskan Noble Companion Dog
+American Bandogge
+American Bullnese
+American Lo-Sze Pugg
+Cambodian Razorback
+Catahoula Bulldog
+Chiribaya Dog|peruvian shepherd dog
+Cheshire Terrier
+Cantab Terrier
+Dogo Cubano|cuban mastiff|cuban bloodhound
+Chinese Foo Dog
+Dalbo Dog
+Dhangari Dog
+Dorset Olde Tyme Bulldogge
+Durbach Mountain Dog|durbacher sennenhund
+Dutch Tulip Hound|hollandse tulphond
+Devon and Somerset Staghound
+Elterwater Terrier
+English Basset
+Florida Cracker Cur|cracker cur
+Galway Sheepdog
+Havana Silk Dog
+Haut-Poitou
+Kashmir Sheepdog
+Kumaon Mastiff|cypro kukur
+Kazakh Tobet|tobet
+Leonese Sheepdog|carea leones
+Mahratta Greyhound
+Moscow Dragon|moskovsky drakon
+Montaimboeuf
+Madagascar Hunting Dog
+Norfolk Retriever
+Norfolk Heeler
+Norfolk Lurcher
+Pastore d Oropa|cane di oropa|oropa shepherd
+Penn-Marydel Hound|penn marydel
+Petersburg Orchid
+Redesdale Terrier
+Reedwater Terrier
+Roseneath Terrier
+Russian Salon Dog|russkaya salonnaya sobaka
+Russian Harlequin Hound
+Saintongeois
+Trumpington Terrier
+Vietnamese Dingo|dingo indochina
+Vikhan Sheepdog
+Westerwald Cowdog|westerwalder kuhhund
+Wicklow Terrier
+Yorkshire Heeler
+Zulu Dog
+Siegerland Cowdog|siegerlander kuhhund
+Harz Fox|harzer fuchs
+Pastore Apuano|cane da pastore apuano|apuan shepherd
+Mastino Abruzzese|abruzzese mastiff
+Spino degli Iblei
+Cane Lupino del Gigante
+Kaikadi
+Trigg Hound
+July Hound
+Ceris
+Larye
+Griffon de Bresse
+Chien de Franche-Comte
+Braque de Toulouse
+Blue Shag Sheepdog
+Mame Shiba
+Mino Shiba
+Shinshu Shiba
+Mikawa Inu
+Askal|aspin|philippine street dog
+Avuvi|ghana street dog
+Hahoawu|togo wetland dog
+Khoikhoi Dog
+Toy Trawler Spaniel
+Miniature Golden Retriever|comfort retriever
 
 [drop]
 # The filter passes these, but the name is not a place: a badger dog, a tax collector called Dobermann, a

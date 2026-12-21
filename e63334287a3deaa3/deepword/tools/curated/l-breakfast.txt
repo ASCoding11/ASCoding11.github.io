@@ -953,3 +953,139 @@ Pumpkin porridge|hobakjuk
 Abalone porridge|jeonbokjuk
 Red bean porridge|patjuk
 Pine nut porridge|jatjuk
+multigrain cheerios
+rice bubbles
+cocoa krispies
+frosted shreddies
+fruit and fibre
+honey smacks
+sugar puffs
+honey monster puffs
+honey loops
+cheerios oat crunch
+crunchy nut|crunchy nut cornflakes
+cini minis
+chocapic
+nesquik cereal
+golden nuggets
+rice chex
+corn chex
+wheat chex
+franken berry
+boo berry
+oat clusters
+alpen
+ready brek
+oatibix
+baked oats
+oat pancakes
+american pancakes
+brussels waffle
+sous vide egg bites
+cheese omelette
+eggs over easy
+egg and soldiers|soldiers
+breakfast taquitos
+country breakfast
+fry up
+full irish
+sausage patty
+breakfast sausage
+bacon roll
+sausage roll
+egg sandwich
+bacon egg and cheese
+bagel with cream cheese
+buttered toast
+toast and jam
+marmalade
+banana toast
+egg toast
+eggy bread
+french toast sticks
+bread pudding
+greek yogurt
+smoothie bowl
+cheese and crackers
+date scones
+parsi eggs
+egg dosa
+egg appam
+podi idli
+upma kozhukattai
+semiya upma
+anda shami
+sheer khurma
+bread pakora
+bread upma
+masala toast
+cheese chilli toast
+bun omelette
+pesarattu upma
+sakkarai pongal
+kadala curry
+chicken porridge
+puto cheese
+banana cue
+hopia
+monay
+kesong puti
+bistek
+salted fish
+saimin
+acai
+pitaya
+pan de muerto
+telera
+memelas
+taco de huevo
+egg and potato burrito
+carne asada burrito
+tamal tolimense
+caldo de papa
+pericos
+tequenos
+choclo
+emoliente
+maca drink
+mate cocido
+sopa paraguaya
+mbeju
+cafe com leite
+bolo de milho
+kalakukko
+kardemummabulle
+vaffel
+gravlaks
+spegepolse
+franskbrod
+bauernbrot
+quarkbrotchen
+mohnschnecke
+nussschnecke
+buchteln
+topfenstrudel
+liptauer
+burek sa sirom
+djevrek
+krompirusa
+tarhana
+kachamak
+pekmez
+kasar
+khachapuri imeruli
+lobiani
+mchadi
+matnakash
+pampushky
+babka ziemniaczana
+twarozek z rzodkiewka
+racuchy
+bulka
+kolacz
+rogalik
+aberdeen rolls
+fruit pudding
+buck rarebit
+egg sarnie
+treacle

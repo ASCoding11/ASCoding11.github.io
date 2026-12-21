@@ -1118,3 +1118,909 @@ Long drive contest
 Closest to the pin
 Nearest the pin
 Hole in one insurance
+Hole out from the fairway
+Triple eagle
+Quadruple bogey
+Quintuple bogey
+Birdie streak
+Eagle chance
+Birdie chance
+Par save
+Bogey save
+Scrambling par
+Two putt
+One putt
+Four putt
+Putt for dough
+Drive for show
+Grip it and rip it
+Get in the hole
+Be the right club
+Kick in
+Tap-in birdie
+Dead weight
+Never up never in
+Pro side
+Amateur side
+High side
+Low side
+Burned the edge
+Horseshoe
+Rim out
+Short-sided
+Short side
+Long side
+Front edge
+Back edge
+Back fringe
+Front fringe
+Center of the green
+Middle of the green
+Green in regulation
+Greens hit
+Sand save percentage
+Proximity to hole
+Strokes gained putting
+Strokes gained approach
+Strokes gained off the tee
+Strokes gained around the green
+Strokes gained tee to green
+Total driving
+Ball striking
+All-around ranking
+Bounce back percentage
+Par breakers
+Birdie average
+Eagle average
+Low round
+Round of the day
+Bogey-free round
+Hot round
+Cold putter
+Hot putter
+Flat stick
+Big stick
+Short stick
+Fairway finder
+Fairway metal
+Metalwood
+Titanium driver
+Persimmon driver
+Laminated wood
+Blade putter head
+Ping Anser
+Anser putter
+Newport putter
+Spider putter
+Bullseye putter
+Two-ball putter
+Odyssey White Hot
+Arm-lock putter
+Counterbalanced putter
+Long-shafted putter
+Mallet
+Insert putter
+Milled putter
+Toe weighting
+Perimeter weighting
+Heel-toe weighting
+Sole plate
+Leading edge
+Trailing edge
+Face angle
+Bulge
+Face roll
+Face bulge
+Hosel adapter
+Adjustable hosel
+Weight port
+Sliding weight
+Ferrule
+Grip cap
+Kick point
+Bend point
+Flex point
+Shaft flex
+Regular flex
+Senior flex
+Ladies flex
+Extra stiff
+X-stiff
+Tipped shaft
+Swingweight scale
+Lie board
+Impact tape
+Face tape
+Launch conditions
+Spin loft
+Dynamic loft
+Static loft
+Effective loft
+Delofting
+Adding loft
+Low point
+Ball first contact
+Turf interaction
+Compressing the ball
+Ball compression
+Pinched shot
+Sweeping
+Picking it clean
+Toe strike
+Heel strike
+Hosel rocket
+Socket
+Lateral
+Pitch out
+Chip out
+Punch
+Bump
+Chip and run
+Pitch and run
+Hit down
+Hands ahead
+Forward press
+Shaft lean forward
+Flip
+Scoop
+Chicken-winging
+Sway and slide
+Hip slide
+Hip bump
+Hip clearance
+Lower body
+Ground force
+Ground reaction force
+Kinematic sequence
+X-factor
+Body pivot
+Arm swing
+Hand path
+Lag pressure
+Late hit
+Retained lag
+Bowed wrist
+Cupped wrist
+Flat lead wrist
+Supination
+Pronation
+Full release
+Hold off
+Hold-off finish
+Abbreviated finish
+Full finish
+Balanced finish
+Trophy pose
+Swing path
+Inside takeaway
+Outside takeaway
+One-piece takeaway
+Laid off
+Across the line
+Parallel at the top
+Short backswing
+Long backswing
+Overswing
+Three-quarter backswing
+Shoulder tilt
+Spine angle
+Spine tilt
+Tush line
+Posture angle
+Knee flex
+Athletic stance
+Narrow stance
+Wide stance
+Square stance
+Ball forward
+Ball back
+Target line
+Intermediate target
+Spot putting
+Line on ball
+Ball alignment line
+Sharpie line
+Ball marking
+Identification mark
+Provisional announcement
+Announced provisional
+Mark your ball
+Replace ball
+Lift and replace
+Clean and replace
+Repair pitch marks
+Fix your divots
+Replace divots
+Rake the bunker
+Tend the flag
+Attend the flagstick
+Pull the pin
+Leave the pin in
+Pin in
+Pin out
+Flag in
+Flag out
+Hole liner
+Ferrule pin
+Flag colour
+Red flag
+White flag
+Blue flag
+Checkered flag
+Pin flag
+Front pin
+Back pin
+Middle pin
+Tucked pin
+Sunday pin
+Thursday pin
+Pin placement
+Hole placement
+Cup cutter
+Greens mower
+Fairway mower
+Rough mower
+Bunker rake machine
+Groundskeeper
+Course conditions
+Firm and fast
+Soft conditions
+Lift clean and place rule
+Winter greens
+Temporary green
+Temporary tee
+Mat tee
+Hollow tining
+Verti-draining
+Overseeding
+Divot mix
+Sand divot mix
+Sand bottle
+Seed and sand
+Ball mark repair tool
+Pitchmark tool
+Green fork
+Golf towel clip
+Golf pencil holder
+Scorecard holder
+Yardage book cover
+Golf club cleaner
+Club brush
+Groove cleaner
+Golf ball cleaner
+Golf tee holder
+Golf ball pouch
+Golf bag tag
+Bag tag
+Club headcover
+Iron covers
+Putter cover
+Mallet cover
+Blade cover
+Driver headcover
+Fairway headcover
+Hybrid headcover
+Golf bag rain hood
+Rain hood
+Pencil bag
+Sunday bag
+Travel bag
+Travel cover
+Golf trolley bag
+Golf cart bag
+Bag stand
+Push trolley
+Remote control trolley
+Follow trolley
+Single rider cart
+Beverage cart
+Drinks cart
+Cart path only
+90-degree rule
+Cart rules
+Cart sign
+Halfway hut
+Turn shack
+19th hole bar
+Bag room
+Bag boy
+Range picker
+Range ball picker
+Range mat
+Grass tee
+Range target
+Target green
+Flagged target
+Yardage flag
+Range finder pin seeker
+Pin lock
+Slope adjust
+Elevation
+Plays like
+Plays-like distance
+Wind adjustment
+Into the wind
+Downwind
+Crosswind
+Left to right wind
+Right to left wind
+Helping wind
+Hurting wind
+Tee it high
+Tee it low
+Tee height
+Tee peg height
+Teed up
+Fairway lie
+Perched lie
+Sitting up
+Sitting down
+Nestled
+Flyer lie
+Buried
+Plugged
+Fried egg in bunker
+Ball above feet
+Ball below feet
+Awkward stance
+One-legged shot
+Left-handed shot
+Wrong-handed shot
+Off the cart path
+Off the tree
+Ricochet
+Lucky bounce
+Member's bounce
+Rub of the green
+Fortunate bounce
+Good kick
+Bad kick
+Pull hook
+Push slice
+Push fade
+Pull draw
+Straight shot
+Baby fade
+Baby draw
+Power draw
+Toe hook
+Heel cut
+Two-way miss
+Bail out
+Bail-out area
+Safe side
+Danger side
+Aggressive line
+Conservative play
+Go for it
+Going for the green in two
+Second shot to par five
+Long approach
+Short approach
+Wedge distance
+Full wedge
+Partial wedge
+Half wedge
+Knockdown
+Three-quarter shot
+Low punch
+High lob
+Flop
+Splash
+Blast out
+Bunker exit
+Out in one
+Two to get out
+Beach
+Fairway trap
+Greenside trap
+Lip of the bunker
+Bunker face
+Bunker lip
+Bunker edge
+Sod wall
+Revetment
+Stacked sod
+Grass faced bunker
+Chocolate drop
+Chocolate drop mound
+Hogback
+Punch bowl green
+Plateau green
+Upside-down saucer
+Turtleback green
+Infinity green
+Peninsula hole
+Cape
+Redan hole
+Biarritz green
+Short hole
+Eden hole
+Alps hole
+Road hole bunker
+Valley of Sin
+Spectacles bunker
+Principal's Nose
+Hell's Half Acre
+Church Pews bunker
+Sahara bunker
+Himalayas putting green
+Postage stamp green
+Hogan's Bridge
+Nelson Bridge
+Sarazen Bridge
+Eisenhower tree
+Magnolia Lane
+Founders Circle
+Crow's Nest
+Bear Trap
+Snake Pit
+Green Mile
+US Women's Open
+Women's PGA Championship
+Chevron Championship
+ANA Inspiration
+Evian Championship
+AIG Women's Open
+Women's British Open
+Senior Open
+US Senior Open
+Senior PGA Championship
+Tradition
+Arnold Palmer Invitational
+Memorial Tournament
+Genesis Invitational
+Travelers Championship
+WM Phoenix Open
+Waste Management Open
+Sentry
+Tournament of Champions
+Sony Open
+American Express
+Farmers Insurance Open
+AT&T Pebble Beach Pro-Am|pebble beach pro am
+Honda Classic
+Cognizant Classic
+Valspar Championship
+Texas Children's Houston Open
+Valero Texas Open
+RBC Heritage
+Zurich Classic
+Wells Fargo Championship
+Truist Championship
+Charles Schwab Challenge
+Colonial
+RBC Canadian Open
+Rocket Mortgage Classic
+John Deere Classic
+Scottish Open
+Genesis Scottish Open
+3M Open
+Wyndham Championship
+FedEx St. Jude Championship
+BMW Championship
+Tour Championship
+FedEx Cup playoffs
+Fall series
+Shriners Children's Open
+Zozo Championship
+RSM Classic
+Hero World Challenge
+CJ Cup
+WGC
+World Golf Championships
+Match Play Championship
+Dell Match Play
+Accenture Match Play
+Bridgestone Invitational
+HSBC Champions
+DP World Tour Championship
+BMW PGA Championship
+Wentworth
+Irish Open
+Dunhill Links
+Alfred Dunhill Links Championship
+Dubai Desert Classic
+Abu Dhabi Championship
+Italian Open
+French Open
+Spanish Open
+Dutch Open
+KLM Open
+Scandinavian Mixed
+Portugal Masters
+Andalucia Masters
+Volvo Masters
+Australian Open
+Australian PGA
+Japan Open
+Asian Tour
+Sunshine Tour
+Japan Golf Tour
+Korean Tour
+Challenge Tour
+Epson Tour
+Symetra Tour
+Ladies European Tour
+PGA Tour Champions
+PGA Tour Americas
+PGA Tour Latinoamerica
+Asian Development Tour
+Mini tour
+Monday qualifying
+Final stage
+PGA Tour University
+Korn Ferry Tour Finals
+Q-series
+Conditional status
+Full status
+Fully exempt
+Medical extension
+Major medical extension
+Tour card holder
+Top 125
+Top 30
+Top 50
+Top 70
+Card retention
+Rookie of the year
+Player of the year
+Comeback player of the year
+Jack Nicklaus award
+Byron Nelson award
+Arnold Palmer award
+Harry Vardon trophy
+Seve Trophy
+Hassan II Trophy
+Eisenhower Trophy
+Espirito Santo Trophy
+Arnold Palmer Cup
+Palmer Cup
+Junior Ryder Cup
+Junior Solheim Cup
+Bonallack Trophy
+St Andrews Trophy
+Jacques Léglise Trophy
+Asia Pacific Amateur
+Latin America Amateur
+US Mid-Amateur
+US Senior Amateur
+US Junior Amateur
+US Girls' Junior
+US Women's Amateur
+Augusta National Women's Amateur
+Drive Chip and Putt
+NCAA Championship
+Big Break
+Haskins Award
+Mark H. McCormack Medal
+World Amateur Golf Ranking
+Golf ranking
+Rolex ranking
+Women's world golf rankings
+Ranking points
+World ranking points
+OWGR points
+FedEx Cup points
+Race to Dubai points
+Ryder Cup points
+Captain's pick
+Wildcard pick
+Vice captain
+Team captain
+Morning session
+Afternoon session
+Ryder Cup singles
+Team Europe
+International team
+Miracle at Medinah
+Battle of Brookline
+War by the Shore
+Duel in the Sun
+Ryder Cup trophy
+Payne Stewart award
+Bob Jones award
+Old Tom Morris award
+Golf Hall of Fame
+Royal and Ancient Golf Club
+New Course
+Jubilee Course
+Castle Course
+Eden Course
+Kingsbarns
+Royal Lytham
+Royal St George's
+Royal Liverpool
+Hoylake
+Royal Aberdeen
+Royal Dornoch
+Royal County Down
+Portmarnock
+Lahinch
+Ballybunion
+Old Head
+Royal Porthcawl
+Prestwick
+Gleneagles
+Loch Lomond
+Sunningdale
+Walton Heath
+Woodhall Spa
+Ganton
+Royal Melbourne
+Kingston Heath
+Cape Kidnappers
+Kauri Cliffs
+Tara Iti
+Barnbougle Dunes
+Bandon Dunes
+Pacific Dunes
+Old Macdonald
+Sand Valley
+Cabot Cliffs
+Cabot Links
+Sheep Ranch
+Streamsong
+Erin Hills
+Chambers Bay
+Olympic Club
+Riviera
+Medinah
+Hazeltine
+Oak Hill
+Southern Hills
+East Lake
+Quail Hollow
+Harbour Town
+Sea Island
+Bay Hill
+Muirfield Village
+Colonial Country Club
+Cypress Point
+Spyglass Hill
+Pine Valley
+National Golf Links
+Sebonack
+Friar's Head
+Fishers Island
+Seminole
+Oakland Hills
+Inverness
+Congressional
+Plainfield
+Somerset Hills
+Los Angeles Country Club
+Sand Hills
+Prairie Dunes
+Crystal Downs
+Ballyneal
+TPC Scottsdale
+TPC Boston
+TPC Southwind
+TPC Twin Cities
+TPC Deere Run
+TPC River Highlands
+TPC Harding Park
+TPC Summerlin
+Kapalua
+Plantation Course
+Waialae
+La Quinta
+PGA West
+Stadium Course
+Torrey Pines South
+Le Golf National
+Marco Simone
+Valderrama
+Celtic Manor
+Belfry
+K Club
+Adare Manor
+Doral
+Blue Monster
+Trump Turnberry
+Ailsa course
+Kiawah Ocean Course
+Ocean Course
+Pinehurst No 2
+Golden age of golf architecture
+Penal design
+Strategic design
+Heroic design
+Minimalist design
+Links land
+Machair
+Duneland
+Heathland
+Sandbelt
+Parkland
+Target golf
+Mountain course
+Stadium golf
+Island course
+Clifftop course
+Seaside links
+Inland links
+Goat ranch
+Cow pasture pool
+Pasture pool
+Golf widow
+Golf buddy
+Golf partner
+Fourball better ball
+Aggregate scoring
+Team stroke play
+Scramble format
+Florida scramble
+Las Vegas scramble
+Step-aside scramble
+Ambrose
+Canadian foursomes
+Pinehurst format
+Gruesomes
+Bisque
+Par competition
+Bogey competition
+Flag competition
+Eclectic
+Medal
+Monthly medal
+Stroke play medal
+Stableford points
+Modified stableford
+Medal round
+Qualifier
+Sectional qualifying
+Local qualifying
+Final qualifying
+Open qualifying
+Regional qualifying
+Pre-qualifying
+Stroke play qualifying
+Match play bracket
+Seeding
+Round of 64
+Quarterfinal
+Semifinal
+Final match
+36-hole final
+Dormie hole
+Conceded putt
+Concede the hole
+Gimme length
+Inside the leather
+Grip length
+One up
+All square match
+Lose the hole
+Win the hole
+Carry over
+Carryover skin
+Junk
+Greenies
+Barkies
+Arnies
+Hogans
+Ferrets
+Chippies
+Polies
+Watson
+Seves
+Snake putt
+Three putt snake
+Wolf game
+Lone wolf
+Blind wolf
+Nassau bet
+Press
+Auto press
+Sixes
+Round robin
+Bingo bango bongo game
+Scotch foursomes
+Hit and giggle
+Social golf
+Golf day out
+Corporate golf
+Golf clinic
+Golf camp
+Golf school
+Golf academy
+Golf range pass
+Golf handicap certificate
+CONGU
+EGA handicap
+Golf Australia
+Golf Canada
+England Golf
+Scottish Golf
+Golf Ireland
+Golf NZ
+PGA of America
+PGA of Great Britain
+PGA professional
+Teaching pro
+Head pro
+Assistant pro
+Director of golf
+Golf director
+Green chairman
+Greens committee
+Rules committee
+Handicap secretary
+Competition secretary
+Club secretary
+Starter's box
+Tee sheet booking
+Tee time interval
+Two-tee start
+Split tee
+Crossover
+Back-nine start
+Tenth tee start
+Morning wave
+Afternoon wave
+Weather delay
+Suspension of play
+Play suspended
+Lightning delay
+Suspended due to darkness
+Resume play
+Monday finish
+Rain delay
+Washout
+Shortened tournament
+54-hole tournament
+72-hole tournament
+Four rounds
+Opening round
+First round
+Second round
+Third round
+Final round
+Final group
+Last group
+Leading group
+Featured group
+Marquee group
+Pairings sheet
+Tee times sheet
+Full field
+Limited field
+No-cut event
+Signature event
+Elevated event
+Designated event
+Opposite-field event
+Alternate event
+Purse breakdown
+Winner's share
+Winner's check
+First-place money
+Money list
+Career earnings
+Top 10 finish
+Tied for second
+Solo second
+Runner-up finish
+Back-to-back wins
+Title defense
+Defending champion
+Two-time champion
+Wire-to-wire win
+Come-from-behind win
+Playoff win
+Walk-off birdie
+Winning putt
+Green jacket ceremony
+Trophy presentation
+Champion golfer of the year
+Silver Cup
+Low amateur medal
+Crystal vase
+Hole-in-one car
+Ace prize
+Hole-in-one prize
+Hole-in-one certificate
+Hole-in-one club
+Ace club

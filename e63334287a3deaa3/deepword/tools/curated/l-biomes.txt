@@ -908,6 +908,819 @@ Carcass|carrion|dead animal
 Skin|fur|feathers|hair|scalp
 Shell|empty shell|snail shell|seashell
 Sea anemone|anemone
+Colorado Plateau
+Painted Desert
+Black Rock Desert
+Owyhee Desert
+Red Desert
+Yuma Desert
+Colorado Desert
+Vizcaino Desert
+Sechura Desert
+Monte Desert
+Patagonian Desert
+Libyan Desert
+Western Desert
+Eastern Desert
+Nubian Desert
+Ogaden
+Chalbi Desert
+Karoo Desert
+Kaokoveld
+Skeleton Coast
+Rub al Khali|empty quarter
+Nafud|an nafud
+Dasht-e Kavir
+Dasht-e Lut
+Karakum
+Kyzylkum
+Ordos Desert
+Badain Jaran Desert
+Tengger Desert
+Kumtag Desert
+Gurbantunggut Desert
+Cholistan Desert
+Thal Desert
+Registan Desert
+Judean Desert
+Sinai Desert
+Wahiba Sands
+Tanami Desert
+Strzelecki Desert
+Sturt Stony Desert
+Little Sandy Desert
+Pinnacles Desert
+Tabernas Desert
+Bardenas Reales
+Accona Desert
+Oleshky Sands
+Deliblato Sands
+Ryn-Peski
+Aralkum Desert
+Valdivian temperate forest
+Magellanic subpolar forest
+Yungas
+Choco rainforest
+Gran Sabana
+Guiana Shield
+Darien Gap
+Monteverde cloud forest
+Mosquitia
+Lacandon Jungle
+Peten
+Yucatan dry forest
+Tamaulipan thornscrub
+Sierra Madre pine-oak forest
+Trans-Mexican Volcanic Belt
+Baja California desert
+Channel Islands
+Klamath-Siskiyou forest
+Coast redwood forest
+Giant sequoia forest
+Sierra Nevada forest
+Cascade Range|cascade mountains
+Olympic rainforest
+Inland temperate rainforest
+Northern Rockies
+Greater Yellowstone
+Black Hills
+Ozarks
+Cross Timbers
+Edwards Plateau
+Big Thicket
+Piney Woods
+Okefenokee Swamp
+Great Dismal Swamp
+Atchafalaya Basin
+Big Cypress
+Florida scrub
+Prairie Pothole Region
+Driftless Area
+Adirondacks
+Great North Woods
+Acadian forest
+Laurentian forest
+Great Lakes forest
+Mackenzie Delta
+Barren Grounds
+Hudson Plains
+Torngat Mountains
+Haida Gwaii
+Mojave scrub
+Sky Islands of Arizona
+Big Bend
+Death Valley
+Grand Canyon
+Zion
+Bryce Canyon
+Arches
+Monument Valley
+Gulf of California
+Sea of Cortez
+Saguaro forest
+Kenai Peninsula
+Denali
+Aleutian Islands
+Bering Sea
+Chukchi Sea
+Beaufort Sea
+Arctic National Wildlife Refuge
+Hawaiian rainforest
+Hawaiian reef
+Papahanaumokuakea
+Gulf of Maine
+Georges Bank
+Caribbean reef
+Gulf of Mexico
+Laguna Madre
+Mesoamerican Barrier Reef
+Bahamas banks
+Andros barrier reef
+Lesser Antilles
+Puerto Rico rainforest|el yunque
+Caribbean dry forest
+Cocos Island
+Malpelo
+Humboldt Current upwelling
+Atacama coast
+Pampas grassland
+Espinal
+Iberá Wetlands
+Esteros del Ibera
+Llanos de Moxos
+Beni savanna
+Chiquitano dry forest
+Lake Poopo
+Salar de Uyuni
+Andes
+Northern Andes
+Central Andes
+Tierra del Fuego
+Falkland Islands
+South Georgia
+Antarctic Peninsula tundra
+Ross Ice Shelf
+Antarctic sea ice
+Southern Alps
+Central Highlands
+Canterbury Plains
+Waipoua Forest
+Fiordland forest
+Subantarctic islands
+Lord Howe Island
+Norfolk Island
+Great Dividing Range
+Australian Alps
+Blue Mountains
+Gondwana rainforests
+Wet Tropics
+Cape York Peninsula
+Kakadu
+Arnhem Land
+Pilbara
+Nullarbor Plain
+Shark Bay
+Murray-Darling Basin
+Coorong
+Brigalow Belt
+Channel Country
+Lake Eyre
+Tasmanian rainforest
+Tarkine
+Gippsland
+Kangaroo Island
+Southwest Australia
+Jarrah forest
+Karri forest
+Wandoo woodland
+New Guinea mangroves
+Sepik
+Fly River
+Trans-Fly savanna
+Wallacea
+Lesser Sunda Islands
+Nusa Tenggara
+Sundaland
+Mentawai Islands
+Leuser Ecosystem
+Kinabalu
+Danum Valley
+Taman Negara
+Cardamom Mountains
+Tonle Sap
+Annamite Range
+Dong Phayayen
+Khao Yai
+Irrawaddy Delta
+Arakan Yoma
+Chin Hills
+Naga Hills
+Assam valley
+Brahmaputra floodplain
+Kaziranga
+Rann of Kutch
+Great Rann of Kutch
+Deccan Plateau
+Deccan thorn scrub
+Eastern Ghats
+Nilgiris
+Chota Nagpur Plateau
+Gir Forest
+Ranthambore
+Indo-Gangetic Plain
+Himalayan foothills
+Siwalik Hills
+Karakoram
+Hindu Kush
+Pamir
+Tian Shan
+Altai
+Sayan Mountains
+Daurian steppe
+Manchurian forest
+Ussuri taiga
+Amur River
+Kamchatka
+Sakhalin
+Kuril Islands
+Yakutia taiga
+West Siberian Plain
+Vasyugan Swamp
+Ural Mountains
+Pechora
+Kola Peninsula
+Lapland
+Scandinavian mountains
+Norwegian fjords
+Baltic Sea
+Gulf of Bothnia
+White Sea
+Barents Sea
+Kara Sea
+Laptev Sea
+East Siberian Sea
+Wrangel Island
+Novaya Zemlya
+Franz Josef Land
+Taymyr Peninsula
+Yamal Peninsula
+Lena Delta
+Iceland highlands
+Faroe Islands
+Hebrides
+Flow Country
+Cairngorms
+Snowdonia
+Exmoor
+Peak District
+Norfolk Broads
+Somerset Levels
+Morecambe Bay
+Severn Estuary
+Thames Estuary
+Wash
+Killarney woodlands
+Connemara
+Shannon Callows
+Atlantic oakwoods
+Celtic rainforest
+Brittany heathland
+Landes forest
+Massif Central
+Dolomites
+Apennines
+Po Valley
+Maremma
+Sardinia
+Corsica
+Sicily
+Balearic Islands
+Donana|coto donana
+Sierra Nevada Spain
+Picos de Europa
+Meseta
+Ebro Delta
+Albufera
+Tagus Estuary
+Douro Valley
+Azores
+Madeira
+Canary Islands
+Teide
+Atlas Mountains
+Rif
+Sahara oases
+Tassili n'Ajjer
+Hoggar
+Tibesti
+Aïr Mountains|air mountains
+Tenere
+Lake Chad
+Inner Niger Delta
+Sudd
+Nile Valley
+Ethiopian Rift
+Danakil Depression
+Bale Mountains
+Simien Mountains
+Somali Acacia-Commiphora bushland
+Amboseli
+Tsavo
+Lake Nakuru
+Rift Valley lakes
+Lake Tanganyika
+Lake Malawi
+Albertine Rift
+Virunga
+Bwindi
+Ituri Forest
+Cuvette Centrale
+Gabon rainforest
+Cross River
+Cameroon Highlands
+Mount Cameroon
+Upper Guinean forest
+Fouta Djallon
+Bijagos Islands
+Banc d'Arguin
+Sine-Saloum Delta
+Zambezi floodplain
+Barotse Floodplain
+Kafue Flats
+Luangwa Valley
+Bangweulu Swamps
+Victoria Falls
+Hwange
+Makgadikgadi Pans
+Etosha Pan
+Namib-Naukluft
+Drakensberg
+Kruger lowveld
+Maputaland
+iSimangaliso
+Knysna forest
+Agulhas Bank
+Benguela Current
+Madagascar rainforest
+Tsingy
+Seychelles
+Mauritius
+Socotra
+Arabian highlands
+Asir Mountains
+Dhofar
+Hajar Mountains
+Persian Gulf
+Mesopotamian Marshes|iraqi marshes
+Zagros
+Alborz
+Hyrcanian forest
+Caspian lowlands
+Anatolian plateau
+Taurus Mountains
+Black Sea
+Sea of Azov
+Crimean Mountains
+Carpathian forest
+Pannonian Plain
+Danube floodplain
+Biebrza Marshes
+Polesie
+Pripyat Marshes
+Valdai Hills
+Volga steppe
+Caspian Depression
+Mongolian Gobi
+Loess Plateau
+Qinling Mountains
+Hengduan Mountains
+Yunnan forests
+Xishuangbanna
+Hainan rainforest
+Yangtze floodplain
+Poyang Lake
+Dongting Lake
+Yellow Sea mudflats
+Bohai Sea
+Korean DMZ
+Japanese Alps
+Yakushima
+Shiretoko
+Ryukyu Islands
+Ogasawara Islands
+Taiwan mountains
+Philippine Sea
+South China Sea
+Andaman Sea
+Bay of Bengal
+Arabian Sea
+Mozambique Channel
+Coral Sea
+Tasman Sea
+Timor Sea
+Arafura Sea
+Java Sea
+Banda Sea
+Celebes Sea
+Sulu Sea
+Tubbataha Reef
+Apo Reef
+Palau reefs
+Chagos
+Aldabra
+Lakshadweep
+Andaman Islands
+Nicobar Islands
+Mergui Archipelago
+Komodo
+Bunaken
+Wakatobi
+Great Chagos Bank
+Red Sea coral reef
+Gulf of Aqaba
+Persian Gulf reefs
+Ningaloo
+Lord Howe reef
+Tonga trench
+Puerto Rico Trench
+Kermadec Trench
+Challenger Deep
+Mid-Atlantic Ridge
+East Pacific Rise
+Juan de Fuca Ridge
+Clarion-Clipperton Zone
+North Atlantic gyre
+North Pacific gyre
+Labrador Sea
+Grand Banks
+Norwegian Sea
+Greenland Sea
+North Sea
+Irish Sea
+Celtic Sea
+Bay of Biscay
+Mediterranean Sea
+Adriatic Sea
+Aegean Sea
+Tyrrhenian Sea
+Ligurian Sea
+Alboran Sea
+Ionian Sea
+Sea of Marmara
+Sea of Okhotsk
+Sea of Japan
+East China Sea
+Gulf of Alaska
+Salish Sea
+California Current
+Kuroshio Current
+Agulhas Current
+Canary Current
+Antarctic Circumpolar Current
+Scotia Sea
+Drake Passage
+Amundsen Sea
+Bellingshausen Sea
+Amazon River
+Orinoco Delta
+Rio Negro
+Parana Delta
+Paraná River
+Congo River
+Niger River
+Zambezi River
+Okavango River
+Mekong River
+Yangtze River
+Ganges
+Brahmaputra
+Indus River
+Irrawaddy River
+Amur
+Yenisei
+Ob River
+Lena River
+Volga River
+Danube
+Rhine
+Rhone Delta
+Loire
+Thames
+Severn
+Shannon
+Columbia River
+Colorado River
+Rio Grande
+Missouri River
+Mississippi River
+St Lawrence River
+Mackenzie River
+Yukon River
+Murray River
+Sepik River
+Lake Superior
+Lake Michigan
+Lake Huron
+Lake Erie
+Lake Ontario
+Great Lakes
+Lake Winnipeg
+Great Bear Lake
+Great Slave Lake
+Lake Tahoe
+Mono Lake
+Salton Sea
+Lake Okeechobee
+Lake Nicaragua
+Lake Maracaibo
+Lake Turkana
+Lake Naivasha
+Lake Bogoria
+Lake Natron
+Lake Manyara
+Lake Kivu
+Lake Albert
+Lake Edward
+Lake Volta
+Lake Kariba
+Lake Ladoga
+Lake Onega
+Lake Geneva
+Lake Constance
+Lake Balaton
+Lake Ohrid
+Lake Prespa
+Lake Van
+Lake Urmia
+Lake Sevan
+Lake Issyk-Kul
+Lake Balkhash
+Lake Khanka
+Lake Hovsgol
+Qinghai Lake
+Lake Inle
+Lake Toba
+Lake Biwa
+Lake Taupo
+Lake Eyre Basin
+Loch Ness
+Lough Neagh
+Lake Vostok
+Lake Malawi cichlid reefs
+Lake Tanganyika reefs
+Pantanal wetlands
+Everglades sawgrass marsh|sawgrass marsh
+Kissimmee prairie
+Okavango swamps
+Bangweulu wetlands
+Kafue wetlands
+Hula Valley
+Azraq oasis
+Siwa Oasis
+Dakhla Oasis
+Kharga Oasis
+Al-Ahsa Oasis
+Liwa Oasis
+Huacachina
+Tozeur oasis
+Ghadames oasis
+Fayum
+Qattara Depression
+Bodele Depression
+Afar Triangle
+Ennedi Plateau
+Jebel Marra
+Hadhramaut
+Wadi Rum
+Wadi Hadramaut
+Arava
+Golan Heights
+Mount Hermon
+Mount Lebanon cedar forest
+Cedars of God
+Troodos Mountains
+Mount Olympus
+Pindus Mountains
+Rila
+Pirin
+Durmitor
+Dinaric Alps
+Julian Alps
+Tatra Mountains
+Harz
+Bavarian Forest
+Bohemian Forest
+Ardennes
+Vosges
+Jura Mountains
+Camargue wetlands
+Cevennes
+Gorges du Verdon
+Sierra de Gredos
+Sierra Morena
+Cabo de Gata
+Monfrague
+Montseny
+Gran Paradiso
+Abruzzo
+Stelvio
+Sila
+Aspromonte
+Gargano
+Etna
+Vesuvius
+Stromboli
+Lake Garda
+Lake Como
+Venetian Lagoon
+Po Delta
+Hardangervidda
+Dovrefjell
+Jotunheimen
+Lofoten
+Vatnajokull
+Myvatn
+Thingvellir
+Sarek
+Abisko
+Kvarken Archipelago
+Stockholm archipelago
+Aland Islands
+Curonian Spit
+Danube Delta reed beds
+Szczecin Lagoon
+Oder Delta
+Elbe Estuary
+Wadden Sea mudflats
+Dutch polders
+Oostvaardersplassen
+Veluwe
+Hoge Veluwe
+Sologne
+Brenne
+Landes de Gascogne
+Dune of Pilat
+Mont Saint-Michel Bay
+Gower Peninsula
+Pembrokeshire Coast
+Jurassic Coast
+Lizard Peninsula
+Isles of Scilly
+Isle of Skye
+Isle of Rum
+St Kilda
+Shetland
+Orkney
+Fair Isle
+Bass Rock
+Farne Islands
+Skomer
+Lundy
+Rathlin Island
+Skellig Michael
+Wicklow Mountains
+Giant's Causeway
+Mourne Mountains
+Brecon Beacons
+Cambrian Mountains
+Pennines
+North York Moors
+Cheviot Hills
+Kielder Forest
+Forest of Dean
+Sherwood Forest
+Epping Forest
+Savernake Forest
+Wyre Forest
+Wistman's Wood
+Abernethy Forest
+Rothiemurchus
+Glen Affric
+Rannoch Moor
+Loch Lomond
+Knoydart
+Cuillin
+Ben Nevis
+Mount Snowdon
+Scafell Pike
+Box Hill
+South Downs
+North Downs
+Chilterns
+Cotswolds
+Salisbury Plain
+Breckland
+Thetford Forest
+Wicken Fen
+Minsmere
+Slimbridge
+Ribble Estuary
+Dee Estuary
+Humber Estuary
+Solway Firth
+Moray Firth
+Firth of Forth
+Strangford Lough
+Lough Erne
+Shannon Estuary
+Galway Bay
+Dingle Peninsula
+Ring of Kerry
+Killarney National Park
+Glenveagh
+Ballycroy
+Mount Kenya
+Mount Elgon
+Aberdare Range
+Mau Forest
+Kakamega Forest
+Arabuko Sokoke
+Usambara Mountains
+Eastern Arc Mountains
+Udzungwa Mountains
+Selous
+Ruaha
+Katavi
+Gombe
+Mahale
+Zanzibar
+Pemba Island
+Lamu Archipelago
+Kilwa
+Gorongosa
+Niassa
+Quirimbas
+Bazaruto
+Mana Pools
+Matobo Hills
+Chobe
+Linyanti
+Central Kalahari
+Kgalagadi
+Fish River Canyon
+Sossusvlei
+Damaraland
+Caprivi Strip
+Kaokoland
+Tsitsikamma
+Garden Route
+Cederberg
+Richtersveld
+Addo
+Hluhluwe
+Pilanesberg
+Blyde River Canyon
+Okapi Wildlife Reserve
+Salonga
+Kahuzi-Biega
+Garamba
+Odzala
+Nouabale-Ndoki
+Dzanga-Sangha
+Lope
+Loango
+Korup
+Dja
+Tai Forest
+Gola Forest
+Sapo
+Niokolo-Koba
+W National Park
+Pendjari
+Yankari
+Gashaka-Gumti
+Zakouma
+Dinder
+Awash
+Omo Valley
+Nechisar
+Kidepo
+Murchison Falls
+Queen Elizabeth National Park
+Kibale
+Nyungwe
+Akagera
+Volcanoes National Park
+Liuwa Plain
+Kafue
+South Luangwa
+Lower Zambezi
+Masoala
+Ranomafana
+Andasibe
+Isalo
+Ankarafantsika
+Berenty
+Kirindy
+Anja
+Ifaty spiny forest
+Nosy Be
+Ile Sainte-Marie
+Reunion
+Rodrigues
+Comoros
+Zanzibar coral rag forest
+Coral rag
 
 [drop]
 

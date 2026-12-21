@@ -1101,6 +1101,633 @@ Mascarpone spread
 Pimiento cheese spread
 Spinach dip in a bread bowl
 Bread bowl dip
+black cherry jam
+sour cherry jam
+redcurrant jam
+boysenberry jam
+loganberry jam
+mulberry jam
+tayberry jam
+huckleberry jam
+cranberry jam
+sea buckthorn jam
+rosehip jam
+pear jam
+apple jam
+grape jam
+concord grape jam
+guava jam
+passion fruit jam
+papaya jam
+kiwi jam
+banana jam
+orange jam
+lemon jam
+lime jam
+grapefruit jam
+blood orange jam
+tangerine jam
+kumquat jam
+yuzu jam
+date jam
+prune jam
+pepper jam
+chili jam
+red pepper jam
+onion jam
+strawberry rhubarb jam
+mixed berry jam
+four fruit jam
+summer fruit jam
+forest fruit jam
+black raspberry jam
+marionberry jam
+saskatoon jam
+greengage jam
+mirabelle jam
+nectarine jam
+melon jam
+watermelon jam
+pumpkin jam
+carrot jam
+beetroot jam
+rose jam
+lavender jam
+violet jam
+hibiscus jam
+chestnut jam
+ginger jam
+cherry plum jam
+sloe jam
+bilberry jam
+whortleberry jam
+aronia jam
+jabuticaba jam
+soursop jam
+calamansi jam
+jackfruit jam
+durian jam
+lychee jam
+persimmon jam
+pomegranate jam
+tamarind jam
+acerola jam
+cape gooseberry jam
+physalis jam
+wild strawberry jam
+golden raspberry jam
+white peach jam
+black fig jam
+green tomato jam
+seedless raspberry jam
+seedless blackberry jam
+apple jelly
+blackcurrant jelly
+rosemary jelly
+sage jelly
+thyme jelly
+port wine jelly
+champagne jelly
+red pepper jelly
+habanero jelly
+garlic jelly
+muscadine jelly
+scuppernong jelly
+prickly pear jelly
+chokecherry jelly
+beach plum jelly
+rose jelly
+lavender jelly
+strawberry jelly
+raspberry jelly
+blackberry jelly
+pomegranate jelly
+currant jelly
+rowan jelly
+sloe jelly
+dandelion jelly
+violet jelly
+honeysuckle jelly
+corn cob jelly
+cherry jelly
+plum jelly
+peach jelly
+apricot jelly
+pineapple jelly
+orange jelly
+lemon jelly
+lime jelly
+pink grapefruit marmalade
+blood orange marmalade
+three fruit marmalade
+bitter orange marmalade
+tangerine marmalade
+mandarin marmalade
+clementine marmalade
+kumquat marmalade
+yuzu marmalade
+whisky marmalade
+red onion marmalade
+lemon and lime marmalade
+orange and whisky marmalade
+shredless marmalade
+dark chunky marmalade
+clover honey
+wildflower honey
+acacia honey
+buckwheat honey
+orange blossom honey
+lavender honey
+heather honey
+eucalyptus honey
+tupelo honey
+sourwood honey
+sage honey
+thyme honey
+chestnut honey
+linden honey
+lime blossom honey
+sunflower honey
+rapeseed honey
+alfalfa honey
+avocado honey
+blueberry honey
+cranberry honey
+fireweed honey
+leatherwood honey
+jarrah honey
+kanuka honey
+rewarewa honey
+pohutukawa honey
+tualang honey
+sidr honey
+comb honey
+spiced honey
+cinnamon honey
+truffle honey
+forest honey
+pine honey
+fir honey
+rosemary honey
+meadow honey
+mountain honey
+borage honey
+cotton honey
+mesquite honey
+gallberry honey
+basswood honey
+goldenrod honey
+tasmanian leatherwood honey
+kamahi honey
+tawari honey
+sesame butter
+hemp butter
+flax butter
+chia butter
+coconut butter
+tiger nut butter
+watermelon seed butter
+pine nut butter
+chestnut butter
+soy butter
+honey roasted peanut butter
+maple peanut butter
+cinnamon raisin peanut butter
+white chocolate peanut butter
+chocolate almond butter
+vanilla almond butter
+maple almond butter
+salted caramel peanut butter
+sun dried tomato hummus
+olive hummus
+kalamata olive hummus
+lemon garlic hummus
+spicy hummus
+harissa hummus
+chipotle hummus
+sriracha hummus
+pesto hummus
+basil hummus
+cilantro lime hummus
+coriander hummus
+za atar hummus
+smoked paprika hummus
+white bean hummus
+lentil hummus
+chickpea hummus
+pea hummus
+broad bean hummus
+butternut squash hummus
+carrot and ginger hummus
+curry hummus
+mushroom hummus
+spinach hummus
+kale hummus
+artichoke hummus
+buffalo hummus
+dill pickle hummus
+everything bagel hummus
+brownie batter hummus
+snickerdoodle hummus
+cookie dough hummus
+pumpkin spice hummus
+lebanese hummus
+israeli hummus
+greek hummus
+turkish hummus
+cucumber salsa
+papaya salsa
+kiwi salsa
+cranberry salsa
+red salsa
+smoky salsa
+charred salsa
+salsa de molcajete
+salsa negra
+salsa de chile morita
+salsa de cacahuate
+salsa de aguacate
+pasilla salsa
+guajillo salsa
+ancho salsa
+arbol salsa
+serrano salsa
+jalapeno salsa
+habanero mango salsa
+pico salsa
+street taco salsa
+queso salsa salsa
+tomato and onion salsa
+bean and corn salsa
+genovese pesto
+sicilian pesto
+almond pesto
+pistachio pesto
+arugula pesto
+spinach pesto
+cilantro pesto
+mint pesto
+parsley pesto
+sage pesto
+broccoli pesto
+asparagus pesto
+pea pesto
+avocado pesto
+vegan pesto
+nettle pesto
+ramp pesto
+garlic scape pesto
+olive pesto
+artichoke pesto
+pumpkin seed pesto
+hemp seed pesto
+lemon basil pesto
+calabrian chili pesto
+date chutney
+date and tamarind chutney
+ginger chutney
+sweet mango chutney
+hot mango chutney
+lime chutney
+lemon chutney
+rhubarb chutney
+gooseberry chutney
+cranberry chutney
+pumpkin chutney
+carrot chutney
+apple and onion chutney
+red onion chutney
+spiced plum chutney
+fig and date chutney
+banana chutney
+raisin chutney
+tamarind and date chutney
+curry leaf chutney
+ridge gourd chutney
+brinjal chutney
+tomato onion chutney
+radish chutney
+cabbage chutney
+green chili chutney
+red chili chutney
+kashmiri chutney
+hari chutney
+pudina chutney
+branston chutney
+ploughmans chutney
+blueberry cream cheese
+honey cream cheese
+cinnamon cream cheese
+cinnamon raisin cream cheese
+onion and chive cream cheese
+garden vegetable cream cheese
+lox cream cheese
+everything cream cheese
+olive pimento cream cheese
+bacon cream cheese
+bacon scallion cream cheese
+sun dried tomato cream cheese
+herb cream cheese
+garlic cream cheese
+maple cream cheese
+pumpkin cream cheese
+pumpkin spice cream cheese
+salted caramel cream cheese
+chocolate cream cheese
+cherry cream cheese
+raspberry cream cheese
+peach cream cheese
+jalapeno cheddar cream cheese
+hot honey cream cheese
+dill pickle cream cheese
+buffalo cream cheese
+lox and capers cream cheese
+tofu cream cheese
+vegan cream cheese
+oat cream cheese
+almond cream cheese
+cashew cream cheese
+lemon aioli
+roasted garlic aioli
+wasabi aioli
+basil aioli
+pesto aioli
+black garlic aioli
+harissa aioli
+herb aioli
+dill aioli
+lime aioli
+avocado aioli
+curry aioli
+smoked paprika aioli
+red pepper aioli
+sun dried tomato aioli
+jalapeno aioli
+miso aioli
+gochujang aioli
+yuzu aioli
+old bay aioli
+cajun aioli
+bacon aioli
+american mustard
+honey dijon mustard
+german mustard
+bavarian mustard
+french mustard
+creole mustard
+stone ground mustard
+champagne mustard
+horseradish mustard
+tarragon mustard
+green peppercorn mustard
+cranberry mustard
+maple mustard
+sweet hot mustard
+dusseldorf mustard
+meaux mustard
+coarse grain mustard
+colmans mustard
+grey poupon mustard
+frenchs mustard
+guldens mustard
+pommery mustard
+kasundi mustard
+swedish mustard
+russian mustard
+extra strong mustard
+truffle mustard
+fig mustard
+whisky mustard
+ale mustard
+guinness mustard
+cider mustard
+tewkesbury mustardVegemite
+AussieMite
+Pic's peanut butter
+Peter Pan peanut butter
+Bonne Maman
+St Dalfour
+Hartley's
+Robertson's
+Frank Cooper's marmalade
+Duerr's
+Lotus Biscoff
+Kinder spread
+Ferrero spread
+Ovomaltine
+Nocciolata
+Pip and Nut
+Meridian
+Whole Earth
+Justin's
+Tostitos dip
+Pace salsa
+Old El Paso salsa
+Fritos bean dip
+Kraft dip
+Anchor butter
+Country Crock
+Land O'Lakes
+Becel
+Bertolli spread
+Utterly Butterly
+Clover spread
+Benecol
+Pura
+Olivani
+Duke's mayonnaise
+Heinz Sandwich Spread
+Encona
+Huy Fong
+Daddies sauce
+Henderson's Relish
+A1 sauce
+Special sauce
+Whataburger spicy ketchup
+Ranch dip
+Queso dip
+Bean and cheese dip
+Hummus bi tahini
+Bessara dip
+Foul medames
+Shakshuka dip
+Matbucha dip
+Salbitxada
+Pebre dip
+Ajilimojili
+Salsa macha dip
+Salsa de chile de arbol
+Guacamole dip
+Esquites dip
+Mexican street corn dip
+Elote spread
+Chile con queso dip
+Sikil pak
+Xnipec
+Chiltomate
+Salsa mexicana
+Salsa picante
+Salsa de tomatillo
+Salsa verde cocida
+Salsa de pina
+Chimichurri verde
+Salsa provenzal
+Salsa criolla dip
+Ají de huacatay
+Salsa de rocoto
+Ocopa dip
+Suero costeno
+Hogao dip
+Ají picante
+Salsa rosada
+Mayonesa de ajo
+Catupiry spread
+Requeijao cremoso
+Brigadeiro spread
+Manjar
+Arequipe
+Dulce de batata
+Dulce de membrillo
+Guava cheese
+Fruit cheese
+Damson cheese
+Lemon cheese spread
+Grapefruit curd
+Blood orange curd
+Gooseberry curd
+Blackcurrant curd
+Rhubarb curd
+Mango curd
+Yuzu curd
+Confiture de lait
+Stroopwafel spread
+Gingerbread spread
+Chocolate orange spread
+Mint chocolate spread
+Caramel spread
+Salted caramel spread
+Toffee spread
+Fudge spread
+Cocoa spread
+Carob spread
+Cacao spread
+Protein spread
+Chocolate peanut spread
+Coconut spread
+Date spread
+Pumpkin butter spread
+Sweet potato butter
+Honey spread
+Agave nectar
+Sorghum syrup
+Yeast extract
+Marmite XO
+Vitam R
+Cenovis spread
+Sardine paste
+Bloater paste
+Chicken and ham paste
+Fish pate
+Trout pate
+Crab pate
+Prawn pate
+Pork pate
+Country pate
+Coarse pate
+Smooth pate
+Ardennes pate spread
+Brussels pate spread
+Chickpea pate
+Bean pate
+Olive pate
+Tofu pate
+Vegan pate
+Liver sausage spread
+Teewurst spread
+Zwiebelmettwurst
+Lard spread
+Pork dripping
+Beef dripping spread
+Goose fat spread
+Duck fat spread
+Bone marrow spread
+Black garlic spread
+Beet relish
+Chow chow relish
+Hamburger relish
+Zucchini relish
+Pepper relish
+Jalapeno relish
+Tomato jam spread
+Chilli tomato jam
+Pepper jelly dip
+Hot pepper jelly dip
+Pepper jelly and cream cheese
+Jezebel sauce
+Cowboy candy
+Green goddess dressing
+Caesar dip
+Honey mustard dressing
+Ponzu sauce
+Tare
+Yakitori sauce
+Fish sauce
+Chilli crisp oil
+Laoganma chili crisp
+Sichuan chili oil
+Garlic chili oil
+Ginger scallion sauce
+Hainanese chicken rice chili sauce
+Chicken rice ginger sauce
+Hot pot dipping sauce
+Shacha sauce
+Kacang sauce
+Sambal tomat
+Nam jim gai
+Sweet chilli sauce dip
+Nuoc mam
+Tuong ot
+Mam tom
+Gochujang dip
+Wasabi dip
+Tsuyu
+Mentsuyu
+Tentsuyu dip
+Karashi mustard
+Yuzu kosho paste
+Umeboshi paste
+Ume paste
+Neri goma
+Onion raita
+Pineapple raita
+Mint yogurt dip
+Tamarind chutney dip
+Coconut chutney dip
+Tomato chutney dip
+Peanut chutney dip
+Gongura chutney
+Red chilli chutney
+Schezwan chutney
+Schezwan sauce
+Mayo dip
+Tandoori mayo
+Peri peri mayo
+Garlic aioli dip
+Mixed pickle
+Garlic pickle
+Chilli pickle
+Lemon pickle
+Amla pickle
+Gongura pickle
+Avakaya
+Brinjal pickle
+Shrimp pickle
+Prawn balchao
+Kasundi
+Ghee spread
+Malai
+Paneer spread
+Hung curd dip
 
 [drop]
 # Not a dip or spread by itself.

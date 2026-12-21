@@ -998,6 +998,354 @@ african eggplant
 garden egg
 scarlet eggplant
 ethiopian eggplant
+navel orange
+valencia orange
+blood orange
+cara cara orange
+seville orange
+jaffa orange
+hamlin orange
+moro orange
+tarocco orange
+sanguinello orange
+bergamot orange
+mandarin
+tangerine
+clementine
+satsuma
+tangelo
+minneola
+ugli fruit
+pomelo
+kumquat
+calamansi
+yuzu
+sudachi
+kabosu
+citron
+buddhas hand
+key lime
+persian lime
+kaffir lime|makrut lime
+rangpur lime
+meyer lemon
+eureka lemon
+lisbon lemon
+ponderosa lemon
+sweet lemon
+dekopon|sumo citrus
+oroblanco
+ruby red grapefruit
+star ruby grapefruit
+chinotto
+limequat
+calamondin
+cavendish banana
+gros michel banana
+lady finger banana
+red banana
+blue java banana
+manzano banana
+burro banana
+baby banana
+apple banana
+saba banana
+lakatan banana
+latundan banana
+pisang raja
+galia melon
+casaba melon
+crenshaw melon
+canary melon
+charentais melon
+santa claus melon
+piel de sapo
+winter melon
+wax gourd
+ash gourd
+bottle gourd
+snake gourd
+ivy gourd
+pointed gourd
+bitter melon|bitter gourd
+kiwano|horned melon
+cucamelon|mouse melon
+chayote
+luffa
+gherkin
+cornichon
+english cucumber
+persian cucumber
+lemon cucumber
+kirby cucumber
+armenian cucumber
+butternut squash
+acorn squash
+spaghetti squash
+delicata squash
+kabocha squash
+hubbard squash
+buttercup squash
+pattypan squash
+crookneck squash
+turban squash
+red kuri squash
+calabaza
+cinderella pumpkin
+jarrahdale pumpkin
+sugar pumpkin
+atlantic giant pumpkin
+jack be little pumpkin
+baby boo pumpkin
+long island cheese pumpkin
+musquee de provence pumpkin
+hass avocado
+fuerte avocado
+bacon avocado
+reed avocado
+pinkerton avocado
+gwen avocado
+lamb hass avocado
+zutano avocado
+choquette avocado
+hayward kiwi
+red kiwi
+maradol papaya
+solo papaya
+red lady papaya
+babaco
+mountain papaya
+strawberry guava
+lemon guava
+pink guava
+white guava
+medjool date
+deglet noor date
+barhi date
+ajwa date
+zahidi date
+halawi date
+khadrawy date
+sukkari date
+mazafati date
+pawpaw
+mayapple
+deadly nightshade berry|belladonna berry
+bittersweet berry
+lords and ladies berry
+solomons seal berry
+lily of the valley berry
+pigeonberry
+conkerberry
+desert raisin
+sugarberry
+stevens cranberry
+ben lear cranberry
+early black cranberry
+howes cranberry
+pilgrim cranberry
+crimson queen cranberry
+mullica queen cranberry
+red pearl lingonberry
+koralle lingonberry
+nova elderberry
+johns elderberry
+ranch elderberry
+bob gordon elderberry
+wyldewood elderberry
+haschberg elderberry
+samdal elderberry
+black beauty elderberry
+borealis haskap
+tundra haskap
+indigo gem haskap
+honey bee haskap
+boreal beauty haskap
+viking aronia
+nero aronia
+thiessen saskatoon
+smoky saskatoon
+northline saskatoon
+issai kiwiberry
+ananasnaya kiwiberry
+kens red kiwiberry
+black beauty mulberry
+persian mulberry
+russian mulberry
+everbearing mulberry
+weeping mulberry
+gerardi mulberry
+texas mulberry
+leikora sea buckthorn
+askola sea buckthorn
+crimson star goji
+carignan grape
+cinsault grape
+tannat grape
+mencia grape
+xinomavro grape
+lagrein grape
+teroldego grape
+corvina grape
+negroamaro grape
+fiano grape
+greco grape
+falanghina grape
+arneis grape
+cortese grape
+pecorino grape
+verdicchio grape
+torrontes grape
+marsanne grape
+roussanne grape
+picpoul grape
+aligote grape
+pinot blanc grape
+pinot meunier grape
+muller thurgau grape
+silvaner grape
+scheurebe grape
+kerner grape
+dornfelder grape
+st laurent grape
+bonarda grape
+pais grape
+baco noir grape
+marechal foch grape
+chambourcin grape
+seyval blanc grape
+vidal blanc grape
+traminette grape
+chancellor grape
+grenache blanc grape
+colombard grape
+ugni blanc grape
+macabeo grape
+xarel lo grape
+parellada grape
+monastrell grape
+graciano grape
+mazuelo grape
+bobal grape
+godello grape
+loureiro grape
+alvarinho grape
+baga grape
+tinta roriz grape
+castelao grape
+fernao pires grape
+agiorgitiko grape
+moschofilero grape
+plavac mali grape
+kadarka grape
+harslevelu grape
+welschriesling grape
+muscat blanc grape
+moscato grape
+lambrusco grape
+nerello mascalese grape
+grillo grape
+catarratto grape
+carricante grape
+schiava grape
+refosco grape
+ribolla gialla grape
+friulano grape
+malvasia grape
+sultana grape
+black corinth grape|zante currant
+red flame grape
+princess grape
+sugraone grape
+autumn crisp grape
+scarlet royal grape
+timpson grape
+allison grape
+plum tomato
+campari tomato
+kumato
+cocktail tomato
+black prince tomato
+moneymaker tomato
+ailsa craig tomato
+gardeners delight tomato
+marmande tomato
+shirley tomato
+alicante tomato
+rutgers tomato
+marglobe tomato
+arkansas traveler tomato
+pineapple tomato
+german johnson tomato
+kelloggs breakfast tomato
+pink brandywine tomato
+paul robeson tomato
+japanese black trifele tomato
+striped german tomato
+big rainbow tomato
+old german tomato
+purple calabash tomato
+rose de berne tomato
+principe borghese tomato
+sun sugar tomato
+lemon boy tomato
+jet star tomato
+fourth of july tomato
+husky cherry red tomato
+patio tomato
+rapunzel tomato
+indigo rose tomato
+datterini tomato
+pachino tomato
+piennolo tomato
+aleppo pepper
+espelette pepper
+kashmiri chili
+byadgi chili
+guntur chili
+naga viper pepper
+7 pot pepper|seven pot pepper
+dorset naga
+fatalii pepper
+madame jeanette pepper
+biquinho pepper
+charleston hot pepper
+cascabel pepper
+chilaca pepper
+chile de arbol
+sport pepper
+pepperoncini
+calabrian chili
+bishops crown pepper
+lemon drop pepper
+sugar rush peach pepper
+facing heaven pepper
+gochu pepper|korean chili
+friggitello pepper
+corno di toro pepper
+marconi pepper
+carmen pepper
+lunchbox pepper
+italian frying pepper
+tien tsin pepper
+big jim pepper
+sandia pepper
+santa fe grande pepper
+aji charapita
+aji limo
+aji panca
+aji dulce
+wiri wiri pepper
+siling labuyo
+malagueta pepper
+piri piri|peri peri
+pepper x
+komodo dragon pepper
+trinidad moruga scorpion
+black beauty eggplant
+listada de gandia eggplant
+rosa bianca eggplant
+ichiban eggplant
 
 [drop]
 # The data has these beside the berry itself, so "wild blueberry" paid 90 next to blueberry at 10. Each is a

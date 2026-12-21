@@ -1133,6 +1133,501 @@ Tau'olunga|tauolunga|tauolunga dance
 Lakalaka|lakalaka dance
 Corroboree|corroboree dance
 Fire knife dance|siva afi|fire knife
+Boston waltz
+Hesitation waltz
+Cross-step waltz
+Cumbia sonidera
+Cumbia villera
+Salsa caleña|salsa calena
+Bolero son
+Alanta
+Pilolo
+Akwaaba
+Pouncing cat
+Umlando
+Dombolo
+Zouglou
+Ziglibithy
+Isicathamiya
+Ndlamu
+Umxhentso
+Domba
+Tshikona
+Malende
+Mokorotlo
+Setapa
+Tsutsube
+Dinhe
+Jiti
+Chikokoshi
+Kalindula
+Makishi
+Nyau
+Beni
+Lizombe
+Sindimba
+Bugobogobo
+Kiduo
+Ingoma
+Umushagiriro
+Ikinimba
+Agasimbo
+Bakisimba
+Nankasa
+Runyege
+Dingi dingi
+Ekitaguriro
+Owaro
+Ohangla dance
+Benga dance
+Mutuashi
+Rumba lingala
+Kwela
+Pata pata
+Marabi
+Mbaqanga dance
+Tsaba tsaba
+American bolero
+Rumba columbia
+Comparsa
+Changüí|changui
+Nengón
+Danzonete
+Paso doble español
+Jota navarra
+Jota valenciana
+Fandanguillo
+Verdiales
+Zambra
+Zambra mora
+Garrotín
+Tanguillo
+Guajira
+Bulerías por fiesta
+Sevillanas rocieras
+Rumba gitana
+Bolero mallorquín
+Fandango de Huelva
+Xota
+Chotis madrileño
+Charrada
+Paloteo
+Danza prima
+Dance of the Seises
+Corrido dance
+Redova
+Cumbia norteña
+Huapango arribeño
+Son huasteco
+Danza de los Tlacololeros
+Danza de la pluma
+Danza de los Parachicos
+Jarana yucateca
+Chilena
+Sandunga
+Guelaguetza dance
+Danza de los diablos
+Son de la negra
+Tamborera
+Punto
+Mejorana
+Cumbia panameña
+Torrente
+Garifuna punta
+Paranda
+Sique
+Xuc
+Son guatemalteco
+Mazurca segoviana
+Toro huaco
+Danza de los Gigantones
+Jamette
+Pique
+Bruk out
+Daggering
+Dutty wine
+Tek weh yuhself
+Rocksteady dance
+Rub-a-dub
+Log on
+Pelpa
+Blazay
+Higher level
+Shake it to the max
+Zip it up
+Bounce
+Sakara
+Zouk béton
+Yanvalou
+Petwo
+Calenda
+Chica
+Bamboula
+Bomba sicá
+Seis chorreao
+Aguinaldo
+Mapeyé
+Merengue de salón
+Merengue apambichao
+Salve
+Sarandunga
+Carabiné
+Bachata urbana
+Bachata moderna
+Tarraxo
+Kilapanga
+Kazukuta
+Rebita
+Coladeira
+Batuque
+Tabanka
+Mazurka cabo-verdiana
+Vira do Minho
+Malhão
+Chula
+Fandango ribatejano
+Corridinho algarvio
+Bailinho da Madeira
+Chamarrita
+Pezinho
+Pauliteiros
+Dança dos paus
+Lundum
+Samba de roda
+Samba de partido alto
+Samba rock
+Samba funk
+Forró pé de serra
+Forró universitário
+Arrasta-pé
+Caboclinho
+Cavalo marinho
+Maracatu rural
+Coco de roda
+Lundu marajoara
+Siriá
+Cacuriá
+Tambor de crioula
+Congada
+Moçambique
+Fandango caiçara
+Chimarrita
+Vanera
+Vaneirão
+Bugio
+Chula gaúcha
+Rasguido doble
+Polca paraguaya
+Galopa
+Danza de la botella
+Kyrey
+Cueca norteña
+Bailecito
+Gato cuyano
+Zamba argentina
+Chacarera doble
+Malambo sureño
+Pericón nacional
+Media caña
+Cielito
+Firmeza
+Murga uruguaya
+Milonga candombe
+Tango de salón
+Tango canyengue
+Tango orillero
+Tango fantasía
+Tango vals
+Vals criollo
+Marinera norteña
+Marinera limeña
+Marinera puneña
+Alcatraz
+Panalivio
+Huaylarsh
+Danza de las tijeras
+Chonguinada
+Tunantada
+Diablada puneña
+Pacasa
+Sicuri dance
+Taquirari
+Chovena
+Doctorcitos
+Pujllay
+Cueca de Chile
+Trote
+Rin
+Sau sau
+Cachimbo
+Costillar
+Mazamorra
+Sajuriana
+Pequén
+Torbellino
+Guabina
+Pasillo colombiano
+Contradanza
+Cumbia colombiana
+Salsa choque
+Galerón
+Sebucán
+Calipso de El Callao
+Diablos danzantes
+Chimbánguele
+Gaita zuliana
+Sangueo
+Bomba ecuatoriana
+Yumbo
+Danzante
+Capishca
+Pasacalle
+Amorfino
+Polka criolla
+Trojak
+Chodzony
+Owczarek
+Furiant
+Skočná
+Sousedská
+Verbuňk
+Odzemok
+Čardáš
+Karička
+Botoló
+Ugrós
+Lassú
+Friss
+Swabian dance
+Bairischer
+Mühlradl
+Steirischer
+Plattler
+Bandltanz
+Siebenschritt
+Kreuzpolka
+Kegelquadrille
+Sauerländer quadrille
+Dutch dance
+Horlepiep
+Schotse driepas
+Branle des chevaux
+Bourrée à trois temps
+Sardane
+Gigue bretonne
+Laridé
+Dañs plinn
+Kost ar c'hoad
+Rond de Saint-Vincent
+Avant-deux
+Polka piquée
+Cancan français
+Quadrille réaliste
+Valse musette
+Tarantelle
+Pizzica tarantata
+Tammurriata
+Saltarello marchigiano
+Trescone
+Manfrina
+Curenta
+Ballo sardo
+Su ballu
+Ballo liscio
+Liscio
+Mazurka italiana
+Polka italiana
+Quadriglia
+Tarantella siciliana
+Tarantella calabrese
+Ballarella
+Hasaposerviko
+Kotsari
+Tik
+Serra
+Omal
+Sousta
+Maleviziotis
+Kastrinos
+Siganos
+Mpaintouska
+Gaida
+Zonaradikos
+Sta tria
+Leventikos
+Pogonisios
+Berati
+Valle e Rugovës
+Shota
+Užičko kolo
+Moravac kolo
+Čačak
+Žikino kolo
+Vranjanka
+Šopsko horo
+Dajchovo horo
+Eleno mome
+Kopanitsa
+Buchimish
+Ruchenitsa
+Pajdushko
+Kalushari
+Hora mare
+Brâul
+Bătuta
+Ardeleana
+Învârtita
+Fecioreasca
+Hora unirii
+Hora din Moldova
+Ostropăț
+Țarina
+Zhok
+Metelytsia
+Arkan
+Kolomyjka
+Hutsulka
+Hrechanyky
+Russkaya
+Yablochko
+Kalinka dance
+Kabardinka
+Yalli
+Tamzara
+Berd
+Uzundara
+Vagzali
+Tereqeme
+Acharuli
+Khevsuruli
+Mtiuluri
+Davluri
+Simd
+Lezgi dance
+Abkhazian dance
+Kaşık oyunu
+Teke zortlatması
+Mevlevi sema
+Dabkeh
+Raqs baladi
+Raqs saidi
+Hagalla
+Zar
+Shaabi dance
+Ghawazee
+Chaabi dance
+Ahwash
+Reggada
+Hadra
+Stambeli
+Allaoui
+Chaoui dance
+Khaliji
+Na'ashat
+Ardha
+Persian dance
+Raghs-e-Irani
+Dilan
+Chopi
+Halparke
+Khattak dance
+Luddi
+Jhumar
+Sammi
+Jindua
+Malwai giddha
+Jago
+Kikli
+Dhamaal
+Padhar
+Tippani
+Hudo
+Chari dance
+Gair
+Kachchhi ghodi
+Terah taali
+Chakri
+Dindi
+Fugdi
+Dekhni
+Dhangar dance
+Tarpa
+Gondhal
+Veeragase
+Kamsale
+Bhootha kola
+Huttari
+Ottamthullal
+Thiruvathirakali
+Margamkali
+Padayani
+Kolkali
+Perini
+Lambadi
+Bonalu
+Kummi
+Kavadi attam
+Oyilattam
+Poikkal kudhirai
+Devarattam
+Purulia chhau
+Seraikela chhau
+Mayurbhanj chhau
+Dalkhai
+Ghumura
+Jhumur
+Ojapali
+Deodhani
+Pung cholom
+Lai haraoba
+Wangala
+Nongkrem
+Shad suk mynsiem
+Chalo loku
+Bardo chham
+Losar dance
+Yak chham
+Jabro
+Chhapeli
+Jhora
+Chholiya
+Langvir nritya
+Jawara
+Panthi
+Karma dance
+Saila
+Paika
+Domkach
+Jat-jatin
+Charkula
+Mujra
+Pantheru
+Naiyandi
+Udekki
+Kolam dance
+Sokari
+Ruhunu dance
+Maruni
+Jhyaure
+Sakela
+Dhan nach
+Tamang selo
+Lakhe dance
+Charya nritya
+Black hat dance
+Drametse ngacham
+Zhungdra
+Boedra
+Bielgee
+Tsam dance
+Kara jorga
+Kazakh dance
+Kyrgyz dance
+Uzbek dance
+Andijan polka
+Tajik dance
+Turkmen dance
+Kushtdepdi
 
 [drop]
 # ---- wrong spellings

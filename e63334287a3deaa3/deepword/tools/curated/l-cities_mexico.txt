@@ -342,6 +342,854 @@ Xochicalco
 Tlatelolco
 Zempoala|cempoala
 Paquimé
+Asientos
+Cosío
+San José de Gracia
+Tepezalá
+El Sauzal
+Vizcaíno
+Comondú
+Bahía Tortugas
+Puerto Adolfo López Mateos
+El Triunfo
+Miraflores
+La Ribera
+Cabo Pulmo
+Candelaria
+Hopelchén
+Palizada
+Tenabo
+Seybaplaya
+Pomuch
+Bolonchén
+Amatenango del Valle
+Chenalhó
+Chilón
+Copainalá
+Huehuetán
+Huixtán
+Ixtapa Chiapas
+Jiquipilas
+Juárez Chiapas
+La Concordia
+La Independencia
+La Trinitaria
+Larráinzar
+Mazatán
+Oxchuc
+Pantelhó
+Reforma Chiapas
+Salto de Agua
+San Fernando Chiapas
+Sitalá
+Socoltenango
+Tapilula
+Tenejapa
+Tila
+Tonalá Chiapas
+Tumbalá
+Tuzantán
+Tzimol
+Unión Juárez
+Villa Comaltitlán
+Benemérito de las Américas
+Marqués de Comillas
+Ciudad Hidalgo Chiapas
+Puerto Madero
+Puerto Arista
+Paredón
+Bachíniva
+Balleza
+Buenaventura
+Carichí
+Coyame
+Cusihuiriachi
+Gómez Farías
+Gran Morelos
+Guadalupe y Calvo
+Guazapares
+Guerrero
+Janos
+Julimes
+López
+Matachí
+Moris
+Namiquipa
+Nonoava
+Ocampo
+Praxedis G. Guerrero
+Riva Palacio
+Rosales
+Santa Bárbara
+Satevó
+Temósachi
+Uruachi
+Valle de Zaragoza
+Ascensión Chihuahua
+Ciudad Jiménez
+Colonia Juárez
+Colonia Dublán
+El Sueco
+Candela
+Frontera Coahuila
+General Cepeda
+Hidalgo Coahuila
+Jiménez Coahuila
+Juárez Coahuila
+Lamadrid
+Matamoros Coahuila
+Morelos Coahuila
+Nadadores
+Ocampo Coahuila
+Progreso Coahuila
+Sacramento
+San Juan de Sabinas
+Sierra Mojada
+Viesca
+Zaragoza Coahuila
+Allende Coahuila
+Cuatro Ciénegas
+Ixtlahuacán
+Minatitlán Colima
+Cuauhtémoc Colima
+Benito Juárez CDMX
+Cuauhtémoc CDMX
+Gustavo A. Madero
+Venustiano Carranza CDMX
+Canelas
+Coneto de Comonfort
+Cuencamé
+El Oro Durango
+Guadalupe Victoria Durango
+Hidalgo Durango
+Indé
+Lerdo Durango
+Mezquital
+Nazas
+Pánuco de Coronado
+Peñón Blanco
+Poanas
+Pueblo Nuevo Durango
+Rodeo
+San Dimas
+San Juan del Río Durango
+Santa Clara
+Tepehuanes
+Tlahualilo
+Topia
+El Salto Durango
+Atarjea
+Coroneo
+Doctor Mora
+Huanímaro
+Ocampo Guanajuato
+Pueblo Nuevo Guanajuato
+San Diego de la Unión
+San Felipe Guanajuato
+Santa Catarina Guanajuato
+Santiago Maravatío
+Tarandacuao
+Tierra Blanca Guanajuato
+Victoria Guanajuato
+Xichú
+Ahuacuotzingo
+Alcozauca
+Apaxtla
+Atenango del Río
+Atlixtac
+Azoyú
+Buenavista de Cuéllar
+Coahuayutla
+Cocula Guerrero
+Copala
+Copalillo
+Coyuca de Catalán
+Cutzamala de Pinzón
+Huamuxtitlán
+Igualapa
+Juan R. Escudero
+La Unión
+Leonardo Bravo
+Malinaltepec
+Marquelia
+Metlatónoc
+Olinalá
+Pilcaya
+Quechultenango
+San Luis Acatlán
+San Marcos Guerrero
+San Miguel Totolapan
+Tepecoacuilco
+Tetipac
+Tlacoachistlahuaca
+Tlalchapa
+Tlapehuala
+Xochihuehuetlán
+Zapotitlán Tablas
+Zihuatanejo de Azueta
+Zirándaro
+Acatlán Hidalgo
+Acaxochitlán
+Actopan Hidalgo
+Ajacuba
+Alfajayucan
+Atitalaquia
+Atotonilco de Tula
+Atotonilco el Grande
+Calnali
+Cardonal
+Chapulhuacán
+El Arenal Hidalgo
+Emiliano Zapata Hidalgo
+Epazoyucan
+Francisco I. Madero Hidalgo
+Huichapan
+Jacala
+Metztitlán
+Mineral de la Reforma
+Molango
+Nopala
+Omitlán
+San Felipe Orizatlán
+Singuilucan
+Tasquillo
+Tecozautla
+Tenango de Doria
+Tetepango
+Tezontepec de Aldama
+Tlahuelilpan
+Tlanalapan
+Tlanchinol
+Tolcayuca
+Villa de Tezontepec
+Zapotlán de Juárez
+Zempoala Hidalgo
+Amacueca
+Atemajac de Brizuela
+Atengo
+Atenguillo
+Atoyac Jalisco
+Ayutla Jalisco
+Bolaños
+Cabo Corrientes
+Cañadas de Obregón
+Chimaltitán
+Chiquilistlán
+Concepción de Buenos Aires
+Cuautitlán de García Barragán
+Cuquío
+Ejutla
+El Limón
+Gómez Farías Jalisco
+Guachinango
+Hostotipaquillo
+Huejúcar
+Huejuquilla el Alto
+Ixtlahuacán de los Membrillos
+Ixtlahuacán del Río
+Jesús María Jalisco
+Jilotlán de los Dolores
+Juanacatlán
+Juchitlán
+La Huerta
+La Manzanilla de la Paz
+Magdalena Jalisco
+Mexticacán
+Mezquitic
+Mixtlán
+Ojuelos
+Pihuamo
+Quitupan
+San Cristóbal de la Barranca
+San Diego de Alejandría
+San Ignacio Cerro Gordo
+San Juanito de Escobedo
+San Martín de Bolaños
+San Martín Hidalgo
+Santa María de los Ángeles
+Techaluta
+Tecolotlán
+Tenamaxtlán
+Teocuitatlán de Corona
+Teuchitlán
+Tolimán
+Tonaya
+Tonila
+Totatiche
+Tuxcacuesco
+Tuxcueca
+Tuxpan Jalisco
+Unión de San Antonio
+Valle de Juárez
+Villa Guerrero
+Villa Purificación
+Zapotitlán de Vadillo
+Acambay
+Acolman
+Aculco
+Almoloya de Juárez
+Almoloya del Río
+Amanalco
+Amatepec
+Axapusco
+Ayapango
+Chapa de Mota
+Chapultepec
+Cocotitlán
+Donato Guerra
+Ecatzingo
+Hueypoxtla
+Isidro Fabela
+Ixtapan del Oro
+Jilotzingo
+Jiquipilco
+Jocotitlán
+Joquicingo
+La Paz Estado de México
+Luvianos
+Mexicaltzingo
+Morelos Estado de México
+Nopaltepec
+Ocuilan
+Otzolotepec
+Otzoloapan
+Polotitlán
+Rayón
+San Felipe del Progreso
+San José del Rincón
+San Simón de Guerrero
+Santo Tomás de los Plátanos
+Soyaniquilpan
+Sultepec
+Temamatla
+Temascalapa
+Temascaltepec
+Temoaya
+Tenango del Aire
+Tepetlaoxtoc
+Texcaltitlán
+Texcalyacac
+Timilpan
+Tlatlaya
+Tonanitla
+Villa de Allende
+Villa del Carbón
+Villa Guerrero Estado de México
+Villa Victoria
+Zacazonapan
+Zacualpan
+Zumpahuacán
+Acuitzio
+Álvaro Obregón Michoacán
+Angamacutiro
+Aporo
+Aquila
+Arteaga Michoacán
+Briseñas
+Buenavista Michoacán
+Carácuaro
+Charapan
+Charo
+Chavinda
+Chilchota
+Chinicuila
+Chucándiro
+Churintzio
+Churumuco
+Coahuayana
+Coeneo
+Cojumatlán
+Contepec
+Copándaro
+Ecuandureo
+Epitacio Huerta
+Erongarícuaro
+Gabriel Zamora
+Hidalgo Michoacán
+Huandacareo
+Huaniqueo
+Huiramba
+Indaparapeo
+Irimbo
+Jiménez Michoacán
+José Sixto Verduzco
+Juárez Michoacán
+Jungapeo
+Lagunillas
+Madero
+Marcos Castellanos
+Lázaro Cárdenas Michoacán
+Múgica
+Nocupétaro
+Nuevo Parangaricutiro
+Nuevo Urecho
+Numarán
+Ocampo Michoacán
+Panindícuaro
+Parácuaro
+Penjamillo
+Queréndaro
+Santa Ana Maya
+Salvador Escalante
+Senguio
+Susupuato
+Tanhuato
+Taretan
+Tarímbaro
+Tingambato
+Tingüindín
+Tiquicheo
+Tlazazalca
+Tocumbo
+Tumbiscatío
+Turicato
+Tuxpan Michoacán
+Tzitzio
+Venustiano Carranza Michoacán
+Villamar
+Zináparo
+Ziracuaretiro
+Amacuzac
+Atlatlahucan
+Ayala
+Coatlán del Río
+Emiliano Zapata Morelos
+Huitzilac
+Jantetelco
+Jonacatepec
+Mazatepec
+Miacatlán
+Ocuituco
+Temoac
+Tetecala
+Tlalnepantla Morelos
+Totolapan
+Zacualpan de Amilpas
+Ahuacatlán
+Amatlán de Cañas
+Bahía de Banderas
+Huajicori
+Jala
+La Yesca
+Rosamorada
+San Pedro Lagunillas
+Santa María del Oro
+Tuxpan Nayarit
+Del Nayar
+Jesús María Nayarit
+Agualeguas
+Aramberri
+Bustamante
+Cerralvo
+China
+Doctor Coss
+Doctor González
+General Bravo
+General Terán
+General Treviño
+General Zaragoza
+General Zuazua
+Galeana Nuevo León
+García
+Hidalgo Nuevo León
+Higueras
+Hualahuises
+Juárez Nuevo León
+Lampazos
+Los Aldamas
+Los Herreras
+Los Ramones
+Marín
+Melchor Ocampo Nuevo León
+Mier y Noriega
+Mina
+Parás
+Pesquería
+Salinas Victoria
+Santiago Nuevo León
+Vallecillo
+Villaldama
+Allende Nuevo León
+Ejutla de Crespo
+Santa Lucía del Camino
+San Pedro Mixtepec
+Teposcolula
+Coixtlahuaca
+Juxtlahuaca
+Silacayoapam
+Tamazulápam
+Etla
+El Espinal
+Santo Domingo Ingenio
+Niltepec
+Zanatepec
+Jalapa de Díaz
+Teotitlán de Flores Magón
+Cuicatlán
+Sola de Vega
+Yanhuitlán
+Río Grande Oaxaca
+Chietla
+Oriental
+Palmar de Bravo
+San Pedro Cholula
+Tepexi de Rodríguez
+Tetela de Ocampo
+Tlachichuca
+Arroyo Seco
+Colón
+Huimilpan
+Landa de Matamoros
+Pedro Escobedo
+Peñamiller
+San Joaquín
+Tolimán Querétaro
+Lázaro Cárdenas Quintana Roo
+Othón P. Blanco
+Kantunilkín
+Leona Vicario
+Chiquilá
+Xcaret
+Xpu-Ha
+Chemuyil
+Ahualulco San Luis Potosí
+Alaquines
+Armadillo de los Infante
+Cárdenas San Luis Potosí
+Catorce
+Cerro de San Pedro
+Coxcatlán
+Guadalcázar
+Huehuetlán
+Lagunillas San Luis Potosí
+Mexquitic de Carmona
+Moctezuma
+Rayón San Luis Potosí
+San Antonio San Luis Potosí
+San Ciro de Acosta
+San Martín Chalchicuautla
+San Nicolás Tolentino
+San Vicente Tancuayalab
+Santa Catarina San Luis Potosí
+Tamasopo
+Tampacán
+Tampamolón
+Tancanhuitz
+Tanlajás
+Tierra Nueva
+Vanegas
+Venado
+Villa de Arista
+Villa de Arriaga
+Villa de Guadalupe
+Villa de la Paz
+Villa de Ramos
+Villa Hidalgo San Luis Potosí
+Zaragoza San Luis Potosí
+Angostura
+Choix
+Concordia Sinaloa
+Elota
+Salvador Alvarado
+San Ignacio Sinaloa
+Sinaloa de Leyva
+Costa Rica Sinaloa
+Villa Juárez Sinaloa
+Aconchi
+Altar
+Arivechi
+Átil
+Bácum
+Bacoachi
+Bacadéhuachi
+Banámichi
+Baviácora
+Bavispe
+Benjamín Hill
+Carbó
+Cucurpe
+Cumpas
+Divisaderos
+Etchojoa
+Granados
+Huachinera
+Huásabas
+Huépac
+Imuris
+La Colorada
+Mazatán Sonora
+Moctezuma Sonora
+Nácori Chico
+Opodepe
+Oquitoa
+Pitiquito
+Quiriego
+Rayón Sonora
+Rosario Sonora
+Sahuaripa
+San Felipe de Jesús
+San Ignacio Río Muerto
+San Javier
+San Miguel de Horcasitas
+San Pedro de la Cueva
+Santa Cruz Sonora
+Sáric
+Soyopa
+Suaqui Grande
+Tepache
+Trincheras
+Tubutama
+Villa Hidalgo Sonora
+Villa Pesqueira
+Yécora
+General Plutarco Elías Calles
+Benito Juárez Sonora
+Esperanza Sonora
+San Carlos Sonora
+Cárdenas Tabasco
+Centla
+Centro
+Emiliano Zapata Tabasco
+Jonuta
+Tacotalpa
+Frontera Tabasco
+Abasolo Tamaulipas
+Aldama Tamaulipas
+Antiguo Morelos
+Burgos
+Bustamante Tamaulipas
+Camargo Tamaulipas
+Casas
+Cruillas
+Gómez Farías Tamaulipas
+González Tamaulipas
+Güémez
+Guerrero Tamaulipas
+Hidalgo Tamaulipas
+Jaumave
+Jiménez Tamaulipas
+Llera
+Mainero
+Méndez
+Mier
+Miquihuana
+Nuevo Morelos
+Ocampo Tamaulipas
+Padilla
+Palmillas
+San Fernando Tamaulipas
+San Nicolás Tamaulipas
+Tula Tamaulipas
+Victoria
+Villagrán Tamaulipas
+Xicoténcatl
+Acuamanala
+Amaxac de Guerrero
+Apetatitlán
+Atlangatepec
+Atltzayanca
+Benito Juárez Tlaxcala
+Contla de Juan Cuamatzi
+Cuapiaxtla
+Cuaxomulco
+El Carmen Tequexquitla
+Emiliano Zapata Tlaxcala
+Españita
+Hueyotlipan
+Ixtacuixtla
+Ixtenco
+Lázaro Cárdenas Tlaxcala
+Mazatecochco
+Muñoz de Domingo Arenas
+Natívitas
+Panotla
+Papalotla de Xicohténcatl
+Sanctórum de Lázaro Cárdenas
+Tenancingo Tlaxcala
+Tepetitla de Lardizábal
+Terrenate
+Tetla de la Solidaridad
+Tetlatlahuca
+Tocatlán
+Totolac
+Tzompantepec
+Xaltocan
+Yauhquemehcan
+Acultzingo
+Amatlán de los Reyes
+Atoyac Veracruz
+Atzalan
+Calcahualco
+Carrillo Puerto Veracruz
+Cazones de Herrera
+Chicontepec
+Chinameca
+Chontla
+Comapa
+Cosautlán
+Cotaxtla
+Emiliano Zapata Veracruz
+Espinal
+Hidalgotitlán
+Huayacocotla
+Hueyapan de Ocampo
+Ignacio de la Llave
+Ixhuatlán del Café
+Jamapa
+Jesús Carranza
+Juchique de Ferrer
+Las Vigas de Ramírez
+Manlio Fabio Altamirano
+Mariano Escobedo
+Medellín de Bravo
+Moloacán
+Nautla
+Nogales Veracruz
+Omealca
+Otatitlán
+Ozuluama
+Pajapan
+Paso de Ovejas
+Playa Vicente
+Puente Nacional
+Rafael Delgado
+Saltabarranca
+San Andrés Tenejapan
+San Juan Evangelista
+San Rafael Veracruz
+Soconusco
+Soteapan
+Tamiahua
+Tampico Alto
+Tenampa
+Teocelo
+Tepetzintla
+Tequila Veracruz
+Texistepec
+Tezonapa
+Tlacojalpan
+Tlalixcoyan
+Tlalnelhuayocan
+Úrsulo Galván
+Vega de Alatorre
+Villa Aldama
+Yanga
+Yecuatla
+Zongolica
+Zontecomatlán
+Abalá
+Baca
+Buctzotz
+Cacalchén
+Calotmul
+Cansahcab
+Cantamayec
+Cenotillo
+Chacsinkín
+Chankom
+Chapab
+Chichimilá
+Chikindzonot
+Chocholá
+Chumayel
+Conkal
+Cuncunul
+Cuzamá
+Dzan
+Dzemul
+Dzidzantún
+Dzilam de Bravo
+Dzilam González
+Dzitás
+Halachó
+Hocabá
+Hoctún
+Homún
+Huhí
+Ixil
+Kantunil
+Kaua
+Kinchil
+Kopomá
+Mama
+Maní
+Mocochá
+Muxupip
+Opichén
+Panabá
+Quintana Roo Yucatán
+Sacalum
+Samahil
+San Felipe Yucatán
+Santa Elena
+Seyé
+Sinanché
+Sotuta
+Sucilá
+Sudzal
+Suma
+Tahdziú
+Tahmek
+Teabo
+Tecoh
+Tekal de Venegas
+Tekantó
+Tekit
+Tekom
+Telchac Pueblo
+Telchac Puerto
+Temax
+Temozón
+Tepakán
+Tetiz
+Teya
+Timucuy
+Tinum
+Tixcacalcupul
+Tixméhuac
+Tixpéhual
+Tunkás
+Tzucacab
+Uayma
+Ucú
+Xocchel
+Yaxcabá
+Yaxkukul
+Yobaín
+Apulco
+Atolinga
+Benito Juárez Zacatecas
+Cañitas de Felipe Pescador
+Chalchihuites
+Cuauhtémoc Zacatecas
+El Plateado de Joaquín Amaro
+El Salvador
+Genaro Codina
+General Enrique Estrada
+General Francisco R. Murguía
+General Pánfilo Natera
+Guadalupe Zacatecas
+Huanusco
+Jiménez del Teul
+Juan Aldama Zacatecas
+Loreto Zacatecas
+Melchor Ocampo Zacatecas
+Mezquital del Oro
+Momax
+Morelos Zacatecas
+Noria de Ángeles
+Pánuco Zacatecas
+Santa María de la Paz
+Susticacán
+Tabasco Zacatecas
+Tepechitlán
+Tepetongo
+Trinidad García de la Cadena
+Vetagrande
+Villa de Cos
+Villa García
+Villa González Ortega
+Villa Hidalgo Zacatecas
 
 [drop]
 # Not towns: a prison, an industrial estate and housing estates that the data counted as places.

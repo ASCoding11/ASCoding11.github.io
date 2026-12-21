@@ -473,3 +473,330 @@ onset
 rhyme
 coda
 nucleus
+Adposition
+Postposition
+Circumposition
+Ambitransitive verb
+Anticausative
+Antipassive
+Applicative
+Attributive
+Auxiliary
+Benefactive
+Classifier
+Measure word
+Proclitic
+Enclitic
+Complementizer
+Deictic
+Dative shift
+Deponent verb
+Determiner phrase
+Diminutive
+Augmentative
+Gapping
+Sluicing
+VP ellipsis|verb phrase ellipsis
+Extraposition
+Fronting
+Topicalization
+Raising
+Control verb
+Honorific
+Impersonal verb
+Impersonal passive
+Labile verb
+Light verb
+Serial verb
+Nominalizer
+Null subject
+Pro-drop
+Object marker
+Oblique
+Perfect participle
+Passive participle
+Conditional perfect
+Historic present|historical present
+Narrative present
+Perfect aspect
+Progressive aspect
+Continuous aspect
+Prospective aspect
+Simple aspect
+Perfect progressive
+Quotative
+Relativizer
+Resumptive pronoun
+Small clause
+Subordinator
+Coordinator
+Subjunctive mood
+Past subjunctive
+Present subjunctive
+Telicity|telic
+Atelic
+Unaccusative verb
+Unergative verb
+Verbal adjective
+Wh-movement
+X-bar theory
+Zero morpheme
+Zero copula
+Ablative absolute
+Accusative and infinitive
+Sociative case
+Translative case
+Abessive case
+Terminative case
+Causal case
+Temporal case
+Delative case
+Sublative case
+Superessive case
+Perlative case
+Prolative case
+Equative case
+Vialis
+Trial number
+Near future
+Immediate future
+Going-to future
+Interrobang
+Guillemets
+Inverted commas
+Speech marks
+Quote marks
+Curly braces
+Angle brackets
+Solidus
+Virgule
+Diacritic
+Accent mark
+Being verb
+Catenative verb
+Causative verb
+Defective verb
+Factitive verb
+Inchoative verb
+Reciprocal verb
+Separable verb
+Inseparable verb
+Mixed verb
+Primary auxiliary
+Performative verb
+Reporting verb
+Verb of perception
+Motion verb
+Denominal verb
+Delexical verb
+Multi-word verb
+Verb particle
+Verb complement
+Verb tense
+Verb mood
+Verb aspect
+Verb stem
+Plurale tantum
+Singulare tantum
+Agent noun
+Deverbal noun
+Epicene noun
+Noun modifier
+Noun class
+Material noun
+Zero plural
+Foreign plural
+Participial adjective
+Absolute adjective
+Gradable adjective
+Non-gradable adjective
+Classifying adjective
+Qualitative adjective
+Limiting adjective
+Descriptive adjective
+Indefinite adjective
+Numeral adjective
+Quantitative adjective
+Distributive adjective
+Postpositive adjective
+Matrix clause
+Embedded clause
+Coordinate clause
+Finite clause
+Non-finite clause
+Verbless clause
+Comparative clause
+Content clause
+Reduced relative clause
+Participle clause
+Infinitive clause
+That clause
+Wh clause
+Concessive clause
+Causal clause
+Purpose clause
+Result clause
+Temporal clause
+Periodic sentence
+Loose sentence
+Balanced sentence
+Cumulative sentence
+Kernel sentence
+Major sentence
+Elliptical sentence
+Sentence type
+Sentence structure
+Sentence combining
+FANBOYS
+Transition word
+Sentence opener
+Correlative
+Possessive genitive
+Saxon genitive
+Double genitive
+Partitive genitive
+Phrase structure rule
+Deep structure
+Surface structure
+Binding theory
+C-command
+Specifier
+Merge
+Minimalist program
+Grammatical subject
+Logical subject
+Anticipatory it|preparatory it
+Agent phrase
+Pleonasm
+Tautology
+Zeugma
+Syllepsis
+Hendiadys
+Anacoluthon
+Hyperbaton
+Asyndeton
+Polysyndeton
+Apposition
+Parataxis
+Hypotaxis
+Enallage
+Solecism
+Hypercorrection
+Faulty comparison
+Double comparative
+Double superlative
+Greengrocer's apostrophe
+Misplaced apostrophe
+Pronoun case
+Pronoun reference
+Vague pronoun
+Pronoun shift
+Shift in tense
+Emphatic pronoun|intensive pronoun
+Relative adverb
+Interrogative adverb
+Distributive pronoun
+Indefinite determiner
+Possessive apostrophe
+Contraction apostrophe
+Present simple
+Past simple
+Future simple
+Will future
+Used to
+Defining clause
+Clause of purpose
+Correlative pair
+Sentence adverbial
+Disjunct
+Conjunct
+Subjunct
+Postmodification
+Premodification
+Determinative
+Central determiner
+Postdeterminer
+Article usage
+Zero conditional sentence
+Habitual aspect
+Gnomic aspect
+Gnomic present
+Performative
+Speech act
+Illocution
+Ellipsis of subject
+Imperative mood
+Indicative mood
+Infinitive marker
+Split verb
+Compound tense
+Simple tense
+Perfect infinitive
+Passive infinitive
+Progressive infinitive
+Gerund-participle
+Verbal phrase
+Participial construction
+Absolute construction
+Nominative absolute
+Hanging participle
+Unattached participle
+Noun string
+Stacked nouns
+Plural form
+Singular form
+Comparative form
+Superlative form
+Base adjective
+Irregular adjective
+Irregular adverb
+Quantifier phrase
+Negative polarity item
+Polarity
+Negator
+Negative concord
+Tag
+Echo question
+Alternative question
+Polar question
+Content question
+Clausal complement
+Verb argument
+Object of a preposition|object of the preposition
+Retained object
+Cognate object
+Dative case
+Subject case
+Object case
+Nominative case
+Accusative case
+Genitive case
+Vocative case
+Ablative case
+Mood of the verb
+Tense marker
+Aspect marker
+Agreement marker
+Plural marker
+Case marker
+Inflectional affix
+Derivational affix
+Suffixation
+Prefixation
+Affixation
+Root morpheme
+Lexical morpheme
+Grammatical morpheme
+Functional morpheme
+Portmanteau morpheme
+Cranberry morpheme
+Free variation
+Syllable boundary
+Morpheme boundary
+Word boundary
+Orthography
+Spelling rule
+I before E
+Doubling rule
+Drop the e rule
+Y to i rule

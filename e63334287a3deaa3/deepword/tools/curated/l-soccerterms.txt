@@ -1359,3 +1359,642 @@ Sunday league|pub league
 Grassroots|grass roots
 Jumpers for goalposts
 Olimpico|olympic goal|gol olimpico|olympico
+Penalty area
+Halfway
+Technical zone
+Bench area
+Substitutes bench
+Away dugout
+Home dugout
+Mixed zone
+Press box
+Directors' box
+Gantry
+Camera gantry
+Pitchside
+Advertising hoardings
+LED boards
+Hoardings
+Perimeter boards
+Running track
+Athletics track
+All-seater stadium
+Safe standing
+Standing terrace
+Family stand
+Main stand
+North stand
+South stand
+East stand
+West stand
+Away section
+Stewarding
+Police escort
+Matchday police
+Restart of play
+Centre kick
+Ceremonial kick-off
+Handshake line
+Walkouts
+Player escorts
+Line-up photo
+Team photo
+Huddle
+Team huddle
+Pre-match warm-up
+Post-match interview
+Flash interview
+Managers' press conference
+Pre-match press conference
+Bench strength
+Squad rotation
+Squad depth
+Number seven
+Number four
+Number five
+Number three
+Number one
+Number eleven
+Pivot
+Double pivot
+Single pivot
+Zone 14
+Between the lines
+Pockets of space
+Third man
+Third man combination
+One-two pass
+Knock-on
+Back to goal
+Facing goal
+Turn
+Half-turn
+Receiving on the half-turn
+Body shape
+Open body shape
+Scanning
+Check your shoulder
+Shoulder check
+Call for the ball
+Keeper's ball
+Hold the line
+Compactness
+Defensive shape
+Out of possession
+In possession
+Rest defence
+Rest defense
+High pressing
+Press triggers
+Pressing trigger
+Man-to-man marking
+Tight marking
+Goal-side
+Ball-side
+Show him inside
+Show him outside
+Jockeying
+Jockey
+Stay on your feet
+Covering defender
+Last defender
+Second-last defender
+Flagging
+Raised flag
+Assistant referee
+Referee's assistant
+VAR room
+AVAR
+Stockley Park
+Review area
+Referee review area
+TV signal
+Pitchside monitor
+Clear and obvious error
+Subjective decision
+Factual decision
+Check complete
+Goal confirmed
+Goal disallowed
+Offside goal
+Goal stands
+Goal given
+Goal line decision
+Goal decision system
+Ball-tracking
+Connected ball
+Semi-automated offside technology
+Toe offside
+Armpit offside
+Marginal offside
+Benefit of the doubt
+Interfering with play
+Passive offside
+Interfering with an opponent
+Gaining an advantage
+Deliberate play
+Rebound offside
+Referee's decision
+Full-time whistle
+Blow the whistle
+Advantage played
+Ten yards
+Ten paces
+Retake
+Penalty retake
+Encroachment on penalty
+Goalkeeper off line
+Off his line
+On his line
+Line keeper
+Shot stopping
+Fingertip save
+Tipped over
+Tipped onto the post
+Tip-over
+Point-blank save
+Double save
+Triple save
+Star jump
+Smother
+Dive at feet
+Block save
+K-barrier
+Kick save
+Leg save
+Foot save
+Strong wrist
+Strong hand
+Low dive
+Full stretch
+Full-length dive
+Top corner save
+Catching
+Claiming crosses
+Coming for crosses
+High ball
+Flap
+Fumble
+Spill
+Goalkeeper error
+Clanger
+Rush out
+Sweeping keeper
+Goal kick short
+Building from the back
+Goal kick routine
+Kick out
+Side volley kick
+Throw out
+Overarm throw
+Underarm roll
+Six-second rule
+Eight-second rule
+Pick-up rule
+Keeper handled
+Indirect free kick in box
+Goalie jersey
+Keeper kit
+Penalty taker
+Set-piece taker
+Dead-ball specialist
+Free-kick specialist
+Corner taker
+Long throw specialist
+Spot-kick specialist
+Penalty specialist
+Manager's dugout
+Fourth official's board
+Board up
+Added time board
+Stoppage-time board
+Added on
+Minutes added
+Squeaky-bum
+Bus parked
+Anti-football
+Negative football
+Long-ball merchant
+Route one football
+Direct football
+Direct play
+Possession-based
+Positional play
+Juego de posición
+Vertical football
+Verticality
+Heavy metal football
+Total football philosophy
+Garra charrúa
+Joga bonito
+Ginga
+Jogo bonito
+Futebol
+Pelada
+Caño
+Caneta
+Rolinha
+Lençol
+Chapéu
+Carrilero derecho
+Inside left
+Inside right
+Half-back line
+Right half
+Left half
+Wingback system
+Back three system
+Back four line
+Flat midfield
+Midfield three
+Midfield two
+Christmas tree formation
+3-5-1-1
+4-3-1-2
+3-1-4-2
+5-2-3
+3-3-4
+4-6-0
+Pyramid formation
+MM formation
+Metodo
+Verrou
+Bolt system
+Libero system
+Inverted wingback
+Hybrid fullback
+Box midfield
+Box midfielder
+Number 10 role
+Deep-lying forward
+Pressing forward
+Advanced playmaker
+Ball-playing defender
+Ball-playing centre-back
+No-nonsense defender
+Stopper centre-back
+Cover defender
+Libero defender
+Water carrier
+Engine room
+Midfield general
+Midfield maestro
+Orchestrator
+Mezzala role
+Wide playmaker
+Inside forward role
+Inverted winger role
+Raumdeuter role
+Segundo volante
+Shuttler
+Ball winner
+Ball-winning midfielder
+Enforcer
+Hard man
+Hatchet man
+Destroyer midfielder
+Workhorse
+Game changer
+Talisman
+Marquee player
+Franchise player
+Golden generation
+Academy product
+Homegrown
+Club legend
+Cult hero
+Transfer flop
+Panic buy
+Statement signing
+Galacticos policy
+Scouting report
+Scouting network
+Trialist
+Youth trial
+Academy trial
+Youth contract
+Professional contract
+Pre-contract
+Bosman ruling
+Bosman free
+Loan with option to buy
+Obligation to buy
+Loan fee
+Swap deal
+Player exchange
+Sell-on fee
+Add-ons
+Performance-related add-ons
+Agent fee
+Fly in for medical
+Shirt presentation
+Squad registration
+Registration deadline
+Work permit
+Homegrown rule
+Foreign player quota
+Salary cap
+Wage bill
+Transfer embargo
+Transfer ban
+Points deduction penalty
+Financial fair play rules
+Profit and sustainability rules
+Squad cost ratio
+Fit and proper person test
+Supporters' trust
+Fan ownership
+50+1 rule
+Community club
+Phoenix club
+Nonleague club
+Football pyramid
+English football pyramid
+First division
+Second division
+Third division
+Top flight
+Top tier
+Second tier
+Premiership
+Super League
+European Super League
+Champions League anthem
+UECL
+UEL
+Group phase
+League phase
+Swiss model
+Knockout phase playoff
+Pot one
+Two-legged
+Neutral ground
+Final venue
+One-off final
+Olympique Lyonnais
+Nice
+Lens
+Rennes
+Nantes
+Bordeaux
+Saint-Étienne
+Strasbourg
+Toulouse
+Montpellier
+Celta
+Getafe
+Osasuna
+Mallorca
+Espanyol
+Rayo Vallecano
+Girona
+Las Palmas
+Deportivo La Coruña
+Real Zaragoza
+Sporting Gijón
+Torino
+Genoa
+Sampdoria
+Bologna
+Udinese
+Sassuolo
+Parma
+Cagliari
+Hellas Verona
+Werder Bremen
+Hamburger SV
+VfB Stuttgart
+Borussia Mönchengladbach
+Wolfsburg
+Hoffenheim
+Union Berlin
+Hertha Berlin
+Köln
+Freiburg
+Mainz
+Augsburg
+St. Pauli
+Red Bull Salzburg
+Rapid Vienna
+Club Brugge
+Anderlecht
+Standard Liège
+Genk
+AZ Alkmaar
+Twente
+Braga
+Vitória Guimarães
+Olympiacos
+Panathinaikos
+AEK Athens
+PAOK
+Red Star Belgrade
+Partizan
+Dinamo Zagreb
+Hajduk Split
+Shakhtar Donetsk
+Dynamo Kyiv
+Spartak Moscow
+CSKA Moscow
+Zenit
+Copenhagen
+Brøndby
+Malmö
+Rosenborg
+Basel
+Young Boys
+Slavia Prague
+Sparta Prague
+Legia Warsaw
+Ferencváros
+Steaua Bucharest
+FCSB
+Ludogorets
+Aberdeen
+Hearts
+Hibernian
+Dundee United
+Motherwell
+Kilmarnock
+Linfield
+Shamrock Rovers
+Cardiff City
+Swansea City
+Wrexham
+Norwich City
+Watford
+West Brom
+Stoke City
+Middlesbrough
+Derby County
+Blackburn Rovers
+Bolton Wanderers
+Preston North End
+Portsmouth
+Coventry City
+Queens Park Rangers
+QPR
+Millwall
+Charlton Athletic
+Hull City
+Luton Town
+Birmingham City
+Reading
+Bristol City
+Sheffield Wednesday
+Huddersfield Town
+Wigan Athletic
+Plymouth Argyle
+Oxford United
+Barnsley
+Peterborough United
+Racing Club
+Independiente
+San Lorenzo
+Estudiantes
+Vélez Sarsfield
+Newell's Old Boys
+Rosario Central
+São Paulo
+Fluminense
+Vasco da Gama
+Botafogo
+Grêmio
+Internacional
+Cruzeiro
+Atlético Mineiro
+Athletico Paranaense
+Peñarol
+Nacional
+Colo-Colo
+Universidad de Chile
+Universitario
+Alianza Lima
+Olimpia
+Cerro Porteño
+Atlético Nacional
+Millonarios
+América de Cali
+LDU Quito
+Barcelona SC
+Cruz Azul
+Pumas UNAM
+Tigres
+Monterrey
+Toluca
+Santos Laguna
+León
+Pachuca
+Columbus Crew
+Philadelphia Union
+New England Revolution
+DC United
+Chicago Fire
+Sporting Kansas City
+Real Salt Lake
+Colorado Rapids
+Houston Dynamo
+FC Dallas
+Austin FC
+Nashville SC
+Orlando City
+Charlotte FC
+St. Louis City
+Minnesota United
+San Jose Earthquakes
+Vancouver Whitecaps
+CF Montréal
+FC Cincinnati
+San Diego FC
+Portland Thorns
+Angel City
+OL Reign
+Seattle Reign
+North Carolina Courage
+Orlando Pride
+Kansas City Current
+San Diego Wave
+Gotham FC
+Chicago Red Stars
+Washington Spirit
+Al Ahly
+Zamalek
+Kaizer Chiefs
+Orlando Pirates
+Mamelodi Sundowns
+Espérance de Tunis
+Wydad Casablanca
+Raja Casablanca
+TP Mazembe
+Al Ittihad
+Al Ahli
+Al Sadd
+Urawa Red Diamonds
+Kashima Antlers
+Yokohama F. Marinos
+Jeonbuk Hyundai Motors
+Ulsan Hyundai
+Guangzhou Evergrande
+Shanghai Port
+Melbourne Victory
+Sydney FC
+Western Sydney Wanderers
+Auckland FC
+Wellington Phoenix
+J League
+K League
+A-League
+Saudi Pro League
+Chinese Super League
+Indian Super League
+Primeira Liga
+Süper Lig
+Belgian Pro League
+Jupiler Pro League
+Swiss Super League
+Austrian Bundesliga
+Allsvenskan
+Eliteserien
+Danish Superliga
+Ekstraklasa
+Scottish Championship
+League of Ireland
+Brasileirão
+Série A Brazil
+Argentine Primera División
+Liga Profesional
+Copa de la Liga
+Liga BetPlay
+Liga 1
+USL Championship
+USL
+NASL
+North American Soccer League
+Canadian Premier League
+CONCACAF Nations League
+Copa América Centenario
+Confederations Cup
+Olympic gold medal
+FIFA Club World Cup
+Finalissima
+UEFA Super Cup
+Supercopa de España
+Supercoppa Italiana
+DFL-Supercup
+DFB-Pokal
+Coppa Italia
+Coupe de France
+Trophée des Champions
+KNVB Cup
+Taça de Portugal
+Scottish League Cup
+Football League Trophy
+EFL Trophy
+Johnstone's Paint Trophy
+Women's FA Cup
+Women's Super League
+Liga F
+Frauen-Bundesliga
+Première Ligue
+Damallsvenskan
+NWSL Challenge Cup

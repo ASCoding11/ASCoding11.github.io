@@ -1345,3 +1345,544 @@ Cat flap|pet door
 Cat litter|kitty litter
 Fish tank|aquarium
 Bird feeder
+Flint knapping
+Spear thrower
+Atlatl
+Harpoon
+Bone needle
+Clay tablet
+Lithography
+Offset printing
+Screen printing
+Rotary printing press
+Linotype
+Monotype machine
+Mimeograph
+Hectograph
+Dot matrix printer
+Thermal printer
+Xerography
+Film camera
+Color film
+Kodak camera
+Box camera
+Single-lens reflex camera|SLR camera
+DSLR
+Mirrorless camera
+CCD
+Image sensor
+Camera phone
+Technicolor
+Sound film
+Talkies
+CinemaScope
+Dolby sound
+Surround sound
+Stereo sound
+Record player
+Electric bell
+Telephone switchboard
+Touch-tone phone
+Cordless phone
+Car phone
+Satellite phone
+BlackBerry
+Wireless charging
+Power bank
+Dry cell battery
+Lead-acid battery
+Nickel cadmium battery
+Alkaline battery
+Electric light
+Halogen lamp
+Arc lamp
+Electric streetlight
+Miner's safety lamp
+Davy lamp
+Underfloor heating
+Heat pump
+Flash freezing
+Hand mixer
+Immersion blender
+Coffee percolator
+Drip coffee maker
+Coffee capsule
+Nespresso
+Can tab
+Pull tab
+Spray bottle
+Pump dispenser
+Squeeze bottle
+Ziploc bag
+Paper plate
+Disposable razor
+Straight razor
+Hair clippers
+Permanent wave
+Hair dye
+Mascara
+Nail file
+Tampon
+Sanitary pad
+Toilet flush
+Flush toilet
+Septic system
+Bidet
+Shower head
+Tankless water heater
+Trash compactor
+Compost bin
+Dumpster
+Pooper scooper
+Cat litter box
+Electric fence
+Invisible fence
+Barbed-wire fence
+Circular saw
+Band saw
+Table saw
+Cordless drill
+Impact driver
+Angle grinder
+Belt sander
+Router tool
+Phillips screwdriver
+Phillips screw
+Adjustable wrench
+Socket wrench
+Torque wrench
+Pipe wrench
+Vice grips
+Laser level
+Plumb line
+Caliper
+Vernier caliper
+Micrometer
+Pressure gauge
+Steam whistle
+Safety valve
+Piston
+Cylinder engine
+Two-stroke engine
+Four-stroke engine
+Rotary engine
+Stirling engine
+Turbocharger
+Supercharger
+Fuel injection
+Carburetor
+Starter motor
+Electric starter
+Automatic transmission
+Manual transmission
+Gearbox
+Differential
+Clutch
+Power steering
+Shock absorber
+Suspension
+Headlights
+Rearview mirror
+Side mirror
+Odometer
+Taximeter
+Parking sensor
+Backup camera
+Sat nav
+Car navigation system
+Model T
+Horseless carriage
+Steam car
+Diesel locomotive
+Electric train
+Railroad track
+Sleeping car
+Dining car
+Light rail
+Trolleybus
+Double-decker bus
+Minivan
+SUV
+Semi truck
+Tractor trailer
+Monster truck
+Aerial ladder
+Jaws of life
+Hydraulic jack
+Tow hitch
+Houseboat
+Ocean liner
+Clipper ship
+Ironclad
+Battleship
+Destroyer
+Oil tanker
+Icebreaker
+Screw propeller
+Ship's wheel
+Sounding line
+Echo sounder
+Lifebuoy
+Life raft
+Inflatable boat
+Pontoon
+Jet boat
+Biplane
+Monoplane
+Jet airliner
+Jumbo jet
+Concorde
+Supersonic jet
+Stealth aircraft
+Fighter jet
+Autogyro
+Gyrocopter
+Weather satellite
+Communications satellite
+GPS satellite
+Multistage rocket
+Liquid-fuel rocket
+Reusable rocket
+Ion engine
+Solar sail
+Space elevator
+James Webb Space Telescope
+Progressive lenses
+Monocle
+Opera glasses
+Thermal imaging
+Motion sensor
+Radio receiver
+Crystal radio
+Transistor radio
+FM radio
+AM radio
+Digital radio
+Shortwave radio
+CB radio
+Ham radio
+Television set
+LCD TV
+OLED
+Cable television
+Satellite television
+Smart TV
+DVR
+TiVo
+LaserDisc
+8-track tape
+Compact cassette
+Discman
+MiniDisc
+CD player
+Floppy disk drive
+Solid-state drive
+SD card
+Memory card
+RAM
+Integrated circuit
+GPU
+Printed circuit board
+Diode
+Resistor
+Semiconductor
+Minicomputer
+ENIAC
+Colossus
+Turing machine
+Apple I
+Macintosh
+IBM PC
+Trackball
+Touchpad
+Trackpad
+Stylus
+Graphics tablet
+Light pen
+Graphical user interface|GUI
+Hyperlink
+HTML
+Online banking
+Instant messaging
+Chat room
+Video conferencing
+Voice over IP|VoIP
+Smartphone app
+Touch ID
+Face ID
+Fingerprint scanner
+Facial recognition
+Voice recognition
+Speech recognition
+Machine translation
+Large language model
+Neural network
+Computer virus
+Antivirus
+Firewall
+Encryption
+Public key cryptography
+Captcha
+Two-factor authentication
+RFID
+NFC
+Chip and PIN
+Cheque|check
+Postage meter
+Pneumatic tube
+Conveyor
+Paternoster
+Hydraulic elevator
+Safety elevator
+Tower crane
+Steam shovel
+Paving machine
+Cobblestone
+Street sign
+Speed bump
+Guardrail
+Cat's eyes reflector
+Hard hat
+Ear defenders
+N95 mask
+Hazmat suit
+Fire blanket
+Fire escape
+Fire hose
+Fire sprinkler system
+Earthquake-proof building
+Steel frame building
+Geodesic dome
+Prefab house
+Mobile home
+Air mattress
+Inflatable mattress
+Futon
+Sofa bed
+Murphy bed
+Waterbed
+Water flosser
+Mouthwash
+Fluoride toothpaste
+Dental implant
+Dental fillings
+Root canal
+Glass eye
+Glucose meter
+Digital thermometer
+Ear thermometer
+Sphygmomanometer
+Sulfa drugs
+Ether anesthesia
+Chloroform
+Morphine
+Birth control pill
+Statins
+Antihistamine
+Vitamin pills
+Oral rehydration therapy
+Bypass surgery
+Stent
+Angioplasty
+Laser surgery
+PET scan
+EEG
+Hospital bed
+Gurney
+Stretcher
+Wheelchair ramp
+Hoist
+Zimmer frame
+Hearing loop
+Braille display
+Screen reader
+Text-to-speech
+Closed captions
+Waterproof fabric
+Velcro strap
+Snap fastener
+Press stud
+Hook and eye
+Buckle
+Toggle
+Drawstring
+Elastic waistband
+Bra
+Corset
+Top hat
+Bowler hat
+Hoodie
+Cardigan
+Polo shirt
+Trench coat
+Down jacket
+Fleece
+Thermal underwear
+Galoshes
+Cleats
+Ski boots
+Skate shoes
+Heelys
+Snowboard bindings
+Ski binding
+Gondola lift
+Bobsled
+Luge
+Surf leash
+Bodyboard
+Paddleboard
+Windsurfer|windsurfing board
+Paraglider
+Wingsuit
+Bungee cord
+Climbing harness
+Carabiner
+Crampons
+Ice axe
+Snow chains
+Camping stove
+Portable stove
+Leatherman
+Can crusher
+Nutcracker
+Garlic press
+Mandoline
+Salad spinner
+Potato masher
+Ice cream scoop
+Pizza cutter
+Egg beater
+Kitchen timer
+Kitchen scale
+Meat thermometer
+Meat grinder
+Sausage machine
+Pasta machine
+Bread machine
+Popcorn maker
+Cotton candy machine
+Soft serve machine
+Ice cream maker
+Soda siphon
+SodaStream
+Bottled water
+Gel pen
+Rollerball pen
+Correction tape
+Paperweight
+Bulldog clip
+Binder clip
+Thumbtack
+Lever arch file
+Index card
+Rolodex
+Desk lamp
+Anglepoise lamp
+Swivel chair
+Office chair
+Standing desk
+Cubicle
+Rubber stamp
+Date stamp
+Typewriter ribbon
+Word processing
+Spell checker
+Autocorrect
+Predictive text
+Hashtag
+GIF
+JPEG
+PDF
+Zip file
+Copy and paste
+Undo button
+Scroll wheel
+Pop-up blocker
+Spam filter
+Online map
+Google Maps
+Street View
+Ride sharing
+Music streaming
+Online dating
+Crowdfunding
+Wikipedia
+Smart home
+Smart thermostat
+Video doorbell
+Robot lawnmower
+Smart lock
+Keyless entry
+Remote car starter
+Garage door opener
+Electric gate
+Intercom system
+Peephole
+Door knocker
+Deadbolt
+Time lock
+Bank vault
+Safety deposit box
+Coin counter
+Piggy bank
+Money clip
+Credit card reader
+Point of sale
+Receipt printer
+Price tag
+Price gun
+Shopping basket
+Supermarket
+Drive-through
+Fast food
+Takeaway container
+Pizza box
+Cup holder
+Lunch tray
+Bento box
+Food delivery app
+Microwave meal
+Frozen pizza
+Granola bar
+Energy bar
+Protein shake
+Baby food
+Bouillon cube
+Instant soup
+Dried pasta
+Gummy bears
+Jelly beans
+Worcestershire sauce
+Soy sauce
+Tofu
+Pretzel
+Bagel
+Croissant
+Club sandwich
+Pancake
+Waffle
+Corn dog
+Taco
+Burrito
+Buffalo wings
+Pizza margherita
+Caesar salad
+Eggs Benedict
+Tater tots
+Onion rings
+Fried chicken
+Popsicle stick
+Ice cream sandwich
+Cheesecake
+Brownie
+Cupcake
+Twinkie
+Oreo
+Kit Kat
+Hot chocolate
+Iced tea
+Lemonade
+Root beer
+Ginger ale
+Pepsi
+Dr Pepper

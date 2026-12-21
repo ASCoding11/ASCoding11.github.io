@@ -399,6 +399,155 @@ Pterophocaena
 Atlanticetus
 Kogia pusilla
 livyatan|leviathan whale|leviathan melvillei
+Gandakasia
+Carolinacetus
+Crenatocetus
+Togocetus
+Phiomicetus
+Supayacetus
+Masracetus
+Stromerius
+Pontogeneus
+Platyosphys
+Aegicetus
+Antaecetus
+Kharodacetus
+Gricetoides
+Megapteropsis
+Protororqualus
+Diunatans
+Fragilicetus
+Miobalaenoptera
+Norrisanima
+Nehalaennia
+Tranatocetus
+Balaenella
+Idiocetus
+Archaeschrichtius
+Siphonocetus
+Mesoteras
+Tiucetus
+Yaquinacetus
+Olympicetus
+Inticetus
+Ensidelphis
+Otekaikea
+Papahu
+Awamokoa
+Mirocetus
+Microzeuglodon
+Sachalinocetus
+Eoplatanista
+Macrosqualodelphis
+Phocageneus
+Schizodelphis
+Argyrocetus
+Saurocetus
+Goniodelphis
+Meherrinia
+Sophianaecetus
+Wimahl
+Tagicetus
+Septidelphis
+Protoglobicephala
+Archaeoziphius
+Caviziphius
+Tusciziphius
+Dagonodum
+Imocetus
+Microberardius
+Pelycorhamphus
+Xhosacetus
+Izikoziphius
+Notoziphius
+Chavinziphius
+Chimuziphius
+Placoziphius
+Hoplocetus
+Prophyseter
+Thalassocetus
+Nanokogia
+Koristocetus
+Pliokogia
+Rhaphicetus
+Apenophyseter
+Physodon
+Pontistes
+Auroracetus
+Saurodelphis
+Pontivaga
+Stenasodelphis
+Brabocetus
+Archaeophocaena
+Loxolithax
+Delphinavus
+Lamprolithax
+Nannolithax
+Prolagenorhynchus
+Albertocetus
+Sulakocetus
+Macrodelphinus
+Mycteriacetus
+Keiko
+Tilikum
+Shamu
+Granny|J2
+Tahlequah|J35
+Old Tom
+Migaloo
+Springer|A73
+Luna|L98
+Lolita|Tokitae
+Corky
+Kiska
+Morgan
+Moko
+Fungie
+Winter
+Pelorus Jack
+Opo
+Dusty
+Hvaldimir
+Humphrey
+52 hertz whale|whale 52|52 blue
+Phoenix
+Kshamenk
+Moby Dick
+Monstro
+Willy
+Flipper
+Bailey
+Baby beluga
+Ecco the Dolphin|ecco
+Darwin
+George and Gracie
+Wailord
+Wailmer
+Cetoddle
+Cetitan
+Finizen
+Palafin
+Offshore orca|offshore killer whale
+Northern resident killer whale
+Type A orca
+Type B orca
+Type C orca
+Northern blue whale
+Eastern Pacific gray whale
+porpoise|puffing pig|herring hog|sea hog|mereswine
+rissos dolphin|grampus
+blue whale|sulphur bottom|sulfur bottom
+fin whale|razorback whale
+gray whale|devilfish whale|scrag whale
+pilot whale|grindhval|caaing whale
+ganges river dolphin|susu|shushuk
+baiji|whitefin dolphin|baiji dolphin
+river dolphin|delfin rosado
+Zarhinocetus
+Notiocetus
+Cetotheriopsis
+Plesiobalaenoptera
+Basilotritus
 
 [drop]
 # Doubles of hand-written answers (porpoise, baiji, Ganges river dolphin), and a word-for-word translation of

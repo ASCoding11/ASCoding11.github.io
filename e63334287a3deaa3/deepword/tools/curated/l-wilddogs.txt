@@ -207,6 +207,137 @@ Baffin Island wolf|baffin wolf
 corsac fox|corsac
 red fox|common fox
 golden jackal|common jackal
+Caspian Sea wolf
+Kamchatka wolf
+Carpathian wolf
+Dinaric wolf
+Scandinavian wolf
+Finnish wolf
+Polish wolf
+Balkan wolf
+Alpine wolf
+Irish wolf
+Scottish wolf
+British wolf
+Sea wolf
+Coastal wolf
+Mississippi Valley red wolf
+Austro-Hungarian wolf
+Spanish wolf
+Chanco wolf
+Pleistocene coyote
+San Pedro Martir coyote
+Lower Rio Grande coyote
+Peninsula coyote
+Ussuri dhole
+Indian dhole
+Tien Shan dhole
+Sumatran dhole
+Javan dhole
+Burmese dhole
+Chinese dhole
+San Miguel island fox
+Santa Rosa island fox
+San Nicolas island fox
+Bering Island arctic fox
+Mednyi Island arctic fox
+Platinum fox
+Sakhalin fox
+Kamchatka fox
+Anadyr fox
+Yakutsk fox
+Tobolsk fox
+Karaganka fox
+Steppe red fox
+Trans-Baikal fox
+Afghan red fox
+Hill fox
+Egyptian fox
+Cyprus fox
+Sardinian fox
+Iberian fox
+North Caucasian fox
+Trans-Caucasian montane fox
+Turkestan fox
+Ussuri fox
+Northern plains fox
+Labrador fox
+British Columbian fox
+Kenai Peninsula fox
+Northern Alaskan fox
+Desert kit fox
+Nevada kit fox
+Northern swift fox
+California gray fox
+Arizona gray fox
+Prairie gray fox
+Florida gray fox
+Eastern gray fox
+Townsend's gray fox
+Wisconsin gray fox
+Royal fox
+King fox
+Balochistan fox
+Andean wolf
+Maikong
+Ussuri raccoon dog
+Korean raccoon dog
+Chinese raccoon dog
+Delalande's fox
+Cape jackal
+East African black-backed jackal
+Sundevall's jackal
+Reed wolf
+Persian jackal
+Siamese jackal
+Mountain wolf
+Arno River dog
+Hare-eating coyote
+Trinil dog
+Merriam's dog
+Megacyon
+Mececyon
+Cynotherium
+Mesocyon
+Cynodesmus
+Enhydrocyon
+Sunkahetanka
+Philotrox
+Osbornodon
+Ectopocynus
+Paraenhydrocyon
+Caedocyon
+Archaeocyon
+Oxetocyon
+Otarocyon
+Rhizocyon
+Cynarctoides
+Phlaocyon
+Desmocyon
+Paracynarctus
+Metatomarctus
+Euoplocyon
+Psalidocyon
+Microtomarctus
+Protomarctus
+Tephrocyon
+Paratomarctus
+Carpocyon
+Protepicyon
+Cormocyon
+Nurocyon
+Prototocyon
+Metalopex
+Tweed wolf
+Pampas gray fox
+Indian plains wolf
+Iranian jackal
+Variegated wolf
+Rueppell's sand fox
+Hondo fox
+Burnt fox
+Brant fox
+Samson fox
 
 [drop]
 # A group name, not an animal.

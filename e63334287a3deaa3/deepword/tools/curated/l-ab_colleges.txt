@@ -1387,6 +1387,1036 @@ Colburn School|colburn
 Dallas Theological Seminary|dts
 Naval War College
 Army War College
+Abraham Baldwin Agricultural College|abac
+Adams State|adams state university
+Alaska Southeast|university of alaska southeast
+Albany College of Pharmacy
+Albany Law School
+Albany Medical College
+Alderson Broaddus
+Alice Lloyd College|alice lloyd
+Allen University
+Alvernia|alvernia university
+Alverno College|alverno
+American International College
+American Public University
+American Military University
+American Jewish University
+American Baptist College
+American InterContinental University
+American Samoa Community College
+Amberton University
+Ana G Mendez University
+Andrew College
+Andrews University
+Anna Maria College
+Appalachian School of Law
+Argosy University
+Arizona Christian University
+Arkansas Baptist College
+Arkansas Monticello|university of arkansas at monticello
+Armstrong State|armstrong atlantic
+Art Academy of Cincinnati
+Ashworth College
+Aspen University
+Athens State|athens state university
+Atlantic Union College
+Ave Maria University|ave maria
+Averett|averett university
+Avila University|avila
+Bacone College
+Baker College
+Baptist University of Florida
+Barat College
+Barber-Scotia College
+Barclay College
+Bard College at Simons Rock|simons rock
+Barton College
+Bastyr University|bastyr
+Bay Path|bay path university
+Beacon College
+Becker College
+Bellevue University
+Bellevue College
+Belmont Abbey|belmont abbey college
+Benedictine College
+Benjamin Franklin Cummings Institute of Technology|franklin cummings tech
+Beth Medrash Govoha
+Bethany Lutheran College
+Bethel College Kansas
+Bismarck State College
+Black Hills State|black hills state university
+Blackburn College
+Blue Mountain Christian University|blue mountain college
+Bluefield State|bluefield state university
+Bluefield University
+Bluffton|bluffton university
+Boricua College
+Boston Architectural College
+Bradford College
+Brenau|brenau university
+Brescia University
+Brevard College
+Brewton-Parker
+Briar Cliff|briar cliff university
+Brooklyn Law School
+Brooks Institute
+Brown Mackie College
+Bryan College
+Bryn Athyn College
+Buena Vista|buena vista university
+Burlington College
+Bushnell University|northwest christian university
+Cairn University
+Cal Northstate University
+California Institute of Integral Studies|ciis
+California Western School of Law
+Calumet College of St Joseph
+Cambridge College
+Campbellsville|campbellsville university
+Capitol Technology University
+Cardinal Stritch
+Carolina University
+Cazenovia College
+Cedar Crest College|cedar crest
+Central Baptist College
+Central Christian College
+Central Methodist|central methodist university
+Central Texas College
+Chadron State
+Chamberlain University
+Charles R Drew University|charles drew university
+Charter Oak State College
+Chicago School of Professional Psychology
+Chowan|chowan university
+Christendom College
+Christian Brothers University
+City University of Seattle
+Claremont Graduate University
+Clarke University
+Clarks Summit University
+Clayton State
+Cleary University
+Clinton College
+Cogswell College
+Coker|coker university|coker college
+Cold Spring Harbor Laboratory School of Biological Sciences
+College of Mount Saint Vincent|mount saint vincent
+College of New Rochelle
+College of Saint Mary
+College of St Joseph
+College of St Scholastica|st scholastica
+Colorado Christian|colorado christian university
+Colorado State Pueblo|csu pueblo
+Colorado Technical University|colorado tech
+Columbia College Missouri
+Columbia College South Carolina
+Columbia College Hollywood
+Columbia International University
+Columbia Southern University
+Columbia Theological Seminary
+Columbus College of Art and Design|ccad
+Community College of the Air Force
+Concord University
+Concordia Chicago|concordia university chicago
+Concordia Irvine|concordia university irvine
+Concordia Nebraska|concordia university nebraska
+Concordia St Paul|concordia university st paul
+Concordia Wisconsin|concordia university wisconsin
+Concordia Ann Arbor
+Concordia College New York
+Concordia Portland|concordia university portland
+Concordia Seminary
+Converse|converse university|converse college
+Corban|corban university
+Corcoran School of the Arts and Design|corcoran
+Cornerstone University
+Cottey College
+Covenant College
+Criswell College
+Crown College
+Culver-Stockton
+Cumberland University
+CUNY School of Law
+Dakota State|dakota state university
+Dakota Wesleyan
+Dalton State
+Dana College
+Daniel Webster College
+Davenport University
+Davis and Elkins
+Defense Language Institute
+Defiance College
+Denver Seminary
+Des Moines University
+Dharma Realm Buddhist University
+Dickinson State
+Donnelly College
+Dowling College
+Dunwoody College of Technology|dunwoody
+East Georgia State College
+East Texas Baptist|east texas baptist university|etbu
+East-West University
+Eastern Mennonite|eastern mennonite university
+Eastern Nazarene
+Eastern New Mexico|eastern new mexico university|enmu
+Eastern Virginia Medical School
+ECPI University|ecpi
+Eisenhower College
+Elms College
+Ensign College|lds business college
+Erikson Institute
+Eureka College
+Evangel|evangel university
+Everest College
+Everglades University
+Excelsior University|excelsior college
+Faulkner|faulkner university
+Ferrum|ferrum college
+FIDM|fashion institute of design and merchandising
+Fielding Graduate University
+Finch College
+Finlandia University
+Fisher College
+Florida National University
+Fontbonne
+Franciscan Missionaries of Our Lady University
+Franconia College
+Franklin University
+Freed-Hardeman
+Fresno Pacific|fresno pacific university
+Friends University
+Gateway Seminary
+Geneva College
+Georgia Highlands College
+Georgia Military College
+Georgia Southwestern|georgia southwestern state
+Glenville State
+Golden Gate University
+Goodwin University
+Gordon State College
+Gordon-Conwell Theological Seminary|gordon conwell
+Grace College
+Graceland University
+Grand View University
+Granite State College
+Grantham University
+Gratz College
+Greensboro College
+Greenville University
+Guam Community College
+Gwynedd Mercy
+Hannibal-LaGrange
+Harris-Stowe
+Harrisburg University
+Hartford Seminary
+Hastings College
+Hawaii West Oahu|university of hawaii west oahu
+Heald College
+Hebrew College
+Hebrew Union College
+Hellenic College
+Heritage University
+Herzing University
+Hesston College
+Hocking College
+Hodges University
+Holy Cross College Indiana
+Holy Names University
+Hope International University
+Howard Payne
+Hult International Business School|hult
+Humphreys University
+Huntingdon College
+Huntington University
+Icahn School of Medicine at Mount Sinai|mount sinai school of medicine
+Ilisagvik College
+Indiana Tech|indiana institute of technology
+Institute of American Indian Arts|iaia
+Institute of Culinary Education
+Interamerican University of Puerto Rico|inter american university
+Interdenominational Theological Center
+Iowa Wesleyan
+IU East|indiana university east
+IU Kokomo|indiana university kokomo
+IU Northwest|indiana university northwest
+IU Southeast|indiana university southeast
+University of Jamestown|jamestown college
+Jarvis Christian
+John F Kennedy University|jfk university
+John Paul the Great Catholic University
+Johnson State College
+Johnson University
+Jones International University
+Judson University
+Judson College
+Kansas City Art Institute
+Kansas City University
+Kansas Wesleyan
+Keck Graduate Institute
+Kendall College
+Kendall College of Art and Design
+Kentucky Christian University
+Kentucky Wesleyan
+Keystone College
+King University
+Kirkland College
+Knoxville College
+Kuyper College
+La Roche|la roche university
+La Sierra|la sierra university
+Lackawanna College
+LaGrange College
+Laguna College of Art and Design
+Lake Erie College
+Lake Erie College of Osteopathic Medicine|lecom
+Lakeland University
+Lambuth University
+Lancaster Bible College
+Le Cordon Bleu
+Lees-McRae
+Lewis-Clark State
+Life University
+Life Pacific University
+Limestone|limestone university
+Lincoln Christian University
+Lincoln College
+Lincoln Memorial University
+Lincoln Tech
+Lindsey Wilson
+Livingstone College
+Logan University
+Longy School of Music|longy
+Los Angeles Film School
+Louisburg College
+Louisiana Christian University|louisiana college
+Lourdes University
+LSU Shreveport
+LSU Alexandria
+Lubbock Christian
+Luther Seminary
+Lyme Academy of Fine Arts
+Lyndon State College
+Lyon College
+MacMurray College
+Madonna University
+Magdalen College
+Maharishi International University
+Malone|malone university
+Manchester University
+Maranatha Baptist University
+Maria College
+Marian University
+Marine Corps University
+Mars Hill|mars hill university
+Martin Luther College
+Mary Baldwin|mary baldwin university
+Marygrove College
+Marylhurst University
+Marymount California
+Masters University|the masters university
+Mayville State
+McKendree
+McNally Smith College of Music
+McPherson College
+MCPHS|massachusetts college of pharmacy
+Medaille
+Medical College of Wisconsin
+Medical University of South Carolina|musc
+Memphis College of Art
+Mercy College of Ohio
+Methodist University
+Metropolitan College of New York
+MGH Institute of Health Professions
+Mid-America Christian University
+MidAmerica Nazarene
+Middle Georgia State
+Middlebury Institute of International Studies
+Midland University
+Midway University
+Midwestern University
+Milligan|milligan university
+Milwaukee Institute of Art and Design|miad
+Minneapolis College of Art and Design|mcad
+Minnesota State Moorhead|msu moorhead
+Mississippi University for Women|muw
+Missouri Baptist
+Missouri Southern
+Missouri Valley College
+Missouri Western
+Mitchell Hamline School of Law
+University of Mobile
+Montana State Billings|msu billings
+Montana State Northern|msu northern
+Montana Western|university of montana western
+Montreat College
+Montserrat College of Art
+Morehouse School of Medicine
+Morningside|morningside university
+Morris College
+Mount Aloysius
+Mount Ida College
+Mount Marty
+Mount Mary University
+Mount Mercy
+University of Mount Olive
+Mount St Joseph University
+Mount Union|university of mount union
+Mount Vernon Nazarene
+Mount Saint Marys University Los Angeles
+Multnomah University
+Mundelein College
+Musicians Institute
+Nashotah House
+Nasson College
+National Defense University
+National Louis University
+National University
+Navajo Technical University
+Nebraska Methodist College
+Neumont College of Computer Science|neumont
+Nevada State|nevada state university
+New England College
+New England College of Optometry
+New England Culinary Institute
+New England Institute of Technology|new england tech
+New England Law
+New Mexico Highlands
+New Mexico Military Institute
+New Orleans Baptist Theological Seminary
+New York Academy of Art
+New York Film Academy
+New York Medical College
+Newbury College
+Newman University
+North Carolina Wesleyan
+North Central University
+North Greenville
+Northcentral University
+Northeast Ohio Medical University|neomed
+Northern Marianas College
+Northern State
+Northern Vermont University
+Northland College
+Northwest Indian College
+Northwest Nazarene
+Northwest University
+Northwestern College Iowa
+Northwestern Oklahoma State
+University of Northwestern St Paul
+Northwood University
+Notre Dame de Namur
+Nyack College|alliance university
+Oakland City University
+Ohio Christian University
+Ohio Valley University
+Oklahoma Christian
+Oklahoma Panhandle State
+Oklahoma Wesleyan
+Olivet Nazarene
+Oregon College of Art and Craft
+Ottawa University
+Our Lady of the Lake
+University of the Ozarks
+Pacific Northwest College of Art|pnca
+Pacific Oaks College
+Pacific Union College
+Pacifica Graduate Institute
+Paine College
+Palmer College of Chiropractic
+Pardee RAND Graduate School
+Park University
+Parker University
+Patrick Henry College
+Peirce College
+Pembroke College
+Penn Foster
+Penn State Behrend
+Pennsylvania College of Art and Design
+Pensacola Christian College
+Peru State
+Pfeiffer|pfeiffer university
+Philadelphia College of Osteopathic Medicine|pcom
+Piedmont University|piedmont college
+University of Pikeville
+Pillar College
+Pine Manor College
+Pittsburgh Theological Seminary
+Point University
+Polytechnic University of Puerto Rico
+Pontifical Catholic University of Puerto Rico
+Potomac State College
+Presentation College
+Principia College|principia
+University of Providence|university of great falls
+Quincy University
+Quincy College
+Randolph College
+Ranken Technical College
+Rasmussen University
+Reformed Theological Seminary
+Reinhardt|reinhardt university
+University of Rio Grande
+Rivier|rivier university
+Robert Morris University Illinois
+Rockford University
+Rocky Mountain College
+Rogers State
+Rosalind Franklin University
+SAE Institute
+Saint Ambrose|st ambrose university
+Saint Augustines University|st augustines
+Saint Josephs College of Maine
+Saint Josephs College Indiana
+Saint Martins University|st martins
+Saint Mary-of-the-Woods
+University of Saint Mary
+Saint Marys University of Minnesota
+Saint Pauls College
+Saint Xavier University
+Salem College
+Salem University
+Salish Kootenai College
+Salus University
+Samuel Merritt University
+San Diego Christian College
+San Francisco Art Institute|sfai
+Santa Fe University of Art and Design
+Saybrook University
+Scripps Research
+Selma University
+Sheldon Jackson College
+Shorter University
+Sierra Nevada College|sierra nevada university
+Silver Lake College
+Simmons College of Kentucky
+University of Sioux Falls
+SIT Graduate Institute
+Snow College
+Sofia University
+South Carolina Aiken|usc aiken
+South Carolina Beaufort|usc beaufort
+South College
+South Texas College of Law
+South University
+Southeastern Baptist Theological Seminary
+Southeastern Oklahoma State
+Southeastern University
+Southern Adventist
+Southern Arkansas
+Southern Baptist Theological Seminary
+Southern Nazarene
+Southern Polytechnic State
+Southern Vermont College
+Southern Virginia University
+Southern Wesleyan
+Southwest Baptist
+Southwest Minnesota State
+University of the Southwest
+Southwestern Adventist
+Southwestern Assemblies of God University|sagu
+Southwestern Baptist Theological Seminary
+Southwestern Christian College
+Southwestern College Kansas
+Southwestern Indian Polytechnic Institute
+Southwestern Law School
+Southwestern Oklahoma State|swosu
+Spalding University
+Spartanburg Methodist College
+Spring Arbor
+St Andrews University
+St Gregorys University
+St Josephs University New York
+St Thomas University Florida
+University of St Thomas Houston
+University of St Francis
+St Vladimirs Seminary
+Stratford University
+Sullivan University
+SUNY Optometry
+Tabor College
+Tennessee Temple
+Tennessee Wesleyan
+Texas A and M Texarkana
+Texas A and M San Antonio
+Texas A and M Central Texas
+Texas Chiropractic College
+Texas Tech Health Sciences Center
+Thiel College
+Thomas Jefferson School of Law
+Thomas M Cooley Law School|cooley law school
+Thomas University
+Tiffin University
+Toccoa Falls College
+Trevecca Nazarene
+Trinity Christian College
+Trinity College of Florida
+Trinity International University
+Trocaire College
+Truett McConnell
+UH Victoria|university of houston victoria
+UMaine Farmington|university of maine at farmington
+UMaine Fort Kent
+UMaine Machias
+UMaine Presque Isle
+UMaine Augusta
+Union Adventist University
+Union Institute and University
+United States Sports Academy
+Universal Technical Institute|uti
+University of Dubuque
+University of Holy Cross
+University of Mary
+University of Science and Arts of Oklahoma|usao
+University of Sacred Heart Puerto Rico|universidad del sagrado corazon
+University of the Potomac
+University of the West
+University of Valley Forge
+UNMC|university of nebraska medical center
+UNT Dallas
+Upper Iowa
+Upsala College
+Urbana University
+Ursuline College
+UT Health San Antonio
+UT Health Science Center
+UT Southern|martin methodist
+UTMB|university of texas medical branch
+UVA Wise|university of virginia at wise
+Valley City State
+Valley Forge Military College
+Vanguard University
+Vermont College of Fine Arts
+Vermont Technical College
+Villa Maria College
+Vincennes University|vincennes
+Virginia Intermont
+Virginia University of Lynchburg
+Viterbo
+Voorhees
+Waldorf University
+Walla Walla University
+Walsh College
+Warner Pacific
+Warner University
+Watkins College of Art
+Wayland Baptist
+Wayne State College
+Waynesburg
+Webber International
+Welch College
+Wentworth Military Academy
+Wesley College
+West Alabama|university of west alabama
+West Coast University
+West Liberty
+West Virginia School of Osteopathic Medicine
+West Virginia Tech|wvu tech
+Western New Mexico|wnmu
+Western University of Health Sciences
+Westminster Choir College
+Westminster Theological Seminary
+Westwood College
+Wheelock College
+Whittier Law School
+William Carey
+William Jessup University|jessup university
+William Peace
+William Penn University
+William Woods
+Williams Baptist
+Wilmington College
+Wilson College
+Windham College
+Wisconsin Lutheran
+Woodbury University
+Wyoming Catholic College
+York University Nebraska
+Young Harris
+Zaytuna College
+Asbury Theological Seminary
+Air Force Institute of Technology|afit
+Air University
+A T Still University
+Alliant International University
+Adler University
+Antioch University Seattle
+Western College for Women
+Trinity College of Vermont
+Marymount College Tarrytown
+Mesa Community College
+Phoenix College
+Scottsdale Community College
+Rio Salado College
+Pima Community College
+Santa Rosa Junior College
+Sacramento City College
+American River College
+Fresno City College
+Long Beach City College
+Mt San Antonio College|mt sac
+Cerritos College
+Fullerton College
+Riverside City College
+San Diego City College
+Grossmont College
+Palomar College
+MiraCosta College
+Irvine Valley College
+Golden West College
+Cypress College
+Chaffey College
+Citrus College
+East Los Angeles College|elac
+Los Angeles Valley College
+Pierce College
+College of the Canyons
+Ventura College
+Cuesta College
+Cabrillo College
+Bakersfield College
+Modesto Junior College
+San Joaquin Delta College|delta college stockton
+Sierra College
+Butte College
+Chabot College
+Ohlone College
+College of San Mateo
+Skyline College
+Canada College
+West Valley College
+Mission College
+Evergreen Valley College
+San Jose City College
+Contra Costa College
+Los Medanos College
+Las Positas College
+College of Marin
+Solano Community College
+Napa Valley College
+Shasta College
+College of the Redwoods
+College of the Sequoias
+College of the Desert
+Antelope Valley College
+Santa Ana College
+Santiago Canyon College
+Rio Hondo College
+Compton College
+Los Angeles Trade Tech|lattc
+Los Angeles Harbor College
+West Los Angeles College
+Los Angeles Southwest College
+Los Angeles Mission College
+Cuyamaca College
+Mt San Jacinto College
+Victor Valley College
+Crafton Hills College
+San Bernardino Valley College
+Allan Hancock College
+Hartnell College
+Monterey Peninsula College
+Merced College
+Reedley College
+Yuba College
+Coastline College
+Oxnard College
+Berkeley City College
+Merritt College
+College of Alameda
+Collin College
+El Paso Community College
+San Antonio College
+Blinn College
+Kilgore College
+Tyler Junior College
+Navarro College
+Trinity Valley Community College
+Del Mar College
+South Texas College
+Laredo College
+McLennan Community College
+Amarillo College
+South Plains College
+Midland College
+Odessa College
+Lee College
+College of the Mainland
+Brazosport College
+Wharton County Junior College
+St Philips College
+Palo Alto College
+Northwest Vista College
+Seminole State College
+Palm Beach State College
+Hillsborough Community College
+St Petersburg College
+Tallahassee State College|tallahassee community college
+Florida State College at Jacksonville|fscj
+Daytona State College
+Indian River State College
+Eastern Florida State College
+Polk State College
+State College of Florida
+Pensacola State College
+Gulf Coast State College
+Chipola College
+Northwest Florida State College
+Pasco-Hernando State College
+College of Central Florida
+Florida SouthWestern State College
+Lake-Sumter State College
+St Johns River State College
+Erie Community College
+Onondaga Community College
+Rockland Community College
+Dutchess Community College
+Orange County Community College
+Mohawk Valley Community College
+SUNY Broome|broome community college
+Tompkins Cortland Community College
+Finger Lakes Community College
+Genesee Community College
+Niagara County Community College
+Jamestown Community College
+Schenectady County Community College
+Herkimer College
+SUNY Adirondack
+Corning Community College
+Cayuga Community College
+Des Moines Area Community College|dmacc
+Johnson County Community College
+Butler Community College
+Hutchinson Community College
+Garden City Community College
+Coffeyville Community College
+Independence Community College
+East Mississippi Community College|emcc
+Itawamba Community College
+Hinds Community College
+Mississippi Gulf Coast Community College
+Jones College
+Pearl River Community College
+Copiah-Lincoln Community College
+Northwest Mississippi Community College
+Holmes Community College
+Coahoma Community College
+Community College of Rhode Island|ccri
+Community College of Baltimore County|ccbc
+Community College of Allegheny County|ccac
+Community College of Denver
+Community College of Aurora
+Community College of Vermont
+Anne Arundel Community College
+Howard Community College
+Prince Georges Community College
+Harford Community College
+Frederick Community College
+Delaware Technical Community College|delaware tech
+Delaware County Community College
+Bucks County Community College
+Montgomery County Community College
+Harrisburg Area Community College|hacc
+Lehigh Carbon Community College
+Northampton Community College
+Luzerne County Community College
+Camden County College
+Rowan College at Burlington County
+Mercer County Community College
+Passaic County Community College
+Atlantic Cape Community College
+Quinsigamond Community College
+Massasoit Community College
+North Shore Community College
+Northern Essex Community College
+Roxbury Community College
+Springfield Technical Community College
+Cape Cod Community College
+Bristol Community College
+Mount Wachusett Community College
+Berkshire Community College
+Greenfield Community College
+Manchester Community College
+Naugatuck Valley Community College
+Norwalk Community College
+Housatonic Community College
+NHTI
+College of Lake County
+Moraine Valley Community College
+Oakton College
+Triton College
+Joliet Junior College
+Elgin Community College
+Waubonsee Community College
+Parkland College
+Heartland Community College
+Illinois Central College
+Lincoln Land Community College
+Rock Valley College
+City Colleges of Chicago
+Harold Washington College
+Malcolm X College
+Truman College
+Wright College
+Kennedy-King College
+Olive-Harvey College
+Daley College
+Macomb Community College
+Oakland Community College
+Washtenaw Community College
+Henry Ford College
+Schoolcraft College
+Grand Rapids Community College
+Kalamazoo Valley Community College
+Mott Community College
+Wayne County Community College
+Owens Community College
+Lorain County Community College
+Lakeland Community College
+Stark State College
+Cincinnati State
+Madison Area Technical College|madison college
+Milwaukee Area Technical College|matc
+Waukesha County Technical College
+Gateway Technical College
+Fox Valley Technical College
+Minneapolis College
+Saint Paul College
+Normandale Community College
+Century College
+Anoka-Ramsey Community College
+Inver Hills Community College
+Hennepin Technical College
+North Hennepin Community College
+Metropolitan Community College
+St Louis Community College
+St Charles Community College
+Ozarks Technical Community College
+State Technical College of Missouri
+Tulsa Community College
+Oklahoma City Community College
+Rose State College
+Northwest Arkansas Community College
+Delgado Community College
+Baton Rouge Community College
+Bossier Parish Community College
+Perimeter College|georgia perimeter college
+Atlanta Technical College
+Gwinnett Technical College
+Chattahoochee Technical College
+Atlanta Metropolitan State College
+Trident Technical College
+Greenville Technical College
+Midlands Technical College
+Horry-Georgetown Technical College
+Denmark Technical College
+Guilford Technical Community College
+Durham Tech
+Forsyth Tech
+Fayetteville Technical Community College
+Cape Fear Community College
+Asheville-Buncombe Technical Community College|ab tech
+Pitt Community College
+Nashville State Community College
+Pellissippi State
+Chattanooga State
+Southwest Tennessee Community College
+Volunteer State Community College
+Motlow State
+Walters State
+Roane State
+Jefferson State Community College
+Calhoun Community College
+Bishop State Community College
+Wallace State Community College
+Shelton State Community College
+Lawson State Community College
+Gadsden State Community College
+Trenholm State Community College
+Jefferson Community and Technical College
+Bluegrass Community and Technical College
+Reynolds Community College|j sargeant reynolds
+Germanna Community College
+Piedmont Virginia Community College
+Blue Ridge Community College
+Virginia Western Community College
+College of Southern Nevada
+Truckee Meadows Community College
+Great Basin College
+Western Nevada College
+College of Southern Idaho
+College of Western Idaho
+North Idaho College
+Front Range Community College
+Arapahoe Community College
+Red Rocks Community College
+Pikes Peak State College|pikes peak community college
+Central New Mexico Community College|cnm
+San Juan College
+Dona Ana Community College
+Laramie County Community College
+Casper College
+Sheridan College
+Flathead Valley Community College
+Seattle Central College
+North Seattle College
+South Seattle College
+Shoreline Community College
+Edmonds College
+Everett Community College
+Green River College
+Highline College
+Tacoma Community College
+Clark College
+Spokane Falls Community College
+Spokane Community College
+Olympic College
+Whatcom Community College
+Skagit Valley College
+Lane Community College
+Chemeketa Community College
+Mt Hood Community College
+Clackamas Community College
+Central Oregon Community College
+Rogue Community College
+Kapiolani Community College
+Honolulu Community College
+Leeward Community College
+Williston State College
+Lake Region State College
+Southern University at Shreveport
+Turtle Mountain Community College
+Sitting Bull College
+United Tribes Technical College
+Little Big Horn College
+Chief Dull Knife College
+Blackfeet Community College
+Fort Peck Community College
+Stone Child College
+Aaniiih Nakoda College
+Leech Lake Tribal College
+Fond du Lac Tribal and Community College
+White Earth Tribal and Community College
+College of Menominee Nation
+Lac Courte Oreilles Ojibwe University
+Bay Mills Community College
+Saginaw Chippewa Tribal College
+Keweenaw Bay Ojibwa Community College
+Tohono Oodham Community College
+Nebraska Indian Community College
+Little Priest Tribal College
+Cankdeska Cikana Community College
+Nueta Hidatsa Sahnish College
+Sisseton Wahpeton College
+College of the Muscogee Nation
+American Musical and Dramatic Academy|amda
+Platt College
+Stanbridge University
+Northwestern Health Sciences University
+Pacific College of Health and Science
+Southwest College of Naturopathic Medicine
+National University of Natural Medicine
+Thomas More College of Liberal Arts
 
 [drop]
 # The data lists these beside the hand-written answer for the same school, so one scored 90 and the other 30.

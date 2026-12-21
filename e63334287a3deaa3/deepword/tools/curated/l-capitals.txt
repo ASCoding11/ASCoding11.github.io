@@ -476,6 +476,18 @@ bloemfontein|bloemfontien|blomfontein|bloemfontain|bloomfontein|bloemfontin
 sucre|sukre|succre
 gitega|gitaga|getega
 lobamba|lobomba|labamba
+Edinburgh of the Seven Seas|edinburgh of the 7 seas
+Hanga Roa|hangaroa
+Funchal
+Ponta Delgada
+Episkopi Cantonment|episkopi
+Port-aux-Français|port aux francais
+Zanzibar City|zanzibar town
+Erbil|arbil|irbil|hewler
+North Nicosia|northern nicosia
+The Bottom
+Tifariti
+Buka
 
 [drop]
 # No answer is dropped. These are spellings that came with the data and are not a name of the city (see the rule

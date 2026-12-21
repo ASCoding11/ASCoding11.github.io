@@ -883,3 +883,616 @@ Common newt
 Chinese toad
 Tongueless frog
 Mexican walking fish
+Craugastor
+Dendropsophus
+Scinax
+Osteocephalus
+Pithecopus
+Callimedusa
+Cruziohyla
+Hylomantis
+Tlalocohyla
+Ptychohyla
+Ecnomiohyla
+Isthmohyla
+Hyloscirtus
+Bokermannohyla
+Aplastodiscus
+Sphaenorhynchus
+Lysapsus
+Itapotihyla
+Aparasphenodon
+Corythomantis
+Nyctimantis
+Cycloramphus
+Thoropa
+Hylodes
+Crossodactylus
+Megaelosia
+Proceratophrys
+Odontophrynus
+Telmatobius
+Batrachyla
+Eupsophus
+Alsodes
+Atelognathus
+Insuetophrynus
+Hylorina
+Physalaemus
+Edalorhina
+Pseudopaludicola
+Adenomera
+Lithodytes
+Elachistocleis
+Chiasmocleis
+Hamptophryne
+Dermatonotus
+Ctenophryne
+Synapturanus
+Otophryne
+Hypopachus
+Melanophryniscus
+Dendrophryniscus
+Oreophrynella
+Osornophryne
+Amazophrynella
+Nannophryne
+Peltophryne
+Glandirana
+Babina
+Sylvirana
+Pulchrana
+Papurana
+Chalcorana
+Humerana
+Clinotarsus
+Meristogenys
+Sanguirana
+Occidozyga
+Ingerana
+Platymantis
+Cornufer
+Batrachylodes
+Discodeles
+Lankanectes
+Minervarya
+Sphaerotheca
+Euphlyctis
+Quasipaa
+Ombrana
+Zhangixalus
+Leptomantis
+Gracixalus
+Feihyla
+Buergeria
+Nyctixalus
+Liuixalus
+Mercurana
+Ghatixalus
+Taruga
+Cyclorana
+Nyctimystes
+Ranoidea
+Limnodynastes
+Neobatrachus
+Notaden
+Heleioporus
+Pseudophryne
+Myobatrachus
+Arenophryne
+Geocrinia
+Taudactylus
+Paracrinia
+Spicospina
+Lechriodus
+Adelotus
+Philoria
+Cophixalus
+Austrochaperina
+Oreophryne
+Callulops
+Xenorhina
+Asterophrys
+Sphenophryne
+Hylophorbus
+Choerophryne
+Copiula
+Mantophryne
+Barygenys
+Calluella
+Glyphoglossus
+Uperodon
+Metaphrynella
+Micryletta
+Chaperina
+Kalophrynus
+Astylosternus
+Nyctibates
+Scotobleps
+Leptodactylodon
+Amnirana
+Hildebrandtia
+Anhydrophryne
+Arthroleptella
+Natalobatrachus
+Cacosternum
+Microbatrachella
+Poyntonia
+Strongylopus
+Amietia
+Aubria
+Hoplophryne
+Probreviceps
+Callulina
+Spelaeophryne
+Mertensophryne
+Capensibufo
+Vandijkophrynus
+Poyntonophrynus
+Amietophrynus
+Wolterstorffina
+Werneria
+Didynamipus
+Churamiti
+Altiphrynoides
+Nimbaphrynoides
+Kassinula
+Tachycnemis
+Acanthixalus
+Cryptothylax
+Opisthothylax
+Semnodactylus
+Phlyctimantis
+Anodonthyla
+Cophyla
+Rhombophryne
+Gephyromantis
+Guibemantis
+Blommersia
+Spinomantis
+Aglyptodactylus
+Laliostoma
+Cryptotriton
+Dendrotriton
+Nototriton
+Nyctanolis
+Ixalotriton
+Parvimolge
+Bradytriton
+Isthmura
+Aquiloeurycea
+Stereochilus
+Pachytriton
+Laotriton
+Hypselotriton
+Gymnopis
+Dermophis
+Caecilia
+Oscaecilia
+Microcaecilia
+Rhinatrema
+Epicrionops
+Scolecomorphus
+Boulengerula
+Herpele
+Geotrypetes
+Schistometopum
+Hypogeophis
+Grandisonia
+Praslinia
+Gegeneophis
+Indotyphlus
+Uraeotyphlus
+Chikila
+Atretochoana
+Potomotyphlus
+Nectocaecilia
+Chthonerpeton
+Gaboon caecilian
+Cayenne caecilian
+Banded caecilian
+Northern spadefoot
+Trilling frog
+Shoemaker frog
+Barking marsh frog
+Great brown broodfrog
+Brown toadlet
+Bibrons toadlet
+Dendys toadlet
+Quacking frog
+Western banjo frog
+Moaning frog
+Spotted grass frog
+Wallum froglet
+Wallum sedge frog
+Cooloola sedge frog
+Eastern sedge frog
+Tusked frog
+Sphagnum frog
+Baw baw frog
+Kroombit tinker frog
+Tinker frog
+Eungella torrent frog
+Mount glorious torrent frog
+Sharp snouted day frog
+Day frog
+Armoured mist frog
+Waterfall frog
+Mountain mist frog
+Lace eyed tree frog
+Cape york graceful tree frog
+Graceful tree frog
+Orange thighed tree frog
+Green eyed tree frog
+Stony creek frog
+Lesueurs frog
+Booroolong frog
+Whistling tree frog
+Verreauxs tree frog
+Alpine tree frog
+Jervis bay tree frog
+Bleating tree frog
+Tasmanian tree frog
+Tasmanian froglet
+Smooth froglet
+Haswells froglet
+Sloanes froglet
+Clicking froglet
+Beeping froglet
+Squelching froglet
+Eastern stony creek frog
+Javelin frog
+Floodplain toadlet
+Northern dwarf tree frog
+New guinea bronze frog
+Saffron bellied frog
+Bernhards mantella
+Haraldmeiers mantella
+Blessed poison frog
+Spot legged poison frog
+Rio madeira poison frog
+Pale striped poison frog
+Summers poison frog
+Imitating poison frog
+Yellow striped poison frog
+Bumblebee poison frog
+Strawberry dart frog
+Azureus dart frog
+Leucomelas dart frog
+Auratus dart frog
+Tinctorius dart frog
+Bicolored poison frog
+Mimetic poison frog
+Silverstones poison frog
+Pleasing poison frog
+Panamanian rocket frog
+Trinidad stream frog
+Black toad
+Inyo toad|black toad inyo
+Amargosa toad
+Sinaloa toad
+Wyoming toad
+Dakota toad
+Hudson bay toad
+Baxters toad
+Dwarf american toad
+Florida toad
+Western green toad
+Little mexican toad
+Coastal plain toad
+Chiriqui harlequin frog
+Limosa harlequin frog
+Rio pescado stubfoot toad
+Jambato toad
+Quito rocket frog
+Elegant harlequin frog
+Hispaniolan crested toad
+Berdmores narrow mouthed frog
+Heymons narrow mouthed frog
+Butlers narrow mouthed frog
+Dark sided chorus frog
+Four lined tree frog
+Chunam tree frog
+Kinugasa flying frog
+Forest green tree frog
+Schlegels green tree frog
+Moltrechts green tree frog
+Owstons green tree frog
+Amami green tree frog
+Ishikawas frog
+Okinawa tip nosed frog
+Otton frog
+Holsts frog
+Namiye frog
+Montane brown frog
+Daruma pond frog
+Tokyo daruma pond frog
+Black spotted pond frog
+Kajika
+Japanese flying frog
+Tsushima brown frog
+Dybowskis frog
+Chinese brown frog
+Korean brown frog
+Syrian spadefoot
+Moroccan spadefoot
+Betic midwife toad
+Moroccan midwife toad
+Tyrrhenian painted frog
+Iberian painted frog
+West iberian painted frog
+Apennine yellow bellied toad
+European fire bellied toad
+Large webbed bell toad
+Lichuan bell toad
+Murree hills frog
+Liebigs frog
+Jerdons bullfrog
+Golden backed frog
+Fungoid frog
+Indian cricket frog
+Bombay night frog
+Kottigehar dancing frog
+Malabar flying frog
+Bush frog
+Ponmudi bush frog
+Shrub frog
+Corrugated water frog
+Starry dwarf frog
+Kuhls creek frog
+Green paddy frog
+Copper cheeked frog
+White lipped frog
+Dark eared tree frog
+Twin spotted tree frog
+Bornean tree hole frog
+Slender litter frog
+Mjobergs dwarf toad
+Rough guardian frog
+Kuhls fanged frog
+Eyelash frog
+Fiji tree frog
+Fiji ground frog
+Johnstones frog
+Hispaniolan yellow tree frog
+Junin giant frog
+Riobamba marsupial frog
+Bromeliad frog
+Gold frog
+Hyloxalus
+Colostethus
+Silverstoneia
+Leucostethus
+Mannophryne
+Anomaloglossus
+Rheobates
+Excidobates
+Andinobates
+Adelphobates
+Centrolene
+Cochranella
+Espadarana
+Sachatamia
+Teratohyla
+Vitreorana
+Nymphargus
+Rulyrana
+Ikakogi
+Celsiella
+Allophryne
+Triprion
+Diaglena
+Anotheca
+Charadrahyla
+Exerodonta
+Sarcohyla
+Phasmahyla
+Phrynomedusa
+Hydrolaetare
+Oreobates
+Phrynopus
+Noblella
+Psychrophrynella
+Barycholos
+Holoaden
+Hypodactylus
+Lynchius
+Bryophryne
+Microkayla
+Niceforonia
+Diasporus
+Adelophryne
+Ischnocnema
+Haddadus
+Strabomantis
+Chacophrys
+Telmatobufo
+Cryptobatrachus
+Stefania
+Flectonotus
+Fritziana
+Ingerophrynus
+Phrynoidis
+Rentapia
+Leptophryne
+Schismaderma
+Nectophryne
+Frostius
+Rhaebo
+Truebella
+Adenomus
+Xanthophryne
+Abavorana
+Hydrophylax
+Indosylvirana
+Nidirana
+Pseudorana
+Rugosa
+Arthroleptides
+Lanzarana
+Leptobrachella
+Leptolalax
+Ophryophryne
+Brachytarsophrys
+Boulenophrys
+Oreolalax
+Scutiger
+Vibrissaphora
+Latonia
+Pseudhymenochirus
+Hadromophryne
+Sooglossus
+Sechellophryne
+Rohanixalus
+Vampyrius|vampire flying frog
+Astrobatrachus
+Platyplectrum
+Salamandrella
+Liua
+Paradactylodon
+Pseudohynobius
+Typhlotriton
+Lineatriton
+Bronze frog
+Cumberland plateau salamander
+Southern zigzag salamander
+Ozark zigzag salamander
+Rich mountain salamander
+Blue ridge two lined salamander
+Junaluska salamander
+Blue ridge dusky salamander
+Spotted dusky salamander
+Santeetlah dusky salamander
+Pigeon mountain salamander
+Del norte salamander
+Siskiyou mountains salamander
+Scott bar salamander
+Larch mountain salamander
+Dunns salamander
+Coeur dalene salamander
+Jemez mountains salamander
+Sacramento mountain salamander
+Ouachita dusky salamander
+Caddo mountain salamander
+Fourche mountain salamander
+Mississippi slimy salamander
+Kiamichi slimy salamander
+Atlantic coast slimy salamander
+Chattahoochee slimy salamander
+Savannah slimy salamander
+South carolina slimy salamander
+Western slimy salamander
+Websters salamander
+Northern ravine salamander
+Southern ravine salamander
+Big levels salamander
+Cow knob salamander
+Shenandoah mountain salamander
+Hubrichts salamander
+Seepage salamander
+Dwarf black bellied salamander
+Apalachicola dusky salamander
+Carolina mountain dusky salamander
+Brownback salamander
+Georgetown salamander
+Salado salamander
+Texas salamander
+Cascade caverns salamander
+Valdina farms salamander
+Blanco river springs salamander
+Frosted flatwoods salamander
+Reticulated flatwoods salamander
+Western tiger salamander
+Arizona tiger salamander
+Sonoran tiger salamander
+Santa cruz long toed salamander
+Peninsula newt
+Central newt
+Broken striped newt
+Atlantic coast leopard frog
+Vegas valley leopard frog
+Ramsey canyon leopard frog
+Tarahumara frog
+Mississippi gopher frog
+Carolina gopher frog
+Cajun chorus frog
+New jersey chorus frog
+Pine barrens tree frog
+Mexican white lipped frog
+Northern casque headed frog
+Iberian green frog
+Albanian pool frog
+Balkan stream frog
+Pyrenean frog
+Karelins newt
+Macedonian crested newt
+Anatolian crested newt
+Southern crested newt
+Caucasian salamander
+Ambrosis cave salamander
+Strinatis cave salamander
+Monte albo cave salamander
+Supramonte cave salamander
+Imperial cave salamander
+Genes cave salamander
+Red tailed knobby newt
+Black knobby newt
+Vietnamese crocodile newt
+Japanese sword tailed newt|sword tailed newt
+Chinese warty newt
+Hong kong warty newt
+Guangxi warty newt
+Vietnam warty newt
+African tree toad
+Flat backed toad
+Argus reed frog
+Tinker reed frog
+Water lily reed frog
+Brown backed tree frog
+Greater leaf folding frog
+Yellow striped reed frog
+Long reed frog
+Snoring puddle frog
+Striped grass frog
+Common caco
+Bronze caco
+Cape caco
+Micro frog
+Roses mountain toadlet
+Kloof frog
+Hogsback frog
+Natal cascade frog
+Montane marsh frog
+Mozambique rain frog
+Plaintive rain frog
+Mini mum frog
+Sirenidae
+Plethodontidae
+Salamandridae
+Ambystomatidae
+Hynobiidae
+Cryptobranchidae
+Proteidae
+Ranidae
+Hylidae
+Bufonidae
+Dendrobatidae
+Microhylidae
+Leptodactylidae
+Centrolenidae
+Rhacophoridae
+Mantellidae
+Hyperoliidae
+Pipidae
+Megophryidae
+Myobatrachidae
+Caeciliidae
+Anura
+Caudata|urodela
+Gymnophiona
+Eft
+Froglet
+Toadlet
+Polliwog
+Frogspawn|frog spawn
+Toadspawn
