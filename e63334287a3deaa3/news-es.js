@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pitchside: new players and packed stands": "Pitchside: jugadores nuevos y gradas llenas",
+    "New players, packed stands": "Jugadores nuevos, gradas llenas",
+    "All six clubs get redrawn players in proper soccer kit: a pattern for each club, a crest, numbers, long socks and bright boots.": "Los seis clubes estrenan jugadores con equipación completa: un diseño para cada club, escudo, números, medias largas y botas de colores.",
+    "Keepers wear gloves, crouch ready on their line and get both hands to the ball when they dive.": "Los porteros llevan guantes, esperan agachados en su línea y van con las dos manos al balón cuando se lanzan.",
+    "Throw-ins are taken from over the head, and strikes, slides, headers and celebrations all move better.": "Los saques de banda se hacen por encima de la cabeza, y los remates, barridas, cabezazos y festejos se mueven mejor.",
+    "Thousands of fans fill two-tier stands and jump up when you score.": "Miles de aficionados llenan gradas de dos niveles y saltan cuando marcas.",
+    "Pitchside": "Pitchside",
     "Blitzline: new players and a full stadium": "Blitzline: jugadores nuevos y un estadio lleno",
     "New players, packed stadium": "Jugadores nuevos, estadio lleno",
     "Every player now wears real football kit: shoulder pads, a face mask, cleats and a helmet painted with the team's own badge.": "Todos los jugadores llevan ahora equipo completo: hombreras, máscara, tacos y un casco pintado con el escudo de su equipo.",

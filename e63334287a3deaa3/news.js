@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.121', title: 'Pitchside: new players and packed stands', kind: 'feature',
+     cover: 'New players, packed stands', tags: ['Pitchside'], items: [
+      'All six clubs get redrawn players in proper soccer kit: a pattern for each club, a crest, numbers, long socks and bright boots.',
+      'Keepers wear gloves, crouch ready on their line and get both hands to the ball when they dive.',
+      'Throw-ins are taken from over the head, and strikes, slides, headers and celebrations all move better.',
+      'Thousands of fans fill two-tier stands and jump up when you score.']},
     {date: '2026-12-21', version: '2.120', title: 'Blitzline: new players and a full stadium', kind: 'feature',
      cover: 'New players, packed stadium', tags: ['Blitzline'], items: [
       'Every player now wears real football kit: shoulder pads, a face mask, cleats and a helmet painted with the team\'s own badge.',
