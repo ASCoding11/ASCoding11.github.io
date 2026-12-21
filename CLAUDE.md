@@ -24,6 +24,7 @@ When adding a game:
 - Multiplayer games use the existing Firebase Realtime Database under `rooms/<prefix>-<code>`, with a new two-letter prefix not already used (see the list in the invite-link code in `index.html`). Add the prefix there and a matching `data-invite` on the game's Play button, so invite links like `ascoding11.github.io/#xx-1234` open the game.
 - Draw other players with `../netsmooth.js` (see `README.md` and how Spire or Shell Crackers use it): stamp every position update with the time (`ts`), and show remote players from a short history of updates rather than moving them straight to the newest one, or they'll jump around over school Wi-Fi. Racing and ball games can project cars forward from their speed instead, like Kartwheel.
 - 3D games using three.js load `../autores.js` straight after `three.min.js`, so they drop resolution automatically on slow laptops (see `README.md`).
+- The shared model maker, `../modelkit.js`, makes people, crowds, vehicles and props for 3D games (see `.claude/skills/game-models/SKILL.md`); look there before building a character out of boxes and capsules.
 - Don't change Firebase security rules or the Firebase config. If a game needs storage the current rules don't allow, say so in the pull request instead.
 - If the game shows ads, follow the existing `AD_SLOT` pattern and leave `AD_SLOT` empty; Arjun fills it in, and load `/adrefresh.js` in the `<head>`. Mark in-game touch buttons that aren't inside `#touch` with `data-no-ad-refresh`, so tapping them during play never reloads an ad.
 - Add its name (lower case, dashes) and its folder to the `GO` list at the top of `404.html`, so typing ascoding11.com/<name> opens it (see Typed game addresses in `README.md`).
@@ -35,7 +36,7 @@ When renaming a game, keep its folder and saved data as they are, and add its pr
 
 ## Skills
 
-`.claude/skills/` has this repo's own skills (game-graphics, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
+`.claude/skills/` has this repo's own skills (game-graphics, game-models, game-performance, war-game-series, and for Slickwater open-world-game, city-streaming, vehicle-handling and traffic-and-crowds) and all the game-dev skills from awesome-gamedev-agent-skills (see `.claude/gamedev-skills/README.md`), including engines and workflows the site doesn't use yet, for later projects. Use them, but the general ones often show Godot or Unity code: translate the idea to this site's plain JavaScript and three.js, and where they disagree with this file or the repo's own skills, this file and the repo's own skills win. The three.js skills target r187 with ES modules; follow them only for pages that have moved to r187.
 
 ## Rules
 

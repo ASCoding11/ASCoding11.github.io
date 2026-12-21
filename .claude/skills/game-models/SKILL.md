@@ -1,0 +1,47 @@
+---
+name: game-models
+description: Build or replace 3D models in this site's three.js games with the shared model maker (e63334287a3deaa3/modelkit.js) - people with real proportions and team kits, animation poses, crowds, and rounded props and vehicles made in code. Use this whenever a game's characters, players, cars, props or crowd look blocky, flat, plain or like mannequins, when a new 3D game needs people or vehicles, or when the user asks for better 3D models. Pair it with game-graphics (light, colour, pictures) and game-performance (what it costs).
+---
+
+# Game models
+
+`e63334287a3deaa3/modelkit.js` sets `window.MK`. It makes models from code, so there is nothing to download and no
+licence to track, and it draws the same on three r187 (`/lib/three/r187/`) and r128. Load it after `../autores.js`.
+Fastbreak is the first game built on it: read its `newPlayers`, `kitTex`, `animatePlayers` and arena code as the example.
+
+## The order that works
+
+1. Take before pictures of real play, and note the draw calls and triangles (`renderer.info.render`).
+2. Fix colour first. Most of the older games hand sRGB hex colours to lights that expect linear ones, which is why they
+   look washed out. `MK.rgb(hex)` and `MK.linear(material)` convert; the lights then need turning down and re-balancing.
+3. Replace the models. Keep the game's own positions, sizes, hit boxes, network messages and timing exactly as they
+   are: only what is drawn changes. Pose the model from the state the game already keeps.
+4. Join everything that never moves (`MK.join`) into one mesh per material.
+5. Take the same pictures again, and compare the simulation before and after where the game has a self-play hook.
+
+## What is in it
+
+- **Shapes**: `loft` (a skin over a list of rings: limbs, bodies, car shells), `box` (rounded), `turn` (lathe),
+  `tube`, `ball`, `blob`, `slab` (an outline with depth and a bevel). `at` places a shape, `mirror` flips it.
+- **Surface**: `paint(shape, colour or function, { r, m, e })` bakes colour, roughness, metal and glow into the
+  vertices, so a whole car or character is one material and one draw call. `shade` darkens the creases. `mat` makes
+  the material; `mat({ low: true })` is the cheap one for phones and the low setting. `env` makes soft reflections.
+- **People**: `human(options)` is one skinned mesh with 17 bones: height, build, skin, hair, face, top, shorts or
+  trousers, socks, shoes, gloves, bands. `detail` 0, 1 or 2 is about 3,000, 7,000 or 11,000 triangles. `kit` paints a
+  shirt and shorts texture (numbers, stripes). `extra` adds anything else to a bone: helmet, pads, pack.
+- **Motion**: fill a pose object, then `pose(rig, P, k)` eases the rig to it and keeps the feet on the ground.
+  `stride`, `idle` and `cadence` make running and standing; `reach` puts a hand on a point in the world (the ball, a
+  wheel, a gun).
+- **Crowds**: `crowd(seats, options)` is a few instanced meshes, about 110 triangles a fan; `cheer()` and `tick(dt)`
+  move it. It halves itself when `AutoRes.scale` drops to 0.7 or below.
+
+A person faces +z, and their own left is +x.
+
+## Rules
+
+- Give every model a cheaper version for phones and the low setting: lower `detail`, `mat({ low: true })`, fewer fans.
+- Budget for what is on screen at once. Six people at detail 2 is fine; twenty is not.
+- Call `rig.dispose()` when a character is thrown away. Shapes and kit textures shared by several rigs are the game's
+  own to dispose of.
+- Original designs only: no real teams, players, brands or characters from other games.
+- Say what was not checked. A test container has no graphics card, so it cannot measure frame rate.
