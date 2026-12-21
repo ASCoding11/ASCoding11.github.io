@@ -269,7 +269,7 @@
       var S = core.S, want = {};
       S.stock.slice(0, core.displays()).forEach(function (c, i) {
         var k = 'd' + i + keyOf(c); want[k] = 1;
-        if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.DISP[i]; g.position.set(p.x, i >= 2 && i < 6 ? 0.3 : 0, p.z); g.rotation.y = i < 2 || i >= 6 ? 0.35 : -0.35; root.add(g); disp[k] = g; world.puff(p.x, 0.5, p.z, 8, 0xffffff, 3); }
+        if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.DISP[i]; g.position.set(p.x, i >= 10 ? 0.15 : i >= 2 && i < 6 ? 0.3 : 0.12, p.z); g.rotation.y = i < 2 || i >= 6 ? 0.35 : -0.35; root.add(g); disp[k] = g; world.puff(p.x, 0.5, p.z, 8, 0xffffff, 3); }
       });
       core.allCars().filter(function (c) { return c.gal; }).slice(0, core.gallerySpots()).forEach(function (c, i) {
         var k = 'g' + i + keyOf(c); want[k] = 1;
