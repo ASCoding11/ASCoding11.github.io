@@ -2,7 +2,7 @@
 #   <Name>       body skin + clothes (two materials: skin, cloth; all clothes share one atlas, the bow tie included)
 #   <Name>Hair   hair, brows and lashes on one alpha atlas         <Name>Eyes   the eyes (same atlas, opaque)
 #   <Name>LOD1 / <Name>LOD2   decimated body + clothes (LOD2 also carries a hair cap baked into the skin colour)
-# One skeleton per file (the UAL bone names), so every clip in anims.glb plays on it.
+# One skeleton per file (the UAL bone names), the one the motion library (assets/anim.bin, tools/anims) is baked onto.
 #   KIND=agent bvenv/bin/python export_people.py out.glb
 import bpy, os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

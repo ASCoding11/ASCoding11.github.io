@@ -7,9 +7,9 @@ Rebuild the MakeHuman-based characters in `../../assets/` (`agent.glb`, more to 
 - Sources (not committed; all CC0): MakeHuman/MPFB2 data (`dl_mpfb/x`, base mesh, targets, rig, weights) and the
   MakeHuman system assets (`dl_mh/x`: skins, eyes, brows, lashes, hair, clothes). Download as in
   `../../../ironveil/tools/chars/fetch.sh` into `$CHARS_WORK`.
-- The skeleton comes from the old `hero.glb` (UAL bone names and rest orientations, so every clip in `anims.glb`
-  plays): `npx gltf-transform copy <old hero.glb> $CHARS_WORK/hero_plain.glb` (it is in git history,
-  commit ce86328).
+- The skeleton comes from the old `hero.glb` (UAL bone names and rest orientations; the motion library in
+  `../../assets/anim.bin` is baked onto it by `../anims/`):
+  `npx gltf-transform copy <old hero.glb> $CHARS_WORK/hero_plain.glb` (it is in git history, commit ce86328).
 - `mhlib.py`, `geo.py` are copies of WWII: Frontline's helpers; `mhlib.build_human` now also fits clothes and takes
   `V` (pre-morphed vertices), lashes and eye colour.
 

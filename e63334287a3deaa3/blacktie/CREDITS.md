@@ -1,7 +1,8 @@
 # Agent 00X credits
 
-Every outside asset in this game, where it came from and its licence. Everything else (the town, buildings, sea, sky,
-textures, weapons, props, sounds, the extra animation moves, the headwear and the recolouring) is made in code in `js/`.
+Every outside asset in this game, where it came from and its licence. Everything else is made in code in `js/`: the
+town, buildings, sea, sky, textures, weapons, props, sounds, the animation layers laid over the clips (aiming, weapon
+grips, reloads, draws, the fingers), the headwear and the recolouring.
 
 ## Characters (`assets/agent.glb`, `suit.glb`, `tac.glb`, `civm1.glb`, `civm2.glb`, `civf1.glb`, `civf2.glb`)
 
@@ -17,12 +18,17 @@ Every clothes texture is recomputed in code from the MakeHuman UV layouts (recol
 front and studs, linen slub, stripes; source prints and logos are flattened out); the bow tie and the plate carrier
 are modelled in code. No real person is modelled; faces are mixes of MakeHuman's generic shape targets.
 
-## Animation (`assets/anims.glb`, `anims.json`)
+## Animation (`assets/anim.json`, `anim.bin`)
 
-Byte-for-byte copies of WWII: Frontline's build (`../ironveil/assets/`); sources and licences in full in
-`../ironveil/CREDITS.md`. In short: Universal Animation Library (Standard) by Quaternius (CC0) and the CMU Graphics
-Lab Motion Capture Database trials 07_01, 09_01, 09_12, 102_05, 143_40, 143_41 (free to use, copy, modify and
-redistribute). `lib/meshopt_decoder.js`: three.js examples (Arseny Kapoulkine), MIT.
+Baked for this game by `tools/anims/` (see its README), retargeted onto the characters' skeleton:
+
+| What | Source | Licence |
+|---|---|---|
+| Walking (forward, back, sideways), jogging, sprinting, crouched walking and running, standing idles, the rifle aim, the boxing guard and punches, the kick, the long-weapon swing and the overhead chop, dodges, the vault, the sudden stop, the stumble, the forward and slipping falls, the get-up from face down | CMU Graphics Lab Motion Capture Database, https://mocap.cs.cmu.edu/, trials 07_01, 09_02, 09_12, 14_01, 22_12, 35_01, 77_02, 77_03, 77_10, 79_01, 79_08, 79_96, 83_01, 90_16, 90_18, 124_07, 127_05, 127_07, 127_25, 135_04, 136_09, 136_11, 137_28, 139_02, 139_14, 139_16, 143_23, 143_40; as glTF on each capture's own skeleton (joint rotations unchanged) from https://huggingface.co/datasets/codepawl/cmu-mocap-glb | Free to use, including in products; the data itself may not be resold (https://mocap.cs.cmu.edu/faqs.php). The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
+| Talking, on the phone, arms folded, sitting, driving, swimming, the pistol aim, jumps and landings, the roll, climbing up, picking up, the throw, being hit, the stagger, the get-up from face up, the fall back and to the sides, and the relaxed finger pose put on the CMU clips (the captures have no finger motion) | Universal Animation Library and Universal Animation Library 2, Standard editions, by Quaternius (https://quaternius.com/), from OpenGameArt | CC0 |
+| The takedown pair (`takedown`, `takedownVictim`) | kept unchanged from the game's previous animation library, a copy of WWII: Frontline's build, made from the Universal Animation Library (Standard) by Quaternius and CMU motion capture | CC0 and the CMU terms above |
+
+`assets/lib/meshopt_decoder.js` (for the characters' compressed meshes): three.js examples (Arseny Kapoulkine), MIT.
 
 ## Code
 

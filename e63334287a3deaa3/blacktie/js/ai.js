@@ -379,7 +379,8 @@
     }
     // melee up close
     if (dP < 1.7 && g.meleeCd <= 0 && p.alive) {
-      g.meleeCd = 1.6; g.windup = 0.38; g.actor.move('gunWhip', { speed: 0.9 });
+      // played so the butt lands as the blow does (the strike connects 0.22 s into the move)
+      g.meleeCd = 1.6; g.windup = 0.38; g.actor.move('gunWhip', { speed: 0.22 / 0.38 });
     }
     if (g.windup > 0) {
       g.windup -= dt; faceTo(g, p.pos, dt, 10);
