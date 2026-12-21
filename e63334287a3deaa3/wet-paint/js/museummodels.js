@@ -1,6 +1,8 @@
 /*
- * Wet Paint: the cast (WP.CAST). Ten original characters: eight visitors (thieves pick one and hide among copies of
- * them) and two guards. Each entry is everything figure.js needs to build and move one:
+ * Museum models (WP.MUSEUM_MODELS): a saved set of ten tall characters, eight visitors and two guards. They were the
+ * first cast made for Wet Paint; the game now uses the round body in basebody.js instead, and these are kept here,
+ * whole and working (see museummodels.html), for another game. Each entry is everything figure.js needs to build and
+ * move one:
  *
  *   id, name, role ('visitor' | 'guard'), tag, bio, shape, walk, look   the words on the character's card
  *   es: { tag, bio, shape, walk, look }                                 the same in Spanish
@@ -13,7 +15,7 @@
  *   gait     how it carries itself: see GAIT in figure.js. `arms` is how it holds its arms, `admire` what it does
  *            in front of a painting
  *
- * Every name, face, outfit and line here is made up for this game.
+ * Every name, face, outfit and line here is our own.
  */
 (function () {
   'use strict';
@@ -94,7 +96,7 @@
   }
 
   // ------------------------------------------------------------------ the cast
-  WP.CAST = [
+  WP.MUSEUM_MODELS = [
     // ---------------------------------------------------------------- Odile: a tall thin bar
     {
       id: 'odile', name: 'Odile', role: 'visitor', tag: 'The Art Student',
@@ -519,5 +521,5 @@
     }
   ];
 
-  WP.CAST.forEach(function (d) { if (d.colors.neck === null) delete d.colors.neck; });
+  WP.MUSEUM_MODELS.forEach(function (d) { if (d.colors.neck === null) delete d.colors.neck; });
 })();

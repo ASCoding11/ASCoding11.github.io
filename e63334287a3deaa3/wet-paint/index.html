@@ -21,16 +21,18 @@ window.WP_PREVIEW = true;
 </script>
 <!--
   WET PAINT (working title). A museum heist: thieves hide in a crowd of visitors, guards try to tell who is who.
-  STEP ONE, this page: the cast. All ten characters, built in code (js/figure.js) from js/cast.js, in a line-up you
-  can walk along, with a card and every animation for each. The game itself is not built yet.
+  THIS PAGE: the base body. Everyone in the game is one round body, a big ball with a smaller ball for a head smoothed
+  into it (js/basebody.js, built by js/figure.js); the page
+  shows it from four sides with sliders for its shape, so the shape can be agreed before any character is dressed.
+  The game itself is not built yet. The first, tall cast is kept as a saved set on museummodels.html.
 
   STYLE BRIEF
   1. Mood: hushed, sly, playful.
   2. Palette: warm plaster and paper for the room (--paper, --wall, --floor); ink (--ink) for line and type; brass
-     (--brass) as the accent; oxblood (--ox), the guards' uniform, is the danger colour and nothing else wears it.
-     Each visitor owns two colours of their own, named once in WP.PAL (js/cast.js).
-  3. Shape language: tall and tapered. Long legs, small heads, bead eyes set wide, big noses. Each character is one
-     simple shape (bar, barrel, pear, box, wedge) with round ends; the UI uses the same soft corners.
+     (--brass) as the accent; oxblood (--ox) is the danger colour, kept for the guards. The unpainted base body is
+     modelling-clay grey (WP.BASE.CLAY), so nothing but its shape shows.
+  3. Shape language: round. A big ball for the body and a smaller one for the head, smoothed into one, no neck, stubby arms and legs, soft ends; the UI uses the same
+     soft corners.
   4. Lighting: cel-shaded, three flat bands from one warm key light, with a dark ink line round every part.
   5. Realism: stylized.
   6. Type: DM Serif Display for names and titles, like a museum label; DM Sans for everything else.
@@ -44,350 +46,199 @@ window.WP_PREVIEW = true;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap">
-<style>
-:root{
-  --paper:#f6f0e3; --wall:#ece3d2; --floor:#d9cdb6; --rule:#cfc3ab; --ink:#231b24; --ink-dim:rgba(35,27,36,.64); --line:rgba(35,27,36,.16);
-  --brass:#b8862a; --ox:#8e2f3a; --bench:#9b7b5c; --card:rgba(250,246,237,.94);
-  --f-title:'DM Serif Display',Georgia,'Times New Roman',serif; --f-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--wall);color:var(--ink);font-family:var(--f-body);overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#gl.drag{cursor:grabbing}
-button{font:inherit;color:inherit;cursor:pointer}
-[hidden]{display:none!important}
-
-#top{position:fixed;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) 0 calc(20px + env(safe-area-inset-left,0px));pointer-events:none}
-#top>*{pointer-events:auto}
-.mark{display:flex;flex-direction:column;gap:2px}
-.mark b{font-family:var(--f-title);font-weight:400;font-size:30px;line-height:1;letter-spacing:.01em}
-.mark span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
-#lang{font-size:13px}
-
-/* name tags under the line-up */
-#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.tagn{position:absolute;left:0;top:0;transform:translate(-50%,0);text-align:center;white-space:nowrap;transition:opacity .25s;will-change:transform}
-.tagn b{display:block;font-family:var(--f-title);font-weight:400;font-size:19px;line-height:1.1}
-.tagn span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-top:2px}
-.tagn.guard span{color:var(--ox)}
-body.focus .tagn{opacity:0}
-#hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;font-size:13px;font-weight:500;color:var(--ink-dim);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap;transition:opacity .25s}
-body.focus #hint{opacity:0;pointer-events:none}
-
-/* the card: a museum label */
-#card{position:fixed;left:calc(24px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);width:min(380px,38vw);max-height:calc(100% - 120px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px 18px;box-shadow:0 14px 40px rgba(35,27,36,.14)}
-#card .kind{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
-#card .kind i{width:9px;height:9px;border-radius:50%;background:var(--brass);flex:none}
-#card.guard .kind i{background:var(--ox)}
-#card.guard .kind b{color:var(--ox)}
-#card .kind b{font-weight:700;color:var(--ink)}
-#card .kind span{margin-left:auto}
-#card h1{font-family:var(--f-title);font-weight:400;font-size:44px;line-height:1;margin:0}
-#card .tagl{margin:6px 0 12px;font-size:15px;font-weight:500;color:var(--ink-dim)}
-#card .bio{margin:0 0 14px;font-size:15px;line-height:1.45}
-#card dl{margin:0 0 14px;padding:12px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.5px;line-height:1.35}
-#card dt{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);padding-top:2px;white-space:nowrap}
-#card dd{margin:0}
-#anims{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
-#anims button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:500}
-#anims button:hover{border-color:var(--ink)}
-#anims button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.nav{display:flex;gap:8px;margin-top:14px}
-.nav button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:500;padding:0 14px}
-.nav button:hover{border-color:var(--ink)}
-.nav .arrow{width:48px;padding:0;font-size:20px;line-height:1}
-.nav #back{margin-right:auto}
-button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-
-/* phones held upright: the card is a sheet along the bottom */
-@media (max-width:760px) and (orientation:portrait){
-  .mark b{font-size:24px}.mark span{font-size:10.5px}
-  .tagn b{font-size:17px}
-  #card{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:50%;border-radius:14px 14px 0 0;border-width:1px 0 0;padding:16px calc(18px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
-  #card h1{font-size:34px}
-  #card .tagl{margin:4px 0 8px;font-size:14px}
-  #card .bio{font-size:14px;margin-bottom:10px}
-  #card dl{font-size:13px;gap:5px 12px;padding-top:10px;margin-bottom:10px}
-  #anims{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:10px 18px 2px;scrollbar-width:none}
-  #anims::-webkit-scrollbar{display:none}
-  #anims button{flex:none;min-height:40px}
-  .nav{margin-top:10px}
-}
-/* phones on their side and other short screens: a narrow card, tighter type */
-@media (max-height:520px){
-  #card{width:min(400px,48vw);max-height:calc(100% - 20px);padding:12px 16px 10px}
-  #card h1{font-size:26px}
-  #card .tagl{margin:3px 0 8px;font-size:13.5px}
-  #card .bio{font-size:13px;margin-bottom:8px;line-height:1.35}
-  #card dl{font-size:12.5px;gap:4px 10px;padding-top:8px;margin-bottom:8px}
-  #anims{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:8px 16px 2px;gap:5px;scrollbar-width:none}
-  #anims::-webkit-scrollbar{display:none}
-  #anims button{flex:none;min-height:32px;padding:0 10px;font-size:12.5px}
-  .nav{margin-top:6px}.nav button{min-height:36px}
-  .mark b{font-size:22px}.mark span{display:none}
-  body.focus .mark{visibility:hidden}
-  #hint{bottom:8px}
-}
-@media (prefers-reduced-motion:reduce){.tagn,#hint{transition:none}}
-</style>
+<link rel="stylesheet" href="wp.css">
 </head>
-<body>
-<canvas id="gl" aria-label="The cast of Wet Paint standing in a line-up"></canvas>
+<body class="base">
+<canvas id="gl" aria-label="The base body, seen from several sides"></canvas>
 <header id="top">
-  <div class="mark"><b data-noi18n>Wet Paint</b><span>The cast</span></div>
+  <div class="mark"><b data-noi18n>Wet Paint</b><span>The base body</span></div>
   <div id="lang" data-lang-toggle></div>
 </header>
 <div id="tags" aria-hidden="true"></div>
-<p id="hint">Pick anyone for a closer look</p>
-<section id="card" hidden aria-live="polite">
-  <p class="kind"><i></i><b id="cRole"></b><span id="cNum" data-noi18n></span></p>
-  <h1 id="cName" data-noi18n></h1>
-  <p class="tagl" id="cTag" data-noi18n></p>
-  <p class="bio" id="cBio" data-noi18n></p>
-  <dl>
-    <dt>Height</dt><dd id="cH" data-noi18n></dd>
-    <dt>Shape</dt><dd id="cShape" data-noi18n></dd>
-    <dt id="cWalkT" data-noi18n>Walk</dt><dd id="cWalk" data-noi18n></dd>
-    <dt id="cLookT">At a painting</dt><dd id="cLook" data-noi18n></dd>
-  </dl>
-  <div id="anims" role="group" aria-label="Animation"></div>
+<section id="card">
+  <p class="kind"><i></i><b>Step one: the shape</b><span id="cH" data-noi18n></span></p>
+  <h1>Base body</h1>
+  <p class="bio">A big round body with a smaller round head on top, smoothed into one. No neck, short arms and shorter legs. Every character will be this body with its own face, hair and clothes. Move the sliders until the shape is right.</p>
+  <div id="sliders"></div>
+  <div class="chips" id="views" role="group" aria-label="View"></div>
+  <div class="chips" id="anims" role="group" aria-label="Animation"></div>
   <div class="nav">
-    <button type="button" id="back">Line-up</button>
-    <button type="button" class="arrow" id="prev" aria-label="Previous character">&larr;</button>
-    <button type="button" class="arrow" id="next" aria-label="Next character">&rarr;</button>
+    <button type="button" id="reset" class="grow">Reset shape</button>
+    <button type="button" id="copy">Copy numbers</button>
   </div>
+  <p id="said" role="status" data-noi18n></p>
+  <p class="more"><a href="museummodels.html">The tall museum models are saved here</a></p>
 </section>
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="js/figure.js"></script>
-<script src="js/cast.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/basebody.js"></script>
 <script>
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var T = THREE, Fig = WP.Figure, CAST = WP.CAST, L = window.BackRoomLang, PI = Math.PI;
+  var T = THREE, Fig = WP.Figure, BASE = WP.BASE, L = window.BackRoomLang, PI = Math.PI;
   var $ = function (id) { return document.getElementById(id); };
-  function lin(hex) { return new T.Color(hex).convertSRGBToLinear(); }
-  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   L.add({
-    'The cast': 'El elenco', 'Pick anyone for a closer look': 'Elige a alguien para verlo de cerca', 'Swipe along the row, tap anyone for a closer look': 'Desliza la fila y toca a alguien para verlo de cerca', 'Line-up': 'La fila',
-    'Height': 'Altura', 'Shape': 'Forma', 'Walk': 'Caminar', 'Gait': 'Camina', 'At a painting': 'Ante un cuadro', 'On watch': 'De guardia',
-    'Visitor': 'Visitante', 'Security': 'Seguridad', 'Previous character': 'Personaje anterior', 'Next character': 'Personaje siguiente', 'Animation': 'Animación',
-    'Idle': 'Quieto', 'Look': 'Mirar', 'Run': 'Correr', 'Sneak': 'Sigilo', 'Reach': 'Alcanzar', 'Kneel': 'Arrodillarse', 'Sit': 'Sentarse', 'Caught': 'Atrapado', 'Cheer': 'Festejo'
+    'The base body': 'El cuerpo base', 'The tall museum models are saved here': 'Los modelos altos de museo están guardados aquí', 'Step one: the shape': 'Paso uno: la forma', 'Base body': 'Cuerpo base',
+    'A big round body with a smaller round head on top, smoothed into one. No neck, short arms and shorter legs. Every character will be this body with its own face, hair and clothes. Move the sliders until the shape is right.':
+      'Un cuerpo grande y redondo con una cabeza redonda más pequeña encima, unidos en una sola forma. Sin cuello, con brazos cortos y piernas aún más cortas. Cada personaje será este cuerpo con su propia cara, pelo y ropa. Mueve los controles hasta que la forma quede bien.',
+    'Height': 'Altura', 'Body width': 'Ancho del cuerpo', 'Head width': 'Ancho de la cabeza', 'Head sunk in': 'Cabeza hundida', 'Smoothing': 'Suavizado', 'Depth': 'Fondo', 'Legs': 'Piernas', 'Arms': 'Brazos', 'Limb width': 'Grosor',
+    'Front': 'Frente', 'Three-quarter': 'Tres cuartos', 'Side': 'Lado', 'Back': 'Espalda', 'View': 'Vista', 'Animation': 'Animación',
+    'Idle': 'Quieto', 'Walk': 'Caminar', 'Run': 'Correr', 'Sneak': 'Sigilo', 'Reach': 'Alcanzar', 'Caught': 'Atrapado', 'Cheer': 'Festejo',
+    'Reset shape': 'Restablecer forma', 'Copy numbers': 'Copiar números', 'Copied. Paste them wherever you like.': 'Copiados. Pégalos donde quieras.'
   });
-  var ANIM_NAMES = { idle: 'Idle', admire: 'Look', walk: 'Walk', run: 'Run', sneak: 'Sneak', reach: 'Reach', kneel: 'Kneel', sit: 'Sit', caught: 'Caught', cheer: 'Cheer' };
 
-  // ---------------------------------------------------------------- the room: a wall marked like a height chart
-  var canvas = $('gl'), renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.outputEncoding = T.sRGBEncoding; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
-  var scene = new T.Scene(); scene.background = lin(css('--wall'));
-  var camera = new T.PerspectiveCamera(26, 1, 0.5, 80);
-  scene.add(new T.HemisphereLight(lin('#dfe6ff'), lin('#f1dcc4'), 0.5));
-  var key = new T.DirectionalLight(lin('#fff3e0'), 0.62);
-  key.position.set(-4, 10, 9); key.target.position.set(0, 0.8, 0); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
-  var sc = key.shadow.camera; sc.left = -7; sc.right = 7; sc.top = 5; sc.bottom = -2; sc.near = 1; sc.far = 30;
-  scene.add(key, key.target);
+  var S = WP.stage($('gl')), renderer = S.renderer, scene = S.scene, camera = S.camera;
 
-  function chart() {                              // 4 m x 4 m of wall: a line every 10 cm, a number every 50
-    var c = document.createElement('canvas'); c.width = c.height = 1024; var g = c.getContext('2d'), px = 256, y, cm;
-    g.fillStyle = css('--wall'); g.fillRect(0, 0, 1024, 1024);
-    for (cm = 10; cm <= 250; cm += 10) {
-      y = 1024 - cm / 100 * px; var big = cm % 50 === 0;
-      g.fillStyle = css('--rule'); g.globalAlpha = big ? 1 : 0.5; g.fillRect(0, y - (big ? 1.5 : 0.75), 1024, big ? 3 : 1.5);
-    }
-    g.globalAlpha = 1; g.fillStyle = '#b9ab8f'; g.font = '700 30px "DM Sans", system-ui, sans-serif'; g.textBaseline = 'bottom';
-    for (cm = 50; cm <= 250; cm += 50) { y = 1024 - cm / 100 * px; g.fillText(String(cm), 20, y - 5); g.fillText(String(cm), 532, y - 5); }
-    var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = T.RepeatWrapping; t.repeat.set(10, 1); t.anisotropy = 8;
-    return t;
+  // ---------------------------------------------------------------- the shape being tried (kept in this browser between visits)
+  var KEY = 'wetpaint:baseshape', shape = {}, k;
+  for (k in BASE.SHAPE) shape[k] = BASE.SHAPE[k];
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved) for (k in BASE.SHAPE) if (typeof saved[k] === 'number' && isFinite(saved[k])) shape[k] = clamp(saved[k], BASE.RANGE[k][0], BASE.RANGE[k][1]);
+  } catch (e) {}
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(shape)); } catch (e) {} }
+
+  var LABEL = { height: 'Height', belly: 'Body width', head: 'Head width', sink: 'Head sunk in', blend: 'Smoothing', depth: 'Depth', leg: 'Legs', arm: 'Arms', limb: 'Limb width' };
+  function shows(k, v) {                    // the number beside a slider, in units a person would use
+    if (k === 'height' || k === 'leg' || k === 'arm') return Math.round(v * 100) + ' cm';
+    if (k === 'belly' || k === 'head') return Math.round(v * 200) + ' cm';
+    return Math.round(v * 100) + '%';
   }
-  var wallTex = chart();
-  // the wall and floor are unlit, so they are exactly the palette's colours; shadows are laid over them on their own planes
-  var wall = new T.Mesh(new T.PlaneGeometry(40, 4), new T.MeshBasicMaterial({ map: wallTex }));
-  wall.position.set(0, 2, -0.75); scene.add(wall);
-  var floor = new T.Mesh(new T.PlaneGeometry(40, 14), new T.MeshBasicMaterial({ color: lin(css('--floor')) }));
-  floor.rotation.x = -PI / 2; floor.position.z = 6.25; scene.add(floor);
-  var skirting = new T.Mesh(new T.BoxGeometry(40, 0.1, 0.03), new T.MeshBasicMaterial({ color: lin(css('--rule')) }));
-  skirting.position.set(0, 0.05, -0.735); scene.add(skirting);
-  var shade = new T.ShadowMaterial({ color: lin('#3a2a3c'), opacity: 0.2 });
-  var floorShade = new T.Mesh(new T.PlaneGeometry(40, 14), shade);
-  floorShade.rotation.x = -PI / 2; floorShade.position.set(0, 0.002, 6.25); floorShade.receiveShadow = true; scene.add(floorShade);
-  var wallShade = new T.Mesh(new T.PlaneGeometry(40, 4), new T.ShadowMaterial({ color: lin('#3a2a3c'), opacity: 0.07 }));
-  wallShade.position.set(0, 2, -0.748); wallShade.receiveShadow = true; scene.add(wallShade);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { wallTex.dispose(); wall.material.map = wallTex = chart(); });
-  var bench = new T.Mesh(new T.BoxGeometry(1.5, 0.45, 0.44), new T.MeshLambertMaterial({ color: lin(css('--bench')) }));
-  bench.castShadow = bench.receiveShadow = true; bench.visible = false; scene.add(bench);
-
-  // ---------------------------------------------------------------- the line-up
-  var ORDER = ['odile', 'barnaby', 'ingrid', 'pell', 'abara', 'dex', 'florian', 'bram', 'marlow', 'pip'], GAP = 0.5, x = 0;
-  var figs = ORDER.map(function (id, i) {
-    var def = CAST.filter(function (d) { return d.id === id; })[0], f = Fig.create(def, { seed: (i * 0.37 + 0.11) % 1 });
-    var w = Math.max(0.74, def.build.shape.reduce(function (m, s) { return Math.max(m, s[1]); }, 0) * 2 + 0.42);
-    if (def.role === 'guard' && ORDER[i - 1] && CAST.filter(function (d) { return d.id === ORDER[i - 1]; })[0].role !== 'guard') x += GAP;
-    f.x = x + w / 2; x += w; f.yaw = 0; f.yawGoal = 0;
-    scene.add(f.root);
-    return f;
+  var inputs = {}, outs = {}, dirty = true;
+  Object.keys(BASE.SHAPE).forEach(function (k) {
+    var r = BASE.RANGE[k], lab = document.createElement('label'), inp = document.createElement('input'), out = document.createElement('output');
+    lab.textContent = LABEL[k]; lab.htmlFor = 's-' + k;
+    inp.type = 'range'; inp.id = 's-' + k; inp.min = r[0]; inp.max = r[1]; inp.step = r[2]; inp.value = shape[k];
+    out.setAttribute('data-noi18n', ''); out.htmlFor = inp.id; out.textContent = shows(k, shape[k]);
+    inp.addEventListener('input', function () { shape[k] = +inp.value; out.textContent = shows(k, shape[k]); dirty = true; $('said').textContent = ''; });
+    inp.addEventListener('change', keep);
+    inputs[k] = inp; outs[k] = out;
+    $('sliders').appendChild(lab); $('sliders').appendChild(inp); $('sliders').appendChild(out);
   });
-  var WIDTH = x;
-  figs.forEach(function (f) { f.x -= WIDTH / 2; f.root.position.set(f.x, 0, 0); });
-  var tags = figs.map(function (f) {
-    var d = document.createElement('div'); d.className = 'tagn' + (f.def.role === 'guard' ? ' guard' : '');
-    var b = document.createElement('b'); b.textContent = f.def.name; b.setAttribute('data-noi18n', '');
-    var s = document.createElement('span'); s.setAttribute('data-noi18n', '');
-    d.appendChild(b); d.appendChild(s); $('tags').appendChild(d); f.tagEl = d; f.tagSub = s;
-    return d;
+  $('reset').addEventListener('click', function () {
+    for (var k in BASE.SHAPE) { shape[k] = BASE.SHAPE[k]; inputs[k].value = shape[k]; outs[k].textContent = shows(k, shape[k]); }
+    keep(); dirty = true; $('said').textContent = '';
   });
+  $('copy').addEventListener('click', function () {
+    var o = {}, said = $('said'); Object.keys(shape).forEach(function (k) { o[k] = Math.round(shape[k] * 1000) / 1000; });
+    var text = JSON.stringify(o);
+    function plain() { said.textContent = text; }                           // no clipboard: show them, to be selected by hand
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { said.textContent = L.t('Copied. Paste them wherever you like.'); }, plain);
+    else plain();
+  });
+  document.addEventListener('backroom:lang', function () { Object.keys(outs).forEach(function (k) { outs[k].textContent = shows(k, shape[k]); }); $('said').textContent = ''; });
 
-  // ---------------------------------------------------------------- camera: the whole row, or one character
-  var view = { w: 1, h: 1, portrait: false }, focus = -1, anim = 'idle', pan = 0, panGoal = 0, panMax = 0, hintNow = 'Pick anyone for a closer look';
-  var cam = { x: 0, y: 1.2, z: 12, tx: 0, ty: 0.95 }, goal = { x: 0, y: 1.2, z: 12, tx: 0, ty: 0.95 };
-  function hfov() { return 2 * Math.atan(Math.tan(camera.fov * PI / 360) * camera.aspect); }
-  function frame() {
-    var th = Math.tan(camera.fov * PI / 360), hh = Math.tan(hfov() / 2);
-    if (focus < 0) {
-      var fit = (WIDTH / 2 + 0.25) / hh, d = fit;
-      if (fit > 15.5) d = clamp(1.45 / hh, 6.5, 13);                    // too narrow for everyone: show about three, and let the row slide
-      d = Math.max(d, 2.75 / (2 * th));                                   // never closer than head-to-toe of the tallest with room for the names
-      panMax = Math.max(0, WIDTH / 2 + 0.3 - d * hh); panGoal = clamp(panGoal, -panMax, panMax);
-      var hint = panMax > 0.05 ? 'Swipe along the row, tap anyone for a closer look' : 'Pick anyone for a closer look';
-      if (hint !== hintNow) $('hint').textContent = hintNow = hint;
-      goal.z = d; goal.x = goal.tx = panGoal; goal.ty = Math.max(0.8, 2 * d * th * 0.26); goal.y = goal.ty + d * 0.012;      // feet about three quarters of the way down
-    } else {
-      var f = figs[focus], card = $('card').getBoundingClientRect(), need = f.height + 0.62, free, d2, vis;
-      if (view.portrait) {                                                // card along the bottom: the character gets the space above it
-        free = clamp(1 - card.height / view.h - 0.09, 0.3, 1); d2 = need / free / (2 * th); vis = 2 * d2 * th;
-        d2 = Math.max(d2, (0.75 + f.height * 0.2) / hh);
-        vis = 2 * d2 * th; goal.z = d2; goal.tx = goal.x = f.x; goal.ty = f.height * 0.5 + 0.02 - vis * (card.height / view.h) / 2 + vis * 0.03; goal.y = goal.ty + d2 * 0.03;
-      } else {                                                            // card on the left: the character sits in the middle of what is left
-        d2 = need / (2 * th); vis = 2 * d2 * hh; var taken = (card.right + 12) / view.w;
-        d2 = Math.max(d2, 1.25 / ((1 - taken) * hh * 2)); vis = 2 * d2 * hh;
-        goal.z = d2; goal.tx = goal.x = f.x - vis * taken / 2; goal.ty = f.height * 0.5 + 0.03; goal.y = goal.ty + d2 * 0.035;
-      }
+  // ---------------------------------------------------------------- one body, seen from up to four sides at once
+  var VIEWS = [{ n: 'Front', yaw: 0 }, { n: 'Three-quarter', yaw: 0.72 }, { n: 'Side', yaw: PI / 2 }, { n: 'Back', yaw: PI }];
+  var SETS = { 1: [0], 2: [0, 2], 3: [0, 2, 3], 4: [0, 1, 2, 3] }, SPACE = 1;
+  var ANIMS = ['idle', 'walk', 'run', 'sneak', 'reach', 'caught', 'cheer'], NAMES = { idle: 'Idle', walk: 'Walk', run: 'Run', sneak: 'Sneak', reach: 'Reach', caught: 'Caught', cheer: 'Cheer' };
+  var figs = [], shown = 4, one = 0, spin = 0, spinGoal = 0, anim = 'idle';
+  var view = { w: 1, h: 1, portrait: false }, cam = { x: 0, y: 1, z: 9, tx: 0, ty: 0.7 }, goal = { x: 0, y: 1, z: 9, tx: 0, ty: 0.7 };
+  var tags = VIEWS.map(function () {
+    var d = document.createElement('div'), b = document.createElement('b'); d.className = 'tagn view'; d.appendChild(b); $('tags').appendChild(d);
+    return { el: d, b: b, text: '' };
+  });
+  function pressed(box, key, val) { Array.prototype.forEach.call(box.children, function (b) { b.setAttribute('aria-pressed', b.dataset[key] === String(val) ? 'true' : 'false'); }); }
+  VIEWS.forEach(function (v, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = v.n; b.dataset.v = i;
+    b.addEventListener('click', function () { one = i; spinGoal = 0; pressed($('views'), 'v', one); });
+    $('views').appendChild(b);
+  });
+  ANIMS.forEach(function (a) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = NAMES[a]; b.dataset.a = a;
+    b.addEventListener('click', function () { setAnim(a); });
+    $('anims').appendChild(b);
+  });
+  function setAnim(a) { anim = a; figs.forEach(function (f) { f.play(a); }); pressed($('anims'), 'a', a); }
+  pressed($('views'), 'v', one); pressed($('anims'), 'a', anim);
+
+  function rebuild() {                      // the shape changed: make the body again and stand it back where it was
+    var was = figs[0];
+    figs.forEach(function (f) { f.dispose(); });
+    Fig.forget('base-body');
+    var def = BASE.base(shape);
+    figs = VIEWS.map(function () {
+      var f = Fig.create(def, { seed: 0.31, anim: anim });
+      if (was) { f.t = was.t; f.life = was.life; f.update(0); }
+      scene.add(f.root); return f;
+    });
+    $('cH').textContent = Math.round(figs[0].height * 100) + ' cm';
+    dirty = false; frame();
+  }
+
+  function frame() {                        // how many views fit beside (or above) the card, and where the camera stands
+    var th = Math.tan(camera.fov * PI / 360), hh = th * camera.aspect, card = $('card').getBoundingClientRect();
+    var H = figs.length ? figs[0].height : 1.3, need = H + 0.6, d, d0, freeW = 1, freeH = 1, taken = 0, visH, visW, n;
+    SPACE = 2 * shape.belly + 0.38;                                       // room for the body and its arms
+    if (view.portrait) {                    // the card is a sheet along the bottom
+      freeH = clamp(1 - card.height / view.h - 0.1, 0.25, 1);
+      d0 = need / freeH / (2 * th);
+    } else {                                // the card is on the left
+      taken = clamp((card.right + 12) / view.w, 0, 0.7); freeW = 1 - taken;
+      d0 = (need + 0.2) / (2 * th);
     }
+    for (n = 4; n >= 1; n--) {              // as many views as fit without the body getting small
+      d = Math.max(d0, (n * SPACE + 0.1) / (2 * hh * freeW));
+      if (n === 1 || H / (2 * d * th) * view.h >= Math.max(150, 0.25 * view.h)) break;        // the body's height on screen, in px
+    }
+    shown = n; visH = 2 * d * th; visW = 2 * d * hh;
+    document.body.classList.toggle('one', shown === 1);
+    goal.z = d; goal.x = goal.tx = -visW * taken / 2;
+    if (view.portrait) { goal.ty = H * 0.5 + 0.02 - visH * (card.height / view.h) / 2 + visH * 0.03; goal.y = goal.ty + d * 0.03; }
+    else { goal.ty = H * 0.5 + 0.02; goal.y = goal.ty + d * 0.035; }
   }
   function resize() {
     view.w = window.innerWidth; view.h = window.innerHeight; view.portrait = view.w <= 760 && view.h > view.w;
     renderer.setSize(view.w, view.h, false); camera.aspect = view.w / view.h; camera.updateProjectionMatrix(); frame();
   }
 
-  // ---------------------------------------------------------------- the card
-  function words(def) { return L.get() === 'es' && def.es ? def.es : def; }
-  function fillCard() {
-    if (focus < 0) return;
-    var f = figs[focus], d = f.def, w = words(d), guard = d.role === 'guard', n = Math.round(f.height * 100);
-    $('card').className = guard ? 'guard' : '';
-    $('cRole').textContent = guard ? 'Security' : 'Visitor';
-    $('cNum').textContent = (focus + 1) + ' / ' + figs.length;
-    $('cName').textContent = d.name; $('cTag').textContent = w.tag; $('cBio').textContent = w.bio;
-    $('cH').textContent = L.get() === 'es' ? L.num(n / 100, { minimumFractionDigits: 2 }) + ' m' : n + ' cm';
-    $('cShape').textContent = w.shape; $('cWalk').textContent = w.walk; $('cLook').textContent = w.look;
-    $('cLookT').textContent = guard ? 'On watch' : 'At a painting'; $('cWalkT').textContent = L.get() === 'es' ? L.t('Gait') : 'Walk';
-  }
-  function fillTags() { figs.forEach(function (f) { f.tagSub.textContent = words(f.def).tag; }); }
-  Fig.ANIMS.forEach(function (a) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = ANIM_NAMES[a]; b.dataset.a = a; b.setAttribute('aria-pressed', a === anim ? 'true' : 'false');
-    b.addEventListener('click', function () { setAnim(a); });
-    $('anims').appendChild(b);
-  });
-  function setAnim(a) {
-    anim = a;
-    Array.prototype.forEach.call($('anims').children, function (b) { b.setAttribute('aria-pressed', b.dataset.a === a ? 'true' : 'false'); });
-    if (focus >= 0) figs[focus].play(a);
-    placeBench();
-  }
-  function placeBench() {
-    bench.visible = focus >= 0 && anim === 'sit';
-    if (bench.visible) { var f = figs[focus]; bench.position.set(f.x, 0.225, -0.03); bench.rotation.y = 0; }
-  }
-  function setFocus(i) {
-    if (focus >= 0 && focus !== i) { figs[focus].play('idle'); figs[focus].yawGoal = 0; }
-    focus = i;
-    document.body.classList.toggle('focus', i >= 0);
-    $('card').hidden = i < 0;
-    figs.forEach(function (f, j) { f.root.visible = i < 0 || j === i; });      // up close, the picked one has the wall to itself
-    if (i >= 0) { fillCard(); figs[i].play(anim); panGoal = clamp(figs[i].x, -panMax, panMax); }
-    placeBench(); frame();
-    if (i >= 0) requestAnimationFrame(frame);            // the card's size is only known once it is drawn
-  }
-  $('back').addEventListener('click', function () { setFocus(-1); });
-  $('prev').addEventListener('click', function () { setFocus((focus + figs.length - 1) % figs.length); });
-  $('next').addEventListener('click', function () { setFocus((focus + 1) % figs.length); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && focus >= 0) setFocus(-1);
-    else if (e.key === 'ArrowRight') setFocus(focus < 0 ? 0 : (focus + 1) % figs.length);
-    else if (e.key === 'ArrowLeft') setFocus(focus < 0 ? figs.length - 1 : (focus + figs.length - 1) % figs.length);
-    else if (/^[0-9]$/.test(e.key) && focus >= 0) setAnim(Fig.ANIMS[(+e.key + 9) % 10]);
-  });
-  document.addEventListener('backroom:lang', function () { fillCard(); fillTags(); });
-  fillTags();
+  // drag to turn the body: with one view it stays where you leave it, with several it swings back
+  var ptr = null, gl = $('gl');
+  gl.addEventListener('pointerdown', function (e) { ptr = { id: e.pointerId, x: e.clientX, from: spinGoal }; gl.classList.add('drag'); try { gl.setPointerCapture(e.pointerId); } catch (err) {} });
+  gl.addEventListener('pointermove', function (e) { if (ptr && e.pointerId === ptr.id) spinGoal = ptr.from + (e.clientX - ptr.x) * 0.012; });
+  function drop(e) { if (!ptr || e.pointerId !== ptr.id) return; ptr = null; gl.classList.remove('drag'); if (shown > 1) spinGoal = 0; }
+  gl.addEventListener('pointerup', drop); gl.addEventListener('pointercancel', drop);
 
-  // ---------------------------------------------------------------- pointer: drag the row, tap a character, spin the one in focus
-  var V = new T.Vector3(), ptr = null;
-  function nearest(px, py) {
-    var best = -1, bd = 1e9;
-    figs.forEach(function (f, i) {
-      V.set(f.x, f.height * 0.5, 0).project(camera); var sx = (V.x + 1) / 2 * view.w;
-      V.set(f.x, f.height + 0.1, 0).project(camera); var top = (1 - V.y) / 2 * view.h;
-      V.set(f.x, -0.25, 0).project(camera); var bot = (1 - V.y) / 2 * view.h;
-      V.set(f.x + 0.36, 0, 0).project(camera); var half = Math.abs((V.x + 1) / 2 * view.w - sx);
-      var d = Math.abs(px - sx);
-      if (d < half && py > top && py < bot && d < bd) { bd = d; best = i; }
-    });
-    return best;
-  }
-  canvas.addEventListener('pointerdown', function (e) {
-    ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0, pan: panGoal, yaw: focus >= 0 ? figs[focus].yawGoal : 0 };
-    try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
-    canvas.classList.add('drag');
-  });
-  canvas.addEventListener('pointermove', function (e) {
-    if (!ptr || e.pointerId !== ptr.id) return;
-    var dx = e.clientX - ptr.x; ptr.moved = Math.max(ptr.moved, Math.abs(dx) + Math.abs(e.clientY - ptr.y));
-    if (focus >= 0) figs[focus].yawGoal = ptr.yaw + dx * 0.012;
-    else { var per = 2 * cam.z * Math.tan(hfov() / 2) / view.w; panGoal = clamp(ptr.pan - dx * per, -panMax, panMax); frame(); }
-  });
-  function up(e) {
-    if (!ptr || e.pointerId !== ptr.id) return;
-    var tap = ptr.moved < 8; ptr = null; canvas.classList.remove('drag');
-    if (!tap) return;
-    var hit = nearest(e.clientX, e.clientY);
-    if (hit >= 0 && hit !== focus) setFocus(hit);
-  }
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', function () { ptr = null; canvas.classList.remove('drag'); });
-  canvas.addEventListener('wheel', function (e) {
-    if (focus >= 0 || !panMax) return;
-    panGoal = clamp(panGoal + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.004, -panMax, panMax); frame();
-  }, { passive: true });
-
-  // ---------------------------------------------------------------- loop
-  var last = performance.now(), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var last = performance.now(), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, V = new T.Vector3();
   function tick(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    var k = 1 - Math.exp(-dt * (calm ? 60 : 7));
-    ['x', 'y', 'z', 'tx', 'ty'].forEach(function (n) { cam[n] += (goal[n] - cam[n]) * k; });
+    if (dirty) rebuild();
+    var kc = 1 - Math.exp(-dt * (calm ? 60 : 7)), set = SETS[shown];
+    ['x', 'y', 'z', 'tx', 'ty'].forEach(function (n) { cam[n] += (goal[n] - cam[n]) * kc; });
     camera.position.set(cam.x, cam.y, cam.z); camera.lookAt(cam.tx, cam.ty, 0);
+    if (shown > 1 && !ptr) spinGoal = 0;
+    spin += (spinGoal - spin) * (1 - Math.exp(-dt * 12));
+    document.body.classList.toggle('spun', Math.abs(spin) > 0.08);
     figs.forEach(function (f, i) {
-      f.yaw += (f.yawGoal - f.yaw) * (1 - Math.exp(-dt * 12)); f.root.rotation.y = f.yaw;
-      if (f.root.visible) f.update(dt);
+      var j = set.indexOf(i), tag = tags[i];
+      f.root.visible = j >= 0; tag.el.style.display = j >= 0 ? '' : 'none';
+      if (j < 0) return;
+      var v = VIEWS[shown === 1 ? one : i];
+      f.root.position.x = (j - (shown - 1) / 2) * SPACE; f.root.rotation.y = v.yaw + spin;
+      f.update(dt);
+      if (tag.text !== v.n) tag.b.textContent = tag.text = v.n;
     });
     renderer.render(scene, camera);
-    figs.forEach(function (f) {
-      V.set(f.x, -0.06, 0.1).project(camera);
-      f.tagEl.style.transform = 'translate(' + ((V.x + 1) / 2 * view.w).toFixed(1) + 'px,' + ((1 - V.y) / 2 * view.h).toFixed(1) + 'px) translate(-50%,0)';
+    figs.forEach(function (f, i) {
+      if (!f.root.visible) return;
+      V.set(f.root.position.x, -0.07, 0.1).project(camera);
+      tags[i].el.style.transform = 'translate(' + ((V.x + 1) / 2 * view.w).toFixed(1) + 'px,' + ((1 - V.y) / 2 * view.h).toFixed(1) + 'px) translate(-50%,0)';
     });
     requestAnimationFrame(tick);
   }
-  window.addEventListener('resize', resize); resize();
+  window.addEventListener('resize', resize);
+  rebuild(); resize();
   ['x', 'y', 'z', 'tx', 'ty'].forEach(function (n) { cam[n] = goal[n]; });
   requestAnimationFrame(tick);
 
-  // for tests and for the next steps of the game
-  WP.viewer = { figs: figs, focus: setFocus, anim: setAnim, renderer: renderer, scene: scene, camera: camera, cam: cam, goal: goal };
+  WP.viewer = { figs: function () { return figs; }, shape: shape, set: function (k, v) { shape[k] = v; inputs[k].value = v; outs[k].textContent = shows(k, v); dirty = true; }, anim: setAnim,
+    renderer: renderer, scene: scene, camera: camera, cam: cam, goal: goal, shown: function () { return shown; } };   // for tests
 })();
 </script>
 </body>

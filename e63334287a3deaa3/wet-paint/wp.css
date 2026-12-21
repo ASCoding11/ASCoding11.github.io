@@ -1,0 +1,127 @@
+/* Wet Paint: one stylesheet for the base body page (index.html) and the saved museum models (museummodels.html).
+   The palette and type are the style brief at the top of index.html. */
+:root{
+  --paper:#f6f0e3; --wall:#ece3d2; --floor:#d9cdb6; --rule:#cfc3ab; --ink:#231b24; --ink-dim:rgba(35,27,36,.64); --line:rgba(35,27,36,.16);
+  --brass:#b8862a; --ox:#8e2f3a; --bench:#9b7b5c; --card:rgba(250,246,237,.94);
+  --f-title:'DM Serif Display',Georgia,'Times New Roman',serif; --f-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--wall);color:var(--ink);font-family:var(--f-body);overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl.drag{cursor:grabbing}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+
+#top{position:fixed;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) 0 calc(20px + env(safe-area-inset-left,0px));pointer-events:none}
+#top>*{pointer-events:auto}
+.mark{display:flex;flex-direction:column;gap:2px}
+.mark b{font-family:var(--f-title);font-weight:400;font-size:30px;line-height:1;letter-spacing:.01em}
+.mark span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+#lang{font-size:13px}
+
+/* name tags under the line-up */
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tagn{position:absolute;left:0;top:0;transform:translate(-50%,0);text-align:center;white-space:nowrap;transition:opacity .25s;will-change:transform}
+.tagn b{display:block;font-family:var(--f-title);font-weight:400;font-size:19px;line-height:1.1}
+.tagn span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-top:2px}
+.tagn.guard span{color:var(--ox)}
+body.focus .tagn{opacity:0}
+#hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;font-size:13px;font-weight:500;color:var(--ink-dim);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap;transition:opacity .25s}
+body.focus #hint{opacity:0;pointer-events:none}
+
+/* the card: a museum label */
+#card{position:fixed;left:calc(24px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);width:min(380px,38vw);max-height:calc(100% - 120px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px 18px;box-shadow:0 14px 40px rgba(35,27,36,.14)}
+#card .kind{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
+#card .kind i{width:9px;height:9px;border-radius:50%;background:var(--brass);flex:none}
+#card.guard .kind i{background:var(--ox)}
+#card.guard .kind b{color:var(--ox)}
+#card .kind b{font-weight:700;color:var(--ink)}
+#card .kind span{margin-left:auto}
+#card h1{font-family:var(--f-title);font-weight:400;font-size:44px;line-height:1;margin:0}
+#card .tagl{margin:6px 0 12px;font-size:15px;font-weight:500;color:var(--ink-dim)}
+#card .bio{margin:0 0 14px;font-size:15px;line-height:1.45}
+#card dl{margin:0 0 14px;padding:12px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.5px;line-height:1.35}
+#card dt{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);padding-top:2px;white-space:nowrap}
+#card dd{margin:0}
+#anims{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+#anims button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:500}
+#anims button:hover{border-color:var(--ink)}
+#anims button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:500;padding:0 14px}
+.nav button:hover{border-color:var(--ink)}
+.nav .arrow{width:48px;padding:0;font-size:20px;line-height:1}
+.nav #back{margin-right:auto}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* phones held upright: the card is a sheet along the bottom */
+@media (max-width:760px) and (orientation:portrait){
+  .mark b{font-size:24px}.mark span{font-size:10.5px}
+  .tagn b{font-size:17px}
+  #card{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:50%;border-radius:14px 14px 0 0;border-width:1px 0 0;padding:16px calc(18px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
+  #card h1{font-size:34px}
+  #card .tagl{margin:4px 0 8px;font-size:14px}
+  #card .bio{font-size:14px;margin-bottom:10px}
+  #card dl{font-size:13px;gap:5px 12px;padding-top:10px;margin-bottom:10px}
+  #anims{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:10px 18px 2px;scrollbar-width:none}
+  #anims::-webkit-scrollbar{display:none}
+  #anims button{flex:none;min-height:40px}
+  .nav{margin-top:10px}
+}
+/* phones on their side and other short screens: a narrow card, tighter type */
+@media (max-height:520px){
+  .tagn b{font-size:15px}.tagn span{display:none}                      /* ten names across a short, wide screen: the roles would run into each other */
+  #card{width:min(400px,48vw);max-height:calc(100% - 20px);padding:12px 16px 10px}
+  #card h1{font-size:26px}
+  #card .tagl{margin:3px 0 8px;font-size:13.5px}
+  #card .bio{font-size:13px;margin-bottom:8px;line-height:1.35}
+  #card dl{font-size:12.5px;gap:4px 10px;padding-top:8px;margin-bottom:8px}
+  #anims{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:8px 16px 2px;gap:5px;scrollbar-width:none}
+  #anims::-webkit-scrollbar{display:none}
+  #anims button{flex:none;min-height:32px;padding:0 10px;font-size:12.5px}
+  .nav{margin-top:6px}.nav button{min-height:36px}
+  .mark b{font-size:22px}.mark span{display:none}
+  body.focus .mark{visibility:hidden}
+  #hint{bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){.tagn,#hint{transition:none}}
+
+/* links between the two pages */
+.mark a{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);text-underline-offset:3px}
+.mark a:hover,.more a:hover{color:var(--ink)}
+.more{margin:10px 0 0;font-size:13px}
+.more a{color:var(--ink-dim);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* the base body page: the card is always open and holds the shape sliders */
+.tagn.view b{font-size:16px}
+body.spun .tagn.view{opacity:0}
+#card h1+.bio{margin-top:12px}
+#sliders{display:grid;grid-template-columns:auto 1fr 3.4em;align-items:center;gap:2px 12px;padding:10px 0 12px;border-top:1px solid var(--line);font-size:13px}
+#sliders label{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);white-space:nowrap}
+#sliders output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+#sliders input{width:100%;min-width:0;height:28px;margin:0;accent-color:var(--ink);cursor:pointer;touch-action:pan-y}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.chips+.chips{margin-top:12px}
+.chips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:500}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#views{display:none}
+body.one #views{display:flex}
+.nav .grow{margin-right:auto}
+#said{margin:8px 0 0;min-height:1.2em;font-size:12.5px;color:var(--ink-dim)}
+@media (pointer:coarse){#sliders input{height:40px}}
+@media (max-width:760px) and (orientation:portrait){
+  #sliders{font-size:12.5px;padding:8px 0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:10px 18px 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;min-height:40px}
+}
+@media (max-height:520px){
+  #sliders{padding:6px 0;gap:0 10px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:8px 16px 2px;gap:5px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;min-height:32px;padding:0 10px;font-size:12.5px}
+  body.base .mark{visibility:hidden}
+}
