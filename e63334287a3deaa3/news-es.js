@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: 300,000 more answers count": "Deepword: 300.000 respuestas más cuentan",
+    "Even more answers": "Aún más respuestas",
+    "Deepword": "Deepword",
+    "Over 300,000 more right answers across 560 prompts, from rare sports and salad dressings to rainforest animals.": "Más de 300.000 respuestas correctas nuevas en 560 preguntas, desde deportes raros y aderezos de ensalada hasta animales de la selva.",
+    "421 prompts now take 1,500 or more answers, so your deep cuts are far more likely to count.": "421 preguntas aceptan ahora 1.500 respuestas o más, así que tus respuestas más raras tienen muchas más opciones de contar.",
+    "New answers are rare picks, so they score as deep dives.": "Las respuestas nuevas son poco comunes, así que puntúan como inmersiones profundas.",
     "Boostball: a little sharper, a little less bright": "Boostball: un poco más nítido y un poco menos brillante",
     "Boostball": "Boostball",
     "On Pretty graphics the picture is a touch sharper: the edges of cars, the grass and the banners are crisper.": "Con los gráficos Lindo la imagen es un poco más nítida: los bordes de los coches, el césped y los carteles se ven más definidos.",

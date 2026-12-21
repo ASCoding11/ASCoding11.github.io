@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.118', title: 'Deepword: 300,000 more answers count', kind: 'feature',
+     cover: 'Even more answers', tags: ['Deepword'], items: [
+      'Over 300,000 more right answers across 560 prompts, from rare sports and salad dressings to rainforest animals.',
+      '421 prompts now take 1,500 or more answers, so your deep cuts are far more likely to count.',
+      'New answers are rare picks, so they score as deep dives.']},
     {date: '2026-12-21', version: '2.117.2', title: 'Boostball: a little sharper, a little less bright', kind: 'fix',
      tags: ['Boostball'], items: [
       'On Pretty graphics the picture is a touch sharper: the edges of cars, the grass and the banners are crisper.',
