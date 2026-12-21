@@ -1334,3 +1334,339 @@ WeVideo
 Magisto
 Animoto
 Biteable
+# pass 2: more real answers
+Doom
+Quake
+Half-Life
+Counter-Strike|cs go|counter strike 2
+League of Legends
+Valorant
+World of Warcraft
+Overwatch
+Among Us
+Terraria
+Stardew Valley
+Civilization
+Age of Empires
+StarCraft
+Diablo
+Portal
+Dota 2
+Apex Legends
+Rocket League
+Geometry Dash
+Myst
+Zork
+Tetris
+Wolfenstein 3D
+Lemmings
+Prince of Persia
+RollerCoaster Tycoon
+Zoo Tycoon
+Club Penguin
+RuneScape
+Poptropica
+Krunker
+Slither.io
+Agar.io
+Wordle
+Candy Crush
+Angry Birds
+Flappy Bird
+Subway Surfers
+Temple Run
+Pokemon Go
+Genshin Impact
+Grand Theft Auto V|gta v|gta 5
+Notepad++|notepad plus plus
+WinDirStat
+TreeSize
+Process Explorer
+Sysinternals
+HWiNFO
+Xbox Game Bar
+Snip and Sketch
+Windows Media Center
+Windows Sandbox
+BitLocker
+DirectX
+NET Framework|dot net|dotnet
+Java
+Python
+Silverlight
+Stickies
+Voice Memos
+Podcasts app|apple podcasts
+Freeform
+Image Capture
+Keychain Access
+Migration Assistant
+Grapher
+Find My
+Game Center
+iDVD
+iWeb
+iChat
+Sherlock
+Front Row
+Rosetta
+Final Cut Express
+Shake
+Soundtrack Pro
+DVD Studio Pro
+Logic Express
+AppleScript
+ResEdit
+StuffIt|stuffit expander
+System 6
+Mac OS 8
+Copland
+A UX
+Lisa OS
+Apple DOS
+ProDOS
+GS OS
+Newton OS
+iPhone OS
+GNOME
+KDE Plasma|kde
+Xfce
+Cinnamon
+LXDE
+LXQt
+i3
+Hyprland
+Wayland
+X11|x window system|xorg
+systemd
+GRUB
+BusyBox
+GCC
+Clang
+LLVM
+GDB
+Make
+CMake
+Valgrind
+Samba
+CUPS
+cron
+OpenSSH|ssh
+rsync
+curl
+wget
+htop
+neofetch
+apt
+pacman
+Flatpak
+Timeshift
+GNOME Boxes
+Proxmox
+ESXi|vmware esxi
+Xen
+KVM
+Vagrant
+Podman
+Nextcloud
+ownCloud
+Pi-hole
+Home Assistant
+OpenWrt
+DD-WRT
+Unraid
+OpenMediaVault
+FreeNAS
+Android-x86
+Bliss OS
+Remix OS
+Phoenix OS
+Endless OS
+BackTrack
+Trisquel
+PureOS
+Devuan
+Artix Linux
+CachyOS
+Nobara
+Bazzite
+ChimeraOS
+Fedora Silverblue
+Ubuntu Budgie
+Ubuntu Server
+DietPi
+Armbian
+Asahi Linux
+Scientific Linux
+Amazon Linux
+CoreOS
+Slax
+Porteus
+Sabayon
+Funtoo
+CRUX
+Guix
+Hannah Montana Linux
+Red Star OS
+Astra Linux
+Ubuntu Kylin|kylin
+OpenHarmony
+Windows 2.0
+Windows 3.0
+Windows NT 4.0
+Windows Server 2003
+Windows Longhorn|longhorn
+Windows Home Server
+Windows Embedded
+Windows 10X
+Windows 365
+Xbox OS|xbox system software
+PlayStation system software|orbis os
+Nintendo Switch system software|horizon os
+Meta Horizon OS
+EPOC
+Magic Cap
+PenPoint
+SkyOS
+Syllable
+AtheOS
+Kickstart
+TRSDOS|trs dos
+Atari DOS
+MSX-DOS
+MP M
+86-DOS|qdos
+Novell NetWare|netware
+Banyan VINES
+OS 360
+MVS
+VM CMS
+TOPS-10
+TOPS-20
+CTSS
+RSX-11
+RT-11
+UNICOS
+Mach
+GNU Hurd|hurd
+seL4
+MidnightBSD
+NomadBSD
+Ultrix
+Coherent
+Venix
+Xinu
+eCos
+NuttX
+Mbed OS
+TinyOS
+Nucleus RTOS
+pSOS
+ChibiOS
+Cisco IOS
+NX-OS
+RouterOS
+FortiOS
+PAN-OS
+VyOS
+ONTAP
+DiskStation Manager|synology dsm
+QTS
+Android Things
+Fitbit OS
+Pebble OS
+Zepp OS
+BlackBerry Tablet OS
+Windows Phone 8
+Series 40
+S60
+UIQ
+Moblin
+Openmoko
+Plasma Mobile
+Mobian
+Replicant
+CopperheadOS
+Paranoid Android
+Pixel Experience
+crDroid
+Resurrection Remix
+OmniROM
+AOSP|android open source project
+OriginOS
+Flyme
+MagicOS
+Nothing OS
+HTC Sense
+TouchWiz
+WorldWideWeb|nexus browser
+Line Mode Browser
+ViolaWWW
+Erwise
+Cello
+Arena browser
+Amaya
+Galeon
+Phoenix browser
+Mozilla Firebird
+Iceweasel
+GNU IceCat|icecat
+Basilisk
+Otter Browser
+Falkon|qupzilla
+Dillo
+NetSurf
+w3m
+ELinks
+Ladybird
+Servo
+Nyxt
+Luakit
+Dooble
+SlimBrowser
+Slimjet
+Torch browser
+Epic Privacy Browser
+Cent Browser
+Baidu Browser
+Thorium
+Cromite
+Bromite
+Fennec
+Onion Browser
+Opera Touch
+Opera Air
+Opera One
+MSN Explorer
+AOL Explorer
+NetPositive
+Shiira
+Rockmelt
+Swiftfox
+Conkeror
+Uzbl
+Skyfire
+NetFront
+Blazer
+Via browser
+Firefox Reality
+Wolvic
+Meta Quest Browser|oculus browser
+Nintendo DS Browser
+Internet Channel
+Chrome Canary
+Firefox Developer Edition
+Firefox ESR
+Safari Technology Preview
+Blisk
+Polypane
+Beaker Browser
+Ferdium
+Franz
+Rambox
+SigmaOS
+Arc Search
+GreenBrowser
+Quark browser
+Huawei Browser
+Mi Browser

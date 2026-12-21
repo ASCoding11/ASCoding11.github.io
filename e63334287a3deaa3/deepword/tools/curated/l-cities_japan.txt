@@ -171,8 +171,140 @@ Yufu|yufuin
 # a city and a town the data had filed under the name of a district inside them (dropped below)
 Tomisato
 Bihoro|biboro|biholo
+Yūbari|yubari
+Ashibetsu
+Mikasa
+Utashinai
+Kazuno
+Sakuragawa
+Hidaka
+Fujimino
+Katsuura
+Katori
+Suzu
+Nomi
+Seki
+Mizuho
+Hida
+Makinohara
+Kōnan|konan
+Toba
+Miyazu
+Nagaokakyō|nagaokakyo
+Ōsakasayama|osakasayama
+Asago
+Tatsuno
+Uda
+Tanabe
+Sanuki
+Seiyo
+Muroto
+Aki
+Sukumo
+Tosashimizu
+Shimanto
+Kami
+Kama
+Nakagawa
+Taku
+Imari
+Ureshino
+Tamana
+Kamiamakusa|kami amakusa
+Nakatsu
+Taketa
+Usa
+Ebino
+Nishinoomote
+Tarumizu
+Satsumasendai|satsuma sendai
+Hioki
+Yahata
+Urawa
+Shimizu
+Koza
+Hakuba
+Minakami
+Yoichi
+Kutchan
+Shiraoi
+Tōyako|toyako
+Rusutsu
+Naoshima
+Miyajima
+Kinosaki
+Tsumago
+Magome
+Shirakawa-gō|shirakawago|shirakawa go
+Motobu
+Onna
+Kadena
+Nozawa Onsen|nozawaonsen
+Zaō|zao
+Ginzan Onsen|ginzan onsen
+Kurokawa Onsen
+Arima Onsen
+Dōgo Onsen|dogo onsen
+Tsuwano
+Kurashiki Bikan
+Uchiko
+Chiran
+Obi
+Shodoshima
+Tonosho
+Oki
+Rishiri
+Rebun
+Shari
+Rausu
+Teshikaga
+Akan
+Niki
+Esashi
+Matsumae
+Fukushima Hokkaido
+Ogasawara
+Hachijō|hachijo
+Miyake
+Taketomi
+Yonaguni
+Iriomote
+Zamami
+Tokashiki
+Kumejima
+Kitadaito
+Minamidaito
+Tokunoshima
+Yoron
+Kikai
+Wadomari
+Yokoze
+Ogano
+Nagatoro
+Okutama
+Hinohara
+Mizukami
+Hakone Yumoto
+Kawaguchiko
+Yamanakako
+Narusawa
+Oshino
+Fujikawa
 
 [drop]
+# spellings that are other cities, added back under [add]
+Tamano|tamana
+Nakatsugawa|nakatsu
+Hita|hida
+Shimoda|shimanto
+Mutsu|tanabe
+Tosayamadachō-nakano|kami|kama
+Umeki|hioki
+Hakonegasaki|mizuho
+Yamashita|konan
+Gobō|hidaka
+Sayama|osakasayama
+Fujimi|fujimino
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
 # spellings that are other cities: each is added back as its own answer under [add]
 Naha|okinawa|okinava|okinawa chhi|lungsod ng okinawa|okinawa city

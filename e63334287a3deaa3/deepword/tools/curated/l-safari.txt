@@ -954,7 +954,6 @@ Fat tailed gecko
 Ground gecko
 Turner's gecko
 Tropical girdled lizard
-Leopard tortoise
 Spurred tortoise|sulcata
 Hinged tortoise
 Bell's hinge back tortoise
@@ -1114,6 +1113,516 @@ Bark scorpion
 Deathstalker
 Mite
 Pseudoscorpion
+Gunther's dik-dik
+Red forest duiker
+Maxwell's duiker
+Red-flanked duiker
+Pelzeln's gazelle
+Heuglin's gazelle
+Eastern chimpanzee
+Sooty mangabey
+Golden-bellied mangabey
+Crested mangabey
+Preuss's monkey
+Sclater's guenon
+Red-eared guenon
+Crowned guenon
+Wolf's mona monkey
+Dent's mona monkey
+Campbell's mona monkey
+Lesser spot-nosed monkey
+Greater spot-nosed monkey
+Red-bellied monkey
+Roloway monkey
+Hamlyn's monkey
+Western red colobus
+Udzungwa red colobus
+Ugandan red colobus
+Tana River red colobus
+Kirk's red colobus
+Black colobus
+Northern talapoin
+Allen's galago
+Thick-tailed greater galago
+Garnett's galago
+Zanzibar galago
+Mohol galago
+Verreaux's sifaka
+Coquerel's sifaka
+Diademed sifaka
+Golden-crowned sifaka
+Black lemur
+Red-fronted lemur
+Crowned lemur
+Brown lemur
+Red ruffed lemur
+Sportive lemur
+Woolly lemur
+Dwarf lemur
+Fork-marked lemur
+Greater bamboo lemur
+Golden bamboo lemur
+Black-legged mongoose
+Gambian mongoose
+Liberian mongoose
+Jackson's mongoose
+Ring-tailed vontsira
+Malagasy civet|fanaloka
+Falanouc
+Rusty-spotted genet
+Cape genet
+Giant forest genet
+Johnston's genet
+Barbary lion
+Smith's red rock hare
+Natal red rock hare
+Ethiopian highland hare
+South African ground squirrel
+Barbary ground squirrel
+Gambian sun squirrel
+Ochre bush squirrel
+Giant forest squirrel
+Crested rat|maned rat
+African crested porcupine
+Pouched mouse
+Fat mouse
+Climbing mouse
+African pygmy mouse
+Woodland dormouse
+Whistling rat
+Common mole rat
+Silvery mole rat
+Bushveld gerbil
+Hairy-footed gerbil
+Fat-tailed gerbil
+Fat sand rat
+Lesser Egyptian jerboa
+Hero shrew|armored shrew
+Reddish-grey musk shrew
+Short-eared elephant shrew
+Black and rufous sengi
+Golden-rumped sengi
+Checkered sengi
+Bushveld sengi
+Round-eared sengi
+Grey-faced sengi
+Yellow-spotted hyrax
+White-bellied pangolin
+Wahlberg's epauletted fruit bat
+Mauritian tomb bat
+Egyptian free-tailed bat
+Angolan free-tailed bat
+Cape serotine
+Banana bat
+Commerson's leaf-nosed bat
+Little free-tailed bat
+Hildebrandt's horseshoe bat
+Butterfly bat
+Banded snake eagle
+Ayres's hawk-eagle
+Cassin's hawk-eagle
+Eastern imperial eagle
+Golden eagle
+Greater spotted eagle
+Honey buzzard
+Bat hawk
+African cuckoo-hawk
+Eastern chanting goshawk
+Little sparrowhawk
+Black sparrowhawk
+Ovambo sparrowhawk
+Rufous-breasted sparrowhawk
+Western marsh harrier
+Black harrier
+Taita falcon
+Sooty falcon
+Eleonora's falcon
+Barbary falcon
+Saker falcon
+Eurasian hobby
+African hobby
+Dickinson's kestrel
+Grey kestrel
+Fox kestrel
+Red-footed falcon
+Cape eagle-owl
+Pharaoh eagle-owl
+Little owl
+Southern white-faced owl
+Northern white-faced owl
+Akun eagle-owl
+Fraser's eagle-owl
+Shelley's eagle-owl
+Usambara eagle-owl
+Abyssinian owl
+Red-chested owlet
+Sokoke scops owl
+Pemba scops owl
+Eurasian scops owl
+Malagasy pond heron
+African openbill
+Little grebe|dabchick
+Great crested grebe
+Black-necked grebe
+Blue-winged goose
+Mangrove kingfisher
+Shining-blue kingfisher
+Northern carmine bee-eater
+Rosy bee-eater
+Black bee-eater
+Blue-headed bee-eater
+Somali bee-eater
+Bohm's bee-eater
+Blue-throated roller
+Southern yellow-billed hornbill
+Eastern yellow-billed hornbill
+African grey hornbill
+Jackson's hornbill
+Hemprich's hornbill
+Bradfield's hornbill
+Monteiro's hornbill
+Pale-billed hornbill
+Piping hornbill
+Black-casqued hornbill
+Yellow-casqued hornbill
+White-thighed hornbill
+White-crested hornbill
+Violet woodhoopoe
+Black-billed woodhoopoe
+Fischer's turaco
+White-crested turaco
+Rwenzori turaco
+White-cheeked turaco
+Red-crested turaco
+Prince Ruspoli's turaco
+Bannerman's turaco
+Guinea turaco
+Black-billed barbet
+Bearded barbet
+Yellow-billed barbet
+Vieillot's barbet
+Red-fronted barbet
+Hairy-breasted barbet
+Yellow-fronted tinkerbird
+Moustached tinkerbird
+Hunter's sunbird
+Shining sunbird
+Pygmy sunbird
+Regal sunbird
+Palestine sunbird
+Cape weaver
+Taveta golden weaver
+Northern masked weaver
+Yellow-backed weaver
+Jackson's golden-backed weaver
+Clarke's weaver
+Black-winged bishop
+Zanzibar red bishop
+Yellow-crowned bishop
+Steel-blue whydah
+Red-headed finch
+African silverbill
+Black-rumped waxbill
+Crimson-rumped waxbill
+Blue-capped cordon-bleu
+Green twinspot
+Pink-throated twinspot
+Peters's twinspot
+Magpie mannikin
+Blue-billed firefinch
+Southern citril
+Somali golden-breasted bunting
+Lark-like bunting
+Crested lark
+Thekla lark
+Desert lark
+Karoo lark
+Clapper lark
+Short-tailed lark
+Rudd's lark
+Botha's lark
+Greater hoopoe-lark
+Dusky lark
+Pink-billed lark
+Stark's lark
+Gray's lark
+Long-billed pipit
+Golden pipit
+Striped pipit
+Sharpe's longclaw
+White wagtail
+Grey wagtail
+Brown-necked raven
+Piapiac
+Stresemann's bushcrow
+Black-bellied starling
+Bristle-crowned starling
+Slender-billed starling
+Waller's starling
+Kenrick's starling
+Abbott's starling
+Sharpe's starling
+Stuhlmann's starling
+Magpie starling
+Common myna
+White-rumped babbler
+Northern pied babbler
+Scaly babbler
+Brown babbler
+Black-faced babbler
+Winding cisticola
+Levaillant's cisticola
+Wing-snapping cisticola
+Siffling cisticola
+Trilling cisticola
+Red-faced cisticola
+Singing cisticola
+Hunter's cisticola
+Stout cisticola
+Aberdare cisticola
+Tiny cisticola
+Black-chested prinia
+Karoo prinia
+Drakensberg prinia
+Pale prinia
+Banded prinia
+Bar-throated apalis
+Black-headed apalis
+Yellow-bellied eremomela
+Green-capped eremomela
+Burnt-neck eremomela
+Red-faced crombec
+Northern crombec
+African spotted creeper
+White-eyed slaty flycatcher
+Ashy flycatcher
+Fiscal flycatcher
+Chat flycatcher
+Marico flycatcher
+Silverbird
+Blue-mantled crested flycatcher
+African blue flycatcher
+White-tailed blue flycatcher
+Brown-throated wattle-eye
+Black-throated wattle-eye
+Chestnut wattle-eye
+Cape batis
+Pririt batis
+Taita fiscal
+Northern white-crowned shrike
+Southern white-crowned shrike
+Woodchat shrike
+Masked shrike
+Isabelline shrike
+Red-tailed shrike
+Souza's shrike
+Mackinnon's shrike
+Uhehe fiscal
+Bokmakierie
+Orange-breasted bushshrike
+Black-headed gonolek
+Rosy-patched bushshrike
+Black-fronted bushshrike
+Doherty's bushshrike
+Black cuckooshrike
+Grey cuckooshrike
+Purple-throated cuckooshrike
+Eurasian golden oriole
+Green-headed oriole
+Black cuckoo
+African cuckoo
+Common cuckoo
+Blue-headed coucal
+Wahlberg's honeybird
+Bruce's green pigeon
+African olive pigeon
+Delegorgue's pigeon
+Blue-spotted wood dove
+Black-billed wood dove
+European turtle dove
+Lemon dove
+Niam-niam parrot
+Brown-necked parrot
+Yellow-fronted parrot
+Nyasa lovebird
+Black-winged lovebird
+Nyanza swift
+Scarce swift
+Bohm's spinetail
+Mottled spinetail
+Angola swallow
+Ethiopian swallow
+Pearl-breasted swallow
+Blue swallow
+Grey-rumped swallow
+Common house martin
+Plain martin
+Eastern saw-wing
+Square-tailed nightjar
+Slender-tailed nightjar
+Montane nightjar
+Dusky nightjar
+Rufous-cheeked nightjar
+Donaldson Smith's nightjar
+European nightjar
+Little brown bustard
+Black korhaan
+Blue korhaan
+Karoo korhaan
+Ruppell's korhaan
+Common crane
+Shelley's francolin
+Grey-breasted spurfowl
+Hildebrandt's spurfowl
+Jackson's spurfowl
+Cape spurfowl
+Red-billed spurfowl
+Scaly francolin
+Grey-winged francolin
+Orange River francolin
+Moorland francolin
+Red-winged francolin
+Clapperton's francolin
+Blue quail
+Common buttonquail
+Kurrichane buttonquail
+Hottentot buttonquail
+Lichtenstein's sandgrouse
+Spotted sandgrouse
+White-crowned lapwing
+Caspian plover
+Three-banded courser
+Violet-tipped courser
+Peters's rock agama
+Southern rock agama
+Namibian rock agama
+Kenya rock agama
+Ocellated skink
+Western three-striped skink
+Giant leaf-tailed gecko
+Moorish gecko
+Parson's chameleon
+Fischer's chameleon
+Meller's chameleon
+Cape dwarf chameleon
+Graceful chameleon
+Senegal chameleon
+Leaf chameleon
+Zebra spitting cobra
+Common slug-eater
+Rhombic egg-eater
+Great Lakes bush viper
+Variable bush viper
+Montpellier snake
+Black-headed centipede eater
+Purple-glossed snake
+Kenyan sand boa
+Javelin sand boa
+Ethiopian mountain adder
+Desert black snake
+Radiated tortoise
+Ploughshare tortoise
+Speckled padloper
+Kalahari tent tortoise
+Serrated tortoise
+Pan hinged terrapin
+African forest turtle
+Zambezi flapshell turtle
+Desert rain frog
+Hairy frog
+Leaf-folding frog
+Bubbling kassina
+Running frog
+Tomato frog
+Mantella
+Golden mantella
+Cape river frog
+Micro frog
+Kihansi spray toad
+Squeaker catfish
+Upside-down catfish
+African arowana
+African butterflyfish
+Kafue pike
+Largemouth yellowfish
+Kapenta
+Labeo
+Mbuna
+Peacock cichlid
+Frontosa
+Jewel cichlid
+Kribensis
+CMR beetle
+Tok-tokkie beetle
+Namib desert beetle|fogstand beetle
+Rove beetle
+Bombardier beetle
+Oil beetle
+Stable fly
+Tumbu fly
+Crane fly
+Bee fly
+Leafcutter bee
+Potter wasp
+Pugnacious ant
+Fungus-growing termite
+Snouted termite
+African giant swallowtail
+Emperor swallowtail
+Bushveld purple tip
+African leaf butterfly
+Forest queen
+Pearl charaxes
+Green-veined charaxes
+Diadem butterfly
+Danaid eggfly
+African wood white
+Common dotted border
+Zebra white
+Pea blue
+Madagascan sunset moth
+Pine emperor moth
+Speckled emperor moth
+Convolvulus hawkmoth
+Hummingbird hawkmoth
+Golden baboon spider
+Orange baboon spider
+King baboon spider
+Darwin's bark spider
+Wall spider
+Fishing spider
+Bird dropping spider
+Lynx spider
+Creeping scorpion
+Velvet worm
+African migratory locust
+Milkweed locust
+Stick grasshopper
+Spiny flower mantis
+Dung fly
+Desert hedgehog
+Ethiopian hedgehog
+Somali hedgehog
+Brown greater galago
+Somali galago
+Swayne's hartebeest
+Tora hartebeest
+Western hartebeest
+Mongalla gazelle
+Upemba lechwe
+Blanford's fox
+Saharan striped polecat
+Flat-headed rock agama
+Black-necked agama
+Spiny-tailed lizard|uromastyx
+Ornate monitor
+Calabar burrowing python
+Sooty boubou
+Bare-eyed thrush
+Spotted morning thrush
+Twig wilter
+White-crowned starling
+Black-headed lapwing
 
 [drop]
 

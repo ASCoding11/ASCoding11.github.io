@@ -1175,6 +1175,658 @@ twister
 pictionary
 charades
 trivial pursuit
+Apollo food sticks
+Shrimp cocktail
+Thermostabilized meals
+Rehydratable food
+Freeze dried meals
+Freeze dried fruit
+Freeze dried strawberries
+Freeze dried peaches
+Dehydrated soup
+Powdered drink mix
+Instant porridge
+Porridge oats
+Muesli
+Flapjacks
+Ship's biscuits
+Hardtack
+Corned beef
+Spam
+Canned peaches
+Tinned soup
+Sardines
+Smoked salmon
+Pemmican
+Biltong
+Salami
+Pepperoni
+Hot dog sausages
+Meatballs
+Spaghetti bolognese
+Chicken curry
+Beef stew
+Chili con carne
+Fajitas
+Quesadillas
+Pitta bread
+Naan bread
+Crumpets
+Pancakes
+Waffles
+Barbecue sauce
+Salsa
+Hummus
+Pesto
+Butter
+Olive oil
+Sugar
+Sugar cubes
+Sweetener
+Candy floss
+Twix
+Kit Kat
+Snickers
+Toblerone
+Jaffa cakes
+Digestive biscuits
+Custard creams
+Shortbread
+Christmas pudding
+Mince pies
+Hot cross buns
+Easter eggs
+Candy canes
+Ice lollies
+Rice pudding
+Apples and oranges
+Dates
+Figs
+Prunes
+Coconut
+Avocado
+Tomatoes
+Cucumber
+Sweetcorn
+Mashed potato
+Instant mash
+Chips
+Onions
+Garlic
+Ginger
+Lemons
+Limes
+Kimchi
+Sauerkraut
+Cup a soup
+Stock cubes
+Gravy granules
+Iced tea
+Green tea
+Herbal tea
+Peppermint tea
+Earl Grey
+Chamomile tea
+Coconut water
+Sparkling water
+Water bottle
+Water pouches
+Travel mug
+Teapot
+Food warmer oven
+Blender
+Frying pan
+Saucepan
+Barbecue
+Lunch bag
+Cool bag
+Tupperware
+Cling film
+Tablecloth
+Corkscrew
+Utility knife
+Box cutter
+Saw
+Hacksaw
+Axe
+Hoe
+Sieve
+Funnel
+Sledge
+Core sampler
+Tongs for samples
+Gnomon
+Laser rangefinder
+Rangefinder
+Theodolite
+Sextant
+Star tracker
+Gyroscope
+Accelerometer
+Particle detector
+Magnetometer
+Gravimeter
+Solar wind collector
+Passive seismometer
+Weather balloon
+Rain gauge
+Protractor
+Measuring jug
+Spring balance
+Petri dishes
+Pipettes
+Bunsen burner
+Lab coat
+Coloured pens
+Stapler
+Paper clips
+Ratchet straps
+Velcro straps
+Nails
+Screws
+Bolts
+Nuts and bolts
+Washers
+Rivets
+Hinges
+Springs
+Tyre
+Wheels
+Jack
+Jump leads
+Extension cable
+Power strip
+HDMI cable
+Ethernet cable
+CB radio
+Steam Deck
+Action camera
+Disposable camera
+Telescope tripod
+Spare film
+Picture frame
+Wedding photo
+Baby photo
+Writing paper
+Fountain pen
+Ink
+Typewriter
+Encyclopedia
+Atlas
+Poetry book
+Cookbook
+Recipe book
+Bible verses
+Hymn book
+Harry Potter books
+The Martian
+War of the Worlds
+Le Petit Prince
+The Little Prince
+Goodnight Moon
+Where the Wild Things Are
+Cluedo board
+Word puzzles
+Darts
+Dartboard
+Table tennis bats
+Golf club set
+Cricket bat
+Baseball bat
+Baseball glove
+Hockey stick
+Hoverboard
+Balloon
+Party hat
+Party poppers
+Confetti
+Fireworks
+Sparklers
+Bunting
+Birthday candles
+Disco ball
+Karaoke machine
+Radio cassette
+Drum kit
+Accordion
+Banjo
+Bagpipes
+Sheet music
+Songbook
+Metronome
+Liquid oxygen
+Docking port
+Docking clamp
+Lunar rover
+Buggy
+Hab module
+Habitat module
+Ascent stage
+Descent stage
+Escape tower
+Launch escape system
+Fairing
+Solid rocket booster
+Lithium hydroxide canisters
+Dehumidifier
+Humidifier
+Thermostat
+Foot warmer
+Sleeping pod
+Camping mat
+Sheets
+Pillowcase
+Toy alien
+Snoopy
+Buzz Lightyear
+Puppet
+Security blanket
+Baby blanket
+Wishbone
+Dreamcatcher
+Amulet
+Crystal
+Friendship bracelet
+Trophy
+Certificate
+Lanyard
+Space passport
+Driving licence
+Handbag
+Kit bag
+Gym bag
+Hard case
+Flight case
+Pelican case
+Sponge bag
+Make up bag
+Nail polish
+Face cream
+Hand lotion
+Talc
+Baby powder
+Bubble bath
+Bath bomb
+Rubber duck
+Wellington boots
+Overshoes
+G suit
+Skirt
+Polo shirt
+Gloves liners
+Bandana
+Headband
+Sweatband
+Wristband
+Neck warmer
+Ear muffs
+Belt
+Braces
+Bow tie
+Cufflinks
+Swimsuit
+Swimming costume
+Wetsuit
+Goggles swimming
+Snorkel
+Flippers
+Poncho
+Waterproofs
+Space poncho
+Bivvy bag
+Sleeping bag liner
+Mosquito net
+Insect repellent
+Bug spray
+Aloe vera
+Antihistamines
+Cough sweets
+Cough medicine
+Throat lozenges
+Nasal spray
+Decongestant
+Indigestion tablets
+Antacids
+Rennie
+Laxatives
+Rehydration salts
+Fish oil
+Probiotics
+Insulin
+Plasters and bandages
+Medical tape
+Sterile dressings
+Burn gel
+Tourniquet
+Sling
+Thermometer gun
+Pulse oximeter
+Doctor's bag
+Surgical kit
+Sutures
+Stitches kit
+Dental kit
+Toothpicks
+Retainer
+Mouthguard
+Hearing aid
+Wheelchair
+Walking frame
+Glasses case
+Sunglasses case
+Monocle
+Opera glasses
+Night vision goggles
+Infrared camera
+Thermal camera
+Searchlight
+Torch batteries spare
+Rechargeable batteries
+AA batteries
+Solar generator
+Wind turbine
+Nuclear reactor
+Power cell
+Extension reel
+Fuse box
+Circuit breaker
+Tin snips
+Bolt cutters
+Pipe wrench
+Plumbing kit
+Silicone
+Suit repair kit
+Spare visor
+Backup suit
+Backup spacesuit
+Spare oxygen tank
+Spare water
+Spare food
+Ration packs
+MREs
+Army rations
+Dust broom
+Regolith scoop
+Moon dust filter
+Dust cover
+Helmet cover
+Fishbowl helmet
+Snoopy cap
+Comms cap
+Wrist mirror
+Wrist checklist
+Lunar atlas
+Lunar globe
+Moon globe
+Earth map
+Coordinates
+Landing site map
+Hand drill
+Cordless drill
+Jackhammer
+Clamp
+Vice
+Workbench
+Buttons
+Spare buttons
+Shoelaces
+Spare laces
+Shoe polish
+Lint roller
+Clothes pegs
+Coat hanger
+Hangers
+Laundry basket
+Washing machine
+Tumble dryer
+Clothes horse
+Hairdryer
+Hair straighteners
+Curling tongs
+Bobby pins
+Shower cap
+Q tips
+Emery board
+Pumice stone
+Spare toothbrush
+Interdental brushes
+Denture tablets
+SPF 50
+Factor 50
+UV protection
+Petroleum jelly
+Nappy cream
+Barrier cream
+Talcum powder
+Deodorant spray
+Roll on deodorant
+Eau de toilette
+Cleansing wipes
+Alcohol gel
+Antibacterial wipes
+Washing up liquid
+Scourer
+Handheld vacuum
+Feather duster
+Air freshener
+Scented candle
+Incense
+Pot pourri
+Essential oils
+Diffuser
+Lavender bag
+Fresh flowers
+Bouquet
+Rose
+Pumpkin seeds
+Tomato seeds
+Wheat seeds
+Rice seeds
+Potato seeds
+Seed bank
+Plant food
+Fertiliser
+Watering can
+Plant mister
+Garden gloves
+Pruners
+Secateurs
+Plant labels
+Terrarium
+Aquarium
+Fish food
+Bird seed
+Cat food
+Dog food
+Dog lead
+Dog bed
+Cat litter
+Litter tray
+Pet carrier
+Hamster wheel
+Hamster cage
+Bird cage
+Canary
+Tortoise shell
+Robot vacuum
+Roomba
+Alexa
+Siri
+Smart speaker
+Chatbot
+Supercomputer
+Backup computer
+Laptop bag
+Mouse mat
+Webcam
+Printer paper
+Scanner
+Monitor
+Satellite TV
+Remote control
+Batteries for the remote
+Minecraft
+Fortnite
+Mario Kart
+Tetris
+Pac Man
+Trading cards
+Football cards
+Sticker book
+Stickers
+Dot to dot
+Paint by numbers
+Origami paper
+Paper planes
+Kite flying kit
+Frisbee golf
+Boomerang
+Juggling balls
+Diabolo
+Spinning top
+Pop it
+Lava lamp toy
+Snow globe
+Music box
+Kaleidoscope
+View Master
+Telescope eyepiece
+Star projector
+Planetarium projector
+Moon phases chart
+Glow stars
+Space poster
+Posters
+Wall calendar
+Advent calendar
+Christmas decorations
+Christmas tree
+Tinsel
+Stockings
+Wrapping paper
+Greetings cards
+Birthday card
+Birthday present
+Cake candles
+Champagne
+Sparkling cider
+Fizzy pop
+Ginger beer
+Root beer
+Lemon squash
+Cordial
+Vimto
+Lucozade
+Red Bull
+Monster energy
+Fanta
+Sprite
+7Up
+Dr Pepper
+Irn Bru
+Yakult
+Kombucha
+Bubble tea
+Matcha
+Chai
+Coffee pods
+Cafetiere
+Moka pot
+Milk powder
+Creamer
+Condensed milk
+Evaporated milk
+Oat milk
+Almond milk
+Soya milk
+Babybel
+Dairylea Lunchables
+Lunchables
+Super Noodles
+Instant rice
+Microwave rice
+Couscous
+Quinoa
+Lentils
+Chickpeas
+Tinned tomatoes
+Minestrone
+Miso soup
+Bone broth
+Bovril
+Oxo cubes
+Fish fingers
+Chicken nuggets meal
+Pizza rolls
+Sausage rolls
+Pasties
+Cornish pasty
+Scotch eggs
+Pork pies
+Samosas
+Onion bhajis
+Spring onion
+Falafel
+Kebab
+Shawarma
+Gyros
+Paella
+Risotto
+Jambalaya
+Gumbo
+Pad thai
+Ramen noodles
+Bento box
+Onigiri
+Rice balls
+Sushi rolls
+Dim sum
+Bao buns
+Pierogi
+Goulash
+Borscht
+Ratatouille
+Quiche
+Omelette
+Boiled eggs
+Pickled eggs
+Hard boiled eggs
+Fruit salad
+Fruit pots
+Fruit leather
+Fruit pastilles
+Wine gums
+Fruit gums
+Liquorice
+Mint imperials
+Polo mints
+Tic Tacs
+Toffee
+Fudge
+Caramel
+Nougat
+Marzipan
+Turkish delight
+Baklava
+Halva
+Brittle
+Peanut brittle
+Pecan pie
+Cheesecake
+Tiramisu
+Trifle
+Swiss roll
+Battenberg
+Victoria sponge
+Carrot cake
+Banana bread
+Scones
+Teacakes
+Malt loaf
+Churros
+Eclairs
+Macarons
+Profiteroles
 
 [drop]
 

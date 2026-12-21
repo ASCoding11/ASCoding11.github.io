@@ -1138,3 +1138,498 @@ Calamares
 Turron
 Crema catalana
 Tostada con tomate
+Mickey cupcake
+Kakamora float
+Tonga toast
+Teriyaki chicken skewer
+Green milk
+Dole whip nachos
+Strawberry mickey bar
+Butterbeer potted cream
+Butterbeer fudge
+Flaming moe
+Squishee
+Buzz cola
+Ice mice
+Chocoballs
+Jelly slugs
+Clotted cream ice cream
+Strawberry and peanut butter ice cream
+Chicken strip basket
+Boysenberry funnel cake
+Skillet potatoes
+Pinto beans and cornbread
+Fried cornbread
+Apple butter
+Hersheys kisses
+Soy sauce butter popcorn
+Strawberry popcorn
+Milk chocolate popcorn
+Black pepper popcorn
+Cappuccino popcorn
+Gyoza dog
+Lobster tail pastry
+Fish fry
+Crawfish
+Crawfish boil
+Corn fritters
+Hush puppies
+Pretzel bun burger
+Pretzel sticks
+Beer cheese dip
+Cheese dip
+Pizza bagel
+Bagel bites
+Veggie pizza
+Hawaiian pizza
+Garlic parmesan wings
+Chicken tender wrap
+Chicken quesadilla
+Steak taco
+Nachos grande
+Jumbo hot dog
+Kosher hot dog
+Sloppy joe
+Hot roast beef sandwich
+Turkey club
+Tuna sandwich
+Egg salad sandwich
+Caprese sandwich
+Grilled chicken wrap
+Buffalo chicken wrap
+Veggie wrap
+Pasta salad
+Coleslaw
+Baked beans
+Cornbread|corn bread
+Mashed potatoes and gravy
+Chicken pot pie
+Pot roast
+Turkey dinner
+Roast turkey
+Prime rib
+Steak
+Steak frites
+Barbecue sandwich
+Chicken and rice
+Rice and beans
+Black beans and rice
+Arroz con pollo
+Ropa vieja
+Picadillo
+Lechon
+Crab legs
+Shrimp cocktail
+Fish nuggets
+Salmon
+Pretzel rod
+Pita chips
+Veggie straws
+Graham crackers
+Pop tarts
+Applesauce pouch
+Celery sticks
+Hummus cup
+Overnight oats
+Oatmeal
+Cereal
+Breakfast platter
+Bacon
+Scrambled eggs
+Sausage biscuit
+Biscuit sandwich
+Cotton candy cone
+Taffy apple
+Swedish fish
+Sour gummies
+Jawbreaker
+Ring pop
+Pixy stix
+Fun dip
+Nerds
+Laffy taffy
+Tootsie roll
+Kit kat
+Twix
+Milky way
+Butterfinger
+Baby ruth
+3 musketeers
+Snickers
+Oatmeal raisin cookie
+Snickerdoodle
+Peanut butter cookie
+Cookie sandwich
+Brownie sundae
+Sugar cone
+Ice cream cup
+Snowball
+Otter pop
+Spumoni
+Tortoni
+Cassata
+Neapolitan ice cream
+Mint chocolate chip ice cream
+Rocky road
+Cookies and cream ice cream
+Moose tracks
+Superman ice cream
+Blue moon ice cream
+Birthday cake ice cream
+Cotton candy ice cream
+Bubblegum ice cream
+Pistachio gelato
+Stracciatella
+Mocha
+Americano
+Flat white
+Shirley temple
+Roy rogers
+Blue raspberry slush
+Cherry slush
+Watermelon slush
+Tamarindo
+Vitamin water
+Yakult
+Ramune
+Calpis
+Melon soda
+Barley tea
+Green tea
+Elote en vaso
+Duros
+Nieve
+Bionico
+Sev puri
+Dabeli
+Kathi roll
+Momos
+Chole bhature
+Aloo tikki
+Idli
+Medu vada
+Rasgulla
+Masala chai
+Manakish
+Kaak
+Baozi
+Jiaozi
+Mooncake
+Turnip cake
+Sesame balls
+Tang yuan
+Douhua
+Imagawayaki
+Ningyoyaki
+Choco banana
+Ringo ame
+Yaki onigiri
+Korokke
+Menchi katsu
+Anpan
+Curry bread|kare pan
+Twigim
+Dakkochi
+Moo ping
+Khanom krok
+Banana roti
+Kluay tod
+Banh xeo
+Goi cuon|fresh spring roll
+Che
+Bubble o bill
+Splice
+Paddle pop
+Calippo
+Twister ice cream
+Ninety nine flake|99 flake
+Pork pie
+Steak bake
+Bacon butty
+Fish finger sandwich
+Scampi
+Cockles
+Whelks
+Jellied eels
+Mushy peas
+Battered sausage
+Pickled egg
+Chip shop curry
+Pommes
+Softis
+Waffle with jam
+Choclo
+Empanada de pino
+Alfajor
+Brigadeiro
+Churros con dulce de leche
+Dulce de leche crepe
+Tapioca crepe
+Pretzel croissant
+Elephant ear with cinnamon
+Sfogliatelle
+Pizzelle
+Biscotti
+Rainbow cookie
+Black and white cookie
+Pecan sticky bun
+Chocolate muffin
+Banana bread
+Zucchini bread
+Lemon poppy seed muffin
+Scone
+Cinnamon twist
+Pretzel twist
+Hot pretzel
+Pizza pretzel bites
+Mozzarella stuffed pretzel
+Pepperoni pretzel
+Cheese stuffed breadstick
+Meatball cone
+Pasta cone
+Fries cone
+Chicken and waffle cone
+Waffle cone sundae
+Nitro coffee
+Dippin dots sundae
+Dippin dots float
+Funnel cake bites
+Cotton candy milkshake
+Unicorn milkshake
+Monster shake
+Mega cone
+Churro cone
+Donut sundae
+Donut burger
+Chocolate donut
+Sprinkle donut
+Jelly donut
+Boston cream donut
+Maple bar
+Cruller
+Old fashioned donut
+Beignets with powdered sugar
+Hot cocoa bombs
+Chocolate dipped pretzel rod
+Caramel popcorn bucket
+White cheddar popcorn
+Chicago mix popcorn
+Rainbow popcorn
+Cotton candy popcorn
+Kettle corn bag
+Hot roasted peanuts
+Roasted chestnuts
+Pistachios
+Pumpkin seeds
+Pickle spear
+Chocolate covered pickle
+Fried pickle chips
+Cheese curds basket
+Poutine fries
+Disco fries
+Gravy fries
+Nacho fries
+Green chile cheeseburger
+Breakfast taco
+Kolache
+Klobasnek
+Boudin
+Boudin balls
+Etouffee
+Red beans and rice
+Shrimp and grits
+Grits
+Fried catfish basket
+Fried chicken leg
+Hot chicken
+Nashville hot chicken
+Country ham biscuit
+Sausage gravy
+Pimento cheese sandwich
+Fried bologna sandwich
+Corn nuggets
+Fried corn on the cob
+Street corn
+Turkey leg platter
+Smoked turkey sandwich
+Bbq ribs platter
+Pulled pork nachos
+Brisket nachos
+Brisket mac and cheese
+Lobster bisque
+New england clam chowder
+Chowder bread bowl
+Fish chowder
+Corn chowder
+Chili bread bowl
+Fried clam strips
+Lobster mac
+Crab cake sandwich
+Steamed crabs
+Shrimp skewer
+Grilled shrimp
+Coconut shrimp basket
+Fish and chips platter
+Tuna poke
+Ahi poke
+Poke nachos
+Sushi burrito
+Ramen burger
+Korean bbq tacos
+Kimchi fries
+Bulgogi burrito
+Banh mi sandwich
+Chicken teriyaki skewer
+Satay chicken
+Lamb skewer
+Pork skewer
+Corn on a stick
+Cheese on a stick deep fried
+Candy bar on a stick
+Fried oreo on a stick
+Frozen cheesecake on a stick
+Chocolate covered frozen banana
+Plantain fritter
+Pineapple fritter
+Apple dumpling
+Peach dumpling
+Fried apple pie
+Hand pie
+Cherry turnover
+Strudel
+Danish kringle
+Cinnamon sugar churro
+Strawberry churro
+Caramel churro
+Mini churros
+Churro dog
+Sweet and sour pork
+Mapo tofu
+Dan dan noodles
+Beef and broccoli
+Honey walnut shrimp
+Fried wontons
+Chicken bao
+Bubble waffle sundae
+Taro ice cream
+Lychee slush
+Mango slush
+Passion fruit slush
+Pineapple slush
+Coconut slush
+Guava juice
+Passion fruit juice
+Grape juice
+Cranberry juice
+Lemon iced tea
+Peach iced tea
+Raspberry tea
+Hot apple cider with cinnamon
+Cinnamon roll pretzel
+Pretzel with cheese sauce
+Pizza slice with pepperoni
+Cheese quesadilla
+Bean burrito
+Chicken burrito
+Carne asada
+Al pastor fries
+Torta ahogada
+Gringa
+Huarache
+Chilaquiles
+Pozole
+Menudo
+Churro waffle
+Elote cup
+Pepino con chile
+Jicama sticks
+Fruit cup with chamoy
+Chamoy pickle
+Lucas candy
+Tamarind candy
+Pulparindo
+Mazapan
+Glorias
+Cajeta
+Gansito
+Bolillo
+Concha
+Pan dulce
+Marranito
+Polvoron
+Tres leches cup
+Arroz con leche
+Champurrado
+Atole
+Cafe de olla
+Mexican hot chocolate
+Chicken nuggets and fries
+Kids hot dog
+Kids pizza
+Kids burger
+Kids mac and cheese
+Kids chicken tenders
+Peanut butter sandwich
+Grilled chicken salad
+Spinach salad
+Quinoa bowl
+Grain bowl
+Buddha bowl
+Veggie bowl
+Vegan burger
+Plant based hot dog
+Gluten free pizza
+Vegan nachos
+Tofu bowl
+Falafel pita
+Chickpea salad
+Green smoothie
+Capri sun
+Milk box
+Strawberry milk
+Hot dog with sauerkraut
+Hot dog with chili
+Hot dog with onions
+Corn dog with mustard
+Turkey leg with bbq sauce
+Smoked chicken wings
+Smoked pork chop
+Pork chop on a stick
+Ribeye sandwich
+Steak on a stick
+Chicken on a stick
+Shrimp on a stick
+Hot dog on a stick with cheese
+Funnel cake with chocolate
+Funnel cake with ice cream
+Funnel cake with powdered sugar
+Funnel cake with apple pie filling
+Funnel cake with oreo
+Red velvet funnel cake
+Elephant ear with strawberries
+Deep fried pickle
+Deep fried cookie
+Deep fried brownie
+Deep fried pop tart
+Deep fried twinkie
+Deep fried cheesecake bites
+Deep fried pizza
+Deep fried corn dog
+Fried chicken skin
+Fried gator
+Gator bites
+Frog legs
+Alligator on a stick
+Kangaroo burger
+Buffalo burger
+Bison burger
+Elk burger
+Venison sausage
+Wild boar sausage
+Rattlesnake sausage
+Turkey burger slider
+Chicken slider
+Pulled pork slider
+Brisket slider
+Fish taco slider
+Lobster slider

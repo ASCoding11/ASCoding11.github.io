@@ -323,6 +323,547 @@ Muttaburrasaurus
 Australovenator
 Minmi
 Kronosaurus
+Australasian figbird|figbird
+Olive-backed oriole
+Yellow oriole
+Australasian grebe
+Great crested grebe
+Black-fronted dotterel
+Red-capped plover
+Masked woodswallow
+Dusky woodswallow
+Black-faced woodswallow
+Little woodswallow
+White-browed woodswallow
+Grey shrikethrush
+Rufous whistler
+Golden whistler
+Olive whistler
+Western whipbird
+Crested bellbird
+Grey fantail
+Rufous fantail
+Restless flycatcher
+Leaden flycatcher
+Satin flycatcher
+Black-faced cuckooshrike
+White-bellied cuckooshrike
+Cicadabird
+White-winged triller
+Varied triller
+Pheasant coucal
+Channel-billed cuckoo
+Pacific koel|eastern koel|koel
+Fan-tailed cuckoo
+Shining bronze cuckoo
+Horsfield's bronze cuckoo
+Pallid cuckoo
+Brush cuckoo
+Black-eared cuckoo
+Superb fruit dove
+Rose-crowned fruit dove
+Wompoo fruit dove
+Torresian imperial pigeon|pied imperial pigeon
+Pacific emerald dove|emerald dove
+Peaceful dove
+Bar-shouldered dove
+Australian hobby
+Brown falcon
+Collared sparrowhawk
+Brown goshawk
+Grey goshawk
+Swamp harrier
+Spotted harrier
+Little eagle
+Brahminy kite
+Pacific baza
+Barking owl
+Greater sooty owl|sooty owl
+Masked owl
+Eastern grass owl
+Rufous owl
+Papuan frogmouth
+Marbled frogmouth
+Spotted nightjar
+Large-tailed nightjar
+White-throated nightjar
+Forest kingfisher
+Collared kingfisher
+Buff-breasted paradise kingfisher
+Little kingfisher
+Yellow-billed kingfisher
+Noisy friarbird
+Little friarbird
+Silver-crowned friarbird
+Helmeted friarbird
+Blue-faced honeyeater
+Regent honeyeater
+Scarlet honeyeater|scarlet myzomela
+Red-headed honeyeater
+Dusky honeyeater
+Brown honeyeater
+Black honeyeater
+Helmeted honeyeater
+Variegated fairywren
+Jacky winter
+Mangrove robin
+White-faced robin
+Buff-sided robin
+Dusky robin
+Southern scrub robin
+Northern scrub robin
+Australian reed warbler
+Tawny grassbird
+Golden-headed cisticola
+Horsfield's bushlark|singing bushlark
+Australasian pipit
+White-backed swallow
+Fairy martin
+Tree martin
+Mistletoebird
+Double-barred finch
+Plum-headed finch
+Star finch
+Long-tailed finch
+Black-throated finch
+Crimson finch
+Chestnut-breasted mannikin
+Pictorella mannikin
+Spotted bowerbird
+Western bowerbird
+Fawn-breasted bowerbird
+Australian logrunner|logrunner
+Chowchilla
+Spinifexbird
+Crimson chat
+Orange chat
+Yellow chat
+Black butcherbird
+Silver-backed butcherbird
+Little raven
+Spectacled monarch
+Pied monarch
+Frilled monarch
+Shining flycatcher
+Broad-billed flycatcher
+Yellow-breasted boatbill
+Magnificent riflebird
+Trumpet manucode
+Metallic starling|shining starling
+Red-winged parrot
+Swift parrot
+Eastern ground parrot|ground parrot
+Western ground parrot
+Elegant parrot
+Palm cockatoo
+Carnaby's black cockatoo
+Double-eyed fig parrot|fig parrot
+Eclectus parrot
+Red-cheeked parrot
+Port Lincoln parrot
+Twenty-eight parrot
+Mallee ringneck
+Cloncurry parrot
+Adelaide rosella
+Yellow rosella
+Paradise parrot
+Red-capped parrot
+Little pied cormorant
+Little black cormorant
+Great cormorant
+Wandering albatross
+Black-browed albatross
+Straw-necked ibis
+Glossy ibis
+White-necked heron|Pacific heron
+Nankeen night heron
+Striated heron
+Great egret
+Intermediate egret
+Little egret
+Cattle egret
+Eastern reef egret
+Black bittern
+Australasian bittern
+Australian little bittern
+Sarus crane
+Australasian swamphen|purple swamphen
+Dusky moorhen
+Eurasian coot
+Buff-banded rail
+Lewin's rail
+Australasian shoveler
+Wandering whistling duck
+Radjah shelduck
+Cotton pygmy goose
+Green pygmy goose
+Black-winged stilt|pied stilt
+Red-necked avocet
+Pied oystercatcher
+Sooty oystercatcher
+Banded lapwing
+Beach stone-curlew
+Australian painted-snipe
+Comb-crested jacana|lotusbird
+Eastern curlew
+Bar-tailed godwit
+Red-necked stint
+Sharp-tailed sandpiper
+Australian pratincole
+Caspian tern
+Fairy tern
+Little tern
+Sooty tern
+Brown noddy
+Kelp gull
+Wedge-tailed shearwater
+Flesh-footed shearwater
+Gould's petrel
+Providence petrel
+White-faced storm petrel
+Lesser frigatebird
+Great frigatebird
+Red-tailed tropicbird
+Brown booby
+Masked booby
+Stubble quail
+Brown quail
+King quail
+Northern brown bandicoot
+Rufous spiny bandicoot
+Black wallaroo
+Yellow-footed rock wallaby
+Bridled nailtail wallaby
+Crescent nailtail wallaby
+Toolache wallaby
+Eastern hare-wallaby
+Desert rat-kangaroo
+Lesser stick-nest rat
+Long-nosed fur seal|New Zealand fur seal
+Leopard seal
+Southern elephant seal
+Australian humpback dolphin
+Indo-Pacific bottlenose dolphin
+Pygmy blue whale
+Blue whale
+Minke whale
+Sperm whale
+Orca|killer whale
+Bryde's whale
+Eastern horseshoe bat
+Orange leaf-nosed bat
+Little red flying fox
+Black flying fox
+Spectacled flying fox
+Gould's wattled bat
+Chocolate wattled bat
+Lesser long-eared bat
+Large-footed myotis|southern myotis|fishing bat
+White-striped free-tailed bat
+Yellow-bellied sheath-tailed bat
+Queensland blossom bat|common blossom bat
+Christmas Island pipistrelle
+Large-eared pied bat
+Eastern bent-wing bat|bent-wing bat
+Plains mouse|plains rat
+Dusky hopping mouse
+Mitchell's hopping mouse
+Fawn hopping mouse
+Sandy inland mouse
+Hastings River mouse
+New Holland mouse
+Smoky mouse
+Broad-toothed rat
+Giant white-tailed rat
+Black-footed tree-rat
+Golden-backed tree-rat
+Central rock rat
+Gould's mouse
+Delicate mouse
+Western chestnut mouse
+False water rat|water mouse
+Canefield rat
+Grassland melomys
+Fawn-footed melomys
+Prehensile-tailed rat
+Northern marsupial mole
+Southern marsupial mole
+Crest-tailed mulgara|ampurta
+Brush-tailed mulgara
+Long-tailed planigale
+Common planigale
+Wongai ningaui
+Pilbara ningaui
+Northern brush-tailed phascogale
+Swamp antechinus
+Silver-headed antechinus
+Black-tailed antechinus
+Kakadu dunnart
+Common dunnart
+Slender-tailed dunnart
+Hairy-footed dunnart
+White-footed dunnart
+Herbert River ringtail possum
+Daintree River ringtail possum
+Western ringtail possum
+Short-eared possum
+Krefft's glider
+Long-tailed pygmy possum
+Short-beaked echidna
+Christmas Island rat|Maclear's rat
+Broad-faced potoroo
+King Island emu
+Western brown snake|gwardar
+Common death adder
+Eastern tiger snake
+Black tiger snake
+Eastern small-eyed snake|small-eyed snake
+De Vis' banded snake
+Black-striped snake
+Mitchell's short-tailed snake
+Keelback|freshwater snake
+Brown tree snake
+Slatey-grey snake
+White-bellied mangrove snake
+Macleay's water snake
+Arafura file snake
+Little file snake
+Olive sea snake
+Yellow-bellied sea snake
+Beaked sea snake
+Turtle-headed sea snake
+Spotted python
+Water python
+Oenpelli python
+Centralian carpet python
+Jungle carpet python
+Coastal carpet python
+Murray-Darling carpet python
+Sand goanna|Gould's monitor
+Black-tailed monitor
+Ridge-tailed monitor
+Gillen's monitor
+Spotted tree monitor
+Mangrove monitor
+Yellow-spotted monitor
+Kimberley rock monitor
+Freckled monitor
+Gippsland water dragon
+Painted dragon
+Military dragon
+Tawny dragon
+Boyd's forest dragon
+Southern angle-headed dragon
+Chameleon dragon
+Nobbi dragon
+Long-nosed dragon
+Eastern blue-tongued lizard
+Northern blue-tongued lizard
+Gidgee skink
+Major skink
+Eastern water skink
+Thick-tailed gecko|barking gecko
+Marbled velvet gecko
+Chameleon gecko
+Prickly knob-tailed gecko
+Tree dtella
+Marbled gecko
+Broad-shelled turtle|giant snake-necked turtle
+Murray River turtle|Macquarie turtle
+Krefft's river turtle
+Northern snapping turtle
+Hawksbill turtle
+Leatherback turtle
+Olive ridley turtle
+White-lipped tree frog|giant tree frog
+Green and golden bell frog|golden bell frog
+Growling grass frog|southern bell frog
+Northern gastric-brooding frog
+Southern gastric-brooding frog
+Sharp-snouted torrent frog
+Roth's tree frog
+Desert tree frog
+Ornate burrowing frog
+Emerald-spotted tree frog
+Laughing tree frog
+Striped rocket frog|rocket frog
+Southern saratoga|saratoga
+Gulf saratoga|northern saratoga
+Australian grayling
+Murray River rainbowfish
+Eastern rainbowfish
+Lake Eacham rainbowfish
+Spotted blue-eye
+Pacific blue-eye
+Spangled perch
+Sooty grunter
+Jungle perch
+Mangrove jack
+Coral trout
+Australian salmon
+Tailor
+Mulloway
+King George whiting
+Australian herring|tommy ruff
+Yellowtail kingfish
+Black bream
+Yellowfin bream
+Estuary perch
+River blackfish
+Mary River cod
+Eastern freshwater cod
+Clarence River cod
+Bony bream
+Freshwater catfish|tandan
+Archerfish
+Murray hardyhead
+Olive perchlet
+Purple-spotted gudgeon
+Flathead gudgeon
+Carp gudgeon
+Common galaxias|jollytail
+Climbing galaxias
+Spotted galaxias
+Short-finned eel
+Long-finned eel
+Blue-spotted stingray
+Eagle ray
+Giant shovelnose ray
+Gummy shark
+School shark
+Epaulette shark
+Ornate wobbegong
+Tasselled wobbegong
+Zebra shark|leopard shark
+Lemon shark
+Bronze whaler
+Dusky shark
+Grey reef shark
+Whitetip reef shark
+Blacktip reef shark
+Great hammerhead
+Scalloped hammerhead
+Tawny nurse shark
+Elephant fish
+Maori wrasse|humphead wrasse
+Potato cod
+Queensland groper|giant grouper
+Red emperor
+Harlequin tuskfish
+Western blue groper
+Old wife
+Red morwong
+Banded morwong
+John Dory
+Sergeant baker
+Red gurnard
+Leatherjacket
+Common toadfish|toado
+Shaw's cowfish
+Sydney rock oyster
+Blue swimmer crab
+Spanner crab
+Soldier crab
+Fiddler crab
+Ghost crab
+Christmas Island red crab
+Coconut crab|robber crab
+Redclaw crayfish
+Murray crayfish
+Koonac
+Gilgie
+School prawn
+King prawn
+Greater blue-ringed octopus
+Sydney octopus|gloomy octopus
+Mimic octopus
+Dumpling squid
+Southern calamari
+Chambered nautilus
+Blacklip abalone
+Greenlip abalone
+Australian trumpet
+Bailer shell
+Pipi
+Tiger cowrie
+Giant triton
+Spanish dancer
+Biscuit star
+Sea cucumber
+Northern tree funnel-web spider
+Daddy long-legs spider
+Leaf-curling spider
+Garden orb weaver
+Bird-dropping spider
+Net-casting spider|ogre-faced spider
+Giant prickly stick insect|Macleay's spectre
+Children's stick insect
+Hercules moth
+Emperor gum moth
+Bag-shelter moth|processionary caterpillar
+White cedar moth
+Giant wood moth
+Cup moth
+Richmond birdwing
+Caper white
+Orchard swallowtail
+Blue triangle
+Common crow butterfly
+Imperial hairstreak
+Australian painted lady
+Common brown butterfly
+Black prince cicada
+Yellow Monday cicada
+Double drummer
+Floury baker
+Cherry nose cicada
+Bladder cicada
+Rhinoceros beetle
+Jewel beetle
+Stag beetle
+Botany Bay weevil|diamond weevil
+Common spotted ladybird
+Dung beetle
+Honeypot ant
+Banded sugar ant|sugar ant
+Teddy bear bee
+Great carpenter bee
+Mud dauber wasp
+Paper wasp
+Giant rainforest mantis
+Mole cricket
+King cricket
+Gumleaf katydid
+Mountain katydid
+Australian plague locust
+Giant water bug|toe biter
+Giant petaltail
+Australian glow-worm
+Palorchestes
+Obdurodon
+Dromornis
+Bullockornis
+Phascolonus
+Simosthenurus
+Protemnodon
+Rhoetosaurus
+Leaellynasaura
+Diamantinasaurus
+Wintonotitan
+Savannasaurus
+Australotitan
+Kunbarrasaurus
+Eromangasaurus
+Koolie
+Australian stumpy tail cattle dog
+Australian stock horse
+Waler horse
+Australorp
+Murray Grey cattle
+Droughtmaster
+Australian Lowline
+Australian Mist cat
+Australian Merino
 
 [drop]
 

@@ -1361,3 +1361,658 @@ Hill's sheathtail bat
 Yellow-bellied sheathtail bat
 Orange leaf-nosed bat
 Bactrian camel
+Giant kangaroo rat
+Chisel toothed kangaroo rat
+Panamint kangaroo rat
+Stephens kangaroo rat
+Heermanns kangaroo rat
+Dark kangaroo mouse
+Pale kangaroo mouse
+Rock pocket mouse
+Baileys pocket mouse
+Little pocket mouse
+Long tailed pocket mouse
+Silky pocket mouse
+Arizona pocket mouse
+Bushy tailed woodrat
+Canyon mouse
+Pinyon mouse
+Brush mouse
+Western harvest mouse
+Desert pocket gopher
+Yuma antelope squirrel
+Nelsons antelope squirrel|san joaquin antelope squirrel
+Spotted ground squirrel
+Mexican ground squirrel
+Townsends ground squirrel
+Cliff chipmunk
+Panamint chipmunk
+Least chipmunk
+Desert kit fox|san joaquin kit fox
+Island fox
+Desert bobcat
+Western mastiff bat
+Townsends big eared bat
+Cave myotis
+California myotis
+Yuma myotis
+Ghost faced bat
+Pocketed free tailed bat
+Big free tailed bat
+Mexican long nosed bat
+Hog nosed bat
+Desert cottontail rabbit|audubons cottontail
+Pygmy rabbit
+Black tailed hare
+White nosed coati
+Nine banded armadillo
+Pink fairy armadillo
+Screaming hairy armadillo
+Pichi
+Guanaco
+Vicuna
+Culpeo|andean fox
+South American gray fox|chilla
+Sechuran fox|peruvian desert fox
+Darwins leaf eared mouse
+Patagonian mara|mara
+Viscacha|mountain viscacha
+Plains viscacha
+Chinchilla
+Degu
+Tuco tuco
+Viscacha rat|red viscacha rat
+Chacoan peccary
+Andean flamingo
+Chilean flamingo
+James's flamingo|puna flamingo
+Andean condor
+Gray gull
+Peruvian thick knee
+Oasis hummingbird
+Chilean woodstar
+Tamarugo conebill
+Burrowing parrot
+Lesser rhea|puna rhea
+Elegant crested tinamou
+Atacama toad
+Pacific iguana|atacama lava lizard
+Peruvian desert tegu
+Sechura lizard
+Lava lizard
+Chilean iguana
+Argentine boa
+Patagonian lancehead
+Chilean recluse spider
+Chilean rose tarantula
+Addra gazelle
+Sudan cheetah|northwest african cheetah
+African golden wolf
+Saharan gundi|val's gundi
+Lesser jerboa
+Four toed jerboa
+Desert crocodile|west african crocodile
+Saharan sand viper
+Sahara horned viper
+Moorish gecko
+Elegant gecko
+Algerian sand gecko
+Bosc's fringe toed lizard|bosks fringe toed lizard
+Wedge snouted skink
+Sudan mastigure
+Desert sparrow
+White crowned black wheatear
+Spur winged lapwing
+Golden sparrow
+Nubian bustard
+Denham's bustard
+Addax antelope|white antelope
+Sahara desert ant
+Egyptian plover
+Arabian toad
+Dhofar toad
+Arabian toad headed agama
+Yellow spotted agama
+Sinai agama
+Arabian horned viper snake
+Arabian cat snake
+Wadi racer
+Arabian sand skink
+Zarudnyi's worm lizard|worm lizard
+Arabian camel spider
+Arabian wheatear
+Hume's wheatear
+Hypocolius|grey hypocolius
+Arabian golden sparrow
+Arabian green bee eater
+Greater flamingo
+Afghan hedgehog
+Afghan pika
+Long clawed ground squirrel
+Yellow ground squirrel
+Thin toed gecko|caspian bent toed gecko
+Turkestan thin toed gecko
+Transcaspian monitor
+Steppe agama
+Reticulate racerunner
+Rapid racerunner
+Desert finch
+Gobi ibex
+Gobi Altai mountain vole
+Mongolian jird|clawed jird
+Mongolian hamster
+Desert hamster roborovski
+Daurian hedgehog
+Tarim red deer
+Yarkand hare
+Tarim jay|xinjiang ground jay
+Lop Nur wild camel
+Przewalski's gazelle
+Przewalski's wonder gecko
+Plateau pika
+Wild yak
+Indian sand boa|red sand boa
+Sind krait
+Sindh saw scaled viper
+Thar desert gecko
+Indian fringe fingered lizard
+Indian chameleon
+Demoiselle crane
+Indian eagle owl
+Laggar falcon
+Indian bustard
+Jaisalmeri camel
+Kharai camel
+Agile wallaby
+Northern nailtail wallaby
+Bridled nailtail wallaby
+Boodie
+Woylie
+Chuditch
+Sandhill dunnart
+Hairy footed dunnart
+Lesser hairy footed dunnart
+Ooldea dunnart
+Long tailed dunnart
+Giles planigale
+Narrow nosed planigale
+Red tailed phascogale
+Dibbler
+Pebble mound mouse|western pebble mound mouse
+Desert mouse
+Forrest's mouse
+Short tailed hopping mouse
+Long tailed hopping mouse
+Northern hopping mouse
+Australian feral camel
+Central knob tailed gecko
+Pale knob tailed gecko
+Three lined knob tailed gecko
+Jewelled gecko
+Fat tailed diplodactylus
+Tessellated gecko
+Northern spiny tailed gecko
+Western beaked gecko
+Sand plain gecko
+Crowned gecko
+Desert cave gecko
+Dwarf bearded dragon
+Western bearded dragon
+Lozenge marked dragon
+Lake Eyre dragon
+Red barred dragon
+Tawny dragon
+Long nosed dragon
+Slater's ring tailed dragon
+Canegrass dragon
+Pebble dragon|pebble mimic dragon
+Earless dragon
+Smooth snouted earless dragon
+Yellow spotted monitor
+Pygmy mulga monitor
+Short tailed pygmy monitor
+Stripe tailed monitor
+Rusty desert monitor
+Pygmy desert monitor
+Kings monitor
+Desert banded skink
+Broad banded sand swimmer
+Narrow banded sand swimmer
+Sand swimmer
+Leopard ctenotus
+Pale rumped ctenotus
+Night skink
+Centralian blue tongued lizard|centralian blue tongue
+Western blue tongued lizard
+Desert egernia
+Pygmy spiny tailed skink
+Hosmers skink
+Excitable delma
+Hooded scaly foot
+Western scaly foot
+Western desert taipan
+Speckled brown snake
+Moon snake|orange naped snake
+Monk snake
+Half girdled snake
+Jans banded snake
+Narrow banded shovel nosed snake
+Northern shovel nosed snake
+Interior blind snake
+Pygmy mulga snake
+Little spotted snake
+Spencers burrowing frog
+Desert trilling frog
+Knife footed frog
+Northern burrowing frog
+Centralian tree frog
+Holy cross frog
+Painted burrowing frog
+Flock bronzewing
+Letter winged kite
+Inland thornbill
+Slaty backed thornbill
+Chestnut rumped thornbill
+Redthroat
+Rufous fieldwren
+Banded lapwing
+Australian pratincole
+Plains wanderer
+Little button quail
+Stubble quail
+Bush stone curlew
+Dusky grasswren
+Kalkadoon grasswren
+Short tailed grasswren
+Western grasswren
+Sandhill grasswren
+Black honeyeater
+Pied honeyeater
+Grey honeyeater
+Spiny cheeked honeyeater
+White fronted honeyeater
+Singing honeyeater
+Yellow throated miner
+Grey headed honeyeater
+Crested bellbird
+Red capped robin
+Hooded robin
+Chestnut quail thrush
+Chestnut breasted quail thrush
+Nullarbor quail thrush
+Southern whiteface
+Chestnut breasted whiteface
+Black eared cuckoo
+Pallid cuckoo
+Blue bonnet|bluebonnet parrot
+Mallee ringneck
+Alexandra's parrot
+Regent parrot
+Naretha bluebonnet
+Western bowerbird
+Spotted bowerbird
+White backed swallow
+Fairy martin
+Australian raven
+Torresian crow
+Mulga beetle
+Desert cicada
+Processionary caterpillar
+Spinifex termite
+Shield shrimp
+Desert goby
+Dalhousie catfish
+Finke River hardyhead
+Welch's grunter
+Barcoo grunter
+Desert crab|inland crab
+Barking spider|whistling spider
+Redback spider
+Desert wolf spider
+Desert huntsman
+Namib dune ant
+Namaqua dune mole rat
+Cape dune mole rat
+Dune hairy footed gerbil
+Setzer's hairy footed gerbil
+Namaqua rock mouse
+Pygmy rock mouse
+Short tailed gerbil
+Brants whistling rat|brants's whistling rat
+Karoo bush rat
+Littledale's whistling rat
+Cape short eared gerbil
+Bushveld gerbil
+Highveld gerbil
+Woosnam's desert rat
+Desert pygmy mouse
+Southern oryx
+Kalahari cheetah
+Brown hyaena
+Cape pangolin|ground pangolin|temmincks pangolin
+Aardvark
+South African hedgehog
+Small spotted genet
+African striped weasel
+Cape grey mongoose
+Namaqua slender mongoose
+Selous mongoose
+Smiths red rock rabbit
+Riverine rabbit
+Scrub hare
+Cape mountain zebra
+Desert black rhino|south western black rhinoceros
+Anchieta's dune lizard|shovel snouted lizard namib
+Wedge snouted desert lizard
+Small scaled desert lizard
+Reticulated desert lizard
+Husab sand lizard
+Knox's desert lizard
+Spotted desert lizard
+Western sandveld lizard
+Bushveld lizard
+Kalahari tree skink
+Western three striped skink
+FitzSimons burrowing skink
+Giant ground gecko
+Bibron's thick toed gecko
+Common barking gecko
+Koch's barking gecko
+Carp's barking gecko
+Festive gecko
+Kaoko web footed gecko
+Anchieta's agama
+Southern rock agama
+Ground agama
+Spiny agama
+Western rock skink
+Karoo girdled lizard
+Giant plated lizard
+Dwarf beaked snake
+Karoo sand snake
+Dwarf sand snake
+Western keeled snake
+Namib tiger snake|beetzs tiger snake
+Coral shield cobra
+Anchieta's cobra
+Desert mountain adder
+Albany adder
+Marbled rubber frog
+Tandy's sand frog
+Karoo toad
+Paradise toad
+Giant bullfrog
+Cape eagle owl
+White faced scops owl
+Rufous cheeked nightjar
+Freckled nightjar
+Namaqua prinia
+Cinnamon breasted warbler
+Karoo eremomela
+Yellow bellied eremomela
+Long billed crombec
+Karoo long billed lark
+Pink billed lark
+Grey backed sparrow lark
+Black eared sparrow lark
+Chestnut backed sparrow lark
+Bokmakierie
+Pale winged starling
+Wattled starling
+Southern double collared sunbird
+Great sparrow
+Red headed finch
+Cape weaver
+Southern masked weaver
+Tok tok beetle|toktokkie
+Golden wheel spider
+Namib dune cricket
+Armoured ground cricket|koringkriek
+Corn cricket
+Brown locust
+Granulated thick tailed scorpion
+Transvaal thick tailed scorpion
+Shiny burrowing scorpion
+Namib desert termite|sand termite
+Mojave desert sidewinder
+Sonoran sidewinder
+Colorado Desert sidewinder
+Arizona black rattlesnake
+Southwestern speckled rattlesnake
+Hopi rattlesnake
+Grand Canyon rattlesnake
+Northern Pacific rattlesnake
+Santa Catalina rattlesnake
+Desert rosy boa
+Desert striped whipsnake
+Mojave patch nosed snake
+Desert glossy snake
+Mojave shovel nosed snake
+Colorado Desert shovel nosed snake
+Sonoran gopher snake
+Great Basin gopher snake
+Variable sandsnake|banded sand snake
+Saddled leaf nosed snake
+Brown vine snake
+Mexican vine snake
+Green rat snake
+Desert hook nosed snake|chihuahuan hook nosed snake
+Plains black headed snake
+Southwestern black headed snake
+Tucson banded gecko
+Barefoot gecko|switak's banded gecko
+Peninsular leaf toed gecko
+Goode's horned lizard
+Mountain short horned lizard
+Yuman fringe toed lizard
+Long tailed brush lizard
+Banded rock lizard
+Baja California collared lizard
+Sonoran collared lizard
+Eastern collared lizard
+Desert collared lizard|mojave black collared lizard
+Cope's leopard lizard
+Elegant earless lizard
+Common lesser earless lizard
+Yellow backed spiny lizard
+Twin spotted spiny lizard
+Crevice spiny lizard
+Blue spiny lizard
+Mesquite lizard
+Bunchgrass lizard
+Plateau lizard
+Red backed whiptail
+Canyon spotted whiptail
+Common spotted whiptail
+Plateau striped whiptail
+New Mexico whiptail
+Marbled whiptail
+Little striped whiptail
+Many lined skink
+Mountain skink
+Piebald chuckwalla
+Peninsular chuckwalla
+Morafka's desert tortoise
+Sinaloan thornscrub tortoise
+Arizona mud turtle
+Sonoyta mud turtle
+Arizona toad
+Texas toad
+Chihuahuan green toad
+Sinaloa toad
+Mazatlan narrow mouthed toad|sinaloan narrow mouthed toad
+Lowland burrowing tree frog
+Chiricahua leopard frog
+Relict leopard frog
+Black toad|deep springs toad
+Amargosa toad
+Inyo Mountains salamander
+Desert tiger salamander|barred tiger salamander
+Quitobaquito pupfish|sonoyta pupfish
+Comanche Springs pupfish
+Leon Springs pupfish
+Pecos pupfish
+White Sands pupfish
+Ash Meadows pupfish
+Warm Springs pupfish
+Shoshone pupfish
+Saratoga Springs pupfish
+Cottonball Marsh pupfish
+Tecopa pupfish
+Julimes pupfish
+Desert dace
+Moapa dace
+White River springfish
+Railroad Valley springfish
+Big Bend gambusia
+Pecos gambusia
+Mohave tui chub
+Owens tui chub
+Virgin River chub
+Loach minnow
+Spikedace
+Flannelmouth sucker
+Longfin dace
+Speckled dace
+Apache trout
+Lucifer hummingbird
+Violet crowned hummingbird
+Rufous hummingbird
+Calliope hummingbird
+Broad tailed hummingbird
+Common nighthawk
+Buff collared nightjar
+Mexican whip poor will
+Whiskered screech owl
+Flammulated owl
+Northern pygmy owl
+Golden fronted woodpecker
+Red naped sapsucker
+Arizona woodpecker
+Brown crested flycatcher
+Dusky capped flycatcher
+Gray flycatcher
+Northern beardless tyrannulet
+Thick billed kingbird
+Tropical kingbird
+Black capped gnatcatcher
+Blue gray gnatcatcher
+Black capped vireo
+Plumbeous vireo
+Mexican jay
+Bridled titmouse
+Juniper titmouse
+Bushtit
+Rufous crowned sparrow
+Botteri's sparrow
+Five striped sparrow
+Black throated gray warbler
+Virginia's warbler
+Yellow breasted chat
+Varied bunting
+Lazuli bunting
+Blue grosbeak
+Black headed grosbeak
+Western tanager
+Summer tanager
+Hepatic tanager
+Lawrence's goldfinch
+Mexican duck
+Aplomado falcon
+White tailed kite
+Coopers hawk
+Sharp shinned hawk
+Mississippi kite
+Sonoran desert centipede
+Common desert centipede
+Tiger centipede
+Arizona stripetail scorpion
+Yellow ground scorpion
+Lesser stripetail scorpion
+Superstition Mountains scorpion
+Desert hairy scorpion
+Northern scorpion
+Sawfinger scorpion
+Tailless whip scorpion
+Giant vinegaroon
+Windscorpion
+Tucson bronze tarantula
+Grand Canyon black tarantula
+Arizona brown spider
+Apache recluse
+Giant crab spider
+Green lynx spider
+Desert funnel weaver|desert grass spider
+Carolina wolf spider
+Glowworm beetle
+Desert blister beetle|master blister beetle
+Iron cross blister beetle
+Desert ironclad beetle
+Blue death feigning beetle
+Fig beetle|figeater beetle
+Glorious scarab
+Ten lined june beetle
+Mesquite borer
+Cactus weevil
+Agave weevil
+Giant agave bug
+Cactus coreid
+Cochineal scale
+Creosote bush grasshopper
+Pallid winged grasshopper
+Desert clicker grasshopper
+Plains lubber
+Green bird grasshopper
+Gray bird grasshopper
+Creosote bush katydid
+Arizona unicorn mantis
+Desert stick insect|western short horned walkingstick
+Desert cockroach|sand cockroach
+Desert subterranean termite
+Rough harvester ant
+Red harvester ant
+Maricopa harvester ant
+California harvester ant
+Desert leafcutter ant
+Southern fire ant
+Army ant
+Desert carpenter ant
+Thistledown velvet ant
+Glorious velvet ant
+Western honey bee
+Desert bumblebee|sonoran bumblebee
+Valley carpenter bee
+Globe mallow bee
+Squash bee
+Creosote bee
+Long horned bee
+Desert digger bee|centris pallida
+Mesquite bug
+White lined sphinx moth|hummingbird moth
+Rustic sphinx
+Five spotted hawkmoth
+Sonoran blue
+Desert checkered skipper
+Desert marble
+Desert black swallowtail
+Indra swallowtail
+Leda ministreak
+Reakirt's blue
+Ceraunus blue
+Acmon blue
+Mormon metalmark
+Palmer's metalmark
+Fatal metalmark
+Tiny checkerspot
+Desert green hairstreak
+Texan crescent
+American snout
+Hackberry emperor
+Southern dogface
+Mexican yellow
+Tailed orange
+Funereal duskywing
+Yucca giant skipper
+Arizona powdered skipper
+Creosote gall midge
+Vernal pool fairy shrimp

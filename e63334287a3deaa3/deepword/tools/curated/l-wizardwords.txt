@@ -1292,6 +1292,76 @@ Hedwig's cage
 Owl droppings
 Owl pellets
 Hogwarts owls
+Albus Potter
+Repello Inimicum
+Dissendium
+Bedazzling Hex
+Muffling Charm
+Fire-Making Spell|fire making spell
+Anti-Disapparition Jinx|anti disapparition jinx
+Anti-Cheating Spell|anti cheating spell
+Smokescreen Spell
+Whizz Hard Books
+Spell Damage Ward
+Stonewall High
+Self-Inking Quill|self inking quill
+Nimbus 1700
+Hiccup Sweets
+Mulled mead
+Plumpton Pass
+Tarapoto Tree-Skimmers|tarapoto tree skimmers
+Peregrine Derrick
+Herbert Fleet
+Adalbert Waffling
+Riddle
+Muggle-Born Registration Commission|muggle born registration commission
+Misuse of Magic Office
+Floo Network
+Committee on Experimental Charms
+Centaur Liaison Office
+Ben Copper
+Badeea Ali
+Talbott Winger
+Liz Tuttle
+Upper Hogsfield
+Rookwood Castle
+Pitt-Upon-Ford|pitt upon ford
+Bell Tower
+Ministere des Affaires Magiques
+Veela hair
+Disapparition
+Potter Stinks
+Support Cedric Diggory
+Professor Weasley
+Gerbold Ollivander
+Spattergroit
+Vanishing sickness
+Donaghan Tremlett
+Elfrida Clagg
+Gunhilda of Gorsemoor
+Hengist of Woodcroft
+Uric the Oddball
+Cornelius Agrippa
+Alberta Toothill
+Burdock Muldoon
+Felix Summerbee
+Goodwin Kneen
+Mirabella Plunkett
+Sacharissa Tugwood
+Thaddeus Thurkell
+Tilly Toke
+Yardley Platt
+Godric's Hollow Graveyard
+Trolls in tutus
+Daisy roots
+Billywig stings
+Jobberknoll feathers
+Flobberworm mucus
+Salamander blood
+Hellebore syrup
+Essence of Murtlap
+Hippogriff feather
+Wiggentree bark
 
 [drop]
 # Not from the books, films or games: a Star Wars phrase, two fan-fiction inventions, and two team names that are

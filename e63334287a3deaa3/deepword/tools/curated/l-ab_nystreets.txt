@@ -772,7 +772,6 @@ trinity place|trinity pl
 218th Street
 219th Street
 220th Street
-14th Avenue
 15th Avenue
 16th Avenue
 17th Avenue
@@ -785,7 +784,6 @@ trinity place|trinity pl
 31st Avenue
 32nd Avenue
 33rd Avenue
-34th Avenue
 35th Avenue
 36th Avenue
 39th Avenue
@@ -841,7 +839,6 @@ Nevins Street
 Prospect Park Southwest
 Prospect Park East
 Parkside Avenue
-Church Avenue
 Beverley Road
 Ditmas Avenue
 Foster Avenue
@@ -861,7 +858,6 @@ Avenue W
 Avenue X
 Avenue Y
 Avenue Z
-Nassau Avenue
 Greenpoint Avenue
 McGuinness Boulevard
 Meeker Avenue
@@ -869,9 +865,6 @@ Havemeyer Street
 Roebling Street
 North 6th Street
 North 7th Street
-Grand Avenue
-Lafayette Avenue
-Greene Avenue
 Gates Avenue
 Quincy Street
 Halsey Street
@@ -885,7 +878,6 @@ Pitkin Avenue
 Sutter Avenue
 Livonia Avenue
 New Lots Avenue
-Liberty Avenue
 Rockaway Avenue
 Rockaway Parkway
 Remsen Avenue
@@ -969,7 +961,6 @@ Unionport Road
 Story Avenue
 Longwood Avenue
 Melrose Avenue
-Morris Avenue
 Walton Avenue
 Gerard Avenue
 River Avenue
@@ -1020,7 +1011,6 @@ Cortlandt Alley
 Benson Place
 Collister Street
 Staple Street
-Greenwich Avenue
 Eighth Avenue South
 West 11th Street
 West 10th Street
@@ -1162,6 +1152,701 @@ Cropsey Avenue
 Harway Avenue
 Bath Avenue
 Benson Avenue
+221st Street
+222nd Street
+223rd Street
+224th Street
+225th Street
+226th Street
+227th Street
+228th Street
+229th Street
+230th Street
+231st Street
+232nd Street
+233rd Street
+234th Street
+235th Street
+236th Street
+237th Street
+238th Street
+239th Street
+240th Street
+241st Street
+242nd Street
+243rd Street
+244th Street
+245th Street
+246th Street
+247th Street
+248th Street
+249th Street
+250th Street
+251st Street
+252nd Street
+253rd Street
+254th Street
+255th Street
+256th Street
+257th Street
+258th Street
+259th Street
+260th Street
+261st Street
+262nd Street
+263rd Street
+264th Street
+265th Street
+266th Street
+267th Street
+268th Street
+269th Street
+270th Street
+271st Street
+22nd Avenue
+25th Avenue
+26th Avenue
+27th Avenue
+29th Avenue
+38th Avenue
+40th Avenue
+44th Avenue
+45th Avenue
+46th Avenue
+49th Avenue
+50th Avenue
+51st Avenue
+52nd Avenue
+53rd Avenue
+54th Avenue
+55th Avenue
+56th Avenue
+66th Avenue
+67th Avenue
+68th Avenue
+70th Avenue
+71st Avenue
+72nd Avenue
+74th Avenue
+77th Avenue
+79th Avenue
+80th Avenue
+81st Avenue
+82nd Avenue
+83rd Avenue
+84th Avenue
+85th Avenue
+86th Avenue
+87th Avenue
+88th Avenue
+89th Avenue
+90th Avenue
+91st Avenue
+92nd Avenue
+93rd Avenue
+95th Avenue
+96th Avenue
+97th Avenue
+98th Avenue
+100th Avenue
+102nd Avenue
+104th Avenue
+105th Avenue
+106th Avenue
+107th Avenue
+108th Avenue
+109th Avenue
+110th Avenue
+112th Avenue
+113th Avenue
+114th Avenue
+115th Avenue
+116th Avenue
+117th Avenue
+118th Avenue
+119th Avenue
+120th Avenue
+121st Avenue
+122nd Avenue
+124th Avenue
+126th Avenue
+127th Avenue
+128th Avenue
+129th Avenue
+130th Avenue
+131st Avenue
+132nd Avenue
+133rd Avenue
+134th Avenue
+135th Avenue
+136th Avenue
+137th Avenue
+138th Avenue
+139th Avenue
+140th Avenue
+141st Avenue
+142nd Avenue
+143rd Avenue
+144th Avenue
+145th Avenue
+146th Avenue
+147th Avenue
+148th Avenue
+149th Avenue
+150th Avenue
+151st Avenue
+152nd Avenue
+153rd Avenue
+154th Avenue
+155th Avenue
+156th Avenue
+157th Avenue
+158th Avenue
+159th Avenue
+160th Avenue
+161st Avenue
+162nd Avenue
+163rd Avenue
+164th Avenue
+165th Avenue
+Bay 7th Street
+Bay 8th Street
+Bay 9th Street
+Bay 10th Street
+Bay 11th Street
+Bay 12th Street
+Bay 13th Street
+Bay 14th Street
+Bay 15th Street
+Bay 16th Street
+Bay 17th Street
+Bay 18th Street
+Bay 19th Street
+Bay 20th Street
+Bay 21st Street
+Bay 22nd Street
+Bay 23rd Street
+Bay 24th Street
+Bay 25th Street
+Bay 26th Street
+Bay 27th Street
+Bay 28th Street
+Bay 29th Street
+Bay 30th Street
+Bay 31st Street
+Bay 32nd Street
+Bay 33rd Street
+Bay 34th Street
+Bay 35th Street
+Bay 36th Street
+Bay 37th Street
+Bay 38th Street
+Bay 39th Street
+Bay 40th Street
+Bay 41st Street
+Bay 42nd Street
+Bay 43rd Street
+Bay 44th Street
+Bay 45th Street
+Bay 46th Street
+Bay 47th Street
+Bay 48th Street
+Bay 49th Street
+Bay 50th Street
+Beach 1st Street
+Beach 2nd Street
+Beach 3rd Street
+Beach 4th Street
+Beach 5th Street
+Beach 6th Street
+Beach 7th Street
+Beach 8th Street
+Beach 9th Street
+Beach 10th Street
+Beach 11th Street
+Beach 12th Street
+Beach 13th Street
+Beach 14th Street
+Beach 15th Street
+Beach 16th Street
+Beach 17th Street
+Beach 18th Street
+Beach 19th Street
+Beach 20th Street
+Beach 21st Street
+Beach 22nd Street
+Beach 23rd Street
+Beach 24th Street
+Beach 25th Street
+Beach 26th Street
+Beach 27th Street
+Beach 28th Street
+Beach 29th Street
+Beach 30th Street
+Beach 31st Street
+Beach 32nd Street
+Beach 33rd Street
+Beach 34th Street
+Beach 35th Street
+Beach 36th Street
+Beach 37th Street
+Beach 38th Street
+Beach 39th Street
+Beach 40th Street
+Beach 41st Street
+Beach 42nd Street
+Beach 43rd Street
+Beach 44th Street
+Beach 45th Street
+Beach 46th Street
+Beach 47th Street
+Beach 48th Street
+Beach 49th Street
+Beach 50th Street
+Beach 51st Street
+Beach 52nd Street
+Beach 53rd Street
+Beach 54th Street
+Beach 55th Street
+Beach 56th Street
+Beach 57th Street
+Beach 58th Street
+Beach 59th Street
+Beach 60th Street
+Beach 61st Street
+Beach 62nd Street
+Beach 63rd Street
+Beach 64th Street
+Beach 65th Street
+Beach 66th Street
+Beach 67th Street
+Beach 68th Street
+Beach 69th Street
+Beach 70th Street
+Beach 71st Street
+Beach 72nd Street
+Beach 73rd Street
+Beach 74th Street
+Beach 75th Street
+Beach 76th Street
+Beach 77th Street
+Beach 78th Street
+Beach 79th Street
+Beach 80th Street
+Beach 81st Street
+Beach 82nd Street
+Beach 83rd Street
+Beach 84th Street
+Beach 85th Street
+Beach 86th Street
+Beach 87th Street
+Beach 88th Street
+Beach 89th Street
+Beach 90th Street
+Beach 91st Street
+Beach 92nd Street
+Beach 93rd Street
+Beach 94th Street
+Beach 95th Street
+Beach 96th Street
+Beach 97th Street
+Beach 98th Street
+Beach 99th Street
+Beach 100th Street
+Beach 101st Street
+Beach 102nd Street
+Beach 103rd Street
+Beach 104th Street
+Beach 105th Street
+Beach 106th Street
+Beach 107th Street
+Beach 108th Street
+Beach 109th Street
+Beach 110th Street
+Beach 111th Street
+Beach 112th Street
+Beach 113th Street
+Beach 114th Street
+Beach 115th Street
+Beach 116th Street
+Beach 117th Street
+Beach 118th Street
+Beach 119th Street
+Beach 120th Street
+Beach 121st Street
+Beach 122nd Street
+Beach 123rd Street
+Beach 124th Street
+Beach 125th Street
+Beach 126th Street
+Beach 127th Street
+Beach 128th Street
+Beach 129th Street
+Beach 130th Street
+Beach 131st Street
+Beach 132nd Street
+Beach 133rd Street
+Beach 134th Street
+Beach 135th Street
+Beach 136th Street
+Beach 137th Street
+Beach 138th Street
+Beach 139th Street
+Beach 140th Street
+Beach 141st Street
+Beach 142nd Street
+Beach 143rd Street
+Beach 144th Street
+Beach 145th Street
+Beach 146th Street
+Beach 147th Street
+Beach 148th Street
+Beach 149th Street
+Brighton 1st Street
+Brighton 2nd Street
+Brighton 3rd Street
+Brighton 4th Street
+Brighton 5th Street
+Brighton 7th Street
+Brighton 8th Street
+Brighton 9th Street
+Brighton 10th Street
+Brighton 11th Street
+Brighton 12th Street
+Brighton 13th Street
+Brighton 14th Street
+Brighton 15th Street
+Renwick Street
+Dominick Street
+Ericsson Place
+St Johns Lane
+Cardinal Hayes Place
+St Andrews Plaza
+Spruce Street
+Frankfort Street
+Market Street
+Jackson Street
+Pike Slip
+Rutgers Slip
+Catherine Slip
+Hudson Boulevard
+Dyer Avenue
+Galvin Avenue
+Rockefeller Plaza
+Freedom Place
+La Salle Street
+Tiemann Place
+Old Broadway
+Paladino Avenue
+Mount Morris Park West
+Jumel Terrace
+Henshaw Street
+Staff Street
+Cooper Street
+Academy Street
+Vermilyea Avenue
+Post Avenue
+Thayer Street
+Arden Street
+Bennett Avenue
+Overlook Terrace
+Pinehurst Avenue
+Payson Avenue
+Park Terrace East
+Park Terrace West
+Indian Road
+Marble Hill Avenue
+Terrace View Avenue
+Laurel Hill Terrace
+Magaw Place
+Chittenden Avenue
+Fort George Avenue
+Fort George Hill
+Ellwood Street
+Saint Clair Place
+Broadway Terrace
+Little West Street
+South End Avenue
+North End Avenue
+River Terrace
+Exterior Street
+Sixth Avenue
+Kingston Avenue
+Brooklyn Avenue
+New York Avenue
+Troy Avenue
+Schenectady Avenue
+Buffalo Avenue
+Rochester Avenue
+Thomas S Boyland Street
+Mother Gaston Boulevard
+Sackman Street
+Powell Street
+Junius Street
+Snediker Avenue
+Hinsdale Street
+Alabama Avenue
+Georgia Avenue
+Sheffield Avenue
+Vermont Street
+Wyona Street
+Van Siclen Avenue
+Miller Avenue
+Bradford Street
+Barbey Street
+Schenck Avenue
+Hendrix Street
+Warwick Street
+Ashford Street
+Cleveland Street
+Elton Street
+Linwood Street
+Shepherd Avenue
+Fountain Avenue
+Euclid Avenue
+Logan Street
+Cypress Avenue
+Highland Boulevard
+Central Avenue
+Moffat Street
+Granite Street
+Aberdeen Street
+Sterling Street
+Maple Street
+Midwood Street
+Rutland Road
+Winthrop Street
+Lenox Road
+Snyder Avenue
+Tilden Avenue
+Clarendon Road
+Newkirk Avenue
+Quentin Road
+Dahill Road
+Sheepshead Bay Road
+Hamilton Avenue
+Clifton Place
+MacDonough Street
+Bainbridge Street
+Chauncey Street
+Marion Street
+Herkimer Street
+Sumpter Street
+Arlington Avenue
+Ridgewood Avenue
+Glenmore Avenue
+Belmont Avenue
+Blake Avenue
+Dumont Avenue
+Hegeman Avenue
+Stanley Avenue
+Wortman Avenue
+Vandalia Avenue
+Erskine Street
+Gateway Drive
+Old Fulton Street
+Dock Street
+Prospect Street
+Sands Street
+Navy Street
+Middagh Street
+Grace Court
+Love Lane
+Hunts Lane
+College Place
+Columbia Place
+Garden Place
+Sidney Place
+Monroe Place
+Clark Street
+Poplar Street
+Vine Street
+Everit Street
+Doughty Street
+Norman Avenue
+Frost Street
+Richardson Street
+Withers Street
+Skillman Avenue
+Humboldt Street
+Moore Street
+Seigel Street
+Boerum Street
+Meserole Street
+Scholes Street
+Stagg Street
+Ten Eyck Street
+Maujer Street
+Montrose Avenue
+Bogart Street
+Morgan Avenue
+Waterbury Street
+Varet Street
+Cook Street
+Ingraham Street
+Heyward Street
+Penn Street
+Rutledge Street
+Hewes Street
+Keap Street
+Hooper Street
+Ross Street
+Clymer Street
+Taylor Street
+Wilson Street
+Hoyt Avenue
+Newtown Avenue
+Woodside Avenue
+Laurel Hill Boulevard
+Calamus Avenue
+Cooper Avenue
+Dry Harbor Road
+Penelope Avenue
+Furmanville Avenue
+Bowne Street
+Barclay Avenue
+Booth Memorial Avenue
+Horace Harding Expressway
+Peck Avenue
+Jewel Avenue
+Kew Gardens Road
+Fresh Meadow Lane
+Little Neck Parkway
+Marathon Parkway
+Douglaston Parkway
+Braddock Avenue
+Jericho Turnpike
+Winchester Boulevard
+Commonwealth Boulevard
+Hollis Avenue
+Murdock Avenue
+Rockaway Freeway
+Cornaga Avenue
+Newport Avenue
+Rockaway Point Boulevard
+Hunters Point Avenue
+Center Boulevard
+Shore Boulevard
+College Point Boulevard
+Linden Place
+Ulmer Street
+Willets Point Boulevard
+Clintonville Street
+Bayside Avenue
+Corporal Kennedy Street
+Elmhurst Avenue
+National Street
+Astoria Park South
+Cypress Hills Street
+Van Cortlandt Park South
+Van Cortlandt Avenue
+Kappock Street
+Netherland Avenue
+Nelson Avenue
+Undercliff Avenue
+Cedar Avenue
+Creston Avenue
+Valentine Avenue
+Marion Avenue
+Decatur Avenue
+Briggs Avenue
+Hoffman Street
+Crescent Avenue
+Hughes Avenue
+Cambreleng Avenue
+Crotona Avenue
+Crotona Parkway
+Clinton Avenue
+Bathgate Avenue
+Intervale Avenue
+Kelly Street
+Fox Street
+Simpson Street
+Bryant Avenue
+Longfellow Avenue
+Boone Avenue
+Soundview Avenue
+Rosedale Avenue
+Zerega Avenue
+Pugsley Avenue
+Olmstead Avenue
+Purdy Street
+Throggs Neck Expressway
+Harding Avenue
+Edgewater Road
+Pennyfield Avenue
+Schurz Avenue
+Randall Avenue
+Middletown Road
+Buhre Avenue
+Mayflower Avenue
+Wilkinson Avenue
+Dreiser Loop
+Bronxwood Avenue
+Laconia Avenue
+Seymour Avenue
+Pelham Parkway South
+Pelham Parkway North
+Mace Avenue
+Waring Avenue
+Bronxdale Avenue
+Lydig Avenue
+Holland Avenue
+Wallace Avenue
+Barnes Avenue
+Arnow Avenue
+Burke Avenue
+Adee Avenue
+Givan Avenue
+Boller Avenue
+Edson Avenue
+Grace Avenue
+Wickham Avenue
+Kingsland Avenue
+Fenton Avenue
+Seton Avenue
+Reservoir Avenue
+Goulden Avenue
+Heath Avenue
+Bailey Avenue
+Albany Crescent
+Mosholu Avenue
+Fieldston Road
+Delafield Avenue
+Waldo Avenue
+Tibbett Avenue
+Irwin Avenue
+Bradley Avenue
+Willowbrook Road
+Watchogue Road
+Morningstar Road
+Forest Hill Road
+Slosson Avenue
+Ocean Terrace
+Signs Road
+Annadale Road
+Arden Avenue
+Giffords Lane
+Guyon Avenue
+Tysens Lane
+Mill Road
+Ebbitts Street
+School Road
+Stuyvesant Place
+Davis Avenue
+Bard Avenue
+Martling Avenue
+Brielle Avenue
+Grandview Avenue
+Gulf Avenue
+Edgewater Street
+Veterans Road
+Englewood Avenue
+Sharrotts Road
+Rossville Avenue
+Kreischer Street
+Androvette Street
+Craig Avenue
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

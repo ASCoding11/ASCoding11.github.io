@@ -196,6 +196,87 @@ Chaga
 Mushroom coffee
 Dandelion coffee
 Acorn coffee
+Einspänner
+Franziskaner
+Kapuziner
+Verlängerter
+Kleiner Brauner
+Grosser Brauner
+Café solo
+Leche manchada|Cafe manchado
+Garoto
+Meia de leite
+Abatanado
+Carioca|Cafe carioca
+Lágrima
+Guayoyo
+Marrón|Cafe marron
+Perico
+Tetero
+Café lechero
+Café chorreado
+Café pasado
+Café noisette|Noisette
+Café allongé
+Café viennois
+Grand crème
+Caramel apple spice
+Xocolatl
+Pinole
+Atol shuco
+Atol de piña
+Atol de plátano
+Atole de maicena|Maizena
+Tojorí
+Mate de leche
+Amazake
+Shogayu
+Kuzuyu
+Soba-yu|Sobayu
+Kashaya|Kashayam
+Kesar doodh|Saffron milk|Kesar milk
+Ragi java|Ragi drink
+Sbiten
+Nyponsoppa|Rosehip soup
+Slemp
+Kwast
+Oralet
+Zhourat
+Ainar|Aynar|Caraway drink
+Moghat
+Halabessa|Hummus el sham
+Ataya
+Kinkeliba
+Uji
+Hausa koko
+Akamu|Ogi|Pap drink
+Atmit
+Sarabba
+STMJ|Susu telur madu jahe
+Wedang secang
+Bir pletok
+Susu jahe|Ginger milk
+Nam khing|Hot ginger drink
+Apfelpunsch
+Carioca de limão
+Cinnamon milk
+Cardamom milk|Elaichi milk
+Chukku vellam|Dry ginger water
+Chocolate de agua
+Hot Jell-O|Hot jello drink
+Hot Tang
+Honey milk|Hot honey milk
+Date milk|Hot date milk
+Hot barley water
+Ginger infusion|Ginger water
+Moon milk
+Hot Nesquik
+Morocho
+Bournvita
+Blåbärssoppa
+Anijsmelk
+Bajigur
+Jeera water
 
 [drop]
 # Served cold or iced, or bottled and canned cold drinks that only got in because they have "tea", "coffee",
@@ -254,3 +335,8 @@ Cappuccino freddo
 Coffee jelly drink
 Coconut milk tea
 Chai smoothie
+# Cold malt sodas and shots that the words "malt" and "hot" (in "shot") let in.
+Malta Carib
+Malt og Appelsín
+Turmeric shot
+Cayenne shot

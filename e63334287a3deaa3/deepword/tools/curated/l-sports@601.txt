@@ -116,5 +116,78 @@ Bullet Chess
 Subbuteo
 Bagatelle
 Synchronised Diving
+Vert skateboarding
+Slalom skateboarding
+Hydrofoiling
+Efoiling
+SUP racing
+SUP polo
+SUP surfing
+Tidal bore surfing
+Wave pool surfing
+Kneeboard surfing
+Kite racing
+Windsurf slalom
+Longboard dancing
+Freeboarding
+Caster boarding
+Snakeboarding
+Onewheel racing
+Electric skateboarding
+Dirtsurfing
+Parallel giant slalom
+Snowboard halfpipe
+Snowboard slopestyle
+Snowboard big air
+Boardercross
+Snowboard racing
+Freeride snowboarding
+Freestyle snowboarding
+Alpine snowboarding
+Snow surfing
+Para snowboard
+Board rescue
+Paipo boarding
+Alaia surfing
+waveski
+bodyboard racing
+classic luge
+correspondence chess
+stand up paddleboarding
+Flowboarding
+Fingerboarding
+Wakefoiling
+Pump foiling
+Downwind foiling
+SUP foiling
+Skurfing
+Snurfing
+Bellyboarding
+Whitewater SUP
+iQFoil
+Formula Kite
+Bowl skating
+Surfskating
+Jet surfing
+Snowboard slalom
+Snowboard giant slalom
+1 metre springboard
+3 metre springboard
+Horse boarding
+Horse surfing
+Ice surfing
+Land windsurfing
+sjoelen
+shove ha'penny
+novuss
+pichenotte
+scrabble
+othello
+international draughts
+speed chess
+rapid chess
+airboarding
+soft tip darts
+steel tip darts
 
 [drop]

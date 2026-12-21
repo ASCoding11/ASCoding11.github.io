@@ -1243,6 +1243,349 @@ Rope barrier|velvet rope|barrier|barriers|red rope
 Draught|draughts|draft|drafts|cold draught|cold air|chill|cold
 Echo|echoes|echos
 Shadows|darkness|shadow|gloom|dark corners
+tower house
+D-shaped tower
+battlement walk
+wall tower
+drum tower
+chemise
+fosse
+counterscarp
+scarp
+berm
+rampart walk
+ravelin
+hornwork
+casemate
+gun loop
+gunport
+cross slit
+crosslet
+oillet
+batter|talus
+plinth
+barbican gate
+outer gate
+inner gate
+wicket gate
+keyhole
+cuirass
+greaves
+vambrace
+pauldron
+gorget
+bascinet
+sallet
+kettle hat
+aventail
+gambeson
+coat of plates
+brigandine
+kite shield
+pavise
+tower shield
+arming sword
+falchion
+estoc
+zweihander
+glaive
+bill
+partisan
+bearded axe
+rondel dagger
+misericorde
+stiletto
+quarterstaff
+battering ram shed
+sow
+mantlet
+sap
+mine
+countermine
+quicklime
+Greek fire
+burning oil
+gun deck
+magazine
+shot tower
+weaponsmith
+swordsmith
+locksmith
+master mason
+kennelman
+forester
+marshal of the household
+master of horse
+master of the hunt
+confessor
+almoner's purse
+secretary
+treasurer's chest
+exchequer
+counting house
+counting room
+silver coins
+ingots
+amethyst
+crown jewel room|jewel house
+royal orb
+amulet
+locket
+kirtle
+surcote
+houppelande
+bliaut
+chemise dress
+gown of silk
+wedding dress
+pointed shoes
+poulaines
+hood and liripipe
+chaperon
+cap
+crown cushion
+coronation chair
+great chamber
+oriel
+mullioned window
+banners and pennants
+pennon
+guidon
+herald's tabard
+escutcheon
+armorial bearings
+wall painting
+marble bust
+statue of the king
+suit of armor on a stand
+stuffed bear
+deer antlers
+boar head
+roast pheasant
+roast goose
+manchet bread
+subtlety
+mince pie
+jellies
+wine cup
+mazer
+basin
+aquamanile
+great salt
+pewter plates
+pewter tankard
+wine flagon
+wine jug
+ale barrel
+barrels of wine
+wine press
+flour sacks
+salted meat
+salted fish
+smoked ham
+hanging hams
+privy garden
+pleasure garden
+parterre
+bowling green
+grotto
+water garden
+moat fish
+hawk mews
+hooded falcon
+gyrfalcon
+goshawk
+sparrowhawk
+merlin falcon
+jesses
+falconer's glove
+hawking glove
+lure
+hounds kennel
+alaunt
+lymer
+lapdog
+spaniel
+palfrey
+courser
+rouncey
+packhorse
+ox
+bees
+beehive
+skep
+hayloft
+stable yard
+tack room
+harness
+caparison
+barding
+lance rest
+tilt
+tournament field
+practice sword
+sparring
+melee
+merels
+dice game
+tarot cards
+game of fox and geese
+hoodman blind|blind man's buff
+storytelling
+ballad
+trouvere
+jongleur
+minnesinger
+herald trumpet
+choirboy
+organist
+psaltery
+rebec
+gittern
+citole
+vielle
+crwth
+pipe organ
+portative organ
+harpsichord stand
+virginals
+handbells
+carillon
+gong
+curfew bell
+hourglass timer
+candle clock
+water clock
+mechanical clock
+armillary sphere
+map table
+war table
+charts
+globe of the world
+seal matrix
+Magna Carta
+treaty
+scroll case
+codex
+missal
+ledger
+accounts
+tally sticks
+abacus
+counting board
+scales
+weights
+lockbox
+newel stair
+strewing herbs
+bed hangings
+tester
+coverlet
+sheepskin
+top of the tower
+roof walk
+fire screen
+log basket
+tinderbox
+flint and steel
+cresset
+beeswax candle
+pricket candlestick
+mirror on the wall
+dressing table
+vanity
+wash basin
+washstand
+copper tub
+gong pit
+chute
+well bucket
+cistern tank
+mounting block
+hitching post
+cobbled courtyard
+gravel path
+statue garden
+sundial garden
+obelisk
+monument
+churchyard
+family crypt
+ghost of a queen
+cursed object
+bolt hole
+sally tunnel
+hiding place
+pit
+well shaft
+deep well
+cave
+caverns
+cell door
+iron cage
+gibbet
+ducking stool
+branding iron
+scold's bridle
+pear of anguish
+strappado
+torture wheel
+breaking wheel
+prisoner's graffiti
+straw bedding
+bread and water
+turnkey
+warden
+dungeon keeper
+guard dog
+night watch
+patrol
+pikemen
+foot soldier
+knights templar
+champion
+banneret
+baronet
+dowager
+queen consort
+prince consort
+princess royal
+infanta
+young prince
+ward of the king
+lady's maid
+spit dog
+turnspit dog
+butcher
+fishmonger
+confectioner
+pastry cook
+carver
+sewer servant
+usher
+squire's horse
+messenger boy
+visiting king
+foreign prince
+suitor
+bride
+groom at the altar
+royal guest
+pilgrim
+abbot
+cardinal
+archbishop
+hermit
+enchantress
+herbalist
+midwife
+schoolmaster
+music teacher
+dancing master
+fencing master
+court painter
+court poet
+court musician
 
 [drop]
 # An arrow slit is part of the wall, not a bow: it is its own answer above.

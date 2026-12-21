@@ -544,6 +544,18 @@ enchanting table|enchant table
 ender pearl|enderpearl|pearl
 nether star|netherstar
 elytra|elytras|wings
+Sodium hydride
+Sulfate
+Snowy grass block|Snowy grass
+Soul wall torch
+Spruce wall sign
+Spruce wall hanging sign
+Skeleton wall skull
+Sticky piston head
+Spawner minecart|Spawner cart
+Stripped log
+Stripped wood
+Shulker boxes colored|Colored shulker box
 
 [drop]
 # "Sulphur" was an old name for gunpowder. Since Chaos Cubed (June 2026) sulfur is a block of its own, so the

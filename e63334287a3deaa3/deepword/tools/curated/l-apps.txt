@@ -1345,6 +1345,508 @@ GirlsGoGames|girls go games
 Bin Weevils|binweevils
 Moviefone
 Yahoo Games|yahoo! games
+Tinder
+OkCupid
+Plenty of Fish
+Raya
+Coffee Meets Bagel
+Badoo
+Hily
+Happn
+Tantan
+Bumble BFF
+Yubo
+Wizz
+Hoop
+Zenly
+Polarsteps
+Wanderlog
+TripIt
+Roadtrippers
+Google Trips
+Rome2Rio
+Omio
+Busbud
+FlixBus
+Megabus
+Greyhound
+Eurostar
+SNCF Connect
+Deutsche Bahn|DB Navigator
+Renfe
+Trenitalia
+Italo
+National Rail
+Uber Freight
+BlaBlaCar
+Via
+Curb
+Free Now
+Cabify
+Yandex Go
+inDrive
+Rapido
+Spin
+Tier
+Voi
+Dott
+Citi Bike
+Santander Cycles
+Wheels
+Getaround
+Hertz
+Enterprise
+Avis
+Budget
+Sixt
+Rentalcars.com
+Hotwire
+Orbitz
+Travelocity
+CheapTickets
+Momondo
+Google Hotels
+Marriott Bonvoy
+Hilton Honors
+IHG One Rewards
+Hyatt
+Airbnb Experiences
+Klook
+GetYourGuide
+Viator
+Headout
+Couchsurfing
+Workaway
+Lonely Planet
+Atlas Obscura
+Rick Steves
+Duolingo Math
+Duolingo ABC
+Drops
+Pimsleur
+HelloTalk
+Tandem
+italki
+Preply
+Cambly
+Mondly
+Lingodeer
+Clozemaster
+LingQ
+Speechling
+Elsa Speak
+Promova
+Falou
+Beelinguapp
+Readlang
+Linguee
+WordReference
+SpanishDict
+Reverso
+Papago
+Naver Dictionary
+Jisho
+Pleco
+HelloChinese
+Lingokids
+Vooks
+Homer
+Endless Alphabet
+Teach Your Monster to Read
+Duck Duck Moose
+Montessori Preschool
+Lego Life
+Facebook Lite
+Messenger Kids
+WhatsApp Business
+Telegram X
+Session
+Threema
+Wire
+Element
+Rocket.Chat
+Mattermost
+Zulip
+Chanty
+Workplace
+Viva Engage|yammer
+Google Workspace
+Zoho
+Zoho Mail
+Proton Drive
+Proton VPN
+Tutanota
+Fastmail
+Spark Mail
+Superhuman
+Thunderbird
+Airmail
+Newton Mail
+Inbox by Google
+Microsoft Designer
+Clipchamp
+Paint 3D
+Nintendo eShop
+Steam Link
+Parsec
+Moonlight
+Xbox Cloud Gaming
+Amazon Luna
+Stadia
+Boosteroid
+EA app
+Origin
+Ubisoft Connect|uplay
+Rockstar Games Launcher
+Battle.net app
+Riot Client
+League of Legends
+Valorant
+Overwatch
+Apex Legends
+Warzone
+Call of Duty
+Counter-Strike
+Dota 2
+Rainbow Six Siege
+Rocket League
+Fall Guys
+Minecraft Earth
+Pokemon Masters
+Pokemon Cafe Mix
+Pokemon Quest
+Pokemon Smile
+Pokemon Duel
+Pokemon Shuffle
+Pokemon Rumble Rush
+Pokemon Magikarp Jump
+Fire Emblem Heroes
+Dragalia Lost
+Dr. Mario World
+Miitomo
+Nintendo Switch Parental Controls
+My Nintendo
+Zelda Notes
+Harry Potter Hogwarts Mystery
+Harry Potter Wizards Unite
+Peridot
+Monster Hunter Now
+Ingress
+Pikmin Bloom
+Jurassic World Alive
+Ghostbusters World
+The Walking Dead Our World
+Wordfeud
+Wordament
+Words of Wonders
+Word Cookies
+Word Connect
+Wordle Unlimited
+Spelling Bee
+Strands
+Mini Crossword
+Quordle
+Octordle
+Heardle
+Worldle
+Globle
+Framed
+Costcodle
+Nerdle
+Waffle
+Contexto
+Semantle
+Pokedoku
+Immaculate Grid
+Chess Tactics
+ChessKid
+Chess24
+OGS
+BoardGameArena|Board Game Arena
+Tabletop Simulator
+Roll20
+D and D Beyond
+Foundry VTT
+Owlbear Rodeo
+World Anvil
+Discord Nitro
+Twitch Turbo
+Trovo
+Facebook Gaming
+YouTube Gaming
+Caffeine
+Streamlabs OBS
+Streamelements
+Restream
+Lightstream
+Medal
+Outplayed
+Overwolf
+Mobalytics
+Blitz
+op.gg
+u.gg
+Dotabuff
+Tracker.gg
+HLTV
+Liquipedia
+Esports Charts
+Fortnite Tracker
+Fortnite.gg
+Rocket League Tracker
+Faceit
+ESEA
+Challengermode
+Battlefy
+Start.gg|smash.gg
+Challonge
+Toornament
+Gamebattles
+Plarium
+Lilith Games
+Supercell ID
+Clash Mini
+Clash Quest
+Hay Day Pop
+Everdale
+Rush Wars
+Mo.co
+Among Us VR
+Gorilla Tag
+Rec Room
+VRChat
+Beat Saber
+Horizon Worlds|meta horizon worlds
+Oculus
+Meta Quest app
+Apple Arcade
+Apple One
+Apple Card
+Apple Watch app
+Apple Invites
+Apple Sports
+Apple Classical
+Apple Support
+Apple Developer
+TestFlight
+Xcode
+Swift Playgrounds
+Android Studio
+Google Play Games
+Google Podcasts
+Google Play Music
+Google Stadia
+Google Allo
+Google Wave
+Google Buzz
+Google Reader
+Google Fi
+Google Tasks
+Google Phone
+Google Contacts
+Google Files
+Google Recorder
+Google Arts and Culture
+Google Books
+Google Finance
+Google Trends
+Google Analytics
+Google Ads
+Google Search Console
+Google Cloud
+Firebase
+Google Colab
+Google AI Studio
+Google Expeditions
+Google Street View
+Google Shopping
+Google Groups
+Google Alerts
+Google Voice
+Google TV
+Family Link|google family link
+Find My Device
+Samsung Find
+Samsung Internet
+Samsung Members
+Galaxy Store
+Galaxy Wearable
+SmartThings Find
+Huawei AppGallery
+Petal Search
+Xiaomi Mi Home
+Mi Fit
+Zepp
+Amazfit
+Polar Flow
+Suunto
+Coros
+Wahoo
+TrainingPeaks
+Gaia GPS
+onX
+Hiking Project
+Mountain Project
+PeakFinder
+Ski Tracks
+Slopes
+Surfline
+Magicseaweed
+Windfinder
+Tides Near Me
+Navionics
+Fishbrain
+Audubon Bird Guide
+BirdNET
+Picture Insect
+PlantNet
+Planta
+Greg
+Gardenize
+From Seed to Spoon
+Sky Map
+Night Sky
+SkySafari
+ISS Detector
+Heavens-Above
+Flighty
+App in the Air
+SeatGuru|seat guru
+Mobile Passport
+CLEAR
+Microsoft Translator
+iTranslate
+SayHi
+Papago Translate
+Waygo
+Live Transcribe
+Otter.ai
+Rev
+Descript
+Riverside
+Anchor
+Spotify for Podcasters
+Castbox
+Podcast Addict
+Stitcher
+Castro
+Podbean
+Spreaker
+Buzzsprout
+Acast
+Luminary
+Wondery
+Audiobooks.com
+Libro.fm
+Chirp
+BookBub
+Blinkist
+Headway
+Shortform
+Readwise
+Instapaper
+Matter
+Raindrop
+Pinboard
+Diigo
+Are.na
+Cosmos
+Mymind
+Day One
+Reflectly
+Stoic
+Rosebud
+Grid Diary
+Penzu
+Momentum
+Streaks
+Way of Life
+Productive
+Fabulous
+Loop Habit Tracker
+HabitNow
+Tiimo
+Structured
+Sunsama
+Reclaim
+Akiflow
+Amie
+Fantastical
+Notion Calendar
+Things 3|things app
+OmniFocus
+TickTick
+Microsoft To Do
+Wunderlist
+Any.do
+Remember the Milk
+Taskade
+Workflowy
+Dynalist
+Roam Research
+Logseq
+Tana
+Capacities
+Heptabase
+Scrivener
+Ulysses
+iA Writer
+Final Draft
+Celtx
+WriterDuet
+Hemingway Editor
+ProWritingAid
+QuillBot
+Wordtune
+Jasper
+Copy.ai
+Writesonic
+Rytr
+Sudowrite
+AI Dungeon
+Replika
+Talkie
+Inflection
+Le Chat|mistral le chat
+Qwen
+Kimi
+Doubao
+Ernie Bot
+Manus
+Gamma
+Tome
+Beautiful.ai
+Pitch
+Prezi
+Genially
+Visme
+Piktochart
+Infogram
+Flourish
+Datawrapper
+Tableau
+Power BI
+Looker Studio|google data studio
+Observable
+Jupyter
+Anaconda
+RStudio
+MATLAB
+Wolfram Mathematica
+Overleaf
+Zotero
+Mendeley
+EndNote
+ResearchGate
+Academia.edu
+PubMed
+arXiv
+Semantic Scholar
+Elicit
+Consensus
+Scite
+Connected Papers
+SSRN
 
 [drop]
 

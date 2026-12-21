@@ -822,6 +822,872 @@ snow pusher
 leaf rake
 weeding fork
 hand trowel
+Double pulley
+Single pulley
+Double wedge
+Cupboard door
+Car door
+Trapdoor
+Hatch
+Gate latch
+Thumb latch
+Window latch
+Oven door
+Fridge door
+Toilet lid
+Piano lid
+Car boot lid|trunk lid
+Mailbox flag
+Flip top lid
+Soap dispenser pump
+Lotion pump
+Water gun trigger|squirt gun
+Garden sprayer
+Hose nozzle trigger
+Glue gun trigger
+Heavy duty stapler
+Long arm stapler
+Cigar cutter
+Egg topper
+Wick trimmer
+Candle snuffer
+Pizza scissors
+Grapefruit knife
+Oyster knife|shucking knife
+Clam knife
+Sardine can key|can key
+Bottle opener keychain
+Lid lifter
+Crown cap opener
+Beer opener
+Champagne opener
+Bottle capper
+Jar lifter|canning tongs
+Pot lifter
+Oven rack puller
+Grill lifter
+Plate lifter
+Pooper scooper
+Snake tongs
+Blacksmith tongs
+Crucible tongs
+Test tube holder
+Beaker tongs
+Lab tongs
+Dental elevator
+Bone cutter
+Toast tongs
+Pickle tongs
+Walnut cracker
+Pecan cracker
+Citrus press
+Juice press
+Burger press
+French fry cutter|potato slicer
+Onion chopper
+Vegetable chopper
+Rocker knife|pizza rocker
+Cheese wire
+Cake leveler
+Bread lame
+Melon slicer
+Mango splitter
+Avocado slicer
+Strawberry huller
+Pineapple corer
+Craft scissors
+Thinning scissors
+Poultry shears
+Herb scissors
+Embroidery scissors
+Fabric scissors|tailors shears
+Bandage scissors
+Surgical scissors
+Nail scissors
+Left handed scissors
+Diagonal pliers|side cutters
+Linemans pliers
+Fencing pliers
+Circlip pliers|snap ring pliers
+Jewelry pliers
+Round nose pliers
+Fishing pliers
+Hose clamp pliers
+Combination pliers
+End nippers|end cutting pliers
+Kelly clamp
+Eyebrow tweezers
+Splinter tweezers
+Precision tweezers
+Cuticle nippers
+Pet nail clipper
+Hoof nippers
+Hoof knife
+Alligator clip|crocodile clip
+Jumper cable clamps
+Organ pedal
+Harp pedal
+Drum pedal|kick drum pedal
+Hi hat pedal
+Whammy bar|tremolo arm
+Turn signal stalk
+Accelerator pedal
+Kickstand
+Handlebars
+Bicycle handlebars
+Jai alai cesta
+Shinty stick
+Softball bat
+Rounders bat
+Field hockey stick
+Floorball stick
+Bandy stick
+Pool cue|snooker cue
+Shuffleboard cue
+Golf putter
+Golf driver
+Golf iron
+Racquetball racket
+Padel racket
+Beach paddle
+Paddleboard paddle|sup paddle
+Sculling oars
+Gondola oar
+Fly rod
+Landing net
+Butterfly net
+Pool skimmer
+Dust mop
+Hay fork
+Manure fork
+Squeegee
+Trekking pole|hiking pole
+Wrist
+Fingers
+Thumb
+Hip
+Shoulder
+Molars
+Beaver teeth
+Rodent incisors
+Cat claws
+Rhino horn
+Narwhal tusk
+Swordfish bill
+Stag beetle jaws
+Crab claw
+Lobster claw
+Scorpion pincers
+Ant mandibles
+Grasshopper legs
+Kangaroo legs
+Frog legs
+Mole claws
+Bird wing
+Mobile crane
+Crawler crane
+Overhead crane
+Front loader
+Forklift
+Construction hoist
+Gin pole
+Sheerlegs|shear legs
+A frame hoist
+Tripod hoist
+Come along|lever hoist
+Trailer winch
+Anchor windlass|anchor winch
+Gun tackle
+Luff tackle
+Fiddle block
+V belt
+T bar lift
+Rope tow
+Button lift|poma lift
+Cable tram
+Ship lift
+Lift bridge
+Lock gate
+Toll gate|toll barrier
+Level crossing barrier
+Hand crank drill
+Breast drill
+Push drill|yankee screwdriver
+Archimedes drill
+Spiral ratchet screwdriver
+Crevasse rescue pulley
+Haul bag pulley
+Pulley bird feeder
+Treehouse pulley
+Ships tackle
+Hay fork pulley
+Sheet block
+Garage bike hoist
+Lat pulldown machine
+Cable crossover machine
+Gym cable machine
+Window washer platform
+Flywheel
+Bench grinder
+Bicycle pedal crank
+Wind up toy
+Clock key
+Cable drum
+Foam roller
+Massage roller
+Jade roller|face roller
+Ice roller
+Heelys
+Longboard
+Penny board
+Ripstick
+Balance bike
+Pedal car
+Soapbox car|soap box derby car
+Pull toy
+Push toy
+Toy truck
+Toy train
+Matchbox car
+Hot wheels car
+Marble
+Ball bearing
+Roller bearing
+Hub
+Bike trailer
+Jogging stroller
+Covered wagon
+Stagecoach
+Ox cart
+Garden cart
+Appliance dolly
+Furniture dolly
+Piano dolly
+Pallet jack
+Utility cart
+Tool cart
+Library cart
+Gurney
+Rollator|rolling walker
+Baby walker
+Fertilizer spreader
+Line marker
+Pastry roller
+Dough docker
+Wallpaper seam roller
+Brayer|ink roller
+Tape gun
+Drawer runners|drawer slides
+Barn door rollers
+Chair casters
+Gas tap
+Spigot
+Hose bib|outdoor tap
+Mixer tap
+Captains wheel
+Wheel lock
+Combination padlock
+Rotary knob
+Washing machine dial
+Radio knob
+Scroll wheel|mouse wheel
+Egg timer|kitchen timer
+Pocket watch
+Wind up alarm clock
+Wind up car
+Pull back car
+Beyblade
+Gyroscope
+Diabolo
+Whirligig
+Prayer wheel
+Undershot wheel
+Overshot wheel
+Paddle steamer
+Windpump
+Truck wheel
+Train wheel|wheelset
+Landing gear|airplane wheels
+Cake turntable|rotating cake stand
+Revolving stage
+Teacups ride
+Tape measure
+Retractable leash
+Car window winder
+Herb grinder
+Grain mill
+Ice shaver
+Ice cream maker hand crank
+Barrel organ
+Hurdy gurdy
+Woomera
+Fillet knife
+Boning knife
+Santoku
+Cheese knife
+Sushi knife
+Grader blade
+Ripper
+Chisel plow
+Disc harrow
+Hedge shears
+Fence post
+Ice cleats
+Throwing knife
+Lance
+Pike
+Halberd
+Battle axe
+Plane blade
+Router bit
+Circular saw
+Table saw
+Band saw
+Reciprocating saw
+Japanese saw
+Keyhole saw
+Fret saw
+Panel saw
+Tenon saw
+Dovetail saw
+Hole saw
+Glaziers point
+Carpet knife
+Linoleum knife
+Palette knife
+Spackle knife
+Cake knife
+Beaver incisors
+Ketchup bottle cap
+Shampoo bottle cap
+Peanut butter jar lid
+Pickle jar lid
+Nail polish bottle
+Perfume bottle cap
+Pill bottle cap|childproof cap
+Milk jug cap
+Jam jar lid
+Bar stool|adjustable bar stool
+Leadscrew
+Ball screw
+Pipe clamp
+Grape press
+Linen press
+Grain auger
+Ice drill
+Hand auger
+Twist drill
+Masonry bit
+Spade bit
+Forstner bit
+Deck screw
+Sheet metal screw
+Concrete screw
+Cap screw
+Hex bolt
+Anchor bolt
+Lock nut
+Cap nut
+Threaded insert
+Rivnut
+Fire hose coupling
+Light socket
+Edison screw
+Screw in fuse
+Hand screw clamp
+Violin fine tuner
+Bow screw
+Truss rod
+Drum tension rod
+Timpani tuning screw
+Corkscrew slide
+Fire hydrant cap
+Camera tripod
+Tripod head
+Torx key
+Spark plug socket
+Nut driver
+Tap wrench
+Die stock
+Breaker bar
+Nail bar
+Flat bar
+Tire lever
+Dumbbell curl
+Trispastos
+Pentaspastos
+Easel
+Writing slope
+Lap desk
+Laptop stand
+Wedge pillow
+Accessible ramp
+Portable ramp
+Threshold ramp
+Parking ramp
+Travelator|moving walkway
+Water chute
+Recycling chute
+Spillway
+Quarter pipe
+Vert ramp
+Kicker ramp
+Bike jump|dirt jump
+A frame roof
+Dock leveler
+Ferry ramp
+Landing craft ramp
+Cargo ramp|tail ramp
+Steep street
+Switchback road
+Embankment
+Levee
+Wave slide
+Bowling ramp
+Marble ramp
+Toy car track|hot wheels track
+Ramp truck
+Ball peen hammer
+Rubber mallet
+Meat tenderizer
+Framing hammer
+Geologist hammer|rock hammer
+Bricklayer hammer
+Upholstery hammer
+Gavel
+Roofing hatchet
+Drywall hammer
+Shingle hatchet
+Nail claw
+Cabinet handle
+Pump action sprayer
+Fire escape ladder
+Extension ladder
+Rope ladder
+Loft ladder|attic ladder
+Folding ladder
+Ships ladder
+Wall ladder
+Grand staircase
+Stoop
+Porch steps
+Escalator steps
+Moving stairs
+Wheelbarrow handles
+Two wheeled wheelbarrow
+Rickshaw puller
+Bicycle rickshaw
+Cycle rickshaw
+Unicycle wheel
+Penny farthing
+Tandem bicycle
+Recumbent bike
+Mountain bike
+Road bike
+BMX bike
+Hamster ball
+Skate wheels
+Scooter wheels
+Trolley wheels
+Wheeled cooler
+Wheeled backpack
+Golf trolley|golf push cart
+Shopping trolley wheels
+Wheelchair wheels
+Push rim
+Bicycle chain ring
+Bike gear shifter
+Bike brake caliper
+Bicycle crank arm
+Cassette sprocket
+Rear derailleur
+Bicycle freewheel
+Cable pulley
+Jockey wheel
+Idler pulley
+Crankshaft pulley
+Alternator pulley
+Pulley block
+Wooden pulley
+Iron pulley
+Snatch pulley
+Boom vang
+Outhaul
+Downhaul
+Topping lift
+Furling line
+Roller furler
+Winch handle
+Self tailing winch
+Anchor capstan
+Mooring winch
+Fishing winch
+Crab pot hauler
+Pot hauler
+Net hauler
+Trawl winch
+Boat trailer winch
+Jet ski winch
+Atv winch
+Hand crank winch
+Rope winch
+Strap winch
+Ratchet strap
+Ratchet tie down
+Ratchet lever
+Ratchet wrench
+Lever lock handle
+Locking lever
+Cam lever
+Quick release lever
+Quick release skewer
+Seatpost clamp
+Toggle clamp
+Draw latch
+Toggle latch
+Suitcase latch
+Toolbox latch
+Casement window
+Awning window
+Louvre window|jalousie window
+Skylight crank
+Car door hinge
+Gate hinge
+Piano hinge
+Strap hinge
+Spring hinge
+Flip phone
+Clamshell phone
+Compact mirror
+Jewelry box lid
+Treasure chest lid
+Toy box lid
+Cooler lid
+Grill lid
+Waffle iron
+Sandwich press|sandwich toaster
+Panini grill
+George foreman grill
+Hair crimper
+Eyelash curler tool
+Tong curling iron
+Bag sealer clip
+Laundry clip
+Spring clip
+Ear clip earrings|clip on earrings
+Banana clip
+Snap hair clip
+Duckbill clip
+Sectioning clip
+Keyring opener
+Soda tab
+Ring pull can
+Ring pull lid
+Lever tap
+Beer tap|beer tap handle
+Draft beer tap
+Cheese press screw
+Rice press
+Nutcracker lever
+Hinged nutcracker
+Screw nutcracker
+Lobster pick
+Crab mallet
+Seafood fork
+Oyster fork
+Snail tongs|escargot tongs
+Escargot fork
+Sugar cube tongs
+Ice bucket tongs
+Bacon tongs
+Spaghetti server
+Salad servers
+Cake tongs
+Pastry tongs
+Bun tongs
+Sushi tongs
+Chopsticks helper|training chopsticks
+Rice paddle
+Fish spatula
+Offset spatula
+Silicone spatula
+Rotary egg beater
+Hand crank egg beater
+Crank flour sifter
+Salad spinner crank
+Hand crank pasta machine
+Pasta roller
+Pasta cutter
+Ravioli cutter
+Ravioli wheel
+Fluted pastry wheel
+Lattice cutter
+Dough roller
+Fondant roller
+Side cut can opener
+Safety can opener
+Butterfly can opener
+Army can opener|p38
+P38 can opener
+Swing away can opener
+Jar key
+Pickle fork
+Champagne key
+Sabre
+Champagne sabre
+Foil cutter
+Wine foil cutter
+Sommelier knife
+Twist corkscrew
+Ah so|two prong cork puller
+Screwpull corkscrew
+Table corkscrew
+Bar mounted corkscrew
+T handle corkscrew
+Pocket corkscrew
+Multitool
+Leatherman
+Folding knife
+Hunting knife
+Bowie knife
+Survival knife
+Kukri
+Parang
+Bolo knife
+Kris
+Katana
+Rapier
+Sabre sword
+Cutlass
+Scimitar
+Broadsword
+Longsword
+Claymore
+Axe blade
+Hand axe
+Stone axe
+Flint knife
+Obsidian blade
+Flint arrowhead
+Stone wedge
+Bronze axe
+Celt
+Adze blade
+Splitting froe
+Shingle froe
+Draw shave
+Hewing axe
+Carving axe
+Bearded axe
+Double bit axe
+Fire axe
+Railroad pick
+Clay pick
+Rock pick
+Geology pick
+Ice climbing axe
+Ice tool
+Snow saw
+Snow knife
+Bypass pruners
+Anvil pruners
+Grass shears
+Edging shears
+Topiary shears
+Sheep shears
+Wool shears
+Dog grooming scissors
+Hairdressing scissors
+Paper scissors
+School scissors
+Scissors blade
+Lawn edger blade
+Weeding tool
+Dandelion puller
+Garden knife
+Hori hori
+Soil knife
+Pruning hook
+Billhook
+Slasher
+Brush hook
+Sickle bar
+Reaper blade
+Plough blade
+Disc plough
+Chisel blade
+Scraper blade
+Snow plow wedge
+Wedge anchor
+Rubber doorstop
+Cabinet shim
+Window wedge
+Table leg wedge
+Axe wedge
+Hammer wedge
+Splitting gun
+Mallet and wedge
+Stone splitting wedge|plug and feathers
+Feather and wedge
+Quarry wedge
+Bevel edge chisel
+Paring chisel
+Skew chisel
+Firmer chisel
+Carving chisel
+Lathe chisel
+Stone chisel
+Point chisel
+Tooth chisel
+Bull point
+Pitching tool
+Scutch hammer
+Floor chisel
+Tile chisel
+Plugging chisel
+Brick chisel
+Ice spike
+Corn knife
+Cheese cleaver
+Cake slicer
+Pie cutter
+Wire cheese slicer
+Egg wedger
+Lemon wedger
+Apple corer slicer
+Potato wedger
+Vegetable spiralizer
+Hand spiralizer
+Pencil sharpener blade
+Crayon sharpener
+Eyeliner sharpener
+Box sharpener
+Grindstone wheel
+Treadle grindstone
+Foot pedal grinder
+Screw in ground anchor
+Dog tie out stake
+Beach umbrella anchor
+Umbrella crank
+Awning winder
+Roller shutter
+Shutter winder
+Pull down screen
+Roller blind chain
+Venetian blind tilt wand
+Curtain pulley
+Clothesline pulley
+London eye
+Sand wheel
+Toy crane
+Toy pulley
+Lego gears
+Marble machine
+Rube goldberg machine
+Popsicle stick catapult
+Mousetrap car
+Jumping jack toy
+Pecking chicken toy
+Hand crank charger
+Hand crank sewing machine
+Treadle sewing machine
+Spinning jenny
+Treadle loom
+Kick wheel
+Pole lathe
+Bow lathe
+Treadle lathe
+Screw extractor
+Stud extractor
+Nut splitter
+Bearing puller
+Gear puller
+Wheel puller
+Valve spring compressor
+Spring compressor
+Pin punch
+Leather punch
+Grommet setter
+Eyelet pliers
+Snap fastener pliers
+Hand riveter
+Woodworking vise
+Leg vise
+Tail vise
+Shoulder vise
+Moxon vise
+Holdfast
+Parallel clamp
+Pipe vise
+Chain vise
+Machine vise
+Drill press vise
+Toolmaker's vise
+Pin vise
+Hand vise
+Ring clamp
+Bookbinding press
+Nipping press
+Copying press
+Letter press
+Screw coin press
+Embossing press
+Notary seal embosser
+Arbor press
+Fly press
+Apple press
+Basket press
+Rack and cloth press
+Log jack
+Post jack
+Jacking screw
+Screw prop
+Acrow prop
+Bottle screw
+Fence strainer
+Fence stretcher
+Ratchet strainer
+Gantry hoist
+Monorail hoist
+Beam trolley
+Lifting tongs
+Lifting clamp
+Brick tongs
+Kerb lifter
+Paving slab lifter
+Manhole cover lifter
+Manhole key
+Grate lifter
+Tire spoon
+Bead breaker
+Tire changer
+Spoke wrench
+Chain breaker
+Chain whip
+Crank puller
+Pedal wrench
+Cone wrench
+Headset press
+Bottom bracket tool
+Quick link pliers
+Shifter lever
+Thumb shifter
+Grip shift
+Twist throttle
+Bicycle bell lever
+Door knocker
+Star drill
+Post driver
+Post puller
+Stake puller
+Tent peg puller
+Root puller
+Stump puller
+Tree jack
+Felling lever
+Log lifter
+Plastic felling wedge
+Wood wedge
 
 [drop]
 

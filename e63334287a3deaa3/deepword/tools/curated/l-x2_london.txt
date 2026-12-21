@@ -930,3 +930,487 @@ Exchange Square
 Bishopsgate
 Shoreditch Town Hall
 Hoxton Square
+Claridge's|claridges
+The Dorchester|dorchester hotel
+The Langham|langham hotel
+The Connaught
+The Berkeley
+The Goring
+Brown's Hotel
+Corinthia London
+Ned hotel|the ned
+Shangri-La at the Shard
+Rosewood London
+The Lanesborough
+Mandarin Oriental Hyde Park
+Grosvenor House
+Park Lane Hilton
+The Ritz London
+Waldorf Hilton
+One Aldwych
+Sea Containers House
+Oxo Tower Restaurant
+Simpson's in the Strand
+The Ivy
+Sketch
+Wolseley|the wolseley
+Dishoom
+Bob Bob Ricard
+St John restaurant
+Hawksmoor
+Gordon Ramsay Royal Hospital Road
+Le Gavroche
+Andrew Edmunds
+Maison Bertaux
+Bar Italia
+Beigel Bake
+E Pellicci
+Manze's pie and mash
+Tayyabs
+Poppie's fish and chips
+Rock and Sole Plaice
+The Sherlock Holmes pub
+The Old Bell Tavern
+The Grapes
+The Dove
+The Trafalgar Tavern
+The Cutty Sark Tavern
+The Seven Stars
+The Ten Bells
+The Jerusalem Tavern
+The Princess Louise
+The Salisbury
+The Coach and Horses
+The French House
+The Dog and Duck
+The Holly Bush
+The Flask
+The Viaduct Tavern
+The Cittie of Yorke
+The Black Friar
+The Old Doctor Butler's Head
+The Hoop and Grapes
+The Lamb Tavern
+The Fitzroy Tavern
+The Museum Tavern
+Ye Olde Watling
+Ye Grapes
+The Grenadier
+The Angel Rotherhithe
+The Mayflower Rotherhithe
+The Town of Ramsgate
+The Captain Kidd
+The Gun Docklands
+The Blind Beggar
+Baker Street station
+Westminster station
+Canary Wharf station
+Southwark station
+Gloucester Road station
+Aldwych station
+Down Street station
+British Museum station
+Brompton Road station
+Strand station
+Covent Garden station
+Holborn station
+Embankment station
+Piccadilly Circus station
+Oxford Circus station
+Leicester Square station
+Tottenham Court Road station
+Hampstead station
+Angel station
+Old Street station
+Clapham Common station
+Clapham North deep shelter
+Arnos Grove station
+Southgate station
+Gants Hill station
+Chiswick Park station
+Sudbury Town station
+Stratford station
+Blackfriars station
+London Bridge City Pier
+Cadogan Pier
+Putney Pier
+Chelsea Harbour Pier
+Embankment Pier
+Battersea Power Station Pier
+North Greenwich Pier
+Masthouse Terrace Pier
+Royal Wharf Pier
+St Mary-le-Bow church|bow church
+St Mary Woolnoth
+St Mary Aldermary
+St Mary Abchurch
+St Mary at Hill
+St Margaret Lothbury
+St Margaret Pattens
+St Lawrence Jewry
+St Michael Cornhill
+St Michael Paternoster Royal
+St Edmund the King
+St Clement Eastcheap
+St Botolph Aldgate
+St Botolph Bishopsgate
+St Botolph Aldersgate
+St Helen's Bishopsgate
+St Andrew Undershaft
+St Katharine Cree
+St Olave Hart Street
+St Vedast Foster Lane
+St Anne and St Agnes
+St Giles Cripplegate church
+St James Garlickhythe
+St Benet Paul's Wharf
+St Nicholas Cole Abbey
+St Andrew by the Wardrobe
+St Martin within Ludgate
+St Dunstan in the West
+St Peter upon Cornhill
+St Alfege Church
+St John's Smith Square
+St Paul's Deptford
+St Mary Rotherhithe
+St Leonard's Shoreditch
+St John at Hackney
+St Augustine's Tower Hackney
+St Mary Magdalene Paddington
+St Cyprian's Clarence Gate
+St Mary's Battersea
+St Anne's Soho
+St Patrick's Soho Square
+Notre Dame de France London
+Grosvenor Chapel
+Farm Street Church
+St Etheldreda's
+St Peter's Italian Church
+Westminster Chapel
+Union Chapel
+East London Mosque
+London Central Mosque|Regent's Park Mosque
+Baitul Futuh Mosque
+Bhaktivedanta Manor
+Buddhapadipa Temple
+Fo Guang Shan Temple London
+Sri Guru Singh Sabha Southall
+Fitzrovia Chapel
+Queen's Chapel of the Savoy
+Royal Hospital Chapel
+Lambeth Palace Library
+Hampstead Garden Suburb
+Waterlow Park
+Lauderdale House
+Highgate Village
+Coldfall Wood
+Queen's Wood
+Trent Park
+Grovelands Park
+Hainault Forest
+Epping Forest
+Queen Elizabeth's Hunting Lodge
+Wanstead Park
+Wanstead Flats
+Valentines Park
+Hackney Marshes
+Hackney Downs
+Springfield Park
+Mile End Park
+Mile End Green Bridge
+Ropemakers Fields
+Island Gardens
+Millwall Park
+General Wolfe statue
+Royal Observatory Greenwich
+Flamsteed House
+Queen Elizabeth Oak
+Maritime Greenwich
+Ranger's House
+Blackheath Village
+Morden College
+Severndroog Castle
+Oxleas Wood
+Avery Hill Park
+Crossness Pumping Station
+Abbey Mills Pumping Station
+Lesnes Abbey
+Danson House
+Hall Place
+Red House
+Down House
+Crystal Palace Park maze
+Crystal Palace subway
+National Sports Centre Crystal Palace
+Dulwich Village
+Dulwich College
+Belair House
+Camberwell
+Burgess Park lake
+Southwark Park
+Russia Dock Woodland
+Stave Hill
+Greenland Dock
+Surrey Docks Farm
+Deptford Market
+Deptford Creek
+Creekside Discovery Centre
+Goldsmiths
+Brockley
+Telegraph Hill
+Forest Hill
+Ladywell Fields
+Beckenham Place Park
+Streatham Common
+The Rookery Streatham
+Norwood Grove
+Brixton Windmill
+Ritzy Cinema
+Windrush Square
+Black Cultural Archives
+Herne Hill
+Brockwell Hall
+Loughborough Junction
+Stockwell
+Vauxhall Bridge Road
+Tate Britain Clore Gallery
+Westminster School
+Dean's Yard
+Little Sanctuary
+Queen's Diamond Jubilee Galleries
+Wellington Arch viewing platform
+Hyde Park Barracks
+Hyde Park Winter Wonderland|winter wonderland
+Serpentine Sackler Gallery|serpentine north
+Long Water
+Round Pond
+Kensington Palace Gardens
+Sunken Garden Kensington
+Orangery Kensington
+Albert Hall Mansions
+Royal College of Art
+Victoria and Albert Museum courtyard
+Hope the blue whale
+Dippy the dinosaur
+Darwin Centre
+Science Museum Wonderlab
+Imperial College Queen's Tower
+Beauchamp Place
+Duke of York Square
+Peter Jones
+Chelsea Flower Show
+Chelsea Wharf
+Lots Road Power Station
+Imperial Wharf
+Wandsworth Bridge
+Battersea Railway Bridge
+Battersea Heliport
+Nine Elms Lane
+New Covent Garden flower market
+Sky Pool
+Embassy Gardens
+Vauxhall Cross
+Kennington Lane
+Lambeth North
+County Hall Shrek's Adventure|shreks adventure
+Purcell Room
+National Theatre Lyttelton
+Bankside Pier
+Rose Playhouse
+Southwark Bridge Road
+Tower Beach
+Tower of London moat
+Bloody Tower
+Beauchamp Tower
+Wakefield Tower
+Salt Tower
+Chapel Royal of St Peter ad Vincula
+Royal Armouries
+Tower Green
+Tower Wharf
+Tower Bridge engine rooms
+Tower Bridge walkways
+Dead Man's Hole
+Butler's Wharf Pier
+Jacob's Island
+St Saviour's Dock
+China Wharf
+Cherry Garden Pier
+Thames Tunnel Mills
+Rotherhithe Tunnel
+Blackwall Tunnel
+Woolwich foot tunnel
+Silvertown Tunnel
+Up at the O2
+Greenwich Millennium Village
+Trinity Buoy Wharf lighthouse
+Orchard Place
+Cody Dock
+Royal Victoria Dock Bridge
+Tate and Lyle Sugars factory
+Lyle Park
+North Woolwich
+Royal Arsenal Riverside
+Woolwich Common
+Shooters Hill
+The Den
+Loftus Road
+Selhurst Park
+Gtech Community Stadium|brentford stadium
+Brisbane Road
+Plough Lane
+Kingsmeadow
+Allianz Park|stonex stadium
+Twickenham Stoop
+Hurlingham Park
+Queen's Club
+Wimbledon No 1 Court
+Crystal Palace athletics stadium
+Copper Box Arena
+Lee Valley Hockey and Tennis Centre
+Lee Valley Ice Centre
+Lee Valley White Water Centre
+Herne Hill Velodrome
+Romford Greyhound Stadium
+Hampton Court Great Vine
+Hampton Court Chapel Royal
+Hampton Court Great Hall
+Hampton Court tennis court
+Kingston upon Thames
+Kingston Market Place
+Out of Order phone boxes
+Bushy Park Diana Fountain
+World Rugby Museum
+Richmond Green
+Richmond Palace remains
+Petersham Meadows
+Petersham Nurseries
+Ham Polo Club
+Kew Green
+Kew Observatory|King's Observatory
+Strand on the Green
+Chiswick Mall
+Hogarth's House
+Hammersmith Riverside
+Kelmscott House
+Riverside Studios
+Lyric Hammersmith
+Eventim Apollo
+Shepherd's Bush Green
+BBC Television Centre
+Westfield White City
+White City
+Wormwood Scrubs
+Kensal Rise
+Queens Park
+Maida Vale
+Little Venice Puppet Barge
+Rembrandt Gardens
+Warwick Avenue
+Rolling Bridge
+Fan Bridge
+Sheldon Square
+St Mary's Hospital Paddington
+Alexander Fleming Laboratory Museum
+Lord's Media Centre
+St John's Wood
+London Zoo Snowdon Aviary|snowdon aviary
+Regent's Canal towpath
+Hawley Wharf
+Jewish Museum London
+Cecil Sharp House
+Mornington Crescent
+Greater London House|carreras building
+Jazz Cafe
+Dingwalls
+Underworld Camden
+Islington Green
+Highbury Fields
+Highbury Square
+Holloway Road
+Caledonian Park clock tower
+Pentonville
+Kings Place
+Regent Quarter
+St Pancras clock
+Betjeman statue
+The Meeting Place statue
+Euston Square
+Bloomsbury Square
+Brunswick Centre
+Coram's Fields
+Lamb's Conduit Street
+Great Ormond Street Hospital
+Holborn Viaduct
+Prudential Assurance Building
+Staple Inn
+Chancery Lane
+London Silver Vaults
+Old Curiosity Shop
+Lincoln's Inn Old Hall
+Royal College of Surgeons
+LSE
+Somerset House ice rink
+York Watergate
+Charing Cross Road
+Foyles
+Hatchards
+Waterstones Piccadilly
+Daunt Books
+Stanfords
+Forbidden Planet
+Apple Regent Street
+Dover Street Market
+Cork Street
+Albemarle Street
+New Bond Street
+South Molton Street
+Marylebone Lane
+Wigmore Street
+Harley Street
+Portland Place
+BBC Broadcasting House
+All Souls Church
+Langham Place
+Regent's Park Nash terraces|nash terraces
+Cumberland Terrace
+Chester Terrace
+Park Crescent
+London Beatles Store
+Marylebone Farmers Market
+Paddington Recreation Ground
+Westbourne Grove
+Portobello Road Market
+Notting Hill Carnival
+Notting Hill Bookshop|the notting hill bookshop
+Electric Cinema
+Coronet Cinema
+Kensington Church Street
+Opera Holland Park
+Kensington Roof Gardens
+Barkers of Kensington
+Michelin House|bibendum
+Ranelagh Gardens
+Chelsea Barracks
+Battersea Park Children's Zoo
+Battersea Park Boating Lake
+Battersea Pump House
+Clapham Grand
+Clapham Old Town
+Wandsworth Town Hall
+Ram Brewery
+Putney Embankment
+Roehampton
+Barnes Common
+Barnes Bridge
+Olympic Studios
+Mortlake
+Chiswick Bridge
+Treetop Walkway Kew
+Princess of Wales Conservatory
+Waterlily House
+Hive at Kew
+Marianne North Gallery
+South Bank Lion|coade stone lion
+The Valley|charlton athletic stadium
+Allies sculpture

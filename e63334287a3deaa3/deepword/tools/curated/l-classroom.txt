@@ -1003,3 +1003,761 @@ Wireless mouse
 Stapler refills
 Paper clip holder
 Rubber band ball
+Chromebook
+iPad
+laptop
+Expo marker
+Crayola crayons
+Ticonderoga pencil
+pencil eraser cap
+erasable pen
+brush pen
+blackboard
+greenboard
+map stand
+carbon paper
+ream of paper
+manila paper
+report cover
+document wallet
+textbook
+phrasebook
+rubber bands geoboard
+two color counters
+number grid
+money stamps
+geared clock
+countdown clock
+ruler stick
+bathroom scale
+kitchen scale
+gram weights
+round bottom flask
+volumetric flask
+test tube holder
+clamp stand
+retort stand
+wire gauze
+crucible tongs
+water bath
+centrifuge
+spectroscope
+ph meter
+oscilloscope
+voltmeter
+ammeter
+power supply
+resistors
+motor
+solar panel
+breadboard
+lego robotics kit
+foam blocks
+building bricks
+costume box
+play food
+play dough tools
+cookie cutters
+rolling pin
+rice table
+moon sand
+light table
+playdough mats
+lacing cards
+bead string
+pegboard
+shape sorter
+stacking cups
+nesting dolls
+koosh ball
+bouncy ball
+beach ball
+foam ball
+hoops
+bat
+rackets
+badminton set
+mini hoop
+nerf ball
+game console
+gaming controller
+backgammon
+pictionary
+bingo cards
+bingo chips
+spelling bee list
+word search
+crossword
+sudoku
+puzzle book
+activity book
+stickers
+smiley stamp
+raffle tickets
+tickets
+coupons
+brag tags
+pencil pouch
+zipper pouch
+snack container
+lunch tray
+straw
+pretzels
+apple slices
+grapes
+cheese stick
+fruit snacks
+mints
+water jug
+coffee pot
+tea bags
+mark book
+roll book
+student files
+student records
+iep folder
+ruler with holes
+glue stick
+super glue
+hot glue sticks
+glue dots
+mod podge
+packing tape
+electrical tape
+stapler gun
+staple gun
+long arm stapler
+crank sharpener
+electric stapler
+single hole punch
+shaped punch
+craft punch
+pinking shears
+left handed scissors
+binding machine
+comb binder
+lamination pouches
+laminating sheets
+printer cartridge
+teacher mailbox
+filing tray
+file box
+archive box
+storage box
+shoe box labels
+plastic drawers
+craft cart
+cup of pens
+paperweight
+place card
+seating card
+badge reel
+hall pass lanyard
+nurse note
+absence note
+sick note
+excuse note
+referral slip
+progress chart
+learning wall
+display wall
+push pins
+map pins
+magnetic clips
+paper fasteners brads
+split pins
+treasury tags
+hole reinforcements
+rubber tips
+chair glides
+desk glides
+desk riser
+footrest
+step stool
+kick stool
+ladder
+stepladder
+hangers
+slippers
+book bag
+messenger bag
+tote bag
+drawstring bag
+swim bag
+cooler
+gauze
+medical gloves
+latex gloves
+nurse kit
+vomit bag
+squeegee
+kleenex
+hand cream
+lotion
+lip balm
+mirror on the wall
+wall hanging
+tapestry
+drapes
+window ledge
+skylight
+door frame
+lock
+padlock
+combination lock
+locker key
+book display
+book rack
+magazine rack
+scratch paper
+scrap box
+craft box
+art cart
+sponge brushes
+rollers
+paint rollers
+watercolor paper
+fabric paint
+crayon sharpener
+markers set
+blackboard duster
+board brush
+board cleaner spray
+projector bulb
+cable ties
+power bank
+microphone stand
+amplifier
+mp3 player
+camera
+digital camera
+tripod stand
+ring light
+spotlight
+stage lights
+stage curtain
+props
+script
+face paint
+wigs
+flashlight|torch
+battery pack
+escape route sign
+carbon monoxide detector
+window unit
+pipes
+heating pipes
+electric outlet
+led lights
+floor lamp
+night light
+art prints
+framed picture
+photo frame
+group photo
+diploma
+plaque
+garland
+leaf garland
+autumn leaves
+scarecrow
+ghost decorations
+jack o lantern
+menorah
+diya
+dreidel
+kinara
+easter bunny
+easter basket
+shamrocks
+hearts
+valentine cards
+birthday chair
+student of the week board
+honor roll
+wall of fame
+hall of fame
+achievement wall
+reading chart
+reading tracker
+book log
+clothespin chart
+zones of regulation poster
+feelings wheel
+mood meter
+breathing ball
+hoberman sphere
+sensory bottle
+glitter jar
+squishy toys
+peace table
+time out corner
+safe space
+privacy screen
+desk shield
+plexiglass divider
+sneeze guard
+partition
+alarm clock
+anglepoise lamp
+apple tv
+art portfolio
+assignment sheet
+assignment board
+attendance chart
+audio speaker
+backboard
+bag hooks
+bag tags
+ball chair
+balloon pump
+band aid box
+bar chart
+baskets
+bathroom sign
+batteries charger
+bead maze
+bell jar
+bench vise
+bin liner
+bird house
+blackout curtains
+blank paper
+blank cards
+block letters
+blotting paper
+book club books
+book jackets
+book labels
+book sleeve
+book tote
+booklet
+bottle of glue
+bowl of fruit
+brain teaser
+bubble wrap
+bucket of chalk
+bug box
+bulb planter
+betta fish
+gecko
+snake
+silkworms
+ladybugs
+mealworms
+spider plant
+pothos
+bonsai
+aloe vera
+geranium
+bean sprouts
+potato plant
+calculator stand
+calendar board
+calendar numbers
+canvas
+canvas bag
+card reader
+cardboard tubes
+carpet tiles
+rug squares
+cartoon posters
+cassette tapes
+cd case
+chair cushions
+chair mats
+chair socks
+chalk board rubber
+chalk crayons
+chalkboard stand
+change jar
+chapter books shelf
+checklist
+child safety scissors
+choir folders
+chopsticks
+chore chart
+circle time carpet
+class book
+class jar
+class rules chart
+class scrapbook
+class store
+class tablet
+landline phone
+clay tools
+cleaning caddy
+clock hands
+coasters
+code cards
+coffee table
+coin purse
+comment cards
+communication book
+compass rose poster
+computer chair
+computer speakers
+condiment packets
+continent map
+cookie jar
+cooking utensils
+coping skills poster
+cork tiles
+cotton buds
+counting sticks
+crate seats
+crossword puzzles
+cuisenaire
+cup holder
+cupcake liners
+curriculum guide
+cut outs
+cutting tools
+daily five board
+data projector
+day planner
+demo table
+desk clock
+desk fridge
+desk mat
+desk pad
+desk set
+dice set
+digital whiteboard
+dinosaur model
+dinosaur toys
+dip pens
+discovery box
+display shelf
+doll house furniture
+dot stickers
+dot markers
+drafting table
+drawing board
+dress code poster
+drop box
+drum kit
+dry erase lapboards
+dry erase sheets
+ebooks
+e-reader|ereader
+earth globe
+easel paper
+eco club board
+egg carton crafts
+electric guitar
+acoustic guitar
+digital piano
+electronic keyboard
+flute
+clarinet
+trumpet
+trombone
+saxophone
+cello
+harmonica
+bongo drums
+cymbals
+claves
+metronome
+music sheets
+song charts
+choir risers
+elmo projector
+emergency contact list
+emergency card
+emoji poster
+english dictionary
+eye chart
+fact cards
+fake plants
+fake snow
+fall leaves
+felt pieces
+field guide
+file cabinet keys
+fire safety poster
+first aid poster
+fish food
+fish net
+flip book
+floor plan
+floor tape
+flower pot
+vase
+foam letters
+foam numbers
+foldable chairs
+folding table
+font chart
+food chain poster
+food wrappers
+fraction poster
+free time box
+french dictionary
+spanish dictionary
+fun facts poster
+game board
+gift box
+gift cards
+glass jar
+glass beaker
+glitter glue
+globe stand
+glue sticks box
+goal chart
+goal setting sheet
+graduation cap
+grammar book
+graph chart
+green screen backdrop
+greeting cards
+hairbrush
+handwriting paper
+handwriting book
+hat rack
+headphone hooks
+headphone splitter
+health poster
+heart rate monitor
+heater fan
+highlighters set
+holiday cards
+homework chart
+honor code
+hot chocolate
+human body poster
+hundred board
+ice cube trays
+identification cards
+idea box
+ink stamps
+insect models
+instruction manual
+interactive notebook
+jam jar
+jar of buttons
+job wheel
+juice cups
+jumbo crayons
+key holder
+keyboard stand
+kinetic sand tray
+knitting needles
+knowledge organiser
+lab notebook
+lab sink
+ladle
+laminated posters
+language poster
+lap desk
+learning centers
+learning games
+lego wall
+lego table
+lesson notes
+letter blocks
+letter tiles
+light pen
+light up globe
+lined notebooks
+literacy center
+lockbox
+logbook
+loose parts
+loupe
+lunch count chart
+lunch tickets
+magnetic whiteboard
+manila envelopes
+marker caps
+masking tape roll
+math books
+math games
+math posters
+maze books
+memo pad
+message board
+metal ruler
+mini fridge
+mini library
+model airplane
+model car
+money box
+monitor stand
+movie posters
+mug of pens
+mural
+music box
+music player
+name badges
+name chart
+nature collection
+needle and thread
+news board
+nursery rhyme posters
+nut free sign
+oak tag
+old textbooks
+paper basket
+paper box
+paper dispenser
+paper holder
+paper rolls
+paper towel roll
+pencil box holder
+pencil jar
+pencils box
+pet hamster
+photo wall
+pinwheel
+pizza box
+planets poster
+plastic gloves
+plastic wrap
+play tent
+playing card deck
+pocket dictionary
+polaroid camera
+polaroids
+pom pom maker
+pop up tent
+portable whiteboard
+power cables
+power cord
+presentation clicker
+printouts
+prize jar
+problem of the day
+projector cart
+projector stand
+pumpkin decoration
+punch cards
+push pin board
+puzzle pieces
+quiet signal
+quiz cards
+quiz sheet
+rainbow poster
+reading bench
+reading buddies
+reading rods
+reading strips
+recipe book
+record book
+recycling poster
+reference charts
+relay batons
+research paper
+reward coupons
+rope
+rubber ducks
+rubber gloves
+rug mat
+safety pins
+sanitizer wipes
+sanitizing spray
+scented markers
+science kit
+science posters
+science textbook
+scissor holder
+scissor block
+scrabble tiles
+scrapbook
+seating cushions
+secret santa box
+sensory toys
+sewing kit
+shelf labels
+shells collection
+shipping boxes
+sign language poster
+signs
+silly putty
+singing bowl
+snack basket
+snack table
+snow globe
+soap bar
+sock puppets
+solar system poster
+sound system
+spare shoes
+speech bubbles
+spelling books
+spelling cards
+stage blocks
+stapled papers
+state map
+step counter
+storage cubes
+string art
+student folders
+student laptops
+study table
+sun catchers
+supply list
+table lamp
+table tennis paddle
+tea cups
+teaching aids
+telephone book
+text sets
+textbook stack
+thank you cards
+thermos flask
+thinking cap
+three dimensional shapes
+tic tac toe board
+tissue box cover
+to do list
+toilet paper
+tongue depressors
+tool box
+towel
+tracing letters
+trading card binder
+traffic cones
+trivia cards
+tub
+typewriter
+umbrella holder
+usb hub
+utensils
+venn diagram
+video projector
+vinyl records
+vocabulary cards
+voting box
+ballot box
+wall chart
+wall decals
+wall hooks
+wall pocket chart
+wall shelf
+water spray bottle
+water table toys
+wax paper
+weather chart board
+wheelchair
+white paper
+whiteboard markers box
+window boxes
+window clings
+window markers
+wire baskets
+wish list
+wood blocks
+wooden ruler
+word bank
+word cards box
+world clock
+wrapping paper
+writing center
+writing desk
+writing journal
+writing paper
+zip ties
+zipper bags
+ziploc bags

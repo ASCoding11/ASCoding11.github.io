@@ -721,6 +721,501 @@ hoover dam
 three gorges dam
 itaipu dam
 niagara falls power
+Solar heat
+Floating offshore wind
+Airborne wind energy
+Hydro
+Tidal range
+Geothermal heat pump
+Water source heat pump
+Enhanced geothermal
+Magma energy
+Thermonuclear fusion
+ITER
+Magnetic confinement fusion
+Laser fusion
+Pink hydrogen
+Turquoise hydrogen
+White hydrogen|natural hydrogen
+Renewable natural gas
+Firedamp
+Sustainable aviation fuel
+Biojet
+Heavy crude
+Light crude
+Brent crude
+West Texas Intermediate
+Condensate
+Natural gas liquids
+Shale
+Sea coal
+Metallurgical coal
+Bark
+Brushwood
+Twigs
+Pine cones
+Biogasoline
+Biopropane
+Biomass power
+Waste vegetable oil
+Oil lamp
+Gas lamp
+Torch
+Explosion
+Nitro fuel
+Thorium 232
+Radiation
+Electricity grid
+Electric field
+Magnetism
+Earth's magnetic field
+Electric eel
+Bioelectricity
+Nerve impulses
+Body energy
+Treadmill power
+Ox power
+Elephant power
+Dog sled power
+Rowing power
+Nuclear energy potential
+Radiant heat
+Sensible heat
+Internal heat
+Water pressure
+Steam pressure
+Steam power
+Water power
+Hydraulic ram
+Cosmic energy
+Hawking radiation
+Neutron star
+Pulsar
+Quasar
+Gamma ray burst
+Solar energy storage
+Lithium polymer battery
+Sodium ion battery
+Zinc air battery
+Nickel cadmium battery|nicad
+Silver oxide battery
+Button cell
+AAA battery
+9 volt battery
+D battery
+Dry cell
+Wet cell
+Voltaic pile
+Lemon battery
+Potato battery
+Molten salt storage
+Sand battery
+Heat battery
+Electric car battery
+Powerwall
+Vehicle to grid
+Grid storage
+Hydrogen economy
+Power to gas
+Ammonia energy
+Zero carbon energy
+Ocean wave power
+Swell
+River current
+Rapids
+Waterfalls power
+Mill race
+Moon's gravity
+Gravity
+Gravity battery
+Falling weight
+Pendulum
+Clock weight
+Bow and arrow
+Slingshot
+Trampoline
+Coiled spring
+Inertia wheel
+Compressed spring
+Energy drink
+Red Bull
+Monster energy
+Lucozade
+Gatorade
+Pasta energy
+Brown rice
+Sweet potatoes
+Quinoa
+Granola
+Muesli
+Trail mix
+Almonds
+Peanuts
+Cashews
+Walnuts
+Pistachios
+Sunflower seeds
+Pumpkin seeds
+Chia seeds
+Flaxseed
+Dried fruit
+Figs
+Apricots
+Prunes
+Apples
+Oranges
+Grapes
+Mango
+Pineapple
+Watermelon
+Berries
+Yogurt
+Greek yogurt
+Chicken
+Fish
+Salmon
+Tuna
+Beef
+Pork
+Tofu
+Tempeh
+Hummus
+Chickpeas
+Kidney beans
+Black beans
+Corn
+Maize
+Wheat
+Barley
+Rye
+Millet
+Buckwheat
+Couscous
+Noodles
+Tortillas
+Bagels
+Croissants
+Pancakes
+Waffles
+Toast
+Jam
+Maple syrup
+Golden syrup
+Molasses
+Treacle
+Jelly beans
+Mars bar
+Snickers
+Kendal mint cake
+Flapjack
+Oat bar
+Cereal bar
+Granola bar
+Energy balls
+Protein shake
+Smoothie
+Milkshake
+Fruit juice
+Orange juice
+Coconut water
+Electrolyte drink
+Isotonic drink
+Glucose drink
+Dextrose tablets
+Jelly babies
+Energy chews
+Breakfast
+Plant food
+Photosynthesis
+Respiration
+Cellular respiration
+Aerobic respiration
+Anaerobic respiration
+Fermentation
+Glycolysis
+Krebs cycle
+Electron transport chain
+Mitochondria
+Metabolism
+Brown fat
+Adrenaline
+Chemosynthesis
+Hydrothermal vents
+Tsunami
+Hurricane
+Tornado
+Thunderstorm
+Wind energy kinetic
+Breeze
+Gale
+Monsoon winds
+Chinook wind
+Mistral
+Sirocco
+Foehn wind
+Convection
+Conduction
+Friction
+Rubbing sticks
+Flint and steel
+Matches
+Lighter
+Zippo fluid
+Spark
+Electric spark
+Arc
+Plasma
+Antiprotons
+Annihilation
+Neutrinos
+Cherenkov radiation
+Synchrotron radiation
+Bremsstrahlung
+Fluorescence
+Phosphorescence
+Bioluminescence
+Chemiluminescence
+Glow sticks
+Luminescence
+Incandescence
+Light bulb
+Fire light
+Candlelight
+Lantern
+Torchlight
+Flashlight
+Headlights
+Floodlight
+Heat lamp
+Infrared heater
+Radiator
+Boiler
+Furnace
+Stove
+Wood burner
+Hot water
+Hot water bottle
+Hand warmer
+Heat pack
+Metabolic heat
+Earthshine
+Zodiacal light
+Aurora
+Northern lights
+Ball lightning
+St Elmo's fire
+Sprites lightning
+Thunder
+Shockwave
+Sonic boom
+Blast wave
+Pressure wave
+Seismic waves
+P waves
+S waves
+Infrasound
+Resonance
+Ultrasonic waves
+Gravitational waves
+Matter waves
+Visible spectrum
+Terahertz radiation
+Millimetre waves
+Long waves
+Shortwave
+Radio signals
+Van de Graaff generator
+Wimshurst machine
+Leyden jar
+Electrostatic generator
+Triboelectric effect
+Photoelectric effect
+Peltier effect
+Thomson effect
+Hall effect
+Pyroelectricity
+Thermionic emission
+Photosynthetic energy
+Artificial photosynthesis
+Solar fuels
+Microbial fuel cell
+Bacteria power
+Seaweed fuel
+Kelp
+Duckweed
+Hemp
+Sugarcane
+Jatropha oil
+Palm kernel
+Coconut shells
+Cotton stalks
+Wheat straw
+Barley straw
+Oat husks
+Coffee grounds
+Cocoa shells
+Peanut shells
+Walnut shells
+Almond shells
+Grape pomace
+Olive pomace
+Fruit pits
+Animal waste
+Chicken litter
+Pig slurry
+Horse manure
+Human waste
+Biosolids
+Wastewater
+Trash power
+Scrap tyres
+Used oil
+Waste oil
+Recycled oil
+Plastic fuel
+Pyrolysis oil
+Fatty acid methyl ester|fame
+Straight vegetable oil
+B20 biodiesel
+B100
+E15
+E5
+Flex fuel
+Methanol M85
+Gas canister
+Primus stove fuel
+Meths|methylated spirits
+White spirit
+Mineral spirits
+Naphtha fuel
+Fire starter
+Firelighters
+Tinder
+Kindling wood
+Matchsticks
+Paraffin heater
+Kerosene heater
+Petrol generator
+Gas generator
+Portable generator
+Solar generator
+Wind generator
+Bicycle dynamo
+Hub dynamo
+Wind up radio
+Crank radio
+Crank torch
+Shake flashlight
+Kinetic watch
+Automatic watch
+Self winding watch
+Solar watch
+Solar calculator
+Solar powered car
+Solar boat
+Solar plane
+Solar Impulse
+Solar backpack
+Solar street light
+Solar fountain
+Parabolic trough
+Solar tower
+Heliostat
+Fresnel reflector
+Dish Stirling
+Stirling engine
+Solar park
+Coal plant
+Gas plant
+Oil rig
+Oil well
+Gas well
+Three Gorges
+Grand Coulee Dam
+Aswan Dam
+Kariba Dam
+Itaipu
+Belo Monte Dam
+Guri Dam
+Tarbela Dam
+Bhakra Dam
+Hoover Dam power
+Glen Canyon Dam
+Bonneville Dam
+Dinorwig
+Cruachan
+Kashiwazaki Kariwa
+Fukushima Daiichi
+Chernobyl
+Three Mile Island
+Sellafield
+Hinkley Point
+Sizewell
+Torness
+Dungeness
+Heysham
+Palo Verde
+Diablo Canyon
+Vogtle
+Bruce Power
+Pickering
+Darlington
+Zaporizhzhia
+Flamanville
+Gravelines
+Cattenom
+Hornsea Wind Farm
+Walney
+London Array
+Dogger Bank
+Gansu Wind Farm
+Alta Wind
+Horse Hollow
+Bhadla Solar Park
+Noor Ouarzazate
+Ivanpah
+Tengger Desert Solar Park
+Kamuthi Solar
+Benban Solar Park
+Topaz Solar
+Geysers geothermal
+Hellisheidi
+Larderello
+Wairakei
+Sihwa Lake tidal
+La Rance
+MeyGen
+Ghawar
+Burgan
+Prudhoe Bay
+North Sea oil
+Brent oilfield
+Forties oilfield
+Permian Basin
+Bakken
+Marcellus Shale
+Eagle Ford
+Athabasca oil sands
+Alberta oil sands
+Orinoco Belt
+Kashagan
+Groningen gas field
+South Pars
+North Field
+Urengoy
+Yamal
+Troll gas field
+Powder River Basin
+Appalachian coal
+Hunter Valley coal
+Ruhr coal
+Welsh coal
+Rhondda
+Yorkshire coal
+Newcastle coal
+Silesian coal
+Donbas coal
+Shanxi coal
 
 [drop]
 

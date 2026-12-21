@@ -869,6 +869,759 @@ Mitochondrial permeability transition pore
 Peroxin
 Lysosomal storage granule
 Lipid raft domain
+cell nucleus
+golgi body|golgi complex
+cisterna
+medial golgi
+coated vesicle
+copi vesicle
+dynamin
+adaptin
+basal granule
+storage vacuole
+nucleic acid
+perinuclear cisterna
+facultative heterochromatin
+constitutive heterochromatin
+nucleolar dna
+nucleolonema
+pars amorpha
+cristae junction
+oxysome
+elementary particle
+mitoribosome
+chloroplast stroma
+intergranal lamella
+oxygen evolving complex
+chlorophyll binding protein
+plastoglobuli
+eyespot granules
+paraflagellar swelling
+flagellar basal body
+cilia basal body
+striated border
+glycocalyx layer
+extracellular matrix
+basement membrane
+basal lamina
+collagen
+fibronectin
+laminin
+elastin
+proteoglycan
+hyaluronic acid
+integrin receptor
+membrane lipid
+membrane channel
+membrane pump
+pore protein
+gated channel
+mechanosensitive channel
+cell surface receptor
+recognition protein
+marker protein
+enzyme protein
+peripheral membrane protein
+integral membrane protein
+glycosylphosphatidylinositol anchor
+gpi anchor
+phosphatidylethanolamine
+phosphatidylinositol
+cardiolipin
+plasmalogen
+lipid tail
+polar head
+fatty acid
+saturated fatty acid
+unsaturated fatty acid
+sterol
+ergosterol
+hopanoid
+inner leaflet
+outer leaflet
+clathrin coated pit
+endocytic pit
+phagocytic cup
+lysosomal vesicle
+storage granule
+secretory granule membrane
+multilamellar body
+storage body
+fat globule
+chlorosome
+thylakoid membranes bacterial
+encapsulin
+bacterial microcompartment
+bacterial cell wall
+gram positive cell wall
+gram negative cell wall
+sacculus
+bacterial flagellum
+flagellin
+basal body ring
+l ring
+p ring
+ms ring
+c ring
+rotor
+stator
+flagellar hook
+conjugation pilus
+bacterial nucleoid
+genophore
+endospore coat
+spore coat
+cortex
+exosporium
+core
+akinete
+cyst wall
+cell membrane proteins
+dna molecule
+short arm
+long arm
+satellite
+secondary constriction
+primary constriction
+mitotic apparatus
+aster rays
+polar fibres
+kinetochore fibres
+centrosome matrix
+centriole pair
+diplosome
+cell plate formation
+cell wall plate
+cytokinesis ring
+daughter nucleus
+haploid nucleus
+diploid nucleus
+polar body
+male pronucleus
+female pronucleus
+zygote nucleus
+acrosome vesicle
+centriolar adjunct
+mitochondrial sheath
+fibrous sheath
+outer dense fibres
+end piece
+cortical reaction granules
+oocyte nucleus
+germinal vesicle
+animal pole
+vegetal pole
+grey crescent
+nucleoplasmin
+nuclear actin
+nuclear myosin
+ribonucleoprotein
+ribonucleoprotein particle
+hnrnp
+mrnp
+messenger ribonucleoprotein
+processing body
+gw body
+germ granule
+rna granule
+neuronal granule
+transport granule
+actin bundle
+actin network
+actin ring
+contractile actin ring
+spectrin network
+membrane skeleton
+cell cytoskeleton
+microtubule network
+microtubule doublet
+microtubule singlet
+plus end
+minus end
+growing end
+microtubule cap
+tubulin dimer
+actin monomer
+profilin
+cofilin
+arp2/3 complex|arp2 3 complex
+formin
+gelsolin
+fimbrin
+villin
+alpha actinin
+filamin
+talin
+vinculin
+paxillin
+focal adhesion kinase
+zyxin
+catenin
+beta catenin
+alpha catenin
+plakoglobin
+desmoplakin
+plakophilin
+desmocollin
+tonofilament
+tonofibril
+neurotubule
+glial filament
+gfap
+nestin
+peripherin
+lamin b
+emerin
+nesprin
+sun protein
+linc complex
+nuclear basket
+central channel
+cytoplasmic filaments
+ran gtp
+karyopherin
+mitochondrial outer membrane proteins
+tom complex
+tim complex
+voltage dependent anion channel|vdac
+mitochondrial carrier
+adp atp translocase
+uncoupling protein
+thermogenin
+cytochrome b
+cytochrome a3
+cytochrome p450
+cytochrome b5
+nadh dehydrogenase
+succinate dehydrogenase
+coenzyme q
+iron sulphur protein
+krebs cycle enzymes
+citrate synthase
+aconitase
+isocitrate dehydrogenase
+fumarase
+malate dehydrogenase
+glycolysis enzymes
+phosphofructokinase
+pyruvate kinase
+aldolase
+enolase
+lactate dehydrogenase
+glucose 6 phosphatase
+glycogen synthase
+glycogen phosphorylase
+fatty acid synthase
+acetyl coa carboxylase
+hmg coa reductase
+superoxide dismutase
+glutathione peroxidase
+urate oxidase
+d amino acid oxidase
+acid phosphatase
+alkaline phosphatase
+cathepsin
+lysosomal protease
+beta galactosidase
+hyaluronidase
+acrosin
+collagenase
+elastase
+trypsin
+pepsin
+chymotrypsin
+sucrase
+lactase
+maltase
+cellulase
+chitinase
+pectinase
+ligninase
+nitrogenase
+nitrate reductase
+carbonic anhydrase
+rubisco activase
+pep carboxylase
+atp synthase cf0 cf1
+cf1
+cf0
+f1 atpase
+calvin cycle enzymes
+water splitting complex
+manganese cluster
+d1 protein
+p680
+p700
+antenna complex
+antenna pigments
+accessory pigments
+phytochrome
+cryptochrome
+phototropin
+auxin transporter
+plasma membrane atpase
+tonoplast intrinsic protein
+vacuolar sap
+anthocyanoplast
+protein body
+mitochondrion
+cytoskeletal filaments
+desmotubule lumen
+cytoplasmic sleeve
+cell lumen
+torus
+margo
+cellulose synthase
+rosette complex
+xyloglucan
+pectin layer
+extensin
+cell wall protein
+expansin
+silica body
+phytolith
+tannin vacuole
+cell sap vacuole
+nuclear cap
+nucleolar cap
+water expulsion vesicle
+pulsating vacuole
+radial canals
+ampulla
+excretory pore
+cnidocyst
+cnida
+cnidocil
+operculum
+nematocyst thread
+kleptoplast
+secondary plastid
+periplastid space
+chloroplast endoplasmic reticulum
+girdle lamella
+pyrenoid starch
+eyespot lipid globules
+haptonema base
+oil body of liverwort
+glycosome membrane
+plastid dna
+plastome
+chondriome
+nucleocytoplasm
+ergastoplasm
+nissl substance
+idiosome
+chondriosome
+plastidome
+vacuome
+cytosome
+centrosphere
+centroplasm
+archoplasm
+attraction sphere
+blepharoplast
+rhizoplast
+parabasal apparatus
+undulipodium
+mastigoneme
+flimmer hairs
+tinsel flagellum
+whiplash flagellum
+flagellar pocket
+flagellar root
+microtubular root
+striated rootlet
+system ii fibre
+cytopharyngeal basket
+nematodesmata
+contractile fibrils
+kinety
+kinetodesmal fibre
+oral cilia
+somatic cilia
+adoral zone of membranelles
+peristome
+contractile stalk
+scopula
+rhizopodia
+invadopodia
+microvilli border
+stereocilium
+kinocilia
+hair cells stereocilia
+ciliary necklace
+ciliary pocket
+ciliary membrane
+ciliary transition fibres
+transition fibres
+basal foot
+distal appendages
+subdistal appendages
+centriolar appendages
+centriole wall
+pericentrin
+ninein
+cep proteins
+gamma tubulin ring complex
+gamma turc
+microtubule nucleation site
+plus tip proteins
+eb1
+map4
+map1b
+stathmin
+katanin
+spastin
+microtubule motor
+myosin ii
+myosin v
+myosin vi
+myosin i
+unconventional myosin
+cytoplasmic dynein
+axonemal dynein
+kinesin 1
+kinesin 5
+nuclear lamins
+lamin b receptor
+heterochromatin protein 1
+hp1
+polycomb protein
+cohesin ring
+condensin complex
+shugoshin
+separase
+securin
+cyclin
+cyclin dependent kinase|cdk
+p53
+retinoblastoma protein
+mitotic checkpoint complex
+anaphase promoting complex
+centromere protein
+cenp a
+kinetochore protein
+ndc80 complex
+outer kinetochore
+inner kinetochore
+fibrous corona
+chromosomal passenger complex
+aurora kinase
+polo like kinase
+nuclear membrane proteins
+dna repair enzymes
+mismatch repair protein
+dna ligase
+exonuclease
+endonuclease
+restriction enzyme
+single strand binding protein
+sliding clamp
+pcna
+clamp loader
+origin recognition complex
+mcm helicase
+gyrase
+dna gyrase
+rnase
+rnase h
+rna primer
+leading strand
+lagging strand
+template strand
+coding strand
+sense strand
+antisense strand
+5 prime end
+3 prime end
+major groove
+minor groove
+nitrogenous base
+purine
+pyrimidine
+deoxyribonucleotide
+ribonucleotide
+dntp
+gene promoter
+tata box
+silencer
+insulator
+terminator
+untranslated region
+utr
+open reading frame
+regulatory sequence
+transcription start site
+operon promoter
+lac operon
+mediator complex
+general transcription factors
+tfiid
+rna polymerase ii
+rna polymerase i
+rna polymerase iii
+sigma factor
+rho factor
+capping enzyme
+poly a polymerase
+splicing factor
+sr protein
+u1 snrnp
+lariat
+branch point
+splice site
+exosome complex
+rna exosome
+mrna decapping enzyme
+argonaute
+dicer
+risc|rna induced silencing complex
+piwi
+pirna
+snorna
+scarna
+guide rna
+signal sequence
+transit peptide
+mitochondrial targeting sequence
+nuclear export signal
+kdel receptor
+er retention signal
+srp receptor
+translocation channel
+signal peptidase
+glycosyltransferase
+n linked glycan
+o linked glycan
+oligosaccharide chain
+sugar chain
+glycan
+mannose
+sialic acid
+lectin
+galectin
+chaperone protein
+hsp70
+hsp90
+groel
+groes
+prefoldin
+ubiquitin ligase
+e3 ligase
+26s proteasome
+20s proteasome
+19s regulatory particle
+immunoproteasome
+autophagy receptor
+lc3
+p62
+beclin
+atg proteins
+phagophore
+isolation membrane
+omegasome
+amphisome
+lysosome membrane protein
+lamp1
+lamp2
+lysosomal acid lipase
+cathepsin d
+cathepsin b
+mannose 6 phosphate
+endolysosome
+retromer
+escrt complex
+escrt
+intraluminal vesicle
+tetraspanin
+cd63
+rab gtpase
+rab proteins
+arf
+sar1
+snare
+snare proteins
+v snare
+t snare
+syntaxin
+synaptobrevin
+snap25
+synaptotagmin
+complexin
+nsf
+alpha snap
+tethering factor
+golgin
+exocyst
+cop i coat
+cop ii coat
+sec23
+sec24
+sec13
+sec31
+clathrin heavy chain
+clathrin light chain
+triskelion
+ap2 complex
+epsin
+amphiphysin
+endophilin
+bar domain protein
+caveolae proteins
+cavin
+flotillin
+lipid raft proteins
+cholesterol rich domain
+membrane microdomain
+membrane potential
+sodium potassium atpase
+calcium atpase
+serca pump
+h+ atpase
+na+ k+ pump
+chloride pump
+cftr
+glut1
+glut4
+sglt
+sodium glucose cotransporter
+amino acid transporter
+nucleoside transporter
+outer membrane protein
+tolc
+efflux pump
+multidrug resistance pump
+p glycoprotein
+mdr1
+potassium leak channel
+hcn channel
+trp channel
+piezo channel
+nicotinic receptor
+muscarinic receptor
+gaba receptor
+glutamate receptor
+nmda receptor
+ampa receptor
+glycine receptor
+dopamine receptor
+serotonin receptor
+adrenergic receptor
+beta adrenergic receptor
+cannabinoid receptor
+olfactory receptor
+taste receptor
+photoreceptor protein
+mechanoreceptor protein
+thermoreceptor protein
+growth factor receptor
+egf receptor
+egfr
+her2
+vegf receptor
+pdgf receptor
+fgf receptor
+cytokine receptor
+interleukin receptor
+interferon receptor
+tnf receptor
+fas receptor
+fas ligand
+death domain
+notch receptor
+wnt receptor
+frizzled
+hedgehog receptor
+patched
+smoothened
+tgf beta receptor
+bmp receptor
+jak
+stat
+smad
+nf kappa b
+ikb
+akt
+pi3 kinase
+pten
+mtor
+ampk
+erk
+jnk
+p38
+raf
+mek
+src
+abl
+camp dependent protein kinase
+adenylate cyclase|adenylyl cyclase
+guanylate cyclase
+phospholipase c
+phospholipase a2
+calmodulin
+calcineurin
+cgmp
+nitric oxide synthase
+ip3 receptor
+ryanodine receptor
+store operated channel
+orai
+stim1
+calcium store
+second messenger
+arrestin
+beta arrestin
+g alpha subunit
+g beta gamma
+heterotrimeric g protein
+small g protein
+gtpase
+gef
+gap protein
+scaffold protein
+adaptor protein
+grb2
+sos
+shc
+irs1
+14 3 3 protein
+mhc class i
+mhc class ii
+hla
+cd molecules
+cd3
+cd19
+cd20
+cd34
+cd45
+cd28
+ctla4
+pd1
+pd l1
+fc receptor
+complement receptor
+pattern recognition receptor
+nod like receptor
+rig i
+cgas
+sting
+tlr4
+tlr9
+mannose receptor
+scavenger receptor
+ldl receptor
+transferrin receptor
+low density lipoprotein receptor
+insulin receptor substrate
+leptin receptor
+estrogen receptor
+androgen receptor
+glucocorticoid receptor
+thyroid hormone receptor
+vitamin d receptor
+retinoic acid receptor
+ppar
+liver x receptor
 [drop]
 # A liposome is a man-made bubble of fat, not a part of a cell.
 liposome

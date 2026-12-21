@@ -585,6 +585,716 @@ Sticky table|restaurant table
 Splat ball|sticky ball|splat toy
 Plastic wrap|cling film|clingfilm|cling wrap|saran wrap|glad wrap
 sticky toffee pudding|sticky date pudding|toffee pudding
+Mike and Ike
+Sugar Babies
+Charleston Chew
+Now and Later
+Black Jacks
+Fruit Salad chews
+Highland toffee
+Kraft caramels
+Toffifee
+Cadbury Caramel
+Freddo Caramel
+Flumps
+Peach rings
+Sour worms
+Cola bottles
+Gummy rings
+Nerds Gummy Clusters
+Trolli
+Jelly Belly
+Dots candy
+Chuckles
+Jujyfruits
+Sugus
+Mamba
+White Rabbit candy
+Botan rice candy
+Salted caramel
+Glucose syrup
+Invert sugar
+Yacon syrup
+Coconut nectar
+Barley malt syrup
+Malt extract
+Treacle tart
+Pecan pie
+Bear claw
+Danish pastry
+Caramel slice
+Millionaire's shortbread|Millionaires shortbread
+Rocky road
+Tiffin
+Banoffee pie
+Tarte tatin
+Pineapple upside-down cake|Pineapple upside down cake
+Black sticky rice
+Tangyuan
+Klepon
+Lemper
+Bibingka
+Biko
+Suman
+Kutsinta
+Sapin-sapin|Sapin sapin
+Palitaw
+Espasol
+Yema
+Rasgulla
+Chamcham
+Gajak
+Til ladoo
+Treacle sponge
+Syrup sponge
+Parkin
+Sticky ginger cake
+Jamaica ginger cake
+Gingerbread
+Malt loaf
+Soreen
+Lardy cake
+Chewy granola bar
+Protein bar
+Energy balls
+Date balls
+Medjool dates
+Dried mango
+Fruit Winders
+Kettle corn
+Scotcheroos
+Toasted marshmallow
+Calippo
+Snow cone
+Shaved ice syrup
+Slush Puppie
+Spilled lemonade
+Honey garlic chicken
+Sweet and sour sauce
+Char siu
+Hoisin sauce
+Glazed salmon
+Miso glaze
+Balsamic glaze
+Sweet chilli sauce|Sweet chili sauce
+Plum sauce
+Oyster sauce
+Kecap manis
+Korean fried chicken
+Yangnyeom chicken
+Gochujang
+Hot honey
+Pulled pork
+Candied bacon
+Maple bacon
+Crispy chilli beef
+Duck sauce
+Eel sauce
+Tamarind paste
+Tamarind candy
+Mango chutney
+Onion marmalade
+Caramelised onions|Caramelized onions
+Fig jam
+Cherry jam
+Blackcurrant jam
+Blueberry jam
+Plum jam
+Rhubarb jam
+Bramble jelly
+Quince paste
+Membrillo
+Guava paste
+Goiabada
+Mashed potato
+Overcooked rice
+Rice pudding
+Porridge
+Oatmeal
+Cheese fondue
+Raclette
+Melted mozzarella
+Nacho cheese
+Queso
+Peanut sauce
+Satay sauce
+Fufu
+Pounded yam
+Banku
+Tapioca pudding
+Sago
+Kuzu
+Nagaimo
+Mulukhiyah|Molokhia
+Aloe vera gel
+Chia pudding
+Flax egg
+Egg yolk
+Raw egg
+Honey glaze
+Sourdough starter
+UHU glue
+Bostik
+Copydex
+Evo-Stik|Evostik
+No More Nails
+Araldite
+JB Weld
+Gorilla tape
+Hydrocolloid patch
+Pimple patch
+Corn plaster
+Moleskin
+Heat patch
+Press-on nails|Press on nails
+Spirit gum
+Carpet tape
+Foam tape
+Spray mount
+Gum arabic
+Mucilage
+Library paste
+Rabbit skin glue
+Isinglass
+Gelatin
+Wet cement
+Wet concrete
+Mortar
+Plaster of Paris
+Spackle
+Polyfilla
+Sealing wax
+Grafting wax
+Ski wax
+Chain lube
+Motor oil
+Lithium grease
+Melted tarmac
+Grip spray
+Stickum
+Handball resin
+Ant bait gel
+Tanglefoot
+Grease band
+Yellow sticky trap
+Laptop sticker
+Holographic sticker
+Panini sticker
+Barcode label
+Nail sticker
+Temporary tattoo
+Glow-in-the-dark stars|Glow in the dark stars
+Reflective tape
+Floor tape
+Anti-slip tape
+Spike tape
+FrogTape
+Kapton tape
+Copper tape
+Foil tape
+Hockey tape
+Tennis overgrip
+Golf grip
+Handlebar tape
+Rim tape
+Puncture patch
+Sticky-back plastic|Sticky back plastic
+Fablon
+Book covering film
+Beeswax wrap
+Frankincense
+Myrrh
+Copal
+Dragon's blood resin
+Mastic
+Balsam
+Canada balsam
+Peru balsam
+Birch sap
+Tree gum
+Cherry gum
+Gum tragacanth
+Benzoin
+Labdanum
+Drosophyllum
+Roridula
+Pinguicula
+Houndstongue
+Agrimony
+Stickseed
+Sticktight
+Sandbur
+Tarweed
+Gumweed
+Sticky nightshade
+Sticky groundsel
+Tobacco leaves
+Tomato leaves
+Hops
+Horse chestnut buds
+Poplar buds
+Balsam poplar
+Jackfruit
+Jackfruit sap
+Breadfruit
+Rubber tree
+Papaya latex
+Milkweed sap
+Euphorbia sap
+Fig sap
+Dandelion sap
+Mango sap
+Banana sap
+Persimmon
+Lychee
+Overripe banana
+Pineapple juice
+Watermelon juice
+Lemonade
+Pomegranate
+Glowworm threads
+Barnacle
+Mussel
+Squid
+Cuttlefish
+Starfish
+Sea cucumber
+Pangolin tongue
+Aardvark tongue
+Echidna tongue
+Woodpecker tongue
+Scale insects
+Shellac
+Lacquer
+Urushi
+Wet nail varnish
+Edible bird's nest|Edible birds nest
+Dental plaque
+Pollen
+Sticky baby hands
+Toddler hands
+Jammy fingers
+Burnt pan
+Kitchen grease
+Extractor fan
+Ketchup lid
+TV remote
+Phone screen
+High chair
+Cinema seat
+Arcade buttons
+Piano keys
+Leather seats in summer
+Vinyl seats
+Label residue
+Adhesive residue
+Tape residue
+Gum under table
+Seattle Gum Wall|Gum wall
+Bubblegum Alley
+Spilled honey
+Spilled syrup
+Cup ring
+Sticky counter
+Pet hair roller
+Squishy toy
+Polymer clay
+Fimo
+Air-dry clay|Air dry clay
+Paper clay
+Velcro dartboard
+Velcro ball and mitt
+Suction cup
+Suction cup darts
+Oil paint
+Acrylic paint
+Fresh varnish
+Wood stain
+Primer
+Gloss paint
+Wet ink
+Printing ink
+Gold size
+Lipstick
+Brylcreem
+Edge control
+Lace front glue
+Body lotion
+Self tanner
+Insect repellent
+Roll-on deodorant|Roll on deodorant
+Hand cream
+Sugar scrub
+Sugaring paste
+Peel-off mask|Peel off mask
+Snail mucin
+Hyaluronic acid serum
+Honey face mask
+Gel polish
+Top coat
+Base coat
+Ointment
+Antiseptic cream
+Zinc oxide cream
+Nappy cream|Diaper cream
+Sudocrem
+Germolene
+Hydrocolloid dressing
+Tegaderm
+ECG electrodes
+Ultrasound gel
+Calpol
+Medicine syrup
+Cough drops
+Fibrin glue
+Dental cement
+Orthodontic wax|Braces wax
+Teething gel
+Quicksand
+Clay soil
+Tar sand
+Crude oil
+Oil slick
+Eucalyptus gum
+Kino
+Sweetgum
+Caramelised sugar|Caramelized sugar
+Burnt sugar
+Spun sugar
+Pulled sugar
+Seaside rock
+Mrs Butterworth's|Mrs Butterworths
+Log Cabin syrup
+Karo syrup
+Hershey's syrup|Hersheys syrup
+Smucker's|Smuckers
+Bonne Maman
+Skippy peanut butter
+Carnation caramel
+Beehive
+Honeycomb frame
+Pitcher plant
+Carnivorous plant
+Sticky trap plant
+Bread pudding
+Sticky toffee cake
+Caramel shortcake
+Fudge brownie
+Gooey brownie
+Lava cake
+Molten chocolate cake
+Chocolate fondue
+Hot wings
+Lemon chicken
+Sweet and sour pork
+Sticky pork belly
+Baby back ribs
+Burnt ends
+Glazed carrots
+Candied pecans
+Honey cashews
+Praline pecans
+Fluffernutter
+Jam tart
+Jammie Dodgers
+Fig rolls
+Gula melaka
+Jaggery
+Panela
+Piloncillo
+Palm sugar
+Muscovado sugar
+Brown sugar
+Dark brown sugar
+Wet sugar
+Treacle toffee
+Bonfire toffee
+Honeycomb toffee
+Peanut butter fudge
+Tablet
+Fudge cake
+Caramel wafer
+Tunnock's caramel wafer|Tunnocks caramel wafer
+Penny chews
+Fruit chews
+Taffy apple
+Jello
+Werther's Original chewy|Werthers chewy caramel
+Milka caramel
+Galaxy Caramel
+Cadbury Caramel Nibbles
+Caramel Bar
+Maoam
+Fruittella
+Chupa Chups
+Tootsie Pop
+Ring Pop
+Push Pop
+Sugar Daddy pop
+Jolly Rancher chews
+Liquorice allsorts|Licorice allsorts
+Strawberry laces
+Sour straws
+Fizzy laces
+Jelly snakes
+Gummy frogs
+Gummy dinosaurs
+Gummy cola
+Gummy peaches
+Gummy eggs
+Fried eggs sweets
+Rowntree's Randoms|Rowntrees Randoms
+Haribo Starmix
+Percy Pigs
+Colin the Caterpillar
+Sticky toffee popcorn
+Toffee crisp
+Bonfire toffee apple
+Candy corn
+Circus peanuts
+Turtles candy
+Pecan turtles
+Divinity candy
+Tamarind balls
+Mexican tamarind candy
+Pulparindo
+Dulce de membrillo
+Cocadas
+Beijinho
+Doce de leite
+Cajeta candy
+Obleas
+Coquito candy
+Kaju katli
+Rasmalai
+Kalakand
+Peda
+Sohan halwa
+Gajar halwa
+Moong dal halwa
+Chikki bar
+Coconut ladoo
+Boondi ladoo
+Motichoor ladoo
+Imarti
+Malpua
+Shakarpara
+Balushahi
+Ghevar
+Mysore pak
+Rasgulla syrup
+Gulab jamun syrup
+Luqaimat
+Qatayef
+Ma'amoul|Maamoul
+Basbousa syrup
+Halawet el jibn
+Lokma
+Tulumba
+Revani
+Kadayif
+Pestil
+Cezerye
+Halva bar
+Chak-chak|Chak chak
+Pastila
+Kozinaki
+Churchkhela
+Sesame brittle
+Sesame snaps
+Peanut candy
+Kkwabaegi
+Yakgwa
+Hotteok
+Injeolmi
+Songpyeon
+Tangyuan soup
+Lotus seed paste
+Red bean bun
+Black sesame paste
+Sugar-coated haws|Tanghulu
+Nougat candy
+Dragon's beard candy|Dragons beard candy
+Kuih lapis
+Kuih seri muka
+Ondeh-ondeh|Onde onde
+Dodol
+Wajik
+Kalamay
+Maja blanca
+Pichi-pichi|Pichi pichi
+Mango float
+Ube halaya
+Leche flan syrup
+Taho
+Warabi mochi
+Kusa mochi
+Kinako mochi
+Kashiwa mochi
+Sakura mochi
+Ohagi
+Botamochi
+Yokan
+Mizu yokan
+Mitarashi sauce
+Kuromitsu
+Natto rice
+Tororo
+Grated yam
+Mozuku
+Wet seaweed
+Okra stew
+Sticky chicken wings
+Honey soy chicken
+Honey mustard glaze
+Maple glaze
+Bourbon glaze
+Brown sugar glaze
+Apricot glaze
+Ham glaze
+Pineapple glaze
+Doughnut glaze
+Cinnamon roll icing
+Danish icing
+Caramel drizzle
+Marshmallow sauce
+Chocolate fudge
+Cookie dough ice cream
+Rocky road ice cream
+Sundae
+Banana split
+Knickerbocker glory
+Milkshake spill
+Ice cream cone drips
+Fruit syrup
+Lime cordial
+Squash concentrate
+Elderflower cordial
+Rose syrup
+Kokum syrup
+Rooh Afza
+Coconut jam|Kaya
+Kaya toast
+Bread and jam
+Jam doughnut
+Jelly doughnut
+Custard slice
+Vanilla slice
+Mille-feuille icing
+Sticky toffee shortbread
+Caramel brownie
+Blondie
+Nanaimo bar
+Lemon bar
+Seven layer bar
+Magic bar
+Hello Dolly bar
+Pecan bar
+Butter tart
+Tarte au sucre
+Sugar pie
+Shoofly pie
+Chess pie
+Treacle pudding
+Golden syrup dumplings
+Steamed syrup pudding
+Christmas pudding
+Mince pie filling
+Mincemeat
+Panforte
+Torrone
+Croccante
+Pan di Spagna syrup
+Babka
+Rum baba
+Savarin
+Kouign-amann|Kouign amann
+Caramelised banana
+Bananas Foster
+Crepes with syrup
+Dutch stroopwafel|Stroopwafel
+Stroop
+Appelstroop
+Lotus biscuit spread
+Marshmallow fluff sandwich
+Chocolate truffle
+Caramel truffle
+Chocolate eclair sweets
+Cadbury Creme Egg|Creme Egg
+Fondant fancy
+Bakewell tart
+Jam roly-poly|Jam roly poly
+Treacle toffee apple
+Candy floss on a stick
+Sugar mice
+Sugar dummies
+Toffee hammer
+Antibacterial gel|Hand sanitiser
+Shower gel
+Hair serum
+Shea butter
+Cocoa butter
+Massage gel
+Cooling gel
+Aloe after-sun|After sun gel
+Lip scrub
+Lip mask
+Lip plumper
+Lip stain
+Lip liner
+Liquid lipstick
+Glitter lip gloss
+Body shimmer
+Face glitter
+Glitter glue stick
+Craft paste
+Wheat starch paste
+Rice paste
+Sago paste
+Cassava glue
+Bookbinding glue
+Leather glue
+Shoe Goo
+Sugru
+Museum putty
+Earthquake putty
+Plumber's mait|Plumbers mait
+Epoxy putty
+Milliput
+Green Stuff putty
+Wax seal
+Bottle wax
+Cheese wax
+Babybel wax
+Grafting tape
+Tree wound sealer
+Pruning sealant
+Rock climbing rubber
+Sticky rubber soles
+Bike tyre patch
+Inner tube patch
+Rubber solution
+Gecko grip tape
+Nano tape
+Silicone grip pads
+Anti-slip mat|Anti slip mat
+Shoe insole adhesive
+Heel grips
+Blister pads
+Corn pads
+Bunion pads
+Wart plaster
+Kinesio tape
+Wrist tape
+Finger tape
+Cricket bat grip
+Baseball bat tape
+Lacrosse tape
+Pine tar rag
+Spider Tack
+Gorilla Snot
+Firm Grip
+Tacky towel
 
 [drop]
 # (no data answers: every answer was written by hand)

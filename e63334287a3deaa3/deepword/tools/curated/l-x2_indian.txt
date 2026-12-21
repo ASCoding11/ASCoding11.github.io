@@ -795,3 +795,826 @@ phagshapa
 sha phaley
 gyathuk
 khapse
+chicken dopiaza
+chicken balti
+chicken pasanda
+chicken rogan josh
+chicken phall
+chicken pathia
+chicken achari
+chicken methi
+chicken masala
+chicken kadai
+chicken handi
+chicken makhani
+chicken kolhapuri
+chicken fry
+chicken roast
+chicken stew
+chicken kebab
+chicken lababdar
+chicken reshmi kebab
+chicken malai tikka
+chicken hariyali tikka
+chicken dum biryani
+lamb vindaloo
+lamb madras
+lamb jalfrezi
+lamb bhuna
+lamb dopiaza
+lamb dhansak
+lamb balti
+lamb pasanda
+lamb tikka masala
+lamb saag
+lamb phall
+lamb pathia
+lamb karahi
+lamb achari
+lamb methi
+lamb biryani
+lamb masala
+lamb kadai
+lamb handi
+lamb do pyaza
+lamb pulao
+lamb tikka
+lamb kebab
+lamb chops
+lamb raan
+lamb keema
+lamb shank
+lamb nihari
+lamb sukka
+lamb chettinad
+prawn korma
+prawn vindaloo
+prawn madras
+prawn jalfrezi
+prawn bhuna
+prawn dopiaza
+prawn dhansak
+prawn balti
+prawn pasanda
+prawn rogan josh
+prawn tikka masala
+prawn saag
+prawn phall
+prawn pathia
+prawn karahi
+prawn achari
+prawn methi
+prawn masala
+prawn kadai
+prawn handi
+prawn do pyaza
+prawn pakora
+prawn tikka
+prawn 65
+prawn ghee roast
+prawn koliwada
+king prawn korma
+king prawn vindaloo
+king prawn madras
+king prawn jalfrezi
+king prawn bhuna
+king prawn dopiaza
+king prawn dhansak
+king prawn balti
+king prawn pasanda
+king prawn rogan josh
+king prawn tikka masala
+king prawn saag
+king prawn phall
+king prawn pathia
+king prawn karahi
+king prawn achari
+king prawn methi
+king prawn biryani
+king prawn curry
+king prawn masala
+king prawn kadai
+king prawn handi
+king prawn do pyaza
+king prawn pulao
+king prawn tikka
+king prawn tandoori
+mutton vindaloo
+mutton madras
+mutton bhuna
+mutton masala
+mutton karahi
+mutton handi
+mutton fry
+mutton roast
+mutton chettinad
+mutton kolhapuri
+mutton do pyaza
+mutton saag
+mutton kebab
+mutton tikka
+mutton dum biryani
+mutton stew
+mutton nihari
+mutton haleem
+mutton chops
+mutton paya
+fish masala
+fish kebab
+fish amritsari
+fish kalia
+fish korma
+fish vindaloo
+fish madras
+fish jhol
+paneer korma
+paneer jalfrezi
+paneer saag
+paneer kadai
+paneer achari
+paneer methi
+paneer handi
+paneer pulao
+paneer bhuna
+paneer curry
+paneer masala
+paneer kebab
+paneer balti
+paneer pasanda
+vegetable korma
+vegetable madras
+vegetable vindaloo
+vegetable dhansak
+vegetable balti
+vegetable bhuna
+vegetable pulao
+vegetable pakora
+vegetable handi
+vegetable kadai
+vegetable samosa
+vegetable kebab
+vegetable kofta
+vegetable makhanwala
+vegetable sagu
+vegetable pasanda
+vegetable pathia
+vegetable dopiaza
+vegetable masala
+beef vindaloo
+beef madras
+beef curry
+beef roast
+beef biryani
+beef korma
+beef chilli fry
+beef cutlet
+beef kebab
+beef samosa
+mushroom curry
+mushroom tikka
+mushroom korma
+mushroom pulao
+mushroom matar
+mushroom bhaji
+mushroom kadai
+egg masala
+egg korma
+egg pulao
+egg fried rice
+egg dosa
+egg 65
+duck vindaloo
+duck curry
+duck mappas
+duck biryani
+goat biryani
+goat korma
+goat vindaloo
+goat pepper fry
+crab masala
+crab fry
+crab sukka
+pork curry
+pork fry
+pork roast
+pork pepper fry
+pork bafat
+pork balchao
+chana chaat
+chana pulao
+chana kulcha
+mushroom do pyaza
+mushroom pepper fry
+chana bhatura|chana bhature
+Aloo dum
+Aloo bhaja
+Aloo kurma
+Aloo shimla mirch
+Aloo tamatar
+Aloo posto bata
+Aloo kulcha
+Aloo bhujiya sabzi
+Aloo methi paratha
+Baingan ka bharta
+Baingan bhaja
+Bharwan baingan
+Bharwan mirch
+Bharwan karela
+Bhindi do pyaza
+Kurkuri bhindi
+Bhindi aloo
+Lauki chana dal
+Lauki raita
+Lauki ka kofta
+Tinda masala
+Parwal sabzi
+Arbi fry
+Arbi masala
+Suran fry
+Kathal ki kofta
+Kaddu ki kheer
+Gajar matar
+Gajar ka achar
+Gobhi ka achar
+Nimbu ka achar
+Lemon pickle
+Garlic pickle
+Mixed pickle
+Gongura pickle
+Tomato pickle
+Ginger pickle
+Prawn pickle
+Fish pickle
+Mutton pickle
+Chicken pickle
+Amla murabba
+Aam ka murabba
+Murabba
+Chhunda
+Methia keri
+Kairi panha
+Kairi chutney
+Saunth chutney
+Lehsun chutney
+Garlic chutney
+Onion chutney
+Sweet mango chutney
+Coconut thogayal
+Thogayal
+Pachadi
+Mango pachadi
+Beetroot pachadi
+Pineapple pachadi
+Inji puli
+Puli inji
+Ulli theeyal
+Theeyal
+Kadala curry
+Chana dal fry
+Dal palak
+Palak dal
+Methi dal
+Dal amritsari
+Maa ki dal
+Kali dal
+Sabut masoor
+Dal baati
+Dal pithi
+Dal puri
+Dal paratha
+Chana dal paratha
+Moong dal khichdi
+Moong dal dosa
+Moong dal cheela
+Rajma paratha
+Rajma rice
+Kala chana curry
+Chole samosa
+Chole tikki
+Matar kulcha
+Matar paneer paratha
+Matar ki tikki
+Matar nimona
+Nimona
+Bharwa paratha
+Ajwain paratha
+Pyaz paratha
+Onion paratha
+Keema paratha
+Chicken paratha
+Paratha roll
+Malabar porotta
+Kerala porotta
+Coin parotta
+Chilli parotta
+Egg kothu parotta
+Chicken kothu parotta
+Roomali roti
+Tandoori paratha
+Cheese garlic naan
+Kashmiri naan
+Onion naan
+Plain naan
+Stuffed naan
+Aloo naan
+Paneer naan
+Chicken naan
+Butter roti
+Phulka roti
+Bajra bhakri
+Jowar bhakri
+Rice bhakri
+Tandoor roti
+Khamiri roti
+Baati
+Bafla
+Dal bafla
+Poori sabzi
+Luchi cholar dal
+Radhaballavi
+Kochuri
+Hing kochuri
+Koraishutir kochuri
+Dhakai paratha
+Mughlai paratha
+Kolkata egg roll
+Kolkata chicken roll
+Chicken chaap
+Mutton chaap
+Chicken rezala
+Mutton rezala
+Kosha murgi
+Chicken kosha
+Dak bungalow chicken
+Railway mutton curry
+Railway chicken curry
+Kalia
+Rui kalia
+Katla kalia
+Machher kalia
+Machher jhal
+Shorshe maach
+Bhetki paturi
+Paturi
+Chingri bhapa
+Chingri macher malaikari
+Daab chingri
+Ilish bhaja
+Ilish pulao
+Tel koi
+Pabda jhal
+Bhetki fry
+Fish kabiraji
+Kabiraji cutlet
+Chicken cutlet
+Mutton cutlet
+Veg cutlet
+Vegetable chop
+Mochar chop
+Dimer devil
+Egg devil
+Chirer pulao
+Basanti pulao
+Mishti pulao
+Bhoger khichuri
+Labra
+Chorchori
+Chanar dalna
+Dhokar dalna
+Alu potol
+Potoler dolma
+Echorer dalna
+Kochu shak
+Lau ghonto
+Shorshe begun
+Begun pora
+Jhinge posto
+Kumro chakka
+Payesh
+Nolen gurer payesh
+Mishti doi bhapa
+Bhapa doi
+Kancha golla
+Narkel naru
+Nariyal ladoo
+Til pitha
+Pitha
+Bhapa pitha
+Puli pitha
+Gokul pitha
+Chandrakala
+Jolbhora
+Abar khabo
+Darbesh
+Raj bhog
+Rajbhog
+Malai chop
+Cham cham
+Kalojam
+Chhena jhili
+Arisa pitha
+Manda pitha
+Kakara pitha
+Enduri pitha
+Dahi pakhala
+Santula
+Besara
+Machha besara
+Machha ghanta
+Chhatu rai
+Kanika
+Khiri
+Litti chicken
+Champaran meat
+Ahuna mutton
+Dal pitha
+Tilkut
+Parwal ki mithai
+Khurma
+Pedakiya
+Thekua prasad
+Sattu ki litti
+Sattu sherbet
+Chura dahi
+Dahi chura
+Makhana curry
+Makhana raita
+Agra petha
+Bedmi aloo
+Mathura peda
+Bal mithai
+Singori
+Jhangora kheer
+Aloo ke gutke
+Kafuli
+Phaanu
+Chainsoo
+Bhatt ki churkani
+Siddu
+Chha gosht
+Babru
+Mittha
+Patrodu
+Dham
+Kashmiri rogan josh
+Kashmiri chilli chicken
+Shab deg
+Dum olav
+Methi maaz
+Aab gosht
+Marchwangan korma
+Kanti
+Lyodur tschaman
+Tschaman
+Monje haakh
+Kashmiri harissa
+Girda
+Tsot
+Lavasa
+Sheer chai
+Dogri rajma
+Kalari
+Kalari cheese
+Auria
+Ambal
+Khatta meat
+Kulthi dal
+Jaisalmeri chana
+Rajasthani kadhi
+Mangodi
+Mangodi ki sabzi
+Papad ki sabzi
+Bajre ka sogra
+Missi puri
+Kalmi vada
+Mirchi bada
+Pyaz ki kachori
+Churma baati
+Jungli maas
+Khad khargosh
+Banjara gosht
+Gatte ka pulao
+Bikaneri bhujia
+Bikaneri rasgulla
+Sohan halwa
+Dhodha
+Pinni
+Panjiri
+Atta ladoo
+Atta halwa
+Kada prasad
+Karah prasad
+Meethe chawal
+Zarda
+Muzaffar
+Kesar pista kulfi
+Malai kulfi
+Mango kulfi
+Pista kulfi
+Kulfi falooda
+Rabri falooda
+Royal falooda
+Mango falooda
+Baraf gola
+Chuski
+Kala khatta
+Kokum sharbat
+Masala soda
+Goli soda
+Banta
+Shikanji
+Bel sharbat
+Rooh afza
+Sugarcane juice|ganne ka ras
+Mango shake
+Chikoo shake
+Sitaphal shake
+Sitaphal basundi
+Kesar badam milk
+Haldi doodh|turmeric milk
+Adrak chai
+Elaichi chai
+Ginger tea
+Sulaimani
+Sulaimani chai
+Pink chai
+Tandoori chai
+Kulhad chai
+Kadak chai
+Bombay chai
+Madras coffee
+Kaapi
+Kumbakonam degree coffee
+Mysore coffee
+Indian filter coffee
+Kokum juice
+Panakam
+Neer mor
+Sambaram
+Kanji
+Rice kanji
+Nombu kanji
+Pazhankanji
+Paal kanji
+Ganji
+Ambali
+Ragi ambali
+Ragi java
+Ragi kanji
+Jau ka sattu
+Bajra raab
+Raab
+Kadha
+Tulsi kadha
+Kahwa tea
+Gur ki chai
+Butter tea
+Po cha
+Thukpa bhatuk
+Thenthuk
+Shapta
+Laphing
+Tingmo bread
+Momo chutney
+Jhol momo
+Fried momo
+Tandoori momo
+Kothey momo
+Pan fried momo
+Chicken thukpa
+Veg thukpa
+Aloo dum darjeeling
+Churpi soup
+Kinema curry
+Sinki
+Sel roti nepal
+Gundruk soup
+Phulauri
+Fara
+Pittha
+Chakhwi
+Mui borak
+Wahan mosdeng
+Bangui
+Akhuni
+Axone
+Axone pork
+Smoked pork with bamboo shoot
+Pork with axone
+Galho
+Bai
+Sawchiar
+Vawksa rep
+Koat pitha
+Bamboo shoot pickle
+Iromba
+Singju
+Chamthong
+Kangshoi
+Morok metpa
+Ngari
+Paknam
+Kelli chana
+Doh khlieh
+Jadoh rice
+Tungrymbai
+Pumaloi
+Duck with ash gourd
+Ou tenga
+Pura mangsho
+Pigeon curry
+Khar assam
+Narikol laru
+Ghila pitha
+Joha rice
+Bhut jolokia chutney
+Kharoli
+Silk worm fry
+Eri polu
+Doi chira
+Akhoi
+Sandoh guri
+Komal chaul
+Kumol saul
+Onla
+Napham
+Marag
+Talawa gosht
+Dalcha
+Khatti dal
+Chakna
+Kaddu ka dalcha
+Sheer korma
+Badam ki jaali
+Gil-e-firdaus
+Khubani ka meetha
+Shahi tukde
+Hyderabadi kheema
+Chicken majestic
+Apollo fish
+Pepper chicken dry
+Chicken drumsticks masala
+Tangdi kabab
+Murgh tikka
+Murgh korma
+Murgh kalimirch
+Kali mirch chicken
+Chicken kali mirch
+Chicken tikka roll
+Paneer tikka roll
+Paneer kathi roll
+Chicken shawarma roll
+Chicken seekh kebab
+Mutton seekh kebab
+Lamb seekh kebab
+Chicken seekh roll
+Kalmi kebab
+Pathar kebab
+Shikampuri kebab
+Dora kebab
+Sutli kebab
+Bihari boti
+Patthar gosht
+Lagan ka gosht
+Paya curry
+Siri paya
+Nalli
+Bheja fry
+Kaleji fry
+Gurda kapoora
+Kaleji masala
+Brain masala
+Trotters curry
+Chicken liver masala
+Keema kaleji
+Kheema ghotala
+Anda ghotala
+Egg ghotala
+Boiled egg masala
+Anda bhurji pav
+Egg bhurji pav
+Akuri
+Parsi akuri
+Dhansak rice
+Patra ni machhi
+Sali boti
+Salli boti
+Salli chicken
+Lagan nu custard
+Ravo
+Sev parsi
+Mawa cake
+Bun maska chai
+Berry pulao
+Chicken farcha
+Parsi chicken farcha
+Kolmi no patio
+Patio
+Cafreal
+Goan sausage
+Choris pao
+Chorizo pao
+Ros omelette
+Goan fish thali
+Fish recheado
+Goan chicken xacuti
+Goan pork vindaloo
+Pinagre
+Doce
+Kulkuls
+Neureos
+Perad
+Bolinhas
+Alle belle
+Serradura
+Goan prawn rissoles|prawn rissoles
+Goan crab xec xec|crab xec xec
+Tisryo
+Clams sukka
+Tisrya sukke
+Kombdi vade
+Malvani chicken
+Malvani fish curry
+Malvani mutton
+Sukka chicken malvani
+Koliwada fish
+Pomfret fry
+Pomfret curry
+Tandoori pomfret
+Rawas fry
+Surmai thali
+Kolambi bhaat
+Masale bhaat
+Varan bhaat
+Varan
+Amti
+Katachi amti
+Pithla
+Pithla bhakri
+Bharli vangi
+Vangyache bharit
+Kanda bhaji
+Batata bhaji
+Matki usal
+Misal pav puneri
+Kolhapuri misal
+Puneri misal
+Sabudana thalipeeth
+Shev bhaji
+Kurdai
+Papdi bhaji
+Shrikhand puri
+Karanji
+Chirote
+Anarse
+Shankarpali
+Bhadang
+Dahi misal
+Tarri poha
+Saoji chicken
+Saoji mutton
+Varhadi chicken
+Patodi
+Zunka
+Thecha
+Mirchi thecha
+Kharda
+Bharleli mirchi
+Tamatar ka saar
+Gujarati dal
+Gujarati thali
+Khaman dhokla
+Nylon khaman
+Sev khamani
+Locho
+Surti locho
+Ponk
+Dabeli kutchi
+Khandvi rolls
+Bajri na rotla
+Rotla
+Lasaniya batata
+Ringan no olo
+Olo
+Sev tameta nu shaak
+Bhinda nu shaak
+Shaak
+Doodhpak
+Ghari
+Surti ghari
+Sutarfeni
+Gulab pak
+Magas
+Adadiya pak
+Chorafali
+Mathiya
+Fafda chutney
+Gathiya chutney
+Bhavnagari gathiya
+Methi na gota
+Dakor na gota
+Khakra chips
+Dhebra
+Bajra methi dhebra
+Puran puri
+Vedmi

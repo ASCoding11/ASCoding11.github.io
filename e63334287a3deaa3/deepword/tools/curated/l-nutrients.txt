@@ -237,7 +237,6 @@ Lipoic acid
 Para aminobenzoic acid|PABA
 Heme iron
 Non heme iron
-Ferritin
 Calcium carbonate
 Calcium citrate
 Magnesium citrate
@@ -317,7 +316,6 @@ Spermidine
 Ergothioneine
 Creatine monohydrate
 Probiotic bacteria
-Lactobacillus
 Bifidobacteria
 Postbiotics
 # ---- more spellings for nutrients the list already has
@@ -422,8 +420,513 @@ Coenzyme Q10|coq10|co q10|ubiquinone|q10|ubiquinol
 Zeaxanthin
 Carotenoids|carotenoid
 Flavonoids|flavonoid|bioflavonoids|vitamin p
-Polyphenols|polyphenol|phytonutrients|phytochemicals|phytonutrient
 Anthocyanins|anthocyanin
+Retinoic acid
+Calcidiol
+Gamma tocopherol
+Vitamin B10
+Vitamin B13|orotic acid
+Vitamin B15|pangamic acid
+Nicotinamide riboside
+Pyridoxamine
+Thiamine pyrophosphate
+Riboflavin 5 phosphate
+Flavin adenine dinucleotide|fad
+Pantethine
+Dexpanthenol|panthenol
+Calcium pantothenate
+Sodium ascorbate
+Calcium ascorbate
+Ascorbyl palmitate
+Dehydroascorbic acid
+Gamma carotene
+Retinyl acetate
+Vitamin D supplement
+Vitamin C tablets
+Potassium chloride
+Potassium citrate
+Potassium gluconate
+Calcium gluconate
+Calcium lactate
+Calcium chloride
+Calcium malate
+Magnesium sulfate|epsom salt
+Magnesium chloride
+Magnesium malate
+Magnesium threonate
+Magnesium taurate
+Magnesium hydroxide
+Magnesium carbonate
+Zinc picolinate
+Zinc citrate
+Zinc sulfate
+Zinc acetate
+Ferrous gluconate
+Ferrous fumarate
+Iron bisglycinate
+Copper gluconate
+Copper sulfate
+Manganese sulfate
+Manganese gluconate
+Sodium selenite
+Chromium chloride
+Sodium molybdate
+Sodium bicarbonate
+Potassium bicarbonate
+Potassium phosphate
+Sodium phosphate
+Magnesium phosphate
+Iodate
+Potassium iodate
+Zinc supplement
+Magnesium supplement
+Potassium supplement
+Microminerals
+Fiber supplement
+Net carbs
+Polyols
+Raffinose
+Stachyose
+Xylose
+Arabinose
+Arabinoxylan
+Glucomannan
+Guar gum
+Gum arabic|acacia fiber
+Fructan
+Dextrin
+Wheat dextrin
+Polydextrose
+Isomaltulose
+Isomaltooligosaccharides
+Xylooligosaccharides
+Human milk oligosaccharides
+Lactoferrin
+N acetylglucosamine
+Glycerol
+Ketones
+Beta hydroxybutyrate
+Malate|malic acid
+Citric acid
+Caproic acid
+Linolenic acid
+Stearidonic acid
+Dihomo gamma linolenic acid
+Nervonic acid
+Behenic acid
+Arachidic acid
+Lignoceric acid
+Vaccenic acid
+Punicic acid
+Pentadecanoic acid|c15
+Margaric acid
+Omega 5
+Flaxseed oil
+Algae oil
+Evening primrose oil
+Borage oil
+MCT oil
+Phosphatidylinositol
+Phosphatidylethanolamine
+Sterols
+Beta sitosterol
+Campesterol
+Stigmasterol
+Squalene
+HDL cholesterol
+Lipoproteins
+Soy protein
+Pea protein
+Rice protein
+Hemp protein
+Egg protein
+Protein powder
+Hydrolyzed collagen
+Lean protein
+Dietary protein
+Amino acid supplement
+Conditionally essential amino acids
+Theanine
+GABA
+Beta hydroxy beta methylbutyrate|hmb
+Citrulline malate
+Arginine alpha ketoglutarate
+Alpha ketoglutarate
+N acetylcysteine|nac
+S adenosylmethionine|same
+Dimethylglycine
+Trimethylglycine
+Phosphocreatine
+Anserine
+5 HTP|5 hydroxytryptophan
+D ribose
+Nucleic acids
+Purines
+Pyrimidines
+Uridine
+Cytidine
+CDP choline|citicoline
+Alpha GPC
+Choline bitartrate
+D chiro inositol
+Inositol hexaphosphate|phytic acid|ip6
+NADH
+Nicotinamide mononucleotide
+Heme
+Carnitine tartrate
+Lutein esters
+Meso zeaxanthin
+Phytoene
+Phytofluene
+Capsanthin
+Violaxanthin
+Neoxanthin
+Bixin
+Crocin
+Crocetin
+Anthocyanidins
+Cyanidin
+Delphinidin
+Pelargonidin
+Malvidin
+Peonidin
+Petunidin
+Flavonols
+Flavanols
+Flavones
+Flavanones
+Isoflavonoids
+Myricetin
+Fisetin
+Isorhamnetin
+Naringin
+Eriodictyol
+Epicatechin
+Epigallocatechin
+Theaflavins
+Thearubigins
+Procyanidins
+Chlorogenic acid
+Caffeic acid
+Ferulic acid
+Gallic acid
+Coumaric acid
+Sinapic acid
+Rosmarinic acid
+Phenolic acids
+Stilbenes
+Pterostilbene
+Glycitein
+Secoisolariciresinol
+Coumestrol
+Punicalagin
+Ellagitannins
+Glucosinolates
+Indole 3 carbinol
+Diindolylmethane|dim
+Isothiocyanates
+Alliin
+Diallyl disulfide
+Gingerol
+Shogaol
+Piperine
+Betalains
+Betanin
+Betacyanin
+Phycocyanin
+Saponins
+Oleuropein
+Hydroxytyrosol
+Tyrosol
+Oleocanthal
+Silymarin
+Berberine
+Theobromine
+Phytoestrogens
+Carnosic acid
+Ursolic acid
+Oleanolic acid
+Lycopene supplement
+Nitrates
+Dietary nitrate
+Carbon
+Hydrogen
+Enzymes
+Digestive enzymes
+Bromelain
+Papain
+Lactase
+Amylase
+Lipase
+Protease
+Cofactors
+Coenzymes
+Coenzyme A
+Lipoate
+Synbiotics
+Essential nutrients
+Nutrients
+Supplements
+Dietary supplement
+Vitamin gummies
+Vitamin tablets
+Folate supplement
+Fish oil capsules
+Omega 3 supplement
+Zinc lozenges
+Electrolyte tablets
+Oral rehydration salts
+Free radical scavengers
+Green tea extract
+Grape seed extract
+Pine bark extract|pycnogenol
+Glucosamine sulfate
+Chondroitin sulfate
+Orthosilicic acid
+Biotin supplement
+K2
+Vitamin D drops
+Unsaturated fatty acids
+Saturated fatty acids
+Long chain fatty acids
+Very long chain fatty acids
+Monoglycerides
+Diglycerides
+Free fatty acids
+Milk fat globule membrane
+Casein protein
+Micellar casein
+Whey isolate
+Whey concentrate
+Vitamin A2
+Vitamin B1 supplement
+Vitamin B2 supplement
+Vitamin B3 supplement
+Vitamin B12 supplement
+Vitamin C supplement
+Vitamin E supplement
+Vitamin K supplement
+Vitamin A supplement
+Vitamin D tablets
+Vitamin E oil
+Mixed tocopherols
+Delta tocopherol
+Preformed vitamin A
+Retinyl esters
+Dietary folate
+Folate polyglutamate
+Tetrahydrofolate
+5 MTHF
+Thiamine mononitrate
+Thiamine hydrochloride
+Pyridoxine hydrochloride
+Niacin flush free|inositol hexanicotinate
+Inositol nicotinate
+Calcium folinate
+D biotin
+Liposomal vitamin C
+Ester C
+Rose hip vitamin C
+Acerola vitamin C
+Buffered vitamin C
+Calcium sulfate
+Tricalcium phosphate
+Dicalcium phosphate
+Coral calcium
+Oyster shell calcium
+Magnesium aspartate
+Magnesium orotate
+Magnesium lactate
+Magnesium bisglycinate
+Chelated magnesium
+Chelated zinc
+Chelated iron
+Zinc bisglycinate
+Zinc orotate
+Zinc monomethionine
+Zinc carnosine
+Iron polysaccharide
+Carbonyl iron
+Ferric citrate
+Ferric pyrophosphate
+Iron fumarate
+Liquid iron
+Copper bisglycinate
+Copper citrate
+Manganese bisglycinate
+Manganese citrate
+Selenium yeast
+Sodium selenate
+Chromium polynicotinate
+Chromium nicotinate
+Chromium yeast
+Molybdenum glycinate
+Potassium aspartate
+Potassium sulfate
+Sodium citrate
+Himalayan salt
+Lite salt|low sodium salt
+Boron citrate
+Calcium fructoborate
+Sea minerals
+Dietary cholesterol
+Dietary carbohydrate
+Dietary sugar
+Added sugars
+Free sugars
+Intrinsic sugars
+Grape sugar
+Cane sugar
+Beet sugar
+Slow carbs
+Fast carbs
+Glycemic carbohydrate
+Available carbohydrate
+Fermentable fiber
+Viscous fiber
+Functional fiber
+Total fiber
+Crude fiber
+Bran
+Oat bran
+Wheat bran
+Rice bran
+Psyllium husk
+Partially hydrolyzed guar gum
+Acacia gum
+Locust bean gum
+Oat beta glucan
+Yeast beta glucan
+Mannan oligosaccharides
+Pectic oligosaccharides
+Soy oligosaccharides
+Resistant dextrin
+Resistant maltodextrin
+Palatinose
+Food energy
+Metabolic water
+Water intake
+Electrolyte water
+Rehydration solution
+Glucose electrolyte solution
+Essential minerals
+Essential vitamins
+Essential trace elements
+Micro minerals
+Macro elements
+Bulk minerals
+Mineral salts
+Mineral supplement
+Multimineral
+Multivitamin mineral
+Children's vitamins
+Senior vitamins
+Men's multivitamin
+Women's multivitamin
+Prenatal folic acid
+Prenatal DHA
+Prenatal iron
+Postnatal vitamin
+Infant vitamin D drops
+Vitamin A drops
+Vitamin K drops
+Fluoride drops
+Fluoride tablets
+Iron drops
+Zinc drops
+B12 drops
+B12 spray
+B12 lozenges
+B12 injection
+Vitamin D injection
+Iron infusion
+Infant formula
+Breast milk
+Follow on milk
+Protein shake
+Amino acids supplement
+EAA|eaas
+L theanine
+L citrulline
+L ornithine
+L proline
+L serine
+L glycine
+L alanine
+L taurine
+Acetyl tyrosine
+N acetyl tyrosine
+Glycine propionyl carnitine
+Propionyl l carnitine
+Creatine HCL
+Creatine ethyl ester
+Buffered creatine
+Creatine phosphate
+Beta alanine supplement
+Citrulline supplement
+Nitrate supplement
+Dipeptides
+Tripeptides
+Oligopeptides
+Polypeptides
+Hydrolyzed protein
+Hydrolyzed whey
+Protein isolate
+Protein concentrate
+Mycoprotein
+Algae protein
+Potato protein
+Pumpkin seed protein
+Sunflower protein
+Chickpea protein
+Fava bean protein
+Mung bean protein
+Quinoa protein
+Beef protein
+Fish protein
+Milk protein
+Goat milk protein
+Egg white protein
+Egg albumen
+Bone broth protein
+Marine collagen
+Bovine collagen
+Type 1 collagen
+Type 2 collagen
+Type 3 collagen
+Undenatured collagen
+Hyaluronan
+Omega 3 6 9
+Marine omega 3
+Plant omega 3
+Algal DHA
+Algal oil
+Salmon oil
+Hemp seed oil
+Chia seed oil
+Perilla oil
+Sea buckthorn oil
+Black seed oil
+Wheat germ oil
+Pumpkin seed oil
+Coconut oil
+Avocado oil
+Rice bran oil
+Red palm oil
+Extra virgin olive oil
+Canola oil
+Sunflower oil
+Safflower oil
+Walnut oil
+Macadamia oil
+Ghee
+Butterfat
+Milk fat
+Animal fat
+Vegetable fat
+Plant fat
+Dairy fat
+Marine fat
 
 [drop]
 # Forms of a vitamin the list already has (now spellings of it, see [add]).

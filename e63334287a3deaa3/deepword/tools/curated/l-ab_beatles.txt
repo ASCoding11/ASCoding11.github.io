@@ -242,6 +242,76 @@ Blue Suede Shoes
 Why (Can't You Love Me Again)|why cant you love me again
 Glad All Over
 Sgt. Pepper's Lonely Hearts Club Band (Reprise)|sgt peppers reprise|sgt peppers lonely hearts club band reprise
+Keep Your Hands Off My Baby
+I'll Be on My Way
+The Honeymoon Song
+I Got to Find My Baby
+From Us to You
+Beautiful Dreamer
+Hey Hey Hey Hey|kansas city hey hey hey hey
+Happy Birthday Dear Saturday Club
+That'll Be the Day
+Moonlight Bay
+The Saints|when the saints go marching in
+Sweet Georgia Brown
+Take Out Some Insurance on Me Baby|take out some insurance
+Nobody's Child
+If You Love Me Baby
+Your Feet's Too Big
+Red Sails in the Sunset
+I Remember You
+Reminiscing
+Little Queenie
+Falling in Love Again
+Be-Bop-A-Lula
+Red Hot
+Sheila
+Where Have You Been All My Life
+I Wish I Could Shimmy Like My Sister Kate|shimmy like kate|shimmy shake
+September in the Rain
+Save the Last Dance for Me
+Rocker
+Watching Rainbows
+Commonwealth
+Suzy Parker
+Madman
+The Walk
+Hi-Heel Sneakers|high heel sneakers
+Because I Know You Love Me So
+Fancy My Chances with You
+Too Bad About Sorrows
+Just Fun
+I Lost My Little Girl
+Thinking of Linking
+Won't You Please Say Goodbye
+Looking Glass
+Winston's Walk
+Catswalk
+Hot as Sun
+Bad to Me
+I'm in Love
+Can You Take Me Back
+Etcetera
+Carnival of Light
+Jessie's Dream
+Shirley's Wild Accordion
+Jazz Piano Song
+Everywhere It's Christmas
+Please Don't Bring Your Banjo Back
+Plenty of Jam Jars
+Happy Christmas Happy New Year
+Gnik Nus
+Pepperland
+Sea of Time
+Sea of Holes
+Sea of Monsters
+March of the Meanies
+Pepperland Laid Waste
+Yellow Submarine in Pepperland
+A Beginning
+The Palace of the King of the Birds
+Paul's Piano Piece
+Whole Lotta Shakin' Goin' On
 
 [drop]
 # Data copies of hand-written songs: their names are spellings above.

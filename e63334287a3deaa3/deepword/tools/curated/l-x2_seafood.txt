@@ -1099,3 +1099,629 @@ cod and chips
 haddock and chips
 plaice and chips
 scampi and chips
+Sea perch
+Megrim sole
+Witch sole
+Grey sole
+Sand dab
+Pacific sanddab
+Arrowtooth flounder
+Kamchatka flounder
+Halibut cheeks
+Cod loin
+Hake loin
+Tuna loin
+Albacore tuna
+Chunk light tuna
+Tuna niçoise|salade nicoise
+Vitello tonnato
+Salted anchovies
+Colatura di alici
+Sardines on toast
+Grilled sardines
+Sardinhas assadas
+Caldo de peixe
+Pastéis de bacalhau
+Bolinhos de bacalhau
+Arroz de marisco
+Cataplana
+Polvo à lagareiro
+Amêijoas à Bulhão Pato
+Lapas
+Sapateira
+Santola
+Espadarte
+Peixe-espada preto
+Black scabbardfish
+Scabbardfish
+Espada
+Carapau
+Chicharro
+Cherne
+Wreckfish
+Garoupa
+Robalo legítimo
+Salmonete
+Rascasse rouge
+Saint-Pierre
+Loup
+Bar de ligne
+Sole meunière
+Truite aux amandes
+Moules marinières
+Huîtres
+Coquilles Saint-Jacques
+Bourride
+Soupe de poisson
+Quenelles de brochet
+Pike quenelles
+Gratin de fruits de mer
+Brandade de morue
+Lotte
+Raie au beurre noir
+Skate with brown butter
+Crevettes grises
+Tomates aux crevettes
+Waterzooi
+Paling in 't groen
+Kibbeling
+Lekkerbekje
+Hollandse nieuwe
+Raw herring
+Brathering
+Fischbrötchen
+Bismarckhering
+Finkenwerder Scholle
+Forelle Müllerin
+Zander fillet
+Karpfen blau
+Carp blue
+Fried carp
+Christmas carp
+Kapor
+Halászlé
+Fisherman's soup
+Ukha
+Seliodka pod shuboi|herring under a fur coat
+Vobla
+Dried roach
+Salted fish
+Kilka
+Baltic sprat
+Smoked sprats
+Rizhskiye shproty
+Jugged kippers
+Smokies
+Finnan haddock
+Craster kipper
+Breaded scampi
+Langoustine tails
+Battered fish
+Fish supper
+Huss and chips
+Rock eel
+Skate and chips
+Thai fish cakes
+Tod mun pla
+Pla pao
+Pla rad prik
+Tom yum goong
+Tom yum talay
+Goong ten
+Shrimp pad thai
+Hor mok
+Pla som
+Haw mok pla
+Fish amok
+Amok trey
+Prahok
+Trey aing
+Kho ca
+Ca kho to
+Canh chua
+Cha ca
+Cha ca La Vong
+Nuoc mam
+Banh canh cua
+Bun rieu
+Bun cha ca
+Goi cuon
+Shrimp spring rolls
+Fried soft shell crab
+Laksa
+Assam laksa
+Fish head soup
+Sambal udang
+Ikan bakar
+Ikan goreng
+Otak-otak
+Pempek
+Ikan asam pedas
+Gulai ikan
+Sambal sotong
+Sotong
+Udang
+Kerang
+Lala
+Fish ball noodles
+Fish ball soup
+Yong tau foo
+Fish slice soup
+Teochew steamed fish
+Steamed fish
+Steamed grouper
+Sweet and sour fish
+Squirrel fish
+West Lake fish in vinegar
+Boiled fish
+Shuizhu yu
+Suancai yu
+Grilled fish
+Kao yu
+Salt and pepper squid
+Salt and pepper prawns
+Har gow
+Shrimp dumplings
+Prawn toast
+Walnut shrimp
+Honey walnut shrimp
+Kung pao shrimp
+Drunken shrimp
+Lobster Cantonese
+Ginger scallion lobster
+Typhoon shelter crab
+Hairy crab roe
+Crab roe
+Dried scallops
+Conpoy
+Dried squid
+Dried fish
+Dried anchovies
+Salted fish fried rice
+Shark fin soup
+Fish maw soup
+Jellyfish head
+Sashimi platter
+Sushi roll
+California roll
+Spicy tuna roll
+Philadelphia roll
+Rainbow roll
+Dragon roll
+Eel roll
+Salmon nigiri
+Tuna nigiri
+Kazunoko
+Herring roe
+Mentai
+Karasumi
+Shiokara
+Aonori
+Tsukudani
+Chirimen jako
+Niboshi
+Katsuo tataki
+Tataki
+Saba miso
+Saba sushi
+Battera
+Shime saba
+Kohada
+Gizzard shad sushi
+Tai
+Snapper sashimi
+Hirame sashimi
+Engawa
+Yellowtail sashimi
+Kanpachi
+Shima aji
+Striped jack
+Sawara
+Aji fry
+Ebi fry
+Kaki fry
+Oyster fry
+Unaju
+Hitsumabushi
+Grilled eel
+Kabayaki
+Takoyaki
+Tako sunomono
+Fugu chiri
+Shirako
+Kani miso
+Ise ebi
+Japanese spiny lobster
+Hokkaido scallops
+Hotategai
+Torigai
+Mirugai
+Aoyagi
+Tsubugai
+Whelk sashimi
+Sea pineapple
+Ganjang gejang
+Yangnyeom gejang
+Haemul pajeon
+Seafood pancake
+Jjamppong
+Haemul tang
+Maeuntang
+Al tang
+Godeungeo gui
+Grilled mackerel
+Galchi jorim
+Hoe
+Hoedeopbap
+Nakji bokkeum
+Ojingeo bokkeum
+Myeongnan jeot
+Saeujeot
+Eomuk
+Hwangtae
+Bugeo
+Dried pollock
+Gwamegi
+Jeonbok juk
+Abalone porridge
+Fish moilee
+Meen curry
+Meen pollichathu
+Karimeen pollichathu
+Prawn masala
+Chingri malai curry
+Doi maach
+Shorshe ilish
+Macher jhol
+Bhapa ilish
+Prawn koliwada
+Bombil fry
+Rava fried fish
+Goan fish curry
+Prawn balchão
+Xacuti
+Ambot tik
+Recheado
+Kalvan
+Fish tikka
+Tandoori fish
+Amritsari fish
+Fish pakora
+Fish biryani
+Prawn biryani
+Prawn curry
+Crab curry
+Kerala fish curry
+Mathi
+Sardine fry
+Ayala
+Neymeen
+Kingfish curry
+Seer fish fry
+Pomfret fry
+Surmai fry
+Tisrya
+Clam sukka
+Kolambi
+Jhinga
+Jhinga masala
+Machli
+Hilsa curry
+Rui
+Tangra
+Koi fish curry
+Shutki
+Dried bombil
+Loitta
+Masor tenga
+Ngari
+Fish head
+Fish collar
+Fish cheeks
+Fish liver
+Cod liver
+Monkfish cheeks
+Cod sounds
+Fish milt
+Herring milt
+Salmon skin
+Crispy fish skin
+Salmon skin roll
+Fish skin chips
+Antarctic toothfish
+Icefish
+Blue ling
+Roundnose grenadier
+Rattail
+Black scabbard
+Frostfish
+Red cod
+Pink ling
+Hapuka
+Bluenose
+John dory pan-fried
+Paua fritter
+Bluff oysters
+Koura
+Greenshell mussels
+Smoked kahawai
+Mud crab chilli
+Coffin Bay oysters
+Tasmanian salmon
+Barra
+Spanish mackerel steak
+Flathead tails
+Australian salmon
+Arrow squid
+Southern calamari
+Octopus salad
+Grilled octopus
+Chargrilled octopus
+Octopus carpaccio
+Insalata di mare
+Seafood salad
+Spaghetti allo scoglio
+Spaghetti ai frutti di mare
+Linguine allo scoglio
+Risotto ai frutti di mare
+Seafood risotto
+Squid ink pasta
+Squid ink risotto
+Risotto al nero di seppia
+Sarde in saor
+Pasta con le sarde
+Baccalà mantecato
+Baccalà alla vicentina
+Stoccafisso
+Brodetto
+Cacciucco
+Zuppa di pesce
+Fritto di paranza
+Alici marinate
+Alici fritte
+Acciughe
+Tonno
+Bottarga di muggine
+Ricci di mare
+Cozze
+Vongole veraci
+Gamberi
+Gamberoni
+Scampi alla busara
+Mazzancolle
+Canocchie
+Polpo e patate
+Seppie in umido
+Calamari ripieni
+Stuffed squid
+Branzino al sale
+Salt-baked fish
+Orata
+Spigola al forno
+Pesce spada
+Involtini di pesce spada
+Tuna carpaccio
+Salmon carpaccio
+Octopus tentacles
+Connecticut lobster roll
+Maine lobster roll
+Lobster mac and cheese
+Lobster ravioli
+Lobster newburg
+Steamed lobster
+Boiled lobster
+Grilled lobster
+Lobster boil
+Clambake
+New England clam chowder
+Manhattan clam chowder
+Rhode Island clam chowder
+Clam cakes
+Clam strips
+Fried clams
+Steamers
+Stuffed quahogs
+Clam dip
+Oyster stew
+Oyster stuffing
+Raw bar
+Oysters on the half shell
+Chargrilled oysters
+Oysters Bienville
+Crab boil
+Crab feast
+Steamed crabs
+Maryland crab cakes
+She-crab soup
+Crab imperial
+Crab dip
+Crab Louie
+Crab bisque
+Deviled crab
+Crab claws
+Crab fingers
+Crawfish pie
+Crawfish tails
+Boudin with crawfish
+Shrimp creole
+Shrimp etouffee
+Shrimp po boy
+Catfish po boy
+Fried shrimp
+Butterfly shrimp
+Peel and eat shrimp
+Boiled shrimp
+Grilled shrimp
+Shrimp skewers
+Garlic shrimp
+Gambas al ajillo
+Gambas a la plancha
+Camarones
+Camarones a la diabla
+Shrimp ceviche
+Coctel de camarones
+Campechana
+Pescado zarandeado
+Pescado a la talla
+Huachinango a la veracruzana
+Tacos gobernador
+Aguachile verde
+Tostada de atún
+Pulpo zarandeado
+Caldo de camarón
+Sopa de mariscos
+Caldo siete mares
+Vuelve a la vida
+Callo de hacha
+Chocolata clam
+Machaca de camarón
+Leche de tigre
+Jalea
+Chicharrón de pescado
+Arroz con mariscos
+Parihuela
+Chupe de camarones
+Sudado de pescado
+Causa
+Pulpo al olivo
+Erizo
+Locos
+Machas
+Machas a la parmesana
+Picorocos
+Choros
+Cholgas
+Piure
+Centolla
+Jaiba
+Chupe de jaiba
+Paila marina
+Curanto
+Caldillo de congrio
+Merluza austral
+Pejerrey
+Encocado
+Encebollado
+Viche
+Sango de camarón
+Pargo frito
+Mojarra frita
+Bocachico
+Bagre
+Sierra
+Cazuela de mariscos
+Arroz con camarones
+Sancocho de pescado
+Fried snapper
+Escovitch fish
+Brown stew fish
+Saltfish fritters
+Stamp and go
+Accra
+Salt fish buljol|buljol
+Flying fish and cou-cou
+Conch salad
+Cracked conch
+Conch chowder
+Lambi
+Bake and shark
+Solomon gundy
+Run down
+Fish tea
+Callaloo with crab
+Crab and dumplings
+Sea moss
+Hogfish
+Yellowtail jack
+Grey triggerfish
+Swordfish kebab
+Fish kebab
+Balık ekmek
+Hamsi
+Hamsi tava
+Lüfer
+Palamut
+Levrek
+Çipura
+Barbunya
+Midye dolma
+Stuffed mussels
+Midye tava
+Kalamar tava
+Ahtapot
+Lakerda
+Tarama
+Fish plaki
+Psari plaki
+Bakaliaros skordalia
+Marides
+Gavros
+Kakavia
+Garides saganaki
+Shrimp saganaki
+Htapodi
+Kalamarakia
+Lavraki
+Tsipoura
+Barbounia
+Sardeles
+Sayadieh
+Samke harra
+Samak mashwi
+Fish tagine
+Chermoula fish
+Mhancha
+Brik with tuna
+Tuna brik
+Fish couscous
+Kousksi bil hout
+Fesikh
+Ringa
+Thieboudienne
+Thieb
+Yassa fish
+Poisson braisé
+Grilled tilapia
+Kapenta
+Dagaa
+Omena
+Chambo
+Kampango
+Usipa
+Smoked fish
+Bonga fish
+Stockfish soup
+Okporoko
+Banga soup with fish
+Catfish pepper soup
+Point and kill
+Fish roll
+Kenkey and fish
+Tilapia and banku
+Snoek
+Smoked snoek
+Pickled fish South African
+Cape Malay pickled fish
+Yellowtail braai
+Geelbek
+Kabeljou
+Red roman
+Panga
+Musselcracker
+Galjoen
+Steenbras
+Cape bream
+Calamari steak
+Calamari rings
+Grilled calamari
+Peri-peri prawns
+Prawn rissoles
+Matapa
+Caril de caranguejo
+Lagosta
+Camarão
+Mozambique prawns
+Prawn kebabs
+Lobster curry
+Crab masala
+Octopus curry

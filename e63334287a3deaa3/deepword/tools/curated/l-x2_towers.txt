@@ -749,3 +749,764 @@ Nakatomi Plaza|fox plaza
 Al Habtoor City
 Damac Heights
 Sky Gardens Dubai
+Victoria Tower (Palace of Westminster)
+Nelson's Column
+Duke of York Column
+Canary Wharf
+One Churchill Place
+10 Upper Bank Street
+40 Bank Street
+1 Undershaft
+100 Bishopsgate
+6 Bishopsgate
+Willis Building
+Broadgate Tower
+Principal Tower
+Atlas Building
+The Stage
+Shoreditch Tower
+Vauxhall Tower|St George Wharf Tower
+Battersea Power Station chimneys
+Centre Point London
+Euston Tower
+Portland House
+Guy's Tower
+Shell Centre
+King's Reach Tower|South Bank Tower
+Southwark Towers
+Empress State Building
+Balfron Tower
+Alexandra Palace transmitter
+NLA Tower|Croydon NLA Tower
+No 1 Croydon|Threepenny Bit building
+Saffron Square
+Ten Degrees Croydon
+Wardian London
+One Park Drive
+Arena Tower
+Pan Peninsula
+Hoola
+City Pride
+Dollar Bay
+Manhattan Loft Gardens
+Stratford Halo
+One The Elephant
+Deansgate Square
+Owen Street towers
+Axis Tower
+City Tower Manchester
+Sunlight House
+Manchester Town Hall clock tower
+West Tower Liverpool
+Liverpool Cathedral tower
+Beetham Tower Liverpool
+Unity Building
+Alpha Tower
+The Cube Birmingham
+103 Colmore Row
+Joseph Chamberlain Memorial Clock Tower|Old Joe
+Rotunda Birmingham
+Bridgewater Place
+Sky Plaza Leeds
+Altus House
+Cobalt Tower|Cobalt Tower Leeds
+St James's Tower Sheffield
+Arts Tower Sheffield
+Velocity Tower
+Cabot Tower
+Hamilton Monument
+Red Road flats
+Glasgow University tower
+Nelson Monument|Nelson Monument Edinburgh
+Calton Hill Observatory
+Balmoral Hotel clock tower
+Obel Tower
+Grand Central Hotel Belfast
+Cardiff Castle clock tower
+Capital Tower Cardiff
+Meridian Quay|Meridian Quay Swansea
+Emley Moor transmitter
+Belmont transmitter
+Mendip transmitter
+Sutton Coldfield transmitter
+Stockport Pyramid
+Coventry Cathedral spire
+Durham Cathedral tower
+York Minster
+Ely Cathedral tower
+Norwich Cathedral spire
+Chichester Cathedral spire
+Boston Stump
+Louth spire
+Canterbury Cathedral Bell Harry tower
+Glastonbury Tor tower|St Michael's Tower
+Leith Hill Tower
+Broadway Tower
+Severndroog Castle
+Freston Tower
+Jubilee Tower
+Darwen Tower
+Peel Monument
+Rivington Pike
+Ashton Memorial
+Hoad Monument
+Moscow Kremlin towers
+Borovitskaya Tower
+Nikolskaya Tower
+Troitskaya Tower
+Vodovzvodnaya Tower
+Sukharev Tower
+Menshikov Tower
+Admiralty building spire
+Leader Tower
+Saint Petersburg TV Tower
+Yekaterinburg Iset Tower
+Vysotsky skyscraper
+Kazan Söyembikä Tower
+Kul Sharif minarets
+Grozny City Towers
+Akhmat Tower
+Novosibirsk TV tower
+Vladivostok TV tower
+Kyiv Pechersk Lavra bell tower
+Gulliver Kyiv
+Klovsky Descent 7A
+Lviv Town Hall tower
+Vilnius Gediminas Tower
+Europa Tower Vilnius
+Swedbank tower Riga
+Riga Latvian Academy of Sciences
+St Peter's Church Riga
+Tallinn Town Hall
+Tall Hermann
+St Olaf's Church Tallinn
+Fat Margaret
+Helsinki Cathedral
+Helsinki Olympic Stadium tower
+Kista Science Tower
+Gothenburg Gothia Towers
+Oslo Rådhus
+Mjøstårnet|Mjostarnet
+Trondheim Tyholt Tower
+Church of Our Saviour Copenhagen
+Christiansborg Palace tower
+Bella Sky
+Copenhagen Towers
+Aalborg Tower
+Smáratorg Tower
+Poolbeg chimneys|Dublin Poolbeg chimneys
+Poolbeg Towers
+Capital Dock Dublin
+Elysian Cork
+Round Tower of Glendalough
+Ardmore Round Tower
+Cashel Round Tower
+Kilkenny Round Tower
+Jameson Smithfield Chimney
+Fastnet Lighthouse
+Eddystone Lighthouse
+Bell Rock Lighthouse
+Smeaton's Tower
+Beachy Head Lighthouse
+Les Éclaireurs Lighthouse
+Cordouan Lighthouse
+Phare du Créac'h
+Tour CB21
+Tour Égée
+Tour Initiale
+Tour EDF
+Tour Carpe Diem
+Tour D2
+Tour Saint-Gobain
+Tour Défense 2000
+Tour Europlaza
+Tour Gan
+Tour Ariane
+Tour Franklin
+Tour Manhattan
+Tour Pacific
+Tour Sequana
+Tour Jean sans Peur
+Tour de Montlhéry
+Tour Clovis
+Notre-Dame towers
+Sainte-Chapelle spire
+Tour Mirabeau
+Tour Super-Italie
+Tour To-Lyon
+Fourvière metallic tower
+Tour Lu
+Tour CMA CGM
+La Marseillaise tower
+Tour Méditerranée
+Tour Lilleurope
+Tour de Constance
+Tour Magne
+Tour de la Chaîne
+Tour Saint-Nicolas
+Tour de Crest
+Tour Tanguy
+Strasbourg Cathedral spire
+Tour Pey-Berland
+Tour Perret Amiens
+Tour Perret Grenoble
+Tours de La Rochelle
+Tour de l'Horloge
+Beffroi d'Arras
+Lille Belfry
+Calais Town Hall belfry
+Rouen Cathedral spire
+Chartres Cathedral spires
+Torre Guinigi
+Torre dell'Orologio Venice
+Torre di Arnolfo|Palazzo Vecchio tower
+Torre Civica
+Torre del Popolo
+Torre Branca
+Torre Allianz
+Torre Generali
+Torre Libeskind
+Torre Hadid
+Torre Galfa
+Torre Breda
+Torre Solaria
+Torre Littoria
+Torre Piemonte
+Grattacielo della Regione Piemonte
+Torre Eurosky
+Torre Europarco
+Torre Telecom Italia Rome
+Torre delle Milizie
+Torre dei Conti
+Torre Mattei
+Torre Rognosa
+Trajan's Column
+Column of Marcus Aurelius
+Lighthouse of Genoa|Lanterna di Genova
+Torre del Moro
+Ghirlandina
+Torrazzo of Cremona
+Torre dei Lamberti
+Torre Vasco da Gama
+Amoreiras Towers
+Torres de Lisboa
+Torre Caja|Torre Caja Madrid|Torre Cepsa
+Torre Emperador Castellana
+Torre Puerta Europa|Gate of Europe
+Edificio Metrópolis
+Edificio Telefónica
+Torre Diagonal Zero Zero
+Sagrada Família
+Torre BBK
+Torre de los Lujanes
+Torre de la Calahorra
+Montjuïc Communications Tower|Torre Calatrava
+Torre Mare Nostrum
+Torre Lugano
+Neguri Gane
+Taunusturm
+Silberturm
+Skyper
+Westendturm
+Trianon Frankfurt
+Galileo Frankfurt
+Japan Center Frankfurt
+Marienturm
+Grand Tower Frankfurt
+One Forty West
+Four Frankfurt
+Kaiser Wilhelm Memorial Church
+Treptowers
+Park Inn by Radisson Berlin Alexanderplatz
+Estrel Tower
+Upper West
+Zoofenster
+Kollhoff Tower
+Bahntower
+Steglitzer Kreisel
+Victory Column|Berlin Victory Column|Siegessäule
+Rotes Rathaus tower
+Frauenkirche Munich towers
+Munich Town Hall tower
+Hypo-Haus
+BMW Headquarters|BMW Four-Cylinder
+Elbphilharmonie
+Tanzende Türme|Dancing Towers
+Hamburg Rathaus tower
+St Nikolai Hamburg
+Stadttor Düsseldorf
+Kranhaus
+Langer Eugen
+Stuttgart Hauptbahnhof tower
+Freiburg Minster
+Regensburg Cathedral
+Hausmannsturm
+City-Hochhaus|Leipzig City-Hochhaus|Panorama Tower Leipzig
+Völkerschlachtdenkmal
+Kyffhäuser Monument
+U-Tower|Dortmund U-Tower
+Florianturm
+Essen RWE Tower
+Evonik tower
+Hanover Telemax
+Nord LB building
+Bremen Weser Tower
+DC Tower 2
+Ares Tower
+Uniqa Tower
+Florido Tower
+Andromeda Tower
+Vienna International Centre
+Flak towers
+Graz Clock Tower|Uhrturm Graz
+Innsbruck Stadtturm
+Fraumünster
+St Peter Zurich clock
+Roche Bau 2
+Basel Minster
+St Pierre Cathedral|Geneva St Pierre Cathedral
+Tour du Lignon
+Mobimo Tower
+Zalmhaven Tower
+Delftse Poort
+Montevideo Rotterdam
+New Orleans Rotterdam
+Hoftoren
+De Kroon
+Het Strijkijzer
+Westerkerk tower|Amsterdam Westerkerk tower
+Valley Amsterdam
+Munttoren
+Schreierstoren
+Montelbaanstoren
+Martinitoren Groningen
+Finance Tower Brussels
+North Galaxy Towers
+World Trade Center Brussels
+Proximus Towers
+Book Tower|Ghent Book Tower|Boekentoren
+Antwerp Cathedral spire
+Boerentoren|KBC Tower
+Mechelen St Rumbold's Tower
+Luxembourg Kirchberg towers
+Tour Alcide de Gasperi
+Tour Odéon|Monaco Tour Odéon|Odeon Tower
+Warsaw Trade Tower
+InterContinental Warsaw
+Rondo 1
+Q22
+Generation Park Y
+Skyliner Warsaw
+Cosmopolitan Twarda
+Unity Tower|Unity Tower Kraków
+Wawel Cathedral tower
+St Mary's Basilica Kraków
+Gdańsk St Mary's Church
+Olivia Star
+Prague Old Town Hall
+St Vitus Cathedral|Prague Castle St Vitus
+Powder Tower
+Charles Bridge towers
+AZ Tower|AZ Tower Brno
+Eurovea Tower
+Nivy Tower
+Ušće Tower
+Sljeme TV Tower
+Zagrepčanka
+Ljubljana Nebotičnik
+Ljubljana Castle tower
+Sarajevo Avaz Twist Tower
+Bosmal City Center
+Skopje Millennium Cross
+Skopje Macedonia Square
+Tirana Plaza|4ever Green Tower
+Tirana Skanderbeg Tower
+Floreasca City Center
+Casa Presei Libere
+Turnul Sfatului
+Clock Tower Sighișoara
+Black Tower Brașov
+Sofia Capital Fort
+Sofia Millennium Center
+Plovdiv TV tower
+OTE Tower
+Limassol Del Mar
+One Limassol
+Trilogy Limassol
+Mercury Tower|Valletta Mercury Tower
+Portomaso Business Tower
+Skyland Istanbul towers
+Ağaoğlu Maslak 1453
+Beyazıt Tower
+Hilton Istanbul Bomonti
+Haifa Sail Tower
+Haifa University Eshkol Tower
+Azrieli Round Tower
+Azrieli Triangle Tower
+Azrieli Square Tower
+ToHa Tel Aviv
+Midtown Tel Aviv
+Alon Towers
+Jerusalem YMCA tower
+Ramat Gan Diamond Exchange
+City Gate Ramat Gan
+Gindi TLV
+Jordan Gate Towers
+Amman Rotana
+Sama Beirut|Beirut Sama Beirut
+Beirut Murr Tower
+Riyadh Water Tower
+Jeddah Islamic Development Bank
+Lusail Katara Towers
+Al Bidda Tower
+Bahrain Financial Harbour
+Manama United Tower
+Address Sky View
+Address Boulevard
+Damac Towers by Paramount
+Damac Residenze
+Burj Vista
+Burj Royale
+Opera Grand
+Vida Residences
+Burj Crown
+One Za'abeel
+Uptown Tower Dubai
+ICD Brookfield Place|ICD Brookfield Place Dubai
+Dubai World Trade Centre
+Fairmont Dubai
+Rolex Tower
+21st Century Tower
+Millennium Tower Dubai
+Chelsea Tower Dubai
+Al Yaqoub Tower
+Ahmed Abdul Rahim Al Attar Tower
+Le Rêve|Le Rêve Dubai
+Trident Grand Residence
+Atlantis The Royal
+Atlantis The Palm
+The Landmark Abu Dhabi
+Al Bahar Towers
+ADNOC Headquarters
+Sun and Sky Towers
+Gate Towers Abu Dhabi
+Karachi Ocean Tower
+Arfa Software Technology Park|Lahore Arfa Software Technology Park
+Faisal Mosque minarets
+Badshahi Mosque minarets
+Lodha Park
+Lodha World Towers
+Omkar 1973
+Indiabulls Sky
+Planet Godrej
+Ashok Towers
+Three Sixty West
+Kohinoor Square
+Bombay Stock Exchange tower|Phiroze Jeejeebhoy Towers
+Air India Building
+Supertech Twin Towers|Noida Supertech Twin Towers
+Chandni Chowk clock tower
+Chennai LIC Building
+Bangalore UB City
+Chand Minar
+Kirti Stambha
+Thanjavur Brihadeeswarar Temple tower
+Meenakshi Temple gopurams
+Dhaka Bangladesh Bank Building
+City Centre Dhaka
+Colombo One Galle Face
+Menara Public Bank 2
+Menara Citibank
+Menara Hap Seng
+Vista Tower Kuala Lumpur
+OUB Centre
+Marina Bay Financial Centre
+Asia Square
+Ocean Financial Centre
+Wallich Residence
+Marina One
+South Beach Singapore
+Treasury Tower
+Indonesia 1 Tower
+One Bangkok
+Bangkok Empire Tower
+Saigon Times Square
+Vattanac Capital|Phnom Penh Vattanac Capital
+Morgan Tower Phnom Penh
+Petron Megaplaza
+Shang Salcedo Place
+Taipei Nan Shan Plaza
+Highcliff
+The Arch Hong Kong
+Sorrento Hong Kong
+Harbourside Hong Kong
+The Masterpiece Hong Kong
+Chater House
+Citibank Plaza
+AIA Central
+Hysan Place
+Times Square Hong Kong
+Langham Place
+One Island East
+Shanghai IFC
+Shanghai Plaza 66
+Tomorrow Square|Shanghai Tomorrow Square
+White Magnolia|Shanghai White Magnolia
+Wheelock Square tower|Shanghai Wheelock Square tower
+Hongkou Plaza|Shanghai Hongkou Plaza
+Shanghai Customs House
+Peace Hotel|Shanghai Peace Hotel
+Longhua Pagoda
+Jing'an Kerry Centre
+Yintai Centre|Beijing Yintai Centre
+China World Tower|Beijing China World Tower
+Beijing Fortune Plaza
+Beijing Bell Tower
+Wangjing SOHO|Beijing Wangjing SOHO
+Forbidden City corner towers|Beijing Forbidden City corner towers
+Bay Innovation Tower|Shenzhen Bay Innovation Tower
+Diwang Building|Shenzhen Diwang Building
+Shenzhen Sea World tower
+Guangzhou Circle Building
+Zhujiang New Town|Guangzhou Zhujiang New Town
+Tianjin Radio and TV Tower
+Tianjin World Financial Center
+Changsha Sky City
+Gate of the Orient|Suzhou Gate of the Orient
+Tiger Hill Pagoda|Suzhou Tiger Hill Pagoda|Huqiu Tower
+Dragon Tower|Harbin Dragon Tower
+Haitian Center|Qingdao Haitian Center
+Logan Century|Nanning Logan Century
+Spring City 66|Kunming Spring City 66
+Guiyang International Financial Center
+Zhengzhou Greenland Plaza
+Erqi Memorial Tower|Zhengzhou Erqi Memorial Tower
+Greenland Puli Center|Jinan Greenland Puli Center
+Taiyuan Shuangta Temple
+Yingxian Wooden Pagoda|Sakyamuni Pagoda
+Songyue Pagoda
+Seoul Tower Palace
+Seoul Jongno Tower
+Seoul Gangnam Finance Center
+Busan Haeundae I'Park
+Busan Doosan Weve the Zenith
+Incheon Posco Tower Songdo
+Shinjuku Sumitomo Building
+Shinjuku NS Building
+Shinjuku Center Building
+Keio Plaza Hotel
+Shibuya Scramble Square
+Shibuya Hikarie
+Shibuya Stream
+Marunouchi Building
+Shin-Marunouchi Building
+JP Tower
+Kasumigaseki Building
+St Luke's Tower
+Fuji TV Building
+WTC Cosmo Tower|Osaka WTC Cosmo Tower
+Rinku Gate Tower|Osaka Rinku Gate Tower
+Nagoya JR Central Towers
+Nagoya Midland Square
+Sapporo JR Tower
+Beppu Tower
+Chiba Port Tower
+Toji Pagoda
+Horyu-ji Pagoda
+Yasaka Pagoda
+Kofuku-ji Pagoda
+Sydney One Central Park
+Sydney Aurora Place
+Sydney Citigroup Centre
+Sydney World Tower
+Sydney Meriton Tower
+Melbourne 120 Collins
+Melbourne 101 Collins
+Melbourne Collins Arch
+Melbourne Arts Centre spire
+Melbourne Square
+West Side Place
+Brisbane Aurora Tower
+Brisbane Soleil
+Brisbane City Hall clock tower
+Gold Coast Soul
+Circle on Cavill|Gold Coast Circle on Cavill
+Gold Coast Jewel
+Perth Brookfield Place
+Perth BHP Tower|Bankwest Tower
+Perth QV1
+Adelaide Westpac House
+Adelaide Frome Central Tower
+Canberra Carillon
+Hobart Wrest Point
+Auckland Pacifica
+Auckland Seascape
+Auckland Commercial Bay
+Toronto Commerce Court West
+Toronto Bay Adelaide Centre
+Aura at College Park|Toronto Aura at College Park
+Toronto Shangri-La
+Toronto Ritz-Carlton
+Toronto Four Seasons
+Toronto L Tower
+Toronto Massey Tower
+Toronto The One
+Toronto Old City Hall
+Toronto City Hall
+Toronto Flatiron|Gooderham Building
+Toronto Royal York
+Montreal Tour CIBC
+Montreal Maison Manuvie
+Montreal Tour Deloitte
+Montreal Tour Victoria
+Château Frontenac|Quebec Château Frontenac
+Édifice Marie-Guyart|Quebec Édifice Marie-Guyart
+Place de Ville|Ottawa Place de Ville
+Suncor Energy Centre|Calgary Suncor Energy Centre
+Calgary Eighth Avenue Place
+Calgary Bankers Hall
+Edmonton JW Marriott
+Edmonton Epcor Tower
+Vancouver Harbour Centre
+Vancouver Trump International
+Vancouver Marine Building
+Vancouver Sun Tower
+Vancouver Burrard Place
+Vancouver Stack
+Winnipeg 201 Portage
+Winnipeg Richardson Building
+Halifax Fenwick Tower
+Halifax Purdy's Wharf
+Regina Hill Centre
+Saskatoon Delta Bessborough
+Pennzoil Place
+Enterprise Plaza
+191 Peachtree Tower
+Georgia-Pacific Tower
+Miami Tower
+One Thousand Museum
+Brickell Flatiron
+Una Residences
+Okan Tower
+Rivergate Tower|Beer Can building
+Hard Rock Guitar Hotel
+Vehicle Assembly Building
+Huntington Center
+200 Public Square
+Salesforce Tower Indianapolis
+OneAmerica Tower
+Indiana War Memorial
+Soldiers' and Sailors' Monument
+Cityplace Tower
+Thanksgiving Tower
+Austin Proper
+Sixth and Guadalupe
+Texas Capitol
+Tower Life Building
+Kansas City Power and Light Building
+Wainwright Building
+One AT&T Center
+Hudson's Detroit
+One Detroit Center
+BNY Mellon Center
+Two Liberty Place
+Mellon Bank Center
+Bromo-Seltzer Tower
+Legg Mason Tower
+Transamerica Tower Baltimore
+Washington National Cathedral
+Old Post Office Tower
+Custom House Tower
+Old North Church
+Millennium Tower Boston
+One Dalton
+Winthrop Center
+Federal Reserve Bank of Boston Building
+Travelers Tower
+Superman Building|Industrial National Bank Building
+Erastus Corning Tower
+Buffalo City Hall
+Seneca One
+Xerox Tower
+Four Seasons Nashville
+400 West Market
+Wells Fargo Tower Birmingham
+Four Seasons New Orleans
+First National Bank Tower
+801 Grand
+Daniels and Fisher Tower
+Albuquerque Plaza
+Ferry Building clock tower
+Oakland Tribune Tower
+Big Pink|US Bancorp Tower
+Wells Fargo Center Portland
+Aloha Tower
+First Hawaiian Center
+ConocoPhillips Building
+Hoover Tower
+Sather Tower|Campanile Berkeley
+Harkness Tower
+Beaumont Tower
+McGraw Tower
+UT Tower|Main Building University of Texas
+Rockefeller Chapel
+Riverside Church tower
+Cathedral of St John the Divine
+St Patrick's Cathedral spires
+Trinity Church New York
+Twin Towers|World Trade Center towers|Original World Trade Center
+North Tower
+South Tower
+Bankers Trust Building
+American Surety Building
+Manhattan Life Insurance Building
+New York World Building
+Tribune Building New York
+30 Rockefeller Plaza|GE Building|Comcast Building
+Worldwide Plaza
+CitySpire
+Carnegie Hall Tower
+Metropolitan Tower
+Museum Tower
+Olympic Tower New York
+Trump Parc
+Time Warner Center|Deutsche Bank Center
+Torre Ejecutiva Pemex
+World Trade Center Mexico City
+Torre Insignia
+Torre Altus
+Torre Chapultepec Uno
+Torre Mítikah
+Torre Ciudadana
+Torre Cuarzo
+Torre Virreyes
+Torre Manacar
+Torre Ocampo
+Torre Rise
+Torre Atrio
+Edificio Inteligente EPM
+Parque Central Complex|Torres de Parque Central
+Torre Las Américas
+Torre del Reloj Cartagena
+Yoo Panama
+The Point Panama
+Grand Bay Tower
+Torres del Parque
+Edificio Kavanagh
+Torre Monumental|Torre de los Ingleses
+Palacio Barolo|Edificio Barolo
+Mirante do Vale
+One Tower Balneário Camboriú
+Infinity Coast
+Brasília TV Tower|Torre de TV de Brasília
+Brasília National Congress towers
+Edificio A Noite
+Rio Sul Center
+Ventura Corporate Towers
+Torre Almirante
+Edificio FOCSA
+Hotel Habana Libre
+José Martí Memorial
+Torre Interbank
+Torre Británica
+Centro Financiero Confinanzas|Torre de David Caracas

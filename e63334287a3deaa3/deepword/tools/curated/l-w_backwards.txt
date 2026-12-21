@@ -366,6 +366,7 @@ wan|wans
 wat|wats
 wot|wots
 # ---- end of the folded forms
+Lager
 
 [drop]
 # two slurs the word list carries

@@ -759,8 +759,6 @@ Anago nigiri
 Eel sauce roll
 Unagi roll
 Anago roll
-Uni roll
-Ikura roll
 Toro roll
 Otoro nigiri
 Chutoro nigiri
@@ -843,8 +841,6 @@ Tartare roll
 Negitoro don
 Tuna salad roll
 Salmon salad roll
-Masago roll
-Tobiko roll
 Ikura sashimi
 Sushi sampler
 Conveyor belt sushi|kaiten sushi
@@ -1049,3 +1045,778 @@ Magic roll
 Wonder roll
 Mystery roll
 Secret roll
+Salmon gunkan
+Salmon temaki
+Salmon aburi nigiri
+Tuna roll
+Tuna gunkan
+Tuna temaki
+Tuna aburi nigiri
+Yellowtail gunkan
+Yellowtail maki
+Yellowtail temaki
+Yellowtail aburi nigiri
+Hamachi hand roll
+Hamachi gunkan
+Hamachi maki
+Hamachi temaki
+Hamachi sashimi
+Hamachi aburi nigiri
+Eel nigiri
+Eel gunkan
+Eel maki
+Eel temaki
+Eel sashimi
+Eel aburi nigiri
+Unagi hand roll
+Unagi gunkan
+Unagi temaki
+Unagi sashimi
+Unagi aburi nigiri
+Anago hand roll
+Anago gunkan
+Anago maki
+Anago temaki
+Anago sashimi
+Anago aburi nigiri
+Scallop gunkan
+Scallop maki
+Scallop temaki
+Scallop aburi nigiri
+Shrimp hand roll
+Shrimp gunkan
+Shrimp maki
+Shrimp temaki
+Shrimp sashimi
+Shrimp aburi nigiri
+Squid hand roll
+Squid gunkan
+Squid maki
+Squid temaki
+Squid sashimi
+Squid aburi nigiri
+Octopus roll
+Octopus hand roll
+Octopus gunkan
+Octopus maki
+Octopus temaki
+Octopus aburi nigiri
+Mackerel roll
+Mackerel hand roll
+Mackerel gunkan
+Mackerel maki
+Mackerel temaki
+Mackerel sashimi
+Mackerel aburi nigiri
+Red snapper roll
+Red snapper hand roll
+Red snapper gunkan
+Red snapper maki
+Red snapper temaki
+Red snapper sashimi
+Red snapper aburi nigiri
+Sea bream nigiri
+Sea bream roll
+Sea bream hand roll
+Sea bream gunkan
+Sea bream maki
+Sea bream temaki
+Sea bream sashimi
+Sea bream aburi nigiri
+Halibut nigiri
+Halibut roll
+Halibut hand roll
+Halibut gunkan
+Halibut maki
+Halibut temaki
+Halibut sashimi
+Halibut aburi nigiri
+Flounder nigiri
+Flounder roll
+Flounder hand roll
+Flounder gunkan
+Flounder maki
+Flounder temaki
+Flounder sashimi
+Flounder aburi nigiri
+Fluke nigiri
+Fluke roll
+Fluke hand roll
+Fluke gunkan
+Fluke maki
+Fluke temaki
+Fluke sashimi
+Fluke aburi nigiri
+Sea bass nigiri
+Sea bass roll
+Sea bass hand roll
+Sea bass gunkan
+Sea bass maki
+Sea bass temaki
+Sea bass sashimi
+Sea bass aburi nigiri
+Albacore nigiri
+Albacore roll
+Albacore hand roll
+Albacore gunkan
+Albacore maki
+Albacore temaki
+Albacore sashimi
+Albacore aburi nigiri
+Bluefin tuna nigiri
+Bluefin tuna roll
+Bluefin tuna hand roll
+Bluefin tuna gunkan
+Bluefin tuna maki
+Bluefin tuna temaki
+Bluefin tuna sashimi
+Bluefin tuna aburi nigiri
+Toro nigiri
+Toro maki
+Toro temaki
+Toro sashimi
+Toro aburi nigiri
+Snow crab nigiri
+Snow crab hand roll
+Snow crab gunkan
+Snow crab maki
+Snow crab temaki
+Snow crab sashimi
+Snow crab aburi nigiri
+King crab nigiri
+King crab hand roll
+King crab gunkan
+King crab maki
+King crab temaki
+King crab sashimi
+King crab aburi nigiri
+Crab gunkan
+Crab maki
+Crab temaki
+Crab sashimi
+Crab aburi nigiri
+Lobster hand roll
+Lobster gunkan
+Lobster maki
+Lobster temaki
+Lobster sashimi
+Lobster aburi nigiri
+Sweet shrimp roll
+Sweet shrimp hand roll
+Sweet shrimp gunkan
+Sweet shrimp maki
+Sweet shrimp temaki
+Sweet shrimp sashimi
+Sweet shrimp aburi nigiri
+Salmon belly nigiri
+Salmon belly roll
+Salmon belly hand roll
+Salmon belly gunkan
+Salmon belly maki
+Salmon belly temaki
+Salmon belly sashimi
+Salmon belly aburi nigiri
+Tuna belly nigiri
+Tuna belly roll
+Tuna belly hand roll
+Tuna belly gunkan
+Tuna belly maki
+Tuna belly temaki
+Tuna belly sashimi
+Tuna belly aburi nigiri
+Amberjack nigiri
+Amberjack roll
+Amberjack hand roll
+Amberjack gunkan
+Amberjack maki
+Amberjack temaki
+Amberjack sashimi
+Amberjack aburi nigiri
+Striped jack nigiri
+Striped jack roll
+Striped jack hand roll
+Striped jack gunkan
+Striped jack maki
+Striped jack temaki
+Striped jack sashimi
+Striped jack aburi nigiri
+Horse mackerel nigiri
+Horse mackerel roll
+Horse mackerel hand roll
+Horse mackerel gunkan
+Horse mackerel maki
+Horse mackerel temaki
+Horse mackerel sashimi
+Horse mackerel aburi nigiri
+Sardine roll
+Sardine hand roll
+Sardine gunkan
+Sardine maki
+Sardine temaki
+Sardine sashimi
+Sardine aburi nigiri
+Spanish mackerel nigiri
+Spanish mackerel roll
+Spanish mackerel hand roll
+Spanish mackerel gunkan
+Spanish mackerel maki
+Spanish mackerel temaki
+Spanish mackerel sashimi
+Spanish mackerel aburi nigiri
+Gizzard shad nigiri
+Gizzard shad roll
+Gizzard shad hand roll
+Gizzard shad temaki
+Gizzard shad sashimi
+Surf clam nigiri
+Surf clam roll
+Surf clam hand roll
+Surf clam temaki
+Surf clam sashimi
+Ark shell nigiri
+Ark shell roll
+Ark shell hand roll
+Ark shell temaki
+Ark shell sashimi
+Geoduck roll
+Geoduck hand roll
+Geoduck temaki
+Geoduck sashimi
+Abalone roll
+Abalone hand roll
+Abalone temaki
+Abalone sashimi
+Sea urchin hand roll
+Sea urchin gunkan
+Sea urchin temaki
+Sea urchin sashimi
+Salmon roe hand roll
+Salmon roe gunkan
+Salmon roe temaki
+Salmon roe sashimi
+Flying fish roe nigiri
+Flying fish roe hand roll
+Flying fish roe gunkan
+Flying fish roe temaki
+Smelt roe nigiri
+Smelt roe hand roll
+Smelt roe gunkan
+Smelt roe temaki
+Cod milt nigiri
+Cod milt gunkan
+Monkfish liver nigiri
+Monkfish liver gunkan
+Monkfish liver sashimi
+Bonito roll
+Bonito hand roll
+Bonito gunkan
+Bonito maki
+Bonito temaki
+Bonito sashimi
+Bonito aburi nigiri
+Skipjack nigiri
+Skipjack roll
+Skipjack hand roll
+Skipjack gunkan
+Skipjack maki
+Skipjack temaki
+Skipjack sashimi
+Skipjack aburi nigiri
+Saury nigiri
+Saury roll
+Saury hand roll
+Saury gunkan
+Saury maki
+Saury temaki
+Saury sashimi
+Saury aburi nigiri
+Black cod nigiri
+Black cod roll
+Black cod hand roll
+Black cod gunkan
+Black cod maki
+Black cod temaki
+Black cod sashimi
+Black cod aburi nigiri
+Escolar roll
+Escolar hand roll
+Escolar gunkan
+Escolar maki
+Escolar temaki
+Escolar sashimi
+Escolar aburi nigiri
+Arctic char nigiri
+Arctic char roll
+Arctic char hand roll
+Arctic char gunkan
+Arctic char maki
+Arctic char temaki
+Arctic char sashimi
+Arctic char aburi nigiri
+Trout nigiri
+Trout roll
+Trout hand roll
+Trout gunkan
+Trout maki
+Trout temaki
+Trout sashimi
+Trout aburi nigiri
+Ocean trout nigiri
+Ocean trout roll
+Ocean trout hand roll
+Ocean trout gunkan
+Ocean trout maki
+Ocean trout temaki
+Ocean trout sashimi
+Ocean trout aburi nigiri
+Tilefish nigiri
+Tilefish roll
+Tilefish hand roll
+Tilefish gunkan
+Tilefish maki
+Tilefish temaki
+Tilefish sashimi
+Tilefish aburi nigiri
+Rockfish nigiri
+Rockfish roll
+Rockfish hand roll
+Rockfish gunkan
+Rockfish maki
+Rockfish temaki
+Rockfish sashimi
+Rockfish aburi nigiri
+Cuttlefish nigiri
+Cuttlefish roll
+Cuttlefish hand roll
+Cuttlefish gunkan
+Cuttlefish maki
+Cuttlefish temaki
+Cuttlefish sashimi
+Cuttlefish aburi nigiri
+Firefly squid nigiri
+Firefly squid roll
+Firefly squid hand roll
+Firefly squid gunkan
+Firefly squid temaki
+Firefly squid sashimi
+Mantis shrimp nigiri
+Mantis shrimp roll
+Mantis shrimp hand roll
+Mantis shrimp temaki
+Mantis shrimp sashimi
+Botan shrimp nigiri
+Botan shrimp roll
+Botan shrimp hand roll
+Botan shrimp gunkan
+Botan shrimp maki
+Botan shrimp temaki
+Botan shrimp sashimi
+Botan shrimp aburi nigiri
+Kuruma prawn nigiri
+Kuruma prawn roll
+Kuruma prawn hand roll
+Kuruma prawn gunkan
+Kuruma prawn maki
+Kuruma prawn temaki
+Kuruma prawn sashimi
+Kuruma prawn aburi nigiri
+Tiger shrimp nigiri
+Tiger shrimp roll
+Tiger shrimp hand roll
+Tiger shrimp gunkan
+Tiger shrimp maki
+Tiger shrimp temaki
+Tiger shrimp sashimi
+Tiger shrimp aburi nigiri
+Spot prawn roll
+Spot prawn hand roll
+Spot prawn gunkan
+Spot prawn maki
+Spot prawn temaki
+Spot prawn sashimi
+Spot prawn aburi nigiri
+Oyster roll
+Oyster hand roll
+Oyster temaki
+Oyster sashimi
+Cockle nigiri
+Cockle roll
+Cockle hand roll
+Cockle temaki
+Cockle sashimi
+Razor clam nigiri
+Razor clam roll
+Razor clam hand roll
+Razor clam temaki
+Razor clam sashimi
+Ark clam nigiri
+Ark clam roll
+Ark clam hand roll
+Ark clam temaki
+Ark clam sashimi
+Whelk nigiri
+Whelk roll
+Whelk hand roll
+Whelk temaki
+Whelk sashimi
+Turban shell nigiri
+Turban shell roll
+Turban shell hand roll
+Turban shell temaki
+Turban shell sashimi
+Sea cucumber nigiri
+Sea cucumber sashimi
+Sea cucumber aburi nigiri
+Herring nigiri
+Herring roll
+Herring hand roll
+Herring gunkan
+Herring maki
+Herring temaki
+Herring sashimi
+Herring aburi nigiri
+Herring roe nigiri
+Herring roe gunkan
+Barracuda nigiri
+Barracuda roll
+Barracuda hand roll
+Barracuda gunkan
+Barracuda maki
+Barracuda temaki
+Barracuda sashimi
+Barracuda aburi nigiri
+Sweetfish nigiri
+Sweetfish roll
+Sweetfish hand roll
+Sweetfish temaki
+Sweetfish sashimi
+Golden eye snapper nigiri
+Golden eye snapper roll
+Golden eye snapper hand roll
+Golden eye snapper gunkan
+Golden eye snapper maki
+Golden eye snapper temaki
+Golden eye snapper sashimi
+Golden eye snapper aburi nigiri
+Rosy seabass nigiri
+Rosy seabass roll
+Rosy seabass hand roll
+Rosy seabass gunkan
+Rosy seabass maki
+Rosy seabass temaki
+Rosy seabass sashimi
+Rosy seabass aburi nigiri
+Japanese whiting nigiri
+Japanese whiting roll
+Japanese whiting hand roll
+Japanese whiting gunkan
+Japanese whiting maki
+Japanese whiting temaki
+Japanese whiting sashimi
+Japanese whiting aburi nigiri
+Needlefish nigiri
+Needlefish roll
+Needlefish hand roll
+Needlefish temaki
+Needlefish sashimi
+Ribbonfish nigiri
+Ribbonfish roll
+Ribbonfish hand roll
+Ribbonfish temaki
+Ribbonfish sashimi
+Conger eel nigiri
+Conger eel roll
+Conger eel hand roll
+Conger eel gunkan
+Conger eel maki
+Conger eel temaki
+Conger eel sashimi
+Conger eel aburi nigiri
+Pike conger nigiri
+Pike conger roll
+Pike conger hand roll
+Pike conger temaki
+Pike conger sashimi
+Filefish nigiri
+Filefish roll
+Filefish hand roll
+Filefish temaki
+Filefish sashimi
+Grouper nigiri
+Grouper roll
+Grouper hand roll
+Grouper gunkan
+Grouper maki
+Grouper temaki
+Grouper sashimi
+Grouper aburi nigiri
+Sea robin nigiri
+Sea robin roll
+Sea robin hand roll
+Sea robin temaki
+Sea robin sashimi
+Mullet roe nigiri
+Mullet roe gunkan
+Mullet roe sashimi
+Karasumi nigiri
+Karasumi gunkan
+Karasumi sashimi
+Wagyu beef nigiri
+Wagyu beef roll
+Wagyu beef hand roll
+Wagyu beef temaki
+Wagyu beef aburi nigiri
+Seared salmon nigiri
+Seared salmon roll
+Seared salmon hand roll
+Seared salmon sashimi
+Seared tuna nigiri
+Seared tuna roll
+Seared tuna hand roll
+Seared tuna sashimi
+Seared scallop nigiri
+Seared scallop roll
+Seared scallop hand roll
+Seared scallop sashimi
+Torched salmon nigiri
+Torched salmon roll
+Torched salmon hand roll
+Torched salmon sashimi
+Torched scallop nigiri
+Torched scallop roll
+Torched scallop hand roll
+Torched scallop sashimi
+Torched eel nigiri
+Torched eel roll
+Torched eel hand roll
+Torched eel sashimi
+Spicy tuna gunkan
+Spicy tuna temaki
+Spicy salmon hand roll
+Spicy salmon gunkan
+Spicy salmon maki
+Spicy salmon temaki
+Spicy yellowtail hand roll
+Spicy yellowtail gunkan
+Spicy yellowtail maki
+Spicy yellowtail temaki
+Spicy scallop hand roll
+Spicy scallop gunkan
+Spicy scallop maki
+Spicy scallop temaki
+Spicy crab hand roll
+Spicy crab gunkan
+Spicy crab maki
+Spicy crab temaki
+Tamago nigiri
+Tamago hand roll
+Tamago temaki
+Inari nigiri
+Inari roll
+Inari hand roll
+Inari maki
+Inari temaki
+Avocado hand roll
+Avocado temaki
+Cucumber roll
+Cucumber hand roll
+Cucumber temaki
+Mango hand roll
+Mango maki
+Mango temaki
+Natto nigiri
+Natto hand roll
+Natto temaki
+Pickled plum nigiri
+Pickled plum roll
+Pickled plum hand roll
+Pickled plum maki
+Pickled plum temaki
+Shiitake hand roll
+Shiitake maki
+Shiitake temaki
+Eggplant roll
+Eggplant hand roll
+Eggplant maki
+Eggplant temaki
+Asparagus nigiri
+Asparagus hand roll
+Asparagus maki
+Asparagus temaki
+Takuan hand roll
+Takuan maki
+Takuan temaki
+Kanpyo hand roll
+Kanpyo temaki
+Oshinko roll
+Oshinko hand roll
+Oshinko temaki
+Kampachi nigiri
+Kampachi roll
+Kampachi hand roll
+Kampachi gunkan
+Kampachi maki
+Kampachi temaki
+Kampachi sashimi
+Kampachi aburi nigiri
+Madai nigiri
+Madai roll
+Madai hand roll
+Madai gunkan
+Madai maki
+Madai temaki
+Madai sashimi
+Madai aburi nigiri
+Hirame nigiri
+Hirame roll
+Hirame hand roll
+Hirame gunkan
+Hirame maki
+Hirame temaki
+Hirame sashimi
+Hirame aburi nigiri
+Shima aji nigiri
+Shima aji roll
+Shima aji hand roll
+Shima aji gunkan
+Shima aji maki
+Shima aji temaki
+Shima aji sashimi
+Shima aji aburi nigiri
+Kohada roll
+Kohada hand roll
+Kohada temaki
+Kohada sashimi
+Aji nigiri
+Aji roll
+Aji hand roll
+Aji gunkan
+Aji maki
+Aji temaki
+Aji sashimi
+Aji aburi nigiri
+Iwashi nigiri
+Iwashi roll
+Iwashi hand roll
+Iwashi gunkan
+Iwashi maki
+Iwashi temaki
+Iwashi sashimi
+Iwashi aburi nigiri
+Sanma nigiri
+Sanma roll
+Sanma hand roll
+Sanma gunkan
+Sanma maki
+Sanma temaki
+Sanma sashimi
+Sanma aburi nigiri
+Katsuo nigiri
+Katsuo roll
+Katsuo hand roll
+Katsuo gunkan
+Katsuo maki
+Katsuo temaki
+Katsuo sashimi
+Katsuo aburi nigiri
+Hotate roll
+Hotate hand roll
+Hotate gunkan
+Hotate maki
+Hotate temaki
+Hotate sashimi
+Hotate aburi nigiri
+Ika nigiri
+Ika roll
+Ika hand roll
+Ika gunkan
+Ika maki
+Ika temaki
+Ika sashimi
+Ika aburi nigiri
+Tako nigiri
+Tako roll
+Tako hand roll
+Tako gunkan
+Tako maki
+Tako temaki
+Tako sashimi
+Tako aburi nigiri
+Ebi roll
+Ebi hand roll
+Ebi gunkan
+Ebi maki
+Ebi temaki
+Ebi sashimi
+Ebi aburi nigiri
+Amaebi nigiri
+Amaebi roll
+Amaebi hand roll
+Amaebi gunkan
+Amaebi maki
+Amaebi temaki
+Amaebi sashimi
+Amaebi aburi nigiri
+Kani roll
+Kani hand roll
+Kani gunkan
+Kani maki
+Kani temaki
+Kani sashimi
+Kani aburi nigiri
+Uni nigiri
+Uni temaki
+Uni sashimi
+Ikura nigiri
+Ikura temaki
+Masago nigiri
+Masago hand roll
+Masago gunkan
+Masago temaki
+Tobiko nigiri
+Tobiko hand roll
+Tobiko temaki
+Saba nigiri
+Saba roll
+Saba hand roll
+Saba gunkan
+Saba maki
+Saba temaki
+Saba sashimi
+Saba aburi nigiri
+Maguro nigiri
+Maguro roll
+Maguro hand roll
+Maguro gunkan
+Maguro maki
+Maguro temaki
+Maguro sashimi
+Maguro aburi nigiri
+Sake roll
+Sake hand roll
+Sake gunkan
+Sake maki
+Sake temaki
+Sake sashimi
+Sake aburi nigiri
+Hamachi belly nigiri
+Hamachi belly roll
+Hamachi belly hand roll
+Hamachi belly temaki
+Hamachi belly sashimi
+Hamachi belly aburi nigiri
+Otoro roll
+Otoro hand roll
+Otoro temaki
+Otoro sashimi
+Otoro aburi nigiri
+Chutoro roll
+Chutoro hand roll
+Chutoro temaki
+Chutoro sashimi
+Chutoro aburi nigiri
+Negitoro nigiri
+Negitoro hand roll
+Negitoro maki
+Negitoro temaki
+Negitoro sashimi

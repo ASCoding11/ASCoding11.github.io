@@ -588,6 +588,508 @@ belev|belyov
 vyazemskiy|vyazemsky
 novosilikatnyy|novosilikatny
 nizhnesortymskiy|nizhnesortymsky
+Kurlovo
+Yukhnov
+Kirs
+Neya
+Shchuchye
+Vorsma
+Kargat
+Gornozavodsk
+Pokrovsk
+Verkhny Tagil|verkhniy tagil
+Verkhnyaya Tura
+Nizhniye Sergi|nizhnie sergi
+Sychyovka|sychevka
+Nogliki
+Tura
+Palana
+Ust-Kamchatsk
+Ust-Ordynsky
+Tazovsky
+Yar-Sale
+Amderma
+Iskateley
+Ugolnye Kopi|ugolnyye kopi
+Deputatsky
+Zyryanka
+Sangar
+Ust-Maya
+Nizhny Bestyakh|nizhniy bestyakh
+Chulman
+Berkakit
+Zhatay
+Chokurdakh
+Seymchan
+Ola
+Palatka
+Yagodnoye
+Omsukchan
+Ust-Omchug
+Sinegorye
+Evensk
+Chegdomyn
+Solnechny
+Elban
+Pereyaslavka
+Khor
+De-Kastri
+Mnogovershinny
+Tymovskoye
+Smirnykh
+Slavyanka
+Terney
+Plastun
+Olga
+Pogranichny
+Kirovsky
+Kraskino
+Zarubino
+Posyet
+Khasan
+Lipovtsy
+Sibirtsevo
+Yaroslavsky
+Preobrazheniye
+Arkhara
+Novobureysky
+Bureya
+Magdagachi
+Seryshevo
+Progress
+Fevralsk
+Yerofey Pavlovich
+Urusha
+Taksimo
+Nizhneangarsk
+Ust-Barguzin
+Selenginsk
+Onokhoy
+Zaigrayevo
+Mogoytuy
+Karymskoye
+Darasun
+Atamanovka
+Novokruchininsky
+Sherlovaya Gora
+Olovyannaya
+Priargunsk
+Chernyshevsk
+Zhireken
+Vershino-Darasunsky
+Kokuy
+Novaya Chara
+Kachug
+Zhigalovo
+Magistralny
+Mama
+Novaya Igirma
+Rudnogorsk
+Kuytun
+Zalari
+Kutulik
+Kultuk
+Belorechensky
+Tayturka
+Meget
+Bolshaya Rechka
+Atagay
+Tyret
+Ust-Uda
+Balagansk
+Mishelyovka|mishelevka
+Sredny
+Turukhansk
+Severo-Yeniseysky
+Motygino
+Nizhny Ingash|nizhniy ingash
+Nizhnyaya Poyma
+Irsha
+Kuragino
+Bolshaya Irba
+Balakhta
+Kozulka
+Yemelyanovo
+Bolshaya Murta
+Dubinino
+Podgorny
+Kaa-Khem
+Ust-Abakan
+Askiz
+Kopyovo|kopevo
+Tuim
+Vershina Tyoi|vershina tei
+Mayna
+Kosh-Agach
+Blagoveshchenka
+Stepnoye Ozero
+Malinovoye Ozero
+Sibirsky
+Tyazhinsky
+Yaya
+Izhmorsky
+Verkh-Chebula
+Krapivinsky
+Zelenogorsky
+Promyshlennovsky
+Inskoy
+Bachatsky
+Gramoteino
+Krasnobrodsky
+Temirtau
+Kaz
+Mundybash
+Tisul
+Kolyvan
+Krasnozyorskoye|krasnozerskoye
+Moshkovo
+Ordynskoye
+Chany
+Chistoozyornoye|chistoozernoye
+Maslyanino
+Gorny
+Dorogino
+Posevnaya
+Listvyansky
+Stantsionno-Oyashinsky
+Chik
+Tavricheskoye
+Lyubinsky
+Maryanovka
+Moskalenki
+Cherlak
+Muromtsevo
+Bolsherechye
+Sargatskoye
+Krutinka
+Tevriz
+Bolshegrivskoye
+Poltavka
+Russkaya Polyana
+Novovarshavka
+Pavlogradka
+Sherbakul
+Kormilovka
+Gorkovskoye
+Bogandinsky
+Vinzili
+Golyshmanovo
+Igrim
+Beryozovo|berezovo
+Priobye
+Oktyabrskoye
+Mezhdurechensky
+Kondinskoye
+Novoagansk
+Vysoky
+Barsovo
+Talinka
+Andra
+Kommunistichesky
+Agirish
+Zelenoborsk
+Tayozhny|taezhny
+Malinovsky
+Kharp
+Urengoy
+Pangody
+Korotchayevo
+Limbyayakha
+Stary Nadym
+Purpe
+Beloyarsky Sverdlovsk
+Bisert
+Arti
+Achit
+Shalya
+Staroutkinsk
+Tugulym
+Verkhniye Sergi|verkhnie sergi
+Atig
+Druzhinino
+Bobrovsky
+Bolshoy Istok
+Dvurechensk
+Verkhneye Dubrovo
+Malysheva
+Izumrud
+Pelym
+Sosva
+Gari
+Verkh-Neyvinsky
+Tsementny
+Levikha
+Neyvo-Rudyanka
+Kalinovo
+Shuvakish
+Monetny
+Klyuchevsk
+Lobva
+Vostochny
+Rudnichny
+Uralsky
+Martyush
+Pervomaysky
+Krasnogorsky
+Roza
+Zauralsky
+Bredy
+Lokomotivny
+Mezhevoy
+Berdyaush
+Suleya
+Vyazovaya
+Kropachyovo|kropachevo
+Tyubuk
+Vishnevogorsk
+Novogorny
+Magnitka
+Buranny
+Kargapolye
+Lebyazhye
+Mishkino
+Yurgamysh
+Vargashi
+Krasny Oktyabr
+Zvyozdny|zvezdny
+Polazna
+Ugleuralsky
+Shirokovsky
+Pashiya
+Tyoplaya Gora|teplaya gora
+Kusye-Aleksandrovsky|kuse aleksandrovsky
+Skalny
+Kalino
+Lyamino
+Verkhnechusovskiye Gorodki
+Sars
+Suksun
+Shchuchye Ozero
+Kuyeda
+Pavlovsky
+Novoilyinsky
+Zyukayka
+Overyata
+Yugo-Kamsky
+Sylva
+Kukushtan
+Yayva
+Vsevolodo-Vilva
+Tyulkino
+Gayny
+Pozhva
+Maykor
+Kez
+Yar
+Kizner
+Pudem
+Fakel
+Yakshur-Bodya
+Kraskovo
+Udelnaya
+Bykovo
+Kratovo
+Pravdinsky
+Ashukino
+Zelenogradsky
+Cherkizovo
+Dedenevo
+Iksha
+Mendeleyevo
+Povarovo
+Rzhavki
+Novoivanovskoye
+Bolshiye Vyazyomy|bolshie vyazemy
+Lesnoy Gorodok
+Selyatino
+Kalininets
+Kokoshkino
+Obukhovo
+Fryanovo
+Sverdlovsky
+Zagoryansky
+Mikhnevo
+Malino
+Zhilyovo|zhilevo
+Stolbovaya
+Beloomut
+Serebryanye Prudy|serebryanyye prudy
+Shakhovskaya
+Lotoshino
+Uvarovka
+Zaprudnya
+Verbilki
+Reshetnikovo
+Khorlovo
+Cherusti
+Misheronsky
+Obolensk
+Vlasikha
+Gorki Leninskiye
+Kuzmolovsky
+Toksovo
+Roshchino
+Bolshaya Izhora
+Siversky
+Vyritsa
+Druzhnaya Gorka
+Taytsy
+Ulyanovka
+Krasny Bor
+Ryabovo
+Fornosovo
+Mga
+Sinyavino
+Priladozhsky
+Dubrovka
+Rakhya
+Novoselye
+Budogoshch
+Yefimovsky
+Svirstroy
+Vazhiny
+Voznesenye
+Tolmachyovo|tolmachevo
+Kuznechnoye
+Lesogorsky
+Murmashi
+Kildinstroy
+Molochny
+Verkhnetulomsky
+Pechenga
+Umba
+Zelenoborsky
+Vidyayevo
+Pryazha
+Kalevala
+Loukhi
+Chupa
+Muyezersky
+Nadvoitsy
+Pindushi
+Povenets
+Vyartsilya
+Khelyulya
+Savinsky
+Severoonezhsk
+Obozersky
+Konosha
+Kuloy
+Vychegodsky
+Privodino
+Shipitsyno
+Urdoma
+Bereznik
+Zheshart
+Usogorsk
+Blagoyevo
+Troitsko-Pechorsk
+Nizhny Odes|nizhniy odes
+Voyvozh
+Yarega
+Vodny
+Kozhva
+Sindor
+Krasnozatonsky
+Verkhnyaya Maksakovka
+Chagoda
+Sazonovo
+Kaduy
+Vozhega
+Shimsk
+Parfino
+Kresttsy
+Lyubytino
+Khvoynaya
+Uglovka
+Kulotino
+Nebolchi
+Proletary
+Pankovka
+Demyansk
+Krasnogorodsk
+Pushkinskiye Gory
+Loknya
+Bezhanitsy
+Dedovichi
+Plyussa
+Strugi Krasnye
+Kunya
+Usvyaty
+Idritsa
+Palkino
+Maksatikha
+Spirovo
+Firovo
+Selizharovo
+Peno
+Olenino
+Zharkovsky
+Rameshki
+Sandovo
+Molokovo
+Sonkovo
+Kesova Gora
+Redkino
+Novozavidovsky
+Kozlovo
+Izoplit
+Vasilyevsky Mokh
+Sukhoverkovo
+Kalashnikovo
+Radchenko
+Belyy Gorodok
+Borisoglebsky
+Nekrasovskoye
+Burmakino
+Krasnye Tkachi
+Prechistoye
+Semibratovo
+Ishnya
+Porechye-Rybnoye|poreche rybnoe
+Konstantinovsky
+Pesochnoye
+Krasny Profintern
+Lesnaya Polyana
+Sudislavl
+Krasnoye-na-Volge
+Susanino
+Kadyy
+Ponazyrevo
+Vokhma
+Chistye Bory
+Vetluzhsky
+Lezhnevo
+Savino
+Pestyaki
+Verkhny Landekh
+Lukh
+Ilyinskoye-Khovanskoye|ilinskoye khovanskoye
+Novo-Talitsy
+Kolobovo
+Novopistsovo
+Staraya Vichuga
+Stavrovo
+Krasnaya Gorbatka
+Volginsky
+Gorodishchi
+Balakirevo
+Melekhovo
+Nikologory
+Mstyora|mstera
+Anopino
+Zolotkovo
+Urshelsky
+Krasnoye Ekho
+Imeni Vorovskogo
+Bavleny
+Mezinovsky
+Tovarkovo
+Polotnyany Zavod|polotnyanyy zavod
+Vorotynsk
+Duminichi
+Babynino
+Ferzikovo
 
 [drop]
 # The same city twice: the data's spelling of answers that are already hand-written, misspelt doubles, and the

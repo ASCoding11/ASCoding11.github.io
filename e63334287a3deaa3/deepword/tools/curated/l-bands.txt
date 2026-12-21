@@ -1128,6 +1128,760 @@ The Clark Sisters|clark sisters
 Mary Mary|mary mary band
 The Winans|winans
 Sounds of Blackness|sounds of blackness choir
+The Tremeloes
+Traffic
+Blind Faith
+Diamond Head
+Nazareth
+Sparks
+Wizzard
+Mud
+Showaddywaddy
+Bay City Rollers
+The Rubettes
+Hot Chocolate
+Smokie
+The Slits
+X-Ray Spex
+Wire
+Gang of Four
+Magazine
+Public Image Ltd|PiL
+The Teardrop Explodes
+The Mission
+Dead Can Dance
+This Mortal Coil
+Orange Juice
+Aztec Camera
+Lush
+Swervedriver
+Chapterhouse
+Inspiral Carpets
+Cast
+Sleeper
+Ash
+Shed Seven
+Ocean Colour Scene
+Kula Shaker
+Embrace
+Skunk Anansie
+Starsailor
+Athlete
+Babyshambles
+The Futureheads
+Maximo Park
+The View
+The Enemy
+Hard-Fi
+The Last Shadow Puppets
+Klaxons
+The Maccabees
+The Vaccines
+Bombay Bicycle Club
+Noah and the Whale
+Shame
+Squid
+Dry Cleaning
+Sleaford Mods
+Chase and Status
+Pendulum
+Orbital
+Leftfield
+Morcheeba
+Zero 7
+Lamb
+Moloko
+Goldfrapp
+Hot Chip
+Metronomy
+Friendly Fires
+Everything Everything
+Django Django
+Deacon Blue
+Wet Wet Wet
+Texas
+Del Amitri
+Frightened Rabbit
+The Proclaimers
+Runrig
+Capercaillie
+Planxty
+Stiff Little Fingers
+Therapy?
+Picture This
+Hothouse Flowers
+The Frames
+Villagers
+Heaven 17
+Visage
+ABC
+Bad Manners
+Musical Youth
+Go West
+Johnny Hates Jazz
+Curiosity Killed the Cat
+Swing Out Sister
+Everything but the Girl
+The Style Council
+Prefab Sprout
+The Blow Monkeys
+T'Pau
+Transvision Vamp
+New York Dolls
+Circle Jerks
+The Vandals
+Lagwagon
+Operation Ivy
+Dinosaur Jr.
+Pavement
+Guided by Voices
+Sebadoh
+Built to Spill
+Yo La Tengo
+The Flaming Lips
+Mercury Rev
+The Olivia Tremor Control
+Of Montreal
+Wilco
+Uncle Tupelo
+Son Volt
+The Jayhawks
+Drive-By Truckers
+My Morning Jacket
+Band of Horses
+Dirty Projectors
+TV on the Radio
+The Raconteurs
+The Dead Weather
+Jet
+The Bravery
+Hot Hot Heat
+Bright Eyes
+Wolf Parade
+Stars
+Tegan and Sara
+Pond
+King Gizzard and the Lizard Wizard
+The Avalanches
+Cut Copy
+The Presets
+The Easybeats
+Little River Band
+Wolfmother
+Hi-5
+Hilltop Hoods
+Flight Facilities
+Angus and Julia Stone
+Gang of Youths
+Spacey Jane
+Ocean Alley
+Lime Cordiale
+The Temper Trap
+Sheppard
+Human Nature
+Icehouse
+The Church
+The Saints
+Radio Birdman
+Hunters and Collectors
+Australian Crawl
+Mental as Anything
+Divinyls
+Baby Animals
+The Angels
+Rose Tattoo
+Airbourne
+The Amity Affliction
+Northlane
+Polaris
+Dragon
+Shihad
+Six60
+Fat Freddy's Drop
+L.A.B.
+The Beths
+The Chills
+The Clean
+Mother Love Bone
+L7
+Babes in Toyland
+Veruca Salt
+The Breeders
+Belly
+Throwing Muses
+Widespread Panic
+The String Cheese Incident
+moe.
+Umphrey's McGee
+Goose
+Barenaked Ladies
+Sloan
+Triumph
+Theory of a Deadman
+Finger Eleven
+The Sheepdogs
+Blue Rodeo
+Quicksilver Messenger Service
+Country Joe and the Fish
+Moby Grape
+Vanilla Fudge
+The Electric Prunes
+The 13th Floor Elevators
+The Sonics
+The Kingsmen
+Paul Revere and the Raiders
+The Surfaris
+Jan and Dean
+The Three Degrees
+The Chiffons
+The Dixie Cups
+The Gap Band
+Cameo
+Zapp
+The Trammps
+Tavares
+Rose Royce
+A Taste of Honey
+DeBarge
+Silk
+Total
+702
+Blaque
+Eternal
+Liberty X
+East 17
+Rixton
+O-Town
+LFO
+Dream Street
+The Osmonds
+The Cowsills
+Little Feat
+The Marshall Tucker Band
+38 Special
+Molly Hatchet
+Blackfoot
+The Outlaws
+Blue Oyster Cult
+Ted Nugent and the Amboy Dukes
+Mountain
+Montrose
+Asia
+Running Wild
+Sodom
+Destruction
+Oomph!
+Neu!
+Faust
+Amon Duul II
+Einsturzende Neubauten
+Scooter
+Milli Vanilli
+Snap!
+Culture Beat
+La Bouche
+Real McCoy
+Dschinghis Khan
+Winger
+Great White
+Tesla
+Extreme
+Mr. Big
+White Lion
+L.A. Guns
+Faster Pussycat
+Hanoi Rocks
+Velvet Revolver
+A Perfect Circle
+Puscifer
+Mr. Bungle
+Stone Sour
+Mudvayne
+Static-X
+Coal Chamber
+Powerman 5000
+Sevendust
+Drowning Pool
+Saliva
+Flyleaf
+The Pretty Reckless
+Saves the Day
+The Get Up Kids
+Sunny Day Real Estate
+American Football
+Mineral
+Cap'n Jazz
+The Promise Ring
+Texas Is the Reason
+Jawbreaker
+The Lawrence Arms
+AFI
+Bowling for Soup
+Cute Is What We Aim For
+Senses Fail
+Saosin
+Chiodos
+Escape the Fate
+The Story So Far
+Knuckle Puck
+The Front Bottoms
+Code Orange
+All That Remains
+Shadows Fall
+Atreyu
+As I Lay Dying
+August Burns Red
+The Devil Wears Prada
+Converge
+The Dillinger Escape Plan
+Botch
+Baroness
+Symphony X
+Queensryche
+Fates Warning
+Porcupine Tree
+Riverside
+Haken
+Leprous
+Overkill
+Death Angel
+Soulfly
+Fear Factory
+Ministry
+Skinny Puppy
+Front 242
+KMFDM
+Death
+Morbid Angel
+Obituary
+Deicide
+Carcass
+Napalm Death
+Bolt Thrower
+Entombed
+At the Gates
+HammerFall
+Volbeat
+Mercyful Fate
+King Diamond
+Pretty Maids
+D-A-D
+Army of Lovers
+A-Teens
+Mando Diao
+The Sounds
+Peter Bjorn and John
+Miike Snow
+The Knife
+Royksopp
+Turbonegro
+Kvelertak
+Dimmu Borgir
+Emperor
+Immortal
+Enslaved
+Satyricon
+Kaleo
+The Sugarcubes
+Mum
+Bomfunk MC's
+Telephone
+Noir Desir
+Les Rita Mitsouko
+Mano Negra
+Les Negresses Vertes
+Louise Attaque
+Tryo
+Zebda
+IAM
+NTM
+Christine and the Queens
+Magma
+Golden Earring
+Focus
+Shocking Blue
+The Nits
+Doe Maar
+BZN
+2 Unlimited
+Technotronic
+dEUS
+Hooverphonic
+K's Choice
+Soulwax
+Triggerfinger
+Premiata Forneria Marconi|PFM
+Goblin
+Pooh
+Matia Bazar
+Hombres G
+El Canto del Loco
+Estopa
+Jarabe de Palo
+Amaral
+Ketama
+Los Bravos
+Las Ketchup
+Locomia
+Mago de Oz
+Caifanes
+Molotov
+Zoe
+Panda
+Timbiriche
+La Arrolladora Banda El Limon
+Los Enanitos Verdes
+Babasonicos
+Los Autenticos Decadentes
+Bersuit Vergarabat
+La Renga
+Patricio Rey y sus Redonditos de Ricota|Los Redondos
+Sui Generis
+Seru Giran
+Miranda!
+Los Prisioneros
+La Ley
+Los Bunkers
+Los Jaivas
+Inti-Illimani
+Quilapayun
+Aterciopelados
+Bomba Estereo
+Monsieur Perine
+ChocQuibTown
+Plan B
+Los Van Van
+Orishas
+Gente de Zona
+El Gran Combo de Puerto Rico
+Fania All-Stars
+La Sonora Poncena
+Grupo Niche
+Legiao Urbana
+Titas
+Os Paralamas do Sucesso
+Barao Vermelho
+Angra
+Jota Quest
+Mamonas Assassinas
+Charlie Brown Jr.
+Novos Baianos
+Tribalistas
+Olodum
+Madredeus
+Xutos e Pontapes
+Buraka Som Sistema
+Mahlathini and the Mahotella Queens
+Amadou and Mariam
+Orchestra Baobab
+Magic System
+Toofan
+Africa 70|Fela Kuti and Africa 70
+Songhoy Blues
+Burning Spear
+Morgan Heritage
+Chaka Demus and Pliers
+Sly and Robbie
+Kassav'
+Baha Men
+Arrow
+Square One
+TVXQ
+2PM
+Astro
+GFriend
+T-ara
+Miss A
+Infinite
+Beast
+BtoB
+Block B
+VIXX
+XG
+Fifty Fifty
+StayC
+H.O.T.
+S.E.S.
+Fin.K.L
+g.o.d
+Shinhwa
+Sechs Kies
+Nogizaka46
+B'z
+Southern All Stars
+Spitz
+Bump of Chicken
+Sekai no Owari
+Man with a Mission
+Scandal
+Band-Maid
+Pizzicato Five
+Shonen Knife
+Boris
+Dir En Grey
+The Gazette
+Maximum the Hormone
+Kanjani Eight
+King and Prince
+Snow Man
+SixTones
+Beyond
+Twins
+SNH48
+JKT48
+SB19
+BINI
+Eraserheads
+Parokya ni Edgar
+Rivermaya
+Ben&Ben
+IV of Spades
+Slank
+Noah
+Sheila on 7
+Carabao
+The Local Train
+Junoon
+Strings
+Vital Signs
+Mashrou' Leila
+Teapacks
+Aria
+t.A.T.u.
+Leningrad
+DDT
+Lyube
+Okean Elzy
+Kalush Orchestra
+Go_A
+Dakh Daughters
+Riblja Corba
+Bijelo Dugme
+Omega
+Republika
+Budka Suflera
+Vader
+Zdob si Zdub
+Taraf de Haidouks
+Fanfare Ciocarlia
+Goran Bregovic Wedding and Funeral Orchestra
+Kraftklub
+AnnenMayKantereit
+Giant Rooks
+Bilderbuch
+Wanda
+Opus
+Yello
+Krokus
+Gotthard
+Eluveitie
+Jungle Brothers
+House of Pain
+Onyx
+The Lox
+Dipset|The Diplomats
+N.E.R.D.
+Dilated Peoples
+Atmosphere
+The Internet
+Injury Reserve
+Death Grips
+Flatbush Zombies
+EarthGang
+Insane Clown Posse
+Another Bad Creation
+Tag Team
+Quad City DJ's
+69 Boyz
+2 Live Crew
+Hollywood Undead
+Owl City
+Bleachers
+MUNA
+The Regrettes
+Dayglow
+Vacations
+Chase Atlantic
+Lawrence
+Rival Sons
+Dirty Honey
+Highly Suspect
+Parmalee
+The Highwaymen
+Asleep at the Wheel
+The Flying Burrito Brothers
+New Riders of the Purple Sage
+Nitty Gritty Dirt Band
+Pure Prairie League
+Poco
+Firefall
+Dr. Hook and the Medicine Show|Dr Hook
+The Mavericks
+BR549
+Whiskey Myers
+Flatland Cavalry
+The Red Clay Strays
+49 Winchester
+The King's Singers
+Voctave
+The Swingle Singers
+Celtic Thunder
+Bond
+Vitamin String Quartet
+Canadian Brass
+Royal Philharmonic Orchestra
+Chicago Symphony Orchestra
+Harlem Gospel Choir
+Soweto Gospel Choir
+Benny Goodman Orchestra
+The Andrews Sisters
+The Ink Spots
+The Mills Brothers
+Miles Davis Quintet
+The Crusaders
+Spyro Gyra
+Yellowjackets
+Dirty Dozen Brass Band
+Rebirth Brass Band
+The Neville Brothers
+Josie and the Pussycats
+The Rutles
+The Wonders
+Stillwater
+School of Rock
+Lemonade Mouth
+Imagination Movers
+The Fresh Beat Band
+The Doodlebops
+Sharon, Lois and Bram
+They Might Be Giants
+Ween
+Presidents of the United States of America
+Harvey Danger
+Marcy Playground
+Eve 6
+Lit
+Fuel
+Tonic
+Better Than Ezra
+Dishwalla
+Nine Days
+Wheatus
+American Hi-Fi
+Sugarcult
+Fountains of Wayne
+Ben Folds Five
+Soul Coughing
+Eels
+Cracker
+Camper Van Beethoven
+Violent Femmes
+Soul Asylum
+The Lemonheads
+Buffalo Tom
+Morphine
+Luscious Jackson
+Cibo Matto
+Stereolab
+Broadcast
+Saint Etienne
+The Sundays
+Mazzy Star
+Low
+Galaxie 500
+Luna
+Red House Painters
+Codeine
+Slint
+Shellac
+Big Black
+The Jesus Lizard
+Meat Puppets
+Kyuss
+Eagles of Death Metal
+Them Crooked Vultures
+Sleep
+Electric Wizard
+Sunn O)))
+Earth
+Neurosis
+Isis
+Pelican
+Explosions in the Sky
+Mono
+This Will Destroy You
+Russian Circles
+Swans
+Throbbing Gristle
+Cabaret Voltaire
+Suicide
+Pere Ubu
+The Residents
+Captain Beefheart and His Magic Band
+The Mothers of Invention
+The Fugs
+The Monks
+Silver Apples
+The United States of America
+The Rapture
+Chk Chk Chk
+Chromeo
+Simian Mobile Disco
+Hercules and Love Affair
+CSS
+Crystal Castles
+Purity Ring
+Sylvan Esso
+Phantogram
+Sleigh Bells
+Matt and Kim
+Tennis
+Best Coast
+Wavves
+Surfer Blood
+Real Estate
+The Drums
+Girls
+Deerhunter
+Black Lips
+Thee Oh Sees|Osees
+The War on Drugs
+Kurt Vile and the Violators
+Spoon
+The Walkmen
+The Hold Steady
+Titus Andronicus
+Cloud Nothings
+Parquet Courts
+Car Seat Headrest
+Pinegrove
+Slow Pulp
+Wednesday
+Geese
+Black Pumas
+Alabama Shakes
+St. Paul and the Broken Bones
+Nathaniel Rateliff and the Night Sweats
+Sharon Jones and the Dap-Kings
+Durand Jones and the Indications
+Thee Sacred Souls
+Tedeschi Trucks Band
+Gov't Mule
+The Black Crowes
+Tom Petty and the Heartbreakers
+Bruce Springsteen and the E Street Band|E Street Band
+Bob Seger and the Silver Bullet Band|Silver Bullet Band
+England Dan and John Ford Coley
+The Blind Boys of Alabama
+Kirk Franklin and the Family
+Audio Adrenaline
+Red
+Thousand Foot Krutch
+Needtobreathe
+Petra
+Stryper
+Sixpence None the Richer
+We Are Messengers
 
 [drop]
 # Spellings in the hand-written list that are a person's name or an ordinary word, not the band.

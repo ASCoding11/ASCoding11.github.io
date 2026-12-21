@@ -592,6 +592,133 @@ football pasta
 spaceships pasta
 spaghetti hoops
 alphabetti spaghetti
+Ciciones|cicciones
+Fregnacce
+Nocchette
+Orecchioni
+Pizzicotti
+Pencarelli
+Spaccatelle
+Stracci
+Straccetti
+Tortellacci
+Cecamariti
+Ciufulitti
+Cordelle
+Cappellacci dei briganti
+Funghini
+Occhi di pernice
+Ndunderi
+Sorprese
+Sorpresine
+Canneroni
+Spiralini
+Fiocchi
+Sagnette
+Taccozze
+Margheritine
+Pennine
+Fusilli giganti
+Lumachelle
+Chiocciole rigate
+Torsades
+Papillons
+Coquilles
+Hornchen|hornchennudeln
+Suppennudeln
+Buchstabennudeln
+Fadennudeln
+Eierspatzle
+Espirales
+Lazos
+Estrellitas
+Caracolas
+Monitos
+Municiones
+Conchitas
+Caracolitos
+Tirabuzones
+Mostachol
+Tallarines verdes
+Zacierka
+Lane kluski
+Csiga teszta|csiga
+Cernametelt
+Csusza
+Kocka teszta|square noodles
+Rozhki
+Vermishel
+Fleky
+Halushky
+Kreplach
+Arishta
+Shairiya|shaariya
+Rivels
+Kesme
+Tutmac
+Bakmi
+Kwetiau
+Bihun
+Soun
+Lai fun|silver needle noodles|lou shu fun|rat noodles
+Cheung fun|rice noodle roll
+Jook sing noodles|bamboo noodles
+Reganmian|hot dry noodles
+Mixian|yunnan rice noodles
+Guilin rice noodles
+Banh da
+Mien|vietnamese glass noodles
+Wun sen
+Shan noodles
+Pancit habhab
+Lomi|pancit lomi
+Saimin
+Okinawa soba|soki soba
+Milmyeon
+Memil guksu
+Guksu
+Ashak
+Mantu
+Teddy bear pasta
+Bunny pasta
+Shark pasta
+Unicorn pasta
+Snowflake pasta
+Shamrock pasta
+Halloween pasta
+Mini wheels
+Jumbo elbows
+Oven ready lasagna|no boil lasagna
+Lasagnoni
+Mezze ziti
+Mezzi tubetti
+Fusilli al ferretto
+Gnocchi di semolino
+Gnocchi di zucca
+Sagne a pezze
+Tagliatelline
+Pappardelline
+Tortelli di patate
+Ravioli di zucca
+Ravioli di magro
+Mezzi canneroni
+Ditaloni rigati
+Spighette
+Fettuccine verdi
+Scarpinocc di parre
+Tortelli cremaschi
+Ravioli di pesce
+Agnolotti dal plin
+Cappellotti
+Tortelli amari
+Casoncelli bresciani
+Bigoli mori
+Gargati
+Rascatelli
+Orecchiette di grano arso
+Tagghiarini
+Cavateddi
+Fusiddi
 
 [drop]
 # Dishes, brands, labels and whole categories that came in with the data, not shapes.

@@ -937,6 +937,798 @@ brontosaurus|apatosaurus
 lice|head lice
 angler fish|monkfish
 pufferfish|blowfish|fugu
+Western long-beaked echidna
+Eastern long-beaked echidna
+Sir David's long-beaked echidna|attenboroughs long beaked echidna
+Tapejara
+Tupandactylus
+Hatzegopteryx
+Pterodaustro
+Anhanguera
+Darwinopterus
+Nyctosaurus
+Dsungaripterus
+Ornithocheirus
+Hamipterus
+Abelisaurus
+Achillobator
+Aegyptosaurus
+Afrovenator
+Agilisaurus
+Alamosaurus
+Alioramus
+Alvarezsaurus
+Anchiornis
+Anchisaurus
+Antarctosaurus
+Aragosaurus
+Archaeoceratops
+Arrhinoceratops
+Atrociraptor
+Aucasaurus
+Austroraptor
+Avaceratops
+Bagaceratops
+Bambiraptor
+Barosaurus
+Beipiaosaurus
+Brachylophosaurus
+Buitreraptor
+Camptosaurus
+Caudipteryx
+Cedarosaurus
+Chindesaurus
+Coahuilaceratops
+Concavenator
+Conchoraptor
+Cryolophosaurus
+Dacentrurus
+Deinocheirus
+Diabloceratops
+Dracorex
+Dromaeosaurus
+Dryosaurus
+Dubreuillosaurus
+Einiosaurus
+Elaphrosaurus
+Eotyrannus
+Erlikosaurus
+Europasaurus
+Falcarius
+Fruitadens
+Gargoyleosaurus
+Gasosaurus
+Gastonia
+Giraffatitan
+Guanlong
+Gryposaurus
+Hesperosaurus
+Heterodontosaurus
+Huayangosaurus
+Hypacrosaurus
+Ichthyovenator
+Incisivosaurus
+Irritator
+Isisaurus
+Jobaria
+Juravenator
+Kosmoceratops
+Kritosaurus
+Leaellynasaura
+Leptoceratops
+Lesothosaurus
+Liliensternus
+Linhenykus
+Lufengosaurus
+Magyarosaurus
+Majungasaurus
+Mapusaurus
+Massospondylus
+Megaraptor
+Mei|mei long
+Minmi
+Monolophosaurus
+Mononykus
+Muttaburrasaurus
+Neovenator
+Nothronychus
+Olorotitan
+Omeisaurus
+Ornitholestes
+Ornithomimus
+Orodromeus
+Oryctodromeus
+Panoplosaurus
+Patagotitan
+Pelecanimimus
+Pentaceratops
+Pisanosaurus
+Polacanthus
+Prosaurolophus
+Proceratosaurus
+Puertasaurus
+Qianzhousaurus
+Rajasaurus
+Rapetosaurus
+Regaliceratops
+Rhabdodon
+Rugops
+Saichania
+Saurolophus
+Sauropelta
+Sauroposeidon
+Saurornitholestes
+Scelidosaurus
+Scipionyx
+Scutellosaurus
+Segnosaurus
+Shantungosaurus
+Shunosaurus
+Shuvuuia
+Sinoceratops
+Sinornithosaurus
+Sinosauropteryx
+Sinraptor
+Stygimoloch
+Supersaurus
+Talarurus
+Tenontosaurus
+Thescelosaurus
+Tianyulong
+Torvosaurus
+Tsintaosaurus
+Tuojiangosaurus
+Udanoceratops
+Unenlagia
+Velafrons
+Wuerhosaurus
+Xenoceratops
+Yangchuanosaurus
+Yi qi|yi
+Yutyrannus
+Zalmoxes
+Zuniceratops
+Zuul
+Borealopelta
+Halszkaraptor
+Dakotaraptor
+Pyroraptor
+Rahonavis
+Masiakasaurus
+Ekrixinatosaurus
+Skorpiovenator
+Tyrannotitan
+Australovenator
+Lourinhanosaurus
+Eustreptospondylus
+Xiongguanlong
+Nanuqsaurus
+Lythronax
+Teratophoneus
+Bistahieversor
+Dilong
+Raptorex
+Zhuchengtyrannus
+Sinotyrannus
+Moros|moros intrepidus
+Timimus
+Struthiomimus
+Dromiceiomimus
+Anserimimus
+Harpymimus
+Garudimimus
+Sinornithomimus
+Archaeornithomimus
+Nqwebasaurus
+Haplocheirus
+Patagonykus
+Albertonykus
+Gigantoraptor
+Anzu
+Khaan
+Heyuannia
+Nemegtomaia
+Avimimus
+Similicaudipteryx
+Ingenia
+Byronosaurus
+Saurornithoides
+Zanabazar
+Sinovenator
+Mahakala
+Changyuraptor
+Tianyuraptor
+Linheraptor
+Tsaagan
+Adasaurus
+Balaur
+Variraptor
+Neuquenraptor
+Prenocephale
+Homalocephale
+Goyocephale
+Stegoceras
+Sphaerotholus
+Colepiocephale
+Hanssuesia
+Acrotholus
+Yinlong
+Chaoyangsaurus
+Liaoceratops
+Auroraceratops
+Zhuchengceratops
+Montanoceratops
+Cerasinops
+Prenoceratops
+Turanoceratops
+Nasutoceratops
+Medusaceratops
+Spinops
+Achelousaurus
+Wendiceratops
+Machairoceratops
+Utahceratops
+Agujaceratops
+Anchiceratops
+Vagaceratops
+Titanoceratops
+Ojoceratops
+Eotriceratops
+Nedoceratops
+Edmontonia
+Tarchia
+Pinacosaurus
+Shamosaurus
+Gobisaurus
+Crichtonsaurus
+Cedarpelta
+Hungarosaurus
+Struthiosaurus
+Hylaeosaurus
+Mymoorapelta
+Emausaurus
+Tatisaurus
+Miragaia
+Loricatosaurus
+Lexovisaurus
+Chungkingosaurus
+Gigantspinosaurus
+Paranthodon
+Alcovasaurus
+Bactrosaurus
+Claosaurus
+Gilmoreosaurus
+Lophorhothon
+Nipponosaurus
+Charonosaurus
+Amurosaurus
+Kerberosaurus
+Kamuysaurus
+Tethyshadros
+Telmatosaurus
+Aralosaurus
+Eolambia
+Probactrosaurus
+Altirhinus
+Mantellisaurus
+Barilium
+Hypselospinus
+Lurdusaurus
+Talenkauen
+Zephyrosaurus
+Jeholosaurus
+Changchunsaurus
+Haya
+Hexinlusaurus
+Gasparinisaura
+Anabisetia
+Notohypsilophodon
+Atlascopcosaurus
+Qantassaurus
+Diluvicursor
+Fulgurotherium
+Galleonosaurus
+Weewarrasaurus
+Abrictosaurus
+Pegomastax
+Manidens
+Echinodon
+Lycorhinus
+Eocursor
+Laquintasaura
+Riojasaurus
+Melanorosaurus
+Coloradisaurus
+Thecodontosaurus
+Efraasia
+Saturnalia
+Buriolestes
+Panphagia
+Chromogisaurus
+Guaibasaurus
+Staurikosaurus
+Gnathovorax
+Sanjuansaurus
+Tawa
+Daemonosaurus
+Eodromaeus
+Nyasasaurus
+Asilisaurus
+Silesaurus
+Lagosuchus
+Marasuchus
+Vulcanodon
+Barapasaurus
+Tazoudasaurus
+Kotasaurus
+Cetiosaurus
+Patagosaurus
+Volkheimeria
+Spinophorosaurus
+Turiasaurus
+Losillasaurus
+Dicraeosaurus
+Brachytrachelopan
+Suuwassea
+Kaatedocus
+Galeamopus
+Tornieria
+Haplocanthosaurus
+Euhelopus
+Phuwiangosaurus
+Opisthocoelicaudia
+Nemegtosaurus
+Quaesitosaurus
+Malawisaurus
+Paralititan
+Ampelosaurus
+Atsinganosaurus
+Lirainosaurus
+Neuquensaurus
+Rocasaurus
+Bonitasaura
+Futalognkosaurus
+Mendozasaurus
+Notocolossus
+Elaltitan
+Drusilasaura
+Epachthosaurus
+Andesaurus
+Limaysaurus
+Rebbachisaurus
+Demandasaurus
+Zapalasaurus
+Cathartesaura
+Lavocatisaurus
+Rayososaurus
+Xenoposeidon
+Fukuiraptor
+Fukuisaurus
+Fukuititan
+Koshisaurus
+Tambatitanis
+Yamatosaurus
+Wakinosaurus
+Ankylosaur
+Stegosaur
+Ceratopsian
+Ornithopod
+Theropod
+Raptor dinosaur|raptor
+Duck-billed dinosaur|duckbill dinosaur
+Plant-eating dinosaur|herbivorous dinosaur
+Viceroy butterfly
+Tiger swallowtail
+Black swallowtail
+Pipevine swallowtail
+Zebra swallowtail
+Giant swallowtail
+Spicebush swallowtail
+Mourning cloak
+Question mark butterfly
+Comma butterfly
+Small tortoiseshell
+Large tortoiseshell
+Buckeye butterfly
+Gulf fritillary
+Great spangled fritillary
+Silver-washed fritillary
+Pearl crescent
+Baltimore checkerspot
+Common blue
+Holly blue
+Adonis blue
+Large blue
+Karner blue
+Spring azure
+Eastern tailed-blue
+Hairstreak
+Purple hairstreak
+Copper butterfly|small copper
+Brimstone butterfly
+Orange tip
+Clouded yellow
+Sulphur butterfly
+Cloudless sulphur
+Meadow brown
+Ringlet
+Speckled wood
+Gatekeeper butterfly
+Marbled white
+Wood nymph
+Purple emperor
+White admiral
+Red-spotted purple
+Skipper butterfly
+Silver-spotted skipper
+Fiery skipper
+Owl butterfly
+Glasswing butterfly
+Julia butterfly
+Zebra longwing
+Postman butterfly
+Paper kite
+Malachite butterfly
+Apollo butterfly
+Queen Alexandra's birdwing
+Cairns birdwing
+Ulysses butterfly
+Blue morpho butterfly
+Common Mormon
+Lime butterfly
+Plain tiger
+Common crow butterfly
+Leaf butterfly|dead leaf butterfly
+Cracker butterfly
+Cattleheart
+Io moth
+Rosy maple moth
+Imperial moth
+Promethea moth
+Regal moth
+Comet moth
+Madagascan sunset moth
+Garden tiger moth
+Isabella tiger moth|woolly bear
+Cinnabar moth
+Six-spot burnet
+Peppered moth
+Puss moth
+Elephant hawk-moth
+Death's-head hawkmoth
+Privet hawk-moth
+Poplar hawk-moth
+White-lined sphinx
+Indian meal moth
+Wax moth
+Brown-tail moth
+Tent caterpillar moth
+Fall armyworm
+Diamondback moth
+Cabbage looper
+Owlet moth
+Underwing moth
+Swift moth
+Ghost moth
+Bagworm moth
+Leopard moth
+Goat moth
+Clearwing moth
+Plume moth
+Wild silk moth
+Tussock moth
+Oak processionary moth
+Pine processionary moth
+Winter moth
+Bogong moth
+Cecropia
+Mexican jumping bean moth
+Yucca moth
+Seven-spot ladybird
+Two-spot ladybird
+Harlequin ladybird
+Asian lady beetle
+Mexican bean beetle
+Squash beetle
+Cucumber beetle
+Flea beetle
+Leaf beetle
+Lily beetle|scarlet lily beetle
+Asparagus beetle
+Rosemary beetle
+Elm leaf beetle
+Tortoise beetle
+Golden tortoise beetle
+Blister beetle
+Oil beetle
+Soldier beetle
+Glow-worm|glowworm
+Rove beetle
+Devil's coach horse
+Carrion beetle
+Burying beetle
+Hister beetle
+Water scavenger beetle
+Rice weevil
+Grain weevil
+Vine weevil
+Acorn weevil
+Giraffe weevil
+Palm weevil
+Cigarette beetle
+Drugstore beetle
+Larder beetle
+Hide beetle
+Museum beetle
+Powderpost beetle
+Asian longhorned beetle
+Titan beetle
+Atlas beetle
+Actaeon beetle
+Elephant beetle
+Rainbow stag beetle
+Sawtooth stag beetle
+Green June beetle
+Figeater beetle
+Flower chafer|rose chafer
+Goliath flower beetle
+Christmas beetle
+Ten-lined June beetle
+Mountain pine beetle
+Southern pine beetle
+Ambrosia beetle
+Spruce bark beetle
+Fungus beetle
+Pleasing fungus beetle
+Checkered beetle
+Net-winged beetle
+Trilobite beetle
+Violin beetle
+Ironclad beetle
+Desert stink beetle
+Bess beetle
+Hide-and-seek beetle|pill beetle
+Crawling water beetle
+Great diving beetle
+Riffle beetle
+Whirligig
+Squash bug
+Leaf-footed bug
+Chinch bug
+Boxelder bug
+Milkweed bug
+Harlequin bug
+Brown marmorated stink bug
+Green stink bug
+Kissing bug
+Wheel bug
+Ambush bug
+Lace bug
+Plant bug
+Tarnished plant bug
+Seed bug
+Firebug
+Water scorpion
+Toe-biter
+Pond skater
+Treehopper
+Thorn bug
+Planthopper
+Froghopper
+Lantern bug
+Periodical cicada
+Dog-day cicada
+Mealybug
+Scale insect
+Cochineal
+Psyllid
+Phylloxera
+Woolly aphid
+Blackfly aphid|black bean aphid
+Tachinid fly
+Greenbottle
+Cluster fly
+Face fly
+Horn fly
+Bee fly
+Snipe fly
+Soldier fly
+Black soldier fly
+Dance fly
+Long-legged fly
+Picture-winged fly
+Stalk-eyed fly
+Tephritid fruit fly
+Mediterranean fruit fly|medfly
+Olive fly
+Cherry fruit fly
+Apple maggot fly
+Onion fly
+Carrot fly
+Cabbage root fly
+Leaf miner fly
+Shore fly
+Kelp fly
+Dung fly
+Yellow dung fly
+Scuttle fly
+Moth fly|drain fly
+Fungus gnat
+Phantom midge
+Biting midge|no-see-um
+Chironomid midge
+Gall midge
+Hessian fly
+Tiger mosquito|asian tiger mosquito
+Anopheles mosquito
+Aedes mosquito
+Culex mosquito
+Yellow fever mosquito
+Elephant mosquito
+Hornet moth
+Asian hornet
+European hornet
+Bald-faced hornet
+German wasp
+Common wasp
+Spider wasp
+Pompilid wasp
+Cuckoo wasp
+Jewel wasp|emerald cockroach wasp
+Thread-waisted wasp
+Sand wasp
+Beewolf
+Digger wasp
+Great golden digger wasp
+Scoliid wasp
+Braconid wasp
+Chalcid wasp
+Fairyfly
+Parasitoid wasp
+Wood wasp
+Horntail
+Giant woodwasp
+Pine sawfly
+Rose sawfly
+Gooseberry sawfly
+Hawaiian bee|hylaeus bee
+Mining bee
+Plasterer bee
+Cuckoo bee
+Orchid bee
+Blue orchard bee
+Wool carder bee
+Squash bee
+Long-horned bee
+Alkali bee
+Digger bee
+Western honey bee
+Asian honey bee
+Giant honey bee
+Dwarf honey bee
+Africanized bee
+Buff-tailed bumblebee
+Red-tailed bumblebee
+Carder bee
+Red imported fire ant
+Driver ant
+Wood ant
+Red wood ant
+Black garden ant
+Pavement ant
+Odorous house ant
+Crazy ant
+Ghost ant
+Acrobat ant
+Slave-making ant
+Jack jumper ant
+Green ant
+Desert ant
+Silver ant
+Turtle ant
+Dracula ant
+Panda ant
+Formosan termite
+Subterranean termite
+Drywood termite
+Dampwood termite
+Mound-building termite|cathedral termite
+European mantis
+Carolina mantis
+Giant Asian mantis
+Devil's flower mantis
+Dead leaf mantis
+Spiny flower mantis
+Budwing mantis
+Unicorn mantis
+Giant walking stick
+Indian stick insect
+Annam walking stick
+Jungle nymph
+Spiny leaf insect
+Macleay's spectre
+Phasmid
+Migratory locust
+Rocky Mountain locust
+Plague locust
+Bird grasshopper
+Differential grasshopper
+Painted grasshopper
+Rainbow grasshopper
+Pygmy grasshopper
+Groundhopper
+Monkey grasshopper
+Conehead katydid
+Great green bush cricket
+Dark bush cricket
+Oak bush cricket
+Speckled bush cricket
+House cricket
+Black field cricket
+Tree cricket
+Snowy tree cricket
+Ground cricket
+Scaly cricket
+Parktown prawn
+Giant weta
+Tree weta
+European earwig
+Giant earwig
+Drake mayfly
+Green drake
+Burrowing mayfly
+Fishfly
+Snakefly
+Mantidfly
+Owlfly
+Green lacewing
+Brown lacewing
+Scorpionfly
+Hangingfly
+Snow scorpionfly
+Cat flea
+Dog flea
+Human flea
+Rat flea
+Chicken flea|sticktight flea
+Chigoe flea|jigger
+Body louse
+Crab louse
+Chewing louse
+Bird louse
+Firebrat
+Jumping bristletail
+Bristletail
+Webspinner
+Rock crawler|ice crawler
+Gladiator insect|heelwalker
+Zorapteran
+Barklouse
+Common darter
+Ruddy darter
+Southern hawker
+Migrant hawker
+Common green darner
+Broad-bodied chaser
+Four-spotted chaser
+Black-tailed skimmer
+Twelve-spotted skimmer
+Widow skimmer
+Blue dasher
+Eastern pondhawk
+Golden-ringed dragonfly
+Banded demoiselle
+Beautiful demoiselle
+Azure damselfly
+Large red damselfly
+Ebony jewelwing
+Bluet
+Forktail damselfly
+Helicopter damselfly
+Giant petaltail
+Clubtail dragonfly
+Spiketail dragonfly
+Wandering glider|globe skimmer
 
 [drop]
 # "queen ant" was written as a spelling of the queen bee; it is moved to the ant above.

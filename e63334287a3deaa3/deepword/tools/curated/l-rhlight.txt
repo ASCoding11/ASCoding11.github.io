@@ -680,6 +680,368 @@ yottabyte
 stage fright
 first light
 red eye flight
+night sight
+security light
+motion light
+solar light
+garden light
+path light
+patio light
+LED light|led light
+fluorescent light
+halogen light
+incandescent light
+ceiling light
+pendant light
+wall light
+track light
+recessed light
+puck light
+under cabinet light
+bedside light
+lava light
+mood light
+accent light
+safety light
+emergency light
+exit light
+beacon light
+signal light
+navigation light
+anchor light
+masthead light
+port light
+starboard light
+mast light
+indicator light
+reverse light
+backup light
+flashing light
+blinking light
+amber light
+northern light|northern lights
+soft light
+polarized light
+coherent light
+artificial light
+leading light
+guiding light
+Christmas light|christmas lights
+festoon light
+rope light
+key light
+fill light
+rim light
+UV light|uv light
+New Year's night
+Fireworks night
+ladies night
+poker night
+bingo night
+clear night
+moonlit night
+moonless night
+wedding night
+arabian night|arabian nights
+mud fight
+paintball fight
+nerf fight
+good fight
+love bite
+take a bite
+pearly white
+eggshell white
+ivory white
+milk white
+paper white
+china white
+winter white
+arctic white
+alpine white
+porcelain white
+lead white
+zinc white
+lime white
+Betty White
+Barry White
+Jack White
+Shaun White
+Walter White
+Fortnite
+red light green light
+Klieg light|kleig light
+arc light
+Fresnel light
+bug light
+strip light|striplight
+disco light
+party light
+icicle light
+power kite
+delta kite
+fighter kite
+sport kite
+parafoil kite
+traction kite
+diamond kite
+dragon kite
+whistling kite
+square-tailed kite
+black-shouldered kite
+letter-winged kite
+hook-billed kite
+double-toothed kite
+grey-headed kite|gray-headed kite
+plumbeous kite
+pearl kite
+scissor-tailed kite
+black-winged kite
+yellow-billed kite
+chigger mite
+scabies mite
+varroa mite
+harvest mite
+red mite
+bird mite
+clover mite
+mange mite
+velvet mite
+red velvet mite
+water mite
+gall mite
+bulb mite
+cheese mite
+grain mite
+flour mite
+rust mite
+predatory mite
+oribatid mite
+itch mite
+rat mite
+chicken mite
+mold mite
+tracheal mite
+feather mite
+broad mite
+cyclamen mite
+eriophyid mite
+demodex mite
+drywood termite
+subterranean termite
+dampwood termite
+Formosan termite
+flying termite
+horsefly bite
+midge bite
+chigger bite
+monkey bite
+rattlesnake bite
+great white|great white shark
+cabbage white
+small white
+large white
+marbled white
+wood white
+green-veined white
+black and white
+last rite
+burial rite
+funeral rite
+initiation rite
+sacred rite
+Latin rite
+Roman Rite
+Byzantine Rite
+Scottish Rite
+York Rite
+civil rights
+human rights
+animal rights
+voting rights
+bragging rights
+naming rights
+Bill of Rights
+Mr. Right|mr right
+stage right
+gunsight
+iron sight
+laser sight
+telescopic sight
+construction site
+nesting site
+holy site
+sacred site
+archaeological site
+historic site
+polling site
+fan site
+news site
+dating site
+binding site
+active site
+injection site
+Wuthering Heights
+Golan Heights
+Washington Heights
+Brooklyn Heights
+Crown Heights
+Shaker Heights
+fear of heights
+new heights
+head height
+shoulder height
+knee height
+waist height
+fright wig
+steam-tight
+dust-tight
+vapor-tight
+pressure-tight
+Isle of Wight
+Wright brothers
+Orville Wright
+Wilbur Wright
+Frank Lloyd Wright
+Albright
+Fulbright
+Arkwright
+Bud Light
+Coors Light
+Miller Lite
+kibibyte
+mebibyte
+gibibyte
+tebibyte
+spermatocyte
+ovocyte
+cementocyte
+megalocyte
+coelomocyte
+nematocyte
+mastocyte
+pinealocyte
+plasmocyte
+rheophyte
+aerophyte
+metaphyte
+pyrophyte
+roburite
+ballistite
+Kohathite
+Gershonite
+Simeonite
+Zebulunite
+Asherite
+Kenizzite
+Kadmonite
+Girgashite
+Arkite
+Arvadite
+Gileadite
+Tishbite
+Shunammite
+Shulamite
+Bethlehemite
+Ephraimite
+Servite
+Barnabite
+Bennite
+Titoite
+Benthamite
+Corbynite
+Jerusalemite
+Houstonite
+Dallasite
+Tokyoite
+Memphite
+actinolite
+alabandite
+amblygonite
+anhydrite
+antlerite
+aurichalcite
+babingtonite
+baddeleyite
+benitoite
+bismutite
+boehmite
+bytownite
+cancrinite
+carnotite
+chabazite
+chalcanthite
+clinozoisite
+coesite
+copiapite
+cylindrite
+descloizite
+dickite
+digenite
+enstatite
+ettringite
+eudialyte
+fergusonite
+fluorapatite
+gadolinite
+gaylussite
+gehlenite
+gersdorffite
+goslarite
+hauerite
+herderite
+hydromagnesite
+inesite
+jamesonite
+kermesite
+kieserite
+laumontite
+lawsonite
+legrandite
+ludlamite
+meneghinite
+mesolite
+miargyrite
+mirabilite
+mottramite
+neptunite
+nontronite
+okenite
+pargasite
+parisite
+pigeonite
+polybasite
+polyhalite
+powellite
+pumpellyite
+purpurite
+riebeckite
+romanechite
+roselite
+rosasite
+scorodite
+senarmontite
+sepiolite
+spessartite
+tephroite
+thenardite
+thorianite
+ulexite
+uvite
+valentinite
+vaterite
+villiaumite
+wardite
+whewellite
+pyroxenite
+harzburgite
+websterite
+wehrlite
+anthophyllite
+cummingtonite
+grunerite
+chamosite
+greenalite
+minnesotaite
 
 [drop]
 # not school-safe, or not real words

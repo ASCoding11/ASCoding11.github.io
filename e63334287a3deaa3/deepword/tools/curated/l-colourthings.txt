@@ -783,6 +783,79 @@ Watermelon
 Passion fruit
 Dragon fruit
 Quince
+Citron
+Kumquat
+Cinnabar
+Cabernet
+Sangria
+Marsala
+Cafe au lait
+Chamomile|camomile
+Lemongrass
+Shale
+Basalt
+Pumice
+Liver
+Sorrel
+Bay
+Palomino
+Cinder
+Chambray
+Azure
+Delft blue|delft
+Wedgwood|wedgwood blue
+Yale blue
+Eton blue
+Columbia blue
+Pillar box red|pillar box|postbox red
+Ballet slipper
+Tango
+Creamsicle
+Egg yolk|yolk
+Absinthe
+Saddle|saddle brown
+Green
+Lincoln green
+Air force blue
+Ecru
+Cyclamen
+Alice blue
+Navajo white
+Aztec gold
+Vegas gold
+Naples yellow
+Persian blue
+Egyptian blue
+Maya blue
+Pompeii red
+Indian yellow
+Capri
+Old gold
+Grenadine
+Moccasin
+Cornsilk|corn silk
+Gainsboro
+Peru
+Cadet blue|cadet
+Firebrick
+Papaya whip
+Peach puff
+Burlywood
+Macaroni and cheese
+Granny Smith apple|granny smith
+Jazzberry jam
+Timberwolf
+Outer space
+Manatee
+Tumbleweed
+Bittersweet
+Inchworm
+Wild watermelon
+Purple heart
+Mango tango
+Atomic tangerine
+Klein blue|international klein blue
+Kingfisher
 
 [drop]
 # Spellings written under the wrong answer in prompts.js; each is added back above as an answer of its own.

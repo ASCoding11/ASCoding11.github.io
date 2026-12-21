@@ -468,6 +468,717 @@ Chillstep
 Trapstep|edm trap|trap edm
 Complextro
 Psybient|psychill
+Afro jazz
+Afroswing
+Afro soul
+Afro fusion
+Apala
+Rumba congolaise|congolese rumba
+Ndombolo
+Makossa
+Bikutsi
+Coupe decale
+Semba
+Funana
+Batuque
+Benga
+Genge
+Gengetone
+Chimurenga
+Sungura
+Marabi
+Kwela
+Maskandi
+Shangaan electro
+Shaabi
+Mahraganat
+Andalusian classical music
+Malhun
+Tuareg rock|desert blues
+Wassoulou
+Griot music
+Mande music
+Ethio jazz
+Tizita
+Azmari
+Marrabenta
+Pandza
+Kalindula
+Zamrock
+Hiplife
+Azonto
+Alte
+Street pop
+Asakaa
+Philly club
+Ghetto house
+Acid techno
+Dub techno
+Industrial techno
+Schranz
+UK hardcore
+Rawstyle
+Frenchcore
+Terrorcore
+Darkstep
+Jump up
+Ragga jungle
+Drumstep
+Halftime
+Melodic dubstep
+Afro tech
+Organic house
+Brazilian bass
+Moombahcore
+Dutch house
+Fidget house
+Space disco
+Cosmic disco
+Hi energy
+Euro house
+Euro trance
+Progressive trance
+Vocal trance
+Tech trance
+Scouse house
+Donk
+Bassline
+Speed garage
+Future garage
+UK funky
+Wonky
+Glitch hop
+Broken beat
+Darksynth
+Seapunk
+Witch house music
+Plunderphonics
+Hauntology
+Lowercase music
+Microhouse
+Minimal wave
+Coldwave
+Minimal synth
+Aggrotech
+Power noise
+Harsh noise
+Noisegrind
+Space ambient
+Atmospheric black metal
+Celtic metal
+Slam death metal
+Funeral doom
+Desert rock
+Southern metal
+Progressive death metal
+Sleaze rock
+Soft pop
+Orchestral pop
+Avant pop
+Pub rock
+Queercore
+Post hardcore revival
+Emocore
+Easycore
+Third wave ska
+Two tone ska
+Ska jazz
+Lovers rock
+Dub poetry
+Reggae fusion
+Digital dancehall
+Chutney music|chutney
+Chutney soca
+Parang
+Rapso
+Junkanoo
+Rake and scrape
+Bouyon
+Cadence lypso
+Rara
+Twoubadou
+Bachata urbana
+Merengue tipico
+Perico ripiao
+Guaracha
+Guajira
+Son montuno
+Songo
+Guaguanco
+Nueva trova
+Trova
+Filin
+Boogalou|boogaloo
+Zamba
+Cuarteto
+Murga
+Tango nuevo
+Porro
+Llanera music|musica llanera
+Huayno
+Chicha
+Afro Peruvian music
+Marinera
+Valse criollo
+Saya
+Andean music
+Pagode
+Sertanejo universitario
+Brega
+Tecnobrega
+Maracatu
+Baiao
+Xote
+Samba rock
+Samba reggae
+Sierreno
+Huapango
+Son jarocho
+Bolero ranchero
+Conjunto
+Chicano rap
+Cholo music
+Rock urbano
+Trova yucateca
+Canto nuevo
+Electrocumbia
+Cumbia villera
+Cumbia sonidera
+Tropipop
+Reggaeton romantico
+Perreo
+Neoperreo
+Moombahton latino
+Flamenco pop
+Rumba flamenca
+Copla
+Sevillanas
+Muineira
+Canco catalana
+Nova canco
+Nouvelle chanson
+Variete francaise
+Manouche jazz
+Kabarett
+Liedermacher
+Deutschrock
+Deutschrap
+Alpine folk
+Landler
+Viennese waltz
+Polonaise
+Starogradska
+Entechno
+Nisiotika
+Tsamiko
+Sirtaki
+Bouzouki music
+Italo pop
+Cantautore
+Pizzica
+Stornello
+Fado de Coimbra
+Pimba
+Bard music
+Russian rock
+Russian pop
+Estrada
+Dansband
+Polska
+Swedish house
+Eurovision pop
+Scandipop
+Finnish tango
+Ceilidh
+Hornpipe
+Strathspey
+Sean nos
+Mouth music
+Welsh choir music
+Morris dance music
+English folk
+Folk revival
+Celtic fusion
+Southern soul
+Deep soul
+Memphis soul
+Chicago soul
+Spiritual jazz
+Western jazz
+Latin soul
+Crossover jazz
+Chamber jazz
+Kansas City jazz
+Harlem stride
+Brass band jazz
+Second line
+Swamp rock
+Swamp blues
+Hill country blues
+Soul blues
+Wall of sound
+Brill Building
+Teen idol pop
+Hot rod music
+Folk baroque
+New weird America
+Indie folk rock
+Chamber folk
+Medieval folk
+Nu folk
+Stomp and holler
+Countrypolitan
+Truck driving country
+Urban contemporary gospel
+Hymnody
+Shape note singing|sacred harp
+Ring shout
+Field holler
+Chain gang song
+Appalachian folk
+String band
+Newgrass
+Progressive bluegrass
+Dawg music
+Hapa haole
+Jawaiian
+Island reggae
+Polynesian music
+Maori music
+Aboriginal music|didgeridoo music
+Dunedin sound
+Pacific reggae
+Hindustani classical
+Sufi music
+Bhangra pop
+Asian underground
+Tamil cinema music|kollywood music
+Gaana
+Baul
+Rabindra sangeet
+Bihu
+Dandiya music
+Sufi rock
+Pakistani pop
+Nepali folk
+Lok dohori
+Baila
+Jaipongan
+Pop Sunda
+Indo pop
+Chinese opera
+Peking opera
+Cantonese opera
+Kunqu
+Guoyue
+Chinese rock
+Taiwanese pop
+Hokkien pop
+Kayokyoku
+Visual kei rock
+Japanoise
+Min'yo|minyo
+Taiko
+Idol pop
+K rock
+K indie
+K hip hop
+Trot revival
+Gugak
+Sanjo
+Cai luong
+Ca tru
+Kundiman
+Pinoy rock
+Malay pop
+Dikir barat
+Ashik music
+Persian classical music
+Persian pop
+Turkish pop
+Turkish folk
+Fasil
+Sanat music
+Israeli folk
+Hasidic music
+Jewish liturgical music|cantorial music
+Armenian folk
+Georgian polyphony
+Kurdish music
+Bandari
+Afghan music
+Jazzhop
+Abstract hip hop
+Experimental hip hop
+Mafioso rap
+Bounce rap
+Memphis rap
+Trap soul
+Jerk rap
+Sigilkore
+Sped up music
+Slowed and reverb
+Funk mandelao
+Nerdcore
+Chap hop
+Road rap
+UK rap
+French rap
+German rap|deutschrap music
+Latin hip hop
+Spanish rap
+Italian rap
+Afro trap
+Afro drill
+Kwaito hip hop
+Gangsta house
+Booty bass
+Ghettotech
+Boogie funk
+Disco funk
+Nu soul
+Urban contemporary
+Slow jams
+Bedroom R&B
+Alt pop
+Sad pop
+Egg punk
+Pop rock revival
+Midwest emo revival
+Emo revival
+Indie sleaze
+Landfill indie
+Madchester
+Baggy
+Shoegaze revival
+Sadcore
+Lo fi indie
+Slacker rock
+Noise pop revival
+C86
+Surf punk
+Space pop
+Paisley underground
+Desert psych
+Heavy psych
+Acid rock revival
+Blues revival
+Southern boogie
+Darkwave revival
+Neoclassical darkwave
+Industrial pop
+Parody music
+Educational music
+Halloween music
+Drum corps
+Wedding march
+Library music
+Production music
+Bachelor pad music
+Tiki music
+Cabaret song
+Torch song
+Art song
+Chanson realiste
+Opera buffa
+Opera seria
+Grand opera
+Verismo
+Singspiel
+Masque
+Rock musical
+Pop opera
+Concept album
+Requiem
+Galant
+Romantic era music
+Impressionism|impressionist music
+Expressionism music
+Twelve tone
+Neoclassicism
+Post minimalism
+Spectral music
+Tape music
+Computer music
+Algorithmic music
+Field recording
+Organ music
+Guitar music
+Classical guitar
+Fingerstyle
+Acoustic folk
+Neo classical
+Chamber orchestra
+Brass quintet
+Swing revival
+Neo swing
+Jive
+Lindy hop
+Charleston
+Foxtrot
+Quickstep
+Ballroom music
+Latin ballroom
+Line dance music
+Square dance music
+Contra dance
+Hula
+Haka
+Rave
+Old school rave
+Free tekno
+Tekno
+Deep tech
+Minimal house
+Soulful house
+Vocal house
+Diva house
+Piano house
+Italo house
+French disco
+Jackin house
+Bloghouse
+Dark disco
+EBM revival
+Hard dance
+Lento violento
+Makina
+Bakalao
+Ruta del bakalao
+Eighties pop
+Nineties pop
+Bubblegum dance
+Eurodance revival
+Vocaloid pop
+Mallsoft
+Simpsonwave
+Lofi house
+Outsider house
+Ambient techno
+Ambient pop
+Ambient dub
+Isolationism
+Berlin school
+Progressive electronic
+New age ambient
+Healing music
+Study music
+Sleep music
+Acid blues
+Acid trance
+Acid breaks
+Alternative pop
+Alternative punk
+Ambient black metal
+Ambient folk
+Ambient jazz
+Anarcho folk
+Atmospheric drum and bass
+Avant folk
+Black n roll
+Blues gospel
+Bossa pop
+Brazilian jazz
+Brit rock
+Britfunk
+Britcore
+Cajun fiddle
+Celtic harp music
+Chamber rock
+Chanson francaise
+Chicano soul
+Christian punk
+Christmas pop
+Classic hip hop
+Classical crossover
+Country soul
+Cyberpunk music
+Dark cabaret
+Dark jazz
+Dark pop
+Dark trap
+Death industrial
+Deep funk
+Detroit house
+Disco house
+Doom jazz
+Doomgaze
+Dubwise
+Electric folk
+Electric jazz
+Electro acoustic
+Electronic pop
+Emo trap
+Ethno pop
+Ethnic fusion
+Experimental pop
+Folk jazz
+Folk soul
+Free folk
+French pop
+Funk soul
+Funky breaks
+Garage soul
+Gothic country
+Gothic folk
+Gothabilly
+Groove
+Heavy blues
+Horror synth
+Indie hip hop
+Indie soul
+Industrial hip hop
+Industrial noise
+Jazz blues
+Jazz pop
+Jazz soul
+Jungle techno
+Kawaii future bass
+Latin house
+Latin swing
+Liquid dubstep
+Lo fi rock
+Math pop
+Medieval rock
+Mellow gold
+Melodic house
+Melodic punk
+Modern rock
+Modern country
+Motorik
+Neo rockabilly
+Neo soul jazz
+New age folk
+New country
+Noise jazz
+Nu gaze
+Orchestral rock
+Pagan folk
+Peak time techno
+Piano rock
+Pop metal
+Pop soul
+Pop reggae
+Post industrial
+Post classical
+Power trio rock
+Progressive folk
+Proto metal
+Punk funk
+Punk jazz
+Raga jazz
+Reggae rock
+Reggae dub
+Retro soul
+Rhythmic pop
+Salsa romantica
+Salsa dura
+Samba enredo
+Samba de roda
+Sludge rock
+Smooth soul
+Soul pop
+Space funk
+Space music
+Steampunk music
+Street soul
+Surf pop
+Synth metal
+Tex Mex rock
+Tribal house
+Tropical
+Tropical bass
+UK bass
+UK hip hop
+Urban pop
+Viking folk
+Vocal pop
+War song
+Western classical
+Wonky pop
+World beat|worldbeat
+World fusion
+Yacht soul
+Zouk love
+Zydeco blues
+Arabic pop
+Bossa electronica
+Bubblegum bass
+Celtic folk
+Coffeehouse music
+Cumbia rebajada
+Eurovision
+Experimental electronic
+Folk horror music
+Glam pop
+Gospel blues
+Hip hop jazz
+Instrumental jazz
+Irish rebel music|rebel songs
+Jazz harp
+Lo fi jazz
+Lounge pop
+Mambo jazz
+Maritime music
+Mexican folk
+Minimal electronic
+Modern blues
+Neo bop
+Neo country
+New orleans funk
+Nu breaks
+Outlaw rap
+Piano blues
+Piano jazz
+Polka punk
+Post emo
+Progressive soul
+Psychedelic funk
+Psychedelic jazz
+Reggae pop
+Sea song
+Texas swing
+Vaudeville jazz
+Viking rock
+Zeuhl
+Avant prog
+Brutal prog
+Sympho prog
+Italian prog
+Dungeon synth
+Winter synth
+Comfy synth
+Fantasy synth
+Hardvapour
+Flashcore
+Wave music|wave
+Drift
+Tread
+Hexd
+Krushclub
+Breakbeat garage
+Grime instrumental
+Sinogrime
+Afro deep
+Lingala
+Coladeira
+Kilapanga
+Ngoma
+Seggae
+Salegy
+Tsapiky
+Hiragasy
+Chimurenga music
+Jit
+Kapuka
+Chakacha
+Mugithi
+Ohangla
+Nyatiti
+Kadongo kamu
+Kidandali
+Luga flow
+Bakisimba
 
 [drop]
 # Country-by-country overviews that came in with the data: places, not genres.

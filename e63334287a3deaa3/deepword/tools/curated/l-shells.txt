@@ -399,6 +399,701 @@ Dung beetle
 June bug|june beetle|junebug
 Weevil|weevils
 Orthocone|orthoceras|nautiloid
+Ring cowrie
+Map cowrie
+Golden cowrie
+Egg cowrie
+Deer cowrie
+Arabian cowrie
+Chestnut cowrie
+Serpent's head cowrie
+Mole cowrie
+Snakehead cowrie
+Marble cone
+Tulip cone
+Glory of the sea cone
+Striated cone
+Magician's cone
+Letter cone
+Alphabet cone
+Rock murex
+Banded dye-murex
+Purple dye murex
+Pink-mouthed murex
+Lace murex
+Apple murex
+Giant eastern murex
+Dog whelk
+Red whelk
+Kellet's whelk
+New England neptune
+Pear whelk
+Milk conch
+Hawk-wing conch
+Rooster conch
+West Indian fighting conch
+Strawberry conch
+Scorpion conch
+Giant spider conch
+Music volute
+Bat volute
+Imperial volute
+Purple dwarf olive
+Atlantic triton
+Hairy triton
+Emperor helmet
+Cameo helmet
+Horned helmet
+Partridge tun
+Giant tun
+Major harp
+Papal miter
+Episcopal miter
+Miter shell|mitre shell
+Subulate auger
+Marlinspike auger
+Green turban
+Chestnut turban
+Silver mouth turban
+Wavy turban
+Star shell
+Painted top shell
+Button top shell
+Red abalone
+Green abalone
+Black abalone
+Pink abalone
+White abalone
+Pinto abalone
+Owl limpet
+Giant keyhole limpet
+Flat periwinkle
+Rough periwinkle
+Marsh periwinkle
+Lewis's moon snail
+Northern moon snail
+Frog shell
+Fig shell
+Vase shell
+Spindle shell
+Cerith
+Horn shell
+Bleeding tooth nerite
+Zebra nerite
+Horned nerite
+Babylon shell
+Basket whelk
+Dove shell
+Simnia
+Trivia shell|coffee bean trivia
+Slit shell
+Hoof shell
+Cup-and-saucer limpet
+Ear shell
+River snail
+Japanese trapdoor snail
+Chinese mystery snail
+Channeled apple snail
+Wandering snail
+Great ramshorn
+New Zealand mud snail
+Faucet snail
+Copse snail
+Milk snail
+Rosy wolfsnail
+Hawaiian tree snail
+Partula snail
+Oahu tree snail
+Powelliphanta
+Kauri snail
+Glass snail
+Door snail
+Chrysalis snail
+Cheese snail
+Kentish snail
+Girdled snail
+Hairy snail
+Heath snail
+Decollate snail
+Giant Ghana snail
+Tiger snail
+Wolfsnail
+Lister's river snail
+Nautilus pompilius|palau nautilus
+Crusty nautilus|allonautilus
+Bellybutton nautilus
+Common cuttlefish
+Pharaoh cuttlefish
+Dwarf cuttlefish
+Broadclub cuttlefish
+Pink cuttlefish
+Blue mussel
+Brown mussel
+Horse clam
+Gaper clam
+Topneck clam
+Steamer clam
+Atlantic jackknife clam
+Pacific geoduck
+Nut clam
+Carpet shell
+Palourde clam
+Mahogany clam
+False angel wing
+Wing oyster
+Jewel box
+Bittersweet clam
+Lucina
+Prickly cockle
+Giant Atlantic cockle
+Strawberry cockle
+Egg cockle
+Spiny cockle
+Warty venus
+Sunray venus
+Cross-barred venus
+Washington clam
+Pacific littleneck clam
+Japanese scallop
+Pacific pink scallop
+Rock scallop
+Variegated scallop
+Zigzag scallop
+Kumamoto oyster
+Mangrove oyster
+Akoya pearl oyster
+Gold-lip pearl oyster
+Amber pen shell
+Blood clam|blood cockle
+Turkey wing
+Ponderous ark
+Noah's ark shell
+Trough shell
+Sunset shell
+Wedge clam
+Crocus clam
+Horse's hoof clam
+Smooth giant clam
+Devil's toenail|gryphaea
+Inoceramus
+Exogyra
+Japanese shore crab
+Asian shore crab
+Spanner crab
+Blue king crab
+Golden king crab
+Kona crab
+Purple shore crab
+Lined shore crab
+Coral crab
+Lady crab
+Atlantic rock crab
+Giant Tasmanian crab
+Sheep crab
+Masked crab
+Soldier crab
+Sand bubbler crab
+Marsh crab
+Purple mangrove crab
+Rainbow crab
+Thai devil crab
+Panther crab
+Red claw crab
+Emerald crab
+Teddy bear crab
+Purple pincher|caribbean hermit crab
+Ecuadorian hermit crab
+Strawberry hermit crab
+Blueberry hermit crab
+Blue-legged hermit crab
+Scarlet reef hermit crab
+Anemone hermit crab
+Giant red hermit crab
+Pebble crab
+Three-spot swimming crab
+Freshwater crab
+Red frog crab
+Gazami crab
+Snow crab opilio|opilio crab
+Kelp crab
+Graceful crab
+Spotted reef crab
+Xanthid crab
+California spiny lobster
+Painted spiny lobster
+Ornate spiny lobster
+Spanish lobster
+Shovel-nosed lobster
+Reef lobster
+Blind lobster
+Cape rock lobster
+Hairy squat lobster
+Red squat lobster
+Signal crayfish
+Red swamp crayfish
+Marbled crayfish
+Noble crayfish
+White-clawed crayfish
+Redclaw crayfish
+Murray crayfish
+Tasmanian giant freshwater crayfish
+Rusty crayfish
+Electric blue crayfish
+White shrimp
+Brown shrimp
+Pink shrimp
+Rock shrimp
+Spot prawn
+Cherry shrimp
+Amano shrimp
+Crystal red shrimp
+Bamboo shrimp
+Vampire shrimp
+Harlequin shrimp
+Peppermint shrimp
+Coral banded shrimp
+Skeleton shrimp
+Opossum shrimp|mysid
+Brine shrimp|sea monkey
+Fairy shrimp
+Whiteleg shrimp
+Argentine red shrimp
+Northern prawn
+Banana prawn
+Giant river prawn
+Sand shrimp
+Antarctic krill
+Sea slater
+Sea louse
+Rough woodlouse
+Sand hopper|beach flea
+Scud
+Water flea|daphnia
+Tongue-eating louse
+Lined chiton
+Gumboot chiton
+Mossy chiton
+West Indian chiton
+Monoplacophoran|neopilina
+Purple sea urchin
+Red sea urchin
+Green sea urchin
+Pencil urchin
+Slate pencil urchin
+Long-spined sea urchin
+Collector urchin
+Flower urchin
+Fire urchin
+Turtle barnacle
+Volcano barnacle
+Giant barnacle|picoroco
+Paradoxides
+Phacops
+Elrathia
+Asaphus
+Calymene
+Dalmanites
+Olenellus
+Redlichia
+Isotelus
+Walliserops
+Ogygopsis
+Dicranurus
+Dactylioceras
+Hildoceras
+Parapuzosia
+Baculites
+Scaphites
+Nipponites
+Placenticeras
+Ceratites
+Goniatites
+Perisphinctes
+Asteroceras
+Promicroceras
+Harpoceras
+Pleuroceras
+Amaltheus
+Acanthoceras
+Mantelliceras
+Turrilites
+Hamites
+Ancyloceras
+Douvilleiceras
+Cleoniceras
+Pachydiscus
+Discoscaphites
+Sphenodiscus
+Psiloceras
+Arietites
+Lytoceras
+Phylloceras
+Kosmoceras
+Cardioceras
+Quenstedtoceras
+Macrocephalites
+Stephanoceras
+Endoceras
+Cameroceras
+Aturia
+Terebratula
+Spirifer
+Productus
+Rhynchonella
+Atrypa
+Mucrospirifer
+Protostega
+Carbonemys
+Puentemys
+Kayentachelys
+Eileanchelys
+Eunotosaurus
+Megalochelys|colossochelys
+Ninjemys
+Niolamia
+Desmatochelys
+Allopleuron
+Toxochelys
+Panochthus
+Hoplophorus
+Neosclerocalyptus
+Glyptotherium
+Propalaehoplophorus
+Holmesina
+Pampatherium
+Pampathere
+Euoplocephalus
+Edmontonia
+Nodosaurus
+Borealopelta
+Sauropelta
+Minmi
+Gastonia
+Polacanthus
+Zuul
+Scolosaurus
+Diamondback terrapin
+Ornate diamondback terrapin
+Southern painted turtle
+Common musk turtle
+Eastern spiny softshell
+Three-toed box turtle
+Spotted pond turtle
+Indian pond turtle
+Reeves' turtle
+Crowned river turtle
+Krefft's river turtle
+Murray River turtle
+Batagur
+Horsfield's tortoise
+Egyptian tortoise
+Spur-thighed tortoise
+Common slider
+Hingeback tortoise
+Cherry head red-footed tortoise
+Mountain tortoise|burmese mountain tortoise
+Malayan box turtle
+Cuora
+Spiny hill turtle
+Red-bellied cooter
+Ringed sawback
+Yellow-blotched sawback
+Painted batagur
+Kachuga
+Chinese pangolin
+Sunda pangolin
+Indian pangolin
+Philippine pangolin
+Giant pangolin
+Ground pangolin|temminck's pangolin
+White-bellied pangolin
+Black-bellied pangolin
+Hercules beetle
+Goliath beetle
+Ironclad beetle
+Diabolical ironclad beetle
+Jewel beetle
+Colorado potato beetle
+Tiger beetle
+Ground beetle
+Longhorn beetle
+Darkling beetle
+Bombardier beetle
+Blister beetle
+Click beetle
+Titan beetle
+Atlas beetle
+Elephant beetle
+Japanese beetle
+Christmas beetle
+Rose chafer
+Cockchafer|maybug
+Dor beetle
+Sexton beetle|burying beetle
+Rove beetle
+Diving beetle
+Whirligig beetle
+Leaf beetle
+Fiddler beetle
+Rainbow stag beetle
+Mealworm beetle
+Bark beetle
+Death watch beetle
+Carpet beetle
+Flour beetle
+Stink bug|shield bug
+Seven-spot ladybird
+Asian lady beetle
+True tulip
+Colorful Atlantic natica
+Florida cone
+Measled cowrie
+Atlantic deer cowrie
+Cantharus
+Cloth-of-gold cone
+Courtship cone
+Ivory cone
+Rat cone
+Flag cone
+Prince cone
+Leopard cone
+General cone
+Admiral cone
+Humpback cowrie
+Carnelian cowrie
+Eyed cowrie
+Lynx cowrie
+Honey cowrie
+Onyx cowrie
+Thrush cowrie
+Ramose murex
+Endive murex
+Trophon
+Thorny drupe
+Drupe
+Imperial harp
+Goliath conch
+Silver conch
+Bull conch
+Tiger auger
+Tent olive
+Red-mouth olive
+Ancilla
+Neptune volute
+Cymbiola
+Terebra
+Nassarius
+Knobbed triton
+Pacific triton
+Strawberry top shell
+Thick-lipped drill
+Rapa whelk|veined rapa whelk
+Iceland scallop
+Catarina scallop
+Peruvian scallop
+Bearded horse mussel
+Hooked mussel
+Scorched mussel
+Asian green mussel
+Coxcomb oyster|cockscomb oyster
+Frons oyster
+Nuttall cockle
+Pacific gaper
+Fat gaper
+Asari clam
+Hamaguri clam
+Chocolate clam
+Mossy ark
+Zebra ark
+Bloody ark
+Cut-ribbed ark
+Fingernail clam
+Corbicula
+Red-clawed crab
+Mud fiddler crab
+Sand fiddler crab
+Atlantic ghost crab
+Horned ghost crab
+Sargassum crab
+Pacific rock crab
+Brown box crab
+Harbor crab
+Hairy hermit crab
+Polka-dot hermit crab
+Zebra hermit crab
+Electric blue hermit crab
+Left-handed hermit crab
+Flat-clawed hermit crab
+Long-wristed hermit crab
+Australian land hermit crab
+Black tiger shrimp
+Kuruma prawn
+Royal red shrimp
+Sidestripe shrimp
+Humpback shrimp
+Ridgeback prawn
+Blue shrimp
+Blue tiger shrimp
+Bumblebee shrimp
+Anemone shrimp
+Camel shrimp
+Fire shrimp|blood red shrimp
+Mud shrimp
+Ninja shrimp
+Yellow shrimp
+Blue velvet shrimp
+Blue dream shrimp
+Orange sunkist shrimp
+Snowball shrimp
+Bee shrimp
+Tiger bee shrimp
+Taiwan bee shrimp
+Whisker shrimp
+Furry lobster
+Lobsterette
+Deep-sea lobster
+Blue lobster
+Japanese spiny lobster
+Southern rock lobster
+Western rock lobster
+Eastern rock lobster
+Tropical rock lobster
+Mud lobster
+Dwarf crayfish
+Orange crayfish
+Mexican dwarf crayfish
+Spinycheek crayfish
+Virile crayfish
+Narrow-clawed crayfish
+Stone crayfish
+Sacred scarab
+Green June beetle
+Figeater beetle
+Ten-lined June beetle
+Actaeon beetle
+Rainbow scarab
+Golden scarab
+Jewel scarab
+Emerald ash borer
+Boll weevil
+Giraffe weevil
+Acorn weevil
+Rice weevil
+Palm weevil
+Blue weevil
+Diamond weevil
+Asparagus beetle
+Lily beetle
+Flea beetle
+Mexican bean beetle
+Water scavenger beetle
+Bess beetle
+Carrion beetle
+Keyhole sand dollar
+Arrowhead sand dollar
+Eccentric sand dollar
+Edible sea urchin
+Black sea urchin
+Rock-boring urchin
+Tuxedo urchin
+Pincushion urchin
+Variegated urchin
+Black katy chiton
+Fuzzy chiton
+Atlantic horseshoe crab
+Mangrove horseshoe crab
+Tri-spine horseshoe crab
+Coastal horseshoe crab
+Annam leaf turtle
+Sabine map turtle
+Common box turtle
+Asian yellow pond turtle
+Common mud turtle
+Stripe-necked musk turtle
+Hieroglyphic river cooter
+Suwannee cooter
+Western box turtle
+Woodland box turtle
+Broad-shelled turtle
+Macleay River turtle
+Toad-headed turtle
+Gibba turtle
+Geoffroy's side-necked turtle
+Hilaire's side-necked turtle
+Nile softshell turtle
+Cantor's giant softshell turtle
+Ganges softshell turtle
+River turtle
+Hinged tortoise
+Española giant tortoise|espanola giant tortoise
+San Cristóbal giant tortoise|san cristobal giant tortoise
+Santa Fe giant tortoise
+Darwin Volcano giant tortoise
+Cerro Azul giant tortoise
+Ploughshare tortoise|plowshare tortoise
+Lonesome George
+Gastropod
+Cephalopod
+Spotted cucumber beetle
+Striped cucumber beetle
+Elm leaf beetle
+Grapevine beetle
+Eastern Hercules beetle
+Japanese rhinoceros beetle
+European rhinoceros beetle
+Ox beetle
+Unicorn beetle
+Giant stag beetle
+Lesser stag beetle
+Golden stag beetle
+Giraffe stag beetle
+Black hills beetle
+Asian longhorned beetle
+Cottonwood borer
+Pine sawyer
+Red milkweed beetle
+Eyed click beetle
+Fiery searcher
+Six-spotted tiger beetle
+Bloody-nosed beetle
+Green tiger beetle
+Wasp beetle
+Musk beetle
+Tanbark borer
+Hide beetle
+Larder beetle
+Cigarette beetle
+Drugstore beetle
+Sawtoothed grain beetle
+Pea weevil
+Bean weevil
+Grain weevil
+Nut weevil
+Black vine weevil
+Hazelnut weevil
+Strawberry root weevil
+Clay-coloured weevil
+Pine weevil
+Banana weevil
+Cotton boll weevil
+Sweetpotato weevil
+Coconut rhinoceros beetle
+Spotted porcelain crab
+Purple land crab
+Black land crab
+Giant land crab
+Red land crab
+Mountain crab
+Jamaican land crab
+Caribbean land crab
+Tree-climbing crab
+Signal crab
+Graceful kelp crab
+Northern kelp crab
+Frog crab
+Moon crab
+Purple marsh crab
+Wharf crab
 
 [drop]
 # Group headings and second copies of answers above (their names are added back as spellings under [add]), and

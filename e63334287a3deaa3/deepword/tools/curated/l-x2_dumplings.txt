@@ -974,3 +974,515 @@ Empanadilla de atun
 Empanadas valencianas
 Pasty mexicano|paste
 Paste hidalguense
+Zhaliang
+Dan bing
+Rou bing
+Hujiao bing|pepper bun
+Qingtuan
+Aiwowo
+Lu da gun
+Ba wan
+Run bing
+Coffin bread
+Pineapple cake
+Sun cake|taiyang bing
+Egg yolk pastry|dan huang su
+Snow skin mooncake
+Harumaki
+Temari sushi
+Mame daifuku
+Kintsuba
+Monaka
+Ohagi|botamochi
+Uguisu mochi
+Akafuku
+Momiji manju
+Kuri manju
+Nama yatsuhashi
+Chimaki
+Omurice
+Cream croquette
+Hakata gyoza
+Utsunomiya gyoza
+Hamamatsu gyoza
+Eomandu
+Gimmari
+Kkultteok
+Bukkumi
+Chungmu gimbap
+Mayak gimbap
+Jumeokbap
+Ssambap
+Soondae
+Haggis
+Saumagen
+Zampone
+Banh nam
+Banh la
+Banh pia
+Nem chua
+Nem lui
+Banh trang cuon
+Miang kham
+Kai yat sai
+Khanom sai sai
+Khanom tian
+Lumpia semarang
+Pempek kapal selam
+Batagor
+Tahu isi
+Lalampa
+Nagasari
+Kue bugis
+Kue mendut
+Bakpia
+Martabak manis
+Jalangkote
+Lumpia basah
+Buras|burasa
+Kuih bom
+Pulut inti
+Kikiam
+Rellenong bangus
+Rellenong talong
+Pastel de lengua
+Empanada ilocos|ilocos empanada
+Hopia mongo
+Hopia ube
+Binalot
+Patupat
+Laphing
+Ghughra
+Nevri
+Karjikayi
+Kajjikaya
+Mawa kachori
+Khasta kachori
+Lilva kachori
+Chatti pathiri
+Unnakaya
+Kallummakaya nirachathu
+Lukhmi
+Bharwa bhindi
+Bharwa baingan
+Mughlai paratha|moglai porota
+Baida roti
+Vegetable chop|bengali chop
+Dimer devil
+Bhapa pitha
+Manda pitha
+Enduri pitha
+Kakara pitha
+Til pitha
+Hoshan
+Oromo
+Khanum
+Pyanse
+Khachapuri
+Adjarian khachapuri
+Imeruli khachapuri
+Megruli khachapuri
+Penovani
+Lobiani
+Kubdari
+Achma
+Jingyalov hats
+Shanezhki
+Vatrushka
+Pampushky
+Nalysnyky
+Mlyntsi
+Kartoplianyky
+Kibinai
+Sklandrausis
+Palt
+Kams
+Raspeball|komle|kumla
+Lefse roll
+Rullepolse
+Semla
+Fastelavnsbolle
+Krautkrapfen
+Krautwickel
+Kohlroulade
+Buchteln
+Rohrnudeln
+Topfenstrudel
+Milchrahmstrudel
+Krautstrudel
+Fleischstrudel
+Capuns
+Saucijzenbroodje
+Worstenbrood
+Pasteitje
+Appelflap
+Bossche bol
+Stroopwafel
+Gevulde koek
+Galette complete
+Friand
+Rissole savoyarde
+Ravioles du dauphine
+Barbajuan
+Chou farci
+Petits farcis
+Crepinette
+Gateau basque
+Raviolo al uovo
+Cappellacci
+Timballo
+Sartu di riso
+Stuffed zucchini flowers|fiori di zucca ripieni
+Rotolo
+Crespelle
+Pasticciotto
+Maritozzo
+Scacciata
+Erbazzone
+Focaccia di recco
+Pimientos del piquillo rellenos
+San jacobo
+Cachopo
+Deviled eggs|devilled eggs|stuffed eggs|huevos rellenos
+Calamares rellenos
+Bola de berlim
+Folar
+Bola de carne
+Pao com chourico
+Game pie
+Fidget pie
+Jucy lucy|juicy lucy
+Stuffed burger
+Stuffed pizza|chicago stuffed pizza
+Gringa
+Sincronizada
+Mulita
+Tacos arabes
+Tamal de rajas
+Tamal de mole
+Tamal dulce
+Tamal de chipilin
+Tamal colado
+Vaporcito
+Mucbipollo|pib
+Hallaquitas
+Bollo de mazorca
+Guanimos
+Empanada de verde
+Empanada de viento
+Muchines
+Corviche
+Rocoto relleno
+Aji relleno
+Matambre arrollado
+Ninos envueltos
+Pionono salado
+Sorrentinos
+Canelones
+Bolovo
+Empadao
+Tapioca recheada
+Crepioca
+Beiju
+Bake and saltfish
+Saheena
+Pastelle
+Conkie|ducana
+Pate kode
+Rghaif
+Makroud
+Kaak warka
+Mkate wa nyama
+Agidi
+Koki
+Miondo
+Bobolo
+Chikwangue|kwanga
+Luwombo
+Rollmops
+Kaak bil tamr
+Musakhan rolls
+Malfouf mahshi
+Sheikh el mahshi
+Kleicha
+Kufteh tabrizi
+Cig borek
+Kokorec
+Pacanga boregi
+Puf boregi
+Sobiyet
+Saray sarmasi
+Fistik sarma
+Burma kadayif
+Gemista
+Dolmadakia
+Kalitsounia
+Galaktoboureko
+Koupepia
+Flaouna
+Sheftalia
+Krompirusa
+Sirnica
+Tikvenica
+Japrak
+Sogan dolma
+Punjena pljeskavica
+Kiflice
+Sarmale
+Toltott kaposzta
+Hortobagyi palacsinta
+Gundel palacsinta
+Bejgli
+Buchty
+Krokiety
+Paszteciki
+Stuffed squid
+Stuffed calamari
+Stuffed crab
+Stuffed lobster
+Stuffed fish
+Stuffed trout
+Stuffed salmon
+Stuffed flounder
+Stuffed shrimp
+Stuffed quail
+Stuffed duck
+Stuffed goose
+Stuffed chicken
+Stuffed pork chop
+Stuffed meatloaf
+Stuffed meatballs
+Stuffed cucumber
+Stuffed avocado
+Baked stuffed apple
+Stuffed pear
+Stuffed figs
+Stuffed prunes
+Stuffed pumpkin
+Stuffed sweet potato
+Stuffed chard
+Stuffed portobello
+Stuffed bagel
+Stuffed pancakes
+Stuffed waffle
+Stuffed cookie
+Stuffed cupcake
+Stuffed hash browns
+Stuffed poblano
+Stuffed cherry peppers
+Stuffed banana peppers
+Stuffed croissant
+Stuffed french bread
+Stuffed garlic bread
+Stuffed breadsticks
+Stuffed naan
+Amritsari kulcha|stuffed kulcha
+Bacon wrapped shrimp
+Bacon wrapped scallops
+Bacon wrapped jalapenos
+Bacon wrapped asparagus
+Bacon wrapped chicken
+Sonoran hot dog|bacon wrapped hot dog
+Prosciutto wrapped asparagus
+Rumaki
+Crescent dogs
+Puff pastry pinwheels
+Tortilla pinwheels
+Sushi burrito
+Carne asada burrito
+Al pastor burrito
+Bean and rice burrito
+Chicken burrito
+Shrimp burrito
+Fish burrito
+Veggie burrito
+Burrito de machaca
+Burrito percheron
+Enchiladas verdes
+Enchiladas rojas
+Enmoladas
+Enchiladas potosinas
+Enchiladas mineras
+Papadzules
+Tacos de chorizo
+Tacos de tripa
+Tacos de pollo
+Tacos de bistec
+Tacos de camaron
+Tacos gobernador
+Tacos de papa
+Korean taco
+Quesalupa
+Enchirito
+Beefy 5 layer burrito
+Cheesy roll up
+Cherry turnover
+Blueberry turnover
+Raspberry turnover
+Bear claw
+Fruit kolache
+Cream cheese kolache
+Empanada de pollo
+Empanada de jamon y queso
+Empanada de humita
+Empanada colombiana
+Empanada venezolana
+Empanada chilena
+Empanada argentina
+Empanada de cambray
+Empanada de pina
+Empanada de cajeta
+Empanada de manzana
+Obbattu
+Rajbhog
+Malai sandwich
+Lobster ravioli
+Mushroom ravioli
+Spinach and ricotta ravioli
+Cheese ravioli
+Meat ravioli
+Beet ravioli
+Chocolate ravioli
+Lasagna roll ups|lasagna rolls
+Paccheri ripieni
+Shrimp wonton
+Pork wonton
+Da bao|big bun
+Fried chicken bao
+Chicken bun
+Pork and chive dumpling
+Pan fried bun
+Pierogi with sauerkraut
+Cheese pierogi
+Blueberry pierogi
+Potato pierogi
+Meat pierogi
+Strawberry pierogi
+Cherry vareniki
+Potato vareniki
+Cottage cheese vareniki
+Varenyky
+Siberian dumpling
+Ukrainian dumpling
+Polish dumpling
+Russian dumpling
+Chinese dumpling
+Japanese dumpling
+Korean dumpling
+Nepali dumpling
+Tibetan dumpling
+Georgian dumpling
+Turkish dumpling
+Afghan dumpling
+Mongolian dumpling
+Uyghur dumpling
+Czech dumpling
+Austrian dumpling
+Bavarian dumpling
+Silesian dumpling|kluski slaskie
+Semolina dumpling
+Flour dumpling
+Cornmeal dumpling
+Plantain dumpling
+Cassava dumpling
+Sweet potato dumpling
+Pumpkin dumpling
+Spinach dumpling
+Mushroom and cabbage dumpling
+Crab dumpling
+Scallop dumpling
+Lobster dumpling
+Duck dumpling
+Peking duck dumpling
+Kimchi pork dumpling
+Chocolate dumpling
+Red bean dumpling
+Lotus paste dumpling
+Water chestnut dumpling
+Jade dumpling
+Golden fish dumpling
+Swan dumpling
+Rabbit dumpling
+Goldfish dumpling
+Peach bun|shou tao
+Longevity bun
+Piggy bun
+Panda bun
+Hedgehog bun
+Chicken empanada
+Beef empanada
+Cheese empanada
+Spinach empanada
+Corn empanada
+Tuna empanada
+Shrimp empanada
+Pumpkin empanada
+Apple empanada
+Guava empanada
+Pineapple empanada
+Sweet potato empanada
+Cuban empanada
+Jamaican empanada
+Breakfast empanada
+Chicken samosa
+Lamb samosa
+Paneer samosa
+Chocolate samosa
+Cheese samosa
+Onion samosa
+Noodle samosa
+Patti samosa
+Chicken momo
+Buff momo
+Veg momo
+Pork momo
+Paneer momo
+Cheese momo
+Fried momo
+Steamed momo
+Tandoori momo
+Chocolate momo
+Chicken pelmeni
+Beef pelmeni
+Fish pelmeni
+Mushroom pelmeni
+Beef manti
+Lamb manti
+Pumpkin manti
+Chicken tamale
+Pork tamale
+Beef tamale
+Cheese tamale
+Bean tamale
+Sweet corn tamale
+Strawberry tamale
+Pineapple tamale
+Chocolate tamale
+Chicken gyoza
+Shrimp gyoza
+Vegetable gyoza
+Pork gyoza
+Cheese gyoza
+Chicken wonton
+Vegetable wonton
+Chicken spring roll
+Vegetable spring roll
+Shrimp spring roll
+Duck spring roll
+Pork spring roll
+Banana spring roll
+Chocolate spring roll
+Chicken egg roll
+Pork egg roll
+Vegetable egg roll
+Shrimp egg roll
+Pizza egg roll
+Cheeseburger egg roll
+Mac and cheese egg roll
+Reuben egg roll
+Taco egg roll
+Apple pie egg roll
+Chicken pot sticker
+Pork pot sticker
+Vegetable pot sticker
+Shrimp pot sticker

@@ -184,7 +184,7 @@ Penicillium chrysogenum
 Mucor
 Fusarium
 Candida|thrush fungus
-Baker's yeast|saccharomyces|brewers yeast
+Baker's yeast|saccharomyces|brewers yeast|Saccharomyces cerevisiae
 Cryptococcus
 Trichophyton
 Botrytis|grey mould|gray mold|noble rot
@@ -214,111 +214,111 @@ Russula emetica|the sickener|emetic russula
 Russula virescens|green brittlegill|greencracked brittlegill|quilted green russula
 Charcoal burner|russula cyanoxantha
 Amanita citrina|false death cap
-Grisette
-Tawny grisette
-Jewelled amanita|jeweled amanita
+Grisette|Amanita vaginata
+Tawny grisette|Amanita fulva
+Jewelled amanita|jeweled amanita|Amanita gemmata
 Coccora|coccoli
-Yellow patches
-Royal fly agaric
+Yellow patches|Amanita flavoconia
+Royal fly agaric|Amanita regalis
 Boletus edulis
 Boletus badius
 Bitter bolete|tylopilus felleus
 Devils bolete|satans bolete|rubroboletus satanas
-Lurid bolete
-Scarletina bolete|dotted stem bolete
-Red cracking bolete
-Peppery bolete
-Velvet bolete
-Old man of the woods|strobilomyces strobilaceus
-Painted suillus|painted slippery jack|suillus pictus
+Lurid bolete|Suillus luridus|Suillellus luridus
+Scarletina bolete|dotted stem bolete|Neoboletus luridiformis
+Red cracking bolete|Xerocomellus chrysenteron
+Peppery bolete|Chalciporus piperatus
+Velvet bolete|Suillus variegatus
+Old man of the woods|strobilomyces strobilaceus|Strobilomyces floccopus
+Painted suillus|painted slippery jack|suillus pictus|Suillus spraguei
 Larch bolete|suillus grevillei
 Weeping bolete
 Chicken fat mushroom|suillus americanus
 Orange birch bolete|leccinum versipelle
 Red capped scaber stalk|orange oak bolete|leccinum aurantiacum
-Two colored bolete|bicolor bolete
-Ash tree bolete
+Two colored bolete|bicolor bolete|Baorangia bicolor|Boletus bicolor
+Ash tree bolete|Boletinellus merulioides
 Gilled bolete
-Parasitic bolete
-King bolete of the pines|pine bolete|boletus pinophilus
-Summer bolete|summer cep|boletus reticulatus
-Bronze bolete|black cep|boletus aereus
-Butter bolete
-Ruby bolete
+Parasitic bolete|Pseudoboletus parasiticus
+King bolete of the pines|pine bolete|boletus pinophilus|red pine bolete
+Summer bolete|summer cep|boletus reticulatus|Boletus aestivalis
+Bronze bolete|black cep|boletus aereus|black porcini
+Butter bolete|Butyriboletus appendiculatus
+Ruby bolete|Hortiboletus rubellus
 Chestnut bolete|gyroporus castaneus
-Bitter beech bolete
-Frost's bolete|apple bolete
-Shaggy stalked bolete
-Admirable bolete
-Smooth chanterelle
+Bitter beech bolete|Caloboletus calopus
+Frost's bolete|apple bolete|Butyriboletus frostii
+Shaggy stalked bolete|Aureoboletus betula
+Admirable bolete|Aureoboletus mirabilis
+Smooth chanterelle|Cantharellus lateritius
 Cinnabar chanterelle|red chanterelle
-White chanterelle
+White chanterelle|Cantharellus subalbidus
 Pacific golden chanterelle
 Yellowfoot|winter chanterelle|funnel chanterelle|yellowfoot chanterelle
 Trumpet chanterelle
-False chanterelle
-Scaly chanterelle|woolly chanterelle|scaly vase chanterelle
-Blue chanterelle
+False chanterelle|Hygrophoropsis aurantiaca
+Scaly chanterelle|woolly chanterelle|scaly vase chanterelle|Turbinellus floccosus
+Blue chanterelle|Polyozellus multiplex
 Ashen chanterelle
-Black morel|morchella elata
-Yellow morel|morchella esculenta
+Black morel|morchella elata|Morchella angusticeps
+Yellow morel|morchella esculenta|Morchella americana
 White morel
 Grey morel|gray morel
-Half free morel
+Half free morel|Morchella semilibera
 Burn morel|fire morel
-Thimble morel|early morel
+Thimble morel|early morel|Verpa bohemica|wrinkled thimble cap
 Elfin saddle
 Black elfin saddle|helvella lacunosa
 White elfin saddle|helvella crispa
-Snow morel
+Snow morel|Gyromitra gigas|Gyromitra montana
 Hooded false morel|gyromitra infula
 Saddle fungus
 Black truffle of Perigord|perigord truffle|perigord black truffle|tuber melanosporum
 White Alba truffle|alba truffle|piedmont truffle|italian white truffle|tuber magnatum
-Summer truffle|burgundy truffle|tuber aestivum
-Winter truffle
-Chinese truffle|tuber indicum
-Oregon white truffle
+Summer truffle|burgundy truffle|tuber aestivum|Tuber uncinatum
+Winter truffle|Tuber brumale
+Chinese truffle|tuber indicum|Tuber himalayense
+Oregon white truffle|Tuber oregonense|Tuber gibbosum
 Oregon black truffle
 Desert truffle|terfez|kama
 Bianchetto truffle|whitish truffle|tuber borchii
-Pecan truffle
+Pecan truffle|Tuber lyonii
 False truffle
 Deer truffle|hart's truffle|elaphomyces
 Common puffball|warted puffball|gem studded puffball|lycoperdon perlatum
-Pear shaped puffball|stump puffball
+Pear shaped puffball|stump puffball|Lycoperdon pyriforme
 Mosaic puffball|western giant puffball
 Purple spored puffball|calvatia cyathiformis
 Meadow puffball
 Pestle puffball
 Stalked puffball
 Collared earthstar|geastrum triplex
-Rayed earthstar
-Barometer earthstar|hygroscopic earthstar
-Arched earthstar
-Striate earthstar
-Pepper pot
-Dyeball|dye maker's puffball|dead man's foot|pisolithus|dead man's foot puffball|horse dung fungus
-Fluted bird's nest
-Common bird's nest|field bird's nest
+Rayed earthstar|Geastrum quadrifidum
+Barometer earthstar|hygroscopic earthstar|Astraeus hygrometricus
+Arched earthstar|Geastrum fornicatum
+Striate earthstar|Geastrum striatum
+Pepper pot|Myriostoma coliforme|pepperpot earthstar
+Dyeball|dye maker's puffball|dead man's foot|pisolithus|dead man's foot puffball|horse dung fungus|Pisolithus arhizus
+Fluted bird's nest|Cyathus striatus
+Common bird's nest|field bird's nest|Crucibulum laeve
 White egg bird's nest
 Dog stinkhorn|mutinus caninus
 Elegant stinkhorn|devils dipstick|mutinus elegans
-Basket stinkhorn|red cage fungus|latticed stinkhorn|red cage|clathrus ruber
-Lizard's claw stinkhorn|lizard claw
-Column stinkhorn
-Starfish fungus|anemone stinkhorn
-Netted stinkhorn
+Basket stinkhorn|red cage fungus|latticed stinkhorn|red cage|clathrus ruber|lattice stinkhorn
+Lizard's claw stinkhorn|lizard claw|Lysurus mokusin
+Column stinkhorn|Clathrus columnatus
+Starfish fungus|anemone stinkhorn|Aseroe rubra
+Netted stinkhorn|Ileodictyon cibarium
 Sand stinkhorn
-Earth tongue
+Earth tongue|Geoglossum fallax
 Black earth tongue
 Green earth tongue
-Jelly tongue
+Jelly tongue|Pseudohydnum gelatinosum
 Yellow brain fungus|yellow brain|tremella mesenterica
 Black jelly roll|black witches butter|exidia glandulosa
-Amber jelly roll
-Jelly baby fungus|jelly babies
-Tripe fungus
+Amber jelly roll|Exidia recisa
+Jelly baby fungus|jelly babies|Leotia lubrica
+Tripe fungus|Auricularia mesenterica
 Apricot jelly
 Toothed jelly fungus|jelly tooth|cat's tongue|pseudohydnum
 Leafy brain
@@ -328,16 +328,16 @@ Yellow stagshorn|jelly antler|calocera viscosa
 Crown tipped coral|crown coral|artomyces pyxidatus
 Purple coral
 Golden coral
-White coral fungus
+White coral fungus|Clavaria fragilis|white worm coral
 Upright coral
-Wrinkled coral
+Wrinkled coral|Clavulina rugosa
 Crested coral|clavulina cristata
-Grey coral|gray coral
-Violet coral
+Grey coral|gray coral|Clavulina cinerea
+Violet coral|Clavaria zollingeri
 Strap coral
 Club coral
 Giant club|clavariadelphus pistillaris|pestle shaped coral|giant club fungus
-Truncate club coral|flat topped coral
+Truncate club coral|flat topped coral|Clavariadelphus truncatus
 Orange spindle coral
 Meadow coral
 Coral tooth fungus|comb tooth|hericium coralloides
@@ -345,7 +345,7 @@ Bear's head tooth|hericium americanum
 Scaly hedgehog|shingled hedgehog|hawk's wing|sarcodon imbricatus
 Spiny puffball
 Velvet tooth
-Orange spine
+Orange spine|Hydnellum aurantiacum
 Earpick fungus|auriscalpium
 Fused tooth
 Terracotta hedgehog|hydnum rufescens
@@ -361,7 +361,7 @@ Chicken of the woods of the west|western chicken of the woods|laetiporus gilbert
 White chicken of the woods|laetiporus cincinnatus
 Oak bracket
 Red belted conk|red banded polypore|fomitopsis pinicola
-Agarikon|quinine conk|laricifomes|larch bracket
+Agarikon|quinine conk|laricifomes|larch bracket|Laricifomes officinalis|Fomitopsis officinalis
 Hemlock varnish shelf|ganoderma tsugae|hemlock reishi
 Western varnished conk|ganoderma oregonense
 Southern bracket
@@ -370,17 +370,17 @@ Thin walled maze polypore|daedaleopsis confragosa
 Oak mazegill|maze gill|daedalea quercina
 Lumpy bracket|trametes gibbosa
 Hairy bracket|trametes hirsuta
-Cinnabar polypore|cinnabar red polypore|pycnoporus|cinnabar bracket
+Cinnabar polypore|cinnabar red polypore|pycnoporus|cinnabar bracket|Pycnoporus cinnabarinus
 Violet toothed polypore|trichaptum biforme
 Mossy maze polypore|cerrena unicolor
-Smoky polypore|bjerkandera adusta
+Smoky polypore|bjerkandera adusta|smoky bracket
 Shaggy bracket|inonotus hispidus
 Willow bracket|phellinus igniarius
 Purple pore bracket
-Bitter bracket|bitter oyster|luminous panellus
+Bitter bracket|bitter oyster|luminous panellus|Panellus stipticus
 Mock oyster|phyllotopsis|mock oyster mushroom
-Angel wings
-Late fall oyster|olive oysterling|sarcomyxa
+Angel wings|Pleurocybella porrigens
+Late fall oyster|olive oysterling|sarcomyxa|Sarcomyxa serotina
 Veiled oyster
 Branched oyster|pleurotus cornucopiae
 Phoenix oyster|indian oyster|grey oyster|gray oyster|pleurotus pulmonarius
@@ -410,21 +410,21 @@ Salt loving mushroom
 Flat top agaricus
 Glistening ink cap|mica cap|glistening inkcap|coprinellus micaceus
 Common ink cap|common inkcap|tippler's bane|coprinopsis atramentaria
-Fairy inkcap|trooping crumble cap|fairy bonnet
-Magpie inkcap|magpie fungus
-Hare's foot inkcap
-Pleated inkcap|japanese umbrella inky
+Fairy inkcap|trooping crumble cap|fairy bonnet|Coprinellus disseminatus
+Magpie inkcap|magpie fungus|Coprinopsis picacea
+Hare's foot inkcap|Coprinopsis lagopus
+Pleated inkcap|japanese umbrella inky|Parasola plicatilis
 Snowy inkcap
 Firerug inkcap
-Weeping widow
-Pale brittlestem
-Common stump brittlestem
+Weeping widow|Lacrymaria lacrymabunda
+Pale brittlestem|Psathyrella candolleana
+Common stump brittlestem|Psathyrella piluliformis
 Clustered brittlestem
-Haymaker|haymaker's mushroom|lawn mower's mushroom
-Egghead mottlegill
-Petticoat mottlegill
+Haymaker|haymaker's mushroom|lawn mower's mushroom|Panaeolus foenisecii
+Egghead mottlegill|Panaeolus semiovatus
+Petticoat mottlegill|Panaeolus papilionaceus
 Turf mottlegill
-Banded mottlegill
+Banded mottlegill|Panaeolus cinctulus
 Psilocybe cubensis|golden teacher|cubes
 Wavy cap|psilocybe cyanescens
 Psilocybe azurescens|flying saucer mushroom
@@ -434,119 +434,119 @@ Panaeolus
 Conocybe|dunce cap
 White dunce cap
 Deadly dapperling|lepiota brunneoincarnata
-Shield dapperling
+Shield dapperling|Lepiota clypeolaria
 Stinking dapperling|lepiota cristata
 Freckled dapperling
-Sharp scaled parasol
-Green spored parasol|green spored lepiota|false parasol|vomiter|chlorophyllum molybdites
+Sharp scaled parasol|Lepiota aspera|Echinoderma asperum
+Green spored parasol|green spored lepiota|false parasol|vomiter|chlorophyllum molybdites|vomiter mushroom
 Lawn parasol
 Slender parasol
 Fawn pluteus|deer mushroom|deer shield|pluteus cervinus
-Willow shield
-Lion shield|yellow shield
+Willow shield|Pluteus salicinus
+Lion shield|yellow shield|Pluteus leoninus
 Velvet shield
 Satin shield
 Golden pluteus
 Bark mushroom
 Wrinkled peach
-Silky rosegill
+Silky rosegill|Volvariella bombycina|silky sheath
 Stubble rosegill
-Rooting shank|hymenopellis|rooted collybia
-Spindle shank
-Spotted toughshank|spotted tough shank
-Butter cap|butter cap mushroom
-Russet toughshank
+Rooting shank|hymenopellis|rooted collybia|Hymenopellis radicata|Xerula radicata
+Spindle shank|Gymnopus fusipes
+Spotted toughshank|spotted tough shank|Rhodocollybia maculata
+Butter cap|butter cap mushroom|Rhodocollybia butyracea
+Russet toughshank|Gymnopus dryophilus
 Clustered toughshank
-Wood woollyfoot
-Garlic parachute|garlic mushroom|garlic marasmius
-Horsehair parachute|horsehair fungus
-Collared parachute|pinwheel mushroom
+Wood woollyfoot|Gymnopus peronatus
+Garlic parachute|garlic mushroom|garlic marasmius|Marasmius scorodonius|Mycetinis scorodonius
+Horsehair parachute|horsehair fungus|Marasmius androsaceus
+Collared parachute|pinwheel mushroom|Marasmius rotula
 Oak pinwheel
-Bleeding bonnet|bleeding fairy helmet
-Saffrondrop bonnet
-Lilac bonnet
-Rosy bonnet
-Clustered bonnet
-Common bonnet
+Bleeding bonnet|bleeding fairy helmet|Mycena haematopus
+Saffrondrop bonnet|Mycena crocata
+Lilac bonnet|Mycena pura
+Rosy bonnet|Mycena rosea
+Clustered bonnet|Mycena inclinata
+Common bonnet|Mycena galericulata
 Angel's bonnet
 Bark bonnet
 Walnut mycena
 Bitter bonnet
-Orange mycena
+Orange mycena|Mycena leaiana
 Lilac mycena
-Glowing mycena|bleeding mycena
-Pixie's parasol
+Glowing mycena|bleeding mycena|Mycena lux-coeli
+Pixie's parasol|Mycena interrupta
 Chlorophos mushroom|mycena chlorophos
 Bitter poisonpie
-Poisonpie
-Brown roll rim|poison pax
-Velvet roll rim
+Poisonpie|Hebeloma crustuliniforme|poison pie
+Brown roll rim|poison pax|Paxillus involutus
+Velvet roll rim|Tapinella atrotomentosa|Paxillus atrotomentosus
 Fiber cap|fibrecap|fibercap
-Deadly fibrecap|brick red fibrecap
+Deadly fibrecap|brick red fibrecap|Inocybe erubescens
 Straw fibrecap
-White fibrecap
+White fibrecap|Inocybe geophylla
 Lilac fibrecap
-Splitting fibrecap
+Splitting fibrecap|Inocybe rimosa
 Deadly webcap|cortinarius rubellus
 Fool's webcap|cortinarius orellanus
-Bloodred webcap|blood red webcap
-Surprise webcap
+Bloodred webcap|blood red webcap|Cortinarius sanguineus
+Surprise webcap|Cortinarius semisanguineus
 Violet webcap|cortinarius violaceus
-Banded webcap
+Banded webcap|Cortinarius armillatus
 Bruising webcap
 Sunset webcap
-Cinnamon webcap
+Cinnamon webcap|Cortinarius cinnamomeus
 Cortinarius caperatus
-Bulbous honey fungus
-Dark honey fungus|armillaria ostoyae|humongous fungus
-Ringless honey fungus
+Bulbous honey fungus|Armillaria gallica
+Dark honey fungus|armillaria ostoyae|humongous fungus|Armillaria solidipes
+Ringless honey fungus|Armillaria tabescens|Desarmillaria tabescens
 Shaggy scalycap|shaggy pholiota|pholiota squarrosa
-Golden scalycap
+Golden scalycap|Pholiota aurivella
 Bonfire scalycap
-Brick cap|brick tuft|hypholoma lateritium
+Brick cap|brick tuft|hypholoma lateritium|Hypholoma sublateritium|brick top
 Conifer tuft|hypholoma capnoides
 Sooty brownie
-Spectacular rustgill|laughing gym|laughing jim|big laughing gym
+Spectacular rustgill|laughing gym|laughing jim|big laughing gym|Gymnopilus junonius
 Common rustgill
-Plums and custard
+Plums and custard|Tricholomopsis rutilans
 Verdigris agaric|verdigris toadstool|stropharia aeruginosa
-Blue roundhead
-Dung roundhead
+Blue roundhead|Stropharia caerulea
+Dung roundhead|Stropharia semiglobata|Protostropharia semiglobata
 Garland roundhead
-Redlead roundhead
+Redlead roundhead|Leratiomyces ceres
 Mower's mushroom
 Deadly galerina|funeral bell|autumn skullcap|galerina marginata
 Dung mushroom
-Meadow waxcap|meadow wax cap|hygrocybe pratensis
-Snowy waxcap|snowy wax cap|hygrocybe virginea
+Meadow waxcap|meadow wax cap|hygrocybe pratensis|Cuphophyllus pratensis
+Snowy waxcap|snowy wax cap|hygrocybe virginea|Cuphophyllus virgineus
 Scarlet waxcap|scarlet wax cap|hygrocybe coccinea
-Crimson waxcap
+Crimson waxcap|Hygrocybe punicea
 Parrot waxcap|parrot toadstool|parrot mushroom|gliophorus psittacinus
-Blackening waxcap|witch's hat|witches hat|hygrocybe conica
-Pink waxcap|ballerina waxcap|ballerina
-Golden waxcap
+Blackening waxcap|witch's hat|witches hat|hygrocybe conica|conical waxcap
+Pink waxcap|ballerina waxcap|ballerina|Porpolomopsis calyptriformis
+Golden waxcap|Hygrocybe chlorophana
 Butter waxcap
 Citrine waxcap
 Heath waxcap
 Splendid waxcap
 Honey waxcap
-Vermilion waxcap
+Vermilion waxcap|Hygrocybe miniata
 Oily waxcap
 Slimy waxcap
 Glutinous waxcap
 Goblet waxcap
 Spangle waxcap
-Ivory woodwax
-Herald of winter
+Ivory woodwax|Hygrophorus eburneus
+Herald of winter|Hygrophorus hypothejus
 Larch woodwax
 Golden spotted woodwax
 Fragrant woodwax
-White matsutake|american matsutake
-Man on horseback|yellow knight|canary trich|tricholoma equestre
-Soapy knight
-Sulphur knight
+White matsutake|american matsutake|Tricholoma magnivelare|Tricholoma murrillianum
+Man on horseback|yellow knight|canary trich|tricholoma equestre|Tricholoma flavovirens
+Soapy knight|Tricholoma saponaceum
+Sulphur knight|Tricholoma sulphureum
 Grey knight|gray knight|tricholoma terreum
-Tiger tricholoma|tiger knight
+Tiger tricholoma|tiger knight|Tricholoma pardinum
 Birch knight
 Scaly knight
 Burnt knight
@@ -554,20 +554,20 @@ Matt knight
 Red brown knight|blushing knight
 Leopard knight
 Stinking knight
-Field blewit|blue leg|blue legs|lepista saeva
-Sordid blewit
+Field blewit|blue leg|blue legs|lepista saeva|Lepista personata
+Sordid blewit|Lepista sordida
 Clouded agaric|clouded funnel|clitocybe nebularis
-Club foot
+Club foot|Ampulloclitocybe clavipes
 Aniseed funnel|aniseed toadstool|anise mushroom|clitocybe odora
-Fool's funnel|sweating mushroom
+Fool's funnel|sweating mushroom|Clitocybe rivulosa
 Ivory funnel|clitocybe dealbata
-Common funnel
+Common funnel|Infundibulicybe gibba
 Trooping funnel|monk's head|infundibulicybe geotropa
 Tawny funnel
 Giant funnel
 Frosty funnel
 Fragrant funnel
-Miller|the miller|sweetbread mushroom|clitopilus prunulus
+Miller|the miller|sweetbread mushroom|clitopilus prunulus|the miller mushroom
 Deceiver|the deceiver|lackluster laccaria|laccaria laccata
 Bicolored deceiver|bicolor deceiver
 Scurfy deceiver
@@ -587,39 +587,39 @@ Pinkgill
 Cucumber cap
 Orange mosscap
 Moss bell
-Beech milkcap
+Beech milkcap|Lactarius subdulcis
 Woolly milkcap|bearded milkcap|lactarius torminosus
-Fleecy milkcap
-Peppery milkcap|lactarius piperatus
-Ugly milkcap
-Oakbug milkcap
-Curry milkcap
-Coconut milkcap
-Rufous milkcap
+Fleecy milkcap|Lactarius vellereus|Lactifluus vellereus
+Peppery milkcap|lactarius piperatus|Lactifluus piperatus|pepper milkcap
+Ugly milkcap|Lactarius turpis|Lactarius necator
+Oakbug milkcap|Lactarius quietus
+Curry milkcap|Lactarius camphoratus
+Coconut milkcap|Lactarius glyciosmus
+Rufous milkcap|Lactarius rufus
 Grey milkcap|gray milkcap
-Tawny milkcap|weeping milk cap|voluminous latex milky|lactarius volemus
+Tawny milkcap|weeping milk cap|voluminous latex milky|lactarius volemus|Lactifluus volemus
 Fishy milkcap
 Bleeding milkcap|lactarius sanguifluus
-False saffron milkcap
-Corrugated milkcap|corrugated milk cap
-Candy cap|candy cap mushroom|maple syrup mushroom|lactarius rubidus
+False saffron milkcap|Lactarius deterrimus
+Corrugated milkcap|corrugated milk cap|Lactarius corrugis|Lactifluus corrugis
+Candy cap|candy cap mushroom|maple syrup mushroom|lactarius rubidus|Lactarius fragilis|Lactarius camphoratus candy cap
 Yellow latex milky
 Silver blue milky
 Burnt sugar milky
 Orange milkcap
-Slimy milkcap
-Purple brittlegill
+Slimy milkcap|Lactarius blennius
+Purple brittlegill|Russula atropurpurea
 Blackening brittlegill|russula nigricans|blackening russula
 Crab brittlegill|shrimp russula|shellfish scented russula|russula xerampelina
 Common yellow brittlegill|ochre brittlegill|russula ochroleuca
-Geranium brittlegill
+Geranium brittlegill|Russula fellea
 Bloody brittlegill
-Fragile brittlegill|fragile russula
-Beechwood sickener
-Primrose brittlegill
-Yellow swamp brittlegill
+Fragile brittlegill|fragile russula|Russula fragilis
+Beechwood sickener|Russula nobilis|Russula mairei
+Primrose brittlegill|Russula sardonia
+Yellow swamp brittlegill|Russula claroflava
 Velvet brittlegill
-Stinking brittlegill|stinking russula
+Stinking brittlegill|stinking russula|Russula foetens
 Almond brittlegill
 Coppery brittlegill
 Powdery brittlegill
@@ -632,24 +632,24 @@ Tacky green russula
 Rosy russula
 Purple and yellow russula
 White hedgehog
-Depressed hedgehog|hydnum umbilicatum
-Pig's ear|pig's ear gomphus
+Depressed hedgehog|hydnum umbilicatum|belly button hedgehog
+Pig's ear|pig's ear gomphus|Gomphus clavatus
 Wooly chanterelle
 Clustered blue chanterelle
 Ash tree mushroom
-Green elfcup|green elf cup|green stain|green stain fungus
+Green elfcup|green elf cup|green stain|green stain fungus|Chlorociboria aeruginascens|green wood cup
 Stalked scarlet cup
-Eyelash cup|eyelash fungus|eyelash pixie cup
-Bay cup
+Eyelash cup|eyelash fungus|eyelash pixie cup|Scutellinia scutellata
+Bay cup|Peziza badia
 Common cup fungus|cup fungus
 Brown cup
 Vinegar cup
-Hare's ear|rabbit's ear
-Lemon disco
+Hare's ear|rabbit's ear|Otidea onotica
+Lemon disco|Bisporella citrina|lemon drops
 Yellow fairy cups
-Black bulgar|black bulgaria|rubber buttons
+Black bulgar|black bulgaria|rubber buttons|Bulgaria inquinans
 Bachelor's buttons
-Purple jellydisc
+Purple jellydisc|Ascocoryne sarcoides
 Jellied false coral
 Toothpick fungus
 Dead moll's fingers
@@ -657,22 +657,22 @@ Beech woodwart|hypoxylon fragiforme
 Hypoxylon
 Coral spot|coral spot fungus|nectria cinnabarina
 Blackfoot fungus
-Dog vomit slime mold|scrambled egg slime|dog vomit slime mould|flowers of tan
-Wolf's milk slime mold|wolfs milk|toothpaste slime
-Many headed slime|physarum
+Dog vomit slime mold|scrambled egg slime|dog vomit slime mould|flowers of tan|Fuligo septica
+Wolf's milk slime mold|wolfs milk|toothpaste slime|Lycogala epidendrum
+Many headed slime|physarum|Physarum polycephalum
 Pretzel slime mold
-Coral slime mold
+Coral slime mold|Ceratiomyxa fruticulosa
 Carnival candy slime mold
 Raspberry slime mold|tubifera
 Tapioca slime mold
 Pink slime mold
 False puffball slime
-Stemonitis|chocolate tube slime mold
+Stemonitis|chocolate tube slime mold|Stemonitis splendens
 Hairy parchment|hairy curtain|hairy curtain crust|stereum hirsutum
 Bleeding parchment|bleeding oak crust
 Silverleaf fungus|silver leaf|chondrostereum purpureum
-Wrinkled crust
-Jelly rot
+Wrinkled crust|Phlebia radiata
+Jelly rot|Phlebia tremellosa|Merulius tremellosus
 Dry rot|dry rot fungus|serpula|serpula lacrymans
 Wet rot|cellar fungus|coniophora puteana
 White rot fungus
@@ -680,8 +680,8 @@ Brown rot fungus
 Soft rot fungus
 Blue stain fungus|sapstain
 Scaly pholiota
-Earthfan|earth fan
-Stinking earthfan
+Earthfan|earth fan|Thelephora terrestris
+Stinking earthfan|Thelephora palmata
 Rosette earthfan
 Eastern cauliflower mushroom
 Spongy cauliflower
@@ -841,21 +841,21 @@ Drumstick truffleclub
 Hypomyces|parasitic mold
 Bolete eater|bolete mold
 Gold bolete mold
-Collybia parasite|powdercap strangler
-Piggyback rosegill|piggyback mushroom
-Powdery piggyback|asterophora
+Collybia parasite|powdercap strangler|Collybia cirrhata
+Piggyback rosegill|piggyback mushroom|Volvariella surrecta
+Powdery piggyback|asterophora|Asterophora lycoperdoides
 Turkey tail mushroom
 False turkey tail
 Birch mazegill|lenzites betulina|multicolor gill polypore|gilled polypore
 Blushing rosette
-Velvet top fungus|dyer's polypore|dyer's mazegill|phaeolus schweinitzii|phaeolus|dyer's polypore mushroom
+Velvet top fungus|dyer's polypore|dyer's mazegill|phaeolus schweinitzii|phaeolus|dyer's polypore mushroom|velvet top
 Resinous polypore|ischnoderma|resinous polypore mushroom
 Mustard yellow polypore
 Rooting polypore
 Spring polypore
 Blue cheese polypore|postia caesia
 Bitter polypore
-Tuckahoe|poria|fu ling|china root|hoelen|wolfiporia
+Tuckahoe|poria|fu ling|china root|hoelen|wolfiporia|Wolfiporia cocos|Poria cocos|poria mushroom
 Bondarzewia
 Climacodon
 Schizophyllum commune
@@ -866,13 +866,13 @@ Smith's amanita
 Gemmed amanita
 Strangulated amanita
 Snakeskin grisette
-Orange grisette
+Orange grisette|Amanita crocea
 Yellow fly agaric
 Sweetheart mushroom
 Pine spike|spike cap|slimy spike|rosy spike
-Copper spike
+Copper spike|Chroogomphus rutilus
 Larch spike
-Slimy spike cap
+Slimy spike cap|Gomphidius glutinosus
 Ink stain bolete
 Hollow bolete
 Rough stemmed bolete
@@ -886,16 +886,16 @@ Russell's bolete
 Shaggy bolete
 Butter mushroom
 Brown field cap
-Spring fieldcap
+Spring fieldcap|Agrocybe praecox
 Bearded fieldcap
 Blue green stropharia
 Lacy stropharia
-Yellow fieldcap
+Yellow fieldcap|Bolbitius titubans
 Snowball mushroom
 Saffron parasol
 Chlorophyllum
 Leucoagaricus
-Leucocoprinus|flowerpot parasol|yellow houseplant mushroom|plantpot dapperling|flower pot mushroom
+Leucocoprinus|flowerpot parasol|yellow houseplant mushroom|plantpot dapperling|flower pot mushroom|Leucocoprinus birnbaumii
 Lepista
 Volvariella
 Pluteus
@@ -932,7 +932,7 @@ Rhodocollybia
 Collybia
 Strobilurus|cone cap
 Baeospora|conifercone cap
-Oudemansiella|porcelain fungus|porcelain mushroom|poached egg fungus
+Oudemansiella|porcelain fungus|porcelain mushroom|poached egg fungus|Oudemansiella mucida
 Xerula
 Tubaria
 Kuehneromyces
@@ -1112,3 +1112,705 @@ Irpex
 Spongipellis
 Tyromyces chioneus|white cheese polypore
 Laetiporus conifericola
+Mousseron
+Koshin shiitake
+Varnished conk
+Oregon reishi
+Bovista plumbea
+Leopard earthball
+Agaricus silvicola
+Agaricus sylvaticus
+Pleurotus populinus
+Pleurotus dryinus
+Hypsizygus ulmarius
+Ganoderma lingzhi
+Ganoderma sinense
+Ganoderma curtisii
+Phellinus tremulae
+Sparassis radicata
+Sparassis spathulata
+Ophiocordyceps sinensis
+Isaria
+Beauveria bassiana
+Metarhizium anisopliae
+Kalahari truffle
+Terfezia boudieri
+Tirmania nivea
+Black winter truffle
+Musky truffle
+Garlic truffle
+Smooth black truffle
+Morchella conica
+Morchella importuna
+Verpa conica
+Helvella vespertina
+Helvella elastica
+Helvella acetabulum
+Cantharellus californicus
+Cantharellus friesii
+Cantharellus amethysteus
+Cantharellus pallens
+Cantharellus cascadensis
+Cantharellus roseocanus
+Cantharellus appalachiensis
+Cantharellus tenuithrix
+Craterellus fallax
+Craterellus lutescens
+Craterellus ignicolor
+Craterellus odoratus
+Fragrant chanterelle
+Flame chanterelle
+Sarcodon squamosus
+Boletus variipes
+Boletus separans
+Boletus subcaerulescens
+Boletus chippewaensis
+Boletus pallidus
+Summer porcini
+Suillus brevipes
+Suillus tomentosus
+Suillus pungens
+Suillus cavipes
+Suillus lakei
+Suillus placidus
+Suillus caerulescens
+Leccinum holopus
+Xerocomellus zelleri
+Rubroboletus pulcherrimus
+Aureoboletus projectellus
+Austroboletus gracilis
+Phylloporus rhodoxanthus
+Lanmaoa
+Amanita jacksonii
+Amanita excelsa
+Amanita spissa
+Amanita franchetii
+Amanita frostiana
+Amanita parcivolvata
+Amanita smithiana
+Amanita exitialis
+Amanita fuliginea
+Amanita subjunquillea
+Amanita ponderosa
+Amanita hemibapha
+Amanita calyptroderma
+Amanita velosa
+Amanita porphyria
+Amanita strobiliformis
+Amanita solitaria
+Amanita echinocephala
+Amanita ceciliae
+Amanita sinicoflava
+Amanita lavendula
+Amanita brunnescens
+Amanita flavorubescens
+Amanita persicina
+Amanita chrysoleuca
+Amanita mappa
+Amanita aprica
+Amanita pantherinoides
+Amanita multisquamosa
+Amanita cokeri
+Amanita abrupta
+Amanita onusta
+Amanita thiersii
+Amanita longipes
+Amanita atkinsoniana
+Amanita daucipes
+Amanita ravenelii
+Amanita polypyramis
+Amanita rhopalopus
+Amanita peckiana
+Amanita silvicola
+Amanita protecta
+Amanita augusta
+Amanita novinupta
+Amanita constricta
+Amanita pachycolea
+Amanita vernicoccora
+Amanita magniverrucata
+Amanita breckonii
+Amanita populiphila
+Amanita tenuifolia
+Amanita arocheae
+Amanita basii
+Amanita laurae
+Amanita banningiana
+Amanita murrilliana
+Amanita volvata
+Amanita pelioma
+Panaeolus cyanescens
+Psilocybe tampanensis
+Psilocybe zapotecorum
+Psilocybe caerulescens
+Psilocybe allenii
+Psilocybe ovoideocystidiata
+Psilocybe subaeruginosa
+Gymnopilus spectabilis
+Gymnopilus penetrans
+Gymnopilus sapineus
+Galerina autumnalis
+Conocybe filaris
+Conocybe apala
+Conocybe tenera
+Pholiotina rugosa
+Agrocybe pediades
+Agrocybe dura
+Stropharia ambigua
+Psilocybe coprophila
+Deconica
+Clitocybe fragrans
+Paralepista flaccida
+Leucopaxillus albissimus
+Entoloma sinuatum
+Entoloma clypeatum
+Entoloma rhodopolium
+Entoloma hochstetteri
+Blue mushroom
+Entoloma murrayi
+Entoloma incanum
+Entoloma serrulatum
+Shield pinkgill
+Calocybe carnea
+Lyophyllum fumosum
+Lyophyllum connatum
+Tricholoma portentosum
+Tricholoma columbetta
+Tricholoma imbricatum
+Tricholoma focale
+Tricholoma populinum
+Tricholoma ustale
+Tricholoma vaccinum
+Tricholoma caligatum
+Tricholoma scalpturatum
+Poplar knight
+Blue spotted knight
+Waxy laccaria
+Laccaria bicolor
+Laccaria proxima
+Hebeloma radicosum
+Cortinarius traganus
+Cortinarius camphoratus
+Cortinarius alboviolaceus
+Cortinarius iodes
+Cortinarius archeri
+Cortinarius purpurascens
+Cortinarius collinitus
+Cortinarius trivialis
+Cortinarius mucosus
+Inosperma
+Pseudosperma
+Inocybe lacera
+Inocybe sororia
+Russula aeruginea
+Russula paludosa
+Russula rosea
+Russula integra
+Russula queletii
+Russula vinosa
+Russula decolorans
+Russula olivacea
+Russula grata
+Russula laurocerasi
+Russula cerolens
+Russula crustosa
+Russula variata
+Russula compacta
+Russula densifolia
+Russula adusta
+Russula delica
+Russula chloroides
+Russula parazurea
+Russula heterophylla
+Russula ionochlora
+Russula cessans
+Russula torulosa
+Russula amoena
+Russula silvicola
+Russula subnigricans
+Russula aurea
+Russula puellaris
+Russula lepida
+Lactarius salmonicolor
+Lactarius pubescens
+Lactarius chrysorrheus
+Lactarius tabidus
+Lactarius helvus
+Lactarius thyinos
+Lactarius fuliginosus
+Lactarius lignyotus
+Lactarius scrobiculatus
+Lactarius resimus
+Lactarius trivialis
+Lactarius uvidus
+Lactarius hygrophoroides
+Lactifluus hygrophoroides
+Hygrocybe cantharellus
+Hygrophorus chrysodon
+Hygrophorus camarophyllus
+Hygrophorus marzuolus
+March mushroom
+Marzuolo
+Hygrophorus pudorinus
+Hygrophorus agathosmus
+Hygrophorus erubescens
+Hygrophorus olivaceoalbus
+Chrysomphalina chrysophylla
+Golden gilled gerronema
+Mycena polygramma
+Mycena galopus
+Mycena epipterygia
+Mycena luxaeterna
+Filoboletus manipularis
+Luminescent panellus
+Omphalotus olivascens
+Omphalotus japonicus
+Neonothopanus gardneri
+Flor de coco
+Shoestring fungus
+Bootlace fungus
+Marasmius siccus
+Marasmius alliaceus
+Megacollybia platyphylla
+Collybia tuberosa
+Strobilurus esculentus
+Strobilurus tenacellus
+Baeospora myosura
+Velvet stem
+Lentinellus ursinus
+Lentinellus cochleatus
+Lentinus sajor-caju
+Neolentinus lepideus
+Neolentinus ponderosus
+Panus conchatus
+Panus rudis
+Hohenbuehelia petaloides
+Crepidotus mollis
+Crepidotus variabilis
+Gomphidius roseus
+Chroogomphus vinicolor
+Lepiota josserandii
+Lepiota subincarnata
+Lepiota castanea
+Chlorophyllum brunneum
+Chlorophyllum olivieri
+Leucoagaricus americanus
+Leucocoprinus cepistipes
+Pluteus chrysophaeus
+Pluteus petasatus
+Pluteus umbrosus
+Cyathus olla
+Nidula
+Sphaerobolus stellatus
+Cannonball fungus
+Pilobolus crystallinus
+Phallus ravenelii
+Phallus rubicundus
+Pseudocolus fusiformis
+Stinky squid
+Lysurus cruciatus
+Geastrum saccatum
+Geastrum fimbriatum
+Geastrum pectinatum
+Geastrum coronatum
+Geastrum rufescens
+Tulostoma brumale
+Winter stalkball
+Battarrea phalloides
+Sandy stiltball
+Podaxis pistillaris
+Desert shaggy mane
+Dacrymyces stillatus
+Guepinia helvelloides
+Exidia nigricans
+Exidia crenata
+Tremella foliacea
+Phaeotremella foliacea
+Ascocoryne cylichnium
+Cudonia circinans
+Spathularia flavida
+Fairy fan
+Mitrula paludosa
+Swamp beacon
+Microglossum viride
+Trichoglossum hirsutum
+Hairy earth tongue
+Ramaria flava
+Ramaria formosa
+Ramaria aurea
+Ramaria stricta
+Ramaria rasilispora
+Ramaria largentii
+Ramaria araiospora
+Ramaria abietina
+Ramaria sanguinea
+Pink tipped coral
+Salmon coral
+Clavaria purpurea
+Clavaria vermicularis
+Clavulina coralloides
+Clavulinopsis helvola
+Clavulinopsis corniculata
+Clavulinopsis laeticolor
+Handsome club
+Clavariadelphus ligula
+Typhula erythropus
+Macrotyphula fistulosa
+Pipe club
+Thelephora vialis
+Albatrellus confluens
+Albatrellus flettii
+Albatrellus ellisii
+Blue capped polypore
+Greening goat's foot
+Scutiger pes-caprae
+Goat's foot
+Jahnoporus hirtus
+Polyporus badius
+Picipes badius
+Cerioporus varius
+Lentinus brumalis
+Lentinus arcularius
+Neofavolus alveolaris
+Hexagonal pored polypore
+Trichaptum abietinum
+Gloeophyllum trabeum
+Postia stiptica
+Abortiporus biennis
+Hapalopilus rutilans
+Purple dye polypore
+Pycnoporellus fulgens
+Coltricia perennis
+Onnia tomentosa
+Heterobasidion annosum
+Gloeoporus dichrous
+Irpex lacteus
+Milk white toothed polypore
+Steccherinum ochraceum
+Hericium cirrhatum
+Creolophus cirrhatus
+Tiered tooth
+Spongipellis spumeus
+Ischnoderma resinosum
+Stereum rugosum
+Stereum sanguinolentum
+Stereum ostrea
+Xylobolus frustulatus
+Ceramic parchment
+Hymenochaete rubiginosa
+Hymenochaete tabacina
+Peniophora quercina
+Vuilleminia comedens
+Exidiopsis
+Sarcoscypha dudleyi
+Sarcoscypha occidentalis
+Western scarlet cup
+Ruby elfcup
+Microstoma floccosum
+Shaggy scarlet cup
+Plectania melastoma
+Urnula craterium
+Galiella rufa
+Peziza vesiculosa
+Peziza repanda
+Peziza varia
+Peziza domiciliana
+Pachyella clypeata
+Otidea leporina
+Tarzetta cupularis
+Humaria hemisphaerica
+Hairy fairy cup
+Geopora arenicola
+Sarcosphaera coronaria
+Disciotis venosa
+Neobulgaria pura
+Beech jellydisc
+Xylaria longipes
+Kretzschmaria deusta
+Brittle cinder
+Annulohypoxylon multiforme
+Hypoxylon fuscum
+Biscogniauxia nummularia
+Diatrype stigma
+Diatrype disciformis
+Ustulina deusta
+Rhytisma acerinum
+Tar spot
+Hypomyces chrysospermus
+Hypomyces hyalinus
+Hypomyces luteovirens
+Asterophora parasitica
+Squamanita
+Tolypocladium ophioglossoides
+Tolypocladium capitatum
+Elaphocordyceps
+Ophiocordyceps nutans
+Ophiocordyceps sphecocephala
+Wasp cordyceps
+Cordyceps tenuipes
+Isaria tenuipes
+Ophiocordyceps dipterigena
+Cordyceps cicadae
+Cicada flower
+Termitomyces titanicus
+Termitomyces eurrhizus
+Termitomyces albuminosus
+Jizong mushroom
+Attine fungus
+Ambrosiella
+Raffaelea
+Laboulbeniales
+Saccharomyces boulardii
+Saccharomyces bayanus
+Schizosaccharomyces pombe
+Distiller's yeast
+Aspergillus sojae
+Aspergillus fumigatus
+Aspergillus terreus
+Aspergillus nidulans
+Aspergillus luchuensis
+Monascus purpureus
+Rhizopus oryzae
+Mucor mucedo
+Mucor circinelloides
+Penicillium rubens
+Penicillium glaucum
+Penicillium nalgiovense
+Penicillium marneffei
+Talaromyces marneffei
+Botrytis cinerea
+Fusarium graminearum
+Fusarium oxysporum
+Alternaria alternata
+Cladosporium herbarum
+Chaetomium
+Ulocladium
+Aureobasidium pullulans
+Epicoccum
+Acremonium
+Exophiala
+Wangiella
+Phialophora
+Fonsecaea
+Cryptococcus neoformans
+Cryptococcus gattii
+Histoplasma capsulatum
+Coccidioides immitis
+Blastomyces dermatitidis
+Paracoccidioides
+Pneumocystis jirovecii
+Candida glabrata
+Candida tropicalis
+Candida parapsilosis
+Malassezia furfur
+Malassezia globosa
+Trichophyton rubrum
+Trichophyton mentagrophytes
+Trichophyton tonsurans
+Microsporum canis
+Epidermophyton floccosum
+Sporothrix schenckii
+Batrachochytrium dendrobatidis
+Batrachochytrium salamandrivorans
+Pseudogymnoascus destructans
+Ophidiomyces
+Geomyces
+Nosema
+Microsporidia
+Rozella
+Neocallimastix
+Allomyces
+Rhizophagus irregularis
+Glomus intraradices
+Epichloë
+Neotyphodium
+Magnaporthe oryzae
+Pyricularia oryzae
+Puccinia graminis
+Puccinia triticina
+Puccinia striiformis
+Hemileia vastatrix
+Phakopsora pachyrhizi
+Cronartium ribicola
+Gymnosporangium juniperi-virginianae
+Melampsora lini
+Uromyces appendiculatus
+Ustilago tritici
+Ustilago nuda
+Tilletia caries
+Tilletia indica
+Sporisorium
+Taphrina deformans
+Taphrina betulina
+Exobasidium vaccinii
+Ophiostoma novo-ulmi
+Ophiostoma ulmi
+Cryphonectria parasitica
+Hymenoscyphus fraxineus
+Chalara
+Zymoseptoria tritici
+Blumeria graminis
+Erysiphe necator
+Podosphaera xanthii
+Podosphaera leucotricha
+Venturia inaequalis
+Monilinia fructicola
+Monilinia laxa
+Sclerotinia sclerotiorum
+Rhizoctonia solani
+Verticillium dahliae
+Gaeumannomyces graminis
+Ceratocystis platani
+Diplodia
+Botryosphaeria
+Cytospora
+Guignardia bidwellii
+Elsinoe
+Colletotrichum
+Glomerella
+Cercospora beticola
+Mycosphaerella
+Pseudocercospora
+Fusarium oxysporum cubense
+Leptosphaeria maculans
+Pyrenophora
+Cochliobolus
+Bipolaris
+Drechslera
+Stemphylium
+Cercosporella
+Phoma lingam
+Didymella
+Ascochyta
+Diaporthe
+Phomopsis
+Valsa
+Nectria galligena
+Neonectria
+Apiognomonia
+Gnomonia
+Dothistroma
+Lophodermium
+Rhabdocline
+Phellinus weirii
+Arcyria denudata
+Trichia
+Dictyostelium
+Mucilago crustacea
+Enteridium lycoperdon
+Reticularia lycoperdon
+Tubifera ferruginosa
+Leocarpus fragilis
+Hemitrichia serpula
+Badhamia
+Diderma
+Didymium
+Comatricha
+Cribraria
+Cladonia rangiferina
+Cladonia cristatella
+Cladonia pyxidata
+Cladonia fimbriata
+Cladonia chlorophaea
+Xanthoria parietina
+Common orange lichen
+Evernia prunastri
+Letharia vulpina
+Lobaria pulmonaria
+Peltigera canina
+Umbilicaria
+Rhizocarpon geographicum
+Graphis scripta
+Parmelia sulcata
+Hypogymnia physodes
+Flavoparmelia caperata
+Ramalina farinacea
+Lecanora muralis
+Physcia
+Candelaria
+Caloplaca
+Teloschistes
+Cetraria islandica
+Roccella tinctoria
+Lasallia
+Collema
+Leptogium
+Sticta
+Pseudocyphellaria
+Bryoria
+Alectoria
+Horsehair lichen
+Witch's hair lichen
+Thamnolia
+Whiteworm lichen
+Stereocaulon
+Baeomyces rufus
+Dibaeis baeomyces
+Pink earth lichen
+Icmadophila ericetorum
+Candy lichen
+Lepraria
+Dust lichen
+Verrucaria
+Endocarpon
+Pertusaria
+Ochrolechia
+Mycoblastus
+Lecidea
+Acarospora
+Chrysothrix
+Gold dust lichen
+Sulphur dust lichen
+Vulpicida
+Rock posy
+Rhizoplaca
+Elegant sunburst lichen
+Fire dot lichen
+Toninia
+shiitake|Lentinus edodes|shiitake mushroom
+maitake|sheep's head mushroom|ram's head mushroom
+lions mane|pom pom blanc
+chicken of the woods|chicken mushroom
+reishi|lingzhi mushroom
+turkey tail|turkey tail fungus
+black trumpet|trompette de la mort
+hedgehog mushroom|sweet tooth
+matsutake|matsutake mushroom
+birch polypore|birch bracket
+artists conk|artist's bracket
+beefsteak fungus|ox tongue|poor man's beefsteak
+wine cap|godzilla mushroom
+scarlet elf cup|scarlet elfcup
+bleeding tooth fungus|strawberries and cream fungus
+jack o lantern mushroom|Omphalotus olearius|Omphalotus illudens
+ghost fungus|Omphalotus nidiformis
+ergot|Claviceps purpurea
+zombie ant fungus|Ophiocordyceps unilateralis
+sheathed woodtuft|sheathed woodtuft mushroom
+pioppino|Agrocybe aegerita|velvet pioppini|chestnut pioppino
+shimeji|seafood mushroom
+huitlacoche|Ustilago maydis
+tempeh mold|Rhizopus oligosporus
+bread mold|Rhizopus stolonifer|black bread mold
+black mold|Stachybotrys chartarum
+veiled lady|Dictyophora indusiata|crinoline stinkhorn|long net stinkhorn|bamboo pith
+shaggy parasol|Macrolepiota rhacodes
+magic mushroom|Psilocybe mexicana
+velvet shank|Flammulina populicola|winter mushroom
+Small stagshorn|Calocera cornea
+golden spindles|Clavulinopsis fusiformis
+white dapperling|Leucoagaricus leucothites
+goliath webcap|Cortinarius praestans
+oyster rollrim|Tapinella panuoides
+queen bolete|Boletus regineus
+royal bolete|Butyriboletus regius
+rooting bolete|Caloboletus radicans
+ravenel's bolete|Pulveroboletus ravenelii
+ornate stalked bolete|Retiboletus ornatipes
+chrome footed bolete|Harrya chromipes
+black velvet bolete|Tylopilus alboater
+violet gray bolete|Tylopilus plumbeoviolaceus
+aspen bolete|Leccinum insigne
+foxy bolete|Leccinum vulpinum
+manzanita bolete|Leccinum manzanitae
+hazel bolete|Leccinellum pseudoscabrum

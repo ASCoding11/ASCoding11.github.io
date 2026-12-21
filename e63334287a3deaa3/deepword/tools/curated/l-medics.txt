@@ -794,6 +794,191 @@ Hospital administrator|hospital manager|hospital director|practice manager|healt
 Orderly|hospital porter|porter|hospital orderly|patient transporter
 # ---- animals
 Vet nurse|veterinary nurse|vet tech|veterinary technician|vet assistant|veterinary assistant|vet technician
+Pediatric hematologist
+Pediatric infectious disease specialist
+Pediatric allergist
+Educational psychologist
+Neuropsychiatrist
+Community psychiatric nurse
+Endovascular surgeon
+Pancreatic surgeon
+Liver surgeon
+Hernia surgeon
+Brain surgeon
+Surgical resident
+Surgical registrar
+House surgeon
+Specialist registrar
+Medical student
+Chief of surgery
+Float nurse
+Stroke nurse
+Ambulatory care nurse
+Parish nurse
+Army medic
+X ray technician
+EMG technician
+Cardiovascular technologist
+Ophthalmic assistant
+Optometric technician
+Orthotic technician
+Pedorthist
+Clinical laboratory scientist
+Theatre technician
+Sterile processing technician
+Nuclear pharmacist
+Physical therapist
+Kinesiotherapist
+Rolfer
+Hydrotherapist
+Aquatic therapist
+Voice therapist
+Respiratory physiotherapist
+Respiratory physiologist
+Clinical physiologist
+Rehabilitation engineer
+Iridologist
+Nutritional therapist
+Traditional healer
+Witch doctor
+Shaman
+Hakim
+Vaidya
+Kampo doctor
+Amchi
+Inyanga
+Medicine woman
+Hilot
+Albularyo
+Partera
+Granny midwife
+Surgeons mate
+Loblolly boy
+Sick berth attendant
+Almoner
+Healthcare support worker
+Personal care assistant
+Caregiver
+Auxiliary nurse
+Ward assistant
+Veterinary radiologist
+Veterinary anesthesiologist
+Veterinary neurologist
+Veterinary internist
+Small animal vet
+Poultry vet
+Aquatic vet|fish vet
+Veterinary epidemiologist
+Clinical pharmacologist
+Cytopathologist
+Neurotologist
+Pediatric otolaryngologist
+Phoniatrician
+Foot doctor
+Bone doctor
+Heart doctor
+Skin doctor
+Eye doctor
+Animal doctor
+Perinatal nurse
+Obstetric anesthesiologist
+Cardiac anesthesiologist
+Neuroanesthesiologist
+Perinatal psychiatrist
+Liaison psychiatrist
+Community pediatrician
+Immunohematologist
+Hematologist oncologist
+Upper limb surgeon
+Musculoskeletal physician
+Pediatric intensivist
+Pediatric emergency physician
+Health inspector
+Sanitarian
+Infection preventionist
+Occupational hygienist
+Industrial hygienist
+Regimental medical officer
+Physician scientist
+Physician
+Anesthetist|anaesthetist
+Speech pathologist
+Dietician
+Surgical intern
+Pediatric resident
+Psychiatry resident
+Clinical nurse manager
+Nurse supervisor
+Nurse navigator
+Oncology nurse navigator
+Heart failure nurse
+Tissue viability nurse
+Parkinsons nurse
+Epilepsy nurse
+Dementia nurse
+Admiral nurse
+Marie Curie nurse
+Rural nurse
+Bush nurse
+Flying nurse
+Virtual nurse
+Nursing student
+Midwifery student
+Dental student
+Veterinary student
+Pharmacy student
+Pathology resident
+On call doctor
+Anaesthesia associate
+Surgical care practitioner
+Advanced clinical practitioner
+Emergency nurse practitioner
+Mental health nurse practitioner
+Women's health nurse practitioner
+Adult gerontology nurse practitioner
+Dermatology nurse practitioner
+Orthopedic physician assistant
+Cardiology physician assistant
+Emergency medicine physician assistant
+Anesthesia technologist
+Perioperative practitioner
+Endoscopy technician
+Electrophysiology technician
+Holter technician
+Stress test technician
+Ophthalmic nurse practitioner
+Optometry assistant
+Contact lens optician
+Hearing instrument specialist
+Audiology assistant
+Cochlear implant audiologist
+Speech therapy assistant
+Dysphagia therapist
+Stammering therapist
+Orofacial myofunctional therapist
+Myofunctional therapist
+Sleep therapist
+Sleep dentist
+Sedation dentist
+Emergency dentist
+Family dentist
+Geriatric dentist
+Special care dentist
+Dental public health specialist
+Oral and maxillofacial radiologist
+Oral radiologist
+Dental radiographer
+Dental anesthesiologist
+Dental sedationist
+Orthodontic assistant
+Orthodontic technician
+Dental ceramist
+Denture technician
+Crown and bridge technician
+Maxillofacial prosthetist
+Anaplastologist
+Medical photographer
+Medical artist
 
 [drop]
 # The same job the hand-written list already has (now a spelling, see [add]).

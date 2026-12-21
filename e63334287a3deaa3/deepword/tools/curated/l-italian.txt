@@ -685,6 +685,528 @@ Macchiato
 Marocchino
 Bicerin
 Sgroppino al limone
+Mafalde
+Lumaconi
+Ziti
+Calamarata
+Candele
+Ditali
+Mezze maniche
+Mezzi rigatoni
+Penne lisce
+Pennette
+Sagne
+Sagne torte
+Busiate
+Pipe rigate
+Gigli
+Creste di gallo
+Ruote
+Farfalline
+Risoni
+Tubetti
+Quadrucci
+Grattini
+Alfabeto pasta
+Conchigliette
+Puntine
+Cuscus trapanese|couscous trapanese
+Maccheroni al ferro
+Fusilli lunghi
+Ziti lunghi
+Zitoni
+Perciatelli
+Spaghettoni
+Spaghettini
+Fedelini
+Reginette
+Fettuccelle
+Strangozzi
+Umbricelli
+Pinci
+Ciriole
+Manfricoli
+Tonnarelli
+Maccheroni alla chitarra
+Busiata
+Cavatieddi
+Strascinati
+Ndunderi
+Gnocchetti sardi
+Andarinos
+Strichetti
+Tagliatelle verdi
+Mandilli de saea
+Croxetti
+Biechi
+Blecs
+Cjarsons
+Spatzle
+Gnocchi di susine
+Gnocchi di semolino
+Chicche
+Gnocchetti
+Topini
+Gnocchi di castagne
+Spaghetti alla carbonara
+Spaghetti alla gricia
+Vermicelli alle vongole
+Spaghetti con le cozze
+Spaghetti ai ricci di mare
+Spaghetti alla poverella
+Spaghetti cacio e pepe
+Spaghetti alle acciughe
+Spaghetti alla tarantina
+Spaghetti alla luciana
+Spaghetti con la colatura
+Spaghetti and meatballs
+Paccheri alla genovese
+Ziti alla genovese
+Paccheri allo scoglio
+Ziti al forno
+Mezze maniche alla gricia
+Tonnarelli cacio e pepe
+Bucatini alla gricia
+Rigatoni alla gricia
+Pollo alla romana
+Filetti di baccala
+Pizza e mortazza
+Cicoria ripassata
+Garofolato
+Picchiapo
+Polpette di bollito
+Polpette di melanzane
+Polpette di ricotta
+Zuppa di soffritto
+Mozzarella in carrozza
+Casatiello
+Tortano
+Sfogliatella riccia
+Sfogliatella frolla
+Insalata di rinforzo
+Polpo allinsalata
+Totani e patate
+Alici in tortiera
+Peperoni imbottiti
+Melanzane a funghetto
+Pasta e cucuzza
+Pasta mista
+Pani ca meusa|pane con la milza
+Stigghiola
+Busiate al pesto trapanese
+Genovesi ericine
+Sfince
+Testa di turco
+Pane cunzato
+Pasta chi vruoccoli arriminati
+Farsumagru|falsomagro
+Coniglio in agrodolce
+Pesce spada alla ghiotta
+Stoccafisso alla ghiotta
+Polpette di sarde
+Frittedda
+Malloreddus alla campidanese
+Fregola con arselle
+Casu marzu
+Fiore sardo
+Pecorino sardo
+Pecora in cappotto
+Missoltini
+Marubini
+Nervetti
+Mostarda di cremona|mostarda
+Pesce in carpione
+Tajarin
+Finanziera
+Tomini
+Tonno di coniglio
+Bagnet verde
+Salsa verde
+Pansoti con salsa di noci
+Trenette al pesto
+Coniglio alla ligure
+Acciughe ripiene
+Frisceu
+Brandacujun
+Torta di verdure
+Pasta e fasoi
+Sopa coada
+Moeche
+Schie
+Granseola
+Folpetti
+Bovoletti
+Cicchetti
+Jota
+Musetto
+Brovada e muset
+Kaiserschmarrn
+Tortel di patate
+Smacafam
+Squacquerone
+Parmigiano reggiano
+Aceto balsamico
+Spongata
+Salama da sugo
+Pasticcio di maccheroni
+Cecina
+Tordelli
+Francesina
+Lesso rifatto
+Fegatelli
+Copate
+Torta al testo
+Lenticchie di castelluccio
+Ciauscolo
+Scrippelle mbusse
+Pallotte cacio e ova
+Timballo teramano
+Ferratelle
+Calcionetti
+Riso patate e cozze|tiella barese
+Sgagliozze
+Popizze
+Pittule
+Rustico leccese
+Purceddhruzzi
+Calzone di cipolla
+Puccia
+Peperoni cruschi
+Lucanica
+Ciaudedda
+Morzello
+Pitta
+Pitta mpigliata
+Zippole calabresi
+Licurdia
+Chicken alfredo
+Shrimp alfredo
+Deep dish pizza|chicago style pizza
+New york style pizza
+Detroit style pizza
+St louis style pizza
+New haven pizza|apizza
+Garlic knots
+Toasted ravioli
+Spiedie
+Utica greens
+Chicken riggies
+Sunday gravy
+Chicken tetrazzini
+Italian rum cake
+Pizza rustica|pizzagaina
+Easter bread
+Shrimp parmesan
+Meatball parmesan
+Sausage parmesan
+Chicken parmigiana sandwich
+Lasagna soup
+Sausage and lentil soup
+Escarole soup
+Pecorino romano
+Parmigiano
+Montasio
+Bitto
+Castelmagno
+Robiola
+Toma
+Raschera
+Murazzano
+Quartirolo
+Crescenza
+Caciotta
+Provola
+Fior di latte
+Bocconcini
+Ricotta salata
+Ricotta forte
+Canestrato pugliese
+Piave cheese
+Monte veronese
+Puzzone di moena
+Formaggio di fossa
+Burrino
+Lonza
+Salame toscano
+Sopressa
+Testa in cassetta
+Spalla cotta
+Culatta
+Pane casareccio
+Pagnotta
+Filone
+Biova
+Pane di semola
+Cannoncini
+Bigne
+Profiteroles
+Crostata di ricotta
+Savoiardi
+Zuccherini
+Nucatoli
+Taralli dolci
+Ciambelline al vino
+Pastine di mandorla
+Torta margherita
+Panettone gastronomico
+Grattachecca
+Cremolata
+Sorbetto
+Coviglia
+Monte bianco
+Mandorlato
+Pinoccate
+Nepitelle
+Petrali
+Pitta nchiusa
+Scaliddre
+Cuzzupa
+Spremuta
+Chinotto
+Aranciata
+Orzata
+Caffe shakerato
+Affogato al gelato
+Crema di caffe
+Cioccolata calda
+Granita di mandorla
+Granita alla mora
+Granita al gelso
+Gelato alla nocciola
+Gelato al cioccolato
+Fiordilatte gelato
+Gelato alla stracciatella
+Gelato al limone
+Gelato al caffe
+Gelato alla fragola
+Bacio gelato
+Gelato al tiramisu
+Zuppa di ceci
+Zuppa di castagne
+Zuppa di funghi
+Zuppa di porri
+Zuppa di zucca
+Minestra di riso
+Minestra di verdure
+Minestrina
+Pastina in brodo
+Brodo di pollo
+Brodo di carne
+Tortellini con panna e prosciutto
+Pasta alla carbonara
+Fettuccine ai funghi
+Fettuccine al ragu
+Lasagne ai funghi
+Lasagne di pesce
+Lasagne vegetariane
+Cannelloni di carne
+Cannelloni al ragu
+Risotto alla marinara
+Risotto al pomodoro
+Risotto ai gamberi
+Risotto allo zafferano
+Risotto alle fragole
+Risotto al gorgonzola
+Risotto al prosecco
+Risotto alla salsiccia
+Risotto ai quattro formaggi
+Risotto con zucca e salsiccia
+Pizza margherita sbagliata
+Pizza alla napoletana
+Pizza al pesto
+Pizza vegetariana
+Pizza con salame piccante
+Pizza nduja
+Pizza mortadella e pistacchio
+Pizza al gorgonzola
+Pizza tartufata
+Pizza con patate e rosmarino
+Pizza con fiori di zucca
+Pizza pugliese
+Pizza calabrese
+Pizza contadina
+Pizza wurstel e patatine
+Pizza ripiena
+Pizza scrocchiarella
+Pizza a portafoglio
+Pizza fritta montanara
+Calzone al forno
+Panzerotti fritti
+Pizzette
+Focaccine
+Focaccia alle olive
+Focaccia al rosmarino
+Focaccia alle cipolle
+Focaccia con pomodorini
+Schiacciata all olio
+Piadina con prosciutto e squacquerone
+Piadina crudo e rucola
+Crescione alle erbe
+Tigelle con lardo
+Gnocco fritto con salumi
+Crostini al pomodoro
+Crostini con fegatini
+Bruschetta ai funghi
+Bruschetta con lardo
+Insalata di rucola
+Rucola e parmigiano
+Insalata di pomodori
+Insalata di ceci
+Insalata di patate
+Insalata di pasta
+Insalata di tonno
+Insalata di gamberi
+Ceci e baccala
+Lenticchie e cotechino
+Polenta con spezzatino
+Polenta e salsiccia
+Polenta con gorgonzola
+Polenta pasticciata
+Polenta concia valdostana
+Fonduta valdostana
+Carbonade valdostana
+Seupa valpellinentse
+Mocetta
+Lardo di arnad
+Fontina valdostana
+Tegole valdostane
+Torta di pane
+Tortelli di patate mugellani
+Gnocchi di zucca al burro e salvia
+Gnocchi al gorgonzola
+Gnocchi quattro formaggi
+Gnocchi alla sorrentina al forno
+Gnocchi al ragu
+Pasta alla bolognese
+Pasta al sugo
+Pasta in bianco
+Pasta al burro
+Pasta burro e parmigiano
+Pasta al nero di seppia
+Pasta ai frutti di mare
+Pasta allo scoglio
+Pasta con salsiccia
+Pasta con pancetta
+Pasta con piselli e prosciutto
+Pasta con melanzane
+Pasta con pomodorini
+Pasta con tonno e olive
+Pasta e ceci alla romana
+Pasta e lenticchie alla napoletana
+Spaghetti alle zucchine
+Spaghetti al tonno
+Spaghetti al ragu
+Spaghetti alla bolognese
+Spaghetti alle cozze
+Spaghetti ai gamberi
+Spaghetti con le alici
+Spaghetti con aglio
+Spaghetti al burro
+Spaghetti alla checca
+Spaghetti alla ciociara
+Spaghetti all amatriciana
+Penne al pomodoro
+Penne alla norma
+Penne al salmone
+Penne panna e prosciutto
+Penne ai quattro formaggi
+Farfalle al salmone
+Farfalle con piselli
+Fusilli al pesto
+Rigatoni al ragu
+Rigatoni con salsiccia
+Mezze penne
+Orecchiette al ragu
+Orecchiette con salsiccia
+Cavatelli al sugo
+Linguine al nero di seppia
+Linguine con gamberi
+Linguine con scampi
+Tagliatelle con salmone
+Tagliatelle burro e salvia
+Pappardelle al ragu
+Pappardelle ai funghi
+Ravioli al ragu
+Ravioli al pomodoro
+Ravioli di zucca
+Ravioli di carne
+Ravioli di pesce
+Ravioli capresi
+Tortellini al ragu
+Tortelloni ricotta e spinaci
+Tortelloni burro e salvia
+Agnolotti al sugo d arrosto
+Cappelletti al ragu
+Anolini in brodo
+Raviolini
+Mezzelune ripiene
+Saltimbocca alla romana
+Ossobuco alla milanese
+Vitello alla parmigiana
+Pollo alla parmigiana
+Pollo al limone
+Pollo alla marsala
+Pollo al forno con patate
+Petto di pollo alla griglia
+Cotolette di pollo
+Scaloppine ai funghi
+Bistecca alla pizzaiola
+Carne alla pizzaiola
+Arrosto di vitello
+Vitello al forno
+Brasato di manzo
+Stracotto al chianti
+Manzo all olio
+Carpaccio di manzo
+Carpaccio di pesce
+Tartare di tonno
+Crudo di pesce
+Gamberi al limone
+Gamberi in padella
+Cozze gratinate
+Vongole alla marinara
+Sauté di cozze e vongole
+Frittura di calamari
+Calamari alla griglia
+Polpo alla griglia
+Spiedini di gamberi
+Spiedini di carne
+Salsiccia alla griglia
+Grigliata mista
+Grigliata di pesce
+Orata alla griglia
+Spigola al sale
+Pesce al cartoccio
+Spaghetti al cartoccio
+Trota alle mandorle
+Merluzzo al pomodoro
+Sogliola alla mugnaia
+Tonno scottato
+Uova al pomodoro
+Frittata di zucchine
+Frittata di patate
+Frittata di spinaci
+Tortino di patate
+Sformato di verdure
+Flan di zucchine
+Parmigiana di zucchine
+Zucchine alla parmigiana
+Patate al rosmarino
+Patate e peperoni
+Piselli al prosciutto
+Spinaci al burro
+Carciofi trifolati
+Cavolfiore gratinato
+Finocchi gratinati
+Radicchio alla griglia
+Melanzane grigliate
+Peperoni in padella
+Torta salata
+Quiche italiana
+Panino con la porchetta
+Panino con mortadella
+Panino al prosciutto
+Toast prosciutto e formaggio
 
 [drop]
 # Not Italian, or not a dish: other countries' food, sweets sold under a brand name, and plain ingredients.

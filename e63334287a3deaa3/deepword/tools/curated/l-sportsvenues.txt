@@ -1099,3 +1099,583 @@ Cowes
 Crucible Theatre|the crucible|crucible
 Alexandra Palace|ally pally
 The Palestra Philadelphia|the cathedral of college basketball
+Stade Pierre Mauroy
+Allianz Riviera
+Matmut Atlantique
+Stade de la Beaujoire
+Roazhon Park
+Stade de la Meinau
+Borussia Park
+Red Bull Arena Leipzig
+Weserstadion
+Europa Park Stadion
+RheinEnergieStadion
+Merkur Spiel Arena
+Stadion An der Alten Forsterei
+Millerntor Stadion
+Mewa Arena
+Stadio Luigi Ferraris
+Stadio Renato Dall'Ara
+Stadio Marcantonio Bentegodi
+Stadio San Nicola
+Stadio Olimpico Grande Torino
+Bluenergy Stadium
+Stadio Via del Mare
+Estadio de Vallecas
+Coliseum Alfonso Perez
+Estadi Montilivi
+RCDE Stadium
+Estadio Mendizorroza
+Estadio El Sadar
+Estadio Jose Zorrilla
+Estadio Nuevo Los Carmenes
+Estadi Olimpic Lluis Companys
+Estadio de Gran Canaria
+Estadio Carlos Tartiere
+Estadio El Molinon
+Estadio La Rosaleda
+Estadio Ciutat de Valencia
+Estadio Municipal de Butarque
+Estadio do Bessa
+Estadio Municipal de Braga
+Estadio D Afonso Henriques
+Estadio do Restelo
+Estadio Algarve
+Ernst Happel Stadion
+Allianz Stadion Vienna
+St Jakob Park
+Stade de Geneve
+Stadion Letna
+Fortuna Arena
+Stadion Maksimir
+Stadion Rajko Mitic|Marakana Belgrade
+Partizan Stadium
+Georgios Karaiskakis Stadium
+Toumba Stadium
+Olympic Stadium Athens
+Ali Sami Yen
+Ataturk Olympic Stadium
+Spartak Stadium|Otkritie Arena
+VTB Arena
+Arena Lviv
+NSC Olimpiyskiy
+Stadion Slaski
+Stadion Wojska Polskiego
+Strawberry Arena
+Tele2 Arena
+Ullevi
+Telia Parken
+Brondby Stadium
+Lerkendal
+Laugardalsvollur
+Tallaght Stadium
+Thomond Park
+Ravenhill
+Kingspan Stadium
+Casement Park
+Nowlan Park
+Pearse Stadium
+Dr Hyde Park
+Cardiff City Stadium
+Racecourse Ground
+Rodney Parade
+Parc y Scarlets
+Tannadice
+Dens Park
+McDiarmid Park
+Rugby Park
+Fir Park
+Almondvale
+Somerset Park
+Cappielow
+Firhill
+Starks Park
+East End Park
+Ochilview
+Broadwood Stadium
+Brunton Park
+Prenton Park
+Gigg Lane
+Boundary Park
+Spotland
+Bootham Crescent
+Sincil Bank
+Blundell Park
+Meadow Lane
+Field Mill
+Saltergate
+Oakwell
+Valley Parade
+John Smiths Stadium
+Bloomfield Road
+Edgeley Park
+Vale Park
+Bet365 Stadium
+Coventry Building Society Arena
+Madejski Stadium
+Kassam Stadium
+Adams Park
+Priestfield
+Roots Hall
+Layer Road
+Abbey Stadium
+London Road
+Sixfields
+Plough Lane
+Griffin Park
+Brisbane Road
+Huish Park
+Memorial Stadium Bristol
+St James Park Exeter
+Plainmoor
+Twerton Park
+Highfield Road
+Filbert Street
+Baseball Ground
+Ayresome Park
+Roker Park
+Burnden Park
+Gay Meadow
+Stade Olympique de la Pontaise
+Estadio Monumental Lima
+Estadio Alejandro Villanueva
+Estadio Monumental Isidro Romero Carbo
+Estadio Rodrigo Paz Delgado
+Estadio Olimpico Atahualpa
+Estadio Defensores del Chaco
+Estadio Libertadores de America
+Estadio Presidente Peron
+Estadio Jose Amalfitani
+Estadio Pedro Bidegain|Nuevo Gasometro
+Estadio Tomas Duco
+Estadio Gigante de Arroyito
+Estadio Marcelo Bielsa
+Estadio Ciudad de La Plata
+Estadio Monumental David Arellano
+Estadio San Carlos de Apoquindo
+Estadio Metropolitano Roberto Melendez
+Estadio Pascual Guerrero
+Estadio Olimpico de la UCV
+Estadio Cuauhtemoc
+Estadio Corona
+Estadio Nemesio Diez
+Estadio Hidalgo
+Estadio Caliente
+Estadio Victoria
+Estadio Ciudad de los Deportes
+Arena da Baixada
+Beira Rio
+Arena do Gremio
+Sao Januario
+Vila Belmiro
+Engenhao|Estadio Nilton Santos
+Arena Pernambuco
+Arena Fonte Nova
+Castelao
+Mane Garrincha
+Arena da Amazonia
+Arena MRV
+Pacaembu
+Estadio Independencia
+Estadio Serra Dourada
+Allianz Field
+Lower.com Field
+Subaru Park
+TQL Stadium
+Geodis Park
+Energizer Park
+Sporting Park
+Shell Energy Stadium
+Toyota Stadium
+Saputo Stadium
+BC Place
+Philippe Chatrier
+Court Suzanne Lenglen
+Margaret Court Arena
+John Cain Arena
+Ken Rosewall Arena
+Pat Rafter Arena
+Lindner Family Tennis Center
+Stade IGA
+Sobeys Stadium
+Rothenbaum
+Halle Gerry Weber Stadion
+Ariake Coliseum
+Kasumigaseki Country Club
+Royal Aberdeen
+Royal Dornoch
+Royal St Davids
+Royal Porthcawl
+Royal North Devon
+Royal Cinque Ports
+Prestwick
+Musselburgh Links
+North Berwick
+Western Gailes
+Portmarnock
+Royal Dublin
+The K Club
+Adare Manor
+Old Head
+Waterville
+Tralee Golf Club
+European Club
+Doonbeg
+Lough Erne
+Sunningdale
+Walton Heath
+Woburn
+Formby
+Ganton
+Saunton
+Castle Stuart
+Loch Lomond Golf Club
+Dunbar
+Machrihanish
+Cruden Bay
+National Golf Links
+Sand Hills
+Friars Head
+Fishers Island
+Seminole
+Oakland Hills
+Olympia Fields
+Congressional
+Colonial Country Club
+Firestone
+Inverness Club
+Scioto
+Kapalua
+Waialae
+TPC Scottsdale
+TPC Boston
+TPC River Highlands
+TPC Southwind
+TPC Harding Park
+Streamsong
+Pacific Dunes
+Old Macdonald
+Sand Valley
+Kingston Heath
+Barnbougle Dunes
+Cape Kidnappers
+Kauri Cliffs
+Tara Iti
+Royal Adelaide
+New South Wales Golf Club
+Leopard Creek
+Fancourt
+Durban Country Club
+Gary Player Country Club
+Mission Hills
+Nine Bridges
+Hirono
+Yas Links
+Emirates Golf Club
+Royal Westmoreland
+Casa de Campo|Teeth of the Dog
+Marco Simone
+Golf de Chantilly
+Morfontaine
+Club zur Vahr
+Falsterbo
+PGA Catalunya
+Real Club de Golf El Prat
+Sotogrande
+Penha Longa
+Fanling
+Brooklands
+Donington Park
+Oulton Park
+Snetterton
+Thruxton
+Croft
+Knockhill
+Cadwell Park
+Castle Combe
+Mondello Park
+Zolder
+Nivelles
+Dijon Prenois
+Rouen les Essarts
+Reims Gueux
+Montjuic
+Pedralbes
+Valencia street circuit
+Motorland Aragon
+Portimao|Algarve International Circuit
+Vallelunga
+Pescara Circuit
+Sachsenring
+Lausitzring
+Norisring
+Oschersleben
+Slovakiaring
+Istanbul Park
+Sochi Autodrom
+Valencia Ricardo Tormo
+Buddh International Circuit
+Korea International Circuit
+Okayama
+Autopolis
+Motegi|Mobility Resort Motegi
+Sentul
+Mandalika
+Buriram|Chang International Circuit
+Hidden Valley
+Sandown Raceway
+Winton
+Queensland Raceway
+Symmons Plains
+Wanneroo|Perth Motorplex
+The Bend
+Hampton Downs
+Pukekohe Park
+Highlands Motorsport Park
+Teretonga
+Autodromo Juan y Oscar Galvez
+Termas de Rio Hondo
+Autodromo do Estoril
+Jacarepagua
+Killarney
+East London Grand Prix Circuit
+Riverside International Raceway
+Ontario Motor Speedway
+Road Atlanta
+Lime Rock Park
+Mid Ohio
+Virginia International Raceway
+Barber Motorsports Park
+Thunderhill
+Portland International Raceway
+Iowa Speedway
+Nashville Superspeedway
+Chicagoland Speedway
+Kentucky Speedway
+Rockingham
+North Wilkesboro
+New Hampshire Motor Speedway
+Bowman Gray Stadium
+World Wide Technology Raceway
+Auto Club Speedway
+Milwaukee Mile
+Indianapolis Raceway Park|Lucas Oil Raceway
+Bristol Dragway
+Pomona Raceway
+Gainesville Raceway
+Santa Pod
+Eldora Speedway
+Knoxville Raceway
+Williams Grove
+Royal Randwick
+Rosehill
+Warwick Farm
+Eagle Farm
+Doomben
+Morphettville
+Ascot Perth
+Ellerslie
+Trentham Racecourse
+Riccarton Park
+Kranji
+Selangor Turf Club
+Greyville
+Kenilworth Racecourse
+Turffontein
+Nad Al Sheba
+King Abdulaziz Racecourse
+Hanshin
+Kyoto Racecourse
+Chukyo
+Seoul Racecourse
+Saint Cloud
+Maisons Laffitte
+San Siro Ippodromo
+Capannelle
+Baden Baden
+Hoppegarten
+Newbury
+Goodwood Racecourse
+Lingfield
+Wolverhampton Racecourse
+Hamilton Park
+Perth Racecourse
+Fairyhouse
+Gowran Park
+Down Royal
+Towcester
+Fontwell
+Plumpton
+Wincanton
+Exeter Racecourse
+Chepstow
+Ffos Las
+Bangor on Dee
+Cartmel
+Nottingham Racecourse
+Leicester Racecourse
+Stratford Racecourse
+Worcester Racecourse
+Hereford Racecourse
+Salisbury Racecourse
+Bath Racecourse
+Brighton Racecourse
+Windsor Racecourse
+Arlington Park
+Hialeah Park
+Monmouth Park
+Laurel Park
+Fair Grounds
+Lone Star Park
+Remington Park
+Canterbury Park
+Emerald Downs
+Golden Gate Fields
+Turf Paradise
+Kentucky Downs
+Tampa Bay Downs
+Parx
+Penn National
+Charles Town
+Colonial Downs
+Mohegan Sun Arena
+Wells Fargo Arena
+Value City Arena
+Crisler Center
+Thompson Boling Arena
+Stegeman Coliseum
+Coleman Coliseum
+Humphrey Coliseum
+Bud Walton Arena
+Pete Maravich Assembly Center
+Mizzou Arena
+Colonial Life Arena
+Memorial Gymnasium
+Exactech Arena
+Bramlage Coliseum
+Gallagher Iba Arena
+Lloyd Noble Center
+Erwin Center
+Moody Center
+United Supermarkets Arena
+Ferrell Center
+Schollmaier Arena
+Hofheinz Pavilion
+Fertitta Center
+Huntsman Center
+Marriott Center
+Matthew Knight Arena
+Hec Edmundson Pavilion
+Galen Center
+Haas Pavilion
+Maples Pavilion
+McKale Center
+Desert Financial Arena
+Williams Arena
+Carver Hawkeye Arena
+Pinnacle Bank Arena
+Jersey Mikes Arena
+Xfinity Center
+Bryce Jordan Center
+Petersen Events Center
+Cassell Coliseum
+John Paul Jones Arena
+Joel Coliseum
+Reynolds Coliseum
+PNC Arena
+Littlejohn Coliseum
+Watsco Center
+Conte Forum
+Carmichael Arena
+Purcell Pavilion
+Yum Center
+Freedom Hall
+Fifth Third Arena
+Cintas Center
+Mullins Center
+Matthews Arena
+Agganis Arena
+Lynah Rink
+Yost Ice Arena
+Munn Ice Arena
+Ralph Engelstad Arena
+Mariucci Arena
+Magness Arena
+Cadet Ice Arena
+Baker Field
+Palmer Stadium
+Nippert Stadium
+Memorial Stadium Lincoln
+Faurot Field
+Bill Snyder Family Stadium
+Boone Pickens Stadium
+Gaylord Family Oklahoma Memorial Stadium
+Jones AT&T Stadium
+McLane Stadium
+Amon G Carter Stadium
+TDECU Stadium
+LaVell Edwards Stadium
+Sun Devil Stadium
+Arizona Stadium
+Reser Stadium
+Martin Stadium
+California Memorial Stadium
+Stanford Stadium
+Ross Ade Stadium
+Memorial Stadium Bloomington
+Ryan Field
+Huntington Bank Stadium
+SHI Stadium
+SECU Stadium
+Scott Stadium
+Kenan Memorial Stadium
+Carter Finley Stadium
+Wallace Wade Stadium
+Alumni Stadium
+Bobby Dodd Stadium
+Cardinal Stadium
+Davis Wade Stadium
+Vaught Hemingway Stadium
+Razorback Stadium|Donald W Reynolds Razorback Stadium
+Kroger Field
+Vanderbilt Stadium|FirstBank Stadium
+Falcon Stadium
+Navy Marine Corps Memorial Stadium
+Schoellkopf Field
+Dartmouth Memorial Field
+Princeton Stadium
+MHPArena|Mercedes Benz Arena
+Stade Bollaert Delelis|Stade Felix Bollaert
+Swansea.com Stadium|Liberty Stadium
+Royal Lytham and St Annes|Royal Lytham
+Masaryk Circuit|Brno Circuit
+Chester Racecourse|Roodee
+Ayr Racecourse
+Navan Racecourse
+Ludlow Racecourse
+Great Yarmouth Racecourse
+Fakenham Racecourse
+Huntingdon Racecourse
+Musselburgh Racecourse
+Kelso Racecourse
+Hexham Racecourse
+Market Rasen Racecourse
+Uttoxeter Racecourse
+Wetherby Racecourse
+Thirsk Racecourse
+Ripon Racecourse
+Beverley Racecourse
+Pontefract Racecourse
+Redcar Racecourse
+Southwell Racecourse
+Taunton Racecourse
+Listowel Racecourse
+Tramore Racecourse
+Laytown Races
+Downpatrick Racecourse
+Catterick Racecourse
+Sedgefield Racecourse
+State Farm Center
+McGuirk Alumni Stadium
+Albertsons Stadium|Bronco Stadium
+Stade de Suisse

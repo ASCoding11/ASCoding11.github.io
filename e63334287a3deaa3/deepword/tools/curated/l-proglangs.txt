@@ -376,6 +376,813 @@ FRACTRAN
 Pyth
 Jelly
 HQ9+|hq9 plus|hq9
+JScript .NET|jscript net
+Visual C++|visual c plus plus
+K&R C|k and r c
+Embedded Swift
+ClojureCLR
+Hylang
+Coconut
+RPython
+Golo
+Ioke
+Fancy
+Potion
+Mirah
+Duby
+Frink
+Fortran 95
+Fortran 2003
+Fortran 2008
+Fortran IV
+FORTRAN II
+COBOL 85
+Object COBOL
+PL/C
+PL/X
+PL/8
+PL360
+JOVIAL J73
+CORAL 66
+RTL/2|rtl 2
+Pascal-P
+Concurrent Pascal
+Free Pascal
+Delphi.NET
+Small C
+Tiny C
+Fable
+Idris 2
+Coq Gallina|gallina
+HOL Light
+Twelf
+Epigram
+Cayenne
+Charity
+NuPRL
+Ivory
+ATS2
+Liquid Haskell
+Eta
+Mint
+Imba
+Reason
+Zephir
+Smalltalk-80
+GNU Smalltalk
+VisualWorks
+Dolphin Smalltalk
+Amber Smalltalk
+Strongtalk
+Terra
+Ravi
+Teal
+Pluto
+Gravity
+Umka
+Ark
+Jakt
+Austral
+Inko
+Lobster
+Nelua
+Beef
+Volt
+BetterC
+Cppfront
+Cpp2
+Circle C++
+C2
+Codon
+Taichi
+Triton
+Dex
+Co-array Fortran|coarray fortran
+SYCL
+oneAPI DPC++|dpc plus plus
+HIP
+Metal Shading Language
+Cg
+ShaderLab
+SPIR-V|spir v
+PTX
+LLVM IR|llvm
+Java bytecode
+CIL
+MSIL
+RISC-V assembly|risc v assembly
+68000 assembly
+PDP-11 assembly
+IBM 360 assembly|ibm assembler
+HLASM
+MASM
+NASM
+TASM
+GAS
+FASM
+YASM
+Little Man Computer
+Befunge-98
+Funge
+Velato
+Lazy K
+FALSE
+Snusp
+Glass
+Underload
+Kipple
+Hexagony
+Retina
+05AB1E
+Vyxal
+Husk
+Brachylog
+Stax
+MathGolf
+CJam
+APL2
+Dyalog APL
+Nial
+Klong
+Ngn K
+Shakti
+Kona
+Lil
+TI-BASIC 83
+Casio BASIC
+HP PPL
+HP BASIC
+Business Basic
+Blitz3D
+DarkBASIC Pro
+GLBasic
+Applesoft
+Level II BASIC
+Extended Color BASIC
+STOS
+AMOS BASIC
+Hisoft BASIC
+Basic256
+Run BASIC
+Decimal BASIC
+Yabasic
+Bywater BASIC
+NS Basic
+B4J
+B4A
+B4i
+LiveCode Script
+SuperTalk
+SenseTalk
+JavaScript for Automation
+MXML
+Razor
+ASP Classic
+CFML
+CFScript
+JSTL
+Velocity Template Language
+FreeMarker
+Thymeleaf
+Jinja
+Twig
+Smarty
+Handlebars
+Mustache
+EJS
+Pug
+Jade template
+Liquid
+Nunjucks
+Blade
+Slim
+ERB
+XML Schema
+XSD
+DTD
+RELAX NG
+Schematron
+XSL-FO
+XProc
+XForms
+VoiceXML
+SSML
+MathML
+JSON-LD
+JSON Schema
+JSON5
+HJSON
+Protocol Buffers|protobuf
+Thrift
+ASN.1|asn 1
+CORBA IDL
+WSDL
+GraphQL SDL
+ANSI SQL
+T-SQL
+SQL PL
+NZPLSQL
+HiveQL
+Pig Latin
+Impala SQL
+Spark SQL
+BigQuery SQL
+Snowflake SQL
+CQL
+N1QL
+AQL
+Splunk SPL
+LogQL
+PromQL
+Flux
+InfluxQL
+GQL
+RDF
+Turtle
+OWL
+N3
+Prolog II
+Turbo Prolog
+Soufflé|souffle
+Answer set
+Clingo
+CHR
+Escher
+Lambda Prolog
+Joxa
+Alpaca
+Pony actor
+Encore
+Rebeca
+SALSA
+GP Blocks
+Stagecast Creator
+Logo Writer
+MSWLogo
+FMSLogo
+StarLogo TNG
+Pencil Code
+Hedy
+Quorum
+Grace
+Pyret
+Beginning Student Language
+EduBlocks
+Visual Logic
+RAPTOR
+Lisp 1.5
+ZetaLisp
+Visual LISP
+Common Lisp Object System|clos
+Typed Racket
+Carp
+Lux
+Shen
+Qi
+Kernel
+L++
+Orwell
+Concurrent Clean
+F
+SML/NJ
+Alice ML
+Mythryl
+1ML
+Eff
+Effekt
+Links
+Ur/Web
+Flix
+Puppet
+Bicep
+Jsonnet
+KCL
+Rego
+Cedar
+Sentinel
+Bourne Again Shell
+Tcsh
+Csh
+Dash
+Ash
+rc shell
+es shell
+Elvish
+Xonsh
+Oil shell
+Ion shell
+Murex
+COMMAND.COM
+4DOS batch
+DCL
+JCL
+NetRexx
+ooRexx
+EXEC
+Tcl/Tk
+NQP
+nawk
+gawk
+mawk
+Regex|regular expressions
+PCRE
+Vim9 script
+Yacc
+Bison
+Lex
+Flex
+ANTLR
+PEG
+BNF|backus naur form
+EBNF
+Racc
+Ragel
+Xtext
+Rascal
+TXL
+Stratego
+OMeta
+Maude
+CafeOBJ
+ELAN
+ASF+SDF
+Z notation
+B method
+Event-B
+VDM
+PlusCal
+SMV
+Esterel
+Signal
+SCADE
+VHDL-AMS
+Verilog-A
+Verilog-AMS
+SpinalHDL
+Bluespec SystemVerilog
+MyHDL
+Amaranth HDL
+nMigen
+Clash
+Lava HDL
+PyRTL
+Silice
+Veryl
+HardCaml
+Kami
+Impulse C
+ABEL
+PALASM
+CUPL
+Ladder diagram
+Function block diagram
+Sequential function chart
+STL Siemens
+SCL Siemens
+KRL KUKA|kuka robot language
+VAL robot
+URScript
+PCL
+HPGL
+ZPL
+ConTeXt
+LuaTeX
+XeTeX
+PGF/TikZ|tikz
+roff
+Texinfo
+reStructuredText
+AsciiDoc
+POD
+Markdown GFM
+CommonMark
+MDX
+Wikitext
+Mermaid
+PlantUML
+D2
+Lilypond
+ABC notation
+MML music macro
+Strudel
+Overtone
+Extempore
+Gibber
+Orca
+Hydra
+vvvv gamma
+GDShader
+Visual Script
+UnityScript
+RGSS3
+Harlowe
+SugarCube
+Ink
+Yarn Spinner
+ChoiceScript
+Inform 6
+Inform 7
+TADS 2
+TADS 3
+Hugo
+Dialog
+ZScript
+DECORATE
+ACS
+OSSL
+Minecraft Commands|mcfunction
+Skript
+Warcraft JASS|jass
+vJASS
+Galaxy script
+colorForth
+Cat
+Kitten
+PostScript forth
+RPN
+8th
+Retro Forth
+Mops
+Min
+Jolie
+Boogie
+Why3
+Viper
+Prusti
+Creusot
+SPARK 2014
+Frama-C
+ACSL
+JML
+Spec sharp
+Polyphonic C sharp
+RemObjects C
+Octave
+EViews
+Gretl
+JMP JSL
+Minitab macros
+Wolfram Language
+Mathcad Prime
+MuPAD
+Reduce
+Axiom
+FriCAS
+Singular
+Macaulay2
+CoCoA
+Lean prover
+HOL4
+PVS
+Mizar
+Metamath
+Nqthm
+MDX query
+Power Fx
+Apps Script
+Office Scripts
+Lotus formula
+FileMaker scripting
+4D
+Progress 4GL
+OpenEdge ABL
+Magic xpa
+Salesforce Apex
+Visualforce
+SOQL
+SOSL
+AL
+ABAP Objects
+SAPscript
+CL IBM
+Free-form RPG
+Natural language software ag
+MUMPS M
+Caché ObjectScript
+UniBasic
+Synergy DBL
+FoxBASE
+Paradox PAL
+KSQL
+Esper EPL
+StreamSQL
+LookML
+Malloy
+PRQL
+EdgeQL
+SurrealQL
+FQL
+Rel
+Logica
+Dyna
+Bloom
+Dedalus
+Overlog
+NDlog
+eBPF
+BPF
+DTrace D
+SystemTap
+bpftrace
+YARA
+Zeek script
+Expect script
+AutoHotKey v2
+Robot Framework
+Gherkin
+Yul
+Huff
+Fe
+Sui Move
+Noir
+Leo
+Circom
+ZoKrates
+Plutus
+Marlowe
+Michelson
+LIGO
+SmartPy
+Scilla
+Clarity
+Sway
+PyTeal
+Bitcoin Script
+Simplicity
+Miniscript
+Ivy
+Rholang
+Pact
+Liquidity
+Quipper
+QCL
+Quil
+Scaffold
+Ket
+Blackbird
+Wenyan
+Kumir
+Ezhil
+Mama
+Fjölnir|fjolnir language
+Aheui
+Mu
+ChinesePython
+Nadesiko
+Produire
+Mind
+Opal Ruby
+mruby
+RubyMotion
+RBS
+Hack HHVM
+KPHP
+Lily
+Dao
+ColdC
+MUSHcode
+MUF
+MegaZeux Robotic
+Adventure Game Studio script
+AGS script
+SCI
+AGI
+PICO-8 Lua
+PuzzleScript
+Simula I
+NB
+C with Classes
+Oberon-07
+Lagoona
+Concurrent Euclid
+Turing Plus
+Object Oriented Turing
+Smalltalk-72
+Smalltalk-76
+SK8
+Grasshopper
+RhinoScript
+DesignScript
+HScript
+OSL
+RenderMan Shading Language
+MDL
+GLSL ES
+Slang
+AGAL
+PixelBender
+CoreImage Kernel Language
+ISF
+OpenCL C
+CUDA C
+CUDA Fortran
+MLIR
+TorchScript
+Regent
+NESL
+Id
+pH
+Val
+Occam-pi|occam pi
+Plan 9 C
+GorillaScript
+IcedCoffeeScript
+Roy
+Kaffeine
+Motoko
+Walt
+Lys
+Virgil
+Ante
+Kind
+Formality
+Nickel
+Hume
+SPITBOL
+SL5
+Converge
+Pliant
+Felix
+Clay
+IronRuby
+IronScheme
+F Interactive
+Ab Initio
+ACC
+AIMMS
+ALF
+Ateji PX
+Autocoder
+Bertrand
+BlooP
+FlooP
+BPEL
+Cecil
+CESIL
+Céu|ceu
+CFEngine
+Claire
+COMTRAN
+CorVision
+Cryptol
+Cybil
+dc
+DinkC
+Dog
+Ease
+Easy PL/I
+eC
+Edinburgh IMP
+Emerald
+EPL
+ESPOL
+Euler
+EusLisp
+FFP
+FOCUS
+FOIL
+Formula language|at formula
+F-Script|f script
+GameMonkey Script
+GDL
+GJ
+GEORGE
+GNU E
+GOAL
+GOM
+GOTRAN
+GraphTalk
+HAGGIS
+Hartmann pipelines
+Hermes
+IBM HAScript
+Janus
+Join Java
+Joule
+Kaleidoscope
+KEE
+KiXtart
+Klerer-May System
+KIF
+KRYPTON
+Kv
+LANSA
+Lava
+LC-3|lc 3
+Legoscript
+Limnor
+LINC
+LINQ
+LIS
+LISA
+Lite-C
+Lithe
+Little b
+LLL
+M2001
+M sharp
+MAD/I
+Máni|mani
+MAPPER
+MARK-IV|mark iv
+MHEG-5
+Microcode
+Michigan Algorithm Decoder
+MicroScript
+MIIS
+MIMIC
+MIVA Script
+Model 204
+Mohol
+Mortran
+Mouse
+MPD
+MSL
+Mutan
+Napier88
+Neko
+Net.Data|net data
+NEWP
+Nickle
+NPL
+NSIS
+NWScript
+o:XML|oxml
+OBJ2
+Object Lisp
+ObjectLOGO
+Obliq
+OmniMark
+OPL
+OpenVera
+OptimJ
+ORCA/Modula-2
+Oriel
+ParaSail
+PCASTL
+PCF
+PDL
+Pict
+Pipelines
+PL-11
+PL/B
+PL/P
+PLANC
+PLEXIL
+Plus
+POP-11
+POP-2
+PortablE
+POV-Ray SDL|pov ray
+Powerhouse
+PPL
+Project Verona
+PROMAL
+PROSE
+ProvideX
+Pure
+QtScript
+QPL
+Ratfiv
+Redcode
+ROOP
+S2
+S3
+SA-C
+SAM76
+SIMPOL
+SiMPLE
+SIMSCRIPT
+SOL
+SOPHAEROS
+SPIN
+SP/k
+SQR
+Strand
+Subtext
+SBL
+SYMPL
+TACL
+TACPOL
+TIE
+Toi
+Topspeed
+TPU
+TTM
+Transcript
+TUTOR
+Umple
+UNITY
+VSXu
+WebDNA
+Winbatch
+XBL
+XC
+XOD
+XPL0
+YQL
+Yoix
+Jess rules
 
 [drop]
 brainf

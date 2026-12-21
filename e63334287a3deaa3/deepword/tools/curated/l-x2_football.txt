@@ -217,7 +217,6 @@ Return
 Kick return
 Punt return
 Touchdown return
-Pick
 Picked off
 Fumble recovery
 Scoop and score
@@ -685,7 +684,7 @@ Field goal attempt
 Sack dance
 Quarterback hit|qb hit
 Pressure
-Hurry
+Hurry|hurries
 Pass deflection|pass breakup|pbu
 Batted pass|batted ball
 Knockdown
@@ -821,3 +820,708 @@ Third down back
 Possession receiver
 Deep threat
 Red zone target
+Crimson Tide
+Buckeyes
+Wolverines
+Fighting Irish
+Longhorns
+Sooners
+Seminoles
+Nittany Lions
+Badgers
+Hawkeyes
+Cornhuskers
+Volunteers
+Razorbacks
+Gamecocks
+Tar Heels
+Blue Devils
+Yellow Jackets
+Cavaliers
+Hokies
+Demon Deacons
+Wolfpack
+Golden Bears
+Sun Devils
+Horned Frogs
+Jayhawks
+Golden Gophers
+Fighting Illini
+Boilermakers
+Hoosiers
+Terrapins
+Scarlet Knights
+Black Knights
+Midshipmen
+Aztecs
+Rainbow Warriors
+Mean Green
+Blue Raiders
+Hilltoppers
+Thundering Herd
+Chanticleers
+Ragin Cajuns
+Green Wave
+Golden Flashes
+RedHawks
+Jackrabbits
+Oilers
+Houston Oilers
+Baltimore Colts
+St Louis Rams
+Los Angeles Raiders
+Oakland Raiders
+San Diego Chargers
+Washington Football Team
+Boston Patriots
+New England Patriots
+Phoenix Cardinals
+St Louis Cardinals
+Chicago Cardinals
+Tennessee Oilers
+Decatur Staleys
+Canton Bulldogs
+Frankford Yellow Jackets
+Pottsville Maroons
+Providence Steam Roller
+Akron Pros
+Brooklyn Dodgers football
+Kansas City Chiefs
+Green Bay Packers
+Dallas Cowboys
+Pittsburgh Steelers
+Philadelphia Eagles
+New York Giants
+New York Jets
+Las Vegas Raiders
+Denver Broncos
+Los Angeles Chargers
+Seattle Seahawks
+Los Angeles Rams
+Arizona Cardinals
+New Orleans Saints
+Atlanta Falcons
+Carolina Panthers
+Minnesota Vikings
+Detroit Lions
+Chicago Bears
+Washington Commanders
+Baltimore Ravens
+Cleveland Browns
+Cincinnati Bengals
+Houston Texans
+Indianapolis Colts
+Tennessee Titans
+Buffalo Bills
+Miami Dolphins
+All-America Football Conference|aafc
+American Football League
+World Football League
+United States Football League
+Arena Football League
+NFL Europe
+World League of American Football
+Alliance of American Football|aaf
+Spring league
+Fan Controlled Football
+Indoor football
+Sprint football
+Six-man football|six man football
+Eight-man football|eight man football
+Nine-man football
+Tackle football
+Backyard football
+Two-hand touch
+Powderpuff football
+High school football
+College football
+Pro football
+Semi-pro football
+NFL Films
+NFL RedZone
+Hard Knocks
+Madden
+Madden curse
+Gatorade
+George Halas Trophy
+Lamar Hunt Trophy
+Bert Bell Award
+Walter Payton Man of the Year
+Davey O'Brien Award
+Doak Walker Award
+Biletnikoff Award
+John Mackey Award
+Outland Trophy
+Lombardi Award
+Bronko Nagurski Trophy
+Butkus Award
+Jim Thorpe Award
+Lou Groza Award
+Ray Guy Award
+Maxwell Award
+Walter Camp Award
+Chuck Bednarik Award
+Rimington Trophy
+Johnny Unitas Golden Arm Award
+Broyles Award
+Eddie Robinson Coach of the Year
+Coach of the Year
+Defensive Player of the Year
+Defensive Rookie of the Year
+Offensive Rookie of the Year
+All-American|all america
+Consensus All-American
+Heisman pose
+Grey Cup
+Vanier Cup
+Holiday Bowl
+Gator Bowl
+Citrus Bowl
+Alamo Bowl
+Outback Bowl|reliaquest bowl
+Liberty Bowl
+Sun Bowl
+Las Vegas Bowl
+Music City Bowl
+Independence Bowl
+Pinstripe Bowl
+Armed Forces Bowl
+Military Bowl
+Camellia Bowl
+New Mexico Bowl
+Boca Raton Bowl
+Hawaii Bowl
+Famous Idaho Potato Bowl
+Birmingham Bowl
+Gasparilla Bowl
+Cure Bowl
+Frisco Bowl
+Myrtle Beach Bowl
+LA Bowl
+Duke's Mayo Bowl|dukes mayo bowl
+Cheez-It Bowl|cheez it bowl
+Pop-Tarts Bowl|pop tarts bowl
+Guaranteed Rate Bowl
+Texas Bowl
+First Responder Bowl
+Arizona Bowl
+Bahamas Bowl
+New Orleans Bowl
+Senior Bowl
+East-West Shrine Bowl|shrine bowl
+Pro Bowl Games
+Hula Bowl
+Toilet Bowl
+Bowl season
+Bowl eligible
+Bowl Championship Series|bcs
+BCS National Championship
+College Football Playoff National Championship
+Army-Navy Game|army navy game
+Iron Bowl
+Egg Bowl
+Apple Cup
+The Game
+Red River Rivalry|red river shootout
+Backyard Brawl
+Border War
+Bedlam
+Battle of the Brazos
+Lone Star Showdown
+Iron Skillet
+Land Grant Trophy
+Paul Bunyan's Axe
+Little Brown Jug
+Old Oaken Bucket
+Floyd of Rosedale
+Golden Egg
+Jeweled Shillelagh
+Megaphone Trophy
+Victory Bell
+Governor's Cup
+Commander-in-Chief's Trophy
+Territorial Cup
+Heroes Trophy
+Rivalry week
+Senior day
+Senior night
+Homecoming game
+Spring game
+Fall camp
+Scrimmage
+Two-way player|two way player
+Iron man football
+Platoon system
+Leather helmet
+Single platoon
+Unlimited substitution
+Forward pass
+Statue play
+Hidden ball trick
+Fumble rooski
+Swinging gate
+Emory and Henry formation
+Lonesome polecat
+Wide tackle six
+Pony backfield
+Run and gun
+Pro set
+Pro style offense
+Erhardt-Perkins|erhardt perkins
+Coryell offense
+Air Coryell
+Smashmouth football
+Ground and pound
+Tempo offense
+Up-tempo|up tempo
+Two-tight end set|two tight end set
+Heavy package
+Jumbo formation
+Wildcat formation
+Diamond formation
+Wing formation
+Pistol formation
+Wishbone formation
+Veer
+Split back veer
+Midline option
+Inverted veer
+Power read
+Speed sweep
+Toss sweep
+Student body right
+Pin and pull
+Buck sweep
+Counter trey
+Power O
+G lead
+Split zone
+Mid zone
+Wide zone
+Crack toss
+Pitch play
+Shovel option
+Jet motion
+Orbit motion
+Return motion
+Fly motion
+Glide motion
+Bunch
+Stack formation
+Five wide
+Four wide
+Three wide
+Ten personnel
+Twenty-one personnel|21 personnel
+Thirteen personnel|13 personnel
+Twenty-two personnel|22 personnel
+Heavy personnel
+Bear front
+46 Bear
+Tite front
+Mint front
+Okie front
+Over front
+Under front
+Eagle front
+Double eagle
+Nickel defense
+Dime defense
+Quarter coverage
+Cover 6
+Cover 9
+Palms coverage
+Cloud coverage
+Sky coverage
+Trap coverage
+Fire zone
+Sim pressure
+Simulated pressure
+Creeper
+Overload blitz
+A-gap blitz|a gap blitz
+Double A-gap|double a gap
+Edge blitz
+Nickel blitz
+Delayed blitz
+Green dog
+Robber
+Hook defender
+Curl to flat
+Flat defender
+Deep third
+Deep half
+Deep quarter
+Seam defender
+Pattern match
+Banjo
+Combo coverage
+Post safety
+Buzz safety
+Spinning safety
+Hybrid linebacker
+Star position
+Buck linebacker
+Rush end
+Stand-up end|stand up end
+Head up
+Two gap
+One gap
+Penetrating
+Read and react
+Gap control
+Scrape
+Force player
+Run support
+Zone drop
+Backpedal
+Re-route|reroute
+Trail technique
+Inside leverage
+Outside leverage
+Pattern read
+Eye discipline
+Click and close
+Break on the ball
+Pick play
+Rub route
+Option route
+Choice route
+Whip route
+Pivot route
+Angle route
+Texas route
+Corner post
+Post corner
+Double move
+Sluggo
+Stutter go
+Out and up
+Hitch and go
+Z out
+Speed out
+Quick out
+Square in
+Bench route
+Deep cross
+Over route
+Sit route
+Option pass
+Zone beater
+Hot read
+Sight read
+Progression
+Reading the defense
+Look off
+Pump fake
+Ball fake
+Play fake
+Sprint out
+Moving pocket
+Clean pocket
+Collapsing pocket
+Throw on the run
+Off-platform throw|off platform throw
+Side arm
+No-look pass|no look pass
+Jump pass
+Touchdown toss
+Floater
+Hospital ball
+Overthrow
+Underthrow
+Wide open
+Separation
+Beat deep
+Mossed
+Juked
+Truck stick
+Goal line dive
+Gang tackle
+Form tackle
+Arm tackle
+Missed tackle
+Broken tackle
+Yards after contact
+Ball security
+High and tight
+Ball carrier
+Carry
+Rushing attempt
+Touches
+Snap share
+Snap count percentage
+Red zone efficiency
+Third down conversion
+Fourth down conversion
+Go for it
+Punt on fourth
+Expected points
+EPA
+Win probability
+Success rate
+DVOA
+QBR
+Passer rating formula
+Yards per attempt
+Adjusted net yards
+Air yards
+Completed air yards
+Time to throw
+Pressure rate
+Sack rate
+Missed tackles forced
+Stat line
+Box score
+Play by play
+Halftime adjustments
+Opening drive
+Scoring drive
+Game-winning drive|game winning drive
+Fourth quarter comeback
+Garbage time
+Clock running
+Running clock
+Mercy rule
+Kneeldown
+Clock stoppage
+Ten-second runoff|ten second runoff
+Untimed down
+Hail Mary attempt
+Last play
+Walk-off touchdown|walk off touchdown
+Overtime period
+Sudden victory
+Perfect season
+Division winner
+Wildcard berth
+First round bye
+Collective bargaining agreement|cba
+Players union|nflpa
+Rookie contract
+Fifth-year option|fifth year option
+Restricted free agent
+Unrestricted free agent
+Exclusive rights free agent
+Compensatory pick
+Trade up
+Trade down
+Draft day trade
+Draft bust
+Draft steal
+Combine invite
+Top ten pick
+Number one overall pick
+Supplemental draft
+Priority free agent
+Camp body
+Roster cut
+Final cuts
+Fifty-three man roster|53 man roster
+Active roster
+Inactive list
+Game day inactive
+Physically unable to perform|pup list
+Non-football injury
+Injury report
+Limited practice
+Full practice
+Did not practice
+Load management
+Steel Curtain
+Purple People Eaters
+Legion of Boom
+Orange Crush
+Monsters of the Midway
+Fearsome Foursome
+Doomsday Defense
+No-Name Defense|no name defense
+Killer B's|killer bees
+Greatest Show on Turf
+The Hogs
+Fun Bunch
+The Triplets
+Sack Exchange
+Gang Green
+Dome Patrol
+Grits Blitz
+The Fumble
+Holy Roller
+Sea of Hands
+Miracle at the Meadowlands
+Miami Miracle
+Snow Bowl
+Freezer Bowl
+Heidi Game
+Epic in Miami
+Fail Mary
+Prayer at Jordan-Hare
+The Play
+Double doink
+Hail Murray
+Immaculate Interception
+Snowplow Game
+Tuck Rule Game
+Catch II
+Music City Miracle play
+Lambeau Field
+Arrowhead Stadium|arrowhead
+Soldier Field
+Superdome
+Mile High
+Frozen tundra
+Death Valley
+The Big House
+The Swamp
+Horseshoe stadium
+Happy Valley
+Rocky Top
+Between the hedges
+Touchdown Jesus
+Play Like a Champion Today
+Tiger Walk
+Dawg Pound
+Terrible Towel
+Cheesehead
+Hogettes
+Black Hole
+Bills Mafia
+Who Dat
+Fly Eagles Fly
+Skol
+Tomahawk chop
+Rammer Jammer
+Roll Tide
+War Eagle
+Hook em Horns
+Gig em
+Boomer Sooner
+Go Blue
+O-H-I-O|ohio chant
+Sooner Schooner
+Ralphie
+Uga
+Bevo
+Chief Osceola
+Mike the Tiger
+Reveille
+Smokey the hound
+Brutus Buckeye
+Twelfth Man towel
+Rib protector
+Flak jacket
+Neck roll
+Girdle
+Hip pads
+Tailbone pad
+Arm sleeves
+Elbow pads
+Hand pads
+Receiver gloves
+Lineman gloves
+Guardian Cap
+Jaw pad
+Helmet decal
+Helmet sticker
+Green dot
+Play card
+Sideline tablet
+Kicking net
+Practice jersey
+Red jersey
+Pinnie
+Sideline cape
+Sideline heater
+First down line
+Yellow line
+Skycam
+Pylon cam
+Rooney Rule
+Dynamic kickoff
+Hip-drop tackle|hip drop tackle
+Brady rule
+Calvin Johnson rule
+Taunting rule
+Kickoff rule
+Chunk play
+Explosive play
+Splash play
+Money down
+Dropback
+Five-step drop|five step drop
+Three-step drop|three step drop
+Seven-step drop|seven step drop
+Dropback passer
+Throwing lane
+Passing window
+Tight window
+Bucket throw
+Back-shoulder throw|back shoulder throw
+NFL on Fox
+NFL on CBS
+Inside the NFL
+The NFL Today
+Fox NFL Sunday
+NFL Sunday Ticket|sunday ticket
+Monday Night Countdown
+ManningCast
+Good Morning Football
+Thanksgiving Day game
+Christmas Day game
+International Series
+London game
+Frankfurt game
+Mexico City game
+Hall of Fame Game
+Gold jacket
+Ring of Honor
+Retired number
+Jersey retirement
+Gold Jacket ceremony
+Enshrinement
+Pro Football Hall of Fame
+College Football Hall of Fame
+Wall of fame
+Hall of Famer
+First-ballot Hall of Famer|first ballot
+Canton
+NFL Honors
+NFL Shield
+The Duke
+Wilson football
+Leather football
+Composite football
+K-ball|k ball
+Kicking ball
+Game-used ball|game used ball
+Spygate
+Bountygate
+Ice the kicker
+Icing the kicker
+Freeze the kicker
+Timeout before the kick
+Kick block
+Field goal block
+Blocked extra point
+Swinging gate formation
+Pooch punt
+Rugby punt
+Rugby-style punt|rugby style punt
+Spiral punt
+End-over-end|end over end
+Knuckleball kick
+Sideline pass
+Out-of-bounds kick|out of bounds kick
+Kickoff specialist
+Placekicker
+Kicking specialist
+Long snapper specialist
+Special teamer
+Gunner position
+Jammer
+Personal protector
+Upback
+Wedge buster
+Wedge breaker
+Hands team
+Onside kick formation

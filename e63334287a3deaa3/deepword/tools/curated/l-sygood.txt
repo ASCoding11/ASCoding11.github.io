@@ -192,7 +192,6 @@ GOAT
 S tier
 god tier
 chef's kiss
-five stars
 fair enough
 decent enough
 not too shabby
@@ -343,7 +342,6 @@ peach
 dilly
 doozy|doozie
 hot stuff
-tops
 finest
 optimal
 optimum
@@ -488,9 +486,9 @@ Premium
 Prime
 Choice
 Select
-Top
+tops
 Tip top|tiptop
-Five star|5 star
+five stars|5 star
 Blue ribbon
 Gold standard|gold star
 Award winning|prize winning|prize
@@ -737,3 +735,271 @@ Ripper
 Grouse
 Bosker
 Lekker
+High grade
+Top grade
+First grade
+Top of the range
+Top rated
+Highly rated
+Highly recommended
+Recommended
+Well regarded
+Well reviewed
+Acclaimed
+Critically acclaimed
+Four star
+A list
+High caliber
+Chur
+Mean
+Smoking|smokin
+Off the hook
+Off the chain
+Off the charts
+The business|the biz
+The real deal
+The real McCoy
+The berries
+The most
+Mega
+Gucci
+Poggers|pog
+Bueno
+Wunderbar
+Magnifique
+Gert lush
+Stonking
+Storming
+Blinding
+Bobby dazzler
+Hotsy totsy
+Law abiding
+Scrupulous
+Incorruptible
+Uncorrupted
+Sinless
+Guiltless
+Innocent
+Irreproachable
+Unimpeachable
+Above reproach
+Squeaky clean
+Clean living
+High minded
+Pure hearted
+God fearing
+Devout
+Pious
+Reverent
+Saintlike
+Seraphic
+Deserving
+Decorous
+Seemly
+Becoming
+Befitting
+Meet
+Gentlemanly
+Ladylike
+Genteel
+Refined
+Civilized
+Gentle
+Tender
+Sweet tempered
+Good tempered
+Good humored
+Even tempered
+Accommodating
+Cooperative
+Biddable
+Compliant
+Amenable
+Well trained
+Affectionate
+Sympathetic
+Understanding
+Tolerant
+Patient
+Forgiving
+Lenient
+Merciful
+Clement
+Open handed
+Openhearted
+Liberal
+Munificent
+Bountiful
+Bounteous
+Unstinting
+Ungrudging
+Solicitous
+Attentive
+Dexterous
+Versed
+Well versed
+Knowledgeable
+Savvy
+Smart
+Efficacious
+Practical
+Workable
+Usable
+Viable
+Sturdy
+Robust
+Durable
+Hard wearing
+Long lasting
+Well made
+Well built
+Well crafted
+Well designed
+Handsome
+Good looking
+Comely
+Pulchritudinous
+Vigorous
+In the pink
+Fighting fit
+In good health
+Thriving
+Flourishing
+Blooming
+Sound as a bell
+Succulent
+Nummy
+Nectarous
+Sapid
+Timely
+Well timed
+Providential
+Felicitous
+Fortuitous
+Bright
+Halcyon
+Palmy
+Booming
+Lucrative
+Gainful
+Well founded
+Well grounded
+Weighty
+Telling
+Rational
+Logical
+Plausible
+Credible
+Believable
+Tenable
+Defensible
+Justifiable
+Sizable
+Ample
+Hefty
+Princely
+Fair sized
+Amusing
+Diverting
+Cheery
+Festive
+Convivial
+Congenial
+Cozy|cosy
+Comfortable
+Relaxing
+Restful
+Refreshing
+Invigorating
+Uplifting
+Inspiring
+Inspirational
+Stimulating
+Exciting
+Thrilling
+Exhilarating
+Electrifying
+Fascinating
+Absorbing
+Engrossing
+Interesting
+Intriguing
+Unputdownable
+Must see
+Must have
+Must read
+Watchable
+Readable
+Listenable
+Drinkable
+Unbelievable
+Staggering
+Prodigious
+Miraculous
+Tremendous
+Impressive
+Majestic
+Surpassing
+Transcendent
+Unexcelled
+Unsurpassable
+Ultimate
+Faultless
+Unblemished
+Untarnished
+Notable
+Noteworthy
+Distinguished
+Eminent
+Preeminent
+Illustrious
+Glowing
+Shining
+Sparkling
+Scintillating
+Sumptuous
+Celestial
+Paradisiacal
+Blissful
+Bewitching
+Beguiling
+Entrancing
+Ravishing
+Elegant
+Graceful
+Apposite
+Accurate
+Precise
+Exact
+Well brought up
+Staunch
+Steadfast
+Devoted
+Trusted
+Ride or die
+Tried and true
+Tried and tested
+Proven
+Time tested
+Untainted
+In date
+Unexceptionable
+Inculpable
+Benignant
+Self sacrificing
+Noble minded
+High principled
+Right minded
+Right thinking
+Well disposed
+Public spirited
+Civic minded
+Good to go
+Above average
+Better than average
+Better than expected
+Good enough
+Just fine
+Pretty good
+Very good
+Mighty fine

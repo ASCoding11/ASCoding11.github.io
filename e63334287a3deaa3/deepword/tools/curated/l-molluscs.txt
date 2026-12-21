@@ -293,6 +293,225 @@ Trough shell
 Otter shell|otter clam
 Turkey wing
 Watering pot shell|watering pot clam
+Washington clam
+Nuttall's cockle
+Giant heart cockle
+Sunset clam
+Wedge clam
+Palourde
+Warty venus
+Lucinid clam
+Basket cockle
+Strawberry cockle
+Prickly cockle
+Noah's ark shell
+Bittersweet clam
+Yesso scallop|Japanese scallop
+Pink scallop
+Spiny scallop
+Black-lip pearl oyster
+Gold-lip pearl oyster
+Akoya pearl oyster
+European flat oyster|flat oyster
+Belon oyster
+Ribbed mussel
+Bearded horse mussel
+Asian green mussel
+Brown mussel
+Sword razor
+Grooved razor
+Pod razor
+Mud clam
+Green abalone
+White abalone
+Pink abalone
+Flat abalone
+Greenlip abalone
+Blacklip abalone
+Donkey's ear abalone
+Ormer|European abalone
+Owl limpet
+Giant keyhole limpet
+Tortoiseshell limpet
+China limpet
+Rough keyhole limpet
+Rough periwinkle
+Small periwinkle
+Marsh periwinkle
+Waved whelk
+Red whelk
+Kellet's whelk
+Frilled dogwinkle
+Emarginate dogwinkle
+Rapa whelk
+Goliath conch
+West Indian fighting conch
+Crown conch
+Scorpion conch
+Strawberry conch
+Ring cowrie
+Map cowrie
+Golden cowrie
+Chestnut cowrie
+Arabian cowrie
+Egg cowrie
+Deer cowrie
+Mole cowrie
+Snakehead cowrie
+Eyed cowrie
+Carnelian cowrie
+Atlantic triton
+Hairy triton
+Knobbed triton
+King helmet
+Emperor helmet
+Cameo helmet
+Bullmouth helmet
+Horned helmet
+Partridge tun
+Rock murex
+Purple dye murex
+Banded dye murex
+Spiny murex
+Pink-mouthed murex
+Apple murex
+Lace murex
+Marlinspike auger
+Subulate auger
+Netted olive
+Tent olive
+Purple dwarf olive
+Music volute
+Imperial volute
+Bat volute
+Imperial harp
+Episcopal mitre
+Papal mitre
+Marginella
+Nutmeg shell
+Banded tulip
+True tulip
+Lewis's moon snail
+Colorful moon snail
+Cerith
+Horn snail
+Spanish shawl
+Opalescent nudibranch|Hermissenda
+Clown nudibranch
+Chromodoris
+Hypselodoris
+Phyllidia
+Eastern emerald elysia
+Aplysia
+Carinaria
+Florida tree snail|Liguus
+Amphidromus
+Turkish snail|Helix lucorum
+Cellar snail
+Kentish snail
+Girdled snail
+Button snail
+Pointed snail
+Worm slug
+Dusky slug
+Horned nerite
+Olive nerite
+Ear pond snail
+Wandering snail
+Marsh snail
+Faucet snail
+Caribbean two-spot octopus
+Musky octopus
+Mosaic octopus
+Pacific pygmy octopus
+Lesser Pacific striped octopus
+Casper octopus
+Graneledone
+Star-sucker pygmy octopus
+Plain-body night octopus
+Northern shortfin squid
+Loligo
+Cockatoo squid
+Jewel squid
+Sparkling enope squid
+Seven-star flying squid
+Broadtail shortfin squid
+Robust clubhook squid
+Warty squid
+Scaled squid
+Giant warty squid
+Chiroteuthis
+Grimalditeuthis
+Reaper cuttlefish
+Stumpy-spined cuttlefish
+Mourning cuttlefish
+Bellybutton nautilus
+Parapuzosia
+Endoceras
+Ceratite
+Scaphites
+Heteromorph ammonite
+Dactylioceras
+Hildoceras
+Promicroceras
+Inoceramus
+Gryphaea|devil's toenail
+Exogyra
+Trigonia
+Turritella
+Megalodon clam
+Lined chiton
+Mossy chiton
+Black katy chiton
+West Indian fuzzy chiton
+Dentalium
+Caudofoveate
+Neopilina
+Pacific littleneck clam
+Atlantic razor clam
+Southern quahog
+Arctic surf clam
+Stimpson's surf clam
+Unionid mussel
+Pearly mussel
+Mapleleaf mussel
+Pimpleback
+Heelsplitter
+Floater mussel
+Eastern pearlshell
+Western pearlshell
+Swollen wedgeclam
+Zigzag scallop
+Variegated scallop
+Black scallop
+Doughboy scallop
+Saucer scallop
+Melo melo|Indian volute
+Trochus
+Green turban snail
+Giant turban
+Moon turban
+Star shell
+Wavy turban snail
+Chestnut turban
+Black turban snail
+Pagoda shell
+Venus sunray|sunray venus
+Pacific gaper
+Dwarf squid
+Bottletail squid
+Greater argonaut
+Knobby argonaut
+Brown paper nautilus
+Indian squid
+Mitre squid
+Southern keeled octopus
+Pale octopus
+Ocellated octopus
+Long-armed octopus
+Mexican four-eyed octopus
+Southern white-spot octopus
+Hammer octopus
 
 [drop]
 # The genus of the cuttlefish and the quahog's other name, each an answer of its own: moved to cuttlefish and quahog

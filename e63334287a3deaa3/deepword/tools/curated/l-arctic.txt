@@ -500,6 +500,300 @@ Antarctic midge|midge
 Springtail|snow flea
 Tardigrade|water bear
 Arctic woolly bear|arctic woolly bear moth|arctic woolly bear caterpillar
+Greenland caribou
+Porcupine caribou
+Greenland wolf
+Siberian lemming
+Wrangel lemming
+Northern collared lemming
+Ungava collared lemming
+Richardsons collared lemming
+Nelsons collared lemming
+Hudson Bay collared lemming
+Narrow headed vole
+Singing vole
+Northern red backed vole
+Grey red backed vole
+Insular vole
+Middendorffs vole
+Barren ground shrew
+Pribilof Island shrew
+Laxmanns shrew
+Alaska hare
+Snow sheep
+Laptev walrus
+New Zealand sea lion|hookers sea lion
+New Zealand fur seal
+Grays beaked whale
+Strap toothed whale
+Northern royal albatross
+Southern royal albatross
+Antipodean albatross
+Campbell albatross
+White capped albatross
+Salvins albatross
+Erect crested penguin
+Snares penguin
+Yellow eyed penguin
+Eastern rockhopper penguin
+Broad billed prion
+Salvins prion
+Fulmar prion
+Grey backed storm petrel
+White bellied storm petrel
+Common diving petrel
+Great shearwater
+Grey petrel
+Great winged petrel
+Soft plumaged petrel
+White headed petrel
+Atlantic petrel
+Mottled petrel
+South Georgia shag
+Kerguelen shag
+Crozet shag
+Heard Island shag
+Macquarie shag
+Campbell shag
+Auckland shag
+Bounty shag
+Subantarctic skua
+Eatons pintail|kerguelen pintail
+Auckland teal
+Campbell teal
+Subantarctic snipe
+Antipodes parakeet
+Reischeks parakeet
+Auckland rail
+Canada goose
+Whiskered auklet
+Vega gull
+Heuglins gull
+Northern shrike|great grey shrike
+Tundra bean goose
+Taiga bean goose
+Lesser white fronted goose
+Sharp tailed sandpiper
+Least sandpiper
+Little curlew
+Long toed stint
+Wandering tattler
+Grey tailed tattler
+Eastern yellow wagtail
+White wagtail
+Siberian accentor
+Pechora pipit
+Little bunting
+Rustic bunting
+Redwing
+Fieldfare
+Brambling
+Common scoter
+Velvet scoter
+Navaga
+Least cisco
+Bering cisco
+Arctic smelt|rainbow smelt
+Northern sand lance
+Pacific sand lance
+Atlantic halibut
+Pacific halibut
+Arctic eelpout
+Canadian eelpout
+Fish doctor
+Atlantic poacher
+Arctic alligatorfish
+Atlantic spiny lumpsucker
+Leatherfin lumpsucker
+Variegated snailfish
+Kelp snailfish
+Twohorn sculpin
+Moustache sculpin
+Polar sculpin
+Ribbed sculpin
+Spatulate sculpin
+Arctic hookear sculpin
+Atlantic hookear sculpin
+Banded gunnel
+Arctic shanny
+Fourline snakeblenny
+Slender eelblenny
+Stout eelblenny
+Daubed shanny
+Spotted wolffish
+Northern wolffish
+Bering wolffish
+Roughhead grenadier
+Glacier lanternfish
+Golden redfish
+Beaked redfish|deepwater redfish
+Alaska blackfish
+Ninespine stickleback
+Threespine stickleback
+Slimy sculpin
+Burbot
+Lake trout
+Northern pike
+Bering flounder
+Yellowfin sole
+Alaska plaice
+Walleye pollock|alaska pollock
+Ocellated icefish
+Antarctic jonasfish
+Scaly rockcod
+Marbled rockcod
+Humped rockcod
+Striped rockcod
+Grey rockcod
+Spiny icefish
+Unicorn icefish
+Pike icefish
+Sailfin icefish
+Antarctic eelpout
+Antarctic spiny plunderfish
+Antarctic lanternfish
+Southern sleeper shark
+Porbeagle
+Antarctic giant isopod|glyptonotus
+Antarctic sea spider
+Antarctic scale worm
+Antarctic clam
+Antarctic sea anemone
+Antarctic brittle star
+Antarctic sea urchin
+Antarctic pteropod
+Calanus|arctic copepod
+Antarctic nematode
+Antarctic tardigrade
+Antarctic rotifer
+Kerguelen fly
+Kelp fly
+Kerguelen moth
+Hyperborean bumblebee
+Arctic mosquito
+Frigga fritillary
+Freija fritillary
+Norse grayling
+White veined arctic
+Arctic skipper
+Northern blue
+Cranberry blue
+Pale arctic clouded yellow
+Booths sulphur
+Arctic wolf spider
+Arctic crane fly
+Arctic midge
+Ice worm
+Glacier flea
+Arctic sea star
+Arctic brittle star
+Arctic lyre crab
+Toad crab
+Arctic amphipod
+Arctic sea cucumber
+Ocean quahog|iceland cyprina
+Arctic hiatella
+Northern basket star
+Sea gooseberry
+Canadian Eskimo dog
+Chukotka sled dog
+Yakutian Laika
+Nenets herding laika
+Finnish Lapphund
+Swedish Lapphund
+Lapponian herder
+Yakutian cattle
+Black capped marmot
+Northern pika
+Kumliens gull
+Mew gull|common gull
+Meadow pipit
+Harriss sparrow
+Fox sparrow
+Northern harrier
+Smew
+Willow warbler
+Dusky warbler
+Broad billed sandpiper
+Spotted redshank
+Wood sandpiper
+Common greenshank
+Terek sandpiper
+Pintail snipe
+Grey headed chickadee
+Gray crowned rosy finch
+Snares crested penguin
+Light mantled sooty albatross
+Antarctic nudibranch
+Antarctic bryozoan
+Reindeer nose bot fly
+Biting midge
+Hoverfly
+Muscid fly
+Northern krill
+Arctic sea angel
+Arctic sea butterfly
+Helmet jellyfish
+Crystal jellyfish
+Arctic hydromedusa
+Ctenophore
+Arctic sea pen
+Arctic soft coral
+Arctic sponge
+Arctic barnacle
+Arctic tunicate
+Sea squirt
+Arctic snail
+Arctic whelk
+Arctic moon snail
+Northern moon snail
+Iceland moon snail
+Arctic periwinkle
+Arctic chiton
+Arctic limpet
+Arctic sea slug
+Arctic nudibranch
+Arctic polychaete
+Arctic scale worm
+Arctic ribbon worm
+Arctic mysid
+Arctic isopod
+Saduria
+Arctic cumacean
+Arctic ostracod
+Arctic pteropod
+Arctic arrow worm
+Arrow worm
+Appendicularian
+Arctic foraminifera
+Arctic tardigrade
+Arctic rotifer
+Arctic nematode
+Arctic enchytraeid
+Arctic mite
+Arctic collembola
+Arctic caddisfly
+Arctic stonefly
+Fairy shrimp
+Tadpole shrimp
+Arctic fairy shrimp
+Arctic water flea
+Lepidurus arcticus
+Antarctic fairy shrimp
+Antarctic hydroid
+Antarctic feather star
+Antarctic sea pen
+Antarctic tunicate
+Antarctic snail
+Antarctic whelk
+Antarctic chiton
+Antarctic arrow worm
+Antarctic salp
+Antarctic copepod
+Antarctic mysid
+Antarctic ostracod
+Antarctic foraminifera
+Antarctic sea slug
 
 [drop]
 

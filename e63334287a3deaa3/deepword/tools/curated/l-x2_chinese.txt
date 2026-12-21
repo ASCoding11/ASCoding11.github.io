@@ -617,3 +617,950 @@ chips and curry sauce
 chow mein sandwich
 st pauls sandwich
 hong kong milk tea
+Kung pao beef
+Kung pao squid
+Kung pao scallops
+Kung pao frog
+Gong bao prawns
+Szechuan pork
+Szechuan tofu
+Szechuan noodles
+Szechuan dumplings
+Szechuan green beans
+Szechuan eggplant
+Szechuan string beans
+Szechuan lamb
+Szechuan fish
+Szechuan crispy beef
+Hunan pork
+Hunan tofu
+Hunan lamb
+Hunan smoked pork|la rou
+Hunan chicken rice
+Chairman mao's red braised pork
+Hunan cured meat with bamboo shoots
+Mapo chicken
+Mongolian chicken
+Mongolian lamb
+Mongolian shrimp
+Mongolian pork
+Orange pork
+Lemon shrimp
+Lemon beef
+Lemon fish
+Lemon tofu
+Sesame pork
+Sesame prawns
+Sesame chicken wings
+Honey shrimp
+Honey beef
+Honey pork
+Honey prawns
+Coconut chicken
+Pineapple chicken
+Pineapple pork
+Pineapple shrimp
+Pineapple beef
+Sweet and sour tofu
+Sweet and sour vegetables
+Sweet and sour wontons
+Sweet and sour meatballs
+Sweet and sour squid
+Sweet and sour duck
+Sweet and sour eggplant
+Black bean chicken
+Black bean pork
+Black bean prawns
+Black bean squid
+Black bean tofu
+Black bean spare ribs
+Black bean clams
+Black bean mussels
+Black bean lobster
+Garlic beef
+Garlic pork
+Garlic prawns
+Garlic noodles
+Garlic fried rice
+Garlic spinach
+Garlic green beans
+Garlic eggplant
+Garlic broccoli
+Garlic snow peas
+Ginger chicken
+Ginger beef
+Ginger pork
+Ginger duck
+Ginger fish
+Ginger prawns
+Ginger scallion noodles
+Ginger scallion chicken
+Scallion chicken
+Scallion beef
+Scallion pork
+Scallion fish
+Curry beef
+Curry shrimp
+Curry fried rice
+Curry noodles
+Curry tofu
+Curry vegetables
+Curry chow mein
+Satay prawns
+Satay noodles
+Satay lamb
+Chilli beef
+Chilli pork
+Chilli prawns
+Chilli squid
+Chilli tofu
+Chilli noodles
+Chilli fish
+Chilli garlic prawns
+Chilli oil noodles
+Chilli oil wontons
+Chilli oil chicken
+Salt and pepper pork
+Salt and pepper fish
+Salt and pepper crab
+Salt and pepper lobster
+Salt and pepper mushrooms
+Salt and pepper corn
+Salt and pepper aubergine
+Salt and pepper soft shell crab
+Salt and pepper pork chops
+Five spice chicken
+Five spice pork
+Five spice tofu
+Five spice duck
+Char siu noodles
+Char siu fried rice
+Char siu chow mein
+Char siu wonton noodles
+Char siu egg rice
+Roast pork noodles
+Roast duck noodles
+Roast duck wonton noodles
+Roast goose rice
+Roast pork belly rice
+Crispy skin chicken
+Crispy roast pig|roast suckling pig
+Barbecue duck
+Sticky pork
+Sticky ribs
+Sticky rice
+Fried glutinous rice
+Steamed rice
+Mushroom fried rice
+Seafood fried rice
+Crab fried rice
+Duck fried rice
+Lobster fried rice
+Chinese sausage fried rice
+Salted egg fried rice
+Tomato fried rice
+Hokkien fried rice
+Golden fried rice
+Soy sauce fried rice
+Hokkien noodles|hokkien mee
+Hokkien prawn mee
+Vegetable lo mein
+Pork lo mein
+Duck lo mein
+Seafood lo mein
+House special lo mein
+Roast pork lo mein
+Mei fun
+Chicken mei fun
+Shrimp mei fun
+Ho fun
+Beef chow fun
+Chicken chow fun
+Shrimp chow fun
+Seafood chow fun
+Wet chow fun
+Shanghai bok choy
+Shanghai chow mein
+Shanghai pork chop
+Shanghai smoked fish
+Shanghai wontons
+Shanghai spring rolls
+Crab xiao long bao
+Truffle xiao long bao
+Chive dumplings
+Leek dumplings
+Mushroom dumplings
+Beef dumplings
+Lamb dumplings
+Chicken dumplings
+Fish dumplings
+Seafood dumplings
+Pork and cabbage dumplings
+Pork and chive dumplings
+Pork and shrimp dumplings
+Shrimp and chive dumplings
+Shepherd's purse dumplings|shepherds purse wontons
+Spinach dumplings
+Tofu dumplings
+Egg and chive dumplings
+Corn dumplings
+Chicken buns
+Beef buns
+Vegetable buns
+Mushroom buns
+Pork belly bao
+Fried bao
+Steamed bread
+Lotus leaf bun
+Shou bao|longevity peach bun
+Black sesame bun
+Taro bun
+Pumpkin bun
+Coconut bun
+Sausage bun
+Ham and egg bun
+Milk bun
+Chinese sponge cake|ma lai go
+Bai tang gao
+Fa gao|prosperity cake
+Pumpkin cake
+Red bean cake
+Mung bean cake
+Lotus seed paste mooncake
+Red bean mooncake
+Five nut mooncake|wuren mooncake
+Salted egg yolk mooncake
+Ice cream mooncake
+Suzhou mooncake
+Cantonese mooncake
+Teochew mooncake
+Yunnan ham mooncake
+Custard mooncake|lava custard mooncake
+Egg yolk pastry|dan huang su
+Pineapple cake taiwan
+Sun cake taiwan
+Phoenix cake
+Husband cake
+Chicken biscuit
+Walnut cookie
+Peanut cookies
+Peanut candy
+Sachima
+Mahua
+San zi
+Ear cakes
+Ham chim peng
+Butterfly cookies
+Sesame cookies
+Wheel cakes|red bean wheel cake
+Put chai ko|bowl pudding
+Tong sui
+Sweet potato tong sui
+Papaya with snow fungus
+Bird's nest dessert
+Hashima dessert
+Aiyu jelly
+Grass jelly drink
+Coconut jelly
+Osmanthus jelly
+Lychee jelly
+Walnut soup
+Peanut soup
+Taro sago
+Taro balls
+Sweet potato balls
+Durian pancake
+Mango pancake
+Durian puffs
+Bird's nest egg tart
+Pork floss bun
+Pork floss
+Chinese jerky|bakkwa
+Wax duck
+Salted fish
+Salted chicken
+Drunken pigeon
+Roast pigeon
+Stir fried quail
+Stir fried frog
+Turtle soup
+Snake soup
+Eel stir fry
+Braised eel
+Wuxi eel
+Yellow eel noodles
+Crab noodles
+Crab vermicelli claypot
+Crab congee
+Abalone congee
+Scallop congee
+Pork liver congee
+Lean pork and century egg congee
+Sampan congee
+Beef congee
+Frog congee
+Sweet potato congee
+Millet congee
+Pumpkin congee
+Red bean congee
+Teochew porridge
+Pao fan
+Sizzling rice soup
+Sizzling beef
+Sizzling chicken
+Sizzling platter
+Sizzling tofu
+Sizzling seafood
+Hot plate tofu
+Tomato hot pot
+Mushroom hot pot
+Mala hot pot
+Yuanyang hot pot
+Chaoshan beef hot pot
+Beef ball hot pot
+Fish hot pot
+Seafood hot pot
+Dry hot pot|ganguo
+Stone pot rice
+Claypot chicken rice
+Claypot tofu
+Claypot eggplant
+Claypot fish
+Claypot lamb
+Claypot pork belly
+Claypot noodles
+Claypot beef brisket
+Claypot vermicelli with prawns
+Chicken with mushroom stew|xiaoji dun mogu
+Stewed fish
+Iron pot stew
+Braised chicken
+Braised duck
+Braised goose
+Braised fish
+Braised prawns
+Braised shrimp
+Braised lamb
+Braised spare ribs
+Braised pork ribs
+Braised pork knuckle
+Braised beef noodles
+Braised mushrooms
+Braised shiitake
+Braised bamboo shoots
+Braised peanuts
+Braised eggs
+Lu wei|braised snacks
+Soy sauce eggs
+Steamed eggs with minced pork
+Eggs with chives
+Shrimp scrambled eggs
+Cantonese scrambled eggs
+Egg with bitter melon
+Bitter melon stir fry
+Stuffed bitter melon
+Stuffed peppers chinese
+Stuffed eggplant
+Stuffed mushrooms
+Stuffed chicken wings
+Stuffed crab claws
+Deep fried crab claws
+Crispy crab
+Crab in curry
+Crab with egg
+Steamed crab
+Lobster with noodles
+Lobster in black bean sauce
+Steamed lobster
+Steamed clams
+Steamed mussels
+Steamed abalone
+Braised abalone
+Abalone
+Sea cucumber
+Braised sea cucumber
+Fish maw
+Shark fin
+Bird's nest
+Jellyfish salad
+Seaweed knots
+Spicy seaweed
+Cold tofu skin
+Tofu skin
+Fried tofu skin
+Tofu puffs
+Fried bean curd
+Fermented tofu
+Red fermented tofu
+Mapo tofu vegetarian
+Silken tofu with soy sauce
+Egg tofu
+Crispy tofu
+Braised tofu with mushrooms
+Tofu with minced pork
+Tofu with crab meat
+Tofu with shrimp
+Steamed tofu
+Stuffed tofu puffs
+Ngoh hiang
+Five spice roll
+Lor bak
+Prawn fritters
+Crispy seaweed with fish
+Mixed starter
+Spare ribs in sweet and sour sauce
+Spare ribs in barbecue sauce
+Spare ribs in salt and pepper
+Spare ribs in honey sauce
+Cantonese spare ribs
+Honey chicken wings
+Sesame chicken balls
+Chicken in batter
+Sweet and sour king prawn balls
+King prawn balls
+Prawn balls
+King prawn in black bean sauce
+King prawn chow mein
+King prawn fried rice
+King prawn with cashew nuts
+King prawn curry
+King prawn with mushrooms
+King prawn kung po
+Beef with mushrooms
+Beef with bamboo shoots
+Beef with peppers
+Beef with ginger and spring onion
+Beef with cashew nuts
+Beef with pineapple
+Beef with tomatoes
+Beef with celery
+Beef with onions
+Beef with mixed vegetables
+Pork with mushrooms
+Pork with bamboo shoots
+Pork with peppers
+Pork with cashew nuts
+Duck with mushrooms
+Duck with pineapple
+Duck with bamboo shoots
+Duck in black bean sauce
+Chicken with pineapple and peppers
+Chicken with bamboo shoots
+Chicken with green peppers
+Chicken with ginger and spring onion
+Chicken with almonds
+Almond chicken
+Walnut chicken
+Peanut chicken
+Chicken with walnuts
+Chicken with chestnuts
+Chicken with bean sprouts
+Stir fried bean sprouts
+Bean sprouts with chives
+Chinese chives stir fry
+Wood ear mushrooms
+Enoki mushrooms stir fry
+King oyster mushroom stir fry
+Water spinach
+Napa cabbage stir fry
+Choy sum with garlic
+Oyster sauce lettuce
+Stir fried cabbage
+Hand torn cabbage
+Stir fried celery
+Celery with tofu
+Stir fried cucumber
+Stir fried zucchini
+Stir fried mushrooms
+Stir fried tofu
+Stir fried beef
+Stir fried chicken
+Stir fried pork
+Stir fried shrimp
+Stir fried squid
+Stir fried noodles
+Stir fried rice noodles
+Stir fried udon
+Stir fried rice cakes
+Stir fried glass noodles
+Stir fried potato
+Stir fried green peppers
+Tiger skin peppers
+Stir fried long beans
+Stir fried okra
+Stir fried bitter gourd
+Stir fried loofah
+Loofah soup
+Stir fried pumpkin
+Corn and pork rib soup
+Lotus root and pork rib soup
+Peanut and pork soup
+Watercress and pork soup
+Chinese herbal chicken soup
+Ginseng chicken soup
+Silkie chicken soup
+Cordyceps soup
+Double boiled soup
+Fish tofu soup
+Sour fish soup
+Pickled mustard greens
+Suan cai
+Laba garlic
+Chilli crisp
+Sweet and sour sauce
+Curry sauce
+Chinese curry sauce
+Chicken wonton soup
+Shrimp wonton soup
+Pork wonton soup
+Wor wonton soup
+Wor mein
+Subgum wonton
+Subgum chow mein
+Subgum fried rice
+House special soup
+Seafood tofu soup
+Tofu vegetable soup
+Duck soup
+Duck noodle soup
+Duck tongue
+Duck feet
+Duck neck
+Spicy duck neck
+Duck gizzards
+Duck blood
+Duck blood tofu
+Duck blood soup
+Duck blood vermicelli soup
+Pig blood tofu
+Pigs ears
+Pork intestines
+Fried pork intestines
+Braised intestines
+Spicy intestines
+Honeycomb tripe
+Beef tendon
+Beef tongue
+Beef skewers
+Chicken heart skewers
+Grilled squid
+Grilled oysters
+Grilled scallops
+Grilled eggplant
+Grilled corn
+Grilled chicken wings
+Grilled lamb chops
+Shaokao
+Chuan'r
+Xinjiang noodles
+Samsa
+Manta dumplings
+Tunpan chicken
+Goshnan
+Lamb noodle soup
+Lamb soup
+Cat ear noodles
+Youmian
+Shanxi noodles
+Saozi noodles
+Qishan noodles
+Shaanxi noodles
+Hui noodles|huimian
+Braised noodles
+Shandong pancakes
+Shandong chicken
+Dezhou braised chicken
+Sweet and sour carp
+Braised intestines in brown sauce|jiu zhuan da chang
+Beijing yogurt
+Lu zhu huo shao
+Douzhi
+Baodu
+Zha guanchang
+Ludagun
+Aiwowo
+Wandouhuang
+Tang er duo
+Jiaoquan
+Mongolian barbecue
+Cong bao yang rou
+Tianjin dumplings|goubuli
+Tianjin mahua
+Erduoyan
+Guobacai
+Sauerkraut dumplings
+Pork with sauerkraut
+Harbin red sausage
+Chicken rack
+Pork stewed with vermicelli
+Stewed potatoes and eggplant
+Yanbian cold noodles
+Pian er chuan
+Longjing tea shrimp
+Lotus root starch soup
+Ningbo tangyuan
+Ningbo rice cake
+Wenzhou wontons
+Wenzhou fish balls
+Jinhua ham
+Suzhou noodles
+Nanjing salted duck
+Nanjing duck blood soup
+Nanjing tangbao
+Wensi tofu
+Boiled dried tofu|da zhu gan si
+Yao rou
+Guoga noodles
+Anhui stinky fish|chou gui yu
+Hairy tofu|mao doufu
+Huangshan shaobing
+Fuzhou fish balls
+Fuzhou wontons|bianrou
+Lychee pork
+Oyster mee sua
+Mee sua
+Fujian red wine chicken
+Shacha noodles
+Sea worm jelly
+Tusun dong
+Xiamen spring rolls|popiah
+Teochew steamed fish
+Teochew braised duck
+Teochew cold crab
+Chaozhou beef balls
+Kway chap
+Bak chor mee
+Mee pok
+Hakka pounded tea|lei cha
+Hakka abacus beads|suan pan zi
+Hakka braised pork with yam
+Hakka rice wine chicken
+Steamed grouper
+Steamed tilapia
+Steamed pomfret
+Steamed cod
+Steamed eel
+Steamed spare ribs with black beans
+Steamed minced pork
+Steamed pork with salted egg
+Steamed pork with salted fish
+Steamed chicken with mushrooms
+Steamed chicken with chinese sausage
+Steamed chicken
+Steamed tofu with minced pork
+Steamed egg with clams
+Steamed squid
+Steamed prawns with garlic
+Steamed razor clams
+Steamed glutinous rice
+Steamed fish fillet
+Pan fried fish
+Pan fried noodles hong kong
+Pan fried prawns
+Pan fried tofu
+Deep fried prawns
+Deep fried fish
+Typhoon shelter shrimp
+Typhoon shelter squid
+Hong kong egg sandwich
+Hong kong borscht|luo song tang
+Swiss sauce chicken wings
+Baked seafood rice
+Baked chicken rice
+Baked spaghetti hong kong
+Satay beef noodles
+Macaroni with ham
+Pork chop noodles
+Spam and egg noodles
+Yuenyeung|yuan yang
+Pineapple bun hong kong
+Fish siu mai
+Ngau zap
+Pig skin and radish
+Scallop dumplings
+Shark fin dumplings
+Spinach and shrimp dumplings
+Mushroom siu mai
+Beef siu mai
+Steamed beef balls
+Pai gwat
+Dumpling soup
+Teochew fun guo
+Siu mai with crab roe
+Golden fried prawn dumplings
+Ham sui kok
+Sweet zongzi
+Cantonese zongzi
+Hokkien zongzi
+Nyonya zongzi
+Jiaxing zongzi
+Kee chang
+Brown sugar glutinous rice cake
+Ciba
+Fried ciba
+Sesame mochi
+Peanut mochi
+Tang yuan in ginger syrup
+Fried tangyuan
+Jiu niang tangyuan
+Oolong tea
+Jasmine tea
+Chrysanthemum tea
+Pu'er tea|pu erh
+Longjing tea
+Tieguanyin
+Sweet soy milk
+Salty soy milk|xian doujiang
+Fan tuan
+Oyster omelette taiwanese|o a jian
+Taiwanese meatball|bawan
+Taiwanese pork chop rice
+Taiwanese bento
+Taiwanese sausage with sticky rice
+Big sausage wraps small sausage
+Taiwanese popcorn chicken|yan su ji
+Ji pai
+Taiwanese minced pork rice
+Chicken rice taiwanese|jilu fan
+Spicy stinky tofu
+Taiwanese shaved ice|baobing
+Mango shaved ice
+Snow ice
+Taiwanese castella
+Taiwanese nougat
+Danzai noodles
+Ah-gei|a gei
+Tempura taiwanese|tianbula
+Fish ball soup
+Oyster noodles
+Rice tube pudding
+Taiwanese rice cake
+Wa gui
+Mi gao
+Taiwanese three cup squid
+Three cup squid
+Three cup mushrooms
+Three cup duck
+Three cup frog
+Ma you ji|sesame oil chicken
+Taiwanese hot pot
+Brown sugar boba
+Taro milk tea
+Cheese tea
+Fruit tea chinese
+Winter melon tea
+Grass jelly milk tea
+Yakult green tea
+Hong kong lemon tea
+Yunnan rice noodles
+Yunnan ham
+Xuanwei ham
+Yunnan mushrooms
+Yunnan mushroom hot pot
+Yunnan steam pot chicken|qiguo ji
+Erkuai
+Rubing
+Rushan
+Mashed potato yunnan|lazy potatoes
+Yunnan flower cakes
+Pineapple rice
+Bamboo tube rice
+Sour soup fish|suan tang yu
+Silk dolls|si wa wa
+Changwang noodles
+Guizhou chicken hot pot
+Lagenmian
+Laoyou noodles
+Beer fish
+Wenchang chicken
+Hainan rice noodles
+Hele crab
+Dongshan goat
+Jiaji duck
+Qing bu liang
+Coconut chicken hot pot
+Coconut rice
+Macau minchee
+African chicken macau
+Portuguese chicken
+Macau serradura
+Sichuan wontons
+Sichuan cold noodles
+Sichuan pickled vegetables
+Sichuan dry fried chicken
+Chicken with chillies
+Spicy rabbit head
+Cold rabbit
+Rabbit with chillies
+Kou shui ji
+Fire beef|deng ying niu rou
+Sichuan beef jerky
+Fish with tofu
+Water boiled pork
+Mala chicken
+Mala beef
+Mala crayfish
+Yuxiang chicken
+Lai tangyuan
+Dry fried eel
+Dry fried shrimp
+Dry pot chicken
+Dry pot shrimp
+Spicy crawfish
+Thirteen spice crayfish
+Garlic crayfish
+Spicy snails
+Stir fried snails
+Stir fried clams
+Spicy clams
+Clams with ginger
+Clams with egg
+Oysters with ginger
+Oysters with black bean
+Abalone with oyster sauce
+Sea cucumber with scallions
+Shrimp with tomato
+Ketchup shrimp
+Shrimp with peas
+Shrimp with cashews
+Shrimp with broccoli
+Shrimp with ginger
+Shrimp with scallions
+Shrimp with chilli
+Crystal shrimp
+Shrimp with celery
+Crispy noodles with chicken
+Crispy noodles with seafood
+Crispy egg noodles
+Soy sauce chow mein
+Ginger and scallion lo mein
+Braised yi mein
+Lobster yi mein
+Crab meat yi mein
+Mushroom yi mein
+Nian nian you yu
+Poon choi
+Eight treasure tea
+Eight treasure soup
+Liangfen
+Doufu nao
+Doupi|wuhan doupi
+Mianwo
+Wuchang fish
+Jiangxi rice noodles|nanchang banfen
+Changde rice noodles
+Changsha stinky tofu
+Tangyou baba
+Bobo ji|leshan bobo chicken
+Lengchi tu|cold eating rabbit
+Zibo barbecue
+Shaxian wontons
+Fuding meat slices
+Wenzhou fish cake
+Xie ke huang|crab shell pastry
+Ci fan tuan
+Ou fen
+Gui hua gao|osmanthus rice cake
+Qingtuan
+Bing tang hu lu
+Guan tang bao
+Qingdao clams|ha la
+Mackerel dumplings
+Sea urchin dumplings
+Kao leng mian|grilled cold noodles
+Suan cai bai rou
+Kao quan yang|roast whole lamb
+Kao baozi
+Shouzhua fan|hand grabbed rice
+Shouba rou|hand grabbed lamb
+Mongolian milk tea|suutei tsai
+Butter tea|po cha
+Tsampa
+Momo|tibetan momo
+Thukpa
+Gui hua tang ou|osmanthus lotus root
+Huangqiao shaobing
+Fried milk|zha xian nai
+Shunde fish skin
+Yusheng
+Bak kut teh
+Hainanese curry rice
+Hokkien char mee
+Loh mee|lor mee
+Kway teow soup
+Or kuih|yam cake
+Chai tow kway|fried carrot cake
+Chwee kueh
+Sang har mee
+Hae mee|prawn noodle soup
+Fish head bee hoon
+Pig organ soup
+Bee hoon
+Pan mee|mee hoon kueh
+Chilli pan mee
+Salt and chilli chicken
+Salt and chilli squid
+Salt and chilli ribs
+Half and half|half rice half chips
+Newfoundland chow mein
+Chifa
+Arroz chaufa
+Tallarin saltado
+Kam lu wantan
+Pollo chi jau kay
+Wantan frito
+Gobi manchurian
+Chicken manchurian
+Veg manchurian
+Schezwan fried rice
+Chilli paneer
+Dragon chicken
+American chop suey
+Triple schezwan rice
+Manchow soup
+Honey chilli potato|chilli potato
+Ebi chili
+Tenshinhan
+Chukadon
+Hiyashi chuka
+Jajangmyeon
+Jjamppong
+Tangsuyuk
+Pancit canton
+Siopao
+Lumpiang shanghai
+Pancit
+Cap cai
+Fuyunghai
+Bakmi
+Lotus leaf rice
+Dongpo fish
+Mandarin fish
+Steamed mandarin fish
+Bamboo shoot pork
+Spring bamboo shoots stir fry
+Lily bulb stir fry
+Celtuce stir fry
+Garlic stem stir fry|suan tai
+Chinese leek pancake|jiucai hezi
+Pork floss pastry
+Flaky mooncake|su shi yue bing
+Basi digua|candied sweet potato
+Peking style pork chops
+Jing du pork ribs|jing du pai gu
+Chicken feet soup
+Peanut chicken feet soup
+Pork belly buns|kong rou bao
+Kong rou fan
+Sizzling black pepper beef
+Wasabi prawns
+Mayonnaise prawns
+Golden sand prawns
+Salted egg squid
+Salted egg pumpkin
+Salted egg crab
+Butter prawns
+Cereal prawns
+Coffee pork ribs
+Marmite chicken
+Fish skin chips

@@ -941,3 +941,453 @@ Stuffed peppers
 Chiles rellenos
 Jalapeno poppers
 # (merged into padron pepper)
+Habanada
+Chocolate scorpion
+Yellow 7 pot
+7 pot Barrackpore
+7 pot Jonah
+7 pot brown
+7 pot burgundy
+7 pot lava
+Chocolate reaper
+Yellow reaper
+Chocolate ghost pepper
+Peach ghost pepper
+Yellow ghost pepper
+White ghost pepper
+Red ghost pepper
+Big Black Mama
+Devil's tongue pepper
+Tiger paw pepper
+Big Sun habanero
+Roatan pumpkin habanero
+Yucatan habanero
+Francisca habanero
+Black habanero
+Pink habanero
+Golden habanero
+Goat pepper|bahamian goat pepper
+Adjuma pepper
+Rocotillo
+Burkina yellow
+Congo trinidad
+Peruvian white habanero
+Orange blob
+Funky reaper
+Primotalii
+Zavory pepper
+Trinidad scorpion CARDI
+Chocolate fatalii
+Joe Parker pepper
+Ring of fire pepper
+Super cayenne
+Purple cayenne
+Cyklon pepper
+Holy mole pepper
+Hidalgo serrano
+Tampiqueno serrano
+Serrano del sol
+Jalapeno Jedi
+Mammoth jalapeno
+Goliath jalapeno
+Felicity jalapeno
+Fiesta jalapeno
+Chichimeca jalapeno
+Mitla jalapeno
+Zapotec jalapeno
+Conchos jalapeno
+Jalapeno grande
+Ixtapa jalapeno
+San Martin poblano
+Ancho 101
+Tiburon poblano
+Baron poblano
+Big chile
+Sahuaro pepper
+Dixon chile
+Velarde chile
+NuMex 6-4
+NuMex R Naky
+NuMex Conquistador
+NuMex Primavera
+NuMex Vaquero
+NuMex Bailey Piquin
+NuMex Centennial
+NuMex Mirasol
+NuMex Easter
+NuMex Halloween
+NuMex Thanksgiving
+NuMex Valentine
+Shepherd pepper
+Mama Mia Giallo
+Escamillo pepper
+Flavorburst pepper
+Orange Blaze pepper
+Lady Bell pepper
+Islander pepper
+Mini Belle pepper
+Sweet Heat pepper
+Mad Hatter pepper
+Aji Rico
+Tequila Sunrise pepper
+Sweet pickle pepper
+Antohi Romanian pepper
+Cherry stuffer pepper
+Pizza My Heart pepper
+Gatherer's Gold pepper
+Stocky Red Roaster
+Yolo Wonder
+Emerald Giant pepper
+Golden Treasure pepper
+Jupiter pepper
+Bull nose pepper
+Chinese Giant pepper
+Quadrato d'Asti
+Cuneo pepper
+Melrose pepper
+Italia pepper
+Kurtovska kapija
+Pimiento de Gernika
+Doux d'Espagne
+Doux des Landes
+Petit Marseillais
+Sweet Palermo pepper
+Red bull's horn pepper
+Ancient Sweets pepper
+Pimenta de bode
+Aji cereza
+Aji chuncho
+Aji cito
+Prik jinda
+Prik yuak
+Prik kariang
+Cili api
+Cabe keriting
+Cabe merah besar
+Mizo chili
+Dhani chili
+Kochchi chili
+Burmese chili
+Thai yellow chili
+Yatsufusa pepper
+Nikko togarashi
+Tianjin pepper|tien tsin chili
+Seven star pepper|qi xing jiao
+Yunnan chili
+Guindilla de Ibarra
+Piparra
+Bitxo pepper
+Peperone di Senise
+Peperone crusco
+Cornetto pepper
+Sigaretta pepper
+Cecei pepper
+Pritamin pepper
+Bogyiszloi pepper
+Feferoni
+Babura pepper
+Somborka pepper
+Ljutka
+Dolmalik biber
+Kil biber
+Corbaci pepper
+Florina pepper
+Calico pepper
+Sangria pepper
+Masquerade pepper
+Explosive Ember pepper
+Purple tiger pepper
+Poinsettia pepper
+Christmas pepper
+Firecracker pepper
+Chile comapeno
+Chile miahuateco
+Chile tusta
+Chile de Yahualica
+Chile coban|cobanero
+Chile patzcuaro
+Bomba calabrese
+Adjika|ajika
+Sauce chien
+Sauce ti-malice
+Pikliz
+Piment oiseau
+Rougail piment
+Mazavaroo
+Pilipili sauce
+Sakay
+Nam prik noom
+Nam prik ong
+Jaew
+Sambal tempoyak
+Sambal hijau
+Sambal lado
+Sambal petis
+Sambal bawang
+Sambal tumis
+Buldak sauce
+Molho de piri-piri
+Molho de pimenta
+Salsa de aji
+Aji criollo
+Aji de huacatay
+Crema de rocoto
+Salsa de molcajete
+Chiltomate
+Xnipec
+Salsa cruda
+Hot oil
+Mala oil
+El Pato
+Pico Pica
+La Victoria
+Ortega taco sauce
+Siete hot sauce
+Tabanero
+Iguana Radioactive
+Iguana Gold
+Endorphin Rush
+Sudden Death sauce
+Satan's Blood
+Mega Death sauce
+Busha Browne's
+Inner Beauty hot sauce
+Cackalacky
+Pepper Plant sauce
+Bulliard's
+Cajun Chef
+Louisiana Red
+Red Rooster hot sauce
+Evangeline hot sauce
+Nali sauce
+Ching's Secret
+Arizona Gunslinger
+Pain Is Good
+Green Sichuan peppercorn
+Rattan pepper
+Allspice|jamaica pepper
+Water pepper
+Javanese long pepper
+Sarawak pepper
+Lampong pepper
+Wynad pepper
+Sweet bell pepper
+Red bell pepper
+Green bell pepper
+Orange bell pepper
+Yellow bell pepper
+White bell pepper
+Aji amarillo chili
+Hot pepper flakes
+Chili de arbol powder
+Guajillo powder
+Chile pequin powder
+Aleppo pepper flakes
+Cayenne pepper sauce
+Scorpion pepper sauce
+Habanero ketchup
+Chipotle salsa
+Arbol salsa
+Hot chili paste
+Szechuan chili sauce
+Chinese chili sauce
+Korean chili paste
+Thai chili sauce
+Vietnamese chili sauce
+Jerk sauce
+Jamaican jerk sauce
+Caribbean hot sauce
+Mexican hot sauce
+Louisiana style hot sauce
+Fermented hot sauce
+Habanero mustard
+Chipotle ketchup
+Sriracha hot chili sauce
+Green chile sauce
+Red chile sauce
+New Mexico red chile sauce
+Hatch chile salsa
+Chili verde
+Chile colorado sauce
+Enchilada red sauce
+Salsa diabla
+Salsa de chile morita
+Salsa de chile pasilla
+Salsa de guajillo
+Salsa de habanero rojo
+Salsa de jalapeno
+Salsa de serrano
+Salsa de chiltepin
+Salsa de tomatillo
+Taqueria salsa
+Arbol hot sauce
+Sriracha seasoning
+Hot sauce powder
+Spicy gochujang
+Buldak hot sauce
+Samyang buldak
+Fire noodle sauce
+Yangnyeom sauce
+Chili crisp sauce
+Chili onion crunch
+Spicy chili crisp
+Chili oil dip
+Hot chili oil
+Sichuan peppercorn oil
+Hua jiao
+Mala spice
+Prickly ash oil
+Red Thai chili
+Green Thai chili
+Prik nam som
+Nam prik kapi
+Nam prik phao sauce
+Nam phrik num
+Sriracha style sauce
+Hot sweet chili
+Chili jam sauce
+Calabrian chili oil
+Bomba sauce
+Peperoncino oil
+Olio santo
+Garlic chili oil
+Fermented chili paste
+Chili paste with garlic
+Hot pepper relish
+Jalapeno relish
+Hot pepper rings
+Banana pepper rings
+Pepperoncini rings
+Jalapeno slices
+Pickled habanero
+Pickled serrano
+Escabeche jalapenos
+Chiles en escabeche
+Chile toreado
+Rajas
+Roasted poblano
+Roasted hatch chile
+Fire roasted peppers
+Charred shishito
+Blistered padron
+Stuffed jalapeno
+Chile relleno
+Chili threads Korean
+Chipotle meco
+Ancho chile powder
+Guajillo chile powder
+Pasilla chile powder
+Chile pequin flakes
+Smoked chili
+Smoked chili flakes
+Smoked ghost pepper
+Smoked scorpion
+Smoked reaper
+Chili salt
+Tajin clasico
+Chile limon
+Lucas chamoy
+Chamoy sauce
+Miguelito
+Pelon pelo rico
+Valentina salsa
+Salsa huichol original
+Salsa Bufalo
+Salsa Tabasco
+Hot red pepper
+Hot green pepper
+Hot yellow pepper
+Sweet red pepper
+Sweet green pepper
+Sweet yellow pepper
+Sweet orange pepper
+Cayenne chili
+Cayenne pepper powder
+Hot paprika powder
+Paprika de la Vera
+Smoked Spanish paprika
+Piment d'Espelette powder
+Aleppo powder
+Urfa flakes
+Maras flakes
+Lemon pepper spice
+Pepper blend
+Mixed peppercorns
+Rainbow peppercorns
+Four peppercorn blend
+Peppercorn medley
+Sichuan green pepper
+Chinese red pepper
+Chinese prickly ash
+Korean red pepper
+Japanese chili pepper
+Thai long chili
+Thai bird's eye chili
+Nigerian scotch bonnet
+Bawa pepper
+Baklouti pepper
+Bushwick Kitchen
+Ring of Fire hot sauce
+Sauce Boss
+Dave's Gourmet
+Satan's Kiss pepper
+Jamaican Hot Chocolate pepper
+Black Cobra pepper
+Pimenta de Neyde
+Bonda ma Jacques
+Cajun Belle pepper
+Garden Salsa pepper
+Beaver Dam pepper
+Hinkelhatz
+Wenk's Yellow Hots
+Tolli's Sweet Italian
+Peperone di Pontecorvo
+Peperone di Carmagnola
+Alma paprika pepper
+Szentesi pepper
+Chile costeno amarillo
+Chile costeno rojo
+Sambal udang kering
+Sambal tauco
+Sambal cuka
+Sambal teri
+Sambal roa
+Jeow som
+Mirchi ka achar|green chili pickle
+Schezwan chutney
+Thecha
+Kharda
+Taberu rayu
+Atchar
+Chakalaka
+Pique|pique criollo
+Salsa de aji amarillo
+Capsicum galapagoense
+Capsicum eximium
+Capsicum cardenasii
+Capsicum chacoense
+Capsicum flexuosum
+Capsicum praetermissum
+Ulupica
+Piper nigrum
+Piper longum
+Piper retrofractum
+Schinus molle
+Schinus terebinthifolius
+Zanthoxylum
+Tasmannia lanceolata
+Aframomum melegueta
+Chocolate bhutlah pepper
+Carolina Reaper Yellow
+Red Bhut Jolokia
+Naga Bubblegum
+Scotch bonnet chocolate
+Scotch bonnet yellow
+Long hot
+Calabrese pepper
+Thai red chili
+Thai green chili
+Indian green chili
+Green finger chili
+Pepper mash
+Tabasco mash

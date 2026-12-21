@@ -747,6 +747,156 @@ Kaniwa|canihua|baby quinoa
 Kernza|intermediate wheatgrass
 Tartary buckwheat|bitter buckwheat
 Purple corn|maiz morado
+Makka
+Sama rice
+Jau
+Gehun
+Sorgo
+Feterita
+Hegari
+Waxy rice
+Pearl rice
+Brown sweet rice
+Red glutinous rice
+Emperors rice
+Thai purple rice
+Doongara rice
+Sunrice
+Uruchimai
+Genmai
+Chinigura rice
+Kataribhog rice
+Basmati 1509
+Sella rice
+Golden sella basmati
+Groats
+Avena
+Hard wheat
+Einkorn flour
+Emmer flour
+Soft white winter wheat
+Hard amber durum
+Desert durum
+Kronos wheat
+Bluebeard durum|blue beard wheat
+Ethiopian blue tinge emmer
+Black emmer
+Purple Egyptian barley
+Bere barley|bere
+Maris Otter barley
+Golden Promise barley
+Haybet barley
+Qingke|Tibetan qingke
+Spring barley
+Winter barley
+Feed barley
+Crystal malt
+Munich malt
+Pilsner malt
+Rye malt
+Wheat malt
+Oat malt
+Abruzzi rye
+Rosen rye
+Danko rye
+Hybrid rye
+Ancient wheat
+Heirloom grains
+Corn grain
+Pod corn
+Quality protein maize|opaque 2 maize
+High lysine corn
+Chulpe corn
+Kculli corn
+Corn semolina
+Polenta flour
+Masarepa
+Harina PAN
+Pinole
+Zea mays
+Triticum aestivum
+Triticum durum
+Triticum monococcum
+Triticum dicoccum
+Triticum spelta
+Hordeum vulgare
+Secale cereale
+Avena sativa
+Panicum miliaceum
+Setaria italica
+Eleusine coracana
+Pennisetum glaucum
+Eragrostis tef
+Digitaria exilis
+Chenopodium quinoa
+Amaranthus caudatus
+Coix lacryma jobi
+Zizania palustris
+Echinochloa frumentacea
+Paspalum scrobiculatum
+Panicum sumatrense
+Brachiaria ramosa
+Guinea millet
+Varai
+Moraiyo
+Samo
+Jhangora
+Mandua
+Cheena|chena millet
+White proso
+Red proso
+Siberian millet
+German millet
+Hungarian millet
+Golden millet
+Hulled millet
+Millet flakes
+Black sorghum
+Bronze sorghum
+Burgundy sorghum
+Sumac sorghum
+Bathua seeds|chenopodium album
+Mahangu
+Graupen
+Dinkelreis
+Ebly
+Pilavlik bulgur
+Koftelik bulgur
+Barley couscous
+Corn couscous
+Millet couscous
+Whole wheat couscous
+Berkoukes
+Mhamsa
+Grechka
+Perlovka
+Pshenka
+Yachka|yachnevaya
+Manka
+Ovsyanka
+Upma rava
+Bansi rava
+Broken wheat
+Lapsi
+Godhuma rava
+Chirote rava
+Rice rava|akki rava
+Idli rava
+Aval
+Chira
+Kurmura
+Khoi
+Hurda|jowar hurda
+Ponk
+Sattu
+Oat germ
+Rye bran
+Distillers grains
+Brewers grains|spent grain
+Brewers rice
+Coarse grains
+Small grains
+Pseudocereal
 
 [drop]
 # These are kinds of grain, not a grain ("ancient grain", "feed grain"), and "short grain" was a second copy of

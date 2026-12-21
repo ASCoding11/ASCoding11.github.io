@@ -170,6 +170,741 @@ Ardipithecus|ardi|ardipithecus ramidus
 Gigantopithecus|gigantopithecus blacki|giant ape
 Proconsul
 Koala lemur|megaladapis
+Lokobe mouse lemur
+Jonah's mouse lemur|jonahs mouse lemur
+Fat-tailed dwarf lemur|fat tailed dwarf lemur
+Crossley's dwarf lemur|crossleys dwarf lemur
+Nosy Be sportive lemur
+Gray's sportive lemur|grays sportive lemur
+Cleese's woolly lemur|cleeses woolly lemur
+Masoala woolly lemur
+Tattersall's sifaka|tattersalls sifaka
+White-fronted brown lemur|white fronted brown lemur
+Eastern lesser bamboo lemur
+Gray gentle lemur|grey gentle lemur
+Red ruffed lemur
+Variegated lemur
+Thick-tailed galago|thick tailed bushbaby|thick tailed galago
+Small-eared greater galago|small eared galago
+Garnett's galago|garnetts galago
+Allen's galago|allens galago
+Matundu dwarf galago|udzungwa galago
+Mozambique dwarf galago
+Mountain dwarf galago
+Spectacled galago
+Bornean slow loris
+Bangka slow loris
+Kayan River slow loris
+Sunda slow loris
+Greater slow loris
+Red slender loris
+Mysore slender loris
+Northern Ceylonese slender loris
+Horton Plains slender loris
+Milne-Edwards's potto|milne edwardss potto
+Sulawesi tarsier
+Snethlage's marmoset|snethlages marmoset
+Rondon's marmoset|rondons marmoset
+Aripuana marmoset
+Chico Mendes marmoset
+Prince Bernhard's marmoset|prince bernhards marmoset
+Gold-and-white marmoset|gold and white marmoset
+Western pygmy marmoset
+Kuhl's marmoset|kuhls marmoset
+White-tufted marmoset|white tufted ear marmoset
+Geoffroy's marmoset|geoffroys marmoset
+Midas tamarin|red handed tamarin
+Bare-faced tamarin|bare faced tamarin
+Silvery-brown tamarin|silvery brown tamarin
+Black-chested moustached tamarin|black chested moustached tamarin
+Golden-rumped lion tamarin|golden rumped lion tamarin
+Black-faced lion tamarin|black faced lion tamarin
+Mura's saddleback tamarin|muras saddleback tamarin
+Hooded capuchin
+Guianan brown capuchin
+Weeper capuchin
+Colombian white-faced capuchin|colombian white faced capuchin
+Sierra de Perija white-fronted capuchin
+Margarita Island capuchin
+Trinidad white-fronted capuchin
+Black-crowned Central American squirrel monkey
+Red-backed squirrel monkey|red backed squirrel monkey
+Three-striped night monkey|three striped night monkey
+Spix's night monkey|spixs night monkey
+Owl monkey
+Douroucouli
+Lemurine night monkey
+Dusky titi
+Ashy titi
+Masked titi
+Black-handed titi|black handed titi
+San Martin titi monkey
+Guianan saki
+Gray's bald-faced saki|grays bald faced saki
+Bald uakari
+Black-headed uakari|black headed uakari
+Neblina uakari
+White uakari
+Venezuelan red howler
+Guatemalan black howler
+Black-faced black spider monkey|black faced black spider monkey
+White-whiskered spider monkey|white whiskered spider monkey
+Long-haired spider monkey|long haired spider monkey
+Variegated spider monkey
+Nicaraguan spider monkey
+Black-handed spider monkey|black handed spider monkey
+Brown woolly monkey
+Peruvian woolly monkey
+Southern muriqui
+Woolly spider monkey
+Sykes' monkey|sykes monkey
+Putty-nosed monkey|putty nosed monkey
+Angolan talapoin
+Moloney's monkey|moloneys monkey
+Stuhlmann's blue monkey|stuhlmanns blue monkey
+Owl-faced monkey|owl faced monkey
+Celebes crested macaque|celebes macaque
+Long-tailed macaque|long tailed macaque
+Snow monkey
+Barbary ape
+Bear macaque
+Mentawai macaque
+Taiwanese macaque
+Hanuman langur
+Sacred baboon
+Gelada baboon
+Ursine baboon
+Red-capped mangabey|red capped mangabey
+Black mangabey
+Highland mangabey
+White-collared mangabey|white collared mangabey
+Douc langur
+Red-shanked douc|red shanked douc
+Golden snub-nosed monkey|golden snub nosed monkey
+Yunnan snub-nosed monkey|yunnan snub nosed monkey
+Guizhou snub-nosed monkey|guizhou snub nosed monkey
+Javan lutung
+Ebony langur
+Gee's golden langur|gees golden langur
+Pale-thighed surili|pale thighed surili
+Abyssinian colobus
+Kirk's red colobus|kirks red colobus
+Western red colobus
+Mantled guereza
+Javan gibbon|moloch gibbon
+Abbott's gray gibbon|abbotts gray gibbon
+White-handed gibbon|white handed gibbon
+Western hoolock gibbon
+Northern white-cheeked gibbon|northern white cheeked gibbon
+Hainan gibbon
+Cao-vit gibbon|cao vit gibbon
+Concolor gibbon
+Dwarf gibbon
+Common chimpanzee
+Pygmy chimpanzee
+Western lowland gorilla
+Grauer's gorilla|grauers gorilla
+Western gorilla
+Orang-utan|orang utan
+Bwindi gorilla
+Archaeoindris
+Palaeopropithecus
+Hadropithecus
+Archaeolemur
+Pachylemur
+Mesopropithecus
+Babakotia
+Aegyptopithecus
+Dryopithecus
+Sivapithecus
+Ramapithecus
+Oreopithecus
+Pierolapithecus
+Ouranopithecus
+Kenyapithecus
+Nakalipithecus
+Chororapithecus
+Sahelanthropus
+Orrorin
+Kenyanthropus
+Paranthropus boisei
+Paranthropus robustus
+Paranthropus aethiopicus
+Australopithecus africanus
+Australopithecus sediba
+Australopithecus anamensis
+Australopithecus garhi
+Australopithecus bahrelghazali
+Australopithecus deyiremeda
+Lucy
+Taung child
+Homo ergaster
+Homo antecessor
+Homo rudolfensis
+Homo luzonensis
+Homo longi|dragon man
+Homo rhodesiensis
+Homo juluensis
+Notharctus
+Adapis
+Darwinius|ida fossil
+Plesiadapis
+Purgatorius
+Archicebus
+Teilhardina
+Eosimias
+Apidium
+Parapithecus
+Propliopithecus
+Victoriapithecus
+Mesopithecus
+Theropithecus oswaldi
+Dinopithecus
+Paradolichopithecus
+Protopithecus
+Caipora
+Branisella
+Homunculus
+Pliopithecus
+Epipliopithecus
+Danuvius
+Rudapithecus
+Griphopithecus
+Morotopithecus
+Afropithecus
+Equatorius
+Nacholapithecus
+Ekembo
+Rukwapithecus
+Lufengpithecus
+Khoratpithecus
+Ankarapithecus
+Graecopithecus
+Anoiapithecus
+Samburupithecus
+Yuanmoupithecus
+Saadanius
+Necrolemur
+Microchoerus
+Smilodectes
+Cantius
+Shoshonius
+Omomys
+Tetonius
+Altiatlasius
+Biretia
+Catopithecus
+Oligopithecus
+Carpolestes
+Ignacius
+Dryomomys
+Godinotia
+Europolemur
+Mahgarita
+Afrotarsius
+Xenopithecus
+Limnopithecus
+Dendropithecus
+Micropithecus
+Simiolus
+Kamoyapithecus
+Proconsul africanus
+Heliopithecus
+Otavipithecus
+Hispanopithecus
+Ardipithecus kadabba
+Toumai
+Little Foot
+Turkana Boy
+Selam
+Mrs Ples
+Black Skull
+Old Man of La Chapelle
+Red Deer Cave people
+Callao man
+Tautavel man
+Boxgrove man
+Swanscombe man
+Steinheim man
+Petralona man
+Kabwe man|broken hill man
+Bodo man
+Herto man
+Omo remains
+Jebel Irhoud man
+Liujiang man
+Tianyuan man
+Mungo Man
+Kow Swamp people
+Upper Cave man
+Hexian man
+Jinniushan man
+Harbin man
+Xujiayao man
+Maba man
+Narmada man
+Ngandong man
+Sangiran man
+Mojokerto child
+Dmanisi man
+Atapuerca man
+Pithecanthropus
+Sinanthropus
+Meganthropus
+Telanthropus
+Zinjanthropus
+Plesianthropus
+Africanthropus
+Colobine
+Cercopithecine
+Lorisid
+Galagid
+Callitrichid
+Atelid
+Pitheciid
+Cebid
+Lemuriform
+Tarsiiform
+Adapiform
+Omomyid
+Plesiadapiform
+Lorisiform
+Primate
+Leaf-eating monkey|leaf eating monkey
+Odd-nosed monkey|odd nosed monkey
+Snub-nosed langur
+pig tailed langur|Simakobu monkey
+Bonnet monkey
+Toque monkey
+Crab-eating monkey|crab eating monkey
+Pig-tailed monkey|pig tailed monkey
+Rhesus macaque
+Barbary monkey
+Moor monkey
+Mona
+Vervet
+grivet|Grivet monkey
+Savanna monkey
+Hussar monkey
+Spot-nosed guenon|spot nosed guenon
+Owl-faced guenon|owl faced guenon
+Lion-tailed monkey
+Wanderoo
+Proboscis
+Long-nosed monkey|long nosed monkey
+Dutch monkey
+black and white colobus|Black-and-white colobus monkey
+Guereza colobus
+White-thighed colobus|white thighed colobus
+king colobus|King colobus monkey
+red colobus|Red colobus monkey
+olive colobus|Olive colobus monkey
+drill|Drill monkey
+mandrill|Mandrill monkey
+gelada|Gelada monkey
+Doguera baboon
+Anubis baboon
+Western baboon
+Kinda
+Yellow-cheeked crested gibbon
+Lar
+Hoolock
+Siamang gibbon
+Concolor
+Crested gibbon
+Buff-cheeked gibbon|buff cheeked gibbon
+Orangutan Bornean
+Ourang
+Pongo
+Bonobo chimpanzee
+Pan
+Silverback gorilla
+Blackback
+Gorilla gorilla
+Chimp
+Leptadapis
+Cercamonius
+Pronycticebus
+Protoadapis
+Caenopithecus
+Anchomomys
+Djebelemur
+Azibius
+Afradapis
+Aframonius
+Wadilemur
+Saharagalago
+Karanisia
+Plesiopithecus
+Mioeuoticus
+Progalago
+Komba
+Nycticeboides
+Sivaladapis
+Indraloris
+Hoanghonius
+Rencunius
+Guangxilemur
+Pelycodus
+Copelemur
+Hesperolemur
+Marcgodinotius
+Asiadapis
+Ekgmowechashala
+Rooneyia
+Hemiacodon
+Washakius
+Uintanius
+Absarokius
+Anemorhysis
+Steinius
+Arapahovius
+Trogolemur
+Macrotarsius
+Ourayia
+Chumashius
+Dyseolemur
+Vectipithex
+Pseudoloris
+Nannopithex
+Xanthorhysis
+Amphipithecus
+Pondaungia
+Siamopithecus
+Bahinia
+Phenacopithecus
+Ganlea
+Myanmarpithecus
+Afrasia
+Algeripithecus
+Proteopithecus
+Arsinoea
+Qatrania
+Serapia
+Moeripithecus
+Talahpithecus
+Perupithecus
+Ucayalipithecus
+Dolichocebus
+Tremacebus
+Chilecebus
+Soriacebus
+Carlocebus
+Stirtonia
+Neosaimiri
+Cebupithecia
+Mohanamico
+Paralouatta
+Antillothrix
+Insulacebus
+Lagonimico
+Killikaike
+Nuciruptor
+Acrecebus
+Solimoea
+Cartelles
+Nsungwepithecus
+Mabokopithecus
+Nyanzapithecus
+Rangwapithecus
+Turkanapithecus
+Kalepithecus
+Lomorupithecus
+Krishnapithecus
+Dionysopithecus
+Platodontopithecus
+Laccopithecus
+Anapithecus
+Plesiopliopithecus
+Barberapithecus
+Pliobates
+Crouzelia
+Prohylobates
+Noropithecus
+Zaltanpithecus
+Microcolobus
+Cercopithecoides
+Libypithecus
+Rhinocolobus
+Paracolobus
+Kuseracolobus
+Dolichopithecus
+Parapresbytis
+Procynocephalus
+Gorgopithecus
+Parapapio
+Pliopapio
+Soromandrillus
+Procercocebus
+Indopithecus
+Bodvapithecus
+Udabnopithecus
+Praeanthropus
+Sheth's dwarf lemur|sheths dwarf lemur
+Andy Sabin's dwarf lemur|andy sabins dwarf lemur
+Koko
+Harambe
+Washoe
+Ham the chimp|ham the astrochimp
+Enos the chimp
+Bubbles the chimp
+Kanzi
+Nim Chimpsky
+Ayumu
+Snowflake the gorilla
+Guy the Gorilla
+Jambo the gorilla
+Ivan the gorilla
+Colo the gorilla
+Willie B
+Gua the chimp
+Viki the chimp
+Panbanisha
+Santino the chimp
+Flo the chimp
+David Greybeard
+Frodo the chimp
+Abel the monkey|able the monkey
+Miss Baker
+Albert the monkey
+Sam the monkey
+Ida
+Dmanisi skull
+Pygmy loris
+Lesser slow loris
+Nycticebus
+Loris
+Galago
+Bushbaby
+Mico
+Callithrix
+Saguinus
+Leontopithecus
+Cebus
+Sapajus
+Saimiri
+Aotus
+Callicebus
+Plecturocebus
+Cheracebus
+Pithecia
+Chiropotes
+Cacajao
+Alouatta
+Ateles
+Lagothrix
+Brachyteles
+Macaca
+Papio
+Theropithecus
+Mandrillus
+Cercocebus
+Lophocebus
+Rungwecebus
+Cercopithecus
+Chlorocebus
+Erythrocebus
+Allenopithecus
+Miopithecus
+Colobus
+Piliocolobus
+Procolobus
+Semnopithecus
+Trachypithecus
+Presbytis
+Pygathrix
+Rhinopithecus
+Nasalis
+Simias
+Hylobates
+Nomascus
+Symphalangus
+Pongo abelii
+Pan troglodytes
+Pan paniscus
+Gorilla beringei
+Lemur catta
+Eulemur
+Varecia
+Hapalemur
+Prolemur
+Lepilemur
+Microcebus
+Mirza
+Cheirogaleus
+Allocebus
+Phaner
+Propithecus
+Daubentonia
+Tarsius
+Cephalopachus
+Carlito
+Arctocebus
+Perodicticus
+Otolemur
+Galagoides
+Euoticus
+Sciurocheirus
+Paragalago
+Loris tardigradus
+Xanthonycticebus
+Selayar tarsier
+Callimico
+Oreonax
+Cebuella
+Callibella
+Homo
+Altanius
+Donrussellia
+Adapoides
+Agerinia
+Periconodon
+Micromomys
+Paromomys
+Phenacolemur
+Picrodus
+Saxonella
+Chiromyoides
+Nannodectes
+Pronothodectes
+Torrejonia
+Palaechthon
+Plesiolestes
+Elphidotarsius
+Carpodaptes
+Chronolestes
+Navajovius
+Microsyops
+Niptomomys
+Uintasorex
+Loveina
+Anaptomorphus
+Strigorhysis
+Utahia
+Stockia
+Jemezius
+Mytonius
+Pseudotetonius
+Tatmanius
+Ugandapithecus
+Alophia
+Kapi
+Bunopithecus
+Junzi
+Buronius
+Homo georgicus
+Homo gautengensis
+Homo bodoensis
+Homo helmei
+Homo mauritanicus
+Homo pekinensis
+Homo sapiens idaltu
+Penghu man
+Atlanthropus
+Nesher Ramla Homo
+Xuchang man
+Hualongdong people
+Sandra the orangutan
+Ken Allen
+Binti Jua
+Shabani
+Michael the gorilla
+Ndakasi
+Titus the gorilla
+Ozzie the gorilla
+Lucy the chimp
+Oliver the chimp
+Congo the chimp
+Pockets Warhol
+Darwin the Ikea monkey|ikea monkey
+Crystal the monkey
+Gordo the monkey
+Naruto the macaque
+Cheeta the chimp
+Fu Manchu the orangutan
+Max the gorilla
+Patty Cake
+Jabari the gorilla
+Bokito
+Ai the chimp
+Pal the chimp
+Ayumu chimp
+Sultan the chimp
+Kakowet
+Hanuman monkey
+golden langur|Golden langur monkey
+Purple-faced leaf monkey
+Spectacled langur
+Spectacled leaf monkey
+Dusky langur
+Silvered lutung
+Ebony leaf monkey
+White-headed black langur
+Tonkin snub-nosed langur
+Mitred leaf monkey
+Maroon langur
+Javan leaf monkey
+Sumatran surili
+Mentawai leaf monkey
+Black gibbon
+Crested black gibbon
+White-browed gibbon
+Grey gibbon
+Bornean gray gibbon
+Javan silvery gibbon
+siamang|Siamang ape
+Pygmy chimp
+Western chimp
+Eastern chimp
+Central chimp
+Bili ape
+Tapanuli orang
+Sumatran orang
+Bornean orang
+Chipetaia
+Yaquius
+Walshina
+Sphacorhysis
+Microadapis
+Mescalerolemur
+Phileosimias
+Anthrasimias
+Platychoerops
+Tinimomys
+Picromomys
+Acidomomys
+Karabo
+Neo the hominin
+Millennium Man
+Kadanuumuu
+Altamura Man
+Indri indri
+Black-and-white snub-nosed monkey
+White-bearded gibbon
+Silvery Javan gibbon
+Western black crested gibbon
+Red-cheeked gibbon
+Brown capuchin
+Black-capped capuchin
+White-throated capuchin
+White-headed capuchin
+capuchin|Capuchin monkey
+pygmy marmoset|Pygmy marmoset monkey
+Lion marmoset
+Golden marmoset
+Silky marmoset
+Death's head monkey
+Cotton-head tamarin
+Pinche
+black howler|Black howler monkey
+red howler|Red howler monkey
+mantled howler|Mantled howler monkey
+Black-and-gold howler|black and gold howler
+brown howler|Brown howler monkey
+Dog-faced baboon
+Doguera
+Hylobatid
+Pongid
 
 [drop]
 # A famous faked photograph of a spider monkey, not a kind of primate.

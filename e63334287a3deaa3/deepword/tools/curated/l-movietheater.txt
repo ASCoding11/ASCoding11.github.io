@@ -826,3 +826,790 @@ Uniform|uniforms|name tag|name badge|staff uniform|vest|bow tie
 Ticket printer|printer|receipt printer
 Spilled popcorn|popcorn on the floor|crumbs|spilt popcorn|dropped popcorn|mess|spilled soda|spilled drink|spills|litter|spilled drinks
 Smell of popcorn|popcorn smell|smell|butter smell|smell of butter
+Cheddar popcorn
+White cheddar popcorn
+Garlic popcorn
+Truffle popcorn
+Sweet popcorn
+Salted popcorn
+Sweet and salty popcorn|mixed popcorn
+Popcorn topping
+Nacho cheese dispenser
+Cinnamon roll
+Pepperoni pizza
+Crispy chicken
+Pulled pork
+Cheese fries
+Poutine
+Loaded nachos|nachos supreme
+Chicken wrap
+Fried pickles
+Hot dog bun
+Hot sauce
+Sriracha
+Ranch dressing
+Dipping sauce
+Sauce packets
+Straw dispenser
+Popcorn butter station
+Coke zero
+Diet pepsi
+7 up
+Ginger ale
+Cream soda
+Orange soda
+Grape soda
+Barqs
+Powerade
+Dasani
+Aquafina
+Fiji water
+Smartwater
+Vitaminwater
+Monster energy
+Iced coffee
+Frappuccino
+Blue raspberry slushie
+Cherry slushie
+Margarita
+Sangria
+Cider
+Prosecco
+Champagne
+Mocktails
+Draft beer
+Craft beer
+Hard seltzer
+Crispy m and ms
+Almond m and ms
+Caramel m and ms
+Mint m and ms
+Gummy sharks
+Black licorice
+Andes mints
+After eight
+Ferrero rocher
+Lindt
+Kinder bueno
+Haribo starmix
+Percy pigs
+Toffee popcorn
+Butterkist
+Medium popcorn
+Small popcorn
+Family combo
+Refillable cup
+Refillable popcorn bucket
+Medium soda
+Small soda
+Cotton candy machine
+Hot dog warmer
+Pretzel warmer
+Nacho warmer
+Glass counter
+Food court
+Wristband
+Box seats
+Wurlitzer organ|theater organ|cinema organ
+Orchestra pit
+Fire curtain
+Rotunda
+Columns
+Gilded ceiling
+Starry ceiling
+Neon marquee
+Poster cases|poster frames
+Lightbox posters|lightbox
+Digital poster displays
+Now showing poster
+One sheet
+Ratings board
+Ticketing system
+Pos terminal
+Push bar|panic bar
+Aisle runner
+Wall sconces
+Light trap
+Disabled toilet|accessible restroom
+Lockers
+Drink rail
+Bar stools
+Premium lounge
+In seat dining
+Order pad
+Bill|check
+Tips
+Taxi stand
+Bus stop
+Rideshare pickup
+Sidewalk
+Ticket line outside
+Fans camping out
+Paparazzi
+Photographers
+Step and repeat|press wall
+Interviews
+Superhero movie
+Thriller
+Sci fi movie
+Fantasy movie
+War movie
+Western
+Drama
+Mystery
+Crime film
+Family film
+Kids movie
+Teen movie
+Biopic
+Sports movie
+Disaster movie
+Monster movie
+Zombie movie
+Slasher movie
+Anime
+Silent film
+Black and white film
+Short film
+3d movie
+Sequel
+Prequel
+Remake
+Reboot
+Franchise film
+Spin off
+Directors cut
+Extended edition
+Oscar nominee
+Award winner
+Art house film
+Cult film
+B movie
+Bollywood film
+Korean film
+Japanese film
+French film
+Christmas movie
+Halloween movie
+Marvel movie
+Star wars movie
+Disney movie
+Pixar movie
+Dc movie
+James bond movie
+Harry potter movie
+Butter squid
+Dried squid
+Samosa
+Popcorn masala
+Veg puff
+Cold coffee
+Chai
+Melon soda
+Karaage
+Perforated screen
+Curved screen
+Imax dome
+Xenon lamp
+Projection window|port window
+35mm projector
+Changeover cue|cigarette burns
+Film splicer
+Rewind table
+Surround speakers
+Screen speakers
+Dts
+Thx
+Imax laser
+Mx4d
+Rpx
+Cinemark xd
+Dolby vision
+Premium large format
+Mgm lion
+20th century fanfare
+Universal globe
+Paramount mountain
+Warner bros shield
+Disney castle
+Pixar lamp
+Dreamworks logo
+Columbia lady
+Thx deep note
+Dolby trailer
+Nicole kidman ad
+Lets all go to the lobby
+Teaser trailer
+Box office clerk
+Floor staff
+Shift supervisor
+Screening
+Film club
+Kids club
+Parent and baby screening
+Quote along
+Costume contest
+Trivia night
+Live sports broadcast
+Concert broadcast
+Esports screening
+Anime night
+Cult classic screening
+Rocky horror screening
+Fan screening
+Retro night
+70mm screening
+Amc|amc theatres
+Regal|regal cinemas
+Cinemark
+Cineworld
+Odeon
+Vue
+Alamo drafthouse
+Harkins
+Marcus theatres
+Showcase cinemas
+Landmark theatres
+Cineplex
+Hoyts
+Pathe
+Kinepolis
+Cgv
+Pvr
+Inox
+Cinepolis
+Picturehouse
+Everyman
+Curzon
+Studio movie grill
+Angelika
+Arclight
+Megaplex
+Amc stubs|stubs a list
+Regal unlimited
+Cinemark movie club
+Cineworld unlimited
+Odeon limitless
+Student id
+Coupon
+Group tickets
+Seat selection
+General admission
+Armrest tray|swivel tray
+Recliner button
+Usb charger
+Power recliner
+Assisted listening device
+Captioning glasses
+Rear window captioning
+Scarf
+Gloves
+Sunglasses
+Earbuds
+Smartwatch
+Snack bag
+Hidden candy|smuggled candy
+Fast food bag
+Takeout cup
+Sticky armrest
+Broken seat
+Squeaky seat
+Uncomfortable seat
+Empty popcorn bucket
+Crumpled napkins
+Candy wrappers
+Straw wrappers
+Leftover popcorn
+Trash bag
+Air freshener
+Corridor
+Doors open
+Last showing
+Early bird showing
+Morning showing
+Family showing
+Ladies night
+Rush tickets
+Standby line
+Will call
+Ticket pickup
+Booking fee
+Convenience fee
+Upcharge
+Imax ticket
+3d ticket
+Child ticket
+Adult ticket
+Senior ticket
+Military discount
+Matinee price
+Soda refill
+Salt shaker
+Pepper shaker
+Sporks
+Toothpicks
+Cup sleeve
+Bendy straw
+Ice dispenser
+Cup dispenser
+Lid dispenser
+Hot drinks machine
+Toilet paper
+Toilet stalls
+Paper towel dispenser
+Bathroom attendant
+Bathroom line
+Feminine hygiene products
+Time crisis
+Jurassic park arcade
+Big buck hunter
+Daytona usa
+Cruisn usa
+Mario kart arcade
+Fast and furious arcade
+Pop a shot
+Stacker
+Key master
+Cyclone arcade game
+Deal or no deal arcade
+Photo strip
+Prize machine
+Candy crane
+Kiddie ride
+Dune sandworm bucket
+Novelty popcorn bucket
+Collectible popcorn tin
+Character cup
+Movie t shirt
+Movie mug
+Free poster
+Trading cards
+Pin badges
+Lanyard
+Movie themed drink
+Character topper
+Glow sticks
+Light up toys
+Bubble wands
+Bobbleheads
+Funko pops
+Life size statue
+Photo opportunity
+Selfie wall
+Movie set replica
+Jedi robes
+Lightsabers
+Wizard wands
+Superhero costumes
+Minions costumes
+Fan art
+Autograph signing
+Cast appearance
+Filmmaker q and a
+Introduction speech
+Host
+Booth operator
+Technician
+Sound engineer
+Assistant manager
+General manager
+Duty manager
+Theater owner
+Gate attendant
+Greeter
+Bartender
+Barista
+Line cook
+Kitchen staff
+Dishwasher
+Ticket scalper
+Grandparents
+Couple holding hands
+Solo moviegoer
+Blogger
+Influencer
+Youtuber
+People cheering
+People crying
+People gasping
+Jump scare screams
+Clapping at the end
+Standing ovation
+Booing
+Coughing
+Sneezing
+Phone ringing
+Notification sound
+Kids running
+Feet on seats
+Shoes off
+Legroom
+Elbow room
+Shared armrest
+Cuddling
+Kissing couple
+Popcorn throwing
+Food fight
+Rustling wrapper
+Ice rattling
+Sticky shoes
+Wet seat
+Gum on shoe
+Trash on floor
+Spilled candy
+Side seats
+Premium seat
+Vip seat
+Velvet seat
+Red seats
+Bed seating
+Ottoman
+Side table
+Seat light
+Row sign
+Speaker grille
+Screen frame
+Gold curtain
+Stage lights
+Footlights
+Followspot
+Projection beam dust
+Laser show
+Light show
+Smoke machine
+Fog effect
+Wind effect
+Water spray effect
+Scent effect
+Bubbles effect
+Snow effect
+Leg ticklers
+Seat vibration
+Motion platform
+4d effects
+Strobe lights
+Emergency announcement
+Fire drill
+Evacuation map
+Exit route
+Safety announcement
+Turn off your phone sign
+Please be seated sign
+Enjoy the show sign
+Please recycle sign
+No outside food sign
+No smoking sign
+Age restriction sign
+Rating explanation
+Parental guidance
+Nc 17
+Certificate 12a
+Certificate 15
+Certificate 18
+U certificate
+Bbfc card
+Censor certificate
+Start time
+Show schedule
+Film listings
+Cinema magazine
+Program booklet
+Flyer
+Postcard
+Sticker
+Badge
+Comment card
+Suggestion box
+Valet stand
+Car park ticket
+Parking validation
+Parking meter
+Electric car charger
+Drop off zone
+Entrance canopy
+Awning
+Swing doors
+Side exit
+Loading dock
+Syrup boxes
+Co2 tanks
+Wet vacuum
+Floor scrubber
+Cobwebs
+Dust
+Ceiling tiles
+Generator
+Fuse box
+Server room
+Kdm key
+Satellite dish
+Server rack
+Control panel
+Lighting desk
+Sound desk
+Mixing board
+Microphone
+Cables
+Extension cords
+Tool box
+Ladder
+Lamp house
+Cooling fans
+Exhaust fan
+Projector fan noise
+Static
+Feedback noise
+Sound check
+Test pattern
+Focus check
+Calibration
+Screen cleaning
+Dust cover
+Aspect ratio
+Letterbox
+Cinemascope
+Vistavision
+Cinerama
+3d projector
+Polarized glasses
+Active shutter glasses
+Clip on 3d glasses
+Kids 3d glasses
+Glasses sanitizer
+Real d glasses|reald glasses
+Reald 3d
+Dolby 3d
+Xpand 3d
+Pizza bites
+Pretzel nuggets
+Cheese pretzel
+Jalapeno pretzel
+Street tacos
+Hot wings
+Boneless wings
+Mozzarella bites
+Garlic knots
+Garlic bread
+Breadsticks
+Calzone
+Caesar salad
+Club sandwich
+Grilled cheese
+Chicken quesadilla
+Loaded tots
+Pigs in a blanket
+Mini corn dogs
+Mac and cheese bites
+Bao buns
+Bubble tea
+Gourmet popcorn
+Popcorn trio
+Chicago mix popcorn
+Peanut butter popcorn
+Chocolate drizzle popcorn
+Cookie sandwich
+Brownie sundae
+Churro sundae
+Cheesecake bites
+Donut holes
+Beignets
+Cake pop
+Herbal tea
+Mocha
+Americano
+Chai latte
+Milk tea
+Iced latte
+Cold brew
+Arnold palmer
+Shirley temple
+Root beer float
+Cherry coke
+Strawberry lemonade
+Frozen margarita
+Mimosa
+Mojito
+Moscow mule
+Rum and coke
+Gin and tonic
+Spiked slushie
+Boozy milkshake
+Hard cider
+Ipa
+Red wine
+White wine
+Rose wine
+Hi chew
+Jolly ranchers
+Sour straws
+Licorice bites
+Cherry sours
+Peach rings
+Gummy rings
+Milkybar
+Chocolate buttons
+Jelly tots
+Randoms
+Haribo tangfastics
+Munchies
+Toffee crisp
+Sour sweets
+Cola bottles
+Fizzy cola bottles
+Liquorice allsorts
+Fire hose reel
+Fire blanket
+Wheelchair lift
+Platform lift
+Braille signs
+Tactile paving
+Stroller parking
+Health inspection certificate
+Food hygiene rating
+Liquor license
+Maximum occupancy sign
+Digital signage
+Video wall
+Touch screen
+Mobile order pickup
+Order ahead shelf
+Food lockers
+Apple pay
+Credit card machine
+Time clock
+Staff lockers
+Schedule board
+Walk in freezer
+Bag in box syrup
+Soda lines
+Carbonator
+Popcorn cabinet
+Rotisserie hot dog grill
+Cheese pump
+Chili warmer
+Pretzel display
+Churro display
+Candy bags
+Candy scale
+Loading bay
+Fire escape
+Rooftop sign
+Blade sign
+Poster wall
+Movie memorabilia
+Vintage projector display
+Oscar replica
+Movie quote wall
+Mural
+Handprints in cement
+Art deco lights
+Mirror ball
+Grand staircase
+Lobby bar
+Organ pipes
+Outdoor screen
+Christmas decorations
+Halloween decorations
+Free popcorn day
+Toy giveaway
+Birthday kid
+Projection technician
+Family ticket
+Ticket barcode
+Popcorn coupon
+Stamp card
+Punch card
+Press screening
+Charity screening
+Outdoor screening
+Rooftop cinema
+Pop up cinema
+Boutique cinema
+Multiplex
+Art house cinema
+Single screen theater
+Dollar theater
+Second run theater
+Christie projector
+Barco projector
+Nec projector
+Sony 4k projector
+Cretors popcorn machine
+70mm imax
+Barco escape
+Cinerama dome
+Omnimax
+Sensurround
+Smell o vision
+Odorama card
+Percepto
+Red and blue glasses|anaglyph glasses
+High frame rate
+Ultra avx
+Cinemex
+Village cinemas
+Reading cinemas
+Palace cinemas
+Golden village
+Shaw theatres
+Tgv cinemas
+Cathay cineplex
+Wanda cinema
+Toho cinemas
+Aeon cinema
+Lotte cinema
+Megabox
+Empire cinemas
+Light cinemas
+Omniplex
+Cineplexx
+Ugc
+Gaumont
+Mk2
+Cinestar
+Uci cinemas
+Cinema city
+Multikino
+Yelmo cines
+Cinesa
+Nos cinemas
+Cinemaxx
+Nordisk film kino
+Sf bio
+Finnkino
+Dolby logo
+Imax countdown
+Lionsgate logo
+A24 logo
+Sony pictures logo
+Marvel studios intro
+Lucasfilm logo
+Legendary logo
+Pearl and dean ad
+Fandango
+Atom tickets
+Qr ticket on phone
+Phone flashlight
+Packed theater
+Empty theater
+Private theater
+Super bowl screening
+World cup screening
+Theatre broadcast|national theatre live
+Met opera live
+Classic movie series
+Live orchestra screening
+Shadow cast
+Audience participation
+Costume party
+Secret screening
+Short film program
+Student film
+Panel discussion
+Post screening discussion
+Oscars party
+Pre show music
+Overture
+Entr acte
+Exit music
+Opening crawl

@@ -1530,6 +1530,282 @@ Rael Jones
 Thomas Bergersen
 Two Steps from Hell
 Nick Phoenix
+# ---- second pass
+Leopold Godowsky
+Ernest Bloch
+Mario Castelnuovo-Tedesco|mario castelnuovo tedesco
+Italo Montemezzi
+Riccardo Zandonai
+Francesco Cilea
+Alfredo Catalani
+Ermanno Wolf-Ferrari|ermanno wolf ferrari
+Gian Francesco Malipiero
+Alfredo Casella
+Ildebrando Pizzetti
+Luigi Dallapiccola
+Goffredo Petrassi
+Bruno Maderna
+Luigi Nono
+Salvatore Sciarrino
+Giacinto Scelsi
+Franco Donatoni
+Giovanni Sollima
+Giovanni Allevi
+Roberto Cacciapaglia
+Paolo Buonvino
+Marco Frisina
+Paolo Tosti|francesco paolo tosti
+Saverio Mercadante
+Giovanni Pacini
+Nicola Vaccai
+Ferdinando Paer
+Simon Mayr|johann simon mayr
+Errico Petrella
+Alberto Franchetti
+Giovanni Sgambati
+Giuseppe Martucci
+Marco Enrico Bossi
+Leone Sinigaglia
+Ludwig Thuille
+Max von Schillings
+Eugen d'Albert|eugen dalbert
+Felix Weingartner
+Walter Braunfels
+Wilhelm Kienzl
+Emil von Reznicek
+Werner Egk
+Wolfgang Fortner
+Karl Amadeus Hartmann
+Gottfried von Einem
+Hans Gal
+Egon Wellesz
+Ernst Toch
+Berthold Goldschmidt
+Hugo Distler
+Ernst Pepping
+Carl Loewe
+Friedrich Silcher
+Conradin Kreutzer
+Peter von Winter
+Johann Friedrich Reichardt
+Carl Friedrich Zelter
+Frederick the Great
+Anna Amalia of Prussia
+Woldemar Bargiel
+Theodor Kirchner
+Julius Rontgen
+Joseph Joachim
+Ferdinand David
+Friedrich Gernsheim
+Xaver Scharwenka
+Philipp Scharwenka
+Paul Juon
+Hans Huber
+Hans von Bulow
+Adolf Jensen
+Hans Rott
+Julius Reubke
+Sigfrid Karg-Elert|sigfrid karg elert
+Johann Gottfried Walther
+Gottfried Heinrich Stolzel
+Johann Ludwig Krebs
+Christian Gottlob Neefe
+Johann Adam Hiller
+Georg Benda
+Christian Petzold
+Johann Mattheson
+Reinhard Keiser
+Johann Wenzel Kalliwoda
+Jiri Antonin Benda
+Frantisek Xaver Brixi
+Bohuslav Matej Cernohorsky
+Adam Michna
+Pavel Josef Vejvanovsky
+Johann Heinrich Schmelzer
+Antonio Bertali
+Georg Reutter
+Joseph Weigl
+Anton Eberl
+Paul Wranitzky
+Joseph Eybler
+Sigismund Neukomm
+Simon Sechter
+Franz Lachner
+Carl Michael Ziehrer
+Joseph Lanner
+Carl Zeller
+Karl Millocker
+Richard Heuberger
+Leo Fall
+Oscar Straus
+Edmund Eysler
+Ralph Benatzky
+Robert Stolz
+Paul Abraham
+Paul Lincke
+Walter Kollo
+Eduard Kunneke
+Werner Richard Heymann
+Friedrich Hollaender
+Mischa Spoliansky
+Thomas Linley
+Stephen Storace
+Charles Dibdin
+William Shield
+Samuel Arnold
+Henry Bishop
+Herbert Sumsion
+Bob Chilcott
+Paul Mealor
+Will Todd
+Gabriel Jackson
+Cecilia McDowall
+Philip Stopford
+Dan Forrest
+Rene Clausen
+F Melius Christiansen
+Stephen Paulus
+Gwyneth Walker
+Rosephanye Powell
+Moses Hogan
+Jake Runestad
+Elaine Hagenberg
+Kim Andre Arnesen
+Urmas Sisask
+Vytautas Miskinis
+Rihards Dubra
+Carlos Guastavino
+Ariel Ramirez
+Juan Jose Castro
+Alberto Williams
+Julian Aguirre
+Osvaldo Golijov
+Leo Brouwer
+Amadeo Roldan
+Alejandro Garcia Caturla
+Jose White
+Ignacio Cervantes
+Teresa Carreno
+Antonio Lauro
+Ernesto Nazareth
+Chiquinha Gonzaga
+Alberto Nepomuceno
+Camargo Guarnieri
+Francisco Mignone
+Claudio Santoro
+Marlos Nobre
+Blas Galindo
+Jose Pablo Moncayo
+Julian Carrillo
+Ricardo Castro
+Gabriela Ortiz
+Javier Alvarez
+Mario Lavista
+Domingo Santa Cruz
+Juan Orrego-Salas|juan orrego salas
+Celso Garrido-Lecca|celso garrido lecca
+Daniel Alomia Robles
+Roque Cordero
+Ernesto Halffter
+Rodolfo Halffter
+Fela Sowande
+Akin Euba
+Ephraim Amu
+Kevin Volans
+Halim El-Dabh|halim el dabh
+Fazil Say
+Ahmed Adnan Saygun
+Ulvi Cemal Erkin
+Cemal Resit Rey
+Peggy Glanville-Hicks|peggy glanville hicks
+Peter Sculthorpe
+Ross Edwards
+Carl Vine
+Richard Mills
+Brett Dean
+Elena Kats-Chernin|elena kats chernin
+Nigel Westlake
+Liza Lim
+Miriam Hyde
+Alfred Hill
+Douglas Lilburn
+Gillian Whitehead
+John Psathas
+Healey Willan
+Claude Vivier
+R Murray Schafer
+Harry Somers
+Jean Coulthard
+Violet Archer
+Calixa Lavallee
+Alexina Louie
+Paul Ben-Haim|paul ben haim
+Noam Sheriff
+Tzvi Avni
+Odon Partos
+Avner Dorman
+Chaya Czernowin
+John Lunn
+Alex Heffes
+Stephen Barton
+Anne-Kathrin Dern|anne kathrin dern
+Blake Neely
+Nathaniel Blume
+Sherri Chung
+Siddhartha Khosla
+Mark Snow
+Trevor Morris
+Brian Reitzell
+Paul Haslinger
+Charlie Clouser
+Rob Lane
+Martin Phipps
+Dominik Scherrer
+Ben Frost
+Max Aruj
+Steffen Thum
+Andrew Kawczynski
+Jacob Shea
+David Fleming
+Carmine Coppola
+Dave Grusin
+Jerry Fielding
+Patrick Williams
+Brad Fiedel
+Sylvester Levay
+Jan Hammer
+Jonathan Elias
+Ira Newborn
+David Shire
+John Morris
+Richard Robbins
+Gordy Haab
+Mark Morgan
+Bobby Tahouri
+Wilbert Roget II|wilbert roget
+Stephanie Economou
+Pedro Camacho
+Sascha Dikiciyan
+Peter McConnell
+Michael Land
+Clint Bajakian
+Winifred Phillips
+Chance Thomas
+Toshihiko Sahashi
+Ryo Nagamatsu
+Hajime Wakai
+Kenta Nagata
+Manaka Kataoka
+Yasuaki Iwata
+Soyo Oka
+Kotaro Nakagawa
+Akira Kosemura
+Yugo Kanno
+Takatsugu Muramatsu
+Yoshihiro Ike
+Tomoki Hasegawa
+Masamichi Amano
+Shinji Miyazaki
 
 [show]
 mozart|Mozart

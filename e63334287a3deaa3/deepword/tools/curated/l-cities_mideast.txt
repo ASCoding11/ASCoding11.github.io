@@ -263,6 +263,619 @@ Quseir|el quseir|al quseir
 # Left out on purpose: Kabul and Karachi (South and Central Asia), Libya's Tripoli (the list's Tripoli is the one in
 # Lebanon), Memphis and Thebes (a player typing them almost always means the American or Greek one), regions such
 # as the Gaza Strip, Cappadocia, Galilee and the West Bank, and Ariel (a first name more than a city to most players).
+Elmadag
+Ilgin
+Cihanbeyli
+Ermenek
+Gazipasa
+Kumluca
+Finike
+Demre
+Kalkan
+Oludeniz
+Dalyan
+Koycegiz
+Ortaca
+Datca
+Bozburun
+Turgutreis
+Yalikavak
+Akyaka
+Bayindir
+Menderes
+Seferihisar
+Alacati
+Karaburun
+Erdek
+Susurluk
+Bigadic
+Sindirgi
+Gediz
+Emirdag
+Egirdir
+Tefenni
+Acipayam
+Civril
+Saraykoy
+Buldan
+Tavas
+Karacasu
+Bozdogan
+Cine
+Yatagan
+Kinik
+Kirkagac
+Sarigol
+Demirci
+Gordes
+Sile
+Sapanca
+Akyazi
+Devrek
+Amasra
+Tosya
+Taskopru
+Inebolu
+Boyabat
+Gerze
+Terme
+Tirebolu
+Surmene
+Cayeli
+Findikli
+Hopa
+Arhavi
+Borcka
+Yusufeli
+Savsat
+Gole
+Sarikamis
+Muradiye
+Ozalp
+Gevas
+Malazgirt
+Varto
+Solhan
+Genc
+Pertek
+Ovacik
+Hozat
+Kovancilar
+Palu
+Keban
+Lice
+Cermik
+Cinar
+Kulp
+Hasankeyf
+Kozluk
+Besiri
+Baykan
+Eruh
+Pervari
+Idil
+Uludere
+Beytussebap
+Semdinli
+Cukurca
+Omerli
+Savur
+Dargecit
+Mazidagi
+Halfeti
+Bozova
+Hilvan
+Islahiye
+Nurdagi
+Oguzeli
+Payas
+Erzin
+Defne
+Altinozu
+Yayladagi
+Pazarcik
+Turkoglu
+Andirin
+Battalgazi
+Yesilyurt
+Dogansehir
+Akcadag
+Hekimhan
+Arapgir
+Sarkisla
+Gemerek
+Zara
+Susehri
+Divrigi
+Kangal
+Gurun
+Akdagmadeni
+Bogazliyan
+Kaman
+Mucur
+Iskilip
+Alaca
+Tasova
+Resadiye
+Almus
+Ilgaz
+Cerkes
+Eskipazar
+Gerede
+Mudurnu
+Goynuk
+Mengen
+Osmaneli
+Sivrihisar
+Mihaliccik
+Seyitgazi
+Domanic
+Emet
+Mudanya
+Yenisehir
+Ipsala
+Enez
+Havsa
+Babaeski
+Vize
+Demirkoy
+Malkara
+Hayrabolu
+Sarkoy
+Marmara Ereglisi
+Eceabat
+Lapseki
+Ezine
+Bayramic
+Ayvacik
+Gokceada
+Bozcaada
+Darica
+Dilovasi
+Kartepe
+Kandira
+Cinarcik
+Altinova
+Kizilcahamam
+Haymana
+Nallihan
+Ayas
+Kadinhani
+Sarayonu
+Bozkir
+Hadim
+Ulukisla
+Yahyali
+Bunyan
+Pinarbasi
+Tomarza
+Incesu
+Gulnar
+Bozyazi
+Aydincik
+Karatas
+Yumurtalik
+Feke
+Saimbeyli
+Pozanti
+Duzici
+Bahce
+Elmali
+Korkuteli
+Sepidan
+Hoveyzeh
+Haftkel
+Bagh-e Malek
+Hendijan
+Mehran
+Abdanan
+Qasr-e Shirin
+Paveh
+Ravansar
+Kabudarahang
+Razan
+Dehgolan
+Chaldoran
+Ajab Shir
+Shabestar
+Jolfa
+Hashtrud
+Kaleybar
+Germi
+Namin
+Khodabandeh
+Damavand
+Firuzkuh
+Galugah
+Talesh
+Masal
+Rudbar
+Manjil
+Nehbandan
+Khansar
+Ardestan
+Nain
+Fereydunshahr
+Semirom
+Taft
+Abarkuh
+Tafresh
+Shazand
+Genaveh
+Asaluyeh
+Dayyer
+Deylam
+Hormuz
+Majar al-Kabir
+Ali al-Gharbi
+Suq al-Shuyukh
+Chibayish
+Hashimiyah
+Mishkhab
+Ain al-Tamr
+Anah
+Rawah
+Rutba
+Dujail
+Daquq
+Hawija
+Rawanduz
+Makhmour
+Choman
+Penjwen
+Amadiya
+Bashiqa
+Bartella
+Qaraqosh
+Tel Keppe
+Alqosh
+Mandali
+Jalawla
+Kadhimiya
+Al-Majmaah
+Wadi ad-Dawasir
+Al-Aflaj
+Al-Quwayiyah
+Al-Ghat
+Thadiq
+Huraymila
+Baqaa
+Dumat al-Jandal
+Rafha
+Duba
+Al-Wajh
+Haql
+Khaybar
+Mahd adh-Dhahab
+Al-Qunfudhah
+Khulais
+Al-Jumum
+Turabah
+Al-Khurmah
+Al-Mandaq
+Al-Mikhwah
+Al-Namas
+Muhayil
+Sarat Abidah
+Tanomah
+Rijal Alma
+Sharurah
+Samtah
+Baish
+Al-Nairyah
+Salwa
+Al-Uyun
+King Abdullah Economic City
+Dibba Al-Hisn
+Dhaid
+Madinat Zayed
+Liwa
+Ghayathi
+Mirfa
+Sila
+Masdar City
+Falaj Al Mualla
+Masfout
+Al Jazirah Al Hamra
+Khatt
+Digdaga
+Al Rams
+Ibra
+Mudhaibi
+Bidbid
+Haima
+Thumrait
+Mirbat
+Taqah
+Masirah
+Jalan Bani Bu Ali
+Al Kamil
+Bidiyah
+Al Amerat
+Umm Salal
+Madinat ash Shamal
+Al Daayen
+Zubarah
+Simaisma
+Umm Bab
+Al Wukair
+Budaiya
+Zallaq
+Askar
+Al Hidd
+Diraz
+Barbar
+Malkiya
+Karzakan
+Saar
+Janabiyah
+Mangaf
+Jleeb Al-Shuyoukh
+Mubarak Al-Kabeer
+Fintas
+Abu Halifa
+Mahboula
+Wafra
+Khiran
+Abdali
+Jaber Al-Ahmad City
+Saad Al Abdullah City
+Rada'a
+Lahij
+Al Ghaydah
+Al Mahwit
+Al Khawkhah
+Thula
+Kawkaban
+Jiblah
+Al Turbah
+Lawdar
+Mudiyah
+Shuqrah
+Al Hawtah
+Habban
+Bayhan
+Nisab
+Ash Shihr
+Ghayl Ba Wazir
+Al Qatn
+Midi
+Al Luhayyah
+Hays
+Al Mansuriyah
+Fuheis
+Mahis
+Husn
+Kufranja
+Ain al-Basha
+Deir Alla
+South Shuneh
+North Shuneh
+Mutah
+Shobak
+Azraq
+Ruwaished
+Umm el-Jimal
+Pella
+Umm Qais
+Quweira
+Al-Jafr
+Dhiban
+Hisban
+Naour
+Beiteddine
+Deir el Qamar
+Baakline
+Jezzine
+Marjayoun
+Bint Jbeil
+Hasbaya
+Rashaya
+Hermel
+Anjar
+Chtaura
+Broummana
+Bikfaya
+Dbayeh
+Halba
+Qubayat
+Amioun
+Enfeh
+Chekka
+Faraya
+Harissa
+Ehden
+Rmeish
+Naqoura
+Qana
+Baabda
+Hazmieh
+Jdeideh
+Antelias
+Zouk Mikael
+Kaslik
+Saidnaya
+Zabadani
+Bludan
+Nabk
+Qutayfah
+Qudsaya
+Kiswah
+Sayyida Zaynab
+Tell Abyad
+Ras al-Ayn
+Amuda
+Shaddadi
+Mhardeh
+Suqaylabiyah
+Qusayr
+Qardaha
+Dreikish
+Harem
+Sarmada
+Atarib
+Inkhil
+Sanamayn
+Izra
+Shahba
+Salkhad
+Kiryat Malakhi
+Kiryat Tivon
+Maalot-Tarshiha
+Kafr Qasim
+Qalansawe
+Kafr Kanna
+Reineh
+Arraba
+Maghar
+Daliyat al-Karmel
+Isfiya
+Yarka
+Majdal Shams
+Masade
+Katzrin
+Rosh Pinna
+Metula
+Hatzor HaGlilit
+Migdal HaEmek
+Binyamina
+Or Akiva
+Caesarea|Caesarea Maritima
+Even Yehuda
+Kfar Yona
+Tel Mond
+Shoham
+Yehud
+Kiryat Ekron
+Mazkeret Batya
+Yeruham
+Kiryat Arba
+Ariel
+Dura
+Halhul
+Beit Ummar
+Sair
+Bani Naim
+Dhahiriya
+Abu Dis
+Birzeit
+Silwad
+Sinjil
+Anabta
+Qabatiya
+Yabad
+Azzun
+Huwara
+Maghazi
+Abasan
+Khuzaa
+Menouf
+Obour
+Badr City
+10th of Ramadan City
+New Damietta
+Ras el-Bar
+Ras Sudr
+Sheikh Zuweid
+Bir al-Abd
+Berenice
+Shalateen
+Halaib
+Borg El Arab
+Sallum
+Kharga
+Dakhla
+Farafra
+Bawiti
+Abydos
+Sardis
+Miletus
+Carchemish
+Ugarit
+Ebla
+Mari
+Dura-Europos
+Megiddo
+Hazor
+Larsa
+Akkad
+Umma
+Sippar
+Gordion
+Catalhoyuk
+Ani
+Aspendos
+Perge
+Myra
+Xanthos
+Termessos
+Priene
+Didyma
+Aphrodisias
+Laodicea
+Chalcedon
+Memphis
+Thebes
+Heliopolis
+Tanis
+Avaris
+Pi-Ramesses
+Sais
+Naucratis
+Bubastis
+Hermopolis
+Elephantine
+Khorsabad|Dur-Sharrukin
+Girsu
+Shuruppak
+Isin
+Eshnunna
+Arwad
+Amrit
+Kadesh|Qadesh
+Samaria
+Lachish
+Gath
+Ekron
+Capernaum
+Magdala
+Chorazin
+Cana
+Emmaus
+Sepphoris|Tzippori
+Banias|Caesarea Philippi
+Bishapur
+Gundeshapur
+Istakhr
+Siraf
+Gerrha
+Thaj
+Hegra|Mada'in Salih
+Qaryat al-Faw
+Shabwa
+Timna
+Sirwah
+Zafar
+Sumhuram
+Lystra
+Derbe
+Colossae
+Knidos
+Kaunos
+Patara
+Olympos
+Phaselis
+Sagalassos
+Selge
+Seleucia Pieria
+Samosata
+Zeugma
+Heraclea Pontica
+Amastris
+Cyzicus
+Lampsacus
+Assos
+Alexandria Troas
 
 [drop]
 # Spellings that read an ordinary word or a different place as one of these cities.

@@ -706,3 +706,157 @@ Horned owl
 Wood owl
 Fishing owl
 Long-eared
+Indian black eagle
+Black solitary eagle
+Rufous-thighed kite
+Cayenne kite
+Australian kite
+Harlan's hawk
+Krider's hawk
+Eastern buzzard
+Rufous-chested sparrowhawk
+Rufous-necked sparrowhawk
+Chilean hawk
+White-breasted hawk
+Harrier hawk
+Madagascar cuckoo-hawk
+Gyr-saker|gyr saker hybrid
+Gyr-peregrine|gyrperegrine
+Peregrine-saker
+Peregrine-prairie hybrid
+Shaheen falcon|shaheen
+Black shaheen
+Red-naped shaheen
+Peale's falcon
+Tundra peregrine
+Anatum peregrine
+Cassin's falcon
+Richardson's merlin
+Black merlin
+Taiga merlin
+Prairie merlin
+Siberian eagle owl
+Turkmenian eagle owl
+Snow owl|arctic owl
+Ghost owl
+Monkey-faced owl
+Hoot owl
+Cat owl
+Church owl
+White owl
+Billy owl
+Howlet
+Grey ghost|gray ghost
+Mouse hawk
+Bullet hawk
+Blue darter
+Bee hawk
+Snake hawk
+Fish hawk
+Gled|glede
+Puttock
+Ringtail
+Jack merlin
+Musket
+Lanneret
+Sakret
+Jerkin
+Staniel
+Argentavis
+Teratorn
+Malagasy crowned eagle
+Ornimegalonyx
+Lesser horned owl
+Vermiculated eagle owl
+Malay eagle owl
+White-faced scops owl
+Luzon lowland scops owl
+Luzon highland scops owl
+Seram scops owl
+Sula scops owl
+Baja pygmy owl|cape pygmy owl
+Costa Rican pygmy owl
+Sick's pygmy owl
+Pacific pygmy owl
+Oaxaca screech owl
+Brown boobook
+Hantu boobook
+Speckled boobook
+Russet boobook
+Christmas Island hawk owl
+Papuan hawk owl
+Cinnabar boobook
+Togian boobook
+Australian boobook
+Red boobook
+Jungle boobook
+Bismarck boobook
+Cebu boobook
+Luzon boobook
+Mindanao boobook
+Mindoro boobook
+Romblon boobook
+Camiguin boobook
+Sulu boobook
+Andaman boobook
+Hume's boobook
+Curaçao barn owl|curacao barn owl
+Galápagos barn owl|galapagos barn owl
+Lesser Antillean barn owl
+Cape Verde barn owl
+São Tomé barn owl|sao tome barn owl
+Tasmanian masked owl
+Raptor
+Accipiter
+Buteo
+Baza
+Cuckoo-hawk
+Harpy
+Snake buzzard
+Crab hawk
+Chanting goshawk
+Mexican eagle
+American eagle
+Ring-tailed eagle
+Bush hawk
+Sea hawk
+Australian goshawk
+Hōkioi|hokioi
+Kāhu|kahu
+Stellers eagle
+Himalayan eagle owl
+Mackinder's eagle owl
+Nduk eagle owl
+Cuban screech owl
+Rio Napo screech owl
+Australian barn owl
+Indian barn owl
+African barn owl
+European barn owl
+Common barn owl
+Common scops owl
+Eurasian tawny owl
+Himalayan wood owl
+California spotted owl
+Black hawk
+Gray goshawk
+Lammergeyer
+Ossifrage
+Bone breaker
+Gypaetus
+Zopilote
+Gallinazo
+Urubu
+Turkey buzzard
+Carrion crow vulture
+John Crow
+White-bellied fish eagle
+Philippine honey buzzard
+European honey buzzard
+Sulawesi honey buzzard
+Black honey buzzard
+White-rumped hawk
+Rufous-bellied hawk-eagle
+Bicolored sparrowhawk
+Grey-lined hawk
+White-throated hawk
