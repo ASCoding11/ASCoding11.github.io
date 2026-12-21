@@ -5,6 +5,7 @@
  * the shape.
  *
  *   WP.BASE.SHAPE          the numbers that make the shape (the page's sliders move a copy of these)
+ *   WP.BASE.VERSION        raised whenever those numbers change
  *   WP.BASE.RANGE          how far each may go: [least, most, step]
  *   WP.BASE.base(shape)    a full description for WP.Figure.create(), built from those numbers
  *
@@ -19,8 +20,8 @@
 
   var SHAPE = {
     height: 1.24,     // standing height, metres
-    belly: 0.36,      // the big ball: half the body's width
-    head: 0.25,       // the small ball: half the head's width
+    belly: 0.375,     // the big ball: half the body's width
+    head: 0.22,       // the small ball: half the head's width
     sink: 0.38,       // how much of the head's height is sunk into the body (0 = sitting on top, 0.5 = up to its middle)
     blend: 0.7,       // how far the two are smoothed into each other (0 = two balls with a crease between)
     depth: 0.95,      // front to back, as a share of the width
@@ -65,5 +66,6 @@
     };
   }
 
-  WP.BASE = { SHAPE: SHAPE, RANGE: RANGE, CLAY: CLAY, base: base };
+  // VERSION: raise it whenever SHAPE's numbers change, so the page drops a shape someone saved against the old ones
+  WP.BASE = { VERSION: 2, SHAPE: SHAPE, RANGE: RANGE, CLAY: CLAY, base: base };
 })();

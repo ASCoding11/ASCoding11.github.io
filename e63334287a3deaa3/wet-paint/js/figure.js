@@ -352,7 +352,7 @@
       for (j = 0, tq = -1; j < tRing.length; j++) {
         var te = tRing[j]; if (te - tq < 0.008 && te < 1) continue; tq = te;
         var ye = rdBot + te * rd.h, se = roundAt(ye);
-        var wh = smooth((te - (rdD.tj - 0.11)) / 0.2), wc = (1 - wh) * smooth((te - rdD.tj * 0.52) / 0.16), wsp = (1 - wh - wc) * smooth((te - rdD.tj * 0.22) / 0.16);
+        var wh = smooth((te - (rdD.tj - 0.11)) / 0.2), wc = (1 - wh) * smooth((te - rdD.tj * 0.42) / 0.26), wsp = (1 - wh - wc) * smooth((te - rdD.tj * 0.08) / 0.3);
         rings.push({ y: ye, rx: Math.max(se[0], 1e-4), rz: Math.max(se[1], 1e-4), z: se[2], sq: b.sq, v: te, w: [BI.hips, 1 - wh - wc - wsp, BI.spine, wsp, BI.chest, wc, BI.head, wh] });
       }
       rT = rH = A.region(384, 256); PT = PH = new Painter(A, rT);
@@ -427,6 +427,7 @@
     // ---- limbs: a tube with two bones, cloth down to `cover` (a fraction of its length from the top) and skin below
     function limb(o) {
       var len = o.y1 - o.y0, ext = (o.ext || 0) / len, fs = [], rr = [], i, fj = (o.y1 - o.yj) / len, cover = o.cover, r = o.r, bl = (o.blend || 0.075) * len;
+      if (o.soft) bl = Math.max(bl, Math.min(o.soft, 0.45 * len * Math.min(fj, 1 - fj)));     // a short, thick limb bends over more of its length, or the joint folds
       for (i = 0; i <= 10; i++) fs.push(i / 10 * (1 + ext));
       fs.push(fj - 0.08, fj - 0.035, fj + 0.035, fj + 0.08);
       var hem = cover > 0.03 && cover < 1 + ext - 0.03;
@@ -459,7 +460,7 @@
     var tl = ar.tilt || 0, tl2 = ar.hang === undefined ? tl : ar.hang, bendArm = armCurve(ar.len, tl, tl2);
     function out(q) { var c = bendArm(shy - q[1]), ox = q[0] - shx; return [shx + c[0] + ox * Math.cos(c[2]), shy + c[1] + ox * Math.sin(c[2]), q[2]]; }
     function lean(part) { return tl || tl2 ? warp(part, function (x, y, z) { return out([x, y, z]); }) : part; }
-    sym(lean(limb({ x: shx, z: shz, y1: shy, yj: ye, y0: yw, r: [ar.r0, lerp(ar.r0, ar.r1, 0.6), ar.r1], cover: sleeve, cloth: ar.cuff || 0.006, flare: ar.flare, ext: aext, upper: BI.armL, lower: BI.foreL })), rA);
+    sym(lean(limb({ x: shx, z: shz, y1: shy, yj: ye, y0: yw, r: [ar.r0, lerp(ar.r0, ar.r1, 0.6), ar.r1], cover: sleeve, cloth: ar.cuff || 0.006, flare: ar.flare, ext: aext, upper: BI.armL, lower: BI.foreL, soft: rd ? ar.r0 * 0.9 : 0 })), rA);
     var hs = b.hand || 1, handCol = col.hand || def.skin;
     sym(lean(xf(ball({ rx: 0.023 * hs, ry: 0.05 * hs, rz: 0.037 * hs, rings: 7, segs: 10 }), { p: [shx, yw - 0.034 * hs, shz + 0.004] })), handCol, 'handL');
     sym(lean(xf(ball({ rx: 0.0115 * hs, ry: 0.022 * hs, rz: 0.0125 * hs, rings: 5, segs: 8 }), { p: [shx - 0.005, yw - 0.02 * hs, shz + 0.036 * hs], r: [0.55, 0, 0] })), handCol, 'handL');
@@ -470,7 +471,7 @@
     PL.fill(col.leg || def.skin); if (col.sock) PL.band(0, PL.s(col.sockTop || 0.82), col.sock);
     PL.band(PL.s(b.trouser), 1, col.bottom);
     if (def.paint && def.paint.leg) def.paint.leg.call(def, PL);
-    sym(limb({ x: hx, z: 0, y1: hipY, yj: yk, y0: ya, r: b.legR, cover: b.trouser, cloth: b.trouserR || 0.006, flare: b.hem, upper: BI.thighL, lower: BI.shinL, blend: 0.06 }), rL);
+    sym(limb({ x: hx, z: 0, y1: hipY, yj: yk, y0: ya, r: b.legR, cover: b.trouser, cloth: b.trouserR || 0.006, flare: b.hem, upper: BI.thighL, lower: BI.shinL, blend: 0.06, soft: rd ? b.legR[1] * 0.9 : 0 }), rL);
     var sh = b.shoe, heel = sh.heel || 0.07;
     var shoe = ball({ rx: sh.w / 2, ry: sh.h * 0.62, rz: sh.len / 2, sq: 2.5, rings: 9, segs: 12 });
     warp(shoe, function (x, y, z) {
@@ -507,7 +508,8 @@
     var m = { hipY: hipY, shY: shY, neckY: neckY, headY: headY, H: hcy + hd.ry, spineY: spineY, chestY: chestY, torso: b.torso,
       head: { cx: 0, cy: hcy, cz: hcz, rx: hd.rx, ry: hd.ry, rz: hd.rz }, sh: { x: shx, y: shy, z: shz }, elbowY: ye, wristY: yw, neckR: nr,
       hipX: hx, kneeY: yk, ankleY: ya, thighLen: hipY - yk, shinLen: yk - ya, heel: heel + 0.01, toe: sh.len - heel - 0.02,
-      eye: { x: eyeX, y: eyeY, z: eyeZ }, mouthY: mY, noseY: noseY, noseZ: noseZ, earX: earX, earY: earY, dangles: {} };
+      eye: { x: eyeX, y: eyeY, z: eyeZ }, mouthY: mY, noseY: noseY, noseZ: noseZ, earX: earX, earY: earY, dangles: {},
+      armTilt: tl, armHang: tl2, stiff: rd ? (rd.stiff === undefined ? 0.5 : rd.stiff) : 0, armClear: rd ? (rd.armClear === undefined ? 0.3 : rd.armClear) : 0 };
 
     // ---- hair, hats and props: the character's own function, with this kit
     var X = { m: m, def: def, ball: ball, lathe: lathe, tube: tube, loft: loft, xf: xf, warp: warp, mirror: mirror, add: add, sym: sym, mix: mix,
@@ -804,6 +806,20 @@
     resetPose(p, g); p.winkL = 0;
     ANIM[this.anim](p, this.t, g, this);
     p.spine[0] += g.stoop * p.post; p.neck[0] += g.neck * p.post; p.head[0] += g.chin * p.post;
+    var m = this.m;
+    // a round body is one ball: it bends at the waist only so far (stiff: 0 bends as posed, 1 not at all), or it creases
+    if (m.stiff) { k = 1 - m.stiff; p.spine[0] *= k; p.spine[2] *= k; p.chest[0] *= k; p.chest[2] *= k; k = 1; }
+    // arms that rest leaning out round a belly (armTilt, armHang): the poses are written for arms that hang straight
+    // down, so as an arm lifts clear of hanging the lean is taken back out and the bend built into its elbow straightened,
+    // and a raised arm points where the pose says instead of that much further over
+    // armClear: with no neck the head sits between the shoulders, so an arm raised above them keeps at least this much
+    // lean away from it
+    if (m.armTilt || m.armHang || m.armClear) for (i = 0; i < 2; i++) {
+      var side = i ? -1 : 1, ua = p[i ? 'armR' : 'armL'], fa = p[i ? 'foreR' : 'foreL'], rz = side * ua[2];
+      var th = Math.acos(clamp(Math.cos(rz) * Math.cos(ua[0]), -1, 1)), lift = smooth(th - 0.3);            // th: how far the arm is from hanging
+      if (m.armClear && Math.sin(rz) < Math.sin(m.armClear)) rz = lerp(rz, Math.cos(rz) >= 0 ? m.armClear : PI - m.armClear, smooth((th - 1.7) / 0.8));
+      ua[2] = side * (rz - m.armTilt * lift); fa[2] += side * (m.armTilt - m.armHang) * lift;
+    }
     if (this.fade > 0) { this.fadeT += dt; k = smooth(this.fadeT / this.fade); if (k >= 1) this.fade = 0; }
     for (i = 0; i < POSED.length; i++) {
       name = POSED[i]; a = p[name]; E.set(a[0], a[1], a[2], ORDER[name] || 'XYZ'); Q.setFromEuler(E);

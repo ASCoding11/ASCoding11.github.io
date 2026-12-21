@@ -100,9 +100,10 @@ window.WP_PREVIEW = true;
   for (k in BASE.SHAPE) shape[k] = BASE.SHAPE[k];
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved) for (k in BASE.SHAPE) if (typeof saved[k] === 'number' && isFinite(saved[k])) shape[k] = clamp(saved[k], BASE.RANGE[k][0], BASE.RANGE[k][1]);
+    // a shape saved against older default numbers is dropped, so a change to the defaults shows
+    if (saved && saved.v === BASE.VERSION) for (k in BASE.SHAPE) if (typeof saved[k] === 'number' && isFinite(saved[k])) shape[k] = clamp(saved[k], BASE.RANGE[k][0], BASE.RANGE[k][1]);
   } catch (e) {}
-  function keep() { try { localStorage.setItem(KEY, JSON.stringify(shape)); } catch (e) {} }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({ v: BASE.VERSION }, shape))); } catch (e) {} }
 
   var LABEL = { height: 'Height', belly: 'Body width', head: 'Head width', sink: 'Head sunk in', blend: 'Smoothing', depth: 'Depth', leg: 'Legs', arm: 'Arms', limb: 'Limb width' };
   function shows(k, v) {                    // the number beside a slider, in units a person would use
@@ -174,10 +175,10 @@ window.WP_PREVIEW = true;
 
   function frame() {                        // how many views fit beside (or above) the card, and where the camera stands
     var th = Math.tan(camera.fov * PI / 360), hh = th * camera.aspect, card = $('card').getBoundingClientRect();
-    var H = figs.length ? figs[0].height : 1.3, need = H + 0.6, d, d0, freeW = 1, freeH = 1, taken = 0, visH, visW, n;
+    var H = figs.length ? figs[0].height : 1.3, need = H + (view.portrait ? 0.32 : 0.6), d, d0, freeW = 1, freeH = 1, taken = 0, visH, visW, n;
     SPACE = 2 * shape.belly + 0.38;                                       // room for the body and its arms
     if (view.portrait) {                    // the card is a sheet along the bottom
-      freeH = clamp(1 - card.height / view.h - 0.1, 0.25, 1);
+      freeH = clamp(1 - card.height / view.h - 0.07, 0.25, 1);
       d0 = need / freeH / (2 * th);
     } else {                                // the card is on the left
       taken = clamp((card.right + 12) / view.w, 0, 0.7); freeW = 1 - taken;
