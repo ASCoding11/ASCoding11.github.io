@@ -34,6 +34,9 @@
   // and a sky/grass hemisphere that tints the shadows blue-green instead of grey.
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // what the car paint, glass and chrome reflect: this sky, a bright strip of cloud and the forecourt
+  M.reflect = MK.env(renderer, { sky: '#59b2ff', horizon: '#eaf8ff', ground: '#8f8f9c', lights: [[18, 30, 16, 16, '#ffffff', 2.2], [-26, 22, -14, 12, '#fff3dc', 1.4]] });
+  M.lowCars = touchDev || SET.q === 'low';
   var scene = new THREE.Scene(), SKY = 0x9fe2ff;
   scene.background = new THREE.Color(SKY); scene.fog = new THREE.Fog(SKY, 160, 560);
   var camera = new THREE.PerspectiveCamera(62, 1, 0.3, 1600);

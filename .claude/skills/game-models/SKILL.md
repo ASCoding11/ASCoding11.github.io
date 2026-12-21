@@ -37,7 +37,14 @@ examples.
   move it. It halves itself when `AutoRes.scale` drops to 0.7 or below. `far: true` draws each fan as a picture on two triangles
   that turns to the camera, for stands more than about 25 m away: 14,000 of them are one draw call (Blitzline).
 
-A person faces +z, and their own left is +x.
+- **Cars** (`e63334287a3deaa3/carkit.js`, loaded after modelkit.js): `MK.car({ kind, L, W, H, wb, wr, paint, stripe, wing, detail })`
+  gives `geo` (the whole body, one draw call), `tail` (the rear lights, a separate small mesh so they can brighten) and
+  `wheels` (where each one goes). `MK.wheel({ r, w, rim })` is the wheel; `sides: 1` draws only the outside for half the
+  triangles, and turns by half a circle for the other side. `MK.CARS` lists the ready kinds. `extra(put, body)` adds
+  parts of your own, with helpers for where the bodywork is (`body.topC(z)`, `body.hw`). Keep finished shapes in a
+  table by kind, colour and look, so a street of the same car is built once. Garage Tycoon is the example.
+
+A person faces +z, and their own left is +x. A car's nose is +z and its wheels stand on y = 0.
 
 ## Rules
 

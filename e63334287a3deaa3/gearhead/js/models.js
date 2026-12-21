@@ -31,15 +31,12 @@
     return mat(k, function () { return M.toon(Object.assign({ color: col }, extra || {})); });
   }
   M.std = std; M.pbr = pbr;
-  var FIN = [{ r: 0.28, m: 0.15 }, { r: 0.32, m: 0.55 }, { r: 0.82, m: 0.02 }, { r: 0.2, m: 0.35 }];   // gloss, metallic, matte, pearl
-  function paintMat(col, finish) { var f = FIN[finish || 0] || FIN[0]; return pbr(col, f.r, f.m, { emissive: col, emissiveIntensity: finish === 3 ? 0.22 : 0.14 }); }
-  M.paintMat = paintMat;
   var glass = function (tint) { return mat('glass' + tint, function () { return new THREE.MeshStandardMaterial({ color: [0x5fb6e8, 0x2f5f9a, 0x14203a][tint || 0], roughness: 0.08, metalness: 0.5, emissive: [0x1a4a7a, 0x0c2240, 0x04080f][tint || 0] }); }); };
   var dark = std(0x23263a, 0.85, 0), tire = std(0x1c1d26, 0.92, 0), chrome = pbr(0xf2f6ff, 0.15, 0.95, { emissive: 0x202838 }), grey = pbr(0xb8c2d0, 0.4, 0.6, { emissive: 0x181c24 });
   var lightF = mat('lf', function () { return new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xfff0c0, emissiveIntensity: 0.6 }); });
   M.tailMat = function () { return new THREE.MeshStandardMaterial({ color: 0x7a1015, emissive: 0xff2020, emissiveIntensity: 0.35 }); };
 
-  // ---------- car bodies: a side outline extruded across the width (x = length, forward +x before turning)
+  // ---------- car bodies: the sizes the game measures by, and the outline the car book draws (see SHAPE for the 3D body)
   /* L length, W width, clr bottom of the body, hood/belt/deck heights, roof height, nose and tail set-backs,
      cab: [windscreen base x, roof front x, roof back x, rear window base x], wr wheel radius, wb wheel x (front, rear) */
   var B = {
@@ -62,32 +59,6 @@
   };
   M.BODIES = B;
 
-  function extrude(points, depth, bevel) {
-    var s = new THREE.Shape();
-    s.moveTo(points[0][0], points[0][1]);
-    for (var i = 1; i < points.length; i++) s.lineTo(points[i][0], points[i][1]);
-    s.closePath();
-    var bv = bevel || 0.06;
-    var g = new THREE.ExtrudeGeometry(s, { depth: depth - bv * 2, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 2, curveSegments: 4 });
-    g.translate(0, 0, -(depth - bv * 2) / 2);
-    g.computeVertexNormals();
-    return g;
-  }
-  function bodyGeo(type) {
-    var k = 'body' + type; if (geoC[k]) return geoC[k];
-    var b = B[type], h = b.L / 2, wf = b.wb[0], wr = b.wb[1], r = b.wr + 0.05;
-    // lower body with two wheel arches cut out as notches
-    var p = [[-h, b.clr + 0.08], [wr - r, b.clr + 0.08], [wr - r * 0.7, b.clr + r * 0.75], [wr, b.clr + r * 0.95], [wr + r * 0.7, b.clr + r * 0.75], [wr + r, b.clr + 0.08],
-      [wf - r, b.clr + 0.08], [wf - r * 0.7, b.clr + r * 0.75], [wf, b.clr + r * 0.95], [wf + r * 0.7, b.clr + r * 0.75], [wf + r, b.clr + 0.08],
-      [h, b.clr + 0.08], [h, b.noseH], [h - b.nose, b.hood], [b.cab[0], b.belt], [b.cab[3], b.belt], [-h + b.tail, b.deck], [-h, b.tailH]];
-    return (geoC[k] = extrude(p, b.W, 0.07));
-  }
-  function cabGeo(type) {
-    var k = 'cab' + type; if (geoC[k]) return geoC[k];
-    var b = B[type], c = b.cab;
-    var p = b.open ? [[c[0], b.belt - 0.02], [c[1], b.roof], [c[1] - 0.08, b.roof], [c[0] - 0.12, b.belt - 0.02]] : [[c[0], b.belt - 0.02], [c[1], b.roof], [c[2], b.roof], [c[3], b.belt - 0.02]];
-    return (geoC[k] = extrude(p, b.open ? b.W * 0.9 : b.W * 0.86, 0.05));
-  }
   function box(w, h, d) { var k = 'b' + w + ',' + h + ',' + d; return geoC[k] || (geoC[k] = new THREE.BoxGeometry(w, h, d)); }
   function cyl(r1, r2, h, n) { var k = 'c' + r1 + ',' + r2 + ',' + h + ',' + n; return geoC[k] || (geoC[k] = new THREE.CylinderGeometry(r1, r2, h, n || 14)); }
   M.box = box; M.cyl = cyl;
@@ -142,20 +113,37 @@
   function mesh(g, m, x, y, z, shadow) { var o = new THREE.Mesh(g, m); o.position.set(x || 0, y || 0, z || 0); if (shadow !== false) o.castShadow = true; return o; }
   M.mesh = mesh;
 
-  // wheels: tire + one of six rims (customization 'wheels')
-  function wheel(r, style, bodyMat) {
-    var g = new THREE.Group(), w = 0.3;
-    var t = mesh(cyl(r, r, w, 18), tire); t.rotation.z = Math.PI / 2; g.add(t);
-    var rimM = style === 5 ? bodyMat : style === 0 ? grey : chrome;
-    var disc = mesh(cyl(r * 0.68, r * 0.68, w + 0.02, 16), style === 4 ? chrome : style === 0 ? grey : dark); disc.rotation.z = Math.PI / 2; g.add(disc);
-    var n = [0, 5, 10, 7, 6, 0][style] || 0;
-    for (var i = 0; i < n; i++) {
-      var s = mesh(box(0.05, r * 1.25, style === 3 ? 0.09 : 0.06), rimM, 0, 0, 0, false);
-      s.rotation.x = i / n * Math.PI; if (style === 3) s.rotation.y = 0.5; s.position.x = 0.01;
-      var holder = new THREE.Group(); holder.add(s); holder.position.x = w / 2 - 0.02; holder.rotation.x = i / n * Math.PI; g.add(holder);
-    }
-    if (style === 5 || style === 0) { var cap = mesh(cyl(r * 0.6, r * 0.6, 0.04, 16), rimM, w / 2, 0, 0, false); cap.rotation.z = Math.PI / 2; g.add(cap); }
-    return g;
+  /* Cars are made by ../carkit.js (MK.car): one smooth body in one mesh, rear lights on their own so they can brighten,
+     and four wheels sharing one shape. SHAPE says which ready body each of the game's bodies uses; length, width, axles
+     and wheel size still come from B above, so parking, driving and bumping into things are as they were.
+     Shapes are kept per car, colour and look: a road full of the same car is built once. */
+  MK.linear = false;   // this game writes its colours straight to the screen (see THE LOOK)
+  var SHAPE = {
+    hatch: { kind: 'hatch', chrome: true, lamp: 'round', lip: false }, compact: { kind: 'compact' }, pickup: { kind: 'pickup' }, sedan: { kind: 'sedan' }, hothatch: { kind: 'hatch', lamp: 'slim', rear: 'round', lip: true, H: 1.42 },
+    suv: { kind: 'suv' }, coupe: { kind: 'coupe', lip: false }, muscle: { kind: 'muscle' }, offroad: { kind: 'offroad' }, exec: { kind: 'exec' }, gt: { kind: 'gt' }, convertible: { kind: 'convertible' },
+    super: { kind: 'super' }, hyper: { kind: 'hyper' }, concept: { kind: 'concept', glow: true }, founder: { kind: 'super', twinFin: true }
+  };
+  var SHINE = [{ r: 0.24, m: 0.12 }, { r: 0.3, m: 0.5 }, { r: 0.85, m: 0.0 }, { r: 0.12, m: 0.3, e: 0.12 }];   // gloss, metallic, matte, pearl
+  var RIM = ['steel', 'five', 'multi', 'turbine', 'wire', 'dish'], TINT = ['#2b6f9e', '#1d4066', '#0c1424'];
+  var carGeo = {}, wheelC = {}, carMat = null;
+  M.reflect = null;    // the sky the paint and glass reflect, set by game.js once there is a renderer
+  function carMaterial() { if (!carMat) { carMat = MK.mat({ env: 0.9, more: M.reflect ? { envMap: M.reflect } : {} }); } return carMat; }
+  function carShape(car, b, looks, col, detail) {
+    var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, detail].join('|'); if (carGeo[k]) return carGeo[k];
+    var light = looks.paint === 7 || col === '#f3efe6' || col === '#fff4e0' || col === '#f0f6ff', sc = car.id === 'founder' ? '#111318' : light ? '#2b2f3a' : '#f3efe6';
+    var o = Object.assign({ L: b.L, W: b.W, wb: b.wb, wr: b.wr, detail: detail, paint: col, glass: TINT[looks.tint || 0], shine: SHINE[looks.finish || 0] }, SHAPE[car.body] || SHAPE.sedan);
+    if (looks.stripe === 1) o.stripe = { c: sc, x: [-0.21, 0.21], w: 0.28 };
+    if (looks.stripe === 2) o.flash = { c: sc };
+    if (looks.spoiler === 1) { o.lip = true; o.wing = 0; } if (looks.spoiler === 2 && !MK.CARS[o.kind].wing) o.wing = 1;
+    o.extra = function (put, c) {
+      if (o.twinFin) [-1, 1].forEach(function (s) { put(MK.at(MK.slab([[0, 0], [1.3, 0], [1.1, 0.16], [0.35, 0.10]], 0.04, 0.01), s * 0.42, c.topC(1.0) - 0.01, 1.95, 0, Math.PI / 2), '#15171d', { r: 0.4 }); });
+      if (o.glow) { [-1, 1].forEach(function (s) { put(MK.at(MK.box(0.03, 0.035, b.L * 0.5, 0.012), s * (c.hw - 0.012), 0.24, 0.05), '#5ff6ff', { r: 0.4, e: 1 }); }); put(MK.at(MK.box(b.W * 0.62, 0.03, 0.04, 0.012), 0, c.topC(c.zR) - 0.05, c.zR - 0.02), '#5ff6ff', { r: 0.4, e: 1 }); }
+    };
+    return (carGeo[k] = MK.car(o));
+  }
+  function wheelShape(b, car, style, col, detail) {
+    var knob = car.body === 'offroad', k = [b.wr, style, style === 5 ? col : '', knob, detail].join('|');
+    return wheelC[k] || (wheelC[k] = MK.wheel({ r: b.wr, w: car.tier >= 5 ? 0.3 : 0.26, rim: RIM[style] || 'five', c: style === 5 ? col : style === 0 ? '#aeb8c4' : '#e3e9f2', knob: knob, detail: detail, sides: 1 }));
   }
 
   /* car(id, looks, opts) -> Group (forward +z). looks: { paint (-1 = the car's own colour), finish, wheels, tint,
@@ -163,66 +151,20 @@
   M.car = function (id, looks, opts) {
     var car = (GH.DATA.CARS.filter(function (c) { return c.id === id; })[0]) || D.CARS[0];
     looks = looks || {}; opts = opts || {};
-    var b = B[car.body] || B.sedan;
+    var b = B[car.body] || B.sedan, detail = M.lowCars || opts.colour ? 0 : 1;
     var col = opts.colour || (looks.paint >= 0 ? D.PAINTS[looks.paint] : car.col);
-    var paint = opts.ghost ? mat('ghost', function () { return new THREE.MeshBasicMaterial({ color: 0x8fe8ff, transparent: true, opacity: 0.35, depthWrite: false }); }) : paintMat(col, looks.finish || 0);
-    var root = new THREE.Group(), body = new THREE.Group(), inner = new THREE.Group();
-    inner.rotation.y = -Math.PI / 2; body.add(inner); root.add(body);
-    var bm = mesh(bodyGeo(car.body), paint); inner.add(bm);
-    var gl = opts.ghost ? paint : glass(looks.tint || 0);
-    inner.add(mesh(cabGeo(car.body), gl));
-    var c = b.cab;
-    if (!b.open) { var roofL = c[1] - c[2] + 0.1, roof = mesh(box(roofL, 0.07, b.W * 0.84), paint, (c[1] + c[2]) / 2, b.roof + 0.01, 0); inner.add(roof); }
-    else { // seats and a windscreen frame
-      inner.add(mesh(box(0.5, 0.5, 0.55), dark, c[2] + 0.1, b.belt + 0.05, 0.42)); inner.add(mesh(box(0.5, 0.5, 0.55), dark, c[2] + 0.1, b.belt + 0.05, -0.42));
-    }
-    var h = b.L / 2;
-    if (!opts.ghost) {
-      // lights, grille, bumpers
-      [-1, 1].forEach(function (s) {
-        inner.add(mesh(box(0.06, 0.12, 0.36), lightF, h - 0.01, b.noseH - 0.05, s * (b.W / 2 - 0.32), false));
-      });
-      var tail = M.tailMat(); root.userData.tail = tail;
-      [-1, 1].forEach(function (s) { inner.add(mesh(box(0.06, 0.12, 0.34), tail, -h + 0.01, b.tailH - 0.06, s * (b.W / 2 - 0.3), false)); });
-      inner.add(mesh(box(0.08, 0.14, b.W * 0.4), dark, h, b.clr + 0.25, 0, false));
-      if (b.old) { inner.add(mesh(box(0.1, 0.1, b.W), chrome, h + 0.04, b.clr + 0.12, 0)); inner.add(mesh(box(0.1, 0.1, b.W), chrome, -h - 0.04, b.clr + 0.12, 0)); }
-      if (b.bed) { // the pickup's open bed
-        inner.add(mesh(box(c[3] + h - 0.05, 0.08, b.W - 0.2), dark, (c[3] - h) / 2, b.belt - 0.08, 0, false));
-      }
-      if (b.scoop) inner.add(mesh(box(0.8, 0.14, 0.5), dark, h - 1.0, b.hood + 0.06, 0));
-      if (b.rails) [-1, 1].forEach(function (s) { inner.add(mesh(box(c[1] - c[2], 0.06, 0.06), grey, (c[1] + c[2]) / 2, b.roof + 0.1, s * b.W * 0.36)); });
-      if (b.lights) inner.add(mesh(box(0.15, 0.12, b.W * 0.7), lightF, c[1] - 0.05, b.roof + 0.12, 0));
-      if (b.spare) { var sp = mesh(cyl(0.38, 0.38, 0.25, 16), tire, -h - 0.15, b.deck - 0.3, 0); sp.rotation.z = Math.PI / 2; inner.add(sp); }
-      if (b.chromeLine) [-1, 1].forEach(function (s) { inner.add(mesh(box(b.L * 0.7, 0.04, 0.02), chrome, 0.1, b.belt - 0.06, s * (b.W / 2 + 0.005), false)); });
-      if (b.intakes) [-1, 1].forEach(function (s) { inner.add(mesh(box(0.6, 0.22, 0.04), dark, -0.6, b.clr + 0.5, s * (b.W / 2 + 0.005), false)); });
-      if (b.fin) inner.add(mesh(box(1.1, 0.3, 0.05), paint, -h + 0.7, b.deck + 0.15, 0));
-      if (b.twinFin) [-1, 1].forEach(function (s) { inner.add(mesh(box(1.4, 0.18, 0.05), dark, h - 1.0, b.hood + 0.06, s * 0.45)); });
-      if (b.glow) { var gm = mat('glow', function () { return new THREE.MeshBasicMaterial({ color: 0x5ff6ff }); }); inner.add(mesh(box(b.L * 0.9, 0.04, 0.03), gm, 0, b.clr + 0.15, b.W / 2 + 0.01, false)); inner.add(mesh(box(b.L * 0.9, 0.04, 0.03), gm, 0, b.clr + 0.15, -b.W / 2 - 0.01, false)); inner.add(mesh(box(0.05, 0.05, b.W * 0.8), gm, h - 0.02, b.noseH, 0, false)); }
-      // the customizable extras
-      var stripeM = std(looks.paint === 7 || col === '#f3efe6' ? 0x2b2f3a : 0xf3efe6, 0.4, 0.1);
-      if (car.id === 'founder') stripeM = std(0x111318, 0.3, 0.3);
-      if (looks.stripe === 1) { inner.add(mesh(box(b.L * 0.98, 0.02, 0.32), stripeM, 0, b.hood + 0.04, 0.2, false)); inner.add(mesh(box(b.L * 0.98, 0.02, 0.32), stripeM, 0, b.hood + 0.04, -0.2, false)); }
-      if (looks.stripe === 2) [-1, 1].forEach(function (s) { inner.add(mesh(box(b.L * 0.75, 0.12, 0.02), stripeM, 0, b.clr + 0.42, s * (b.W / 2 + 0.01), false)); });
-      var sp2 = looks.spoiler || (b.wing ? 2 : b.lip ? 1 : 0);
-      if (sp2 === 1) inner.add(mesh(box(0.1, 0.06, b.W * 0.9), paint, -h + 0.08, b.deck + 0.04, 0));
-      if (sp2 === 2) {
-        var wy = b.deck + (b.wing === 2 ? 0.5 : 0.36);
-        inner.add(mesh(box(0.42, 0.05, b.W * 0.95), b.wing === 2 ? dark : paint, -h + 0.3, wy, 0));
-        [-1, 1].forEach(function (s) { inner.add(mesh(box(0.1, wy - b.deck, 0.05), dark, -h + 0.3, (wy + b.deck) / 2, s * b.W * 0.35)); });
-      }
-    }
+    var root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+    var ghostM = opts.ghost ? mat('ghost', function () { return new THREE.MeshBasicMaterial({ color: 0x8fe8ff, transparent: true, opacity: 0.35, depthWrite: false }); }) : null;
+    var S = carShape(car, b, looks, col, detail), main = ghostM || carMaterial();
+    var bm = mesh(S.geo, main, 0, 0, 0, !ghostM); bm.receiveShadow = !ghostM; body.add(bm);
+    if (!ghostM) { var tail = M.tailMat(); root.userData.tail = tail; body.add(mesh(S.tail, tail, 0, 0, 0, false)); }
     // wheels: [fl, fr, rl, rr]; front ones sit in a steering pivot
-    var wheels = [], wstyle = looks.wheels || (car.tier >= 5 ? 3 : car.tier >= 3 ? 1 : 0);
+    var wheels = [], wstyle = looks.wheels || (b.covers ? 5 : car.tier >= 5 ? 3 : car.tier >= 3 ? 1 : 0), wg = wheelShape(b, car, wstyle, col, detail);
     [[b.wb[0], 1], [b.wb[0], -1], [b.wb[1], 1], [b.wb[1], -1]].forEach(function (p, i) {
-      var piv = new THREE.Group(); piv.position.set(p[1] * (b.W / 2 - 0.12), b.wr, p[0]);
-      var w = opts.ghost ? mesh(cyl(b.wr, b.wr, 0.3, 10), paint) : wheel(b.wr, b.covers && !looks.wheels ? 5 : wstyle, paint);
-      if (w.rotation && opts.ghost) w.rotation.z = Math.PI / 2;
-      if (p[1] < 0) w.rotation.y = Math.PI;
-      var spin = new THREE.Group(); spin.add(w); piv.add(spin);
-      root.add(piv); wheels.push({ piv: piv, spin: spin, front: i < 2 });
+      var piv = new THREE.Group(), spin = new THREE.Group(); piv.position.set(p[1] * (b.W / 2 - 0.15), b.wr, p[0]);
+      var wm = mesh(wg, main, 0, 0, 0, !ghostM && detail > 0); if (p[1] < 0) wm.rotation.y = Math.PI; spin.add(wm); piv.add(spin); root.add(piv); wheels.push({ piv: piv, spin: spin, front: i < 2 });
     });
     root.userData.wheels = wheels; root.userData.body = body; root.userData.def = b; root.userData.car = car;
-    M.bake(inner); wheels.forEach(function (wl) { M.bake(wl.spin); });
     // a soft blob shadow under the car (always; real shadows add to it on higher settings)
     if (!opts.ghost && !opts.noBlob) root.add(M.blob(b.W + 0.6, b.L + 0.6));
     return root;
