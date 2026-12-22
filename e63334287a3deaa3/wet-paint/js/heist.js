@@ -315,7 +315,7 @@
     // stand beside somebody with your fake ready, and in a few seconds they have seen enough and walk on (their timetable alone can keep them there for half a
     // minute). With friends nobody is in the way, since everybody has to have the same visitors: whoever is near is a witness instead (js/online.js)
     var MANNERS = 4, crowded = 0;
-    function move(w, dt) { if (!w || w.step !== 2 || w.prog || !watched(w)) { crowded = 0; return; } if ((crowded += dt) < MANNERS) return; crowded = 0; crowd.people.forEach(function (p) { if (looks(p, w)) { crowd.take(p); crowd.back(p); } }); }
+    function move(w, dt) { if (!w || w.step !== 2 || w.prog || !watched(w)) { crowded = 0; return; } if ((crowded += dt) < MANNERS) return; crowded = 0; crowd.people.forEach(function (p) { if (!looks(p, w)) return; crowd.floor.places.forEach(function (q) { if (q.work === w.id && p.lately.indexOf(q.n) < 0) p.lately.push(q.n); }); crowd.take(p); crowd.back(p); }); }       // and not straight back to the same painting
     var task = null, out = 0;
     function facing(p) { return Math.atan2(-p.nx, -p.nz); }
     // how many originals are in your own tube
