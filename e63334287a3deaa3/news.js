@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.132.1', title: 'ascoding11.com opens straight on the home page', kind: 'fix',
+     items: [
+      'No more showcase page first: ascoding11.com now takes you right to the home page, and old showcase links go there too.']},
     {date: '2026-12-21', version: '2.132', title: 'Backrooms 1v1–4v4: real hazmat suits, a scarier Entity and a rebuilt Level 0', kind: 'feature',
      cover: 'Rebuilt suits, guns and rooms', tags: ['Backrooms 1v1–4v4'], items: [
       'No more box people: hazmat suits with a hood, visor, breathing hoses and air tanks, and knees that bend when you run',

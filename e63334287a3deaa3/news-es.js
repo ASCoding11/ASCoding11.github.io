@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "ascoding11.com opens straight on the home page": "ascoding11.com se abre directamente en la página de inicio",
+    "No more showcase page first: ascoding11.com now takes you right to the home page, and old showcase links go there too.": "Se acabó pasar primero por la vitrina: ascoding11.com te lleva directo a la página de inicio, y los enlaces antiguos a la vitrina también.",
     "Backrooms 1v1–4v4: real hazmat suits, a scarier Entity and a rebuilt Level 0": "Backrooms 1v1–4v4: trajes de protección de verdad, una Entidad más siniestra y un Nivel 0 reconstruido",
     "Rebuilt suits, guns and rooms": "Trajes, armas y salas nuevos",
     "No more box people: hazmat suits with a hood, visor, breathing hoses and air tanks, and knees that bend when you run": "Se acabaron los muñecos de cajas: trajes con capucha, visor, tubos de aire y bombonas, y rodillas que se doblan al correr",
