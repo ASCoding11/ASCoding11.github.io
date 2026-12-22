@@ -345,7 +345,8 @@
     'THE ARDENNES': 'LAS ARDENAS',
     // ---- WWII Frontline: Warzone (js/mp.js)
     'WWII Frontline: Warzone': 'WWII Frontline: Warzone', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
-    'Team Deathmatch in the hamlet, from one against one to four against four. A preview: play it with friends.': 'Duelo por equipos en la aldea, desde uno contra uno hasta cuatro contra cuatro. Es una versión de prueba: juégala con amigos.',
+    'The hamlet, night': 'La aldea, de noche', 'The crossroads, day': 'El cruce, de día', 'Play {m}': 'Jugar en: {m}', 'Loading the map...': 'Cargando el mapa...',
+    'Team Deathmatch, from one against one to four against four. A preview: play it with friends.': 'Duelo por equipos, desde uno contra uno hasta cuatro contra cuatro. Es una versión de prueba: juégala con amigos.',
     '{n} against {n}. First to {k}.': '{n} contra {n}. Gana quien llegue a {k}.',
     'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Blank for a new room': 'Vacío para una sala nueva', 'Enter the room': 'Entrar en la sala', 'Join the room': 'Unirse a la sala',
     'Room': 'Sala', 'Copy invite link': 'Copiar enlace de invitación', 'Copied': 'Copiado', 'Copy failed': 'No se pudo copiar',
