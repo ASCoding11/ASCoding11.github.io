@@ -85,47 +85,30 @@
       R(GLASS, 'rgba(207,233,238,.9)'); g.fillStyle = '#d9772a'; PUMPKINS.forEach(function (q) { g.beginPath(); g.arc(X(q[0]), Z(q[1]), q[2] * s, 0, 7); g.fill(); });
     },
     draw: function (ctx) {
-      var B = ctx.B, glow = ctx.glow, r = ctx.rng(23), k;
+      var B = ctx.B, glow = ctx.glow, r = ctx.rng(23), tone = ctx.tone, fine = WR.fine, k;
       ctx.house(B, glow, HUT, POTS, { wall: '#dfe6d6', trim: '#f4f4ee', roof: '#4e5f46', roof2: '#43523c', door: '#a8402c' });
-      // the society's store: a long timber building with a felt roof and a lit window to the Gate Plots
-      var sx = (STORE[0] + STORE[1]) / 2, sz = (STORE[2] + STORE[3]) / 2;
-      B.box(sx, 1.4, sz, STORE[1] - STORE[0], 2.8, STORE[3] - STORE[2], '#7b6650'); B.box(sx, 2.95, sz, STORE[1] - STORE[0] + 0.5, 0.25, STORE[3] - STORE[2] + 0.5, '#383634');
-      glow.box(STORE[0] - 0.03, 1.6, sz, 0.05, 0.9, 1.6, '#ffd88c');
-      // bean rows: pairs of canes leaning together, tied at the top, with the last of the runner beans
+      // the society's store: a long timber building with a felt roof and lit windows high up on the Gate Plots' side
+      var sf = ctx.shed(B, STORE[0] + 0.05, STORE[1] - 0.05, STORE[2], STORE[3], { h: 3.4, rise: 1.15, axis: 'z', color: '#7b6650', roof: '#46494a', over: 0.2 })[3];
+      [1.6, 4.1, 6.6].forEach(function (u) { sf.pane(u, 2.92, 1.2, 0.34, 0.035, u * 0.13, 0.9, 0); B.as('paint'); [[-0.06, -0.06, 0, 0.40], [1.2, -0.06, 1.26, 0.40], [0, 0.34, 1.2, 0.40], [0, -0.06, 1.2, 0], [0.585, 0, 0.615, 0.34]].forEach(function (q) { sf.box(u + q[0], 2.92 + q[1], u + q[2], 2.92 + q[3], 0.01, 0.07, '#efeade'); }); B.as(); });
+      // bean rows: pairs of canes leaning together, tied at the top, with the last of the runner beans climbing them
+      var vine = ['#5e7f3d', '#7f8f3a', '#6d8a40', '#9a9440', '#a8803a'].map(ctx.col);
       CANES.forEach(function (c) {
-        var cx = (c[0] + c[1]) / 2;
-        for (var z = c[2] + 0.3; z < c[3]; z += 0.55) {
-          var g1 = new THREE.CylinderGeometry(0.02, 0.025, 2.2, 4); g1.rotateZ(-0.1); B.add(g1, '#a08a5c', cx - 0.12, 1.08, z);
-          var g2 = new THREE.CylinderGeometry(0.02, 0.025, 2.2, 4); g2.rotateZ(0.1); B.add(g2, '#a08a5c', cx + 0.12, 1.08, z);
-          for (var q = 0; q < 3; q++) B.ball(cx + (r() - 0.5) * 0.3, 0.4 + q * 0.55 + r() * 0.3, z, 0.13, 0.17, 0.13, r() < 0.5 ? '#5e7f3d' : '#7f8f3a', 5);
-        }
-        B.box(cx, 2.12, (c[2] + c[3]) / 2, 0.04, 0.04, c[3] - c[2], '#a08a5c');
+        var cx = (c[0] + c[1]) / 2, z, q; B.as('timber'); for (z = c[2] + 0.3; z < c[3]; z += 0.55) { [-1, 1].forEach(function (s) { B.rod(cx + s * 0.23, 0, z, cx - s * 0.05, 2.34, z + 0.02 * s, 0.014, 0.010, '#b39a66', 6); }); B.as('cloth').ball(cx, 2.13, z, 0.035, 0.03, 0.035, '#c9b98e', 6).as('timber'); } B.rod(cx, 2.17, c[2] + 0.1, cx, 2.17, c[3] - 0.1, 0.014, 0.014, '#b39a66', 6).as();
+        if (!B.leaf) return; for (z = c[2] + 0.3; z < c[3]; z += 0.55) { var top = 1.2 + r() * 0.95, n = fine ? 34 : 9; for (k = 0; k < n; k++) { var t = Math.pow(r(), 0.8), y = t * top, s = r() < 0.5 ? 1 : -1, px = cx + s * (0.22 * (1 - y / 2.3)) + (r() - 0.5) * 0.12; B.leaf.card(px, y, z + (r() - 0.5) * 0.5, s, 0.4, (r() - 0.5), (fine ? 0.20 : 0.36) * (0.8 + 0.5 * r()), tone(vine[(r() * 5) | 0], 0.6 + 0.6 * r()), r() < 0.75 ? 'ivy' : 'broad', r, false, 0.9); }
+          if (fine) { B.as('paint'); for (q = 0; q < 3; q++) if (r() < 0.6) { var bx = cx + (r() - 0.5) * 0.3, by = 0.6 + r() * 1.1, bz = z + (r() - 0.5) * 0.4; B.rod(bx, by, bz, bx + 0.015, by - 0.17 - r() * 0.08, bz + 0.02, 0.012, 0.006, r() < 0.7 ? '#7c9a4a' : '#c2a868', 5); } B.as(); } }
       });
-      // sheds: painted boards, a sloping roof, a door and a small window
-      SHEDS.forEach(function (b, i) {
-        var cx = (b[0] + b[1]) / 2, cz = (b[2] + b[3]) / 2, w = b[1] - b[0], d = b[3] - b[2];
-        B.box(cx, 1.1, cz, w, 2.2, d, SHED_COL[i]); var rf = new THREE.BoxGeometry(w + 0.5, 0.1, d + 0.4); rf.rotateZ(-0.18); B.add(rf, '#3a3836', cx, 2.42, cz);
-        B.box(b[0] - 0.03, 0.95, cz - d * 0.18, 0.06, 1.9, 0.85, '#4a3a2c'); glow.box(b[0] - 0.03, 1.4, cz + d * 0.24, 0.05, 0.5, 0.7, '#e6eef0');
-        B.cyl(b[0] - 0.55, 0.35, b[3] - 0.45, 0.32, 0.28, 0.7, '#3d4a52', 10);
-      });
-      // compost heap bays, pumpkins on their vines, the water butts
-      HEAPS.forEach(function (h) { var cx = (h[0] + h[1]) / 2, cz = (h[2] + h[3]) / 2; B.box(cx, 0.55, cz, h[1] - h[0], 1.1, h[3] - h[2], '#6e5236'); B.blob(cx, 1.05, cz, 1.1, '#4a3526', 0.4, 5); B.box(cx, 0.55, cz, h[1] - h[0] + 0.05, 1.1, 0.08, '#8a6a46'); });
-      PUMPKINS.forEach(function (q, i) { B.ball(q[0], q[2] * 0.75, q[1], q[2], q[2] * 0.75, q[2], i % 3 ? '#d9772a' : '#e69a3a', 12); B.cyl(q[0], q[2] * 1.5 + 0.06, q[1], 0.04, 0.05, 0.16, '#5a6a32', 5); B.ball(q[0] + q[2] + 0.2, 0.08, q[1] + 0.1, 0.35, 0.06, 0.25, '#5e7f3d', 6); });
-      BUTTS.forEach(function (q) { B.cyl(q[0], 0.5, q[1], 0.42, 0.42, 1, '#2f4a3a', 14); B.cyl(q[0], 1.02, q[1], 0.45, 0.45, 0.05, '#25382d', 14); });
-      // the Top Field's beds: boards and soil, with leeks, cabbages or bare earth
-      BEDS.forEach(function (b, bi) {
-        var cx = (b[0] + b[1]) / 2, cz = (b[2] + b[3]) / 2, w = b[1] - b[0], d = b[3] - b[2];
-        B.box(cx, 0.18, cz, w, 0.36, d, '#7d5a3a'); B.box(cx, 0.37, cz, w - 0.14, 0.03, d - 0.14, '#4a3626');
-        if (bi % 3 === 2) return;
-        for (k = 0; k < 5; k++) { var pz = b[2] + 0.5 + k * (d - 1) / 4; if (bi % 3) B.cyl(cx, 0.62, pz, 0.05, 0.06, 0.5, '#7fa05a', 5); else B.ball(cx, 0.5, pz, 0.24, 0.17, 0.24, '#4d7d3a', 8); }
-      });
-      // a greenhouse in the corner of the Top Field
-      var gx = (GLASS[0] + GLASS[1]) / 2, gz = (GLASS[2] + GLASS[3]) / 2, gw = GLASS[1] - GLASS[0], gd = GLASS[3] - GLASS[2], glassB = new ctx.Builder();
-      B.box(gx, 0.25, gz, gw, 0.5, gd, '#9a6a4a');
-      for (k = 0; k < 4; k++) { var zz = GLASS[2] + k * gd / 3; B.box(GLASS[0] + 0.06, 1.3, zz, 0.1, 1.6, 0.1, '#f1efe6'); B.box(GLASS[1] - 0.06, 1.3, zz, 0.1, 1.6, 0.1, '#f1efe6'); }
-      B.box(gx, 2.9, gz, 0.12, 0.12, gd, '#f1efe6'); glassB.box(gx, 1.3, gz, gw - 0.1, 1.6, gd - 0.1, '#cfe9ee'); glassB.box(gx, 2.4, gz, gw - 0.6, 0.9, gd - 0.1, '#cfe9ee');
-      for (k = 0; k < 6; k++) B.ball(GLASS[0] + 0.9 + r() * (gw - 1.8), 0.8 + r() * 0.4, GLASS[2] + 0.9 + r() * (gd - 1.8), 0.45, 0.55, 0.45, k % 2 ? '#3f7d3a' : '#5a9a45', 8);
-      ctx.scene.add(glassB.mesh(new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.26, depthWrite: false })));
+      // sheds, each with its own colour and a water butt
+      SHEDS.forEach(function (b, i) { var d = b[3] - b[2]; ctx.shed(B, b[0] + 0.04, b[1] - 0.02, b[2] + 0.03, b[3] - 0.03, { h: 2.05, rise: 0.55, axis: 'x', color: SHED_COL[i], roof: ['#565b60', '#6b5148', '#4e5650', '#57524a'][i], side: 3, door: d * 0.32, win: d * 0.76, doorColor: tone(SHED_COL[i], 0.72), over: 0.16 }); ctx.barrel(B, b[0] - 0.55, b[3] - 0.45, 0.31, 0.78, i % 2 ? '#8a6440' : '#3d4a52', i % 2 === 0); });
+      // three compost bays with their heaps
+      HEAPS.forEach(function (h) { B.as('timber'); for (k = 0; k <= 3; k++) { var z = h[2] + 0.05 + (h[3] - h[2] - 0.1) * k / 3; for (var q = 0; q < 6; q++) B.bar(h[0], 0.04 + q * 0.18, z - 0.025, h[1] - (q > 3 ? 0.25 : 0), 0.18 + q * 0.18, z + 0.025, tone('#7d5d3e', 0.75 + 0.45 * r())); B.bar(h[1] - 0.12, 0, z - 0.06, h[1], 0.95, z + 0.06, '#6e5236').bar(h[0], 0, z - 0.06, h[0] + 0.12, 1.2, z + 0.06, '#6e5236'); if (k < 3) for (q = 0; q < 6; q++) B.bar(h[0], 0.04 + q * 0.18, z, h[0] + 0.04, 0.18 + q * 0.18, z + (h[3] - h[2]) / 3, tone('#7d5d3e', 0.75 + 0.45 * r())); if (k < 3) for (q = 0; q < 3; q++) B.bar(h[1] - 0.06, 0.04 + q * 0.18, z, h[1] - 0.02, 0.18 + q * 0.18, z + (h[3] - h[2]) / 3, tone('#8a6a46', 0.75 + 0.45 * r())); }
+        [0.92, 0.6, 0.78].forEach(function (y, i) { var cx = (h[0] + h[1]) / 2, cz = h[2] + (h[3] - h[2]) * (i + 0.5) / 3, L = (h[3] - h[2]) / 6 - 0.06; B.as('soil').ball(cx, 0.1, cz, 1.1, y, L * 1.05, ['#4a3526', '#5b4632', '#3f2e20'][i], 14).as(); if (B.leaf) B.leaf.clump(cx, 0.1, cz, 1.1, y, L, fine ? 90 : 24, fine ? 0.26 : 0.5, [['#8a5a2a', '#a8763a', '#6f4a26', '#b88a3c'], ['#6d7a3a', '#8a8a3c', '#7a5a2e', '#55602c'], ['#5a4026', '#7a5630', '#8a6a3a', '#4a3422']][i].map(ctx.col), i === 1 ? 'grass' : 'broad', r); }); });
+      // pumpkins on their vines
+      PUMPKINS.forEach(function (q, i) { ctx.pumpkin(B, q[0], 0, q[1], q[2] * 0.98, i % 3 ? '#d9772a' : '#e69a3a', i + 2); if (!B.leaf) return; var a0 = r() * 6.28, px = q[0], pz = q[1], P = [[px, 0.05, pz]]; for (k = 1; k < 9; k++) { a0 += (r() - 0.5) * 1.1; px += Math.cos(a0) * 0.27; pz += Math.sin(a0) * 0.27; P.push([px, 0.05 + 0.03 * (k % 2), pz]); if (r() < 0.9) { var h = 0.14 + r() * 0.16; B.leaf.card(px, h, pz, (r() - 0.5) * 0.7, 1, (r() - 0.5) * 0.7, 0.34 + r() * 0.2, tone('#6b8a40', 0.7 + 0.6 * r(), '#a89a44', r() * 0.6), 'petal', r, false, 0.35); } } B.as('paint').pipe(P, 0.014, '#7c8f48', 5).as(); });
+      BUTTS.forEach(function (q) { ctx.barrel(B, q[0], q[1], 0.40, 1.0, '#2f4a3a', true); });
+      // the Top Field's beds: leeks, cabbages or bare earth
+      var greens = ['#4d7d3a', '#5f8f4a', '#6d8f6a'];
+      BEDS.forEach(function (b, bi) { ctx.bed(B, b, 0.36, bi % 3 === 2 ? 0 : bi % 3 ? 11 : 5, function (x, z, i, y, q) { (bi % 3 ? [-0.45, 0, 0.45] : [-0.36, 0.36]).forEach(function (dx) { if (bi % 3) ctx.leek(B, x + dx, y - 0.02, z + (q() - 0.5) * 0.06, 0.5 + q() * 0.16, q); else ctx.cabbage(B, x + dx, y - 0.02, z + (q() - 0.5) * 0.1, 0.22 + q() * 0.07, greens[(bi / 3 + i) % 3 | 0], q); }); }); });
+      var panes = new ctx.Builder(); ctx.glasshouse(B, panes, GLASS[0], GLASS[1], GLASS[2], GLASS[3], { foot: 0.5, h: 2.1, rise: 0.95, seed: 61 }); ctx.scene.add(panes.mesh(ctx.surf.glass()));
     }
   });
 
