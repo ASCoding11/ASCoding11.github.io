@@ -11,17 +11,18 @@
   var NAMES = ['Gold', 'Silver', 'Bronze'], own = [];
   function time(s) { s = Math.round(s * 10) / 10; var m = Math.floor(s / 60), r = (s - m * 60).toFixed(1); return m + ':' + (r < 10 ? '0' : '') + r; }
   function medal(d, v) { for (var i = 0; i < 3; i++) if (d.more ? v >= d.medals[i] : v <= d.medals[i]) return NAMES[i]; return ''; }
-  function show(d, v) { return d.more ? v + (v === 1 ? ' wave' : ' waves') : time(v); }
+  function show(d, v) { return d.more ? RP.t(v === 1 ? '{n} wave' : '{n} waves', { n: v }) : time(v); }
   function target(d, i) { return d.more ? show(d, d.medals[i]) : time(d.medals[i]).slice(0, -2); }   // (whole seconds)
   // the medal still to be had: the best one the clock (or the count) has not passed
   function goal(d, v) {
-    if (d.more) { for (var i = 2; i >= 0; i--) if (v < d.medals[i]) return NAMES[i] + ' at ' + d.medals[i]; return 'Gold'; }
-    for (i = 0; i < 3; i++) if (v <= d.medals[i]) return NAMES[i] + ' ' + target(d, i); return 'Finish the job';
+    if (d.more) { for (var i = 2; i >= 0; i--) if (v < d.medals[i]) return RP.t('{medal} at {n}', { medal: RP.t(NAMES[i]), n: d.medals[i] }); return RP.t('Gold'); }
+    for (i = 0; i < 3; i++) if (v <= d.medals[i]) return RP.t(NAMES[i]) + ' ' + target(d, i); return RP.t('Finish the job');
   }
   function line(d, rec) {
     var has = rec.best > 0 && rec.best < 1e9, md = has && medal(d, rec.best);
-    return (has ? '<span class="mdone">Best ' + show(d, rec.best) + (md ? ' · ' + md : '') + '</span>' : '') +
-      (md === 'Gold' ? '' : '<span class="mgoal">Next medal: ' + (has ? NAMES[md ? NAMES.indexOf(md) - 1 : 2] + ' ' + target(d, md ? NAMES.indexOf(md) - 1 : 2) : 'Bronze ' + target(d, 2)) + '</span>');
+    var nx = has && md ? NAMES.indexOf(md) - 1 : 2;
+    return (has ? '<span class="mdone">' + RP.t('Best {v}', { v: show(d, rec.best) }) + (md ? ' · ' + RP.t(md) : '') + '</span>' : '') +
+      (md === 'Gold' ? '' : '<span class="mgoal">' + RP.t('Next medal: {v}', { v: RP.t(NAMES[nx]) + ' ' + target(d, nx) }) + '</span>');
   }
   RP.Jobs = { line: line, medal: medal, time: time };
   var clk = '';
@@ -58,11 +59,11 @@
   }
   function light(m) { m.gates.forEach(function (g, i) { g.o.visible = i >= m.gi && i < m.gi + 3; g.o.userData.paint.forEach(function (p) { p.material = i === m.gi ? MAT.next : MAT.later; }); }); }
   // one step for the whole run: through every gate in order
-  function gates(m, dt, noun) {
+  function gates(m, dt, count) {
     var p = RP.G.player, g = m.gates[m.gi]; tick(m); if (!m.water) RP.missions.stranded(m, dt);
     if (Math.hypot(g.x - p.pos.x, g.z - p.pos.z) < g.r && Math.abs(g.y - p.pos.y) < 5) {
       m.gi++; if (m.gi >= m.gates.length) return true;
-      RP.Audio.ui('ok'); light(m); g = m.gates[m.gi]; RP.HUD.objective(m.def.steps[m.step].text, m.gi + ' of ' + m.gates.length + ' ' + noun);
+      RP.Audio.ui('ok'); light(m); g = m.gates[m.gi]; RP.HUD.objective(m.def.steps[m.step].text, RP.t(count, { n: m.gi, m: m.gates.length }));
     }
     if (!m.spare) RP.G.objPos = (RP.G.objPos || new T.Vector3()).set(g.x, g.y + 1.6, g.z);
     return false;
@@ -89,7 +90,7 @@
     setup: function (m) { m.gates = []; car(50); [100, 170, 240, 310, 380, 450, 520, 590, 660, 730, 800, 862].forEach(function (x) { roadGate(m, road(x)); }); m.gi = 0; light(m); },
     steps: [
       { text: 'Get in the Spider', sub: DRIVE, at: V(50, 19.3, 4), check: function () { return !!RP.G.player.vehicle; } },
-      { text: 'Drive through every gate', sub: 'The gold flags are next', enter: begin, check: function (m, dt) { return gates(m, dt, 'gates'); } }
+      { text: 'Drive through every gate', sub: 'The gold flags are next', enter: begin, check: function (m, dt) { return gates(m, dt, '{n} of {m} gates'); } }
     ]
   });
 
@@ -106,7 +107,7 @@
     },
     steps: [
       { text: 'Get in the Spider', sub: DRIVE, at: V(884, 16, 33), check: function () { return !!RP.G.player.vehicle; } },
-      { text: 'Drive through every gate', sub: 'The gold flags are next', enter: begin, check: function (m, dt) { return gates(m, dt, 'gates'); } }
+      { text: 'Drive through every gate', sub: 'The gold flags are next', enter: begin, check: function (m, dt) { return gates(m, dt, '{n} of {m} gates'); } }
     ]
   });
 
@@ -121,7 +122,7 @@
     },
     steps: [
       { text: 'Take the launch at the pier', sub: { keys: 'F beside it. The clock starts when you are aboard.', pad: 'Y beside it. The clock starts when you are aboard.', touch: 'Tap Drive beside it. The clock starts when you are aboard.' }, at: V(30, 52, 1.5), check: function () { var v = RP.G.player.vehicle; return !!(v && v.ty.water); } },
-      { text: 'Steer between the buoys', sub: 'The gold pair is next', enter: begin, check: function (m, dt) { return gates(m, dt, 'pairs'); } }
+      { text: 'Steer between the buoys', sub: 'The gold pair is next', enter: begin, check: function (m, dt) { return gates(m, dt, '{n} of {m} pairs'); } }
     ]
   });
 
@@ -135,7 +136,7 @@
       var s = far[(off + i) % far.length], k = Math.floor(i / far.length) * 1.6;
       var g = RP.AI.spawnGuard(mix[i % mix.length], { x: s[0] + k, z: s[1] + k, yaw: 0 }); RP.AI.alertGuard(g, p.pos, false); g.react = 0.7 + Math.random() * 0.9; if (RP.Warm) RP.Warm(g); m.men.push(g);
     }
-    RP.Alert.set(Math.min(4, 1 + Math.ceil(n / 2))); RP.HUD.objective('Hold the square', 'Wave ' + n + ': ' + m.men.length + ' of them');
+    RP.Alert.set(Math.min(4, 1 + Math.ceil(n / 2))); RP.HUD.objective('Hold the square', RP.t('Wave {n}: {m} of them', { n: n, m: m.men.length }));
   }
   job({
     id: 'job-hold', kind: 'Stand', title: 'Hold the Square', where: 'Piazza Duomo, Amalfi', atmos: 'golden', more: true, lost: 'Overrun',
@@ -146,11 +147,11 @@
     score: function (m) { return m.held; },
     steps: [{ text: 'Hold the square', sub: 'Find cover. They are on their way.', check: function (m, dt) {
       if (m.men && m.men.every(function (g) { return !g.alive; })) {
-        m.men = null; m.held++; m.rest = 7; RP.Run.record(m.def, m.held); RP.Audio.ui('objective'); RP.HUD.objective('Hold the square', 'Wave ' + m.held + ' held. Pick up what you need.');
+        m.men = null; m.held++; m.rest = 7; RP.Run.record(m.def, m.held); RP.Audio.ui('objective'); RP.HUD.objective('Hold the square', RP.t('Wave {n} held. Pick up what you need.', { n: m.held }));
         KIT.forEach(function (k, i) { if (i !== m.held % 3 && !(m.kit[i] && RP.Items.list.indexOf(m.kit[i]) >= 0)) m.kit[i] = RP.Run.pickup(k[0], k[1], k[2], k[3]); });
       }
       if (!m.men && (m.rest -= dt) <= 0) wave(m);
-      clock(m.held + (m.held === 1 ? ' wave held' : ' waves held'), m.men ? m.men.filter(function (g) { return g.alive; }).length + ' left · ' + goal(m.def, m.held) : 'Next wave in ' + Math.ceil(m.rest));
+      clock(RP.t(m.held === 1 ? '{n} wave held' : '{n} waves held', { n: m.held }), m.men ? RP.t('{n} left · {goal}', { n: m.men.filter(function (g) { return g.alive; }).length, goal: goal(m.def, m.held) }) : RP.t('Next wave in {n}', { n: Math.ceil(m.rest) }));
       var p = RP.G.player, best = null, bd = 1e9; (m.men || []).forEach(function (g) { var d = g.alive ? g.pos.distanceTo(p.pos) : 1e9; if (d < bd) { bd = d; best = g; } });
       RP.G.objPos = best ? (RP.G.objPos || new T.Vector3()).set(best.pos.x, best.pos.y + 2.1, best.pos.z) : null;
       return false;
@@ -172,7 +173,7 @@
     steps: [
       { text: 'Find the three cases', sub: 'In any order. The marker leads to the nearest.', enter: function (m) { m.t0 = RP.G.time; m.got = 0; }, check: function (m) {
         var p = RP.G.player, best = null, bd = 1e9; tick(m);
-        m.cases.forEach(function (c) { if (c.got) return; var d = Math.hypot(c.x - p.pos.x, c.z - p.pos.z); if (d < 1.7 && Math.abs(c.y - p.pos.y) < 2 && p.alive && !p.vehicle) { c.got = true; c.o.visible = false; m.got++; RP.Audio.ui('ok'); RP.HUD.objective('Find the three cases', m.got + ' of 3'); return; } if (d < bd) { bd = d; best = c; } });
+        m.cases.forEach(function (c) { if (c.got) return; var d = Math.hypot(c.x - p.pos.x, c.z - p.pos.z); if (d < 1.7 && Math.abs(c.y - p.pos.y) < 2 && p.alive && !p.vehicle) { c.got = true; c.o.visible = false; m.got++; RP.Audio.ui('ok'); RP.HUD.objective('Find the three cases', RP.t('{n} of 3', { n: m.got })); return; } if (d < bd) { bd = d; best = c; } });
         RP.G.objPos = best ? (RP.G.objPos || new T.Vector3()).set(best.x, best.y + 1, best.z) : null; return m.got === 3; } },
       { text: 'Leave on the launch', sub: 'It is at the pier', at: V(30, 52, 1.5), check: function (m) { tick(m); var v = RP.G.player.vehicle; return !!(v && v.ty.water); } }
     ]

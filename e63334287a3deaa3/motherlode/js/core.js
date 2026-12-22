@@ -21,8 +21,8 @@
  * operator, the minecart driver) sits down now and then while you play (D.SLACK) until tapped; never with Auto-Run,
  * and never in away earnings or skipTime (they use the steady rate).
  *
- * HIRED HANDS (D.HANDS): extra miners a shaft hires (+25% output each), up to handMax() a shaft: 2, plus one for each
- * Extra Hands pass (perks crew1-3).
+ * HIRED HANDS (D.HANDS): extra miners a shaft hires (+25% output each), up to handMax() a shaft: 2. Each Extra Hands pass
+ * (perks crew1-3) puts one more in every shaft, free and at once (extraHands).
  *
  * MONEY. saleMult = (1 + starValue * stars) * (1 + 0.02 * trophies) * (2 with 2x Profits) * (2 with Mega Profits) * boosts. Stars come from cashing
  * in (prestige), which resets the mines and keeps stars, trophies, goals, boosts, helpers and Star Powers. A company
@@ -30,6 +30,11 @@
  * unit)^pow - 1)) Stars (D.STAR); cashing in hands over the ones not held yet. Counting from everything ever earned means
  * a string of tiny runs gives almost nothing, and each cash-in needs the company to grow. starValue is 0.1, more with
  * the Brighter Stars power.
+ * With passes too: Deep Bins and each Extra Hands also sell everything for D.PERK more, because bigger crates or more
+ * miners alone add nothing whenever something else is the slowest part of a mine.
+ *
+ * THE GOLDEN HEADFRAME (D.TOWER, S.tower = its floors): the goal that never runs out, open once every mine is. Each floor is
+ * +10% on every sale, for good: it is never reset by cashing in.
  *
  * STAR POWERS (D.POWERS, S.pow = {id: level}): permanent upgrades bought with Stars. S.stars is every Star ever earned
  * and always counts for income; starsLeft() = S.stars - the price of the power levels owned, so nothing is stored twice.
@@ -75,6 +80,7 @@
       mines: D.MINES.map(function (_, m) { return newMine(m === 0); }),
       goal: 0, gid: '', troph: {}, pow: {}, stats: { taps: 0, sold: 0, abil: 0, prest: 0, hired: 0, mined: 0, nug: 0, wakes: 0, autoWakes: 0, slacks: 0, foreBuys: 0, hands: 0 },
       fore: { L: 0, on: true, mode: 'half' }, sup: 0, plan: { L: 0, on: true },
+      tower: 0, starOff: 0, bal: D.BAL, oldRun: 0,   // the Golden Headframe's floors; sanitize, A SAVE FROM BEFORE
       boosts: [], redeemed: [], lastSeen: 0, awayPaid: 0, awayOwe: 0, set: {}
     };
   }
@@ -107,8 +113,15 @@
   // STARS. All the Stars a company has earned by the time its mines have earned E dollars in all:
   // k * ((E / unit)^pow - 1), rounded down (none before `unit`). earnFor is the other way round: the earnings at
   // which Star number n arrives.
+  function oldStarsAt(E) { var P = D.STAR.old; return E > P.unit ? Math.floor(P.k * (Math.pow(E / P.unit, P.pow) - 1) + 1e-9) : 0; }
   function starsAt(E) { return E > D.STAR.unit ? Math.floor(D.STAR.k * (Math.pow(E / D.STAR.unit, D.STAR.pow) - 1) + 1e-9) : 0; }
-  function earnFor(n) { return n > 0 ? D.STAR.unit * Math.pow(n / D.STAR.k + 1, 1 / D.STAR.pow) : 0; }
+  function earnFor(n, P) { P = P || D.STAR; return n > 0 ? P.unit * Math.pow(n / P.k + 1, 1 / P.pow) : 0; }
+
+  // The endless goals: "Earn $10M", then ten times more each time. earnStep: the first one not reached yet by someone who
+  // has earned this much. Past EARN_LAST there is nothing left to ask for (numbers end at 1.8e308), so the last one stays.
+  var EARN_LAST = 300;
+  function earnGoal(k) { return k >= EARN_LAST ? Number.MAX_VALUE : 1e7 * Math.pow(10, k); }
+  function earnStep(total) { var k = 0; while (k < EARN_LAST && total >= earnGoal(k)) k++; return k; }
 
   // A saved object from anywhere (localStorage, an import code) made safe: wrong types become defaults, numbers are
   // finite and in range, arrays are the right length. Unknown keys are dropped.
@@ -119,9 +132,9 @@
     S.cash = pos(o.cash); S.stars = Math.floor(Math.min(1e300, pos(o.stars))); S.runEarn = pos(o.runEarn); S.totalEarn = Math.max(pos(o.totalEarn), S.runEarn);
     // starEarn: everything ever earned by the mines (never bought cash), which is what Stars are counted from. A save
     // from before it existed starts where its Stars already are, so the Stars it has are kept and new ones come from here on.
-    S.starEarn = o.starEarn == null ? earnFor(S.stars) + S.runEarn : Math.max(pos(o.starEarn), S.runEarn);
+    S.starEarn = o.starEarn == null ? earnFor(S.stars, o.bal >= 2 ? null : D.STAR.old) + S.runEarn : Math.max(pos(o.starEarn), S.runEarn);
     S.cur = int(o.cur, 0, D.MINES.length - 1, 0);
-    S.goal = goalIndex(o);
+    S.goal = Math.min(goalIndex(o), D.GOALS.length + earnStep(S.totalEarn));   // never past the next "Earn $X"
     S.lastSeen = pos(o.lastSeen); S.awayPaid = pos(o.awayPaid); S.awayOwe = Math.min(OWE_MAX, pos(o.awayOwe));
     if (o.pow && typeof o.pow === 'object') for (var pk in D.POWERS) { var pl = int(o.pow[pk], 0, D.POWERS[pk].max, 0); if (pl) S.pow[pk] = pl; }
     if (o.troph && typeof o.troph === 'object') D.TROPHIES.forEach(function (t) { if (o.troph[t.id]) S.troph[t.id] = 1; });
@@ -133,6 +146,7 @@
     var H = D.HELP;
     if (o.fore && typeof o.fore === 'object') { S.fore.L = int(o.fore.L, 0, H.fore.max, 0); S.fore.on = o.fore.on !== false; S.fore.mode = MODES.indexOf(o.fore.mode) >= 0 ? o.fore.mode : 'half'; }
     S.sup = int(o.sup, 0, H.sup.max, 0);
+    S.tower = int(o.tower, 0, D.TOWER.max, 0);
     if (o.plan && typeof o.plan === 'object') { S.plan.L = int(o.plan.L, 0, H.plan.max, 0); S.plan.on = o.plan.on !== false; }
     if (Array.isArray(o.mines)) D.MINES.forEach(function (MD, m) {
       var a = o.mines[m]; if (!a || typeof a !== 'object') return;
@@ -155,6 +169,14 @@
       if (age < 2 && M.shafts.some(function (s) { return s.mgr; })) { M.lift.boss = true; M.yard.boss = true; }
     });
     S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
+    // A SAVE FROM BEFORE THE LONGER GAME (no `bal`). It keeps every Star it holds, and the ones it was about to cash in: starOff
+    // is how many more that is than the new, slower curve gives for the same earnings, and new Stars come on top of it. The
+    // run it is in keeps the old prices of mines and shafts (oldRun) until it cashes in.
+    if (o.bal >= 2) { S.starOff = Math.floor(Math.min(1e300, pos(o.starOff))); S.oldRun = o.oldRun ? 1 : 0; }
+    else {
+      S.starOff = Math.max(0, Math.max(S.stars, oldStarsAt(S.starEarn)) - starsAt(S.starEarn));
+      S.oldRun = 1;
+    }
     return S;
   }
 
@@ -177,8 +199,12 @@
     // ---------------------------------------------------------------- numbers
     function MD(m) { return D.MINES[m]; }
     function passed(L) { return T.passed(L, D.MS); }
+    function rule(m) { return MD(m).rule || {}; }                               // what is special about mine m (data.js D.MINES)
     // A shaft's hired hands multiply its output (handsMult), whatever level L is asked about.
-    function handsMult(m, i) { var M = S.mines[m], s = M && M.shafts[i]; return 1 + D.HANDS.bonus * (s ? s.x || 0 : 0); }
+    function handsMult(m, i) { var M = S.mines[m], s = M && M.shafts[i]; return 1 + D.HANDS.bonus * (s ? (s.x || 0) + extraHands(s) : 0); }
+    // Extra Hands: how many passes, and how many free hands they put in shaft s (one that hired past the cap with the old passes keeps those, and they count).
+    function crewExtra() { return (perks.crew1 ? 1 : 0) + (perks.crew2 ? 1 : 0) + (perks.crew3 ? 1 : 0); }
+    function extraHands(s) { return Math.max(0, D.HANDS.max + crewExtra() - Math.max(s.x || 0, D.HANDS.max)); }
     function rate(m, i, L) { return MD(m).mult * D.SHAFT.P0 * Math.pow(D.SHAFT.PG, i) * L * Math.pow(2, passed(L)) * handsMult(m, i); }
     function miners(L) { return T.passed(L, D.SHAFT.miners); }
     function wagons(L) { return T.passed(L, D.YARD.wagons); }
@@ -200,28 +226,29 @@
     }
     function shaftSpd(s) { return (perks.speed ? 1.5 : 1) * (s.ab > 0 ? D.ABILITY.mult : 1) * (s.burst > 0 ? D.TAPBURST.mult : 1); }
     function crateCap(m, i) { var s = S.mines[m].shafts[i]; return rate(m, i, s.L) * D.SHAFT.crateSec * (perks.storage ? 2 : 1); }
-    function liftCapAt(m, L) { return MD(m).mult * D.LIFT.cap0 * Math.pow(D.LIFT.capG, L - 1) * Math.pow(D.LIFT.msMult, passed(L)) * (perks.lift ? 2 : 1); }
+    function liftCapAt(m, L) { return MD(m).mult * D.LIFT.cap0 * Math.pow(D.LIFT.capG, L - 1) * Math.pow(D.LIFT.msMult, passed(L)) * (rule(m).load || 1) * (perks.lift ? 2 : 1); }
     function liftCap(m) { return liftCapAt(m, S.mines[m].lift.L); }
     function liftBaseSpd(L) { return Math.min(D.LIFT.spdMax, D.LIFT.spd0 * Math.pow(D.LIFT.spdG, L - 1)); }
-    function liftSpd(m) { var l = S.mines[m].lift; return liftBaseSpd(l.L) * moverMult() * (l.ab > 0 ? D.ABILITY.mult : 1) * (l.burst > 0 ? D.TAPBURST.mult : 1); }
-    function wCapAt(m, L) { return MD(m).mult * D.YARD.cap0 * Math.pow(D.YARD.capG, L - 1) * Math.pow(D.YARD.msMult, passed(L)); }
+    function liftSpd(m) { var l = S.mines[m].lift; return liftBaseSpd(l.L) * (rule(m).lift || 1) * moverMult() * (l.ab > 0 ? D.ABILITY.mult : 1) * (l.burst > 0 ? D.TAPBURST.mult : 1); }
+    function wCapAt(m, L) { return MD(m).mult * D.YARD.cap0 * Math.pow(D.YARD.capG, L - 1) * Math.pow(D.YARD.msMult, passed(L)) * (rule(m).load || 1) * (perks.storage ? 2 : 1); }
     function wCap(m) { return wCapAt(m, S.mines[m].yard.L); }                 // one wagon's load
     function cartCapAt(m, L) { return wCapAt(m, L) * wagons(L); }
     function cartCap(m) { return cartCapAt(m, S.mines[m].yard.L); }            // the whole train's load
     function cartBaseSpd(L) { return Math.min(D.YARD.spdMax, D.YARD.spd0 * Math.pow(D.YARD.spdG, L - 1)); }
-    function yardSpd(m) { var y = S.mines[m].yard; return cartBaseSpd(y.L) * moverMult() * (y.ab > 0 ? D.ABILITY.mult : 1) * (y.burst > 0 ? D.TAPBURST.mult : 1); }
-    function cartRateAt(m, L, sp) { return cartCapAt(m, L) * cartBaseSpd(L) * sp / (2 * D.YARD.run + 2 * D.YARD.load); }
+    function yardSpd(m) { var y = S.mines[m].yard; return cartBaseSpd(y.L) * (rule(m).cart || 1) * moverMult() * (y.ab > 0 ? D.ABILITY.mult : 1) * (y.burst > 0 ? D.TAPBURST.mult : 1); }
+    function cartRateAt(m, L, sp) { return cartCapAt(m, L) * cartBaseSpd(L) * (rule(m).cart || 1) * sp / (2 * D.YARD.run + 2 * D.YARD.load); }
     function yardRate(m, sp) { return cartRateAt(m, S.mines[m].yard.L, sp); }
     // A lift round trip to shaft `deep` with `stops` loading stops, in seconds at its base speed for level L.
-    function liftRateAt(m, L, deep, stops, sp) { var trip = (2 * deep * D.LIFT.row + (stops + 1) * D.LIFT.load) / (liftBaseSpd(L) * sp); return liftCapAt(m, L) / trip; }
-    function pileCap(m) { return Math.max(D.YARD.pileMin * MD(m).mult, yardRate(m, gearMult()) * D.YARD.pileSec) * (perks.storage ? 2 : 1); }
+    function liftRateAt(m, L, deep, stops, sp) { var trip = (2 * deep * D.LIFT.row + (stops + 1) * D.LIFT.load) / (liftBaseSpd(L) * (rule(m).lift || 1) * sp); return liftCapAt(m, L) / trip; }
+    function pileCap(m) { return Math.max(D.YARD.pileMin * MD(m).mult, yardRate(m, gearMult()) * D.YARD.pileSec * (perks.storage ? 0.5 : 1)) * (perks.storage ? 2 : 1); }
     function isAuto(s) { return perks.auto || s.mgr; }
     function liftAuto(m) { return perks.auto || S.mines[m].lift.boss; }
     function yardAuto(m) { return perks.auto || S.mines[m].yard.boss; }
     function trophies() { var n = 0; for (var k in S.troph) if (S.troph[k]) n++; return n; }
     function boostMult() { var x = 1; S.boosts.forEach(function (b) { if (b.t > 0) x *= b.m; }); return x; }
     function starMult(extra) { return 1 + starVal() * (S.stars + (extra || 0)); }
-    function saleMult() { return starMult() * (1 + D.TROPHY * trophies()) * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * boostMult(); }
+    function saleMult() { return starMult() * (1 + D.TROPHY * trophies()) * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.auto : 1) * (perks.lift ? D.PERK.lift : 1) * (perks.storage ? D.PERK.bins : 1) * Math.pow(D.PERK.hands, crewExtra()) * towerMult() * boostMult(); }
+    function towerMult() { return Math.pow(1 + D.TOWER.per, S.tower); }
 
     // Steady rate of one mine's chain, $ of ore a second before saleMult. all: count every part as running (as if it
     // had a manager); otherwise only parts with a manager (or everything with Auto-Run) count.
@@ -237,8 +264,9 @@
       var r = Math.min(sh, lift, yard);
       if (!stops) r = 0;
       var neck = !stops ? '' : r === sh ? 'shafts' : r === lift ? 'lift' : 'yard';
-      return { shafts: sh, lift: lift, yard: yard, rate: r, neck: neck };
+      return { shafts: sh, lift: lift, yard: yard, rate: r * echoMult(m), neck: neck };
     }
+    function echoMult(m) { var R = rule(m); return R.every ? 1 + (R.pays - 1) / R.every : 1; }   // Prism Deep's echo, on average
     function rateAll(all) { var r = 0; S.mines.forEach(function (M, m) { r += flowOf(m, all).rate; }); return r; }
 
     // ---------------------------------------------------------------- earning
@@ -328,6 +356,9 @@
     }
 
     // ---------------------------------------------------------------- the step
+    // A part's step is work: dt x its speed, spent phase by phase (*Move uses some and says what is left). So a part fast
+    // enough to finish several phases inside one step does, and twice the speed is twice the ore however fast it already goes.
+    var PHASES = 80;
     function stepShaft(m, i, dt) {
       var s = S.mines[m].shafts[i];
       if (s.tok < D.SHAFT.nuggetPerSec) s.tok = Math.min(D.SHAFT.nuggetPerSec, s.tok + D.SHAFT.nuggetPerSec * dt);
@@ -335,20 +366,24 @@
       if (s.cd > 0) s.cd = Math.max(0, s.cd - dt);
       if (s.burst > 0) s.burst = Math.max(0, s.burst - dt);
       if (slackTick(s, dt, m, 'shaft', i, -1, isAuto(s), s.mgr)) return;   // sitting down: everything waits
-      var sp = shaftSpd(s);
+      for (var u = dt * shaftSpd(s), n = 0; u > 0 && n < PHASES; n++) u = shaftMove(m, i, s, u);
+    }
+    function shaftMove(m, i, s, u) {
       if (s.ph === 'idle') {
-        if (s.bin < crateCap(m, i) && (isAuto(s) || s.q > 0)) { if (!isAuto(s)) s.q--; s.ph = 'go'; s.t = D.SHAFT.walk; }
-        return;
+        if (!(s.bin < crateCap(m, i) && (isAuto(s) || s.q > 0))) return 0;
+        if (!isAuto(s)) s.q--; s.ph = 'go'; s.t = D.SHAFT.walk;
       }
-      s.t -= dt * sp;
-      if (s.t > 0) return;
-      if (s.ph === 'go') { s.ph = 'dig'; s.t += D.SHAFT.dig; }
-      else if (s.ph === 'dig') { s.ph = 'back'; s.t += D.SHAFT.walk; s.load = rate(m, i, s.L) * TRIP; }
+      s.t -= u;
+      if (s.t > 0) return 0;
+      u = -s.t;
+      if (s.ph === 'go') { s.ph = 'dig'; s.t = D.SHAFT.dig; }
+      else if (s.ph === 'dig') { s.ph = 'back'; s.t = D.SHAFT.walk; s.load = rate(m, i, s.L) * TRIP; }
       else if (s.ph === 'back') {
         var put = Math.min(s.load, Math.max(0, crateCap(m, i) - s.bin));
         s.bin += put; S.stats.mined += put; s.load = 0; s.ph = 'idle'; s.t = 0;
         emit({ k: 'dump', m: m, i: i, amt: put });
       }
+      return u;
     }
     function nextStop(M, from) { for (var j = from; j < M.shafts.length; j++) if (M.shafts[j].bin > 0) return j + 1; return 0; }
     function stepLift(m, dt) {
@@ -358,17 +393,25 @@
       if (l.burst > 0) l.burst = Math.max(0, l.burst - dt);
       var auto = liftAuto(m);
       if (slackTick(l, dt, m, 'lift', 0, -1, auto, l.boss)) return;
-      var sp = liftSpd(m), v = sp / D.LIFT.row;
+      for (var u = dt * liftSpd(m), n = 0; u > 0 && n < PHASES; n++) u = liftMove(m, M, l, auto, u);
+    }
+    function liftMove(m, M, l, auto, u) {
       if (l.ph === 'idle') {
-        if (l.cargo > 0) { l.ph = 'unload'; l.t = D.LIFT.load; return; }
+        if (l.cargo > 0) { l.ph = 'unload'; l.t = D.LIFT.load; return u; }
         var st = nextStop(M, 0);
-        if (st && M.yard.pile < pileCap(m) && (auto || l.q > 0)) { if (!auto) l.q--; l.ph = 'down'; l.tgt = st; }
-        return;
+        if (!(st && M.yard.pile < pileCap(m) && (auto || l.q > 0))) return 0;
+        if (!auto) l.q--; l.ph = 'down'; l.tgt = st; return u;
       }
-      if (l.ph === 'down') { l.y = Math.min(l.tgt, l.y + v * dt); if (l.y >= l.tgt) { l.ph = 'load'; l.t = D.LIFT.load; l.stop = l.tgt; } return; }
-      if (l.ph === 'up') { l.y = Math.max(0, l.y - v * dt); if (l.y <= 0) { l.ph = 'unload'; l.t = D.LIFT.load; } return; }
-      l.t -= dt * sp;
-      if (l.t > 0) return;
+      if (l.ph === 'down' || l.ph === 'up') {
+        var way = Math.abs(l.tgt - l.y) * D.LIFT.row;
+        if (u < way) { l.y += (l.tgt > l.y ? 1 : -1) * u / D.LIFT.row; return 0; }
+        l.y = l.tgt; l.t = D.LIFT.load;
+        if (l.ph === 'down') { l.ph = 'load'; l.stop = l.tgt; } else l.ph = 'unload';
+        return u - way;
+      }
+      l.t -= u;
+      if (l.t > 0) return 0;
+      u = -l.t;
       if (l.ph === 'load') {
         var s = M.shafts[l.stop - 1], cap = liftCap(m);
         var take = s ? Math.min(s.bin, Math.max(0, cap - l.cargo)) : 0;
@@ -382,9 +425,10 @@
         var room = Math.max(0, pileCap(m) - M.yard.pile), put = Math.min(l.cargo, room);
         M.yard.pile += put; l.cargo -= put;
         if (put > 0) emit({ k: 'unload', m: m, amt: put });
-        if (l.cargo > 1e-12) { l.t = 0.1; }      // the pile is full: wait at the top
-        else { l.cargo = 0; l.ph = 'idle'; l.stop = 0; }
+        if (l.cargo > 1e-12) { l.t = 0.1; return 0; }      // the pile is full: wait at the top
+        l.cargo = 0; l.ph = 'idle'; l.stop = 0;
       }
+      return u;
     }
     function stepYard(m, dt) {
       var y = S.mines[m].yard;
@@ -393,23 +437,29 @@
       if (y.burst > 0) y.burst = Math.max(0, y.burst - dt);
       var auto = yardAuto(m);
       if (slackTick(y, dt, m, 'yard', 0, -1, auto, y.boss)) return;
+      for (var u = dt * yardSpd(m), n = 0; u > 0 && n < PHASES; n++) u = yardMove(m, y, auto, u);
+    }
+    function yardMove(m, y, auto, u) {
       if (y.ph === 'idle') {
-        if (y.pile > 0 && (auto || y.q > 0)) { if (!auto) y.q--; y.ph = 'load'; y.t = D.YARD.load; }
-        return;
+        if (!(y.pile > 0 && (auto || y.q > 0))) return 0;
+        if (!auto) y.q--; y.ph = 'load'; y.t = D.YARD.load;
       }
-      y.t -= dt * yardSpd(m);
-      if (y.t > 0) return;
+      y.t -= u;
+      if (y.t > 0) return 0;
+      u = -y.t;
       if (y.ph === 'load') {
         var cap = cartCap(m), take = Math.min(y.pile, cap); y.pile -= take; if (y.pile < 1e-9 * cap) { take += y.pile; y.pile = 0; }
         y.carry = take;
-        if (take > 0) { y.ph = 'go'; y.t += D.YARD.run; emit({ k: 'cart', m: m, amt: take }); } else { y.ph = 'idle'; y.t = 0; }
-      } else if (y.ph === 'go') { y.ph = 'sell'; y.t += D.YARD.load; }
+        if (take > 0) { y.ph = 'go'; y.t = D.YARD.run; emit({ k: 'cart', m: m, amt: take }); } else { y.ph = 'idle'; y.t = 0; }
+      } else if (y.ph === 'go') { y.ph = 'sell'; y.t = D.YARD.load; }
       else if (y.ph === 'sell') {
         var amt = y.carry; y.carry = 0; S.stats.sold += amt;
-        var got = earn(amt * saleMult(), m, 'sale');
-        emit({ k: 'sale', m: m, amt: amt, cash: got });
-        y.ph = 'back'; y.t += D.YARD.run;
+        var R = rule(m), echo = !!R.every && (y.ec = (y.ec || 0) + 1) % R.every === 0;
+        var got = earn(amt * saleMult() * (echo ? R.pays : 1), m, 'sale');
+        emit({ k: 'sale', m: m, amt: amt, cash: got, echo: echo });
+        y.ph = 'back'; y.t = D.YARD.run;
       } else if (y.ph === 'back') { y.ph = 'idle'; y.t = 0; }
+      return u;
     }
     function step(dt) {
       dt = dt || D.STEP;
@@ -441,7 +491,7 @@
       var got = 0;
       if (s.tok >= 1) {
         s.tok -= 1;
-        var v = Math.max(D.SHAFT.nuggetMin * MD(m).mult, rate(m, i, s.L) * D.SHAFT.nugget) * (1 + powL('arm'));
+        var v = Math.max(D.SHAFT.nuggetMin * MD(m).mult, rate(m, i, s.L) * D.SHAFT.nugget) * (rule(m).tap || 1) * (1 + powL('arm'));
         S.stats.nug += v;
         got = earn(v * saleMult(), m, 'nugget');
         emit({ k: 'nugget', m: m, i: i, cash: got });
@@ -488,7 +538,7 @@
       emit({ k: 'up', m: m, kind: kind, i: i, n: inf.n, L: d.L, ms: ms, cost: inf.cost });
       return inf.n;
     };
-    core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; return MD(m).mult * D.SHAFT.unlock0 * Math.pow(MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
+    core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; return MD(m).mult * D.SHAFT.unlock0 * Math.pow(S.oldRun && MD(m).oldG || MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
     core.build = function (m) {
       var c = core.buildCost(m); if (!c || S.cash < c) return false;
       S.cash -= c; S.mines[m].shafts.push(newShaft()); applyCrew(m);
@@ -505,8 +555,9 @@
       emit({ k: 'hire', m: m, kind: kind, i: i, cost: c });
       return true;
     };
-    // Hired hands: handMax() slots a shaft (D.HANDS.max, +1 for each Extra Hands pass), handCost(m, i) the next one.
-    core.handMax = function () { return D.HANDS.max + (perks.crew1 ? 1 : 0) + (perks.crew2 ? 1 : 0) + (perks.crew3 ? 1 : 0); };
+    // Hired hands: handMax() a shaft (D.HANDS.max), handCost(m, i) the next one; extraHands(m, i) the free ones from Extra Hands.
+    core.handMax = function () { return D.HANDS.max; };
+    core.extraHands = function (m, i) { var s = dept(m, 'shaft', i); return s ? extraHands(s) : 0; };
     core.handCost = function (m, i) { var s = dept(m, 'shaft', i); if (!s) return 0; return MD(m).mult * D.HANDS.c0 * Math.pow(D.SHAFT.PG, i) * Math.pow(D.HANDS.g, s.x); };
     core.handsMult = handsMult;
     core.hireHand = function (m, i) {
@@ -553,7 +604,17 @@
     core.setForeman = function (o) { o = o || {}; if (o.on != null) S.fore.on = !!o.on; if (MODES.indexOf(o.mode) >= 0) S.fore.mode = o.mode; foreT = 0; return S.fore; };
     core.setPlanner = function (on) { S.plan.on = !!on; return S.plan; };
 
-    core.mineCost = function (m) { return MD(m) ? MD(m).cost * dealMult() : 0; };
+    core.mineCost = function (m) { return MD(m) ? (S.oldRun && MD(m).old || MD(m).cost) * dealMult() : 0; };
+    // The Golden Headframe: the next floor's price (0 until every mine is open, or at the very top), and buying it.
+    core.towerOpen = function () { return S.tower > 0 || S.mines.every(function (M) { return M.open; }); };
+    core.towerCost = function () { return core.towerOpen() && S.tower < D.TOWER.max ? T.cost(D.TOWER.c0, D.TOWER.g, S.tower + 1) : 0; };
+    core.buyTower = function () {
+      var c = core.towerCost(); if (!c || S.cash < c) return false;
+      var g = core.goal(), r = g.kind === 'tower' ? core.goalReward(g) : 0;
+      S.cash += r - c; S.tower++; emit({ k: 'tower', L: S.tower, cost: c, cash: r });
+      return true;
+    };
+    core.towerMult = towerMult;
     core.openMine = function (m) {
       var M = S.mines[m]; if (!M || M.open) return false;
       if (m > 0 && !S.mines[m - 1].open) return false;
@@ -566,7 +627,9 @@
 
     // ---------------------------------------------------------------- prestige
     // Stars waiting to be cashed in: what everything earned so far is worth, less the Stars already held.
-    core.starsFor = function () { return Math.max(0, starsAt(S.starEarn) - S.stars); };
+    // what is left to earn before there are enough new Stars (D.STAR.min) to cash in
+    core.starNeed = function () { return Math.max(0, earnFor(S.stars - S.starOff + D.STAR.min) - S.starEarn); };
+    core.starsFor = function () { return Math.max(0, starsAt(S.starEarn) + S.starOff - S.stars); };
     core.canPrestige = function () { return core.starsFor() >= D.STAR.min; };
     // What the Stars are worth: the income multiplier now, and after cashing in (extra Stars).
     core.starMult = starMult; core.starVal = starVal;
@@ -574,14 +637,14 @@
     core.starReady = function () { return core.canPrestige() && core.starGainMult() >= D.STAR_READY; };
     // Run earnings at which the next Star is earned, and how far along this run is toward it (0..1).
     core.nextStar = function () {
-      var n = Math.max(S.stars, starsAt(S.starEarn)), lo = earnFor(n), hi = earnFor(n + 1);
+      var n = Math.max(S.stars - S.starOff, starsAt(S.starEarn)), lo = earnFor(n), hi = earnFor(n + 1);
       return { at: hi, left: Math.max(0, hi - S.starEarn), p: hi > lo ? Math.max(0, Math.min(1, (S.starEarn - lo) / (hi - lo))) : 0 };
     };
     core.headCash = function () { var l = powL('head'); return l ? D.POWERS.head.cash[l - 1] : 0; };
     core.prestige = function () {
       var gain = core.starsFor(); if (gain < D.STAR.min) return 0;
       var before = starMult();
-      S.stars += gain; S.cash = core.headCash(); S.runEarn = 0; S.cur = 0; S.stats.prest++;
+      S.stars += gain; S.cash = core.headCash(); S.runEarn = 0; S.cur = 0; S.oldRun = 0; S.stats.prest++;
       S.mines = D.MINES.map(function (_, m) { return newMine(m === 0); });
       applyCrew(0);
       emit({ k: 'prestige', gain: gain, from: before, to: starMult(), head: S.cash });
@@ -647,10 +710,13 @@
       return S.mines[0].shafts.filter(function (s) { return s.mgr; }).length >= 2;
     };
     // The goal shown now: one of D.GOALS, or past the list "Earn $X" (x10 each time).
+    // Once every shaft of every mine is built, or the first floor of the Golden Headframe is, its next floor is the goal (`at`: how
+    // full the bar is; buyTower pays the reward).
     core.goal = function () {
       if (S.goal < D.GOALS.length) return D.GOALS[S.goal];
+      var tc = core.towerCost(); if (tc && (S.tower > 0 || S.mines.every(function (M, m) { return M.shafts.length >= D.MINES[m].shafts; }))) return { id: 'tower' + S.tower, text: 'Headframe floor {n}: {c}', kind: 'tower', n: S.tower + 1, c: tc, at: Math.min(1, S.cash / tc), pay: 60, min: 0, endless: true };
       var k = S.goal - D.GOALS.length;
-      return { id: 'earn' + k, text: 'Earn {c} in all', kind: 'earn', n: 1e7 * Math.pow(10, k), pay: 60, min: 0, endless: true };
+      return { id: 'earn' + k, text: 'Earn {c} in all', kind: 'earn', n: earnGoal(k), pay: 60, min: 0, endless: true };
     };
     core.goalReward = function (g) { g = g || core.goal(); return Math.max(g.min * 1, rateAll(false) * saleMult() * g.pay); };   // one goal per check (below), so rewards can't chain
     function checkGoal() {
@@ -761,7 +827,8 @@
       emit({ k: 'boost', id: id, mult: mult, sec: seconds });
       return true;
     };
-    core.cashFor = function (seconds) { return Math.max(1, core.fullRate()) * pos(seconds); };
+    // running: only what runs by itself right now, without boosts (what an ad pays, tycoon-ads.js); else the whole chain
+    core.cashFor = function (seconds, running) { return Math.max(1, running ? core.idleRate() / boostMult() : core.fullRate()) * pos(seconds); };
     core.grant = function (cash, why) {
       cash = pos(cash); if (!cash) return 0;
       S.cash += cash; S.totalEarn += cash;            // not runEarn: bought cash never turns into stars
@@ -785,7 +852,7 @@
     return core;
   }
 
-  var MLCore = { create: create, sanitize: sanitize, fresh: fresh, TRIP: TRIP, starsAt: starsAt, earnFor: earnFor };
+  var MLCore = { create: create, sanitize: sanitize, fresh: fresh, TRIP: TRIP, starsAt: starsAt, oldStarsAt: oldStarsAt, earnFor: earnFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = MLCore;
   else root.MLCore = MLCore;
 })(typeof window !== 'undefined' ? window : globalThis);

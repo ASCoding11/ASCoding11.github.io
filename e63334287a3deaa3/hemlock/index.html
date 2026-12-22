@@ -20,8 +20,10 @@ window.HL_PREVIEW = true;
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<script src="/namefilter.js"></script> <!-- keeps rude words out of names: the box here, and everyone's in net.js -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
-<script src="js/es.js"></script> <!-- Hunger Trials's Spanish words -->
+<script src="js/es.js"></script> <!-- the game's Spanish words -->
+<!-- The game's display name, in one place: everything else on the page and in the scripts (HK.GAME_NAME) reads it from here -->
 <title>Hunger Trials</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -39,7 +41,7 @@ window.HL_PREVIEW = true;
    buttons, so the bars move to the top left and the belt sits above the controls. */
 :root{
   --ink:#f1ecdd; --ink-dim:rgba(241,236,221,.66); --bg:#11160f; --panel:rgba(16,21,14,.78); --line:rgba(241,236,221,.16);
-  --moss:#8fae5a; --ember:#e0863a; --blood:#c8392f; --hp:#c9443a; --st:#d8c04a; --hu:#d98a3a; --re:#7f95d8; --paper:#e9dfc3; --paper-ink:#3a2f22;
+  --moss:#8fae5a; --ember:#e0863a; --hp:#c9443a; --st:#d8c04a; --hu:#d98a3a; --re:#7f95d8; --paper:#e9dfc3; --paper-ink:#3a2f22;
   --f-big:'Cinzel','Trajan Pro',Georgia,serif; --f-hud:'Barlow Condensed','Arial Narrow',system-ui,sans-serif; --f-hand:'Caveat','Segoe Print',cursive;
   color-scheme:dark;
 }
@@ -52,14 +54,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;font-size:17px;letter-spacing:.02em}
 #hud .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(3px)}
+/* (a dark band behind the compass, the clock and the lines under it, fading out at the sides, so they read over sky and leaves) */
+#top:before{content:"";position:absolute;z-index:-1;inset:-6px -26px -8px;border-radius:14px;background:rgba(10,14,9,.62);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 #top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(440px,56vw);text-align:center}
 #compass{position:relative;height:26px;overflow:hidden;border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
-#compass span{position:absolute;top:2px;transform:translateX(-50%);font-weight:700;font-size:16px;color:var(--ink-dim);text-shadow:0 1px 2px #000}
+#compass span{position:absolute;top:2px;transform:translateX(-50%);font-weight:700;font-size:16px;color:rgba(241,236,221,.82);text-shadow:0 1px 2px #000}
 #compass span.cd{color:var(--ink);font-size:18px}
 #compass span.mk{color:var(--ember);font-size:13px;top:5px}
 #compass span.zn{color:#bfe0ee}
 #compass:after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:8px;background:var(--ink);transform:translateX(-50%)}
-#clock{margin-top:5px;font-weight:600;text-shadow:0 1px 3px #000;color:var(--ink-dim);text-transform:uppercase;font-size:15px;letter-spacing:.12em}
+#clock{margin-top:5px;font-weight:600;text-shadow:0 1px 3px #000;color:rgba(241,236,221,.9);text-transform:uppercase;font-size:15px;letter-spacing:.12em}
 #zoneLine{font-weight:700;text-shadow:0 1px 3px #000;font-size:17px}
 #zoneLine.bad{color:#ff8a78}
 #hazLine{font-weight:700;text-shadow:0 1px 3px #000;font-size:16px;color:#ffc98a;min-height:0}
@@ -117,6 +121,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .slot small{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:12px;color:var(--ink-dim);white-space:nowrap}
 #ammo{padding:0 10px;height:40px;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
 #big{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;font:800 64px/1.05 var(--f-big);text-shadow:0 4px 18px #000;letter-spacing:.06em;white-space:nowrap}
+body.paused #big{visibility:hidden}      /* it would show through the pause screen; still there underneath for when you go back */
 #big .az{font-size:.6em;color:#ffd9a0}#big .az.gift{color:#ffd36b}
 #big small{display:block;font:600 20px var(--f-hud);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px;white-space:normal}
 #tag{position:absolute;transform:translate(-50%,-100%);font-weight:700;font-size:15px;text-shadow:0 1px 3px #000;white-space:nowrap}
@@ -127,6 +132,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #sleep div{font:600 22px var(--f-hud);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
 #sleep b{display:block;font:800 40px var(--f-big);color:var(--ink);margin-bottom:6px;letter-spacing:.1em}
 
+a.btn{display:inline-block;color:inherit;text-decoration:none}
 /* ---------- logbook (slides up bottom right, like a phone) ---------- */
 #logbook{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:292px;padding:14px 16px 10px;background:var(--paper);color:var(--paper-ink);border-radius:6px 10px 10px 6px;
   box-shadow:-6px 0 0 #6b4a2c,0 14px 40px rgba(0,0,0,.6);font-family:var(--f-hand);font-size:21px;line-height:1.12;pointer-events:auto;transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s;z-index:6}
@@ -138,7 +144,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #logbook .v{font-size:19px}
 #logbook .v.ok{color:#2f6b2a}#logbook .v.no{color:#a3231c;font-weight:700}#logbook .v.ill{color:#9a5a12;font-weight:700}
 #logbook p{margin:5px 0}
-#logbook{display:flex;flex-direction:column;max-height:calc(100% - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#logbook{display:flex;flex-direction:column;max-height:calc(100% - 100px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 #logbook .pg{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #logbook nav{flex:none}
 #logbook nav{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:600 13px var(--f-hud);letter-spacing:.1em;text-transform:uppercase}
@@ -147,7 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- map ---------- */
 #map{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(6px);z-index:7;text-align:center;pointer-events:auto}
 #map canvas{display:block;width:min(64vh,82vw,460px);height:min(64vh,82vw,460px);border-radius:4px}
-#map p{margin:8px 0 0;font-size:15px;color:var(--ink-dim)}
+#map p{margin:8px 0 0;width:0;min-width:100%;font-size:15px;color:var(--ink-dim)}      /* (no wider than the map) */
 /* ---------- backpack ---------- */
 #pack{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(6px);z-index:7;width:min(420px,94vw)}
 #pack h3{margin:0 0 10px;font:800 16px var(--f-big);letter-spacing:.18em;text-transform:uppercase}
@@ -201,6 +207,7 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
 .look .ar:hover{background:rgba(143,174,90,.3)}
 .look .sws{display:flex;flex-wrap:wrap;gap:6px}
 .look .sw{width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+body.touch .look .sw{width:32px;height:32px}
 .look .sw.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .look button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 #lookBox{position:relative}
@@ -228,6 +235,7 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
   .look{gap:1px 12px;margin:2px 0 6px}
   .look .ar{height:25px}
   .look .sw{width:22px;height:22px}
+  body.touch .look .sw{width:30px;height:30px}
   #lookBox .note{display:none}
 }
 .set input[type=range]{width:150px}
@@ -256,7 +264,7 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
 #watch li i u{display:block;height:100%;background:var(--hp)}
 #watch li.on{background:rgba(143,174,90,.26);box-shadow:inset 0 0 0 1px rgba(143,174,90,.65)}
 #watch p{margin:5px 4px 0;font-size:13px;color:var(--ink-dim)}
-body.watching #vitals,body.watching #belt,body.watching #status,body.touch.watching #msgs,body.watching #stick,body.watching #touch .tb,body.watching #tMore{display:none}
+body.watching #vitals,body.watching #belt,body.watching #status,body.touch.watching #msgs,body.watching #stick,body.watching #touch .tb:not(#tMenu),body.watching #tMore{display:none}
 body.touch #watch{width:min(230px,60vw);font-size:15px;max-height:calc(100% - 28px);overflow:auto}
 body.touch.banner #watch{opacity:.2}      /* an arena banner in the middle reads through it */
 body.touch #watch li{padding:4px 6px 6px}
@@ -274,6 +282,8 @@ body.touch #watch li{padding:4px 6px 6px}
 #tRun{left:calc(max(18px,env(safe-area-inset-left,0px)) + 142px);bottom:calc(24px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
 #tCr{left:calc(max(18px,env(safe-area-inset-left,0px)) + 142px);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
 #tMore{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(124px + env(safe-area-inset-top,0px));display:grid;gap:6px;pointer-events:auto}
+/* Menu (pause, settings, leave): beside the bars, and the one button that stays while you are watching */
+#tMenu{left:calc(max(16px,env(safe-area-inset-left,0px)) + 140px);top:calc(10px + env(safe-area-inset-top,0px));width:46px;height:46px;font-size:11px}
 #tMore .tb{position:static;width:46px;height:46px;font-size:11px}
 body.touch #vitals{bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));width:132px;padding:6px 8px;gap:4px}
 body.touch .bar{grid-template-columns:14px 1fr;gap:5px}
@@ -298,12 +308,17 @@ body.touch #feed{display:none}
 @media (orientation:landscape){
   /* sideways: the extra buttons run along the top, under the counts, so the corners stay clear */
   #tMore{grid-auto-flow:column;top:calc(86px + env(safe-area-inset-top,0px))}
+  body.watching #tMenu{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:calc(72px + env(safe-area-inset-top,0px))}      /* the list has the left corner */
   /* sideways phone: the button row owns the top right, so messages stack on the left under the status chips */
   body.touch #msgs{top:calc(124px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));transform:none;align-items:flex-start;width:min(300px,34vw)}
   body.touch #msgs div{text-align:left;font-size:14px}
   body.touch #top{width:min(196px,24vw)}
   body.touch #hazLine{font-size:14px}
   body.touch #logbook{top:calc(8px + env(safe-area-inset-top,0px));font-size:18px;padding:8px 14px 6px;max-height:calc(100% - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+@media (orientation:landscape) and (max-height:350px){
+  #tMore{right:calc(max(16px,env(safe-area-inset-right,0px)) + 84px)}      /* a very short screen: Jump reaches up to this row, so it steps to the left of it */
+  body #big{top:42%}      /* (and the words across the middle start under it) */
 }
 @media (orientation:portrait){
   /* upright: bars and counts across the top, compass under them; belt above the stick and buttons */
@@ -315,6 +330,7 @@ body.touch #feed{display:none}
   #tRun{left:max(18px,env(safe-area-inset-left,0px));bottom:calc(164px + env(safe-area-inset-bottom,0px))}
   #tCr{left:calc(max(18px,env(safe-area-inset-left,0px)) + 60px);bottom:calc(164px + env(safe-area-inset-bottom,0px))}
   #tMore{top:calc(176px + env(safe-area-inset-top,0px))}
+  #tMenu{left:max(14px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px))}
   /* upright and watching: the list sits on the right under the clock (the one you follow is drawn left of centre, low
      down), and with the controls gone the prompt drops to the bottom */
   body.touch #watch{top:calc(178px + env(safe-area-inset-top,0px));left:auto;right:max(12px,env(safe-area-inset-right,0px));width:min(200px,52vw);max-height:calc(100% - 200px)}
@@ -344,7 +360,7 @@ body.touch #feed{display:none}
 @media (prefers-reduced-motion:reduce){ #logbook{transition:none} #sleep{transition:none} #hazLine.bad{animation:none} }
 </style>
 
-<canvas id="gl" tabindex="0" aria-label="Hunger Trials game view"></canvas>
+<canvas id="gl" tabindex="0" aria-label="Game view"></canvas>
 <div id="vig"></div><div id="fogv"></div>
 <div id="sleep"><div><b>Asleep</b><span id="sleepT" data-noi18n>Resting…</span></div></div>
 
@@ -381,7 +397,7 @@ body.touch #feed{display:none}
   <div class="acts"><button class="btn" id="packUse">Use</button><button class="btn" id="packDrop">Drop</button><button class="btn" id="packClose">Close</button></div>
 </div>
 
-<div id="map" hidden><canvas id="mapCv" width="460" height="460" aria-label="Map of the arena"></canvas><p id="mapNote">White ring: the fog wall now. Dashed: where it will stop next. Coloured patches: what the arena has let loose.</p></div>
+<div id="map" hidden><canvas id="mapCv" width="460" height="460" aria-label="Map of the forest"></canvas><p id="mapNote">White ring: the fog wall now. Dashed: where it will stop next. Coloured patches: dangers right now.</p></div>
 
 <div id="touch" hidden>
   <div id="look"></div>
@@ -392,6 +408,7 @@ body.touch #feed{display:none}
   <div class="tb" id="tBlk" data-no-ad-refresh>Block</div>
   <div class="tb" id="tJmp" data-no-ad-refresh>Jump</div>
   <div class="tb" id="tUse" data-no-ad-refresh>Use</div>
+  <div class="tb" id="tMenu" data-no-ad-refresh>Menu</div>
   <div id="tMore">
     <div class="tb" id="tPack" data-no-ad-refresh>Pack</div>
     <div class="tb" id="tLog" data-no-ad-refresh>Log</div>
@@ -404,8 +421,8 @@ body.touch #feed{display:none}
 
 <div id="menu" class="screen" hidden>
   <div class="card">
-    <h1>Hunger Trials</h1>
-    <p class="tagline">Twelve walk into the forest. One walks out.</p>
+    <h1 data-game data-noi18n></h1>
+    <p class="tagline">Find a weapon. Find cover. Be the last one standing.</p>
     <div class="field"><label for="name">Your name</label><input type="text" id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Contender"></div>
     <div class="rowb"><button class="btn go" id="btnSolo">Play solo against bots</button></div>
     <div class="set diff"><label for="sDiff">Bots</label><select id="sDiff"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></div>
@@ -420,24 +437,25 @@ body.touch #feed{display:none}
     </details>
     <details><summary>How to play</summary>
       <p class="note">Everyone starts on a stone around the ring with nothing in their hands. Weapons and supplies lie in the middle and all over the forest. Last one standing wins. A blade only hurts what it actually passes through, so aim your cuts, raise your guard when a swing is coming (raise it at the last moment and you parry), and watch your stamina.</p>
-      <p class="note">The arena does not leave you alone. Storms, scalding vents, wildfire, crows, a hunting pack, a gale and a stampede are let loose as the match goes on, and if you stay put too long they come looking for you. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.</p>
+      <p class="note">The forest is as dangerous as the others in it. Storms, scalding vents, wildfires, crows, a hunting pack, a gale, a stampede and a flash flood break out as the match goes on, more often near anyone who stays in one place for long. Each is announced and shown on the map, and each can put you out: the logbook says how to get through them.</p>
       <div class="keys" id="keysList"></div>
     </details>
-    <details><summary>Settings</summary>
+    <div id="setMenu">
+    <details id="setBox"><summary>Settings</summary>
       <div class="set">
         <label for="sSens">Look speed</label><input type="range" id="sSens" min="0.3" max="2.5" step="0.05">
         <label for="sVol">Sound</label><input type="range" id="sVol" min="0" max="1" step="0.05">
         <label for="sShake">Screen shake</label><input type="range" id="sShake" min="0" max="1" step="0.05">
         <label for="sFlash">Flash when hit</label><input type="checkbox" id="sFlash">
         <label for="sAssist">Turn to face the nearest foe when you swing</label><input type="checkbox" id="sAssist">
-        <label for="sBlood">Blood</label><input type="checkbox" id="sBlood">
         <label for="sInv">Invert look up and down</label><input type="checkbox" id="sInv">
         <label for="sQual">Graphics</label><select id="sQual"><option value="auto">Auto</option><option value="low">Fast</option><option value="medium">Balanced</option><option value="high">Pretty</option></select>
       </div>
       <p class="note" id="sQualNote" hidden>Auto has put the graphics on Fast, because the game was running slowly here.</p>
     </details>
-    <p class="note" id="draftNote">Early version. Tell us what feels wrong.</p>
-    <div class="rowb lang"><div data-lang-toggle></div></div>
+    </div>
+    <p class="note" id="draftNote" hidden></p>
+    <div class="rowb lang"><div data-lang-toggle></div><a class="btn" id="btnSite" href="/e63334287a3deaa3/">Back to the Back Room</a></div>
   </div>
 </div>
 
@@ -467,11 +485,13 @@ body.touch #feed{display:none}
     <h2>Paused</h2>
     <p class="note" id="pauseNote">The forest does not wait online: only solo matches pause.</p>
     <div class="rowb" style="justify-content:center"><button class="btn go" id="btnResume">Back to the forest</button><button class="btn" id="btnQuit">Leave the match</button></div>
+    <div id="setPause" style="text-align:left"></div>
     <div class="rowb lang" style="justify-content:center"><div data-lang-toggle></div></div>
   </div>
 </div>
 
-<div id="loading">Hunger Trials<small id="loadT">Growing the forest…</small></div>
+<div id="loading"><div><span data-game data-noi18n></span><small id="loadT">Growing the forest…</small></div></div>
+<script>document.querySelectorAll('[data-game]').forEach(function (e) { e.textContent = document.title; });</script>
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>

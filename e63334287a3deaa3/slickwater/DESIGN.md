@@ -164,9 +164,26 @@ and shut a gate at run time.
 | Gull Lookout | (7, 8), whole | a villa round a court, a walled garden with hedges, a front gate and a gap at the back |
 | Harbor Patrol Depot | (8, 5), whole | the depot, a fenced impound yard with containers, a locked side gate, the evidence cage |
 
+### The figures (people.js)
+
+`SW.people` draws the player and the people in jobs with the shared `../modelkit.js`: one skinned mesh and one draw call
+each, in the city's flat-shaded `SW.R.vc`. About 6,500 to 7,400 triangles (9,600 at most in an outfit and
+a hat), 3,000 for guards and patrols and for everyone on Low (5,400 at most dressed). `model(spec)` makes a shape (clothes, colours, build, `draw(S)` for markings and solid
+pieces, `hat`), `rig(model)` gives it joints, `walk` and `still` fill in a pose, `show` puts it on and `stride` puts it on
+with the feet on the real ground; the top of the file explains each. Only looks live here: where a figure stands and when it steps are player.js's and actors.js's. The people on
+the street (peds.js) are still their own instanced boxes, which cost far less for a crowd. A driver is never drawn.
+
+**Feet.** `stride` takes the body, arms and head from modelkit's cycle but works the legs out from where the feet are. A
+foot that is down keeps its place in the world while the body passes over it, rolls up on to the toe, then swings to where
+the next step lands, so it does not slide when speed, stride length or direction changes. Its timing is the phase and stride
+length player.js and actors.js already had (0 is the left foot down, pi the right, when `step` is emitted), and nothing
+reads the feet back. Standing still, a foot left out of place takes one small step to it. Feet stand on the ground as it is
+drawn: 4 cm up on pavements and lots, 15 cm on the kerb's lip. The numbers are in `SW.people.gait`; `tests/player-check.js`
+fails if a foot that is down travels 5 cm or more in a step (it measures the drawn sole, with `tests/feet.js`).
+
 ### People who are part of a job (actors.js)
 
-`SW.actors.add({ x, z, yaw, look })` makes a standing person (5 meshes or fewer, a collision circle, turns to face the
+`SW.actors.add({ x, z, yaw, look })` makes a standing person (one mesh, a collision circle, turns to face the
 player within 7 m). `thing(kind, x, y, z)` is something to carry off; `setGate(shut)` is the depot's side gate. `look` names a set of palette keys (`odell`, `nell`, `guard`, `patrol`, `dov`, `fenn`).
 `SW.actors.remove(a)`. Odell waits at Pier 4 until Borrowed Time is done, then at his garage; Nell is at the diner.
 
@@ -228,11 +245,14 @@ The marked car stays marked until it is out of reach; parked ones are preferred.
 
 Stop in the teal bay on Odell's forecourt (after Borrowed Time). It mends the player's own car and opens the garage.
 **An item is worn by slot and number.** Slots: `paint`, `wheels`, `horn`, `car`. Cash items are numbers 1 to 99,
-listed in garage.js. The shop's cosmetic items (`shop/catalog/slickwater.js`) are to be numbers 101 and up in the same
-slots, through the same calls, by a later change; nothing here takes emeralds or real money.
+listed in garage.js; nothing here takes emeralds or real money. Numbers 101 and up are the Locker's looks (`locker.js`, on
+`../lockerkit.js`), added and granted through the same calls, with a hidden `livery` slot. They are saved and worn here but
+listed only in the Locker; the paint or horn picked last, there or here, is the one on the car. `locker.js` is not part of the
+simulation: nothing but `SW.Locker.dress`, `instead`, `isOpen` and `won` may be called from the game, each guarded, and no
+rule may read what is worn. Its key is `slickwater:locker`.
 
 `SW.garage.{ slots, addSlot({ id, name, apply(veh, item) }), add(slot, { n, name, cost, ... }), items(slot), item(slot, n),
-owned(slot, n), grant(slot, n), buy(slot, n), wear(slot, n), worn(slot), apply(veh), bring(x, z, yaw), own }`.
+owned(slot, n), grant(slot, n), drop(slot, n), buy(slot, n), wear(slot, n), worn(slot), apply(veh), bring(x, z, yaw), own }`.
 Event `garage:worn (slot, n, item)`. Slot 0 worn = as it left the factory. `own` is the player's own car in the world or null; it is never cleared away as
 traffic, and it is back in its bay at the pier or the garage after a new start, being caught or being knocked out.
 What is worn shows on the player's own car only. Prices: paint 150 to 600, wheels 150 to 500, horns 100 to 400, cars 900 to
@@ -324,6 +344,6 @@ Low setting) keeps the flat Lambert look with no shadows; only the sky dome is a
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `hud` and `audio`. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `hud`, `audio` and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

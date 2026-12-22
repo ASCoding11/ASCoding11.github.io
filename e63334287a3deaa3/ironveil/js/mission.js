@@ -51,20 +51,28 @@
     if (def.exitWhen ? def.exitWhen(M) : M.done >= L.targets.filter((t) => !t.optional).length) exitOn = true;
     setObjective(); MO.level.relight();
     MO.input.reset(); MO.R.hideWeapon = false; P.shots = P.hits = 0;
+    if (fromCp) keep();      // (the retry and the time spent are kept too)
   };
   M.intro = () => { const def = D(); M.state = 'intro'; introT = 4.2; document.getElementById('i-a').textContent = T(def.title); document.getElementById('i-b').textContent = T(def.stamp);
     const s = document.getElementById('intro'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); MO.audio.play('mission_start', { vol: 0.8 }); MO.audio.setRain(1); MO.audio.setMusic(true);
     if (def.intro) def.intro(M); };
 
   /* a checkpoint: what is done so far, where to come back in, and the mission's own state */
-  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; };      // (a moment later the HUD says so)
+  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; keep(); };      // (a moment later the HUD says so)
+  /* the last checkpoint is also kept in the save (`cp`), so a reload, a closed lid or Quit does not lose the mission: the
+     title then offers Continue. One is kept, whichever mission it is from; the next one made replaces it, and finishing
+     that mission or resetting the story clears it. saved(): it, if it is for this mission and in one piece; resume():
+     take it up again (main.js then begins from it). A mission's own state `st` must stay plain numbers, words and flags */
+  function keep() { if (MO.mp || !cp) return; MO.save.cp = { id: D().id, ids: cp.ids, pos: cp.pos, st: cp.st, time: Math.round(M.time * 10) / 10, retries: M.retries, vet: M.vet ? 1 : 0 }; MO.store(); }
+  M.saved = () => { const c = MO.save.cp, n = Number.isFinite, p = c && c.pos; return !MO.mp && c && c.id === D().id && Array.isArray(c.ids) && p && n(p.x) && n(p.z) && n(p.yaw) && (p.y === undefined || n(p.y)) && c.st && typeof c.st === 'object' ? c : null; };
+  M.resume = () => { const c = M.saved(); if (!c) return false; cp = { ids: c.ids.slice(), pos: Object.assign({}, c.pos), st: Object.assign({}, c.st) }; M.time = Math.max(0, +c.time || 0); M.retries = Math.max(0, +c.retries || 0) - 1; M.vet = !!c.vet; return true; };      // (one less: begin counts coming back in as a retry, and this is not one)
   /* a target is dealt with: count it, make a checkpoint, tell the mission */
   function finish(t) {
     const def = D(); t.k.blow(false); t.destroyed = true;
     if (t.optional) M.opt++; else M.done++;
     M.checkpoint(t.cp || { x: t.x + (t.x > 0 ? -9 : 9), z: t.z + 1, yaw: 0 });
     if (def.onBlow) def.onBlow(M, t, st);
-    if (cp) cp.st = Object.assign({}, st);
+    if (cp) { cp.st = Object.assign({}, st); keep(); }
     setObjective();
   }
   function blow(t) {
@@ -107,7 +115,7 @@
     if (M.state === 'done') return; M.state = 'done'; const P = MO.player, def = D(), acc = P.shots ? P.hits / P.shots : 0, par = def.par || [300, 450];
     const pts = (M.time < par[0] ? 2 : M.time < par[1] ? 1 : 0) + (acc >= 0.45 ? 2 : acc >= 0.28 ? 1 : 0) + (M.retries === 0 ? 1 : 0);
     const grade = ['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][pts];
-    const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); if (M.vet) sv.vet = 1; sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; delete MO.save.last; MO.store();      // (finished: next time, open on the next one not yet beaten)
+    const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); if (M.vet) sv.vet = 1; sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; delete MO.save.last; if (MO.save.cp && MO.save.cp.id === def.id) delete MO.save.cp; MO.store();      // (finished: next time, open on the next one not yet beaten)
     const $ = (id) => document.getElementById(id), mm = Math.floor(M.time / 60), ss = Math.floor(M.time % 60);
     $('g-line').textContent = T(def.doneLine); $('g-grade').textContent = T(grade); $('g-l1').textContent = T('Time'); $('g-time').textContent = mm + ':' + (ss < 10 ? '0' : '') + ss; $('g-l2').textContent = T('Accuracy'); $('g-acc').textContent = Math.round(acc * 100) + '%';
     $('g-l3').textContent = T('Enemies down'); $('g-kills').textContent = MO.enemies.kills; $('g-l4').textContent = T('Retries'); $('g-tries').textContent = M.retries;
@@ -116,6 +124,7 @@
   };
   MO.on('dead', () => { if (MO.mp || (M.state !== 'play' && M.state !== 'intro')) return;      // (Versus has its own: you come back in a few seconds, mp.js)
     M.state = 'dead'; MO.audio.play('mission_fail', { vol: 0.8 }); MO.audio.setIntensity(0);
+    document.getElementById('d-head').textContent = T(failLine ? 'Mission failed' : 'Killed in action');      // (Marcel shot, or the clock run out: nobody killed you)
     const def = D(); document.getElementById('d-line').textContent = failLine ? T(failLine) + ' ' : '';
     document.getElementById('d-line').textContent += cp ? T(def.cpLine) : T(def.startLine); setTimeout(() => { if (M.state === 'dead') MO.emit('state', 'dead'); }, 1500); });      // (only if you are still down: never put the death screen over a mission that has started again)
   M.hasCp = () => !!cp;

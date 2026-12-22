@@ -34,7 +34,8 @@
      on the graphics card at start-up (LENS_BAKE: r smear, g droplets, b streaks, a grain; it tiles), so the final pass
      reads it three to five times, and only where the frame lets blood reach. The amounts are player.js's (uBl: how far
      in 0 to 1, how wet, blood or dirt, the screen's aspect; uSp: the last four splashes, x and y in screen heights from
-     the middle, size, strength). */
+     the middle, size, strength). lensMid holds all of it off the middle of the picture, a shape as tall or as wide as the
+     screen, so you can always see what you are aiming at (tests/play.js, lens). */
   const LENS_BAKE = `
     float h21(vec2 p){ p = fract(p * vec2(233.34, 851.73)); p += dot(p, p + 23.45); return fract(p.x * p.y); }
     float vn(vec2 p, vec2 per){ vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
@@ -52,6 +53,7 @@
   const LENS = `
     float lensCov(vec2 q, vec4 n, float k){ vec2 e = abs(q) / vec2(0.5 * uBl.w, 0.5); float s = pow(pow(e.x, 6.0) + pow(e.y, 6.0), 1.0 / 6.0);      // the frame: 1 on it, more in the corners, 0 in the middle
       return s * 1.1 + (n.r - 0.5) * 0.9 - mix(1.5, 0.6, k); }                                                 // > 0: smeared over
+    float lensMid(vec2 q){ return 1.6 * (1.0 - smoothstep(0.55, 0.88, length(q / vec2(0.5 * uBl.w, 0.5)))); }
     vec3 lens(vec3 t, vec2 uv){
       float A = uBl.w, k = uBl.x, wet = uBl.y; vec2 q = vec2((uv.x - 0.5) * A, uv.y - 0.5);               // centred, in screen heights
       float spl = 0.0;
@@ -59,8 +61,8 @@
       float e6 = lensCov(q, vec4(0.5), 1.0) + 0.6; if (e6 < 0.12 && spl <= 0.0) return t;                    // (the middle: nothing reaches it)
       vec2 tc = q * 0.58 + vec2(0.37, 0.61); vec4 n = texture2D(tBl, tc);
       float spk = texture2D(tBl, vec2(atan(q.y, q.x) * 0.4775 + 0.5, length(q) * 0.9)).b;                // flicks: the streak channel turned round the middle, so they point inward; they thin out toward it
-      float c = lensCov(q, n, k) + max(0.0, spk - 0.55) * (0.18 + 0.3 * k) * smoothstep(0.25, 0.8, e6 / 1.1), cs = spl * 1.4 - 0.35 + (n.r - 0.5) * 0.7 + max(0.0, spk - 0.52) * 0.5 * spl; c = max(c, cs);
-      float L = 0.03 + 0.13 * k, cu = lensCov(q + vec2(0.0, L), texture2D(tBl, tc + vec2(0.0, L * 0.58)), k);     // what is above: runs hang below the smear
+      float c = lensCov(q, n, k) + max(0.0, spk - 0.55) * (0.18 + 0.3 * k) * smoothstep(0.25, 0.8, e6 / 1.1), cs = spl * 1.4 - 0.35 + (n.r - 0.5) * 0.7 + max(0.0, spk - 0.52) * 0.5 * spl; c = max(c, cs) - lensMid(q);
+      float L = 0.03 + 0.13 * k, cu = lensCov(q + vec2(0.0, L), texture2D(tBl, tc + vec2(0.0, L * 0.58)), k) - lensMid(q);     // what is above: runs hang below the smear
       float run = smoothstep(0.62, 0.8, n.b) * step(0.0, cu) * smoothstep(-0.5, -0.02, c);
       float band = smoothstep(-0.42, -0.06, c) * (1.0 - smoothstep(-0.02, 0.0, c)), drop = n.g * band * smoothstep(0.05, 0.25, k);    // spatter beyond the front
       float cov = max(max(smoothstep(0.0, 0.05, c), run * 0.9), drop * 0.9); if (cov < 0.004) return t;

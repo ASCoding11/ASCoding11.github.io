@@ -39,10 +39,10 @@
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: true, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, diff: 'regular',
     shake: calm ? 'off' : 'full', flash: calm, music: 0.8, bright: 1, vibe: true, hints: true };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes)
-  const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {}, hintsSeen: {}, seen: {} };      // seen: the missions whose opening film has played (cine.js); hintsSeen: control hints already learnt (hud.js); last: the mission to open on next time (missions.js)
+  const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {}, hintsSeen: {}, seen: {} };      // seen: the missions whose opening film has played (cine.js); hintsSeen: control hints already learnt (hud.js); last: the mission to open on next time (missions.js); cp: the last checkpoint reached (mission.js, since 22 December 2026)
   try {
     const j = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (j && j.v === 2) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.hintsSeen = j.hintsSeen || {}; if (j.seen && typeof j.seen === 'object') S.seen = j.seen; if (typeof j.last === 'string') S.last = j.last; }
+    if (j && j.v === 2) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.hintsSeen = j.hintsSeen || {}; if (j.seen && typeof j.seen === 'object') S.seen = j.seen; if (typeof j.last === 'string') S.last = j.last; if (j.cp && typeof j.cp === 'object') S.cp = j.cp; }
     else if (j && j.settings) {            // v1 (the old game): keep the options that still mean the same thing
       if (typeof j.settings.sens === 'number') S.settings.sens = MO.clamp(j.settings.sens, 0.2, 3);
       if (typeof j.settings.blood === 'boolean') S.settings.blood = j.settings.blood;

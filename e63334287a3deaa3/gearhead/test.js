@@ -258,40 +258,56 @@ test('offline: capped at 3 hours', () => {
 });
 
 // ---------- prestige
-test('prestige: Founder Points from this company\'s earnings, collection kept', () => {
+test('prestige: Founder Points from everything earned, collection kept', () => {
   const c = mk(); buildAll(c, 'show'); c.S.cash = 1e6; c.buyCar('vela');
   assert.strictEqual(c.prestige().ok, false, 'needs $1M earned');
-  c.S.cycle = 4e6; c.S.life = 5e6;
-  const g = c.prestigeGain(); assert.strictEqual(g, 14, '10 x the fourth root of ($4M / $1M)');
+  c.S.cycle = 31e6; c.S.life = 32e6;
+  const g = c.prestigeGain(); assert.strictEqual(g, 20, '10 x the fifth root of ($32M / $1M)');
   const r = c.prestige();
-  assert.ok(r.ok); assert.strictEqual(c.S.fp, 14); assert.strictEqual(c.S.fpAll, 14);
+  assert.ok(r.ok); assert.strictEqual(c.S.fp, 20); assert.strictEqual(c.S.fpAll, 20);
   assert.ok(c.S.cars.some(x => x.id === 'vela'), 'cars kept'); assert.strictEqual(c.S.cash, 0);
-  assert.deepStrictEqual(c.S.built, {}); assert.strictEqual(c.S.cycle, 0); assert.strictEqual(c.S.life, 5e6);
+  assert.deepStrictEqual(c.S.built, {}); assert.strictEqual(c.S.cycle, 0); assert.strictEqual(c.S.life, 32e6);
   assert.strictEqual(c.S.stats.prestige, 1);
-  assert.strictEqual(c.founderBuy('service').ok, true); assert.strictEqual(c.S.fp, 11);
-  assert.strictEqual(c.S.fpAll, 14, 'spending points does not lower the bonus');
-  near(c.payMult(false), 1.15 * (1 + D.LEGACY * 14));
+  assert.strictEqual(c.founderBuy('service').ok, true); assert.strictEqual(c.S.fp, 17);
+  assert.strictEqual(c.S.fpAll, 20, 'spending points does not lower the bonus');
+  near(c.payMult(false), 1.15 * (1 + D.LEGACY * 20));
 });
-test('prestige: points grow with the fourth root of the company\'s earnings', () => {
-  const c = mk(), at = v => { c.S.cycle = v; return c.prestigeGain(); };
+test('prestige: points grow with the fifth root of everything earned, so a company adds points only by going past the ones before it', () => {
+  const c = mk(), at = v => { c.S.life = v; return c.prestigeGain(); };
   assert.strictEqual(at(999999), 9); assert.strictEqual(c.prestige().ok, false);
-  assert.deepStrictEqual([1e6, 1e10, 1e14, 1e18].map(at), [10, 100, 1000, 10000]);
-  assert.ok(at(16e6) === 20 && at(81e6) === 30, 'twice the points takes 16 times the money');
+  assert.deepStrictEqual([1e6, 1e11, 1e16, 1e21].map(at), [10, 100, 1000, 10000]);
+  c.S.life = 1e11; near(c.foundNeed(), 0); assert.ok(c.prestige().ok); assert.strictEqual(c.S.fpAll, 100); assert.strictEqual(c.prestigeGain(), 0, 'nothing for founding again at once');
+  near(c.foundNeed(), 1e6 * Math.pow(11, 5) - 1e11); assert.strictEqual(c.prestige().ok, false);
+  c.S.life += c.foundNeed() * 1.0001; assert.strictEqual(c.prestigeGain(), D.FOUND_MIN); assert.ok(c.prestige().ok);
 });
 test('prestige: every Founder Point ever earned adds D.LEGACY to all income, for good', () => {
-  const c = mk(); c.S.cycle = 1e10; const base = c.payMult(false), sale = c.saleMult();
+  const c = mk(); c.S.life = 1e11; const base = c.payMult(false), sale = c.saleMult();
   const f = c.foundInfo(); assert.strictEqual(f.fp, 100); assert.strictEqual(f.now, 1); near(f.after, 1 + D.LEGACY * 100); assert.ok(f.ok && f.worth && f.great);
   c.prestige();
   near(c.legacyMult(), 3); near(c.payMult(false), base * 3); near(c.saleMult(), sale * 3);
-  // a second company: the same earnings add to the bonus, and the prompt waits until the jump is worth it
-  c.S.cycle = 1e6; let g = c.foundInfo(); assert.ok(g.ok && !g.worth, 'can found, but +10 points on 100 is a small jump'); near(g.gain, (1 + D.LEGACY * 110) / 3);
-  c.S.cycle = 1e10; g = c.foundInfo(); assert.ok(g.worth && !g.great); near(g.gain, 5 / 3);
+  // a second company: the prompt waits until the jump is worth it
+  c.S.life = 1e6 * Math.pow(11, 5) * 1.0001; let g = c.foundInfo(); assert.ok(g.ok && !g.worth, 'can found, but +10 points on 100 is a small jump'); near(g.gain, (1 + D.LEGACY * 110) / 3);
+  c.S.life = 32e11 * 1.0001; g = c.foundInfo(); assert.ok(g.worth && !g.great); near(g.gain, 5 / 3);
   c.prestige(); assert.strictEqual(c.S.fpAll, 200); near(c.legacyMult(), 5); assert.strictEqual(c.S.stats.prestige, 2);
   // offline pay and the parts works use the same multiplier
   const d = mk(); buildAll(d, 'hq'); const r0 = d.divisionRate('hq'); d.S.fpAll = 50; near(d.divisionRate('hq'), r0 * 2);
-  // with everything built, founding is always worth it
-  const e = mk(); buildAll(e); e.S.fpAll = 1e6; e.S.cycle = 2e6; assert.ok(e.foundInfo().worth);
-  assert.strictEqual(mk().foundInfo().need, 1e6);
+  const n = mk().foundInfo(); assert.strictEqual(n.need, 1e6); assert.strictEqual(n.pct, 0); assert.ok(!n.ok);
+});
+test('the longer game: a save from before it keeps its points, the ones it had waiting, its prices and its staff', () => {
+  const old = { v: VERSION, cash: 5e9, life: 3e10, cycle: 1e10, rep: 3e4, fp: 40, fpAll: 140, stats: { prestige: 2 }, cycleN: 2, staff: { mechanic: 3, cashier: 2 }, built: { tools: 1, bay2: 1, hypershow: 1, coast: 1, marina: 1, museum: 1 } };
+  const c = mk(JSON.parse(JSON.stringify(old)));
+  assert.strictEqual(c.S.fp, 40); assert.strictEqual(c.S.fpAll, 140); near(c.legacyMult(), 1 + D.LEGACY * 140);
+  assert.strictEqual(c.prestigeGain(), 100, 'the 100 points the old rule had ready');
+  // this company keeps the prices it saw yesterday, the old order and no new reputation gates
+  assert.strictEqual(c.padCost('tower'), 1.2e9); assert.strictEqual(c.padCost('valley'), 80e9); c.S.rep = 0; assert.strictEqual(c.padState('tower'), 'open'); assert.strictEqual(c.padState('arena'), 'open'); assert.strictEqual(c.padState('giga'), 'hidden');
+  near(c.divisionBase('museum'), 60e12 / 1000, 1e-6, 'and what its buildings pay');
+  // through a save and a reload, and until it founds the next company
+  const d = mk(JSON.parse(JSON.stringify(c.S))); assert.strictEqual(d.prestigeGain(), 100); assert.strictEqual(d.padCost('tower'), 1.2e9);
+  assert.ok(d.prestige().ok); assert.strictEqual(d.S.fpAll, 240); assert.strictEqual(d.padCost('tower'), D.PADS.find(p => p.id === 'tower').cost); assert.strictEqual(d.prestigeGain(), 0);
+  // a save that could not found yet starts level: nothing waiting, nothing owed, and a new game is not an old one
+  const e = mk({ v: VERSION, life: 5e5, cycle: 5e5 }); assert.ok(e.prestigeGain() < D.FOUND_MIN); assert.strictEqual(mk().S.oldRun, 0); assert.strictEqual(mk().padCost('tower'), 5e9);
+  // helpers hired past the max with the old Extra Hands stay, and count as the pass's own
+  assert.strictEqual(c.S.staff.cashier, 2); c.setPerks({ crew1: true }); assert.strictEqual(c.staffCount('cashier'), 2); c.setPerks({ crew1: true, crew2: true }); assert.strictEqual(c.staffCount('cashier'), 3);
 });
 test('prestige: a new company starts clean (no old gift box, rate or combo)', () => {
   const c = mk(); buildAll(c, 'tower'); run(c, 60); c.gift = { spot: 0, amt: 1e12, t: 0 }; c.combo.n = 9; c.S.cycle = 1e12;
@@ -331,7 +347,7 @@ test('divisions: each one earns more than all the older ones together', () => {
   });
   const c = mk(); buildAll(c); run(c, 240);
   const by = c.incomeBy(), top = by.slice().sort((a, b) => b.rate - a.rate)[0];
-  assert.strictEqual(top.id, 'giga'); assert.ok(top.share > 0.5, 'the newest division is most of the income: ' + top.share.toFixed(2));
+  assert.strictEqual(top.id, 'arena'); assert.ok(top.share > 0.5, 'the newest division is most of the income: ' + top.share.toFixed(2));
   assert.ok(by.find(x => x.id === 'garage').share < 0.01, 'the garage is small change by then');
   near(by.reduce((a, x) => a + x.share, 0), 1, 1e-6);
 });
@@ -355,7 +371,7 @@ test('income shares: departments appear as they are built', () => {
   buildAll(c, 'track'); assert.deepStrictEqual(c.incomeBy().map(x => x.id), ['garage', 'dealer', 'gallery', 'parts', 'track'].filter(id => id === 'garage' || id === 'track' || c.has(id === 'dealer' ? 'show' : id)));
 });
 test('Motor Valley: seven more buildings in a chain after the marina, each far dearer', () => {
-  const v = D.PADS.filter(p => p.stage === 7); assert.deepStrictEqual(v.map(p => p.id), ['valley', 'studio', 'plant', 'tunnel', 'museum', 'arena', 'giga']);
+  const v = D.PADS.filter(p => p.stage === 7); assert.deepStrictEqual(v.map(p => p.id), ['valley', 'studio', 'plant', 'tunnel', 'museum', 'giga', 'arena']);
   assert.deepStrictEqual(v[0].need, ['marina']); v.forEach((p, i) => { if (i) { assert.deepStrictEqual(p.need, [v[i - 1].id]); assert.ok(p.cost >= v[i - 1].cost * 4); } assert.ok(p.big && p.district === 'valley'); });
   const c = mk(); buildAll(c, 'estate'); assert.strictEqual(c.padState('valley'), 'hidden');
   buildAll(c, 'marina'); assert.strictEqual(c.padState('valley'), 'open'); assert.strictEqual(c.padState('studio'), 'hidden');
@@ -447,28 +463,40 @@ test('perks: mega is another x2, x4 with x2; unknown keys are harmless', () => {
   c.setPerks({ mega: true, x2: true, nonsense: true, crew9: 1 }); near(c.payMult(false), 4 * m); near(c.saleMult(), 4 * s);
   assert.strictEqual(c.perks.nonsense, undefined);
 });
-test('staff caps: a normal max from the buildings, +1 per Extra Hands pass', () => {
+test('Extra Hands: a free helper more in every open role, at once, never past what was hired', () => {
   const c = mk(); c.S.cash = 1e15; buildAll(c, 'foreman');
   const base = {}; D.STAFF.forEach(st => { base[st.id] = c.staffCap(st.id); assert.strictEqual(base[st.id], c.staffBase(st.id)); });
   assert.ok(base.cashier === 1 && base.foreman === 1);
   // fill the cashier to the cap: the next hire is refused
   while (c.S.staff.cashier < base.cashier) assert.ok(c.hire('cashier').ok);
   assert.strictEqual(c.hire('cashier').ok, false);
-  c.setPerks({ crew1: true }); assert.strictEqual(c.crewExtra(), 1); assert.strictEqual(c.staffCap('cashier'), base.cashier + 1);
-  assert.ok(c.hire('cashier').ok); assert.strictEqual(c.hire('cashier').ok, false);
-  c.setPerks({ crew1: true, crew2: true, crew3: true }); assert.strictEqual(c.staffCap('foreman'), base.foreman + 3);
+  const cash = c.S.cash; c.setPerks({ crew1: true }); assert.strictEqual(c.crewExtra(), 1); assert.strictEqual(c.staffCap('cashier'), base.cashier, 'the max you can hire stays');
+  assert.strictEqual(c.staffCount('cashier'), base.cashier + 1); assert.strictEqual(c.S.cash, cash, 'and costs nothing'); assert.strictEqual(c.hire('cashier').ok, false);
+  c.setPerks({ crew1: true, crew2: true, crew3: true }); assert.strictEqual(c.staffCount('foreman'), base.foreman + 3);
   // a role that is not open yet stays shut, whatever the passes
-  const shut = D.STAFF.filter(st => !c.staffBase(st.id))[0]; if (shut) assert.strictEqual(c.staffCap(shut.id), 0);
-  // losing the passes never fires anyone, it only stops new hires
-  c.setPerks({}); assert.strictEqual(c.S.staff.cashier, base.cashier + 1); assert.strictEqual(c.hire('cashier').ok, false);
-  const again = makeCore(JSON.parse(JSON.stringify(c.S))); assert.strictEqual(again.S.staff.cashier, base.cashier + 1, 'the save keeps them');
+  const shut = D.STAFF.filter(st => !c.staffBase(st.id))[0]; if (shut) assert.strictEqual(c.staffCount(shut.id), 0);
+  // the passes' helpers are never saved, so losing the passes takes only them
+  assert.strictEqual(c.S.staff.cashier, base.cashier); c.setPerks({}); assert.strictEqual(c.staffCount('cashier'), base.cashier);
 });
 test('staff caps: mechanics past the bays are assistants (+25% work each)', () => {
   const c = mk(); c.S.cash = 1e15; buildAll(c, 'staff');
   while (c.S.staff.mechanic < c.staffCap('mechanic')) assert.ok(c.hire('mechanic').ok);
   near(c.mechAssist(), 1); assert.strictEqual(c.S.staff.mechanic, c.bays());
-  c.setPerks({ crew1: true, crew2: true }); assert.ok(c.hire('mechanic').ok); assert.ok(c.hire('mechanic').ok);
+  c.setPerks({ crew1: true, crew2: true });
   near(c.mechAssist(), 1.5); assert.strictEqual(c.helpers().filter(h => h.role === 'mechanic').length, c.bays(), 'assistants never slack');
+});
+test('parts works: every worker, every level of training and Turbo Crew sell more kits', () => {
+  const made = (n, lv, perks) => { const c = mk(); buildAll(c, 'hq'); c.S.staff.factory = n; c.S.lv.factory = lv; if (perks) c.setPerks(perks); const k0 = c.kitPrice(); let cash = 0; for (let i = 0; i < 6000; i++) { c.step(0.1); c.ev.forEach(e => { if (e.t === 'ship') cash += e.n; }); c.ev.length = 0; } return cash; };
+  const a = made(1, 0), b = made(3, 0), d = made(7, 0), e = made(7, 25), f = made(7, 25, { speed: true });
+  assert.ok(b > a * 2.8 && d > b * 2.2, [a, b, d].join()); assert.ok(e > d * 1.5, 'training ' + d + ' -> ' + e); near(f / e, 1.5, 0.03, 'Turbo Crew');
+  const c = mk(); buildAll(c, 'hq'); c.S.staff.factory = 2; near(c.kitRate(), 2 * c.staffMult() / 25);
+});
+test('passes: each one pays at every stage, from the first bays to the last building', () => {
+  const at = (upto, perks) => { const c = mk(); buildAll(c, upto); c.setPerks(perks); D.STAFF.forEach(st => { c.S.staff[st.id] = c.staffCap(st.id); }); run(c, 600, 0.25); const l = c.S.life; run(c, 1200, 0.25); return c.S.life - l; };
+  ['bay4', 'lounge', 'hypershow', 'arena'].forEach(up => {
+    const base = at(up, {});
+    [['x2', 1.95], ['mega', 1.95], ['auto', 1.33], ['speed', 1.38], ['vip', 1.15], ['crew1', 1.33]].forEach(([k, min]) => { const r = at(up, { [k]: true }) / base; assert.ok(r >= min, up + ' ' + k + ' x' + r.toFixed(2)); });
+  });
 });
 test('perks: auto-collect sends staff takings straight to cash', () => {
   const c = mk(); c.S.cash = 1e4; buildAll(c, 'mech1');
@@ -520,11 +548,20 @@ test('boosts: same id extends, real-time expiry, offline counts down', () => {
 test('cashFor, grant: grant is cash only, not Founder Points value', () => {
   const c = mk();
   near(c.cashFor(100), 100 * 0.5);
-  c.S.life = 3000; near(c.cashFor(100), 100 * 1.5);
+  c.S.life = 9e9; near(c.cashFor(100), 100 * 0.5, 1e-6, 'earlier companies do not count: a pack fits this one'); c.S.cycle = 3000; near(c.cashFor(100), 100 * 1.5);
+  near(c.cashFor(100, true), 50, 1e-6, 'the free-cash ad pays what is really coming in');
   const cy = c.S.cycle, life = c.S.life;
   assert.strictEqual(c.grant(500, 'test'), 500); assert.strictEqual(c.S.cash, 500);
   assert.strictEqual(c.S.cycle, cy); assert.strictEqual(c.S.life, life);
   assert.strictEqual(c.grant(-5), 0); assert.strictEqual(c.grant(NaN), 0); assert.strictEqual(c.grant(Infinity), 0);
+});
+test('cashFor: the figure a pack shows barely moves in the seconds before it is bought, and a boost does not change it', () => {
+  ['bay4', 'lounge', 'hypershow', 'museum'].forEach(up => {
+    const c = mk(); buildAll(c, up); D.STAFF.forEach(st => { c.S.staff[st.id] = c.staffCap(st.id); }); run(c, 600);
+    let worst = 0; for (let i = 0; i < 30; i++) { const a = c.cashFor(900); run(c, 8); worst = Math.max(worst, 1 - c.cashFor(900) / a); run(c, 12); }
+    assert.ok(worst < 0.05, up + ': down by ' + (worst * 100).toFixed(1) + '%');
+    const b = c.cashFor(900); c.addBoost('b', 2, 60); near(c.cashFor(900), b, 0.001);
+  });
 });
 test('skipTime: runs the business at 100% and reports', () => {
   const c = mk(); c.S.cash = 1e4; buildAll(c, 'mech1'); c.setPerks({ auto: true });
@@ -575,6 +612,9 @@ test('objectives: a save from before the third mechanic moved down the list keep
   const was = ['valet', 'train', 'breakroom', 'detailer', 'lucky', 'contract', 'resto', 'show', 'restore1', 'sell1', 'foreman', 'custom'];
   was.forEach((id, i) => { const S = sanitize({ obj: 18 + i }); assert.strictEqual(D.OBJECTIVES[S.obj].id, id); assert.strictEqual(sanitize(JSON.parse(JSON.stringify(S))).obj, S.obj, 'moved once only'); });
   assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 16 }).obj].id, 'expand'); assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 17 }).obj].id, 'valet');
+  // founding moved up to after level 5: a save past it skips the step instead of going back
+  ['coast', 'ridge', 'hypershow', 'aurora'].forEach((id, i) => { const S = sanitize({ obj: 32 + i }); assert.strictEqual(D.OBJECTIVES[S.obj].id, id); assert.strictEqual(sanitize(JSON.parse(JSON.stringify(S))).obj, S.obj, 'once'); });
+  assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 31 }).obj].id, 'prestige'); assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 36 }).obj].id, 'aurora');
   assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 30 }).obj].id, 'rep5'); assert.strictEqual(sanitize({ obj: 37 }).obj, D.OBJECTIVES.length);
 });
 test('combo: staff work never builds or uses the combo', () => {
@@ -609,7 +649,17 @@ test('progress: pads built, cars collected, the next pad filling with cash', () 
   c.S.cash = 1e5; c.buy('tools'); c.buy('bay2'); c.S.cash = 0;
   g = c.nextGoal(); assert.strictEqual(g.id, 'mech1'); assert.strictEqual(c.builtCount(), 2);
   c.S.cash = 1e9; buildAll(c, 'show'); c.S.cash = 0; g = c.nextGoal(); assert.ok(g && !c.has(g.id));
-  c.S.cash = 1e15; c.S.rep = 1e9; buildAll(c); assert.strictEqual(c.nextGoal(), null); assert.strictEqual(c.builtCount(), D.PADS.length);
+  c.S.cash = 1e15; c.S.rep = 1e9; buildAll(c); assert.strictEqual(c.builtCount(), D.PADS.length);
+  // everything built: the next Grand Cup
+  c.S.cash = c.cupCost() / 4; g = c.nextGoal(); assert.strictEqual(g.id, 'cup'); assert.strictEqual(g.n, 1); near(g.pct, 0.25);
+});
+test('Grand Cups: after the last building, each adds a tenth to all income for good, and founding keeps them', () => {
+  const c = mk(); buildAll(c, 'giga'); assert.strictEqual(c.padState('cup'), 'hidden'); assert.strictEqual(c.buy('cup').ok, false);
+  buildAll(c); assert.strictEqual(c.padState('cup'), 'open'); c.S.cash = 0; assert.strictEqual(c.buy('cup').ok, false);
+  const m = c.saleMult(), c1 = c.cupCost(); assert.ok(c1 > D.PADS.find(p => p.id === 'arena').cost); c.S.cash = c1; assert.ok(c.buy('cup').ok); assert.ok(c.S.cash < 1); near(c.saleMult(), m * (1 + D.CUP.per)); near(c.cupCost(), c1 * D.CUP.g, 1e-6);
+  assert.ok(c.ev.some(e => e.t === 'cup' && e.n === 1)); assert.strictEqual(c.padState('cup'), 'open', 'there is always a next one'); assert.ok(!c.S.built.cup);
+  c.S.life = 1e24; assert.ok(c.prestige().ok); assert.strictEqual(c.S.cups, 1); near(c.legacyMult(), (1 + D.LEGACY * c.S.fpAll) * 1.1); assert.strictEqual(c.padState('cup'), 'hidden');
+  assert.strictEqual(makeCore(JSON.parse(JSON.stringify(c.S))).S.cups, 1);
 });
 
 // ---------- helpers, training and slacking
@@ -772,12 +822,12 @@ test('pacing: a fast, easy start, then slower and slower', () => {
   assert.ok(at.expand < at.show - at.expand && at.show - at.expand < at.coast - at.show && at.coast - at.show < at.hypershow - at.coast);
 });
 
-test('pacing: Motor Valley is a long tail, hours past the marina, and it does get finished', () => {
-  const at = bot(9 * 3600, 'giga'), m = s => (s / 60).toFixed(1) + ' min';
-  if (process.argv.includes('--pace')) console.log('long tail: ' + ['marina', 'valley', 'studio', 'plant', 'tunnel', 'museum', 'arena', 'giga'].map(k => k + ' ' + (at[k] ? m(at[k]) : 'never')).join(' · '));
-  ['valley', 'studio', 'plant', 'tunnel', 'museum', 'arena', 'giga'].forEach((k, i, a) => { assert.ok(at[k], k + ' reached'); if (i) assert.ok(at[k] > at[a[i - 1]]); });
-  assert.ok(at.valley - at.marina > 15 * 60, 'valley ' + m(at.valley - at.marina) + ' after the marina');
-  assert.ok(at.giga - at.marina > 2 * 3600 && at.giga < 8 * 3600, 'gigaplant at ' + m(at.giga));
+test('pacing: the late prices keep climbing, and Motor Valley is out of reach without founding', () => {
+  // the whole game, over days of short visits, is measured in shop/PRICING.md
+  const c = D.PADS.filter(p => p.stage >= 6).map(p => p.cost); c.forEach((x, i) => { if (i) assert.ok(x / c[i - 1] >= 6 && x / c[i - 1] <= 100, 'x' + x / c[i - 1]); });
+  const at = bot(9 * 3600, 'valley'), m = s => (s / 60).toFixed(1) + ' min';
+  if (process.argv.includes('--pace')) console.log('one company, no founding: ' + ['hypershow', 'tower', 'estate', 'marina', 'valley'].map(k => k + ' ' + (at[k] ? m(at[k]) : 'never')).join(' · '));
+  assert.ok(at.tower && at.estate > at.tower); assert.ok(!at.valley || at.valley > 5 * 3600, 'without founding, Motor Valley is far off');
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

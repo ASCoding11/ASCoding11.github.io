@@ -274,7 +274,7 @@ test('away: the crew sells before there is a cashier, then the cashier does, at 
   assert.ok(ra.paid > 0, 'a lumberjack and a carrier earn while you are away'); near(ra.eff, 0.5);
   assert.strictEqual(a.S.p.stack.length, 2, 'the planks on your own back are not sold for you');
   const pro = fresh(); pro.load(early); pro.setPerks({ auto: true, offline: true }); pro.touch(now); const rp = pro.offline(now + 3600e3);
-  near(rp.eff, 1); near(rp.paid / ra.paid, 2, 0.15, 'Idle Pro pays it at 100%');
+  near(rp.eff, 1); near(rp.paid / ra.paid, 2 * D.PERK.tip, 0.15, 'Idle Pro pays it at 100%, and Auto-Collect brings its tips');
   for (const one of [['trees1', 'jack1'], ['trees1', 'carry'], []]) { const n = fresh(); n.S.stats.sold = 1; open(n, one); n.touch(now); assert.strictEqual(n.offline(now + 3600e3).paid, 0, 'nobody to cut, or to carry: nothing sold (' + one + ')'); }
   const b = fresh(); b.S.stats.sold = 1; open(b, ['trees1', 'jack1', 'carry', 'forest', 'cashier']); put(b, -2, 11); run(b, 30);
   const base = b.save(); b.touch(now); const r1 = b.offline(now + 3600e3);
@@ -481,8 +481,7 @@ test('pacing (100 min): money in seconds, a pad in under 40 s, a helper in under
   assert.ok(first.pad < 40, 'first pad ' + first.pad);
   assert.ok(first.helper < 150, 'first helper ' + first.helper);
   assert.ok(first.forest < 9 * 60 && first.workshop < 16 * 60 && first.hills < 30 * 60, 'the big unlocks come within the first half hour');
-  assert.ok(woods.redwood != null && woods.redwood < 65 * 60, 'redwood inside about an hour: ' + woods.redwood);
-  assert.ok(woods.frost != null, 'and Frost Ridge within 100 minutes, with no Legacy at all');
+  assert.ok(woods.cherry != null && woods.cherry < 90 * 60 && woods.golden == null, 'cherry in one sitting, but the far woods take new camps (Legacy): the whole valley is about two weeks of short visits');
   // the gaps between big unlocks grow: the start is quick and then it slows down
   const early = first.helper - first.pad, late = first.hills - first.workshop;
   assert.ok(late > early * 3, 'later unlocks take longer: ' + early.toFixed(0) + ' s vs ' + late.toFixed(0) + ' s');
@@ -598,21 +597,69 @@ test('Mega Profits: another 2x on sales, 4x with 2x Profits; unknown perks are h
   assert.strictEqual(c.perks.nope, undefined, 'no new keys from the shop');
 });
 
-test('helper caps: a normal max per hire, +1 for each Extra Hands pass; single posts stay one; never taken away', () => {
-  const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'carry', 'forest', 'workshop']);
+test('Extra Hands: a free helper more of every kind you have hired, at once, at every stage; +20% on sales each', () => {
+  const c = fresh(); c.S.stats.sold = 1; open(c, ['trees1', 'jack1', 'carry', 'forest', 'workshop', 'hills', 'fork']); c.load(c.save());
+  const n = role => c.H.filter(h => h.role === role).length, was = { jack: n('jack'), carry: n('carry'), fork: n('fork'), boss: n('boss') }, v0 = c.saleValue(['plank', 1]), cost = c.padCost('carry');
   ['jack1', 'carry', 'fork', 'foreman'].forEach(id => { assert.strictEqual(c.padMax(id), c.PAD[id].max, id); assert.ok(c.canExtra(id), id); });
   ['cashier', 'sawyer', 'crafter', 'saw', 'pack'].forEach(id => assert.ok(!c.canExtra(id), id));
-  c.S.pads.carry = { lv: c.PAD.carry.max, paid: 0 }; c.load(c.save());
-  assert.ok(!c.padVisible(c.PAD.carry), 'at the normal max: no more to hire'); assert.strictEqual(c.padCost('carry'), Infinity);
-  c.setPerks({ crew1: true }); assert.strictEqual(c.padMax('carry'), c.PAD.carry.max + 1); assert.strictEqual(c.crewExtra(), 1);
-  assert.ok(c.padVisible(c.PAD.carry) && isFinite(c.padCost('carry')), 'one more slot');
-  c.S.cash = 1e9; assert.ok(c.buyPad('carry')); assert.strictEqual(c.H.filter(h => h.role === 'carry').length, c.PAD.carry.max + 1);
-  assert.ok(!c.padVisible(c.PAD.carry), 'full again');
-  c.setPerks({ crew1: true, crew2: true, crew3: true }); assert.strictEqual(c.padMax('carry'), c.PAD.carry.max + 3); assert.strictEqual(c.padMax('cashier'), 1);
-  // losing the passes (another browser, signed out) never removes a helper
-  const o = c.save(), d = fresh(); d.load(o); d.setPerks({});
+  c.setPerks({ crew1: true }); assert.strictEqual(c.crewExtra(), 1);
+  assert.strictEqual(n('jack'), was.jack + 1); assert.strictEqual(n('carry'), was.carry + 1); assert.strictEqual(n('fork'), was.fork + 1);
+  assert.strictEqual(n('boss'), was.boss, 'no foreman yet, so no extra one'); assert.strictEqual(c.padCost('carry'), cost, 'the next hire costs the same');
+  near(c.saleValue(['plank', 1]), v0 * D.PERK.hands);
+  c.setPerks({ crew1: true, crew2: true, crew3: true }); assert.strictEqual(n('carry'), was.carry + 3); near(c.saleValue(['plank', 1]), v0 * Math.pow(D.PERK.hands, 3));
+  open(c, ['foreman']); c.load(c.save()); assert.strictEqual(n('boss'), 4, 'the first foreman brings the extra ones');
+  c.setPerks({}); assert.strictEqual(n('carry'), was.carry); assert.strictEqual(c.padLv('carry'), 1, 'no pass: only the ones you hired');
+  // a camp that hired past the max with the old passes keeps every one of them, and an extra hand never comes on top of those
+  c.S.pads.carry = { lv: c.PAD.carry.max + 1, paid: 0 }; const d = fresh(); d.load(c.save());
   assert.strictEqual(d.padLv('carry'), c.PAD.carry.max + 1); assert.strictEqual(d.H.filter(h => h.role === 'carry').length, c.PAD.carry.max + 1);
-  assert.ok(!d.padVisible(d.PAD.carry));
+  assert.strictEqual(d.extraOf('carry'), 0); d.setPerks({ crew1: true, crew2: true }); assert.strictEqual(d.extraOf('carry'), 1);
+});
+
+test('an Extra Hands lumberjack only cuts the best wood, so old wood never crowds the shelf', () => {
+  const c = fresh(); open(c, ['trees1', 'jack1', 'carry', 'forest']); c.setPerks({ crew1: true });
+  const jacks = c.H.filter(h => h.role === 'jack'), own = c.padLv('jack1'), extra = jacks.filter(h => h.n >= own), mine = jacks.filter(h => h.n < own);
+  assert.ok(extra.length === 1 && mine.length >= 1);
+  let cheap = 0, best = 0, spill = 0;
+  for (let i = 0; i < 3000; i++) { run(c, 0.1); extra.forEach(h => { if (h.tgt >= 0) D.TREES[h.tgt].sp === 'oak' ? best++ : cheap++; }); mine.forEach(h => { if (h.tgt >= 0 && D.TREES[h.tgt].sp === 'pine') spill++; }); }
+  assert.ok(best > 100, 'it works'); assert.strictEqual(cheap, 0, 'and never on pine once there is oak');
+});
+
+test('every pass pays at every stage: the flat part of each one', () => {
+  for (const pads of [['trees1', 'jack1', 'carry'], ['trees1', 'jack1', 'carry', 'forest', 'workshop', 'cashier', 'hills', 'cherry', 'redwoods', 'golden']]) {
+    const c = fresh(); open(c, pads); const v = c.saleValue(['plank', 1]);
+    for (const [k, x] of [['x2', 2], ['mega', 2], ['auto', D.PERK.tip], ['storage', D.PERK.yards], ['crew1', D.PERK.hands], ['crew2', D.PERK.hands], ['crew3', D.PERK.hands]]) {
+      assert.ok(x >= 1.15, k); c.setPerks({ [k]: true }); near(c.saleValue(['plank', 1]), v * x, 1e-9, k);
+    }
+    c.setPerks({ tool: true }); c.S.stats.felled = 0; let gold = 0;
+    for (let i = 0; i < 40; i++) { c.ev.length = 0; const t = c.S.trees[0]; t.st = 0; t.hp = 0.01; put(c, D.TREES[0].x + 1, D.TREES[0].z); c.S.p.stack.length = 0; let n = 0; while (t.st === 0 && n++ < 100) run(c, 0.1); gold += c.S.trees[0].g ? 1 : 0; }
+    assert.ok(gold >= 8 && gold <= 12, 'Golden Axe: about every 4th tree is golden (' + gold + ' of 40)');
+  }
+});
+
+test('the later ladders: nursery, kiln and carving bench', () => {
+  const c = fresh(), plank = c.saleValue(['plank', 1]), furn = c.saleValue(['furn', 1]);
+  c.S.pads.kiln = { lv: 4, paid: 0 }; near(c.saleValue(['plank', 1]), plank * (1 + 4 * D.UPG.kiln)); near(c.saleValue(['furn', 1]), furn * (1 + 4 * D.UPG.kiln));
+  c.S.pads.carve = { lv: 3, paid: 0 }; near(c.saleValue(['plank', 1]), plank * (1 + 4 * D.UPG.kiln)); near(c.saleValue(['furn', 1]), furn * (1 + 4 * D.UPG.kiln) * (1 + 3 * D.UPG.carve));
+  assert.ok(c.PAD.nursery.req.includes('hills') && c.PAD.kiln.req.includes('redwoods') && c.PAD.lodge.req.includes('star'));
+});
+
+test('the Great Lodge: +10% on sales a floor, never full, and it stands in every new camp', () => {
+  const c = fresh(), v = c.saleValue(['plank', 1]); open(c, ['hills', 'star']);
+  assert.ok(c.PAD.lodge.max >= 999); const c0 = c.padCost('lodge');
+  c.S.pads.lodge = { lv: 5, paid: 0 }; near(c.saleValue(['plank', 1]), v * 1.5); near(c.padCost('lodge') / c0, Math.pow(c.PAD.lodge.g, 5), 0.01);
+  c.S.run = 1e9; assert.ok(c.doLegacy() > 0); assert.strictEqual(c.padLv('lodge'), 5); assert.strictEqual(c.padLv('hills'), 0);
+  const d = fresh(); d.load(c.save()); assert.strictEqual(d.padLv('lodge'), 5, 'and in the save');
+});
+
+test('saves from before the new prices: nothing built is lost, and what you were saving for costs what it did', () => {
+  const c = fresh(); open(c, ['trees1', 'jack1', 'carry', 'forest', 'workshop', 'cashier']); c.S.stats.sold = 1; c.S.cash = 21000; c.S.pads.hills = { lv: 0, paid: 500 };
+  const old = c.save(); delete old.bal; delete old.lg0; delete old.inc; delete old.incT;
+  const d = fresh(); d.load(old); assert.strictEqual(d.padLeft('hills'), D.OLDC.hills - 500, 'the hills still cost the old price, less what was paid');
+  ['trees1', 'jack1', 'carry', 'forest', 'workshop', 'cashier'].forEach(id => assert.strictEqual(d.padLv(id), 1, id));
+  const e = fresh(); e.load(d.save()); assert.strictEqual(e.padLeft('hills'), D.OLDC.hills - 500, 'once, not again at each load');
+  // Legacy earned in the current camp under the old curve is still there to take
+  const o2 = fresh().save(); o2.run = 1e10; delete o2.bal; const f = fresh(); f.load(o2);
+  assert.strictEqual(f.legacyGain(), T.prestige(1e10, 1e6)); assert.ok(f.doLegacy() >= 1000); f.S.run = 1e10; assert.ok(f.legacyGain() < 1000, 'the next camp is on the new one');
 });
 
 test('hooks: addBoost, cashFor, grant, skipTime, redeem', () => {
@@ -622,7 +669,11 @@ test('hooks: addBoost, cashFor, grant, skipTime, redeem', () => {
   near(c.paidMult(), 2); near(c.saleValue(['plank', 1]), 3 * 2);
   run(c, 121); assert.ok(!c.S.boosts.b, 'ran out');
   near(c.cashFor(60), 60 * 0.5, 1e-9, 'a fresh camp still gets something');
-  c.S.life = 3000; near(c.cashFor(60), 60 * 1.5, 1e-9);
+  // a cash pack's worth: this camp's average over five minutes of play, so the figure barely moves while it is read
+  const q = fresh(); q.setPerks({}); bot(q, 900); const a0 = q.cashFor(1800); let lo = a0, hi = a0; for (let i = 0; i < 30; i++) { bot(q, 1); const v = q.cashFor(1800); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  assert.ok(lo > a0 * 0.9 && hi < a0 * 1.15, 'within 30 s: ' + (lo / a0).toFixed(2) + ' to ' + (hi / a0).toFixed(2));
+  q.S.run = 1e8; q.doLegacy(); near(q.cashFor(60), 30, 1e-9, 'a new camp starts from nothing, whatever the last one earned');
+  assert.ok(!fresh().settled()); assert.ok(q.settled(), 'no offers in the first minutes of a first camp');
   const run0 = c.S.run; near(c.grant(500, 'cash15'), 500); near(c.S.cash, 500); assert.strictEqual(c.S.run, run0, 'grants never count toward Legacy');
   assert.strictEqual(c.grant(-5), 0); assert.strictEqual(c.grant(NaN), 0);
   let n = 0; assert.ok(c.redeem('a', () => n++)); assert.ok(!c.redeem('a', () => n++)); assert.strictEqual(n, 1);
@@ -636,18 +687,18 @@ test('Legacy: 10 points at $1M earned in a run, a fresh camp, +10% sales each', 
   const c = fresh(); bot(c, 200);
   c.S.run = 999999; assert.strictEqual(c.legacyGain(), 0);
   c.S.run = 1e6; assert.strictEqual(c.legacyGain(), 10);
-  c.S.run = 4e6; assert.strictEqual(c.legacyGain(), 20);
+  c.S.run = 16e6; const want = Math.floor(10 * Math.pow(16, D.LEGACY.pow)); assert.strictEqual(c.legacyGain(), want); assert.ok(want > 20 && want < 40);
   const v0 = fresh().saleValue(['plank', 1]); c.addBoost('k', 2, 999);
   const g = c.doLegacy();
-  assert.strictEqual(g, 20); assert.strictEqual(c.S.legacy, 20); assert.strictEqual(c.S.prestiges, 1);
+  assert.strictEqual(g, want); assert.strictEqual(c.S.legacy, want); assert.strictEqual(c.S.prestiges, 1);
   assert.strictEqual(c.S.cash, 0); assert.strictEqual(c.S.run, 0); assert.deepStrictEqual(c.S.pads, {}); assert.strictEqual(c.H.length, 0);
   assert.ok(c.S.boosts.k, 'boosts stay'); assert.ok(c.S.life > 0, 'lifetime earnings stay');
-  near(c.saleValue(['plank', 1]) / c.paidMult(), v0 * 3, 1e-9, 'Legacy 20 = +200%');
+  near(c.saleValue(['plank', 1]) / c.paidMult(), v0 * (1 + want / 10), 1e-9, 'Legacy 22 = +220%');
   assert.strictEqual(c.doLegacy(), false, 'nothing to gain right after');
 });
 
 test('Legacy: every point is also a seed; seeds buy lasting upgrades and never lower Legacy', () => {
-  const c = fresh(); c.S.run = 1e8; const g = c.legacyGain(); assert.strictEqual(g, 100);
+  const c = fresh(); c.S.run = 1e6 * Math.pow(10, 1 / D.LEGACY.pow) * 1.0001; const g = c.legacyGain(); assert.strictEqual(g, 100);
   near(c.legacyBoost(), 10, 1e-9, 'a first new camp at +100 Legacy is worth +1000%');
   assert.strictEqual(c.doLegacy(), 100); assert.strictEqual(c.S.seeds, 100); assert.strictEqual(c.S.legacy, 100);
   D.LUP.forEach(u => { assert.strictEqual(c.lupCost(u.id), u.c, u.id + ' starts at its base price'); assert.ok(u.max >= 3 && u.name && u.desc); });
@@ -679,13 +730,13 @@ test('Legacy: Head start and Old friends give the next camp cash and helpers fro
   assert.strictEqual(c.padLv('trees1'), 1); assert.ok(c.padVisible(c.PAD.pack), 'the first pads are there without a first sale');
   put(c, -2, 11); run(c, 240); assert.ok(c.S.counter + c.S.cash > c.S.cash - 1 && c.S.stats.served > 0, 'the old friends run the camp alone');
   // the upgrades and the seeds left over are still there after one more camp
-  const left = c.S.seeds; c.S.run = 4e6; c.doLegacy(); assert.strictEqual(c.S.seeds, left + 20); assert.strictEqual(c.lup('friends'), 3); assert.strictEqual(c.H.length, 3);
+  const left = c.S.seeds; c.S.run = 4e6; const g2 = c.legacyGain(); c.doLegacy(); assert.ok(g2 >= 10); assert.strictEqual(c.S.seeds, left + g2); assert.strictEqual(c.lup('friends'), 3); assert.strictEqual(c.H.length, 3);
 });
 
 test('Legacy: a second camp with its points and upgrades is much quicker than the first', () => {
   const reach = (c, id, max) => { let at = null; bot(c, max, (e, t) => { if (at == null && e.e === 'unlock' && e.pad === id) at = t; }); return at; };
   const a = fresh(), t1 = reach(a, 'forest', 900); assert.ok(t1 != null && t1 < 9 * 60, 'first camp reaches the forest in ' + t1);
-  a.S.run = 4e6; assert.strictEqual(a.doLegacy(), 20);
+  a.S.run = 1.05e7; assert.strictEqual(a.doLegacy(), 20);
   ['start', 'friends', 'arms', 'crew'].forEach(id => assert.ok(a.buyLup(id), id));
   assert.strictEqual(a.S.runT, 0); assert.ok(a.S.lastT >= 300, 'the last camp\'s time is kept: ' + a.S.lastT);
   const t2 = reach(a, 'forest', 900);
@@ -772,6 +823,45 @@ test('what is selling: the newest wood takes most of the sales soon after it ope
   assert.ok(sh[0].share > 0.6, 'oak share five minutes after the forest opens: ' + sh[0].share.toFixed(2));
   near(sh.reduce((a, x) => a + x.share, 0), 1, 0.01);
   const p = c.cheapPad(); assert.ok(p && c.padVisible(p)); c.visiblePads().forEach(q => assert.ok(c.padLeft(q.id) >= c.padLeft(p.id)));
+});
+
+test('big orders: one is always finished within a visit, however far off the next pad is; it pays a bonus, and is saved', () => {
+  const c = fresh(); c.S.stats.sold = 1; run(c, 5); assert.strictEqual(c.S.ord, null, 'none before the workshop');
+  open(c, ['trees1', 'jack1', 'carry', 'cashier', 'sawyer', 'forest', 'jack2', 'workshop']); c.S.pads.jack1.lv = 3; c.S.pads.jack2.lv = 3; c.S.pads.carry.lv = 4; c.load(c.save()); put(c, -2, 11);
+  c.step(0.1, null); assert.ok(c.S.ord && c.S.ord.n === D.ORDER.first && c.S.ord.got === 0, 'the first one comes with the workshop');
+  const visit = () => { const n0 = c.S.stats.orders; let gap = 0, max = 0, n = n0, paid = 0; for (let i = 0; i < 7200; i++) { c.S.cash = 0; c.step(0.1, null); c.ev.forEach(e => { if (e.e === 'order') { paid += e.pay; assert.ok(e.n >= D.ORDER.min && e.pay > 0); } }); c.ev.length = 0; if (c.S.stats.orders > n) { n = c.S.stats.orders; gap = 0; } else max = Math.max(max, gap += 0.1); } return { n: n - n0, max, paid }; };
+  run(c, 300); const run0 = c.S.run, v = visit(), earned = c.S.run - run0;   // nothing bought at all, for twelve minutes
+  assert.ok(v.n >= 2, 'finished in one visit: ' + v.n); assert.ok(v.max < 420, 'longest wait ' + Math.round(v.max) + ' s');
+  assert.ok(v.paid > 0 && v.paid < earned * 0.4, 'a bonus, not the living: ' + (v.paid / earned).toFixed(2));
+  // much faster now (all the machines): the orders grow with it instead of finishing every few seconds
+  c.S.pads.crew = { lv: 15, paid: 0 }; c.S.pads.bags = { lv: 15, paid: 0 }; c.S.pads.saw = { lv: 25, paid: 0 }; c.S.pads.till = { lv: 15, paid: 0 }; c.S.pads.ads = { lv: 10, paid: 0 }; visit(); const w = visit();
+  assert.ok(w.n >= 2 && w.n <= 5 && w.max < 420, w.n + ' in the next visit, longest wait ' + Math.round(w.max) + ' s');
+  // it is saved half done, broken ones are thrown out, and time away sells for money but not for the order
+  c.S.ord.got = 7; const o = JSON.parse(JSON.stringify(c.save())), d = make(); assert.ok(d.load(o)); assert.deepStrictEqual(d.S.ord, c.S.ord); assert.strictEqual(d.S.stats.orders, c.S.stats.orders);
+  d.touch(1e12); d.offline(1e12 + 3600e3); assert.strictEqual(d.S.ord.got, 7);
+  [{ n: 0 }, { n: 'x' }, 5, [], { n: -3 }, { n: NaN }].forEach(b => { o.ord = b; const e = make(); e.load(o); assert.strictEqual(e.S.ord, null); }); o.ord = { n: 50, w: 99.5, got: -4, t: 'a', pay: null }; const e = make(); e.load(o); assert.ok(D.ORDER.who[e.S.ord.w]); assert.strictEqual(e.S.ord.got, 0); assert.strictEqual(e.S.ord.pay, 0);
+  delete o.ord; const old = make(); old.load(o); old.step(0.1, null); assert.strictEqual(old.S.ord.n, D.ORDER.first, 'an older save starts with its first');
+  c.S.run = 1e12; c.doLegacy(); assert.strictEqual(c.S.ord, null, 'a new camp begins again');
+});
+
+test('the arrow keeps its word: it hardly ever turns a player round before they get there, and with a line at the counter they stay', () => {
+  const c = fresh(); let last = '', prev = '', at = 0, there = false, turns = 0, t = 0;
+  while (t < 1200) {
+    bot(c, 0.1); t += 0.1; const g = c.goal(), k = g.kind + (g.id || g.tree || g.st || ''), P = c.S.p;
+    if (k !== last) { if (k === prev && t - at < 12 && t > 300 && !there) turns++; prev = last; last = k; at = t; there = false; }
+    if (g.here || Math.hypot(P.x - g.x, P.z - g.z) < 1.6) there = true;
+  }
+  assert.ok(turns <= 25, 'turned back ' + turns + ' times in 15 minutes');
+  // a full machine that frees one place is no reason to turn round for one more item
+  const d = fresh(); d.S.stats.sold = 1; open(d, ['trees1', 'jack1', 'carry', 'forest', 'workshop']); put(d, D.STATIONS.shop.in[0], D.STATIONS.shop.in[1]);
+  for (let i = 0; i < d.stackCap(); i++) d.S.p.stack.push(['plank', 3]);
+  while (d.S.sts.shop.inq.length < d.stCap('shop')) d.S.sts.shop.inq.push(3);
+  assert.notStrictEqual(d.goal().kind, 'in'); d.S.sts.shop.inq.pop(); d.S.playTime += 20; assert.notStrictEqual(d.goal().kind, 'in', 'one place free: stay away');
+  d.S.sts.shop.inq.length -= 8; d.S.playTime += 20; const g = d.goal(); assert.ok(g.kind === 'in' && g.st === 'shop', 'room for a few: drop them');
+  // on the Sell spot, the front customer wants chairs and the shelf has planks: they settle for those if you stay
+  const s = fresh(); s.S.stats.sold = 1; open(s, ['jack1']); put(s, D.MARKET.sell[0], D.MARKET.sell[1]); run(s, 20); assert.ok(s.C.length && s.C[0].ok);
+  s.C[0].k = 'furn'; s.S.p.stack.length = 0; for (let i = 0; i < 10; i++) s.S.mk.stock.push(['plank', 3]); s.S.cash = 0; s.S.counter = 0;
+  assert.strictEqual(s.goal().kind, 'sell');
 });
 
 test('helpers find their way round the buildings and never stand inside one', () => {

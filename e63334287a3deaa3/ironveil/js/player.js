@@ -20,12 +20,16 @@
   /* The lens: blood on the screen that builds up as you are hurt (render.js draws it). blood is how far it has come in
      from the edges (0 to 1, from the share of your cap you have lost: at once on a hit, then drying and fading over about
      5 s as you heal); wet is 1 at a hit and dries to 0 over 5 s; SPL are the last four hits, each a fresh splash on the
-     side it came from (x, y in screen heights from the middle, its size, its strength). */
+     side it came from (x, y in screen heights from the middle, its size, its strength; on a tall screen as big as its
+     width allows). Since 22 December 2026 nothing shows until three tenths of your health is gone, it comes in later and never
+     further than LENS.max (LENS.dead when you fall), and render.js keeps the middle clear: before, at 30 health it lay
+     over more than half the picture and a fifth of the middle, and you could not see who was shooting at you. */
+  const LENS = { from: 0.3, pow: 1, max: 0.8, dead: 0.85 };
   const SPL = [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0.2, 0)); let blood = 0, wet = 0, spI = 0;
   function splash(n, fx, fz) {
     const rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(fx - P.pos.x, fz - P.pos.z)), A = MO.R.camera.aspect || 1.78, s = SPL[spI++ % 4];
     const dx = Math.sin(-rel) + (Math.random() - 0.5) * 0.7, dy = Math.cos(-rel) + (Math.random() - 0.5) * 0.7, m = Math.max(Math.abs(dx) / (A / 2), Math.abs(dy) / 0.5, 1e-3);      // the same side as the hit marker's arc (in front: the top edge)
-    s.set(dx / m, dy / m, 0.17 + Math.min(n, 80) / 80 * 0.3, 1); wet = 1; }
+    s.set(dx / m, dy / m, (0.13 + Math.min(n, 80) / 80 * 0.24) * Math.min(1, A * 1.4), 1); wet = 1; }
   P.reset = (s) => { P.pos.set(s.x, s.y || 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.fovT = P.fovK = 0; P.kickP = P.kickY = P.kickR = kp = ky = kr = 0; P.lungeT = 0; P.shots = P.hits = 0; lastHurt = -99; guardUntil = 0; saved = false; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false;
     P.cap = P.hp = TP.hp; wound = healing = false; blood = wet = 0; SPL.forEach((q) => { q.w = 0; }); };
   P.damage = (n, fx, fz) => {
@@ -207,7 +211,7 @@
     if (P.fovK > 0.005) fov *= 1 + P.fovK * 0.01 * (MO.shakeK === undefined ? 1 : MO.shakeK);      // (per cent, so it is the same inside the scope)
     if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
     const u = MO.R.mFinal.uniforms; u.uHurt.value = MO.damp(u.uHurt.value, hurtK, 10, dt); u.uLow.value = MO.damp(u.uLow.value, P.alive ? MO.sat((45 - P.hp) / 45) : 1, 6, dt); u.uAim.value = P.aimK;
-    const bt = P.alive ? Math.pow(MO.sat((P.cap - P.hp) / P.cap * 1.3), 0.8) : 1; blood = bt > blood ? MO.damp(blood, bt, 14, dt) : Math.max(bt, blood - dt * 0.17); wet = Math.max(0, wet - dt * 0.2);      // the lens (above): in at once, out slowly
+    const bt = P.alive ? LENS.max * Math.pow(MO.sat(((P.cap - P.hp) / P.cap - LENS.from) / (1 - LENS.from)), LENS.pow) : LENS.dead; blood = bt > blood ? MO.damp(blood, bt, 14, dt) : Math.max(bt, blood - dt * 0.17); wet = Math.max(0, wet - dt * 0.2);      // the lens (above): in at once, out slowly
     for (const q of SPL) q.w = Math.max(0, q.w - dt * 0.15); if (u.uBl) { u.uBl.value.set(MO.mp ? Math.min(blood, 0.35) : blood, wet, (MO.mp ? MO.mp.blood : MO.settings.blood) === false ? 0 : 1, cam.aspect);      // (Warzone: the middle of the view stays clear, and it is mud unless the player chose blood there himself)
       u.uSp.value = SPL; }
     P.bob = bob; P.bobAmp = amp; P.landK = land; P.stepPh = stepPh; P.landY = bounce.x; P.winded = winded;      // (weapon.js: the gun's bob and its push down on landing)
