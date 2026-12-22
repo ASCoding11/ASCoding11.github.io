@@ -37,9 +37,12 @@
     G.mission = { def: m, id: id, step: fromStep || 0, reinforce: m.reinforce, spawns: m.spawns, from: fromStep || 0 };
     var mm = G.mission;
     for (var k in m) if (typeof m[k] !== 'function' && !(k in mm)) mm[k] = m[k];
-    G.time = 0; G.scale = 1; G.night = !!m.night; G.hitstop = 0; G.over = false;
+    // a checkpoint belongs to one run of one mission: a fresh start forgets it, a retry takes back what was true there
+    if (!fromStep) { Run.cp = 0; Run.cpPos = null; Run.cpS = null; }
+    var was = fromStep ? Run.cpS : null;
+    G.time = was ? was.time : 0; G.scale = 1; G.night = !!m.night; G.hitstop = 0; G.over = false;
     R.setAtmos(m.atmos);
-    Run.stats = { takedowns: 0 };
+    Run.stats = { takedowns: was ? was.takedowns : 0 };
     var st = m.start;
     if (fromStep && m.steps[fromStep] && m.steps[fromStep].at && m.checkpointSpot) st = m.checkpointSpot;
     var p = RP.Player.create(st, m.loadout);
@@ -47,6 +50,7 @@
     RP.Cam.reset(p);
     RP.Alert.reset(m.alert);
     m.setup(mm);
+    if (was) { p.kills = was.kills; p.shots = was.shots; p.hits = was.hits; if (was.unseen != null) mm.unseen = was.unseen; }
     // cars and a launch to take (map data: RP.map.vehicles = [[type, x, z, yaw], ...]; a mission can add its own)
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
     if (RP.Locker) RP.Locker.start();
@@ -71,7 +75,7 @@
     var s = mm.def.steps[mm.step]; if (!s) return;
     RP.HUD.objective(s.text, s.sub);
     G.objPos = s.at ? new T.Vector3(s.at.x, s.at.y || 0, s.at.z) : null;
-    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; if (mm.step > 0) RP.emit('toast', 'Checkpoint'); }
+    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen }; if (mm.step > 0) RP.emit('toast', 'Checkpoint'); }
     if (s.enter) s.enter(mm);
     if (mm.step > 0) RP.Audio.ui('objective');
   }

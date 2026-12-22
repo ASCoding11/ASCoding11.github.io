@@ -329,11 +329,11 @@
   }
   // build every road vehicle's model ahead of time (at a mission's start, behind the fade), so none is built mid-drive
   V.prewarm = function () { for (var k in V.TYPES) { var ty = V.TYPES[k]; if (!ty.water) ty.cols.forEach(function (hex) { if (!PROTO[k + '|' + hex]) modelCopy(k, ty, hex); }); } };
-  V.spawn = function (type, x, z, yaw, hex) {
+  V.spawn = function (type, x, z, yaw, hex, yNear) {   // yNear: the road's height there, where a bridge or viaduct is above the land
     var ty = V.TYPES[type]; if (!ty) return null;
     hex = hex || ty.cols[Math.floor(Math.random() * ty.cols.length)];
     var g = modelCopy(type, ty, hex);
-    var y = ty.water ? W.water : W.ground(x, z, (W.terrainH ? W.terrainH(x, z) : 0) + 1.2).y;   // on the street, not on a roof above it
+    var y = ty.water ? W.water : W.ground(x, z, (yNear == null ? (W.terrainH ? W.terrainH(x, z) : 0) : yNear) + 1.2).y;   // on the street, not on a roof above it
     var v = { type: type, ty: ty, g: g, pos: new T.Vector3(x, y, z), yaw: yaw || 0, v: 0, slip: 0, steer: 0, vy: 0, pitch: 0, roll: 0, air: false, driver: null, hp: 100, spinA: 0, bobT: Math.random() * 6 };
     g.position.copy(v.pos); g.rotation.set(0, v.yaw, 0, 'YXZ');
     RP.R.scene.add(g);
@@ -372,7 +372,7 @@
     var pi = nearestIdx(line, p.pos.x, p.pos.z, 0, line.length - 1), i = pi, d = 0;
     while (i > 0 && d < behind) { d += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]); i--; }
     var a = line[i], b = line[Math.min(line.length - 1, i + 1)];
-    var v = V.spawn('berlina', a[0], a[1], Math.atan2(b[0] - a[0], b[1] - a[1]));
+    var v = V.spawn('berlina', a[0], a[1], Math.atan2(b[0] - a[0], b[1] - a[1]), null, a[2]);
     v.ai = { team: 'guard', alive: true, pos: v.pos, idx: i, gunT: 2 + Math.random() * 2, burst: 0, stuck: 0 }; v.hp = 160; v.v = 14;
     return v;
   };
@@ -528,6 +528,7 @@
     } else {
       var fy0 = W.ground(_f.x, _f.z, v.pos.y + 0.7, 0.5).y, ry0 = W.ground(_r.x, _r.z, v.pos.y + 0.7, 0.5).y;
       var ox0 = _f.x, oz0 = _f.z, ox1 = _r.x, oz1 = _r.z;
+      _f.y = fy0; _r.y = ry0;   // each axle from its own ground: on a steep road the middle's height put the front one inside the hill
       W.move(_f, dx, dz, rad, 1.2, 0.32); var hitBox = W.lastHit.box; W.move(_r, dx, dz, rad, 1.2, 0.32); hitBox = hitBox || W.lastHit.box;
       // no driving up hillsides and cliffs: ground ahead rising steeper than about 35 degrees stops the car like a wall
       // (stairs and kerbs are boxes and are handled by the step height above; this is the terrain itself)

@@ -180,7 +180,7 @@
     var to = _t.clone().sub(eye); to.y = 0; to.normalize();
     var ang = Math.acos(M.clamp(to.dot(new T.Vector3(Math.sin(g.yaw), 0, Math.cos(g.yaw))), -1, 1)) / D2R;
     var fov = g.ty.fov * (g.state === 'combat' || g.state === 'search' ? 1.6 : 1);
-    if (ang > fov / 2 && d > 2.2) return 0;
+    if (ang > fov / 2 && (d > 2.2 || p.stealth)) return 0;   // (close behind, only somebody sneaking goes unnoticed)
     if (RP.FX.inSmoke(eye) || RP.FX.inSmoke(p.pos) ) return 0;
     // two points on the body: head and chest
     var head = W.los(eye.x, eye.y, eye.z, p.pos.x, p.pos.y + 1.6, p.pos.z), chest = head || W.los(eye.x, eye.y, eye.z, p.pos.x, p.pos.y + (p.stealth ? 0.8 : 1.15), p.pos.z);
