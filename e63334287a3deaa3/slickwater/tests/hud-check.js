@@ -114,8 +114,9 @@ async function fullHud(p, name, minFont) {
     const h1 = await hash(); ok(h1.w > 0 && h1.colours > 4, 'minimap non-blank (' + h1.colours + ' colours, ' + h1.w + ' px)');
     await p.evaluate(() => { SW.player.pos.x += 60; SW.player.pos.z += 25; __sw.step(8); });
     const h2 = await hash(); ok(h2.h !== h1.h, 'minimap changes when the player moves');
-    // heat levels 0..5
-    for (let l = 0; l <= 5; l++) {
+    // heat level 0 and every level that is built: one flag each, and no empty flags for levels that do not exist
+    const built = await p.evaluate(() => SW.TUNING.heat.built); ok(await p.evaluate((n) => document.querySelectorAll('.sw-heat .chev').length === n, built), built + ' heat flags for ' + built + ' levels');
+    for (let l = 0; l <= built; l++) {
       const r = await p.evaluate((l) => { SW.heat = { level: l, state: 'pursuit', zone: { x: 0, z: 0, r: 0 }, timer: 0, bust: 0, units: [] }; __sw.step(1);
         const h = document.querySelector('.sw-heat'); return { shown: !h.hidden, on: h.querySelectorAll('.chev.on').length }; }, l);
       ok(l === 0 ? !r.shown : (r.shown && r.on === l), 'heat level ' + l + ': ' + (r.shown ? r.on + ' chevrons filled' : 'hidden'));

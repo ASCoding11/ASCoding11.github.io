@@ -16,7 +16,7 @@
     // the tail: closer than near m he notices, sooner the closer; past far m he is getting away; s of that before he is gone; s near him until he is sure; share he forgets a second; what one honk costs; m a honk carries
     near: 17, far: 95, lostT: 9, sure: 2.6, forget: 0.09, honk: 0.4, honkR: 45, pace: 0.86, leaveT: 30, leaveR: 45, watchT: 5, watchMin: 16, clearR: 110,
     // the list
-    perM: 7.2, spare: 90, whole: 50, listR: 8,    // m/s the clock expects over the road there and back; s on top of that; $ for each car brought back whole; m
+    perM: 7.2, spare: 150, whole: 50, listR: 8,    // m/s the clock expects over the road there and back; s on top of that; $ for each car brought back whole; m
     // the getaway
     stopR: 7, run: 4.2, boardR: 2.4, swapBonus: 150, callT: 6     // m, m/s Dov runs at, m; $ for changing cars unseen; s from Dov getting in to the call
   };
@@ -141,6 +141,7 @@
     },
     step(dt, ctx) {
       const s = ctx.state, v = s.list[s.n], g = C.places.garage, name = SW.T(v.spec.name), k = s.n + 1;
+      s.clock.held = heat() > 0;                    // the clock waits while the Patrol is after you
       if (s.clock.done) { ctx.fail(SW.T('The buyer has gone')); return; }
       if (!ctx.alive(v)) { ctx.fail(SW.T('The car is gone')); return; }
       if (!ctx.inCar(v)) { ctx.phase('fetch' + k); ctx.objective(SW.T('Fetch the {car}, {n} of 3', { car: name, n: k }), v.pos.x, v.pos.z, 4); return; }
