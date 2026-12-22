@@ -164,6 +164,25 @@
   // "Reset the story": progress, films and the checkpoint go; settings and difficulty stay
   IW.resetStory = function () { IW.save.missions = {}; IW.save.seen = {}; IW.save.cp = null; IW.save.last = null; IW.persist(); };
 
+  // ---------------------------------------------------------------- the Locker (js/locker.js): paint, nose art, wing badges, wingtip trails
+  /* THE SWITCH. false: only the site's captains see the Locker (../captains.js; ?locker=1 on localhost or in an automated
+     browser stands in for one). true opens it to every player, together with `live: true` in ../shop/catalog/ironwing.js
+     (README, Locker, has the one step; tests/locker.mjs fails when the two disagree). */
+  const LOCKER_PUBLIC = false;
+  const CAPS = window.BackRoomCaptains || null;
+  IW.lockerPass = () => !!(CAPS && CAPS.may(false, 'locker', 'ironwing-locker'));      // a captain: may see it, and wear anything, while it is not public
+  IW.lockerOn = () => LOCKER_PUBLIC || IW.lockerPass();
+  // locker.js is fetched the first time that is true, once the game is up; nobody else ever loads it
+  let lockerAsked = false;
+  IW.lockerSync = function () {
+    if (IW.locker) { IW.locker.access(); return; }
+    if (lockerAsked || !IW.booted || !IW.lockerOn()) return; lockerAsked = true;
+    const s = document.createElement('script'); s.src = 'js/locker.js';
+    s.onload = () => { if (IW.locker) IW.locker.access(); }; s.onerror = () => { lockerAsked = false; s.remove(); };
+    document.body.appendChild(s);
+  };
+  if (CAPS) CAPS.onChange(() => IW.lockerSync());
+
   IW.applyName = function () {
     document.title = IW.GAME_NAME;
     ['logo', 'loadLogo'].forEach(id => { const e = IW.$(id); if (e) e.textContent = IW.GAME_NAME; });
