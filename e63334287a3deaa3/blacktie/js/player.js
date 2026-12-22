@@ -584,19 +584,24 @@
     });
     return best && best.g;
   };
+  var _td = new T.Vector3();
   function startTakedown(p, g) {
     setState(p, 'takedown');
     p.takedown = { g: g };
-    var gy = g.yaw; p.yaw = gy;
-    var tp = g.pos.clone().addScaledVector(fwdOf(gy), -0.42); p.tdFrom = p.pos.clone(); p.tdTo = tp;
+    p.yaw = g.yaw; p.tdFrom = p.pos.clone(); p.tdFwd = fwdOf(g.yaw);
+    // the clip says how far behind him the agent stands as it goes (he steps back to lay him down): less far with a wall there
+    p.tdPath = RP.Anim.clips.takedown.path; p.tdBack = 0.6;
+    while (p.tdBack < 1.22 && !RP.W.blocked(g.pos.x - p.tdFwd.x * (p.tdBack + 0.1), g.pos.y + 0.1, g.pos.z - p.tdFwd.z * (p.tdBack + 0.1), TU.radius, 1.5)) p.tdBack += 0.1;
     p.actor.playFull('takedown', { fade: 0.15 });
     RP.AI.takenDown(g, p);
     RP.Combat.noise(p.pos, 3, 'fight', p);
   }
   function stepTakedown(p, dt) {
-    var u = Math.min(1, p.st / 0.25); p.pos.lerpVectors(p.tdFrom, p.tdTo, M.smooth(u));
+    var k = p.tdPath, i = 0, g = p.takedown.g; while (i < k.length - 2 && p.st > k[i + 1][0]) i++;
+    var z = M.lerp(k[i][1], k[i + 1][1], M.smooth((p.st - k[i][0]) / (k[i + 1][0] - k[i][0])));
+    _td.copy(g.pos).addScaledVector(p.tdFwd, Math.max(z, -p.tdBack)); p.pos.lerpVectors(p.tdFrom, _td, M.smooth(p.st / 0.2));
     p.speed = 0;
-    if (p.st > 2.5) { setState(p, 'move'); p.actor.stopFull(0.3); p.takedown = null; }
+    if (p.st > 1.95) { setState(p, 'move'); p.actor.stopFull(0.3); p.takedown = null; }
   }
 
   // ---- weapons
@@ -760,7 +765,7 @@
     p.actor.move(move, { speed: speed, side: 1 });
     p.guardT = 3; p.comboT = md.dur / speed + 0.45;
     // soft lock: turn to the nearest enemy in front
-    var tgt = nearestEnemy(p, 3.2, 120);
+    var tgt = move === 'stomp' ? down : nearestEnemy(p, 3.2, 120);
     if (tgt) p.yaw = Math.atan2(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z);
     p.melee.tgt = tgt && tgt.pos.distanceTo(p.pos) < 2 ? tgt : null;
     // step in so the blow lands: close most of the gap beyond arm's length
@@ -782,7 +787,7 @@
     var m = p.melee; m.t += dt * m.speed;
     var hw = m.def.hit;
     // where the blow should land: the victim's head for punches (chest for a body shot), tracked while it flies
-    if (m.tgt && m.tgt.actor && !m.tgt.actor.rag) { p.actor.strikeAt = (p.actor.strikeAt || new T.Vector3()); (m.move === 'hook' || m.move === 'kick' || m.move === 'stab' ? m.tgt.actor.chest(p.actor.strikeAt) : m.tgt.actor.head(p.actor.strikeAt)); }
+    if (m.tgt && m.tgt.actor && (m.move === 'stomp' || !m.tgt.actor.rag)) { p.actor.strikeAt = (p.actor.strikeAt || new T.Vector3()); (m.move === 'hook' || m.move === 'kick' || m.move === 'stab' || m.move === 'stomp' ? m.tgt.actor.chest(p.actor.strikeAt) : m.tgt.actor.head(p.actor.strikeAt)); }
     else p.actor.strikeAt = null;
     if (p.lunge) { var k = Math.max(0, p.lunge); W.move(p.pos, Math.sin(p.yaw) * k * 4 * dt, Math.cos(p.yaw) * k * 4 * dt, p.radius, 1.7); p.lunge -= dt * 4; if (p.lunge <= 0) p.lunge = 0; }
     if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
@@ -809,7 +814,7 @@
     var d = WP.DEFS[id];
     RP.after(0.38, function () {
       if (!p.alive) return;
-      var aim = RP.Cam.aimRay(), hand = p.actor.bones.hand_r.getWorldPosition(new T.Vector3());
+      var aim = RP.Cam.aimRay(), hand = p.actor.bones.hand_l.getWorldPosition(new T.Vector3());
       var dir = aim.dir.clone(); dir.y += 0.28; dir.normalize();
       var v = dir.multiplyScalar(id === 'sticky' ? 13 : 15).add(p.vel.clone().multiplyScalar(0.5));
       RP.Combat.throwProj(id, p, hand, v, d);
@@ -902,7 +907,7 @@
       var sw = M.clamp(p.speed / 1.7, 0, 1);
       a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true;
       if (!a.moveOf('swim')) a.move('swim', { stack: true });
-      var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = sw;
+      var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = M.smooth(sw); a.waterY = W.water;
       a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
       a.setAim(0, 0); a.update(dt);
       return;
@@ -948,7 +953,9 @@
     var moving = p.speed > 3.2 && p.state === 'move';
     if (p._wasFast && p.state === 'move' && p.accel < -6 && p.speed < 3 && !a.moveOf('brake') && !p.melee) a.move('brake', { stack: true });
     p._wasFast = moving;
-    a.drive({ speed: p.speed, dir: p.moveDir || 0, strafe: (p.aiming || p.hipT > 0 || cv || fighting) ? 1 : 0, stealth: stealthW,
+    a.setIdle(cv && p.cover.low && !aimingPose ? 'hide' : null);
+    if (p.state === 'air') a.airU = M.clamp((1 - p.vel.y / TU.jumpV) / 2, 0, 1);
+    a.drive({ speed: p.speed, dir: p.moveDir || 0, strafe: (p.aiming || p.hipT > 0 || cv || fighting) ? 1 : 0, ready: aimingPose || fighting ? 1 : 0, stealth: stealthW,
       sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0 });
     // aim offsets: pitch from the camera, yaw from the gap between body and crosshair
     if (aimingPose || fighting) a.setAim(RP.Cam.pitch + (p.recoilP || 0) * 0.5, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -0.9, 0.9) * (aimingPose ? 1 : 0.3));

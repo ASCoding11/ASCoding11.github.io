@@ -19,7 +19,7 @@
   RP.TUNING = {
     step: 1 / 60,              // s, fixed simulation step
     // locomotion speeds, m/s
-    walk: 1.55, jog: 3.9, sprint: 6.6, stealthWalk: 1.25, stealthJog: 2.3, aimWalk: 1.45, aimJog: 2.6,
+    walk: 1.55, jog: 3.9, sprint: 6.6, stealthWalk: 1.25, stealthJog: 2.3, aimWalk: 1.3, aimJog: 2.2,
     accel: 9,                  // m/s^2 ground acceleration toward the wanted speed (jog)
     sprintAccel: 6,            // m/s^2 when building up to a sprint (weight)
     decel: 12,                 // m/s^2 when stopping from walk/jog

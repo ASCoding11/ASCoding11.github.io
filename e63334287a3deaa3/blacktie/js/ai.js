@@ -101,7 +101,7 @@
     c.takeDamage = function (amt, info) { c.scare(info && info.point || c.pos, 4); };
     c.scare = function (from, k) { if (c.fear < 3 || k > c.fear) { c.fear = Math.max(c.fear, k); c.from = from.clone ? from.clone() : new T.Vector3(from.x, from.y, from.z); c.state = 'flee'; c.path = null; } };
     a.root.position.copy(c.pos); a.root.rotation.y = c.yaw;
-    if (c.talk) a.playFull('alert', { loop: true, fade: 0, speed: 0.6 + Math.random() * 0.3 });
+    if (c.talk) a.setIdle('chat', 0);
     RP.G.civilians.push(c); RP.G.ents.push(c);
     return c;
   };
@@ -137,28 +137,28 @@
     // falls by a death clip chosen from the hit and the room around him (chars.js AP.die); one already knocked down
     // by a blast or a car stays down where the ragdoll left him
     if (g.actor.rag) g.actor.rag.alive = false;
-    else g.actor.die({ dir: info && info.dir, speed: g.speed, cover: lowCover, shove: info && (info.explosion || info.car) ? Math.min(2.2, (info.force || 3) * 0.35) : 0 });
+    else g.actor.die({ dir: info && info.dir, speed: g.speed, cover: lowCover, blast: !!(info && (info.explosion || info.car)), shove: info && (info.explosion || info.car) ? Math.min(2.2, (info.force || 3) * 0.35) : 0 });
     g.speed = 0;
-    // drop the weapon as an ammo pickup
-    if (g.model) {
-      var hp = g.actor.bones.hand_r ? g.actor.bones.hand_r.getWorldPosition(new T.Vector3()) : g.pos.clone().setY(g.pos.y + 1);
-      g.actor.hold(null); g.model = null;
-      var dv = imp.clone().multiplyScalar(0.6).add(new T.Vector3((Math.random() - 0.5) * 1.5, 1.5, (Math.random() - 0.5) * 1.5));
-      RP.Items.dropWeapon(g.weapon, hp, dv, { mag: g.mag || 0, reserve: Math.ceil(g.def.mag * (0.5 + Math.random())) }, g.yaw);
-    }
+    dropGun(g, imp.clone().multiplyScalar(0.6).add(new T.Vector3((Math.random() - 0.5) * 1.5, 1.5, (Math.random() - 0.5) * 1.5)));
     RP.emit('guardDown', g, info);
     if (info && info.from && info.from.team === 'player') { RP.G.player.kills++; RP.Alert.event('kill', g); }
     // nearby guards react
     RP.G.guards.forEach(function (o) { if (o !== g && o.alive && o.pos.distanceTo(g.pos) < 22) { alertGuard(o, RP.G.player.pos, false); if (Math.random() < 0.3) say(o, 'down'); } });
+  }
+  // his weapon falls where he does, to be picked up
+  function dropGun(g, v) {
+    if (!g.model) return;
+    var hp = g.actor.bones.hand_r ? g.actor.bones.hand_r.getWorldPosition(new T.Vector3()) : g.pos.clone().setY(g.pos.y + 1);
+    g.actor.hold(null); g.model = null;
+    RP.Items.dropWeapon(g.weapon, hp, v, { mag: g.mag || 0, reserve: Math.ceil(g.def.mag * (0.5 + Math.random())) }, g.yaw);
   }
   AI.takenDown = function (g, p) {
     g.ko = true; g.alive = false; g.state = 'ko'; g.cover = null; g.path = null;
     g.yaw = p.yaw; g.actor.root.rotation.y = g.yaw;
     g.actor.setUpper(null, 0.1);
     g.actor.playFull('takedownVictim', { fade: 0.1, hold: true });
-    if (g.model) g.actor.hold(null);
     RP.emit('guardDown', g, { takedown: true });
-    RP.after(0.1, function () { if (!g.actor.rag) g.actor.die({ clip: 'takedownVictim' }); });   // the clip ends lying down: fit it to the ground and keep it
+    RP.after(0.1, function () { dropGun(g, new T.Vector3(Math.cos(g.yaw) * -0.7, 0.4, Math.sin(g.yaw) * 0.7)); if (!g.actor.rag) g.actor.die({ clip: 'takedownVictim' }); });   // the clip ends lying down: fit it to the ground and keep it
   };
 
   // ------------------------------------------------------------------ speaking (subtitle + sound)
@@ -406,15 +406,18 @@
       if (g.cover) { g.cover.taken = g; if (g.flank && Math.random() < 0.3) say(g, 'flank'); }
       g.coverT = 6 + Math.random() * 6; g.atCover = false; g.path = null;
     }
-    var shooting = false;
+    var shooting = false; g.running = false;
     if (g.cover && !g.atCover) {
       var mv = goTo(g, g.cover.x, g.cover.z, dt);
-      // run there, shooting on the move at a lower rate if they can see the player
-      moveBody(g, mv.dx, mv.dz, 3.7 * (g.retreat ? 1.2 : 1), dt, !seen);
-      if (seen) faceTo(g, p.pos, dt, 8);
+      // run there, looking where they are going; firing on the way (at a lower rate) only while that is roughly at the
+      // player. Nobody runs sideways at full tilt with a rifle up
+      var onWay = seen && (mv.dx * (p.pos.x - g.pos.x) + mv.dz * (p.pos.z - g.pos.z)) > 0.75 * dP;
+      moveBody(g, mv.dx, mv.dz, (onWay ? 3.0 : 3.9) * (g.retreat ? 1.2 : 1), dt, !onWay);
+      if (onWay) faceTo(g, p.pos, dt, 8);
+      g.running = !onWay && g.speed > 2.6;
       if (mv.d < 0.5 || (mv.d < 1.5 && g.stuckT > 1)) { g.atCover = true; g.peekT = 0.6 + Math.random(); g.peek = 0; }   // (near enough, and something is in the way: take cover here)
       else if (g.stuckT > 2) { g.badCover = g.cover; g.cover.taken = null; g.cover = null; g.stuckT = 0; }   // can't get there: choose another spot
-      shooting = seen && Math.random() < 0.5;
+      shooting = onWay && Math.random() < 0.5;
     } else if (g.cover && g.atCover) {
       g.speed = M.approach(g.speed, 0, 10, dt);
       // hide <-> peek cycle
@@ -431,16 +434,17 @@
       if (g.strafeT <= 0) { g.strafeDir = Math.random() < 0.5 ? 1 : -1; g.strafeT = 1 + Math.random() * 2; }
       var to = p.pos.clone().sub(g.pos); to.y = 0; var dd = to.length(); to.normalize();
       if (g.stuckT > 0.6) { g.strafeDir = -(g.strafeDir || 1); g.stuckT = 0; }
-      var side = new T.Vector3(-to.z, 0, to.x).multiplyScalar(g.strafeDir), want = side;
-      if (dd > (d.range ? d.range[1] * 0.5 : 20)) { var mc = goTo(g, p.pos.x, p.pos.z, dt); want = _want.set(mc.dx, 0, mc.dz); }   // close in along a path (straight at the player ran into the first wall between)
-      if (!g.ty.stay) moveBody(g, want.x, want.z, dd > 12 ? 3.5 : 1.6, dt, false); else g.speed = 0;
-      faceTo(g, p.pos, dt, 8);
-      shooting = seen;
+      var side = new T.Vector3(-to.z, 0, to.x).multiplyScalar(g.strafeDir), want = side, closing = false;
+      if (dd > (d.range ? d.range[1] * 0.5 : 20)) { var mc = goTo(g, p.pos.x, p.pos.z, dt); want = _want.set(mc.dx, 0, mc.dz); closing = true; }   // close in along a path (straight at the player ran into the first wall between)
+      var turned = closing && !seen;   // (coming round a corner: he looks where he is going until he sees them)
+      if (!g.ty.stay) moveBody(g, want.x, want.z, closing ? 3.0 : dd > 12 ? 2.1 : 1.5, dt, turned); else g.speed = 0;
+      if (!turned) faceTo(g, p.pos, dt, 8);
+      g.running = turned; shooting = seen;
     }
     // attack tokens: only a few shoot at once
     if (shooting && !g.token && tokens < maxTok) { g.token = true; tokens++; }
     if (!shooting && g.token && Math.random() < dt * 0.8) { g.token = false; tokens--; }
-    g.actor._up = g.cover && g.atCover && !g.peek ? (g.cover.low ? 'crouchAim' : 'holdRifle') : 'aimIdle';
+    g.actor._up = g.running || (g.cover && g.atCover && !g.peek) ? 'holdRifle' : 'aimIdle';
     g.crouch = g.cover && g.atCover && g.cover.low && !g.peek ? 1 : 0;
     if (shooting && g.token && g.mag > 0 && g.reloadT <= 0 && g.fireCd <= 0) guardFire(g, p, dP);
   }
@@ -544,7 +548,9 @@
       // a pistol stays down at the side until there is trouble (on post or on patrol the arms hang and swing)
       var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? null : 'holdPistol';
       a.setUpper(up, 0.25);
-      a.drive({ speed: g.speed, dir: rel, strafe: g.state === 'combat' ? 1 : 0, stealth: g.crouch || 0, sprint: 0, turnRate: 0 });
+      var up2 = g.state === 'combat' && !g.running, low = g.crouch && g.speed < 0.3;
+      a.setIdle(low ? 'hide' : null);
+      a.drive({ speed: g.speed, dir: rel, strafe: up2 ? 1 : 0, ready: up2 ? 1 : 0, stealth: g.crouch || 0, sprint: 0, turnRate: 0 });
       if (g.state === 'combat' && g.lastSeen) {
         var e = g.actor.chest(new T.Vector3()), t = RP.G.player.actor.chest(new T.Vector3()), dy = t.y - e.y, dh = Math.hypot(t.x - e.x, t.z - e.z);
         a.setAim(Math.atan2(dy, dh), 0); a.weaponAim = g.actor._up === 'aimIdle' || g.actor._up === 'aimPistol' ? 1 : 0; a.weaponPitch = Math.atan2(dy, dh);
@@ -553,8 +559,8 @@
     });
     RP.G.civilians.forEach(function (c) {
       var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
-      a.drive({ speed: c.speed, dir: 0, strafe: 0, stealth: c.state === 'cower' ? 1 : 0, sprint: c.speed > 4 ? 1 : 0 });
-      a.setUpper(c.state === 'cower' ? null : null);
+      a.setIdle(c.state === 'cower' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
+      a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });
       a.update(dt);
     });
   };

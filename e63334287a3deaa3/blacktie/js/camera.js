@@ -235,12 +235,10 @@
       cam.position.copy(eye);
       cam.fov = C.scoped ? 14 : 72;
       p.actor.root.visible = C.scoped ? false : true;
-      if (p.actor.hat) p.actor.hat.visible = false;
       // no head of your own in view (the run leans it past the eye): the head bone shrinks to nothing, taking the face,
       // hair and eyes with it; its position (the eye) is unchanged
       if (p.actor.bones.Head) p.actor.bones.Head.scale.setScalar(0.001);
     } else {
-      if (p.actor.hat) p.actor.hat.visible = true;
       if (p.actor.bones.Head && p.actor.bones.Head.scale.x !== 1) p.actor.bones.Head.scale.setScalar(1);
       // Keep the camera out of walls, with room for the near plane (it reaches 13 to 16 cm out to the corners of the
       // view, so a camera that merely isn't inside a wall still shows through it along one edge of the screen).

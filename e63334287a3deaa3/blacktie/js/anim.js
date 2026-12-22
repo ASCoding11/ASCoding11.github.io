@@ -1,19 +1,24 @@
 /*
  * Motion library (RP.Anim): the clips every person in Agent 00X moves with, and the pose maths the characters are
- * built on. Rebuilt in December 2026: the old library (71 clips from another game, most of them hand-keyed) and the
- * three.js AnimationMixer that played it are gone.
+ * built on.
  *
- * assets/anim.json + assets/anim.bin hold 60 clips baked on the agent's skeleton by tools/anims (see its README):
- * walks, runs, sidesteps, crouches, idles, punches, kicks, falls, get-ups and the rest come from motion capture
- * (CMU Graphics Lab Motion Capture Database) and from Quaternius' Universal Animation Library 1 and 2 (CC0), retargeted
- * onto this skeleton; the takedown pair is kept from the previous library. Licences and credits: CREDITS.md.
+ * assets/anim.json + assets/anim.bin hold the clips tools/anims bakes on the people's skeleton (see its README and
+ * library.py, which lists every clip and where it is cut from): walks, runs, idles, talk, phone calls and small habits
+ * from Microsoft Rocketbox, the weapon-up steps from 100STYLE, crouches, a jog, falls and get-ups from the CMU motion
+ * capture database, and the punches, rolls, climbs and swims of Quaternius' Universal Animation Libraries. Licences and
+ * credits: CREDITS.md.
  *
  * Every locomotion loop starts on its left foot's strike, so loops blended on one shared phase stay in step, and
- * records its own speed (m/s), stride (m per cycle, character frame [x left, z forward]) and foot contacts.
+ * records its own speed (m/s), stride (m per cycle, character frame [x left, z forward]) and foot contacts. A strike
+ * records when it lands (hit, s), a fall where the head comes to rest (head: x left, z forward), a get-up how the body
+ * lies as it starts (lie: hips to chest, rad, + left; the hips' x and z), the takedown how far behind the other man it
+ * stands as it goes (path: [time, metres], ...).
  *
- * Binary layout, per clip at byte `off`: the joints that never move (int16 x4 quaternion each, /32767), then every
- * frame's moving joints (int16 x4), then every frame's hip position (int16 x3, times posScale: metres in the root
- * bone's frame, Z up), padded to 4 bytes. 30 frames a second; a loop's last frame equals its first.
+ * Binary layout, per clip at byte `off`: the joints that never move (a rotation each), then every frame's moving
+ * joints, then every frame's hip position (int16 x3, times posScale: metres in the root bone's frame, Z up), padded to
+ * 4 bytes. A rotation is 6 bytes, "smallest three": the largest of its four numbers is left out, the others are 15 bits
+ * each (0..32767 for -0.707..0.707), and the top bits of the first two words say which one is missing. Clips keep
+ * their own frame rate (n frames over dur seconds); a loop's last frame equals its first.
  *
  * A pose is { q: Float32Array (x, y, z, w per joint, in the library's joint order), p: Float32Array(3) the hips }.
  */
@@ -41,22 +46,20 @@
   function decode(j, buf) {
     A.bones = j.bones; NB = A.NB = j.bones.length; A.bytes = buf.byteLength;
     j.bones.forEach(function (n, i) { A.idx[n] = i; });
-    var dv = new DataView(buf), s = 1 / 32767, ps = j.posScale;
+    var dv = new DataView(buf), ps = j.posScale, off = 0, R = new Float32Array(4), IR2 = Math.SQRT1_2;
+    // one packed rotation at `off` into R
+    function rotation() {
+      var a = dv.getUint16(off, true), b = dv.getUint16(off + 2, true), c = dv.getUint16(off + 4, true), m = (a >> 15) | ((b >> 15) << 1), k = 0; off += 6;
+      var x = ((a & 32767) / 16383.5 - 1) * IR2, y = ((b & 32767) / 16383.5 - 1) * IR2, z = ((c & 32767) / 16383.5 - 1) * IR2, w = Math.sqrt(Math.max(0, 1 - x * x - y * y - z * z));
+      if (k === m) R[k++] = w; R[k++] = x; if (k === m) R[k++] = w; R[k++] = y; if (k === m) R[k++] = w; R[k++] = z; if (k === m) R[k++] = w;
+    }
     Object.keys(j.clips).forEach(function (name) {
-      var c = j.clips[name], n = c.n, off = c.off, q = new Float32Array(n * NB * 4), p = new Float32Array(n * 3), i, f, b, o;
-      for (i = 0; i < c.c.length; i++) {
-        b = c.c[i];
-        var x = dv.getInt16(off, true) * s, y = dv.getInt16(off + 2, true) * s, z = dv.getInt16(off + 4, true) * s, w = dv.getInt16(off + 6, true) * s; off += 8;
-        for (f = 0; f < n; f++) { o = (f * NB + b) * 4; q[o] = x; q[o + 1] = y; q[o + 2] = z; q[o + 3] = w; }
-      }
-      for (f = 0; f < n; f++) for (i = 0; i < c.a.length; i++) {
-        o = (f * NB + c.a[i]) * 4;
-        q[o] = dv.getInt16(off, true) * s; q[o + 1] = dv.getInt16(off + 2, true) * s; q[o + 2] = dv.getInt16(off + 4, true) * s; q[o + 3] = dv.getInt16(off + 6, true) * s; off += 8;
-      }
-      for (f = 0; f < n; f++) { p[f * 3] = dv.getInt16(off, true) * ps; p[f * 3 + 1] = dv.getInt16(off + 2, true) * ps; p[f * 3 + 2] = dv.getInt16(off + 4, true) * ps; off += 6; }
-      for (o = 0; o < q.length; o += 4) { var l = 1 / (Math.hypot(q[o], q[o + 1], q[o + 2], q[o + 3]) || 1); q[o] *= l; q[o + 1] *= l; q[o + 2] *= l; q[o + 3] *= l; }
+      var c = j.clips[name], n = c.n, q = new Float32Array(n * NB * 4), p = new Float32Array(n * 3), i, f; off = c.off;
+      for (i = 0; i < c.c.length; i++) { rotation(); for (f = 0; f < n; f++) q.set(R, (f * NB + c.c[i]) * 4); }
+      for (f = 0; f < n; f++) for (i = 0; i < c.a.length; i++) { rotation(); q.set(R, (f * NB + c.a[i]) * 4); }
+      for (i = 0; i < n * 3; i++, off += 2) p[i] = dv.getInt16(off, true) * ps;
       A.clips[name] = { name: name, n: n, dur: c.dur, loop: !!c.loop, q: q, p: p, speed: c.speed || 0, stride: c.stride ? Math.hypot(c.stride[0], c.stride[1]) : 0,
-        strideV: c.stride || null, contacts: c.contacts || null, rm: c.rm || null, hit: c.hit, head: c.head || null, src: c.src };
+        strideV: c.stride || null, contacts: c.contacts || null, rm: c.rm || null, hit: c.hit, head: c.head || null, lie: c.lie || null, path: c.path || null, src: c.src };
     });
     // which way the hips face in each frame (rad, + to the character's left): the strikes turn the hips into the blow
     var pi = A.idx.pelvis; if (pi == null) return;

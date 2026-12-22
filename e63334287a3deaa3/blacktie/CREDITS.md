@@ -2,31 +2,40 @@
 
 Every outside asset in this game, where it came from and its licence. Everything else is made in code in `js/`: the
 town, buildings, sea, sky, textures, weapons, props, sounds, the animation layers laid over the clips (aiming, weapon
-grips, reloads, draws, the fingers), the headwear and the recolouring.
+grips, reloads, draws, planted feet, the fingers) and the clothes tints.
 
-## Characters (`assets/agent.glb`, `suit.glb`, `tac.glb`, `civm1.glb`, `civm2.glb`, `civf1.glb`, `civf2.glb`)
+## Characters (`assets/*.glb`)
 
-Built for this game by `tools/chars/` (Blender as a Python module) from these sources:
+All twelve people are avatars from the **Microsoft Rocketbox Avatar Library**
+(https://github.com/microsoft/microsoft-rocketbox), MIT License, Copyright (c) 2020 Microsoft (the full notice is at the
+end of this file). They were changed for this game by `tools/chars/`: bound to the game's own skeleton, given lower-detail
+copies, their textures packed into one atlas each and resized, some clothes recoloured, and lettering, badges and flags
+painted out. The library's people are made-up characters, not real ones.
 
-| What | Source | Licence |
-|---|---|---|
-| MakeHuman base mesh (hm08), shape targets, `game_engine` rig and skin weights | MPFB 2 data, https://files.makehumancommunity.org/plugins/mpfb2-latest.zip (data files only, not the GPL add-on code) | CC0 (https://static.makehumancommunity.org/about/license.html) |
-| MakeHuman system assets: skins, eyes, eyebrows, eyelashes, hair (`short01-04`, `ponytail01`, `bob02`), clothes (`male_elegantsuit01`, `male_casualsuit01`, `male_casualsuit06`, `female_elegantsuit01`, `female_casualsuit01`) and shoes (`shoes01`, `03`, `04`, `05`, `06`) | https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip | CC0 (each file: "explicitly released as CC0 in september 2020") |
-| Skeleton bone names and rest orientations | the Universal Animation Library skeleton by Quaternius, taken from WWII: Frontline's `hero.glb` | CC0 |
+| File | Rocketbox avatar | File | Rocketbox avatar |
+|---|---|---|---|
+| `agent.glb` | Professions/Business_Male_03 | `civm1.glb` | Adults/Male_Adult_01 |
+| `sentry.glb` | Professions/Security_Male_01 | `civm2.glb` | Adults/Male_Adult_08 |
+| `sentry2.glb` | Professions/Police_Male_04 | `civm3.glb` | Adults/Male_Adult_14 |
+| `enforcer.glb` | Professions/Police_Male_02 | `civf1.glb` | Adults/Female_Adult_03 |
+| `elite.glb` | Professions/Business_Male_05 | `civf2.glb` | Adults/Female_Adult_13 |
+| `marksman.glb` | Professions/Military_Male_06 | `civf3.glb` | Adults/Female_Adult_17 |
 
-Every clothes texture is recomputed in code from the MakeHuman UV layouts (recoloured fabric, satin lapels, shirt
-front and studs, linen slub, stripes; source prints and logos are flattened out); the bow tie and the plate carrier
-are modelled in code. No real person is modelled; faces are mixes of MakeHuman's generic shape targets.
+The skeleton's bone names and rest orientations are those of the Universal Animation Library by Quaternius (CC0).
 
 ## Animation (`assets/anim.json`, `anim.bin`)
 
-Baked for this game by `tools/anims/` (see its README), retargeted onto the characters' skeleton:
+Baked for this game by `tools/anims/` (see its README): cut, looped, grounded and moved onto the game's skeleton. Every
+clip here is therefore a changed copy of its source.
 
 | What | Source | Licence |
 |---|---|---|
-| Walking (forward, back, sideways), jogging, sprinting, crouched walking and running, standing idles, the rifle aim, the boxing guard and punches, the kick, the long-weapon swing and the overhead chop, dodges, the vault, the sudden stop, the stumble, the forward and slipping falls, the get-up from face down | CMU Graphics Lab Motion Capture Database, https://mocap.cs.cmu.edu/, trials 07_01, 09_02, 09_12, 14_01, 22_12, 35_01, 77_02, 77_03, 77_10, 79_01, 79_08, 79_96, 83_01, 90_16, 90_18, 124_07, 127_05, 127_07, 127_25, 135_04, 136_09, 136_11, 137_28, 139_02, 139_14, 139_16, 143_23, 143_40; as glTF on each capture's own skeleton (joint rotations unchanged) from https://huggingface.co/datasets/codepawl/cmu-mocap-glb | Free to use, including in products; the data itself may not be resold (https://mocap.cs.cmu.edu/faqs.php). The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
-| Talking, on the phone, arms folded, sitting, driving, swimming, the pistol aim, jumps and landings, the roll, climbing up, picking up, the throw, being hit, the stagger, the get-up from face up, the fall back and to the sides, and the relaxed finger pose put on the CMU clips (the captures have no finger motion) | Universal Animation Library and Universal Animation Library 2, Standard editions, by Quaternius (https://quaternius.com/), from OpenGameArt | CC0 |
-| The takedown pair (`takedown`, `takedownVictim`) | kept unchanged from the game's previous animation library, a copy of WWII: Frontline's build, made from the Universal Animation Library (Standard) by Quaternius and CMU motion capture | CC0 and the CMU terms above |
+| The standing idles and the small habits (looking round, brushing a sleeve, rolling the neck), the agent's walk and sprint, the women's walk and run, the slow run with a weapon up, stopping, squatting behind cover, waiting, talking, listening, phoning, texting, sitting | Microsoft Rocketbox Avatar Library animations, https://github.com/microsoft/microsoft-rocketbox: `m_idle_neutral_01`, `_02`, `_08`, `m_idle_look_around_01`, `m_idle_dust_01`, `_02`, `m_idle_roll_head_01`, `m_idle_waiting_01`, `m_walk_neutral`, `m_run_slow_01`, `m_run_neutral_01` (its hands), `m_run_fast_02`, `m_run_stop`, `m_crouch_idle`, `m_gestic_talk_neutral_01`, `m_gestic_talk_relaxed_01`, `m_gestic_listen_neutral_01`, `m_cell_phone_talk_01`, `m_cell_phone_textmessage`, `m_sit_chair_idle_neutral_01`, `f_idle_neutral_02`, `f_idle_waiting_01`, `f_walk_neutral_02`, `f_run_neutral`, `f_gestic_talk_neutral_01`, `f_gestic_talk_relaxed_01`, `f_cell_phone_textmessage` | MIT, Copyright (c) 2020 Microsoft (notice below) |
+| Standing, walking and sidestepping with a weapon up | **The 100STYLE Dataset - Ian Mason**, https://ianxmason.github.io/100style/, https://zenodo.org/record/8127870 (Mason, Starke and Komura, "Real-Time Style Modelling of Human Locomotion via Feature-Wise Transformations and Local Motion Phases", 2022): takes `Swat_ID`, `Swat_FW`, `Swat_BW`, `Swat_SW`, `Neutral_SR`, cut, looped and changed for this game | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ |
+| The jog, walking backwards, crouched standing, walking, running and sidestepping, cowering, the rifle aim, the hooks, uppercut and kick, the swings and the chop, the throw, both jumps, the dodges, the vault, the stumble, the fall forward, the fall onto the side and the get-up from face down | CMU Graphics Lab Motion Capture Database, https://mocap.cs.cmu.edu/, trials 09_02, 14_01, 16_03, 22_12, 49_04, 77_03, 77_09, 77_10, 79_96, 80_71, 83_01, 124_07, 127_25, 135_04, 136_09, 136_11, 139_14, 139_16, 139_18, 143_20, 143_39; as glTF on each capture's own skeleton (joint rotations unchanged) from https://huggingface.co/datasets/codepawl/cmu-mocap-glb | Free to use, including in products; the data itself may not be resold (https://mocap.cs.cmu.edu/faqs.php). The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
+| The jab and the cross and their guard, the pistol aim, driving, swimming, landings, the roll, climbing up, picking up, being hit, the stagger, the fall back, the fall from a blast, the get-up from face up, and both sides of the takedown (made in `tools/anims/pair.py` from `Idle_Shield_Break` and `LayToIdle`) | Universal Animation Library and Universal Animation Library 2, Standard editions, by Quaternius (https://quaternius.com/), from OpenGameArt | CC0 |
+
+## Code in `assets/`
 
 `assets/lib/meshopt_decoder.js` (for the characters' compressed meshes): three.js examples (Arseny Kapoulkine), MIT.
 
@@ -41,3 +50,22 @@ Baked for this game by `tools/anims/` (see its README), retargeted onto the char
 Amalfi is a real town. The map was laid out by hand from public photos and maps; no map data (OpenStreetMap or other)
 was downloaded or used, so no map-data attribution applies. Villa Calcara, the Lantern Bureau, the Halcyon Group,
 every character, weapon and vehicle name are invented. No real businesses, brands or people appear.
+
+## Microsoft Rocketbox Avatar Library: licence notice
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
