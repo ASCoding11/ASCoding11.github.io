@@ -52,7 +52,7 @@
       converge: 380                    // m, wing guns cross here
     },
     bomb: { speed: 0, drag: 0.012, direct: 700, near: 260, nearR: 26, landR: 34, landDmg: 420 },   // dmg per hit, radii in m
-    rocket: { speed: 60, boost: 320, burn: 1.1, dmg: 150, r: 11, life: 5 },   // m/s added at launch, m/s gained while burning, s
+    rocket: { speed: 60, boost: 320, burn: 1.1, dmg: 150, r: 11, life: 5, converge: 600 },   // m/s added at launch, m/s gained while burning, s; m where the two wings' rockets meet
     torpedo: { speed: 22, dmg: 420, life: 70 },
     flak: { speed: 650, r: 32, dmg: 34, cool: 2.4, range: 4200 },     // heavy AA: m/s shell, m burst radius, s between rounds
     light: { speed: 800, rate: 7, dmg: 1.6, range: 1700, spread: 0.012 },   // light AA cannon

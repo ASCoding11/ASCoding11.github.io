@@ -10,6 +10,7 @@
              stick; short landings still catch it; auto-land is quick, hands back control and is left alone by fighters.
    helper    the mouse helper: the nose keeps up with a moving circle, hard turns hold their height, a dive at a target stays
              yours until the last safe moment, and the sea and a mountain range are still cleared with the aim held into them.
+   rockets   with the HUD's rocket mark on a flak pit, a rocket from under either wing hits it, from 400 to 1,100 m.
    fight     enemy fighters can be beaten: no faster than you flat out, slower round a long turn, and only 1 / 2 / 3 on you at
              once; a new save starts on Recruit and a saved difficulty is left alone.
    ending    pausing just after a win or a death still brings the results or the failed screen.
@@ -88,6 +89,17 @@ const PARTS = {
         return out; }, [kind, v]);
       ok(r.lost < 20 && r.end < 3, kind + ': a hard turn right round holds its height', r); ok(r.lag < lag, kind + ': the nose keeps up with a circle moving 12 degrees a second (within ' + lag + ')', r.lag); ok(r.overshoot < 1.2, kind + ': and does not swing past a small correction', r.overshoot);
       ok(r.dives.every(d => d[0] < near), kind + ': dives of 15, 30 and 50 degrees stay yours to within ' + near + ' m', r.dives); ok(!r.died && r.dives.every(d => d[1] > 12), kind + ': and still miss the sea' + (kind === 'jet' ? ', and the hills' : ''), r); }
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async rockets(b) {
+    const p = await open(b); await start(p, 'reefraid');
+    const r = await p.evaluate(() => { __IW__.god(true); const V = THREE.Vector3, P = IW.player, pit = IW.units.byTag('flak')[0], out = {}; pit.damage = () => {}; for (const e of IW.units.planes) if (!e.isPlayer) e.gone = true; __IW__.step(2); if (!IW.combat.predictRocket) return { none: 'no rocket mark in this build' };
+      const at = pit.pos.clone(); at.y += pit.hy * 0.5;
+      for (const d of [400, 700, 1100]) for (const wing of [0, 1]) { const from = at.clone().add(new V(-Math.cos(0.21) * d, Math.sin(0.21) * d, 0)); let up = 0, side = 0, r = null;
+        for (let n = 0; n < 12; n++) { const a = at.clone().add(new V(0, up, side)).sub(from).normalize(); __IW__.teleport(from.x, from.y, from.z, a.x, a.y, a.z, 125); r = IW.combat.predictRocket(P); if (r.hit === pit) break; const k = d / Math.max(50, r.p.distanceTo(from)), hit = from.clone().add(r.p.clone().sub(from).multiplyScalar(k)); up += (at.y - hit.y) * 0.8; side += (at.z - hit.z) * 0.8; }
+        const h0 = IW.mission.stats.rocketHits; P.rkN = wing; IW.combat.rocket(P); __IW__.teleport(from.x, from.y + 900, from.z, -1, 0, 0, 125); __IW__.step(300); out[d + (wing ? ' right' : ' left')] = [r.hit === pit, IW.mission.stats.rocketHits - h0]; }
+      return out; });
+    ok(!r.none && Object.values(r).every(x => x[0]), 'the mark finds the pit from 400, 700 and 1,100 m', r); ok(!r.none && Object.values(r).every(x => x[1] === 1), 'and the rocket, from either wing, hits what the mark is on', r);
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async fight(b) {
