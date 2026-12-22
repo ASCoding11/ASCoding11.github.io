@@ -28,7 +28,7 @@
   // the title: the mission you are on (the one with a checkpoint, else the next one to fly), a pip for each of the
   // ten, and one loud button that takes you to it
   function title() {
-    const L = IW.missions.list, cp = IW.save.cp, cpd = cp && IW.missions.byId[cp.mission], all = allDone(), d = cpd || IW.missions.pick();
+    const L = IW.missions.list, cp = IW.missions.cp(), cpd = cp && IW.missions.byId[cp.mission], all = allDone(), d = cpd || IW.missions.pick();
     $('tNowK').textContent = all && !cpd ? 'Campaign complete' : (d.num ? T('Mission {n} of {m}', { n: d.num, m: L.length - 1 }) + ' · ' : '') + T(d.kind);
     $('tNowT').textContent = all && !cpd ? 'The Kalder Sea is open' : d.title;
     $('tNowL').textContent = all && !cpd ? 'Fly any mission again for a better medal.' : cpd ? T('Checkpoint {n} is saved.', { n: Math.ceil(cp.idx) }) : d.line;
@@ -119,14 +119,17 @@
 
   // ---------------------------------------------------------------- settings
   const S = IW.S;
-  function settingsFill() { $('sQ').value = S.quality; $('sCtl').value = S.control; $('sSens').value = S.sens; $('sInv').checked = S.invert; $('sAssist').value = S.assist; $('sBright').value = S.bright; $('sVol').value = S.vol; $('sMotion').checked = S.motion; $('sMute').checked = S.mute; }
-  $('sQ').onchange = e => { IW.world.setQuality(+e.target.value); IW.hud.toast('Shadows and detail change on the next mission'); };
+  function settingsFill() { $('sQ').value = S.quality; $('sCtl').value = S.control; $('sSens').value = S.sens; $('sInv').checked = S.invert; $('sAssist').value = S.assist; $('sBright').value = S.bright; $('sVol').value = S.vol; $('sMusic').value = S.music; $('sMotion').checked = S.motion; $('sMute').checked = S.mute; later(); }
+  // the sharpness of the picture changes at once; shadows, clouds and models are set up when the page loads, and the line under Graphics says so
+  const later = () => { $('sQNote').hidden = IW.world.QUALITY[S.quality] === IW.world.Q; };
+  $('sQ').onchange = e => { IW.world.setQuality(+e.target.value); later(); };
   $('sCtl').onchange = e => { S.control = e.target.value; IW.persist(); };
   $('sSens').oninput = e => { S.sens = +e.target.value; IW.persist(); };
   $('sInv').onchange = e => { S.invert = e.target.checked; IW.persist(); };
   $('sAssist').oninput = e => { S.assist = +e.target.value; IW.persist(); };
   $('sBright').oninput = e => { S.bright = +e.target.value; IW.world.setBrightness(S.bright); IW.persist(); };
   $('sVol').oninput = e => { S.vol = +e.target.value; IW.audio.setVolume(S.vol); IW.persist(); };
+  $('sMusic').oninput = e => { S.music = +e.target.value; IW.persist(); };
   $('sMotion').onchange = e => { S.motion = e.target.checked; IW.persist(); };
   $('sMute').onchange = e => { S.mute = e.target.checked; IW.audio.setMute(S.mute); IW.persist(); };
   // EN | ES in Settings: whole sentences are turned over by lang.js; what is put together here is filled in again

@@ -584,7 +584,10 @@
     for (const o of g.scene.children.slice()) { if (A.T[o.name]) console.warn('WWII: Ironwing: two models are named ' + o.name + '; root names must be unique across the files'); A.adopt(o, group === 'mixed' ? (SHIP[o.name] ? 'ship' : 'air') : group); }
     res();
   }, undefined, rej));
-  const loader = () => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); return L; };
+  // The normal and ORM pictures are files of their own (assets/*-maps.bin, tools/vehicles/split.mjs), fetched when a material
+  // asks for them. Low draws neither (texMat), so there the asking is taken out before the materials are made
+  const plain = parser => { for (const m of parser.json.materials || []) { delete m.normalTexture; delete m.occlusionTexture; if (m.pbrMetallicRoughness) delete m.pbrMetallicRoughness.metallicRoughnessTexture; } return { name: 'IW_plain' }; };
+  const loader = () => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); if (IW.world.Q && IW.world.Q.name === 'low') L.register(plain); return L; };
   A.load = function (onProgress) {
     if (IW.params.has('standin') || !THREE.GLTFLoader) return Promise.resolve(false);
     const L = loader(), files = [['aircraft', 'air'], ['ships', 'ship']]; let done = 0;

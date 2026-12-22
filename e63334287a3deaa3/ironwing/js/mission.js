@@ -19,7 +19,7 @@
     const W = IW.world, U = IW.units;
     U.remove(); IW.combat.clear(); IW.fx.clear(); W.reset();
     M.def = def; M.objs = []; timers = []; conds = []; M.flags = Object.assign({}, data && data.flags || {}); M.time = data && data.time || 0;
-    M.finished = M.failed = false; M.markers = []; M.wards = []; M.alert = null; M.cp = cp || 0; M.cpData = data || null;
+    M.finished = M.failed = false; M.markers = []; M.wards = []; M.alert = null; M.far = false; farT = 0; M.cp = cp || 0; M.cpData = data || null;
     M.stats = Object.assign(freshStats(), data && data.stats || {});
     M.killed = new Set(data && data.dead || []);
     M.opening = null; M.loading = true;  // a radio line said while the mission is being set up waits for play to begin (main.js says it)
@@ -133,6 +133,14 @@
     return out;
   };
 
+  /* the sea has no edge: 25 km from every ship, target, aircraft in your care and objective, the HUD says to turn back (M.far) */
+  const FAR = 25000; let farT = 0;
+  function astray() {
+    const P = IW.player.pos, near = o => { const p = o.pos || o; return Math.hypot(p.x - P.x, p.z - P.z) < FAR; };
+    const marks = () => M.objs.some(o => { const m = o.state === 'active' && o.marker && o.marker(); return m && [].concat(m).some(near); });
+    M.far = !(IW.units.ships.some(s => s.alive && near(s)) || IW.units.structures.some(near) || M.wards.some(w => w.alive && near(w)) || marks());
+  }
+
   // ---------------------------------------------------------------- per step
   M.step = function (dt) {
     if (!M.def || M.finished || M.failed) return;
@@ -140,6 +148,7 @@
     for (let i = timers.length - 1; i >= 0; i--) if (M.time >= timers[i].t) { const t = timers[i]; timers.splice(i, 1); t.fn(); if (M.finished || M.failed) return; }
     for (let i = conds.length - 1; i >= 0; i--) { let ok = false; try { ok = conds[i].cond(); } catch (e) { console.error(e); } if (ok) { const c = conds[i]; conds.splice(i, 1); c.fn(); if (M.finished || M.failed) return; } }
     if (M.def.step) M.def.step(M, dt);
+    if ((farT -= dt) <= 0) { farT = 1; astray(); }
     if (M.objs.some(o => o.id === 'land' && o.state === 'active')) homeward(dt);
   };
   // ---------------------------------------------------------------- shared events

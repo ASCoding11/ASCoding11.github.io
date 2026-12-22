@@ -136,7 +136,16 @@
   // localStorage 'ironwing:save' = { v: 2, diff, missions: { id: { done, medal, best, diff } }, settings: {...},
   //   cp: { mission, diff, idx, data }, seen: { id: 1 } (opening films already watched), last: id (the mission last started) }
   const KEY = 'ironwing:save';
-  const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, motion: false, mute: false };
+  const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, music: 0.5, motion: false, mute: false };
+  // a setting of the wrong type or out of its range (a save edited by hand, or half written) goes back to where it starts:
+  // a volume that is not a number would stop the sound engine altogether
+  const RANGE = { quality: [0, 2], sens: [0.3, 2.5], assist: [0, 1], bright: [0.7, 1.4], vol: [0, 1], music: [0, 1] };
+  function settings(s) {
+    const o = Object.assign({}, DEFAULT_SETTINGS, s && typeof s === 'object' ? s : {});
+    for (const k in DEFAULT_SETTINGS) { const d = DEFAULT_SETTINGS[k], r = RANGE[k], v = o[k];
+      if (typeof v !== typeof d || (r && !(v >= r[0] && v <= r[1])) || (k === 'quality' && v % 1) || (k === 'control' && v !== 'aim' && v !== 'direct')) o[k] = d; }
+    return o;
+  }
   function fresh() { return { v: 2, diff: 0, missions: {}, settings: Object.assign({}, DEFAULT_SETTINGS), cp: null, seen: {}, last: null }; }
   function load() {
     let s = null;
@@ -145,7 +154,7 @@
     // v1 (five missions, no films) becomes v2 as it stands: the mission ids did not change, so medals, the checkpoint
     // and the settings all carry over; it only gains the two new fields
     if (s.v === 1) s.v = 2;
-    s.settings = Object.assign({}, DEFAULT_SETTINGS, s.settings || {});
+    s.settings = settings(s.settings);
     s.missions = s.missions || {}; s.seen = s.seen || {}; s.last = s.last || null;
     return s;
   }
@@ -164,12 +173,14 @@
     const L = IW.missions.list, i = L.findIndex(d => d.id === id), done = k => !!(IW.save.missions[L[k].id] || {}).done;
     return i <= 1 || done(i) || done(i - 1);
   };
+  // the saved checkpoint, if its mission can be flown (one left in a mission that is still locked is kept, but never offered)
+  IW.missions.cp = function () { const c = IW.save.cp; return c && IW.missions.byId[c.mission] && IW.unlocked(c.mission) ? c : null; };
   // the mission the title screen offers: the one with a checkpoint, else the one last started if it is still to do,
   // else the one after the furthest you have finished (Flight School for a new pilot), else the last one
   IW.missions.pick = function () {
     const L = IW.missions.list, by = IW.missions.byId, S = IW.save, done = d => !!(S.missions[d.id] || {}).done;
     if (IW.params.get('m') && by[IW.params.get('m')]) return by[IW.params.get('m')];
-    if (S.cp && by[S.cp.mission]) return by[S.cp.mission];
+    if (IW.missions.cp()) return by[S.cp.mission];
     if (S.last && by[S.last] && IW.unlocked(S.last) && !done(by[S.last])) return by[S.last];
     let far = -1; L.forEach((d, i) => { if (done(d)) far = i; });
     const next = L[far + 1];
