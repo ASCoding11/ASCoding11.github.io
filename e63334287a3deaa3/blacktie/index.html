@@ -85,6 +85,9 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 .mcard b{font:700 26px/1.05 var(--f-title);font-variant-numeric:lining-nums}
 .mcard em{font-style:normal;color:var(--ink-dim);font-size:13px}
 .mcard p{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:rgba(246,241,231,.84)}
+.mhead{grid-column:1/-1;margin:14px 0 0;font:700 26px/1.1 var(--f-title)} .mhead span{margin-left:10px;font:500 14px var(--f-ui);color:var(--ink-dim)}
+.mcard .mgoal{margin-top:auto;padding-top:8px;font:600 13px var(--f-cond);letter-spacing:.04em;color:var(--ink-dim)}
+#clock{margin:8px 0 0 24px;font:600 26px/1 var(--f-cond);font-variant-numeric:tabular-nums lining-nums} #clock small{display:block;margin-top:5px;font-size:13px;letter-spacing:.04em;color:rgba(246,241,231,.86)} body.touch #clock{font-size:21px;margin-top:6px} body.touch #clock small{font-size:12px;margin-top:3px} #clock[hidden]{display:none}
 .mcard .mdone{margin-top:6px;font:600 12px var(--f-cond);letter-spacing:.1em;color:var(--hp);text-transform:uppercase}
 .set{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-items:center;font-size:14px}
 .set label{color:rgba(246,241,231,.82)} .set select,.set input[type=range]{width:100%;min-height:36px;background:#1b2438;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit}
@@ -304,7 +307,7 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
   <div id="objMark"><b></b><i></i><span></span></div>
   <div id="card" class="shade"><small></small><b></b><span></span></div>
   <div id="bl"><canvas id="minimap" width="172" height="172"></canvas><div id="stealthTag">Sneaking</div></div>
-  <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div></div>
+  <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div></div>
   <div id="alert"><span></span><div class="pips"><i></i><i></i><i></i><i></i><i></i></div><div class="cool"><i></i></div></div>
   <div id="speed"><b></b><span></span><i><u></u></i></div>
   <div id="feed"></div>
@@ -451,7 +454,7 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
   if (window.BT_LOCKED) { document.getElementById('btLocked').style.display = 'grid'; document.getElementById('loading').hidden = true; return; }
   if (window.matchMedia && matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
   var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/input.js', 'js/render.js', 'js/sky.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/scans.js', 'js/maptex.js', 'js/landmat.js', 'js/openings.js', 'js/flora.js', 'js/rocks.js', 'js/mapkit.js', 'js/houses.js', 'js/sea.js',
-    'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/hud.js', 'js/missions.js', 'js/main.js',
+    'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/hud.js', 'js/missions.js', 'js/jobs.js', 'js/main.js',
     '../shop/catalog/blacktie.js', '../lockerkit.js', 'locker.js'];   // the looks (README, Agent 00X's Locker)
   if (!/[?&]test\b/.test(location.search)) L.unshift('/e63334287a3deaa3/stats.js');
   L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; if (/stats\.js$/.test(src)) { s.setAttribute('data-game', 'blacktie'); s.setAttribute('data-board', 'off'); }   // (play time only: no boards here, so no Ranked switch)

@@ -27,6 +27,8 @@
   function clearWorld() {
     later.length = 0;
     G.ents.forEach(function (e) { if (e.actor) e.actor.dispose(); });
+    if (G.mission && G.mission.def.clear) G.mission.def.clear();
+    $('clock').hidden = true;
     G.ents = []; G.guards = []; G.civilians = []; G.player = null;
     Run.interact = null; R.hurt = R.low = 0; RP.Items.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Heli.clear();
     RP.Combat.projs.forEach(function (p) { R.scene.remove(p.m); }); RP.Combat.projs = []; RP.Combat.noises = [];
@@ -65,7 +67,7 @@
       if (mm.waveGuards) mm.waveGuards.forEach(function (list, wi) { if (wi < fromStep - 1) list.forEach(function (g) { g.hp = 0; g.alive = false; g.actor.root.visible = false; g.ghost = true; }); });
     }
     enterStep(mm);
-    if (!fromStep) RP.HUD.card(m.free ? 'Free roam' : 'Mission ' + m.num, m.title, m.where, 5.5);
+    if (!fromStep) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : 'Mission ' + m.num, m.title, m.where, 5.5);
     RP.emit('alert', RP.Alert.level);
     R.warm();
     G.paused = false; G.running = true; sound(); keep();
@@ -129,23 +131,27 @@
     if (G.over) return;
     G.over = true; if (won) forget();
     var mm = G.mission, d = mm.def;
-    if (won && !d.free) {
-      var rec = RP.save.done[d.id] || {}; rec.done = true; rec.best = Math.min(rec.best || 1e9, Math.round(G.time));
+    if (won) {
+      var rec = record(d, d.job ? d.score(mm) : Math.round(G.time));
       if (d.id === 'villa' && mm.unseen) rec.ghost = true;
-      RP.save.done[d.id] = rec; RP.writeSave();
+      RP.writeSave();
     }
-    var rows = won && d.rate ? d.rate(mm) : [];
-    $('resTitle').textContent = won ? 'Mission complete' : 'Mission failed';
+    var rows = (won || d.more) && d.rate ? d.rate(mm) : [];
+    $('resTitle').textContent = d.job ? (won ? 'Job done' : d.lost || 'Job failed') : won ? 'Mission complete' : 'Mission failed';
     $('resName').textContent = d.title;
     $('resRows').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + (r[1] === true ? 'Yes' : r[1] === false ? 'No' : r[1]) + '</b></div>'; }).join('');
     if (RP.Locker) RP.Locker.finished(won, d, mm, !mm.from, $('resRows').parentNode);
     $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : 'Retry');
     $('resRetry').onclick = function () { Run.start(mm.id, won ? 0 : (Run.cp || 0)); };
-    $('resNext').hidden = !won || !nextMission(d.id);
-    $('resNext').onclick = function () { var n = nextMission(d.id); if (n) Run.start(n); };
+    // after the last mission, a job or free roam there are always the jobs to go on to
+    var nx = won && !d.free && !d.job ? nextMission(d.id) : null; $('resNext').hidden = !won && !d.job; $('resNext').textContent = nx ? 'Next mission' : 'Jobs'; $('resNext').classList.toggle('primary', won); $('resRetry').classList.toggle('primary', !won);
+    $('resNext').onclick = function () { if (nx) return Run.start(nx); G.running = false; toTitle(); listMissions(); showScreen('missions'); var j = document.querySelector('#missionList .job'); if (j) { j.scrollIntoView({ block: 'nearest' }); j.focus({ preventScroll: true }); } };
     RP.after(won ? 0.9 : 0, function () { G.paused = true; RP.Audio.alarm(false); sound(); showScreen('results'); unlockPointer(); });
   }
-  function nextMission(id) { var o = RP.missions.order.filter(function (k) { return !RP.missions.list[k].free; }); var i = o.indexOf(id); return o[i + 1] || null; }
+  // the best so far: a time (less is better) or, for a job with `more`, a count
+  function record(d, v) { var rec = RP.save.done[d.id] || {}, old = rec.best > 0 && rec.best < 1e9 ? rec.best : 0; rec.done = true; rec.best = !old ? v : d.more ? Math.max(old, v) : Math.min(old, v); RP.save.done[d.id] = rec; return rec; }
+  Run.record = function (d, v) { record(d, v); RP.writeSave(); };
+  function nextMission(id) { var o = RP.missions.order.filter(function (k) { return !RP.missions.list[k].free && !RP.missions.list[k].job; }); var i = o.indexOf(id); return o[i + 1] || null; }
 
   // ------------------------------------------------------------------ screens
   function showScreen(id) {
@@ -225,9 +231,13 @@
 
   // the missions, with what has been done in each (made again whenever the screen opens)
   function listMissions() {
-    var list = $('missionList'), html = '';
+    var list = $('missionList'), html = '', jobs = false;
     RP.missions.order.forEach(function (id) {
       var m = RP.missions.list[id], rec = RP.save.done[id] || {};
+      if (m.job) {
+        if (!jobs) { jobs = true; html += '<h3 class="mhead">Jobs <span>Play them again for a better medal</span></h3>'; }
+        html += '<button class="mcard job" data-m="' + id + '"><span class="mnum">' + m.kind + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Jobs.line(m, rec) + '</button>'; return;
+      }
       html += '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : 'Mission ' + m.num) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' +
         (rec.done ? '<span class="mdone">Completed' + (rec.ghost ? ' · Ghost' : '') + (rec.best > 0 && rec.best < 1e9 ? ' · Best ' + mmss(rec.best) : '') + '</span>' : '') + '</button>';
     });
