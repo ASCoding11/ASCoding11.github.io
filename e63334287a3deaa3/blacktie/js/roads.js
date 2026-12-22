@@ -280,13 +280,15 @@
         // no two metres of an old wall are the same colour: damp and lichen, patches mended with paler stone
         var t = M.noise2(p.x * 0.17 + 9, p.z * 0.17), t2 = M.noise2(p.x * 0.6, p.z * 0.6 + 40); p.col = col.clone().multiplyScalar(0.74 + 0.2 * t + 0.1 * t2); p.col.b *= 0.94 + 0.12 * t2; p.low = p.col.clone().multiplyScalar(0.62); p.low.g *= 1.05; p.n = lie(p.x + p.ux * p.b, p.z + p.uz * p.b); if (p.n.y < 0.9) p.n.lerp(UP, 0.6).normalize();
         p.at = function (d, y) { return V3(p.x + p.ux * d, y, p.z + p.uz * d); };   // d: metres uphill of the bank's middle
+        p.nw = V3(-p.ux, 0.24 / Math.max(0.6, p.top - p.lo + 0.57), -p.uz).normalize();   // the way its face looks
       });
       for (i = 0; i < n - 1; i++) {
         var p = R[i], q = R[i + 1], l = Math.hypot(q.x - p.x, q.z - p.z), v0 = su / 2.5, v1 = (su + way * l) / 2.5, c0 = s / 1.5, c1 = (s + l) / 1.5, mx = (p.x + q.x) / 2, mz = (p.z + q.z) / 2, th = 0.13, fl = (q.x - p.x) * p.uz - (q.z - p.z) * p.ux < 0;   // fl: the line runs the other way round
         var A = fl ? p : q, B0 = fl ? q : p, a0 = fl ? v0 : v1, a1 = fl ? v1 : v0, wb = B.bucket('drystone', mx, mz, 'shell'), cb = B.bucket('stone', mx, mz, 'shell'), gb = B.bucket('turf', mx, mz, 'shell');
         function rib(P, d, y) { return P.at(-P.f + d, y); }
         // the face, leaning back a little; the flat stones along its top; the path behind them
-        B.quad(wb, rib(A, -0.24, A.lo - 0.7), rib(B0, -0.24, B0.lo - 0.7), rib(B0, 0, B0.top - th), rib(A, 0, A.top - th), [a0, (A.lo - 0.7) / 2.5, a1, (B0.lo - 0.7) / 2.5, a1, B0.top / 2.5, a0, A.top / 2.5], A.low, B0.low, B0.col, A.col);
+        // (lit as one curving wall: with a flat face each, whole lengths of it went dark at once)
+        B.quadN(wb, [rib(A, -0.24, A.lo - 0.7), rib(B0, -0.24, B0.lo - 0.7), rib(B0, 0, B0.top - th), rib(A, 0, A.top - th)], [A.nw, B0.nw, B0.nw, A.nw], [a0, (A.lo - 0.7) / 2.5, a1, (B0.lo - 0.7) / 2.5, a1, B0.top / 2.5, a0, A.top / 2.5], [A.low, B0.low, B0.col, A.col]);
         B.quad(cb, rib(A, 0, A.top - th), rib(B0, 0, B0.top - th), rib(B0, -0.07, B0.top - th), rib(A, -0.07, A.top - th), [c0, 0, c1, 0, c1, 0.05, c0, 0.05], under);
         B.quad(cb, rib(A, -0.07, A.top - th), rib(B0, -0.07, B0.top - th), rib(B0, -0.07, B0.top), rib(A, -0.07, A.top), [c0, 0.02, c1, 0.02, c1, 0.1, c0, 0.1], cap);
         B.quad(cb, rib(A, -0.07, A.top), rib(B0, -0.07, B0.top), rib(B0, 0.45, B0.top), rib(A, 0.45, A.top), [c0, 0.02, c1, 0.02, c1, 0.36, c0, 0.36], cap);

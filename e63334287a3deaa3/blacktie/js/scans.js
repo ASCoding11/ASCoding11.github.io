@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   var T = THREE, S = RP.Scans = {};
-  var DIR = 'assets/tex/', VERSION = 4;
+  var DIR = 'assets/tex/', VERSION = 5;
   S.L = [
     ['plaster', 3, 0.3984, 0.3920, 0.3719, 0.70],
     ['aged', 3, 0.6140, 0.4825, 0.3459, 0.62],

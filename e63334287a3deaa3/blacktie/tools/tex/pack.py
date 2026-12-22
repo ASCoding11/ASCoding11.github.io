@@ -98,6 +98,13 @@ def main():
             total[n] = total.get(n, 0) + os.path.getsize(p)
             if n == 512:
                 p = os.path.join(out, l['name'] + '.low.webp')
+                # no relief is drawn on Low, so deep joints would be black holes there: `low` is the darkest they get, as
+                # a share of the mean
+                if l.get('low'):
+                    q = shrink(col, n)
+                    lum = q.mean(-1, keepdims=True)
+                    q = q * ((lum ** 4 + (l['low'] * lum.mean()) ** 4) ** 0.25 / np.maximum(lum, 1e-4))
+                    im = Image.fromarray((np.clip(srgb(q * mean / q.mean((0, 1))), 0, 1) * 255 + 0.5).astype(np.uint8))
                 im.crop((0, 0, n, n)).save(p, 'WEBP', quality=74, method=6, use_sharp_yuv=True)
                 total['low'] = total.get('low', 0) + os.path.getsize(p)
         print("    ['%s', %g, %.4f, %.4f, %.4f, %.2f]," % (l['name'], l['size'], mean[0], mean[1], mean[2], rough.mean()))

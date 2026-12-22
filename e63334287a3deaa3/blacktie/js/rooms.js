@@ -191,10 +191,12 @@
   // ------------------------------------------------------------------ Villa Calcara: the terrace and the garden
   // a wind rose let into paving, R metres across its half: two rings, sixteen points in two tones
   K.compass = function (mx, mz, y, R, lift) {
-    var GREY = C('#a39a8c'), PALE2 = C('#efe6d4'), OCH = C('#c79a63'), bk = B.bucket('dressed', mx, mz, 'detail'), e = y + (lift || 0.014), f = e + 0.004, q = R / 3.5;
+    var DARK = C('#6f675c'), GREY = C('#b9ae9c'), PALE2 = C('#efe6d4'), OCH = C('#c79a63'), bk = B.bucket('dressed', mx, mz, 'detail'), e = y + (lift || 0.014), f = e + 0.006, q = R / 3.5;
     function at(a, r, yy) { return V3(mx + Math.sin(a) * r * q, yy, mz - Math.cos(a) * r * q); }
     function ring(r0, r1, c, yy) { for (var k = 0; k < 40; k++) { var a = k / 40 * 2 * PI, b = (k + 1) / 40 * 2 * PI; B.quad(bk, at(b, r0, yy), at(a, r0, yy), at(a, r1, yy), at(b, r1, yy), [b * r0 / 2, 0, a * r0 / 2, 0, a * r1 / 2, (r1 - r0) / 2, b * r1 / 2, (r1 - r0) / 2], c); } }
-    ring(3.06, 3.5, GREY, e); ring(2.3, 2.42, OCH, e);
+    // (a dark ground under it: pale points on pale paving read as broken slabs)
+    for (var n = 0; n < 40; n++) { var a0 = n / 40 * 2 * PI, a1 = (n + 1) / 40 * 2 * PI; B.tri(bk, at(0, 0, e), at(a1, 3.1, e), at(a0, 3.1, e), [0, 0, 1.5 * Math.sin(a1), 1.5 * Math.cos(a1), 1.5 * Math.sin(a0), 1.5 * Math.cos(a0)], DARK); }
+    ring(3.06, 3.5, PALE2, e + 0.002); ring(2.3, 2.42, OCH, e + 0.002);
     [[8, 0.196, 1.5, 0.42], [4, 0.785, 2.3, 0.5], [4, 0, 2.95, 0.55]].forEach(function (s, l) {
       for (var k = 0; k < s[0]; k++) { var a = s[1] + k / s[0] * 2 * PI + (l ? 0 : 0.196), yy = f + l * 0.004, T0 = at(a, s[2], yy), M0 = at(a, 0, yy);
         [[-1, l === 1 ? OCH : GREY], [1, PALE2]].forEach(function (g) { var S0 = at(a + g[0] * PI / (l ? 4 : 8), s[3], yy); if (g[0] < 0) B.tri(bk, M0, T0, S0, [0, 0, 0, 1, 0.3, 0.3], g[1]); else B.tri(bk, M0, S0, T0, [0, 0, 0.3, 0.3, 0, 1], g[1]); }); }
