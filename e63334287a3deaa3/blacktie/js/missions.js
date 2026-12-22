@@ -15,6 +15,7 @@
   function pickup(kind, x, z, y) { RP.Run.pickup(kind, x, z, y); }
 
   // ------------------------------------------------------------------ 1. Lemon Light: the villa party
+  RP.on('alert', function (l) { var m = RP.G.mission; if (l > 0 && m && m.id === 'villa') m.unseen = false; });
   RP.missions.register({
     id: 'villa', num: 1, title: 'Lemon Light', where: 'Villa Calcara, Amalfi · dusk',
     blurb: 'Halcyon Group\'s fixer is hosting a party on the terrace of Villa Calcara. His ledger of payments sits in the study. Slip in from the lemon terraces, take it, and leave by the cliff steps. Going unseen earns the Ghost rating.',
@@ -41,10 +42,11 @@
       for (var i = 0; i < 4; i++) RP.AI.spawnCiv({ x: -186 + i * 7, z: 42 }, { wander: 5 });
       pickup('armour', -150, -6, 16.5); pickup('health', -179, 4.6, 20); pickup('mod:suppressor', -144.5, -11.5, 16.5);
       m.unseen = true;
-      RP.on('alert', function (l) { if (l > 0 && RP.G.mission === m) m.unseen = false; });
     },
     steps: [
       { text: 'Get into Villa Calcara', sub: { keys: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Ctrl to sneak.', pad: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Click the right stick to sneak.', touch: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Sneak keeps you quiet.' }, at: V(-171, 8, 20.4),
+        // the two tools for staying unseen, said once each on the way in
+        enter: function (m) { if (m.step) return; RP.after(7, function () { RP.emit('sub', 'Radio: There is a suppressor on the ground near you. With it on the pistol, only the closest guards hear a shot.', 5); }); RP.after(14, function () { RP.emit('sub', 'Radio: They can\'t see through smoke. Throw it, then cross.', 4.5); }); },
         check: function (m) { var p = RP.G.player; return p.pos.y > 19.5 && p.pos.x < -138 && p.pos.x > -196 && p.pos.z > 6.4 && p.pos.z < 64; } },
       { text: 'Find the ledger in the study', sub: 'The study is in the north-west corner of the house.', at: V(-178, 20.2, 24), checkpoint: true,
         enter: function (m) { RP.Run.interactable('Take the ledger', RP.map.spots.ledger, 1.8, function () { m.hasLedger = true; RP.Audio.ui('objective'); }); },
@@ -104,23 +106,37 @@
   // ------------------------------------------------------------------ mission 3: the coast road
   function chasers() { return RP.Vehicles.list.filter(function (v) { return v.ai && !v.dead && !v.ai.out; }).length; }
   function pursuit(m, dt, want, level) {
+    // on foot with nothing to drive: after 8 s a car stands on the road, near enough to run to, out of sight if it can be
+    var P = RP.G.player; m.foot = P.vehicle || !P.alive ? 0 : (m.foot || 0) + dt;
+    if (m.foot > 8) { m.foot = 5; if (!RP.Vehicles.list.some(function (v) { return !v.ty.water && !v.dead && !v.driver && !v.ai && Math.abs(v.pos.y - P.pos.y) < 9 && v.pos.distanceTo(P.pos) < 40; }) && spareCar(P)) RP.emit('sub', 'Radio: We have left you another car on the road. The marker shows where.', 4.5); }
+    if (m.spare && (P.vehicle || m.spare.dead)) { m.spare = null; var st = m.def.steps[m.step]; RP.G.objPos = st.at ? new T.Vector3(st.at.x, st.at.y || 0, st.at.z) : null; }
     // keep Halcyon on your tail: up to `want` cars, a new one every so often from behind; the alert stays up
     m.chT = (m.chT == null ? 4 : m.chT) - dt;
     if (m.chT <= 0 && chasers() < want && RP.G.player.vehicle) { RP.Vehicles.chaser(75 + Math.random() * 30); m.chT = 11 + Math.random() * 6; RP.AI.line && RP.emit('sub', 'Radio: ' + ['He is on the coast road, heading east!', 'Second car, close up on him!', 'Run him off the road!'][Math.floor(Math.random() * 3)], 3); }
     m.alT = (m.alT || 0) - dt; if (m.alT <= 0) { m.alT = 2; if (RP.Alert.level < level) RP.Alert.set(level); RP.Alert.seen(RP.G.player.pos); }
   }
+  function spareCar(p) {
+    var L = RP.map.driveLine, best = null, bs = 1e9;
+    for (var i = 1; i < L.length; i++) for (var k = 0; k < 4; k++) {
+      var a = L[i - 1], b = L[i], t = k / 4, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, y = a[2] + (b[2] - a[2]) * t, d = Math.hypot(x - p.pos.x, z - p.pos.z);
+      if (d < 14 || d > 90 || RP.Vehicles.list.some(function (v) { return Math.hypot(v.pos.x - x, v.pos.z - z) < 7; })) continue;
+      var s = Math.abs(d - 26) + Math.abs(y - p.pos.y) * 2 + (RP.Traffic.visible(x, y, z) ? 25 : 0); if (s < bs) { bs = s; best = [x, z, Math.atan2(b[0] - a[0], b[1] - a[1]), y]; }
+    }
+    if (!best) return false;
+    RP.G.mission.spare = RP.Vehicles.spawn('spider', best[0], best[1], best[2], '#8f1d22', best[3]); RP.G.objPos = new T.Vector3(best[0], best[3], best[1]); if (RP.Locker) RP.Locker.cars(); return true;
+  }
   function ensureCar(yaw) { var p = RP.G.player; if (!p.vehicle && !RP.Vehicles.near(p)) RP.Vehicles.spawn('spider', p.pos.x + 3, p.pos.z + 1, yaw || Math.PI / 2, '#8f1d22', p.pos.y); if (RP.Locker) RP.Locker.cars(); }
   RP.missions.register({
     id: 'chase', num: 3, title: 'Coast Road', where: 'Amalfi to the far town · early evening',
     blurb: 'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.',
-    atmos: 'golden', start: { x: 24, z: 20.5, y: 2.6, yaw: 0.9 }, alert: true, reinforce: false, armour: 100, traffic: true,
+    atmos: 'golden', start: { x: 24, z: 20.5, y: 2.6, yaw: 2.03 }, alert: true, reinforce: false, armour: 100, traffic: true,
     loadout: { corsa: 90, vespa: 192, frag: 2, _start: 'corsa' },
     setup: function (m) {
       pickup('mod:extmag', 22, 22, 2.6); pickup('health', 468, 39, 33.8); pickup('armour', 1456, -58, 20); pickup('health', 1392, -27, 7.6); pickup('ammo', 1420, 0, 3.4);
       for (var i = 0; i < 5; i++) RP.AI.spawnCiv({ x: 4 + i * 3, z: 24 + (i % 2) * 2 }, { wander: 6 });
     },
     steps: [
-      { text: 'Get in the Brezza Spider', sub: { keys: 'F by the door. W and S drive, A and D steer, Space is the handbrake.', pad: 'Y by the door. The left stick drives and steers, A is the handbrake.', touch: 'Tap Drive by the door. The left thumb steers; Go and Brake are on the right.' }, at: V(30, 17.5, 2.9),
+      { text: 'Take the Brezza Spider', sub: { keys: 'Any car will do. F by the door. W and S drive, A and D steer, Space is the handbrake.', pad: 'Any car will do. Y by the door. The left stick drives and steers, A is the handbrake.', touch: 'Any car will do. Tap Drive by the door. The left thumb steers; Go and Brake are on the right.' }, at: V(30, 17.5, 2.9),
         check: function (m) { return !!RP.G.player.vehicle; } },
       { text: 'Take the coast road east', sub: 'Through the first tunnel to the belvedere', at: V(466, 36, 33.8), checkpoint: true,
         enter: function (m) { ensureCar(); m.chT = 9; },

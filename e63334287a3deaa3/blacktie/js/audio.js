@@ -9,8 +9,11 @@
   var A = RP.Audio = { ok: false, indoor: 0 };
   var ctx, master, sfx, revOut, revIn, revSendOut, revSendIn, noiseBuf, listenerPos = new THREE.Vector3();
 
+  // silence while the game is paused, on the title and in a hidden tab (main.js `sound`): the whole context stands still
+  var held = false;
+  A.hold = function (on) { held = !!on; if (!A.ok) return; if (held) { if (ctx.state === 'running') ctx.suspend(); } else if (ctx.state === 'suspended') ctx.resume(); };
   A.init = function () {
-    if (A.ok) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    if (A.ok) { if (ctx.state === 'suspended' && !held) ctx.resume(); return; }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     A.ctx = ctx;
     master = ctx.createGain(); master.gain.value = RP.settings.volume * RP.settings.volume;   // squared: the slider then sounds even along its length (a straight gain is nearly all in the bottom third)
@@ -189,7 +192,7 @@
     } else if (!on && alarmNode) { alarmNode.g.gain.setTargetAtTime(0, ctx.currentTime, 0.3); var a = alarmNode; setTimeout(function () { a.o.stop(); a.l.stop(); }, 1500); alarmNode = null; }
   };
   A.ui = function (kind) {
-    if (!A.ok) return;
+    if (!A.ok || held) return;
     var t = ctx.currentTime, d = out(null, 0.25);
     if (kind === 'tick') tone(d, t, 0.03, 1800, 1500, 'triangle', 0.2);
     else if (kind === 'ok') { tone(d, t, 0.08, 880, 880, 'triangle', 0.25); tone(d, t + 0.08, 0.12, 1320, 1320, 'triangle', 0.25); }

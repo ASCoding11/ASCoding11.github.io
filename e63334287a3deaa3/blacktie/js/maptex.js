@@ -24,8 +24,8 @@
   X.LAYERS = LAYERS;
   // invented shop names for the sign layer (2 columns x 8 rows); RP.MapTex.SIGNS[i] -> uv rectangle via X.signUV(i)
   X.SIGNS = ['CAFFÈ CAMPANILE', 'PASTICCERIA TRE LIMONI', 'TRATTORIA SCOGLIO ROSSO', 'CERAMICHE ONDA BLU', 'GELATERIA NUVOLA', 'ALIMENTARI DONNA ILDE',
-    'SANDALI DEL VICOLO', 'LINO E SALE', 'FORNO VECCHIO', 'PESCHERIA L\'ANCORA', 'ALBERGO GINESTRA', 'RISTORANTE IL GOZZO', 'ENOTECA SETTE SCALINI',
-    'CARTA E MARE · LIBRI', 'LIDO MEDUSA', 'TABACCHI'];
+    'SANDALI DEL VICOLO', 'LINO E SALE', 'FORNO VECCHIO', 'PESCHERIA L\'ANCORA', 'ALBERGO GINESTRA', 'RISTORANTE IL GOZZO', 'OROLOGERIA SETTE SCALINI',
+    'CARTA E MARE · LIBRI', 'LIDO MEDUSA', 'EDICOLA'];
   X.signUV = function (i) { var c = i % 2, r = Math.floor(i / 2) % 8; return [c * 0.5, 1 - (r + 1) / 8, c * 0.5 + 0.5, 1 - r / 8]; };
 
   // ------------------------------------------------------------------ material table

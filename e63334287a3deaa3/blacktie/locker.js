@@ -352,8 +352,9 @@
     'Finish Lemon Light from the start without being seen once, with no checkpoint restart.': 'Termina Lemon Light desde el principio sin que te vean ni una vez y sin reiniciar desde un punto de control.', 'Finish all three missions on Hard.': 'Termina las tres misiones en Difícil.', 'Defeat 100 guards.': 'Derrota a 100 guardias.', 'Take down 25 guards from behind.': 'Reduce a 25 guardias por la espalda.', 'Finish Saint’s Square from the start with 50% accuracy or better, with no checkpoint restart.': 'Termina Saint’s Square desde el principio con un 50 % de puntería o más y sin reiniciar desde un punto de control.', 'Finish Lemon Light from the start without defeating a single guard, with no checkpoint restart.': 'Termina Lemon Light desde el principio sin derrotar a ningún guardia y sin reiniciar desde un punto de control.', 'Finish Coast Road three times.': 'Termina Coast Road tres veces.', 'Clear every Halcyon guard out of Amalfi in Free Roam.': 'Echa a todos los guardias de Halcyon de Amalfi en el modo libre.'
   };
 
-  var easy = null;        // the mission in play was not on Hard the whole way
-  function watch() { if (RP.G.mission && RP.settings.difficulty !== 'hard') easy = RP.G.mission; }
+  // the run in play was not on Hard the whole way (a retry from a checkpoint is still the same run)
+  var easy = false;
+  function watch() { if (RP.G.mission && RP.settings.difficulty !== 'hard') easy = true; }
   RP.on('guardDown', function (g, info) { watch(); if (!info || !info.takedown) return KIT.count('guards'); KIT.count('guards'); KIT.count('takedowns'); });
   var from = 0;
 
@@ -379,12 +380,14 @@
     person: function (a) { var k = KIT.worn(); if (k.suit) dressSuit(a, k.suit); if (k.shades) dressShades(a, k.shades); return a; },
     gun: function (id, m) { return dressGun(id, m, KIT.worn().finish); },
     // the Spiders placed for the agent; traffic is started after this and keeps its own colours
+    // kept with a checkpoint (main.js): false only for a run that has been on Hard from the start
+    eased: function () { watch(); return easy; },
     cars: function () { var no = KIT.worn().car; if (no) RP.Vehicles.list.forEach(function (v) { if (v.type === 'spider' && !v.traffic) dressCar(v.g, no); }); },
-    start: function () { easy = null; watch(); this.cars(); },
+    start: function () { var S = RP.Run.cpS; easy = !!(RP.G.mission.from && (!S || S.eased !== false)); watch(); this.cars(); },
     finished: function (won, d, mm, fromStart, host) {
       watch(); if (!won) return KIT.lost();
       var p = RP.G.player, clean = !p.kills && !RP.Run.stats.takedowns;
-      if (!d.free && easy !== mm) KIT.best('hard:' + d.id, 1);
+      if (!d.free && !easy) KIT.best('hard:' + d.id, 1);
       if (d.id === 'villa' && fromStart) { if (mm.unseen) KIT.best('ghost', 1); if (clean) KIT.best('clean', 1); }
       if (d.id === 'piazza' && fromStart && p.shots && p.hits / p.shots >= 0.5) KIT.best('aim', 1);
       if (d.id === 'chase') KIT.count('chase'); if (d.free) KIT.best('cleared', 1);

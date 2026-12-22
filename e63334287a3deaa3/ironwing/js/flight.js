@@ -34,6 +34,7 @@
     P.kind = kind; F = T[kind]; P.jet = kind === 'jet';
     P.model = IW.art.plane(kind, 'blue', true);
     IW.world.scene.add(P.model.root);
+    IW.emit('aircraft', P.model);      // (js/locker.js paints it)
   };
   // put the aircraft somewhere: spot = { deck, lx, lz, heading } on a deck, or { pos, dir, speed } in the air
   P.place = function (spot) {

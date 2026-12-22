@@ -3,6 +3,8 @@
  * by playing and must not come back.
  *   checkpoint  a checkpoint belongs to one run of one mission, and a retry keeps the time, kills and "seen" it had
  *   road        cars arrive on the viaduct (not under it), climb the coast road at speed, and the tunnel floors are whole
+ *   runs        Continue after a reload, best times on the mission list, silence while paused, Esc in Settings, old and
+ *               broken saves, and a spare car when there is none in the chase
  *   stealth     somebody sneaking up behind a guard can take them down; walking up normally is noticed
  */
 const { ok, page, run } = require('./lib');
@@ -41,6 +43,26 @@ run({
     });
     ok(Math.abs(r.via[1] - r.via[2]) < 1.5, 'after the viaduct the car waits on the road', r.via); ok(Math.abs(r.chaser[1] - r.chaser[2]) < 1.5, 'a chaser arrives on the road', r.chaser);
     r.hills.forEach(h => ok(h[1] > h[0] + 11 && h[2] > 13 && h[3] > 99, 'uphill at x ' + h[0] + ' without stopping or damage', h)); ok(r.worst[0] < 0.8, 'the road has no holes', r.worst);
+  },
+  async runs(b) {
+    let p = await page(b, { init: () => { if (!sessionStorage.seen) { sessionStorage.seen = 1; localStorage.setItem('blacktie:save', JSON.stringify({ v: 1 })); } } });
+    ok(await p.evaluate(() => JSON.stringify(RP.save.done) === '{}' && document.getElementById('btnGoOn').hidden), 'a save without missions loads, and there is nothing to continue');
+    let r = await p.evaluate(() => {
+      const t = window.__RP__, o = {}, $ = id => document.getElementById(id), shown = () => [...document.querySelectorAll('.screen:not([hidden])')].map(x => x.id).join(); RP.Audio.init(); const c = RP.Audio.ctx; const calls = []; c.suspend = () => { calls.push('off'); return Promise.resolve(); }; c.resume = () => { calls.push('on'); return Promise.resolve(); }; let st = 'running'; Object.defineProperty(c, 'state', { get: () => calls.length ? (calls[calls.length - 1] === 'off' ? 'suspended' : 'running') : st });
+      RP.save.done.villa = { done: true, best: 125 }; $('btnPlay').click(); o.list = $('missionList').innerText;
+      t.start('chase'); o.playing = c.state; const P = RP.G.player, car = RP.Vehicles.list.filter(v => v.type === 'spider' && !v.traffic).sort((a, c) => a.pos.distanceTo(P.pos) - c.pos.distanceTo(P.pos))[0], d = Math.atan2(car.pos.x - P.pos.x, car.pos.z - P.pos.z); o.facing = Math.abs(Math.atan2(Math.sin(d - P.yaw), Math.cos(d - P.yaw)));
+      t.step(5); RP.emit('wantPause'); o.paused = [c.state, shown()]; $('pSettings').click(); t.press('pause', true); t.step(1); t.press('pause', false); t.step(1); o.esc = [shown(), RP.G.paused]; t.press('pause', true); t.step(1); t.press('pause', false); t.step(1); o.esc2 = [shown(), RP.G.paused, c.state];
+      // no car anywhere near: one comes
+      const L = RP.map.driveLine, a = L.filter(q => q[0] > 200)[0]; P.pos.set(a[0], a[2], a[1]); RP.G.mission.step = 1; RP.Traffic.clear(); RP.Traffic.on = false; RP.Vehicles.list.slice().forEach(v => RP.Vehicles.remove(v)); RP.G.guards = []; RP._noDraw = true; const near = () => RP.Vehicles.list.filter(v => !v.ai && !v.ty.water).map(v => [Math.round(v.pos.distanceTo(P.pos)), +Math.abs(v.pos.y - a[2]).toFixed(1)]); t.step(300); o.early = near().length; t.step(300); o.spare = near(); o.mark = !!RP.G.objPos && RP.G.mission.spare && RP.G.objPos.distanceTo(RP.G.mission.spare.pos) < 3; t.step(700); o.one = near().length; RP._noDraw = false;
+      // and a mission left at a checkpoint
+      t.start('villa'); RP.G.time = 80; const P2 = RP.G.player; P2.kills = 2; P2.pos.set(-171, 20.4, 8); t.step(4); o.cp = RP.Run.cp; return o; });
+    ok(/Completed · Best 2:05/i.test(r.list), 'the list shows a best time without a reload', r.list.slice(0, 200)); ok(r.facing < 0.35, 'the coast road starts facing the car', r.facing);
+    ok(r.playing !== 'suspended' && r.paused[0] === 'suspended' && r.paused[1] === 'pause', 'paused is silent', [r.playing, r.paused]); ok(r.esc[0] === 'pause' && r.esc[1], 'Esc in Settings goes back to the pause menu', r.esc); ok(r.esc2[0] === '' && !r.esc2[1] && r.esc2[2] === 'running', 'and again goes on, with sound', r.esc2);
+    ok(r.early === 0 && r.spare.length === 1 && r.spare[0][0] < 70 && r.spare[0][1] < 6 && r.mark && r.one === 1, 'no car near in the chase: one comes, marked, and only one', [r.early, r.spare, r.mark, r.one]);
+    await p.reload(); await p.waitForFunction('window.__ready', null, { timeout: 90000 });
+    r = await p.evaluate(() => { const b = document.getElementById('btnGoOn'), o = { text: b.hidden ? '' : b.textContent, focus: document.activeElement === b }; b.click(); window.__RP__.step(2); const P = RP.G.player; o.at = [RP.G.mission.id, RP.G.mission.step, Math.round(P.pos.x), Math.round(P.pos.z), Math.round(RP.G.time), P.kills]; document.getElementById('pQuit').click(); o.gone = b.hidden; sessionStorage.setItem('blacktie:run', '{"v":1,"id":"villa","cp":9,"pos":"x"}'); return o; });
+    ok(/Continue: Lemon Light/.test(r.text) && r.focus && JSON.stringify(r.at) === '["villa",1,-171,8,80,2]', 'after a reload, Continue goes on from the checkpoint', r); ok(r.gone, 'quitting forgets it');
+    await p.reload(); await p.waitForFunction('window.__ready', null, { timeout: 90000 }); ok(await p.evaluate(() => { document.getElementById('btnGoOn').click(); return RP.G.mission.step === 0 && RP.G.mission.id === 'villa'; }), 'a broken note starts the mission from the beginning');
   },
   async stealth(b) {
     const p = await page(b), r = await p.evaluate(() => {

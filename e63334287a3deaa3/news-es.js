@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Shell Crackers: new guns, new faces and rebuilt maps": "Shell Crackers: armas nuevas, caras nuevas y mapas renovados",
+    "New guns, faces and maps!": "¡Nuevas armas, caras y mapas!",
+    "All seven guns are rebuilt from the grip up, and now you hold them in oven mitts.": "Las siete armas están rehechas desde la empuñadura, y ahora las sujetas con guantes de horno.",
+    "Every egg gets a bigger, cheekier face and a pair of yellow boots that step as it runs.": "Cada huevo estrena una cara más grande y pícara y un par de botas amarillas que caminan al correr.",
+    "Hits show: cracks now spread across the shell the more damage an egg takes.": "Los golpes se notan: las grietas se extienden por la cáscara cuanto más daño recibe un huevo.",
+    "The block cars, buses and trees are real ones now, and every map has proper windows, crates, hay bales and lamps.": "Los coches, autobuses y árboles de bloques ahora son de verdad, y los mapas tienen ventanas, cajas, pacas de heno y farolas como debe ser.",
+    "Every wall and hiding spot is exactly where you left it.": "Cada muro y cada escondite sigue justo donde estaba.",
+    "Shell Crackers": "Shell Crackers",
     "Props vs Hunters gets all-new models": "Props vs Hunters estrena modelos",
     "Every object remodeled!": "¡Todos los objetos, renovados!",
     "All 95 kinds of object are rebuilt: teddy bears with bow ties, leafy plants, plaid armchairs, stocked vending machines": "Los 95 tipos de objeto, rehechos: ositos de peluche con pajarita, plantas frondosas, sillones a cuadros, máquinas expendedoras llenas",
