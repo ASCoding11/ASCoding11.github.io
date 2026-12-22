@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Every car on the grid is new": "Todos los autos de la parrilla son nuevos",
+    "Redesigned race cars": "Autos de carreras rediseñados",
+    "Curved bodywork, layered front wings, a halo over the cockpit and real suspension arms on all 22 cars": "Carrocería curva, alerones delanteros de varias capas, un halo sobre la cabina y brazos de suspensión de verdad en los 22 autos",
+    "The paint and carbon catch the light of each circuit, from desert sun to night-race floodlights": "La pintura y el carbono reflejan la luz de cada circuito, del sol del desierto a los focos de las carreras nocturnas",
+    "In the cockpit view you now hold a proper racing wheel with a screen, buttons and gloves": "En la vista de cabina ahora llevas un volante de carreras con pantalla, botones y guantes",
+    "Same speed, same handling, same lap times to beat": "La misma velocidad, el mismo manejo y los mismos tiempos por batir",
+    "Slipstream": "Slipstream",
     "Comet, Viper and Brick are all new": "Comet, Viper y Brick son nuevos por completo",
     "Three redesigned cars": "Tres autos rediseñados",
     "Comet is now a sleek coupe, Viper a low supercar with a tall wing, and Brick a chunky off-roader with a light bar and a bull bar": "Comet ahora es un cupé elegante, Viper un superdeportivo bajo con un alerón alto, y Brick un todoterreno robusto con barra de luces y defensa delantera",

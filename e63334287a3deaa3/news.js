@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.124', title: 'Every car on the grid is new', kind: 'feature',
+     cover: 'Redesigned race cars', tags: ['Slipstream'], items: [
+      'Curved bodywork, layered front wings, a halo over the cockpit and real suspension arms on all 22 cars',
+      'The paint and carbon catch the light of each circuit, from desert sun to night-race floodlights',
+      'In the cockpit view you now hold a proper racing wheel with a screen, buttons and gloves',
+      'Same speed, same handling, same lap times to beat']},
     {date: '2026-12-21', version: '2.123', title: 'Comet, Viper and Brick are all new', kind: 'feature',
      cover: 'Three redesigned cars', tags: ['Boostball'], items: [
       'Comet is now a sleek coupe, Viper a low supercar with a tall wing, and Brick a chunky off-roader with a light bar and a bull bar',
