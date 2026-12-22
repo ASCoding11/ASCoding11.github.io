@@ -194,7 +194,7 @@
   // what the shop's passes do past their name (core.js setPerks). grow: Faster Crews, trees back x1.5. gold, goldEvery:
   // Golden Axe, every 4th tree's logs worth double (still under the next wood: each is 5x the last, and machines add at
   // most x2.25). What every sale pays more with tip: Auto-Collect, yards: Bigger Yards, hands: each Extra Hands.
-  D.PERK = { grow: 1.5, gold: 2, goldEvery: 4, tip: 1.2, yards: 1.2, hands: 1.2 };
+  D.PERK = { grow: 1.5, gold: 2, goldEvery: 4, tip: 1.6, yards: 1.2, hands: 1.2 };
   // BIG ORDERS, once the workshop stands: somebody wants so many pieces, everything sold while you play counts, and the
   // finished order pays a bonus. Each is as many as the last one's pace sells in `secs` seconds of play, so one is always
   // finished within a visit, also late in a camp when the next pad is a day of saving away. pay: seconds of income.

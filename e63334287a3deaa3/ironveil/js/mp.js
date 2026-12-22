@@ -61,6 +61,20 @@
   /* QUICK MATCH (open rooms with strangers): its button shows only when this is true. The owners decide at the opening, because a
      changed page can still cheat there (WHAT IS CHECKED, above). Rooms with friends don't need it. */
   const QUICK_MATCH = false;
+  /* TELLING THE SIDES APART without the name tags. As each player sees it, on every quality: everyone on the other side wears the
+     flared helmet and a wide orange band on both arms; everyone on his own side the round helmet with a pale blue band round it, and
+     blue bands on the arms. Lit, so they show in the dark; blue against orange, and a band on the head or none, so it does not rest on
+     colour alone. Both sides are marked alike, a Locker outfit can't cover it (its colours lie under the bands), and nobody can turn it off. */
+  for (const k of ['r', 's', 'f']) for (const q of MO.gear.KITS[k]) { q.helm = k === 'f' ? 'fc' : 'flare'; delete q.nvg; delete q.mount; delete q.up; }
+  const MARK = { foe: [1.0, 0.17, 0.03], own: [0.16, 0.5, 1.0], k: 0.9 }, markGeo = {}, markMat = {};
+  function mark(s, foe) {
+    const M = markMat[foe] || (markMat[foe] = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(...(foe ? MARK.foe : MARK.own)).multiplyScalar(MARK.k) }));
+    if (!markGeo.arm) { markGeo.arm = new THREE.CylinderGeometry(0.084, 0.079, 0.17, 12, 1, true); markGeo.head = new THREE.CylinderGeometry(0.146, 0.152, 0.045, 18, 1, true); }
+    const put = (bone, g, y, z, sz) => { const m = new THREE.Mesh(g, M); m.position.set(0, y, z); m.scale.z = sz; m.castShadow = false; m.name = 'mark'; m.userData.z = sz; s.b[bone].add(m); s.marks.push(m); }; s.marks = [];
+    put('lUp', markGeo.arm, -0.15, 0, 1); put('rUp', markGeo.arm, -0.15, 0, 1); if (!foe) put('head', markGeo.head, 0.2, 0, 1.16);
+  }
+  /* beyond 20 m the bands grow with the distance (1.9 times at most), or at 40 m on low quality they would be two pixels */
+  function markSize(s) { const c = MO.R.camera.position, k = clamp(Math.hypot(s.x - c.x, s.z - c.z) / 20, 1, 1.9); for (const m of s.marks) m.scale.set(k > 1.02 ? 1 + (k - 1) * 0.6 : 1, k, m.userData.z * (1 + (k - 1) * 0.6)); }
   const TEAMS = ['Able', 'Baker'], PREFIX = 'mo', PATH = '/e63334287a3deaa3/warzone/';
   let UI = null, def = null;
 
@@ -321,7 +335,7 @@
     const s = MO.enemies.actor(foe ? (o.gun === 1 ? 'r' : 's') : 'f', s0.x, s0.z);
     s.net = o; o.uid = uid; s.name = o.n; s.y = s0.y; s.h = s0.h + Math.PI; s.state = 'combat'; s.update = puppetUpdate; s.foe = foe; s.fo = { live: false }; s.hurtT = 0; s.target = null;
     if (foe) { s.hit = puppetHit; MO.enemies.list.push(s); } else MO.squad.list.push(s);
-    o.pup = s; return s;
+    mark(s, foe); o.pup = s; return s;
   }
   function unlist(s) { for (const L of [MO.enemies.list, MO.squad.list]) { const i = L.indexOf(s); if (i >= 0) L.splice(i, 1); } }
   /* his soldier goes */
@@ -415,7 +429,7 @@
     // the others: each one in the match has a soldier here once the room has said where he is; yours are posed here, theirs by enemy.js
     for (const [uid, o] of others) { const want = inMatch(o) && Net.live(o) && o.snaps.length > 0 && (o.f & 16);
       if (want && !o.pup) makePup(uid, o); else if (!want && o.pup && o.pup.alive) { if (inMatch(o) && Net.live(o) && !(o.f & 16) && (o.deadT = (o.deadT || 0) + rdt) > 0.6) fall(o, '', '', null); else if (!inMatch(o) || !Net.live(o)) dropPup(o); }
-      if (want) o.deadT = 0; if (o.pup && o.pup.alive && !o.pup.foe) o.pup.update(dt); }
+      if (o.pup && o.pup.alive) markSize(o.pup); if (want) o.deadT = 0; if (o.pup && o.pup.alive && !o.pup.foe) o.pup.update(dt); }
     for (const c of corpses) { c.deadT += dt; c.pose(dt, 0, 0); if (!c.pooled && c.rag && (c.rag.asleep || c.rag.t > 3)) { c.pooled = true; MO.wounds && MO.wounds.settle(c); } }
     while (corpses.length && corpses[0].deadT > 25) bury();
     // you: down for a few seconds, then back in at your end; safe for a moment, until you fire
@@ -613,5 +627,5 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests
-  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, at: spawnAt, enter: enter, TV: TV, GUN: GUN, tip: tip, setFalls: (f, t) => { falls = f; thrown = t; }, evenOut: evenOut, setLast: (l) => { last = l; }, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
+  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, at: spawnAt, enter: enter, TV: TV, GUN: GUN, mark: mark, markSize: markSize, tip: tip, setFalls: (f, t) => { falls = f; thrown = t; }, evenOut: evenOut, setLast: (l) => { last = l; }, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
 })();

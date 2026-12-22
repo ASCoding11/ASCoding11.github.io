@@ -223,11 +223,20 @@ async function fullHud(p, name, minFont) {
     await p.click('.scr-pause [data-act=resume]');
     await p.click('.b-map'); await p.evaluate(() => __sw.step(1)); ok(await vis(p, '.sw-bigmap'), 'MAP button opens the map'); await shot(p, 'bigmap-phone');
     await p.click('.sw-bigmap'); ok(!(await vis(p, '.sw-bigmap')), 'tap closes the map');
+    // the same with a finger: the lift that ends the opening tap must not close it
+    const mb = await p.evaluate(() => { const r = document.querySelector('.b-map').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    for (const hold of [0, 150, 600]) {
+      const tap = async (x, y, ms) => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await p.waitForTimeout(ms); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(700); };
+      await tap(mb.x, mb.y, hold); const open = await vis(p, '.sw-bigmap'); await tap(422, 200, 40); ok(open && !(await vis(p, '.sw-bigmap')), 'a finger on MAP for ' + hold + ' ms opens it, the next tap closes it');
+    }
+    // a job started while the last one's card is up
+    const left = await p.evaluate(() => { SW.emit('mission:fail', { id: 'x', title: 'Last one' }, 'Gone'); __sw.step(1); SW.hud.toast('old news', 9); const was = SW.hud.screen(); SW.emit('mission:start', { id: 'y', title: 'Next one' }); __sw.step(1); return [was, SW.hud.screen(), document.querySelectorAll('.sw-toast').length, document.querySelector('.sw-banner').textContent]; });
+    ok(left[0] === 'result' && left[1] === null && left[2] === 0 && /Next one/i.test(left[3]), 'a new job clears the last one\'s card and notes ' + JSON.stringify(left));
     await p.evaluate(() => { SW.game.end('caught'); __sw.step(1); }); await shot(p, 'caught-phone');
     ok(!errs.length, 'no console errors (phone) ' + errs.join(' | '));
     // portrait: rotate card
     await p.setViewportSize({ width: 390, height: 844 }); await p.evaluate(() => __sw.step(1));
-    ok(await vis(p, '.sw-rotate'), 'portrait phone shows the rotate card'); await shot(p, 'phone-portrait');
+    ok(await vis(p, '.sw-rotate'), 'portrait phone shows the rotate card'); ok(await p.evaluate(() => { const a = document.querySelector('.sw-rotate a[href="/e63334287a3deaa3/"]'), r = a && a.getBoundingClientRect(); return !!a && a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), 'with a way back to the Back Room'); await shot(p, 'phone-portrait');
     await ctx.close();
   }
   // ---------------------------------------------------------------- narrow portrait window without touch

@@ -160,8 +160,9 @@
       'Anillo blanco: el muro de niebla ahora. Punteado: dónde se detendrá después. Manchas de color: los peligros de ahora.',
 
     // ---------------- touch buttons and keys ----------------
-    'Run': 'Correr', 'Duck': 'Agachar', 'Hit': 'Golpe', 'Block': 'Guardia', 'Jump': 'Saltar', 'Pack': 'Mochila', 'Log': 'Diario', 'Map': 'Mapa',
-    'Sleep': 'Dormir', 'Throw': 'Lanzar',
+    // (Run to Throw are round buttons as small as 46 px across: short words; ui.js's fitTouch sets a long one smaller)
+    'Run': 'Correr', 'Duck': 'Agachar', 'Hit': 'Golpe', 'Block': 'Guardia', 'Jump': 'Saltar', 'Pack': 'Bolsa', 'Log': 'Diario', 'Map': 'Mapa',
+    'Sleep': 'Dormir', 'Throw': 'Tirar',
     'Left stick': 'Palanca izquierda', 'move': 'moverse', 'Drag the right side': 'Arrastra el lado derecho', 'look and aim': 'mirar y apuntar',
     'swing (hold for a heavy cut, or to draw the bow)': 'golpear (mantén para un corte fuerte, o para tensar el arco)',
     'raise your guard (with a bow: aim)': 'subir la guardia (con arco: apuntar)', 'pick up, climb a tree': 'recoger, trepar a un árbol',

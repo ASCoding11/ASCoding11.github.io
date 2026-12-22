@@ -38,7 +38,9 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   check(await vis(a, 'mp-even') && !(await vis(b, 'mp-even')) && /one-sided/.test(await text(a, 'mp-wait')), 'the host, and only the host, is offered even sides');
   await go(a, 'mp-even'); await sleep(200); check(/Cedar/.test(await text(a, 'mp-wait')) && !/Alder|Birch/.test(await text(a, 'mp-wait')), 'pressed, it names who would change sides', await text(a, 'mp-wait')); check((await c.evaluate(() => MO.mp.me.tm)) === 0, 'and nobody has moved yet');
   if (process.env.SHOTS) { await a.setViewportSize({ width: 390, height: 844 }); await sleep(400); await a.screenshot({ path: process.env.SHOTS + '/even.png', timeout: 90000 }); }
-  await go(a, 'mp-start'); for (const p of pages) await inPlay(p); check((await Promise.all(pages.map((p) => p.evaluate(() => MO.mp.me.tm)))).join() === '0,1,1' && await a.evaluate(() => [...MO.mp._.others.values()].every((o) => o.tm === 1)), 'Start moves that player, on every page'); check(await until(c, () => /evened/.test(document.getElementById('hud').textContent), 9000), 'who is told so in the match');
+  await go(a, 'mp-start'); for (const p of pages) await inPlay(p); check((await Promise.all(pages.map((p) => p.evaluate(() => MO.mp.me.tm)))).join() === '0,1,1' && await a.evaluate(() => [...MO.mp._.others.values()].every((o) => o.tm === 1)), 'Start moves that player, on every page');
+  await sleep(1500); const mk = await c.evaluate(() => [...MO.mp._.others.values()].map((o) => [o.tm === MO.mp.me.tm, o.pup ? o.pup.marks.length : 0, o.pup ? Math.sign(o.pup.marks[0].material.color.r - o.pup.marks[0].material.color.b) : 0].join(':')).sort().join()); check(mk === 'false:2:1,true:3:-1', 'the other side wears orange on both arms, your own blue on the arms and round the helmet', mk);
+  check(await until(c, () => /evened/.test(document.getElementById('hud').textContent), 9000), 'who is told so in the match');
 
   // --- a close match, and the sums by themselves
   await finish([20, 17]); for (const p of pages) await go(p, 'mp-back'); await sleep(1500); check(!(await vis(a, 'mp-even')), 'after a close match nothing is offered');
