@@ -36,8 +36,21 @@
     let ob = M.objs.find(x => x.id === id);
     if (!ob) { ob = { id, text, state: 'active', optional: !!(o && o.optional), marker: o && o.marker, count: o && o.count, isNew: true }; M.objs.push(ob); IW.audio.radio(); }
     else Object.assign(ob, { text, state: 'active' }, o || {});
+    if (id === 'land') homeward(0);
     IW.hud.objectives(); return ob;
   };
+  // every mission that ends on a deck ends with the objective `land`, and by then the last thing you had to do is done: whatever
+  // is left of the enemy in the air goes home, at once, and anything that turns up later has 45 s first. Auto-land will
+  // not start with an enemy close, so one fighter on your tail and no rounds left used to leave a mission without an end
+  function homeward(dt) {
+    let n = 0; const d = IW.units.decks()[0];
+    for (const e of IW.units.planes) {
+      if (e.isPlayer || !e.alive || e.team !== 'red' || e.role === 'drone' || e.quit) continue;
+      if (dt && (e.late = (e.late || 0) + dt) < 45) continue;
+      e.quit = e.pos.clone().sub(d ? d.toWorld(0, 0, 0) : IW.player.pos).setY(0).normalize(); if (e.role !== 'fighter' && e.st !== 'egress') { e.st = 'egress'; e.stT = 0; } n++;
+    }
+    if (n) IW.hud.feed(IW.t('The enemy is going home'), true);
+  }
   M.done = function (id) { const o = M.objs.find(x => x.id === id); if (!o || o.state !== 'active') return; o.state = 'done'; IW.hud.objectives(); IW.hud.toast(o.optional ? 'Bonus done' : 'Objective done'); };
   M.lose = function (id) { const o = M.objs.find(x => x.id === id); if (!o || o.state !== 'active') return; o.state = 'failed'; IW.hud.objectives(); };
   M.isDone = id => { const o = M.objs.find(x => x.id === id); return !!o && o.state === 'done'; };
@@ -94,7 +107,7 @@
       const sl = slots[i], start = o && o.pos ? o.pos.clone() : P.pos.clone();
       if (P.grounded) { start.addScaledVector(f, 900 + i * 60); start.y = 380 + i * 20; }
       start.addScaledVector(side, sl[0]);
-      const w = IW.units.spawnPlane({ kind: P.jet ? 'jet' : 'fighter', team: 'blue', role: 'fighter', pos: start, dir: f, leader: P, slot: sl, tag: 'wing', name: ['Hale', 'Okoro', 'Brandt', 'Ruiz'][i], skill: 1.1, hpK: 1.6 });
+      const w = IW.units.spawnPlane({ kind: P.jet ? 'jet' : 'fighter', team: 'blue', role: 'fighter', pos: start, dir: f, leader: P, slot: sl, tag: 'wing', name: ['Hale', 'Okoro', 'Brandt', 'Ruiz'][i], skill: 1.1, hpK: 1.6, tough: M.diff < 2 ? 0.45 : 1 });      // tough: on Recruit and Regular they hold enemies off you and leave you the finish, so they must last
       w.speed = P.grounded ? 120 : Math.max(120, P.vel.length()); out.push(w);
     }
     return out;
@@ -118,6 +131,7 @@
     for (let i = timers.length - 1; i >= 0; i--) if (M.time >= timers[i].t) { const t = timers[i]; timers.splice(i, 1); t.fn(); if (M.finished || M.failed) return; }
     for (let i = conds.length - 1; i >= 0; i--) { let ok = false; try { ok = conds[i].cond(); } catch (e) { console.error(e); } if (ok) { const c = conds[i]; conds.splice(i, 1); c.fn(); if (M.finished || M.failed) return; } }
     if (M.def.step) M.def.step(M, dt);
+    if (M.objs.some(o => o.id === 'land' && o.state === 'active')) homeward(dt);
   };
   // ---------------------------------------------------------------- shared events
   const NAMES = { raider: 'fighter', bomber: 'bomber', torpedo: 'torpedo bomber', dive: 'dive bomber', fighter: 'fighter', ejet: 'Wraith jet', jet: 'jet', heron: 'Heron', destroyer: 'destroyer', cruiser: 'cruiser', carrier: 'carrier', tanker: 'tanker' };
@@ -140,6 +154,8 @@
     } else if (k && k.tag === 'wing') IW.hud.feed(k.name + ' got a ' + what, true);
     else IW.hud.feed((v.isShip ? 'Sunk: ' : 'Down: ') + what);
   });
+  // an enemy your side has crippled and left to you (units.js, lame): its smoke and the brass mark on the HUD say so too
+  IW.on('lame', (v, by) => { if (M.def) IW.hud.feed(IW.t(by.tag === 'wing' ? '{who} hit a {what}: finish it' : 'Hit a {what}: finish it').replace('{who}', by.name).replace('{what}', IW.t(NAMES[v.kind] || 'aircraft')), true); });
   IW.on('touchdown', e => { if (e.byHand) M.stats.landedByHand++; else M.stats.autolands++; });
   IW.on('playerDown', why => { M.fail(why || 'Shot down.'); });
 })();

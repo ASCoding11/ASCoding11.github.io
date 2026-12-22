@@ -1607,8 +1607,9 @@
   }
   // a fallen log, 3.7 m long and 0.27 to 0.33 m thick, lying along x: bark with a sag and knots in it, the stubs of
   // three limbs, one end sawn (rings and a crack in the pale wood), the other snapped off, and moss along its back
-  function logGeo() {
-    const p = [], c = [], bk = bark(cBark), nx0 = 26, na = 16, moss = col(0x445a2a), wood = col(0xa98a5c), dark = col(0x5d4327);
+  // (lite: far fewer corners, for Fast)
+  function logGeo(lite) {
+    const p = [], c = [], bk = bark(cBark), nx0 = lite ? 7 : 26, na = lite ? 9 : 16, moss = col(0x445a2a), wood = col(0xa98a5c), dark = col(0x5d4327);
     const R = (x, a) => (lerp(0.33, 0.27, (x + 1.85) / 3.7) + 0.05 * smooth(-1.35, -1.85, x)) * (1 + 0.045 * Math.sin(a * 3 + x * 1.3) + 0.05 * (HK.vnoise(x * 2.6 + 9, Math.sin(a) * 1.3 + Math.cos(a) * 2.1, 5) - 0.5));
     const side = new THREE.BufferGeometry(), pos = [], ix = [];
     for (let i = 0; i <= nx0; i++) for (let k = 0; k < na; k++) {
@@ -1620,7 +1621,7 @@
     p.push(G.paint(side, (x, y, z, nx, ny, nz, o) => { bk(x, y, z, nx, ny, nz, o); o.lerp(moss, 0.75 * smooth(0.45, 0.95, ny + 0.9 * (HK.vnoise(x * 2.6, z * 6, 3) - 0.5))); })); c.push(3);
     // the ends: [where, which way it faces, how far the middle sinks in]
     for (const [x0, s, sink] of [[-1.85, -1, 0], [1.85, 1, 0.12]]) {
-      const g = new THREE.BufferGeometry(), v = [], id = [], n = 5, row = s < 0 ? 0 : nx0;
+      const g = new THREE.BufferGeometry(), v = [], id = [], n = lite ? 2 : 5, row = s < 0 ? 0 : nx0;
       for (let j = 0; j <= n; j++) for (let k = 0; k < na; k++) {
         const o = (row * na + k) * 3, f = 1 - j / n, jag = s > 0 ? 0.1 * (HK.hash(k, j, 11) - 0.5) * (j > 0 ? 1 : 0) : 0;
         v.push(lerp(x0 - s * sink, pos[o], f) + jag, pos[o + 1] * f, pos[o + 2] * f);
@@ -1631,8 +1632,8 @@
     }
     for (const [x, a, l, r] of [[-0.7, 1.0, 0.34, 0.07], [0.55, 2.35, 0.24, 0.06], [1.25, 0.5, 0.3, 0.05]]) {
       const d = R(x, a) * 0.8, y = Math.sin(a), z = Math.cos(a), P = [0, 0.5, 1].map(t => new THREE.Vector3(x + 0.12 * t * t, y * (d + l * t), z * (d + l * t)));
-      p.push(G.paint(G.tube(P, [r * 1.35, r, r * 0.8], 7), bk)); c.push(0);
-      p.push(G.paint(G.place(G.ball(r * 0.8, 1), P[2].x, P[2].y, P[2].z, 0, 0, 0, 1, 0.6, 0.6), wood)); c.push(0);
+      p.push(G.paint(G.tube(P, [r * 1.35, r, r * 0.8], lite ? 5 : 7), bk)); c.push(0);
+      p.push(G.paint(G.place(G.ball(r * 0.8, lite ? 0 : 1), P[2].x, P[2].y, P[2].z, 0, 0, 0, 1, 0.6, 0.6), wood)); c.push(0);
     }
     return withBark(p, c);
   }
@@ -1658,8 +1659,8 @@
     p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.04, 1.4, oak ? 3 : 7), 0, oak ? 9.8 : 8.6, 0, 0, 0, 0, (oak ? 4.5 : 2.7) * k, (oak ? 3.5 : 3) * k, (oak ? 4.5 : 2.7) * k), cBark));
     return withBark(p, [0, oak ? 5 : 6]);
   }
-  function rockGeo(seed) {
-    return withBark([G.paint(HK.Stones.rock(seed), (x, y, z, nx, ny, nz, o) => {
+  function rockGeo(seed, lite) {
+    return withBark([G.paint(HK.Stones.rock(seed, lite), (x, y, z, nx, ny, nz, o) => {
       o.copy(cStoneD).lerp(cStone, clamp(0.5 + ny * 0.5 + HK.vnoise(x * 2, z * 2 + y, seed) * 0.3, 0, 1));
       // (a little darker than the ring's stones: their steep sides catch more sun, and clothes must stand out against them)
       o.lerp(cMoss, smooth(0.45, 0.95, ny) * 0.45).multiplyScalar(0.72);
@@ -1867,7 +1868,8 @@
   }
   // the bark and the leaves on or off (off on Fast); the leaves' points are worked out the first time they are needed
   // (soft: whether the picture has several samples to a pixel for a leaf's edge to be shared out between; and Fast draws
-  // the near trees and bushes with fewer, bigger sprays, made the first time they are wanted)
+  // the near trees and bushes with fewer, bigger sprays, and boulders and logs with fewer corners, made the first time
+  // they are wanted)
   let leafMat = null; const nearGeo = [];
   W.treeDetail = function (on, soft) {
     barkU.value = on ? 1 : 0; if (on && !leafU.value) leafU.value = leafCells();
@@ -2028,13 +2030,14 @@
           // lost behind its leaves; and as a tree burns its leaves go, first here and there and then nearly all of them.
           'vec3 cdT = texture2D(uCards, vCuv).rgb; float cdA = cardCut(cdT, vCuv);',
           'if (cdOn) {',
+          // (first the gaps between the leaves, which are most of a card: nothing more is worked out for them)
+          '  if (cdA < mix(0.5, 0.04, uCardSoft)) discard;',
           // (a spray on a crown seen nearly edge on is only a spike sticking out of it)
-          '  if (vBark < 9.1 && abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), normalize(vViewPosition))) < 0.17) discard;',
+          '  if (vBark < 9.1 && abs(dot(normalize(cross(lfSx, lfSy)), normalize(vViewPosition))) < 0.17) discard;',
           '  vec3 cdQ = vCardW - cameraPosition, cdS = uLfWatch.xyz - cameraPosition;',
           '  float gone = max(vCardK.y, 1.0 - smoothstep(1.1, 2.4, length(cdQ)));',
           '  if (uLfWatch.w > 0.5 && vBark < 9.5) gone = max(gone, 1.0 - smoothstep(0.65, 1.05, length(cdQ - cdS * clamp(dot(cdQ, cdS) / max(dot(cdS, cdS), 0.01), 0.0, 1.0))));',
           '  if (cardDots(gl_FragCoord.xy) < gone || lfHash(vec3(floor(vCuv * 44.0), 1.0)).x < vCardK.x * 0.94) discard;',
-          '  if (cdA < mix(0.5, 0.04, uCardSoft)) discard;',
           '  diffuseColor.rgb = cardTone(diffuseColor.rgb, cdT);',
           '  diffuseColor.a = mix(1.0, cdA, uCardSoft);',
           '} else if (lfOn && (vBark > 7.5 && cardDots(gl_FragCoord.xy) < max(vCardK.y, 1.0 - smoothstep(1.1, 2.4, length(vViewPosition))) || vCardK.x > 0.3 && lfHash(floor(vBarkP * 2.6)).x < vCardK.x * 0.86)) discard;',
@@ -2245,6 +2248,19 @@
       K.lo[k] = 1e9; K.hi[k] = -1;
     }
   }
+  // The trees nearest first, so the leaves in front are drawn before the ones behind them, which are then skipped instead
+  // of being painted over. One pass a frame, from the far end: the order hardly changes from one frame to the next, and
+  // two trees about as far as each other are left as they are.
+  function nearFirst(K, k) {
+    const l = K.l[k], im = K.m[k], M = im.instanceMatrix.array, C = im.instanceColor.array;
+    for (let i = im.count - 1; i > 0; i--) {
+      const a = l[i - 1], b = l[i];
+      if (b.d2 * 1.08 + 1 > a.d2) continue;
+      l[i - 1] = b; l[i] = a; b.sl[k] = i - 1; a.sl[k] = i;
+      M.set(b.mx, (i - 1) * 16); M.set(a.mx, i * 16); C.set(b.cl, (i - 1) * 3); C.set(a.cl, i * 3);
+      slotDirty(K, k, i - 1); slotDirty(K, k, i);
+    }
+  }
   // a tree's picture changed (burnt, tipped): into the places it has
   function treeSend(t) {
     const K = t.K;
@@ -2277,7 +2293,7 @@
       const t = trees[i], K = t.K;
       if (!K) continue;
       const dx = t.x - cx, dz = t.z - cz, d2 = dx * dx + dz * dz, inR = d2 < (t.nr ? rOut : rIn);
-      t.nr = inR;
+      t.nr = inR; t.d2 = d2;
       const by = t.tipA ? t.y : t.y + t.bc, br = t.tipA ? t.bt : t.br;
       let vis = dx * fx + (by - cy) * fy + dz * fz - br < ff;
       if (vis && P) for (let j = 0; j < 24; j += 4) if (P[j] * t.x + P[j + 1] * by + P[j + 2] * t.z + P[j + 3] < -br) { vis = false; break; }
@@ -2286,7 +2302,7 @@
       if (w1 !== (t.sl[1] >= 0)) { if (w1) slotIn(K, 1, t); else slotOut(K, 1, t); }
       if (w2 !== (t.sl[2] >= 0)) { if (w2) slotIn(K, 2, t); else slotOut(K, 2, t); }
     }
-    for (let i = 0; i < treeKinds.length; i++) slotSend(treeKinds[i]);
+    for (let i = 0; i < treeKinds.length; i++) { nearFirst(treeKinds[i], 0); nearFirst(treeKinds[i], 1); slotSend(treeKinds[i]); }
     // the rocks likewise, in a mesh for each shape: those in view, and (with shadows) any near enough to cast one into it
     if (rockKinds.length) {
       const sr = 70 * 70;
@@ -2653,7 +2669,7 @@
       im.castShadow = true; im.receiveShadow = true; im.matrixAutoUpdate = false;
       root.add(im);
       const K = { m: [im], l: [[]], lo: [1e9], hi: [-1] };
-      rockKinds.push(K);
+      rockKinds.push(K); nearGeo.push([g0, null, () => rockGeo(v0 + 1, true), [im]]);
       for (const k of list) {
         e.set(0, k.yaw, 0); q.setFromEuler(e); v.set(k.x, k.y + k.s * k.sy * 0.2, k.z); s.set(k.s, k.s * k.sy, k.s * 1.08);
         k.mx = m4.compose(v, q, s).toArray(new Float32Array(16)); k.sl = [-1]; k.K = K;
@@ -2788,7 +2804,7 @@
       const im = new THREE.InstancedMesh(lg, leafMat, caches.length);
       caches.forEach((c, i) => { e.set(0, c.yaw, 0); q.setFromEuler(e); v.set(c.x, c.y + 0.22, c.z); s.set(1, 1, 1); im.setMatrixAt(i, m4.compose(v, q, s)); });
       im.castShadow = true; im.receiveShadow = true; im.matrixAutoUpdate = false;
-      root.add(im);
+      root.add(im); nearGeo.push([lg, null, () => logGeo(true), [im]]);
     }
     // water: one sheet at water level; the land hides it everywhere except the ponds
     const ripple = W.ripple = rippleTexture();
