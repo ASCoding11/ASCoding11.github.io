@@ -290,7 +290,7 @@
     if (MP.state === 'lobby') lobby();
   }
   /* may `round` go from a to b? In a match your own count says how far the score can have come. */
-  let fixT = 0, spare = 3; const asSent = () => ({ id: round.id, st: round.st, t0: round.t0, sc: sc.slice(), lim: round.lim, bt: round.bt });
+  let fixT = 0, spare = 3; const asSent = () => Object.assign({ id: round.id, st: round.st, t0: round.t0, sc: sc.slice(), lim: round.lim }, round.bt ? { bt: round.bt } : null);
   function nextStep(a, b) {
     if (b && (TV.limits.indexOf(b.lim) < 0 || b.t0 > Net.now() + 10000)) return false;
     if (MP.state !== 'match' || !a || a.st === 'over') return true;
@@ -591,7 +591,7 @@
   /* the host's Start (a Quick match room's starts by itself). With one side empty and two or more on the other, the newest of them goes over. */
   function start() {
     if (!Net.host() || going()) return; for (const o of others.values()) o.rid = ''; const all = present(), ev = evenOn ? evenOut(all) : [];
-    if (ev.length) { const a = all.filter((r) => (ev.indexOf(r.uid) >= 0 ? 1 - r.tm : r.tm) === 0).length; Net.setRound({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(Math.max(a, all.length - a)), bt: 0, mv: ev.join() }); return; }
+    if (ev.length) { const a = all.filter((r) => (ev.indexOf(r.uid) >= 0 ? 1 - r.tm : r.tm) === 0).length; Net.setRound({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(Math.max(a, all.length - a)), mv: ev.join() }); return; }
     if (botsOn && !Net.pub) { Net.setRound({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(size), bt: size, mv: '' }); return; }      // (nobody is moved over: friends on one side fight the computer's)
     const by = [0, 1].map((t) => all.filter((r) => r.tm === t)), many = by[0].length ? by[1].length ? null : by[0] : by[1], mv = many && many.length > 1 ? many.sort((a, b) => b.j - a.j)[0].uid : '', most = Math.max(by[0].length, by[1].length) - (mv ? 1 : 0);
     Net.setRound({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(most), mv: mv });
