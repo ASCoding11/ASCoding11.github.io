@@ -7,6 +7,23 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Asteroid Run goes solid: eight new runners, tiles you can almost touch and a sky full of rocks": "Asteroid Run toma cuerpo: ocho corredores nuevos, baldosas que casi puedes tocar y un cielo lleno de rocas",
+    "New runners and tunnels": "Nuevos corredores y túneles",
+    "All eight runners are full 3D models with swinging arms and legs, and each one carries the last spark on its back": "Los ocho corredores son modelos 3D completos que mueven brazos y piernas, y cada uno lleva la última chispa en la espalda",
+    "Every zone has its own kind of tile: metal panels, frost, rubble, glowing circuits and more": "Cada zona tiene su propio tipo de baldosa: paneles de metal, escarcha, escombros, circuitos brillantes y más",
+    "Cracked tiles break into pieces that drop one by one, ice has cracks deep inside, and goo bubbles": "Las baldosas agrietadas se rompen en trozos que caen uno a uno, el hielo tiene grietas por dentro y la baba burbujea",
+    "Look through the holes: stars, clouds, planets and drifting rocks": "Mira por los agujeros: estrellas, nubes, planetas y rocas a la deriva",
+    "Miss a jump and the camera looks down as your runner tumbles away": "Si fallas un salto, la cámara mira hacia abajo mientras tu corredor cae dando vueltas",
+    "The levels, speeds and jumps are exactly the same, so your best times still count": "Los niveles, las velocidades y los saltos son exactamente iguales, así que tus récords siguen valiendo",
+    "Asteroid Run": "Asteroid Run",
+    "Bed Battles: faster fights, real loot drops": "Bed Battles: peleas más rápidas y botín de verdad",
+    "Faster, snappier fights": "Peleas más rápidas",
+    "Bed Battles": "Bed Battles",
+    "Copper and silver ingots and moonstones now pop out of the forges and land on the pad, ready to grab.": "Los lingotes de cobre y plata y las piedras lunares ahora saltan de las forjas y caen en la plataforma, listos para recoger.",
+    "New pixel-art ingots and moonstone, in the world and in your HUD.": "Nuevos lingotes y piedra lunar en pixel art, en el mundo y en tu pantalla.",
+    "Walk, sprint and sneak faster, and build twice as fast when you hold Place.": "Camina, corre y agáchate más rápido, y construye el doble de rápido al mantener Colocar.",
+    "Quicker combos: shorter hit cooldown and a snappier sword swing.": "Combos más rápidos: menos espera entre golpes y un espadazo más ágil.",
+    "Blocks crack in ten stages as you dig and burst into chunks when they break.": "Los bloques se agrietan en diez etapas al picar y estallan en trozos al romperse.",
     "Putt Putt: a toy town round every hole": "Putt Putt: un pueblo de juguete en cada hoyo",
     "A toy town round every hole": "Un pueblo de juguete en cada hoyo",
     "Every hole has its own set: beach huts at Sandbar Bend, a big top at Loop-de-Loop, a castle at Grand Tour.": "Cada hoyo tiene su propio decorado: casetas de playa en Sandbar Bend, una carpa de circo en Loop-de-Loop, un castillo en Grand Tour.",
