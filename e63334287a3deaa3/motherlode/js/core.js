@@ -77,6 +77,16 @@
     };
   }
 
+  // How old a saved object is, read from what is in it: 3 has `pow` or `starEarn`, 2 has `gid`, `fore`, `plan` or a lift or
+  // minecart with its own operator (`boss`), 1 has none of them. Its `v` can't tell: Tycoon.store stamps its own version (1)
+  // on every save and save code it writes, so today's saves say v 1 too. v is believed only when it says a save is newer.
+  function ageOf(o) {
+    if (o.v >= 3 || o.starEarn != null || (o.pow && typeof o.pow === 'object')) return 3;
+    if (o.v >= 2 || typeof o.gid === 'string' || (o.fore && typeof o.fore === 'object') || (o.plan && typeof o.plan === 'object')) return 2;
+    var boss = Array.isArray(o.mines) && o.mines.some(function (a) { return a && ((a.lift && a.lift.boss != null) || (a.yard && a.yard.boss != null)); });
+    return boss ? 2 : 1;
+  }
+
   // Goals are saved by index and id (gid). Old saves (no gid) used OLD_GOALS, so their index is mapped through the id.
   var OLD_GOALS = ['tap', 'sell', 'up1', 'lv5', 'mgr', 'lift', 'yard', 'lv10', 's2', 'mgr2', 'e5k', 's3', 'abil', 'l25', 's4', 'e1m', 's5', 'mine2', 'star'];
   function goalIndex(o) {
@@ -85,7 +95,7 @@
     if (at >= 0) return at;
     var g = int(o.goal, 0, 1e6, 0);
     // '' = past the list. A save from before the long road (v2: 25 goals) picks up at the first new goal.
-    if (typeof o.gid === 'string') return o.gid ? g : !(o.v >= 3) ? Math.min(D.GOALS_V2, D.GOALS.length) : Math.max(g, D.GOALS.length);
+    if (typeof o.gid === 'string') return o.gid ? g : ageOf(o) < 3 ? Math.min(D.GOALS_V2, D.GOALS.length) : Math.max(g, D.GOALS.length);
     if (g >= OLD_GOALS.length) return Math.min(D.GOALS_V2, D.GOALS.length);
     return Math.max(0, ids.indexOf(OLD_GOALS[g]));
   }
@@ -101,6 +111,7 @@
   function sanitize(o) {
     var S = fresh();
     if (!o || typeof o !== 'object') return S;
+    var age = ageOf(o);
     S.cash = pos(o.cash); S.stars = Math.floor(Math.min(1e300, pos(o.stars))); S.runEarn = pos(o.runEarn); S.totalEarn = Math.max(pos(o.totalEarn), S.runEarn);
     // starEarn: everything ever earned by the mines (never bought cash), which is what Stars are counted from. A save
     // from before it existed starts where its Stars already are, so the Stars it has are kept and new ones come from here on.
@@ -137,7 +148,7 @@
       var carried = pos(y.carry); if (Array.isArray(y.w)) y.w.forEach(function (w) { if (w && typeof w === 'object') carried += pos(w.carry); });
       M.yard.pile = pos(y.pile) + carried;        // what the minecart (or, in v1 saves, the carriers) held goes back on the pile
       // v1 saves ran the lift and the warehouse for free; a mine that already had a shaft manager keeps them running.
-      if (!(o.v >= 2) && M.shafts.some(function (s) { return s.mgr; })) { M.lift.boss = true; M.yard.boss = true; }
+      if (age < 2 && M.shafts.some(function (s) { return s.mgr; })) { M.lift.boss = true; M.yard.boss = true; }
     });
     S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
     return S;

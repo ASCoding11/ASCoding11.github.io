@@ -211,6 +211,31 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   delete globalThis.localStorage;
 }
 
+// ---- a save's age, through the real store. Tycoon.store writes v 1 on everything, so v must not decide what is old
+{
+  const mem = {}; Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } } });
+  const st = T.store('motherlode:v2', 1, (o) => o), open = (o) => MLCore.create(o, { slack: false });
+  const reload = (c) => { st.save(c.save()); return open(st.load()); }, viaCode = (c) => open(st.importText(st.exportText(c.save())));
+  // finished every goal, on the endless "Earn $X" ones: nothing is paid again, however often it loads
+  let c = fresh(); managed(c, [30, 20], 20, 20); c.S.goal = D.GOALS.length + 3; c.S.totalEarn = 5e9; c.S.cash = 1000; c.S.stats.taps = 500;
+  for (let k = 0; k < 6; k++) { c = k % 2 ? viaCode(c) : reload(c); for (let j = 0; j < 60; j++) c.checkNow(); }
+  ok(JSON.parse(mem['motherlode:v2']).v === 1, 'the store still writes its own version on the save (1)');
+  ok(c.S.goal === D.GOALS.length + 3 && c.S.cash === 1000 && c.goal().endless, 'six reloads and save codes pay a finished player no goal twice');
+  // a shaft manager but no lift operator or driver: a reload hires nobody
+  let m = fresh(); m.S.cash = 1e9; m.hire(0, 'shaft', 0); m.openMine(1); m.S.cash = 1e9; m.hire(1, 'shaft', 0); m = viaCode(reload(m));
+  ok([0, 1].every(k => m.S.mines[k].shafts[0].mgr && !m.S.mines[k].lift.boss && !m.S.mines[k].yard.boss), 'a reload or a save code never hires a lift operator or driver for free');
+  // a save the old bug had already sent back to goal 26, with crews it was given: it keeps all of it and carries on
+  let b = fresh(); managed(b, [30], 20, 20); b.S.goal = D.GOALS_V2 + 2; b.S.cash = 5e6; b.S.stars = 40; b = reload(reload(b));
+  ok(b.S.goal === D.GOALS_V2 + 2 && b.S.cash === 5e6 && b.S.stars === 40 && b.S.mines[0].lift.boss && b.S.mines[0].yard.boss, 'a save that was sent back before keeps its goal, cash, Stars and crew');
+  // really old saves, stamped v 1 by the store like every other
+  mem['motherlode:v2'] = JSON.stringify({ v: 1, cash: 5, goal: 21, mines: [{ open: true, shafts: [{ L: 5, mgr: true }], lift: { L: 3 }, yard: { L: 2, pile: 4 } }, { open: true, shafts: [{ L: 2 }] }] });
+  const o1 = open(st.load()); ok(o1.S.mines[0].lift.boss && o1.S.mines[0].yard.boss && !o1.S.mines[1].lift.boss && o1.S.goal === D.GOALS_V2, 'a v1 save still gets its lift operator and driver, and the goals added since');
+  mem['motherlode:v2'] = JSON.stringify({ v: 1, gid: '', goal: 27, stars: 8, fore: { L: 1 }, mines: [{ open: true, shafts: [{ L: 5, mgr: true }], lift: { L: 3, boss: false }, yard: { L: 2, boss: false } }] });
+  const o2 = open(st.load()); ok(o2.S.goal === D.GOALS_V2 && !o2.S.mines[0].lift.boss && o2.S.stars === 8, 'a v2 save past the old list starts on the goals added since, and hires nobody');
+  const o3 = reload(o2); ok(o3.S.goal === D.GOALS_V2 && o3.goal().id === o2.goal().id, 'and stays there on the next load');
+  delete globalThis.localStorage;
+}
+
 // ---- shop hooks
 {
   const c = fresh(); c.S.cash = 1e9; c.hire(0, 'shaft', 0); c.S.cash = 1e9;
