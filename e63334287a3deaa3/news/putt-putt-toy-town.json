@@ -1,0 +1,25 @@
+{
+  "kind": "feature",
+  "title": "Putt Putt: a toy town round every hole",
+  "cover": "A toy town round every hole",
+  "tags": [
+    "Putt Putt"
+  ],
+  "items": [
+    "Every hole has its own set: beach huts at Sandbar Bend, a big top at Loop-de-Loop, a castle at Grand Tour.",
+    "Bumpers are toadstools with a rubber ring, gates are little steam engines, and the spinner is a candy-striped bar.",
+    "Balls have dimples and a stripe, so you can see them roll.",
+    "Wooden peg people watch your ball and hop when it drops in.",
+    "Fixed: the ponds on Sandbar Bend, Grand Tour and some daily holes were hidden under the felt. Now you can see them before you splash."
+  ],
+  "es": {
+    "Putt Putt: a toy town round every hole": "Putt Putt: un pueblo de juguete en cada hoyo",
+    "A toy town round every hole": "Un pueblo de juguete en cada hoyo",
+    "Every hole has its own set: beach huts at Sandbar Bend, a big top at Loop-de-Loop, a castle at Grand Tour.": "Cada hoyo tiene su propio decorado: casetas de playa en Sandbar Bend, una carpa de circo en Loop-de-Loop, un castillo en Grand Tour.",
+    "Bumpers are toadstools with a rubber ring, gates are little steam engines, and the spinner is a candy-striped bar.": "Los bumpers son setas con un aro de goma, las barreras son pequeñas locomotoras de vapor y la barra giratoria va a rayas como un caramelo.",
+    "Balls have dimples and a stripe, so you can see them roll.": "Las pelotas tienen hoyuelos y una franja, así que se ve cómo ruedan.",
+    "Wooden peg people watch your ball and hop when it drops in.": "Muñecos de madera miran tu pelota y saltan cuando entra.",
+    "Fixed: the ponds on Sandbar Bend, Grand Tour and some daily holes were hidden under the felt. Now you can see them before you splash.": "Arreglado: los estanques de Sandbar Bend, Grand Tour y algunos hoyos diarios quedaban ocultos bajo el césped. Ahora los ves antes de caer al agua.",
+    "Putt Putt": "Putt Putt"
+  }
+}
