@@ -7,7 +7,7 @@
     'Night Drop': 'Salto nocturno', 'Normandy, 6 June 1944': 'Normandía, 6 de junio de 1944',
     'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Spike its three guns, then reach the rally point.': 'Caíste a cinco kilómetros de la zona de salto. La batería antiaérea de esta aldea está destrozando a la segunda oleada. Inutiliza sus tres cañones y llega al punto de reunión.',
     'Deploy': 'Desplegar', 'Settings': 'Ajustes', 'Controls': 'Controles', 'Back': 'Volver',
-    'Every stone, weapon and sound is made in your browser as the game starts. More missions are on the way.': 'Cada piedra, arma y sonido se crea en tu navegador al empezar el juego. Vienen más misiones en camino.',
+    'Every stone, weapon and sound is made in your browser as the game starts.': 'Cada piedra, arma y sonido se crea en tu navegador al empezar el juego.',
     'Before you play': 'Antes de jugar',
     'WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off in Settings.': 'WWII: Frontline es un juego de guerra ambientado en 1944. Muestra soldados disparándose y algo de sangre. Puedes quitar la sangre en Ajustes.',
     'I understand, continue': 'Entiendo, continuar',
@@ -25,6 +25,9 @@
     'Press again to start over': 'Pulsa otra vez para empezar de nuevo', 'Press again to quit': 'Pulsa otra vez para salir', 'Try again': 'Reintentar', 'That farmhouse is held. Clear it room by room: the gun is in the yard beyond.': 'Esa granja está ocupada. Despéjala habitación por habitación: el cañón está en el patio de detrás.', 'The roadblock is clear. Now the bridge: mind the gun at the far end.': 'El control está despejado. Ahora el puente: cuidado con la ametralladora del otro extremo.', 'You go back in from the drop zone.': 'Vuelves a entrar desde la zona de salto.',
     'Mission complete': 'Misión cumplida', 'The battery is silent. The second wave is coming in clean.': 'La batería calló. La segunda oleada entra sin problemas.', 'Play again': 'Jugar otra vez', 'Title': 'Inicio',
     'Time': 'Tiempo', 'Accuracy': 'Puntería', 'Enemies down': 'Enemigos abatidos', 'Retries': 'Reintentos',
+    'Grade {n} of 6': 'Nota {n} de 6', 'For the top grade: under {t}, {a}% accuracy or better, and no retries.': 'Para la nota más alta: menos de {t}, una puntería de {a}% o más y ningún reintento.',
+    'The game could not start on this device. Reload the page to try again; closing other tabs can help.': 'El juego no pudo iniciarse en este dispositivo. Recarga la página para intentarlo de nuevo; cerrar otras pestañas puede ayudar.',
+    'The picture was lost': 'Se perdió la imagen', 'Your device took back the graphics memory the game was using. Reload the page to carry on; your last checkpoint is kept.': 'Tu dispositivo recuperó la memoria gráfica que usaba el juego. Recarga la página para seguir; tu último punto de control está guardado.', 'Your device took back the graphics memory the game was using. Reload the page to carry on.': 'Tu dispositivo recuperó la memoria gráfica que usaba el juego. Recarga la página para seguir.', 'Reload the page': 'Recargar la página',
     'Ragged': 'A duras penas', 'Loud': 'Ruidoso', 'Steady': 'Firme', 'Clean': 'Limpio', 'Sharp': 'Afilado', 'Textbook': 'De manual',
     // ---- settings
     'Graphics': 'Gráficos', 'Auto': 'Automático', 'Low': 'Bajos', 'Medium': 'Medios', 'High': 'Altos', 'Look speed': 'Velocidad de la mira', 'Field of view': 'Campo de visión', 'Volume': 'Volumen',

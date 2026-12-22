@@ -274,6 +274,7 @@ body.touch .t-keys{display:none}
 .stats{display:grid;grid-template-columns:1fr auto;gap:7px 18px;font-family:var(--f-ui);font-size:16px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:14px}
 .stats dt{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:500}.stats dd{margin:0;text-align:right}
 .grade{font-family:var(--f-stencil);font-size:44px;color:var(--brass);letter-spacing:.04em;line-height:1;text-transform:uppercase}
+.card p.g-of{margin:4px 0 0;font-size:14px}#glost{z-index:60;background:rgba(5,7,9,.95)}#boot-sub .btn{display:flex;margin-top:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.1em;text-transform:uppercase}
 .row input[type=range]{width:150px;accent-color:var(--brass)}.row select{background:var(--night);color:var(--ink);border:1px solid var(--line);font-family:var(--f-text);font-weight:500;font-size:15px;letter-spacing:.02em;text-transform:none;padding:4px 6px;max-width:64%;min-width:0;text-overflow:ellipsis}
 .row input[type=checkbox]{width:20px;height:20px;accent-color:var(--brass)}
@@ -406,7 +407,7 @@ body.touch .t-keys{display:none}
       <div class="t-say"><p class="t-line" id="t-line"></p><p class="t-desc off" id="t-desc" data-noi18n></p></div>
     </div>
     <div class="t-keys" id="t-keys"></div>
-    <p class="t-foot">Every stone, weapon and sound is made in your browser as the game starts. More missions are on the way.</p>
+    <p class="t-foot">Every stone, weapon and sound is made in your browser as the game starts.</p>
   </div>
 
   <div class="screen card-wrap" id="missions"><div class="card wide">
@@ -441,9 +442,14 @@ body.touch .t-keys{display:none}
     <div class="t-btns"><button class="btn go" id="b-retry">Try again</button><button class="btn" id="b-dquit">Quit</button></div>
   </div></div>
 
+  <div class="screen card-wrap" id="glost"><div class="card">
+    <h2>The picture was lost</h2><p id="x-line" data-noi18n></p>
+    <div class="t-btns"><button class="btn go" id="b-reload">Reload the page</button></div>
+  </div></div>
+
   <div class="screen card-wrap" id="done"><div class="card">
     <h2>Mission complete</h2><p id="g-line" data-noi18n></p>
-    <div class="grade" id="g-grade" data-noi18n></div>
+    <div class="grade" id="g-grade" data-noi18n></div><p class="g-of" id="g-of" data-noi18n></p>
     <dl class="stats" data-noi18n><dt id="g-l1"></dt><dd id="g-time"></dd><dt id="g-l2"></dt><dd id="g-acc"></dd><dt id="g-l3"></dt><dd id="g-kills"></dd><dt id="g-l4"></dt><dd id="g-tries"></dd></dl>
     <div class="t-btns"><button class="btn go" id="b-next" hidden>Next mission</button><button class="btn" id="b-again">Play again</button><button class="btn" id="b-gquit">Title</button></div>
   </div></div>
