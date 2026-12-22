@@ -2335,12 +2335,12 @@
   }
   // ------------------------------------------------------------------ wounds
   // A blow that lands leaves a wound where it went in, drawn on the body by its shader (body.js, B.wounds), so it costs
-  // no triangles: blood soaked into the cloth round a slit along the way a blade was going (a sword, an axe or a knife),
-  // round a hole (a spear, an arrow or a thrown weapon) or a ragged patch (a bite), and on bare skin the cut itself with
-  // a little blood round it; with Blood off in Settings, a grey scuff and the tear. Each is kept in the frame of the part
+  // no triangles: a grey scuff on the cloth round a tear along the way a blade was going (a sword, an axe or a knife),
+  // round a hole (a spear, an arrow or a thrown weapon) or in a ragged patch (a bite). Never blood, and nothing on bare
+  // skin. Each is kept in the frame of the part
   // it is on (partFrame), so it moves with the body: o, the point on the part's middle line it is round; n, out from
   // there to where the blow went in; u, along the cut; a and b, its half width and half length; L, how far out from the
-  // middle line it reaches (through that part's near side, not on into the next). Fresh blood dries darker over most of
+  // middle line it reaches (through that part's near side, not on into the next). It ages over most of
   // a minute (age, in the simulation's time) and a swim washes it to a third (s). At most WOUND_N (the oldest goes); a
   // blow close by one already there makes that one bigger instead. The browser that decides a hit works out where on
   // the part it went in (woundAt, from where it struck relative to the one hit, combat.js) and sends that with the
@@ -2451,7 +2451,7 @@
       return;
     }
   };
-  // fresh blood dries; a swim washes it out
+  // the marks age; a swim washes them out
   function woundAge(c, dt) {
     const W = c.wounds;
     if (!W) return;

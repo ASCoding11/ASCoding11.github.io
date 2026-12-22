@@ -168,6 +168,11 @@
     if (this.sprinting && wl > 0.1) { this.stamina = Math.max(0, this.stamina - T.STAM_SPRINT * dt); this.stamT = T.STAM_DELAY * 0.6; }
     if (this.swimming) {
       this.stamina = Math.max(0, this.stamina - T.STAM_SWIM * dt); this.stamT = T.STAM_DELAY;
+      if (this.isLocal) {
+        // (said once when there are about seven seconds left, and once when they are up, for each time in the water)
+        if (this.stamina <= 0) { if (this.tiredS !== 2) { this.tiredS = 2; HK.emit('msg', HK.t('You are too tired to stay up. Get out of the water!'), 'bad'); } }
+        else if (this.stamina < 25 && !this.tiredS) { this.tiredS = 1; HK.emit('msg', HK.t('You are tiring. Swim for the shore.'), 'bad'); }
+      }
       if (this.stamina <= 0) this.hurt(5 * dt, { kind: 'drown', w: 'water' }, true);
       const ty = lvl - 1.33;
       this.pos.y = damp(this.pos.y, ty, 6, dt); this.vel.y = 0; this.grounded = false;
@@ -177,6 +182,7 @@
       if (this.pos.y < g) this.pos.y = g;
       return;
     }
+    if (this.tiredS && this.stamina > 40) this.tiredS = 0;
     if (inp.jump && this.grounded && this.stamina >= 3 && !this.frozen && a.type !== 'stagger') {
       this.vel.y = T.JUMP_V; this.grounded = false; this.stamina = Math.max(0, this.stamina - T.STAM_JUMP); this.stamT = T.STAM_DELAY;
       if (this.isLocal) HK.emit('sfx', 'jump');
@@ -379,7 +385,7 @@
   P.maxStamina = function () { return T.STAMINA * (this.rest < T.TIRED_AT ? 0.62 + 0.38 * this.rest / T.TIRED_AT : 1) * (this.sickT > 0 ? 0.7 : 1); };
 
   // ------------------------------------------------------------------ getting hurt
-  // quiet = true for slow drains (hunger, poison, fog): no flinch, no blood
+  // quiet = true for slow drains (hunger, poison, fog): no flinch, no hit effect
   P.hurt = function (dmg, cl, quiet) {
     if (!this.alive || dmg <= 0) return;
     this.hp -= dmg;
