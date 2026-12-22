@@ -67,8 +67,15 @@ relief from how light its colour picture is.
 
 Roads are data in the map (`ROADS`; only the first two are asphalt). `K.roads` draws ribbons, kerbs, steps where a street is steep, stairs
 where it is steeper, and the sea-side parapet. Road walls are only noted while roads are laid (`K.RUNS`) and drawn together at the end
-(`K.raiseWalls`), mitred at corners, with coping, weep holes and climbers. `K.bridge`, `K.tunnel`, `K.roadside` (signs, posts, kilometre stones)
+(`K.raiseWalls`), mitred at corners, with coping, weep holes and climbers. The ground under a road has points 2 m apart, so a
+street, a stair or a quay cut in beside it drags its edge down. Name such places in the road's `hold: [[x, z, radius], …]`: there it keeps
+its own level, `K.holdRoads` builds what carries it (a floor to walk and drive on, an edge, a wall and a parapet on an open side), and
+`K.clearRoads` lowers the drawn land wherever it would show through a strip. Where a street or stair lane meets a road, end it at the road's
+edge and at its height, never at its middle; `rows` keeps the line its houses stand along and `was` the heights they were laid out by. `K.bridge`, `K.tunnel`, `K.roadside` (signs, posts, kilometre stones)
 and `K.terraces` (the lemon farm's dry-stone walls, following the hill's own contours) are called from the map.
+
+A house dug into the hill can have a street on both sides: `back: true` gives its other front shops and a door too, at the level of the
+ground there (the three tall houses over the coast road's start).
 
 ## Plants
 

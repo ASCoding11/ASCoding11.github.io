@@ -177,8 +177,14 @@
     // 16 the alley up from the lane beside the great stair, between the cathedral terrace's wall and the shops, to the
     // terrace; 17 the steps down between two houses from that lane to the waterfront
     { w: 3.4, mat: 'paving', steps: true, blend: 1.2, shoulder: 0.5, late: true, hold: [[33.5, -3.8, 3.5]], pts: [[26.8, -3.8, 4.95], [32, -3.8, 7.7], [40.2, -3.7, 7.95], [49.6, -3.4, 12.92]] },
-    { w: 4.6, mat: 'paving', steps: true, blend: 1.2, shoulder: 0.5, late: true, pts: [[26.6, 7.8, 2.55], [26.6, -1.4, 4.95]] }
+    { w: 4.6, mat: 'paving', steps: true, blend: 1.2, shoulder: 0.5, late: true, pts: [[26.6, 7.8, 2.55], [26.6, -1.4, 4.95]] },
+    // 18 the pavement between the coast road and the three tall houses east of the square, level with the road
+    { w: 6.4, mat: 'paving', blend: 1.2, shoulder: 0.4, late: true, level: true, pts: [[30.6, 11.2], [36.5, 11.4], [43, 11.7], [49.5, 13.4], [56, 14.5], [62.5, 15.6], [64.8, 15.9]].map(function (p) { return [p[0], p[1], onCoast(p[0], p[1])]; }) }
   ];
+  function onCoast(x, z) {   // the coast road's level at the place nearest to there
+    var bd = 1e9, y = 0; for (var i = 1; i < coastPts.length; i++) { var a = coastPts[i - 1], b = coastPts[i], q = K.segDist(x, z, a[0], a[1], b[0], b[1]); if (q.d < bd) { bd = q.d; y = a[2] + (b[2] - a[2]) * q.t; } }
+    return y;
+  }
   // The bowl town's street leaves the coast road level with it and starts down where the two have parted. (It used to drop
   // from the coast road's middle, whose outer lane then hung over it.) was: its heights when the town was laid out
   (function () {
@@ -481,9 +487,16 @@
     for (i = 0; i < 3; i++) {
       K.house(-44 - i * 12, 6 - i * 3, 11, 10, Math.PI * 0.95, { floors: 4 + (i % 2), wall: hues[i], roof: i === 1 ? 'vault' : 'flat', shutter: SHUTTERS[i], shop: 2 + i * 5, balc: 0.7, frames: true });
       K.occMark(-44 - i * 12, 6 - i * 3, 11, 10, 0, 1);
-      K.house(36 + i * 13, 4 + i * 2, 11, 11, Math.PI * 1.03, { floors: 4 + ((i + 1) % 2), wall: hues[(i + 2) % 4], roof: i === 2 ? 'tile' : 'flat', shutter: SHUTTERS[(i + 1) % 3], shop: 9 + i * 2, balc: 0.7, frames: true });
+      K.house(36 + i * 13, 4 + i * 2, 11, 11, Math.PI * 1.03, { floors: 4 + ((i + 1) % 2), wall: hues[(i + 2) % 4], roof: i === 2 ? 'tile' : 'flat', shutter: SHUTTERS[(i + 1) % 3], shop: 9 + i * 3, balc: 0.7, frames: true, back: true, up: i === 2 ? 3 : 0 });   // (dug into the hill: their seaward side stands storeys deeper, on the road)
       K.occMark(36 + i * 13, 4 + i * 2, 11, 11, 0, 1);
     }
+    // the gaps between the three houses over the road are walled up, solid as far back as the hill was cut away
+    K.keepDraws(0, function () {
+      [[41.6, 44.5, 6.2, 8.6, 8.4], [54.6, 57.5, 9, 10.6, 15.6]].forEach(function (g) {
+        var x = (g[0] + g[1]) / 2, y = W.terrainH(x, g[3] + 0.8) - 0.6;
+        B.box('rubble', x, y, (g[2] + g[3]) / 2, g[1] - g[0], g[4] - y, g[3] - g[2], 0, { col: C('#cfc6b6'), collide: 'stone', kind: 'wall', uvs: 2.2, cls: 'shell', topMat: 'paving', topUvs: 2 });
+      });
+    });
     // café terraces in front of the hotels
     for (i = 0; i < 4; i++) { K.cafeTable(31 + i * 3, 11.5, null, { chairs: 2 }); if (i % 2 === 0) K.umbrella(32.4 + i * 3, 11.2, null, 0, { r: 2.4 }); }
     for (i = 0; i < 3; i++) { K.cafeTable(-41 - i * 3, 12.8 - i * 0.7, null, { chairs: 2, cloth: '#e9dfc6' }); }

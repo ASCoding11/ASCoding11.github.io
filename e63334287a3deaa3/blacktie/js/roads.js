@@ -61,7 +61,7 @@
           if (q) { var e0 = line[line.length - 1], lo = 0, hi = 1; for (var g = 0; g < 12; g++) { t = (lo + hi) / 2; if (o.stop(e0.x + (q.x - e0.x) * t, e0.z + (q.z - e0.z) * t)) hi = t; else lo = t; } line.push({ x: e0.x + (q.x - e0.x) * lo, z: e0.z + (q.z - e0.z) * lo, y: e0.y + (q.y - e0.y) * lo, k: e0.k }); }
         }
         line.forEach(function (p) { p.tunnel = r.segs[base + p.k].tunnel; if (!r.segs[base + p.k].bridge) { p.own = p.y; p.y = null; } else p.y -= 0.03; });   // (the ground gives the height, but for a bridge)
-        if (r.hold) held(r, line);
+        if (r.hold) held(r, line); if (r.level) line.forEach(function (p) { p.high = p.own; });   // (level: it never climbs the bank beside it)
         K.STRIPS.push(asph ? B.ribbon('road', line, r.w, { dense: true, cols: [-3.5, -2.5, -1.2, 0, 1.2, 2.5, 3.5].map(function (c) { return c * r.w / 7; }), centre: true, uvs: 4, cls: 'shell', lift: 0.014, skirt: 0.09 })
         : B.ribbon(r.mat, line, r.w + (r.pave || 0), { dense: true, col: C(r.mat === 'basalt' ? '#d9cfc0' : '#d8d0c4'), uvs: r.mat === 'basalt' ? 2.4 : 3, cls: 'shell', lift: r.mat === 'basalt' ? 0.02 : 0.028, skirt: 0.09, ground: under(L, r) }));
       }

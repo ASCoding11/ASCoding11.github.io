@@ -39,7 +39,7 @@
       return base == null && hi - y0 > (floors - 1.2) * FH ? Math.min(6, Math.ceil((hi - y0) / FH + 1.3)) : floors;
     }
     var f0 = stand(K.was, o.laid != null ? o.laid : o.base); burn(x, z, w, d, c, s, f0, y0, o);
-    floors = stand(W.terrainH, o.base);
+    floors = stand(W.terrainH, o.base); if (o.up) floors = o.up;
     var H = { x: x, z: z, w: w, d: d, yaw: yaw, c: c, s: s, y0: y0, lo: lo, rise: hi - y0, floors: floors, top: y0 + floors * FH, o: o, parts: [] };
     H.gf = floors < 2 ? FH : o.gf || (o.shop != null && o.shop !== false && floors > 2 ? 3.7 : FH);
     shape(H);
@@ -170,7 +170,7 @@
     // on a steep slope the whole foot is stone, up to just under the ground floor, on every side alike: a plastered wall
     // that runs down to a point over a cliff looks cut out of paper
     var fall = P.from == null && !o.plain ? H.y0 - Math.min(L[0].lo, L[1].lo, L[2].lo, L[3].lo) : 0, tip = Math.max(L[2].hi - L[2].lo, L[3].hi - L[3].lo, L[0].hi - L[0].lo);
-    P.stone = fall > 3 && (tip > 5.5 || hh(H, 35) < 0.42) ? H.y0 - 0.45 : null;
+    P.stone = fall > 3 && !o.back && (tip > 5.5 || hh(H, 35) < 0.42) ? H.y0 - 0.45 : null;
     for (f = 0; f < 4; f++) {
       if (L[f].lo > P.top + P.par - 0.1) continue;   // nothing of it shows
       wall(H, P, F[f], len[f], L[f], P.top + (L[f].lo > P.top + 0.4 ? 0 : P.par));
@@ -195,7 +195,7 @@
         B.quad(bk, fp(F, u0 - e0 * o0, y0, o0), fp(F, u1 + e1 * o1, y1, o1), fp(F, u1 + e1 * T0, top, T0), fp(F, u0 - e0 * T0, top, T0), [u0 / 2, y0 / 2, u1 / 2, y1 / 2, u1 / 2, top / 2, u0 / 2, top / 2], c0.copy(col).multiplyScalar(0.8), c0, col, col);
         fbox('stone', F, (u0 + u1) / 2, top, len / n + (e0 + e1) * 0.08, 0.1, 0.1, STONE, 'detail', 0, { uvs: 1.5 });
       }
-      P.base = Math.max(P.base || -1e9, top);
+      L.base = top; if (!H.o.back) P.base = Math.max(P.base || -1e9, top);   // (no windows in it: on any side, but for a house with a street behind it as well)
     }
   }
   function skirting(H, F, len, L, y0, gaps) {
@@ -211,7 +211,8 @@
     n = Math.max(1, Math.round(len / (view ? 3.2 : 3.6))); sp = len / n;
     var door = street && P.main && !o.noDoor ? Math.floor(n / 2) : -1, seed = P.i * 37 + f * 11, topF = P.F - 1, gaps = [];
     // the street front's ground floor: its storey, where it stands, how high it is
-    var s0 = second ? Math.floor((L.lo - H.y0) / FH + 0.25) : 0, y0 = second ? L.lo : H.y0, gh = level(H, s0 + 1) - y0, up = second ? s0 : 0;
+    var s0 = second ? Math.floor((L.lo - H.y0) / FH + 0.25) : 0; if (second && level(H, s0 + 1) - L.lo < 2.2) s0++;
+    var y0 = second ? L.lo : H.y0, gh = level(H, s0 + 1) - y0, up = second ? s0 : 0;
     function hb(b, k, q) { return M.hash2(H.x * 1.31 + seed + b * 13.7 + q * 3.3, H.z * 0.77 + k * 7.1 - q); }
     function shade(y) { var c = P.wall.clone().multiplyScalar(lit(H, y, L.lo)); c.r *= P.mean[0]; c.g *= P.mean[1]; c.b *= P.mean[2]; return c; }
     function put(kind, u, y, w, h, q) { q.wall = shade(y + h / 2); O.add(F, u, y, w, h, kind, q); if (kind === 'door' || kind === 'shop' || kind === 'gate') { q = fp(F, u, 0, 0.9); K.occMark(q.x, q.z, w + 0.7, 1.8, F.fyaw, 0); } if (street && y < y0 + 0.5) gaps.push([u - w / 2 - (q.edge ? 0.2 : 0.02), u + w / 2 + (q.edge ? 0.2 : 0.02)]); }
@@ -221,7 +222,7 @@
       if (french) h = 2.3; else if (S.attic && k === topF && k > 1) { h = Math.min(h, 1.12); }
       h = Math.min(h, fh - 0.42 - sill); if (h < 0.5) return false;
       var rise = o.arched && k === topF && k > 0 && !small ? w * 0.48 : small || bars ? 0 : S.head, y = fy + sill, leaf = Math.min(w / 2, (sp - w) / 2 - 0.12), shut = small || bars || !S.shut || leaf < 0.26 ? 0 : q < 0.13 ? 2 : q < 0.2 && !french ? 3 : 1;
-      if (P.base && y < P.base + 0.15) return false;
+      if ((L.base && y < L.base + 0.15) || (P.base && y < P.base + 0.15)) return false;
       if (!room(F, u, w / 2 + 0.1, 0.4, y - 0.12, y + h)) return false;
       if (!free(F, u, 1.6, y, y + h) && q < 0.62) return false;   // (an alley's other wall)
       if (shut === 1 && !room(F, u, w / 2 + leaf, 0.12, y, y + h)) shut = 0;
@@ -257,7 +258,8 @@
 
     // the street floor: the front door in the middle, shops, else windows behind bars
     function ground(b, u) {
-      var shop = second ? b !== door : o.shop != null && o.shop !== false;
+      var shop = second ? b !== door : o.shop != null && o.shop !== false, y0 = H.y0, gh = level(H, s0 + 1) - y0;
+      if (second) { y0 = L.flat ? L.lo : Math.max(low(F, u - 1.1, 0.5), low(F, u + 1.1, 0.5)); gh = level(H, s0 + 1) - y0; }   // (along a sloping street each opening has its own level)
       if (b === door) {
         var w = Math.min(1.18 + hh(H, 40) * 0.3, sp - 0.7), rise = hh(H, 41) < 0.55 ? w * 0.48 : 0, h = Math.min(2.25 + rise * 0.9 + hh(H, 42) * 0.2, gh - 0.2), p, gd;
         if (!room(F, u, w / 2, 0.4, y0 + 0.5, y0 + 2)) return;
@@ -270,6 +272,7 @@
       if (shop) {
         var sw = Math.min(2.7, sp - 0.55), si = (typeof o.shop === 'number' ? o.shop : Math.floor(M.hash2(H.x * 1.7, H.z * 0.9) * 16)) + b, sh = Math.min(2.65, gh - (second ? 0.2 : 0.65)), uv = RP.MapTex.signUV(si), ar = hh(H, 44) < 0.4 ? 0.36 : 0, bw = Math.min(sw, 2.3) / 2;
         if (sw < 1.2 || !room(F, u, sw / 2, 0.4, y0 + 0.5, y0 + 2)) return;
+        if (second && !L.flat && y0 - low(F, u - sw / 2, 0.5) > 0.06) fbox('stone', F, u, L.lo - 0.3, sw + 0.3, y0 - L.lo + 0.3, 0.32, STONE, 'detail', 0, { uvs: 1.2 });   // (its step)
         put('shop', u, y0, sw, sh, { sells: RP.MapTex.SELLS[si % 16], rise: ar, edge: 3, col: hb(b, 0, 9) < 0.5 ? S.door : S.col });
         fq('sign', F, u - bw, u + bw, y0 + sh + 0.24, y0 + sh + 0.66, WHITE, 0.07, [uv[0], uv[1], uv[2], uv[1], uv[2], uv[3], uv[0], uv[3]]);
         if (o.awning !== false && hb(b, 0, 10) < 0.7) K.awning(F, u, y0 + sh - 0.05, sw + 0.3, 1.25, si % 4);
