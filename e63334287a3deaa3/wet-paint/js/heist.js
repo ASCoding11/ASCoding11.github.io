@@ -43,7 +43,7 @@
   'use strict';
   if (window.WP_LOCKED) return;
   var WP = window.WP, T = THREE, MAP = WP.MAP, ART = WP.ART, Fake = WP.Fake, L = window.BackRoomLang, PI = Math.PI;
-  var SKETCH = 1.6, SWAP = 3, RUNS = 45, SIGHT = 9.5, WONDER = 0.4, CHASE = 2.95, OI = 0.5, HURRY = 2.1, HEAT = 15, LOCK = 4, GRAB = 0.55, ARRESTS = 3, SLIP = 25;
+  var SKETCH = 1.6, SWAP = 3, RUNS = 45, SIGHT = 9.5, WONDER = 0.4, CHASE = 2.95, OI = 0.8, MELT = 3, HURRY = 2.1, HEAT = 15, LOCK = 4, GRAB = 0.55, ARRESTS = 3, SLIP = 25;
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function wrap(a) { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; }
@@ -230,6 +230,7 @@
       if (g.p.gone) return; if (g.mode === 'nab') { g.wait += dt; walk(g, 0, 0, dt); face(g, Math.atan2(g.who.x - g.p.x, g.who.z - g.p.z), dt); if (g.wait > 2.6) { crowd.back(g.who); g.who = null; set(g, 'round'); } return; }
       var p = g.p, v = sees(p, pos.x, pos.z, g.mode === 'chase' ? 15 : SIGHT, g.mode === 'chase' ? 2.2 : 1.05), d = Math.sqrt(near(g)), b = v ? bother(v, d) : null, s; g.sees = v > 0;
       if (g.mode === 'chase') {
+        if (v && blend && d > MELT) v = 0;                                // among the visitors, and not close enough to be sure which one is you
         if (v) { g.lost = 0; last.x = pos.x; last.z = pos.z; last.vx = o.vel.x; last.vz = o.vel.z; heat = HEAT; } else g.lost += dt;
         if (v && d < o.radius() + 0.36 + 0.13) { caught(g); return; }
         if (g.lost > 0.9) { if (!guards.some(function (h) { return h !== g && h.mode === 'chase'; })) WP.sound.play('lost'); g.sus = 0.5; hunt(g, true); return; }
