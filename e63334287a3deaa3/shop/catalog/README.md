@@ -4,7 +4,8 @@ One file per game, named after the game's folder (`boostball.js`, `trivium.js`, 
 later, already named and priced, but **not on sale yet**. Nobody can buy, gift, open or wear them, and no page shows
 them.
 
-- **No game or shop page loads these files.** `shop/tools/server-data.js` reads them (in name order, after
+- **No game or shop page loads these files**, except the games that already draw theirs (Agent 00X with `../lockerkit.js`,
+  Wet Paint with its own `js/locker.js`), where only the captains see them. `shop/tools/server-data.js` reads them (in name order, after
   `cosmetics.js` and `wallet.js`), and writes every item into `functions/_catalog.js` with its price and a 1 at the end
   that means "not on sale yet". The wallet refuses those items with reason `soon` (buy and gift), `owned.js` never counts
   them, and no pack may hold one. The only page that reads them is the admin page's Pricing tab, in a sandbox, to show

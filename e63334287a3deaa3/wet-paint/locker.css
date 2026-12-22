@@ -1,0 +1,51 @@
+/* Wet Paint: the locker (js/locker.js) and the papers a job card can be printed on. Loaded only with the locker. */
+#lkOpen[hidden],#lkWon[hidden]{display:none!important}
+#lkWon{margin:-8px 0 16px;padding:10px 14px;border-radius:9px;background:#f0dfae;color:#231b24;font-size:15px;font-weight:500}
+#locker{position:fixed;inset:0;z-index:7;overflow:auto;display:grid;padding:16px;background:rgba(35,27,36,.6);overscroll-behavior:contain}
+.lkPaper{margin:auto;width:min(860px,100%);background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 26px 24px;box-shadow:0 24px 70px rgba(35,27,36,.4)}
+.lkPaper header{display:flex;align-items:center;gap:14px}
+.lkPaper h2{margin:0 auto 0 0;font-family:var(--f-title);font-weight:400;font-size:34px;line-height:1.05}
+.lkPaper button{min-height:44px;border:1px solid var(--line);border-radius:9px;background:transparent;font-size:15px;font-weight:500}
+.lkPaper button:hover{border-color:var(--ink)}.lkPaper button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lkX{padding:0 18px}.lkBal{font-size:14px;color:var(--ink-dim)}
+.lkNote{margin:6px 0 14px;font-size:14px;color:var(--ink-dim)}
+.lkTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.lkTabs button{padding:4px 6px;line-height:1.15}.lkTabs [aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lkMain{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-bottom:18px}
+.lkStage{height:236px;grid-template:minmax(0,1fr)/minmax(0,1fr);border-radius:9px;overflow:hidden;background:#ddd2bd;display:grid;place-items:stretch}.lkStage canvas{display:block;width:100%;height:100%;min-width:0;min-height:0}
+.lkInfo{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:236px}
+.lkInfo h3{margin:0;font-family:var(--f-title);font-weight:400;font-size:27px;line-height:1.1}.lkInfo p{margin:0;font-size:15px;line-height:1.42}
+.lkInfo .lkNum{color:var(--ink-dim)}.lkInfo .lkHow,.lkInfo .lkAsk{font-weight:700}.lkInfo .lkBad{color:var(--ox);font-weight:500}
+.lkBar{width:100%;height:8px;border-radius:4px;background:linear-gradient(var(--ink) 0 0) left/calc(var(--k)*100%) 100% no-repeat var(--floor)}
+.lkAct{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.lkAct button{padding:0 16px}
+.lkPaper .lkAct .go{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:700}.lkPaper .lkAct .go:disabled{opacity:.5;cursor:default}
+.lkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}
+.lkPaper .lkTile{position:relative;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);gap:3px;padding:6px 6px 8px;text-align:left;align-content:start}
+.lkTile[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.lkPic{height:88px;grid-template:minmax(0,1fr)/minmax(0,1fr);border-radius:5px;overflow:hidden;display:grid;background:#ddd2bd;margin-bottom:3px}.lkPic canvas{display:block;width:100%;height:100%;min-width:0;min-height:0}
+.lkTile>b{min-width:0;overflow-wrap:anywhere;hyphens:auto;font-size:14px;line-height:1.2;font-weight:700}
+.lkTag{font-size:12.5px;color:var(--ink-dim)}.lkTag:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--rc,transparent)}
+.r-common{--rc:#7d8894}.r-uncommon{--rc:#2f8a53}.r-rare{--rc:#2f6fd0}.r-epic{--rc:#8a3fc9}.r-legendary{--rc:#d28a12}
+.lkTile>em{position:absolute;right:10px;top:10px;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--paper);font:700 12px/1.4 var(--f-body)}
+/* a job card in small, in the same paper as the real one */
+.lkMini{width:100%;height:100%;padding:7% 9%;display:grid;align-content:center;justify-items:start;gap:5%;background:var(--paper);color:var(--ink);overflow:hidden}
+.lkMini b{font-family:var(--f-title);font-weight:400;font-size:25px;line-height:1.05}.lkMini span{font-size:14px;color:var(--ink-dim)}.lkMini>div{display:flex;gap:9px;width:100%}
+.lkMini i{flex:1;height:54px;border:4px solid var(--frame,#231b24);background:#a9bfcc;outline:2px solid #c39a45;outline-offset:-5px}.lkMini u{padding:6px 14px;border-radius:7px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;text-decoration:none}
+.lkPic .lkMini span,.lkPic .lkMini u{display:none}.lkPic .lkMini b{font-size:13px}.lkPic .lkMini>div{gap:5px}.lkPic .lkMini i{height:26px;border-width:2px;outline-width:1px;outline-offset:-3px}
+
+#jobCard .paper[class*=lk-] .lng-opts{background:var(--paper)}#jobCard .paper[class*=lk-] .lng svg{color:var(--ink-dim)}
+/* ---- the papers: colours through the page's own variables, so every word on the card follows. --bad is Caught! */
+#jobCard .paper[class*=lk-]{color:var(--ink)}#jobCard .paper[class*=lk-] .pic{background:#231b24}#jobCard .paper[class*=lk-] #go:hover{background:var(--ink);filter:brightness(1.12)}
+#jobCard.bad .paper[class*=lk-] #cardT{color:var(--bad,var(--ox))}#jobCard .paper[class*=lk-] .sum em{color:var(--new,#7d5a12)}
+#jobCard .paper[class*=lk-] .pic em{border-color:#f6f0e3}
+.lk-graph-paper.lk-graph-paper{--paper:#f7f9f4;--line:rgba(35,60,80,.3);background:linear-gradient(rgba(90,150,175,.2) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(90,150,175,.2) 1px,transparent 1px) 0 0/18px 18px,#f7f9f4}
+.lk-blueprint.lk-blueprint{--wall:#16386a;--paper:#1c4680;--ink:#eef5ff;--ink-dim:#c3d8f5;--line:rgba(220,235,255,.4);--bad:#ffc0b5;--new:#ffe08a;--frame:#dcebff;background:linear-gradient(rgba(220,235,255,.09) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(220,235,255,.09) 1px,transparent 1px) 0 0/22px 22px,#1c4680}
+.lk-gala-night.lk-gala-night{--wall:#4a2039;--paper:#34142a;--ink:#f7e6bd;--ink-dim:#dcbf95;--line:rgba(232,193,106,.45);--bad:#ff9d93;--new:#ffd97a;--frame:#e8c16a;background:radial-gradient(120% 90% at 50% 0,#5a2142,#34142a 70%);box-shadow:inset 0 0 0 3px #e8c16a,inset 0 0 0 7px #34142a,inset 0 0 0 8px rgba(232,193,106,.5),0 24px 70px rgba(35,27,36,.4)}
+.lk-vault-door.lk-vault-door{--wall:#1d2227;--paper:#2b3138;--ink:#f1f3f5;--ink-dim:#c3cad2;--line:rgba(241,243,245,.32);--bad:#ff9d93;--new:#f2cd74;--frame:#d9b566;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px),linear-gradient(#3a424b,#23282e);box-shadow:inset 0 0 0 6px #59636e,inset 0 0 0 8px #15181c,0 24px 70px rgba(35,27,36,.4)}
+.lk-evidence-board.lk-evidence-board{--paper:#f3e3c3;--ink:#2a1a10;--ink-dim:#5a3d26;--line:rgba(60,35,15,.45);--bad:#8a1420;--new:#6b3a08;background:radial-gradient(rgba(90,50,20,.22) 1.2px,transparent 1.6px) 0 0/9px 9px,radial-gradient(rgba(255,240,210,.35) 1px,transparent 1.5px) 4px 5px/11px 11px,#d9ac74;box-shadow:inset 0 0 0 8px #6e4426,0 24px 70px rgba(35,27,36,.4)}
+.lk-spotless.lk-spotless{--paper:#ffffff;--ink:#1c2430;--ink-dim:#525d6b;--line:rgba(28,36,48,.2);background:linear-gradient(125deg,transparent 0 62%,rgba(150,205,235,.28) 62% 70%,transparent 70% 74%,rgba(150,205,235,.28) 74% 77%,transparent 77%),#fff;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #9fcbe0,0 24px 70px rgba(35,27,36,.4)}
+@media (max-width:760px){
+  #locker{padding:10px}.lkPaper{padding:12px 14px 16px}.lkPaper h2{font-size:28px}.lkPaper header{flex-wrap:wrap;gap:4px 12px}.lkBal{order:3;flex:1 0 100%}
+  .lkTabs{grid-template-columns:1fr 1fr;margin-bottom:12px}.lkMain{grid-template-columns:1fr;gap:12px}.lkStage{height:190px}.lkInfo{min-height:176px}.lkGrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.lkPic{height:74px}.lkTile>b{font-size:13px}.lkPaper .lkTile{padding:5px 5px 7px}
+}
+@media (max-height:480px) and (orientation:landscape){#locker{padding:8px}.lkPaper{padding:10px 18px 14px}.lkPaper h2{font-size:24px}.lkNote{margin:2px 0 8px}.lkTabs{margin-bottom:10px}.lkStage{height:176px}.lkInfo{min-height:176px;gap:5px}.lkMain{margin-bottom:12px}}

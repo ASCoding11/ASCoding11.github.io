@@ -315,6 +315,13 @@
       if (p.fig) return p.fig; var def = kinds[p.id]; if (!def) { def = kinds[p.id] = WP.castMember(p.id, p.guard ? o.wear : undefined); if (o.phone) def.atlas = 512; }
       p.fig = Fig.create(def, { seed: p.seed, anim: 'idle' }); return p.fig;
     }
+    // dress(outfit): every guard in another outfit (guardwear.js), without starting again
+    function dress(wear) {
+      o.wear = wear; people.forEach(function (p) {
+        if (!p.guard) return; delete kinds[p.id]; if (wantKinds.indexOf(p.id) < 0) wantKinds.push(p.id); if (!p.fig) return;
+        p.fig.dispose(); p.fig = p.solid = p.soft = null; p.faded = p.isFar = p.shown = false;
+      });
+    }
     // ready(): build one more kind of person; false when there is nothing left to do
     function ready() { var i, id = wantKinds.shift(); if (!id) return false; for (i = 0; i < people.length; i++) if (people[i].id === id) make(people[i]); return true; }
     if (o.blob) { blobs = new T.InstancedMesh(o.blob.geometry, o.blob.material, people.length); blobs.frustumCulled = false; blobs.renderOrder = 1.5; blobs.count = 0; scene.add(blobs); }
@@ -357,6 +364,6 @@
       p.soft[0].opacity = p.soft[1].opacity = a; f.root.visible = a > 0.03;
     }
     var c = { wild: 0 }; plan(time); people.forEach(function (p) { where(p, time); }); step(0, { x: -99, z: -99 }, 0);
-    var all = { people: people, looks: types, step: step, draw: draw, ready: ready, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone }; for (var k in all) c[k] = all[k]; return c;
+    var all = { people: people, looks: types, step: step, draw: draw, ready: ready, dress: dress, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone }; for (var k in all) c[k] = all[k]; return c;
   };
 })();

@@ -166,16 +166,17 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Tumble Trials (`tumble-trials`) | Fall Guys | showbucks | 13 | 126 | 130 | $0.99 | $12.99 |
 | Turbo Trail (`turbo-trail`) | Roblox speedrun obbies | robux | 7 | 37 | 77 | $0.49 | $9.99 |
 | Updraft (`updraft`) | Roblox tower climbs | robux | 9 | 76 | 104 | $0.49 | $9.99 |
+| Wet Paint (`wet-paint`) | Hitman: World of Assassination | usd | 4 | 0 | 22 | $0.49 | $4.99 |
 | WWII Frontline: Warzone (`warzone`) | Call of Duty | cod | 5 | 0 | 55 | $0.99 | $17.99 |
 | WWII: Frontline (`ironveil`) | Call of Duty | cod | 6 | 0 | 65 | $0.99 | $17.99 |
 | WWII: Ironwing (`ironwing`) | War Thunder | eagles | 5 | 0 | 46 | $0.49 | $7.99 |
 | Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.49 | $2.99 |
 
-74 games: 1766 game items on sale (when payments open), 4312 not on sale yet. Packs cost the sum of their items.
+75 games: 1766 game items on sale (when payments open), 4334 not on sale yet. Packs cost the sum of their items.
 
 ## Items not on sale yet (`shop/catalog/`)
 
-Every live and preview game (archived games and the Daily Puzzles hub aside) has a file in `shop/catalog/` with new skins and other items for later: about 4,300 in all, each with a name, rarity, colours and its price from the game's rows. Nothing on the site loads these files, except the games that already draw theirs with `lockerkit.js` (Agent 00X so far; only the captains see it). Otherwise only `server-data.js` reads them, so the server catalogue lists and prices them but marks them **not on sale**: the server refuses to sell, gift or pack them (answer `soon`), no chest can roll one, and none is ever given away free. `shop/catalog/README.md` explains the format and the steps to put a game's items on sale (draw them in the game first).
+Every live and preview game (archived games and the Daily Puzzles hub aside) has a file in `shop/catalog/` with new skins and other items for later: about 4,300 in all, each with a name, rarity, colours and its price from the game's rows. Nothing on the site loads these files, except the games that already draw theirs with `lockerkit.js` (Agent 00X so far) and Wet Paint's own locker; only the captains see them. Otherwise only `server-data.js` reads them, so the server catalogue lists and prices them but marks them **not on sale**: the server refuses to sell, gift or pack them (answer `soon`), no chest can roll one, and none is ever given away free. `shop/catalog/README.md` explains the format and the steps to put a game's items on sale (draw them in the game first).
 
 ## Tycoon games (`tycoon-shop.js`, `rbx` on every item)
 

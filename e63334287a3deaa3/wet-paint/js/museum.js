@@ -48,14 +48,14 @@
   var world = WP.world(scene);
 
   // ------------------------------------------------------------------ the player: whoever was chosen on cast.html
-  var who = null, shape, me, ghost;
+  var who = null, shape, me, ghost, wears = null;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
   if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'juniper';
   var RADIUS, HEAD, side = 'thief', WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
   function become(as) {
-    if (me && as === side) return; side = as; var def = as === 'guard' ? WP.castMember('vale', WP.guardWear()) : WP.castMember(who); if (me) { scene.remove(me.root); me.mesh.material.dispose(); if (me.ink) me.ink.material.dispose(); ghost.material.dispose(); }
+    var w = as === 'guard' ? WP.guardWear() : null; if (me && as === side && w === wears) return; side = as; wears = w; var def = w ? WP.castMember('vale', w) : WP.castMember(who); if (me) { scene.remove(me.root); me.mesh.material.dispose(); if (me.ink) me.ink.material.dispose(); ghost.material.dispose(); }
     shape = { belly: def.build.round.belly }; RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42); me = Fig.create(def, { seed: 0.31, anim: 'idle' }).own(); HEAD = me.height + 0.14;
     // drawn after the building, so that the outline pass below can tell what the building hides
     me.mesh.material.transparent = true; me.mesh.renderOrder = 3;
