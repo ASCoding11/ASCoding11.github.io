@@ -68,8 +68,8 @@
     diff: [                                                 // Recruit, Regular, Veteran
       // aiTurn: how hard enemy fighters turn; onYou: how many of them attack you at once; hitYou, hitWing: what your rounds and
       // your wingmen's do to an enemy fighter (so most of the kills are yours to take)
-      { aiAim: 0.45, dmgTaken: 0.5, aiTurn: 0.5, onYou: 1, hitYou: 1.8, hitWing: 0.5, aaAim: 0.55, assist: 1.4 },
-      { aiAim: 0.52, dmgTaken: 0.65, aiTurn: 0.52, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.6, assist: 1 },
+      { aiAim: 0.45, dmgTaken: 0.5, aiTurn: 0.5, onYou: 1, hitYou: 1.8, hitWing: 0.5, aaAim: 0.42, assist: 1.4 },
+      { aiAim: 0.52, dmgTaken: 0.65, aiTurn: 0.52, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.5, assist: 1 },
       { aiAim: 1.05, dmgTaken: 1.45, aiTurn: 0.85, onYou: 3, hitYou: 1, hitWing: 0.8, aaAim: 1.1, assist: 0.6 }
     ],
     cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7 },  // m behind, m above, degrees, degrees at top speed, 1/s
