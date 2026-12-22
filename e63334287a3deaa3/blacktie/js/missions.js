@@ -1,6 +1,6 @@
 /*
  * Missions (RP.missions): each is data plus a few functions, registered with RP.missions.register({...}):
- *   id, title, blurb, atmos, start (spot), loadout {weaponId: reserve rounds}, armour, alert (true: alert level runs,
+ *   id, title, blurb, atmos, start (spot), out (the way out, for the full map), loadout {weaponId: reserve rounds}, armour, alert (true: alert level runs,
  *   false: locked), reinforce, spawns, setup(m) (place guards, guests, pickups), steps: [{ text, sub, at (objective
  *   position), check(m, dt) -> true when done, enter(m) }], checkpoints (step indexes to restart from), rate(m).
  * The mission runner (RP.Run) handles objectives, checkpoints, failure and the results screen.
@@ -19,7 +19,7 @@
   RP.missions.register({
     id: 'villa', num: 1, title: 'Lemon Light', where: 'Villa Calcara, Amalfi · dusk',
     blurb: 'Halcyon Group\'s fixer is hosting a party on the terrace of Villa Calcara. His ledger of payments sits in the study. Slip in from the lemon terraces, take it, and leave by the cliff steps. Going unseen earns the Ghost rating.',
-    atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, alert: true,
+    atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, out: { x: -178, z: 84 }, alert: true,
     loadout: { knife: 0, corsa: 45, vespa: 96, smoke: 2, frag: 1, _start: 'corsa' },
     spawns: [{ x: -128, z: 31 }, { x: -150, z: -10 }, { x: -92, z: 35 }, { x: -176, z: 2 }],
     setup: function (m) {
@@ -133,7 +133,7 @@
   RP.missions.register({
     id: 'chase', num: 3, title: 'Coast Road', where: 'Amalfi to the far town · early evening',
     blurb: 'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.',
-    atmos: 'golden', start: { x: 24, z: 20.5, y: 2.6, yaw: 2.03 }, alert: true, reinforce: false, armour: 100, traffic: true,
+    atmos: 'golden', start: { x: 24, z: 20.5, y: 2.6, yaw: 2.03 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true,
     loadout: { corsa: 90, vespa: 192, frag: 2, _start: 'corsa' },
     setup: function (m) {
       pickup('mod:extmag', 22, 22, 2.6); pickup('health', 468, 39, 33.8); pickup('armour', 1456, -58, 20); pickup('health', 1392, -27, 7.6); pickup('ammo', 1420, 0, 3.4);

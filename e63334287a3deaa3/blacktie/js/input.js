@@ -9,13 +9,13 @@
  *   RP.In.take(a) true once per press, for things handled once a frame rather than in a step (pause, camera)
  *
  * Actions: up down left right sprint walk aim fire jump stealth cover reload melee throw wheel interact enter drop
- *          prev camera pause
+ *          prev camera pause map
  *
  * Keyboard and mouse (December 2026 layout):
  *   W A S D move · double-tap W to sprint (it lasts while W is held) · Alt walk
  *   Shift or the right mouse button aim (the right button also latches on a quick tap, so a trackpad can aim and click)
  *   Left mouse fire · Space jump/vault/roll · Ctrl or C stealth · Q cover · R reload · T melee · G throw · Tab wheel
- *   E use/swap · F vehicle · B drop · X previous weapon · V camera · Esc or P pause
+ *   E use/swap · F vehicle · B drop · X previous weapon · V camera · M map · Esc or P pause
  * Gamepad (standard layout): left stick move, click it to sprint; right stick look, click it for stealth; LT aim,
  *   RT fire, A jump, B melee, X reload, Y use, LB wheel, RB cover, d-pad up previous / down throw / left drop /
  *   right camera, Start pause.
@@ -30,7 +30,7 @@
     KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
     ShiftLeft: 'aim', ShiftRight: 'aim', Space: 'jump', ControlLeft: 'stealth', ControlRight: 'stealth', KeyC: 'stealth',
     KeyQ: 'cover', KeyR: 'reload', Tab: 'wheel', KeyV: 'camera', KeyG: 'throw', KeyE: 'interact', KeyX: 'prev',
-    Escape: 'pause', KeyP: 'pause', KeyF: 'enter', KeyB: 'drop', KeyT: 'melee', AltLeft: 'walk', AltRight: 'walk'
+    Escape: 'pause', KeyP: 'pause', KeyM: 'map', KeyF: 'enter', KeyB: 'drop', KeyT: 'melee', AltLeft: 'walk', AltRight: 'walk'
   };
   var PAD = { 0: 'jump', 1: 'melee', 2: 'reload', 3: 'interact', 4: 'wheel', 5: 'cover', 6: 'aim', 7: 'fire', 9: 'pause', 11: 'stealth', 12: 'prev', 13: 'throw', 14: 'drop', 15: 'camera' };
   var TAP = 0.3;             // s: double-tap W = a press of W shorter than this, then another press within this of letting go
@@ -74,7 +74,7 @@
     window.addEventListener('keydown', function (e) {
       var a = KEYS[e.code]; if (!a) return;
       gameKey(e); I.lastDevice = 'kbm';
-      if (RP.G.paused && a !== 'pause') return;
+      if (RP.G.paused && a !== 'pause' && a !== 'map') return;
       if (e.repeat) return;
       if (e.code === 'KeyW' || e.code === 'ArrowUp') wDown();
       keys[a] = true;
