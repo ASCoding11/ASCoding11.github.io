@@ -249,6 +249,9 @@ body.touch .t-menu .btn.sel::after{display:none}
 .t-menu .btn:focus-visible{outline:none}
 .t-line,.t-desc{position:relative;font-family:var(--f-text);font-weight:500;font-size:16px;line-height:1.4;color:rgba(232,227,214,.82);margin:14px 0 0;padding-left:16px;min-height:2.8em}
 .t-line::before,.t-desc::before{content:'';position:absolute;left:1px;top:.5em;width:6px;height:6px;background:var(--brass);transform:rotate(45deg)}
+/* the mission's own line and the lit bar's description share one place, and the one not shown still takes its room, so
+   pointing at a bar never moves the menu */
+.t-say{display:grid}.t-say>p{grid-area:1/1}.t-say>.off{visibility:hidden}
 .btn{font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.22em;text-transform:uppercase;padding:0 24px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-top:1px solid rgba(232,227,214,.08);background:var(--bar);color:var(--ink);transition:background .15s,color .15s}
 .btn:hover{background:linear-gradient(90deg,rgba(232,227,214,.2),rgba(232,227,214,.06))}.btn.go{background:var(--lit);color:#0c0d0e}.btn.go:hover{background:#fff}
 .t-foot{position:absolute;right:var(--gr);bottom:calc(var(--gb) + 8px);font-family:var(--f-text);font-weight:500;font-size:13px;letter-spacing:.04em;color:rgba(232,227,214,.4);margin:0;max-width:min(40em,44vw);line-height:1.35;text-align:right}
@@ -297,7 +300,7 @@ body.touch .t-keys{display:none}
 #c-skip:hover,#c-skip.arm{color:var(--brass-hot)}#c-skip kbd{font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}body.touch #c-skip kbd{display:none}
 @media (max-height:460px){#cine{--cb:9vh}#c-cap{padding:5px 12px 6px}#c-cap span{font-size:15px}}
 /* the Story screen: a chapter a mission */
-#b-yreset{margin-left:auto;color:var(--dim)}#b-yreset.arm{color:#fff;background:#8f2f26}#story .t-btns{flex-wrap:wrap}
+#b-yreset{margin-left:auto;color:var(--dim)}#b-yreset.arm,#pause .btn.arm{color:#fff;background:#8f2f26}#story .t-btns{flex-wrap:wrap}
 #y-list{max-height:min(58vh,520px);overflow-y:auto;margin:10px 0 4px;padding-right:8px;-webkit-overflow-scrolling:touch}
 @media (max-height:460px){#y-list{max-height:calc(100vh - 190px)}#story .t-btns .btn{padding:0 13px;font-size:13px;letter-spacing:.14em}}
 .ch{border-left:3px solid var(--line);padding:2px 0 4px 14px;margin:0 0 16px}.ch.cur{border-left-color:var(--brass)}.ch.lock{opacity:.45}
@@ -317,7 +320,7 @@ body.touch .t-keys{display:none}
   .h-wave{top:max(36%,calc(var(--gt) + 250px))}
   /* the title on a phone held upright: the soldier above, the menu below him */
   #title,#note{justify-content:flex-end;padding-bottom:calc(var(--gb) + 22px);background:linear-gradient(0deg,rgba(5,7,9,.96) 0,rgba(5,7,9,.9) 46%,rgba(5,7,9,.2) 72%,rgba(5,7,9,.5) 100%)}
-  .t-col{width:100%;margin-top:0}.t-logo{font-size:clamp(30px,10.5vw,52px)}.n-head{font-size:clamp(26px,8.6vw,40px)}.t-tag{font-size:11px;letter-spacing:.16em}
+  .t-col{width:100%;margin-top:0}.t-logo{font-size:clamp(26px,8.8vw,52px)}.n-head{font-size:clamp(26px,8.6vw,40px)}.t-tag{font-size:11px;letter-spacing:.16em}
   .t-menu .btn{height:44px}.t-line,.t-desc{font-size:15px;min-height:0}
 }
 @media (orientation:portrait) and (max-width:640px){.poster{left:0;right:0;top:0;bottom:auto;width:100%;height:auto;max-width:none;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}#boot .b-col{top:auto;bottom:calc(var(--gb) + 190px);transform:none}}
@@ -328,6 +331,8 @@ body.touch .t-keys{display:none}
   body.touch #h-radar{top:calc(var(--gt) + 58px)}body.touch .h-hp{top:calc(var(--gt) + 148px)}
   body.touch .h-clock,body.touch .h-esc{left:calc(var(--gl) + var(--rs) + 12px);top:calc(var(--gt) + 60px)}
   .t-logo{font-size:clamp(30px,10vh,48px)}.n-head{font-size:clamp(24px,8vh,36px)}.t-tag{margin-top:6px}.t-menu{margin-top:12px;gap:2px}.t-menu .btn{height:32px;font-size:13px}.t-foot,.t-keys{display:none}.t-line,.t-desc{font-size:14px;margin-top:8px;min-height:0}.t-col{margin-top:0}
+  /* a phone held sideways (its browser's bars can leave only 330 px): the bars two by two, the way in on its own row when there is only one */
+  #title .t-col{width:min(520px,60vw)}#t-menu{display:grid;grid-template-columns:1fr 1fr}#t-menu .btn{height:38px;font-size:12px;letter-spacing:.2em;padding:0 10px}#b-cont[hidden]+#b-deploy{grid-column:1/-1}
   .b-tip{font-size:14px;margin-top:10px}.b-col{top:34%}
   #t-jump{bottom:calc(var(--gb) + 14px);right:calc(var(--gr) + 112px)}#t-fire{bottom:calc(var(--gb) + 60px)}#t-aim{right:calc(var(--gr) + 112px);bottom:calc(var(--gb) + 82px)}#t-reload{right:calc(var(--gr) + 186px);bottom:calc(var(--gb) + 46px)}#t-crouch{right:calc(var(--gr) + 250px);bottom:calc(var(--gb) + 6px);width:50px;height:50px}
   .card{padding:16px 20px}.h-prompt{top:58%}body.touch #h-map{left:42%;top:50%}
@@ -397,8 +402,8 @@ body.touch .t-keys{display:none}
     <div class="t-col">
       <h1 class="t-logo grit" id="logo">WWII: Frontline</h1>
       <div class="t-tag"><b id="t-num">M1</b><span id="t-title"></span><span id="t-place"></span></div>
-      <nav class="t-menu" id="t-menu"><button class="btn sel" id="b-deploy">Deploy</button><button class="btn" id="b-missions">Missions</button><button class="btn" id="b-story">Story</button><button class="btn" id="b-settings">Settings</button><button class="btn" id="b-controls">Controls</button><a class="btn" id="b-back" href="/e63334287a3deaa3/">Back</a></nav>
-      <p class="t-line" id="t-line"></p><p class="t-desc" id="t-desc" hidden data-noi18n></p>
+      <nav class="t-menu" id="t-menu"><button class="btn" id="b-cont" hidden>Continue</button><button class="btn sel" id="b-deploy">Deploy</button><button class="btn" id="b-missions">Missions</button><button class="btn" id="b-story">Story</button><button class="btn" id="b-settings">Settings</button><button class="btn" id="b-controls">Controls</button><a class="btn" id="b-back" href="/e63334287a3deaa3/">Back</a></nav>
+      <div class="t-say"><p class="t-line" id="t-line"></p><p class="t-desc off" id="t-desc" data-noi18n></p></div>
     </div>
     <div class="t-keys" id="t-keys"></div>
     <p class="t-foot">Every stone, weapon and sound is made in your browser as the game starts. More missions are on the way.</p>
@@ -432,7 +437,7 @@ body.touch .t-keys{display:none}
   </div></div>
 
   <div class="screen card-wrap" id="dead"><div class="card">
-    <h2>Killed in action</h2><p id="d-line" data-noi18n></p>
+    <h2 id="d-head" data-noi18n>Killed in action</h2><p id="d-line" data-noi18n></p>
     <div class="t-btns"><button class="btn go" id="b-retry">Try again</button><button class="btn" id="b-dquit">Quit</button></div>
   </div></div>
 
