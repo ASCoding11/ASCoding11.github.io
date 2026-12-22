@@ -3,7 +3,7 @@
  * The player chooses to watch (it is never forced), and only gets the reward if they watch to the end.
  *
  * REWARDS (per game, per day, counted in this browser; the day turns over at local midnight):
- *   boost   2x income for 1 hour            (core.addBoost('ad', 2, 3600); stacks with a bought boost and 2x Profits)
+ *   boost   2x on every sale for 1 hour     (core.addBoost('ad', 2, 3600); stacks with a bought boost and 2x Profits)
  *   cash    10 minutes of income, now       (core.grant(core.cashFor(600), 'ad'))
  *   any other kind: TycoonAds.watch(kind, fn) runs fn() after the ad, for a game's own offer, e.g. doubling the
  *   welcome-back earnings ('away'). LIMITS below caps each kind.
@@ -36,10 +36,11 @@
   };
   var LIMITS = { boost: 4, cash: 5, away: 3 };      // ads a day per game, per kind (others: 3)
   var KINDS = {
-    boost: { title: '2x income for 1 hour', ask: 'Watch a short ad to get 2x income for 1 hour?' },
+    boost: { title: '2x income for 1 hour', ask: 'Watch a short ad to double every sale for 1 hour?' },
     cash: { title: '10 minutes of income', ask: 'Watch a short ad to get {m} right now?' },
     away: { title: 'Double your earnings', ask: 'Watch a short ad to double what you earned while away?' }
   };
+  var BOOST_AWAY = { heartwood: 1, gearhead: 1 };   // games whose boosts run down while the player is away (as in tycoon-shop.js), so the prompt says so
   var KEY = 'tycoonads:v1';
   var api = window.TycoonAds = { ADS: ADS, LIMITS: LIMITS };
   var G = null;                // { game, core, toast }
@@ -112,7 +113,7 @@
     count(kind);
     try {
       if (fn) fn();
-      else if (kind === 'boost') { G.core.addBoost('ad', 2, 3600); say(L('2x income for 1 hour!')); }
+      else if (kind === 'boost') { G.core.addBoost('ad', 2, 3600); say(L('Every sale pays double for 1 hour!')); }
       else if (kind === 'cash') { var v = Math.max(value('cash'), min || 0); G.core.grant(v, 'ad'); say(L('Ad reward: +{m}', { m: money(v) })); }
     } catch (e) {}
     emit('tycoon:adreward', { kind: kind });
@@ -162,7 +163,7 @@
   function ask(kind, fn) {
     var k = KINDS[kind] || { ask: 'Watch a short ad for a reward?' }, min = value(kind), txt = L(k.ask, { m: money(min) });
     var o = showOv('<div class="ta-tv" aria-hidden="true">\uD83D\uDCFA</div><h2>' + esc(txt) + '</h2>' +
-      '<p>' + esc(L('{n} left today', { n: left(kind) })) + '</p>' +
+      '<p>' + (kind === 'boost' && BOOST_AWAY[G.game] ? esc(L('It keeps counting down while you are away.')) + '<br>' : '') + esc(L('{n} left today', { n: left(kind) })) + '</p>' +
       '<div class="ta-row"><button type="button" class="ta-b" data-a="yes">' + esc(L('Watch ad')) + '</button><button type="button" class="ta-b alt" data-a="no">' + esc(L('No thanks')) + '</button></div>' +
       (practice() ? '<small class="ta-small">' + esc(L('Practice ad: real ads start when ads are switched on.')) + '</small>' : ''));
     o.addEventListener('click', function (e) {
@@ -214,6 +215,8 @@
     api.watch(b.getAttribute('data-tycoon-ad') || 'boost');
   }, true);
 
+  document.addEventListener('backroom:lang', function () { refreshButtons(); });   // "4 left" in the new language
+
   // ---------------------------------------------------------------- API
   api.available = function () { return on(); };
   api.ready = function (kind) { return !!G && ready(kind || 'boost'); };
@@ -234,7 +237,8 @@
   // ---------------------------------------------------------------- Spanish
   if (window.BackRoomLang) BackRoomLang.add({
     '2x income for 1 hour': 'Ingresos x2 durante 1 hora', '10 minutes of income': '10 minutos de ingresos', 'Double your earnings': 'Duplica tus ganancias',
-    'Watch a short ad to get 2x income for 1 hour?': '¿Ver un anuncio corto para tener ingresos x2 durante 1 hora?',
+    'Watch a short ad to double every sale for 1 hour?': '¿Ver un anuncio corto para que cada venta pague el doble durante 1 hora?',
+    'It keeps counting down while you are away.': 'Sigue corriendo mientras no estás.',
     'Watch a short ad to get {m} right now?': '¿Ver un anuncio corto para recibir {m} ahora mismo?',
     'Watch a short ad to double what you earned while away?': '¿Ver un anuncio corto para duplicar lo que ganaste mientras no estabas?',
     'Watch a short ad for a reward?': '¿Ver un anuncio corto a cambio de un premio?',
@@ -242,6 +246,6 @@
     'Practice ad: real ads start when ads are switched on.': 'Anuncio de práctica: los anuncios reales empiezan cuando se activen.',
     'Practice ad': 'Anuncio de práctica', 'Close (no reward)': 'Cerrar (sin premio)',
     'No reward: the ad was closed early.': 'Sin premio: el anuncio se cerró antes de terminar.',
-    '2x income for 1 hour!': '¡Ingresos x2 durante 1 hora!', 'Ad reward: +{m}': 'Premio del anuncio: +{m}'
+    'Every sale pays double for 1 hour!': '¡Cada venta paga el doble durante 1 hora!', 'Ad reward: +{m}': 'Premio del anuncio: +{m}'
   });
 })();

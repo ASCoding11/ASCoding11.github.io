@@ -123,7 +123,7 @@ s.wipe(); ok(s.load() === null, 'wipe');
 async function shopTests() {
   const fs = require('fs'), vm = require('vm'), path = require('path');
   const dir = __dirname, src = fs.readFileSync(path.join(dir, 'tycoon-shop.js'), 'utf8');
-  function page(server, income, ls) {
+  function page(server, income, ls, game, more) {
     const listeners = {}, mk = () => ({ style: {}, children: [], attrs: {}, on: {}, innerHTML: '', parentNode: null, textContent: '',
       setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, addEventListener(t, f) { (this.on[t] = this.on[t] || []).push(f); },
       appendChild(c) { c.parentNode = this; this.children.push(c); }, removeChild(c) { c.parentNode = null; this.children = this.children.filter(x => x !== c); }, remove() {}, querySelector(q) { return q === '#ts-msg' && /id="ts-msg"/.test(this.innerHTML) ? this.msg || (this.msg = mk()) : null; }, querySelectorAll: () => [] });
@@ -135,7 +135,7 @@ async function shopTests() {
     win.window = win;
     vm.runInContext(src, vm.createContext(win), { filename: 'tycoon-shop.js' });
     const done = new Set(), core = { cash: 0, got: [], cashFor: s => income.v * s, grant(c) { core.cash += c; core.got.push(c); }, addBoost() {}, setPerks() {}, redeem(id, fn) { if (done.has(id)) return false; done.add(id); fn(); return true; } };
-    win.TycoonShop.attach({ game: 'heartwood', core, toast() {} });
+    Object.assign(core, more); win.TycoonShop.attach({ game: game || 'heartwood', core, toast() {} });
     const panel = () => made.find(e => e.className === 'ts-ov');
     return { win, core, html: () => panel().innerHTML, tap: (a, k) => panel().on.click[0]({ target: { closest: () => ({ getAttribute: x => x === 'data-a' ? a : k }) } }), msg: () => (panel().msg || {}).textContent };
   }
@@ -195,6 +195,41 @@ async function shopTests() {
     P.win.TycoonShop._test.adopt({ balance: 18, owned: [], grants: [] }); ok(/you have 1 emerald 1 mango\./.test(P.html()), 'one of each');
     P.win.TycoonShop._test.adopt({ balance: 3, owned: [], grants: [] }); ok(/you have 3 mangos\./.test(P.html()), 'and no "0 emeralds" in front of mangos');
     P.win.TycoonShop._test.adopt({ balance: 0, captain: true, owned: [], grants: [] }); ok(/data-a="qbuy"/.test(P.html()), 'a captain, who pays nothing, always gets the Buy button');
+  }
+  {   // a foreman who spends cash while the card is open (Idle Garage and Idle Mine Tycoon): the item paid for is always bought
+    const mk = (game, live) => {
+      const S = { cash: 10000 }, cost = 30000, w = wallet(), inc = { v: 26.25 };
+      const P = page(w.answer, inc, undefined, game, { S, grant(c) { S.cash += c; } }), r = { w, P, S, built: 0 };
+      P.win.TycoonShop.quickBuy(live ? () => cost - S.cash : cost - S.cash, 'Pad', () => { if (S.cash >= cost) { S.cash -= cost; r.built++; } });
+      return r;
+    };
+    for (const live of [false, true]) {
+      const n = live ? ' (short as a function)' : '', A = mk('gearhead', live); await settle(); ok(/Cash Crate: \+\$23.6K/.test(A.P.html()), 'short by $20K: the crate' + n);
+      A.S.cash -= 5000; A.P.tap('qbuy'); await settle();
+      ok(A.built === 1 && A.w.log.join() === 'cash15' && A.S.cash < 1, 'the foreman spent $5K: the pack is topped up, the pad is bought' + n);
+      const B = mk('motherlode', live); await settle(); B.S.cash = 0; B.P.tap('qbuy'); await settle();
+      ok(B.w.bal === 5000 && B.built === 0 && /You need \$30K more/.test(B.P.html()) && /Cash Truck/.test(B.P.html()), 'he spent $10K: the bigger pack is offered, nothing is charged' + n);
+      ok(/cash changed/.test(B.P.msg()), 'and the card says why' + n); B.P.tap('qbuy'); await settle(); ok(B.w.bal === 5000, 'a tap already on its way does nothing' + n);
+      B.P.win.clock = 2000; B.P.tap('qbuy'); await settle(); ok(B.built === 1 && 5000 - B.w.bal === 374, 'the next tap buys what it shows' + n);
+      const C = mk('gearhead', live); await settle(); const ans = C.w.answer; C.P.win.fetch = async (u, o) => { const b = o.body && JSON.parse(o.body), r = ans(b); if (b && b.what) C.S.cash = 0; return { ok: true, status: 200, json: async () => r.body }; };
+      C.P.tap('qbuy'); await settle(); ok(C.built === 1 && 5000 - C.w.bal === 119, 'he spent it while the purchase was on its way: topped up' + n);
+    }
+    const w = wallet(), P = page(w.answer, { v: 26.25 }); let left = 9600; P.win.TycoonShop.quickBuy(() => left, 'Pad', () => {}); await settle();
+    for (const odd of [Infinity, NaN, -5]) { left = odd; P.win.TycoonShop.quickBuy(() => 9600, 'Pad', () => {}); }
+    left = 9600; P.win.TycoonShop.quickBuy(() => left, 'Pad', () => {}); await settle(); left = Infinity; P.tap('qbuy'); await settle();
+    ok(P.core.got.join() === '23625', 'a pad that is gone by then changes nothing (' + P.core.got + ')');
+    left = NaN; ok(P.win.TycoonShop.quickBuy(() => left, 'Pad', () => {}) === false, 'and nothing missing opens no card');
+  }
+  {   // the words fit the game and the player
+    const html = async (game, more) => { const P = page(wallet().answer, { v: 1 }, undefined, game, more); P.win.TycoonShop.open(''); await settle(); return P.html(); };
+    const away = (e, c) => ({ offlineEff: () => e, offlineCap: () => c * 3600 });
+    ok(/100% instead of 50%, for up to 6 hours instead of 3\./.test(await html('heartwood', away(0.5, 3))), 'Idle Pro: 50% and 3 h without upgrades');
+    ok(/100% instead of 80%, for up to 6 hours instead of 3\./.test(await html('gearhead', away(0.8, 3))), 'Idle Pro: the player\u2019s own rate');
+    ok(/the full 100%, for up to 6 hours instead of 3\./.test(await html('gearhead', away(1, 3))), 'Idle Pro: only the hours when the rate is full already');
+    ok(/for up to 8 hours instead of 5\./.test(await html('motherlode', away(0.5, 5))), 'Idle Pro: the hours Star Powers add');
+    const g = await html('gearhead'), m = await html('motherlode');
+    ok(/Every job and every sale pays double for 2 hours\. Stacks with 2x Profits\. It keeps counting down while you are away\./.test(g) && !/All income|very employee/.test(g), 'boosts and Turbo Crew say what they do in the Garage');
+    ok(/Every sale pays double for 10 minutes\.</.test(m) && !/counting down/.test(m), 'and boosts in the Mine, where they wait for you');
   }
   {
     const mem2 = {}, ls = { getItem: k => (k in mem2 ? mem2[k] : null), setItem: (k, v) => { mem2[k] = String(v); }, removeItem: k => { delete mem2[k]; } };
