@@ -269,6 +269,21 @@ PART.page = async () => {
     }
     await c.close();
   }
+  // a slow computer, where autores.js draws at half the size: the small pictures still fill their tiles, no two bows
+  // look alike in theirs, and the big picture isn't set up again every frame
+  c = await context({ ctx: { viewport: { width: 1366, height: 768 } }, init: "localStorage.setItem('autores:/e63334287a3deaa3/hemlock/', '0.5')" }); p = await open(c, '&locker=1'); await p.evaluate(() => __lockers.hemlock.open());
+  for (const slot of ['bow', 'pack']) {
+    await p.click('.lk-tabs button[data-slot=' + slot + ']'); await p.waitForFunction('!__lockers.hemlock.busyThumbs()', null, { timeout: 90000 }); await p.waitForTimeout(300);
+    const t = await p.evaluate(async () => {
+      const pics = [...document.querySelectorAll('.lk-grid canvas')].map(c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data), n = 160 * 160 * 4;
+      const low = pics.map(d => { let k = 0; for (let i = n * 0.8; i < n; i += 4) if (d[i + 3] > 200) k++; return k / (160 * 32); });
+      let near = 1e9; for (let a = 0; a < pics.length; a++) for (let b = 0; b < a; b++) { let k = 0; for (let i = 0; i < n; i += 4) if (Math.abs(pics[a][i] - pics[b][i]) + Math.abs(pics[a][i + 1] - pics[b][i + 1]) + Math.abs(pics[a][i + 2] - pics[b][i + 2]) > 90) k++; near = Math.min(near, k); }
+      const cv = document.querySelector('.lk-stage canvas'); let sets = 0; const o = new MutationObserver(l => { sets += l.length; }); o.observe(cv, { attributes: true, attributeFilter: ['width', 'height'] }); await new Promise(r => setTimeout(r, 1500)); o.disconnect();
+      return { low: Math.min(...low), near, sets, scale: AutoRes.scale };
+    });
+    console.log('  ' + slot + ' tiles ' + JSON.stringify(t)); ok(t.scale < 1, 'the resolution is down'); ok(t.low > 0.25, slot + ': a small picture leaves the bottom of its tile empty (' + t.low + ')'); ok(t.near > 300, slot + ': two small pictures look alike (' + t.near + ')'); ok(t.sets <= 2, slot + ': the big picture was set up again ' + t.sets + ' times in 1.5 s');
+  }
+  await c.close();
   // Spanish: every word
   c = await context({ init: "localStorage.setItem('backroom:lang', 'es')" }); p = await open(c, '&locker=1');
   r = await p.evaluate(() => { const L = BackRoomLang, k = HK.Locker.kit, miss = []; const t = s => { if (!s) miss.push('empty'); else if (L.t(s) === s) miss.push(s); }; if (L.set && L.lang !== 'es') L.set('es');

@@ -636,7 +636,7 @@
   // ------------------------------------------------------------------ the Locker's preview: you, as you chose in Your look
   const stage = (function () {
     let scene = null, cam = null, who = null, body = null, bow = null, slot = 'outfit', kept = [], wasNo = false, t0 = 0, string = null;
-    const V = () => new THREE.Vector3(), OFF0 = V(), m = new THREE.Matrix4(), e0 = V();
+    const TILE = new THREE.Color(0xb9c2a6), V = () => new THREE.Vector3(), OFF0 = V(), m = new THREE.Matrix4(), e0 = V();
     // the bodies made: the last two, as the small pictures take turns with the big one
     function drop(b) { for (const x of [b.lo, b.hi, b.pk]) if (x) { scene.remove(x); x.geometry.dispose(); } b.mat.dispose(); b.skel.dispose(); }
     function bodyFor(w) {
@@ -689,6 +689,12 @@
           string.matrix.copy(m).multiply(new THREE.Matrix4().makeTranslation(0, 0, -0.15)); string.matrixWorldNeedsUpdate = true;
         }
         if (string) string.visible = slot === 'bow';
+        if (thumb && slot === 'bow') {          // a small picture: the bow alone, close to and slanting, on a light ground
+          m.makeRotationX(0.72).setPosition(c.pos.x, c.pos.y + 1, c.pos.z); bow.setMatrixAt(0, m); string.matrix.copy(m).multiply(new THREE.Matrix4().makeTranslation(0, 0, -0.15));
+          const off = scene.children.filter(o => o.visible && !o.isLight && o !== bow && o !== string); for (const o of off) o.visible = false;
+          scene.background = TILE; cam.aspect = aspect; cam.updateProjectionMatrix(); cam.position.set(c.pos.x + 1.75, c.pos.y + 1.17, c.pos.z + 0.13); cam.lookAt(c.pos.x, c.pos.y + 1.17, c.pos.z + 0.13); R.render(scene, cam);
+          scene.background = null; for (const o of off) o.visible = true; return;
+        }
         // where to look: the whole of them, or their back for a pack, or the bow
         const wide = aspect < 0.8 ? 0.8 / aspect : 1, P = c.pos, back = slot === 'pack';
         let h = thumb ? 0.94 : 0.97, d = (thumb ? 4.7 : 4.95) * wide, y = yaw;
