@@ -82,6 +82,7 @@
     'backrooms-1v1': 'build fight building pvp fps guns teams red blue',
     'drop-zone': 'battle royale br last one standing building loot storm fps guns',
     'blockstorm': 'blocky blocks fps guns pixel',
+    'longhunt': 'sniper snipe sniping hunting hunt animals deer rifle scope wildlife shooting guns',
     'sky-duel': 'planes airplanes jets flying dogfight air missiles',
     'updraft': 'obby climb climbing tower jump platformer parkour',
     'tumble-trials': 'knockout obstacle course beans party falling',

@@ -1,5 +1,5 @@
-// GET /api/traffic: the showcase page's traffic numbers, worked out live from the analytics pageviews (Firestore pv,
-// written by analytics/tracker.js). Anonymous totals only: no names, emails or visitor IDs ever leave this function.
+// GET /api/traffic: traffic numbers worked out live from the analytics pageviews (Firestore pv, written by
+// analytics/tracker.js). Made for the old showcase page, removed in December 2026; no page on the site loads it now. Anonymous totals only: no names, emails or visitor IDs ever leave this function.
 // Same shape as the analytics dashboard's "Copy showcase numbers", over the last 30 UTC days including today.
 //
 // Reads are kept low (Firestore's free plan allows 50,000 a day):
