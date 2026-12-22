@@ -5,7 +5,7 @@
 const assert = require('assert');
 const T = require('../tycoon.js');
 const D = require('./js/data.js');
-const { makeCore, sanitize, VERSION } = require('./js/core.js');
+const { makeCore, makeSaver, sanitize, migrate, VERSION } = require('./js/core.js');
 
 let pass = 0, fail = 0;
 function test(name, fn) {
@@ -342,6 +342,13 @@ test('divisions: Brand licensing (needs the HQ) raises them all; the headquarter
   c.S.cash = 1e12; assert.ok(c.upgrade('brand', 4).ok !== false); near(c.divisionRate('track'), r * 1.1 * 1.2);
   near(c.divisionRate('hq'), D.PADS.find(p => p.id === 'hq').cost / 100 * 1.1 * 1.2);
 });
+test('income shares: right within ten seconds of a reload, and in step with the income figure', () => {
+  const c = mk(); buildAll(c, 'hq'); run(c, 120); const re = mk(JSON.parse(JSON.stringify(c.S))); run(re, 10);
+  const sum = re.incomeBy().reduce((a, d) => a + d.rate, 0); assert.ok(sum > re.rate * 0.7 && sum < re.rate * 1.3, sum + ' against ' + re.rate);
+});
+test('upgrades: no promise of a doubling past the last level', () => {
+  const c = mk(); buildAll(c, 'sign'); c.S.up.gear = 24; assert.strictEqual(c.upgradeQuote('gear', 1).next, 25); c.S.up.gear = 25; assert.strictEqual(c.upgradeQuote('gear', 1).next, 0);
+});
 test('income shares: departments appear as they are built', () => {
   const c = mk(); assert.deepStrictEqual(c.incomeBy().map(x => x.id), ['garage']);
   park(c); finish(c); run(c, 3); assert.ok(c.incomeBy()[0].rate > 0 && c.incomeBy()[0].share === 1);
@@ -393,6 +400,39 @@ test('save: the store keeps a backup and loads it when the main save is broken',
   delete global.localStorage;
 });
 
+// a browser's storage, for the tests that need two pages on one save
+function withStorage(fn) {
+  const mem = {}; global.localStorage = { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+  try { fn(mem); } finally { delete global.localStorage; T.stale = false; T.tabOk = () => true; }
+}
+const open = () => { const store = T.store('gearhead:v2', VERSION, migrate), core = mk(store.load()), saver = makeSaver(store, core); return { store, core, saver }; };
+test('save: a pasted save code replaces the game, and the page closing cannot write the old one back', () => {
+  withStorage(() => {
+    const rich = mk(); rich.S.cash = 1e9; buildAll(rich, 'expand');
+    const page = open(), code = page.store.exportText(rich.S); page.core.S.cash = 5; page.saver.save();
+    assert.strictEqual(page.saver.replace('not a code'), false);
+    page.core.S.cash = 6; assert.strictEqual(page.saver.save(), true, 'a bad code changes nothing');
+    assert.strictEqual(page.saver.replace(code), true);
+    page.saver.save();   // the page saves as it closes, and its loop may still tick
+    const next = open(); assert.strictEqual(next.core.builtCount(), rich.builtCount()); assert.strictEqual(next.core.S.cash, rich.S.cash);
+    next.saver.wipe(); next.saver.save(); assert.strictEqual(open().core.builtCount(), 0, 'and a reset stays reset');
+  });
+});
+test('save: with two tabs open, the older one cannot write over cash paid for in the newer one', () => {
+  withStorage(() => {
+    const a = open(); T.oneTab(a.store); a.core.S.cash = 10; assert.strictEqual(a.saver.save(), true);
+    const b = open(); T.oneTab(b.store); b.core.redeem('paid-1', c => c.grant(5e12, 'Cash Vault')); assert.strictEqual(b.saver.save(), true);
+    a.core.S.cash = 11; assert.strictEqual(a.saver.save(), false, 'the older tab stopped saving');
+    const c = open(); assert.strictEqual(c.core.S.cash, 5e12 + 10); assert.ok(c.core.S.redeemed.includes('paid-1'));
+  });
+});
+test('save: the clock set back and forward again does not pay for the same hours twice', () => {
+  const c = mk(); c.S.cash = 1e5; buildAll(c, 'mech1'); c.touch(); const t0 = c.clock.t;
+  c.clock.t = t0 - 5 * 3600e3; assert.strictEqual(c.welcomeBack(), null); c.touch();
+  c.clock.t = t0 + 1000; assert.strictEqual(c.welcomeBack(), null, 'only a second has passed');
+  c.clock.t = t0 - 30 * 86400e3; c.touch(); c.clock.t += 3600e3; assert.strictEqual(c.welcomeBack().away, 3600, 'a clock that was a month fast is forgiven');
+});
+
 // ---------- hooks for the site wallet
 test('perks: x2 doubles service, sale and restoration-sale pay, once', () => {
   const c = mk(); const m = c.payMult(false), s = c.saleMult();
@@ -441,6 +481,10 @@ test('perks: auto-collect sends staff takings straight to cash', () => {
 test('perks: speed makes every employee job 50% faster', () => {
   const c = mk(); assert.strictEqual(c.staffMult(), 1);
   c.setPerks({ speed: true }); assert.strictEqual(c.staffMult(), 1.5);
+});
+test('perks: speed reaches the foreman too: he buys and wakes people 50% faster', () => {
+  const buys = p => { const c = crew(mk(), 'foreman'); c.setPerks(p); c.S.cash = 1e12; c.setAuto('resto', false); let n = 0; for (let i = 0; i < 1200; i++) { c.step(0.1); c.ev.forEach(e => { if (e.t === 'foreman') n++; }); c.ev.length = 0; } return n; };
+  const a = buys({}), b = buys({ speed: true }); assert.ok(b > a * 1.35 && b < a * 1.65, a + ' then ' + b);
 });
 test('perks: VIP customers (about 1 in 5) pay more', () => {
   const c = mk(); c.setPerks({ vip: true }); c.S.cash = 1e6; buildAll(c, 'parking');
@@ -514,6 +558,25 @@ test('combo: back-to-back fixes raise pay, a pause resets it', () => {
   run(c, D.COMBO.gap + 1); park(c); finish(c); assert.strictEqual(c.combo.n, 0, 'reset after a pause');
   assert.ok(c.combo.best >= 5);
 });
+test('objectives: three cars in a row can be done with one bay of your own and a 15 second wait between cars', () => {
+  const at = D.OBJECTIVES.findIndex(o => o.id === 'combo');
+  const c = mk(); c.S.cash = 1e4; buildAll(c, 'lift'); c.S.obj = at; c.S.stats.serve = 12; c.S.cust = [];
+  assert.strictEqual(c.bayList()[1].staffed, false);
+  const mine = () => { c.S.cust = c.S.cust.filter(x => x.bay !== 1); c.S.cust.push({ id: ++c.S.uidN, job: 'wash', vip: false, st: 'bay', t: 5, bay: 1, work: 0, model: 'sprig', col: '#fff', by: 'staff' }); let p; while ((p = c.work(1, 0.1)) < 1 && p >= 0); };
+  mine(); run(c, 15); mine(); run(c, 15); assert.strictEqual(c.S.obj, at, 'two are not enough');
+  mine(); run(c, 1); assert.ok(c.S.obj > at, 'the third one does it');
+});
+test('objectives: once a mechanic has every bay, the three-in-a-row step does not hold up the rest', () => {
+  const at = D.OBJECTIVES.findIndex(o => o.id === 'combo');
+  const c = mk(); c.S.cash = 1e5; buildAll(c, 'mech2'); c.S.obj = at; c.S.stats.serve = 12; run(c, 1);
+  assert.ok(c.S.obj > at);
+});
+test('objectives: a save from before the third mechanic moved down the list keeps its place', () => {
+  const was = ['valet', 'train', 'breakroom', 'detailer', 'lucky', 'contract', 'resto', 'show', 'restore1', 'sell1', 'foreman', 'custom'];
+  was.forEach((id, i) => { const S = sanitize({ obj: 18 + i }); assert.strictEqual(D.OBJECTIVES[S.obj].id, id); assert.strictEqual(sanitize(JSON.parse(JSON.stringify(S))).obj, S.obj, 'moved once only'); });
+  assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 16 }).obj].id, 'expand'); assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 17 }).obj].id, 'valet');
+  assert.strictEqual(D.OBJECTIVES[sanitize({ obj: 30 }).obj].id, 'rep5'); assert.strictEqual(sanitize({ obj: 37 }).obj, D.OBJECTIVES.length);
+});
 test('combo: staff work never builds or uses the combo', () => {
   const c = mk(); c.S.cash = 1e4; buildAll(c, 'mech1'); c.combo.n = 5;
   const till = c.S.till; c.S.cust = []; park(c, 'wash'); run(c, 20);
@@ -585,6 +648,12 @@ test('helpers: the foreman buys the cheapest upgrade or training within the budg
   const lv = JSON.stringify([c.S.up, c.S.lv]); run(c, D.FOREMAN.every + 0.5); assert.notStrictEqual(JSON.stringify([c.S.up, c.S.lv]), lv, 'bought something');
   const d = crew(mk(), 'foreman'); d.S.cash = 1e5; d.setAuto('foreman', false); const lv2 = JSON.stringify([d.S.up, d.S.lv]); run(d, 30); assert.strictEqual(JSON.stringify([d.S.up, d.S.lv]), lv2, 'switched off');
   const e = crew(mk(), 'foreman'); e.setAuto('budget', 0); e.S.cash = e.foremanPick().cost * 5; const lv3 = JSON.stringify([e.S.up, e.S.lv]); run(e, D.FOREMAN.every + 0.5); assert.strictEqual(JSON.stringify([e.S.up, e.S.lv]), lv3, 'too dear for a 10% budget');
+});
+test('helpers: while the shop is open nobody spends your cash, so a Buy now pack still covers what it is for', () => {
+  const c = mk(); buildAll(c, 'foreman'); c.S.staff.foreman = 1; c.S.staff.restorer = 1; c.S.cash = 1e6; c.setPerks({}); c.hold = true;
+  let low = c.S.cash; for (let i = 0; i < 600; i++) { const b = c.S.cash; c.step(0.1); low = Math.min(low, c.S.cash - b); }
+  assert.ok(low >= 0, 'cash never went down'); assert.strictEqual(c.S.resto, null);
+  c.hold = false; const up = JSON.stringify([c.S.up, c.S.lv]); run(c, 60); assert.ok(c.S.resto && JSON.stringify([c.S.up, c.S.lv]) !== up, 'and they carry on after');
 });
 test('training: dearer each level, faster each level', () => {
   const c = crew(mk(), 'mech2'); c.S.cash = 1e9; const m0 = c.trainMult('mechanic'), c0 = c.trainCost('mechanic');
