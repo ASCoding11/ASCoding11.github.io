@@ -8,6 +8,8 @@
    Everything goes through the ?test hooks (window.__IW__) and the game's own inputs, stepped without waiting.
    landing   by hand with the mouse, direct mouse and touch; what must still go wrong; the wire holds whatever you do to the
              stick; short landings still catch it; auto-land is quick, hands back control and is left alone by fighters.
+   fight     enemy fighters can be beaten: no faster than you flat out, slower round a long turn, and only 1 / 2 / 3 on you at
+             once; a new save starts on Recruit and a saved difficulty is left alone.
    ending    pausing just after a win or a death still brings the results or the failed screen.
    open      with the preview gate off (as on the day it opens): nothing of stats.js shows in flight, in a film or over the
              pause menu, on a phone or a laptop, and its button is in the title menu. */
@@ -70,6 +72,26 @@ const PARTS = {
     p = await open(b, { touch: true, vp: { width: 844, height: 390 } });
     for (const o of [{ mode: 'touch', slope: 3.5 }, { mode: 'touch', slope: 3.5, pull: 1 }]) { r = await land(o); ok(r.end === 'landed', 'touch: a hand landing ' + JSON.stringify(o), r); }
     ok(!p.errs.length, 'no errors on touch', p.errs); await p.context().close();
+  },
+  async fight(b) {
+    for (const [name, sv, is] of [['a new save starts on Recruit', null, 0], ['a saved Regular stays Regular', 1, 1], ['a saved Veteran stays Veteran', 2, 2]]) {
+      const p = await open(b, { q: '', ls: sv == null ? {} : { 'ironwing:save': JSON.stringify({ v: 2, diff: sv, missions: {}, settings: {}, cp: null, seen: {}, last: null }) } });
+      const d = await p.evaluate(() => [IW.save.diff, (JSON.parse(localStorage.getItem('ironwing:save') || '{}')).diff]); ok(d[0] === is && (sv == null || d[1] === sv), name, d); await p.context().close(); }
+    const p = await open(b);
+    for (const diff of [0, 1, 2]) { await start(p, 'dawnstrike', diff);
+      const r = await p.evaluate(() => { __IW__.god(true); const V = THREE.Vector3, U = IW.units; for (const e of U.planes) if (!e.isPlayer) e.gone = true; __IW__.step(2);
+        const at = new V(3000, 900, -9000); __IW__.teleport(at.x, at.y, at.z, 0, 0, 1, 110); const six = []; for (let i = 0; i < 6; i++) six.push(U.spawnPlane({ kind: 'raider', role: 'fighter', team: 'red', pos: at.clone().add(new V(Math.sin(i) * 1500, 100, Math.cos(i) * 1500)), dir: new V(0, 0, 1), tag: 'test' }));
+        let most = 0, sum = 0; for (let i = 0; i < 30 * 60; i++) { __IW__.teleport(at.x, at.y, at.z, 0, 0, 1, 110); __IW__.step(1); if (i > 240) { const k = six.filter(e => e.alive && e.tgt === IW.player && !e.wait).length; most = Math.max(most, k); sum += k; } } return { most, mean: +(sum / 1560).toFixed(2) }; });
+      ok(r.most <= diff + 1 && r.mean > 0.5, ['Recruit', 'Regular', 'Veteran'][diff] + ': no more than ' + (diff + 1) + ' on you at once', r); }
+    await start(p, 'dawnstrike', 1);
+    const run = (kind, far) => p.evaluate(([kind, far]) => { __IW__.god(true); const V = THREE.Vector3, U = IW.units; for (const e of U.planes) if (!e.isPlayer) e.gone = true; __IW__.step(2);
+      const e = U.spawnPlane({ kind, role: 'fighter', team: 'red', pos: new V(3000, 1500, -9000), dir: new V(0, 0, 1), tag: 'test' }); let top = 0, turned = 0, n = 0, last = e.dir.clone();
+      for (let i = 0; i < 25 * 60; i++) { e.st = 'fight'; e.stT = 0; const d = e.dir.clone().setY(0).normalize(), a = far ? d : new V(-d.z, 0, d.x), w = e.pos.clone().addScaledVector(a, far ? 2500 : 500); __IW__.teleport(w.x, 1500, w.z, d.x, 0, d.z, 100); __IW__.step(1); if (i > 15 * 60) { top = Math.max(top, e.speed); turned += e.dir.angleTo(last); n++; } last.copy(e.dir); }
+      return { speed: Math.round(top), degPerS: +(turned / n * 60 / Math.PI * 180).toFixed(1) }; }, [kind, far]);
+    let r = await run('raider', true); ok(r.speed > 130 && r.speed <= 148, 'a Raider chasing from far off is no faster than the Kestrel (148 m/s)', r);
+    r = await run('ejet', true); ok(r.speed > 170, 'a Wraith jet still is', r);
+    r = await run('raider', false); ok(r.degPerS > 8 && r.degPerS < 24.5, 'a Raider that keeps turning is out-turned by the Kestrel (24.5 degrees a second)', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async ending(b) {
     const p = await open(b);
