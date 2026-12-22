@@ -116,6 +116,13 @@
     'Menu': 'Menú', 'Menu: Stars, Trophies, Settings': 'Menú: estrellas, trofeos, ajustes', 'Ready: cash in for {n} Stars': 'Listo: canjea por {n} estrellas',
     'Each Star: +10% income for good': 'Cada estrella: +10% de ingresos para siempre', 'Each trophy: +2% income for good': 'Cada trofeo: +2% de ingresos para siempre',
     '{n} of {t} open': '{n} de {t} abiertas', 'Sound, graphics, language, save code': 'Sonido, gráficos, idioma, código de guardado',
+    'Your game isn’t being saved': 'Tu juego no se está guardando', 'This browser won’t store it. Copy your save code from Settings.': 'Este navegador no lo guarda. Copia tu código de guardado en Ajustes.',
+    'This browser isn’t saving your game: copy your save code here': 'Este navegador no guarda tu juego: copia aquí tu código de guardado',
+    'Sound is on': 'El sonido está activado', 'Sound is off': 'El sonido está apagado', 'Tap to turn it on': 'Toca para activarlo', 'Tap to turn it off': 'Toca para apagarlo',
+    'Back to the Back Room': 'Volver al Back Room', 'Your mine is saved': 'Tu mina está guardada', 'More games': 'Más juegos',
+    'Your {a} in cash goes too: the new run starts with {b}.': 'También se va tu dinero ({a}): la nueva vuelta empieza con {b}.',
+    'Your boost ran for {t} of that time.': 'Tu potenciador funcionó {t} de ese tiempo.',
+    '{n}: manager': '{n}: gerente', '{n}: hired hand': '{n}: ayudante',
     'Buy now': 'Comprar ya', '{n}: level {l}': '{n}: nivel {l}', '+1 slot': '+1 puesto',
     'Hired hands {n}/{m}': 'Ayudantes {n}/{m}', 'Extra miners: +{p}% output each.': 'Mineros extra: +{p}% de producción cada uno.', 'Now +{p}%.': 'Ahora +{p}%.',
     // the big moments, and who earns what
@@ -143,7 +150,7 @@
     'Greased Gear': 'Engranajes aceitados', 'The lift and the minecart move {p}% faster.': 'El ascensor y la vagoneta van un {p}% más rápido.',
     'Strong Arm': 'Brazo fuerte', 'Every tap chips {n} nuggets.': 'Cada toque arranca {n} pepitas.',
     'Haggler': 'Regateador', 'New shafts and new mines cost {p}% less.': 'Los pozos nuevos y las minas nuevas cuestan un {p}% menos.',
-    'Night Shift': 'Turno de noche', 'Away earnings count {h} more hours.': 'Las ganancias en ausencia cuentan {h} horas más.',
+    'Night Shift': 'Turno de noche', 'Away earnings count 1 more hour.': 'Las ganancias en ausencia cuentan 1 hora más.', 'Away earnings count {h} more hours.': 'Las ganancias en ausencia cuentan {h} horas más.',
     // the deep mines and their ores
     'Cinder Gorge': 'Garganta Ceniza', 'Comet Crater': 'Cráter del Cometa', 'Prism Deep': 'Abismo Prisma',
     'Obsidian': 'Obsidiana', 'Sunstone': 'Piedra de sol', 'Meteorite': 'Meteorito', 'Amethyst': 'Amatista', 'Opal': 'Ópalo',

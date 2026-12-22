@@ -211,6 +211,77 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   delete globalThis.localStorage;
 }
 
+// ---- a save's age, through the real store. Tycoon.store wrote v 1 on everything until 22 December 2026, so v must not decide what is old
+{
+  const mem = {}; Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } } });
+  const st = T.store('motherlode:v2', 1, (o) => o), open = (o) => MLCore.create(o, { slack: false });
+  const reload = (c) => { st.save(c.save()); return open(st.load()); }, viaCode = (c) => open(st.importText(st.exportText(c.save())));
+  // finished every goal, on the endless "Earn $X" ones: nothing is paid again, however often it loads
+  let c = fresh(); managed(c, [30, 20], 20, 20); c.S.goal = D.GOALS.length + 3; c.S.totalEarn = 5e9; c.S.cash = 1000; c.S.stats.taps = 500;
+  for (let k = 0; k < 6; k++) { c = k % 2 ? viaCode(c) : reload(c); for (let j = 0; j < 60; j++) c.checkNow(); }
+  ok(JSON.parse(mem['motherlode:v2']).v === c.save().v && c.save().v > 1, 'the store keeps the game\'s own version on the save');
+  // saves written before 22 December 2026 are today's saves stamped v 1: they aren't paid again either
+  for (let k = 0; k < 3; k++) { st.save(c.save()); const o = JSON.parse(mem['motherlode:v2']); o.v = 1; mem['motherlode:v2'] = JSON.stringify(o); c = open(st.load()); for (let j = 0; j < 60; j++) c.checkNow(); }
+  ok(c.S.goal === D.GOALS.length + 3 && c.S.cash === 1000 && c.goal().endless, 'nine loads and save codes, three of them stamped v 1, pay a finished player no goal twice');
+  // a shaft manager but no lift operator or driver: a reload hires nobody
+  let m = fresh(); m.S.cash = 1e9; m.hire(0, 'shaft', 0); m.openMine(1); m.S.cash = 1e9; m.hire(1, 'shaft', 0); m = viaCode(reload(m));
+  ok([0, 1].every(k => m.S.mines[k].shafts[0].mgr && !m.S.mines[k].lift.boss && !m.S.mines[k].yard.boss), 'a reload or a save code never hires a lift operator or driver for free');
+  // a save the old bug had already sent back to goal 26, with crews it was given: it keeps all of it and carries on
+  let b = fresh(); managed(b, [30], 20, 20); b.S.goal = D.GOALS_V2 + 2; b.S.cash = 5e6; b.S.stars = 40; b = reload(reload(b));
+  ok(b.S.goal === D.GOALS_V2 + 2 && b.S.cash === 5e6 && b.S.stars === 40 && b.S.mines[0].lift.boss && b.S.mines[0].yard.boss, 'a save that was sent back before keeps its goal, cash, Stars and crew');
+  // really old saves, stamped v 1 by the store like every other
+  mem['motherlode:v2'] = JSON.stringify({ v: 1, cash: 5, goal: 21, mines: [{ open: true, shafts: [{ L: 5, mgr: true }], lift: { L: 3 }, yard: { L: 2, pile: 4 } }, { open: true, shafts: [{ L: 2 }] }] });
+  const o1 = open(st.load()); ok(o1.S.mines[0].lift.boss && o1.S.mines[0].yard.boss && !o1.S.mines[1].lift.boss && o1.S.goal === D.GOALS_V2, 'a v1 save still gets its lift operator and driver, and the goals added since');
+  mem['motherlode:v2'] = JSON.stringify({ v: 1, gid: '', goal: 27, stars: 8, fore: { L: 1 }, mines: [{ open: true, shafts: [{ L: 5, mgr: true }], lift: { L: 3, boss: false }, yard: { L: 2, boss: false } }] });
+  const o2 = open(st.load()); ok(o2.S.goal === D.GOALS_V2 && !o2.S.mines[0].lift.boss && o2.S.stars === 8, 'a v2 save past the old list starts on the goals added since, and hires nobody');
+  const o3 = reload(o2); ok(o3.S.goal === D.GOALS_V2 && o3.goal().id === o2.goal().id, 'and stays there on the next load');
+  delete globalThis.localStorage;
+}
+
+// ---- boosts while away: they pay for the time they have left, and are used up by the time that was paid
+{
+  const now = 1.8e12, HR = 3600, away = (c, sec) => { c.S.lastSeen = now - sec * 1000; return c.offline(now); };
+  const mk = () => { const c = fresh(); managed(c, [30, 20], 20, 20); return c; }, base = mk().idleRate();
+  let c = mk(); c.addBoost('paid2x', 2, 600); let r = away(c, 3 * HR);
+  ok(near(r.cash, base * 0.5 * (3 * HR + 600), 1e-6) && near(r.boost, 600) && c.S.boosts.length === 0, 'a 10-minute boost doubles 10 minutes of a 3-hour absence, and is used up');
+  c = mk(); c.addBoost('paid2x', 2, 2 * HR); r = away(c, HR);
+  ok(near(r.cash, base * 0.5 * 2 * HR, 1e-6) && near(c.S.boosts[0].t, HR), 'an hour away takes an hour off a 2-hour boost and pays double for all of it');
+  c = mk(); c.addBoost('paid2x', 2, 1800); c.addBoost('ad', 2, HR); r = away(c, 2 * HR);
+  ok(near(r.cash, base * 0.5 * (4 * 1800 + 2 * 1800 + HR), 1e-6) && c.S.boosts.length === 0, 'two boosts stack only while both have time left');
+  c = mk(); c.addBoost('paid2x', 2, 5 * HR); r = away(c, 20 * HR);
+  ok(near(r.cash, base * 0.5 * 6 * HR, 1e-6) && r.capped && near(c.S.boosts[0].t, 2 * HR), 'hours past the away cap pay nothing, so they take nothing off a boost');
+  c = mk(); c.setPerks({ offline: true }); c.addBoost('paid2x', 2, 2 * HR); r = away(c, 2 * HR); ok(near(r.cash, c.idleRate() * 2 * 2 * HR, 1e-6), 'with Idle Pro a 2-hour boost pays exactly double, away or not');
+  c = fresh(); c.addBoost('paid2x', 2, 600); r = away(c, 2 * HR); ok(r.cash === 0 && c.S.boosts[0].t === 600, 'a mine that earns nothing while away keeps its boost');
+  c = mk(); c.addBoost('paid2x', 2, 600); away(c, 40); ok(c.S.boosts[0].t === 600, 'nor does under a minute');
+  c = mk(); r = away(c, HR); ok(near(r.cash, base * 0.5 * HR, 1e-6) && r.boost === 0, 'with no boost nothing changes');
+}
+
+// ---- the computer's clock put forward and back
+{
+  const HR = 3600e3; let t = 1.8e12; const c = fresh(); managed(c, [30], 20, 20); const one = c.idleRate() * 3 * 3600 * 0.5;
+  let got = 0; c.touch(t); for (let k = 0; k < 10; k++) { got += c.offline(t + 3 * HR).cash; c.touch(t); }
+  ok(near(got, one, 1e-6), 'putting the clock 3 hours forward and back ten times pays one night, not ten');
+  got = 0; for (let k = 1; k <= 5; k++) got += c.offline(t + 3 * HR * k).cash; c.touch(t); ok(got <= one * 4.01, 'the first of the next hours pays off what is owed');
+  let again = 0; for (let k = 1; k <= 5; k++) again += c.offline(t + 3 * HR * k).cash; ok(again === 0, 'and stepping forward again pays nothing twice');
+  const w = fresh(); managed(w, [30], 20, 20); w.S.lastSeen = t + 365 * 24 * HR; w.touch(t); ok(w.S.awayOwe === 0 && w.offline(t + HR).cash > 0, 'a clock that was simply wrong costs a player nothing they were not paid');
+  const q = MLCore.create(JSON.parse(JSON.stringify(c.save()))); ok(q.S.awayOwe === c.S.awayOwe && q.S.awayPaid === c.S.awayPaid && MLCore.create({ awayOwe: 1e99, awayPaid: 'x' }).S.awayOwe === 86400, 'it is saved, and a junk value is cleaned');
+  const z = fresh(); managed(z, [30], 20, 20); z.touch(t); z.offline(t + HR); z.touch(t + HR - 20e3); ok(z.S.awayOwe === 0, 'a clock corrected by seconds is not a jump');
+}
+
+// ---- goals with Auto-Run, and when Buy now may be offered
+{
+  const at = id => D.GOALS.findIndex(g => g.id === id);
+  ['mgr', 'mgr2', 'sup', 'brk'].forEach(id => {
+    const c = fresh(); managed(c, [5, 5], 5, 5).shafts.forEach(s => { s.mgr = false; }); c.S.goal = at(id); c.checkNow(); ok(c.S.goal === at(id), id + ': not done without the hire');
+    c.setPerks({ auto: true }); c.checkNow(); ok(c.S.goal === at(id) + 1, id + ': done with Auto-Run and no hire');
+  });
+  const one = fresh(); one.setPerks({ auto: true }); one.S.goal = at('mgr2'); one.checkNow(); ok(one.S.goal === at('mgr2'), 'the Shaft 2 manager goal still waits for Shaft 2');
+  ok(!one.S.troph.crew && one.count('sup') === 0, 'trophies and counts are not given away');
+  const s = fresh(); s.S.cash = 1e9; ok(!s.settled(), 'a new player is not offered Buy now');
+  s.hire(0, 'shaft', 0); s.hire(0, 'lift'); s.hire(0, 'yard'); s.build(0); ok(!s.settled(), 'nor with one shaft manager, an operator and a driver'); s.hire(0, 'shaft', 1); ok(s.settled(), 'the second shaft manager turns it on');
+  const p = fresh(); p.S.stats.prest = 1; const g = fresh(); g.S.goal = at('mgr2') + 1; ok(p.settled() && g.settled(), 'it stays on after a cash-in, and for a save past that goal');
+}
+
 // ---- shop hooks
 {
   const c = fresh(); c.S.cash = 1e9; c.hire(0, 'shaft', 0); c.S.cash = 1e9;
