@@ -196,6 +196,22 @@
     for (var i = 0; i < P.count; i++) { var a = P.getX(i), b = P.getY(i), d = P.getZ(i), k = a.toFixed(2) + b.toFixed(2) + d.toFixed(2); if (map[k] == null) map[k] = g.v(x + a * rx, y + b * ry, z + d * rx, a, b, d, c, 0.8 + 0.25 * b, 0, 0, 4, 0, gloss == null ? 0.6 : gloss); g.i.push(map[k]); }
     s.dispose();
   }
+  // A lemon hanging at (x, y, z), s its half width: longer than it is wide, a neck at the stalk and a long nipple at the tip.
+  // Close to, it is turned out of a profile; further off eight faces will do. (uv -1: fruit dissolves near the camera, like leaves)
+  var LEMON = [[1.12, 0.1], [0.96, 0.4], [0.6, 0.82], [0.06, 1], [-0.5, 0.86], [-0.94, 0.46], [-1.24, 0.2], [-1.46, 0.07]];   // up its axis, out from it
+  function lemon(g, R, x, y, z, s, lod, c, shade, roof) {
+    var t = 0.12 + R() * 0.35, ta = R() * TAU, k = 0.86 + R() * 0.28, n = lod ? 4 : 8, P = lod ? [[1.1, 0.02], [0.05, 1], [-1.3, 0.02]] : LEMON, A = new T.Vector3(Math.sin(t) * Math.cos(ta), Math.cos(t), Math.sin(t) * Math.sin(ta)), b = g.k, i, j, o, e;
+    if (roof) A.set(A.x, -A.z, A.y);   // (on a pergola's roof up is +z)
+    var U = new T.Vector3(A.y, -A.x, 0).normalize(), V = new T.Vector3().crossVectors(A, U);
+    for (i = 0; i < P.length; i++) for (j = 0; j < n; j++) {
+      var a = j / n * TAU, ca = Math.cos(a), sa = Math.sin(a), h = P[i][0] * s, r = P[i][1] * s, q0 = P[Math.max(0, i - 1)], q1 = P[Math.min(P.length - 1, i + 1)], dr = q1[1] - q0[1], dh = q0[0] - q1[0];
+      var rx = U.x * ca + V.x * sa, ry = U.y * ca + V.y * sa, rz = U.z * ca + V.z * sa;
+      g.v(x + A.x * h + rx * r, y + A.y * h + ry * r, z + A.z * h + rz * r, rx * dh + A.x * dr, ry * dh + A.y * dr, rz * dh + A.z * dr, c, k * shade * (0.82 + 0.18 * P[i][0]), -1, 0, 4, 0, 0.35);
+    }
+    for (i = 0; i < P.length - 1; i++) for (j = 0; j < n; j++) { o = b + i * n; e = (j + 1) % n; g.q(o + n + j, o + n + e, o + e, o + j); }
+    if (!lod) for (j = 1; j < n - 1; j++) { g.i.push(b, b + j, b + j + 1); o = b + (P.length - 1) * n; g.i.push(o, o + j + 1, o + j); }
+  }
+  var RIPE = [0.62, 0.42, 0.03], UNRIPE = [0.34, 0.38, 0.05];
   // upright cards fanned out of one spot: grass, broom, young shoots. o: cell, n, w, h (half width, height), out how far
   // they lean, r how far from the middle they stand
   function fan(g, R, o) {
@@ -304,7 +320,7 @@
     limbs(g, lod, R, L.slice(0, 7), tp, 0.75, 1.15, 0.042, { c: BARK.lemon, tile: 0.7, twigs: 1 });
     bush(g, lod, R, L, { cell: 'lemon', lo: [0.42, 0.5, 0.46], hi: [1.12, 1.08, 0.86], c: [0, 1.7, 0], gloss: 0.8, s: 0.27, dens: 0.72, tilt: 1.0, thick: 1 });
     var nf = [30, 20, 9, 0][lod];
-    for (i = 0; i < nf; i++) { var l = L[1 + i % 13], a = Math.atan2(l[2], l[0]) + (R() - 0.5) * 1.6, b = -0.75 + R() * 1.15, r = l[3] * (0.95 + R() * 0.12), s = (lod === 2 ? 0.062 : 0.038) * (0.85 + R() * 0.3); ball(g, l[0] + Math.cos(a) * Math.cos(b) * r, l[1] + Math.sin(b) * r * 0.9 - 0.05, l[2] + Math.sin(a) * Math.cos(b) * r, s, s * 1.32, R() < 0.15 ? [0.42, 0.46, 0.05] : [0.78, 0.50, 0.025], lod ? -1 : 0, 0.7); }
+    for (i = 0; i < nf; i++) { var l = L[1 + i % 13], a = Math.atan2(l[2], l[0]) + (R() - 0.5) * 1.6, b = -0.75 + R() * 1.15, r = l[3] * (0.95 + R() * 0.12), s = (lod === 2 ? 0.055 : 0.034) * (0.85 + R() * 0.3); lemon(g, R, l[0] + Math.cos(a) * Math.cos(b) * r, l[1] + Math.sin(b) * r * 0.9 - 0.05, l[2] + Math.sin(a) * Math.cos(b) * r, s, lod, R() < 0.15 ? UNRIPE : RIPE, 0.95 + 0.15 * b); }
     return g.done();
   };
   // Olive, 4 m: an old trunk of stems grown round each other, limbs you can see, and thin grey-green sprays with sky between
@@ -433,7 +449,7 @@
     patch(name, function (g, R, l) {
       sheet(g, R, { cell: cell, n: PN[l], s: PS[l] * 1.12, deep: 0.26, tilt: 0.9, lo: [0.5, 0.52, 0.5], hi: [1.25, 1.22, 1.1], gloss: 0.7, w: 1.15, h: 1.15 });
       if (l < 2) for (var i = 0; i < (l ? 3 : 7); i++) { var a = R() * TAU, x = (R() - 0.5) * 0.9, y = (R() - 0.5) * 0.9, s = 0.2, q = rect(cell), du = (q[2] - q[0]) / 2, dv = (q[3] - q[1]) / 2; card(g, x, y, -0.12, Math.cos(a), Math.sin(a), 0, 0, 0, 1, Math.sin(a), -Math.cos(a), 0, s, s, 0, 1, 0, Math.sin(a) * 0.4, -Math.cos(a) * 0.4, -0.5, [0.7, 0.72, 0.6], 1, q[0] + du, q[1] + dv, du, dv, 0.4); }
-      if (fruit) for (i = 0; i < [5, 4, 3, 0][l]; i++) { var s2 = l === 2 ? 0.055 : 0.038; ball(g, (R() - 0.5) * 0.95, (R() - 0.5) * 0.95, -0.12 - R() * 0.16, s2, s2, [0.78, 0.50, 0.025], l ? -1 : 0, 0.7); }
+      if (fruit) for (i = 0; i < [5, 4, 3, 0][l]; i++) lemon(g, R, (R() - 0.5) * 0.95, (R() - 0.5) * 0.95, -0.12 - R() * 0.16, l === 2 ? 0.05 : 0.034, l, R() < 0.12 ? UNRIPE : RIPE, 0.72, true);
     });
   }
   roof('vine', 'broad', false); roof('lemonroof', 'lemon', true);
@@ -503,7 +519,7 @@
           '  #ifdef PLANT_N', '  pT = (textureGrad(uSB, bu, pX, pY).xy * 2.0 - 1.0) * (pK < 2.5 || pK > 4.5 ? 1.5 : 4.0); pT *= min(1.0, 0.9 / max(length(pT), 1e-3));', '  #endif',
           '} else diffuseColor.rgb *= vPcol;',
           // the dissolve near the camera and across the line to the player
-          'if (pK < 1.5) { vec3 fp = -vViewPosition; float fd = length(fp), ft = dot(fp, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), fk = smoothstep(0.9, 2.4, fd);',
+          'if (pK < 1.5 || vPuv.x < -0.5) { vec3 fp = -vViewPosition; float fd = length(fp), ft = dot(fp, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), fk = smoothstep(0.9, 2.4, fd);',
           '  if (ft < 0.9) fk = min(fk, mix(1.0, smoothstep(0.35, 0.95, length(fp - uFoc.xyz * clamp(ft, 0.0, 1.0))), uFoc.w));',
           '  if (fk < 1.0 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > fk - 0.001) discard; }'
         ].join('\n'))
@@ -522,7 +538,7 @@
           '#endif'
         ].join('\n'));
     };
-    m.customProgramCacheKey = function () { return 'plant3' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'plant4' + (low ? 'L' : ''); };
     var d = F.depth = new T.MeshDepthMaterial({ side: T.DoubleSide });
     d.onBeforeCompile = function (sh) {
       sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA;

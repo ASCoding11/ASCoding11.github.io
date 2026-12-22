@@ -26,6 +26,7 @@
   // average colours (linear), from photographs of the coast: the scans only bring the variation round these
   var LIME = [0.30, 0.282, 0.248], EARTH = [0.255, 0.215, 0.155], GRASS = [0.105, 0.118, 0.044], STRAW = [0.275, 0.225, 0.115], LAWN = [0.062, 0.098, 0.026],
     PEBBLE = [0.30, 0.282, 0.25], WALL = [0.33, 0.295, 0.23], SCRUB = [0.058, 0.074, 0.028];
+  D.TONES = { EARTH: EARTH, GRASS: GRASS, STRAW: STRAW, SCRUB: SCRUB };   // (maptex.js lays the same ground on built things)
 
   D.build = function () {
     if (RP.mat.land) return;
@@ -82,7 +83,10 @@
           'vec2 luv = (vWP.xz - uLB.xy) / uLB.zw;',
           'float lRk = step(0.98, vVC.a) * (1.0 - step(0.995, vVC.a));',   // a loose rock
           'float inB = step(0.0, luv.x) * step(luv.x, 1.0) * step(0.0, luv.y) * step(luv.y, 1.0) * (1.0 - step(0.98, vVC.a));',
-          'vec4 lc = texture2D(tLandC, luv), ls = texture2D(tLandS, luv) * inB; vec3 lnn = texture2D(tLandN, luv).xyz * 2.0 - 1.0;',
+          'vec4 lc = texture2D(tLandC, luv), ls = texture2D(tLandS, luv) * inB; vec3 lnn = textureLod(tLandN, luv, 0.0).xyz * 2.0 - 1.0;',
+          // (a high wall is only a cell or two wide on that picture, and every dent of the grid would run down all of it as a
+          // flute: there the wall takes the way it faces from the ground around, and its relief from the rock)
+          '{ float wk = smoothstep(0.45, 0.72, 1.0 - lnn.y) * 0.9; if (wk > 0.0) { vec2 lw = textureLod(tLandN, luv, 2.7).xz * 2.0 - 1.0; float ll = length(lw); if (ll > 0.05) lnn = normalize(mix(lnn, vec3(lw.x / ll * length(lnn.xz), lnn.y, lw.y / ll * length(lnn.xz)), wk)); } }',
           'lWN = normalize(mix(normalize(vVN), lnn, inB));',
           'vec3 lTint = mix(vVC.rgb * vVC.rgb, lc.rgb, inB) * 2.0; float lVeg = mix(vVC.a > 0.98 ? 0.55 : vVC.a, lc.a, inB);',
           'float camD = length(vWP - cameraPosition), slp = 1.0 - lWN.y;',
@@ -174,7 +178,7 @@
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(lRo, 0.05, 1.0);')
         .replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(normalize(lWN + lOff), 0.0)).xyz);');
     };
-    land.customProgramCacheKey = function () { return 'landH' + (LOW ? 'l' : ''); };
+    land.customProgramCacheKey = function () { return 'landK' + (LOW ? 'l' : ''); };
   };
 
   // the ground's textures: normals; tint and plants; what lies where
@@ -193,8 +197,8 @@
       sd[o] = b(out[4]); sd[o + 1] = b(out[5]); sd[o + 2] = b(out[6]); sd[o + 3] = 255;
       pd[o] = b(out[7]); pd[o + 1] = b(out[8]); pd[o + 2] = b(out[9]); pd[o + 3] = 255;
     }
-    function dt(d) { var t = new T.DataTexture(d, nx, nz, T.RGBAFormat, T.UnsignedByteType); t.magFilter = t.minFilter = T.LinearFilter; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.needsUpdate = true; return t; }
-    [['tLandN', nd], ['tLandC', cd], ['tLandS', sd], ['tLandP', pd]].forEach(function (q) { if (U[q[0]].value) U[q[0]].value.dispose(); U[q[0]].value = dt(q[1]); });
+    function dt(d, mips) { var t = new T.DataTexture(d, nx, nz, T.RGBAFormat, T.UnsignedByteType); t.magFilter = T.LinearFilter; t.minFilter = mips ? T.LinearMipmapLinearFilter : T.LinearFilter; t.generateMipmaps = !!mips; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.needsUpdate = true; return t; }
+    [['tLandN', nd], ['tLandC', cd], ['tLandS', sd], ['tLandP', pd]].forEach(function (q) { if (U[q[0]].value) U[q[0]].value.dispose(); U[q[0]].value = dt(q[1], q[0] === 'tLandN'); });
     U.uLB.value.set(hf.x0 - c / 2, hf.z0 - c / 2, nx * c, nz * c);
   };
 })();

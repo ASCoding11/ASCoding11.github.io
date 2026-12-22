@@ -12,7 +12,8 @@ tile in metres, the mean colour (linear), which the shaders divide by so a surfa
 roughness.
 "flat" evens out blotches wider than a sixth of a tile, which are what gives a repeating texture away. "joint" darkens
 whatever lies lower than what is round it (the joints of paving and masonry, the gaps between planks), which scans made
-under soft light barely show; "gap" is how wide to look, as a share of the tile.
+under soft light barely show; "gap" is how wide to look, as a share of the tile. "top" tones down single stones brighter
+than so many times the average, which would come back in every tile.
 """
 import json, os, sys
 import numpy as np
@@ -76,6 +77,10 @@ def main():
             col = col * (wide.mean((0, 1)) / wide) ** l['flat']
         lo, hi = np.percentile(hgt, [1, 99])
         hgt = np.clip((hgt - lo) / max(hi - lo, 1e-3), 0, 1)
+        if l.get('top'):
+            lum = blur(col.mean(-1, keepdims=True), col.shape[0] * 0.006)
+            most = l['top'] * lum.mean()
+            col = col * np.where(lum > most, (most + (lum - most) * 0.15) / np.maximum(lum, 1e-4), 1)
         if l.get('joint'):
             deep = np.clip((blur(hgt, hgt.shape[0] * l.get('gap', 0.010)) - hgt - 0.02) / 0.14, 0, 1)
             col = col * (1 - l['joint'] * deep * deep * (3 - 2 * deep))

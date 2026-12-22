@@ -220,6 +220,112 @@
       });
     }, 0.53);
   };
+  // ------------------------------------------------------------------ terraces
+  // Farmed slopes are cut into steps, but a step of the land is a bank two metres wide (its grid is no finer). This stands
+  // a dry-stone wall in front of every bank, along the line the slope itself draws, and lays a path of trodden earth over
+  // what is left open behind it. o: x0, z0, x1, z1, step the height of a step, where(x, z) how much of a terrace it is there
+  // (0..1), clear(x, z) may a wall stand there, solid(x, z) do people get there (then it stops them and holds them up)
+  K.terraces = function (L, o) {
+    var hf = L.hf, H = hf.h, nx = hf.nx, cs = hf.cell, i0 = Math.floor((o.x0 - hf.x0) / cs), i1 = Math.ceil((o.x1 - hf.x0) / cs), j0 = Math.floor((o.z0 - hf.z0) / cs), j1 = Math.ceil((o.z1 - hf.z0) / cs), lv = {}, r = M.rng(o.seed || 91), made = 0;
+    // where each bank is half way up: lines through the cells of the grid
+    for (var j = j0; j < j1; j++) for (var i = i0; i < i1; i++) {
+      var x = hf.x0 + i * cs, z = hf.z0 + j * cs, a = H[j * nx + i], b = H[j * nx + i + 1], c = H[(j + 1) * nx + i + 1], d = H[(j + 1) * nx + i]; if (o.where(x + 1, z + 1) < 0.5) continue;
+      for (var k = Math.ceil(Math.min(a, b, c, d) / o.step - 0.5); (k + 0.5) * o.step < Math.max(a, b, c, d); k++) {
+        var v = (k + 0.5) * o.step, e = [], m = lv[k] || (lv[k] = { P: {}, N: {} });
+        [[a, b, 'h' + i + ',' + j, 0, 0, 1, 0], [b, c, 'v' + (i + 1) + ',' + j, 1, 0, 0, 1], [d, c, 'h' + i + ',' + (j + 1), 0, 1, 1, 0], [a, d, 'v' + i + ',' + j, 0, 0, 0, 1]].forEach(function (q) {
+          if (q[0] < v === q[1] < v) return; var t = (v - q[0]) / (q[1] - q[0]); m.P[q[2]] = [x + (q[3] + q[5] * t) * cs, z + (q[4] + q[6] * t) * cs]; e.push(q[2]);
+        });
+        for (var u = 0; u + 1 < e.length; u += 2) { (m.N[e[u]] || (m.N[e[u]] = [])).push(e[u + 1]); (m.N[e[u + 1]] || (m.N[e[u + 1]] = [])).push(e[u]); }
+      }
+    }
+    Object.keys(lv).forEach(function (k) {
+      var m = lv[k], seen = {}, keys = Object.keys(m.P); keys.sort(function (p, q) { return m.N[p].length - m.N[q].length; });   // (open lines from their ends first)
+      keys.forEach(function (s) {
+        if (seen[s]) return; var line = [], at = s; while (at) { seen[at] = 1; line.push(m.P[at]); at = m.N[at].filter(function (q) { return !seen[q]; })[0]; }
+        if (line.length > 5) wall(even(line, 2.4));
+      });
+    });
+    return made;
+    // the line with its corners taken off, a point every so many metres
+    function even(P, gap) {
+      var q, i, w, out = [P[0]], acc = 0;
+      for (w = 0; w < 5; w++) { q = P.map(function (p, i) { var a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)]; return [(a[0] + 2 * p[0] + b[0]) / 4, (a[1] + 2 * p[1] + b[1]) / 4]; }); q[0] = P[0]; q[q.length - 1] = P[P.length - 1]; P = q; }
+      for (i = 1; i < P.length; i++) { var a = P[i - 1], d = Math.hypot(P[i][0] - a[0], P[i][1] - a[1]); while (acc + d >= gap) { var t = (gap - acc) / d; a = [a[0] + (P[i][0] - a[0]) * t, a[1] + (P[i][1] - a[1]) * t]; out.push(a); d = Math.hypot(P[i][0] - a[0], P[i][1] - a[1]); acc = 0; } acc += d; }
+      return out;
+    }
+    function wall(P) {
+      var Q = P.map(function (p, i) {
+        var a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = -(b[1] - a[1]) / l, uz = (b[0] - a[0]) / l, x = p[0], z = p[1], lo = 1e9, hi = -1e9, d, g = {};
+        if (W.terrainH(x + ux * 2, z + uz * 2) < W.terrainH(x - ux * 2, z - uz * 2)) { ux = -ux; uz = -uz; }   // (u: uphill)
+        for (d = -4; d <= 3.6; d += 0.4) { var h = W.terrainH(x + ux * d, z + uz * d); g[Math.round(d * 10)] = h; if (d <= 0) lo = Math.min(lo, h); else hi = Math.max(hi, h); }
+        var f = 0.4, k = 0.4; while (f < 2.6 && W.terrainH(x - ux * f, z - uz * f) > lo + 0.35) f += 0.2; while (k < 3.2 && W.terrainH(x + ux * k, z + uz * k) < hi - 0.15) k += 0.2;
+        return { x: x, z: z, ux: ux, uz: uz, lo: lo, hi: hi, f: f, b: k + 0.5, ok: hi - lo > 1.5 && hi - lo < 6 && hi - W.terrainH(x - ux * f, z - uz * f) > 1.2 && uz < -0.3 && o.where(x, z) > 0.55 && o.clear(x - ux * f, z - uz * f) && o.clear(x + ux * k, z + uz * k) };
+      }), run = [], i;
+      for (i = 0; i <= Q.length; i++) { if (i < Q.length && Q[i].ok && (!run.length || Q[i].ux * run[run.length - 1].ux + Q[i].uz * run[run.length - 1].uz > 0.2)) run.push(Q[i]); else { if (run.length > 4) build(run); run = i < Q.length && Q[i].ok ? [Q[i]] : []; } }
+    }
+    // the way the land faces, as its picture has it (landmat.js, D.set): the steeper step of the two beside each point of the grid
+    function lie(x, z, out) {
+      var u = (x - hf.x0) / cs, v = (z - hf.z0) / cs, i = Math.floor(u), j = Math.floor(v), a, b, nx1 = 0, ny1 = 0, nz1 = 0; u -= i; v -= j;
+      for (b = 0; b < 2; b++) for (a = 0; a < 2; a++) {
+        var q = (j + b) * nx + i + a, w = (a ? u : 1 - u) * (b ? v : 1 - v), xa = H[q + 1] - H[q], xb = H[q] - H[q - 1], za = H[q + nx] - H[q], zb = H[q] - H[q - nx], hx = Math.abs(xa) > Math.abs(xb) ? xa : xb, hz = Math.abs(za) > Math.abs(zb) ? za : zb, l = Math.hypot(hx, cs, hz);
+        nx1 -= hx / l * w; ny1 += cs / l * w; nz1 -= hz / l * w;
+      }
+      return (out || new T.Vector3()).set(nx1, ny1, nz1).normalize();
+    }
+    function build(R) {
+      var n = R.length, i, k, s = 0, su = 0, way = 1, UP = new T.Vector3(0, 1, 0), col = Cv('#ffffff', 0.9 + r() * 0.1), turf = function (d) { return new T.Color(Math.min(1, Math.max(0, d) / 4), 1, 1); }, cap = Cv('#cfc8b8', 1), under = cap.clone().multiplyScalar(0.55);
+      for (k = 0; k < 3; k++) ['f', 'b', 'lo', 'hi', 'ux', 'uz'].forEach(function (key) { var v = R.map(function (p, i) { return (R[Math.max(0, i - 1)][key] + 2 * p[key] + R[Math.min(n - 1, i + 1)][key]) / 4; }); R.forEach(function (p, i) { p[key] = v[i]; }); });
+      R.forEach(function (p) {
+        var l = Math.hypot(p.ux, p.uz) || 1; p.ux /= l; p.uz /= l; p.top = p.hi + 0.1 + (r() - 0.5) * 0.12; p.b += (r() - 0.4) * 0.7;
+        // no two metres of an old wall are the same colour: damp and lichen, patches mended with paler stone
+        var t = M.noise2(p.x * 0.17 + 9, p.z * 0.17), t2 = M.noise2(p.x * 0.6, p.z * 0.6 + 40); p.col = col.clone().multiplyScalar(0.74 + 0.2 * t + 0.1 * t2); p.col.b *= 0.94 + 0.12 * t2; p.low = p.col.clone().multiplyScalar(0.62); p.low.g *= 1.05; p.n = lie(p.x + p.ux * p.b, p.z + p.uz * p.b); if (p.n.y < 0.9) p.n.lerp(UP, 0.6).normalize();
+        p.at = function (d, y) { return V3(p.x + p.ux * d, y, p.z + p.uz * d); };   // d: metres uphill of the bank's middle
+      });
+      for (i = 0; i < n - 1; i++) {
+        var p = R[i], q = R[i + 1], l = Math.hypot(q.x - p.x, q.z - p.z), v0 = su / 2.5, v1 = (su + way * l) / 2.5, c0 = s / 1.5, c1 = (s + l) / 1.5, mx = (p.x + q.x) / 2, mz = (p.z + q.z) / 2, th = 0.13, fl = (q.x - p.x) * p.uz - (q.z - p.z) * p.ux < 0;   // fl: the line runs the other way round
+        var A = fl ? p : q, B0 = fl ? q : p, a0 = fl ? v0 : v1, a1 = fl ? v1 : v0, wb = B.bucket('drystone', mx, mz, 'shell'), cb = B.bucket('stone', mx, mz, 'shell'), gb = B.bucket('turf', mx, mz, 'shell');
+        function rib(P, d, y) { return P.at(-P.f + d, y); }
+        // the face, leaning back a little; the flat stones along its top; the path behind them
+        B.quad(wb, rib(A, -0.24, A.lo - 0.7), rib(B0, -0.24, B0.lo - 0.7), rib(B0, 0, B0.top - th), rib(A, 0, A.top - th), [a0, (A.lo - 0.7) / 2.5, a1, (B0.lo - 0.7) / 2.5, a1, B0.top / 2.5, a0, A.top / 2.5], A.low, B0.low, B0.col, A.col);
+        B.quad(cb, rib(A, 0, A.top - th), rib(B0, 0, B0.top - th), rib(B0, -0.07, B0.top - th), rib(A, -0.07, A.top - th), [c0, 0, c1, 0, c1, 0.05, c0, 0.05], under);
+        B.quad(cb, rib(A, -0.07, A.top - th), rib(B0, -0.07, B0.top - th), rib(B0, -0.07, B0.top), rib(A, -0.07, A.top), [c0, 0.02, c1, 0.02, c1, 0.1, c0, 0.1], cap);
+        B.quad(cb, rib(A, -0.07, A.top), rib(B0, -0.07, B0.top), rib(B0, 0.45, B0.top), rib(A, 0.45, A.top), [c0, 0.02, c1, 0.02, c1, 0.36, c0, 0.36], cap);
+        var ya = K.drawnY(A.x + A.ux * A.b, A.z + A.uz * A.b) - 0.05, yb = K.drawnY(B0.x + B0.ux * B0.b, B0.z + B0.uz * B0.b) - 0.05;
+        var g0 = rib(A, 0.4, A.top - 0.05), g1 = rib(B0, 0.4, B0.top - 0.05), g2 = B0.at(B0.b, yb), g3 = A.at(A.b, ya);
+        B.quadN(gb, [g0, g1, g2, g3], [A.n, B0.n, B0.n, A.n], [g0.x, g0.z, g1.x, g1.z, g2.x, g2.z, g3.x, g3.z], [turf(0), turf(0), turf(B0.b + B0.f - 0.4), turf(A.b + A.f - 0.4)]);
+        if (o.solid(mx, mz)) {
+          var w = (p.f + q.f + p.b + q.b) / 2, dd = ((p.b + q.b) - (p.f + q.f)) / 4, ux = (p.ux + q.ux) / 2, uz = (p.uz + q.uz) / 2, y = Math.min(p.top, q.top);
+          W.addBox({ x: mx + ux * dd, z: mz + uz * dd, y0: Math.min(p.lo, q.lo) - 1.5, y1: y, hx: l / 2 + 0.12, hz: w / 2, yaw: Math.atan2(q.x - p.x, q.z - p.z) + PI / 2, mat: 'stone', deck: true, kind: 'terrace' });
+        }
+        // what grows along the edge, and out of the joints
+        if (r() < 0.5) { var g = r(), pt = rib(A, 0.5 + r() * 1.1, 0), sz = 0.5 + r() * 0.5; RP.Flora.plant(g < 0.45 ? 'straw' : g < 0.85 ? 'grass' : 'rosemary', pt.x, A.top - 0.12, pt.z, r() * 6.28, sz, 1, [1, 1, 1]); }
+        if (r() < 0.06 && A.hi - A.lo > 2.2) K.climbers(K.faceFrame((A.x + B0.x) / 2 - A.ux * A.f, (A.z + B0.z) / 2 - A.uz * A.f, 1, 0, 0, 0, -A.ux, -A.uz), 1.4 + r() * 1.4, A.top - 1 - r(), A.top + 0.2, 'ivy');
+        s += l; su += way * l; if (r() < 0.4) way = -way; made++;   // (the photograph is two and a half metres long: laid back and forth it doesn't line up into a pattern)
+      }
+      // both ends turn round and run back into the hill
+      [[R[0], R[1]], [R[n - 1], R[n - 2]]].forEach(function (q) {
+        var p = q[0], tx = p.x - q[1].x, tz = p.z - q[1].z, l = Math.hypot(tx, tz) || 1, w = p.f + p.b, sc, F, i, u = 0; tx /= l; tz /= l;
+        function pt(a, d, y) { return V3(p.x + tx * a + p.ux * d, y, p.z + tz * a + p.uz * d); }
+        sc = o.clear(p.x + tx * 2.4 - p.ux * p.f, p.z + tz * 2.4 - p.uz * p.f) ? 1 : 0.45;
+        F = [[0, 0], [0.9 * sc, 0.15], [1.5 * sc, 0.8], [1.75 * sc, 1.9], [1.8 * sc, w + 0.9]].map(function (c, i) {
+          var a = c[0], d = c[1] - p.f, y = p.top, v = pt(a, d, 0), g = W.terrainH(v.x, v.z), ix = 0.2 - a, iz = w * 0.6 - c[1], il = Math.hypot(ix, iz) || 1;
+          return { a: a, d: d, lo: Math.min(g, p.lo + (i > 3 ? 3 : 0)) - 0.7, y: y, ia: a + (i ? ix / il * 0.5 : 0), id: d + (i ? iz / il * 0.5 : 0.45), oa: a - (i ? ix / il * 0.07 : 0), od: d - (i ? iz / il * 0.07 : 0.07), ba: a - (i ? ix / il * 0.2 : 0), bd: d - (i ? iz / il * 0.2 : 0.24) };
+        });
+        var turn = tx * p.uz - tz * p.ux < 0, wb = B.bucket('drystone', p.x, p.z, 'shell'), cb = B.bucket('stone', p.x, p.z, 'shell'), gb = B.bucket('turf', p.x, p.z, 'shell');   // turn: the way round the end is walked
+        function quad(b, P, uv, c0, c1) { if (turn) B.quad(b, P[0], P[1], P[2], P[3], uv, c0, c0, c1, c1); else B.quad(b, P[1], P[0], P[3], P[2], [uv[2], uv[3], uv[0], uv[1], uv[6], uv[7], uv[4], uv[5]], c0, c0, c1, c1); }
+        for (i = 0; i < 4; i++) {
+          var A = F[i], Z = F[i + 1], k = Math.hypot(Z.a - A.a, Z.d - A.d), u0 = u / 2.5, u1 = (u + k) / 2.5, m = p.at(-p.f, p.top), back = p.at(p.b, K.drawnY(p.x + p.ux * p.b, p.z + p.uz * p.b) - 0.05), ga = pt(A.ia, A.id, A.y - 0.05), gz = pt(Z.ia, Z.id, Z.y - 0.05);
+          quad(wb, [pt(A.ba, A.bd, A.lo), pt(Z.ba, Z.bd, Z.lo), pt(Z.a, Z.d, Z.y - 0.13), pt(A.a, A.d, A.y - 0.13)], [u0, A.lo / 2.5, u1, Z.lo / 2.5, u1, Z.y / 2.5, u0, A.y / 2.5], p.low, p.col);
+          quad(cb, [pt(A.oa, A.od, A.y - 0.13), pt(Z.oa, Z.od, Z.y - 0.13), pt(Z.oa, Z.od, Z.y), pt(A.oa, A.od, A.y)], [u0, 0.02, u1, 0.02, u1, 0.1, u0, 0.1], cap, cap);
+          quad(cb, [pt(A.oa, A.od, A.y), pt(Z.oa, Z.od, Z.y), pt(Z.ia, Z.id, Z.y), pt(A.ia, A.id, A.y)], [u0, 0.02, u1, 0.02, u1, 0.36, u0, 0.36], cap, cap);
+          var T3 = turn ? [ga, gz, back] : [gz, ga, back]; B.quad(gb, T3[0], T3[1], T3[2], T3[2], [T3[0].x, T3[0].z, T3[1].x, T3[1].z, T3[2].x, T3[2].z, T3[2].x, T3[2].z], turf(0), turf(0), turf(p.b + p.f - 0.4), turf(p.b + p.f - 0.4));
+          u += k;
+        }
+        if (o.solid(p.x, p.z)) W.addBox({ x: p.x + tx * 0.8 * sc + p.ux * ((p.b - p.f) / 2 + 0.25), z: p.z + tz * 0.8 * sc + p.uz * ((p.b - p.f) / 2 + 0.25), y0: p.lo - 1.5, y1: p.top, hx: 0.8 * sc, hz: w / 2 - 0.25, yaw: Math.atan2(tx, tz) + PI / 2, mat: 'stone', deck: true, kind: 'terrace' });
+      });
+    }
+  };
+
   // a concrete channel at the foot of a retaining wall, from the asphalt to the stone
   function gutter(P, t) {
     var g = Cv('#c8c4ba', 0.9), d = Cv('#a29d92', 0.8), s = 0;

@@ -35,20 +35,21 @@
   X.signUV = function (i) { var c = i % 2, r = Math.floor(i / 2) % 8; return [c * 0.5, 1 - (r + 1) / 8, c * 0.5 + 0.5, 1 - r / 8]; };
 
   // ------------------------------------------------------------------ material table
-  var MT = RP.MT = {}, DEF = RP.MTDEF = {}, nId = 0, IDS = 48, SC = RP.Scans;
+  var MT = RP.MT = {}, DEF = RP.MTDEF = {}, nId = 0, IDS = 64, SC = RP.Scans;
   // def(name, picture, roughness, metalness, options). flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window
   // pictures), 8 a road (its lines, wheel tracks, patches and dust are drawn by the shader: u = metres from the middle / 4),
-  // 16 washing (it moves in the wind: v = metres below the line it hangs on). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
+  // 16 washing (it moves in the wind: v = metres below the line it hangs on), 32 the open ground itself on something built
+  // (uvs in metres of the map; red = metres from its trodden edge / 4). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
   // wall takes more than a floor people walk on). macro: how much the tone drifts over tens of metres. scan: the photographed surface, um: how many metres one unit of
   // this material's uvs covers (the builders give uvs in metres / uvs), mean: its average colour (linear; [1, 1, 1] when
   // it only adds grain to a picture), turn: the scan a quarter round, sn: how strong its normals are, wear: how much weathered plaster comes through
   function def(name, layer, rough, metal, o) {
-    o = o || {};
+    o = o || {}; if (DEF[name]) throw new Error('maptex: ' + name + ' is defined twice');
     var m = o.mean || [1, 1, 1];
     DEF[name] = { id: nId, layer: LAYERS.indexOf(layer), rough: rough, metal: metal || 0, emis: o.emis || 0, flags: o.flags || 0, ns: o.ns == null ? 1 : o.ns,
       macro: o.macro || 0, thin: !!o.thin, tint: o.tint ? (o.tint.isColor ? o.tint : RP.col(o.tint)) : null, cls: o.cls || null, dbl: !!o.dbl, dirt: o.dirt || 0,
       scan: o.scan ? SC.id[o.scan] : -1, suv: (o.turn ? -1 : 1) * (o.scan ? (o.um || 1) / SC.size(o.scan) : 1), sn: o.sn == null ? 1 : o.sn, mean: m, gain: o.scan ? SC.gain(o.scan, m[0], m[1], m[2]) : [1, 1, 1], rk: o.scan ? SC.rough(o.scan, rough) : 1, wear: o.wear || 0 };
-    MT[name] = nId++;
+    MT[name] = nId++; if (nId > IDS) throw new Error('maptex: more than ' + IDS + ' materials');   // (one too many reads rubbish and shines white)
   }
   var LIME = [0.78, 0.755, 0.70];   // whitewash: what the painted houses' colours are laid over
   def('stucco', 'white', 0.92, 0, { scan: 'plaster', um: 3, mean: LIME, macro: 1.1, ns: 0, sn: 0.75, wear: 0.13, dirt: 0.34 });
@@ -92,10 +93,11 @@
   def('leaf', 'white', 0.55, 0, { ns: 0, dbl: true });
   def('water', 'white', 0.04, 0.6, { ns: 0, tint: '#2f8f96', cls: 'flat' });
   def('bark', 'white', 0.95, 0, { scan: 'bark', um: 1, mean: [0.60, 0.56, 0.50], ns: 0, sn: 1.4, thin: true });
-  def('drystone', 'white', 0.95, 0, { scan: 'drystone', um: 2.4, mean: [0.36, 0.325, 0.265], macro: 1, ns: 0, sn: 1.3, dirt: 0.2 });
   def('flags', 'white', 0.75, 0, { scan: 'flags', um: 3, mean: [0.35, 0.33, 0.29], macro: 0.9, ns: 0, sn: 2.2, dirt: 0.16 });
   def('clay', 'white', 0.85, 0, { scan: 'plaster', um: 1, mean: [1, 1, 1], ns: 0, sn: 1.5 });   // terracotta pots (the colour comes with the vertices)
 
+  def('drystone', 'white', 0.95, 0, { scan: 'drystone', um: 2.5, mean: [0.40, 0.365, 0.30], macro: 1, ns: 0, sn: 1.4, dirt: 0.45 });   // the lemon terraces' walls
+  def('turf', 'white', 0.96, 0, { scan: 'meadow', um: 1, mean: [1, 1, 1], ns: 0, sn: 1.1, flags: 32 });   // the ground on top of them
   def('earth', 'white', 0.96, 0, { scan: 'scree', um: 1.7, mean: [0.150, 0.108, 0.075], macro: 0.5, ns: 0, sn: 1.6, dirt: 0 });   // the beds of trees in paving
   def('road', 'white', 0.92, 0, { scan: 'asphalt', um: 4, mean: [0.168, 0.160, 0.147], macro: 0.8, ns: 0, sn: 1.5, dirt: 0.34, flags: 8 });
   def('roadsign', 'roadsigns', 0.4, 0, { ns: 0 });
@@ -497,6 +499,21 @@
       '    float rDu = ra + (rn - 0.5) * 1.1 + (rm - 0.5) * 0.35; rDu = smoothstep(2.9, 3.75, rDu);',
       '    if (rDu > 0.0) { vec4 g = textureGrad(uSA, vec3(vUvm * 1.68, SCAN_scree), tDx * 1.68, tDy * 1.68); vec3 gc = g.rgb * vec3(' + SC.gain('scree', 0.27, 0.235, 0.175).map(f4).join(', ') + '); rDu = clamp((rDu * 1.5 - 0.55 + (g.a - tS.a) * 0.7) * 2.6, 0.0, 1.0) * 0.9; tC = mix(tC, gc, rDu); tRough = mix(tRough, 0.95, rDu); }'
     ], ROAD_LINES).join('\n');
+    // the open ground, by the very rules of landmat.js (same photographs, same drifts in the same places), so that no seam
+    // shows where a strip laid behind a wall meets the land. Near its edge people have trodden the grass away
+    var G = RP.Land.TONES, v3 = function (a) { return 'vec3(' + a.map(f4).join(', ') + ')'; }, inv = function (n) { return (1 / SC.size(n)).toFixed(5); };
+    var TURF = [
+      '  if ((tFl & 32) != 0) {',
+      '    vec2 gP = vWP.xz, gx = tDx / abs(vD2.y), gy = tDy / abs(vD2.y); float gBig = tNoise(gP * 0.011) * 0.6 + tNoise(gP * 0.037 + 7.0) * 0.4, gD = vCol.r * 4.0 + (tNoise(gP * 0.6 + 31.0) - 0.5) * 1.1 + (tNoise(gP * 2.3) - 0.5) * 0.4;',
+      '    float gVeg = mix(0.02, 0.7, smoothstep(0.75, 1.75, gD) * 0.85 + 0.15 * smoothstep(0.5, 0.15, gD));',
+      '    vec4 ga = textureGrad(uSA, vec3(vUvm * ' + inv('scree') + ', SCAN_scree), gx * ' + inv('scree') + ', gy * ' + inv('scree') + ');',
+      '    float gDry = smoothstep(0.25, 0.8, gBig * 0.55 + tNoise(gP * 0.23 + 13.0) * 0.45 + (0.5 - gVeg) * 0.5), gPat = tNoise(gP * 0.16 + 2.0) * 0.6 + tNoise(gP * 0.71) * 0.4;',
+      '    vec3 gm = mix(vec3(dot(tC, vec3(0.33))), tC, 0.6) * mix(' + v3(G.GRASS) + ', ' + v3(G.STRAW) + ', gDry); float gv = smoothstep(0.0, 0.34, gVeg * 1.5 - 0.42 + (gPat - 0.5) * 0.9 + (tS.a - ga.a) * 0.55);',
+      '    tC = mix(ga.rgb * ' + v3(SC.gain('scree', G.EARTH[0], G.EARTH[1], G.EARTH[2])) + ', gm, gv) * mix(1.0, textureGrad(uSA, vec3(gP.yx * 0.021, SCAN_scree), gx.yx * 0.021, gy.yx * 0.021).g * ' + f4(1 / SC.L[SC.id.scree][3]) + ', 0.42); tRough = 0.95; tTint = vec3(1.0);',
+      '    float gF = smoothstep(45.0, 150.0, length(vViewPosition)) * smoothstep(0.35, 0.75, gVeg);',
+      '    if (gF > 0.0) { float gs = textureGrad(uSA, vec3(gP * 0.0148, SCAN_pebbles), gx * 0.0148, gy * 0.0148).a, gc = smoothstep(0.12, 0.3, gs - 0.36 * smoothstep(0.35, 0.8, tNoise(gP * 0.05 + 4.0))), gh = tNoise(gP * 0.33);',
+      '      tC = mix(tC, mix(tC * 0.8, ' + v3(G.SCRUB) + ' * (0.45 + 1.5 * gs) * mix(vec3(0.82, 1.0, 0.95), vec3(1.5, 1.22, 0.9), gh * gh), gc), gF); }',
+      '  }'].join('\n');
     RP.mat.town = make(false); RP.mat.veil = make(true);
     // the material of everything built. veil: the same for see-through ironwork, blended instead of cut out
     function make(veil) {
@@ -574,6 +591,7 @@
           '    #endif',
           '  }',
           low ? ROAD_LOW : ROAD,
+          TURF,
           '  tTx.rgb *= mix(tC, vec3(1.0), tGl);',
           '}',
           'tRough = mix(tRough, 0.06, tGl);',
@@ -598,7 +616,7 @@
         ].join('\n'))
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += tGw;');
     };
-    town.customProgramCacheKey = function () { return 'town8' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
+    town.customProgramCacheKey = function () { return 'town9' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
     return town;
     }
     // the town's shadows: a depth material that cuts out what the town shader cuts out (railings)

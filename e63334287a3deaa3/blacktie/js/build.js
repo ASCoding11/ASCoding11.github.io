@@ -117,6 +117,12 @@
     }
   };
   // a triangle (for gables and fans)
+  // the same with a normal for each corner (N: four Vector3s), for ground that has to be lit like the land it meets
+  B.quadN = function (h, P, N, uv, c) {
+    var bk = h.b, i0, i; bk.need(4, 6);
+    for (i = 0; i < 4; i++) { var k = bk.vert(P[i].x, P[i].y, P[i].z, N[i].x, N[i].y, N[i].z, uv[i * 2], uv[i * 2 + 1], c[i].r, c[i].g, c[i].b, h.mt); if (!i) i0 = k; }
+    [0, 1, 2, 0, 2, 3].forEach(function (q) { bk.idx[bk.ni++] = i0 + q; });
+  };
   B.tri = function (h, p0, p1, p2, uv, c) {
     var bk = h.b, t = h.tint; c = c || WHITE;
     _a.subVectors(p1, p0); _b.subVectors(p2, p0); _n.crossVectors(_a, _b); if (_n.lengthSq() < 1e-10) return; _n.normalize();

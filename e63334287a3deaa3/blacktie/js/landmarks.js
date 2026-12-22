@@ -462,6 +462,21 @@
     W.addBox({ x: p.x, z: p.z, y0: y, y1: y + 0.76, hx: 0.68, hz: 0.68, mat: 'stone', kind: 'fountain', cover: true });
   };
 
+  // A public wash trough, w long (x), h high, d deep: half a slab to scrub on, half a basin under a spout. (Solid all over:
+  // the jobs leave a case on the slab)
+  K.trough = function (x, y, z, w, h, d) {
+    var st = C('#ddd6c8'), pale = C('#e8e2d5'), t = y + h, i;
+    B.box('dressed', x, y - 0.2, z, w, h + 0.11, d, 0, { col: st, uvs: 1.5, cls: 'detail', noTop: true });
+    B.box('stone', x, y - 0.6, z, w + 0.16, 0.72, d + 0.16, 0, { col: C('#cfc7b8'), uvs: 1.5, cls: 'detail' });
+    B.box('stone', x - w / 4, t - 0.09, z, w / 2 + 0.06, 0.09, d + 0.1, 0, { col: pale, uvs: 1.5, cls: 'detail', bottom: true, ao: 0 });
+    for (i = -1; i <= 1; i += 2) B.box('stone', x + w / 4 + 0.04, t - 0.09, z + i * (d / 2 - 0.045), w / 2 + 0.02, 0.09, 0.19, 0, { col: pale, uvs: 1.5, cls: 'detail', bottom: true, ao: 0 });
+    B.box('stone', x + w / 2 - 0.045, t - 0.09, z, 0.19, 0.09, d - 0.28, 0, { col: pale, uvs: 1.5, cls: 'detail', bottom: true, ao: 0 });
+    B.box('water', x + w / 4 - 0.03, t - 0.085, z, w / 2 - 0.2, 0.012, d - 0.28, 0, { cls: 'flat', ao: 0 });
+    B.box('dressed', x + w / 2 + 0.2, y - 0.2, z, 0.3, 1.75, 0.62, 0, { col: st, uvs: 1.5, cls: 'detail', noTop: true }); B.box('stone', x + w / 2 + 0.2, y + 1.55, z, 0.4, 0.1, 0.72, 0, { col: pale, uvs: 1.5, cls: 'detail', bottom: true });
+    B.box('metal', x + w / 2 - 0.08, t + 0.36, z, 0.3, 0.045, 0.045, 0, { col: C('#6d5a3a'), cls: 'detail', bottom: true, ao: 0 }); B.box('paint', x + w / 2 - 0.21, t - 0.08, z, 0.022, 0.45, 0.022, 0, { col: C('#dfe9ec'), cls: 'detail', ao: 0, noTop: true });
+    W.addBox({ x: x, z: z, y0: y - 0.2, y1: t, hx: w / 2, hz: d / 2, mat: 'stone', cover: true, kind: 'ledge' });
+  };
+
   // ------------------------------------------------------------------ Villa Calcara
   // The outside of the house: cx, cz its middle, w and d over its walls, y the ground floor, fh a storey, doors: where
   // the three French doors onto the terrace stand (u on the south face), all of them 2 m wide and 2.6 high. The walls,

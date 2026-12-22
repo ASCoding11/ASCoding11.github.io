@@ -243,7 +243,13 @@
     buildBowlTown();
     K.sinkLand(LAND, [{ x: 1404, z: -12.5, hx: 28, hz: 3.5, c: 1, s: 0, y1: 3.4 }]);   // (floors stand clear of the earth; before the plants, which grow on it)
     buildNature();
-    K.raiseHouses(); K.raiseWalls(); K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
+    K.raiseHouses(); K.raiseWalls();
+    // the lemon terraces' walls: as far up as anybody sees them from the road
+    K.keepDraws(0, function () {
+      K.terraces(LAND, { x0: 556, z0: -76, x1: 836, z1: 16, step: 3.4, where: function (x, z) { return z > coast0(x) - OFF - 74 ? terrAt(x, z) : 0; },
+        clear: function (x, z) { return !LAND.onRoad(x, z, 1.2) && !K.onFloor(x, z, 0.6) && (Math.abs(x - 640) > 11 || Math.abs(z + 16) > 11); }, solid: function (x, z) { return Math.hypot(x - 640, z + 10) < 60 || z > coast0(x) - OFF - 24; } });   // (by the farm and along the road)
+    }, 0.37);
+    K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
     B.setLand({ hf: hf, cap: LAND.cap, bed: LAND.bed, outer: function (x, z) { return Math.max(outerH(x, z), isletH(x, z)); }, colour: landColour, ringX: 1792, ringN: 1408, ringCell: 64 });
@@ -275,7 +281,7 @@
     var villa = x > -204 && x < -132 && z > 7 && z < 73;
     if (x > -196.5 && x < -137.5 && z > 5.5 && z < 66) { lawn = 1; veg = 1; dry = 1; }
     else if (occ && !villa) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; }
-    else if (te > 0.3 && h > 9) { veg = 0.7; dry = 1; }
+    else if (te > 0.3 && h > 9) { veg = 0.7; dry = z > coast0(x) - OFF - 72 ? 0 : 1; }   // (lower down the walls are real)
     else {
       // inside the towns the ground between houses is trodden earth and garden, not macchia
       var axA = Math.abs(x - valleyX(z)), axP = Math.abs(x - 1420);
@@ -734,7 +740,7 @@
           for (i = 0; i < 22; i++) { var x = -0.9 + 9.4 * (i + r() * 0.8) / 22, z = -56.75 - r() * r() * 1.6, h = W.terrainH(x, z); if (LAND.onRoad(x, z, 0.5)) continue; F.plant(['rosemary', 'gerRed', 'cistus', 'flowers', 'rosemary', 'gerPink'][Math.floor(r() * 6)], x, h - 0.05, z, r() * 6, 0.55 + r() * 0.4, 0.9 + r() * 0.25, [0.9 + r() * 0.2, 0.92 + r() * 0.16, 0.9 + r() * 0.2]); }
         }, 0.5);
       } else K.planter(q[0] - (qi === 1 ? 1.9 : -1.6), qy, q[1] + 1.5, 0, { pot: true });
-      if (qi === 2) { B.box('stone', -8.6, qy - 0.2, -100, 2.6, 0.98, 1.0, 0, { col: C('#d9d2c4'), uvs: 1.5, cls: 'detail', collide: 'stone', cover: true, kind: 'ledge' }); }
+      if (qi === 2) K.trough(-8.6, qy, -100, 2.6, 0.78, 1.0);
     });
     K.frontage(main, MAIN.w, rnd, { shops: 0.6 });
     [3, 4, 5, 6].forEach(function (q) { K.frontage(ROADS[q].pts, ROADS[q].w, rnd, { shops: 0.15, minW: 5.5, varW: 3, minD: 6, minF: 2, varF: 3, to: q === 3 ? 3 : 9 }); });

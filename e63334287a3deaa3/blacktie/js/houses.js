@@ -166,8 +166,12 @@
     var o = H.o, S = H.S, F = frames(H, P), len = [P.w, P.w, P.d, P.d], L = [], f, open = P.roof === 'flat' || P.roof === 'terrace';
     P.uo = Math.floor(hh(H, 30) * 9) / 3; P.mean = RP.MTDEF[P.mat].mean;
     P.rail = P.roof === 'terrace' && hh(H, 31) < 0.5; P.par = open ? (P.rail ? 0.24 : P.roof === 'terrace' ? 0.95 : 0.55 + hh(H, 32) * 0.4) : P.roof === 'dome' ? 0.45 : 0;
+    for (f = 0; f < 4; f++) L[f] = foot(F[f], len[f], P.from);
+    // on a steep slope the whole foot is stone, up to just under the ground floor, on every side alike: a plastered wall
+    // that runs down to a point over a cliff looks cut out of paper
+    var fall = P.from == null && !o.plain ? H.y0 - Math.min(L[0].lo, L[1].lo, L[2].lo, L[3].lo) : 0, tip = Math.max(L[2].hi - L[2].lo, L[3].hi - L[3].lo, L[0].hi - L[0].lo);
+    P.stone = fall > 3 && (tip > 5.5 || hh(H, 35) < 0.42) ? H.y0 - 0.45 : null;
     for (f = 0; f < 4; f++) {
-      L[f] = foot(F[f], len[f], P.from);
       if (L[f].lo > P.top + P.par - 0.1) continue;   // nothing of it shows
       wall(H, P, F[f], len[f], L[f], P.top + (L[f].lo > P.top + 0.4 ? 0 : P.par));
       farWall(H, P, F[f], len[f], L[f], len[f] < 2.4 || L[f].lo > P.top - 2.6);
@@ -182,8 +186,8 @@
   // Where the ground falls away under a house, its foot is a battered base of rubble; along a level street, a stone skirting
   function footing(H, P, F, len, L) {
     var i, n = L.seg.length, drop = H.y0 - L.lo;
-    if (drop > 2 && hh(H, 33) < 0.6 && L.lo < P.top - 4) {
-      var top = L.lo + M.clamp(drop * 0.5, 1.1, 2.6), bk = B.bucket('rubble', F.x, F.z, 'shell'), col = C('#cfc6b6'), T0 = 0.05, k = 0.13;
+    if (P.stone != null ? drop > 0.8 : drop > 2 && hh(H, 33) < 0.6 && L.lo < P.top - 4) {
+      var top = P.stone != null ? P.stone : L.lo + M.clamp(drop * 0.5, 1.1, 2.6), bk = B.bucket('rubble', F.x, F.z, 'shell'), col = C('#cfc6b6'), T0 = 0.05, k = P.stone != null ? 0.07 : 0.13;
       for (i = 0; i < n; i++) {
         var a = L.seg[i][0], b = L.seg[i][1]; if (Math.min(a, b) > top - 0.2) continue;
         var u0 = -len / 2 + len * i / n, u1 = u0 + len / n, y0 = Math.min(a, top) - 0.5, y1 = Math.min(b, top) - 0.5, o0 = T0 + (top - y0) * k, o1 = T0 + (top - y1) * k;
