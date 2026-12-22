@@ -121,6 +121,80 @@ async function escapes(page, label) {
   return rates;
 }
 
+/* Fair chases: every rule that gives a chased player a way out, each on its own and set up by hand. */
+async function fair(page) {
+  const r = await page.evaluate(() => {
+    const SW = __sw.SW, ht = __ht, H = SW.heat, P = SW.player, TH = SW.TUNING.heat, o = {}, stop = (i, j, lvl) => { __sw.start(); ht.startBot(i, j, 0, 1, { mode: 'stop', v0: 0 }); ht.run(30); H.add(lvl); };
+    const crashes = []; SW.on('veh:crash', (a, b, v) => { const w = P.vehicle; if (w && b && (a === w || b === w) && (a.driver === 'patrol' || b.driver === 'patrol')) crashes.push(v); });
+    // held for less than bustTime is not caught; once held for that long, it is; and the units stand off, without a shove
+    for (const lvl of [1, 2]) {
+      stop(4, 4, lvl); let first = -1, at = -1; crashes.length = 0; ht.run(60 * 60, () => { if (first < 0 && H.bust > 0) first = SW.time; }); at = SW.time;
+      o['held' + lvl] = { state: SW.state, took: at - first, need: TH.bustTime, hit: Math.max(0, ...crashes), gap: Math.min(99, ...H._units.filter((u) => u.veh).map((u) => Math.hypot(u.veh.pos.x - P.pos.x, u.veh.pos.z - P.pos.z))) };
+    }
+    // a unit that arrives too close to a stopped car backs off to its gap
+    stop(4, 4, 1); let u = null; ht.run(60 * 40, () => { u = H._units.find((q) => q.veh && q.dist < 9); return !u; });
+    if (u) { const v = u.veh, w = P.vehicle; v.pos.x = P.pos.x - Math.sin(w.yaw) * 5; v.pos.z = P.pos.z - Math.cos(w.yaw) * 5; v.yaw = w.yaw; v.vel.set(0, 0, 0); v.speed = 0; ht.run(150); o.ease = { from: 5, to: Math.hypot(v.pos.x - P.pos.x, v.pos.z - P.pos.z), state: SW.state }; }
+    // nobody sees the player: the trail goes cold and the search ends, for one who has moved off from the last place, not for one still sitting there
+    const see = TH.seeR, cold = (away) => { stop(4, 4, 1); H.zone.x = P.pos.x + away; TH.seeR = 0; const t = SW.time, z0 = H.zone.r; ht.run(60 * 60, () => H.level > 0); const z = { t: SW.time - t, level: H.level, inside: away < z0, r: H.zone.r }; TH.seeR = see; return z; };
+    o.moved = cold(70); o.sat = cold(10);
+    // the first job: one patrol car, level 1 whatever happens, longer to be caught
+    __sw.start(); ht.startBot(4, 4, 0, 1, { mode: 'stop', v0: 0 }); H.easy = 1; ht.run(30); H.add(5); const l = H.level; let most = 0, f = -1; ht.run(60 * 60, () => { most = Math.max(most, H.units.length); if (f < 0 && H.bust > 0) f = SW.time; });
+    o.easy = { level: l, most: most, took: SW.time - f, state: SW.state }; H.easy = 0; H.clear(); H.add(5); o.after = H.level;
+    // level 2, driving straight on: a unit that has rammed drops back before the next try
+    __sw.start(); ht.startBot(1, 5, 0, 3, { turnP: 0, top: 14 }); ht.run(60); H.add(2); let near = 0, long = 0, touched = false;
+    ht.run(60 * 40, () => { const c = P.vehicle && P.vehicle.speed > 7 && H._units.some((q) => q.veh && q.dist < 4.8); if (c) touched = true; near = c ? near + 1 : 0; long = Math.max(long, near); });
+    o.ram = { touched: touched, longest: long / 60 };
+    // a pursuit that nobody has won eases off: the same car tails a player worse after a few minutes than at the start
+    { const v0 = [], v1 = []; __sw.start(); ht.startBot(1, 5, 0, 3, { turnP: 0.2, top: 40 }); ht.run(60); H.add(2); const t0 = SW.time; TH.lose = 1e9;
+      ht.run(60 * 230, () => { const t = SW.time - t0, m = Math.max(0, ...H._units.filter((q) => q.veh).map((q) => q.veh.speed)); if (t > 10 && t < 70) v0.push(m); if (t > 170) v1.push(m); if (SW.state !== 'play') return false; }); TH.lose = 6; const top = (a) => a.sort((x, y) => x - y)[Math.floor(a.length * 0.98)] || 0; o.tired = { early: +top(v0).toFixed(1), late: +top(v1).toFixed(1), n: v1.length }; }
+    // pushing against something is not moving: a player on foot whose legs go but who gets nowhere is still being caught
+    stop(4, 4, 1); if (P.vehicle) { const v = P.vehicle; SW.vehicles.remove(v); P.mode = 'foot'; P.vehicle = null; } const px = P.pos.x, pz = P.pos.z; ht.run(60 * 60, () => { P.pos.x = px; P.pos.z = pz; P.vel.set(2.5, 0, 0); }); o.push = SW.state; P.vel.set(0, 0, 0);
+    o.errors = SW.errors.slice(); return o;
+  });
+  for (const k of [1, 2]) { const h = r['held' + k]; ok('fair: level ' + k + ': held for less than ' + h.need + ' s is not caught, held for longer is', h.state === 'caught' && h.took >= h.need - 0.05, h.took.toFixed(1) + ' s'); ok('fair: level ' + k + ': the units stand off a stopped car, and none rams it', h.gap > 5 && h.hit < 4, { nearest: +h.gap.toFixed(1), hardest: +h.hit.toFixed(1) }); }
+  ok('fair: a unit too close to a stopped car backs off to leave room', r.ease && r.ease.to > 5.8, r.ease);
+  ok('fair: unseen, and off the last place they knew: the zone closes and the search ends inside it, in under 25 s', r.moved.inside && r.moved.level === 0 && r.moved.t < 25, r.moved);
+  ok('fair: unseen but still sitting there: the search goes on', r.sat.level === 1, r.sat);
+  ok('fair: SW.heat.easy: level 1 at most, one car, longer to be caught; then back to normal', r.easy.level === 1 && r.easy.most === 1 && r.easy.state === 'caught' && r.easy.took > r.held1.need + 2 && r.after === 2, r.easy);
+  ok('fair: a unit that has rammed drops back: never on the bumper for 3 s', r.ram.longest < 3, r.ram);
+  ok('fair: a pursuit that has gone on for minutes eases off', r.tired.n > 600 && r.tired.late < r.tired.early * 0.85, r.tired);
+  ok('fair: on foot, pushing at something and getting nowhere, is being caught', r.push === 'caught', r.push);
+  ok('fair: no errors', r.errors.length === 0, r.errors.join(' | ').slice(0, 300));
+}
+async function givesWay(page) {
+  const r = await page.evaluate(() => {
+    const SW = __sw.SW, C = SW.city, P = SW.player, TR = SW.traffic, A = SW.TUNING.trafficAI, o = {}, step = () => __sw.step(1);
+    const find = (f) => { for (let k = 0; k < 9000; k++) { for (const c of TR.cars) if (!c.turn && c.st === 0 && c.fleeT <= 0 && !c.route && f(c)) return c; step(); } return null; };
+    const siren = (x, z, yaw, v) => { const p = SW.vehicles.spawn('cruiser', x, z, yaw, { driver: 'patrol', sim: 'rail', owner: 'test' }); p.siren = true; p.speed = v; p.vel.set(Math.sin(yaw) * v, 0, Math.cos(yaw) * v); return p; };
+    const hold = (p, x, z, yaw, v) => { p.pos.x = x; p.pos.z = z; p.yaw = yaw; p.speed = v; p.vel.set(Math.sin(yaw) * v, 0, Math.cos(yaw) * v); };
+    const by = (x, z) => { P.pos.x = x + 14; P.pos.z = z + 14; };      // the player near by: a car far from them and out of view may be taken away
+    const alone = (c) => { for (const q of TR.cars.slice()) if (q !== c && Math.hypot(q.veh.pos.x - c.veh.pos.x, q.veh.pos.z - c.veh.pos.z) < 26) TR.clearNear(q.veh.pos.x, q.veh.pos.z, 1); };
+    // ahead of the siren, going the same way and coming the other way
+    for (const way of [1, -1]) {
+      __sw.start(); const c = find((q) => q.s > 10 && q.s < 24 && q.veh.speed > 4); if (!c) { o['lat' + way] = null; continue; } alone(c);
+      const v = c.veh, e = c.e, yaw = way > 0 ? e.yaw : e.yaw + Math.PI, D = 55, p = siren(v.pos.x - Math.sin(yaw) * D, v.pos.z - Math.cos(yaw) * D, yaw, 15); let lat = 0, off = false;
+      for (let k = 0; k < 260 && !c.turn && c.e === e; k++) { hold(p, v.pos.x - Math.sin(yaw) * D, v.pos.z - Math.cos(yaw) * D, yaw, 15); by(v.pos.x, v.pos.z); step(); lat = Math.max(lat, c.lat); if (C.surface(v.pos.x, v.pos.z) !== 'road') off = true; }
+      o['lat' + way] = { lat: lat, off: off, gone: !!v.removed }; SW.vehicles.remove(p);
+    }
+    // nobody sets out across its way, though the light is green
+    __sw.start(); { const c = find((q) => q.wait === 1 && q.veh.speed === 0 && C.light(q.e, SW.time) === 'red' && C.light(q.e, SW.time + 3) === 'green');
+      if (c) { alone(c); const e = c.e, n = C.nodes[e.b], yaw = e.yaw + Math.PI / 2, p = siren(n.x - Math.sin(yaw) * 45, n.z - Math.cos(yaw) * 45, yaw, 15); let into = false, green = 0; for (let k = 0; k < 420; k++) { hold(p, n.x - Math.sin(yaw) * 45, n.z - Math.cos(yaw) * 45, yaw, 15); by(c.veh.pos.x, c.veh.pos.z); step(); if (c.turn || c.e !== e) into = true; if (C.light(e, SW.time) === 'green') green++; }
+        SW.vehicles.remove(p); let went = false; for (let k = 0; k < 2400 && !went; k++) { by(c.veh.pos.x, c.veh.pos.z); step(); went = c.turn || c.e !== e; } o.cross = { into: into, green: green / 60, wentAfter: went }; } }
+    // bumped beside a chased player: gone, not stopping to look at the damage; with no siren it does stop
+    for (const s of [true, false]) {
+      __sw.start(); const c = find((q) => q.s > 14 && q.s < 40 && q.veh.speed > 4); if (!c) { o['bump' + s] = null; continue; } alone(c); const v = c.veh; P.pos.x = v.pos.x + 6; P.pos.z = v.pos.z + 6;
+      const p = s ? siren(v.pos.x + 60, v.pos.z + 60, 0, 0) : null; SW.emit('veh:crash', { pos: { x: 0, z: 0 }, yaw: 0, sim: 'full', driver: 'player' }, v, 3); let t = 0; while (c.st === 1 && t < 300) { step(); t++; } o['bump' + s] = { stopped: t / 60, flees: c.fleeT > 0 }; if (p) SW.vehicles.remove(p);
+    }
+    o.errors = SW.errors.slice(); return o;
+  });
+  ok('gives way: a car 55 m ahead of a siren, going its way, moves aside, on the road and still there', r.lat1 && r.lat1.lat > 1.2 && !r.lat1.off && !r.lat1.gone, r.lat1);
+  ok('gives way: so does one coming the other way', r['lat-1'] && r['lat-1'].lat > 1.2 && !r['lat-1'].off && !r['lat-1'].gone, r['lat-1']);
+  ok('gives way: a car at the lights does not set out across a siren, even on green; it goes once the siren has', r.cross && !r.cross.into && r.cross.green > 2 && r.cross.wentAfter, r.cross);
+  ok('gives way: a car bumped beside a chased player clears off', r.bumptrue && r.bumptrue.stopped < 0.8 && r.bumptrue.flees, r.bumptrue);
+  ok('gives way: ...and with no siren about it stops for a moment, as before', r.bumpfalse && r.bumpfalse.stopped >= 1.1, r.bumpfalse);
+  ok('gives way: no errors', r.errors.length === 0, r.errors.join(' | ').slice(0, 300));
+}
+
 (async () => {
   // ================================================================ pass 1: heat.js alone, on the fakes
   if (only !== 'real') {
@@ -201,6 +275,7 @@ async function escapes(page, label) {
     L = await launch('only=heat'); page = L.page;
     await chases(page, 'fake', [1, 2]);
     await caughtAndRespawn(page, 'fake');
+    await fair(page);
     await escapes(page, 'fake');
     ok('fake: no page errors', L.errs().length === 0, L.errs().join(' | ').slice(0, 300));
     await L.browser.close();
@@ -218,6 +293,7 @@ async function escapes(page, label) {
       await escapes(page, 'real');
       ok('real: no page errors', L.errs().length === 0, L.errs().join(' | ').slice(0, 300));
       await L.browser.close();
+      L = await launch('only=heat,vehicle,player,traffic'); await givesWay(L.page); ok('gives way: no page errors', L.errs().length === 0, L.errs().join(' | ').slice(0, 300)); await L.browser.close();
       // everything loaded: a smoke run with the real city, traffic and people around
       const all = ['stream', 'traffic', 'peds', 'mission', 'hud', 'audio'].filter((s) => real(s + '.js'));
       console.log('  smoke run with every real system: heat, vehicle, player, ' + all.join(', '));

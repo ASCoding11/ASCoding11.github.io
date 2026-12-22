@@ -74,7 +74,8 @@
        must be off screen for a grace time before it may be removed). Distances in m from the camera. */
     traffic: { spawnSeen: 95, spawnUnseen: 32, despawnSeen: 125, despawnUnseen: 48, grace: 2, fullSimR: 28, cruise: 11, gap: 9 },   // cruise m/s, following gap m
     peds: { spawnSeen: 60, spawnUnseen: 18, despawnSeen: 80, despawnUnseen: 30, grace: 2, walk: 1.3, flee: 4.6, witnessR: 40, reportTime: 3.5 },   // witnessR m, reportTime s from seeing a crime to heat going up
-    heat: { max: 5, built: 2, zoneR: [0, 140, 200, 260, 320, 380], lose: 6, seeR: 60, bustSpeed: 1.5, bustTime: 2.5 }   // zone radius m per level; s out of the zone and unseen to clear; m a unit can see; caught when slower than m/s for s beside a unit
+    heat: { max: 5, built: 2, zoneR: [0, 140, 200, 260, 320, 380], lose: 6, seeR: 60, bustSpeed: 1.5, bustTime: 4.5, coldT: 5, coldV: 10, coldR: 40 }   // zone radius m per level; s out of the zone and unseen to clear; m a unit can see; caught when slower than m/s for s beside a unit
+                                        // unseen for coldT s, the zone shrinks by coldV m/s down to coldR m, so a chase nobody can follow ends
   };
 
   // ---- shared state every system may read. The owner of each is named in DESIGN.md.

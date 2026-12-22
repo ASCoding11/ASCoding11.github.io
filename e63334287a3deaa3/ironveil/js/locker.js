@@ -131,7 +131,7 @@
   stage.look = () => { const P = POSE[tab] || POSE.camo; stage.yaw = P.yaw; stage.tilt = P.tilt; turn = 0; idle = 0; };
   /* Warzone's outfits: the real soldier of the match, in the side's own uniform, stood on the stage. One figure is kept while the screen is open. */
   let man1 = null, manK = ''; stage.man = (it, q, c, d, dt) => { const kind = stage.side ? 's' : 'f', key = it ? it.id + kind : ''; if (key !== manK) { manK = key; if (man1) { R.camera.remove(man1.group); man1.remove(); man1 = null; }
-      if (it) { MO.gear.next = 100 + it.no; man1 = MO.enemies.actor(kind, 0, 0); man1.group.scale.setScalar(1); man1.group.traverse((o) => { if (o.isMesh) o.layers.set(1); o.frustumCulled = false; }); man1.sh.layers.set(2); R.camera.add(man1.group); } }
+      if (it) { MO.gear.next = 100 + it.no; man1 = MO.enemies.actor(kind, 0, 0); man1.close = true; man1.group.scale.setScalar(1); man1.group.traverse((o) => { if (o.isMesh) o.layers.set(1); o.frustumCulled = false; }); man1.sh.layers.set(2); R.camera.add(man1.group); } }
     if (!man1) return; man1.h = 0; man1.aim = 0; man1.pose(dt, 0, 0); man1.group.quaternion.copy(q); man1.group.position.set(-c.x, -c.y, -d - c.z); man1.group.updateMatrixWorld(true); };
   const eu = new THREE.Euler(0, 0, 0, 'XYZ'), cv = new THREE.Vector3(), fw = new THREE.Vector3(), qq = new THREE.Quaternion();
   /* once a frame, after the game has moved everything and before it is drawn */

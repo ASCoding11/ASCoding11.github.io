@@ -23,7 +23,7 @@
   const dsd = (b, m, u, v) => { const e = m ? m.elements : null, f = b.base ? b.base.elements : null;
     const s = Math.sin((e ? e[12] * 12.9898 + e[14] * 78.233 : 0) + (f ? f[12] * 3.71 + f[14] * 9.13 : 0) + (u || 0) * 5.3 + (v || 0) * 2.9 + 0.7) * 43758.5453; return 0.05 + 0.9 * (s - Math.floor(s)); };      // (a pane's and a decal's UVs carry their data: the builder must keep them)
   const own = (x, z, k) => MO.rng((Math.imul(Math.round(x * 10), 73856093) ^ Math.imul(Math.round(z * 10), 19349663) ^ (k || 0x2545f491)) >>> 0);
-  let LOW = false; MO.on('boot', () => { LOW = MO.R.Q.name === 'low'; });
+  let LOW = false, HIGH = false; MO.on('boot', () => { LOW = MO.R.Q.name === 'low'; HIGH = MO.R.Q.name === 'high'; });
   /* December 2026, second pass: how worn a building is, for the weathering (tex.js). (x0, z0)-(x1, z1) its footprint in
      the builder's frame (b.at), top the height of its walls; wear, burnt and seed 0 to 1 */
   const wearBox = (b, x0, z0, x1, z1, top, wear, burnt, seed) => { let a = 1e9, c = -1e9, e = 1e9, f = -1e9;
@@ -195,18 +195,22 @@
   }
   /* a branch along points: MO.tube's shape, with fewer segments on Low */
   const limb = (pts, r, seg) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(q[0], q[1], q[2]))), LOW ? Math.max(3, pts.length * 2 - 1) : Math.max(4, pts.length * 4), r, LOW ? 4 : seg, false);
-  /* one mass of leaves with leaf cards over the half that faces out from the crown's middle (ox, oy, oz) */
+  /* one mass of leaves: a dark, lumpy heart that stops the sky showing through, and sprays of small leaves (leafcard) all
+     round it from just over the heart out to r, spread evenly, brighter the higher and further out they are. Until December 2026
+     the heart was the crown (smooth dark lumps) with a few sprays of big leaves on its outer half. ox, oy, oz point out from
+     the crown's middle: no sprays on the side buried in the rest of it */
   function clump(b, q, s, cx, cy, cz, r, sy, ox, oy, oz, shade, cards, floor, mat, core, cm) {
-    const rc = r * (core || 1); b.add(lump(Math.floor(q() * 6)), mat || 'leaves', xf(cx, cy, cz, (q() - 0.5) * 0.4, q() * 6.28, 0, rc, rc * sy, rc), 0.3 * shade);
+    const rc = r * (core || 0.8); b.add(lump(Math.floor(q() * 6)), mat || 'leaves', xf(cx, cy, cz, (q() - 0.5) * 0.4, q() * 6.28, 0, rc, rc * sy, rc), 0.2 * shade);
+    const a0 = q() * 6.28, ol = Math.hypot(ox, oy, oz) || 1;
     for (let k = 0; k < cards; k++) {
-      let dx = q() * 2 - 1, dy = q() * 2 - 1, dz = q() * 2 - 1; const l = Math.hypot(dx, dy, dz) || 1, e = r * (0.9 + q() * 0.25); dx /= l; dy /= l; dz /= l;
-      if (dx * ox + dy * oy + dz * oz < 0) { dx = -dx; dy = -dy; dz = -dz; }
-      const sz = (1.3 + q() * 0.8) * s, y = cy + dy * e * sy, c = (0.45 + q() * 0.8) * shade * (cm || 1); if (y - 0.45 * sz < (floor === undefined ? 2.5 * s : floor)) continue;     // none below head height (a tree's)
+      const v = 1 - 2 * (k + 0.5) / cards, u = Math.sqrt(1 - v * v), a = a0 + k * 2.39996 + (q() - 0.5) * 0.5, e = r * (0.8 + q() * 0.3); let dx = Math.cos(a) * u, dy = v, dz = Math.sin(a) * u;
+      if ((dx * ox + dy * oy + dz * oz) / ol < -0.35) { dx = -dx; dy = -dy; dz = -dz; }
+      const sz = (LOW ? 1.25 + q() * 0.6 : 0.95 + q() * 0.6) * s, y = cy + dy * e * sy, c = (0.5 + q() * 0.55) * (0.78 + 0.3 * dy + 0.5 * (e / r - 0.8)) * shade * (cm || 1); if (y - 0.45 * sz < (floor === undefined ? 2.5 * s : floor)) continue;     // none below head height (a tree's)
       b.card('leafcard', sz, cx + dx * e, y, cz + dz * e, dx, dy + 0.2, dz, c);
     }
   }
   function broadleaf(b, q, x, z, s, h, lx, lz, th, bare, apple) {
-    const fork = apple ? (2.9 + q() * 0.4) * s : th, tx = x + lx * fork, tz = z + lz * fork, cards = LOW ? 10 : 16;
+    const fork = apple ? (2.9 + q() * 0.4) * s : th, tx = x + lx * fork, tz = z + lz * fork, cards = LOW ? 15 : HIGH ? 36 : 28;
     b.cyl('bark', (apple ? 0.11 : 0.13) * s, (apple ? 0.2 : 0.27) * s, fork + 0.25 * s, x + lx * fork * 0.5, (fork + 0.25 * s) / 2, z + lz * fork * 0.5, { seg: LOW ? 6 : 8, rz: -lx, rx: lz });
     { const bot = (apple ? 0.2 : 0.27) * s, top = (apple ? 0.11 : 0.13) * s, fh = (apple ? 0.55 : 0.75) * s; foot(b, x, z, bot - (bot - top) * (fh - 0.14) / (fork + 0.25 * s), fh, lz, -lx); }
     const L = 3 + Math.floor(q() * 3), a0 = q() * 6.283, reach = (apple ? 2.0 : 2.1) * s, lift = apple ? 0.6 : 1.0, ends = [];
@@ -225,22 +229,22 @@
       const r = (apple ? 1.15 + q() * 0.3 : 1.45 + q() * 0.4) * s, py = ey + r * 0.3;
       clump(b, q, s, ex, py, ez, r, 0.8 + q() * 0.15, ex - tx, py - cy, ez - tz, sh(py), cards);
     }
-    clump(b, q, s, tx, cy - 0.3 * s, tz, (apple ? 1.4 : 1.9) * s, 0.7, 0, -1, 0, sh(cy) * 0.85, LOW ? 3 : 5);     // a core, so no sky shows between the masses
+    clump(b, q, s, tx, cy - 0.3 * s, tz, (apple ? 1.4 : 1.9) * s, 0.7, 0, -1, 0, sh(cy) * 0.85, LOW ? 6 : 14);     // a core, so no sky shows between the masses
     for (let i = 0, nt = apple ? 1 : 1 + Math.floor(q() * 2); i < nt; i++) {
       const a = q() * 6.28, d = (nt > 1 ? 0.7 : 0.3) * s, px = tx + Math.cos(a) * d, pz = tz + Math.sin(a) * d, r = (apple ? 1.25 : 1.55 + q() * 0.3) * s, py = cy + (apple ? 0.1 : 0.35) * s;
       clump(b, q, s, px, py, pz, r, 0.85, px - tx, 1.2, pz - tz, sh(py + r * 0.5), cards);
     }
   }
   function poplar(b, q, x, z, s, h, lx, lz) {
-    const H = h * (2.0 + q() * 0.5), y0 = (2.5 + q() * 0.4) * s, C = H - y0, R = (1.15 + q() * 0.3) * s, cards = LOW ? 18 : 34;
+    const H = h * (2.0 + q() * 0.5), y0 = (2.5 + q() * 0.4) * s, C = H - y0, R = (1.15 + q() * 0.3) * s, cards = LOW ? 40 : HIGH ? 110 : 84;
     const w = (t) => R * (Math.sin(Math.PI * Math.pow(t, 0.75)) + 0.04);       // the crown's half width t of the way up it
     b.cyl('bark', 0.06 * s, 0.24 * s, H * 0.75, x + lx * H * 0.06, H * 0.375, z + lz * H * 0.06, { seg: LOW ? 5 : 7, rz: -lx * 0.15, rx: lz * 0.15 });
     foot(b, x, z, 0.24 * s - 0.18 * s * (0.6 * s - 0.14) / (H * 0.75), 0.6 * s, lz * 0.15, -lx * 0.15);
-    b.add(column(Math.floor(q() * 4)), 'leaves', xf(x, y0, z, 0, q() * 6.28, 0, R, C, R), 0.3);
+    b.add(column(Math.floor(q() * 4)), 'leaves', xf(x, y0, z, 0, q() * 6.28, 0, R * 0.74, C * 0.97, R * 0.74), 0.2);
     for (let i = 0, n = LOW ? 3 : 5; i < n; i++) { const t = 0.15 + 0.65 * (i + q() * 0.7) / n, a = q() * 6.28, r = w(t) * (0.55 + q() * 0.2);
-      b.add(lump(Math.floor(q() * 6)), 'leaves', xf(x + Math.cos(a) * w(t) * 0.6, y0 + C * t, z + Math.sin(a) * w(t) * 0.6, 0, q() * 6.28, 0, r, r * (1.6 + q() * 0.6), r), 0.3 * (0.85 + 0.35 * t)); }
-    for (let k = 0; k < cards; k++) { const t = 0.03 + q() * 0.92, a = q() * 6.28, e = w(t) * (0.85 + q() * 0.3), nx = Math.cos(a), nz = Math.sin(a), sz = (1.1 + q() * 0.6) * s;
-      if (y0 + C * t - 0.45 * sz < 2.5 * s) continue; b.card('leafcard', sz, x + nx * e, y0 + C * t, z + nz * e, nx, 0.15, nz, (0.45 + q() * 0.8) * (0.85 + 0.35 * t)); }
+      b.add(lump(Math.floor(q() * 6)), 'leaves', xf(x + Math.cos(a) * w(t) * 0.6, y0 + C * t, z + Math.sin(a) * w(t) * 0.6, 0, q() * 6.28, 0, r * 0.8, r * (1.5 + q() * 0.5), r * 0.8), 0.2 * (0.85 + 0.35 * t)); }
+    for (let k = 0; k < cards; k++) { const t = 0.03 + 0.95 * (k + q() * 0.8) / cards, a = k * 2.39996 + q() * 0.7, e = w(t) * (0.78 + q() * 0.34) + 0.05 * s, nx = Math.cos(a), nz = Math.sin(a), sz = (LOW ? 1.15 + q() * 0.5 : 0.85 + q() * 0.5) * s * (1 - 0.35 * MO.sat((t - 0.75) * 4));
+      if (y0 + C * t - 0.45 * sz < 2.5 * s) continue; b.card('leafcard', sz, x + nx * e, y0 + C * t, z + nz * e, nx, 0.15, nz, (0.5 + q() * 0.6) * (0.8 + 0.35 * t)); }
   }
   /* a card of needles: from (px, py, pz) along the unit direction d, len long and wid wide, its face turned by roll
      about d from lying flat (w, at right angles to d, is the way across it when flat); lit as if it faced n */
@@ -292,11 +296,11 @@
   PR.bush = (b, r, x, z, col) => {
     const q = MO.rng((Math.imul(Math.round(x * 10), 73856093) ^ Math.imul(Math.round(z * 10), 19349663) ^ 0x5bd1e995) >>> 0), sh = col / 0.3;
     const own = () => MO.rng(Math.floor(q() * 4294967296) >>> 0), n = 4 + Math.floor(q() * 2), a0 = q() * 6.28;
-    clump(b, own(), 0.5, x, 0.5 + r * 0.25, z, r * 0.62, 0.85, 0, 1, 0, sh, 14, 0.2, 'hedge', 0.8, 0.6);      // the top
+    clump(b, own(), 0.5, x, 0.5 + r * 0.25, z, r * 0.62, 0.85, 0, 1, 0, sh, LOW ? 14 : HIGH ? 22 : 18, 0.2, 'hedge', 0.66, 0.75);      // the top
     for (let i = 0; i < n; i++) {
       const a = a0 + i * 6.283 / n + (q() - 0.5) * 0.6, d = r * (0.45 + q() * 0.15), rr = r * (0.44 + q() * 0.14), ca = Math.cos(a), sa = Math.sin(a), y = 0.3 + q() * 0.15, c = sh * (0.8 + q() * 0.35), qi = own();
       if (LOW && i !== 0 && i !== Math.round(n / 3) && i !== Math.round(2 * n / 3)) continue;
-      clump(b, qi, 0.5, x + ca * d, y, z + sa * d, rr * (LOW ? 1.15 : 1), 0.9, ca, 0.15, sa, c, LOW ? 12 : 9, -0.15, 'hedge', 0.8, 0.6); }
+      clump(b, qi, 0.5, x + ca * d, y, z + sa * d, rr * (LOW ? 1.15 : 1), 0.9, ca, 0.15, sa, c, LOW ? 12 : HIGH ? 16 : 13, -0.15, 'hedge', 0.66, 0.75); }
   };
   PR.tree = (b, x, z, s, bare, kind) => {
     s = s || 1; const h = (5.2 + rnd() * 2.4) * s, lx = jit(0.12), lz = jit(0.12), th = h * 0.55;
@@ -618,44 +622,20 @@
     b.cyl('steel_dark', 0.008, 0.008, 0.75, x + 0.2, 1.35, z, { seg: 4 }); b.add(MO.lathe([[0, 0], [0.13, 0], [0.16, 0.26], [0.145, 0.26], [0.12, 0.02], [0, 0.02]], 10), 'paint_dark', xf(x + 0.2, 0.75, z));
     b.col(x, 0.5, z, 2.0, 1.0, 2.0, 'stone');
   };
-  function wheel(b, m, r, wd, spoked) {
-    if (spoked) { b.add(new THREE.TorusGeometry(r, 0.045, 6, 22), 'planks_dark', m.clone().multiply(xf(0, 0, 0, 0, PI / 2, 0)), 0.7); b.add(new THREE.TorusGeometry(r + 0.03, 0.02, 4, 22), 'steel_dark', m.clone().multiply(xf(0, 0, 0, 0, PI / 2, 0)));
-      for (let i = 0; i < 10; i++) b.add(new THREE.CylinderGeometry(0.025, 0.03, r, 5), 'planks_dark', m.clone().multiply(xf(0, 0, 0, i / 10 * PI * 2, 0, 0)).multiply(xf(0, r / 2, 0)), 0.8);
-      b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.22, 8), 'planks_dark', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.6); }
-    else { b.add(MO.lathe([[0, -wd / 2], [r * 0.82, -wd / 2], [r * 0.96, -wd * 0.36], [r, -wd * 0.15], [r, wd * 0.15], [r * 0.96, wd * 0.36], [r * 0.82, wd / 2], [0, wd / 2]], 16), 'rubber', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)));
-      b.add(MO.lathe([[0, -wd / 2 - 0.02], [r * 0.55, -wd / 2 - 0.02], [r * 0.6, -wd / 2 + 0.03], [r * 0.6, wd / 2 - 0.03], [r * 0.55, wd / 2 + 0.02], [0, wd / 2 + 0.02]], 12), 'paint_field', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.7);
-      b.add(new THREE.CylinderGeometry(0.09, 0.09, wd + 0.1, 8), 'steel_dark', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2))); }
+  /* a cart's spoked wheel, on an axle along x */
+  function wheel(b, m, r) {
+    b.add(new THREE.TorusGeometry(r, 0.045, 6, 22), 'planks_dark', m.clone().multiply(xf(0, 0, 0, 0, PI / 2, 0)), 0.7); b.add(new THREE.TorusGeometry(r + 0.03, 0.02, 4, 22), 'steel_dark', m.clone().multiply(xf(0, 0, 0, 0, PI / 2, 0)));
+    for (let i = 0; i < 10; i++) b.add(new THREE.CylinderGeometry(0.025, 0.03, r, 5), 'planks_dark', m.clone().multiply(xf(0, 0, 0, i / 10 * PI * 2, 0, 0)).multiply(xf(0, r / 2, 0)), 0.8);
+    b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.22, 8), 'planks_dark', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.6);
   }
   PR.cart = (b, x, z, ry) => {
     b.at(x, 0, z, ry);
     b.box('planks', 1.5, 0.08, 3.0, 0, 0.95, 0, { ch: 0.015, rx: -0.09 });
-    for (const s of [-1, 1]) { b.box('planks', 0.06, 0.5, 3.0, s * 0.74, 1.2, 0, { ch: 0.012, rx: -0.09, col: 0.85 }); wheel(b, xf(s * 0.92, 0.72, -0.1), 0.72, 0.1, true);
+    for (const s of [-1, 1]) { b.box('planks', 0.06, 0.5, 3.0, s * 0.74, 1.2, 0, { ch: 0.012, rx: -0.09, col: 0.85 }); wheel(b, xf(s * 0.92, 0.72, -0.1), 0.72);
       b.box('planks_dark', 0.08, 0.08, 2.6, s * 0.45, 0.68, 2.55, { ch: 0.012, rx: 0.27 }); }
     b.box('planks', 1.5, 0.5, 0.06, 0, 1.3, -1.48, { ch: 0.012 }); b.cyl('steel_dark', 0.04, 0.04, 1.9, 0, 0.72, -0.1, { rz: PI / 2, seg: 6 });
     b.box('burlap', 1.2, 0.5, 1.6, 0, 1.25, -0.3, { ch: 0.2, col: [1.2, 1.05, 0.7] });
     b.col(0, 0.8, 0, 2.0, 1.6, 3.2, 'wood'); b.at();
-  };
-  /* a three-ton army truck, nose toward local +Z */
-  PR.truck = (b, x, z, ry, mat, o) => {      // o.open: the canvas rolled up at the back, dark inside (a truck you climb into)
-    mat = mat || 'paint_field'; b.at(x, 0, z, ry);
-    for (const s of [-1, 1]) { b.box('steel_dark', 0.1, 0.16, 5.6, s * 0.42, 0.72, -0.2, { ch: 0.02 }); wheel(b, xf(s * 0.92, 0.46, 2.0), 0.46, 0.24); wheel(b, xf(s * 0.82, 0.46, -1.9), 0.46, 0.22); wheel(b, xf(s * 1.07, 0.46, -1.9), 0.46, 0.22);
-      b.add(MO.extrude([[-0.62, 0], [-0.5, 0.36], [-0.2, 0.52], [0.25, 0.52], [0.55, 0.34], [0.66, 0], [0.56, 0], [0.45, 0.26], [0.2, 0.42], [-0.18, 0.42], [-0.42, 0.28], [-0.52, 0]], 0.34), mat, xf(s * 0.93, 0.62, 2.0, 0, PI / 2 * -1, 0));
-      b.cyl('steel_dark', 0.13, 0.13, 0.14, s * 0.62, 1.08, 2.92, { rx: PI / 2, seg: 10 }); b.cyl('glass', 0.06, 0.06, 0.02, s * 0.62, 1.08, 3.0, { rx: PI / 2, seg: 8 });
-      b.box(mat, 0.05, 1.05, 1.25, s * 1.0, 1.78, 0.55, { ch: 0.02 }); b.box('glass', 0.02, 0.45, 0.8, s * 1.02, 2.05, 0.55, { ch: 0 }); b.box('steel_dark', 0.03, 0.03, 0.14, s * 1.04, 1.7, 0.2, { ch: 0.008 });
-      b.box('planks', 0.07, 0.55, 3.5, s * 1.08, 1.5, -2.0, { ch: 0.012, col: 0.8 }); for (let i = 0; i < 4; i++) b.box(mat, 0.05, 0.6, 0.07, s * 1.13, 1.5, -3.5 + i, { ch: 0.01 }); }
-    b.box(mat, 1.1, 0.72, 1.7, 0, 1.38, 2.05, { ch: 0.12 }); b.box(mat, 1.0, 0.1, 1.6, 0, 1.76, 2.05, { ch: 0.05, col: 0.9 });
-    b.box('paint_dark', 0.92, 0.6, 0.06, 0, 1.36, 2.93, { ch: 0.02 }); for (let i = 0; i < 9; i++) b.box('steel_dark', 0.04, 0.56, 0.03, -0.4 + i * 0.1, 1.36, 2.97, { ch: 0.006 });
-    b.box('steel_dark', 2.05, 0.14, 0.1, 0, 0.72, 3.08, { ch: 0.03 });
-    b.box(mat, 2.02, 1.5, 1.35, 0, 1.75, 0.55, { ch: 0.1 }); b.box('glass', 1.7, 0.5, 0.03, 0, 2.12, 1.235, { ch: 0, rx: -0.12 }); b.box(mat, 0.06, 0.54, 0.05, 0, 2.12, 1.25, { ch: 0.01, rx: -0.12 });
-    b.box('planks', 2.2, 0.1, 3.6, 0, 1.2, -2.0, { ch: 0.015, col: 0.75 }); b.box('planks', 2.2, 0.55, 0.07, 0, 1.5, -3.78, { ch: 0.012, col: 0.8 }); b.box('planks', 2.2, 0.55, 0.07, 0, 1.5, -0.22, { ch: 0.012, col: 0.8 });
-    const arch = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * PI; arch.push([Math.cos(a) * 1.12, Math.sin(a) * 0.85 + 0.5]); } arch.push([-1.12, 0], [1.12, 0]);
-    b.add(MO.extrude(arch.slice(0, 11).concat([[-1.12, 0], [1.12, 0]]), 3.5), 'canvas', xf(0, 1.75, -2.0), 0.9);
-    if (o && o.open) b.add(MO.extrude(arch.slice(0, 11).map((p) => [p[0] * 0.9, (p[1] - 0.5) * 0.9 + 0.5]).concat([[-1.0, 0.06], [1.0, 0.06]]), 0.02), 'void', xf(0, 1.75, -3.77));
-    /* colliders fitted to it (until December 2026 two boxes 2.6 and 3.1 m tall over the whole cab and bonnet, and the
-       bed): the front (wheels, wings, bumper), the bonnet, the cab, the bed to the top of its sides, the canvas in two */
-    b.col(0, 0.57, 2.19, 2.2, 1.14, 1.88, 'metal'); b.col(0, 1.45, 2.08, 1.1, 0.62, 1.78, 'metal'); b.col(0, 1.25, 0.55, 2.1, 2.5, 1.4, 'metal');
-    b.col(0, 0.8875, -2.0, 2.3, 1.775, 3.6, 'wood'); b.col(0, 2.1875, -2.0, 2.24, 0.825, 3.5, 'cloth'); b.col(0, 2.85, -2.0, 1.6, 0.5, 3.5, 'cloth');
-    b.at();
   };
   PR.pole = (b, x, z, ry) => {
     b.cyl('planks_dark', 0.085, 0.12, 8.2, x, 4.1, z, { seg: 8, rz: jit(0.03), col: 0.7 });
@@ -693,15 +673,11 @@
     b.col(0, 0.4, 0, 1.6, 0.8, 0.8, 'wood'); b.at(); };
   /* a crashed assault glider: split fuselage, one wing down, the other dug in. It burns. */
   PR.glider = (b, x, z, ry) => { b.at(x, 0, z, ry);
-    const fus = (len, zc, rx, rz) => b.add(MO.lathe([[0, -len / 2], [0.7, -len / 2 + 0.1], [1.05, -len / 4], [1.1, 0], [1.05, len / 4], [0.8, len / 2 - 0.1], [0, len / 2]], 12), 'paint_olive', xf(0, 1.0, zc, PI / 2 + rx, 0, rz), 0.8);
-    fus(7.5, 2.5, 0.05, 0.25); fus(6, -5.2, -0.12, -0.4);
-    b.box('paint_olive', 12, 0.3, 2.6, 5.2, 1.6, 2.2, { ch: 0.1, rz: -0.22, ry: 0.15, col: 0.8 }); b.box('paint_olive', 8, 0.3, 2.5, -3.6, 0.7, 2.6, { ch: 0.1, rz: 0.16, ry: -0.3, col: 0.7 });
-    b.box('paint_olive', 0.2, 2.4, 1.9, 0.6, 1.9, -7.6, { ch: 0.06, rz: -0.5, col: 0.8 }); b.box('paint_olive', 3.4, 0.15, 1.2, 0.3, 1.4, -7.7, { ch: 0.05, rz: -0.45, col: 0.8 });
-    for (const s of [3.2, 4.2, 5.2]) b.box('concrete', 0.9, 0.31, 2.62, s, 1.6 - (s - 5.2 + 5.2) * 0.22 + 1.14 - 0.0, 2.2 - (s - 5.2) * 0.15, { ch: 0.1, rz: -0.22, ry: 0.15, col: s === 4.2 ? 0.25 : 2.4 });
+    PR.gliderShape(b);      // vehicles.js
     for (let i = 0; i < 7; i++) b.box('planks', 0.5 + rnd(), 0.06, 0.2 + rnd() * 0.4, jit(5), 0.05, -1.5 + jit(3), { ry: rnd() * 3, rx: jit(0.3), ch: 0.01, col: 0.7 });
     b.col(0, 1.0, 2.5, 2.2, 2.0, 7.4, 'wood'); b.col(0, 0.9, -5.2, 2.2, 1.8, 5.8, 'wood');
     /* the wings: each a sloping slab, so its collider is a run of short turned boxes that follow it (len along the wing,
-       its middle at cx, cy, cz, turned rz then ry, as the box that draws it). Where the wing is overhead the box is only
+       its middle at cx, cy, cz, turned rz then ry, as gliderShape draws it). Where the wing is overhead the box is only
        the wing, so you walk or crouch under the raised end; where it is under 0.6 m off the ground it is solid down to
        it, and each box's top is a step up from the last, so you can walk up the wing from its tip. Until December 2026
        the raised wing was one block 9 m long and 1.8 m tall with the wing well above most of it, and the other wing
@@ -1063,20 +1039,6 @@
     for (let k = 0; k < 14; k++) { const a = k / 14 * PI * 2; b.box('planks', wd + 0.1, 0.46, 0.05, 0, Math.cos(a) * (r - 0.2), Math.sin(a) * (r - 0.2), { rx: a, ch: 0, col: 0.6 + rnd() * 0.3 }); }
     b.cyl('steel_dark', 0.09, 0.09, wd + 1.3, 0.3, 0, 0, { rz: PI / 2, seg: 8 }); b.cyl(W, 0.2, 0.2, wd + 0.2, 0, 0, 0, { rz: PI / 2, seg: 8, col: 0.7 });
     b.build(g, { dynamic: true, ao: false }); return g;
-  };
-  /* a medium tank of ours, plain olive with no markings, its nose toward +x: a group to drive along a road */
-  PR.tank = () => {
-    const g = new THREE.Group(), b = new MO.Builder(), O = 'paint_olive', S = 'steel_dark';
-    b.add(MO.extrude([[-2.9, 0.62], [2.3, 0.62], [2.95, 1.12], [2.35, 1.78], [-2.6, 1.78], [-2.9, 1.3]], 2.5), O);                                  // hull: sloped nose, flat deck
-    for (const s of [-1, 1]) { b.box('rubber', 5.9, 0.78, 0.52, 0, 0.42, s * 1.3, { ch: 0.3, col: 1.6 });                                              // tracks, road wheels, the guard over them
-      for (let i = 0; i < 6; i++) b.cyl(S, 0.27, 0.27, 0.56, -2.2 + i * 0.88, 0.36, s * 1.3, { rx: PI / 2, seg: 10, col: 1.3 });
-      b.cyl(S, 0.33, 0.33, 0.56, 2.72, 0.62, s * 1.3, { rx: PI / 2, seg: 10, col: 1.3 }); b.cyl(S, 0.3, 0.3, 0.56, -2.75, 0.56, s * 1.3, { rx: PI / 2, seg: 10, col: 1.3 });
-      b.box(O, 5.7, 0.06, 0.6, -0.05, 0.86, s * 1.32, { ch: 0.02, col: 0.9 }); b.box(O, 0.9, 0.34, 0.4, -1.7, 1.96, s * 0.95, { ch: 0.04, col: 0.85 }); }
-    b.cyl(O, 0.98, 1.14, 0.8, 0.35, 2.18, 0, { seg: 14 }); b.box(O, 0.5, 0.62, 1.0, 1.42, 2.16, 0, { ch: 0.1, col: 0.9 });                             // turret and mantlet
-    b.cyl(S, 0.06, 0.075, 2.7, 2.9, 2.18, 0, { rz: PI / 2, seg: 8, col: 1.4 }); b.cyl(O, 0.3, 0.32, 0.22, -0.05, 2.68, 0.35, { seg: 10, col: 0.9 });  // gun, cupola
-    b.box(S, 0.06, 0.06, 0.9, 0.3, 2.86, 0.35, { ch: 0.01, ry: 0.3 }); b.box(O, 0.7, 0.3, 2.2, -2.5, 1.5, 0, { ch: 0.05, col: 0.8 });                   // the hatch's gun, stowage on the tail
-    for (let i = 0; i < 4; i++) b.box(S, 0.05, 0.3, 0.36, 2.72 - i * 0.02, 1.2, -0.75 + i * 0.5, { rz: -0.72, ch: 0.01, col: 1.5 });                   // spare track links on the nose
-    b.build(g, { dynamic: true }); return g;
   };
   /* a demolition charge strapped to the inside of a parapet (the parapet's face is local z = 0, the charge faces +z):
      blocks of explosive in a canvas wrap, a detonator, and two wires running off along the stone. "Blowing" it here
@@ -1471,66 +1433,6 @@
     b.base = keep; };
   /* a scorch mark on the ground, world coordinates (r its radius) */
   PR.scorchMark = (b, x, z, r) => { const keep = b.base; b.base = null; b.add(MO.decalGeo(1, r * 2, r * 2), 'decal', xf(x, 0.028, z, -PI / 2, 0, own(x, z, 7)() * 6.28), dsd(b, null, x, z), KEEP); b.base = keep; };
-  /* a wheel's steel rim, its tyre burnt away (wd its width), at matrix m */
-  const rim = (b, m, r, wd) => { b.add(MO.lathe([[0, -wd / 2], [r * 0.55, -wd / 2], [r * 0.62, -wd * 0.3], [r * 0.66, wd * 0.3], [r * 0.6, wd / 2], [0, wd / 2]], LOW ? 10 : 14), 'wreck', m.clone().multiply(xf(0, 0, 0, 0, 0, PI / 2)), 0.7); };
-  /* a lorry burnt out on its frame: the cab a shell with no glass, the bonnet sprung, the canvas gone from its hoops, the
-     bed's planks charred through, tyres burnt off the rims, one wheel gone and that corner down. Nose toward local +Z.
-     o.fire: still burning; o.mat: what is left of its paint (wreck, wreck_olive) */
-  PR.wreckTruck = (b, x, z, ry, o) => { o = o || {}; const q = own(x, z, 0x6a09e667), M = o.mat || 'wreck', tilt = (q() < 0.5 ? -1 : 1) * (0.05 + q() * 0.06);
-    b.at(x, 0, z, ry); const T = (mt, w, h, d, lx, ly, lz, op) => b.box(mt, w, h, d, lx, ly - lx * tilt * 0.5, lz, Object.assign({ ch: 0.02, rz: tilt }, op || {}));
-    for (const s of [-1, 1]) T('wreck', 0.1, 0.16, 5.6, s * 0.42, 0.6, -0.2);
-    for (const [wx, wz, gone] of [[0.92, 2.0, q() < 0.4], [-0.92, 2.0, false], [0.95, -1.9, false], [-0.95, -1.9, q() < 0.3]]) { if (gone) continue;
-      rim(b, xf(wx, 0.32 - wx * tilt * 0.5, wz, 0, 0, tilt), 0.46, 0.24); if (q() < 0.35) b.add(new THREE.TorusGeometry(0.3, 0.055, 5, 12, PI * (0.6 + q())), 'rubber', xf(wx * 1.02, 0.32 - wx * tilt * 0.5, wz, 0, PI / 2, q() * 6), 0.6); }
-    T(M, 1.1, 0.62, 1.7, 0, 1.3, 2.05, { ch: 0.1, rx: 0.07 }); T('wreck', 1.0, 0.08, 0.7, 0.12, 1.66, 2.5, { ch: 0.02, rx: -0.6 - q() * 0.4 });      // the bonnet, one half sprung up
-    T('steel_dark', 0.92, 0.6, 0.06, 0, 1.3, 2.93, { ch: 0.02 }); T('steel_dark', 2.05, 0.14, 0.1, 0, 0.66, 3.08, { ch: 0.03, rz: tilt + 0.08 });
-    T(M, 2.02, 1.45, 1.35, 0, 1.73, 0.55, { ch: 0.08 }); T('void', 1.66, 0.48, 0.03, 0, 2.08, 1.24, { ch: 0, rx: -0.12 }); for (const s of [-1, 1]) T('void', 0.03, 0.42, 0.8, s * 1.02, 2.02, 0.55, { ch: 0 });
-    T('charcoal', 1.8, 0.5, 0.5, 0, 1.25, 0.4, { ch: 0.05 });      // what is left of the seat
-    for (let i = 0; i < 9; i++) { if (q() < 0.3) continue; T(q() < 0.6 ? 'charcoal' : 'planks_dark', 0.22, 0.08, 3.4 - q() * 1.4, -0.98 + i * 0.245, 1.17, -2.0 + (q() - 0.5) * 0.5, { ch: 0.01, rx: (q() - 0.5) * 0.08, col: 0.6 }); }      // the bed, burnt through
-    for (const s of [-1, 1]) T('charcoal', 0.07, 0.4 - q() * 0.2, 3.5, s * 1.08, 1.4, -2.0, { ch: 0.01 });
-    for (let i = 0; i < 4; i++) { if (q() < 0.25) continue; const zz = -3.5 + i * 1.0, bend = (q() - 0.5) * 0.4, p = []; for (let k = 0; k <= 8; k++) { const a = k / 8 * PI; p.push([Math.cos(a) * 1.08, 1.4 + Math.sin(a) * 0.85 + (k === 8 || k === 0 ? 0 : bend * Math.sin(a)), zz]); }
-      b.add(MO.tube(p, 0.018, 4), 'steel_dark', xf(0, -tilt * 0.2, 0, 0, 0, tilt)); }      // the canvas's hoops, bare
-    for (let i = 0; i < (LOW ? 3 : 6); i++) T(q() < 0.5 ? 'charcoal' : 'wreck', 0.15 + q() * 0.5, 0.04, 0.1 + q() * 0.3, (q() - 0.5) * 4, 0.03 + q() * 0.02 + 0.3, (q() - 0.5) * 7, { ch: 0, ry: q() * 3, rz: 0 });
-    b.col(0, 0.55, 2.19, 2.2, 1.1, 1.88, 'metal'); b.col(0, 1.36, 2.08, 1.1, 0.52, 1.78, 'metal'); b.col(0, 1.225, 0.55, 2.1, 2.45, 1.4, 'metal');      // the front, the bonnet, the cab
-    b.col(0, 0.605, -2.0, 2.24, 1.21, 3.6, 'metal'); for (const s of [-1, 1]) b.col(s * 1.08, 1.4, -2.0, 0.12, 0.4, 3.5, 'wood');      // the bed and what is left of its sides
-    const c = new THREE.Vector3(0, 0, -0.6).applyMatrix4(b.base), f = new THREE.Vector3(0.1, 1.2, o.fire === 'cab' ? 1.2 : -1.4).applyMatrix4(b.base); b.at();
-    if (o.fire) PR.blaze(b, f.x, f.y, f.z, o.fs || 1.5, { soot: o.soot }); else PR.scorchMark(b, c.x, c.z, 3.4);
-  };
-  /* a staff car burnt out: the body down on its rims, the roof sagging, no glass, the seats burnt to their springs.
-     Nose toward local +Z */
-  PR.wreckCar = (b, x, z, ry, o) => { o = o || {}; const q = own(x, z, 0x3c6ef372), M = o.mat || 'wreck', tilt = (q() - 0.5) * 0.1;
-    b.at(x, 0, z, ry); const T = (mt, w, h, d, lx, ly, lz, op) => b.box(mt, w, h, d, lx, ly - lx * tilt * 0.4, lz, Object.assign({ ch: 0.06, rz: tilt }, op || {}));
-    T(M, 1.72, 0.55, 4.4, 0, 0.62, 0, { ch: 0.12 }); T(M, 1.6, 0.18, 1.6, 0, 0.96, 1.25, { ch: 0.08, rx: 0.04 });      // the body, the bonnet
-    for (const s of [-1, 1]) { T(M, 0.36, 0.3, 1.0, s * 0.78, 0.66, 1.45, { ch: 0.1 }); T(M, 0.36, 0.3, 1.0, s * 0.78, 0.66, -1.45, { ch: 0.1 });      // wings over the wheels
-      for (const wz of [1.45, -1.45]) rim(b, xf(s * 0.8, 0.3 - s * 0.8 * tilt * 0.4, wz, 0, 0, tilt), 0.34, 0.16); }
-    for (const [px, pz] of [[0.78, 0.55], [-0.78, 0.55], [0.78, -0.95], [-0.78, -0.95]]) T(M, 0.07, 0.62, 0.07, px, 1.2, pz, { ch: 0.01, rz: tilt + (q() - 0.5) * 0.1 });      // the pillars
-    T(M, 1.62, 0.06, 1.65, 0, 1.5 - 0.08, -0.2, { ch: 0.02, rx: (q() - 0.5) * 0.15, rz: tilt + (q() - 0.5) * 0.12 });      // the roof, sagging
-    T('charcoal', 1.4, 0.35, 0.5, 0, 0.98, -0.3, { ch: 0.04 }); T('charcoal', 1.4, 0.35, 0.5, 0, 0.98, -1.2, { ch: 0.04 });
-    T('steel_dark', 1.3, 0.45, 0.05, 0, 0.78, 2.22, { ch: 0.02 }); T('void', 1.5, 0.4, 0.02, 0, 1.22, 0.62, { ch: 0, rx: -0.4 });
-    /* colliders fitted to it: the body, the bonnet, the seats, the sagging roof on its four pillars, so a round through
-       the empty windows goes through and you can climb onto the bonnet or the roof */
-    b.col(0, 0.45, 0, 1.92, 0.9, 4.4, 'metal'); b.col(0, 0.975, 1.25, 1.6, 0.15, 1.6, 'metal'); b.col(0, 0.99, -0.75, 1.4, 0.18, 1.4, 'cloth');
-    b.col(0, 1.42, -0.2, 1.64, 0.1, 1.68, 'metal'); for (const [px, pz] of [[0.78, 0.55], [-0.78, 0.55], [0.78, -0.95], [-0.78, -0.95]]) b.col(px, 1.15, pz, 0.1, 0.5, 0.1, 'metal');
-    const c = new THREE.Vector3(0, 1.0, -0.3).applyMatrix4(b.base); b.at();
-    if (o.fire) PR.blaze(b, c.x, c.y, c.z, o.fs || 1.1, { soot: o.soot }); else PR.scorchMark(b, c.x, c.z, 2.6);
-  };
-  /* a tank knocked out and burnt: the hull, its turret knocked askew and the gun drooping, one track broken and run off
-     its wheels onto the ground behind, a hatch blown open. Plain, no markings. Nose toward local +Z */
-  PR.wreckTank = (b, x, z, ry, o) => { o = o || {}; const q = own(x, z, 0xbb67ae85), M = o.mat || 'wreck';
-    b.at(x, 0, z, ry);
-    b.box(M, 2.5, 0.85, 5.6, 0, 0.95, 0, { ch: 0.06 }); b.box(M, 2.5, 0.7, 1.6, 0, 1.0, 3.0, { ch: 0.06, rx: 0.55 }); b.box(M, 3.1, 0.45, 4.2, 0, 1.55, -0.3, { ch: 0.05 });      // the hull: lower, the glacis, the upper over the tracks
-    b.box(M, 2.4, 0.3, 1.6, 0, 1.85, -2.0, { ch: 0.04, col: 0.8 }); for (let i = 0; i < 5; i++) b.box('steel_dark', 2.0, 0.03, 0.08, 0, 2.02, -2.6 + i * 0.3, { ch: 0 });      // the engine deck and its louvres
-    for (const s of [-1, 1]) { b.box('steel_dark', 0.5, 0.75, s < 0 || !o.broken ? 5.9 : 3.6, s * 1.33, 0.48, s < 0 || !o.broken ? 0 : 1.15, { ch: 0.04, col: 0.6 });      // the tracks
-      for (let i = 0; i < 6; i++) b.cyl(M, 0.32, 0.32, 0.18, s * 1.1, 0.42, -2.3 + i * 0.92, { rz: PI / 2, seg: LOW ? 10 : 14, col: 0.7 }); }
-    if (o.broken) for (let i = 0; i < 5; i++) b.box('steel_dark', 0.5, 0.06, 0.9, 1.5 + i * 0.05, 0.04, -2.6 - i * 0.85, { ch: 0.01, ry: i * 0.06, col: 0.6 });      // the broken track, run off onto the ground
-    const ta = (q() - 0.5) * 1.4 + (o.turn || 0), tt = (q() - 0.5) * 0.16;
-    b.add(MO.lathe([[0, 0], [1.05, 0], [1.1, 0.1], [1.02, 0.62], [0.85, 0.75], [0, 0.75]], LOW ? 10 : 16), M, xf(0.15, 1.78, 0.2, tt, ta, tt * 0.6, 1, 1, 1.15));      // the turret, knocked askew
-    { const gx = 0.15 + Math.sin(ta) * 1.1, gz = 0.2 + Math.cos(ta) * 1.1, el = -0.12 - q() * 0.12; b.add(new THREE.CylinderGeometry(0.075, 0.09, 3.2, 10), M, xf(gx + Math.sin(ta) * 1.5 * Math.cos(el), 2.1 + Math.sin(el) * 1.5, gz + Math.cos(ta) * 1.5 * Math.cos(el), PI / 2 - el, ta, 0)); }
-    b.box(M, 0.6, 0.06, 0.6, 0.6, 2.62, -0.1, { ch: 0.02, rx: -1.1, ry: ta });      // a hatch blown open
-    b.col(0, 0.665, 0, 3.16, 1.33, 5.9, 'metal'); b.col(0, 1.0, 3.25, 2.5, 0.9, 0.7, 'metal'); b.col(0, 1.555, -0.3, 3.1, 0.45, 4.2, 'metal');      // the tracks and hull, the glacis, the upper hull
-    b.col(0, 1.89, -2.0, 2.4, 0.22, 1.6, 'metal'); b.col(0.15, 2.21, 0.2, 1.7, 0.86, 1.7, 'metal');      // the engine deck, the turret (until December 2026 one 2 m box: the turret stopped nothing)
-    const c = new THREE.Vector3(0.1, 1.9, -0.6).applyMatrix4(b.base); b.at();
-    if (o.fire) PR.blaze(b, c.x, c.y, c.z, o.fs || 1.6, { soot: o.soot }); else PR.scorchMark(b, c.x, c.z, 4);
-  };
   /* a shell crater: a rim of thrown-up earth, lumpy, higher in places; the bowl scorched; clods thrown out round it.
      No collider: you walk through it */
   PR.crater = (b, x, z, r, o) => { o = o || {}; const q = own(x, z, 0xa54ff53a), hk = Math.min(0.55, r * 0.22), seg = LOW ? 14 : 24;
