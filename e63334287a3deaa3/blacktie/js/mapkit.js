@@ -24,7 +24,7 @@
   var FH = K.FH = 3.2;   // storey height
 
   K.reset = function (bounds) {
-    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.WALLS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.WILD = []; K.BEDS = []; K.LINES = []; K.STRINGS = []; K.land = null; K.houses = 0; K.H = [];
+    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.RUNS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.WILD = []; K.BEDS = []; K.LINES = []; K.STRINGS = []; K.land = null; K.houses = 0; K.H = [];
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream

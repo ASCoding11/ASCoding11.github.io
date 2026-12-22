@@ -31,6 +31,7 @@
   X.SIGNS = ['CAFFÈ CAMPANILE', 'PASTICCERIA TRE LIMONI', 'TRATTORIA SCOGLIO ROSSO', 'CERAMICHE ONDA BLU', 'GELATERIA NUVOLA', 'ALIMENTARI DONNA ILDE',
     'SANDALI DEL VICOLO', 'LINO E SALE', 'FORNO VECCHIO', 'PESCHERIA L\'ANCORA', 'ALBERGO GINESTRA', 'RISTORANTE IL GOZZO', 'OROLOGERIA SETTE SCALINI',
     'CARTA E MARE · LIBRI', 'LIDO MEDUSA', 'EDICOLA'];
+  X.SELLS = ['bread', 'bread', 'tables', 'plates', 'ices', 'fruit', 'sandals', 'clothes', 'bread', 'fish', 'tables', 'tables', 'clocks', 'books', 'bottles', 'papers'];   // what stands in the window under each (openings.js)
   X.signUV = function (i) { var c = i % 2, r = Math.floor(i / 2) % 8; return [c * 0.5, 1 - (r + 1) / 8, c * 0.5 + 0.5, 1 - r / 8]; };
 
   // ------------------------------------------------------------------ material table
@@ -50,9 +51,9 @@
     MT[name] = nId++;
   }
   var LIME = [0.78, 0.755, 0.70];   // whitewash: what the painted houses' colours are laid over
-  def('stucco', 'white', 0.92, 0, { scan: 'plaster', um: 3, mean: LIME, macro: 0.8, ns: 0, sn: 0.6, wear: 0.10, dirt: 0.15 });
-  def('aged', 'white', 0.93, 0, { scan: 'plaster', um: 3, mean: [0.75, 0.72, 0.66], macro: 1, ns: 0, sn: 0.6, wear: 0.27, dirt: 0.26 });
-  def('facade', 'facade', 0.9, 0, { scan: 'plaster', um: 3.2, macro: 0.8, ns: 0.5, sn: 1.6, wear: 0.12, dirt: 0.18 });
+  def('stucco', 'white', 0.92, 0, { scan: 'plaster', um: 3, mean: LIME, macro: 1.1, ns: 0, sn: 0.75, wear: 0.13, dirt: 0.34 });
+  def('aged', 'white', 0.93, 0, { scan: 'plaster', um: 3, mean: [0.75, 0.72, 0.66], macro: 1.2, ns: 0, sn: 0.8, wear: 0.27, dirt: 0.42 });
+  def('facade', 'facade', 0.9, 0, { scan: 'plaster', um: 3.2, macro: 0.8, ns: 0.5, sn: 1.6, wear: 0.13, dirt: 0.32 });
   def('stone', 'white', 0.8, 0, { scan: 'ashlar', um: 1.5, mean: [0.57, 0.525, 0.44], macro: 0.6, ns: 0, sn: 1.5, dirt: 0.3 });
   def('rubble', 'white', 0.95, 0, { scan: 'rubble', um: 2.2, mean: [0.43, 0.385, 0.315], macro: 1, ns: 0, sn: 1.2, dirt: 0.3 });
   def('paving', 'white', 0.62, 0, { scan: 'slabs', um: 3, mean: [0.44, 0.405, 0.345], macro: 0.9, ns: 0, sn: 3, dirt: 0.16 });
@@ -563,7 +564,14 @@
           '      #endif',
           '    }',
           '    float tSk = tNoise(vec2(tAl * 2.3, vWP.y * 0.13 + 5.0)) * 0.6 + tNoise(vec2(tAl * 7.1, vWP.y * 0.21)) * 0.4;',
-          '    tC *= 1.0 - tVert * vD2.w * 0.5 * smoothstep(0.52, 0.82, tSk);',
+          '    tC *= 1.0 - tVert * (0.05 + vD2.w * 0.5) * smoothstep(0.52, 0.82, tSk);',
+          '    #ifdef TOWN_NORMALS',   // where the plaster has come off the stones show, a finger's breadth deeper: a lit lip below, a shaded one above
+          '    float tFk = tNoise(tWp * 0.27 + 31.0) * 0.5 + tNoise(tWp * 1.1 + 7.0) * 0.3 + tNoise(tWp * 4.7 + 3.0) * 0.14 + tNoise(tWp * 17.0) * 0.06 - 0.862 + 0.6 * vD2.w, tFw = max(0.004, fwidth(tFk));',
+          '    if (tVert > 0.8 && tFk > -0.03) {',
+          '      vec3 tFr = textureGrad(uSA, vec3(tUv * 1.5, SCAN_rubble), tDx * 1.5, tDy * 1.5).rgb * vec3(' + SC.gain('rubble', 0.40, 0.355, 0.29).map(f4).join(', ') + '); float tFi = smoothstep(-tFw, tFw, tFk), tFe = smoothstep(0.028, 0.0, abs(tFk));',
+          '      vec3 tFn = textureGrad(uSB, vec3(tUv * 1.5, SCAN_rubble), tDx * 1.5, tDy * 1.5).xyz; tC = mix(tC * (1.0 - 0.10 * tFe), tFr * (1.0 - 0.45 * tFe), tFi); tTint = mix(tTint, vec3(0.93, 0.92, 0.90), tFi); tNt = mix(tNt, (tFn.xy * 2.0 - 1.0) * 1.1, tFi); tRough = mix(tRough, 0.95, tFi);',
+          '    }',
+          '    #endif',
           '  }',
           low ? ROAD_LOW : ROAD,
           '  tTx.rgb *= mix(tC, vec3(1.0), tGl);',
@@ -590,7 +598,7 @@
         ].join('\n'))
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += tGw;');
     };
-    town.customProgramCacheKey = function () { return 'town7' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
+    town.customProgramCacheKey = function () { return 'town8' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
     return town;
     }
     // the town's shadows: a depth material that cuts out what the town shader cuts out (railings)

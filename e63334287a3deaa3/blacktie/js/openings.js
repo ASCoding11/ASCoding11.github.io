@@ -25,6 +25,7 @@
 (function () {
   'use strict';
   var T = THREE, O = RP.Open = {};
+  var SELLS = ['bottles', 'plates', 'fruit', 'clothes', 'books', 'bread', 'fish', 'ices', 'tables', 'clocks', 'sandals', 'papers'];   // (their numbers are in oGoods and oShop)
   var KIND = O.KIND = { window: 0, french: 1, door: 2, shop: 3, loggia: 4, grille: 5, gate: 6, blind: 7, lead: 8, open: 9 };
   var DEEP = [0.2, 0.2, 0.3, 0.24, 1.5, 0.2, 0.22, 0.07, 0.4, 1.7];
   O.U = { uSunW: { value: null }, uLit: { value: 0 }, uTrim: { value: 0 } };   // uLit: how many rooms are lit, 0 by day to 1 at dusk (R.ATMOS)
@@ -41,7 +42,7 @@
     var nx = F.nx * F.c + F.nz * F.s, nz = -F.nx * F.s + F.nz * F.c;
     if (kd === 2 || kd === 3 || kd === 6 || kd === 9 || kd === 1) O.doors.push([p.x, p.y, p.z, w / 2]);   // (nothing is put down in front of these)
     l.f.push(p.x, p.y, p.z, Math.atan2(nx, nz), w, o.round ? w : h, o.deep || DEEP[kd], o.round ? -1 : o.rise || 0);
-    l.b.push(kd, shut, (o.edge || 0) + (o.sill === false || o.round || kd === 9 ? 8 : 0), Math.round((o.leaf || w / 2) * 100), enc(c.r), enc(c.g), enc(c.b), 0, enc(wl.r), enc(wl.g), enc(wl.b), 0);
+    l.b.push(kd, shut, (o.edge || 0) + (o.sill === false || o.round || kd === 9 ? 8 : 0), kd === 3 ? SELLS.indexOf(o.sells) + 1 : Math.round((o.leaf || w / 2) * 100), enc(c.r), enc(c.g), enc(c.b), 0, enc(wl.r), enc(wl.g), enc(wl.b), 0);
   };
   // the meshes of a list: { open, trim }, and the arrays they read
   O.mesh = function (l) {
@@ -176,9 +177,11 @@
       '  return c * l;',
       '}',
       // goods on a shelf: x along, y up from the shelf (metres), sd a seed; what stands there and how much of it covers.
-      // The shop sells, by its own number: lemon liqueur and wine · painted plates · fruit · clothes · books
+      // The shop sells: 0 lemon liqueur and wine, 1 painted plates, 2 fruit, 3 clothes, 4 books, 5 bread and cakes, 6 fish on
+      // ice, 7 ices, 8 tables behind half a curtain (oShop), 9 clocks, 10 sandals, 11 papers. A shop without a sign takes one of the first five
+      'float oTrade() { return vK.w > 0.5 ? floor(vK.w - 0.5) : floor(oh(31.0) * 5.0); }',
       'vec4 oGoods(vec2 p, float sd, bool big) {',
-      '  float k = floor(oh(31.0) * 5.0), px = 0.004 + oPx.x; vec2 c, i, f; float a, b, d; vec3 u;',
+      '  float k = oTrade(), px = 0.004 + oPx.x; vec2 c, i, f; float a, b, d; vec3 u;',
       '  if (k < 0.5) {',
       '    c = vec2(0.105, 1.0); i = vec2(floor(p.x / c.x), sd); a = oh2(i); b = oh2(i + 5.0); f = vec2((fract(p.x / c.x) - 0.5) * c.x, p.y); if (a < 0.10) return vec4(0.0);',
       '    float h = 0.17 + 0.05 * b, w = mix(0.036, 0.012, smoothstep(h, h + 0.06, f.y)); d = min(w - abs(f.x), h + 0.13 - f.y);',
@@ -202,18 +205,56 @@
       '    float y = f.y / h, w = y > 0.86 ? 0.045 : y > 0.80 ? mix(0.20, 0.06, (y - 0.80) / 0.06) : y > 0.56 ? mix(0.12, 0.20, (y - 0.56) / 0.24) : mix(0.24, 0.12, max(0.0, y - 0.05) / 0.51); if (y > 0.86) u = vec3(0.50, 0.38, 0.28); if (y > 0.995 || a < 0.12) return vec4(0.0);',
       '    if (y < 0.05) { w = 0.012; u = vec3(0.05); } return vec4(u * (0.66 + 0.30 * cos(f.x / w * 1.3) + 0.16 * sin(f.x * 95.0 + 3.0 * b) * step(y, 0.56)), cv(w - abs(f.x), px));',
       '  }',
+      '  if (k > 10.5) {',
+      '    vec2 g = vec2(0.235, 0.315); if (p.y > (big ? 1.25 : 0.31)) return vec4(0.0); i = floor(p / g) + vec2(0.0, sd * 7.0); f = fract(p / g); a = oh2(i); b = oh2(i + 5.0); d = min(0.47 - abs(f.x - 0.5), 0.47 - abs(f.y - 0.5)) * 0.25;',
+      '    u = 0.34 + 0.30 * cos(6.283 * (a + vec3(0.0, 0.22, 0.44))); u = mix(u, vec3(0.70, 0.68, 0.62), step(0.6, b)); if (f.y < 0.70) u = mix(u, vec3(0.10, 0.12, 0.16) + 0.5 * vec3(b, a, 1.0 - b), smoothstep(0.30, 0.22, length((f - vec2(0.5, 0.34 + 0.1 * a)) * vec2(1.0, 0.8)))); if (abs(f.y - 0.84) < 0.055 && abs(f.x - 0.5) < 0.36) u = b > 0.6 ? vec3(0.55, 0.05, 0.03) : vec3(0.72);',
+      '    return vec4(u * 0.85, cv(d, px));',
+      '  }',
+      '  if (k > 9.5) {',
+      '    float tr = floor(p.y / 0.24), s = 0.34; if (tr > (big ? 2.0 : 0.0)) return vec4(0.0); f = vec2((fract(p.x / s) - 0.5) * s, mod(p.y, 0.24)); i = vec2(floor(p.x / s), sd + tr * 3.0); a = oh2(i); if (big && tr > 0.0 && f.y < 0.012) return vec4(0.30, 0.20, 0.11, 1.0);',
+      '    u = a < 0.4 ? vec3(0.40, 0.21, 0.09) : a < 0.6 ? vec3(0.58, 0.42, 0.13) : a < 0.8 ? vec3(0.46, 0.07, 0.04) : vec3(0.05, 0.32, 0.35); d = min(0.125 - abs(f.x), min(f.y - 0.012, 0.034 + 0.030 * smoothstep(-0.10, 0.12, f.x) - f.y)); vec2 e = f - vec2(-0.045, 0.035); float st = f.y > 0.03 ? 0.010 - abs(length(e * vec2(1.0, 1.1)) - 0.058) : -1.0; e = f - vec2(0.07, 0.05); if (f.y > 0.05) st = max(st, 0.010 - abs(length(e * vec2(1.0, 0.85)) - 0.046));',
+      '    return vec4(d > st ? u * 0.75 : u * 1.2, cv(max(d, st), px));',
+      '  }',
+      '  if (k > 8.5) {',
+      '    float s = big ? 0.36 : 0.23, tr = big ? floor(p.y / 0.42) : 0.0; if (tr > 2.0) return vec4(0.0); f = vec2((fract(p.x / s) - 0.5) * s, p.y - tr * 0.42); i = vec2(floor(p.x / s), sd + tr * 3.0); a = oh2(i); b = oh2(i + 5.0); if (big && tr > 0.0 && f.y < 0.012) return vec4(0.30, 0.20, 0.11, 1.0);',
+      '    float r = s * (0.30 + 0.12 * a); f.y -= r + 0.03; float l = length(f) / r, t = atan(f.x, f.y), n = a * 6.283, m = b * 6.283; d = b < 0.45 ? min(r * 1.06 - abs(f.x), r * 1.12 - abs(f.y)) : r - length(f);',
+      '    u = l > 0.84 ? (a < 0.5 ? vec3(0.17, 0.085, 0.04) : vec3(0.52, 0.36, 0.11)) : vec3(0.72, 0.70, 0.62) * (1.0 - 0.85 * max(step(0.70, l) * step(abs(fract(t * 1.9099 + 0.5) - 0.5), 0.10), max(step(l, 0.46) * step(abs(sin(t - n)) * l, 0.05) * step(0.0, cos(t - n)), step(l, 0.70) * step(abs(sin(t - m)) * l, 0.034) * step(0.0, cos(t - m))))); return vec4(u, cv(d, px));',
+      '  }',
+      '  if (k > 6.5 && big) {',   // ices: steel tubs, a swirled heap in each
+      '    float s = 0.25; i = vec2(floor(p.x / s), sd); a = oh2(i); b = oh2(i + 5.0); f = vec2((fract(p.x / s) - 0.5) * s, p.y - 0.12); if (f.y < 0.0) return vec4(vec3(0.44, 0.45, 0.46) * (0.6 + 0.5 * step(abs(f.x), s * 0.47)) * (0.8 + 0.4 * step(-0.012, f.y)), 1.0);',
+      '    u = a < 0.2 ? vec3(0.80, 0.68, 0.24) : a < 0.36 ? vec3(0.40, 0.48, 0.20) : a < 0.54 ? vec3(0.74, 0.27, 0.27) : a < 0.68 ? vec3(0.15, 0.075, 0.04) : a < 0.86 ? vec3(0.78, 0.74, 0.64) : vec3(0.78, 0.40, 0.10); float h = 0.12 + 0.06 * b; d = h * sqrt(max(0.0, 1.0 - pow(f.x / (s * 0.47), 2.0))) - f.y;',
+      '    return vec4(u * (0.80 + 0.22 * sin(f.y * 130.0 + f.x * 60.0 * (b - 0.5))), cv(d, px));',
+      '  }',
+      '  if (k > 5.5 && k < 6.5 && big) {',   // fish, side by side on crushed ice
+      '    vec2 g = vec2((p.x + p.y * 0.5) / 0.135, p.y / 0.26); i = floor(g); f = fract(g) - 0.5; a = oh2(i + sd); b = oh2(i + 9.0); u = vec3(0.60, 0.66, 0.70) * (0.72 + 0.4 * oh2(floor(p / 0.014)));',
+      '    d = 0.36 * (1.0 - pow(abs(f.y + 0.04) / 0.40, 2.0)) - abs(f.x); if (f.y < -0.34) d = (-f.y - 0.30) * 1.6 - abs(f.x); if (d > 0.0 && abs(f.y) < 0.47 && a > 0.06) { u = a < 0.5 ? mix(vec3(0.62, 0.66, 0.70), vec3(0.09, 0.14, 0.21), smoothstep(-0.12, 0.22, f.x)) : a < 0.75 ? mix(vec3(0.74, 0.46, 0.38), vec3(0.60, 0.14, 0.08), smoothstep(-0.2, 0.2, f.x)) : mix(vec3(0.62, 0.58, 0.48), vec3(0.22, 0.20, 0.14), smoothstep(-0.2, 0.2, f.x)); u *= 1.0 - 0.8 * step(length((f - vec2(0.06, 0.27)) * vec2(1.0, 1.8)), 0.075); }',
+      '    return vec4(u, cv(0.50 + 0.012 * sin(p.x * 23.0) - p.y, px));',
+      '  }',
+      '  if (k > 4.5 && k < 5.5) {',   // bread and cakes on trays, one above the other
+      '    float h = big ? 0.30 : 0.50, tr = floor(p.y / h), y = p.y - tr * h; if (tr > (big ? 2.0 : 0.0)) return vec4(0.0); if (y < 0.016) return vec4(0.40, 0.38, 0.34, 1.0); i = vec2(floor(p.x / 0.52), sd + tr * 3.0); a = oh2(i); float s = a < 0.35 ? 0.085 : a < 0.7 ? 0.125 : 0.24;',
+      '    b = oh2(vec2(floor(p.x / s), i.y + 1.0)); f = vec2((fract(p.x / s) - 0.5) * s, y - 0.016); float t = s * (a < 0.7 ? 0.52 : 0.42) * (0.85 + 0.3 * b); d = s * 0.47 * sqrt(max(0.0, 1.0 - pow(min(f.y / t, 1.0), 2.0))) - abs(f.x); if (f.y > t) d = t - f.y;',
+      '    u = a < 0.35 ? vec3(0.60, 0.33, 0.11) : a < 0.7 ? mix(vec3(0.60, 0.36, 0.13), vec3(0.76, 0.71, 0.58), step(0.45 + 0.1 * sin(f.x * 90.0), f.y / t)) : vec3(0.47, 0.26, 0.10) * (1.0 - 0.35 * step(abs(fract(f.x / 0.055 + f.y * 6.0) - 0.5), 0.10)); return vec4(u * (0.55 + 0.6 * clamp(f.y / t, 0.0, 1.0)), cv(d, px));',
+      '  }',
+      '  if (k > 5.5) {',   // (on the shelves behind the fish and the ices: tins and jars)
+      '    i = vec2(floor(p.x / 0.095), sd); a = oh2(i); b = oh2(i + 5.0); f = vec2((fract(p.x / 0.095) - 0.5) * 0.095, p.y); if (oh2(vec2(floor(p.x / 0.76), sd)) < 0.3) return vec4(0.0); u = a < 0.4 ? vec3(0.62, 0.60, 0.54) : a < 0.7 ? vec3(0.08, 0.20, 0.36) : vec3(0.66, 0.44, 0.08); return vec4(u * (0.6 + 0.5 * cos(f.x * 30.0)), cv(min(0.041 - abs(f.x), 0.10 + 0.09 * b - f.y), px));',
+      '  }',
       '  float s = 0.05; i = vec2(floor(p.x / s), sd); a = oh2(i); b = oh2(i + 5.0); f = vec2((fract(p.x / s) - 0.5) * s, p.y); if (oh2(vec2(floor(p.x / 0.6), sd + 2.0)) < 0.22) return vec4(0.0);',
       '  d = min(s * 0.47 - abs(f.x), 0.19 + 0.09 * b - f.y); u = 0.30 + 0.26 * cos(6.283 * (a * 0.8 + vec3(0.0, 0.10, 0.22))); u = mix(u, vec3(0.62, 0.56, 0.44), step(0.7, b)); return vec4(u * (0.7 + 0.4 * cos(f.x / s * 2.4)) * (1.0 - 0.4 * step(abs(f.y - 0.15), 0.006)), cv(d, px));',
       '}',
       'vec3 oShop(vec2 q, vec3 d, vec3 day) {',
-      '  float D = 2.7, x1 = oHw + 0.35, y1 = max(2.9, oH + 0.15), k = floor(oh(31.0) * 5.0), sh = k > 2.5 && k < 3.5 ? 0.30 : 0.60; vec3 lamp = vec3(0.66, 0.51, 0.34) * (0.34 + 1.0 * uLit), c; vec4 g;',
+      '  float D = 2.7, x1 = oHw + 0.35, y1 = max(2.9, oH + 0.15), k = oTrade(), sh = k > 2.5 && k < 3.5 ? 0.30 : 0.60; bool tb = k > 7.5 && k < 8.5; vec3 lamp = vec3(0.66, 0.51, 0.34) * (0.34 + 1.0 * uLit), c; vec4 g;',
       '  vec2 w = q + d.xy * (0.40 / max(-d.z, 0.02)); float in1 = step(abs(w.x), x1);',   // the display behind the glass
       '  vec3 near = lamp * 1.15 + day * 0.30 + oSunL * (oSunIn(w, 0.64) * max(oSd.z, 0.0) * oShade);',
+      '  if (tb) {',   // a trattoria: half a curtain on a brass rail, the laid tables over and behind it
+      '    vec2 e = q + d.xy * (0.05 / max(-d.z, 0.02)); if (e.y < 1.19) { vec3 l = lamp * 0.34 + day * 0.34 + oSunL * (oSunIn(e, 0.14) * max(oSd.z, 0.0) * oShade); if (e.y > 1.165) return vec3(0.52, 0.35, 0.11) * (l + 0.1); return mix(vec3(0.74, 0.70, 0.60), oh(33.0) < 0.5 ? vec3(0.55, 0.12, 0.08) : vec3(0.16, 0.27, 0.38), step(abs(e.y - 0.62), 0.022) + step(abs(e.y - 0.56), 0.008)) * (0.80 + 0.20 * sin(e.x * 44.0 + 2.0 * sin(e.x * 5.0))) * l; }',
+      '    for (float z = 1.0; z < 3.0; z += 1.3) { vec2 v = q + d.xy * (z / max(-d.z, 0.02)); float u = abs(fract(v.x / 1.7 + 0.31 * z) - 0.5) * 1.7; if (abs(v.x) > x1 + 0.6) continue; if (v.y < 0.78 && u < 0.46) return vec3(0.70, 0.67, 0.60) * (lamp * 1.2 + day * 0.05) * (0.8 + 0.2 * sin(v.x * 30.0) * step(v.y, 0.74)); if (v.y < 1.08 && u < 0.035 && v.y >= 0.78) return vec3(0.09, 0.15, 0.06) * (lamp + 0.03); if (v.y < 0.98 && u > 0.56 && u < 0.62) return vec3(0.22, 0.12, 0.06) * lamp; }',
+      '    D = 4.4;',
+      '  } else {',
       '  if (w.y < sh && in1 > 0.5) { float t = (sh - q.y) / min(d.y, -1e-4); vec3 top = vec3(q + d.xy * t, -d.z * t); return d.y < 0.0 && t > 0.0 && top.z < 0.40 ? vec3(0.46, 0.38, 0.28) * near * 0.8 : vec3(0.36, 0.27, 0.18) * (lamp * 0.3 + day * 0.16); }',
-      '  if (in1 > 0.5) { g = oGoods(vec2(w.x, w.y - sh), 3.0, true); if (g.a > 0.5) return g.rgb * near; }',
+      '  if (in1 > 0.5) { g = oGoods(vec2(w.x, w.y - sh), 3.0, true); if (g.a > 0.5) return g.rgb * near; } }',
       '  float tz = D / max(-d.z, 0.02), tx = ((d.x > 0.0 ? x1 : -x1) - q.x) / (abs(d.x) < 1e-4 ? 1e-4 : d.x), ty = ((d.y > 0.0 ? y1 : 0.0) - q.y) / (abs(d.y) < 1e-4 ? 1e-4 : d.y), t = min(tz, min(tx, ty)); vec3 h = vec3(q + d.xy * t, -d.z * t);',
       '  if (ty < min(tx, tz)) { if (d.y > 0.0) { vec2 o = vec2(abs(h.x) - x1 * 0.45, h.z - 1.4); return vec3(0.60, 0.56, 0.48) * lamp * 0.7 + vec3(2.2, 1.7, 1.0) * (0.5 + uLit) * smoothstep(0.11, 0.08, length(o)); } c = mix(vec3(0.34, 0.29, 0.23), vec3(0.20, 0.17, 0.14), mod(floor(h.x / 0.3) + floor(h.z / 0.3), 2.0)); }',
-      '  else { float a = tz < tx ? h.x : h.z, y = h.y - 0.35, r = floor(y / 0.44); c = vec3(0.50, 0.42, 0.31); if (y > 0.0 && h.y < 2.4) { float f = y - r * 0.44; g = oGoods(vec2(a, f), r * 3.0 + (tz < tx ? 11.0 : 17.0), false); c = f > 0.41 ? vec3(0.30, 0.19, 0.10) : mix(c * 0.42 * (0.7 + 0.3 * smoothstep(0.0, 0.3, 0.44 - f)), g.rgb, g.a); } }',
+      '  else { float a = tz < tx ? h.x : h.z, y = h.y - 0.35, r = floor(y / 0.44); c = vec3(0.50, 0.42, 0.31); if (tb) { c = h.y < 1.0 ? vec3(0.20, 0.11, 0.06) : vec3(0.60, 0.47, 0.30); vec2 e = vec2(fract(a / 1.1) - 0.5, h.y - 1.65); if (max(abs(e.x) * 1.1 - 0.30, abs(e.y) - 0.22) < 0.0) c = max(abs(e.x) * 1.1 - 0.26, abs(e.y) - 0.18) < 0.0 ? mix(vec3(0.10, 0.24, 0.33), vec3(0.50, 0.44, 0.30), step(e.y, -0.03)) : vec3(0.16, 0.09, 0.04); } else if (y > 0.0 && h.y < 2.4) { float f = y - r * 0.44; g = oGoods(vec2(a, f), r * 3.0 + (tz < tx ? 11.0 : 17.0), false); c = f > 0.41 ? vec3(0.30, 0.19, 0.10) : mix(c * 0.42 * (0.7 + 0.3 * smoothstep(0.0, 0.3, 0.44 - f)), g.rgb, g.a); } }',
       '  vec3 b = h - vec3(0.0, 2.6, 1.2); return c * (lamp * (0.40 + 1.0 / (1.0 + dot(b, b) * 0.5)) + day * 0.10 / (1.0 + h.z * h.z));',
       '}',
       // glass at q, z deep: what it mirrors over what is behind it. id: which pane; up: how high the foot is above the floor
@@ -373,7 +414,7 @@
         .replace('#include <normal_fragment_maps>', 'normal = normalize(mat3(viewMatrix) * oWorld(oNm));')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += oEm;').replace('#include <lights_fragment_end>', LIT);
     };
-    m.customProgramCacheKey = function () { return 'open4' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'open5' + (low ? 'L' : ''); };
     if (!O.U.uTrim.value) return;
     // (the leaf's and the outline's functions are cut out of the same code)
     var need = ['struct OS', 'float oh(float', 'float oh2(', 'float cv(', 'float ln(', 'float pl(', 'float oOut('].map(function (k) { var i = code.indexOf(k); return code.slice(i, code.indexOf('\n', i)); }).join('\n');

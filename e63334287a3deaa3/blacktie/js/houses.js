@@ -266,7 +266,7 @@
       if (shop) {
         var sw = Math.min(2.7, sp - 0.55), si = (typeof o.shop === 'number' ? o.shop : Math.floor(M.hash2(H.x * 1.7, H.z * 0.9) * 16)) + b, sh = Math.min(2.65, gh - (second ? 0.2 : 0.65)), uv = RP.MapTex.signUV(si), ar = hh(H, 44) < 0.4 ? 0.36 : 0, bw = Math.min(sw, 2.3) / 2;
         if (sw < 1.2 || !room(F, u, sw / 2, 0.4, y0 + 0.5, y0 + 2)) return;
-        put('shop', u, y0, sw, sh, { rise: ar, edge: 3, col: hb(b, 0, 9) < 0.5 ? S.door : S.col });
+        put('shop', u, y0, sw, sh, { sells: RP.MapTex.SELLS[si % 16], rise: ar, edge: 3, col: hb(b, 0, 9) < 0.5 ? S.door : S.col });
         fq('sign', F, u - bw, u + bw, y0 + sh + 0.24, y0 + sh + 0.66, WHITE, 0.07, [uv[0], uv[1], uv[2], uv[1], uv[2], uv[3], uv[0], uv[3]]);
         if (o.awning !== false && hb(b, 0, 10) < 0.7) K.awning(F, u, y0 + sh - 0.05, sw + 0.3, 1.25, si % 4);
         return;
@@ -446,8 +446,13 @@
   K.lineOver = function (x, z, y, dir, len) { K.LINES.push([x, z, y, dir, len]); };
   K.raiseLines = function () {
     K.LINES.forEach(function (q) {
-      var c = Math.cos(q[3]), s = Math.sin(q[3]), e = [-1, 1].map(function (sd) { var h = W.ray(q[0], q[2], q[1], c * sd, 0, -s * sd, 7); return h && h.box && h.box.kind === 'house' ? h.t : 0; }); if (!e[0] || !e[1]) return;
-      var o = (e[1] - e[0]) / 2, F = faceFrame(q[0] + c * o, q[1] - s * o, c, s, 0, 0, 0, 1); F.fyaw = q[3]; cloths(F, 0, q[2], Math.min(q[4], e[0] + e[1] - 1.2), 0, e[0] + e[1]);
+      var c = Math.cos(q[3]), s = Math.sin(q[3]), e, i, x, z, y;
+      for (i = 0; i < 27; i++) {   // along the street, then lower
+        var v = Math.ceil((i % 9) / 2) * (i % 2 ? 1.6 : -1.6); x = q[0] + s * v; z = q[1] + c * v; y = q[2] - Math.floor(i / 9) * 1.4;
+        e = [-1, 1].map(function (sd) { var h = W.ray(x, y, z, c * sd, 0, -s * sd, 7); return h && h.box && h.box.kind === 'house' ? h.t : 0; }); if (e[0] && e[1]) break;
+      }
+      if (!e[0] || !e[1]) return;
+      var o = (e[1] - e[0]) / 2, F = faceFrame(x + c * o, z - s * o, c, s, 0, 0, 0, 1); F.fyaw = q[3]; cloths(F, 0, y, Math.min(q[4], e[0] + e[1] - 1.2), 0, e[0] + e[1]);
     });
     K.LINES = [];
   };

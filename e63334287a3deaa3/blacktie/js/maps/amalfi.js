@@ -420,7 +420,7 @@
     // beach umbrellas and loungers in rows (Marina Grande), a lifeguard chair, boats pulled up on the sand
     for (var r = 0; r < 3; r++) for (i = 0; i < 9; i++) {
       var x = -38 + i * 4.2 + (r % 2) * 2, z = 26.5 + r * 3.6, ty = W.terrainH(x, z);
-      if (ty < 0.25 || (Math.abs(x + 15) < 2 && r === 0) || (Math.abs(x + 2) < 2 && r === 0)) continue;
+      if (ty < 0.25 || (Math.abs(x + 15) < 2 && r === 0) || (Math.abs(x + 2) < 2 && r === 0) || (r && Math.abs(x + 23) < 4.6)) continue;   // (the steps down; the boats hauled up)
       K.umbrella(x, z, ty, r === 1 ? 3 : 2, { r: 2.5 });
       K.lounger(x + 1, z + 0.6, W.terrainH(x + 1, z + 0.6), 0.1, r === 1 ? '#f1d98a' : '#f4f0e8'); K.lounger(x - 0.9, z + 0.6, W.terrainH(x - 0.9, z + 0.6), -0.08, r === 1 ? '#f1d98a' : '#f4f0e8');
     }
@@ -433,11 +433,14 @@
       // sea wall along the outer side (cover)
       var sx = Math.cos(yaw), sz = -Math.sin(yaw);
       B.box('rubble', (a[0] + b[0]) / 2 + sx * 3.2, 2.2, (a[1] + b[1]) / 2 + sz * 3.2, 0.8, 1.2, L + 3.5, yaw, { col: C('#b9af9e'), collide: 'stone', cover: true, kind: 'wall', uvs: 2, cls: 'shell', topMat: 'stone' });
-      // concrete blocks against the waves, bollards and nets along the inner edge
-      for (k = 0; k < L / 3; k++) {
-        var t = k / (L / 3);
-        B.box('concrete', a[0] + (b[0] - a[0]) * t + sx * 5.3, -1.5, a[1] + (b[1] - a[1]) * t + sz * 5.3, 2.2, 3.2, 2.2, yaw + k, { col: Cv('#cbc5b9', 0.9 + M.hash2(k, i) * 0.2), ao: 0.3, cls: 'shell', uvs: 2 });
-      }
+      // boulders tipped against the waves, bollards and nets along the inner edge
+      var t, rk = M.rng(8100 + i), ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L;
+      for (k = -1.6; k < L + 1.6; k += 1.15) [[4.1, 0.9, 1.0], [5.7, 0.1, 1.2], [7.6, -0.9, 1.3]].forEach(function (q, j) {
+        var s = q[2] * (0.75 + rk() * 0.5), v = k + (j % 2) * 0.6 + (rk() - 0.5) * 0.8, o = q[0] + (rk() - 0.5) * 0.9, d = rk();
+        var bx = a[0] + ux * v + sx * o, bz = a[1] + uz * v + sz * o, clear = mole.every(function (m, n) { return !n || K.segDist(bx, bz, mole[n - 1][0], mole[n - 1][1], m[0], m[1]) > 3.2 + s * 0.7; });
+        if ((j && d > 0.86) || !clear) return; RP.Rocks.stone(bx, q[1] + (d - 0.5) * 0.7, bz, s, rk);
+      });
+      W.addBox({ x: (a[0] + b[0]) / 2 + sx * 5.6, z: (a[1] + b[1]) / 2 + sz * 5.6, y0: -5, y1: 0.9, hx: 2, hz: L / 2 + 1.7, yaw: yaw, mat: 'stone', kind: 'rocks' });
       for (k = 1; k < L / 9; k++) { t = k / (L / 9); K.bollard(a[0] + (b[0] - a[0]) * t - sx * 2.9, a[1] + (b[1] - a[1]) * t - sz * 2.9, 2.2, 'iron'); }
       K.nets(a[0] + (b[0] - a[0]) * 0.4 - sx * 1.4, a[1] + (b[1] - a[1]) * 0.4 - sz * 1.4, 2.2, i % 2 ? '#4f7d6a' : '#a8683a');
     }
@@ -844,7 +847,7 @@
     K.house(fx - 2, fz - 3, 11, 8, 0.1, { floors: 2, wall: '#efd9a0', shutter: '#3e6b52', roof: 'tile', base: fy, balc: 0, laundry: 1 });
     K.house(fx + 8, fz + 2, 5, 5, 0.1 + Math.PI / 2, { floors: 1, wall: '#ede2c6', roof: 'vault', base: fy, plain: true, noPlinth: true });
     K.crate(fx - 6.7, fz + 2.6, 0.12, 1, null, fy); K.crate(fx - 5.5, fz + 2.9, 0.5, 0.8, null, fy); K.box(fx - 2, fz + 4.4, fy, 0.3, '#e9c93a', 3); K.box(fx - 1.2, fz + 4.6, fy, 0.7, '#e9c93a', 2);
-    K.car(fx + 3, fz + 6.5, 1.3, '#7d8a5a', 'van', fy); K.tree('olive', fx - 9, fz + 7); K.tree('cypress', fx + 10, fz - 6);
+    K.car(fx + 3, fz + 6.5, 1.3, '#6f7558', 'van', fy); K.tree('olive', fx - 9, fz + 7); K.tree('cypress', fx + 10, fz - 6);
     K.pergola(fx + 1, fz + 3.2, 7, 3.2, fy, 0.1, { h: 2.4, lemons: true, noCol: true });
     // pergolas on the terrace treads: wherever a flat strip is wide enough
     for (var z = 8; z > -200; z -= 9) for (var x = 566; x < 800; x += 12 + rnd() * 6) {
@@ -909,7 +912,7 @@
     K.stair(1400, -15.9, yS, 1400, -9.2, yB, 6, { base: yB - 1, sideMat: 'rubble' });
     K.balustrade(1376.4, -16.2, 1396.9, -16.2, yS); K.balustrade(1403.1, -16.2, 1431.6, -16.2, yS);
     // the storerooms of the fishing boats under the square, their yard paved up to the promenade
-    var sF = K.faceFrame(1404, -15.2, 1, 0, 0, 0, 0, 1), sW = C('#d9cfbd'), door = ['#5f7f8c', '#7a8f7c', '#8a6a4a', '#5f7f8c', '#a3b1ad'];
+    var sF = K.faceFrame(1404, -15.2, 1, 0, 0, 0, 0, 1), sW = C('#d9cfbd').clone(), door = ['#5f7f8c', '#7a8f7c', '#8a6a4a', '#5f7f8c', '#a3b1ad'];
     B.box('paving', 1404, yB - 0.2, -12.3, 56, 0.2, 6.6, 0, { col: C('#cfc7b8'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor' }); sF.fyaw = 0; sW.r *= 0.42; sW.g *= 0.375; sW.b *= 0.31;
     for (i = 0; i < 13; i++) { var su = i < 5 ? -25.6 + i * 3.9 : 1.6 + (i - 5) * 3.75; RP.Open.add(sF, su, yB, 2.3, 2.95, i % 5 === 3 ? 'open' : 'gate', { rise: 1.1, edge: 3, deep: i % 5 === 3 ? 2.6 : 0.4, col: C(door[i % 5]), wall: sW }); }
     // the church (landmarks.js), its bell tower on the west side of the square
@@ -1054,7 +1057,7 @@
       var grove = terrAt(px, pz) > 0.3 && h > 9, drift = M.noise2(px * 0.031 + 5, pz * 0.031) * 0.7 + M.noise2(px * 0.11, pz * 0.11 + 8) * 0.3;
       var bush = grove || o[5] ? 0 : o[3] * M.smooth((drift - 0.28) / 0.34) * (n.y > 0.78 ? 0.95 : n.y > 0.55 ? 0.8 : n.y > 0.42 ? 0.42 : 0.15);
       if (a < bush) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 1.7) || K.onFloor(px, pz, 0.8)) continue; K.shrub(px, pz, h, r, 0.72 + drift * 0.55); }
-      else if (b < (grove ? 0.62 : o[5] ? 0 : 0.14 + 0.5 * o[3]) && n.y > 0.5) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 0.7) || K.onFloor(px, pz, 0.2)) continue; tuft(px, pz, h, 1); }
+      else if (b < (grove ? 0.62 : o[5] ? 0 : 0.14 + 0.5 * o[3]) && n.y > 0.5) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 0.7) || K.onFloor(px, pz, 0.2)) continue; if (o[4] > 0.35) { if (r() < 0.35) FL.plant('grass', px, h - 0.02, pz, r() * 6.28, 0.45 + r() * 0.3, 0.8, tint(0.3)); } else tuft(px, pz, h, 1); }   // (a dry-stone wall: only a little grass in its joints)
     }
     // the verges of every road: grass against the kerb, oleanders and broom a little further out on the open coast
     LAND.roads.forEach(function (rd) {

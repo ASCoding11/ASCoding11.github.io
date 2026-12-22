@@ -130,14 +130,14 @@
       var ta = i / n, tb = (i + 1) / n, cx = x0 + (x1 - x0) * (ta + tb) / 2, cz = z0 + (z1 - z0) * (ta + tb) / 2, ya = y0 + (y1 - y0) * ta, yb = y0 + (y1 - y0) * tb;
       W.addBox({ x: cx, z: cz, y0: Math.min(ya, yb, W.terrainH(cx, cz)) - (o.deep || 1.6), y1: (ya + yb) / 2 + h, hx: L / n / 2, hz: 0.23, yaw: yaw, mat: 'stone', cover: true, kind: 'parapet' });
     }
-    K.WALLS.push({ a: [x0, z0, y0], b: [x1, z1, y1], h: h, deep: o.deep || 1.6, t: 0.46 });
+    K.RUNS.push({ a: [x0, z0, y0], b: [x1, z1, y1], h: h, deep: o.deep || 1.6, t: 0.46 });
   };
   // the wall that holds the hillside back above a road: a, b two points of the road, (ux, uz) the uphill way, off its
   // middle's distance from the road's line, h how high it stands for people and bullets (its picture follows the slope)
   K.retain = function (a, b, ux, uz, off, h, plain) {   // plain: no gutter at its foot
     var L = Math.hypot(b[0] - a[0], b[1] - a[1]), lo = Math.min(a[2], b[2]) - 0.6, ex = ux * off, ez = uz * off;
     W.addBox({ x: (a[0] + b[0]) / 2 + ex, z: (a[1] + b[1]) / 2 + ez, y0: lo, y1: (a[2] + b[2]) / 2 + h, hx: (L + 0.3) / 2, hz: 0.35, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]) + PI / 2, mat: 'stone', cover: false, kind: 'wall', see: false, deck: false });
-    K.WALLS.push({ a: [a[0] + ex, a[1] + ez, a[2]], b: [b[0] + ex, b[1] + ez, b[2]], h: h, deep: 0.6, t: 0.7, up: [ux, uz], plain: plain });
+    K.RUNS.push({ a: [a[0] + ex, a[1] + ez, a[2]], b: [b[0] + ex, b[1] + ez, b[2]], h: h, deep: 0.6, t: 0.7, up: [ux, uz], plain: plain });
   };
   // pieces that meet become one line of corners
   function chains(S) {
@@ -189,7 +189,7 @@
   K.raiseWalls = function () {
     K.keepDraws(0, function () { K.STRINGS.forEach(string); K.STRINGS = []; K.raiseLines(); });
     K.keepDraws(0, function () {
-      var S = K.WALLS, r = M.rng(77), i, k, m, t, p; K.WALLS = [];
+      var S = K.RUNS, r = M.rng(77), i, k, m, t, p; K.RUNS = [];
       chains(S).forEach(function (c) {
         var P = [], Z = c.P;
         for (i = 0; i < Z.length - 1; i++) { var a = Z[i], b = Z[i + 1]; m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (c.up ? 3 : 5))); for (k = i ? 1 : 0; k <= m; k++) { t = k / m; P.push({ x: a[0] + (b[0] - a[0]) * t, z: a[1] + (b[1] - a[1]) * t, y: a[2] + (b[2] - a[2]) * t }); } }
@@ -433,7 +433,7 @@
       [-1, 1].forEach(function (sd) {
         var ox = sd * (w / 2 + 0.5) * c, oz = -sd * (w / 2 + 0.5) * s, F = frame(cx + ox, cz + oz, 0, 0, sd * c, -sd * s), n = Math.floor(Ln / 1.15);
         W.addBox({ x: cx + ox, z: cz + oz, y0: ym - 1.5, y1: ym + 1.05, hx: 0.25, hz: Ln / 2 + 0.15, yaw: dir, mat: 'stone', cover: true, kind: 'parapet' });
-        K.WALLS.push({ a: [a[0] + ox, a[1] + oz, a[2]], b: [b[0] + ox, b[1] + oz, b[2]], h: 0.95, deep: 0.25, t: 0.46, hang: true });
+        K.RUNS.push({ a: [a[0] + ox, a[1] + oz, a[2]], b: [b[0] + ox, b[1] + oz, b[2]], h: 0.95, deep: 0.25, t: 0.46, hang: true });
         for (i = 0; i < n; i++) fbox('dressed', F, (i + 0.5) / n * Ln - Ln / 2, ym - 1.0, 0.38, 0.46, 0.46, tone[(i + k) % 4], 'detail', -0.04, { uvs: 1.5, ao: 0.2, bottom: true, noTop: true });   // the stones that carry its edge
       });
     }
@@ -559,7 +559,7 @@
           [[-22, 1], [22, -1]].forEach(function (e) { var j = M.clamp(i + e[0], 0, n - 1), t = P[j]; if (!ok(t)) return; var h = put(t, e[1], e[1] > 0 ? 0.74 : 0.42); sign(h[0], h[1], t.y, -t.dx * e[1], -t.dz * e[1], 0); });
         }
         // white posts with a reflector along the hill's side, where no wall stands there and the verge is level
-        if (Math.floor(p.s / 24) !== Math.floor(P[i - 1].s / 24)) { g = put(p, -1, 0.62); var gy = base(g); if (Math.abs(gy - p.y) < 0.35 && !K.WALLS.some(function (w) { return w.up && K.segDist(g[0], g[1], w.a[0], w.a[1], w.b[0], w.b[1]).d < 1.6; }) && !K.MOUTHS.some(function (m) { return Math.hypot(m[0] - g[0], m[1] - g[1]) < 9; })) post(g[0], g[1], gy, p.dx, p.dz); }
+        if (Math.floor(p.s / 24) !== Math.floor(P[i - 1].s / 24)) { g = put(p, -1, 0.62); var gy = base(g); if (Math.abs(gy - p.y) < 0.35 && !K.RUNS.some(function (w) { return w.up && K.segDist(g[0], g[1], w.a[0], w.a[1], w.b[0], w.b[1]).d < 1.6; }) && !K.MOUTHS.some(function (m) { return Math.hypot(m[0] - g[0], m[1] - g[1]) < 9; })) post(g[0], g[1], gy, p.dx, p.dz); }
         if (Math.floor(p.s / 500) > km) { km = Math.floor(p.s / 500); g = put(p, -1, 0.4); stone(g[0], g[1], p.y, p.dx, p.dz, 10 + km % 2); }
         else if (Math.floor(p.s / 210) !== Math.floor(P[i - 1].s / 210) && p.s - last > 30) { var e = r() < 0.5 ? 1 : -1; g = put(p, e, e > 0 ? 0.74 : 0.42); sign(g[0], g[1], p.y, -p.dx * e, -p.dz * e, [4, 1, 5, 4, 1][Math.floor(r() * 5)]); }
       }
