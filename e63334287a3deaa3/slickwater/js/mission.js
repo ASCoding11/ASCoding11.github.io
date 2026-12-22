@@ -20,7 +20,7 @@
      ctx.fail(why)                 fail; the marker comes back at once, no other penalty
      ctx.spawnCar(type, x, z, yaw, opts)   a car removed at cleanup unless the player is in it (null without vehicles)
      ctx.say(who, line)            a short line of dialogue (SW.hud.say, else a toast)
-     ctx.timer(secs, quiet)        { left, total, done, add(s) } counted down by the runner. The HUD shows it in the
+     ctx.timer(secs, quiet)        { left, total, done, held, add(s) } counted down by the runner unless held. The HUD shows it in the
                                    objective plate (SW.mission.clock) unless quiet is true
      ctx.at(x, z, r)               the player (on foot or in a car) is within r of the point
      ctx.inCar(veh)                the player is driving veh;  ctx.speed() the player's speed in m/s
@@ -126,7 +126,7 @@
         const h = SW.hud; if (!h) return;
         if (h.say) h.say(who, line); else if (h.toast) h.toast(who ? who + ': ' + line : line, 4);
       },
-      timer(secs, quiet) { const t = { total: secs, left: secs, done: false, quiet: !!quiet, add(s) { this.left += s; this.total += s; if (this.left > 0) this.done = false; } }; timers.push(t); if (!quiet) M.clock = t; return t; },
+      timer(secs, quiet) { const t = { total: secs, left: secs, done: false, held: false, quiet: !!quiet, add(s) { this.left += s; this.total += s; if (this.left > 0) this.done = false; } }; timers.push(t); if (!quiet) M.clock = t; return t; },
       at(x, z, r) { const p = playerXZ(); return !!p && SW.dist2(p.x, p.z, x, z) <= r * r; },
       inCar(veh) { const p = P(); return !!(veh && p && p.mode === 'car' && p.vehicle === veh); },
       speed: playerSpeed,
@@ -308,7 +308,7 @@
       const def = M.active;
       if (!def) { if (dirty) layout(); checkStarts(dt); return; }
       const ctx = M.ctx; ctx.time += dt;
-      for (let i = 0; i < timers.length; i++) { const t = timers[i]; if (t.done) continue; t.left -= dt; if (t.left <= 0) { t.left = 0; t.done = true; } }
+      for (let i = 0; i < timers.length; i++) { const t = timers[i]; if (t.done || t.held) continue; t.left -= dt; if (t.left <= 0) { t.left = 0; t.done = true; } }
       if (def.step) { try { def.step(dt, ctx); } catch (e) { report(def, e); finish(def, 'fail', SW.T('Something went wrong')); } }
       if (dirty && !M.active) layout();
     },

@@ -12,7 +12,9 @@
  * THREE ARRESTS. The guards have three between them, and every one counts, right or wrong. Take the wrong person and
  * everybody nearby runs (crowd.panic). When a thief is caught, what is on their back goes back on the wall and they are
  * locked in the Security Office, until they pick the lock. The third arrest ends it: with the thief caught for good, or,
- * if it was one of the visitors, with no guard left who may touch anybody.
+ * if it was one of the visitors, with no guard left who may touch anybody. The cell is in the middle of the staff rooms, so
+ * whoever picks the lock has SLIP seconds to walk out: until then, or until they reach the public rooms, being there and
+ * being known is no reason to stop them (hands on a picture, painting and running still are).
  *
  * THE COMPUTER'S GUARDS see SIGHT metres, in front of them, and not through walls or tall furniture. What they mind: hands
  * on a picture, somebody painting or drawing, running, and strangers in the staff rooms. Each minds a little more every
@@ -41,7 +43,7 @@
   'use strict';
   if (window.WP_LOCKED) return;
   var WP = window.WP, T = THREE, MAP = WP.MAP, ART = WP.ART, Fake = WP.Fake, L = window.BackRoomLang, PI = Math.PI;
-  var SKETCH = 1.6, SWAP = 3, RUNS = 45, SIGHT = 9.5, WONDER = 0.4, CHASE = 2.95, OI = 0.5, HURRY = 2.1, HEAT = 15, LOCK = 4, GRAB = 0.55, ARRESTS = 3;
+  var SKETCH = 1.6, SWAP = 3, RUNS = 45, SIGHT = 9.5, WONDER = 0.4, CHASE = 2.95, OI = 0.5, HURRY = 2.1, HEAT = 15, LOCK = 4, GRAB = 0.55, ARRESTS = 3, SLIP = 25;
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function wrap(a) { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; }
@@ -72,6 +74,7 @@
     'A guard is watching you': 'Un guardia te está mirando', 'Run!': '¡Corre!', 'They are looking for you': 'Te están buscando', 'Hidden in the crowd': 'Escondido entre la gente',
     'No running in here': 'Aquí no se corre', 'Staff only': 'Solo personal', 'Hands off the pictures': 'No toques los cuadros', 'No painting in here': 'Aquí no se pinta', 'What are you drawing?': '¿Qué dibujas?', 'Step away from that door': 'Aléjate de esa puerta', 'They know your face': 'Conocen tu cara', 'Get out of sight': 'Que no te vean', 'Stay close to the visitors': 'Quédate cerca de los visitantes',
     'Sketched. Now paint it in a quiet corner.': 'Listo el dibujo. Ahora píntalo en un rincón tranquilo.', 'That will do. Now swap it.': 'Con eso basta. Ahora cámbialo.', 'Got it. The fake is wet: don’t hang about.': 'Listo. La copia está fresca: no te demores.', 'That’s all three. Get out!': 'Ya están las tres. ¡Sal de ahí!', 'One picture is out of the building.': 'Ya hay un cuadro afuera.', 'Two pictures are out of the building.': 'Ya hay dos cuadros afuera.', 'The paint is running': 'La pintura está chorreando', 'A fake has been noticed!': '¡Descubrieron una copia!',
+    'Give up this round?': '¿Dejar esta ronda?', 'Look for a sketchbook, an easel or hands on a picture.': 'Busca un cuaderno, un caballete o manos en un cuadro.',
     'You lost them': 'Los perdiste', 'They arrested the wrong person!': '¡Arrestaron a la persona equivocada!', 'Locked in. Pick the lock.': 'Te encerraron. Fuerza la cerradura.', 'You are out. Walk, don’t run.': 'Estás libre. Camina, no corras.',
     'Got one. The other is still in here.': 'Uno menos. El otro sigue aquí.', 'That was a visitor!': '¡Era un visitante!', 'A picture has left the building.': 'Un cuadro salió del edificio.', 'Radio: hands on a picture!': 'Radio: ¡alguien toca un cuadro!',
     'Arrests left': 'Arrestos',
@@ -87,7 +90,7 @@
     var world = o.world, crowd = o.crowd, pos = o.pos, floor = crowd.floor, side = stored('wetpaint:side') === 'guard' ? 'guard' : 'thief';
     var job = { pose: null, gear: { tube: false, pad: false, easel: false }, pen: null, card: false, state: 'list', wanted: [], fakes: [], time: 0, arrests: ARRESTS };
     var guards = crowd.people.filter(function (p) { return p.guard; }).map(function (p, i) { return { p: p, i: i, sus: 0, mode: 'round', why: '', sees: false, lost: 0, wait: 0, stops: [], path: null, k: 0, gx: 0, gz: 0, ask: 0, vx: 0, vz: 0 }; });
-    var heat = 0, wary = false, last = { x: 0, z: 0, vx: 0, vz: 0 }, blend = false, act = '', brush = 0, over = 0, next = null, painting = false, ring = [], halos = [], rogues = null;       // act: 'swap', 'sketch', 'paint' or 'lock' while the hands are at it
+    var heat = 0, wary = false, last = { x: 0, z: 0, vx: 0, vz: 0 }, blend = false, act = '', brush = 0, over = 0, next = null, painting = false, slip = 0, ring = [], halos = [], rogues = null;       // act: 'swap', 'sketch', 'paint' or 'lock' while the hands are at it
 
     // ------------------------------------------------------------------ the list
     // is someone at `at` close enough to put their hands on it? How far off they are, or 99
@@ -123,7 +126,7 @@
     function calm() { guards.forEach(function (g) { g.sus = 0; g.stops = []; g.path = null; g.why = ''; g.sees = false; if (g.mode !== 'round') { if (g.who) { crowd.back(g.who); g.who = null; } g.mode = 'round'; if (!g.p.gone) crowd.back(g.p); } }); heat = 0; crowd.gawp(null); WP.sound.chase(false); }
     function clear() {
       calm(); wary = false; if (rogues) { rogues.free(); rogues = null; } if (nabbed) { crowd.back(nabbed.p); nabbed = null; } WP.easel.shut(); painting = false; unlock(); job.fakes.forEach(function (f) { f.free(); }); halos.forEach(function (m) { o.scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); halos = []; ring.forEach(function (m) { m.visible = false; });
-      job.fakes = []; job.arrests = ARRESTS; job.pose = task = null; act = ''; out = 0; over = 0; next = null; hold = null; busy = 0; job.time = job.shook = 0; job.by = null; job.gear.tube = job.gear.pad = job.gear.easel = false;
+      job.fakes = []; job.arrests = ARRESTS; job.pose = task = null; act = ''; out = 0; over = slip = 0; next = null; hold = null; busy = 0; job.time = job.shook = 0; job.by = null; job.gear.tube = job.gear.pad = job.gear.easel = false;
     }
     function work(p) { return { p: p, id: p.id, step: 0, copy: null, fake: null, prog: 0, drawn: 0 }; }
     // the sketches of the three are worked out while the list is on the screen, one at a time
@@ -135,7 +138,7 @@
       guards.forEach(function (g, i) { crowd.gone(g.p, side === 'guard' && i > 1); });                    // on the guards' side you take somebody's place
       if (side === 'thief') { job.wanted.forEach(function (w) { halos.push(w.halo = halo(w.p)); }); o.put(22.5, 35.1, PI); }
       else { o.put(22.5, 31.2, PI); rogues = WP.rogues({ job: job, crowd: crowd, world: world, floor: floor, pos: pos, o: o, go: go, walk: walk, face: face, line: line, sees: sees, watched: watched, within: within, OUT: OUT, hang: hang, putBack: putBack, copyOf: copyOf, guards: guards, radio: tellAll, gone: stolen, hud: hud }); }
-      WP.sound.play('swap'); hud(); o.go();
+      WP.sound.play('swap'); hud(); if (side === 'guard') toast('Look for a sketchbook, an easel or hands on a picture.'); o.go();
     }
     function wander() { clear(); job.state = 'free'; job.wanted = []; shut(); guards.forEach(function (g) { crowd.gone(g.p, false); }); o.become('thief'); o.put(22.5, 31.2, PI); hud(); o.go(); }
     function count(step) { return job.wanted.filter(function (w) { return w.step === step; }).length; }
@@ -217,10 +220,10 @@
       if (act === 'paint') return [0.8, 'No painting in here'];
       if (heat > 0 && !blend) return [1.1, 'They know your face'];
       if (heat > 0 && d < 2) return [0.35, 'They know your face'];
-      if (R && R.staff) return [0.55, 'Staff only'];
+      if (R && R.staff && slip <= 0) return [0.55, 'Staff only'];
       if (o.speed() > 2.3 && crowd.wild <= 0) return [0.5, 'No running in here'];
       if (act === 'sketch') return [0.3, 'What are you drawing?'];
-      if (wary && !blend && d < 5.5) return [0.32, 'They know your face'];
+      if (wary && !blend && d < 5.5 && slip <= 0) return [0.32, 'They know your face'];
       return null;
     }
     function mind(g, dt) {
@@ -278,7 +281,7 @@
       if (job.pen) {
         q = GATES.filter(function (g) { return (pos.x - g.x) * (pos.x - g.x) + (pos.z - g.z) * (pos.z - g.z) < 2.6; })[0]; if (!q) { picking = 0; return; }
         if (down) { picking += dt / LOCK; act = 'lock'; job.pose = { anim: 'reach', yaw: Math.atan2(q.x - pos.x, q.z - pos.z) }; scratch(dt, 'pick', 0.55); } else picking = Math.max(0, picking - dt / LOCK); task = { icon: 'lock', label: 'Pick the lock', k: picking };
-        if (picking >= 1) { unlock(); o.keys.act = false; job.pose = task = null; act = ''; toast('You are out. Walk, don\u2019t run.'); WP.sound.play('swap'); } return;
+        if (picking >= 1) { unlock(); slip = SLIP; o.keys.act = false; job.pose = task = null; act = ''; toast('You are out. Walk, don\u2019t run.'); WP.sound.play('swap'); } return;
       }
       if (n) for (i = 0; i < OUT.length; i++) {
         q = OUT[i]; if ((pos.x - q.x) * (pos.x - q.x) + (pos.z - q.z) * (pos.z - q.z) > 1.7) continue; if (guards.some(function (g) { return g.mode === 'chase'; }) && n + count(4) < 3) break;
@@ -336,7 +339,7 @@
       if (dt <= 0) return; flight(dt); if (WP.locker) WP.locker.step(dt); drying(job.state === 'on' ? dt : 0);
       if (job.state === 'on' && side === 'guard') { job.time += dt; collar(dt); if (job.state === 'on') { rogues.step(dt); guards.forEach(function (g) { if (g.mode === 'search') search(g, dt); }); } crowd.gawp(null); }
       else if (job.state === 'on') {
-        job.time += dt; blend = inCrowd(); hands(dt);
+        job.time += dt; blend = inCrowd(); hands(dt); if (slip > 0) { slip -= dt; if (heat > 0 || !(o.room() && o.room().staff)) slip = 0; }
         if (job.state === 'on') { guards.forEach(function (g) { if (job.state === 'on') mind(g, dt); }); if (heat > 0 && !guards.some(function (g) { return g.mode === 'chase'; })) { heat -= dt; if (heat <= 0) { guards.forEach(function (g) { if (g.mode === 'search') set(g, 'round'); }); job.shook++; toast('You lost them'); } } }
         var on = guards.some(function (g) { return g.mode === 'chase'; }); crowd.gawp(on || o.speed() > 2.6 ? pos : null); WP.sound.chase(on && job.state === 'on'); halos.forEach(function (m, i) { m.material.opacity = 0.62 + 0.3 * Math.sin(job.time * 3); m.visible = job.wanted[i].step < 3 && !!world.shown[job.wanted[i].p.room]; });
       } else if (over > 0) {
@@ -418,7 +421,10 @@
     $('browse').addEventListener('click', wander);
     var mutes = document.querySelectorAll('[data-mute]'); function muted() { Array.prototype.forEach.call(mutes, function (m) { say(m, WP.sound.mute() ? 'Sound off' : 'Sound on'); m.setAttribute('aria-pressed', WP.sound.mute() ? 'false' : 'true'); }); }
     Array.prototype.forEach.call(mutes, function (m) { m.addEventListener('click', function () { WP.sound.mute(!WP.sound.mute()); muted(); WP.sound.play('tap'); }); }); muted();
-    $('newJob').addEventListener('click', function () { o.closeMap(); list(); });
+    // leaving a round half-way asks once more; closing the map forgets the question
+    var leave = $('newJob'), sure = false; function ask(on) { sure = on; say(leave, on ? 'Give up this round?' : 'Start a job'); }
+    leave.addEventListener('click', function () { if ((job.state === 'on' || job.state === 'nabbed') && !sure) { ask(true); return; } ask(false); o.closeMap(); list(); });
+    job.mapShut = function () { if (sure) ask(false); };
     document.addEventListener('backroom:lang', function () { hud(); if (job.card) fill(/\bend\b/.test(card.className)); });
 
     // ------------------------------------------------------------------ on the map

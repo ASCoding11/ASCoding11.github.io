@@ -169,10 +169,10 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Wet Paint (`wet-paint`) | Hitman: World of Assassination | usd | 4 | 0 | 22 | $0.49 | $4.99 |
 | WWII Frontline: Warzone (`warzone`) | Call of Duty | cod | 5 | 0 | 55 | $0.99 | $17.99 |
 | WWII: Frontline (`ironveil`) | Call of Duty | cod | 4 | 0 | 25 | $0.99 | $11.99 |
-| WWII: Ironwing (`ironwing`) | War Thunder | eagles | 5 | 0 | 46 | $0.49 | $7.99 |
+| WWII: Ironwing (`ironwing`) | War Thunder | eagles | 4 | 0 | 30 | $0.49 | $7.99 |
 | Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.49 | $2.99 |
 
-75 games: 1766 game items on sale (when payments open), 4294 not on sale yet. Packs cost the sum of their items.
+75 games: 1766 game items on sale (when payments open), 4278 not on sale yet. Packs cost the sum of their items.
 
 ## Items not on sale yet (`shop/catalog/`)
 

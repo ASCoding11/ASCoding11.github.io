@@ -16,14 +16,17 @@
  * LIKENESS (0 to 1): the share of the target covered in the right colour. A small shape counts for more than its size (by
  * the square root), so filling in the background alone is not enough; a wrong colour close to the right one counts a little.
  * Wherever the right colour is down, the finer lines of the original come up in it (`fine`), so a careful copy looks careful.
- * HOLDS: how many seconds the fake will hang before it runs. Better likeness, longer; going over wet paint again and again, shorter.
+ * Every colour has to be there, too: one only counts as there once a third of its shapes (THERE) are filled, and the likeness is cut down
+ * for each that is missing. So one colour swept over everything never passes, not even on a picture that is nearly all one colour.
+ * HOLDS: how many seconds the fake will hang before it runs: from 35 for a copy that only just passes to 170 for a perfect one;
+ * going over wet paint again and again, shorter.
  *
  * The easel is ordinary page elements over the running museum: the guards do not stop while you paint.
  */
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var WP = window.WP, ART = WP.ART, L = window.BackRoomLang, PI = Math.PI, STEP = 3, LONG = 340, ENOUGH = 0.5, PAPER = '#f3ead6';
+  var WP = window.WP, ART = WP.ART, L = window.BackRoomLang, PI = Math.PI, STEP = 3, LONG = 340, ENOUGH = 0.5, THERE = 0.3, PAPER = '#f3ead6';
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function canvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -32,7 +35,7 @@
 
   L.add({
     'Your copy': 'Tu copia', 'Likeness': 'Parecido', 'Fold it away': 'Guardar', 'The original': 'El original', 'Good enough': 'Con esto basta', 'Not like it yet': 'Todavía no se parece',
-    'It will hold for about {n} s.': 'Aguantará unos {n} s.', 'Fill the pencil shapes with the right colours.': 'Rellena las formas a lápiz con los colores correctos.',
+    'It will hold for about {n} s.': 'Aguantará unos {n} s.', 'Some colours are still missing.': 'Todavía faltan colores.', 'Fill the pencil shapes with the right colours.': 'Rellena las formas a lápiz con los colores correctos.',
     'Big brush': 'Pincel grande', 'Medium brush': 'Pincel mediano', 'Small brush': 'Pincel pequeño', 'Colour {n}': 'Color {n}', 'The easel': 'El caballete'
   });
 
@@ -66,11 +69,13 @@
     g.putImageData(im, 0, 0);
     for (y = 0; y < sh; y++) for (x = 0; x < sw; x++) count[s.target[Math.min(H - 1, y * STEP + 1) * W + Math.min(W - 1, x * STEP + 1)]]++;
     count.forEach(function (n) { all += Math.sqrt(n); });
-    return { id: id, canvas: c, ref: s.ref, cols: s.cols, target: s.target, W: W, H: H, sw: sw, sh: sh, paint: new Uint8Array(sw * sh), weigh: count.map(function (n) { return n ? 1 / Math.sqrt(n) / all : 0; }), like: 0, over: 0, holds: 0, done: false };
+    return { id: id, canvas: c, ref: s.ref, cols: s.cols, target: s.target, W: W, H: H, sw: sw, sh: sh, paint: new Uint8Array(sw * sh), weigh: count.map(function (n) { return n ? 1 / Math.sqrt(n) / all : 0; }), like: 0, over: 0, holds: 0, all: true, count: count, done: false };
   }
   function rate(c) {
-    var x, y, t, p, sum = 0; for (y = 0; y < c.sh; y++) for (x = 0; x < c.sw; x++) { p = c.paint[y * c.sw + x]; if (!p) continue; t = c.target[Math.min(c.H - 1, y * STEP + 1) * c.W + Math.min(c.W - 1, x * STEP + 1)]; sum += c.weigh[t] * (p - 1 === t ? 1 : 0.5 * clamp(1 - gap(c.cols[p - 1], c.cols[t]) / 110, 0, 1)); }
-    c.like = clamp(sum * 1.04, 0, 1); c.holds = Math.round(clamp(55 + 85 * c.like - 45 * Math.min(1, c.over / (c.sw * c.sh)), 35, 140)); return c.like;
+    var x, y, t, p, k, sum = 0, there = 0, n = 0, got = c.count.map(function () { return 0; }); for (y = 0; y < c.sh; y++) for (x = 0; x < c.sw; x++) { p = c.paint[y * c.sw + x]; if (!p) continue; t = c.target[Math.min(c.H - 1, y * STEP + 1) * c.W + Math.min(c.W - 1, x * STEP + 1)]; if (p - 1 === t) got[t]++; sum += c.weigh[t] * (p - 1 === t ? 1 : 0.5 * clamp(1 - gap(c.cols[p - 1], c.cols[t]) / 110, 0, 1)); }
+    for (k = 0; k < got.length; k++) if (c.count[k]) { n++; there += Math.min(1, got[k] / c.count[k] / THERE); }
+    there = n ? there / n : 0; c.all = there > 0.8 || sum < ENOUGH; c.like = clamp(sum * 1.04 * there, 0, 1);
+    c.holds = Math.round(clamp(35 + 135 * Math.pow(clamp((c.like - ENOUGH) / (1 - ENOUGH), 0, 1), 1.2) - 45 * Math.min(1, c.over / (c.sw * c.sh)), 25, 170)); return c.like;
   }
   // the original's own lines, wherever the right colour is down: a soft mask on a small canvas, then the picture through it
   function fine(c) {
@@ -95,10 +100,13 @@
   }
 
   // ------------------------------------------------------------------ the easel on the screen
-  var box = null, pc, rc, hint, list = [], cur = null, opt = {}, hue = 0, size = 0, SIZES = [0.085, 0.045, 0.022], down = null, dirty = false, seen = -1;
+  var box = null, pc, rc, hint, list = [], cur = null, opt = {}, hue = 0, size = 0, SIZES = [0.085, 0.045, 0.022], down = null, dirty = false, seen = -1, armed = false;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function build() {
     box = $('easel'); pc = $('ePaint'); rc = $('eRef'); hint = canvas(4, 4);
+    // on a phone the tap that opens the easel ends in a click on whatever has just appeared under the finger: only presses that began in here count
+    box.addEventListener('pointerdown', function () { armed = true; }, true);
+    box.addEventListener('click', function (e) { if (!armed && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true);
     pc.addEventListener('pointerdown', function (e) { if (e.button || down) return; e.preventDefault(); try { pc.setPointerCapture(e.pointerId); } catch (er) {} var p = at(e); down = { id: e.pointerId, x: p[0], y: p[1], len: 0 }; dab(p[0], p[1]); });
     pc.addEventListener('pointermove', function (e) { if (!down || e.pointerId !== down.id) return; (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (q) { var p = at(q); dab(p[0], p[1]); }); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { pc.addEventListener(n, function (e) { if (down && e.pointerId === down.id) { down = null; rate(cur); tell(); } }); });
@@ -126,7 +134,7 @@
   function title() { var d = ART.WORKS[cur.id]; $('eTitle').textContent = L.get() === 'es' && d.es ? d.es : d.title; }
   function tell() {
     fine(cur); wash(); show(); var n = Math.round(cur.like * 100); if (n === seen) return; seen = n; var ok = cur.like >= ENOUGH; $('eLike').textContent = n + '%'; $('eBar').style.transform = 'scaleX(' + n / 100 + ')'; box.classList.toggle('ok', ok); $('eDone').disabled = !ok; $('eDone').textContent = ok ? 'Good enough' : 'Not like it yet';
-    $('eHold').textContent = L.t(ok ? 'It will hold for about {n} s.' : 'Fill the pencil shapes with the right colours.').replace('{n}', Math.round(cur.holds / 5) * 5);
+    $('eHold').textContent = L.t(ok ? 'It will hold for about {n} s.' : !cur.all ? 'Some colours are still missing.' : 'Fill the pencil shapes with the right colours.').replace('{n}', Math.round(cur.holds / 5) * 5);
   }
   function tabs() {
     var t = $('eTabs'); while (t.firstChild) t.removeChild(t.firstChild); t.hidden = list.length < 2;
@@ -142,7 +150,7 @@
   // as large as fits, whatever the shape of the picture and the screen
   function fit() { pc.style.width = pc.style.height = rc.style.width = rc.style.height = '0px'; var r = $('eWork').getBoundingClientRect(), k = Math.min((r.width - 12) / cur.W, (r.height - 12) / cur.H); pc.style.width = Math.floor(cur.W * k) + 'px'; pc.style.height = Math.floor(cur.H * k) + 'px'; r = $('eOrig').getBoundingClientRect(); k = Math.min((r.width - 6) / cur.W, (r.height - 6) / cur.H); rc.style.width = Math.floor(cur.W * k) + 'px'; rc.style.height = Math.floor(cur.H * k) + 'px'; }
   function finish() { if (cur.like < ENOUGH) return; cur.done = true; var c = cur, left = list.filter(function (q) { return !q.done; }); if (opt.done) opt.done(c); if (left.length) { list = left; put(left[0]); } else shut(true); }
-  function open(copies, o) { if (!box) build(); if (!copies.length) return; list = copies.slice(); opt = o || {}; E.on = true; box.hidden = false; document.body.classList.add('painting'); put(list[0]); }
+  function open(copies, o) { if (!box) build(); if (!copies.length) return; list = copies.slice(); opt = o || {}; E.on = true; armed = false; box.hidden = false; document.body.classList.add('painting'); put(list[0]); }
   function shut(done) { if (!E.on) return; E.on = false; down = null; box.hidden = true; document.body.classList.remove('painting'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (opt.close) opt.close(!!done); }
 
   var E = WP.easel = { on: false, copy: copy, look: look, open: open, shut: function () { shut(false); }, auto: auto, rate: rate, stroke: stroke, ENOUGH: ENOUGH, now: function () { return cur; }, choose: choose };

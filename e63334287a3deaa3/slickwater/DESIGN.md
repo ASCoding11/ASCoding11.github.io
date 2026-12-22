@@ -120,7 +120,7 @@ follow and box in. Level 2: they ram. A unit that holds the player near standsti
 `SW.game.end('caught')`. Patrol cars spawn out of view, on a road, and never in the camera's sight.
 `SW.heat.suppress(true)` stops crimes counting (missions use it for scripted moments).
 
-The heat meter is Slickwater's own: a row of five signal-flag chevrons that fill and flash, labelled HEAT. Not stars.
+The heat meter is Slickwater's own: a row of signal-flag chevrons, one for each level that is built, that fill and flash, labelled HEAT. Not stars.
 
 ### Missions
 
@@ -215,7 +215,7 @@ Clocks (`TUNING.jobs`, `TUNING.missions`): Lunch Rush allows 32 s a leg on top o
 player's own Pip; Shopping List allows 7.2 m/s over the road there and back, plus 90 s.
 
 Heat level 1 was made for a coupe and is now met in anything from a Pip to a van, so its row in heat.js `LEVELS` slows
-the units (`vmax`), shortens their sight (`see`) and makes them corner wider (`corner`). Level 2 is as it was.
+the units (`vmax`), shortens their sight (`see`) and makes them corner wider (`corner`). Level 2 has three cars; with four, a driver turning at random got away in 1 chase in 10.
 
 Noticed *before* the thing is taken: the job fails and can be tried again at once. Noticed *after*: the Patrol is
 called (heat 1) and the "unseen" bonus is gone, but the job goes on.
