@@ -73,9 +73,9 @@
     function plant(kind, s) {
       s = s || 1; var i, a;
       K.cyl(0, 0, 0, 0.17 * s, 0.24 * s, 0.4 * s, kind === 'tree' ? P.potGrey : P.pot, 10, { top: P.soil });
-      if (kind === 'bush') { K.ball(0, 0.72 * s, 0, 0.3 * s, 0.28 * s, 0.3 * s, P.leaf, 9); K.ball(-0.2 * s, 0.58 * s, 0.1 * s, 0.2 * s, 0.18 * s, 0.2 * s, P.leafDark, 8); K.ball(0.2 * s, 0.62 * s, -0.05 * s, 0.2 * s, 0.2 * s, 0.2 * s, P.leafLight, 8); K.ball(0.05 * s, 0.95 * s, 0.05 * s, 0.18 * s, 0.17 * s, 0.18 * s, P.leafLight, 8); }
-      else if (kind === 'tree') { K.cyl(0, 0.4 * s, 0, 0.04 * s, 0.03 * s, 0.7 * s, P.woodDark, 6); K.ball(0, 1.4 * s, 0, 0.36 * s, 0.34 * s, 0.36 * s, P.leaf, 10); K.ball(-0.22 * s, 1.18 * s, 0.1 * s, 0.24 * s, 0.22 * s, 0.24 * s, P.leafDark, 8); K.ball(0.24 * s, 1.22 * s, -0.06 * s, 0.24 * s, 0.22 * s, 0.24 * s, P.leafLight, 8); }
-      else for (i = 0; i < 7; i++) { a = i / 7 * TAU + 0.3; K.ball(Math.cos(a) * 0.2 * s, (0.66 + (i % 2) * 0.14) * s, Math.sin(a) * 0.2 * s, 0.07 * s, 0.36 * s, 0.13 * s, i % 2 ? P.leaf : P.leafDark, 6, { ry: -a, rz: -(0.45 + (i % 2) * 0.3) }); }
+      if (kind === 'bush') { K.ball(0, 0.72 * s, 0, 0.3 * s, 0.28 * s, 0.3 * s, P.leaf, 12); K.ball(-0.2 * s, 0.58 * s, 0.1 * s, 0.2 * s, 0.18 * s, 0.2 * s, P.leafDark, 11); K.ball(0.2 * s, 0.62 * s, -0.05 * s, 0.2 * s, 0.2 * s, 0.2 * s, P.leafLight, 11); K.ball(0.05 * s, 0.95 * s, 0.05 * s, 0.18 * s, 0.17 * s, 0.18 * s, P.leafLight, 11); }
+      else if (kind === 'tree') { K.cyl(0, 0.4 * s, 0, 0.04 * s, 0.03 * s, 0.7 * s, P.woodDark, 6); K.ball(0, 1.4 * s, 0, 0.36 * s, 0.34 * s, 0.36 * s, P.leaf, 13); K.ball(-0.22 * s, 1.18 * s, 0.1 * s, 0.24 * s, 0.22 * s, 0.24 * s, P.leafDark, 11); K.ball(0.24 * s, 1.22 * s, -0.06 * s, 0.24 * s, 0.22 * s, 0.24 * s, P.leafLight, 11); }
+      else for (i = 0; i < 7; i++) { a = i / 7 * TAU + 0.3; K.ball(Math.cos(a) * 0.2 * s, (0.66 + (i % 2) * 0.14) * s, Math.sin(a) * 0.2 * s, 0.07 * s, 0.36 * s, 0.13 * s, i % 2 ? P.leaf : P.leafDark, 8, { ry: -a, rz: -(0.45 + (i % 2) * 0.3) }); }
     }
     // a display case: a cabinet, a felt top, and glass over it. gh: height of the glass.
     function showcase(w, d, gh, base) {
