@@ -117,7 +117,9 @@
     const grade = ['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][pts];
     const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); if (M.vet) sv.vet = 1; sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; delete MO.save.last; if (MO.save.cp && MO.save.cp.id === def.id) delete MO.save.cp; MO.store();      // (finished: next time, open on the next one not yet beaten)
     const $ = (id) => document.getElementById(id), mm = Math.floor(M.time / 60), ss = Math.floor(M.time % 60);
-    $('g-line').textContent = T(def.doneLine); $('g-grade').textContent = T(grade); $('g-l1').textContent = T('Time'); $('g-time').textContent = mm + ':' + (ss < 10 ? '0' : '') + ss; $('g-l2').textContent = T('Accuracy'); $('g-acc').textContent = Math.round(acc * 100) + '%';
+    $('g-line').textContent = T(def.doneLine); $('g-grade').textContent = T(grade);
+    $('g-of').textContent = T('Grade {n} of 6', { n: pts + 1 }) + (pts < 5 ? '. ' + T('For the top grade: under {t}, {a}% accuracy or better, and no retries.', { t: Math.floor(par[0] / 60) + ':' + String(par[0] % 60).padStart(2, '0'), a: 45 }) : '');
+     $('g-l1').textContent = T('Time'); $('g-time').textContent = mm + ':' + (ss < 10 ? '0' : '') + ss; $('g-l2').textContent = T('Accuracy'); $('g-acc').textContent = Math.round(acc * 100) + '%';
     $('g-l3').textContent = T('Enemies down'); $('g-kills').textContent = MO.enemies.kills; $('g-l4').textContent = T('Retries'); $('g-tries').textContent = M.retries;
     const next = MO.missions.list.find((d) => d.num === def.num + 1); $('b-next').hidden = !next; if (next) $('b-next').textContent = T('Next: {t}', { t: T(next.title) });
     MO.audio.play('mission_done', { vol: 0.9 }); MO.audio.setIntensity(0); MO.emit('state', 'done');

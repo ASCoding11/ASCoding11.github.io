@@ -18,12 +18,17 @@
     if (MO.mp) MO.mp.screen(lobby ? 'lobby' : name); }
   MO.menu = { show: show, screens: screens, MAIN: MAIN };      // (the Locker, js/locker.js, adds its own screen)
   const bootStep = (p, t) => { $('boot-bar').style.width = (p * 100) + '%'; if (t) $('boot-sub').textContent = MO.T(t); };
-  const later = (fn) => new Promise((res) => setTimeout(() => { fn(); res(); }, 30));
+  const later = (fn) => new Promise((res, rej) => setTimeout(() => { try { fn(); res(); } catch (e) { rej(e); } }, 30));      // (rej: until December 2026 a step that failed was never heard of, and the page sat at "Building the hamlet" for good)
 
   async function boot() {
     try {
       $('logo').textContent = MO.GAME_NAME; document.title = MO.GAME_NAME;
       const canvas = $('view');
+      // the browser can take the graphics away (a phone short of memory, a driver that restarted): the textures were drawn there
+      // when the page opened, so only a reload brings them back. Stop, and say so (December 2026: the picture just froze)
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); M.lost = true; if (M.state === 'play' || M.state === 'intro') pause(true); MO.input.active = false; MO.input.unlock();
+        $('x-line').textContent = MO.T(!MO.mp && M.hasCp && M.hasCp() ? 'Your device took back the graphics memory the game was using. Reload the page to carry on; your last checkpoint is kept.' : 'Your device took back the graphics memory the game was using. Reload the page to carry on.'); $('glost').classList.add('on'); $('b-reload').focus(); });
+      $('b-reload').addEventListener('click', () => location.reload());
       const def = MO.missions.pick(); if (!MO.mp) { MO.save.last = def.id; MO.store(); } titleText(def);
       await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, 'Raising the storm'); });
       await later(() => { MO.level.build(def); bootStep(0.7, 'Building the map'); });
@@ -34,7 +39,8 @@
         MO.R.warm(); tmp.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
         let ok = false; try { ok = localStorage.getItem('ironveil:terms') === '1'; } catch (e) {}
         M.state = 'title'; show(ok ? 'title' : 'note'); $('boot').classList.add('done'); requestAnimationFrame(frame); MO.emit('ready'); });
-    } catch (e) { MO.errors.push(String(e && e.stack || e)); $('boot-sub').textContent = 'Could not start: ' + (e && e.message || e); console.error(e); }
+    } catch (e) { MO.errors.push(String(e && e.stack || e)); const s = $('boot-sub'), b = document.createElement('button'); s.textContent = MO.T('The game could not start on this device. Reload the page to try again; closing other tabs can help.');
+      b.className = 'btn go'; b.textContent = MO.T('Reload the page'); b.addEventListener('click', () => location.reload()); s.appendChild(b); console.error(e); }      // (what went wrong is in the console and MO.errors)
   }
 
   let deployT = 0;      // a deploy is fading in: a second click (a double-click on Deploy or Retry) must not start the mission twice
@@ -141,7 +147,7 @@
     const open = (which) => () => { back = MO.screen; show(which); };
     on('b-settings', open('settings')); on('b-psettings', open('settings')); on('b-controls', open('controls')); on('b-pcontrols', open('controls'));
     on('b-sclose', () => { MO.store(); show(back); }); on('b-cclose', () => show(back));
-    $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = S.blood; if (MO.mp) { $('s-diff').closest('.row').hidden = true; $('pause').querySelector('h2').textContent = 'Menu'; }
+    $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = $('n-blood').checked = S.blood; if (MO.mp) { $('s-diff').closest('.row').hidden = true; $('pause').querySelector('h2').textContent = 'Menu'; }
     $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); });
     $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
@@ -155,7 +161,8 @@
     $('s-flash').checked = !!S.flash; $('s-flash').addEventListener('change', (e) => { S.flash = e.target.checked; MO.applyFeel(); MO.store(); });
     $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); $('s-vibe').checked = S.vibe !== false; $('s-vibe').addEventListener('change', (e) => { S.vibe = e.target.checked; MO.store(); if (S.vibe) MO.buzz(40); });      // (only where a phone can buzz)
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
-    $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); $('s-blood').addEventListener('change', (e) => { S.blood = e.target.checked; if (MO.mp) MO.mp.setBlood(S.blood); });
+    $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); for (const id of ['s-blood', 'n-blood']) $(id).addEventListener('change', (e) => { S.blood = $('s-blood').checked = $('n-blood').checked = e.target.checked; if (MO.mp) MO.mp.setBlood(S.blood); MO.store(); });      // (in Settings, and on the note before a first visit)
+    for (const id of ['s-sens', 's-fov', 's-vol', 's-mus', 's-inv', 's-bright']) $(id).addEventListener('change', MO.store);      // kept as soon as it is let go of, not only on Done
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
     document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); if (MO.mp && MO.audio.ready) MO.audio.pause(document.hidden); });
     if (MO.mp) MO.mp.ui({ show: show, pause: pause, toTitle: toTitle, mark: () => { last = performance.now(); } });

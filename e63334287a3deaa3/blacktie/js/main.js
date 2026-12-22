@@ -70,7 +70,7 @@
     if (!fromStep) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : RP.t('Mission {n}', { n: m.num }), m.title, m.where, 5.5);
     RP.emit('alert', RP.Alert.level);
     R.warm();
-    G.paused = false; G.running = true; sound(); keep();
+    RP.Music.start(); G.paused = false; G.running = true; sound(); keep();
     showScreen(null);
     if (!RP.test) lockPointer();
   };
@@ -289,12 +289,13 @@
     setFrom = from; qWant = null; showScreen('settings');
     var S = RP.settings, f = $('setForm');
     f.quality.value = R.qname; f.targeting.value = S.targeting; f.difficulty.value = S.difficulty;
-    f.sens.value = S.sens; f.volume.value = S.volume; f.invertY.checked = S.invertY; f.blood.checked = S.blood; f.camShake.checked = S.camShake; f.vibrate.checked = S.vibrate !== false; f.fov.value = S.fov || 0; f.aimSens.value = S.aimSens || 1; f.subtitles.checked = S.subtitles !== false;
+    f.sens.value = S.sens; f.volume.value = S.volume; f.music.value = S.music; f.invertY.checked = S.invertY; f.blood.checked = S.blood; f.camShake.checked = S.camShake; f.vibrate.checked = S.vibrate !== false; f.fov.value = S.fov || 0; f.aimSens.value = S.aimSens || 1; f.subtitles.checked = S.subtitles !== false;
     f.onchange = function (e) {
       var t = e.target;
       if (t.name === 'quality') { qWant = t.value; $('qNote').hidden = qWant === R.qname; return; }   // applied by Done (the page reloads)
       if (t.type === 'checkbox') S[t.name] = t.checked; else if (t.type === 'range') S[t.name] = parseFloat(t.value); else S[t.name] = t.value;
       if (t.name === 'volume') RP.Audio.setVolume(S.volume);
+      if (t.name === 'music') RP.Music.setVolume();
       RP.saveSettings();
     };
   }
@@ -346,6 +347,7 @@
         RP.Audio.indoor = !!W.indoor(p.pos.x, p.pos.y + 1, p.pos.z);
         RP.Audio.listen(R.camera);
         RP.Audio.ambient(M.clamp(1 - (p.pos.y - 2) / 30, 0, 1) * M.clamp(1 - Math.abs(p.pos.z - 40) / 80, 0, 1), !G.night, RP.Alert.level > 0 ? 1 : 0);
+        RP.Music.update(dt);
       }
       R.followSun(p.pos);
     } else if (!G.running) {

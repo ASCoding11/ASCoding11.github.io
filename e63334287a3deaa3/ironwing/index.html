@@ -86,7 +86,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #prompt .bar{width:120px;height:4px;background:rgba(228,224,210,.25)}
 #prompt .bar i{display:block;height:100%;width:0;background:var(--brass)}
 #toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-family:var(--f-stencil);font-weight:800;letter-spacing:.18em;font-size:22px;color:var(--khaki);text-transform:uppercase;text-shadow:0 1px 3px #000;opacity:0;transition:opacity .3s;white-space:nowrap}
-#toast.on{opacity:1}
+#toast.on{opacity:1}#toast.give{opacity:0}
 #feed{position:absolute;right:0;top:190px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:15px;letter-spacing:.05em;text-shadow:0 1px 2px #000}
 #feed div{background:rgba(8,12,16,.5);padding:2px 10px;border-right:3px solid var(--foe);animation:objin .5s ease-out}
 #feed div.ally{border-right-color:var(--ally)}
@@ -172,8 +172,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .set select,.set input[type=range]{width:100%;font:inherit;font-size:17px;background:#111a22;color:var(--ink);border:1px solid var(--line);padding:4px 8px}
 .set .lng svg{display:none}.set .lng-opts{border-radius:0;background:#111a22}.set .lng-opts button{color:var(--ink)}.set .lng-opts button[aria-checked="true"]{background:var(--brass);color:#16130b}
 .set input[type=checkbox]{width:22px;height:22px;justify-self:start;accent-color:var(--brass)}
+body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with keys and a mouse, only by touch */
 .keys{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:16px;margin:0 0 16px}
-.keys kbd{font:600 14px var(--f-ui);border:1.5px solid var(--ink-dim);padding:1px 7px;border-radius:3px;margin-right:4px;white-space:nowrap}
+.keys kbd,.keys b{font:600 14px var(--f-ui);border:1.5px solid var(--ink-dim);padding:1px 7px;border-radius:3px;margin-right:4px;white-space:nowrap}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 16px}
 .res div{background:rgba(228,224,210,.04);border:1px solid var(--line);padding:8px 12px}
 .res b{display:block;font-size:24px}
@@ -256,6 +257,7 @@ body.touch #toast,body.touch #prompt{white-space:normal;text-align:center;line-h
 body.touch #feed{top:118px;font-size:12px;letter-spacing:.02em}
 body.touch #feed div{max-width:calc(28vw - 24px)}   /* (it stops short of the radio line) */
 body.touch #feed div:nth-child(n+3){display:none}
+@media (max-height:460px) and (orientation:landscape){body.touch #sub{top:calc(34px + env(safe-area-inset-top,0px))}}   /* a phone held sideways: the words start right under the compass, to stay off the gun sight */
 @media (max-width:700px) and (orientation:landscape){body.touch #feed div:nth-child(n+2){display:none}body.touch #sub{font-size:13px;line-height:1.25;padding:5px 12px}}   /* a small phone held sideways */
 /* a phone held upright: the stick and the throttle on the left with Land and Gear over them, Fire on the right with Bomb and
    Rocket over it, the two panels above those, beside Land and Gear (js/hud.js, dash), and the words under the objectives and the radar */
@@ -273,6 +275,7 @@ body.touch #feed div:nth-child(n+3){display:none}
   body.touch #feed{top:auto}
   body.touch #feed div{max-width:calc(100vw - 130px)}
 }
+@media (orientation:portrait) and (max-height:790px){body.touch #sub{font-size:13px;line-height:1.25;padding:5px 12px}}   /* a short phone: the words stay above the gun sight */
 #portrait{flex-direction:column;gap:14px;background:rgba(6,10,14,.94);text-align:center;z-index:40}
 #portrait svg{width:64px;height:64px;animation:rot 2.4s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
@@ -392,14 +395,14 @@ body.touch #feed div:nth-child(n+3){display:none}
       <h2>Settings</h2>
       <div class="set">
         <label for="sQ">Graphics</label><select id="sQ"><option value="0">Low (fast)</option><option value="1">Medium</option><option value="2">High</option></select>
-        <label for="sCtl">Mouse flying</label><select id="sCtl"><option value="aim">Mouse aim (plane follows the camera)</option><option value="direct">Direct (mouse moves the stick)</option></select>
-        <label for="sSens">Mouse speed</label><input id="sSens" type="range" min="0.3" max="2.5" step="0.05">
-        <label for="sInv">Invert pitch (direct)</label><input id="sInv" type="checkbox">
+        <label for="sCtl" class="nt">Mouse flying</label><select id="sCtl" class="nt"><option value="aim">Mouse aim (plane follows the camera)</option><option value="direct">Direct (mouse moves the stick)</option></select>
+        <label for="sSens" class="nt">Mouse speed</label><input id="sSens" class="nt" type="range" min="0.3" max="2.5" step="0.05">
+        <label for="sInv"><span class="nt">Invert pitch (direct)</span><span class="ot">Invert the stick (up and down)</span></label><input id="sInv" type="checkbox">
         <label for="sAssist">Aim assist</label><input id="sAssist" type="range" min="0" max="1" step="0.05">
         <label for="sBright">Brightness</label><input id="sBright" type="range" min="0.7" max="1.4" step="0.02">
         <label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step="0.02">
         <label for="sMotion">Reduced motion</label><input id="sMotion" type="checkbox">
-        <label for="sMute">Mute (M)</label><input id="sMute" type="checkbox">
+        <label for="sMute"><span class="nt">Mute (M)</span><span class="ot">Mute</span></label><input id="sMute" type="checkbox">
         <span>Language</span><span data-lang-toggle></span>
       </div>
       <div class="row"><button class="btn cta" data-go="back">Done</button></div>
@@ -409,7 +412,7 @@ body.touch #feed div:nth-child(n+3){display:none}
   <div id="controls" class="screen dimc" hidden>
     <div class="panel" style="width:min(640px,100%)">
       <h2>Controls</h2>
-      <div class="keys">
+      <div class="keys nt">
         <span>Mouse</span><span>Aim: the plane turns to follow your aim (Settings can switch to direct)</span>
         <span><kbd>Click</kbd><kbd>Space</kbd></span><span>Guns</span>
         <span><kbd>Right click</kbd><kbd>B</kbd></span><span>Drop a bomb (the ring shows where it will land)</span>
@@ -424,7 +427,18 @@ body.touch #feed div:nth-child(n+3){display:none}
         <span><kbd>T</kbd></span><span>Next target marker</span>
         <span><kbd>Esc</kbd> <kbd>M</kbd></span><span>Pause / mute</span>
       </div>
-      <p class="sub">On a phone: stick on the left to fly, throttle bar beside it, drag on the right to look. Hold Land and the aircraft lands by itself; Gear raises and lowers the wheels.</p>
+      <div class="keys ot">
+        <span><b>Stick</b></span><span>Fly: pull it down to climb, push it up to dive, left and right to bank</span>
+        <span><b>THR</b></span><span>Throttle: slide it up for more power. All the way down on a deck brakes</span>
+        <span><b>Fire</b></span><span>Guns: keep it held</span>
+        <span><b>Bomb</b></span><span>Drop a bomb (the ring shows where it will land)</span>
+        <span><b>Rkt</b></span><span>Fire a rocket</span>
+        <span><b>Gear</b></span><span>Landing gear and hook, up or down</span>
+        <span><b>Land</b> hold</span><span>Auto-land on the nearest friendly deck or runway</span>
+        <span>Drag on the right</span><span>Look around freely</span>
+        <span><b>II</b></span><span>Pause</span>
+      </div>
+      <p class="sub nt">On a phone: stick on the left to fly, throttle bar beside it, drag on the right to look. Hold Land and the aircraft lands by itself; Gear raises and lowers the wheels.</p>
       <div class="row"><button class="btn cta" data-go="back">Done</button></div>
     </div>
   </div>

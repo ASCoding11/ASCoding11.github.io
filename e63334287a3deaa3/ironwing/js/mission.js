@@ -26,7 +26,7 @@
     W.setMood(def.mood, def.sky);        // def.sky: this mission's own changes laid over the mood (sun, cloud, sea)
     IW.player.create(def.aircraft);      // 'jet' for the Whistler missions; the Kestrel otherwise
     IW.player.loadout = Object.assign({ bombs: 0, rockets: 0 }, def.loadout || {});
-    def.build(M, data || {});
+    def.build(M, data || {}); IW.terrain.worn(IW.units.structures);
     def.setup(M, cp || 0, data || {});
     M.loading = false;
     IW.hud.objectives();
