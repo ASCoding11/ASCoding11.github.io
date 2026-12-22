@@ -27,6 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tagn span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-top:2px}
 .tagn.guard span{color:var(--ox)}
 body.tight .tagn span{display:none}                                   /* no room for the roles side by side: names only */
+body.slim .tagn b{font-size:15px}
 body.focus .tagn{opacity:0}
 #hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;font-size:13px;font-weight:500;color:var(--ink-dim);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap;transition:opacity .25s}
 body.focus #hint{opacity:0;pointer-events:none}
@@ -45,6 +46,10 @@ body.focus #hint{opacity:0;pointer-events:none}
 #card dl{margin:0 0 14px;padding:12px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.5px;line-height:1.35}
 #card dt{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);padding-top:2px;white-space:nowrap}
 #card dd{margin:0}
+#card.guard .more{display:none}                      /* a guard's card on cast.html is about the outfit */
+#cBy{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#cBy[hidden]{display:none}
+#alt{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--ox);background:transparent;color:var(--ox);font-size:13px;font-weight:700}
+@media (hover:hover){#alt:hover{background:var(--ox);color:var(--paper)}}
 #anims{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
 #anims button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:500}
 #anims button:hover{border-color:var(--ink)}
@@ -80,6 +85,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   #card .tagl{margin:3px 0 8px;font-size:13.5px}
   #card .bio{font-size:13px;margin-bottom:8px;line-height:1.35}
   #card dl{font-size:12.5px;gap:4px 10px;padding-top:8px;margin-bottom:8px}
+  #alt{min-height:32px}
   #anims{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:8px 16px 2px;gap:5px;scrollbar-width:none}
   #anims::-webkit-scrollbar{display:none}
   #anims button{flex:none;min-height:32px;padding:0 10px;font-size:12.5px}

@@ -23,7 +23,8 @@ window.WP_PREVIEW = true;
   MUSEUM MODELS. A saved set of ten tall characters (js/museummodels.js): eight visitors and two guards, in a line-up
   you can walk along (js/lineup.js), with a card and every animation for each. They were the first cast made for Wet Paint; the game
   now builds its people from the round base body on basebody.html, and these are kept, whole and working, for
-  another game. Styles are in wp.css and the room is js/stage.js, both shared with basebody.html; this page follows
+  another game. At the end of the row stand six visitors on the round body (js/sparecast.js) that the game made and then
+  left out, because four looks are plenty for a crowd to hide in. Styles are in wp.css and the room is js/stage.js, both shared with basebody.html; this page follows
   the style brief on index.html (palette, type, lighting). The one difference is the shape language: these are tall and tapered,
   long legs, small heads, bead eyes set wide, each one a simple shape (bar, barrel, pear, box, wedge).
 -->
@@ -39,7 +40,7 @@ window.WP_PREVIEW = true;
 <link rel="stylesheet" href="wp.css">
 </head>
 <body>
-<canvas id="gl" aria-label="The ten museum models standing in a line-up"></canvas>
+<canvas id="gl" aria-label="The spare models standing in a line-up"></canvas>
 <header id="top">
   <div class="mark"><b data-noi18n>Museum models</b><a href="basebody.html">Back to the base body</a></div>
   <div id="lang" data-lang-toggle></div>
@@ -69,10 +70,20 @@ window.WP_PREVIEW = true;
 <script src="../autores.js"></script>
 <script src="js/figure.js"></script>
 <script src="js/stage.js"></script>
+<script src="js/basebody.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/sparecast.js"></script>
 <script src="js/museummodels.js"></script>
 <script src="js/lineup.js"></script>
 <script>
-if (!window.WP_LOCKED) WP.lineup({ cast: ['odile', 'barnaby', 'ingrid', 'pell', 'abara', 'dex', 'florian', 'bram', 'marlow', 'pip'].map(function (id) { return WP.MUSEUM_MODELS.filter(function (d) { return d.id === id; })[0]; }) });
+if (!window.WP_LOCKED) WP.lineup({
+  cast: ['odile', 'barnaby', 'ingrid', 'pell', 'abara', 'dex', 'florian', 'bram', 'marlow', 'pip'].map(function (id) { return WP.MUSEUM_MODELS.filter(function (d) { return d.id === id; })[0]; })
+    .concat(['magnolia', 'quill', 'kofi', 'dunn', 'lotte', 'wren'].map(function (id) { return WP.castMember(id); })),
+  words: function (def, es) {
+    var c = def.who && WP.CAST.filter(function (e) { return e.id === def.who; })[0], w = c ? es ? c.es : c : es && def.es ? def.es : def;
+    return c ? { tag: w.tag, bio: w.bio, walk: w.walk, look: w.look, shape: es ? 'Redonda' : 'Round' } : w;
+  }
+});
 </script>
 </body>
 </html>

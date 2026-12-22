@@ -49,7 +49,7 @@
   // ------------------------------------------------------------------ the player: whoever was chosen on cast.html
   var who = null, shape;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
-  if (!WP.castMember(who)) who = 'juniper';
+  if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'juniper';
   shape = { belly: WP.castMember(who).build.round.belly };
   var me = Fig.create(WP.castMember(who), { seed: 0.31, anim: 'idle' }).own();
   var RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42), WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
@@ -67,7 +67,7 @@
   scene.add(me.root);
 
   // ------------------------------------------------------------------ everyone else. The clock starts a little way in, so some are already walking
-  var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob, who: who }), peopleReady = false;
+  var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob, wear: WP.guardWear() }), peopleReady = false;
 
   // ------------------------------------------------------------------ input
   var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false, act: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;

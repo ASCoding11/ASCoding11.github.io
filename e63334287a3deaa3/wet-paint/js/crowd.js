@@ -20,7 +20,7 @@
  *
  * WHAT IS DRAWN: only people in the rooms world.see() is showing. Far ones use a lighter body and move their limbs less often.
  *
- *   var c = WP.crowd(scene, world, { visitors, guards, seed, time, phone, who })
+ *   var c = WP.crowd(scene, world, { visitors, guards, seed, time, phone, wear })       // wear: the guards' outfit (guardwear.js)
  *   c.step(dt, player, radius)    move on; returns how far the player is pushed: { x, z }
  *   c.draw(dt, camera)            after world.see(): show, pose and light those in view
  *   c.looks                       the ids of the few visitors everybody here is a copy of
@@ -31,7 +31,6 @@
 (function () {
   'use strict';
   var WP = window.WP = window.WP || {}, PI = Math.PI;
-  WP.LOOKS = 4;                                       // how many different visitors one day has, the player's included: everybody else is an exact double of one of them
   WP.PACE = 1.3;                                      // metres a second. Everyone walks at it, the player too: a thief who walks looks like a visitor
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -175,11 +174,8 @@
   // ==================================================================== a crowd
   WP.crowd = function (scene, world, o) {
     var T = THREE, MAP = WP.MAP, Fig = WP.Figure, floor = Floor(world), roll = dice(o.seed | 0), guardRoll = dice((o.seed | 0) ^ 0x5bd1e995), people = [], queue = [], time = o.time || 0, RAD = 0.36, SIT = 0.75, TURN = 0.35;      // TURN: seconds to turn round before setting off
-    // today's looks: the player's own (o.who) first, then others drawn with dice of their own, so the choice never touches the timetable
-    var types = (function () {
-      var d = dice((o.seed | 0) ^ 0x2545f491), all = WP.CAST.filter(function (c) { return c.role === 'visitor' && c.id !== o.who; }).map(function (c) { return c.id; }), out = WP.CAST.some(function (c) { return c.role === 'visitor' && c.id === o.who; }) ? [o.who] : [];
-      while (out.length < WP.LOOKS && all.length) out.push(all.splice(Math.floor(d() * all.length), 1)[0]); return out;
-    })();
+    // the looks: the cast's fixed set of visitors, every one of them, every day
+    var types = WP.CAST.filter(function (c) { return c.role === 'visitor'; }).map(function (c) { return c.id; });
 
     // ------------------------------------------------------------------ the timetable
     var taken = { visitor: [], guard: [] };            // how many people hold each place, or one that clashes with it
@@ -298,7 +294,7 @@
     var kinds = {}, wantKinds = [], spot = new T.Vector3(), ball = new T.Sphere(), frustum = new T.Frustum(), pv = new T.Matrix4(), NEAR = o.phone ? 4.2 : 7, tick = 0, blobs, M = new T.Matrix4(), stats = { shown: 0, far: 0, posed: 0 };
     people.forEach(function (p) { if (wantKinds.indexOf(p.id) < 0) wantKinds.push(p.id); });
     function make(p) {
-      if (p.fig) return p.fig; var def = kinds[p.id]; if (!def) { def = kinds[p.id] = WP.castMember(p.id); if (o.phone) def.atlas = 512; }
+      if (p.fig) return p.fig; var def = kinds[p.id]; if (!def) { def = kinds[p.id] = WP.castMember(p.id, p.guard ? o.wear : undefined); if (o.phone) def.atlas = 512; }
       p.fig = Fig.create(def, { seed: p.seed, anim: 'idle' }); return p.fig;
     }
     // ready(): build one more kind of person; false when there is nothing left to do

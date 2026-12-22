@@ -5,6 +5,8 @@
  * wp.css.
  *
  *   WP.lineup({ cast: [descriptions for WP.Figure.create()], words(def) -> { tag, bio, walk, look, shape? }, pick(def) })
+ *   words may also give name (instead of the description's own), sub (a shorter line for the row) and wear (a line for the card's #cWear)
+ *   alt(def), if given, is another description to put in the same place, or null: the card's #alt button swaps them
  *   pick, if given, is what the card's #pick button does; fit is how far back the camera may stand (metres) to get
  *   everyone in: beyond that the row slides instead, starting from its left end
  */
@@ -21,7 +23,7 @@
     'The cast': 'El elenco', 'Back to the museum': 'Volver al museo', 'Walk the museum': 'Recorrer el museo', 'Back to the base body': 'Volver al cuerpo base', 'Pick anyone for a closer look': 'Elige a alguien para verlo de cerca', 'Swipe along the row, tap anyone for a closer look': 'Desliza la fila y toca a alguien para verlo de cerca', 'Line-up': 'La fila',
     'Height': 'Altura', 'Shape': 'Forma', 'Walk': 'Caminar', 'Gait': 'Camina', 'At a painting': 'Ante un cuadro', 'On watch': 'De guardia',
     'Visitor': 'Visitante', 'Security': 'Seguridad', 'Previous character': 'Personaje anterior', 'Next character': 'Personaje siguiente', 'Animation': 'Animación',
-    'Idle': 'Quieto', 'Look': 'Mirar', 'Run': 'Correr', 'Sneak': 'Sigilo', 'Reach': 'Alcanzar', 'Kneel': 'Arrodillarse', 'Sit': 'Sentarse', 'Caught': 'Atrapado', 'Cheer': 'Festejo'
+    'Idle': 'Quieto', 'Look': 'Mirar', 'Worn by': 'Lo lleva', 'In play': 'En el juego', 'Try it on {who}': 'Probar con {who}', 'Dress the guards in this': 'Vestir así a los guardias', 'Run': 'Correr', 'Sneak': 'Sigilo', 'Reach': 'Alcanzar', 'Kneel': 'Arrodillarse', 'Sit': 'Sentarse', 'Caught': 'Atrapado', 'Cheer': 'Festejo'
   });
   var ANIM_NAMES = { idle: 'Idle', admire: 'Look', walk: 'Walk', run: 'Run', sneak: 'Sneak', reach: 'Reach', kneel: 'Kneel', sit: 'Sit', caught: 'Caught', cheer: 'Cheer' };
 
@@ -30,8 +32,9 @@
 
   // ---------------------------------------------------------------- the line-up
   var GAP = 0.5, x = 0;
+  function body(def, i) { return Fig.create(def, { seed: (i * 0.37 + 0.11) % 1 }); }
   var figs = CAST.map(function (def, i) {
-    var f = Fig.create(def, { seed: (i * 0.37 + 0.11) % 1 });
+    var f = body(def, i);
     var w = def.build.round ? def.build.round.belly * 2 + 0.3 : Math.max(0.74, def.build.shape.reduce(function (m, s) { return Math.max(m, s[1]); }, 0) * 2 + 0.42);
     if (def.role === 'guard' && i && CAST[i - 1].role !== 'guard') x += GAP;
     f.x = x + w / 2; x += w; f.yaw = 0; f.yawGoal = 0;
@@ -44,7 +47,7 @@
     var d = document.createElement('div'); d.className = 'tagn' + (f.def.role === 'guard' ? ' guard' : '');
     var b = document.createElement('b'); b.textContent = f.def.name; b.setAttribute('data-noi18n', '');
     var s = document.createElement('span'); s.setAttribute('data-noi18n', '');
-    d.appendChild(b); d.appendChild(s); $('tags').appendChild(d); f.tagEl = d; f.tagSub = s;
+    d.appendChild(b); d.appendChild(s); $('tags').appendChild(d); f.tagEl = d; f.tagName = b; f.tagSub = s;
     return d;
   });
 
@@ -88,16 +91,19 @@
     $('card').className = guard ? 'guard' : '';
     $('cRole').textContent = guard ? 'Security' : 'Visitor';
     $('cNum').textContent = (focus + 1) + ' / ' + figs.length;
-    $('cName').textContent = d.name; $('cTag').textContent = w.tag; $('cBio').textContent = w.bio;
+    $('cName').textContent = w.name || d.name; $('cTag').textContent = w.tag; $('cBio').textContent = w.bio;
     $('cH').textContent = L.get() === 'es' ? L.num(n / 100, { minimumFractionDigits: 2 }) + ' m' : n + ' cm';
     if ($('cShape')) $('cShape').textContent = w.shape; $('cWalk').textContent = w.walk; $('cLook').textContent = w.look;
+    if ($('cWear')) { var alt = opt.alt && opt.alt(d); $('cWear').textContent = w.wear || ''; $('cWear').hidden = $('cWearT').hidden = !w.wear; $('cBy').hidden = $('cByT').hidden = !alt; if (alt) { $('cByN').textContent = d.name; $('alt').textContent = L.t('Try it on {who}').replace('{who}', alt.name); } }
+    if (opt.pickText) $('pick').textContent = L.t(opt.pickText(d));
     $('cLookT').textContent = guard ? 'On watch' : 'At a painting'; $('cWalkT').textContent = L.get() === 'es' ? L.t('Gait') : 'Walk';
   }
-  function fillTags() { figs.forEach(function (f) { f.tagSub.textContent = words(f.def).tag; }); fitTags(); }
+  function fillTags() { figs.forEach(function (f) { var w = words(f.def); f.tagName.textContent = w.name || f.def.name; f.tagSub.textContent = w.sub || w.tag; }); fitTags(); }
   function fitTags() {                       // roles are shown only where none of them would run into the next
-    document.body.classList.remove('tight'); if (focus >= 0 || !goal.z) return;
-    var per = view.w / (2 * goal.z * Math.tan(hfov() / 2)), tight = figs.some(function (f, i) { return i && (f.tagEl.offsetWidth + figs[i - 1].tagEl.offsetWidth) / 2 + 6 > (f.x - figs[i - 1].x) * per; });
-    document.body.classList.toggle('tight', tight);
+    var on = document.body.classList; on.remove('tight', 'slim'); if (focus >= 0 || !goal.z) return;
+    var per = view.w / (2 * goal.z * Math.tan(hfov() / 2));
+    function touch() { return figs.some(function (f, i) { return i && (f.tagEl.offsetWidth + figs[i - 1].tagEl.offsetWidth) / 2 + 6 > (f.x - figs[i - 1].x) * per; }); }
+    if (touch()) on.add('tight'); if (touch()) on.add('slim');                       // still too long: smaller names
   }
   Fig.ANIMS.forEach(function (a) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = ANIM_NAMES[a]; b.dataset.a = a; b.setAttribute('aria-pressed', a === anim ? 'true' : 'false');
@@ -124,6 +130,12 @@
     placeBench(); frame(); fitTags();
     if (i >= 0) requestAnimationFrame(frame);            // the card's size is only known once it is drawn
   }
+  // somebody else in the same place, turned the same way and doing the same thing
+  function swap(i, def) {
+    var old = figs[i], f = body(def, i); ['x', 'yaw', 'yawGoal', 'tagEl', 'tagName', 'tagSub'].forEach(function (k) { f[k] = old[k]; });
+    f.root.position.set(f.x, 0, 0); f.root.rotation.y = f.yaw; scene.remove(old.root); scene.add(f.root); figs[i] = f; if (i === focus) f.play(anim); fillCard(); fillTags(); frame();
+  }
+  if ($('alt')) $('alt').addEventListener('click', function () { var d = focus >= 0 && opt.alt(figs[focus].def); if (d) swap(focus, d); });
   $('back').addEventListener('click', function () { setFocus(-1); });
   $('prev').addEventListener('click', function () { setFocus((focus + figs.length - 1) % figs.length); });
   $('next').addEventListener('click', function () { setFocus((focus + 1) % figs.length); });
