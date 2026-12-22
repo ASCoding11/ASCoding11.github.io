@@ -84,7 +84,8 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   // --- two tabs of one browser; a full stop on rubbish
   DB.write([['rooms/mo-7002/players/ua', { n: 'Alder', j: Date.now(), tm: 0, ts: Date.now() }]]); await a.evaluate(() => { document.getElementById('mp-code').value = '7002'; document.getElementById('mp-go').click(); }); check(await until(a, () => /already in a room/.test(document.getElementById('mp-err').textContent) && MO.mp.state === 'join'), 'a second tab of the same browser is told it is in a room already'); DB.write([['rooms/mo-7002', null]]);
 
-  // --- Quick match
+  // --- Quick match (its button is hidden until the owners say so; it is pressed here all the same)
+  check(await a.evaluate(() => document.querySelector('.mp-quick').hidden && document.getElementById('mp-quick').offsetParent === null), 'the Quick match button is not shown');
   await go(a, 'mp-quick'); await until(a, () => MO.mp.state === 'lobby'); await go(b, 'mp-quick'); await until(b, () => MO.mp.state === 'lobby');
   check(await b.evaluate(() => MO.mp.net.room === 'mo-pub-1' && MO.mp.me.tm === 1 && document.getElementById('mp-start').hidden && document.getElementById('mp-copy').hidden && !location.hash), 'Quick match puts both in the same room'); check(await until(a, () => MO.mp.state === 'match', 14000) && await until(b, () => MO.mp.state === 'match', 3000), 'which starts by itself'); await inPlay(a); await inPlay(b);
   await go(c, 'mp-quick'); check(await until(c, () => MO.mp.state === 'match', 8000), 'and takes a third straight into the fight');

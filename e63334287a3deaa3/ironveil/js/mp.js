@@ -57,6 +57,9 @@
     blast: 1.6,                 // a grenade against the campaign's (95 at its middle, nothing at 6 m): here it kills a whole man within about 2 m
     maxHit: 200                 // no single hit takes more than this, whatever the message says
   };
+  /* QUICK MATCH (open rooms with strangers): its button shows only when this is true. The owners decide at the opening, because a
+     changed page can still cheat there (WHAT IS CHECKED, above). Rooms with friends don't need it. */
+  const QUICK_MATCH = false;
   const TEAMS = ['Able', 'Baker'], PREFIX = 'mo', PATH = '/e63334287a3deaa3/warzone/';
   let UI = null, def = null;
 
@@ -552,6 +555,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
     const hud = $('hud'); ['<div id="mp-score" data-no-ad-refresh></div>', '<div id="mp-prac"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
     const nt = el('div', '', T('Connection lost. Reconnecting...')); nt.id = 'mp-net'; nt.setAttribute('data-noi18n', ''); nt.setAttribute('role', 'status'); app.appendChild(nt); $('mp-score').addEventListener('pointerdown', () => { tapT = performance.now() + 4000; });
     $('mp-safe').textContent = T('Protected'); $('mp-name').value = me.name;
+    document.querySelector('.mp-quick').hidden = !QUICK_MATCH;
     const m = /^#mo-([a-z0-9]{3,8})$/i.exec(location.hash); if (m) { $('mp-code').value = m[1].toLowerCase(); $('mp-go').textContent = 'Join the room'; document.querySelector('.mp-quick').hidden = true; }      // (a friend sent this link: his room, not a stranger's)
     const on = (id, fn) => $(id).addEventListener('click', fn), click = () => { if (MO.audio.ready) MO.audio.play('ui_click'); };
     on('mp-go', join); on('mp-quick', () => join(true)); $('mp-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); }); $('mp-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
