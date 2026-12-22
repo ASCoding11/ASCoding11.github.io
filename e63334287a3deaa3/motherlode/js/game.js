@@ -49,6 +49,9 @@
   var saved = null; try { saved = store.load(); } catch (e) {}
   var core = MLCore.create(saved);
   var S = function () { return core.S; };
+  // Sound is off while an ad plays, while the tab is hidden, and for good once a newer tab has taken over this save.
+  function hush() { AU.suspend(adPlaying || T.stale || document.visibilityState === 'hidden'); }
+  T.oneTab(store, hush);                                  // the tab opened last owns the save (tycoon.js)
   var set = core.S.set;
   function defSet() {
     set = core.S.set;
@@ -65,7 +68,10 @@
   var view = document.getElementById('view'), fx = document.getElementById('fx'), fxb = document.getElementById('fxb');
   var g = view.getContext('2d'), gf = fx.getContext('2d'), gb = fxb.getContext('2d');
   var VW = 0, VH = 0, DPR = 1, SC = 1, OX = 0, OX0 = 0, camY = -SURF, vy = 0, trauma = 0;
-  function kick(a) { trauma = Math.min(1, Math.max(trauma, a)); }
+  // Reduced motion (a setting of the device): no shaking, flashes or confetti here, no pulsing in the page's own styles.
+  var calmQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function calm() { return !!(calmQ && calmQ.matches); }
+  function kick(a) { if (calm()) return; trauma = Math.min(1, Math.max(trauma, a)); }
   // with the side panel open, slide the mine left so the panel doesn't cover it (when there is room to the left)
   function oxTarget() {
     if (!panel || panel.hidden || VW < 700 && VH >= 500) return OX0;
@@ -93,7 +99,7 @@
   }
   function minCam() { return -SURF - TOPPAD / SC + 6; }
   function rowsShown(m) { var M = S().mines[m]; return M.shafts.length + (M.shafts.length < D.MINES[m].shafts ? 1 : 0); }
-  function maxCam() { var bottom = rowsShown(S().cur) * ROW + 60, pad = BOTPAD; if (panel && !panel.hidden && VW < 700 && VH >= 500) pad = VH * 0.62; return Math.max(minCam(), bottom - (VH - pad) / SC); }
+  function maxCam() { var bottom = rowsShown(S().cur) * ROW + 60, pad = BOTPAD; if (panel && !panel.hidden && VW < 700 && VH >= 500) pad = VH * 0.67; return Math.max(minCam(), bottom - (VH - pad) / SC); }
   function homeCam() { return Math.max(minCam(), Math.min(maxCam(), 175 - (VH - BOTPAD) / SC)); }
   function clampCam() { camY = Math.max(minCam(), Math.min(maxCam(), camY)); }
   function toWorld(px, py) { return { x: (px - OX) / SC, y: py / SC + camY }; }
@@ -119,7 +125,7 @@
   function cashTarget() { var r = q('#coin').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
   function flyCoins(wx, wy, n) {
     var p = toScreen(wx, wy), tg = cashTarget();
-    n = Math.max(1, Math.round(n * (gfx() === 'low' ? 0.5 : 1)));
+    n = calm() ? 1 : Math.max(1, Math.round(n * (gfx() === 'low' ? 0.5 : 1)));
     for (var i = 0; i < n; i++) {
       coins.push({ x0: p.x + (Math.random() - 0.5) * 30, y0: p.y + (Math.random() - 0.5) * 20, cx: p.x + (Math.random() - 0.5) * 160, cy: Math.min(p.y, tg.y) - 60 - Math.random() * 120,
         x1: tg.x, y1: tg.y, t: -i * 0.06, dur: 0.6 + Math.random() * 0.25, spin: Math.random() * 6 });
@@ -129,6 +135,7 @@
   // Confetti. From the top of the screen, or bursting up from (x, y) in screen pixels. `top` draws it over the
   // panels too (the biggest moments only); `star` makes gold stars of it. At most 260 pieces fly at once.
   function party(n, x, y, top, star) {
+    if (calm()) return;
     n = Math.round((n || 80) * partMul());
     var cols = ['#ff4f8b', '#ffd21f', '#6be04a', '#3fb6ff', '#b04dff', '#ff8a1f'];
     for (var i = 0; i < n; i++) {
@@ -140,7 +147,7 @@
   }
   // ---------------------------------------------------------------- the banner for big moments
   var cineEl = q('#cine'), cineT = 0;
-  function flash() { cineEl.hidden = false; cineEl.classList.remove('flash'); void cineEl.offsetWidth; cineEl.classList.add('flash'); clearTimeout(cineT); cineT = setTimeout(cineOff, 700); }
+  function flash() { if (calm()) return; cineEl.hidden = false; cineEl.classList.remove('flash'); void cineEl.offsetWidth; cineEl.classList.add('flash'); clearTimeout(cineT); cineT = setTimeout(cineOff, 700); }
   function cineOff() { if (cineEl.classList.contains('go')) return; cineEl.hidden = true; cineEl.classList.remove('flash'); }
   // kicker (small label), title (big), sub (one line under it). o: { sec, sm (smaller, higher up), star (gold), flash }
   function cine(kicker, title, sub, o) {
@@ -680,7 +687,7 @@
     edgeHits = [];
     if (!modalEl.hidden) return;
     var m = S().cur, list = core.slackers(m), topY = VH < 500 ? 60 : TOPPAD + 4;
-    var botY = VH - (VH < 500 ? 36 : panel.hidden ? 110 : VW < 700 ? VH * 0.64 : 110);
+    var botY = VH - (VH < 500 ? 36 : panel.hidden ? 110 : VW < 700 ? VH * 0.69 : 110);
     var up = { n: 0, wy: -1e9 }, dn = { n: 0, wy: 1e9 };
     list.forEach(function (x) {
       var p = slackPos(m, x.kind, x.i); if (!p) return;
@@ -756,11 +763,32 @@
     toast(L('Not enough cash'), L('You need {c} more.', { c: money(short) }), '');
   }
   // Instant buy (tycoon-shop.js): the smallest cash pack that covers what is missing, while the shop is open to this player.
-  function quickOffer(short) { try { return short > 0 && window.TycoonShop && TycoonShop.quickOffer ? TycoonShop.quickOffer(short) : null; } catch (e) { return null; } }
+  // Nobody is offered it before they have the hang of the game (core.settled).
+  function quickOffer(short) { try { return short > 0 && core.settled() && window.TycoonShop && TycoonShop.quickOffer ? TycoonShop.quickOffer(short) : null; } catch (e) { return null; } }
   function quickBuy(short, label, done) {
     if (!quickOffer(short)) return false;
     AU.play('click');
     try { return TycoonShop.quickBuy(short, label, function () { done(); AU.play('big'); party(40); }); } catch (e) { return false; }
+  }
+  // The small "Buy now" button under an unaffordable Hire or Level up button ('' when there is nothing to offer).
+  function quickBtn(cost, attrs) {
+    var o = quickOffer(cost - S().cash);
+    return o ? '<button class="cb p qn" ' + attrs + '>⚡ ' + esc(L('Buy now')) + ' <small>' + esc(o.price) + '</small></button>' : '';
+  }
+  // Buy now for something that costs `cost`: get(), which buys it with the game's cash, runs once the pack is paid in, or
+  // straight away when the cash came in by itself before the tap.
+  function quickGet(cost, label, get) {
+    function go() { get(); save(); refreshPanel(true); refreshCrew(true); }
+    var short = cost - S().cash; if (short > 0) quickBuy(short, label, go); else go();
+  }
+  function quickHire(m, kind, i) {
+    var who = kind === 'shaft' ? L('{n}: manager', { n: deptName(m, kind, i) }) : kind === 'lift' ? L('Lift operator') : L('Minecart driver');
+    quickGet(core.hireCost(m, kind, i), who, function () { core.hire(m, kind, i); });
+  }
+  function quickHand(m, i) { quickGet(core.handCost(m, i), L('{n}: hired hand', { n: deptName(m, 'shaft', i) }), function () { core.hireHand(m, i); }); }
+  function quickHelp(type, m) {
+    var Lv = core.helpLevel(type, m), name = helperName(type);
+    quickGet(core.helpCost(type, m), Lv ? L('{n}: level {l}', { n: name, l: Lv + 1 }) : name, function () { core.buyHelp(type, m); });
   }
   function scrollTo(y) { var target = y - (VH / SC) / 2; camGoal = Math.max(minCam(), Math.min(maxCam(), target)); }
   var camGoal = null;
@@ -773,7 +801,7 @@
   document.addEventListener('tycoon:ad', function (e) {
     adPlaying = !!(e.detail && e.detail.playing);
     down = null; vy = 0;
-    AU.suspend(adPlaying);
+    hush();
     if (!adPlaying) { lastT = performance.now(); save(); }
   });
   view.addEventListener('pointerdown', function (e) {
@@ -820,6 +848,7 @@
     else if (e.key === 'PageUp') { camGoal = null; camY -= VH / SC * 0.8; clampCam(); }
     else if (e.key === 'Home') { camGoal = homeCam(); }
     else if ((e.key === 'c' || e.key === 'C') && !e.repeat) { openCrew(); }
+    else if ((e.key === 'm' || e.key === 'M') && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
     else if (e.key === ' ') { var m = S().cur, M = S().mines[m]; for (var i = 0; i < M.shafts.length; i++) if (!core.isAuto(m, i)) { tapShaft(m, i); break; } e.preventDefault(); }
   });
   ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { AU.start(); }, { once: false, passive: true }); });
@@ -885,9 +914,9 @@
       if (!pcur) return; var n = core.buyUp(pcur.m, pcur.kind, pcur.i, set.mode);
       if (!n) { AU.play('error'); buy.classList.add('press'); setTimeout(function () { buy.classList.remove('press'); }, 90); }
       else { buy.classList.remove('hit'); void buy.offsetWidth; buy.classList.add('hit'); }
-      save();
+      save(); return n > 0;
     }
-    buy.addEventListener('pointerdown', function (e) { e.preventDefault(); AU.start(); once(); clearTimeout(rep); rep = setTimeout(function loop() { once(); rep = setTimeout(loop, 110); }, 420); });
+    buy.addEventListener('pointerdown', function (e) { e.preventDefault(); AU.start(); clearTimeout(rep); if (once()) rep = setTimeout(function loop() { if (once()) rep = setTimeout(loop, 110); }, 420); });   // holding stops at the first level the cash can't cover
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { buy.addEventListener(ev, function () { clearTimeout(rep); }); });
     buy.addEventListener('click', function (e) { if (e.detail === 0) once(); });
     q('#pquick').addEventListener('click', function () {
@@ -900,12 +929,14 @@
     if (ph) ph.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || !pcur) return;
       if (b.id === 'phire2') { if (!core.hireHand(pcur.m, pcur.i)) { AU.play('error'); toast(L('Not enough cash'), L('You need {c} more.', { c: money(core.handCost(pcur.m, pcur.i) - S().cash) })); } save(); }
+      if (b.id === 'phandq') quickHand(pcur.m, pcur.i);
       if (b.id === 'pextra') { AU.play('click'); try { TycoonShop.open('crew'); } catch (x) {} }
       refreshPanel(true);
     });
     q('#pmg').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || !pcur) return;
       if (b.id === 'phire') { if (!core.hire(pcur.m, pcur.kind, pcur.i)) { AU.play('error'); toast(L('Not enough cash'), L('You need {c} more.', { c: money(core.hireCost(pcur.m, pcur.kind, pcur.i) - S().cash) })); } save(); }
+      if (b.id === 'phireq') quickHire(pcur.m, pcur.kind, pcur.i);
       if (b.id === 'ppow') { if (core.ability(pcur.m, pcur.kind, pcur.i)) save(); }
       refreshPanel();
     });
@@ -958,7 +989,7 @@
     }
     if (p.kind === 'shaft') handsCard(p, force);
     // manager
-    var mg = q('#pmg'), hired = core.hired(p.m, p.kind, p.i), key = hired + ':' + (d.ab > 0) + ':' + (d.cd > 0);
+    var mg = q('#pmg'), hired = core.hired(p.m, p.kind, p.i), qh = hired ? '' : quickBtn(core.hireCost(p.m, p.kind, p.i), 'id="phireq"'), key = hired + ':' + (d.ab > 0) + ':' + (d.cd > 0) + ':' + qh;
     var mtitle = p.kind === 'shaft' ? L('Shaft manager') : p.kind === 'lift' ? L('Lift operator') : L('Minecart driver');
     var pw = p.kind === 'shaft' ? L('Dig Rush') : p.kind === 'lift' ? L('Express') : L('Hustle');
     var html;
@@ -966,7 +997,7 @@
       var hc = core.hireCost(p.m, p.kind, p.i), can = S().cash >= hc;
       html = '<canvas width="112" height="112"></canvas><div class="mt"><b>' + esc(mtitle) + '</b>' +
         esc(p.kind === 'shaft' ? L('Digs for you, even while you’re away. No more tapping!') : p.kind === 'lift' ? L('Runs the lift for you, even while you’re away. No more tapping!') : L('Drives the minecart for you, even while you’re away. No more tapping!')) + '</div>' +
-        '<button class="cb ' + (can ? 'y shine' : 'off') + '" id="phire">' + esc(L('Hire')) + '<br>' + esc(money(hc)) + '</button>';
+        '<div class="bc"><button class="cb ' + (can ? 'y shine' : 'off') + '" id="phire">' + esc(L('Hire')) + '<br>' + esc(money(hc)) + '</button>' + qh + '</div>';
     } else {
       var st = d.ab > 0 ? L('On: {s}', { s: T.time(d.ab) }) : d.cd > 0 ? L('Rest: {s}', { s: T.time(d.cd) }) : L('Ready!');
       html = '<canvas width="112" height="112"></canvas><div class="mt"><b>' + esc(mtitle) + '</b>' + esc(L('{p}: double speed for 30 s.', { p: pw })) + '</div>' +
@@ -989,7 +1020,11 @@
     var f = core.flow(p.m, true);
     if (f.neck === p.kind || (f.neck === 'shafts' && p.kind === 'shaft')) note += (note ? ' ' : '') + (p.kind === 'shaft' ? L('The shafts are the slowest part of this mine: upgrading them earns more right away.') : L('This is the slowest part of the mine: upgrade it first!'));
     q('#pnote').textContent = note;
+    moreCue();
   }
+  // a fade at the bottom of the panel while there is more to scroll to
+  function moreCue() { pbody.classList.toggle('more', pbody.scrollHeight - pbody.clientHeight - pbody.scrollTop > 6); }
+  pbody.addEventListener('scroll', moreCue, { passive: true });
 
   // Hired hands in the shaft panel: hire one more, "Max" at the cap, and while the shop is open a "+1" slot to buy.
   var lastHandKey = '';
@@ -998,15 +1033,16 @@
     var el = q('#phand'); if (!el) return;
     var s = deptOf(p), x = s.x || 0, max = core.handMax(), c = core.handCost(p.m, p.i), can = x < max && S().cash >= c;
     var extra = x >= max && shopOn() && nextCrewPass(), price = extra ? (TycoonShop.price(extra) || '') : '';
-    var key = [x, max, can, !!extra, price, c > 0 ? Math.round(Math.log(c) * 100) : 0, L('Hire')].join('|');
+    var qh = x < max && !can ? quickBtn(c, 'id="phandq"') : '';
+    var key = [x, max, can, !!extra, price, qh, c > 0 ? Math.round(Math.log(c) * 100) : 0, L('Hire')].join('|');
     if (!force && key === lastHandKey && el.firstChild) return;
     lastHandKey = key;
     var pct = Math.round(D.HANDS.bonus * 100), btn;
-    if (x < max) btn = '<button class="cb ' + (can ? 'y shine' : 'off') + '" id="phire2">' + esc(L('Hire')) + '<br>' + esc(money(c)) + '</button>';
+    if (x < max) btn = '<button class="cb ' + (can ? 'y shine' : 'off') + '" id="phire2">' + esc(L('Hire')) + '<br>' + esc(money(c)) + '</button>' + qh;
     else if (extra) btn = '<button class="cb p" id="pextra">🔒 ' + esc(L('+1 slot')) + '<br>' + esc(price) + '</button>';
     else btn = '<button class="cb off" disabled>' + esc(L('Max')) + '</button>';
     el.innerHTML = '<span class="hi">👷</span><div class="mt"><b>' + esc(L('Hired hands {n}/{m}', { n: x, m: max })) + (x >= max ? ' · ' + esc(L('Max')) : '') + '</b>' +
-      esc(L('Extra miners: +{p}% output each.', { p: pct })) + (x ? ' ' + esc(L('Now +{p}%.', { p: Math.round(D.HANDS.bonus * x * 100) })) : '') + '</div>' + btn;
+      esc(L('Extra miners: +{p}% output each.', { p: pct })) + (x ? ' ' + esc(L('Now +{p}%.', { p: Math.round(D.HANDS.bonus * x * 100) })) : '') + '</div><div class="bc">' + btn + '</div>';
   }
 
   // ---------------------------------------------------------------- modals
@@ -1016,7 +1052,7 @@
     crewOn = false; starsOn = false;
     clearTimeout(cineT); cineEl.className = ''; cineEl.hidden = true;      // a card takes over from any banner still up
     q('#mtitle').textContent = title; mbody.innerHTML = html; mbox.className = small ? 'sm' : '';
-    q('#boardHost').hidden = true; modalEl.hidden = false;
+    q('#boardHost').hidden = true; modalEl.hidden = false; mbody.scrollTop = 0;
   }
   function closeModal() { modalEl.hidden = true; crewOn = false; starsOn = false; var f = onModalClose; onModalClose = null; f && f(); }
   var onModalClose = null, starsOn = false;
@@ -1039,7 +1075,7 @@
     var M = S().mines[m], d = kind === 'shaft' ? M.shafts[i] : M[kind], st = deptStatus(m, kind, i), hired = core.hired(m, kind, i), btn;
     var icon = kind === 'shaft' ? '⛏️' : kind === 'lift' ? '🛗' : '🚃', hands = kind === 'shaft' && d.x ? ' · 👷' + d.x : '';
     if (st[0] === 'slk') btn = '<button class="cb r shine" data-act="wake" data-k="' + kind + '" data-i="' + i + '">' + esc(L('Wake!')) + '</button>';
-    else if (!hired) { var hc = core.hireCost(m, kind, i); btn = '<button class="cb ' + (S().cash >= hc ? 'y shine' : 'off') + '" data-act="hire" data-k="' + kind + '" data-i="' + i + '">' + esc(L('Hire')) + ' <small>' + esc(money(hc)) + '</small></button>'; }
+    else if (!hired) { var hc = core.hireCost(m, kind, i); btn = '<div class="bc"><button class="cb ' + (S().cash >= hc ? 'y shine' : 'off') + '" data-act="hire" data-k="' + kind + '" data-i="' + i + '">' + esc(L('Hire')) + ' <small>' + esc(money(hc)) + '</small></button>' + quickBtn(hc, 'data-act="qhire" data-k="' + kind + '" data-i="' + i + '"') + '</div>'; }
     else { var inf = core.upInfo(m, kind, i, 1); btn = inf.top ? '<button class="cb off" disabled>' + esc(L('Top level')) + '</button>' : '<button class="cb ' + (inf.can ? 'g' : 'off') + '" data-act="up" data-k="' + kind + '" data-i="' + i + '">⬆ <small>' + esc(money(inf.cost)) + '</small></button>'; }
     var who = kind === 'shaft' ? (hired ? L('Manager') : L('No manager')) : kind === 'lift' ? (hired ? L('Operator') : L('No operator')) : (hired ? L('Driver') : L('No driver'));
     var shr = kind === 'shaft' && M.shafts.length > 1 ? ' · ' + pctTx(core.shaftShare(m, i)) : '';
@@ -1050,7 +1086,7 @@
     var icon = type === 'fore' ? '📋' : type === 'sup' ? '📣' : type === 'plan' ? '🗓️' : '☕';
     var what = type === 'fore' ? L('Buys upgrades for you, starting with the slowest part.') : type === 'sup' ? L('Wakes up slackers for you.') : type === 'plan' ? L('Managers use their powers by themselves.') : L('A place to rest: workers in this mine slack far less.');
     var btn = !c ? '<button class="cb off" disabled>' + esc(L('Top level')) + '</button>'
-      : '<button class="cb ' + (can ? 'y shine' : 'off') + '" data-act="help" data-t="' + type + '">' + esc(Lv ? L('Level up') : type === 'brk' ? L('Build') : L('Hire')) + ' <small>' + esc(money(c)) + '</small></button>';
+      : '<div class="bc"><button class="cb ' + (can ? 'y shine' : 'off') + '" data-act="help" data-t="' + type + '">' + esc(Lv ? L('Level up') : type === 'brk' ? L('Build') : L('Hire')) + ' <small>' + esc(money(c)) + '</small></button>' + quickBtn(c, 'data-act="qhelp" data-t="' + type + '"') + '</div>';
     var lvTx = H.max > 1 ? ' <em>' + esc(Lv ? L('Level {n} of {m}', { n: Lv, m: H.max }) : L('Not hired')) + '</em>' : Lv ? ' <em>✓</em>' : '';
     var extra = '';
     if (type === 'fore' && Lv) extra = '<div class="seg sm" data-fset><button data-on="1" class="' + (S().fore.on ? 'on' : '') + '">' + esc(L('On')) + '</button><button data-on="0" class="' + (!S().fore.on ? 'on' : '') + '">' + esc(L('Off')) + '</button></div>' +
@@ -1091,6 +1127,8 @@
     if (act === 'wake') ok = k === 'shaft' ? (core.tapShaft(m, i), true) : k === 'lift' ? core.tapLift(m) === 'wake' : core.tapYard(m) === 'wake';
     else if (act === 'hire') { ok = core.hire(m, k, i); if (!ok) toast(L('Not enough cash'), L('You need {c} more.', { c: money(core.hireCost(m, k, i) - S().cash) })); }
     else if (act === 'up') ok = core.buyUp(m, k, i, 1) > 0;
+    else if (act === 'qhire') { quickHire(m, k, i); return; }
+    else if (act === 'qhelp') { quickHelp(b.getAttribute('data-t'), m); return; }
     else if (act === 'help') { var t = b.getAttribute('data-t'); ok = core.buyHelp(t, m); if (!ok) toast(L('Not enough cash'), L('You need {c} more.', { c: money(core.helpCost(t, m) - S().cash) })); }
     else if (b.parentNode.hasAttribute('data-fset')) { core.setForeman({ on: b.getAttribute('data-on') === '1' }); AU.play('click'); }
     else if (b.parentNode.hasAttribute('data-fmode')) { core.setForeman({ mode: b.getAttribute('data-mode') }); AU.play('click'); }
@@ -1102,7 +1140,8 @@
   // Mines: every mine with its art, what it earns and how much of the company's income that is (the newest mine
   // takes nearly all of it), or what the next one costs and how much more its ore is worth.
   function openMines() {
-    var shares = core.mineShares(), sm = core.saleMult(), nOpen = S().mines.filter(function (M) { return M.open; }).length;
+    // what each mine brings in by itself (its managed parts), so the amount and the share always agree
+    var rates = S().mines.map(function (M, m) { return core.flow(m, false).rate; }), tot = rates.reduce(function (a, b) { return a + b; }, 0), sm = core.saleMult(), nOpen = S().mines.filter(function (M) { return M.open; }).length;
     var html = '<div class="grid">' + D.MINES.map(function (MD, m) {
       var M = S().mines[m], prevOpen = m === 0 || S().mines[m - 1].open, here = S().cur === m, cost = core.mineCost(m), short = cost - S().cash;
       var btn = M.open ? (here ? '<button class="cb off" disabled>' + esc(L('You are here')) + '</button>' : '<button class="cb b" data-go="' + m + '">' + esc(L('Go there')) + '</button>')
@@ -1110,8 +1149,8 @@
           (short > 0 && quickOffer(short) ? '<button class="cb p" data-quick="' + m + '">⚡ ' + esc(L('Buy now')) + ' ' + esc(quickOffer(short).price) + '</button>' : '')
         : '<button class="cb off" disabled>🔒 ' + esc(L('Open {n} first', { n: L(D.MINES[m - 1].name) })) + '</button>';
       var info;
-      if (M.open) info = '<span>' + esc(L('{n} of {t} shafts · {r}', { n: M.shafts.length, t: MD.shafts, r: money(core.flow(m, false).rate * sm) + '/s' })) + '</span>' +
-        (nOpen > 1 ? '<div class="shr"><i style="width:' + Math.max(2, shares[m] * 100).toFixed(1) + '%"></i></div><span class="shl">' + esc(L('{p} of your income', { p: pctTx(shares[m]) })) + '</span>' : '');
+      if (M.open) info = '<span>' + esc(L('{n} of {t} shafts · {r}', { n: M.shafts.length, t: MD.shafts, r: money(rates[m] * sm) + '/s' })) + '</span>' +
+        (nOpen > 1 ? '<div class="shr"><i style="width:' + Math.max(2, tot ? rates[m] / tot * 100 : 0).toFixed(1) + '%"></i></div><span class="shl">' + esc(L('{p} of your income', { p: pctTx(tot ? rates[m] / tot : 0) })) + '</span>' : '');
       else info = '<span class="step">' + esc(L('Ore worth {x} times more', { x: T.fmt(MD.mult / D.MINES[m - 1].mult) })) + '</span>' +
         (prevOpen && short > 0 ? '<div class="shr"><i style="width:' + Math.max(2, Math.min(100, S().cash / cost * 100)).toFixed(1) + '%"></i></div><span class="shl">' + esc(L('{c} more', { c: money(short) })) + '</span>' : '');
       return '<div class="card mine' + (M.open ? '' : ' lock') + '"><div class="art"><canvas data-art="' + m + '" width="400" height="168"></canvas></div><b>' + esc(L(MD.name)) + '</b>' + info + btn + '</div>';
@@ -1153,12 +1192,17 @@
       item('stars', '⭐', L('Stars') + ' · ' + T.fmt(S().stars), can ? L('Cash in: +{n} Stars, income x{x}', { n: T.fmt(core.starsFor()), x: multTx(core.starGainMult()) }) : L('Each Star: +{p}% income for good', { p: Math.round(core.starVal() * 100) }), ready) +
       item('troph', '🏆', L('Trophies') + ' · ' + nt + '/' + D.TROPHIES.length, L('Each trophy: +2% income for good')) +
       item('mines', '🗺️', L('Mines'), L('{n} of {t} open', { n: S().mines.filter(function (M) { return M.open; }).length, t: D.MINES.length })) +
-      item('set', '⚙', L('Settings'), L('Sound, graphics, language, save code')) + '</div>';
+      item('set', '⚙', L('Settings'), store.ok ? L('Sound, graphics, language, save code') : L('This browser isn’t saving your game: copy your save code here'), !store.ok) +
+      item('mute', set.mute ? '🔇' : '🔊', set.mute ? L('Sound is off') : L('Sound is on'), set.mute ? L('Tap to turn it on') : L('Tap to turn it off')) +
+      '<a class="mi" href="../"><span class="ci">⬅️</span><span class="cn"><b>' + esc(L('Back to the Back Room')) + '</b><span>' + esc(store.ok ? L('Your mine is saved') : L('More games')) + '</span></span></a></div>';
     openModal(L('Menu'), html, true);
     [].forEach.call(mbody.querySelectorAll('[data-mi]'), function (b) {
-      b.addEventListener('click', function () { var w = b.getAttribute('data-mi'); if (w === 'stars') openStars(); else if (w === 'troph') openTrophies(); else if (w === 'mines') openMines(); else openSettings(); });
+      b.addEventListener('click', function () { var w = b.getAttribute('data-mi'); if (w === 'stars') openStars(); else if (w === 'troph') openTrophies(); else if (w === 'mines') openMines(); else if (w === 'mute') { mute(!set.mute); openMenu(); } else openSettings(); });
     });
   }
+  // Sound: two sliders in Settings, and one switch over both of them (the menu, or M).
+  function applySound() { AU.set(set.mute ? 0 : set.sfx, set.mute ? 0 : set.music); }
+  function mute(on) { set.mute = !!on; applySound(); save(); }
   // ---------------------------------------------------------------- Stars: cashing in and the Star Powers
   var POW = {
     crew: ['🤝', 'Loyal Crew', function (l) { var n = D.POWERS.crew.shafts[l - 1]; return n === 1 ? L('In every mine the lift operator, the minecart driver and the first shaft manager work for free.') : L('In every mine the lift operator, the minecart driver and the managers of the first {n} shafts work for free.', { n: n }); }, function (l) { return String(D.POWERS.crew.shafts[l - 1]); }],
@@ -1167,7 +1211,7 @@
     gear: ['⚙️', 'Greased Gear', function (l) { return L('The lift and the minecart move {p}% faster.', { p: Math.round(D.POWERS.gear.add * l * 100) }); }, function (l) { return Math.round(D.POWERS.gear.add * l * 100) + '%'; }],
     arm: ['💪', 'Strong Arm', function (l) { return L('Every tap chips {n} nuggets.', { n: l + 1 }); }, function (l) { return String(l + 1); }],
     deal: ['🏷️', 'Haggler', function (l) { return L('New shafts and new mines cost {p}% less.', { p: Math.round(D.POWERS.deal.off * l * 100) }); }, function (l) { return Math.round(D.POWERS.deal.off * l * 100) + '%'; }],
-    night: ['🌙', 'Night Shift', function (l) { return L('Away earnings count {h} more hours.', { h: D.POWERS.night.hours * l }); }, function (l) { return '+' + D.POWERS.night.hours * l + ' h'; }]
+    night: ['🌙', 'Night Shift', function (l) { var h = D.POWERS.night.hours * l; return h === 1 ? L('Away earnings count 1 more hour.') : L('Away earnings count {h} more hours.', { h: h }); }, function (l) { return '+' + D.POWERS.night.hours * l + ' h'; }]
   };
   function powerCard(id, justBought) {
     var P = D.POWERS[id], info = POW[id], lv = core.powerLevel(id), cost = core.powerCost(id), can = cost && core.starsLeft() >= cost;
@@ -1183,6 +1227,7 @@
       '<div class="sgain">' + esc(can ? L('+{n} Stars are waiting', { n: T.fmt(gain) }) : (now ? L('Earn {c} more to bank more Stars', { c: money(need) }) : L('Earn {c} more to bank your first Stars', { c: money(need) }))) + '</div>' +
       '<div class="bar sbar"><i style="width:' + (ns.p * 100).toFixed(1) + '%"></i></div>' +
       '<div class="snext">' + esc(L('Next Star: earn {c} more', { c: money(ns.left) })) + '</div>' +
+      (can ? '<div class="swarn">' + esc(L('Your {a} in cash goes too: the new run starts with {b}.', { a: money(S().cash), b: money(core.headCash()) })) + '</div>' : '') +
       '<button class="cb ' + (can ? 'y shine' : 'off') + '" id="starGo">' + esc(can ? L('Cash in: +{n} ⭐', { n: T.fmt(gain) }) : L('Not yet')) + '</button>' +
       '<p class="note">' + esc(L('Cashing in starts every mine again from Shaft 1. You keep your Stars, Star Powers, Foreman, Supervisor and Planner, trophies, goals and boosts, so the next run goes much faster.')) + '</p></div>';
     var left = core.starsLeft();
@@ -1227,9 +1272,9 @@
       '<div class="srow"><button class="cb r" id="sReset" style="width:100%">' + esc(L('Start over')) + '</button></div>';
     openModal(L('Settings'), html, true);
     q('#boardHost').hidden = false;
-    q('#sSfx').addEventListener('input', function () { set.sfx = +this.value; AU.set(set.sfx, set.music); });
+    q('#sSfx').addEventListener('input', function () { set.sfx = +this.value; if (set.sfx > 0) set.mute = false; applySound(); });
     q('#sSfx').addEventListener('change', function () { AU.play('coin'); save(); });
-    q('#sMus').addEventListener('input', function () { set.music = +this.value; AU.set(set.sfx, set.music); });
+    q('#sMus').addEventListener('input', function () { set.music = +this.value; if (set.music > 0) set.mute = false; applySound(); });
     q('#sGfx').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; set.gfx = b.getAttribute('data-v'); [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); }); resize(); save(); });
     q('#sNum').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; set.sci = b.getAttribute('data-v') === '1'; T.sci = set.sci; [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); }); save(); });
     q('#sExp').addEventListener('click', function () { save(); q('#sCode').value = store.exportText(core.save()); q('#sCode').select(); });
@@ -1249,7 +1294,7 @@
     var html = '<div class="ctr welc"><div class="wl"><p>' + esc(L('Welcome back! Your managers kept the mine going:')) + '</p>' +
       '<div class="big" id="wAmt">+' + esc(money(res.cash)) + '</div>' +
       '<p class="note">' + esc(L('Counted: {t} ({h} h max).', { t: T.time(res.sec), h: capH })) + ' ' +
-      esc(core.perks.offline ? L('Idle Pro: away earnings at 100%, up to {h} hours.', { h: capH }) : L('Away earnings are 50% of what your managed mine makes, up to {h} hours. Only parts with a manager earn.', { h: capH })) + '</p></div>' +
+      esc(core.perks.offline ? L('Idle Pro: away earnings at 100%, up to {h} hours.', { h: capH }) : L('Away earnings are 50% of what your managed mine makes, up to {h} hours. Only parts with a manager earn.', { h: capH })) + (res.boost > 0 ? ' ' + esc(L('Your boost ran for {t} of that time.', { t: T.time(res.boost) })) : '') + '</p></div>' +
       '<button class="cb adw" id="wAd" type="button" data-no-ad-refresh hidden><span class="tv" aria-hidden="true">📺</span>' + esc(L('Watch ad: double it')) + '<small class="adt">AD</small></button>' +
       '<button class="cb y shine" id="wGo" style="width:100%;min-height:58px;font-size:22px;margin-top:8px">' + esc(L('Collect!')) + '</button></div>';
     openModal(L('Welcome back'), html, true);
@@ -1295,7 +1340,7 @@
   // ---------------------------------------------------------------- HUD
   var cashEl = q('#cash'), incEl = q('#inc'), dispCash = core.S.cash, hudT = 0, hold = 0, starTold = false, starsT = 0;
   function updateHud(force) {
-    var gl = core.goal(), cnt = core.count(gl.kind, gl.i), pr = Math.min(1, cnt / gl.n);
+    var gl = core.goal(), cnt = core.goalCount(gl), pr = Math.min(1, cnt / gl.n);
     q('#goal').hidden = false;
     q('#gtx').textContent = L(gl.text, { c: money(gl.n) });
     q('#gbar').style.width = Math.max(3, pr * 100) + '%';
@@ -1308,12 +1353,13 @@
     q('#starTx').textContent = ready ? 'x' + multTx(core.starGainMult()) : T.fmt(S().stars) + (gainS >= D.STAR.min ? ' +' + T.fmt(gainS) : '');
     if (ready && !starTold) { starTold = true; toast('⭐ ' + L('Time to cash in!'), L('Stars would multiply your income by {x}.', { x: multTx(core.starGainMult()) }), 'gold'); }
     if (!ready && gainS < D.STAR.min) starTold = false;
-    q('#menuN').hidden = true; q('#menuBtn').classList.remove('alert');
+    q('#menuN').hidden = store.ok;
     if (starsOn && !modalEl.hidden && Date.now() - starSure > 4000 && !crewHeld) { starsT += 1; if (starsT >= 4) { starsT = 0; renderStars(); } }
     // the dock shows a button once it is useful: Crew after the first hire (or anyone slacking), Mines from the 5th shaft
     var M0 = S().mines, crewOk = S().stats.hired > 0 || core.perks.auto, minesOk = M0.some(function (M, k) { return k > 0 && M.open; }) || M0[0].shafts.length >= 5 || core.goal().kind === 'mines';
     var dk = q('#dock'), was = q('#crewBtn').hidden + ':' + q('#minesBtn').hidden;
     q('#crewBtn').hidden = !crewOk; q('#minesBtn').hidden = !minesOk;
+    document.body.classList.toggle('adon', !!q('#ads .adb:not([hidden])'));   // a phone's dock makes room for the ad button
     if (!force && was !== q('#crewBtn').hidden + ':' + q('#minesBtn').hidden) { dk.classList.remove('pop'); void dk.offsetWidth; dk.classList.add('pop'); }
     // a "!" on Mines when the next mine can be opened
     var nx = -1; M0.forEach(function (M, k) { if (nx < 0 && !M.open) nx = k; });
@@ -1336,6 +1382,7 @@
   // ---------------------------------------------------------------- loop
   var lastT = performance.now(), saveT = 0;
   function frame(now) {
+    if (T.stale) return;                                  // a newer tab has the save: this one stops for good
     var dt = Math.min(0.25, Math.max(0, (now - lastT) / 1000)); lastT = now;
     tNow += dt;
     if (!adPlaying) core.tick(dt);
@@ -1361,11 +1408,21 @@
   }
 
   // ---------------------------------------------------------------- saving
-  function save() { try { core.touch(Date.now()); store.save(core.save()); } catch (e) {} }
+  // When the browser won't keep the save (storage full or blocked) the player hears about it once, and the menu carries a
+  // "!" and points at the save code for as long as it lasts.
+  var saveTold = false;
+  function save() {
+    if (T.stale) return;
+    try { core.touch(Date.now()); store.save(core.save()); } catch (e) { store.ok = false; }
+    if (store.ok || T.stale || saveTold || tBusy) return;
+    saveTold = true;
+    toast(L('Your game isn’t being saved'), L('This browser won’t store it. Copy your save code from Settings.'), 'pink');
+  }
   addEventListener('pagehide', save);
   document.addEventListener('visibilitychange', function () {
+    hush();
     if (document.visibilityState === 'hidden') save();
-    else { var r = core.offline(Date.now()); if (r.cash > 0) welcome(r); save(); lastT = performance.now(); }
+    else if (T.tabOk()) { var r = core.offline(Date.now()); if (r.cash > 0) welcome(r); save(); lastT = performance.now(); }
   });
   function loadState(o) {
     var perks = {}; for (var k in core.perks) perks[k] = core.perks[k];
@@ -1373,7 +1430,7 @@
     window.Motherlode.core = core;
     core.setPerks(perks);
     core.on(juice);
-    defSet(); AU.set(set.sfx, set.music); vis = {}; resize(); camY = homeCam(); dispCash = core.S.cash; closePanel(); save();
+    defSet(); applySound(); vis = {}; resize(); camY = homeCam(); dispCash = core.S.cash; closePanel(); save();
   }
 
   // ---------------------------------------------------------------- dev tools (localhost ?dev=1 or an automated browser)
@@ -1408,7 +1465,7 @@
     scrollTo: function (y) { camGoal = null; vy = 0; camY = y; clampCam(); }, toScreen: toScreen, world: { ROW: ROW, UPB: UPB, MGR: MGR, LIFTB: LIFTB, YARDB: YARDB, LIFTM: LIFTM, YARDM: YARDM, RAIL0: RAIL0, RAIL1: RAIL1, RAILY: RAILY }, setPerks: function (p) { core.setPerks(p); save(); }, toast: toast };
   addEventListener('resize', function () { resize(); });
   resize(); camY = homeCam();
-  AU.set(set.sfx, set.music);
+  applySound();
   if (window.TycoonShop) try { core.setPerks(TycoonShop.perksNow('motherlode')); } catch (e) {}
   var away = core.offline(Date.now());
   core.checkNow();
@@ -1419,7 +1476,7 @@
   else if (!saved) setTimeout(function () { toast(L('Welcome to Idle Mine Tycoon!'), L('Tap the miner to dig. Every tap pays!'), 'gold'); }, 400);
   if (devOK) dev();
   document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'motherlode', core: core } }));
-  if (window.TycoonShop) TycoonShop.attach({ game: 'motherlode', core: shopCore, toast: function (txt) { toast(txt, '', 'pink'); } });
-  if (window.TycoonAds) TycoonAds.attach({ game: 'motherlode', core: shopCore, toast: function (txt) { toast(txt, '', 'pink'); } });
+  if (window.TycoonShop && TycoonShop.attach) TycoonShop.attach({ game: 'motherlode', core: shopCore, toast: function (txt) { toast(txt, '', 'pink'); } });
+  if (window.TycoonAds && TycoonAds.attach) TycoonAds.attach({ game: 'motherlode', core: shopCore, toast: function (txt) { toast(txt, '', 'pink'); } });
   requestAnimationFrame(function (t) { lastT = t; frame(t); });
 })();
