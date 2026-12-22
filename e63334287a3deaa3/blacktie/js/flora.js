@@ -449,9 +449,9 @@
   };   // (rocks.js adds its own, with the land's material as a fifth entry)
   // metres at which a plant steps down a level, and at last out of sight (divided by its scale)
   var DIST = {
-    low: { tree: [0, 26, 80, 420], bush: [0, 13, 42, 150], ground: [0, 9, 20, 30], pot: [0, 9, 30, 70], patch: [0, 13, 42, 200], face: [0, 12, 55, 800], stone: [0, 6, 24, 220] },
-    medium: { tree: [24, 62, 170, 650], bush: [13, 34, 85, 270], ground: [8, 20, 42, 62], pot: [9, 22, 55, 130], patch: [12, 30, 80, 340], face: [15, 44, 130, 1300], stone: [8, 24, 70, 480] },
-    high: { tree: [38, 110, 270, 900], bush: [22, 58, 140, 400], ground: [13, 32, 68, 100], pot: [14, 36, 90, 190], patch: [20, 50, 130, 480], face: [26, 76, 210, 1900], stone: [13, 38, 110, 700] }
+    low: { tree: [0, 26, 80, 420], bush: [0, 13, 42, 150], ground: [0, 9, 20, 30], pot: [0, 9, 30, 70], patch: [0, 13, 42, 200], face: [0, 10, 40, 560], stone: [0, 6, 24, 220] },
+    medium: { tree: [24, 62, 170, 650], bush: [13, 34, 85, 270], ground: [8, 20, 42, 62], pot: [9, 22, 55, 130], patch: [12, 30, 80, 340], face: [11, 32, 95, 900], stone: [8, 24, 70, 480] },
+    high: { tree: [38, 110, 270, 900], bush: [22, 58, 140, 400], ground: [13, 32, 68, 100], pot: [14, 36, 90, 190], patch: [20, 50, 130, 480], face: [20, 58, 165, 1500], stone: [13, 38, 110, 700] }
   };
 
   // ------------------------------------------------------------------ the material: one for every plant
@@ -564,7 +564,7 @@
       var l = Q[kind], n = l.k.length, K = KIND[kind], order = new Uint32Array(n), key = new Int32Array(n), i, j;
       for (i = 0; i < n; i++) { order[i] = i; key[i] = (Math.floor(l.r[i * 6] / CS) + 400) * 1000 + Math.floor(l.r[i * 6 + 2] / CS) + 400; }
       order = Array.prototype.slice.call(order).sort(function (a, b) { return key[a] - key[b]; });
-      var g = { kind: kind, n: n, r: new Float32Array(n * 6), c: new Float32Array(n * 3), k: new Float32Array(n), m: l.m ? new Float32Array(n * 9) : null, lod: new Int8Array(n).fill(-1), T: dist[K[0]], rad: K[1], cy: K[2], mesh: [], cnt: [0, 0, 0, 0], sh: null, scnt: 0, far: 0 }, gi = G.length, last = -1, cell = null;
+      var g = { kind: kind, n: n, r: new Float32Array(n * 6), c: new Float32Array(n * 3), k: new Float32Array(n), m: l.m ? new Float32Array(n * 9) : null, lod: new Int8Array(n).fill(-1), T: dist[K[0]], rad: K[1], cy: K[2], mesh: [], cnt: [0, 0, 0, 0], sh: null, scnt: 0, far: 0, back: K[0] === 'face' }, gi = G.length, last = -1, cell = null;
       for (i = 0; i < n; i++) {
         var o = order[i]; for (j = 0; j < 6; j++) g.r[i * 6 + j] = l.r[o * 6 + j]; for (j = 0; j < 3; j++) g.c[i * 3 + j] = l.c[o * 3 + j]; g.k[i] = l.k[o]; if (l.m) for (j = 0; j < 9; j++) g.m[i * 9 + j] = l.m[o * 9 + j];
         if (key[o] !== last) { last = key[o]; cell = map[last]; if (!cell) { cell = map[last] = { x0: Math.floor(l.r[o * 6] / CS) * CS, z0: Math.floor(l.r[o * 6 + 2] / CS) * CS, y0: 1e9, y1: -1e9, rg: [], d: 0 }; cells.push(cell); } cell.rg.push(gi, i, i); }
@@ -642,6 +642,7 @@
           // a plant keeps its level until it is clearly past the line, so one on the line does not flicker
           if (L < 0) L = d < t[0] ? 0 : d < t[1] ? 1 : d < t[2] ? 2 : d < t[3] ? 3 : 4; else { while (L > 0 && d < t[L - 1] * 0.94) L--; while (L < 4 && d > t[L] * 1.06) L++; }
           lod[j] = L; if (L > 3) continue;
+          if (g.back) { var w = g.m, z = j * 9; if (dx * w[z + 6] + dy * w[z + 7] + dz * w[z + 8] > 0.24 * d * s * s) continue; }   // set in a slope that faces away
           if (one) { var rad = g.rad * s, out = false; for (var u = 0; u < 4; u++) { q = pl[u]; if (q.normal.x * px + q.normal.y * py + q.normal.z * pz + q.constant < -rad) { out = true; break; } } if (out) continue; }
           if (pn + 2 > pick.length) { var np = new Int32Array(pick.length * 2); np.set(pick); pick = np; }
           pick[pn++] = j; pick[pn++] = gi * 4 + L; g.cnt[L]++;

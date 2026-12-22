@@ -145,11 +145,11 @@
     S.forEach(function (s) {
       var best = null, bd = 2.7, how = 0;
       out.forEach(function (c) {
-        if (!c.up !== !s.up || Math.abs(c.h - s.h) > (s.up ? 9 : 0.3)) return;
+        if (!c.up !== !s.up || !c.hang !== !s.hang || Math.abs(c.h - s.h) > (s.up ? 9 : 0.3)) return;
         var f = c.P[0], l = c.P[c.P.length - 1];
         [[l, s.a, 1], [l, s.b, 2], [f, s.b, 3], [f, s.a, 4]].forEach(function (q) { var d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]); if (d < bd && Math.abs(q[0][2] - q[1][2]) < 1.2) { bd = d; best = c; how = q[2]; } });
       });
-      if (!best) { out.push({ P: [s.a, s.b], h: s.h, deep: s.deep, t: s.t, up: s.up, plain: s.plain }); return; }
+      if (!best) { out.push({ P: [s.a, s.b], h: s.h, deep: s.deep, t: s.t, up: s.up, plain: s.plain, hang: s.hang }); return; }
       var P = best.P; if (how > 2) P.reverse(); var e = P.length - 1, p = how === 1 || how === 4 ? s.a : s.b, q = how === 1 || how === 4 ? s.b : s.a;   // continue from e-1 -> e with p -> q
       var ax = P[e][0] - P[e - 1][0], az = P[e][1] - P[e - 1][1], bx = q[0] - p[0], bz = q[1] - p[1], det = ax * bz - az * bx, x = (P[e][0] + p[0]) / 2, z = (P[e][1] + p[1]) / 2;
       if (Math.abs(det) > 0.03 * Math.hypot(ax, az) * Math.hypot(bx, bz)) { var t = ((p[0] - P[e][0]) * bz - (p[1] - P[e][1]) * bx) / det, ix = P[e][0] + ax * t, iz = P[e][1] + az * t; if (Math.hypot(ix - x, iz - z) < 2.6) { x = ix; z = iz; } }
@@ -206,15 +206,14 @@
           P.forEach(function (p) { p.top = p.y + p.h; p.lo = p.y - 0.6; });
           wallLine(P, c.t, Cv('#c4c0b6', 0.96), { tall: true, over: 0.06, cap: 0.14 });
           if (!c.plain) gutter(P, c.t);
-          // piers against it, holes for the water to come out, and here and there something green hanging over the top
-          for (i = 2, t = 0; i < n - 2; i++) {
-            p = P[i]; t += Math.hypot(P[i].x - P[i - 1].x, P[i].z - P[i - 1].z); var F = frame(p.x, p.z, 0, 0, -p.nx, -p.nz), f = c.t / 2;
+          // holes for the water to come out, and here and there something green hanging over the top
+          for (i = 2; i < n - 2; i++) {
+            p = P[i]; var F = frame(p.x, p.z, 0, 0, -p.nx, -p.nz), f = c.t / 2;
             if (p.h > 1.7) { B.quad(B.bucket('dark', p.x, p.z, 'flat'), fp(F, -0.05, p.y + 0.5, f + 0.008), fp(F, 0.05, p.y + 0.5, f + 0.008), fp(F, 0.05, p.y + 0.62, f + 0.008), fp(F, -0.05, p.y + 0.62, f + 0.008), [0, 0, 1, 0, 1, 1, 0, 1], WHITE); }
-            if (t > 10.5 && p.h > 2.3) { t = 0; fbox('rubble', F, 0, p.y - 0.4, 0.95, p.h + 0.24, 0.3, Cv('#c4c0b6', 0.94), 'shell', f - 0.02, { uvs: 2, ao: 0.3 }); fbox('stone', F, 0, p.top - 0.16, 1.07, 0.14, 0.38, CAP, 'shell', f - 0.02, { uvs: 1.5, ao: 0, bottom: true }); }
-            else if (r() < 0.16 && p.h > 1.5) { var g = r(), w = 1.4 + r() * 1.6; K.climbers(K.faceFrame(p.x - p.nx * f, p.z - p.nz * f, 1, 0, 0, 0, -p.nx, -p.nz), w, p.top - 0.5 - g * 1.4, p.top + 0.25, r() < 0.82 ? 'ivy' : 'boug'); }
+            if (r() < 0.19 && p.h > 1.5) { var g = r(), w = 1.4 + r() * 1.6; K.climbers(K.faceFrame(p.x - p.nx * f, p.z - p.nz * f, 1, 0, 0, 0, -p.nx, -p.nz), w, p.top - 0.5 - g * 1.4, p.top + 0.25, r() < 0.82 ? 'ivy' : 'boug'); }
           }
         } else {
-          P.forEach(function (p) { p.top = p.y + c.h; p.lo = Math.min(p.y, W.terrainH(p.x, p.z)) - c.deep; });
+          P.forEach(function (p) { p.top = p.y + c.h; p.lo = (c.hang ? p.y : Math.min(p.y, W.terrainH(p.x, p.z))) - c.deep; });
           wallLine(P, c.t, Cv('#cfcabf', 1));
           [[P[0], P[1]], [P[n - 1], P[n - 2]]].forEach(function (q) { endStone(q[0].x, q[0].z, q[0].y, Math.atan2(q[1].x - q[0].x, q[1].z - q[0].z)); });
         }
@@ -419,39 +418,79 @@
     RP.Open.add(F, 0, y, 8.2, 5.2, 'grille', { rise: 1.45, edge: 0, deep: 1.6, col: C('#2c2f31'), wall: new T.Color(0.42, 0.39, 0.33) });
   };
 
-  // A viaduct on a road's `bridge: [i0, i1]` segments: a deck to walk on, parapets, tall stone arches under it.
+  // A tall stone bridge over a gorge: one round arch from cliff to cliff, its haunches opened by smaller arches so the
+  // sea and the sky show through. The deck (what cars and people stand on) follows the road's own points; the arch under
+  // it is straight. opts: at (metres along the straight line between its ends to the arch's middle), r (the arch's
+  // radius), foot (the height it springs from), small ([metres from the middle, width] of the openings on either side)
   K.bridge = function (L, road, opts) {
-    opts = opts || {};
-    var i0 = road.bridge[0], i1 = road.bridge[1], w = road.w, sc = Cv(opts.col || '#cdc6b7', 1), ring = Cv('#d3ccbd', 1), dk = sc.clone().multiplyScalar(0.8);
-    for (var k = i0; k < i1; k++) {
-      var a = road.pts[k], b = road.pts[k + 1], Ln = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = Math.atan2(b[0] - a[0], b[1] - a[1]);
-      var cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2, c = Math.cos(dir), s = Math.sin(dir), ya = a[2], yb = b[2], ym = (ya + yb) / 2;
-      B.box('rubble', cx, ym - 1.5, cz, w + 1.6, 1.46, Ln + 0.3, dir, { col: sc, uvs: 2.2, cls: 'shell', bottom: true, noTop: true });
-      W.addBox({ x: cx, z: cz, y0: ym - 1.5, y1: Math.max(ya, yb), hx: w / 2 + 0.8, hz: Ln / 2 + 0.15, yaw: dir, mat: 'stone', ramp: [ya, yb], deck: true, kind: 'bridge' });
-      var floor = Math.min(W.terrainH(cx, cz), 0) - 1, rise = Math.min(Ln * 0.45, ym - 1.5 - floor - 1), sp = Ln - 2.4;
+    var i0 = road.bridge[0], i1 = road.bridge[1], w = road.w, way = road.pts.slice(i0, i1 + 1), A = way[0], E = way[way.length - 1], len = Math.hypot(E[0] - A[0], E[1] - A[1]), ux = (E[0] - A[0]) / len, uz = (E[1] - A[1]) / len;
+    var at = opts.at, R = opts.r, ys = opts.foot, top = Math.min(A[2], E[2]) - 1.12, hb = w / 2 + 0.42, mx = A[0] + ux * at, mz = A[1] + uz * at, k, i;
+    var wall = Cv('#d2cdc2', 1), pale = Cv('#ddd8cd', 1), dim = wall.clone().multiplyScalar(0.72), tone = ['#ddd8cd', '#cfc9bc', '#d8d1c2', '#c9c5ba'].map(function (h) { return Cv(h, 1); });
+    // the deck: what one stands on, and its two parapets
+    for (k = i0; k < i1; k++) {
+      var a = road.pts[k], b = road.pts[k + 1], Ln = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = Math.atan2(b[0] - a[0], b[1] - a[1]), cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2, c = Math.cos(dir), s = Math.sin(dir), ym = (a[2] + b[2]) / 2;
+      W.addBox({ x: cx, z: cz, y0: ym - 1.5, y1: Math.max(a[2], b[2]), hx: w / 2 + 0.8, hz: Ln / 2 + 0.15, yaw: dir, mat: 'stone', ramp: [a[2], b[2]], deck: true, kind: 'bridge' });
       [-1, 1].forEach(function (sd) {
-        var ox = sd * (w / 2 + 0.5) * c, oz = -sd * (w / 2 + 0.5) * s;
+        var ox = sd * (w / 2 + 0.5) * c, oz = -sd * (w / 2 + 0.5) * s, F = frame(cx + ox, cz + oz, 0, 0, sd * c, -sd * s), n = Math.floor(Ln / 1.15);
         W.addBox({ x: cx + ox, z: cz + oz, y0: ym - 1.5, y1: ym + 1.05, hx: 0.25, hz: Ln / 2 + 0.15, yaw: dir, mat: 'stone', cover: true, kind: 'parapet' });
-        K.WALLS.push({ a: [a[0] + ox, a[1] + oz, ya], b: [b[0] + ox, b[1] + oz, yb], h: 0.95, deep: 0.25, t: 0.46 });
-        var F = frame(cx + sd * (w / 2 + 0.6) * c, cz - sd * (w / 2 + 0.6) * s, 0, 0, sd * c, -sd * s), ys = ym - 1.5 - rise;
-        // a strip of asphalt's edge to the parapet, a string course outside, the arch's ring of blocks
-        fbox('dressed', F, 0, ym - 0.18, Ln + 0.3, 0.2, 0.36, ring, 'shell', 0.1, { uvs: 1.5, ao: 0, bottom: true });
-        K.rib('dressed', F, 0, ys, sp, rise, 0.6, 0.1, ring, { n: 22, alt: Cv('#bfb7a6', 0.95), cls: 'shell' });
-        // spandrels: the wall between the arch and the deck
-        var h = B.bucket('rubble', cx, cz, 'shell'), A = Q.arc(sp, rise, 20), i, p, q, y1 = ym - 1.45;
-        for (i = 0; i < A.length - 1; i++) { p = A[i]; q = A[i + 1]; B.quad(h, fp(F, p[0], ys + p[1], 0), fp(F, q[0], ys + q[1], 0), fp(F, q[0], y1, 0), fp(F, p[0], y1, 0), [p[0] / 2.2, (ys + p[1]) / 2.2, q[0] / 2.2, (ys + q[1]) / 2.2, q[0] / 2.2, y1 / 2.2, p[0] / 2.2, y1 / 2.2], sc); }
-        var ex = fp(F, 0, ym, -0.1); B.box('concrete', ex.x, ym - 0.2, ex.z, 0.55, 0.215, Ln + 0.3, dir, { col: C('#b7b1a4'), uvs: 3, cls: 'shell', ao: 0, noSides: true });
+        K.WALLS.push({ a: [a[0] + ox, a[1] + oz, a[2]], b: [b[0] + ox, b[1] + oz, b[2]], h: 0.95, deep: 0.25, t: 0.46, hang: true });
+        for (i = 0; i < n; i++) fbox('dressed', F, (i + 0.5) / n * Ln - Ln / 2, ym - 1.0, 0.38, 0.46, 0.46, tone[(i + k) % 4], 'detail', -0.04, { uvs: 1.5, ao: 0.2, bottom: true, noTop: true });   // the stones that carry its edge
       });
-      // piers at each end of the span down to the ground (the abutments are the cliffs)
-      [a, b].forEach(function (p, pi) {
-        if ((pi === 0 && k === i0) || (pi === 1 && k === i1 - 1)) return;
-        var g = Math.min(W.terrainH(p[0], p[1]), 0) - 2;
-        B.box('rubble', p[0], g, p[1], w + 1.2, p[2] - 1.4 - g, 2.6, dir, { col: sc, uvs: 2.2, cls: 'shell', collide: 'stone', kind: 'pier' });
-        if (!pi) { B.box('dressed', p[0], ym - 1.5 - rise - 0.2, p[1], w + 1.7, 0.34, 3.1, dir, { col: ring, uvs: 1.6, cls: 'shell', ao: 0, bottom: true }); B.box('dressed', p[0], 0.4, p[1], w + 1.9, 1.5, 3.3, dir, { col: dk, uvs: 1.6, cls: 'shell', ao: 0.3 }); }
-      });
-      // the underside of the arch
-      var U = frame(cx, cz, 0, 0, c, -s); Q.soffit('rubble', U, 0, ym - 1.5 - rise, Q.arc(sp, rise, 20), -(w / 2 + 0.6), w / 2 + 0.6, dk, 'shell', 2.2);
     }
+    var o = w / 2;   // a course of long stones along either edge
+    [1, -1].forEach(function (sd) { var sec = [[o - 0.12, -0.02], [o + 0.98, -0.02], [o + 0.98, -0.2], [o + 1.06, -0.26], [o + 1.06, -0.5], [o + 0.42, -0.56], [o + 0.42, -1.16]].map(function (q) { return [q[0] * sd, q[1]]; }); if (sd < 0) sec.reverse(); swept('dressed', way, sec, pale, 1.5); });
+
+    // the great arch: thinner at its crown than at its feet
+    var N = 66, dr = (2.0 * 2.0 + 4 * R - Math.pow(1.3, 2) - 2.6 * R) / (2 * (R + 1.3)), Ro = R + 1.3 + dr, In = [], Ou = [], q;   // (its back is a circle about a point dr lower)
+    for (i = 0; i <= N; i++) { q = (i / N - 0.5) * PI; var co = Math.cos(q), r = -dr * co + Math.sqrt(Ro * Ro - dr * dr * (1 - co * co)); In.push([R * Math.sin(q), R * co]); Ou.push([r * Math.sin(q), r * co]); }
+    function back(u) { return ys - dr + Math.sqrt(Math.max(0, Ro * Ro - u * u)); }
+    var U = frame(mx, mz, 0, 0, -uz, ux);
+    Q.soffit('stone', U, 0, ys, In, -hb, hb, dim, 'shell', 1.5);
+    var holes = []; opts.small.forEach(function (h) { holes.push([-h[0] - h[1] / 2, -h[0] + h[1] / 2], [h[0] - h[1] / 2, h[0] + h[1] / 2]); }); holes.sort(function (a, b) { return a[0] - b[0]; });
+    // the back of the arch, where one sees it through the openings, and each opening's own sides and vault
+    var bk = B.bucket('stone', mx, mz, 'shell'), us = 1.5;
+    holes.forEach(function (h) {
+      var hw = (h[1] - h[0]) / 2, u = (h[0] + h[1]) / 2, sp = top - 1.25 - hw, arc = Q.arc(hw * 2, hw, 12), m = 6;
+      for (i = 0; i < m; i++) { var a = h[0] + (h[1] - h[0]) * i / m, b = h[0] + (h[1] - h[0]) * (i + 1) / m; B.quad(bk, fp(U, a, back(a), hb), fp(U, b, back(b), hb), fp(U, b, back(b), -hb), fp(U, a, back(a), -hb), [a / us, 0, b / us, 0, b / us, 2 * hb / us, a / us, 2 * hb / us], wall); }
+      Q.soffit('stone', U, u, sp, arc, -hb, hb, dim, 'shell', us);
+      [[h[0], 1], [h[1], -1]].forEach(function (e) { var y0 = back(e[0]) - 0.1; Q.jamb('stone', U, e[0], y0, sp, e[1], -hb, hb, wall.clone().multiplyScalar(0.84), 'shell', us); });
+    });
+    [1, -1].forEach(function (sd) {
+      var F = frame(mx, mz, -uz * hb * sd, ux * hb * sd, -uz * sd, ux * sd), P = function (p, z) { return fp(F, p[0], ys + p[1], z); }, dep = 0.14;
+      // its ring of cut stones, no two next to each other quite alike
+      var rg = B.bucket('dressed', mx, mz, 'shell'), run = 0;
+      for (i = 0; i < N; i++) {
+        var key = Math.abs(i - (N - 1) / 2) < 1, d = key ? dep + 0.14 : dep, cc = tone[(i * 7 + (sd > 0 ? 0 : 2)) % 4], l = Math.hypot(Ou[i + 1][0] - Ou[i][0], Ou[i + 1][1] - Ou[i][1]), t0 = Math.hypot(Ou[i][0] - In[i][0], Ou[i][1] - In[i][1]);
+        var uv = [run / us, 0, (run + l) / us, 0, (run + l) / us, t0 / us, run / us, t0 / us]; run += l + 0.37;
+        B.quad(rg, P(In[i], d), P(In[i + 1], d), P(Ou[i + 1], d), P(Ou[i], d), uv, cc);
+        B.quad(rg, P(Ou[i], d), P(Ou[i + 1], d), P(Ou[i + 1], -0.02), P(Ou[i], -0.02), uv, cc);
+        B.quad(rg, P(In[i], -0.02), P(In[i + 1], -0.02), P(In[i + 1], d), P(In[i], d), uv, cc.clone().multiplyScalar(0.72));
+      }
+      // the wall between it and the deck, down to the rock at both ends
+      var cuts = []; for (i = -44; i <= 44; i++) cuts.push(i * 0.75); holes.forEach(function (h) { for (var j = 0; j < 13; j++) cuts.push((h[0] + h[1]) / 2 + (h[1] - h[0]) / 2 * Math.sin((j / 12 - 0.5) * PI)); });
+      var e0 = sd > 0 ? -at - 0.5 : -(len - at) - 0.5, e1 = sd > 0 ? len - at + 0.5 : at + 0.5; cuts = cuts.filter(function (u) { return u > e0 + 0.05 && u < e1 - 0.05; }).concat([e0, e1]).sort(function (a, b) { return a - b; });
+      function low(u) {
+        if (Math.abs(u) < Ou[N][0] - 0.02) return back(u);
+        var g = 1e9; for (var j = -1; j < 2; j++) { var f = fp(F, u + j, 0, 0); g = Math.min(g, W.terrainH(f.x, f.z), W.terrainH(f.x + F.nx * 2, f.z + F.nz * 2)); } return Math.min(top - 0.3, g - 1.5);
+      }
+      for (i = 0; i < cuts.length - 1; i++) {
+        var a = cuts[i], b = cuts[i + 1], m = (a + b) / 2; if (b - a < 0.02) continue;
+        var h = holes.filter(function (h) { return m > h[0] && m < h[1]; })[0], la, lb;
+        if (h) { var hw = (h[1] - h[0]) / 2, c0 = (h[0] + h[1]) / 2, y = function (u) { return top - 1.25 - hw + Math.sqrt(Math.max(0, hw * hw - (u - c0) * (u - c0))); }; la = y(a); lb = y(b); }
+        else { la = low(a); lb = low(b); if ((Math.abs(a) < Ou[N][0] - 0.02) !== (Math.abs(b) < Ou[N][0] - 0.02)) la = lb = Math.min(la, lb); }
+        B.quad(bk, fp(F, a, la, 0), fp(F, b, lb, 0), fp(F, b, top, 0), fp(F, a, top, 0), [a / us, la / us, b / us, lb / us, b / us, top / us, a / us, top / us], wall);
+      }
+      holes.forEach(function (h) { var hw = (h[1] - h[0]) / 2; K.rib('dressed', F, (h[0] + h[1]) / 2, top - 1.25 - hw, hw * 2, hw, 0.42, 0.07, pale, { n: 13, alt: tone[1], cls: 'shell' }); [h[0] - 0.02, h[1] + 0.02].forEach(function (u, j) { fbox('dressed', F, u + (j ? 0.24 : -0.24), top - 1.25 - hw - 0.24, 0.62, 0.24, 0.12, pale, 'detail', 0, { uvs: 1.5, ao: 0, bottom: true }); }); });
+      // a broad pier up either side of the arch, on a foot of heavier stones
+      [-1, 1].forEach(function (e) {
+        var u = e * (Ou[N][0] - 0.1), p = fp(F, u, 0, 0); fbox('stone', F, u, ys - 0.02, 2.2, top - ys + 0.02, 0.34, wall, 'shell', -0.02, { uvs: 1.5, ao: 0, noTop: true });
+        fbox('dressed', F, u, top - 0.5, 2.5, 0.5, 0.46, pale, 'shell', -0.02, { uvs: 1.5, ao: 0, bottom: true });
+        fbox('dressed', F, u - e * 0.4, ys - 0.5, 3.6, 0.52, 0.6, pale, 'shell', -0.02, { uvs: 1.5, ao: 0, bottom: true });
+      });
+    });
+    // the feet stand on blocks let into the rock
+    var yaw = Math.atan2(-uz, ux);
+    [-1, 1].forEach(function (e) { var u = e * (R + 2.4), x = mx + ux * u, z = mz + uz * u; B.box('stone', x, -7, z, 5.0, ys + 6.5, hb * 2 + 0.7, yaw, { col: wall, uvs: 1.5, cls: 'shell', collide: 'stone', kind: 'pier', ao: 0.3 }); });
   };
 
   // ------------------------------------------------------------------ mirrors, signs, stones

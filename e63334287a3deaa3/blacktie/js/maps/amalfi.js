@@ -12,7 +12,7 @@
  *   x 190..560    the coast road (in the manner of the SS163): cut into the cliff, stone parapet on the sea side, a
  *                 short rock tunnel through a spur, a belvedere lay-by with a kiosk
  *   x 560..800    lemon terraces: dry-stone steps of land, pergolas, a farmhouse and a roadside stall
- *   x 850..910    the fjord: the road crosses a narrow inlet on a two-arch bridge; steps go down to a pocket beach
+ *   x 850..910    the fjord: the road crosses a narrow inlet on a tall stone arch; steps go down to a pocket beach
  *                 with fishermen's houses and hauled-out boats (in the manner of the Fiordo di Furore)
  *   x 910..1250   more cliff road: a bus lay-by on the headland, a second tunnel
  *   x 1250..1664  the bowl town: pastel houses stacked up a steep amphitheatre, a street that hairpins down from the
@@ -36,6 +36,7 @@
   function coastZ(x) { return coast0(x) + 26 * G(x, 335, 22) - 78 * G(x, 880, 17) + 20 * G(x, 1160, 22); }
   function wild(x) { return M.smooth((x - 190) / 110); }                                    // 0 in Amalfi, 1 on the open coast
   function terr(x) { return M.smooth((x - 560) / 60) * (1 - M.smooth((x - 790) / 50)); }   // the lemon terraces
+  function terrAt(x, z) { return x > 540 && x < 850 ? terr(x) * M.smooth((coast0(x) - OFF - 3 - z) / 3) : 0; }   // above the coast road only: below it the cliff is bare rock
   var VAL = [
     { ax: function (z) { return -2 + (z < 0 ? 10 * Math.sin(z * 0.018) : 0); }, half: 26, blend: 104, f0: 1.25, f1: 0.0198, f2: 0.000447, beach: 13 },   // Amalfi: the floor climbs with the main street
     { ax: function (z) { return 880 + 5 * Math.sin(z * 0.03); }, half: 7, blend: 30, f1: 0.05, f2: 0.003, beach: 12 },                      // the fjord's ravine
@@ -146,6 +147,12 @@
     { x0: 11.5, z0: -46, x1: 28, z1: -29.5, y: 4.95, blend: 2.6, late: true },
     { x0: 11.5, z0: -11, x1: 28, z1: 0, y: 4.95, blend: 0.4, late: true },
     { x0: -1.4, z0: -56.2, x1: 8.8, z1: -49.6, y: 6.5, blend: 1, post: 0.4, late: true },   // the first of the small corners again, after the stepped lane behind it has banked it up
+    // the spur between the fjord and the steps down to it: no higher than the steps, falling away towards the water
+    { x0: 846, z0: -30, x1: 868, z1: 12.5, cut: true, late: true, y: function (x, z) {
+      for (var P = ROADS[7].pts, i = 0; i < P.length - 2 && z < P[i + 1][1]; i++);
+      var a = P[i], b = P[i + 1], t = M.clamp((z - a[1]) / (b[1] - a[1]), 0, 1), e = x - (a[0] + (b[0] - a[0]) * t);
+      return e < 0.5 ? Infinity : a[2] + (b[2] - a[2]) * t + 0.45 - Math.max(0, e - 2.6) * 0.9;
+    } },
     { cx: 640, cz: -16, r: 10, y: 0, blend: 7, auto: true }              // the lemon farm's yard (height set from the ground)
   ];
   var ROADS = [
@@ -223,7 +230,7 @@
       if (r === COAST && a[0] >= 1252 && a[0] < 1630) return a[0] < 1340 || a[0] > 1545;   // houses line the road round the bowl
     }, stop: function (x, z) { return Math.hypot(x - 1458, z + 56) < 9.5; } });
 
-    K.laidOut({ x0: 4, z0: -58, x1: 78, z1: 20 }, early(PADS), early(ROADS)); K.laidOut({ x0: -8, z0: -66, x1: 18, z1: -44 }, early(PADS), early(ROADS));
+    K.laidOut({ x0: 4, z0: -58, x1: 78, z1: 20 }, early(PADS), early(ROADS)); K.laidOut({ x0: -8, z0: -66, x1: 18, z1: -44 }, early(PADS), early(ROADS)); K.laidOut({ x0: 842, z0: -34, x1: 872, z1: 18 }, early(PADS), early(ROADS));
     buildPiazza();
     buildCathedral();
     buildWaterfront();
@@ -243,7 +250,7 @@
     // the cliffs' scanned rock (rocks.js): off the lemon terraces, the towns and the beaches
     var reef = RP.map.reef = [];
     RP.Rocks.clothe({ bounds: BOUNDS, seed: 4211, road: LAND.onRoad, built: function (x, z) { return K.occAt(x, z) || K.onFloor(x, z, 0.5); }, walk: function (x, z) { return LAND.onRoad(x, z, 6) || K.occAt(x + 4, z) || K.occAt(x - 4, z) || K.occAt(x, z + 4) || K.occAt(x, z - 4); },
-      skip: function (x, z, h) { return (x > 540 && x < 850 && terr(x) > 0.25 && h > 7) || (x > -206 && x < -130 && z > 5 && z < 75) || (Math.abs(x) < 62 && z > 10) || (Math.abs(x - 1420) < 80 && z > 0) || (Math.abs(x - 880) < 19 && z > -56); },
+      skip: function (x, z, h) { return (terrAt(x, z) > 0.25 && h > 7) || (x > -206 && x < -130 && z > 5 && z < 75) || (Math.abs(x) < 62 && z > 10) || (Math.abs(x - 1420) < 80 && z > 0) || (Math.abs(x - 880) < 19 && z > -56 && h < 6); },
       wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
       onStone: function (x, z, s, top) { reef.push(x, z, s, top); } });
@@ -262,7 +269,7 @@
   function landColour(x, z, h, slope, out, outer) {
     var r = 1, g = 1, b = 1, veg = 0.85, dry = 0, lawn = 0;
     if (outer) { out[0] = 0.98; out[1] = 1; out[2] = 1.02; out[3] = h < 1 ? 0 : 0.9; return; }
-    var occ = K.occAt(x, z), te = x > 540 && x < 850 ? terr(x) : 0;
+    var occ = K.occAt(x, z), te = terrAt(x, z);
     // Villa Calcara's estate is marked occupied only to keep houses off it: inside its walls the garden is a watered
     // lawn (it read as grey trodden earth), and outside them the headland keeps its own scrub
     var villa = x > -204 && x < -132 && z > 7 && z < 73;
@@ -756,7 +763,7 @@
   function buildCoastRoad() {
     var P = COAST.pts, i, k;
     COAST.tunnels.forEach(function (t) { K.tunnel(LAND, COAST, t); });
-    K.bridge(LAND, COAST);
+    K.bridge(LAND, COAST, { at: 28.3, r: 20.5, foot: 7, small: [[9.9, 3.2], [14.1, 3.2], [18.3, 3.2]] });
     for (k = 6; k < P.length - 1; k++) {
       var a = P[k], b = P[k + 1], sg = COAST.segs[k]; if (sg.tunnel || sg.bridge) continue;
       var dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), ux = -dz / L, uz = dx / L;
@@ -1044,7 +1051,7 @@
       W.terrainN(px, pz, n); if (n.y < 0.33) continue;
       var pv = ground(px, pz, h, 1 - n.y); if (o[6] > 0.3) continue;   // (beach)
       if (pv > 0.46) { if (n.y > 0.8 && b < 0.5 && !LAND.onRoad(px, pz, 0.3) && !K.onFloor(px, pz, 0.1)) weed(px, pz, h); continue; }
-      var te = px > 540 && px < 850 ? terr(px) : 0, grove = te > 0.3 && h > 9, drift = M.noise2(px * 0.031 + 5, pz * 0.031) * 0.7 + M.noise2(px * 0.11, pz * 0.11 + 8) * 0.3;
+      var grove = terrAt(px, pz) > 0.3 && h > 9, drift = M.noise2(px * 0.031 + 5, pz * 0.031) * 0.7 + M.noise2(px * 0.11, pz * 0.11 + 8) * 0.3;
       var bush = grove || o[5] ? 0 : o[3] * M.smooth((drift - 0.28) / 0.34) * (n.y > 0.78 ? 0.95 : n.y > 0.55 ? 0.8 : n.y > 0.42 ? 0.42 : 0.15);
       if (a < bush) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 1.7) || K.onFloor(px, pz, 0.8)) continue; K.shrub(px, pz, h, r, 0.72 + drift * 0.55); }
       else if (b < (grove ? 0.62 : o[5] ? 0 : 0.14 + 0.5 * o[3]) && n.y > 0.5) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 0.7) || K.onFloor(px, pz, 0.2)) continue; tuft(px, pz, h, 1); }

@@ -13,7 +13,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, M = RP.M, W = RP.W, Rk = RP.Rocks = {}, F = RP.Flora, VERSION = 1, SHAPE = {};
+  var T = THREE, M = RP.M, W = RP.W, Rk = RP.Rocks = {}, F = RP.Flora, VERSION = 2, SHAPE = {};
   var FACES = [['faceA', 0.42], ['faceB', 0.62], ['faceC', 0.8], ['faceD', 1]];   // (with running shares)
 
   Rk.load = function () {
@@ -36,7 +36,7 @@
   }
   var _x = new T.Vector3(), _y = new T.Vector3(), _z = new T.Vector3(), _q = new T.Quaternion(), _n = new T.Vector3();
   // limestone goes from grey to buff along the coast, and no two blocks are quite the same
-  function tint(x, y, z, r) { var b = M.noise2(x * 0.017 + 9, z * 0.017 + y * 0.03), k = 0.86 + 0.26 * r(); return [k * (0.97 + 0.12 * b), k, k * (1.05 - 0.17 * b)]; }
+  function tint(x, y, z, r, by) { var b = M.noise2(x * 0.017 + 9, z * 0.017 + y * 0.03), k = 0.99 + (by || 0.26) * (r() - 0.5); return [k * (0.97 + 0.12 * b), k, k * (1.05 - 0.17 * b)]; }
 
   // one loose rock about 2 s metres across; tall stretches it upward
   Rk.stone = function (x, y, z, s, r, tall) {
@@ -52,9 +52,9 @@
   // allowed at this shore
   Rk.clothe = function (o) {
     var r = M.rng(o.seed || 4211), b = o.bounds, low = RP.R.qname === 'low', done = {}, faces = 0, stones = 0, i, j, x, z, h;
-    function near(x, z, s) {
+    function near(x, z, s, far) {
       var cx = Math.floor(x / 24), cz = Math.floor(z / 24);
-      for (var a = -1; a < 2; a++) for (var c = -1; c < 2; c++) { var l = done[(cx + a) * 4096 + cz + c]; if (l) for (var i = 0; i < l.length; i += 4) { var dx = l[i] - x, dz = l[i + 2] - z, dy = l[i + 1] - h, d = (s + l[i + 3]) * 2.75; if (dx * dx + dz * dz + dy * dy < d * d) return true; } }
+      for (var a = -1; a < 2; a++) for (var c = -1; c < 2; c++) { var l = done[(cx + a) * 4096 + cz + c]; if (l) for (var i = 0; i < l.length; i += 4) { var dx = l[i] - x, dz = l[i + 2] - z, dy = l[i + 1] - h, d = (s + l[i + 3]) * far; if (dx * dx + dz * dz + dy * dy < d * d) return true; } }
       return false;
     }
     // the outermost points of a face (its coarsest level, without the walls that run back into the hill)
@@ -79,25 +79,42 @@
         F.plant(kd, wx, wy - 0.12, wz, r() * 6.28, sz, 0.8 + r() * 0.4, [g, g, g]);
       }
     }
-    var step = low ? 9 : 5.2;
-    for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) {
-      var px = x + (r() - 0.5) * step, pz = z + (r() - 0.5) * step, u = r(), s = 0.95 + r() * r() * 1.5, v = r(), w = r(), up = r(); h = W.terrainH(px, pz);
-      if (h < 0.5 || W.terrainN(px, pz, _n).y > 0.74 || o.skip(px, pz, h)) continue;
-      if (near(px, pz, s)) continue;
+    // One face at (px, pz), s times its scanned size (some 10 metres), unless the ground there bends too much for it or it
+    // would reach over something. out: how far its middle stands out of the hill, in its own sizes. big: a slab of a high wall
+    function face(px, pz, s, out, big) {
+      var v = r(), w = r(), up = r(); h = W.terrainH(px, pz);
       for (var tries = 0; tries < 3; tries++, s *= 0.72) {
         // the slope over the whole piece, not only under its middle
-        var L = s * 3.2, gx = (W.terrainH(px + L, pz) - W.terrainH(px - L, pz)) / (2 * L), gz = (W.terrainH(px, pz + L) - W.terrainH(px, pz - L)) / (2 * L); _z.set(-gx, 1, -gz).normalize(); if (_z.y > 0.8 || s < 0.45) break;
+        var L = s * 3.2, gx = (W.terrainH(px + L, pz) - W.terrainH(px - L, pz)) / (2 * L), gz = (W.terrainH(px, pz + L) - W.terrainH(px, pz - L)) / (2 * L);
+        if (big) { L = Math.min(2, s); gx = (W.terrainH(px + L, pz) - W.terrainH(px - L, pz)) / (2 * L); gz = (W.terrainH(px, pz + L) - W.terrainH(px, pz - L)) / (2 * L); }   // (a wall is only a few metres deep)
+        _z.set(-gx, 1, -gz).normalize(); if (_z.y > (big ? 0.5 : 0.8) || s < 0.45) return false;
         _x.set(_z.z, 0, -_z.x).normalize(); _y.crossVectors(_z, _x);
         // how far the ground is from that plane, on average and at worst
         var sum = 0, sq = 0, m = 0; for (i = -2; i < 3; i++) for (j = -2; j < 3; j++) { var ex = px + (_x.x * i + _y.x * j) * s * 2, ey = h + (_x.y * i + _y.y * j) * s * 2, ez = pz + (_x.z * i + _y.z * j) * s * 2, e = (W.terrainH(ex, ez) - ey) * _z.y; sum += e; sq += e * e; m++; }
-        sum /= m; var dev = Math.sqrt(Math.max(0, sq / m - sum * sum)); if (dev > s * 1.5) continue;
+        sum /= m; var dev = Math.sqrt(Math.max(0, sq / m - sum * sum)); if (dev > s * (big ? 0.7 : 1.5)) continue;
         for (i = 0; FACES[i][1] < v; i++); var name = FACES[i][0];
         // beds of limestone dip the same way for a long stretch of coast; the blocky face can stand on its head
         var turn = (M.noise2(px * 0.006, pz * 0.006 + 40) - 0.5) * 0.9 + (w - 0.5) * 0.24 + (name === 'faceA' && up < 0.5 ? Math.PI : 0), ct = Math.cos(turn), st = Math.sin(turn);
         var tx = _x.clone(); _x.multiplyScalar(ct).addScaledVector(_y, st); _y.multiplyScalar(ct).addScaledVector(tx, -st);
-        var off = sum - (0.05 + 0.32 * u) * s, ok = false; for (var q = 0; q < 3 && !ok; q++, off -= 0.55 * s) { var cx = px + _z.x * off, cy = h + _z.y * off, cz = pz + _z.z * off; ok = fits(name, cx, cy, cz, s); if (ok) { F.set(name, cx, cy, cz, _x, _y, _z, s, tint(cx, cy, cz, r)); ledges(name, cx, cy, cz, s, o.green(px, pz, h)); } }
-        if (ok) { var key = Math.floor(px / 24) * 4096 + Math.floor(pz / 24); (done[key] || (done[key] = [])).push(px, h, pz, s); faces++; break; }
+        var off = sum + out * s, q, cx, cy, cz;
+        for (q = 0; q < 3; q++, off -= 0.55 * s) {
+          cx = px + _z.x * off; cy = h + _z.y * off; cz = pz + _z.z * off;
+          if (big && q) break;   // (sunk any deeper, only a splinter of it would show)
+          if (!fits(name, cx, cy, cz, s)) continue;
+          F.set(name, cx, cy, cz, _x, _y, _z, s, tint(cx, cy, cz, r, big ? 0.13 : 0.26)); ledges(name, cx, cy, cz, s, o.green(px, pz, h));
+          var key = Math.floor(px / 24) * 4096 + Math.floor(pz / 24); (done[key] || (done[key] = [])).push(px, h, pz, s); faces++; return true;
+        }
       }
+      return false;
+    }
+    // The high walls first, in big overlapping slabs. (A wall of a hundred metres is hardly ten metres deep on the map, so
+    // a point every few metres of map is far too few for it: more tries the steeper it is)
+    var step = low ? 9 : 5.2, slabs, k, px, pz, u, s, v;
+    for (slabs = 1; slabs >= 0; slabs--) for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) for (k = 0; k < (low ? 3 : 7); k++) {
+      px = x + (r() - 0.5) * step; pz = z + (r() - 0.5) * step; h = W.terrainH(px, pz); if (h < 0.5) continue;
+      var ny = W.terrainN(px, pz, _n).y; if (ny > (slabs || k ? 0.42 : 0.74) || o.skip(px, pz, h)) continue;
+      s = slabs ? 1.35 + r() * 1.15 : 0.95 + r() * r() * (k ? 0.8 : 1.5); if (near(px, pz, s, slabs ? 2.7 : 2.6)) continue;
+      face(px, pz, s, slabs ? 0.3 - 0.3 * r() : k ? 0.1 - 0.25 * r() : -0.05 - 0.32 * r(), slabs);
     }
     // boulders: in the shallows and along the shore below cliffs, and fallen where a slope meets level ground
     step = low ? 5 : 3.1;

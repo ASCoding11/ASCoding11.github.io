@@ -53,7 +53,7 @@
   }
   K.segDist = segDist;
   // def: { bounds, cell, base(x, z) -> height, pads: [...], roads: [...] }
-  //   pad:  { x0, z0, x1, z1, y, blend } | { cx, cz, r, y, blend } | { ..., cut: true } (only lowers)
+  //   pad:  { x0, z0, x1, z1, y, blend } | { cx, cz, r, y, blend } | { ..., cut: true } (only lowers; y may be a function (x, z))
   //   road: { w, mat, pts: [[x, z, y], ...], steps, blend (m of slope beside the bed, default 5), shoulder (m of level
   //           ground past the kerb, default 1.2), pave (extra paved width), bridge: [i0, i1] (segments that
   //           leave the ground alone), tunnels: [[i0, i1], ...] (segments cut as a narrow trench, roofed by K.tunnel) }
@@ -72,7 +72,7 @@
       var h = def.base(x, z), P = def.pads, R = def.roads, i, m;
       for (i = 0; i < P.length; i++) {
         var p = P[i];
-        if (p.cut) { if (x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1) h = Math.min(h, p.y); continue; }
+        if (p.cut) { if (x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1) h = Math.min(h, p.y.call ? p.y(x, z) : p.y); continue; }
         if (p.r) { if (Math.abs(x - p.cx) > p.r + p.blend || Math.abs(z - p.cz) > p.r + p.blend) continue; var d = Math.hypot(x - p.cx, z - p.cz); m = M.smooth((p.r + p.blend - d) / p.blend); }
         else { var ex = Math.max(p.x0 - x, 0, x - p.x1), ez = Math.max(p.z0 - z, 0, z - p.z1); if (ex > p.blend || ez > p.blend) continue; m = M.smooth((p.blend - Math.hypot(ex, ez)) / p.blend); }
         if (m > 0) h = M.lerp(h, p.y, m);

@@ -150,7 +150,7 @@
           LOW ? '' : '    vec3 r2 = b.rgb * ' + g('rock', ONE) + '; rcol *= mix(vec3(1.0), 0.45 + 0.55 * r2, ck) * mix(vec3(1.0), 0.5 + 0.5 * r2, nr); rH = mix(rH, b.a, 0.4 * ck);',
           LOW ? '' : '    if (camD < 9.0) { float cf = 1.0 - smoothstep(4.0, 9.0, camD); vec4 f = lSide(SCAN_rock, ' + inv('rock', 3.7) + ', rOff, rx, 0.8 * cf, 1.0); rcol *= mix(vec3(1.0), 0.5 + 0.5 * f.rgb * ' + g('rock', ONE) + ', cf); } }',
           // rain has run down it for a thousand years: dark curtains below the ledges, and iron in patches
-          '  float curt = lWall(vec2(0.31, 0.027), 3.0) * 0.6 + lWall(vec2(1.3, 0.06), 0.0) * 0.4;',
+          '  float curt = (lWall(vec2(0.21, 0.031), 3.0) * 0.62 + lWall(vec2(0.83, 0.12), 0.0) * 0.38) * (0.62 + 0.5 * lWall(vec2(0.043, 0.055), 11.0));',
           '  rcol *= mix(vec3(1.0), vec3(0.5, 0.49, 0.48), smoothstep(0.5, 0.74, curt) * side * 0.8);',
           '  rcol *= mix(vec3(1.0), vec3(1.2, 0.99, 0.78), smoothstep(0.55, 0.9, lWall(vec2(0.075), 21.0) * 0.7 + lWall(vec2(0.31), 0.0) * 0.3) * 0.75);',
           '  rcol *= 0.82 + 0.36 * big;',
@@ -174,7 +174,7 @@
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(lRo, 0.05, 1.0);')
         .replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(normalize(lWN + lOff), 0.0)).xyz);');
     };
-    land.customProgramCacheKey = function () { return 'landG' + (LOW ? 'l' : ''); };
+    land.customProgramCacheKey = function () { return 'landH' + (LOW ? 'l' : ''); };
   };
 
   // the ground's textures: normals; tint and plants; what lies where

@@ -38,9 +38,14 @@ for (const r of index) {
     let walls = 0;
     if (r.kind === 'face') {   // the walls: from every open edge back into the hill
       const seen = new Map(); for (let i = 0; i < ix.length; i += 3) for (const [a, b] of [[ix[i], ix[i + 1]], [ix[i + 1], ix[i + 2]], [ix[i + 2], ix[i]]]) { const k = a < b ? a + '_' + b : b + '_' + a; seen.has(k) ? seen.set(k, null) : seen.set(k, [a, b]); }
-      for (const e of seen.values()) { if (!e) continue; const [a, b] = e, A = pos.slice(a * 3, a * 3 + 3), B = pos.slice(b * 3, b * 3 + 3); let ex = B[1] - A[1], ey = A[0] - B[0]; const l = Math.hypot(ex, ey); if (l < 1e-4) continue; ex /= l; ey /= l; const o = pos.length / 3;
-        for (const [q, back] of [[A, 0], [B, 0], [B, 1], [A, 1]]) { pos.push(q[0] - (back ? ex * .5 : 0), q[1] - (back ? ey * .5 : 0), back ? Math.min(q[2] - 1.2, -3.2) : q[2]); nrm.push(ex, ey, back ? 0 : .35); val.push(back ? .4 : .8, 1); }
-        ix.push(o + 1, o, o + 3, o + 1, o + 3, o + 2); walls += 2; }
+      // every vertex of the edge goes back along the average of its two sides, or slits would open between the walls. Near by
+      // they are rough and turn dark a hand's breadth in; from far off they are one plain strip
+      const edges = [...seen.values()].filter(e => e && Math.hypot(pos[e[1] * 3] - pos[e[0] * 3], pos[e[1] * 3 + 1] - pos[e[0] * 3 + 1]) > 1e-4), out = new Map();
+      for (const [a, b] of edges) { let x = pos[b * 3 + 1] - pos[a * 3 + 1], y = pos[a * 3] - pos[b * 3]; const l = Math.hypot(x, y); for (const v of [a, b]) { const o = out.get(v) || [0, 0]; out.set(v, [o[0] + x / l, o[1] + y / l]); } }
+      const rough = (v, k) => { const q = Math.sin(pos[v * 3] * 12.9 + pos[v * 3 + 1] * 78.2 + k * 37.7) * 43758.5; return q - Math.floor(q); };
+      const rings = lods.length < 2 ? [[0, 0, .75, .55, .4], [.4, .05, .45, .3, 0], [0, .5, .3, .05, 0]] : [[0, 0, .75, .5, .35], [0, .5, .3, .06, 0]], at = new Map();   // how far back (0: all the way), how far in, open, light, how much it still faces forward
+      const row = v => { if (at.has(v)) return at.get(v); const o = out.get(v), l = Math.hypot(...o) || 1, x = o[0] / l, y = o[1] / l, p = pos.slice(v * 3, v * 3 + 3), first = pos.length / 3; rings.forEach(([d, inn, a, li, f], k) => { const t = k && lods.length < 2 ? inn + rough(v, k) * .3 : inn; pos.push(p[0] - x * t, p[1] - y * t, k === 0 ? p[2] : d ? p[2] - d * (.6 + .8 * rough(v, 9)) : Math.min(p[2] - 1.2, -3.2)); nrm.push(x, y, f); val.push(a, li); }); at.set(v, first); return first; };
+      for (const [a, b] of edges) { const A = row(a), B = row(b); for (let k = 0; k < rings.length - 1; k++) { ix.push(B + k, A + k, A + k + 1, B + k, A + k + 1, B + k + 1); walls += 2; } }
     }
     const top = Math.max(...pos.map(Math.abs)), s = top / 32767, L = pos.length / 3; if (L > 65535) throw new Error('too many');
     lods.push({ n: L, i: ix.length, s, p: put(Int16Array.from(pos, v => Math.round(v / s))), q: put(Int8Array.from(nrm.flatMap((v, i) => i % 3 ? [] : [nrm[i], nrm[i + 1], nrm[i + 2]].map((c, _, a) => Math.round(c / (Math.hypot(...a) || 1) * 127))))), v: put(Uint8Array.from(val, (v, i) => i % 2 ? Math.max(0, Math.min(255, v * 128)) : Math.max(0, Math.min(255, v * 255)))), x: put(Uint16Array.from(ix)) });
