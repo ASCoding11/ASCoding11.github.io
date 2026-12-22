@@ -61,7 +61,7 @@ These are targets to be replaced by measurements once the game runs on real hard
 | `SW.vehicles` | vehicle.js | `{ TYPES, list, spawn(), remove(), enter(), exit(), nearest() }` |
 | `SW.traffic` | traffic.js | `{ count, density }` |
 | `SW.peds` | peds.js | `{ list, nearby(x, z, r, out), witnesses(x, z, r, out) }` |
-| `SW.heat` | heat.js | `{ level, state, zone: {x, z, r}, seen, units, suppress(on), add(n, x, z), clear() }` |
+| `SW.heat` | heat.js | `{ level, state, zone: {x, z, r}, seen, units, suppress(on), add(n, x, z, phonedIn), clear() }` |
 | `SW.missions`, `SW.mission` | mission.js | `SW.missions.register(def)`, `SW.mission.{ active, objective: {text, x, z, r} or null, start(id), fail(why), list }` |
 | `SW.hud` | hud.js | `{ toast(text, secs), prompt(text or null), banner(title, sub) }` |
 | `SW.audio` | audio.js | `{ play(name, opts) }` |
@@ -130,6 +130,120 @@ A mission is started from its marker in the world (walk or drive into it). `ctx`
 cleanup), `ctx.say(who, line)`, `ctx.timer(secs)`. Crimes that are part of the mission's script do not raise heat;
 anything else the player does still can. A mission has more than one way through where it can.
 
+
+## Second milestone: enough game to open
+
+Everything below is built from the systems above. No weapons, nobody hurt, heat stays at levels 1 and 2.
+
+### The save (still `v: 1`)
+
+New optional fields, each checked on load in core.js, so an older save simply lacks them:
+
+| Field | Shape | Owner |
+|---|---|---|
+| `hints` | `{ id: 1 }` | hints.js |
+| `orders` | `{ n, best }`: orders delivered, most earned by one | orders.js |
+| `garage` | `{ owned: { slot: [n] }, worn: { slot: n } }` | garage.js |
+| `settings.farCam` | boolean | player.js |
+
+### Named places are real places (sites.js, drawn by stream.js)
+
+`js/sites.js` runs right after city.js and rebuilds five lots or parts of lots by hand: it clears a rectangle
+(buildings, props, parking) and puts in its own boxes and props. `SW.sites[name]` holds the points jobs use. Rules:
+collision, sight and the minimap still come only from the chunk data; paving is `{ type: 'pave' }` rectangles; a sign's
+colour must not be `sea` or `seaDeep`, which carry the shiny water surface; a new building kind needs a drawing function in
+stream.js; signs are props `{ type: 'sign', text, x, z, yaw, y, h, col, bg }` in block letters made of quads. A box with
+`thin: true` (walls, hedges, crates) is left out of the far backdrop. `SW.city.addBox(box)` and `removeBox(box)` open
+and shut a gate at run time.
+
+| Site | Lot | What is there |
+|---|---|---|
+| Pier 4 | (4, 1), front | the ferry hut, the player's own car's bay |
+| Odell's Garage | (1, 6), front | the garage, a forecourt with the garage bay and the order bay |
+| The Brine Diner | (5, 3), front | the diner |
+| Gull Lookout | (7, 8), whole | a villa round a court, a walled garden with hedges, a front gate and a gap at the back |
+| Harbor Patrol Depot | (8, 5), whole | the depot, a fenced impound yard with containers, a locked side gate, the evidence cage |
+
+### People who are part of a job (actors.js)
+
+`SW.actors.add({ x, z, yaw, look })` makes a standing person (5 meshes or fewer, a collision circle, turns to face the
+player within 7 m). `thing(kind, x, y, z)` is something to carry off; `setGate(shut)` is the depot's side gate. `look` names a set of palette keys (`odell`, `nell`, `guard`, `patrol`, `dov`, `fenn`).
+`SW.actors.remove(a)`. Odell waits at Pier 4 until Borrowed Time is done, then at his garage; Nell is at the diner.
+
+**Guards.** `SW.actors.guard({ path: [[x, z, wait]], look, zone })` walks a loop and sees with a cone drawn on the
+ground (`TUNING.guard`: range, half angle). The cone is cut by walls, exactly like the test it stands for: inside the
+range and angle with `SW.city.sees` clear. While a guard sees the player on foot in `zone`, their notice fills, faster
+when close; running within `hearR` turns them round. Below full it drains, and they walk on. At full the guard
+calls out and `actors:alarm (guard)` is emitted, once. `SW.actors.notice` is the highest notice, 0..1.
+Guards never touch or chase the player: being noticed is the failure, and the Harbor Patrol does the rest.
+
+### The runner, extended (mission.js)
+
+- `requires` may be an array: all of them.
+- `ctx.gauge(label, v, bad)`: one bar under the objective (`SW.mission.gauge`); `ctx.gauge(null)` hides it.
+- `ctx.hold(label, x, z, r, secs)`: true once the player has stood still, on foot, in the circle for that long; shows
+  itself as the gauge. Used for locks and for lifting things, so no extra key or touch button.
+- `ctx.actor(opts)`, `ctx.guard(opts)`, `ctx.thing(kind, x, y, z)`, `ctx.gate(shut)`: removed or put back at cleanup.
+  `ctx.own(fn)` runs `fn` at the end, however the run ends.
+- `ctx.patrol(n)`: "somebody called it in" (`SW.heat.add`) where the player is. `ctx.patrol(n, x, z)` is phoned in: the
+  Patrol is told a car and a place, not where the player is now. Units come to that place and comb the streets round
+  it, get no later tips, and know the player only from half their usual distance until one of them has seen them.
+- `SW.mission.replay(id)`: a job again from the Jobs list (title and pause menus): a finished one, one that went wrong,
+  or the one going on. Ends whatever is active, clears the heat, puts the player at the start (`SW.player.place`) with
+  their own car beside them and starts it. A finished job pays half (plus any bonus), so replays are for the time and
+  orders are for the money.
+- `no`: a job's place in the list. `SW.missions.list` is sorted by it, whatever file it is in.
+- `SW.traffic.scripted(type, colour, nodes, opts)` is an ordinary traffic car with a list of crossroads to drive through
+  (Fenn); `unscript(rec)` lets it go. `SW.hud.openSub(name)` pauses on one screen that closes back into the game.
+- `repeat: true`: never "done"; its marker stays. Only car orders use it.
+- Two available jobs that start at the same place: only the first shows its ring.
+
+### The jobs
+
+| # | id | Needs | From, where | What you do | Pay |
+|---|---|---|---|---|---|
+| 1 | `borrowed-time` | | Odell, Pier 4 | fetch a car, lose the Patrol | 400 |
+| 2 | `lunch-rush` | 1 | Nell, diner | three drops on a clock | 250 + 150 |
+| 3 | `wedding-cake` | 2 | Nell, diner | a van with a cake in it: knocks, hard corners and hard braking cost cake; twice the van is phoned in to the Patrol | 450 + up to 200 |
+| 4 | `slow-tail` | 2 | Odell, garage | follow Fenn's car across town, near enough to see and far enough not to be seen | 400 |
+| 5 | `golden-gull` | 4 | Odell, Gull Lookout | **burglary**: past two guards, lift the gull, out unseen, to the pier | 700 + 200 |
+| 6 | `shopping-list` | 4 | Odell, garage | three marked cars back to the garage on one clock | 600 + condition |
+| 7 | `keep-it-running` | 3 | Nell, diner | take Nell's Skimmer, wait for Dov, get out of the Patrol's sight, swap cars, drop him | 650 + 150 |
+| 8 | `evidence` | 5, 7 | Odell, the depot | **burglary**: pick the gate, three patrol guards, take the ledger, get out, get it to Nell | 1000 + 250 |
+
+Clocks (`TUNING.jobs`, `TUNING.missions`): Lunch Rush allows 32 s a leg on top of the road, because it is now driven in the
+player's own Pip; Shopping List allows 7.2 m/s over the road there and back, plus 90 s.
+
+Heat level 1 was made for a coupe and is now met in anything from a Pip to a van, so its row in heat.js `LEVELS` slows
+the units (`vmax`), shortens their sight (`see`) and makes them corner wider (`corner`). Level 2 is as it was.
+
+Noticed *before* the thing is taken: the job fails and can be tried again at once. Noticed *after*: the Patrol is
+called (heat 1) and the "unseen" bonus is gone, but the job goes on.
+
+**Car orders** (`car-order`, repeatable, needs 1): Odell names a type; any car of that type will do, taken any way.
+Pay is `min(600, 150 + 40 x orders done)` times the car's condition (half at worst), plus a quarter if it is quick.
+The marked car stays marked until it is out of reach; parked ones are preferred.
+
+### The garage (garage.js)
+
+Stop in the teal bay on Odell's forecourt (after Borrowed Time). It mends the player's own car and opens the garage.
+**An item is worn by slot and number.** Slots: `paint`, `wheels`, `horn`, `car`. Cash items are numbers 1 to 99,
+listed in garage.js. The shop's cosmetic items (`shop/catalog/slickwater.js`) are to be numbers 101 and up in the same
+slots, through the same calls, by a later change; nothing here takes emeralds or real money.
+
+`SW.garage.{ slots, addSlot({ id, name, apply(veh, item) }), add(slot, { n, name, cost, ... }), items(slot), item(slot, n),
+owned(slot, n), grant(slot, n), buy(slot, n), wear(slot, n), worn(slot), apply(veh), bring(x, z, yaw), own }`.
+Event `garage:worn (slot, n, item)`. Slot 0 worn = as it left the factory. `own` is the player's own car in the world or null; it is never cleared away as
+traffic, and it is back in its bay at the pier or the garage after a new start, being caught or being knocked out.
+What is worn shows on the player's own car only. Prices: paint 150 to 600, wheels 150 to 500, horns 100 to 400, cars 900 to
+3000. The Pip is a present after Borrowed Time.
+
+### Words
+
+Every word goes through `SW.T`. `js/es.js` is the Spanish, loaded with the Back Room's lang.js in the `<head>`; missions
+are registered in English and turned into Spanish when shown. The language is chosen in Settings (the Back Room's shared
+setting) and applies on reload. `tests/es-check.js` fails when a string has no Spanish.
+
 ## Test hooks
 
 `?test` exposes `window.__sw` (main.js): `step(n)` advances n fixed steps and draws, `start()`, `tp(x, z, yaw)`,
@@ -161,8 +275,8 @@ These came out of building the systems and are part of the contract now.
 - **`SW.hud`** also has `say(who, line)`, `toggleMap()` and `screen()`; `banner` takes an optional third argument
   in seconds. mission.js calls `banner` on start, done and fail; hud.js ignores banners while its result card shows.
 - **`SW.mission`**: an objective with `x: null` has no place to mark ("Lose the Harbor Patrol"). Definitions may
-  carry `on: { eventName(ctx, a, b, c) }`, forwarded only while that mission is active. A finished mission cannot
-  be replayed.
+  carry `on: { eventName(ctx, a, b, c) }`, forwarded only while that mission is active. Finished missions
+  can be replayed from the Jobs list (second milestone).
 - **More events:** `player:enter (veh, previousDriver)`, `player:down (x, z)`, `step (x, z, running)`,
   `horn (veh)`, `veh:sim (veh, sim)`, `mission:phase (def, name)`, `mission:say (who, line)`,
   `settings (key, value)`, and for tests `traffic:spawn`, `traffic:despawn`, `peds:spawn`, `peds:despawn`.

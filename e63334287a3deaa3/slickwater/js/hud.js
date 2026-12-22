@@ -2,12 +2,13 @@
    SW.hud = { toast(text, secs), prompt(textOrNull), banner(title, sub), say(who, line), hint(textOrNull), toggleMap(),
               mapOpen(), covered(), screen() }
      hint(text)   a tip in the bottom centre, until hint(null) (hints.js decides which and when)
+     openSub(name)  pause and show a screen that goes straight back to the game when closed ('garage', 'jobs')
      covered()    true while the "turn your phone" card hides the view; main.js pauses then
 
    Reads, always defensively (any of these may be missing):
      SW.player   { pos, yaw, camYaw, mode 'foot'|'car', vehicle, health, cash }
      SW.heat     { level, state 'pursuit'|'search', zone {x,z,r}, timer (s left to lose them), bust (0..1), units }
-     SW.mission  { active {title}, objective {text,x,z,r}, clock {left}, list }   SW.city (the minimap is drawn from it)
+     SW.mission  { active {title}, objective {text,x,z,r}, clock {left}, gauge {label,v,bad}, list }   SW.city (the minimap is drawn from it)
    Listens: state, game:start, respawn, heat:change, heat:lost, heat:spotted, mission:start, mission:objective,
      mission:done, mission:fail, cash, veh:crash.
    DOM is written only when a value changes (txt/show/cls cache the last value on the node). The minimap is
@@ -71,7 +72,7 @@
   const toasts = [];                              // { node, t, out }
   const subsQ = [];                               // [who, line]
   let lastDistrict = null, lastHealth = null, cashShown = 0, cashTarget = 0, lastFlash = -9, lastSpotToast = -9;
-  let mapOpen = false, sub = null, base = null, resultOn = false, resultAt = 0;
+  let mapOpen = false, subResume = false, slotTab = 'paint', armedItem = '', sub = null, base = null, resultOn = false, resultAt = 0;
 
   // ---- API
   H.toast = (text, secs) => {
@@ -97,6 +98,7 @@
   H.talking = () => timers.subs > 0;
   const PORTRAIT = mq('(orientation: portrait) and (max-width: 760px)');      // the same rule as .sw-rotate in hud.css
   H.covered = () => !!SW.touch && PORTRAIT.matches;
+  H.openSub = (name) => { if (!built || !S[name] || SW.state !== 'play') return false; SW.game.pause(); sub = name; subResume = true; renderScreens(); return true; };
   H.screen = () => (sub || base || (resultOn ? 'result' : null));
 
   function restartAnim(n) { if (calm() || !n.animate) return; n.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
@@ -115,9 +117,10 @@
 
     // objective (top left)
     D.obj = el('div', 'sw-obj plate tab', tl); D.obj.setAttribute('data-box', 'objective');
-    D.obj.innerHTML = '<div class="obj-head">' + icon('pin', 'ic-acc') + '<span class="obj-title lbl"></span><span class="obj-clock num"></span><span class="obj-dist num"></span></div><div class="obj-text"></div>';
+    D.obj.innerHTML = '<div class="obj-head">' + icon('pin', 'ic-acc') + '<span class="obj-title lbl"></span><span class="obj-clock num"></span><span class="obj-dist num"></span></div><div class="obj-text"></div><div class="obj-gauge"><span class="og-l"></span><span class="og-bar"><i></i></span></div>';
     D.objClock = D.obj.querySelector('.obj-clock'); show(D.objClock, false);
     D.objTitle = D.obj.querySelector('.obj-title'); D.objDist = D.obj.querySelector('.obj-dist'); D.objText = D.obj.querySelector('.obj-text');
+    D.gauge = D.obj.querySelector('.obj-gauge'); D.gaugeL = D.gauge.querySelector('.og-l'); D.gaugeI = D.gauge.querySelector('i'); show(D.gauge, false);
     show(D.obj, false);
 
     // minimap (bottom left; top left under the objective on touch screens)
@@ -185,7 +188,7 @@
       '<h1 class="wordmark"><span class="wm-a">' + T('Grand') + ' </span><span class="wm-b">' + T('Burglary') + '</span></h1>' +
       '<div class="wake" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<p class="pitch">' + T('A sunlit harbor town, a ring of borrowed keys, and a Harbor Patrol that never takes the afternoon off.') + '</p>' +
-      '<div class="menu">' + btn('play', 'Play', true) + btn('howto', 'How to play') + btn('settings', 'Settings') + home + '</div>' +
+      '<div class="menu">' + btn('play', 'Play', true) + btn('jobs', 'Jobs') + btn('howto', 'How to play') + btn('settings', 'Settings') + home + '</div>' +
       '</div></div>');
 
     const touchHow = '<div class="how-touch">' +
@@ -211,6 +214,7 @@
       '<ul class="basics">' +
       '<li>' + T('Walk up to any car and get in. Parked ones are quieter to take.') + '</li>' +
       '<li>' + T('Coral diamonds on the map start jobs. Finish them for cash.') + '</li>' +
+      '<li>' + T("Spend it in the teal bay at Odell's Garage: resprays, wheels, horns and cars. The first car is free.") + '</li>' +
       '<li>' + T('If someone sees you break the rules and calls it in, your HEAT goes up and the Harbor Patrol comes looking.') + '</li>' +
       '<li>' + T('To lose them, get out of the red ring and stay out of sight until the HEAT meter empties.') + '</li>' +
       '</ul></div><div class="menu row">' + btn('back', 'Back', true) + '</div></div>', 'sub');
@@ -219,6 +223,8 @@
     mk('settings', '<div class="panel"><h2>' + T('Settings') + '</h2><div class="set-list">' +
       '<div class="set-row"><span class="set-l">' + T('Graphics quality') + '</span>' + seg('quality', [['auto', 'Auto'], ['low', 'Low'], ['high', 'High']]) + '</div>' +
       '<p class="set-note" hidden>' + T('Quality changes apply when you reload the page.') + '</p>' +
+      (window.BackRoomLang ? '<div class="set-row"><span class="set-l">' + T('Language') + '</span><div class="seg" role="radiogroup" data-set="lang"><button type="button" role="radio" class="seg-b" data-v="en"><span class="face">English</span></button><button type="button" role="radio" class="seg-b" data-v="es"><span class="face">Español</span></button></div></div>' +
+      '<p class="set-note lang-note" hidden>' + T('The new language applies when you reload the page.') + '</p>' : '') +
       '<label class="set-row"><span class="set-l">' + T('Look sensitivity') + '</span><span class="set-c"><input type="range" min="0.3" max="2.5" step="0.1" data-set="sens"><output class="num"></output></span></label>' +
       '<label class="set-row"><span class="set-l">' + T('Volume') + '</span><span class="set-c"><input type="range" min="0" max="1" step="0.05" data-set="vol"><output class="num"></output></span></label>' +
       '<div class="set-row"><span class="set-l">' + T('Invert look up and down') + '</span><button type="button" class="tog" data-set="invertY" aria-pressed="false"><span class="face"></span></button></div>' +
@@ -226,7 +232,9 @@
       '<div class="set-row"><span class="set-l">' + T('Reduce motion and flashes') + '</span><button type="button" class="tog" data-set="reduceMotion" aria-pressed="false"><span class="face"></span></button></div>' +
       '</div><div class="menu row">' + btn('back', 'Done', true) + '</div></div>', 'sub');
 
-    mk('pause', '<div class="panel"><h2>' + T('Paused') + '</h2><div class="menu">' + btn('resume', 'Resume', true) + btn('howto', 'How to play') + btn('settings', 'Settings') + btn('quit', 'Quit to title') + home + '</div></div>');
+    mk('pause', '<div class="panel"><h2>' + T('Paused') + '</h2><div class="menu">' + btn('resume', 'Resume', true) + btn('jobs', 'Jobs') + btn('giveup', 'Give up this job') + btn('howto', 'How to play') + btn('settings', 'Settings') + btn('quit', 'Quit to title') + home + '</div></div>');
+    mk('jobs', '<div class="panel wide"><h2>' + T('Jobs') + '</h2><div class="jobs-list"></div><div class="menu row">' + btn('back', 'Back', true) + '</div></div>', 'sub');
+    mk('garage', '<div class="panel wide"><div class="gar-head"><h2>' + T("Odell's Garage") + '</h2><span class="gar-cash num"></span></div><div class="seg gar-tabs" role="tablist"></div><div class="gar-list"></div><p class="gar-note"></p><div class="menu row">' + btn('back', 'Drive off', true) + '</div></div>', 'sub');
     mk('caught', '<div class="panel alert"><span class="kicker">' + T('Run to ground') + '</span><h2>' + T('Caught by the Harbor Patrol') + '</h2>' +
       '<p>' + T('They write you a fine, take it out of your cash and let you go from the Patrol Depot with a warning.') + '</p>' +
       '<div class="menu row">' + btn('respawn', 'Continue', true) + '</div></div>');
@@ -241,7 +249,7 @@
     // the big map
     S.map = el('section', 'sw-bigmap', scrRoot); S.map.hidden = true;
     S.map.innerHTML = '<div class="panel map-panel"><div class="map-head"><h2>' + T('Slickwater') + '</h2><span class="map-hint">' + (SW.touch ? T('Tap to close') : T('M or Esc to close')) + '</span></div><canvas class="big-c"></canvas>' +
-      '<div class="map-key"><span><i class="k-you"></i>' + T('You') + '</span><span><i class="k-obj"></i>' + T('Objective') + '</span><span><i class="k-job"></i>' + T('Job') + '</span><span><i class="k-place"></i>' + T('Place') + '</span><span><i class="k-heat"></i>' + T('Patrol search') + '</span></div></div>';
+      '<div class="map-key"><span><i class="k-you"></i>' + T('You') + '</span><span><i class="k-obj"></i>' + T('Objective') + '</span><span><i class="k-job"></i>' + T('Job') + '</span><span><i class="k-place"></i>' + T('Place') + '</span><span><i class="k-bay"></i>' + T('Your garage') + '</span><span><i class="k-heat"></i>' + T('Patrol search') + '</span></div></div>';
     S.bigC = S.map.querySelector('canvas');
     S.map.addEventListener('click', () => setMap(false));
 
@@ -256,9 +264,13 @@
 
   function onScreenClick(e) {
     const b = e.target.closest('[data-act], .seg-b, .tog'); if (!b) return;
+    if (b.hasAttribute('data-slot')) { slotTab = b.getAttribute('data-slot'); armedItem = ''; drawGarage(); return; }
+    if (b.hasAttribute('data-item')) { pickItem(b.getAttribute('data-item') | 0); return; }
+    if (b.hasAttribute('data-job')) { playJob(b.getAttribute('data-job')); return; }
     const a = b.getAttribute('data-act'), G = SW.game;
     if (a === 'play') { G.start(); }
-    else if (a === 'howto' || a === 'settings') { sub = a; renderScreens(); }
+    else if (a === 'giveup') { G.resume(); if (SW.mission && SW.mission.abandon) SW.mission.abandon(); }
+    else if (a === 'howto' || a === 'settings' || a === 'jobs') { sub = a; renderScreens(); }
     else if (a === 'back') { closeSub(); }
     else if (a === 'resume') { G.resume(); }
     else if (a === 'quit') { G.quit(); }
@@ -269,18 +281,64 @@
   }
   function onSetting(e) { const k = e.target.getAttribute('data-set'); if (k && e.target.type === 'range') setSetting(k, parseFloat(e.target.value)); }
   const loadedQuality = SW.settings.quality;
-  function setSetting(k, v) { SW.settings[k] = v; SW.store(); syncSettings(); calmClass(); SW.emit('settings', k, v); }
+  const loadedLang = window.BackRoomLang ? BackRoomLang.get() : 'en';
+  function setSetting(k, v) {
+    if (k === 'lang') { BackRoomLang.set(v); if (SW.state === 'title' && v !== loadedLang) { location.reload(); return; } syncSettings(); return; }      // the whole Back Room's setting (lang.js), not this game's: words are put in place as the page is built
+    SW.settings[k] = v; SW.store(); syncSettings(); calmClass(); SW.emit('settings', k, v);
+  }
   function calmClass() { document.documentElement.classList.toggle('sw-calm', !!SW.settings.reduceMotion); }
   function syncSettings() {
     const st = SW.settings, s = S.settings; if (!s) return;
-    s.querySelectorAll('.seg-b').forEach((b) => { const on = b.getAttribute('data-v') === String(st[b.parentNode.getAttribute('data-set')]); b.setAttribute('aria-checked', on); b.classList.toggle('on', on); });
+    s.querySelectorAll('.seg-b').forEach((b) => { const k = b.parentNode.getAttribute('data-set'), on = b.getAttribute('data-v') === (k === 'lang' ? BackRoomLang.get() : String(st[k])); b.setAttribute('aria-checked', on); b.classList.toggle('on', on); });
     s.querySelectorAll('input[type=range]').forEach((r) => { const k = r.getAttribute('data-set'), v = num(st[k], k === 'vol' ? 0.8 : 1); r.value = v; r.nextSibling.textContent = k === 'vol' ? Math.round(v * 100) + '%' : v.toFixed(1) + '×'; });
     s.querySelectorAll('.tog').forEach((b) => { const on = !!st[b.getAttribute('data-set')]; b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? T('On') : T('Off'); });
-    s.querySelector('.set-note').hidden = st.quality === loadedQuality;
+    s.querySelector('.set-note').hidden = st.quality === loadedQuality; const ln = s.querySelector('.lang-note'); if (ln) ln.hidden = BackRoomLang.get() === loadedLang;
   }
-  function closeSub() { if (!sub) return; const was = sub; sub = null; renderScreens(); const back = base && S[base] && S[base].querySelector('[data-act="' + was + '"]'); if (back) back.focus(); }
+  // ---- the Jobs list: what there is, what is open, best times, and any finished job again
+  function drawJobs() {
+    const box = S.jobs.querySelector('.jobs-list'), ms = SW.mission, L = ms ? ms.list : []; box.textContent = '';
+    for (let i = 0; i < L.length; i++) {
+      const d = L[i], st = ms.status(d), rec = SW.save.missions[d.id] || {}, row = el('div', 'job ' + st + (ms.active === d ? ' now' : ''), box), tx = el('div', 'job-t', row);
+      el('b', '', tx, st === 'locked' ? '???' : T(d.title)); el('span', '', tx, st === 'locked' ? T('Do {t} first.', { t: ms.missing(d).map((n) => T(n)).join(', ') })
+        : d.repeat ? (SW.save.orders.n ? T('For {g}. Delivered {n}, best pay {c}.', { g: T(d.giver), n: SW.save.orders.n, c: fmtCash(SW.save.orders.best) }) : T('For {g}. As many as you like, and the pay goes up.', { g: T(d.giver) }))
+        : ms.active === d ? T('For {g}. You are on it.', { g: T(d.giver) }) : st === 'done' ? T('For {g}. Best time {t}.', { g: T(d.giver), t: fmtTime(num(rec.best, 0)) }) : T('For {g}. Its ring is on the map.', { g: T(d.giver) }));
+      if (ms.canReplay(d)) { const b = el('button', 'btn small', row); b.type = 'button'; b.setAttribute('data-job', d.id); el('span', 'face', b, ms.active === d ? T('Start over') : st === 'done' ? T('Play again') : T('Try again')); }
+    }
+    el('p', 'job-note', box, T('Playing a finished job again pays half, plus any bonus.'));
+  }
+  function playJob(id) {
+    const G = SW.game; subResume = false;
+    if (SW.state === 'title') G.start(); else if (SW.state === 'pause') G.resume();
+    if (SW.state === 'play' && SW.mission) SW.mission.replay(id);
+  }
+  // ---- the garage: one tab a slot, one button an item; an item that costs something takes a second press
+  function drawGarage() {
+    const G = SW.garage, s = S.garage; if (!G) return; const P = SW.player, cash = P ? P.cash | 0 : 0;
+    s.querySelector('.gar-cash').textContent = fmtCash(cash);
+    const tabs = s.querySelector('.gar-tabs'), list = s.querySelector('.gar-list'), had = document.activeElement && s.contains(document.activeElement) ? document.activeElement.getAttribute('data-item') : null; tabs.textContent = ''; list.textContent = '';
+    G.slots.forEach((q) => { const b = el('button', 'seg-b' + (q.id === slotTab ? ' on' : ''), tabs); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', q.id === slotTab); b.setAttribute('data-slot', q.id); el('span', 'face', b, T(q.name)); });
+    const worn = G.worn(slotTab), items = G.items(slotTab); if (slotTab !== 'car') items.unshift({ n: 0, name: slotTab === 'horn' ? 'Its own horn' : 'As it came' });
+    items.forEach((it) => {
+      const own = G.owned(slotTab, it.n), on = worn === it.n, dear = !own && it.cost > cash, arm = armedItem === slotTab + it.n, b = el('button', 'gar-it' + (on ? ' on' : '') + (own ? ' own' : '') + (dear ? ' dear' : ''), list);
+      b.type = 'button'; b.setAttribute('data-act', 'item'); b.setAttribute('data-item', it.n);
+      if (it.key) el('i', 'sw', b).style.background = 'var(--sw-' + it.key + ')';
+      el('b', '', b, T(it.name)); el('span', 'num', b, on ? T('On your car') : own ? T('Yours') : arm ? T('Press again to buy') : fmtCash(it.cost));
+      if (String(it.n) === had) b.focus({ preventScroll: true });
+    });
+    s.querySelector('.gar-note').textContent = T(slotTab === 'car' ? 'The car you pick waits for you at Pier 4, and wears everything you have bought.' : slotTab === 'horn' ? 'Press one to hear it.' : 'It shows on your own car, whichever one that is.');
+  }
+  function pickItem(n) {
+    const G = SW.garage; if (!G) return; const id = slotTab + n, it = G.item(slotTab, n), own = G.owned(slotTab, n), snd = SW.audio && SW.audio.play;
+    if (it && it.seq && snd) SW.audio.play('horn', { seq: it.seq, preview: true, src: it });
+    if (own) { armedItem = ''; G.wear(slotTab, n); } else if (armedItem !== id && it && it.cost <= (SW.player ? SW.player.cash : 0)) armedItem = id;
+    else { armedItem = ''; if (G.buy(slotTab, n) === 'cash') { drawGarage(); S.garage.querySelector('.gar-note').textContent = T('Not enough cash. Car orders pay well.'); return; } }
+    drawGarage();
+  }
+  function closeSub() { if (!sub) return; if (subResume) { subResume = false; sub = null; SW.game.resume(); return; } const was = sub; sub = null; renderScreens(); const back = base && S[base] && S[base].querySelector('[data-act="' + was + '"]'); if (back) back.focus(); }
   function renderScreens() {
-    ['title', 'pause', 'caught', 'down', 'howto', 'settings'].forEach((n) => { S[n].hidden = !(sub ? n === sub : n === base); });
+    if (sub === 'jobs') drawJobs(); else if (sub === 'garage') { armedItem = ''; drawGarage(); }
+    S.pause.querySelector('[data-act="giveup"]').hidden = !(SW.mission && SW.mission.active);
+    ['title', 'pause', 'caught', 'down', 'howto', 'settings', 'jobs', 'garage'].forEach((n) => { S[n].hidden = !(sub ? n === sub : n === base); });
     cls(scrRoot, 'dim', !!(sub || (base && base !== 'title')));
     cls(scrRoot, 'under-title', base === 'title');
     const cur = sub || base;
@@ -288,7 +346,7 @@
   }
   function openResult(m, ok, detail) {
     const card = S.result, title = (m && (m.title || m.id)) || T('Job');
-    card.querySelector('.kicker').textContent = ok ? T('Job done') : T('Job failed');
+    card.querySelector('.kicker').textContent = ok ? (detail && detail.replay ? T('Done again, half pay') : T('Job done')) : T('Job failed');
     card.querySelector('h2').textContent = T(String(title));
     let d = '';
     let t = '';
@@ -431,6 +489,7 @@
       const m = arr[i]; if (!m) continue;
       let x = num(m.x, NaN), z = num(m.z, NaN);
       if (isNaN(x) && m.pos) { x = m.pos.x; z = m.pos.z; }
+      if (isNaN(x) && hasXZ(m.start)) { x = m.start.x; z = m.start.z; }
       if (isNaN(x) && m.start && SW.city.places[m.start]) { x = SW.city.places[m.start].x; z = SW.city.places[m.start].z; }
       if (!isNaN(x)) out.push({ x: x, z: z, done: !!(SW.save.missions[m.id] && SW.save.missions[m.id].done) });
     }
@@ -487,6 +546,7 @@
       g.lineWidth = 2 * dp; g.setLineDash([6 * dp, 4 * dp]); g.strokeStyle = MC.zoneLine; g.stroke(); g.setLineDash([]);
     }
     const pl = SW.city.places; for (const n in pl) square(g, sx(pl[n].x, pl[n].z), sy(pl[n].x, pl[n].z), 3.5 * dp, MC.paper, MC.ink, 1.5 * dp);
+    const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x, by.z), sy(by.x, by.z), 5 * dp, MC.teal, MC.paper, 2 * dp);
     const mm = missionMarks(); for (let i = 0; i < mm.length; i++) diamond(g, sx(mm[i].x, mm[i].z), sy(mm[i].x, mm[i].z), 7 * dp, mm[i].done ? null : MC.accent, mm[i].done ? MC.accent : MC.ink, 2 * dp);
     if (lvl > 0 && Hh.units && Hh.units.length) {
       const all = Hh.state === 'pursuit';
@@ -558,6 +618,7 @@
       for (let k = 0; k < 9; k++) { y = y0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * fs * 1.05; r = { x0: x - w / 2, x1: x + w / 2, y0: y - fs * 0.6, y1: y + fs * 0.6 }; if (!hits(r)) break; }
       placed.push(r); label(s, x, y, 'center', dFont, 4 * dp);
     });
+    const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x), sy(by.z), 5.5 * dp, MC.teal, MC.paper, 2 * dp);
     missionMarks().forEach((m) => diamond(g, sx(m.x), sy(m.z), 8 * dp, m.done ? null : MC.accent, m.done ? MC.accent : MC.ink, 2 * dp));
     const ob = SW.mission && SW.mission.objective;
     if (hasXZ(ob)) diamond(g, sx(ob.x), sy(ob.z), 10 * dp, MC.accent, MC.ink, 2.5 * dp);
@@ -572,7 +633,7 @@
     const Hh = SW.heat, lvl = Hh ? SW.clamp(Math.round(num(Hh.level, 0)), 0, 5) : 0, st = Hh && lvl > 0 ? String(Hh.state || 'pursuit') : '';
     show(D.heat, lvl > 0);
     if (lvl !== lastHeat.lvl) { for (let i = 0; i < 5; i++) D.chevs[i].classList.toggle('on', i < lvl); D.heat.setAttribute('aria-label', T('Heat level {n} of 5', { n: lvl })); lastHeat.lvl = lvl; }
-    if (st !== lastHeat.state) { D.heat.setAttribute('data-state', st); txt(D.heatState, st === 'search' ? T('SEARCHING') : st === 'pursuit' ? T('PURSUIT') : st.toUpperCase()); lastHeat.state = st; }
+    if (st !== lastHeat.state) { D.heat.setAttribute('data-state', st); txt(D.heatState, st === 'search' ? T('SEARCHING') : st === 'pursuit' ? T('PURSUIT') : T(st.toUpperCase())); lastHeat.state = st; }
     const lose = SW.TUNING.heat.lose || 6, tm = st === 'search' && Hh ? SW.sat(num(Hh.timer, 0) / lose) : 0;
     show(D.heatBar, st === 'search');
     sty(D.heatBarI, 'transform', 'scaleX(' + tm.toFixed(2) + ')');
@@ -584,6 +645,7 @@
   function updateObjective(v) {
     const ms = SW.mission, ob = ms && ms.objective, ck = ms && ms.clock;
     show(D.objClock, !!ck); if (ck) { txt(D.objClock, fmtTime(ck.left)); cls(D.objClock, 'late', ck.left <= 10); }
+    const gg = ms && ms.gauge; show(D.gauge, !!gg); if (gg) { txt(D.gaugeL, T(gg.label)); sty(D.gaugeI, 'transform', 'scaleX(' + gg.v.toFixed(2) + ')'); cls(D.gauge, 'bad', gg.bad); cls(D.gauge, 'hot', gg.bad && gg.v > 0.5); }
     const has = !!(ob && ob.text);
     show(D.obj, has);
     if (!has) return;
@@ -681,7 +743,7 @@
     reset();
 
     SW.on('state', (s) => {
-      sub = null; base = s === 'title' || s === 'pause' || s === 'caught' || s === 'down' ? s : null;
+      sub = null; if (s !== 'pause') subResume = false; base = s === 'title' || s === 'pause' || s === 'caught' || s === 'down' ? s : null;
       if (s !== 'play') { setMap(false); touchRelease(); if (resultOn) closeResult(); }
       renderScreens();
       if (s === 'play') { resized = true; const v = document.getElementById('view'); if (v) v.focus({ preventScroll: true }); }

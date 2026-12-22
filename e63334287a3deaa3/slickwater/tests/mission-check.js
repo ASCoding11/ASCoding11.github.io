@@ -46,7 +46,7 @@ async function open(b, q, fresh) {
   const ev = (f) => p.evaluate(f);
 
   let r = await ev(() => ({ av: T.M.available().map((d) => d.id), list: SW.missions.list.map((d) => d.id), lunch: T.M.start('lunch-rush'), active: T.M.active, markers: T.markers(), pier: [SW.city.places.pier.x, SW.city.places.pier.z] }));
-  ok(r.list.join() === 'borrowed-time,lunch-rush', 'both missions registered: ' + r.list);
+  ok(r.list.join() === 'borrowed-time,lunch-rush,wedding-cake,slow-tail,golden-gull,shopping-list,keep-it-running,evidence', 'all eight jobs registered, in the order of DESIGN.md: ' + r.list);
   ok(r.av.join() === 'borrowed-time', 'only Borrowed Time is available at first');
   ok(r.lunch === false && r.active === null, 'Lunch Rush cannot start before Borrowed Time is done');
   ok(r.markers.length === 1 && Math.abs(r.markers[0][0] - r.pier[0]) < 1, 'one start marker, at the pier ' + JSON.stringify(r.markers));
@@ -136,8 +136,8 @@ async function open(b, q, fresh) {
   ok(r.save.cash === 800 && r.save.missions['lunch-rush'].done, 'cash saved 800');
   ok(r.sup === false && r.cars === 0, 'suppression off, no cars left');
 
-  r = await ev(() => ({ av: T.M.available().length, markers: T.markers().length, sups: __log.sup, errors: SW.errors }));
-  ok(r.av === 0 && r.markers === 0, 'no markers once both are done');
+  r = await ev(() => ({ av: T.M.available().map((d) => d.id).join(), markers: T.markers(), at: ['diner', 'garage'].map((k) => [Math.round(SW.city.places[k].x), Math.round(SW.city.places[k].z)]), sups: __log.sup, errors: SW.errors }));
+  ok(r.av === 'wedding-cake,slow-tail' && r.markers.length === 2 && r.at.every((a) => r.markers.some((m) => Math.abs(m[0] - a[0]) < 2 && Math.abs(m[1] - a[1]) < 2)), 'both done: Wedding Cake and Slow Tail open, one ring each at the diner and the garage, and no others: ' + r.av + ' ' + JSON.stringify(r.markers));
   ok(r.sups[r.sups.length - 1] === false, 'last suppress call was off: ' + r.sups.join());
   ok(r.errors.length === 0 && A.errs().length === 0, 'no errors with fakes ' + JSON.stringify(r.errors.concat(A.errs())));
   await p.close();

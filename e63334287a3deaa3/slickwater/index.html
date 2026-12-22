@@ -50,10 +50,10 @@ else {
   /* Load order matters: core, the city data and the renderer first, then each system, then main.js, which boots.
      ?only=stream,player loads just those systems (core, city, render, input and main always load): each system must
      work with any of the others missing, so one can be tested alone. */
-  var sys = ['stream', 'player', 'vehicle', 'traffic', 'peds', 'heat', 'mission', 'missions/first', 'audio', 'hints', 'hud'];
+  var sys = ['stream', 'player', 'vehicle', 'traffic', 'peds', 'actors', 'heat', 'mission', 'missions/first', 'missions/road', 'missions/burglary', 'orders', 'garage', 'audio', 'hints', 'hud'];
   var only = new URLSearchParams(location.search).get('only');
   if (only !== null) { only = only.split(','); sys = sys.filter(function (s) { return only.indexOf(s) >= 0 || only.indexOf(s.split('/')[0]) >= 0; }); }
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/city.js', 'js/render.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['js/main.js']);
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/city.js', 'js/sites.js', 'js/render.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['js/main.js']);
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
 }
 </script>
