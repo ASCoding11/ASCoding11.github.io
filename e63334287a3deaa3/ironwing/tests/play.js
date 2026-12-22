@@ -13,6 +13,8 @@
    rockets   with the HUD's rocket mark on a flak pit, a rocket from under either wing hits it, from 400 to 1,100 m.
    keys      with the mouse still, the arrows and A D fly a turn that holds when you let go; with it moving, they roll as before.
    drones    the fleet leaves Flight School's target drones to you.
+   home      in every mission that ends on a deck, an enemy on your tail and no rounds left never keeps you from auto-land.
+   finish    your side cripples enemy aircraft and leaves you the finish; one nobody finishes goes in by itself.
    fight     enemy fighters can be beaten: no faster than you flat out, slower round a long turn, and only 1 / 2 / 3 on you at
              once; a new save starts on Recruit and a saved difficulty is left alone.
    ending    pausing just after a win or a death still brings the results or the failed screen.
@@ -33,6 +35,7 @@ const start = async (p, id, diff) => { await p.evaluate(([id, d]) => { IW.save.d
 // one approach to the Resolute from 1,600 m, flown by a simple hand that keeps its aim on the deck and its speed over the deck at v
 const approach = (p, o) => p.evaluate(o => {
   const D = Math.PI / 180, P = IW.player, d = IW.units.decks()[0], td = d.touchdown(), V = THREE.Vector3, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = 1600; IW.S.control = o.mode === 'direct' ? 'direct' : 'aim';
+  if (o.jet) { P.create('jet'); __IW__.step(5); }
   const w = d.toWorld(o.x || 0, d.y + 2 + R * Math.tan((o.slope || 4) * D), td.z - R); __IW__.teleport(w.x, w.y, w.z, d.dir.x, -0.06, d.dir.z, (o.v || 58) + 12); P.gear = P.gearWant = 1; P.flaps = P.flapsWant = 1;
   let vy = null, end = 'time', mx = 0, my = 0; const on = e => { if (vy == null) vy = +e.vy.toFixed(1); }; IW.on('touchdown', on);
   for (let i = 0; i < 60 * 60; i++) {
@@ -55,6 +58,7 @@ const PARTS = {
   async landing(b) {
     let p = await open(b); const land = async o => { await start(p, 'school'); const r = await approach(p, o); await p.waitForTimeout(r.end === 'landed' ? 0 : 2400); return r; };
     for (const o of [{ slope: 3.5 }, { slope: 6, v: 62 }, { x: 120, v: 54 }]) { const r = await land(o); ok(r.end === 'landed' && r.vy > -6 && r.byHand === 1, 'mouse: a hand landing ' + JSON.stringify(o), r); }
+    for (const o of [{ jet: 1, slope: 3.5, v: 62 }, { jet: 1, slope: 7, v: 64 }, { jet: 1, slope: 7, v: 70 }]) { const r = await land(o); ok(r.end === 'landed' && r.vy > -6 && r.byHand === 1, 'the jet: a hand landing, steep ones too ' + JSON.stringify(o), r); }
     let r = await land({ mode: 'direct', slope: 3.5 }); ok(r.end === 'landed', 'direct mouse: a hand landing', r);
     r = await land({ v: 84 }); ok(/Too fast/.test(r.end), 'too fast is still a crash', r);
     r = await land({ up: 260 }); ok(r.end === 'went round', 'pointing above the deck goes round again', r);
@@ -70,6 +74,9 @@ const PARTS = {
       let i = 40; for (; i < 9000 && P.alive && P.state !== 'rearm'; i++) { if (o.cancel && i === 200) { IW.input.sim(o.cancel, true); __IW__.step(3); IW.input.sim(o.cancel, false); T.after = P.state; T.gear = P.gearWant; __IW__.step(60); T.later = P.state; break; } if (o.pull && P.state === 'fly') IW.camera.aim.copy(P.fwd()).setY(0.4).normalize(); __IW__.step(1); }
       T.s = Math.round(i / 60); T.end = P.state; T.hp = P.hp; return T; }, o);
     r = await auto({}); ok(r.st === 'autoland' && r.end === 'rearm' && r.s <= 32, 'auto-land from 6.5 km is down within 32 s', r);
+    for (const [id, x, y, z, a] of [['thunderhead', 900, 500, -5000, 1.6], ['thunderhead', -3000, 900, 2500, -2.5], ['thunderhead', 100, 200, -1600, 0], ['lastlight', 900, 500, -6500, 1.6], ['lastlight', -4000, 1500, 3000, 3]]) {
+      await start(p, id); r = await p.evaluate(([x, y, z, a]) => { const P = IW.player; if (!P.jet) P.create('jet'); __IW__.step(5); const d = IW.units.decks()[0], w = d.toWorld(x, d.y + y, z), f = d.dirToWorld(new THREE.Vector3(Math.sin(a), 0, Math.cos(a))); for (const e of IW.units.planes) if (e.team === 'red') e.gone = true; __IW__.god(true); __IW__.teleport(w.x, w.y, w.z, f.x, 0, f.z, 170); __IW__.step(3); let vy = null; IW.on('touchdown', e => { if (vy === null) vy = +e.vy.toFixed(1); }); IW.input.sim('land', true); __IW__.step(40); IW.input.sim('land', false); let i = 0; for (; i < 6000 && P.alive && P.state !== 'rearm' && !(P.grounded && P.speed < 3); i++) __IW__.step(1); return { jet: P.jet, wires: !!d.wires, down: P.grounded, alive: P.alive, vy, s: Math.round(i / 60) }; }, [x, y, z, a]);
+      ok(r.jet && r.alive && r.down && r.vy > -3, 'the jet: auto-land, ' + (r.wires ? 'the ship' : 'a runway') + ' from ' + [x, y, z], r); }
     r = await auto({ pull: 1 }); ok(r.end === 'rearm', 'auto-land survives the mouse pulled up on the wire', r);
     r = await auto({ foe: 1 }); ok(r.end === 'rearm' && r.hp === 100, 'fighters leave an aircraft in auto-land alone', r);
     for (const k of ['land', 'gear', 'thrUp']) { r = await auto({ cancel: k }); ok(r.after === 'fly' && r.later === 'fly' && r.gear === (k === 'gear' ? 0 : 1), 'auto-land hands back on ' + k, r); }
@@ -120,6 +127,37 @@ const PARTS = {
     const r = await p.evaluate(() => { __IW__.god(true); const P = IW.player, U = IW.units; P.pos.y += 0; for (let i = 0; i < 4; i++) { const cv = U.ships.find(s => s.team === 'blue'), a = i * 1.57; U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: cv.pos.clone().add(new THREE.Vector3(Math.cos(a) * 900, 300, Math.sin(a) * 900)), dir: new THREE.Vector3(-Math.sin(a), 0, Math.cos(a)), home: cv.pos.clone(), ring: 900, tag: 'near' }); }
       __IW__.step(60 * 60); const left = U.byTag('near').filter(d => d.alive), hp = left.reduce((s, d) => s + d.hp, 0), n = left.length; if (left[0]) left[0].damage(500, P, 'gun'); return { left: n, hp, mine: left[0] && !left[0].alive }; });
     ok(r.left === 4 && r.hp === 88, 'a minute beside the fleet leaves four drones untouched', r); ok(r.mine, 'and your own guns still bring one down', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async home(b) {
+    const p = await open(b); const ids = await p.evaluate(() => IW.missions.list ? IW.missions.list.map(m => m.id) : []); let n = 0;
+    for (const id of ids) {
+      await start(p, id);
+      const r = await p.evaluate(() => { const P = IW.player, U = IW.units, M = IW.mission, land = () => M.objs.some(o => o.id === 'land' && o.state === 'active'); __IW__.god(true);
+        const tail = () => U.spawnPlane({ kind: 'raider', role: 'fighter', team: 'red', tag: 'left', skill: 1, pos: P.pos.clone().addScaledVector(P.fwd(), -700), dir: P.fwd().clone() });
+        if (P.grounded) { const w = P.pos; __IW__.teleport(w.x, w.y + 600, w.z, 0, 0, 1, 130); }
+        for (let i = 0; i < 900 && !land(); i++) { __IW__.step(30); P.throttle = 0.8; if (P.pos.y < 400) __IW__.teleport(P.pos.x, 700, P.pos.z, P.fwd().x, 0, P.fwd().z, 130); for (const e of U.targets.slice()) if (e.alive && !e.isPlayer && e.team === 'red' && e.tag !== 'left') e.damage(1e6, P, 'bomb', e.pos); const fl = U.byTag('ferry')[0]; if (fl && M.objs.some(o => o.id === 'meet' && o.state === 'active')) { const w = fl.pos.clone().add(new THREE.Vector3(0, 80, -300)); __IW__.teleport(w.x, w.y, w.z, fl.dir.x, 0, fl.dir.z, 130); } else for (const e of U.byTag('ferry')) e.arrived = true; for (const e of (M.testGates || [])) e.passed = true; if (!U.byTag('left').some(e => e.alive)) tail(); }
+        if (!land()) return { land: false, objs: M.objs.filter(o => o.state === 'active').map(o => o.id) };
+        // a late one as well, on your tail five seconds in: it has 45 s before it gives up and then needs time to draw 2,200 m away, unless the ships get it
+        P.ammo = 0; const d = U.decks()[0], at = () => { const w = d.toWorld(0, 500, -4000); __IW__.teleport(w.x, w.y, w.z, d.dir.x, 0, d.dir.z, 120); }; at(); for (const e of U.byTag('left')) e.pos.copy(P.pos).addScaledVector(P.fwd(), -700); __IW__.step(300); const late = tail(); const near = P.canAutoland();
+        let ok = null; for (let i = 0; i < 120 && ok === null; i++) { at(); __IW__.step(60); if (late.alive && !late.quit) late.pos.copy(P.pos).addScaledVector(P.fwd(), -700); const c = P.canAutoland(); if (c && c !== 'enemy') ok = i + 1; }      // it never loses you: only going home of its own accord sets you free
+        return { land: true, first: near === 'enemy' ? 'refused' : 'ok', okAfter: ok, wentHome: !!late.quit }; });
+      if (!r.land && !['longreach', 'narrows', 'school'].includes(id)) ok(false, id + ' reaches its landing', r); else if (r.land) { n++; ok(r.first === 'refused' && r.okAfter !== null && r.okAfter <= 90, id + ': auto-land is free again within 90 s', r); }
+    }
+    ok(n >= 7, 'every mission that ends on a deck was tried', n); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async finish(b) {
+    const p = await open(b);
+    for (const diff of [0, 1, 2]) {
+      await start(p, 'atoll', diff);
+      const r = await p.evaluate(() => { __IW__.god(true); const P = IW.player, U = IW.units, V = THREE.Vector3; for (const e of U.planes) if (!e.isPlayer) e.gone = true; __IW__.teleport(-20000, 1500, -20000, 0, 0, 1, 120); __IW__.step(2);
+        const mk = (kind, role, o) => U.spawnPlane(Object.assign({ kind, role, team: 'red', tag: 'x', pos: P.pos.clone().add(new V(600, 0, 1500)), dir: new V(0, 0, 1) }, o || {})), wing = U.spawnPlane({ kind: 'fighter', role: 'fighter', team: 'blue', tag: 'wing', name: 'Hale', pos: P.pos.clone().add(new V(0, 3000, -9000)), dir: new V(0, 0, 1) });
+        const a = mk('raider', 'fighter'), b = mk('bomber', 'bomber', { target: { pos: P.pos.clone().add(new V(0, -1500, 60000)), alive: true } }), out = {}; for (const e of [a, b]) for (let i = 0; i < 400; i++) e.damage(2, wing, 'gun', e.pos);
+        out.alive = [a.alive, b.alive]; if (!a.alive) return out; out.left = +(a.hp / a.maxHp).toFixed(2); __IW__.step(30); out.fights = !!a.tgt; const k0 = IW.mission.stats.kills; let n = 0; while (a.alive && n < 99) { a.damage(IW.TUNING.guns.dmg, P, 'gun', a.pos); n++; } out.rounds = n; out.yours = IW.mission.stats.kills - k0;
+        wing.gone = true; P.pos.y += 0; let s = 0; __IW__.teleport(-20000, 1500, -20000, 0, 0, -1, 120); const c = mk('raider', 'fighter'); for (let i = 0; i < 400; i++) c.damage(2, wing, 'gun', c.pos); c.quit = new V(1, 0, 0); const y0 = c.pos.y; while (b.alive && s < 90) { __IW__.step(60); s++; if (s === 30) out.sank = Math.round(y0 - c.pos.y); } out.aloneFor = s; out.set = IW.TUNING.ai.lameFor; return out; });
+      if (diff < 2) { ok(r.alive[0] && r.alive[1] && r.left === 0.3 && !r.fights, 'difficulty ' + diff + ': 800 damage from a wingman leaves both alive and out of the fight', r); ok(r.yours === 1 && r.rounds <= 8, 'and a few of your rounds finish it, to your name', r); ok(r.aloneFor > r.set * 0.8 && r.aloneFor < r.set + 10, 'one nobody finishes goes in by itself, after TUNING.ai.lameFor', r); ok(r.sank > 200, 'and a crippled one sinks, even when its raid is called home', r); }
+      else ok(!r.alive[0] && !r.alive[1], 'Veteran: a wingman finishes what he starts, as before', r);
+    }
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async fight(b) {

@@ -169,7 +169,7 @@
       const d = e.pos.distanceTo(cam); const foe = e.team !== 'blue';
       if (d > (foe ? 7000 : 3500)) continue;
       const p = proj(e.pos); if (!p.on) { if (foe && d < 1200 && e.tgt === P) arrow(edge(e.pos, 30 * k), COL.foe, ''); continue; }
-      if (foe) { const s = IW.clamp(2600 / d, 6, 18) * k; bracket(p.x, p.y, s, e === target ? COL.foe : 'rgba(255,138,92,.75)', d < 2500 || e === target ? LETTER[e.jet ? 'jet' : e.role === 'fighter' ? 'raider' : e.role] || '' : '', e === target ? 2.2 : 1.4); if (e === target) txt(fmtD(d), p.x, p.y + 26 * k, 12, COL.foe, 'center'); }
+      if (foe) { const s = IW.clamp(2600 / d, 6, 18) * k; bracket(p.x, p.y, s, e.lame ? COL.brass : e === target ? COL.foe : 'rgba(255,138,92,.75)', d < 2500 || e === target ? LETTER[e.jet ? 'jet' : e.role === 'fighter' ? 'raider' : e.role] || '' : '', e === target ? 2.2 : 1.4); if (e === target) txt(fmtD(d), p.x, p.y + 26 * k, 12, COL.foe, 'center'); }
       else { g.fillStyle = COL.ally; g.beginPath(); g.arc(p.x, p.y, 3 * k, 0, 7); g.fill(); if (d < 1500 && e.name) txt(e.name, p.x, p.y - 8 * k, 11, COL.ally, 'center'); }
     }
     for (const s of IW.units.ships) {
