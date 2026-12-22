@@ -45,7 +45,7 @@
     'Blend in': 'Disimula', 'The museum is full of your doubles. Walk like they do: guards mind running, staff rooms and hands on a picture.': 'El museo est\u00e1 lleno de dobles tuyos. Camina como ellos: a los guardias les molesta que corras, que entres en zonas del personal y que toques un cuadro.',
     'Get out': 'Escapa', 'Soon the wet paint starts to run, and somebody will notice. Leave by the front steps or the loading yard.': 'Pronto la pintura fresca empieza a chorrear y alguien lo va a notar. Sal por la escalinata o por el patio de carga.',
     'Start the job': 'Empezar el golpe', 'A different list': 'Otra lista', 'Just look around': 'Solo mirar', 'Change who you are': 'Cambiar de personaje', 'Sound on': 'Con sonido', 'Sound off': 'Sin sonido',
-    'walk': 'caminar', 'run': 'correr', 'look': 'mirar', 'map': 'mapa',
+    'walk': 'caminar', 'run': 'correr', 'look': 'mirar', 'map and pause': 'mapa y pausa',
     'Swap it for your fake': 'C\u00e1mbiala por tu copia', 'Somebody is looking at it': 'Alguien la est\u00e1 mirando', 'Leave with {n} of 3': 'Irte con {n} de 3',
     'A guard is watching you': 'Un guardia te est\u00e1 mirando', 'Run!': '\u00a1Corre!', 'They are looking for you': 'Te est\u00e1n buscando', 'Hidden in the crowd': 'Escondido entre la gente',
     'No running in here': 'Aqu\u00ed no se corre', 'Staff only': 'Solo personal', 'Hands off the pictures': 'No toques los cuadros', 'They know your face': 'Conocen tu cara', 'Get out of sight': 'Que no te vean', 'Stay close to the visitors': 'Qu\u00e9date cerca de los visitantes',
@@ -333,7 +333,7 @@
       job.wanted.forEach(function (w) { var f = el('figure', end ? (w.got ? 'got' : 'not') : ''), c = el('figcaption'), t = el('b', '', title(w.id)), r = el('span', '', MAP.room[w.p.room].name), pic = el('div', 'pic'); t.setAttribute('data-noi18n', ''); if (!w.big) w.big = thumb(w.id, 150, 112); pic.appendChild(w.big); pic.appendChild(el('em', '', String(roomNo(w.p)))); f.appendChild(pic); c.appendChild(t); c.appendChild(r); f.appendChild(c); pics.appendChild(f); });
     }
     function clock(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + t % 60; }
-    function bestTime() { var v = 0; try { v = parseFloat(localStorage.getItem('wetpaint:best')) || 0; } catch (e) {} return v; }
+    function bestTime() { var v = 0; try { v = parseFloat(localStorage.getItem('wetpaint:best')) || 0; } catch (e) {} return v > 0 && isFinite(v) ? v : 0; }
     function openList() { open(); card.className = 'list'; say($('cardT'), 'Today\u2019s shopping list'); say($('cardS'), 'You have a fake of each. The paint is still wet.'); fill(false); say($('go'), 'Start the job'); say($('other'), 'A different list'); $('go').focus({ preventScroll: true }); }
     function openEnd() {
       var n = got(), seen = job.fakes.filter(function (f) { return f.noticed; }).length, ok = job.state === 'away', all = ok && n === 3, was = bestTime(), rec = all && (!was || job.time < was); calmly();

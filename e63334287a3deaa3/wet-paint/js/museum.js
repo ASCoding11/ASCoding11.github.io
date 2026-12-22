@@ -32,11 +32,17 @@
     'Click, then move the mouse to look around. WASD to walk, Shift to run, M for the map.': 'Haz clic y mueve el rat\u00f3n para mirar. WASD para caminar, May\u00fas para correr, M para el mapa.',
     'Left thumb walks: push further to run. Right thumb looks around.': 'Pulgar izquierdo para caminar: empuja m\u00e1s para correr. Pulgar derecho para mirar.', 'EXIT': 'SALIDA',
     'date unknown': 'fecha desconocida', 'Choose who you are': 'Elige quién eres', 'The base body': 'El cuerpo base', 'The tall museum models': 'Los modelos altos de museo', 'The workshop': 'El taller',
+    'This browser can\u2019t draw the museum in 3D. Turn on hardware acceleration in its settings, or try another browser.': 'Este navegador no puede dibujar el museo en 3D. Activa la aceleraci\u00f3n por hardware en su configuraci\u00f3n o prueba con otro navegador.',
     'WET PAINT': 'PINTURA FRESCA', 'NEW WORKS': 'OBRAS NUEVAS', 'The museum': 'El museo'
   });
 
   // ------------------------------------------------------------------ the scene
-  var canvas = $('gl'), renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });
+  var canvas = $('gl'), renderer;
+  try { renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, stencil: true, powerPreference: 'high-performance' }); }
+  catch (e) {                                                         // no 3D in this browser: say so instead of an empty page
+    var sorry = document.createElement('p'); sorry.id = 'no3d'; sorry.setAttribute('role', 'alert'); sorry.textContent = 'This browser can\u2019t draw the museum in 3D. Turn on hardware acceleration in its settings, or try another browser.';
+    document.body.classList.add('no3d'); document.body.appendChild(sorry); return;
+  }
   renderer.outputEncoding = T.sRGBEncoding; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   var phone = !!(window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches);
   if (phone) { ART.density = 180; WP.kit.detail = 1; }                // smaller pictures and fewer sides on round things
@@ -123,7 +129,7 @@
   function resize() {
     view.w = window.innerWidth; view.h = window.innerHeight; renderer.setSize(view.w, view.h, false); camera.aspect = view.w / view.h;
     // 52 degrees from top to bottom; an upright phone gets more, so that it still sees 44 degrees across
-    camera.fov = clamp(2 * Math.atan(Math.tan(22 * PI / 180) / camera.aspect) * 180 / PI, 52, 78); camera.updateProjectionMatrix(); drawMini(true);
+    camera.fov = clamp(2 * Math.atan(Math.tan(22 * PI / 180) / camera.aspect) * 180 / PI, 52, 78); camera.updateProjectionMatrix(); drawMini(true); if (mapOpen) drawMap();
   }
   // boom(): how far behind the head the camera can be, looking the way it looks now. A wall, floor or ceiling between it and
   // the player stops it; tall furniture only matters where the camera itself would stand (the player's outline shows through the rest)
@@ -233,7 +239,7 @@
   })();
   var wasHeld = false;
   function showMap(on) {
-    var had = held; mapOpen = on; letGo(); if (on && held && document.exitPointerLock) { document.exitPointerLock(); wasHeld = had; } else if (!on && wasHeld) { wasHeld = false; hold(); } $('mapview').hidden = !on; document.body.classList.toggle('mapopen', on);
+    var had = held; mapOpen = on; letGo(); WP.sound.pause(on); if (on && held && document.exitPointerLock) { document.exitPointerLock(); wasHeld = had; } else if (!on && wasHeld) { wasHeld = false; hold(); } $('mapview').hidden = !on; document.body.classList.toggle('mapopen', on);
     if (on) { drawMap(); Array.prototype.forEach.call(document.querySelectorAll('#mapview li'), function (li) { li.classList.toggle('here', !!here && li.dataset.room === here.id); }); $('mapClose').focus(); }
     else { last = performance.now(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
   }

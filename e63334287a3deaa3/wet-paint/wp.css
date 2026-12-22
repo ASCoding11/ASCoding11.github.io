@@ -306,4 +306,7 @@ body.carded #hint,body.carded #label,body.carded #touch,body.carded #hud{visibil
   #watch{top:calc(8px + env(safe-area-inset-top,0px));padding:6px 16px 10px 12px}#toast{top:calc(72px + env(safe-area-inset-top,0px));font-size:14px;padding:8px 16px}
   body.touch #do{right:calc(130px + env(safe-area-inset-right,0px));bottom:calc(54px + env(safe-area-inset-bottom,0px))}#do{bottom:84px}
 }
+/* no 3D in this browser: only the message */
+#no3d{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 48px));margin:0;font-size:17px;line-height:1.5;text-align:center;color:var(--ink)}
+body.no3d>*:not(#no3d){display:none}
 @media (prefers-reduced-motion:reduce){#watch,#toast,#do,.badge{transition:none}#watch.hot{animation:none}}
