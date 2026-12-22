@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.131', title: 'Updraft: a new climber and a rebuilt world, all 6,000 m of it', kind: 'feature',
+     cover: 'New look, street to star', tags: ['Updraft'], items: [
+      'Your climber has a real build now: face, hands, boots, and a rucksack with straps and a bedroll',
+      'All 16 zones are rebuilt: brick towers over shopfronts, cloth-bound books, grassy islands with real cliffs, space modules, ruins and brass gears',
+      'Look down: there\'s a whole city under you, then a sea of clouds, then a planet',
+      'Heat vents now blow columns of real-looking fire',
+      'Every jump, platform and record is exactly where you left it']},
     {date: '2026-12-21', version: '2.130', title: 'Tumble Trials: stitched soft toys and floating islands', kind: 'feature',
      cover: 'Redesigned characters', tags: ['Tumble Trials'], items: [
       'Every contestant is now a stitched soft toy, and your pattern picks the animal: stripes get tiger ears and a tail, spots a cow, belly a rabbit, zigzag a dragon',

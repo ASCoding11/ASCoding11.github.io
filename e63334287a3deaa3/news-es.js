@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Updraft: a new climber and a rebuilt world, all 6,000 m of it": "Updraft: un escalador nuevo y un mundo reconstruido, los 6.000 m",
+    "New look, street to star": "Nuevo aspecto de arriba abajo",
+    "Your climber has a real build now: face, hands, boots, and a rucksack with straps and a bedroll": "Tu escalador ahora tiene cuerpo de verdad: cara, manos, botas y una mochila con correas y saco enrollado",
+    "All 16 zones are rebuilt: brick towers over shopfronts, cloth-bound books, grassy islands with real cliffs, space modules, ruins and brass gears": "Las 16 zonas están rehechas: torres de ladrillo sobre tiendas, libros encuadernados en tela, islas de hierba con acantilados, módulos espaciales, ruinas y engranajes de latón",
+    "Look down: there's a whole city under you, then a sea of clouds, then a planet": "Mira abajo: hay una ciudad entera, luego un mar de nubes y luego un planeta",
+    "Heat vents now blow columns of real-looking fire": "Los respiraderos de calor ahora lanzan columnas de fuego",
+    "Every jump, platform and record is exactly where you left it": "Cada salto, plataforma y récord sigue justo donde lo dejaste",
+    "Updraft": "Updraft",
     "Tumble Trials: stitched soft toys and floating islands": "Tumble Trials: peluches cosidos e islas flotantes",
     "Redesigned characters": "Personajes rediseñados",
     "Every contestant is now a stitched soft toy, and your pattern picks the animal: stripes get tiger ears and a tail, spots a cow, belly a rabbit, zigzag a dragon": "Cada concursante es ahora un peluche cosido, y tu estampado elige el animal: rayas, orejas y cola de tigre; manchas, vaca; barriga, conejo; zigzag, dragón",
