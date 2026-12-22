@@ -44,7 +44,8 @@
  *
  * OFFLINE: offline(now) pays the managed chain's steady rate for the time away (Tycoon.away, 3 h cap, 6 h with Idle
  * Pro) at 50% (100% with Idle Pro), once: it moves lastSeen to now. Only parts with a manager count (a shaft, the lift and
- * the minecart all need one for a mine to earn while you're away), or every part with Auto-Run.
+ * the minecart all need one for a mine to earn while you're away), or every part with Auto-Run. A boost pays there for as
+ * long as it has left, and is used up by the time that was paid. touch(now) keeps lastSeen; both notice a clock set back.
  */
 (function (root) {
   'use strict';
@@ -67,13 +68,14 @@
   function newYard() { return { L: 1, pile: 0, ph: 'idle', t: 0, carry: 0, q: 0, boss: false, ab: 0, cd: 0, burst: 0, slk: 0, nsk: -1, sw: 0, sk: 0 }; }
   function newMine(open) { return { open: !!open, shafts: open ? [newShaft()] : [], lift: newLift(), yard: newYard(), brk: 0 }; }
   var MODES = ['half', 'all', 'save'];
+  var OWE_MAX = 86400;   // seconds: see seen() below
   function fresh() {
     return {
       v: 3, cash: 0, stars: 0, runEarn: 0, starEarn: 0, totalEarn: 0, cur: 0,
       mines: D.MINES.map(function (_, m) { return newMine(m === 0); }),
       goal: 0, gid: '', troph: {}, pow: {}, stats: { taps: 0, sold: 0, abil: 0, prest: 0, hired: 0, mined: 0, nug: 0, wakes: 0, autoWakes: 0, slacks: 0, foreBuys: 0, hands: 0 },
       fore: { L: 0, on: true, mode: 'half' }, sup: 0, plan: { L: 0, on: true },
-      boosts: [], redeemed: [], lastSeen: 0, set: {}
+      boosts: [], redeemed: [], lastSeen: 0, awayPaid: 0, awayOwe: 0, set: {}
     };
   }
 
@@ -100,6 +102,8 @@
     return Math.max(0, ids.indexOf(OLD_GOALS[g]));
   }
 
+  var GOAL_MGR2 = D.GOALS.map(function (g) { return g.id; }).indexOf('mgr2');
+
   // STARS. All the Stars a company has earned by the time its mines have earned E dollars in all:
   // k * ((E / unit)^pow - 1), rounded down (none before `unit`). earnFor is the other way round: the earnings at
   // which Star number n arrives.
@@ -118,7 +122,7 @@
     S.starEarn = o.starEarn == null ? earnFor(S.stars) + S.runEarn : Math.max(pos(o.starEarn), S.runEarn);
     S.cur = int(o.cur, 0, D.MINES.length - 1, 0);
     S.goal = goalIndex(o);
-    S.lastSeen = pos(o.lastSeen);
+    S.lastSeen = pos(o.lastSeen); S.awayPaid = pos(o.awayPaid); S.awayOwe = Math.min(OWE_MAX, pos(o.awayOwe));
     if (o.pow && typeof o.pow === 'object') for (var pk in D.POWERS) { var pl = int(o.pow[pk], 0, D.POWERS[pk].max, 0); if (pl) S.pow[pk] = pl; }
     if (o.troph && typeof o.troph === 'object') D.TROPHIES.forEach(function (t) { if (o.troph[t.id]) S.troph[t.id] = 1; });
     if (o.stats && typeof o.stats === 'object') for (var k in S.stats) S.stats[k] = pos(o.stats[k]);
@@ -416,7 +420,7 @@
       }
       if (S.fore.L > 0 && S.fore.on) { foreT += dt; if (foreT >= D.HELP.fore.every[S.fore.L - 1]) { foreT = 0; foremanAct(); } }
       if (S.plan.L > 0 && S.plan.on) { planT += dt; if (planT >= 0.5) { planT = 0; plannerAct(); } }
-      for (var b = S.boosts.length - 1; b >= 0; b--) { S.boosts[b].t -= dt; if (S.boosts[b].t <= 0) { var gone = S.boosts.splice(b, 1)[0]; emit({ k: 'boostEnd', id: gone.id }); } }
+      if (S.boosts.length) useBoosts(dt);
       ringT += dt;
       if (ringT >= 1) { ring.push(ringAcc); ringAcc = 0; ringT -= 1; if (ring.length > 10) ring.shift(); }
       checkT += dt;
@@ -630,6 +634,18 @@
       return 0;
     }
     core.count = count;
+    // How far a goal is. With Auto-Run nobody needs a manager, a Supervisor or a break room, so the goals that ask for one
+    // are done without paying for it (a manager's goal once its shaft is there). Trophies still count the real thing.
+    core.goalCount = function (g) {
+      if (perks.auto && (g.kind === 'sup' || g.kind === 'brk' || (g.kind === 'mgr' && count('shafts') > (g.i || 0)))) return g.n;
+      return count(g.kind, g.i);
+    };
+    // True once the player has got going: managers for two shafts, or that goal, a cash-in or a second mine behind them.
+    // The game doesn't offer "Buy now" before that (game.js quickOffer).
+    core.settled = function () {
+      if (S.stats.prest > 0 || S.mines[1].open || S.goal > GOAL_MGR2) return true;
+      return S.mines[0].shafts.filter(function (s) { return s.mgr; }).length >= 2;
+    };
     // The goal shown now: one of D.GOALS, or past the list "Earn $X" (x10 each time).
     core.goal = function () {
       if (S.goal < D.GOALS.length) return D.GOALS[S.goal];
@@ -640,7 +656,7 @@
     function checkGoal() {
       for (var guard = 0; guard < 1; guard++) {
         var g = core.goal();
-        if (count(g.kind, g.i) < g.n) return;
+        if (core.goalCount(g) < g.n) return;
         var r = core.goalReward(g);
         S.cash += r; S.goal++; S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
         emit({ k: 'goal', g: g, cash: r });
@@ -692,17 +708,49 @@
     // ---------------------------------------------------------------- away and the shop
     core.offlineCap = function () { return (perks.offline ? D.OFFLINE.perkCap : D.OFFLINE.cap) + D.POWERS.night.hours * 3600 * powL('night'); };
     core.offlineEff = function () { return perks.offline ? 1 : D.OFFLINE.eff; };
+    // The clock, every time the game looks at it. Away time is counted from lastSeen, so a computer clock put forward pays
+    // for hours that haven't happened. That can't be told from a real absence until the clock goes back again: then what
+    // was counted in those hours (at most awayPaid, every away second counted so far) is owed, and the next away time pays
+    // that off first. OWE_MAX keeps it to a day for someone whose clock was simply wrong. Under a minute is a clock being
+    // corrected, not a jump.
+    function seen(now) {
+      if (!now) return;
+      var back = (S.lastSeen - now) / 1000;
+      if (S.lastSeen && back > 60) { S.awayOwe = Math.min(OWE_MAX, S.awayOwe + Math.min(back, S.awayPaid)); S.awayPaid = 0; }
+      S.lastSeen = now;
+    }
+    // Boosts over the next `sec` seconds: what they multiply income by, added up second by second (sec with none running).
+    function boostArea(sec) {
+      var ends = S.boosts.map(function (b) { return Math.min(b.t, sec); }).concat(sec).sort(function (a, b) { return a - b; }), t0 = 0, sum = 0;
+      ends.forEach(function (t1) {
+        if (!(t1 > t0)) return;
+        var m = 1; S.boosts.forEach(function (b) { if (b.t > t0) m *= b.m; });
+        sum += m * (t1 - t0); t0 = t1;
+      });
+      return sum;
+    }
+    function useBoosts(sec) {
+      for (var b = S.boosts.length - 1; b >= 0; b--) { S.boosts[b].t -= sec; if (S.boosts[b].t <= 1e-6) { var gone = S.boosts.splice(b, 1)[0]; emit({ k: 'boostEnd', id: gone.id }); } }
+    }
+    // Away earnings: the steady rate of the parts that run by themselves. A boost runs while the player is away too: it
+    // pays for as long as it has left and is used up by that much. Only time that is paid uses it, so hours past the cap,
+    // an absence under a minute or a mine with nothing running take nothing off a boost somebody bought.
+    // sec: seconds counted; boost: how many of them had a boost running.
     core.offline = function (now) {
-      var sec = T.away(S.lastSeen, now, core.offlineCap());
-      S.lastSeen = now || S.lastSeen;
-      var cap = core.offlineCap();
-      if (!(sec >= 60)) return { sec: 0, cash: 0, cap: cap };
-      var cash = core.idleRate() * sec * core.offlineEff();
+      var sec = T.away(S.lastSeen, now, core.offlineCap()), cap = core.offlineCap();
+      seen(now);
+      if (!(sec >= 60)) return { sec: 0, cash: 0, cap: cap, boost: 0 };
+      var capped = sec >= cap - 1, owe = Math.min(sec, S.awayOwe);
+      S.awayPaid += sec; S.awayOwe -= owe; sec -= owe;
+      if (sec < 1) return { sec: 0, cash: 0, cap: cap, boost: 0 };
+      var cash = core.idleRate() / boostMult() * boostArea(sec) * core.offlineEff(), on = 0;
+      S.boosts.forEach(function (b) { on = Math.max(on, Math.min(b.t, sec)); });
       cash = earn(cash, -1, 'away');
-      emit({ k: 'away', sec: sec, cash: cash, cap: cap, capped: sec >= cap - 1 });
-      return { sec: sec, cash: cash, cap: cap, capped: sec >= cap - 1 };
+      if (cash > 0) useBoosts(sec); else on = 0;
+      emit({ k: 'away', sec: sec, cash: cash, cap: cap, capped: capped });
+      return { sec: sec, cash: cash, cap: cap, capped: capped, boost: on };
     };
-    core.touch = function (now) { S.lastSeen = now; };
+    core.touch = seen;
     core.setPerks = function (p) { p = p || {}; PERKS.forEach(function (k) { perks[k] = !!p[k]; }); emit({ k: 'perks', perks: perks }); return perks; };
     core.addBoost = function (id, mult, seconds) {
       id = String(id || 'boost').slice(0, 24); mult = Math.min(10, pos(mult) || 1); seconds = pos(seconds);
