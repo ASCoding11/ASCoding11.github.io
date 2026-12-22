@@ -153,7 +153,7 @@
       m.name = name;
       MO.patchStd(m, { wet: o.wet, macro: 0, key: 'gun', vpars: GUN_VP, vmain: GUN_VM, fpars: GUN_FP, fmap: GUN_FM, fnormal: GUN_FN, fend: GUN_FE,
         uniforms: { uBare: { value: MO.lin(o.bare) }, uBareR: { value: o.bareR }, uBareK: { value: o.bareK }, uGrimeC: { value: MO.lin(o.grime) }, uWearAll: { value: o.all } } });
-      MO.addMat(name, m, { gun: true, noCast: true }); };
+      MO.addMat(name, m, { gun: true, noCast: true, u0: o }); };      // (u0: its numbers, for a Locker camo's copy: skinMat)
     // name, family, colour (sRGB), and: roughness, bare (worn-through colour), its roughness, how much shows, grime, handling wear all over, rain
     mk('gun_blue', 'gunmetal', 0x1a1e26, { r: 1.25, env: 0.7, bare: 0x7d8086, bareR: 0.48, bareK: 1, grime: 0x15120e, all: 0.2, wet: 0.18 });      // (roughness 0.9, full reflections, bare edges 0.3 and rain 0.35 until the lead's review: the receiver's flat top caught the moonlit sky as one white bar)
     mk('gun_dark', 'gunmetal', 0x15171a, { r: 1.35, env: 0.7, bare: 0x6c6e70, bareR: 0.5, bareK: 0.85, grime: 0x120f0c, all: 0.1, wet: 0.18 });
@@ -161,6 +161,27 @@
     mk('gun_wood', 'gunwood', 0xffffff, { r: 1, bare: 0x6a4127, bareR: 0.28, bareK: 0.75, grime: 0x120b07, all: 0.28, wet: 0.25 });
     mk('gun_web', 'gunweb', 0x47462f, { r: 1, bare: 0x7a7656, bareR: 0.9, bareK: 0.5, grime: 0x1c1a12, all: 0.3, wet: 0.5 });
     mk('gun_leather', 'leather', 0x4a2c16, { r: 1, bare: 0x7a5434, bareR: 0.5, bareK: 0.7, grime: 0x140c07, all: 0.3, wet: 0.4 });
+  }
+
+  /* A Locker camo's own copy of one of those materials (js/looks.js; nothing calls this for a player who wears none). The
+     paint goes on under the wear and the dirt above, so a painted gun still rubs bare at its edges and holds oil in its
+     recesses. The sights are left alone (no paint over 32 mm above the bore, nor over 13 mm at the muzzle end, where the front post stands): a gold or white post is easier to
+     see than a black one, and no look may help you aim. o: tex (the pattern, sRGB, tiling, its alpha how much paint there is), span (metres across one tile), r and m (the paint's
+     roughness and metalness), wear (how much of the bare edges still shows, 0 to 1), bare (their colour), tint and over
+     (for a part left unpainted: its own colour, or a stain over wood's, and how much wear all over), env. */
+  const SKIN_FP = GUN_FP + ' uniform sampler2D uCam; uniform float uCamT, uCamR, uCamM, uCamF; uniform vec3 uCamW; float gCam = 0.0;';
+  const SKIN_FM = GUN_FM.replace('  diffuseColor.rgb *= vGC.r;\n', `  vec4 cam = texture2D(uCam, vMapUv * uCamT); gCam = cam.a * (1.0 - smoothstep(0.0, 0.002, vGP.y - (vGP.z < uCamF ? 0.0125 : 0.0315))); cam.rgb *= cam.rgb; diffuseColor.rgb *= uCamW;
+  diffuseColor.rgb = mix(diffuseColor.rgb, cam.rgb * (0.82 + 0.3 * gT) * (0.94 + 0.12 * gB), gCam);
+  diffuseColor.rgb *= vGC.r;
+`), SKIN_FN = '\n  roughnessFactor = mix(roughnessFactor, uCamR * (0.85 + 0.3 * gB), gCam); metalnessFactor = mix(metalnessFactor, uCamM, gCam);' + '\n  metalnessFactor = mix(metalnessFactor, uBareM, gWear);' + GUN_FN;
+  function skinMat(base, o) {
+    const b = MO.mat(base), u = b.userData.u0, us = UVS[base];
+    const m = new THREE.MeshStandardMaterial({ map: b.map, normalMap: b.normalMap, aoMap: b.aoMap, roughnessMap: b.roughnessMap, metalnessMap: b.metalnessMap, color: o.tint !== undefined && base !== 'gun_wood' ? MO.lin(o.tint, o.gain || 1) : b.color.clone(),
+      roughness: b.roughness * (o.rough || 1), metalness: 1, vertexColors: false, envMapIntensity: o.env || b.envMapIntensity }); m.name = base;
+    MO.patchStd(m, { wet: u.wet, macro: 0, key: 'gunskin', vpars: GUN_VP, vmain: GUN_VM, fpars: SKIN_FP + ' uniform float uBareM;', fmap: SKIN_FM, fnormal: SKIN_FN, fend: GUN_FE,
+      uniforms: { uBare: { value: MO.lin(o.bare === undefined ? u.bare : o.bare) }, uBareR: { value: u.bareR }, uBareK: { value: u.bareK * (o.wear === undefined ? 1 : o.wear) }, uGrimeC: { value: MO.lin(u.grime) }, uWearAll: { value: o.over === undefined ? u.all : o.over },
+        uBareM: { value: base === 'gun_wood' || base === 'gun_web' || base === 'gun_leather' ? 0 : 1 }, uCam: { value: o.tex }, uCamF: { value: base === 'gun_wood' ? -9 : -0.4 }, uCamT: { value: 1 / (us * o.span) }, uCamR: { value: o.r === undefined ? 0.7 : o.r }, uCamM: { value: o.m || 0 }, uCamW: { value: o.tint !== undefined && base === 'gun_wood' ? MO.lin(o.tint, o.gain || 1) : new THREE.Color(1, 1, 1) } } });
+    m.userData.gun = true; return m;
   }
 
   /* ---- finish(root): the wear and depth of every vertex of the gun's own parts, worked out from the built shape (the
@@ -708,6 +729,7 @@
   // the materials every model needs: the gun's own (gunMats) and the black behind openings
   function prep() { try { MO.mat(VO); } catch (e) { MO.addMat(VO, new THREE.MeshBasicMaterial({ color: 0x000000, fog: false }), { noCast: true }); } gunMats(); }
   MO.gunModel = {
+    skinMat: skinMat,
     /* the hands that throw a grenade (actions.js): the right closed round it, the left closed on the pin's ring; and the
        patch of jacket and webbing the grenades hang on, seen when you look down for one (a Builder to add its parts to) */
     buildNadeHands() { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildFist(r, 1, true); buildFist(l, -1, false); return { rhand: r, lhand: l, builder: newB, done: done }; },
