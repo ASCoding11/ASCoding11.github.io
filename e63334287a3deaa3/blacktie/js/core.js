@@ -52,7 +52,7 @@
     coverDist: 2.7,
     sens: 0.0023,              // rad per mouse pixel
     // stealth
-    noiseWalk: 6, noiseJog: 14, noiseSprint: 22, noiseStealth: 2.5,   // m, hearing radius of footsteps
+    noiseWalk: 6, noiseJog: 14, noiseSprint: 22, noiseStealth: 1.2,   // m, hearing radius of footsteps
     // alert
     alertCool: [0, 18, 24, 30, 38, 46],   // s out of sight to lose each tier
   };

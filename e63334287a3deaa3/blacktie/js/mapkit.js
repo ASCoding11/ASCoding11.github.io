@@ -87,7 +87,7 @@
         if (best > 1e8) continue;
         if (tun) { if (noTunnel) continue; bl = 1.6; }
         var mm = M.smooth((r.w / 2 + (tun ? 2.3 : r.shoulder == null ? 1.2 : r.shoulder) + bl - best) / bl);   // level a little past the kerb (a tunnel's trench wider still: its lining stands inside it)
-        if (mm > 0) h = tun ? (h > by ? M.lerp(h, by, mm) : h) : M.lerp(h, by, mm);
+        if (mm > 0) h = tun && h <= by && best > r.w / 2 + 0.4 ? h : M.lerp(h, by, mm);   // (under a tunnel's own lane the land is brought up to the road, too)
       }
       // a rectangular pad with `post: metres` is laid again after the roads, out to that far past its edge: a road's
       // levelling reaches 6 m beyond its kerb, and had raised a sloping bank over the first metres of the harbour quay
