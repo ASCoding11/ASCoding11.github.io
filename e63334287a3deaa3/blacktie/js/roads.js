@@ -1,0 +1,411 @@
+/*
+ * Roads (part of RP.Kit): the coast road with its walls, tunnels, bridge, signs and mirrors, the town's streets and
+ * lanes, and paved ground. What cars and people stand on is always the land itself (K.makeLand levels it under a road);
+ * this file draws what lies on it. A drawn road follows its line with the corners rounded (never more than CORNER metres
+ * away from them), a finger above the ground; the land's picture is lowered a little under it (L.bed, see build.js).
+ *
+ *   K.roads(L, o)       every road of a land: asphalt (its lines, wheel tracks, patches and dust are in maptex.js, by
+ *                       metres across and along it), streets, stair lanes; parapets on the seaward side of asphalt
+ *   K.parapet, K.retain one straight piece of a wall: what stops people and bullets now, the picture later: pieces that
+ *                       meet are drawn as one wall with mitred corners by K.raiseWalls (call it when all else stands)
+ *   K.tunnel, K.bridge  a tunnel with its portals; a viaduct
+ *   K.pave(kind, box, sd)  paved ground ('setts', 'flags', 'asphalt'): the land shows it (landmat.js) inside a shape,
+ *                       sd(x, z) being how far inside its edge a point is; K.sdPoly, K.sdDisc make such shapes
+ *   K.roadside(...)     mirrors, signs, kilometre stones, reflector posts
+ */
+(function () {
+  'use strict';
+  var T = THREE, M = RP.M, W = RP.W, B = RP.B, K = RP.Kit, C = K.C, PI = Math.PI, Q = K.mason, frame = Q.frame, lathe = Q.lathe, fp = K.fp, fq = K.fq, fbox = K.fbox;
+  var CORNER = 0.5, WHITE = C('#ffffff'), CAP = C('#cbc6ba'), STONE = C('#c9c4b7');
+  function V3(x, y, z) { return new T.Vector3(x, y, z); }
+  function Cv(hex, k) { return RP.col(hex).multiplyScalar(k); }
+
+  // ------------------------------------------------------------------ lines
+  // points [x, z, y] with the corners rounded, about two metres apart: [{x, z, y, k (which stretch)}]
+  function curve(pts, dev) {
+    var n = pts.length, cut = [0], out = [], i, k, t, m;
+    function len(a, b) { return Math.hypot(b[0] - a[0], b[1] - a[1]); }
+    function put(x, z, y, k) { var p = out[out.length - 1]; if (!p || Math.hypot(x - p.x, z - p.z) > 0.12) out.push({ x: x, z: z, y: y, k: k }); }
+    for (i = 1; i < n - 1; i++) {
+      var a = pts[i - 1], b = pts[i], c = pts[i + 1], la = len(a, b), lb = len(b, c), cs = ((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) / (la * lb), sh = Math.sqrt(Math.max(0, (1 - cs) / 2));
+      cut.push(Math.min(la / 2, lb / 2, sh > 1e-3 ? 2 * dev / sh : 1e9));
+    }
+    cut.push(0);
+    for (i = 0; i < n - 1; i++) {
+      a = pts[i]; b = pts[i + 1]; la = len(a, b); var t0 = cut[i] / la, t1 = 1 - cut[i + 1] / la; m = Math.max(1, Math.ceil((t1 - t0) * la / 2.05));
+      for (k = 0; k <= m; k++) { t = t0 + (t1 - t0) * k / m; put(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, i); }
+      if (i < n - 2) {
+        c = pts[i + 2]; lb = len(b, c); var u = cut[i + 1] / la, v = cut[i + 1] / lb, A = [0, 1, 2].map(function (j) { return b[j] + (a[j] - b[j]) * u; }), E = [0, 1, 2].map(function (j) { return b[j] + (c[j] - b[j]) * v; });
+        m = Math.max(2, Math.ceil(cut[i + 1] * 2 / 1.5)); for (k = 1; k < m; k++) { t = k / m; put.apply(null, [0, 1, 2].map(function (j) { return (1 - t) * (1 - t) * A[j] + 2 * t * (1 - t) * b[j] + t * t * E[j]; }).concat(t < 0.5 ? i : i + 1)); }
+      }
+    }
+    var z = pts[n - 1], q = out[out.length - 1]; q.x = z[0]; q.z = z[1]; q.y = z[2];
+    return out;
+  }
+  K.curve = curve;
+
+  // ------------------------------------------------------------------ the roads
+  K.roads = function (L, o) {
+    o = o || {};
+    L.roads.forEach(function (r) {
+      var asph = r.mat === 'asphalt', P = r.pts, k, t;
+      function stair(k) { var a = P[k], b = P[k + 1]; return r.steps && !r.segs[k].bridge && Math.abs(b[2] - a[2]) / Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.3; }
+      // the strip, in runs: a steep stretch of a stepped lane is a built stair, so no strip under it
+      for (var i = 0; i < P.length - 1; i++) {
+        if (stair(i)) continue;
+        var run = [P[i]]; while (i < P.length - 1 && !stair(i)) run.push(P[++i]); i--;
+        var line = curve(run, CORNER), base = P.indexOf(run[0]);
+        line.forEach(function (p) { if (!r.segs[base + p.k].bridge) p.y = null; else p.y -= 0.03; });   // (the ground gives the height, but for a bridge)
+        if (asph) B.ribbon('road', line, r.w, { dense: true, cols: [-3.5, -2.5, -1.2, 0, 1.2, 2.5, 3.5].map(function (c) { return c * r.w / 7; }), centre: true, uvs: 4, cls: 'shell', lift: 0.014, skirt: 0.09 });
+        else B.ribbon(r.mat, line, r.w + (r.pave || 0), { dense: true, col: C(r.mat === 'basalt' ? '#d9cfc0' : '#d8d0c4'), uvs: r.mat === 'basalt' ? 2.4 : 3, cls: 'shell', lift: r.mat === 'basalt' ? 0.02 : 0.028, skirt: 0.09 });
+      }
+      for (k = 0; k < P.length - 1; k++) {
+        var a = P[k], b = P[k + 1], sg = r.segs[k], grade = Math.abs(b[2] - a[2]) / Math.hypot(b[0] - a[0], b[1] - a[1]);
+        // steep stepped lanes are built stairs (their own ramp to walk on: the 2 m heightfield is too coarse for a
+        // narrow path across a steep slope); gentler ones are steps laid on the ground
+        if (r.steps && !sg.bridge && grade > 0.3) K.stair(a[0], a[1], a[2] + 0.06, b[0], b[1], b[2] + 0.06, r.w, { sideMat: 'rubble' });
+        else if (r.steps && !sg.bridge && grade > 0.08) K.steps(a[0], a[1], W.terrainH(a[0], a[1]), b[0], b[1], W.terrainH(b[0], b[1]), r.w);
+        for (t = 0; t <= 1; t += 0.2) K.occMark(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, r.w + 1, r.w + 1, 0, 0, 2);
+        if (asph && !sg.tunnel && !sg.bridge && (!o.parapet || o.parapet(r, k, a, b) !== false)) {
+          var dx = b[0] - a[0], dz = b[1] - a[1], Ln = Math.hypot(dx, dz), sx = -dz / Ln, sz = dx / Ln, off = r.w / 2 + 0.35;
+          if (sz < 0) { sx = -sx; sz = -sz; }   // the side toward the sea (+z)
+          K.parapet(a[0] + sx * off, a[1] + sz * off, a[2], b[0] + sx * off, b[1] + sz * off, b[2]);
+        }
+      }
+    });
+  };
+
+  // ------------------------------------------------------------------ walls beside a road
+  // a stone parapet between two points that may differ in height. o: h, deep (how far down it goes), nocol
+  K.parapet = function (x0, z0, y0, x1, z1, y1, o) {
+    o = o || {}; var L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 9)), yaw = Math.atan2(x1 - x0, z1 - z0) + PI / 2, h = o.h || 0.95;
+    for (var i = 0; i < n && !o.nocol; i++) {
+      var ta = i / n, tb = (i + 1) / n, cx = x0 + (x1 - x0) * (ta + tb) / 2, cz = z0 + (z1 - z0) * (ta + tb) / 2, ya = y0 + (y1 - y0) * ta, yb = y0 + (y1 - y0) * tb;
+      W.addBox({ x: cx, z: cz, y0: Math.min(ya, yb, W.terrainH(cx, cz)) - (o.deep || 1.6), y1: (ya + yb) / 2 + h, hx: L / n / 2, hz: 0.23, yaw: yaw, mat: 'stone', cover: true, kind: 'parapet' });
+    }
+    K.WALLS.push({ a: [x0, z0, y0], b: [x1, z1, y1], h: h, deep: o.deep || 1.6, t: 0.46 });
+  };
+  // the wall that holds the hillside back above a road: a, b two points of the road, (ux, uz) the uphill way, off its
+  // middle's distance from the road's line, h how high it stands for people and bullets (its picture follows the slope)
+  K.retain = function (a, b, ux, uz, off, h) {
+    var L = Math.hypot(b[0] - a[0], b[1] - a[1]), lo = Math.min(a[2], b[2]) - 0.6, ex = ux * off, ez = uz * off;
+    W.addBox({ x: (a[0] + b[0]) / 2 + ex, z: (a[1] + b[1]) / 2 + ez, y0: lo, y1: (a[2] + b[2]) / 2 + h, hx: (L + 0.3) / 2, hz: 0.35, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]) + PI / 2, mat: 'stone', cover: false, kind: 'wall', see: false, deck: false });
+    K.WALLS.push({ a: [a[0] + ex, a[1] + ez, a[2]], b: [b[0] + ex, b[1] + ez, b[2]], h: h, deep: 0.6, t: 0.7, up: [ux, uz] });
+  };
+  // pieces that meet become one line of corners
+  function chains(S) {
+    var out = [];
+    S.forEach(function (s) {
+      var best = null, bd = 2.7, how = 0;
+      out.forEach(function (c) {
+        if (!c.up !== !s.up || Math.abs(c.h - s.h) > (s.up ? 9 : 0.3)) return;
+        var f = c.P[0], l = c.P[c.P.length - 1];
+        [[l, s.a, 1], [l, s.b, 2], [f, s.b, 3], [f, s.a, 4]].forEach(function (q) { var d = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]); if (d < bd && Math.abs(q[0][2] - q[1][2]) < 1.2) { bd = d; best = c; how = q[2]; } });
+      });
+      if (!best) { out.push({ P: [s.a, s.b], h: s.h, deep: s.deep, t: s.t, up: s.up }); return; }
+      var P = best.P; if (how > 2) P.reverse(); var e = P.length - 1, p = how === 1 || how === 4 ? s.a : s.b, q = how === 1 || how === 4 ? s.b : s.a;   // continue from e-1 -> e with p -> q
+      var ax = P[e][0] - P[e - 1][0], az = P[e][1] - P[e - 1][1], bx = q[0] - p[0], bz = q[1] - p[1], det = ax * bz - az * bx, x = (P[e][0] + p[0]) / 2, z = (P[e][1] + p[1]) / 2;
+      if (Math.abs(det) > 0.03 * Math.hypot(ax, az) * Math.hypot(bx, bz)) { var t = ((p[0] - P[e][0]) * bz - (p[1] - P[e][1]) * bx) / det, ix = P[e][0] + ax * t, iz = P[e][1] + az * t; if (Math.hypot(ix - x, iz - z) < 2.6) { x = ix; z = iz; } }
+      P[e] = [x, z, (P[e][2] + p[2]) / 2]; P.push(q); best.deep = Math.max(best.deep, s.deep); if (how > 2) P.reverse();
+    });
+    return out;
+  }
+  // P: [{x, z, lo, top}]. Both faces of rubble, a coping of long stones, closed ends
+  function wallLine(P, t, col, o) {
+    o = o || {}; var n = P.length, N = [], V = [], i, s = 0, us = 2, low = col.clone().multiplyScalar(0.72), e = t / 2 + (o.over == null ? 0.05 : o.over), th = o.cap || 0.12, under = CAP.clone().multiplyScalar(0.6);
+    for (i = 0; i < n - 1; i++) { var dx = P[i + 1].x - P[i].x, dz = P[i + 1].z - P[i].z, L = Math.hypot(dx, dz) || 1; N.push([-dz / L, dx / L, L]); }
+    for (i = 0; i < n; i++) { var a = N[Math.max(0, i - 1)], b = N[Math.min(n - 2, i)], d = Math.max(0.4, 1 + a[0] * b[0] + a[1] * b[1]); V.push([(a[0] + b[0]) / d, (a[1] + b[1]) / d]); }
+    function at(i, u, y) { return V3(P[i].x + V[i][0] * u, y, P[i].z + V[i][1] * u); }
+    for (i = 0; i < n - 1; i++) {
+      var p = P[i], q = P[i + 1], j = i + 1, l = N[i][2], v0 = s / us, v1 = (s + l) / us, mx = (p.x + q.x) / 2, mz = (p.z + q.z) / 2, bk = B.bucket(o.mat || 'rubble', mx, mz, 'shell'), ck = B.bucket('stone', mx, mz, 'shell'), h = t / 2, pt = p.top - th, qt = q.top - th, c0 = s / 1.5, c1 = (s + l) / 1.5;
+      B.quad(bk, at(i, h, p.lo), at(j, h, q.lo), at(j, h, qt), at(i, h, pt), [v0, p.lo / us, v1, q.lo / us, v1, qt / us, v0, pt / us], low, low, col, col);
+      B.quad(bk, at(j, -h, q.lo), at(i, -h, p.lo), at(i, -h, pt), at(j, -h, qt), [-v1, q.lo / us, -v0, p.lo / us, -v0, pt / us, -v1, qt / us], low, low, col, col);
+      // the coping: its two edges, the top, and its underside where it is seen from below
+      B.quad(ck, at(i, e, pt), at(j, e, qt), at(j, e, q.top), at(i, e, p.top), [c0, 0.02, c1, 0.02, c1, 0.1, c0, 0.1], CAP);
+      B.quad(ck, at(j, -e, qt), at(i, -e, pt), at(i, -e, p.top), at(j, -e, q.top), [c1, 0.02, c0, 0.02, c0, 0.1, c1, 0.1], CAP);
+      B.quad(ck, at(i, e, p.top), at(j, e, q.top), at(j, -e, q.top), at(i, -e, p.top), [c0, 0.02, c1, 0.02, c1, 0.38, c0, 0.38], CAP);
+      if (o.tall) { B.quad(ck, at(j, h, qt), at(i, h, pt), at(i, e, pt), at(j, e, qt), [c1, 0, c0, 0, c0, 0.05, c1, 0.05], under); B.quad(ck, at(i, -h, pt), at(j, -h, qt), at(j, -e, qt), at(i, -e, pt), [c0, 0, c1, 0, c1, 0.05, c0, 0.05], under); }
+      s += l;
+    }
+    [[0, 1], [n - 1, -1]].forEach(function (q) {
+      var i = q[0], g = q[1], h = t / 2, p = P[i], bk = B.bucket(o.mat || 'rubble', p.x, p.z, 'shell'), ck = B.bucket('stone', p.x, p.z, 'shell');
+      B.quad(bk, at(i, -h * g, p.lo), at(i, h * g, p.lo), at(i, h * g, p.top - th), at(i, -h * g, p.top - th), [0, p.lo / us, t / us, p.lo / us, t / us, p.top / us, 0, p.top / us], low, low, col, col);
+      B.quad(ck, at(i, -e * g, p.top - th), at(i, e * g, p.top - th), at(i, e * g, p.top), at(i, -e * g, p.top), [0, 0.02, e, 0.02, e, 0.1, 0, 0.1], CAP);
+    });
+  }
+  K.wallLine = wallLine;
+  // the stone that ends a parapet
+  function endStone(x, z, y, yaw) {
+    B.box('dressed', x, y - 0.8, z, 0.62, 1.88, 0.62, yaw, { col: STONE, uvs: 1.6, cls: 'shell', ao: 0.25, noTop: true });
+    B.geo('dressed', K.hipGeo(0.76, 0.76, 0.2), x, y + 1.08, z, yaw, 1, 1, 1, CAP, { cls: 'shell', uvs: 1.6 }); B.box('dressed', x, y + 1.0, z, 0.76, 0.09, 0.76, yaw, { col: CAP, uvs: 1.6, cls: 'shell', ao: 0, bottom: true });
+  }
+  K.raiseWalls = function () {
+    K.keepDraws(0, function () {
+      var S = K.WALLS, r = M.rng(77), i, k, m, t, p; K.WALLS = [];
+      chains(S).forEach(function (c) {
+        var P = [], Z = c.P;
+        for (i = 0; i < Z.length - 1; i++) { var a = Z[i], b = Z[i + 1]; m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (c.up ? 3 : 5))); for (k = i ? 1 : 0; k <= m; k++) { t = k / m; P.push({ x: a[0] + (b[0] - a[0]) * t, z: a[1] + (b[1] - a[1]) * t, y: a[2] + (b[2] - a[2]) * t }); } }
+        var n = P.length;
+        P.forEach(function (p, i) { var q = P[Math.min(n - 1, i + 1)], o = P[Math.max(0, i - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1; p.nx = -dz / l; p.nz = dx / l; if (c.up && p.nx * c.up[0] + p.nz * c.up[1] < 0) { p.nx = -p.nx; p.nz = -p.nz; } });
+        if (c.up) {   // a retaining wall: as high as the slope behind it, evened out
+          var H = P.map(function (p) { return M.clamp(W.terrainH(p.x + p.nx * 2.4, p.z + p.nz * 2.4) - p.y + 0.3, 0.75, 4.2); });
+          P.forEach(function (p, i) { var s = 0, w = 0; for (k = -2; k < 3; k++) if (H[i + k] != null) { var g = 3 - Math.abs(k); s += H[i + k] * g; w += g; } p.h = s / w; });
+          // it comes down to nothing at its two ends, but for one that meets a tunnel's front
+          [1, -1].forEach(function (dir) {
+            var q = dir > 0 ? P[0] : P[n - 1], d = 0; if (K.MOUTHS.some(function (m) { return Math.hypot(m[0] - q.x, m[1] - q.z) < 12; })) return;
+            for (var i = dir > 0 ? 0 : n - 1, o = q; i >= 0 && i < n && d < 12; i += dir) { d += Math.hypot(P[i].x - o.x, P[i].z - o.z); o = P[i]; o.h = Math.min(o.h, 0.55 + d * 0.4); }
+          });
+          P.forEach(function (p) { p.top = p.y + p.h; p.lo = p.y - 0.6; });
+          wallLine(P, c.t, Cv('#c4c0b6', 0.96), { tall: true, over: 0.06, cap: 0.14 });
+          gutter(P, c.t);
+          // piers against it, holes for the water to come out, and here and there something green hanging over the top
+          for (i = 2, t = 0; i < n - 2; i++) {
+            p = P[i]; t += Math.hypot(P[i].x - P[i - 1].x, P[i].z - P[i - 1].z); var F = frame(p.x, p.z, 0, 0, -p.nx, -p.nz), f = c.t / 2;
+            if (p.h > 1.7) { B.quad(B.bucket('dark', p.x, p.z, 'flat'), fp(F, -0.05, p.y + 0.5, f + 0.008), fp(F, 0.05, p.y + 0.5, f + 0.008), fp(F, 0.05, p.y + 0.62, f + 0.008), fp(F, -0.05, p.y + 0.62, f + 0.008), [0, 0, 1, 0, 1, 1, 0, 1], WHITE); }
+            if (t > 10.5 && p.h > 2.3) { t = 0; fbox('rubble', F, 0, p.y - 0.4, 0.95, p.h + 0.24, 0.3, Cv('#c4c0b6', 0.94), 'shell', f - 0.02, { uvs: 2, ao: 0.3 }); fbox('stone', F, 0, p.top - 0.16, 1.07, 0.14, 0.38, CAP, 'shell', f - 0.02, { uvs: 1.5, ao: 0, bottom: true }); }
+            else if (r() < 0.16 && p.h > 1.5) { var g = r(), w = 1.4 + r() * 1.6; K.climbers(K.faceFrame(p.x - p.nx * f, p.z - p.nz * f, 1, 0, 0, 0, -p.nx, -p.nz), w, p.top - 0.5 - g * 1.4, p.top + 0.25, r() < 0.82 ? 'ivy' : 'boug'); }
+          }
+        } else {
+          P.forEach(function (p) { p.top = p.y + c.h; p.lo = Math.min(p.y, W.terrainH(p.x, p.z)) - c.deep; });
+          wallLine(P, c.t, Cv('#cfcabf', 1));
+          [[P[0], P[1]], [P[n - 1], P[n - 2]]].forEach(function (q) { endStone(q[0].x, q[0].z, q[0].y, Math.atan2(q[1].x - q[0].x, q[1].z - q[0].z)); });
+        }
+      });
+    }, 0.53);
+  };
+  // a concrete channel at the foot of a retaining wall, from the asphalt to the stone
+  function gutter(P, t) {
+    var g = Cv('#c8c4ba', 0.9), d = Cv('#a29d92', 0.8), s = 0;
+    for (var i = 0; i < P.length - 1; i++) {
+      var p = P[i], q = P[i + 1], bk = B.bucket('concrete', (p.x + q.x) / 2, (p.z + q.z) / 2, 'shell'), l = Math.hypot(q.x - p.x, q.z - p.z);
+      var row = function (p) { return [[t / 2 - 0.02, 0.05], [t / 2 + 0.34, -0.035], [t / 2 + 0.78, 0.016], [t / 2 + 0.86, -0.06]].map(function (c) { var x = p.x - p.nx * c[0], z = p.z - p.nz * c[0]; return V3(x, W.terrainH(x, z) + c[1], z); }); }, A = row(p), E = row(q);
+      var flip = (q.x - p.x) * -p.nz + (q.z - p.z) * p.nx > 0;   // (the wall may run either way along the road)
+      for (var j = 0; j < 3; j++) { var c0 = j === 1 ? d : g, c1 = j === 0 ? d : g, uv = [j * 0.15, s / 3, j * 0.15 + 0.15, s / 3, j * 0.15 + 0.15, (s + l) / 3, j * 0.15, (s + l) / 3]; if (flip) B.quad(bk, A[j], A[j + 1], E[j + 1], E[j], uv, c0, c1, c1, c0); else B.quad(bk, A[j + 1], A[j], E[j], E[j + 1], uv, c1, c0, c0, c1); }
+      s += l;
+    }
+  }
+
+  // ------------------------------------------------------------------ paved ground
+  var KIND = { setts: 7, flags: 8, asphalt: 9 };
+  K.pave = function (kind, b, sd) { K.PAVE.push({ k: KIND[kind], x0: b[0] - 4, z0: b[1] - 4, x1: b[2] + 4, z1: b[3] + 4, sd: sd }); };
+  K.sdDisc = function (x, z, r) { return function (px, pz) { return r - Math.hypot(px - x, pz - z); }; };
+  K.sdPoly = function (P) {
+    return function (x, z) {
+      var d = 1e9, inside = false;
+      for (var i = 0, j = P.length - 1; i < P.length; j = i++) { var a = P[i], b = P[j]; d = Math.min(d, K.segDist(x, z, a[0], a[1], b[0], b[1]).d); if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside; }
+      return inside ? d : -d;
+    };
+  };
+  // fills out[7..9] (what landmat.js draws) at a point: a half on an edge, more inside, an eighth to the metre
+  K.pavedInto = function (x, z, out) { K.PAVE.forEach(function (p) { if (x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1) out[p.k] = Math.max(out[p.k], M.clamp(0.5 + p.sd(x, z) / 8, 0, 1)); }); };
+  // how far a point lies to the seaward side (+z) of a road's middle, less `off`
+  K.seaSide = function (road, off) {
+    return function (x, z) {
+      var best = 1e9, d = 0;
+      road.segs.forEach(function (g) { if (x < g.x0 - 20 || x > g.x1 + 20) return; var q = K.segDist(x, z, g.a[0], g.a[1], g.b[0], g.b[1]); if (q.d < best) { var dx = g.b[0] - g.a[0], dz = g.b[1] - g.a[1], side = dx * (z - g.a[1]) - dz * (x - g.a[0]); best = q.d; d = (side > 0) === (dx > 0) ? q.d : -q.d; } });
+      return d - off;
+    };
+  };
+  K.both = function (a, b) { return function (x, z) { return Math.min(a(x, z), b(x, z)); }; };   // where two shapes overlap
+  K.less = function (a, b) { return function (x, z) { return Math.min(a(x, z), -b(x, z)); }; };   // one with the other cut out
+  // the land drawn at its true height where it is itself the paving
+  K.settle = function (L) {
+    var hf = L.hf, i, j;
+    K.PAVE.forEach(function (p) {
+      for (j = Math.max(0, Math.ceil((p.z0 - hf.z0) / hf.cell)); j < hf.nz && hf.z0 + j * hf.cell < p.z1; j++) for (i = Math.max(0, Math.ceil((p.x0 - hf.x0) / hf.cell)); i < hf.nx && hf.x0 + i * hf.cell < p.x1; i++) if (L.bed[j * hf.nx + i] > 1 && p.sd(hf.x0 + i * hf.cell, hf.z0 + j * hf.cell) > -0.5) L.bed[j * hf.nx + i] = 1;
+    });
+  };
+  // a line of pale stones let into paving: P [[x, z], ...]
+  K.inlay = function (P, w, mat, col) { K.keepDraws(0, function () { B.ribbon(mat || 'dressed', P.map(function (p) { return { x: p[0], z: p[1] }; }), w, { cls: 'flat', lift: 0.012, uvs: 1.5, cols: [-w / 2, w / 2], col: col || C('#b9b1a0') }); }); };
+  K.onPaved = function (x, z, pad) { return K.PAVE.some(function (p) { return !p.loose && x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1 && p.sd(x, z) > -pad; }); };
+
+  // ------------------------------------------------------------------ tunnels and bridges
+  // A short rock tunnel on a road (one of the road's `tunnels` ranges [i0, i1], whose bed makeLand cut as a narrow
+  // trench): lined side walls and vault, a lid of rock with the hill's own shape over the trench, a portal at each mouth.
+  K.tunnel = function (L, road, range, opts) {
+    opts = opts || {};
+    var i0 = range[0], i1 = range[1], w = road.w, clear = opts.clear || 5.2, hw = w / 2 + 0.6, mouths = [i0, i1].map(function (i) { var p = road.pts[i]; return [p[0], p[2] + 2.5, p[1], 13]; });
+    for (var k = i0; k < i1; k++) {
+      var a = road.pts[k], b = road.pts[k + 1], Ln = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = Math.atan2(b[0] - a[0], b[1] - a[1]);
+      var cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2, c = Math.cos(dir), s = Math.sin(dir), ym = (a[2] + b[2]) / 2, yl = Math.min(a[2], b[2]);
+      K.room(cx, cz, hw + 0.3, Ln / 2 + 0.05, dir, yl - 0.5, Math.max(a[2], b[2]) + clear + 0.2, 0.3, mouths);
+      // lining: side walls (collision), a stone band where the vault begins, the vault
+      [-1, 1].forEach(function (sd) {
+        B.box('concrete', cx + sd * (hw + 0.5) * c, yl - 1, cz - sd * (hw + 0.5) * s, 1.0, clear - 1.4 + 1 + (ym - yl), Ln + 0.4, dir, { col: C('#b9b2a4'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'tunnel', ao: 0.3 });
+        B.box('dressed', cx + sd * (hw - 0.03) * c, ym + clear - 1.6, cz - sd * (hw - 0.03) * s, 0.2, 0.2, Ln + 0.4, dir, { col: C('#a9a294'), uvs: 2, cls: 'detail', bottom: true, ao: 0 });
+        // a raised kerb along each wall, cables on brackets above it
+        B.box('concrete', cx + sd * (hw - 0.32) * c, yl - 0.5, cz - sd * (hw - 0.32) * s, 0.66, (ym - yl) + 0.5 + 0.2, Ln + 0.4, dir, { col: C('#a9a294'), uvs: 3, cls: 'shell', ao: 0 });
+        B.box('metal', cx + sd * (hw - 0.05) * c, ym + 2.75, cz - sd * (hw - 0.05) * s, 0.1, 0.12, Ln + 0.4, dir, { col: C('#5d5f60'), cls: 'detail', bottom: true, ao: 0 });
+      });
+      K.vault('concrete', cx, ym + clear - 1.45, cz, dir, hw * 2 + 0.05, 1.45, Ln + 0.4, Cv('#b0a999', 0.85), { inside: true });
+      // lamps along the crown
+      for (var q = 0; q < Math.max(1, Math.round(Ln / 12)); q++) {
+        var t = (q + 0.5) / Math.max(1, Math.round(Ln / 12)), lx = a[0] + (b[0] - a[0]) * t, lz = a[1] + (b[1] - a[1]) * t;
+        B.box('metal', lx, ym + clear - 0.28, lz, 0.34, 0.12, 1.5, dir, { col: C('#3b3d3e'), cls: 'detail', ao: 0 }); B.box('lamp', lx, ym + clear - 0.33, lz, 0.26, 0.05, 1.4, dir, { cls: 'flat', ao: 0, bottom: true }); K.LAMPS.push(V3(lx, ym + clear - 0.5, lz));
+      }
+      // the lid: the hill as it was before the trench, as a strip of terrain (with a cut face over each mouth), and boxes
+      // to stand on and stop bullets
+      var half = hw + 4, st = 2, nu = Math.ceil(half * 2 / st), nv = Math.max(1, Math.ceil(Ln / st)), pos = [], nrm = [], idx = [], colA = [], rows = [], j, i;
+      if (k === i0) rows.push([0, -1]); for (j = 0; j <= nv; j++) rows.push([j, 0]); if (k === i1 - 1) rows.push([nv, 1]);
+      rows.forEach(function (rw) {
+        for (i = 0; i <= nu; i++) {
+          var lu = -half + (half * 2) * i / nu, lv = -Ln / 2 + Ln * rw[0] / nv, px = cx + lu * c + lv * s, pz = cz - lu * s + lv * c;
+          var hh = L.heightAt(px, pz, true), e = 1.5, hx = L.heightAt(px + e, pz, true) - L.heightAt(px - e, pz, true), hz = L.heightAt(px, pz + e, true) - L.heightAt(px, pz - e, true);
+          var nn = rw[1] ? V3(s * rw[1], 0.25, c * rw[1]).normalize() : V3(-hx, 2 * e, -hz).normalize();
+          pos.push(px + s * rw[1] * 0.35, rw[1] ? (rw[1] < 0 ? a[2] : b[2]) + clear + 1.6 : Math.max(hh, ym + clear + 0.3), pz + c * rw[1] * 0.35); nrm.push(nn.x * 127, nn.y * 127, nn.z * 127); colA.push(181, 181, 181, 255);
+        }
+      });
+      for (j = 0; j < rows.length - 1; j++) for (i = 0; i < nu; i++) { var v0 = j * (nu + 1) + i; idx.push(v0, v0 + 1, v0 + nu + 1, v0 + 1, v0 + nu + 2, v0 + nu + 1); }
+      var g = new T.BufferGeometry();
+      g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(nrm), 3, true));
+      g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(colA), 4, true));
+      g.setIndex(idx); g.computeBoundingSphere();
+      var lid = new T.Mesh(g, RP.mat.land); lid.receiveShadow = true; lid.castShadow = true; lid.layers.enable(1); lid.matrixAutoUpdate = false; lid.visible = false;
+      RP.R.scene.add(lid); var ch = B.chunkAt(cx, cz); (ch.extra = ch.extra || []).push(lid);
+      var nb = Math.max(1, Math.round(Ln / 6));
+      for (q = 0; q < nb; q++) {
+        var t0 = (q + 0.5) / nb, bx = a[0] + (b[0] - a[0]) * t0, bz = a[1] + (b[1] - a[1]) * t0, top = 1e9;
+        for (i = -2; i <= 2; i++) top = Math.min(top, L.heightAt(bx + i * (hw / 2) * c, bz - i * (hw / 2) * s, true));
+        W.addBox({ x: bx, z: bz, y0: ym + clear - 1.3, y1: Math.max(top, ym + clear + 0.3), hx: hw + 1.2, hz: Ln / nb / 2 + 0.2, yaw: dir, mat: 'stone', kind: 'tunnel' });
+      }
+    }
+    [[i0, 1], [i1, -1]].forEach(function (m, n) {
+      var p = road.pts[m[0]], q = road.pts[m[0] + m[1]], d = Math.atan2(q[0] - p[0], q[1] - p[1]), c2 = Math.cos(d), s2 = Math.sin(d), mx = p[0] - s2 * 0.25, mz = p[1] - c2 * 0.25, yb0 = p[2] + clear + 2.1, topMax = yb0;
+      [-1, 1].forEach(function (sd) {
+        W.addBox({ x: mx + sd * (hw + 0.55) * c2, z: mz - sd * (hw + 0.55) * s2, y0: p[2] - 1, y1: p[2] + clear - 1.2, hx: 0.55, hz: 0.45, yaw: d, mat: 'stone', cover: true, kind: 'portal', see: false, deck: false });
+        W.addBox({ x: mx + sd * (hw + 3.1) * c2, z: mz - sd * (hw + 3.1) * s2, y0: p[2] - 1, y1: p[2] + clear + 2.2, hx: 2.1, hz: 0.35, yaw: d, mat: 'stone', cover: false, kind: 'portal', see: false, deck: false });
+      });
+      for (var u = -Math.ceil(hw + 4); u <= Math.ceil(hw + 4); u++) { var uu = u * (hw + 4) / Math.ceil(hw + 4); topMax = Math.max(topMax, L.heightAt(mx + s2 * 1.2 + uu * c2, mz + c2 * 1.2 - uu * s2, true) + 0.3); }
+      if (topMax > yb0 + 0.5) W.addBox({ x: mx + s2 * 0.5, z: mz + c2 * 0.5, y0: yb0, y1: topMax, hx: hw + 4, hz: 0.6, yaw: d, mat: 'stone', kind: 'portal' });
+      W.addBox({ x: mx, z: mz, y0: p[2] + clear - 1.3, y1: p[2] + clear + 2.2, hx: hw + 5, hz: 0.4, yaw: d, mat: 'stone', kind: 'portal' });
+      portal(p[0] - s2 * 0.62, p[1] - c2 * 0.62, p[2], -s2, -c2, hw, clear); K.MOUTHS.push([p[0], p[1]]);
+    });
+  };
+  // the front of a tunnel: coursed stone with a segmental arch, its ring of long blocks, a cornice and a plate
+  function portal(x, z, y, nx, nz, hw, clear) {
+    var F = frame(x, z, 0, 0, nx, nz), rise = 1.45, ys = y + clear - rise, top = y + clear + 1.75, E = hw + 5.1, a = Cv('#c9c3b6', 1), b = Cv('#c2bbac', 0.95), ring = Cv('#d6d0c2', 1);
+    K.courses(F, -E, E, y - 1, top, 0.6, a, b, { mat: 'stone', arch: { u: 0, y: ys, w: hw * 2, rise: rise } });
+    [-1, 1].forEach(function (sd) {
+      Q.jamb('stone', F, sd * hw, y - 1, ys, -sd, -0.5, 0, b, 'shell', 1.5);
+      Q.jamb('stone', F, sd * E, y - 1, top, sd, -1.3, 0, b, 'shell', 1.5);
+      fbox('dressed', F, sd * (hw + 0.36), y - 1, 0.72, ys - y + 1, 0.14, ring, 'shell', 0, { uvs: 1.5, ao: 0.25 });
+      fbox('dressed', F, sd * (hw + 0.33), ys - 0.14, 0.92, 0.28, 0.24, ring, 'shell', 0, { uvs: 1.5, ao: 0, bottom: true });
+      fbox('stone', F, sd * (E - 0.55), y - 1, 1.1, top - y + 1, 0.22, a, 'shell', 0, { uvs: 1.5, ao: 0.25 });   // the corners stand forward
+      fbox('dressed', F, sd * (E - 0.55), y - 1, 1.24, 1.55, 0.3, ring, 'shell', 0, { uvs: 1.5, ao: 0.25 });
+    });
+    Q.soffit('dressed', F, 0, ys, Q.arc(hw * 2, rise, 16), -0.5, 0, b, 'shell', 1.5);
+    K.rib('dressed', F, 0, ys, hw * 2, rise, 0.7, 0.14, ring, { n: 21, alt: Cv('#bdb5a4', 0.95), cls: 'shell' });
+    fbox('dressed', F, 0, ys + rise - 0.1, 0.62, 0.98, 0.26, ring, 'shell', 0, { uvs: 1.5, ao: 0, bottom: true });
+    var L = fp(F, -E - 0.1, 0, 0), R = fp(F, E + 0.1, 0, 0), up = Q.fit(Q.CORNICE, 0.8);
+    K.run('dressed', [[L.x, L.z], [R.x, R.z]], top - 0.02, up, ring, { open: true, cls: 'shell' });
+    fbox('stone', F, 0, top + 0.55, E * 2 + 0.2, 0.42, 0.62, a, 'shell', -0.6, { uvs: 1.5, ao: 0 });
+    // its name, cut in a slab over the keystone
+    fbox('dressed', F, 0, top - 0.78, 2.5, 0.66, 0.1, ring, 'detail', 0, { uvs: 1.5, ao: 0, bottom: true }); K.signFace(F, 0, top - 0.45, 2.3, 0.5, 14, 0.106);
+  }
+
+  // the mouth of a tunnel that is shut: its portal, an iron gate across it
+  K.deadEnd = function (x, z, y, nx, nz) {
+    portal(x, z, y, nx, nz, 4.1, 5.2); var F = frame(x, z, 0, 0, nx, nz);
+    RP.Open.add(F, 0, y, 8.2, 5.2, 'grille', { rise: 1.45, edge: 0, deep: 1.6, col: C('#2c2f31'), wall: new T.Color(0.42, 0.39, 0.33) });
+  };
+
+  // A viaduct on a road's `bridge: [i0, i1]` segments: a deck to walk on, parapets, tall stone arches under it.
+  K.bridge = function (L, road, opts) {
+    opts = opts || {};
+    var i0 = road.bridge[0], i1 = road.bridge[1], w = road.w, sc = Cv(opts.col || '#cdc6b7', 1), ring = Cv('#d3ccbd', 1), dk = sc.clone().multiplyScalar(0.8);
+    for (var k = i0; k < i1; k++) {
+      var a = road.pts[k], b = road.pts[k + 1], Ln = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = Math.atan2(b[0] - a[0], b[1] - a[1]);
+      var cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2, c = Math.cos(dir), s = Math.sin(dir), ya = a[2], yb = b[2], ym = (ya + yb) / 2;
+      B.box('rubble', cx, ym - 1.5, cz, w + 1.6, 1.46, Ln + 0.3, dir, { col: sc, uvs: 2.2, cls: 'shell', bottom: true, noTop: true });
+      W.addBox({ x: cx, z: cz, y0: ym - 1.5, y1: Math.max(ya, yb), hx: w / 2 + 0.8, hz: Ln / 2 + 0.15, yaw: dir, mat: 'stone', ramp: [ya, yb], deck: true, kind: 'bridge' });
+      var floor = Math.min(W.terrainH(cx, cz), 0) - 1, rise = Math.min(Ln * 0.45, ym - 1.5 - floor - 1), sp = Ln - 2.4;
+      [-1, 1].forEach(function (sd) {
+        var ox = sd * (w / 2 + 0.5) * c, oz = -sd * (w / 2 + 0.5) * s;
+        W.addBox({ x: cx + ox, z: cz + oz, y0: ym - 1.5, y1: ym + 1.05, hx: 0.25, hz: Ln / 2 + 0.15, yaw: dir, mat: 'stone', cover: true, kind: 'parapet' });
+        K.WALLS.push({ a: [a[0] + ox, a[1] + oz, ya], b: [b[0] + ox, b[1] + oz, yb], h: 0.95, deep: 0.25, t: 0.46 });
+        var F = frame(cx + sd * (w / 2 + 0.6) * c, cz - sd * (w / 2 + 0.6) * s, 0, 0, sd * c, -sd * s), ys = ym - 1.5 - rise;
+        // a strip of asphalt's edge to the parapet, a string course outside, the arch's ring of blocks
+        fbox('dressed', F, 0, ym - 0.18, Ln + 0.3, 0.2, 0.36, ring, 'shell', 0.1, { uvs: 1.5, ao: 0, bottom: true });
+        K.rib('dressed', F, 0, ys, sp, rise, 0.6, 0.1, ring, { n: 22, alt: Cv('#bfb7a6', 0.95), cls: 'shell' });
+        // spandrels: the wall between the arch and the deck
+        var h = B.bucket('rubble', cx, cz, 'shell'), A = Q.arc(sp, rise, 20), i, p, q, y1 = ym - 1.45;
+        for (i = 0; i < A.length - 1; i++) { p = A[i]; q = A[i + 1]; B.quad(h, fp(F, p[0], ys + p[1], 0), fp(F, q[0], ys + q[1], 0), fp(F, q[0], y1, 0), fp(F, p[0], y1, 0), [p[0] / 2.2, (ys + p[1]) / 2.2, q[0] / 2.2, (ys + q[1]) / 2.2, q[0] / 2.2, y1 / 2.2, p[0] / 2.2, y1 / 2.2], sc); }
+        var ex = fp(F, 0, ym, -0.1); B.box('concrete', ex.x, ym - 0.2, ex.z, 0.55, 0.215, Ln + 0.3, dir, { col: C('#b7b1a4'), uvs: 3, cls: 'shell', ao: 0, noSides: true });
+      });
+      // piers at each end of the span down to the ground (the abutments are the cliffs)
+      [a, b].forEach(function (p, pi) {
+        if ((pi === 0 && k === i0) || (pi === 1 && k === i1 - 1)) return;
+        var g = Math.min(W.terrainH(p[0], p[1]), 0) - 2;
+        B.box('rubble', p[0], g, p[1], w + 1.2, p[2] - 1.4 - g, 2.6, dir, { col: sc, uvs: 2.2, cls: 'shell', collide: 'stone', kind: 'pier' });
+        if (!pi) { B.box('dressed', p[0], ym - 1.5 - rise - 0.2, p[1], w + 1.7, 0.34, 3.1, dir, { col: ring, uvs: 1.6, cls: 'shell', ao: 0, bottom: true }); B.box('dressed', p[0], 0.4, p[1], w + 1.9, 1.5, 3.3, dir, { col: dk, uvs: 1.6, cls: 'shell', ao: 0.3 }); }
+      });
+      // the underside of the arch
+      var U = frame(cx, cz, 0, 0, c, -s); Q.soffit('rubble', U, 0, ym - 1.5 - rise, Q.arc(sp, rise, 20), -(w / 2 + 0.6), w / 2 + 0.6, dk, 'shell', 2.2);
+    }
+  };
+
+  // ------------------------------------------------------------------ mirrors, signs, stones
+  // a picture of the 'roadsigns' sheet (4 by 4; 12 and 14 are two cells wide) on a face: centre u, y, size w by h
+  K.signFace = function (F, u, y, w, h, i, out) {
+    var c = i % 4, r = Math.floor(i / 4), cw = i > 11 ? 2 : 1, e = 0.004, u0 = c / 4 + e, u1 = (c + cw) / 4 - e, v0 = 1 - (r + 1) / 4 + e, v1 = 1 - r / 4 - e; if (cw > 1) { v0 += 0.0625; v1 -= 0.0625; }
+    B.quad(B.bucket('roadsign', F.x, F.z, 'detail'), fp(F, u - w / 2, y - h / 2, out), fp(F, u + w / 2, y - h / 2, out), fp(F, u + w / 2, y + h / 2, out), fp(F, u - w / 2, y + h / 2, out), [u0, v0, u1, v0, u1, v1, u0, v1], WHITE);
+  };
+  var STEEL = C('#8f9497');
+  function pole(x, z, y, h) { B.geo('metal', B.geos.cyl8, x, y - 0.3, z, 0, 0.065, h + 0.3, 0.065, STEEL, { cls: 'detail' }); }
+  // kind 0-3 a triangle, 4-6 a disc, 7-11 a plate. (nx, nz): the way it faces
+  function sign(x, z, y, nx, nz, i, h) {
+    var F = frame(x, z, 0, 0, nx, nz), k, o = 0.05, c = (i % 4 + 0.5) / 4, v = 1 - (Math.floor(i / 4) + 0.5) / 4, yy = y + (h || 2.35), P = [];
+    pole(x, z, y, (h || 2.35) + 0.25);
+    if (i < 4) P = [[-0.45, -0.3], [0.45, -0.3], [0, 0.48]]; else if (i < 7) for (k = 0; k < 14; k++) P.push([Math.cos(k / 14 * 2 * PI) * 0.31, Math.sin(k / 14 * 2 * PI) * 0.31]); else { k = i === 7 ? 0.36 : 0.3; P = [[-k, -k], [k, -k], [k, k], [-k, k]]; }
+    var s = i < 4 ? [0.24, 0.26, 0.02] : i < 7 ? [0.375, 0.375, 0] : [0.4, 0.4, 0]; if (i === 7) s = [0.334, 0.334, 0];
+    for (k = 1; k < P.length - 1; k++) {
+      var a = P[0], b = P[k], d = P[k + 1], uv = function (p) { return [c + p[0] * s[0] * 0.98, v + (p[1] - (i < 4 ? 0.09 : 0)) * s[1] * 1.12 * (i < 4 ? 1 : 0.875)]; }, q = [a, b, d].map(uv);
+      B.tri(B.bucket('roadsign', x, z, 'detail'), fp(F, a[0], yy + a[1], o), fp(F, b[0], yy + b[1], o), fp(F, d[0], yy + d[1], o), [q[0][0], q[0][1], q[1][0], q[1][1], q[2][0], q[2][1]], WHITE);
+      B.tri(B.bucket('metal', x, z, 'detail'), fp(F, d[0], yy + d[1], o - 0.012), fp(F, b[0], yy + b[1], o - 0.012), fp(F, a[0], yy + a[1], o - 0.012), [0, 0, 1, 0, 1, 1], STEEL);
+    }
+  }
+  // a long plate on two posts (cell 12 of the sheet)
+  K.guide = function (x, z, y, nx, nz, i) {
+    var F = frame(x, z, 0, 0, nx, nz), h = 1.42; [-0.7, 0.7].forEach(function (u) { var p = fp(F, u, 0, 0); pole(p.x, p.z, y, h + 0.4); });
+    fbox('metal', F, 0, y + h - 0.24, 1.9, 0.48, 0.03, STEEL, 'detail', 0.035, { ao: 0, bottom: true }); K.signFace(F, 0, y + h, 1.86, 0.45, i, 0.069);
+  };
+  // the round kerb of a bed left open in paving
+  K.kerb = function (x, z, y, r) { B.geo('dressed', lathe('kerb', [[1.1, -0.2], [1.1, 0.13], [1.08, 0.15], [0.94, 0.15], [0.92, 0.13], [0.92, -0.2]], 22), x, y, z, 0, r, 1, r, STONE, { cls: 'shell', uScale: r * 4, vScale: 0.6, uvs: 1.6 }); };
+  // the round mirror on the outside of a blind bend
+  function mirror(x, z, y, nx, nz) {
+    var yaw = Math.atan2(nx, nz), o = { cls: 'detail', pitch: PI / 2 + 0.12 }; pole(x, z, y, 2.5);
+    var px = x + nx * 0.07, pz = z + nz * 0.07;
+    B.geo('paint', lathe('mirrorRim', [[0.86, -0.06], [1, -0.02], [1.02, 0.05], [0.95, 0.09], [0.9, 0.05]], 20), px, y + 2.45, pz, yaw, 0.44, 0.7, 0.44, C('#b8321f'), o);
+    B.geo('mirror', lathe('mirrorFace', [[0.92, 0.02], [0.8, 0.07], [0.6, 0.115], [0.35, 0.15], [0.001, 0.165]], 20), px, y + 2.45, pz, yaw, 0.44, 0.7, 0.44, C('#dfe6ea'), o);
+    B.geo('metal', lathe('mirrorBack', [[0.001, -0.1], [0.6, -0.09], [0.88, -0.05]], 14), px, y + 2.45, pz, yaw, 0.44, 0.7, 0.44, STEEL, o);
+  }
+  // a road's furniture, by its line. o: from, to (x along the coast), clear(x) leave this place alone
+  K.roadside = function (road, o) {
+    K.keepDraws(0, function () {
+      var P = curve(road.pts, CORNER), n = P.length, i, k, run = 0, w = road.w / 2, km = 0, last = -99, r = M.rng(31);
+      for (i = 0; i < n; i++) { var q = P[Math.min(n - 1, i + 1)], p = P[Math.max(0, i - 1)], l = Math.hypot(q.x - p.x, q.z - p.z); P[i].dx = (q.x - p.x) / l; P[i].dz = (q.z - p.z) / l; P[i].s = i ? P[i - 1].s + Math.hypot(P[i].x - P[i - 1].x, P[i].z - P[i - 1].z) : 0; }
+      function ok(p) { var sg = road.segs[p.k]; return p.x > o.from && p.x < o.to && !sg.tunnel && !sg.bridge && !o.clear(p.x); }
+      function put(p, side, off) { var sx = -p.dz * side, sz = p.dx * side; return [p.x + sx * (w + off), p.z + sz * (w + off)]; }   // side 1: to the right of someone driving east (the sea)
+      function base(q) { return W.terrainH(q[0], q[1]); }
+      for (i = 6; i < n - 8; i++) {
+        p = P[i]; if (!ok(p)) continue;
+        var a = P[i - 6], b = P[i + 6], turn = Math.atan2(a.dx * b.dz - a.dz * b.dx, a.dx * b.dx + a.dz * b.dz);   // over about 24 m
+        // a blind bend: the hill inside it. The mirror stands on the outside
+        if (Math.abs(turn) > 0.36 && p.s - last > 55) {
+          var g = put(p, turn > 0 ? -1 : 1, turn > 0 ? 0.5 : 0.78), nx = turn > 0 ? -p.dz : p.dz, nz = turn > 0 ? p.dx : -p.dx; last = p.s;
+          mirror(g[0], g[1], base(g) > p.y - 1 ? base(g) : p.y, nx, nz);
+          // the triangle that warns of it on either side
+          [[-22, 1], [22, -1]].forEach(function (e) { var j = M.clamp(i + e[0], 0, n - 1), t = P[j]; if (!ok(t)) return; var h = put(t, e[1], e[1] > 0 ? 0.74 : 0.42); sign(h[0], h[1], t.y, -t.dx * e[1], -t.dz * e[1], 0); });
+        }
+        if (Math.floor(p.s / 500) > km) { km = Math.floor(p.s / 500); g = put(p, -1, 0.4); stone(g[0], g[1], p.y, p.dx, p.dz, 10 + km % 2); }
+        else if (Math.floor(p.s / 210) !== Math.floor(P[i - 1].s / 210) && p.s - last > 30) { var e = r() < 0.5 ? 1 : -1; g = put(p, e, e > 0 ? 0.74 : 0.42); sign(g[0], g[1], p.y, -p.dx * e, -p.dz * e, [4, 1, 5, 4, 1][Math.floor(r() * 5)]); }
+      }
+    }, 0.61);
+  };
+  // a kilometre stone: a white block with a round head
+  function stone(x, z, y, dx, dz, i) {
+    var yaw = Math.atan2(-dx, -dz); B.box('paint', x, y - 0.4, z, 0.44, 0.98, 0.2, yaw, { col: C('#dcd8cc'), cls: 'detail', ao: 0.25, noTop: true });
+    B.geo('paint', lathe('kmHead', [[0, 1], [1, 1], [1, -1], [0, -1]], 18), x, y + 0.58, z, yaw, 0.22, 0.1, 0.22, C('#dcd8cc'), { cls: 'detail', pitch: PI / 2 });
+    [[-dx, -dz], [dx, dz]].forEach(function (n) { K.signFace(frame(x, z, 0, 0, n[0], n[1]), 0, y + 0.42, 0.36, 0.36, i, 0.104); });
+  }
+})();

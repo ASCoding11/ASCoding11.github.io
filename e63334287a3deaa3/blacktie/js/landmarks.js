@@ -452,5 +452,5 @@
     B.geo('metal', lathe('bucket', [[0.8, 0], [0.84, 0.04], [1, 1.5], [1.06, 1.54], [1, 1.56], [0.94, 1.5], [0.78, 0.2], [0, 0.2]], 18), x - 0.12, top, z + 1.05, 0, 0.13, 0.15, 0.13, C('#d9d4c8'), { cls: 'detail' }); for (i = 0; i < 3; i++) B.geo('glass', lathe('bottle', bottle, 9), x - 0.12 + Math.sin(i * 2.1) * 0.05, top + 0.08, z + 1.05 + Math.cos(i * 2.1) * 0.05, i, 0.036, 0.04, 0.036, C('#2f4f34'), { cls: 'detail', pitch: 0.2 });
     B.geo('majolica', B.geos.hemi, x - 0.15, top + 0.13, z - 1.5, 0, 0.36, -0.26, 0.36, WHITE, { cls: 'detail', uScale: 4, vScale: 1 }); for (i = 0; i < 9; i++) { var a = i * 2.4, q = i < 6 ? 0.1 : 0.04; B.geo('paint', B.geos.sphere, x - 0.15 + Math.cos(a) * q, top + (i < 6 ? 0.13 : 0.18), z - 1.5 + Math.sin(a) * q, a, 0.085, 0.075, 0.075, C('#f0cb3a'), { cls: 'detail' }); }
   };
-  K.mason = { frame: frame, jamb: jamb, lathe: lathe, fit: fit, PLINTH: PLINTH, STRING: STRING, CORNICE: CORNICE };   // for rooms.js
+  K.mason = { frame: frame, arc: arc, soffit: soffit, jamb: jamb, lathe: lathe, fit: fit, PLINTH: PLINTH, STRING: STRING, CORNICE: CORNICE };   // for rooms.js, roads.js
 })();

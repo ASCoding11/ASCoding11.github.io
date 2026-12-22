@@ -3,9 +3,9 @@
  * RP.maps.register (see maps/amalfi.js for the pattern):
  *
  *   land      K.makeLand: a heightfield from a base shape + flattened pads + road beds; K.occ*: a 2 m occupancy grid
- *   streets   K.roads (ribbons, steps, parapets), K.stair, K.steps, K.tunnel, K.bridge
+ *   streets   roads.js: K.roads, K.parapet, K.retain, K.pave, K.tunnel, K.bridge; here K.stair, K.steps
  *   buildings K.house and K.archOver (houses.js), K.arcade, K.frontage (houses along a street), K.fillSlope (up a hillside)
- *   walls     K.wall, K.balustrade, K.parapet, K.railing
+ *   walls     K.wall, K.balustrade, K.railing
  *   props     K.lamp, K.wallLamp, K.crate, K.car, K.scooter, K.boat, K.umbrella, K.lounger, K.cafeTable, K.planter,
  *             K.bollard, K.bin, K.bench, K.nets, K.laundry, K.pergola, K.rocks
  *   plants    K.tree (pine, cypress, palm, lemon, olive, agave, scrub), K.shrub, K.hedge, K.climbers, K.overWall (the plants
@@ -24,7 +24,7 @@
   var FH = K.FH = 3.2;   // storey height
 
   K.reset = function (bounds) {
-    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.land = null; K.houses = 0; K.H = [];
+    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.WALLS = []; K.MOUTHS = []; K.PAVE = []; K.land = null; K.houses = 0; K.H = [];
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream
@@ -120,7 +120,7 @@
         for (var k = 0; k < S.length; k++) {
           var sg = S[k]; if (x < sg.x0 - margin || x > sg.x1 + margin || z < sg.z0 - margin || z > sg.z1 + margin || sg.bridge || sg.tunnel) continue;
           var s = segDist(x, z, sg.a[0], sg.a[1], sg.b[0], sg.b[1]);
-          if (s.d < lim) { var y = sg.a[2] + (sg.b[2] - sg.a[2]) * s.t - 0.05; if (y < best) best = y; }
+          if (s.d < lim) { var y = sg.a[2] + (sg.b[2] - sg.a[2]) * s.t - 0.1; if (y < best) best = y; }
         }
       }
       for (i = 0; i < L.floors.length; i++) {
@@ -138,6 +138,17 @@
     var h = new Float32Array(nx * nz);
     for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) h[j * nx + i] = L.heightAt(Bd.x0 + i * cell, Bd.z0 + j * cell);
     L.hf = { x0: Bd.x0, z0: Bd.z0, cell: cell, nx: nx, nz: nz, h: h };
+    // under a road the land is drawn 4 cm lower than it is, so the strip on it (roads.js) can lie almost on the ground and
+    // shoes and wheels stand on it, not in it: one byte per point of the grid, in centimetres
+    L.bed = new Uint8Array(nx * nz);
+    def.roads.forEach(function (r) {
+      var lim = (r.w + (r.pave || 0)) / 2 + 1.7;
+      r.segs.forEach(function (g) {
+        if (g.bridge) return;
+        for (var j = Math.max(0, Math.floor((g.z0 - 3 - Bd.z0) / cell)); j < nz && Bd.z0 + j * cell < g.z1 + 3; j++) for (var i = Math.max(0, Math.floor((g.x0 - 3 - Bd.x0) / cell)); i < nx && Bd.x0 + i * cell < g.x1 + 3; i++)
+          if (segD(Bd.x0 + i * cell, Bd.z0 + j * cell, g.a[0], g.a[1], g.b[0], g.b[1]) < lim) L.bed[j * nx + i] = 4;
+      });
+    });
     L.floors = [];
     K.land = L;
     return L;
@@ -152,7 +163,7 @@
     return M.lerp(b.ramp[0], b.ramp[1], M.clamp((lz - (b.ramp[1] > b.ramp[0] ? back : -back) + b.hz) / (2 * b.hz), 0, 1));
   }
   K.onFloor = function (x, z, pad) {
-    return K.land.floors.some(function (f) { var dx = x - f.x, dz = z - f.z; return Math.abs(dx * f.c - dz * f.s) < f.hx + pad && Math.abs(dx * f.s + dz * f.c) < f.hz + pad; });
+    return K.onPaved(x, z, pad) || K.land.floors.some(function (f) { var dx = x - f.x, dz = z - f.z; return Math.abs(dx * f.c - dz * f.s) < f.hx + pad && Math.abs(dx * f.s + dz * f.c) < f.hz + pad; });
   };
   K.sinkLand = function (L, more) {
     var hf = L.hf, n = hf.cell;
@@ -194,56 +205,7 @@
     return true;
   };
 
-  // ------------------------------------------------------------------ roads, steps, stairs
-  // Draws every road of the land: a ribbon over the flattened bed, steps where a stepped lane is steep, kerb lines and
-  // a seaward stone parapet on the asphalt ones. opts.parapet(road, k, a, b) -> false to leave a stretch open.
-  K.roads = function (L, opts) {
-    opts = opts || {};
-    L.roads.forEach(function (r) {
-      var asph = r.mat === 'asphalt';
-      var lift = asph ? 0.05 : r.mat === 'basalt' ? 0.07 : 0.09;
-      var all = r.pts.map(function (p, i) { var onB = (r.segs[i] && r.segs[i].bridge) || (i > 0 && r.segs[i - 1].bridge); return { x: p[0], z: p[1], y: onB ? p[2] - 0.03 : null }; });
-      // the paved strip, in runs: a steep stepped stretch is a built stair with its own steps, so no strip under it
-      var isStair = function (k) { var a = r.pts[k], b = r.pts[k + 1]; return r.steps && !r.segs[k].bridge && Math.abs(b[2] - a[2]) / Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.3; };
-      var run = [];
-      for (var q = 0; q < r.pts.length; q++) {
-        run.push(all[q]);
-        if (q === r.pts.length - 1 || isStair(q)) {
-          if (run.length > 1) {
-            B.ribbon(r.mat, run, r.w + (r.pave || 0), { col: C(asph ? '#c9c0b2' : r.mat === 'basalt' ? '#d9cfc0' : '#d8d0c4'), uvs: asph ? 4 : r.mat === 'basalt' ? 2.4 : 3, cls: 'shell', lift: lift });
-            if (asph && !r.noLine) B.ribbon('paint', run, 0.14, { col: C('#e8e4d8'), cls: 'detail', lift: lift + 0.025 });
-          }
-          run = [];
-        }
-      }
-      for (var k = 0; k < r.pts.length - 1; k++) {
-        var a = r.pts[k], b = r.pts[k + 1], sg = r.segs[k];
-        var grade = Math.abs(b[2] - a[2]) / Math.hypot(b[0] - a[0], b[1] - a[1]);
-        // steep stepped lanes are built stairs (their own ramp to walk on: the 2 m heightfield is too coarse for a
-        // narrow path across a steep slope); gentler ones are steps laid on the ground
-        if (r.steps && !sg.bridge && grade > 0.3) K.stair(a[0], a[1], a[2] + 0.06, b[0], b[1], b[2] + 0.06, r.w, { sideMat: 'rubble' });
-        else if (r.steps && !sg.bridge && grade > 0.08) K.steps(a[0], a[1], W.terrainH(a[0], a[1]), b[0], b[1], W.terrainH(b[0], b[1]), r.w);
-        for (var t = 0; t <= 1; t += 0.2) K.occMark(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, r.w + 1, r.w + 1, 0, 0, 2);
-        if (asph && !sg.tunnel && !sg.bridge && (!opts.parapet || opts.parapet(r, k, a, b) !== false)) {
-          var dx = b[0] - a[0], dz = b[1] - a[1], Ln = Math.hypot(dx, dz), sx = -dz / Ln, sz = dx / Ln;
-          if (sz < 0) { sx = -sx; sz = -sz; }   // the side toward the sea (+z)
-          var off = r.w / 2 + 0.35;
-          K.parapet(a[0] + sx * off, a[1] + sz * off, a[2], b[0] + sx * off, b[1] + sz * off, b[2]);
-        }
-      }
-    });
-  };
-  // a stone parapet between two points that may differ in height (coast road, viewpoints): rubble wall, flat cap
-  K.parapet = function (x0, z0, y0, x1, z1, y1, opts) {
-    opts = opts || {};
-    var L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 9)), yaw = Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2, h = opts.h || 0.95;
-    for (var i = 0; i < n; i++) {
-      var ta = i / n, tb = (i + 1) / n, cx = x0 + (x1 - x0) * (ta + tb) / 2, cz = z0 + (z1 - z0) * (ta + tb) / 2, ya = y0 + (y1 - y0) * ta, yb = y0 + (y1 - y0) * tb;
-      var lo = Math.min(ya, yb, W.terrainH(cx, cz)) - (opts.deep || 1.6), top = (ya + yb) / 2 + h;
-      B.box(opts.mat || 'rubble', cx, lo, cz, L / n + 0.05, top - lo, 0.45, yaw, { col: C(opts.col || '#d6ccba'), uvs: 2, cls: 'shell', ao: 0.15, topMat: 'stone', topUvs: 1.5 });
-      W.addBox({ x: cx, z: cz, y0: lo, y1: top, hx: L / n / 2, hz: 0.23, yaw: yaw, mat: 'stone', cover: true, kind: 'parapet' });
-    }
-  };
+  // ------------------------------------------------------------------ steps, stairs (the roads are in roads.js)
   // stone steps drawn over a sloped path (collision stays the smooth terrain or a ramp box)
   K.steps = function (x0, z0, y0, x1, z1, y1, width, opts) {
     opts = opts || {};
@@ -1067,109 +1029,6 @@
   // sky's light there is away from the doors, and the doors as [x, y, z, how far their light reaches]
   K.room = function (x, z, hx, hz, yaw, y0, y1, dark, doors) { K.ROOMS.push({ x: x, z: z, hx: hx, hz: hz, c: Math.cos(yaw), s: Math.sin(yaw), y0: y0, y1: y1, dark: dark, doors: doors }); };
 
-  // ------------------------------------------------------------------ tunnels and bridges
-  // A short rock tunnel on a road (one of the road's `tunnels` ranges [i0, i1], whose bed makeLand cut as a narrow
-  // trench): lined side walls and vault, a lid of rock with the hill's own shape over the trench, a stone arch at each mouth.
-  K.tunnel = function (L, road, range, opts) {
-    opts = opts || {};
-    var i0 = range[0], i1 = range[1], w = road.w, clear = opts.clear || 5.2, hw = w / 2 + 0.6, mouths = [i0, i1].map(function (i) { var p = road.pts[i]; return [p[0], p[2] + 2.5, p[1], 13]; });
-    for (var k = i0; k < i1; k++) {
-      var a = road.pts[k], b = road.pts[k + 1], Ln = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = Math.atan2(b[0] - a[0], b[1] - a[1]);
-      var cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2, c = Math.cos(dir), s = Math.sin(dir), ym = (a[2] + b[2]) / 2, yl = Math.min(a[2], b[2]);
-      K.room(cx, cz, hw + 0.3, Ln / 2 + 0.05, dir, yl - 0.5, Math.max(a[2], b[2]) + clear + 0.2, 0.3, mouths);
-      // lining: side walls (collision) and the vault
-      [-1, 1].forEach(function (sd) {
-        B.box('concrete', cx + sd * (hw + 0.5) * c, yl - 1, cz - sd * (hw + 0.5) * s, 1.0, clear - 1.4 + 1 + (ym - yl), Ln + 0.4, dir, { col: C('#b9b2a4'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'tunnel', ao: 0.3 });
-      });
-      K.vault('concrete', cx, ym + clear - 1.45, cz, dir, hw * 2 + 0.05, 1.45, Ln + 0.4, Cv('#b0a999', 0.85), { inside: true });
-      // a raised kerb along each wall
-      [-1, 1].forEach(function (sd) { B.box('concrete', cx + sd * (hw - 0.32) * c, yl - 0.5, cz - sd * (hw - 0.32) * s, 0.66, (ym - yl) + 0.5 + 0.2, Ln + 0.4, dir, { col: C('#a9a294'), uvs: 3, cls: 'shell', ao: 0 }); });
-      // lamps along the crown
-      for (var q = 0; q < Math.max(1, Math.round(Ln / 12)); q++) {
-        var t = (q + 0.5) / Math.max(1, Math.round(Ln / 12)), lx = a[0] + (b[0] - a[0]) * t, lz = a[1] + (b[1] - a[1]) * t;
-        B.box('lamp', lx, ym + clear - 0.35, lz, 0.5, 0.08, 0.2, dir, { cls: 'flat', ao: 0 }); K.LAMPS.push(V3(lx, ym + clear - 0.5, lz));
-      }
-      // the lid: the hill as it was before the trench, as a strip of terrain, and boxes to stand on and stop bullets
-      var half = hw + 4, st = 2, nu = Math.ceil(half * 2 / st), nv = Math.max(1, Math.ceil(Ln / st)), pos = [], nrm = [], idx = [], colA = [];
-      for (var j = 0; j <= nv; j++) for (var i = 0; i <= nu; i++) {
-        var lu = -half + (half * 2) * i / nu, lv = -Ln / 2 + Ln * j / nv, px = cx + lu * c + lv * s, pz = cz - lu * s + lv * c;
-        var hh = L.heightAt(px, pz, true), e = 1.5, hx = L.heightAt(px + e, pz, true) - L.heightAt(px - e, pz, true), hz = L.heightAt(px, pz + e, true) - L.heightAt(px, pz - e, true);
-        var nn = V3(-hx, 2 * e, -hz).normalize();
-        pos.push(px, Math.max(hh, ym + clear + 0.3), pz); nrm.push(nn.x * 127, nn.y * 127, nn.z * 127); colA.push(181, 181, 181, 255);
-      }
-      for (j = 0; j < nv; j++) for (i = 0; i < nu; i++) { var v0 = j * (nu + 1) + i; idx.push(v0, v0 + 1, v0 + nu + 1, v0 + 1, v0 + nu + 2, v0 + nu + 1); }
-      var g = new T.BufferGeometry();
-      g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(nrm), 3, true));
-      g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(colA), 4, true));
-      g.setIndex(idx); g.computeBoundingSphere();
-      var lid = new T.Mesh(g, RP.mat.land); lid.receiveShadow = true; lid.castShadow = true; lid.layers.enable(1); lid.matrixAutoUpdate = false; lid.visible = false;
-      RP.R.scene.add(lid); var ch = B.chunkAt(cx, cz); (ch.extra = ch.extra || []).push(lid);
-      var nb = Math.max(1, Math.round(Ln / 6));
-      for (q = 0; q < nb; q++) {
-        var t0 = (q + 0.5) / nb, bx = a[0] + (b[0] - a[0]) * t0, bz = a[1] + (b[1] - a[1]) * t0, top = 1e9;
-        for (i = -2; i <= 2; i++) top = Math.min(top, L.heightAt(bx + i * (hw / 2) * c, bz - i * (hw / 2) * s, true));
-        W.addBox({ x: bx, z: bz, y0: ym + clear - 1.3, y1: Math.max(top, ym + clear + 0.3), hx: hw + 1.2, hz: Ln / nb / 2 + 0.2, yaw: dir, mat: 'stone', kind: 'tunnel' });
-      }
-    }
-    // mouths: a ring of dressed stone round the opening, a rubble face above it
-    [[i0, 1], [i1, -1]].forEach(function (m) {
-      var p = road.pts[m[0]], q2 = road.pts[m[0] + m[1]], dir2 = Math.atan2(q2[0] - p[0], q2[1] - p[1]), c2 = Math.cos(dir2), s2 = Math.sin(dir2);
-      var mx = p[0] - s2 * 0.25, mz = p[1] - c2 * 0.25;
-      [-1, 1].forEach(function (sd) {
-        B.box('stone', mx + sd * (hw + 0.55) * c2, p[2] - 1, mz - sd * (hw + 0.55) * s2, 1.1, clear - 0.2, 0.9, dir2, { col: C('#cfc5b2'), uvs: 1.6, cls: 'shell', collide: 'stone', kind: 'portal', cover: true });
-        B.box('rubble', mx + sd * (hw + 3.1) * c2, p[2] - 1, mz - sd * (hw + 3.1) * s2, 4.2, clear + 3.2, 0.7, dir2, { col: C('#c2b8a6'), uvs: 2.2, cls: 'shell', collide: 'stone', kind: 'portal' });
-      });
-      // the rock face above the mouth, up to the hill as it was before the trench
-      var hb = B.bucket('rock', mx, mz, 'shell'), half2 = hw + 4, nq = Math.ceil(half2), yb0 = p[2] + clear + 2.1, topMax = yb0, rc = C('#c9bfae');
-      function hwPt(u, y) { return V3(mx - s2 * 0.1 + u * c2, y, mz - c2 * 0.1 - u * s2); }
-      function hwTop(u) { return Math.max(yb0, L.heightAt(mx + s2 * 1.2 + u * c2, mz + c2 * 1.2 - u * s2, true) + 0.3); }
-      for (var q3 = -nq; q3 < nq; q3++) {
-        var ua = q3 * half2 / nq, ub = (q3 + 1) * half2 / nq, ta = hwTop(ua), tb = hwTop(ub); topMax = Math.max(topMax, ta, tb);
-        B.quad(hb, hwPt(ub, yb0), hwPt(ua, yb0), hwPt(ua, ta), hwPt(ub, tb), [ub / 4, yb0 / 4, ua / 4, yb0 / 4, ua / 4, ta / 4, ub / 4, tb / 4], rc);
-      }
-      if (topMax > yb0 + 0.5) W.addBox({ x: mx + s2 * 0.5, z: mz + c2 * 0.5, y0: yb0, y1: topMax, hx: half2, hz: 0.6, yaw: dir2, mat: 'stone', kind: 'portal' });
-      B.box('rubble', mx, p[2] + clear - 0.3, mz, hw * 2 + 2.2, 2.5, 0.7, dir2, { col: C('#c2b8a6'), uvs: 2.2, cls: 'shell', bottom: true });
-      B.box('stone', mx, p[2] + clear - 1.25, mz, hw * 2 + 0.2, 1.0, 0.95, dir2, { col: C('#d6ccb9'), uvs: 1.6, cls: 'shell', bottom: true });
-      B.geo('dark', B.geos.halfDisc, mx - s2 * 0.5, p[2] + clear - 1.25, mz - c2 * 0.5, dir2 + Math.PI, hw * 2, -2.6, 1, C('#ffffff'), { cls: 'flat' });
-      W.addBox({ x: mx, z: mz, y0: p[2] + clear - 1.3, y1: p[2] + clear + 2.2, hx: hw + 5, hz: 0.4, yaw: dir2, mat: 'stone', kind: 'portal' });
-    });
-  };
-  // A road bridge on a road's `bridge: [i0, i1]` segments: a deck to walk on, parapets, and tall stone arches under it.
-  K.bridge = function (L, road, opts) {
-    opts = opts || {};
-    var i0 = road.bridge[0], i1 = road.bridge[1], w = road.w, sc = C(opts.col || '#cfc4b0');
-    for (var k = i0; k < i1; k++) {
-      var a = road.pts[k], b = road.pts[k + 1], Ln = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = Math.atan2(b[0] - a[0], b[1] - a[1]);
-      var cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2, c = Math.cos(dir), s = Math.sin(dir), ya = a[2], yb = b[2], ym = (ya + yb) / 2;
-      B.box('rubble', cx, ym - 1.5, cz, w + 1.6, 1.46, Ln + 0.3, dir, { col: sc, uvs: 2.2, cls: 'shell', bottom: true, noTop: true });
-      W.addBox({ x: cx, z: cz, y0: ym - 1.5, y1: Math.max(ya, yb), hx: w / 2 + 0.8, hz: Ln / 2 + 0.15, yaw: dir, mat: 'stone', ramp: [ya, yb], deck: true, kind: 'bridge' });
-      [-1, 1].forEach(function (sd) {
-        var ox = sd * (w / 2 + 0.5) * c, oz = -sd * (w / 2 + 0.5) * s;
-        B.box('rubble', cx + ox, ym - 0.2, cz + oz, 0.5, 1.25, Ln + 0.3, dir, { col: C('#d6ccba'), uvs: 2, cls: 'shell', topMat: 'stone', topUvs: 1.5 });
-        W.addBox({ x: cx + ox, z: cz + oz, y0: ym - 1.5, y1: ym + 1.05, hx: 0.25, hz: Ln / 2 + 0.15, yaw: dir, mat: 'stone', cover: true, kind: 'parapet' });
-      });
-      // piers at each end of the span down to the ground, and an arch between them
-      var floor = Math.min(W.terrainH(cx, cz), 0) - 1;
-      [a, b].forEach(function (p, pi) {
-        if ((pi === 0 && k === i0) || (pi === 1 && k === i1 - 1)) return;   // the abutments are the cliffs
-        var g = Math.min(W.terrainH(p[0], p[1]), 0) - 2;
-        B.box('rubble', p[0], g, p[1], w + 1.2, p[2] - 1.4 - g, 2.6, dir, { col: sc, uvs: 2.2, cls: 'shell', collide: 'stone', kind: 'pier' });
-      });
-      var rise = Math.min(Ln * 0.45, ym - 1.5 - floor - 1);
-      K.vault('rubble', cx, ym - 1.5 - rise, cz, dir + Math.PI / 2, Ln - 2.4, rise, w + 1.2, Cv(opts.col || '#cfc4b0', 0.8), { uvs: 2.2, inside: true });
-      // spandrels: the wall between the arch and the deck on each side, as a fan of quads
-      [-1, 1].forEach(function (sd) {
-        var h = B.bucket('rubble', cx, cz, 'shell'), N = 10, R = (Ln - 2.4) / 2, ox = sd * (w / 2 + 0.6) * c, oz = -sd * (w / 2 + 0.6) * s;
-        for (var q = 0; q < N; q++) {
-          var t0 = q / N, t1 = (q + 1) / N, u0 = -Math.cos(t0 * Math.PI) * R, u1 = -Math.cos(t1 * Math.PI) * R, h0 = Math.sin(t0 * Math.PI) * rise, h1 = Math.sin(t1 * Math.PI) * rise;
-          var p0 = V3(cx + ox + u0 * s, ym - 1.5 - rise + h0, cz + oz + u0 * c), p1 = V3(cx + ox + u1 * s, ym - 1.5 - rise + h1, cz + oz + u1 * c);
-          var p2 = V3(p1.x, ym - 1.5, p1.z), p3 = V3(p0.x, ym - 1.5, p0.z);
-          if (sd > 0) B.quad(h, p1, p0, p3, p2, [u1 / 2.2, p1.y / 2.2, u0 / 2.2, p0.y / 2.2, u0 / 2.2, p3.y / 2.2, u1 / 2.2, p2.y / 2.2], sc);
-          else B.quad(h, p0, p1, p2, p3, [u0 / 2.2, p0.y / 2.2, u1 / 2.2, p1.y / 2.2, u1 / 2.2, p2.y / 2.2, u0 / 2.2, p3.y / 2.2], sc);
-        }
-      });
-    }
-  };
 
   // ------------------------------------------------------------------ the minimap's data (hud.js draws it)
   // -> { canvas: ground and sea at 1 px per m, x0, z0, w, h, roads: [{ path, w, main, x0, x1, z0, z1 }], squares,

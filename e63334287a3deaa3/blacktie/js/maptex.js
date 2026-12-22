@@ -25,7 +25,7 @@
   var X = RP.MapTex = {};
   X.veilU = { value: 150 };   // how far off railings are drawn (m)
   X.glowU = { value: 1 };   // how brightly lamps glow: set from the time of day (RP.Sea.atmos)
-  var LAYERS = ['white', 'facade', 'majolica', 'rail', 'signs', 'awning', 'duomo', 'tiles', 'rug', 'art', 'books'];
+  var LAYERS = ['white', 'facade', 'majolica', 'rail', 'signs', 'awning', 'duomo', 'tiles', 'rug', 'art', 'books', 'roadsigns'];
   X.LAYERS = LAYERS;
   // invented shop names for the sign layer (2 columns x 8 rows); RP.MapTex.SIGNS[i] -> uv rectangle via X.signUV(i)
   X.SIGNS = ['CAFFÈ CAMPANILE', 'PASTICCERIA TRE LIMONI', 'TRATTORIA SCOGLIO ROSSO', 'CERAMICHE ONDA BLU', 'GELATERIA NUVOLA', 'ALIMENTARI DONNA ILDE',
@@ -36,7 +36,7 @@
   // ------------------------------------------------------------------ material table
   var MT = RP.MT = {}, DEF = RP.MTDEF = {}, nId = 0, IDS = 48, SC = RP.Scans;
   // def(name, picture, roughness, metalness, options). flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window
-  // pictures). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
+  // pictures), 8 a road (its lines, wheel tracks, patches and dust are drawn by the shader: u = metres from the middle / 4). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
   // wall takes more than a floor people walk on). macro: how much the tone drifts over tens of metres. scan: the photographed surface, um: how many metres one unit of
   // this material's uvs covers (the builders give uvs in metres / uvs), mean: its average colour (linear; [1, 1, 1] when
   // it only adds grain to a picture), turn: the scan a quarter round, sn: how strong its normals are, wear: how much weathered plaster comes through
@@ -92,6 +92,9 @@
   def('drystone', 'white', 0.95, 0, { scan: 'drystone', um: 2.4, mean: [0.36, 0.325, 0.265], macro: 1, ns: 0, sn: 1.3, dirt: 0.2 });
   def('flags', 'white', 0.75, 0, { scan: 'flags', um: 3, mean: [0.35, 0.33, 0.29], macro: 0.9, ns: 0, sn: 2.2, dirt: 0.16 });
   def('clay', 'white', 0.85, 0, { scan: 'plaster', um: 1, mean: [1, 1, 1], ns: 0, sn: 1.5 });   // terracotta pots (the colour comes with the vertices)
+
+  def('road', 'white', 0.92, 0, { scan: 'asphalt', um: 4, mean: [0.168, 0.160, 0.147], macro: 0.8, ns: 0, sn: 1.5, dirt: 0.34, flags: 8 });
+  def('roadsign', 'roadsigns', 0.4, 0, { ns: 0 });
 
   // ------------------------------------------------------------------ painting helpers
   function canvas(n) { var c = document.createElement('canvas'); c.width = c.height = n; return c; }
@@ -234,6 +237,31 @@
       var w = x.measureText(name).width, max = cw - ch * 0.5; if (w > max) { fs *= max / w; x.font = '600 ' + fs + 'px Georgia, "Times New Roman", serif'; }
       x.fillText(name, cx + cw / 2, cy + ch / 2 + fs * 0.04);
     });
+  };
+  // road signs, four by four, the plain shapes any driver knows. A triangle (cells 0-3, one metre to a cell), a disc (4-6,
+  // 0.7 m), a square plate (7-11, 0.8 m); the last row holds two long ones (12 and 14, half a cell high)
+  PAINT.roadsigns = function (c) {
+    var n = c.width, x = c.getContext('2d'), S = n / 4, RED = '#b3261c', INK = '#1b1a18', PALE = '#efece2', BLUE = '#1d4f91', P2 = Math.PI * 2, i;
+    x.fillStyle = PALE; x.fillRect(0, 0, n, n); x.lineJoin = 'round'; x.lineCap = 'round';
+    function cell(i, fn) { x.save(); x.beginPath(); x.rect((i % 4) * S, Math.floor(i / 4) * S, i > 11 ? S * 2 : S, S); x.clip(); x.translate((i % 4) * S + S / 2, Math.floor(i / 4) * S + S / 2); x.scale(S, S); fn(); x.restore(); }   // drawn in cells, from the middle, y down
+    function path(P, close) { x.beginPath(); P.forEach(function (p, k) { if (k) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); if (close) x.closePath(); }
+    function text(t, y, h, col, wide) { x.fillStyle = col; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 ' + h + 'px "Arial Narrow", Arial, sans-serif'; x.save(); x.translate(0, y); var w = x.measureText(t).width; if (w > wide) x.scale(wide / w, 1); x.fillText(t, 0, 0); x.restore(); }
+    var TRI = [[-0.45, 0.39], [0.45, 0.39], [0, -0.39]];
+    function tri(fn) { return function () { x.fillStyle = RED; x.fillRect(-0.5, -0.5, 1, 1); x.save(); x.translate(0, 0.07); x.scale(0.72, 0.72); x.translate(0, -0.05); path(TRI, true); x.fillStyle = PALE; x.fill(); x.restore(); x.strokeStyle = x.fillStyle = INK; fn(); }; }
+    cell(0, tri(function () { x.lineWidth = 0.075; x.beginPath(); x.moveTo(0.05, 0.27); x.bezierCurveTo(0.05, 0.12, -0.12, 0.16, -0.1, 0.02); x.stroke(); path([[-0.19, 0.04], [-0.02, 0.04], [-0.1, -0.1]], true); x.fill(); }));   // a bend
+    cell(1, tri(function () { path([[-0.24, 0.28], [-0.24, 0.0], [-0.14, 0.05], [-0.1, 0.16], [-0.02, 0.19], [0.02, 0.28]], true); x.fill(); [[0, 0.02, 0.045], [0.08, 0.13, 0.04], [0.15, 0.24, 0.045], [0.04, 0.12, 0.026]].forEach(function (q) { x.beginPath(); x.arc(q[0], q[1], q[2], 0, P2); x.fill(); }); }));   // falling rocks
+    cell(2, tri(function () { x.lineWidth = 0.045; [-1, 1].forEach(function (s) { x.beginPath(); x.moveTo(s * 0.17, 0.27); x.lineTo(s * 0.17, 0.2); x.lineTo(s * 0.07, 0.12); x.lineTo(s * 0.07, -0.04); x.stroke(); }); }));   // the road narrows
+    cell(3, tri(function () { path([[-0.045, -0.1], [0.045, -0.1], [0.025, 0.13], [-0.025, 0.13]], true); x.fill(); x.beginPath(); x.arc(0, 0.215, 0.042, 0, P2); x.fill(); }));
+    function disc(fn) { return function () { x.fillStyle = RED; x.fillRect(-0.5, -0.5, 1, 1); x.fillStyle = PALE; x.beginPath(); x.arc(0, 0, 0.325, 0, P2); x.fill(); fn(); }; }
+    cell(4, disc(function () { text('50', 0.02, 0.4, INK, 0.5); }));
+    cell(5, disc(function () { [[-0.14, INK], [0.14, RED]].forEach(function (q) { x.fillStyle = q[1]; x.fillRect(q[0] - 0.1, -0.02, 0.2, 0.09); x.fillRect(q[0] - 0.065, -0.09, 0.13, 0.08); x.fillRect(q[0] - 0.095, 0.06, 0.045, 0.05); x.fillRect(q[0] + 0.05, 0.06, 0.045, 0.05); }); }));   // no overtaking
+    cell(6, function () { x.fillStyle = BLUE; x.fillRect(-0.5, -0.5, 1, 1); x.strokeStyle = x.fillStyle = PALE; x.lineWidth = 0.1; path([[-0.16, -0.16], [0.1, 0.1]]); x.stroke(); path([[0.2, 0.2], [0.17, -0.06], [-0.06, 0.17]], true); x.fill(); });   // keep right
+    function chevron(s) { return function () { x.fillStyle = INK; x.fillRect(-0.5, -0.5, 1, 1); x.fillStyle = PALE; path([[-0.2 * s, -0.42], [0.06 * s, -0.42], [0.3 * s, 0], [0.06 * s, 0.42], [-0.2 * s, 0.42], [0.04 * s, 0]], true); x.fill(); }; }
+    cell(7, chevron(1)); cell(8, chevron(-1));
+    cell(9, function () { x.fillStyle = BLUE; x.fillRect(-0.5, -0.5, 1, 1); x.strokeStyle = PALE; x.lineWidth = 0.02; x.strokeRect(-0.44, -0.44, 0.88, 0.88); text('P', 0.04, 0.74, PALE, 0.8); });
+    [10, 11].forEach(function (i) { cell(i, function () { x.fillStyle = '#e8e4d8'; x.fillRect(-0.5, -0.5, 1, 1); text('SP 88', -0.2, 0.2, INK, 0.8); text(i === 10 ? '9' : '10', 0.14, 0.42, INK, 0.7); }); });
+    cell(12, function () { x.translate(0.5, 0); x.fillStyle = '#5c3a22'; x.fillRect(-1, -0.25, 2, 0.5); x.strokeStyle = PALE; x.lineWidth = 0.014; x.strokeRect(-0.97, -0.225, 1.94, 0.45); text('BELVEDERE', 0.015, 0.24, PALE, 1.3); path([[0.74, -0.09], [0.88, 0], [0.74, 0.09]]); x.lineWidth = 0.045; x.stroke(); });
+    cell(14, function () { x.translate(0.5, 0); x.fillStyle = '#cfc8b9'; x.fillRect(-1, -0.25, 2, 0.5); x.strokeStyle = 'rgba(60,52,42,.5)'; x.lineWidth = 0.012; x.strokeRect(-0.95, -0.2, 1.9, 0.4); x.font = '600 0.2px Georgia, "Times New Roman", serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = 'rgba(255,250,236,.6)'; x.fillText('GALLERIA SPERONE', 0.006, 0.028, 1.74); x.fillStyle = '#4a4238'; x.fillText('GALLERIA SPERONE', 0, 0.02, 1.74); });
   };
   // awnings and umbrellas: four striped cloths side by side (terracotta, green, navy, yellow against cream)
   PAINT.awning = function (c) {
@@ -434,6 +462,37 @@
     tDef.minFilter = tDef.magFilter = T.NearestFilter; tDef.generateMipmaps = false; tDef.needsUpdate = true;
 
     var mAged = SC.L[SC.id.aged], f4 = function (v) { return v.toFixed(4); };
+    // A road seven metres wide. rx metres from its middle, rz along it, rf how wide a pixel is on it: what is narrower than
+    // a pixel fades by its share of it, so the lines stay calm far away. An old coast road: worn where the wheels run,
+    // oily between them, patched, cracked and sealed with tar, dust and grit along its edges, its paint half gone
+    var ROAD_HEAD = [
+      '  if ((tFl & 8) != 0) {',
+      '    float rx = vUvm.x * 4.0, ra = abs(rx), rz = vUvm.y * 4.0; vec2 rf = (abs(tDx) + abs(tDy)) * (4.0 / abs(vD2.y)) + 1e-4;',
+      '    float rn = tNoise(vWP.xz * 0.8), rm = tNoise(vWP.xz * 3.1 + 7.0), rTr = exp(-pow((ra - 0.92) / 0.27, 2.0)) + exp(-pow((ra - 2.5) / 0.27, 2.0));'
+    ], ROAD_LINES = [
+      //   the lines: one down the middle, one along each edge
+      '    #define rLine(c, w) (clamp(((w) * 0.5 - abs(c)) / rf.x + 0.5, 0.0, 1.0) * min(1.0, (w) / rf.x))',
+      '    float rL = max(rLine(rx, 0.13), rLine(ra - 3.14, 0.11));',
+      '    if (rL > 0.0) { float rW = smoothstep(0.3, 0.62, rm * 0.45 + rn * 0.3 + (1.0 - tS.a) * 0.42 - rTr * 0.1); rL *= mix(0.35, 1.0, rW) * (1.0 - 0.55 * rDu); tC = mix(tC, vec3(0.62, 0.61, 0.57), rL * 0.86); tRough = mix(tRough, 0.6, rL); tNt *= 1.0 - 0.5 * rL; }',
+      '  }'
+    ];
+    var ROAD_LOW = ROAD_HEAD.concat(['    float rDu = smoothstep(2.95, 3.6, ra + (rn - 0.5) * 0.9); tC *= 1.0 - 0.13 * rTr * (0.5 + rn); tC = mix(tC, vec3(0.27, 0.235, 0.175), rDu * 0.6);'], ROAD_LINES).join('\n');
+    var ROAD = ROAD_HEAD.concat([
+      '    tC *= 1.0 - 0.17 * rTr * (0.45 + rn); tRough *= 1.0 - 0.14 * rTr;',
+      '    tC *= 1.0 - 0.2 * exp(-pow((ra - 1.72 + (rm - 0.5) * 0.12) / 0.2, 2.0)) * smoothstep(0.35, 0.8, rn);',
+      //   patches where it was dug up: newer, darker, their joints sealed with tar
+      '    vec2 rc = vec2(floor(rz / 19.0), step(0.0, rx)); float rh = tHash(rc + 3.0), rT = 0.0;',
+      '    if (rh > 0.5) { float h1 = tHash(rc + 11.0), h2 = tHash(rc + 23.0), h3 = tHash(rc + 31.0); vec2 q = vec2(fract(rz / 19.0) * 19.0, ra), ct = vec2(4.0 + 11.0 * h1, 0.9 + 1.7 * h2), hs = vec2(0.6 + 3.4 * h3 * h3, 0.45 + 0.75 * tHash(rc + 41.0));',
+      '      vec2 e = hs - abs(q - ct) + (rm - 0.5) * 0.05; float d = min(e.x, e.y), aw = max(rf.x, rf.y), pt = smoothstep(-aw, aw, d); tC *= mix(1.0, 0.7 + 0.22 * h2, pt); tRough *= 1.0 - 0.06 * pt; rT = (1.0 - smoothstep(0.022, 0.03 + aw, abs(d))) * min(1.0, 0.05 / aw) * step(0.3, h3); }',
+      //   cracks, sealed: one that wanders along the lane, others across it
+      '    float rw1 = 0.32 + (tNoise(vec2(rz * 0.21, 1.7)) - 0.5) * 1.5 + (tNoise(vec2(rz * 1.3, 9.0)) - 0.5) * 0.3, on1 = smoothstep(0.52, 0.6, tNoise(vec2(rz * 0.045, 5.0)));',
+      '    float rs = floor(rz / 8.0), rw2 = (0.2 + 0.6 * tHash(vec2(rs, 2.0))) * 8.0 + (tNoise(vec2(rx * 0.9 + rs * 7.0, 4.0)) - 0.5) * 1.1 + (tNoise(vec2(rx * 4.0, rs)) - 0.5) * 0.18, on2 = step(0.62, tHash(vec2(rs, 6.0)));',
+      '    rT = max(rT, max((1.0 - smoothstep(0.014, 0.024 + rf.x, abs(rx - rw1))) * on1 * min(1.0, 0.045 / rf.x), (1.0 - smoothstep(0.012, 0.022 + rf.y, abs(fract(rz / 8.0) * 8.0 - rw2))) * on2 * min(1.0, 0.04 / rf.y)));',
+      '    tC = mix(tC, vec3(0.045, 0.043, 0.042), rT * 0.78); tRough = mix(tRough, 0.55, rT); tNt *= 1.0 - 0.7 * rT;',
+      //   grit and earth washed in from the sides
+      '    float rDu = ra + (rn - 0.5) * 1.1 + (rm - 0.5) * 0.35; rDu = smoothstep(2.9, 3.75, rDu);',
+      '    if (rDu > 0.0) { vec4 g = textureGrad(uSA, vec3(vUvm * 1.68, SCAN_scree), tDx * 1.68, tDy * 1.68); vec3 gc = g.rgb * vec3(' + SC.gain('scree', 0.27, 0.235, 0.175).map(f4).join(', ') + '); rDu = clamp((rDu * 1.5 - 0.55 + (g.a - tS.a) * 0.7) * 2.6, 0.0, 1.0) * 0.9; tC = mix(tC, gc, rDu); tRough = mix(tRough, 0.95, rDu); }'
+    ], ROAD_LINES).join('\n');
     RP.mat.town = make(false); RP.mat.veil = make(true);
     // the material of everything built. veil: the same for see-through ironwork, blended instead of cut out
     function make(veil) {
@@ -502,6 +561,7 @@
           '    float tSk = tNoise(vec2(tAl * 2.3, vWP.y * 0.13 + 5.0)) * 0.6 + tNoise(vec2(tAl * 7.1, vWP.y * 0.21)) * 0.4;',
           '    tC *= 1.0 - tVert * vD2.w * 0.5 * smoothstep(0.52, 0.82, tSk);',
           '  }',
+          low ? ROAD_LOW : ROAD,
           '  tTx.rgb *= mix(tC, vec3(1.0), tGl);',
           '}',
           'tRough = mix(tRough, 0.06, tGl);',
@@ -526,7 +586,7 @@
         ].join('\n'))
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += tGw;');
     };
-    town.customProgramCacheKey = function () { return 'town6' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
+    town.customProgramCacheKey = function () { return 'town7' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
     return town;
     }
     // the town's shadows: a depth material that cuts out what the town shader cuts out (railings)

@@ -197,7 +197,7 @@
     W.surfaceMat = function (x, z) {
       var y = W.terrainH(x, z);
       if (y < 1.5 && y > -0.3) return 'sand';
-      if (LAND.onRoad(x, z, 0.5)) return 'stone';
+      if (LAND.onRoad(x, z, 0.5) || K.onPaved(x, z, 0)) return 'stone';
       if (x > -20 && x < 13 && z > -39 && z < 23) return 'stone';
       return 'dirt';
     };
@@ -208,7 +208,7 @@
     K.roads(LAND, { parapet: function (r, k, a, b) {
       if (Math.abs(a[0]) < 30 && Math.abs(b[0]) < 30) return false;                 // the waterfront square is open to the beach
       if (r === COAST && a[0] > 455 && b[0] < 484) return false;                    // the belvedere has its own
-      if (r === COAST && a[0] > 985 && b[0] < 1036) return false;                   // so has the bus lay-by
+      if (r === COAST && a[0] > 997 && b[0] < 1023) return false;                   // so has the bus lay-by
       if (r === COAST && a[0] >= 1252 && a[0] < 1630) return a[0] < 1340 || a[0] > 1545;   // houses line the road round the bowl
     } });
 
@@ -224,13 +224,13 @@
     buildBowlTown();
     K.sinkLand(LAND, [{ x: 1404, z: -12.5, hx: 28, hz: 3.5, c: 1, s: 0, y1: 3.4 }]);   // (floors stand clear of the earth; before the plants, which grow on it)
     buildNature();
-    K.raiseHouses();   // (every building stands, so each house knows which of its walls show)
+    K.raiseHouses(); K.raiseWalls(); K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
-    B.setLand({ hf: hf, cap: LAND.cap, outer: function (x, z) { return Math.max(outerH(x, z), isletH(x, z)); }, colour: landColour, ringX: 1792, ringN: 1408, ringCell: 64 });
+    B.setLand({ hf: hf, cap: LAND.cap, bed: LAND.bed, outer: function (x, z) { return Math.max(outerH(x, z), isletH(x, z)); }, colour: landColour, ringX: 1792, ringN: 1408, ringCell: 64 });
     // the cliffs' scanned rock (rocks.js): off the lemon terraces, the towns and the beaches
     var reef = RP.map.reef = [];
-    RP.Rocks.clothe({ bounds: BOUNDS, seed: 4211, road: LAND.onRoad, built: K.occAt, walk: function (x, z) { return LAND.onRoad(x, z, 6) || K.occAt(x + 4, z) || K.occAt(x - 4, z) || K.occAt(x, z + 4) || K.occAt(x, z - 4); },
+    RP.Rocks.clothe({ bounds: BOUNDS, seed: 4211, road: LAND.onRoad, built: function (x, z) { return K.occAt(x, z) || K.onFloor(x, z, 0.5); }, walk: function (x, z) { return LAND.onRoad(x, z, 6) || K.occAt(x + 4, z) || K.occAt(x - 4, z) || K.occAt(x, z + 4) || K.occAt(x, z - 4); },
       skip: function (x, z, h) { return (x > 540 && x < 850 && terr(x) > 0.25 && h > 7) || (x > -206 && x < -130 && z > 5 && z < 75) || (Math.abs(x) < 62 && z > 10) || (Math.abs(x - 1420) < 80 && z > 0) || (Math.abs(x - 880) < 19 && z > -56); },
       wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
@@ -262,6 +262,13 @@
       var axA = Math.abs(x - valleyX(z)), axP = Math.abs(x - 1420);
       if ((x < 200 && axA < 105) || (axP < 150 && z < 0)) { veg = axA < 60 || axP < 110 ? 0.22 : 0.5; r = 1.04; g = 1.01; b = 0.97; }
     }
+    // there is hardly any bare earth in the two towns: the ground round the houses is paved with old flagstones, and
+    // wherever it steps down there is a wall
+    if (!villa && h > 2.4 && ((x > -75 && x < 105 && z < 24 && Math.abs(x - valleyX(z)) < 80) || (Math.abs(x - 1420) < 125 && z < 2))) {
+      var nearby = 0, i, j; for (j = -2; j < 3; j++) for (i = -2; i < 3; i++) if (K.occAt(x + i * 2, z + j * 2)) nearby += 3 - Math.max(Math.abs(i), Math.abs(j));
+      var pv = nearby / 35; if (pv > 0.12) { out[8] = M.clamp(0.36 + pv * 0.55, 0, 0.86); dry = Math.max(dry, M.smooth((pv - 0.1) / 0.2)); veg *= 0.6; }
+    }
+    K.pavedInto(x, z, out);
     // beaches: grey shingle (the three town beaches run right up to their walls)
     var beach = (Math.abs(x) < 62 && z > 21) || (Math.abs(x - 880) < 17 && z > -45) || (Math.abs(x - 1420) < 78 && z > 3.2), top = beach ? 3.4 : 2.2;
     var s = h < top && slope < 0.3 ? M.smooth((top - h) / (beach ? 0.5 : 1.0)) * (1 - M.smooth((slope - 0.12) / 0.18)) : 0;
@@ -737,21 +744,29 @@
       var opens = false;   // a lane or steps leaving the road on this side: no wall across them
       for (i = 0; i <= 6; i++) if (LAND.onRoad(a[0] + dx * i / 6 + ux * off, a[1] + dz * i / 6 + uz * off, 0.9)) opens = true;
       if (up > 1.6 && !opens && !(a[0] >= 1340 && a[0] < 1580)) {   // (none where the bowl town's houses line the road: past 1545 a 5 m wall stood along their shopfronts, awnings poking over it)
-        var hgt = Math.min(up + 0.3, 4.2), yaw = Math.atan2(dx, dz) + Math.PI / 2, lo = Math.min(a[2], b[2]) - 0.6;
-        B.box('rubble', mx + ux * off, lo, mz + uz * off, L + 0.3, (a[2] + b[2]) / 2 + hgt - lo, 0.7, yaw, { col: C('#c9bfad'), uvs: 2.4, cls: 'shell', collide: 'stone', kind: 'wall', topMat: 'stone', ao: 0.3 });
+        var hgt = Math.min(up + 0.3, 4.2);
+        K.retain(a, b, ux, uz, off, hgt);
       }
       // now and then: a cypress or a pine above the road, an agave on the verge
       if (k % 3 === 0) { var tx = mx + ux * (off + 3.5), tz = mz + uz * (off + 3.5); if (!K.occAt(tx, tz) && W.terrainN(tx, tz).y > 0.5) K.tree(k % 2 ? 'cypress' : 'pine', tx, tz); }
     }
     // a closed tunnel mouth ends the road at the map's east edge
     var e = P[P.length - 1];
-    B.box('rubble', e[0] + 6, e[2] - 2, e[1] + 1, 3, 12, 22, 0.3, { col: C('#c2b8a6'), uvs: 2.4, cls: 'shell', collide: 'stone', kind: 'wall' });
-    B.box('dark', e[0] + 4.3, e[2], e[1] + 0.6, 0.1, 5, 8, 0.3, { cls: 'flat' });
+    K.keepDraws(0, function () { K.deadEnd(e[0] + 4.42, e[1] + 0.6, e[2], -Math.cos(0.3), Math.sin(0.3)); });
+    W.addBox({ x: e[0] + 6, z: e[1] + 1, y0: e[2] - 2, y1: e[2] + 10, hx: 1.5, hz: 11, yaw: 0.3, mat: 'stone', kind: 'wall', see: false, deck: false });
     for (i = 0; i < 3; i++) B.box('paint', e[0] - 2, e[2], e[1] - 3 + i * 3.2, 0.5, 1.0, 2.4, 0.3, { col: C(i % 2 ? '#f2efe6' : '#c9402e'), cls: 'detail', collide: 'stone', cover: true, kind: 'barrier' });
+    K.roadside(COAST, { from: 205, to: 1255, clear: function (x) { return (x > 440 && x < 500) || (x > 984 && x < 1040) || Math.abs(x - 849) < 9 || Math.abs(x - 628) < 6 || Math.abs(x - 664) < 8; } });
 
     // ---- the belvedere: a half-round terrace over the sea, a kiosk, benches, a parked scooter, two pines
-    var bx = 466, bz = 36, by = 33.8;
-    B.geo('paving', new T.CylinderGeometry(13.2, 13.2, 0.3, 20), bx, by - 0.14, bz, 0, 1, 1, 1, C('#d9d2c5'), { cls: 'shell', uvs: 3 });
+    var bx = 466, bz = 36, by = 33.8; K.skip(4);   // (a disc of paving drew four numbers here, and at the lay-by and the piazzetta: see K.fountain)
+    var rim = [[457.6, 30], [457.6, 32.3], [453.5, 38.4]], bays = [[bx - 6.6, bz + 0.2], [bx + 8.6, bz + 0.6]];   // (its mouth is as wide as the gap in the road's own parapet)
+    for (i = 24; i >= 0; i--) { var ar = Math.PI * (0.06 + 0.88 * i / 24); rim.push([bx + Math.cos(ar) * 12.65, bz + Math.sin(ar) * 12.65]); }
+    rim.push([482.4, 32], [482.4, 30]);
+    // two pines in beds left open in the flagstones, a wind rose of pale stone where people stand to look out
+    var beds = function (x, z) { return Math.max(1.15 - Math.hypot(x - bays[0][0], z - bays[0][1]), 1.15 - Math.hypot(x - bays[1][0], z - bays[1][1])); };
+    K.pave('flags', [453, 28, 483, 49], K.less(K.both(K.sdPoly(rim), K.seaSide(COAST, 2.4)), beds));
+    K.parapet(458, 32.4, 33.8, 453.6, 38.35, by, { deep: 3 }); K.parapet(482, 32.05, 34.1, 478.4, 38.35, by, { deep: 3 });
+    bays.forEach(function (q) { K.kerb(q[0], q[1], by, 1.15); }); K.compass(bx, bz + 7.2, by, 1.7);
     for (i = 0; i <= 8; i++) {
       var a0 = Math.PI * (0.06 + 0.88 * i / 9), a1 = Math.PI * (0.06 + 0.88 * (i + 1) / 9);
       if (i < 9 - 0) K.parapet(bx + Math.cos(a0) * 12.6, bz + Math.sin(a0) * 12.6, by, bx + Math.cos(a1) * 12.6, bz + Math.sin(a1) * 12.6, by, { deep: 3 });
@@ -767,12 +782,16 @@
     K.box(bx - 6.4, bz + 3.4, by, 0.4, null, 2); K.box(bx - 6.0, bz + 4.1, by, 0.9, '#e9c93a', 1);
     K.cafeTable(bx - 3, bz + 4.5, by, { chairs: 2 }); K.cafeTable(bx + 0.5, bz + 5.5, by, { chairs: 2 }); K.umbrella(bx - 1.2, bz + 5.2, by, 3);
     K.scooter(bx + 9, bz - 1, 1.2, '#c7d9d2', by);
-    K.tree('pine', bx - 11, bz - 4); K.tree('pine', bx + 12, bz - 3);
-    K.lamp(bx - 6, bz - 3.5, by); K.lamp(bx + 7, bz - 3.5, by);
+    bays.forEach(function (q) { K.tree('pine', q[0], q[1]); });
+    K.lamp(bx - 6, bz - 3.1, W.terrainH(bx - 6, bz - 3.1)); K.lamp(bx + 7, bz - 3.1, W.terrainH(bx + 7, bz - 3.1));
+    K.keepDraws(0, function () { K.guide(447, 31.75, 33.05, -1, 0.1, 12); });
 
     // ---- the bus lay-by on the headland: shelter, bench, a parked coach (invented livery), parapet
-    var lx = 1012, lz = 62, ly = 38;
-    B.geo('asphalt', new T.CylinderGeometry(11.2, 11.2, 0.3, 18), lx, ly - 0.14, lz, 0, 1, 1, 1, C('#b9b6b2'), { cls: 'shell', uvs: 4 });
+    var lx = 1012, lz = 62, ly = 38; K.skip(4);
+    K.pave('asphalt', [996, 48, 1028, 74], K.both(K.less(function (x, z) { return Math.max(10.95 - Math.hypot(x - lx, z - lz), K.sdPoly([[999, 47], [1003.2, 57], [1021.2, 57], [1025, 47]])(x, z)); }, K.sdDisc(lx - 8.4, lz + 1.4, 1.05)), K.seaSide(COAST, 2.6)));
+    // the road's parapet carried round to the arc's two ends
+    K.parapet(999.68, 50.0, 37.25, 1002.6, 57.0, ly, { deep: 4.5 }); K.parapet(1022.9, 54.5, 38.5, 1021.2, 57.0, ly, { deep: 4.5 });
+    K.parapet(1002.6, 57.0, ly, 1001.33, 63.7, ly, { deep: 4 }); K.parapet(1021.2, 57.0, ly, 1022.67, 63.7, ly, { deep: 4 });
     for (i = 0; i < 9; i++) { var c0 = Math.PI * (0.05 + 0.9 * i / 9), c1 = Math.PI * (0.05 + 0.9 * (i + 1) / 9); K.parapet(lx + Math.cos(c0) * 10.8, lz + Math.sin(c0) * 10.8, ly, lx + Math.cos(c1) * 10.8, lz + Math.sin(c1) * 10.8, ly, { deep: 3 }); }
     // the coach: long box body, band of glass, wheels
     var cy = ly + 0.02, cyaw = Math.PI / 2 + 0.06, cc = Math.cos(cyaw), cs = Math.sin(cyaw);
@@ -787,7 +806,7 @@
     [-1.7, 1.7].forEach(function (o) { B.box('metal', lx - 5.5 + o * Math.cos(0.15), ly, lz - 2.2 - o * Math.sin(0.15), 0.07, 2.3, 0.07, 0.15, { col: C('#3a4a55'), cls: 'detail', ao: 0 }); });
     K.bench(lx - 5.5, lz - 2.3, ly, 0.15); K.bin(lx - 3, lz - 2.6, ly);
     W.addBox({ x: lx - 5.5 - Math.sin(0.15) * 0.7, z: lz - 2.2 - Math.cos(0.15) * 0.7, y0: ly, y1: ly + 2.3, hx: 1.75, hz: 0.06, yaw: 0.15, mat: 'glass', see: true, kind: 'shelter' });
-    K.lamp(lx + 6, lz - 3, ly); K.tree('pine', lx - 10, lz - 6); K.scooter(lx + 7.5, lz + 1, 0.4, '#b8433a', ly);
+    K.lamp(lx + 6, lz - 3, ly); K.tree('pine', lx - 8.4, lz + 1.4); K.kerb(lx - 8.4, lz + 1.4, ly, 1.05); K.scooter(lx + 7.5, lz + 1, 0.4, '#b8433a', ly);
     // rock fall and sea stacks at the foot of the cliffs
     [[250, 52, 2.2], [300, 78, 3.2], [345, 96, 4], [410, 60, 2.4], [520, 62, 2.6], [600, 66, 2.2], [760, 60, 2.8], [945, 62, 3], [1040, 104, 4.2], [1168, 86, 3.6], [1230, 44, 2.4], [1300, 30, 2.2], [1560, 46, 3], [1640, 98, 4.5], [-232, 70, 3], [-120, 86, 3.4], [96, 70, 2.6]].forEach(function (q) {
       K.rocks(q[0], q[1], Math.max(W.terrainH(q[0], q[1]), -1.2), q[2], 4, { tall: 1.5 + M.hash2(q[0], q[1]) });
@@ -921,8 +940,13 @@
     W.addBox({ x: wx, z: wz, y0: wy - 3, y1: wy + 11, hx: 3.2, hz: 3.2, mat: 'stone', kind: 'tower' });
 
     // the piazzetta at the foot of the street: a fountain, a bar, parked scooters, the bus turn
-    var px = 1458, pz = -56, py = 20;
-    B.geo('basalt', new T.CylinderGeometry(9.4, 9.4, 0.3, 18), px, py - 0.12, pz, 0, 1, 1, 1, C('#cfcac2'), { cls: 'shell', uvs: 2.4 });
+    var px = 1458, pz = -56, py = 20; K.skip(4);
+    var disc = K.sdDisc(px, pz, 9.7), ringAt = function (r, a0, a1, n) { var q = []; for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; q.push([px + Math.sin(a) * r, pz + Math.cos(a) * r]); } return q; };
+    K.pave('setts', [px - 10, pz - 10, px + 10, pz + 10], disc);
+    // pale stone in the setts: a ring, spokes to the rim; along the drop to the south and east a parapet
+    K.inlay(ringAt(5.6, 0, 2 * Math.PI, 36), 0.42);
+    for (i = 0; i < 12; i++) { var sa = (i + 0.5) * Math.PI / 6; if (sa > 5.0 && sa < 6.0) continue; K.inlay([[px + Math.sin(sa) * 5.8, pz + Math.cos(sa) * 5.8], [px + Math.sin(sa) * 9.4, pz + Math.cos(sa) * 9.4]], 0.3); }
+    var edge = ringAt(9.35, -0.2, 1.95, 7); for (i = 0; i < 7; i++) K.parapet(edge[i][0], edge[i][1], py, edge[i + 1][0], edge[i + 1][1], py, { deep: 2.4 });
     B.geo('stone', new T.CylinderGeometry(1.3, 1.4, 0.7, 8), px + 2.5, py + 0.35, pz + 1.5, 0, 1, 1, 1, C('#e8e2d6'), { cls: 'shell', uvs: 1.5 });
     B.geo('water', new T.CylinderGeometry(1.12, 1.12, 0.04, 10), px + 2.5, py + 0.62, pz + 1.5, 0, 1, 1, 1, C('#ffffff'), { cls: 'flat' });
     B.geo('stone', B.geos.cyl8, px + 2.5, py + 0.6, pz + 1.5, 0, 0.36, 1.1, 0.36, C('#ddd6c8'), { cls: 'detail' });
@@ -1007,13 +1031,13 @@
         var ax = sg.a[0], az = sg.a[1], L = Math.hypot(sg.b[0] - ax, sg.b[1] - az), ux = (sg.b[0] - ax) / L, uz = (sg.b[1] - az) / L, m = Math.round(L * (low ? 0.9 : 2.2)), i, side, off, t, q;
         for (i = 0; i < m; i++) {
           t = r() * L; side = r() < 0.5 ? -1 : 1; off = rd.w / 2 + 0.55 + r() * r() * 3.6; px = ax + ux * t - uz * off * side; pz = az + uz * t + ux * off * side;
-          h = W.terrainH(px, pz); if (h < 2) continue; q = K.occAt(px, pz); if ((q && q !== 2) || LAND.onRoad(px, pz, 0.45)) continue; W.terrainN(px, pz, n); if (n.y < 0.6) continue;
+          h = W.terrainH(px, pz); if (h < 2) continue; q = K.occAt(px, pz); if ((q && q !== 2) || LAND.onRoad(px, pz, 0.45) || K.onPaved(px, pz, 0.1)) continue; W.terrainN(px, pz, n); if (n.y < 0.6) continue;
           landColour(px, pz, h, 1 - n.y, o); if (o[5] || o[6] > 0.3 || r() > 0.35 + o[3]) continue;
           tuft(px, pz, h, 0.85);
         }
         if (ax > 195 && Math.abs(ax - 1420) > 130) for (t = 2 + r() * 7; t < L; t += 5 + r() * 9) {
           side = r() < 0.5 ? -1 : 1; off = rd.w / 2 + 2.4 + r() * 1.4; px = ax + ux * t - uz * off * side; pz = az + uz * t + ux * off * side; h = W.terrainH(px, pz);
-          if (h < 4 || K.occAt(px, pz) || LAND.onRoad(px, pz, 2)) continue; W.terrainN(px, pz, n); if (n.y < 0.72) continue;
+          if (h < 4 || K.occAt(px, pz) || LAND.onRoad(px, pz, 2) || K.onFloor(px, pz, 1.2)) continue; W.terrainN(px, pz, n); if (n.y < 0.72) continue;
           k = M.noise2(px * 0.02, pz * 0.02 + 4); FL.plant(k < 0.62 ? 'oleander' : 'broom', px, h - 0.12, pz, r() * 6.28, 0.75 + r() * 0.45, 0.9 + r() * 0.25, k < 0.3 ? [0.98, 1.02, 1] : [1, 1, 1]);
         }
       });

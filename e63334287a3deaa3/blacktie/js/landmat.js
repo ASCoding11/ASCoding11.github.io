@@ -9,18 +9,20 @@
  *                 lemon terraces) the steep faces are dry-stone instead.
  *   the rest      stony soil, dry meadow, watered lawn or beach pebbles, whichever the map asks for, blended by their
  *                 own heights (grass grows out of the low places between stones, not in a smooth fade)
+ *   paved         squares, lay-bys and the ground between houses: setts, flagstones, asphalt, earth in their joints
  *   far away      the hillsides' scrub: round clumps with their own light and shade, where the real bushes stop
  *
  * What lies where comes from textures with a texel per heightfield cell (2 m), made by RP.Land.set(land) from
- * land.colour(x, z, h, slope, out, outer), which fills out = [r, g, b, plants, drystone, lawn, beach]: a tint around
- * 1, then four amounts from 0 to 1. Meshes carry `aCol`: a tint (as square roots, halved) and in alpha the plants,
+ * land.colour(x, z, h, slope, out, outer), which fills out = [r, g, b, plants, drystone, lawn, beach, setts, flags,
+ * asphalt]: a tint around 1, then amounts from 0 to 1. The last three are paving, by how far inside its edge a point
+ * lies: a half on the edge itself, an eighth more or less to the metre (roads.js, K.pave). Meshes carry `aCol`: a tint (as square roots, halved) and in alpha the plants,
  * or 255: a mesh with its own normals and tint (tunnel lids), or 252: a loose rock.
  */
 (function () {
   'use strict';
   var T = THREE, M = RP.M, D = RP.Land = {}, SC = RP.Scans;
   RP.mat = RP.mat || {};
-  var U = D.U = { tLandN: { value: null }, tLandC: { value: null }, tLandS: { value: null }, uLB: { value: new T.Vector4(0, 0, 1, 1) } };
+  var U = D.U = { tLandN: { value: null }, tLandC: { value: null }, tLandS: { value: null }, tLandP: { value: null }, uLB: { value: new T.Vector4(0, 0, 1, 1) } };
   // average colours (linear), from photographs of the coast: the scans only bring the variation round these
   var LIME = [0.30, 0.282, 0.248], EARTH = [0.255, 0.215, 0.155], GRASS = [0.105, 0.118, 0.044], STRAW = [0.275, 0.225, 0.115], LAWN = [0.062, 0.098, 0.026],
     PEBBLE = [0.30, 0.282, 0.25], WALL = [0.33, 0.295, 0.23], SCRUB = [0.058, 0.074, 0.028];
@@ -45,7 +47,7 @@
           'vWP = (modelMatrix * lwp).xyz;'
         ].join('\n'));
       sh.fragmentShader = [
-        'uniform sampler2D tLandN; uniform sampler2D tLandC; uniform sampler2D tLandS; uniform vec4 uLB;',
+        'uniform sampler2D tLandN; uniform sampler2D tLandC; uniform sampler2D tLandS; uniform sampler2D tLandP; uniform vec4 uLB;',
         SC.glsl(),
         'varying vec3 vWP; varying vec4 vVC; varying vec3 vVN;',
         'float lHash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }',
@@ -89,7 +91,9 @@
           // normal picture keeps narrow cliffs steeper than the mesh, and a scanned rock's normals are smoothed)
           'vec3 lFn = cross(lDx, lDy); lFn = mix(normalize(vVN), lFn / max(length(lFn), 1e-9), (1.0 - smoothstep(90.0, 160.0, camD)) * step(1e-9, length(lFn)));',
           'lBw = pow(abs(normalize(lFn)), vec3(5.0)); lBw = max(lBw / (lBw.x + lBw.y + lBw.z) - 0.06, 0.0); lBw /= lBw.x + lBw.y + lBw.z;',
-          'float st0 = slp + (big - 0.5) * 0.16 + lRk * 2.0;',
+          // (where the ground is paved, a bank is a stone revetment long before open ground would turn to rock)
+          'vec3 lp = texture2D(tLandP, luv).xyz * inB; float pv = max(lp.x, max(lp.y, lp.z));',
+          'float st0 = slp + (big - 0.5) * 0.16 + lRk * 2.0 + 0.2 * smoothstep(0.4, 0.6, pv);',
           'vec3 gcol = vec3(0.0), rcol = vec3(0.0), gOff = vec3(0.0), rOff = vec3(0.0); float gRo = 0.0, rRo = 0.0, gH = 0.5, rH = 0.5;',
 
           // ---- the ground from above
@@ -121,6 +125,16 @@
           '    float cl = smoothstep(0.12, 0.3, s.a - 0.36 * smoothstep(0.35, 0.8, lNoise(vWP.xz * 0.05 + 4.0))); float hue = lNoise(vWP.xz * 0.33);',
           '    vec3 sc = ' + v3(SCRUB) + ' * (0.45 + 1.5 * s.a) * mix(vec3(0.82, 1.0, 0.95), vec3(1.5, 1.22, 0.9), hue * hue);',
           '    gcol = mix(gcol, mix(gcol * 0.8, sc, cl), fk); gOff = mix(gOff, oS, cl * fk); gRo = mix(gRo, 0.95, fk); }',
+          // paving. Its edge is where the earth beside it has crept over the stones; pd: metres inside it
+          '  if (pv > 0.3) {',
+          '    float pd = (pv - 0.5) * 8.0 + (lNoise(vWP.xz * 0.9 + 3.0) - 0.5) * 0.7 + (lNoise(vWP.xz * 3.3) - 0.5) * 0.25, rP = 0.0; vec3 oP = vec3(0.0), cp; vec4 p;',
+          '    if (lp.x >= lp.y && lp.x >= lp.z) { p = lTop(SCAN_setts, vec2(' + inv('setts') + '), oP, rP, 2.6); cp = p.rgb * ' + g('setts', [0.19, 0.178, 0.16]) + '; rP *= 0.75; }',
+          '    else if (lp.y >= lp.z) { p = lTop(SCAN_flags, vec2(' + inv('flags') + '), oP, rP, 1.9); cp = p.rgb * ' + g('flags', [0.33, 0.305, 0.26]) + '; rP *= 0.92; }',
+          '    else { p = lTop(SCAN_asphalt, vec2(' + inv('asphalt') + '), oP, rP, 1.5); cp = p.rgb * ' + g('asphalt', [0.165, 0.157, 0.144]) + '; float op = lNoise(vWP.xz * 0.55 + 17.0); cp *= 1.0 - 0.35 * smoothstep(0.62, 0.9, op); }',
+          '    cp *= mix(1.0, textureGrad(uSA, vec3(vWP.zx * 0.09, SCAN_aged), lDx.zx * 0.09, lDy.zx * 0.09).g * ' + (1 / SC.L[SC.id.aged][3]).toFixed(4) + ', 0.45);',
+          '    float pm = smoothstep(-0.1, 0.32, pd + (p.a - gH) * 0.9);',
+          '    gcol = mix(gcol, cp, pm); gOff = mix(gOff, oP, pm); gRo = mix(gRo, rP, pm); gH = mix(gH, p.a, pm);',
+          '  }',
           '}',
 
           // ---- rock
@@ -160,13 +174,13 @@
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(lRo, 0.05, 1.0);')
         .replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(normalize(lWN + lOff), 0.0)).xyz);');
     };
-    land.customProgramCacheKey = function () { return 'landE' + (LOW ? 'l' : ''); };
+    land.customProgramCacheKey = function () { return 'landG' + (LOW ? 'l' : ''); };
   };
 
   // the ground's textures: normals; tint and plants; what lies where
   D.set = function (land) {
     var hf = land.hf, nx = hf.nx, nz = hf.nz, h = hf.h, c = hf.cell;
-    var nd = new Uint8Array(nx * nz * 4), cd = new Uint8Array(nx * nz * 4), sd = new Uint8Array(nx * nz * 4), n = new T.Vector3(), out = [1, 1, 1, 1, 0, 0, 0];
+    var nd = new Uint8Array(nx * nz * 4), cd = new Uint8Array(nx * nz * 4), sd = new Uint8Array(nx * nz * 4), pd = new Uint8Array(nx * nz * 4), n = new T.Vector3(), out = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0];
     function b(v) { return M.clamp(v * 255, 0, 255); }
     for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) {
       var o = (j * nx + i) * 4, x = hf.x0 + i * c, z = hf.z0 + j * c;
@@ -174,12 +188,13 @@
       var hx = Math.abs(xa) > Math.abs(xb) ? xa : xb, hz = Math.abs(za) > Math.abs(zb) ? za : zb;   // the steeper one-cell step: narrow cliffs and terrace walls stay steep
       n.set(-hx, c, -hz).normalize();
       nd[o] = b(n.x * 0.5 + 0.5); nd[o + 1] = b(n.y * 0.5 + 0.5); nd[o + 2] = b(n.z * 0.5 + 0.5); nd[o + 3] = 255;
-      out[4] = out[5] = out[6] = 0; land.colour(x, z, h0, 1 - n.y, out, false);
+      out[4] = out[5] = out[6] = out[7] = out[8] = out[9] = 0; land.colour(x, z, h0, 1 - n.y, out, false);
       cd[o] = b(out[0] * 0.5); cd[o + 1] = b(out[1] * 0.5); cd[o + 2] = b(out[2] * 0.5); cd[o + 3] = b(out[3]);
       sd[o] = b(out[4]); sd[o + 1] = b(out[5]); sd[o + 2] = b(out[6]); sd[o + 3] = 255;
+      pd[o] = b(out[7]); pd[o + 1] = b(out[8]); pd[o + 2] = b(out[9]); pd[o + 3] = 255;
     }
     function dt(d) { var t = new T.DataTexture(d, nx, nz, T.RGBAFormat, T.UnsignedByteType); t.magFilter = t.minFilter = T.LinearFilter; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.needsUpdate = true; return t; }
-    [['tLandN', nd], ['tLandC', cd], ['tLandS', sd]].forEach(function (q) { if (U[q[0]].value) U[q[0]].value.dispose(); U[q[0]].value = dt(q[1]); });
+    [['tLandN', nd], ['tLandC', cd], ['tLandS', sd], ['tLandP', pd]].forEach(function (q) { if (U[q[0]].value) U[q[0]].value.dispose(); U[q[0]].value = dt(q[1]); });
     U.uLB.value.set(hf.x0 - c / 2, hf.z0 - c / 2, nx * c, nz * c);
   };
 })();

@@ -209,34 +209,53 @@
     }
   };
 
-  // a strip that follows the terrain along a polyline: lanes, the coast road, paths. pts [{x,z,y?}], y from terrain
-  // unless given; lift above it in metres. Collision is the terrain itself (the map flattens the ground under roads).
-  // opts: col, lift, uvs, edgeDark, cls, uAcross (texture tiles across the width, default width / uvs)
+  // A strip along a line: roads, lanes, paths. pts [{x, z, y?}]: it lies on the ground (what people stand on) unless y is
+  // given. opts: col, lift, uvs, cls; cols: where its lengthwise lines run, in metres from the middle, left to right
+  // (as many as a strip that wide needs, unless given); centre: u counts from the middle; skirt: its rims turn down
+  // this far; dense: the points are close enough together already
   B.ribbon = function (mat, pts, width, opts) {
     opts = opts || {};
-    var col = opts.col || WHITE, lift = opts.lift == null ? 0.04 : opts.lift, us = opts.uvs || 2, edge = opts.edgeDark == null ? 1 : opts.edgeDark;
-    var dist = 0, prevL = null, prevR = null, prevD = 0, half = width / 2, ua = opts.uAcross || width / us;
-    var ce = edge === 1 ? col : col.clone().multiplyScalar(edge);
-    // resample at ~2 m so the strip hugs the ground
-    var rs = [];
-    for (var i = 0; i < pts.length - 1; i++) {
-      var a = pts[i], b = pts[i + 1], L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.ceil(L / 2));
-      for (var k = 0; k < n; k++) { var t = k / n; rs.push({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, y: a.y != null && b.y != null ? a.y + (b.y - a.y) * t : null }); }
-    }
-    rs.push(pts[pts.length - 1]);
-    for (i = 0; i < rs.length; i++) {
-      var p = rs[i], q = rs[Math.min(rs.length - 1, i + 1)], o = rs[Math.max(0, i - 1)];
-      var dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
-      if (i > 0) dist += Math.hypot(p.x - rs[i - 1].x, p.z - rs[i - 1].z);
-      var Lx = p.x + nx * half, Lz = p.z + nz * half, Rx = p.x - nx * half, Rz = p.z - nz * half;
-      var yL = (p.y != null ? p.y : W.terrainH(Lx, Lz)) + lift, yR = (p.y != null ? p.y : W.terrainH(Rx, Rz)) + lift;
-      if (p.y == null) { var yc = W.terrainH(p.x, p.z) + lift; yL = Math.max(yL, yc - 0.05); yR = Math.max(yR, yc - 0.05); }
-      var Lp = new T.Vector3(Lx, yL, Lz), Rp = new T.Vector3(Rx, yR, Rz);
-      if (prevL) {
-        var bk = bucket(mat, p.x, p.z, opts.cls || opts.flags);
-        B.quad(bk, prevL, Lp, Rp, prevR, [0, prevD / us, 0, dist / us, ua, dist / us, ua, prevD / us], ce, ce, ce, ce);
+    var col = opts.col || WHITE, lift = opts.lift == null ? 0.015 : opts.lift, us = opts.uvs || 2, hw = width / 2, rs = [], cols = opts.cols, sk = opts.skirt || 0, dim = col.clone().multiplyScalar(0.6), i, j, k;
+    if (!cols) { k = Math.max(1, Math.ceil(width / 1.9)); cols = []; for (i = 0; i <= k; i++) cols.push(-hw + width * i / k); }
+    if (opts.dense) rs = pts;
+    else {
+      for (i = 0; i < pts.length - 1; i++) {
+        var a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 2));
+        for (k = 0; k < n; k++) { var t = k / n; rs.push({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, y: a.y != null && b.y != null ? a.y + (b.y - a.y) * t : null }); }
       }
-      prevL = Lp; prevR = Rp; prevD = dist;
+      rs.push(pts[pts.length - 1]);
+    }
+    var m = cols.length, R = [], dist = 0;
+    for (i = 0; i < rs.length; i++) {
+      var p = rs[i], q = rs[Math.min(rs.length - 1, i + 1)], o = rs[Math.max(0, i - 1)], dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, row = [];
+      if (i) dist += Math.hypot(p.x - o.x, p.z - o.z);
+      for (j = 0; j < m; j++) {
+        var x = p.x - nx * cols[j], z = p.z - nz * cols[j], w = i && R[i - 1][j];
+        if (w && (x - w.x) * (p.x - o.x) + (z - w.z) * (p.z - o.z) < 0) { x = w.x; z = w.z; }   // (inside a hairpin the edge would run backwards)
+        row.push({ x: x, y: (p.y != null ? p.y : W.terrainH(x, z)) + lift, z: z, u: (cols[j] + (opts.centre ? 0 : hw)) / us });
+      }
+      row.v = dist / us; row.x = p.x; row.z = p.z; row.nx = nx; row.nz = nz; R.push(row);
+    }
+    var last = null, base = 0;
+    function put(h, i) {
+      var row = R[i], up = R[Math.min(R.length - 1, i + 1)], dn = R[Math.max(0, i - 1)], b0 = h.b.n;
+      function v(x, y, z, u, c) { h.b.vert(x, y, z, _n.x, _n.y, _n.z, u, row.v, c.r, c.g, c.b, h.mt); }
+      for (var j = 0; j < m; j++) {
+        var p = row[j], l = row[Math.max(0, j - 1)], r = row[Math.min(m - 1, j + 1)];
+        _a.set(up[j].x - dn[j].x, up[j].y - dn[j].y, up[j].z - dn[j].z); _b.set(r.x - l.x, r.y - l.y, r.z - l.z); _n.crossVectors(_a, _b); if (_n.lengthSq() < 1e-9) _n.set(0, 1, 0); _n.normalize(); if (_n.y < 0.2) _n.set(0, 1, 0);
+        if (sk && !j) v(p.x + row.nx * 0.08, p.y - sk, p.z + row.nz * 0.08, p.u - 0.08 / us, dim);
+        v(p.x, p.y, p.z, p.u, col);
+        if (sk && j === m - 1) v(p.x - row.nx * 0.08, p.y - sk, p.z - row.nz * 0.08, p.u + 0.08 / us, dim);
+      }
+      return b0;
+    }
+    var nc = m + (sk ? 2 : 0);
+    for (i = 1; i < R.length; i++) {
+      var h = bucket(mat, (R[i].x + R[i - 1].x) / 2, (R[i].z + R[i - 1].z) / 2, opts.cls); h.b.need(nc * 2, (nc - 1) * 6);
+      if (h !== last) { base = put(h, i - 1); last = h; }
+      var top = put(h, i), ix = h.b.idx;
+      for (j = 0; j < nc - 1; j++) { k = h.b.ni; ix[k] = base + j; ix[k + 1] = top + j; ix[k + 2] = top + j + 1; ix[k + 3] = base + j; ix[k + 4] = top + j + 1; ix[k + 5] = base + j + 1; h.b.ni += 6; }
+      base = top;
     }
   };
 
@@ -418,6 +437,7 @@
     for (var j = 0; j <= nz; j++) for (var i = 0; i <= nx; i++) {
       var x = xa + i * step, z = za + j * step, th = W.terrainH(x, z);
       if (step > hf.cell && B.land.cap) { var cp = B.land.cap(x, z, step); if (cp < th) th = cp; }   // coarse cells keep off the roads
+      else if (B.land.bed) th -= B.land.bed[Math.round((z - bz0) / hf.cell) * hf.nx + Math.round((x - bx0) / hf.cell)] / 100;   // (lowered a little under them)
       pos.push(x, th, z);
       W.terrainN(x, z, _tn); nrm.push(_tn.x * 127, _tn.y * 127, _tn.z * 127);
       col.push(181, 181, 181, 200);

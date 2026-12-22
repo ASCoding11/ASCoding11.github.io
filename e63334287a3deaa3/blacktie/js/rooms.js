@@ -189,21 +189,25 @@
   };
 
   // ------------------------------------------------------------------ Villa Calcara: the terrace and the garden
+  // a wind rose let into paving, R metres across its half: two rings, sixteen points in two tones
+  K.compass = function (mx, mz, y, R, lift) {
+    var GREY = C('#a39a8c'), PALE2 = C('#efe6d4'), OCH = C('#c79a63'), bk = B.bucket('dressed', mx, mz, 'detail'), e = y + (lift || 0.014), f = e + 0.004, q = R / 3.5;
+    function at(a, r, yy) { return V3(mx + Math.sin(a) * r * q, yy, mz - Math.cos(a) * r * q); }
+    function ring(r0, r1, c, yy) { for (var k = 0; k < 40; k++) { var a = k / 40 * 2 * PI, b = (k + 1) / 40 * 2 * PI; B.quad(bk, at(b, r0, yy), at(a, r0, yy), at(a, r1, yy), at(b, r1, yy), [b * r0 / 2, 0, a * r0 / 2, 0, a * r1 / 2, (r1 - r0) / 2, b * r1 / 2, (r1 - r0) / 2], c); } }
+    ring(3.06, 3.5, GREY, e); ring(2.3, 2.42, OCH, e);
+    [[8, 0.196, 1.5, 0.42], [4, 0.785, 2.3, 0.5], [4, 0, 2.95, 0.55]].forEach(function (s, l) {
+      for (var k = 0; k < s[0]; k++) { var a = s[1] + k / s[0] * 2 * PI + (l ? 0 : 0.196), yy = f + l * 0.004, T0 = at(a, s[2], yy), M0 = at(a, 0, yy);
+        [[-1, l === 1 ? OCH : GREY], [1, PALE2]].forEach(function (g) { var S0 = at(a + g[0] * PI / (l ? 4 : 8), s[3], yy); if (g[0] < 0) B.tri(bk, M0, T0, S0, [0, 0, 0, 1, 0.3, 0.3], g[1]); else B.tri(bk, M0, S0, T0, [0, 0, 0.3, 0.3, 0, 1], g[1]); }); }
+    });
+  };
   // bands of darker stone let into the paving, a wind rose, pots along the balustrade and either side of the doors
   K.terrace = function (cx, cz, w, d, y) {
-    var GREY = C('#a39a8c'), PALE2 = C('#efe6d4'), OCH = C('#c79a63'), bk = B.bucket('dressed', cx, cz, 'detail'), i, e = y + 0.006;
+    var GREY = C('#a39a8c'), i, e = y + 0.006;
     function band(x, z, bw, bd) { B.quad(B.bucket('dressed', x, z, 'detail'), V3(x - bw / 2, e, z + bd / 2), V3(x + bw / 2, e, z + bd / 2), V3(x + bw / 2, e, z - bd / 2), V3(x - bw / 2, e, z - bd / 2), [0, 0, bw / 2, 0, bw / 2, bd / 2, 0, bd / 2], GREY); }
     var x0 = cx - w / 2 + 1.6, x1 = cx + w / 2 - 1.6, z0 = cz - d / 2 + 1.7, z1 = cz + d / 2 - 1.6;
     band(cx, z0, x1 - x0 + 0.44, 0.44); band(cx, z1, x1 - x0 + 0.44, 0.44); band(x0, cz, 0.44, z1 - z0 - 0.44); band(x1, cz, 0.44, z1 - z0 - 0.44);
     [-168.5, -159.5].forEach(function (x) { band(x, cz, 0.44, z1 - z0 - 0.44); }); [[x0, -177.5 - 3.5], [-177.5 + 3.5, -168.5], [-168.5, -159.5], [-159.5, x1]].forEach(function (q) { band((q[0] + q[1]) / 2, 50, q[1] - q[0] - 0.44, 0.44); });
-    // the wind rose: a ring, sixteen points in two tones
-    var mx = -177.5, mz = 50, f = e + 0.004; function at(a, r, yy) { return V3(mx + Math.sin(a) * r, yy, mz - Math.cos(a) * r); }
-    function ring(r0, r1, c, yy) { for (var k = 0; k < 40; k++) { var a = k / 40 * 2 * PI, b = (k + 1) / 40 * 2 * PI; B.quad(bk, at(b, r0, yy), at(a, r0, yy), at(a, r1, yy), at(b, r1, yy), [b * r0 / 2, 0, a * r0 / 2, 0, a * r1 / 2, (r1 - r0) / 2, b * r1 / 2, (r1 - r0) / 2], c); } }
-    ring(3.06, 3.5, GREY, e); ring(2.3, 2.42, OCH, e);
-    [[8, 0.196, 1.5, 0.42], [4, 0.785, 2.3, 0.5], [4, 0, 2.95, 0.55]].forEach(function (s, l) {
-      for (var k = 0; k < s[0]; k++) { var a = s[1] + k / s[0] * 2 * PI + (l ? 0 : 0.196), h = 0.3 + l * 0.08, yy = f + l * 0.004, T0 = at(a, s[2], yy), M0 = at(a, 0, yy);
-        [[-1, l === 1 ? OCH : GREY], [1, PALE2]].forEach(function (q) { var S0 = at(a + q[0] * PI / (l ? 4 : 8), s[3], yy); if (q[0] < 0) B.tri(bk, M0, T0, S0, [0, 0, 0, 1, 0.3, 0.3], q[1]); else B.tri(bk, M0, S0, T0, [0, 0, 0.3, 0.3, 0, 1], q[1]); }); }
-    });
+    K.compass(-177.5, 50, y, 3.5, 0.006);
     for (i = 0; i < 8; i++) { var px = cx - w / 2 + 1 + i * 4.7; if (Math.abs(px + 178) > 2.6) K.planter(px, y, cz + d / 2 - 0.75, 0, { pot: true, green: i % 3 !== 1 }); }
     for (i = 0; i < 4; i++) { K.planter(cx - w / 2 + 0.75, y, 41 + i * 6, 0, { pot: true, green: i % 2 === 0 }); if (i) K.planter(cx + w / 2 - 0.75, y, 41 + i * 6, 0, { pot: true, green: i % 2 === 1 }); }
     [-176, -170, -164].forEach(function (x) { [-1.75, 1.75].forEach(function (o) { K.oliveJar(x + o, y, 37.05); }); });
