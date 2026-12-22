@@ -213,6 +213,7 @@
   var miniAt = { x: -99, z: -99, a: 9 };
   function drawMini(force) {
     var c = $('miniC'); if (!c) return;
+    var tip = !!(job && job.tip && job.tip.till > job.time); if (tip !== miniAt.tip) { miniAt.tip = tip; force = true; }
     if (!force && Math.abs(miniAt.x - pos.x) + Math.abs(miniAt.z - pos.z) + Math.abs(wrap(miniAt.a - aimYaw)) * 2 < 0.25) return;
     miniAt.x = pos.x; miniAt.z = pos.z; miniAt.a = aimYaw;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth || 132, h = c.clientHeight || 126;

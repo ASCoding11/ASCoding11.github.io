@@ -105,7 +105,8 @@
   };
   W.canFit = function (id, mod) { var d = W.DEFS[id], m = W.MODS[mod]; return !!(d && m && m.cats.indexOf(d.cat) >= 0 && m.not.indexOf(id) < 0); };
   // the weapon's numbers with its mods on (cached per combination). Each mod trades something:
-  //   suppressor: quiet (guards hear it from 18 m, not 80), a little less damage and reach
+  //   suppressor: quiet (guards hear it from 18 m, not 80), a little less damage and reach; one round in the head, or an
+  //               unarmoured chest, kills somebody who has noticed nothing (ai.js, damage)
   //   extended magazine: half as many rounds again, a slower reload
   //   scope: tighter aimed fire and a closer view when aimed, slower to bring up
   //   foregrip: less climb and a steadier hip, a touch slower to aim
