@@ -54,7 +54,7 @@
     sun.castShadow = R.q.shadow > 0;
     if (sun.castShadow) {
       sun.shadow.mapSize.set(R.q.shadow, R.q.shadow);
-      var c = sun.shadow.camera; c.left = -34; c.right = 34; c.top = 34; c.bottom = -34; c.near = 1; c.far = 260;
+      var c = sun.shadow.camera; c.left = -34; c.right = 34; c.top = 34; c.bottom = -34; c.near = 1; c.far = 260; c.layers.enable(2);   // (layer 2: light stand-ins that only cast shadows, see cars.js)
       sun.shadow.bias = -0.00035; sun.shadow.normalBias = 0.035;
     }
     R.scene.add(sun); R.scene.add(sun.target);
