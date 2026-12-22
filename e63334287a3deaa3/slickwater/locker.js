@@ -411,12 +411,13 @@
     0(c, d, t, a) { const f = voice(c, d, t, 2200); note(c, f, t, 'square', 440, 0.32, 0.11 * a); return note(c, f, t, 'sawtooth', 554, 0.32, 0.11 * a, { det: 6 }); },
     1(c, d, t, a) { const f = voice(c, d, t, 3200); let e = 0; [0, 0.15].forEach((q) => { note(c, f, t + q, 'square', 740, 0.08, 0.12 * a, { to: 930, rel: 0.012 }); e = note(c, f, t + q, 'triangle', 1480, 0.08, 0.09 * a, { to: 1860, rel: 0.012 }); }); return e; },
     2(c, d, t, a) { const f = voice(c, d, t, 9000); let e = 0; [0, 0.13, 0.42, 0.55].forEach((q, i) => { [[1, 0.17], [2.41, 0.1], [3.9, 0.06]].forEach((h) => { e = Math.max(e, note(c, f, t + q, 'sine', 2093 * h[0], 0.02, h[1] * a * (i % 2 ? 0.8 : 1), { at: 0.002, decay: 0.1, rel: 0.12 })); }); }); return e; },
-    3(c, d, t, a) { const f = voice(c, d, t, 620), o = { at: 0.09, rel: 0.06, vib: 7 }; note(c, f, t, 'sawtooth', 87, 0.95, 0.2 * a, o); note(c, f, t, 'sawtooth', 130.8, 0.95, 0.14 * a, Object.assign({ det: 7 }, o)); note(c, f, t, 'sawtooth', 174.6, 0.95, 0.11 * a, o); hiss(c, f, t, 320, 1, 0.07 * a); return note(c, f, t, 'triangle', 87, 0.95, 0.2 * a, o); },
+    3(c, d, t, a) { a *= 0.7; const f = voice(c, d, t, 620), o = { at: 0.09, rel: 0.06, vib: 7 }; note(c, f, t, 'sawtooth', 87, 0.95, 0.2 * a, o); note(c, f, t, 'sawtooth', 130.8, 0.95, 0.14 * a, Object.assign({ det: 7 }, o)); note(c, f, t, 'sawtooth', 174.6, 0.95, 0.11 * a, o); hiss(c, f, t, 320, 1, 0.07 * a); return note(c, f, t, 'triangle', 87, 0.95, 0.2 * a, o); },
     4(c, d, t, a) { const f = voice(c, d, t, 3800); let e = 0; [[0, 523, 0.11], [0.13, 659, 0.11], [0.26, 784, 0.11], [0.39, 659, 0.11], [0.52, 1047, 0.42]].forEach((n, i) => { [[1, 0.1], [2, 0.06], [3, 0.03], [0.5, 0.06]].forEach((h) => { e = Math.max(e, note(c, f, t + n[0], h[0] === 1 ? 'square' : 'sine', n[1] * h[0], n[2], h[1] * a, { at: 0.012, rel: 0.02, vib: i === 4 ? 22 : 0 })); }); }); [[0, 131], [0.26, 147], [0.52, 131]].forEach((q, i) => { [1, 1.26, 1.5].forEach((v) => note(c, f, t + q[0], 'triangle', q[1] * v, i === 2 ? 0.42 : 0.16, 0.06 * a, { rel: 0.03 })); }); return e; },
     5(c, d, t, a) { const f = voice(c, d, t, 3000); let e = 0; const br = (q, v, l, k) => { note(c, f, t + q, 'sawtooth', v, l, 0.07 * a * k, { at: 0.02, rel: 0.035, vib: l > 0.3 ? 12 : 0 }); e = Math.max(e, note(c, f, t + q, 'square', v, l, 0.035 * a * k, { at: 0.02, rel: 0.035, det: -8 })); };
       [[0, 392, 0.09], [0.12, 392, 0.05], [0.2, 392, 0.05], [0.28, 523, 0.16], [0.47, 659, 0.16]].forEach((n) => { br(n[0], n[1], n[2], 1); br(n[0], n[1] * 0.75, n[2], 0.7); }); [[784, 1], [659, 0.8], [523, 0.8], [262, 0.8]].forEach((n) => br(0.66, n[0], 0.5, n[1])); [0, 0.66].forEach((q) => note(c, f, t + q, 'sine', 98, 0.05, 0.22 * a, { to: 65, decay: 0.09, rel: 0.1 })); return e; },
     61(c, d, t, a) { const f = voice(c, d, t, 3400); let e = 0; [[0, 0.16], [0.26, 0.62]].forEach((n) => { [[587, 0.13], [740, 0.11], [880, 0.09]].forEach((h) => { e = Math.max(e, note(c, f, t + n[0], 'triangle', h[0] * 0.94, n[1], h[1] * a, { to: h[0], glide: 0.07, at: 0.03, rel: 0.05, vib: 10 })); }); hiss(c, f, t + n[0], 1900, n[1] + 0.08, 0.13 * a, 0.8); }); return e; }
   };
+  const hush = () => { if (last) { const t = last.c.currentTime; try { last.g.gain.cancelScheduledValues(t); last.g.gain.setTargetAtTime(0, t, 0.015); } catch (e) {} last = null; } };
   const tuneOf = (no) => (c, d, t, a) => HORN[no](c, d, t, a);
   /* audio.js asks this when the player's own horn sounds: a tune, or null for the car's own horn. */
   Lk.horn = () => { const n = Lk.kit ? Lk.kit.worn().horn : 0; return n && HORN[n] ? tuneOf(n) : null; };
@@ -604,6 +605,7 @@
     #locker .lk-b:focus-visible,#locker .lk-x:focus-visible{outline-offset:-4px}
     @media (max-width:640px){#locker .lk-tabs{flex-wrap:wrap}#locker .lk-tabs button{padding:7px 8px;font-size:13px}#locker .lk-card{padding-top:18px}}
     @media (max-height:480px){#locker .lk-card{padding-top:14px}#locker .lk-tabs button{padding:7px 9px;font-size:13px}#locker .lk-tabs{gap:4px}}
+    .res-d .lk-note{flex-wrap:nowrap;justify-content:space-between;margin:8px 0 0;border-radius:0;border:0;background:rgba(246,241,228,.12);color:inherit;font-family:inherit}.res-d .lk-note button{border-radius:0;font-family:inherit;flex:none}
     @media (max-height:520px){.scr-title .menu:has(.sw-locker-btn) .primary{grid-column:auto}}`;
   function button(open) {
     const made = [];
@@ -640,7 +642,7 @@
   }
   SW.on('player:enter', (v) => { flush(); if (wornNow.paint || wornNow.livery) { dressCar(v); tidy(); } });
   SW.on('player:exit', flush);
-  SW.on('state', flush);
+  SW.on('state', () => { flush(); hush(); });
   SW.on('game:start', () => { run.clean = 0; }); SW.on('respawn', () => { run.clean = 0; });
   SW.on('veh:crash', (a, b) => { const v = SW.player && SW.player.vehicle; if (v && (a === v || b === v)) { flush(); run.clean = 0; } });
   SW.on('mission:done', () => { if (Lk.kit) Lk.kit.sync(); });
