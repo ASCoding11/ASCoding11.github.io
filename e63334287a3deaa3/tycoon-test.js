@@ -208,6 +208,12 @@ async function shopTests() {
     P.win.TycoonShop._test.adopt({ balance: 3, owned: [], grants: [] }); ok(/you have 3 mangos\./.test(P.html()), 'and no "0 emeralds" in front of mangos');
     P.win.TycoonShop._test.adopt({ balance: 0, captain: true, owned: [], grants: [] }); ok(/data-a="qbuy"/.test(P.html()), 'a captain, who pays nothing, always gets the Buy button');
   }
+  {   // signed out: the card shows the pack and its price, and its button signs in (it can't buy, or send anyone for emeralds first)
+    const inc = { v: 26.25 }, w = wallet(), P = page(w.answer, inc), u = P.win.Store.user; let asked = 0; P.win.Store.user = async () => null; P.win.Store.signIn = async () => { asked++; P.win.Store.user = u; };
+    await settle(); P.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle();
+    ok(/Cash Crate/.test(P.html()) && /It costs 103 mangos\./.test(P.html()) && /Sign in to buy/.test(P.html()) && !/data-a="qbuy"|Get emeralds|class="ts-bal"/.test(P.html()), 'signed out: Buy now asks for a sign-in');
+    P.tap('signin'); await settle(); ok(asked === 1 && w.bal === 5000 && w.log.length === 0 && /Buy for 103 mangos/.test(P.html()), 'and then sells, at a tap of its own');
+  }
   {   // a foreman who spends cash while the card is open (Idle Garage and Idle Mine Tycoon): the item paid for is always bought
     const mk = (game, live) => {
       const S = { cash: 10000 }, cost = 30000, w = wallet(), inc = { v: 26.25 };
