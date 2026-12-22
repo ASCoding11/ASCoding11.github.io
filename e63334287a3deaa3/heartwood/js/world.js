@@ -8,6 +8,7 @@
  *   W.handle(e)            an event from core.ev
  *   W.toScreen(x, y, z)    a point in the world on the page, for the HUD's labels ({ x, y, on })
  *   W.setQuality('low' | 'medium' | 'high'), W.resize(w, h), W.shake(amount), W.setGold(on), W.goal = core.goal()
+ *   W.setLooks({ worker, pet, theme })   the shop's looks (looks.js): an outfit for M.person, a pet for M.pet, colours for the buildings
  */
 (function () {
   'use strict';
@@ -110,6 +111,7 @@
     D.PADS.forEach(function (p) { keep.push([p.x, p.z, 1.8]); });
     for (var sk in D.STATIONS) { var sd = D.STATIONS[sk]; keep.push([sd.in[0], sd.in[1], 2], [sd.out[0], sd.out[1], 2]); var bb = sd.body; keep.push([(bb[0] + bb[1]) / 2, (bb[2] + bb[3]) / 2, 3.4]); }
     keep.push([D.MARKET.sell[0], D.MARKET.sell[1], 2], [D.MARKET.cash[0], D.MARKET.cash[1], 2], [10.6, 4.9, 3.8], [D.LEGACY.stone[0], D.LEGACY.stone[1], 2], [D.LEGACY.zone[0], D.LEGACY.zone[1], 2], [D.PLAYER.start[0], D.PLAYER.start[1], 2], [D.SPOTS.stand[0], D.SPOTS.stand[1], 2], [D.SHOP.counter[0], D.SHOP.counter[1], 2], [D.SHOP.stockAt[0], D.SHOP.stockAt[1], 1.4], [D.SPOTS.bench[0] + 0.9, D.SPOTS.bench[1] + 0.6, 2.4]);
+    for (var shk in D.SHEDS) { var sb = D.SHEDS[shk]; keep.push([(sb[0] + sb[1]) / 2, (sb[2] + sb[3]) / 2, Math.max(sb[1] - sb[0], sb[3] - sb[2]) * 0.72]); }
     D.SHOP.slots.forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
     for (var rz = 4; rz < 13; rz += 1.5) keep.push([D.SHOP.road[0], rz, 1.1]);
     for (var px = -27; px <= 27; px += 1.4) keep.push([px, -20, 1.25]);   // the road through the far lands
@@ -159,16 +161,42 @@
     })();
 
     // ---------------------------------------------------------------- buildings and zones
-    var ST = {};
+    var ST = {}, theme = null;
+    function stationG(k) { var sd = D.STATIONS[k], g = k === 'saw' ? M.sawmill(sd, theme) : M.workshop(sd, theme); scene.add(g); return g; }
     function buildStation(k) {
-      var sd = D.STATIONS[k], g = k === 'saw' ? M.sawmill(sd) : M.workshop(sd);
-      scene.add(g);
+      var sd = D.STATIONS[k], g = stationG(k);
       var zin = M.zone('down', '#3f8cff'), zout = M.zone('up', '#2ec46b');
       zin.position.set(sd.in[0], 0, sd.in[1]); zout.position.set(sd.out[0], 0, sd.out[1]); scene.add(zin); scene.add(zout);
       var pallet = M.rbox(1.5, 0.16, 1.2, '#c98b4b', sd.out[0], 0.08, sd.out[1] - 1.1); scene.add(pallet);
       ST[k] = { g: g, zin: zin, zout: zout, pallet: pallet, inItems: [], outItems: [], shown: false, pop: 1, run: 0, belt: 0 };
     }
     for (var k0 in D.STATIONS) buildStation(k0);
+    // the later ladders' small buildings and the Great Lodge (data.js D.SHEDS), up once their pad is level 1
+    var SHED = {}, lodgeN = 0;
+    Object.keys(D.SHEDS).forEach(function (k) {
+      if (k === 'lodge') return;
+      var b = D.SHEDS[k], g = { nursery: M.greenhouse, kiln: M.kiln, carve: M.carving }[k](b[1] - b[0], b[3] - b[2]);
+      g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); g.visible = false; scene.add(g); SHED[k] = { g: g, pop: 1, smoke: 0 };
+    });
+    function drawSheds(dt, t) {
+      for (var k in SHED) {
+        var sd = SHED[k], on = core.padLv(k) > 0;
+        if (on && !sd.g.visible) sd.pop = started ? 0 : 1;
+        sd.g.visible = on; if (!on) continue;
+        if (sd.pop < 1) { sd.pop = Math.min(1, sd.pop + dt * 1.8); sd.g.scale.set(1, Math.max(0.01, back(sd.pop)), 1); }
+        if (k === 'kiln' && !lowQ && (sd.smoke -= dt) <= 0) { sd.smoke = 0.35; var tp = sd.g.userData.top; burst(sd.g.position.x + tp[0], tp[1], sd.g.position.z + tp[2], 1, ['#ffffff', '#dfe6ef'], { speed: 0.3, up: 1.1, life: 1.8, size: 0.24, g: -0.5 }); }
+      }
+      // the Great Lodge is built again with each new floor, dropping in on top of the last
+      var n = core.padLv('lodge'), L = SHED.lodge;
+      if (n !== lodgeN) {
+        if (L) { scene.remove(L.g); L.g.traverse(function (o) { if (o.isMesh && o.geometry && o.geometry !== M.G.box && o.geometry !== M.G.cone4) o.geometry.dispose(); }); }
+        var b = D.SHEDS.lodge, grew = n > lodgeN && started; lodgeN = n; delete SHED.lodge;
+        if (n) { L = SHED.lodge = { g: M.lodge(b[1] - b[0], b[3] - b[2], n), pop: grew ? 0 : 1 }; L.g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); scene.add(L.g); if (grew) { confetti(L.g.position.x, L.g.position.z + 2, lowQ ? 30 : 80); ring(L.g.position.x, L.g.position.z, '#ffd23f', 6, 0.8, 0); } }
+      }
+      if (SHED.lodge) SHED.lodge.g.userData.flag.rotation.y = Math.sin(t * 2.2) * 0.35;
+      started = true;
+    }
+    var started = false;
     var market = M.market(D.MARKET); scene.add(market);
     var zSell = M.zone('$', '#ff9f1c'); zSell.position.set(D.MARKET.sell[0], 0, D.MARKET.sell[1]); scene.add(zSell);
     var zCash = M.zone('$', '#2ec46b'); zCash.position.set(D.MARKET.cash[0], 0, D.MARKET.cash[1]); scene.add(zCash);
@@ -259,6 +287,31 @@
     }
     var pv = { x: S().p.x, z: S().p.z, yaw: 0, stack: [] };
     var gold = false, goldSpark = 0;
+    // THE SHOP'S LOOKS (looks.js): what you wear, a pet at your heels, and the colours of the camp's buildings.
+    var petG = null, petP = { x: 0, z: 0, yaw: 0, far: 0 };
+    function setLooks(w) {
+      w = w || {};
+      scene.remove(player); M.refold(player); player = M.person(w.worker || LOOK.player); scene.add(player); W.player = player; setGold(gold);
+      if (petG) { scene.remove(petG); petG.traverse(function (o) { if (o.isMesh && !Object.keys(M.G).some(function (k) { return M.G[k] === o.geometry; })) o.geometry.dispose(); }); petG = null; }
+      if (w.pet) { petG = M.pet(w.pet); petP.x = pv.x - 1.1; petP.z = pv.z + 0.7; petP.yaw = 0; scene.add(petG); }
+      if (theme !== (w.theme || null)) {
+        theme = w.theme || null;
+        for (var k in ST) { var old = ST[k].g; ST[k].g = stationG(k); ST[k].g.visible = old.visible; scene.remove(old); }
+        scene.remove(market); market = M.market(D.MARKET, theme); scene.add(market);
+        scene.remove(counterG); counterG = M.counter(theme); placeCounter();
+      }
+    }
+    // it trots after you, a step behind and to the side, and sits down when you stop
+    function stepPet(dt, t) {
+      if (!petG) return;
+      var dx = pv.x - Math.sin(pv.yaw) * 1.25 + Math.cos(pv.yaw) * 0.55 - petP.x, dz = pv.z - Math.cos(pv.yaw) * 1.25 - Math.sin(pv.yaw) * 0.55 - petP.z, d = Math.hypot(dx, dz);
+      if (d > 14) { petP.x = pv.x; petP.z = pv.z + 1; d = 0; }
+      if (d > 1.5) petP.go = true; else if (d < 0.35) petP.go = false;
+      var v = petP.go ? Math.min(9, 2.2 + d * 3) : 0, st = Math.min(d, v * dt);
+      if (d > 1e-3 && v) { petP.x += dx / d * st; petP.z += dz / d * st; var wy = Math.atan2(dx, dz), dy = ((wy - petP.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; petP.yaw += dy * Math.min(1, dt * 10); }
+      petG.position.set(petP.x, 0, petP.z); petG.rotation.y = petP.yaw;
+      M.animPet(petG, dt, v ? Math.min(1, v / 7) : 0, t);
+    }
     function setGold(on) {
       gold = !!on;
       player.userData.blade.material = M.mat(gold ? '#ffd23f' : '#cfd8e3', gold ? { emissive: '#7a5200' } : null);
@@ -368,7 +421,7 @@
       deco[0].visible = q !== 'low'; lowQ = q === 'low';
       scene.traverse(function (o) { if (o.material) o.material.needsUpdate = true; });
     };
-    W.setGold = setGold;
+    W.setGold = setGold; W.setLooks = setLooks;
     var camW = 1, camH = 1, portrait = false, zoomK = 1;
     W.setZoom = function (k) { zoomK = Math.max(0.15, Math.min(2, +k || 1)); };   // dev tools and close-up pictures
     W.resize = function (w, h) { camW = w; camH = h; portrait = h > w * 1.05; camera.aspect = w / h; camera.fov = portrait ? 46 : 38; camera.updateProjectionMatrix(); };
@@ -414,6 +467,7 @@
         case 'fell':
           t = D.TREES[e.tree]; var tr = TR[e.tree];
           var hx = e.by < 0 ? pv.x : core.H[e.by] ? core.H[e.by].x : t.x, hz = e.by < 0 ? pv.z : core.H[e.by] ? core.H[e.by].z : t.z;
+          if (e.gold) burst(t.x, 1.8 * tr.m.userData.size, t.z, lowQ ? 10 : 26, ['#fff3a0', '#ffd23f', '#ffb21f'], { speed: 2.6, up: 3.4, life: 1.1, size: 0.13, g: 3 });   // Golden Axe: this one's logs sell for double
           tr.fall = 0.0001; tr.fallDir = Math.atan2(t.x - hx, t.z - hz); tr.by = e.by; tr.wa = 0; tr.wv = 0; tr.landed = false; tr.popped = false;
           // the logs will lie along where the trunk falls
           tr.logs.forEach(function (l, j) { var d = 0.9 + j * 0.62 * tr.m.userData.size, side = (j % 2 ? 0.22 : -0.22); l.position.set(t.x + Math.sin(tr.fallDir) * d + Math.cos(tr.fallDir) * side, 0, t.z + Math.cos(tr.fallDir) * d - Math.sin(tr.fallDir) * side); l.rotation.y = tr.fallDir + Math.PI / 2 + (j % 2 ? 0.25 : -0.2); });
@@ -502,7 +556,9 @@
     };
     var truckBounce = 0, regBump = 0, payT = 0;
     // ---------------------------------------------------------------- the counter and its customers
-    var counterG = M.counter(); counterG.position.set(D.SHOP.counter[0], 0, D.SHOP.counter[1]); scene.add(counterG);
+    var counterG = M.counter();
+    function placeCounter() { counterG.position.set(D.SHOP.counter[0], 0, D.SHOP.counter[1]); scene.add(counterG); }
+    placeCounter();
     var CUST_SHIRT = ['#ff5d8f', '#3f8cff', '#2ec46b', '#ff9f1c', '#b28dff', '#ffd23f', '#00c2c7', '#ff6b4a'];
     var CUST_PANTS = ['#2b2d42', '#3c6fd8', '#6a4a2c', '#8a8fa3', '#1f9e55'];
     var CUST_SKIN = ['#f6c9a0', '#e0a679', '#c98d62', '#8d5a3b', '#f2bb8c'];
@@ -671,7 +727,10 @@
         if (ts.st === 1 && tr.fall === 0) nLogs = ts.left;   // fallen before this page drew it
         if (tr.logPop != null && tr.logPop < 1) tr.logPop = Math.min(1, tr.logPop + dt * 2.5);
         for (var lp = 0; lp < tr.logs.length; lp++) { var lk = tr.logPop == null ? 1 : Math.max(0, Math.min(1, tr.logPop * 2.2 - lp * 0.3)); tr.logs[lp].scale.setScalar(lk < 1 ? Math.max(0.01, back(lk)) : 1); }
-        for (var li = 0; li < tr.logs.length; li++) tr.logs[li].visible = li < nLogs;
+        for (var li = 0; li < tr.logs.length; li++) {
+          tr.logs[li].visible = li < nLogs && !ts.g;
+          if (li < nLogs && ts.g) { var gl0 = take('log', 'golden'); gl0.position.copy(tr.logs[li].position); gl0.rotation.set(0, tr.logs[li].rotation.y, 0); }
+        }
       }
 
       // stations
@@ -707,6 +766,7 @@
       }
       zSell.userData.fill.material.opacity = 0.3 + (W.goal && W.goal.kind === 'sell' ? 0.35 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
       zCash.userData.fill.material.opacity = 0.3 + (s.counter > 0 ? 0.35 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
+      drawSheds(dt, t); stepPet(dt, t);
       // the truck bounces when it takes something; money stacks on the register
       truckBounce = Math.max(0, truckBounce - dt * 4);
       market.userData.truck.position.y = Math.sin(truckBounce * Math.PI) * 0.12;

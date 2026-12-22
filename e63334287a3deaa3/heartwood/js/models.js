@@ -108,7 +108,8 @@
   // a friendly, toy-like lumberjack: a big round head with clear eyes, rosy cheeks and a smile (or a tidy beard and
   // moustache), a flannel shirt, jeans and round boots. look: { shirt, stripe (the plaid's dark lines; plaid: false for a
   // plain shirt), pants, hat, cuff, skin, beard, hair, bun, apron, hatKind: 'beanie' | 'cap' | 'hard' | 'none', axe,
-  // clip, pack, noPack }. The pivots (hips, shoulders, head, the back where a stack sits) are what world.js animates.
+  // clip, pack, noPack }, and for the shop's outfits (looks.js) bib (dungarees over the shirt), cape, badge, boots, glow
+  // (the shirt and hat shine a little) and hatKind 'ranger' or 'crown'. The pivots (hips, shoulders, head, the back where a stack sits) are what world.js animates.
   var PLAID = {};
   function plaidMat(base, line) {
     var key = base + line;
@@ -132,7 +133,8 @@
     look = look || {};
     var g = new THREE.Group(), body = new THREE.Group(); g.add(body);
     var shirt = look.shirt || '#e8453c', pants = look.pants || '#3c6fd8', skin = look.skin || '#f6c9a0', beard = look.beard == null ? '#7a4524' : look.beard;
-    var shirtM = look.plaid === false ? mat(shirt) : plaidMat(shirt, look.stripe || '#2b1a1a'), pantsM = mat(pants), skinM = mat(skin), bootM = mat('#6b4426');
+    var glowO = look.glow ? { emissive: look.glow } : null;
+    var shirtM = look.plaid === false ? mat(shirt, glowO) : plaidMat(shirt, look.stripe || '#2b1a1a'), pantsM = mat(pants), skinM = mat(skin), bootM = mat(look.boots || '#6b4426');
     // legs (pivot at the hip): a rounded leg and a round boot
     function leg(x) {
       var p = new THREE.Group(); p.position.set(x, 0.62, 0);
@@ -147,6 +149,16 @@
     var belt = mesh(G.cyl, mat('#4a2f1a'), 0, 0.74, 0); belt.scale.set(0.335, 0.07, 0.265); body.add(belt);
     var buckle = mesh(G.box, mat('#ffd23f'), 0, 0.74, 0.262, false); buckle.scale.set(0.09, 0.07, 0.02); body.add(buckle);
     if (look.apron) { var ap = mesh(G.box, mat(look.apron), 0, 0.93, 0.25); ap.scale.set(0.42, 0.48, 0.06); body.add(ap); }
+    if (look.bib) {
+      var bibF = mesh(G.box, mat(look.bib), 0, 1.0, 0.245); bibF.scale.set(0.4, 0.34, 0.08); body.add(bibF);
+      var pk2 = mesh(G.box, mat(darker(look.bib, 0.75)), 0, 1.0, 0.29, false); pk2.scale.set(0.2, 0.13, 0.02); body.add(pk2);
+      [-0.17, 0.17].forEach(function (x) { var bs = mesh(G.box, mat(look.bib), x, 1.25, 0.12); bs.scale.set(0.09, 0.14, 0.34); body.add(bs); var bt = mesh(G.sph, mat('#ffd23f'), x * 0.9, 1.14, 0.29, false); bt.scale.setScalar(0.035); body.add(bt); });
+    }
+    if (look.badge) { var bg = mesh(G.sph, mat(look.badge, { emissive: '#5a3c00' }), 0.15, 1.1, 0.275, false); bg.scale.set(0.07, 0.07, 0.03); body.add(bg); }
+    if (look.cape) {
+      [[1.13, 0.62, -0.2, 0.1], [0.78, 0.78, -0.31, 0.22], [0.45, 0.9, -0.42, 0.24]].forEach(function (c) { var cp = mesh(G.box, mat(look.cape, glowO), 0, c[0], c[2]); cp.scale.set(c[1], 0.38, 0.06); cp.rotation.x = c[3]; body.add(cp); });
+      var cl = mesh(G.sph, mat(look.badge || '#ffd23f', { emissive: '#5a3c00' }), 0, 1.31, 0.24, false); cl.scale.setScalar(0.06); body.add(cl);
+    }
     // head: big and round, so faces read from the camera up above
     var head = new THREE.Group(); head.position.set(0, 1.66, 0); body.add(head);
     var skull = mesh(G.sph, skinM, 0, 0, 0); skull.scale.set(0.36, 0.35, 0.34); head.add(skull);
@@ -175,6 +187,15 @@
     } else if (look.hatKind === 'hard') {
       var hh = mesh(G.sph, mat(hatC), 0, 0.17, 0); hh.scale.set(0.38, 0.27, 0.38); head.add(hh);
       var brim = mesh(G.cyl, mat(hatC), 0, 0.15, 0.02); brim.scale.set(0.44, 0.03, 0.44); head.add(brim);
+    } else if (look.hatKind === 'ranger') {
+      var rb = mesh(G.cyl, mat(hatC, glowO), 0, 0.17, 0); rb.scale.set(0.54, 0.04, 0.54); head.add(rb);
+      var rc = mesh(G.cyl, mat(hatC, glowO), 0, 0.33, 0); rc.scale.set(0.33, 0.3, 0.33); head.add(rc);
+      var rt = mesh(G.sph, mat(hatC, glowO), 0, 0.47, 0); rt.scale.set(0.33, 0.1, 0.33); head.add(rt);
+      var rw = mesh(G.cyl, mat(look.cuff || '#5a3a1e'), 0, 0.22, 0); rw.scale.set(0.345, 0.07, 0.345); head.add(rw);
+    } else if (look.hatKind === 'crown') {
+      var ch0 = mesh(G.sph, mat(look.hair || '#4a2f1a'), 0, 0.12, -0.05); ch0.scale.set(0.375, 0.27, 0.35); head.add(ch0);
+      var cr = mesh(G.cyl, mat(hatC, glowO), 0, 0.33, 0); cr.scale.set(0.31, 0.14, 0.31); head.add(cr);
+      for (var ci = 0; ci < 7; ci++) { var ca = ci / 7 * 6.283, cs = mesh(G.cone4, mat(hatC, glowO), Math.sin(ca) * 0.27, 0.48, Math.cos(ca) * 0.27); cs.scale.set(0.09, 0.2, 0.09); head.add(cs); var cj = mesh(G.sph, mat(ci % 2 ? '#ff5d8f' : '#4fc3ff'), Math.sin(ca) * 0.31, 0.34, Math.cos(ca) * 0.31, false); cj.scale.setScalar(0.04); head.add(cj); }
     } else if (look.hatKind === 'none') {
       var hair = mesh(G.sph, mat(look.hair || '#4a2f1a'), 0, 0.12, -0.05); hair.scale.set(0.375, 0.29, 0.35); head.add(hair);
       if (look.bun) { var bun = mesh(G.sph, mat(look.hair || '#4a2f1a'), 0, 0.33, -0.2); bun.scale.setScalar(0.13); head.add(bun); }
@@ -210,7 +231,7 @@
     [-0.17, 0.17].forEach(function (x) { var st = mesh(G.box, mat('#5b3a22'), x, 1.12, 0.03, false); st.scale.set(0.06, 0.5, 0.6); body.add(st); straps.push(st); });
     if (look.noPack) { pack.visible = false; straps.forEach(function (s2) { s2.visible = false; }); back.position.set(0, 0.55, 0.42); }   // customers carry what they buy in their arms
     g.userData = { body: body, legL: legL, legR: legR, armL: armL, armR: armR, head: head, axe: axe, blade: blade, back: back, phone: [phone, screen], phase: Math.random() * 6 };
-    return fold(g, 'person' + [look.hatKind, look.plaid === false, !!look.apron, !!beard, !!look.bun, !!look.clip, !!look.noPack]);
+    return fold(g, 'person' + [look.hatKind, look.plaid === false, !!look.apron, !!beard, !!look.bun, !!look.clip, !!look.noPack].concat(look.bib || look.cape || look.badge || look.glow ? [!!look.bib, !!look.cape, !!look.badge, look.glow || ''] : []));
   }
   // a pose on top of animPerson: 'nap' (sat down, head on one side), 'sit' (on a bench), 'phone' (scrolling),
   // 'lean' (on the axe), 'run' (working a machine: arms busy), '' (none). k: 0..1, a time for breathing and bobbing
@@ -228,15 +249,15 @@
     if (pose === 'run') { u.armR.rotation.x = -1.0 + Math.sin(k * 9) * 0.35; u.armL.rotation.x = -1.0 - Math.sin(k * 9) * 0.35; }
   }
   // the counter customers queue at: a wooden stall with a striped roof and a sign. Faces -x (the line) at rotation 0
-  function counter() {
-    var g = new THREE.Group();
-    g.add(rbox(0.9, 0.95, 2.6, '#c98b4b', 0, 0.48, 0));
+  function counter(theme) {
+    var g = new THREE.Group(), C = themed(theme);
+    g.add(rbox(0.9, 0.95, 2.6, C.wood, 0, 0.48, 0));
     g.add(rbox(1.05, 0.1, 2.75, '#fff3d6', 0, 1.0, 0));
-    g.add(rbox(0.06, 0.7, 2.5, '#ff9f1c', -0.47, 0.5, 0));
+    g.add(rbox(0.06, 0.7, 2.5, C.panel, -0.47, 0.5, 0));
     [[0.4, -1.25], [0.4, 1.25]].forEach(function (q) { g.add(rbox(0.09, 1.5, 0.09, '#ffffff', q[0], 1.75, q[1])); });
-    var roof = mesh(G.box, new THREE.MeshToonMaterial({ map: stripes('#ffffff', '#ff5d8f', 7), gradientMap: grad }), 0.1, 2.55, 0); roof.scale.set(1.5, 0.12, 2.9); roof.rotation.z = 0.28; g.add(roof);
-    var sign = rbox(0.08, 0.55, 1.5, '#ffd23f', 0.42, 2.95, 0); g.add(sign);
-    var signT = rbox(0.1, 0.3, 1.1, '#ff5d8f', 0.42, 2.95, 0); g.add(signT);
+    var roof = mesh(G.box, new THREE.MeshToonMaterial({ map: stripes('#ffffff', C.stripe2, 7), gradientMap: grad }), 0.1, 2.55, 0); roof.scale.set(1.5, 0.12, 2.9); roof.rotation.z = 0.28; g.add(roof);
+    var sign = rbox(0.08, 0.55, 1.5, C.sign, 0.42, 2.95, 0); g.add(sign);
+    var signT = rbox(0.1, 0.3, 1.1, C.stripe2, 0.42, 2.95, 0); g.add(signT);
     return fold(g);
   }
   // a little yellow forklift; a seated driver goes in userData.seat, its load on the forks (userData.back)
@@ -427,14 +448,27 @@
     g.userData.tex = tex;
     return g;
   }
-  function sawmill(sd) {
+  // THEMES (looks.js): the colours of the camp's buildings. `lamp` strings little lights along the roofs, `snow` caps them.
+  var THEME = { wall1: '#e8453c', roof1: '#ffd23f', door1: '#7a2a22', wall2: '#3f8cff', roof2: '#ff7a45', door2: '#1f4fa8', trim: '#ffffff',
+    van: '#ffd23f', vanTrim: '#ff9f1c', cab: '#ff5a5f', stripe: '#ff5a5f', stripe2: '#ff5d8f', wood: '#c98b4b', panel: '#ff9f1c', sign: '#ffd23f', lamp: '', snow: '' };
+  function themed(t) { var o = {}, k; for (k in THEME) o[k] = t && t[k] != null ? t[k] : THEME[k]; return o; }
+  // the trimmings of a pyramid roof w x d with its eaves at y: lamps along the front, snow over the top half
+  function roofTrim(g, C, w, d, y, h) {
+    if (C.snow) {
+      var sn = mesh(G.cone4, mat(C.snow), 0, y + h * 0.62, 0); sn.scale.set(w / 2 * 0.86, h * 1.0, d / 2 * 0.86); g.add(sn);
+      for (var i = 0; i < 6; i++) { var dr = mesh(G.sphLo, mat(C.snow), -w / 2 + (i + 0.5) * w / 6, y + 0.12, d / 2 + 0.1); dr.scale.set(w / 11, 0.16 + 0.07 * (i % 2), 0.16); g.add(dr); }
+    }
+    if (C.lamp) for (var j = 0; j <= 7; j++) { var lp = mesh(G.sph, basic(C.lamp), -w / 2 - 0.1 + j * (w + 0.2) / 7, y - 0.18 - 0.12 * Math.sin(j / 7 * Math.PI * 2) * Math.sin(j / 7 * Math.PI * 2), d / 2 + 0.24, false); lp.scale.setScalar(0.12); g.add(lp); }
+  }
+  function sawmill(sd, theme) {
+    var C = themed(theme);
     var g = new THREE.Group(), b = sd.body, cx = (b[0] + b[1]) / 2, cz = (b[2] + b[3]) / 2, w = b[1] - b[0], d = b[3] - b[2];
     var shed = new THREE.Group(); shed.position.set(cx, 0, cz); g.add(shed);
-    shed.add(rbox(w, 2.2, d, '#e8453c', 0, 1.1, 0));
-    shed.add(rbox(w + 0.3, 0.25, d + 0.3, '#ffffff', 0, 2.25, 0));
-    var roof = mesh(G.cone4, mat('#ffd23f'), 0, 2.95, 0); roof.scale.set((w / 2 + 0.3) * 1.414, 1.3, (d / 2 + 0.3) * 1.414); shed.add(roof);
-    shed.add(rbox(1.4, 1.5, 0.1, '#7a2a22', 0, 0.75, d / 2 + 0.01));
-    shed.add(rbox(0.12, 1.5, 0.12, '#ffffff', -0.7, 0.75, d / 2 + 0.05)); shed.add(rbox(0.12, 1.5, 0.12, '#ffffff', 0.7, 0.75, d / 2 + 0.05));
+    shed.add(rbox(w, 2.2, d, C.wall1, 0, 1.1, 0));
+    shed.add(rbox(w + 0.3, 0.25, d + 0.3, C.trim, 0, 2.25, 0));
+    var roof = mesh(G.cone4, mat(C.roof1), 0, 2.95, 0); roof.scale.set((w / 2 + 0.3) * 1.414, 1.3, (d / 2 + 0.3) * 1.414); shed.add(roof); roofTrim(shed, C, w, d, 2.3, 1.3);
+    shed.add(rbox(1.4, 1.5, 0.1, C.door1, 0, 0.75, d / 2 + 0.01));
+    shed.add(rbox(0.12, 1.5, 0.12, C.trim, -0.7, 0.75, d / 2 + 0.05)); shed.add(rbox(0.12, 1.5, 0.12, C.trim, 0.7, 0.75, d / 2 + 0.05));
     // the conveyor between the in and out zones, in front of the shed
     var len = sd.out[0] - sd.in[0] - 1.2, conv = conveyor(len); conv.position.set((sd.in[0] + sd.out[0]) / 2, 0, sd.in[1] - 1.25); g.add(conv);
     // the big round saw in the middle
@@ -446,13 +480,14 @@
     g.userData = { saw: saw, belt: conv.userData.tex, inPt: [sd.in[0] + 0.3, sd.in[1] - 1.25], outPt: [sd.out[0] - 0.1, sd.out[1] - 1.1] };
     return fold(g);
   }
-  function workshop(sd) {
+  function workshop(sd, theme) {
+    var C = themed(theme);
     var g = new THREE.Group(), b = sd.body, cx = (b[0] + b[1]) / 2, cz = (b[2] + b[3]) / 2, w = b[1] - b[0], d = b[3] - b[2];
     var hut = new THREE.Group(); hut.position.set(cx, 0, cz); g.add(hut);
-    hut.add(rbox(w, 2.3, d, '#3f8cff', 0, 1.15, 0));
-    var roof = mesh(G.cone4, mat('#ff7a45'), 0, 3.05, 0); roof.scale.set((w / 2 + 0.3) * 1.414, 1.4, (d / 2 + 0.3) * 1.414); hut.add(roof);
-    hut.add(rbox(w + 0.3, 0.25, d + 0.3, '#ffffff', 0, 2.35, 0));
-    hut.add(rbox(1.2, 1.4, 0.1, '#1f4fa8', 0, 0.7, d / 2 + 0.01));
+    hut.add(rbox(w, 2.3, d, C.wall2, 0, 1.15, 0));
+    var roof = mesh(G.cone4, mat(C.roof2), 0, 3.05, 0); roof.scale.set((w / 2 + 0.3) * 1.414, 1.4, (d / 2 + 0.3) * 1.414); hut.add(roof); roofTrim(hut, C, w, d, 2.4, 1.4);
+    hut.add(rbox(w + 0.3, 0.25, d + 0.3, C.trim, 0, 2.35, 0));
+    hut.add(rbox(1.2, 1.4, 0.1, C.door2, 0, 0.7, d / 2 + 0.01));
     // a sign: a hammer
     var sign = new THREE.Group(); sign.position.set(0, 2.9, d / 2 + 0.3); hut.add(sign);
     sign.add(rbox(1.2, 0.8, 0.1, '#ffffff', 0, 0, 0));
@@ -468,17 +503,19 @@
     g.userData = { hammer: hammer, belt: conv.userData.tex, inPt: [sd.in[0] + 0.3, sd.in[1] - 1.25], outPt: [sd.out[0] - 0.1, sd.out[1] - 1.1] };
     return fold(g);
   }
-  function market(md) {
+  function market(md, theme) {
+    var C = themed(theme);
     var g = new THREE.Group(), b = md.body, cx = (b[0] + b[1]) / 2, cz = (b[2] + b[3]) / 2, w = b[1] - b[0], d = b[3] - b[2];
     var truck = new THREE.Group(); truck.position.set(cx, 0, cz); g.add(truck);
     // a food-truck style market: a yellow box truck facing the camera, its side open towards the camp
-    truck.add(rbox(w * 0.85, 2.3, d * 0.72, '#ffd23f', 0.1, 1.6, -d * 0.12));
-    truck.add(rbox(w * 0.85, 0.22, d * 0.74, '#ff9f1c', 0.1, 0.48, -d * 0.12));
-    var cab = rbox(w * 0.8, 1.7, d * 0.24, '#ff5a5f', 0.1, 1.25, d * 0.36); truck.add(cab);
+    truck.add(rbox(w * 0.85, 2.3, d * 0.72, C.van, 0.1, 1.6, -d * 0.12));
+    if (C.snow) truck.add(rbox(w * 0.87, 0.16, d * 0.74, C.snow, 0.1, 2.8, -d * 0.12));
+    truck.add(rbox(w * 0.85, 0.22, d * 0.74, C.vanTrim, 0.1, 0.48, -d * 0.12));
+    var cab = rbox(w * 0.8, 1.7, d * 0.24, C.cab, 0.1, 1.25, d * 0.36); truck.add(cab);
     truck.add(rbox(w * 0.7, 0.7, 0.05, '#bfe9ff', 0.1, 1.6, d * 0.48 + 0.01));
     [[-w * 0.35, d * 0.32], [w * 0.5, d * 0.32], [-w * 0.35, -d * 0.35], [w * 0.5, -d * 0.35]].forEach(function (q) { var wh = mesh(G.cyl, mat('#2b2d42'), q[0], 0.42, q[1]); wh.scale.set(0.42, 0.3, 0.42); wh.rotation.z = Math.PI / 2; truck.add(wh); });
     // striped awning over the counter (on the camp side, -x)
-    var aw = mesh(G.box, new THREE.MeshToonMaterial({ map: stripes('#ffffff', '#ff5a5f', 6), gradientMap: grad }), -w / 2 - 0.35, 2.85, -d * 0.12); aw.scale.set(1.0, 0.12, d * 0.72); aw.rotation.z = -0.35; truck.add(aw);
+    var aw = mesh(G.box, new THREE.MeshToonMaterial({ map: stripes('#ffffff', C.stripe, 6), gradientMap: grad }), -w / 2 - 0.35, 2.85, -d * 0.12); aw.scale.set(1.0, 0.12, d * 0.72); aw.rotation.z = -0.35; truck.add(aw);
     var counter = rbox(0.6, 0.9, d * 0.7, '#ffffff', -w / 2 - 0.1, 0.45, -d * 0.12); truck.add(counter);
     // the cash register where money piles up
     var reg = new THREE.Group(); reg.position.set(md.cash[0] + 1.1, 0, md.cash[1]); g.add(reg);
@@ -486,6 +523,98 @@
     reg.add(rbox(0.95, 0.08, 1.15, '#ffffff', 0, 0.92, 0));
     g.userData = { truck: truck, bed: [cx + 0.1, 2.6, cz - d * 0.12], reg: reg, regTop: [md.cash[0] + 1.1, 0.98, md.cash[1]] };
     return fold(g);
+  }
+
+  // the small buildings of the later ladders (data.js D.SHEDS), each w x d, standing on 0, 0
+  function greenhouse(w, d) {
+    var g = new THREE.Group(), glass = mat('#bff0ff', { emissive: '#123a44' });
+    g.add(rbox(w, 0.5, d, '#c98b4b', 0, 0.25, 0)); g.add(rbox(w - 0.16, 1.2, d - 0.16, '#bff0ff', 0, 1.1, 0));
+    var rf = mesh(G.cone4, glass, 0, 2.1, 0); rf.scale.set(w / 2 * 1.35, 0.9, d / 2 * 1.35); g.add(rf);
+    [-0.5, -0.17, 0.17, 0.5].forEach(function (k) { [-1, 1].forEach(function (s) { g.add(rbox(0.08, 1.3, 0.08, '#ffffff', k * (w - 0.1), 1.1, s * (d / 2 - 0.04))); }); });
+    g.add(rbox(w + 0.06, 0.09, d + 0.06, '#ffffff', 0, 1.72, 0));
+    [-0.9, 0, 0.9].forEach(function (x, i) { var p = mesh(G.cyl8, mat('#e0683c'), x, 0.16, d / 2 + 0.35); p.scale.set(0.2, 0.32, 0.2); g.add(p); var l = mesh(G.cone7, mat(['#5be36f', '#ff8fb4', '#ffd23f'][i]), x, 0.68, d / 2 + 0.35); l.scale.set(0.27, 0.75, 0.27); g.add(l); });
+    return fold(g);
+  }
+  function kiln(w, d) {
+    var g = new THREE.Group();
+    g.add(rbox(w, 1.6, d, '#c2593a', 0, 0.8, 0)); g.add(rbox(w + 0.16, 0.18, d + 0.16, '#8a3a26', 0, 1.62, 0));
+    [0.4, 0.8, 1.2].forEach(function (y) { g.add(rbox(w + 0.03, 0.05, d + 0.03, '#a84a30', 0, y, 0)); });
+    var dome = mesh(G.sph, mat('#c2593a'), -0.35, 1.65, 0); dome.scale.set(0.85, 0.6, 0.85); g.add(dome);
+    var ch = mesh(G.cyl, mat('#8a3a26'), 0.8, 2.3, -0.4); ch.scale.set(0.26, 1.5, 0.26); g.add(ch);
+    var mouth = mesh(G.box, basic('#ffb13b'), -0.35, 0.55, d / 2 + 0.02, false); mouth.scale.set(0.9, 0.7, 0.04); g.add(mouth);
+    var mi = mesh(G.box, basic('#fff0a0'), -0.35, 0.42, d / 2 + 0.045, false); mi.scale.set(0.5, 0.34, 0.04); g.add(mi);
+    for (var i = 0; i < 3; i++) g.add(rbox(0.7, 0.1, 0.3, '#f2c77e', 0.85, 0.08 + i * 0.12, d / 2 + 0.3));
+    g.userData = { top: [0.8, 3.1, -0.4] };
+    return fold(g);
+  }
+  function carving(w, d) {
+    var g = new THREE.Group();
+    g.add(rbox(w, 0.14, d * 0.6, '#c98b4b', 0, 0.85, 0.25)); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { g.add(rbox(0.14, 0.85, 0.14, '#8b5530', q[0] * (w / 2 - 0.12), 0.42, 0.25 + q[1] * (d * 0.3 - 0.1))); });
+    // a carved post with two faces, and a chair half finished on the bench
+    var tm = mesh(G.cyl8, mat('#a8653a'), 0, 1.5, -0.55); tm.scale.set(0.42, 3.0, 0.42); g.add(tm);
+    [[0.95, '#ff7a45'], [1.95, '#4fc3ff']].forEach(function (q) { g.add(rbox(0.86, 0.12, 0.5, q[1], 0, q[0] + 0.42, -0.5)); [-0.17, 0.17].forEach(function (x) { g.add(rbox(0.13, 0.13, 0.08, '#fff3d6', x, q[0] + 0.15, -0.13)); g.add(rbox(0.06, 0.07, 0.1, '#2a2230', x, q[0] + 0.15, -0.12)); }); g.add(rbox(0.36, 0.08, 0.08, '#5a2f16', 0, q[0] - 0.14, -0.13)); });
+    [-1, 1].forEach(function (s) { var wg = rbox(0.85, 0.3, 0.1, '#ffd23f', s * 0.72, 2.75, -0.55); wg.rotation.z = s * 0.35; g.add(wg); });
+    g.add(rbox(0.4, 0.06, 0.4, '#f2c77e', 0.6, 1.2, 0.3)); g.add(rbox(0.4, 0.35, 0.06, '#f2c77e', 0.6, 1.4, 0.12));
+    return fold(g);
+  }
+  // THE GREAT LODGE with n floors: log storeys on a stone foot, a balcony and lit windows on each, a steep roof with a
+  // flag. It grows a storey a floor up to TALL, and from then on trades a storey for a golden one, so it never leaves the screen.
+  var TALL = 8;
+  function lodge(w, d, n) {
+    var g = new THREE.Group(), y = 0.5, t = Math.min(n, TALL), gold = Math.max(0, n - TALL), i, H = 1.25;
+    g.add(rbox(w + 0.3, 0.5, d + 0.3, '#aab4c8', 0, 0.25, 0));
+    for (i = 0; i < t; i++) {
+      var k = 1 - i * 0.055, ww = w * k, dd = d * k, c = i < gold ? '#ffd23f' : i % 2 ? '#b9743a' : '#a8632e';
+      g.add(rbox(ww, H, dd, c, 0, y + H / 2, 0));
+      [0.3, 0.75].forEach(function (f) { g.add(rbox(ww + 0.05, 0.06, dd + 0.05, i < gold ? '#d9a21a' : '#7d4a22', 0, y + H * f, 0)); });
+      g.add(rbox(ww + 0.35, 0.12, dd + 0.45, '#fff3d6', 0, y + H, 0));
+      var nw = i ? 4 : 2;
+      for (var j = 0; j < nw; j++) { var wx = i ? (j - 1.5) * ww / 4.4 : (j ? 1 : -1) * ww * 0.32, win = mesh(G.box, basic('#ffe89a'), wx, y + H * 0.52, dd / 2 + 0.03, false); win.scale.set(0.5, 0.55, 0.05); g.add(win); }
+      y += H;
+    }
+    g.add(rbox(1.3, 1.0, 0.12, '#6b3e1f', 0, 1.0, d / 2 + 0.05)); g.add(rbox(1.5, 0.12, 0.6, '#aab4c8', 0, 0.42, d / 2 + 0.4));
+    var kk = 1 - (t - 1) * 0.055, rf = mesh(G.cone4, mat('#2f8f5b'), 0, y + 1.1, 0); rf.scale.set((w * kk / 2 + 0.45) * 1.414, 2.2, (d * kk / 2 + 0.45) * 1.414); g.add(rf);
+    g.add(rbox(0.07, 1.5, 0.07, '#ffffff', 0, y + 2.6, 0));
+    var flag = rbox(0.9, 0.5, 0.05, '#ff5d8f', 0.48, y + 3.05, 0); g.add(flag);
+    g.userData = { flag: flag, top: y + 3.4 };
+    return fold(g);
+  }
+
+  // ---------------------------------------------------------------- pets (looks.js): a small animal that trots after you
+  // o: { c, belly, ear: 'round' | 'point', tail: 'flat' | 'bushy' | 'curl' | 'stub', tip, size, long (legs), antlers, glow, teeth }
+  function pet(o) {
+    var g = new THREE.Group(), body = new THREE.Group(), gl = o.glow ? { emissive: o.glow } : null, c = mat(o.c, gl), b = mat(o.belly || '#fff3d6', gl), leg = o.long || 0.22; g.add(body);
+    var bd = mesh(G.sph, c, 0, leg + 0.24, 0); bd.scale.set(0.25, 0.24, 0.42); body.add(bd);
+    var ch = mesh(G.sph, b, 0, leg + 0.2, 0.17); ch.scale.set(0.19, 0.2, 0.26); body.add(ch);
+    var head = new THREE.Group(); head.position.set(0, leg + 0.52, 0.42); body.add(head);
+    var sk = mesh(G.sph, c, 0, 0, 0); sk.scale.set(0.24, 0.22, 0.22); head.add(sk);
+    var sn = mesh(G.sph, b, 0, -0.06, 0.18); sn.scale.set(0.12, 0.09, 0.13); head.add(sn);
+    var ns = mesh(G.sph, basic('#2a2230'), 0, -0.02, 0.31, false); ns.scale.set(0.045, 0.035, 0.03); head.add(ns);
+    [-1, 1].forEach(function (s) {
+      var e = mesh(G.sph, basic('#2a2230'), s * 0.1, 0.05, 0.185, false); e.scale.set(0.042, 0.055, 0.03); head.add(e);
+      var er = o.ear === 'point' ? mesh(G.cone7, c, s * 0.14, 0.24, 0) : mesh(G.sph, c, s * 0.17, 0.17, 0); er.scale.set(o.ear === 'point' ? 0.085 : 0.075, o.ear === 'point' ? 0.24 : 0.075, 0.06); head.add(er);
+      if (o.antlers) { var a1 = mesh(G.cyl8, mat(o.antlers, gl), s * 0.17, 0.36, -0.02); a1.scale.set(0.03, 0.4, 0.03); a1.rotation.z = s * -0.45; head.add(a1); [[0.24, 0.42, 0.9], [0.33, 0.56, -0.15], [0.17, 0.52, 0.35]].forEach(function (q) { var a2 = mesh(G.cyl8, mat(o.antlers, gl), s * q[0], q[1], 0.03); a2.scale.set(0.024, 0.24, 0.024); a2.rotation.z = s * -q[2]; head.add(a2); }); }
+    });
+    if (o.teeth) { var th = mesh(G.box, basic('#ffffff'), 0, -0.14, 0.27, false); th.scale.set(0.07, 0.07, 0.02); head.add(th); }
+    var tail = new THREE.Group(); tail.position.set(0, leg + 0.3, -0.38); body.add(tail);
+    var tl;
+    if (o.tail === 'flat') { tl = mesh(G.box, mat(o.tip || '#5a3a24'), 0, -0.04, -0.24); tl.scale.set(0.26, 0.06, 0.46); tail.add(tl); }
+    else if (o.tail === 'curl') { [[0.08, -0.12, 0.15], [0.3, -0.2, 0.18], [0.52, -0.13, 0.17], [0.62, 0.02, 0.12]].forEach(function (q) { tl = mesh(G.sph, c, 0, q[0], q[1]); tl.scale.setScalar(q[2]); tail.add(tl); }); }
+    else if (o.tail === 'stub') { tl = mesh(G.sph, b, 0, 0.05, -0.06); tl.scale.setScalar(0.1); tail.add(tl); }
+    else { tl = mesh(G.sph, c, 0, 0.06, -0.24); tl.scale.set(0.12, 0.12, 0.3); tail.add(tl); var tp = mesh(G.sph, mat(o.tip || '#ffffff', gl), 0, 0.1, -0.48); tp.scale.set(0.09, 0.09, 0.13); tail.add(tp); }
+    var legs = [[-0.13, 0.24], [0.13, 0.24], [-0.13, -0.24], [0.13, -0.24]].map(function (q) { var p = new THREE.Group(); p.position.set(q[0], leg + 0.1, q[1]); var l = mesh(G.cyl8, c, 0, -(leg + 0.1) / 2, 0); l.scale.set(0.06, leg + 0.1, 0.06); p.add(l); body.add(p); return p; });
+    g.scale.setScalar(o.size || 1);
+    g.userData = { body: body, head: head, tail: tail, legs: legs, ph: 0 };
+    return fold(g);
+  }
+  // moving: 0..1. It trots; standing still it sits back on its haunches and looks about.
+  function animPet(p, dt, moving, t) {
+    var u = p.userData; u.ph += dt * (4 + 12 * moving); var s = Math.sin(u.ph), a = 0.75 * moving;
+    u.legs.forEach(function (l, i) { l.rotation.x = (i === 0 || i === 3 ? s : -s) * a; });
+    u.body.position.y = Math.abs(Math.cos(u.ph)) * 0.07 * moving;
+    var sit = u.sit = (u.sit || 0) + ((moving < 0.08 ? 1 : 0) - (u.sit || 0)) * Math.min(1, dt * 5);
+    u.body.rotation.x = -0.3 * sit; u.head.rotation.x = 0.28 * sit; u.head.rotation.y = Math.sin(t * 0.8) * 0.4 * sit;
+    u.tail.rotation.y = Math.sin(t * (moving > 0.1 ? 9 : 3.4)) * 0.4;
   }
 
   // ---------------------------------------------------------------- ground marks: zones and pads
@@ -574,6 +703,7 @@
     lin: lin, mat: mat, basic: basic, mesh: mesh, G: G, grad: grad,
     fold: fold, refold: refold, person: person, animPerson: animPerson, posePerson: posePerson, counter: counter, forklift: forklift, coffeeStand: coffeeStand, bench: bench, tree: tree, TREE_LOOK: TREE_LOOK, item: item, ITEM: ITEM,
     sawmill: sawmill, workshop: workshop, market: market, zone: zone, padMesh: padMesh, iconTex: iconTex,
-    fence: fence, coin: coin, bills: bills, stone: stone, rbox: rbox
+    fence: fence, coin: coin, bills: bills, stone: stone, rbox: rbox,
+    greenhouse: greenhouse, kiln: kiln, carving: carving, lodge: lodge, pet: pet, animPet: animPet
   };
 })();
