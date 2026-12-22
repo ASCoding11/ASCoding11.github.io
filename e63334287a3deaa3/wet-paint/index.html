@@ -37,7 +37,8 @@ window.WP_PREVIEW = true;
   3. Shape language: round. A big ball for the body and a smaller one for the head, smoothed into one; furniture has
      soft, chunky proportions to match; the UI uses the same soft corners.
   4. Lighting: cel-shaded, three flat bands from one warm key light, with a dark ink line round every part. Walls and
-     floors are flat colour with painted-in shade where they meet.
+     floors are flat colour with painted-in shade where they meet. Pools of lamplight and window light are painted on
+     top. The view is from behind the player at head height, so every room has four walls and a ceiling.
   5. Realism: stylized.
   6. Type: DM Serif Display for names and titles, like a museum label; DM Sans for everything else.
 -->
@@ -53,13 +54,13 @@ window.WP_PREVIEW = true;
 <link rel="stylesheet" href="wp.css">
 </head>
 <body class="museum">
-<canvas id="gl" aria-label="The museum, seen from above"></canvas>
+<canvas id="gl" aria-label="The museum"></canvas>
 <header id="hud">
   <div id="plate" data-noi18n><span id="plateNo"></span><b id="roomName"></b></div>
   <button type="button" id="mini" aria-label="Open the map" data-no-ad-refresh><canvas id="miniC"></canvas><span>Map</span></button>
 </header>
 <div id="label" data-noi18n role="status"><b id="lblTitle"></b><span id="lblBy"></span></div>
-<p id="hint"><span class="k">WASD or the arrow keys to walk. Hold Shift to run. M opens the map.</span><span class="t">Drag anywhere to walk. Push further to run.</span></p>
+<p id="hint"><span class="k">Click, then move the mouse to look around. WASD to walk, Shift to run, M for the map.</span><span class="t">Left thumb walks: push further to run. Right thumb looks around.</span></p>
 <div id="touch" aria-hidden="true"><div id="stick"><i id="nub"></i></div></div>
 
 <section id="mapview" hidden role="dialog" aria-modal="true" aria-label="Map of the museum">
