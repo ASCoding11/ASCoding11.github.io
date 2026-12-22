@@ -4,7 +4,7 @@
  *   paint    the colour of the runs on your own fakes, on the picture, the wall and the floor. Never on the computer
  *            thieves': there you are the one looking for a run, and a brighter one would help you
  *   getaway  what goes off round you for the second and a half after you get out
- *   card     the paper the shopping list and the result are printed on
+ *   card     the paper the start card and the result are printed on
  * LOOKS ONLY. None of them changes a speed, a distance, a time or what anyone can see: guards never look at a colour
  * (js/heist.js), and a run keeps its shape, its place and its moment. There is no look for the player on purpose: they
  * hide among their doubles, so one would make them easier or harder to find.
@@ -49,7 +49,7 @@
   EARNED.forEach(function (e) { e.id = 'wp-' + e.slot + '-' + e.key; e.earned = true; });
   EARNED[4].goal = M.job.fit.length;                                  // the real number of pictures, whatever the museum holds
   var SLOTS = [['guard', 'Guard outfits', 'What every guard in the museum wears, and you when you play as one.'], ['paint', 'Paint runs', 'The colour your fakes run in. They run just as soon, and are noticed just as easily.'],
-    ['getaway', 'Getaways', 'What goes off when you get out of the museum.'], ['card', 'Job cards', 'The paper your shopping list is printed on.']];
+    ['getaway', 'Getaways', 'What goes off when you get out of the museum.'], ['card', 'Cards', 'The paper your start card is printed on.']];
   var ITEMS = C.catalogItems(GAME).map(function (it) { return { slot: it.slot, key: it.id.slice(('wp-' + it.slot + '-').length), id: it.id, name: it.name, rarity: it.rarity, c1: it.c1, c2: it.c2, shop: it }; }).concat(EARNED), BY = {};
   ITEMS.forEach(function (it) { BY[it.id] = it; });
 
@@ -169,7 +169,7 @@
   var canvas0 = null;
   function drawPaint(cv, key) {
     var g = coat(cv), W = cv.width, H = cv.height, s = H * 0.56, x0 = (W - s * 1.25) / 2, y0 = H * 0.09, w = s * 1.25, r = ART.rng(5), i, runs = [], p, id, d; g.fillStyle = '#ddd2bd'; g.fillRect(0, 0, W, H);
-    if (!canvas0) { id = M.job.fit[0].id; d = ART.WORKS[id]; canvas0 = el('canvas'); canvas0.width = 250; canvas0.height = 200; ART.PAINT[d.k](canvas0.getContext('2d'), 250, 200, ART.rng(d.s), d.o || {}); }
+    if (!canvas0) { id = 'sunflowers'; canvas0 = el('canvas'); canvas0.width = 250; canvas0.height = 200; ART.draw(id, canvas0.getContext('2d'), 250, 200); if (!ART.loaded(id)) { ART.when(id, function () { canvas0 = null; if (cv.isConnected) drawPaint(cv, key); }); } }
     p = canvas0.getContext('2d'); for (i = 0; i < 11; i++) { var q = { x: (i + 0.2 + r() * 0.6) / 11, y: 0.25 + r() * 0.5, w: 0.013 + r() * 0.016, len: 0.45 + r() * 0.6 }, c = p.getImageData(Math.floor(q.x * 250), Math.floor(q.y * 200), 1, 1).data; q.col = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; runs.push(q); }
     if (key) dip(runs, key); g.fillStyle = '#231b24'; g.fillRect(x0 - s * 0.07, y0 - s * 0.07, w + s * 0.14, s * 1.14); g.fillStyle = '#c39a45'; g.fillRect(x0 - s * 0.05, y0 - s * 0.05, w + s * 0.1, s * 1.1); g.drawImage(canvas0, x0, y0, w, s);
     runs.forEach(function (q) { var x = x0 + q.x * w, rw = q.w * w * 1.2, a = y0 + q.y * s, b = Math.min(H * 0.97, a + q.len * s * 1.15); g.strokeStyle = g.fillStyle = q.ink || q.col; g.lineCap = 'round'; g.lineWidth = rw * 2; g.beginPath(); g.moveTo(x, a); g.lineTo(x, b); g.stroke(); dot(g, x, b, rw * 1.5); g.globalAlpha = 0.35; g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, rw * 0.35); g.beginPath(); g.moveTo(x - rw * 0.4, a + rw); g.lineTo(x - rw * 0.4, b); g.stroke(); g.globalAlpha = 1; });
@@ -197,7 +197,7 @@
     R.setScissorTest(false); R.setViewport(0, 0, M.view.w, M.view.h); studio.remove(f.root); f.dispose(); if (![{ fig: M.me }].concat(M.crowd.people).some(function (p) { return p.fig && p.fig.def.id === def.id; })) WP.Figure.forget(def.id); M.render(); return (shots[wearId] = c);
   }
   function drawGuard(cv, id) { var g = coat(cv), s = shoot(id), k = Math.min(cv.width / s.width, cv.height / s.height); g.fillStyle = '#ddd2bd'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(s, (cv.width - s.width * k) / 2, (cv.height - s.height * k) / 2, s.width * k, s.height * k); }
-  function miniCard(key) { var c = el('div', 'paper lkMini' + (key ? ' lk-' + key : '')), i, row; c.appendChild(el('b', '', t('Today\u2019s shopping list'))); c.appendChild(el('span', '', t('Get out'))); row = el('div'); for (i = 0; i < 3; i++) row.appendChild(el('i')); c.appendChild(row); c.appendChild(el('u', '', t('Start the job'))); return c; }
+  function miniCard(key) { var c = el('div', 'paper lkMini' + (key ? ' lk-' + key : '')), i, row; c.appendChild(el('b', '', t('Steal these 3 paintings'))); c.appendChild(el('span', '', t('Get out'))); row = el('div'); for (i = 0; i < 3; i++) row.appendChild(el('i')); c.appendChild(row); c.appendChild(el('u', '', t('Play'))); return c; }
 
   // ==================================================================== the locker on the screen
   L.add({
@@ -205,7 +205,7 @@
     'Looks only. Nothing here makes you faster or harder to spot.': 'Solo cambia el aspecto. Nada de esto te hace m\u00e1s r\u00e1pido ni m\u00e1s dif\u00edcil de ver.',
     'Guard outfits': 'Ropa de guardias', 'Paint runs': 'Chorreones', 'Getaways': 'Escapes', 'Job cards': 'Listas',
     'What every guard in the museum wears, and you when you play as one.': 'Lo que llevan todos los guardias del museo, y t\u00fa cuando juegas de guardia.', 'The colour your fakes run in. They run just as soon, and are noticed just as easily.': 'El color con que chorrean tus copias. Chorrean igual de pronto y se notan igual.',
-    'What goes off when you get out of the museum.': 'Lo que estalla cuando sales del museo.', 'The paper your shopping list is printed on.': 'El papel de tu lista de compras.',
+    'What goes off when you get out of the museum.': 'Lo que estalla cuando sales del museo.', 'The paper your start card is printed on.': 'El papel de tu tarjeta de inicio.', 'Cards': 'Tarjetas',
     'common': 'com\u00fan', 'uncommon': 'poco com\u00fan', 'rare': 'raro', 'epic': '\u00e9pico', 'legendary': 'legendario', 'to earn': 'por ganar', 'earned': 'ganado', 'on': 'puesto',
     'Wear it': 'Usar', 'Take it off': 'Quitar', 'You are wearing this.': 'Lo llevas puesto.', 'Yours.': 'Es tuyo.', 'Buy for {n} emeralds': 'Comprar por {n} esmeraldas', 'Costs {n} emeralds once the shop is open.': 'Costar\u00e1 {n} esmeraldas cuando abra la tienda.', '{n} emeralds': '{n} esmeraldas',
     'Spend {n} emeralds on {name}?': '\u00bfGastar {n} esmeraldas en {name}?', 'Buy it': 'Comprar', 'Not now': 'Ahora no', 'You have {n} emeralds.': 'Tienes {n} esmeraldas.', 'Not on sale yet.': 'Todav\u00eda no est\u00e1 a la venta.', 'You have {n} emeralds, so not enough yet.': 'Tienes {n} esmeraldas; a\u00fan no alcanzan.',

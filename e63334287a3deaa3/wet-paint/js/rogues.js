@@ -74,12 +74,12 @@
       if (t.plan === 'out') { w = t.carry; w.step = 4; t.carry = null; t.w = null; p.tube = t.tube; t.roams = 1; k.gone(w); if (job.state === 'on') plan(t); return; }
       if (t.plan === 'sketch') {
         ok = t.dare > 30 || !(eyed(t, EYES) && away(p) < 8); if (!p.pad) { p.ctl.anim = 'admire'; if (t.wait > 1 && ok) { p.pad = true; t.left = SKETCH * quick; } else if (t.wait > 9) { t.dare += 9; t.roams = 1; plan(t); } return; }
-        p.ctl.anim = 'sketch'; if (eyed(t, CLOSE)) { t.dare += 4; t.roams = 1; plan(t); return; } t.left -= dt; if (t.left < SKETCH * quick - 1.2) tip(t, 'sketch'); if (t.left <= 0) { w.step = 1; k.copyOf(w); t.paint = 0; t.roams = Math.random() < 0.5 ? 1 : 0; plan(t); } return;
+        p.ctl.anim = 'sketch'; if (eyed(t, CLOSE)) { t.dare += 4; t.roams = 1; plan(t); return; } t.left -= dt; if (t.left < SKETCH * quick - 1.2) tip(t, 'sketch'); if (t.left <= 0 && WP.ART.loaded(w.id)) { w.step = 1; k.copyOf(w); t.paint = 0; t.roams = Math.random() < 0.5 ? 1 : 0; plan(t); } return;
       }
       if (t.plan === 'paint') {
         if (!p.easel) { if (t.wait > 0.8) { if (eyed(t, EYES)) { t.roams = 1; plan(t); return; } p.easel = true; } return; }
         p.ctl.anim = 'kneel'; if (eyed(t, 8)) { t.seen += dt; if (t.seen > 0.5) { t.seen = 0; if (away(p) < 5) flee(t); else { t.roams = 1; plan(t); } return; } } else t.seen = 0;
-        t.paint += dt; if (t.paint > 5) tip(t, 'paint'); if (t.paint > PAINT * quick) { WP.easel.auto(w.copy, rnd(0.7, 0.98), rnd(0.02, 0.16)); w.step = 2; t.roams = Math.random() < 0.5 ? 1 : 0; t.dare = 0; plan(t); } return;
+        t.paint += dt; if (t.paint > 5) tip(t, 'paint'); if (t.paint > PAINT * quick) { WP.easel.auto(w.copy, rnd(0.84, 0.99), rnd(0.02, 0.12)); w.step = 2; t.roams = Math.random() < 0.5 ? 1 : 0; t.dare = 0; plan(t); } return;
       }
       if (t.plan === 'swap') {
         if (!(w.prog > 0)) {
