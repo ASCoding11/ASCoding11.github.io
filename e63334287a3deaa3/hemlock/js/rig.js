@@ -2514,7 +2514,7 @@
       if (d2 > 150 * 150) continue;
       if (a.ppos) _off.subVectors(a.pos, a.ppos).multiplyScalar(k); else _off.set(0, 0, 0);
       if (_off.lengthSq() > 1) _off.set(0, 0, 0);
-      Fa.draw(a, _scene, d2 < fd, HK.World.shadows && d2 < 55 * 55, _off, a.flashK);
+      Fa.draw(a, _scene, d2 < fd, HK.World.shadows && d2 < 55 * 55, _off, a.flashK, d2 < HK.Fur.coatDist * HK.Fur.coatDist);
     }
     _off.set(0, 0, 0);
     // a stampede's herd (arena.js): not animals of the simulation, but posed and drawn the same way

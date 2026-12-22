@@ -13,13 +13,13 @@
  *   play       earned looks unlock exactly when they say; the winner's move stops when they move
  *   wire       the look's line with what is worn at its end: there and back, an old one, junk, and read by a page from before
  *   room       two players and an onlooker in one room (?net=local); a database that turns the line down
- *   same       with the Locker off: what is sent and every pixel drawn are those of the game before it (from git, BEFORE)
+ *   same       with the Locker off: what is sent and every pixel drawn are those of the same game without its scripts
  *   cost       twelve dressed players against twelve plain ones, on Fast: draw calls and triangles
  */
 'use strict';
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), git = require('child_process').execFileSync;
 const BASE = process.env.BASE || 'http://localhost:' + (process.env.PORT || 8962), GAME = BASE + '/e63334287a3deaa3/hemlock/', DIR = path.join(__dirname, '..') + '/', SHOTS = process.env.SHOTS || '';
-const BEFORE = 'd4c48f62';          // (the last commit of the game without the Locker)
+const BEFORE = 'd4c48f62';          // (the last commit of the game without the Locker, for `wire`)
 let passed = 0, failed = 0;
 const ok = (v, what) => { if (v) passed++; else { failed++; console.log('  FAILED  ' + what); } };
 const errors = [];
@@ -37,10 +37,12 @@ async function context(o) {
     if (was.split(a).length !== 2) throw new Error('net.js: the place for the refusing database has moved');
     r.fulfill({ contentType: 'text/javascript', body: was.replace(a, () => "    async join(room, node, cb) {\n      (window.__joins = window.__joins || []).push(node.lk || ''); if ((" + o.refuse + ")(node)) throw new Error('The database refused the room (test).');\n      this.cb = cb;") });
   });
-  // (the game as it was before the Locker)
-  if (o.before) await c.route(u => /\/hemlock\/(index\.html|js\/\w+\.js)?$/.test(u.pathname), r => {
-    const f = new URL(r.request().url()).pathname.split('/hemlock/')[1] || 'index.html';
-    r.fulfill({ contentType: /js$/.test(f) ? 'text/javascript' : 'text/html', body: old(f) });
+  // (today's game without the Locker: its two scripts left out of the page. Not the files from before it, or every later
+  // change to how the forest or the animals look would fail this)
+  if (o.before) await c.route(u => /\/hemlock\/(index\.html)?$/.test(u.pathname), r => {
+    const was = fs.readFileSync(DIR + 'index.html', 'utf8'), now = was.replace(/<script src="(\/e63334287a3deaa3\/lockerkit|locker)\.js"><\/script>\n?/g, '');
+    if (was.split('<script').length - now.split('<script').length !== 2) throw new Error('index.html: the Locker\'s two scripts have moved');
+    r.fulfill({ contentType: 'text/html', body: now });
   });
   if (o.live) await c.route('**/shop/catalog/hemlock.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(DIR + '../shop/catalog/hemlock.js', 'utf8').replace("game: 'hemlock',", "game: 'hemlock', live: true,") }));
   if (o.init) await c.addInitScript(o.init);
@@ -418,7 +420,7 @@ PART.room = async () => {
 };
 // ------------------------------------------------------------------------------------------------------------- same
 PART.same = async () => {
-  // the same match, clock and dice on the game before the Locker and on this one with it off: every pixel, and what is sent
+  // the same match, clock and dice on the game without the Locker and on this one with it off: every pixel, and what is sent
   const res = [];
   for (const before of [true, false]) {
     const c = await context({ before, ctx: { viewport: { width: 480, height: 320 } }, init: "localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: 'Ada', quality: 'low', look: { s: 77, h: 1, c: 2, k: 3, b: 0, o: 1, f: 2, y: 1, e: 1, m: 1, w: 2, n: 1 } }));" + (before ? '' : "localStorage.setItem('hemlock:locker', JSON.stringify({v:1,w:'o12p6b5v5',e:['o63'],c:{},n:[]}));") }), p = await open(c, '&bots=11&seed=11&net=local');
@@ -437,7 +439,7 @@ PART.same = async () => {
       delete out.sent.ts; delete out.sent.j; return out;
     }, before)); await c.close();
   }
-  const [a, b] = res; ok(!a.locker && b.locker && b.off, 'the old game and the new one, the Locker off'); ok(a.up > 0.9 && b.up === a.up, 'the winner’s move ' + a.up + ' ' + b.up);
+  const [a, b] = res; ok(!a.locker && b.locker && b.off, 'the game without the Locker, and with it off'); ok(a.up > 0.9 && b.up === a.up, 'the winner’s move ' + a.up + ' ' + b.up);
   ok(new Set(a.shots).size > 30, 'the pictures are of different things (' + new Set(a.shots).size + ')'); const n = a.shots.filter((s, i) => s !== b.shots[i]).length; ok(!n, n + ' of ' + a.shots.length + ' pictures differ');
   ok(JSON.stringify(a.sent) === JSON.stringify(b.sent) && b.sent.lk === '77,1,2,3,0,1,2,1,1,1,2,1', 'sent before ' + JSON.stringify(a.sent) + ', now ' + JSON.stringify(b.sent)); console.log('  ' + a.shots.length + ' pictures, ' + n + ' differ; sent: ' + JSON.stringify(b.sent));
 };
