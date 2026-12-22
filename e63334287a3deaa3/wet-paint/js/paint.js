@@ -36,7 +36,7 @@
   L.add({
     'Your copy': 'Tu copia', 'Likeness': 'Parecido', 'Fold it away': 'Guardar', 'The original': 'El original', 'Keep painting': 'Sigue pintando',
     'It will hold for about {n} s.': 'Aguantará unos {n} s.', 'Some colours are still missing.': 'Todavía faltan colores.', 'Tap a shape to fill it, or drag to paint by hand.': 'Toca una forma para rellenarla, o arrastra para pintar a mano.', 'Done': 'Lista',
-    'Big brush': 'Pincel grande', 'Medium brush': 'Pincel mediano', 'Small brush': 'Pincel pequeño', 'Colour {n}': 'Color {n}', 'The easel': 'El caballete'
+    'Big brush': 'Pincel grande', 'Medium brush': 'Pincel mediano', 'Small brush': 'Pincel pequeño', 'Colour in your copy, out of sight': 'Colorea tu copia sin que te vean', 'Colour {n}': 'Color {n}', 'The easel': 'El caballete'
   });
 
   // ------------------------------------------------------------------ the sketch
