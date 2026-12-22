@@ -129,7 +129,7 @@
 
   // ---- 6. Shopping List
   SW.missions.register({
-    id: 'shopping-list', no: 6, title: 'Shopping List', giver: 'Odell', start: 'garage', requires: 'slow-tail', reward: 600,
+    id: 'shopping-list', no: 6, title: 'Shopping List', giver: 'Odell', start: 'garage', requires: 'slow-tail', reward: 600, hot: true,
     brief: 'Three cars, three streets, one buyer who is always early. Bring them here one at a time. The clock is running.',
     setup(ctx) {
       const s = ctx.state, g = C.places.garage, want = [['hatch', 'carA', 60, 380], ['pickup', 'carB', 380, 560], ['coupe', 'carD', 330, 420]], used = [];
@@ -160,7 +160,7 @@
   // ---- 7. Keep It Running
   const EXCH = kerb(4, 4, 0.5), PIER = C.places.pier;
   SW.missions.register({
-    id: 'keep-it-running', no: 7, title: 'Keep It Running', giver: 'Nell', start: 'diner', requires: 'wedding-cake', reward: 650,
+    id: 'keep-it-running', no: 7, title: 'Keep It Running', giver: 'Nell', start: 'diner', requires: 'wedding-cake', reward: 650, hot: true,
     brief: 'My cousin Dov is collecting an old debt in Midtown. He goes in polite and comes out running. Take my blue Skimmer, and keep the engine on.',
     setup(ctx) {
       const s = ctx.state, p = spotNear(250, 235); s.spot = p; s.told = false; s.boarded = false; s.clean = false;

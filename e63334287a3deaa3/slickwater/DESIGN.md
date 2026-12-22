@@ -253,6 +253,16 @@ the units (`vmax`), shortens their sight (`see`) and makes them corner wider (`c
 Noticed *before* the thing is taken: the job fails and can be tried again at once. Noticed *after*: the Patrol is
 called (heat 1) and the "unseen" bonus is gone, but the job goes on.
 
+**Hot runs.** A finished job marked `hot: true` can be played again *hot* from the Jobs list (`SW.mission.replay(id, true)`,
+`SW.mission.hot`, `canHot(def)`, `best(def, hot)`): heat 2 (`TUNING.mission.hotLevel`) from the first second, without the
+first-chase rules, for the full pay and bonus. Shaking the Patrol off early is fair play and the run stays hot; being caught
+fails it. Its best time is `SW.save.missions[id].hot` (seconds, there only once a hot run is finished; anything but a number
+above 0 is read as none); `best` stays the ordinary one. Hot: 1, 6 and 7. Not hot, tried with `hot: true` and a scripted
+driver: *Lunch Rush* (its clocks run on through the chase, unlike Shopping List's, and it is done in the slow free Pip: 1 go in 40, two
+of its three lunches cold), *Wedding Cake* (heat 2 rams, and the cake is ruined in under a minute), *Slow Tail* (nobody can hang back behind
+Fenn and run from the Patrol at once), *The Golden Gull* and *Evidence* (hiding from a guard means standing still on foot,
+which is how the Patrol catches people). A new job says which it is in this list.
+
 **Car orders** (`car-order`, repeatable, needs 1): Odell names a type; any car of that type will do, taken any way.
 Pay is `min(600, 150 + 40 x orders done)` times the car's condition (half at worst), plus a quarter if it is quick.
 The marked car stays marked until it is out of reach; parked ones are preferred.
