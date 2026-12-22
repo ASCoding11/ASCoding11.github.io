@@ -53,7 +53,7 @@ window.Runner = function (THREE, D) {
     for (let i = 0; i < rows; i++) for (let j = 0; j < nu; j++) { const q = i * nu + j, r = i * nu + (j + 1) % nu; if (i === rows - 1) idx.push(q, r, top); else idx.push(q, r, r + nu, q, r + nu, q + nu); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
   }
-  function hairOf(style, col, add) {
+  function hairOf(style, col, add, flat) { // flat: pressed down under a hat
     const strand = (x, y, z) => MK.mix(col, MK.mix(col, '#ffffff', 0.28), 0.5 * smooth(1.8, 2.06, y) + 0.14 * Math.sin(Math.atan2(x, z) * 22 + y * 9));
     // where the hair ends: a height for every way round (front hairline high, sides down to the ears, back to the neck)
     const line = { swept: [0.62, 0.05, -0.62], curls: [0.6, 0.12, -0.45], pony: [0.66, 0.08, -0.5], crop: [0.66, 0.26, -0.3], puffs: [0.68, 0.16, -0.5], bob: [0.55, -0.62, -0.75], spikes: [0.62, 0.16, -0.5], bun: [0.66, 0.08, -0.5] }[style] || [0.6, 0.1, -0.5];
@@ -64,10 +64,11 @@ window.Runner = function (THREE, D) {
       if (style === 'swept') k += 0.075 * t * smooth(-0.6, 0.9, d[0] * 0.7 + d[2] * 0.7) * smooth(0.2, 0.8, d[1]);
       if (style === 'curls') k += 0.05 * t * Math.sin(d[0] * 15) * Math.sin(d[1] * 14 + 1) * Math.sin(d[2] * 15 + 2) * 1.5;
       if (style === 'bob') k += 0.05 * t * smooth(0.2, -0.5, d[1]);
-      const p = headAt(d, k); if (p[1] > 2.045) p[1] = 2.045 + (p[1] - 2.045) * 0.35; return p;
+      const p = headAt(d, k); if (flat && p[1] > 1.86) return headAt(d, Math.min(k, 1.012)); if (p[1] > 2.045) p[1] = 2.045 + (p[1] - 2.045) * 0.35; return p;
     }), strand, { r: 0.62 }), 'head');
     const lump = (x, y, z, r, ry, rz) => add(MK.paint(MK.at(MK.ball(r, ry || r, rz || r, sg(12)), x, y, z), strand, { r: 0.65 }), 'head');
     if (style === 'pony') { lump(0, 1.86, -0.3, 0.07); add(MK.paint(MK.at(MK.ball(0.062, 0.028, 0.05, 8), 0, 1.865, -0.3, 0.7), TEAM, { r: 0.7 }), 'head'); add(MK.paint(MK.tube([[0, 1.86, -0.32], [0, 1.83, -0.43], [0, 1.68, -0.47], [0.02, 1.52, -0.42]], [0.055, 0.085, 0.075, 0.018], sg(10)), strand, { r: 0.62 }), 'head'); }
+    if (flat && style !== 'pony') return;
     if (style === 'bun') { lump(0, 1.98, -0.2, 0.105, 0.095); add(MK.paint(MK.at(MK.ball(0.085, 0.03, 0.085, 10), 0, 1.915, -0.175, -0.5), TEAM, { r: 0.7 }), 'head'); }
     if (style === 'puffs') for (const s of [-1, 1]) { lump(s * 0.27, 1.95, -0.05, 0.115, 0.11); add(MK.paint(MK.at(MK.ball(0.055, 0.055, 0.055, 8), s * 0.215, 1.905, -0.045), TEAM, { r: 0.7 }), 'head'); }
     if (style === 'spikes') for (let i = 0; i < 9; i++) { const a = -0.95 + i % 3 * 0.95, h = [0.72, 1.05, 1.3][i / 3 | 0], p = headAt(dirOf(a + (i > 5 ? 0.4 : 0), h), 1.0), q = headAt(dirOf(a * 1.05 + 0.12, h + 0.04), 1.24); q[1] = Math.min(q[1], 2.1); add(MK.paint(MK.tube([p, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + 0.012, (p[2] + q[2]) / 2], q], [0.075, 0.055, 0.008], 6), strand, { r: 0.6 }), 'head'); }
@@ -238,11 +239,11 @@ window.Runner = function (THREE, D) {
   }
 
   const geos = new Map();
-  function geoFor(i, far) {
-    const key = i + (far || low ? 'f' : ''); let G = geos.get(key); if (G) return G;
+  function geoFor(i, far, flat) {
+    const key = i + (far || low ? 'f' : '') + (flat ? 'h' : ''); let G = geos.get(key); if (G) return G;
     lite = !!(far || low); const P = PEOPLE[i], L = [], add = (g, bone, last) => { if (last) last(g); L.push(MK.bind(g, typeof bone === 'string' ? BI[bone] : bone)); };
     add(MK.paint(MK.loft([{ y: 1.36, w: 0.1, f: 0.1 }, { y: 1.42, w: 0.095, f: 0.095 }, { y: 1.52, w: 0.1, f: 0.1 }], { seg: sg(12), sub: 2 }), MK.mix(P.skin, '#5a2418', 0.22), { r: 0.65 }), 'head');
-    faceOf(P, add, kit === 'courier'); if (kit !== 'courier') hairOf(P.style, P.hair, add);
+    faceOf(P, add, kit === 'courier'); if (kit !== 'courier') hairOf(P.style, P.hair, add, flat);
     KITS[kit](P, add);
     // soft shade where parts meet: under the chin and arms, between the legs, under the hem
     const balls = [[0, 1.6, 0, 0.17], [0.3, 1.13, 0, 0.09], [-0.3, 1.13, 0, 0.09], [0.4, 1.0, 0, 0.08], [-0.4, 1.0, 0, 0.08], [0.16, 0.45, 0, 0.085], [-0.16, 0.45, 0, 0.085]];
@@ -270,11 +271,11 @@ window.Runner = function (THREE, D) {
   }
   // what shows of the person round an outfit: a neck, and when it leaves the face bare, ears and a nose, and hair if nothing is on it
   const bitCache = new Map();
-  function bits(color, face, hair) {
-    const key = personOf(color) + (face ? 'f' : '') + (hair ? 'h' : ''); let G = bitCache.get(key); if (G) return G; const P = PEOPLE[personOf(color)], L = [], add = (g, bone) => L.push(MK.bind(g, BI[bone]));
+  function bits(color, face, hair, flat) {
+    const key = personOf(color) + (face ? 'f' : '') + (hair ? 'h' : '') + (flat ? 'f' : ''); let G = bitCache.get(key); if (G) return G; const P = PEOPLE[personOf(color)], L = [], add = (g, bone) => L.push(MK.bind(g, BI[bone]));
     lite = low; add(MK.paint(MK.loft([{ y: 1.34, w: 0.1, f: 0.1 }, { y: 1.42, w: 0.095, f: 0.095 }, { y: 1.52, w: 0.1, f: 0.1 }], { seg: sg(12), sub: 2 }), MK.mix(P.skin, '#5a2418', 0.22)), 'head');
     if (face) { for (const s of [-1, 1]) { const e = headAt(dirOf(s * 1.57, -0.06), 1.01); add(MK.paint(MK.at(MK.ball(0.035, 0.058, 0.045, 8), e[0] + s * 0.012, e[1], e[2] - 0.01, 0, s * 0.35), P.skin), 'head'); } const n = headAt(dirOf(0, -0.2), 1.01); add(MK.paint(MK.at(MK.ball(0.028, 0.022, 0.026, 8), n[0], n[1], n[2] + 0.004), MK.mix(P.skin, '#e0503f', 0.16)), 'head'); }
-    if (hair) hairOf(P.style, P.hair, add);
+    if (hair) hairOf(P.style, P.hair, add, flat);
     G = team(MK.join(L)); bitCache.set(key, G); return G;
   }
   const fitBones = (part, p, head) => { const n = part.slice(-1); if (head) return [BI.head, 1]; if (part === 'body') return bodyW(p[0], p[1]); if (part.startsWith('arm')) { if (p[1] < 0.8) return [BI['ha' + n], smooth(0.82, 0.76, p[1]), BI['el' + n], 1 - smooth(0.82, 0.76, p[1])]; return armW(n)(p[0], p[1]); } if (p[1] < 0.18) return [BI['ft' + n], smooth(0.18, 0.12, p[1]), BI['kn' + n], 1 - smooth(0.18, 0.12, p[1])]; return legW(n)(p[0], p[1]); };
@@ -305,15 +306,16 @@ window.Runner = function (THREE, D) {
     const mat = material(o.ghost), mesh = new THREE.SkinnedMesh(geoFor(personOf(color)), mat); mesh.castShadow = !o.ghost; mesh.receiveShadow = !!o.receive;
     // bound as if the figure stood at the origin facing +z
     const keep = g.rotation.y; g.rotation.y = 0; g.add(mesh); g.updateMatrixWorld(true); mesh.bind(new THREE.Skeleton(bones), new THREE.Matrix4()); g.rotation.y = keep;
-    const P = {}; let who = personOf(color), far = false, t = Math.random() * 9, blink = 1 + Math.random() * 3, look = 0, lookAt = 0, last = 0, land = 0;
+    const P = {}; let who = personOf(color), far = false, flat = false, t = Math.random() * 9, blink = 1 + Math.random() * 3, look = 0, lookAt = 0, last = 0, land = 0;
     const f = {
       g, B, mesh, mat, tris: mesh.geometry.index.count / 3,
       setColor(c) {
-        const u = mat.userData.u, pink = /^#ff3d7f$/i.test(c); u.uTeam.value.set(c); u.uGlow.value.set(pink ? '#c6ff3d' : '#fff36b'); u.uScarf.value.set(pink ? '#c6ff3d' : '#ff3d7f'); who = personOf(c); mesh.geometry = geoFor(who, far);
+        const u = mat.userData.u, pink = /^#ff3d7f$/i.test(c); u.uTeam.value.set(c); u.uGlow.value.set(pink ? '#c6ff3d' : '#fff36b'); u.uScarf.value.set(pink ? '#c6ff3d' : '#ff3d7f'); who = personOf(c); mesh.geometry = geoFor(who, far, flat);
       },
       setOpacity(v) { mat.opacity = v; },
       // how far the camera is: a lighter version of the same figure beyond 15 (back again under 13)
-      away(d) { const q = d > (far ? 13 : 15); if (q !== far) { far = q; mesh.geometry = geoFor(who, far); } },
+      away(d) { const q = d > (far ? 13 : 15); if (q !== far) { far = q; mesh.geometry = geoFor(who, far, flat); } },
+      hat(on) { if (on !== flat) { flat = on; mesh.geometry = geoFor(who, far, flat); } }, // presses the hair down; the page hangs the hat itself on B.head
       // an outfit made for this figure with fit(): drawn in place of the figure's own clothes and face
       wear(G, M, layer) { f.bare(); const w = f.worn = new THREE.SkinnedMesh(G, M); w.castShadow = mesh.castShadow; w.receiveShadow = mesh.receiveShadow; w.bind(mesh.skeleton, new THREE.Matrix4()); if (layer != null) w.layers.set(layer); g.add(w); mesh.visible = false; },
       bare() { if (f.worn) { g.remove(f.worn); f.worn = null; } mesh.visible = true; },
