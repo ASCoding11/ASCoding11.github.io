@@ -79,7 +79,10 @@
       { aiAim: 1.05, dmgTaken: 1.45, aiTurn: 0.85, onYou: 3, hitYou: 1, hitWing: 0.8, aaAim: 1.1, assist: 0.6 }
     ],
     cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7 },  // m behind, m above, degrees, degrees at top speed, 1/s
-    autoland: { range: 9000, clear: 2200, speed: 52, cut: 900 },   // m, m (no enemy planes nearer), m/s on finals, m from touchdown where the picture comes back
+    autoland: { range: 9000, clear: 2200, speed: 52, cut: 900, again: 550 },   // m, m (no enemy planes nearer), m/s on finals, m from touchdown where the picture comes back (and after the first one of a mission)
+    // the way back out after rearming on a strike mission (flight.js, wayBack): m short of the target, m from any enemy aircraft, m from heavy guns; and the height
+    // and speed (the jet's too) you would have there after launching from the deck: higher and faster, the ships' guns hurt you more
+    rejoin: { from: 4500, clear: 2500, flak: 4300, alt: 370, speed: 100, jetAlt: 460, jetSpeed: 180 },
     hook: 1.1,                                               // m, how far below the wheels the tail hook reaches for a wire
     rearm: 4,                                                // s on the deck to refuel, rearm and repair
     aaVsAI: 0.15                                             // AA damage against AI aircraft (either side), as a fraction

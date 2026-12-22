@@ -1,7 +1,7 @@
 /* Mission 5: Fire on Kalder Reef (base attack). At sunset, strike the enemy airfield on Kalder Reef: burn its fuel,
    blind its radar and silence its flak, while its fighters scramble from the runway. Then get home and land.
    On the way out two Wraith jets make one fast pass and leave: the first anyone has seen of them (the story picks
-   this up). Checkpoints when the fuel is burning and when the defences are down. */
+   this up). Checkpoints with each fuel tank, when the fuel is burning, with the radar or the flak, and when all are down. */
 (function () {
   'use strict';
   const V3 = THREE.Vector3;
@@ -18,7 +18,7 @@
   ];
   let G = null;
   IW.missions.register({
-    id: 'reefraid', num: 5, title: 'Fire on Kalder Reef', kind: 'Base attack', mood: 'sunset',
+    id: 'reefraid', num: 5, strike: true, title: 'Fire on Kalder Reef', kind: 'Base attack', mood: 'sunset',
     line: 'Burn the fuel, blind the radar, silence the flak. Then come home.',
     briefing: [
       'Kalder Reef is the airfield their raids fly from. Tonight we hit it before they can refuel for tomorrow.',
@@ -74,6 +74,9 @@
         M.obj('flak', 'Silence the heavy flak', { count: () => (3 - left('flak')) + '/3', marker: () => U.byTag('flak').filter(e => e.alive) });
         M.obj('hangars', 'Destroy the hangars', { optional: true, count: () => (3 - left('hangar')) + '/3', marker: () => U.byTag('hangar').filter(e => e.alive) });
         if (!left('radar')) M.done('radar'); if (!left('flak')) M.done('flak'); if (!left('hangar')) M.done('hangars');
+        // a tank at a time is kept too: 0.3 and 0.6 on the way to checkpoint 1, 1.5 between it and 2 (whole numbers mean what they always have)
+        for (const n of [2, 1]) if (left('fuel') > n) M.when(() => left('fuel') === n, () => M.checkpoint(n === 2 ? 0.3 : 0.6));
+        M.when(() => !left('fuel') && !left('radar') !== !left('flak'), () => M.checkpoint(1.5));
         M.when(() => left('fuel') === 0, () => { M.done('fuel'); if (cp < 1) { M.say('Strike lead', 'The fuel\'s going up! Look at that burn!'); M.checkpoint(1); } });
         M.when(() => left('radar') === 0, () => { M.done('radar'); M.say('Strike lead', 'Radar mast down.'); });
         M.when(() => left('flak') === 0, () => { M.done('flak'); M.say('Strike lead', 'Flak\'s quiet.'); });

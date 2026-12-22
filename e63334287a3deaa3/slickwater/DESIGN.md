@@ -24,8 +24,8 @@ This file is the contract between the game's files. `js/core.js`, `js/city.js`, 
 - Colours come only from `SW.PAL`. Add a key there if one is missing (say so in your report), never a bare hex.
 - No allocation in `step` or `frame`: reuse vectors and arrays, pool anything that comes and goes.
 - Never change the number of lights at run time. Shadows come from the one sun (`SW.R.sun`).
-- Few materials: `SW.R.mat('palKey')` gives a shared flat-shaded material; `SW.R.vc` is the shared vertex-coloured
-  material for merged geometry. Repeated things use `THREE.InstancedMesh`.
+- Few materials: `SW.R.mat('palKey')` gives a shared material; `SW.R.vc` is the shared vertex-coloured material for
+  merged geometry. Both are smooth-shaded: a shape brings its own normals, so a hard edge needs its own corners. Repeated things use `THREE.InstancedMesh`.
 - Each system must work with any other system missing (`?only=stream,player`): check `SW.vehicles && ...` before
   using another system, and talk through events where you can.
 - Gameplay never reads rendered meshes. Collision, sight and navigation come from `SW.city`.
@@ -40,7 +40,7 @@ has local +Z forward. The right-hand side of a heading is `(-cos yaw, 0, sin yaw
 
 | System | Budget a frame | Hard caps |
 |---|---|---|
-| Rendering | 7 ms, at most 200 draw calls and 250k triangles in view | fog hides the load edge |
+| Rendering | 7 ms, at most 200 draw calls and 300k triangles a frame, shadows included (High); 115k on Low | fog hides the load edge |
 | City streaming | 1.5 ms of building work a frame | load 2 chunks out, keep 3 |
 | Vehicles | 1 ms | 18 live cars (10 on Low), 7 with full physics |
 | Traffic and people | 1.5 ms | 28 people (14 on Low) |
@@ -181,11 +181,11 @@ and shut a gate at run time.
 ### The figures (people.js)
 
 `SW.people` draws the player and the people in jobs with the shared `../modelkit.js`: one skinned mesh and one draw call
-each, in the city's flat-shaded `SW.R.vc`. About 6,500 to 7,400 triangles (9,600 at most in an outfit and
+each, in the city's `SW.R.vc`. About 6,500 to 7,400 triangles (9,600 at most in an outfit and
 a hat), 3,000 for guards and patrols and for everyone on Low (5,400 at most dressed). `model(spec)` makes a shape (clothes, colours, build, `draw(S)` for markings and solid
 pieces, `hat`), `rig(model)` gives it joints, `walk` and `still` fill in a pose, `show` puts it on and `stride` puts it on
 with the feet on the real ground; the top of the file explains each. Only looks live here: where a figure stands and when it steps are player.js's and actors.js's. The people on
-the street (peds.js) are still their own instanced boxes, which cost far less for a crowd. A driver is never drawn.
+the street are drawn by crowd.js (below). A driver is never drawn.
 
 **Feet.** `stride` takes the body, arms and head from modelkit's cycle but works the legs out from where the feet are. A
 foot that is down keeps its place in the world while the body passes over it, rolls up on to the toe, then swings to where
@@ -366,10 +366,52 @@ Low setting) keeps the flat Lambert look with no shadows; only the sky dome is a
 - Cost: two extra draw calls (sky, contact shadows) and a heavier pixel shader on High. Not yet timed on a real
   laptop or phone.
 
+### Shapes (shapes.js)
+
+`SW.shapes` is where every modelled thing in the city comes from, built at load with the shared `../modelkit.js`,
+`../carkit.js` and `../scenery.js`: the six cars and their wheel, trees, palms, planters, lamps, traffic lights, benches,
+roof units, the container ship, trawlers, harbour cranes and sailing boats. The top of the file lists them. It turns
+modelkit's roughness, metal and glow into this game's `surf` kinds, so everything is drawn with `SW.R.vc` or `SW.R.paint`.
+
+- **Cars.** `S.car(id)` gives a full body for close up and a plain one. Both are in one geometry (`paintBoth`, the plain
+  one from index `paintAt`), so the player's car keeps one paint mesh and one material whatever the distance; vehicle.js
+  picks the part to draw in `onBeforeRender`. Shadows always use the plain body. The size of a car on screen is not the
+  size it collides at: that is `spec` in vehicle.js.
+- **Street and buildings.** While a chunk is built, `layer(PROPS | FINE | FLAT | SOLID | FAR)` in stream.js says what the
+  next triangles are for. They end up sorted in the chunk's one mesh, and the range drawn is picked by distance: PROPS to
+  SOLID close up, FLAT to FAR further off, SOLID and FAR in the shadow map. Put small things that nobody sees from across
+  the street in FINE, and give anything in PROPS a plainer twin in FAR.
+- **Harbour and beach.** The moored ships and cranes, and the parasols, are two meshes of their own, drawn within
+  `TUNING.stream2.shoreSee` of their shore (High; see Low below).
+- **Low** has only the plain shapes, and three savings of its own, none of which touch High:
+  - `plainCar()` makes a car of 450 to 580 triangles (2,200 to 3,300 for the body High uses further off) by reading its
+    points off carkit's own curves for that type and its normals off the fuller body, so both have the same outline, colours,
+    lamps and markings. Every car is one, at any distance, except the car the player is in, their own from the garage, and
+    one they got out of until they are `TUNING.vehicle.nearOut` m away. Change a type in `CARS` and look at both: its `more`
+    parts are written a second time, plainly, at the end of `plainCar()`. `S.wheelPlain()` is the wheel, 66 triangles.
+  - Wheels of cars out of view are not drawn (`rolling()`). There are no shadows on Low, so nothing can miss them. It is not
+    done on High, where wheels cast shadows into view from behind the camera.
+  - Ships, cranes, boats and parasols are remembered one by one (`stand()`), and only the stretch of them that is in view and
+    within `TUNING.stream2.lowSee` is drawn, still in one call each for the harbour and the beach.
+  Over 152 street views (19 places, 8 directions, 844 x 390) Low draws 53k triangles in the middle view and 90k in the worst,
+  with 31 and 48 draw calls. `tests/low-check.js` watches all of this.
+
+### The people on the street (crowd.js)
+
+peds.js decides who somebody is, where they are and what they do; `SW.crowd` draws them. They are people.js's figures with
+the same joints and the same planted walk as the player, in 13 looks (`LOOKS`). Nobody has a mesh of their own: each
+frame a person's 17 joints and colours go into one row of a small float texture, and the vertex shader bends one shared shape
+per look for everybody who wears it. The nearest 8 within 15 m wear their look's close shape (2,900 to 3,900 triangles);
+everybody else, and everybody on Low, wears one plain figure of about 1,100 triangles that can show every kind of hair, hat,
+sleeve and skirt. So the whole street is one draw call for people further off, one for each look close by and one for
+their shadows. The close shapes are made one a frame after the game starts, about 50 ms each in the test browser.
+To add a look: add it to `LOOKS`, paint the parts that differ from person to person in the `TAG` colours, and give it the
+`BIT`s the plain figure needs. `tests/peds-check.js` then stands it up, walks it, puts a phone in its hand and lays it down.
+
 ## Checks
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `hud`, `audio` and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `hud`, `audio`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

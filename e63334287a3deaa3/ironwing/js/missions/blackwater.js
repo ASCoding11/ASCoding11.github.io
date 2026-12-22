@@ -10,7 +10,7 @@
   const at = t => C0.clone().addScaledVector(FD, FS * t);
   let G = null;
   IW.missions.register({
-    id: 'blackwater', num: 6, title: 'Black Water', kind: 'Night strike', mood: 'night',
+    id: 'blackwater', num: 6, strike: true, title: 'Black Water', kind: 'Night strike', mood: 'night',
     line: 'Two tankers, running dark. Find them by moonlight and sink them.',
     briefing: [
       'The aircraft that cut through us over Kalder Reef were jets, and jets drink fuel. The enemy has two fleet tankers left to carry it, and tonight they are at sea, eleven kilometres north of us, with two destroyers and no lights.',

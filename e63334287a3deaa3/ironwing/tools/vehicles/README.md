@@ -20,6 +20,8 @@ node pack.mjs ../../assets/ships.glb $O/ship_carrier.glb $O/ship_destroyer.glb $
 node pack.mjs ../../assets/ground.glb $O/ground.glb
 # the campaign's later types (the two jets, the Heron bomber, the fleet tanker) are one file of their own
 node pack.mjs ../../assets/campaign.glb $O/air_jet.glb $O/air_ejet.glb $O/air_heron.glb $O/ship_tanker.glb
+# last, after any change to any of the four: the lighter copies that Low draws (assets/lite.gz)
+node lite.mjs ../../assets
 ```
 
 `TEX` is the size of the largest baked texture sets (2048 shipped, for the two aircraft you fly, each ship and the ground;
@@ -63,6 +65,9 @@ set the camera, `&lod` shows the far mesh, `&dead` the wrecked building).
 - `planepaint.py`: camouflage, panel lines with rows of rivets, hatches, chipped paint, walkways, exhaust, gun soot, oil.
   `shippaint.py`: splinter camouflage, plating seams, portholes, rust, weed at the waterline, salt, soot, deck planks.
   `groundpaint.py`: board-marked concrete, corrugated iron, sandbags, canvas, scorching on the wrecks.
+- `lite.mjs`: reads the four packed files and writes `assets/lite.gz`: for every larger piece, two or three shorter lists of
+  triangles over the same points (how far a surface may move is set at the top: 1 to 8 cm for aircraft, 5 to 50 cm for
+  ships). The model files themselves are not changed. `tests/play.js low` fails when the lists no longer fit the models.
 - `build.py`: the driver. `pack.mjs`: welds, de-duplicates and meshopt-compresses a GLB (it keeps materials apart
   and keeps empty nodes, because the game reads both by name), turns the baked textures into WebP and points each
   `tex_` material's occlusion at its ORM map.

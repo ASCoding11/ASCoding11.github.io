@@ -27,7 +27,8 @@ short fixed list of reactions beats a clever brain.
   `SW.vehicles.fullCount` allows. Going back to rails re-acquires the nearest lane with `nearestEdge` and eases on,
   with no jump.
 - `veh.bumped` is a closing speed in m/s set by vehicle.js: read it, then clear it.
-- People are instanced meshes animated by matrices, about 8 draw calls for everyone.
+- People are drawn by `js/crowd.js`: 13 looks on shared shapes bent in the vertex shader, about 8 draw calls for everyone.
+  peds.js only hands over where each one is and what they are doing.
 
 ## The reaction lists
 
