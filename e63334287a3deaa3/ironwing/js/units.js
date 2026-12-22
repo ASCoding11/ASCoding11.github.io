@@ -78,7 +78,8 @@
       // It is lame then: out of the fight, slow and smoking, and they leave it to you (lameStep)
       if (this.team === 'red' && from && !from.isPlayer && IW.mission.diff < 2) {
         if (this.lame) return; const left = this.maxHp * A.lame;
-        if (U.planes.filter(e => e.lame && e.alive).length >= A.queue) a *= 0.1;      // two are waiting for you already: the rest they only keep busy
+        // two are waiting for you already: the rest they only keep busy, unless it is after an aircraft you are escorting
+        if (!IW.mission.wards.includes(this.tgt) && U.planes.filter(e => e.lame && e.alive).length >= A.queue) a *= 0.1;
         if (this.hp - a <= left) { this.hp = Math.min(this.hp, left); this.lame = from; this.lameT = 0; this.lastHit = from; if (this.role === 'fighter') { this.st = 'lame'; this.tgt = null; this.wait = false; } else { this.payload = 0; this.st = 'egress'; this.stT = 0; }      // a bomber lets its bombs go and turns for home
           IW.emit('lame', this, from); return; }
       }
@@ -141,7 +142,7 @@
         } else
         if (this.escort && this.escort.alive && e.pos.distanceTo(this.escort.pos) > 3500) d += 2500;   // escorts stay near their bombers
         if (this.team === 'blue' && e.role && e.role !== 'fighter') d *= 0.7;                          // wingmen go for the bombers first
-        if (this.team === 'blue' && e.tgt === P && !e.wait) d *= 0.5;                                  // and before anyone, whoever is on you
+        if (cover && e.tgt === P && !e.wait) d *= 0.5;                                                 // covering you: before anyone, whoever is on you
         if (e.isPlayer && full) d += 5000;
         if (this.hunt && e.tag === this.hunt) d *= 0.3;                                                // sent after one flight (interceptors after the bombers you escort)
         if (d < bd || (e.isPlayer && full && !best && d < bd + 5000)) { bd = d; best = e; }

@@ -134,28 +134,29 @@
     if (M.objs.some(o => o.id === 'land' && o.state === 'active')) homeward(dt);
   };
   // ---------------------------------------------------------------- shared events
-  const NAMES = { raider: 'fighter', bomber: 'bomber', torpedo: 'torpedo bomber', dive: 'dive bomber', fighter: 'fighter', ejet: 'Wraith jet', jet: 'jet', heron: 'Heron', destroyer: 'destroyer', cruiser: 'cruiser', carrier: 'carrier', tanker: 'tanker' };
+  const NAMES = { raider: 'fighter', bomber: 'bomber', torpedo: 'torpedo bomber', dive: 'dive bomber', fighter: 'fighter', ejet: 'Wraith jet', jet: 'jet', heron: 'Heron', destroyer: 'destroyer', cruiser: 'cruiser', carrier: 'carrier', tanker: 'tanker',
+    aa: 'light gun', flak: 'flak gun', fuel: 'fuel tank', radar: 'radar mast', depot: 'store', barracks: 'barracks', tower: 'control tower', hangar: 'hangar', bunker: 'bunker', raft: 'practice raft' };
   IW.on('kill', (v, k) => {
     if (!M.def) return;
     if (v.uid) M.killed.add(v.uid);
-    const what = v.isPlane ? NAMES[v.kind] || 'aircraft' : v.isShip ? NAMES[v.kind] : v.kind;
+    const what = IW.t(NAMES[v.kind] || (v.isPlane ? 'aircraft' : v.kind)), say = (s, ally, who) => IW.hud.feed(IW.t(s, { what, who: IW.t(who || '') }), ally);
     if (v.team === 'blue') {
-      if (v.tag === 'wing') { M.stats.wingLost++; IW.hud.feed(v.name + ' is down', true); M.say(v.name, 'I\'m hit, I\'m going in!'); }
-      else if (v.isShip) IW.hud.feed('We lost a ' + what, true);
-      else if (v.isGround) IW.hud.feed('Base hit: ' + v.kind, true);
-      else if (v.isPlane && v.name) IW.hud.feed(v.name + ' is down', true);      // one of the aircraft you are escorting
+      if (v.tag === 'wing') { M.stats.wingLost++; say('{who} is down', true, v.name); M.say(v.name, 'I\'m hit, I\'m going in!'); }
+      else if (v.isShip) say('We lost a {what}', true);
+      else if (v.isGround) say('Base hit: {what}', true);
+      else if (v.isPlane && v.name) say('{who} is down', true, v.name);      // one of the aircraft you are escorting
       return;
     }
     if (k && k.isPlayer) {
       if (v.isPlane) { M.stats.kills++; M.stats.killsBy[v.role] = (M.stats.killsBy[v.role] || 0) + 1; if (v.kind === 'ejet') M.flags.wraith = (M.flags.wraith || 0) + 1; }   // flags.wraith: enemy jets you shot down yourself
       if (v.isShip) M.stats.sunk++; if (v.isGround) M.stats.destroyed++;
-      IW.hud.feed('You ' + (v.isShip ? 'sank a ' : v.isGround ? 'destroyed a ' : 'shot down a ') + what);
+      say(v.isShip ? 'You sank a {what}' : v.isGround ? 'You destroyed a {what}' : 'You shot down a {what}');
       IW.hud.killMark();
-    } else if (k && k.tag === 'wing') IW.hud.feed(k.name + ' got a ' + what, true);
-    else IW.hud.feed((v.isShip ? 'Sunk: ' : 'Down: ') + what);
+    } else if (k && k.tag === 'wing') say('{who} got a {what}', true, k.name);
+    else say(v.isShip ? 'Sunk: {what}' : v.isGround ? 'Destroyed: {what}' : 'Down: {what}');
   });
   // an enemy your side has crippled and left to you (units.js, lame): its smoke and the brass mark on the HUD say so too
-  IW.on('lame', (v, by) => { if (M.def) IW.hud.feed(IW.t(by.tag === 'wing' ? '{who} hit a {what}: finish it' : 'Hit a {what}: finish it').replace('{who}', by.name).replace('{what}', IW.t(NAMES[v.kind] || 'aircraft')), true); });
+  IW.on('lame', (v, by) => { if (M.def) IW.hud.feed(IW.t(by.tag === 'wing' ? '{who} hit a {what}: finish it' : 'Hit a {what}: finish it', { who: by.name, what: IW.t(NAMES[v.kind] || 'aircraft') }), true); });
   IW.on('touchdown', e => { if (e.byHand) M.stats.landedByHand++; else M.stats.autolands++; });
   IW.on('playerDown', why => { M.fail(why || 'Shot down.'); });
 })();
