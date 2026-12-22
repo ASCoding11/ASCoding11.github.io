@@ -353,7 +353,7 @@
   };
   function kill(v) {
     v.dead = true; v.hp = 0;
-    if (v.driver) RP.emit('callout', 'The ' + v.ty.name + ' is finished');
+    if (v.driver) RP.emit('callout', RP.t('The {v} is finished', { v: RP.t(v.ty.name) }));
     if (v.ai && !v.ai.out) bailOut(v);
   }
   // the crew of a wrecked or cornered Halcyon car get out and fight on foot
@@ -644,7 +644,7 @@
       syncBox(v);
     }
     // prompt
-    if (p && p.alive && p.state === 'move' && !RP.HUD.interact) { var nv = V.near(p); V._near = nv; if (nv) RP.HUD.interact = (nv.ty.water || nv.traffic ? 'Take the ' : 'Drive the ') + nv.ty.name; } else V._near = null;
+    if (p && p.alive && p.state === 'move' && !RP.HUD.interact) { var nv = V.near(p); V._near = nv; if (nv) RP.HUD.interact = RP.t(nv.ty.water || nv.traffic ? 'Take the {v}' : 'Drive the {v}', { v: RP.t(nv.ty.name) }); } else V._near = null;
     // a driver who was killed or thrown out leaves the car
     V.list.forEach(function (v) { if (v.driver && (v.driver.state !== 'drive' || !v.driver.alive)) { v.driver.vehicle = null; v.driver = null; v.box.see = false; stopEngine(); } });
     engine(p && p.vehicle, dt);
