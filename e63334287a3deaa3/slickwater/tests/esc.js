@@ -123,6 +123,7 @@ function eyes() {
     B.step(10 + k * 61);
     if (id === 'lunch-rush') { for (let i = 0; i < 5 && P.mode !== 'car'; i++) B.getIn(SW.garage.own, 30); const d = C.places.diner; for (let i = 0; i < 4 && !M.active; i++) { if (H.level) EY.run(200, false); else B.drive(d.x, d.z, { v: 15, vc: 6, stopR: 7, max: 200, until: () => H.level > 0 }); if (Math.hypot(d.x - P.pos.x, d.z - P.pos.z) < 14) break; } stand('diner'); } else stand('pier');
     if (!on()) return { r: 'NOT STARTED', state: SW.state, at: [P.pos.x, P.pos.z].map(Math.round) };
+    const legs = [], clocks = []; let at = SW.time; SW.on('mission:phase', () => { if (legs.length < 3 && on() && s.timer && s.n > legs.length) { legs.push(Math.round(SW.time - at)); at = SW.time; clocks.push(Math.round(s.timer.total)); } }); SW.on('mission:done', () => { if (s.timer) legs.push(Math.round(SW.time - at)); });      // lunches: how long each took
     const t0 = SW.time, s = M.ctx.state, car = s.coupe || SW.garage.own, g = C.places.garage;
     while (on() && SW.time - t0 < 600) {
       if (P.vehicle !== car && !(id === 'lunch-rush' && P.mode === 'car')) { if (P.mode === 'car') { B.keys(); B.step(60); B.tapUse(); } else B.getIn(car, 60); continue; }
@@ -131,7 +132,7 @@ function eyes() {
       if (M.phase !== 'deliver') { press('moveZ', 1); B.step(120); B.keys(); continue; }
       B.drive(g.x, g.z, { v: 17, stopR: 5, max: 120, until: () => !on() || H.level > 0 });
     }
-    return { r: SW.save.missions[id] ? 'DONE' : on() ? 'TIME' : 'FAILED', t: Math.round(SW.time - t0), why: why, chased: Math.round(heat), ...EY.sum() };
+    return { r: SW.save.missions[id] ? 'DONE' : on() ? 'TIME' : 'FAILED', t: Math.round(SW.time - t0), why: why, legs: legs, clocks: clocks, cold: s.cold, chased: Math.round(heat), ...EY.sum() };
   };
 }
 (async () => {

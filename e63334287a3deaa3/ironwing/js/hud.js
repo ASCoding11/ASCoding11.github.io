@@ -14,8 +14,11 @@
   };
   H.show = on => { $('hud').hidden = !on; cv.style.display = on ? '' : 'none'; if (!on) { $('dmg').style.opacity = 0; } };
   H.reset = function () { target = null; hitT = killT = hurtK = toastT = 0; $('feed').innerHTML = ''; $('sub').hidden = true; $('prompt').hidden = true; $('toast').className = ''; keepClear(); };
-  H.toast = function (t) { const e = $('toast'); e.textContent = IW.t(t); e.className = 'on'; toastT = 1.8; keepClear(); };
-  H.say = function (who, text, dur) { text = T(text); $('subWho').textContent = T(who); $('subTx').textContent = text; $('sub').hidden = false; subT = dur || Math.max(3.5, text.length * 0.065); IW.audio.radio(); keepClear(); };
+  H.toast = function (t) { const e = $('toast'); e.textContent = T(IW.words(t)); e.className = 'on'; toastT = 1.8; keepClear(); };
+  let said = null;      // the radio line that is up, as it was written, so that changing the language changes it too
+  const radio = () => { $('subWho').textContent = T(said[0]); return $('subTx').textContent = T(IW.words(said[1])); };
+  H.retell = function () { if (said && !$('sub').hidden) { radio(); keepClear(); } };
+  H.say = function (who, text, dur) { said = [who, text]; text = radio(); $('sub').hidden = false; subT = dur || Math.max(3.5, text.length * 0.065); IW.audio.radio(); keepClear(); };
   /* the radio line, the toast, (on a touch screen, where it sits up there too) the prompt and the flashing warnings
      never lie over each other: each stays at its own place unless the one above reaches down into it, and then it sits
      just under that one. Worked out when one of them appears, changes or goes, never once a frame; clearY is where the
@@ -242,7 +245,7 @@
     if (!touch) txt(P.gload.toFixed(1) + ' G', x + w - 10 * k, y + 18 * k, 12, P.gload > 6 ? COL.warn : COL.dim, 'right');
   }
   function weapons(P) {
-    const touch = IW.touch, D = touch && dash(), w = touch ? D.ww : 170 * k, h = 96 * k;
+    const touch = IW.touch, D = touch && dash(), w = touch ? D.ww : 170 * k, h = (touch ? 112 : 104) * k;
     const x = touch ? D.xw : Wd - w - 22 * k, y = touch ? D.y : Ht - h - 22 * k;
     panel(x, y, w, h);
     txt(T('GUNS'), x + 10 * k, y + 20 * k, 12, COL.dim); txt(P.ammo + '', x + w - 10 * k, y + 22 * k, 20, P.ammo < 200 ? COL.warn : COL.ink, 'right', true);
@@ -251,7 +254,7 @@
     // airframe
     const hp = Math.max(0, P.hp) / IW.TUNING.fighter.hp, bw = w - 20 * k, by = y + 76 * k;
     g.fillStyle = 'rgba(228,224,210,.15)'; g.fillRect(x + 10 * k, by, bw, 7 * k); g.fillStyle = hp > 0.5 ? COL.good : hp > 0.25 ? COL.warn : COL.danger; g.fillRect(x + 10 * k, by, bw * hp, 7 * k);
-    txt(T('AIRFRAME'), x + 10 * k, by + 19 * k, 10, COL.dim);
+    txt(T('AIRFRAME'), x + 10 * k, by + (touch ? 23 : 19) * k, 10, COL.dim);      // (on a phone the letters are drawn larger than k says, so they need more room under the bar)
   }
   function compass(P) {
     const w8 = document.documentElement.lang === 'es' ? 'O' : 'W';      // west
@@ -313,8 +316,13 @@
     if (!P.grounded && P.vel.y < -12 && h / -P.vel.y < 5 && P.state === 'fly' && !(P.gear > 0.5 && h < 60)) msgs.push(['PULL UP', COL.danger]);
     if (P.alive && P.hp < 30) msgs.push(['DAMAGED', COL.warn]);
     if (P.alive && IW.mission.alert) msgs.push([IW.mission.alert, COL.warn]);      // a mission's own warning (the radar ceiling in the Narrows)
-    const y0 = Math.max(Ht * 0.36, clearY + 2 + px(22));   // under the radio line and what hangs below it, on a short screen
-    msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(T(m), Wd / 2, y0 + i * Math.max(24 * k, px(22) + 3), 22, c, 'center', true); });
+    const top = () => Math.max(Ht * 0.36, clearY + 2 + px(22)), step = Math.max(24 * k, px(22) + 3), t = $('toast');   // under the radio line and what hangs below it, on a short screen
+    if (IW.touch) {      // a phone has little room above the gun sight (in level flight it rests halfway down, higher when upright): if the words would reach it, the message makes way, then DAMAGED does until there is room, which the airframe bar shows as well
+      const over = () => msgs.length && top() + (msgs.length - 1) * step > Ht * (upright() ? 0.407 : 0.509) - 11 * k - 4;
+      if (t.className === 'on' && over()) { t.className = 'on give'; keepClear(); } else if (t.className === 'on give' && !msgs.length) { t.className = 'on'; keepClear(); }
+      const hurt = msgs.findIndex(m => m[0] === 'DAMAGED'); if (hurt >= 0 && over()) msgs.splice(hurt, 1);
+    }
+    const y0 = top(); msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(T(m), Wd / 2, y0 + i * step, 22, c, 'center', true); });
   }
   let rearmBar = false;
   function prompt(key, text, bar) {

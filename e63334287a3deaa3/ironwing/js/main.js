@@ -45,7 +45,7 @@
     progress(1, '');
     state = 'menu';
     if (UI.needsGate()) UI.show('gate'); else UI.title();
-    IW.booted = true; IW.lockerSync();
+    IW.booted = true; IW.art.loadRest().then(() => IW.lockerSync());
     requestAnimationFrame(frame);
   }
 
@@ -55,6 +55,7 @@
     const def = IW.missions.byId[id]; if (!def) return;
     if (!IW.unlocked(id)) { UI.campaign(); return; }
     state = 'loading'; UI.show('loading'); IW.hud.show(false); progress(0.1, 'Briefing the squadron…'); await frameWait();
+    if (!IW.art.all) { progress(0.2, 'Rolling the aircraft out…'); await IW.art.loadRest(); }
     let data = null; ending = null;
     if (cp && fromSave && IW.save.cp && IW.save.cp.mission === id) { data = IW.save.cp.data; M.setDiff(IW.save.cp.diff); }
     else if (cp && M.cpData && M.def === def) { data = M.cpData; }

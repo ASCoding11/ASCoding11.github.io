@@ -61,7 +61,7 @@
     UI.show('briefing'); UI.brief = d;
     $('bTitle').textContent = d.title; $('bLine').textContent = (d.num ? T('Mission {n}', { n: d.num }) + ' · ' : '') + T(d.kind) + ' · ' + T(IW.DIFF_NAMES[IW.save.diff | 0]);
     $('bText').innerHTML = '<span class="stamp">Orders</span>' + d.briefing.map(p => '<p></p>').join('');
-    [...$('bText').querySelectorAll('p')].forEach((p, i) => p.textContent = d.briefing[i]);
+    [...$('bText').querySelectorAll('p')].forEach((p, i) => p.textContent = IW.words(d.briefing[i]));
     $('bCrit').innerHTML = ''; d.medals.forEach(m => { const li = document.createElement('li'); li.innerHTML = '<i></i><span></span>'; li.lastChild.textContent = m.text; $('bCrit').appendChild(li); });
     const cp = IW.save.cp; $('bCp').hidden = !(cp && cp.mission === d.id);
     $('bFilm').hidden = !(IW.films && IW.films[d.id] && IW.save.seen && IW.save.seen[d.id]);      // (a film not yet seen plays by itself on Launch)
@@ -130,6 +130,6 @@
   $('sMotion').onchange = e => { S.motion = e.target.checked; IW.persist(); };
   $('sMute').onchange = e => { S.mute = e.target.checked; IW.audio.setMute(S.mute); IW.persist(); };
   // EN | ES in Settings: whole sentences are turned over by lang.js; what is put together here is filled in again
-  document.addEventListener('backroom:lang', () => { IW.applyName(); if (IW.mission.def) IW.hud.objectives(); });
+  document.addEventListener('backroom:lang', () => { IW.applyName(); if (IW.mission.def) { IW.hud.objectives(); IW.hud.retell(); } });
   UI.applySettings = function () { IW.audio.setMute(S.mute); };
 })();

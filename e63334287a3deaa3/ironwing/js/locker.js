@@ -253,7 +253,7 @@
     if (!painted.has(m)) { const c = m.clone(); c.name = m.name; c.userData = { linear: true }; c.onBeforeCompile = hook; c.customProgramCacheKey = () => 'iw-locker'; painted.set(m, c); }
     return painted.get(m);
   }
-  const paintable = m => m && (/^tex_fighter|^paint/.test(m.name || '') || m === A.mat('body'));
+  const paintable = m => m && (/^tex_(fighter|jet)|^paint/.test(m.name || '') || m === A.mat('body'));
   // where every vertex sits on the aircraft at rest: read from the untouched model in the file (or, for a stand-in, a fresh one)
   function rest(model, kind) {
     const src = A.ready && A.T[kind] || A.standin.plane(kind, 'blue', true).root, dst = model.root; src.updateMatrixWorld(true);

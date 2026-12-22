@@ -9,6 +9,9 @@
   IW.$ = id => document.getElementById(id);
   // the words on the screen: English, or Spanish from js/es.js when the Back Room is set to it (../lang.js). {name} parts are
   // filled from vars. Whole sentences the page shows as they are need no call: lang.js turns those over by itself
+  /* a line that names a key, and the same line for somebody playing by touch: IW.byTouch(keys, touch) gives back the first and
+     remembers the second; IW.words(line) picks the one to show. (tests/play.js touch fails when a phone is shown a key) */
+  const TOUCH = IW.TOUCH = {}; IW.byTouch = (keys, touch) => { TOUCH[keys] = touch; return keys; }; IW.words = s => (IW.touch && TOUCH[s]) || s;
   IW.t = (s, vars) => window.BackRoomLang ? BackRoomLang.t(s, vars) : vars ? String(s).replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m) : s;
   IW.touch = matchMedia('(pointer: coarse)').matches && 'ontouchstart' in window;
   IW.err = function (msg) { const e = IW.$('err'); if (!e) return; e.hidden = false; e.textContent += msg + '\n'; };
@@ -180,11 +183,11 @@
   const CAPS = window.BackRoomCaptains || null;
   IW.lockerPass = () => !!(CAPS && CAPS.may(false, 'locker', 'ironwing-locker'));      // a captain: may see it, and wear anything, while it is not public
   IW.lockerOn = () => LOCKER_PUBLIC || IW.lockerPass();
-  // locker.js is fetched the first time that is true, once the game is up; nobody else ever loads it
+  // locker.js is fetched the first time that is true, once the game is up and every model is in; nobody else ever loads it
   let lockerAsked = false;
   IW.lockerSync = function () {
     if (IW.locker) { IW.locker.access(); return; }
-    if (lockerAsked || !IW.booted || !IW.lockerOn()) return; lockerAsked = true;
+    if (lockerAsked || !IW.booted || !IW.art.all || !IW.lockerOn()) return; lockerAsked = true;
     const s = document.createElement('script'); s.src = 'js/locker.js';
     s.onload = () => { if (IW.locker) IW.locker.access(); }; s.onerror = () => { lockerAsked = false; s.remove(); };
     document.body.appendChild(s);
