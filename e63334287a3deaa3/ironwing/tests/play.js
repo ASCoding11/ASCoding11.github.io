@@ -8,6 +8,8 @@
    Everything goes through the ?test hooks (window.__IW__) and the game's own inputs, stepped without waiting.
    landing   by hand with the mouse, direct mouse and touch; what must still go wrong; the wire holds whatever you do to the
              stick; short landings still catch it; auto-land is quick, hands back control and is left alone by fighters.
+   helper    the mouse helper: the nose keeps up with a moving circle, hard turns hold their height, a dive at a target stays
+             yours until the last safe moment, and the sea and a mountain range are still cleared with the aim held into them.
    fight     enemy fighters can be beaten: no faster than you flat out, slower round a long turn, and only 1 / 2 / 3 on you at
              once; a new save starts on Recruit and a saved difficulty is left alone.
    ending    pausing just after a win or a death still brings the results or the failed screen.
@@ -72,6 +74,21 @@ const PARTS = {
     p = await open(b, { touch: true, vp: { width: 844, height: 390 } });
     for (const o of [{ mode: 'touch', slope: 3.5 }, { mode: 'touch', slope: 3.5, pull: 1 }]) { r = await land(o); ok(r.end === 'landed', 'touch: a hand landing ' + JSON.stringify(o), r); }
     ok(!p.errs.length, 'no errors on touch', p.errs); await p.context().close();
+  },
+  async helper(b) {
+    const p = await open(b);
+    for (const [kind, id, v, lag, near] of [['Kestrel', 'atoll', 125, 1, 420], ['jet', 'narrows', 200, 2.2, 620]]) { await start(p, id);
+      const r = await p.evaluate(([kind, v]) => { __IW__.god(true); const D = Math.PI / 180, P = IW.player, C = IW.camera, out = { died: 0 }; for (const e of IW.units.planes) if (!e.isPlayer) e.gone = true; __IW__.step(2); IW.input.sim('thrUp', true); __IW__.step(120); IW.input.sim('thrUp', false);
+        const aim = (h, e) => C.aim.set(Math.sin(h) * Math.cos(e), Math.sin(e), Math.cos(h) * Math.cos(e)), put = y => __IW__.teleport(-30000, y, -30000, 0, 0, 1, v), off = () => C.aim.angleTo(P.fwd()) / D;
+        put(1200); let lo = 1e9; for (let i = 0; i < 16 * 60; i++) { aim(Math.min(180, i * 2) * D, 0); __IW__.step(1); lo = Math.min(lo, P.pos.y); } out.lost = Math.round(1200 - lo); out.end = +off().toFixed(1);
+        put(1500); let sum = 0; for (let i = 0; i < 14 * 60; i++) { aim(i / 5 * D, 0); __IW__.step(1); if (i >= 8 * 60) sum += off() / 360; } out.lag = +sum.toFixed(2);
+        put(1500); aim(8 * D, 0); let over = 0; for (let i = 0; i < 360; i++) { __IW__.step(1); over = Math.max(over, Math.atan2(P.fwd().x, P.fwd().z) / D - 8); } out.overshoot = +over.toFixed(1);
+        out.dives = [15, 30, 50].map(dive => { put(900 + dive * 20); let low = 1e9, at = null, on = 0; for (let i = 0; i < 3600 && P.alive; i++) { aim(0, -dive * D); __IW__.step(1); low = Math.min(low, P.pos.y); if (off() < 2.5) on++; if (at == null && on > 30 && off() > 6) at = Math.round(P.pos.y / Math.sin(dive * D)); if (at != null && P.vel.y > 0) break; } if (!P.alive) out.died++; return [at, Math.round(low)]; });
+        if (kind === 'jet') for (const x of [-5000, -3500, -2200, 2200, 3500, 5000]) for (const y of [150, 350, 600]) { if (!P.alive) break; __IW__.teleport(x, y, 4800, 0, 0, 1, v); for (let i = 0; i < 45 * 60 && P.alive; i++) { aim(0, -2 * D); __IW__.step(1); } if (!P.alive) { out.died++; out.hill = [x, y]; } }
+        return out; }, [kind, v]);
+      ok(r.lost < 20 && r.end < 3, kind + ': a hard turn right round holds its height', r); ok(r.lag < lag, kind + ': the nose keeps up with a circle moving 12 degrees a second (within ' + lag + ')', r.lag); ok(r.overshoot < 1.2, kind + ': and does not swing past a small correction', r.overshoot);
+      ok(r.dives.every(d => d[0] < near), kind + ': dives of 15, 30 and 50 degrees stay yours to within ' + near + ' m', r.dives); ok(!r.died && r.dives.every(d => d[1] > 12), kind + ': and still miss the sea' + (kind === 'jet' ? ', and the hills' : ''), r); }
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async fight(b) {
     for (const [name, sv, is] of [['a new save starts on Recruit', null, 0], ['a saved Regular stays Regular', 1, 1], ['a saved Veteran stays Veteran', 2, 2]]) {
