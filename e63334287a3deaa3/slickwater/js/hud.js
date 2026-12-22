@@ -357,6 +357,7 @@
     if (ok) {
       const r = num(detail && detail.reward, num(m && m.reward, 0)), b = num(detail && detail.bonus, 0);        // reward already holds the bonus
       d = !r ? T('Nicely done.') : b ? T('You earned {cash}, with a {bonus} bonus.', { cash: fmtCash(r), bonus: fmtCash(b) }) : T('You earned {cash}.', { cash: fmtCash(r) });
+      if (detail && detail.note) d += ' ' + detail.note;
       if (detail && detail.time) t = detail.best ? T('Time {t}. Your best yet!', { t: fmtTime(detail.time) }) : T('Time {t}. Best {b}.', { t: fmtTime(detail.time), b: fmtTime(num(detail.bestTime, detail.time)) });
     }
     else d = typeof detail === 'string' && detail ? T(detail) : T('Try it again from its marker on the map.');

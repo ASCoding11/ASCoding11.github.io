@@ -234,7 +234,7 @@ Guards never touch or chase the player: being noticed is the failure, and the Ha
 | # | id | Needs | From, where | What you do | Pay |
 |---|---|---|---|---|---|
 | 1 | `borrowed-time` | | Odell, Pier 4 | fetch a car, lose the Patrol | 400 |
-| 2 | `lunch-rush` | 1 | Nell, diner | three drops on a clock | 250 + 150 |
+| 2 | `lunch-rush` | 1 | Nell, diner | three drops, a clock each; a cold one pays half | 250 + 150 |
 | 3 | `wedding-cake` | 2 | Nell, diner | a van with a cake in it: knocks, hard corners and hard braking cost cake; twice the van is phoned in to the Patrol | 450 + up to 200 |
 | 4 | `slow-tail` | 2 | Odell, garage | follow Fenn's car across town, near enough to see and far enough not to be seen | 400 |
 | 5 | `golden-gull` | 4 | Odell, Gull Lookout | **burglary**: past two guards, lift the gull, out unseen, to the pier | 700 + 200 |
@@ -242,8 +242,10 @@ Guards never touch or chase the player: being noticed is the failure, and the Ha
 | 7 | `keep-it-running` | 3 | Nell, diner | take Nell's Skimmer, wait for Dov, get out of the Patrol's sight, swap cars, drop him | 650 + 150 |
 | 8 | `evidence` | 5, 7 | Odell, the depot | **burglary**: pick the gate, three patrol guards, take the ledger, get out, get it to Nell | 1000 + 250 |
 
-Clocks (`TUNING.jobs`, `TUNING.missions`): Lunch Rush allows 32 s a leg on top of the road, because it is now driven in the
-player's own Pip; Shopping List allows 7.2 m/s over the road there and back, plus 90 s.
+Clocks (`TUNING.jobs`, `TUNING.missions`): in Lunch Rush every lunch has a clock of its own, the road at 7.5 m/s plus 70 s
+(`legSpare`), and nothing carries over. Late never fails the job: that lunch is cold and pays half its third
+(`coldPay`), and the bonus needs all three hot and no crashes. Only being caught, knocked out or giving up ends it. Set
+so that `tests/esc.js lunch`, which waits in every queue, gets all three hot in about 6 goes of 20. Shopping List allows 7.2 m/s over the road there and back, plus 90 s.
 
 Heat level 1 was made for a coupe and is now met in anything from a Pip to a van, so its row in heat.js `LEVELS` slows
 the units (`vmax`), shortens their sight (`see`) and makes them corner wider (`corner`). Level 2 has three cars; with four, a driver turning at random got away in 1 chase in 10.
