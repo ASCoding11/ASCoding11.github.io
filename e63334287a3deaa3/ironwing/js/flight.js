@@ -50,6 +50,7 @@
       P.q.setFromUnitVectors(new V3(0, 0, 1), d); P.vel.copy(d).multiplyScalar(spot.speed || 120);
     }
     P.prev.copy(P.pos); P.prevQ.copy(P.q); P.render.copy(P.pos); P.renderQ.copy(P.q);
+    cutFade(0);
     if (P.model.reset) P.model.reset();   // a wing torn off last time goes back on
     P.trailSt = {}; P.spinRate = 3.2; P.smokeAt = null;
     P.model.root.visible = true;
@@ -112,6 +113,16 @@
     }
     return p;
   }
+  // the friendly deck or runway you are coming in to land on: gear down, behind it (or over its near end) and heading its way
+  P.finalDeck = function () {
+    if (P.gearWant < 0.5 || P.grounded || !P.alive) return null;
+    const v = Math.hypot(P.vel.x, P.vel.z);
+    for (const d of IW.units.decks()) {
+      const l = d.toLocal(P.pos), dz = d.touchdown().z - l.z; if (dz > 3000 || dz < -60 || Math.abs(l.x) > 40 + Math.max(0, dz) * 0.25) continue;
+      if (P.vel.x * d.dir.x + P.vel.z * d.dir.z > v * 0.85) return d;
+    }
+    return null;
+  };
   // the mouse-aim instructor: fly the stick so the nose follows the aim direction
   function instructor(aim, yawIn) {
     tA.copy(aim).applyQuaternion(tq.copy(P.q).invert());   // aim in the aircraft's own frame
@@ -128,6 +139,22 @@
     pitch = aoaLimit(pitch);
     const roll = IW.clamp(rollErr * 2.6 - P.w.r * 0.25, -1, 1);
     const yaw = yawIn || IW.clamp(yErr * 3 * (1 - b), -1, 1);
+    // coming in to land: the deck is the ground, not the sea under it. Hold the circle on or near the deck and the
+    // instructor flies the path (not the nose) down to the touchdown spot, at the speed and line you keep; point well away
+    // from it and the aircraft is all yours again. It pulls up by itself only if you sink below the deck behind the stern
+    const fin = P.finalDeck();
+    if (fin) {
+      const l = fin.toLocal(P.pos), dz = fin.touchdown().z - l.z, hd = P.pos.y - F.gearH - fin.y;
+      if (dz > 30 && hd < 1.5) return { pitch: aoaLimit(1), roll: IW.clamp(-bankAngle() * 2.6 - P.w.r * 0.2, -1, 1), yaw: 0, avoid: true };
+      tB.copy(fin.toWorld(0, fin.y + F.gearH, fin.touchdown().z)).sub(P.pos); const near = tB.angleTo(aim) < IW.lerp(14, 7, IW.sstep(80, 400, dz)) * deg || dz < 80 && Math.abs(aim.y) < 0.2;
+      if (near && Math.abs(bankAngle()) < 0.7) {
+        const v = Math.max(20, P.vel.distanceTo(fin.vel)), path = Math.asin(IW.clamp((P.vel.y - fin.vel.y) / v, -1, 1));
+        const run = dz - 14, want = run > 40 ? IW.clamp(Math.atan2(-hd, run), -9 * deg, 0) : -Math.asin(IW.clamp((4.2 + hd * 0.3) / v, 0, 0.12));   // (a little short of the spot: there is more deck behind the wires than there is time after them)
+        let p = IW.clamp((want - path) * 7 - P.w.p * 0.35, -0.6, 1); if (hd < 8 && P.fwd(tB).y < -0.115) p = Math.max(p, 0.3);      // never nose first, after a bounce least of all
+        return { pitch: aoaLimit(p), roll, yaw };
+      }
+      return { pitch, roll, yaw };
+    }
     // the instructor will not fly you into the sea: low and sinking, it levels the wings and pulls
     const h = P.pos.y - Math.max(0, IW.world.landAt(P.pos.x + P.vel.x * 2, P.pos.z + P.vel.z * 2)), sink = -P.vel.y;
     if (!P.grounded && (h < 45 || (sink > 3 && h / sink < 3.5 + P.speed / 60))) {
@@ -140,12 +167,14 @@
   // ---------------------------------------------------------------- the fixed step
   P.step = function (dt) {
     P.prev.copy(P.pos); P.prevQ.copy(P.q);
+    P.safe = P.state === 'autoland' || P.state === 'rearm';      // enemy fighters leave you alone while you cannot fly
     if (P.state === 'dead') return deadStep(dt);
     if (P.state === 'autoland') return autolandStep(dt);
     if (P.state === 'rearm') return rearmStep(dt);
     if (!P.alive) return;
     const c = controls(dt);
     if (I.held('land')) { landHold += dt; if (landHold > 0.5) { landHold = -99; tryAutoland(); } } else landHold = 0;
+    if (P.arrest) c.pitch = c.roll = c.yaw = 0;      // on the wire the aircraft is not yours to fly
     P.ctl.pitch = c.pitch; P.ctl.roll = c.roll; P.ctl.yaw = c.yaw;
     // gear and flaps move over time; the engine spools
     P.gear = IW.clamp(P.gear + Math.sign(P.gearWant - P.gear) * dt / F.gearTime, 0, 1); if (Math.abs(P.gear - P.gearWant) < 0.01) P.gear = P.gearWant;
@@ -205,26 +234,35 @@
     let deck = null, surf = -1e9;
     for (const d of decks) { const l = d.toLocal(P.pos); if (d.inside(l.x, l.z, 2) && P.pos.y > d.y - 4) { deck = d; surf = d.y; break; } }
     if (!deck) { surf = Math.max(IW.world.landAt(x, z), IW.world.waveAt(x, z)); }
-    const gearH = P.gear > 0.95 ? F.gearH : 0.8, bottom = P.pos.y - gearH;
+    const gearH = P.gear > 0.95 ? F.gearH : 0.8; let bottom = P.pos.y - gearH;
     // solid things: ship hulls below the deck, the carrier's island, buildings
     if (IW.units.solidAt(P.pos)) return crash('Hit a structure.');
-    if (bottom > surf + 0.3) { if (P.grounded && P.deck) P.deck = null; P.grounded = false; P.arrest = false; return; }
-    if (bottom > surf) { if (!P.grounded) return; }
+    // the hook hangs below the wheels: skimming or hopping over the wires within its reach still takes one (not at full power)
+    if (deck && deck.wires && !P.arrest && (P.landed || !P.grounded) && P.gear > 0.95 && P.throttle < 0.9 && bottom > surf && bottom < surf + T.hook) {
+      const lz = deck.toLocal(P.pos).z, v = P.vel.distanceTo(deck.vel);
+      if (lz > deck.wires[0] && lz < deck.wires[1] && v > 8 && v < F.maxRel && Math.abs(bankAngle()) < F.crashRoll * deg && P.vel.dot(deck.dir) > 0) { P.pos.y = surf + F.gearH; bottom = surf; }
+    }
+    // the wire holds the aircraft down until it has stopped, whatever its wings or its speed would do
+    if (P.arrest && deck) { P.pos.y = surf + F.gearH; P.vel.y = deck.vel.y; }
+    else if (bottom > surf + 0.3) { if (P.grounded && P.deck) P.deck = null; P.grounded = false; P.arrest = false; return; }
+    else if (bottom > surf) { if (!P.grounded) return; }
     if (!deck || P.gear < 0.95) return crash(deck ? 'Landed with the gear up.' : (IW.world.landAt(x, z) > IW.world.waveAt(x, z) ? 'Flew into the ground.' : 'Hit the sea.'));
     const rel = P.vel.clone().sub(deck.vel), vy = rel.y, bank = Math.abs(bankAngle()) / deg;
     const fwd = P.fwd(tF); const pitch = Math.asin(IW.clamp(fwd.y, -1, 1)) / deg;
-    if (!P.grounded) {
+    const touched = !P.grounded;
+    if (touched) {
       if (-vy > F.crashVy) return crash('Came down too hard.');
       if (bank > F.crashRoll) return crash('Caught a wingtip.');
       if (rel.length() > F.maxRel) return crash('Too fast for the deck.');
       if (pitch < -9) return crash('Touched down nose first.');
       P.grounded = true; P.deck = deck; P.landed = true; IW.audio.clunk();
-      const l = deck.toLocal(P.pos);
-      if (deck.wires && l.z > deck.wires[0] && l.z < deck.wires[1] && rel.dot(deck.dir) > 0) { P.arrest = true; IW.hud.toast('Wire caught'); }
       IW.emit('touchdown', { deck, byHand: !P.autolanded, vy });
       P.autolanded = false;
     }
     P.deck = deck;
+    // the hook takes a wire anywhere in their zone, on the first touch or while still rolling after a short one (not at full
+    // power: that is going round again)
+    if (deck.wires && P.landed && !P.arrest && (touched || P.throttle < 0.9)) { const z = deck.toLocal(P.pos).z; if (z > deck.wires[0] && z < deck.wires[1] && rel.dot(deck.dir) > 8) { P.arrest = true; IW.hud.toast('Wire caught'); } }
     if (P.pos.y < surf + F.gearH) P.pos.y = surf + F.gearH;
     // wheels: rolling friction along the heading, no sideways slide, brakes at idle, wires on a carrier
     const head = tA.copy(fwd); head.y = 0; head.normalize();
@@ -246,7 +284,7 @@
   }
   function crash(why) {
     if (!P.alive) return;
-    P.alive = false; P.state = 'dead'; P.hp = 0; P.grounded = false;
+    P.alive = false; P.state = 'dead'; P.hp = 0; P.grounded = false; cutFade(0);
     const sea = IW.world.landAt(P.pos.x, P.pos.z) < 0;
     IW.fx.explode(P.pos, 1.6, sea ? 'air' : 'ground'); IW.fx.debris(P.pos, P.vel, 5, 0.8, 'air');
     if (sea) { IW.fx.splash(P.pos, 1.2); IW.fx.foam(P.pos, 4, 16, 30, 0.9); } else IW.fx.burn(P.pos.clone().setY(Math.max(0, IW.world.landAt(P.pos.x, P.pos.z))), 20, 1);
@@ -262,7 +300,7 @@
   };
   function shotDown() {
     if (!P.alive) return;
-    P.alive = false; P.state = 'dead'; P.deadT = 0; P.hp = 0;
+    P.alive = false; P.state = 'dead'; P.deadT = 0; P.hp = 0; cutFade(0);
     IW.fx.explode(P.pos, 0.8, 'air'); IW.fx.debris(P.pos, P.vel, 4, 0.7, 'air');
     // as with the AI: maybe a wing panel tears off, and the wreck rolls toward it
     const br = IW.art.breakup && IW.art.breakup(P.model, P.vel, IW.forceBreak || Math.random() < 0.5);
@@ -302,8 +340,11 @@
     }
   }
 
-  // ---------------------------------------------------------------- auto-land: a scripted approach in the deck's frame
-  let path = null;
+  /* ---------------------------------------------------------------- auto-land: a scripted approach in the deck's frame.
+     From far out the picture fades and comes back on short finals (TUNING.autoland.cut), so a trip home takes about twenty
+     seconds. Land, Gear or a push of the throttle hands the aircraft back. */
+  let path = null, faded = false;
+  function cutFade(on) { if (!on && !faded) return; faded = !!on; IW.$('fade').style.opacity = on ? 1 : 0; }
   P.canAutoland = function () {
     if (!P.alive || P.state !== 'fly' || P.grounded) return null;
     let best = null, bd = T.autoland.range;
@@ -323,12 +364,22 @@
     for (let i = 0; i <= 60; i++) { const t = i / 60, u = 1 - t; pts.push(new V3(l0.x, l0.y, l0.z).multiplyScalar(u * u * u).addScaledVector(c1, 3 * u * u * t).addScaledVector(c2, 3 * u * t * t).addScaledVector(F0, t * t * t)); }
     for (let i = 1; i <= 30; i++) pts.push(F0.clone().lerp(Tz, i / 30));
     const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + pts[i].distanceTo(pts[i - 1]));
-    path = { d, pts, len, s: 0, v: P.vel.clone().sub(d.vel).length(), yaw: 0 };
+    path = { d, pts, len, s: 0, t: 0, cut: len[len.length - 1] > T.autoland.cut * 2, v: P.vel.clone().sub(d.vel).length(), yaw: 0 };
     P.state = 'autoland'; P.gearWant = 1; P.flapsWant = 1; P.autolanded = true;
     IW.hud.toast('Auto-land: on approach'); IW.emit('autoland');
   }
+  function endAutoland() {
+    cutFade(0); landHold = -99; P.state = 'fly'; P.autolanded = false; P.gearWant = I.pressed('gear') ? 0 : 1; P.flapsWant = 0.5; P.throttle = Math.max(P.throttle, 0.8);
+    IW.camera.reset(); if (IW.touchUI) IW.touchUI.syncThrottle(); IW.hud.toast('You have control');
+  }
   function autolandStep(dt) {
     const A = path, d = A.d, L = A.len[A.len.length - 1];
+    A.t += dt;
+    if (A.t > 0.6 && (I.pressed('land') || I.pressed('gear') || I.pressed('thrUp') || I.throttle > 0.95)) return endAutoland();
+    // the cut to short finals
+    let cut = false;
+    if (A.cut && A.t > 1) cutFade(1);
+    if (A.cut && A.t > 1.7) { A.cut = false; cut = true; A.s = L - T.autoland.cut; A.v = 62; P.gear = P.flaps = 1; cutFade(0); }
     P.gear = IW.clamp(P.gear + dt / F.gearTime, 0, 1); P.flaps = IW.clamp(P.flaps + dt * 0.5, 0, 1); P.ctl.gear = P.gear; P.ctl.flaps = P.flaps;
     const far = L - A.s > 2400; A.v = IW.damp(A.v, far ? 105 : T.autoland.speed - (A.s > L - 1700 ? 8 : 0), far ? 0.5 : 0.35, dt); A.s = Math.min(L, A.s + A.v * dt);
     let i = 1; while (i < A.len.length - 1 && A.len[i] < A.s) i++;
@@ -341,6 +392,7 @@
     const bank = IW.clamp(Math.atan(dy * A.v / T.g), -0.6, 0.6), pit = Math.asin(IW.clamp(wt.y, -1, 1)) + 4 * deg;
     P.q.setFromEuler(new THREE.Euler(-pit, yaw, -bank, 'YXZ'));
     P.throttle = far ? 0.8 : 0.45; P.rpm = IW.damp(P.rpm, P.throttle, 1.5, dt); P.speed = A.v;
+    if (cut) { P.prev.copy(P.pos); P.prevQ.copy(P.q); P.render.copy(P.pos); P.renderQ.copy(P.q); P.trailSt = {}; IW.camera.reset(); }
     if (A.s >= L - 0.5) {
       P.state = 'fly'; P.grounded = false; P.vel.copy(d.dirToWorld(new V3(0, -0.04, 1).normalize())).multiplyScalar(A.v).add(d.vel);
       P.pos.y = d.y + F.gearH - 0.05; P.q.setFromEuler(new THREE.Euler(-3 * deg, yaw, 0, 'YXZ'));

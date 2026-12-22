@@ -216,6 +216,7 @@
     it.state = 0; it.vel.set(0, 0, 0); it.ang.set(0, 0, 0);
     void d;
   }
+  Items.known = type => typeof type === 'string' && Object.prototype.hasOwnProperty.call(DEF, type) && !!BODY[type];
   Items.spawn = function (o) {
     const it = {
       id: o.id || Items.newId(), type: o.type, n: o.n || (DEF[o.type].n || 1),

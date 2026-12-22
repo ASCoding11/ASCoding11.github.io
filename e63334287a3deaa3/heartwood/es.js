@@ -22,6 +22,8 @@
     'Sell the planks at the market': 'Vende los tablones en el mercado', 'Collect your money': 'Recoge tu dinero',
     'Stand on a yellow pad to build': 'Párate en una placa amarilla para construir',
     'Next: {n}': 'Siguiente: {n}', 'Ready! Stand on its pad': '¡Listo! Párate en su placa', 'Step off, then back on': 'Sal de la placa y vuelve a pisarla', '{m} to go': 'Faltan {m}',
+    'Order for {w}': 'Pedido para {w}', 'Order for {w} done: +{m}': 'Pedido para {w} listo: +{m}',
+    'the school': 'la escuela', 'the bakery': 'la panadería', 'the boat yard': 'el astillero', 'the farm': 'la granja', 'the hotel': 'el hotel', 'the fire station': 'los bomberos', 'the library': 'la biblioteca', 'the music shop': 'la tienda de música',
     'Keep the camp growing': 'Sigue haciendo crecer el campamento',
 
     // labels over the camp
@@ -38,6 +40,12 @@
     'Sunny Meadow': 'Prado Soleado', 'Oak Forest': 'Bosque de Robles', 'Autumn Hills': 'Colinas de Otoño', 'Giant Redwoods': 'Secuoyas Gigantes',
     'Pine': 'Pino', 'Oak': 'Roble', 'Maple': 'Arce', 'Redwood': 'Secuoya', 'Cherry': 'Cerezo', 'Golden': 'Dorado', 'Plant cherry trees': 'Planta cerezos', 'Plant golden trees': 'Planta árboles dorados', 'Logs': 'Troncos',
     'Sawmill': 'Aserradero', 'Workshop': 'Taller', 'Market': 'Mercado',
+    'Tree nursery': 'Vivero de árboles', 'Drying kiln': 'Secadero de madera', 'Carving bench': 'Banco de tallado', 'Great Lodge': 'Gran Refugio',
+    'Tree nursery: every level, trees grow back faster': 'Vivero: con cada nivel, los árboles vuelven a crecer más rápido',
+    'Drying kiln: every level, everything sells for more': 'Secadero: con cada nivel, todo se vende más caro',
+    'Carving bench: every level, furniture sells for more': 'Banco de tallado: con cada nivel, los muebles se venden más caros',
+    'The Great Lodge stands!': '¡El Gran Refugio está en pie!', 'Great Lodge: floor {n}': 'Gran Refugio: piso {n}',
+    'Every sale pays {p}% more now, for good': 'Ahora cada venta paga un {p}% más, para siempre',
 
     // toasts
     '{a} is open!': '¡Ya puedes entrar a {a}!', 'A lumberjack joined your camp!': '¡Un leñador se sumó a tu campamento!',
@@ -127,7 +135,7 @@
     // rewarded ads (tycoon-ads.js)
     'Collect!': '¡Recoge!', 'Level {l}!': '¡Nivel {l}!', '+1 helper': '+1 ayudante', 'Buy now': 'Comprar ya',
     'YOUR GEAR': 'TUS HERRAMIENTAS', 'SHOP': 'TIENDA', 'CREW': 'CUADRILLA',
-    'Free cash': 'Dinero gratis', '2x for 1 h': '2x por 1 h', 'AD': 'ANUNCIO', 'Watch ad: double it': 'Ver anuncio: duplícalo',
-    'Watch an ad for free cash': 'Ver un anuncio para dinero gratis', 'Watch an ad: 2x for 1 hour': 'Ver un anuncio: 2x por 1 hora'
+    'Free cash': 'Dinero gratis', '2x for 3 min': '2x por 3 min', 'AD': 'ANUNCIO', 'Watch ad: +25%': 'Ver anuncio: +25%',
+    'Watch an ad for free cash': 'Ver un anuncio para dinero gratis', 'Watch an ad: 2x for 3 minutes': 'Ver un anuncio: 2x por 3 minutos'
   });
 })();

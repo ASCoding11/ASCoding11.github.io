@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+/* WWII: Ironwing: the flying checks. Run from the repo root with the site served:
+
+     python3 -m http.server 8765 &
+     node e63334287a3deaa3/ironwing/tests/play.js             all of it
+     node e63334287a3deaa3/ironwing/tests/play.js landing     one part (BASE=http://... for another address)
+
+   Everything goes through the ?test hooks (window.__IW__) and the game's own inputs, stepped without waiting.
+   landing   by hand with the mouse, direct mouse and touch; what must still go wrong; the wire holds whatever you do to the
+             stick; short landings still catch it; auto-land is quick, hands back control and is left alone by fighters.
+   fight     enemy fighters can be beaten: no faster than you flat out, slower round a long turn, and only 1 / 2 / 3 on you at
+             once; a new save starts on Recruit and a saved difficulty is left alone.
+   ending    pausing just after a win or a death still brings the results or the failed screen.
+   open      with the preview gate off (as on the day it opens): nothing of stats.js shows in flight, in a film or over the
+             pause menu, on a phone or a laptop, and its button is in the title menu. */
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8765', want = process.argv[2]; let bad = 0, n = 0;
+const ok = (c, what, more) => { n++; if (!c) bad++; console.log((c ? '  ok   ' : '  FAIL ') + what + (more !== undefined && (!c || process.env.V) ? ': ' + JSON.stringify(more) : '')); };
+async function open(b, o = {}) {
+  const c = await b.newContext(Object.assign({ viewport: o.vp || { width: 480, height: 300 } }, o.touch ? { hasTouch: true, isMobile: true } : {}));
+  await c.addInitScript(ls => { try { localStorage.setItem('ironwing:preview', '1'); localStorage.setItem('ironwing:terms', '1'); if (!sessionStorage.t) for (const k in ls) localStorage.setItem(k, ls[k]); sessionStorage.t = 1; } catch (e) {} }, o.ls || {});
+  const p = await c.newPage(); p.setDefaultTimeout(240000); p.errs = []; p.on('pageerror', e => p.errs.push(String(e)));
+  await p.goto(BASE + '/e63334287a3deaa3/ironwing/?q=0&noclouds' + (o.q == null ? '&test&unlock' : o.q)); await p.waitForFunction(() => window.IW && IW.state && IW.state() === 'menu');
+  if (o.q == null) await p.evaluate(() => __IW__.pauseLoop(true)); return p;
+}
+const start = async (p, id, diff) => { await p.evaluate(([id, d]) => { IW.save.diff = d; return __IW__.start(id, 0); }, [id, diff || 0]); await p.waitForFunction(() => IW.state() === 'play'); await p.evaluate(() => __IW__.step(5)); };
+
+// one approach to the Resolute from 1,600 m, flown by a simple hand that keeps its aim on the deck and its speed over the deck at v
+const approach = (p, o) => p.evaluate(o => {
+  const D = Math.PI / 180, P = IW.player, d = IW.units.decks()[0], td = d.touchdown(), V = THREE.Vector3, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = 1600; IW.S.control = o.mode === 'direct' ? 'direct' : 'aim';
+  const w = d.toWorld(o.x || 0, d.y + 2 + R * Math.tan((o.slope || 4) * D), td.z - R); __IW__.teleport(w.x, w.y, w.z, d.dir.x, -0.06, d.dir.z, (o.v || 58) + 12); P.gear = P.gearWant = 1; P.flaps = P.flapsWant = 1;
+  let vy = null, end = 'time', mx = 0, my = 0; const on = e => { if (vy == null) vy = +e.vy.toFixed(1); }; IW.on('touchdown', on);
+  for (let i = 0; i < 60 * 60; i++) {
+    const l = d.toLocal(P.pos), dz = td.z - l.z, rel = P.vel.distanceTo(d.vel), s = d.toWorld(o.aimX || 0, d.y + 2 + (o.up || 0), td.z + 30).sub(P.pos).normalize();
+    s.x += 0.008 * Math.sin(i / 37); s.y += 0.008 * Math.sin(i / 29); if (dz < 40 || P.grounded) s.copy(P.fwd()).setY(P.grounded ? (o.pull || 0) : 0); s.normalize();
+    const t = P.grounded ? 0 : cl(0.42 + ((o.v || 58) - rel) * 0.05, 0, 1);
+    if (o.mode === 'touch') IW.input.throttle = t; else { IW.input.sim('thrUp', P.throttle < t - 0.02); IW.input.sim('thrDown', P.throttle > t + 0.02); }
+    if (!o.mode) IW.camera.aim.copy(s); else {      // a stick has no circle to hold on the deck: this hand reads the glide slope and the line, as the HUD shows them
+      const err = d.y + 1.8 + Math.max(0, dz - 40) * Math.tan(3.5 * D) - l.y, q = cl((-3.5 * D + cl(err * 0.006, -0.06, 0.06) - Math.asin(P.vel.y / P.speed)) * 6 - P.w.p * 0.4 + 0.12, -0.5, 0.6);
+      const side = P.vel.clone().sub(d.vel).dot(d.toWorld(1, 0, 0).sub(d.toWorld(0, 0, 0))), r = cl((cl(l.x * 0.004 + side * 0.05, -0.35, 0.35) - P.bank()) * 1.6, -0.6, 0.6), I = IW.input;
+      if (o.mode === 'touch') { I.stick.x = P.grounded ? 0 : r; I.stick.y = P.grounded ? (o.pull || 0) : q; I.stick.active = true; } else { I.mdx = (r - mx) / 0.004 / IW.S.sens; I.mdy = (q - my) / 0.004 / IW.S.sens; mx = r * Math.exp(-2.2 / 60); my = q * Math.exp(-1.2 / 60); }
+    }
+    __IW__.step(1); if (P.state === 'rearm') { end = 'landed'; break; } if (!P.alive) { end = IW.mission.failReason; break; } if (dz < -160 && !P.grounded) { end = 'went round'; break; }
+  }
+  for (const a of ['thrUp', 'thrDown']) IW.input.sim(a, false); IW.input.stick.active = false; IW.input.stick.x = IW.input.stick.y = 0; IW.S.control = 'aim';
+  return { end, vy, byHand: IW.mission.stats.landedByHand };
+}, o);
+
+const PARTS = {
+  async landing(b) {
+    let p = await open(b); const land = async o => { await start(p, 'school'); const r = await approach(p, o); await p.waitForTimeout(r.end === 'landed' ? 0 : 2400); return r; };
+    for (const o of [{ slope: 3.5 }, { slope: 6, v: 62 }, { x: 120, v: 54 }]) { const r = await land(o); ok(r.end === 'landed' && r.vy > -6 && r.byHand === 1, 'mouse: a hand landing ' + JSON.stringify(o), r); }
+    let r = await land({ mode: 'direct', slope: 3.5 }); ok(r.end === 'landed', 'direct mouse: a hand landing', r);
+    r = await land({ v: 84 }); ok(/Too fast/.test(r.end), 'too fast is still a crash', r);
+    r = await land({ up: 260 }); ok(r.end === 'went round', 'pointing above the deck goes round again', r);
+    r = await land({ x: 320, aimX: 320 }); ok(r.end !== 'landed', 'pointing beside the ship is no landing', r);
+    // the wire
+    for (const pull of [0.27, 1]) { r = await land({ pull }); ok(r.end === 'landed', 'the wire holds with the mouse pulled up ' + pull, r); }
+    r = await p.evaluate(async () => { await __IW__.start('school', 0); __IW__.step(5); const P = IW.player, d = IW.units.decks()[0], f = d.dir, w = d.toWorld(0, d.y + 2.1, -114);      // wheels down just over the stern, well short of the wires, 58 m/s over the deck
+      __IW__.teleport(w.x, w.y, w.z, f.x, -0.03, f.z, 70); P.gear = P.gearWant = 1; P.flaps = P.flapsWant = 1; P.throttle = 0; let z = null; for (let i = 0; i < 900 && P.alive && P.state !== 'rearm'; i++) { IW.camera.aim.copy(P.fwd()).setY(0).normalize(); __IW__.step(1); if (z == null && P.grounded) z = d.toLocal(P.pos).z; } return { z, st: P.state, alive: P.alive, why: IW.mission.failReason, wires: d.wires }; });
+    ok(r.st === 'rearm' && r.z < r.wires[0], 'a landing short of the wires still rolls into one', r);
+    // auto-land
+    const auto = o => p.evaluate(async o => { await __IW__.start('school', 0); __IW__.step(5); const P = IW.player, d = IW.units.decks()[0], w = d.toWorld(900, d.y + 500, -6500), T = {}; __IW__.teleport(w.x, w.y, w.z, 1, 0, 0, 110);
+      IW.input.sim('land', true); __IW__.step(40); IW.input.sim('land', false); T.st = P.state; if (o.foe) T.foe = IW.mission.bandits({ n: 3, pos: P.pos.clone().add(new THREE.Vector3(0, 200, -900)), toward: P.pos.clone() }).length;
+      let i = 40; for (; i < 9000 && P.alive && P.state !== 'rearm'; i++) { if (o.cancel && i === 200) { IW.input.sim(o.cancel, true); __IW__.step(3); IW.input.sim(o.cancel, false); T.after = P.state; T.gear = P.gearWant; __IW__.step(60); T.later = P.state; break; } if (o.pull && P.state === 'fly') IW.camera.aim.copy(P.fwd()).setY(0.4).normalize(); __IW__.step(1); }
+      T.s = Math.round(i / 60); T.end = P.state; T.hp = P.hp; return T; }, o);
+    r = await auto({}); ok(r.st === 'autoland' && r.end === 'rearm' && r.s <= 32, 'auto-land from 6.5 km is down within 32 s', r);
+    r = await auto({ pull: 1 }); ok(r.end === 'rearm', 'auto-land survives the mouse pulled up on the wire', r);
+    r = await auto({ foe: 1 }); ok(r.end === 'rearm' && r.hp === 100, 'fighters leave an aircraft in auto-land alone', r);
+    for (const k of ['land', 'gear', 'thrUp']) { r = await auto({ cancel: k }); ok(r.after === 'fly' && r.later === 'fly' && r.gear === (k === 'gear' ? 0 : 1), 'auto-land hands back on ' + k, r); }
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+    p = await open(b, { touch: true, vp: { width: 844, height: 390 } });
+    for (const o of [{ mode: 'touch', slope: 3.5 }, { mode: 'touch', slope: 3.5, pull: 1 }]) { r = await land(o); ok(r.end === 'landed', 'touch: a hand landing ' + JSON.stringify(o), r); }
+    ok(!p.errs.length, 'no errors on touch', p.errs); await p.context().close();
+  },
+  async fight(b) {
+    for (const [name, sv, is] of [['a new save starts on Recruit', null, 0], ['a saved Regular stays Regular', 1, 1], ['a saved Veteran stays Veteran', 2, 2]]) {
+      const p = await open(b, { q: '', ls: sv == null ? {} : { 'ironwing:save': JSON.stringify({ v: 2, diff: sv, missions: {}, settings: {}, cp: null, seen: {}, last: null }) } });
+      const d = await p.evaluate(() => [IW.save.diff, (JSON.parse(localStorage.getItem('ironwing:save') || '{}')).diff]); ok(d[0] === is && (sv == null || d[1] === sv), name, d); await p.context().close(); }
+    const p = await open(b);
+    for (const diff of [0, 1, 2]) { await start(p, 'dawnstrike', diff);
+      const r = await p.evaluate(() => { __IW__.god(true); const V = THREE.Vector3, U = IW.units; for (const e of U.planes) if (!e.isPlayer) e.gone = true; __IW__.step(2);
+        const at = new V(3000, 900, -9000); __IW__.teleport(at.x, at.y, at.z, 0, 0, 1, 110); const six = []; for (let i = 0; i < 6; i++) six.push(U.spawnPlane({ kind: 'raider', role: 'fighter', team: 'red', pos: at.clone().add(new V(Math.sin(i) * 1500, 100, Math.cos(i) * 1500)), dir: new V(0, 0, 1), tag: 'test' }));
+        let most = 0, sum = 0; for (let i = 0; i < 30 * 60; i++) { __IW__.teleport(at.x, at.y, at.z, 0, 0, 1, 110); __IW__.step(1); if (i > 240) { const k = six.filter(e => e.alive && e.tgt === IW.player && !e.wait).length; most = Math.max(most, k); sum += k; } } return { most, mean: +(sum / 1560).toFixed(2) }; });
+      ok(r.most <= diff + 1 && r.mean > 0.5, ['Recruit', 'Regular', 'Veteran'][diff] + ': no more than ' + (diff + 1) + ' on you at once', r); }
+    await start(p, 'dawnstrike', 1);
+    const run = (kind, far) => p.evaluate(([kind, far]) => { __IW__.god(true); const V = THREE.Vector3, U = IW.units; for (const e of U.planes) if (!e.isPlayer) e.gone = true; __IW__.step(2);
+      const e = U.spawnPlane({ kind, role: 'fighter', team: 'red', pos: new V(3000, 1500, -9000), dir: new V(0, 0, 1), tag: 'test' }); let top = 0, turned = 0, n = 0, last = e.dir.clone();
+      for (let i = 0; i < 25 * 60; i++) { e.st = 'fight'; e.stT = 0; const d = e.dir.clone().setY(0).normalize(), a = far ? d : new V(-d.z, 0, d.x), w = e.pos.clone().addScaledVector(a, far ? 2500 : 500); __IW__.teleport(w.x, 1500, w.z, d.x, 0, d.z, 100); __IW__.step(1); if (i > 15 * 60) { top = Math.max(top, e.speed); turned += e.dir.angleTo(last); n++; } last.copy(e.dir); }
+      return { speed: Math.round(top), degPerS: +(turned / n * 60 / Math.PI * 180).toFixed(1) }; }, [kind, far]);
+    let r = await run('raider', true); ok(r.speed > 130 && r.speed <= 148, 'a Raider chasing from far off is no faster than the Kestrel (148 m/s)', r);
+    r = await run('ejet', true); ok(r.speed > 170, 'a Wraith jet still is', r);
+    r = await run('raider', false); ok(r.degPerS > 8 && r.degPerS < 24.5, 'a Raider that keeps turning is out-turned by the Kestrel (24.5 degrees a second)', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async ending(b) {
+    const p = await open(b);
+    for (const [how, scr] of [['complete', 'results'], ['fail', 'failed']]) for (const wait of [200, 3000]) {
+      await start(p, 'school'); await p.evaluate(() => __IW__.pauseLoop(false)); await p.evaluate(h => { IW.mission[h]('Test.'); }, how); await p.waitForTimeout(150); await p.evaluate(() => IW.app.pause()); const a = await p.evaluate(() => IW.state()); await p.waitForTimeout(wait);
+      const mid = await p.evaluate(() => IW.menus.cur); await p.evaluate(() => IW.app.resume()); await p.waitForTimeout(3000); const r = await p.evaluate(() => [IW.state(), IW.menus.cur]);
+      ok(a === 'paused' && mid === 'pause' && r[0] === 'results' && r[1] === scr, how + ', paused for ' + wait + ' ms: ' + scr + ' comes after Resume', [a, mid, r]); await p.evaluate(() => __IW__.pauseLoop(true)); }
+    await start(p, 'school'); await p.evaluate(() => { IW.mission.fail('Test.'); IW.app.pause(); IW.app.quit(); }); await p.waitForTimeout(2600); ok(await p.evaluate(() => IW.state() === 'menu' && IW.menus.cur === 'campaign'), 'quitting from that pause leaves nothing behind');
+    await start(p, 'school'); await p.evaluate(() => { IW.mission.fail('Test.'); }); await start(p, 'school'); await p.waitForTimeout(2600); ok(await p.evaluate(() => IW.state() === 'play' && !IW.mission.failed), 'nor does restarting');
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async open(b) {
+    const seen = p => p.evaluate(() => ['brlb-open', 'brlb-pin'].map(id => document.getElementById(id)).filter(e => e && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })).map(e => { const r = e.getBoundingClientRect(); return e.id + '@' + [r.left, r.top, r.right, r.bottom].map(Math.round).join(); }));
+    for (const o of [{ vp: { width: 844, height: 390 }, touch: true }, { vp: { width: 1366, height: 640 } }]) {
+      const at = o.vp.width + 'x' + o.vp.height, c = await b.newContext(Object.assign({ viewport: o.vp }, o.touch ? { hasTouch: true, isMobile: true } : {})); await c.route(/firebase|gstatic|googleapis/, r => r.abort());
+      await c.addInitScript(() => { Object.defineProperty(window, 'IW_PREVIEW', { get: () => false, set() {} }); localStorage.setItem('ironwing:terms', '1'); });
+      const p = await c.newPage(); p.setDefaultTimeout(240000); p.errs = []; p.on('pageerror', e => p.errs.push(String(e))); await p.goto(BASE + '/e63334287a3deaa3/ironwing/?q=0&noclouds'); await p.waitForFunction(() => window.IW && IW.state && IW.state() === 'menu');
+      await p.waitForFunction(() => document.getElementById('brlb-open')); await p.waitForTimeout(1200); const t = await p.evaluate(() => ({ in: !!document.querySelector('#title .col #brlb-open'), n: document.querySelectorAll('#brlb-open').length })); ok(t.in && t.n === 1, at + ': the button is in the title menu', t);
+      const over = await p.evaluate(() => { const q = document.getElementById('brlb-pin'); if (!q || !q.checkVisibility()) return []; const w = q.parentNode.getBoundingClientRect(); return [...document.querySelectorAll('#title button:not(#brlb-open)')].filter(e => { const r = e.getBoundingClientRect(); return !e.closest('.brlb') && r.width && !e.id.startsWith('brlb') && r.left < w.right && r.right > w.left && r.top < w.bottom && r.bottom > w.top; }).map(e => e.id || e.textContent); }); ok(!over.length, at + ': and covers no other button there', over);
+      await p.evaluate(() => IW.app.start('school', 0)); await p.waitForFunction(() => IW.state() === 'film'); await p.waitForTimeout(9500); let s = await seen(p); ok(!s.length, at + ': nothing over a film after 9 s', s);
+      await p.keyboard.press('Space'); await p.keyboard.press('Space'); await p.waitForFunction(() => IW.state() === 'play'); await p.evaluate(() => { if (document.exitPointerLock) document.exitPointerLock(); }); await p.waitForTimeout(9500); s = await seen(p); ok(!s.length, at + ': nothing in flight after 9 s untouched', s);
+      await p.evaluate(() => IW.app.pause()); await p.waitForTimeout(9000); s = await seen(p); ok(!s.length && await p.evaluate(() => IW.state() === 'paused'), at + ': nothing over the pause menu', s);
+      ok(!p.errs.length, at + ': no errors', p.errs); await c.close();
+    }
+  }
+};
+(async () => { const b = await chromium.launch(); for (const k of Object.keys(PARTS)) { if (want && want !== k) continue; console.log(k); try { await PARTS[k](b); } catch (e) { ok(false, k + ' stopped: ' + e.message.split('\n')[0]); } } await b.close(); console.log(bad ? bad + ' of ' + n + ' failed' : 'all ' + n + ' passed'); process.exit(bad ? 1 : 0); })();

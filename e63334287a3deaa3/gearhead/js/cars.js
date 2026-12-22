@@ -247,26 +247,31 @@
       for (k in people) people[k].used = false;
       slackers = {}; benchN = 0; core.slackers().forEach(function (x) { slackers[x.key] = x; });
       // the cashier behind the register, ringing it up while there is money in it
-      for (var ci = 0; ci < (S.staff.cashier || 0); ci++) { var cp = person('c' + ci, 'cashier'); if (helper(cp, 'cashier:' + ci, L.REG.x - 0.8 + ci * 1.6, L.REG.z - 1.3, dt, L.REG.x - 0.8 + ci * 1.6, L.REG.z + 4)) cp.work = S.till > 0 && cp.moving < 0.5; }
+      for (var ci = 0, nh = core.staffCount('cashier'); ci < nh; ci++) { var cp = person('c' + ci, 'cashier'); if (helper(cp, 'cashier:' + ci, L.REG.x - 0.8 + ci * 1.6, L.REG.z - 1.3, dt, L.REG.x - 0.8 + ci * 1.6, L.REG.z + 4)) cp.work = S.till > 0 && cp.moving < 0.5; }
       // the valet waits on the cars' lane and runs to each bay as a waiting car is brought in
       if (valetJob && (valetJob.t -= dt) <= 0) valetJob = null;
-      for (ci = 0; ci < (S.staff.valet || 0); ci++) {
-        var vp = person('va' + ci, 'valet'), vb = valetJob && ci === 0 ? L.BAYS[valetJob.bay] : null;
-        if (helper(vp, 'valet:' + ci, vb ? vb.x - 2.4 : -4 + ci * 9, vb ? vb.z + 5.5 : -15.5, dt, vb ? vb.x : -4 + ci * 9, vb ? vb.z : -30)) vp.work = false;
+      for (ci = 0, nh = core.staffCount('valet'); ci < nh; ci++) {   // (past three, the Extra Hands stand a step back from the others)
+        var vp = person('va' + ci, 'valet'), vb = valetJob && ci === 0 ? L.BAYS[valetJob.bay] : null, vx = -4 + (ci % 3) * 9 + (ci > 2 ? 2 : 0), vz = ci > 2 ? -14 : -15.5;
+        if (helper(vp, 'valet:' + ci, vb ? vb.x - 2.4 : vx, vb ? vb.z + 5.5 : vz, dt, vb ? vb.x : vx, vb ? vb.z : -30)) vp.work = false;
       }
       // the detailer polishes the car that just finished, then waits by the front of the bays
-      for (ci = 0; ci < (S.staff.detailer || 0); ci++) {
-        var dp = person('d' + ci, 'detailer'), busy = core.detailBusy(ci) > 0 && dp.bay != null ? L.BAYS[dp.bay] : null;
-        if (helper(dp, 'detailer:' + ci, busy ? busy.x + 1.8 : -22 + ci * 14, busy ? busy.z + 2.6 : -15.5, dt, busy ? busy.x : -22 + ci * 14, busy ? busy.z : -30)) dp.work = !!busy && dp.moving < 0.5;
+      for (ci = 0, nh = core.staffCount('detailer'); ci < nh; ci++) {
+        var dp = person('d' + ci, 'detailer'), busy = core.detailBusy(ci) > 0 && dp.bay != null ? L.BAYS[dp.bay] : null, dx0 = -22 + (ci % 3) * 14 + (ci > 2 ? 2.4 : 0);
+        if (helper(dp, 'detailer:' + ci, busy ? busy.x + 1.8 : dx0, busy ? busy.z + 2.6 : -15.5, dt, busy ? busy.x : dx0, busy ? busy.z : -30)) dp.work = !!busy && dp.moving < 0.5;
       }
       // the foreman walks to whoever is slacking, or to the upgrade they just bought, or patrols the bays
-      if (S.staff.foreman > 0) {
+      if (core.staffCount('foreman') > 0) {
         var fp = person('fo0', 'foreman'), fs = null;
         for (k in slackers) { var sp = people[pkey(k)]; if (sp && sp.hk === k) { fs = sp; break; } }
         if (foremanTo && (foremanTo.t -= dt) <= 0) foremanTo = null;
         if (!fs && !foremanTo && (fp.tx == null || Math.hypot(fp.tx - fp.x, fp.tz - fp.z) < 0.3)) { var nb = core.bays(), bb = L.BAYS[Math.floor(Math.random() * nb)]; fp.tx = bb.x + 3.2; fp.tz = bb.z + 6; }
         var ft = fs ? { x: fs.x + 1.2, z: fs.z + 1.2 } : foremanTo || { x: fp.tx, z: fp.tz };
         fp.hk = 'foreman:0'; fp.pose = null; walkTo(fp, ft.x, ft.z, dt, fs ? fs.x : ft.x, fs ? fs.z : ft.z - 4); fp.work = !!foremanTo && fp.moving < 0.5;
+      }
+      // more foremen (Extra Hands) walk the bays
+      for (ci = 1, nh = core.staffCount('foreman'); ci < nh; ci++) {
+        var f2 = person('fo' + ci, 'foreman'); if (f2.tx == null || Math.hypot(f2.tx - f2.x, f2.tz - f2.z) < 0.3) { var b2 = L.BAYS[Math.floor(Math.random() * core.bays())]; f2.tx = b2.x - 3 + ci; f2.tz = b2.z + 7 + ci; }
+        f2.pose = null; walkTo(f2, f2.tx, f2.tz, dt); f2.work = false;
       }
       // mechanics at their bays
       var bl = core.bayList();
@@ -276,9 +281,14 @@
         var side = b.cust ? (b.cust.job === 'tire' ? -1.6 : 1.6) : 2.6;
         if (helper(p, 'mechanic:' + b.i, bay.x + side, bay.z + (working ? 1.4 : 4.5), dt, bay.x, bay.z)) p.work = working && p.moving < 0.5;
       });
+      // assistants (mechanics past the number of bays, core.mechAssist) work the other side of a bay
+      for (ci = 0, nh = core.staffCount('mechanic') - bl.length; ci < nh; ci++) {
+        var ab = bl[ci % bl.length], a0 = L.BAYS[ab.i], ap = person('ma' + ci, 'mechanic'), aw = !!(ab.cust && ab.cust.t > 1.2 && LF.arrived(ab.i));
+        ap.pose = null; walkTo(ap, a0.x + (ab.cust && ab.cust.job === 'tire' ? 1.6 : -1.6), a0.z + (aw ? 0.6 : 5.5), dt, a0.x, a0.z); ap.work = aw && ap.moving < 0.5;
+      }
       // salespeople by the desk, or with a buyer
       var deals = S.buyers.filter(function (b) { return b.st === 'deal'; });
-      for (var i = 0; i < S.staff.sales; i++) {
+      for (var i = 0, ns = core.staffCount('sales'); i < ns; i++) {
         var p = person('s' + i, 'sales'), b = deals[i], spot = b ? dispSpot(b.uid) : null;
         var ok = spot ? helper(p, 'sales:' + i, spot.x + 2.2, spot.z + 2, dt, spot.x, spot.z) : helper(p, 'sales:' + i, L.DESK.x - 2 + i * 1.5, L.DESK.z + 1.4, dt, L.DESK.x, L.DESK.z + 6);
         if (ok) p.work = !!spot && p.moving < 0.5;
@@ -290,8 +300,8 @@
         p.buyer = b.id; p.ready = b.t >= 2;
       });
       // restorers round the restoration car
-      if (core.has('resto')) for (i = 0; i < S.staff.restorer; i++) { var r = person('r' + i, 'restorer'), a = i / 4 * Math.PI * 2 + 0.6; if (helper(r, 'restorer:' + i, L.RESTO.x + Math.cos(a) * 3, L.RESTO.z + Math.sin(a) * 3.4, dt, L.RESTO.x, L.RESTO.z)) r.work = !!S.resto && !core.restoreReady() && r.moving < 0.5; }
-      if (core.has('parts')) for (i = 0; i < S.staff.factory; i++) { var f = person('f' + i, 'factory'); walkTo(f, -150 - 12 + i * 4, -10 + 12.5, dt, -150 - 12 + i * 4, -10); f.work = S.kits < 20; }
+      if (core.has('resto')) for (i = 0, ns = core.staffCount('restorer'); i < ns; i++) { var r = person('r' + i, 'restorer'), a = i / 4 * Math.PI * 2 + (i > 3 ? 1.4 : 0.6); if (helper(r, 'restorer:' + i, L.RESTO.x + Math.cos(a) * 3, L.RESTO.z + Math.sin(a) * 3.4, dt, L.RESTO.x, L.RESTO.z)) r.work = !!S.resto && !core.restoreReady() && r.moving < 0.5; }
+      if (core.has('parts')) for (i = 0, ns = core.staffCount('factory'); i < ns; i++) { var f = person('f' + i, 'factory'); walkTo(f, -150 - 12 + i * 4, -10 + 12.5, dt, -150 - 12 + i * 4, -10); f.work = true; }
       // gallery visitors
       var nGal = core.allCars().filter(function (c) { return c.gal; }).length;
       for (i = 0; i < Math.min(5, nGal); i++) {

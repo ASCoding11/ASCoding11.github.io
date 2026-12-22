@@ -117,6 +117,27 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.144', title: 'Sky Duel has a whole new sky, and new planes to fill it', kind: 'feature',
+     cover: 'New planes, new world!', tags: ['Sky Duel'], items: [
+      'All four planes are rebuilt, with a pilot at the controls, real engines, and wing flaps and tails that move as you turn',
+      'Fly over snowy peaks, striped red canyons and blue lakes, and look for the sailing boats, the little villages and the lighthouse',
+      'Fluffier clouds to fly through, and a new view from every cockpit',
+      'Each ring now shows what it gives you: a spanner, a missile or a flare',
+      'Pick your plane from pictures of the real thing, in your colour']},
+    {date: '2026-12-22', version: '2.143', title: 'Tower Defense is a real little world now', kind: 'feature',
+     cover: 'Brand-new 3D look!', tags: ['Tower Defense'], items: [
+      'All six towers are rebuilt, and each one changes as it levels up: crossbows, barrel mortars, a swinging frost bell, sparking coils, lances and a golden sun',
+      'Meet the Gloom up close: Skitters scurry on six legs, Duskmoths flap, Splitblobs wobble, and the Gloomwarden stomps in with a crown',
+      'Every map is a proper island, with cobbled roads, street lanterns, lily ponds, cliffs and waves rolling in',
+      'Health bars now show how much health is left. Before, they looked empty']},
+    {date: '2026-12-22', version: '2.142', title: 'Asteroid Run goes solid: eight new runners, tiles you can almost touch and a sky full of rocks', kind: 'feature',
+     cover: 'New runners and tunnels', tags: ['Asteroid Run'], items: [
+      'All eight runners are full 3D models with swinging arms and legs, and each one carries the last spark on its back',
+      'Every zone has its own kind of tile: metal panels, frost, rubble, glowing circuits and more',
+      'Cracked tiles break into pieces that drop one by one, ice has cracks deep inside, and goo bubbles',
+      'Look through the holes: stars, clouds, planets and drifting rocks',
+      'Miss a jump and the camera looks down as your runner tumbles away',
+      'The levels, speeds and jumps are exactly the same, so your best times still count']},
     {date: '2026-12-22', version: '2.141', title: 'Bed Battles: faster fights, real loot drops', kind: 'feature',
      cover: 'Faster, snappier fights', tags: ['Bed Battles'], items: [
       'Copper and silver ingots and moonstones now pop out of the forges and land on the pad, ready to grab.',

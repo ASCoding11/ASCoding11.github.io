@@ -44,8 +44,8 @@
     'Auto-Run is on: every part runs by itself and nobody slacks.': 'Auto-Run está activo: todo funciona solo y nadie holgazanea.',
     'Every part needs its own manager to run by itself (and to earn while you’re away). Managed workers sometimes slack off: tap them, or hire a Supervisor.': 'Cada parte necesita su propio gerente para funcionar sola (y para ganar mientras no estás). A veces los trabajadores con gerente holgazanean: tócalos o contrata una supervisora.',
     // rewarded ads
-    '2x for 1 h': '2x por 1 h', 'Free cash': 'Dinero gratis', 'Watch an ad: 2x income for 1 hour': 'Mira un anuncio: ingresos x2 por 1 hora', 'Watch an ad for free cash': 'Mira un anuncio para ganar dinero gratis',
-    'Watch ad: double it': 'Mira un anuncio: duplícalo',
+    '2x for 3 min': '2x por 3 min', 'Free cash': 'Dinero gratis', 'Watch an ad: 2x income for 3 minutes': 'Mira un anuncio: ingresos x2 por 3 minutos', 'Watch an ad for free cash': 'Mira un anuncio para ganar dinero gratis',
+    'Watch ad: +25%': 'Mira un anuncio: +25%',
     'Goal done!': '¡Meta cumplida!', 'Trophy: {n}': 'Trofeo: {n}', '+2% income for good': '+2% de ingresos para siempre',
     'Not enough cash': 'Falta dinero', 'You need {c} more.': 'Te faltan {c}.',
     'Welcome to Idle Mine Tycoon!': '¡Bienvenido a Idle Mine Tycoon!', 'Tap the miner to dig. Every tap pays!': 'Toca al minero para cavar. ¡Cada toque paga!',
@@ -123,7 +123,7 @@
     'Your {a} in cash goes too: the new run starts with {b}.': 'También se va tu dinero ({a}): la nueva vuelta empieza con {b}.',
     'Your boost ran for {t} of that time.': 'Tu potenciador funcionó {t} de ese tiempo.',
     '{n}: manager': '{n}: gerente', '{n}: hired hand': '{n}: ayudante',
-    'Buy now': 'Comprar ya', '{n}: level {l}': '{n}: nivel {l}', '+1 slot': '+1 puesto',
+    'Buy now': 'Comprar ya', '{n}: level {l}': '{n}: nivel {l}', '+1 free': '+1 gratis',
     'Hired hands {n}/{m}': 'Ayudantes {n}/{m}', 'Extra miners: +{p}% output each.': 'Mineros extra: +{p}% de producción cada uno.', 'Now +{p}%.': 'Ahora +{p}%.',
     // the big moments, and who earns what
     'New shaft': 'Pozo nuevo', '{o}: digs {x} times what the shaft above does': '{o}: saca {x} veces lo que el pozo de arriba',
@@ -164,6 +164,15 @@
     'Any shaft to level 400': 'Cualquier pozo al nivel 400', 'Old pro': 'Gran veterano', 'Cash in for Stars 3 times': 'Canjea por Estrellas 3 veces',
     'Serial starter': 'Siempre de nuevo', 'Cash in for Stars 10 times': 'Canjea por Estrellas 10 veces', 'Star power': 'Poder estelar', 'Constellation': 'Constelación',
     'Many hands': 'Muchas manos', 'Hire 10 hired hands': 'Contrata a 10 ayudantes', 'Stargazer': 'Mirando las estrellas', 'Earn 1,000 Stars': 'Gana 1.000 Estrellas',
-    'Off the charts': 'Fuera de escala', 'Earn $1aa': 'Gana $1aa'
+    'Off the charts': 'Fuera de escala', 'Earn $1aa': 'Gana $1aa',
+    // what is special about each mine
+    'Soft rock: every tap chips off 3 times as much.': 'Roca blanda: cada toque arranca 3 veces más.', 'Icy rails: the minecart runs 40% faster.': 'Rieles helados: la vagoneta va un 40% más rápido.',
+    'Hot air: the lift runs 40% faster.': 'Aire caliente: el ascensor va un 40% más rápido.', 'Low gravity: the lift and every wagon carry half as much again.': 'Poca gravedad: el ascensor y cada vagón llevan la mitad más.',
+    'Crystal echo: every 10th sale pays 3 times as much.': 'Eco de cristal: una de cada 10 ventas paga 3 veces más.', 'Echo x{n}!': '¡Eco x{n}!',
+    // the Golden Headframe
+    'Golden Headframe': 'Torre Dorada', 'GOLDEN HEADFRAME': 'TORRE DORADA', 'Floor {n}: all income +{p}%, for good': 'Piso {n}: +{p}% de ingresos, para siempre', 'Golden Headframe: floor {n}': 'Torre Dorada: piso {n}',
+    'Headframe floor {n}: {c}': 'Torre, piso {n}: {c}', 'Floor {n}': 'Piso {n}', 'All income +{p}%, for good. It stays when you cash in.': '+{p}% de ingresos, para siempre. Se queda cuando canjeas.',
+    'Build floor {n} for {c}': 'Construir el piso {n} por {c}', 'Open every mine first': 'Primero abre todas las minas', 'Now: income x{x}': 'Ahora: ingresos x{x}',
+    'Every floor is +{p}% on all income, for good. It never runs out, and it stays when you cash in.': 'Cada piso suma +{p}% a todos los ingresos, para siempre. Nunca se acaba y se queda cuando canjeas.'
   });
 })();
