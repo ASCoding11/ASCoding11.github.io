@@ -44,6 +44,11 @@ const HZ = 1000 / 60;
     r = await p.evaluate((ms) => { SW.mission.start('lunch-rush'); __tick(ms, 2); const a = SW.mission.clock.left, t1 = document.querySelector('.obj-clock').textContent, h1 = document.querySelector('.obj-clock').hidden; __tick(ms, 300); const t2 = document.querySelector('.obj-clock').textContent;
       SW.mission.clock.left = 9; __tick(ms, 2); const late = document.querySelector('.obj-clock').classList.contains('late'); SW.mission.fail('x'); __tick(ms, 2); return { a, t1, h1, t2, late, after: document.querySelector('.obj-clock').hidden, clock: SW.mission.clock }; }, HZ);
     ok(!r.h1 && /^\d:\d\d$/.test(r.t1) && r.t1 !== r.t2, 'Lunch Rush shows its clock counting down (' + r.t1 + ' then ' + r.t2 + ')'); ok(r.late, 'the clock turns red in the last 10 s'); ok(r.after && !r.clock, 'and goes away with the job');
+    // ---- a job's lines stop with it: giving one up says no more, and the next one starts with its own
+    r = await p.evaluate((ms) => { const line = () => (document.querySelector('.sw-subs').hidden ? '' : document.querySelector('.sub-line').textContent), more = () => { SW.hud.say('Odell', 'left over 1'); SW.hud.say('Odell', 'left over 2'); };
+      SW.mission.start('lunch-rush'); const own = line(); more(); __tick(ms, 2); SW.mission.abandon(); __tick(ms, 2); const quit = line(); more(); __tick(ms, 2); SW.mission.start('lunch-rush'); __tick(ms, 2); const next = line();
+      let late = 0; for (let i = 0; i < 20; i++) { __tick(ms, 60); if (/left over/.test(line())) late++; } SW.mission.abandon(); __tick(ms, 300); return { own, quit, next, late }; }, HZ);
+    ok(r.own && !r.quit && r.next === r.own && !r.late, 'a job given up says no more, and the next starts with its own line (' + [r.own.slice(0, 24), r.quit, r.next.slice(0, 24), r.late].join(' | ') + ')');
     // ---- an objective with no place has no distance and no arrow
     r = await p.evaluate((ms) => { __tick(ms, 400); SW.mission.objective = { text: 'Lose the Harbor Patrol', x: null, z: null, r: 0 }; __tick(ms, 10); const q = (s) => document.querySelector(s).hidden; const a = [q('.obj-dist'), q('.mini-dist')]; SW.mission.objective = null; __tick(ms, 2); return a; }, HZ);
     ok(r[0] && r[1], 'an objective with no place shows no distance');

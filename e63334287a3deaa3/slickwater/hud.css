@@ -294,7 +294,7 @@
 .t-car { right: calc(var(--pr) + 4px); bottom: calc(var(--pb) + 4px); display: grid; grid-template-columns: 76px 116px; grid-template-rows: 52px 82px; gap: 8px; grid-template-areas: "exit hb" "brake gas"; }
 .t-car .b-exit { grid-area: exit; } .t-car .b-hb { grid-area: hb; letter-spacing: 0; } .t-car .b-brake { grid-area: brake; align-self: end; height: 70px; } .t-car .b-gas { grid-area: gas; background: rgba(var(--sw-accent-rgb), .45); }
 .t-sys { top: var(--pt); right: var(--pr); display: flex; flex-direction: column; gap: 8px; }
-.t-sys .tb { width: 48px; height: 48px; } .t-sys .tb span { display: none; }
+.t-sys .tb { width: 48px; height: 48px; } .t-sys .tb span { display: none; } .sw-tc:not(.is-car) .b-horn { display: none; }
 
 /* ================================================================== touch-screen HUD layout (landscape phones) */
 .sw-is-touch { --fs: 14px; --fs-l: 15px; --side: clamp(210px, 29vw, 300px); --map: clamp(92px, 27vh, 128px); --pt: max(10px, env(safe-area-inset-top)); --pb: max(10px, env(safe-area-inset-bottom)); --pl: max(10px, env(safe-area-inset-left)); --pr: max(10px, env(safe-area-inset-right)); --gap: 6px; }
@@ -340,6 +340,7 @@
 /* very short screens (a small phone on its side with the browser's bars showing): the title fits, and the cash sits beside the
    minimap so that nothing reaches the thumb stick */
 @media (max-height: 380px) { .sw-is-touch { --map: 94px; } }
+@media (max-width: 760px) { .sw-hud.touch .hc-tc { right: calc(var(--pr) + 250px); } .sw-hud.touch .hc-bc { right: calc(var(--pr) + 212px); } }      /* small phones: clear of the heat meter and the pedals */
 @media (max-height: 350px) {
   .pitch { display: none; } .tag { margin-bottom: 6px; } .wake { margin: 8px 0 10px; }
   .title-band { overflow-y: auto; align-items: safe center; }

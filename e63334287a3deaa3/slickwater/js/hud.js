@@ -53,6 +53,7 @@
     gas: '<path ' + ST + ' d="M5 13l7-7 7 7 M5 19l7-7 7 7"/>',
     brake: '<path ' + ST + ' d="M5 5l7 7 7-7 M5 11l7 7 7-7"/>',
     hand: '<path ' + ST + ' d="M7 21V4h6.5a4.5 4.5 0 010 9H7"/>',
+    horn: '<path ' + ST + ' d="M4 9.5h4l8-5v15l-8-5H4z M19 9a4.5 4.5 0 010 6"/>',
     exit: '<path ' + ST + ' d="M10 4H4v16h6 M9 12h11 M16 8l4 4-4 4"/>',
     car: '<path fill="currentColor" d="M3 12l3-6h12l3 6v6h-3v2h-3v-2H9v2H6v-2H3zM7.5 8l-1.8 4h12.6l-1.8-4z"/>',
     walk: '<path fill="currentColor" d="M12 2h3v3h-3zM10 7h5l3 5-2.5 1.2L14 10.6V14l3 8h-3.2L11 15l-2 7H6l3-9V10l-2.5 3.5L4 12z"/>',
@@ -92,6 +93,7 @@
     show(D.banner, true); timers.banner = secs || 3.4; restartAnim(D.banner);
   };
   H.say = (who, line) => { if (!built || !line) return; subsQ.push([who ? T(String(who)) : '', T(String(line))]); if (!timers.subs) nextSub(); };
+  H.hush = () => { subsQ.length = 0; if (built && timers.subs) { timers.subs = 0; show(D.subs, false); } };      // a job given up or begun: nothing left over from the last one is said
   H.hint = (text) => { if (!built) return; if (text == null) { show(D.hint, false); return; } txt(D.hintT, T(String(text))); show(D.hint, true); restartAnim(D.hint); };
   H.toggleMap = () => setMap(!mapOpen);
   H.mapOpen = () => mapOpen;
@@ -200,7 +202,7 @@
       '</svg><ul class="legend">' +
       '<li><b>' + T('Left thumb') + '</b> ' + T('Drag anywhere on the left to walk or steer.') + '</li>' +
       '<li><b>' + T('Right thumb') + '</b> ' + T('Drag on the right half to look around.') + '</li>' +
-      '<li><b>' + T('Buttons') + '</b> ' + T('Run and Drive on foot; Gas, Brake, Handbrake and Exit in a car.') + '</li>' +
+      '<li><b>' + T('Buttons') + '</b> ' + T('Run and Drive on foot; Gas, Brake, Handbrake, Horn and Exit in a car.') + '</li>' +
       '<li><b>' + T('Top') + '</b> ' + T('Map and Pause.') + '</li></ul></div>';
     const keysHow = '<div class="how-keys">' +
       '<div class="krow"><span class="kset">' + kc('W') + kc('A') + kc('S') + kc('D') + '</span><span>' + T('Walk, or drive and steer') + '</span></div>' +
@@ -399,6 +401,7 @@
     mkb('b-gas', 'Gas', 'gas', () => { tc.gas = 1; pedals(); }, () => { tc.gas = 0; pedals(); }, car);
     mkb('b-map', 'Map', 'map', () => setMap(!mapOpen), nop, sys);
     mkb('b-pause', 'Pause', 'pause', () => SW.game.pause(), nop, sys);
+    mkb('b-horn', 'Horn', 'horn', () => I.set('horn', 1), () => I.set('horn', 0), sys);      // shown only in a car
     D.tFoot = foot; D.tCar = car;
 
     const R = 52;
@@ -428,7 +431,7 @@
   function touchRelease() {
     if (!tRoot) return;
     tc.gas = tc.brk = 0; tc.stick = tc.look = null; tc.sx = tc.sz = 0;
-    ['moveX', 'moveZ', 'sprint', 'brake', 'use'].forEach((a) => SW.input.set(a, 0));
+    ['moveX', 'moveZ', 'sprint', 'brake', 'use', 'horn'].forEach((a) => SW.input.set(a, 0));
     tRoot.querySelectorAll('.tb.down').forEach((b) => b.classList.remove('down'));
     if (D.stick) { sty(D.stick, 'transform', 'none'); sty(D.knob, 'transform', 'none'); D.stick.classList.remove('live'); }
   }

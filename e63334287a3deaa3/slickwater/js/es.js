@@ -17,7 +17,7 @@
     // ---------------- how to play ----------------
     'Left thumb': 'Pulgar izquierdo', 'Right thumb': 'Pulgar derecho', 'Buttons': 'Botones', 'Top': 'Arriba',
     'Drag anywhere on the left to walk or steer.': 'Arrastra en cualquier parte de la izquierda para caminar o girar.', 'Drag on the right half to look around.': 'Arrastra en la mitad derecha para mirar alrededor.',
-    'Run and Drive on foot; Gas, Brake, Handbrake and Exit in a car.': 'A pie: Correr y Subir. En el auto: Acelerar, Frenar, Freno de mano y Bajar.', 'Map and Pause.': 'Mapa y Pausa.',
+    'Run and Drive on foot; Gas, Brake, Handbrake, Horn and Exit in a car.': 'A pie: Correr y Subir. En el auto: Acelerar, Frenar, Freno de mano, Bocina y Bajar.', 'Map and Pause.': 'Mapa y Pausa.',
     'Walk, or drive and steer': 'Caminar, o conducir y girar', 'Mouse': 'Ratón', 'Look around (click the view first)': 'Mirar alrededor (primero haz clic en la vista)', 'Shift': 'Shift', 'Space': 'Espacio', 'Esc': 'Esc',
     'Run': 'Correr', 'Get in or out of a car': 'Subir o bajar de un auto', 'Handbrake': 'Freno de mano', 'Horn, camera near or far': 'Bocina, cámara cerca o lejos', 'City map, pause': 'Mapa de la ciudad, pausa',
     'Walk up to any car and get in. Parked ones are quieter to take.': 'Acércate a cualquier auto y súbete. Los estacionados llaman menos la atención.',

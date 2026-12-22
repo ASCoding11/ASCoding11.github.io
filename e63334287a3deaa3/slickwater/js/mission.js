@@ -185,7 +185,7 @@
     errored = false; cars = []; timers = []; ends = []; M.clock = null; M.gauge = null; holdKey = ''; holdT = 0; suppress(false);
     M.active = def; M.objective = null; M.phase = 'setup';
     const ctx = M.ctx = makeCtx(def);
-    hidePrompt();
+    hidePrompt(); hush();
     SW.emit('mission:start', def);
     if (SW.hud && SW.hud.banner) SW.hud.banner(def.title, def.giver ? SW.T('for {g}', { g: def.giver }) : '');
     if (def.brief) ctx.say(def.giver || '', SW.T(def.brief));
@@ -210,7 +210,8 @@
   /* What the Jobs list shows for a job: 'done', 'open', or 'locked'; repeat jobs are 'open' for good. */
   M.status = (def) => (doneId(def.id) && !def.repeat ? 'done' : canStart(def) ? 'open' : 'locked');
   M.missing = (def) => (def.requires ? [].concat(def.requires).filter((id) => !doneId(id)).map((id) => (byId[id] ? byId[id].title : id)) : []);
-  M.abandon = () => { if (M.active) finish(M.active, 'fail', SW.T('Mission abandoned')); };
+  const hush = () => { if (SW.hud && SW.hud.hush) SW.hud.hush(); };       // drops what the last job still had to say
+  M.abandon = () => { if (!M.active) return; hush(); finish(M.active, 'fail', SW.T('Mission abandoned')); };
   let avail = [], dirty = true;
   M.available = () => { refresh(); return avail.slice(); };
   function refresh() {
