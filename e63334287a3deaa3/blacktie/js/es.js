@@ -164,6 +164,11 @@
     'Team in position.': 'Equipo en posición.', 'Response team arriving.': 'Llega el equipo de respuesta.', 'Second squad on site.': 'Segunda escuadra en el lugar.', 'Elite squad deployed.': 'Escuadra de élite desplegada.',
     'Air unit inbound. Keep him pinned.': 'Unidad aérea en camino. No lo dejen moverse.', 'We have lost the air unit!': '¡Perdimos la unidad aérea!', 'Air unit breaking off.': 'La unidad aérea se retira.',
     // the places they name (each comes after "hacia")
+    // the full map
+    'Map': 'Mapa', 'You': 'Tú', 'Goal': 'Objetivo', 'Way out': 'Salida', 'Guard in sight': 'Guardia a la vista', 'Where you last saw one': 'Donde viste uno por última vez', 'Zoom in': 'Acercar', 'Zoom out': 'Alejar', 'Back to you': 'Volver a ti',
+    'Map: streets, rooms, your goal and the guards you have seen': 'Mapa: calles, habitaciones, tu objetivo y los guardias que ya viste', 'Tap the small map for the whole one': 'Toca el mapa pequeño para ver el mapa completo',
+    'Piazza': 'Plaza', 'Cathedral': 'Catedral', 'Waterfront': 'Paseo marítimo', 'Harbour': 'Puerto', 'Lemon terraces': 'Limoneros', 'Main street': 'Calle principal', 'Watchtower': 'Torre de vigilancia', 'First tunnel': 'Primer túnel', 'Belvedere': 'Mirador', 'Lemon farm': 'Finca de limones', 'Viaduct': 'Viaducto', 'Cove': 'Caleta',
+    'Bus stop': 'Parada del autobús', 'Second tunnel': 'Segundo túnel', 'Top road': 'Ruta alta', 'Piazzetta': 'Plazoleta', 'Church square': 'Plaza de la iglesia', 'Beach': 'Playa', 'Study': 'Estudio', 'Villa gate': 'Entrada de la villa', 'Service gate': 'Puerta de servicio', 'Cliff steps': 'Escalera del acantilado',
     'town': 'el pueblo', 'piazza': 'la plaza', 'cathedral steps': 'la escalinata de la catedral', 'waterfront': 'el paseo marítimo', 'harbour': 'el puerto', 'villa terrace': 'la terraza de la villa', 'villa gate': 'la entrada de la villa', 'lemon terraces': 'los limoneros', 'main street': 'la calle principal',
     'watchtower': 'la torre de vigilancia', 'villa': 'la villa', 'first tunnel': 'el primer túnel', 'belvedere': 'el mirador', 'lemon farm': 'la finca de limones', 'viaduct': 'el viaducto', 'cove': 'la caleta', 'bus stop': 'la parada del autobús', 'second tunnel': 'el segundo túnel', 'top road': 'la ruta alta',
     'piazzetta': 'la plazoleta', 'church square': 'la plaza de la iglesia', 'beach': 'la playa'

@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Kartwheel: new karts, racers and scenery": "Kartwheel: nuevos karts, pilotos y paisajes",
+    "New karts and scenery": "Nuevos karts y paisajes",
+    "Kartwheel": "Kartwheel",
+    "Archive": "Archivo",
+    "All eight racers and their karts are rebuilt: light ones carry a whip flag, heavy ones a roll bar and big pipes, and every kart wears its number.": "Los ocho pilotos y sus karts están rehechos: los ligeros llevan una banderita, los pesados una barra antivuelco y escapes grandes, y cada kart luce su número.",
+    "All four tracks have new scenery: a full grandstand, windmills and balloons, a boardwalk with beach huts, a volcano with rivers of lava, and a space station.": "Las cuatro pistas tienen paisajes nuevos: una tribuna llena, molinos y globos, un paseo de madera con casetas de playa, un volcán con ríos de lava y una estación espacial.",
+    "The karts drive exactly as before. Pick Modern under Graphics to see the most detail. Kartwheel is in the Archive tab.": "Los karts se manejan igual que antes. Elige Modern en Graphics para ver más detalle. Kartwheel está en la pestaña Archivo.",
     "Bed Battles: everything is blocks and pixel art now": "Bed Battles: ahora todo son bloques y pixel art",
     "Blocky new look": "Nuevo estilo de bloques",
     "Bed Battles": "Bed Battles",

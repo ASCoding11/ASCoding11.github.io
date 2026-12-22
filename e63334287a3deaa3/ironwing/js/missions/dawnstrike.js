@@ -8,7 +8,7 @@
   let G = null;
   const flotAt = t => FLOT.clone().add(new V3(Math.sin(FH), 0, Math.cos(FH)).multiplyScalar(FS * t));
   IW.missions.register({
-    id: 'dawnstrike', num: 1, aa: 0.75, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
+    id: 'dawnstrike', num: 1, strike: true, aa: 0.75, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
     line: 'Two destroyers and a cruiser, steaming east. Sink the destroyers.',
     briefing: [
       'A scout found an enemy flotilla at first light, about twelve kilometres north of us and heading east to shell our landing beaches. Two destroyers screen a cruiser.',

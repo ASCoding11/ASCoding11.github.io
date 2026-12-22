@@ -372,7 +372,7 @@
   // ---------------------------------------------------------------- rearm and relaunch
   function startRearm(deck) {
     if (P.state === 'rearm') return;
-    P.state = 'rearm'; P.rearmT = 0; P.deck = deck; P.throttle = 0; P.landings++; P.landed = false;
+    P.state = 'rearm'; P.rearmT = 0; P.back = undefined; P.deck = deck; P.throttle = 0; P.landings++; P.landed = false;
     IW.hud.toast('Refuel, rearm, repair');
     IW.emit('landed', deck);
   }
@@ -380,10 +380,31 @@
     P.rearmT += dt; const d = P.deck;
     // ride the deck (it moves with the ship)
     P.vel.copy(d.vel); P.pos.addScaledVector(P.vel, dt); P.rpm = IW.damp(P.rpm, 0.2, 2, dt);
+    if (P.rearmT > T.rearm - 0.7 && P.back === undefined && (P.back = wayBack(d))) cutFade(1);
     if (P.rearmT > T.rearm) {
+      const back = P.back; if (back) {
+        P.state = 'fly'; P.place({ pos: back.pos, dir: back.dir, speed: P.jet ? T.rejoin.jetSpeed : T.rejoin.speed }); IW.mission.gather(); if (IW.touchUI) IW.touchUI.syncThrottle();
+        IW.hud.toast('Back to the fight'); IW.emit('rearmed', d); return;
+      }
       const spot = d.launch(); P.state = 'fly'; P.loadout && P.place({ deck: d, lx: spot.lx, lz: spot.lz });
       IW.hud.toast(READY); IW.emit('rearmed', d);
     }
+  }
+
+  /* rearmed on a strike mission (def.strike) with the target still far off: the way back out is cut as the way home is. The
+     picture fades and comes back in the air short of the nearest target, your wingmen beside you. Never where an enemy aircraft
+     is near or heavy guns already reach; if there is no such place, or it is no distance, you launch from the deck. */
+  function wayBack(d) {
+    const M = IW.mission, U = IW.units, R = T.rejoin, o = M.def && M.def.strike && M.objs.find(o => o.state === 'active' && !o.optional && o.marker), m = o && o.id !== 'land' && o.marker(); if (!m) return null;
+    const from = d.toWorld(0, 0, 0).setY(0), L = [].concat(m).map(e => (e.pos || e).clone().setY(0)).sort((a, b) => a.distanceTo(from) - b.distanceTo(from)); if (!L.length) return null;
+    const line = L[0].clone().sub(from), far = line.length(); line.normalize(); if (far < R.from + 500) return null;
+    for (const r of [0, 700, 1400]) for (const turn of [0, 25, -25, 50, -50, 75, -75]) {      // straight on first, then further round to either side, then further out
+      const dir = line.clone().applyAxisAngle(new V3(0, 1, 0), turn * deg), pos = L[0].clone().addScaledVector(dir, -R.from - r); pos.y = Math.max(P.jet ? R.jetAlt : R.alt, IW.world.landAt(pos.x, pos.z) + 250);
+      if (U.planes.some(e => e.alive && !e.isPlayer && e.team === 'red' && !e.lame && e.pos.distanceTo(pos) < R.clear)) continue;
+      if (U.ships.concat(U.structures).some(e => e.alive && e.team === 'red' && (e.isShip || e.kind === 'flak') && e.pos.distanceTo(pos) < R.flak)) continue;
+      return { pos, dir };
+    }
+    return null;
   }
 
   /* ---------------------------------------------------------------- auto-land: a scripted approach in the deck's frame.
@@ -410,7 +431,7 @@
     for (let i = 0; i <= 60; i++) { const t = i / 60, u = 1 - t; pts.push(new V3(l0.x, l0.y, l0.z).multiplyScalar(u * u * u).addScaledVector(c1, 3 * u * u * t).addScaledVector(c2, 3 * u * t * t).addScaledVector(F0, t * t * t)); }
     for (let i = 1; i <= 30; i++) pts.push(F0.clone().lerp(Tz, i / 30));
     const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + pts[i].distanceTo(pts[i - 1]));
-    path = { d, pts, len, s: 0, t: 0, cut: len[len.length - 1] > T.autoland.cut * 2, v: P.vel.clone().sub(d.vel).length(), yaw: 0 };
+    path = { d, pts, len, s: 0, t: 0, cut: len[len.length - 1] > T.autoland.cut * 2 && (IW.mission.stats.autolands ? T.autoland.again : T.autoland.cut), v: P.vel.clone().sub(d.vel).length(), yaw: 0 };
     P.state = 'autoland'; P.gearWant = 1; P.flapsWant = 1; P.autolanded = true;
     IW.hud.toast('Auto-land: on approach'); IW.emit('autoland');
   }
@@ -425,7 +446,7 @@
     // the cut to short finals
     let cut = false;
     if (A.cut && A.t > 1) cutFade(1);
-    if (A.cut && A.t > 1.7) { A.cut = false; cut = true; A.s = L - T.autoland.cut; A.v = 62; P.gear = P.flaps = 1; cutFade(0); }
+    if (A.cut && A.t > 1.7) { A.s = L - A.cut; A.cut = 0; cut = true; A.v = 62; P.gear = P.flaps = 1; cutFade(0); }
     P.gear = IW.clamp(P.gear + dt / F.gearTime, 0, 1); P.flaps = IW.clamp(P.flaps + dt * 0.5, 0, 1); P.ctl.gear = P.gear; P.ctl.flaps = P.flaps;
     const far = L - A.s > 2400; A.v = IW.damp(A.v, far ? 105 : T.autoland.speed - (A.s > L - 1700 ? 8 : 0), far ? 0.5 : 0.35, dt); A.s = Math.min(L, A.s + A.v * dt);
     let i = 1; while (i < A.len.length - 1 && A.len[i] < A.s) i++;

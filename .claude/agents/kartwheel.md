@@ -15,7 +15,7 @@ Kartwheel: an arcade kart racer for eight racers on four original tracks, with p
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/kartwheel/`: `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/kartwheel/`: `index.html`, `places.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `racers.js`
 - Docs: there is no README entry of its own; see the "Archived Back Room games" point in `README.md`, then the code itself.
 
 ## What it uses (detected from the code)

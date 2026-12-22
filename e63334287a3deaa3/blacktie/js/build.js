@@ -292,6 +292,21 @@
     g.computeBoundingSphere();
     return g;
   }
+  // Low: a block of 128 m is a lot to draw for the corner of it that is in view, so its bigger meshes are cut into four
+  // by where their triangles lie. The four share one set of vertices, and each is skipped when it is out of the picture:
+  // the same picture from fewer triangles. -> a group that stands in for the mesh
+  function quarter(mesh, c) {
+    var g = mesh.geometry, I = g.index.array, P = g.attributes.position.array, mx = c.x0 + CH / 2, mz = c.z0 + CH / 2, part = [[], [], [], []], i, out = new T.Group();
+    if (I.length < 6000) return mesh;
+    for (i = 0; i < I.length; i += 3) { var a = I[i] * 3, b = I[i + 1] * 3, d = I[i + 2] * 3; part[((P[a] + P[b] + P[d]) / 3 > mx ? 1 : 0) + ((P[a + 2] + P[b + 2] + P[d + 2]) / 3 > mz ? 2 : 0)].push(I[i], I[i + 1], I[i + 2]); }
+    part.forEach(function (ix) {
+      if (!ix.length) return; var q = new T.BufferGeometry(), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], k, v; for (k in g.attributes) q.setAttribute(k, g.attributes[k]);
+      q.setIndex(new T.BufferAttribute(new I.constructor(ix), 1)); ix.forEach(function (n) { for (v = 0; v < 3; v++) { var x = P[n * 3 + v]; if (x < lo[v]) lo[v] = x; if (x > hi[v]) hi[v] = x; } });
+      q.boundingBox = new T.Box3(new T.Vector3().fromArray(lo), new T.Vector3().fromArray(hi)); q.boundingSphere = q.boundingBox.getBoundingSphere(new T.Sphere());
+      var m = new T.Mesh(q, mesh.material); m.receiveShadow = mesh.receiveShadow; m.castShadow = mesh.castShadow; m.matrixAutoUpdate = false; out.add(m);
+    });
+    out.matrixAutoUpdate = false; out.visible = mesh.visible; if (mesh.parent) { mesh.parent.add(out); mesh.parent.remove(mesh); } return out;
+  }
   B.finish = function () {
     var R = RP.R, low = R.qname === 'low';
     B.range = B.RANGE[R.qname] || B.RANGE.medium; RP.MapTex.veilU.value = B.range.near;
@@ -538,7 +553,7 @@
         // the finest terrain mesh is made the first time it is wanted, a few milliseconds' worth a frame; until
         // then the chunk shows in the middle mesh
         var wantN = inR && c.vTn;
-        if (wantN && !c.tn && !c._tnTried && performance.now() - t0 < 6) { c.tn = landMesh(c, rg.steps[0]); c._tnTried = true; }
+        if (wantN && !c.tn && !c._tnTried && performance.now() - t0 < 6) { c.tn = landMesh(c, rg.steps[0]); c._tnTried = true; if (c.tn && RP.R.qname === 'low') c.tn = quarter(c.tn, c); }
         if (wantN && !c.tn) wantN = false;
         setVis(c.tn, wantN);
         var seen = !c.box || _fr.intersectsBox(c.box);

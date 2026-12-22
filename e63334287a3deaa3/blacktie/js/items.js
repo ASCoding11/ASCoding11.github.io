@@ -17,8 +17,14 @@
   IT.clear = function () { IT.list.forEach(function (it) { if (it.g.parent) it.g.parent.remove(it.g); if (it.hl && it.hl.parent) it.hl.parent.remove(it.hl); }); IT.list = []; (IT.debrisList || []).forEach(function (d) { d.g.parent && d.g.parent.remove(d.g); }); IT.debrisList = []; };
 
   function ring(col) {
-    var m = new T.Mesh(new T.RingGeometry(0.36, 0.42, 28), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(1.6), transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false }));
+    var m = new T.Mesh(new T.RingGeometry(0.36, 0.42, 28), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(1.6), transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false, forceSinglePass: true }));   // (flat: one pass draws both sides)
     m.rotation.x = -Math.PI / 2; m.position.y = 0.015; m.renderOrder = 4; return m;
+  }
+  // a pickup's parts as one mesh, their colours in its vertices; one material a kind, as rough and as metal as the parts were
+  var MATS = {}, FEEL = { health: [0.5, 0], armour: [0.84, 0], ammo: [0.54, 0.32], mod: [0.58, 0.14] };
+  function oneMesh(g, kind) {
+    var m = RP.farMesh(g), f = FEEL[kind]; m.name = ''; m.visible = true; m.castShadow = true; m.material = MATS[kind] || (MATS[kind] = new T.MeshStandardMaterial({ vertexColors: true, roughness: f[0], metalness: f[1] }));
+    while (g.children.length) g.remove(g.children[0]); g.add(m);
   }
   function add(it) { RP.R.scene.add(it.g); IT.list.push(it); return it; }
 
@@ -45,8 +51,7 @@
       var mk = kind.slice(4), band = { suppressor: '#9aa0a6', extmag: '#c9a34a', scope: '#6aa7e8', grip: '#7fcf8a' }[mk] || '#ffffff';
       var cs = new T.Mesh(new T.BoxGeometry(0.3, 0.09, 0.2), std('#1b1c1e', 0.6, 0.2)); cs.position.y = 0.045; g.add(cs);
       var bd = new T.Mesh(new T.BoxGeometry(0.305, 0.03, 0.06), std(band, 0.5)); bd.position.y = 0.07; g.add(bd);
-      g.traverse(function (o) { if (o.isMesh) o.castShadow = true; });
-      g.add(ring(band)); g.position.set(x, y, z); g.rotation.y = Math.random() * 6.28;
+      oneMesh(g, 'mod'); g.add(ring(band)); g.position.set(x, y, z); g.rotation.y = Math.random() * 6.28;
       return add({ kind: 'mod', mod: mk, g: g, rest: true, t: 0 });
     }
     if (kind === 'health') {
@@ -62,8 +67,7 @@
       var l = new T.Mesh(new T.BoxGeometry(0.31, 0.03, 0.15), std('#3c4334', 0.5, 0.4)); l.position.y = 0.19; g.add(l);
       var hd = new T.Mesh(new T.BoxGeometry(0.1, 0.025, 0.03), std('#202020', 0.5, 0.3)); hd.position.y = 0.215; g.add(hd);
     }
-    g.traverse(function (o) { if (o.isMesh) o.castShadow = true; });
-    if (RP.Vehicles && RP.Vehicles.mergeChildren) RP.Vehicles.mergeChildren(g);
+    oneMesh(g, /health|armour/.test(kind) ? kind : 'ammo');
     g.add(ring({ health: '#d64b3c', armour: '#3c7bd6', ammo: '#c9a34a' }[kind]));
     g.position.set(x, y, z); g.rotation.y = Math.random() * 6.28;
     return add({ kind: kind, g: g, rest: true, t: 0 });
