@@ -16,7 +16,7 @@
   var P = RP.Player = {};
 
   P.create = function (spot, loadout) {
-    var a = RP.Chars.spawn('agent'); a.isPlayer = true;
+    var a = RP.Chars.spawn('agent'); a.isPlayer = true; if (RP.Locker) RP.Locker.person(a);
     RP.R.scene.add(a.root);
     var p = {
       actor: a, team: 'player', alive: true, radius: TU.radius, height: 1.8,
@@ -68,6 +68,7 @@
   function setHeld(p, id) {
     p.cur = id;
     var m = id === 'fists' ? null : WP.dress(WP.model(id), p.inv[id] && p.inv[id].mods);
+    if (RP.Locker) RP.Locker.gun(id, m);
     p.actor.hold(m); p.model = m;
     RP.emit('weapon', p);
   }
