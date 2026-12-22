@@ -6,6 +6,7 @@
  *                    so a game can brighten them when braking. Draw both with MK.mat({ env }).
  *   MK.wheel(opts)   one wheel turning round the x axis, the same from both sides, so a game can use one InstancedMesh
  *   MK.buggy(spec)   an open dune buggy with a roll cage, a driver and long suspension, given back the same way as MK.car
+ *   MK.racer(spec)   an open-wheel racing car with wings, sidepods and a halo
  *   MK.CARS          ready shapes: hatch, compact, sedan, exec, coupe, gt, muscle, suv, offroad, pickup, van, super, hyper,
  *                    concept, convertible, classic
  *
@@ -327,6 +328,100 @@
     const wheels = []; s.wb.forEach((z, i) => both((g) => wheels.push({ x: g * (s.W / 2 - s.ww / 2), y: s.wr, z, r: s.wr, w: s.ww, front: i === 0 })));
     if (s.parts) return { parts: split(out), tail: MK.join(tail), wheels, spec: s };
     const g = MK.join(out), t = MK.join(tail); return { geo: g, tail: t, wheels, spec: s, tris: (g.index.count + t.index.count) / 3 };
+  };
+
+  // A wing: sections along x, each { x, y, z: middle, c: chord, a: how far the back edge is tipped up, t: thickness, k: how
+  // much it is hollowed on top }. The front edge is toward +z.
+  function foil(st, m) {
+    const rows = st.map((q) => {
+      const th = q.t == null ? 0.1 : q.t, k = q.k == null ? 0.07 : q.k, ca = Math.cos(q.a || 0), sa = Math.sin(q.a || 0), P = [];
+      for (let i = 0; i <= 2 * m; i++) { // from the back edge over the top to the front edge, and back underneath
+        const up = i <= m, u = up ? 1 - i / m : i / m - 1, s = u * u * (3 - 2 * u) * 0.4 + u * 0.6, h = th * (1.48 * Math.sqrt(s) - 0.63 * s - 1.76 * s * s + 1.42 * s * s * s - 0.5 * s * s * s * s);
+        const v = (up ? h : -h) - k * Math.sin(PI * s), w = 0.5 - s; P.push([q.x, q.y + (v * ca - w * sa) * q.c, q.z + (w * ca + v * sa) * q.c]);
+      }
+      return P;
+    });
+    const right = st[1].x > st[0].x, g = sheet(rows, () => 'w', right).w, ends = [];
+    for (const last of [false, true]) {
+      const r = rows[last ? rows.length - 1 : 0], idx = [];
+      for (let i = 0; i < m; i++) { const A = i, B = i + 1, C = 2 * m - i - 1, E = 2 * m - i; if (last === right) idx.push(A, C, B, A, E, C); else idx.push(A, B, C, A, C, E); }
+      const e = new T.BufferGeometry(); e.setAttribute('position', new T.BufferAttribute(new Float32Array(r.flat()), 3)); e.setIndex(idx); e.computeVertexNormals(); ends.push(e);
+    }
+    return MK.join([g, ...ends]);
+  }
+  MK.foil = foil;
+
+  /* An open-wheel racing car, 6.1 m long and 2 m wide: nose and tub, sidepods, engine cover with its air intake and fin, a
+   * halo, wings, floor and suspension. The driver's helmet, the wheels and the flap of the rear wing are left to the game,
+   * because they move. body (tub, pods, engine cover), team (endplates, fin, mirrors), second (wings and stripes),
+   * carbon and cam are colours; list true gives { list, rings, wheels } instead of one shape: the pieces unpainted (white,
+   * darker where little light gets in), each named by userData.tag, for a game that paints them itself; rings are the
+   * lofts of the nose, the sidepod (left) and the engine cover, for MK.patch. detail 0..2 */
+  MK.racer = function (o) {
+    const s = Object.assign({ body: '#d61f2c', team: null, second: '#ffd21f', carbon: '#23262c', cam: '#101012', detail: 1 }, o), D = s.detail, out = [];
+    const FIN = { body: { r: 0.24, m: 0.2 }, team: { r: 0.26, m: 0.2 }, second: { r: 0.26, m: 0.2 }, carbon: { r: 0.5, m: 0.25 }, cam: { r: 0.4 } };
+    const put = (g, t) => {
+      MK.paint(g, s.list ? '#ffffff' : s[t] || s.body, FIN[t]);
+      const P = g.attributes.position.array, N = g.attributes.normal.array, C = g.attributes.color.array;
+      for (let i = 0; i < P.length; i += 3) { const k = lerp(0.5, 1, smooth(0.06, 0.42, P[i + 1])) * (1 - 0.35 * Math.max(0, -N[i + 1])); C[i] *= k; C[i + 1] *= k; C[i + 2] *= k; }
+      out.push(tag(g, t));
+    }, both = (f) => { f(1); f(-1); }, seg = [10, 18, 28][D], sub = [1, 2, 3][D], flat = D ? 0.006 : 0;
+    const bar = (p, r, t, o2) => put(MK.tube(p, r, D ? 7 : 4, o2 || { straight: true }), t || 'carbon');
+    const side = (pts, d, x, t) => put(MK.at(MK.slab(pts.map((p) => [-p[0], p[1]]), d, D ? Math.min(0.006, d / 3) : 0), x, 0, 0, 0, PI / 2), t); // an upright plate from [z, y] points
+    const lie = (pts, d, y, t) => put(MK.at(MK.slab(pts, d, D ? 0.006 : 0), 0, y, 0, PI / 2), t);                                        // a flat one from [x, z] points
+    // the nose, the tub and the sides of the cockpit
+    const nose = [[3.17, 0.245, 0.07, 0.03, 0.03, 2.3], [3.04, 0.25, 0.115, 0.055, 0.05, 2.5], [2.5, 0.32, 0.15, 0.085, 0.085, 2.7], [1.95, 0.405, 0.2, 0.13, 0.13, 2.9], [1.4, 0.45, 0.265, 0.175, 0.2, 3.1], [0.85, 0.46, 0.335, 0.215, 0.27, 3.2], [0.5, 0.46, 0.385, 0.225, 0.31, 3.2], [-0.1, 0.46, 0.415, 0.22, 0.32, 3.2], [-0.55, 0.46, 0.4, 0.2, 0.32, 3]].map((r) => ({ z: r[0], y: r[1], w: r[2], f: r[3], b: r[4], n: r[5] }));
+    put(MK.loft(nose, { axis: 'z', seg: seg + 2, sub, cap: ['round', 'flat'] }), 'body');
+    put(MK.patch(nose, { wide: 0.075, t: [0.06, 0.66], grid: [D ? 4 : 2, D ? 14 : 6], off: 0.004 }), 'second');
+    { // the padded edge of the cockpit, with the dark of the seat inside it
+      const n = [8, 14, 20][D], P = []; for (let i = 0; i <= n; i++) { const a = -PI / 2 + i / n * PI * 2, z = 0.15 + 0.49 * Math.sin(a); P.push([0.275 * Math.cos(a) * (1 - 0.18 * Math.max(0, Math.sin(a))), lerp(0.79, 0.685, smooth(-0.34, 0.5, z)), z]); }
+      put(MK.tube(P, 0.052, D ? 8 : 5, { straight: true }), 'body');
+      const h = P.slice(0, n).map((p) => [p[0] * 0.98, p[2]]); put(MK.at(MK.slab(h, 0.02, 0), 0, 0.695, 0, PI / 2), 'carbon');
+    }
+    // the engine cover: the intake over the driver's head, sweeping down to the gearbox, and the fin on it
+    const cover = [[-0.25, 1.0, 0.13, 0.125, 0.12, 2.2, 2.2], [-0.42, 0.93, 0.165, 0.205, 0.34, 2.1, 2.4], [-0.8, 0.72, 0.29, 0.37, 0.4, 1.7, 3], [-1.3, 0.6, 0.305, 0.37, 0.34, 1.6, 3], [-1.8, 0.52, 0.225, 0.29, 0.24, 1.7, 2.6], [-2.25, 0.47, 0.135, 0.17, 0.13, 2, 2], [-2.48, 0.46, 0.085, 0.09, 0.08, 2, 2]].map((r) => ({ z: r[0], y: r[1], w: r[2], f: r[3], b: r[4], n: r[5], nb: r[6] }));
+    put(MK.loft(cover, { axis: 'z', seg, sub, cap: ['flat', 'round'] }), 'body');
+    put(MK.loft([{ z: -0.243, y: 1.0, w: 0.105, f: 0.1, b: 0.095 }, { z: -0.246, y: 1.0, w: 0.105, f: 0.1, b: 0.095 }], { axis: 'z', seg, sub: 1, cap: 'flat' }), 'carbon');
+    side([[-0.72, 1.02], [-1.0, 1.045], [-2.28, 0.93], [-2.3, 0.6], [-1.3, 0.85]], 0.02, 0, 'team');
+    put(MK.at(MK.box(0.2, 0.055, 0.13, 0.02), 0, 1.185, -0.4), 'cam'); put(MK.at(MK.box(0.04, 0.06, 0.08, 0.01), 0, 1.14, -0.4), 'carbon');
+    bar([[0, 0.58, -2.15], [0, 0.655, -2.56]], D ? [0.05, 0.058] : 0.055); put(MK.at(MK.box(0.11, 0.13, 0.62, D ? 0.03 : 0), 0, 0.52, -2.61, -0.05), 'carbon'); // the exhaust, and the crash box the rear light sits on
+    const pod = [[0.67, 0.6, 0.5, 0.185, 0.135, 0.12, 3.2], [0.6, 0.61, 0.5, 0.215, 0.16, 0.14, 3.4], [0.35, 0.635, 0.49, 0.25, 0.175, 0.19, 3.5], [-0.15, 0.645, 0.46, 0.265, 0.17, 0.25, 3.5], [-0.7, 0.57, 0.4, 0.235, 0.145, 0.24, 3.2], [-1.2, 0.43, 0.34, 0.19, 0.105, 0.2, 2.8], [-1.75, 0.3, 0.29, 0.13, 0.07, 0.15, 2.4], [-2.1, 0.22, 0.27, 0.08, 0.05, 0.1, 2.2]].map((r) => ({ z: r[0], x: r[1], y: r[2], w: r[3], f: r[4], b: r[5], n: r[6] }));
+    both((g) => {
+      const mir = (q) => g > 0 ? q : MK.at(q, 0, 0, 0, 0, 0, 0, -1, 1, 1);
+      put(mir(MK.loft(pod, { axis: 'z', seg, sub, cap: ['flat', 'round'] })), 'body');
+      put(mir(MK.loft([0.671, 0.674].map((z) => ({ z, x: 0.6, y: 0.5, w: 0.155, f: 0.105, b: 0.09, n: 3.2 })), { axis: 'z', seg, sub: 1, cap: 'flat' })), 'carbon'); // the inlet
+      put(mir(MK.patch(pod, { a: [PI * 0.33, PI * 0.6], t: [0.16, 0.74], grid: [D ? 4 : 2, D ? 10 : 4], off: 0.005 })), 'second');
+      // mirrors, turning vanes and the front wing's endplates
+      put(MK.at(D ? MK.ball(0.105, 0.05, 0.055, D > 1 ? 12 : 8) : MK.box(0.19, 0.08, 0.08, 0), g * 0.56, 0.81, 0.68), 'team'); bar([[g * 0.5, 0.79, 0.68], [g * 0.33, 0.65, 0.72]], 0.014);
+      side([[1.2, 0.12], [1.08, 0.4], [0.86, 0.5], [0.8, 0.12]], 0.02, g * 0.56, 'carbon'); if (D) side([[1.34, 0.12], [1.26, 0.3], [1.08, 0.36], [1.04, 0.12]], 0.016, g * 0.46, 'carbon');
+      side([[3.12, 0.07], [3.09, 0.17], [2.94, 0.29], [2.6, 0.36], [2.5, 0.34], [2.5, 0.07]], 0.022, g * 0.985, 'team');
+      side([[-2.17, 1.17], [-2.93, 1.17], [-2.95, 1.1], [-2.95, 0.78], [-2.8, 0.54], [-2.46, 0.5], [-2.26, 0.7], [-2.16, 0.95]], 0.04, g * 0.585, 'team');
+      bar([[g * 0.06, 0.5, -2.3], [g * 0.07, 0.86, -2.2], [g * 0.07, 1.06, -2.27], [g * 0.07, 1.03, -2.42]], 0.02, 'carbon', D ? { sub: 3 } : { straight: true });
+      // suspension: two wishbones and a push rod at each corner, and a brake drum
+      const F = [g * 0.7, 0.52, 1.85], f = [g * 0.7, 0.23, 1.85], R = [g * 0.65, 0.54, -1.72], r = [g * 0.65, 0.23, -1.72], th = D ? 0.017 : 0.024;
+      bar([[g * 0.18, 0.5, 2.12], F], th); bar([[g * 0.24, 0.53, 1.5], F], th); bar([[g * 0.16, 0.31, 2.16], f], th); bar([[g * 0.24, 0.3, 1.45], f], th);
+      bar([[g * 0.16, 0.5, -1.42], R], th); bar([[g * 0.12, 0.46, -2.15], R], th); bar([[g * 0.2, 0.22, -1.42], r], th); bar([[g * 0.14, 0.22, -2.15], r], th); bar([[g * 0.1, 0.38, -1.72], [g * 0.66, 0.38, -1.72]], 0.032);
+      if (D) { bar([[g * 0.22, 0.6, 1.74], [g * 0.68, 0.27, 1.85]], 0.015); bar([[g * 0.18, 0.41, 2.2], [g * 0.69, 0.37, 2.02]], 0.014); for (const [z, y, x] of [[1.85, 0.36, 0.665], [-1.72, 0.38, 0.62]]) put(MK.at(MK.wheelTurn([[0, -0.05], [0.17, -0.05], [0.19, -0.02], [0.19, 0.06]], 14), g * x, y, z, 0, g > 0 ? 0 : PI), 'carbon'); }
+    });
+    // the halo: a hoop round the driver's head on one leg in front
+    { const H = [[0.32, 0.84, -0.33], [0.35, 0.905, -0.02], [0.355, 0.915, 0.36], [0.315, 0.91, 0.6], [0.17, 0.905, 0.72], [0, 0.9, 0.745]], P = H.concat(H.slice(0, 5).reverse().map((p) => [-p[0], p[1], p[2]])); bar(P, 0.027, 'carbon', { sub: D ? 3 : 1 }); bar([[0, 0.9, 0.745], [0, 0.65, 0.95]], D ? [0.024, 0.034] : 0.03); }
+    // the floor, its raised edges, and the diffuser at the back
+    const hf = [[0.28, 1.12], [0.62, 1.0], [0.78, 0.66], [0.79, -1.12], [0.6, -1.32], [0.53, -1.5], [0.5, -2.05]]; lie(hf.concat(hf.slice().reverse().map((p) => [-p[0], p[1]])), 0.035, 0.11, 'carbon');
+    both((g) => bar([[g * 0.78, 0.14, 0.64], [g * 0.8, 0.15, -0.3], [g * 0.785, 0.15, -1.1]], 0.02));
+    put(MK.at(MK.box(1.02, 0.028, 0.78, flat), 0, 0.225, -2.34, 0.32), 'carbon'); for (const x of D ? [-0.51, -0.3, -0.1, 0.1, 0.3, 0.51] : [-0.51, 0.51]) side([[-1.98, 0.1], [-2.68, 0.17], [-2.72, 0.35]], 0.016, x, 'carbon');
+    // the wings: three pieces in front, one and the beam at the back (the flap over it is the game's)
+    const m = [3, 5, 8][D], sp = (q) => q.slice(1).reverse().map((p) => Object.assign({}, p, { x: -p.x })).concat(q);
+    put(foil(sp([{ x: 0, y: 0.165, z: 3.05, c: 0.3, a: 0.02 }, { x: 0.22, y: 0.15, z: 3.03, c: 0.34, a: 0.05 }, { x: 0.5, y: 0.115, z: 2.98, c: 0.36, a: 0.1 }, { x: 0.8, y: 0.125, z: 2.93, c: 0.35, a: 0.1 }, { x: 0.98, y: 0.13, z: 2.9, c: 0.34, a: 0.08 }]), m), 'second');
+    both((g) => {
+      put(foil([{ x: 0.19, y: 0.22, z: 2.84, c: 0.17, a: 0.12 }, { x: 0.45, y: 0.195, z: 2.77, c: 0.22, a: 0.34 }, { x: 0.8, y: 0.2, z: 2.71, c: 0.22, a: 0.36 }, { x: 0.98, y: 0.2, z: 2.69, c: 0.2, a: 0.34 }].map((q) => Object.assign(q, { x: g * q.x })), m), 'second');
+      put(foil([{ x: 0.19, y: 0.245, z: 2.72, c: 0.12, a: 0.15 }, { x: 0.45, y: 0.275, z: 2.61, c: 0.17, a: 0.52 }, { x: 0.8, y: 0.285, z: 2.55, c: 0.17, a: 0.55 }, { x: 0.98, y: 0.275, z: 2.54, c: 0.15, a: 0.5 }].map((q) => Object.assign(q, { x: g * q.x })), m), 'carbon');
+      bar([[g * 0.075, 0.15, 3.0], [g * 0.075, 0.25, 2.98]], 0.012);
+    });
+    put(foil(sp([{ x: 0, y: 1.0, z: -2.42, c: 0.44, a: 0.12, t: 0.12, k: 0.1 }, { x: 0.3, y: 1.0, z: -2.42, c: 0.44, a: 0.14, t: 0.12, k: 0.1 }, { x: 0.57, y: 1.02, z: -2.42, c: 0.4, a: 0.1, t: 0.12, k: 0.1 }]), m + 1), 'second');
+    for (const [y, z, a] of D ? [[0.44, -2.5, 0.15], [0.52, -2.62, 0.45]] : [[0.47, -2.52, 0.3]]) put(foil([{ x: -0.57, y, z, c: 0.2, a }, { x: 0.57, y, z, c: 0.2, a }], m), 'carbon');
+    const wheels = [[0.88, 0.36, 1.85, 0.36, 0.38, true], [0.86, 0.38, -1.72, 0.38, 0.46, false]].flatMap((w) => [1, -1].map((g) => ({ x: g * w[0], y: w[1], z: w[2], r: w[3], w: w[4], front: w[5] })));
+    if (s.list) return { list: out, rings: { nose, pod, cover }, wheels };
+    const g = MK.join(out); return { geo: g, wheels, rings: { nose, pod, cover }, tris: g.index.count / 3 };
   };
 
   /* r radius, w width, rim: 'five' | 'multi' | 'steel' | 'dish' | 'turbine' | 'aero' | 'wire', c rim colour, tyre colour,

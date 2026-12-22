@@ -148,6 +148,24 @@
     }
     return g;
   };
+  // A skin lying on part of a loft: a stripe, a panel, a sticker. `rings` and `axis` are the loft's own; a: [from, to] is the
+  // angle round it (PI / 2 is the top on axis z), t: [from, to] how far along (0..1), grid: [round, along], off: how far
+  // it stands off the surface. wide: half a width in metres instead of `a`, for a strip along the top that stays as wide all
+  // the way (axis z). uv: [u0, v0, u1, v1] maps a picture on it, u along the loft, v round it.
+  MK.patch = function (rings, o) {
+    const R = rings.map(ring), axis = o.axis || 'z', nu = (o.grid || [4, 8])[0], nv = (o.grid || [4, 8])[1], n = R.length - 1, off = o.off == null ? 0.005 : o.off, e = 1e-3;
+    const P = (a, t) => ringPoint(ringAt(R, clamp(t, 0, 1) * n), a, axis, [0, 0, 0]), pos = [], nor = [], idx = [], uv = o.uv ? [] : null, U = o.uv;
+    for (let i = 0; i <= nv; i++) for (let j = 0; j <= nu; j++) {
+      const t = lerp(o.t[0], o.t[1], i / nv), c = ringAt(R, clamp(t, 0, 1) * n), A = o.wide ? Math.acos(Math.pow(Math.min(0.97, o.wide / c[3]), c[6] / 2)) : 0, a = o.wide ? lerp(PI - A, A, j / nu) : lerp(o.a[0], o.a[1], j / nu), p = P(a, t), a1 = P(a + e, t), a0 = P(a - e, t), t1 = P(a, t + e), t0 = P(a, t - e);
+      const ux = a1[0] - a0[0], uy = a1[1] - a0[1], uz = a1[2] - a0[2], vx = t1[0] - t0[0], vy = t1[1] - t0[1], vz = t1[2] - t0[2];
+      let x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; const l = (Math.hypot(x, y, z) || 1) * (x * (p[0] - c[0]) + y * (p[1] - c[1]) + z * (p[2] - c[2]) < 0 ? -1 : 1); x /= l; y /= l; z /= l;
+      pos.push(p[0] + x * off, p[1] + y * off, p[2] + z * off); nor.push(x, y, z); if (uv) uv.push(lerp(U[0], U[2], i / nv), lerp(U[1], U[3], j / nu));
+    }
+    const q = (k) => pos.slice(k * 3, k * 3 + 3), A = q(0), B = q(1), C = q(nu + 1), M = nor; // which way round: by the first corner
+    const s = (B[1] - A[1]) * (C[2] - A[2]) - (B[2] - A[2]) * (C[1] - A[1]), h = (B[2] - A[2]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[2] - A[2]), w = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]), back = s * M[0] + h * M[1] + w * M[2] < 0;
+    for (let i = 0; i < nv; i++) for (let j = 0; j < nu; j++) { const a = i * (nu + 1) + j, b = a + 1, c = a + nu + 1, d = c + 1; if (back) idx.push(a, c, d, a, d, b); else idx.push(a, d, c, a, b, d); }
+    const g = geo(pos, idx, uv); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(nor), 3)); return g;
+  };
   // a thin raised strip round a loft between two places along it (0..1): hems, collars, belts, headbands
   MK.band = function (rings, t0, t1, out, o) {
     o = o || {}; const R = rings.map(ring), n = R.length - 1, a = ringAt(R, t0 * n), b = ringAt(R, t1 * n), axis = o.axis || 'y';

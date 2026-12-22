@@ -409,6 +409,8 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../modelkit.js"></script>
+<script src="../carkit.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -1303,9 +1305,19 @@ function disposeWorld(){
   world.g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&!o.material.shared){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.map&&!m.map.shared)m.map.dispose();m.dispose()})}});
   world=null;
 }
+// what the cars' paint reflects: this track's sky, haze and ground, and the floodlights at night
+let carEnvTex=null;
+function carEnv(D){
+  if(touchUI)return;
+  if(carEnvTex)carEnvTex.dispose();
+  const s=D.sun,l=Math.hypot(...s)||1;
+  scene.environment=carEnvTex=MK.env(renderer,{sky:D.sky[0],horizon:D.fog,ground:D.ground,k:D.night?.5:.8,
+    lights:D.night?[[-20,24,16,7,'#fff6dc',7],[22,24,-10,7,'#fff6dc',7],[0,30,0,6,'#fff6dc',5],[-14,22,-24,6,'#fff6dc',6]]:[[s[0]/l*38,s[1]/l*38,s[2]/l*38,8,'#fff4e0',9],[-s[0]/l*30,26,-s[2]/l*30,12,'#eaf2ff',1.6]]});
+}
 function buildWorld(ti){
   disposeWorld();
   const T=track,D=T.def,g=new THREE.Group();
+  carEnv(D);
   const rng=mulberry(strHash(D.id));
   world={g,lights:[]};
   // sky, fog, light
@@ -1511,15 +1523,22 @@ function setLights(n){ // n = number of lit pods (0..5)
 // ---------- cars ----------
 // Each car is drawn in few pieces: the whole body is one mesh painted through vertex colours (one geometry per team and
 // car number, all sharing the same points), each wheel is one mesh, and every car shares the same two materials.
-function mergeParts(list){ // [geometry, matrix or null, colour slot]
-  let n=0;const parts=list.map(([geo,mat,slot])=>{const g=geo.index?geo.toNonIndexed():geo.clone();if(mat)g.applyMatrix4(mat);n+=g.attributes.position.count;return [g,slot]});
-  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),slot=new Uint8Array(n);let o=0;
-  for(const [g,s] of parts){const k=g.attributes.position.count;pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);slot.fill(s,o,o+k);o+=k;g.dispose()}
-  return {pos:new THREE.BufferAttribute(pos,3),nor:new THREE.BufferAttribute(nor,3),slot};
+function mergeParts(list){ // [geometry, matrix or null, colour slot] (Quizstream's cars are made with this too)
+  let n=0,ni=0;const parts=list.map(([geo,mat,slot])=>{const g=geo.clone();if(mat)g.applyMatrix4(mat);n+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count;return [g,slot]});
+  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),slot=new Uint8Array(n),ao=new Float32Array(n).fill(1),idx=n>65535?new Uint32Array(ni):new Uint16Array(ni);let o=0,q=0;
+  for(const [g,s] of parts){const A=g.attributes,k=A.position.count;pos.set(A.position.array,o*3);nor.set(A.normal.array,o*3);slot.fill(s,o,o+k);
+    if(A.color)for(let i=0;i<k;i++)ao[o+i]=A.color.array[i*3];   // a model from ../carkit.js: how much light gets in there
+    if(g.index)for(let i=0;i<g.index.count;i++)idx[q++]=g.index.array[i]+o;else for(let i=0;i<k;i++)idx[q++]=o+i;
+    o+=k;g.dispose()}
+  return {pos:new THREE.BufferAttribute(pos,3),nor:new THREE.BufferAttribute(nor,3),idx:new THREE.BufferAttribute(idx,1),slot,ao,srf:null};
 }
+// how each colour slot shines, as [roughness, metal]: paint, second colour, carbon, camera pod, livery panels
+const SHINE=[[.24,.2],[.26,.2],[.5,.3],[.4,0],[.22,.2]],W_SHINE=[[.92,0],[.3,.85],[.7,.4],[.8,0]];
+function shineOf(slot,list){const f=new Float32Array(slot.length*3);for(let i=0;i<slot.length;i++){const q=list[slot[i]]||list[0];f[i*3]=q[0];f[i*3+1]=q[1]}return f}
 function paintGeo(tpl,cols){ // the same shape in another set of colours
-  const n=tpl.slot.length,c=new Float32Array(n*3);for(let i=0;i<n;i++){const k=cols[tpl.slot[i]];c[i*3]=k.r;c[i*3+1]=k.g;c[i*3+2]=k.b}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',tpl.pos);g.setAttribute('normal',tpl.nor);g.setAttribute('color',new THREE.BufferAttribute(c,3));return g;
+  const n=tpl.slot.length,c=new Float32Array(n*3);for(let i=0;i<n;i++){const k=cols[tpl.slot[i]],a=tpl.ao[i];c[i*3]=k.r*a;c[i*3+1]=k.g*a;c[i*3+2]=k.b*a}
+  if(!tpl.srf)tpl.srf=new THREE.BufferAttribute(shineOf(tpl.slot,cols.wheel?W_SHINE:SHINE),3);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',tpl.pos);g.setAttribute('normal',tpl.nor);g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setAttribute('surf',tpl.srf);g.setIndex(tpl.idx);return g;
 }
 // A box whose two ends, at x0 and x1, can differ: each end is [bottom, top, half width, centre z].
 function taperGeo(x0,a,x1,b){
@@ -1533,44 +1552,43 @@ function taperGeo(x0,a,x1,b){
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g;
 }
 const M4=(x,y,z,rx,ry,rz,sx,sy,sz)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)),new THREE.Vector3(sx||1,sy||1,sz||1));
+// The car is MK.racer from ../carkit.js, turned to face +x. SLOT: which colour each of its parts takes (see bodyGeo).
+// body and body0 are the car close up and far off (on phones only your own is the close-up one), the same for the wheels; flip is a wheel for the
+// car's left side, where the outside face is the other way round. rings are for the Garage's stickers (garage.js).
+const SLOT={team:0,second:1,carbon:2,cam:3,body:4};
 const CAR_GEO=(()=>{
-  const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),T=taperGeo;
-  const halo=new THREE.TorusGeometry(.34,.035,6,14,Math.PI);halo.rotateX(Math.PI/2);halo.rotateY(Math.PI/2);
-  const list=[
-    // team colour (0): roll hoop, airbox, fin, rear wing endplates, mirrors; and (4), the same colour, the panels a livery
-    // repaints when the cosmetics are on (garage.js): nose, tub, cockpit sides, engine cover, sidepods
-    [T(3.08,[.2,.3,.1],1.4,[.2,.6,.33]),null,4],[T(1.4,[.2,.6,.33],.5,[.18,.7,.42]),null,4],[T(.5,[.18,.7,.42],-.5,[.18,.74,.44]),null,4],
-    [T(-.5,[.18,.92,.4],-2.4,[.3,.5,.13]),null,4],[B(.4,.38,.34),M4(-.25,1.05,0),0],[T(-.45,[.9,1.24,.17],-1.5,[.8,.86,.05]),null,0],
-    [T(-1,[.8,1.1,.02],-2.35,[.5,1.02,.02]),null,0]
-  ];
-  for(const s of [-1,1])list.push(
-    [T(.55,[.2,.68,.27,s*.68],-1.95,[.22,.42,.15,s*.42]),null,4],[B(.8,.68,.05),M4(-2.55,.84,s*.58),0],[B(.09,.1,.2),M4(.72,.8,s*.52),0],
-    // second colour (1): panels on top of the sidepods
-    [T(.5,[.685,.715,.2,s*.68],-.9,[.535,.565,.14,s*.53]),null,1],
-    // carbon (2): front wing endplates, sidepod inlets, suspension arms
-    [B(.65,.32,.05),M4(2.95,.24,s*.99),2],[B(.04,.36,.44),M4(.565,.45,s*.68),2],
-    [B(.9,.05,.08),M4(1.75,.38,s*.45,0,s*.35),2],[B(.8,.05,.08),M4(-1.7,.42,s*.4,0,-s*.3),2]);
-  list.push(
-    // second colour (1): front wing, rear wing, a stripe down the nose
-    [B(.55,.06,2),M4(2.95,.16,0),1],[B(.3,.05,1.9),M4(2.85,.27,0,0,0,.25),1],[B(.46,.08,1.15),M4(-2.55,1.02,0),1],[T(2.9,[.335,.352,.045],1.45,[.595,.612,.09]),null,1],
-    // carbon (2): floor, beam wing, halo, diffuser, cockpit opening
-    [B(4.7,.07,1.55),M4(-.05,.13,0),2],[B(.4,.05,1),M4(-2.5,.48,0),2],[halo,M4(.28,.92,0),2],[B(.05,.26,.05),M4(.6,.8,0),2],[B(.9,.3,1.3),M4(-2.3,.3,0),2],[B(.8,.03,.42),M4(.18,.735,0),2],
-    // the camera pod on the roll hoop (3): yellow on one car of each team, black on the other
-    [B(.14,.06,.2),M4(-.25,1.26,0),3]);
-  const wheel=(r,w,rr)=>{
-    const ty=new THREE.CylinderGeometry(r,r,w,16);ty.rotateX(Math.PI/2);const rim=new THREE.CylinderGeometry(rr,rr,w+.02,8);rim.rotateX(Math.PI/2);
-    const band=()=>new THREE.RingGeometry(r-.1,r-.055,20);
-    return mergeParts([[ty,null,0],[rim,null,1],[B(r*1.1,.06,w+.03),null,2],[band(),M4(0,0,w/2+.004),3],[band(),M4(0,0,-w/2-.004,0,Math.PI),3]]);
+  const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),turn=g=>MK.at(g,0,0,0,0,Math.PI/2,0);
+  const racer=d=>MK.racer({detail:d,list:true}),far=racer(0),near=racer(1),body=q=>mergeParts(q.list.map(g=>[turn(g),null,SLOT[g.userData.tag]]));
+  // a tyre with a coloured line on its side, a rim that shows how fast it turns. sd: 1 the car's right side, -1 its left, 0 both faces
+  const wheel=(r,w,size,d,sd)=>{
+    const q=MK.wheel({r,w,size,rim:'multi',detail:d,parts:true,sides:sd?1:2}),h=w/2+.004,L=[[q.tyre,0],[q.rim,1],[q.dark,2]];
+    for(const k of sd?[1]:[1,-1])L.push([MK.wheelTurn(k>0?[[r-.058,h],[r-.08,h*.995]]:[[r-.08,-h*.995],[r-.058,-h]],d?24:16),3]);
+    return mergeParts(L.map(([g,s])=>{g.deleteAttribute('color');return [MK.at(g,0,0,0,0,sd<0?Math.PI/2:-Math.PI/2,0),null,s]}));
   };
-  return {body:mergeParts(list),wf:wheel(.36,.38,.21),wr:wheel(.38,.46,.22),flapT:mergeParts([[B(.3,.05,1.15),null,0]]),
-    helmet:new THREE.SphereGeometry(.17,12,8),light:B(.05,.12,.14),swheel:new THREE.TorusGeometry(.12,.016,6,20).rotateY(Math.PI/2),shub:B(.03,.06,.2),sdot:B(.035,.03,.03),shadow:new THREE.PlaneGeometry(6.8,3.2).rotateX(-Math.PI/2)};
+  const wheels=(r,w,size)=>{const lo=[0,1,2].map(i=>wheel(r,w,size,0,[0,1,-1][i])),hi=[lo[0],wheel(r,w,size,1,1),wheel(r,w,size,1,-1)];return {lo,hi}};
+  // the steering wheel seen from the cockpit camera: two grips on a panel with a screen, buttons and shift lights, and the driver's gloves
+  const steer=()=>{
+    const G=[],p=(g,c,m)=>G.push(MK.paint(g,c,m)),K={r:.6,m:.2};
+    p(MK.box(.2,.115,.022,.01),'#1c1e23',K);p(MK.at(MK.box(.105,.05,.006,.002),0,.018,-.012),'#7fd8ff',{r:.3,e:.9});
+    p(MK.tube([[-.085,.05,0],[-.05,.072,0],[.05,.072,0],[.085,.05,0]],.013,7,{sub:3}),'#15171b',K);
+    for(const s of [-1,1]){p(MK.tube([[s*.075,.052,0],[s*.115,.045,0],[s*.128,0,0],[s*.118,-.05,0],[s*.075,-.058,0]],[.012,.017,.019,.018,.012],8,{sub:3}),'#101114',{r:.85});
+      p(MK.at(MK.ball(.026,.036,.034,9),s*.13,-.005,-.012),'#e9edf3',{r:.8});p(MK.at(MK.ball(.012,.026,.014,7),s*.108,.012,-.028,0,0,s*.5),'#e9edf3',{r:.8});
+      ['#ff3b3b','#ffd21f','#35d07f'].forEach((c,i)=>p(MK.at(MK.ball(.0085,.0085,.006,8),s*(.066+(i===1?.014:0)),.03-i*.024,-.013),c,{r:.4,e:.35}))}
+    for(let i=0;i<7;i++)p(MK.at(MK.box(.011,.007,.005,.001),(i-3)*.0145,.05,-.012),i<3?'#35d07f':i<5?'#ff3b3b':'#4a8dff',{r:.4,e:.7});
+    const g=MK.at(MK.join(G),0,0,0,0,Math.PI/2,0);return g};
+  const wf=wheels(.36,.38,.64),wr=wheels(.38,.46,.6),fl=turn(MK.box(1.13,.035,.3,.012)),hel=new THREE.SphereGeometry(.17,touchUI?14:22,touchUI?10:16);
+  {const P=hel.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),f=x>0?1.1:1.04;P.setXYZ(i,x*f+(y<0&&x>0?-y*.12:0),Math.max(-.15,y*1.02),P.getZ(i)*.95)}hel.computeVertexNormals();
+    const N=hel.attributes.normal,ws=hel.parameters.widthSegments+1;for(let j=0;j<=hel.parameters.heightSegments;j++){const a=j*ws,b=a+ws-1,v=[N.getX(a)+N.getX(b),N.getY(a)+N.getY(b),N.getZ(a)+N.getZ(b)],l=Math.hypot(...v)||1;N.setXYZ(a,v[0]/l,v[1]/l,v[2]/l);N.setXYZ(b,v[0]/l,v[1]/l,v[2]/l)}}   // the seam down the back
+  return {body:body(near),body0:body(far),wf,wr,rings:near.rings,flapT:mergeParts([[fl,null,0]]),
+    helmet:hel,light:B(.05,.1,.12),swheel:steer(),shadow:new THREE.PlaneGeometry(6.8,3.2).rotateX(-Math.PI/2)};
 })();
 const FLAME_GEO=new THREE.ConeGeometry(.19,1.15,10,1,true).rotateZ(Math.PI/2).translate(-.575,0,0);
 const MAT={
   flameOut:new THREE.MeshBasicMaterial({color:0x2a72ff,transparent:true,opacity:.78,depthWrite:false,side:THREE.DoubleSide}),
   flameIn:new THREE.MeshBasicMaterial({color:0x7fe0ff,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),
-  paint:new THREE.MeshPhongMaterial({vertexColors:true,shininess:70,specular:0x4a4a4a}),   // every car body
-  wheel:new THREE.MeshLambertMaterial({vertexColors:true}),                                 // every wheel
+  // every car body, and every wheel. Computers get real reflections of the track's sky (carEnv); phones the plainer paint
+  paint:touchUI?new THREE.MeshPhongMaterial({vertexColors:true,shininess:70,specular:0x4a4a4a}):MK.mat({env:.75}),
+  wheel:touchUI?new THREE.MeshLambertMaterial({vertexColors:true}):MK.mat({env:.7}),
   carbon:new THREE.MeshLambertMaterial({color:lin('#15171b')}),
   lightOff:new THREE.MeshBasicMaterial({color:lin('#5a0c10')}),
   lightOn:new THREE.MeshBasicMaterial({color:0xff2030}),
@@ -1578,15 +1596,26 @@ const MAT={
   treeShadow:new THREE.MeshBasicMaterial({map:SHADOW_TEX,transparent:true,depthWrite:false,opacity:.62,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})
 };
 Object.values(MAT).forEach(m=>m.shared=true);
-const CARBON=lin('#2c2f36'),WHEEL_COLS=[lin('#38393e'),lin('#b4bac2'),lin('#565b63')],
+const CARBON=lin('#24272d'),WHEEL_COLS=[lin('#26272b'),lin('#b4bac2'),lin('#1c1e23')],
   paintCol=c=>{const k=lin(c),m=Math.max(k.r,k.g,k.b);return m<.075?k.multiplyScalar(.075/Math.max(m,.01)):k},   // very dark paint is lifted a little so the car's shape still shows
-POD=[lin('#101012'),lin('#e8ff1a')],BAND=[lin('#f2f2f2'),lin('#ffd21f')];
+POD=[lin('#101012'),lin('#e8ff1a')],BAND=[lin('#f2f2f2'),lin('#ffd21f')];WHEEL_COLS.wheel=true;
 const geoCache={};
-function bodyGeo(team,odd){const k='b'+team+odd,t=TEAMS[team];return geoCache[k]||(geoCache[k]=paintGeo(CAR_GEO.body,[paintCol(t.c),paintCol(t.c2),CARBON,POD[odd],paintCol(t.c)]))}
+function bodyGeo(team,odd,far){const k='b'+team+odd+(far?'f':''),t=TEAMS[team];return geoCache[k]||(geoCache[k]=paintGeo(far?CAR_GEO.body0:CAR_GEO.body,[paintCol(t.c),paintCol(t.c2),CARBON,POD[odd],paintCol(t.c)]))}
 function flapGeo(team){const k='f'+team;return geoCache[k]||(geoCache[k]=paintGeo(CAR_GEO.flapT,[paintCol(TEAMS[team].c2)]))}
-function wheelGeo(front,odd){const k='w'+front+odd;return geoCache[k]||(geoCache[k]=paintGeo(front?CAR_GEO.wf:CAR_GEO.wr,[...WHEEL_COLS,BAND[odd]]))}
+// sd: 1 the right side, 2 the left, 0 (or left out) a wheel that is the same from both sides
+function wheelGeo(front,odd,sd,far){const k='w'+front+odd+(sd|0)+(far?'f':'');if(!geoCache[k]){const c=[...WHEEL_COLS,BAND[odd]];c.wheel=true;geoCache[k]=paintGeo((front?CAR_GEO.wf:CAR_GEO.wr)[far?'lo':'hi'][sd|0],c)}return geoCache[k]}
+// a helmet with a visor and a stripe over the crown, on the picture layout garage.js's helmets use
 const helmetMats={};
-function helmetMat(c){if(!helmetMats[c]){helmetMats[c]=new THREE.MeshPhongMaterial({color:lin(c),shininess:90,specular:0x555555});helmetMats[c].shared=true}return helmetMats[c]}
+function shellMat(map,shine){return touchUI?new THREE.MeshPhongMaterial({map,shininess:shine?170:90,specular:shine?0xaaaaaa:0x555555}):new THREE.MeshStandardMaterial({map,roughness:shine?.12:.22,metalness:shine?.5:.05,envMapIntensity:.8})}
+function helmetMat(c){
+  if(!helmetMats[c]){
+    const t=canvasTex(256,128,(g)=>{g.scale(2,2);g.fillStyle=c;g.fillRect(0,0,128,64);const k=lin(c),dark=k.r*.3+k.g*.6+k.b*.1<.25;
+      g.fillStyle=dark?'#f2f4f7':'#1a1c22';g.fillRect(59,0,3,23);g.fillRect(66,0,3,23);for(const x of [0,125])g.fillRect(x,0,3,64);g.fillRect(0,48,128,2);
+      g.beginPath();const x=40,y=22.5,w=48,h=13.5,q=6;g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.fillStyle='#0e1117';g.fill();g.fillStyle='rgba(160,190,230,.45)';g.fillRect(46,25,18,2.4)});
+    helmetMats[c]=shellMat(t);helmetMats[c].shared=true;
+  }
+  return helmetMats[c];
+}
 // Turkey Week (../events.js): a pilgrim hat on every car's roll hoop. One shared geometry and material (events.js builds the
 // hat), so it is one more draw call each; only the look changes. The Turkey Week switch on the Back Room page turns it off; it is read once, when the game loads.
 const EVT=window.BackRoomEvents&&BackRoomEvents.turkey;const TKON=!!(EVT&&EVT.on());let tkHatMat=null;
@@ -1599,7 +1628,7 @@ function makeCarMesh(c){
   const g=new THREE.Group(),odd=c.seat&1;
   const body=new THREE.Mesh(bodyGeo(c.team,odd),MAT.paint);g.add(body);
   const hel=new THREE.Mesh(CAR_GEO.helmet,helmetMat(c.bot?TEAMS[c.team].c2:'#ffffff'));hel.position.set(.12,.83,0);g.add(hel);
-  {const h=tkHat(g,.66,1.29,0,-Math.PI/2);if(h)h.position.x=-.25}   // the hat sits on the roll hoop, over the camera pod, where it can be seen
+  {const h=tkHat(g,.66,1.2,0,-Math.PI/2);if(h)h.position.x=-.4}   // the hat sits on the roll hoop, over the camera pod, where it can be seen
   const light=new THREE.Mesh(CAR_GEO.light,MAT.lightOff);light.position.set(-2.95,.55,0);g.add(light);
   const flame=new THREE.Group();flame.position.set(-2.98,.5,0);
   const fo=new THREE.Mesh(FLAME_GEO,MAT.flameOut),fi=new THREE.Mesh(FLAME_GEO,MAT.flameIn);fi.scale.set(.6,.5,.5);
@@ -1608,16 +1637,14 @@ function makeCarMesh(c){
   const wheels=[],pivots=[];
   for(const [x,z,front] of [[1.85,.88,1],[1.85,-.88,1],[-1.72,.86,0],[-1.72,-.86,0]]){
     const piv=new THREE.Group();piv.position.set(x,front?.36:.38,z);
-    const w=new THREE.Mesh(wheelGeo(front,odd),MAT.wheel);
+    const w=new THREE.Mesh(wheelGeo(front,odd,z>0?1:2),MAT.wheel);
     piv.add(w);g.add(piv);wheels.push(w);if(front)pivots.push(piv);
   }
   const flap=new THREE.Group();flap.position.set(-2.5,1.16,0);const fm=new THREE.Mesh(flapGeo(c.team),MAT.paint);fm.position.set(-.12,0,0);flap.add(fm);flap.rotation.z=.3;g.add(flap);
   // a steering wheel, seen from the cockpit camera
-  const wheel=new THREE.Group();wheel.position.set(.78,.73,0);
-  const rimW=new THREE.Mesh(CAR_GEO.swheel,MAT.carbon);wheel.add(rimW);const hub=new THREE.Mesh(CAR_GEO.shub,MAT.carbon);wheel.add(hub);
-  const dot=new THREE.Mesh(CAR_GEO.sdot,MAT.lightOn);dot.position.set(0,.1,0);wheel.add(dot);
+  const wheel=new THREE.Group();wheel.position.set(.69,.755,0);wheel.add(new THREE.Mesh(CAR_GEO.swheel,MAT.wheel));wheel.children[0].rotation.z=-.3;
   wheel.visible=false;g.add(wheel);
-  const m={g,wheels,pivots,light,hel,flame,flap,wheel,sh,body,allPiv:wheels.map(w=>w.parent)};
+  const m={g,wheels,pivots,light,hel,flame,flap,wheel,sh,body,allPiv:wheels.map(w=>w.parent),team:c.team,odd,me:c.ctrl==='me',far:false};
   if(COS)COS.dress(c,m,{body,fm,fo,fi});   // cosmetics: swaps geometries and materials only, never adds a mesh
   return m;
 }
@@ -1691,6 +1718,15 @@ function refreshCarMesh(c){ // a seat changed hands (bot <-> human): repaint the
   if(c.mesh)c.mesh.hel.material=helmetMat(c.bot?TEAMS[c.team].c2:'#ffffff');
   if(COS&&c.mesh)COS.redress(c);
 }
+// Cars more than about 45 m away are drawn from the simpler model (on a phone every car but your own always is). A car
+// wearing something from the Garage keeps its own body.
+const _cv=new THREE.Vector3();
+function lodCar(m){
+  const far=touchUI?!m.me:_cv.copy(m.g.position).sub(camera.position).length()*camera.fov/70>(m.far?42:46);if(far===m.far)return;   // a long lens brings a far car close
+  m.far=far;
+  if(!(m.cos&&m.cos.own.length))m.body.geometry=bodyGeo(m.team,m.odd,far);
+  m.wheels.forEach((w,i)=>{w.geometry=wheelGeo(i<2?1:0,m.odd,i%2+1,far)});
+}
 function syncCarMeshes(dt){
   if(!race)return;
   const blink=(performance.now()/120|0)%2===0;
@@ -1707,7 +1743,7 @@ function syncCarMeshes(dt){
     m.flap.rotation.z+=((c.drsOpen?-.55:.3)-m.flap.rotation.z)*Math.min(1,dt*14);
     m.wheel.visible=c===race.me&&cam.mode===3&&state==='race';
     if(m.wheel.visible)m.wheel.rotation.x=clamp(c.steer,-1,1)*1.4;
-    if(QUIZ&&!race.attract)QUIZ.car(c,m,dt);
+    if(QUIZ&&!race.attract)QUIZ.car(c,m,dt);else lodCar(m);
     if(m.flame.visible){const f=c.bvis*(.85+Math.random()*.35);m.flame.scale.set(f*(1+Math.min(1,c.boostT||0)*.4),.7+f*.5,.7+f*.5)}
     if(!paused)fxCar(c,dt);
   }
@@ -2345,14 +2381,15 @@ function updateCamera(dt){
     camera.position.set(tgt.x-Math.cos(cam.h)*dist,hh+shake+lift,tgt.z-Math.sin(cam.h)*dist);
     camera.lookAt(tgt.x+fx*5,1.05+lift,tgt.z+fz*5);
   }else{
-    const tc=m===2,back=tc?-.3:.32,y=tc?1.47:.98;
+    const tc=m===2,back=tc?-.3:.2,y=tc?1.47:.98;
     const lift=tgt.mesh?tgt.mesh.g.position.y:0;
     camera.position.set(tgt.x+fx*back,y+lift,tgt.z+fz*back);
     camera.lookAt(tgt.x+fx*30,(tc?1.0:.85)+lift,tgt.z+fz*30);
     fov+=tc?0:6;
   }
   cam.fov+=(fov-cam.fov)*(m==='tv'?1:1-Math.exp(-dt*5));
-  if(Math.abs(camera.fov-cam.fov)>.05){camera.fov=cam.fov;camera.updateProjectionMatrix()}
+  const near=m===3?.15:.25;   // the halo is close to your eyes in the cockpit
+  if(Math.abs(camera.fov-cam.fov)>.05||camera.near!==near){camera.fov=cam.fov;camera.near=near;camera.updateProjectionMatrix()}
   if(world&&world.sky)world.sky.position.set(camera.position.x,0,camera.position.z);
 }
 
@@ -2646,7 +2683,7 @@ function ghostKeep(r,lt,k){
 }
 function ghostMat(m){
   let g=gh.mats.get(m);
-  if(!g){g=m.clone();g.transparent=true;g.opacity=.4;g.depthWrite=false;if(g.emissive)g.emissive.set(0x2b4a66);gh.mats.set(m,g)}
+  if(!g){g=m.clone();g.onBeforeCompile=m.onBeforeCompile;g.customProgramCacheKey=m.customProgramCacheKey;g.transparent=true;g.opacity=.4;g.depthWrite=false;if(g.emissive)g.emissive.set(0x2b4a66);gh.mats.set(m,g)}
   return g;
 }
 function ghostMesh(){
@@ -3048,7 +3085,7 @@ if(inv&&!/^pub-/.test(inv[1])){$('room').value=inv[1];setMsg('You were invited t
 if(navigator.webdriver)window.__ss={get race(){return race},get track(){return track},get state(){return state},get mode(){return mode},
   get clock(){return localClock},set clock(v){localClock=v},set paused(v){paused=v},
   TRACKS,DIFF,PACE,AI,SEATS,HALF_W:()=>HALF_W,get garageOn(){return garageOn()},get COS(){return COS},Net,newRace,stepRace,setupAttract,startPractice,prefs,raceTime,order,
-  get world(){return world},set auto(v){testAuto=!!v},posAt,get quiz(){return QUIZ},
+  get world(){return world},MAT,CAR_GEO,camera,scene,renderer,cam,makeCarMesh,syncCarMeshes,helmetMat,get carMeshes(){return carMeshes},set auto(v){testAuto=!!v},posAt,get quiz(){return QUIZ},
   get ghost(){return gh},get ghostOn(){return ghostOn},get solo(){return soloRun},setGhost,practiceLobby,trackFp,ghostDecode,soloRace,resetCar,
   // a picture of the circuit from a camera at (px,py,pz) looking at (tx,ty,tz), for checking the scenery
   snap(px,py,pz,tx,ty,tz){const c=camera.clone();c.position.set(px,py,pz);c.up.set(0,1,0);c.lookAt(tx,ty,tz);c.far=9000;c.updateProjectionMatrix();c.updateMatrixWorld();const f=scene.fog;scene.fog=null;renderer.render(scene,c);scene.fog=f;return renderer.domElement.toDataURL('image/jpeg',.85)}};
@@ -3064,7 +3101,7 @@ let cosAsked=false;
 function cosLoad(){
   const C=cosCat();if(cosAsked||!C)return;cosAsked=true;
   loadScript('garage.js').then(()=>{
-    COS=window.SlipstreamGarage({THREE,C,scene,renderer,camera,TEAMS,DRIVERS,SEATS,TRACKS,CAR_GEO,MAT,lin,paintCol,paintGeo,CARBON,POD,makeCarMesh,buildCars,helmetMat,
+    COS=window.SlipstreamGarage({THREE,C,scene,renderer,camera,TEAMS,DRIVERS,SEATS,TRACKS,CAR_GEO,shellMat,MAT,lin,paintCol,paintGeo,CARBON,POD,makeCarMesh,buildCars,helmetMat,
       fxEmit,fxr,fxMat,store,strHash,mulberry,esc,$,toast,banner,Net,order,raceT,hideScreens,showHud,setupAttract,
       get on(){return garageOn()},
       get race(){return race},get state(){return state},set state(v){state=v},get mode(){return mode},get seat(){return mySeat},get W(){return W},get H(){return H},get touch(){return touchUI},get paused(){return paused}});
