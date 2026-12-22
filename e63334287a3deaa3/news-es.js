@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Chromaflage's nine maps, rebuilt in detail": "Los nueve mapas de Chromaflage, renovados al detalle",
+    "New look for all 9 maps": "Los 9 mapas se ven nuevos",
+    "Books and tins stand out of their shelves, chairs have turned legs, beds have real pillows and doorways have carved frames": "Los libros y las latas sobresalen de los estantes, las sillas tienen patas torneadas, las camas llevan almohadas de verdad y las puertas tienen marcos con molduras",
+    "Rebuilt piece by piece: the suits of armour, the marble fountain, the arcade cabinets, the statues and the inn's stone lanterns": "Rehechos pieza por pieza: las armaduras, la fuente de mármol, las máquinas recreativas, las estatuas y los faroles de piedra de la posada",
+    "Your Doll now has mittens and soft shoes, and your saved paint still fits": "Tu Muñeco ahora tiene manoplas y zapatos blandos, y tu pintura guardada le sigue quedando bien",
+    "Seekers get goggles, a belt of paint tins and a chunkier blaster that points where they aim": "Los buscadores llevan gafas, un cinturón con botes de pintura y un lanzapintura más grande que apunta a donde ellos apuntan",
+    "Chromaflage": "Chromaflage",
     "Battle Royale: rounder fighters and a rebuilt island": "Battle Royale: luchadores más redondeados y una isla renovada",
     "New fighters and island": "Nuevos luchadores e isla",
     "Fighters have real heads, hands, boots and faces instead of boxes, from the front and from behind": "Los luchadores tienen cabezas, manos, botas y caras de verdad en lugar de cajas, por delante y por detrás",

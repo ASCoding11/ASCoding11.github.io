@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.137', title: 'Chromaflage\'s nine maps, rebuilt in detail', kind: 'feature',
+     cover: 'New look for all 9 maps', tags: ['Chromaflage'], items: [
+      'Books and tins stand out of their shelves, chairs have turned legs, beds have real pillows and doorways have carved frames',
+      'Rebuilt piece by piece: the suits of armour, the marble fountain, the arcade cabinets, the statues and the inn\'s stone lanterns',
+      'Your Doll now has mittens and soft shoes, and your saved paint still fits',
+      'Seekers get goggles, a belt of paint tins and a chunkier blaster that points where they aim']},
     {date: '2026-12-22', version: '2.136', title: 'Battle Royale: rounder fighters and a rebuilt island', kind: 'feature',
      cover: 'New fighters and island', tags: ['Battle Royale'], items: [
       'Fighters have real heads, hands, boots and faces instead of boxes, from the front and from behind',
