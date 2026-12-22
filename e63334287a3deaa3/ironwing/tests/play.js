@@ -135,7 +135,7 @@ const PARTS = {
         if (!land()) return { land: false, objs: M.objs.filter(o => o.state === 'active').map(o => o.id) };
         // a late one as well, on your tail five seconds in: it has 45 s before it gives up and then needs time to draw 2,200 m away, unless the ships get it
         P.ammo = 0; const d = U.decks()[0], at = () => { const w = d.toWorld(0, 500, -4000); __IW__.teleport(w.x, w.y, w.z, d.dir.x, 0, d.dir.z, 120); }; at(); for (const e of U.byTag('left')) e.pos.copy(P.pos).addScaledVector(P.fwd(), -700); __IW__.step(300); const late = tail(); const near = P.canAutoland();
-        let ok = null; for (let i = 0; i < 120 && ok === null; i++) { __IW__.step(60); if (P.pos.distanceTo(d.toWorld(0, 0, 0)) > 6500) at(); if (late.alive && !late.quit) late.pos.copy(P.pos).addScaledVector(P.fwd(), -700); const c = P.canAutoland(); if (c && c !== 'enemy') ok = i + 1; }      // it never loses you: only going home of its own accord sets you free
+        let ok = null; for (let i = 0; i < 120 && ok === null; i++) { at(); __IW__.step(60); if (late.alive && !late.quit) late.pos.copy(P.pos).addScaledVector(P.fwd(), -700); const c = P.canAutoland(); if (c && c !== 'enemy') ok = i + 1; }      // it never loses you: only going home of its own accord sets you free
         return { land: true, first: near === 'enemy' ? 'refused' : 'ok', okAfter: ok, wentHome: !!late.quit }; });
       if (!r.land && !['longreach', 'narrows', 'school'].includes(id)) ok(false, id + ' reaches its landing', r); else if (r.land) { n++; ok(r.first === 'refused' && r.okAfter !== null && r.okAfter <= 90, id + ': auto-land is free again within 90 s', r); }
     }
