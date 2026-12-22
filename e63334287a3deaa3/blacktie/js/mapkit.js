@@ -1408,33 +1408,43 @@
     }
   };
 
-  // ------------------------------------------------------------------ minimap image (drawn from data)
+  // ------------------------------------------------------------------ the minimap's data (hud.js draws it)
+  // -> { canvas: ground and sea at 1 px per m, x0, z0, w, h, roads: [{ path, w, main, x0, x1, z0, z1 }], squares,
+  //      cell, cells: { 'i,j': { house, mark } } }. Roads and buildings stay shapes, in metres, so the map is sharp at any
+  // size; buildings (from the collision boxes) are grouped in 48 m cells so only the ones in view are drawn.
   K.minimap = function (L, opts) {
     opts = opts || {};
-    var Bd = L.bounds, wm = Bd.x1 - Bd.x0, hm = Bd.z1 - Bd.z0, S = opts.pxPerM || 1, cw = Math.round(wm * S), chh = Math.round(hm * S);
-    var c = document.createElement('canvas'); c.width = cw; c.height = chh;
-    var x = c.getContext('2d'), img = x.createImageData(cw, chh), d = img.data, sx = wm / cw, sz = hm / chh;
-    for (var j = 0; j < chh; j++) for (var i = 0; i < cw; i++) {
-      var wx = Bd.x0 + i * sx, wz = Bd.z0 + j * sz, h = W.terrainH(wx, wz), o = (j * cw + i) * 4;
-      if (h < 0) { var dp = M.clamp(-h / 12, 0, 1); d[o] = 30 - dp * 14; d[o + 1] = 74 - dp * 30; d[o + 2] = 102 - dp * 30; }
-      else { var e = W.terrainH(wx + 2, wz) - h, shade = M.clamp(0.85 - e * 0.25, 0.5, 1.15); d[o] = (92 + h * 0.6) * shade; d[o + 1] = (98 + h * 0.4) * shade; d[o + 2] = (80 + h * 0.2) * shade; }
-      d[o + 3] = 235;
+    var Bd = L.bounds, w = Math.round(Bd.x1 - Bd.x0), h = Math.round(Bd.z1 - Bd.z0), c = document.createElement('canvas'), i, j; c.width = w; c.height = h;
+    var x = c.getContext('2d'), img = x.createImageData(w, h), d = img.data, H = new Float32Array(w * h);
+    for (j = 0; j < h; j++) for (i = 0; i < w; i++) H[j * w + i] = W.terrainH(Bd.x0 + i, Bd.z0 + j);
+    for (j = 0; j < h; j++) for (i = 0; i < w; i++) {
+      var y = H[j * w + i], o = (j * w + i) * 4;
+      if (y < 0) { var dp = Math.sqrt(M.clamp(-y / 14, 0, 1)); d[o] = 34 - dp * 14; d[o + 1] = 84 - dp * 36; d[o + 2] = 112 - dp * 38; }
+      else {   // dark, so roads and markers stand out; lighter with height, shaded by the wide shape of the hill
+        var e = (H[j * w + Math.min(w - 1, i + 7)] - H[j * w + Math.max(0, i - 7)]) / 14, sh = M.clamp(1 - e * 0.16, 0.82, 1.16), up = Math.min(1, y / 110);
+        d[o] = (50 + up * 30) * sh; d[o + 1] = (60 + up * 26) * sh; d[o + 2] = (70 + up * 14) * sh;
+      }
+      d[o + 3] = 255;
     }
     x.putImageData(img, 0, 0);
-    // roads, then buildings (from the collision boxes)
-    x.lineCap = 'round'; x.lineJoin = 'round';
-    L.roads.forEach(function (r) {
-      x.strokeStyle = r.mat === 'asphalt' ? 'rgba(210,206,198,0.95)' : 'rgba(236,226,206,0.9)'; x.lineWidth = Math.max(2, r.w / sx);
-      x.beginPath(); r.pts.forEach(function (p, k) { var px = (p[0] - Bd.x0) / sx, pz = (p[1] - Bd.z0) / sz; if (k) x.lineTo(px, pz); else x.moveTo(px, pz); }); x.stroke();
+    var roads = L.roads.map(function (r) {
+      var q = { path: new Path2D(), w: r.w, main: r.mat === 'asphalt', x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 };
+      r.pts.forEach(function (p, k) { if (k) q.path.lineTo(p[0], p[1]); else q.path.moveTo(p[0], p[1]); q.x0 = Math.min(q.x0, p[0] - r.w); q.x1 = Math.max(q.x1, p[0] + r.w); q.z0 = Math.min(q.z0, p[1] - r.w); q.z1 = Math.max(q.z1, p[1] + r.w); });
+      return q;
     });
-    (opts.squares || []).forEach(function (q) { x.fillStyle = 'rgba(232,226,214,0.9)'; x.fillRect((q[0] - Bd.x0) / sx, (q[1] - Bd.z0) / sz, (q[2] - q[0]) / sx, (q[3] - q[1]) / sz); });
+    var CELL = 48, cells = {};
     W.boxes.forEach(function (b) {
       if (b.y1 - b.y0 < 2.5 || b.kind === 'stairs' || b.kind === 'ramp' || b.kind === 'tunnel' || b.kind === 'bridge' || b.see) return;
-      x.save(); x.translate((b.x - Bd.x0) / sx, (b.z - Bd.z0) / sz); x.rotate(-b.yaw);
-      x.fillStyle = b.kind === 'church' || b.kind === 'tower' ? 'rgba(196,170,120,0.95)' : 'rgba(176,160,146,0.92)';
-      x.fillRect(-b.hx / sx, -b.hz / sz, 2 * b.hx / sx, 2 * b.hz / sz); x.restore();
+      var k = b.kind === 'church' || b.kind === 'tower' ? 'mark' : 'house', cs = Math.cos(b.yaw), sn = Math.sin(b.yaw), done = {};
+      // a building goes into every cell one of its corners is in
+      var P = [[-b.hx, -b.hz], [b.hx, -b.hz], [b.hx, b.hz], [-b.hx, b.hz]].map(function (q) { return [b.x + q[0] * cs + q[1] * sn, b.z - q[0] * sn + q[1] * cs]; });
+      P.concat([[b.x, b.z]]).forEach(function (q) {
+        var id = Math.floor(q[0] / CELL) + ',' + Math.floor(q[1] / CELL); if (done[id]) return; done[id] = 1;
+        var ce = cells[id] || (cells[id] = {}), pa = ce[k] || (ce[k] = new Path2D());
+        pa.moveTo(P[0][0], P[0][1]); for (var n = 1; n < 4; n++) pa.lineTo(P[n][0], P[n][1]); pa.closePath();
+      });
     });
-    return { canvas: c, x0: Bd.x0, z0: Bd.z0, w: wm, h: hm };
+    return { canvas: c, x0: Bd.x0, z0: Bd.z0, w: w, h: h, roads: roads, squares: opts.squares || [], cell: CELL, cells: cells };
   };
   // builders that make their own shapes and draw nothing from the map's random stream (see K.quiet)
   ['lamp', 'bench', 'cafeTable', 'umbrella', 'car', 'scooter', 'arcade'].forEach(function (n) {

@@ -353,7 +353,7 @@
   };
   function kill(v) {
     v.dead = true; v.hp = 0;
-    if (v.driver) RP.emit('toast', 'The ' + v.ty.name + ' is finished');
+    if (v.driver) RP.emit('callout', 'The ' + v.ty.name + ' is finished');
     if (v.ai && !v.ai.out) bailOut(v);
   }
   // the crew of a wrecked or cornered Halcyon car get out and fight on foot
@@ -484,7 +484,7 @@
       }
       return false;
     });
-    if (!ok) { if (v.ty.water) { RP.emit('toast', 'Bring her alongside a quay to get out'); return; } p.pos.set(v.pos.x + (v.ty.wid / 2 + 0.6) * c, y, v.pos.z - (v.ty.wid / 2 + 0.6) * s); }
+    if (!ok) { if (v.ty.water) { RP.emit('callout', 'Get alongside a quay first'); return; } p.pos.set(v.pos.x + (v.ty.wid / 2 + 0.6) * c, y, v.pos.z - (v.ty.wid / 2 + 0.6) * s); }
     v.driver = null; p.vehicle = null; p.yaw = v.yaw; v.box.see = false;
     p.actor.stopFull(0.2); RP.Player.setState(p, 'move');
     p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v);
@@ -573,7 +573,7 @@
       var pt = Math.atan2(hr - hf, ty.wb), rl = Math.atan2(hl - hrr, ty.track);
       v.pitch = M.damp(v.pitch, v.air ? v.pitch : pt - M.clamp((v.v - (v._lv || 0)) / Math.max(dt, 1e-3), -20, 20) * 0.004, 10, dt);
       v.roll = M.damp(v.roll, v.air ? v.roll : rl - v.v * yawRate * 0.012, 10, dt);
-      if (hf < W.water - 0.35 && hr < W.water - 0.35) { v.dead = true; v.v = 0; if (v.driver) { RP.emit('toast', 'Flooded'); V.exit(v.driver); } }
+      if (hf < W.water - 0.35 && hr < W.water - 0.35) { v.dead = true; v.v = 0; if (v.driver) { RP.emit('callout', 'Flooded'); V.exit(v.driver); } }
     }
     v._lv = v.v;
     v.box.off = false;
@@ -647,7 +647,6 @@
     // a driver who was killed or thrown out leaves the car
     V.list.forEach(function (v) { if (v.driver && (v.driver.state !== 'drive' || !v.driver.alive)) { v.driver.vehicle = null; v.driver = null; v.box.see = false; stopEngine(); } });
     engine(p && p.vehicle, dt);
-    speedo(p && p.vehicle);
   };
   V.drive = drive; V.hitPeople = hitPeople; V.syncBox = syncBox;
   V.interact = function (p) { if (p.vehicle) return false; var v = V._near || V.near(p); return v ? V.enter(p, v) : false; };
@@ -673,7 +672,7 @@
     if (!p.aiming && !(p.hipT > 0)) { b.upperarm_r.getWorldPosition(_pl).add(_a.set(-0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _hr, _pl, 1); }
   };
 
-  // ------------------------------------------------------------------ engine sound and speedometer
+  // ------------------------------------------------------------------ engine sound
   var eng = null;
   function startEngine(v) {
     var ctx = RP.Audio && RP.Audio.ctx; if (!ctx || eng) return;
@@ -694,13 +693,5 @@
     eng.o1.frequency.setTargetAtTime(f, ctx.currentTime, 0.06); eng.o2.frequency.setTargetAtTime(f * 0.5, ctx.currentTime, 0.06);
     eng.lp.frequency.setTargetAtTime(350 + rev * 900 + Math.abs(RP.In.move.y) * 500, ctx.currentTime, 0.08);
     eng.g.gain.setTargetAtTime((0.05 + 0.05 * Math.abs(RP.In.move.y)) * (RP.settings.volume == null ? 1 : RP.settings.volume), ctx.currentTime, 0.1);
-  }
-  var spEl = null;
-  function speedo(v) {
-    if (!spEl) { spEl = document.createElement('div'); spEl.id = 'vSpeed'; spEl.style.cssText = 'position:absolute;right:18px;bottom:96px;font:700 30px/1 var(--f-cond,sans-serif);letter-spacing:.02em;color:#f6f1e7;text-shadow:0 1px 3px rgba(0,0,0,.6);display:none'; var h = document.getElementById('hud'); if (h) h.appendChild(spEl); }
-    if (!v) { if (spEl.style.display !== 'none') spEl.style.display = 'none'; return; }
-    spEl.style.display = 'block';
-    var txt = v.ty.water ? Math.round(Math.abs(v.v) * 1.944) + ' kn' : Math.round(Math.abs(v.v) * 3.6) + ' km/h';
-    if (spEl.textContent !== txt) spEl.textContent = txt;
   }
 })();

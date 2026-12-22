@@ -194,7 +194,7 @@
     if (it.kind === 'mod') {
       var md = WP.MODS[it.mod], e = p.inv[p.cur];
       if (!WP.canFit(p.cur, it.mod) || (e.mods && e.mods[it.mod])) {
-        if ((it.sayT || 0) < RP.G.time) { it.sayT = RP.G.time + 4; RP.emit('toast', md.name + ': hold a weapon it fits'); }
+        if ((it.sayT || 0) < RP.G.time) { it.sayT = RP.G.time + 4; RP.emit('callout', 'Hold a gun it fits first'); }
         return;
       }
       e.mods = Object.assign({}, e.mods); e.mods[it.mod] = true;

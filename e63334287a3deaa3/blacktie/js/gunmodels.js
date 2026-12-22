@@ -323,20 +323,26 @@
     return make({ green: s, poly: p }, { muzzle: [0, 0.085, 0.54], gripL: [0, 0.0, 0.26], len: 1.0 });
   };
   // melee
-  B.knife = function () {
-    var bl = [prof([[0, 0.006], [0.1, 0.01], [0.13, 0.0], [0.1, -0.012], [0, -0.01]], 0.004, 0.0008)];
-    var h = [prof([[-0.11, 0.012], [0.005, 0.012], [0.008, -0.013], [-0.11, -0.014], [-0.115, 0]], 0.016, 0.003)];
-    return make({ blade: bl, poly: h }, { muzzle: [0, 0, 0.13], oneHand: true, len: 0.25 });
+  B.knife = function () {   // a folding knife: clip-point blade, a scale with a finger groove, the pivot
+    var bl = [prof([[-0.004, 0.0095], [0.055, 0.0105], [0.082, 0.007, 0.102, -0.003], [0.082, -0.0115, 0.05, -0.012], [-0.004, -0.01]], 0.0032, 0.0008)];
+    var h = [prof([[0.004, 0.0115], [-0.09, 0.0115], [-0.106, 0.009, -0.112, -0.002], [-0.11, -0.013, -0.096, -0.0145], [-0.07, -0.0145], [-0.045, -0.0085, -0.02, -0.013], [0.004, -0.0125]], 0.015, 0.003)];
+    return make({ blade: bl, poly: h, steel: [tubeX(0.0035, 0.018, 0, 0, -0.004, 10)] }, { muzzle: [0, 0, 0.1], oneHand: true, len: 0.21 });
   };
   B.bat = function () { return make({ wood: [lathe([[0.0, -0.06], [0.026, -0.06], [0.016, -0.05], [0.014, 0.18], [0.03, 0.5], [0.034, 0.7], [0.03, 0.75], [0, 0.755]], 0, 0, 16)], rubber: [tube(0.0165, 0.2, -0.04, 0, 12)] }, { muzzle: [0, 0, 0.72], oneHand: true, len: 0.8 }); };
-  B.crowbar = function () {
-    var g = tube(0.011, 0.62, -0.05, 0, 8); var hk = new T.TorusGeometry(0.04, 0.011, 6, 10, Math.PI); hk.rotateY(Math.PI / 2); hk.translate(0, 0.04, 0.57);
-    return make({ red: [g, hk] }, { muzzle: [0, 0.04, 0.6], oneHand: true, len: 0.68 });
+  B.crowbar = function () {   // one bent bar: a flat chisel at the hand end, a hook with a split claw at the other
+    var cv = new T.CatmullRomCurve3([[0, -0.07], [0, 0.2], [0, 0.49], [0.012, 0.54], [0.05, 0.566], [0.08, 0.54], [0.078, 0.512]].map(function (q) { return new T.Vector3(0, q[0], q[1]); }), false, 'catmullrom', 0.4);
+    var claw = [-0.0065, 0.0065].map(function (x) { return box(0.008, 0.006, 0.05, x, 0.073, 0.492); });
+    return make({ red: [new T.TubeGeometry(cv, 40, 0.0105, 7, false), box(0.024, 0.007, 0.05, 0, 0, -0.085)], steel: claw }, { muzzle: [0, 0.05, 0.56], oneHand: true, len: 0.68 });
   };
-  B.hammer = function () { return make({ wood: [tube(0.014, 0.33, -0.05, 0, 10)], steel: [box(0.025, 0.1, 0.03, 0, 0.012, 0.29), tube(0.013, 0.04, 0.29, 0.06, 10).rotateX(0)] }, { muzzle: [0, 0.03, 0.3], oneHand: true, len: 0.35 }); };
+  B.hammer = function () {   // a claw hammer: the face looks the way it swings (down), the claw curves back over the top
+    var y = function (r, h, cy, r2) { return new T.CylinderGeometry(r, r2 == null ? r : r2, h, 14).translate(0, cy, 0.292); };
+    return make({ wood: [lathe([[0, -0.08], [0.015, -0.078], [0.0165, -0.04], [0.013, 0.08], [0.0115, 0.27], [0, 0.272]], 0, 0, 12)], steel: [y(0.0155, 0.018, -0.056), y(0.011, 0.03, -0.034, 0.0145), box(0.026, 0.036, 0.03, 0, -0.004, 0.292),
+      prof([[0.279, 0.012], [0.305, 0.012], [0.307, 0.05, 0.268, 0.088], [0.285, 0.05, 0.279, 0.012]], 0.023, 0.002)] }, { muzzle: [0, 0, 0.3], oneHand: true, len: 0.36 });
+  };
   B.club = function () { return make({ alu: [tube(0.006, 0.82, 0.02, 0, 8), box(0.022, 0.045, 0.08, 0, -0.018, 0.86)], rubber: [tube(0.012, 0.24, -0.06, 0, 10)] }, { muzzle: [0, 0, 0.88], oneHand: true, len: 0.95 }); };
-  B.machete = function () {
-    return make({ blade: [prof([[0.04, 0.012], [0.4, 0.024], [0.46, 0.01], [0.44, -0.02], [0.04, -0.015]], 0.004, 0.001)], grip: [prof([[-0.08, 0.014], [0.045, 0.016], [0.045, -0.016], [-0.08, -0.014], [-0.09, 0]], 0.024, 0.006)] }, { muzzle: [0, 0, 0.45], oneHand: true, len: 0.55 });
+  B.machete = function () {   // a cane knife: the blade widens toward a blunt, turned-up tip; three rivets in the grip
+    return make({ blade: [prof([[0.03, 0.013], [0.35, 0.017], [0.43, 0.024], [0.458, 0.006, 0.44, -0.022], [0.41, -0.042, 0.35, -0.038], [0.2, -0.024], [0.03, -0.014]], 0.0036, 0.001)],
+      grip: [prof([[0.04, 0.0155], [-0.075, 0.0145], [-0.098, 0.011, -0.1, -0.006], [-0.094, -0.022, -0.078, -0.018], [-0.02, -0.0145], [0.04, -0.0165]], 0.022, 0.006)], brass: [-0.06, -0.02, 0.02].map(function (z) { return tubeX(0.004, 0.0235, 0, 0, z, 8); }) }, { muzzle: [0, 0, 0.45], oneHand: true, len: 0.56 });
   };
   B.frag = function () { return make({ green: [new T.SphereGeometry(0.032, 12, 10).scale(1, 1.15, 1).translate(0, 0, 0.02)], steel: [box(0.012, 0.03, 0.014, 0, 0.042, 0.02), new T.TorusGeometry(0.01, 0.002, 4, 10).translate(0.012, 0.05, 0.02)] }, { muzzle: [0, 0, 0.04], oneHand: true, len: 0.08 }); };
   B.sticky = function () { return make({ yellow: [prof([[-0.03, 0.025], [0.06, 0.025], [0.06, -0.025], [-0.03, -0.025]], 0.06, 0.005)], poly: [box(0.03, 0.012, 0.03, 0, 0.03, 0.02)], red: [box(0.006, 0.006, 0.006, 0.01, 0.038, 0.02)] }, { muzzle: [0, 0, 0.06], oneHand: true, len: 0.1 }); };
