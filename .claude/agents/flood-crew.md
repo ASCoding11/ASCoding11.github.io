@@ -11,7 +11,7 @@ Flood Crew (Back Room; first built as Ebbwork, and the folder, the `ebbwork:v1` 
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/ebbwork/`: `core.js`, `es.js`, `game.js`, `index.html`, `models.js`, `preview.jpg`
+- Folder: `e63334287a3deaa3/ebbwork/`: `core.js`, `es.js`, `game.js`, `hands.js`, `index.html`, `kit.js`, `models.js`, `preview.jpg`, `surfaces.js`, `things.js`, `stories/`
 - Docs: the bullet for `e63334287a3deaa3/ebbwork/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/ebbwork.jpg`.
 

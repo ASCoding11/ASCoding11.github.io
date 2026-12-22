@@ -72,13 +72,13 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   check(seen[0].foes.join() === 'Birch' && seen[0].mates.join() === 'Cedar' && seen[1].foes.sort().join() === 'Alder,Cedar' && !seen[1].mates.length, 'each sees the others as soldiers on the right side');
   const at = await a.evaluate(() => { const s = MO.enemies.list.find((q) => q.net); return Math.hypot(s.x - 0, s.z - 60); }); check(at < 0.5, 'a player standing still is drawn where he is (' + at.toFixed(2) + ' m off)');
   // --- A fires down the lane: through his own side, into the other
-  await free(b);      // (he stands where he is; once down he must come back at his own end, not be put back here)
+  await free(b);      // (he stands where he is, at z 60; once down he must come back at his own end, not be put back here)
   await a.evaluate(() => { const P = MO.player; clearInterval(window.__h); for (let i = 0; i < 100 && MO.enemies.list.some((q) => q.net && q.alive); i++) { P.pos.set(0, 0, 68); P.yaw = 0; P.pitch = -0.03; MO.input.fire = true; window.__mo.step(1); } MO.input.fire = false; }); await sleep(3000);      // (stepped, so it is the same burst however slow this machine draws)
   const hb = await hurts(b), hc = await hurts(c); check(hb.length > 0 && !hc.length, 'rounds pass your own side (' + hc.length + ' hits) and hit the other (' + hb.length + ')');
   const sc1 = await all(() => MO.mp._.sc().join('-')); check(sc1.every((s) => s === '1-0'), 'the kill is counted once on every screen: ' + sc1.join(', '));
   check(await a.evaluate(() => MO.mp.me.k === 1) && await b.evaluate(() => MO.mp.me.d === 1), 'the killer has a kill and the man down a death');
   await b.waitForFunction(() => MO.player.alive, null, { timeout: 30000 });
-  const back = await b.evaluate(() => [MO.player.pos.z, MO.player.hp]); check(back[0] < -40 && back[1] === 100, 'he comes back whole at his own end (z ' + back[0].toFixed(0) + ')');
+  const back = await b.evaluate(() => [MO.player.pos.z, MO.player.hp, MO.mp._.endOf(MO.mp.me.tm)]); check((back[2] ? back[0] < -40 : back[0] > 20 && back[0] < 50) && back[1] === 100, 'he comes back whole at his own end (z ' + back[0].toFixed(0) + ')');
   await sleep(2500); check(await a.evaluate(() => MO.enemies.list.filter((s) => s.net && s.alive).length === 1 && MO.mp._.corpses.length === 1), 'the others see him back, and his body where he fell');
   await hold(a, 0, 68, 0);
   // --- a grenade: sent as A's, it goes off between B and C, 2.6 m from each
