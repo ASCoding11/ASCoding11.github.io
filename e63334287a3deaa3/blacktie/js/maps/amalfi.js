@@ -143,7 +143,8 @@
     // 0 coast road west, up to the villa gate
     { w: 7, mat: 'asphalt', pts: [[-28, 16, 2.6], [-48, 22, 3.2], [-72, 30, 6], [-98, 37, 11.5], [-118, 35, 16.5], [-129, 27, 20.5], [-134.5, 18, 23], [-140, 13.2, 23.9], [-150, 12.6, 23.9]] },
     // 1 waterfront road east and the long coast road (two tunnels, the fjord bridge), round the back of the bowl town
-    { w: 7, mat: 'asphalt', name: 'coast', pts: coastPts },
+    // (hold: [x, z, radius], where it keeps its own level though the ground beside it is cut away: roads.js, held)
+    { w: 7, mat: 'asphalt', name: 'coast', pts: coastPts, hold: [[36, 17, 13], [1142, 23, 7], [1178, 23, 9], [1402, -148, 15], [1542, -94, 11]] },
     // 2 main street north up the valley
     { w: 5, mat: 'basalt', name: 'main', pave: 1.7, pts: [[-4, -36, 5], [-5, -58, 6.8], [-9, -80, 9.3], [-13, -102, 12.4], [-12, -126, 16.2], [-6, -150, 20.6], [-1, -176, 25.6], [0, -205, 32], [2, -238, 39.5]] },
     // 3 the stair path (scalinata) west from the piazza (under the arcade, between two houses of the west row) up through
@@ -156,22 +157,35 @@
     // 7 steps from the coast road down the fjord's west wall to the hamlet
     { w: 3.6, mat: 'paving', steps: true, blend: 2.2, name: 'coveSteps', pts: [[849, 13, 32], [849.4, 9.5, 31.2], [851, 2, 27], [856, -10, 20.5], [860, -22, 14], [864, -34, 8], [869, -44, 3.2], [872, -50, 2.4]] },
     // 8 the bowl town's street: down from the coast road in three legs and two hairpins to the piazzetta
-    { w: 5.5, mat: 'basalt', name: 'descent', pave: 1.7, pts: smoothPts([[1385, -146, 57.6], [1420, -138, 53.5], [1455, -128, 48.6], [1467, -120, 46.2], [1458, -113, 43.6], [1420, -107, 39.5], [1382, -100, 36], [1369, -93, 33.8], [1380, -86, 31.3], [1415, -76, 26.4], [1450, -66, 20.35], [1458, -58, 20]], 3) },
+    { w: 5.5, mat: 'basalt', name: 'descent', pave: 1.7, hold: [[1401, -80, 7], [1431, -72, 7], [1434, -109, 7], [1401, -104, 7], [1405, -141, 6]], pts: smoothPts([[1385, -146, 57.6], [1420, -138, 53.5], [1455, -128, 48.6], [1467, -120, 46.2], [1458, -113, 43.6], [1420, -107, 39.5], [1382, -100, 36], [1369, -93, 33.8], [1380, -86, 31.3], [1415, -76, 26.4], [1450, -66, 20.35], [1458, -58, 20]], 3) },
     // 9-14 its stair lanes
     { w: 3.4, mat: 'paving', steps: true, blend: 3, name: 'mulini', pts: [[1452.4, -49.8, 20], [1445, -42, 15.2], [1438, -35, 11.6], [1431, -29, 8.4], [1428, -27, 7.6]],
       rows: [[1456, -54, 20], [1447, -44, 15.6], [1438, -35, 11.6], [1431, -29, 8.4], [1428, -27, 7.6]] },   // (rows: the line its houses stand along; it starts at the square's edge now)
+    // (these end at the kerb of the street they meet, level with it; they used to run on to its middle, cutting it away.
+    // was: the heights their houses were laid out by, see K.laidOut)
     { w: 3.4, mat: 'paving', steps: true, blend: 3, pts: [[1378, -30, 7.6], [1364, -36, 12], [1348, -48, 20], [1334, -60, 29], [1326, -68, 35]] },
-    { w: 3.4, mat: 'paving', steps: true, blend: 3, pts: [[1476, -3, 3.4], [1490, -14, 9], [1506, -30, 17], [1520, -50, 27], [1532, -72, 39], [1539, -90, 51], [1540, -95, 55.6]] },
-    { w: 3.4, mat: 'paving', steps: true, blend: 3, pts: [[1404, -44, 7.6], [1403, -56, 14], [1402, -68, 21.5], [1401, -78, 28.2]] },
-    { w: 3.4, mat: 'paving', steps: true, blend: 3, pts: [[1430, -73, 23.95], [1432, -88, 31.5], [1434, -100, 37], [1434, -108, 40.8]] },
-    { w: 3.4, mat: 'paving', steps: true, blend: 3, pts: [[1400, -104, 37.8], [1402, -118, 44.5], [1404, -132, 51.5], [1404, -140, 55.2]] },
+    { w: 3.4, mat: 'paving', steps: true, blend: 3, pts: [[1476, -3, 3.4], [1490, -14, 9.2], [1506, -30, 20], [1520, -50, 32.5], [1532, -72, 45.3], [1538.2, -88.1, 54.1], [1539.4, -91.2, 55.85]],
+      rows: [[1476, -3, 3.4], [1490, -14, 9.2], [1506, -30, 20], [1520, -50, 32.5], [1532, -72, 45.3], [1539, -90, 55.2], [1540, -95, 56]], was: [3.4, 9, 17, 27, 39, 51, 55.6] },
+    { w: 3.4, mat: 'paving', steps: true, blend: 3, pts: [[1404, -44, 7.6], [1403, -56, 15.1], [1402, -68, 22.65], [1401.1, -76.8, 28.17]],
+      rows: [[1404, -44, 7.6], [1403, -56, 15.1], [1402, -68, 22.65], [1401, -78, 28.2]], was: [7.6, 14, 21.5, 28.2] },
+    { w: 3.4, mat: 'paving', steps: true, blend: 3, pts: [[1430.4, -74.8, 23.95], [1432, -88, 31.1], [1434, -100, 37.6], [1434, -106.2, 40.93]],
+      rows: [[1430, -73, 23.95], [1432, -88, 31.1], [1434, -100, 37.6], [1434, -108, 41]], was: [25.4, 31.5, 37, 40.8] },
+    { w: 3.4, mat: 'paving', steps: true, blend: 3, pts: [[1400.35, -106.6, 37.8], [1402, -118, 44.7], [1404, -132, 53.3], [1404, -138.85, 57.46]],
+      rows: [[1400, -104, 37.8], [1402, -118, 44.7], [1404, -132, 53.3], [1404, -140, 57.5]], was: [37.8, 44.5, 51.5, 55.2] },
     // 15 a farm track up through the lemon terraces
     { w: 2.6, mat: 'paving', steps: true, blend: 2.5, pts: [[628, 23.6, 35.6], [629, 8, 0], [633, -3, 0], [637, -9, 0]], auto: true },
     // 16 the alley up from the lane beside the great stair, between the cathedral terrace's wall and the shops, to the
     // terrace; 17 the steps down between two houses from that lane to the waterfront
-    { w: 3.4, mat: 'paving', steps: true, blend: 1.2, shoulder: 0.5, late: true, pts: [[26.8, -3.8, 4.95], [32, -3.8, 7.7], [40.2, -3.7, 7.95], [49.6, -3.4, 12.92]] },
+    { w: 3.4, mat: 'paving', steps: true, blend: 1.2, shoulder: 0.5, late: true, hold: [[33.5, -3.8, 3.5]], pts: [[26.8, -3.8, 4.95], [32, -3.8, 7.7], [40.2, -3.7, 7.95], [49.6, -3.4, 12.92]] },
     { w: 4.6, mat: 'paving', steps: true, blend: 1.2, shoulder: 0.5, late: true, pts: [[26.6, 7.8, 2.55], [26.6, -1.4, 4.95]] }
   ];
+  // The bowl town's street leaves the coast road level with it and starts down where the two have parted. (It used to drop
+  // from the coast road's middle, whose outer lane then hung over it.) was: its heights when the town was laid out
+  (function () {
+    var P = ROADS[8].pts, s = [0], i; ROADS[8].was = P.map(function (p) { return p[2]; });
+    for (i = 1; i < 10; i++) s.push(s[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+    for (i = 0; i < 9; i++) P[i] = [P[i][0], P[i][1], i < 2 ? 58 : 57.3 + (P[9][2] - 57.3) * (s[i] - s[2]) / (s[9] - s[2])];
+  })();
   function early(l) { return l.filter(function (p) { return !p.late; }); }
   var COAST = ROADS[1], MAIN = ROADS[2];
   COAST.tunnels = [[ptIndex(312), ptIndex(358)], [ptIndex(1138), ptIndex(1182)]];
@@ -227,14 +241,14 @@
     buildBowlTown();
     K.sinkLand(LAND, [{ x: 1404, z: -12.5, hx: 28, hz: 3.5, c: 1, s: 0, y1: 3.4 }]);   // (floors stand clear of the earth; before the plants, which grow on it)
     buildNature();
-    K.raiseHouses(); K.raiseWalls();
+    K.holdRoads(); K.raiseHouses(); K.raiseWalls();
     // the lemon terraces' walls: as far up as anybody sees them from the road
     K.keepDraws(0, function () {
       K.terraces(LAND, { x0: 556, z0: -76, x1: 836, z1: 16, step: 3.4, where: function (x, z) { return z > coast0(x) - OFF - 74 ? terrAt(x, z) : 0; },
         clear: function (x, z) { return !LAND.onRoad(x, z, 1.2) && !K.onFloor(x, z, 0.6) && (Math.abs(x - 640) > 11 || Math.abs(z + 16) > 11); }, solid: function (x, z) { return Math.hypot(x - 640, z + 10) < 60 || z > coast0(x) - OFF - 24; } });   // (by the farm and along the road)
     }, 0.37);
     K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
-    K.holdSteps();
+    K.holdSteps(); K.clearRoads();
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
     RP.Far.plan({ bounds: BOUNDS, base: baseH, coast: coastZ });   // (the coast past either end and the mountains behind: far.js)
@@ -978,10 +992,10 @@
     // houses: tight rows along the three legs of the street, then the whole bowl filled, stacked up the slope. (They
     // were laid out while the street still dropped 3 m in its last 9 m and ended inside the square: see K.laidOut)
     var D = ROADS[8].pts;
-    K.laidOut({ x0: 1370, z0: -120, x1: 1500, z1: -20 }, PADS.map(function (p) { return p.cx === 1458 ? { cx: 1458, cz: -56, r: 9, y: 20, blend: 6 } : p; }), ROADS.map(function (r, k) {
+    K.laidOut({ x0: 1356, z0: -168, x1: 1566, z1: 6 }, PADS.map(function (p) { return p.cx === 1458 ? { cx: 1458, cz: -56, r: 9, y: 20, blend: 6 } : p; }), ROADS.map(function (r, k) {
       function same(pts) { return { w: r.w, blend: r.blend, steps: r.steps, pts: pts }; }
-      return k === 8 ? same(D.map(function (p, i) { var a = [27, 22.8, 20], b = [31.3, 27, 22.8], j = Math.floor((i - 24) / 3), t = (i - 24) / 3 - j; return i <= 24 ? p : j > 2 ? [p[0], p[1], 20] : [p[0], p[1], b[j] + (a[j] - b[j]) * t]; }))
-        : k === 9 ? same(r.rows) : k === 13 ? same([[1430, -73, 25.4]].concat(r.pts.slice(1))) : r;
+      return k === 8 ? same(D.map(function (p, i) { var a = [27, 22.8, 20], b = [31.3, 27, 22.8], j = Math.floor((i - 24) / 3), t = (i - 24) / 3 - j; return i <= 24 ? [p[0], p[1], r.was[i]] : j > 2 ? [p[0], p[1], 20] : [p[0], p[1], b[j] + (a[j] - b[j]) * t]; }))
+        : r.was ? same(r.rows.map(function (p, i) { return [p[0], p[1], r.was[i]]; })) : k === 9 ? same(r.rows) : r;
     }));
     K.frontage(D, ROADS[8].w, rnd, { palette: K.PASTEL, minF: 2, varF: 2, shops: 0.45, minW: 5.5, varW: 3.5, minD: 6 });
     K.frontage(COAST.pts.slice(ptIndex(1340), ptIndex(1570) + 1), COAST.w, rnd, { palette: K.PASTEL, minF: 2, varF: 2, shops: 0.2, minW: 6, varW: 4, minD: 6 });

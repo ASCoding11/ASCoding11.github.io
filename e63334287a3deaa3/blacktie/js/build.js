@@ -238,7 +238,8 @@
       for (j = 0; j < m; j++) {
         var x = p.x - nx * cols[j], z = p.z - nz * cols[j], w = i && R[i - 1][j];
         if (w && (x - w.x) * (p.x - o.x) + (z - w.z) * (p.z - o.z) < 0) { x = w.x; z = w.z; }   // (inside a hairpin the edge would run backwards)
-        row.push({ x: x, y: (p.y != null ? p.y : (opts.ground || W.terrainH)(x, z)) + lift, z: z, u: (cols[j] + (opts.centre ? 0 : hw)) / us });
+        var y = p.y != null ? p.y : (opts.ground || W.terrainH)(x, z); if (p.low != null && y < p.low) y = p.low;   // (low: a road keeps its own level there, see K.roads)
+        row.push({ x: x, y: y + lift, z: z, u: (cols[j] + (opts.centre ? 0 : hw)) / us });
       }
       row.v = dist / us; row.x = p.x; row.z = p.z; row.nx = nx; row.nz = nz; R.push(row);
     }
@@ -263,6 +264,7 @@
       for (j = 0; j < nc - 1; j++) { k = h.b.ni; ix[k] = base + j; ix[k + 1] = top + j; ix[k + 2] = top + j + 1; ix[k + 3] = base + j; ix[k + 4] = top + j + 1; ix[k + 5] = base + j + 1; h.b.ni += 6; }
       base = top;
     }
+    return R;
   };
 
   // ------------------------------------------------------------------ ground shade (one InstancedMesh per chunk)

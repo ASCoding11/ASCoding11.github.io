@@ -60,9 +60,10 @@
           var q = null; while (line.length > 1 && o.stop(line[line.length - 1].x, line[line.length - 1].z)) q = line.pop();
           if (q) { var e0 = line[line.length - 1], lo = 0, hi = 1; for (var g = 0; g < 12; g++) { t = (lo + hi) / 2; if (o.stop(e0.x + (q.x - e0.x) * t, e0.z + (q.z - e0.z) * t)) hi = t; else lo = t; } line.push({ x: e0.x + (q.x - e0.x) * lo, z: e0.z + (q.z - e0.z) * lo, y: e0.y + (q.y - e0.y) * lo, k: e0.k }); }
         }
-        line.forEach(function (p) { if (!r.segs[base + p.k].bridge) p.y = null; else p.y -= 0.03; });   // (the ground gives the height, but for a bridge)
-        if (asph) B.ribbon('road', line, r.w, { dense: true, cols: [-3.5, -2.5, -1.2, 0, 1.2, 2.5, 3.5].map(function (c) { return c * r.w / 7; }), centre: true, uvs: 4, cls: 'shell', lift: 0.014, skirt: 0.09 });
-        else B.ribbon(r.mat, line, r.w + (r.pave || 0), { dense: true, col: C(r.mat === 'basalt' ? '#d9cfc0' : '#d8d0c4'), uvs: r.mat === 'basalt' ? 2.4 : 3, cls: 'shell', lift: r.mat === 'basalt' ? 0.02 : 0.028, skirt: 0.09 });
+        line.forEach(function (p) { p.tunnel = r.segs[base + p.k].tunnel; if (!r.segs[base + p.k].bridge) { p.own = p.y; p.y = null; } else p.y -= 0.03; });   // (the ground gives the height, but for a bridge)
+        if (r.hold) held(r, line);
+        K.STRIPS.push(asph ? B.ribbon('road', line, r.w, { dense: true, cols: [-3.5, -2.5, -1.2, 0, 1.2, 2.5, 3.5].map(function (c) { return c * r.w / 7; }), centre: true, uvs: 4, cls: 'shell', lift: 0.014, skirt: 0.09 })
+        : B.ribbon(r.mat, line, r.w + (r.pave || 0), { dense: true, col: C(r.mat === 'basalt' ? '#d9cfc0' : '#d8d0c4'), uvs: r.mat === 'basalt' ? 2.4 : 3, cls: 'shell', lift: r.mat === 'basalt' ? 0.02 : 0.028, skirt: 0.09, ground: under(L, r) }));
       }
       for (k = 0; k < P.length - 1; k++) {
         var a = P[k], b = P[k + 1], sg = r.segs[k], grade = Math.abs(b[2] - a[2]) / Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -79,6 +80,93 @@
         }
       }
     });
+  };
+
+  // Where a street leaves an asphalt road its paving runs in under the asphalt, so the road's edge goes on unbroken
+  function under(L, r) {
+    var A = L.roads.filter(function (q) { return q !== r && q.mat === 'asphalt'; });
+    return function (x, z) {
+      var y = W.terrainH(x, z);
+      return A.some(function (q) { return q.segs.some(function (g) { return x > g.x0 && x < g.x1 && z > g.z0 && z < g.z1 && K.segDist(x, z, g.a[0], g.a[1], g.b[0], g.b[1]).d < q.w / 2 - 0.05; }); }) ? y - 0.05 : y;
+    };
+  }
+
+  // A road is a built thing. Where the ground falls away inside its edge (a street, a stair or a quay cut beside it, a cliff
+  // under a tunnel: the land's points are 2 m apart, so a cutting always reaches a little further than it should), its strip
+  // keeps to its own level and K.holdRoads builds what carries it. Only in the places a road names (hold: [[x, z, radius]]):
+  // elsewhere, in the hairpins above all, a road may lean with the ground
+  function held(r, line) {
+    var n = line.length, run = null;
+    line.forEach(function (p, i) {
+      if (p.own == null || !r.hold.some(function (h) { return Math.hypot(p.x - h[0], p.z - h[1]) < h[2]; })) { run = null; return; }
+      var o = line[Math.max(0, i - 1)], q = line[Math.min(n - 1, i + 1)], l = Math.hypot(q.x - o.x, q.z - o.z) || 1; p.rx = -(q.z - o.z) / l; p.rz = (q.x - o.x) / l;   // (to the right of the way)
+      p.low = p.own; if (!run) K.HELD.push(run = { P: [], road: r, hw: r.w / 2 }); run.P.push(p);
+    });
+  }
+  // what carries those stretches: solid ground under the lane, a stone edge and a wall down its open side, and a parapet
+  // where one could walk off it (not across the mouth of a street or a stair). Once everything else stands: the ground
+  // beside a flight of steps is lowered late (K.sinkLand)
+  K.holdRoads = function () {
+    function gr(p, u) { return W.terrainH(p.x + p.rx * u, p.z + p.rz * u); }
+    var all = [];
+    K.HELD.forEach(function (H) {
+      var hw = H.hw, run = null, D = H.P.map(function (p) { for (var k = -5, d = 0; k <= 5; k++) d = Math.max(d, p.own - gr(p, hw * k / 5)); return d; });
+      H.P.forEach(function (p, i) {
+        if (Math.max(D[i], D[i - 1] || 0, D[i + 1] || 0) <= 0.05) { run = null; return; }
+        if (!run) all.push(run = { P: [], road: H.road, hw: hw }); run.P.push(p);
+      });
+    });
+    K.HELD = all.filter(function (H) { return H.P.length > 1; });
+    K.keepDraws(0, function () {
+      K.HELD.forEach(function (H) {
+        var P = H.P, n = P.length, hw = H.hw, r = H.road, i, k, tun = P.some(function (p) { return p.tunnel; }), out = hw + (tun ? 0.3 : 0.2);
+        for (i = 0; i < n - 1; i++) {
+          var a = P[i], b = P[i + 1], len = Math.hypot(b.x - a.x, b.z - a.z), dir = Math.atan2(b.x - a.x, b.z - a.z), more = 0.04 + hw * Math.tan(Math.acos(M.clamp(a.rx * b.rx + a.rz * b.rz, -1, 1)) / 2), g = (b.own - a.own) / len, lo = 1e9;
+          for (k = -4; k <= 4; k++) lo = Math.min(lo, gr(a, out * k / 4), gr(b, out * k / 4));
+          W.addBox({ x: (a.x + b.x) / 2, z: (a.z + b.z) / 2, y0: Math.min(lo, a.own - 0.4, b.own - 0.4) - 0.3, y1: Math.max(a.own, b.own) + Math.abs(g) * more, hx: out, hz: len / 2 + more, yaw: dir, mat: 'stone', ramp: [a.own - g * more, b.own + g * more], deck: true, kind: 'road' });
+        }
+        if (tun) return;   // (its lining closes it in)
+        [1, -1].forEach(function (sd) {
+          var S = [], deep = 0;
+          function lay() {
+            if (S.length > 1 && deep > 0.14) {
+              var way = S.map(function (p) { return [p.x, p.z, p.own]; });
+              [['dressed', [[hw - 0.1, -0.03], [hw + 0.2, -0.03], [hw + 0.2, -0.24]], C('#cfc8ba')], ['rubble', [[hw + 0.16, -0.22], [hw + 0.16, -deep - 0.5]], Cv('#c9c3b6', 0.95)]].forEach(function (q) { var sec = q[1].map(function (e) { return [e[0] * sd, e[1]]; }); if (sd < 0) sec.reverse(); swept(q[0], way, sec, q[2], 2); });
+            }
+            S = []; deep = 0;
+          }
+          P.forEach(function (p) { var d = p.own - Math.min(gr(p, sd * hw), gr(p, sd * (hw + 0.8))); if (d > 0.05) { S.push(p); deep = Math.max(deep, d); } else { if (S.length) S.push(p); lay(); if (P.indexOf(p) < n - 1) S.push(p); } }); lay();
+          // the parapet
+          var run = null;
+          function rail() { if (run && run.length > 1) for (k = 0; k < run.length - 1; k++) K.parapet(run[k][0], run[k][1], run[k][2], run[k + 1][0], run[k + 1][1], run[k + 1][2]); run = null; }
+          P.forEach(function (p) {
+            var u = sd * (hw + 0.35), x = p.x + p.rx * u, z = p.z + p.rz * u, drop = p.own - Math.min(gr(p, sd * (hw + 0.9)), gr(p, sd * (hw + 1.8)));
+            var free = drop > 0.7 && !K.land.roads.some(function (q) { return q !== r && q.segs.some(function (g) { return K.segDist(x, z, g.a[0], g.a[1], g.b[0], g.b[1]).d < (q.w + (q.pave || 0)) / 2 + 0.3; }); }) && !W.blocked(x, p.own + 0.1, z, 0.2, 0.8);
+            if (!free) return rail(); (run = run || []).push([x, z, p.own]);
+          });
+          rail();
+        });
+      });
+    });
+  };
+  // The land is drawn a little under every strip laid on it (L.bed), yet its triangles and the strip's are not the same
+  // ones: wherever it would still show through, it is drawn that much lower
+  K.clearRoads = function () {
+    var L = K.land, hf = L.hf, bed = L.bed, n = 0, turn, i, j, a, b;
+    for (turn = 0; turn < 3; turn++) K.STRIPS.forEach(function (R) {
+      for (i = 0; i < R.length - 1; i++) for (j = 0; j < R[i].length - 1; j++) {
+        var p = R[i][j], q = R[i][j + 1], s = R[i + 1][j], t = R[i + 1][j + 1];
+        for (a = 0; a <= 4; a++) for (b = 0; b <= 4; b++) {
+          var u = a / 4, v = b / 4, x, z, y;
+          if (u > v) { x = p.x + (q.x - p.x) * (u - v) + (t.x - p.x) * v; z = p.z + (q.z - p.z) * (u - v) + (t.z - p.z) * v; y = p.y + (q.y - p.y) * (u - v) + (t.y - p.y) * v; }   // (cut from corner to corner as B.ribbon does)
+          else { x = p.x + (s.x - p.x) * (v - u) + (t.x - p.x) * u; z = p.z + (s.z - p.z) * (v - u) + (t.z - p.z) * u; y = p.y + (s.y - p.y) * (v - u) + (t.y - p.y) * u; }
+          var up = K.drawnY(x, z) + 0.012 - y; if (up <= 0 || up > 1.6) continue;
+          var ci = Math.floor((x - hf.x0) / hf.cell), cj = Math.floor((z - hf.z0) / hf.cell), c = cj * hf.nx + ci; if (ci < 0 || cj < 0 || ci >= hf.nx - 1 || cj >= hf.nz - 1) continue;
+          up = Math.ceil(up * 100); n++; [c, c + 1, c + hf.nx, c + hf.nx + 1].forEach(function (e) { bed[e] = Math.min(250, bed[e] + up); });
+        }
+      }
+    });
+    K.STRIPS = []; return n;
   };
 
   // The stone edging up either side of a stair lane, or of any flight of steps: a kerb a hand above the treads that follows
