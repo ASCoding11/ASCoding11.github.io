@@ -9,7 +9,7 @@
     'Deploy': 'Desplegar', 'Settings': 'Ajustes', 'Controls': 'Controles', 'Back': 'Volver',
     'Every stone, weapon and sound is made in your browser as the game starts. More missions are on the way.': 'Cada piedra, arma y sonido se crea en tu navegador al empezar el juego. Vienen más misiones en camino.',
     'Before you play': 'Antes de jugar',
-    'WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off in Settings.': 'WWII: Frontline es un juego de guerra ambientado en 1944. Muestra soldados disparándose y algo de sangre. Puedes quitar la sangre en Ajustes.',
+    'WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off here, or later in Settings.': 'WWII: Frontline es un juego de guerra ambientado en 1944. Muestra soldados disparándose y algo de sangre. Puedes quitar la sangre aquí o más tarde en Ajustes.',
     'I understand, continue': 'Entiendo, continuar',
     'Building the hamlet': 'Construyendo la aldea', 'Raising the storm': 'Levantando la tormenta', 'Checking the weapon': 'Revisando el arma',
     // ---- key hints
@@ -41,14 +41,16 @@
     // control hints (hud.js) and their switch in Settings
     'Control hints': 'Consejos de controles', 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.': 'Estás muy herido: ponte a cubierto. Unos segundos lejos del fuego y recuperas la salud.',
     'Tap Load to reload': 'Toca Carga para recargar', 'Rifle butt: silent, and it kills at once from behind': 'Culatazo: silencioso, y por la espalda mata de un golpe',
-    'Hold to aim down the sights': 'Mantén para apuntar con la mira', 'Hold Aim to look down the sights, then tap Fire': 'Mantén Apuntar para mirar por la mira y toca Disparar',
+    'Hold to aim down the sights': 'Mantén para apuntar con la mira', 'Tap Aim to look down the sights, then hold Fire': 'Toca Apuntar para mirar por la mira y mantén Disparar',
     'Go prone': 'Cuerpo a tierra', 'Stay low and out of the light: they take longer to see you.': 'Mantente agachado y lejos de la luz: tardan más en verte.',
     'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.': 'Toca Agachar para agacharte. Mantente agachado y lejos de la luz: tardan más en verte.',
     'Throw a grenade at men behind cover': 'Lanza una granada a los soldados a cubierto', 'Tap Nade to throw a grenade at men behind cover': 'Toca Grana para lanzar una granada a los soldados a cubierto',
     'Hold to sprint': 'Mantén para correr', 'Or double-tap W and keep it held': 'O pulsa W dos veces y mantenla', 'Push your left thumb far forward to sprint': 'Lleva el pulgar izquierdo bien hacia delante para correr',
     'While sprinting: slide': 'Mientras corres: deslizarte', 'Tap Duck while sprinting to slide': 'Toca Agachar mientras corres para deslizarte',
     'Map: where to go next': 'Mapa: adónde ir ahora', 'Tap Map to see where to go next': 'Toca Mapa para ver adónde ir ahora',
-    'Switch weapon (or the mouse wheel)': 'Cambiar de arma (o la rueda del ratón)', 'Tap the weapon name at the top right to switch weapons': 'Toca el nombre del arma, arriba a la derecha, para cambiar de arma',
+    'Switch weapon (or the mouse wheel)': 'Cambiar de arma (o la rueda del ratón)', 'Tap the ammunition count to switch weapons': 'Toca el contador de munición para cambiar de arma', 'Switch weapon': 'Cambiar de arma', 'Mouse': 'Ratón', 'Look around': 'Mirar alrededor', 'Hit': 'Golpe', 'Show blood': 'Mostrar sangre',
+    'Drag on the left of the screen to move, on the right to look around': 'Arrastra a la izquierda de la pantalla para moverte y a la derecha para mirar',
+    'Tap Hit for the rifle butt: silent, and it kills at once from behind': 'Toca Golpe para dar un culatazo: silencioso y mortal por la espalda', 'Tap Hit for the rifle butt: kills at once from behind': 'Toca Golpe para dar un culatazo: mortal por la espalda',
     // ---- the map
     'Target': 'Objetivo', 'Way out': 'Salida', 'You': 'Tú', 'Ping': 'Marca', 'Tap Map to close': 'Toca Mapa para cerrar',
     'Farm': 'Granja', 'Orchard': 'Huerto', 'Church': 'Iglesia', 'Crossroads': 'Cruce', 'Drop zone': 'Zona de salto',
@@ -382,7 +384,7 @@
     'This browser is already in a room. Use that tab, or close it and try again in a few seconds.': 'Este navegador ya está en una sala. Usa esa pestaña, o ciérrala y prueba otra vez en unos segundos.',
     'Could not reach the game server. A school or work network may be blocking it: try another network.': 'No se pudo conectar con el servidor del juego. Puede que la red del colegio o del trabajo lo bloquee: prueba con otra red.',
     'Signing in timed out. Check your connection.': 'El inicio de sesión tardó demasiado. Comprueba tu conexión.', 'Menu': 'Menú', 'Rifle butt: kills at once from behind': 'Culatazo: por la espalda mata al instante',
-    'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off in Settings.': 'WWII Frontline: Warzone es un juego de guerra ambientado en 1944. Muestra soldados disparándose y algo de sangre. Puedes quitar la sangre en Ajustes.',
+    'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off here, or later in Settings.': 'WWII Frontline: Warzone es un juego de guerra ambientado en 1944. Muestra soldados disparándose y algo de sangre. Puedes quitar la sangre aquí o más tarde en Ajustes.',
     'The fight goes on while this menu is open.': 'El combate sigue mientras este menú está abierto.',
     // ---- the Locker (js/looks.js, js/locker.js)
     'Locker': 'Taquilla', 'Camos': 'Camuflajes', 'Charms': 'Colgantes', 'Sleeves': 'Mangas', 'Tracers': 'Trazadoras',
