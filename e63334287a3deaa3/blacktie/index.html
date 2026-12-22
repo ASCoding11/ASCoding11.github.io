@@ -173,10 +173,10 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #nades b{position:absolute;left:-7px;top:-124px;border:7px solid transparent;border-top:0;border-bottom:9px solid #ec5544}
 /* objective: a gold diamond and the line; its hint fades, and a tick takes the diamond's place when it is done */
 #tl{position:absolute;left:var(--l);top:var(--t);width:min(400px,42vw)}
-#objective{position:relative;padding:0 0 0 24px;opacity:0;transform:translateX(-12px);transition:opacity .35s,transform .35s,padding .3s} #objective.new{padding-top:17px}
+#objective{position:relative;padding:0 0 0 24px;opacity:0;transform:translateX(-12px);transition:opacity .35s,transform .35s,padding .25s .16s} #objective.new{padding-top:17px;transition:opacity .35s,transform .35s,padding .2s}
 #objective.on{opacity:1;transform:none}
-#objective small{position:absolute;left:24px;top:0;font:600 12px/1 var(--f-cond);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .3s}
-#objective b{display:block;font:600 19px/1.25 var(--f-ui);transition:opacity .5s,color .2s} #objective.new small{opacity:1}
+#objective small{position:absolute;left:24px;top:0;font:600 12px/1 var(--f-cond);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .14s}
+#objective b{display:block;font:600 19px/1.25 var(--f-ui);transition:opacity .5s,color .2s} #objective.new small{opacity:1;transition:opacity .25s .15s}
 #objective b::before{content:'';float:left;margin:8px 0 0 -21px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 1px rgba(8,12,22,.7)}
 #objective span{display:block;margin-top:4px;font-size:14.5px;line-height:1.4;color:rgba(246,241,231,.92);transition:opacity .6s}
 #objective.calm span{opacity:0} #objective.calm b{opacity:.86}
