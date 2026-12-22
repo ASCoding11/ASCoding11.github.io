@@ -447,7 +447,7 @@
   const cars = carSet(), SHOP = 100, CAR = ['paint', 'livery', 'horn'];                 // SHOP: a look's number here + 100 is its number in the garage
   /* garage.js calls this last whenever it puts everything worn on the player's own car. */
   Lk.dress = (v) => {
-    const G = SW.garage; if (!G || !v || v.removed || !v.mesh || !SW.vehicles.TYPES[v.type]) return;
+    const G = SW.garage; if (!G || !v || v.removed || !v.mesh || !SW.vehicles.TYPES[v.type]) return; if (!Lk.kit || !Lk.kit.on()) { cars.sweep([]); return; }
     const p = G.worn('paint'), l = G.worn('livery'), it = G.item('paint', p), m = cars.get(p > SHOP ? p - SHOP : 0, l > SHOP ? l - SHOP : 0, v.type, it && it.key || v.colour);
     if (m) v.mesh.userData.paint.material = m; cars.sweep(m ? [m] : []);
   };
