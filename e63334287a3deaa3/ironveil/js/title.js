@@ -1,12 +1,11 @@
 /* WWII: Frontline: the loading screen and the title menu (December 2026, after Call of Duty: Ghosts). Both are dark, with
    a big masked soldier on the right and the menu on the left as a stack of thin bars, the chosen one lit, with a line
    under it saying what it does. Everything here is made in code as the page opens:
-   - the soldier (paint): a close three-quarter bust of a special-forces operator in the soldiers' modern kit (gear.js),
-     drawn by a fragment shader that marches rays through shapes blended together (signed distances): a high-cut
-     helmet in a camouflage cover with its edge trim, side rails, hook-and-loop panels and a counterweight, a four-tube
-     night sight swung up on its mount, a headset on arms from the rails, a black rubber gas mask with amber eyepieces
-     in clipped steel rings, the speaking unit and a filter on the left cheek, its harness over a knit hood, the shirt's
-     collar, a plate carrier's padded shoulder straps and a radio aerial behind the shoulder. It is lit like a poster:
+   - the soldier (paint): a close three-quarter bust of a glider infantryman in winter kit, drawn by a fragment shader
+     that marches rays through shapes blended together (signed distances): a steel helmet under a cord net, a knit cap,
+     dust goggles with two round amber glasses, a wool scarf wound round his neck and pulled up over his nose, the
+     chin strap, a field jacket and its webbing. (Until 22 December 2026 he wore today's gear, a high-cut helmet with
+     four-tube night vision, a headset and a gas mask, over a game set in 1944.) It is lit like a poster:
      a warm key from the menu's side that pools on his head and leaves the near half of the face in the dark, a cold
      back light that rims the far edge and glows in the haze just outside it, soft shadows and occlusion, dust in the
      hollows, rain falling through the light, then graded nearly to black and white with film grain; through the lit
@@ -55,11 +54,9 @@ vec3 toHead(vec3 p){ return rX(rY(p, HY), HP); }
 vec3 toBody(vec3 p){ return rY(p - vec3(0.0, 0.024, -0.012), BY); }
 // lights, as directions toward them: the key low from the menu's side, the rim behind on the other side, a faint fill from the front
 const vec3 LK = vec3(-0.9144, 0.3861, 0.1219), LR = vec3(0.5764, 0.2584, -0.7752), LF = vec3(0.1932, 0.0966, 0.9764);
-// materials: 1 helmet cover, 2 hard polymer (rails, shroud, mount, housing, headset), 3 night-vision tube, 4 night-vision glass, 5 mask rubber,
-// 6 eyepiece ring, 7 eyepiece lens, 8 speaking unit and filter, 9 hood knit, 10 harness strap, 11 shirt, 12 plate carrier nylon, 13 aerial and cable
-const vec3 E1 = vec3(0.033, 0.006, 0.079), N1 = vec3(0.2873, 0.0479, 0.9566);      // his left eyepiece (x mirrored for the right)
-const vec3 VC = vec3(0.0, -0.064, 0.08), VN = vec3(0.0, -0.2873, 0.9578);          // the speaking unit
-const vec3 FC = vec3(0.05, -0.066, 0.05), FN = vec3(0.7962, -0.3279, 0.5084);      // the filter, on his left cheek
+// materials: 1 the steel helmet and its net, 5 goggle rubber, 6 goggle ring, 7 goggle glass, 9 knit cap, 10 leather and web straps, 11 field jacket,
+// 12 the webbing over it, 14 the wool scarf
+const vec3 E1 = vec3(0.033, 0.006, 0.079), N1 = vec3(0.2873, 0.0479, 0.9566);      // his left goggle glass (x mirrored for the right)
 float map(vec3 p){
   vec3 h = toHead(p), b = toBody(p); float d = 1e3; gM = 0.0;
   // ===== the body: the shirt from the neck to the upper arms, its collar, the plate carrier's front and its straps, the aerial
@@ -70,22 +67,14 @@ float map(vec3 p){
     tor = smin(tor, sdCap(b, vec3(s * 0.194, -0.35, -0.022), vec3(s * 0.22, -0.78, 0.0), 0.058), 0.045); }
   tor += 0.0018 * sin(b.y * 80.0 + 6.0 * sin(b.x * 17.0)) * smoothstep(-0.27, -0.38, b.y) + 0.0012 * sin(b.x * 60.0 + b.y * 30.0);
   d = tor; gM = 11.0;
-  // the front plate bag rides high, its top at the notch of the collarbones, the corners cut; rows of webbing and a panel on it
-  vec3 q = rX(b - vec3(0.0, -0.41, 0.112), 0.3);
-  float pb = sdBox(q, vec3(0.124, 0.17, 0.02), 0.011);
-  pb = smax(pb, dot(vec2(abs(q.x), q.y) - vec2(0.124, 0.108), vec2(0.6644, 0.7474)), 0.006);
-  pb = min(pb, sdBox(q - vec3(0.0, 0.07, 0.022), vec3(0.085, 0.05, 0.005), 0.004));
-  pb -= 0.0012 * smoothstep(0.35, 0.0, abs(fract(q.y * 40.0) - 0.5) - 0.2) * step(q.y, 0.01);
-  float sx = abs(abs(b.x) - 0.098);
-  float st = max(abs(tor - 0.0125) - 0.0095 + 0.0025 * smoothstep(0.022, 0.028, sx), sx - 0.028); st = max(st, -0.3 - b.y);
-  pb = min(pb, st);
+  // the webbing's two straps over his shoulders, with a stitched edge
+  float sx = abs(abs(b.x) - 0.092);
+  float pb = max(abs(tor - 0.004) - 0.0035, sx - 0.0165); pb = max(pb, -0.62 - b.y);
   if (pb < d) { d = pb; gM = 12.0; }
-  float ae = min(sdCap(b, vec3(0.1, -0.36, -0.2), vec3(0.17, 0.3, -0.276), 0.0045), sdCap(b, vec3(0.1, -0.36, -0.2), vec3(0.11, -0.25, -0.212), 0.0095));
-  if (ae < d) { d = ae; gM = 13.0; }
   // ===== the head: only worked out near it
-  if (length(h - vec3(0.0, 0.04, 0.0)) - 0.21 > d) return d;
+  if (length(h - vec3(0.0, -0.01, 0.0)) - 0.27 > d) return d;
   // --- the hood (a balaclava) and the neck in it, ribbed at the throat
-  float hood = sdEll(h - vec3(0.0, 0.012, -0.02), vec3(0.082, 0.112, 0.092));
+  float hood = sdEll(h - vec3(0.0, 0.01, -0.016), vec3(0.08, 0.11, 0.09));
   hood = smin(hood, sdCap(h, vec3(0.0, -0.05, -0.03), vec3(0.0, -0.27, -0.048), 0.06), 0.045);
   hood += 0.00035 * sin(atan(h.x, h.z) * 40.0) * smoothstep(-0.05, -0.13, h.y) + 0.0012 * sin(h.y * 150.0 + 3.0 * sin(h.x * 40.0)) * smoothstep(-0.12, -0.18, h.y);
   if (hood < d) { d = hood; gM = 9.0; }
@@ -94,80 +83,48 @@ float map(vec3 p){
   float col = max(abs(cr - 0.062 - 0.006 * smoothstep(-0.2, -0.17, h.y) - 0.018 * smoothstep(-0.23, -0.27, h.y)) - 0.0035, abs(h.y + 0.222) - 0.052);
   col += 0.0012 * sin(atan(h.x, h.z) * 9.0 + h.y * 60.0);
   if (col < d) { d = col; gM = 11.0; }
-  // --- the gas mask: the face piece (forehead, cheeks, nose cup, chin cup), a rolled lip where it meets the hood, the eyepiece frames
-  float mk = sdEll(h - vec3(0.0, -0.032, 0.002), vec3(0.083, 0.098, 0.09));
-  mk = smin(mk, sdEll(h - vec3(0.0, 0.034, 0.0), vec3(0.08, 0.048, 0.086)), 0.02);
-  mk = smin(mk, sdEll(h - vec3(0.0, -0.046, 0.066), vec3(0.034, 0.044, 0.042)), 0.025);
-  mk = smin(mk, sdEll(h - vec3(0.0, -0.104, 0.044), vec3(0.043, 0.031, 0.041)), 0.02);
   vec3 ha = vec3(abs(h.x), h.y, h.z);
-  mk = smin(mk, sdCyl(ha, E1 - N1 * 0.016, N1, 0.032, 0.014, 0.006), 0.012);
-  mk = smax(mk, -sdCyl(ha, E1 - N1 * 0.01, N1, 0.0285, 0.04, 0.0), 0.003);
-  mk = min(mk, length(vec2(hood, mk)) - 0.0034);
-  if (mk < d) { d = mk; gM = 5.0; }
-  if (length(h - vec3(0.02, -0.03, 0.07)) - 0.105 < d) {      // (the fittings on the mask: only near its front)
-  // the eyepieces: a steel ring with three clips, the glass set back in it
-  float rg = sdCyl(ha, E1 - N1 * 0.012, N1, 0.0285, 0.0255, 0.003); rg = max(rg, -sdCyl(ha, E1 - N1 * 0.02, N1, 0.0212, 0.06, 0.0));
-  vec3 rq = ha - E1; float rz = dot(rq, N1); vec3 rp = rq - N1 * rz; float ang = atan(rp.y, dot(rp, vec3(0.9579, 0.0, -0.2877)));
-  float clip = max(max(abs(length(rp) - 0.0285) - 0.0032, abs(rz - 0.0105) - 0.0035), (abs(fract(ang / 2.0944 + 0.25) - 0.5) - 0.06) * 0.03);
-  rg = min(rg, clip);
-  if (rg < d) { d = rg; gM = 6.0; }
-  float ln = sdCyl(ha, E1 + N1 * 0.0015, N1, 0.0215, 0.0035, 0.0018);
-  if (ln < d) { d = ln; gM = 7.0; }
-  // the speaking unit (a ring, a grille face, the outlet valve under it) and the filter screwed in on the left cheek
-  float vm = sdCyl(h, VC, VN, 0.0185, 0.038, 0.005);
-  vm = min(vm, sdBox(rX(h - VC - VN * 0.031, -0.29), vec3(0.021, 0.019, 0.006), 0.005));
-  vm = smax(vm, -sdBox(rX(h - VC - VN * 0.038, -0.29), vec3(0.0135, 0.0115, 0.003), 0.002), 0.001);
-  vm = min(vm, sdCyl(h, vec3(0.0, -0.088, 0.072), vec3(0.0, -0.8, 0.6), 0.013, 0.022, 0.004));
-  float fl = sdCyl(h, FC + FN * 0.012, FN, 0.041, 0.05, 0.006);
-  fl = smax(fl, -sdCyl(h, FC + FN * 0.059, FN, 0.031, 0.01, 0.0), 0.002);
-  fl = min(fl, sdCyl(h, FC - FN * 0.01, FN, 0.025, 0.024, 0.004));
-  vm = min(vm, fl);
-  if (vm < d) { d = vm; gM = 8.0; }
+  // --- the scarf: wool, wound twice round the neck and pulled up over the nose, in soft folds that run round him
+  float an = atan(h.x, h.z + 0.02);
+  float sc = sdEll(h - vec3(0.0, -0.074, 0.002), vec3(0.083, 0.072, 0.09));
+  sc = smin(sc, sdEll(h - vec3(0.0, -0.036, 0.062), vec3(0.03, 0.036, 0.046)), 0.04);      // the nose under it
+  sc = smin(sc, sdEll(h - vec3(0.003, -0.15, -0.02), vec3(0.088, 0.044, 0.094)), 0.02);
+  sc = smin(sc, sdEll(h - vec3(-0.004, -0.196, -0.024), vec3(0.105, 0.034, 0.108)), 0.012);
+  float fy = h.y + 0.012 * sin(an * 1.3 + 0.8) + 0.006 * sin(an * 3.1 + 2.0);
+  fy += 0.02 * an * smoothstep(-0.04, -0.12, h.y); float fo = vn3(vec3(an * 1.6, fy * 34.0, 1.0)), f2 = vn3(vec3(an * 2.7 + 4.0, fy * 85.0, 3.0));
+  sc -= 0.0085 * (fo - 0.5) + 0.0045 * (abs(f2 - 0.5) * 2.0 - 0.5);
+  sc = smax(sc, h.y + 0.017 - 0.012 * smoothstep(0.035, 0.0, abs(h.x)) + 0.1 * h.z * 0.12, 0.006);      // its top edge, over the bridge of the nose
+  if (sc < d) { d = sc; gM = 14.0; }
+  // --- dust goggles: a moulded rubber cup across the eyes, two round glasses in steel rings, the elastic strap round the cap
+  float gg = sdEll(h - vec3(0.0, 0.006, 0.004), vec3(0.083, 0.06, 0.091));
+  gg = smin(gg, sdCyl(ha, E1 - N1 * 0.02, N1, 0.0315, 0.019, 0.006), 0.014);
+  gg = smax(gg, abs(h.y - 0.007) - 0.031 + 0.012 * smoothstep(0.012, 0.0, abs(h.x)) * step(h.y, 0.007), 0.008);
+  gg = smax(gg, -h.z + 0.012, 0.008);
+  gg = smax(gg, -sdCyl(ha, E1 - N1 * 0.01, N1, 0.0265, 0.04, 0.0), 0.003);
+  if (gg < d) { d = gg; gM = 5.0; }
+  if (length(h - vec3(0.0, 0.0, 0.07)) - 0.09 < d) {
+    float rg = sdCyl(ha, E1 - N1 * 0.012, N1, 0.0275, 0.0215, 0.003); rg = max(rg, -sdCyl(ha, E1 - N1 * 0.02, N1, 0.0225, 0.06, 0.0));
+    if (rg < d) { d = rg; gM = 6.0; }
+    float ln = sdCyl(ha, E1 + N1 * 0.0005, N1, 0.0228, 0.0035, 0.0018);
+    if (ln < d) { d = ln; gM = 7.0; }
   }
-  // the harness: a strap from each cheek round the back of the head, under the ear cups
-  float sp = max(abs(hood) - 0.0024, abs(h.y + 0.056 - 0.18 * h.z) - 0.0085); sp = max(sp, h.z - 0.012);
+  float sp = max(abs(hood - 0.003) - 0.0022, abs(h.y - 0.008 - 0.1 * h.z) - 0.0125); sp = max(sp, h.z - 0.03);
   if (sp < d) { d = sp; gM = 10.0; }
-  // --- the headset: an ear cup each side on an arm down from the helmet's rail
-  if (length(vec3(abs(h.x) - 0.1, h.y - 0.005, h.z + 0.016)) - 0.085 < d)
-  for (int i = 0; i < 2; i++) { float s = i == 0 ? -1.0 : 1.0; vec3 c = vec3(s * 0.088, -0.024, -0.016), ax = vec3(s, 0.0, 0.0);
-    float cu = sdCyl(h, c + ax * 0.012, ax, 0.039, 0.028, 0.011);
-    cu = smin(cu, sdEll(h - c - ax * 0.036, vec3(0.011, 0.031, 0.031)), 0.012);
-    cu = min(cu, sdCyl(h, c - ax * 0.004, ax, 0.037, 0.018, 0.008));
-    cu = min(cu, sdBox(h - c - vec3(s * 0.026, 0.04, 0.0), vec3(0.006, 0.02, 0.009), 0.003));
-    cu = min(cu, sdCap(h, c + vec3(s * 0.025, 0.055, 0.0), vec3(s * 0.114, 0.083, -0.016), 0.0058));
-    if (cu < d) { d = cu; gM = 2.0; } }
-  // --- the helmet: a high-cut shell in a fabric cover (cut high over the ears, down at the back) with an edge trim, hook-and-loop
-  //     panels, rails each side, a counterweight pouch at the back, a bungee, the night-vision shroud and mount on the front
-  vec3 hc = h - vec3(0.0, 0.014, -0.02); float e = sdEll(hc, vec3(0.111, 0.138, 0.121));
-  float u = abs(atan(hc.x, hc.z)), rim = 0.056 + 0.017 * smoothstep(0.42, 0.95, u) - 0.1 * smoothstep(1.95, 2.65, u);
-  float sh = smax(abs(e + 0.0045) - 0.0045, rim - h.y, 0.0015);
-  sh = min(sh, length(vec2(e + 0.0045, h.y - rim)) - 0.0048);
-  sh = min(sh, max(e - 0.0016, max(abs(h.y - 0.1) - 0.028, max(0.75 - u, u - 1.9) * 0.1)));
-  sh = min(sh, max(e - 0.0016, sdBox(hc - vec3(0.0, 0.13, -0.02), vec3(0.04, 0.05, 0.06), 0.01)));
-  sh = min(sh, sdBox(rX(h - vec3(0.0, 0.028, -0.142), -0.35), vec3(0.044, 0.03, 0.016), 0.008));
-  if (sh < d) { d = sh; gM = 1.0; }
-  float ra = max(max(e - 0.0068, abs(h.y - rim - 0.017) - 0.0095), max(0.6 - u, u - 2.0) * 0.11);
-  ra = min(ra, max(e - 0.0045, sdBox(h - vec3(0.0, 0.103, 0.09), vec3(0.029, 0.021, 0.05), 0.006)));
-  ra = min(ra, sdBox(rX(h - vec3(0.0, 0.104, 0.093), 0.55), vec3(0.02, 0.013, 0.01), 0.003));
-  if (ra < d) { d = ra; gM = 2.0; }
-  // --- night vision, four tubes, swung up on its mount: the bridge across their feet, the tubes, their lenses facing the sky
-  if (length(h - vec3(0.0, 0.15, 0.115)) - 0.075 < d) {
-    float nv = sdBox(rX(h - vec3(0.0, 0.138, 0.112), 0.5), vec3(0.05, 0.0125, 0.02), 0.007);
-    nv = min(nv, sdBox(rX(h - vec3(0.0, 0.121, 0.111), 0.2), vec3(0.011, 0.014, 0.012), 0.004));
-    if (nv < d) { d = nv; gM = 2.0; }
-    float ec = min(sdCyl(h, vec3(0.017, 0.132, 0.124), vec3(0.0, -0.45, 0.893), 0.0115, 0.016, 0.003), sdCyl(h, vec3(-0.017, 0.132, 0.124), vec3(0.0, -0.45, 0.893), 0.0115, 0.016, 0.003));
-    ec = smax(ec, -min(sdCyl(h, vec3(0.017, 0.132, 0.124) + vec3(0.0, -0.45, 0.893) * 0.012, vec3(0.0, -0.45, 0.893), 0.0075, 0.01, 0.0), sdCyl(h, vec3(-0.017, 0.132, 0.124) + vec3(0.0, -0.45, 0.893) * 0.012, vec3(0.0, -0.45, 0.893), 0.0075, 0.01, 0.0)), 0.001);
-    if (ec < d) { d = ec; gM = 5.0; }
-    for (int i = 0; i < 4; i++) { float fi = float(i), s = fi < 1.5 ? -1.0 : 1.0, o = (fi == 0.0 || fi == 3.0) ? 1.0 : 0.0;
-      vec3 ax = normalize(vec3(s * 0.2 * o, 0.88, 0.42)), a0 = vec3(s * (0.0158 + 0.0302 * o), 0.142 - 0.004 * o, 0.106 - 0.003 * o);
-      float L = 0.04 - 0.006 * o, r = 0.0146 - 0.0008 * o;
-      float tb = sdCyl(h, a0, ax, r, L, 0.003);
-      tb = smin(tb, sdCyl(h, a0 + ax * (L - 0.011), ax, r + 0.0012, 0.011, 0.002), 0.002);
-      tb = smax(tb, -sdCyl(h, a0 + ax * (L - 0.003), ax, r - 0.0016, 0.01, 0.0), 0.0008);
-      if (tb < d) { d = tb; gM = 3.0; }
-      float gl = sdCyl(h, a0 + ax * (L - 0.0058), ax, r - 0.0015, 0.0028, 0.0);
-      if (gl < d) { d = gl; gM = 4.0; } }
-  }
+  // --- the helmet: a steel pot that comes down to the ears, its rim turned out all round and drawn into a short brim in front, a cord net over it
+  vec3 hc = h - vec3(0.0, 0.02, -0.016); float u = abs(atan(hc.x, hc.z));
+  float rim = 0.046 - 0.032 * smoothstep(0.25, 1.2, u) - 0.02 * smoothstep(1.7, 2.9, u);
+  float fl = smoothstep(0.04, 0.0, h.y - rim);
+  float e = sdEll(hc, vec3(0.111, 0.127, 0.126)) - (0.004 + 0.011 * smoothstep(0.95, 0.15, u)) * fl * fl;
+  float sh = smax(abs(e + 0.002) - 0.002, rim - h.y, 0.0012);
+  sh = min(sh, length(vec2(e + 0.002, h.y - rim)) - 0.0028);
+  if (h.y > rim && e < 0.03) {      // the net: cords crossing on the slant, a knot where they meet, drawn in under the rim
+    vec2 g = vec2(atan(hc.x, hc.z) * 0.098, acos(clamp(hc.y / length(hc), -1.0, 1.0)) * 0.12) * 62.0; g = vec2(g.x + g.y, g.x - g.y) + 0.12 * vec2(sin(g.y * 1.7), sin(g.x * 2.1));
+    vec2 k = abs(fract(g) - 0.5); float cd = min(k.x, k.y);
+    sh -= (0.0013 * smoothstep(0.16, 0.02, cd) + 0.0008 * smoothstep(0.24, 0.05, length(k))) * smoothstep(0.0, 0.05, length(hc.xz)); }
+  if (sh < d) { d = sh * 0.8; gM = 1.0; }
+  // the web chin strap, down the cheek and into the scarf
+  float cs = max(max(abs(sdEll(h - vec3(0.0, -0.03, 0.0), vec3(0.087, 0.1, 0.095))) - 0.0022, abs(h.z - 0.004 - 0.16 * (h.y + 0.02)) - 0.0075), max(h.y - 0.03, -0.075 - h.y));
+  if (cs < d) { d = cs; gM = 10.0; }
   return d;
 }
 vec3 nrm(vec3 p){ const vec2 e = vec2(0.0002, -0.0002); return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx)); }
@@ -178,17 +135,14 @@ vec3 envR(vec3 r, float g){ return vec3(0.55, 0.72, 1.0) * pow(max(dot(r, LR), 0
 // the relief each material has, as a height (only its slope is used): weave, knit, grain
 float relief(vec3 p, float m){
   vec3 h = toHead(p), b = toBody(p);
-  if (m < 1.5) { vec3 hc = h - vec3(0.0, 0.014, -0.02); return 0.25 * vn3(hc * 1100.0) + 0.9 * fbm3(hc * 48.0 + 2.0) + 0.35 * vn3(hc * 260.0); }
+  if (m < 1.5) { vec3 hc = h - vec3(0.0, 0.014, -0.02); return 0.2 * vn3(hc * 900.0) + 0.5 * fbm3(hc * 60.0 + 2.0) + 0.2 * vn3(hc * 260.0); }
+  if (m > 13.5) { float an = atan(h.x, h.z); return 0.45 * sin(an * 95.0 + h.y * 260.0 + 3.0 * vn3(h * 90.0)) * (0.6 + 0.4 * sin(h.y * 700.0)) + 0.35 * vn3(h * 520.0) + 0.6 * fbm3(h * 40.0); }
   if (m > 8.5 && m < 9.5) { return 0.3 * sin(atan(h.x, h.z) * 72.0 + 2.0 * vn3(h * 120.0)) * (0.7 + 0.3 * sin(h.y * 420.0)) + 0.2 * vn3(h * 400.0) + 0.6 * fbm3(h * 45.0); }
   if (m > 10.5 && m < 11.5) { vec2 g = abs(fract(b.xy * 200.0) - 0.5); return 0.35 * smoothstep(0.42, 0.5, max(g.x, g.y)) + 0.7 * fbm3(b * 34.0) + 0.2 * vn3(b * 900.0); }
-  if (m > 11.5 && m < 12.5) { vec2 g = fract(b.yz * vec2(330.0, 330.0)) - 0.5; return 0.2 * (1.0 - 4.0 * g.x * g.x) + 0.2 * (1.0 - 4.0 * g.y * g.y) + 0.5 * fbm3(b * 45.0) + 0.6 * smoothstep(0.0, 0.004, abs(abs(abs(b.x) - 0.098) - 0.02)); }
+  if (m > 11.5 && m < 12.5) { vec2 g = fract(b.yz * vec2(330.0, 330.0)) - 0.5; return 0.2 * (1.0 - 4.0 * g.x * g.x) + 0.2 * (1.0 - 4.0 * g.y * g.y) + 0.5 * fbm3(b * 45.0) + 0.6 * smoothstep(0.0, 0.003, abs(abs(abs(b.x) - 0.092) - 0.0125)); }
   if (m > 4.5 && m < 5.5) { return 0.5 * vn3(h * 700.0) + 0.5 * fbm3(h * 80.0); }
-  if (m > 7.5 && m < 8.5) { vec3 q = h - FC; float z = dot(q, FN), rr = length(q - FN * z); return 0.6 * step(0.04, rr) * sin(atan(q.y, dot(q, vec3(0.5, 0.0, -0.8))) * 70.0) + 0.5 * step(rr, 0.036) * sin(rr * 900.0) + 0.3 * vn3(h * 900.0); }
   return 0.3 * vn3(p * 500.0) + 0.3 * vn3(p * 140.0);
 }
-vec3 camo(vec3 x, vec3 c0, vec3 c1, vec3 c2, vec3 c3){ vec3 c = x * 24.0; vec3 w = c + 0.6 * vec3(vn3(c * 0.7), vn3(c * 0.7 + 4.0), vn3(c * 0.7 + 9.0));
-  float a = smoothstep(0.5, 0.54, fbm3(w + 3.0)), b = smoothstep(0.56, 0.6, fbm3(w * 1.5 + 11.0)), k = smoothstep(0.62, 0.65, fbm3(w * 2.6 + 5.0));
-  return mix(mix(mix(c0, c1, a), c2, b), c3, k); }
 void main(){
   vec2 fc = gl_FragCoord.xy, uv = (fc - 0.5 * uRes) / uRes.y;
   vec3 ro = vec3(0.07, -0.19, 1.48), ta = vec3(-0.042, -0.018, 0.0);
@@ -214,25 +168,21 @@ void main(){
     vec3 p = ro + rd * t, n = nrm(p); float m = gM;
     if (!hit) p -= n * map(p);
     float e = 0.0005, r0 = relief(p, m); vec3 g = vec3(relief(p + vec3(e, 0.0, 0.0), m) - r0, relief(p + vec3(0.0, e, 0.0), m) - r0, relief(p + vec3(0.0, 0.0, e), m) - r0) / e;
-    float bk = m < 1.5 ? 0.0002 : m > 8.5 && m < 9.5 ? 0.00014 : m > 10.5 && m < 12.5 ? 0.00018 : m > 4.5 && m < 5.5 ? 0.00005 : m > 7.5 && m < 8.5 ? 0.00008 : 0.00003;
+    float bk = m > 13.5 ? 0.00022 : m < 1.5 ? 0.0002 : m > 8.5 && m < 9.5 ? 0.00014 : m > 10.5 && m < 12.5 ? 0.00018 : m > 4.5 && m < 5.5 ? 0.00005 : m > 7.5 && m < 8.5 ? 0.00008 : 0.00003;
     n = normalize(n - bk * (g - n * dot(g, n)));
     vec3 h = toHead(p), b = toBody(p);
     vec3 al = vec3(0.05); float ro2 = 0.7, f0 = 0.04, gloss = 0.0;
-    if (m < 1.5) { al = camo(h, vec3(0.15, 0.124, 0.088), vec3(0.085, 0.09, 0.058), vec3(0.095, 0.07, 0.048), vec3(0.04, 0.036, 0.03)) * (0.8 + 0.4 * r0); ro2 = 0.9; }
-    else if (m < 2.5) { al = vec3(0.028, 0.029, 0.03); ro2 = 0.42; f0 = 0.05; gloss = 0.35; }
-    else if (m < 3.5) { al = vec3(0.022, 0.023, 0.024); ro2 = 0.3; f0 = 0.06; gloss = 0.5; }
-    else if (m < 4.5) { al = vec3(0.0); ro2 = 0.05; f0 = 0.08; gloss = 1.0; }
-    else if (m < 5.5) { al = vec3(0.024, 0.025, 0.026); ro2 = 0.38; f0 = 0.05; gloss = 0.38; }
-    else if (m < 6.5) { al = vec3(0.04, 0.04, 0.041); ro2 = 0.28; f0 = 0.1; gloss = 0.6; }
+    if (m < 1.5) { al = mix(vec3(0.062, 0.064, 0.042), vec3(0.1, 0.092, 0.06), smoothstep(0.4, 0.7, fbm3(h * 30.0))) * (0.8 + 0.4 * r0); ro2 = 0.72; f0 = 0.045; gloss = 0.12; }
+    else if (m < 5.5) { al = vec3(0.03, 0.028, 0.025); ro2 = 0.46; f0 = 0.045; gloss = 0.3; }
+    else if (m < 6.5) { al = vec3(0.05, 0.048, 0.044); ro2 = 0.32; f0 = 0.1; gloss = 0.5; }
     else if (m < 7.5) { al = vec3(0.0); ro2 = 0.04; f0 = 0.06; gloss = 1.0; }
-    else if (m < 8.5) { al = vec3(0.036, 0.038, 0.032); ro2 = 0.5; f0 = 0.045; gloss = 0.25; }
-    else if (m < 9.5) { al = vec3(0.022, 0.022, 0.021) * (0.8 + 0.4 * r0); ro2 = 1.0; f0 = 0.02; }
-    else if (m < 10.5) { al = vec3(0.02, 0.02, 0.019); ro2 = 0.7; f0 = 0.03; }
-    else if (m < 11.5) { al = camo(b * 0.9 + 2.0, vec3(0.11, 0.095, 0.07), vec3(0.065, 0.068, 0.046), vec3(0.07, 0.052, 0.038), vec3(0.03, 0.028, 0.024)) * (0.85 + 0.3 * r0); ro2 = 0.95; f0 = 0.02; }
-    else if (m < 12.5) { al = vec3(0.13, 0.105, 0.075) * (0.8 + 0.3 * r0); ro2 = 0.85; f0 = 0.03; }
-    else { al = vec3(0.012); ro2 = 0.5; f0 = 0.04; gloss = 0.3; }
+    else if (m < 9.5) { al = vec3(0.045, 0.04, 0.03) * (0.8 + 0.4 * r0); ro2 = 1.0; f0 = 0.02; }
+    else if (m < 10.5) { al = vec3(0.075, 0.066, 0.046); ro2 = 0.75; f0 = 0.03; }
+    else if (m < 11.5) { al = vec3(0.082, 0.078, 0.052) * (0.7 + 0.5 * r0); ro2 = 0.95; f0 = 0.02; }
+    else if (m < 12.5) { al = vec3(0.14, 0.125, 0.085) * (0.8 + 0.3 * r0); ro2 = 0.85; f0 = 0.03; }
+    else { al = vec3(0.115, 0.1, 0.07) * (0.65 + 0.5 * r0); ro2 = 1.0; f0 = 0.02; }
     vec3 V = -rd; float nv = max(dot(n, V), 0.0), fr = f0 + (1.0 - f0) * pow(1.0 - nv, 5.0);
-    float ao = occ(p, n), dust = smoothstep(0.5, 0.85, fbm3(p * 38.0 + 7.0)) * smoothstep(-0.2, 0.7, n.y) * (m < 1.5 ? 0.35 : m > 10.5 ? 0.15 : 0.6);
+    float ao = occ(p, n), dust = smoothstep(0.5, 0.85, fbm3(p * 38.0 + 7.0)) * smoothstep(-0.2, 0.7, n.y) * (m < 1.5 ? 0.35 : m > 8.5 ? 0.15 : 0.6);
     al = mix(al * (0.55 + 0.45 * ao), vec3(0.16, 0.14, 0.11), dust * 0.4); ro2 = mix(ro2, 1.0, dust); gloss *= 1.0 - dust;
     float sk = shadow(p + n * 0.0015, LK, 12.0), sr = shadow(p + n * 0.0015, LR, 4.0);
     float pool = 0.02 + 0.98 * smoothstep(0.25, 0.06, length((p - vec3(-0.045, 0.025, 0.05)) * vec3(1.0, 1.35, 1.0)));
@@ -257,7 +207,7 @@ void main(){
       float glint = smoothstep(0.09, 0.0, length(l - vec2(-0.1 * sd.x, 0.08))) * lid;
       float tr = (1.0 - fr) * (0.35 + 0.65 * sk);
       vec3 rf = envK(reflect(rd, n), 1.0) * (0.3 + 0.7 * sk) + envR(reflect(rd, n), 1.0); float side = clamp(0.5 - 0.9 * dot(l, vec2(sd.x, -0.4)), 0.0, 1.0);      // brighter on the side the key comes in from
-      c = vec3(1.0, 0.44, 0.07) * (0.06 + 0.22 * side * side) * max(dot(n, LK), 0.0) * sk * pool * (1.0 - fr) + rf * fr * 1.8 + rf * (1.0 - fr) * vec3(1.0, 0.5, 0.12) * 0.22 + tr * vec3(1.0, 0.48, 0.1) * (0.012 + 0.012 * lid + glint * 0.5) + vec3(1.0, 0.5, 0.15) * 0.03 * pow(1.0 - nv, 1.5);
+      c = vec3(1.0, 0.44, 0.07) * (0.12 + 0.42 * side * side) * max(dot(n, LK), 0.0) * sk * pool * (1.0 - fr) + rf * fr * 1.8 + rf * (1.0 - fr) * vec3(1.0, 0.5, 0.12) * 0.3 + tr * vec3(1.0, 0.48, 0.1) * (0.012 + 0.012 * lid + glint * 0.5) + vec3(1.0, 0.5, 0.15) * 0.03 * pow(1.0 - nv, 1.5);
     }
     c = max(c, 0.0);
   }
