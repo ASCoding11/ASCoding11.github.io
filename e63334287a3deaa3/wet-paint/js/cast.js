@@ -1,7 +1,7 @@
 /*
  * Wet Paint: the cast (WP.CAST). Ten visitors and two guards, everyone in the museum. Each one is the round base body
- * (basebody.js) with its own colours, face, hair, clothes and walk: the shape is shared, so in a crowd it is the outfit
- * that tells people apart. A thief plays as one of the visitors and hides among the others.
+ * (basebody.js) with its own colours, face, hair, clothes and walk. On any one day the museum is full of only a few of
+ * them (LOOKS in crowd.js), a dozen copies of each, exactly alike. A thief is one more copy: only what they do gives them away.
  *
  *   WP.CAST                       the list, in line-up order: { id, name, role: 'visitor' | 'guard', tag, bio, walk, look, es, make() }
  *   WP.castMember(id)             a full description for WP.Figure.create(), on the body shape saved on basebody.html
@@ -13,7 +13,7 @@
  *
  * CLOTHES are layers of cloth over the ball (X.layer), hats sit on the head's own outline (hat(), below), and anything
  * laid on the body bends with it (X.cling). Heights are metres on the standard body: hem of a coat 0.33, widest part of
- * the belly 0.585, where the head meets the body 0.91, eyes 1.05, crown 1.24. y() below scales them to another body.
+ * the belly 0.585, where the head meets the body 0.90, eyes 1.05, crown 1.24. y() below scales them to another body.
  *
  * Every name, face, outfit and line here is our own.
  */
@@ -38,8 +38,11 @@
   WP.CASTPAL = C;
 
   // ------------------------------------------------------------------ shared pieces
-  // a part placed on the head: p is metres from the middle of the head on the standard body
-  function onHead(X, part, p, r, s) { var h = X.m.head, k = h.ry / 0.2215; return X.xf(part, { p: [p[0] * k, h.cy + p[1] * k, h.cz + p[2] * k], r: r, s: s === undefined ? k : typeof s === 'number' ? s * k : [s[0] * k, s[1] * k, s[2] * k] }); }
+  // The clothes, hair and faces below are measured on a body 0.75 m wide with a head 0.44 m wide (the base body's first
+  // size). DRAWN holds those halves: onHead() and castMember() bring everything down or up to the body in use.
+  var DRAWN = { belly: 0.375, head: 0.22 };
+  // a part placed on the head: p is metres from the middle of the head on the body it was drawn for
+  function onHead(X, part, p, r, s) { var h = X.m.head, k = h.ry / 0.2215, w = h.rx / 0.2215; s = s === undefined ? [1, 1, 1] : typeof s === 'number' ? [s, s, s] : s; return X.xf(part, { p: [p[0] * w, h.cy + p[1] * k, h.cz + p[2] * w], r: r, s: [s[0] * w, s[1] * k, s[2] * w] }); }
   // hat: a turned shape sat on the head at height h (metres above the middle of the head). prof is [radius / head radius there, y]
   function hat(X, h, prof, color, o) {
     o = o || {}; var y0 = X.m.head.cy + h, rr = X.headRx(y0), p = X.lathe(prof.map(function (q) { return [q[0] * rr, q[1]]; }), { segs: o.segs || 24, depth: o.depth || 0.98 });
@@ -142,7 +145,7 @@
         shape: { height: 0.02 }, skin: '#efc3a0', hair: C.ginger, colors: { top: C.sage, bottom: C.bark, leg: C.cream, sock: C.cream },
         build: { trouser: 0.5, trouserR: 0.012, shoe: { color: C.leather, sole: C.brown, kind: 'boot' } },
         face: { eyeR: 1.45, eyeX: 0.07, brow: [0.062, 0.011, 0.004], browY: 0.066, browCol: C.ginger, nose: { kind: 'ball', r: 0.036, w: 1.05 }, noseCol: '#dd8a68', noseY: -0.032, mouthY: -0.092, mouthW: 0.07, blush: '#f09a7c' },
-        paint: { torso: function (P) { P.vstripes(46, mix(C.sage, '#000000', 0.09), 0.4, P.y(0.42), P.y(0.93)); P.band(P.y(0.4), P.y(0.425), C.leather); }, arm: function (P) { P.band(P.s(1), P.s(0.9), mix(C.sage, '#000000', 0.2)); } },
+        paint: { torso: function (P) { P.vstripes(46, mix(C.sage, '#000000', 0.09), 0.4, P.y(0.42), P.y(0.905)); P.band(P.y(0.4), P.y(0.425), C.leather); }, arm: function (P) { P.band(P.s(1), P.s(0.9), mix(C.sage, '#000000', 0.2)); } },
         extras: function (X) {
           beard(X, { len: 0.075, color: C.ginger, pad: 0.06, waves: 17 }); tache(X, { w: 0.075, y: 0.026, r0: 0.02, r1: 0.007, droop: 0.022, color: C.ginger });
           bob(X, { front: 0.13, down: -0.05, pad: 0.014, part: 0.35 }, C.ginger);
@@ -212,7 +215,7 @@
         build: { trouser: 1, trouserR: 0.012, arm: { cuff: 0.012 }, shoe: { color: C.chestnut, sole: C.brown } },
         face: { eyeR: 1.35, eyeX: 0.078, brow: [0.07, 0.014, 0.006], browY: 0.078, browCol: C.white, nose: { kind: 'cone', len: 0.095, r: 0.027, droop: 0.12 }, noseCol: '#e59c82', noseY: -0.022, mouthY: -0.098, mouthW: 0.07, blush: '#f0a08c' },
         paint: {
-          torso: function (P) { P.band(P.y(0.4), P.y(0.93), C.wine); P.band(P.y(0.862), P.y(0.93), C.white); P.poly([[0.44, P.y(0.92)], [0.56, P.y(0.92)], [0.5, P.y(0.72)]], C.white); },
+          torso: function (P) { P.band(P.y(0.4), P.y(0.905), C.wine); P.band(P.y(0.862), P.y(0.905), C.white); P.poly([[0.44, P.y(0.9)], [0.56, P.y(0.9)], [0.5, P.y(0.72)]], C.white); },
           arm: function (P) { P.dot(0.0, P.s(0.5), 9, C.leather); P.dot(1.0, P.s(0.5), 9, C.leather); P.band(P.s(1), P.s(0.95), C.white); tweed(P, C.mustard, 9, 14); }
         },
         extras: function (X) {
@@ -244,7 +247,7 @@
         build: { waist: 0.4, trouser: 1, trouserR: 0.014, arm: { sleeve: 0.62, cuff: 0.016 }, shoe: { color: C.welly, sole: C.cream, kind: 'boot', w: 0.16 } },
         face: { eyeR: 1.7, eyeX: 0.08, lash: 0.018, brow: [0.045, 0.007, 0.002], browY: 0.068, browCol: C.copper, nose: { kind: 'ball', r: 0.024 }, noseCol: '#ea9070', noseY: -0.03, mouthY: -0.084, mouthW: 0.1, blush: '#f5917a' },
         paint: {
-          torso: function (P) { gingham(P, P.y(0.6), P.y(0.93), 26, 7); var yb = P.y(0.62); P.band(yb - 0.012, yb, C.denimDark); P.rect(0.375, yb - 0.05, 0.625, P.y(0.83), C.denim); P.rect(0.44, P.y(0.67), 0.56, P.y(0.76), C.denimDark); P.rect(0.45, P.y(0.678), 0.55, P.y(0.748), mix(C.denim, '#ffffff', 0.14)); P.line([[0.5, P.y(0.6)], [0.5, 0]], 1.4, C.denimDark); },
+          torso: function (P) { gingham(P, P.y(0.6), P.y(0.905), 26, 7); var yb = P.y(0.62); P.band(yb - 0.012, yb, C.denimDark); P.rect(0.375, yb - 0.05, 0.625, P.y(0.83), C.denim); P.rect(0.44, P.y(0.67), 0.56, P.y(0.76), C.denimDark); P.rect(0.45, P.y(0.678), 0.55, P.y(0.748), mix(C.denim, '#ffffff', 0.14)); P.line([[0.5, P.y(0.6)], [0.5, 0]], 1.4, C.denimDark); },
           arm: function (P) { gingham(P, P.s(0.6), 1, 5, 5); },
           leg: function (P) { P.line([[0.75, 0], [0.75, 1]], 1.4, C.denimDark); },
           head: function (P, f) { freckles(P, f, '#cf8458'); }
@@ -282,7 +285,7 @@
         build: { trouser: 0.95, trouserR: 0.018, arm: { cuff: 0.014 }, shoe: { color: C.white, sole: C.orange, kind: 'boot', w: 0.165 } },
         face: { eyeR: 1.5, eyeX: 0.076, brow: [0.056, 0.01, 0.003], browY: 0.064, nose: { kind: 'ball', r: 0.031, w: 1.25, h: 0.85 }, noseCol: '#8a583a', noseY: -0.032, mouthY: -0.09, mouthW: 0.095, lip: '#2b140e', lipR: 0.008 },
         paint: {
-          torso: function (P) { zigzag(P, P.y(0.34), P.y(0.92)); },
+          torso: function (P) { zigzag(P, P.y(0.34), P.y(0.9)); },
           arm: function (P) { zigzag(P, P.s(0.94), 1, 5); P.band(P.s(1), P.s(0.93), C.violet); },
           leg: function (P) { P.rect(0.71, 0, 0.79, 1, C.white); }
         },
@@ -292,8 +295,8 @@
           // headphones: an arc over the hair, big cups on the ears
           var P = [], i; for (i = 0; i <= 16; i++) { var a = lerp(-0.06, PI + 0.06, i / 16); P.push([Math.cos(a) * 0.318, 0.05 + Math.sin(a) * 0.375, -0.055]); }
           X.add(onHead(X, X.tube(P, 0.017, { rs: 7 }), [0, 0, 0]), C.yellow, 'head', 0.8);
-          X.sym(X.xf(X.ball({ rx: 0.045, ry: 0.082, rz: 0.075, sq: 2.6, rings: 8, segs: 14 }), { p: [0.258, h.cy + 0.02, h.cz - 0.02], r: [0, 0, 0.1] }), C.yellow, 'head');
-          X.sym(X.xf(X.ball({ rx: 0.018, ry: 0.052, rz: 0.048, rings: 6, segs: 12 }), { p: [0.3, h.cy + 0.024, h.cz - 0.02], r: [0, 0, 0.1] }), C.violet, 'head', 0.7);
+          X.sym(X.xf(X.ball({ rx: 0.045, ry: 0.082, rz: 0.075, sq: 2.6, rings: 8, segs: 14 }), { p: [0.258 * h.rx / 0.2215, h.cy + 0.02, h.cz - 0.02], r: [0, 0, 0.1] }), C.yellow, 'head');
+          X.sym(X.xf(X.ball({ rx: 0.018, ry: 0.052, rz: 0.048, rings: 6, segs: 12 }), { p: [0.258 * h.rx / 0.2215 + 0.042, h.cy + 0.024, h.cz - 0.02], r: [0, 0, 0.1] }), C.violet, 'head', 0.7);
           X.add(X.xf(X.ball({ rx: 0.034, ry: 0.024, rz: 0.018, rings: 6, segs: 10 }), { p: [0, X.m.mouthY - 0.036, X.headPt(0, X.m.mouthY - 0.036) + 0.004] }), C.raven, 'head', 0.7);
           ring(X, -0.03, 0.026, C.violet, { rs: 8 });
           X.belt(0.345, 0.05, 0.02, C.violet, null, 0.8);
@@ -310,7 +313,7 @@
         shape: { height: -0.02, belly: 0.012 }, skin: '#e8b08c', hair: C.white, colors: { top: C.navy, bottom: C.navy, sleeve: C.yellow, leg: C.navy },
         build: { trouser: 0.7, trouserR: 0.012, arm: { cuff: 0.022, flare: 0.01 }, shoe: { color: C.rubber, sole: C.grey, kind: 'boot', w: 0.165 } },
         face: { eyeR: 1.3, eyeX: 0.07, brow: [0.07, 0.013, -0.004], browY: 0.058, browCol: C.white, nose: { kind: 'ball', r: 0.042, h: 0.9 }, noseCol: '#d8694c', noseY: -0.036, mouthY: -0.105, mouthW: 0.06, blush: '#e07a5c' },
-        paint: { torso: function (P) { P.hstripes(P.y(0.4), P.y(0.93), 9, C.white, 0.42); }, arm: function (P) { P.band(P.s(1), P.s(0.88), C.yellowDark); } },
+        paint: { torso: function (P) { P.hstripes(P.y(0.4), P.y(0.905), 9, C.white, 0.42); }, arm: function (P) { P.band(P.s(1), P.s(0.88), C.yellowDark); } },
         extras: function (X) {
           var h = X.m.head;
           beard(X, { len: 0.12, lip: 0.02, color: C.white, pad: 0.05, waves: 13, w: 1.4, ear: 0.09 }); tache(X, { w: 0.066, y: 0.032, r0: 0.021, r1: 0.009, droop: 0.03, color: C.white });
@@ -337,7 +340,7 @@
         build: { trouser: 1, trouserR: 0.012, arm: { sleeve: 0.5, cuff: 0.024 }, shoe: { color: C.white, sole: C.grey } },
         face: { eyeR: 1.75, eyeX: 0.08, lash: 0.018, brow: [0.04, 0.007, 0.004], browY: 0.07, browCol: C.chestnut, nose: { kind: 'ball', r: 0.022 }, noseCol: '#ee9b86', noseY: -0.03, mouthY: -0.082, mouthW: 0.085, blush: '#f7808a' },
         paint: {
-          torso: function (P) { P.vstripes(34, C.pink, 0.45, 0.1, P.y(0.92)); P.band(0, P.y(0.42), C.grey); },
+          torso: function (P) { P.vstripes(34, C.pink, 0.45, 0.1, P.y(0.9)); P.band(0, P.y(0.42), C.grey); },
           arm: function (P) { P.vstripes(8, C.pink, 0.45, P.s(0.44), 1); P.band(P.s(0.5), P.s(0.43), C.white); },
           leg: function (P) { P.vstripes(8, C.greyDark, 0.2); P.hstripes(0, 1, 10, C.greyDark, 0.2); },
           head: function (P, f) { var q = P.at(-0.12, f.eyeY - 0.06); P.dot(q[0], q[1], 5, C.flour); P.dot(q[0] + 0.012, q[1] + 0.012, 3, C.flour); }
@@ -368,7 +371,7 @@
         shape: { height: 0.0, belly: -0.02, head: 0.002 }, skin: '#f3d2ae', hair: C.raven, colors: { top: C.ink, bottom: C.ink, sleeve: C.ink, leg: C.ink, skirt: C.tartan },
         build: { trouser: 1, skirt: { from: 0.38, to: 0.16, r: 0.43, rz: 0.42, curve: 0.75, swing: 0.75 }, shoe: { color: C.ox, sole: C.ink } },
         face: { eyeR: 1.6, eyeX: 0.074, lash: 0.02, brow: [0.045, 0.0065, 0.0], browY: 0.062, nose: { kind: 'ball', r: 0.021 }, noseCol: '#e8ab84', noseY: -0.032, mouthY: -0.082, mouthW: 0.05, blush: '#f0a58c' },
-        paint: { torso: function (P) { P.vstripes(40, '#36323d', 0.4, P.y(0.5), P.y(0.92)); }, arm: function (P) { P.vstripes(9, '#36323d', 0.4); }, skirt: function (P) { tartan(P); } },
+        paint: { torso: function (P) { P.vstripes(40, '#36323d', 0.4, P.y(0.5), P.y(0.9)); }, arm: function (P) { P.vstripes(9, '#36323d', 0.4); }, skirt: function (P) { tartan(P); } },
         extras: function (X) {
           var h = X.m.head, i;
           // hair swept up into a high ponytail with a big ribbon; a parted fringe and a long strand either side of the face
@@ -401,7 +404,7 @@
         shape: { height: 0.05, belly: 0.01 }, skin: '#dba67c', hair: C.brown, colors: { top: C.white, bottom: C.navy, sleeve: C.white, leg: C.navy },
         build: { trouser: 1, trouserR: 0.014, arm: { cuff: 0.012 }, shoe: { color: C.grey, sole: C.white } },
         face: { eyeR: 1.45, eyeX: 0.078, brow: [0.075, 0.015, 0.002], browY: 0.058, browCol: C.brown, nose: { kind: 'ball', r: 0.038, h: 1.1 }, noseCol: '#c97a55', noseY: -0.03, mouthY: -0.1, mouthW: 0.09, blush: '#dd7f5f' },
-        paint: { torso: function (P) { P.band(P.y(0.4), P.y(0.93), C.white); }, arm: function (P) { P.band(P.s(1), P.s(0.92), C.teal); P.band(P.s(0.86), P.s(0.82), C.teal); }, leg: function (P) { P.line([[0.75, 0], [0.75, 1]], 1.4, mix(C.navy, '#000000', 0.3)); } },
+        paint: { torso: function (P) { P.band(P.y(0.4), P.y(0.905), C.white); }, arm: function (P) { P.band(P.s(1), P.s(0.92), C.teal); P.band(P.s(0.86), P.s(0.82), C.teal); }, leg: function (P) { P.line([[0.75, 0], [0.75, 1]], 1.4, mix(C.navy, '#000000', 0.3)); } },
         extras: function (X) {
           var h = X.m.head, i;
           bob(X, { front: 0.12, down: -0.04, pad: 0.014, part: 0.4 }, C.brown);
@@ -432,7 +435,7 @@
         build: { trouser: 0, arm: { cuff: 0.018 }, skirt: { from: 0.36, to: 0.13, r: 0.43, rz: 0.42, curve: 0.7, swing: 0.7 }, shoe: { color: C.bark, sole: C.brown } },
         face: { eyeR: 1.35, eyeX: 0.076, brow: [0.045, 0.008, 0.004], browY: 0.082, browCol: C.silver, nose: { kind: 'ball', r: 0.028 }, noseCol: '#e59880', noseY: -0.036, mouthY: -0.09, mouthW: 0.075, blush: '#f29a90' },
         paint: {
-          torso: function (P) { flowers(P, 0.1, P.y(0.92), 40, 3); }, skirt: function (P) { flowers(P, 0, 1, 34, 7); P.band(0, 0.05, C.white); },
+          torso: function (P) { flowers(P, 0.1, P.y(0.9), 40, 3); }, skirt: function (P) { flowers(P, 0, 1, 34, 7); P.band(0, 0.05, C.white); },
           arm: function (P) { cable(P, 6); P.band(P.s(1), P.s(0.92), C.lilacDark); }
         },
         extras: function (X) {
@@ -541,6 +544,9 @@
     Object.keys(b).forEach(function (n) { d.build[n] = b[n] && typeof b[n] === 'object' && !Array.isArray(b[n]) && d.build[n] ? Object.assign({}, d.build[n], b[n]) : b[n]; });
     if (!b.arm || b.arm.sleeve === undefined) d.build.arm.sleeve = 1;
     d.face = Object.assign({}, d.face, { browCol: undefined, noseCol: undefined, lip: undefined }, o.face);
+    var kb = shape.belly / DRAWN.belly, kh = shape.head / DRAWN.head, f = d.face, s = d.build.skirt;
+    f.eyeX *= kh; f.mouthW *= kh; f.mouthY *= kh; f.noseY *= kh; f.brow = [f.brow[0] * kh, f.brow[1], f.brow[2]];
+    if (s) { s.r *= kb; s.rz *= kb; }
     d.gait = Object.assign({}, d.gait, o.gait); d.paint = o.paint; d.extras = o.extras;
     return (made[id] = d);
   };

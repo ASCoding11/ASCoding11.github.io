@@ -42,7 +42,7 @@
     'Today\u2019s shopping list': 'La lista de compras de hoy', 'You have a fake of each. The paint is still wet.': 'Tienes una copia de cada una. La pintura todav\u00eda est\u00e1 fresca.',
     'Swap': 'Cambia', 'Stand at a picture on the list and hold': 'P\u00e1rate frente a una obra de la lista y mant\u00e9n', 'to swap it for your fake.': 'para cambiarla por tu copia.',
     'Stand at a picture on the list and hold the brush button to swap it for your fake.': 'P\u00e1rate frente a una obra de la lista y mant\u00e9n el bot\u00f3n del pincel para cambiarla por tu copia.',
-    'Blend in': 'Disimula', 'Walk like a visitor. Guards mind running, staff rooms and hands on a picture.': 'Camina como un visitante. A los guardias les molesta que corras, que entres en zonas del personal y que toques un cuadro.',
+    'Blend in': 'Disimula', 'The museum is full of your doubles. Walk like they do: guards mind running, staff rooms and hands on a picture.': 'El museo est\u00e1 lleno de dobles tuyos. Camina como ellos: a los guardias les molesta que corras, que entres en zonas del personal y que toques un cuadro.',
     'Get out': 'Escapa', 'Soon the wet paint starts to run, and somebody will notice. Leave by the front steps or the loading yard.': 'Pronto la pintura fresca empieza a chorrear y alguien lo va a notar. Sal por la escalinata o por el patio de carga.',
     'Start the job': 'Empezar el golpe', 'A different list': 'Otra lista', 'Just look around': 'Solo mirar', 'Change who you are': 'Cambiar de personaje', 'Sound on': 'Con sonido', 'Sound off': 'Sin sonido',
     'walk': 'caminar', 'run': 'correr', 'look': 'mirar', 'map': 'mapa',
