@@ -20,9 +20,10 @@
  *
  * WHAT IS DRAWN: only people in the rooms world.see() is showing. Far ones use a lighter body and move their limbs less often.
  *
- *   var c = WP.crowd(scene, world, { visitors, guards, seed, time, phone, not })
+ *   var c = WP.crowd(scene, world, { visitors, guards, seed, time, phone, who })
  *   c.step(dt, player, radius)    move on; returns how far the player is pushed: { x, z }
  *   c.draw(dt, camera)            after world.see(): show, pose and light those in view
+ *   c.looks                       the ids of the few visitors everybody here is a copy of
  *   c.people                      [{ id, guard, x, z, yaw, state, place, ... }]
  *   c.take(p), c.back(p)          js/heist.js takes a guard off the timetable to look, chase and search, and gives them back afterwards
  *   c.gawp({ x, z } or null)      something is going on there: whoever stands nearby turns to look
@@ -30,6 +31,7 @@
 (function () {
   'use strict';
   var WP = window.WP = window.WP || {}, PI = Math.PI;
+  WP.LOOKS = 4;                                       // how many different visitors one day has, the player's included: everybody else is an exact double of one of them
   WP.PACE = 1.3;                                      // metres a second. Everyone walks at it, the player too: a thief who walks looks like a visitor
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -173,7 +175,11 @@
   // ==================================================================== a crowd
   WP.crowd = function (scene, world, o) {
     var T = THREE, MAP = WP.MAP, Fig = WP.Figure, floor = Floor(world), roll = dice(o.seed | 0), guardRoll = dice((o.seed | 0) ^ 0x5bd1e995), people = [], queue = [], time = o.time || 0, RAD = 0.36, SIT = 0.75, TURN = 0.35;      // TURN: seconds to turn round before setting off
-    var types = WP.CAST.filter(function (c) { return !/^(hobbs|vale)$/.test(c.id); }).map(function (c) { return c.id; });
+    // today's looks: the player's own (o.who) first, then others drawn with dice of their own, so the choice never touches the timetable
+    var types = (function () {
+      var d = dice((o.seed | 0) ^ 0x2545f491), all = WP.CAST.filter(function (c) { return c.role === 'visitor' && c.id !== o.who; }).map(function (c) { return c.id; }), out = WP.CAST.some(function (c) { return c.role === 'visitor' && c.id === o.who; }) ? [o.who] : [];
+      while (out.length < WP.LOOKS && all.length) out.push(all.splice(Math.floor(d() * all.length), 1)[0]); return out;
+    })();
 
     // ------------------------------------------------------------------ the timetable
     var taken = { visitor: [], guard: [] };            // how many people hold each place, or one that clashes with it
@@ -187,7 +193,7 @@
         dx = q.x - p.place.x; dz = q.z - p.place.z; d = dx * dx + dz * dz;
         // mostly somewhere near, now and then right across the museum. (Only + - * /: exp and the like differ between browsers.)
         k = p.guard ? 1 / (1 + (d - 80) * (d - 80) / 9000) : 1 / (1 + d / 60) + 0.05;
-        if (!p.guard) { k *= q.kind === 'sit' ? 0.9 : q.kind === 'wait' ? 0.7 : 1; if (q.room === 'steps') k *= 0.35; for (r = 0; r < people.length; r++) if (people[r] !== p && people[r].id === p.id && people[r].place && people[r].place.room === q.room) { k *= 0.2; break; } }      // not beside their double
+        if (!p.guard) { k *= q.kind === 'sit' ? 0.9 : q.kind === 'wait' ? 0.7 : 1; if (q.room === 'steps') k *= 0.35; }
         w[i] = k; sum += k;
       }
       if (!sum) return p.place;
@@ -336,6 +342,6 @@
       p.soft[0].opacity = p.soft[1].opacity = a; f.root.visible = a > 0.03;
     }
     plan(time); people.forEach(function (p) { where(p, time); }); step(0, { x: -99, z: -99 }, 0);
-    return { people: people, step: step, draw: draw, ready: ready, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; } };
+    return { people: people, looks: types, step: step, draw: draw, ready: ready, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; } };
   };
 })();

@@ -20,14 +20,14 @@
 
   var SHAPE = {
     height: 1.24,     // standing height, metres
-    belly: 0.375,     // the big ball: half the body's width
-    head: 0.22,       // the small ball: half the head's width
+    belly: 0.31,      // the big ball: half the body's width
+    head: 0.188,      // the small ball: half the head's width
     sink: 0.38,       // how much of the head's height is sunk into the body (0 = sitting on top, 0.5 = up to its middle)
     blend: 0.7,       // how far the two are smoothed into each other (0 = two balls with a crease between)
     depth: 0.95,      // front to back, as a share of the width
     leg: 0.30,        // hip height: the legs are this long, less what the body hides
     arm: 0.40,        // arm length, shoulder to wrist
-    limb: 1.25        // how thick the arms and legs are
+    limb: 1.15        // how thick the arms and legs are
   };
   var RANGE = {
     height: [0.95, 1.7, 0.01], belly: [0.26, 0.46, 0.005], head: [0.16, 0.34, 0.005], sink: [0.1, 0.7, 0.01], blend: [0, 1.6, 0.02], depth: [0.7, 1.05, 0.01],
@@ -67,5 +67,5 @@
   }
 
   // VERSION: raise it whenever SHAPE's numbers change, so the page drops a shape someone saved against the old ones
-  WP.BASE = { VERSION: 2, SHAPE: SHAPE, RANGE: RANGE, CLAY: CLAY, base: base };
+  WP.BASE = { VERSION: 3, SHAPE: SHAPE, RANGE: RANGE, CLAY: CLAY, base: base };
 })();

@@ -67,7 +67,7 @@
   scene.add(me.root);
 
   // ------------------------------------------------------------------ everyone else. The clock starts a little way in, so some are already walking
-  var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob }), peopleReady = false;
+  var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob, who: who }), peopleReady = false;
 
   // ------------------------------------------------------------------ input
   var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false, act: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
