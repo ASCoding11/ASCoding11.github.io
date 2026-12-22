@@ -358,20 +358,59 @@
     if (h2 > 0.45) for (i = -1; i <= 1; i += 2) { p = at(i * w * 0.36, d * 0.33); K.planter(p.x, y, p.z, 0, { pot: true, far: true, green: i > 0 }); }
     if (h > 0.6) { p = at(-w * 0.32, -d * 0.3); B.box('metal', p.x, y, p.z, 0.03, 2.2, 0.03, H.yaw, { col: C('#55524e'), cls: 'detail', ao: 0 }); for (i = 0; i < 3; i++) B.box('metal', p.x, y + 1.75 + i * 0.17, p.z, 0.8 - i * 0.18, 0.018, 0.018, H.yaw + 0.6, { col: C('#55524e'), cls: 'detail', ao: 0 }); }
   }
+  // Washing on a line: sheets, towels, shirts and trousers, their folds growing toward the hem (they move in the wind: the
+  // 'washing' material). Each garment is a shape a line's own hash picks, w metres wide, hanging from y 0
+  var GARM = null, WASH = [['#f2efe8', '#ece4d4', '#f2efe8', '#b3c4d4', '#f2efe8'], ['#bf6a50', '#4c8283', '#d2a04a', '#e9e2d0', '#40566e'], ['#f2efe8', '#9db8cf', '#34495f', '#ad4a40', '#d9d2c2'], ['#4d6279', '#8c7f68', '#3c4046', '#b9ab90']];
+  function garments() {
+    if (GARM) return GARM;
+    return (GARM = K.quiet(function () {
+      function sm(a, b, x) { return M.smooth(M.clamp((x - a) / (b - a), 0, 1)); }
+      function make(w, parts) {   // parts: [across, down, f(u, v) -> [x, y, z]]
+        var pos = [], uv = [], idx = [];
+        parts.forEach(function (p) {
+          var nu = p[0], nv = p[1], o = pos.length / 3, i, j, q;
+          for (j = 0; j <= nv; j++) for (i = 0; i <= nu; i++) { q = p[2](i / nu, j / nv); pos.push(q[0], q[1], q[2]); uv.push(q[0], -q[1]); }
+          for (j = 0; j < nv; j++) for (i = 0; i < nu; i++) { q = o + j * (nu + 1) + i; idx.push(q, q + nu + 1, q + nu + 2, q, q + nu + 2, q + 1); }
+        });
+        var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+        return { g: g, w: w };
+      }
+      function fold(x, v, a, k, p) { return a * (0.18 + 0.82 * v) * (Math.sin(x * k + p + v * 0.8) + 0.35 * Math.sin(x * k * 2.3 + p * 2)); }
+      function hung(w, h, spans, a, k, p) { return function (u, v) { var x = (u - 0.5) * w; return [x * (1 - 0.05 * v), -v * h - 0.04 * Math.abs(Math.sin(u * Math.PI * spans)) * (1 - v * 0.8), 0.014 + fold(x, v, a, k, p)]; }; }
+      return [
+        [make(1.4, [[12, 4, hung(1.4, 1.3, 3, 0.05, 9, 0.4)], [8, 2, function (u, v) { var q = hung(1.36, 0.62, 3, 0.03, 7, 2)(1 - u, v); q[2] = -q[2] - 0.01; return q; }]]), make(1.1, [[10, 4, hung(1.1, 1.05, 2, 0.045, 11, 1.7)]])],
+        [make(0.52, [[5, 4, hung(0.52, 0.98, 1, 0.026, 13, 0.3)]]), make(0.44, [[4, 3, hung(0.44, 0.62, 1, 0.022, 14, 2.2)]])],
+        [make(0.8, [   // a shirt pegged by its shoulders
+          [6, 5, function (u, v) { var x = (u - 0.5) * (0.5 + 0.06 * v); return [x, -v * 0.68 - 0.07 * (1 - v) * Math.max(0, 1 - Math.abs(u - 0.5) * 5) - 0.02 * Math.abs(u - 0.5) * (1 - v), 0.012 + fold(x, v, 0.022, 15, 0.8)]; }],
+          [2, 2, function (u, v) { return [0.24 + u * 0.13 - v * 0.02 * u, -0.01 - u * 0.21 - v * (0.2 - u * 0.05), 0.012 + 0.03 * Math.sin(u * 3 + v)]; }],
+          [2, 2, function (u, v) { return [-0.37 + u * 0.13 + v * 0.02 * (1 - u), -0.22 + u * 0.21 - v * (0.15 + u * 0.05), 0.012 + 0.03 * Math.sin(u * 2.4 + v + 1)]; }]
+        ])],
+        [make(0.5, [   // trousers by the waist
+          [4, 2, function (u, v) { var x = (u - 0.5) * 0.42; return [x, -v * 0.27, 0.012 + fold(x, v, 0.014, 16, 0.2)]; }],
+          [3, 4, function (u, v) { var x = lerp(-0.21, -0.004, u); return [x * (1 - 0.12 * v) - 0.012 * v, -0.27 - v * 0.74, 0.012 + fold(x, 0.3 + v * 0.7, 0.018, 21, 0.2)]; }],
+          [3, 4, function (u, v) { var x = lerp(0.004, 0.21, u); return [x * (1 - 0.12 * v) + 0.012 * v, -0.27 - v * 0.72, 0.012 + fold(x, 0.3 + v * 0.7, 0.018, 19, 1.4)]; }]
+        ])]
+      ];
+    }));
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
   // a washing line between two posts
-  var CLOTH = ['#f4f0e8', '#e9e2d0', '#9fb7c9', '#d9a0a0', '#f1d98a', '#f4f0e8', '#b9c9a8'];
   function line(a, b, y) {
     var L = Math.hypot(b.x - a.x, b.z - a.z), yaw = Math.atan2(b.x - a.x, b.z - a.z) - Math.PI / 2, F = faceFrame((a.x + b.x) / 2, (a.z + b.z) / 2, Math.cos(yaw), Math.sin(yaw), 0, 0, 0, 1); F.fyaw = yaw;
     [a, b].forEach(function (p) { B.box('metal', p.x, y, p.z, 0.05, 1.95, 0.05, yaw, { col: C('#6b6a68'), cls: 'detail', ao: 0 }); });
-    cloths(F, 0, y + 1.88, L, 0);
+    cloths(F, 0, y + 1.88, L, 0, L);
   }
-  function cloths(F, u, y, len, out) {
-    fbox('metal', F, u, y, len, 0.015, 0.015, C('#d8d4cc'), 'detail', out - 0.01);
-    var n = Math.max(2, Math.round(len / 0.75)), h = B.bucket('fabric', F.x, F.z, 'detail'), i, k, cu, cw, ch, cc;
-    for (i = 0; i < n; i++) {
-      cu = u - len / 2 + len * (i + 0.5) / n; if (M.hash2(cu * 5, y) < 0.15) continue;
-      cw = 0.3 + M.hash2(cu, y) * 0.34; ch = 0.45 + M.hash2(y, cu) * 0.6; cc = C(CLOTH[Math.floor(M.hash2(cu * 3, y * 7) * CLOTH.length)]);
-      for (k = 0; k < 3; k++) { var a = cu - cw / 2 + cw * k / 3, b = a + cw / 3, oa = out + (k % 2 ? 0.045 : -0.01), ob = out + (k % 2 ? -0.01 : 0.045); B.quad(h, fp(F, a, y - ch, oa), fp(F, b, y - ch, ob), fp(F, b, y, out), fp(F, a, y, out), [0, 0, 1, 0, 1, 1, 0, 1], cc); }   // (three folds)
+  // u, y the middle of the line; len how much of it is hung with washing; out how far off the wall; whole: the line's own length
+  function cloths(F, u, y, len, out, whole) {
+    var G = garments(), rope = C('#9a948a'), W2 = (whole || len) / 2, sag = Math.min(0.16, W2 * 0.035), i, k, x = u - len / 2 + 0.08, n = 0, p;
+    function at(v) { var t = (v - u) / W2; return y - sag * (1 - t * t); }
+    for (i = 0; i < 4; i++) { var ua = u - W2 + W2 * i / 2, ub = ua + W2 / 2, m = (ua + ub) / 2; fbox('stone', F, m, (at(ua) + at(ub)) / 2 - 0.006, W2 / 2 + 0.02, 0.012, 0.012, rope, 'detail', out - 0.006, { noTop: false }); }
+    while (x < u + len / 2 - 0.3 && n < 14) {
+      var a = M.hash2(x * 5.1 + F.x, y + F.z), b = M.hash2(y * 3.3 + x, x * 7.7), kind = a < 0.34 ? 0 : a < 0.62 ? 1 : a < 0.84 ? 2 : 3, g = G[kind][Math.floor(b * G[kind].length)], w = g.w * (0.92 + b * 0.16); n++;
+      if (x + w > u + len / 2) { if (kind === 1) break; x += 0.05; g = G[1][1]; w = g.w; if (x + w > u + len / 2) break; kind = 1; }
+      if (b > 0.93) { x += 0.4; continue; }
+      p = fp(F, x + w / 2, at(x + w / 2) + 0.004, out); k = WASH[kind]; B.geo('washing', g.g, p.x, p.y, p.z, F.fyaw + (b < 0.5 ? Math.PI : 0), w / g.w, 1, 1, C(k[Math.floor(M.hash2(b * 91, a * 57) * k.length)]), { cls: 'detail' });
+      x += w + 0.05 + a * 0.14;
     }
   }
 
@@ -399,7 +438,19 @@
     B.quad(h, d, c, b, a, [u0, 0, u1, 0, u1, 1, u0, 1], WHITE);
     B.quad(h, new T.Vector3(d.x, d.y - 0.22, d.z), new T.Vector3(c.x, c.y - 0.22, c.z), c, d, [u0, 0, u1, 0, u1, 0.2, u0, 0.2], WHITE);
   };
-  K.laundry = function (F, u, y, len) { cloths(F, u, y, len, 0.46); };
+  K.laundry = function (F, u, y, len) {   // on a house front, from two iron arms
+    cloths(F, u, y, len - 0.1, 0.46, len); for (var e = -1; e <= 1; e += 2) { fbox('metal', F, u + e * len / 2, y - 0.012, 0.022, 0.022, 0.5, C('#3a3633'), 'detail', 0); fbox('metal', F, u + e * len / 2, y - 0.2, 0.05, 0.24, 0.015, C('#3a3633'), 'detail', 0); }
+  };
+  // Washing strung from house to house over a street, at the middle (x, z): dir the street's way. The line runs from wall to
+  // wall, so it is drawn when every house stands (K.raiseWalls); where there is no wall on one side there is none
+  K.lineOver = function (x, z, y, dir, len) { K.LINES.push([x, z, y, dir, len]); };
+  K.raiseLines = function () {
+    K.LINES.forEach(function (q) {
+      var c = Math.cos(q[3]), s = Math.sin(q[3]), e = [-1, 1].map(function (sd) { var h = W.ray(q[0], q[2], q[1], c * sd, 0, -s * sd, 7); return h && h.box && h.box.kind === 'house' ? h.t : 0; }); if (!e[0] || !e[1]) return;
+      var o = (e[1] - e[0]) / 2, F = faceFrame(q[0] + c * o, q[1] - s * o, c, s, 0, 0, 0, 1); F.fyaw = q[3]; cloths(F, 0, q[2], Math.min(q[4], e[0] + e[1] - 1.2), 0, e[0] + e[1]);
+    });
+    K.LINES = [];
+  };
   // An iron lantern (it lights up at dusk): on a bracket, its arm leaving the wall at the origin toward +z, or hanging
   // from its ring at the origin. Two shapes, the iron and the glass
   var LAN = {};

@@ -36,7 +36,8 @@
   // ------------------------------------------------------------------ material table
   var MT = RP.MT = {}, DEF = RP.MTDEF = {}, nId = 0, IDS = 48, SC = RP.Scans;
   // def(name, picture, roughness, metalness, options). flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window
-  // pictures), 8 a road (its lines, wheel tracks, patches and dust are drawn by the shader: u = metres from the middle / 4). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
+  // pictures), 8 a road (its lines, wheel tracks, patches and dust are drawn by the shader: u = metres from the middle / 4),
+  // 16 washing (it moves in the wind: v = metres below the line it hangs on). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
   // wall takes more than a floor people walk on). macro: how much the tone drifts over tens of metres. scan: the photographed surface, um: how many metres one unit of
   // this material's uvs covers (the builders give uvs in metres / uvs), mean: its average colour (linear; [1, 1, 1] when
   // it only adds grain to a picture), turn: the scan a quarter round, sn: how strong its normals are, wear: how much weathered plaster comes through
@@ -65,6 +66,7 @@
   def('glass', 'white', 0.05, 0.5, { ns: 0, tint: '#3a4c58', cls: 'flat' });
   def('dark', 'white', 1, 0, { ns: 0, tint: '#16120f', cls: 'flat' });
   def('fabric', 'white', 0.9, 0, { ns: 0, dbl: true });
+  def('washing', 'white', 0.94, 0, { ns: 0, dirt: 0, macro: 0, dbl: true, flags: 16 });
   def('lamp', 'white', 1, 0, { ns: 0, emis: 5.5, tint: new T.Color(1, 0.78, 0.44), cls: 'flat' });
   def('gold', 'white', 0.3, 1, { ns: 0, tint: '#c9a24a' });
   def('rail', 'rail', 0.5, 0.5, { flags: 1, ns: 0, cls: 'veil', dbl: true, thin: true });
@@ -502,9 +504,9 @@
     town.onBeforeCompile = function (sh) {
       sh.uniforms.uVeil = X.veilU;
       sh.uniforms.tArr = { value: tArr }; sh.uniforms.tArrN = { value: tArrN }; sh.uniforms.tDef = { value: tDef }; sh.uniforms.uGlow = X.glowU;
-      sh.uniforms.uSA = SC.uSA; sh.uniforms.uSB = SC.uSB;
+      sh.uniforms.uSA = SC.uSA; sh.uniforms.uSB = SC.uSB; sh.uniforms.uWind = RP.windU;
       sh.vertexShader = [
-        'attribute vec4 aCol; uniform highp sampler2D tDef;',
+        'attribute vec4 aCol; uniform highp sampler2D tDef; uniform float uWind;',
         'flat varying vec4 vD0; flat varying vec4 vD1; flat varying vec4 vD2; flat varying vec4 vD3;',
         'varying vec3 vCol; varying vec2 vUvm; varying vec3 vWP; varying vec3 vWN;'
       ].join('\n') + '\n' + sh.vertexShader
@@ -512,6 +514,7 @@
           '#include <begin_vertex>',
           'int tMi = int(aCol.a * 255.0 + 0.5);',
           'vD0 = texelFetch(tDef, ivec2(tMi, 0), 0); vD1 = texelFetch(tDef, ivec2(tMi, 1), 0); vD2 = texelFetch(tDef, ivec2(tMi, 2), 0); vD3 = texelFetch(tDef, ivec2(tMi, 3), 0);',
+          'if ((int(vD1.x + 0.5) & 16) != 0) { vec3 wP = (modelMatrix * vec4(transformed, 1.0)).xyz; float wT = uWind * 1.6 + wP.x * 0.45 + wP.z * 0.33, wA = uv.y * uv.y * 0.055 * (0.55 + 0.45 * sin(uWind * 0.37 + wP.x * 0.06)); transformed += normal * sign(normal.x + normal.z + 0.001) * wA * (sin(wT) + 0.45 * sin(wT * 2.7 + uv.y * 3.0) + 0.5); }',
           'vCol = aCol.rgb * aCol.rgb; vUvm = uv; vWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = mat3(modelMatrix) * normal;'
         ].join('\n'));
       sh.fragmentShader = [

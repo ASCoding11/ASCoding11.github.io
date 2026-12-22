@@ -145,6 +145,7 @@
     // town was laid out, see K.laidOut)
     { x0: 11.5, z0: -46, x1: 28, z1: -29.5, y: 4.95, blend: 2.6, late: true },
     { x0: 11.5, z0: -11, x1: 28, z1: 0, y: 4.95, blend: 0.4, late: true },
+    { x0: -1.4, z0: -56.2, x1: 8.8, z1: -49.6, y: 6.5, blend: 1, post: 0.4, late: true },   // the first of the small corners again, after the stepped lane behind it has banked it up
     { cx: 640, cz: -16, r: 10, y: 0, blend: 7, auto: true }              // the lemon farm's yard (height set from the ground)
   ];
   var ROADS = [
@@ -222,7 +223,7 @@
       if (r === COAST && a[0] >= 1252 && a[0] < 1630) return a[0] < 1340 || a[0] > 1545;   // houses line the road round the bowl
     }, stop: function (x, z) { return Math.hypot(x - 1458, z + 56) < 9.5; } });
 
-    K.laidOut({ x0: 4, z0: -58, x1: 78, z1: 20 }, early(PADS), early(ROADS));
+    K.laidOut({ x0: 4, z0: -58, x1: 78, z1: 20 }, early(PADS), early(ROADS)); K.laidOut({ x0: -8, z0: -66, x1: 18, z1: -44 }, early(PADS), early(ROADS));
     buildPiazza();
     buildCathedral();
     buildWaterfront();
@@ -707,18 +708,23 @@
     K.occMark(-7, -69, 14, 6, 0, 0);
     K.archOver(-12.6, -114, 0.02, 5.2, 4.5, 14.3, { wall: '#ecd7a2', floors: 1, name: 'supportico' });
     K.occMark(-12.6, -114, 14, 5.5, 0, 0);
-    // small paved corners off the street (the missions place people and pickups here): a well, a bench, pots
+    // small paved corners off the street (the missions place people and pickups here). The first is a little square below the
+    // stepped lane: a low wall holds the bank under the lane, planted; a well, a bench under a lemon tree
     [[3.7, -54, 9.8, 8.9, 6.5], [-10.7, -58.5, 5.4, 6.2, 6.9], [-8.1, -100, 4.6, 4.4, 12.2]].forEach(function (q, qi) {
       K.occMark(q[0], q[1], q[2] + 1, q[3] + 1, 0, 0);
-      var qy = q[4];
-      B.box('basalt', q[0], qy - 0.3, q[1], q[2], 0.35, q[3], 0, { col: C('#d9cfc0'), uvs: 2.4, cls: 'shell', ao: 0 });
+      var qy = q[4], b = [q[0] - q[2] / 2, qi ? q[1] - q[3] / 2 : -56, q[0] + q[2] / 2, q[1] + q[3] / 2], sd = K.sdPoly([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]);
+      K.pave('setts', b, sd);
       if (qi === 0) {
-        B.geo('stone', new T.CylinderGeometry(0.8, 0.9, 0.9, 8), 6.6, qy + 0.5, -56.4, 0, 1, 1, 1, C('#d9d2c4'), { cls: 'detail', uvs: 1.5 });
-        B.geo('dark', new T.CylinderGeometry(0.62, 0.62, 0.04, 8), 6.6, qy + 0.93, -56.4, 0, 1, 1, 1, C('#ffffff'), { cls: 'flat' });
-        W.addBox({ x: 6.6, z: -56.4, y0: qy, y1: qy + 0.95, hx: 0.75, hz: 0.75, mat: 'stone', cover: true, kind: 'well' });
-        K.bench(7.4, -52.4, qy + 0.05, -Math.PI / 2); K.tree('lemon', 6.4, -50.8, qy); K.planter(0.2, qy + 0.05, -57.6, 0, { pot: true }); K.lamp(7.8, -57.8, qy + 0.05);
-      } else K.planter(q[0] - (qi === 1 ? 1.9 : -1.6), qy + 0.05, q[1] + 1.5, 0, { pot: true });
-      if (qi === 2) { B.box('stone', -8.6, qy, -100, 2.6, 0.78, 1.0, 0, { col: C('#d9d2c4'), uvs: 1.5, cls: 'detail', collide: 'stone', cover: true, kind: 'ledge' }); }
+        B.geo('stone', new T.CylinderGeometry(0.8, 0.9, 0.9, 16), 6.9, qy + 0.45, -54.85, 0, 1, 1, 1, C('#d9d2c4'), { cls: 'detail', uvs: 1.5 });
+        B.geo('dark', new T.CylinderGeometry(0.62, 0.62, 0.04, 16), 6.9, qy + 0.88, -54.85, 0, 1, 1, 1, C('#ffffff'), { cls: 'flat' });
+        W.addBox({ x: 6.9, z: -54.85, y0: qy, y1: qy + 0.9, hx: 0.75, hz: 0.75, mat: 'stone', cover: true, kind: 'well' });
+        K.bench(7.9, -52.6, qy, -Math.PI / 2); K.tree('lemon', 6.6, -50.95, qy + 0.09); K.planter(-0.6, qy, -55.3, 0, { pot: true }); K.lamp(3.1, -55.6, qy);
+        K.keepDraws(0, function () {
+          var r = M.rng(611), i, F = RP.Flora; K.treeBed(6.6, -50.95, 0.68, qy); K.parapet(-1.5, -56.23, qy, 8.8, -56.23, qy);
+          for (i = 0; i < 22; i++) { var x = -0.9 + 9.4 * (i + r() * 0.8) / 22, z = -56.75 - r() * r() * 1.6, h = W.terrainH(x, z); if (LAND.onRoad(x, z, 0.5)) continue; F.plant(['rosemary', 'gerRed', 'cistus', 'flowers', 'rosemary', 'gerPink'][Math.floor(r() * 6)], x, h - 0.05, z, r() * 6, 0.55 + r() * 0.4, 0.9 + r() * 0.25, [0.9 + r() * 0.2, 0.92 + r() * 0.16, 0.9 + r() * 0.2]); }
+        }, 0.5);
+      } else K.planter(q[0] - (qi === 1 ? 1.9 : -1.6), qy, q[1] + 1.5, 0, { pot: true });
+      if (qi === 2) { B.box('stone', -8.6, qy - 0.2, -100, 2.6, 0.98, 1.0, 0, { col: C('#d9d2c4'), uvs: 1.5, cls: 'detail', collide: 'stone', cover: true, kind: 'ledge' }); }
     });
     K.frontage(main, MAIN.w, rnd, { shops: 0.6 });
     [3, 4, 5, 6].forEach(function (q) { K.frontage(ROADS[q].pts, ROADS[q].w, rnd, { shops: 0.15, minW: 5.5, varW: 3, minD: 6, minF: 2, varF: 3, to: q === 3 ? 3 : 9 }); });
@@ -728,8 +734,7 @@
       // washing strung across the street, pots and a scooter along the walls
       var mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, my = W.terrainH(mx, mz);
       if (k < 7) {
-        var lf = K.faceFrame(mx, mz, Math.cos(dir), Math.sin(dir), 0, 0, 0, 1); lf.fyaw = dir;
-        K.laundry(lf, 0, my + 6.4 + (k % 2) * 3.2, 4.6);
+        K.lineOver(mx, mz, my + 6.4 + (k % 2) * 3.2, dir, 4.6);
         K.planter(mx - nx * 2.1, my, mz - nz * 2.1, 0, { pot: true });
         if (k % 2) K.scooter(mx + nx * 2.0, mz + nz * 2.0, dir + 0.1, k % 4 === 1 ? '#c7d9d2' : '#e8d9a8', my);
         else K.box(mx + nx * 2.05, mz + nz * 2.05, my, dir, null, 2);

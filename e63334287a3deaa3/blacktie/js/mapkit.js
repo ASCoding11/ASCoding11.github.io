@@ -24,7 +24,7 @@
   var FH = K.FH = 3.2;   // storey height
 
   K.reset = function (bounds) {
-    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.WALLS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.WILD = []; K.BEDS = []; K.land = null; K.houses = 0; K.H = [];
+    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.WALLS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.WILD = []; K.BEDS = []; K.LINES = []; K.STRINGS = []; K.land = null; K.houses = 0; K.H = [];
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream
@@ -243,6 +243,7 @@
     if (y0 > y1) B.quad(h, P(hw, base, e0), P(-hw, base, e0), P(-hw, ye, e0), P(hw, ye, e0), [0, base / 2, width / 2, base / 2, width / 2, ye / 2, 0, ye / 2], bc);
     else B.quad(h, P(-hw, base, e0), P(hw, base, e0), P(hw, ye, e0), P(-hw, ye, e0), [0, base / 2, width / 2, base / 2, width / 2, ye / 2, 0, ye / 2], bc);
     W.addBox({ x: cx, z: cz, y0: base, y1: hi, hx: hw, hz: L / 2, yaw: yaw, mat: 'stone', ramp: [y0, y1], kind: 'stairs', deck: true });
+    if (opts.strings !== false) K.STRINGS.push({ P: [[x0, z0, y0], [x1, z1, y1]], w: width, sides: opts.walls === true ? [] : opts.walls === 'L' ? [1] : opts.walls === 'R' ? [-1] : null });
     if (opts.walls) [-1, 1].forEach(function (sd) {
       if (opts.walls === 'L' && sd > 0 || opts.walls === 'R' && sd < 0) return;
       var n = Math.max(1, Math.round(L / 3.2)), wh = opts.wallH || 1.0;
@@ -342,7 +343,7 @@
   K.plantWild = function (paved) {
     K.WILD.forEach(function (w) {
       var kind = w[0], x = w[1], z = w[2], y = w[3], r = M.rng(w[4]); if (paved(x, z) < 0.5) { tree(kind, x, z, y, r); return; }
-      if (BED[kind]) { if (W.blocked(x, y + 0.4, z, BED[kind] + 0.55, 1.5) || (K.land.onRoad(x, z, BED[kind] + 0.3))) return; var e = K.treeBed(x, z, BED[kind]); if (e != null) tree(kind, x, z, e - 0.02, r); return; }
+      if (BED[kind]) { if (W.blocked(x, y + 0.4, z, BED[kind] + 0.55, 1.5) || (K.land.onRoad(x, z, BED[kind] + 0.3)) || K.BEDS.some(function (q) { return Math.hypot(q[0] - x, q[1] - z) < q[2] + BED[kind] + 1.2; })) return; var e = K.treeBed(x, z, BED[kind]); if (e != null) tree(kind, x, z, e - 0.02, r); return; }
       if (r() < 0.45) return;
       var at = hug(x, z, y); if (at) K.keepDraws(0, function () { K.pot(at.x, at.y, at.z, r); }, r());
     });

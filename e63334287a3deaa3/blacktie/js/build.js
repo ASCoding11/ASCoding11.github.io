@@ -212,7 +212,7 @@
   // A strip along a line: roads, lanes, paths. pts [{x, z, y?}]: it lies on the ground (what people stand on) unless y is
   // given. opts: col, lift, uvs, cls; cols: where its lengthwise lines run, in metres from the middle, left to right
   // (as many as a strip that wide needs, unless given); centre: u counts from the middle; skirt: its rims turn down
-  // this far; step: metres between its rows (2); dense: the points are close enough together already
+  // this far; ground(x, z): what it lies on; step: metres between its rows (2); dense: the points are close enough together already
   B.ribbon = function (mat, pts, width, opts) {
     opts = opts || {};
     var col = opts.col || WHITE, lift = opts.lift == null ? 0.015 : opts.lift, us = opts.uvs || 2, hw = width / 2, rs = [], cols = opts.cols, sk = opts.skirt || 0, dim = col.clone().multiplyScalar(0.6), i, j, k;
@@ -232,7 +232,7 @@
       for (j = 0; j < m; j++) {
         var x = p.x - nx * cols[j], z = p.z - nz * cols[j], w = i && R[i - 1][j];
         if (w && (x - w.x) * (p.x - o.x) + (z - w.z) * (p.z - o.z) < 0) { x = w.x; z = w.z; }   // (inside a hairpin the edge would run backwards)
-        row.push({ x: x, y: (p.y != null ? p.y : W.terrainH(x, z)) + lift, z: z, u: (cols[j] + (opts.centre ? 0 : hw)) / us });
+        row.push({ x: x, y: (p.y != null ? p.y : (opts.ground || W.terrainH)(x, z)) + lift, z: z, u: (cols[j] + (opts.centre ? 0 : hw)) / us });
       }
       row.v = dist / us; row.x = p.x; row.z = p.z; row.nx = nx; row.nz = nz; R.push(row);
     }

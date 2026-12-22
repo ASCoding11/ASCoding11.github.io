@@ -49,6 +49,7 @@
     o = o || {};
     L.roads.forEach(function (r) {
       var asph = r.mat === 'asphalt', P = r.pts, k, t;
+      if (r.steps) edges(L, r);
       function stair(k) { var a = P[k], b = P[k + 1]; return r.steps && !r.segs[k].bridge && Math.abs(b[2] - a[2]) / Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.3; }
       // the strip, in runs: a steep stretch of a stepped lane is a built stair, so no strip under it
       for (var i = 0; i < P.length - 1; i++) {
@@ -67,7 +68,7 @@
         var a = P[k], b = P[k + 1], sg = r.segs[k], grade = Math.abs(b[2] - a[2]) / Math.hypot(b[0] - a[0], b[1] - a[1]);
         // steep stepped lanes are built stairs (their own ramp to walk on: the 2 m heightfield is too coarse for a
         // narrow path across a steep slope); gentler ones are steps laid on the ground
-        if (r.steps && !sg.bridge && grade > 0.3) K.stair(a[0], a[1], a[2] + 0.06, b[0], b[1], b[2] + 0.06, r.w, { sideMat: 'rubble' });
+        if (r.steps && !sg.bridge && grade > 0.3) K.stair(a[0], a[1], a[2] + 0.06, b[0], b[1], b[2] + 0.06, r.w, { sideMat: 'rubble', strings: false });
         else if (r.steps && !sg.bridge && grade > 0.08) K.steps(a[0], a[1], W.terrainH(a[0], a[1]), b[0], b[1], W.terrainH(b[0], b[1]), r.w);
         var oa = (r.rows || P)[k], ob = (r.rows || P)[k + 1];
         if (!r.late) for (t = 0; t <= 1; t += 0.2) K.occMark(oa[0] + (ob[0] - oa[0]) * t, oa[1] + (ob[1] - oa[1]) * t, r.w + 1, r.w + 1, 0, 0, 2);
@@ -79,6 +80,47 @@
       }
     });
   };
+
+  // The stone edging up either side of a stair lane, or of any flight of steps: a kerb a hand above the treads that follows
+  // their slope and closes their ends (a row of loose slabs from the side, without it). Drawn when all else stands
+  // (K.raiseWalls), and only where it doesn't cross another street, a square or a doorstep
+  function edges(L, r) {
+    var P = r.pts, i, k, run = null;
+    function grade(k) { var a = P[k], b = P[k + 1]; return Math.abs(b[2] - a[2]) / Math.hypot(b[0] - a[0], b[1] - a[1]); }
+    function y(i) { return (i && grade(i - 1) > 0.3 && !r.segs[i - 1].bridge) || (i < P.length - 1 && grade(i) > 0.3 && !r.segs[i].bridge) ? P[i][2] + 0.06 : W.terrainH(P[i][0], P[i][1]); }
+    for (k = 0; k < P.length - 1; k++) {
+      if (r.segs[k].bridge || grade(k) <= 0.08) { run = null; continue; }
+      if (!run) K.STRINGS.push(run = { P: [[P[k][0], P[k][1], y(k)]], w: r.w, road: r }); run.P.push([P[k + 1][0], P[k + 1][1], y(k + 1)]);
+    }
+  }
+  function string(S) {
+    var P = S.P, n = P.length, up = 0.22, hw = S.w / 2 + 0.09, sec = [[-0.13, -0.75], [-0.13, -0.025], [-0.105, 0], [0.105, 0], [0.13, -0.025], [0.13, -0.75]], col = C('#cfc8ba');
+    function free(x, z, y) {
+      if (!S.road) return true;
+      return !K.land.roads.some(function (q) { return q !== S.road && q.segs.some(function (g) { return !g.bridge && x > g.x0 && x < g.x1 && z > g.z0 && z < g.z1 && K.segDist(x, z, g.a[0], g.a[1], g.b[0], g.b[1]).d < (q.w + (q.pave || 0)) / 2 + 0.2 && Math.abs(W.terrainH(x, z) - y) < 1.2; }); })
+        && !K.land.pads.some(function (p) { return !p.cut && p.x0 != null && x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1 && Math.abs(p.y - y) < 0.9; }) && !K.onPaved(x, z, 0) && !W.blocked(x, y + 0.3, z, 0.12, 1);
+    }
+    (S.sides || [-1, 1]).forEach(function (sd) {
+      var E = P.map(function (p, i) {   // the edge: the line moved sideways, its corners mitred
+        var a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)], l0 = Math.hypot(p[0] - a[0], p[1] - a[1]) || 1, l1 = Math.hypot(b[0] - p[0], b[1] - p[1]) || 1, d0 = i ? [(p[0] - a[0]) / l0, (p[1] - a[1]) / l0] : null, d1 = i < n - 1 ? [(b[0] - p[0]) / l1, (b[1] - p[1]) / l1] : d0; d0 = d0 || d1;
+        var mx = -(d0[1] + d1[1]), mz = d0[0] + d1[0], l = Math.hypot(mx, mz), k = 1 / ((mx * -d0[1] + mz * d0[0]) / l); return [p[0] + mx / l * k * hw * sd, p[1] + mz / l * k * hw * sd, p[2] + up];
+      }), run = null, last = null, i, k, m, t;
+      function end() { if (run && last && Math.hypot(last[0] - run[0][0], last[1] - run[0][1]) > 0.6) { var q = run[run.length - 1]; if (Math.hypot(last[0] - q[0], last[1] - q[1]) > 0.05) run.push(last); else if (run.length > 1) run[run.length - 1] = last; lay(run); } run = last = null; }
+      for (i = 0; i < n - 1; i++) {
+        var a = E[i], b = E[i + 1]; m = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.4));
+        for (k = i ? 1 : 0; k <= m; k++) { t = k / m; var p = [0, 1, 2].map(function (j) { return a[j] + (b[j] - a[j]) * t; }); if (!free(p[0], p[1], p[2] - up)) { end(); continue; } if (!run) run = [p]; else if (k === m && i < n - 2) run.push(p); last = p; }
+      }
+      end();
+    });
+    function lay(R) {
+      K.quiet(function () { swept('dressed', R, sec, col, 1.6, 'shell'); });
+      [0, R.length - 1].forEach(function (i) {   // its two ends
+        var p = R[i], q = R[i ? i - 1 : 1], l = Math.hypot(q[0] - p[0], q[1] - p[1]), ux = (p[0] - q[0]) / l, uz = (p[1] - q[1]) / l, h = B.bucket('dressed', p[0], p[1], 'shell');
+        function v(a, y) { return V3(p[0] - uz * a, p[2] + y, p[1] + ux * a); }   // (a to the right of the way out)
+        B.quad(h, v(0.13, -0.75), v(-0.13, -0.75), v(-0.13, -0.01), v(0.13, -0.01), [0, 0, 0.16, 0, 0.16, 0.46, 0, 0.46], col);
+      });
+    }
+  }
 
   // ------------------------------------------------------------------ walls beside a road
   // a stone parapet between two points that may differ in height. o: h, deep (how far down it goes), nocol
@@ -145,6 +187,7 @@
     B.geo('dressed', K.hipGeo(0.76, 0.76, 0.2), x, y + 1.08, z, yaw, 1, 1, 1, CAP, { cls: 'shell', uvs: 1.6 }); B.box('dressed', x, y + 1.0, z, 0.76, 0.09, 0.76, yaw, { col: CAP, uvs: 1.6, cls: 'shell', ao: 0, bottom: true });
   }
   K.raiseWalls = function () {
+    K.keepDraws(0, function () { K.STRINGS.forEach(string); K.STRINGS = []; K.raiseLines(); });
     K.keepDraws(0, function () {
       var S = K.WALLS, r = M.rng(77), i, k, m, t, p; K.WALLS = [];
       chains(S).forEach(function (c) {
@@ -227,6 +270,15 @@
     });
   };
   // draw the land a few centimetres (cm) lower along a path [[x, z], ...] laid on it, out to `w` metres from its middle
+  // (and how high the land is as drawn, at its finest: two flat triangles to a square of the grid, see build.js. Where the
+  // four corners don't lie in a plane, that is a little off what people stand on)
+  K.drawnY = function (x, z) {
+    var L = K.land, hf = L.hf, u = (x - hf.x0) / hf.cell, v = (z - hf.z0) / hf.cell, i = M.clamp(Math.floor(u), 0, hf.nx - 2), j = M.clamp(Math.floor(v), 0, hf.nz - 2), k = j * hf.nx + i; u -= i; v -= j;
+    function h(q) { return hf.h[q] - L.bed[q] / 100; }
+    var a = h(k), b = h(k + 1), c = h(k + hf.nx), d = h(k + hf.nx + 1);
+    if (Math.abs(a - d) < Math.abs(b - c)) return v >= u ? a + (c - a) * v + (d - c) * u : a + (b - a) * u + (d - b) * v;
+    return u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
+  };
   K.sinkUnder = function (P, w, cm) {
     var L = K.land, hf = L.hf, i, j, k;
     for (k = 0; k < P.length - 1; k++) {
