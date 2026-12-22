@@ -10,7 +10,7 @@
   const C = SW.city, CH = C.CH, RD = SW.TUNING.world.road;
   const T = SW.TUNING.missions = {
     yardMin: 30, yardMax: 260, carR: 4, tipDist: 10, tipTime: 4, abandonR: 45, abandonTime: 30, garageR: 7,
-    dropR: 7, dropSpeed: 4, legSpeed: 7.5, legSpare: 25, bonus: 150, crashMin: 3
+    dropR: 7, dropSpeed: 4, legSpeed: 7.5, legSpare: 32, bonus: 150, crashMin: 3
   };
   // yardMin..yardMax m from the pier to the coupe; carR m to "reach" it; the tip-off comes tipDist m out of the spot or
   // tipTime s after getting in; abandonR m away for abandonTime s fails; garageR m delivery radius;
@@ -38,14 +38,13 @@
     return { x: pier.x + 30, z: pier.z + 30, yaw: 0 };   // no yard nearby (should not happen with this map)
   }
   SW.missions.register({
-    id: 'borrowed-time', title: 'Borrowed Time', giver: 'Odell', start: 'pier', requires: null, reward: 400,
-    brief: 'A rival crew left my coupe in a dock yard. Bring it home. The coupe itself, mind.',
+    id: 'borrowed-time', no: 1, title: 'Borrowed Time', giver: 'Odell', start: 'pier', requires: null, reward: 400,
+    brief: 'A rival crew left my coupe in a dock yard. Bring it home to my garage. That one, not another.',
     setup(ctx) {
       const s = ctx.state, spot = yardSpot();
       s.spot = spot; s.inT = 0; s.away = 0; s.warned = false; s.nagHeat = false; s.nagCar = false; s.tipped = false;
       s.coupe = ctx.spawnCar('coupe', spot.x, spot.z, spot.yaw, { colour: 'carE' });
       if (!s.coupe) { ctx.fail(SW.T('The coupe never showed')); return; }
-      ctx.say('Odell', SW.T('My coupe is in a dock yard. Fetch it.'));
       ctx.phase('walk');
       ctx.objective(SW.T('Find the coupe in the dock yard'), spot.x, spot.z, T.carR);
     },
@@ -126,13 +125,12 @@
     ctx.objective(SW.T('Deliver lunch {n} of 3 in {d}', { n: s.n + 1, d: SW.DISTRICTS[d.district].name }), d.x, d.z, T.dropR);
   }
   SW.missions.register({
-    id: 'lunch-rush', title: 'Lunch Rush', giver: 'Nell', start: 'diner', requires: 'borrowed-time', reward: 250,
-    brief: 'Three lunches, three addresses. Any wheels, any route. Keep them hot.',
+    id: 'lunch-rush', no: 2, title: 'Lunch Rush', giver: 'Nell', start: 'diner', requires: 'borrowed-time', reward: 250,
+    brief: 'Three lunches, three addresses. The clock says how long they stay hot, so go. There is soup.',
     setup(ctx) {
       const s = ctx.state; s.drops = drops(); s.n = 0; s.crashes = 0;
       if (s.drops.length < 3) { ctx.fail(SW.T('No orders today')); return; }
       s.timer = ctx.timer(legTime(C.places.diner, s.drops[0]));
-      ctx.say('Nell', SW.T('Three lunches. Drive careful, there is soup.'));
       aim(ctx);
     },
     step(dt, ctx) {

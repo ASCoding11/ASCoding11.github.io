@@ -171,7 +171,7 @@
       }
     }
     p.pos.x = nx; p.pos.z = nz;
-    C.resolveCircle(p.pos, p.radius);
+    C.resolveCircle(p.pos, p.radius, true);
     if (mode === 1 && C.surface(p.pos.x, p.pos.z) !== 'walk') { p.pos.x = x0; p.pos.z = z0; }
     const dx = p.pos.x - x0, dz = p.pos.z - z0, d = Math.sqrt(dx * dx + dz * dz);
     p.vel.x = dx / dt; p.vel.z = dz / dt;
@@ -290,12 +290,12 @@
   }
   function tumble(p, dt) {
     p.vy -= A.gravity * dt; p.y += p.vy * dt; p.pitch += p.spin * dt;
-    p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt; C.resolveCircle(p.pos, p.radius);
+    p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt; C.resolveCircle(p.pos, p.radius, true);
     if (p.y <= 0 && p.vy < 0) { p.y = 0; p.pitch = -Math.PI / 2; p.ppitch = p.pitch; p.state = 'down'; p.t = A.lie + rnd() * A.lieVar; }
   }
   function down(p, dt) {
     const k = Math.exp(-5 * dt); p.vel.x *= k; p.vel.z *= k;
-    p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt; C.resolveCircle(p.pos, p.radius);
+    p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt; C.resolveCircle(p.pos, p.radius, true);
     p.t -= dt; if (p.t <= 0) { p.state = 'getup'; p.t = A.getUp; stand(p); }
   }
   function getup(p, dt) {
@@ -340,7 +340,7 @@
         } else {                                         // a slow or parked car: slide out of it sideways
           const s = ll < 0 ? -1 : 1, push = hw + p.radius - al; p.pos.x += -fz * s * push; p.pos.z += fx * s * push;
           if (p.state === 'cross' || p.state === 'walk') { const e = lf > -hl * 0.4 ? 1 : -1, w = p.base * 1.3 * dt; p.pos.x += fx * e * w; p.pos.z += fz * e * w; }   // and walk round its nearer end rather than push at its side
-          C.resolveCircle(p.pos, p.radius);
+          C.resolveCircle(p.pos, p.radius, true);
         }
       } else if (!up && sp > A.dodgeSpeed && lf > hl && lf < hl + Math.max(A.dodgeAhead, sp) && al < hw + 0.8 && p.state !== 'flee') {
         const s = ll < 0 ? -1 : (ll > 0 ? 1 : p.side);  // a car bearing down: jump clear to the side, then run

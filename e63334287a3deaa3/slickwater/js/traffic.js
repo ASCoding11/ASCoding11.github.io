@@ -56,6 +56,7 @@
   function rec() {
     return { veh: null, parked: false, abandoned: false, key: -1, e: null, n: null, s: 0, turn: false, u: 0, kind: 0, R: 0, L: 16, sg: 1, cx: 0, cz: 0, vt: 99,
       lat: 0, v: 0, pace: 1, st: DRIVE, t: 0, fleeT: 0, fleeAfter: false, hold: -1, offT: 0, stillT: 0, blockT: 0, honkT: 0, pass: false, passT: 0, passCool: 0,
+      route: null, held: false, arrived: false, stopAt: 0,      // a scripted car (TR.scripted)
       ox: 0, oz: 0, hitCool: 0, nodeT: 0, holdE: -1, holdX: false, rev: 0, wait: W_NONE, hl: 2.1, hw: 0.9, oi: -1 };
   }
 
@@ -139,6 +140,12 @@
   }
   function pickNext(c, avoid) {
     const e = c.e, o = C.nodes[e.b].out; let n = 0, pick = null;
+    if (c.route) {                                       // a scripted car takes the next road on its list, or heads for the end of it
+      const r = c.route, k = r.indexOf(e.b), goal = C.nodes[r[r.length - 1]]; let best = 1e12;
+      if (k >= 0 && k < r.length - 1) pick = C.edge(e.b, r[k + 1]);
+      else for (let q = 0; q < o.length; q++) { const x = C.edges[o[q]], to = C.nodes[x.b], d = SW.dist2(to.x, to.z, goal.x, goal.z); if (x.b !== e.a && d < best) { best = d; pick = x; } }
+      if (pick) { setNext(c, pick); return; }
+    }
     for (let k = 0; k < o.length; k++) { const x = C.edges[o[k]]; if (x.b === e.a || x === avoid) continue; n++; if (rnd() * n < 1) pick = x; }
     if (!pick) { for (let k = 0; k < o.length; k++) { const x = C.edges[o[k]]; if (x.b !== e.a) pick = x; } }
     setNext(c, pick || C.edge(e.b, e.a));
@@ -272,6 +279,14 @@
     if (c.st === HALT) { c.t -= dt; vmax = 0; if (c.t <= 0) { c.st = DRIVE; if (c.fleeAfter) { c.fleeAfter = false; c.fleeT = A.fleeTime; } } }
     if (sirenN && !flee && yieldTo(c)) { latT = A.sirenLat; vmax *= A.sirenSlow; }
 
+    if (c.route) {
+      const r = c.route;
+      if (c.held) vmax = 0;
+      if (!c.turn && e.a === r[r.length - 2] && e.b === r[r.length - 1]) {       // on its last road: pull over and stop at the place
+        const left = c.stopAt - c.s; vmax = left < 0.2 ? 0 : Math.min(vmax, Math.sqrt(2 * 2.2 * left)); if (left < 24) latT = 1.6;
+        if (left < 0.6 && c.v < 0.3) c.arrived = true;
+      }
+    }
     const end = e.len - HB, stopS = e.len - A.stopLine - c.hl;
     if (!c.turn) {
       const dStop = stopS - c.s;
@@ -434,7 +449,7 @@
     take(c.parked ? parked : cars, c);
     v._tr = null; c.veh = null;
     if (!gone && why !== 'taken') SW.vehicles.remove(v);
-    pool.push(c);
+    if (c.route) c.route = null; else pool.push(c);      // whoever scripted a car may still be holding its record: never hand that one out again
   }
   function pickType(mix, r) {
     const TY = SW.vehicles.TYPES || {}; let sum = 0;
@@ -514,7 +529,7 @@
     for (let i = arr.length - 1; i >= 0; i--) {
       const c = arr[i], v = c.veh, dx = v.pos.x - view.x, dz = v.pos.z - view.z, d2 = dx * dx + dz * dz, seen = inView(v.pos.x, v.pos.z);
       if (seen) c.offT = 0; else c.offT += dt;
-      if (v === mine) continue;
+      if (v === mine || c.route) continue;
       if (seen) { if (d2 > TT.despawnSeen * TT.despawnSeen && inView(v.pos.x, v.pos.z, true)) drop(c, 'far'); continue; }
       if (c.offT < TT.grace) continue;
       const far = c.abandoned ? A.abandonedFar : TT.despawnUnseen;
@@ -532,8 +547,27 @@
   TR.clearNear = (x, z, r) => {
     if (!SW.vehicles) return;
     const mine = SW.player && SW.player.vehicle;
-    for (let a = 0; a < 2; a++) { const arr = a ? parked : cars; for (let i = arr.length - 1; i >= 0; i--) { const v = arr[i].veh; if (v !== mine && SW.dist2(v.pos.x, v.pos.z, x, z) < r * r) drop(arr[i], 'clear'); } }
+    for (let a = 0; a < 2; a++) { const arr = a ? parked : cars; for (let i = arr.length - 1; i >= 0; i--) { const v = arr[i].veh; if (v !== mine && !arr[i].route && SW.dist2(v.pos.x, v.pos.z, x, z) < r * r) drop(arr[i], 'clear'); } }
     TR.count = cars.length; TR.parked = parked.length;
+  };
+
+  /* A car a job needs: it drives by every rule above (lights, gaps, reactions) but along a list of crossroads, is never
+     cleared away, and pulls over at the end. nodes: node numbers, the first two are the road it starts on.
+     o { s: m along that road, stopAt: m along the last one, pace, held: true to wait until rec.held = false }.
+     Returns its record { veh, held, arrived }; veh is null once the car is gone. unscript(rec) makes it ordinary again. */
+  TR.scripted = (type, colour, nodes, o) => {
+    if (!SW.vehicles || !pool.length || nodes.length < 2) return null;
+    const e = C.edge(nodes[0], nodes[1]); if (!e) return null;
+    C.lanePos(e, o.s, tmp); const x = tmp.x, z = tmp.z; TR.clearNear(x, z, 12);
+    const c = make(type, x, z, e.yaw, 0, 'rail', 'ai'); if (!c) return null; pool.push(rec());      // this record leaves the pool for good
+    c.veh.colour = colour; if (c.veh.mesh) c.veh.mesh.userData.paint.material = SW.R.paint(colour);
+    c.route = nodes.slice(); c.held = !!o.held; c.arrived = false; c.stopAt = o.stopAt; c.e = e; c.s = o.s; c.pace = o.pace || 1; c.v = 0; c.lat = o.held ? 1.6 : 0; c.veh.owner = 'mission';
+    pickNext(c, null); cars.push(c); C.lanePos(e, o.s, tmp); return c;
+  };
+  TR.unscript = (c) => {
+    if (!c || !c.veh || !c.route) return; const v = c.veh; c.held = false; v.owner = 'traffic';
+    if (c.arrived) { release(c); v.driver = null; v.sim = 'parked'; v.speed = 0; if (v.vel) { v.vel.x = 0; v.vel.z = 0; } take(cars, c); c.parked = true; c.abandoned = true; c.key = -1; c.offT = 0; parked.push(c); }
+    c.route = null;
   };
 
   SW.on('veh:crash', (a, b, sp) => {
