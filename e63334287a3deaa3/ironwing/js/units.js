@@ -127,7 +127,7 @@
     fighter(dt) {
       // quit (a direction): it has broken off and is going home at full speed; gone once it is far from you
       if (this.quit) { if (this.pos.distanceTo(IW.player.pos) > 6500) this.gone = true; const d = this.quit.clone(); d.y = IW.clamp((1600 - this.pos.y) / 700, -0.1, 0.3); return [d.normalize(), 175 * this.sk]; }
-      if (this.retarget <= 0 || (this.tgt && !this.tgt.alive)) this.pickTarget();
+      if (this.retarget <= 0 || (this.tgt && (!this.tgt.alive || this.tgt.safe))) this.pickTarget();
       const D = diff();
       if (this.st === 'evade') {
         if (this.stT > this.evDur) this.st = 'attack';

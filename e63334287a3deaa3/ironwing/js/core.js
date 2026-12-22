@@ -69,7 +69,8 @@
       { aiAim: 1.05, dmgTaken: 1.45, aiTurn: 1.03, aaAim: 1.1, assist: 0.6 }
     ],
     cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7 },  // m behind, m above, degrees, degrees at top speed, 1/s
-    autoland: { range: 9000, clear: 2200, speed: 52 },       // m, m (no enemy planes nearer), m/s on finals
+    autoland: { range: 9000, clear: 2200, speed: 52, cut: 900 },   // m, m (no enemy planes nearer), m/s on finals, m from touchdown where the picture comes back
+    hook: 1.1,                                               // m, how far below the wheels the tail hook reaches for a wire
     rearm: 4,                                                // s on the deck to refuel, rearm and repair
     aaVsAI: 0.15                                             // AA damage against AI aircraft (either side), as a fraction
   };
