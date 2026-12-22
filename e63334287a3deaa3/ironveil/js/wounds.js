@@ -226,7 +226,7 @@
      geometry is shared by every man who wears it), so a new wound looks only at the triangles on the bones it can mark */
   const TRI = new Map();
   function tris(s) {
-    const D = s.wd, src = []; for (const m of s.group.children) if (m.isSkinnedMesh && m !== s.sh && m !== D.mesh && m.geometry.attributes.skinIndex) src.push(m.geometry);
+    const D = s.wd, src = []; for (const m of s.group.children) if (m.isSkinnedMesh && m.visible && m !== s.sh && m !== D.mesh && m.geometry.attributes.skinIndex) src.push(m.userData.fine || m.geometry);      // (his full figure, however far off he is)
     const key = src.map((g) => g.uuid).join(); let T = TRI.get(key); if (T) return T;
     const by = []; for (let b = 0; b < 32; b++) by.push([]);
     src.forEach((g, gi) => { const pa = g.attributes.position.array, si = g.attributes.skinIndex.array, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : pa.length / 3) / 3;

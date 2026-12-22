@@ -9,12 +9,13 @@
   if (!SW.missions) return;
   const C = SW.city, CH = C.CH, RD = SW.TUNING.world.road;
   const T = SW.TUNING.missions = {
-    yardMin: 30, yardMax: 260, carR: 4, tipDist: 10, tipTime: 4, abandonR: 45, abandonTime: 30, garageR: 7,
-    dropR: 7, dropSpeed: 4, legSpeed: 7.5, legSpare: 32, bonus: 150, crashMin: 3
+    yardMin: 30, yardMax: 260, carR: 4, tipDist: 10, tipTime: 4, easyUnits: 1, abandonR: 45, abandonTime: 30, garageR: 7,
+    dropR: 7, dropSpeed: 4, legSpeed: 7.5, legSpare: 32, firstSpare: 40, bonus: 150, crashMin: 3
   };
   // yardMin..yardMax m from the pier to the coupe; carR m to "reach" it; the tip-off comes tipDist m out of the spot or
-  // tipTime s after getting in; abandonR m away for abandonTime s fails; garageR m delivery radius;
-  // dropR m and under dropSpeed m/s to hand over a lunch; leg time = road distance / legSpeed m/s + legSpare s;
+  // tipTime s after getting in; until the job has been done once the heat stays at level 1 with easyUnits patrol cars; abandonR m away for abandonTime s fails; garageR m delivery radius;
+  // dropR m and under dropSpeed m/s to hand over a lunch; leg time = road distance / legSpeed m/s + legSpare s,
+  // and firstSpare s more on the first (what is left over carries on, so this is the slack for red lights on the whole round);
   // bonus $ for no crashes; crashes slower than crashMin m/s closing speed do not count.
 
   const heatLevel = () => (SW.heat ? SW.heat.level | 0 : 0);
@@ -41,6 +42,7 @@
     id: 'borrowed-time', no: 1, title: 'Borrowed Time', giver: 'Odell', start: 'pier', requires: null, reward: 400,
     brief: 'A rival crew left my coupe in a dock yard. Bring it home to my garage. That one, not another.',
     setup(ctx) {
+      if (SW.heat && !SW.save.missions['borrowed-time']) SW.heat.easy = T.easyUnits;      // everybody's first chase
       const s = ctx.state, spot = yardSpot();
       s.spot = spot; s.inT = 0; s.away = 0; s.warned = false; s.nagHeat = false; s.nagCar = false; s.tipped = false;
       s.coupe = ctx.spawnCar('coupe', spot.x, spot.z, spot.yaw, { colour: 'carE' });
@@ -96,7 +98,7 @@
         if (!s.nagCar) { s.nagCar = true; ctx.say('Odell', SW.T("That's not my coupe. Go get it.")); }
       } else if (!ctx.at(g.x, g.z, T.garageR * 2)) s.nagCar = false;
     },
-    cleanup(ctx) { ctx.suppress(false); }
+    cleanup(ctx) { ctx.suppress(false); if (SW.heat) SW.heat.easy = 0; }
   });
 
   // ---- 2. Lunch Rush
@@ -130,7 +132,7 @@
     setup(ctx) {
       const s = ctx.state; s.drops = drops(); s.n = 0; s.crashes = 0;
       if (s.drops.length < 3) { ctx.fail(SW.T('No orders today')); return; }
-      s.timer = ctx.timer(legTime(C.places.diner, s.drops[0]));
+      s.timer = ctx.timer(legTime(C.places.diner, s.drops[0]) + T.firstSpare);
       aim(ctx);
     },
     step(dt, ctx) {
