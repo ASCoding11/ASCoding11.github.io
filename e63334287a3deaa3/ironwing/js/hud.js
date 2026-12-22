@@ -4,25 +4,28 @@
    enemies are brackets with a letter, friends are dots, objectives are diamonds. */
 (function () {
   'use strict';
-  const H = IW.hud = {}, $ = IW.$, V3 = THREE.Vector3, deg = IW.deg;
+  const H = IW.hud = {}, $ = IW.$, V3 = THREE.Vector3, deg = IW.deg, T = (s, v) => IW.t(s, v);      // (canvas words are never seen by lang.js: each goes through T)
   let cv, g, Wd = 0, Ht = 0, k = 1, dpr = 1, band = null, hitT = 0, hitBig = false, killT = 0, hurtK = 0, toastT = 0, subT = 0, target = null, tgtLock = 0;
   const COL = { ink: '#e4e0d2', dim: 'rgba(228,224,210,.55)', brass: '#d8ac4e', foe: '#ff8a5c', ally: '#7fc4ff', warn: '#f0c84a', danger: '#e2553e', good: '#9fdc8a' };
   H.init = function () { cv = $('hudc'); g = cv.getContext('2d'); H.resize(); };
   H.resize = function () {
     if (!cv) return; dpr = Math.min(2, devicePixelRatio || 1); Wd = innerWidth; Ht = innerHeight;
-    cv.width = Wd * dpr; cv.height = Ht * dpr; k = IW.clamp(Math.min(Wd, Ht) / 760, 0.62, 1.25); band = null;
+    cv.width = Wd * dpr; cv.height = Ht * dpr; k = IW.clamp(Math.min(Wd, Ht) / 760, 0.62, 1.25); band = null; keepClear();
   };
   H.show = on => { $('hud').hidden = !on; cv.style.display = on ? '' : 'none'; if (!on) { $('dmg').style.opacity = 0; } };
   H.reset = function () { target = null; hitT = killT = hurtK = toastT = 0; $('feed').innerHTML = ''; $('sub').hidden = true; $('prompt').hidden = true; $('toast').className = ''; keepClear(); };
   H.toast = function (t) { const e = $('toast'); e.textContent = IW.t(t); e.className = 'on'; toastT = 1.8; keepClear(); };
-  H.say = function (who, text, dur) { $('subWho').textContent = who; $('subTx').textContent = IW.t(text); $('sub').hidden = false; subT = dur || Math.max(3.5, text.length * 0.065); IW.audio.radio(); keepClear(); };
+  H.say = function (who, text, dur) { text = T(text); $('subWho').textContent = T(who); $('subTx').textContent = text; $('sub').hidden = false; subT = dur || Math.max(3.5, text.length * 0.065); IW.audio.radio(); keepClear(); };
   /* the radio line, the toast, (on a touch screen, where it sits up there too) the prompt and the flashing warnings
      never lie over each other: each stays at its own place unless the one above reaches down into it, and then it sits
      just under that one. Worked out when one of them appears, changes or goes, never once a frame; clearY is where the
      lowest of them ends, for the warnings drawn on the canvas. */
   let clearY = 0;
+  const upright = () => IW.touch && Ht > Wd;      // a phone held upright: the words start under the objectives and the radar, which take the whole top there
   function keepClear() {
-    const s = $('sub'); let b = s.hidden ? 0 : s.getBoundingClientRect().bottom + 6;
+    const s = $('sub'); let b = 0; s.style.top = '';
+    if (upright()) { b = Math.max($('objList').getBoundingClientRect().bottom, radarAt().low) + 8; s.style.top = Math.round(b) + 'px'; }
+    if (!s.hidden) b = s.getBoundingClientRect().bottom + 6;
     for (const id of IW.touch ? ['toast', 'prompt'] : ['toast']) {
       const e = $(id); if (id === 'toast' ? e.className !== 'on' : e.hidden) continue;   // (a toast that is fading out stays where it is)
       e.style.top = ''; const r = e.getBoundingClientRect();
@@ -39,18 +42,20 @@
     if (!L.length) { target = null; return; }
     const i = L.indexOf(target); target = L[(i + 1) % L.length]; tgtLock = 4;
   };
+  const line = o => T(o.text) + (o.count && o.state === 'active' ? ' · ' + T(o.count()) : '') + (o.optional ? ' ' + T('(bonus)') : '');
   H.objectives = function () {
     const M = IW.mission, list = $('objList'); if (!list) return;
     list.innerHTML = '';
     for (const o of M.objs) {
       if (o.state === 'done' && !o.optional && M.objs.filter(x => x.state === 'done').indexOf(o) < M.objs.filter(x => x.state === 'done').length - 2) continue;
       const d = document.createElement('div'); d.className = 'o' + (o.state === 'done' ? ' done' : o.state === 'failed' ? ' failed' : '') + (o.optional ? ' opt' : '') + (o.isNew ? ' new' : '');
-      d.innerHTML = '<i></i><span></span>'; d.lastChild.textContent = IW.t(o.text) + (o.count && o.state === 'active' ? ' · ' + o.count() : '') + (o.optional ? ' (bonus)' : '');
+      d.innerHTML = '<i></i><span></span>'; d.lastChild.textContent = line(o);
       o.isNew = false; o._el = d; list.appendChild(d);
     }
+    if (upright()) keepClear();
   };
   let objT = 0;
-  function refreshCounts() { for (const o of IW.mission.objs) if (o._el && o.count && o.state === 'active') o._el.lastChild.textContent = IW.t(o.text) + ' · ' + o.count() + (o.optional ? ' (bonus)' : ''); }
+  function refreshCounts() { for (const o of IW.mission.objs) if (o._el && o.count && o.state === 'active') o._el.lastChild.textContent = line(o); }
 
   // ---------------------------------------------------------------- projection
   const pv = new V3();
@@ -121,7 +126,7 @@
     }
     // hit and kill feedback at the centre of the gun cross
     if (hitT > 0 && gc.on) { hitT -= 1 / 60; const r = (hitBig ? 15 : 9) * k; g.strokeStyle = hitBig ? COL.brass : COL.ink; g.lineWidth = 2; g.beginPath(); for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { g.moveTo(gc.x + sx * r * 0.45, gc.y + sy * r * 0.45); g.lineTo(gc.x + sx * r, gc.y + sy * r); } g.stroke(); }
-    if (killT > 0 && gc.on) { killT -= 1 / 60; txt('DOWN', gc.x, gc.y - 26 * k, 18, COL.brass, 'center', true); }
+    if (killT > 0 && gc.on) { killT -= 1 / 60; txt(T('DOWN'), gc.x, gc.y - 26 * k, 18, COL.brass, 'center', true); }
     // rocket mark: where a rocket fired now would hit, while there is something in front to fire at
     if (P.rockets > 0 && !P.grounded && P.state === 'fly') {
       const near = e => { if (!e.alive || e.team === 'blue') return false; const d = e.pos.distanceTo(P.pos); return d < 1400 && e.pos.clone().sub(P.pos).dot(f) > d * 0.8; };
@@ -170,7 +175,7 @@
       if (d > (foe ? 7000 : 3500)) continue;
       const p = proj(e.pos); if (!p.on) { if (foe && d < 1200 && e.tgt === P) arrow(edge(e.pos, 30 * k), COL.foe, ''); continue; }
       if (foe) { const s = IW.clamp(2600 / d, 6, 18) * k; bracket(p.x, p.y, s, e.lame ? COL.brass : e === target ? COL.foe : 'rgba(255,138,92,.75)', d < 2500 || e === target ? LETTER[e.jet ? 'jet' : e.role === 'fighter' ? 'raider' : e.role] || '' : '', e === target ? 2.2 : 1.4); if (e === target) txt(fmtD(d), p.x, p.y + 26 * k, 12, COL.foe, 'center'); }
-      else { g.fillStyle = COL.ally; g.beginPath(); g.arc(p.x, p.y, 3 * k, 0, 7); g.fill(); if (d < 1500 && e.name) txt(e.name, p.x, p.y - 8 * k, 11, COL.ally, 'center'); }
+      else { g.fillStyle = COL.ally; g.beginPath(); g.arc(p.x, p.y, 3 * k, 0, 7); g.fill(); if (d < 1500 && e.name) txt(T(e.name), p.x, p.y - 8 * k, 11, COL.ally, 'center'); }
     }
     for (const s of IW.units.ships) {
       if (!s.alive) continue; const d = s.pos.distanceTo(cam); if (d < 600 || d > 16000 || objs.has(s)) continue;
@@ -183,10 +188,11 @@
   // pips beside the compass on a phone. State is written out, never colour alone.
   function wards(M) {
     const L = M.wards; if (!L || !L.length) return;
-    const title = (M.wardTitle || 'Escort').toUpperCase();
+    const title = T(M.wardTitle || 'Escort').toUpperCase();
     if (IW.touch) {
-      const x0 = Wd / 2 + 170 * k, y = 22 * k; txt(title, x0, y + 4 * k, 11, COL.dim);
-      const tw = g.measureText(title).width + 8 * k;
+      let x0 = Wd / 2 + 170 * k, y = 22 * k; g.font = `600 ${px(11)}px "Barlow Condensed", "Arial Narrow", sans-serif`; const tw = g.measureText(title).width + 8 * k;
+      if (upright()) { const r = radarAt(); x0 = r.cx + r.R - tw - L.length * 13 * k + 4 * k; y = r.low - 7 * k; }      // under the radar there
+      txt(title, x0, y + 4 * k, 11, COL.dim);
       L.forEach((e, i) => { const up = e.alive && !e.falling, h = up ? Math.max(0, e.hp / e.maxHp) : 0, x = x0 + tw + i * 13 * k; g.fillStyle = e.arrived ? COL.good : !up ? 'rgba(226,85,62,.6)' : h > 0.5 ? COL.ally : COL.warn; if (up || e.arrived) g.fillRect(x, y - 7 * k, 9 * k, 13 * k); else { g.fillRect(x, y - 1 * k, 9 * k, 2 * k); } });
       return;
     }
@@ -195,36 +201,41 @@
     txt(title, x + 10 * k, y0 - 5 * k, 12, COL.brass, 'left', true);
     L.forEach((e, i) => {
       const y = y0 + 16 * k + i * rh, up = e.alive && !e.falling, h = up ? Math.max(0, e.hp / e.maxHp) : 0;
-      txt(e.name || 'Aircraft', x + 10 * k, y, 14, e.arrived ? COL.good : up ? COL.ink : COL.dim);
-      if (e.arrived) txt('LANDED', x + w - 10 * k, y, 11, COL.good, 'right', true);
-      else if (!up) txt('LOST', x + w - 10 * k, y, 11, COL.danger, 'right', true);
+      txt(T(e.name || 'Aircraft'), x + 10 * k, y, 14, e.arrived ? COL.good : up ? COL.ink : COL.dim);
+      if (e.arrived) txt(T('LANDED'), x + w - 10 * k, y, 11, COL.good, 'right', true);
+      else if (!up) txt(T('LOST'), x + w - 10 * k, y, 11, COL.danger, 'right', true);
       else { const bw = 58 * k, bx = x + w - 10 * k - bw; g.fillStyle = 'rgba(228,224,210,.15)'; g.fillRect(bx, y - 8 * k, bw, 6 * k); g.fillStyle = h > 0.5 ? COL.good : h > 0.25 ? COL.warn : COL.danger; g.fillRect(bx, y - 8 * k, bw * h, 6 * k); }
     });
   }
   /* on a touch screen the two panels sit side by side at the bottom, in the room between the throttle and the bomb
      button: in the middle of the screen when that fits, else moved over, and squeezed on a narrow phone (where the
-     speed used to sit under the throttle). The room is measured once and again after a resize. */
+     speed used to sit under the throttle). Upright there is no such room: they sit above the throttle and the two weapon buttons, beside Land
+     and Gear, with the last messages over them. The room is measured once and again after a resize. */
   function dash() {
-    if (!band) { const a = $('tThr').getBoundingClientRect(), b = $('tBomb').getBoundingClientRect(); if (a.width && b.width) band = [a.right + 4, b.left - 4]; }
+    const tall = upright(), h = 112 * k;
+    if (!band) {
+      const at = id => $(id).getBoundingClientRect(), a = at('tThr'), b = at('tBomb'); if (a.width && b.width) band = tall ? [at('tGear').right + 6, Wd - 10, Math.min(b.top, a.top - 20) - 6 - h] : [a.right + 4, b.left - 4, Ht - h - 10 * k];
+      if (band) $('feed').style.bottom = tall ? Math.round($('feed').offsetParent.getBoundingClientRect().bottom - band[2] + 8) + 'px' : '';
+    }
     const L = band ? band[0] : 0, R = band ? band[1] : Wd, gap = 8 * k; let wi = 190 * k, ww = 170 * k;
     if (wi + gap + ww > R - L) { ww = Math.max(84, R - L - gap - wi); wi = Math.max(96, Math.min(wi, R - L - gap - ww)); }
-    const x = IW.clamp(Wd / 2 - wi - gap / 2, L, Math.max(L, R - wi - gap - ww));
-    return { xi: x, wi, xw: x + wi + gap, ww };
+    const x = IW.clamp(Wd / 2 - (tall ? (wi + gap + ww) / 2 : wi + gap / 2), L, Math.max(L, R - wi - gap - ww));
+    return { xi: x, wi, xw: x + wi + gap, ww, y: band ? band[2] : Ht - h - 10 * k };
   }
   function instruments(P) {
     const touch = IW.touch, D = touch && dash(), w = touch ? D.wi : 190 * k, h = 112 * k, tight = w < 189 * k;
-    const x = touch ? D.xi : 22 * k, y = touch ? Ht - h - 10 * k : Ht - h - 22 * k, x2 = x + w * 100 / 190;
+    const x = touch ? D.xi : 22 * k, y = touch ? D.y : Ht - h - 22 * k, x2 = x + w * 100 / 190;
     panel(x, y, w, h);
     const sp = Math.round(P.speed * 3.6), alt = Math.max(0, Math.round(P.pos.y - Math.max(0, W().landAt(P.pos.x, P.pos.z)))), vs = P.vel.y;
-    txt('SPD', x + 10 * k, y + 18 * k, 12, COL.dim); txt(sp + '', x + 10 * k, y + 48 * k, 30, P.speed < 45 ? COL.warn : COL.ink, 'left', true); txt('km/h', x + 10 * k, y + 62 * k, 11, COL.dim);
-    txt('ALT', x2, y + 18 * k, 12, COL.dim); txt(alt + '', x2, y + 48 * k, 30, alt < 100 && vs < -10 ? COL.warn : COL.ink, 'left', true); txt('m  ' + (vs >= 0 ? '+' : '') + vs.toFixed(0), x2, y + 62 * k, 11, COL.dim);
+    txt(T('SPD'), x + 10 * k, y + 18 * k, 12, COL.dim); txt(sp + '', x + 10 * k, y + 48 * k, 30, P.speed < 45 ? COL.warn : COL.ink, 'left', true); txt('km/h', x + 10 * k, y + 62 * k, 11, COL.dim);
+    txt(T('ALT'), x2, y + 18 * k, 12, COL.dim); txt(alt + '', x2, y + 48 * k, 30, alt < 100 && vs < -10 ? COL.warn : COL.ink, 'left', true); txt('m  ' + (vs >= 0 ? '+' : '') + vs.toFixed(0), x2, y + 62 * k, 11, COL.dim);
     // throttle bar
     const by = y + 74 * k, bw = w - 20 * k; g.fillStyle = 'rgba(228,224,210,.15)'; g.fillRect(x + 10 * k, by, bw, 6 * k); g.fillStyle = COL.brass; g.fillRect(x + 10 * k, by, bw * P.throttle, 6 * k);
-    const gear = P.gear > 0.5 ? 'GEAR ' + (P.gear < 1 ? '…' : 'DN') : 'GEAR UP', flap = 'FLP ' + Math.round(P.flaps * 100);
+    const gear = T(P.gear > 0.5 ? (P.gear < 1 ? 'GEAR …' : 'GEAR DN') : 'GEAR UP'), flap = T('FLP') + ' ' + Math.round(P.flaps * 100);
     if (tight) {   // a squeezed panel has no room for the throttle in figures: the bar above and the slider say it
       txt(gear, x + 10 * k, by + 22 * k, 12, P.gear > 0.5 ? COL.good : COL.dim); txt(flap, x + w - 10 * k, by + 22 * k, 12, P.flaps > 0.05 ? COL.good : COL.dim, 'right');
     } else {
-      txt('THR ' + Math.round(P.throttle * 100) + '%', x + 10 * k, by + 22 * k, 12, COL.dim);
+      txt(T('THR') + ' ' + Math.round(P.throttle * 100) + '%', x + 10 * k, by + 22 * k, 12, COL.dim);
       txt(gear, x + 76 * k, by + 22 * k, 12, P.gear > 0.5 ? COL.good : COL.dim);
       txt(flap, x + 140 * k, by + 22 * k, 12, P.flaps > 0.05 ? COL.good : COL.dim);
     }
@@ -232,24 +243,25 @@
   }
   function weapons(P) {
     const touch = IW.touch, D = touch && dash(), w = touch ? D.ww : 170 * k, h = 96 * k;
-    const x = touch ? D.xw : Wd - w - 22 * k, y = touch ? Ht - 112 * k - 10 * k : Ht - h - 22 * k;
+    const x = touch ? D.xw : Wd - w - 22 * k, y = touch ? D.y : Ht - h - 22 * k;
     panel(x, y, w, h);
-    txt('GUNS', x + 10 * k, y + 20 * k, 12, COL.dim); txt(P.ammo + '', x + w - 10 * k, y + 22 * k, 20, P.ammo < 200 ? COL.warn : COL.ink, 'right', true);
-    txt('BOMBS', x + 10 * k, y + 42 * k, 12, COL.dim); for (let i = 0; i < P.loadout.bombs; i++) { g.fillStyle = i < P.bombs ? COL.ink : 'rgba(228,224,210,.2)'; g.beginPath(); g.ellipse(x + w - 16 * k - i * 16 * k, y + 37 * k, 5 * k, 3.5 * k, 0, 0, 7); g.fill(); }
-    txt('ROCKETS', x + 10 * k, y + 62 * k, 12, COL.dim); txt(P.rockets + '/' + P.loadout.rockets, x + w - 10 * k, y + 63 * k, 15, COL.ink, 'right', true);
+    txt(T('GUNS'), x + 10 * k, y + 20 * k, 12, COL.dim); txt(P.ammo + '', x + w - 10 * k, y + 22 * k, 20, P.ammo < 200 ? COL.warn : COL.ink, 'right', true);
+    txt(T('BOMBS'), x + 10 * k, y + 42 * k, 12, COL.dim); for (let i = 0; i < P.loadout.bombs; i++) { g.fillStyle = i < P.bombs ? COL.ink : 'rgba(228,224,210,.2)'; g.beginPath(); g.ellipse(x + w - 16 * k - i * 16 * k, y + 37 * k, 5 * k, 3.5 * k, 0, 0, 7); g.fill(); }
+    txt(T('ROCKETS'), x + 10 * k, y + 62 * k, 12, COL.dim); txt(P.rockets + '/' + P.loadout.rockets, x + w - 10 * k, y + 63 * k, 15, COL.ink, 'right', true);
     // airframe
     const hp = Math.max(0, P.hp) / IW.TUNING.fighter.hp, bw = w - 20 * k, by = y + 76 * k;
     g.fillStyle = 'rgba(228,224,210,.15)'; g.fillRect(x + 10 * k, by, bw, 7 * k); g.fillStyle = hp > 0.5 ? COL.good : hp > 0.25 ? COL.warn : COL.danger; g.fillRect(x + 10 * k, by, bw * hp, 7 * k);
-    txt('AIRFRAME', x + 10 * k, by + 19 * k, 10, COL.dim);
+    txt(T('AIRFRAME'), x + 10 * k, by + 19 * k, 10, COL.dim);
   }
   function compass(P) {
+    const w8 = document.documentElement.lang === 'es' ? 'O' : 'W';      // west
     const f = P.fwd(), hd = ((Math.atan2(f.x, f.z) / deg) % 360 + 360) % 360;   // 0 = north (+Z), 90 = west (+X) in this world
     const heading = (360 - hd) % 360, cx = Wd / 2, y = 22 * k + (IW.touch ? 0 : 0), w = 300 * k;
-    g.save(); g.beginPath(); g.rect(cx - w / 2, y - 14 * k, w, 34 * k); g.clip();
+    g.save(); g.beginPath(); g.rect(cx - w / 2, y - 14 * k, w, 38 * k); g.clip();
     for (let a = -60; a <= 60; a += 5) {
       const v = Math.round(heading / 5) * 5 + a, dx = (v - heading) * w / 120, x = cx + dx, m = ((v % 360) + 360) % 360;
       g.strokeStyle = COL.dim; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + (m % 15 === 0 ? 9 : 5) * k); g.stroke();
-      if (m % 45 === 0) txt({ 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' }[m], x, y + 22 * k, 13, m % 90 ? COL.dim : COL.ink, 'center', true);
+      if (m % 45 === 0) txt({ 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'S' + w8, 270: w8, 315: 'N' + w8 }[m], x, y + 22 * k, 13, m % 90 ? COL.dim : COL.ink, 'center', true);
       else if (m % 15 === 0) txt(String(m).padStart(3, '0'), x, y + 21 * k, 10, COL.dim, 'center');
     }
     g.restore();
@@ -257,8 +269,13 @@
     txt(String(Math.round(heading) % 360).padStart(3, '0'), cx, y - 2 * k, 13, COL.ink, 'center', true);
   }
   H.heading = function (v) { return ((360 - Math.atan2(v.x, v.z) / deg) % 360 + 360) % 360; };
+  // where the radar is: beside the Pause button on a phone, under it when the phone is upright. low: where it and what hangs under it end
+  function radarAt() {
+    const R = 66 * k; if (!upright()) return { R, cx: Wd - R - 22 * k - (IW.touch ? 50 : 0), cy: R + 62 * k, low: 0 };
+    const cy = $('tPause').getBoundingClientRect().bottom + 6 + R, L = IW.mission.wards; return { R, cx: Wd - R - 14, cy, low: cy + R + (L && L.length ? 34 : 16) * k };
+  }
   function radar(P) {
-    const R = 66 * k, cx = Wd - R - 22 * k - (IW.touch ? 50 : 0), cy = R + 22 * k + 120 * (IW.touch ? 0 : 0) + 40 * k, range = 7000;
+    const { R, cx, cy } = radarAt(), range = 7000;
     g.fillStyle = 'rgba(8,12,16,.45)'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill(); g.strokeStyle = 'rgba(228,224,210,.25)'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.arc(cx, cy, R / 2, 0, 7); g.stroke();
     const f = P.fwd(), yaw = Math.atan2(f.x, f.z);
     const map = p => { const dx = p.x - P.pos.x, dz = p.z - P.pos.z, c = Math.cos(yaw), s = Math.sin(yaw); const lx = dx * c - dz * s, lz = dx * s + dz * c; const d = Math.hypot(lx, lz); const kk = Math.min(1, d / range) * R / Math.max(1, d); return [cx - lx * kk, cy - lz * kk, d > range]; };
@@ -278,12 +295,13 @@
     for (const d of IW.units.decks()) {
       const l = d.toLocal(P.pos), td = d.touchdown(); const dz = td.z - l.z; if (dz < 100 || dz > 4000 || Math.abs(l.x) > 600) continue;
       const want = d.y + 2 + dz * Math.tan(3.5 * deg), err = (l.y - want) / Math.max(10, dz * 0.04), lat = l.x / Math.max(10, dz * 0.04);
-      const cx = Wd / 2 + 150 * k, cy = Ht / 2, s = 48 * k;
+      const s = 48 * k, b = IW.touch && dash();      // on a phone it stands on the panels, at the left, clear of the buttons and the words
+      const cx = b ? (upright() ? 14 + s + 12 * k : (band ? band[0] : 0) + s + 6) : Wd / 2 + 150 * k, cy = b ? b.y - s - 24 * k : Ht / 2;
       g.strokeStyle = 'rgba(228,224,210,.4)'; g.lineWidth = 1; g.strokeRect(cx - s, cy - s, s * 2, s * 2); g.beginPath(); g.moveTo(cx - s, cy); g.lineTo(cx + s, cy); g.moveTo(cx, cy - s); g.lineTo(cx, cy + s); g.stroke();
       const ey = cy + IW.clamp(err, -1, 1) * s, ex = cx - IW.clamp(lat, -1, 1) * s;
       const good = Math.abs(err) < 0.25 && Math.abs(lat) < 0.25;
       g.fillStyle = good ? COL.good : COL.warn; g.beginPath(); g.arc(ex, ey, 5 * k, 0, 7); g.fill();
-      txt(err > 0.3 ? 'HIGH' : err < -0.3 ? 'LOW' : 'ON SLOPE', cx, cy + s + 16 * k, 12, good ? COL.good : COL.warn, 'center', true);
+      txt(T(err > 0.3 ? 'HIGH' : err < -0.3 ? 'LOW' : 'ON SLOPE'), cx, cy + s + 16 * k, 12, good ? COL.good : COL.warn, 'center', true);
       const rel = P.vel.clone().sub(d.vel).length() * 3.6; txt(Math.round(rel) + ' km/h', cx, cy - s - 6 * k, 12, rel > 220 ? COL.warn : COL.ink, 'center');
       break;
     }
@@ -296,14 +314,14 @@
     if (P.alive && P.hp < 30) msgs.push(['DAMAGED', COL.warn]);
     if (P.alive && IW.mission.alert) msgs.push([IW.mission.alert, COL.warn]);      // a mission's own warning (the radar ceiling in the Narrows)
     const y0 = Math.max(Ht * 0.36, clearY + 2 + px(22));   // under the radio line and what hangs below it, on a short screen
-    msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(m, Wd / 2, y0 + i * Math.max(24 * k, px(22) + 3), 22, c, 'center', true); });
+    msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(T(m), Wd / 2, y0 + i * Math.max(24 * k, px(22) + 3), 22, c, 'center', true); });
   }
   let rearmBar = false;
   function prompt(key, text, bar) {
     const e = $('prompt');
     if (!text) { if (!e.hidden) { e.hidden = true; if (IW.touch) keepClear(); } return; }
     const fresh = e.hidden || e._text !== text; e._text = text;
-    e.hidden = false; $('promptKey').hidden = !key; $('promptKey').textContent = key || ''; $('promptTx').textContent = IW.t(text);
+    e.hidden = false; $('promptKey').hidden = !key; $('promptKey').textContent = key || ''; $('promptTx').textContent = T(text);
     if (fresh && IW.touch) keepClear();
     $('promptBar').hidden = bar == null; if (bar != null) $('promptBar').firstChild.style.width = Math.round(bar * 100) + '%';
   }
@@ -316,7 +334,7 @@
     if (P.grounded && P.speed > 20 && P.speed < 40) return prompt(null, 'Keep her straight…');
     if (!P.grounded && P.gear > 0.9 && P.pos.y > 150 && !IW.mission.objs.some(o => o.id === 'land' && o.state === 'active')) return prompt(touch ? '' : 'G', touch ? 'Tap Gear to raise it' : 'Raise the gear');
     const d = P.state === 'fly' && P.canAutoland();
-    if (d && d !== 'enemy' && (P.gear > 0.5 || IW.mission.objs.some(o => o.id === 'land' && o.state === 'active'))) return prompt(touch ? '' : 'L', touch ? 'Hold Land to auto-land on ' + (d.name || 'the deck') : 'Hold to auto-land on ' + (d.name || 'the deck'));
+    if (d && d !== 'enemy' && (P.gear > 0.5 || IW.mission.objs.some(o => o.id === 'land' && o.state === 'active'))) return prompt(touch ? '' : 'L', T(touch ? 'Hold Land to auto-land on {deck}' : 'Hold to auto-land on {deck}', { deck: T(d.name || 'the deck') }));
     prompt(null);
   }
 })();

@@ -7,7 +7,9 @@
   IW.params = new URLSearchParams(location.search);
   IW.test = IW.params.has('test');
   IW.$ = id => document.getElementById(id);
-  IW.t = s => s;                       // English only for now; a later es.js can hook in here
+  // the words on the screen: English, or Spanish from js/es.js when the Back Room is set to it (../lang.js). {name} parts are
+  // filled from vars. Whole sentences the page shows as they are need no call: lang.js turns those over by itself
+  IW.t = (s, vars) => window.BackRoomLang ? BackRoomLang.t(s, vars) : vars ? String(s).replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m) : s;
   IW.touch = matchMedia('(pointer: coarse)').matches && 'ontouchstart' in window;
   IW.err = function (msg) { const e = IW.$('err'); if (!e) return; e.hidden = false; e.textContent += msg + '\n'; };
 
@@ -192,8 +194,8 @@
   IW.applyName = function () {
     document.title = IW.GAME_NAME;
     ['logo', 'loadLogo'].forEach(id => { const e = IW.$(id); if (e) e.textContent = IW.GAME_NAME; });
-    const g = IW.$('gateTx'); if (g) g.textContent = IW.GAME_NAME + ' is a game about air and sea combat in an invented war. It has aircraft shot down, ships sunk, explosions and gunfire.';
-    const p = IW.$('portraitTx'); if (p) p.textContent = 'Turn your phone sideways to fly ' + IW.GAME_NAME + '.';
+    const g = IW.$('gateTx'); if (g) g.textContent = IW.t('{game} is a game about air and sea combat in an invented war. It has aircraft shot down, ships sunk, explosions and gunfire.', { game: IW.GAME_NAME });
+    const p = IW.$('portraitTx'); if (p) p.textContent = IW.t('Turn your phone sideways to fly {game}.', { game: IW.GAME_NAME });
     const t = IW.$('previewTag'); if (t) t.textContent = window.IW_PREVIEW ? 'Preview build' : '';
   };
 })();

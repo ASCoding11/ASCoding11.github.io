@@ -79,7 +79,7 @@
       if (P.gearWant > 0.5 && low) IW.hud.toast('Climb first: the gear stays down near the ground');
       else { P.gearWant = P.gearWant > 0.5 ? 0 : 1; IW.audio.clunk(); IW.hud.toast(P.gearWant ? 'Gear down' : 'Gear up'); }
     }
-    if (I.pressed('flaps')) { P.flapsWant = P.flapsWant > 0.6 ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? 'Flaps ' + Math.round(P.flapsWant * 100) + '%' : 'Flaps up'); }
+    if (I.pressed('flaps')) { P.flapsWant = P.flapsWant > 0.6 ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? IW.t('Flaps {n}%', { n: Math.round(P.flapsWant * 100) }) : 'Flaps up'); }
     let roll = (k('rollR') - k('rollL')) + (k('rollR2') - k('rollL2')), pitch = k('pitchUp') - k('pitchDown'), yaw = k('yawR') - k('yawL');
     const manual = roll !== 0 || pitch !== 0;
     const st = I.stick;
@@ -381,7 +381,7 @@
     P.vel.copy(d.vel); P.pos.addScaledVector(P.vel, dt); P.rpm = IW.damp(P.rpm, 0.2, 2, dt);
     if (P.rearmT > T.rearm) {
       const spot = d.launch(); P.state = 'fly'; P.loadout && P.place({ deck: d, lx: spot.lx, lz: spot.lz });
-      IW.hud.toast('Ready to launch: full throttle (W)'); IW.emit('rearmed', d);
+      IW.hud.toast(IW.touch ? 'Ready to launch: full throttle' : 'Ready to launch: full throttle (W)'); IW.emit('rearmed', d);
     }
   }
 
@@ -520,6 +520,7 @@
     C.pos.copy(want);
     cam.position.copy(want); cam.up.copy(camUp); cam.lookAt(want.clone().addScaledVector(dir, 100));
     const sh = IW.fx.shakeAmt; if (sh > 0) { cam.rotation.x += (Math.random() - 0.5) * 0.012 * sh; cam.rotation.y += (Math.random() - 0.5) * 0.012 * sh; }
+    if (IW.touch && innerHeight > innerWidth) cam.rotateX(-7 * deg);      // a phone held upright: look a little lower, so the aircraft flies above the panels and the controls
     const wantFov = T.cam.fov + T.cam.fovBoost * IW.clamp((P.speed - 100) / 100, 0, 1);
     if (Math.abs(cam.fov - wantFov) > 0.05) { cam.fov = IW.damp(cam.fov, wantFov, 2, dt); cam.updateProjectionMatrix(); }
   };
