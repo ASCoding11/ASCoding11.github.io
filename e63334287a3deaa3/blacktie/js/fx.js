@@ -154,6 +154,19 @@
     pool.g.attributes.iPos.needsUpdate = true; pool.g.attributes.iCol.needsUpdate = true; pool.g.attributes.iSt.needsUpdate = true; pool.g.attributes.iFl.needsUpdate = true;
   }
 
+  // the dark under a car: the road there never sees the sky, sun or shade. The outline of a car with soft edges, blackest
+  // round the four wheels (its quad is a quarter wider and an eighth longer than the car)
+  function underTex() {
+    var w = 64, h = 128, D = new Uint8Array(w * h * 4), i, j;
+    for (j = 0; j < h; j++) for (i = 0; i < w; i++) {
+      var u = Math.abs((i + 0.5) / w * 2 - 1) / 0.8, v = Math.abs((j + 0.5) / h * 2 - 1) / 0.89, d = Math.pow(Math.pow(u, 4) + Math.pow(v, 6), 0.2);
+      var a = 1 - M.smooth(M.clamp((d - 0.62) / 0.56, 0, 1)), wx = (u - 0.84) / 0.3, wz = (v - 0.62) / 0.26, q = Math.max(0, 1 - Math.sqrt(wx * wx + wz * wz));
+      D[(j * w + i) * 4 + 3] = Math.round(255 * Math.min(1, a * 0.86 + q * 0.75));
+    }
+    var t = new T.DataTexture(D, w, h, T.RGBAFormat); t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
+  }
+  var PARKED = { city: 1, van: 1, coach: 1 };
+
   F.init = function () {
     var q = R.q;
     F.add = makePool(Math.round(700 * q.particles), true);
@@ -187,6 +200,8 @@
     var bg = new T.PlaneGeometry(1, 1); bg.rotateX(-Math.PI / 2);
     F.blobMat = new T.MeshBasicMaterial({ map: RP.tex.blob, color: 0x000000, transparent: true, opacity: R.q.shadow ? 0.3 : 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
     F.blobs = new T.InstancedMesh(bg, F.blobMat, 72); F.blobs.count = 0; F.blobs.frustumCulled = false; F.blobs.renderOrder = 1; R.scene.add(F.blobs);
+    F.underMat = new T.MeshBasicMaterial({ map: underTex(), color: 0x000000, transparent: true, opacity: 0.72, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    F.under = new T.InstancedMesh(bg, F.underMat, 40); F.under.count = 0; F.under.frustumCulled = false; F.under.renderOrder = 1; R.scene.add(F.under);
   };
 
   // ------------------------------------------------------------------ building blocks
@@ -305,7 +320,7 @@
   F.inSmoke = function (p) { for (var i = 0; i < F.smokes.length; i++) { var s = F.smokes[i], k = Math.min(1, s.t / 1.5) * (s.t > s.dur - 3 ? (s.dur - s.t) / 3 : 1); if (k > 0.3 && p.distanceTo(s.p) < s.r * k) return true; } return false; };
 
   // ------------------------------------------------------------------ per frame
-  var _e = new T.Matrix4(), _q = new T.Quaternion(), _bq = new T.Quaternion(), _bp = new T.Vector3(), _bsv = new T.Vector3(), _up = new T.Vector3(0, 1, 0);
+  var _eu = new T.Euler(), _e = new T.Matrix4(), _q = new T.Quaternion(), _bq = new T.Quaternion(), _bp = new T.Vector3(), _bsv = new T.Vector3(), _up = new T.Vector3(0, 1, 0);
   var _ly = { head: new T.Vector3(), feet: new T.Vector3(), pelvis: new T.Vector3() };
   F.update = function (dt) {
     relight(); stepPool(F.add, dt); stepPool(F.alpha, dt);
@@ -362,13 +377,21 @@
         _bq.set(0, 0, 0, 1); _bp.set(ep.x, by + 0.03, ep.z); _bsv.set(bsz, 1, bsz);
         _e.compose(_bp, _bq, _bsv); F.blobs.setMatrixAt(nb++, _e);
       }
-      if (!R.q.shadow) for (i = 0; i < VL.length && nb < 72; i++) {
-        var vh = VL[i]; if (!vh.g || !vh.g.visible || (vh.ty && vh.ty.water)) continue;
-        var vx = vh.pos.x - cp.x, vz = vh.pos.z - cp.z; if (vx * vx + vz * vz > 8100) continue;
-        _bq.setFromAxisAngle(_up, vh.yaw || 0); _bp.set(vh.pos.x, vh.pos.y + 0.04, vh.pos.z); _bsv.set((vh.ty ? vh.ty.wid : 1.7) * 1.5, 1, (vh.ty ? vh.ty.len : 4) * 1.35);
-        _e.compose(_bp, _bq, _bsv); F.blobs.setMatrixAt(nb++, _e);
-      }
       F.blobs.count = nb; F.blobs.instanceMatrix.needsUpdate = true;
+      // under cars: the ones that move, and the parked ones close by
+      var nu = 0, PK = RP.Cars.parked(), dx, dz;
+      for (i = 0; i < VL.length && nu < 40; i++) {
+        var vh = VL[i]; if (!vh.g || !vh.g.visible || vh.ty.water || vh.air) continue;
+        dx = vh.pos.x - cp.x; dz = vh.pos.z - cp.z; if (dx * dx + dz * dz > 10000) continue;
+        _eu.set(vh.lie ? vh.lie[0] : vh.pitch || 0, vh.yaw || 0, vh.lie ? vh.lie[1] : vh.roll || 0, 'YXZ'); _bp.set(vh.g.position.x, vh.g.position.y + 0.02, vh.g.position.z);
+        _e.compose(_bp, _bq.setFromEuler(_eu), _bsv.set(vh.ty.wid * 1.25, 1, vh.ty.len * 1.12)); F.under.setMatrixAt(nu++, _e);
+      }
+      for (i = 0; i < PK.length && nu < 40; i++) {
+        var pk = PK[i]; if (!PARKED[pk.type]) continue; dx = pk.x - cp.x; dz = pk.z - cp.z; if (dx * dx + dz * dz > 3600) continue;
+        var sz = RP.Cars.SPEC[pk.type], hw = pk.type === 'coach' ? 1.2 : pk.type === 'van' ? 0.72 : sz.W / 2, hl = pk.type === 'coach' ? 4.6 : pk.type === 'van' ? 1.6 : sz.L / 2;
+        _eu.set(pk.pitch, pk.yaw, pk.roll, 'YXZ'); var off = pk.type === 'van' ? 0.6 : 0; _e.compose(_bp.set(pk.x - Math.sin(pk.yaw) * off, pk.y + 0.02, pk.z - Math.cos(pk.yaw) * off), _bq.setFromEuler(_eu), _bsv.set(hw * 2.5, 1, hl * 2.24)); F.under.setMatrixAt(nu++, _e);
+      }
+      F.under.count = nu; F.under.instanceMatrix.needsUpdate = true;
     }
     // lamp lights at dusk: the nearest lamps to the camera
     if (F.lampLights.length && RP.map && RP.map.lamps && RP.G.night) {

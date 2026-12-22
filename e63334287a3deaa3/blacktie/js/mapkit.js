@@ -110,6 +110,11 @@
       }
       return null;
     };
+    // every stretch of road that comes within m metres of (x, z)
+    L.stretches = function (x, z, m) {
+      var out = [], R = def.roads, i, k; for (i = 0; i < R.length; i++) for (k = 0; k < R[i].segs.length; k++) { var sg = R[i].segs[k], w = R[i].w / 2; if (segD(x, z, sg.a[0], sg.a[1], sg.b[0], sg.b[1]) < w + m) out.push([sg, w]); }
+      return out;
+    };
     // The coarser terrain meshes sample the ground every 4 to 16 m, which would let a cutting's slope spill over the
     // road beside it. cap(x, z, margin) is the height such a vertex must stay under: the level of a road or pad that
     // lies within `margin` of it (Infinity where there is none).

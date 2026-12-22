@@ -241,7 +241,7 @@
     B.setLand({ hf: hf, cap: LAND.cap, bed: LAND.bed, outer: RP.Far.height, x0: RP.Far.x0, x1: RP.Far.x1, z0: RP.Far.z0, colour: landColour, ringX: 1536, ringN: 1408, ringCell: RP.R.qname === 'low' ? 64 : 32 });
     // the cliffs' scanned rock (rocks.js): off the lemon terraces, the towns and the beaches
     var reef = RP.map.reef = [];
-    RP.Rocks.clothe({ bounds: BOUNDS, seed: 4211, road: LAND.onRoad, built: function (x, z) { return K.occAt(x, z) || K.onFloor(x, z, 0.5); }, walk: function (x, z) { return LAND.onRoad(x, z, 6) || K.occAt(x + 4, z) || K.occAt(x - 4, z) || K.occAt(x, z + 4) || K.occAt(x, z - 4); },
+    RP.Rocks.clothe({ bounds: BOUNDS, seed: 4211, road: LAND.onRoad, stretches: LAND.stretches, built: function (x, z) { return K.occAt(x, z) || K.onFloor(x, z, 0.5); }, walk: function (x, z) { return LAND.onRoad(x, z, 6) || K.occAt(x + 4, z) || K.occAt(x - 4, z) || K.occAt(x, z + 4) || K.occAt(x, z - 4); },
       skip: function (x, z, h) { return (terrAt(x, z) > 0.25 && h > 7) || (x > -206 && x < -130 && z > 5 && z < 75) || (Math.abs(x) < 62 && z > 10) || (Math.abs(x - 1420) < 80 && z > 0) || (Math.abs(x - 880) < 19 && z > -56 && h < 6); },
       wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },

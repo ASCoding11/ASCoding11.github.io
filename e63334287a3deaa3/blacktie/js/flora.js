@@ -465,7 +465,7 @@
   };   // (rocks.js adds its own, with the land's material as a fifth entry)
   // metres at which a plant steps down a level, and at last out of sight (divided by its scale)
   var DIST = {
-    low: { tree: [0, 26, 80, 420], bush: [0, 13, 42, 150], ground: [0, 9, 20, 30], pot: [0, 9, 30, 70], patch: [0, 13, 42, 200], face: [0, 10, 40, 560], stone: [0, 6, 24, 220] },
+    low: { tree: [0, 26, 80, 420], bush: [0, 13, 42, 150], ground: [0, 9, 20, 30], pot: [0, 9, 30, 70], patch: [0, 13, 42, 200], face: [0, 18, 42, 260], stone: [0, 6, 24, 220] },
     medium: { tree: [24, 62, 170, 650], bush: [13, 34, 85, 270], ground: [8, 20, 42, 62], pot: [9, 22, 55, 130], patch: [12, 30, 80, 340], face: [11, 32, 95, 900], stone: [8, 24, 70, 480] },
     high: { tree: [38, 110, 270, 900], bush: [22, 58, 140, 400], ground: [13, 32, 68, 100], pot: [14, 36, 90, 190], patch: [20, 50, 130, 480], face: [20, 58, 165, 1500], stone: [13, 38, 110, 700] }
   };

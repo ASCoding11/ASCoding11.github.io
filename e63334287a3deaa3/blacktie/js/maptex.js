@@ -494,7 +494,7 @@
       '    float rw1 = 0.32 + (tNoise(vec2(rz * 0.21, 1.7)) - 0.5) * 1.5 + (tNoise(vec2(rz * 1.3, 9.0)) - 0.5) * 0.3, on1 = smoothstep(0.52, 0.6, tNoise(vec2(rz * 0.045, 5.0)));',
       '    float rs = floor(rz / 8.0), rw2 = (0.2 + 0.6 * tHash(vec2(rs, 2.0))) * 8.0 + (tNoise(vec2(rx * 0.9 + rs * 7.0, 4.0)) - 0.5) * 1.1 + (tNoise(vec2(rx * 4.0, rs)) - 0.5) * 0.18, on2 = step(0.62, tHash(vec2(rs, 6.0)));',
       '    rT = max(rT, max((1.0 - smoothstep(0.014, 0.024 + rf.x, abs(rx - rw1))) * on1 * min(1.0, 0.045 / rf.x), (1.0 - smoothstep(0.012, 0.022 + rf.y, abs(fract(rz / 8.0) * 8.0 - rw2))) * on2 * min(1.0, 0.04 / rf.y)));',
-      '    tC = mix(tC, vec3(0.045, 0.043, 0.042), rT * 0.78); tRough = mix(tRough, 0.55, rT); tNt *= 1.0 - 0.7 * rT;',
+      '    tC = mix(tC, vec3(0.045, 0.043, 0.042), rT * 0.78); tRough = mix(tRough, 0.72, rT); tNt *= 1.0 - 0.7 * rT;',
       //   grit and earth washed in from the sides
       '    float rDu = ra + (rn - 0.5) * 1.1 + (rm - 0.5) * 0.35; rDu = smoothstep(2.9, 3.75, rDu);',
       '    if (rDu > 0.0) { vec4 g = textureGrad(uSA, vec3(vUvm * 1.68, SCAN_scree), tDx * 1.68, tDy * 1.68); vec3 gc = g.rgb * vec3(' + SC.gain('scree', 0.27, 0.235, 0.175).map(f4).join(', ') + '); rDu = clamp((rDu * 1.5 - 0.55 + (g.a - tS.a) * 0.7) * 2.6, 0.0, 1.0) * 0.9; tC = mix(tC, gc, rDu); tRough = mix(tRough, 0.95, rDu); }'

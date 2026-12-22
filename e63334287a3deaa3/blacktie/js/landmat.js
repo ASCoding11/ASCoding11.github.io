@@ -76,7 +76,21 @@
         '  vec3 t = vec3(vWP.xz * k, layer); vec2 a = lDx.xz * k, b = lDy.xz * k;',
         LOW ? '' : '  vec3 n = textureGrad(uSB, t, a, b).xyz; off += vec3(n.x * 2.0 - 1.0, 0.0, n.y * 2.0 - 1.0) * amt; ro += n.z;',
         '  return textureGrad(uSA, t, a, b);',
-        '}'
+        '}',
+        // Low has no relief pictures: there how light a texel is stands in for how proud it is (scans.js), and three looks at a
+        // layer give its relief. On the one side of the world that the surface faces most; deep: metres from dark to light
+        LOW ? [
+          'vec4 lRise(float layer, float k, float deep, inout vec3 off) {',
+          '  vec3 u, v = vec3(0.0, 1.0, 0.0); vec2 p, a, b;',
+          '  if (lBw.x > lBw.y && lBw.x > lBw.z) { p = vWP.zy * k; a = lDx.zy * k; b = lDy.zy * k; u = vec3(0.0, 0.0, 1.0); }',
+          '  else if (lBw.z > lBw.y) { p = vWP.xy * k + 0.37; a = lDx.xy * k; b = lDy.xy * k; u = vec3(1.0, 0.0, 0.0); }',
+          '  else { p = vWP.xz * k + 0.71; a = lDx.xz * k; b = lDy.xz * k; u = vec3(1.0, 0.0, 0.0); v = vec3(0.0, 0.0, 1.0); }',
+          '  float e = max(0.003, 0.7 * (length(a) + length(b))); vec4 c = textureGrad(uSA, vec3(p, layer), a, b);',
+          '  vec2 g = vec2(textureGrad(uSA, vec3(p + vec2(e, 0.0), layer), a, b).a, textureGrad(uSA, vec3(p + vec2(0.0, e), layer), a, b).a) - c.a;',
+          '  g *= deep * k / e; off -= (u * g.x + v * g.y) / max(1.0, length(g) * 1.2);',
+          '  return c;',
+          '}'
+        ].join('\n') : ''
       ].join('\n') + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', [
           'lDx = dFdx(vWP); lDy = dFdy(vWP);',
@@ -151,6 +165,10 @@
           '  { float fr = smoothstep(200.0, 480.0, camD) * 0.85; if (fr > 0.0) { vec3 o2 = vec3(0.0); float ro2 = 0.0; vec4 a2 = lSide(SCAN_cliff, ' + inv('cliff', 0.23) + ', o2, ro2, 1.5, 1.0); a = mix(a, a2, fr); rOff = mix(rOff, o2, fr); rRo = mix(rRo, ro2, fr); } }',
           '  rcol = pow(a.rgb * ' + g('cliff', ONE) + ', vec3(0.72)); rcol = mix(vec3(dot(rcol, vec3(0.33))), rcol, 0.7) * ' + v3(LIME) + '; rH = a.a;',
           '  float side = smoothstep(0.35, 0.8, slp), wz = lBw.x / max(lBw.x + lBw.z, 1e-3); vec2 wA = vWP.xy, wB = vWP.zy + vec2(40.0, 0.0);',   // the two ways a wall can run
+          LOW ? '  if (camD > 30.0 && camD < 320.0) { vec3 o1 = vec3(0.0); lRise(SCAN_cliff, ' + inv('cliff') + ', 2.2, o1); rOff += o1 * smoothstep(30.0, 70.0, camD) * (1.0 - smoothstep(200.0, 320.0, camD)); }' : '',
+          LOW ? '  if (camD < 90.0) { float ck = 1.0 - smoothstep(40.0, 90.0, camD); vec3 o1 = vec3(0.0); vec4 b = lRise(SCAN_crag, ' + inv('crag') + ', 0.5, o1); rOff += o1 * ck;' : '',
+          LOW ? '    vec3 r8 = b.rgb * ' + g('crag', ONE) + '; r8 = mix(vec3(dot(r8, vec3(0.33))), r8, 0.35); rcol *= mix(vec3(1.0), 0.5 + 0.5 * r8, ck); }' : '',
+          LOW ? '  if (camD < 24.0) { float ck = 1.0 - smoothstep(10.0, 24.0, camD); vec3 o1 = vec3(0.0); vec4 b = lRise(SCAN_rock, ' + inv('rock') + ', 0.055, o1); rOff += o1 * ck; rcol *= mix(vec3(1.0), 0.45 + 0.55 * b.rgb * ' + g('rock', ONE) + ', ck); }' : '',
           LOW ? '' : '  if (camD < 260.0) { float ck = 1.0 - smoothstep(140.0, 260.0, camD), rx = 0.0; vec4 b = lSide(SCAN_crag, ' + inv('crag') + ', rOff, rx, 1.25 * ck * (1.0 - 0.6 * nr), 1.0 + 3.0 * nr);',
           LOW ? '' : '    vec3 r8 = b.rgb * ' + g('crag', ONE) + '; r8 = mix(vec3(dot(r8, vec3(0.33))), r8, 0.35); rcol *= mix(vec3(1.0), 0.42 + 0.58 * r8, ck * (1.0 - 0.45 * nr)); rH = mix(rH, b.a, 0.5 * ck); }',
           LOW ? '' : '  if (camD < 40.0) { float ck = 1.0 - smoothstep(18.0, 40.0, camD), rx = 0.0; vec4 b = lSide(SCAN_rock, ' + inv('rock') + ', rOff, rx, 1.3 * ck, 1.0);',
