@@ -167,11 +167,11 @@
      paint goes on under the wear and the dirt above, so a painted gun still rubs bare at its edges and holds oil in its
      recesses. The sights are left alone (no paint over 32 mm above the bore, nor over 13 mm at the muzzle end, where the front post stands): a gold or white post is easier to
      see than a black one, and no look may help you aim. o: tex (the pattern, sRGB, tiling, its alpha how much paint there is), span (metres across one tile), r and m (the paint's
-     roughness and metalness), wear (how much of the bare edges still shows, 0 to 1), bare (their colour), tint and over
+     roughness and metalness), lit (times the paint's own colour, linear: the greens came out bright and yellow under the gun's lights), wear (how much of the bare edges still shows, 0 to 1), bare (their colour), tint and over
      (for a part left unpainted: its own colour, or a stain over wood's, and how much wear all over), env. */
-  const SKIN_FP = GUN_FP + ' uniform sampler2D uCam; uniform float uCamT, uCamR, uCamM, uCamF; uniform vec3 uCamW; float gCam = 0.0;';
+  const SKIN_FP = GUN_FP + ' uniform sampler2D uCam; uniform float uCamT, uCamR, uCamM, uCamF; uniform vec3 uCamW, uCamL; float gCam = 0.0;';
   const SKIN_FM = GUN_FM.replace('  diffuseColor.rgb *= vGC.r;\n', `  vec4 cam = texture2D(uCam, vMapUv * uCamT); gCam = cam.a * (1.0 - smoothstep(0.0, 0.002, vGP.y - (vGP.z < uCamF ? 0.0125 : 0.0315))); cam.rgb *= cam.rgb; diffuseColor.rgb *= uCamW;
-  diffuseColor.rgb = mix(diffuseColor.rgb, cam.rgb * (0.82 + 0.3 * gT) * (0.94 + 0.12 * gB), gCam);
+  diffuseColor.rgb = mix(diffuseColor.rgb, cam.rgb * uCamL * (0.82 + 0.3 * gT) * (0.94 + 0.12 * gB), gCam);
   diffuseColor.rgb *= vGC.r;
 `), SKIN_FN = '\n  roughnessFactor = mix(roughnessFactor, uCamR * (0.85 + 0.3 * gB), gCam); metalnessFactor = mix(metalnessFactor, uCamM, gCam);' + '\n  metalnessFactor = mix(metalnessFactor, uBareM, gWear);' + GUN_FN;
   function skinMat(base, o) {
@@ -180,7 +180,7 @@
       roughness: b.roughness * (o.rough || 1), metalness: 1, vertexColors: false, envMapIntensity: o.env || b.envMapIntensity }); m.name = base;
     MO.patchStd(m, { wet: u.wet, macro: 0, key: 'gunskin', vpars: GUN_VP, vmain: GUN_VM, fpars: SKIN_FP + ' uniform float uBareM;', fmap: SKIN_FM, fnormal: SKIN_FN, fend: GUN_FE,
       uniforms: { uBare: { value: MO.lin(o.bare === undefined ? u.bare : o.bare) }, uBareR: { value: u.bareR }, uBareK: { value: u.bareK * (o.wear === undefined ? 1 : o.wear) }, uGrimeC: { value: MO.lin(u.grime) }, uWearAll: { value: o.over === undefined ? u.all : o.over },
-        uBareM: { value: base === 'gun_wood' || base === 'gun_web' || base === 'gun_leather' ? 0 : 1 }, uCam: { value: o.tex }, uCamF: { value: base === 'gun_wood' ? -9 : -0.4 }, uCamT: { value: 1 / (us * o.span) }, uCamR: { value: o.r === undefined ? 0.7 : o.r }, uCamM: { value: o.m || 0 }, uCamW: { value: o.tint !== undefined && base === 'gun_wood' ? MO.lin(o.tint, o.gain || 1) : new THREE.Color(1, 1, 1) } } });
+        uBareM: { value: base === 'gun_wood' || base === 'gun_web' || base === 'gun_leather' ? 0 : 1 }, uCam: { value: o.tex }, uCamF: { value: base === 'gun_wood' ? -9 : -0.4 }, uCamT: { value: 1 / (us * o.span) }, uCamR: { value: o.r === undefined ? 0.7 : o.r }, uCamM: { value: o.m || 0 }, uCamL: { value: o.lit ? new THREE.Color().fromArray(o.lit) : new THREE.Color(1, 1, 1) }, uCamW: { value: o.tint !== undefined && base === 'gun_wood' ? MO.lin(o.tint, o.gain || 1) : new THREE.Color(1, 1, 1) } } });
     m.userData.gun = true; return m;
   }
 
