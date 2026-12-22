@@ -1,8 +1,8 @@
 // Agent 00X: priced looks, not on sale yet. The game loads this file and draws every one (blacktie/locker.js); `live`
 // below is the one switch (see lockerkit.js). The looks earned by playing are in blacktie/locker.js, never here.
-// Priced like Hitman: World of Assassination; the price rows are in dollars.
+// The price rows are in dollars (which game they follow is in ../PRICING.md).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'blacktie', name: 'Agent 00X', prefix: 'bt', like: 'Hitman: World of Assassination', bench: 'usd',
+  game: 'blacktie', name: 'Agent 00X', prefix: 'bt', bench: 'usd',
   prices: {
     suit: [0.99, 1.49, 1.99, 2.99, 4.99],
     finish: [0.99, 1.49, 1.99, 2.99, 4.99],

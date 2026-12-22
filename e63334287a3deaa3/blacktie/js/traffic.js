@@ -69,6 +69,7 @@
   }
   var _v = new T.Vector3(), _fr = new T.Frustum(), _m = new T.Matrix4();
 
+  TR.visible = visible;
   // ------------------------------------------------------------------ cars in and out
   function spawnAt(s, dir) {
     var lp = lanePoint(s, dir, _p);
@@ -135,7 +136,10 @@
     // abandoned cars far behind are tidied away too
     for (i = TR.left.length - 1; i >= 0; i--) {
       var o = TR.left[i];
-      if (o.driver) continue;
+      if (o.driver) { o.mine = true; o.away = 0; continue; }
+      // one left standing in the road is gone after 10 s out of sight (one you have driven keeps until you are well away)
+      o.away = visible(o.pos.x, o.pos.y, o.pos.z) || o.pos.distanceTo(p.pos) < (o.mine ? 90 : 25) ? 0 : (o.away || 0) + dt;
+      if (o.away > 10) { RP.Vehicles.remove(o); TR.left.splice(i, 1); continue; }
       if (o.pos.distanceTo(p.pos) > 220 && !visible(o.pos.x, o.pos.y, o.pos.z)) { RP.Vehicles.remove(o); TR.left.splice(i, 1); }
     }
     // arrive: ahead of or behind the player along the road, out of sight
