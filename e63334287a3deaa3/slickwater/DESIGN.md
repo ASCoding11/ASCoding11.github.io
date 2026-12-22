@@ -115,9 +115,23 @@ missing, every crime counts as seen.
 
 Heat has levels 0 to 5; this milestone builds 1 and 2 (`TUNING.heat.built`). The search zone is a circle fixed where
 the player was last seen, radius `TUNING.heat.zoneR[level]`; it re-centres whenever a unit sees the player. Heat
-clears after the player has been outside the zone and unseen for `TUNING.heat.lose` seconds. Level 1: patrol cars
-follow and box in. Level 2: they ram. A unit that holds the player near standstill for `bustTime` ends it:
-`SW.game.end('caught')`. Patrol cars spawn out of view, on a road, and never in the camera's sight.
+clears after the player has been outside the zone and unseen for `TUNING.heat.lose` seconds. When nobody has seen them
+for `coldT` seconds the zone closes in by `coldV` m/s to `coldR` m round the last place, so a chase nobody can follow
+ends. Level 1: patrol cars follow and box in. Level 2: they ram. A unit that holds the player near standstill for
+`bustTime` ends it: `SW.game.end('caught')`.
+
+**A chase leaves a way out** (December 2026). Units stop `gapCar` m from a stopped car, back off when nearer, and ram
+only a car doing more than `ramV`; one that has rammed drops back `ramBack` m for `ramRest` seconds. The bar at the
+bottom says "Hemmed in! Go" (on foot "Cornered! Run") while it fills. Rocking to and fro does not empty it: a car
+that is moving but getting nowhere fills it at `turnShare` of the speed, which is time for a three-point turn. Until
+Borrowed Time has been done once, that job sets `SW.heat.easy`: level 1 at most, one car, `easyBust` seconds to be caught.
+A pursuit that goes on eases off after `tireT` seconds (top speed and sight), so it ends one way or the other. On foot
+it takes `bustFoot` seconds to be caught.
+Traffic gives way to a siren (`sirenR` and the rest in `TUNING.trafficAI`): cars ahead of it move to the kerb in either
+direction, one waiting at the lights does not set out across it, and one bumped or blocked beside a chased player
+drives off. No car is taken away for it. `tests/esc.js` measures how often a scripted player gets away.
+
+Patrol cars spawn out of view, on a road, and never in the camera's sight.
 `SW.heat.suppress(true)` stops crimes counting (missions use it for scripted moments).
 
 The heat meter is Slickwater's own: a row of signal-flag chevrons, one for each level that is built, that fill and flash, labelled HEAT. Not stars.
