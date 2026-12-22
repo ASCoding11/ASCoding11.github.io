@@ -169,7 +169,7 @@ body.touch #hpBar{width:130px}
 }
 
 /* ---------- menus ---------- */
-.scr{position:fixed;inset:0;display:grid;place-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(180deg,rgba(31,34,87,.25),rgba(31,34,87,.55))}
+.scr{position:fixed;inset:0;display:grid;place-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(180deg,rgba(24,60,110,.06),rgba(24,60,110,.28))}
 .card{width:min(480px,100%);background:var(--cream);border-radius:20px;box-shadow:0 4px 0 rgba(28,24,56,.18),0 20px 50px rgba(10,6,30,.45);padding:22px}
 .card.wide{width:min(760px,100%)}
 .logo{margin:0 0 2px;font:700 clamp(44px,9vw,68px)/.95 var(--f-d);letter-spacing:.01em;color:var(--ink)}
@@ -382,6 +382,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script>
+<script src="pix.js"></script>
 <script src="sleepers.js"></script>
 <script src="isles.js"></script>
 <script src="gear.js"></script>
@@ -394,16 +395,16 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
  * Bed Battles: an original team bed-defence game on floating sky islands.
  *
  * STYLE BRIEF
- * 1. Mood: breezy, playful, dusky.
- * 2. Palette: PAL below. Background: dusk sky (indigo to peach) over a pink cloud sea. Dominant: grassy islands on
- *    dark rock. Accent: moonstone mint (gems, forge glow, the selected thing). Danger: alarm red (low health, bed
- *    alarms, hurt). Neutrals: cream and ink. Teams pair a colour with a quilt pattern AND an icon shape
- *    (Coral stripes/circle, Lagoon dots/triangle, Marigold checks/square, Iris zigzag/diamond), so they never rely
- *    on hue alone.
- * 3. Shape language: soft-blocky. Bevelled toy cubes, round pajama characters with nightcaps, 12 px UI corners.
- * 4. Lighting: gradient-lit (hemisphere sky light plus a low warm sun that casts shadows on Pretty), corner shading
- *    baked into the blocks, lamplight at the stalls, fog that fades distant islands into the horizon.
- * 5. Realism: polished-stylized.
+ * 1. Mood: breezy, playful, a bright morning above the clouds.
+ * 2. Palette: PAL and TEX below. Background: blue sky over a white cloud sea. Dominant: grassy islands on dirt and grey rock.
+ *    Accent: moonstone mint (gems, the selected thing). Danger: alarm red (low health, bed alarms, hurt). Neutrals: cream
+ *    and ink. Teams pair a colour with a pajama pattern AND an icon shape (Coral stripes/circle, Lagoon dots/triangle,
+ *    Marigold checks/square, Iris zigzag/diamond), so they never rely on hue alone.
+ * 3. Shape language: blocks. Everything in the world is cubes, plain boxes or cut-out pictures, all in pixel art at 16
+ *    pixels to a block (pix.js), clouds and players included; nothing round or smooth. UI: 12 px corners.
+ * 4. Lighting: plain Lambert everywhere. A strong sky light and a soft sun that casts shadows on Pretty, corner shading
+ *    baked into the blocks, pale blue haze far away. No environment maps, no glow sprites.
+ * 5. Realism: pixel-art block game.
  * 6. Type: Fredoka (display, numbers) and Nunito (body).
  * The people are made in sleepers.js, the sky, clouds, plants and furniture in isles.js, the items in gear.js.
  * =================================================================================================================== */
@@ -435,7 +436,7 @@ const PAL = {
   turf: '#9ccf7c', turfHi: '#b9e08f', loam: '#b37e5a', rock: '#7c7699', rockDeep: '#4a4566', crystal: '#8ff3e3',
   plank: '#dba36a', brick: '#cc6a52', basalt: '#4b4563', leaf: '#f2a6c8', leaf2: '#e28bb7', trunk: '#7d5541',
   ink: '#1c1838', cream: '#fff6ea', accent: '#8ff3e3', danger: '#ff3b5c',
-  copper: '#e78a4b', silver: '#dfe3ee', moon: '#8ff3e3', skin: '#ffd9bf', sun: '#ffd6a8', hemiSky: '#cdbbff', hemiGround: '#6a4c6e'
+  copper: '#e78a4b', silver: '#dfe3ee', moon: '#8ff3e3', skin: '#ffd9bf', sun: '#fff0d2', hemiSky: '#e6eefc', hemiGround: '#bfb8b6'
 };
 const TEAMS = [
   { name: 'Coral', col: '#ff6f5e', dark: '#c4473a', pat: 'stripes', icon: 'circle', cx: 56, cz: 16, ox: 0, oz: -1 },
@@ -564,18 +565,17 @@ renderer.autoClear = false;
 // a blurry picture to keep up last time (../autores.js remembers), until Graphics is chosen again
 if (window.AutoRes && AutoRes.scale <= 0.6) store.set('light', 1);
 const HI = !IS_TOUCH && !!S.gfx && !store.get('light', 0);
-const ENV = HI ? MK.env(renderer, { sky: '#7a5fb4', horizon: '#ffc79c', ground: '#c79ac0', k: 0.9, lights: [[-30, 16, -22, 14, '#ffe2b0', 5], [18, 30, 26, 8, '#dfe6ff', 2.5]] }) : null;
 const scene = new THREE.Scene();
 const fpScene = new THREE.Scene();       // the first-person hand, drawn on top
 const camera = new THREE.PerspectiveCamera(74, 1, 0.06, 600);
 const fpCam = new THREE.PerspectiveCamera(60, 1, 0.01, 10);
 scene.fog = new THREE.Fog(new THREE.Color(PAL.fog), 46, 150);
-const hemi = new THREE.HemisphereLight(new THREE.Color(PAL.hemiSky), new THREE.Color(PAL.hemiGround), 0.85);
+const hemi = new THREE.HemisphereLight(new THREE.Color(PAL.hemiSky), new THREE.Color(PAL.hemiGround), 0.87);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(new THREE.Color(PAL.sun), 0.75);
+const sun = new THREE.DirectionalLight(new THREE.Color(PAL.sun), 0.27);
 sun.position.set(-0.6, 0.55, -0.45); scene.add(sun);
-fpScene.add(new THREE.HemisphereLight(new THREE.Color(PAL.hemiSky), new THREE.Color(PAL.hemiGround), 0.95));
-const fpSun = new THREE.DirectionalLight(new THREE.Color(PAL.sun), 0.6); fpSun.position.set(-0.4, 1, 0.6); fpScene.add(fpSun);
+fpScene.add(new THREE.HemisphereLight(new THREE.Color(PAL.hemiSky), new THREE.Color(PAL.hemiGround), 0.88));
+const fpSun = new THREE.DirectionalLight(new THREE.Color(PAL.sun), 0.24); fpSun.position.set(-0.4, 1, 0.6); fpScene.add(fpSun);
 fpScene.add(fpCam);
 
 function resize() {
@@ -601,9 +601,9 @@ function ramp(h) { return [tone(h, -2.6), tone(h, -1.3), h, tone(h, 1), tone(h, 
 const TEX = {
   grass: ['#4f7f2f', '#5e9137', '#6ba33f', '#7bb24a', '#8ec25a'], dirt: ['#5e3f2a', '#6f4b31', '#7f5838', '#8f6541', '#a07450'],
   stone: ['#6a6a6e', '#77777b', '#828286', '#8f8f93', '#9c9ca0'], gem: ['#2f9f93', '#47bfb1', '#6fdccd', '#9aefe2', '#c9fbf3'],
-  plank: ['#6e5233', '#93713f', '#a5804b', '#b38e57', '#c39d63'], brick: ['#7a3a2c', '#934533', '#a6503b', '#b45e47', '#c36f56'], mortar: ['#a8a29a', '#bfb9b0'],
-  basalt: ['#1d1a26', '#25212f', '#2e2939', '#3f3650', '#5a4d73'], leaf: ['#2a4f1f', '#355f25', '#41712c', '#4e8234', '#5e943d'],
-  bark: ['#3e2c1c', '#4f3923', '#5f462b', '#6d5233', '#7c5f3c']
+  plank: ['#7d5a33', '#a37a45', '#b98e56', '#c89d63', '#d6ae76'], brick: ['#7a3a2c', '#934533', '#a6503b', '#b45e47', '#c36f56'], mortar: ['#a8a29a', '#bfb9b0'],
+  basalt: ['#252131', '#302b40', '#3b354e', '#504668', '#75659a'], leaf: ['#335f26', '#3f7230', '#4b8439', '#5a9545', '#6ca753'],
+  bark: ['#4a3521', '#5c4329', '#6d5132', '#7d5f3b', '#8d6e47']
 };
 function paintTiles(PAL, TEAMS) {
   const c = document.createElement('canvas'); c.width = ACOLS * CELL; c.height = AROWS * CELL; const x = c.getContext('2d');
@@ -655,10 +655,21 @@ function paintTiles(PAL, TEAMS) {
   tile(3, g => { mottle(g, P.stone, [1, 4, 6, 4, 1], 0.6); for (let n = 0; n < 4; n++) { const x = Math.floor(R() * PX), y = Math.floor(R() * PX), l = 2 + Math.floor(R() * 3); for (let i = 0; i < l; i++) g[y][W(x + i)] = P.stone[1]; g[W(y - 1)][x] = P.stone[3]; } });
   // 4 moonstone: a gem block, bevelled frame around faceted panels
   tile(4, g => { const r = P.gem; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const qx = xx & 7, qy = y & 7, d = qx + qy; g[y][xx] = (qx === 7 || qy === 7) ? r[1] : d < 4 ? r[4] : d < 7 ? r[3] : d > 11 ? r[1] : r[2]; if (qx === 0 || qy === 0) g[y][xx] = r[3]; if (qx === 1 && qy === 1) g[y][xx] = '#ffffff'; } });
-  // 5-8 felt: soft wool, fine mottle with a faint woven curl, in the team colour
-  TEAMS.forEach((tm, i) => tile(5 + i, g => { const r = [tone(tm.col, -1.1), tone(tm.col, -0.5), tm.col, tone(tm.col, 0.45), tone(tm.col, 0.9)]; mottle(g, r, [1, 3, 6, 3, 1], 0.3); for (let y = 0; y < PX; y += 4) for (let xx = (y >> 2) % 2 * 2; xx < PX; xx += 4) { g[y][xx] = r[1]; g[y][W(xx + 1)] = r[3]; g[W(y + 1)][W(xx + 1)] = r[1]; } }));
-  // 9 planks: four boards with dark seams, staggered butt joints and streaky grain
-  tile(9, g => { const r = P.plank; for (let bd = 0; bd < 4; bd++) { const y0 = bd * 4, cut = [3, 11, 7, 14][bd]; for (let dy = 0; dy < 4; dy++) for (let xx = 0; xx < PX; xx++) { let k = dy === 3 ? 0 : 2 + (R() < 0.25 ? (R() < 0.5 ? -1 : 1) : 0); if (dy === 0 && R() < 0.5) k = 3; g[y0 + dy][xx] = r[k]; } for (let n = 0; n < 2; n++) { const gx = Math.floor(R() * PX), gy = y0 + 1 + Math.floor(R() * 2), l = 3 + Math.floor(R() * 4); for (let i = 0; i < l; i++) g[gy][W(gx + i)] = r[1]; } for (let dy = 0; dy < 3; dy++) g[y0 + dy][cut] = r[0]; } });
+  // 5-8 felt: soft wool in the team colour, nearly flat, with short curls of thread
+  TEAMS.forEach((tm, i) => tile(5 + i, g => {
+    const r = [tone(tm.col, -0.75), tone(tm.col, -0.35), tm.col, tone(tm.col, 0.22)]; mottle(g, r, [0, 2, 9, 2], 0.6);
+    for (let k = 0; k < 11; k++) { const x = (k * 7 + (k >> 2)) % PX, y = (k * 5 + 1) % PX; g[y][x] = g[y][W(x + 1)] = r[3]; g[W(y + 1)][W(x + 1)] = g[W(y + 1)][W(x + 2)] = r[0]; }
+  }));
+  // 9 planks: four long boards with a thin seam, one joint each with two nails, and streaks of grain
+  tile(9, g => {
+    const r = P.plank;
+    for (let bd = 0; bd < 4; bd++) {
+      const y0 = bd * 4, cut = [5, 13, 1, 9][bd], base = bd % 2 ? 2 : 3;
+      for (let dy = 0; dy < 4; dy++) for (let xx = 0; xx < PX; xx++) g[y0 + dy][xx] = dy === 3 ? r[0] : dy === 0 ? r[Math.min(4, base + 1)] : r[base];
+      for (let n = 0; n < 3; n++) { const gx = Math.floor(R() * PX), gy = y0 + 1 + (n & 1), l = 3 + Math.floor(R() * 5); for (let i = 0; i < l; i++) g[gy][W(gx + i)] = r[base - 1]; }
+      for (let dy = 0; dy < 3; dy++) g[y0 + dy][cut] = r[1]; g[y0 + 1][W(cut + 2)] = g[y0 + 1][W(cut - 2)] = r[0];
+    }
+  });
   // 10 bricks: red-brown bricks with grey mortar, each brick mottled
   tile(10, g => { const r = P.brick, m = P.mortar; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const row = y >> 2, dy = y & 3, dx = (xx + (row % 2 ? 4 : 0)) & 7; g[y][xx] = dy === 3 || dx === 7 ? m[R() < 0.7 ? 1 : 0] : (dy === 0 ? r[R() < 0.6 ? 3 : 2] : dy === 2 ? r[R() < 0.6 ? 1 : 2] : r[1 + Math.floor(R() * 3)]); } });
   // 11 basalt: near-black volcanic glass with violet streaks and glints
@@ -698,7 +709,7 @@ function blockSvg(t) {
     `<image href="${top}" width="16" height="16" transform="matrix(0.875 0.4375 -0.875 0.4375 20 5)" style="${im}"/>` +
     `<image href="${side}" width="16" height="16" transform="matrix(0.875 0.4375 0 1 6 12)" style="${im}"/>` +
     `<image href="${side}" width="16" height="16" transform="matrix(0.875 -0.4375 0 1 20 19)" style="${im}"/></g>` +
-    `<path d="M6 12l14 7v16l-14-7z" fill="rgba(40,26,60,.22)"/><path d="M20 19l14-7v16l-14 7z" fill="rgba(40,26,60,.4)"/>` +
+    `<path d="M6 12l14 7v16l-14-7z" fill="rgba(30,20,50,.12)"/><path d="M20 19l14-7v16l-14 7z" fill="rgba(30,20,50,.28)"/>` +
     `<path d="M20 5l14 7v16l-14 7-14-7V12z" fill="none" stroke="#241a38" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 }
 // colours per block (top, side) as linear RGB arrays
@@ -727,9 +738,11 @@ const BPIX = {};
     BPIX[t] = L;
   }
 }
-// sleepers.js makes the players; isles.js the sky, the clouds, the look of the blocks, the plants and the furniture
-const SL = BBSleepers({ THREE, MK, TEAMS, hi: HI, env: ENV });
-const IS = BBIsles({ THREE, MK, PAL, TEAMS, SL, hi: HI, env: ENV, scene, renderer, sun, atlas, GY, B, get, WX, WZ, gemPix: CUR_PIX.gem });
+// pix.js makes boxes in pixel art; with it sleepers.js makes the players, and isles.js the sky, the clouds, the look of the blocks,
+// the plants and the furniture
+const PK = BBPix({ THREE, MK });
+const SL = BBSleepers({ THREE, MK, PK, TEAMS });
+const IS = BBIsles({ THREE, MK, PK, PAL, TEAMS, SL, hi: HI, scene, renderer, sun, atlas, GY, B, get, WX, WZ, gemPix: CUR_PIX.gem });
 
 // ------------------------------------------------------------------ chunk meshing (hidden faces removed, corner shading baked)
 const CS = 16, NCX = Math.ceil(WX / CS), NCZ = Math.ceil(WZ / CS);
@@ -755,7 +768,7 @@ function buildChunk(cx, cz, plants) {
       // solid cells beside the one in front (they shade the corners), and the edges: open (1), a step up (0), or running on flat
       const b0 = solidAt(ox - b[0], oy - b[1], oz - b[2]), b1 = solidAt(ox + b[0], oy + b[1], oz + b[2]), c0 = solidAt(ox - c[0], oy - c[1], oz - c[2]), c1 = solidAt(ox + c[0], oy + c[1], oz + c[2]), seam = kd === 4 ? 0.45 : 0;
       const e0 = b0 ? 0 : solidAt(x - b[0], y - b[1], z - b[2]) ? seam : 1, e1 = b1 ? 0 : solidAt(x + b[0], y + b[1], z + b[2]) ? seam : 1, e2 = c0 ? 0 : solidAt(x - c[0], y - c[1], z - c[2]) ? seam : 1, e3 = c1 ? 0 : solidAt(x + c[0], y + c[1], z + c[2]) ? seam : 1;
-      const jitter = 0.97 + hash2(x * 7 + y, z * 3 - y) * 0.05, side = f.a === 1 ? (s > 0 ? 1 : 0.55) : (f.a === 0 ? 0.86 : 0.78);   // face light: tops brightest, bottoms dim
+      const jitter = 0.97 + hash2(x * 7 + y, z * 3 - y) * 0.05, side = f.a === 1 ? (s > 0 ? 1 : 0.7) : (f.a === 0 ? 0.96 : 0.88);   // face light, on top of the sun's: tops brightest, bottoms dim
       const cs = CORNERS[s];
       for (let k = 0; k < 4; k++) {
         const cb = cs[k][0], cc = cs[k][1], up = s > 0 ? 1 : 0, qx = x + n[0] * up + b[0] * cb + c[0] * cc, qy = y + n[1] * up + b[1] * cb + c[1] * cc, qz = z + n[2] * up + b[2] * cb + c[2] * cc;
@@ -766,7 +779,7 @@ function buildChunk(cx, cz, plants) {
         let shade = LIT[a] * side;
         if (t === B.LEAF) shade = Math.max(shade, 0.62);   // leaves let light through; no near-black undersides
         // island undersides darken with depth (depth cue)
-        if (t === B.ROCK || t === B.LOAM) shade *= clamp(0.55 + (qy - (GY - 14)) / 22, 0.45, 1);
+        if (t === B.ROCK || t === B.LOAM) shade *= clamp(0.72 + (qy - (GY - 14)) / 32, 0.66, 1);
         const g = (cl.glow ? 1.25 : 1) * shade * jitter;
         C.push(g, g, g);
         // side tiles stand upright (v follows world y); tops and bottoms run along x/z
@@ -803,8 +816,6 @@ function rebuildDirty(all) {
   if (n) IS.relight();
 }
 
-const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: new THREE.Color(c) }, o || {}));
-
 // ------------------------------------------------------------------ beds, stalls, forges (decor meshes)
 const decor = new THREE.Group(); scene.add(decor);
 const bedMeshes = [];
@@ -816,23 +827,18 @@ function buildDecor() {
   while (decor.children.length) decor.remove(decor.children[0]);
   IS.clear();
   bedMeshes.length = 0; genViews.length = 0;
-  TEAMS.forEach((t, i) => { const b = IS.bed(i); bedMeshes[i] = b; decor.add(b, IS.stall(i), IS.banner(i)); });
-  const seen = {};
-  GENS.forEach(gn => {
-    const key = gn.x + ',' + gn.z;
-    if (!seen[key]) { seen[key] = 1; decor.add(IS.forge(gn)); }
-    genViews.push({ gn, drops: [], popT: 0, k: GENS.indexOf(gn) * 3 });
-  });
+  TEAMS.forEach((t, i) => { const b = IS.bed(i); bedMeshes[i] = b; decor.add(b); });
+  decor.add(IS.furniture(GENS));
+  GENS.forEach((gn, i) => genViews.push({ gn, drops: [], popT: 0, k: i * 3 }));
   for (const k of ['cu', 'ag', 'mo']) {
     if (dropMesh[k]) dropMesh[k].dispose();
-    const n = GENS.reduce((a, gn) => a + (gn.kind === k ? DROP_SHOW[k] : 0), 0), m = new THREE.InstancedMesh(IS.coins.geo[k], IS.coins.mat[k], Math.max(1, n));
+    const n = GENS.reduce((a, gn) => a + (gn.kind === k ? DROP_SHOW[k] : 0), 0), m = new THREE.InstancedMesh(IS.coins[k], PK.mat, Math.max(1, n));
     m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); dropMesh[k] = m; decor.add(m);
   }
-  IS.lightUp(decor);
 }
 
 // ------------------------------------------------------------------ held items: the models are in gear.js
-const GR = BBGear({ THREE, MK, TEAMS, SL, IS, hi: HI, env: ENV, renderer });
+const GR = BBGear({ MK, PK, TEAMS });
 // a held block: a small cube wearing the real block tiles
 const _cubeGeo = {};
 function cubeGeo(t) {
@@ -847,18 +853,19 @@ function cubeGeo(t) {
   g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('edge', new THREE.Float32BufferAttribute(E, 4)); g.setAttribute('cell', new THREE.Float32BufferAttribute(L, 2)); g.setAttribute('kind', new THREE.Float32BufferAttribute(K, 1));
   return (_cubeGeo[t] = g);
 }
+const STRING = new THREE.BoxGeometry(0.014, 1, 0.014), STRING_MAT = new THREE.MeshBasicMaterial({ color: '#f4ecdf' });   // the bowstring
 function itemMesh(it, tier, team) {
   const g = new THREE.Group();
   if (it === 'blade' || it === 'fist' || it === 'pick' || it === 'axe') {
     const nm = it === 'fist' ? 'blade' : it, tr = tier == null ? (it === 'blade' || it === 'fist' ? 0 : 1) : tier;
-    g.add(new THREE.Mesh(GR.geo(nm, tr), GR.mat(nm)));
+    g.add(new THREE.Mesh(GR.geo(nm, tr), PK.mat));
   } else if (it === 'shears' || it === 'ember' || it === 'seed' || it === 'bun') {
-    g.add(new THREE.Mesh(GR.geo(it), GR.mat(it)));
+    g.add(new THREE.Mesh(GR.geo(it), it === 'ember' ? PK.glow : PK.mat));
   } else if (it === 'bow') {
     // a bow standing upright with the grip at the hand, bowing out to the left (-x); the string runs tip to tip on
     // the right and is two pieces, so drawing pulls it into a V (pull, used by the first-person view)
-    const tipX = 0.24, tipY = 0.3, limb = new THREE.Mesh(GR.geo('bow'), GR.mat('bow')); g.add(limb);
-    const mk = () => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.009, 1, 0.009), lam('#fff6ea')); g.add(m); return m; };
+    const tipX = 0.24, tipY = 0.3, limb = new THREE.Mesh(GR.geo('bow'), PK.mat); g.add(limb);
+    const mk = () => { const m = new THREE.Mesh(STRING, STRING_MAT); g.add(m); return m; };
     const top = mk(), bot = mk(), nock = new THREE.Object3D(); g.add(nock);
     const pull = d => {
       const nx = tipX + d; nock.position.set(nx, 0, 0);
@@ -869,7 +876,7 @@ function itemMesh(it, tier, team) {
     g.rotation.y = Math.PI / 2;   // on an avatar: curve forward, string toward the body
   } else if (it === 'pillow') {
     // a cushion piped in the team colour, held upright
-    const s = new THREE.Mesh(GR.geo('pillow', 0, team), GR.mat('pillow')); s.rotation.z = 0.2; g.add(s);
+    const s = new THREE.Mesh(GR.geo('pillow', 0, team), PK.mat); s.rotation.z = 0.2; g.add(s);
   } else {
     const t = it === 'felt' ? B.FELT + (team || 0) : it === 'plank' ? B.PLANK : it === 'brick' ? B.BRICK : B.BASALT;
     const m = new THREE.Mesh(cubeGeo(t), IS.blockMat);
@@ -890,7 +897,7 @@ function setHeld(av, it, tier, team) {
 window.__BF = { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, ICON_PATH, teamIcon, BED_SVG, CUR_SVG, S,
   WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, MOON_ISLES, GENS, buildWorld,
   renderer, scene, fpScene, camera, fpCam, resize, IS, chunks, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, DROP_SHOW, dropMesh,
-  makeAvatar, setHeld, itemMesh, SL, GR, HI, lam, BCOL, BPIX, blockSvg, tileURL };
+  makeAvatar, setHeld, itemMesh, PK, SL, GR, HI, BCOL, BPIX, blockSvg, tileURL };
 })();
 
 </script>
@@ -902,7 +909,7 @@ const BF = window.__BF; if (!BF) return;
 const { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, teamIcon, BED_SVG, CUR_SVG, S,
   WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, GENS, buildWorld,
   renderer, scene, fpScene, camera, fpCam, resize, IS, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, DROP_SHOW, dropMesh,
-  makeAvatar, setHeld, itemMesh, SL, GR, HI, lam, BCOL, BPIX, blockSvg } = BF;
+  makeAvatar, setHeld, itemMesh, PK, SL, GR, HI, BCOL, BPIX, blockSvg } = BF;
 
 // ------------------------------------------------------------------ rules
 // movement (blocks and seconds): walking, sprinting (R, or double-tap forward; full stick on touch) and sneaking
@@ -1295,7 +1302,7 @@ function throwProj(e, kind, fromNet, o, charge, dir) {
     else if (kind === 'arrow') { if (dir) _v2.copy(dir); v = _v2.clone().multiplyScalar(ARROW_V[0] + (ARROW_V[1] - ARROW_V[0]) * charge); p = _v1.clone().addScaledVector(_v2, 0.5); }
     else { const l = Math.hypot(_v2.x, _v2.z) || 1; v = new THREE.Vector3(_v2.x / l * 9, 0, _v2.z / l * 9); p.y = e.pos.y + 0.3; }
   }
-  const m = new THREE.Mesh(IS[kind], kind === 'ember' ? IS.glow : IS.mat); m.position.copy(p); scene.add(m);
+  const m = new THREE.Mesh(IS[kind], kind === 'ember' ? PK.glow : PK.mat); m.position.copy(p); scene.add(m);
   const pr = { kind, p, v, by: e ? e.id : (o && o.by) || '', team: e ? e.team : (o && o.t) | 0, own: !fromNet, life: 0, m, fy: Math.floor((e ? e.pos.y : p.y) - 0.5), placed: 0, k: o ? clamp(+o.c || 0, 0, 1) : charge || 0 };
   if (kind === 'seed') pr.fy = Math.floor(p.y - 0.3) - 1;
   projs.push(pr);
@@ -2255,7 +2262,7 @@ function playerUpdate(dt) {
   me.atkCd -= dt; placeCd -= dt; holdT -= dt;
   const tg = myTarget();
   hl.visible = false;
-  if (tg.block) { hl.position.set(tg.block.x + 0.5, tg.block.y + 0.5, tg.block.z + 0.5); hl.visible = true; }
+  if (tg.block) { overBlock(hl, tg.block.x, tg.block.y, tg.block.z); hl.visible = true; }
   // hit / break
   // a click swings straight away; holding Hit keeps swinging every HOLD_CD
   const swingNow = () => { if (me.atkCd > 0) return false; if (clickQ > 0) { clickQ--; holdT = HOLD_CD + 0.08; return true; } if (hitHeld && holdT <= 0) { holdT = HOLD_CD; return true; } return false; };
@@ -2346,7 +2353,12 @@ function assistCell() {
 function hasNeighbour(x, y, z) { return get(x + 1, y, z) || get(x - 1, y, z) || get(x, y + 1, z) || get(x, y - 1, z) || get(x, y, z + 1) || get(x, y, z - 1); }
 function hint(t) { if (performance.now() < hintT) return; hintT = performance.now() + 1800; const h = $('hint'); h.textContent = t; h.hidden = false; clearTimeout(h._t); h._t = setTimeout(() => { h.hidden = true; }, 1600); }
 
-// highlight + crack overlay
+// highlight + crack overlay: round one block, or round the whole bed
+function overBlock(m, x, y, z) {
+  const t = get(x, y, z) === B.BED ? bedTeamAt(x, z) : -1;
+  if (t < 0) { m.position.set(x + 0.5, y + 0.5, z + 0.5); m.scale.set(1, 1, 1); return; }
+  const T = TEAMS[t], a = T.bed, b = T.bed2; m.position.set((a[0] + b[0]) / 2 + 0.5, y + 0.36, (a[1] + b[1]) / 2 + 0.5); m.scale.set(a[0] === b[0] ? 1.01 : 2.01, 0.73, a[1] === b[1] ? 1.01 : 2.01);
+}
 const hl = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.004, 1.004, 1.004)), new THREE.LineBasicMaterial({ color: 0x1c1838, transparent: true, opacity: 0.55 }));
 hl.visible = false; scene.add(hl);
 // breaking: ten stages of pixel cracks (16 x 16, like the tiles) that spread from the middle as the block gives way. One
@@ -2381,12 +2393,12 @@ const crack = (function () {
 
 // ------------------------------------------------------------------ first-person hand
 const fpHand = new THREE.Group(); fpCam.add(fpHand);
-const fpMitt = new THREE.Mesh(SL.fist(0, S.name), SL.mats[0]); fpHand.add(fpMitt);   // your own fist and sleeve
+const fpMitt = new THREE.Mesh(SL.fist(0, S.name), PK.mat); fpHand.add(fpMitt);   // your own fist and sleeve
 const fpItem = new THREE.Group(); fpHand.add(fpItem);
 // the arrow on the string while drawing a bow: always points straight ahead
 const fpNock = new THREE.Group(); fpCam.add(fpNock); fpNock.visible = false;
-{ const a = new THREE.Mesh(IS.arrow, IS.mat); a.rotation.y = Math.PI; a.scale.set(0.45, 0.45, 0.55); fpNock.add(a); }
-const fpPull = new THREE.Mesh(SL.fist(0, S.name), SL.mats[0]); fpPull.visible = false; fpPull.scale.setScalar(0.52); fpPull.rotation.set(0.25, -0.5, 0.35); fpScene.add(fpPull);   // the other hand, on the bowstring
+{ const a = new THREE.Mesh(IS.arrow, PK.mat); a.rotation.y = Math.PI; a.scale.set(0.45, 0.45, 0.55); fpNock.add(a); }
+const fpPull = new THREE.Mesh(SL.fist(0, S.name), PK.mat); fpPull.visible = false; fpPull.scale.setScalar(0.4); fpPull.rotation.set(0.25, -0.5, 0.35); fpScene.add(fpPull);   // the other hand, on the bowstring
 const fpBowAt = new THREE.Vector3(0.24, -0.2, -0.72), _fpA = new THREE.Vector3(), _fpB = new THREE.Vector3(), _fpZ = new THREE.Vector3(0, 0, -1);
 let fpKey = '';
 function updFpItem() {
@@ -2395,15 +2407,15 @@ function updFpItem() {
   if (key === fpKey) return; fpKey = key;
   while (fpItem.children.length) fpItem.remove(fpItem.children[0]);
   const m = itemMesh(me.held, tier, me.team); fpItem.add(m);
-  fpMitt.geometry = SL.fist(me.team, me.id === 'me' ? S.name : me.id); fpMitt.material = SL.mats[me.team];
+  fpMitt.geometry = SL.fist(me.team, me.id === 'me' ? S.name : me.id);
   fpItem.position.set(0, 0.02, -0.04); fpItem.rotation.set(-0.5, 0.25, 0.2);
-  if (BLOCK_OF[me.held] !== undefined) { fpItem.rotation.set(0.3, 0.6, 0); fpItem.scale.setScalar(0.4); fpItem.position.set(-0.03, 0.06, -0.05); } else fpItem.scale.setScalar(0.42);
-  fpMitt.rotation.set(me.held === 'bow' ? 0.55 : 0, 0, 0);   // with the bow the forearm comes up from below, so the string stays in view
+  if (BLOCK_OF[me.held] !== undefined) { fpItem.rotation.set(0.12, 0.7, 0); fpItem.scale.setScalar(0.62); fpItem.position.set(-0.05, 0.08, -0.06); } else { fpItem.scale.setScalar(0.5); fpItem.position.y = 0.09; }
+  if (me.held === 'bow') fpMitt.rotation.set(0.1, 0.5, -0.3); else fpMitt.rotation.set(0, 0, 0);   // with the bow the forearm comes in from the side, so the string stays in view
   // tools turn their flat side toward the camera, head leaning in toward the crosshair
-  if (['blade', 'pick', 'axe', 'shears', 'fist'].includes(me.held)) { m.rotation.y = Math.PI / 2 - 0.2; fpItem.rotation.set(-0.3, 0, 0.3); fpItem.scale.setScalar(0.5); }
+  if (['blade', 'pick', 'axe', 'shears', 'fist'].includes(me.held)) { m.rotation.y = Math.PI / 2 - 0.2; fpItem.position.y = 0.02; fpItem.rotation.set(-0.3, 0, 0.3); }
   if (me.held === 'bow') { fpItem.children[0].rotation.y = 0; fpItem.rotation.set(0, -1.05, 0.22);   // turned so the string faces you and draws back toward your eye
     fpItem.position.set(0, 0, 0); fpItem.scale.setScalar(0.6); }
-  if (me.held === 'pillow') { fpItem.rotation.set(-0.15, -0.55, 0.25); fpItem.position.set(-0.04, 0.03, 0); fpItem.scale.setScalar(0.38); }
+  if (me.held === 'pillow') { fpItem.rotation.set(-0.15, -0.55, 0.25); fpItem.position.set(-0.06, 0.09, -0.02); fpItem.scale.setScalar(0.42); }
   fpItem.userData.rx = fpItem.rotation.x;   // the swing tips the item forward from here
 }
 
@@ -2710,37 +2722,31 @@ function drawEnt(e, dt, t) {
   av.visible = e.alive && !e.out && (e !== me || G.third);
   if (!av.visible) return;
   av.position.copy(e.pos); av.rotation.y = e.yaw;
-  { const d = camera.position.distanceToSquared(e.pos), n = u.isNear !== false; if (n !== (d < (n ? 196 : 144))) u.near(u.isNear = !n); }   // plainer shapes from 14 blocks away
   const sp = Math.min(e.spd || 0, 6);
   e.walk += dt * sp * 2.6;
   const w = Math.sin(e.walk), air = e.kind !== 'remote' && e.kind !== 'rbot' && !e.onGround;
-  const wk = sp > 0.3 ? w * 0.55 : 0; if (air) u.legs(0.35, -0.3); else u.legs(-wk, wk);
-  const cr = e.sneak ? 0.2 : 0;   // sneaking: crouched, leaning forward
-  u.body.position.y = 0.62 - cr + Math.abs(Math.cos(e.walk)) * 0.04 * (sp > 0.3) + (air ? 0.03 : 0);
-  u.body.rotation.x = -cr * 1.4;
-  u.head.position.y = u.body.position.y + 0.6 - cr * 0.3;
-  u.head.position.z = -cr * 0.6;
-  u.head.rotation.x = clamp(e.pitch, -0.7, 0.7) * 0.6;
+  const wk = sp > 0.3 ? w * 0.7 : 0, L = u.legs, A = u.arms;
+  L[0].rotation.x = air ? 0.4 : -wk; L[1].rotation.x = air ? -0.35 : wk;
+  const cr = e.sneak ? 1 : 0;   // sneaking: leaning forward from the hips, knees bent
+  L[0].position.y = L[1].position.y = 0.5 - cr * 0.1; L[0].scale.y = L[1].scale.y = 1 - cr * 0.2;
+  u.body.position.y = 0.5 - cr * 0.1 + Math.abs(Math.cos(e.walk)) * 0.04 * (sp > 0.3) + (air ? 0.02 : 0);
+  // hurt: knocked back a little for a moment, tinted red
+  const lean = -cr * 0.45 + (e.flashT > 0 ? Math.min(1, e.flashT * 4) * 0.2 : 0);
+  u.body.rotation.x = lean; u.head.rotation.x = clamp(e.pitch, -0.9, 0.9) * 0.7 - lean;
   e.swingT = Math.max(0, (e.swingT || 0) - dt);
-  // the swing: the hand comes up and forward, then chops down and across the body, which turns into it
-  const f = swingF(e), s1 = Math.sin(Math.sqrt(f) * Math.PI), s2 = Math.sin(f * f * Math.PI), s3 = Math.sin(Math.sqrt(f) * Math.PI * 2);
-  u.mitts[1].position.set(0.4 - s2 * 0.24, 0.66 - cr + s3 * 0.2 + s1 * 0.08, -0.12 - cr * 0.5 - s1 * 0.42);
-  u.mitts[0].position.set(-0.4, 0.66 - cr, -0.12 - cr * 0.5 + w * 0.08 * (sp > 0.3) + s1 * 0.1);
-  u.hand.rotation.x = -1.2 - s1 * 1.1 + s2 * 0.5; u.hand.rotation.z = s2 * 0.6;
+  // the swing: the arm comes up and forward, then chops down and across the body, which turns into it
+  const f = swingF(e), s1 = Math.sin(Math.sqrt(f) * Math.PI), s2 = Math.sin(f * f * Math.PI), aim = e.held === 'bow' && e.drawT > 0 ? 1.45 + e.pitch : 0;
+  A[1].rotation.x = aim || (0.35 - lean + wk * 0.5 + s1 * 1.35 + s2 * 0.2); A[1].rotation.z = 0.04 - s2 * 0.55; A[1].rotation.y = s1 * 0.25;
+  A[0].rotation.x = aim ? aim - 0.1 : -lean - wk * 0.8 - s1 * 0.3; A[0].rotation.z = aim ? 0.5 : -0.05;
   av.rotation.y = e.yaw + s1 * 0.2;   // the whole figure turns into the swing
-  // hurt: knocked back a little for a moment
-  if (e.flashT > 0) u.body.rotation.x += Math.min(1, e.flashT * 4) * 0.2;
   const tier = e.held === 'blade' ? e.blade : e.held === 'pick' ? Math.max(1, e.pickT) : e.held === 'axe' ? Math.max(1, e.axeT) : 0;
-  setHeld(av, e.held, tier, e.team); u.armor(e.armor); u.pose();
-  e.flashT = Math.max(0, (e.flashT || 0) - dt);
-  const fl = e.flashT > 0;
-  if (u.flashOn !== fl) { u.flashOn = fl; u.flashMat = flashMat; av.traverse(o => { if (!o.isMesh || o === u.blob) return; if (fl) { if (o.material !== flashMat) { o.userData.em = o.material; o.material = flashMat; } } else if (o.userData.em) { o.material = o.userData.em; o.userData.em = null; } }); }
+  setHeld(av, e.held, tier, e.team); u.armor(e.armor);
+  e.flashT = Math.max(0, (e.flashT || 0) - dt); if (u.red !== (e.flashT > 0)) u.hurt(u.red = e.flashT > 0);
   // shield shimmer after waking up
   u.body.scale.set(1, 1, 1);
   if (e.shield > gms()) { const s = 1 + Math.sin(t * 20) * 0.04; u.body.scale.multiplyScalar(s); }
   u.blob.visible = groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01) + 1, Math.floor(e.pos.z), 3);
 }
-const flashMat = new THREE.MeshBasicMaterial({ color: 0xff6b78 });   // hurt: a red flash
 let camBob = 0;
 function updCamera(dt, t) {
   if (me && me.alive) {
@@ -2810,7 +2816,7 @@ function frame(t) {
     G.R.act.forEach(tm => {
       const b = bedMeshes[tm]; if (!b.visible) return;
       const f = nearestFoeTeam(tm, b.position, 7); const ring = b.userData.ring;
-      ring.material.opacity = f ? 0.4 + Math.sin(t * 0.012) * 0.35 : 0;
+      ring.visible = !!f; if (f) ring.material.opacity = 0.4 + Math.sin(t * 0.012) * 0.35;
     });
   } else if (G.mode === 'lobby' && !G.solo) netTick(dt);
   for (const e of ents.values()) drawEnt(e, dt, t / 1000);
@@ -2819,7 +2825,7 @@ function frame(t) {
   if (G.mode === 'play' || G.mode === 'over') updCamera(dt, t); else menuCamera(t);
   updDrops(dt, t / 1000);
   // mining crack
-  if (G.mode === 'play' && mine.on && me) { crack.visible = true; crack.position.set(mine.x + 0.5, mine.y + 0.5, mine.z + 0.5); const need = breakTime(me, get(mine.x, mine.y, mine.z), me.held); const k = clamp(mine.p / need, 0, 1), st = Math.min(CRACK_N - 1, k * CRACK_N | 0); if (st !== crack.userData.stage) { crack.userData.stage = st; crack.material.map.offset.x = st / CRACK_N; } const r = $('mineRing'); r.hidden = false; $('mineArc').style.strokeDashoffset = 107 * (1 - k); }
+  if (G.mode === 'play' && mine.on && me) { crack.visible = true; overBlock(crack, mine.x, mine.y, mine.z); const need = breakTime(me, get(mine.x, mine.y, mine.z), me.held); const k = clamp(mine.p / need, 0, 1), st = Math.min(CRACK_N - 1, k * CRACK_N | 0); if (st !== crack.userData.stage) { crack.userData.stage = st; crack.material.map.offset.x = st / CRACK_N; } const r = $('mineRing'); r.hidden = false; $('mineArc').style.strokeDashoffset = 107 * (1 - k); }
   else { crack.visible = false; $('mineRing').hidden = true; }
   if (G.mode !== 'play') hl.visible = false;
   IS.tick(t / 1000, camera);
@@ -2846,13 +2852,13 @@ function frame(t) {
     }
     const bw = fpItem.children[0] && fpItem.children[0].userData.bow;
     if (bw) bw.pull(dr * 0.22);
-    fpMitt.scale.setScalar(bw ? 0.7 : 1);
-    fpHand.scale.setScalar(fpCam.aspect < 1 ? (bw ? 0.72 : 0.8) : 1);
+    fpMitt.scale.setScalar(bw ? 0.58 : 1);
+    fpHand.scale.setScalar(fpCam.aspect < 1 ? (bw ? 0.72 : 0.64) : 1);
     fpPull.visible = fpNock.visible = !!bw && dr > 0.02;
     if (fpNock.visible) {   // the arrow's tail sits on the drawn string and the shaft runs forward through the grip
       fpCam.updateMatrixWorld(true);
       const ap = fpCam.worldToLocal(bw.nock.getWorldPosition(_fpA)), dir = _fpB.copy(fpHand.position).sub(ap).normalize();
-      fpPull.position.copy(ap); fpPull.geometry = fpMitt.geometry; fpPull.material = fpMitt.material;
+      fpPull.position.copy(ap); fpPull.geometry = fpMitt.geometry;
       fpNock.position.copy(ap).addScaledVector(dir, 0.17); fpNock.quaternion.setFromUnitVectors(_fpZ, dir);
     }
     renderer.clearDepth(); renderer.render(fpScene, fpCam);
