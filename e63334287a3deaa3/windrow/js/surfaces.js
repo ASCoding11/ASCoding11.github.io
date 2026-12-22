@@ -78,7 +78,7 @@
       mk = { s: new THREE.Scene(), c: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), q: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)) }; mk.s.add(mk.q);
       mk.m = NAMES.map(function (nm) { return new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: HEAD + PICTURE[nm] + '\nreturn vec3(h,a,t);}\nvoid main(){gl_FragColor=vec4(S(vUv),1.0);}', depthTest: false, depthWrite: false, toneMapped: false }); });
       mk.l = new THREE.ShaderMaterial({ uniforms: { tH: { value: null }, uN: { value: n } }, vertexShader: vs, fragmentShader: LEAN, depthTest: false, depthWrite: false, toneMapped: false });
-      mk.m.concat(mk.l).forEach(function (m) { mk.q.material = m; renderer.compile(mk.s, mk.c); });   // the driver can get on with these while the garden is built
+      [mk.l].concat(mk.m).forEach(function (m) { mk.q.material = m; renderer.compile(mk.s, mk.c); });   // the driver can get on with these while the garden is built
     }
     mk.l.uniforms.uN.value = n; mk.l.uniforms.tH.value = hr.texture; next = 0; U.tS.value = t;
   }
@@ -88,6 +88,16 @@
     mk.q.material = mk.l; rdr.setRenderTarget(rt, k); rdr.render(mk.s, mk.c); rdr.setRenderTarget(old);
   }
   function finish() { while (next < NL) one(); }
+  /* The same, a little at a time while the title is up, so that opening the page does not freeze: call it once a frame
+     until it says false. It draws the pictures whose shaders the graphics driver has finished with, then waits for the
+     shaders of the garden itself. late: stop waiting. */
+  function built(m) { var P = rdr.properties.get(m).currentProgram; return !P || !P.isReady || P.isReady(); }
+  var asked = false;
+  function more(scene, camera, late) {
+    if (!rdr) return false; var t = performance.now();
+    while (next < NL) { if (!late && !(built(mk.l) && built(mk.m[next]))) return true; one(); if (next < NL && performance.now() - t > 6) return true; }
+    if (late) return false; if (!asked) { asked = true; rdr.compile(scene, camera); return true; } var ok = true; scene.traverse(function (o) { if (ok && o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { if (!built(m)) ok = false; }); }); return !ok;
+  }
   function redo() { if (rt) next = 0; finish(); }   // after the browser has lost and given back the graphics card
 
   /* ---------- the material for every solid thing ----------
@@ -307,6 +317,6 @@
     if (dir) U.uSunD.value.copy(dir); if (L.sun && L.sun.color) { U.uSunC.value.copy(lin(L.sun.color)); if (L.sun.intensity != null) U.uSunC.value.multiplyScalar(L.sun.intensity); }
     if (L.sky && L.sky.clouds != null) { var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(L.sky.cloud || 'rgba(255,250,240,.3)'); U.uCl.value.x = L.sky.clouds <= 0 ? 0 : Math.min(1, 0.30 + L.sky.clouds * 0.028); if (m) U.uClC.value.copy(lin('rgb(' + m[1] + ',' + m[2] + ',' + m[3] + ')')); }
   }
-  WR.surf = { LAY: LAY, TILE: TILE, U: U, KINDS: KINDS, init: init, finish: finish, redo: redo, skin: skin, ground: ground, grounds: lay2, gridMap: gridMap, leaves: leaves, leafBase: leafBase, leafFrag: leafFrag, leafTex: leafTex, wire: wire, swap: swap, patch: patch, pane: pane, glass: glass, water: water, sky: sky, look: look,
+  WR.surf = { LAY: LAY, TILE: TILE, U: U, KINDS: KINDS, init: init, finish: finish, more: more, redo: redo, skin: skin, ground: ground, grounds: lay2, gridMap: gridMap, leaves: leaves, leafBase: leafBase, leafFrag: leafFrag, leafTex: leafTex, wire: wire, swap: swap, patch: patch, pane: pane, glass: glass, water: water, sky: sky, look: look,
     bumps: function (on) { U.uHiS.value = on ? 1 : 0; }, tick: function (t) { U.uClk.value = t; } };
 })();

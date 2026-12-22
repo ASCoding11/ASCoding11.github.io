@@ -770,8 +770,9 @@
   hudStatic(); titleText(); showOv(); world.refreshSigns(openView()); captainCheck();
   if (PLAN.onLoad) PLAN.onLoad(ctx);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { world.refreshSigns(openView()); });
-  WR.surf.finish();
-  requestAnimationFrame(frame);
+  // the title is up: draw the surfaces' pictures and let the driver build the garden's shaders, then start drawing
+  var t0 = performance.now();
+  (function wait() { if (WR.surf.more(scene, camera, inGame || performance.now() - t0 > 6000)) requestAnimationFrame(wait); else { last = performance.now(); requestAnimationFrame(frame); } })();
 
   // for the test scripts only (nothing in the game calls these)
   WR.test = { state: function () { return state; }, p: p, start: function () { resume(); }, hold: function (on) { mouseUse = !!on; }, key: function (c, on) { if (on) keys.add(c); else keys.delete(c); },
