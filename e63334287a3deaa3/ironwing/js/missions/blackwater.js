@@ -23,7 +23,7 @@
     medals: [
       { text: 'Sink a destroyer too', ok: (s, M) => M.isDone('dd') },
       { text: 'Bring both wingmen home', ok: s => s.wingLost === 0 },
-      { text: 'Finish in under 14 minutes', ok: s => s.time < 840 }
+      { text: 'Finish in under 9 minutes', ok: s => s.time < 540 }
     ],
     build(M, data) {
       const t = data.time || 0, c = at(t);

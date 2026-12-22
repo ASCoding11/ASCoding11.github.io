@@ -381,6 +381,7 @@
      out in 112 m blocks as the camera nears them; the nearest blocks fill one instanced mesh: one draw call. */
   const STAND = { cell: 14, n: 8, R: [300, 460, 640], cap: [2600, 5200, 9000], top: 1500 }, EMPTY = new Float32Array(0), SNAMES = ['tree0', 'tree1', 'tree2', 'palm0', 'palm1', 'bush0'];
   let stand = null;
+  T.repaint = () => { if (stand) stand.paint(); };
   function standInit(V) {
     if (stand || !IW.R || !IW.R.ok) return;
     const R = IW.R.renderer, CW = W.Q.name === 'low' ? 128 : 256, NV = SNAMES.length;
@@ -391,8 +392,9 @@
       vertexShader: 'uniform vec2 uY; varying vec3 vN, vC; varying float vH; varying vec2 vU; void main(){ vU = uv; vN = normalize(mat3(modelMatrix) * normal); vC = vec3(1.0);\n#ifdef USE_COLOR\n vC = color.rgb;\n#endif\n vec4 wp = modelMatrix * vec4(position, 1.0); vH = (wp.y - uY.x) / uY.y; gl_Position = projectionMatrix * viewMatrix * wp; }',
       // lit mostly by how high up the tree a spot is (soft, hides the models' flat facets), a little by which way it faces; greens pulled toward the ground texture's
       fragmentShader: 'uniform vec3 uC; varying vec3 vN, vC; varying float vH; varying vec2 vU; uniform sampler2D tM, tA; void main(){ vec3 n = normalize(vN), c = uC * vC;\n#ifdef LEAF\n if (texture2D(tA, vU).g < 0.38) discard; c *= texture2D(tM, vU).rgb;\n#endif\n c = mix(vec3(dot(c, vec3(0.3, 0.6, 0.1))), c, 0.72) * 0.62; gl_FragColor = vec4(sqrt(c * (0.5 + 0.34 * clamp(vH, 0.0, 1.0) + 0.16 * (n.y * 0.5 + 0.5)) * (0.94 + 0.06 * n.x)), 1.0); }' });
+    const paint = () => {      // (drawn once; again if the graphics card is reset, world.js)
     const oldT = R.getRenderTarget(), oldC = new THREE.Color(), oldA = R.getClearAlpha(); R.getClearColor(oldC);
-    rt.scissorTest = true;
+    rt.scissorTest = true; sz.length = 0;
     SNAMES.forEach((name, i) => {
       const grp = new THREE.Group(), leaf = new THREE.Color(0.045, 0.1, 0.03); box.makeEmpty();
       for (const v of V) if (v.name === name) {
@@ -412,6 +414,7 @@
       scene.remove(grp); grp.children.forEach(m => m.material.dispose());
     });
     R.setRenderTarget(oldT); R.setClearColor(oldC, oldA);
+    }; paint();
     // the cards: x across (-0.5..0.5), y up (0..1), z which card (0, 1 upright; 2 lying flat, y then runs across it too)
     const g = new THREE.InstancedBufferGeometry(), P = [], UV = [], IX = [];
     for (let c = 0; c < 3; c++) { const o = c * 4; P.push(-0.5, 0, c, 0.5, 0, c, 0.5, 1, c, -0.5, 1, c); UV.push(0, 0, 1, 0, 1, 1, 0, 1); IX.push(o, o + 1, o + 2, o, o + 2, o + 3); }
@@ -461,7 +464,7 @@
     mat.userData.linear = true;
     const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.visible = false; mesh.userData.warm = true; W.scene.add(mesh);
     const order = []; for (let dz = -8; dz <= 8; dz++) for (let dx = -8; dx <= 8; dx++) order.push([dx, dz, Math.hypot(dx, dz)]); order.sort((a, b) => a[2] - b[2]);
-    stand = { mesh, aP, aQ, cache: new Map(), key: '', order, rt };
+    stand = { mesh, aP, aQ, cache: new Map(), key: '', order, rt, paint };
   }
   function standChunk(cx, cz) {
     const n = STAND.n, C = STAND.cell, S = C * n, mx = cx * S + S / 2, mz = cz * S + S / 2; let I = null;
