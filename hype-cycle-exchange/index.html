@@ -2036,7 +2036,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     }
     showLanding();
   });
-  auth.signInAnonymously().catch(() => showNotice("Couldn't sign in. In Firebase, turn on Anonymous sign-in (Security → Authentication → Sign-in method)."));
+  auth.signInAnonymously().catch(e => showNotice(/network-request-failed/.test((e && e.code) || "") ? "Couldn't reach the game server. If you're on a school or work network it may be blocking it; try another network." : "Couldn't sign in. In Firebase, turn on Anonymous sign-in (Security → Authentication → Sign-in method)."));
 })();
 </script>
 <script src="daily.js"></script>

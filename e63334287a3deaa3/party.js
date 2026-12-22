@@ -383,7 +383,7 @@
       await timeout(new Promise(function (r) { var s = auth.onAuthStateChanged(function () { s(); r(); }); }), 25000, NET);
       if (!auth.currentUser) {
         try { await timeout(auth.signInAnonymously(), 25000, NET); }
-        catch (err) { if (err.message === NET) throw err; throw new Error('Sign-in failed: ' + (err.message || err.code)); }
+        catch (err) { if (err.message === NET) throw err; throw new Error(/network-request-failed/.test(err.code || '') ? NET : 'Sign-in failed: ' + (err.message || err.code)); }
       }
       uid = auth.currentUser.uid;
       db = app.database(CFG.databaseURL);

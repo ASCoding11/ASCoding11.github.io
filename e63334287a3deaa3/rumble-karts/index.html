@@ -2684,7 +2684,7 @@ const Net = {
       const c = err && err.code || '';
       throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)
         ? 'Turn on anonymous sign-in: Firebase console → Authentication → Sign-in method → Anonymous → Enable.'
-        : 'Sign-in failed: ' + (err.message || c));
+        : /network-request-failed/.test(c) ? "Couldn't reach the game server. A school or work network may be blocking it; try another network, or race the bots." : 'Sign-in failed: ' + (err.message || c));
     }
     this.uid = firebase.auth().currentUser.uid;
     this.db = (window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());

@@ -1571,7 +1571,7 @@
       take(snap.val() || {}, P.now ? P.now() : Date.now());
       say('');
     } catch (e) {
-      say(e && e.message && e.message !== 'timeout' ? e.message : 'Couldn’t reach the leaderboards. If you’re on a school or work network it may be blocking the game database.', true);
+      say(e && e.message && e.message !== 'timeout' && !/network-request-failed/.test(e.code || e.message) ? e.message : 'Couldn’t reach the leaderboards. If you’re on a school or work network it may be blocking the game database.', true);
     } finally {
       loading = false; $refresh.disabled = false; draw();
     }
