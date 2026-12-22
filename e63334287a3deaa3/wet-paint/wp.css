@@ -253,7 +253,7 @@ body.carded #pin,body.easel #pin{visibility:hidden}
 @keyframes hot{50%{transform:translate(-50%,3px)}}
 #badges{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .badge{position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:3px solid var(--ink);background:var(--brass);color:var(--paper);font:700 28px/1 var(--f-title);opacity:0;transition:opacity .12s;will-change:transform}
-.badge.on{opacity:1}.badge.hot{background:var(--ox)}.badge.off{border-radius:12px}
+.badge.on{opacity:1}.badge.hot{background:var(--ox)}.badge.off{border-radius:12px}.badge.ask{background:var(--paper);color:var(--ink);line-height:.5}
 #toast{position:fixed;left:50%;top:calc(92px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);opacity:0;transition:opacity .2s,transform .2s ease-out;pointer-events:none;width:max-content;max-width:calc(100% - 32px);text-align:center;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:18px;font-weight:700}
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--ox)}
 /* what your hands can do here: a key on a computer, a round button on a phone */
