@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.128', title: 'Spire: new climbers and ten remade hats', kind: 'feature',
+     cover: 'New climbers!', tags: ['Spire'], items: [
+      'Climbers now have real faces and real gear: a harness, a rope and a chalk bag, with a shirt in your color.',
+      'All ten hats are remade, from the jeweled crown to the horned Viking helmet and the spinning propeller cap.',
+      'Trusses are real steel towers you climb bar by bar.',
+      'The sky obby floats over rolling banks of cloud and rocky islands, and the tower stands among new hills and mountains.']},
     {date: '2026-12-21', version: '2.127', title: 'Escapade: new characters with real faces', kind: 'feature',
      cover: 'New characters!', tags: ['Escapade'], items: [
       'The box people are gone. Escapers now have faces that blink, hoodies in your color, and elbows and knees that bend.',

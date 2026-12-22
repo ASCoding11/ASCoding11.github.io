@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Spire: new climbers and ten remade hats": "Spire: nuevos escaladores y diez sombreros rehechos",
+    "New climbers!": "¡Nuevos escaladores!",
+    "Climbers now have real faces and real gear: a harness, a rope and a chalk bag, with a shirt in your color.": "Los escaladores ahora tienen cara y equipo de verdad: arnés, cuerda y bolsa de magnesio, con una camiseta de tu color.",
+    "All ten hats are remade, from the jeweled crown to the horned Viking helmet and the spinning propeller cap.": "Los diez sombreros son nuevos, desde la corona con joyas hasta el casco vikingo con cuernos y la gorra con hélice que gira.",
+    "Trusses are real steel towers you climb bar by bar.": "Las torres de celosía ahora son de acero de verdad, con barras por las que subes.",
+    "The sky obby floats over rolling banks of cloud and rocky islands, and the tower stands among new hills and mountains.": "El obby del cielo flota sobre bancos de nubes e islas de roca, y la torre se alza entre nuevas colinas y montañas.",
+    "Spire": "Spire",
     "Escapade: new characters with real faces": "Escapade: nuevos personajes con cara de verdad",
     "New characters!": "¡Nuevos personajes!",
     "The box people are gone. Escapers now have faces that blink, hoodies in your color, and elbows and knees that bend.": "Adiós a la gente de cajas. Ahora los escapistas tienen caras que parpadean, sudaderas de tu color y codos y rodillas que se doblan.",
