@@ -54,6 +54,9 @@ const PARTS = {
       for (let i = K.counter('takedowns'); i < 24; i++) RP.emit('guardDown', {}, { takedown: true }); R.quietNotAt24 = !has('f62'); RP.emit('guardDown', {}, { takedown: true }); R.quiet = has('f62'); return R;
     });
     Object.keys(e).forEach(k => ok(e[k], 'earning: ' + k));
+    // turning it to Hard at a checkpoint doesn't make an easy run a hard one; Hard from the start stays Hard through a retry
+    const h = await p.evaluate(() => { const t = window.__RP__, go = d => { RP.settings.difficulty = d; t.start('villa'); const P = RP.G.player; P.pos.set(-171, 20.4, 8); t.step(4); RP.settings.difficulty = 'hard'; t.start('villa', RP.Run.cp); return RP.Locker.eased(); }; return [go('normal'), go('hard'), RP.Run.cp]; });
+    ok(h[0] === true && h[1] === false && h[2] === 1, 'Hard counts only from the start', h);
     ok(await p.evaluate(() => { const K = RP.Locker.kit, L = window.BackRoomLang, miss = []; Object.keys(K.items).forEach(s => K.items[s].forEach(i => { if (!i.name || !i.desc || !i.rarity) miss.push(i.name); })); return miss.length ? miss : true; }) === true, 'every look has a name, a rarity and a description');
   },
   async looks(b) {

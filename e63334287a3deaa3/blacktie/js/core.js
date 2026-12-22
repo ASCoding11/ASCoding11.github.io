@@ -122,7 +122,7 @@
   RP.save = { v: 1, done: {} };
   try {
     var g = JSON.parse(localStorage.getItem(GKEY) || 'null');
-    if (g && g.v === 1) RP.save = g;
+    if (g && g.v === 1) { if (!g.done || typeof g.done !== 'object' || Array.isArray(g.done)) g.done = {}; RP.save = g; }
   } catch (e) {}
   RP.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(RP.save)); } catch (e) {} };
 
