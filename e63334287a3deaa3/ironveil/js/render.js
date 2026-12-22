@@ -53,7 +53,7 @@
   const LENS = `
     float lensCov(vec2 q, vec4 n, float k){ vec2 e = abs(q) / vec2(0.5 * uBl.w, 0.5); float s = pow(pow(e.x, 6.0) + pow(e.y, 6.0), 1.0 / 6.0);      // the frame: 1 on it, more in the corners, 0 in the middle
       return s * 1.1 + (n.r - 0.5) * 0.9 - mix(1.5, 0.6, k); }                                                 // > 0: smeared over
-    float lensMid(vec2 q){ return 1.1 * (1.0 - smoothstep(0.55, 0.88, length(q / vec2(0.5 * uBl.w, 0.5)))); }
+    float lensMid(vec2 q){ return 1.6 * (1.0 - smoothstep(0.55, 0.88, length(q / vec2(0.5 * uBl.w, 0.5)))); }
     vec3 lens(vec3 t, vec2 uv){
       float A = uBl.w, k = uBl.x, wet = uBl.y; vec2 q = vec2((uv.x - 0.5) * A, uv.y - 0.5);               // centred, in screen heights
       float spl = 0.0;

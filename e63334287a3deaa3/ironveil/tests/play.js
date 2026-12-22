@@ -135,6 +135,7 @@ function installBot([route, SK]) {
       if (dp < bd && MO.phys.los(ex, ey, ez, e.x, e.y + (e.duck > 0.5 ? 0.75 : 1.25), e.z)) { bd = dp; tgt = e; } }
     // the gun is empty and nothing is left for it: the other gun, as a person would; both empty, on with the route, which passes the ammunition
     if (W.ammo === 0 && W.reserve === 0 && !W.busy && !W.reloading) { B.dryT = (B.dryT || 0) - dt; if (B.dryT <= 0 && W.other) { B.dryT = 4; B.dryN = (B.dryN || 0) + 1; I.swapP = true; } if (B.dryN > 1) tgt = null; } else if (W.ammo > 0) { B.dryN = 0; B.dryT = 0; }
+    if (B.goT > 0) { B.goT -= dt; tgt = null; } else if (tgt && tgt === B.tgt && B.seenT > 14) { B.goT = 5; tgt = null; }      // fourteen seconds at the same man and he is still up: leave him and get on with the mission for five, as a person would
     if (tgt !== B.tgt) { B.tgt = tgt; B.seenT = 0; }
     if (tgt) { B.seenT += dt; const dx = tgt.x - ex, dy = tgt.y + (tgt.duck > 0.5 ? 0.7 : 1.2) - ey, dz = tgt.z - ez, hd = Math.hypot(dx, dz), wy = Math.atan2(-dx, -dz), wp = Math.atan2(dy, hd), turn = SK.turn * dt;
       if (P.hp < SK.retreat) B.hurtT = 3.5;      // badly hurt: back away until the health returns (a person would get behind something)
@@ -226,15 +227,20 @@ function sight(pts) {
     MO.enemies.clear(); out.push(n > 8 ? Math.round(s / n) : 0); }
   return out;
 }
-/* runs in the page: hurt down to `hp` by three rifle rounds, how much of the picture the lens covers, all of it and the middle (per cent) */
-function lensCover(hp) {
+/* runs in the page: hurt down to `hp` by three hits from anywhere, one of them hard, how much of the picture the lens covers, all
+   of it and the middle (per cent): `runs` times with other splashes, the worst of each. The first drawing is thrown away: it
+   still has the gun's last shadow in it, which would count as a difference */
+function lensCover([hp, runs]) {
   const P = MO.player, u = MO.R.mFinal.uniforms, gl = MO.R.renderer.domElement, c = document.createElement('canvas'), W = c.width = gl.width >> 1, H = c.height = gl.height >> 1, g = c.getContext('2d', { willReadFrequently: true });
   const grab = () => { MO.R.render(MO.time, 0); g.drawImage(gl, 0, 0, W, H); return g.getImageData(0, 0, W, H).data; }; MO.enemies.clear(); MO.squad.clear(); MO.R.hideWeapon = false;
-  P.reset({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); P.god = false; __mo.step(2);
-  for (const q of [[3, 5], [-4, 2], [1, -6]]) { const h = P.hp - (100 - hp) / 3; P.hp = 100; P.damage((100 - hp) / 3, P.pos.x + q[0], P.pos.z + q[1]); P.hp = h; __mo.step(12); P.hp = h; } __mo.step(4); P.god = true;
-  const A = grab(), k0 = u.uBl.value.x, sp = u.uSp.value.map((q) => q.w); u.uBl.value.x = 0; u.uSp.value.forEach((q) => { q.w = 0; }); const B = grab(); u.uBl.value.x = k0; u.uSp.value.forEach((q, i) => { q.w = sp[i]; });
-  let n = 0, mid = 0, M = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y * W + x) * 4, on = Math.abs(A[k] - B[k]) + Math.abs(A[k + 1] - B[k + 1]) + Math.abs(A[k + 2] - B[k + 2]) > 14, dx = (x / W - 0.5) / 0.3, dy = (y / H - 0.5) / 0.3; if (on) n++; if (dx * dx + dy * dy < 1) { M++; if (on) mid++; } }
-  return { all: Math.round(n / (W * H) * 100), mid: +(mid / M * 100).toFixed(1) };
+  const worst = { all: 0, mid: 0 };
+  for (let r = 0; r < runs; r++) { P.reset({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); P.god = false; __mo.step(2);
+    const cut = [0.15, 0.2, 0.65].sort(() => Math.random() - 0.5); let h = 100;
+    for (const f of cut) { const a = Math.random() * 6.283, n = (100 - hp) * f; h -= n; P.hp = 100; P.damage(n, P.pos.x + Math.sin(a) * 6, P.pos.z + Math.cos(a) * 6); P.hp = h; __mo.step(12); P.hp = h; } __mo.step(4); P.god = true;
+    grab(); const A = grab(), k0 = u.uBl.value.x, sp = u.uSp.value.map((q) => q.w); u.uBl.value.x = 0; u.uSp.value.forEach((q) => { q.w = 0; }); const B = grab(); u.uBl.value.x = k0; u.uSp.value.forEach((q, i) => { q.w = sp[i]; });
+    let n = 0, mid = 0, M = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y * W + x) * 4, on = Math.abs(A[k] - B[k]) + Math.abs(A[k + 1] - B[k + 1]) + Math.abs(A[k + 2] - B[k + 2]) > 14, dx = (x / W - 0.5) / 0.3, dy = (y / H - 0.5) / 0.3; if (on) n++; if (dx * dx + dy * dy < 1) { M++; if (on) mid++; } }
+    worst.all = Math.max(worst.all, Math.round(n / (W * H) * 100)); worst.mid = Math.max(worst.mid, +(mid / M * 100).toFixed(1)); }
+  return worst;
 }
 /* runs in the page: the shooting numbers */
 function numbers() {
@@ -328,8 +334,8 @@ async function soundRun(DUR) {
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | ')); await ctx.close(); });
 
   if (sightOnly || (!only && !numbersOnly && !menusOnly && !soundOnly && !filmsOnly)) await guard(async () => { console.log('what you can see on Low'); const { page, ctx, errs } = await open('battery');
-    for (const [name, w, h] of [['a laptop', 960, 540], ['a phone held upright', 390, 844]]) { await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(500); const l = await page.evaluate(lensCover, 30);
-      (l.mid <= 1 && l.all <= 20 ? pass : fail)('at 30 health the blood on the lens covers ' + l.all + '% of the picture and ' + l.mid + '% of its middle, on ' + name + ' (at most 20 and 1)'); }
+    for (const [name, w, h] of [['a laptop', 960, 540], ['a phone held upright', 390, 844], ['a phone held sideways', 844, 390]]) { await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(500); const l = await page.evaluate(lensCover, [30, 10]);
+      (l.mid <= 1 && l.all <= 20 ? pass : fail)('at 30 health the blood on the lens covers, at worst of ten, ' + l.all + '% of the picture and ' + l.mid + '% of its middle, on ' + name + ' (at most 20 and 1)'); }
     await page.setViewportSize({ width: 360, height: 384 }); await page.waitForTimeout(500);
     const d = await page.evaluate(sight, ROUTES.battery.filter((w) => typeof w[0] === 'number')), s = d.slice().sort((a, b) => a - b);
     (d.length >= 4 && s[(s.length - 1) >> 1] >= 40 && s[0] >= 28 ? pass : fail)('a man 30 m away in the dark differs from what is behind him by ' + d.join(', ') + ' of 255 (the middle one at least 40, none under 28)');
