@@ -139,7 +139,7 @@
   const script = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(BLOCKED)); document.head.appendChild(s); });
   const cleanName = (s) => { s = String(s || '').replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 14); try { if (window.NameFilter && NameFilter.clean) s = NameFilter.clean(s); } catch (e) {} return s; };
   const Net = MP.net = {
-    ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(), sentAt: 0, off: false, pub: false, looseT: 0,
+    ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(), sentAt: 0, fullAt: 0, off: false, pub: false, looseT: 0,
     now() { return Date.now() + this.offset; },
     async init() {
       if (this.ready) return;
@@ -158,7 +158,7 @@
     async count(code) { let n = 0; (await timeout(this.db.ref('rooms/' + PREFIX + '-' + code + '/players').once('value'), 10000, BLOCKED)).forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) n++; }); return n; },
     /* your whole entry, and its removal if you drop: at the start, and again whenever the room has lost it (a line down for longer than the relay waits) */
     full() { const o = { n: me.name, j: this.j, tm: me.tm, sz: size, mp: MAP, ts: Math.round(this.now()) }; if (myLook()) o.ck = this.ck = myLook(); if (MP.state === 'match' && round) { o.rid = round.id; o.k = me.k; o.d = me.d; if (document.hidden) o.aw = 1; } return o; },
-    put() { if (!this.refs || this.gone) return Promise.resolve(); this.sentAt = performance.now(); const p = this.refs.me.set(this.full()); this.refs.me.onDisconnect().remove(); return p; },
+    put() { if (!this.refs || this.gone) return Promise.resolve(); this.sentAt = this.fullAt = performance.now(); const p = this.refs.me.set(this.full()); this.refs.me.onDisconnect().remove(); return p; },
     back() { if (!this.refs) return; this.looseT = performance.now() + 10000; this.evs = this.evs.filter((e) => e.k === 'k'); this.put().catch(() => {}); if (MP.state === 'match') send(true); },
     /* the clock again, once the page has stopped loading (the first reading is taken while it is busiest, and was up to 0.4 s out): the server's own time written and read back, the quickest of four */
     async clock() { let best = null; for (let i = 0; i < 4 && this.refs; i++) { const r = this.refs.me.child('t'), t0 = Date.now(); try { await r.set({ '.sv': 'timestamp' }); const t1 = Date.now(), v = (await r.once('value')).val(); if (typeof v === 'number' && (!best || t1 - t0 < best[0])) best = [t1 - t0, v - (t0 + t1) / 2]; } catch (e) { return; } }
@@ -175,7 +175,9 @@
       this.room = room; this.code = code; this.pub = !!pub; this.gone = false; this.looseT = performance.now() + 10000; round = null; this.others.clear(); this.j = res && res.j ? res.j : Math.round(this.now()); me.tm = res && res.j ? (res.tm ? 1 : 0) : tm[1] < tm[0] ? 1 : 0;
       this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: MAP === 'hamlet' ? ref.child('round') : ref.child('round').child(MAP) };      // (a match on another map stands one step further in: a page opened before there were two maps sees no match there, and waits in the room instead of walking the wrong map)
       await timeout(this.put(), 10000, BLOCKED);
-      const up = (s) => { if (s.key !== this.uid) onNode(s.key, s.val()); };
+      // (your own entry without its time of joining: the relay has opened the room again, empty, and there is only what you have sent since. Nobody
+      // can place you by that, and the relay doesn't say it happened, so put the whole entry back)
+      const up = (s) => { if (s.key !== this.uid) return onNode(s.key, s.val()); const v = s.val(); if (this.refs && !this.gone && v && !v.j && performance.now() - this.fullAt > 1000) this.back(); };
       this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
       this.refs.players.on('child_removed', (s) => { if (s.key !== this.uid) onGone(s.key); else this.back(); });
       this.refs.round.on('value', (s) => onRound(s.val()));
