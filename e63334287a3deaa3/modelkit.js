@@ -355,8 +355,8 @@
    *   h       height in metres (1.8)
    *   detail  0 phones, 1 normal, 2 close up
    *   build   { shoulder, chest, waist, hip, arm, leg, neck, head, hand, foot }: multipliers, 1 = athletic adult
-   *   skin    colour;  hair { style, color }: buzz, fade, short, side, afro, flat, long, bun, pony, locs, bald
-   *   face    { eyes, brow, beard: 0..1, lips, band: colour of a headband }
+   *   skin    colour;  hair { style, color }: buzz, fade, short, side, afro, flat, long, bun, pony, locs, bald, cap (swimming)
+   *   face    { eyes, brow (tilt), brows (colour), beard: 0..1, lips, band: colour of a headband }
    *   top     { kind: 'tank' | 'tee' | 'long', c, trim, cuff, sleeve, tuck }
    *   bottom { kind: 'shorts' | 'pants' | 'tights', c, trim, len, flare, belt }
    *   socks   { c, h: 0..1 up the shin }     shoes { c, sole, trim, high }     gloves  colour     bands  [left, right] wrist colours
@@ -403,6 +403,7 @@
     afro: (d) => (d[1] > hairline(d) ? 0.4 : -0.05),
     flat: (d) => (d[1] > hairline(d) ? 0.05 + 0.32 * smooth(0.45, 0.62, d[1]) * (1.3 - 0.45 * d[1]) : -0.05),
     long: (d) => (d[1] > (d[2] > 0.15 ? hairline(d) : -1.1) ? 0.13 + 0.05 * smooth(0, 1, d[1]) : -0.05),
+    cap: (d) => (d[1] > lerp(-0.34, 0.40, smooth(-0.7, 0.55, d[2])) ? 0.045 : -0.05), // a swimming cap
     locs: (d) => (d[1] > hairline(d) ? 0.10 + 0.05 * Math.sin(Math.atan2(d[2], d[0]) * 14) : -0.05)
   };
   HAIR.bun = HAIR.pony = (d) => (d[1] > hairline(d) ? 0.07 : -0.05);
@@ -426,14 +427,14 @@
       put(MK.paint(MK.at(MK.ball(0.0042 * k, 0.0046 * k, 0.0026 * k, det ? 8 : 5), s * 0.0158 * k, 0.0045 * k, 0.0452 * k, 0, s * 0.2, 0), face.eyes || '#2b1c12', { r: 0.15 }));
       if (det) {
         put(MK.paint(MK.at(MK.ball(0.0094 * k, 0.0017 * k, 0.0046 * k, 8), s * 0.0162 * k, 0.0098 * k, 0.0422 * k, 0, s * 0.24, s * 0.05), lash, { r: 0.6 }));
-        put(MK.paint(MK.at(MK.box(0.0160 * k, 0.0036 * k, 0.005 * k, 0.0015 * k), s * 0.0165 * k, 0.0192 * k, 0.0442 * k, -0.12, s * 0.3, s * (face.brow == null ? 0.11 : face.brow)), hc === '#bald' ? lash : MK.mix(hc, lash, 0.35), { r: 0.8 }));
+        put(MK.paint(MK.at(MK.box(0.0160 * k, 0.0036 * k, 0.005 * k, 0.0015 * k), s * 0.0165 * k, 0.0192 * k, 0.0442 * k, -0.12, s * 0.3, s * (face.brow == null ? 0.11 : face.brow)), face.brows || (hc === '#bald' ? lash : MK.mix(hc, lash, 0.35)), { r: 0.8 }));
       }
       put(MK.paint(MK.at(MK.ball(0.0048 * k, 0.0128 * k, 0.0082 * k, det ? 8 : 6), s * 0.0392 * k, -0.002 * k, -0.004 * k, 0.12, s * 0.35, 0), skin, { r: 0.6 }));
     }
     const st = hr.style || 'short', fn = HAIR[st];
     if (fn && st !== 'bald') {
       put(MK.paint(MK.blob(nu, nv + 2, (d) => { const p = headPoint(d, k), h = 1 + fn(d); if (st === 'afro' && h > 1) { const q = (0.060 + 0.0016 * Math.sin(d[0] * 19) * Math.sin(d[1] * 17 + d[2] * 21)) * k; return [d[0] * q, 0.017 * k + d[1] * q * 0.95, d[2] * q - 0.006 * k]; } let y = p[1] * h; if (st === 'long' && d[2] < 0.25 && d[1] < 0) y *= 1 + 0.75 * smooth(0, -0.7, d[1]); if (st === 'flat') y = Math.min(y, 0.083 * k); const keep = st === 'long' && d[1] < 0; return [(keep ? d[0] * 0.0395 * k : p[0]) * h, y, (keep ? Math.min(p[2], d[2] * 0.049 * k * 0.95) : p[2]) * h]; }),
-        (x, y, z, nx, ny) => MK.mix(hc, '#000000', 0.25 - 0.25 * clamp(ny, 0, 1)), { r: st === 'long' || st === 'side' ? 0.5 : 0.92 }));
+        (x, y, z, nx, ny) => MK.mix(hc, '#000000', 0.25 - 0.25 * clamp(ny, 0, 1)), { r: st === 'cap' ? 0.34 : st === 'long' || st === 'side' ? 0.5 : 0.92 }));
       if (st === 'bun') put(MK.paint(MK.at(MK.ball(0.02 * k, 0.018 * k, 0.02 * k, 10), 0, 0.045 * k, -0.045 * k), hc, { r: 0.7 }));
       if (st === 'pony') put(MK.paint(MK.tube([[0, 0.034 * k, -0.045 * k], [0, 0.03 * k, -0.075 * k], [0, -0.01 * k, -0.082 * k], [0, -0.06 * k, -0.072 * k]], [0.008 * k, 0.015 * k, 0.013 * k, 0.004 * k], 8), hc, { r: 0.6 }));
       if (st === 'locs') for (let i = 0; i < [6, 10, 16][det]; i++) { const a = PI * 0.92 + (i / ([6, 10, 16][det] - 1)) * PI * 1.16, c = Math.cos(a), q = Math.sin(a); put(MK.paint(MK.tube([[c * 0.036 * k, 0.03 * k, q * 0.046 * k], [c * 0.047 * k, 0, q * 0.056 * k], [c * 0.046 * k, -0.045 * k, q * 0.058 * k], [c * 0.043 * k, -0.075 * k - (i % 3) * 0.006 * k, q * 0.054 * k]], [0.006 * k, 0.0064 * k, 0.006 * k, 0.0035 * k], 5, { sub: 2 }), hc, { r: 0.85 })); }
