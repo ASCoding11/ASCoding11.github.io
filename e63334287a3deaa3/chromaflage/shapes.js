@@ -1,5 +1,6 @@
 /*
  * Chromaflage's furniture and fittings: the shapes the nine maps are drawn with (index.html loads this before its own script).
+ * Props vs Hunters (../odd-one-out/) loads this file too and builds its own objects from the same pieces, so check both games after a change.
  *
  *   const S = window.CFShapes(THREE);   S.hi = true on High graphics, false on Fast and phones (the same shapes in fewer triangles)
  *
