@@ -90,11 +90,10 @@
 
     // ---------------- drivers (no. 1 to 30; 0 is the usual helmeted driver) ----------------
     const DRIVERS = [
-      { name: 'Classic driver', parts: () => parts((F, P) => {
-        F(ball, C.skin, [0, .52, .05], [.34, .34, .34]);
-        F(box, C.visor, [0, .66, .46], [.72, .22, .2]);
-        P(helmet, [0, .75, 0], [1, 1.05, 1.08]);
-      }) },
+      { name: 'Classic driver', parts: () => {                                                      // the usual helmeted driver (../carkit.js), moved to sit on y = 0
+        const K = window.MK.kart({ trim: '#2e2942', driver: 'only', detail: 0 }), one = g => [{ g, p: [0, -1.16, .42], s: [1, 1, 1] }];
+        return { fixed: one(K.trim), painted: one(K.paint) };
+      } },
       { name: 'Sir Honksalot', taunt: 'HONK!', anim: 'flap', fx: ['#ffffff', '#e8e5f3'], parts: () => parts((F, P) => {
         const W = 0xfbfbff, ST = 0xc9cbd8;
         F(ball, W, [0, .3, -.03], [.32, .33, .36]);                                 // goose body
@@ -573,29 +572,10 @@
     const chassis = F => F(box, C.trim, [0, .55, 0], [2.2, .28, 3.3]);
     const stick = (F, y, z, tilt, c) => { F(cyl8, c || C.steel, [0, y - .18, z + .12], [.05, .45, .05], [-.6, 0, 0]); F(wheelRing, C.trim, [0, y, z], [1, 1, 1], [-(tilt || .9), 0, 0]); };
     const KARTS = [
-      { name: 'Classic kart', seat: { y: 1.2, z: -.4, s: 1 }, parts: () => parts((F, P) => {
-        const tube = cyl8, round = new THREE.CylinderGeometry(1, 1, 1, 14);
-        F(box, C.trim, [0, .55, 0], [2.3, .32, 3.5]);
-        F(box, C.trim, [0, .58, 1.92], [2.5, .3, .4]);
-        F(box, C.trim, [0, 1.45, -1.0], [1.25, .85, .3]);
-        for (const sd of [-1, 1]) {
-          F(box, C.trim, [.8 * sd, 1.35, -1.6], [.18, .7, .18]);
-          F(tube, C.steel, [.45 * sd, .84, -1.62], [.13, .7, .13], [H, 0, 0]);
-          F(box, C.tail, [.72 * sd, 1.06, -1.36], [.42, .16, .06]);
-          F(tube, C.lamp, [.56 * sd, .96, 1.95], [.16, .08, .16], [H, 0, 0]);
-          P(box, [1.14 * sd, .9, .04], [.34, .38, 1.02]);
-          P(box, [1.32 * sd, 1.62, -1.65], [.07, .46, .8]);
-        }
-        F(box, C.engine, [0, 1.42, -1.38], [.8, .3, .42]);
-        F(tube, C.steel, [0, 1.62, -1.38], [.16, .14, .16]);
-        F(wheelRing, C.trim, [0, 1.45, .45], null, [-.9, 0, 0]);
-        F(round, C.white, [0, 1.135, 1.3], [.4, .02, .4]);
-        F(box, C.white, [0, 1.826, -1.65], [.5, .02, .7]);
-        P(box, [0, .98, -.25], [2.0, .6, 2.2]);
-        P(box, [0, .88, 1.3], [1.7, .5, 1.3]);
-        P(box, [0, 1.75, -1.65], [2.6, .14, .7]);
-        round.dispose();
-      }) },
+      { name: 'Classic kart', seat: { y: 1.16, z: -.42, s: 1 }, parts: () => {                    // the usual kart with nobody in it (../carkit.js)
+        const K = window.MK.kart({ trim: '#2e2942', driver: false, detail: 0 }), one = g => [{ g, p: [0, 0, 0], s: [1, 1, 1] }];
+        return { fixed: one(K.trim), painted: one(K.paint) };
+      } },
       { name: 'Bathtub', seat: { y: 1.28, z: -.35, s: 1 }, parts: () => parts((F, P) => {
         chassis(F);
         P(box, [0, 1.0, -.1], [1.9, .8, 2.7]);                                              // the tub, painted outside
@@ -1298,7 +1278,7 @@
     TS.add(new THREE.HemisphereLight(0xffffff, 0x9a94b8, .85));
     const sunL = new THREE.DirectionalLight(0xffffff, .7); sunL.position.set(5, 9, 7); TS.add(sunL);
     const cam = new THREE.PerspectiveCamera(26, 4 / 3, .1, 200);
-    const vcMat = new THREE.MeshLambertMaterial({ vertexColors: true }), paint = new THREE.MeshPhongMaterial({ color: 0xff4d6d, specular: 0x55555f, shininess: 42 });
+    const vcMat = new THREE.MeshLambertMaterial({ vertexColors: true }), paint = new THREE.MeshPhongMaterial({ color: 0xff4d6d, specular: 0x55555f, shininess: 42, vertexColors: true });
     const basic = new THREE.MeshBasicMaterial({ color: 0xffffff });
     let rt = null, buf = null, work = null;
     function snap(root, out, camPos, look, fov) {
@@ -1328,7 +1308,7 @@
         const D = A.driverGeo(c[0]), S = A.seatOf(c[1], c[0]); drv = new THREE.Group(); drv.position.set(0, S.y, S.z); drv.scale.setScalar(S.s); body.add(drv);
         for (const [geo, mat] of [[D.fixed, vcMat], [D.painted, paint]]) drv.add(new THREE.Mesh(geo, mat));
       }
-      if (parts !== 'driver') { const wg = A.wheelGeo(c[2]); for (const [x, z, f] of WPOS) { const w = new THREE.Mesh(wg, vcMat); w.position.set(x, .52, z); if (!f) w.scale.set(1.1, 1.08, 1.08); g.add(w); } }
+      if (parts !== 'driver') { const wg = A.wheelGeo(c[2]); for (const [x, z, f] of WPOS) { const w = new THREE.Mesh(wg, vcMat); w.position.set(x, .52, z); if (!f) w.scale.set(1.12, 1.08, 1.08); if (x < 0) w.rotation.y = Math.PI; g.add(w); } }
       return { g, body, drv };
     }
     function thumb(slot, n, out) {
