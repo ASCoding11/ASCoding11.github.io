@@ -157,6 +157,8 @@
     for (let i = 0, j = 0; i < raw.length; i += 4, j += 3) { data[j] = hf(raw[i]); data[j + 1] = hf(raw[i + 1]); data[j + 2] = hf(raw[i + 2]); }
     R.renderer.setRenderTarget(null);
   }
+  // the graphics card was reset and the baked pictures went with it: bake this mood's again
+  S.rebake = function () { bake(W.mood); S.env(); };
   // the baked sky's colour in a direction (unit vector), bilinear; out: a THREE.Color
   S.at = function (d, out) {
     out = out || new THREE.Color(); if (!data) return out.setRGB(0.3, 0.4, 0.6);

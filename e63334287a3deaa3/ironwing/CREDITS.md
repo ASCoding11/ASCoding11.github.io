@@ -4,7 +4,8 @@ WWII: Ironwing uses no downloaded art, models, textures or sounds. Every aircraf
 modelled for this game in Blender by the scripts in `tools/vehicles/` and ships as `assets/*.glb`; the sky, clouds,
 sea, islands, weather and effects are worked out in code and on the graphics card (`js/sky.js`, `js/clouds.js`,
 `js/ocean.js`, `js/terrain.js`, `js/weather.js`, `js/render.js`, `js/fx.js`), and every sound is synthesised with
-Web Audio (`js/audio.js`). The story, briefings, radio lines and film captions are written for this game.
+Web Audio (`js/audio.js`), the music too: both tunes were written for this game (`js/music.js`). The story, briefings,
+radio lines and film captions are written for this game.
 
 ## Code
 

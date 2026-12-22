@@ -4,6 +4,7 @@
 //   GT_MODULES=/path/to/node_modules node pack.mjs out.glb in1.glb in2.glb ...   (inputs merged into one scene)
 // needs: npm i @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer sharp
 import path from 'path';
+import { split } from './split.mjs';
 const M = process.env.GT_MODULES || path.resolve('node_modules');
 const imp = (p) => import(path.join(M, p));
 const { NodeIO, PropertyType } = await imp('@gltf-transform/core/dist/index.js');
@@ -42,7 +43,7 @@ function mapped() {
 // materials are told apart only by name (the game swaps them by name), so dedup must not merge them
 await doc.transform(unpartition(), dedup({ propertyTypes: [PropertyType.ACCESSOR, PropertyType.MESH, PropertyType.TEXTURE] }), mapped, prune({ keepLeaves: true, keepExtras: true, keepAttributes: true }), shrink,
   meshopt({ encoder: MeshoptEncoder, level: 'high' }));
-await io.write(dst, doc);
+await io.write(dst, doc); const apart = split(dst);
 let tris = 0; for (const m of doc.getRoot().listMeshes()) for (const p of m.listPrimitives()) { const i = p.getIndices(); tris += (i ? i.getCount() : p.getAttribute('POSITION').getCount()) / 3; }
 for (const t of doc.getRoot().listTextures()) console.log('texture', t.getName() || t.getURI(), t.getMimeType(), t.getSize().join('x'), (t.getImage().byteLength / 1024).toFixed(0) + ' KB');
-console.log(dst, Math.round((await import('fs')).statSync(dst).size / 1024) + ' KB', Math.round(tris) + ' triangles');
+console.log(dst, Math.round((await import('fs')).statSync(dst).size / 1024) + ' KB', Math.round(tris) + ' triangles, ' + Math.round(apart / 1024) + ' KB of maps beside it');
