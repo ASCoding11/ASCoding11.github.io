@@ -57,7 +57,7 @@ const clean = (e) => e.filter((t) => !/fonts|ERR_|404|GPU stall/.test(t));
     return { g0: g0, g1: g1, gBack: gBack, lBack: lBack, gFar: gFar, l0: l0, l1: SW.stream.loaded, maxLoaded: maxLoaded, cap: cap, holes: holes, maxPending: maxPending, frames: frames, stats: SW.stream.stats };
   });
   check(trip.g1 === trip.g0 && trip.l1 === trip.l0, 'round trip: geometry count returns to where it was', { before: trip.g0, far: trip.gFar, after: trip.g1, loaded: trip.l1 });
-  check(trip.gBack === trip.lBack + 2 && trip.g0 === trip.l0 + 2, 'geometries alive = chunks loaded + the backdrop + the sky dome', { geometries: trip.gBack, loaded: trip.lBack });
+  check(trip.gBack === trip.lBack + 3 && trip.g0 === trip.l0 + 3, 'geometries alive = chunks loaded + the backdrop + the sky dome + the traffic light lenses', { geometries: trip.gBack, loaded: trip.lBack });
   check(trip.maxLoaded <= trip.cap, 'never more chunks than the keep range allows', { max: trip.maxLoaded, cap: trip.cap });
   check(trip.holes === 0, 'driving at 36 m/s never outruns the stream', { holes: trip.holes, maxPending: trip.maxPending, frames: trip.frames });
   const st = trip.stats;

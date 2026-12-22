@@ -6,11 +6,12 @@
      prime(x, z)   build everything within TUNING.stream.load of the point at once (start, respawn, teleport)
 
    How it draws. Every chunk is ONE merged, vertex-coloured mesh on SW.R.vc: ground, markings, curbs, buildings,
-   lamps, trees and benches. Under and around the chunks sits ONE always-drawn backdrop mesh: the far ground (the
+   lamps, traffic lights, trees and benches. Under and around the chunks sits ONE always-drawn backdrop mesh: the far ground (the
    same colours as the near ground, 12 cm lower), every building of the city as a plain box a little smaller than
    the real one (so it hides inside the detailed building once that is built), the sea, the quay, the piers, the
    moored ships and the beach. So a chunk that is not built yet is a simpler city in the haze, never a hole.
-   Draw calls from this file: one per chunk in view plus the backdrop, plus the chunks inside the sun's shadow box.
+   Draw calls from this file: one per chunk in view plus the backdrop, one for the lit traffic light lenses, plus the
+   chunks inside the sun's shadow box.
 
    Flat gameplay. The ground is flat at y = 0 for every system, so sidewalks and lots are drawn only 4 cm up and
    the "raised curb" is a 15 cm lip along the carriageway edge: it looks like a curb and nothing has to climb it.
@@ -319,7 +320,17 @@
     mix(K.steel, K.ink, 0.4); box(-0.8, 0, -0.2, -0.7, 0.4, 0.2, NOTOP); box(0.7, 0, -0.2, 0.8, 0.4, 0.2, NOTOP);
     xf0();
   }
-  function props(ch) { for (let k = 0; k < ch.props.length; k++) { const p = ch.props[k]; if (p.type === 'lamp') lamp(p, ch); else if (p.type === 'tree') tree(p, ch); else if (p.type === 'bench') bench(p, ch); } }
+  /* A traffic light: a pole on the far corner, an arm over the lane, and a head that faces the cars coming to it. The
+     three lenses here are dark; the lit one is an instance drawn by signals() below. */
+  const SIG = { arm: 3.1, y: 5.35, gap: 0.5, r: 0.2 };      // m: pole to the middle of the lane, height of the middle lens, lens spacing, lens radius
+  function signal(p, ch) {
+    xf(p.x - ch.x, 0, p.z - ch.z, SW.yawTo(-p.dx, -p.dz), 1);                  // local +Z faces the driver, so the lane is toward local -X
+    mix(K.steel, K.ink, 0.55); box(-0.14, 0, -0.14, 0.14, 0.9, 0.14, NOTOP); box(-0.08, 0.9, -0.08, 0.08, 6.1, 0.08, NOTOP); box(-SIG.arm - 0.3, 5.98, -0.06, 0.08, 6.1, 0.06, 0);
+    col(K.ink); box(-SIG.arm - 0.33, SIG.y - 0.82, -0.16, -SIG.arm + 0.33, SIG.y + 0.82, 0.12, 0);
+    for (let k = -1; k <= 1; k++) { mix(K.ink, K.steel, 0.3); const y = SIG.y + k * SIG.gap; Q(-SIG.arm - 0.2, y - 0.2, 0.13, -SIG.arm + 0.2, y - 0.2, 0.13, -SIG.arm + 0.2, y + 0.2, 0.13, -SIG.arm - 0.2, y + 0.2, 0.13, 0, 0, 1); }
+    xf0();
+  }
+  function props(ch) { for (let k = 0; k < ch.props.length; k++) { const p = ch.props[k]; if (p.type === 'lamp') lamp(p, ch); else if (p.type === 'tree') tree(p, ch); else if (p.type === 'bench') bench(p, ch); else if (p.type === 'signal') signal(p, ch); } }
 
   // ---- buildings (chunk coordinates)
   const ACC = ['awning', 'accent', 'carE', 'patrolBand'];
@@ -686,8 +697,36 @@
     for (let j = Math.max(0, cj - TS.load); j <= Math.min(N, cj + TS.load); j++) for (let i = Math.max(0, ci - TS.load); i <= Math.min(N, ci + TS.load); i++) buildNow(i + j * NN);
     S.pending = 0;
   };
+  // ---- the lit lens of every traffic light near the target: one InstancedMesh, written again only when a light changes
+  const LENS = { mesh: null, max: 4 * (2 * TS.load + 1) * (2 * TS.load + 1), key: -1, at: -9, n: -1, m: new THREE.Matrix4(), q: new THREE.Quaternion(), p: new THREE.Vector3(), s: new THREE.Vector3(1, 1, 1), up: new THREE.Vector3(0, 1, 0), col: null };
+  function lensInit() {
+    LENS.mesh = new THREE.InstancedMesh(new THREE.CircleGeometry(SIG.r, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }), LENS.max);
+    LENS.col = { red: SW.lin(SW.PAL.danger), amber: SW.lin(SW.PAL.sun), green: SW.lin(SW.PAL.ok) };
+    LENS.mesh.setColorAt(0, LENS.col.red); LENS.mesh.count = 0; LENS.mesh.frustumCulled = false; LENS.mesh.name = 'sw-signals'; SW.R.scene.add(LENS.mesh);
+  }
+  function signals(ci, cj) {
+    if (!LENS.mesh || (Math.abs(SW.time - LENS.at) < 0.1 && LENS.n === S.loaded)) return; LENS.at = SW.time; LENS.n = S.loaded;
+    let n = 0, key = ci * 31 + cj * 977 + 7;
+    for (let pass = 0; pass < 2; pass++) {                                  // first see whether anything changed, then write
+      if (pass) { if (key === LENS.key) return; LENS.key = key; }
+      n = 0;
+      for (let j = Math.max(1, cj - TS.load); j <= Math.min(N - 1, cj + TS.load); j++) for (let i = Math.max(1, ci - TS.load); i <= Math.min(N - 1, ci + TS.load); i++) {
+        if (!meshes[i + j * NN]) continue;                                   // its poles are not drawn yet
+        const ps = C.chunks[i + j * NN].props;
+        for (let k = 0; k < ps.length; k++) {
+          const p = ps[k]; if (p.type !== 'signal') continue;
+          const st = C.light(C.edge(i - p.dx + (j - p.dz) * NN, i + j * NN), SW.time), y = st === 'red' ? 1 : st === 'amber' ? 0 : -1;
+          if (!pass) { key = (key * 33 + y + 2 + k * 5 + i * 7 + j * 11) | 0; continue; }
+          LENS.q.setFromAxisAngle(LENS.up, SW.yawTo(-p.dx, -p.dz)); LENS.p.set(p.x + p.dz * SIG.arm - p.dx * 0.15, SIG.y + y * SIG.gap, p.z - p.dx * SIG.arm - p.dz * 0.15);
+          LENS.m.compose(LENS.p, LENS.q, LENS.s); LENS.mesh.setMatrixAt(n, LENS.m); LENS.mesh.setColorAt(n, LENS.col[st]); n++;
+        }
+      }
+    }
+    LENS.mesh.count = n; LENS.mesh.instanceMatrix.needsUpdate = true; LENS.mesh.instanceColor.needsUpdate = true;
+  }
   function frame() {
     const p = target(), ci = ci_(p.x), cj = ci_(p.z);
+    signals(ci, cj);
     if (wantPrime) { wantPrime = false; S.prime(p.x, p.z); return; }
     if (ci !== lastI || cj !== lastJ) { lastI = ci; lastJ = cj; rescan(ci, cj); }
     if (!S.pending && job < 0) return;
@@ -705,7 +744,7 @@
   }
   function init() {
     palette(); TRUNK[0] = K.skinC[0] * 0.6 + K.roof[0] * 0.4; TRUNK[1] = K.skinC[1] * 0.6 + K.roof[1] * 0.4; TRUNK[2] = K.skinC[2] * 0.6 + K.roof[2] * 0.4;
-    LOW = SW.low; far = backdrop(); wantPrime = true;
+    LOW = SW.low; far = backdrop(); lensInit(); wantPrime = true;
   }
   SW.on('game:start', () => { wantPrime = true; });
   SW.on('respawn', () => { wantPrime = true; });
