@@ -23,6 +23,9 @@
       'done'. It uses no cover, so its deaths say little about a person's; they do show a checkpoint that kills you
       on arrival (a loop) or a place nobody can get past (stuck). When it stalls it prints what it saw: the game's state,
       its health and ammunition, the soldier it was looking at, whether there was a path, the nearest soldiers.
+      It sees a man who is firing at 60 m, whoever he is firing at, and others only as far as its skill says; behind a
+      scope its hand shakes as many times less as the scope magnifies. (Before 22 December 2026 neither was so, and the
+      weaker player lost Marcel in The Clocktower every time, because it could not see the men shooting at him.)
       The walk also fails if soldiers gave up trying to walk somewhere more than three times (MO.enemies.gaveUp):
       that is what a wall the path grid does not know about looks like from inside.
    Once: how soldiers fall (eight kills on open ground: each body at rest within 6 s, never under the ground or
@@ -130,7 +133,7 @@ function installBot([route, SK]) {
   I.poll = (dt) => { poll(dt); if (!P.alive || MO.mission.state !== 'play') { I.fire = false; return; }
     const w = B.route[B.i]; I.mx = 0; I.my = 0; I.fire = false; I.aim = false; I.use = false; I.sprint = false;
     let tgt = null, bd = 99; const ex = P.pos.x, ey = P.pos.y + P.eye, ez = P.pos.z;      // the nearest soldier it can see
-    for (const e of MO.enemies.list) { if (!e.alive) continue; const d = Math.hypot(e.x - ex, e.z - ez); if (d > (e.state === 'combat' && e.aim > 0.5 ? SK.seeHot : SK.see)) continue;
+    for (const e of MO.enemies.list) { if (!e.alive) continue; const d = Math.hypot(e.x - ex, e.z - ez); if (d > ((e.state === 'combat' || (e.focus && e.focus.live)) && e.aim > 0.5 ? SK.seeHot : SK.see)) continue;      // (a man firing, at you or at someone else, shows further off)
       const dp = d - (e.focus && e.focus.live ? 40 : 0);      // (a man hunting someone else first: he is about to kill him)
       if (dp < bd && MO.phys.los(ex, ey, ez, e.x, e.y + (e.duck > 0.5 ? 0.75 : 1.25), e.z)) { bd = dp; tgt = e; } }
     // the gun is empty and nothing is left for it: the other gun, as a person would; both empty, on with the route, which passes the ammunition
@@ -140,11 +143,12 @@ function installBot([route, SK]) {
     if (tgt) { B.seenT += dt; const dx = tgt.x - ex, dy = tgt.y + (tgt.duck > 0.5 ? 0.7 : 1.2) - ey, dz = tgt.z - ez, hd = Math.hypot(dx, dz), wy = Math.atan2(-dx, -dz), wp = Math.atan2(dy, hd), turn = SK.turn * dt;
       if (P.hp < SK.retreat) B.hurtT = 3.5;      // badly hurt: back away until the health returns (a person would get behind something)
       if (B.hurtT > 0 && P.hp < 80) { B.hurtT -= dt; I.crouch = false; I.my = -1; P.yaw += MO.clamp(MO.angDiff(P.yaw, wy), -turn, turn); return; }
-      if (B.seenT > SK.react) { P.yaw += MO.clamp(MO.angDiff(P.yaw, wy), -turn, turn) + (Math.random() - 0.5) * SK.wob; P.pitch += MO.clamp(wp - P.pitch, -turn, turn) + (Math.random() - 0.5) * SK.wob;
+      const hand = W.scope && W.scopeK > 0.85 ? 1 / W.scope : 1;      // behind the scope the same shake of the hand turns the view W.scope times less, and what counts as on the target is as much smaller
+      if (B.seenT > SK.react) { P.yaw += MO.clamp(MO.angDiff(P.yaw, wy), -turn, turn) + (Math.random() - 0.5) * SK.wob * hand; P.pitch += MO.clamp(wp - P.pitch, -turn, turn) + (Math.random() - 0.5) * SK.wob * hand;
         I.aim = hd > 14; I.crouch = P.pos.y < 9;      // (not up a tower: kneeling behind a sill hides what is below)
         if (W.scope && W.scopeK > 0.85 && hd > 25) I.sprint = true;      // behind the scope at range: hold the breath
         if (!W.busy && !W.reloading && W.other) { if (W.scope ? hd < 10 || (W.ammo === 0 && W.reserve === 0) : (W.other.indexOf('SNIPER') >= 0 && hd > 25 && P.pos.y > 9)) I.swapP = true; }      // the scoped rifle is for distance
-        if (Math.abs(MO.angDiff(P.yaw, wy)) < SK.tol && Math.abs(wp - P.pitch) < SK.tol) I.fire = (MO.time % 0.9) < 0.6; }
+        if (Math.abs(MO.angDiff(P.yaw, wy)) < SK.tol * hand && Math.abs(wp - P.pitch) < SK.tol * hand) I.fire = (MO.time % 0.9) < 0.6; }
       return; }
     I.crouch = false; if (!w) return; const k = w[0];
     if (k === 'use') { const t = MO.level.targets.find((q) => q.id === w[1]); if (!t || t.planted) { B.i++; B.spot = null; B.path = null; return; }
@@ -408,8 +412,11 @@ async function soundRun(DUR) {
     const bad = await page.evaluate(() => window.__mo.reach()); (bad.length ? fail : pass)('reach: ' + (bad.length ? bad.join(', ') : 'everything can be walked to'));
     const nav = await page.evaluate(navCheck); (nav.bad ? fail : pass)('paths: ' + (nav.bad ? nav.bad + ' ways the path grid believes in that a soldier cannot walk, such as ' + nav.first.join('; ') : 'the path grid agrees with the collision (' + nav.links + ' links walked)'));
     if (mission === 'clocktower') {      // off a sill of the belfry while the tower is being shelled: it counts as getting out, on every side (it used to leave you with no way to finish)
-      const j = await page.evaluate(() => { const out = [], P = MO.player, M = MO.mission; for (const [x, z] of [[5.2, -11.8], [-5.2, -11.8], [0, -6.6], [0, -17]]) { const st = M.state_(); st.phase = 'shelled'; st.shT = 5; st.nextSh = 9; st.roof = st.direct = true; P.god = true; P.hp = 100; P.pos.set(x, 13.95, z); P.vel.set(0, 0, 0); __mo.step(240); out.push([+P.pos.y.toFixed(1), M.state_().phase, M.exitOpen()]); } return out; });
-      (j.every((q) => q[0] < 1 && q[1] === 'escape' && q[2]) ? pass : fail)('a jump from the belfry under the shelling is a way out: ' + JSON.stringify(j));
+      const j = await page.evaluate(() => { const out = [], P = MO.player, M = MO.mission, I = MO.input, poll = I.poll; let go = false, n = 0; I.poll = (dt) => { poll(dt); if (go) { I.my = 1; I.sprint = true; if (++n % 24 === 0) I.jumpP = true; } }; P.god = true;
+        for (const [side, yaw, x, z] of [['north', 0, 0, -14.2], ['south', Math.PI, 0, -9.6], ['east', -Math.PI / 2, 2, -11.8], ['west', Math.PI / 2, -2, -11.8]]) { M.begin(false); const st = M.state_(); MO.enemies.clear(); st.phase = 'shelled'; st.shT = 0; st.nextSh = 99; st.roof = st.direct = true; P.pos.set(x, 13, z); P.vel.set(0, 0, 0); n = 0; go = true;
+          let k = 0; for (; k < 60 && st.phase !== 'escape'; k++) { P.yaw = yaw; __mo.step(9); } go = false; out.push([side, +P.pos.y.toFixed(1), M.state_().phase, M.exitOpen(), +(k * 0.3).toFixed(1) + ' s']); }      // (east and west he comes down on the roofs next door and runs on over them)
+        I.poll = poll; return out; });
+      (j.every((q) => q[1] < 1 && q[2] === 'escape' && q[3]) ? pass : fail)('running off any side of the belfry under the shelling is a way out: ' + j.map((q) => q.join(' ')).join(', '));
       await page.evaluate(() => { MO.player.god = false; __mo.deploy(false); }); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
     await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
     let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null; const where = [];
@@ -418,7 +425,7 @@ async function soundRun(DUR) {
       if (r.st === 'dead') { deaths++; where.push((r.ph ? r.ph + ' ' : '') + 'step ' + r.i + ' (' + r.x + ', ' + r.z + ')'); if (deaths > 40) { end = 'died 40 times'; break; } await page.waitForTimeout(1700); await page.evaluate(() => __mo.deploy(true)); await page.waitForFunction(inPlay, null, { timeout: 120000 });      // (wait for the game, not for a fixed time: a loaded machine is slow to come back in)
         await page.evaluate(() => { const B = window.__bot, P = MO.player; B.path = null; B.spot = null; B.waitT = 0; B.rs = -1; let best = B.i, bd = 1e9, j0 = 0, j1 = B.route.length;      // carry on from the step nearest where it came back in
           const ph = MO.mission.state_().phase, m = ph === undefined ? -1 : B.route.findIndex((w) => w[0] === 'phase' && w[1] === ph);      // (within the part of the route for the phase it came back in to, if marked)
-          if (m >= 0) { best = j0 = m + 1; const n = B.route.findIndex((w, j) => j > m && w[0] === 'phase'); if (n > 0) j1 = n; }
+          if (m >= 0) { best = j0 = m + 1; const n = B.route.findIndex((w, j) => j > m && w[0] === 'phase'); if (n > 0) j1 = n; if (P.pos.y > 1) j1 = j0; }      // (up on something: the part's own steps from the first, which know the way down)
           B.route.forEach((w, j) => { if (j < j0 || j >= j1 || (j > B.i && m < 0) || typeof w[0] !== 'number') return; const d = Math.hypot(w[0] - P.pos.x, w[1] - P.pos.z); if (d < bd) { bd = d; best = j; } }); B.i = best; }); continue; }
       if (r.st === 'done') { end = 'done'; break; }
       if (r.st === 'pause') { end = 'the game paused itself at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; why = await page.evaluate(stall); break; }
