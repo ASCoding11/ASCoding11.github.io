@@ -165,7 +165,7 @@
       return {
         skin: '#f3c6a2', hair: C.hazel, colors: { top: C.sky, bottom: C.jeans, sleeve: C.sky, leg: C.jeans },
         build: { trouser: 1, trouserR: 0.006, cloth: 0.012, arm: { sleeve: 0.5, cuff: 0.013, flare: 0.006 }, shoe: { color: C.trainer, sole: C.sole } },
-        face: { eyeR: 1.95, eyeX: 0.071, brow: [0.05, 0.0085, -0.002], browY: 0.064, nose: { kind: 'ball', r: 0.021 }, noseY: -0.042, mouthY: -0.08, mouthW: 0.078, blush: '#f2ab92', ear: 1 },
+        face: { eyeR: 1.95, eyeX: 0.071, brow: [0.048, 0.0085, -0.007], arch: 0.008, grin: 0.021, browY: 0.071, nose: { kind: 'ball', r: 0.021 }, noseY: -0.042, mouthY: -0.08, mouthW: 0.078, blush: '#f2ab92', ear: 1 },
         paint: { torso: wearTrousers(C.jeans) , leg: function (P) { P.band(0, 0.07, C.jeansDark); } },
         extras: function (X) {
           tee(X, { color: C.sky }); collar(X, 0.0095, mix(C.sky, '#1d4f86', 0.22));
@@ -182,7 +182,7 @@
       return {
         shape: { height: 0.015 }, skin: '#a8683f', hair: C.soot, colors: { top: C.tomato, bottom: C.charcoal, sleeve: C.tomato, leg: C.charcoal },
         build: { trouser: 0.93, trouserR: 0.008, hem: -0.004, cloth: 0.016, arm: { sleeve: 0.98, cuff: 0.012 }, shoe: { color: C.trainer, sole: C.marl } },
-        face: { eyeR: 1.95, eyeX: 0.071, brow: [0.052, 0.0095, 0.001], browY: 0.064, nose: { kind: 'ball', r: 0.0225 }, noseY: -0.042, mouthY: -0.082, mouthW: 0.085, blush: '#bb6f4c', ear: 1 },
+        face: { eyeR: 1.95, eyeX: 0.071, brow: [0.05, 0.009, -0.006], arch: 0.008, grin: 0.022, browY: 0.071, nose: { kind: 'ball', r: 0.0225 }, noseY: -0.042, mouthY: -0.082, mouthW: 0.085, blush: '#bb6f4c', ear: 1 },
         paint: { torso: wearTrousers(C.charcoal), arm: function (P) { P.band(P.s(0.98), P.s(0.86), C.tomatoDark); } },
         extras: function (X) {
           tee(X, { color: C.tomato, y0: 0.35, pad: 0.018, loose: 0.01, rib: C.tomatoDark, paint: function (P) { P.poly([[0.385, 0.13], [0.615, 0.13], [0.585, 0.42], [0.415, 0.42]], mix(C.tomato, C.tomatoDark, 0.45)); } });
@@ -203,7 +203,7 @@
       return {
         shape: { height: -0.015 }, skin: '#f7d3b8', hair: C.carrot, colors: { top: C.leaf, bottom: C.chino, sleeve: C.leaf, leg: C.chino },
         build: { trouser: 1, trouserR: 0.006, cloth: 0.014, arm: { sleeve: 0.98, cuff: 0.01 }, shoe: { color: C.leather, sole: C.brown } },
-        face: { eyeR: 1.8, eyeX: 0.071, brow: [0.048, 0.008, 0.002], browY: 0.072, nose: { kind: 'ball', r: 0.02 }, noseY: -0.044, mouthY: -0.084, mouthW: 0.066, blush: '#f5b098', ear: 1 },
+        face: { eyeR: 1.8, eyeX: 0.071, brow: [0.046, 0.008, -0.006], arch: 0.008, grin: 0.02, browY: 0.079, nose: { kind: 'ball', r: 0.02 }, noseY: -0.044, mouthY: -0.084, mouthW: 0.066, blush: '#f5b098', ear: 1 },
         paint: { torso: wearTrousers(C.chino), arm: function (P) { P.band(P.s(0.98), P.s(0.89), C.leafDark); }, leg: function (P) { P.band(0, 0.08, C.chinoDark); } },
         extras: function (X) {
           tee(X, { color: C.leaf, y0: 0.355, pad: 0.015, loose: 0.007, rib: C.leafDark }); collar(X, 0.017, C.leafDark);
@@ -221,7 +221,7 @@
       return {
         shape: { height: -0.03 }, skin: '#eab98d', hair: C.raven, colors: { top: C.chalk, bottom: C.harbour, sleeve: C.chalk, leg: '#eab98d', sock: C.chalk, sockTop: 0.8 },
         build: { trouser: 0.5, trouserR: 0.014, hem: 0.006, legR: [0.12, 0.094, 0.084], cloth: 0.012, arm: { sleeve: 0.5, cuff: 0.013, flare: 0.006 }, shoe: { color: C.harbour, sole: C.trainer } },
-        face: { eyeR: 1.95, eyeX: 0.072, brow: [0.046, 0.0085, -0.003], browY: 0.062, nose: { kind: 'ball', r: 0.0195 }, noseY: -0.042, mouthY: -0.08, mouthW: 0.082, blush: '#eba07c', ear: 1 },
+        face: { eyeR: 1.95, eyeX: 0.072, brow: [0.045, 0.0085, -0.008], arch: 0.008, grin: 0.021, browY: 0.069, nose: { kind: 'ball', r: 0.0195 }, noseY: -0.042, mouthY: -0.08, mouthW: 0.082, blush: '#eba07c', ear: 1 },
         paint: { torso: wearTrousers(C.harbour) },
         extras: function (X) {
           tee(X, { color: C.chalk }); collar(X, 0.0095, C.marl);

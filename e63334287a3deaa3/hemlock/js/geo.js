@@ -101,6 +101,22 @@
     return g;
   };
 
+  // Work out afresh how a shape that has been bent is lit: smoothly, corners in the same place lit together (a ball's
+  // triangles come loose from one another, and three.js would light each flat).
+  G.smooth = function (g) {
+    const p = g.attributes.position, at = new Map(), n = p.count, id = new Int32Array(n), sum = [];
+    for (let i = 0; i < n; i++) { const k = Math.round(p.getX(i) * 1e5) + ',' + Math.round(p.getY(i) * 1e5) + ',' + Math.round(p.getZ(i) * 1e5); let j = at.get(k); if (j === undefined) { j = sum.length; at.set(k, j); sum.push([0, 0, 0]); } id[i] = j; }
+    const ix = g.index ? g.index.array : null, m = ix ? ix.length : n, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+    for (let i = 0; i < m; i += 3) {
+      const I = ix ? ix[i] : i, J = ix ? ix[i + 1] : i + 1, K = ix ? ix[i + 2] : i + 2;
+      a.fromBufferAttribute(p, I); b.fromBufferAttribute(p, J).sub(a); c.fromBufferAttribute(p, K).sub(a); b.cross(c);
+      for (const q of [I, J, K]) { const s = sum[id[q]]; s[0] += b.x; s[1] += b.y; s[2] += b.z; }
+    }
+    const nor = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const s = sum[id[i]], l = Math.hypot(s[0], s[1], s[2]) || 1; nor[i * 3] = s[0] / l; nor[i * 3 + 1] = s[1] / l; nor[i * 3 + 2] = s[2] / l; }
+    g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    return g;
+  };
   G.cyl = (rt, rb, h, seg, open) => new THREE.CylinderGeometry(rt, rb, h, seg || 8, 1, !!open);
   // a ball: shaded smoothly even at the lowest detail (three.js gives detail 0 flat faces, which reads as a gem, not a leaf mass)
   G.ball = function (r, detail) {

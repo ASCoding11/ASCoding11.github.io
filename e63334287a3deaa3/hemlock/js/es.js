@@ -73,7 +73,7 @@
     'Health': 'Salud', 'Stamina': 'Aguante', 'Hunger': 'Hambre', 'Rest': 'Descanso',
     'Get ready': 'Prepárate', 'Day {n} · {phase}': 'Día {n} · {phase}',
     'Morning': 'Mañana', 'Midday': 'Mediodía', 'Afternoon': 'Tarde', 'Dusk': 'Anochecer', 'Dawn': 'Amanecer', 'Night': 'Noche',
-    'You start with nothing. Pick what you will run for.': 'Empiezas sin nada. Elige por qué vas a correr.',
+    'You start with nothing. Pick what you will run for.': 'Empiezas sin nada. Elige adónde correr.',
     'GO': '¡YA!',
     'You are in the fog. Get back inside the wall.': 'Estás en la niebla. Vuelve adentro del muro.',
     'The fog is closing in': 'La niebla se está cerrando', 'Fog closes in {t}': 'La niebla se cierra en {t}', 'The fog has closed': 'La niebla ya se cerró',

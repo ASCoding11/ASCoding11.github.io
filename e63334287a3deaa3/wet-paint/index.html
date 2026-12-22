@@ -7,13 +7,16 @@
    preview flag (sessionStorage or localStorage 'wetpaint:preview' = '1', set by the "Wet Paint (preview)" card on the
    admin page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script
    loads. Set it to false to open the game to everyone (then add its Back Room card, phone row, typed address and
-   What's new entry; see README). Page-only gating like Hunger Trials': it is not security. */
+   What's new entry; see README). Page-only gating like Hunger Trials': it is not security.
+   ONE WAY ROUND IT: an invite link (this page with #wp-1234 at the end) lets a friend without the flag into that room, and only
+   into the online part of the game (WP_GUEST; js/online.js). */
 window.WP_PREVIEW = true;
 (function () {
   if (!window.WP_PREVIEW) return;
   var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   try { ok = ok || sessionStorage.getItem('wetpaint:preview') === '1' || localStorage.getItem('wetpaint:preview') === '1'; } catch (e) {}
   if (ok) { try { sessionStorage.setItem('wetpaint:preview', '1'); } catch (e) {} return; }
+  if (/^#wp-\d{4}$/.test(location.hash)) { window.WP_GUEST = true; return; }
   window.WP_LOCKED = true;
   location.replace('/e63334287a3deaa3/');
   document.write('<style>body>*{display:none!important}</style>');
@@ -25,7 +28,8 @@ window.WP_PREVIEW = true;
   forecourt and the loading yard (js/map.js is the plan, js/world.js builds it, js/props.js furnishes it, js/works.js
   lists the paintings, js/art.js hangs them and draws the posters and signs, js/museum.js is the player, camera, controls and map), the crowd (js/crowd.js) and the job
   itself (js/heist.js, for either side: sketch three pictures, paint the fakes (js/paint.js), swap them, get them out, or
-  be the guard and catch the computer's two thieves (js/rogues.js); js/guide.js shows the way; js/sound.js). The body the player walks as is tuned on basebody.html; the first, tall cast is kept on
+  be the guard and catch the computer's two thieves (js/rogues.js); js/guide.js shows the way; js/sound.js), and the same round
+  with friends on both sides (js/online.js is the round and its card, js/net.js the line between the players). The body the player walks as is tuned on basebody.html; the first, tall cast is kept on
   museummodels.html.
 
   STYLE BRIEF (for every page of the game)
@@ -98,7 +102,7 @@ window.WP_PREVIEW = true;
       <div><h2>Galleries</h2><ol id="legPublic"></ol></div>
       <div><h2>Behind the scenes</h2><ol id="legStaff"></ol></div>
       <p class="more"><b>The game</b><button type="button" id="newJob">New game</button><button type="button" data-mute>Sound on</button></p>
-      <p class="more"><b>The workshop</b><a href="cast.html">Choose who you are</a><a href="basebody.html">The base body</a><a href="museummodels.html">The tall museum models</a></p>
+      <p class="more workshop"><b>The workshop</b><a href="cast.html">Choose who you are</a><a href="basebody.html">The base body</a><a href="museummodels.html">The tall museum models</a></p>
     </div>
   </div>
 </section>
@@ -135,7 +139,32 @@ window.WP_PREVIEW = true;
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cuffs"/></svg><div><b>Careful</b><span>You only have 3 arrests</span></div></li>
     </ol>
     <p class="keys k"><span><kbd data-noi18n>W</kbd><kbd data-noi18n>A</kbd><kbd data-noi18n>S</kbd><kbd data-noi18n>D</kbd> <i>walk</i></span><span><kbd data-noi18n>Shift</kbd> <i>run</i></span><span><kbd>mouse</kbd> <i>look</i></span><span><kbd data-noi18n>M</kbd> <i>map and pause</i></span></p>
-    <footer><button type="button" id="go"></button><button type="button" id="other"></button><button type="button" id="browse">Just explore</button><a id="looks" href="cast.html">Change character</a></footer>
+    <footer><div class="two"><button type="button" id="go"></button><button type="button" id="friends">With friends</button></div><button type="button" id="other"></button><button type="button" id="browse">Just explore</button><a id="looks" href="cast.html">Change character</a></footer>
+  </div>
+</section>
+
+<section id="netCard" hidden role="dialog" aria-modal="true" aria-label="Play with friends">
+  <div class="paper">
+    <header><div class="mark"><b data-noi18n>Wet Paint</b></div><button type="button" data-mute>Sound on</button><div data-lang-toggle></div></header>
+    <h1 id="netT"></h1><p id="netS"></p>
+    <label id="netNameRow"><span>Your name</span><input id="netName" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" data-name-filter data-noi18n></label>
+    <div id="netDoor">
+      <button type="button" id="netMake" class="big">Make a room</button>
+      <form id="netForm"><label for="netCode">Got a code?</label><input id="netCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" data-noi18n><button type="submit" id="netJoin">Join</button></form>
+    </div>
+    <div id="netRoom">
+      <div class="code"><span>Room</span><b id="netNo" data-noi18n></b><button type="button" id="netCopy">Copy invite link</button></div>
+      <div class="teams">
+        <section class="th"><h2>Thieves</h2><p>Steal all three paintings.</p><ul id="netTh"></ul><button type="button" id="netBeT"></button></section>
+        <section class="gd"><h2>Guards</h2><p>Work out who is stealing.</p><ul id="netGd"></ul><button type="button" id="netBeG"></button></section>
+      </div>
+      <p id="netWait" role="status" data-noi18n></p>
+      <button type="button" id="netGo" class="big">Start</button>
+    </div>
+    <div id="netBrief"><div id="netPics" class="pics"></div><ul id="netTold" data-noi18n></ul><button type="button" id="netReady" class="big" data-noi18n></button></div>
+    <div id="netEnd"><div id="netGot" class="pics"></div><ul id="netWho" data-noi18n></ul><button type="button" id="netAgain" class="big">Back to the room</button></div>
+    <p id="netErr" role="alert" hidden></p>
+    <footer><button type="button" id="netBack"></button></footer>
   </div>
 </section>
 
@@ -160,6 +189,8 @@ window.WP_PREVIEW = true;
 <script src="js/guide.js"></script>
 <script src="js/heist.js"></script>
 <script src="js/museum.js"></script>
+<script src="js/net.js"></script>
+<script src="js/online.js"></script>
 <script src="../shop/catalog/wet-paint.js"></script>
 <script src="js/looks.js"></script>
 </body>
