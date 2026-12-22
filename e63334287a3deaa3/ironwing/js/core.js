@@ -7,7 +7,12 @@
   IW.params = new URLSearchParams(location.search);
   IW.test = IW.params.has('test');
   IW.$ = id => document.getElementById(id);
-  IW.t = s => s;                       // English only for now; a later es.js can hook in here
+  // the words on the screen: English, or Spanish from js/es.js when the Back Room is set to it (../lang.js). {name} parts are
+  // filled from vars. Whole sentences the page shows as they are need no call: lang.js turns those over by itself
+  /* a line that names a key, and the same line for somebody playing by touch: IW.byTouch(keys, touch) gives back the first and
+     remembers the second; IW.words(line) picks the one to show. (tests/play.js touch fails when a phone is shown a key) */
+  const TOUCH = IW.TOUCH = {}; IW.byTouch = (keys, touch) => { TOUCH[keys] = touch; return keys; }; IW.words = s => (IW.touch && TOUCH[s]) || s;
+  IW.t = (s, vars) => window.BackRoomLang ? BackRoomLang.t(s, vars) : vars ? String(s).replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m) : s;
   IW.touch = matchMedia('(pointer: coarse)').matches && 'ontouchstart' in window;
   IW.err = function (msg) { const e = IW.$('err'); if (!e) return; e.hidden = false; e.textContent += msg + '\n'; };
 
@@ -63,6 +68,7 @@
       lift: 5.1e-4, bleed: 1320, push: 3.5,                 // g per (m/s)^2 the wing can give; speed lost in a turn (m/s^2 x (m/s)^2 per g^2); m/s^2 of engine to win it back
       fighterHp: 55, bomberHp: 170, torpHp: 80, diveHp: 85,
       fireRange: 650, fireCone: 4,                          // m, degrees
+      lame: 0.3, lameFor: 45, queue: 2, cover: 3000,                  // the finish is yours (Recruit, Regular): the share of its health an enemy aircraft has left when your side has done with it; s before it goes in by itself; how many wait for you at once; m from you that your wingmen fight in
       floor: 90                                             // m, AI never flies lower than this unless it means to
     },
     diff: [                                                 // Recruit, Regular, Veteran
@@ -191,8 +197,8 @@
   IW.applyName = function () {
     document.title = IW.GAME_NAME;
     ['logo', 'loadLogo'].forEach(id => { const e = IW.$(id); if (e) e.textContent = IW.GAME_NAME; });
-    const g = IW.$('gateTx'); if (g) g.textContent = IW.GAME_NAME + ' is a game about air and sea combat in an invented war. It has aircraft shot down, ships sunk, explosions and gunfire.';
-    const p = IW.$('portraitTx'); if (p) p.textContent = 'Turn your phone sideways to fly ' + IW.GAME_NAME + '.';
+    const g = IW.$('gateTx'); if (g) g.textContent = IW.t('{game} is a game about air and sea combat in an invented war. It has aircraft shot down, ships sunk, explosions and gunfire.', { game: IW.GAME_NAME });
+    const p = IW.$('portraitTx'); if (p) p.textContent = IW.t('Turn your phone sideways to fly {game}.', { game: IW.GAME_NAME });
     const t = IW.$('previewTag'); if (t) t.textContent = window.IW_PREVIEW ? 'Preview build' : '';
   };
 })();

@@ -227,14 +227,14 @@
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     g.setIndex(idx); g.computeBoundingSphere(); g.computeBoundingBox();
     const mesh = new THREE.Mesh(g, T.material(I)); mesh.position.set(I.x, 0, I.z); mesh.receiveShadow = true;
-    mesh.userData.dispose = () => { I.macro.dispose(); I.splat.dispose(); mesh.material.dispose(); };
+    mesh.userData.dispose = () => { I.macro.dispose(); I.splat.dispose(); if (I.worn) I.worn.dispose(); mesh.material.dispose(); };
     I.mesh = mesh; W.world.add(mesh);
   };
   /* three's own standard material (so the island takes the sun, the sky's light, shadows, haze and cloud exactly as the
      ships and aircraft do), with its colour, roughness and normal worked out from the island's textures instead of
      fixed numbers. */
   const TER_PARS = `
-    uniform sampler2D tSplat, tMacro, tDetA, tDetB; uniform vec4 uIslP, uTer; uniform vec3 uSand, uGrass, uJungle, uRock, uDirt;
+    uniform sampler2D tSplat, tMacro, tDetA, tDetB, tWorn; uniform vec4 uIslP, uTer, uWornP; uniform vec3 uSand, uGrass, uJungle, uRock, uDirt, uWorn;
     vec3 iwNw; float iwAo, iwRough;`;
   const TER_COLOR = `
     {
@@ -260,6 +260,7 @@
       vec3 rock = uRock * (0.6 + 0.6 * rA) * strata * (0.85 + 0.3 * (d1.a - 0.5) * nearK);
       vec3 dirt = uDirt * (0.78 + 0.4 * d2.g + 0.3 * (d1.r - 0.5) * nearK);
       vec3 al = sand * sp.r + grass * sp.g + forest * sp.b + rock * sp.a + dirt * dirtW;
+      al = mix(al, uWorn * (0.8 + 0.34 * d2.g + 0.3 * (d1.r - 0.5) * nearK), texture2D(tWorn, (wq - uWornP.xy) * uWornP.zw).r);      // trodden bare round the guns and stores (T.worn)
       vec3 nw = vec3(mc.r * 2.0 - 1.0, 0.0, mc.g * 2.0 - 1.0); nw.y = sqrt(max(0.04, 1.0 - dot(nw.xz, nw.xz)));
       // snow above the line, where the ground is not too steep to hold it
       float snow = uTer.x > 0.0 ? smoothstep(uTer.x - 40.0, uTer.x + 60.0, vIwW.y + (d3.g - 0.5) * 160.0) * smoothstep(0.5, 0.78, nw.y + (d2.a - 0.5) * 0.25) : 0.0;
@@ -273,13 +274,36 @@
       iwAo = mix(1.0, mc.b, 0.9) * (1.0 - 0.4 * sp.b * (1.0 - crown));      // and the gaps between the crowns are dark
       iwSunK = mc.a * (1.0 - 0.5 * sp.b * (1.0 - smoothstep(0.1, 0.5, crown)));
     }`;
+  let blank = null; const none = () => blank || (blank = one(new Uint8Array(4), 2));
+  function one(d, N) { const t = new THREE.DataTexture(d, N, N, THREE.RedFormat); t.unpackAlignment = 1; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; }
+  /* the ground round a base's guns, mast, huts and stores is trodden down to pale bare earth, as it was on a real one, so a dark gun
+     pit on dark grass can be found from the height you attack from. One small picture per island that has a base, over the
+     levelled ground only (finer than the island's own textures, which are 8 to 17 m to the dot); worked out once when the
+     mission has put its structures up. Big or pale things (hangars, tanks, the tower,
+     concrete) keep the grass they stand out from. */
+  const WORN = { aa: 11, flak: 11, radar: 9, depot: 9, barracks: 8 };      // m past the walls
+  T.worn = function (list) {
+    for (const I of W.islands) {
+      const L = list.filter(s => WORN[s.kind] && flatAt(I.spec, s.pos.x, s.pos.z, 60) > 0); if (!L.length || I.worn) continue;
+      const xs = L.map(s => s.pos.x), zs = L.map(s => s.pos.z), M = 40, x0 = Math.min(...xs) - M, z0 = Math.min(...zs) - M, w = Math.max(...xs) + M - x0, d = Math.max(...zs) + M - z0, N = 512, px = new Uint8Array(N * N), p = new V3();
+      for (const s of L) {
+        const R = WORN[s.kind], r = Math.hypot(s.hx, s.hz) + R * 1.5, i0 = Math.max(1, Math.floor((s.pos.x - r - x0) / w * N)), i1 = Math.min(N - 2, Math.ceil((s.pos.x + r - x0) / w * N)), j0 = Math.max(1, Math.floor((s.pos.z - r - z0) / d * N)), j1 = Math.min(N - 2, Math.ceil((s.pos.z + r - z0) / d * N));
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+          const x = x0 + (i + 0.5) / N * w, z = z0 + (j + 0.5) / N * d, q = s.toLocal(p.set(x, 0, z)), round = Math.max(0, Math.hypot(q.x, q.z) - Math.min(s.hx, s.hz)), box = Math.hypot(Math.max(0, Math.abs(q.x) - s.hx), Math.max(0, Math.abs(q.z) - s.hz)), e = s.hz > s.hx * 1.5 ? box : round;
+          const n = IW.noise(x / 5, z / 5, 77) * 0.45 + IW.noise(x / 13, z / 13, 78) * 0.55, g = IW.noise(x / 3, z / 3, 79);      // a ragged edge, and tufts of grass left standing
+          px[j * N + i] = Math.max(px[j * N + i], 255 * (1 - sstep(R * (0.2 + 0.9 * n), R * (0.75 + 0.9 * n), e)) * (0.78 + 0.22 * g));
+        }
+      }
+      I.worn = one(px, N); I.U.tWorn.value = I.worn; I.U.uWornP.value.set(x0, z0, 1 / w, 1 / d);
+    }
+  };
   T.material = function (I) {
     const spec = I.spec, D = detail(), type = spec.type || 'isle';
     const U = { tSplat: { value: I.splat }, tMacro: { value: I.macro }, tDetA: { value: D.a }, tDetB: { value: D.b }, uIslP: { value: new THREE.Vector4(I.x, I.z, 1 / I.size, 0) },
-      uTer: { value: new THREE.Vector4(spec.snow || 0, 0, 0, 0) },
+      uTer: { value: new THREE.Vector4(spec.snow || 0, 0, 0, 0) }, tWorn: { value: none() }, uWornP: { value: new THREE.Vector4() }, uWorn: { value: lin(spec.worn || (type === 'volcano' ? '#9a8b74' : type === 'range' ? '#988c76' : '#b89f70')) },
       uSand: { value: lin(spec.sand || (type === 'volcano' ? '#57514a' : type === 'range' ? '#8d8878' : '#d8c9a2')) }, uGrass: { value: lin(spec.grass || (type === 'range' ? '#59683f' : '#58703c')) },
       uJungle: { value: lin(spec.jungle || (type === 'range' ? '#2c4530' : '#2f4b2a')) }, uRock: { value: lin(spec.rock || (type === 'volcano' ? '#4a4541' : '#77736a')) }, uDirt: { value: lin(spec.dirt || '#8b7a58') } };
-    const m = new THREE.MeshStandardMaterial({ roughness: 0.93, metalness: 0, envMapIntensity: 0.55 }); m.userData.linear = true;
+    I.U = U; const m = new THREE.MeshStandardMaterial({ roughness: 0.93, metalness: 0, envMapIntensity: 0.55 }); m.userData.linear = true;
     m.onBeforeCompile = function (sh) {
       THREE.Material.prototype.onBeforeCompile.call(this, sh); Object.assign(sh.uniforms, U);
       sh.fragmentShader = sh.fragmentShader.replace('#include <lights_pars_begin>', '#include <lights_pars_begin>\n' + TER_PARS)

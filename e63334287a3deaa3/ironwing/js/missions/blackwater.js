@@ -16,7 +16,8 @@
       'The aircraft that cut through us over Kalder Reef were jets, and jets drink fuel. The enemy has two fleet tankers left to carry it, and tonight they are at sea, eleven kilometres north of us, with two destroyers and no lights.',
       'You launch by moonlight with two bombs and eight rockets. A tanker is a big, slow, soft target, but she takes more than one hit: put a bomb into her and finish her with rockets, or come back for more.',
       'Their gunners will see your exhaust before you see them: the tracer will show you where the ships are. Once the first tanker is burning, the whole sea will be lit, and their night fighters will come to the fire.',
-      'The Resolute will show her deck lights for you when you come home. Hold L and the landing officer will bring you in.'
+      IW.byTouch('The Resolute will show her deck lights for you when you come home. Hold L and the landing officer will bring you in.',
+        'The Resolute will show her deck lights for you when you come home. Hold Land and the landing officer will bring you in.')
     ],
     loadout: { bombs: 2, rockets: 8 },
     medals: [

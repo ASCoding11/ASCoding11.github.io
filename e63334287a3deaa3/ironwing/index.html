@@ -21,6 +21,9 @@ window.IW_PREVIEW = true;
 <title>WWII: Ironwing</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script>if (!window.IW_LOCKED) document.write('<script src="js/es.js"><\/script>');   /* the game's Spanish */
+else if (window.BackRoomLang) BackRoomLang.add({ 'Not available yet': 'Todavía no está disponible', 'This game is still being made.': 'Este juego todavía se está haciendo.', 'Back to the Back Room': 'Volver al Back Room' });</script>
 <script>if (!window.IW_LOCKED) document.write('<script src="/e63334287a3deaa3/captains.js"><\/script>');   /* who may see the Locker while it is not public (js/core.js) */</script>
 <script>if (!window.IW_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@600;800&family=Special+Elite&family=Barlow+Condensed:wght@400;500;600;700&display=swap">');</script>
 <style>
@@ -83,7 +86,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #prompt .bar{width:120px;height:4px;background:rgba(228,224,210,.25)}
 #prompt .bar i{display:block;height:100%;width:0;background:var(--brass)}
 #toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-family:var(--f-stencil);font-weight:800;letter-spacing:.18em;font-size:22px;color:var(--khaki);text-transform:uppercase;text-shadow:0 1px 3px #000;opacity:0;transition:opacity .3s;white-space:nowrap}
-#toast.on{opacity:1}
+#toast.on{opacity:1}#toast.give{opacity:0}
 #feed{position:absolute;right:0;top:190px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:15px;letter-spacing:.05em;text-shadow:0 1px 2px #000}
 #feed div{background:rgba(8,12,16,.5);padding:2px 10px;border-right:3px solid var(--foe);animation:objin .5s ease-out}
 #feed div.ally{border-right-color:var(--ally)}
@@ -144,6 +147,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .ms .t{font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .ms .l{font-size:15px;color:var(--ink-dim)}
 .ms .kind{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-left:8px}
+@media (max-width:560px){.ms{grid-template-columns:30px 1fr;gap:2px 10px}.ms .kind{display:block;margin:0}.ms br{display:none}.ms .st{grid-column:2}}   /* (an upright phone: the state and the medal under the words, not over the edge) */
 .medal{width:26px;height:26px;border-radius:50%;border:2px solid rgba(228,224,210,.25)}
 .medal.gold{background:radial-gradient(circle at 35% 30%,#ffe9a0,#c89a2c 60%,#7b5a12);border-color:#e7c56a}
 .medal.silver{background:radial-gradient(circle at 35% 30%,#fff,#b8bec4 60%,#666c72);border-color:#d6dade}
@@ -166,9 +170,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .crit li.no{color:var(--ink-dim)}
 .set{display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:12px 16px;align-items:center;margin:0 0 18px;font-size:18px}
 .set select,.set input[type=range]{width:100%;font:inherit;font-size:17px;background:#111a22;color:var(--ink);border:1px solid var(--line);padding:4px 8px}
+.set .lng svg{display:none}.set .lng-opts{border-radius:0;background:#111a22}.set .lng-opts button{color:var(--ink)}.set .lng-opts button[aria-checked="true"]{background:var(--brass);color:#16130b}
 .set input[type=checkbox]{width:22px;height:22px;justify-self:start;accent-color:var(--brass)}
+body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with keys and a mouse, only by touch */
 .keys{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:16px;margin:0 0 16px}
-.keys kbd{font:600 14px var(--f-ui);border:1.5px solid var(--ink-dim);padding:1px 7px;border-radius:3px;margin-right:4px;white-space:nowrap}
+.keys kbd,.keys b{font:600 14px var(--f-ui);border:1.5px solid var(--ink-dim);padding:1px 7px;border-radius:3px;margin-right:4px;white-space:nowrap}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 16px}
 .res div{background:rgba(228,224,210,.04);border:1px solid var(--line);padding:8px 12px}
 .res b{display:block;font-size:24px}
@@ -245,8 +251,31 @@ body.touch.playing #touch{display:block}
 body.touch #obj{max-width:min(300px,calc(28vw - 26px))}
 body.touch #obj .o{font-size:14px}
 body.touch #sub{top:calc(58px + env(safe-area-inset-top,0px));font-size:14px;max-width:44vw}
-body.touch #feed{top:60px;font-size:12px}
+body.touch #toast{font-size:16px;letter-spacing:.12em}
 body.touch #prompt{bottom:auto;top:30%;font-size:16px}
+body.touch #toast,body.touch #prompt{white-space:normal;text-align:center;line-height:1.15;width:max-content;max-width:min(44vw,calc(100vw - 484px))}   /* (clear of the throttle, whichever line they end up on) */
+body.touch #feed{top:118px;font-size:12px;letter-spacing:.02em}
+body.touch #feed div{max-width:calc(28vw - 24px)}   /* (it stops short of the radio line) */
+body.touch #feed div:nth-child(n+3){display:none}
+@media (max-height:460px) and (orientation:landscape){body.touch #sub{top:calc(34px + env(safe-area-inset-top,0px))}}   /* a phone held sideways: the words start right under the compass, to stay off the gun sight */
+@media (max-width:700px) and (orientation:landscape){body.touch #feed div:nth-child(n+2){display:none}body.touch #sub{font-size:13px;line-height:1.25;padding:5px 12px}}   /* a small phone held sideways */
+/* a phone held upright: the stick and the throttle on the left with Land and Gear over them, Fire on the right with Bomb and
+   Rocket over it, the two panels above those, beside Land and Gear (js/hud.js, dash), and the words under the objectives and the radar */
+@media (orientation:portrait){
+  #tStick{left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:140px;height:140px}
+  #tThr{left:calc(162px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:42px;height:140px}
+  #tFire{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+  #tBomb,#tRkt{width:60px;height:60px;bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+  #tBomb{right:calc(84px + env(safe-area-inset-right,0px))}#tRkt{right:calc(14px + env(safe-area-inset-right,0px))}
+  #tGear,#tLand{right:auto;bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+  #tLand{left:calc(10px + env(safe-area-inset-left,0px))}#tGear{left:calc(68px + env(safe-area-inset-left,0px))}
+  body.touch #obj{top:30px;max-width:min(300px,calc(100vw - 142px))}
+  body.touch #sub,body.touch #toast,body.touch #prompt{max-width:calc(100vw - 36px)}
+  body.touch #sub{width:max-content}
+  body.touch #feed{top:auto}
+  body.touch #feed div{max-width:calc(100vw - 130px)}
+}
+@media (orientation:portrait) and (max-height:790px){body.touch #sub{font-size:13px;line-height:1.25;padding:5px 12px}}   /* a short phone: the words stay above the gun sight */
 #portrait{flex-direction:column;gap:14px;background:rgba(6,10,14,.94);text-align:center;z-index:40}
 #portrait svg{width:64px;height:64px;animation:rot 2.4s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
@@ -260,12 +289,12 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
   <div id="dmg"></div>
   <div id="hud" hidden>
     <div class="pad">
-      <div id="obj"><div class="head" id="objHead">Objectives</div><div id="objList"></div></div>
-      <div id="feed"></div>
-      <div id="toast"></div>
+      <div id="obj"><div class="head" id="objHead">Objectives</div><div id="objList" data-noi18n></div></div>
+      <div id="feed" data-noi18n></div>
+      <div id="toast" data-noi18n></div>
     </div>
-    <div id="sub" hidden><span class="who" id="subWho"></span><span id="subTx"></span></div>
-    <div id="prompt" hidden><kbd id="promptKey"></kbd><span id="promptTx"></span><span class="bar" id="promptBar" hidden><i></i></span></div>
+    <div id="sub" data-noi18n hidden><span class="who" id="subWho"></span><span id="subTx"></span></div>
+    <div id="prompt" data-noi18n hidden><kbd id="promptKey"></kbd><span id="promptTx"></span><span class="bar" id="promptBar" hidden><i></i></span></div>
   </div>
   <div id="touch">
     <div id="tLook"></div>
@@ -282,8 +311,8 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
   <!-- an opening film (js/cine.js): the chart or the world between two bars, with its place, its words and Skip -->
   <div id="cine" aria-live="polite">
     <canvas id="cChart" aria-hidden="true"></canvas><div id="cBlack"></div><i class="bar t"></i><i class="bar b"></i>
-    <div id="cSlug"></div>
-    <div id="cCap"><b id="cWho"></b><span id="cTx"></span></div>
+    <div id="cSlug" data-noi18n></div>
+    <div id="cCap" data-noi18n><b id="cWho"></b><span id="cTx"></span></div>
     <button id="cSkip" data-no-ad-refresh><kbd>Space</kbd><span>Skip</span></button>
   </div>
 
@@ -366,14 +395,15 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
       <h2>Settings</h2>
       <div class="set">
         <label for="sQ">Graphics</label><select id="sQ"><option value="0">Low (fast)</option><option value="1">Medium</option><option value="2">High</option></select>
-        <label for="sCtl">Mouse flying</label><select id="sCtl"><option value="aim">Mouse aim (plane follows the camera)</option><option value="direct">Direct (mouse moves the stick)</option></select>
-        <label for="sSens">Mouse speed</label><input id="sSens" type="range" min="0.3" max="2.5" step="0.05">
-        <label for="sInv">Invert pitch (direct)</label><input id="sInv" type="checkbox">
+        <label for="sCtl" class="nt">Mouse flying</label><select id="sCtl" class="nt"><option value="aim">Mouse aim (plane follows the camera)</option><option value="direct">Direct (mouse moves the stick)</option></select>
+        <label for="sSens" class="nt">Mouse speed</label><input id="sSens" class="nt" type="range" min="0.3" max="2.5" step="0.05">
+        <label for="sInv"><span class="nt">Invert pitch (direct)</span><span class="ot">Invert the stick (up and down)</span></label><input id="sInv" type="checkbox">
         <label for="sAssist">Aim assist</label><input id="sAssist" type="range" min="0" max="1" step="0.05">
         <label for="sBright">Brightness</label><input id="sBright" type="range" min="0.7" max="1.4" step="0.02">
         <label for="sVol">Volume</label><input id="sVol" type="range" min="0" max="1" step="0.02">
         <label for="sMotion">Reduced motion</label><input id="sMotion" type="checkbox">
-        <label for="sMute">Mute (M)</label><input id="sMute" type="checkbox">
+        <label for="sMute"><span class="nt">Mute (M)</span><span class="ot">Mute</span></label><input id="sMute" type="checkbox">
+        <span>Language</span><span data-lang-toggle></span>
       </div>
       <div class="row"><button class="btn cta" data-go="back">Done</button></div>
     </div>
@@ -382,7 +412,7 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
   <div id="controls" class="screen dimc" hidden>
     <div class="panel" style="width:min(640px,100%)">
       <h2>Controls</h2>
-      <div class="keys">
+      <div class="keys nt">
         <span>Mouse</span><span>Aim: the plane turns to follow your aim (Settings can switch to direct)</span>
         <span><kbd>Click</kbd><kbd>Space</kbd></span><span>Guns</span>
         <span><kbd>Right click</kbd><kbd>B</kbd></span><span>Drop a bomb (the ring shows where it will land)</span>
@@ -397,7 +427,18 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
         <span><kbd>T</kbd></span><span>Next target marker</span>
         <span><kbd>Esc</kbd> <kbd>M</kbd></span><span>Pause / mute</span>
       </div>
-      <p class="sub">On a phone: stick on the left to fly, throttle bar above it, drag on the right to look. Land and Gear are in the lower right.</p>
+      <div class="keys ot">
+        <span><b>Stick</b></span><span>Fly: pull it down to climb, push it up to dive, left and right to bank</span>
+        <span><b>THR</b></span><span>Throttle: slide it up for more power. All the way down on a deck brakes</span>
+        <span><b>Fire</b></span><span>Guns: keep it held</span>
+        <span><b>Bomb</b></span><span>Drop a bomb (the ring shows where it will land)</span>
+        <span><b>Rkt</b></span><span>Fire a rocket</span>
+        <span><b>Gear</b></span><span>Landing gear and hook, up or down</span>
+        <span><b>Land</b> hold</span><span>Auto-land on the nearest friendly deck or runway</span>
+        <span>Drag on the right</span><span>Look around freely</span>
+        <span><b>II</b></span><span>Pause</span>
+      </div>
+      <p class="sub nt">On a phone: stick on the left to fly, throttle bar beside it, drag on the right to look. Hold Land and the aircraft lands by itself; Gear raises and lowers the wheels.</p>
       <div class="row"><button class="btn cta" data-go="back">Done</button></div>
     </div>
   </div>

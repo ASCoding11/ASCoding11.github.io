@@ -9,6 +9,7 @@
    enough and wings level is a landing, anything else a crash. A carrier's wires stop you in its landing zone. */
 (function () {
   'use strict';
+  const READY = IW.byTouch('Ready to launch: full throttle (W)', 'Ready to launch: full throttle');
   const T = IW.TUNING, V3 = THREE.Vector3, Q = THREE.Quaternion, deg = IW.deg;
   let F = T.fighter;      // the numbers of the type being flown (P.create sets it: 'fighter' or 'jet')
   const P = IW.player = {
@@ -79,7 +80,7 @@
       if (P.gearWant > 0.5 && low) IW.hud.toast('Climb first: the gear stays down near the ground');
       else { P.gearWant = P.gearWant > 0.5 ? 0 : 1; IW.audio.clunk(); IW.hud.toast(P.gearWant ? 'Gear down' : 'Gear up'); }
     }
-    if (I.pressed('flaps')) { P.flapsWant = P.flapsWant > 0.6 ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? 'Flaps ' + Math.round(P.flapsWant * 100) + '%' : 'Flaps up'); }
+    if (I.pressed('flaps')) { P.flapsWant = P.flapsWant > 0.6 ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? IW.t('Flaps {n}%', { n: Math.round(P.flapsWant * 100) }) : 'Flaps up'); }
     let roll = (k('rollR') - k('rollL')) + (k('rollR2') - k('rollL2')), pitch = k('pitchUp') - k('pitchDown'), yaw = k('yawR') - k('yawL');
     const manual = roll !== 0 || pitch !== 0;
     const st = I.stick;
@@ -192,7 +193,8 @@
       tB.copy(fin.toWorld(0, fin.y + F.gearH, fin.touchdown().z)).sub(P.pos); const near = tB.angleTo(aim) < IW.lerp(14, 7, IW.sstep(80, 400, dz)) * deg || dz < 80 && Math.abs(aim.y) < 0.2;
       if (near && Math.abs(bankAngle()) < 0.7) {
         const v = Math.max(20, P.vel.distanceTo(fin.vel)), path = Math.asin(IW.clamp((P.vel.y - fin.vel.y) / v, -1, 1));
-        const run = dz - 14, want = run > 40 ? IW.clamp(Math.atan2(-hd, run), -9 * deg, 0) : -Math.asin(IW.clamp((4.2 + hd * 0.3) / v, 0, 0.12));   // (a little short of the spot: there is more deck behind the wires than there is time after them)
+        const run = dz - 14, flare = -Math.asin(IW.clamp((4.2 + hd * (F.gLimit ? 0.3 : 0.45)) / v, 0, 0.16)), want = run > 40 ? Math.max(IW.clamp(Math.atan2(-hd, run), -9 * deg, 0), flare) : Math.max(flare, -0.12);      // flare: never sinking faster than the height left allows, so a steep approach starts to round out sooner (the heavy jet soonest)
+          // (a little short of the spot: there is more deck behind the wires than there is time after them)
         let p = IW.clamp((want - path) * 7 - P.w.p * 0.35, -0.6, 1); if (hd < 8 && P.fwd(tB).y < -0.115) p = Math.max(p, 0.3);      // never nose first, after a bounce least of all
         return { pitch: aoaLimit(p), roll, yaw };
       }
@@ -380,7 +382,7 @@
     P.vel.copy(d.vel); P.pos.addScaledVector(P.vel, dt); P.rpm = IW.damp(P.rpm, 0.2, 2, dt);
     if (P.rearmT > T.rearm) {
       const spot = d.launch(); P.state = 'fly'; P.loadout && P.place({ deck: d, lx: spot.lx, lz: spot.lz });
-      IW.hud.toast('Ready to launch: full throttle (W)'); IW.emit('rearmed', d);
+      IW.hud.toast(READY); IW.emit('rearmed', d);
     }
   }
 
@@ -394,7 +396,7 @@
     let best = null, bd = T.autoland.range;
     for (const d of IW.units.decks()) { const l = d.toLocal(P.pos); const dist = Math.hypot(l.x, l.z); if (dist < bd) { bd = dist; best = d; } }
     if (!best) return null;
-    for (const e of IW.units.planes) if (e.alive && e.team !== 'blue' && e.role !== 'drone' && e.pos.distanceTo(P.pos) < T.autoland.clear) return 'enemy';
+    for (const e of IW.units.planes) if (e.alive && e.team !== 'blue' && e.role !== 'drone' && !e.lame && e.pos.distanceTo(P.pos) < T.autoland.clear) return 'enemy';
     return best;
   };
   function tryAutoland() {
@@ -519,6 +521,7 @@
     C.pos.copy(want);
     cam.position.copy(want); cam.up.copy(camUp); cam.lookAt(want.clone().addScaledVector(dir, 100));
     const sh = IW.fx.shakeAmt; if (sh > 0) { cam.rotation.x += (Math.random() - 0.5) * 0.012 * sh; cam.rotation.y += (Math.random() - 0.5) * 0.012 * sh; }
+    if (IW.touch && innerHeight > innerWidth) cam.rotateX(-7 * deg);      // a phone held upright: look a little lower, so the aircraft flies above the panels and the controls
     const wantFov = T.cam.fov + T.cam.fovBoost * IW.clamp((P.speed - 100) / 100, 0, 1);
     if (Math.abs(cam.fov - wantFov) > 0.05) { cam.fov = IW.damp(cam.fov, wantFov, 2, dt); cam.updateProjectionMatrix(); }
   };

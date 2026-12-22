@@ -50,9 +50,11 @@
     $('tGear').classList.toggle('on', P.gearWant > 0.5);
     const d = P.state === 'fly' && P.canAutoland(); $('tLand').style.opacity = d && d !== 'enemy' ? 1 : 0.35;
     if (tid == null && I.throttle != null && Math.abs(I.throttle - P.throttle) > 0.02) TC.syncThrottle();   // a relaunch or auto-land changed it
-    const portrait = IW.touch && innerHeight > innerWidth && !TC.upright;
-    $('portrait').hidden = !(portrait && IW.playing()); TC.blocked = portrait && IW.playing();   // main.js holds the simulation while this card is up
+    TC.card();
   };
+  // the "turn your phone" card: only over the flight itself, never over a menu, the pause screen or the results
+  TC.card = function () { const up = IW.touch && innerHeight > innerWidth && !TC.upright && IW.playing(); $('portrait').hidden = !up; TC.blocked = up; };   // main.js holds the simulation while it is up
+  IW.on('screen', TC.card);
   $('portraitGo').addEventListener('click', () => { TC.upright = true; $('portrait').hidden = true; });
   TC.reset = function () { I.stick.x = I.stick.y = 0; I.stick.active = false; knob.style.transform = ''; if (IW.touch) { I.throttle = IW.player.throttle; fill.style.height = Math.max(8, IW.player.throttle * 100) + '%'; } };
 })();
