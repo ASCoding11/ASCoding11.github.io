@@ -152,8 +152,9 @@ PART.looks = async () => {
 // --------------------------------------------------------------------------------------------------------- contrast
 PART.contrast = async () => {
   const c = await context({ ctx: { viewport: { width: 420, height: 300 } } }), p = await open(c, '&locker=1&bots=1&seed=11'); await p.evaluate(() => HK.Game.startSolo('T'));
-  const r = await p.evaluate(() => {
+  const r = await p.evaluate(async () => {
     const K = window.__HK__, M = HK.Match, W = HK.World, me = M.me, L = HK.Locker, out = { rows: {}, surf: {}, area: {} };
+    if (window.AutoRes) AutoRes.off();          // (every picture at the same size)
     K.manual(true); document.querySelectorAll('.lk-note').forEach(e => e.remove());
     let T = 200; M.time = () => T; performance.now = () => 100000;          // (no wind: only the person changes)
     let seed = 1; Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -179,6 +180,11 @@ PART.contrast = async () => {
     const px = cx + 3, pz = cz + 3, py = y(px, pz);
     const person = (b, outfit) => { seed = 7; const ch = new HK.Char('p', { name: '', color: b.col, look: HK.lookOf(b.look) }); ch.reset(px, py, pz, 0.5); ch.worn = { outfit, pack: 0, bow: 0, victory: 0 }; for (let i = 0; i < 20; i++) ch.animate(1 / 30); return ch; };
     let bare = null;
+    // (what the page still builds bit by bit after the match starts, done first, or the ground changes under the pictures)
+    for (let i = 0; i < 40; i++) { K.draw(); await new Promise(k => setTimeout(k, 100)); }
+    // (the page must get a breath between pictures, or it keeps every one of them in memory)
+    const breath = () => new Promise(k => setTimeout(k, 0));
+    const each = async (l, fn) => { const o = []; for (let i = 0; i < l.length; i++) { o.push(fn(l[i], i)); await breath(); } return o; };
     const pixels = ch => { M.chars.push(ch); const d = grab(); M.chars.length = 0; if (ch.body) { HK.Body.drop(ch.body); ch.body = null; } const l = []; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - bare[i]) + Math.abs(d[i + 1] - bare[i + 1]) + Math.abs(d[i + 2] - bare[i + 2]) > 14 && (i / 4 / w | 0) < h * 0.93) l.push(lab(d[i], d[i + 1], d[i + 2])); return l; };
     const items = L.kit.items.outfit;
     for (const [when, t] of [['day', 200], ['night', 510]]) {
@@ -187,11 +193,30 @@ PART.contrast = async () => {
       out.surf[when] = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, v.map(Math.round)]));
       K.free([px + 3.2, py + 1.5, pz + 5.1, px, py + 0.95, pz, 24]); grab(); bare = new Uint8ClampedArray(grab());
       const score = l => Object.fromEntries(Object.entries(S).map(([k, s]) => [k, l.reduce((a, v) => a + Math.hypot(v[0] - s[0], v[1] - s[1], v[2] - s[2]), 0) / l.length]));
-      const least = q => Math.min(...Object.values(q)), free = base.map(b => { const l = pixels(person(b, 0)), q = score(l); return { b, q, n: l.length }; }).sort((a, b) => least(a.q) - least(b.q));
+      const least = q => Math.min(...Object.values(q)), free = (await each(base, b => { const l = pixels(person(b, 0)), q = score(l); return { b, q, n: l.length }; })).sort((a, b) => least(a.q) - least(b.q));
       const row = out.rows[when] = { free: {}, freeLeast: least(free[0].q), freeMid: least(free[12].q), n: free[0].n, items: {} };
       for (const k in S) row.free[k] = Math.min(...free.map(v => v.q[k]));
       // each outfit on the two contenders who were hardest to see in their own clothes
-      for (const it of items) { const two = [free[0], free[1]].map(v => { const l = pixels(person(v.b, it.no)); return { q: score(l), n: l.length / v.n }; }); row.items[it.name] = { q: Object.fromEntries(Object.keys(S).map(k => [k, Math.min(two[0].q[k], two[1].q[k])])), n: Math.min(two[0].n, two[1].n), n1: Math.max(two[0].n, two[1].n) }; }
+      for (const it of items) { const two = await each([free[0], free[1]], v => { const l = pixels(person(v.b, it.no)); return { q: score(l), n: l.length / v.n }; }); row.items[it.name] = { q: Object.fromEntries(Object.keys(S).map(k => [k, Math.min(two[0].q[k], two[1].q[k])])), n: Math.min(two[0].n, two[1].n), n1: Math.max(two[0].n, two[1].n) }; }
+      // each pack from behind and each bow in the hand, by their own pixels alone (with it less without it), close by and as
+      // they are drawn far off: they must stand out at least as much as the free look that stands out least, seen the
+      // same way (the same rule as for the outfits)
+      row.gear = {};
+      for (const kind of ['pack', 'bow']) {
+        const hold = (b, no, what) => { seed = 7; const ch = new HK.Char('p', { name: '', color: b.col, look: HK.lookOf(b.look) }); ch.reset(px, py, pz, kind === 'pack' ? 0.5 + Math.PI : 0.5 - 0.9); ch.worn = { outfit: 0, pack: kind === 'pack' ? no : 0, bow: kind === 'bow' ? no : 0, victory: 0 }; ch.hasPack = kind === 'pack' && what; if (ch.hasPack) ch.pack = [null, null, null, null, null, null]; if (kind === 'bow') { ch.belt = [{ type: 'bow', n: 1 }, null, null, null]; ch.sel = 0; ch.refreshItem(); } for (let i = 0; i < 20; i++) ch.animate(1 / 30); return ch; };
+        const shot = (b, no, what) => { const ch = hold(b, no, what), bow0 = L.bow, draw0 = HK.Items.drawAt; if (kind === 'bow' && !what) { L.bow = () => false; HK.Items.drawAt = function (k) { if (k !== 'bow') draw0.apply(this, arguments); }; } M.chars.push(ch); const d = new Uint8ClampedArray(grab()); M.chars.length = 0; HK.Body.drop(ch.body); ch.body = null; L.bow = bow0; HK.Items.drawAt = draw0; return d; };
+        const own = (a, z) => { const l = []; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - z[i]) + Math.abs(a[i + 1] - z[i + 1]) + Math.abs(a[i + 2] - z[i + 2]) > 14 && (i / 4 / w | 0) < h * 0.93) l.push(lab(a[i], a[i + 1], a[i + 2])); return l; };
+        K.free([px + 3.2, py + 1.5, pz + 5.1, px, py + 1.15, pz, kind === 'pack' ? 9 : 14]); grab(); const none = new Uint8ClampedArray(grab()), hd = HK.Body.hiDist, fb = L.parts.FAR.bow;
+        const least24 = {}; { const all = await each(free, v => score(own(shot(v.b, 0, false), none))); for (const s in S) least24[s] = Math.min(...all.map(q => q[s])); }
+        for (const far of [false, true]) {
+          HK.Body.hiDist = far ? 0 : 30; L.parts.FAR.bow = () => far ? 0 : 1e3;
+          const two = [free[0].b, free[1].b], off = await each(two, b => shot(b, 0, false));
+          const plain = await each(two, (b, i) => { const d = shot(b, 0, true), l = own(d, off[i]); return { q: score(l), n: l.length, whole: own(d, none).length }; }), key = kind + (far ? ' far off' : '');
+          const G = row.gear[key] = { free: least24, plain: Object.fromEntries(Object.keys(S).map(s => [s, Math.min(plain[0].q[s], plain[1].q[s])])), n: plain[0].n, items: {} };
+          for (const it of L.kit.items[kind]) { const q = await each(two, (b, i) => { const d = shot(b, it.no, true), l = own(d, off[i]); l.whole = own(d, none).length; return { q: score(l), n: kind === 'pack' ? l.whole / plain[i].whole : l.length / plain[i].n }; }); G.items[it.name] = { q: Object.fromEntries(Object.keys(S).map(s => [s, Math.min(q[0].q[s], q[1].q[s])])), n: Math.min(q[0].n, q[1].n) }; }
+        }
+        HK.Body.hiDist = hd; L.parts.FAR.bow = fb;
+      }
     }
     return out;
   });
@@ -204,6 +229,11 @@ PART.contrast = async () => {
       const { q, n, n1 } = R.items[k]; console.log('    ' + k.padEnd(30) + F(q));
       for (const s in q) ok(q[s] >= R.free[s], k + ' against ' + s + ' by ' + when + ': ' + q[s].toFixed(1) + ', the free looks at least ' + R.free[s].toFixed(1));
       ok(n > 0.93, k + ' is smaller to see: ' + n.toFixed(2)); ok(n1 < 1.2, k + ' is much bigger to see: ' + n1.toFixed(2));
+    }
+    for (const kind in R.gear) {
+      const g = R.gear[kind]; ok(g.n > 200, 'the plain ' + kind + ' is in the picture (' + g.n + ' pixels)');
+      console.log('    ' + (kind + ': free looks, the least').padEnd(34) + F(g.free) + '   the plain one: ' + F(g.plain));
+      for (const k in g.items) { const { q, n } = g.items[k]; console.log('    ' + ('  ' + k).padEnd(34) + F(q)); for (const s in q) ok(q[s] >= g.free[s], kind + ' ' + k + ' against ' + s + ' by ' + when + ': ' + q[s].toFixed(1) + ', the free looks at least ' + g.free[s].toFixed(1) + ', the plain one ' + g.plain[s].toFixed(1)); ok(n > (kind[0] === 'p' ? 0.93 : 0.85), kind + ' ' + k + ' is smaller to see than the plain one: ' + n.toFixed(2)); }
     }
   }
   await c.close();
@@ -427,7 +457,23 @@ PART.cost = async () => {
     out.q = HK.settings.quality; return out;
   });
   console.log('  twelve in view on Fast [draw calls, triangles]: ' + JSON.stringify(r));
-  for (const d of [5, 30]) { const a = r['plain ' + d + ' m'], b = r['dressed ' + d + ' m']; ok(b[0] <= a[0] + 7, 'at ' + d + ' m: ' + (b[0] - a[0]) + ' more draw calls'); ok(b[1] - a[1] < (d < 10 ? 700000 : 130000), 'at ' + d + ' m: ' + (b[1] - a[1]) + ' more triangles'); }
+  for (const [d, most] of [[5, 1.25], [30, 1.1]]) { const a = r['plain ' + d + ' m'], b = r['dressed ' + d + ' m']; ok(b[0] <= a[0] + 6, 'at ' + d + ' m: ' + (b[0] - a[0]) + ' more draw calls'); ok(b[1] <= a[1] * most, 'at ' + d + ' m: ' + (b[1] / a[1]).toFixed(3) + ' times the triangles, at most ' + most); }
+  // each outfit's body against the plain one of the same person, over sixteen ways to look: the detailed one on Fast and on
+  // the other settings, and the far one (the same on all of them); and going to Fast in a match makes them again
+  const m = await p.evaluate(() => {
+    const L = HK.Locker, G = HK.Game, M = HK.Match, scene = new THREE.Scene(), n = g => g.index.count / 3, out = {}, was = HK.settings.quality;
+    const looks = Array.from({ length: 16 }, (_, i) => HK.lookOf({ s: 77 + i * 31, h: i % 5, c: -1, k: -1, b: -1, o: i % 3, f: -1, y: i >> 1 & 1, e: -1, m: 0, w: i % 4, n: i % 3 }));
+    for (const q of ['low', 'medium']) { HK.settings.quality = q; G.applyQuality();
+      looks.forEach((look, i) => { const c = new HK.Char('t', { name: '', color: M.COLORS[i % 12], look }), of = no => { c.worn = { outfit: no, pack: 0, bow: 0, victory: 0 }; const b = L.body(scene, c), r = [n(b.mk(1).geometry), n(b.lo.geometry)]; HK.Body.drop(b); return r; }, a = of(0);
+        for (const it of L.kit.items.outfit) { const b = of(it.no), o = out[it.name] || (out[it.name] = {}); for (const [k, v, u] of [[q, b[0], a[0]], ['far', b[1], a[1]]]) { const e = o[k] || (o[k] = [0, 0, 0, 0]); e[0] = Math.max(e[0], v / u); e[1] += v / 16; e[2] += u / 16; } } }); }
+    G.startSolo('T'); const me = M.me, K = window.__HK__; me.worn = { outfit: 9, pack: 1, bow: 0, victory: 0 }; me.hasPack = true; if (me.body) { HK.Body.drop(me.body); me.body = null; }
+    K.nodraw(false); const see = () => { K.free([me.pos.x, me.pos.y + 1.5, me.pos.z + 4, me.pos.x, me.pos.y + 1, me.pos.z, 50]); K.draw(); return [n(me.body.hi.geometry), n(me.body.pk.geometry)]; };
+    const a = see(); HK.settings.quality = 'low'; G.applyQuality(); const b = see(); HK.settings.quality = was; G.applyQuality(); K.nodraw(true); return { out, a, b };
+  });
+  console.log('  each outfit’s body, times the plain one at most [and triangles, plain → dressed, the mean of 16 looks]:');
+  for (const k in m.out) { const o = m.out[k], s = q => o[q][0].toFixed(2) + ' [' + Math.round(o[q][2] / (q === 'far' ? 2 : 1)) + ' → ' + Math.round(o[q][1] / (q === 'far' ? 2 : 1)) + ']'; console.log('    ' + k.padEnd(18) + 'Fast ' + s('low') + '   others ' + s('medium') + '   far off ' + s('far'));
+    ok(o.low[0] <= 1.5, k + ' on Fast: ' + o.low[0].toFixed(3) + ' times the plain body'); ok(o.medium[0] <= 2, k + ' on the higher settings: ' + o.medium[0].toFixed(3) + ' times the plain body'); ok(o.far[0] <= 1.5, k + ' far off: ' + o.far[0].toFixed(3) + ' times the plain body'); }
+  ok(m.b[0] < m.a[0] && m.b[1] < m.a[1], 'going to Fast in a match does not make gear lighter: ' + m.a + ' then ' + m.b);
   await c.close();
 };
 
