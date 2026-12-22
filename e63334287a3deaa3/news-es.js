@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The puppets got a lot creepier": "Las marionetas dan mucho más miedo",
+    "Creepier puppets": "Marionetas más siniestras",
+    "Vell, Pirouette, Gully and the Prompter are carved again from scratch: cracked paint, jointed wooden limbs, a jaw that drops open and eyes that follow you.": "Vell, Pirouette, Gully y el Apuntador están tallados de nuevo desde cero: pintura agrietada, brazos y piernas de madera articulados, una mandíbula que se abre y ojos que te siguen.",
+    "Your booth is a real 1960s projection room now, with a film projector, an old telephone, a hand-cranked generator and peeling plaster overhead.": "Tu cabina ahora es una auténtica sala de proyección de los años 60, con un proyector de cine, un teléfono antiguo, un generador de manivela y yeso desconchado en el techo.",
+    "All eight cameras look into rebuilt rooms: rows of theatre seats, a stage with a velvet curtain, and a dressing room mirror with a real reflection.": "Las ocho cámaras muestran salas nuevas: filas de butacas, un escenario con telón de terciopelo y un espejo de camerino con reflejo de verdad.",
+    "When the power runs out, Vell's glowing eyes now always show up in the left doorway.": "Cuando se acaba la energía, los ojos brillantes de Vell ahora siempre aparecen en la puerta izquierda.",
+    "Stringwatch": "Stringwatch",
     "Flood Crew: all 19 places look real now": "Flood Crew: los 19 lugares ahora parecen reales",
     "Every flood looks real": "Cada inundación parece real",
     "Pell Street is a real row of shops: loaves in the bakery, crates of fruit at the greengrocer, tins in the hardware shop, all mirrored in the flood.": "Pell Street ahora es una calle con tiendas de verdad: panes en la panadería, cajas de fruta en la frutería y latas en la ferretería, todo reflejado en el agua.",

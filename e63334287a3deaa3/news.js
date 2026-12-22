@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.148', title: 'The puppets got a lot creepier', kind: 'feature',
+     cover: 'Creepier puppets', tags: ['Stringwatch'], items: [
+      'Vell, Pirouette, Gully and the Prompter are carved again from scratch: cracked paint, jointed wooden limbs, a jaw that drops open and eyes that follow you.',
+      'Your booth is a real 1960s projection room now, with a film projector, an old telephone, a hand-cranked generator and peeling plaster overhead.',
+      'All eight cameras look into rebuilt rooms: rows of theatre seats, a stage with a velvet curtain, and a dressing room mirror with a real reflection.',
+      'When the power runs out, Vell\'s glowing eyes now always show up in the left doorway.']},
     {date: '2026-12-22', version: '2.147', title: 'Flood Crew: all 19 places look real now', kind: 'feature',
      cover: 'Every flood looks real', tags: ['Flood Crew'], items: [
       'Pell Street is a real row of shops: loaves in the bakery, crates of fruit at the greengrocer, tins in the hardware shop, all mirrored in the flood.',
