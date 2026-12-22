@@ -85,12 +85,14 @@
      and stops the player, 'ram' hits the rear quarter. roles: handed out in this order, the nearest unit always
      taking the first. vmax, see, corner: m/s they go at most, and shares of seeR and of turnV: at level 1 they are not
      trying very hard, so a player in a slow car of their own can shake them by turning off a few times.
+     Level 2 had four cars until December 2026: a driver turning at random got away in 1 chase in 10. With three it is
+     3 in 10 in the coupe and 2 in 10 in the sedan; slower cars or shorter sight changed far less.
      sev: the rolling crime weight that reaches the level. The zone radius is TUNING.heat.zoneR[i].
      Levels above TUNING.heat.built are not built: add rows 3 to 5 here (new tactics go in directTarget()). */
   const LEVELS = [
     { sev: 0, units: 0, tactic: 'none', vmax: 99, see: 1, corner: 1, roles: [] },
     { sev: 1, units: 2, tactic: 'box', vmax: 24, see: 0.85, corner: 0.75, roles: ['chase', 'flank'] },
-    { sev: 3, units: 4, tactic: 'ram', vmax: 99, see: 1, corner: 1, roles: ['chase', 'flank', 'block', 'flank'] }
+    { sev: 3, units: 3, tactic: 'ram', vmax: 99, see: 1, corner: 1, roles: ['chase', 'flank', 'block'] }
   ];
 
   const H = SW.heat = { level: 0, state: 'clear', zone: { x: 0, z: 0, r: 0 }, seen: false, units: [], timer: 0, bust: 0, LEVELS: LEVELS };

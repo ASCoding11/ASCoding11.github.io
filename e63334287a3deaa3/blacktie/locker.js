@@ -387,7 +387,7 @@
     finished: function (won, d, mm, fromStart, host) {
       watch(); if (!won) return KIT.lost();
       var p = RP.G.player, clean = !p.kills && !RP.Run.stats.takedowns;
-      if (!d.free && !easy) KIT.best('hard:' + d.id, 1);
+      if (!d.free && !d.job && !easy) KIT.best('hard:' + d.id, 1);
       if (d.id === 'villa' && fromStart) { if (mm.unseen) KIT.best('ghost', 1); if (clean) KIT.best('clean', 1); }
       if (d.id === 'piazza' && fromStart && p.shots && p.hits / p.shots >= 0.5) KIT.best('aim', 1);
       if (d.id === 'chase') KIT.count('chase'); if (d.free) KIT.best('cleared', 1);

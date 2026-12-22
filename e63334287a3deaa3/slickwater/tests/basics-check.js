@@ -40,6 +40,9 @@ const HZ = 1000 / 60;
     // ---- the mouse let go without a key press (what Chrome does with the first Esc)
     let r = await p.evaluate((ms) => { SW.emit('pointerlock', false); const a = SW.state; __tick(ms, 2); SW.game.resume(); __tick(ms, 2); SW.hud.toggleMap(); SW.emit('pointerlock', false); return [a, SW.state, SW.hud.mapOpen()]; }, HZ);
     ok(r[0] === 'pause', 'letting the mouse go pauses'); ok(r[1] === 'play' && r[2] === false, 'with the map open it closes the map instead');
+    // ---- the big map holds the game still, and lets it go again
+    r = await p.evaluate((ms) => { SW.hud.toggleMap(); __tick(ms, 1); const a = SW.time; __tick(ms, 60); const b = SW.time; SW.hud.toggleMap(); __tick(ms, 60); return [b - a, SW.time - b, SW.state]; }, HZ);
+    ok(r[0] === 0 && r[1] > 0.5 && r[2] === 'play', 'time stands still while the big map is open (' + r[0] + ' s) and runs on after it (' + r[1].toFixed(2) + ' s)');
     // ---- the job clock
     r = await p.evaluate((ms) => { SW.mission.start('lunch-rush'); __tick(ms, 2); const a = SW.mission.clock.left, t1 = document.querySelector('.obj-clock').textContent, h1 = document.querySelector('.obj-clock').hidden; __tick(ms, 300); const t2 = document.querySelector('.obj-clock').textContent;
       SW.mission.clock.left = 9; __tick(ms, 2); const late = document.querySelector('.obj-clock').classList.contains('late'); SW.mission.fail('x'); __tick(ms, 2); return { a, t1, h1, t2, late, after: document.querySelector('.obj-clock').hidden, clock: SW.mission.clock }; }, HZ);

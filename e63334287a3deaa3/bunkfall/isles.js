@@ -1,12 +1,14 @@
 /*
  * The world of Bed Battles as you see it: sky, cloud sea, far islands, grass and vines on the blocks, beds, stalls, forges.
  * Drawing only; what is solid is decided by the `world` array in index.html, never from here.
- *   const I = BBIsles({ THREE, MK, PAL, TEAMS, SL, hi, env, scene, renderer, sun, atlas, GY, B, get, WX, WZ })
+ *   const I = BBIsles({ THREE, MK, PAL, TEAMS, SL, hi, env, scene, renderer, sun, atlas, GY, B, get, WX, WZ, gemPix })
+ *                                   gemPix: the moonstone as 16 rows of 16 pixels (tones '0'-'4', '.' empty), as in the HUD
  *   I.blockMat                      material of the blocks: soft bevels on open edges, sun shadow, patches of warmer grass
  *   I.EDGE(...)                     see buildChunk(): which sides of a face are open edges
  *   I.detail(x0, x1, z0, z1)        a mesh of grass, flowers, vines, leaf tufts, crystal shards and hanging rock for a chunk (or null)
  *   I.bed(t), I.stall(t), I.forge(gn), I.banner(t)   groups, already in place
- *   I.coins                         geometry and material of the copper, silver and moonstone waiting on a forge
+ *   I.coins                         geometry and material of a copper ingot, a silver ingot and a moonstone (pixel-art voxels;
+ *                                   origin at the middle of the bottom): what drops out of a forge
  *   I.ember, I.seed, I.arrow        geometry of thrown things (I.mat, or I.glow for the ember)
  *   I.relight()                     something solid changed: draw the sun's shadows again (they are still, so they cost nothing between)
  *   I.tick(t, camera)               every frame: sky follows the camera, clouds drift, grass sways, forges turn
@@ -14,7 +16,7 @@
 (function () {
   'use strict';
   window.BBIsles = function (X) {
-    const { THREE, MK, PAL, TEAMS, SL, hi, env, scene, renderer, sun, atlas, GY, B, get, WX, WZ } = X;
+    const { THREE, MK, PAL, TEAMS, SL, hi, env, scene, renderer, sun, atlas, GY, B, get, WX, WZ, gemPix } = X;
     const PI = Math.PI, TAU = PI * 2, { lerp, clamp } = MK, CX = WX / 2, CZ = WZ / 2, CREAM = '#fff4e2', WOOD = '#a06a42', WOODD = '#74472e', INK = '#241d42';
     const rgb = (h) => new THREE.Color(h), P = (g, c, o) => MK.paint(g, c, o || { r: 0.85 }), ball = (rx, ry, rz, s) => MK.ball(rx, ry, rz, s || (hi ? 12 : 8)), noUv = (g) => { g.deleteAttribute('uv'); return g; };
     const turn = (p, s, o) => MK.turn(p[0][1] > p[p.length - 1][1] ? p.slice().reverse() : p, s, o);   // outlines may be written from the top down
@@ -260,11 +262,55 @@
       lamp(g, -0.72, 1.6, 0.6, 2.6); lamp(g, 0.72, 1.6, 0.6, 2.6); return g;
     }
     // ---------- forges ----------
-    const coin = () => { const G = [P(turn([[0, 0.022], [0.115, 0.022], [0.12, 0.034], [0.15, 0.034], [0.158, 0.026], [0.158, -0.026], [0.15, -0.034], [0.12, -0.034], [0.115, -0.022], [0, -0.022]], hi ? 18 : 10), '#f0935a', { r: 0.32, m: hi ? 0.35 : 0 })]; for (const s of [-1, 1]) G.push(P(MK.at(MK.slab(SL.iconShape('circle', 0.045), 0.012, 0.003), 0, s * 0.026, 0, PI / 2), '#ffc79a', { r: 0.3, m: hi ? 0.3 : 0 })); return MK.join(G); };
-    const ingot = () => P(MK.loft([{ y: -0.045, w: 0.17, f: 0.095, n: 6 }, { y: 0.045, w: 0.135, f: 0.065, n: 6 }], { seg: 16, sub: 1, cap: 'flat', turn: PI / 4 }), (x, y) => y > 0.04 ? '#ffffff' : '#ccd3e4', { r: 0.25, m: hi ? 0.35 : 0 });
-    const gem = (k) => { const g = turn([[0, -0.2 * k], [0.085 * k, -0.08 * k], [0.13 * k, 0.05 * k], [0.08 * k, 0.12 * k], [0, 0.13 * k]], 7, { crease: 1 }).toNonIndexed(); g.computeVertexNormals(); return P(g, (x, y) => MK.mix('#4fd6c6', '#eafffb', clamp(y / k * 2.4 + 0.45, 0, 1)), { r: 0.08, e: 0.45 }); };
-    const coins = { geo: { cu: coin(), ag: ingot(), mo: MK.join([gem(1.05)]) }, mat: { cu: mat, ag: mat, mo: mat } };
-    const spinGeo = { cu: MK.join([MK.at(MK.at(coin(), 0, 0, 0, PI / 2), -0.26, 0, 0, 0, 0, 0, 1.5), MK.at(ingot(), 0.28, 0, 0, 0, PI / 2, 0.35, 1.4)]), mo: MK.join([gem(2.4)]) };
+    // ---------- currency: chunky pixel-art ingots and a cut gem, made of little cubes (one voxel = 1/32 block) ----------
+    // Each visible face of each voxel is one flat colour, so they read as pixel art up close and as a solid bar of metal from
+    // further away. Origin: the middle of the bottom, so a dropped one sits on the ground.
+    const VX = 1 / 32, DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    const hash = (x, y, z, d) => { const v = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719 + d * 11.13) * 43758.5453; return v - Math.floor(v); };
+    function vox(cells, paint, s, vx) {   // cells [[x, y, z]]; paint(x, y, z, d) -> '#hex' for the face toward DIRS[d]; s [roughness, metal, glow]; vx: voxel size
+      const has = new Set(cells.map((c) => c.join())), pos = [], nor = [], col = [], srf = [], ix = [], VX = vx || 1 / 32;
+      let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, oy = 1e9; for (const [x, y, z] of cells) { x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); z0 = Math.min(z0, z); z1 = Math.max(z1, z + 1); oy = Math.min(oy, y); }
+      const ox = (x0 + x1) / 2, oz = (z0 + z1) / 2;
+      for (const [x, y, z] of cells) for (let d = 0; d < 6; d++) {
+        const n = DIRS[d]; if (has.has((x + n[0]) + ',' + (y + n[1]) + ',' + (z + n[2]))) continue;
+        const a = d >> 1, u = (a + 1) % 3, v = (a + 2) % 3, c = [x, y, z], q = MK.rgb(paint(x, y, z, d)), b = pos.length / 3; if (n[a] > 0) c[a] += 1;
+        for (const [du, dv] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { const p = c.slice(); p[u] += du; p[v] += dv; pos.push((p[0] - ox) * VX, (p[1] - oy) * VX, (p[2] - oz) * VX); nor.push(n[0], n[1], n[2]); col.push(q[0], q[1], q[2]); srf.push(s[0], hi ? s[1] : 0, s[2]); }
+        if (n[a] > 0) ix.push(b, b + 1, b + 2, b, b + 2, b + 3); else ix.push(b, b + 2, b + 1, b, b + 3, b + 2);
+      }
+      const g = new THREE.BufferGeometry(), put = (k, arr, m) => g.setAttribute(k, new THREE.Float32BufferAttribute(arr, m));
+      put('position', pos, 3); put('normal', nor, 3); put('color', col, 3); put('surf', srf, 3); g.setIndex(ix); g.computeBoundingSphere(); return g;
+    }
+    // an ingot: 10 x 5 voxels, two layers and a narrower top, lit from the -x/-z side like everything else
+    function ingot(T) {
+      const cells = []; for (let y = 0; y < 3; y++) for (let x = 0; x < 10; x++) for (let z = 0; z < 5; z++) if (y < 2 || (x > 0 && x < 9 && z > 0 && z < 4)) cells.push([x, y, z]);
+      return vox(cells, (x, y, z, d) => {
+        const r = hash(x, y, z, d);
+        if (d === 3) return T[0];
+        if (d === 2) {
+          if (y < 2) return r < 0.2 ? T[4] : T[3];                                   // the step round the top
+          if (x === 1 || z === 1) return r < 0.75 ? T[4] : T[3];                     // the lit rim
+          if (x === 8 || z === 3) return r < 0.7 ? T[2] : T[3];
+          return r < 0.08 ? T[4] : r < 0.16 ? T[2] : T[3];
+        }
+        let k = y === 2 ? 3 : 2; if (d === 0 || d === 4) k -= y ? 1 : 2;             // faces away from the light are darker
+        if (r < 0.07) k = Math.max(0, k - 1); else if (r > 0.95) k = Math.min(4, k + 1);
+        return T[k];
+      }, [0.4, 0.2, 0]);
+    }
+    // the moonstone: the same 16 x 16 picture as in the HUD, two voxels thick with a dark rim, the way a block game shows a
+    // dropped item; it stands up and turns. Its edges take the darker tone of the pixel next to them.
+    function gem() {
+      const T = ['#17646b', '#2a9c9c', '#4fd6c6', '#9df3e6', '#f0fffc'], INK = '#0d3438', on = (x, y) => y >= 0 && y < 16 && x >= 0 && x < 16 && gemPix[y][x] !== '.', cells = [], tone = {};
+      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+        const t = on(x, y) ? T[+gemPix[y][x]] : on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1) ? INK : null; if (!t) continue;
+        for (let z = 0; z < 2; z++) { cells.push([x, 15 - y, z]); tone[x + ',' + (15 - y)] = t; }
+      }
+      return vox(cells, (x, y, z, d) => { const t = tone[x + ',' + y]; if (d >= 4 || t === INK) return t; const i = T.indexOf(t); return T[Math.max(0, i - 1)]; }, [0.12, 0, 0.3], 1 / 44);
+    }
+    const COPPER = ['#7a3b1c', '#b2602e', '#e08a4c', '#f6ad6c', '#ffd8a6'], SILVER = ['#4f535c', '#7b808a', '#a9aeb8', '#d4d8df', '#f7f9fc'];
+    const coins = { geo: { cu: ingot(COPPER), ag: ingot(SILVER), mo: gem() }, mat: { cu: mat, ag: mat, mo: mat } };
+    // what turns above a forge: a copper ingot with a silver one across it, or a big moonstone
+    const spinGeo = { cu: MK.join([MK.at(ingot(COPPER), 0, 0, 0, 0, 0, 0, 2.4), MK.at(ingot(SILVER), 0, 3 * VX * 2.4, 0, 0, PI / 2, 0, 2.4)]), mo: MK.at(gem(), 0, 0, 0, 0, 0, 0, 2.6) };
     const padGeo = new Map();
     function forge(gn) {
       const moon = gn.kind === 'mo', c = moon ? PAL.moon : gn.team >= 0 ? TEAMS[gn.team].col : PAL.copper, g = new THREE.Group(); g.position.set(gn.x, gn.y, gn.z); keepBare(gn.x, gn.z, 1.25);

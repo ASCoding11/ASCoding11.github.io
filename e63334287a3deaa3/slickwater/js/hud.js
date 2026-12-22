@@ -133,8 +133,9 @@
     // heat (top right)
     D.heat = el('div', 'sw-heat plate', tr); D.heat.setAttribute('data-box', 'heat'); D.heat.setAttribute('role', 'status');
     let chev = '';
-    for (let i = 0; i < 5; i++) { const x = i * 27; chev += '<polygon class="chev" points="' + [x, 2, x + 15, 2, x + 27, 16, x + 15, 30, x, 30, x + 12, 16].join(',') + '"/>'; }
-    D.heat.innerHTML = '<div class="heat-row"><span class="heat-lbl">' + T('HEAT') + '</span><svg class="heat-flags" viewBox="-2 0 137 32" aria-hidden="true">' + chev + '</svg></div>' +
+    const built = SW.TUNING.heat.built;                    // one flag for each level there is, no empty ones for levels that are not built
+    for (let i = 0; i < built; i++) { const x = i * 27; chev += '<polygon class="chev" points="' + [x, 2, x + 15, 2, x + 27, 16, x + 15, 30, x, 30, x + 12, 16].join(',') + '"/>'; }
+    D.heat.innerHTML = '<div class="heat-row"><span class="heat-lbl">' + T('HEAT') + '</span><svg class="heat-flags" style="width:' + Math.round((built * 27 + 2) * 1.0625) + 'px" viewBox="-2 0 ' + (built * 27 + 2) + ' 32" aria-hidden="true">' + chev + '</svg></div>' +
       '<div class="heat-foot"><span class="heat-state"></span><span class="heat-bar"><i></i></span></div>';
     D.chevs = Array.prototype.slice.call(D.heat.querySelectorAll('.chev'));
     D.heatState = D.heat.querySelector('.heat-state'); D.heatBar = D.heat.querySelector('.heat-bar'); D.heatBarI = D.heatBar.firstChild;
@@ -635,7 +636,7 @@
   function updateHeat() {
     const Hh = SW.heat, lvl = Hh ? SW.clamp(Math.round(num(Hh.level, 0)), 0, 5) : 0, st = Hh && lvl > 0 ? String(Hh.state || 'pursuit') : '';
     show(D.heat, lvl > 0);
-    if (lvl !== lastHeat.lvl) { for (let i = 0; i < 5; i++) D.chevs[i].classList.toggle('on', i < lvl); D.heat.setAttribute('aria-label', T('Heat level {n} of 5', { n: lvl })); lastHeat.lvl = lvl; }
+    if (lvl !== lastHeat.lvl) { D.chevs.forEach((c, i) => c.classList.toggle('on', i < lvl)); D.heat.setAttribute('aria-label', T('Heat level {n} of {m}', { n: lvl, m: D.chevs.length })); lastHeat.lvl = lvl; }
     if (st !== lastHeat.state) { D.heat.setAttribute('data-state', st); txt(D.heatState, st === 'search' ? T('SEARCHING') : st === 'pursuit' ? T('PURSUIT') : T(st.toUpperCase())); lastHeat.state = st; }
     const lose = SW.TUNING.heat.lose || 6, tm = st === 'search' && Hh ? SW.sat(num(Hh.timer, 0) / lose) : 0;
     show(D.heatBar, st === 'search');

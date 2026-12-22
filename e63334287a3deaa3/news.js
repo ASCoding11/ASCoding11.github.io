@@ -117,6 +117,27 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.141', title: 'Bed Battles: faster fights, real loot drops', kind: 'feature',
+     cover: 'Faster, snappier fights', tags: ['Bed Battles'], items: [
+      'Copper and silver ingots and moonstones now pop out of the forges and land on the pad, ready to grab.',
+      'New pixel-art ingots and moonstone, in the world and in your HUD.',
+      'Walk, sprint and sneak faster, and build twice as fast when you hold Place.',
+      'Quicker combos: shorter hit cooldown and a snappier sword swing.',
+      'Blocks crack in ten stages as you dig and burst into chunks when they break.']},
+    {date: '2026-12-22', version: '2.140', title: 'Putt Putt: a toy town round every hole', kind: 'feature',
+     cover: 'A toy town round every hole', tags: ['Putt Putt'], items: [
+      'Every hole has its own set: beach huts at Sandbar Bend, a big top at Loop-de-Loop, a castle at Grand Tour.',
+      'Bumpers are toadstools with a rubber ring, gates are little steam engines, and the spinner is a candy-striped bar.',
+      'Balls have dimples and a stripe, so you can see them roll.',
+      'Wooden peg people watch your ball and hop when it drops in.',
+      'Fixed: the ponds on Sandbar Bend, Grand Tour and some daily holes were hidden under the felt. Now you can see them before you splash.']},
+    {date: '2026-12-22', version: '2.139', title: 'Shell Crackers: new guns, new faces and rebuilt maps', kind: 'feature',
+     cover: 'New guns, faces and maps!', tags: ['Shell Crackers'], items: [
+      'All seven guns are rebuilt from the grip up, and now you hold them in oven mitts.',
+      'Every egg gets a bigger, cheekier face and a pair of yellow boots that step as it runs.',
+      'Hits show: cracks now spread across the shell the more damage an egg takes.',
+      'The block cars, buses and trees are real ones now, and every map has proper windows, crates, hay bales and lamps.',
+      'Every wall and hiding spot is exactly where you left it.']},
     {date: '2026-12-22', version: '2.138', title: 'Props vs Hunters gets all-new models', kind: 'feature',
      cover: 'Every object remodeled!', tags: ['Props vs Hunters'], items: [
       'All 95 kinds of object are rebuilt: teddy bears with bow ties, leafy plants, plaid armchairs, stocked vending machines',

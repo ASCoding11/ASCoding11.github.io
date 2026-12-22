@@ -151,7 +151,10 @@
   };
   /* which loadout the next figure of this kind wears: see the top of this file */
   const order = {};
+  /* G.next: WWII Frontline: Warzone: the next figure made wears this kit (an outfit from the Locker, looks-mp.js: its number + 100) */
+  G.next = 0;
   G.pick = (kind) => {
+    if (G.next) { const n = G.next; G.next = 0; if (G.outfit(kind, n)) return n; }
     const L = G.KITS[kind]; if (!L) return 0;
     if (G.force && G.force[kind] !== undefined) return G.force[kind] % L.length;
     if (kind === 'f') return (MO.squad && MO.squad.list ? MO.squad.list.length : 0) % L.length;
@@ -185,7 +188,8 @@
     ]
   };
   const wk = {};
-  G.kit = (kind, i) => { const L = G.KITS[kind]; if (!L) return null; i %= L.length; if (!G.winter()) return L[i];
+  G.outfit = (kind, i) => (i >= 100 && MO.looks && MO.looks.outKit ? MO.looks.outKit(kind, i) : null);
+  G.kit = (kind, i) => { const L = G.KITS[kind]; if (!L) return null; const o = G.outfit(kind, i); if (o) return o; i %= L.length; if (!G.winter()) return L[i];
     return wk[kind + i] || (wk[kind + i] = Object.assign({}, L[i], G.WINTER[kind][i], { winter: 1 })); };
 
   /* ---- shapes */
