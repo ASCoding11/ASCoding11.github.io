@@ -18,11 +18,16 @@
    fight     enemy fighters can be beaten: no faster than you flat out, slower round a long turn, and only 1 / 2 / 3 on you at
              once; a new save starts on Recruit and a saved difficulty is left alone.
    ending    pausing just after a win or a death still brings the results or the failed screen.
-   layout    on a phone, upright (390x844, 360x740) and sideways (844x390, 667x375), in English and Spanish, with the longest words
-             up: no control, panel or line of text lies over another or leaves the screen, also after the phone is turned.
+   layout    on a phone, upright (390x844 down to 360x640) and sideways (844x390, 667x375), in English and Spanish, with the longest words
+             up: no control, panel or line of text lies over another or leaves the screen, also after the phone is turned; in a hard
+             climb the words that the gun sight passes over go faint.
    spanish   every text in the scripts, the page and the tables has its Spanish; with the switch on ES every screen, film chart, HUD and
              message shows Spanish only, and nothing is cut off; the switch turns the page back exactly.
    ground    guns, tanks, hangars and masts are really drawn from 1,000 m, and the guns stand on trodden ground.
+   trips     strike missions: rearmed, you are back in the air short of the target, at a fair place or not at all; every tank of
+             Kalder Reef is a checkpoint, and older checkpoints open where they were.
+   low       on Low every light copy (assets/lite.gz) fits its model, beside the carrier there are under 80,000 triangles, near and
+             far copies change over, the menu does not wait for the ground's models, and without the file the full models are drawn.
    touch     on a phone, in both languages, no order, radio line, message, prompt or menu names a key or the mouse.
    open      with the preview gate off (as on the day it opens): nothing of stats.js shows in flight, in a film or over the
              pause menu, on a phone or a laptop, and its button is in the title menu. */
@@ -238,13 +243,21 @@ const PARTS = {
       };
       // where the gun sight rests in level flight at this size: really flown, until the camera has settled
       fr.sight = {}; fr.rest = async () => { __IW__.god(true); __IW__.teleport(2000, 700, 2000, 0, 0, 1, 110); for (let i = 0; i < 16; i++) { __IW__.step(15); await new Promise(r => setTimeout(r, 5)); } __IW__.render(); const v = P.render.clone().addScaledVector(P.fwd(), IW.TUNING.guns.converge).project(IW.world.camera); return fr.sight[innerWidth + 'x' + innerHeight] = Math.round((1 - v.y) / 2 * innerHeight); };
+      // pulled up hard, the sight climbs over the words: every one it lies on is faint, and none is once it is clear of them
+      fr.climb = async () => { __IW__.god(true); IW.hud.reset(); IW.hud.show(true); __IW__.teleport(2000, 700, 2000, 0, 0, 1, 150); const o = { over: 0, solid: 0, faint: 0 };
+        for (let i = 0; i < 70; i++) { if (i % 30 === 0) { IW.hud.say('Kestrel Field', longest(says)); IW.hud.toast('Enemy aircraft too close to land'); } IW.input.throttle = 1; IW.input.stick.active = true; IW.input.stick.x = 0; IW.input.stick.y = i < 45 ? 1 : 0; __IW__.step(4); __IW__.render(); await new Promise(r => setTimeout(r, 4));
+          const v = P.render.clone().addScaledVector(P.fwd(), IW.TUNING.guns.converge).project(IW.world.camera), x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight; if (v.z > 1) continue;
+          for (const id of ['sub', 'toast', 'prompt']) { const e = document.getElementById(id), q = e.getBoundingClientRect(); if (!e.checkVisibility({ checkOpacity: true })) continue; const f = e.hasAttribute('data-faint'); if (x > q.left && x < q.right && y > q.top && y < q.bottom) { o.over++; if (!f) o.solid++; } else if (f && (y < q.top - 40 || y > q.bottom + 40)) o.faint++; } }
+        IW.input.stick.active = false; IW.input.stick.y = 0; return o; };
     }, says);
-    for (const [w, h] of [[390, 844], [360, 740], [844, 390], [667, 375]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400); const y = await p.evaluate(() => LAY.rest()); ok(y > h * 0.35 && y < h * 0.6, w + 'x' + h + ': the gun sight in level flight is found', y); for (const lang of ['en', 'es']) {
+    for (const [w, h] of [[390, 844], [360, 740], [375, 667], [390, 664], [360, 640], [844, 390], [667, 375]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400); const y = await p.evaluate(() => LAY.rest()); ok(y > h * 0.35 && y < h * 0.6, w + 'x' + h + ': the gun sight in level flight is found', y); for (const lang of ['en', 'es']) {
       await p.evaluate(l => { IW.hud.resize(); if (window.BackRoomLang) BackRoomLang.set(l); }, lang); await p.waitForTimeout(100); const bad = []; let n = 0;
       for (const [s, o] of [['deck', 'reef'], ['approach', 'herons'], ['autoland', 'reef'], ['gear', 'herons'], ['trouble', 'reef']]) { const r = await p.evaluate(([s, o]) => LAY.scene(s, o), [s, o]); n += r.n; r.bad.forEach(x => bad.push(s + ': ' + x)); if (process.env.SHOT) { await p.evaluate(() => { document.body.classList.add('playing'); document.getElementById('portrait').hidden = true; }); await p.screenshot({ path: process.env.SHOT + '_' + w + '_' + lang + '_' + s + '.png' }); } }
       ok(!bad.length && n > 60, w + 'x' + h + ' ' + lang + ': nothing overlaps or leaves the screen', bad.length ? bad : n);
     } }
     for (const [w, h] of [[390, 844], [844, 390]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400); const r = await p.evaluate(() => LAY.scene('trouble', 'reef', true)); ok(!r.bad.length, 'turned to ' + w + 'x' + h + ' in flight: the same', r.bad); }
+    await start(p, 'dawnstrike');
+    for (const [w, h] of [[844, 390], [375, 667]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(400); const r = await p.evaluate(() => { IW.hud.resize(); return LAY.climb(); }); ok(r.over > 3 && !r.solid && !r.faint, w + 'x' + h + ': in a hard climb the words the gun sight passes over go faint', r); }
     // the "turn your phone" card: over the flight, never over the pause screen, a menu or the results
     await p.setViewportSize({ width: 390, height: 844 }); await start(p, 'dawnstrike');
     const card = await p.evaluate(async () => { const o = {}, on = () => !document.getElementById('portrait').hidden, wait = () => new Promise(r => setTimeout(r, 60)); IW.touchUI.upright = false; __IW__.render(); o.flying = on(); IW.app.pause(); await wait(); o.pause = on(); IW.menus.show('settings'); o.settings = on(); IW.menus.show('pause'); IW.app.resume(); __IW__.render(); o.again = on(); await wait();
@@ -369,6 +382,53 @@ const PARTS = {
           const a = grab(); t.model.visible = false; const e = grab(); t.model.visible = true; best = Math.max(best, diff(a, e)); const I = W.islands.find(i => i.U && i.U.uWornP && i.U.uWornP.value.z > 0); if (I && /aa|flak/.test(kind)) { const q = I.U.uWornP.value.clone(); I.U.uWornP.value.set(0, 0, 0, 0); worn = Math.max(worn, diff(a, grab())); I.U.uWornP.value.copy(q); } await new Promise(r => setTimeout(r, 30)); }
         out[kind] = best; if (/aa|flak/.test(kind)) out[kind + ' ground'] = worn; } return out; });
     ok(Object.keys(seen).length >= 9 && Object.values(seen).every(v => v >= 3), 'from 1,000 m each of them is in the picture (dots that change when it goes)', seen); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  /* the trips home to rearm on the strike missions: the way back out is cut, and only to a fair place; Fire on Kalder Reef keeps
+     every fuel tank, and a checkpoint saved before it did still opens where it was */
+  async trips(b) {
+    const p = await open(b, { touch: true, vp: { width: 480, height: 300 } });
+    // land by auto-land from 4 km behind the ship and carry on until you are flying again (or stand on the deck, ready to launch)
+    const trip = o => p.evaluate(async o => { __IW__.god(true); const P = IW.player, U = IW.units, M = IW.mission, d = U.decks()[0], T0 = M.time;
+      if (P.grounded) { __IW__.teleport(P.pos.x, 600, P.pos.z, d.dir.x, 0, d.dir.z, 130); __IW__.step(90); }
+      const one = async () => { for (const e of U.planes) if (e.team === 'red' && e.pos.distanceTo(P.pos) < 9000 && e.pos.distanceTo(d.toWorld(0, 0, 0)) < 5000) e.gone = true; const w = d.toWorld(0, 500, -4000); __IW__.teleport(w.x, w.y, w.z, d.dir.x, 0, d.dir.z, 120); P.ammo = P.bombs = P.rockets = 0; P.hp = 40; __IW__.step(3); const a = M.time; IW.input.sim('land', true); for (let i = 0; i < 90 && P.state !== 'autoland'; i++) __IW__.step(1); IW.input.sim('land', false); for (let i = 0; i < 4000 && P.state !== 'rearm'; i++) __IW__.step(1); return +(M.time - a).toFixed(1); };
+      const first = await one(); if (o.twice) { for (let i = 0; i < 600 && P.state !== 'fly'; i++) __IW__.step(1); }
+      const second = o.twice ? await one() : 0, tm = M.time, tgt = () => { const q = M.objs.find(o => o.state === 'active' && !o.optional && o.marker), m = q && [].concat(q.marker()); return m && m.length ? Math.round(Math.min(...m.map(e => Math.hypot((e.pos || e).x - P.pos.x, (e.pos || e).z - P.pos.z)))) : null; };
+      if (o.ring) { const m = [].concat(M.objs.find(o => o.state === 'active' && !o.optional && o.marker).marker())[0].pos; for (let i = 0; i < 12; i++) for (const r of [4500, 5900]) { const a = i / 12 * Math.PI * 2; const e = U.spawnPlane({ kind: 'raider', role: 'drone', team: 'red', tag: 'ring', pos: new THREE.Vector3(m.x + Math.sin(a) * r, 800, m.z + Math.cos(a) * r), dir: new THREE.Vector3(0, 0, 1) }); e.role = 'fighter'; e.think = () => [e.dir, 60]; } }
+      for (let i = 0; i < 600 && P.state !== 'fly'; i++) __IW__.step(1);
+      const near = L => Math.round(Math.min(99999, ...L.map(e => e.pos.distanceTo(P.pos)))), r = { first, second, deck: +(M.time - tm).toFixed(1), air: !P.grounded, tgt: tgt(), foe: near(U.planes.filter(e => e.alive && e.team === 'red' && !e.isPlayer && !e.lame)), guns: near(U.ships.concat(U.structures).filter(e => e.alive && e.team === 'red' && (e.isShip || e.kind === 'flak'))), wing: near(U.byTag('wing').filter(w => w.alive)), full: P.hp > 99 && P.ammo > 1000 && P.bombs === P.loadout.bombs && P.rockets === P.loadout.rockets, h: Math.round(P.pos.y), thr: P.throttle, bar: IW.input.throttle, fade: +document.getElementById('fade').style.opacity };
+      if (r.air) { __IW__.step(60); r.after = Math.round(P.speed); let i = 0; for (; i < 60 && tgt() > 2800; i++) { const m = [].concat(M.objs.find(o => o.state === 'active' && !o.optional && o.marker).marker()).map(e => e.pos || e).sort((a, b) => a.distanceTo(P.pos) - b.distanceTo(P.pos))[0]; IW.input.stick.active = true; IW.input.throttle = 1; const l = m.clone().setY(P.pos.y).sub(P.pos).normalize().applyQuaternion(P.q.clone().invert()); IW.input.stick.x = Math.max(-1, Math.min(1, (-l.x * 3 - P.bank()) * 1.4)); IW.input.stick.y = Math.max(-0.5, Math.min(0.8, l.y * 4)); __IW__.step(60); } IW.input.stick.x = IW.input.stick.y = 0; IW.input.stick.active = false; r.secs = i + 1; }
+      return r; }, o || {});
+    for (const id of ['dawnstrike', 'reefraid', 'blackwater', 'lastlight']) { await start(p, id, 1);
+      let r = await trip({ twice: true }); ok(r.air && r.full && r.fade === 0 && r.tgt >= 4000 && r.tgt < 6500 && r.foe > 2300 && r.guns > 4100 && r.wing < 200 && r.h > 300 && r.h < 600 && r.thr > 0.5 && Math.abs(r.bar - r.thr) < 0.1 && r.after > 90, id + ': rearmed, you are back in the air short of the target, your wingmen with you, nothing on you', r);
+      ok(r.first > r.second + 4 && r.deck <= 5 && r.secs <= 30, id + ': the second landing is shorter, and the fight is less than 40 s from the wires', r);
+    }
+    await start(p, 'dawnstrike', 1); let r = await trip({ ring: true }); ok(!r.air && r.full, 'with fighters all round the target you launch from the deck instead', r);
+    await start(p, 'fleetshield', 1); r = await trip(); ok(!r.air && r.full, 'where you defend the ship you launch from it as ever', r);
+    // Kalder Reef, a tank at a time
+    const at = () => p.evaluate(() => ({ cp: IW.mission.cp, objs: IW.mission.objs.map(o => o.id + ':' + o.state).join(' '), left: ['fuel', 'radar', 'flak'].map(t => IW.units.byTag(t).filter(e => e.alive).length).join(), air: !IW.player.grounded, menu: (IW.menus.show('title'), document.getElementById('tNowL').textContent) }));
+    const burn = tag => p.evaluate(tag => { const e = IW.units.byTag(tag).find(e => e.alive); e.damage(1e6, IW.player, 'bomb', e.pos); __IW__.step(4); return IW.save.cp && JSON.parse(JSON.stringify(IW.save.cp)); }, tag);
+    await start(p, 'reefraid', 1); await p.evaluate(() => { __IW__.god(true); const w = IW.player.pos; __IW__.teleport(w.x, 700, w.z, 0, 0, 1, 130); __IW__.step(10); }); const saves = []; for (const t of ['fuel', 'fuel', 'fuel', 'radar', 'flak', 'flak', 'flak']) { const c = await burn(t); saves.push(c && c.idx); if (saves.length === 1) saves.first = c; if (saves.length === 4) saves.radar = c; }
+    ok(saves.join() === '0.3,0.6,1,1.5,1.5,1.5,2', 'Kalder Reef: every tank is kept, then the radar or the flak, then all', saves);
+    const back = async (cp, want) => { await p.evaluate(cp => { IW.app.toMenu(); IW.save.cp = cp; IW.menus.show('title'); }, cp); await p.evaluate(() => IW.app.continueGame()); await p.waitForFunction(() => IW.state() === 'play'); await p.evaluate(() => __IW__.step(5)); const g = await at(); ok(g.cp === cp.idx && g.left === want.left && want.objs.test(g.objs) && g.air && g.menu === want.menu, want.what, g); };
+    await back(saves.first, { left: '2,1,3', objs: /fuel:active radar:active flak:active/, menu: 'Checkpoint 1 is saved.', what: 'Continue after one tank: two are left' }); await back(saves.radar, { left: '0,0,3', objs: /fuel:done radar:done flak:active/, menu: 'Checkpoint 2 is saved.', what: 'Continue with the radar down: the flak is left' });
+    const old = (idx, dead) => ({ mission: 'reefraid', diff: 1, idx, data: { flags: { second: 1 }, time: 700, stats: { time: 0, kills: 2, killsBy: {}, shots: 300, hits: 40, damage: 80, bombs: 4, bombHits: 0, rockets: 6, rocketHits: 2, landedByHand: 0, autolands: 2, wingLost: 0, sunk: 0, destroyed: 3 }, dead } });      // as the game wrote them before
+    await back(old(1, ['f1', 'f2', 'f3', 'k2']), { left: '0,1,2', objs: /fuel:done radar:active flak:active/, menu: 'Checkpoint 1 is saved.', what: 'an older checkpoint 1 opens where it was: the fuel gone, the radar and two guns left' });
+    await back(old(2, ['f1', 'f2', 'f3', 'r1', 'k1', 'k2', 'k3']), { left: '0,0,0', objs: /land:active/, menu: 'Checkpoint 2 is saved.', what: 'an older checkpoint 2: only the way home is left' });
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async low(b) {
+    const beside = p => p.evaluate(() => { const c = IW.units.byTag('carrier')[0], a = c.toWorld(230, 55, -190), f = c.toWorld(150, 40, 200).sub(a).normalize(); __IW__.god(true); __IW__.teleport(a.x, a.y, a.z, f.x, f.y, f.z, 110); __IW__.step(3); for (let i = 0; i < 3; i++) __IW__.render();
+      const hull = () => { let n = 0; c.art.root.getObjectByName('carrier_hull').traverse(o => { if (o.isMesh && o.visible) n += o.geometry.index.count / 3; }); return n; }, at = hull(), tris = __IW__.info().tris;
+      IW.art.shipLod(c.art, 130); const near = hull(); IW.art.shipLod(c.art, 900); return { tris, near, at, far: hull(), wide: c.art.lod.far }; });
+    const p = await open(b), c = await b.newContext({ viewport: { width: 480, height: 300 } }); await c.addInitScript(() => { localStorage.setItem('ironwing:preview', '1'); localStorage.setItem('ironwing:terms', '1'); });
+    await p.waitForFunction(() => IW.art.all); const l = await p.evaluate(() => IW.art.lite); ok(l.pieces > 100 && l.used === l.pieces && !l.stale.length, 'every light copy fits its model (if not: tools/vehicles/lite.mjs)', l);
+    await start(p, 'dawnstrike'); const r = await beside(p); ok(r.tris < 80000, 'beside the carrier: under 80,000 triangles', r); ok(r.near > r.at && r.at > r.far && !r.wide, 'the nearer she is, the finer', r); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+    // the file missing, and the ground's models held back
+    const q = await c.newPage(); q.setDefaultTimeout(240000); const errs = []; let go; const held = new Promise(res => { go = res; }); q.on('pageerror', e => errs.push(String(e)));
+    await q.route('**/assets/lite.gz', x => x.fulfill({ status: 404, body: '' })); await q.route('**/assets/ground.glb', async x => { await held; x.continue(); });
+    await q.goto(BASE + '/e63334287a3deaa3/ironwing/?q=0&noclouds&test&unlock'); await q.waitForFunction(() => window.IW && IW.state && IW.state() === 'menu'); ok(await q.evaluate(() => !IW.art.all && !IW.art.T.fuel), 'the menu is up before the ground models are in');
+    await q.evaluate(() => { __IW__.pauseLoop(true); __IW__.start('dawnstrike', 0); }); await q.waitForTimeout(1500); ok(await q.evaluate(() => IW.state()) === 'loading', 'a mission waits for them'); go(); await q.waitForFunction(() => IW.state() === 'play');
+    const f = await beside(q); ok(await q.evaluate(() => !!IW.art.T.fuel) && f.tris > 100000 && f.near === f.far, 'without the file: the full models', f); ok(!errs.length, 'no errors', errs); await c.close();
   },
   async open(b) {
     const seen = p => p.evaluate(() => ['brlb-open', 'brlb-pin'].map(id => document.getElementById(id)).filter(e => e && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })).map(e => { const r = e.getBoundingClientRect(); return e.id + '@' + [r.left, r.top, r.right, r.bottom].map(Math.round).join(); }));

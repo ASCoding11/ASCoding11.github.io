@@ -31,9 +31,9 @@
     const L = IW.missions.list, cp = IW.save.cp, cpd = cp && IW.missions.byId[cp.mission], all = allDone(), d = cpd || IW.missions.pick();
     $('tNowK').textContent = all && !cpd ? 'Campaign complete' : (d.num ? T('Mission {n} of {m}', { n: d.num, m: L.length - 1 }) + ' · ' : '') + T(d.kind);
     $('tNowT').textContent = all && !cpd ? 'The Kalder Sea is open' : d.title;
-    $('tNowL').textContent = all && !cpd ? 'Fly any mission again for a better medal.' : cpd ? T('Checkpoint {n} is saved.', { n: cp.idx }) : d.line;
+    $('tNowL').textContent = all && !cpd ? 'Fly any mission again for a better medal.' : cpd ? T('Checkpoint {n} is saved.', { n: Math.ceil(cp.idx) }) : d.line;
     $('mContinueLb').textContent = cpd ? 'Continue' : all ? 'Flight plan' : 'Deploy';
-    $('mContinueTx').textContent = cpd ? T('from checkpoint {n}', { n: cp.idx }) : '';
+    $('mContinueTx').textContent = cpd ? T('from checkpoint {n}', { n: Math.ceil(cp.idx) }) : '';
     const P = $('tPips'); P.innerHTML = '';
     for (const m of L) { const i = document.createElement('i'), r = rec(m); i.className = (r.done ? 'done ' + (r.medal || '') : '') + (m === d && !(all && !cpd) ? ' cur' : ''); P.appendChild(i); }
   }

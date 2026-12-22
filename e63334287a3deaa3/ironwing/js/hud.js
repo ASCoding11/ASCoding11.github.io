@@ -25,17 +25,22 @@
      lowest of them ends, for the warnings drawn on the canvas. */
   let clearY = 0;
   const upright = () => IW.touch && Ht > Wd;      // a phone held upright: the words start under the objectives and the radar, which take the whole top there
+  // where the gun sight rests in level flight; and, held upright, where words of height h may start so as not to lie on it: they go on below it
+  const sightY = () => Ht * (upright() ? 0.407 : 0.509), past = (y, h) => { const s = sightY(), m = 11 * k + 5; return upright() && y + h > s - m && y < s + m ? s + m : y; };
   function keepClear() {
     const s = $('sub'); let b = 0; s.style.top = '';
     if (upright()) { b = Math.max($('objList').getBoundingClientRect().bottom, radarAt().low) + 8; s.style.top = Math.round(b) + 'px'; }
     if (!s.hidden) b = s.getBoundingClientRect().bottom + 6;
     for (const id of IW.touch ? ['toast', 'prompt'] : ['toast']) {
       const e = $(id); if (id === 'toast' ? e.className !== 'on' : e.hidden) continue;   // (a toast that is fading out stays where it is)
-      e.style.top = ''; const r = e.getBoundingClientRect();
-      if (r.top < b) { e.style.top = Math.round(b - (e.offsetParent ? e.offsetParent.getBoundingClientRect().top : 0)) + 'px'; b += r.height + 4; } else b = r.bottom + 4;
+      e.style.top = ''; const r = e.getBoundingClientRect(), at = past(Math.max(b, r.top), r.height);
+      if (r.top < at) { b = at; e.style.top = Math.round(b - (e.offsetParent ? e.offsetParent.getBoundingClientRect().top : 0)) + 'px'; b += r.height + 4; } else b = r.bottom + 4;
     }
-    clearY = b;
+    clearY = b; words = ['sub', 'toast', 'prompt'].map(id => [$(id), $(id).getBoundingClientRect()]); if (IW.touch) faint();
   }
+  // pulled up hard, the sight climbs over whatever is written there: by touch those words go faint until it has passed
+  let words = [], sight = null;
+  function faint() { for (const [e, r] of words) { const on = !!sight && r.width > 0 && sight.x > r.left - 14 * k && sight.x < r.right + 14 * k && sight.y > r.top - 14 * k && sight.y < r.bottom + 14 * k; if (e.hasAttribute('data-faint') !== on) e.toggleAttribute('data-faint', on); } }
   H.feed = function (text, ally) { const f = $('feed'), d = document.createElement('div'); d.textContent = text; if (ally) d.className = 'ally'; f.prepend(d); while (f.children.length > 5) f.lastChild.remove(); setTimeout(() => d.remove(), 6000); };
   H.hitMarker = function (big) { hitT = big ? 0.35 : 0.14; hitBig = !!big; };
   H.killMark = function () { killT = 0.6; };
@@ -101,7 +106,7 @@
 
   function reticles(P) {
     const f = P.fwd(), C = IW.TUNING.guns.converge;
-    const gc = proj(P.render.clone().addScaledVector(f, C));
+    const gc = proj(P.render.clone().addScaledVector(f, C)); sight = gc.on && P.state === 'fly' && !P.grounded ? gc : null; if (IW.touch) faint();
     const s = 11 * k;
     if (gc.on) { g.strokeStyle = COL.ink; g.lineWidth = 1.6; g.beginPath(); g.moveTo(gc.x - s, gc.y); g.lineTo(gc.x - s * 0.35, gc.y); g.moveTo(gc.x + s * 0.35, gc.y); g.lineTo(gc.x + s, gc.y); g.moveTo(gc.x, gc.y - s); g.lineTo(gc.x, gc.y - s * 0.35); g.moveTo(gc.x, gc.y + s * 0.35); g.lineTo(gc.x, gc.y + s); g.stroke(); g.fillStyle = COL.ink; g.fillRect(gc.x - 1, gc.y - 1, 2, 2); }
     // mouse aim: where you are steering
@@ -189,8 +194,10 @@
   function panel(x, y, w, h) { g.fillStyle = 'rgba(8,12,16,.42)'; g.fillRect(x, y, w, h); }
   // the aircraft this mission asks you to keep alive (M.ward): a row each with its airframe on a computer, a row of
   // pips beside the compass on a phone. State is written out, never colour alone.
+  let wardN = 0;
   function wards(M) {
-    const L = M.wards; if (!L || !L.length) return;
+    const L = M.wards, n = L ? L.length : 0; if (n !== wardN) { wardN = n; if (upright()) keepClear(); }      // (upright, the words start under this list)
+    if (!n) return;
     const title = T(M.wardTitle || 'Escort').toUpperCase();
     if (IW.touch) {
       let x0 = Wd / 2 + 170 * k, y = 22 * k; g.font = `600 ${px(11)}px "Barlow Condensed", "Arial Narrow", sans-serif`; const tw = g.measureText(title).width + 8 * k;
@@ -317,12 +324,13 @@
     if (P.alive && P.hp < 30) msgs.push(['DAMAGED', COL.warn]);
     if (P.alive && IW.mission.alert) msgs.push([IW.mission.alert, COL.warn]);      // a mission's own warning (the radar ceiling in the Narrows)
     const top = () => Math.max(Ht * 0.36, clearY + 2 + px(22)), step = Math.max(24 * k, px(22) + 3), t = $('toast');   // under the radio line and what hangs below it, on a short screen
-    if (IW.touch) {      // a phone has little room above the gun sight (in level flight it rests halfway down, higher when upright): if the words would reach it, the message makes way, then DAMAGED does until there is room, which the airframe bar shows as well
-      const over = () => msgs.length && top() + (msgs.length - 1) * step > Ht * (upright() ? 0.407 : 0.509) - 11 * k - 4;
+    if (IW.touch) {      // a phone held sideways has little room above the gun sight (upright they go on below it): if the words would reach it, the message makes way, then DAMAGED does until there is room, which the airframe bar shows as well
+      const over = () => !upright() && msgs.length && top() + (msgs.length - 1) * step > sightY() - 11 * k - 4;
       if (t.className === 'on' && over()) { t.className = 'on give'; keepClear(); } else if (t.className === 'on give' && !msgs.length) { t.className = 'on'; keepClear(); }
       const hurt = msgs.findIndex(m => m[0] === 'DAMAGED'); if (hurt >= 0 && over()) msgs.splice(hurt, 1);
     }
-    const y0 = top(); msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(T(m), Wd / 2, y0 + i * step, 22, c, 'center', true); });
+    const y0 = past(top() - px(22), (msgs.length - 1) * step + px(22)) + px(22), hid = IW.touch && sight && Math.abs(sight.x - Wd / 2) < 80 * k && sight.y > y0 - px(22) - 11 * k && sight.y < y0 + (msgs.length - 1) * step + 11 * k; if (hid) g.globalAlpha = 0.3;
+    msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(T(m), Wd / 2, y0 + i * step, 22, c, 'center', true); }); g.globalAlpha = 1;
   }
   let rearmBar = false;
   function prompt(key, text, bar) {

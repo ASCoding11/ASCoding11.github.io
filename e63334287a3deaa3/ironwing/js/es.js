@@ -48,7 +48,7 @@
     '{n} bombers': '{n} bombarderos', '{n} flying': '{n} en vuelo', '{a} landed, {b} flying': '{a} en tierra, {b} en vuelo', '{n} left': 'quedan {n}', '{n}% afloat': '{n}% a flote',
     // ---- messages
     'Objective done': 'Objetivo cumplido', 'Bonus done': 'Extra cumplido', 'Checkpoint': 'Punto de control', 'Climb first: the gear stays down near the ground': 'Sube primero: cerca del suelo el tren no se recoge', 'Gear down': 'Tren abajo', 'Gear up': 'Tren arriba', 'Flaps {n}%': 'Flaps {n}%', 'Flaps up': 'Flaps arriba',
-    'Wire caught': 'Cable enganchado', 'Catapult': 'Catapulta', 'Refuel, rearm, repair': 'Combustible, armas y reparación', 'Ready to launch: full throttle (W)': 'Listo para despegar: a fondo (W)', 'Ready to launch: full throttle': 'Listo para despegar: a fondo',
+    'Wire caught': 'Cable enganchado', 'Catapult': 'Catapulta', 'Refuel, rearm, repair': 'Combustible, armas y reparación', 'Back to the fight': 'De vuelta al combate', 'Ready to launch: full throttle (W)': 'Listo para despegar: a fondo (W)', 'Ready to launch: full throttle': 'Listo para despegar: a fondo',
     'No friendly deck in range': 'No hay cubierta amiga cerca', 'Enemy aircraft too close to land': 'Hay enemigos muy cerca', 'Auto-land: on approach': 'Aterrizaje automático', 'You have control': 'Tienes el control',
     'No bombs left': 'No quedan bombas', 'No rockets left': 'No quedan cohetes', 'Out of ammunition': 'Sin munición',
     'Landing for you. Tap Land to take over': 'Aterriza solo. Toca Pista para tomar el control', 'Landing for you. Press to take over': 'Aterriza solo. Pulsa para tomar el control', 'Push the throttle bar up to launch': 'Sube la barra de gas para despegar', 'Full throttle to launch': 'A fondo para despegar',
