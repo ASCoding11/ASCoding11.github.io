@@ -97,7 +97,7 @@
         afterAd: function () { playing = false; emit('tycoon:ad', { playing: false }); },
         beforeReward: function (showAdFn) { pending = showAdFn; waiting = false; retryMs = 20000; refreshButtons(); },
         adDismissed: function () { chosen = null; say(L('No reward: the ad was closed early.')); },
-        adViewed: function () { var c = chosen; chosen = null; if (c) reward(c.kind, c.fn); },
+        adViewed: function () { var c = chosen; chosen = null; if (c) reward(c.kind, c.fn, c.min); },
         adBreakDone: function () { pending = null; waiting = false; playing = false; refreshButtons(); later(); }
       });
     });
@@ -107,13 +107,13 @@
   // ---------------------------------------------------------------- rewards
   function say(t) { if (G && G.toast) try { G.toast(t); return; } catch (e) {} toastEl(t); }
   function value(kind) { if (kind !== 'cash' || !G) return 0; try { return Math.max(0, +G.core.cashFor(600) || 0); } catch (e) { return 0; } }
-  function reward(kind, fn) {
+  function reward(kind, fn, min) {   // min: the cash the prompt promised; income may have dropped while the ad played
     if (!G) return;
     count(kind);
     try {
       if (fn) fn();
       else if (kind === 'boost') { G.core.addBoost('ad', 2, 3600); say(L('2x income for 1 hour!')); }
-      else if (kind === 'cash') { var v = value('cash'); G.core.grant(v, 'ad'); say(L('Ad reward: +{m}', { m: money(v) })); }
+      else if (kind === 'cash') { var v = Math.max(value('cash'), min || 0); G.core.grant(v, 'ad'); say(L('Ad reward: +{m}', { m: money(v) })); }
     } catch (e) {}
     emit('tycoon:adreward', { kind: kind });
     refreshButtons();
@@ -160,7 +160,7 @@
   }, true);
 
   function ask(kind, fn) {
-    var k = KINDS[kind] || { ask: 'Watch a short ad for a reward?' }, txt = L(k.ask, { m: money(value(kind)) });
+    var k = KINDS[kind] || { ask: 'Watch a short ad for a reward?' }, min = value(kind), txt = L(k.ask, { m: money(min) });
     var o = showOv('<div class="ta-tv" aria-hidden="true">\uD83D\uDCFA</div><h2>' + esc(txt) + '</h2>' +
       '<p>' + esc(L('{n} left today', { n: left(kind) })) + '</p>' +
       '<div class="ta-row"><button type="button" class="ta-b" data-a="yes">' + esc(L('Watch ad')) + '</button><button type="button" class="ta-b alt" data-a="no">' + esc(L('No thanks')) + '</button></div>' +
@@ -171,7 +171,7 @@
       if (!b) return;
       closeOv();
       if (!ready(kind)) return;
-      chosen = { kind: kind, fn: fn || null };
+      chosen = { kind: kind, fn: fn || null, min: min };
       if (practice()) playPractice();
       else if (pending) { var show = pending; pending = null; refreshButtons(); try { show(); } catch (err) { chosen = null; } }
     });
@@ -189,7 +189,7 @@
     function done(ok) {
       closeOv(); playing = false; emit('tycoon:ad', { playing: false });
       var c = chosen; chosen = null;
-      if (ok && c) reward(c.kind, c.fn); else say(L('No reward: the ad was closed early.'));
+      if (ok && c) reward(c.kind, c.fn, c.min); else say(L('No reward: the ad was closed early.'));
     }
   }
 

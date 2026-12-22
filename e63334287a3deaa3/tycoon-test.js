@@ -1,4 +1,4 @@
-// Tests for tycoon.js (the tycoon games' shared economy helpers). Run: node e63334287a3deaa3/tycoon-test.js
+// Tests for tycoon.js (the tycoon games' shared economy helpers) and for how tycoon-shop.js sells things. Run: node e63334287a3deaa3/tycoon-test.js
 'use strict';
 const T = require('./tycoon.js');
 let fails = 0, n = 0;
@@ -91,6 +91,8 @@ s.wipe(); ok(s.load() === null, 'wipe');
   ok(Object.keys(before).sort().join() === 'cash,savedAt,v', 'the save keeps its format');
   const B = T.store('t:tabs', 1); T.oneTab(B);
   ok(B.save({ cash: 70e6 }) === true, 'the newer tab saves');
+  const D1 = T.store('t:tabs2', 1); T.oneTab(D1); mem['t:tabs2:tab'] = 'someone else';
+  ok(T.tabOk() === false && T.stale === true, 'tabOk looks again right now'); T.stale = false;
   ok(A.save({ cash: 6 }) === false && A.save({ cash: 7 }) === false, 'the older tab does not');
   ok(B.load().cash === 70e6 && quiet === 1 && T.stale === true, 'newest progress kept, the older tab told once');
   ok(B.save({ cash: 71e6 }) === true && B.load().cash === 71e6, 'the newer tab carries on');
@@ -104,5 +106,91 @@ s.wipe(); ok(s.load() === null, 'wipe');
   globalThis.localStorage = real;
 }
 
-console.log(fails ? fails + ' of ' + n + ' tycoon.js tests failed' : 'all ' + n + ' tycoon.js tests passed');
+// ---- the shop (tycoon-shop.js) in a pretend page: what a button shows is what a tap buys
+async function shopTests() {
+  const fs = require('fs'), vm = require('vm'), path = require('path');
+  const dir = __dirname, src = fs.readFileSync(path.join(dir, 'tycoon-shop.js'), 'utf8');
+  function page(server, income, ls) {
+    const listeners = {}, mk = () => ({ style: {}, children: [], attrs: {}, on: {}, innerHTML: '', parentNode: null, textContent: '',
+      setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, addEventListener(t, f) { (this.on[t] = this.on[t] || []).push(f); },
+      appendChild(c) { c.parentNode = this; this.children.push(c); }, removeChild(c) { c.parentNode = null; this.children = this.children.filter(x => x !== c); }, remove() {}, querySelector(q) { return q === '#ts-msg' && /id="ts-msg"/.test(this.innerHTML) ? this.msg || (this.msg = mk()) : null; }, querySelectorAll: () => [] });
+    const body = mk(), made = [];
+    const document = { readyState: 'complete', visibilityState: 'visible', head: mk(), body, createElement: () => { const e = mk(); made.push(e); return e; }, getElementById: () => null, querySelectorAll: () => [], addEventListener() {}, dispatchEvent() {} };
+    const win = { document, navigator: { webdriver: true }, location: { hostname: 'localhost' }, localStorage: ls || { getItem: () => null, setItem() {}, removeItem() {} }, addEventListener() {}, CustomEvent: function () {},
+      setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, console, clock: 0, Date: { now: () => Date.now() + win.clock }, Tycoon: T, BackRoomWallet: { PAYMENTS: { enabled: true } }, Store: { user: async () => ({ getIdToken: async () => 't' }) },
+      fetch: async (u, o) => { const r = server(o.body ? JSON.parse(o.body) : null); return { ok: r.status === 200, status: r.status, json: async () => r.body }; } };
+    win.window = win;
+    vm.runInContext(src, vm.createContext(win), { filename: 'tycoon-shop.js' });
+    const done = new Set(), core = { cash: 0, got: [], cashFor: s => income.v * s, grant(c) { core.cash += c; core.got.push(c); }, addBoost() {}, setPerks() {}, redeem(id, fn) { if (done.has(id)) return false; done.add(id); fn(); return true; } };
+    win.TycoonShop.attach({ game: 'heartwood', core, toast() {} });
+    const panel = () => made.find(e => e.className === 'ts-ov');
+    return { win, core, html: () => panel().innerHTML, tap: (a, k) => panel().on.click[0]({ target: { closest: () => ({ getAttribute: x => x === 'data-a' ? a : k }) } }), msg: () => (panel().msg || {}).textContent };
+  }
+  const settle = async () => { for (let i = 0; i < 30; i++) await null; await new Promise(r => setImmediate(r)); };
+  function wallet(opts) {   // a small copy of the server: it refuses a price it was not shown, like functions/_wallet.js
+    const w = Object.assign({ bal: 5000, grants: [], n: 0, log: [], prices: { cash5: 37, cash15: 119, cash60: 374, cash240: 1122 }, live: null }, opts);
+    const st = () => Object.assign({ balance: w.bal, owned: [], grants: w.grants.slice(), captain: false }, w.live ? { prices: w.live } : {});
+    w.answer = b => {
+      if (!b) return { status: 200, body: st() };
+      if (b.claim) { w.grants = w.grants.filter(g => b.claim.indexOf(g.id) < 0); return { status: 200, body: { state: st() } }; }
+      if (b.expect !== w.prices[b.what]) return { status: 409, body: { reason: 'price', error: 'price', prices: w.live } };
+      w.bal -= w.prices[b.what]; w.grants.push({ id: 'g' + (++w.n), g: b.game, k: b.what }); w.log.push(b.what);
+      if (w.drop) { w.drop = false; throw new Error('connection lost'); }
+      return { status: 200, body: { state: st() } };
+    };
+    return w;
+  }
+  {
+    const inc = { v: 26.25 }, w = wallet(), P = page(w.answer, inc); let built = 0;
+    P.win.TycoonShop.quickBuy(9600, 'Hire a lumberjack #2', () => built++); await settle();
+    ok(/Cash Crate: \+\$23.6K/.test(P.html()) && /Buy for 7 emeralds/.test(P.html()), 'Buy now shows the crate, its cash and its price');
+    inc.v = 6.5625;      // the line empties while the card is open: a crate is worth a quarter now, and only a truck would cover it
+    P.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: [] });
+    ok(/Cash Crate: \+\$23.6K/.test(P.html()) && /Buy for 7 emeralds/.test(P.html()), 'the card keeps its offer');
+    P.tap('qbuy'); await settle();
+    ok(w.log.join() === 'cash15' && 5000 - w.bal === 119, 'the tap buys the pack on the button at its price (' + w.log + ' for ' + (5000 - w.bal) + ')');
+    ok(P.core.got.join() === '23625' && built === 1, 'and pays the cash it showed (' + P.core.got + ')');
+    ok(w.grants.length === 0, 'the grant is claimed');
+  }
+  {
+    const inc = { v: 100 }, w = wallet(), P = page(w.answer, inc);
+    P.win.TycoonShop.open('cash'); await settle();
+    P.tap('buy', 'prod:cash5'); inc.v = 10; P.tap('buy', 'prod:cash5'); await settle();
+    ok(P.core.got.join() === '30000', 'the full shop pays what its Confirm button showed too (' + P.core.got + ')');
+    inc.v = 1000; P.tap('buy', 'prod:cash5'); await settle(); inc.v = 5000; P.tap('buy', 'prod:cash5'); await settle();
+    ok(P.core.got[1] === 1500000, 'income that went up pays more, never less (' + P.core.got[1] + ')');
+  }
+  {
+    const inc = { v: 26.25 }, w = wallet(), P = page(w.answer, inc);
+    P.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle();
+    w.live = { k: 'prices', usd: { 'ty:cash15': 1.98 } }; w.prices.cash15 = 238;      // an owner raises the price while the card is open
+    P.tap('qbuy'); await settle();
+    ok(w.bal === 5000 && /Buy for 14 emeralds/.test(P.html()), 'a raised price is drawn, not charged');
+    P.tap('qbuy'); await settle(); ok(w.bal === 5000, 'a tap already on its way does nothing');
+    P.win.clock = 2000; P.tap('qbuy'); await settle();
+    ok(w.bal === 5000 - 238, 'and the new price is charged once it has been seen');
+  }
+  {
+    const mem2 = {}, ls = { getItem: k => (k in mem2 ? mem2[k] : null), setItem: (k, v) => { mem2[k] = String(v); }, removeItem: k => { delete mem2[k]; } };
+    const w = wallet({ drop: true }), P = page(w.answer, { v: 26.25 }, ls);
+    P.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle(); P.tap('qbuy'); await settle();
+    ok(P.core.got.length === 0 && w.grants.length === 1, 'the connection drops after paying');
+    const Q = page(w.answer, { v: 0.5 }, ls); Q.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: w.grants.slice() }); await settle();
+    ok(Q.core.got.join() === '23625', 'the next visit still pays the amount shown (' + Q.core.got + ')');
+    const tabOk = T.tabOk; T.tabOk = () => false; const w2 = wallet({ grants: [{ id: 'x1', g: 'heartwood', k: 'cash5' }] }), R = page(w2.answer, { v: 1 });
+    R.win.TycoonShop._test.adopt({ balance: 1, owned: [], grants: w2.grants.slice() }); await settle();
+    ok(R.core.got.length === 0 && w2.grants.length === 1, 'a tab another one has replaced leaves the purchase for that one'); T.tabOk = tabOk;
+  }
+  {
+    const P = page(wallet().answer, { v: 1 }), C = P.win.TycoonShop.CATALOG;
+    Object.keys(C.PASSES).forEach(g => { const c = C.PASSES[g].filter(p => /^crew/.test(p.id)); ok(c.length === 3 && c.every(p => /1 more/.test(p.desc) && /game cash/.test(p.desc) && !/every helper/.test(p.desc)), g + ': Extra Hands names who it adds and the cost'); });
+    const ctx = { document: { createElement: () => ({}), addEventListener() {}, querySelectorAll: () => [] }, navigator: {}, location: { hostname: 'localhost' }, addEventListener() {}, setInterval: () => 0, setTimeout: () => 0, clearTimeout() {} };
+    const w = ctx.window = Object.create(ctx, { localStorage: { get() { throw new Error('denied'); } } });   // what a browser with site data blocked does
+    vm.runInContext(src, vm.createContext(ctx)); ok(typeof w.TycoonShop.perksNow === 'function' && w.TycoonShop.perksNow('heartwood').x2 === false, 'blocked storage: the shop still loads');
+  }
+}
+
+shopTests().catch(e => { fails++; n++; console.log('FAIL shop tests threw', e); }).then(() => {
+console.log(fails ? fails + ' of ' + n + ' tycoon tests failed' : 'all ' + n + ' tycoon tests passed');
 process.exit(fails ? 1 : 0);
+});
