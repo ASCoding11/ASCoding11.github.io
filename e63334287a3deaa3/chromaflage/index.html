@@ -296,6 +296,7 @@ body.touch #eyeMeter .bar{width:90px}
 body.touch #eyeMeter:not([hidden])~#feed{top:calc(96px + env(safe-area-inset-top,0px))}
 body.touch #tauntRing{bottom:calc(164px + env(safe-area-inset-bottom,0px))}
 body.touch #ink{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media (orientation:portrait){body.touch #ink .sub{max-width:190px;margin-left:auto;text-wrap:balance}} /* two lines, clear of the stick */
 body.touch #spec{bottom:calc(164px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100% - 24px);white-space:normal;text-align:center}
 body.touch #readyBtn{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 body.touch #lobby{top:calc(150px + env(safe-area-inset-top,0px));left:12px;right:12px;width:auto;max-height:calc(100% - 314px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}

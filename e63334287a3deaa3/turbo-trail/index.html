@@ -1588,7 +1588,9 @@ function signTex(text,bg,fg,accent){
   const c=cvs(512,112,(g,w,h)=>{g.fillStyle=bg;g.beginPath();g.roundRect?g.roundRect(4,4,w-8,h-8,24):g.rect(4,4,w-8,h-8);g.fill();
     if(accent){g.save();g.clip();g.fillStyle=accent;g.fillRect(0,0,30,h);g.restore()}
     g.lineWidth=6;g.strokeStyle='#141331';g.stroke();
-    g.fillStyle=fg;g.font='46px Bungee, "Arial Black", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2+(accent?10:0),h/2+3)});
+    g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+    let fs=46;const F=()=>{g.font=fs+'px Bungee, "Arial Black", sans-serif'};F();while(fs>20&&g.measureText(text).width>w-(accent?82:52)){fs-=2;F()}   // a long level name fits inside the frame
+    g.fillText(text,w/2+(accent?12:0),h/2+3)});
   const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;
 }
 const isDyn=p=>!!(p.move||p.timed||p.crumble);

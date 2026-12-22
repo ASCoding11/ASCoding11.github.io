@@ -294,6 +294,7 @@ body.touch #placeBox{min-width:50px}
 @media (orientation:portrait){body.touch.online #coins{display:none}} /* room for the place pill beside the clock */
 body.touch #nameBox{max-width:calc(100vw - 260px)}
 body.touch #nameBox b{font-size:15px}
+@media (orientation:portrait){body.touch #nameBox b{font-size:13px;line-height:1.05;white-space:normal;text-wrap:balance}} /* the whole tower name, on two lines */
 body.touch #coins{font-size:17px}
 body.touch #hbar{left:calc(18px + env(safe-area-inset-left,0px));top:calc(70px + env(safe-area-inset-top,0px));height:auto;bottom:calc(196px + env(safe-area-inset-bottom,0px))}
 body.touch #feed{top:calc(56px + env(safe-area-inset-top,0px));font-size:12px;max-width:52vw}
@@ -1814,7 +1815,9 @@ function signTex(text,bg,fg,accent){
   const c=cvs(512,96,(g,w,h)=>{g.fillStyle=bg;g.beginPath();g.roundRect?g.roundRect(4,4,w-8,h-8,24):g.rect(4,4,w-8,h-8);g.fill();
     if(accent){g.save();g.clip();g.fillStyle=accent;g.fillRect(0,0,34,h);g.restore()}
     g.lineWidth=6;g.strokeStyle='#18163a';g.stroke();
-    g.fillStyle=fg;g.font='52px "Lilita One", "Arial Rounded MT Bold", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2+(accent?12:0),h/2+3)});
+    g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+    let fs=52;const F=()=>{g.font=fs+'px "Lilita One", "Arial Rounded MT Bold", sans-serif'};F();while(fs>22&&g.measureText(text).width>w-(accent?84:52)){fs-=2;F()}   // a long name fits inside the frame
+    g.fillText(text,w/2+(accent?12:0),h/2+3)});
   const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;
 }
 // The tower's glass: almost clear head-on, brighter toward its edges.
