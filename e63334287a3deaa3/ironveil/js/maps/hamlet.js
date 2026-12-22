@@ -273,7 +273,7 @@
         // now and then the flak finds one: it burns, rolls, falls away and goes in beyond the hedges
         if (!p.hit && hitT <= 0 && Math.hypot(p.x, p.z) < 170 && L.targets.some((g) => !g.planted)) { p.hit = true; hitT = 55 + Math.random() * 50;
           F.add.add({ x: p.x, y: p.y, z: p.z, life: 0.35, size: 16, grow: 70, r: 6, g: 4, b: 1.6 }); MO.audio.play('explosion_far', { x: p.x, y: p.y, z: p.z, vol: 0.7, delay: 0.5 });
-          if (!hitSaid) { hitSaid = true; M.say(WHO, 'They hit one. That is what those guns are doing. Keep going.', 4.5); } }
+          if (!hitSaid && !MO.mp) { hitSaid = true; M.say(WHO, 'They hit one. That is what those guns are doing. Keep going.', 4.5); } }
         if (p.hit) { p.vy -= 13 * dt; p.y += p.vy * dt; p.g.rotation.z += 0.3 * dt; p.g.rotation.x = Math.min(0.55, p.g.rotation.x + 0.13 * dt);
           F.add.add({ x: p.x + (Math.random() - 0.5) * 5, y: p.y + (Math.random() - 0.5) * 2, z: p.z + (Math.random() - 0.5) * 5, vx: -p.dx * 12, vy: 3, vz: -p.dz * 12, life: 0.5 + Math.random() * 0.6, size: 6 + Math.random() * 5, grow: -4, r: 4.6, g: 1.9, b: 0.4, a: 1, fade: 1 });
           if (Math.random() < 0.4) F.smoke.add({ x: p.x, y: p.y, z: p.z, vx: -p.dx * 6, vy: 1, vz: -p.dz * 6, life: 5 + Math.random() * 3, size: 6, grow: 2.6, r: 0.02, g: 0.02, b: 0.022, a: 0.55, fade: 1 });
