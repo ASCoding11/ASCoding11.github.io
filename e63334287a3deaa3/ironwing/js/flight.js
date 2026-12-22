@@ -128,10 +128,11 @@
   // rising ground is seen coming
   const LOOK = [0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.8, 3.2, 3.6, 4, 4.5, 5, 5.7, 6.5];
   function mustPull(margin) {
-    const V = P.speed, vy = P.vel.y, a = IW.clamp(Math.min(0.5 * T.rho * V * V * F.wing * 1.2 / F.mass, (F.gLimit || 7) * T.g) * 0.75 - T.g, 1.5, 40), wait = 0.3 + Math.abs(bankAngle()) / 2.6;
-    const top = Math.max(vy, V * 0.6), tc = (top - vy) / a;      // it climbs no steeper than about 37 degrees
+    const V = P.speed, vy = P.vel.y, a = IW.clamp(Math.min(0.5 * T.rho * V * V * F.wing * 1.2 / F.mass, (F.gLimit || 7) * T.g) * 0.75 - T.g, 1.5, 40), bank = bankAngle(), wait = 0.3 + Math.abs(bank) / 1.8;
+    const fall = T.g * (1 - Math.cos(bank)) * 0.6, v1 = vy - fall * wait;      // what it loses while the wings come level
+    const top = Math.max(v1, V * 0.6), tc = (top - v1) / a;      // it climbs no steeper than about 37 degrees
     for (const t of LOOK) {
-      const u = Math.max(0, t - wait), w = Math.min(u, tc), y = P.pos.y + vy * Math.min(t, wait) + vy * w + 0.5 * a * w * w + top * (u - w);
+      const u = Math.max(0, t - wait), w = Math.min(u, tc), s = Math.min(t, wait), y = P.pos.y + vy * s - 0.5 * fall * s * s + v1 * w + 0.5 * a * w * w + top * (u - w);
       const h = turnW * t * 0.5, k = Math.abs(h) > 0.01 ? Math.sin(h) / h : 1, c = Math.cos(h) * k * t, q = Math.sin(h) * k * t;      // the chord of the turn
       const land = IW.world.landAt(P.pos.x + P.vel.x * c + P.vel.z * q, P.pos.z + P.vel.z * c - P.vel.x * q); if (y < (land > 0 ? land + margin * 1.6 : margin)) return true;
     }
@@ -186,7 +187,7 @@
     pulling = !P.grounded && mustPull(pulling ? 34 : 22);
     if (pulling) {
       const bank = bankAngle(), lvl = IW.clamp(-bank * 2.6 - P.w.r * 0.2, -1, 1); holdP = 0;
-      return { pitch: Math.abs(bank) < 1.2 ? aoaLimit(1) : 0.2, roll: lvl, yaw: 0, avoid: true };
+      return { pitch: Math.abs(bank) < 1.2 ? aoaLimit(1) : 0, roll: lvl, yaw: 0, avoid: true };
     }
     return { pitch, roll, yaw };
   }
