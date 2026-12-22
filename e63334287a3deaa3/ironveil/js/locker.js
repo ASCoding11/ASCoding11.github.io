@@ -26,11 +26,14 @@
   const worn = (slot) => { const it = L.byId[wear[slot]]; return it && it.slot === slot ? it : null; };
   /* what is drawn: what is worn and yours, with whatever is being looked at on this screen over it */
   K.apply = () => { const w = {}; if (may) L.SLOTS.forEach((s) => { const it = worn(s[0]); if (it && mine(it)) w[s[0]] = it; }); if (stage.on && sel) w[sel.slot] = sel; L.set(w); };
-  K.allow = (ok) => { may = !!ok; button(); if (!may && MO.screen === 'locker') close(); K.apply(); if (may && PUBLIC && L.SLOTS.some((s) => { const it = worn(s[0]); return it && !it.earn; })) shop(); };
+  /* Warzone: what the others see (never what is only being looked at), and who may count toward an earned look */
+  K.wearing = () => { const w = {}; if (may) L.SLOTS.forEach((s) => { const it = worn(s[0]); if (it && mine(it)) w[s[0]] = it; }); return w; };
+  K.may = () => may; K.onWear = K.onClose = () => { if (MO.mp && MO.mp.newLook) MO.mp.newLook(); };
+  K.allow = (ok) => { may = !!ok; button(); if (!may && MO.screen === 'locker') close(); K.apply(); K.onWear(); if (may && PUBLIC && L.SLOTS.some((s) => { const it = worn(s[0]); return it && !it.earn; })) shop(); };
 
   /* the shop's own files, only when this screen opens (prices), or when something bought is worn (is it still yours?) */
   let shopP = null; const js = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-  function shop() { return shopP || (shopP = (Cos() ? Promise.resolve() : js('../cosmetics.js')).then(() => (Wal() ? 0 : js('../wallet.js'))).then(() => js('../shop/catalog/ironveil.js')).then(() => (MO.mp ? js('../shop/catalog/warzone.js') : 0)).then(() => { K.apply(); draw(); }, () => { shopP = null; })); }
+  function shop() { return shopP || (shopP = (Cos() ? Promise.resolve() : js('../cosmetics.js')).then(() => (Wal() ? 0 : js('../wallet.js'))).then(() => js('../shop/catalog/ironveil.js')).then(() => (MO.mp ? js('../shop/catalog/warzone.js') : 0)).then(() => { K.apply(); draw(); K.onWear(); }, () => { shopP = null; })); }
   const inShop = (it) => { const C = Cos(); return C && (C.GAME_ITEMS_BY_ID[it.id] || C.SOON_BY_ID[it.id]) || null; };
   const price = (it) => { const C = Cos(), W = Wal(), q = C && inShop(it); return q && W ? W.format(C.itemPrice(q)) : ''; };
   ['backroom:cosmetics', 'backroom:wallet', 'backroom:prices'].forEach((e) => document.addEventListener(e, () => { if (busy) return; K.apply(); draw(); }));
@@ -60,13 +63,13 @@
 #locker button:focus-visible,.lk-line button:focus-visible{outline:2px solid var(--brass-hot);outline-offset:1px}
 .card p.lk-line{margin:12px 0 0;font-size:15px}.lk-line button{font:inherit;color:var(--brass);background:none;border:0;padding:0 0 0 8px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px) and (orientation:portrait){#locker{flex-direction:column-reverse}#locker .lk-side{width:100%;height:46%;padding:8px var(--gr) var(--gb) var(--gl);border-right:0;border-top:1px solid var(--line);background:rgba(8,10,12,.96)}#locker .lk-main{width:100%;height:54%;flex:none}
- #locker h2{display:none}.lk-tabs{margin-bottom:8px;flex-wrap:nowrap;overflow-x:auto}.lk-tabs button{flex:none;min-height:40px}.lk-card{left:0;right:0;bottom:0;padding:9px 14px;gap:7px 12px}.lk-txt{flex-basis:180px}#lk-back{margin-top:6px}}
+ #locker h2{display:none}.lk-guns{flex-direction:column}.lk-tabs{margin-bottom:8px;flex-wrap:nowrap;overflow-x:auto}.lk-tabs button{flex:none;min-height:40px}.lk-card{left:0;right:0;bottom:0;padding:9px 14px;gap:7px 12px}.lk-txt{flex-basis:180px}#lk-back{margin-top:6px}}
 @media (max-height:460px){#locker .lk-side{width:min(400px,46vw)}#locker h2{font-size:20px;margin:0 0 6px}.lk-tabs{margin-bottom:6px;flex-wrap:nowrap;overflow-x:auto}.lk-tabs button{flex:none}.lk-it canvas{height:42px}.lk-card{padding:7px 12px;gap:6px 14px}.lk-txt h3{font-size:17px}.lk-txt p{font-size:14px}#lk-back{margin-top:6px;min-height:40px}}
 `; document.head.appendChild(css);
   const RC = { common: '#a3a7ab', uncommon: '#6fae5c', rare: '#5b9be0', epic: '#b07ae0', legendary: '#e8ab3c', earned: '#d8cfae' }, RN = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', epic: 'Epic', legendary: 'Legendary', earned: 'Earned by playing' };
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
   const btn = (cls, txt, fn) => { const b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', () => { if (MO.audio && MO.audio.ready) MO.audio.play('ui_click'); fn(); }); return b; };
-  const scr = el('div', 'screen'); scr.id = 'locker'; scr.setAttribute('data-noi18n', ''); scr.innerHTML = '<div class="lk-side"><h2></h2><div class="lk-tabs" role="tablist"></div><div class="lk-list"></div></div><div class="lk-main"><div class="lk-guns"></div><div class="lk-card" aria-live="polite"></div></div>';
+  const scr = el('div', 'screen'); scr.id = 'locker'; scr.setAttribute('data-noi18n', ''); scr.innerHTML = '<div class="lk-side"><h2></h2><div class="lk-tabs" role="tablist"></div><div class="lk-list"></div></div><div class="lk-main"><div class="lk-guns"></div><div class="lk-show"></div><div class="lk-card" aria-live="polite"></div></div>';
   $('done').parentNode.insertBefore(scr, $('done')); const Q = (s) => scr.querySelector(s); Q('h2').textContent = T('Locker');
   const backB = btn('btn', T('Back'), () => close()); backB.id = 'lk-back'; Q('.lk-side').appendChild(backB);
   MO.menu.screens.push('locker'); MO.menu.MAIN.locker = 'lk-back';
@@ -83,6 +86,8 @@
     L.of(tab).forEach((it) => { const b = btn('lk-it lk-t-' + it.slot + (sel === it ? ' sel' : '') + (worn(tab) === it && mine(it) ? ' on' : '') + (it.earn && !L.earned(it) ? ' lock' : ''), undefined, () => { sel = it; confirm = null; msg = ''; stage.look(); K.apply(); draw(); });
       b.style.setProperty('--rc', RC[it.rarity]); b.dataset.k = it.id; b.appendChild(pic(it)); b.appendChild(el('b', '', T(it.name))); b.setAttribute('aria-pressed', String(sel === it)); list.appendChild(b); }); list.scrollTop = top;
     const guns = Q('.lk-guns'), G = MO.weapon.models(); guns.textContent = ''; if (G.length > 1 && (tab === 'camo' || tab === 'charm')) G.forEach((m, i) => { const b = btn('', MO.TUNE.guns[m.id].name, () => { stage.gun = i; draw(); }); b.setAttribute('aria-pressed', String(stage.gun === i)); b.dataset.k = 'g' + i; guns.appendChild(b); });
+    if (tab === 'outfit') ['Your side', 'Their side'].forEach((n, i) => { const b = btn('', T(n), () => { stage.side = i; draw(); }); b.setAttribute('aria-pressed', String((stage.side || 0) === i)); b.dataset.k = 'g' + i; guns.appendChild(b); });
+    const show = Q('.lk-show'); show.textContent = ''; if (sel && L.plate && (tab === 'card' || tab === 'emblem')) { const w = K.wearing(), p = L.plate({ card: tab === 'card' ? sel : w.card, emblem: tab === 'emblem' ? sel : w.emblem }); if (p) show.appendChild(p); }
     card(); if (keep) { const b = scr.querySelector('[data-k="' + keep + '"]'); if (b) b.focus({ preventScroll: true }); } }
   function card() { const box = Q('.lk-card'), it = sel; box.textContent = ''; if (!it) return; box.style.setProperty('--rc', RC[it.rarity]);
     const tx = el('div', 'lk-txt'), go = el('div', 'lk-go'), p = (cls, s) => tx.appendChild(el('p', cls, s)), sell = !it.earn && selling(it), on = worn(it.slot) === it && mine(it);
@@ -120,20 +125,24 @@
     was = { env: S.environment, ei: S.environmentIntensity, exp: R.exposure, lift: R.lift, hide: R.hideWeapon, mask: R.camera.layers.mask, li: K0.intensity, lc: K0.color.clone(), lp: K0.position.clone(), lt: K0.target.position.clone(), hi: H.intensity, hc: H.color.clone(), hg: H.groundColor.clone(), wet: sh.uWet.value, snow: sh.uSnow.value,
       m: MO.weapon.models().map((m) => ({ m: m, v: m.root.visible, r: m.rhand.visible, l: m.lhand.visible, p: m.root.position.clone(), q: m.root.quaternion.clone(), s: m.root.scale.clone() })), roll: R.wcam.rotation.clone(), fov: R.wcam.fov };
     S.environment = env; S.environmentIntensity = 0.7; R.exposure = 0.72; R.lift = 1; R.camera.layers.mask = 0; sh.uWet.value = 0; sh.uSnow.value = 0; stage.gun = Math.max(0, was.m.findIndex((m) => m.m === MO.weapon.model)); stage.look(); };
-  stage.leave = () => { if (!stage.on) return; stage.on = L.stage = false; const S = R.scene, K0 = MO.sky.light, H = MO.sky.hemi, sh = MO.shared; if (stage.man) stage.man(null);
+  stage.leave = () => { if (!stage.on) return; stage.on = L.stage = false; const S = R.scene, K0 = MO.sky.light, H = MO.sky.hemi, sh = MO.shared; stage.man(null);
     S.environment = was.env; S.environmentIntensity = was.ei; R.exposure = was.exp; R.lift = was.lift; R.hideWeapon = was.hide; R.camera.layers.mask = was.mask; K0.intensity = was.li; K0.color.copy(was.lc); K0.position.copy(was.lp); K0.target.position.copy(was.lt); H.intensity = was.hi; H.color.copy(was.hc); H.groundColor.copy(was.hg); sh.uWet.value = was.wet; sh.uSnow.value = was.snow;
     was.m.forEach((q) => { q.m.root.visible = q.v; q.m.root.position.copy(q.p); q.m.root.quaternion.copy(q.q); q.m.root.scale.copy(q.s); q.m.rhand.visible = q.r; q.m.lhand.visible = q.l; }); R.wcam.clearViewOffset(); R.wcam.rotation.copy(was.roll); R.camera.remove(back); R.camera.remove(streak); was = null; };
   stage.look = () => { const P = POSE[tab] || POSE.camo; stage.yaw = P.yaw; stage.tilt = P.tilt; turn = 0; idle = 0; };
+  /* Warzone's outfits: the real soldier of the match, in the side's own uniform, stood on the stage. One figure is kept while the screen is open. */
+  let man1 = null, manK = ''; stage.man = (it, q, c, d, dt) => { const kind = stage.side ? 's' : 'f', key = it ? it.id + kind : ''; if (key !== manK) { manK = key; if (man1) { R.camera.remove(man1.group); man1.remove(); man1 = null; }
+      if (it) { MO.gear.next = 100 + it.no; man1 = MO.enemies.actor(kind, 0, 0); man1.group.scale.setScalar(1); man1.group.traverse((o) => { if (o.isMesh) o.layers.set(1); o.frustumCulled = false; }); man1.sh.layers.set(2); R.camera.add(man1.group); } }
+    if (!man1) return; man1.h = 0; man1.aim = 0; man1.pose(dt, 0, 0); man1.group.quaternion.copy(q); man1.group.position.set(-c.x, -c.y, -d - c.z); man1.group.updateMatrixWorld(true); };
   const eu = new THREE.Euler(0, 0, 0, 'XYZ'), cv = new THREE.Vector3(), fw = new THREE.Vector3(), qq = new THREE.Quaternion();
   /* once a frame, after the game has moved everything and before it is drawn */
   R.hooks.unshift((r, time, dt) => { if (!stage.on) return; const P = POSE[tab] || POSE.camo, W = innerWidth, H = innerHeight, box = Q('.lk-main').getBoundingClientRect(), cardH = Q('.lk-card').offsetHeight, fw0 = Math.max(80, box.width), fh = Math.max(80, box.height - cardH - 8);
     R.hideWeapon = false; R.mFinal.uniforms.uFade.value = 1; tt += dt; idle += dt; const calm = MO.shakeK === 0;
-    const K0 = MO.sky.light, Hm = MO.sky.hemi; R.wcam.rotation.set(0, 0, 0); R.wcam.updateMatrixWorld(); fw.set(-0.5, 0.75, 0.9).applyQuaternion(R.camera.quaternion); K0.target.position.copy(R.camera.position); K0.position.copy(R.camera.position).addScaledVector(fw, 60); K0.intensity = 1.25; K0.color.setRGB(1, 0.96, 0.9); Hm.intensity = 0.4; Hm.color.setRGB(0.9, 0.95, 1); Hm.groundColor.setRGB(0.35, 0.3, 0.26);
+    const K0 = MO.sky.light, Hm = MO.sky.hemi; R.wcam.rotation.set(0, 0, 0); R.wcam.updateMatrixWorld(); fw.set(-0.5, 0.75, 0.9).applyQuaternion(R.camera.quaternion); K0.target.position.copy(R.camera.position); K0.position.copy(R.camera.position).addScaledVector(fw, 60); K0.intensity = tab === 'outfit' ? 2.6 : 1.25; K0.color.setRGB(1, 0.96, 0.9); Hm.intensity = tab === 'outfit' ? 1.3 : 0.4; Hm.color.setRGB(0.9, 0.95, 1); Hm.groundColor.setRGB(0.35, 0.3, 0.26);
     (MO.level.lights || []).forEach((l) => { l.intensity = 0; });
     // how far back it must stand to fit the free part of the screen, whose middle becomes the middle of the picture
     const long = (tab === 'camo' || tab === 'tracer') && stage.gun > 0, pw = P.w * (long ? 1.18 : 1), t = Math.tan(R.wcam.fov * Math.PI / 360), need = Math.max(P.h * H / (fh * 2 * t), pw * H / (fw0 * 2 * t)), d = Math.max(P.d * 0.6, need) * 1.06; R.wcam.setViewOffset(W, H, W / 2 - (box.left + fw0 / 2), H / 2 - (box.top + fh / 2), W, H); if (R.wcam.far < d + 2) { R.wcam.far = d + 3; }
     const sway = calm || idle < 2.5 ? 0 : Math.sin((idle - 2.5) * 0.45) * 0.22; eu.set(stage.tilt, stage.yaw + sway, 0); qq.setFromEuler(eu); cv.fromArray(P.c); if (long) cv.z -= 0.09; cv.applyQuaternion(qq);
-    const man = tab === 'outfit' || tab === 'card' || tab === 'emblem', G = MO.weapon.models(); G.forEach((m, i) => { m.root.visible = !man && i === stage.gun; if (m.root.visible) { m.root.quaternion.copy(qq); m.root.position.set(-cv.x, -cv.y, -d - cv.z); } }); if (stage.man) stage.man(man ? sel : null, qq, cv, d, dt); MO.weapon.model = G[stage.gun] || MO.weapon.model;
+    const man = tab === 'outfit' || tab === 'card' || tab === 'emblem', G = MO.weapon.models(); G.forEach((m, i) => { m.root.visible = !man && i === stage.gun; if (m.root.visible) { m.root.quaternion.copy(qq); m.root.position.set(-cv.x, -cv.y, -d - cv.z); } }); stage.man(tab === 'outfit' ? sel : null, qq, cv, d, dt); MO.weapon.model = G[stage.gun] || MO.weapon.model;
     const arms = tab !== 'camo' && tab !== 'tracer'; G.forEach((m) => { m.rhand.visible = m.lhand.visible = arms; });      // (a gun on its own shows its paint best)
     streak.visible = tab === 'tracer' && !!sel && !man; if (streak.visible) { const m = G[stage.gun], lk = L.tracer; streak.position.copy(m.muzzle).applyQuaternion(qq).add(m.root.position); streak.quaternion.copy(qq); streak.children.forEach((s, i) => { const k = ((tt * 1.1 + i / 3) % 1); s.position.set(0, 0, -0.25 - k * 1.6); s.rotation.set(0, Math.PI / 2, 0); if (lk) s.material.uniforms.c.value.setRGB(lk.r, lk.g, lk.b); const z = lk ? lk.size / 0.42 : 1; s.scale.set(z, z * z, 1); }); }
   });
@@ -147,6 +156,8 @@
     if (!b0 && may) { b0 = document.createElement('button'); b0.className = 'btn'; b0.id = 'b-locker'; b0.textContent = T('Locker'); b0.setAttribute('data-noi18n', ''); b0.addEventListener('click', () => open('title')); $('t-menu').insertBefore(b0, $('b-settings')); } if (b0) b0.hidden = !may; }
   const have = () => L.ITEMS.filter((i) => i.earn && L.earned(i)).map((i) => i.id); let had = have();
   K.news = () => { const now = have(), fresh = now.filter((i) => had.indexOf(i) < 0); had = now; return fresh.map((i) => L.byId[i]); };
-  MO.on('state', (s) => { const old = document.querySelector('#done .lk-line'); if (old) old.remove(); if (s !== 'done' || !may || MO.mp) return; const n = K.news(); if (!n.length && seen) return;
-    const p = el('p', 'lk-line', n.length ? T('Earned: {n}.', { n: n.map((i) => T(i.name)).join(', ') }) : T('There are looks for your gun in the Locker.')); p.setAttribute('data-noi18n', ''); p.appendChild(btn('', T(n.length ? 'See it' : 'Open'), () => open('done', n[0]))); $('done').querySelector('.card').appendChild(p); });
+  MO.on('state', (s) => { const old = document.querySelector('#done .lk-line'); if (old) old.remove(); if (s === 'done' && !MO.mp) K.line($('done').querySelector('.card')); });
+  /* the line itself; Warzone's results (mp.js) ask for it with `go`: back to the room first */
+  K.line = (box, go) => { const old = box.querySelector('.lk-line'); if (old) old.remove(); if (!may) return; const n = K.news(); if (!n.length && seen) return;
+    const p = el('p', 'lk-line', n.length ? T('Earned: {n}.', { n: n.map((i) => T(i.name)).join(', ') }) : T('There are looks for your gun in the Locker.')); p.setAttribute('data-noi18n', ''); p.appendChild(btn('', T(n.length ? 'See it' : 'Open'), () => { if (go) { go(); open('title', n[0]); } else open('done', n[0]); })); box.appendChild(p); };
 })();
