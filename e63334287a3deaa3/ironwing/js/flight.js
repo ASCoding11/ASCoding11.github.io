@@ -96,6 +96,8 @@
       // let go of the stick and the wings level themselves
       if (!st.active && !manual) { out.roll = IW.clamp(-bankAngle() * 1.6, -0.6, 0.6); }
       out.pitch = aoaLimit(out.pitch);
+    } else if (mode === 'aim' && steer(manual, roll, pitch, dt)) {
+      Object.assign(out, instructor(IW.camera.aim, out.yaw));
     } else if (mode === 'aim' && !manual) {
       Object.assign(out, instructor(IW.camera.aim, out.yaw));
     } else {
@@ -103,6 +105,19 @@
       if (mode === 'aim') { const ins = instructor(IW.camera.aim, out.yaw); if (!pitch) out.pitch = ins.pitch; if (!roll) out.roll = ins.roll; }
     }
     return out;
+  }
+  // no mouse (a trackpad player, or a hand off it): if it has not moved for three seconds when a key goes down, the arrows and
+  // A D move the circle instead of the stick, up to 28 degrees ahead of the nose, and the instructor flies the turn. Let go
+  // and the aircraft keeps the heading it has reached
+  let keySteer = false, keyWas = false;
+  function steer(on, roll, pitch, dt) {
+    const C = IW.camera; C.quiet = (C.quiet || 0) + dt;
+    if (on && !keyWas) keySteer = C.quiet > 3 && !P.grounded; keyWas = on;
+    if (!keySteer) return false;
+    const f = P.fwd(tF), h = Math.atan2(f.x, f.z), e = Math.asin(IW.clamp(f.y, -1, 1)), a = C.aim, lim = 28 * deg;
+    if (!on) { keySteer = false; C.point(h, e); return true; }
+    const y = IW.clamp(IW.wrapPi(Math.atan2(a.x, a.z) - h) - roll * 70 * deg * dt, -lim, lim), ap = Math.asin(IW.clamp(a.y, -1, 1));
+    const p = IW.clamp(ap + pitch * 45 * deg * dt, Math.max(e - lim, -65 * deg), Math.min(e + lim, 65 * deg)); C.point(h + y, p); return true;
   }
   P.bank = bankAngle;
   function bankAngle() { tU.set(0, 1, 0).applyQuaternion(tq.copy(P.q).invert()); return Math.atan2(tU.x, tU.y); }
@@ -465,7 +480,9 @@
     C.look.yaw = C.look.pitch = 0; chaseQ.copy(P.q); C.pos.copy(P.pos).addScaledVector(f, -T.cam.dist);
   };
   // mouse movement: in aim mode it moves the aim; in direct mode it moves the stick (input.js keeps mdx/mdy for that)
+  C.point = function (h, e) { cy = h; cp = e; C.aim.set(Math.sin(h) * Math.cos(e), Math.sin(e), Math.cos(h) * Math.cos(e)); };      // put the circle on a heading and a climb angle
   C.mouse = function (dx, dy) {
+    C.quiet = 0;
     const S = IW.S, k = 0.0022 * S.sens;
     if (IW.input.held('look')) { C.look.yaw -= dx * k; C.look.pitch = IW.clamp(C.look.pitch - dy * k, -1.2, 1.2); return; }
     if (S.control === 'direct' || IW.touch) { IW.input.mdx = (IW.input.mdx || 0) + dx; IW.input.mdy = (IW.input.mdy || 0) + dy; return; }
