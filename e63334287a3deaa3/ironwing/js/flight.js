@@ -192,7 +192,8 @@
       tB.copy(fin.toWorld(0, fin.y + F.gearH, fin.touchdown().z)).sub(P.pos); const near = tB.angleTo(aim) < IW.lerp(14, 7, IW.sstep(80, 400, dz)) * deg || dz < 80 && Math.abs(aim.y) < 0.2;
       if (near && Math.abs(bankAngle()) < 0.7) {
         const v = Math.max(20, P.vel.distanceTo(fin.vel)), path = Math.asin(IW.clamp((P.vel.y - fin.vel.y) / v, -1, 1));
-        const run = dz - 14, want = run > 40 ? IW.clamp(Math.atan2(-hd, run), -9 * deg, 0) : -Math.asin(IW.clamp((4.2 + hd * 0.3) / v, 0, 0.12));   // (a little short of the spot: there is more deck behind the wires than there is time after them)
+        const run = dz - 14, flare = -Math.asin(IW.clamp((4.2 + hd * (F.gLimit ? 0.3 : 0.45)) / v, 0, 0.16)), want = run > 40 ? Math.max(IW.clamp(Math.atan2(-hd, run), -9 * deg, 0), flare) : Math.max(flare, -0.12);      // flare: never sinking faster than the height left allows, so a steep approach starts to round out sooner (the heavy jet soonest)
+          // (a little short of the spot: there is more deck behind the wires than there is time after them)
         let p = IW.clamp((want - path) * 7 - P.w.p * 0.35, -0.6, 1); if (hd < 8 && P.fwd(tB).y < -0.115) p = Math.max(p, 0.3);      // never nose first, after a bounce least of all
         return { pitch: aoaLimit(p), roll, yaw };
       }
