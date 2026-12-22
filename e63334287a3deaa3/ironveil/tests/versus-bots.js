@@ -30,6 +30,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   console.log('WWII Frontline: Warzone, the computer soldiers');
   const a = await seat('ua', 'Alder'); await into(a); await sleep(500);
   check(await text(a, 'mp-bt') === 'Bots: on' && await a.evaluate(() => [...document.querySelectorAll('.mp-r.open')].filter((e) => e.textContent === 'Bot').length === 7), 'a new room of four against four: seven places read Bot');
+  check(await a.evaluate(() => [0, 1].map((t) => [...document.querySelectorAll('#mp-t' + t + ' .mp-r.open')].map((e) => e.dataset.n || '').join('')).join() === '× 3,× 4'), 'and a small screen, which has room for one row of them a side, says how many');
   await a.click('#mp-start'); await play(a); await sleep(3500);
   const s0 = await a.evaluate(() => ({ n: [...MO.mp._.bots.values()].map((o) => o.tm), foes: MO.enemies.list.filter((s) => s.net).length, mates: MO.squad.list.length, prac: MO.mp.prac.on, lim: MO.mp._.round().lim, at: MO.mp.bots.list.map((b) => [b.x, b.z]) }));
   check(s0.n.filter((t) => t === 0).length === 3 && s0.n.filter((t) => t === 1).length === 4 && s0.foes === 4 && s0.mates === 3 && !s0.prac && s0.lim === 30, 'one player: three bots beside him, four against him, first to 30, and no practice soldiers');
