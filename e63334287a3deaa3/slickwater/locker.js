@@ -1,24 +1,30 @@
 /*
  * Grand Burglary's Locker (folder name slickwater): outfits, hats and masks for the player on foot, paint and liveries
- * for the car the player drives, and horns. Everything is drawn or played in code here. ../lockerkit.js does the rest
+ * for the player's own car, and horns. Everything is drawn or played in code here. ../lockerkit.js does the rest
  * (who may see it, what is owned, buying, the screen); the priced looks are in ../shop/catalog/slickwater.js.
+ *
+ * CARS HAVE ONE PLACE FOR LOOKS, js/garage.js, and one car that wears any: the player's own. It saves what is worn and
+ * puts it on the car; a look from here is number 100 + its own (feed()). On screen the two are apart: what is bought with
+ * the game's cash is in Odell's garage, what is bought with emeralds or earned is only in the Locker. The car wears one
+ * paint and one horn, whichever was picked last in either place; a livery (only here) goes over any paint. The garage's
+ * numbers 1 to 99 and its saves are untouched, and nothing sold here may look or sound like one of its cash items.
  *
  * LOOKS ONLY. Nothing in the game reads any of this:
  *   - an outfit or hat swaps the geometry of the figure's nine meshes (player.js builds them; this file only needs the
  *     joints, SW.player.rig). Same joints, same materials, same number of draw calls. The player's circle, speed and
  *     camera are untouched.
- *   - paint and livery are one material put on the body mesh of the car the player gets into. veh.colour, the vehicle
- *     and its handling are untouched, and heat.js and peds.js never look at a colour: people and patrols recognise the
- *     same car. A patrol car always keeps its own colours, and no paint or livery here is the patrol's white with a
- *     dark blue band. A car keeps its look after the player gets out, until the game removes it.
- *   - a horn changes the sound of the horn button. The 'horn' event is the same.
+ *   - paint and livery are one material on the body mesh of the player's own car. veh.colour, the vehicle and its handling
+ *     are untouched, and heat.js and peds.js never look at a colour: people and patrols recognise the same car. No paint or
+ *     livery here is the patrol's white with a dark blue band.
+ *   - a horn is a function in veh.hornSeq, where the garage's horns are lists of notes. The 'horn' event is the same.
  *
- * Hook-ups in the game: index.html loads the files; player.js: P.rig = J; audio.js: a one-shot may bring its own
- * `tune`; hud.js: keys are left alone while the Locker is open, and the result card may show one small note.
+ * Hooks in the game: index.html loads the files; player.js: P.rig = J; audio.js: a horn may be a function; garage.js: G.apply
+ * ends in SW.Locker.dress(veh), and G.drop(); hud.js: keys are left alone while the Locker is open, the garage lists only
+ * items up to 99, says when something from the Locker is on instead, and the result card may show one small note.
  *
- * COST. Outfit: geometry for one figure, made when it changes and freed after. Car: one shared shader for every paint
- * and livery (kitMaterial), one material a dressed car and one canvas texture a livery and car type, freed when no car
- * wears them. No extra draw calls anywhere. Per frame: one shared clock value.
+ * COST. Outfit: geometry for one figure, made when it changes and freed after. Car: one shader for every paint and livery
+ * (kitMaterial), one material and at most one canvas texture, freed when taken off. No extra draw calls anywhere. Per
+ * frame: one clock value.
  *
  * Earned looks count what the player does in this browser (kit.count): metres driven, by district and kind of car, the
  * longest drive without a crash, and times the Harbor Patrol was shaken off; and the save's finished jobs.
@@ -249,9 +255,9 @@
   /* a base colour, b the colour it shifts to at a glancing angle (shift 0..1, wave: how much that varies along the
      body), c the colour at the sills (fade), flake glitter, metal, rough, fx: [stars, gleam, foam line] */
   const PAINT = {
-    1: { a: '#6aa83f', metal: 0.2, rough: 0.3 },
-    2: { a: '#6d2a78', b: '#ee9ad8', shift: 0.75, wave: 0.12, metal: 0.45, rough: 0.42 },
-    3: { a: '#c9652c', b: '#ffcf9a', shift: 0.4, wave: 0.1, flake: 0.9, metal: 0.7, rough: 0.3 },
+    1: { a: '#f27fb2', metal: 0.15, rough: 0.3 },
+    2: { a: '#a80f30', b: '#ff9aa8', shift: 0.75, wave: 0.12, metal: 0.45, rough: 0.42 },
+    3: { a: '#a088e4', b: '#ffe6fb', shift: 0.4, wave: 0.1, flake: 0.9, metal: 0.7, rough: 0.3 },
     4: { a: '#10c08a', b: '#8a35f0', c: '#2b6cff', shift: 1, wave: 0.42, fade: 0.55, flake: 0.35, metal: 0.55, rough: 0.2 },
     5: { a: '#ff9a12', b: '#ffd070', c: '#ff3318', shift: 0.3, wave: 0.1, fade: 0.95, flake: 0.6, metal: 0.5, rough: 0.16, fx: [0, 1, 0] },
     61: { a: '#e8be68', c: '#12889c', b: '#ffeab8', shift: 0.25, metal: 0.25, rough: 0.3, fx: [0, 0, 1] },
@@ -409,28 +415,26 @@
   }
   const HORN = {
     0(c, d, t, a) { const f = voice(c, d, t, 2200); note(c, f, t, 'square', 440, 0.32, 0.11 * a); return note(c, f, t, 'sawtooth', 554, 0.32, 0.11 * a, { det: 6 }); },
-    1(c, d, t, a) { const f = voice(c, d, t, 3200); let e = 0; [0, 0.15].forEach((q) => { note(c, f, t + q, 'square', 740, 0.08, 0.12 * a, { to: 930, rel: 0.012 }); e = note(c, f, t + q, 'triangle', 1480, 0.08, 0.09 * a, { to: 1860, rel: 0.012 }); }); return e; },
+    1(c, d, t, a) { const f = voice(c, d, t, 6000); let e = 0; [[0, 560, 1500, 0.3], [0.36, 1500, 480, 0.34]].forEach((n) => { e = note(c, f, t + n[0], 'sine', n[1], n[3], 0.2 * a, { to: n[2], glide: n[3] * 0.9, at: 0.03, rel: 0.04 }); note(c, f, t + n[0], 'triangle', n[1] * 2, n[3], 0.035 * a, { to: n[2] * 2, glide: n[3] * 0.9, at: 0.03, rel: 0.04 }); hiss(c, f, t + n[0], 2600, n[3], 0.03 * a, 0.8); }); return e; },
     2(c, d, t, a) { const f = voice(c, d, t, 9000); let e = 0; [0, 0.13, 0.42, 0.55].forEach((q, i) => { [[1, 0.17], [2.41, 0.1], [3.9, 0.06]].forEach((h) => { e = Math.max(e, note(c, f, t + q, 'sine', 2093 * h[0], 0.02, h[1] * a * (i % 2 ? 0.8 : 1), { at: 0.002, decay: 0.1, rel: 0.12 })); }); }); return e; },
-    3(c, d, t, a) { a *= 0.7; const f = voice(c, d, t, 620), o = { at: 0.09, rel: 0.06, vib: 7 }; note(c, f, t, 'sawtooth', 87, 0.95, 0.2 * a, o); note(c, f, t, 'sawtooth', 130.8, 0.95, 0.14 * a, Object.assign({ det: 7 }, o)); note(c, f, t, 'sawtooth', 174.6, 0.95, 0.11 * a, o); hiss(c, f, t, 320, 1, 0.07 * a); return note(c, f, t, 'triangle', 87, 0.95, 0.2 * a, o); },
+    3(c, d, t, a) { a *= 0.8; const f = voice(c, d, t, 7000); let e = 0; [[0, 784, 1], [0.14, 659, 0.8], [0.28, 784, 0.9], [0.42, 1047, 1], [0.64, 880, 0.85], [0.78, 1047, 1]].forEach((n) => { [[1, 0.2, 0.3], [2.01, 0.12, 0.2], [3.02, 0.05, 0.1], [4.1, 0.03, 0.05]].forEach((h) => { e = Math.max(e, note(c, f, t + n[0], 'sine', n[1] * h[0], 0.04, h[1] * n[2] * a, { at: 0.003, decay: h[2], rel: 0.1 })); }); }); [[0, 262], [0.42, 349], [0.78, 262]].forEach((q) => note(c, f, t + q[0], 'triangle', q[1], 0.05, 0.1 * a, { at: 0.004, decay: 0.2, rel: 0.1 })); return e; },
     4(c, d, t, a) { const f = voice(c, d, t, 3800); let e = 0; [[0, 523, 0.11], [0.13, 659, 0.11], [0.26, 784, 0.11], [0.39, 659, 0.11], [0.52, 1047, 0.42]].forEach((n, i) => { [[1, 0.1], [2, 0.06], [3, 0.03], [0.5, 0.06]].forEach((h) => { e = Math.max(e, note(c, f, t + n[0], h[0] === 1 ? 'square' : 'sine', n[1] * h[0], n[2], h[1] * a, { at: 0.012, rel: 0.02, vib: i === 4 ? 22 : 0 })); }); }); [[0, 131], [0.26, 147], [0.52, 131]].forEach((q, i) => { [1, 1.26, 1.5].forEach((v) => note(c, f, t + q[0], 'triangle', q[1] * v, i === 2 ? 0.42 : 0.16, 0.06 * a, { rel: 0.03 })); }); return e; },
     5(c, d, t, a) { const f = voice(c, d, t, 3000); let e = 0; const br = (q, v, l, k) => { note(c, f, t + q, 'sawtooth', v, l, 0.07 * a * k, { at: 0.02, rel: 0.035, vib: l > 0.3 ? 12 : 0 }); e = Math.max(e, note(c, f, t + q, 'square', v, l, 0.035 * a * k, { at: 0.02, rel: 0.035, det: -8 })); };
       [[0, 392, 0.09], [0.12, 392, 0.05], [0.2, 392, 0.05], [0.28, 523, 0.16], [0.47, 659, 0.16]].forEach((n) => { br(n[0], n[1], n[2], 1); br(n[0], n[1] * 0.75, n[2], 0.7); }); [[784, 1], [659, 0.8], [523, 0.8], [262, 0.8]].forEach((n) => br(0.66, n[0], 0.5, n[1])); [0, 0.66].forEach((q) => note(c, f, t + q, 'sine', 98, 0.05, 0.22 * a, { to: 65, decay: 0.09, rel: 0.1 })); return e; },
     61(c, d, t, a) { const f = voice(c, d, t, 3400); let e = 0; [[0, 0.16], [0.26, 0.62]].forEach((n) => { [[587, 0.13], [740, 0.11], [880, 0.09]].forEach((h) => { e = Math.max(e, note(c, f, t + n[0], 'triangle', h[0] * 0.94, n[1], h[1] * a, { to: h[0], glide: 0.07, at: 0.03, rel: 0.05, vib: 10 })); }); hiss(c, f, t + n[0], 1900, n[1] + 0.08, 0.13 * a, 0.8); }); return e; }
   };
   const hush = () => { if (last) { const t = last.c.currentTime; try { last.g.gain.cancelScheduledValues(t); last.g.gain.setTargetAtTime(0, t, 0.015); } catch (e) {} last = null; } };
-  const tuneOf = (no) => (c, d, t, a) => HORN[no](c, d, t, a);
-  /* audio.js asks this when the player's own horn sounds: a tune, or null for the car's own horn. */
-  Lk.horn = () => { const n = Lk.kit ? Lk.kit.worn().horn : 0; return n && HORN[n] ? tuneOf(n) : null; };
-  // hearing one in the Locker: through the interface sounds' channel, which stays open on the menus
-  Lk.hear = (no) => { Lk.heard = no; return !!(SW.audio && HORN[no] && SW.audio.play('tune', { tune: tuneOf(no) })); };
+  const tunes = {}, tuneOf = (no) => tunes[no] || (tunes[no] = (c, d, t, a) => HORN[no](c, d, t, a));
+  // hearing one in the Locker, the way the garage lets you try a horn
+  Lk.hear = (no) => { Lk.heard = no; return !!(SW.audio && HORN[no] && SW.audio.play('horn', { seq: tuneOf(no), preview: true })); };
 
   // ---- what a horn looks like in the Locker (they are heard, not seen, on the road). Each fits a 0.7 m ball round 0, 0, 0
   const bell = (g, x, y, z, len, r, col, inner, n) => g.at(x, y, z, Math.PI / 2, 0, 0, () => { g.turn(0, 0, [[r * 0.28, -len], [r * 0.3, -len * 0.45], [r * 0.5, -len * 0.16], [r, 0]], n || 12, col); g.turn(0, 0, [[r * 0.86, 0.001], [r * 0.86, 0.006]], n || 12, inner); });
   const HORNLOOK = {
     0(g) { g.at(0, 0, 0, Math.PI / 2, 0, 0, () => { g.turn(0, 0, [[0.3, -0.08], [0.34, 0], [0.3, 0.06], [0.2, 0.09]], 14, '#5a626a'); g.turn(0, 0, [[0.09, 0.08], [0.09, 0.12]], 10, STEEL); }); g.box(0, -0.45, -0.06, 0.09, 0.05, 0, 0.01, STEEL); },
-    1(g) { for (let s = -1; s <= 1; s += 2) { bell(g, s * 0.24, s * 0.04, 0.2, 0.5, 0.21, s > 0 ? '#ff7a59' : '#2f8f95', '#14202a'); g.box(s * 0.24, s * 0.04 - 0.1, -0.34, 0.2, 0.16, s * 0.04 + 0.1, 0.05, '#3b4046'); } g.box(0, -0.18, -0.34, 0.6, 0.08, -0.1, 0.02, STEEL); },
+    1(g) { g.at(0, 0, 0, 0, 0, -0.75, () => { g.turn(0, 0, [[0.085, -0.5], [0.085, 0.3]], 14, '#ff7a59'); g.turn(0, 0, [[0.098, -0.5], [0.098, -0.43]], 14, GOLD); g.turn(0, 0, [[0.098, 0.12], [0.098, 0.18]], 14, GOLD); g.turn(0, 0, [[0.085, 0.3], [0.07, 0.42], [0.045, 0.56]], 14, '#2f8f95'); g.box(0, 0.2, 0.075, 0.09, 0.03, 0.27, 0.01, '#14202a'); g.turn(0, 0, [[0.022, -0.72], [0.022, -0.5]], 8, STEEL); g.turn(0, 0, [[0.07, -0.8], [0.09, -0.76], [0.07, -0.71]], 12, '#2f8f95'); }); },
     2(g) { g.turn(0, 0, [[0.36, -0.16], [0.38, -0.12], [0.36, 0.05], [0.26, 0.19], [0.12, 0.26], [0.03, 0.28]], 16, ['#e8f0f4', 'metal']); g.turn(0, 0, [[0.4, -0.2], [0.4, -0.15]], 16, STEEL); g.turn(0, 0, [[0.045, 0.27], [0.045, 0.32]], 8, STEEL); g.box(0.42, -0.2, 0.1, 0.2, 0.09, -0.15, 0.03, STEEL).box(0.52, -0.21, 0.1, 0.1, 0.12, -0.13, 0.04, '#ff7a59'); g.box(0, -0.42, 0, 0.16, 0.3, -0.2, 0.04, '#3b4046'); },
-    3(g) { g.at(0, 0.1, 0.42, -0.12, 0, 0, () => g.at(0, 0, 0, Math.PI / 2, 0, 0, () => { g.turn(0, 0, [[0.1, -0.95], [0.12, -0.6], [0.2, -0.28], [0.44, 0]], 16, '#d8433a'); g.turn(0, 0, [[0.45, -0.03], [0.47, 0.02]], 16, '#f6f1e4'); g.turn(0, 0, [[0.38, 0.02], [0.38, 0.025]], 16, '#3a1010'); g.turn(0, 0, [[0.18, -0.42], [0.23, -0.32]], 16, '#f6f1e4'); g.turn(0, 0, [[0.15, -1.0], [0.15, -0.88]], 10, STEEL); })); g.box(0, -0.62, -0.2, 0.42, 0.42, -0.5, 0.08, '#7d8b92').box(0, -0.5, -0.2, 0.12, 0.12, 0.05, 0.03, '#f6f1e4'); },
+    3(g) { g.at(0, 0, 0, 0.5, 0, 0, () => { g.turn(0, 0, [[0.5, -0.4], [0.52, 0.12]], 22, '#d8433a'); g.turn(0, 0, [[0.535, -0.2], [0.535, -0.12]], 22, '#f6f1e4'); g.turn(0, 0, [[0.55, 0.09], [0.56, 0.12], [0.55, 0.15], [0.5, 0.15]], 22, STEEL); g.turn(0, 0, [[0.5, 0.15], [0.01, 0.152]], 22, '#7f909c'); for (let i = 0; i < 6; i++) { const q = i * Math.PI / 3; g.turn(Math.sin(q) * 0.33, Math.cos(q) * 0.33, [[0.135, 0.15], [0.12, 0.19], [0.01, 0.215]], 12, '#e4ecf0'); } g.turn(0, 0, [[0.14, 0.15], [0.12, 0.19], [0.01, 0.215]], 12, '#e4ecf0'); for (let i = -1; i <= 1; i += 2) g.at(i * 0.2, 0.28, 0.1, 0.5, 0, i * 0.9, () => { g.turn(0, 0, [[0.022, -0.1], [0.022, 0.42]], 8, '#c9a06a'); g.turn(0, 0, [[0.02, -0.16], [0.05, -0.12], [0.02, -0.06]], 8, '#ff7a59'); }); }); },
     4(g) { const C = [GOLD, '#d8433a', '#2f9fa5']; g.box(0, -0.5, 0, 1.1, 0.36, -0.12, 0.05, '#8a3fc0').box(0, -0.13, 0, 1.18, 0.42, -0.07, 0.05, GOLD).box(0, -0.56, 0, 1.18, 0.42, -0.5, 0.05, GOLD); for (let i = -3; i <= 3; i++) { const h = 0.62 - Math.abs(i) * 0.12; g.turn(i * 0.15, 0, [[0.055, -0.07], [0.055, h], [0.07, h + 0.03]], 10, C[(i + 6) % 3]); g.box(i * 0.15, 0.02, 0.055, 0.06, 0.02, 0.06, 0.008, '#14202a'); } for (let i = -4; i <= 4; i++) g.box(i * 0.11, -0.42, 0.18, 0.09, 0.05, -0.36, 0.006, i % 2 ? '#14202a' : '#fbf8f1'); for (let i = -2; i <= 2; i++) g.box(i * 0.22, -0.28, 0.18, 0.09, 0.03, -0.19, 0.012, ['#ffd86a', 'lamp']); },
     5(g) { for (let i = -1; i <= 1; i++) g.at(i * 0.3, i ? 0.16 : 0.34, 0.45, 0, i * 0.22, 0, () => { bell(g, 0, 0, 0, 1.05, 0.2, GOLD, '#7a1230', 14); g.at(0, -0.06, -0.45, 0, Math.PI / 2, 0, () => { g.card([[-0.24, 0], [0.24, 0], [0.24, -0.34], [0, -0.46], [-0.24, -0.34]], '#9a1a3e'); for (let s = -1; s <= 1; s += 2) g.at(0, -0.29, 0, 0, 0, 0, () => g.flat([[-0.12, 0], [0.12, 0], [0.12, 0.06], [-0.12, 0.06]], s * 0.012, GOLD, s).flat([[-0.12, 0.06], [-0.03, 0.06], [-0.13, 0.17]], s * 0.012, GOLD, s).flat([[-0.06, 0.06], [0.06, 0.06], [0, 0.2]], s * 0.012, GOLD, s).flat([[0.03, 0.06], [0.12, 0.06], [0.13, 0.17]], s * 0.012, GOLD, s)); }); }); },
     61(g) { g.turn(0, 0, [[0.2, -0.5], [0.2, -0.42], [0.09, -0.36], [0.09, -0.12], [0.21, -0.06], [0.21, 0]], 14, BRASS); g.turn(0, 0, [[0.21, 0.07], [0.21, 0.42], [0.17, 0.5], [0.05, 0.54]], 14, BRASS); g.turn(0, 0, [[0.15, 0], [0.15, 0.08]], 12, '#2a1a10'); g.turn(0, 0, [[0.225, 0.2], [0.225, 0.24]], 14, GOLD2); g.box(0.17, -0.3, 0, 0.3, 0.05, -0.25, 0.01, STEEL).box(0.32, -0.42, 0, 0.05, 0.05, -0.24, 0.015, '#d8563f'); [[-0.34, 0.12, 0.13], [-0.46, 0.28, 0.17], [-0.3, 0.42, 0.12], [0.36, 0.2, 0.12], [0.46, 0.36, 0.15]].forEach((q) => g.turn(q[0], 0, [[q[2] * 0.55, q[1] - q[2]], [q[2], q[1] - q[2] * 0.35], [q[2], q[1] + q[2] * 0.35], [q[2] * 0.5, q[1] + q[2]]], 8, '#f4f8fa')); }
@@ -440,19 +444,30 @@
   // wearing it in the game
   // =====================================================================================================
   let me = null, wornNow = { outfit: 0, mask: 0, paint: 0, livery: 0, horn: 0 };
-  const cars = carSet(), dressed = [];
+  const cars = carSet(), SHOP = 100, CAR = ['paint', 'livery', 'horn'];                 // SHOP: a look's number here + 100 is its number in the garage
+  /* garage.js calls this last whenever it puts everything worn on the player's own car. */
+  Lk.dress = (v) => {
+    const G = SW.garage; if (!G || !v || v.removed || !v.mesh || !SW.vehicles.TYPES[v.type]) return;
+    const p = G.worn('paint'), l = G.worn('livery'), it = G.item('paint', p), m = cars.get(p > SHOP ? p - SHOP : 0, l > SHOP ? l - SHOP : 0, v.type, it && it.key || v.colour);
+    if (m) v.mesh.userData.paint.material = m; cars.sweep(m ? [m] : []);
+  };
+  // what the garage says under a list while something from the Locker is on the car instead
+  Lk.instead = (slot) => (SW.garage.worn(slot) > SHOP ? SW.T(slot === 'horn' ? 'A horn from the Locker is on your car. Pick one here to use it instead.' : 'A paint from the Locker is on your car. Pick one here to wear it instead.') : '');
+  /* The garage knows the shop looks this player has, and no others; and what is worn there and here is the same. */
+  function feed() {
+    const G = SW.garage, K = Lk.kit; if (!G || !K) return; const on = K.on();
+    if (on && !G.slots.some((s) => s.id === 'livery')) { G.addSlot({ id: 'livery', name: 'Livery', apply: null, hidden: true }); }
+    CAR.forEach((s) => K.items[s].forEach((it) => {
+      const n = SHOP + it.no; if (!has(it)) { G.drop(s, n); return; }
+      if (!G.item(s, n)) G.add(s, { n: n, name: it.name, seq: s === 'horn' ? tuneOf(it.no) : null }); G.grant(s, n);
+    }));
+    if (!on) { if (G.slots.some((s) => s.id === 'livery')) G.drop('livery'); G.apply(G.own); return; }
+    CAR.forEach((s) => { const want = wornNow[s] ? SHOP + wornNow[s] : 0, now = G.worn(s); if (want ? now !== want : now > SHOP) G.wear(s, want); }); G.apply(G.own);
+  }
+  function changed(k) { wornNow = k; if (me) me.set(k.outfit, k.mask); feed(); }
+  SW.on('garage:worn', (slot, n) => { const K = Lk.kit, no = n > SHOP ? n - SHOP : 0; if (K && K.on() && CAR.indexOf(slot) >= 0 && K.worn()[slot] !== no) K.wear(slot, no); });
+
   const calm = () => !!SW.settings.reduceMotion || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  function dressCar(v) {
-    if (!v || v.removed || !v.mesh || v.type === 'cruiser' || !SW.vehicles.TYPES[v.type]) return;
-    v.mesh.userData.paint.material = cars.get(wornNow.paint, wornNow.livery, v.type, v.colour) || SW.R.paint(v.colour);
-    if (dressed.indexOf(v) < 0) dressed.push(v);
-  }
-  // forget cars the game has removed (vehicle.js paints a body afresh when it is used again), then free what is not worn
-  function tidy() { for (let i = dressed.length - 1; i >= 0; i--) if (dressed[i].removed) dressed.splice(i, 1); cars.sweep(dressed.map((v) => v.mesh.userData.paint.material)); }
-  function changed(k) {
-    wornNow = k; if (me) me.set(k.outfit, k.mask);
-    tidy(); dressed.forEach(dressCar); const P = SW.player; if (P && P.vehicle && (k.paint || k.livery)) dressCar(P.vehicle); tidy();
-  }
 
   // ---- what the player has done, for the earned looks: buffered, and written every 100 m or when something happens
   const run = { m: 0, clean: 0, d: '', v: '' };
@@ -462,6 +477,7 @@
     k.count('m', m); if (run.d) k.count('d-' + run.d, m); if (KINDS.indexOf(run.v) >= 0) k.count('v-' + run.v, m); k.best('clean', Math.floor(run.clean));
   }
   function drove(v, dt) {
+    if (!v.vel || !v.pos) return;
     const m = Math.sqrt(v.vel.x * v.vel.x + v.vel.z * v.vel.z) * dt; if (!(m > 0) || m > 2) return;
     const ch = SW.city.chunkAt(v.pos.x, v.pos.z), d = ch ? ch.district : '';
     if (d !== run.d || v.type !== run.v) { flush(); run.d = d; run.v = v.type; }
@@ -538,12 +554,13 @@
   // words, the button, and joining in with the game
   // =====================================================================================================
   const ES = {
+    'A horn from the Locker is on your car. Pick one here to use it instead.': 'Tu auto lleva una bocina del Vestuario. Elige una aquí para usarla en su lugar.', 'A paint from the Locker is on your car. Pick one here to wear it instead.': 'Tu auto lleva una pintura del Vestuario. Elige una aquí para ponerla en su lugar.',
     'Locker': 'Vestuario', 'Outfits': 'Ropa', 'Hats and masks': 'Gorros y máscaras', 'Paint': 'Pintura', 'Livery': 'Decoración', 'Horn': 'Bocina',
     'Coral jacket': 'Chaqueta coral', 'Your own jacket and dark trousers. Outfits show when you are on foot.': 'Tu chaqueta y tus pantalones oscuros. La ropa se ve cuando vas a pie.',
     'Bare head': 'Cabeza descubierta', 'Just your own hair. Hats and masks never change who recognizes you.': 'Solo tu pelo. Los gorros y las máscaras nunca cambian quién te reconoce.',
-    'The car’s own paint': 'La pintura del coche', 'Whatever color the car came in. Paint goes on any car you drive, except a patrol car.': 'El color que traía el coche. La pintura se pone en cualquier coche que conduzcas, menos los de patrulla.',
-    'No livery': 'Sin decoración', 'Just the paint. A livery goes on any car you drive, except a patrol car.': 'Solo la pintura. La decoración se pone en cualquier coche que conduzcas, menos los de patrulla.',
-    'The car’s own horn': 'La bocina del coche', 'Every kind of car has its own note. Pick a horn to hear it.': 'Cada tipo de coche tiene su nota. Elige una bocina para oírla.',
+    'The car’s own paint': 'La pintura del auto', 'As it came, or in a respray from Odell’s garage. Goes on your own car, the one Odell gives you when Borrowed Time is done.': 'Como vino, o con una pintura del taller de Odell. Se pone en tu propio auto, el que te da Odell cuando terminas Tiempo Prestado.',
+    'No livery': 'Sin decoración', 'Just the paint. A livery goes on your own car, the one Odell gives you when Borrowed Time is done.': 'Solo la pintura. La decoración se pone en tu propio auto, el que te da Odell cuando terminas Tiempo Prestado.',
+    'The car’s own horn': 'La bocina del auto', 'The car’s own note, or a horn from Odell’s garage. A horn goes on your own car, the one Odell gives you when Borrowed Time is done.': 'La nota del auto, o una bocina del taller de Odell. La bocina se pone en tu propio auto, el que te da Odell cuando terminas Tiempo Prestado.',
     'Deckhand Stripes': 'Rayas de marinero', 'A white jersey with teal stripes, a sailor collar and rolled-up trousers.': 'Un jersey blanco con rayas turquesa, cuello marinero y pantalones remangados.',
     'Harbor Raincoat': 'Impermeable del puerto', 'A long yellow raincoat with its hood down, pale bands and teal boots.': 'Un impermeable amarillo largo con la capucha bajada, bandas claras y botas turquesa.',
     'Bike Courier': 'Mensajero en bici', 'A teal and white top, shorts, and a big coral delivery bag on your back.': 'Una camiseta turquesa y blanca, pantalón corto y una gran bolsa de reparto coral a la espalda.',
@@ -551,7 +568,7 @@
     'Neon Night Jacket': 'Chaqueta de neón', 'A violet jacket and trousers with glowing cyan and pink piping, chevrons on the back and lit-up soles.': 'Chaqueta y pantalón violetas con ribetes brillantes cian y rosa, galones en la espalda y suelas luminosas.',
     'Golden Heist Tux': 'Esmoquin del golpe dorado', 'A gold tailcoat with fringed shoulders, a crimson sash and a shining diamond on the back.': 'Un frac dorado con flecos en los hombros, fajín carmesí y un diamante brillante en la espalda.',
     'Odell’s Overalls': 'Mono de Odell', 'Blue work dungarees over a white tee, with a tool belt and a wrench at the back.': 'Un peto azul de trabajo sobre camiseta blanca, con cinturón de herramientas y una llave inglesa detrás.',
-    'Brine Diner Whites': 'Uniforme del Brine Diner', 'A cook’s white jacket, a teal apron tied in a bow and the diner’s fish on the back.': 'Chaqueta blanca de cocina, un delantal turquesa atado con un lazo y el pez del restaurante en la espalda.',
+    'Brine Diner Whites': 'Uniforme de La Salmuera', 'A cook’s white jacket, a teal apron tied in a bow and the diner’s fish on the back.': 'Chaqueta blanca de cocina, un delantal turquesa atado con un lazo y el pez de la cafetería en la espalda.',
     'Knotted Bandana': 'Pañuelo anudado', 'A spotted teal bandana over your nose and mouth, knotted at the back.': 'Un pañuelo turquesa de lunares sobre la nariz y la boca, anudado detrás.',
     'Paper Bag': 'Bolsa de papel', 'A paper bag with two eye holes and a drawn-on smile. A red cross marks the back.': 'Una bolsa de papel con dos agujeros y una sonrisa dibujada. Una cruz roja marca la parte de atrás.',
     'Flat Cap': 'Gorra plana', 'A wide checked cap with a short peak.': 'Una gorra ancha de cuadros con visera corta.',
@@ -561,41 +578,41 @@
     'Golden Phantom': 'Fantasma dorado', 'A gold mask with glowing eyes under a winged top hat set with red gems.': 'Una máscara dorada de ojos brillantes bajo una chistera alada con gemas rojas.',
     'Getaway Helmet': 'Casco de huida', 'A white racing helmet with coral stripes, a tinted visor and a small spoiler.': 'Un casco blanco de carreras con rayas coral, visera tintada y un pequeño alerón.',
     'Gull Lodger': 'Gaviota inquilina', 'A gull has made its nest on your head. It is not leaving.': 'Una gaviota ha hecho su nido en tu cabeza. No piensa irse.',
-    'Orchard Green': 'Verde huerto', 'A clean, glossy leaf green. No car in town comes in it.': 'Un verde hoja limpio y brillante. Ningún coche de la ciudad viene así.',
-    'Plum Velvet': 'Terciopelo ciruela', 'Deep plum that turns pink where the light skims it.': 'Ciruela intenso que se vuelve rosa donde roza la luz.',
-    'Copper Flake': 'Cobre con destellos', 'Metallic copper with bright flakes that glitter up close.': 'Cobre metálico con escamas brillantes que centellean de cerca.',
-    'Aurora Chameleon': 'Camaleón aurora', 'Shifts from green to blue to violet as the car turns.': 'Cambia de verde a azul y a violeta cuando el coche gira.',
-    'Golden Hour Gleam': 'Brillo de la hora dorada', 'Flaked gold that sinks into sunset orange, with a gleam that sweeps along the car.': 'Oro con destellos que se funde en naranja de atardecer, con un brillo que recorre el coche.',
+    'Taffy Pink': 'Rosa caramelo', 'A clean, glossy candy pink. No car in town comes in it.': 'Un rosa dulce, limpio y brillante. Ningún auto de la ciudad viene así.',
+    'Ruby Velvet': 'Terciopelo rubí', 'Deep ruby red that turns rosy where the light skims it.': 'Rojo rubí intenso que se vuelve rosado donde roza la luz.',
+    'Lilac Flake': 'Lila con destellos', 'Metallic lilac with bright flakes that glitter up close.': 'Lila metálico con escamas brillantes que centellean de cerca.',
+    'Aurora Chameleon': 'Camaleón aurora', 'Shifts from green to blue to violet as the car turns.': 'Cambia de verde a azul y a violeta cuando el auto gira.',
+    'Golden Hour Gleam': 'Brillo de la hora dorada', 'Flaked gold that sinks into sunset orange, with a gleam that sweeps along the car.': 'Oro con destellos que se funde en naranja de atardecer, con un brillo que recorre el auto.',
     'Tide Fade': 'Marea', 'Sand on top, sea at the sills, and a line of foam that moves between them.': 'Arena arriba, mar abajo y una línea de espuma que se mueve entre los dos.',
     'Midnight Shift': 'Turno de medianoche', 'Deep violet with twinkling stars.': 'Violeta profundo con estrellas que titilan.',
-    'Twin Racing Stripes': 'Doble franja de carreras', 'Two stripes from nose to tail and a thin one along each side: cream, or coral on a pale car.': 'Dos franjas del morro a la cola y una fina en cada lado: crema, o coral en un coche claro.',
+    'Twin Racing Stripes': 'Doble franja de carreras', 'Two stripes from nose to tail and a thin one along each side: cream, or coral on a pale car.': 'Dos franjas del morro a la cola y una fina en cada lado: crema, o coral en un auto claro.',
     'Harbor Waves': 'Olas del puerto', 'Two rows of breaking waves along the sides, with more rolling in at each end.': 'Dos filas de olas rompiendo en los lados y más olas en cada extremo.',
-    'Tiger Sprint': 'Tigre veloz', 'Tiger stripes over the whole car, with a pale belly. Covers the paint.': 'Rayas de tigre en todo el coche, con el vientre claro. Cubre la pintura.',
-    'Neon Grid Wrap': 'Cuadrícula de neón', 'A glowing cyan grid with striped pink suns, and a pulse that runs along the car. Covers the paint.': 'Una cuadrícula cian brillante con soles rosas a rayas y un pulso que recorre el coche. Cubre la pintura.',
+    'Tiger Sprint': 'Tigre veloz', 'Tiger stripes over the whole car, with a pale belly. Covers the paint.': 'Rayas de tigre en todo el auto, con el vientre claro. Cubre la pintura.',
+    'Neon Grid Wrap': 'Cuadrícula de neón', 'A glowing cyan grid with striped pink suns, and a pulse that runs along the car. Covers the paint.': 'Una cuadrícula cian brillante con soles rosas a rayas y un pulso que recorre el auto. Cubre la pintura.',
     'Golden Crown Wrap': 'Corona dorada', 'Crimson with real gold shine: crowns on the hood, roof and tail, and laurels down the doors. Covers the paint.': 'Carmesí con brillo de oro: coronas en el capó, el techo y la cola, y laureles en las puertas. Cubre la pintura.',
     'Clean Sheet': 'Hoja limpia', 'Checks from the tail that break up toward the nose, and a coral edge at the back.': 'Cuadros desde la cola que se deshacen hacia el morro, y un borde coral atrás.',
     'Signal Flags': 'Banderas de señales', 'Harbor signal flags along both sides, over the roof and across the tail.': 'Banderas de señales del puerto en los lados, el techo y la cola.',
-    'Twin Chirp': 'Doble pitido', 'Two quick, cheerful chirps. Pick it to hear it.': 'Dos pitidos rápidos y alegres. Elígela para oírla.',
+    'Slide Whistle': 'Silbato de émbolo', 'A swoop up, then a swoop down. Pick it to hear it.': 'Sube silbando y baja silbando. Elígela para oírla.',
     'Bicycle Bell': 'Timbre de bici', 'Ring-ring, ring-ring, on a bright little bell. Pick it to hear it.': 'Rin-rin, rin-rin, con un timbre pequeño y claro. Elígela para oírla.',
-    'Harbor Foghorn': 'Sirena de niebla', 'One long, low blast from the end of the pier. Pick it to hear it.': 'Un toque largo y grave desde el final del muelle. Elígela para oírla.',
+    'Steel Drum': 'Tambor metálico', 'A sunny little run of notes on a steel drum. Pick it to hear it.': 'Una melodía corta y alegre en un tambor metálico. Elígela para oírla.',
     'Fairground Organ': 'Órgano de feria', 'A five-note tune on steam organ pipes, with chords underneath. Pick it to hear it.': 'Una melodía de cinco notas en tubos de órgano, con acordes debajo. Elígela para oírla.',
     'Grand Fanfare': 'Gran fanfarria', 'Royal trumpets in harmony, with drums and a big last chord. Pick it to hear it.': 'Trompetas reales en armonía, con tambores y un gran acorde final. Elígela para oírla.',
     'Ferry Whistle': 'Silbato del ferry', 'A steam whistle: one short, one long. Pick it to hear it.': 'Un silbato de vapor: uno corto y uno largo. Elígela para oírla.',
-    'Finish the job Borrowed Time.': 'Termina el trabajo Borrowed Time.', 'Finish the job Lunch Rush.': 'Termina el trabajo Lunch Rush.', 'Drive 50 km in all.': 'Conduce 50 km en total.', 'Shake off the Harbor Patrol 10 times.': 'Despista a la Patrulla del Puerto 10 veces.',
-    'Drive 2 km in each of the five districts.': 'Conduce 2 km en cada uno de los cinco distritos.', 'Shake off the Harbor Patrol 5 times from heat level 2.': 'Despista a la Patrulla del Puerto 5 veces con nivel de búsqueda 2.', 'Drive 5 km in a row without a crash.': 'Conduce 5 km seguidos sin chocar.',
-    'Drive 1 km in each of the Pip, Marlow, Skimmer, Drayman and Loadstar.': 'Conduce 1 km con cada uno: Pip, Marlow, Skimmer, Drayman y Loadstar.', 'Shake off the Harbor Patrol 3 times at the wheel of a Loadstar van.': 'Despista a la Patrulla del Puerto 3 veces al volante de una furgoneta Loadstar.'
+    'Finish the job Borrowed Time.': 'Termina el trabajo Tiempo Prestado.', 'Finish the job Lunch Rush.': 'Termina el trabajo Hora del Almuerzo.', 'Drive 50 km in all.': 'Conduce 50 km en total.', 'Shake off the Harbor Patrol 10 times.': 'Pierde a la Patrulla del Puerto 10 veces.',
+    'Drive 2 km in each of the five districts.': 'Conduce 2 km en cada uno de los cinco distritos.', 'Shake off the Harbor Patrol 5 times from heat level 2.': 'Pierde a la Patrulla del Puerto 5 veces con nivel de búsqueda 2.', 'Drive 5 km in a row without a crash.': 'Conduce 5 km seguidos sin chocar.',
+    'Drive 1 km in each of the Pip, Marlow, Skimmer, Drayman and Loadstar.': 'Conduce 1 km con cada uno: Pip, Marlow, Skimmer, Drayman y Loadstar.', 'Shake off the Harbor Patrol 3 times at the wheel of a Loadstar van.': 'Pierde a la Patrulla del Puerto 3 veces al volante de una furgoneta Loadstar.'
   };
   const DESC = {
     outfit: ['A white jersey with teal stripes, a sailor collar and rolled-up trousers.', 'A long yellow raincoat with its hood down, pale bands and teal boots.', 'A teal and white top, shorts, and a big coral delivery bag on your back.', 'A plum dinner jacket with coat tails, black lapels, a bow tie and gold buttons.', 'A violet jacket and trousers with glowing cyan and pink piping, chevrons on the back and lit-up soles.', 'A gold tailcoat with fringed shoulders, a crimson sash and a shining diamond on the back.'],
     mask: ['A spotted teal bandana over your nose and mouth, knotted at the back.', 'A paper bag with two eye holes and a drawn-on smile. A red cross marks the back.', 'A wide checked cap with a short peak.', 'A whole fox’s head: pointed ears, white cheeks and a long snout.', 'A violet and gold eye mask with a tall fan of five feathers.', 'An old diving helmet in polished brass, with glowing portholes and an air hose.', 'A gold mask with glowing eyes under a winged top hat set with red gems.'],
-    paint: ['A clean, glossy leaf green. No car in town comes in it.', 'Deep plum that turns pink where the light skims it.', 'Metallic copper with bright flakes that glitter up close.', 'Shifts from green to blue to violet as the car turns.', 'Flaked gold that sinks into sunset orange, with a gleam that sweeps along the car.'],
+    paint: ['A clean, glossy candy pink. No car in town comes in it.', 'Deep ruby red that turns rosy where the light skims it.', 'Metallic lilac with bright flakes that glitter up close.', 'Shifts from green to blue to violet as the car turns.', 'Flaked gold that sinks into sunset orange, with a gleam that sweeps along the car.'],
     livery: ['Two stripes from nose to tail and a thin one along each side: cream, or coral on a pale car.', 'Two rows of breaking waves along the sides, with more rolling in at each end.', 'Tiger stripes over the whole car, with a pale belly. Covers the paint.', 'A glowing cyan grid with striped pink suns, and a pulse that runs along the car. Covers the paint.', 'Crimson with real gold shine: crowns on the hood, roof and tail, and laurels down the doors. Covers the paint.'],
-    horn: ['Two quick, cheerful chirps. Pick it to hear it.', 'Ring-ring, ring-ring, on a bright little bell. Pick it to hear it.', 'One long, low blast from the end of the pier. Pick it to hear it.', 'A five-note tune on steam organ pipes, with chords underneath. Pick it to hear it.', 'Royal trumpets in harmony, with drums and a big last chord. Pick it to hear it.']
+    horn: ['A swoop up, then a swoop down. Pick it to hear it.', 'Ring-ring, ring-ring, on a bright little bell. Pick it to hear it.', 'A sunny little run of notes on a steel drum. Pick it to hear it.', 'A five-note tune on steam organ pipes, with chords underneath. Pick it to hear it.', 'Royal trumpets in harmony, with drums and a big last chord. Pick it to hear it.']
   };
   const panel = () => { const n = document.getElementById('locker'); return n && !n.hidden ? n : null; };
   Lk.isOpen = () => !!panel();
 
-  // one button in the title menu and one in the pause menu, in the game's own style
+  // one button in the title menu, one in the pause menu and one in Odell's garage, in the game's own style
   const CSS = `
     #locker .lk-card{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);border:0;box-shadow:inset 0 6px 0 var(--sw-sea);padding-top:20px}
     #locker .lk-head h2{text-transform:uppercase;letter-spacing:.01em}
@@ -606,14 +623,15 @@
     @media (max-width:640px){#locker .lk-tabs{flex-wrap:wrap}#locker .lk-tabs button{padding:7px 8px;font-size:13px}#locker .lk-card{padding-top:18px}}
     @media (max-height:480px){#locker .lk-card{padding-top:14px}#locker .lk-tabs button{padding:7px 9px;font-size:13px}#locker .lk-tabs{gap:4px}}
     .res-d .lk-note{flex-wrap:nowrap;justify-content:space-between;margin:8px 0 0;border-radius:0;border:0;background:rgba(246,241,228,.12);color:inherit;font-family:inherit}.res-d .lk-note button{border-radius:0;font-family:inherit;flex:none}
-    @media (max-height:520px){.scr-title .menu:has(.sw-locker-btn) .primary{grid-column:auto}}`;
+    @media (max-height:520px){.scr-title .menu:has(.sw-locker-btn) .primary{grid-column:auto}
+      .scr-pause .menu:has(.sw-locker-btn){display:grid;grid-template-columns:1fr 1fr}}`;
   function button(open) {
-    const made = [];
+    const made = [], add = () => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sw-locker-btn'; b.innerHTML = '<span class="face"></span>'; b.firstChild.textContent = SW.T('Locker'); b.onclick = open; made.push(b); return b; };
     ['title', 'pause'].forEach((n) => {
       const menu = document.querySelector('.scr-' + n + ' .menu'); if (!menu) return;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sw-locker-btn'; b.innerHTML = '<span class="face"></span>'; b.firstChild.textContent = SW.T('Locker'); b.onclick = open;
-      const set = menu.querySelector('[data-act="settings"]'); menu.insertBefore(b, set ? set.nextSibling : null); made.push(b);
+      const set = menu.querySelector('[data-act="settings"]'); menu.insertBefore(add(), set ? set.nextSibling : null);
     });
+    const drive = document.querySelector('.scr-garage .menu.row'); if (drive) drive.appendChild(add());
     if (!made.length) return null;
     const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     return { remove() { made.forEach((b) => b.remove()); st.remove(); } };
@@ -624,6 +642,11 @@
     const tab = p.querySelector('.lk-tabs [aria-selected=true]'); if (tab && tab.dataset.slot === 'horn') Lk.hear(+t.dataset.no);
   }, true);
 
+  // whether this player has a look, by lockerkit.js's own rules (the kit does not say so itself): captains have them all
+  function has(it) {
+    const B = window.BackRoomCaptains, C = window.BackRoomCosmetics; if (!Lk.kit.on()) return false; if (B && (B.captain() || B.test('locker', 'slickwater:locker'))) return true;
+    try { return it.earn ? it.at() >= it.of : !!C && C.owned().items.indexOf(it.id) >= 0; } catch (e) { return false; }
+  }
   Lk.won = (el) => { if (Lk.kit) Lk.kit.won(el); };
   function make() {
     if (!SW.vehicles || !SW.city || !SW.player) return;
@@ -632,17 +655,17 @@
       slots: [
         { id: 'outfit', key: 'o', label: 'Outfits', plain: 'Coral jacket', plainDesc: 'Your own jacket and dark trousers. Outfits show when you are on foot.' },
         { id: 'mask', key: 'm', label: 'Hats and masks', plain: 'Bare head', plainDesc: 'Just your own hair. Hats and masks never change who recognizes you.' },
-        { id: 'paint', key: 'p', label: 'Paint', plain: 'The car’s own paint', plainDesc: 'Whatever color the car came in. Paint goes on any car you drive, except a patrol car.' },
-        { id: 'livery', key: 'l', label: 'Livery', plain: 'No livery', plainDesc: 'Just the paint. A livery goes on any car you drive, except a patrol car.' },
-        { id: 'horn', key: 'h', label: 'Horn', plain: 'The car’s own horn', plainDesc: 'Every kind of car has its own note. Pick a horn to hear it.' }
+        { id: 'paint', key: 'p', label: 'Paint', plain: 'The car’s own paint', plainDesc: 'As it came, or in a respray from Odell’s garage. Goes on your own car, the one Odell gives you when Borrowed Time is done.' },
+        { id: 'livery', key: 'l', label: 'Livery', plain: 'No livery', plainDesc: 'Just the paint. A livery goes on your own car, the one Odell gives you when Borrowed Time is done.' },
+        { id: 'horn', key: 'h', label: 'Horn', plain: 'The car’s own horn', plainDesc: 'The car’s own note, or a horn from Odell’s garage. A horn goes on your own car, the one Odell gives you when Borrowed Time is done.' }
       ],
       desc: DESC, earned: EARNED, es: ES, changed: changed, button: button, stage: stage, THREE: () => window.THREE,
       theme: { bg: 'rgba(20,32,42,.82)', panel: '#14202a', tile: '#22323e', ink: '#f6f1e4', dim: '#c3cbc9', line: 'rgba(246,241,228,.24)', acc: '#ff7a59', 'acc-ink': '#14202a', stage: 'radial-gradient(circle at 50% 36%,#6fa9b8,#2b5563 58%,#1a3240)', title: "'Archivo Black','Arial Black',Impact,sans-serif", font: "'Archivo','Segoe UI',system-ui,Arial,sans-serif", r: '0px' }
     });
+    changed(Lk.kit.worn());
   }
-  SW.on('player:enter', (v) => { flush(); if (wornNow.paint || wornNow.livery) { dressCar(v); tidy(); } });
-  SW.on('player:exit', flush);
-  SW.on('state', () => { flush(); hush(); });
+  SW.on('player:enter', flush); SW.on('player:exit', flush);
+  SW.on('state', () => { flush(); hush(); feed(); });
   SW.on('game:start', () => { run.clean = 0; }); SW.on('respawn', () => { run.clean = 0; });
   SW.on('veh:crash', (a, b) => { const v = SW.player && SW.player.vehicle; if (v && (a === v || b === v)) { flush(); run.clean = 0; } });
   SW.on('mission:done', () => { if (Lk.kit) Lk.kit.sync(); });
@@ -650,9 +673,8 @@
   window.addEventListener('pagehide', flush);
   SW.system({ name: 'locker', order: 95,
     init() { const m = SW.player && SW.player.rig && meshesOf(SW.player.rig); if (m) me = dresser(m); make(); },
-    reset() { tidy(); },
     step(dt) { const P = SW.player; if (P && P.mode === 'car' && P.vehicle && P.vehicle.driver === 'player') drove(P.vehicle, dt); },
-    frame() { if (dressed.length) uTime.value = SW.settings.reduceMotion ? 2.6 : SW.time % 3600; if (SW.state === 'play' && Lk.isOpen()) SW.game.pause(); }
+    frame() { if (wornNow.paint || wornNow.livery) uTime.value = calm() ? 2.6 : SW.time % 3600; if (SW.state === 'play' && Lk.isOpen()) SW.game.pause(); }
   });
-  if (navigator.webdriver) Lk._t = { OUTFIT: OUTFIT, HAT: HAT, PAINT: PAINT, LIVERY: LIVERY, HORN: HORN, HORNLOOK: HORNLOOK, EARNED: EARNED, ES: ES, DESC: DESC, cars: cars, dressed: dressed, run: run, flush: flush, worn: () => wornNow };
+  if (navigator.webdriver) Lk._t = { OUTFIT: OUTFIT, HAT: HAT, PAINT: PAINT, LIVERY: LIVERY, HORN: HORN, HORNLOOK: HORNLOOK, EARNED: EARNED, ES: ES, DESC: DESC, cars: cars, run: run, flush: flush, worn: () => wornNow };
 })();

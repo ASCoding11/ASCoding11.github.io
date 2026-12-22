@@ -228,11 +228,14 @@ The marked car stays marked until it is out of reach; parked ones are preferred.
 
 Stop in the teal bay on Odell's forecourt (after Borrowed Time). It mends the player's own car and opens the garage.
 **An item is worn by slot and number.** Slots: `paint`, `wheels`, `horn`, `car`. Cash items are numbers 1 to 99,
-listed in garage.js. The shop's cosmetic items (`shop/catalog/slickwater.js`) are to be numbers 101 and up in the same
-slots, through the same calls, by a later change; nothing here takes emeralds or real money.
+listed in garage.js; nothing here takes emeralds or real money. Numbers 101 and up are the Locker's looks (`locker.js`, on
+`../lockerkit.js`), added and granted through the same calls, with a hidden `livery` slot. They are saved and worn here but
+listed only in the Locker; the paint or horn picked last, there or here, is the one on the car. `locker.js` is not part of the
+simulation: nothing but `SW.Locker.dress`, `instead`, `isOpen` and `won` may be called from the game, each guarded, and no
+rule may read what is worn. Its key is `slickwater:locker`.
 
 `SW.garage.{ slots, addSlot({ id, name, apply(veh, item) }), add(slot, { n, name, cost, ... }), items(slot), item(slot, n),
-owned(slot, n), grant(slot, n), buy(slot, n), wear(slot, n), worn(slot), apply(veh), bring(x, z, yaw), own }`.
+owned(slot, n), grant(slot, n), drop(slot, n), buy(slot, n), wear(slot, n), worn(slot), apply(veh), bring(x, z, yaw), own }`.
 Event `garage:worn (slot, n, item)`. Slot 0 worn = as it left the factory. `own` is the player's own car in the world or null; it is never cleared away as
 traffic, and it is back in its bay at the pier or the garage after a new start, being caught or being knocked out.
 What is worn shows on the player's own car only. Prices: paint 150 to 600, wheels 150 to 500, horns 100 to 400, cars 900 to
@@ -324,6 +327,6 @@ Low setting) keeps the flat Lambert look with no shadows; only the sky dome is a
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `hud` and `audio`. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `hud`, `audio` and `locker` (parts: `looks horns rules garage earned shop screen`). Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

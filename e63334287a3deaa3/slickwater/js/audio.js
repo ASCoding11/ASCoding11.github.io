@@ -352,6 +352,7 @@
     },
     thud(d, t, p, a) { return Math.max(tone(d, t, 'sine', 90 * p, 46, 0.14, 0.6 * a, 0.004, 0, 0.07), noiseHit(d, t, 'lowpass', 600 * p, 250, 0.1, 0.7, 0.3 * a, 0.003, 0.05)); },
     horn(d, t, p, a, o) {
+      if (o && typeof o.seq === 'function') return o.seq(ctx, d, t, a);          // a horn from the Locker (locker.js) plays itself
       if (o && o.seq) {                                  // a garage horn: o.seq = [[Hz, start s, length s], ...]
         let end = t;
         for (const n of o.seq) {
@@ -439,7 +440,7 @@
         hornV.o1.stop(end + 0.08); hornV.o2.stop(end + 0.08); hornV.end = end; return true;
       }
       let v;
-      if (ui) { v = N.uiVoice; if (!offline) { uiUntil = performance.now() + 1500; if (ctx.state === 'suspended') ctx.resume(); } }
+      if (ui || o.preview) { v = N.uiVoice; if (!offline) { uiUntil = performance.now() + (o.preview ? 1900 : 1500); if (ctx.state === 'suspended') ctx.resume(); } }
       else {
         v = N.pool[0];
         for (let i = 1; i < N.pool.length; i++) if (N.pool[i].until < v.until) v = N.pool[i];

@@ -17,13 +17,13 @@
       'c: Knotted Bandana #2F8F95 #F6F1E4, Paper Bag #C9A06A #4A3320 | u: Flat Cap #8C8460 #5C573E, Fox Head #EE7A2E #F6F1E4 | r: Masquerade Plume #8A3FC0 #2FC0B0' +
       ' | e: Brass Diver #D09A3C #3F9FAC | l: Golden Phantom #FFC93C #2A1F4A'],
     ['paint', 'Paint',
-      'c: Orchard Green #6AA83F #35602A | u: Plum Velvet #6D2F6E #D58AC9 | r: Copper Flake #C8703A #FFD0A0 | e: Aurora Chameleon #17B58F #7A3FE0' +
+      'c: Taffy Pink #F27FB2 #8E2F5E | u: Ruby Velvet #A80F30 #FF9AA8 | r: Lilac Flake #A893E6 #F4E6FF | e: Aurora Chameleon #17B58F #7A3FE0' +
       ' | l: Golden Hour Gleam #FFC93C #FF5A2A'],
     ['livery', 'Liveries',
       'c: Twin Racing Stripes #F6F1E4 #14202A | u: Harbor Waves #2F8F95 #F6F1E4 | r: Tiger Sprint #F28A24 #1E1712 | e: Neon Grid Wrap #45F0FF #FF4FB8' +
       ' | l: Golden Crown Wrap #FFC93C #7A1230'],
     ['horn', 'Horns',
-      'c: Twin Chirp #FF7A59 #7D8B92 | u: Bicycle Bell #D8E2E8 #7D8B92 | r: Harbor Foghorn #D8433A #F6F1E4 | e: Fairground Organ #E2B23E #8A3FC0' +
+      'c: Slide Whistle #FF7A59 #2F8F95 | u: Bicycle Bell #D8E2E8 #7D8B92 | r: Steel Drum #C4CED6 #D8433A | e: Fairground Organ #E2B23E #8A3FC0' +
       ' | l: Grand Fanfare #FFC93C #7A1230']
   ]
 });

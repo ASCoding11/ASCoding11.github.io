@@ -318,8 +318,8 @@
     const G = SW.garage, s = S.garage; if (!G) return; const P = SW.player, cash = P ? P.cash | 0 : 0;
     s.querySelector('.gar-cash').textContent = fmtCash(cash);
     const tabs = s.querySelector('.gar-tabs'), list = s.querySelector('.gar-list'), had = document.activeElement && s.contains(document.activeElement) ? document.activeElement.getAttribute('data-item') : null; tabs.textContent = ''; list.textContent = '';
-    G.slots.forEach((q) => { const b = el('button', 'seg-b' + (q.id === slotTab ? ' on' : ''), tabs); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', q.id === slotTab); b.setAttribute('data-slot', q.id); el('span', 'face', b, T(q.name)); });
-    const worn = G.worn(slotTab), items = G.items(slotTab); if (slotTab !== 'car') items.unshift({ n: 0, name: slotTab === 'horn' ? 'Its own horn' : 'As it came' });
+    G.slots.filter((q) => !q.hidden).forEach((q) => { const b = el('button', 'seg-b' + (q.id === slotTab ? ' on' : ''), tabs); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', q.id === slotTab); b.setAttribute('data-slot', q.id); el('span', 'face', b, T(q.name)); });
+    const worn = G.worn(slotTab), items = G.items(slotTab).filter((it) => it.n < 100); if (slotTab !== 'car') items.unshift({ n: 0, name: slotTab === 'horn' ? 'Its own horn' : 'As it came' });
     items.forEach((it) => {
       const own = G.owned(slotTab, it.n), on = worn === it.n, dear = !own && it.cost > cash, arm = armedItem === slotTab + it.n, b = el('button', 'gar-it' + (on ? ' on' : '') + (own ? ' own' : '') + (dear ? ' dear' : ''), list);
       b.type = 'button'; b.setAttribute('data-act', 'item'); b.setAttribute('data-item', it.n);
@@ -327,7 +327,7 @@
       el('b', '', b, T(it.name)); el('span', 'num', b, on ? T('On your car') : own ? T('Yours') : arm ? T('Press again to buy') : fmtCash(it.cost));
       if (String(it.n) === had) b.focus({ preventScroll: true });
     });
-    s.querySelector('.gar-note').textContent = T(slotTab === 'car' ? 'The car you pick waits for you at Pier 4, and wears everything you have bought.' : slotTab === 'horn' ? 'Press one to hear it.' : 'It shows on your own car, whichever one that is.');
+    s.querySelector('.gar-note').textContent = SW.Locker && SW.Locker.instead(slotTab) || T(slotTab === 'car' ? 'The car you pick waits for you at Pier 4, and wears everything you have bought.' : slotTab === 'horn' ? 'Press one to hear it.' : 'It shows on your own car, whichever one that is.');
   }
   function pickItem(n) {
     const G = SW.garage; if (!G) return; const id = slotTab + n, it = G.item(slotTab, n), own = G.owned(slotTab, n), snd = SW.audio && SW.audio.play;
@@ -360,11 +360,13 @@
     else d = typeof detail === 'string' && detail ? T(detail) : T('Try it again from its marker on the map.');
     card.querySelector('.res-d').textContent = d; card.querySelector('.res-t').textContent = t; card.querySelector('.res-t').hidden = !t;
     cls(card, 'fail', !ok); card.hidden = false; resultOn = true; resultAt = clock; show(D.banner, false); cls(hudRoot, 'result-on', true); timers.result = ok ? 4.5 : 4; restartAnim(card.firstChild);
+    if (ok && SW.Locker) SW.Locker.won(card.querySelector('.res-d'));                      // now and then one small note: a look earned
   }
   function closeResult() { resultOn = false; cls(hudRoot, 'result-on', false); if (S.result) S.result.hidden = true; timers.result = 0; const v = document.getElementById('view'); if (v && SW.state === 'play') v.focus({ preventScroll: true }); }
 
   // keyboard: Esc closes the map or a sub-screen before main.js sees it; M toggles the map; arrows move menu focus
   function onKey(e) {
+    if (SW.Locker && SW.Locker.isOpen()) return;                                            // the Locker has its own keys
     if (resultOn && !e.repeat && clock - resultAt > 0.6) closeResult();                    // any fresh key press; the key still does its own job
     if (e.code === 'Escape' && (mapOpen || sub)) { e.stopPropagation(); e.preventDefault(); if (mapOpen) setMap(false); else closeSub(); return; }
     if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey) { if (SW.state === 'play' || mapOpen) setMap(!mapOpen); return; }
@@ -751,6 +753,7 @@
       renderScreens();
       if (s === 'play') { resized = true; const v = document.getElementById('view'); if (v) v.focus({ preventScroll: true }); }
     });
+    SW.on('garage:worn', () => { if (sub === 'garage') drawGarage(); });
     SW.on('respawn', () => { timers.health = 0; lastHealth = null; });
     SW.on('heat:change', (lvl, old) => { if (lvl > (old || 0) && !calm() && D.heat.animate) D.heat.animate([{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
     SW.on('heat:lost', () => H.toast(T('You lost them'), 3));
