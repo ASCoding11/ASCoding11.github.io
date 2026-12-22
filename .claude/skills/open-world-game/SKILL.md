@@ -35,9 +35,10 @@ or "knocked out". No gore, no real-world symbols or brands.
 
 ## Budgets (targets until measured on a real laptop and phone)
 
-200 draw calls and 250k triangles in view; 18 ambient cars (10 on Low), 7 with full physics, 10 parked; 28 people
+200 draw calls and 300k triangles a frame, shadows included; 18 ambient cars (10 on Low), 7 with full physics, 10 parked; 28 people
 (14 on Low); 4 patrol cars; 1.5 ms of chunk building a frame. Measured in the first milestone with the software
-renderer: about 45 to 80 draw calls and 55k to 85k triangles in a busy pursuit. Frame time on real hardware has
+renderer: about 45 to 80 draw calls; since the new models (December 2026) 190k to 296k triangles in a busy street on High
+and 90k to 112k on Low. Frame time on real hardware has
 not been measured: do that before raising any cap.
 
 ## Heat and the Harbor Patrol (heat.js)

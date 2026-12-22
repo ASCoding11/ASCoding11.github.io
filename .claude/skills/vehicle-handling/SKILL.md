@@ -19,8 +19,9 @@ speed: `tan(lock) = tan(steer) / sqrt(1 + (v / steerV)^4)`.
 
 1. Add a row to `TYPES`: mass, topSpeed, accel, brake, grip, steer, steerV, drift, size, allowed colours, an
    invented name. Start from the nearest existing row.
-2. Build its mesh in code, facing +Z: one paint mesh and one vertex-coloured detail mesh, 500 to 700 triangles,
-   pooled by type. Wheels and lamps are shared instanced meshes.
+2. Build its shape in code, facing +Z, as a row in `CARS` in `js/shapes.js` (made with `../carkit.js`): one paint mesh and
+   one vertex-coloured detail mesh, each with a plainer shape for further off, pooled by type. Wheels and lamps are
+   shared instanced meshes.
 3. Add it to the district `carMix` rows in `city.js` if traffic should use it.
 4. Run the routine below and add its numbers to the header of `tests/vehicle-check.js`.
 
