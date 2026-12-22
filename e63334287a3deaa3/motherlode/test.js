@@ -143,22 +143,25 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
 {
   const c = fresh();
   ok(!c.canPrestige() && c.prestige() === 0, 'no Stars before enough has been earned');
-  c.S.runEarn = c.S.starEarn = 4e6; c.S.cash = 5e5; c.S.mines[0].shafts[0].L = 50; c.S.troph.tap100 = 1; c.addBoost('x', 2, 60);
-  const want = MLCore.starsAt(4e6), m0 = c.saleMult();
-  ok(c.starsFor() === want && want === 4, '$4M earned is worth 4 Stars');
-  ok(c.prestige() === 4 && c.S.stars === 4 && c.S.cash === 0 && c.S.mines[0].shafts[0].L === 1 && c.S.runEarn === 0 && c.S.starEarn === 4e6, 'cashing in resets the mines and keeps the Stars');
+  c.S.runEarn = c.S.starEarn = 3e7; c.S.cash = 5e5; c.S.mines[0].shafts[0].L = 50; c.S.troph.tap100 = 1; c.addBoost('x', 2, 60);
+  const want = MLCore.starsAt(3e7), m0 = c.saleMult();
+  ok(c.starsFor() === want && want === 4, '$30M earned is worth 4 Stars');
+  ok(c.prestige() === 4 && c.S.stars === 4 && c.S.cash === 0 && c.S.mines[0].shafts[0].L === 1 && c.S.runEarn === 0 && c.S.starEarn === 3e7, 'cashing in resets the mines and keeps the Stars');
   ok(c.S.troph.tap100 && c.S.boosts.length === 1, 'trophies and boosts survive');
   ok(near(c.saleMult(), m0 * (1 + 0.1 * 4)), 'each Star adds 10% to every sale');
   // Stars are counted from everything the mines ever earned, so only growing the company earns more
-  ok(MLCore.starsAt(1e5) === 0 && MLCore.starsAt(5.8e6) === 5 && MLCore.starsAt(1.3e9) === 15 && MLCore.starsAt(1e25) === 990, 'the Star curve: none before $100K, 5 at $5.8M, 15 at $1.3B, 990 at $10ad');
+  ok(MLCore.starsAt(1e5) === 0 && MLCore.starsAt(1.01e6) === 1 && MLCore.starsAt(5.8e6) === 3 && MLCore.starsAt(1.3e9) === 8 && MLCore.starsAt(1e24) === 169 && MLCore.starsAt(1e45) === 4355, 'the Star curve: none before $100K, 3 at $5.8M, 8 at $1.3B, 169 at $1ad, 4355 at $1ak');
   ok([1, 5, 40, 990, 12345].every(n => MLCore.starsAt(MLCore.earnFor(n) * (1 + 1e-6)) === n && MLCore.starsAt(MLCore.earnFor(n) * (1 - 1e-6)) === n - 1), 'earnFor is the earnings at which Star n arrives');
   ok(c.starsFor() === 0 && !c.canPrestige() && c.prestige() === 0, 'straight after cashing in there is nothing more to collect');
-  c.S.runEarn = 4e6; c.S.starEarn = 8e6; ok(c.starsFor() === MLCore.starsAt(8e6) - 4 && c.starsFor() < 4, 'a second run the same size is worth far fewer Stars');
+  c.S.runEarn = 3e7; c.S.starEarn = 6e7; ok(c.starsFor() === MLCore.starsAt(6e7) - 4 && c.starsFor() < 4, 'a second run the same size is worth far fewer Stars');
   const ns = c.nextStar(); ok(ns.at > c.S.starEarn && ns.p >= 0 && ns.p < 1 && near(ns.left, ns.at - c.S.starEarn), 'nextStar says how far the next Star is');
   c.S.starEarn = 1e12; const gm = c.starGainMult(); ok(near(gm, (1 + 0.1 * MLCore.starsAt(1e12)) / 1.4) && c.starReady(), 'starGainMult is what cashing in multiplies income by; over x' + D.STAR_READY + ' the game says it is time');
   // old saves: the Stars they hold are kept, and new ones come from growing past what those Stars are worth
-  const o1 = MLCore.create({ v: 2, stars: 20, runEarn: 0 }); ok(o1.S.stars === 20 && o1.starsFor() === 0 && near(o1.S.starEarn, MLCore.earnFor(20)), 'an old save keeps its Stars');
-  const o2 = MLCore.create({ v: 2, stars: 0, runEarn: 2e9 }); ok(o2.S.starEarn === 2e9 && o2.starsFor() === MLCore.starsAt(2e9) && o2.canPrestige(), 'an old save\'s run still counts toward its first Stars');
+  const o1 = MLCore.create({ v: 2, stars: 20, runEarn: 0 }); ok(o1.S.stars === 20 && o1.starsFor() === 0 && near(o1.S.starEarn, MLCore.earnFor(20, D.STAR.old)), 'an old save keeps its Stars');
+  ok(near(c.starNeed(), MLCore.earnFor(4 + D.STAR.min) - 1e12) || c.starNeed() === 0, 'starNeed: nothing more to earn once cashing in is open');
+  const o2 = MLCore.create({ v: 2, stars: 0, runEarn: 2e9 }); ok(o2.S.starEarn === 2e9 && o2.starsFor() === 16 && MLCore.starsAt(2e9) === 9 && o2.canPrestige(), 'an old save\'s run is worth the 16 Stars it was worth yesterday, not the 9 of the new curve');
+  o2.prestige(); ok(o2.S.stars === 16 && o2.starsFor() === 0 && !o2.S.oldRun, 'and it gets them');
+  o2.S.starEarn = 4e9; const n4 = MLCore.starsAt(4e9) - MLCore.starsAt(2e9); ok(o2.starsFor() === n4 && n4 > 0 && MLCore.create(JSON.parse(JSON.stringify(o2.save()))).starsFor() === n4, 'after that, growing earns new Stars at once, and a reload changes nothing');
   const o3 = MLCore.create(JSON.parse(JSON.stringify(c.save()))); ok(o3.S.starEarn === 1e12 && o3.S.stars === 4, 'starEarn is saved');
 }
 
@@ -410,7 +413,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(o.S.fore.L === 0 && o.S.fore.on && o.S.fore.mode === 'half' && o.S.sup === 0 && o.S.plan.L === 0 && o.S.mines[0].brk === 0 && o.S.stats.wakes === 0, 'a save from before helpers loads with none');
   const j = MLCore.create({ fore: { L: 99, mode: 'evil' }, sup: -2, plan: 'x', mines: [{ brk: 50, shafts: [{ app: 99, mgr: true }] }] });
   ok(j.S.fore.L === D.HELP.fore.max && j.S.fore.mode === 'half' && j.S.sup === 0 && j.S.plan.L === 0 && j.S.mines[0].brk === D.HELP.brk.max && !('app' in j.S.mines[0].shafts[0]), 'junk helper values are cleaned');
-  const p = fresh(); p.S.cash = 1e12; p.buyHelp('fore', 0); p.buyHelp('brk', 0); p.hire(0, 'lift'); p.S.runEarn = p.S.starEarn = 4e6; p.prestige();
+  const p = fresh(); p.S.cash = 1e12; p.buyHelp('fore', 0); p.buyHelp('brk', 0); p.hire(0, 'lift'); p.S.runEarn = p.S.starEarn = 3e7; p.prestige();
   ok(p.S.fore.L === 1 && p.S.mines[0].brk === 0 && !p.S.mines[0].lift.boss, 'cashing in keeps the company\'s Foreman, Supervisor and Planner, and resets each mine\'s managers and break room');
 }
 
@@ -487,7 +490,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(helpers.length >= 4 && helpers[0][0] > 120, 'helpers are bought, never free, and the first one takes a few minutes to afford (' + f(helpers[0] && helpers[0][0]) + ')');
 }
 
-// ---- hired hands: a cap from play, one more slot per Extra Hands pass, old saves keep theirs; Mega Profits
+// ---- hired hands: a cap from play, one more free in every shaft per Extra Hands pass, old saves keep theirs; Mega Profits
 {
   const c = fresh(); c.S.cash = 1e12;
   const r0 = c.rate(0, 0), cost0 = c.handCost(0, 0);
@@ -495,10 +498,15 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(c.hireHand(0, 0) && near(c.rate(0, 0), r0 * (1 + D.HANDS.bonus)), 'a hired hand adds ' + D.HANDS.bonus * 100 + '% to the shaft');
   ok(near(c.handCost(0, 0), D.HANDS.c0 * D.HANDS.g), 'each hand costs more than the last');
   ok(c.hireHand(0, 0) && !c.hireHand(0, 0) && c.S.mines[0].shafts[0].x === D.HANDS.max, 'no more than the cap from play');
-  c.setPerks({ crew1: true }); ok(c.handMax() === D.HANDS.max + 1 && c.hireHand(0, 0) && !c.hireHand(0, 0), 'Extra Hands I adds one more slot');
-  c.setPerks({ crew1: true, crew2: true, crew3: true }); ok(c.handMax() === D.HANDS.max + 3, 'all three passes: three more');
-  c.setPerks({}); ok(c.S.mines[0].shafts[0].x === D.HANDS.max + 1 && !c.hireHand(0, 0), 'losing a pass keeps the hands already hired, but no more can be hired');
-  const sv = MLCore.create(JSON.parse(JSON.stringify(c.save()))); ok(sv.S.mines[0].shafts[0].x === D.HANDS.max + 1, 'hands are saved, even past the cap');
+  const m0h = c.saleMult(); c.S.cash = 0; c.setPerks({ crew1: true });
+  ok(c.handMax() === D.HANDS.max && c.extraHands(0, 0) === 1 && near(c.rate(0, 0), r0 * (1 + D.HANDS.bonus * (D.HANDS.max + 1))) && c.S.cash === 0 && near(c.saleMult(), m0h * D.PERK.hands), 'Extra Hands I: one more in the shaft at once, free, and every sale pays ' + Math.round(D.PERK.hands * 100 - 100) + '% more');
+  const c2 = fresh(); c2.setPerks({ crew1: true }); c2.S.cash = 1e12; c2.build(0); ok(c2.extraHands(0, 1) === 1 && near(c2.rate(0, 1), D.SHAFT.PG * D.SHAFT.P0 * (1 + D.HANDS.bonus)), 'a shaft with no hired hands gets one too, new ones included');
+  c.setPerks({ crew1: true, crew2: true, crew3: true }); ok(c.extraHands(0, 0) === 3 && near(c.saleMult(), m0h * Math.pow(D.PERK.hands, 3)), 'all three passes: three more');
+  c.setPerks({}); ok(c.extraHands(0, 0) === 0 && near(c.rate(0, 0), r0 * (1 + D.HANDS.bonus * D.HANDS.max)) && near(c.saleMult(), m0h), 'without the passes everything is as it was'); c.S.cash = 1e12;
+  // the passes used to be room for more paid hands: a save that hired past the cap keeps them, and they count as the pass's
+  const past = JSON.parse(JSON.stringify(c.save())); past.mines[0].shafts[0].x = D.HANDS.max + 1;
+  const sv = MLCore.create(past); ok(sv.S.mines[0].shafts[0].x === D.HANDS.max + 1 && !sv.hireHand(0, 0) && near(sv.rate(0, 0), r0 * (1 + D.HANDS.bonus * (D.HANDS.max + 1))), 'hands hired past the cap are kept');
+  sv.setPerks({ crew1: true }); ok(sv.extraHands(0, 0) === 0, 'and count as the pass\'s'); sv.setPerks({ crew1: true, crew2: true }); ok(sv.extraHands(0, 0) === 1, 'the next pass adds to them');
   const old = MLCore.create({ v: 2, mines: [{ open: true, shafts: [{ L: 7, mgr: true }] }] }); ok(old.S.mines[0].shafts[0].x === 0 && near(old.rate(0, 0), old.rateAt(0, 0, 7)), 'old saves start with no hands');
   ok(near(c.handCost(0, 1) || 0, 0) && (c.build(0), near(c.handCost(0, 1), D.HANDS.c0 * D.SHAFT.PG)), 'deeper shafts\' hands cost more');
   // ore is still conserved with hands
@@ -553,7 +561,8 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(old.S.cash === 77 && old.powerLevels() === 0 && old.S.mines.length === D.MINES.length && old.S.mines[1].open && !old.S.mines[3].open && old.S.mines[0].shafts[0].L === 9, 'a save from before powers and the deep mines loads as it was');
   ok(c.count('powers') === 1 && mx.count('powers') === D.POWERS.night.max && D.POWER_ORDER.length === Object.keys(D.POWERS).length && D.POWER_ORDER.every(id => D.POWERS[id]), 'the powers goal counts levels; every power is listed');
   const total = Object.keys(D.POWERS).reduce((t, id) => { let x = 0; for (let L = 1; L <= D.POWERS[id].max; L++) x += Math.round(D.POWERS[id].c0 * Math.pow(D.POWERS[id].g, L - 1)); return t + x; }, 0);
-  ok(total > MLCore.starsAt(1e35) && total < MLCore.starsAt(1e52), 'the whole list costs more Stars than reaching the last mine gives, and less than finishing it (' + total + ')');
+  const upTo = MLCore.starsAt(D.TOWER.c0), top = id => { const P = D.POWERS[id]; let x = 0; for (let L = 1; L <= P.max; L++) x += Math.round(P.c0 * Math.pow(P.g, L - 1)); return x; };
+  ok(['crew', 'gear', 'arm', 'night', 'deal'].reduce((t, id) => t + top(id), 0) < upTo && total > upTo * 5, 'the Stars of a finished company pay for five whole powers; the last levels of Head Start and Brighter Stars are for after that (' + total + ' in all, ' + upTo + ' by then)');
 }
 
 // ---- the deep mines, and who earns what
@@ -575,59 +584,116 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   s.S.mines[1].shafts[0].L = 30; s.S.mines[1].lift.L = 20; s.S.mines[1].yard.L = 20; ok(s.mineShares()[1] > 0.9, 'a new mine at a modest level earns over 90% of the money');
 }
 
-// ---- the long game: a bot plays six 20-minute runs (stretched by 1 / SHAFT.P0, the pace: at 0.85 a run is 23.5 min), cashing in after each and spending its Stars on powers.
-// Every run must go clearly further than the one before, each new mine must take over the income, and the deep
-// mines must arrive one at a time instead of all at once.
+// ---- one rule per mine, the passes' own part, and the Golden Headframe
 {
-  let seed = 4242; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const c = MLCore.create(null, { random: rng }), S = c.S; let t = 0, runStart = 0, run = 1;
-  const RUN = 1200 / D.SHAFT.P0, MIN = 60 / D.SHAFT.P0;    // a run, and "a minute", at the game's pace
-  const opened = {}, took = {}, runs = [];
-  c.on(e => { if (e.k === 'mine') { opened[run + ':' + e.m] = t - runStart; if (took[e.m] == null) took[e.m] = { run, at: t }; } });
-  let tapT = 0, dT = 0;
-  while (run <= 6) {
-    if (tapT >= 0.25) {
-      tapT = 0; const M = S.mines[S.cur], m = S.cur;
-      if (!c.yardAuto(m) && M.yard.ph === 'idle' && M.yard.pile > 0) c.tapYard(m);
-      else if (!c.liftAuto(m) && M.lift.ph === 'idle' && M.lift.cargo === 0 && M.shafts.some(s => s.bin > 0)) c.tapLift(m);
-      else { const i = M.shafts.findIndex(s => !s.mgr); if (i >= 0) c.tapShaft(m, i); }
-    }
-    c.step(c.STEP); t += c.STEP; tapT += c.STEP; dT += c.STEP;
-    if (dT >= 0.5) {
-      dT = 0;
-      S.mines.forEach((M, m) => c.slackers(m).forEach(x => c.wake(m, x.kind, x.i)));
-      for (let m = 1; m < S.mines.length; m++) if (!S.mines[m].open && c.openMine(m)) break;
-      ['fore', 'sup', 'plan'].forEach(type => { const h = c.helpCost(type, 0); if (h && h <= S.cash / 3) c.buyHelp(type, 0); });
-      S.mines.forEach((M, m) => {
-        if (!M.open) return;
-        M.shafts.forEach((s, i) => { if (!s.mgr) c.hire(m, 'shaft', i); });
-        if (M.shafts[0].mgr) { c.hire(m, 'lift'); if (M.lift.boss) c.hire(m, 'yard'); }
-        c.build(m);
-        for (let k = 0; k < 20; k++) {
-          const f = c.flow(m, true); const opts = f.neck === 'shafts' ? M.shafts.map((s, i) => ['shaft', i]) : [[f.neck, 0]];
-          let best = null, bc = Infinity; opts.forEach(o => { const inf = c.upInfo(m, o[0], o[1], 1); if (inf && inf.cost < bc) { bc = inf.cost; best = o; } });
-          if (!best || !c.buyUp(m, best[0], best[1], 1)) break;
-        }
-      });
-      for (const m in took) if (took[m].share == null && t - took[m].at >= 5 * MIN) took[m].share = c.mineShares()[m];
-    }
-    if (t - runStart >= RUN) {
-      const sh = c.mineShares(), top = S.mines.reduce((a, M, m) => (M.open ? m : a), 0);
-      runs.push({ earn: S.runEarn, gain: c.starGainMult(), ready: c.starReady(), mines: top + 1, topShare: sh[top], shafts: S.mines.map(M => M.shafts.length) });
-      c.prestige(); run++; runStart = t;
-      let more = true; while (more) { more = false; let best = null, bc = Infinity; for (const id in D.POWERS) { const pc = c.powerCost(id); if (pc && pc < bc) { bc = pc; best = id; } } if (best && c.starsLeft() >= bc) { c.buyPower(best); more = true; } }
-    }
+  const R = D.MINES.map(M => M.rule);
+  ok(!R[0] && R.slice(1).every((x, k) => x && D.MINES[k + 1].ruleTx) && new Set(R.slice(1).map(x => Object.keys(x)[0])).size === 5, 'every mine after the first has one rule of its own, and says it');
+  const c = fresh(); c.S.cash = 1e300; for (let m = 1; m < 6; m++) c.openMine(m);
+  const f = m => c.S.mines[m], base = (m, k) => k / D.MINES[m].mult;
+  c.S.cash = 0; c.S.cur = 0; c.tapShaft(0, 0); const t0 = c.S.cash; c.S.cash = 0; c.tapShaft(1, 0); ok(near(c.S.cash / t0, 3 * D.MINES[1].mult, 1e-6), 'Ruby Ridge: a tap chips off 3 times as much');
+  ok(near(c.yardSpd(2), 1.4 * c.yardSpd(0)) && near(c.liftSpd(3), 1.4 * c.liftSpd(0)) && near(c.liftSpd(2), c.liftSpd(0)), 'Frostfang: a 40% faster minecart. Cinder Gorge: a 40% faster lift');
+  ok(near(base(4, c.liftCap(4)), 1.5 * base(0, c.liftCap(0))) && near(base(4, c.cartCap(4)), 1.5 * base(0, c.cartCap(0))), 'Comet Crater: the lift and the wagons carry half as much again');
+  const p = fresh(); p.S.cash = 1e300; for (let m = 1; m < 6; m++) p.openMine(m); crew(p, 5); p.S.cash = 0; let echo = 0, n = 0, right = true; p.on(e => { if (e.k === 'sale' && e.m === 5) { n++; right = right && !!e.echo === (n % 10 === 0) && near(e.cash / e.amt / p.saleMult(), e.echo ? 3 : 1, 1e-6); if (e.echo) echo++; } });
+  run(p, 600); ok(n >= 20 && echo === Math.floor(n / 10) && right, 'Prism Deep: every 10th sale pays 3 times as much (' + echo + ' of ' + n + ')');
+  const inc = p.flow(5, true).rate, real = p.S.stats; ok(inc > 0 && real.sold > 0, 'and the steady rate counts it');
+  // passes: each one's flat part shows on every sale
+  const m = fresh(), s0 = m.saleMult(); [['auto', 'auto'], ['lift', 'lift'], ['storage', 'bins'], ['crew2', 'hands']].forEach(x => { m.setPerks({ [x[0]]: true }); ok(near(m.saleMult(), s0 * D.PERK[x[1]]) && D.PERK[x[1]] >= 1.15, x[0] + ' pays ' + Math.round(D.PERK[x[1]] * 100 - 100) + '% more on every sale'); });
+  m.setPerks({}); const cc = m.cartCap(0), lc = m.liftCap(0), bc = m.crateCap(0, 0); m.setPerks({ storage: true }); ok(near(m.cartCap(0), cc * 2) && near(m.crateCap(0, 0), bc * 2), 'Deep Bins: the minecart and the crates hold twice as much'); m.setPerks({ lift: true }); ok(near(m.liftCap(0), lc * 2), 'Express Lift carries twice as much');
+  // the Golden Headframe
+  const w = fresh(); w.S.cash = 1e60; ok(!w.towerOpen() && w.towerCost() === 0 && !w.buyTower() && w.S.tower === 0, 'the Golden Headframe waits for every mine');
+  for (let k = 1; k < 6; k++) w.openMine(k); w.S.goal = D.GOALS.length;
+  ok(w.towerOpen() && near(w.towerCost(), D.TOWER.c0) && w.goal().kind === 'earn', 'it opens with the last mine');
+  w.S.cash = D.TOWER.c0 * 0.99; ok(!w.buyTower(), 'and costs what it says'); w.S.cash = D.TOWER.c0; const s1 = w.saleMult(); let te = null; w.on(e => { if (e.k === 'tower') te = e; });
+  ok(w.buyTower() && w.S.tower === 1 && w.S.cash === 0 && te.L === 1 && near(w.saleMult(), s1 * (1 + D.TOWER.per)) && near(w.towerCost(), D.TOWER.c0 * D.TOWER.g), 'a floor is +10% on every sale, and the next one costs more');
+  ok(w.goal().kind === 'tower' && w.goal().n === 2 && w.goal().c === w.towerCost(), 'the next floor is the goal from then on');
+  w.S.starEarn = 1e53; w.prestige(); ok(w.S.tower === 1 && w.S.mines.slice(1).every(M => !M.open) && w.towerOpen(), 'cashing in keeps the floors');
+  const back = MLCore.create(JSON.parse(JSON.stringify(w.save()))); ok(back.S.tower === 1 && near(back.saleMult(), w.saleMult()) && MLCore.create({ tower: 1e9 }).S.tower === D.TOWER.max && MLCore.create({ tower: 'x' }).S.tower === 0, 'and so does the save');
+}
+
+// ---- a save from before the longer game: nothing it was about to buy costs more, and it keeps what it has
+{
+  const mk = extra => MLCore.create(Object.assign({ v: 3, cash: 5e29, stars: 900, starEarn: 1e27, mines: [1, 1, 1, 1].map(() => ({ open: true, shafts: [{ L: 60, mgr: true }], lift: { L: 40, boss: true }, yard: { L: 40, boss: true } })) }, extra), { slack: false });
+  const o = mk(), n = mk({ bal: D.BAL });
+  ok(o.S.oldRun === 1 && near(o.mineCost(4), D.MINES[4].old) && near(n.mineCost(4), D.MINES[4].cost) && D.MINES.slice(3).every(M => M.old < M.cost && M.oldG < M.unlockG), 'the run it is in keeps the old mine prices');
+  o.S.cash = n.S.cash = 1e300; o.build(3); n.build(3); ok(near(o.buildCost(3), D.MINES[3].mult * D.SHAFT.unlock0 * D.MINES[3].oldG) && n.buildCost(3) > o.buildCost(3), 'and the old shaft prices');
+  const r = MLCore.create(JSON.parse(JSON.stringify(o.save()))); ok(r.S.oldRun === 1 && near(r.buildCost(3), o.buildCost(3)) && r.S.stars === 900, 'after a reload too');
+  const had = o.starsFor(), st = o.S.stars; ok(had === Math.max(0, Math.floor(10 * (Math.pow(1e27 / 1e5, 0.1) - 1) + 1e-9) - 900), 'the Stars it could cash in are still there (' + had + ')');
+  o.S.starEarn = 1e34; o.prestige(); ok(o.S.oldRun === 0 && o.S.stars > st, 'the new prices start with its next run');
+  ok(MLCore.create(null).S.oldRun === 0 && MLCore.create(JSON.parse(JSON.stringify(fresh().save()))).S.oldRun === 0, 'a new game has the new prices from the start');
+}
+
+// ---- the long game: a player who makes three 12-minute visits a day (away 5 h, 4 h and 15 h), presses something every 2.5 seconds
+// and cashes in when the game says it is time. Free: every mine built in 10 to 14 days, one mine at a time, always something to
+// buy, then floor after floor of the Golden Headframe. With every pass: about four times faster, never done in an afternoon.
+function longGame(perks, seed, days) {
+  const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647, c = MLCore.create(null, { random: rng }), S = () => c.S, A = !!perks.auto;
+  c.setPerks(perks); let now = 1.7e12, play = 0, dry = 0; c.touch(now);
+  const R = { open: {}, share: {}, legs: [], built: 0, tower: [], dry: 0 }, at = {}; let day = 0;
+  c.on(e => { if (e.k === 'mine' && R.open[e.m] == null) { R.open[e.m] = day; at[e.m] = play; } if (e.k === 'prestige') R.legs.push(e.to / e.from); if (e.k === 'tower') R.tower.push(day); });
+  function act() {
+    const M = S().mines, cash = S().cash; for (let m = 1; m < 6; m++) if (!M[m].open) { if (c.openMine(m)) return true; break; }
+    if (c.buyTower()) return true; const ms = [5, 4, 3, 2, 1, 0].filter(m => M[m].open);
+    if (ms.some(m => c.build(m))) return true;
+    for (const m of ms) { const k = A ? 5 : 1, go = (kind, i) => cash >= k * c.hireCost(m, kind, i) && c.hire(m, kind, i); for (let i = 0; i < M[m].shafts.length; i++) if (!M[m].shafts[i].mgr && go('shaft', i)) return true;
+      if (M[m].shafts[0].mgr || A) { if (!M[m].lift.boss && go('lift')) return true; if (!M[m].yard.boss && (M[m].lift.boss || A) && go('yard')) return true; } }
+    for (const t of ['fore', 'sup', 'plan']) { const h = t === 'sup' && A ? 0 : c.helpCost(t, 0); if (h && h <= cash / 3 && c.buyHelp(t, 0)) return true; }
+    for (const m of ms) { const h = A ? 0 : c.helpCost('brk', m); if (h && h <= cash / 3 && c.buyHelp('brk', m)) return true; }
+    for (const m of ms) for (let i = M[m].shafts.length - 1; i >= 0; i--) if (M[m].shafts[i].x < c.handMax() && c.handCost(m, i) <= cash / 4 && c.hireHand(m, i)) return true;
+    const T0 = M[ms[0]], wait = A ? 0 : !T0.shafts[0].mgr ? c.hireCost(ms[0], 'shaft', 0) : !T0.lift.boss ? c.hireCost(ms[0], 'lift') : !T0.yard.boss ? c.hireCost(ms[0], 'yard') : 0; if (wait && cash >= wait / 2) return false;
+    const keep = R.built ? c.towerCost() * 0.05 : Infinity;
+    for (const m of ms) { const f = c.flow(m, true), o = f.neck === 'shafts' ? M[m].shafts.map((s, i) => ['shaft', i]).reverse() : [[f.neck, 0]];
+      for (const x of o) for (const n of [50, 10, 1]) { const u = c.upInfo(m, x[0], x[1], n); if (u.can && u.cost < keep && (n !== 10 || u.cost < cash * 0.8) && c.buyUp(m, x[0], x[1], n)) return true; } }
+    return false;
   }
-  console.log('long game: ' + runs.map((r, k) => 'run ' + (k + 1) + ' ' + T.money(r.earn) + ' (x' + r.gain.toFixed(1) + ', ' + r.mines + ' mines, newest earns ' + Math.round(r.topShare * 100) + '%)').join('; '));
-  console.log('long game: mines first opened ' + Object.keys(took).map(m => D.MINES[m].name + ' run ' + took[m].run + (took[m].share != null ? ' (' + Math.round(took[m].share * 100) + '% of income 5 min later)' : '')).join(', ') + '; Ruby Ridge after ' + [2, 3, 4].map(r => Math.round(opened[r + ':1']) + ' s').join(', '));
-  ok(runs[0].earn > 5e7 && runs[0].gain >= 1.8 && runs[0].ready, 'a first 20-minute run is worth about x2 income, and the game says so');
-  ok(runs.every((r, k) => k === 0 || r.earn > runs[k - 1].earn * 100), 'every run earns over 100 times the one before');
-  ok(runs.every(r => r.gain >= 1.5 && r.gain < 8), 'each cash-in multiplies income by 1.5 to 8: a clear step, never a leap to the end');
-  ok(opened['2:1'] < RUN && opened['3:1'] < opened['2:1'] / 2 && opened['4:1'] < opened['3:1'] / 2 && opened['4:1'] < MIN, 'Ruby Ridge comes at least twice as fast each run, and inside a minute by run 4');
-  ok(runs.every((r, k) => k === 0 || r.mines >= runs[k - 1].mines) && runs.every((r, k) => k === 0 || r.mines <= runs[k - 1].mines + 1), 'at most one new mine per run');
-  ok(took[3] && took[3].run >= 4 && took[3].run <= 6 && !took[5], 'Cinder Gorge opens around run 5; Prism Deep is still far off after six');
-  ok([1, 2, 3].every(m => took[m] && took[m].share > (m === 1 ? 0.5 : 0.75)), 'five minutes after it opens, a new mine already earns most of the money (over three quarters from Frostfang on)');
-  ok(runs.slice(1).every(r => r.topShare > 0.55) && runs.slice(2).every(r => r.topShare > 0.8) && runs[5].topShare > 0.95, 'by the end of a run the newest mine earns nearly all of it: the mines before are small change');
+  const DT = 0.25;
+  for (let d = 0; d < days; d++) for (let v = 0; v < 3; v++) {
+    if (d || v) { now += [15, 5, 4][v] * 3600e3; c.offline(now); }
+    let tap = 0, press = 0, busy = 0;
+    for (let t = 0; t < 720; t += DT) {
+      day = d + v / 3 + t / 2160; c.step(DT); play += DT; tap += DT; press += DT; busy -= DT;
+      if (t % 5 === 0) for (const m in at) if (play - at[m] < 300) R.share[m] = Math.max(R.share[m] || 0, c.mineShares()[m]);
+      if (tap >= 0.5) { tap = 0; const m = S().cur, M = S().mines[m]; c.slackers(m).forEach(x => c.wake(m, x.kind, x.i));
+        if (!c.yardAuto(m) && M.yard.ph === 'idle' && M.yard.pile > 0) c.tapYard(m); else if (!c.liftAuto(m) && M.lift.ph === 'idle' && !M.lift.cargo && M.shafts.some(s => s.bin > 0)) c.tapLift(m); else c.tapShaft(m, Math.max(0, M.shafts.findIndex(s => !s.mgr))); }
+      if (press < 2.5 || busy > 0) continue; press = 0;
+      if (c.starReady()) { c.prestige(); busy = 25; for (;;) { const id = D.POWER_ORDER.filter(k => c.powerCost(k)).sort((a, b) => c.powerCost(a) - c.powerCost(b))[0]; if (!id || !c.buyPower(id)) break; } dry = 0; continue; }
+      if (act()) dry = 0; else { dry += 2.5; if (play < 3 * 3600) R.dry = Math.max(R.dry, dry); }
+      if (!R.built && S().mines.every((M, m) => M.shafts.length >= D.MINES[m].shafts)) R.built = day;
+    }
+    now += 720e3; c.touch(now); if (R.built && perks.mega) return R;
+  }
+  return R;
+}
+{
+  const f = longGame({}, 4242, 16), all = longGame({ x2: 1, auto: 1, speed: 1, storage: 1, offline: 1, lift: 1, mega: 1, crew1: 1, crew2: 1, crew3: 1 }, 4242, 6), dd = o => Object.values(o).map(x => x.toFixed(1)).join(', ');
+  console.log('long game, free: mines open on days ' + dd(f.open) + '; everything built on day ' + f.built.toFixed(1) + '; ' + f.legs.length + ' cash-ins (x' + Math.min(...f.legs).toFixed(1) + ' to x' + Math.max(...f.legs).toFixed(1) + '); Golden Headframe floors ' + f.tower.map(x => x.toFixed(1)).join(', ') + '; the most a new mine earns of the income in its first 5 minutes: ' + Object.values(f.share).map(x => Math.round(x * 100) + '%').join(', '));
+  console.log('long game, every pass: mines open on days ' + dd(all.open) + '; everything built on day ' + all.built.toFixed(1));
+  ok(f.built >= 9.5 && f.built <= 14.5, 'free: everything is built in 10 to 14 days');
+  ok(f.dry <= 60, 'something to press at least once a minute in the first three hours (longest wait ' + f.dry + ' s)');
+  ok(Object.keys(f.open).length === 5 && Object.values(f.open).every((x, k, a) => k === 0 || x > a[k - 1]) && f.open[5] - f.open[4] > 1, 'mines open one at a time');
+  ok(Object.values(f.share).every(x => x > 0.9), 'within five minutes of play a new mine earns over 90% of the money: the ones before are small change');
+  ok(f.legs.length >= 10 && f.legs.every(x => x >= 1.45 && x < 8), 'each cash-in multiplies income by about 1.5 or more: a clear step, never a leap to the end');
+  ok(f.tower.length >= 1 && f.tower[0] > f.built, 'and then the Golden Headframe');
+  ok(all.built >= 2.5 && all.built <= f.built / 2.8, 'every pass: about 3 to 4 times faster, and still days, not an afternoon');
+}
+
+// ---- every goal and every number, from $1 to the end of what a number can be, reads as a real amount
+{
+  const T = globalThis.Tycoon || require('../tycoon.js'), bad = t => /\$0(?![.\d])|NaN|Infinity|undefined|\{[a-z]\}/.test(t);
+  const say = g => g.text.replace('{c}', T.money(g.c || g.n)).replace('{n}', g.n);
+  let last = '', wrong = [], n = 0;
+  const c = fresh();
+  for (let i = 0; i <= D.GOALS.length + 1000; i++) {                      // the list, then far past the last "Earn $X"
+    c.S.goal = i; const g = c.goal(), t = say(g); n++;
+    if (bad(t) || !isFinite(g.n) || !(g.n > 0) || !isFinite(c.goalReward(g)) || c.goalReward(g) < 0 || (i >= D.GOALS.length && i < D.GOALS.length + 300 && t === last)) wrong.push(i + ' ' + t); last = t;
+  }
+  ok(!wrong.length, n + ' goals, no $0, NaN or Infinity' + (wrong.length ? ': ' + wrong.slice(0, 3).join(' | ') : ''));
+  wrong = []; const w = fresh(); w.S.goal = D.GOALS.length; w.S.cash = 1e60; for (let m = 1; m < D.MINES.length; m++) w.openMine(m);
+  for (let f = 1; f < D.TOWER.max; f++) { w.S.tower = f; const g = w.goal(), t = say(g); if (g.kind !== 'tower' || bad(t) || !isFinite(g.at)) wrong.push(t); }
+  ok(!wrong.length, 'and every floor of the Golden Headframe' + (wrong.length ? ': ' + wrong[0] : ''));
+  wrong = []; const sci = T.sci;
+  for (const s of [false, true]) { T.sci = s; for (let e = 0; e <= 308; e += 0.05) for (const x of [Math.pow(10, e), Math.pow(10, e) * 0.99999, Math.floor(Math.pow(10, e))]) if (x >= 1 && (bad(T.money(x)) || !/^\$\d/.test(T.money(x)))) wrong.push(x + ' ' + T.money(x)); if (bad(T.money(Number.MAX_VALUE))) wrong.push('max'); }
+  T.sci = sci; ok(!wrong.length, 'every amount from $1 to 1.8e308, in letters and in scientific' + (wrong.length ? ': ' + wrong[0] : ''));
+  const far = MLCore.create({ v: 3, gid: '', goal: 999, totalEarn: 5e12 }); ok(far.S.goal === D.GOALS.length + 6 && far.goal().n === 1e13, 'a save that says it is past the end picks up at the next amount it has not earned');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

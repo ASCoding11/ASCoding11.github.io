@@ -256,12 +256,14 @@
   var dark2 = null;
   function cap(r, len) { var k = 'cap' + r + ',' + len; return geoC[k] || (geoC[k] = new THREE.CapsuleGeometry(r, len, 4, 10)); }
   function sph(r, ws, hs, ts, tl) { var k = 's' + r + ',' + ws + ',' + (ts || 0) + ',' + (tl || 0); return geoC[k] || (geoC[k] = new THREE.SphereGeometry(r, ws, hs, 0, Math.PI * 2, ts || 0, tl || Math.PI)); }
-  M.person = function (kind, seed) {
-    var k = Object.assign({}, KIND[kind] || KIND.visitor);
+  /* look (the shop's outfits, looks.js) changes the player's colours and adds: stripe (a band down the shirt), hatKind
+     'helmet' | 'crown' | 'band' (a headset), glow (the whole suit shines a little), cape, sleeve, boots, badge (its colour). */
+  M.person = function (kind, seed, look) {
+    var k = Object.assign({}, KIND[kind] || KIND.visitor, look || {});
     if (seed != null && (kind === 'buyer' || kind === 'visitor')) { k.shirt = SHIRTS[seed % SHIRTS.length]; k.skin = SKINS[(seed >> 3) % SKINS.length]; k.hair = HAIRS[(seed >> 1) % HAIRS.length]; }
     var g = new THREE.Group(), P = {};
     // skin and shirt glow a touch, so faces stay warm in the toon shade instead of going grey-brown
-    var shirt = std(k.shirt, 0.75, 0, { emissive: k.shirt, emissiveIntensity: 0.08 }), pants = std(k.pants, 0.8), skin = std(k.skin, 0.6, 0, { emissive: k.skin, emissiveIntensity: 0.28 }), shoe = dark2 || (dark2 = std(0x2b2f3a, 0.7));
+    var shirt = std(k.shirt, 0.75, 0, { emissive: k.shirt, emissiveIntensity: k.glow ? 0.45 : 0.08 }), pants = k.glow ? std(k.pants, 0.8, 0, { emissive: k.glow, emissiveIntensity: 0.6 }) : std(k.pants, 0.8), skin = std(k.skin, 0.6, 0, { emissive: k.skin, emissiveIntensity: 0.28 }), shoe = k.boots ? std(k.boots, 0.7) : dark2 || (dark2 = std(0x2b2f3a, 0.7));
     var hairM = k.hair ? std(k.hair, 0.9) : null;
     function limb(r, h, m, x, y) { var piv = new THREE.Group(); piv.position.set(x, y, 0); var o = mesh(cap(r, h - 2 * r), m, 0, -h / 2, 0); piv.add(o); g.add(piv); return piv; }
     P.ll = limb(0.125, 0.72, pants, -0.13, 0.74); P.rl = limb(0.125, 0.72, pants, 0.13, 0.74);
@@ -290,11 +292,17 @@
       var vm = std(k.vest, 0.6);
       [-0.16, 0.16].forEach(function (x) { torso.add(mesh(box(0.2, 0.5, 0.05), vm, x, 0.06, 0.2, false)); torso.add(mesh(box(0.2, 0.05, 0.06), std(0xe8eef6, 0.2, 0.6), x, -0.06, 0.205, false)); });
     }
+    if (k.stripe) {   // a racing stripe, front and back, and a band on each sleeve
+      var sm = std(k.stripe, 0.6, 0, { emissive: k.stripe, emissiveIntensity: k.glow ? 0.8 : 0.1 });
+      torso.add(mesh(box(0.13, 0.52, 0.43), sm, 0.12, 0.08, 0, false));
+    }
+    if (k.cape) { var cp = mesh(box(0.62, 0.95, 0.05), std(k.cape, 0.8), 0, -0.12, -0.27, false); cp.rotation.x = 0.16; torso.add(cp); torso.add(mesh(cyl(0.2, 0.25, 0.09, 14), std(k.cape, 0.8), 0, 0.38, 0, false)); }
     if (k.tie) torso.add(mesh(box(0.08, 0.36, 0.03), std(k.tie, 0.5, 0.3), 0, 0.08, 0.215, false));
     if (kind === 'player') {   // a pocket patch on the tee
       torso.add(mesh(box(0.12, 0.1, 0.02), std(0xffffff, 0.8, 0, { emissive: 0xffffff, emissiveIntensity: 0.1 }), -0.13, 0.2, 0.2, false));
     }
     P.la = limb(0.095, 0.6, shirt, -0.33, 1.36); P.ra = limb(0.095, 0.6, shirt, 0.33, 1.36);
+    if (k.sleeve) [P.la, P.ra].forEach(function (l) { l.children[0].add(mesh(cyl(0.108, 0.108, 0.1, 12), std(k.sleeve, 0.6, 0, { emissive: k.sleeve, emissiveIntensity: k.glow ? 0.8 : 0.1 }), 0, -0.02, 0, false)); });
     P.la.children[0].add(mesh(sph(0.105, 10, 8), skin, 0, -0.31, 0.01, false)); P.ra.children[0].add(mesh(sph(0.105, 10, 8), skin, 0, -0.31, 0.01, false));
     if (k.clip) { var cb = mesh(box(0.34, 0.44, 0.04), std(0xb07a45, 0.8), 0.05, -0.42, 0.16, false); cb.add(mesh(box(0.28, 0.32, 0.01), std(0xffffff, 0.9), 0, -0.02, 0.025, false)); cb.rotation.x = -0.4; P.la.children[0].add(cb); }
     if (k.rag) P.ra.children[0].add(mesh(box(0.22, 0.08, 0.3), std(k.rag, 0.9), 0, -0.45, 0.05, false));
@@ -318,13 +326,22 @@
       [-1, 1].forEach(function (sx) { head.add(mesh(box(0.05, 0.12, 0.09), hairM, sx * 0.305, HY + 0.07, 0.06, false)); });
     }
     if (k.hat) {
-      var hm = std(k.hat, 0.6, 0, { emissive: k.hat, emissiveIntensity: 0.08 });
-      if (k.hard) { head.add(mesh(sph(0.36, 16, 8, 0, Math.PI / 2), hm, 0, HY + 0.06, 0)); var rim = mesh(cyl(0.41, 0.41, 0.04, 16), hm, 0, HY + 0.07, 0.02); head.add(rim); head.add(mesh(box(0.06, 0.06, 0.66), hm, 0, HY + 0.38, 0, false)); }
+      var hm = std(k.hat, 0.6, 0, { emissive: k.hat, emissiveIntensity: k.glow ? 0.5 : 0.08 });
+      if (k.hatKind === 'helmet') {   // a racing helmet with its visor pushed up: the face still shows
+        var hs = mesh(sph(0.39, 18, 12, 0, Math.PI * 0.55), hm, 0, HY + 0.03, -0.035); hs.rotation.x = -0.5; head.add(hs);
+        [-1, 1].forEach(function (s) { var ck = mesh(sph(0.16, 10, 8), hm, s * 0.29, HY - 0.1, 0.05); ck.scale.set(0.5, 1.1, 1.1); head.add(ck); });
+        var vz = mesh(box(0.5, 0.15, 0.06), k.glow ? std(k.stripe, 0.4, 0, { emissive: k.stripe, emissiveIntensity: 0.7 }) : glass(1), 0, HY + 0.36, 0.24, false); vz.rotation.x = -0.8; head.add(vz);
+        head.add(mesh(box(0.12, 0.03, 0.6), std(k.stripe || 0xffffff, 0.6), 0, HY + 0.42, -0.12, false));
+      } else if (k.hatKind === 'crown') {
+        head.add(mesh(sph(0.345, 16, 8, 0, Math.PI / 2.05), hairM || hm, 0, HY + 0.03, -0.02));
+        head.add(mesh(cyl(0.3, 0.27, 0.16, 16), hm, 0, HY + 0.33, 0));
+        for (var ci = 0; ci < 6; ci++) { var ca = ci / 6 * Math.PI * 2; head.add(mesh(cyl(0.012, 0.065, 0.17, 6), hm, Math.sin(ca) * 0.25, HY + 0.47, Math.cos(ca) * 0.25)); head.add(mesh(sph(0.035, 6, 5), std(ci % 2 ? 0xff2f5b : 0x2fc8ff, 0.4), Math.sin(ca) * 0.25, HY + 0.57, Math.cos(ca) * 0.25, false)); }
+      } else if (k.hard) { head.add(mesh(sph(0.36, 16, 8, 0, Math.PI / 2), hm, 0, HY + 0.06, 0)); var rim = mesh(cyl(0.41, 0.41, 0.04, 16), hm, 0, HY + 0.07, 0.02); head.add(rim); head.add(mesh(box(0.06, 0.06, 0.66), hm, 0, HY + 0.38, 0, false)); }
       else {   // a cap: a dome, a button, a front panel and a curved peak
         head.add(mesh(sph(0.345, 16, 8, 0, Math.PI / 2.05), hm, 0, HY + 0.05, -0.01));
         head.add(mesh(sph(0.04, 8, 6), hm, 0, HY + 0.39, -0.01, false));
         var peak = mesh(cyl(0.22, 0.22, 0.035, 16, 1), hm, 0, HY + 0.08, 0.29); peak.scale.set(1, 1, 0.7); peak.rotation.x = 0.12; head.add(peak);
-        if (kind === 'player') { var badge = mesh(cyl(0.05, 0.05, 0.02, 14), std(0xff2f5b, 0.6, 0, { emissive: 0xff2f5b, emissiveIntensity: 0.1 }), 0, HY + 0.22, 0.31, false); badge.rotation.x = Math.PI / 2 - 0.55; head.add(badge); }
+        if (kind === 'player') { var bc = k.badge || 0xff2f5b, badge = mesh(cyl(0.05, 0.05, 0.02, 14), std(bc, 0.6, 0, { emissive: bc, emissiveIntensity: 0.1 }), 0, HY + 0.22, 0.31, false); badge.rotation.x = Math.PI / 2 - 0.55; head.add(badge); }
       }
     } else if (hairM) {   // a soft hair cap with a swept fringe
       head.add(mesh(sph(0.345, 16, 8, 0, Math.PI / 2.05), hairM, 0, HY + 0.03, -0.02));
@@ -367,6 +384,52 @@
     var sh = lean * 0.3;
     P.la.position.set(-0.33, 1.36 + bob, sh + twist * 0.3); P.ra.position.set(0.33, 1.36 + bob, sh - twist * 0.3);
     P.head.position.set(sway * -0.5, 1.62 + bob, lean * 0.55); P.head.rotation.set(headX + lean * 0.25, headY - twist * 0.4, 0);
+  };
+
+  /* A pet (the shop's looks, looks.js): a small animal that trots after you. o: c, belly, tip (colours), ear 'round' |
+     'point' | 'flop', tail 'bushy' | 'thin' | 'stub', stripes, robot (built from boxes, with a lamp), glow, size, long (legs). */
+  M.pet = function (o) {
+    var g = new THREE.Group(), body = new THREE.Group(), gl = o.glow ? { emissive: o.glow, emissiveIntensity: 0.5 } : null, c = std(o.c, 0.8, 0, gl), b = std(o.belly, 0.8, 0, gl), eye = FACE.eye, leg = o.long || 0.22; g.add(body);
+    var fur = new THREE.Group(); body.add(fur);
+    function ball(m, x, y, z, sx, sy, sz, to) { var q = mesh(sph(1, 12, 9), m, x, y, z); q.scale.set(sx, sy, sz); (to || fur).add(q); return q; }
+    if (o.robot) { fur.add(mesh(box(0.44, 0.4, 0.78), c, 0, leg + 0.24, 0)); fur.add(mesh(box(0.46, 0.1, 0.5), b, 0, leg + 0.26, 0, false)); fur.add(mesh(box(0.2, 0.06, 0.3), std(o.tip, 0.4, 0, { emissive: o.tip, emissiveIntensity: 0.8 }), 0, leg + 0.45, 0, false)); }
+    else { ball(c, 0, leg + 0.24, 0, 0.25, 0.24, 0.42); ball(b, 0, leg + 0.18, 0.15, 0.19, 0.2, 0.28); if (o.stripes) [-0.2, -0.02, 0.16].forEach(function (z) { ball(std(o.stripes, 0.8), 0, leg + 0.27, z, 0.235 - Math.abs(z) * 0.12, 0.225, 0.035); }); }
+    var head = new THREE.Group(); head.position.set(0, leg + 0.52, 0.42); body.add(head);
+    if (o.robot) {
+      head.add(mesh(box(0.42, 0.36, 0.38), c, 0, 0, 0)); head.add(mesh(box(0.34, 0.2, 0.04), std(0x1b2033, 0.6), 0, 0.03, 0.19, false)); head.add(mesh(box(0.2, 0.12, 0.14), b, 0, -0.12, 0.22, false));
+      [-1, 1].forEach(function (s) { head.add(mesh(box(0.08, 0.09, 0.03), std(o.tip, 0.4, 0, { emissive: o.tip, emissiveIntensity: 0.9 }), s * 0.09, 0.04, 0.21, false)); var fe = mesh(box(0.1, 0.24, 0.06), b, s * 0.23, 0.08, 0); fe.rotation.z = s * -0.2; head.add(fe); });
+      head.add(mesh(cyl(0.015, 0.015, 0.2, 5), grey, 0, 0.27, 0, false)); head.add(mesh(sph(0.045, 8, 6), std(o.tip, 0.4, 0, { emissive: o.tip, emissiveIntensity: 0.9 }), 0, 0.38, 0, false));
+    } else {
+      ball(c, 0, 0, 0, 0.24, 0.22, 0.22, head); ball(b, 0, -0.06, 0.18, 0.12, 0.09, 0.11, head); ball(eye, 0, -0.02, 0.29, 0.045, 0.035, 0.03, head);
+      [-1, 1].forEach(function (s) {
+        ball(eye, s * 0.1, 0.05, 0.185, 0.045, 0.06, 0.03, head); ball(FACE.shine, s * 0.1 + 0.015, 0.075, 0.212, 0.014, 0.016, 0.01, head);
+        if (o.ear === 'point') { var e = mesh(cyl(0.005, 0.1, 0.2, 4), c, s * 0.14, 0.25, 0); e.rotation.y = Math.PI / 4; head.add(e); }
+        else if (o.ear === 'flop') { var f = ball(std(o.tip, 0.8, 0, gl), s * 0.23, 0.02, 0.02, 0.055, 0.16, 0.09, head); f.rotation.z = s * 0.25; }
+        else ball(c, s * 0.17, 0.18, 0, 0.09, 0.09, 0.05, head);
+      });
+    }
+    var tail = new THREE.Group(); tail.position.set(0, leg + 0.32, -0.38); body.add(tail);
+    if (o.tail === 'bushy') { ball(c, 0, 0.06, -0.24, 0.12, 0.12, 0.3, tail); ball(std(o.tip, 0.8, 0, gl), 0, 0.1, -0.48, 0.09, 0.09, 0.13, tail); }
+    else if (o.tail === 'thin') { var th = mesh(cyl(0.04, 0.055, 0.5, 8), c, 0, 0.2, -0.12); th.rotation.x = -0.5; tail.add(th); ball(std(o.tip, 0.8, 0, gl), 0, 0.44, -0.25, 0.055, 0.07, 0.055, tail); }
+    else ball(b, 0, 0.02, -0.06, 0.09, 0.09, 0.09, tail);
+    var legs = [[-0.13, 0.24], [0.13, 0.24], [-0.13, -0.24], [0.13, -0.24]].map(function (q) { var p = new THREE.Group(); p.position.set(q[0], leg + 0.1, q[1]); p.add(mesh(cyl(0.06, 0.065, leg + 0.1, 8), c, 0, -(leg + 0.1) / 2, 0)); body.add(p); return p; });
+    M.bake(fur); M.bake(head); M.bake(tail); g.add(M.blob(0.8, 1)); g.scale.setScalar(o.size || 1.3);
+    g.userData = { body: body, head: head, tail: tail, legs: legs, ph: 0, sit: 0 };
+    return g;
+  };
+  // moving 0..1: it trots; standing still it sits back and looks about
+  M.animatePet = function (p, dt, moving, t) {
+    var u = p.userData; u.ph += dt * (4 + 12 * moving); var s = Math.sin(u.ph), a = 0.75 * moving;
+    u.legs.forEach(function (l, i) { l.rotation.x = (i === 0 || i === 3 ? s : -s) * a; });
+    u.body.position.y = Math.abs(Math.cos(u.ph)) * 0.07 * moving; u.sit += ((moving < 0.08 ? 1 : 0) - u.sit) * Math.min(1, dt * 5);
+    u.body.rotation.x = -0.3 * u.sit; u.head.rotation.x = 0.28 * u.sit; u.head.rotation.y = Math.sin(t * 0.8) * 0.4 * u.sit;
+    u.tail.rotation.y = Math.sin(t * (moving > 0.1 ? 9 : 3.4)) * 0.4;
+  };
+
+  // take a person or a pet out of the scene for good, and free the shapes that were folded just for it (the shared ones stay)
+  M.drop = function (g) {
+    if (g.parent) g.parent.remove(g);
+    var shared = new Set(Object.keys(geoC).map(function (k) { return geoC[k]; })); g.traverse(function (o) { if (o.isMesh && !shared.has(o.geometry)) o.geometry.dispose(); });
   };
 
   // slacking poses, laid over the walk cycle: 'sit' (on a bench), 'nap' (sitting on the ground, head down),

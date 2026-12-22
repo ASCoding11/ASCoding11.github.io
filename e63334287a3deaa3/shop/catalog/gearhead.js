@@ -1,25 +1,16 @@
-// Idle Garage Tycoon: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Idle Garage Tycoon: its looks, not on sale yet. The game draws every one of them (gearhead/js/looks.js) and shows them to
+// captains; adding  live: true  below and running server-data.js puts them on sale (tycoon-looks.js).
 // Priced like Roblox tycoons; the price rows are in Robux (Roblox, in the app).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
   game: 'gearhead', name: 'Idle Garage Tycoon', prefix: 'gh', like: 'Roblox tycoons', bench: 'robux',
   prices: {
-    decor: [75, 150, 250, 400, 650],
     worker: [99, 199, 349, 499, 799],
-    tool: [99, 199, 299, 449, 699],
+    theme: [149, 249, 399, 599, 899],
     pet: [99, 199, 349, 499, 799]
   },
   slots: [
-    ['decor', 'Garage decor',
-      'c: Tyre Stack, Toolbox Shelf, Oil Can Pyramid | u: Checker Flag Banner, Retro Pump Sign, Neon Wrench Sign | r: Spinning Wheel Rack, Trophy Wall' +
-      ' | e: Rainbow Spoiler Display | l: Golden Turbo Statue #FFC93C #7A5410'],
-    ['worker', 'Worker outfits',
-      'c: Blue Coveralls, Red Cap Outfit, Striped Mechanic Suit | u: Orange Safety Vest, Racing Jacket Set, Chrome Visor Outfit' +
-      ' | r: Candy Pit Crew Suit, Neon Turbo Suit #3DE0D0 #1B2A5A | e: Golden Chief Mechanic #FFC93C #7A5410 | l: Starlit Driver Suit'],
-    ['tool', 'Tools',
-      'c: Steel Spanner, Red Ratchet | u: Blue Screwdriver, Yellow Hammer | r: Chrome Socket Set, Copper Wrench | e: Sparkle Impact Driver' +
-      ' | l: Golden Master Wrench #FFC93C #7A5410'],
-    ['pet', 'Pets',
-      'c: Garage Cat, Spanner Pup | u: Little Tyre Bug, Gear Hamster | r: Wrench Bird, Turbo Fox | e: Chrome Robot Pup' +
-      ' | l: Golden Piston Dragon #FFC93C #7A5410']
+    ['worker', 'Outfits', 'c: Racing Jacket Set #1F6BFF #FFFFFF | r: Candy Pit Crew Suit #FF5FA8 #3FE0C0 | e: Neon Turbo Suit #1B2A5A #3DE0D0 | l: Golden Chief Mechanic #FFC93C #C0203C'],
+    ['theme', 'Garage colours', 'u: Checker Flag Garage #FFFFFF #15161F | r: Candy Garage #FFB8D8 #2FD8C0 | e: Neon Night Garage #2A2550 #00E5FF'],
+    ['pet', 'Pets', 'c: Garage Cat #FF9A3C #FFF3E0 | u: Spanner Pup #C98A4B #6B3F1D | r: Turbo Fox #FF4A2F #FFFFFF | e: Chrome Robot Pup #C8D6EA #20D0FF']
   ]
 });
