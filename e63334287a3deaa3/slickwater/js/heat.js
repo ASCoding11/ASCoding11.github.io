@@ -14,6 +14,8 @@
      SW.heat.bust       0..1, how close the player is to being caught, for the HUD
      SW.heat.suppress(on)   while on, crimes and witness reports are ignored (missions, scripted moments)
      SW.heat.add(n, x, z)   raise heat by n levels as if the player had been seen at x, z (default: where they are)
+     SW.heat.add(n, x, z, true)   the same, phoned in: units comb x, z, nobody tells them where the player went,
+                                  and they only half know the car, so one must be within half of seeR to be sure of it
      SW.heat.clear()        drop to 0; units switch their sirens off and drive away
 
    HOW A CRIME BECOMES HEAT. A 'crime' counts only when somebody saw it:
@@ -81,12 +83,14 @@
 
   /* One row per heat level. units: cars fielded (never more than TUNING.budget.police). tactic: 'box' closes gently
      and stops the player, 'ram' hits the rear quarter. roles: handed out in this order, the nearest unit always
-     taking the first. sev: the rolling crime weight that reaches the level. The zone radius is TUNING.heat.zoneR[i].
+     taking the first. vmax, see, corner: m/s they go at most, and shares of seeR and of turnV: at level 1 they are not
+     trying very hard, so a player in a slow car of their own can shake them by turning off a few times.
+     sev: the rolling crime weight that reaches the level. The zone radius is TUNING.heat.zoneR[i].
      Levels above TUNING.heat.built are not built: add rows 3 to 5 here (new tactics go in directTarget()). */
   const LEVELS = [
-    { sev: 0, units: 0, tactic: 'none', roles: [] },
-    { sev: 1, units: 2, tactic: 'box', roles: ['chase', 'flank'] },
-    { sev: 3, units: 4, tactic: 'ram', roles: ['chase', 'flank', 'block', 'flank'] }
+    { sev: 0, units: 0, tactic: 'none', vmax: 99, see: 1, corner: 1, roles: [] },
+    { sev: 1, units: 2, tactic: 'box', vmax: 24, see: 0.85, corner: 0.75, roles: ['chase', 'flank'] },
+    { sev: 3, units: 4, tactic: 'ram', vmax: 99, see: 1, corner: 1, roles: ['chase', 'flank', 'block', 'flank'] }
   ];
 
   const H = SW.heat = { level: 0, state: 'clear', zone: { x: 0, z: 0, r: 0 }, seen: false, units: [], timer: 0, bust: 0, LEVELS: LEVELS };
@@ -98,7 +102,7 @@
   H._units = U;                                   // for tests and debugging only
 
   let suppressed = false, sev = 0, outT = 0, bustT = 0, spawnT = 0, roleT = 0, everSeen = false, knownVeh = null;
-  let repT = 0, tipped = false, kx = 0, kz = 0;       // when heat started; units are being told where the player is; the last place they were known to be
+  let repT = 0, tipped = false, phoned = false, kx = 0, kz = 0;       // when heat started; units are being told where the player is; phoned in, and nobody has seen them since; the last place they were known to be
   let lastDx = 0, lastDz = 1, ahead1 = -1, ahead2 = -1, behind = -1, rnd = SW.rng(4051);
   const pl = { ok: false, x: 0, z: 0, vx: 0, vz: 0, speed: 0, dx: 0, dz: 1, car: null };
   const NN = C.N + 1, DX = [1, -1, 0, 0], DZ = [0, 0, 1, -1];
@@ -170,7 +174,7 @@
 
   /* x, z: where the zone goes when heat starts (the player's own position when they are known). force: re-centre
      even when heat was already on (SW.heat.add). */
-  function setLevel(n, x, z, force) {
+  function setLevel(n, x, z, force, quiet) {
     const old = H.level; n = SW.clamp(n | 0, 0, Math.min(TH.built, LEVELS.length - 1));
     if (n === 0) { H.clear(); return; }
     H.level = n; H.zone.r = TH.zoneR[n];
@@ -180,7 +184,7 @@
       if (force || !pl.ok) { H.zone.x = x; H.zone.z = z; } else { H.zone.x = pl.x; H.zone.z = pl.z; }
       outT = 0;
       if (old === 0) {
-        H.state = 'reported'; H.seen = false; everSeen = false; knownVeh = pl.car; repT = SW.time; kx = H.zone.x; kz = H.zone.z; lastDx = pl.dx; lastDz = pl.dz; bustT = 0; H.bust = 0; spawnT = TP.respond; roleT = 0; ahead1 = ahead2 = behind = -1;
+        H.state = 'reported'; H.seen = false; everSeen = false; phoned = !!quiet; knownVeh = quiet ? null : pl.car; repT = quiet ? -1e9 : SW.time; kx = H.zone.x; kz = H.zone.z; lastDx = pl.dx; lastDz = pl.dz; bustT = 0; H.bust = 0; spawnT = TP.respond; roleT = 0; ahead1 = ahead2 = behind = -1;
         for (let i = 0; i < MAXU; i++) { const u = U[i]; if (u.veh) { u.leave = false; u.phase = 0; u.pathT = 0; u.goalNode = -1; } }      // cars still driving away turn back
       }
     }
@@ -188,15 +192,15 @@
     if (n !== old) SW.emit('heat:change', n, old);
   }
   H.suppress = (on) => { suppressed = !!on; };
-  H.add = (n, x, z) => {
+  H.add = (n, x, z, quiet) => {
     readPlayer();
     if (x === undefined || z === undefined) { x = pl.ok ? pl.x : H.zone.x; z = pl.ok ? pl.z : H.zone.z; }
     const want = Math.min(Math.min(TH.built, LEVELS.length - 1), H.level + Math.max(1, n | 0));
-    setLevel(want, x, z, true);
+    setLevel(want, x, z, true, quiet);
   };
   H.clear = () => {
     const old = H.level;
-    H.level = 0; H.state = 'clear'; H.seen = false; H.zone.r = 0; H.timer = 0; H.bust = 0; sev = 0; outT = 0; bustT = 0; tipped = false;
+    H.level = 0; H.state = 'clear'; H.seen = false; H.zone.r = 0; H.timer = 0; H.bust = 0; sev = 0; outT = 0; bustT = 0; tipped = phoned = false;
     for (let i = 0; i < MAXU; i++) { const u = U[i]; if (!u.veh) continue; u.leave = true; u.sees = false; u.direct = false; u.holdT = 0; u.goalNode = -1; u.pathT = 0; u.veh.siren = false; }
     if (old !== 0) SW.emit('heat:change', 0, old);
   };
@@ -238,7 +242,7 @@
     if (!slot) return false;
     const pi = Math.round((pl.x - 8) / C.CH), pj = Math.round((pl.z - 8) / C.CH), list = SW.vehicles.list;
     let best = -1e9, bx = 0, bz = 0, byaw = 0;
-    const lead = pl.car ? Math.min(pl.speed, 26) * TP.spawnLead : 0, qx = SW.clamp(pl.x + pl.dx * lead, 0, C.W), qz = SW.clamp(pl.z + pl.dz * lead, 0, C.W);    // where they will be when the unit gets going
+    const lead = pl.car ? Math.min(pl.speed, 26) * TP.spawnLead : 0, qx = phoned ? kx : SW.clamp(pl.x + pl.dx * lead, 0, C.W), qz = phoned ? kz : SW.clamp(pl.z + pl.dz * lead, 0, C.W);    // where they will be when the unit gets going (phoned in: where they were said to be)
     for (let j = pj - 2; j <= pj + 2; j++) for (let i = pi - 2; i <= pi + 2; i++) {
       if (i < 0 || j < 0 || i > C.N || j > C.N) continue;
       const out = C.nodes[i + j * NN].out;
@@ -256,7 +260,7 @@
           let clear = true, crowd = 0;
           if (list) for (let m = 0; m < list.length; m++) { const o = list[m].pos, d2 = SW.dist2(o.x, o.z, x, z); if (d2 < 100) { clear = false; break; } if (d2 < 1600 && list[m].driver === 'patrol') crowd++; }
           if (!clear) continue;
-          const score = -(ddx * pl.dx + ddz * pl.dz) / d * 30 - dq * 0.25 - crowd * 40 + rnd() * 12;
+          const score = (phoned ? 30 : -30) * (ddx * pl.dx + ddz * pl.dz) / d - dq * 0.25 - crowd * 40 + rnd() * 12;
           if (score > best) { best = score; bx = x; bz = z; byaw = e.yaw; }
         }
       }
@@ -403,7 +407,7 @@
     if (t - L >= 8) { T.x = n.x - dx * (t - L) - dz * LANE; T.z = n.z - dz * (t - L) + dx * LANE; }
     else { const over = 8 + L - (t - 8); T.x = n.x + ex * over - ez * LANE; T.z = n.z + ez * over + ex * LANE; }
     const dot = dx * ex + dz * ez;
-    if (dot < 0.5) { const vc = dot < -0.5 ? TP.uturnV : TP.turnV; T.vmax = Math.sqrt(vc * vc + 2 * cornerA * Math.max(0, t - 15)); }
+    if (dot < 0.5) { const vc = dot < -0.5 ? TP.uturnV : TP.turnV * LEVELS[H.level].corner; T.vmax = Math.sqrt(vc * vc + 2 * cornerA * Math.max(0, t - 15)); }
   }
 
   /* Distance along a ray to the first wall or the world edge; len when it is clear. */
@@ -445,7 +449,7 @@
   function drive(u, dt) {
     const v = u.veh, c = v.ctrl; if (!c) return;
     const x = v.pos.x, z = v.pos.z, yaw = v.yaw, fx = Math.sin(yaw), fz = Math.cos(yaw), rx = -fz, rz = fx;
-    const speed = v.speed || 0, as = Math.abs(speed), sp = v.spec || TP, top = sp.topSpeed || TP.top;
+    const speed = v.speed || 0, as = Math.abs(speed), sp = v.spec || TP, top = Math.min(sp.topSpeed || TP.top, LEVELS[H.level].vmax);
     const brakeA = (sp.brake || TP.brake) * TP.brakeUse, latA = (sp.grip || TP.grip) * TP.gripUse, wb = sp.wheelbase || TP.wheelbase, lock0 = sp.steer || TP.steer, sV = sp.steerV || TP.steerV;
     cornerA = brakeA;
     const dxp = pl.x - x, dzp = pl.z - z, dist = pl.ok ? Math.sqrt(dxp * dxp + dzp * dzp) : 1e9;
@@ -564,7 +568,7 @@
       if (pl.ok) {
         // perceive
         /* A changed car helps: in a vehicle other than the one last seen, the player is recognised only within half of seeR. */
-        const R = TH.seeR * (pl.car && pl.car !== knownVeh ? 0.5 : 1);
+        const R = TH.seeR * LEVELS[H.level].see * (pl.car && pl.car !== knownVeh ? 0.5 : 1);
         /* Before the first sighting the patrol is working from phone calls: for tipT seconds units are told where the
            player is (so they turn up), but the zone stays on the report and only a unit's own eyes start a pursuit. */
         tipped = H.state === 'reported' && SW.time - repT < TP.tipT;
@@ -583,7 +587,7 @@
         }
         H.seen = seen;
         if (seen) {
-          H.zone.x = kx = pl.x; H.zone.z = kz = pl.z; lastDx = pl.dx; lastDz = pl.dz; knownVeh = pl.car; everSeen = true; outT = 0; H.timer = TH.lose;
+          H.zone.x = kx = pl.x; H.zone.z = kz = pl.z; lastDx = pl.dx; lastDz = pl.dz; knownVeh = pl.car; everSeen = true; phoned = false; outT = 0; H.timer = TH.lose;
           if (H.state !== 'pursuit') { H.state = 'pursuit'; roleT = 0; SW.emit('heat:spotted'); }
         } else {
           if (H.state === 'pursuit') { H.state = 'search'; for (let i = 0; i < MAXU; i++) { U[i].phase = 0; U[i].goalNode = -1; U[i].pathT = Math.min(U[i].pathT, 0.1 * i); } }
@@ -625,7 +629,7 @@
     removeAll();
     const old = H.level;
     H.level = 0; H.state = 'clear'; H.seen = false; H.zone.x = H.zone.z = H.zone.r = 0; H.timer = 0; H.bust = 0;
-    sev = 0; outT = 0; bustT = 0; spawnT = 0; tipped = false; suppressed = false; everSeen = false; knownVeh = null; rnd = SW.rng(4051);
+    sev = 0; outT = 0; bustT = 0; spawnT = 0; tipped = phoned = false; suppressed = false; everSeen = false; knownVeh = null; rnd = SW.rng(4051);
     for (let i = 0; i < ring.length; i++) ring[i].t = -1e9;
     if (old !== 0) SW.emit('heat:change', 0, old);
   }
