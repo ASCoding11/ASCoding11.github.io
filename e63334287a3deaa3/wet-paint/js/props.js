@@ -227,13 +227,21 @@
       });
     }
 
-    // one of the museum's round people, in stone or bronze: the base body's own outline, turned on the lathe
-    function roundFigure(x, y, z, s, col) {
-      var B = WP.BASE.SHAPE, H = 1.62 * s, rd = { h: H, belly: 0.37 * s, chest: 0.3 * s, head: 0.265 * s, neck: B.neck, square: 0, depth: 1, headDepth: 1, fwd: 0 }, pts = [], i, t;
-      for (i = 0; i <= 26; i++) { t = 0.5 - 0.5 * Math.cos(i / 26 * PI); pts.push([Math.max(0.001, Fig.roundShape(rd, t)[0]), t * H]); }
-      K.lathe(x, y, z, pts, col, 16, { cap: false }); return H;
+    // one of the museum's own people carved in stone or cast in bronze: Milo, held in a pose, in one colour. pose(fig) may
+    // move a bone or two first; the answer is the figure, so a brush can be put in its hand.
+    function carve(x, y, z, s, col, anim, pose) {
+      var f = Fig.create(WP.castMember('milo'), { seed: 0.3, anim: anim || 'idle' }), g = f.template.geoFar, n = g.attributes.position.count, at = [], v = new THREE.Vector3(), a, b, c, i, id = g.index.array, N = [], base, q = new THREE.Vector3(), w = new THREE.Vector3(), C = WP.kit.rgb(col), used = {};
+      f.update(0.4); if (pose) { pose(f.bones); f.bones.root.updateMatrixWorld(true); f.skeleton.fresh = true; } f.skeleton.update(); f.root.updateMatrixWorld(true);
+      for (i = 0; i < id.length; i++) if (!used[id[i]]) { used[id[i]] = 1; v.fromBufferAttribute(g.attributes.position, id[i]); f.mesh.applyBoneTransform(id[i], v); at[id[i]] = [v.x * s + x, v.y * s + y, v.z * s + z]; N[id[i]] = [0, 0, 0]; }
+      for (i = 0; i < id.length; i += 3) {                              // smooth normals again, for the pose it is in
+        a = id[i]; b = id[i + 1]; c = id[i + 2]; q.set(at[b][0] - at[a][0], at[b][1] - at[a][1], at[b][2] - at[a][2]); w.set(at[c][0] - at[a][0], at[c][1] - at[a][1], at[c][2] - at[a][2]); q.cross(w);
+        [a, b, c].forEach(function (k) { N[k][0] += q.x; N[k][1] += q.y; N[k][2] += q.z; });
+      }
+      for (i = 0; i < n; i++) if (used[i]) used[i] = 1 + K._v(null, at[i][0], at[i][1], at[i][2], N[i][0], N[i][1], N[i][2], C);
+      for (i = 0; i < id.length; i++) K.i.push(used[id[i]] - 1);
+      f.hand = v.setFromMatrixPosition(f.bones.handR.matrixWorld).multiplyScalar(s).add(q.set(x, y, z)).clone(); f.dispose(); return f;
     }
-    function bust(col) { plinth(0.46, 1.0, P.marble); roundFigure(0, 1.0, 0, 0.42, col || P.bronze); }
+    function bust(col) { plinth(0.46, 1.0, P.marble); carve(0, 1.0, 0, 0.56, col || P.bronze, 'admire'); }
 
     // ================================================================= ENTRANCE HALL
     room('hall');
@@ -392,16 +400,13 @@
     [[19.75, 8.75], [25.25, 8.75], [19.75, 13.75], [25.25, 13.75]].forEach(function (p) { at(p[0], p[1], 0, function () { column(0.3, top - 0.16, P.stone); }); D(p[0], p[1], 0.44); });
     at(22.5, 11.25, 0, function () {                                  // the landmark you see from the front door: the museum's founder, more or less
       K.cyl(0, 0, 0, 1.15, 1.1, 0.22, P.stone, 20); K.cyl(0, 0.22, 0, 0.85, 0.8, 0.2, P.stone, 20); K.cyl(0, 0.42, 0, 0.62, 0.6, 0.5, P.marble, 16);
-      var H = roundFigure(0, 0.92, 0, 1.0, P.marble);
-      K.bar(0.44, 0.92 + H * 0.42, 0.1, 0.78, 0.92 + H * 0.78, 0.16, 0.07, P.marble, 7); K.ball(0.8, 0.92 + H * 0.8, 0.16, 0.1, 0.1, 0.1, P.marble, 7);
-      { K.bar(0.8, 0.92 + H * 0.74, 0.16, 0.84, 0.92 + H * 1.16, 0.2, 0.022, P.brass, 6); K.ball(0.845, 0.92 + H * 1.2, 0.2, 0.045, 0.08, 0.045, P.teal, 6); }
-      K.bar(-0.44, 0.92 + H * 0.42, 0.1, -0.6, 0.92 + H * 0.2, 0.2, 0.07, P.marble, 7);
-      { K.ball(-0.11, 0.92 + H * 0.8, 0.27, 0.03, 0.035, 0.02, P.glaze, 6); K.ball(0.11, 0.92 + H * 0.8, 0.27, 0.03, 0.035, 0.02, P.glaze, 6); }
+      var h = carve(0, 0.92, 0, 1.5, P.marble, 'cheer', function (b) { b.armL.quaternion.set(0, 0, 0, 1); b.foreL.quaternion.set(0, 0, 0, 1); b.thighL.quaternion.set(0, 0, 0, 1); b.thighR.quaternion.set(0, 0, 0, 1); b.shinL.quaternion.set(0, 0, 0, 1); b.shinR.quaternion.set(0, 0, 0, 1); b.footL.quaternion.set(0, 0, 0, 1); b.footR.quaternion.set(0, 0, 0, 1); b.hips.quaternion.set(0, 0, 0, 1); b.spine.quaternion.set(0, 0, 0, 1); }).hand;
+      K.bar(h.x, h.y - 0.12, h.z, h.x, h.y + 0.5, h.z, 0.026, P.brass, 8); K.ball(h.x, h.y + 0.58, h.z, 0.055, 0.1, 0.055, P.teal, 8);
     }); D(22.5, 11.25, 1.15);
     at(14.75, 9.25, 0, function () { plinth(0.8, 0.5, P.stone); K.ball(0, 0.74, 0, 0.36, 0.24, 0.3, P.glaze, 10); K.ball(0.04, 1.14, 0, 0.26, 0.18, 0.24, P.verdigris, 10, { rz: 0.2 }); K.ball(-0.02, 1.44, 0.02, 0.17, 0.13, 0.16, P.glaze, 9, { rz: -0.25 }); }); D(14.75, 9.25, 0.5);
     at(16.75, 14.25, 0, function () { plinth(0.9, 0.4, P.stone, 0.5); for (var i = 0; i < 14; i++) { var a = i / 14 * TAU, b = (i + 1) / 14 * TAU; K.bar(Math.cos(a) * 0.55, 1.02 + Math.sin(a) * 0.55, 0, Math.cos(b) * 0.55, 1.02 + Math.sin(b) * 0.55, 0, 0.075, P.bronze, 7, { bottom: false, cap: false }); } }); foot(16.75, 14.25, 1.0, 0.5);
     at(26.2, 15.1, 0, function () { plinth(0.6, 0.3, P.stone); var pts = [], i; for (i = 0; i <= 14; i++) pts.push([0.14 + 0.09 * Math.sin(i * 1.15), i * 0.115]); K.lathe(0, 0.3, 0, pts, P.verdigris, 10); K.ball(0, 2.0, 0, 0.16, 0.16, 0.16, P.brass, 9); }); D(26.2, 15.1, 0.38);
-    at(26.2, 7.85, 0, function () { K.cyl(0, 0, 0, 0.3, 0.27, 0.1, P.stone, 12); K.cyl(0, 0.1, 0, 0.2, 0.18, 1.0, P.stone, 12); K.cyl(0, 1.1, 0, 0.19, 0.27, 0.08, P.stone, 12); roundFigure(0, 1.18, 0, 0.44, P.marble); }); D(26.2, 7.85, 0.34);
+    at(26.2, 7.85, 0, function () { K.cyl(0, 0, 0, 0.3, 0.27, 0.1, P.stone, 12); K.cyl(0, 0.1, 0, 0.2, 0.18, 1.0, P.stone, 12); K.cyl(0, 1.1, 0, 0.19, 0.27, 0.08, P.stone, 12); carve(0, 1.18, 0, 0.58, P.marble, 'cheer'); }); D(26.2, 7.85, 0.34);
     at(12.1, 7.9, 0, function () { K.cyl(0, 0, 0, 0.36, 0.33, 0.12, P.stone, 12); K.cyl(0, 0.12, 0, 0.26, 0.24, 0.9, P.stone, 12); K.cyl(0, 1.02, 0, 0.24, 0.2, 0.16, P.stoneDark, 7, { turn: 0.5 }); K.cyl(0.5, 0, 0.3, 0.25, 0.25, 0.3, P.stone, 12); }); D(12.1, 7.9, 0.4); D(12.6, 8.2, 0.26);
     at(16.5, 8.6, 0, function () { plinth(1.8, 0.45, P.stone, 0.7); K.ball(-0.2, 0.78, 0, 0.6, 0.32, 0.28, P.marble, 12); K.ball(0.5, 0.92, 0, 0.26, 0.26, 0.24, P.marble, 10); K.ball(-0.66, 0.66, 0.02, 0.26, 0.2, 0.2, P.marble, 9); }); foot(16.5, 8.625, 2.0, 0.75);
     at(13.6, 13.0, 0, function () { bench(1.8, P.stone); }); foot(13.6, 13.0, 1.8, 0.5);

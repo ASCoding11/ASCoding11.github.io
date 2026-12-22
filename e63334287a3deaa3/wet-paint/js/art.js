@@ -350,7 +350,7 @@
     }
     while ((h = lay(w)) > w * 1.25 && w < 2048) w *= 2;
     this.w = w; this.h = Math.ceil(h / 4) * 4;
-    var c = this.canvas = document.createElement('canvas'); c.width = this.w; c.height = this.h; var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    var c = this.canvas = document.createElement('canvas'); c.width = this.w; c.height = this.h; var g = c.getContext('2d'); g.fillStyle = '#c9bda6'; g.fillRect(0, 0, c.width, c.height);      // bare linen until it is painted
     var t = this.texture = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter;
     return this;
   };

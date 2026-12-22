@@ -70,7 +70,11 @@
       many = p.w > 2.4 ? 3 : p.w > 1.35 ? 2 : 1;
       for (i = 0; i < many; i++) {
         u = (i - (many - 1) / 2) * Math.min(1.05, p.w / many + 0.2);
-        for (o = out; o < out + 1.3; o += 0.25) { x = p.x + p.nx * o + p.nz * u; z = p.z + p.nz * o - p.nx * u; c = near(x, z, p.room, 0.3); if (c >= 0) { put(places, 'art', c, p.room, p.x + p.nz * u * 0.4, p.z - p.nx * u * 0.4, { work: p.id }); break; } }
+        // straight in front if that is free, or a step to one side of a bench, a rope or a guard's spot
+        [0, 0.45, -0.45, 0.8, -0.8].some(function (s) {
+          for (o = out; o < out + 1.3; o += 0.25) { x = p.x + p.nx * o + p.nz * (u + s); z = p.z + p.nz * o - p.nx * (u + s); c = near(x, z, p.room, 0.3); if (c >= 0 && put(places, 'art', c, p.room, p.x + p.nz * u * 0.4, p.z - p.nx * u * 0.4, { work: p.id })) return true; }
+          return false;
+        });
       }
     });
     MAP.looks.forEach(function (q, n) {

@@ -1066,7 +1066,7 @@
   ANIM.sketch = function (p, t, g, f) {
     stand(p, t, g, f, 0.2); if (!f.m.belly) { ADMIRE.sketch(p, t); return; }
     var up = dwell(t, 2.4, 0.4), w = Math.sin(t * 13), z = f.def.build.round.belly * f.def.build.round.depth + 0.14, y = f.m.H * 0.58;
-    at(p, f, 'L', 0.13, y - 0.04, z); at(p, f, 'R', 0.05 + 0.03 * w, y + 0.03 + 0.02 * Math.cos(t * 9), z + 0.02);
+    at(p, f, 'L', 0.12, y - 0.1, z - 0.03); at(p, f, 'R', 0.05 + 0.03 * w, y + 0.01 + 0.02 * Math.cos(t * 9), z - 0.045);
     p.head[0] = lerp(0.3, -0.1, up); p.browA = 0.14; p.smile = 0.2; p.post = 0.2;
   };
 

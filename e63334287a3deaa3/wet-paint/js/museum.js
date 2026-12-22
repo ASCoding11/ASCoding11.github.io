@@ -79,14 +79,14 @@
   var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob, wear: WP.guardWear() }), peopleReady = false;
 
   // ------------------------------------------------------------------ input
-  var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false, act: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
+  var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false, act: false, tap: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
   var CODES = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'run', ShiftRight: 'run', KeyQ: 'ql', KeyE: 'qr', KeyF: 'act', Space: 'act' }, job = null;
   window.addEventListener('keydown', function (e) {
     if ((job && job.card) || WP.easel.on) return;
     if (e.code === 'KeyM' && !e.repeat) { showMap(!mapOpen); return; }
     if (e.code === 'Escape' && mapOpen) { showMap(false); return; }
     var c = CODES[e.code]; if (!c || mapOpen || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.code.indexOf('Arrow') === 0 || e.code === 'Space') e.preventDefault(); if (c === 'act' && e.repeat) return; keys[c] = true;
+    if (e.code.indexOf('Arrow') === 0 || e.code === 'Space') e.preventDefault(); if (c === 'act' && e.repeat) return; keys[c] = true; if (c === 'act') keys.tap = true;
   });
   window.addEventListener('keyup', function (e) { var c = CODES[e.code]; if (c) keys[c] = false; });
   function letGo() { for (var c in keys) keys[c] = false; stick.on = false; stick.x = stick.z = 0; eye.id = null; rest(); }

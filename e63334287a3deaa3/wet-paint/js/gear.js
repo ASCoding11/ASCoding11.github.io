@@ -33,7 +33,7 @@
     if (!g) {
       rd = f.def.build.round; r = f.template.rest.chest; g = all[name] = { g: build(name), at: new T.Matrix4(), chest: name !== 'easel' };
       if (name === 'tube') { y = f.height * 0.53; z = -(Fig.roundShape ? Fig.roundShape(rd, y / f.height)[1] : rd.belly * rd.depth) - 0.062; g.at.compose(V.set(-r[0], y - r[1], z - r[2]), Q.setFromEuler(E.set(-0.12, 0, 0.62)), S); }
-      else if (name === 'pad') g.at.compose(V.set(0.02 - r[0], f.height * 0.6 - r[1], rd.belly * rd.depth + 0.16 - r[2]), Q.setFromEuler(E.set(-0.75, 0, 0.06)), S);
+      else if (name === 'pad') g.at.compose(V.set(0.02 - r[0], f.height * 0.6 - r[1], rd.belly * rd.depth + 0.205 - r[2]), Q.setFromEuler(E.set(-0.75, 0, 0.06)), S);
       else { g.g.matrix.makeTranslation(0, 0.035, rd.belly * rd.depth + 0.42); }
       f.root.add(g.g);
     }

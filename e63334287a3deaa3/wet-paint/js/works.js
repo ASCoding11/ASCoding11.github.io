@@ -77,7 +77,7 @@
     unicorn: ['The Unicorn Rests in a Garden', 'El unicornio en el jardín', 'Flemish weavers', 'c. 1500', 1.12, 1.6, 'wood', 1],
     craftsmen: ['Craftsmen at Work', 'Artesanos trabajando', 'Egypt, tomb of Nebamun', 'c. 1350 BC', 2.8, 0.92, 'stone'],
     // Antiquities
-    chairdog: ['A Good Dog', 'Un buen perro', 'Egypt, tomb of Nebamun', 'c. 1460 BC', 1.45, 1.2, 'stone', 1],
+    chairdog: ['A Good Dog', 'Un buen perro', 'Egypt, tomb of Nebamun', 'c. 1460 BC', 1.45, 1.2, 'stone'],
     ortelius: ['Map of the World', 'Mapa del mundo', 'Abraham Ortelius', '1570', 1.9, 1.29, 'wood'],
     marsh: ['Hunting in the Marshes', 'Caza en las marismas', 'Egypt, tomb of Menna', 'c. 1370 BC', 1.8, 0.97, 'stone'],
     rhino: ['The Rhinoceros', 'El rinoceronte', 'Albrecht Dürer', '1515', 1.35, 1.04, 'black', 1],
@@ -94,7 +94,7 @@
     comp8: ['Composition 8', 'Composición 8', 'Wassily Kandinsky', '1923', 1.7, 1.18, 'black'],
     yellowcow: ['The Yellow Cow', 'La vaca amarilla', 'Franz Marc', '1911', 1.4, 1.05, 'white', 1],
     bedroom: ['The Bedroom', 'El dormitorio en Arlés', 'Vincent van Gogh', '1889', 1.2, 0.94, 'white', 1],
-    blacksquare: ['Black Square', 'Cuadrado negro', 'Kazimir Malevich', '1915', 1.05, 1.05, 'white', 1],
+    blacksquare: ['Black Square', 'Cuadrado negro', 'Kazimir Malevich', '1915', 1.05, 1.05, 'white'],
     yrb: ['Yellow-Red-Blue', 'Amarillo-rojo-azul', 'Wassily Kandinsky', '1925', 1.8, 1.14, 'white'],
     improv30: ['Improvisation 30', 'Improvisación 30', 'Wassily Kandinsky', '1913', 1.39, 1.4, 'black'],
     murnau: ['Houses at Murnau', 'Casas en Murnau', 'Wassily Kandinsky', '1909', 1.45, 1.12, 'black', 1],

@@ -185,8 +185,8 @@
     });
 
   outfit('hero', true,
-    ['Captain Brindle', 'Blue suit, red cape, a gold B on the chest. Cannot fly. Has asked for a skylight anyway.'],
-    ['Capitán Brindle', 'Traje azul, capa roja y una B dorada en el pecho. No sabe volar. Aun así, ha pedido una claraboya.'], {
+    ['Captain Frame', 'Blue suit, red cape, a gold badge on the chest. Cannot fly. Has asked for a skylight anyway.'],
+    ['Capitán Marco', 'Traje azul, capa roja y una insignia dorada en el pecho. No sabe volar. Aun así, ha pedido una claraboya.'], {
       badge: false,
       colors: { top: C.royal, sleeve: C.royal, bottom: C.royal, leg: C.royal },
       build: { waist: 0.2, trouser: 0.62, trouserR: 0.002, arm: { sleeve: 0.98, cuff: 0.004 }, shoe: { kind: 'boot', color: C.cape, sole: C.capeDark, w: 0.172, gloss: 0.5 } },
@@ -196,13 +196,13 @@
       },
       wear: function (X) {
         belt(X, 0.47, 0.024, C.sun, C.cape, 0.01);
-        // the emblem: a gold disc with the museum's B standing up on it
-        var q = X.on(0.705, 0, 0.004), i, B = [], g = [-0.2, 0, 0];
+        // the emblem: a gold disc with an F standing up on it
+        var q = X.on(0.705, 0, 0.004), i, g = [-0.2, 0, 0];
         function on(part, x, y, z) { return X.cling(X.xf(X.xf(part, { p: [x, y, z] }), { p: q, r: g })); }
         X.add(on(X.ball({ rx: 0.083, ry: 0.083, rz: 0.012, sq: 2, rings: 12, segs: 32 }), 0, 0, 0), C.sun).gloss = 0.7;
         X.add(on(X.tube((function () { var p = []; for (i = 0; i < 32; i++) p.push([Math.cos(i / 32 * TAU) * 0.076, Math.sin(i / 32 * TAU) * 0.076, 0.006]); return p; })(), 0.0075, { rs: 8, closed: true }), 0, 0, 0), C.cape).gloss = 0.4;
-        X.add(on(X.tube([[-0.024, -0.042, 0], [-0.024, 0, 0], [-0.024, 0.042, 0]], 0.0098, { rs: 8 }), 0, 0, 0.013), C.cape).lit = true;
-        [[0.0205, 0.02], [-0.0215, 0.0225]].forEach(function (o, n) { B = [[-0.024, o[0] + o[1], 0]]; for (i = -6; i <= 6; i++) B.push([(n ? 0.009 : 0.004) + Math.cos(i / 6 * PI / 2) * o[1], o[0] - Math.sin(i / 6 * PI / 2) * o[1], 0]); B.push([-0.024, o[0] - o[1], 0]); X.add(on(X.tube(B, 0.0088, { rs: 8 }), 0, 0, 0.013), C.cape).lit = true; });
+        X.add(on(X.tube([[-0.02, -0.044, 0], [-0.02, 0, 0], [-0.02, 0.042, 0]], 0.0098, { rs: 8 }), 0, 0, 0.013), C.cape).lit = true;
+        [[0.042, 0.028], [0.003, 0.017]].forEach(function (o) { X.add(on(X.tube([[-0.02, o[0], 0], [0, o[0], 0], [o[1], o[0], 0]], 0.0094, { rs: 8 }), 0, 0, 0.013), C.cape).lit = true; });
         // the cape: from the shoulders, clear of the arms, spreading in soft folds to the hem
         var c = X.region(260, 130, C.cape); c.P.clip(function (x) { var y0 = c.P.Y(1), y1 = c.P.Y(0), gr = x.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, C.cape); gr.addColorStop(1, C.capeDark); x.fillStyle = gr; x.fillRect(c.P.X(0) - 9, y0 - 9, c.P.r.w + 18, y1 - y0 + 18); });
         X.add(X.layer({ y0: function (a) { return 0.17 + 0.012 * Math.cos(a * 7); }, y1: 0.882, a0: function (k) { return 2.0 - 1.05 * Math.pow(k, 5); }, a1: function (k) { return TAU - 2.0 + 1.05 * Math.pow(k, 5); }, hang: 1, rings: 18, segs: 54,
