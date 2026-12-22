@@ -1,7 +1,7 @@
 /*
  * Wet Paint: the museum page (index.html). Builds the museum (js/world.js), stands the player in the entrance hall
  * as one of the cast (js/cast.js), and lets them walk every room. The visitors and the guards on
- * their rounds are js/crowd.js. There is no game yet: nothing to steal, and the guards do not mind you.
+ * their rounds are js/crowd.js; the game played here (what to steal, who sees you, the way out) is js/heist.js.
  *
  * THE CAMERA follows the player from behind at about head height and turns wherever they look: the mouse on a computer
  * (click first: the pointer is held until Esc; dragging works where a browser will not hold it), a finger on the right
@@ -10,7 +10,7 @@
  * the way (boom() below), and the player fades out when it is right behind them.
  * WALKING is relative to the camera: up is away from it. THE PLAYER is a circle on the plan's grid (WP.MAP.move),
  * drawn as whoever was picked on cast.html ('wetpaint:who', read here, never written; Juniper until someone is).
- * Where furniture hides them, their outline shows through it. Nothing is stored by this page.
+ * Where furniture hides them, their outline shows through it. This file stores nothing (js/heist.js keeps the best time, js/sound.js the mute button).
  *
  *   WP.museum (for tests): { pos, put(x, z, face), turn(yaw, pitch), keys, step(dt), look(view), world, me, renderer, scene, camera, info() }
  */
@@ -70,13 +70,14 @@
   var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob }), peopleReady = false;
 
   // ------------------------------------------------------------------ input
-  var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
-  var CODES = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'run', ShiftRight: 'run', KeyQ: 'ql', KeyE: 'qr' };
+  var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false, act: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
+  var CODES = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'run', ShiftRight: 'run', KeyQ: 'ql', KeyE: 'qr', KeyF: 'act', Space: 'act' }, job = null;
   window.addEventListener('keydown', function (e) {
+    if (job && job.card) return;
     if (e.code === 'KeyM' && !e.repeat) { showMap(!mapOpen); return; }
     if (e.code === 'Escape' && mapOpen) { showMap(false); return; }
     var c = CODES[e.code]; if (!c || mapOpen || e.metaKey || e.ctrlKey || e.altKey) return;
-    keys[c] = true; if (e.code.indexOf('Arrow') === 0) e.preventDefault();
+    if (e.code.indexOf('Arrow') === 0 || e.code === 'Space') e.preventDefault(); if (c === 'act' && e.repeat) return; keys[c] = true;
   });
   window.addEventListener('keyup', function (e) { var c = CODES[e.code]; if (c) keys[c] = false; });
   function letGo() { for (var c in keys) keys[c] = false; stick.on = false; stick.x = stick.z = 0; eye.id = null; rest(); }
@@ -97,7 +98,7 @@
   // on a phone: a thumb-stick wherever a finger lands on the left half, looking round on the right half
   var STICK = 56, eye = { id: null, x: 0, y: 0 };
   canvas.addEventListener('pointerdown', function (e) {
-    if (mapOpen) return;
+    if (mapOpen || (job && job.card)) return;
     if (e.pointerType === 'mouse') { if (e.button === 0) { document.body.classList.remove('touch'); drag = {}; hold(); } return; }
     document.body.classList.add('touch'); e.preventDefault();
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
@@ -152,7 +153,7 @@
   }
 
   // ------------------------------------------------------------------ what the screen says
-  var here = null, shownWork = null, hinted = false;
+  var here = null, shownWork = null, shownOurs = false, hinted = false;
   function roomTag(R) { return !R ? '' : R.no ? L.t('Room {n}', { n: R.no }) : R.out ? L.t('Outside') : L.t('Staff only'); }
   function setRoom(R, force) {
     if (R === here && !force) return; here = R;
@@ -161,9 +162,9 @@
     drawMini(true);
   }
   function setWork(p, force) {
-    if (p === shownWork && !force) return; shownWork = p;
+    var ours = !!(p && job && job.faked(p)); if (p === shownWork && ours === shownOurs && !force) return; shownWork = p; shownOurs = ours;
     var box = $('label'); if (!p) { box.classList.remove('on'); return; }
-    var d = ART.WORKS[p.id]; $('lblTitle').textContent = L.get() === 'es' && d.es ? d.es : d.title; $('lblBy').textContent = d.by + ', ' + (d.yr ? d.yr : L.t('date unknown')); box.classList.add('on');
+    var d = ART.WORKS[p.id]; $('lblTitle').textContent = L.get() === 'es' && d.es ? d.es : d.title; $('lblBy').textContent = ours ? L.t('Yours. Still wet.') : d.by + ', ' + (d.yr ? d.yr : L.t('date unknown')); box.classList.add('on');
   }
   // the work the player is standing at: in front of it, close enough to read its label, and looking roughly its way
   function nearWork() {
@@ -206,6 +207,7 @@
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(P, ox, oy, P.width * s, P.height * s);
     if (here) { g.strokeStyle = PAL.brass; g.lineWidth = 2 * dpr; g.strokeRect(ox + (here.r[0] - MAP.x0) * PLAN_S * s, oy + (here.r[1] - MAP.z0) * PLAN_S * s, (here.r[2] - here.r[0]) * PLAN_S * s, (here.r[3] - here.r[1]) * PLAN_S * s); }
     var px = ox + (pos.x - MAP.x0) * PLAN_S * s, pz = oy + (pos.z - MAP.z0) * PLAN_S * s;
+    if (job) job.marks(g, function (x) { return ox + (x - MAP.x0) * PLAN_S * s; }, function (z) { return oy + (z - MAP.z0) * PLAN_S * s; }, 2.9 * dpr);
     marker(g, px, pz, 3.4 * dpr);
   }
   function drawMap() {
@@ -220,6 +222,7 @@
       if (R.staff || on) { g.strokeStyle = PAL.ink; g.lineWidth = 1.5 * dpr; g.stroke(); }
       g.fillStyle = R.staff && !on ? PAL.ink : PAL.paper; g.font = '700 ' + Math.round(rad * 1.05) + 'px "DM Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tag, m(R.cx), mz(R.cz) + rad * 0.06);
     });
+    if (job) job.marks(g, m, mz, 6 * dpr);
     marker(g, m(pos.x), mz(pos.z), 6 * dpr);                          // you are here
   }
   function staffLetter(R) { var n = 0; for (var i = 0; i < MAP.ROOMS.length; i++) { if (MAP.ROOMS[i].staff) n++; if (MAP.ROOMS[i] === R) return n; } return 0; }
@@ -242,10 +245,10 @@
 
   // ------------------------------------------------------------------ one step of the world
   function step(dt) {
-    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), m = Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q;
+    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card), m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q;
     clock += dt; if (keys.ql || keys.qr) look((keys.qr ? 1 : 0) - (keys.ql ? 1 : 0), 0, 2.1 * dt);
     if (m > 0) { ix /= m; iz /= m; speed = keys.run ? RUN : WALK; }
-    else if (stick.on) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? RUN : WALK * clamp(m / 0.7, 0.35, 1); } }
+    else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? RUN : WALK * clamp(m / 0.7, 0.35, 1); } }
     fx = Math.sin(aimYaw); fz = Math.cos(aimYaw); q = ix; ix = -fz * q - fx * iz; iz = fx * q - fz * iz;                                  // from the screen's directions to the museum's
     var kv = 1 - Math.exp(-dt * 11); vel.x += (ix * speed - vel.x) * kv; vel.z += (iz * speed - vel.z) * kv;
     var bx = pos.x, bz = pos.z; MAP.move(pos, vel.x * dt, vel.z * dt, RADIUS);
@@ -254,14 +257,17 @@
     if (!hinted && moving > 0.6) { hinted = true; document.body.classList.add('moved'); }                 // the how-to line has done its job
     if (speed > 0) { var want = Math.atan2(ix, iz), dy = want - yaw; while (dy > PI) dy -= 2 * PI; while (dy < -PI) dy += 2 * PI; yaw += dy * (1 - Math.exp(-dt * 12)); }
     if (speed > 0 && !held && eye.id === null && clock - lastLook > 0.9) { var off = wrap(yaw - aimYaw); if (Math.abs(off) < 2.3) aimYaw = wrap(aimYaw + off * (1 - Math.exp(-dt * 1.1))); if (clock - lastLook > 2.5) tilt += (0.17 - tilt) * (1 - Math.exp(-dt * 0.6)); }      // drift round behind them
-    if (moving < 0.2) { me.play('idle', 0.25); me.rate = 1; }
+    if (pose && pose.yaw !== null) yaw = wrap(yaw + wrap(pose.yaw - yaw) * (1 - Math.exp(-dt * 12)));
+    if (pose && pose.anim === 'caught') { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1.35 : -1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
+    if (pose) { me.play(pose.anim, 0.2); me.rate = 1; }
+    else if (moving < 0.2) { me.play('idle', 0.25); me.rate = 1; }
     else if (moving < (WALK + RUN) / 2) { me.play('walk', 0.2); me.rate = clamp(moving / me.walkSpeed, 0.6, 2.6); }
     else { me.play('run', 0.2); me.rate = clamp(moving / me.runSpeed, 0.7, 2); }
     me.root.position.set(pos.x, 0, pos.z); me.root.rotation.y = yaw; me.update(dt);
     blob.position.set(pos.x, 0.042, pos.z);
     var by = crowd.step(dt, pos, RADIUS); if (by.x || by.z) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
     var kc = 1 - Math.exp(-dt * 16); cam.x += (pos.x - cam.x) * kc; cam.z += (pos.z - cam.z) * kc;
-    setRoom(MAP.at(pos.x, pos.z)); setWork(nearWork()); drawMini(false);
+    setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(nearWork()); drawMini(false);
   }
 
   var last = performance.now(), raf = 0, frames = 0;
@@ -278,12 +284,19 @@
     if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); }
   });
   window.addEventListener('resize', resize);
+  function put(x, z, face) { pos.x = cam.x = x; pos.z = cam.z = z; vel.x = vel.z = 0; moving = 0; if (face !== undefined) { yaw = aimYaw = face; tilt = 0.17; } step(0); aim(); }
   resize(); setRoom(MAP.at(pos.x, pos.z), true); step(0); aim();
   world.ready(['hall', 'grand', 'shop', 'cloak', 'cafe']).forEach(function (t) { if (renderer.initTexture) renderer.initTexture(t); });       // the rooms next to the start are painted before the first frame, so turning round never waits
   renderer.render(scene, camera);
   raf = requestAnimationFrame(tick);
 
-  WP.museum = { pos: pos, keys: keys, stick: stick, put: function (x, z, face) { pos.x = cam.x = x; pos.z = cam.z = z; vel.x = vel.z = 0; if (face !== undefined) yaw = aimYaw = face; step(0); aim(); }, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
+  // ------------------------------------------------------------------ the job
+  job = WP.heist({ world: world, crowd: crowd, me: me, who: who, pos: pos, vel: vel, radius: RADIUS, keys: keys, scene: scene, camera: camera, view: view, put: put,
+    speed: function () { return moving; }, room: function () { return here; }, closeMap: function () { wasHeld = false; if (mapOpen) showMap(false); },
+    stop: function () { letGo(); if (held && document.exitPointerLock) document.exitPointerLock(); }, go: function () { letGo(); if (!document.body.classList.contains('touch')) hold(); } });
+  job.list();
+
+  WP.museum = { pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
     look: function (v) { free = v || null; aim(); renderer.render(scene, camera); }, render: function () { aim(); renderer.render(scene, camera); },
     facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, crowd: crowd, me: me, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,
     info: function () { return { room: here && here.id, work: shownWork && shownWork.id, moving: moving, anim: me.anim, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, stats: world.stats, shown: Object.keys(world.shown).filter(function (k) { return world.shown[k]; }) }; } };

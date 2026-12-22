@@ -24,6 +24,8 @@
  *   c.step(dt, player, radius)    move on; returns how far the player is pushed: { x, z }
  *   c.draw(dt, camera)            after world.see(): show, pose and light those in view
  *   c.people                      [{ id, guard, x, z, yaw, state, place, ... }]
+ *   c.take(p), c.back(p)          js/heist.js takes a guard off the timetable to look, chase and search, and gives them back afterwards
+ *   c.gawp({ x, z } or null)      something is going on there: whoever stands nearby turns to look
  */
 (function () {
   'use strict';
@@ -154,22 +156,34 @@
       var len = 0; pts.forEach(function (q, n) { if (n) { var u = q[0] - pts[n - 1][0], w = q[1] - pts[n - 1][1]; len += Math.sqrt(u * u + w * w); } q[2] = len; });
       return { pts: pts, len: len };
     }
-    return { places: places, posts: posts, way: way, warm: warm, field: field, near: near, maps: maps, cost: COST };
+    // spots shut in behind a counter or a rope: nobody goes there
+    var front = places.filter(function (p) { return p.room === 'hall'; })[0]; places.forEach(function (p) { p.shut = field('visitor', front)[p.c] === 65535; });
+    // the nearest cell someone of that kind can walk to (some floor is shut in between furniture)
+    function on(kind, x, z) {
+      var cost = COST[kind], c = cell(x, z), i, j, n, d, best = -1, bd = 1e9, all = field(kind, kind === 'guard' ? posts[0] : front); if (cost[c] && all[c] < 65535) return c;
+      for (j = -6; j <= 6; j++) for (i = -6; i <= 6; i++) { n = c + j * W + i; d = i * i + j * j; if (n >= 0 && n < N && cost[n] && all[n] < 65535 && d < bd) { bd = d; best = n; } } return best < 0 ? c : best;
+    }
+    // can they walk straight there?
+    function straight(kind, x, z, tx, tz) { var cost = COST[kind], dx = tx - x, dz = tz - z, m = Math.ceil(Math.max(Math.abs(dx), Math.abs(dz)) / (CELL * 0.5)), q; for (q = 1; q < m; q++) if (!cost[cell(x + dx * q / m, z + dz * q / m)]) return false; return true; }
+    // a way to any spot at all: its map is thrown away after the next few
+    var odd = []; function route(kind, x, z, tx, tz) { var c = on(kind, tx, tz), p = { n: '@' + c, c: c }, w = way(kind, on(kind, x, z), p), key = kind + p.n; if (odd.indexOf(key) < 0) { odd.push(key); if (odd.length > 6) delete maps[odd.shift()]; } return w; }
+    return { places: places, posts: posts, way: way, warm: warm, on: on, straight: straight, route: route, field: field, near: near, maps: maps, cost: COST };
   }
 
   // ==================================================================== a crowd
   WP.crowd = function (scene, world, o) {
-    var T = THREE, MAP = WP.MAP, Fig = WP.Figure, floor = Floor(world), roll = dice(o.seed | 0), people = [], queue = [], time = o.time || 0, RAD = 0.36, SIT = 0.75, TURN = 0.35;      // TURN: seconds to turn round before setting off
+    var T = THREE, MAP = WP.MAP, Fig = WP.Figure, floor = Floor(world), roll = dice(o.seed | 0), guardRoll = dice((o.seed | 0) ^ 0x5bd1e995), people = [], queue = [], time = o.time || 0, RAD = 0.36, SIT = 0.75, TURN = 0.35;      // TURN: seconds to turn round before setting off
     var types = WP.CAST.filter(function (c) { return !/^(hobbs|vale)$/.test(c.id); }).map(function (c) { return c.id; });
 
     // ------------------------------------------------------------------ the timetable
     var taken = { visitor: [], guard: [] };            // how many people hold each place, or one that clashes with it
     function hold(p, place, by) { var t = taken[p.kind]; t[place.n] = (t[place.n] || 0) + by; place.clash.forEach(function (n) { t[n] = (t[n] || 0) + by; }); }
-    function stay(p, place) { return p.guard ? 5 + roll() * 9 : place.kind === 'sit' ? 16 + roll() * 26 : place.kind === 'wait' ? 6 + roll() * 12 : 8 + roll() * 20; }
+    function die(p) { return p.guard ? guardRoll() : roll(); }       // the guards have dice of their own: whatever they get up to, the visitors' timetable stays as it is
+    function stay(p, place) { return p.guard ? 5 + guardRoll() * 9 : place.kind === 'sit' ? 16 + roll() * 26 : place.kind === 'wait' ? 6 + roll() * 12 : 8 + roll() * 20; }
     function choose(p) {
       var list = p.guard ? floor.posts : floor.places, t = taken[p.kind], w = [], sum = 0, i, q, d, k, dx, dz, r;
       for (i = 0; i < list.length; i++) {
-        q = list[i]; w[i] = 0; if (t[i] || q === p.place || p.lately.indexOf(q.n) >= 0) continue;
+        q = list[i]; w[i] = 0; if (t[i] || q.shut || q === p.place || p.lately.indexOf(q.n) >= 0) continue;
         dx = q.x - p.place.x; dz = q.z - p.place.z; d = dx * dx + dz * dz;
         // mostly somewhere near, now and then right across the museum. (Only + - * /: exp and the like differ between browsers.)
         k = p.guard ? 1 / (1 + (d - 80) * (d - 80) / 9000) : 1 / (1 + d / 60) + 0.05;
@@ -177,7 +191,7 @@
         w[i] = k; sum += k;
       }
       if (!sum) return p.place;
-      r = roll() * sum; for (i = 0; i < list.length; i++) if (w[i] && (r -= w[i]) <= 0) return list[i];
+      r = die(p) * sum; for (i = 0; i < list.length; i++) if (w[i] && (r -= w[i]) <= 0) return list[i];
       return p.place;
     }
     function until(p) { return p.legs[p.legs.length - 1].t2; }
@@ -190,12 +204,20 @@
     // plan(t): everyone's timetable, in the order things happen, up to t. Late arrivals to a game replay it from the start.
     function plan(t, most) { var n = 0, p; while (people.length && until(p = soonest()) <= t) { next(p); if (most && ++n >= most) return false; } return true; }
 
+    // take(p): off the timetable. From now on whoever called moves them (p.x, z, yaw, go and p.ctl.anim), until give back(p): on
+    // with the round from wherever they are
+    function take(p) { if (p.ctl) return p.ctl; hold(p, p.place, -1); p.legs = [{ t0: time, t1: time, t2: Infinity, path: null, len: 0, place: p.place, k: 0 }]; p.leg = p.legs[0]; p.k = 0; p.ox = p.oz = 0; return p.ctl = { anim: null }; }
+    function back(p) {
+      if (!p.ctl) return; var c = floor.on(p.kind, p.x, p.z), to, w; p.ctl = null; p.place = { n: -1, c: c, x: p.x, z: p.z, clash: [], room: '' }; to = choose(p); if (to.n < 0) to = (p.guard ? floor.posts : floor.places)[0];
+      w = floor.way(p.kind, c, to); hold(p, to, 1); p.place = to; if (w && w.pts.length < 2) w = null; var t1 = time + (w ? TURN + w.len / WP.PACE : 0); p.legs = [{ t0: time, t1: t1, t2: t1 + stay(p, to), path: w && w.pts, len: w ? w.len : 0, place: to, k: 0 }];
+    }
+
     (function cast() {
       var i, id, guard, kind, list, q, bag = [], p; for (i = 0; i < o.visitors + o.guards; i++) {
         guard = i >= o.visitors; kind = guard ? 'guard' : 'visitor'; if (!guard) { if (!bag.length) bag = types.slice(); id = bag.splice(Math.floor(roll() * bag.length), 1)[0]; } else id = (i - o.visitors) % 2 ? 'hobbs' : 'vale';
-        p = { n: i, id: id, guard: guard, kind: kind, lately: [], place: null, seed: roll(), x: 0, z: 0, yaw: 0, ox: 0, oz: 0, vx: 0, vz: 0, go: 0, state: 'idle', up: 0, fig: null, shown: false, clock: 0 };
-        list = guard ? floor.posts : floor.places; do { q = list[Math.floor(roll() * list.length)]; } while (taken[kind][q.n]); p.place = q; hold(p, q, 1);
-        p.legs = [{ t0: 0, t1: 0, t2: roll() * 14, path: null, len: 0, place: q, k: 0 }]; people.push(p);
+        p = { n: i, id: id, guard: guard, kind: kind, lately: [], place: null, seed: guard ? guardRoll() : roll(), x: 0, z: 0, yaw: 0, ox: 0, oz: 0, vx: 0, vz: 0, go: 0, state: 'idle', up: 0, fig: null, shown: false, clock: 0 };
+        list = guard ? floor.posts : floor.places; do { q = list[Math.floor(die(p) * list.length)]; } while (taken[kind][q.n] || q.shut); p.place = q; hold(p, q, 1);
+        p.legs = [{ t0: 0, t1: 0, t2: die(p) * 14, path: null, len: 0, place: q, k: 0 }]; people.push(p);
       }
     })();
 
@@ -210,18 +232,20 @@
         a = P[g.k]; b = P[g.k + 1]; k = (d - a[2]) / Math.max(1e-6, b[2] - a[2]); at.x = a[0] + (b[0] - a[0]) * k; at.z = a[1] + (b[1] - a[1]) * k; k = Math.max(1e-6, b[2] - a[2]); at.dx = (b[0] - a[0]) / k; at.dz = (b[1] - a[1]) / k; at.a = Math.atan2(at.dx, at.dz); at.left = g.len - d;
       } else {
         at.x = q.x; at.z = q.z; at.dx = at.dz = 0; at.a = q.a; at.left = 0;
+        if (p.guard) at.a += 0.6 * Math.sin((t - g.t1) * 0.8);          // a guard at a post looks from side to side
         if (q.kind === 'sit') { k = Math.min(1, (t - g.t1 - 0.35) / SIT, (g.t2 - t - 0.1) / SIT); k = clamp(k, 0, 1); at.sit = k = k * k * (3 - 2 * k); at.x += (q.sx - q.x) * k; at.z += (q.sz - q.z) * k; }
       }
       return at;
     }
 
     // ------------------------------------------------------------------ the last step: what this browser makes of it
-    var push = { x: 0, z: 0 }, box = { x: 0, z: 0 }, LANE = 0.2;
+    var gawp = null, push = { x: 0, z: 0 }, box = { x: 0, z: 0 }, LANE = 0.2;
     function step(dt, me, radius) {
       time += dt; plan(time); if (dt > 0) { plan(time + 5, 1); floor.warm(0.6); }
       var i, j, p, q, w, x, z, dx, dz, d, r, k, s, live, wx, wz, seat; push.x = push.z = 0;
       for (i = 0; i < people.length; i++) {
-        p = people[i]; w = where(p, time); p.tx = w.x; p.tz = w.z; p.sit = w.sit; p.walk = w.walk; p.want = w.a; p.lx = p.lz = 0;
+        p = people[i]; if (p.ctl) { p.tx = p.x; p.tz = p.z; p.sit = p.lx = p.lz = p.dx = p.dz = 0; p.walk = p.seated = false; p.live = true; continue; }
+        w = where(p, time); p.tx = w.x; p.tz = w.z; p.sit = w.sit; p.walk = w.walk; p.want = w.a; p.lx = p.lz = 0;
         if (w.walk) { k = Math.min(1, w.left / 0.8, Math.max(0, p.leg.len - w.left) / 0.8); p.lx = -w.dz * LANE * k; p.lz = w.dx * LANE * k; p.dx = w.dx; p.dz = w.dz; } else p.dx = p.dz = 0;      // keep right
         dx = p.x - me.x; dz = p.z - me.z; live = p.live = p.shown || dx * dx + dz * dz < 200;
         if (!live) { p.ox = p.oz = 0; p.vx = (p.tx - p.x) / Math.max(dt, 1e-3); p.vz = (p.tz - p.z) / Math.max(dt, 1e-3); p.x = p.tx; p.z = p.tz; p.yaw = p.want; p.go = w.walk ? WP.PACE : 0; }
@@ -240,11 +264,11 @@
         }
         dx = p.x - me.x; dz = p.z - me.z; d = Math.sqrt(dx * dx + dz * dz) || 0.01; r = RAD + radius;
         if (d < r) {                                   // the player: whoever is walking or standing gives way a little, whoever sits does not
-          s = p.sit > 0.1 ? 0 : p.walk ? 0.6 : 0.3; k = r - d; push.x -= dx / d * k * (1 - s); push.z -= dz / d * k * (1 - s); p.ox += dx / d * k * s; p.oz += dz / d * k * s;
+          s = p.sit > 0.1 || p.ctl ? 0 : p.walk ? 0.6 : 0.3; k = r - d; push.x -= dx / d * k * (1 - s); push.z -= dz / d * k * (1 - s); p.ox += dx / d * k * s; p.oz += dz / d * k * s;
         } else if (p.walk) dodge(p, me, dt);
       }
       for (i = 0; i < people.length; i++) {
-        p = people[i]; if (!p.live) continue;
+        p = people[i]; if (!p.live || p.ctl) continue;
         k = Math.exp(-dt * (p.walk ? 0.9 : 1.6)); p.ox *= k; p.oz *= k; d = Math.sqrt(p.ox * p.ox + p.oz * p.oz); if (d > 0.9) { p.ox *= 0.9 / d; p.oz *= 0.9 / d; }
         // aside from the timetable's spot only as far as the floor allows; then ease over to it
         x = p.x; z = p.z; seat = p.sit > 0 || p.seated; box.x = p.tx; box.z = p.tz; if (seat) { box.x += p.ox; box.z += p.oz; } else { MAP.move(box, p.lx + p.ox, p.lz + p.oz, RAD); p.ox = box.x - p.tx - p.lx; p.oz = box.z - p.tz - p.lz; }
@@ -252,11 +276,11 @@
         if (seat || d > 0.9 * k) { p.x += wx; p.z += wz; p.seated = p.sit > 0 || (seat && MAP.blocked(p.x, p.z)); }                  // on and off a bench, which is blocked floor (or left a long way behind)
         else { box.x = x; box.z = z; MAP.move(box, wx, wz, RAD); p.x = box.x; p.z = box.z; }
         k = 1 - Math.exp(-dt * 9); p.vx += ((p.x - x) / dt - p.vx) * k; p.vz += ((p.z - z) / dt - p.vz) * k; p.go = Math.sqrt(p.vx * p.vx + p.vz * p.vz);
-        s = p.walk && p.go > 0.35 ? Math.atan2(p.vx, p.vz) : p.want; p.yaw = wrap(p.yaw + clamp(wrap(s - p.yaw) * (1 - Math.exp(-dt * (p.walk ? 9 : 5))), -7 * dt, 7 * dt));
+        s = p.walk && p.go > 0.35 ? Math.atan2(p.vx, p.vz) : gawp && !p.walk && !p.guard && p.sit < 0.1 && (gawp.x - p.x) * (gawp.x - p.x) + (gawp.z - p.z) * (gawp.z - p.z) < 20 ? Math.atan2(gawp.x - p.x, gawp.z - p.z) : p.want; p.yaw = wrap(p.yaw + clamp(wrap(s - p.yaw) * (1 - Math.exp(-dt * (p.walk ? 9 : 5))), -7 * dt, 7 * dt));
       }
       return push;
     }
-    function give(p) { return p.sit > 0.1 ? 0 : p.walk ? 1 : 0.25; }
+    function give(p) { return p.sit > 0.1 || p.ctl ? 0 : p.walk ? 1 : 0.25; }
     // someone ahead, a second or so away and in the way: start drifting to the side they are not on
     function dodge(p, q, dt) {
       var dx = q.x - p.x, dz = q.z - p.z, on = dx * p.dx + dz * p.dz, side = dx * -p.dz + dz * p.dx, gap = 2 * RAD + 0.12, s;      // side: how far to the right of our line they are
@@ -279,9 +303,9 @@
       R = MAP.at(x, z); return !!R && !!world.shown[R.id];
     }
     function act(p, f) {
-      var st = p.sit > 0.45 ? 'sit' : p.go > 0.28 ? 'walk' : p.walk || p.sit > 0 ? 'idle' : null, k = p.leg.place.kind, since = time - p.leg.t1;
+      var st = p.ctl && p.ctl.anim ? p.ctl.anim : p.ctl && p.go > 2.2 ? 'run' : p.sit > 0.45 ? 'sit' : p.go > 0.28 ? 'walk' : p.walk || p.sit > 0 ? 'idle' : null, k = p.leg.place.kind, since = time - p.leg.t1;
       if (!st) st = (k === 'art' || k === 'look') && since > 0.5 && (time + p.seed * 40) % 17 < 12 ? 'admire' : 'idle';
-      p.state = st; f.play(st, st === 'sit' ? 0.45 : st === 'walk' ? 0.22 : 0.4); f.rate = st === 'walk' ? clamp(p.go / f.walkSpeed, 0.5, 2.6) : 1;
+      p.state = st; f.play(st, st === 'sit' ? 0.45 : st === 'walk' ? 0.22 : 0.4); f.rate = st === 'walk' ? clamp(p.go / f.walkSpeed, 0.5, 2.6) : st === 'run' ? clamp(p.go / f.runSpeed, 0.7, 2) : 1;
     }
     function draw(dt, camera, everyone) {
       var i, p, f, d, k, far, see, n = 0, c = camera.position, near, y, s, gap; tick++; stats.shown = stats.far = stats.posed = 0;
@@ -312,6 +336,6 @@
       p.soft[0].opacity = p.soft[1].opacity = a; f.root.visible = a > 0.03;
     }
     plan(time); people.forEach(function (p) { where(p, time); }); step(0, { x: -99, z: -99 }, 0);
-    return { people: people, step: step, draw: draw, ready: ready, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; } };
+    return { people: people, step: step, draw: draw, ready: ready, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; } };
   };
 })();
