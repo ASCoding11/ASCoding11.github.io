@@ -52,7 +52,8 @@ not been measured: do that before raising any cap.
 - Units spawn on a road, 90 to 160 m away, out of view and with no line of sight. They drive through `veh.ctrl`
   only: perceive, pick a role (chase, flank, block), path on the road graph, steer. No rubber-banding.
 - Tune to the measured escape rate from `tests/heat-check.js` (10 seeded bot runs a level): about 40 to 80% at
-  level 1 and 20 to 60% at level 2. The first milestone measured 40% and 40%.
+  level 1 and 20 to 60% at level 2. The first milestone measured 40% and 40%. That driver has the streets to itself:
+  `tests/esc.js` measures the same with traffic, on foot and in the first two jobs. Use 40 goes or more; 20 is mostly luck.
 
 ## Missions (mission.js, js/missions/)
 
