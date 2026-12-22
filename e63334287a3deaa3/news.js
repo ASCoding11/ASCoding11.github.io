@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.147', title: 'Flood Crew: all 19 places look real now', kind: 'feature',
+     cover: 'Every flood looks real', tags: ['Flood Crew'], items: [
+      'Pell Street is a real row of shops: loaves in the bakery, crates of fruit at the greengrocer, tins in the hardware shop, all mirrored in the flood.',
+      'Brick, slate, stone, timber and snow have real texture up close, and you can see into the rooms behind the windows.',
+      'All nine tools are rebuilt, held in proper work gloves.',
+      'Night Shift gets lit shop fronts, a bike workshop under the railway, a tiled station and big blue pumps.']},
     {date: '2026-12-22', version: '2.146', title: 'Backrooms Escape: the thing in Level 0 is worse up close', kind: 'feature',
      cover: 'A far scarier monster', tags: ['Backrooms Escape'], items: [
       'The monster is rebuilt from the bones out: a starved black body with ribs and a spine you can count, long grasping hands and a jaw that tears open.',

@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Flood Crew: all 19 places look real now": "Flood Crew: los 19 lugares ahora parecen reales",
+    "Every flood looks real": "Cada inundación parece real",
+    "Pell Street is a real row of shops: loaves in the bakery, crates of fruit at the greengrocer, tins in the hardware shop, all mirrored in the flood.": "Pell Street ahora es una calle con tiendas de verdad: panes en la panadería, cajas de fruta en la frutería y latas en la ferretería, todo reflejado en el agua.",
+    "Brick, slate, stone, timber and snow have real texture up close, and you can see into the rooms behind the windows.": "El ladrillo, la pizarra, la piedra, la madera y la nieve tienen textura real de cerca, y se ve el interior de los cuartos detrás de las ventanas.",
+    "All nine tools are rebuilt, held in proper work gloves.": "Las nueve herramientas están rehechas, y las sostienes con guantes de trabajo de verdad.",
+    "Night Shift gets lit shop fronts, a bike workshop under the railway, a tiled station and big blue pumps.": "Turno noche estrena vitrinas iluminadas, un taller de bicicletas bajo las vías, una estación con azulejos y grandes bombas azules.",
+    "Flood Crew": "Flood Crew",
     "Backrooms Escape: the thing in Level 0 is worse up close": "Backrooms Escape: la cosa del Nivel 0 es peor de cerca",
     "A far scarier monster": "Un monstruo mucho más aterrador",
     "The monster is rebuilt from the bones out: a starved black body with ribs and a spine you can count, long grasping hands and a jaw that tears open.": "El monstruo está rehecho desde los huesos: un cuerpo negro y hambriento con costillas y columna que puedes contar, manos largas y una mandíbula que se desgarra al abrirse.",
