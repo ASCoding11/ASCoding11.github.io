@@ -14,14 +14,14 @@
     'Play': 'Jugar',
 
     // top bar and buttons
-    'Back to the Back Room': 'Volver al Back Room', 'Sound on or off': 'Sonido sí o no', 'Settings': 'Ajustes', 'Shop': 'Tienda',
+    'Back to the Back Room': 'Volver al Back Room', 'Sound on or off': 'Sonido sí o no', 'Sound on or off (M)': 'Sonido sí o no (M)', 'On': 'Sí', 'Off': 'No', 'Settings': 'Ajustes', 'Shop': 'Tienda',
     'Get cash': 'Conseguir dinero', '2x boost': 'Impulso 2x', 'Close': 'Cerrar', 'Done': 'Listo',
 
     // the goal pill and the tutorial
     'Bring the logs to the sawmill': 'Lleva los troncos al aserradero', 'Pick up the planks': 'Recoge los tablones',
     'Sell the planks at the market': 'Vende los tablones en el mercado', 'Collect your money': 'Recoge tu dinero',
     'Stand on a yellow pad to build': 'Párate en una placa amarilla para construir',
-    'Next: {n}': 'Siguiente: {n}', 'Ready! Stand on its pad': '¡Listo! Párate en su placa', '{m} to go': 'Faltan {m}',
+    'Next: {n}': 'Siguiente: {n}', 'Ready! Stand on its pad': '¡Listo! Párate en su placa', 'Step off, then back on': 'Sal de la placa y vuelve a pisarla', '{m} to go': 'Faltan {m}',
     'Keep the camp growing': 'Sigue haciendo crecer el campamento',
 
     // labels over the camp

@@ -198,7 +198,9 @@
     function tr(en) { try { return window.BackRoomLang ? BackRoomLang.t(en) : en; } catch (e) { return en; } }
     function wordTex(txt) {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; var x = cv.getContext('2d');
-      x.font = '700 64px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+      x.font = '700 64px Fredoka, Nunito, sans-serif';
+      var fit = Math.min(1, 490 / Math.max(1, x.measureText(txt).width)); if (fit < 1) x.font = '700 ' + Math.floor(64 * fit) + 'px Fredoka, Nunito, sans-serif';   // a long translation shrinks to fit
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
       x.lineWidth = 10; x.strokeStyle = 'rgba(255,255,255,.85)'; x.strokeText(txt, 256, 50); x.fillStyle = 'rgba(31,42,68,.78)'; x.fillText(txt, 256, 50);   // ink on a white edge: reads on the plaza and on the grass
       var t = new THREE.CanvasTexture(cv); if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding; return t;
     }
@@ -756,7 +758,7 @@
         pd.g.userData.fill.scale.z = Math.max(0.001, pd.fill); pd.g.userData.fill.visible = pd.fill > 0.002;
         var onIt = s.p.pad === p.id;
         pd.g.userData.dash.material.opacity = onIt ? 1 : 0.8 + 0.2 * Math.sin(t * 4);
-        pd.g.userData.base.material.opacity = onIt ? 0.45 : 0.28;
+        pd.g.userData.base.material.opacity = onIt ? 0.55 : 0.42;
       });
       // areas opening: the shade lifts, and the fences between it and open land drop away
       D.AREAS.forEach(function (a) {

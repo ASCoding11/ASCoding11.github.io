@@ -78,7 +78,7 @@
         stats: { sold: 0, felled: 0, logs: 0, pads: 0, banked: 0, woken: 0, served: 0 },
         tut: 0, lastSeen: 0, redeemed: [], playTime: 0, tips: 0,
         mk: { stock: [], n: 0, line: D.SHOP.start, t: 0, sv: 0 },
-        set: { q: '', sfx: 0.8, mus: 0.45, sci: false }
+        set: { q: '', sfx: 0.8, mus: 0.45, mute: false, sci: false }
       };
       for (var k in D.STATIONS) s.sts[k] = { inq: [], out: [], t: 0 };
       return s;
@@ -111,7 +111,7 @@
       f.seeds = Math.floor(typeof o.seeds === 'number' ? num(o.seeds, 0) : f.legacy);
       if (o.lup && typeof o.lup === 'object') D.LUP.forEach(function (u) { var lv = Math.min(u.max, Math.floor(num(o.lup[u.id], 0))); if (lv > 0) f.lup[u.id] = lv; });
       if (o.stats && typeof o.stats === 'object') for (var j in f.stats) f.stats[j] = num(o.stats[j], 0);
-      if (o.set && typeof o.set === 'object') { f.set.q = /^(low|medium|high)$/.test(o.set.q) ? o.set.q : ''; f.set.sfx = Math.min(1, num(o.set.sfx, 0.8)); f.set.mus = Math.min(1, num(o.set.mus, 0.45)); f.set.sci = !!o.set.sci; }
+      if (o.set && typeof o.set === 'object') { f.set.q = /^(low|medium|high)$/.test(o.set.q) ? o.set.q : ''; f.set.sfx = Math.min(1, num(o.set.sfx, 0.8)); f.set.mus = Math.min(1, num(o.set.mus, 0.45)); f.set.mute = o.set.mute === true; f.set.sci = !!o.set.sci; }
       if (o.boosts && typeof o.boosts === 'object') for (var b in o.boosts) { var x = o.boosts[b]; if (x && num(x.t, 0) > 0 && num(x.mult, 0) > 0) f.boosts[b] = { mult: x.mult, t: x.t }; }
       if (Array.isArray(o.redeemed)) f.redeemed = o.redeemed.filter(function (s) { return typeof s === 'string'; }).slice(-200);
       if (o.pads && typeof o.pads === 'object') D.PADS.forEach(function (p) {

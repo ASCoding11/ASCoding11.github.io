@@ -447,17 +447,20 @@
   }
   var dashTex = null;
   function padMesh(r) {
+    // a yellow pad (the words call them that): a yellow dashed frame on a faint yellow floor; paying in fills it solid
     if (!dashTex) {
       var cv = document.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d');
-      x.strokeStyle = '#ffffff'; x.lineWidth = 10; x.setLineDash([18, 12]); x.lineJoin = 'round';
-      x.strokeRect(8, 8, 112, 112);
+      x.lineJoin = 'round'; x.strokeStyle = 'rgba(122,74,0,.55)'; x.lineWidth = 14; x.strokeRect(9, 9, 110, 110);
+      x.strokeStyle = '#ffd23f'; x.lineWidth = 10; x.setLineDash([18, 12]); x.strokeRect(9, 9, 110, 110);
       dashTex = new THREE.CanvasTexture(cv); dashTex.anisotropy = 4;
+      if ('colorSpace' in dashTex) dashTex.colorSpace = THREE.SRGBColorSpace; else dashTex.encoding = THREE.sRGBEncoding;
     }
     var g = new THREE.Group(), s = r * 2;
-    var base = new THREE.Mesh(new THREE.PlaneGeometry(s, s), basic('#1d3b2a', { transparent: true, opacity: 0.28 })); base.rotation.x = -Math.PI / 2; base.position.y = 0.03; g.add(base);
+    var base = new THREE.Mesh(new THREE.PlaneGeometry(s, s), basic('#ffd23f', { transparent: true, opacity: 0.42, depthWrite: false })); base.rotation.x = -Math.PI / 2; base.position.y = 0.03; g.add(base);
     var fillPivot = new THREE.Group(); fillPivot.position.set(0, 0.035, r * 0.94); g.add(fillPivot);
-    var fill = new THREE.Mesh(new THREE.PlaneGeometry(s * 0.94, s * 0.94), basic('#ffd23f', { transparent: true, opacity: 0.9 })); fill.rotation.x = -Math.PI / 2; fill.position.z = -r * 0.94; fillPivot.add(fill);
-    var dash = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: dashTex, transparent: true })); dash.rotation.x = -Math.PI / 2; dash.position.y = 0.04; g.add(dash);
+    var fill = new THREE.Mesh(new THREE.PlaneGeometry(s * 0.94, s * 0.94), basic('#ffd23f', { transparent: true, opacity: 0.9, depthWrite: false })); fill.rotation.x = -Math.PI / 2; fill.position.z = -r * 0.94; fillPivot.add(fill);
+    var dash = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: dashTex, transparent: true, depthWrite: false })); dash.rotation.x = -Math.PI / 2; dash.position.y = 0.04; g.add(dash);
+    fill.renderOrder = 1; dash.renderOrder = 2;   // drawn in this order, and none hides the next: the frame used to hide the paid-in part
     g.userData = { fill: fillPivot, dash: dash, base: base };
     return g;
   }

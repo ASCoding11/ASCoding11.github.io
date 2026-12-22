@@ -79,6 +79,7 @@
     if (k) { keys[k] = true; e.preventDefault(); }
     if (e.code === 'Escape') { if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) $('legacy').hidden = true; else if (!$('crew').hidden) closeCrew(); }
     if (e.code === 'KeyC' && !e.repeat && $('title').hidden && $('welcome').hidden && $('settings').hidden && $('legacy').hidden && !legacyBusy) { if ($('crew').hidden) openCrew(); else closeCrew(); }
+    if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) setMute(!S().set.mute);
     if ((e.code === 'Enter' || e.code === 'Space') && !$('title').hidden) { e.preventDefault(); startGame(); }
     A.init();
   });
@@ -220,7 +221,7 @@
       if (p && !(far && lb >= 1)) {
         var left = core.padLeft(p.id);
         ico = '⭐'; txt = t('Next: {n}', { n: padName(p) }); bar = Math.min(1, s.cash / Math.max(1, left));
-        sub = s.cash >= left ? t('Ready! Stand on its pad') : t('{m} to go', { m: money(left - s.cash) });
+        sub = s.cash >= left ? t(s.p.padLock === p.id ? 'Step off, then back on' : 'Ready! Stand on its pad') : t('{m} to go', { m: money(left - s.cash) });
       } else if (lb > 0) { ico = '💜'; txt = t('Start a new camp'); sub = t('+{p}% sales, for good', { p: pct(lb) }); }
       else { ico = '🌳'; txt = t('Keep the camp growing'); sub = t('Legacy at {m} earned this run', { m: money(D.LEGACY.unit) }); bar = Math.min(1, s.run / D.LEGACY.unit); }
     }
@@ -314,8 +315,8 @@
       // near pads (and the next goal) show their name and price; further ones just a price chip; far ones nothing
       var d = Math.hypot(p.x - s.p.x, p.z - s.p.z), arrow = p.id === arrowPad, goal = p.id === gid || arrow;
       if (!goal && d > PAD_NEAR) { hideLabel('pad-' + p.id); return; }
-      var left = core.padLeft(p.id), can = s.cash >= left;
-      label('pad-' + p.id, 'plab' + (can ? ' can' : ''), (arrow ? '<span class="beacon"><i></i></span>' : '') + '<span class="nm">' + esc(padTitle(p)) + '</span><span class="pr"><span class="coinI">$</span>' + esc(money(left)) + '</span>', p.x, 0.3, p.z - 0.6, arrow && d > 4 ? 1.3 : goal ? 3 : 10 + d);
+      var left = core.padLeft(p.id), can = s.cash >= left, again = can && s.p.padLock === p.id;   // just bought a level here: say how to buy the next
+      label('pad-' + p.id, 'plab' + (can ? ' can' : ''), (arrow ? '<span class="beacon"><i></i></span>' : '') + '<span class="nm">' + esc(again ? t('Step off, then back on') : padTitle(p)) + '</span><span class="pr"><span class="coinI">$</span>' + esc(money(left)) + '</span>', p.x, 0.3, p.z - 0.6, arrow && d > 4 ? 1.3 : goal ? 3 : 10 + d);
     });
     // the ground spots say what they are while you learn the loop, and later only when you're next to them
     var learn = s.tut < TUT.length;
@@ -501,7 +502,7 @@
   function quickBuy(id, short) {
     if (!window.TycoonShop || !TycoonShop.quickBuy) return false;
     var lv = core.padLv(id), p = core.PAD[id];
-    return TycoonShop.quickBuy(short, padTitle(p), function () {
+    return TycoonShop.quickBuy(function () { return core.padLeft(id) - S().cash; }, padTitle(p), function () {
       if (core.padLv(id) !== lv || !core.padVisible(p)) return;
       if (core.buyPad(id)) { if (S().p.pad === id) { S().p.padLock = id; S().p.padT = 0; } crewKey = ''; save(); }
     });
@@ -597,7 +598,7 @@
         if (e.by < 0) { buzz(15); var ft = D.TREES[e.tree]; float(t('TIMBER!'), ft.x, W.treeTop(e.tree) * 0.8, ft.z, 'timber'); }
         break;
       case 'full': A.full(); fullFlash = 1.2; break;
-      case 'boost': toast(esc(t('2x sales boost on!')), true); shopKey = ''; break;
+      case 'boost': if (e.id !== 'paid2x' && e.id !== 'ad') toast(esc(t('2x sales boost on!')), true); shopKey = ''; break;   // the shop and the ads say it themselves
       case 'slack':
         var sh = core.H[e.h]; if (!sh) break;
         var near = Math.hypot(sh.x - S().p.x, sh.z - S().p.z) < 12;
@@ -745,6 +746,7 @@
     [].forEach.call($('sQ').children, function (b) { b.classList.toggle('on', b.dataset.q === s.q); });
     [].forEach.call($('sNum').children, function (b) { b.classList.toggle('on', (b.dataset.n === '1') === !!s.sci); });
     $('sSfx').value = s.sfx; $('sMus').value = s.mus;
+    [].forEach.call($('sSnd').children, function (b) { b.classList.toggle('on', (b.dataset.s === '0') === !!s.mute); });
     $('sLegacy').textContent = S().legacy ? t('Legacy: {n} points, income +{p}%', { n: S().legacy, p: Math.round(S().legacy * D.LEGACY.per * 100) }) : '';
   }
   function closeSettings() { $('settings').hidden = true; $('sText').hidden = true; $('sImpRow').hidden = true; save(); }
@@ -752,6 +754,10 @@
   $('sClose').addEventListener('click', closeSettings);
   $('sQ').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.q = b.dataset.q; applyQuality(); syncSettings(); });
   $('sNum').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.sci = b.dataset.n === '1'; T.sci = S().set.sci; cashKey = ''; goalKey = ''; labelKeys = {}; syncSettings(); });
+  // one switch for all the sound: the speaker button (computers), M, or Settings (phones)
+  function setMute(m) { S().set.mute = !!m; A.setMute(m); $('bMute').setAttribute('aria-pressed', m ? 'true' : 'false'); syncSettings(); save(); }
+  $('bMute').addEventListener('click', function () { A.init(); setMute(!S().set.mute); });
+  $('sSnd').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setMute(b.dataset.s === '0'); });
   $('sSfx').addEventListener('input', function () { S().set.sfx = +this.value; A.setSfx(S().set.sfx); syncSettings(); });
   $('sMus').addEventListener('input', function () { S().set.mus = +this.value; A.setMusic(S().set.mus); syncSettings(); });
   $('sExport').addEventListener('click', function () {
@@ -762,7 +768,7 @@
   $('sImpGo').addEventListener('click', function () {
     var o = store.importText($('sText').value);
     if (!o) { $('sImpMsg').textContent = t('That save text could not be read.'); return; }
-    core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; cashShown = S().cash; W.resetPeople(); W.snap(); applyQuality(); syncSettings(); save(); closeSettings(); toast(esc(t('Save loaded')));
+    core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; cashShown = S().cash; W.resetPeople(); W.snap(); applyQuality(); setMute(S().set.mute); closeSettings(); toast(esc(t('Save loaded')));
   });
   var resetArmed = false;
   $('sReset').addEventListener('click', function () {
@@ -834,7 +840,7 @@
     dev: DEV ? { info: function () { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; }, lateGame: lateGame, farGame: farGame, openLegacy: openLegacy, banner: banner, showWelcome: showWelcome, slackNow: core.slackNow, step: function (n) { for (var i = 0; i < n; i++) core.step(0.1, null); } } : null
   };
   syncSettings();
-  A.setSfx(S().set.sfx); A.setMusic(S().set.mus);
+  A.setSfx(S().set.sfx); A.setMusic(S().set.mus); setMute(S().set.mute);
   try { document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'heartwood', core: core } })); } catch (e) {}
   // The shop sees the core through a wrapper whose setPerks also updates the lumberjack's axe (Golden Axe).
   if (window.TycoonShop) {
