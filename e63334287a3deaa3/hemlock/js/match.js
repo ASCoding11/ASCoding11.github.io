@@ -152,18 +152,21 @@
 
   // ------------------------------------------------------------------ deaths and the winner
   // how each death reads in the feed: whole sentences, so a translation (js/es.js) can put the words in its own order
-  const HOW = { poison: '{name} ate something poisonous', hunger: '{name} starved', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} drowned',
-    bolt: '{name} was struck by lightning', vent: '{name} was scalded by a vent', fire: '{name} burned in the wildfire', flock: '{name} was picked apart by crows',
-    tree: '{name} was crushed by a falling tree', crate: '{name} was flattened by a supply crate', herd: '{name} was trampled by the herd',
-    whirl: '{name} was pulled under by the whirlpool' };
+  const HOW = { poison: '{name} ate something poisonous', hunger: '{name} ran out of food', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} swam too far',
+    bolt: '{name} was struck by lightning', vent: '{name} stood on a steam vent', fire: '{name} was caught by the wildfire', flock: '{name} was chased down by crows',
+    tree: '{name} was caught by a falling tree', crate: '{name} stood under a supply crate', herd: '{name} was run down by the herd',
+    whirl: '{name} was swept away by the whirlpool' };
   const BY = { knife: 1, sword: 1, axe: 1, spear: 1, bow: 1, fist: 1 };
   const ARENA = { bolt: 1, vent: 1, fire: 1, flock: 1, tree: 1, crate: 1, herd: 1, whirl: 1 };
   M.onDeath = function (c, by, w, kind) {
     M.announceDeath(c.id, by, w, kind);
     if (M.net) M.net.event(['die', c.id, by, w, kind]);
   };
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   M.announceDeath = function (id, by, w, kind) {
     const c = M.byId(id), k = by != null ? M.byId(by) : null;
+    if (!own(HOW, kind)) kind = '';
+    if (!own(BY, w)) w = '';
     if (!c) return;
     if (!c.owned && c.alive) { c.alive = false; c.deadT = 0; c.lieSide = 1; C.setAct(c, 'dead', {}); }
     let text;

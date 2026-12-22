@@ -94,7 +94,7 @@
   H.resetMap = () => { mapStatic = null; };
   function mapKey() {       // the line under the map: what the marks mean and how to close it
     const k = document.getElementById('h-mapk'), part = (cls, text) => { const s = document.createElement('span'), i = document.createElement('i'); i.className = cls; s.appendChild(i); s.appendChild(document.createTextNode(text)); return s; };
-    k.textContent = ''; k.appendChild(part('mk-t', MO.T('Target'))); k.appendChild(part('mk-e', MO.T('Way out'))); k.appendChild(part('mk-y', MO.T('You'))); k.appendChild(part('mk-p', MO.T('Ping')));
+    k.textContent = ''; if (!MO.mp) { k.appendChild(part('mk-t', MO.T('Target'))); k.appendChild(part('mk-e', MO.T('Way out'))); } k.appendChild(part('mk-y', MO.T('You'))); k.appendChild(part('mk-p', MO.T('Ping')));
     const cl = document.createElement('span'); cl.className = 'mk-c'; cl.textContent = MO.T(MO.touch ? 'Tap Map to close' : 'M to close'); k.appendChild(cl);
   }
   H.fuse = (t) => { const f = el['h-fuse']; if (t <= 0) { if (last.fu) { last.fu = ''; f.classList.remove('on'); } return; } const s = t.toFixed(1); if (last.fu !== s) { last.fu = s; f.textContent = s; f.classList.add('on'); } };
@@ -109,7 +109,7 @@
   const HINTS = [      // in order of urgency. on(c): when it may show; did: what the player does that retires it; keys: rows of [[key caps], label]
     { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.' },
     { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
-    { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], 'Rifle butt: silent, and it kills at once from behind']] },
+    { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], MO.mp ? 'Rifle butt: kills at once from behind' : 'Rifle butt: silent, and it kills at once from behind']] },
     { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Hold Aim to look down the sights, then tap Fire' },
     { id: 'stealth', on: (c) => c.seen && !c.fight, did: 'low', keys: () => [[['C'], 'Crouch'], [['Z'], 'Go prone']], text: 'Stay low and out of the light: they take longer to see you.', touch: 'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.' },
     { id: 'nade', on: (c) => c.fightT > 12 && c.nades > 0, did: 'nade', keys: () => [[['G'], 'Throw a grenade at men behind cover']], touch: 'Tap Nade to throw a grenade at men behind cover' },
@@ -118,6 +118,7 @@
     { id: 'map', on: (c) => c.t > 45 && !c.fight, did: 'map', keys: () => [[['M'], 'Map: where to go next']], touch: 'Tap Map to see where to go next' },
     { id: 'swap', on: (c) => c.t > 80 && !c.fight && !!c.other, did: 'swap', keys: () => [[['Q'], 'Switch weapon (or the mouse wheel)']], touch: 'Tap the weapon name at the top right to switch weapons' }
   ];
+  if (MO.mp || window.IV_MP) for (const id of ['stealth', 'map']) HINTS.splice(HINTS.findIndex((h) => h.id === id), 1);      // (Warzone has nobody to sneak past and nowhere to go next)
   const hs = { cur: null, vis: 0, dur: 0, gap: 0, chk: 0, counted: false, doneAt: -1, did: {}, c: { t: 0, fightT: 0, runT: 0 } };
   let hintEl = null;
   function hintReset() { hintEl = hintEl || $('h-hint'); hintEl.classList.remove('on'); hs.cur = null; hs.gap = 2; hs.c.t = 0; hs.c.fightT = 0; hs.c.runT = 0; }
