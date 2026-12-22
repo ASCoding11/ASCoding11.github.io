@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: new sleepers, islands and gear": "Bed Battles: nuevos dormilones, islas y equipo",
+    "Sleepers and islands rebuilt": "Dormilones e islas rehechos",
+    "Every sleeper gets a real face, hair, animal slippers and pajamas in their team's pattern, and armor you can see: a quilted vest, steel or moonstone scales": "Cada dormilón tiene cara, pelo, pantuflas de animalitos y pijama con el dibujo de su equipo, y una armadura que se ve: chaleco acolchado, acero o escamas de piedra lunar",
+    "Swords, picks, axes, bows and pillows are now true 3D models, in your hand and on the hotbar": "Espadas, picos, hachas, arcos y almohadas ahora son modelos 3D de verdad, en tu mano y en la barra",
+    "Fight over new islands: grass, flowers and vines, quilted beds with a teddy on the pillow, and market stalls run by a sleepy sheep": "Pelea en islas nuevas: hierba, flores y enredaderas, camas acolchadas con un osito en la almohada y puestos atendidos por una oveja con sueño",
+    "A new dusk sky with a moving sea of clouds, balloons and faraway windmills, plus real sun shadows on the Pretty setting": "Un nuevo cielo de atardecer con un mar de nubes en movimiento, globos y molinos a lo lejos, y sombras de sol en el ajuste de gráficos más bonito",
+    "Bed Battles": "Bed Battles",
     "Blockstorm: new fighters, new guns and a soaked neon skyline": "Blockstorm: luchadores nuevos, armas nuevas y una ciudad de neón bajo la lluvia",
     "New fighters, guns and city": "Luchadores, armas y ciudad nuevos",
     "Fighters have real faces, hair, jackets, sneakers and knees that bend, and your picture on the menu is now your fighter in 3D": "Los luchadores tienen cara, pelo, chaqueta, zapatillas y rodillas que se doblan, y tu foto del menú ahora es tu luchador en 3D",

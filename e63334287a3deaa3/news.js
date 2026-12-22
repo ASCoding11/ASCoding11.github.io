@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.135', title: 'Bed Battles: new sleepers, islands and gear', kind: 'feature',
+     cover: 'Sleepers and islands rebuilt', tags: ['Bed Battles'], items: [
+      'Every sleeper gets a real face, hair, animal slippers and pajamas in their team\'s pattern, and armor you can see: a quilted vest, steel or moonstone scales',
+      'Swords, picks, axes, bows and pillows are now true 3D models, in your hand and on the hotbar',
+      'Fight over new islands: grass, flowers and vines, quilted beds with a teddy on the pillow, and market stalls run by a sleepy sheep',
+      'A new dusk sky with a moving sea of clouds, balloons and faraway windmills, plus real sun shadows on the Pretty setting']},
     {date: '2026-12-21', version: '2.134', title: 'Blockstorm: new fighters, new guns and a soaked neon skyline', kind: 'feature',
      cover: 'New fighters, guns and city', tags: ['Blockstorm'], items: [
       'Fighters have real faces, hair, jackets, sneakers and knees that bend, and your picture on the menu is now your fighter in 3D',
