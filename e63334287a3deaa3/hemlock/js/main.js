@@ -11,7 +11,7 @@
   const HK = window.HK, T = HK.TUNING, W = HK.World, M = HK.Match, UI = HK.UI, clamp = HK.clamp, damp = HK.damp, lerp = HK.lerp;
   const G = HK.Game = { paused: false, manual: false };
   const STEP = 1 / 60;
-  let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0;
+  let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0, lastSim = 0;
   let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0;
   const keys = {}, edge = {};
   let mouseL = false, mouseR = false;
@@ -71,6 +71,7 @@
     G.applyQuality();
     resize();
     window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', G.hush);
     input();
     UI.init();
     UI.show('menu');
@@ -106,7 +107,7 @@
 
   // ------------------------------------------------------------------ matches
   G.startSolo = function (name) {
-    M.net = null; M.mode = 'solo'; G.paused = false;
+    M.net = null; M.mode = 'solo'; G.paused = false; G.hush();
     const seed = HK.params.has('seed') ? +HK.params.get('seed') : (Math.random() * 1e9) | 0;
     const n = HK.params.has('bots') ? clamp(+HK.params.get('bots'), 0, 11) : 11;
     const r = HK.rng(seed + 1), names = M.BOT_NAMES.slice().sort(() => r() - 0.5);
@@ -137,7 +138,7 @@
   G.again = function () { if (M.mode === 'online' && HK.Net.room) HK.Net.backToLobby(); else G.startSolo(G.lastName); };
   G.toMenu = function () {
     if (HK.Net.room) HK.Net.leave();
-    M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo'; G.paused = false;
+    M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo'; G.paused = false; G.hush();
     HK.Body.clear(scene);
     HK.Fauna.clear(scene);
     HK.Items.clear(); HK.FX.clear(); HK.Arena.clear(); HK.Combat.arrows.length = 0;
@@ -152,11 +153,15 @@
     HK.Net.join(name, code).then(() => { err.textContent = ''; }, e => { err.textContent = e && e.message ? HK.t(e.message) : HK.t('Could not connect.'); });
   };
   G.startOnline = function (bots) { HK.Net.hostStart(bots); };
+  // no sound while a solo match is paused (online it goes on behind the pause screen) or the page is out of sight
+  G.hush = () => HK.Sfx.hold(document.hidden || (G.paused && M.mode !== 'online' && M.phase !== 'menu'));
   G.pause = function (on) {
-    G.paused = on;
+    G.paused = on; G.hush();
     if (on) { document.getElementById('pauseNote').hidden = M.mode !== 'online'; UI.show('pause'); }
     else { UI.show(''); G.relock(); }
   };
+  // the match is over for you while the pause screen is up (net.js): nothing to go back to
+  G.closePause = function () { G.paused = false; G.hush(); endTimer = 0; G.endInfo = null; };
   G.relock = function () {
     if (HK.isTouch || UI.screen || UI.packOpen || M.phase === 'menu') return;
     try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { lookFree = true; }); } catch (e) { lookFree = true; }
@@ -284,6 +289,7 @@
     if (M.stop > 0) { M.stop -= dt; scale = 0.06; }
     const running = M.phase !== 'menu' && !(G.paused && M.mode !== 'online');
     if (running && !G.manual) {
+      lastSim = performance.now();
       acc += dt * scale;
       let n = 0;
       // up to 8 steps a frame, so the game keeps real time down to about 8 frames a second before it slows
@@ -294,9 +300,19 @@
     if (endTimer > 0 && running) { endTimer -= dt; if (endTimer <= 0 && G.endInfo) UI.end(G.endInfo[0](), G.endInfo[1](), G.endInfo[2] && M.phase === 'play'); }
     render(dt, running && !G.manual ? acc / STEP : 1);
   }
+  // Online the match doesn't wait for a page that gets no frames (another tab in front, the window covered): the room's
+  // own timer (net.js) calls this twice a second, or once a second in the background, and it plays the time that has
+  // gone by without drawing it, up to two and a half seconds of it at a go. So you can still be hit, a host's bots still
+  // think, and nobody sees you leave.
+  G.background = function () {
+    const now = performance.now(), gap = now - lastSim;
+    if (G.manual || M.mode !== 'online' || M.phase === 'menu' || gap < 700) return;
+    lastSim = now; acc = 0; last = now;
+    for (let n = Math.min(150, Math.floor(gap / 1000 / STEP)); n > 0 && M.phase !== 'menu'; n--) sim(STEP);
+  };
   function frame(now) {
     requestAnimationFrame(frame);
-    const ms = now - last, dt = Math.min(0.1, ms / 1000 || 0);
+    const ms = now - last, dt = clamp(ms / 1000 || 0, 0, 0.1);
     last = now; frames++;
     if (frames === 2) document.getElementById('loading').hidden = true;
     if (!G.manual && !HK.params.has('test')) G.watchFrames(ms);
