@@ -1,0 +1,23 @@
+{
+  "kind": "feature",
+  "title": "Bed Battles: faster fights, real loot drops",
+  "cover": "Faster, snappier fights",
+  "tags": ["Bed Battles"],
+  "items": [
+    "Copper and silver ingots and moonstones now pop out of the forges and land on the pad, ready to grab.",
+    "New pixel-art ingots and moonstone, in the world and in your HUD.",
+    "Walk, sprint and sneak faster, and build twice as fast when you hold Place.",
+    "Quicker combos: shorter hit cooldown and a snappier sword swing.",
+    "Blocks crack in ten stages as you dig and burst into chunks when they break."
+  ],
+  "es": {
+    "Bed Battles: faster fights, real loot drops": "Bed Battles: peleas más rápidas y botín de verdad",
+    "Faster, snappier fights": "Peleas más rápidas",
+    "Bed Battles": "Bed Battles",
+    "Copper and silver ingots and moonstones now pop out of the forges and land on the pad, ready to grab.": "Los lingotes de cobre y plata y las piedras lunares ahora saltan de las forjas y caen en la plataforma, listos para recoger.",
+    "New pixel-art ingots and moonstone, in the world and in your HUD.": "Nuevos lingotes y piedra lunar en pixel art, en el mundo y en tu pantalla.",
+    "Walk, sprint and sneak faster, and build twice as fast when you hold Place.": "Camina, corre y agáchate más rápido, y construye el doble de rápido al mantener Colocar.",
+    "Quicker combos: shorter hit cooldown and a snappier sword swing.": "Combos más rápidos: menos espera entre golpes y un espadazo más ágil.",
+    "Blocks crack in ten stages as you dig and burst into chunks when they break.": "Los bloques se agrietan en diez etapas al picar y estallan en trozos al romperse."
+  }
+}
