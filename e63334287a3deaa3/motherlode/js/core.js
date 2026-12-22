@@ -80,8 +80,8 @@
   }
 
   // How old a saved object is, read from what is in it: 3 has `pow` or `starEarn`, 2 has `gid`, `fore`, `plan` or a lift or
-  // minecart with its own operator (`boss`), 1 has none of them. Its `v` can't tell: Tycoon.store stamps its own version (1)
-  // on every save and save code it writes, so today's saves say v 1 too. v is believed only when it says a save is newer.
+  // minecart with its own operator (`boss`), 1 has none of them. Its `v` can't tell: until 22 December 2026 Tycoon.store
+  // stamped its own version (1) on every save and save code, so saves with today's fields can say v 1 too. v is believed only when it says a save is newer.
   function ageOf(o) {
     if (o.v >= 3 || o.starEarn != null || (o.pow && typeof o.pow === 'object')) return 3;
     if (o.v >= 2 || typeof o.gid === 'string' || (o.fore && typeof o.fore === 'object') || (o.plan && typeof o.plan === 'object')) return 2;

@@ -211,7 +211,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   delete globalThis.localStorage;
 }
 
-// ---- a save's age, through the real store. Tycoon.store writes v 1 on everything, so v must not decide what is old
+// ---- a save's age, through the real store. Tycoon.store wrote v 1 on everything until 22 December 2026, so v must not decide what is old
 {
   const mem = {}; Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } } });
   const st = T.store('motherlode:v2', 1, (o) => o), open = (o) => MLCore.create(o, { slack: false });
@@ -219,8 +219,10 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   // finished every goal, on the endless "Earn $X" ones: nothing is paid again, however often it loads
   let c = fresh(); managed(c, [30, 20], 20, 20); c.S.goal = D.GOALS.length + 3; c.S.totalEarn = 5e9; c.S.cash = 1000; c.S.stats.taps = 500;
   for (let k = 0; k < 6; k++) { c = k % 2 ? viaCode(c) : reload(c); for (let j = 0; j < 60; j++) c.checkNow(); }
-  ok(JSON.parse(mem['motherlode:v2']).v === 1, 'the store still writes its own version on the save (1)');
-  ok(c.S.goal === D.GOALS.length + 3 && c.S.cash === 1000 && c.goal().endless, 'six reloads and save codes pay a finished player no goal twice');
+  ok(JSON.parse(mem['motherlode:v2']).v === c.save().v && c.save().v > 1, 'the store keeps the game\'s own version on the save');
+  // saves written before 22 December 2026 are today's saves stamped v 1: they aren't paid again either
+  for (let k = 0; k < 3; k++) { st.save(c.save()); const o = JSON.parse(mem['motherlode:v2']); o.v = 1; mem['motherlode:v2'] = JSON.stringify(o); c = open(st.load()); for (let j = 0; j < 60; j++) c.checkNow(); }
+  ok(c.S.goal === D.GOALS.length + 3 && c.S.cash === 1000 && c.goal().endless, 'nine loads and save codes, three of them stamped v 1, pay a finished player no goal twice');
   // a shaft manager but no lift operator or driver: a reload hires nobody
   let m = fresh(); m.S.cash = 1e9; m.hire(0, 'shaft', 0); m.openMine(1); m.S.cash = 1e9; m.hire(1, 'shaft', 0); m = viaCode(reload(m));
   ok([0, 1].every(k => m.S.mines[k].shafts[0].mgr && !m.S.mines[k].lift.boss && !m.S.mines[k].yard.boss), 'a reload or a save code never hires a lift operator or driver for free');
