@@ -38,6 +38,27 @@
   ]
  },
  {
+  "slug": "long-hunt",
+  "folder": "longhunt",
+  "name": "Long Hunt",
+  "cat": "Action",
+  "players": "1",
+  "tag": "A long-range hunting game: read the wind, hold your breath and make the shot.",
+  "about": "Long Hunt is a single-player sniper game about patience. You sit in a hide with a scoped rifle and look out over a valley, a dry plain, a snowy ridge or a marsh. Find the right animal, check the range at the top of the scope, allow for bullet drop and wind, then hold your breath and fire. Animals graze, look up and run when they hear a shot, so every miss makes the next one harder. There are 20 hunts in four places, plus Open Season, a three-minute score run.",
+  "how": [
+   "Pick a hunt and read the briefing: it says which animals to take and which are protected.",
+   "Aim through the scope and put the mark for the animal's range on its heart, just behind the front leg.",
+   "Finish the hunt for one star. Two more come from goals such as never missing or hitting from farther away.",
+   "Spend what you earn on a better barrel, scope, stock, action, magazine or muffler."
+  ],
+  "controls": "Mouse to look, right click for the scope, left click to fire, Shift to hold your breath, the wheel to zoom, E to whistle and R to reload. On-screen touch controls appear on phones.",
+  "tips": [
+   "Whistle at a running herd: many of them stop and look back, which gives you a second chance.",
+   "Lead a moving animal: at 200 metres the bullet takes nearly half a second to arrive.",
+   "The muffler is a good first buy, because fewer animals run from a quieter shot."
+  ]
+ },
+ {
   "slug": "driftfall",
   "folder": "drop-zone",
   "name": "Driftfall",

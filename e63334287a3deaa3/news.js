@@ -117,6 +117,20 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.134', title: 'Blockstorm: new fighters, new guns and a soaked neon skyline', kind: 'feature',
+     cover: 'New fighters, guns and city', tags: ['Blockstorm'], items: [
+      'Fighters have real faces, hair, jackets, sneakers and knees that bend, and your picture on the menu is now your fighter in 3D',
+      'All 11 kinds of gun are rebuilt, from the Pocket Pop to the minigun with spinning barrels, and they shine in the light around you',
+      'Every rooftop is wet: neon, crates and signs reflect in the floor, and rain rings spread in the puddles',
+      'A new storm sky and a lit-up city with traffic far below the glass bridges',
+      'Same maps, same aim, same damage. Slower computers switch to a lighter look by themselves']},
+    {date: '2026-12-21', version: '2.133', title: 'New game: Long Hunt', kind: 'game',
+     games: ['Long Hunt:longhunt'], img: 'm/thumbs/longhunt.jpg', tags: ['Long Hunt', 'Sniper'], items: [
+      'One rifle, 20 hunts and four wild places: find the right animal, read the wind and make the shot.',
+      'Bullets drop and drift on the way, so use the marks in the scope, and hold your breath to steady it.',
+      'Herds run when they hear you, wolves go for the sheep, and a wounded buffalo comes for you.',
+      'Earn stars and money to open new places and fit a better barrel, scope and muffler.',
+      'Open Season gives you three minutes to set a score for the leaderboard.']},
     {date: '2026-12-21', version: '2.132.1', title: 'ascoding11.com opens straight on the home page', kind: 'fix',
      items: [
       'No more showcase page first: ascoding11.com now takes you right to the home page, and old showcase links go there too.']},
