@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tumble Trials: stitched soft toys and floating islands": "Tumble Trials: peluches cosidos e islas flotantes",
+    "Redesigned characters": "Personajes rediseñados",
+    "Every contestant is now a stitched soft toy, and your pattern picks the animal: stripes get tiger ears and a tail, spots a cow, belly a rabbit, zigzag a dragon": "Cada concursante es ahora un peluche cosido, y tu estampado elige el animal: rayas, orejas y cola de tigre; manchas, vaca; barriga, conejo; zigzag, dragón",
+    "All 23 rounds float among islands to match their mood, from windmills and palms to neon towers and giant sweets": "Las 23 rondas flotan entre islas a juego con su ambiente, de molinos y palmeras a torres de neón y dulces gigantes",
+    "Stands of toys cheer you on, with hot-air balloons overhead": "Gradas de peluches te animan, con globos aerostáticos en el cielo",
+    "Puffy arches, starred hammers, caged fans and a proper winners' stage with trophies": "Arcos inflables, martillos con estrellas, ventiladores con rejilla y un podio de verdad con trofeos",
+    "The courses play exactly as before": "Los circuitos se juegan exactamente igual que antes",
+    "Tumble Trials": "Tumble Trials",
     "Fastbreak and Blitzline boards always show their own lettering": "Los letreros de Fastbreak y Blitzline siempre usan sus propias letras",
     "On a slow connection the arena boards and field lettering could come up in a plain font; they now switch to the right one as soon as it loads": "Con una conexión lenta, los letreros del estadio y las letras del campo podían salir con una fuente normal; ahora cambian a la correcta en cuanto se carga",
     "Eleven games have new card pictures, including a dunk for Fastbreak and a catch under the lights for Blitzline": "Once juegos tienen nuevas imágenes en sus tarjetas, como un mate en Fastbreak y una recepción bajo las luces en Blitzline",

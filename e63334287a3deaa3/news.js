@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.130', title: 'Tumble Trials: stitched soft toys and floating islands', kind: 'feature',
+     cover: 'Redesigned characters', tags: ['Tumble Trials'], items: [
+      'Every contestant is now a stitched soft toy, and your pattern picks the animal: stripes get tiger ears and a tail, spots a cow, belly a rabbit, zigzag a dragon',
+      'All 23 rounds float among islands to match their mood, from windmills and palms to neon towers and giant sweets',
+      'Stands of toys cheer you on, with hot-air balloons overhead',
+      'Puffy arches, starred hammers, caged fans and a proper winners\' stage with trophies',
+      'The courses play exactly as before']},
     {date: '2026-12-21', version: '2.129.1', title: 'Fastbreak and Blitzline boards always show their own lettering', kind: 'fix',
      tags: ['Fastbreak', 'Blitzline'], items: [
       'On a slow connection the arena boards and field lettering could come up in a plain font; they now switch to the right one as soon as it loads',
