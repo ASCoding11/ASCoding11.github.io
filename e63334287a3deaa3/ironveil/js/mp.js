@@ -40,7 +40,8 @@
   const MP = MO.mp = { menu: false, state: 'boot' };      // state: boot, join (the form), lobby (in a room), match, over
   const TV = (MO.TUNE = MO.TUNE || {}).versus = {
     perTeam: 4,                 // players a side, at most (the host picks 1 to this in the room: size below)
-    limits: [0, 15, 20, 25, 30],      // kills that win it, by players a side (`limit` is the fallback)
+    limits: [0, 15, 20, 25, 30],      // kills that win it, by the players on the fuller side at the start (goal(); `limit` is the fallback)
+    close: 20,                  // a match to this many or fewer (two a side at most) comes in closer together: the ends are 130 m apart, a long walk to look for one man
     limit: 30,                  // kills that win
     time: 480,                  // seconds a match lasts
     respawn: 5,                 // seconds down before you are back
@@ -75,21 +76,25 @@
   MO.applyDiff = () => { MO.diffK = 1; MO.hurtK = 1; MO.diffTokens = 2; MO.guardT = 0; MO.saveOnce = false; }; MO.applyDiff();
 
   /* where each side comes in: open ground at its end of the map that you can walk to the crossroads from (worked out once) */
-  const SP = [[], []];
+  const SP = [[], []], NEAR = [[], []];      // (NEAR: 65 to 110 m apart, for a small match)
   function findSpawns() {
-    const Ph = MO.phys, mid = [18, -9.5], zone = [[-46, 46, 52, 72], [-46, 46, -72, -52]];
-    for (let t = 0; t < 2; t++) { const z = zone[t];
+    const Ph = MO.phys, mid = [18, -9.5], zone = [[-46, 46, 52, 72], [-46, 46, -72, -52], [-30, 46, 22, 36], [-30, 46, -56, -42]];
+    for (let i = 0; i < 4; i++) { const z = zone[i], to = i < 2 ? SP[i] : NEAR[i - 2];
       for (let x = z[0]; x <= z[1]; x += 4) for (let zz = z[2]; zz <= z[3]; zz += 4) {
         if (!Ph.walkable(x, zz) || Ph.blocked(x, 0, zz, 0.5, 1.8) || Ph.floor(x, 0, zz, 0.2) > 0.3) continue;
         const p = Ph.path(x, zz, mid[0], mid[1]), e = p && p[p.length - 1]; if (!e || Math.hypot(e.x - mid[0], e.z - mid[1]) > 3) continue;
-        SP[t].push({ x: x, z: zz }); } }
+        to.push({ x: x, z: zz }); } }
     if (!SP[0].length) SP[0].push({ x: MO.level.spawn.x, z: MO.level.spawn.z }); if (!SP[1].length) SP[1].push({ x: MO.level.exit.x, z: MO.level.exit.z + 4 });
   }
   /* yours: the place at your end furthest from the nearest of them (of the best three, one at random) */
   function spawnAt(team) {
-    const foes = MO.enemies.list.filter((s) => s.alive && s.net);
+    const foes = MO.enemies.list.filter((s) => s.alive && s.net), small = round && round.lim <= TV.close && NEAR[0].length && NEAR[1].length;
+    const seen = (p) => foes.some((s) => MO.phys.los(p.x, 1.6, p.z, s.x, 1.5, s.z));      // (a small match: the near places first, unless one of them is close to it or looking at it)
+    if (small) { const ok = NEAR[team].filter((p) => foes.every((s) => Math.hypot(s.x - p.x, s.z - p.z) > 40) && !seen(p)); if (ok.length) return place(ok[Math.floor(Math.random() * ok.length)]); }
     const c = SP[team].map((p) => { let d = 60; for (const s of foes) d = Math.min(d, Math.hypot(s.x - p.x, s.z - p.z)); return { p: p, d: d + Math.random() * 6 }; }).sort((a, b) => b.d - a.d);
-    const p = c[Math.floor(Math.random() * Math.min(3, c.length))].p;
+    return place(c[Math.floor(Math.random() * Math.min(3, c.length))].p);
+  }
+  function place(p) {
     return { x: p.x + (Math.random() - 0.5), z: p.z + (Math.random() - 0.5), yaw: Math.atan2(p.x - 18, p.z + 9.5) };
   }
 
@@ -179,6 +184,7 @@
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem('ironveil:mp' + k); localStorage.setItem('ironveil:mp' + k, v); } catch (e) {} return null; };
   const me = MP.me = { name: cleanName(store('name')) || 'Para' + Math.floor(100 + Math.random() * 900), tm: 0, k: 0, d: 0, life: 0 };
   let size = clamp(parseInt(store('size'), 10) || TV.perTeam, 1, TV.perTeam);      // players a side: the host's choice, followed by the rest
+  const goal = (n) => TV.limits[clamp(n, 1, TV.perTeam)] || TV.limit;      // by who is really there, not by the room's size: two friends in a room for eight could never reach 30
   const limit = () => (round && +round.lim) || TV.limits[size] || TV.limit;
   let clockT = 0;      // the real clock, seconds (the game's own runs slow under 20 frames a second; these waits must not)
   let round = null, sc = [0, 0], feed = [], respawnT = 0, protectT = 0, lastBy = null, shotSeen = 0, corpses = [], endSent = false, deadBy = '', deadUid = '', sendT = 0, hudKey = '', boardKey = '', introT = 0;
@@ -462,7 +468,7 @@
       const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
       for (let i = ps.length; i < size; i++) c.appendChild(el('div', 'mp-r open', T('Open'))); }
     const n = [0, 1].map((t) => list.filter((r) => r.tm === t).length), on = going(), over = n[0] > size || n[1] > size;
-    $('mp-size-l').textContent = T('{n} against {n}. First to {k}.', { n: size, k: TV.limits[size] || TV.limit });
+    $('mp-size-l').textContent = T('{n} against {n}. First to {k}.', { n: size, k: on && round ? round.lim : goal(Math.max(n[0], n[1]) - (n[0] && n[1] ? 0 : list.length > 1 ? 1 : 0)) });
     for (let i = 1; i <= TV.perTeam; i++) { const b = $('mp-sz' + i); b.hidden = !isHost || on || Net.pub; b.classList.toggle('sel', i === size); }
     $('mp-start').hidden = on || !isHost || (Net.pub && list.length > 1); $('mp-fight').hidden = !on; $('mp-swap').disabled = n[1 - me.tm] >= size;
     $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T('Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
@@ -473,8 +479,8 @@
   /* the host's Start (a Quick match room's starts by itself). With one side empty and two or more on the other, the newest of them goes over. */
   function start() {
     if (!Net.host() || going()) return; for (const o of others.values()) o.rid = ''; const all = [{ uid: Net.uid, tm: me.tm, j: Net.j }]; for (const [uid, o] of others) if (Net.here(o)) all.push({ uid: uid, tm: o.tm, j: o.j });
-    const by = [0, 1].map((t) => all.filter((r) => r.tm === t)), many = by[0].length ? by[1].length ? null : by[0] : by[1], mv = many && many.length > 1 ? many.sort((a, b) => b.j - a.j)[0].uid : '';
-    Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: TV.limits[size] || TV.limit, mv: mv });
+    const by = [0, 1].map((t) => all.filter((r) => r.tm === t)), many = by[0].length ? by[1].length ? null : by[0] : by[1], mv = many && many.length > 1 ? many.sort((a, b) => b.j - a.j)[0].uid : '', most = Math.max(by[0].length, by[1].length) - (mv ? 1 : 0);
+    Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(most), mv: mv });
   }
   const quick = async () => { await Net.init(); let best = '', bn = -1; const n = await Promise.all([1, 2, 3, 4].map((i) => Net.count('pub-' + i))); n.forEach((c, i) => { if (c < TV.perTeam * 2 && c > bn) { bn = c; best = 'pub-' + (i + 1); } }); if (!best) throw new Error('Every room is full. Try again in a minute.'); await Net.join(best, true); };
   async function join(q) {
@@ -523,7 +529,7 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
 #mp-prac{position:absolute;left:50%;top:calc(var(--gt) + 84px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-hot);white-space:nowrap;display:none}#mp-prac.on{display:block}
 #mp-net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:60;background:var(--solid);border:1px solid var(--line);color:var(--brass-hot);font-family:var(--f-ui);font-size:14px;letter-spacing:.08em;padding:7px 14px;white-space:nowrap;display:none}#mp-net.on{display:block}
 #mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
-body.touch #mp-score{pointer-events:auto}body.touch #mp-score::after{content:"";position:absolute;inset:-10px}
+body.touch:has(#mp-board.on) #touch{opacity:.15}
 @media (max-width:560px){.mp-teams{grid-template-columns:1fr}
 body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
 #mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 134px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}
@@ -553,7 +559,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
       <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div>
       <div class="t-btns"><button class="btn go" id="mp-back">Back to the room</button></div></div></div>`), $('boot'));
     const hud = $('hud'); ['<div id="mp-score" data-no-ad-refresh></div>', '<div id="mp-prac"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
-    const nt = el('div', '', T('Connection lost. Reconnecting...')); nt.id = 'mp-net'; nt.setAttribute('data-noi18n', ''); nt.setAttribute('role', 'status'); app.appendChild(nt); $('mp-score').addEventListener('pointerdown', () => { tapT = performance.now() + 4000; });
+    const nt = el('div', '', T('Connection lost. Reconnecting...')); nt.id = 'mp-net'; nt.setAttribute('data-noi18n', ''); nt.setAttribute('role', 'status'); app.appendChild(nt); addEventListener('pointerdown', (e) => { if (!MO.touch || MP.state !== 'match' || MP.menu) return; const r = $('mp-score').getBoundingClientRect(), p = 10; if (e.clientX < r.left - p || e.clientX > r.right + p || e.clientY < r.top - p || e.clientY > r.bottom + p) return; e.stopPropagation(); tapT = performance.now() < tapT ? 0 : performance.now() + 4000; }, true);      // (the touch layer lies over the score, so the tap is caught before it; a second tap puts the table away)
     $('mp-safe').textContent = T('Protected'); $('mp-name').value = me.name;
     document.querySelector('.mp-quick').hidden = !QUICK_MATCH;
     const m = /^#mo-([a-z0-9]{3,8})$/i.exec(location.hash); if (m) { $('mp-code').value = m[1].toLowerCase(); $('mp-go').textContent = 'Join the room'; document.querySelector('.mp-quick').hidden = true; }      // (a friend sent this link: his room, not a stranger's)
@@ -574,5 +580,5 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests
-  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, enter: enter, TV: TV, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
+  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, at: spawnAt, enter: enter, TV: TV, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
 })();
