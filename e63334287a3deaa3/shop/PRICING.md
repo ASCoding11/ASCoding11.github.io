@@ -126,9 +126,9 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Hunch (`hunch`) | Wordle-style apps | usd | 3 | 0 | 24 | $0.49 | $2.99 |
 | Hunger Trials (`hemlock`) | Fortnite | vbucks | 5 | 0 | 53 | $2.49 | $19.99 |
 | Hype Cycle Exchange (`hype-cycle-exchange`) | class games | usd | 3 | 0 | 26 | $0.49 | $2.99 |
-| Idle Garage Tycoon (`gearhead`) | Roblox tycoons | robux | 4 | 0 | 36 | $0.99 | $9.99 |
-| Idle Mine Tycoon (`motherlode`) | Roblox tycoons | robux | 4 | 0 | 38 | $0.99 | $9.99 |
-| Idle Woodshop Tycoon (`heartwood`) | Roblox tycoons | robux | 4 | 0 | 36 | $0.99 | $11.99 |
+| Idle Garage Tycoon (`gearhead`) | Roblox tycoons | robux | 3 | 0 | 11 | $0.99 | $9.99 |
+| Idle Mine Tycoon (`motherlode`) | Roblox tycoons | robux | 4 | 0 | 11 | $0.99 | $9.99 |
+| Idle Woodshop Tycoon (`heartwood`) | Roblox tycoons | robux | 3 | 0 | 11 | $0.99 | $9.99 |
 | Leaf Sweep (`windrow`) | PowerWash Simulator | usd | 5 | 0 | 46 | $0.49 | $4.99 |
 | Lokop (`lunge-line`) | Brawlhalla | mammoth | 5 | 0 | 51 | $1.49 | $12.99 |
 | Mainstream (`mainstream`) | daily puzzle apps | usd | 3 | 0 | 22 | $0.49 | $2.99 |
@@ -172,7 +172,7 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | WWII: Ironwing (`ironwing`) | War Thunder | eagles | 4 | 0 | 30 | $0.49 | $7.99 |
 | Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.49 | $2.99 |
 
-75 games: 1766 game items on sale (when payments open), 4244 not on sale yet. Packs cost the sum of their items.
+75 games: 1766 game items on sale (when payments open), 4121 not on sale yet. Packs cost the sum of their items.
 
 ## Items not on sale yet (`shop/catalog/`)
 
@@ -193,16 +193,72 @@ Every pass and product is priced in Robux, like a Roblox tycoon, and turned into
 | VIP (Idle Garage Tycoon) | 375 R$ | **$4.68** | 33 emeralds | $2.39 |
 | Founder's Car (Idle Garage Tycoon) | 499 R$ | **$6.23** | 44 emeralds | $3.19 |
 | Mega Profits (another 2x) | 799 R$ | **$9.97** | 70 emeralds | $4.99 |
-| Extra Hands I (one more of every helper) | 99 R$ | **$1.24** | 9 emeralds | $0.59 |
+| Extra Hands I (a free extra of every helper you have) | 99 R$ | **$1.24** | 9 emeralds | $0.59 |
 | Extra Hands II | 149 R$ | **$1.86** | 13 emeralds | $0.89 |
 | Extra Hands III | 199 R$ | **$2.48** | 18 emeralds | $1.29 |
 | Cash Bag (5 min of income) | 25 R$ | **$0.31** | 37 mangos | $0.15 |
-| Cash Crate (15 min) | 79 R$ | **$0.99** | 7 emeralds | $0.49 |
+| Cash Crate (15 min) | 69 R$ | **$0.86** | 103 mangos | $0.49 |
 | Cash Truck (1 hour) | 249 R$ | **$3.11** | 22 emeralds | $1.49 |
 | Cash Vault (4 hours, best value) | 749 R$ | **$9.34** | 66 emeralds | $3.99 |
 | 2x Boost, 10 minutes | 49 R$ | **$0.61** | 73 mangos | $0.29 |
 | 2x Boost, 30 minutes | 99 R$ | **$1.24** | 9 emeralds | $0.59 |
 | 2x Boost, 2 hours | 299 R$ | **$3.73** | 26 emeralds | $1.49 |
+
+A bigger pack is never worse value: a dollar buys 16 minutes of income as a Cash Bag, 17 as a Crate, 19 as a Truck and 26 as a Vault (`tycoon-test.js` checks it). The Crate was 79 R$ until December 2026, dearer than three Bags.
+
+### What the tycoon passes are worth
+
+Measured by playing each game with a bot that plays like a kid, three 12-minute visits a day. The first column is how much faster money comes in with the pass, at the same point of the same game (seven points from minute 22 to minute 400, two seeds, ten runs a point): the average, then the lowest and highest point. The second is how many days until everything is built, over three seeds. Measure again after changing a pass, a cost or an ad.
+
+**Idle Woodshop Tycoon**
+
+| Pass or ad | Money, average (low to high) | Everything built |
+|---|---|---|
+| Free, no ads | | 13.0 to 13.3 days |
+| Free, every ad every day | | 9.7 to 11.0 |
+| 2x Profits, or Mega Profits | x2.00 | 8.0 to 8.3 |
+| Auto-Collect | x1.20 (1.13 to 1.24) | 11.7 to 13.0 |
+| Faster Crews | x1.36 (1.17 to 1.51) | 9.3 to 9.7 |
+| Bigger Yards | x1.24 (1.12 to 1.33) | 10.6 to 11.0 |
+| Golden Axe | x1.28 (1.18 to 1.34) | 10.0 to 11.0 |
+| Idle Pro | x2.00 while away | 7.0 to 7.3 |
+| Extra Hands I | x1.26 (1.13 to 1.42) | 10.3 to 11.7 |
+| Extra Hands I, II and III | x1.9 | 8.3 to 8.7 |
+| Every pass | | 2.7 to 3.3 |
+
+**Idle Mine Tycoon** (nine points from minute 5 to minute 390, three seeds)
+
+| Pass or ad | Money, average (low to high) | Everything built |
+|---|---|---|
+| Free, no ads | | 11.3 to 13.0 days |
+| Free, every ad every day | | 9.0 to 9.3 |
+| 2x Profits, or Mega Profits | x2.10 (2.00 to 2.32) | 7.3 to 8.0 |
+| Auto-Run | x1.21 (1.18 to 1.27) | 11.3 |
+| Faster Crews | x1.54 (1.49 to 1.65) | 8.7 to 9.3 |
+| Deep Bins | x1.24 (1.17 to 1.66) | 10.3 to 11.3 |
+| Express Lift | x1.22 (1.20 to 1.27) | 10.3 to 11.3 |
+| Idle Pro | x2.00 while away | 9.7 to 11.0 |
+| Extra Hands I | x1.38 (1.15 to 1.52) | 10.0 |
+| Extra Hands I, II and III | x2.5 (1.52 to 2.94) | 7.0 to 7.3 |
+| Every pass | | 3.0 |
+
+**Idle Garage Tycoon** (nine points from minute 4 to minute 430, two seeds, four runs a point)
+
+| Pass or ad | Money, average (low to high) | Everything built |
+|---|---|---|
+| Free, no ads | | 12.3 to 14.0 days |
+| Free, every ad every day | | 11.7 to 12.0 |
+| 2x Profits, or Mega Profits | x2.06 (2.00 to 2.50) | 8.3 to 8.7 |
+| Auto-Collect | x1.21 (1.19 to 1.27) | 11.3 to 12.3 |
+| Turbo Crew | x1.50 (1.42 to 1.63) | 11.0 to 11.7 |
+| VIP | x1.39 (1.16 to 1.72) | 11.3 to 11.7 |
+| Idle Pro | x1.7 to x4.4 for 5 hours away, x2.0 to x5.4 for a night | 10.7 to 11.0 |
+| Extra Hands I | x1.67 (1.35 to 2.49) | 10.3 to 11.7 |
+| Extra Hands I, II and III | x3.74 (2.42 to 7.48) | 8.2 to 8.6 |
+| Every pass | x51 (20 to 112) | 1.7 to 2.1 |
+
+Idle Pro adds nothing to a break under 3 hours once the Founder upgrade "Offline earnings" is full; its text in the shop then offers only the longer hours.
+
 
 "Buy now" (instant buy) in the tycoons uses the smallest Cash product that covers what the player is short of, so it costs one of the Cash prices above.
 

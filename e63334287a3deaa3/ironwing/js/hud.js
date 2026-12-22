@@ -304,8 +304,9 @@
   function prompts(P) {
     const touch = IW.touch;
     if (P.state === 'rearm') return prompt(null, 'Refuel, rearm, repair', P.rearmT / IW.TUNING.rearm);
-    if (P.state === 'autoland') return prompt(null, 'Auto-land: on approach');
+    if (P.state === 'autoland') return prompt(touch ? '' : 'L', touch ? 'Landing for you. Tap Land to take over' : 'Landing for you. Press to take over');
     if (P.grounded && P.throttle < 0.9 && P.speed < 6) return prompt(touch ? '' : 'W', touch ? 'Push the throttle bar up to launch' : 'Full throttle to launch');
+    if (P.grounded && P.landed && !P.arrest && P.deck && P.deck.wires && P.speed > 34) return prompt(null, 'Missed the wires: full throttle, go round');
     if (P.grounded && P.speed > 20 && P.speed < 40) return prompt(null, 'Keep her straight…');
     if (!P.grounded && P.gear > 0.9 && P.pos.y > 150 && !IW.mission.objs.some(o => o.id === 'land' && o.state === 'active')) return prompt(touch ? '' : 'G', touch ? 'Tap Gear to raise it' : 'Raise the gear');
     const d = P.state === 'fly' && P.canAutoland();

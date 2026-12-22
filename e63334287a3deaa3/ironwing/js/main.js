@@ -55,7 +55,7 @@
     const def = IW.missions.byId[id]; if (!def) return;
     if (!IW.unlocked(id)) { UI.campaign(); return; }
     state = 'loading'; UI.show('loading'); IW.hud.show(false); progress(0.1, 'Briefing the squadron…'); await frameWait();
-    let data = null;
+    let data = null; ending = null;
     if (cp && fromSave && IW.save.cp && IW.save.cp.mission === id) { data = IW.save.cp.data; M.setDiff(IW.save.cp.diff); }
     else if (cp && M.cpData && M.def === def) { data = M.cpData; }
     else { M.setDiff(IW.save.diff | 0); cp = 0; }
@@ -92,8 +92,8 @@
     $('pauseObj').textContent = a ? a.text : ''; $('pCp').hidden = !M.cp;
     UI.show('pause');
   };
-  app.resume = function () { if (state !== 'paused') return; UI.hideAll(); state = 'play'; document.body.classList.add('playing'); acc = 0; if (!IW.touch) IW.input.requestLock(); };
-  app.toMenu = function () { state = 'menu'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); backdrop(); };
+  app.resume = function () { if (state !== 'paused') return; UI.hideAll(); state = 'play'; document.body.classList.add('playing'); acc = 0; if (ending && ending.due) { finish(); return; } if (!IW.touch) IW.input.requestLock(); };
+  app.toMenu = function () { state = 'menu'; ending = null; $('fade').style.opacity = 0; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); backdrop(); };
   app.quit = function () { app.toMenu(); UI.campaign(); };
   IW.on('escape', () => {
     if (state === 'film') { IW.cine.key(); return; }
@@ -104,8 +104,15 @@
     else if (UI.cur === 'campaign' || UI.cur === 'story') UI.show('title');
   });
   IW.on('lostlock', () => { if (state === 'play' && !IW.touch && !IW.test) app.pause(); });
-  IW.on('missionComplete', r => { setTimeout(() => { if (!M.finished || state !== 'play') return; state = 'results'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); UI.results(r); }, 1500); });
-  IW.on('missionFailed', why => { setTimeout(() => { if (!M.failed || state !== 'play') return; state = 'results'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); UI.failed(why); }, 2200); });
+  // the results or the failed screen, a moment after the mission ends. Paused in that moment, it waits and comes on Resume
+  let ending = null;
+  function finish() {
+    const e = ending; if (!e || !e.due || state !== 'play') return; ending = null; if (e.def !== M.def || !(M.finished || M.failed)) return;
+    state = 'results'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); e.show();
+  }
+  const end = (ms, show) => { const e = ending = { def: M.def, show, due: false }; setTimeout(() => { e.due = true; finish(); }, ms); };
+  IW.on('missionComplete', r => end(1500, () => UI.results(r)));
+  IW.on('missionFailed', why => end(2200, () => UI.failed(why)));
   document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !IW.test) app.pause(); if (document.hidden && state === 'film') IW.audio.silence(); });
 
   // ---------------------------------------------------------------- the loop
