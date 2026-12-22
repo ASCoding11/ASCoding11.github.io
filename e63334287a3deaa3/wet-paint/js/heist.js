@@ -77,6 +77,7 @@
     'Give up this round?': '¿Dejar esta ronda?', 'Look for a sketchbook, an easel or hands on a picture.': 'Busca un cuaderno, un caballete o manos en un cuadro.',
     'You lost them': 'Los perdiste', 'They arrested the wrong person!': '¡Arrestaron a la persona equivocada!', 'Locked in. Pick the lock.': 'Te encerraron. Fuerza la cerradura.', 'You are out. Walk, don’t run.': 'Estás libre. Camina, no corras.',
     'Got one. The other is still in here.': 'Uno menos. El otro sigue aquí.', 'That was a visitor!': '¡Era un visitante!', 'A picture has left the building.': 'Un cuadro salió del edificio.', 'Radio: hands on a picture!': 'Radio: ¡alguien toca un cuadro!',
+    'Radio, {room}: someone is painting.': 'Radio, {room}: alguien está pintando.', 'Radio, {room}: someone is drawing.': 'Radio, {room}: alguien está dibujando.',
     'Arrests left': 'Arrestos',
     'Away clean': 'Golpe perfecto', 'You got away': 'Te escapaste', 'Caught!': '¡Te atraparon!', 'All three, and nobody noticed a thing.': 'Las tres, y nadie notó nada.', 'All three. They know by now, but you are gone.': 'Las tres. Ya lo saben, pero tú ya no estás.',
     'You left with {n} of the three.': 'Te fuiste con {n} de las tres.', 'That was their last arrest. You had {n} of the three.': 'Era su último arresto. Tenías {n} de las tres.', 'The guards spent their last arrest on the wrong person. You leave with {n} of the three.': 'Los guardias gastaron su último arresto en la persona equivocada. Te vas con {n} de las tres.',
@@ -126,7 +127,7 @@
     function calm() { guards.forEach(function (g) { g.sus = 0; g.stops = []; g.path = null; g.why = ''; g.sees = false; if (g.mode !== 'round') { if (g.who) { crowd.back(g.who); g.who = null; } g.mode = 'round'; if (!g.p.gone) crowd.back(g.p); } }); heat = 0; crowd.gawp(null); WP.sound.chase(false); }
     function clear() {
       calm(); wary = false; if (rogues) { rogues.free(); rogues = null; } if (nabbed) { crowd.back(nabbed.p); nabbed = null; } WP.easel.shut(); painting = false; unlock(); job.fakes.forEach(function (f) { f.free(); }); halos.forEach(function (m) { o.scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); halos = []; ring.forEach(function (m) { m.visible = false; });
-      job.fakes = []; job.arrests = ARRESTS; job.pose = task = null; act = ''; out = 0; over = slip = 0; next = null; hold = null; busy = 0; job.time = job.shook = 0; job.by = null; job.gear.tube = job.gear.pad = job.gear.easel = false;
+      job.fakes = []; job.arrests = ARRESTS; job.pose = task = null; act = ''; out = 0; over = slip = 0; next = null; hold = null; job.tip = null; busy = 0; job.time = job.shook = 0; job.by = null; job.gear.tube = job.gear.pad = job.gear.easel = false;
     }
     function work(p) { return { p: p, id: p.id, step: 0, copy: null, fake: null, prog: 0, drawn: 0 }; }
     // the sketches of the three are worked out while the list is on the screen, one at a time
@@ -137,7 +138,7 @@
       clear(); job.wanted = job.wanted.map(function (w) { var n = work(w.p); n.copy = w.copy && !w.copy.like ? w.copy : null; return n; }); job.state = 'on'; shut(); world.ready(job.wanted.map(function (w) { return w.p.room; })); stored('wetpaint:side', side); o.become(side);
       guards.forEach(function (g, i) { crowd.gone(g.p, side === 'guard' && i > 1); });                    // on the guards' side you take somebody's place
       if (side === 'thief') { job.wanted.forEach(function (w) { halos.push(w.halo = halo(w.p)); }); o.put(22.5, 35.1, PI); }
-      else { o.put(22.5, 31.2, PI); rogues = WP.rogues({ job: job, crowd: crowd, world: world, floor: floor, pos: pos, o: o, go: go, walk: walk, face: face, line: line, sees: sees, watched: watched, within: within, OUT: OUT, hang: hang, putBack: putBack, copyOf: copyOf, guards: guards, radio: tellAll, gone: stolen, hud: hud }); }
+      else { o.put(22.5, 31.2, PI); rogues = WP.rogues({ job: job, crowd: crowd, world: world, floor: floor, pos: pos, o: o, go: go, walk: walk, face: face, line: line, sees: sees, watched: watched, within: within, OUT: OUT, hang: hang, putBack: putBack, copyOf: copyOf, guards: guards, radio: tellAll, tip: tip, gone: stolen, hud: hud }); }
       WP.sound.play('swap'); hud(); if (side === 'guard') toast('Look for a sketchbook, an easel or hands on a picture.'); o.go();
     }
     function wander() { clear(); job.state = 'free'; job.wanted = []; shut(); guards.forEach(function (g) { crowd.gone(g.p, false); }); o.become('thief'); o.put(22.5, 31.2, PI); hud(); o.go(); }
@@ -332,6 +333,8 @@
       hud(); if (job.arrests < 1) end('lost', 2.2);
     }
     function tellAll(w) { toast('Radio: hands on a picture!', true); WP.sound.play('found'); w.told = true; send(w.p.x + w.p.nx * 1.3, w.p.z + w.p.nz * 1.3, 1); hud(); }
+    // somebody has seen something: which room, on the radio and on the map for a while
+    function tip(R, what) { job.tip = { room: R.id, x: R.cx, z: R.cz, till: job.time + 20 }; toast(what === 'paint' ? 'Radio, {room}: someone is painting.' : 'Radio, {room}: someone is drawing.', false, R.name); WP.sound.play('look'); }
     function stolen() { hud(); if (count(4) === 3) { WP.sound.play('lost'); end('lost', 1.6); } else { toast('A picture has left the building.', true); WP.sound.play('lost'); } }
 
     // ------------------------------------------------------------------ one step
@@ -354,7 +357,7 @@
     // ------------------------------------------------------------------ on the screen
     var hudEl = $('job'), chips = [], pill = $('watch'), pillT = $('watchT'), pillW = $('watchW'), pillB = $('watchB'), doEl = $('do'), doT = $('doT'), doB = $('doB'), btn = $('doBtn'), use = $('doUse'), toastEl = $('toast'), toastFor = 0, badges = [], V = new T.Vector3();
     guards.forEach(function () { var b = el('i', 'badge'); b.setAttribute('data-noi18n', ''); $('badges').appendChild(b); badges.push(b); });
-    function toast(t, bad) { say(toastEl, t); toastEl.classList.toggle('bad', !!bad); toastEl.classList.add('on'); toastFor = 3.4; }
+    function toast(t, bad, room) { say(toastEl, t); if (room) { toastEl.__said = ''; toastEl.textContent = L.t(t).replace('{room}', L.t(room)); } toastEl.classList.toggle('bad', !!bad); toastEl.classList.add('on'); toastFor = 3.4; }
     function hud() {                                    // top left: a thumbnail, a room and what to do next for each work, and how many arrests are left
       hudEl.hidden = job.state !== 'on' && job.state !== 'nabbed'; if (hudEl.hidden) return; while (hudEl.firstChild) hudEl.removeChild(hudEl.firstChild); chips = []; var i, a, b;
       job.wanted.forEach(function (w) {
@@ -429,7 +432,8 @@
 
     // ------------------------------------------------------------------ on the map
     job.marks = function (g, X, Z, r) {
-      if (job.state !== 'on') return; var P = MAP.PAL;
+      if (job.state !== 'on') return; var P = MAP.PAL, q = job.tip;
+      if (q && q.till > job.time) { g.fillStyle = 'rgba(181,70,63,.45)'; g.strokeStyle = '#b5463f'; g.lineWidth = r * 0.6; g.beginPath(); g.arc(X(q.x), Z(q.z), r * 3.4, 0, 2 * PI); g.fill(); g.stroke(); }
       job.wanted.forEach(function (w) { var x = X(w.p.x + w.p.nx * 0.5), y = Z(w.p.z + w.p.nz * 0.5), s = r * 1.25, done = side === 'thief' ? w.step > 2 : w.step === 4; g.lineWidth = r * 0.45; g.strokeStyle = P.ink; g.fillStyle = done ? P.paper : (w.fake && w.fake.noticed) || w.told ? '#b5463f' : P.brassLight; g.beginPath(); g.rect(x - s, y - s, 2 * s, 2 * s); g.fill(); g.stroke(); if (done) { g.beginPath(); g.moveTo(x - s * 0.5, y); g.lineTo(x - s * 0.1, y + s * 0.45); g.lineTo(x + s * 0.55, y - s * 0.45); g.stroke(); } });
       if (got() || side === 'guard') OUT.forEach(function (q) { var x = X(q.x), y = Z(q.z), s = r * 1.5, d = q.room === 'yard' ? -1 : 1; g.fillStyle = P.brass; g.strokeStyle = P.ink; g.lineWidth = r * 0.4; g.beginPath(); g.moveTo(x - s, y - d * s * 0.6); g.lineTo(x + s, y - d * s * 0.6); g.lineTo(x, y + d * s); g.closePath(); g.fill(); g.stroke(); });
     };
