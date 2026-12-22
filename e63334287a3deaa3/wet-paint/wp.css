@@ -168,7 +168,7 @@ body.touch #hint{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
 #mapview>header{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto 14px}
 #mapview .mark{margin-right:auto}
 #mapClose{flex:none;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:14px;font-weight:500}
-.sheet{display:grid;grid-template-columns:minmax(0,min(1.7fr,calc((100vh - 120px)*1.05))) minmax(230px,1fr);gap:28px;align-items:start;max-width:1240px;margin:0 auto}
+.sheet{display:grid;grid-template-columns:minmax(0,calc((100vh - 120px)*1.05)) minmax(230px,1fr);gap:28px;align-items:start;max-width:1240px;margin:0 auto}
 #mapC{display:block;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
 .legend{display:grid;gap:16px}
 .legend h2{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}

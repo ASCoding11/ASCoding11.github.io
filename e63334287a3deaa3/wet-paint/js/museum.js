@@ -139,7 +139,7 @@
   }
 
   // ------------------------------------------------------------------ the plan, small (top corner) and large (the map screen)
-  var planC = null, PLAN_S = 12;                                      // the plan drawn once: PLAN_S px a metre
+  var planC = null, PLAN_S = 24;                                      // the plan drawn once: PLAN_S px a metre (a grid cell is a whole number of px, so edges stay sharp)
   function plan() {
     if (planC) return planC;
     planC = document.createElement('canvas'); planC.width = Math.round((MAP.x1 - MAP.x0) * PLAN_S); planC.height = Math.round((MAP.z1 - MAP.z0) * PLAN_S);
@@ -148,7 +148,7 @@
     MAP.ROOMS.forEach(function (R) { rect(R.r, F[R.floor].c); });
     MAP.DOORS.forEach(function (d) { if (d.r) rect(d.r, F[MAP.room[d.a].floor].c); });
     g.fillStyle = PAL.ink;
-    for (j = 0; j < MAP.D; j++) for (i = 0; i < MAP.W; i++) if (MAP.kind[j * MAP.W + i] === 1) g.fillRect(i * MAP.CELL * PLAN_S - 0.6, j * MAP.CELL * PLAN_S - 0.6, MAP.CELL * PLAN_S + 1.2, MAP.CELL * PLAN_S + 1.2);
+    for (j = 0; j < MAP.D; j++) for (i = 0; i < MAP.W; i++) if (MAP.kind[j * MAP.W + i] === 1) g.fillRect(i * MAP.CELL * PLAN_S - 1, j * MAP.CELL * PLAN_S - 1, MAP.CELL * PLAN_S + 2, MAP.CELL * PLAN_S + 2);
     return planC;
   }
   var miniAt = { x: -99, z: -99 };
@@ -159,7 +159,7 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth || 132, h = c.clientHeight || 126;
     if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
     var g = c.getContext('2d'), P = plan(), s = Math.min(c.width / P.width, c.height / P.height), ox = (c.width - P.width * s) / 2, oy = (c.height - P.height * s) / 2;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = true; g.drawImage(P, ox, oy, P.width * s, P.height * s);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(P, ox, oy, P.width * s, P.height * s);
     if (here) { g.strokeStyle = PAL.brass; g.lineWidth = 2 * dpr; g.strokeRect(ox + (here.r[0] - MAP.x0) * PLAN_S * s, oy + (here.r[1] - MAP.z0) * PLAN_S * s, (here.r[2] - here.r[0]) * PLAN_S * s, (here.r[3] - here.r[1]) * PLAN_S * s); }
     var px = ox + (pos.x - MAP.x0) * PLAN_S * s, pz = oy + (pos.z - MAP.z0) * PLAN_S * s;
     g.fillStyle = PAL.paper; g.beginPath(); g.arc(px, pz, 4.6 * dpr, 0, 7); g.fill(); g.fillStyle = PAL.ink; g.beginPath(); g.arc(px, pz, 3.2 * dpr, 0, 7); g.fill();
@@ -173,10 +173,10 @@
     MAP.ROOMS.forEach(function (R) {
       var tag = R.no ? String(R.no) : R.staff ? String.fromCharCode(64 + staffLetter(R)) : '', on = R === here; if (!tag) return;
       g.fillStyle = on ? PAL.brass : R.staff ? PAL.paper : PAL.ink; g.beginPath(); g.arc(m(R.cx), mz(R.cz), rad, 0, 7); g.fill();
-      if (R.staff && !on) { g.strokeStyle = PAL.ink; g.lineWidth = 1.5 * dpr; g.stroke(); }
+      if (R.staff || on) { g.strokeStyle = PAL.ink; g.lineWidth = 1.5 * dpr; g.stroke(); }
       g.fillStyle = R.staff && !on ? PAL.ink : PAL.paper; g.font = '700 ' + Math.round(rad * 1.05) + 'px "DM Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tag, m(R.cx), mz(R.cz) + rad * 0.06);
     });
-    g.strokeStyle = PAL.paper; g.lineWidth = 3 * dpr; g.fillStyle = PAL.brass; g.beginPath(); g.arc(m(pos.x), mz(pos.z), 6 * dpr, 0, 7); g.fill(); g.stroke();
+    [[10, PAL.ink], [8.5, PAL.paper], [5, PAL.brass]].forEach(function (d) { g.fillStyle = d[1]; g.beginPath(); g.arc(m(pos.x), mz(pos.z), d[0] * dpr, 0, 7); g.fill(); });       // you are here
   }
   function staffLetter(R) { var n = 0; for (var i = 0; i < MAP.ROOMS.length; i++) { if (MAP.ROOMS[i].staff) n++; if (MAP.ROOMS[i] === R) return n; } return 0; }
   (function legend() {                                                // the two lists under the map: numbers for the public rooms, letters behind the scenes
