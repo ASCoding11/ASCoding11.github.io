@@ -23,8 +23,8 @@ window.WP_PREVIEW = true;
   WET PAINT (working title). A museum heist: thieves hide in a crowd of visitors, guards try to tell who is who.
   THIS PAGE: the museum. The whole building to walk around: twelve public rooms, the staff rooms behind them, the
   forecourt and the loading yard (js/map.js is the plan, js/world.js builds it, js/props.js furnishes it, js/art.js
-  paints every picture, js/museum.js is the player, camera, controls and map). There is no game yet: no visitors,
-  guards or goals. The body the player walks as is tuned on basebody.html; the first, tall cast is kept on
+  paints every picture, js/museum.js is the player, camera, controls and map), the crowd (js/crowd.js) and the job
+  itself (js/heist.js: swap three pictures for wet fakes and get out; js/sound.js). The body the player walks as is tuned on basebody.html; the first, tall cast is kept on
   museummodels.html.
 
   STYLE BRIEF (for every page of the game)
@@ -60,6 +60,12 @@ window.WP_PREVIEW = true;
   <button type="button" id="mini" aria-label="Open the map" data-no-ad-refresh><canvas id="miniC"></canvas><span>Map</span></button>
 </header>
 <div id="label" data-noi18n role="status"><b id="lblTitle"></b><span id="lblBy"></span></div>
+<div id="job" data-no-ad-refresh hidden></div>
+<div id="badges" aria-hidden="true"></div>
+<div id="watch" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.6-4.4 6-6.6 10-6.6s7.4 2.2 10 6.6c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg><div><b id="watchT"></b><span id="watchW"></span></div><i id="watchB"></i></div>
+<div id="toast" role="status"></div>
+<div id="do"><kbd data-noi18n>F</kbd><span id="doT"></span><i id="doB"></i></div>
+<button type="button" id="doBtn" aria-label="Swap the picture" data-no-ad-refresh><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h9v5h-2V5H6v14h5v-3h2v5H4z"/><path d="M16 7l5 5-5 5v-3.7H9v-2.6h7z"/></svg><svg class="brush" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-4 1.4-8.6 5.3-11 9l2.6 2.6c3.7-2.4 7.5-7 9-11.1z"/><path d="M8.2 13.8c-2 .2-3 1.5-3.2 3.3-.1 1.2-.7 2-1.8 2.4 1 .9 2.5 1.3 4 1.1 2.3-.3 3.8-2 3.5-4.3z"/></svg></button>
 <p id="hint"><span class="k">Click, then move the mouse to look around. WASD to walk, Shift to run, M for the map.</span><span class="t">Left thumb walks: push further to run. Right thumb looks around.</span></p>
 <div id="touch" aria-hidden="true"><div id="stick"><i id="nub"></i></div></div>
 
@@ -74,8 +80,25 @@ window.WP_PREVIEW = true;
     <div class="legend">
       <div><h2>Galleries</h2><ol id="legPublic"></ol></div>
       <div><h2>Behind the scenes</h2><ol id="legStaff"></ol></div>
+      <p class="more"><b>The job</b><button type="button" id="newJob">Start a job</button><button type="button" data-mute>Sound on</button></p>
       <p class="more"><b>The workshop</b><a href="cast.html">Choose who you are</a><a href="basebody.html">The base body</a><a href="museummodels.html">The tall museum models</a></p>
     </div>
+  </div>
+</section>
+
+<section id="jobCard" hidden role="dialog" aria-modal="true" aria-labelledby="cardT">
+  <div class="paper">
+    <header><div class="mark"><b data-noi18n>Wet Paint</b></div><button type="button" data-mute>Sound on</button><div data-lang-toggle></div></header>
+    <h1 id="cardT"></h1><p id="cardS"></p>
+    <div id="cardPics"></div>
+    <dl class="sum"><div><dt>Time</dt><dd id="sTime" data-noi18n></dd></div><div><dt>Fakes noticed</dt><dd id="sSeen" data-noi18n></dd></div><div><dt>Best for all three</dt><dd><span id="sBest" data-noi18n></span> <em id="sNew">New best</em></dd></div></dl>
+    <ol class="how">
+      <li><b>Swap</b><span class="k"><span>Stand at a picture on the list and hold</span> <kbd data-noi18n>F</kbd> <span>to swap it for your fake.</span></span><span class="t">Stand at a picture on the list and hold the brush button to swap it for your fake.</span></li>
+      <li><b>Blend in</b><span>Walk like a visitor. Guards mind running, staff rooms and hands on a picture.</span></li>
+      <li><b>Get out</b><span>Soon the wet paint starts to run, and somebody will notice. Leave by the front steps or the loading yard.</span></li>
+    </ol>
+    <p class="keys k"><span><kbd data-noi18n>W</kbd><kbd data-noi18n>A</kbd><kbd data-noi18n>S</kbd><kbd data-noi18n>D</kbd> <i>walk</i></span><span><kbd data-noi18n>Shift</kbd> <i>run</i></span><span><kbd>mouse</kbd> <i>look</i></span><span><kbd data-noi18n>M</kbd> <i>map</i></span></p>
+    <footer><button type="button" id="go"></button><button type="button" id="other"></button><button type="button" id="browse">Just look around</button><a href="cast.html">Change who you are</a></footer>
   </div>
 </section>
 
@@ -90,6 +113,8 @@ window.WP_PREVIEW = true;
 <script src="js/world.js"></script>
 <script src="js/props.js"></script>
 <script src="js/crowd.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/heist.js"></script>
 <script src="js/museum.js"></script>
 </body>
 </html>

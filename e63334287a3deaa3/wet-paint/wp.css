@@ -156,7 +156,7 @@ body.museum #gl{cursor:default}
 body.museum #hint{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px);pointer-events:none}
 body.museum #hint .t,body.touch #hint .k{display:none}
 body.touch #hint .t{display:inline}
-body.moved #hint,#label.on~#hint{opacity:0}
+body.moved #hint,#label.on~#hint,#watch.on~#hint,#do.on~#hint{opacity:0}
 /* the thumb-stick: it rests in the corner and jumps to wherever a finger lands */
 #touch{position:fixed;inset:0;pointer-events:none;display:none}
 body.touch #touch{display:block}
@@ -210,3 +210,94 @@ body.touch #hint{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
   .sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){#label{transition:none}#plate.in{animation:none}}
+
+/* ------------------------------------------------------------------ the job (js/heist.js) */
+kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:5px;border:1px solid var(--ink);border-bottom-width:3px;background:var(--paper);color:var(--ink);font:700 12px/1 var(--f-body)}
+.t{display:none}body.touch .k{display:none!important}body.touch .t{display:revert}
+/* the list, under the room's name */
+#job{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));display:grid;gap:6px;pointer-events:none}
+.chip{display:flex;align-items:center;gap:10px;width:246px;padding:5px 12px 5px 5px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(35,27,36,.14)}
+.pic{position:relative;flex:none;display:block;line-height:0;border-radius:4px;overflow:hidden;border:2px solid var(--ink)}
+.pic em{position:absolute;left:0;top:0;min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;border-radius:0 0 6px 0;background:var(--brass);color:#fff;font:700 12px/1 var(--f-body)}
+.chip .txt{min-width:0;display:grid;gap:2px}
+.chip b{font-family:var(--f-title);font-weight:400;font-size:16px;line-height:1.1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.chip .txt span{font-size:12.5px;color:var(--ink-dim)}
+.chip .dry{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--brass);transform-origin:left;display:none}
+.chip.got .dry{display:block}
+.chip.got canvas{opacity:.42}
+.chip.got b{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--ink-dim)}
+.chip.got .pic::after{content:'';position:absolute;left:50%;top:44%;width:11px;height:20px;border:solid var(--ink);border-width:0 4px 4px 0;transform:translate(-50%,-50%) rotate(42deg)}
+.chip.runs .pic{border-color:var(--ox)}.chip.runs .pic em{background:var(--ox)}
+.chip.bad{border-color:var(--ox)}
+/* somebody is watching */
+#watch{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);opacity:0;transition:opacity .16s,transform .16s ease-out;pointer-events:none;display:flex;align-items:center;gap:12px;min-width:250px;padding:9px 20px 13px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(35,27,36,.2);overflow:hidden}
+#watch.on{opacity:1;transform:translate(-50%,0)}
+#watch svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2}#watch circle{fill:currentColor;stroke:none}
+#watch div{display:grid;gap:1px}#watch b{font-size:16px;line-height:1.2;white-space:nowrap}#watch span{font-size:14px;color:var(--ink-dim)}
+#watchB{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--brass);transform-origin:left}
+#watch.hot{background:var(--ox);color:var(--paper);border-color:var(--ox);animation:hot .7s ease-in-out infinite}#watch.hot span{color:rgba(246,240,227,.86)}#watch.hot #watchB{background:var(--paper)}
+#watch.safe{border-color:#4f7f78}#watch.safe svg,#watch.safe b{color:#2f625b}#watch.safe #watchB{background:#4f7f78}
+@keyframes hot{50%{transform:translate(-50%,3px)}}
+#badges{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.badge{position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:3px solid var(--ink);background:var(--brass);color:var(--paper);font:400 28px/1 var(--f-title);opacity:0;transition:opacity .12s;will-change:transform}
+.badge.on{opacity:1}.badge.hot{background:var(--ox)}.badge.off{border-radius:12px}
+#toast{position:fixed;left:50%;top:calc(92px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);opacity:0;transition:opacity .2s,transform .2s ease-out;pointer-events:none;width:max-content;max-width:calc(100% - 32px);text-align:center;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:500}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--ox)}
+/* what your hands can do here: a key on a computer, a round button on a phone */
+#do{position:fixed;left:50%;bottom:calc(108px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);opacity:0;transition:opacity .14s,transform .14s ease-out;pointer-events:none;display:flex;align-items:center;gap:10px;padding:10px 20px 13px 12px;border-radius:12px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:500;overflow:hidden;white-space:nowrap}
+#do.on{opacity:1;transform:translate(-50%,0)}#do kbd{border-color:var(--paper);min-width:28px;height:28px;font-size:14px}#do.no{background:rgba(35,27,36,.72)}#do.no kbd{display:none}#do.no{padding-left:20px}
+#doB{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--brass);transform:scaleX(0);transform-origin:left}
+#doBtn{--k:0;position:fixed;display:none;right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:92px;height:92px;padding:0;border:0;border-radius:50%;background:conic-gradient(var(--brass) calc(var(--k)*1%),rgba(250,246,237,.9) 0);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.touch #doBtn.on{display:grid;place-items:center}
+#doBtn::before{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--ink)}#doBtn.down::before{background:#4a3a4c}#doBtn.no{opacity:.45}
+#doBtn .go,#doBtn.leave .brush{display:none}#doBtn.leave .go{display:block}
+#doBtn svg{position:relative;width:40px;height:40px;fill:var(--paper)}
+body.touch #do{left:auto;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(134px + env(safe-area-inset-bottom,0px));transform:translateY(8px);padding-left:16px;font-size:15px}body.touch #do.on{transform:none}body.touch #do kbd,body.touch #doB{display:none}
+body.touch.doing #label{opacity:0}
+/* the list and the result: a sheet of the museum's paper */
+#jobCard{position:fixed;inset:0;z-index:6;overflow:auto;display:grid;padding:16px;background:rgba(35,27,36,.42);overscroll-behavior:contain}
+#jobCard .paper{margin:auto;width:min(860px,100%);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 30px 24px;box-shadow:0 24px 70px rgba(35,27,36,.4)}
+#jobCard header{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#jobCard .mark{margin-right:auto}#jobCard .mark b{font-size:22px}
+#jobCard header .mark,[data-mute]{white-space:nowrap}[data-mute]{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px}[data-mute]:hover,#newJob:hover{border-color:var(--ink)}
+#newJob{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:14px;font-weight:500}
+#cardT{margin:18px 0 4px;font-family:var(--f-title);font-weight:400;font-size:44px;line-height:1.02}
+#jobCard.bad #cardT{color:var(--ox)}
+#cardS{margin:0 0 18px;font-size:17px;color:var(--ink-dim)}
+#cardPics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#cardPics figure{margin:0;min-width:0}
+#cardPics .pic{border:0;border-radius:2px;overflow:visible;padding:9px;background:var(--ink);box-shadow:inset 0 0 0 5px #c39a45,0 8px 18px rgba(35,27,36,.22)}
+#cardPics canvas{display:block;width:100%!important;height:auto!important}
+#cardPics em{left:-7px;top:-7px;min-width:28px;height:28px;border-radius:50%;font-size:14px;border:2px solid var(--paper)}
+#cardPics figcaption{margin-top:9px;display:grid;gap:2px}#cardPics b{font-family:var(--f-title);font-weight:400;font-size:19px;line-height:1.12}#cardPics span{font-size:14px;color:var(--ink-dim)}
+#cardPics .not canvas{opacity:.28;filter:grayscale(1)}#cardPics .not b{color:var(--ink-dim)}
+.how{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font-size:15px;line-height:1.42}
+.how b{display:block;margin-bottom:3px;font-family:var(--f-title);font-weight:400;font-size:20px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;font-size:14px;color:var(--ink-dim)}.keys>span{display:inline-flex;align-items:center;gap:3px}.keys i{font-style:normal;margin-left:4px}body.touch .keys.t{display:flex}
+.sum{display:none;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);grid-template-columns:repeat(3,1fr);gap:18px}
+.sum div{margin:0}.sum dt{font-size:14px;color:var(--ink-dim)}.sum dd{margin:2px 0 0;font-family:var(--f-title);font-size:27px;font-variant-numeric:tabular-nums}.sum em{font:700 13px var(--f-body);color:#7d5a12}
+#jobCard.end .sum{display:grid}#jobCard.end .how,#jobCard.end .keys{display:none!important}
+#jobCard footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+#jobCard footer button{min-height:48px;padding:0 18px;border-radius:9px;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:500}#jobCard footer button:hover{border-color:var(--ink)}
+#jobCard #go{border:0;padding:0 30px;background:var(--ink);color:var(--paper);font-size:17px;font-weight:700}#jobCard #go:hover{background:#3d2f3f}
+#jobCard footer a{margin-left:auto;font-size:14px;color:var(--ink-dim);text-underline-offset:3px;padding:10px 0}
+body.carded #hint,body.carded #label,body.carded #touch,body.carded #hud{visibility:hidden}
+@media (max-width:760px){
+  #jobCard{padding:10px}#jobCard .paper{padding:14px 16px 16px}
+  #cardT{font-size:32px;margin-top:12px}#cardS{font-size:15px;margin-bottom:14px}
+  #cardPics{gap:12px}#cardPics .pic{padding:6px;box-shadow:inset 0 0 0 3px #c39a45}#cardPics b{font-size:15px}
+  .how{grid-template-columns:1fr;gap:10px;margin-top:14px;padding-top:12px}.how b{font-size:18px;margin:0}.keys{gap:6px 14px;margin-top:12px}
+  #jobCard footer{gap:8px;margin-top:14px}#jobCard #go{flex:1 0 100%}#jobCard footer button{flex:1;padding:0 8px}#jobCard footer a{flex:1 0 100%;margin:0;text-align:center}
+  .sum{gap:10px}.sum dt{font-size:13px}.sum dd{font-size:22px}
+  #job{left:calc(12px + env(safe-area-inset-left,0px));top:calc(78px + env(safe-area-inset-top,0px));grid-auto-flow:column}.chip{width:auto;padding:0;background:none;border:0;box-shadow:none}.chip .txt{display:none}
+  #watch{top:calc(146px + env(safe-area-inset-top,0px));min-width:230px}#toast{top:calc(214px + env(safe-area-inset-top,0px))}
+}
+@media (max-height:520px){
+  #jobCard{padding:8px}#jobCard .paper{padding:10px 18px 12px}#cardT{font-size:26px;margin:8px 0 2px}#cardS{font-size:14px;margin-bottom:10px}
+  #cardPics{grid-template-columns:repeat(3,minmax(0,1fr))}#cardPics .pic{padding:5px;box-shadow:inset 0 0 0 3px #c39a45}#cardPics figure{display:grid;grid-template-columns:96px 1fr;gap:10px}#cardPics figcaption{margin:0;align-content:start}#cardPics b{font-size:15px}
+  .how{grid-template-columns:repeat(3,1fr);margin-top:10px;padding-top:10px;font-size:14px;line-height:1.32}.how b{font-size:17px}#jobCard footer{margin:10px -18px -12px;padding:8px 18px 10px;flex-wrap:nowrap;position:sticky;bottom:-8px;background:var(--paper);border-radius:0 0 14px 14px}#jobCard #go,#jobCard footer a{flex:0 0 auto}#jobCard footer button{min-height:44px;flex:0 1 auto;padding:0 14px}
+  #job{left:calc(16px + env(safe-area-inset-left,0px));top:calc(72px + env(safe-area-inset-top,0px));grid-auto-flow:column}.chip{width:auto;padding:0;background:none;border:0;box-shadow:none}.chip .txt{display:none}
+  #watch{top:calc(8px + env(safe-area-inset-top,0px));padding:6px 16px 10px 12px}#toast{top:calc(72px + env(safe-area-inset-top,0px));font-size:14px;padding:8px 16px}
+  body.touch #do{right:calc(130px + env(safe-area-inset-right,0px));bottom:calc(54px + env(safe-area-inset-bottom,0px))}#do{bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){#watch,#toast,#do,.badge{transition:none}#watch.hot{animation:none}}

@@ -18,7 +18,7 @@
  *   var world = WP.world(scene)
  *   world.see(camera)              show what the camera can see (every frame); see(null) shows everything
  *   world.shown[id]                whether a room was in view, for anything else that lives in one
- *   world.pictures                 [{ id, x, z, nx, nz, y, w, room }]: where each work hangs and which way it faces
+ *   world.pictures                 [{ id, x, z, nx, nz, y, w, room, face, dep, pl, sheet }]: where each work hangs and which way it faces (face, dep: how far the picture and its frame stand off the wall)
  *   world.ready([ids])            finish these rooms' pictures now; warm(id) paints one more work, nearest rooms first
  *   world.ceiling(x, z)            how high the camera may go there
  *   world.warm(id)                 paint one more picture somewhere, nearest rooms to `id` first; false when all are done
@@ -354,7 +354,7 @@
           K.line = 1; K.pop();
         }
       }
-      pictures.push({ id: id, x: F.ox + F.dx * a, z: F.oz + F.dz * a, nx: F.nx, nz: F.nz, y: y, w: d.w + 2 * fw, room: roomId });
+      pictures.push({ id: id, x: F.ox + F.dx * a, z: F.oz + F.dz * a, nx: F.nx, nz: F.nz, y: y, w: d.w + 2 * fw, room: roomId, face: zi === undefined ? dep : zi, dep: dep, pl: pl, sheet: o.sheet });
     }
     // sticker(room, id, u, y, side, out): a sign or notice lying flat on a wall: no frame, no light, no label
     function sticker(roomId, id, u, y, side, out) {
