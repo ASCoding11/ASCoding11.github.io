@@ -143,6 +143,7 @@
   let wheelMesh = null, lampMesh = null, aoMesh = null, lampDirty = false, rnd = SW.rng(4471);
   let m4 = null, m4b = null, q1 = null, e1 = null, v3a = null, v3b = null, ZERO = null;
   const tp = { x: 0, z: 0 }, pedBuf = [];
+  const WHITE = new THREE.Color(1, 1, 1), tint = new THREE.Color();
   const LAMP = {};                    // lamp colours (linear), made at init
   // the camera's own state
   const cam = { yaw: 0, orbY: 0, orbP: 0, hold: 0, dist: 0, extra: 0, ahead: 0, fov: TC.fov, blend: 0, on: false, fromX: 0, fromY: 0, fromZ: 0, lx: 0, lz: 0 };
@@ -423,7 +424,7 @@
     wheelMesh.castShadow = true; wheelMesh.receiveShadow = true; wheelMesh.frustumCulled = false;
     lampMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff }), MAXV * 4);
     lampMesh.frustumCulled = false;
-    for (let i = 0; i < MAXV * 4; i++) { wheelMesh.setMatrixAt(i, ZERO); lampMesh.setMatrixAt(i, ZERO); lampMesh.setColorAt(i, LAMP.brakeOff); }
+    for (let i = 0; i < MAXV * 4; i++) { wheelMesh.setMatrixAt(i, ZERO); lampMesh.setMatrixAt(i, ZERO); lampMesh.setColorAt(i, LAMP.brakeOff); wheelMesh.setColorAt(i, WHITE); }
     SW.R.scene.add(wheelMesh); SW.R.scene.add(lampMesh);
     aoMesh = contactShadows(); SW.R.scene.add(aoMesh); smokeInit();
     for (let i = MAXV - 1; i >= 0; i--) freeSlots.push(i);
@@ -446,6 +447,14 @@
   // =====================================================================================================
   // the list
   // =====================================================================================================
+  /* Another colour for a car's wheels (a palette key, or null for plain). The rims are the light part of the shared
+     wheel, so the tint is the wanted colour over the rim's own; the tyre is near black and stays so. */
+  V.tintWheels = function (v, key) {
+    if (!wheelMesh || !v || v.slot < 0) return;
+    if (key) { const a = SW.lin(SW.PAL[key]), b = SW.lin(SW.PAL.steel), c = SW.lin(SW.PAL.wallF), f = (n) => SW.clamp(a[n] / ((b[n] + c[n]) / 2), 0.04, 4); tint.setRGB(f('r'), f('g'), f('b')); } else tint.copy(WHITE);
+    for (let k = 0; k < 4; k++) wheelMesh.setColorAt(v.slot * 4 + k, tint);
+    wheelMesh.instanceColor.needsUpdate = true;
+  };
   V.spawn = function (typeId, x, z, yaw, opts) {
     const spec = TYPES[typeId] || TYPES.sedan; opts = opts || {};
     if (!wheelMesh) return null;
@@ -465,7 +474,7 @@
       px: num(x), pz: num(z), pyaw: yaw, cx: num(x), cz: num(z), cyaw: yaw, lastSpeed: 0, lastYaw: yaw
     };
     v.mesh.userData.paint.material = SW.R.paint(colour);
-    list.push(v); counts();
+    list.push(v); counts(); V.tintWheels(v, null);
     place(v, 1);
     return v;
   };

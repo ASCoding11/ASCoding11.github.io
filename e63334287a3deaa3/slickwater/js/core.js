@@ -43,6 +43,8 @@
     carA: '#d8563f', carB: '#2f8f95', carC: '#f1ece0', carD: '#3b4046', carE: '#e2b23e', carF: '#5d7fb0', tyre: '#1e2022',
     patrol: '#f1ece0', patrolBand: '#234a6b', lightRed: '#ff5a36', lightBlue: '#3f8cff',
     skinA: '#e9c3a0', skinB: '#b9825c', skinC: '#7a5238', clothA: '#d8563f', clothB: '#2f6f8f', clothC: '#e2b23e', clothD: '#4c5a50', clothE: '#f1ece0', clothF: '#3b4046',
+    pntFerry: '#f7f5ee', pntTar: '#22262a', pntMoss: '#6b7d4f', pntTide: '#7fb3b8', pntCoral: '#ff7a59', pntQuay: '#f0c419', pntPlum: '#6d4566', pntCopper: '#a65f34',      // garage.js: resprays and wheels
+    rimWhite: '#ffffff', rimSoot: '#2c3034', rimBrass: '#c9962f', rimCoral: '#ff6a47', rimSea: '#4fb0a6',
     accent: '#ff7a59', danger: '#ff4a26', ok: '#58c08a', ink: '#14202a', paper: '#f6f1e4', plate: 'rgba(16,26,34,.72)'
   };
   SW.lin = (hex, mul) => { const c = new THREE.Color(hex), f = (v) => Math.pow(v, 2.2) * (mul || 1); return new THREE.Color(f(c.r), f(c.g), f(c.b)); };
@@ -56,7 +58,7 @@
   SW.systems = [];
   SW.system = (s) => { SW.systems.push(s); SW.systems.sort((a, b) => (a.order || 0) - (b.order || 0)); return s; };
 
-  // ---- words (English in the code; a Spanish file can come later through the Back Room's lang.js)
+  // ---- words (English in the code; js/es.js is the Spanish, through the Back Room's lang.js)
   SW.T = (en, vars) => (window.BackRoomLang ? BackRoomLang.t(en, vars) : en.replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m)));
 
   /* ---- TUNING: every feel number, with its unit. Systems read these; none of them keeps a magic number.
@@ -82,11 +84,13 @@
 
   /* ---- settings and save. localStorage 'slickwater:save' =
        { v: 1, settings: {quality, sens, vol, invertY, reduceMotion, farCam}, missions: {id: {done, best}}, cash,
-         hints: {id: 1} }        (hints: the first-run tips already shown)
+         hints: {id: 1},                       the first-run tips already shown
+         orders: {n, best},                    car orders delivered, the most one has paid (orders.js)
+         garage: {owned: {slot: [n]}, worn: {slot: n}} }       (garage.js)
      Older v: 1 saves have fewer fields; every field is checked here, so a missing or damaged one gets its default. */
   const KEY = 'slickwater:save';
   const DEF = { quality: 'auto', sens: 1, vol: 0.8, invertY: false, reduceMotion: false, farCam: false };
-  const S = SW.save = { v: 1, settings: Object.assign({}, DEF), missions: {}, cash: 0, hints: {} };
+  const S = SW.save = { v: 1, settings: Object.assign({}, DEF), missions: {}, cash: 0, hints: {}, orders: { n: 0, best: 0 }, garage: { owned: {}, worn: {} } };
   const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
   try {
     const j = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -95,6 +99,13 @@
       if (isObj(j.missions)) S.missions = j.missions;
       if (typeof j.cash === 'number' && isFinite(j.cash)) S.cash = Math.round(SW.clamp(j.cash, 0, 1e9));
       if (isObj(j.hints)) S.hints = j.hints;
+      const whole = (n) => (typeof n === 'number' && isFinite(n) && n > 0 ? Math.floor(Math.min(n, 1e9)) : 0);
+      if (isObj(j.orders)) { S.orders.n = whole(j.orders.n); S.orders.best = whole(j.orders.best); }
+      if (isObj(j.garage)) {
+        const o = j.garage.owned, w = j.garage.worn;
+        if (isObj(o)) for (const k in o) if (Array.isArray(o[k])) S.garage.owned[k] = o[k].filter((n, i, a) => whole(n) === n && a.indexOf(n) === i);
+        if (isObj(w)) for (const k in w) if (whole(w[k])) S.garage.worn[k] = whole(w[k]);
+      }
     }
   } catch (e) {}
   SW.settings = S.settings;

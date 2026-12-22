@@ -80,6 +80,7 @@
     const m = new THREE.Mesh(g, SW.R.vc); m.castShadow = true; m.receiveShadow = false;
     return m;
   };
+  SW.FigureGeo = Geo;                                   // actors.js builds its people and things with the same prisms
   const grp = (parent, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); parent.add(o); return o; };
 
   /* About 1.76 m tall, built facing +Z with the feet on y = 0. Joints: hips (bob), torso (lean), shoulders and
@@ -134,6 +135,19 @@
     prevYaw = P.yaw;
     SW.emit('player:down', P.pos.x, P.pos.z);
   }
+  /* Put the player somewhere at once, on foot (jobs played again, being caught). The camera and the city go along. */
+  P.place = (x, z, yaw) => {
+    if (P.mode === 'car') { const v = P.vehicle; if (v) { v.vel.set(0, 0, 0); if (SW.vehicles && SW.vehicles.exit) { try { SW.vehicles.exit(); } catch (e) {} } if (v.driver === 'player') v.driver = null; } P.mode = 'foot'; P.vehicle = null; }
+    lastMode = 'foot'; clearTumble(); placeAt(x, z, yaw || 0); useBlock = TF.useBlock;
+    if (SW.stream && SW.stream.prime) SW.stream.prime(x, z);
+  };
+  /* Carry a mesh in both hands (null to stop). It is only looks: the job that asked keeps track of the thing itself. */
+  let held = null;
+  P.hold = (mesh) => {
+    if (held && held.parent) held.parent.remove(held);
+    held = mesh || null; P.holding = !!held;
+    if (held && J.torso) { held.position.set(0, 0.12, 0.36); held.rotation.set(0, 0, 0); J.torso.add(held); }
+  };
   /* Other systems hurt the player through this. A hard hit (20+) from a known point knocks the player down. */
   P.hurt = (amount, fromX, fromZ) => {
     if (!P.alive || !(amount > 0)) return;
@@ -293,6 +307,7 @@
     J.hips.position.y = 0.93 - wk * SW.lerp(0.035, 0.07, rk) * (1 - Math.abs(c)) + rk * -0.03 + breathe;
     J.torso.rotation.set(wk * SW.lerp(0.05, 0.2, rk) + breathe, wk * 0.12 * s * SW.lerp(0.5, 1, rk), 0);
     J.tilt.rotation.set(0, 0, SW.clamp(-turnRate * 0.04 * wk, -0.22, 0.22)); J.tilt.position.y = 0;
+    if (held) { J.shL.rotation.set(-0.75, 0, -0.12); J.shR.rotation.set(-0.75, 0, 0.12); J.elL.rotation.x = J.elR.rotation.x = -0.75; }
     if (tum.on) poseTumble();
   }
   function poseTumble() {
