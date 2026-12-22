@@ -141,7 +141,7 @@ async function shopTests() {
   }
   const settle = async () => { for (let i = 0; i < 30; i++) await null; await new Promise(r => setImmediate(r)); };
   function wallet(opts) {   // a small copy of the server: it refuses a price it was not shown, like functions/_wallet.js
-    const w = Object.assign({ bal: 5000, grants: [], n: 0, log: [], prices: { cash5: 37, cash15: 119, cash60: 374, cash240: 1122 }, live: null }, opts);
+    const w = Object.assign({ bal: 5000, grants: [], n: 0, log: [], prices: { cash5: 37, cash15: 103, cash60: 374, cash240: 1122 }, live: null }, opts);
     const st = () => Object.assign({ balance: w.bal, owned: [], grants: w.grants.slice(), captain: false }, w.live ? { prices: w.live } : {});
     w.answer = b => {
       if (!b) return { status: 200, body: st() };
@@ -156,12 +156,12 @@ async function shopTests() {
   {
     const inc = { v: 26.25 }, w = wallet(), P = page(w.answer, inc); let built = 0;
     P.win.TycoonShop.quickBuy(9600, 'Hire a lumberjack #2', () => built++); await settle();
-    ok(/Cash Crate: \+\$23.6K/.test(P.html()) && /Buy for 7 emeralds/.test(P.html()), 'Buy now shows the crate, its cash and its price');
+    ok(/Cash Crate: \+\$23.6K/.test(P.html()) && /Buy for 103 mangos/.test(P.html()), 'Buy now shows the crate, its cash and its price');
     inc.v = 6.5625;      // the line empties while the card is open: a crate is worth a quarter now, and only a truck would cover it
     P.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: [] });
-    ok(/Cash Crate: \+\$23.6K/.test(P.html()) && /Buy for 7 emeralds/.test(P.html()), 'the card keeps its offer');
+    ok(/Cash Crate: \+\$23.6K/.test(P.html()) && /Buy for 103 mangos/.test(P.html()), 'the card keeps its offer');
     P.tap('qbuy'); await settle();
-    ok(w.log.join() === 'cash15' && 5000 - w.bal === 119, 'the tap buys the pack on the button at its price (' + w.log + ' for ' + (5000 - w.bal) + ')');
+    ok(w.log.join() === 'cash15' && 5000 - w.bal === 103, 'the tap buys the pack on the button at its price (' + w.log + ' for ' + (5000 - w.bal) + ')');
     ok(P.core.got.join() === '23625' && built === 1, 'and pays the cash it showed (' + P.core.got + ')');
     ok(w.grants.length === 0, 'the grant is claimed');
   }
@@ -172,6 +172,18 @@ async function shopTests() {
     ok(P.core.got.join() === '30000', 'the full shop pays what its Confirm button showed too (' + P.core.got + ')');
     inc.v = 1000; P.tap('buy', 'prod:cash5'); await settle(); inc.v = 5000; P.tap('buy', 'prod:cash5'); await settle();
     ok(P.core.got[1] === 1500000, 'income that went up pays more, never less (' + P.core.got[1] + ')');
+  }
+  {   // income that goes up and down while the panel is read: the figure stays, and only a real rise moves it
+    const inc = { v: 100 }, w = wallet(), P = page(w.answer, inc), again = () => { P.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: [] }); return P.html(); };
+    P.win.TycoonShop.open('cash'); await settle(); ok(/Worth \$30K right now/.test(P.html()), 'a bag is 5 minutes of income');
+    for (const v of [70, 104, 40, 109, 0]) { inc.v = v; ok(/Worth \$30K right now/.test(again()), 'still $30K at ' + v + ' a second'); }
+    inc.v = 60; P.tap('buy', 'prod:cash5'); inc.v = 30; P.tap('buy', 'prod:cash5'); await settle(); ok(P.core.got.join() === '30000', 'and that is what it pays (' + P.core.got + ')');
+    inc.v = 150; ok(/Worth \$45K right now/.test(again()), 'worth half as much again: it says so');
+    P.win.TycoonShop.close(); inc.v = 50; P.win.TycoonShop.open('cash'); await settle(); ok(/Worth \$15K right now/.test(P.html()), 'opened again later: today\u2019s figure');
+    // a bigger pack is never worse value a minute than the next one up costs, and never dearer a minute than a boost of the same cash
+    const C = P.win.TycoonShop.CATALOG.PRODUCTS.filter(p => p.cash), per = C.map(p => p.cash / p.usd);
+    ok(C.every((p, i) => !i || p.usd > C[i - 1].usd && p.cash > C[i - 1].cash), 'cash packs go up in price and in cash');
+    ok(per.every((v, i) => !i || v > per[i - 1]), 'and each bigger one is better value (' + per.map(v => v.toFixed(1)) + ' min a dollar)');
   }
   {
     const inc = { v: 26.25 }, w = wallet(), P = page(w.answer, inc);
@@ -186,10 +198,10 @@ async function shopTests() {
   {
     const inc = { v: 26.25 }, w = wallet({ bal: 32 }), P = page(w.answer, inc);      // 1 emerald and 15 mangos: too little for a crate
     P.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle();
-    ok(/Get emeralds<\/a>/.test(P.html()) && !/data-a="qbuy"/.test(P.html()) && /It costs 7 emeralds and you have 1 emerald 15 mangos\./.test(P.html()), 'too few emeralds: Buy now offers emeralds, and says 1 emerald');
-    w.bal = 119; P.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: [] });
-    ok(/Buy for 7 emeralds/.test(P.html()) && !/Get emeralds/.test(P.html()), 'and the Buy button is back once there are enough');
-    w.answer = null; const X = wallet({ bal: 119 }), Y = page(b => b && b.what ? { status: 402, body: { reason: 'funds', error: 'x', need: 87, balance: 32 } } : X.answer(b), inc);
+    ok(/Get emeralds<\/a>/.test(P.html()) && !/data-a="qbuy"/.test(P.html()) && /It costs 103 mangos and you have 1 emerald 15 mangos\./.test(P.html()), 'too few emeralds: Buy now offers emeralds, and says 1 emerald');
+    w.bal = 103; P.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: [] });
+    ok(/Buy for 103 mangos/.test(P.html()) && !/Get emeralds/.test(P.html()), 'and the Buy button is back once there are enough');
+    w.answer = null; const X = wallet({ bal: 103 }), Y = page(b => b && b.what ? { status: 402, body: { reason: 'funds', error: 'x', need: 87, balance: 32 } } : X.answer(b), inc);
     Y.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle(); Y.tap('qbuy'); await settle();
     ok(/Get emeralds<\/a>/.test(Y.html()) && /You need 5 emeralds 2 mangos more\./.test(Y.msg()), 'the same when only the server knows: ' + Y.msg());
     P.win.TycoonShop._test.adopt({ balance: 18, owned: [], grants: [] }); ok(/you have 1 emerald 1 mango\./.test(P.html()), 'one of each');
@@ -212,7 +224,7 @@ async function shopTests() {
       ok(/cash changed/.test(B.P.msg()), 'and the card says why' + n); B.P.tap('qbuy'); await settle(); ok(B.w.bal === 5000, 'a tap already on its way does nothing' + n);
       B.P.win.clock = 2000; B.P.tap('qbuy'); await settle(); ok(B.built === 1 && 5000 - B.w.bal === 374, 'the next tap buys what it shows' + n);
       const C = mk('gearhead', live); await settle(); const ans = C.w.answer; C.P.win.fetch = async (u, o) => { const b = o.body && JSON.parse(o.body), r = ans(b); if (b && b.what) C.S.cash = 0; return { ok: true, status: 200, json: async () => r.body }; };
-      C.P.tap('qbuy'); await settle(); ok(C.built === 1 && 5000 - C.w.bal === 119, 'he spent it while the purchase was on its way: topped up' + n);
+      C.P.tap('qbuy'); await settle(); ok(C.built === 1 && 5000 - C.w.bal === 103, 'he spent it while the purchase was on its way: topped up' + n);
     }
     const w = wallet(), P = page(w.answer, { v: 26.25 }); let left = 9600; P.win.TycoonShop.quickBuy(() => left, 'Pad', () => {}); await settle();
     for (const odd of [Infinity, NaN, -5]) { left = odd; P.win.TycoonShop.quickBuy(() => 9600, 'Pad', () => {}); }
@@ -244,7 +256,7 @@ async function shopTests() {
   }
   {
     const P = page(wallet().answer, { v: 1 }), C = P.win.TycoonShop.CATALOG;
-    Object.keys(C.PASSES).forEach(g => { const c = C.PASSES[g].filter(p => /^crew/.test(p.id)); ok(c.length === 3 && c.every(p => /1 more/.test(p.desc) && /game cash/.test(p.desc) && !/every helper/.test(p.desc)), g + ': Extra Hands names who it adds and the cost'); });
+    Object.keys(C.PASSES).forEach(g => { const c = C.PASSES[g].filter(p => /^crew/.test(p.id)); ok(c.length === 3 && c.every(p => (g === 'heartwood' ? /free extra lumberjack/.test(p.desc) && /20% more/.test(p.desc) : g === 'motherlode' ? /free extra miner in every shaft/.test(p.desc) && /15% more/.test(p.desc) : /free extra helper of every kind/.test(p.desc) && /35% more/.test(p.desc)) && !/every helper/.test(p.desc)), g + ': Extra Hands says who it adds and what it costs'); });
     const ctx = { document: { createElement: () => ({}), addEventListener() {}, querySelectorAll: () => [] }, navigator: {}, location: { hostname: 'localhost' }, addEventListener() {}, setInterval: () => 0, setTimeout: () => 0, clearTimeout() {} };
     const w = ctx.window = Object.create(ctx, { localStorage: { get() { throw new Error('denied'); } } });   // what a browser with site data blocked does
     vm.runInContext(src, vm.createContext(ctx)); ok(typeof w.TycoonShop.perksNow === 'function' && w.TycoonShop.perksNow('heartwood').x2 === false, 'blocked storage: the shop still loads');

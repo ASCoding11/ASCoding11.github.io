@@ -7,8 +7,8 @@
 (function () {
   'use strict';
   const HK = window.HK = {
-    GAME_NAME: 'Hunger Trials',      // the display name, in one place (the folder and storage keys keep "hemlock")
-    VERSION: '0.1 draft',
+    GAME_NAME: document.title,       // the display name: index.html's <title> (the folder and storage keys keep "hemlock")
+    VERSION: '1.0',
     ROOM_PREFIX: 'hk',         // online rooms live under rooms/hk-<code>
     MAX_PLAYERS: 12
   };
@@ -48,6 +48,7 @@
     BOW_DRAW: 0.85, ARROW_V0: 26, ARROW_V1: 62, ARROW_GRAVITY: 11, ARROW_DMG0: 13, ARROW_DMG1: 38,
     // ---- world clock (s) ----
     DAY_LEN: 420, NIGHT_LEN: 180, COUNTDOWN: 8,
+    DAY_ONE: 270,              // the first day is shorter (its sun moves faster), so most matches see dusk or night
     // ---- the fog wall: [start, end, radius at end] in seconds from the start of play; damage per second outside ----
     ZONE: [[0, 120, 300], [120, 200, 200], [200, 300, 200], [300, 380, 120], [380, 600, 120], [600, 680, 55], [680, 760, 55], [760, 840, 12], [900, 1020, 0]],      // (the last: nobody can wait it out)
     ZONE_DPS: [2, 2, 4, 4, 6, 6, 9, 9, 14],
@@ -189,13 +190,15 @@
 
   // ---------- settings saved in this browser ----------
   const SKEY = 'hemlock:settings';
-  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, blood: true, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'normal' };
+  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'normal' };
   HK.loadSettings = function () {
     try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, s); } catch (e) {}
   };
   // how good the bots are (the menu's and the lobby's Bots choice): a bot's skill (ai.js: how often it blocks and parries,
-  // how quickly it reacts and swings, how well it aims) is drawn from [lowest, lowest + spread]
-  HK.BOT_SKILL = { easy: [0.06, 0.34], normal: [0.22, 0.68], hard: [0.58, 0.4] };
+  // how quickly it reacts and swings, how well it aims) is drawn from [lowest, lowest + spread]. Below Normal's lowest
+  // (EASY_BELOW), so only on Easy, a bot also goes gently in other ways, the more so the lower its skill (AI.gentle)
+  HK.EASY_BELOW = 0.22;
+  HK.BOT_SKILL = { easy: [0.02, 0.16], normal: [0.22, 0.68], hard: [0.58, 0.4] };
   HK.botSkill = r => { const k = HK.BOT_SKILL[HK.settings.bots] || HK.BOT_SKILL.normal; return k[0] + k[1] * r; };
   HK.saveSettings = function () { try { localStorage.setItem(SKEY, JSON.stringify(HK.settings)); } catch (e) {} };
   HK.loadSettings();

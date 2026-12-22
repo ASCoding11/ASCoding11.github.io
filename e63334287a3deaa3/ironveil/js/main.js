@@ -10,7 +10,9 @@
      and when play starts nothing keeps the focus, so Space and Enter go to the game and not to a button left behind. */
   function show(name) { const lobby = MO.mp && name === 'title'; if (lobby) name = '';      // Versus (mp.js) has a lobby where the campaign has its title
     screens.forEach((s) => $(s).classList.toggle('on', s === name)); MO.screen = lobby ? 'title' : name;
-    let b = $(MAIN[name]); if (b && b.hidden) b = $('b-again');
+    if (name === 'title') $('b-cont').hidden = !M.saved();
+    let b = $(name === 'title' && M.saved() ? 'b-cont' : MAIN[name]); if (b && b.hidden) b = $('b-again');
+    if (name === 'title' && !MO.mp) $('t-menu').querySelectorAll('.btn').forEach((x) => x.classList.toggle('sel', x === b));      // (the lit bar on a touch screen, which takes no focus)
     if (b && !MO.touch) setTimeout(() => { if (MO.screen === name) b.focus({ preventScroll: true }); }, 60);
     else if (!name && document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
     if (MO.mp) MO.mp.screen(lobby ? 'lobby' : name); }
@@ -100,7 +102,7 @@
   let resetT = 0;
   function resetArm(on) { const b = $('b-yreset'); if (!b) return; clearTimeout(resetT); resetT = 0; b.classList.toggle('arm', on); b.textContent = MO.T(on ? 'Press again to erase all progress' : 'Reset the story'); if (on) resetT = setTimeout(() => resetArm(false), 4000); }
   function resetStory() { if (!$('b-yreset').classList.contains('arm')) { resetArm(true); return; }
-    const first = MO.missions.list.slice().sort((a, b) => a.num - b.num)[0]; MO.save.missions = {}; MO.save.seen = {}; go(first.id); }
+    const first = MO.missions.list.slice().sort((a, b) => a.num - b.num)[0]; MO.save.missions = {}; MO.save.seen = {}; delete MO.save.cp; go(first.id); }
   function go(id) { MO.save.last = id; MO.store(); const u = new URL(location.href); u.searchParams.set('m', id); location.href = u.toString(); }
   /* the controls, written out for the chosen key layout: the Controls card in full, the title a short list */
   function keyRows() {
@@ -121,7 +123,13 @@
   function ui() {
     const S = MO.settings, on = (id, fn) => $(id).addEventListener('click', fn);
     on('b-accept', () => { try { localStorage.setItem('ironveil:terms', '1'); } catch (e) {} show('title'); });
-    on('b-deploy', () => deploy(false)); on('b-again', () => deploy(false)); on('b-retry', () => deploy(true)); on('b-restart', () => { MO.audio.pause(false); deploy(false); });
+    on('b-deploy', () => deploy(false)); on('b-again', () => deploy(false)); on('b-retry', () => deploy(true));
+    on('b-cont', () => { if (!deployT) deploy(M.resume()); });
+    // a button that would throw play away asks first: one press changes its words, a second within 4 s does it (`when`: only if there is something to lose)
+    const sure = (id, ask, when, fn) => { const b = $(id); let t = 0, t0 = 0, was = ''; const off = () => { if (t) { clearTimeout(t); t = 0; b.classList.remove('arm'); b.textContent = was; } };
+      on(id, () => { if (!t && when()) { was = b.textContent; b.textContent = MO.T(ask); b.classList.add('arm'); t0 = performance.now(); t = setTimeout(off, 4000); return; } if (t && performance.now() - t0 < 300) return; off(); fn(); }); };
+    sure('b-restart', 'Press again to start over', () => M.time > 20, () => { MO.audio.pause(false); deploy(false); });
+    sure('b-quit', 'Press again to quit', () => !MO.mp && M.time > 20 && !M.hasCp(), toTitle);      // (past a checkpoint, Continue on the title brings you back to it)
     // full screen where the browser allows a page to do it (Android, iPad, computers); iPhone Safari doesn't, so it gets a tip
     const de = document.documentElement, canFull = !!(de.requestFullscreen || de.webkitRequestFullscreen), isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
     $('b-full').hidden = !canFull; $('p-tip').hidden = canFull || !MO.touch;
@@ -129,7 +137,7 @@
     on('b-full', () => { try { if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } } catch (e) {} setTimeout(() => { fullText(); if (!isFull()) $('p-tip').hidden = false; }, 500); });
     document.addEventListener('fullscreenchange', fullText); document.addEventListener('webkitfullscreenchange', fullText); fullText();
     on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-yreset', resetStory); on('b-ywatch', () => deploy(false, false, true)); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
-    on('b-resume', () => pause(false)); on('b-quit', toTitle); on('b-dquit', toTitle); on('b-gquit', toTitle);
+    on('b-resume', () => pause(false)); on('b-dquit', toTitle); on('b-gquit', toTitle);
     const open = (which) => () => { back = MO.screen; show(which); };
     on('b-settings', open('settings')); on('b-psettings', open('settings')); on('b-controls', open('controls')); on('b-pcontrols', open('controls'));
     on('b-sclose', () => { MO.store(); show(back); }); on('b-cclose', () => show(back));

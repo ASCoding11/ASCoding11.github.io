@@ -8,10 +8,10 @@
   'use strict';
   const HK = window.HK;
   const S = HK.Sfx = {};
-  let ctx = null, master = null, noiseBuf = null, amb = null;
+  let ctx = null, master = null, noiseBuf = null, amb = null, held = false;
   const lis = { x: 0, y: 0, z: 0, yaw: 0 };
   S.unlock = function () {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) { if (ctx.state === 'suspended' && !held) ctx.resume(); return; }
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -28,6 +28,13 @@
       ambience();
     } catch (e) { ctx = null; }
   };
+  // hold everything where it is (a solo match paused, or the page out of sight) and let it go on after (main.js)
+  S.hold = function (on) {
+    if (on === held) return;
+    held = on;
+    if (ctx) { const p = on ? ctx.suspend() : ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+  };
+  S.state = () => ctx ? ctx.state : 'none';
   S.setVolume = v => { if (master) master.gain.value = v * v; };
   S.listener = function (x, y, z, yaw) { lis.x = x; lis.y = y; lis.z = z; lis.yaw = yaw; };
 

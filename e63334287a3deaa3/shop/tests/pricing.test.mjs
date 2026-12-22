@@ -118,7 +118,9 @@ await test('loads every price from the shop\'s own code, touching nothing but it
 
 await test('with no changes, and with a change, every price shown is what the server charges', async () => {
   const n = await sameAsServer(page, null, 'code');
-  assert.ok(n > 6000);
+  // every item anybody can pay for (the floor is there so an emptied catalogue can't pass: 5,991 of 6,046 in December 2026,
+  // after the tycoons and Grand Burglary cut their lists to what the games draw)
+  assert.equal(n, (await P(page, () => window.__pricing.counts.items)) - Object.values(CATALOG.ITEMS).filter(i => i[3]).length); assert.ok(n > 5900, 'checked ' + n);
   const O = normalize({ k: 'prices', v: 1, t: 1765000000000, scale: 1.25, bench: { robux: [400, 3.99], vbucks: [1000, 7.99], golfgems: [100, 0.99] },
     rows: { 'locker:skin': [200, 400, 650, 900, 1500], [ROW]: [150, 250, 400, 900, 2500], 'fairwild:ball': [40, 90, 180, 360, 700] },
     usd: { ['item:' + ITEM]: 2.99, [PR]: 5.99, [TY]: 1.49, 'ty:cash5': 0.29 } }, true);

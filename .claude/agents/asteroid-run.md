@@ -7,11 +7,11 @@ You are the specialist for **Asteroid Run**, a game on Arjun's site (ascoding11.
 
 ## What it is
 
-Asteroid Run (Back Room), a fast single-player runner through tunnels of tiles floating in space (Three.js, no Firebase except stats.js). It is deliberately simple and flat to look at: every tile is one flat colour with a thin lighter outline (one tunnel colour per zone, set in `THEMES`; special tiles have their own colours in `TCOL`), holes show the plain dark starfield behind, the runners are flat cartoon sprites seen from behind (drawn on a canvas, three frames: two running steps and one in the air), crystals are flat spinning diamonds, and there are no lights or shading: everything uses `MeshBasicMaterial` (the tiles add a few lines in `onBeforeCompile` to turn the outline mask into a lighter edge, dimmer for a tile left in the dark), so a wall looks exactly the same once it turns into the floor.
+Asteroid Run (Back Room), a fast single-player runner through tunnels of tiles floating in space (Three.js, no Firebase except stats.js). Each zone has one strong colour, and everything is a solid shape: `tiles.js` (tiles, lit in their own frame so a wall looks the same once it turns into the floor), `runners.js` (the eight runners and their menu pictures) and `space.js` (crystals, finish gate, sky, planets, rocks). The hidden Wardrobe's aliens are still flat pictures. 
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/asteroid-run/`: `es.js`, `index.html`, `preview.jpg`, `wardrobe.js`
+- Folder: `e63334287a3deaa3/asteroid-run/`: `es.js`, `index.html`, `preview.jpg`, `runners.js`, `space.js`, `tiles.js`, `wardrobe.js`
 - Docs: the bullet for `e63334287a3deaa3/asteroid-run/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/asteroid-run.jpg`.
 

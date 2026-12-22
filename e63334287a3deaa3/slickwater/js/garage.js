@@ -1,16 +1,18 @@
 /* Slickwater: Odell's garage. Cash earned in the game buys resprays, wheels, horns and cars for the player's own car.
 
    AN ITEM IS WORN BY SLOT AND NUMBER. SW.save.garage = { owned: { slot: [n, ...] }, worn: { slot: n } }; 0 (or nothing) worn
-   is "as it left the factory". Numbers 1 to 99 are this file's cash items. The shop's cosmetic items for this game
-   (shop/catalog/slickwater.js) are meant to be numbers 101 and up in the same slots, added and granted through the calls
-   below by a later change. Nothing here takes emeralds or real money, and no item changes how a car drives except the
-   car itself.
+   is "as it left the factory". Numbers 1 to 99 are this file's cash items. The shop's looks for this game
+   (shop/catalog/slickwater.js) are numbers 101 and up: the Locker (../locker.js) sells and draws them, and adds the ones
+   this player has to the paint and horn slots, and to a hidden livery slot, so they are worn and saved like any other. The
+   garage screen lists only 1 to 99, for the game's own cash, and one paint or horn is on at a time, whichever was picked last.
+   Nothing here takes emeralds or real money, and no item changes how a car drives except the car itself.
 
    SW.garage = {
      slots                         [{ id, name, apply(veh, item or null) }, ...] in the order shown
      addSlot({ id, name, apply })  one more slot
      add(slot, { n, name, cost, ... })   an item; cost in the game's cash (leave it out for one that is not sold here)
      items(slot), item(slot, n)    what there is
+     drop(slot, n)                 take an item off the list, or with no n the whole slot; what is saved stays
      owned(slot, n)                n 0 is always owned
      grant(slot, n)                give one, free, without wearing it
      buy(slot, n)                  pay, own and wear it: 'ok', 'cash' (not enough), 'owned' (then it is only worn) or null
@@ -32,6 +34,7 @@
 
   G.addSlot = (s) => { if (defs[s.id]) return; defs[s.id] = {}; G.slots.push(s); };
   G.add = (slot, it) => { if (defs[slot] && isN(it.n)) defs[slot][it.n] = Object.assign({ slot: slot }, it); };
+  G.drop = (slot, n) => { if (n) { if (defs[slot]) delete defs[slot][n]; } else { delete defs[slot]; G.slots = G.slots.filter((s) => s.id !== slot); } };
   G.item = (slot, n) => (defs[slot] && defs[slot][n]) || null;
   G.items = (slot) => Object.keys(defs[slot] || {}).map(Number).sort((a, b) => a - b).map((n) => defs[slot][n]);
   G.owned = (slot, n) => !n || (Array.isArray(S.owned[slot]) && S.owned[slot].indexOf(n) >= 0);
@@ -49,7 +52,7 @@
     SW.save.cash = cash - it.cost; if (P) P.cash = SW.save.cash; G.grant(slot, n); SW.emit('cash', -it.cost, SW.save.cash); G.wear(slot, n); return 'ok';
   };
   /* Everything worn, put on a car. Only the player's own car wears anything. */
-  G.apply = (veh) => { if (!veh || veh.removed) return; for (let i = 0; i < G.slots.length; i++) { const s = G.slots[i]; if (s.apply) s.apply(veh, G.item(s.id, G.worn(s.id))); } };
+  G.apply = (veh) => { if (!veh || veh.removed) return; for (let i = 0; i < G.slots.length; i++) { const s = G.slots[i]; if (s.apply) s.apply(veh, G.item(s.id, G.worn(s.id))); } if (SW.Locker) SW.Locker.dress(veh); };
 
   // ---- the player's own car
   const carType = () => { const it = G.item('car', G.worn('car')); return it ? it.type : null; };
@@ -72,7 +75,7 @@
   G.home = (where) => { const c = SW.sites && SW.sites[where] && SW.sites[where].car; if (c) G.bring(c.x, c.z, c.yaw); };
 
   // ---- what there is to buy (cash items: numbers 1 to 99; never reuse or renumber one)
-  G.addSlot({ id: 'paint', name: 'Resprays', apply: (v, it) => { if (v.mesh && v.mesh.userData.paint) v.mesh.userData.paint.material = SW.R.paint(it ? it.key : v.colour); } });
+  G.addSlot({ id: 'paint', name: 'Resprays', apply: (v, it) => { if (v.mesh && v.mesh.userData.paint) v.mesh.userData.paint.material = SW.R.paint(it && it.key ? it.key : v.colour); } });
   G.addSlot({ id: 'wheels', name: 'Wheels', apply: (v, it) => { if (SW.vehicles.tintWheels) SW.vehicles.tintWheels(v, it ? it.key : null); } });
   G.addSlot({ id: 'horn', name: 'Horns', apply: (v, it) => { v.hornSeq = it ? it.seq : null; } });
   G.addSlot({ id: 'car', name: 'Cars', apply: null });

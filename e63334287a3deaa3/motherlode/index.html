@@ -298,6 +298,8 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 .shr{height:9px;border-radius:5px;background:#e4daf2;overflow:hidden;border:2px solid var(--ink)}
 .shr i{display:block;height:100%;background:linear-gradient(90deg,#ffe766,#ff8a1f);transition:width .4s}
 .card .shl{font-size:12px}
+.card .rule{color:#6b3fd6;font-weight:700;font-size:13px}
+.mine.tow{background:#fff6d6}
 .card .step{color:#b45309;font-family:var(--f-d);font-size:15px}
 #dev{position:absolute;left:calc(6px + var(--sl));top:calc(50% - 12px);z-index:6;font-size:11px;opacity:.6}
 #dev:hover,#dev.open{opacity:1}
@@ -330,7 +332,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   /* the ad button is the last one in the dock (its AD mark on the corner), so it covers nothing of the mine */
   #ads{bottom:calc(10px + var(--sb));right:calc(8px + var(--sr))}
   body.adon #dock{left:calc(50% - 37px)}
-  .adb{position:relative;flex-direction:column;justify-content:center;gap:0;width:66px;height:54px;padding:0 3px;font-size:12px;line-height:1.05;white-space:normal;text-align:center;border-radius:18px}
+  .adb{position:relative;flex-direction:column;justify-content:center;gap:0;width:70px;height:54px;padding:0 2px;font-size:11px;line-height:1.05;white-space:nowrap;letter-spacing:-.01em;text-align:center;border-radius:18px}
   .adb .tv{font-size:19px;line-height:1.1}
   .adb .adt{position:absolute;top:-7px;right:-5px;border:2px solid #fff}
   .adb small[data-ad-left]{display:none}
@@ -340,7 +342,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #dock .cb{min-width:50px;padding:3px 4px}
   #dock #shopBtn{min-width:62px}
   body.adon #dock{left:calc(50% - 34px)}
-  .adb{width:60px;font-size:11px}
+  .adb{width:62px;font-size:10px}
   #starBtn.ready .sl{display:none}
 }
 /* ---- phones held sideways: everything slimmer, panel on the right ---- */
@@ -445,7 +447,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   </div>
   <div id="toasts" data-noi18n></div>
   <div id="ads">
-    <button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 1 hour" aria-label="Watch an ad: 2x income for 1 hour" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 1 h</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
+    <button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 3 minutes" aria-label="Watch an ad: 2x income for 3 minutes" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 3 min</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
     <button class="adb" data-tycoon-ad="cash" hidden type="button" title="Watch an ad for free cash" aria-label="Watch an ad for free cash" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>Free cash</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
   </div>
 
