@@ -267,9 +267,15 @@ test('the cashier serves the line for you, slower than you, faster with upgrades
   run(c, 60); assert.strictEqual(c.S.mk.stock.length, c.stockCap(), 'no room on the shelf');
 });
 
-test('away: only a cashier sells, at the line\'s pace; capped at 3 h', () => {
+test('away: the crew sells before there is a cashier, then the cashier does, at the line\'s pace; capped at 3 h', () => {
   const now = 1e12, a = fresh(); a.S.stats.sold = 1; open(a, ['trees1', 'jack1', 'carry']); put(a, -2, 11); run(a, 30);
-  a.touch(now); assert.strictEqual(a.offline(now + 3600e3).paid, 0, 'no cashier, nothing sold while away');
+  a.S.p.stack = [['plank', 1], ['plank', 1]]; const early = a.save();
+  a.touch(now); const ra = a.offline(now + 3600e3);
+  assert.ok(ra.paid > 0, 'a lumberjack and a carrier earn while you are away'); near(ra.eff, 0.5);
+  assert.strictEqual(a.S.p.stack.length, 2, 'the planks on your own back are not sold for you');
+  const pro = fresh(); pro.load(early); pro.setPerks({ auto: true, offline: true }); pro.touch(now); const rp = pro.offline(now + 3600e3);
+  near(rp.eff, 1); near(rp.paid / ra.paid, 2, 0.15, 'Idle Pro pays it at 100%');
+  for (const one of [['trees1', 'jack1'], ['trees1', 'carry'], []]) { const n = fresh(); n.S.stats.sold = 1; open(n, one); n.touch(now); assert.strictEqual(n.offline(now + 3600e3).paid, 0, 'nobody to cut, or to carry: nothing sold (' + one + ')'); }
   const b = fresh(); b.S.stats.sold = 1; open(b, ['trees1', 'jack1', 'carry', 'forest', 'cashier']); put(b, -2, 11); run(b, 30);
   const base = b.save(); b.touch(now); const r1 = b.offline(now + 3600e3);
   assert.ok(r1.paid > 0, 'the cashier sold while away');
@@ -525,6 +531,22 @@ test('save and load: a round trip keeps everything', () => {
   const s1 = JSON.stringify(c.save()), d = fresh(); d.load(JSON.parse(s1));
   assert.strictEqual(JSON.stringify(d.save()), s1);
   assert.strictEqual(d.H.length, c.H.length, 'helpers come back from the pads');
+});
+
+test('save and load: Bigger Yards keeps its double loads, and helpers keep what they carry', () => {
+  const c = fresh(); c.setPerks({ storage: true }); open(c, ['trees1', 'jack1', 'carry', 'forest', 'workshop', 'hills', 'fork', 'cashier']); c.S.stats.sold = 1;
+  const fill = (n, v) => Array.from({ length: n }, () => v);
+  c.S.p.stack = fill(c.stackCap(), ['plank', 5]); for (const k in D.STATIONS) { c.S.sts[k].inq = fill(c.stCap(k), 5); c.S.sts[k].out = fill(c.stOutCap(k), 5); }
+  c.H.forEach(h => { if (h.role === 'jack') h.carry = fill(c.helperCap(), ['log', 5]); if (h.role === 'carry') h.carry = fill(3, ['plank', 5]); if (h.role === 'fork') h.carry = fill(c.helperCap() * D.HELPER.forkCap, ['furn', 5]); });
+  const o = JSON.parse(JSON.stringify(c.save())), count = x => [x.S.p.stack.length, x.H.map(h => h.carry.length)].concat(Object.keys(D.STATIONS).map(k => [x.S.sts[k].inq.length, x.S.sts[k].out.length]));
+  for (const early of [true, false]) {   // the pass on before the save loads (game.js), and only after it (signed out, a new browser)
+    const d = fresh(); if (early) d.setPerks({ storage: true }); d.load(o); if (!early) d.setPerks({ storage: true });
+    assert.deepStrictEqual(count(d), count(c), 'nothing trimmed, pass on ' + (early ? 'before' : 'after') + ' loading');
+    run(d, 60); assert.ok(d.H.every(h => Array.isArray(h.carry)) && isFinite(d.S.cash), 'and the camp runs on');
+  }
+  const old = JSON.parse(JSON.stringify(o)); delete old.hl; const e = fresh(); e.load(old); assert.ok(e.H.length === c.H.length && e.H.every(h => !h.carry.length), 'a save from before helper loads still loads');
+  for (const hl of ['x', [null, 5, ['jack'], ['jack', 'meadow', 0, 'x'], ['boss', '', 0, [['log', 5]]], ['jack', 'meadow', 0, [['gold', 1], ['log', -1], ['log', 5]]]]]) { const j = fresh(); j.load(Object.assign({}, o, { hl })); assert.ok(j.H.every(h => h.carry.every(it => D.KINDS[it[0]] && it[1] > 0)), 'junk loads are dropped'); }
+  const src = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'); assert.ok(src.indexOf('core.setPerks(') > 0 && src.indexOf('core.setPerks(') < src.indexOf('core.load(saved)'), 'game.js switches the passes on before it loads the save');
 });
 
 test('save and load: junk and edited saves cannot break it', () => {

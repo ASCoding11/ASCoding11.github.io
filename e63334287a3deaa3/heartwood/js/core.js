@@ -121,10 +121,12 @@
         if (lv > 0 || paid > 0) f.pads[p.id] = { lv: lv, paid: Math.min(paid, padCostAt(p, lv)) };
       });
       S = f; core.S = S;
+      // Bigger Yards may not be on yet when a save loads (signed out, a new browser): keep what its double piles held
+      var full = 2 / storeMult();
       if (o.p && typeof o.p === 'object') {
         var px = o.p.x, pz = o.p.z;
         if (typeof px === 'number' && typeof pz === 'number' && isFinite(px) && isFinite(pz) && walkable(px, pz)) { f.p.x = px; f.p.z = pz; }
-        f.p.stack = items(o.p.stack, stackCap());
+        f.p.stack = items(o.p.stack, stackCap() * full);
       }
       if (Array.isArray(o.trees)) o.trees.forEach(function (t, i) {
         if (!f.trees[i] || !Array.isArray(t)) return;
@@ -137,16 +139,22 @@
       if (o.sts && typeof o.sts === 'object') for (var k in D.STATIONS) {
         var so = o.sts[k]; if (!so || typeof so !== 'object') continue;
         var sd = D.STATIONS[k];
-        f.sts[k] = { inq: items((so.inq || []).map(function (v) { return [sd.from, v]; }), stCap(k)).map(function (it) { return it[1]; }).sort(byNum),
-                     out: items((so.out || []).map(function (v) { return [sd.to, v]; }), stOutCap(k)).map(function (it) { return it[1]; }).sort(byNum), t: 0 };
+        f.sts[k] = { inq: items((so.inq || []).map(function (v) { return [sd.from, v]; }), stCap(k) * full).map(function (it) { return it[1]; }).sort(byNum),
+                     out: items((so.out || []).map(function (v) { return [sd.to, v]; }), stOutCap(k) * full).map(function (it) { return it[1]; }).sort(byNum), t: 0 };
       }
       if (o.mk && typeof o.mk === 'object') {
         f.mk.n = Math.max(0, Math.floor(num(o.mk.n, 0))); f.mk.line = Math.max(0, Math.min(D.SHOP.lineMax, Math.floor(num(o.mk.line, D.SHOP.start))));
         f.mk.sv = Math.max(0, Math.min(0.99, num(o.mk.sv, 0))); f.mk.stock = items(o.mk.stock, D.SHOP.stock * 2).sort(byWorth);
       }
       H.length = 0; syncHelpers(true); lineUp();
+      // what each helper was carrying (hl: [role, grove, number, load])
+      if (Array.isArray(o.hl)) o.hl.forEach(function (v) {
+        if (!Array.isArray(v)) return;
+        H.forEach(function (h) { if (h.role === v[0] && h.grove === v[1] && h.n === v[2] && LOADS[h.role]) h.carry = items(v[3], helperCap() * full * (h.role === 'fork' ? D.HELPER.forkCap : 1)); });
+      });
       return true;
     };
+    var LOADS = { jack: 1, carry: 1, fork: 1 };
     core.save = function () {
       var o = {};
       ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed'].forEach(function (k) { o[k] = S[k]; });
@@ -155,6 +163,7 @@
       o.pads = {}; D.PADS.forEach(function (p) { var v = S.pads[p.id]; if (v) o.pads[p.id] = [v.lv, v.paid]; });
       o.sts = {}; for (var k in S.sts) o.sts[k] = { inq: S.sts[k].inq.slice(), out: S.sts[k].out.slice() };
       o.mk = { stock: S.mk.stock.map(function (it) { return [it[0], it[1]]; }), n: S.mk.n, line: C.length, sv: +S.mk.sv.toFixed(2) };
+      o.hl = H.filter(function (h) { return h.carry.length; }).map(function (h) { return [h.role, h.grove, h.n, h.carry]; });
       return JSON.parse(JSON.stringify(o));
     };
 
@@ -449,6 +458,7 @@
     function serveTime(who) {
       var t = Math.pow(D.SHOP.tillPer, padLv('till')) / spdPerk();
       if (who < 0) return D.SHOP.serve * t;
+      if (who === CREW) return D.SHOP.cashServe * t / crewMult() / D.SHOP.crewServe;
       return D.SHOP.cashServe * t / crewMult() / hurry(H[who]);
     }
     function crand(id, salt) { var a = 2166136261, str = 'c' + id + salt; for (var i = 0; i < str.length; i++) { a ^= str.charCodeAt(i); a = Math.imul(a, 16777619); } a ^= a >>> 13; a = Math.imul(a, 0x5bd1e995); a ^= a >>> 15; return (a >>> 0) / 4294967296; }
@@ -480,10 +490,14 @@
     // what the server can hand over of kind k (of wood sp, or any wood): your stack (when you serve) and the stock shelf
     function haveFor(k, who, sp) { return (who < 0 ? countKind(S.p.stack, k, sp) : 0) + countKind(S.mk.stock, k, sp); }
     function wantSp(f) { return f.any ? null : f.sp; }
-    // who serves right now: you on the Sell spot, else a cashier at their post (not slacking); -2 = nobody
+    // who serves right now: you on the Sell spot, else a cashier at their post (not slacking); -2 = nobody.
+    // Away, before a cashier is hired, the crew minds the counter (CREW) once there is a lumberjack to cut and a carrier
+    // to stock the shelf, at D.SHOP.crewServe of a cashier's pace: so helpers earn from the start, and a cashier still helps.
+    var CREW = 1e6;
     function server() {
       if (!offlineMode && inZone(S.p, D.MARKET.sell)) return -1;
       for (var i = 0; i < H.length; i++) { var h = H[i]; if (h.role === 'cashier' && h.at && !slacking(h)) return i; }
+      if (offlineMode && !padDone('cashier') && padDone('jack1') && padDone('carry')) return CREW;
       return -2;
     }
     function stepShop(dt) {

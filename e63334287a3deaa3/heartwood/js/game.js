@@ -32,9 +32,12 @@
   var core = HW.makeCore(), store = T.store('heartwood:v2', 1, HW.makeCore.migrate);
   function S() { return core.S; }
   var saved = store.load(), firstVisit = !saved, offlineResult = null;
+  // Passes bought in the shop (tycoon-shop.js) count before the save loads, so Bigger Yards keeps its double loads, and
+  // before the away pay, so Idle Pro applies to it.
+  core.setPerks(window.TycoonShop && TycoonShop.perksNow ? TycoonShop.perksNow('heartwood') : {});
   if (saved) core.load(saved);
-  // Passes bought in the shop (tycoon-shop.js) count before the away pay, so Idle Pro applies to it.
-  core.setPerks(window.TycoonShop ? TycoonShop.perksNow('heartwood') : {});
+  // The camp open in a newer tab: that one has the save now, so this one stops and goes quiet (tycoon.js oneTab).
+  T.oneTab(store, function () { A.suspend(true); });
   T.sci = !!S().set.sci;
   var DEV = /[?&]dev=1\b/.test(location.search) && (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || navigator.webdriver === true);
   if (saved) offlineResult = core.offline(Date.now());
@@ -630,7 +633,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
     var real = Math.min(0.25, (now - last) / 1000); last = now;
-    if (document.hidden) return;
+    if (document.hidden || T.stale) return;
     if (adPlaying) { W.render(); return; }   // paused while a rewarded ad plays
     readInput();
     tick(real);
@@ -771,8 +774,9 @@
 
   // ---------------------------------------------------------------- saving and coming back
   document.addEventListener('visibilitychange', function () {
+    if (T.stale) return;
     if (document.hidden) { save(); A.suspend(true); return; }
-    A.suspend(false); last = performance.now();
+    A.suspend(adPlaying); last = performance.now();
     var r = core.offline(Date.now());
     core.ev.length = 0;
     if (r && r.paid > 0) { offlineResult = r; save(); if (started) showWelcome(r); }
@@ -835,6 +839,7 @@
   // The shop sees the core through a wrapper whose setPerks also updates the lumberjack's axe (Golden Axe).
   if (window.TycoonShop) {
     var shopCore = Object.create(core); shopCore.setPerks = function (p) { var r = window.Heartwood.setPerks(p); save(); return r; };
+    shopCore.redeem = function (id, fn) { var r = core.redeem(id, fn); save(); return r; };   // saved before the shop claims it on the server
     TycoonShop.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
     // rewarded ads (watch a short ad: 2x for 1 hour, free cash, double the welcome-back pay)
     if (window.TycoonAds) TycoonAds.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
