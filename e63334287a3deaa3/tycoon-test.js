@@ -1,4 +1,4 @@
-// Tests for tycoon.js (the tycoon games' shared economy helpers). Run: node e63334287a3deaa3/tycoon-test.js
+// Tests for tycoon.js (the tycoon games' shared economy helpers) and for how tycoon-shop.js sells things. Run: node e63334287a3deaa3/tycoon-test.js
 'use strict';
 const T = require('./tycoon.js');
 let fails = 0, n = 0;
@@ -82,5 +82,178 @@ ok(s.importText(code).cash === 9 && s.importText(code).name === 'ñ', 'export/im
 ok(s.importText('not a save') === null, 'import rejects junk');
 s.wipe(); ok(s.load() === null, 'wipe');
 
-console.log(fails ? fails + ' of ' + n + ' tycoon.js tests failed' : 'all ' + n + ' tycoon.js tests passed');
+// one tab at a time: the tab opened last owns the save, an older one can never write over it again
+{
+  const A = T.store('t:tabs', 1); let quiet = 0;
+  ok(T.oneTab(A, () => quiet++) === true, 'oneTab starts');
+  ok(A.save({ cash: 5 }) === true && A.load().cash === 5, 'the only tab saves as before');
+  const before = JSON.parse(mem['t:tabs']);
+  ok(Object.keys(before).sort().join() === 'cash,savedAt,v', 'the save keeps its format');
+  const B = T.store('t:tabs', 1); T.oneTab(B);
+  ok(B.save({ cash: 70e6 }) === true, 'the newer tab saves');
+  const D1 = T.store('t:tabs2', 1); T.oneTab(D1); mem['t:tabs2:tab'] = 'someone else';
+  ok(T.tabOk() === false && T.stale === true, 'tabOk looks again right now'); T.stale = false;
+  ok(A.save({ cash: 6 }) === false && A.save({ cash: 7 }) === false, 'the older tab does not');
+  ok(B.load().cash === 70e6 && quiet === 1 && T.stale === true, 'newest progress kept, the older tab told once');
+  ok(B.save({ cash: 71e6 }) === true && B.load().cash === 71e6, 'the newer tab carries on');
+  T.stale = false;
+  const C = T.store('t:tabs', 1); T.oneTab(C);                 // "Play here": the older tab reloads and takes over
+  ok(C.load().cash === 71e6 && C.save({ cash: 72e6 }) === true && B.save({ cash: 1 }) === false && C.load().cash === 72e6, 'Play here takes over with the newest save');
+  T.stale = false;
+  const real = globalThis.localStorage;
+  globalThis.localStorage = { getItem: () => null, setItem: () => { throw new Error('full'); }, removeItem: () => {} };
+  const F = T.store('t:full', 1); ok(T.oneTab(F) === false && F.save({ cash: 1 }) === false && T.stale === false, 'blocked or full storage: no guard, no crash');
+  globalThis.localStorage = real;
+}
+
+// ---- a game's own save number (Idle Mine Tycoon writes v 3 into a version 1 store)
+{
+  const seen = [], V = T.store('t:ver', 1, (o, v) => { seen.push(v); return o; });
+  V.save({ v: 3, cash: 1 }); ok(V.load().v === 3 && JSON.parse(mem['t:ver']).v === 3, 'the store keeps a game\u2019s own higher version');
+  ok(V.importText(V.exportText({ v: 3, cash: 1 })).v === 3, 'and so does the save text');
+  mem['t:ver'] = JSON.stringify({ v: 1, cash: 2, gid: 'x' }); ok(V.load().v === 1 && V.load().gid === 'x', 'a save already written with v 1 loads as it is');
+  V.save({ cash: 3 }); ok(V.load().v === 1, 'no number of its own: the store\u2019s');
+  for (const bad of ['9', NaN, Infinity, null, -2]) { V.save({ v: bad, cash: 4 }); ok(V.load().v === 1, 'a broken version (' + bad + ') becomes the store\u2019s'); }
+  ok(seen.length === 0, 'none of these is migrated'); mem['t:ver'] = JSON.stringify({ cash: 5 }); V.load(); ok(seen.join() === '0', 'a save from before versions still is');
+  const V2 = T.store('t:ver', 2, (o, v) => { o.from = v; return o; }); mem['t:ver'] = JSON.stringify({ v: 1, cash: 6 });
+  const up = V2.load(); ok(up.from === 1 && up.v === 2, 'and a lower one is migrated and moves up');
+}
+
+// ---- the shop (tycoon-shop.js) in a pretend page: what a button shows is what a tap buys
+async function shopTests() {
+  const fs = require('fs'), vm = require('vm'), path = require('path');
+  const dir = __dirname, src = fs.readFileSync(path.join(dir, 'tycoon-shop.js'), 'utf8');
+  function page(server, income, ls, game, more) {
+    const listeners = {}, mk = () => ({ style: {}, children: [], attrs: {}, on: {}, innerHTML: '', parentNode: null, textContent: '',
+      setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, addEventListener(t, f) { (this.on[t] = this.on[t] || []).push(f); },
+      appendChild(c) { c.parentNode = this; this.children.push(c); }, removeChild(c) { c.parentNode = null; this.children = this.children.filter(x => x !== c); }, remove() {}, querySelector(q) { return q === '#ts-msg' && /id="ts-msg"/.test(this.innerHTML) ? this.msg || (this.msg = mk()) : null; }, querySelectorAll: () => [] });
+    const body = mk(), made = [];
+    const document = { readyState: 'complete', visibilityState: 'visible', head: mk(), body, createElement: () => { const e = mk(); made.push(e); return e; }, getElementById: () => null, querySelectorAll: () => [], addEventListener() {}, dispatchEvent() {} };
+    const win = { document, navigator: { webdriver: true }, location: { hostname: 'localhost' }, localStorage: ls !== undefined ? ls : { getItem: () => null, setItem() {}, removeItem() {} }, addEventListener() {}, CustomEvent: function () {},
+      setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, console, clock: 0, Date: { now: () => Date.now() + win.clock }, Tycoon: T, BackRoomWallet: { PAYMENTS: { enabled: true } }, Store: { user: async () => ({ getIdToken: async () => 't' }) },
+      fetch: async (u, o) => { const r = server(o.body ? JSON.parse(o.body) : null); return { ok: r.status === 200, status: r.status, json: async () => r.body }; } };
+    win.window = win;
+    vm.runInContext(src, vm.createContext(win), { filename: 'tycoon-shop.js' });
+    const done = new Set(), core = { cash: 0, got: [], cashFor: s => income.v * s, grant(c) { core.cash += c; core.got.push(c); }, addBoost() {}, setPerks() {}, redeem(id, fn) { if (done.has(id)) return false; done.add(id); fn(); return true; } };
+    Object.assign(core, more); win.TycoonShop.attach({ game: game || 'heartwood', core, toast() {} });
+    const panel = () => made.find(e => e.className === 'ts-ov');
+    return { win, core, html: () => panel().innerHTML, tap: (a, k) => panel().on.click[0]({ target: { closest: () => ({ getAttribute: x => x === 'data-a' ? a : k }) } }), msg: () => (panel().msg || {}).textContent };
+  }
+  const settle = async () => { for (let i = 0; i < 30; i++) await null; await new Promise(r => setImmediate(r)); };
+  function wallet(opts) {   // a small copy of the server: it refuses a price it was not shown, like functions/_wallet.js
+    const w = Object.assign({ bal: 5000, grants: [], n: 0, log: [], prices: { cash5: 37, cash15: 119, cash60: 374, cash240: 1122 }, live: null }, opts);
+    const st = () => Object.assign({ balance: w.bal, owned: [], grants: w.grants.slice(), captain: false }, w.live ? { prices: w.live } : {});
+    w.answer = b => {
+      if (!b) return { status: 200, body: st() };
+      if (b.claim) { w.grants = w.grants.filter(g => b.claim.indexOf(g.id) < 0); return { status: 200, body: { state: st() } }; }
+      if (b.expect !== w.prices[b.what]) return { status: 409, body: { reason: 'price', error: 'price', prices: w.live } };
+      w.bal -= w.prices[b.what]; w.grants.push({ id: 'g' + (++w.n), g: b.game, k: b.what }); w.log.push(b.what);
+      if (w.drop) { w.drop = false; throw new Error('connection lost'); }
+      return { status: 200, body: { state: st() } };
+    };
+    return w;
+  }
+  {
+    const inc = { v: 26.25 }, w = wallet(), P = page(w.answer, inc); let built = 0;
+    P.win.TycoonShop.quickBuy(9600, 'Hire a lumberjack #2', () => built++); await settle();
+    ok(/Cash Crate: \+\$23.6K/.test(P.html()) && /Buy for 7 emeralds/.test(P.html()), 'Buy now shows the crate, its cash and its price');
+    inc.v = 6.5625;      // the line empties while the card is open: a crate is worth a quarter now, and only a truck would cover it
+    P.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: [] });
+    ok(/Cash Crate: \+\$23.6K/.test(P.html()) && /Buy for 7 emeralds/.test(P.html()), 'the card keeps its offer');
+    P.tap('qbuy'); await settle();
+    ok(w.log.join() === 'cash15' && 5000 - w.bal === 119, 'the tap buys the pack on the button at its price (' + w.log + ' for ' + (5000 - w.bal) + ')');
+    ok(P.core.got.join() === '23625' && built === 1, 'and pays the cash it showed (' + P.core.got + ')');
+    ok(w.grants.length === 0, 'the grant is claimed');
+  }
+  {
+    const inc = { v: 100 }, w = wallet(), P = page(w.answer, inc);
+    P.win.TycoonShop.open('cash'); await settle();
+    P.tap('buy', 'prod:cash5'); inc.v = 10; P.tap('buy', 'prod:cash5'); await settle();
+    ok(P.core.got.join() === '30000', 'the full shop pays what its Confirm button showed too (' + P.core.got + ')');
+    inc.v = 1000; P.tap('buy', 'prod:cash5'); await settle(); inc.v = 5000; P.tap('buy', 'prod:cash5'); await settle();
+    ok(P.core.got[1] === 1500000, 'income that went up pays more, never less (' + P.core.got[1] + ')');
+  }
+  {
+    const inc = { v: 26.25 }, w = wallet(), P = page(w.answer, inc);
+    P.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle();
+    w.live = { k: 'prices', usd: { 'ty:cash15': 1.98 } }; w.prices.cash15 = 238;      // an owner raises the price while the card is open
+    P.tap('qbuy'); await settle();
+    ok(w.bal === 5000 && /Buy for 14 emeralds/.test(P.html()), 'a raised price is drawn, not charged');
+    P.tap('qbuy'); await settle(); ok(w.bal === 5000, 'a tap already on its way does nothing');
+    P.win.clock = 2000; P.tap('qbuy'); await settle();
+    ok(w.bal === 5000 - 238, 'and the new price is charged once it has been seen');
+  }
+  {
+    const inc = { v: 26.25 }, w = wallet({ bal: 32 }), P = page(w.answer, inc);      // 1 emerald and 15 mangos: too little for a crate
+    P.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle();
+    ok(/Get emeralds<\/a>/.test(P.html()) && !/data-a="qbuy"/.test(P.html()) && /It costs 7 emeralds and you have 1 emerald 15 mangos\./.test(P.html()), 'too few emeralds: Buy now offers emeralds, and says 1 emerald');
+    w.bal = 119; P.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: [] });
+    ok(/Buy for 7 emeralds/.test(P.html()) && !/Get emeralds/.test(P.html()), 'and the Buy button is back once there are enough');
+    w.answer = null; const X = wallet({ bal: 119 }), Y = page(b => b && b.what ? { status: 402, body: { reason: 'funds', error: 'x', need: 87, balance: 32 } } : X.answer(b), inc);
+    Y.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle(); Y.tap('qbuy'); await settle();
+    ok(/Get emeralds<\/a>/.test(Y.html()) && /You need 5 emeralds 2 mangos more\./.test(Y.msg()), 'the same when only the server knows: ' + Y.msg());
+    P.win.TycoonShop._test.adopt({ balance: 18, owned: [], grants: [] }); ok(/you have 1 emerald 1 mango\./.test(P.html()), 'one of each');
+    P.win.TycoonShop._test.adopt({ balance: 3, owned: [], grants: [] }); ok(/you have 3 mangos\./.test(P.html()), 'and no "0 emeralds" in front of mangos');
+    P.win.TycoonShop._test.adopt({ balance: 0, captain: true, owned: [], grants: [] }); ok(/data-a="qbuy"/.test(P.html()), 'a captain, who pays nothing, always gets the Buy button');
+  }
+  {   // a foreman who spends cash while the card is open (Idle Garage and Idle Mine Tycoon): the item paid for is always bought
+    const mk = (game, live) => {
+      const S = { cash: 10000 }, cost = 30000, w = wallet(), inc = { v: 26.25 };
+      const P = page(w.answer, inc, undefined, game, { S, grant(c) { S.cash += c; } }), r = { w, P, S, built: 0 };
+      P.win.TycoonShop.quickBuy(live ? () => cost - S.cash : cost - S.cash, 'Pad', () => { if (S.cash >= cost) { S.cash -= cost; r.built++; } });
+      return r;
+    };
+    for (const live of [false, true]) {
+      const n = live ? ' (short as a function)' : '', A = mk('gearhead', live); await settle(); ok(/Cash Crate: \+\$23.6K/.test(A.P.html()), 'short by $20K: the crate' + n);
+      A.S.cash -= 5000; A.P.tap('qbuy'); await settle();
+      ok(A.built === 1 && A.w.log.join() === 'cash15' && A.S.cash < 1, 'the foreman spent $5K: the pack is topped up, the pad is bought' + n);
+      const B = mk('motherlode', live); await settle(); B.S.cash = 0; B.P.tap('qbuy'); await settle();
+      ok(B.w.bal === 5000 && B.built === 0 && /You need \$30K more/.test(B.P.html()) && /Cash Truck/.test(B.P.html()), 'he spent $10K: the bigger pack is offered, nothing is charged' + n);
+      ok(/cash changed/.test(B.P.msg()), 'and the card says why' + n); B.P.tap('qbuy'); await settle(); ok(B.w.bal === 5000, 'a tap already on its way does nothing' + n);
+      B.P.win.clock = 2000; B.P.tap('qbuy'); await settle(); ok(B.built === 1 && 5000 - B.w.bal === 374, 'the next tap buys what it shows' + n);
+      const C = mk('gearhead', live); await settle(); const ans = C.w.answer; C.P.win.fetch = async (u, o) => { const b = o.body && JSON.parse(o.body), r = ans(b); if (b && b.what) C.S.cash = 0; return { ok: true, status: 200, json: async () => r.body }; };
+      C.P.tap('qbuy'); await settle(); ok(C.built === 1 && 5000 - C.w.bal === 119, 'he spent it while the purchase was on its way: topped up' + n);
+    }
+    const w = wallet(), P = page(w.answer, { v: 26.25 }); let left = 9600; P.win.TycoonShop.quickBuy(() => left, 'Pad', () => {}); await settle();
+    for (const odd of [Infinity, NaN, -5]) { left = odd; P.win.TycoonShop.quickBuy(() => 9600, 'Pad', () => {}); }
+    left = 9600; P.win.TycoonShop.quickBuy(() => left, 'Pad', () => {}); await settle(); left = Infinity; P.tap('qbuy'); await settle();
+    ok(P.core.got.join() === '23625', 'a pad that is gone by then changes nothing (' + P.core.got + ')');
+    left = NaN; ok(P.win.TycoonShop.quickBuy(() => left, 'Pad', () => {}) === false, 'and nothing missing opens no card');
+  }
+  {   // the words fit the game and the player
+    const html = async (game, more) => { const P = page(wallet().answer, { v: 1 }, undefined, game, more); P.win.TycoonShop.open(''); await settle(); return P.html(); };
+    const away = (e, c) => ({ offlineEff: () => e, offlineCap: () => c * 3600 });
+    ok(/100% instead of 50%, for up to 6 hours instead of 3\./.test(await html('heartwood', away(0.5, 3))), 'Idle Pro: 50% and 3 h without upgrades');
+    ok(/100% instead of 80%, for up to 6 hours instead of 3\./.test(await html('gearhead', away(0.8, 3))), 'Idle Pro: the player\u2019s own rate');
+    ok(/the full 100%, for up to 6 hours instead of 3\./.test(await html('gearhead', away(1, 3))), 'Idle Pro: only the hours when the rate is full already');
+    ok(/for up to 8 hours instead of 5\./.test(await html('motherlode', away(0.5, 5))), 'Idle Pro: the hours Star Powers add');
+    const g = await html('gearhead'), m = await html('motherlode');
+    ok(/Every job and every sale pays double for 2 hours\. Stacks with 2x Profits\. It keeps counting down while you are away\./.test(g) && !/All income|very employee/.test(g), 'boosts and Turbo Crew say what they do in the Garage');
+    for (const h of [m, await html('heartwood')]) ok(/Every sale pays double for 10 minutes\. It keeps counting down while you are away\.</.test(h) && !/Every job/.test(h), 'and so do boosts in the other two games');
+  }
+  {
+    const mem2 = {}, ls = { getItem: k => (k in mem2 ? mem2[k] : null), setItem: (k, v) => { mem2[k] = String(v); }, removeItem: k => { delete mem2[k]; } };
+    const w = wallet({ drop: true }), P = page(w.answer, { v: 26.25 }, ls);
+    P.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle(); P.tap('qbuy'); await settle();
+    ok(P.core.got.length === 0 && w.grants.length === 1, 'the connection drops after paying');
+    const Q = page(w.answer, { v: 0.5 }, ls); Q.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: w.grants.slice() }); await settle();
+    ok(Q.core.got.join() === '23625', 'the next visit still pays the amount shown (' + Q.core.got + ')');
+    const tabOk = T.tabOk; T.tabOk = () => false; const w2 = wallet({ grants: [{ id: 'x1', g: 'heartwood', k: 'cash5' }] }), R = page(w2.answer, { v: 1 });
+    R.win.TycoonShop._test.adopt({ balance: 1, owned: [], grants: w2.grants.slice() }); await settle();
+    ok(R.core.got.length === 0 && w2.grants.length === 1, 'a tab another one has replaced leaves the purchase for that one'); T.tabOk = tabOk;
+  }
+  {
+    const P = page(wallet().answer, { v: 1 }), C = P.win.TycoonShop.CATALOG;
+    Object.keys(C.PASSES).forEach(g => { const c = C.PASSES[g].filter(p => /^crew/.test(p.id)); ok(c.length === 3 && c.every(p => /1 more/.test(p.desc) && /game cash/.test(p.desc) && !/every helper/.test(p.desc)), g + ': Extra Hands names who it adds and the cost'); });
+    const ctx = { document: { createElement: () => ({}), addEventListener() {}, querySelectorAll: () => [] }, navigator: {}, location: { hostname: 'localhost' }, addEventListener() {}, setInterval: () => 0, setTimeout: () => 0, clearTimeout() {} };
+    const w = ctx.window = Object.create(ctx, { localStorage: { get() { throw new Error('denied'); } } });   // what a browser with site data blocked does
+    vm.runInContext(src, vm.createContext(ctx)); ok(typeof w.TycoonShop.perksNow === 'function' && w.TycoonShop.perksNow('heartwood').x2 === false, 'blocked storage: the shop still loads');
+    const none = page(wallet().answer, { v: 1 }, null); ok(typeof none.win.TycoonShop.attach === 'function' && none.win.TycoonShop.perksNow('motherlode').auto === false, 'so does a browser with no storage at all');
+    ok(!C.PASSES.motherlode.some(p => /hauler|warehouse|surface store|shaft bin/.test(p.desc)) && /coffee/.test(C.PASSES.motherlode.find(p => p.id === 'auto').desc), 'the Mine\u2019s passes use its own words, and Auto-Run says nobody stops for coffee');
+  }
+}
+
+shopTests().catch(e => { fails++; n++; console.log('FAIL shop tests threw', e); }).then(() => {
+console.log(fails ? fails + ' of ' + n + ' tycoon tests failed' : 'all ' + n + ' tycoon tests passed');
 process.exit(fails ? 1 : 0);
+});

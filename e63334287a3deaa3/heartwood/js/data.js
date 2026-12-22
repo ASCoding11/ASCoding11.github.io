@@ -167,8 +167,9 @@
   // Orders grow with Advertising (+`adsOrder` each) and areas (+`areaOrder`). Serving speed: x`tillPer` each level.
   // Each customer asks for one wood they can see growing (fancier woods are asked for less often); with none of it on
   // hand they settle for any wood after `woodWait` s, and for the other kind of thing after `patience` s.
-  // Away, the line keeps coming and only a cashier serves it (no cashier: nothing is sold while away).
-  D.SHOP = { woodFade: 0.4, serve: 1.0, cashServe: 1.4, tillPer: 0.9, every: 2.4, line: 4, lineMax: 8, signPer: 0.15, adsPer: 0.25, adsOrder: 0.3,
+  // Away, the line keeps coming and the cashier serves it; before there is one, the lumberjacks and carriers do, at
+  // `crewServe` of a cashier's pace (no lumberjack or no carrier: nothing is sold while away).
+  D.SHOP = { woodFade: 0.4, serve: 1.0, cashServe: 1.4, crewServe: 0.5, tillPer: 0.9, every: 2.4, line: 4, lineMax: 8, signPer: 0.15, adsPer: 0.25, adsOrder: 0.3,
     areaPer: 0.25, areaOrder: 1.5, plank: [3, 7], furn: [2, 3], furnShare: 0.4, stock: 60, walk: 2.6, patience: 12, woodWait: 4, start: 2,
     spawn: [2.9, 15.5], road: [2.9, 4.0], counter: [6.3, 2.2], stockAt: [8.5, 4.3],
     // one straight line, west from the counter; new customers come up the road from the bridge (spawn), then into line

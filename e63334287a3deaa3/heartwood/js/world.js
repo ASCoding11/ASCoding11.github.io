@@ -198,7 +198,9 @@
     function tr(en) { try { return window.BackRoomLang ? BackRoomLang.t(en) : en; } catch (e) { return en; } }
     function wordTex(txt) {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; var x = cv.getContext('2d');
-      x.font = '700 64px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+      x.font = '700 64px Fredoka, Nunito, sans-serif';
+      var fit = Math.min(1, 490 / Math.max(1, x.measureText(txt).width)); if (fit < 1) x.font = '700 ' + Math.floor(64 * fit) + 'px Fredoka, Nunito, sans-serif';   // a long translation shrinks to fit
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
       x.lineWidth = 10; x.strokeStyle = 'rgba(255,255,255,.85)'; x.strokeText(txt, 256, 50); x.fillStyle = 'rgba(31,42,68,.78)'; x.fillText(txt, 256, 50);   // ink on a white edge: reads on the plaza and on the grass
       var t = new THREE.CanvasTexture(cv); if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding; return t;
     }
@@ -242,6 +244,8 @@
     };
     var player = M.person(LOOK.player); scene.add(player); // same size as helpers and customers
     var people = [];   // helpers, by index in core.H
+    // someone leaves for good: off the scene, and their shape goes to the next one built like them (models.js fold)
+    function gone(m, driver) { scene.remove(m); M.refold(m); if (driver) M.refold(driver); }
     function helperMesh(i) {
       if (people[i]) return people[i];
       var h = core.H[i], m, driver = null;
@@ -491,7 +495,7 @@
           TR[e.tree].pop = 0;
           break;
         case 'legacy':
-          people.forEach(function (pp) { if (pp) scene.remove(pp.m); }); people.length = 0;
+          people.forEach(function (pp) { if (pp) gone(pp.m, pp.driver); }); people.length = 0;
           celebrate(3, S().p.x, S().p.z);
           break;
       }
@@ -528,7 +532,7 @@
           cm.t += dt; if (cm.z < D.SHOP.road[1] - 0.2 && !cm.onRoad) { var rdx = D.SHOP.road[0] + 0.6 - cm.x, rdz = D.SHOP.road[1] - cm.z; if (Math.hypot(rdx, rdz) < 0.3) cm.onRoad = true; }
           var to = cm.onRoad || cm.z >= D.SHOP.road[1] - 0.2 ? [D.SHOP.spawn[0] + 0.6, D.SHOP.spawn[1]] : [D.SHOP.road[0] + 0.6, D.SHOP.road[1]], dx = to[0] - cm.x, dz = to[1] - cm.z, d = Math.hypot(dx, dz);
           if (cm.t > 0.35 && d > 0.2) { var sp = Math.min(d, 2.8 * dt); cm.x += dx / d * sp; cm.z += dz / d * sp; cm.walk = true; cm.wantYaw = Math.atan2(dx, dz); } else cm.walk = cm.t <= 0.35 ? false : cm.walk;
-          if ((d < 0.3 && cm.z > 10) || cm.t > 14) { scene.remove(cm.m); delete custs[id]; continue; }
+          if ((d < 0.3 && cm.z > 10) || cm.t > 14) { gone(cm.m); delete custs[id]; continue; }
         } else {
           var ddx = cm.tx - cm.x, ddz = cm.tz - cm.z; cm.x = cm.tx; cm.z = cm.tz;
           cm.wantYaw = Math.hypot(ddx, ddz) > 1e-4 ? Math.atan2(ddx, ddz) : Math.PI / 2;   // in line they face the counter (+x)
@@ -756,7 +760,7 @@
         pd.g.userData.fill.scale.z = Math.max(0.001, pd.fill); pd.g.userData.fill.visible = pd.fill > 0.002;
         var onIt = s.p.pad === p.id;
         pd.g.userData.dash.material.opacity = onIt ? 1 : 0.8 + 0.2 * Math.sin(t * 4);
-        pd.g.userData.base.material.opacity = onIt ? 0.45 : 0.28;
+        pd.g.userData.base.material.opacity = onIt ? 0.55 : 0.42;
       });
       // areas opening: the shade lifts, and the fences between it and open land drop away
       D.AREAS.forEach(function (a) {
@@ -843,7 +847,7 @@
       people.forEach(function (pp, i) { if (pp && core.H[i]) { pp.x = core.H[i].x; pp.z = core.H[i].z; } });
     };
     W.render = function () { renderer.render(scene, camera); };
-    W.resetPeople = function () { people.forEach(function (pp) { if (pp) scene.remove(pp.m); }); people.length = 0; for (var id in custs) scene.remove(custs[id].m); custs = {}; };
+    W.resetPeople = function () { people.forEach(function (pp) { if (pp) gone(pp.m, pp.driver); }); people.length = 0; for (var id in custs) gone(custs[id].m); custs = {}; };
     void tAll;
     return W;
   };

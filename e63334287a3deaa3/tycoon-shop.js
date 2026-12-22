@@ -29,15 +29,26 @@
  * not owned yet) opens it at that pass.
  * INSTANT BUY. When the player is short of cash for something in the game, TycoonShop.quickOffer(short) gives the smallest
  * cash product that covers it ({ id, name, cash, price } with price like '\uD83E\uDD6D 8', or null), and
- * TycoonShop.quickBuy(short, label, done) asks "Buy a Cash Bag for 37 mangos and get <label> now?", buys it, pays the cash
- * in and then calls done() so the game finishes the purchase. TycoonShop.price(id) is any pass or product's price label.
+ * TycoonShop.quickBuy(short, label, done) opens a small card for it (what it is for, the pack, its cash and its price),
+ * buys that pack, pays the cash in and then calls done() so the game finishes the purchase. short is the cash missing, or a
+ * function that works it out right now (best where the price or the cash can move under the card: a pad that is paid into,
+ * a foreman who buys things). With a number, cash the core has spent since (core.S.cash) counts as missing too. A pack that
+ * no longer covers it is offered again instead of sold, and one that falls a little short is topped up, so the thing the
+ * player paid for is always bought. TycoonShop.price(id) is any pass or product's price label.
+ *
+ * WHAT IS SHOWN IS WHAT IS SOLD. render() notes the item, price and cash amount behind every button it draws (`shown`), and
+ * a click buys exactly that note: the Buy now card keeps the offer it opened with, and a price that changed since is drawn
+ * again (with a line saying so, and the buttons dead for a moment) instead of charged. The cash amount shown is a promise
+ * too: income moves while a card is open, so it is kept (localStorage 'tycoonshop:due') until the grant arrives, and the
+ * grant pays that much or what the pack is worth by then, whichever is more.
  *
  * A GAME USES IT like this (after loading ../wallet.js and ../tycoon-shop.js; captains.js is already in its <head>):
  *   TycoonShop.perksNow('heartwood')   the passes this browser last saw on the account, for core.setPerks() before the
  *                                      save's offline earnings are worked out (the server answer follows a moment later)
  *   TycoonShop.attach({ game: 'heartwood', core, toast: fn(text) })   once the save is loaded. core must have
  *                                      setPerks(perks), addBoost(id, mult, seconds), cashFor(seconds), grant(cash, why),
- *                                      redeem(id, fn). toast is the game's own one-line message (optional).
+ *                                      redeem(id, fn). toast is the game's own one-line message (optional). Pass a redeem
+ *                                      that saves straight after it pays: the purchase is claimed on the server next.
  * Perks from passes are never saved in the game: they follow the Google account, on every device.
  */
 (function () {
@@ -61,16 +72,16 @@
     ],
     motherlode: [
       { id: 'x2', name: '2x Profits', rbx: 449, ico: 'x2', desc: 'Every ore sale pays double, for good.' },
-      { id: 'auto', name: 'Auto-Run', rbx: 299, ico: 'auto', desc: 'Every shaft, the lift and the warehouse run themselves, no manager needed.' },
-      { id: 'speed', name: 'Faster Crews', rbx: 199, ico: 'speed', desc: 'Miners, haulers and the lift move 50% faster.' },
-      { id: 'storage', name: 'Deep Bins', rbx: 149, ico: 'box', desc: 'Every shaft bin and surface store holds twice as much.' },
+      { id: 'auto', name: 'Auto-Run', rbx: 299, ico: 'auto', desc: 'Every shaft, the lift and the minecart run themselves, no managers needed. Nobody slacks off or stops for coffee.' },
+      { id: 'speed', name: 'Faster Crews', rbx: 199, ico: 'speed', desc: 'Miners, the lift and the minecart move 50% faster.' },
+      { id: 'storage', name: 'Deep Bins', rbx: 149, ico: 'box', desc: 'Every shaft’s crate and the ore pile hold twice as much.' },
       { id: 'offline', name: 'Idle Pro', rbx: 199, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
       { id: 'lift', name: 'Express Lift', rbx: 249, ico: 'lift', desc: 'The lift carries twice as much, in a gold-trimmed cage.' }
     ],
     gearhead: [
       { id: 'x2', name: '2x Profits', rbx: 449, ico: 'x2', desc: 'Every job and every sale pays double, for good.' },
       { id: 'auto', name: 'Auto-Collect', rbx: 299, ico: 'auto', desc: 'Pay from finished jobs and sales goes straight into your cash.' },
-      { id: 'speed', name: 'Turbo Crew', rbx: 199, ico: 'speed', desc: 'Every employee works 50% faster.' },
+      { id: 'speed', name: 'Turbo Crew', rbx: 199, ico: 'speed', desc: 'Mechanics, valets, detailers, cashiers, restorers and sales staff work 50% faster and slack off half as often.' },
       { id: 'vip', name: 'VIP', rbx: 375, ico: 'crown', desc: 'VIP customers with bigger jobs start to visit, and you get a gold VIP tag.' },
       { id: 'offline', name: 'Idle Pro', rbx: 199, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
       { id: 'car', name: 'Founder’s Car', rbx: 499, ico: 'car', desc: 'An exclusive black-and-gold car of your own to drive. Never sold.' }
@@ -78,25 +89,48 @@
   };
   // The same products in every game. cash: minutes of the player's current income; boost: [multiplier, seconds].
   // Sold in every game, after its own six. Extra Hands are cheap, so players top up their crew a little at a time.
+  // Their text says which helpers, because it differs by game (crewDesc below; the code: core.js padMax in heartwood,
+  // handMax in motherlode, staffCap in gearhead), and that a hire still costs the game's own cash.
   var SHARED = [
-    { id: 'crew1', name: 'Extra Hands I', rbx: 99, ico: 'crew', desc: 'Hire 1 more of every helper, past the usual max.' },
-    { id: 'crew2', name: 'Extra Hands II', rbx: 149, ico: 'crew', desc: 'Hire 1 more of every helper again.' },
-    { id: 'crew3', name: 'Extra Hands III', rbx: 199, ico: 'crew', desc: 'One more of every helper on top of that.' },
+    { id: 'crew1', name: 'Extra Hands I', rbx: 99, ico: 'crew' },
+    { id: 'crew2', name: 'Extra Hands II', rbx: 149, ico: 'crew' },
+    { id: 'crew3', name: 'Extra Hands III', rbx: 199, ico: 'crew' },
     { id: 'mega', name: 'Mega Profits', rbx: 799, ico: 'x2', desc: 'Another 2x on every sale. With 2x Profits, that is 4x.' }
   ];
+  var crewDesc = {
+    heartwood: 'Room for 1 more lumberjack in each area, 1 more carrier, forklift driver and foreman. You still pay each hire in game cash.',
+    motherlode: 'Room for 1 more hired hand in every shaft, +25% output each. You still pay each hire in game cash.',
+    gearhead: 'Room for 1 more of every kind of helper you have unlocked. You still pay each hire in game cash.'
+  };
+  var crewHead = { heartwood: 'More helpers: past the usual max', motherlode: 'More hired hands: past the usual max', gearhead: 'More helpers: past the usual max' };
   // Each game gets its own copy of the shared passes, so a live price change for one game's pass (reprice, below) stays in
   // that game.
-  Object.keys(PASSES).forEach(function (g) { PASSES[g] = PASSES[g].concat(SHARED.map(function (x) { var c = {}; for (var k in x) c[k] = x[k]; return c; })); });
+  Object.keys(PASSES).forEach(function (g) { PASSES[g] = PASSES[g].concat(SHARED.map(function (x) { var c = {}; for (var k in x) c[k] = x[k]; if (!c.desc) c.desc = crewDesc[g]; return c; })); });
 
   var PRODUCTS = [
     { id: 'cash5', name: 'Cash Bag', rbx: 25, ico: 'cash', cash: 5, desc: '5 minutes of your income, now.' },
     { id: 'cash15', name: 'Cash Crate', rbx: 79, ico: 'cash', cash: 15, desc: '15 minutes of your income, now.' },
     { id: 'cash60', name: 'Cash Truck', rbx: 249, ico: 'cash', cash: 60, desc: 'An hour of your income, now.' },
     { id: 'cash240', name: 'Cash Vault', rbx: 749, ico: 'cash', cash: 240, desc: 'Four hours of your income, now. The best value.' },
-    { id: 'boost10', name: '2x Boost: 10 minutes', rbx: 49, ico: 'bolt', boost: [2, 600], desc: 'All income doubled for 10 minutes.' },
-    { id: 'boost30', name: '2x Boost: 30 minutes', rbx: 99, ico: 'bolt', boost: [2, 1800], desc: 'All income doubled for 30 minutes. Stacks with 2x Profits.' },
-    { id: 'boost120', name: '2x Boost: 2 hours', rbx: 299, ico: 'bolt', boost: [2, 7200], desc: 'All income doubled for 2 hours. Stacks with 2x Profits.' }
+    { id: 'boost10', name: '2x Boost: 10 minutes', rbx: 49, ico: 'bolt', boost: [2, 600], desc: 'Every sale pays double for 10 minutes.' },
+    { id: 'boost30', name: '2x Boost: 30 minutes', rbx: 99, ico: 'bolt', boost: [2, 1800], desc: 'Every sale pays double for 30 minutes. Stacks with 2x Profits.' },
+    { id: 'boost120', name: '2x Boost: 2 hours', rbx: 299, ico: 'bolt', boost: [2, 7200], desc: 'Every sale pays double for 2 hours. Stacks with 2x Profits.' }
   ];
+  // An item's text in this game, for this player. Boosts: what they double, and that they run down while the player is away
+  // too (every tycoon's away pay counts them, so a game that stops doing that must change this text and tycoon-ads.js). Idle
+  // Pro: the away rate the player has now (core.offlineEff(), which upgrades can have raised past 50% in Idle Garage
+  // Tycoon) and the hours they have now (core.offlineCap(), which Star Powers raise in Idle Mine Tycoon).
+  function textOf(it, own) {
+    if (it.boost) return L(G.game === 'gearhead' ? 'Every job and every sale pays double for {t}.' : 'Every sale pays double for {t}.', { t: L(it.boost[1] < 3600 ? it.boost[1] / 60 + ' minutes' : it.boost[1] / 3600 + ' hours') }) +
+      (it.boost[1] > 600 ? ' ' + L('Stacks with 2x Profits.') : '') + ' ' + L('It keeps counting down while you are away.');
+    if (it.id === 'offline' && G.core.offlineEff && G.core.offlineCap) try {
+      var p = Math.round(G.core.offlineEff() * 100), h = Math.round(G.core.offlineCap() / 360) / 10;
+      if (!(p > 0 && h > 0)) return L(it.desc);
+      if (own) return L('Away earnings at the full 100%, for up to {h} hours.', { h: h });
+      return L(p < 100 ? 'Away earnings at 100% instead of {p}%, for up to {h} hours instead of {g}.' : 'Away earnings at the full 100%, for up to {h} hours instead of {g}.', { p: p, h: h + 3, g: h });
+    } catch (e) {}
+    return L(it.desc);
+  }
   // Each item's Robux price (rbx) becomes US dollars (usd, to the cent), and that becomes mangos the same way as wallet.js
   // and cosmetics.js (see there); each item then gets em (whole emeralds) or mg (whole mangos, under $0.99) for the server
   // catalogue and the buttons.
@@ -125,7 +159,8 @@
   var CATALOG = { usdToMangos: usdToMangos, MPE: MPE, GAMES: GAMES, PASSES: PASSES, PRODUCTS: PRODUCTS, reprice: reprice };
 
   var api = window.TycoonShop = { CATALOG: CATALOG };
-  if (!window.document || !document.createElement || !window.localStorage || /^build$/.test((window.location || {}).hostname)) return;   // server-data.js reads CATALOG only
+  // (Blocked or missing storage doesn't stop the shop: every use of it below is guarded, it just remembers nothing.)
+  if (!window.document || !document.createElement || /^build$/.test((window.location || {}).hostname)) return;   // server-data.js reads CATALOG only
 
   // ---------------------------------------------------------------- state
   var API = /(^|\.)ascoding11\.com$/.test(location.hostname) ? '/api/' : 'https://ascoding11.com/api/';
@@ -137,6 +172,11 @@
   function fill(s, v) { return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : s; }
   function lsGet() { try { var o = JSON.parse(localStorage.getItem(CACHE) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   function lsSet(o) { try { localStorage.setItem(CACHE, JSON.stringify(o)); } catch (e) {} }
+  // The cash amounts promised on a button that was tapped, by game and pack, until their grants are paid in (deliver).
+  // They are kept in localStorage too, in case the page closes between paying and the cash arriving.
+  var DUE = 'tycoonshop:due', due = null;
+  function dues() { if (!due) { try { due = JSON.parse(localStorage.getItem(DUE) || 'null'); } catch (e) {} if (!due || typeof due !== 'object') due = {}; } return due; }
+  function setDue(what, cash) { var d = dues(), k = G.game + ':' + what; if (cash > 0) d[k] = cash; else delete d[k]; try { localStorage.setItem(DUE, JSON.stringify(d)); } catch (e) {} }
   function rid() { var s = '', a = new Uint8Array(16); try { crypto.getRandomValues(a); } catch (e) { for (var j = 0; j < 16; j++) a[j] = Math.random() * 256; } for (var i = 0; i < 16; i++) s += 'abcdefghijklmnopqrstuvwxyz0123456789'.charAt(a[i] % 36); return s; }
   function passOf(game, id) { return (PASSES[game] || []).filter(function (p) { return p.id === id; })[0] || null; }
   function prodOf(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0] || null; }
@@ -221,13 +261,18 @@
   function applyPerks() { if (G && G.core && G.core.setPerks) try { G.core.setPerks(perksFrom(SV.owned, G.game, allPasses(G.game))); } catch (e) {} }
   function applyProduct(k) {
     var p = prodOf(k), c = G.core; if (!p) return '';
-    if (p.cash) { var amt = Math.max(0, +c.cashFor(p.cash * 60) || 0); c.grant(amt, p.name); return L('{n}: +{m}', { n: L(p.name), m: money(amt) }); }
+    if (p.cash) {
+      var amt = Math.max(0, +c.cashFor(p.cash * 60) || 0, +dues()[G.game + ':' + p.id] || 0); setDue(p.id, 0);
+      if (buying) { var gap = missing(buying); if (gap > amt && gap < amt * 4) amt = gap * 1.000001; }   // Buy now: a foreman spent some meanwhile, so top it up 
+      c.grant(amt, p.name); return L('{n}: +{m}', { n: L(p.name), m: money(amt) });
+    }
     if (p.boost) { c.addBoost('paid2x', p.boost[0], p.boost[1]); return L('{n} is on', { n: L(p.name) }); }
     return '';
   }
   var claiming = false;
   function deliver() {
     if (!G || claiming) return;
+    if (window.Tycoon && Tycoon.tabOk && !Tycoon.tabOk()) return;   // a newer tab has the save, so its shop collects (tycoon.js oneTab)
     var mine = SV.grants.filter(function (g) { return g.g === G.game; });
     if (!mine.length) return;
     var ids = [];
@@ -262,15 +307,16 @@
   function svg(k, cls) { return '<svg class="' + (cls || 'ts-i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || '') + '</svg>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function emStr(n) { return L(n === 1 ? '{n} emerald' : '{n} emeralds', { n: n }); }
+  function mgStr(n) { return L(n === 1 ? '{n} mango' : '{n} mangos', { n: n }); }
   // An item's price: in mangos for the server, as words for the confirm step, and as a short chip for buttons.
   var GEM = '\uD83D\uDC8E', MANGO = '\uD83E\uDD6D';
   function mangosOf(it) { return it.mg ? it.mg : it.em * MPE; }
-  function priceWords(it) { return it.mg ? L(it.mg === 1 ? '{n} mango' : '{n} mangos', { n: it.mg }) : emStr(it.em); }
+  function priceWords(it) { return it.mg ? mgStr(it.mg) : emStr(it.em); }
   function priceChip(it) { return it.mg ? MANGO + ' ' + it.mg : GEM + ' ' + it.em; }
   function balStr(m) {
     if (SV.captain) return L('Captain: free');
     var e = Math.floor(m / MPE), r = m - e * MPE;
-    return r ? L('{e} emeralds {m} mangos', { e: e, m: r }) : emStr(e);
+    return r ? (e ? emStr(e) + ' ' : '') + mgStr(r) : emStr(e);
   }
 
   var CSS = '.ts-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef2ef;user-select:none;-webkit-user-select:none}' +
@@ -286,14 +332,17 @@
     '.ts-it .ts-i{width:30px;height:30px;flex:none;color:#7ff0b0;background:rgba(60,220,140,.12);border-radius:9px;padding:5px;box-sizing:border-box}' +
     '.ts-it b{display:block;font-size:15px}.ts-it small{display:block;color:#b9c8c0;font-weight:500;font-size:12.5px;margin:2px 0 7px}.ts-it em{font-style:normal;color:#ffd77a;font-size:12.5px;display:block;margin:-4px 0 6px}' +
     '.ts-b{border:0;border-radius:9px;padding:7px 12px;font:inherit;font-weight:800;cursor:pointer;background:#2fd384;color:#06210f;min-height:34px}.ts-b[disabled]{opacity:.5;cursor:default}.ts-b.sure{background:#ffcf4a;color:#2a1c00}.ts-b.own{background:transparent;color:#7ff0b0;border:1px solid rgba(60,220,140,.4)}' +
-    '.ts-b.alt{background:rgba(255,255,255,.1);color:#fff}.ts-msg{margin:8px 2px 0;min-height:18px;color:#ffd77a}.ts-msg.bad{color:#ff9a8a}' +
+    'a.ts-b{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}.ts-b.alt{background:rgba(255,255,255,.1);color:#fff}.ts-msg{margin:8px 2px 0;min-height:18px;color:#ffd77a}.ts-msg.bad{color:#ff9a8a}' +
     '.ts-ft{margin:12px 2px 0;color:#8ea398;font-weight:500;font-size:12px}.ts-ft a{color:#7ff0b0}' +
     '.ts-gate{padding:22px 6px;text-align:center}.ts-gate p{margin:0 0 12px;color:#c9d6cf;font-weight:500}' +
     '.ts-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483001;background:#12301f;color:#bfffd9;border:1px solid rgba(60,220,140,.5);border-radius:999px;padding:8px 16px;font:700 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .4s}' +
     '.ts-small{width:min(400px,100%)}.ts-q{padding:4px 2px 2px}.ts-q p{margin:0 0 12px;color:#dfe9e3;font-weight:600;font-size:15px}.ts-q .ts-it{margin-bottom:12px}.ts-row{display:flex;gap:8px;flex-wrap:wrap}.ts-row .ts-b{flex:1;min-height:42px;font-size:15px}' +
     '.ts-perk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px;padding:9px 11px;border:1px solid rgba(255,211,77,.45);border-radius:12px;background:rgba(255,211,77,.07)}.ts-perk b{font-size:14px}.ts-perk small{flex:1 1 220px;color:#c9d6cf;font-weight:500;font-size:12.5px}.ts-seg{display:flex;gap:4px}.ts-seg .ts-b{min-height:32px;padding:5px 14px}.ts-seg .ts-b[aria-pressed="false"]{background:rgba(255,255,255,.08);color:#dfe9e3}' +
     '@media (max-width:520px){.ts-card{padding:12px}.ts-grid{grid-template-columns:1fr}.ts-hd h2{font-size:18px}}';
+  var buying = null;           // the Buy now card whose pack is being paid in right now
   var ov = null, msgT = 0, sure = '', sureT = 0, qb = null;
+  var shown = {}, hold = 0;    // what each button on screen sells: 'pass:x2' / 'prod:cash5' -> { price (mangos), cash }; hold: buttons are dead until then
+  function worth(p) { var v = 0; if (p.cash) try { v = Math.max(0, +G.core.cashFor(p.cash * 60) || 0); } catch (e) {} return v; }
   function ensureCss() { if (document.getElementById('ts-css')) return; var s = document.createElement('style'); s.id = 'ts-css'; s.textContent = CSS; document.head.appendChild(s); }
   function toastEl(t) {
     ensureCss();
@@ -326,7 +375,7 @@
     try { el.scrollIntoView({ block: 'center' }); } catch (e) {}
     el.classList.add('ts-hl'); setTimeout(function () { el.classList.remove('ts-hl'); }, 1600);
   }
-  function close() { qb = null; if (ov && ov.parentNode) ov.parentNode.removeChild(ov); sure = ''; try { document.dispatchEvent(new CustomEvent('tycoon:shop', { detail: { open: false } })); } catch (e) {} }
+  function close() { qb = null; shown = {}; hold = 0; if (ov && ov.parentNode) ov.parentNode.removeChild(ov); sure = ''; try { document.dispatchEvent(new CustomEvent('tycoon:shop', { detail: { open: false } })); } catch (e) {} }
   api.open = function (section) { if (G && shopOpen()) { qb = null; open(section); } }; api.close = close; api.isOpen = function () { return !!(ov && ov.parentNode); };
   // While the panel is open it has the keyboard, wherever focus is (a purchase redraws it, dropping focus to the page):
   // Esc closes it and the game never sees a key, so WASD and the game's own Esc menu don't fire under it.
@@ -338,7 +387,8 @@
 
   function render() {
     if (!ov || !ov.parentNode || !G) return;
-    var game = G.game, h = '';
+    var game = G.game, h = '', was = shown, moved = false;
+    shown = {};
     h += '<div class="ts-card' + (qb ? ' ts-small' : '') + '"><div class="ts-hd"><h2>' + esc(qb ? L('Buy now') : L('{g} Shop', { g: GAMES[game] })) + '</h2>';
     if (SV.signedIn && !SV.closed) h += '<span class="ts-bal">' + svg('gem') + esc(balStr(SV.balance)) + '</span>';
     if (SV.test) h += '<span class="ts-tag">' + esc(L('Test mode')) + '</span>';
@@ -357,20 +407,22 @@
     else {
       var passHtml = function (p) {
         var own = hasPass(game, p.id), k = 'pass:' + p.id;
-        return '<div class="ts-it" data-sec="' + p.id + '">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' +
+        shown[k] = { price: mangosOf(p), cash: 0 };
+        return '<div class="ts-it" data-sec="' + p.id + '">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(textOf(p, own)) + '</small>' +
           (own ? '<button type="button" class="ts-b own" disabled>' + esc(L('Owned')) + '</button>'
             : '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: priceWords(p) }) : priceChip(p)) + '</button>') + '</div></div>';
       };
       var mine = (PASSES[game] || []).filter(function (p) { return !/^crew/.test(p.id); }), crew = (PASSES[game] || []).filter(function (p) { return /^crew/.test(p.id); });
       h += '<div class="ts-h3" data-sec="passes">' + esc(L('Game passes: buy once, keep for good')) + '</div><div class="ts-grid">' + mine.map(passHtml).join('') + '</div>';
-      if (crew.length) h += '<div class="ts-h3">' + esc(L('More helpers: past the usual max')) + '</div><div class="ts-grid">' + crew.map(passHtml).join('') + '</div>';
+      if (crew.length) h += '<div class="ts-h3">' + esc(L(crewHead[game])) + '</div><div class="ts-grid">' + crew.map(passHtml).join('') + '</div>';
       h += '<div class="ts-h3">' + esc(L('Cash and boosts: buy any time')) + '</div><div class="ts-grid">';
       var secs = {};
       PRODUCTS.forEach(function (p) {
         var k = 'prod:' + p.id, now = '', sec = p.cash ? 'cash' : 'boost', tag = secs[sec] ? '' : ' data-sec="' + sec + '"';
         secs[sec] = 1;
-        if (p.cash) { var v = 0; try { v = G.core.cashFor(p.cash * 60); } catch (e) {} now = L('Worth {m} right now', { m: money(v) }); }
-        h += '<div class="ts-it"' + tag + '>' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(L(p.desc)) + '</small>' + (now ? '<em>' + esc(now) + '</em>' : '') +
+        shown[k] = { price: mangosOf(p), cash: sure === k && was[k] ? was[k].cash : worth(p) };   // a price tapped once keeps its amount
+        if (p.cash) now = L('Worth {m} right now', { m: money(shown[k].cash) });
+        h += '<div class="ts-it"' + tag + '>' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(textOf(p)) + '</small>' + (now ? '<em data-w="' + k + '">' + esc(now) + '</em>' : '') +
           '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: priceWords(p) }) : priceChip(p)) + '</button></div></div>';
       });
       h += '</div><div class="ts-msg" id="ts-msg"></div>';
@@ -379,7 +431,19 @@
     h += '</div>';
     ov.innerHTML = h;
     if (SV.ready) focusWant();
+    // a price that changed while the panel was open: say so, and let no tap already on its way buy at the new one
+    for (var sk in shown) if (was[sk] && was[sk].price !== shown[sk].price) moved = true;
+    if (moved) { sure = ''; hold = Date.now() + 900; msg(L('A price just changed. Check it before you tap.'), true); }
   }
+  // The "Worth ... right now" amounts follow the player's income while the shop is open.
+  setInterval(function () {
+    if (!api.isOpen() || qb || busy || !G) return;
+    var els = ov.querySelectorAll('[data-w]');
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute('data-w'), p = prodOf(k.split(':')[1]); if (!p || !shown[k] || sure === k) continue;
+      shown[k].cash = worth(p); els[i].textContent = L('Worth {m} right now', { m: money(shown[k].cash) });
+    }
+  }, 1000);
   function msg(t, bad) { var m = ov && ov.querySelector('#ts-msg'); if (!m) return; m.textContent = t || ''; m.className = 'ts-msg' + (bad ? ' bad' : ''); clearTimeout(msgT); if (t) msgT = setTimeout(function () { if (m) m.textContent = ''; }, 6000); }
   function onClick(e) {
     var b = e.target.closest && e.target.closest('[data-a]'); if (!b) return;
@@ -388,7 +452,14 @@
     if (a === 'perks') { var C = window.BackRoomCaptains; if (C && C.setPerks && captain()) C.setPerks(G.game, b.getAttribute('data-v') === '1'); return; }
     if (a === 'retry') { SV.ready = false; render(); return refresh(); }
     if (a === 'full') { qb = null; want = 'cash'; render(); return; }
-    if (a === 'qbuy') { var o = qb && quickOffer(qb.short); if (o) buy('prod:' + o.id, qb); return; }
+    if ((a === 'qbuy' || a === 'buy') && Date.now() < hold) return;
+    if (a === 'qbuy') {
+      if (!qb || !qb.offer) return;
+      if (missing(qb) > qb.offer.cash * 1.25) {          // the cash moved so far that this pack is too small: offer the right one, sell nothing
+        quote(qb, missing(qb)); hold = Date.now() + 900; render(); msg(L('Your cash changed. Check the pack before you tap.'), true); return;
+      }
+      buy('prod:' + qb.offer.id, qb); return;
+    }
     if (a === 'signin') {
       store().then(function (St) { if (!St || !St.signIn) throw new Error('no'); return St.signIn(); }).then(function () { SV.ready = false; render(); return refresh(); }, function () { SV.error = L('Couldn’t sign in. Try again.'); render(); });
       return;
@@ -402,18 +473,25 @@
   function buy(k, q) {
     if (busy || !G) return;
     var parts = k.split(':'), what = parts[1], isPass = parts[0] === 'pass', item = isPass ? passOf(G.game, what) : prodOf(what);
-    if (!item) return;
+    var tag = shown[k];                                  // what the button that was tapped says
+    if (!item || !tag) return;
+    if (tag.price !== mangosOf(item)) { render(); return; }   // the price moved under it: draw the new one, charge nothing
+    if (tag.cash > 0) setDue(what, tag.cash);
     busy = true; render(); msg(L('Buying…'));
     // expect: the price shown; if an owner has raised it since, nothing is charged and the new prices come back (409 price).
-    call('wallet/tycoon', { game: G.game, what: what, req: rid(), expect: mangosOf(item) }).then(function (d) {
+    call('wallet/tycoon', { game: G.game, what: what, req: rid(), expect: tag.price }).then(function (d) {
       busy = false;
+      buying = q || null;
       if (d.state) adopt(d.state);                       // passes switch on and the grant is applied and claimed in adopt()
+      buying = null;
       if (isPass) say(L('{n} is yours', { n: L(item.name) }));
       if (q) { close(); try { q.fn && q.fn(); } catch (e) {} return; }   // instant buy: the cash is in, so the game finishes the purchase
       msg(L('Done. Thanks for supporting the site!'));
     }, function (e) {
       busy = false;
+      if (e.reason && e.reason !== 'server' && tag.cash > 0) setDue(what, 0);   // refused, so nothing is on its way (a lost connection may still have bought it)
       if (e.reason === 'price' && e.data && Object.prototype.hasOwnProperty.call(e.data, 'prices')) reprice(e.data.prices);
+      if (e.reason === 'funds' && e.data && e.data.need > 0) SV.balance = Math.max(0, tag.price - e.data.need);   // so Buy now offers emeralds instead
       render();
       if (e.reason === 'funds') msg(L(q ? 'You need {n} more.' : 'You need {n} more. Get emeralds below.', { n: balStr((e.data && e.data.need) || 0) }), true);
       else if (e.reason === 'signin') { SV.signedIn = false; render(); }
@@ -429,22 +507,37 @@
     PRODUCTS.forEach(function (p) {
       if (!p.cash || best) return;
       var v = 0; try { v = +G.core.cashFor(p.cash * 60) || 0; } catch (e) {}
-      if (v >= short) best = { id: p.id, name: L(p.name), cash: v, price: priceChip(p), words: priceWords(p) };
+      if (v >= short) best = { id: p.id, name: L(p.name), cash: v, price: priceChip(p) };
     });
     return best;
   }
+  // The cash still missing for what the card is for. NaN and Infinity (a pad that is gone) count as nothing missing.
+  function cashNow() { try { var c = G.core.S.cash; return typeof c === 'number' && isFinite(c) ? c : null; } catch (e) { return null; } }
+  function missing(q) {
+    var v = q.short, c = cashNow();
+    try { v = q.live ? +q.live() : c != null && q.cash != null ? q.short + q.cash - c : q.short; } catch (e) {}
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+  function quote(q, short) { q.short = short; q.cash = cashNow(); q.offer = null; }
   function quickHtml() {
-    var o = quickOffer(qb.short), p = o && prodOf(o.id);
+    var o = qb.offer || (qb.offer = quickOffer(qb.short)), p = o && prodOf(o.id);   // one offer for as long as the card is open
     if (!o) return '<div class="ts-q"><p>' + esc(L('That costs more than our biggest cash pack right now.')) + '</p><div class="ts-row"><button type="button" class="ts-b alt" data-a="full">' + esc(L('See the shop')) + '</button></div></div>';
-    return '<div class="ts-q"><p>' + esc(L('You are {m} short for {l}.', { m: money(qb.short), l: qb.label })) + '</p>' +
-      '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(o.name) + ': +' + esc(money(o.cash)) + '</b><small>' + esc(L('Buy it and {l} is yours straight away.', { l: qb.label })) + '</small></div></div>' +
-      '<div class="ts-row"><button type="button" class="ts-b" data-a="qbuy"' + (busy ? ' disabled' : '') + '>' + esc(L('Buy for {p}', { p: o.words })) + '</button>' +
-      '<button type="button" class="ts-b alt" data-a="full">' + esc(L('More options')) + '</button></div><div class="ts-msg" id="ts-msg"></div></div>';
+    shown['prod:' + o.id] = { price: mangosOf(p), cash: o.cash };
+    // Not enough emeralds: the button goes to where they are sold (another tab; coming back to this one looks again).
+    var broke = !SV.captain && SV.balance < mangosOf(p), buyB = broke
+      ? '<a class="ts-b" href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a>'
+      : '<button type="button" class="ts-b" data-a="qbuy"' + (busy ? ' disabled' : '') + '>' + esc(L('Buy for {p}', { p: priceWords(p) })) + '</button>';
+    return '<div class="ts-q"><p><b>' + esc(qb.label) + '</b><br>' + esc(L('You need {n} more.', { n: money(qb.short) })) + '</p>' +
+      '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + ': +' + esc(money(o.cash)) + '</b><small>' + esc(L('Pays for it right away. Any cash left over is yours.')) + '</small></div></div>' +
+      (broke ? '<p>' + esc(L('It costs {p} and you have {b}.', { p: priceWords(p), b: balStr(SV.balance) })) + '</p>' : '') +
+      '<div class="ts-row">' + buyB + '<button type="button" class="ts-b alt" data-a="full">' + esc(L('More options')) + '</button></div><div class="ts-msg" id="ts-msg"></div></div>';
   }
   api.quickOffer = function (short) { return api.available() ? quickOffer(short) : null; };
   api.quickBuy = function (short, label, done) {
-    if (!api.available() || !(short > 0)) return false;
-    qb = { short: short, label: String(label || ''), fn: done }; open('');
+    var live = typeof short === 'function' ? short : null;
+    if (live) short = +live();
+    if (!api.available() || !(short > 0) || !isFinite(short)) return false;
+    shown = {}; qb = { live: live, label: String(label || ''), fn: done }; quote(qb, short); open('');
     return true;
   };
   api.price = function (id) { var it = (G && passOf(G.game, id)) || prodOf(id); return it ? priceChip(it) : ''; };
@@ -494,7 +587,7 @@
     'Owner passes': 'Pases de dueño', 'On': 'Sí', 'Off': 'No',
     'On: as a captain you own every pass here for free.': 'Sí: como capitán tienes gratis todos los pases de este juego.',
     'Off: you play with only what your account bought, like everyone else.': 'No: juegas solo con lo que compró tu cuenta, como todos los demás.',
-    '{n} emerald': '{n} esmeralda', '{n} emeralds': '{n} esmeraldas', '{e} emeralds {m} mangos': '{e} esmeraldas {m} mangos',
+    '{n} emerald': '{n} esmeralda', '{n} emeralds': '{n} esmeraldas', 'It costs {p} and you have {b}.': 'Cuesta {p} y tienes {b}.',
     'Opening your wallet…': 'Abriendo tu billetera…', 'Sign in with Google': 'Iniciar sesión con Google', 'Try again': 'Reintentar',
     'Passes and boosts belong to your Google account, so they work on every device you sign in on.': 'Los pases y potenciadores son de tu cuenta de Google, así que funcionan en cualquier dispositivo donde inicies sesión.',
     'The shop isn’t open yet.': 'La tienda todavía no está abierta.', 'Sign in with Google to use the shop.': 'Inicia sesión con Google para usar la tienda.',
@@ -511,11 +604,11 @@
     'Every sale pays double, for good.': 'Cada venta paga el doble, para siempre.', 'Every ore sale pays double, for good.': 'Cada venta de mineral paga el doble, para siempre.',
     'Every job and every sale pays double, for good.': 'Cada trabajo y cada venta pagan el doble, para siempre.',
     'Money banks itself, and finished planks fly to you from a few steps away.': 'El dinero se guarda solo y las tablas terminadas vuelan hacia ti desde unos pasos.',
-    'Every shaft, the lift and the warehouse run themselves, no manager needed.': 'Cada pozo, el ascensor y el depósito funcionan solos, sin gerente.',
+    'Every shaft, the lift and the minecart run themselves, no managers needed. Nobody slacks off or stops for coffee.': 'Cada pozo, el ascensor y la vagoneta funcionan solos, sin gerentes. Nadie holgazanea ni para a tomar café.',
     'Pay from finished jobs and sales goes straight into your cash.': 'El pago de trabajos y ventas va directo a tu dinero.',
     'Every worker, truck and machine works 50% faster.': 'Cada trabajador, camión y máquina trabaja un 50% más rápido.',
-    'Miners, haulers and the lift move 50% faster.': 'Mineros, cargadores y el ascensor van un 50% más rápido.', 'Every employee works 50% faster.': 'Cada empleado trabaja un 50% más rápido.',
-    'Carry twice as much, and every pile and helper holds double.': 'Carga el doble, y cada pila y ayudante guarda el doble.', 'Every shaft bin and surface store holds twice as much.': 'Cada tolva y depósito de superficie guarda el doble.',
+    'Miners, the lift and the minecart move 50% faster.': 'Los mineros, el ascensor y la vagoneta van un 50% más rápido.', 'Mechanics, valets, detailers, cashiers, restorers and sales staff work 50% faster and slack off half as often.': 'Mecánicos, valets, detalladores, cajeros, restauradores y vendedores trabajan un 50% más rápido y holgazanean la mitad.',
+    'Carry twice as much, and every pile and helper holds double.': 'Carga el doble, y cada pila y ayudante guarda el doble.', 'Every shaft’s crate and the ore pile hold twice as much.': 'El cajón de cada pozo y el montón de mineral guardan el doble.',
     'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.': 'Ganancias mientras no estás al 100% en vez del 50%, hasta 6 horas en vez de 3.',
     'Your own axe or saw hits twice as hard, and shines gold.': 'Tu propia hacha o sierra pega el doble de fuerte y brilla dorada.',
     'The lift carries twice as much, in a gold-trimmed cage.': 'El ascensor lleva el doble, en una jaula con detalles dorados.',
@@ -523,18 +616,24 @@
     'An exclusive black-and-gold car of your own to drive. Never sold.': 'Un auto exclusivo negro y dorado para manejar. Nunca se vende.',
     '15 minutes of your income, now.': '15 minutos de tus ingresos, ya.', 'An hour of your income, now.': 'Una hora de tus ingresos, ya.',
     'Four hours of your income, now. The best value.': 'Cuatro horas de tus ingresos, ya. El mejor precio.',
-    'All income doubled for 30 minutes. Stacks with 2x Profits.': 'Todos los ingresos al doble por 30 minutos. Se suma a Ganancias x2.',
-    'All income doubled for 2 hours. Stacks with 2x Profits.': 'Todos los ingresos al doble por 2 horas. Se suma a Ganancias x2.',
+    'Every sale pays double for {t}.': 'Cada venta paga el doble por {t}.', 'Every job and every sale pays double for {t}.': 'Cada trabajo y cada venta pagan el doble por {t}.',
+    '10 minutes': '10 minutos', '30 minutes': '30 minutos', '2 hours': '2 horas', 'Stacks with 2x Profits.': 'Se suma a Ganancias x2.',
+    'Away earnings at 100% instead of {p}%, for up to {h} hours instead of {g}.': 'Ganancias mientras no estás al 100% en vez del {p}%, hasta {h} horas en vez de {g}.',
+    'Away earnings at the full 100%, for up to {h} hours instead of {g}.': 'Ganancias mientras no estás al 100% completo, hasta {h} horas en vez de {g}.',
+    'Away earnings at the full 100%, for up to {h} hours.': 'Ganancias mientras no estás al 100% completo, hasta {h} horas.',
     'Shop': 'Tienda', '{n} mango': '{n} mango', '{n} mangos': '{n} mangos',
     'Prices are in emeralds (7 for $0.99) and mangos (17 make an emerald). Tap a price, then tap again to confirm.': 'Los precios están en esmeraldas (7 por US$0,99) y mangos (17 hacen una esmeralda). Toca un precio y vuelve a tocarlo para confirmar.',
-    'More helpers: past the usual max': 'Más ayudantes: por encima del máximo', 'Extra Hands I': 'Manos extra I', 'Extra Hands II': 'Manos extra II', 'Extra Hands III': 'Manos extra III',
-    'Mega Profits': 'Megaganancias', 'Hire 1 more of every helper, past the usual max.': 'Contrata 1 más de cada ayudante, por encima del máximo normal.',
-    'Hire 1 more of every helper again.': 'Contrata otra vez 1 más de cada ayudante.', 'One more of every helper on top of that.': 'Uno más de cada ayudante, además de eso.',
+    'More helpers: past the usual max': 'Más ayudantes: por encima del máximo', 'More hired hands: past the usual max': 'Más ayudantes contratados: por encima del máximo', 'Extra Hands I': 'Manos extra I', 'Extra Hands II': 'Manos extra II', 'Extra Hands III': 'Manos extra III',
+    'Mega Profits': 'Megaganancias',
+    'Room for 1 more lumberjack in each area, 1 more carrier, forklift driver and foreman. You still pay each hire in game cash.': 'Espacio para 1 leñador más en cada zona, 1 cargador, 1 montacarguista y 1 capataz más. Cada contratación se paga aparte con dinero del juego.',
+    'Room for 1 more hired hand in every shaft, +25% output each. You still pay each hire in game cash.': 'Espacio para 1 ayudante más en cada pozo, +25% de producción cada uno. Cada contratación se paga aparte con dinero del juego.',
+    'Room for 1 more of every kind of helper you have unlocked. You still pay each hire in game cash.': 'Espacio para 1 ayudante más de cada tipo que tengas desbloqueado. Cada contratación se paga aparte con dinero del juego.',
+    'It keeps counting down while you are away.': 'Sigue corriendo mientras no estás.', 'A price just changed. Check it before you tap.': 'Un precio acaba de cambiar. Míralo antes de tocar.', 'Your cash changed. Check the pack before you tap.': 'Tu dinero cambió. Mira el paquete antes de tocar.',
     'Another 2x on every sale. With 2x Profits, that is 4x.': 'Otro x2 en cada venta. Con Ganancias x2, es x4.',
     'Cash Bag': 'Bolsa de dinero', '5 minutes of your income, now.': '5 minutos de tus ingresos, ya.',
-    '2x Boost: 10 minutes': 'Potenciador x2: 10 minutos', 'All income doubled for 10 minutes.': 'Todos los ingresos al doble por 10 minutos.',
+    '2x Boost: 10 minutes': 'Potenciador x2: 10 minutos',
     'Buy now': 'Comprar ya', 'You need {n} more.': 'Te faltan {n}.', 'That costs more than our biggest cash pack right now.': 'Eso cuesta más que nuestro paquete de dinero más grande por ahora.',
-    'See the shop': 'Ver la tienda', 'You are {m} short for {l}.': 'Te faltan {m} para {l}.', 'Buy it and {l} is yours straight away.': 'Cómpralo y {l} es tuyo al instante.',
+    'See the shop': 'Ver la tienda', 'Pays for it right away. Any cash left over is yours.': 'Lo paga al instante. El dinero que sobre es tuyo.',
     'Buy for {p}': 'Comprar por {p}', 'More options': 'Más opciones'
   });
 })();

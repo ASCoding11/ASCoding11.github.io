@@ -40,6 +40,68 @@
     cone7: new THREE.ConeGeometry(1, 1, 7),
     cone4: new THREE.ConeGeometry(1, 1, 4).rotateY(Math.PI / 4)   // a pyramid with its sides along x and z
   };
+  // FEWER DRAW CALLS. fold(g) joins the still parts of a model: in each group inside g, the meshes that move together
+  // (same shading and shadow settings) become one mesh, their colours written on its corners, so it looks the same and a
+  // lumberjack is about 17 draw calls instead of 38. Left alone: anything named in g.userData (world.js animates or
+  // swaps those), hidden parts, and parts with a texture of their own. Call it last, once userData is set.
+  // key: models built over and over (customers): the same key means the same parts in the same order, and
+  // refold(g), when one leaves, hands its geometry to the next one, so nothing piles up on the graphics card.
+  var VC = {}, SPARE = {};
+  function vcMat(m) {
+    var e = m.emissive, k = m.type + (e ? [e.r, e.g, e.b].join() : '');
+    if (!VC[k]) { VC[k] = m.isMeshToonMaterial ? new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad }) : new THREE.MeshBasicMaterial({ vertexColors: true }); if (e) VC[k].emissive.copy(e); }
+    return VC[k];
+  }
+  function fold(g, key) {
+    var keep = [], used = [], spare = key && SPARE[key] && SPARE[key].pop(), nodes = [];
+    for (var u in g.userData) [].concat(g.userData[u]).forEach(function (o) { if (o && o.isObject3D) keep.push(o); });
+    g.traverse(function (o) { if (!o.isMesh) nodes.push(o); });
+    nodes.forEach(function (node) {
+      var sets = {};
+      node.children.forEach(function (m) {
+        var mt = m.material;
+        if (!m.isMesh || !m.visible || m.children.length || keep.indexOf(m) >= 0) return;
+        var plain = !mt.map && !mt.transparent && (mt.isMeshToonMaterial || mt.isMeshBasicMaterial);
+        var k = (plain ? vcMat(mt).uuid : mt.uuid) + m.castShadow + m.receiveShadow;
+        (sets[k] || (sets[k] = { plain: plain, list: [] })).list.push(m);
+      });
+      Object.keys(sets).forEach(function (k) {
+        var set = sets[k], a = set.list; if (a.length < 2) return;
+        var geo = spare ? spare[used.length] : join(a, set.plain), one = mesh(geo, set.plain ? vcMat(a[0].material) : a[0].material, 0, 0, 0, false);
+        if (set.plain) paint(geo, a);
+        one.castShadow = a[0].castShadow; one.receiveShadow = a[0].receiveShadow;
+        a.forEach(function (m) { node.remove(m); }); node.add(one); used.push(geo);
+      });
+    });
+    if (key) g.userData.fold = { key: key, geos: used };
+    return g;
+  }
+  function refold(g) { var f = g.userData.fold; if (f) { (SPARE[f.key] || (SPARE[f.key] = [])).push(f.geos); g.userData.fold = null; } }
+  function join(a, plain) {
+    var n = 0, at = 0, idx = [], uv = null, v = new THREE.Vector3(), nm = new THREE.Matrix3();
+    a.forEach(function (m) { n += m.geometry.attributes.position.count; });
+    var pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); if (!plain && a[0].material.map) uv = new Float32Array(n * 2);
+    a.forEach(function (m) {
+      var q = m.geometry, P = q.attributes.position, N = q.attributes.normal, i; m.updateMatrix(); nm.getNormalMatrix(m.matrix);
+      for (i = 0; i < P.count; i++) {
+        v.fromBufferAttribute(P, i).applyMatrix4(m.matrix).toArray(pos, (at + i) * 3);
+        v.fromBufferAttribute(N, i).applyMatrix3(nm).normalize().toArray(nor, (at + i) * 3);
+        if (uv) { uv[(at + i) * 2] = q.attributes.uv.getX(i); uv[(at + i) * 2 + 1] = q.attributes.uv.getY(i); }
+      }
+      if (q.index) for (i = 0; i < q.index.count; i++) idx.push(q.index.getX(i) + at); else for (i = 0; i < P.count; i++) idx.push(at + i);
+      at += P.count;
+    });
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setIndex(idx);
+    if (uv) geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    if (plain) geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    return geo;
+  }
+  function paint(geo, a) {
+    var c = geo.attributes.color, at = 0;
+    a.forEach(function (m) { var k = m.material.color; for (var i = m.geometry.attributes.position.count; i > 0; i--, at++) c.setXYZ(at, k.r, k.g, k.b); });
+    c.needsUpdate = true;
+  }
   function rbox(w, h, d, c, x, y, z) { var m = mesh(G.box, mat(c), x, y, z); m.scale.set(w, h, d); return m; }
 
   // ---------------------------------------------------------------- people
@@ -148,7 +210,7 @@
     [-0.17, 0.17].forEach(function (x) { var st = mesh(G.box, mat('#5b3a22'), x, 1.12, 0.03, false); st.scale.set(0.06, 0.5, 0.6); body.add(st); straps.push(st); });
     if (look.noPack) { pack.visible = false; straps.forEach(function (s2) { s2.visible = false; }); back.position.set(0, 0.55, 0.42); }   // customers carry what they buy in their arms
     g.userData = { body: body, legL: legL, legR: legR, armL: armL, armR: armR, head: head, axe: axe, blade: blade, back: back, phone: [phone, screen], phase: Math.random() * 6 };
-    return g;
+    return fold(g, 'person' + [look.hatKind, look.plaid === false, !!look.apron, !!beard, !!look.bun, !!look.clip, !!look.noPack]);
   }
   // a pose on top of animPerson: 'nap' (sat down, head on one side), 'sit' (on a bench), 'phone' (scrolling),
   // 'lean' (on the axe), 'run' (working a machine: arms busy), '' (none). k: 0..1, a time for breathing and bobbing
@@ -175,7 +237,7 @@
     var roof = mesh(G.box, new THREE.MeshToonMaterial({ map: stripes('#ffffff', '#ff5d8f', 7), gradientMap: grad }), 0.1, 2.55, 0); roof.scale.set(1.5, 0.12, 2.9); roof.rotation.z = 0.28; g.add(roof);
     var sign = rbox(0.08, 0.55, 1.5, '#ffd23f', 0.42, 2.95, 0); g.add(sign);
     var signT = rbox(0.1, 0.3, 1.1, '#ff5d8f', 0.42, 2.95, 0); g.add(signT);
-    return g;
+    return fold(g);
   }
   // a little yellow forklift; a seated driver goes in userData.seat, its load on the forks (userData.back)
   function forklift() {
@@ -194,7 +256,7 @@
     var seat = new THREE.Group(); seat.position.set(0, 0.55, -0.2); body.add(seat);
     var light = mesh(G.sph, basic('#ff9f1c'), 0, 2.15, -0.3, false); light.scale.setScalar(0.09); body.add(light);
     g.userData = { body: body, back: back, seat: seat, light: light, phase: 0 };
-    return g;
+    return fold(g);
   }
   // the coffee stand and its benches (helpers take their breaks here)
   function coffeeStand() {
@@ -208,14 +270,14 @@
     var top = mesh(G.cyl, mat('#6b3e1f'), 0, 2.83, 0, false); top.scale.set(0.28, 0.02, 0.28); g.add(top);
     var cup = mesh(G.cyl, mat('#ffffff'), 0.4, 1.2, 0.2); cup.scale.set(0.1, 0.18, 0.1); g.add(cup);
     g.userData = { mug: mug };
-    return g;
+    return fold(g);
   }
   function bench() {
     var g = new THREE.Group();
     g.add(rbox(2.3, 0.1, 0.5, '#c98b4b', 0, 0.5, 0));
     g.add(rbox(2.3, 0.4, 0.08, '#c98b4b', 0, 0.8, -0.24));
     [-1.0, 1.0].forEach(function (x) { g.add(rbox(0.1, 0.5, 0.45, '#8b5530', x, 0.25, 0)); });
-    return g;
+    return fold(g);
   }
   // walk / chop animation. moving: 0..1 of full speed; chop: 0..1 through a swing (-1 none); carry: arms forward
   function animPerson(p, dt, moving, chop, carry) {
@@ -314,7 +376,7 @@
     var nd = mesh(G.box, mat('#6b3e1f'), 0, 0, rad * 0.8, false); nd.scale.set(rad * 0.9, 0.08, 0.1); nd.visible = false; notch.add(nd);
     g.rotation.y = rnd() * 6.28;
     g.userData = { fell: fell, crown: crown, stump: stump, stumpTop: top, size: sp === 'redwood' ? 2.2 : sp === 'pine' ? 1 : sp === 'frost' || sp === 'ember' ? 1.45 : sp === 'star' ? 1.6 : 1.2, color: col, notch: notch, notchM: [nm, nd], rad: rad, ny: ny, trunkH: trunkH };
-    return g;
+    return fold(g);
   }
 
   // ---------------------------------------------------------------- items
@@ -326,7 +388,9 @@
   };
   var ITEM_GLOW = { golden: '#6b4a00', frost: '#0e3a52', ember: '#7a2200', star: '#3b1f8a' };
   // an item in the wood it's made of (sp: a key of HW.DATA.SPECIES; its bark and plank colours). Golden glints.
-  function item(kind, sp) {
+  var ITEMS = {};
+  function item(kind, sp) { var k = kind + (sp || ''); return (ITEMS[k] || (ITEMS[k] = fold(newItem(kind, sp)))).clone(); }   // copies share one shape
+  function newItem(kind, sp) {
     var g = new THREE.Group(), W = (HW.DATA && HW.DATA.SPECIES[sp || 'pine']) || { bark: '#a8652f', plank: '#f2c77e' };
     if (kind === 'coin') { var cn = coin(); cn.position.y = 0.03; g.add(cn); return g; }
     var glow = ITEM_GLOW[sp] ? { emissive: ITEM_GLOW[sp] } : null;
@@ -380,7 +444,7 @@
     var hub = mesh(G.cyl, mat('#ff9f1c'), 0, 0, 0); hub.scale.set(0.18, 0.12, 0.18); hub.rotation.x = Math.PI / 2; saw.add(hub);
     var guard = rbox(0.5, 0.25, 1.1, '#ffd23f', (sd.in[0] + sd.out[0]) / 2, 1.75, sd.in[1] - 1.25); g.add(guard);
     g.userData = { saw: saw, belt: conv.userData.tex, inPt: [sd.in[0] + 0.3, sd.in[1] - 1.25], outPt: [sd.out[0] - 0.1, sd.out[1] - 1.1] };
-    return g;
+    return fold(g);
   }
   function workshop(sd) {
     var g = new THREE.Group(), b = sd.body, cx = (b[0] + b[1]) / 2, cz = (b[2] + b[3]) / 2, w = b[1] - b[0], d = b[3] - b[2];
@@ -402,7 +466,7 @@
     hammer.add(rbox(0.12, 0.9, 0.12, '#8b5530', 0, -0.6, 0));
     hammer.add(rbox(0.6, 0.3, 0.3, '#5d6b82', 0, -1.0, 0));
     g.userData = { hammer: hammer, belt: conv.userData.tex, inPt: [sd.in[0] + 0.3, sd.in[1] - 1.25], outPt: [sd.out[0] - 0.1, sd.out[1] - 1.1] };
-    return g;
+    return fold(g);
   }
   function market(md) {
     var g = new THREE.Group(), b = md.body, cx = (b[0] + b[1]) / 2, cz = (b[2] + b[3]) / 2, w = b[1] - b[0], d = b[3] - b[2];
@@ -421,7 +485,7 @@
     reg.add(rbox(0.9, 0.9, 1.1, '#2ec4b6', 0, 0.45, 0));
     reg.add(rbox(0.95, 0.08, 1.15, '#ffffff', 0, 0.92, 0));
     g.userData = { truck: truck, bed: [cx + 0.1, 2.6, cz - d * 0.12], reg: reg, regTop: [md.cash[0] + 1.1, 0.98, md.cash[1]] };
-    return g;
+    return fold(g);
   }
 
   // ---------------------------------------------------------------- ground marks: zones and pads
@@ -447,17 +511,20 @@
   }
   var dashTex = null;
   function padMesh(r) {
+    // a yellow pad (the words call them that): a yellow dashed frame on a faint yellow floor; paying in fills it solid
     if (!dashTex) {
       var cv = document.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d');
-      x.strokeStyle = '#ffffff'; x.lineWidth = 10; x.setLineDash([18, 12]); x.lineJoin = 'round';
-      x.strokeRect(8, 8, 112, 112);
+      x.lineJoin = 'round'; x.strokeStyle = 'rgba(122,74,0,.55)'; x.lineWidth = 14; x.strokeRect(9, 9, 110, 110);
+      x.strokeStyle = '#ffd23f'; x.lineWidth = 10; x.setLineDash([18, 12]); x.strokeRect(9, 9, 110, 110);
       dashTex = new THREE.CanvasTexture(cv); dashTex.anisotropy = 4;
+      if ('colorSpace' in dashTex) dashTex.colorSpace = THREE.SRGBColorSpace; else dashTex.encoding = THREE.sRGBEncoding;
     }
     var g = new THREE.Group(), s = r * 2;
-    var base = new THREE.Mesh(new THREE.PlaneGeometry(s, s), basic('#1d3b2a', { transparent: true, opacity: 0.28 })); base.rotation.x = -Math.PI / 2; base.position.y = 0.03; g.add(base);
+    var base = new THREE.Mesh(new THREE.PlaneGeometry(s, s), basic('#ffd23f', { transparent: true, opacity: 0.42, depthWrite: false })); base.rotation.x = -Math.PI / 2; base.position.y = 0.03; g.add(base);
     var fillPivot = new THREE.Group(); fillPivot.position.set(0, 0.035, r * 0.94); g.add(fillPivot);
-    var fill = new THREE.Mesh(new THREE.PlaneGeometry(s * 0.94, s * 0.94), basic('#ffd23f', { transparent: true, opacity: 0.9 })); fill.rotation.x = -Math.PI / 2; fill.position.z = -r * 0.94; fillPivot.add(fill);
-    var dash = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: dashTex, transparent: true })); dash.rotation.x = -Math.PI / 2; dash.position.y = 0.04; g.add(dash);
+    var fill = new THREE.Mesh(new THREE.PlaneGeometry(s * 0.94, s * 0.94), basic('#ffd23f', { transparent: true, opacity: 0.9, depthWrite: false })); fill.rotation.x = -Math.PI / 2; fill.position.z = -r * 0.94; fillPivot.add(fill);
+    var dash = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: dashTex, transparent: true, depthWrite: false })); dash.rotation.x = -Math.PI / 2; dash.position.y = 0.04; g.add(dash);
+    fill.renderOrder = 1; dash.renderOrder = 2;   // drawn in this order, and none hides the next: the frame used to hide the paid-in part
     g.userData = { fill: fillPivot, dash: dash, base: base };
     return g;
   }
@@ -500,12 +567,12 @@
     [[0, 1.15, 0, 0.5], [0.32, 0.92, 0.1, 0.32], [-0.3, 0.98, -0.1, 0.34]].forEach(function (b) { var lf = mesh(G.sphLo, mat('#ffd23f', { emissive: '#6b4a00' }), b[0], b[1], b[2]); lf.scale.set(b[3], b[3] * 0.85, b[3]); sprout.add(lf); });
     var gem = mesh(new THREE.OctahedronGeometry(1, 0), mat('#c9b6ff', { emissive: '#4a2fb0' }), 0, 3.3, 0, false); gem.scale.set(0.24, 0.36, 0.24); g.add(gem);
     g.userData = { gem: gem, sprout: sprout };
-    return g;
+    return fold(g);
   }
 
   HW.Models = {
     lin: lin, mat: mat, basic: basic, mesh: mesh, G: G, grad: grad,
-    person: person, animPerson: animPerson, posePerson: posePerson, counter: counter, forklift: forklift, coffeeStand: coffeeStand, bench: bench, tree: tree, TREE_LOOK: TREE_LOOK, item: item, ITEM: ITEM,
+    fold: fold, refold: refold, person: person, animPerson: animPerson, posePerson: posePerson, counter: counter, forklift: forklift, coffeeStand: coffeeStand, bench: bench, tree: tree, TREE_LOOK: TREE_LOOK, item: item, ITEM: ITEM,
     sawmill: sawmill, workshop: workshop, market: market, zone: zone, padMesh: padMesh, iconTex: iconTex,
     fence: fence, coin: coin, bills: bills, stone: stone, rbox: rbox
   };
