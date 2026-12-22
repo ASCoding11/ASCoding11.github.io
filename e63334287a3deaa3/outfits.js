@@ -19,8 +19,12 @@
  *     .hidesHat(no)                  whether the outfit has its own headgear (Spire's hats are hidden under it)
  *     .panel(opts)                   the Wardrobe screen (see below)
  *
- * How it is drawn, and what it costs: an outfit is five meshes (the body and head, two arms, two legs), each one merged
- * geometry with vertex colours, sharing one material per page; the pictures on the faces of the boxes (faces, numbers,
+ * The cartoon runner (runner.js, av.fig): an outfit is still written as boxes on the box body above, and partGeo tailors it to
+ * the runner with av.run.fit: one mesh bound to the runner's joints, bending at the knees and elbows, with the player's own
+ * skin, ears, nose and (where nothing covers it) hair. Boxes are cut finely enough to bend, and all have rounded edges.
+ *
+ * How it is drawn, and what it costs: on the runner, one mesh of about 6,000 to 17,000 triangles. On a page that still has the box
+ * body, an outfit is five meshes (the body and head, two arms, two legs), each one merged geometry with vertex colours, sharing one material per page; the pictures on the faces of the boxes (faces, numbers,
  * ties, pinstripes) come from one shared atlas texture, painted only for the outfits in use. The plain climber is
  * 6 to 11 draw calls (Spire and Escapade's head alone is six), so a dressed one costs the same or less. Looks only:
  * nothing here touches the physics; every outfit fits the same body with the same pivots, so the hit box, speed and
@@ -89,7 +93,9 @@ function drawFace(g, spec) {
   if (o.eyeblack) { g.fillStyle = '#141414'; g.fillRect(10, 25, 12, 4); g.fillRect(32, 25, 12, 4); g.fillStyle = ink; }
   // eyes (left of the picture is the climber's right)
   const L = 15.5, R = 38.5, Y = 19;
-  const dotEye = x => g.fillRect(x - 3.2, Y - 4, 6.4, 8.5);
+  const dotEye = x => {   // a big oval eye with a brown iris and a light in it, looking a touch inwards (the runner's own eyes, runner.js)
+    const i = x < 27 ? .7 : -.7; g.fillStyle = '#ffffff'; ell(g, x, Y, 6.2, 8.2); g.fill(); g.fillStyle = '#4a2c1c'; ell(g, x + i, Y + .4, 4.1, 6); g.fill();
+    g.fillStyle = '#120c12'; ell(g, x + i, Y + .5, 2.7, 4.2); g.fill(); g.fillStyle = '#ffffff'; ell(g, x + i + 1.3, Y - 2.2, 1.35, 1.7); g.fill(); g.fillStyle = ink; };
   if (o.goggles) {   // swim goggles: a strap and two coloured lenses
     g.fillStyle = '#20222c'; g.fillRect(0, Y - 2, 54, 4);
     for (const x of [L, R]) { g.fillStyle = '#20222c'; ell(g, x, Y, 9, 7); g.fill(); g.fillStyle = o.goggles; ell(g, x, Y, 7, 5); g.fill(); g.fillStyle = 'rgba(255,255,255,.75)'; ell(g, x - 2.5, Y - 2, 2.5, 1.4); g.fill(); }
@@ -103,7 +109,7 @@ function drawFace(g, spec) {
     else if (eye === 'wide') { for (const x of [L, R]) { g.fillStyle = '#fff'; ell(g, x, Y, 6, 6.5); g.fill(); g.fillStyle = ink; ell(g, x + .5, Y + 1, 3.2, 3.6); g.fill(); } }
     else { dotEye(L); dotEye(R); }
     if (o.stern || o.brows) {   // brows: angled down to the middle for stern, level for brows
-      g.lineWidth = 3; const d = o.stern ? 3.5 : 0; g.strokeStyle = o.browc || ink;
+      g.lineWidth = 2.6; const d = o.stern ? 2.5 : 0, Y = 17.2; g.strokeStyle = o.browc || ink;
       g.beginPath(); g.moveTo(L - 6, Y - 9 - d); g.lineTo(L + 5, Y - 8 + d * .4); g.stroke();
       g.beginPath(); g.moveTo(R + 6, Y - 9 - d); g.lineTo(R - 5, Y - 8 + d * .4); g.stroke(); g.strokeStyle = ink;
     }
@@ -119,8 +125,8 @@ function drawFace(g, spec) {
   if (o.scar) { g.strokeStyle = 'rgba(150,70,60,.7)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(R - 7, Y - 9); g.lineTo(R + 5, Y + 9); g.stroke(); g.strokeStyle = ink; }
   // mouth
   const m = o.m || 'smile'; g.lineWidth = 3.2;
-  if (m === 'smile') { g.beginPath(); g.arc(27, 27, 9, .25 * Math.PI, .75 * Math.PI); g.stroke(); }
-  else if (m === 'grin') { g.beginPath(); g.moveTo(17, 32); g.quadraticCurveTo(27, 43, 37, 32); g.closePath(); g.fillStyle = '#5a1f2a'; g.fill(); g.stroke(); g.fillStyle = '#fff'; g.fillRect(20, 32.5, 14, 3); g.fillStyle = ink; }
+  if (m === 'smile') { g.lineWidth = 2.6; g.beginPath(); g.arc(27, 27, 9.5, .2 * Math.PI, .8 * Math.PI); g.stroke(); }
+  else if (m === 'grin') { g.beginPath(); g.moveTo(17, 32); g.quadraticCurveTo(27, 46, 37, 32); g.closePath(); g.fillStyle = '#6d1f2c'; g.fill(); g.save(); g.clip(); g.fillStyle = '#fff'; g.fillRect(16, 31, 22, 4.2); g.restore(); g.fillStyle = ink; }
   else if (m === 'flat') { g.beginPath(); g.moveTo(20, 35); g.lineTo(34, 35); g.stroke(); }
   else if (m === 'smirk') { g.beginPath(); g.moveTo(19, 35); g.quadraticCurveTo(29, 37, 36, 31); g.stroke(); }
   else if (m === 'o') { ell(g, 27, 35, 3.6, 4.2); g.fill(); }
@@ -480,19 +486,40 @@ window.BlockFits = function (THREE) {
   }
   const PLAIN = [TILE * .5 / AW, 1 - TILE * .5 / AH];
 
-  // geometry for one part of one outfit in one colour
+  // A box with rounded edges and corners, cut finely enough to bend round a body. Six faces in BoxGeometry's order; g.userData.face
+  // says which face each point is on, and the pictures aren't stretched.
+  function softBox(w, h, d) {
+    const S = [w, h, d], r = Math.min(.3 * Math.min(w, h, d), .045), pos = [], nor = [], uv = [], face = [], idx = [];
+    const stops = len => { const n = Math.max(1, Math.min(7, Math.ceil(len / .075))), o = [0]; for (let i = 0; i <= n; i++) o.push(r + (len - 2 * r) * i / n); o.push(len); return o; };
+    const F = [[2, -1, 1, 1, 0, 1], [2, 1, 1, 1, 0, -1], [0, 1, 2, -1, 1, 1], [0, 1, 2, 1, 1, -1], [0, 1, 1, 1, 2, 1], [0, -1, 1, 1, 2, -1]];   // u axis and way, v axis and way, the face's own axis and side
+    F.forEach(([ua, us, va, vs, na, ns], f) => {
+      const A = stops(S[ua]), B = stops(S[va]), base = pos.length / 3;
+      for (const b of B) for (const a of A) {
+        const t = [0, 0, 0], q = [0, 0, 0], n = [0, 0, 0]; t[ua] = (a - S[ua] / 2) * us; t[va] = (b - S[va] / 2) * vs; t[na] = S[na] / 2 * ns; let l = 0;
+        for (let k = 0; k < 3; k++) { const H = S[k] / 2 - r; q[k] = Math.max(-H, Math.min(H, t[k])); n[k] = t[k] - q[k]; l += n[k] * n[k]; } l = Math.sqrt(l) || 1;
+        for (let k = 0; k < 3; k++) { n[k] /= l; pos.push(q[k] + n[k] * r); nor.push(n[k]); } uv.push(a / S[ua], b / S[va]); face.push(f);
+      }
+      const m = A.length; for (let j = 0; j < B.length - 1; j++) for (let i = 0; i < m - 1; i++) { const q = base + j * m + i; idx.push(q, q + 1, q + m + 1, q, q + m + 1, q + m); }
+    });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.userData.face = face; return g;
+  }
+
+  // geometry for one part of one outfit in one colour; with RUN (runner.js) the whole outfit in one, tailored to that figure and
+  // bound to its joints
   const geoCache = new Map(), _m = new THREE.Matrix4(), _e = new THREE.Euler(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(1, 1, 1), _p = new THREE.Vector3(), _n3 = new THREE.Matrix3(), _c = new THREE.Color(), _v = new THREE.Vector3();
-  function partGeo(no, part, T) {
-    const def = OUTFITS[no], key = no + part + (def.teamless ? '' : T);
+  const PIVOT = { body: [0, 0, 0], armL: [-.64, 1.52, 0], armR: [.64, 1.52, 0], legL: [-.22, .8, 0], legR: [.22, .8, 0] };
+  function partGeo(no, part, T, RUN) {
+    const def = OUTFITS[no], key = no + part + (def.teamless && !RUN ? '' : T);
     let g = geoCache.get(key); if (g) return g;
     const pieces = def.pieces || (def.pieces = def.build());
-    const list = pieces.filter(p => p.part === part);
-    const pos = [], nor = [], uv = [], col = [], glw = [], idx = [];
+    const list = RUN ? pieces : pieces.filter(p => p.part === part);
+    const pos = [], nor = [], uv = [], col = [], glw = [], idx = [], ski = [], skw = [];
     for (const p of list) {
-      const src = p.cyl ? new THREE.CylinderGeometry((p.top != null ? p.top : p.w) / 2, p.w / 2, p.h, p.n || 12, 1) : new THREE.BoxGeometry(p.w, p.h, p.d);
+      const head = p.part === 'body' && p.y > 1.5, V = PIVOT[p.part], e = .004;
+      const src = p.cyl ? new THREE.CylinderGeometry((p.top != null ? p.top : p.w) / 2, p.w / 2, p.h, p.n || 12, RUN ? Math.max(1, Math.min(6, Math.ceil(p.h / .09))) : 1) : softBox(p.w, p.h, p.d);
       _e.set(p.rx || 0, p.ry || 0, p.rz || 0); _q.setFromEuler(_e); _p.set(p.x, p.y, p.z); _m.compose(_p, _q, _s); _n3.getNormalMatrix(_m);
       const P = src.attributes.position, N = src.attributes.normal, U = src.attributes.uv, base = pos.length / 3;
-      _c.set(team(p.c, T));
+      _c.set(p.c === SKIN && RUN ? RUN.PEOPLE[RUN.personOf(T)].skin : team(p.c, T));
       // which tile each face of a box gets: 0 +x, 1 -x, 2 +y, 3 -y, 4 +z (back), 5 -z (front)
       const faceTile = f => {
         const t = f === 5 ? p.f : f === 4 ? p.b : f === 2 ? p.t : (f === 0 || f === 1) ? p.s : null;
@@ -504,20 +531,33 @@ window.BlockFits = function (THREE) {
       const ft = p.cyl ? null : [0, 1, 2, 3, 4, 5].map(faceTile);
       const cylTile = p.cyl && p.s ? tileUV(p.s, T, Math.round(p.w * 314), Math.round(p.h * 100)) : null;
       for (let i = 0; i < P.count; i++) {
-        _v.set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(_m); pos.push(_v.x, _v.y, _v.z);
-        _v.set(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(_n3).normalize(); nor.push(_v.x, _v.y, _v.z);
+        _v.set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(_m); const x = _v.x, y = _v.y, z = _v.z;
+        _v.set(N.getX(i), N.getY(i), N.getZ(i)).applyMatrix3(_n3).normalize();
+        if (RUN) { // to the figure's own space (it is modelled facing +z), and the way the surface faces there from two points beside this one
+          const n = [_v.x, _v.y, _v.z], at = (a, b, c) => RUN.fit(p.part, -(a + V[0]), b + V[1], -(c + V[2]), head), t = Math.abs(n[1]) < .8 ? [-n[2], 0, n[0]] : [0, n[2], -n[1]], l = Math.hypot(t[0], t[1], t[2]) || 1; t[0] /= l; t[1] /= l; t[2] /= l;
+          const u = [n[1] * t[2] - n[2] * t[1], n[2] * t[0] - n[0] * t[2], n[0] * t[1] - n[1] * t[0]], q = at(x, y, z), a = at(x + t[0] * e, y + t[1] * e, z + t[2] * e), b = at(x + u[0] * e, y + u[1] * e, z + u[2] * e);
+          const A = [a[0] - q[0], a[1] - q[1], a[2] - q[2]], B = [b[0] - q[0], b[1] - q[1], b[2] - q[2]]; _v.set(A[1] * B[2] - A[2] * B[1], A[2] * B[0] - A[0] * B[2], A[0] * B[1] - A[1] * B[0]).normalize(); if (!(_v.lengthSq() > .5)) _v.set(-n[0], n[1], -n[2]);
+          pos.push(q[0], q[1], q[2]); const w = RUN.fitBones(p.part, q, head); let sum = 0; for (let k = 1; k < w.length; k += 2) sum += w[k]; for (let k = 0; k < 4; k++) { ski.push(w[k * 2] || 0); skw.push((w[k * 2 + 1] || 0) / (sum || 1)); }
+        } else pos.push(x, y, z);
+        nor.push(_v.x, _v.y, _v.z);
         let r = null;
-        if (p.cyl) r = cylTile && Math.abs(N.getY(i)) < .5 ? cylTile : null; else r = ft[Math.floor(i / 4)];
+        if (p.cyl) r = cylTile && Math.abs(N.getY(i)) < .5 ? cylTile : null; else r = ft[src.userData.face[i]];
         if (r) uv.push(r[0] + U.getX(i) * (r[2] - r[0]), r[1] + U.getY(i) * (r[3] - r[1])); else uv.push(PLAIN[0], PLAIN[1]);
         col.push(_c.r, _c.g, _c.b); glw.push(p.glow ? 1 : 0);
       }
       const I = src.index.array; for (let i = 0; i < I.length; i++) idx.push(base + I[i]);
       src.dispose();
     }
+    if (RUN) { // the person inside: neck, ears, nose and hair where the outfit leaves them bare
+      const hd = list.find(p => p.w === .54 && p.h === .48), bare = hd && hd.c === SKIN && /^face:/.test(hd.f || ''), G = hd && RUN.bits(T, bare, bare && !list.some(p => p.part === 'body' && p.y + p.h / 2 > 2.06));
+      if (G) { const A = G.attributes, base = pos.length / 3, tc = new THREE.Color(T); for (let i = 0; i < A.position.count; i++) { pos.push(A.position.getX(i), A.position.getY(i), A.position.getZ(i)); nor.push(A.normal.getX(i), A.normal.getY(i), A.normal.getZ(i)); uv.push(PLAIN[0], PLAIN[1]); const t = A.tm.getX(i) > .5; col.push(A.color.getX(i) * (t ? tc.r : 1), A.color.getY(i) * (t ? tc.g : 1), A.color.getZ(i) * (t ? tc.b : 1)); glw.push(0); for (let k = 0; k < 4; k++) { ski.push(A.skinIndex.array[i * 4 + k]); skw.push(A.skinWeight.array[i * 4 + k]); } }
+        for (let i = 0; i < G.index.count; i++) idx.push(base + G.index.array[i]); }
+    }
     g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('glw', new THREE.Float32BufferAttribute(glw, 1));
-    g.setIndex(idx); g.computeBoundingSphere();
+    if (RUN) { g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(ski, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(skw, 4)); }
+    g.setIndex(idx); g.computeBoundingSphere(); if (RUN) g.boundingSphere.set(new THREE.Vector3(0, 1.05, 0), 1.9);
     geoCache.set(key, g);
     return g;
   }
@@ -525,10 +565,10 @@ window.BlockFits = function (THREE) {
   // alpha, so a white number shows on any shirt). `glow` keeps some of the colour's own light (Turbo Trail does this
   // for its runners); a piece marked glow lights up fully. One material per glow and ghost setting.
   const mats = new Map();
-  function material(glow, ghost) {
-    const key = (glow || 0) + '|' + (ghost || 0);
+  function material(glow, ghost, skin) {
+    const key = (glow || 0) + '|' + (ghost || 0) + (skin ? '|s' : '');
     let m = mats.get(key); if (m && !ghost) return m;
-    m = new THREE.MeshLambertMaterial(Object.assign({ vertexColors: true, map: atlas }, ghost ? { transparent: true, opacity: ghost, depthWrite: false } : {}));
+    m = new THREE.MeshLambertMaterial(Object.assign({ vertexColors: true, map: atlas, skinning: !!skin }, ghost ? { transparent: true, opacity: ghost, depthWrite: false } : {}));
     m.onBeforeCompile = sh => {
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float glw;\nvarying float vGlw;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGlw=glw;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGlw;')
@@ -558,8 +598,12 @@ window.BlockFits = function (THREE) {
     if (!no) return false;
     if (!av.__bfDispose) { const d = av.dispose; av.__bfDispose = true; if (d) av.dispose = function () { undress(av); return d.apply(av, arguments); }; }   // the page's dispose() takes the outfit off first
     const def = OUTFITS[no], glow = Math.max(opts.glow || 0, def.glow || 0);
-    const mat = opts.ghost ? material(glow, opts.ghost) : material(glow);
+    const mat = opts.ghost ? material(glow, opts.ghost, !!av.fig) : material(glow, 0, !!av.fig);
     const w = { no, T, ghost: opts.ghost, meshes: [], hidden: [], ghostMat: opts.ghost ? mat : null };
+    if (av.fig) { // the cartoon figure of runner.js: one mesh on its joints, so an outfit bends at the knees and elbows like it does
+      av.fig.wear(partGeo(no, 'fig', T, opts.run || av.run), mat, av.layer); w.restore = () => av.fig.bare(); if (opts.ghost) { const s = [av.shirt, av.pants]; av.shirt = av.pants = mat; w.restore = () => { av.fig.bare(); av.shirt = s[0]; av.pants = s[1]; }; }
+      av.__bf = w; return true;
+    }
     // hide the page's own body meshes (the pivots stay, so the page's animation moves the outfit)
     const holders = { body: av.rig || av.root, armL: av.armL, armR: av.armR, legL: av.legL, legR: av.legR };
     const pivots = new Set([av.armL, av.armR, av.legL, av.legR, av.scarf].filter(Boolean));
