@@ -122,8 +122,8 @@
   const lapels = (g, col, bottom) => { for (let s = -1; s <= 1; s += 2) g.at(s * 0.1, 0.5, 0.128, -0.02, 0, s * 0.2, () => g.box(0, bottom - 0.5, 0, 0.05, 0.014, 0.05, 0.004, col, 0.1, 0.014)); };
   const bow = (g, col) => { for (let s = -1; s <= 1; s += 2) g.box(s * 0.038, 0.545, 0.135, 0.056, 0.028, 0.6, 0.006, col); g.box(0, 0.555, 0.142, 0.024, 0.03, 0.59, 0.005, col); };
   // two coat tails behind the hips, hanging a little away from the legs
-  const tails = (g, col, lining, len, w) => { for (let s = -1; s <= 1; s += 2) g.at(s * 0.088, 0.06, -0.112, 0.3, 0, s * 0.05, () => { g.box(0, -len, 0, w * 0.62, 0.014, 0, 0.004, col, w, 0.02); g.box(0, -len + 0.015, 0.012, w * 0.56, 0.008, -0.01, 0.003, lining, w * 0.9, 0.008); }); };
-  const GOLD = ['#ffc02e', 'metal'], GOLD2 = ['#c98412', 'metal'], STEEL = ['#c4d0d8', 'metal'], BRASS = ['#d99a34', 'metal'], CYAN = ['#45f0ff', 'lamp'], PINK = ['#ff4fb8', 'lamp'];
+  const tails = (g, col, lining, len, w) => { for (let s = -1; s <= 1; s += 2) g.at(s * 0.088, 0.06, -0.112, 0.3, 0, s * 0.05, () => { g.box(s * -0.02, -len, 0, w * 0.38, 0.014, 0, 0.004, col, w, 0.02, s * 0.02); g.box(s * -0.02, -len + 0.015, 0.012, w * 0.34, 0.008, -0.01, 0.003, lining, w * 0.9, 0.008, s * 0.02); }); };
+  const GOLD = ['#ffac24', 'metal'], GOLD2 = ['#cc7416', 'metal'], STEEL = ['#c4d0d8', 'metal'], BRASS = ['#dc8f38', 'metal'], CYAN = ['#1fdcff', 'lamp'], PINK = ['#ff2fa0', 'lamp'];
 
   const OUTFIT = {
     // ---- priced
@@ -150,7 +150,7 @@
       upper(g, s) { g.box(s * 0.066, -0.29, 0, 0.012, 0.022, 0.02, 0.003, CYAN); }, lower(g, s) { g.box(s * 0.052, -0.2, 0, 0.012, 0.022, 0, 0.003, CYAN); }, thigh(g, s) { g.box(s * 0.077, -0.45, 0, 0.012, 0.022, 0.02, 0.003, PINK); }, calf(g, s) { g.box(s * 0.067, -0.37, 0, 0.012, 0.022, 0.02, 0.003, PINK); } },
     6: { top: GOLD, yoke: GOLD, legs: '#f6f1e4', shoe: GOLD2, sole: '#7a1230', collar: '#f6f1e4', belt: '#7a1230', cuff: '#f6f1e4', glove: '#f6f1e4',
       torso(g) { g.flat([[-0.085, 0.5], [0.085, 0.5], [0.035, 0.12], [-0.035, 0.12]], 0.127, '#f6f1e4', 1); lapels(g, '#7a1230', 0.14); bow(g, '#7a1230'); band(g, 0.045, 0.1, '#7a1230', 0.008);
-        for (let i = 0; i < 3; i++) g.box(0, 0.16 + i * 0.09, 0.132, 0.02, 0.014, 0.18 + i * 0.09, 0.005, ['#8fe8ff', 'lamp']); tails(g, GOLD, '#7a1230', 0.52, 0.2); g.box(0, 0.51, -0.085, 0.24, 0.07, 0.6, 0.02, '#7a1230');
+        for (let i = 0; i < 3; i++) g.box(0, 0.16 + i * 0.09, 0.132, 0.02, 0.014, 0.18 + i * 0.09, 0.005, ['#8fe8ff', 'lamp']); tails(g, GOLD, '#7a1230', 0.48, 0.17); g.box(0, 0.51, -0.085, 0.24, 0.07, 0.6, 0.02, '#7a1230');
         // the diamond on the back: a faceted gem on a crimson plate
         g.flat([[-0.125, 0.365], [-0.066, 0.445], [0.066, 0.445], [0.125, 0.365], [0, 0.165]], -0.126, '#7a1230', -1); g.flat([[-0.1, 0.36], [-0.055, 0.42], [0.055, 0.42], [0.1, 0.36], [0, 0.2]], -0.131, ['#8fe8ff', 'lamp'], -1);
         g.flat([[-0.055, 0.42], [0, 0.36], [-0.1, 0.36]], -0.135, ['#d8fbff', 'lamp'], -1); g.flat([[0.055, 0.42], [0.1, 0.36], [0, 0.36]], -0.135, ['#4fb8e0', 'lamp'], -1); g.flat([[-0.035, 0.36], [0.035, 0.36], [0, 0.2]], -0.135, ['#d8fbff', 'lamp'], -1); },
@@ -193,7 +193,7 @@
     5: { face: true, draw(g) {
       const V = '#8a3fc0', F = ['#2fc0b0', '#8a3fc0', '#ffc93c', '#ff7a59', '#2fc0b0'];
       for (let s = -1; s <= 1; s += 2) g.at(s * 0.058, 0.735, 0.128, 0, s * 0.28, s * 0.16, () => { g.box(0, -0.042, 0, 0.13, 0.016, 0.045, 0.006, GOLD); g.box(0, -0.034, 0.006, 0.114, 0.016, 0.037, 0.006, V); g.box(0, -0.012, 0.012, 0.055, 0.014, 0.014, 0.005, '#f6f1e4'); g.box(0, -0.011, 0.016, 0.02, 0.014, 0.012, 0.005, '#14202a'); });
-      g.box(0, 0.715, -0.01, 0.232, 0.266, 0.75, 0.06, GOLD);
+      g.box(0, 0.715, -0.018, 0.234, 0.28, 0.75, 0.05, GOLD);
       // a fan of plumes over the head, standing across it so it shows from in front and behind
       F.forEach((c, i) => { const a = (i - 2) * 0.36; g.at(0, 0.8, -0.05 - Math.abs(i - 2) * 0.012, -0.18, 0, -a, () => { const L = 0.36 - Math.abs(i - 2) * 0.035; g.card([[-0.012, 0], [0.012, 0], [0.045, L * 0.55], [0.036, L * 0.86], [0, L], [-0.036, L * 0.86], [-0.045, L * 0.55]], c); g.box(0, 0, 0, 0.008, 0.016, L * 0.86, 0.002, GOLD); g.box(0, L * 0.68, 0, 0.034, 0.016, L * 0.8, 0.006, i % 2 ? '#ffc93c' : '#f6f1e4'); }); });
       g.box(0, 0.8, 0.095, 0.045, 0.03, 0.85, 0.01, ['#ff4f7a', 'lamp']); } },
@@ -205,19 +205,24 @@
       g.box(0, 0.65, -0.21, 0.07, 0.07, 0.75, 0.015, GOLD2); g.at(0, 0.7, -0.245, 0.45, 0, 0, () => g.turn(0, 0, [[0.026, -0.24], [0.026, 0.02]], 8, '#d8563f')); } },
     7: { top: true, face: true, nose: true, draw(g) {
       const N = '#3a2a66', n = 12; g.turn(0, -0.005, [[0.2, 0.805], [0.215, 0.815], [0.2, 0.832]], n, GOLD); g.turn(0, -0.005, [[0.126, 0.83], [0.128, 0.9]], n, GOLD); g.turn(0, -0.005, [[0.124, 0.9], [0.14, 1.12]], n, N); g.turn(0, -0.005, [[0.147, 1.115], [0.147, 1.135], [0.13, 1.142]], n, GOLD);
-      const gem = (z, d) => g.flat([[-0.035, 0.9], [0, 0.945], [0.035, 0.9], [0, 0.85]], z, ['#ff3f6a', 'lamp'], d).flat([[-0.05, 0.9], [0, 0.965], [0.05, 0.9], [0, 0.832]], z - d * 0.004, GOLD, d); gem(0.142, 1); gem(-0.152, -1);
+      const gem = (z, d) => g.flat([[-0.035, 0.9], [0, 0.945], [0.035, 0.9], [0, 0.85]], z, ['#ff1f4a', 'lamp'], d).flat([[-0.05, 0.9], [0, 0.965], [0.05, 0.9], [0, 0.832]], z - d * 0.004, GOLD, d); gem(0.142, 1); gem(-0.152, -1);
       for (let s = -1; s <= 1; s += 2) for (let i = 0; i < 2; i++) g.at(s * (0.14 + i * 0.012), 0.92 + i * 0.03, -0.02 - i * 0.03, -0.25 - i * 0.3, 0, s * -0.42, () => g.card([[-0.018, 0], [0.018, 0], [0.034, 0.14], [0, 0.22], [-0.034, 0.14]], GOLD, GOLD));
       g.box(0, 0.605, 0.122, 0.2, 0.035, 0.81, 0.012, GOLD, 0.215, 0.03).box(0, 0.675, 0.147, 0.035, 0.035, 0.76, 0.01, GOLD, 0.03, 0.012); for (let s = -1; s <= 1; s += 2) { g.at(s * 0.055, 0.745, 0.139, 0, 0, s * 0.2, () => g.box(0, -0.017, 0, 0.06, 0.014, 0.017, 0.005, '#2a1a10')); g.at(s * 0.055, 0.745, 0.147, 0, 0, s * 0.2, () => g.box(0, -0.009, 0, 0.034, 0.01, 0.009, 0.003, ['#fff2b0', 'lamp'])); } g.box(0, 0.635, 0.142, 0.07, 0.01, 0.645, 0.003, '#7a4a08'); } },
     // ---- earned
     61: { whole: true, draw(g) {
       const W = '#fbf8f1', n = 10; g.turn(0, -0.01, [[0.13, 0.585], [0.155, 0.62], [0.168, 0.72], [0.158, 0.8], [0.12, 0.87], [0.05, 0.9]], n, W, 1.12); g.box(0, 0.685, 0.1, 0.27, 0.19, 0.79, 0.06, '#2c5f78', 0.25, 0.17).box(0, 0.79, 0.09, 0.262, 0.2, 0.812, 0.06, '#ff7a59', 0.24, 0.18).box(0, 0.6, 0.115, 0.17, 0.13, 0.665, 0.05, '#ff7a59', 0.2, 0.13).box(0, 0.75, 0.192, 0.14, 0.008, 0.765, 0.003, '#8fd0d6');
-      for (let s = -1; s <= 1; s += 2) { g.box(s * 0.045, 0.66, -0.12, 0.03, 0.15, 0.886, 0.01, '#ff7a59', 0.03, 0.1, 0, 0.06); g.box(s * 0.166, 0.69, 0, 0.02, 0.07, 0.76, 0.01, '#2a2e33'); } g.box(0, 0.84, -0.14, 0.2, 0.1, 0.865, 0.02, '#ff7a59', 0.22, 0.07, 0, -0.04); g.box(0, 0.67, -0.194, 0.1, 0.02, 0.77, 0.006, '#ffc93c').box(0, 0.69, -0.206, 0.024, 0.01, 0.752, 0.003, '#14202a'); } },
+      for (let s = -1; s <= 1; s += 2) { ribs(g, s * 0.05); g.box(s * 0.166, 0.69, 0, 0.02, 0.07, 0.76, 0.01, '#2a2e33'); } g.box(0, 0.84, -0.14, 0.2, 0.1, 0.865, 0.02, '#ff7a59', 0.22, 0.07, 0, -0.04); g.box(0, 0.67, -0.194, 0.1, 0.02, 0.77, 0.006, '#ffc93c').box(0, 0.69, -0.206, 0.024, 0.01, 0.752, 0.003, '#14202a'); } },
     62: { draw(g) {
       const W = '#fbf8f1', G = '#9fb0bc', Y = '#ffb52e'; g.turn(0, -0.01, [[0.125, 0.835], [0.145, 0.86], [0.12, 0.885]], 9, '#b08a4f'); g.turn(0, -0.01, [[0.13, 0.862], [0.118, 0.9], [0.09, 0.9]], 9, '#d8b878'); [[0.13, 0.4], [-0.12, 2.1], [0.02, 3.6]].forEach((q) => g.at(q[0], 0.87, -0.05 + q[1] * 0.02, 0.4, q[1], 0.9, () => g.box(0, -0.05, 0, 0.012, 0.012, 0.07, 0.003, '#8a6a38')));
       g.at(0, 0.89, -0.02, 0, 0, 0, () => { g.at(0, 0.06, 0, Math.PI / 2 - 0.25, 0, 0, () => g.box(0, -0.13, 0, 0.07, 0.06, 0.02, 0.02, W, 0.14, 0.13).box(0, 0.02, 0, 0.14, 0.13, 0.12, 0.045, W, 0.075, 0.07));
         for (let s = -1; s <= 1; s += 2) { g.at(s * 0.075, 0.075, -0.02, Math.PI / 2 - 0.2, 0, s * 0.1, () => { g.box(0, -0.18, 0, 0.02, 0.03, 0.09, 0.006, G, 0.026, 0.11); g.box(0, -0.21, 0, 0.012, 0.014, -0.15, 0.003, '#2a2e33', 0.021, 0.035); }); }
         g.box(0, 0.09, 0.1, 0.08, 0.08, 0.2, 0.025, W, 0.085, 0.09).box(0, 0.2, 0.1, 0.085, 0.09, 0.225, 0.025, W, 0.05, 0.05); g.at(0, 0.165, 0.14, Math.PI / 2 + 0.08, 0, 0, () => g.box(0, 0, 0, 0.032, 0.032, 0.075, 0.008, Y, 0.014, 0.016)); for (let s = -1; s <= 1; s += 2) g.box(s * 0.043, 0.17, 0.118, 0.006, 0.016, 0.187, 0.002, '#14202a'); }); } }
   };
+  // the helmet's two stripes, over the top and down the back, just off its surface
+  function ribs(g, x) {
+    const P = [[-0.196, 0.62], [-0.212, 0.72], [-0.2, 0.8], [-0.15, 0.874], [-0.05, 0.908], [0.05, 0.904], [0.13, 0.866]];
+    for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], q = [[x - 0.018, a], [x + 0.018, a], [x + 0.018, b], [x - 0.018, b]].map((k) => [k[0], k[1][1], k[1][0]]); g.tri(q[0], q[2], q[1], '#ff7a59'); g.tri(q[0], q[3], q[2], '#ff7a59'); }
+  }
   // the flat cap's check, across it
   function band2(g, col) { for (let i = -1; i <= 1; i++) g.box(0, 0.0, 0.005 + i * 0.08, 0.304, 0.014, 0.034, 0.003, col, 0.31, 0.014); }
 
@@ -248,8 +253,8 @@
     2: { a: '#6d2a78', b: '#ee9ad8', shift: 0.75, wave: 0.12, metal: 0.45, rough: 0.42 },
     3: { a: '#c9652c', b: '#ffcf9a', shift: 0.4, wave: 0.1, flake: 0.9, metal: 0.7, rough: 0.3 },
     4: { a: '#10c08a', b: '#8a35f0', c: '#2b6cff', shift: 1, wave: 0.42, fade: 0.55, flake: 0.35, metal: 0.55, rough: 0.2 },
-    5: { a: '#ffc22e', b: '#fff0b0', c: '#ff4a1c', shift: 0.45, wave: 0.1, fade: 0.95, flake: 0.6, metal: 0.78, rough: 0.16, fx: [0, 1, 0] },
-    61: { a: '#ecd9a4', c: '#1f93a0', b: '#fff6dc', shift: 0.25, metal: 0.25, rough: 0.3, fx: [0, 0, 1] },
+    5: { a: '#ff9a12', b: '#ffd070', c: '#ff3318', shift: 0.3, wave: 0.1, fade: 0.95, flake: 0.6, metal: 0.5, rough: 0.16, fx: [0, 1, 0] },
+    61: { a: '#e8be68', c: '#12889c', b: '#ffeab8', shift: 0.25, metal: 0.25, rough: 0.3, fx: [0, 0, 1] },
     62: { a: '#3b2a96', b: '#9a4fe0', shift: 0.6, wave: 0.15, metal: 0.55, rough: 0.25, fx: [1, 0, 0] }
   };
 
@@ -275,11 +280,11 @@
   ];
   const flag = (g, i, x, y, s) => { rect(g, x - 0.025, y - 0.025, x + s + 0.025, y + s + 0.025, '#14202a'); FLAGS[i % 5](g, x, y, s); };
   const checks = (g, d, y0, rows, s) => { for (let i = 0; i < 26; i++) for (let j = 0; j < rows; j++) { const z = -d.hl + i * s; if (z > 1.1 || (z > -0.25 && (i * 7 + j * 5) % 9 < (z + 0.25) * 6)) continue; rect(g, z, y0 + j * s, z + s + 0.002, y0 + (j + 1) * s + 0.002, (i + j) % 2 ? '#1a1d22' : '#f6f1e4'); } };
-  /* side(g, d) and top(g, d): d = { L length, W width, H height, hl half the length, sill, belt (top of the flat side) }.
+  /* side(g, d) and top(g, d): d = { L length, W width, H height, hl half the length, sill, belt (top of the flat side), pale (the car's own paint is) }.
      glow: how much the bright parts shine; metal: how metallic the bright parts are; drift: a pulse runs along the car */
   const LIVERY = {
-    1: { side(g, d) { rect(g, -3, d.sill + 0.13, 3, d.sill + 0.2, '#14202a'); rect(g, -3, d.sill + 0.145, 3, d.sill + 0.185, '#f6f1e4'); },
-      top(g) { for (let s = -1; s <= 1; s += 2) { rect(g, -3, s * 0.07, 3, s * 0.4, '#14202a'); rect(g, -3, s * 0.1, 3, s * 0.37, '#f6f1e4'); } } },
+    1: { side(g, d) { rect(g, -3, d.sill + 0.13, 3, d.sill + 0.2, '#14202a'); rect(g, -3, d.sill + 0.145, 3, d.sill + 0.185, d.pale ? '#e2502c' : '#f6f1e4'); },
+      top(g, d) { for (let s = -1; s <= 1; s += 2) { rect(g, -3, s * 0.07, 3, s * 0.4, '#14202a'); rect(g, -3, s * 0.1, 3, s * 0.37, d.pale ? '#e2502c' : '#f6f1e4'); } } },
     2: { side(g, d) { const h = d.belt - d.sill; wavy(g, -3, 3, d.sill + h * 0.5, 0.2, 0.86, 0.2, 0, '#f6f1e4'); wavy(g, -3, 3, d.sill + h * 0.42, 0.2, 0.86, 0.2, 0, '#5fc6c4'); wavy(g, -3, 3, d.sill + h * 0.2, 0.18, 0.7, 0.55, 0, '#f6f1e4'); wavy(g, -3, 3, d.sill + h * 0.13, 0.18, 0.7, 0.55, 0, '#1f7f8c'); },
       top(g, d) { for (let e = -1; e <= 1; e += 2) [[1.12, '#f6f1e4', 0], [1.05, '#5fc6c4', 0], [0.7, '#f6f1e4', 0.5], [0.63, '#1f7f8c', 0.5]].forEach((q) => { g.fillStyle = q[1]; g.beginPath(); g.moveTo(e * 3, -2); for (let x = -1.4; x <= 1.4; x += 0.03) g.lineTo(e * (d.hl - q[0] - 0.17 * Math.abs(Math.sin((x / 0.5 + q[2]) * Math.PI))), x); g.lineTo(e * 3, 2); g.closePath(); g.fill(); }); } },
     3: { side(g, d) { all(g, '#f28a24'); const h = d.belt - d.sill; g.fillStyle = '#ffe6b8'; g.beginPath(); g.moveTo(-3, 0); for (let z = -3; z <= 3; z += 0.1) g.lineTo(z, d.sill + h * (0.2 + 0.07 * Math.sin(z * 4))); g.lineTo(3, 0); g.fill();
@@ -304,8 +309,8 @@
   };
   const BELT = { hatch: 0.92, sedan: 0.92, coupe: 0.84, pickup: 1.14, van: 1.12 }, SILL = { hatch: 0.2, sedan: 0.2, coupe: 0.16, pickup: 0.34, van: 0.28 };
   const dims = (type) => { const s = SW.vehicles.TYPES[type]; return { L: s.length, W: s.width, H: s.height, hl: s.length / 2, belt: BELT[type] || 0.92, sill: SILL[type] || 0.2 }; };
-  function liveryTexture(no, type) {
-    const px = SW.low ? 512 : 1024, k = px / SPAN, cv = document.createElement('canvas'), L = LIVERY[no], d = dims(type); cv.width = cv.height = px;
+  function liveryTexture(no, type, pale) {
+    const px = SW.low ? 512 : 1024, k = px / SPAN, cv = document.createElement('canvas'), L = LIVERY[no], d = Object.assign(dims(type), { pale: pale }); cv.width = cv.height = px;
     const g = cv.getContext('2d');
     g.save(); g.beginPath(); g.rect(0, 0, px, (SIDEH + GAP / 2) * k); g.clip(); g.setTransform(k, 0, 0, -k, SPAN / 2 * k, SIDEH * k); L.side(g, d); g.restore();
     g.save(); g.beginPath(); g.rect(0, (SIDEH + GAP / 2) * k, px, px); g.clip(); g.setTransform(k, 0, 0, k, SPAN / 2 * k, (SIDEH + GAP + HALFW) * k); L.top(g, d); g.restore();
@@ -324,7 +329,7 @@
       vec2 q = n.x > max(n.y, n.z) ? vOP.zy : n.y > n.z ? vOP.zx : vOP.xy;
       c = mix(c, uKB, uKK.x * smoothstep(0.12, 0.85, f + uKK.y * sin(z * 6.2 + y * 2.2)));
       if (uKFx.z > 0.5) {                                                   // the tide: sea below, a line of foam, sand above
-        float h = 0.4 + 0.045 * sin(vOP.z * 5.0 + uKT * 0.9) + 0.025 * sin(vOP.z * 11.0 - uKT * 0.7), hy = vOP.y / uKDim.w, l = n.y > max(n.x, n.z) ? 1.0 : hy - h, w = fwidth(hy) + 0.01;
+        float h = 0.7 + 0.045 * sin(vOP.z * 5.0 + uKT * 0.9) + 0.025 * sin(vOP.z * 11.0 - uKT * 0.7), hy = vOP.y / uKDim.w, l = n.y > max(n.x, n.z) ? 1.0 : hy - h, w = fwidth(hy) + 0.01;
         c = mix(uKC * (0.75 + 0.5 * hy), c, smoothstep(-w, w, l)); c = mix(c, vec3(0.92), smoothstep(0.065 + w, 0.065 - w, abs(l - 0.03)));
         c = mix(c, vec3(0.92), smoothstep(0.015 + w, 0.0, abs(l + 0.13 + 0.03 * sin(vOP.z * 8.0))) * 0.6 * min(1.0, 0.02 / w));
       } else c = mix(c, uKC, uKK.z * (1.0 - smoothstep(0.02, 0.62, y)));
@@ -375,8 +380,8 @@
       mats: mats, texs: texs,
       get(paint, livery, type, colour) {
         paint = PAINT[paint] ? paint : 0; livery = LIVERY[livery] ? livery : 0; if (!paint && !livery) return null;
-        const tk = livery + type, k = (paint || colour) + '|' + tk; if (mats[k]) return mats[k];
-        if (livery && !texs[tk]) texs[tk] = liveryTexture(livery, type);
+        const base = SW.lin(paint ? PAINT[paint].a : SW.PAL[colour]), pale = base.g > 0.42, tk = livery + type + (pale ? 'p' : ''), k = (paint || colour) + '|' + tk; if (mats[k]) return mats[k];
+        if (livery && !texs[tk]) texs[tk] = liveryTexture(livery, type, pale);
         const m = mats[k] = kitMaterial(paint, livery, type, colour, texs[tk]); m.userData.tk = livery ? tk : ''; return m;
       },
       sweep(used) { const t = {}; for (const k in mats) { if (used.indexOf(mats[k]) < 0) { mats[k].dispose(); delete mats[k]; } else t[mats[k].userData.tk] = 1; } for (const k in texs) if (!t[k]) { texs[k].dispose(); delete texs[k]; } }
@@ -518,7 +523,7 @@
     },
     draw(r, slot, yaw, aspect, thumb) {
       const c = S.cam, isCar = slot === 'paint' || slot === 'livery'; let rad = 0.98, y = 0.93, up = 0.1;
-      if (isCar) { rad = 2.2; y = 0.55; up = 0.42; S.car.rotation.y = yaw + 0.35; S.spot.scale.set(1.15, 2.35, 1); S.spot.rotation.z = yaw + 0.35; }
+      if (isCar) { rad = 2.32; y = 0.55; up = 0.42; S.car.rotation.y = yaw + 0.35; S.spot.scale.set(1.15, 2.35, 1); S.spot.rotation.z = yaw + 0.35; }
       else if (slot === 'horn') { rad = 0.76; y = 0.02; up = 0.16; S.horn.rotation.y = yaw + 0.15; }
       else { S.man.rotation.y = yaw; S.spot.scale.set(0.42, 0.42, 1); if (slot === 'mask') { rad = 0.46; y = 1.72; up = 0.08; } }
       const half = Math.atan(Math.tan(Math.PI / 12) * Math.min(1, aspect)), dist = rad * 1.04 / Math.sin(half) * (isCar && aspect > 1.2 ? 0.8 : 1);
@@ -562,7 +567,7 @@
     'Golden Hour Gleam': 'Brillo de la hora dorada', 'Flaked gold that sinks into sunset orange, with a gleam that sweeps along the car.': 'Oro con destellos que se funde en naranja de atardecer, con un brillo que recorre el coche.',
     'Tide Fade': 'Marea', 'Sand on top, sea at the sills, and a line of foam that moves between them.': 'Arena arriba, mar abajo y una línea de espuma que se mueve entre los dos.',
     'Midnight Shift': 'Turno de medianoche', 'Deep violet with twinkling stars.': 'Violeta profundo con estrellas que titilan.',
-    'Twin Racing Stripes': 'Doble franja de carreras', 'Two cream stripes from nose to tail, and a thin one along each side.': 'Dos franjas crema del morro a la cola y una fina en cada lado.',
+    'Twin Racing Stripes': 'Doble franja de carreras', 'Two stripes from nose to tail and a thin one along each side: cream, or coral on a pale car.': 'Dos franjas del morro a la cola y una fina en cada lado: crema, o coral en un coche claro.',
     'Harbor Waves': 'Olas del puerto', 'Two rows of breaking waves along the sides, with more rolling in at each end.': 'Dos filas de olas rompiendo en los lados y más olas en cada extremo.',
     'Tiger Sprint': 'Tigre veloz', 'Tiger stripes over the whole car, with a pale belly. Covers the paint.': 'Rayas de tigre en todo el coche, con el vientre claro. Cubre la pintura.',
     'Neon Grid Wrap': 'Cuadrícula de neón', 'A glowing cyan grid with striped pink suns, and a pulse that runs along the car. Covers the paint.': 'Una cuadrícula cian brillante con soles rosas a rayas y un pulso que recorre el coche. Cubre la pintura.',
@@ -583,7 +588,7 @@
     outfit: ['A white jersey with teal stripes, a sailor collar and rolled-up trousers.', 'A long yellow raincoat with its hood down, pale bands and teal boots.', 'A teal and white top, shorts, and a big coral delivery bag on your back.', 'A plum dinner jacket with coat tails, black lapels, a bow tie and gold buttons.', 'A violet jacket and trousers with glowing cyan and pink piping, chevrons on the back and lit-up soles.', 'A gold tailcoat with fringed shoulders, a crimson sash and a shining diamond on the back.'],
     mask: ['A spotted teal bandana over your nose and mouth, knotted at the back.', 'A paper bag with two eye holes and a drawn-on smile. A red cross marks the back.', 'A wide checked cap with a short peak.', 'A whole fox’s head: pointed ears, white cheeks and a long snout.', 'A violet and gold eye mask with a tall fan of five feathers.', 'An old diving helmet in polished brass, with glowing portholes and an air hose.', 'A gold mask with glowing eyes under a winged top hat set with red gems.'],
     paint: ['A clean, glossy leaf green. No car in town comes in it.', 'Deep plum that turns pink where the light skims it.', 'Metallic copper with bright flakes that glitter up close.', 'Shifts from green to blue to violet as the car turns.', 'Flaked gold that sinks into sunset orange, with a gleam that sweeps along the car.'],
-    livery: ['Two cream stripes from nose to tail, and a thin one along each side.', 'Two rows of breaking waves along the sides, with more rolling in at each end.', 'Tiger stripes over the whole car, with a pale belly. Covers the paint.', 'A glowing cyan grid with striped pink suns, and a pulse that runs along the car. Covers the paint.', 'Crimson with real gold shine: crowns on the hood, roof and tail, and laurels down the doors. Covers the paint.'],
+    livery: ['Two stripes from nose to tail and a thin one along each side: cream, or coral on a pale car.', 'Two rows of breaking waves along the sides, with more rolling in at each end.', 'Tiger stripes over the whole car, with a pale belly. Covers the paint.', 'A glowing cyan grid with striped pink suns, and a pulse that runs along the car. Covers the paint.', 'Crimson with real gold shine: crowns on the hood, roof and tail, and laurels down the doors. Covers the paint.'],
     horn: ['Two quick, cheerful chirps. Pick it to hear it.', 'Ring-ring, ring-ring, on a bright little bell. Pick it to hear it.', 'One long, low blast from the end of the pier. Pick it to hear it.', 'A five-note tune on steam organ pipes, with chords underneath. Pick it to hear it.', 'Royal trumpets in harmony, with drums and a big last chord. Pick it to hear it.']
   };
   const panel = () => { const n = document.getElementById('locker'); return n && !n.hidden ? n : null; };
