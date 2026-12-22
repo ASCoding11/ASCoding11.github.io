@@ -380,6 +380,88 @@
     W.addBox({ x: x, z: z, y0: y, y1: y + 0.9, hx: 2.2, hz: 2.2, yaw: 0.39, mat: 'stone', cover: true, kind: 'fountain' }); W.addBox({ x: x, z: z, y0: y, y1: y + 3.4, hx: 0.6, hz: 0.6, mat: 'stone', cover: true, kind: 'pillar' });
   };
 
+  // a small street fountain: one step, an eight-sided basin, a post with four spouts
+  K.basin = function (x, z, y) {
+    var st = C('#e6dfd1'), a0 = PI / 8;
+    K.run('stone', K.ngon(x, z, 1.62, 8, a0), y, [[0, 0], [0.02, 0], [0.02, 0.10], [-0.03, 0.14], [-0.5, 0.14]], C('#d8d0c1'), { cls: 'shell' });
+    K.run('stone', K.ngon(x, z, 1.14, 8, a0), y + 0.12, [[0, 0], [0.10, 0], [0.10, 0.07], [0.05, 0.12], [0.02, 0.14], [0.02, 0.40], [0.06, 0.45], [0.12, 0.50], [0.13, 0.54], [0.13, 0.59], [0.10, 0.62], [-0.10, 0.62], [-0.12, 0.60], [-0.12, 0.15]], st, { cls: 'shell' });
+    var disc = K.quiet(function () { return LAT.pond || (LAT.pond = new T.CylinderGeometry(1, 1, 0.02, 32)); });
+    B.geo('water', disc, x, y + 0.6, z, 0, 1.07, 1, 1.07, WHITE, { cls: 'flat' });
+    B.geo('stone', lathe('spout', [[0.30, 0], [0.30, 0.10], [0.24, 0.16], [0.20, 0.22], [0.185, 0.86], [0.22, 0.92], [0.29, 0.98], [0.30, 1.06], [0.24, 1.10], [0.10, 1.14], [0.13, 1.20], [0.17, 1.28], [0.17, 1.36], [0.12, 1.44], [0, 1.47]], 16), x, y + 0.12, z, 0, 1, 1, 1, st, { cls: 'detail', uScale: 2, vScale: 2, uvs: 1.5 });
+    var J = K.quiet(function () {
+      if (LAT.jets) return LAT.jets; var p = [], w = []; for (var k = 0; k < 4; k++) { var b = k * PI / 2, P = [], q = function (r, v) { return new T.Vector3(Math.sin(b) * r, v, Math.cos(b) * r); }; for (var j = 0; j <= 6; j++) { var t = j / 6; P.push(q(0.32 + 0.36 * t, 0.86 - 0.25 * t * t)); }
+        w.push(new T.TubeGeometry(new T.CatmullRomCurve3(P), 6, 0.011, 5)); p.push(new T.TubeGeometry(new T.CatmullRomCurve3([q(0.16, 0.86), q(0.25, 0.87), q(0.33, 0.85)]), 3, 0.022, 7)); }
+      return (LAT.jets = [B.mergeGeos(p), B.mergeGeos(w)]);
+    });
+    B.geo('metal', J[0], x, y, z, 0.4, 1, 1, 1, C('#6d5a3a'), { cls: 'detail' }); B.geo('paint', J[1], x, y, z, 0.4, 1, 1, 1, C('#dfe9ec'), { cls: 'detail' });
+    W.addBox({ x: x, z: z, y0: y, y1: y + 0.75, hx: 1.2, hz: 1.2, mat: 'stone', cover: true, kind: 'fountain' });
+  };
+
+  // ------------------------------------------------------------------ the cathedral's stair and its terrace
+  // The great stair from (x0, y0) up to (x1, y1), along x, between z0 and z1 (to walk on it is one ramp, the map's): worn
+  // treads with a rounded edge, laid in long slabs; a sloping parapet down either side between piers with urns. g: how
+  // far down the parapets go
+  K.greatStair = function (x0, x1, z0, z1, y0, y1, g) {
+    var n = Math.round((y1 - y0) / 0.174), run = (x1 - x0) / n, rise = (y1 - y0) / n, m = RP.R.qname === 'low' ? 1 : Math.round((z1 - z0) / 1.5), base = C('#efe9de'), i, j, k, us = 2, wall = tone('#cdc3b1', 1);
+    for (i = 0; i < n; i++) {
+      var x = x0 + run * i, y = y0 + rise * i, top = y + rise, off = m > 1 && i % 2 ? 0.5 : 0;
+      for (j = 0; j < m + (off ? 1 : 0); j++) {
+        var a = z0 + (z1 - z0) * Math.max(0, (j - off) / m), b = z0 + (z1 - z0) * Math.min(1, (j + 1 - off) / m), q = 0.84 + 0.16 * RP.M.hash2(i * 1.7 + 3, j * 2.3), h = B.bucket('dressed', (x0 + x1) / 2, (a + b) / 2, 'shell'), o = i * 0.37;
+        var c = [0.5, 0.68, 1, 0.76].map(function (v) { return base.clone().multiplyScalar(v * q); }), f = x - 0.03, e = top - 0.045;
+        B.quad(h, V3(x, y, a), V3(x, y, b), V3(x, e, b), V3(x, e, a), [a / us, o, b / us, o, b / us, o + 0.07, a / us, o + 0.07], c[0], c[0], c[1], c[1]);
+        B.quad(h, V3(f, e, a), V3(f, e, b), V3(f + 0.012, top, b), V3(f + 0.012, top, a), [a / us, o, b / us, o, b / us, o + 0.02, a / us, o + 0.02], c[2]);
+        B.quad(h, V3(f + 0.012, top, b), V3(x + run, top, b), V3(x + run, top, a), V3(f + 0.012, top, a), [b / us, o, b / us, o + 0.17, a / us, o + 0.17, a / us, o], c[2], c[3], c[3], c[2]);
+      }
+    }
+    [z0 - 0.4, z1 + 0.4].forEach(function (z) {
+      var P = [], hi = 1.0; for (k = 0; k <= 6; k++) P.push({ x: x0 + (x1 - x0) * k / 6, z: z, lo: g, top: y0 + (y1 - y0) * k / 6 + hi });
+      K.wallLine(P, 0.8, wall, { mat: 'stone', uvs: 1.5, over: 0.09, cap: 0.17, tall: true });
+      W.addBox({ x: (x0 + x1) / 2, z: z, y0: g, y1: y1 + hi, hx: 0.4, hz: (x1 - x0) / 2, yaw: PI / 2, mat: 'stone', ramp: [y0 + hi, y1 + hi], kind: 'wall', cover: true });
+      [[x0 - 0.3, y0], [x1 + 0.3, y1]].forEach(function (p) {
+        var t = p[1] + 1.36; B.box('stone', p[0], g, z, 1.06, t - g, 1.06, 0, { col: wall, uvs: 1.5, ao: 0.2, cls: 'shell', noTop: true });
+        K.run('dressed', K.rect(p[0], z, 1.06, 1.06), t - 0.02, fit(CORNICE, 0.34), base, { cls: 'shell' }); B.box('dressed', p[0], t + 0.1, z, 1.2, 0.1, 1.2, 0, { col: base, uvs: 2, ao: 0, cls: 'shell' });
+        urn({ x: p[0], z: z }, t + 0.2, 0.46, base); W.addBox({ x: p[0], z: z, y0: g, y1: t + 0.2, hx: 0.56, hz: 0.56, mat: 'stone', kind: 'wall', cover: true });
+      });
+    });
+  };
+  // an arched opening in a stone wall, with a band of stone round it
+  K.stoneArch = function (F, u, y, w, h, kind, o) {
+    o = o || {}; var trim = C('#e6dfd1'); O.add(F, u, y, w, h, kind, { rise: w / 2, edge: 0, sill: false, wall: seen('stone', tone('#cdc3b1', 1)), col: o.col || C('#5f4632'), deep: o.deep || (kind === 'blind' ? 0.35 : 0.5) });
+    K.rib('dressed', F, u, y + h - w / 2, w, w / 2, 0.36, 0.1, trim, { n: 13 });
+    [-1, 1].forEach(function (sd) { fbox('dressed', F, u + sd * (w / 2 + 0.18), y, 0.36, h - w / 2 - 0.16, 0.09, trim, 'detail', 0, { uvs: 2, ao: 0.2 }); fbox('dressed', F, u + sd * (w / 2 + 0.18), y + h - w / 2 - 0.16, 0.46, 0.16, 0.14, trim, 'detail', 0, { uvs: 2, ao: 0, bottom: true }); });
+  };
+  // A tall wall of dressed stone holding up a terrace, along the corners P (what it holds up is on the left as you go).
+  // One entry of legs for each straight piece: n bays with a pilaster between them, g the ground at its foot (or a
+  // function of how far along it is), arch: what stands in each bay (a kind of RP.Open, or nothing), w and h their size,
+  // ends: pilasters at its two ends. top: the height of its coping
+  K.terraceFront = function (P, top, legs) {
+    var st = tone('#cdc3b1', 1), lo = tone('#cdc3b1', 0.66), trim = C('#e6dfd1');
+    K.run('dressed', P, top - 0.42, fit(STRING, 1.25), trim, { open: true, cls: 'shell' });
+    legs.forEach(function (o, i) {
+      var a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L, mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, F = frame(mx, mz, 0, 0, nx, nz), bay = L / o.n, k, us = 1.5, low = 1e9, u, y;
+      function gr(u) { var y = typeof o.g === 'function' ? o.g(u + L / 2) : o.g; low = Math.min(low, y); return y; }
+      for (k = 0; k < o.n; k++) {
+        var u0 = -L / 2 + bay * k, u1 = u0 + bay, g0 = gr(u0), g1 = gr(u1), bk = B.bucket('stone', mx + (b[0] - a[0]) / L * (u0 + bay / 2), mz + (b[1] - a[1]) / L * (u0 + bay / 2), 'shell'), w, h, kind, t0 = Math.min(top - 0.1, g0 + 1.3), t1 = Math.min(top - 0.1, g1 + 1.3);
+        B.quad(bk, fp(F, u0, g0 - 0.6, 0), fp(F, u1, g1 - 0.6, 0), fp(F, u1, t1, 0), fp(F, u0, t0, 0), [u0 / us, (g0 - 0.6) / us, u1 / us, (g1 - 0.6) / us, u1 / us, t1 / us, u0 / us, t0 / us], lo, lo, st, st);
+        B.quad(bk, fp(F, u0, t0, 0), fp(F, u1, t1, 0), fp(F, u1, top, 0), fp(F, u0, top, 0), [u0 / us, t0 / us, u1 / us, t1 / us, u1 / us, top / us, u0 / us, top / us], st);
+        kind = o.arch && o.arch[k]; u = (u0 + u1) / 2; w = o.w || 2.3; h = o.h || 3.4; y = Math.max(gr(u - w / 2), gr(u + w / 2));
+        if (kind && top - y > h + 1) K.stoneArch(F, u, y, w, h, kind, { col: o.col });
+      }
+      for (k = o.ends === false ? 1 : 0; k <= (o.ends === false ? o.n - 1 : o.n); k++) { u = Math.max(-L / 2 + 0.32, Math.min(L / 2 - 0.32, -L / 2 + bay * k)); y = gr(u); if (top - y > 2) pilaster('stone', F, u, y - 0.1, top - 0.42 - y + 0.1, 0.6, 0.17, st, { s: 0.8, cls: 'shell' }); }
+      if (o.lamps) for (k = 1; k < o.n; k++) { u = -L / 2 + bay * k; y = gr(u); if (top - y > 4) K.wallLamp(Object.assign({}, F, { lx: F.lx + F.nx * 0.17, lz: F.lz + F.nz * 0.17 }), u, y + 2.7); }
+      W.addBox({ x: mx - nx * 0.35, z: mz - nz * 0.35, y0: low - 0.8, y1: top, hx: L / 2, hz: 0.35, yaw: F.fyaw, mat: 'stone', kind: 'wall' });
+    });
+  };
+  // a spout and its half-round basin against a wall
+  K.wallSpout = function (F, u, y) {
+    var st = C('#e6dfd1'), p = fp(F, u, y, 0.02), q = fp(F, u, y + 1.22, 0), r = fp(F, u, y + 0.62, 0.34);
+    B.geo('dressed', lathe('font', [[0.3, 0], [0.32, 0.12], [0.24, 0.2], [0.26, 0.34], [0.5, 0.5], [0.66, 0.62], [0.7, 0.68], [0.7, 0.76], [0.6, 0.77], [0.58, 0.68], [0.4, 0.56]], 20), p.x, y, p.z, 0, 1, 1, 1, st, { cls: 'detail', uvs: 2, uScale: 4 });
+    B.geo('water', K.quiet(function () { return LAT.pond || (LAT.pond = new T.CylinderGeometry(1, 1, 0.02, 32)); }), p.x, y + 0.69, p.z, 0, 0.6, 1, 0.6, WHITE, { cls: 'flat' });
+    fbox('dressed', F, u, y + 0.98, 0.5, 0.5, 0.1, st, 'detail', 0, { uvs: 2, bottom: true }); fbox('metal', F, u, y + 1.2, 0.045, 0.045, 0.34, C('#6d5a3a'), 'detail', 0.08, { bottom: true });
+    B.box('paint', r.x + F.nx * 0.06, y + 0.7, r.z + F.nz * 0.06, 0.022, 0.51, 0.022, 0, { col: C('#dfe9ec'), ao: 0, cls: 'detail', noTop: true });
+    W.addBox({ x: p.x, z: p.z, y0: y, y1: y + 0.76, hx: 0.68, hz: 0.68, mat: 'stone', kind: 'fountain', cover: true });
+  };
+
   // ------------------------------------------------------------------ Villa Calcara
   // The outside of the house: cx, cz its middle, w and d over its walls, y the ground floor, fh a storey, doors: where
   // the three French doors onto the terrace stand (u on the south face), all of them 2 m wide and 2.6 high. The walls,

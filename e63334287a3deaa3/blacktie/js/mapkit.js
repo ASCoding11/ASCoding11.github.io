@@ -24,7 +24,7 @@
   var FH = K.FH = 3.2;   // storey height
 
   K.reset = function (bounds) {
-    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.WALLS = []; K.MOUTHS = []; K.PAVE = []; K.land = null; K.houses = 0; K.H = [];
+    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.WALLS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.land = null; K.houses = 0; K.H = [];
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream
@@ -99,10 +99,10 @@
       }
       return h;
     };
-    L.onRoad = function (x, z, extra) {
+    L.onRoad = function (x, z, extra, early) {   // early: only those there were when the town was laid out (see K.laidOut)
       var R = def.roads; extra = extra || 0;
       for (var i = 0; i < R.length; i++) {
-        var r = R[i], S = r.segs, lim = r.w / 2 + extra;
+        var r = R[i], S = r.segs, lim = r.w / 2 + extra; if (early && r.late) continue;
         for (var k = 0; k < S.length; k++) {
           var sg = S[k]; if (x < sg.x0 || x > sg.x1 || z < sg.z0 || z > sg.z1) continue;
           if (segD(x, z, sg.a[0], sg.a[1], sg.b[0], sg.b[1]) < lim) return r;
@@ -140,13 +140,16 @@
     L.hf = { x0: Bd.x0, z0: Bd.z0, cell: cell, nx: nx, nz: nz, h: h };
     // under a road the land is drawn 4 cm lower than it is, so the strip on it (roads.js) can lie almost on the ground and
     // shoes and wheels stand on it, not in it: one byte per point of the grid, in centimetres
-    L.bed = new Uint8Array(nx * nz);
+    // L.lane, L.laneK: how far inside a street each point lies (a half on its edge, an eighth to the metre, as a byte) and
+    // which stones it is laid with (landmat.js's kinds). The land under a street is drawn as the same paving, so a crease
+    // of the ground that comes up through the strip isn't seen
+    L.bed = new Uint8Array(nx * nz); L.lane = new Uint8Array(nx * nz); L.laneK = new Uint8Array(nx * nz);
     def.roads.forEach(function (r) {
       var lim = (r.w + (r.pave || 0)) / 2 + 1.7;
       r.segs.forEach(function (g) {
         if (g.bridge) return;
         for (var j = Math.max(0, Math.floor((g.z0 - 3 - Bd.z0) / cell)); j < nz && Bd.z0 + j * cell < g.z1 + 3; j++) for (var i = Math.max(0, Math.floor((g.x0 - 3 - Bd.x0) / cell)); i < nx && Bd.x0 + i * cell < g.x1 + 3; i++)
-          if (segD(Bd.x0 + i * cell, Bd.z0 + j * cell, g.a[0], g.a[1], g.b[0], g.b[1]) < lim) L.bed[j * nx + i] = 4;
+{ var sd = segD(Bd.x0 + i * cell, Bd.z0 + j * cell, g.a[0], g.a[1], g.b[0], g.b[1]), q = j * nx + i, v = M.clamp(127.5 + (lim - (r.mat === 'asphalt' ? 1.85 : 1.4) - sd) / 8 * 255, 0, 255); if (sd < lim) L.bed[q] = Math.max(L.bed[q], !r.steps && sd < lim - 2.6 ? 14 : 4); if (!r.steps && v > L.lane[q]) { L.lane[q] = v; L.laneK[q] = r.mat === 'asphalt' ? 9 : 7; } }   // (deeper under the middle of a street, where the ground's creases came up through it)
       });
     });
     L.floors = [];
@@ -197,7 +200,7 @@
     for (var zz = z - r; zz <= z + r; zz += OC / 2) for (var xx = x - r; xx <= x + r; xx += OC / 2) {
       var dx = xx - x, dz = zz - z, lx = dx * c - dz * s, lz = dx * s + dz * c;
       if (Math.abs(lx) <= w / 2 + pad && Math.abs(lz) <= d / 2 + pad) {
-        if (K.land.onRoad(xx, zz, roadPad)) return false;
+        if (K.land.onRoad(xx, zz, roadPad, true)) return false;
         var o = K.occ[occIdx(xx, zz)];
         if (o && !(row && (o === 2 || o === row))) return false;
       }
@@ -328,6 +331,7 @@
   // wild: nobody chose this spot, so nothing grows there if somebody has paved it
   K.tree = function (kind, x, z, y, wild) {
     var seed = Math.floor(Math.random() * 4294967296); K.skip(TREE_DRAWS[kind] - 1); if (wild && K.onFloor(x, z, 0.7)) return;
+    var late = K.land && K.land.onRoad(x, z, 0.6); if (late && late.late) return;
     tree(kind, x, z, y == null ? W.terrainH(x, z) : y, M.rng(seed));
   };
   // how far a plant's foot is sunk where the ground slopes: half of what falls away under its radius
@@ -556,6 +560,16 @@
     if (opts.rail !== false) K.railing(x0 + ox * out, z0 + oz * out, y + h + 0.88, x1 + ox * out, z1 + oz * out, y + h + 0.88, { noCol: true });
   };
   // houses along both sides of a road (pts [[x,z,y],...], width w): tight frontage, shops on the ground floor
+  // The ground a town was laid out on. When a street is graded anew the houses beside it must keep their places, and
+  // their share of the map's random stream, so what decides those asks for the height as it was (the map sets this; the
+  // houses themselves stand on the ground as it is)
+  K.was = function (x, z) {
+    for (var i = 0; i < K.OLD.length; i++) { var q = K.OLD[i], hf = W.hf, y; if (x < q.x0 || x > q.x1 || z < q.z0 || z > q.z1) continue; W.hf = q.hf; y = W.terrainH(x, z); W.hf = hf; return y; }
+    return W.terrainH(x, z);
+  };
+  K.asWas = function (x, z, fn) { for (var i = 0; i < K.OLD.length; i++) { var q = K.OLD[i], hf = W.hf; if (x < q.x0 || x > q.x1 || z < q.z0 || z > q.z1) continue; W.hf = q.hf; fn(); W.hf = hf; return; } fn(); };
+  // b: bounds (even numbers) of a piece of ground that has been shaped anew since; pads and roads as they were
+  K.laidOut = function (b, pads, roads) { var now = K.land; K.OLD.push({ x0: b.x0 + 2, z0: b.z0 + 2, x1: b.x1 - 2, z1: b.z1 - 2, hf: K.makeLand({ bounds: b, cell: 2, base: now.def.base, pads: pads, roads: roads }).hf }); K.land = now; };
   K.frontage = function (pts, w, rnd, opts) {
     opts = opts || {};
     var placed = 0;
@@ -589,7 +603,7 @@
           var pal = opts.palette || K.WALLS;
           K.house(x, z, hwid - 0.15, d, yaw, { floors: (opts.minF || 3) + Math.floor(rnd() * (opts.varF || 3)), wall: pal[Math.floor(rnd() * pal.length)], shutter: K.SHUTTERS[Math.floor(rnd() * K.SHUTTERS.length)],
             roof: opts.roofs ? opts.roofs(rnd) : rnd() < 0.3 ? 'vault' : 'flat', shop: rnd() < (opts.shops == null ? 0.5 : opts.shops) ? true : null, arched: rnd() < 0.3, laundry: 0.35, balc: opts.balc, palette: pal,
-            base: W.terrainH(x - nx * side * (d / 2 + 0.8), z - nz * side * (d / 2 + 0.8)) });
+            base: W.terrainH(x - nx * side * (d / 2 + 0.8), z - nz * side * (d / 2 + 0.8)), laid: K.was(x - nx * side * (d / 2 + 0.8), z - nz * side * (d / 2 + 0.8)) });
           K.occMark(x, z, hwid, d, yaw, 0.2, rowId + side); placed++;
         }
         u += hwid;
@@ -604,10 +618,10 @@
     var n = 0, pal = opts.palette || K.WALLS, nrm = new T.Vector3();
     for (var z = reg.z1; z > reg.z0; z -= (opts.rowStep || 7.5)) {
       for (var x = reg.x0; x < reg.x1; x += (opts.minStep || 6.5) + rnd() * (opts.varStep || 4)) {
-        var xx = x + (rnd() - 0.5) * 4, zz = z + (rnd() - 0.5) * 4, h0 = W.terrainH(xx, zz);
+        var xx = x + (rnd() - 0.5) * 4, zz = z + (rnd() - 0.5) * 4, h0 = K.was(xx, zz);
         if (h0 < (opts.minH || 3) || h0 > (opts.maxH || 95)) continue;
         if (reg.ok && !reg.ok(xx, zz, h0)) continue;
-        W.terrainN(xx, zz, nrm);
+        nrm.set(K.was(xx - 0.6, zz) - K.was(xx + 0.6, zz), 1.2, K.was(xx, zz - 0.6) - K.was(xx, zz + 0.6)).normalize();
         if (nrm.y < (opts.minNy || 0.42)) continue;
         var w2 = (opts.minW || 6) + rnd() * (opts.varW || 5), d2 = (opts.minD || 6) + rnd() * (opts.varD || 4);
         var yaw2 = Math.atan2(nrm.x, nrm.z);   // face downhill
@@ -621,7 +635,7 @@
         K.occMark(xx, zz, w2, d2, yaw2, opts.mark == null ? 0.6 : opts.mark); n++;
         if (rnd() < (opts.trees == null ? 0.35 : opts.trees)) {
           var tx = xx + (rnd() - 0.5) * 10 + Math.sin(yaw2) * (d2 / 2 + 2), tz = zz + Math.cos(yaw2) * (d2 / 2 + 2);
-          if (!K.occAt(tx, tz) && !K.land.onRoad(tx, tz, 1)) K.tree(rnd() < 0.5 ? 'lemon' : 'olive', tx, tz);
+          if (!K.occAt(tx, tz) && !K.land.onRoad(tx, tz, 1, true)) K.tree(rnd() < 0.5 ? 'lemon' : 'olive', tx, tz);
         }
       }
     }
@@ -874,7 +888,8 @@
 
   // the inside of something, for the light (sky.js): its middle, half its size, its turn, bottom and top, how much of the
   // sky's light there is away from the doors, and the doors as [x, y, z, how far their light reaches]
-  K.room = function (x, z, hx, hz, yaw, y0, y1, dark, doors) { K.ROOMS.push({ x: x, z: z, hx: hx, hz: hz, c: Math.cos(yaw), s: Math.sin(yaw), y0: y0, y1: y1, dark: dark, doors: doors }); };
+  // (lamp: a row of lamps down the middle of the ceiling, this far apart)
+  K.room = function (x, z, hx, hz, yaw, y0, y1, dark, doors, lamp) { K.ROOMS.push({ x: x, z: z, hx: hx, hz: hz, c: Math.cos(yaw), s: Math.sin(yaw), y0: y0, y1: y1, dark: dark, doors: doors, lamp: lamp || 0 }); };
 
 
   // ------------------------------------------------------------------ the minimap's data (hud.js draws it)

@@ -32,10 +32,14 @@
   // ------------------------------------------------------------------ first pass: where, how tall, what shape
   K.house = function (x, z, w, d, yaw, o) {
     o = o || {};
-    var c = Math.cos(yaw), s = Math.sin(yaw), floors = o.floors || 3, g = [[-w, -d], [w, -d], [w, d], [-w, d], [0, d + 1.6]].map(function (q) { return W.terrainH(x + q[0] / 2 * c + q[1] / 2 * s, z - q[0] / 2 * s + q[1] / 2 * c); });
-    var y0 = o.base != null ? o.base : g.pop(), hi = Math.max(g[0], g[1], g[2], g[3]), lo = Math.min(g[0], g[1], g[2], g[3], y0) - 0.6;
-    if (o.base == null && hi - y0 > (floors - 1.2) * FH) floors = Math.min(6, Math.ceil((hi - y0) / FH + 1.3));   // dug deep into the hill: storeys enough to show above the ground behind
-    burn(x, z, w, d, c, s, floors, y0, o);
+    var c = Math.cos(yaw), s = Math.sin(yaw), floors = o.floors || 3, y0, hi, lo;
+    function stand(ground, base) {   // the level it stands at, and storeys enough to show above the ground behind where it is dug deep into the hill
+      var g = [[-w, -d], [w, -d], [w, d], [-w, d], [0, d + 1.6]].map(function (q) { return ground(x + q[0] / 2 * c + q[1] / 2 * s, z - q[0] / 2 * s + q[1] / 2 * c); });
+      y0 = base != null ? base : g[4]; hi = Math.max(g[0], g[1], g[2], g[3]); lo = Math.min(g[0], g[1], g[2], g[3], y0) - 0.6;
+      return base == null && hi - y0 > (floors - 1.2) * FH ? Math.min(6, Math.ceil((hi - y0) / FH + 1.3)) : floors;
+    }
+    var f0 = stand(K.was, o.laid != null ? o.laid : o.base); burn(x, z, w, d, c, s, f0, y0, o);
+    floors = stand(W.terrainH, o.base);
     var H = { x: x, z: z, w: w, d: d, yaw: yaw, c: c, s: s, y0: y0, lo: lo, rise: hi - y0, floors: floors, top: y0 + floors * FH, o: o, parts: [] };
     H.gf = floors < 2 ? FH : o.gf || (o.shop != null && o.shop !== false && floors > 2 ? 3.7 : FH);
     shape(H);

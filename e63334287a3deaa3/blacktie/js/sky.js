@@ -26,7 +26,7 @@
   };
   var pics = {};
   // uSky: the sun's direction round the compass (in turns), strength, the brightest light kept, 1: the ground below
-  S.U = { tSky: { value: null }, uSky: { value: new T.Vector4(0, 1, 14, 0) }, uGround: { value: new T.Color() } };
+  S.U = { tSky: { value: null }, uSky: { value: new T.Vector4(0, 1, 14, 0) }, uGround: { value: new T.Color() }, uHazeRing: { value: null } };
   // skyAt(direction, lod): the sky's light; a higher lod is a softer picture (rough reflections)
   S.GLSL = [
     'uniform sampler2D tSky; uniform vec4 uSky; uniform vec3 uGround;',
@@ -56,9 +56,9 @@
 
   // ------------------------------------------------------------------ the haze
   // S.fogU, eleven vec3s: [0..4] the lower ring and [5..9] the upper one as mean, x, z, x x - z z, 2 x z of the
-  // direction looked along, [10] (how dense, 1 / the height over which it thins, unused). It thins with height, so
-  // hilltops stay clear above a hazy sea
-  S.fogU = { value: new Float32Array(33) };
+  // direction looked along, [10] (how dense, 1 / the height over which it thins, how much of it lies over the sky's own
+  // picture, which has some already). It thins with height, so hilltops stay clear above a hazy sea
+  S.fogU = S.U.uHazeRing = { value: new Float32Array(33) };
   S.HAZE_GLSL = [
     'uniform vec3 uHazeRing[11];',
     'vec3 hazeAt(vec3 d){',
@@ -79,7 +79,7 @@
     SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
     SC.lights_fragment_maps += [
       '', '#ifdef USE_FOG', '\tfloat roomK = roomLight( cameraPosition + vFogDir );',
-      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance *= roomK; iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
+      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
       '\tvec3 fCol = hazeAt( normalize( vFogDir ) );',
@@ -101,10 +101,21 @@
   // Inside a room or a tunnel little of the sky's light arrives, and only near its doors. RP.map.rooms (K.room) lists
   // them; S.rooms, every frame, hands the shaders the four nearest and the six nearest doors. S.roomU, fifteen vec4s:
   // [0..7] four rooms as (x, z, cos, sin), (half width, half depth, bottom, top); [8..13] doors as (x, y, z, how far
-  // their light reaches); [14] (1: any at all, how much light there is away from the doors)
-  S.roomU = { value: new Float32Array(60) }; S.inside = 0;
+  // their light reaches); [14] (1: any at all, how much light there is away from the doors, 1: any with lamps); [15] how
+  // far apart the lamps are in each of the four (0: none)
+  S.roomU = { value: new Float32Array(64) }; S.inside = 0;
   S.ROOM_GLSL = [
-    'uniform vec4 uRooms[15];',
+    'uniform vec4 uRooms[16];',
+    // the light of the lamp before and the lamp behind, on a face that looks along n
+    'vec3 roomLamps(vec3 p, vec3 n){',
+    '  if (uRooms[14].z < 0.5) return vec3(0.0);',
+    '  for (int i = 0; i < 4; i++) { float sp = uRooms[15][i]; if (sp <= 0.0) continue; vec4 a = uRooms[i * 2], b = uRooms[i * 2 + 1]; vec2 d = p.xz - a.xy; vec2 l = vec2(d.x * a.z - d.y * a.w, d.x * a.w + d.y * a.z);',
+    '    if (abs(l.x) < b.x && abs(l.y) < b.y && p.y > b.z && p.y < b.w) {',
+    '      vec3 m = vec3(n.x * a.z - n.z * a.w, n.y, n.x * a.w + n.z * a.z); float f = fract((l.y + b.y - 0.4) / sp - 0.5), h = b.w - 0.65 - p.y, e = 0.0;',
+    '      for (int j = 0; j < 2; j++) { vec3 L = vec3(-l.x, h, (float(j) - f) * sp); float q = length(L); L /= q; e += (max(0.0, dot(m, L)) + 0.12) * clamp(L.y * 0.9 + 0.25, 0.0, 1.0) / (q * q + 2.0); }',
+    '      return vec3(1.0, 0.77, 0.48) * e * LAMP_K; } }',
+    '  return vec3(0.0);',
+    '}',
     'float roomLight(vec3 p){',
     '  if (uRooms[14].x < 0.5) return 1.0;',
     '  for (int i = 0; i < 8; i += 2) { vec4 a = uRooms[i], b = uRooms[i + 1]; vec2 d = p.xz - a.xy;',
@@ -113,7 +124,7 @@
     '      return mix(uRooms[14].y, 1.0, min(1.0, g)); } }',
     '  return 1.0;',
     '}'
-  ].join('\n');
+  ].join('\n').replace('LAMP_K', '46.0');
   function roomLight(p) {   // the same sum, for the eye of the camera
     var U = S.roomU.value, i, j; if (U[56] < 0.5) return 1;
     for (i = 0; i < 32; i += 8) { var dx = p.x - U[i], dz = p.z - U[i + 1]; if (Math.abs(dx * U[i + 2] - dz * U[i + 3]) < U[i + 4] && Math.abs(dx * U[i + 3] + dz * U[i + 2]) < U[i + 5] && p.y > U[i + 6] && p.y < U[i + 7]) {
@@ -122,11 +133,11 @@
   }
   S.rooms = function (cam, dt) {
     var U = S.roomU.value, L = (RP.map && RP.map.rooms) || [], near = [], doors = [], i;
-    for (i = 0; i < L.length; i++) { var r = L[i], d = Math.hypot(r.x - cam.x, r.z - cam.z) - Math.max(r.hx, r.hz); if (d < 70) near.push([d, r]); }
-    U[56] = near.length ? 1 : 0;
+    for (i = 0; i < L.length; i++) { var r = L[i], d = Math.hypot(r.x - cam.x, r.z - cam.z) - Math.max(r.hx, r.hz); if (d < (r.lamp ? 130 : 70)) near.push([d, r]); }
+    U[56] = near.length ? 1 : 0; U[58] = 0;
     if (near.length) {
       near.sort(function (a, b) { return a[0] - b[0]; }); near.length = Math.min(4, near.length); U[57] = near[0][1].dark;
-      for (i = 0; i < 4; i++) { var q = near[i] && near[i][1], o = i * 8; if (!q) { U[o + 4] = U[o + 5] = -1; continue; } U[o] = q.x; U[o + 1] = q.z; U[o + 2] = q.c; U[o + 3] = q.s; U[o + 4] = q.hx; U[o + 5] = q.hz; U[o + 6] = q.y0; U[o + 7] = q.y1; q.doors.forEach(function (D) { if (doors.indexOf(D) < 0) doors.push(D); }); }
+      for (i = 0; i < 4; i++) { var q = near[i] && near[i][1], o = i * 8; U[60 + i] = q ? q.lamp : 0; if (!q) { U[o + 4] = U[o + 5] = -1; continue; } if (q.lamp) U[58] = 1; U[o] = q.x; U[o + 1] = q.z; U[o + 2] = q.c; U[o + 3] = q.s; U[o + 4] = q.hx; U[o + 5] = q.hz + (q.lamp ? 0.35 : 0); U[o + 6] = q.y0; U[o + 7] = q.y1; q.doors.forEach(function (D) { if (doors.indexOf(D) < 0) doors.push(D); }); }
       doors.sort(function (a, b) { return Math.hypot(a[0] - cam.x, a[2] - cam.z) - Math.hypot(b[0] - cam.x, b[2] - cam.z); });
       for (i = 0; i < 6; i++) { var D = doors[i]; o = 32 + i * 4; if (D) { U[o] = D[0]; U[o + 1] = D[1]; U[o + 2] = D[2]; U[o + 3] = D[3]; } else { U[o + 1] = -1e4; U[o + 3] = 1; } }
     }
@@ -138,7 +149,7 @@
     var mat = S.mat = new T.ShaderMaterial({
       uniforms: S.U, side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
       vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
-      fragmentShader: S.GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec3 c = skyAt(d, 0.0);\n c = mix(c, uGround, uSky.w * smoothstep(0.03, -0.09, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
+      fragmentShader: S.GLSL + '\n' + S.HAZE_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec3 c = skyAt(d, 0.0);\n c = mix(c, hazeAt(d), (1.0 - uSky.w) * (1.0 - exp(-uHazeRing[10].z * uHazeRing[10].x / (uHazeRing[10].y * max(d.y, 0.004)))));\n c = mix(c, uGround, uSky.w * smoothstep(0.03, -0.09, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
     });
     S.dome = new T.Mesh(new T.SphereGeometry(1, 32, 16), mat);
     S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = -10;
@@ -155,14 +166,14 @@
       var o = ring * 15 + c, m = r[o], c1 = r[o + 3], s1 = r[o + 6], c2 = r[o + 9], s2 = r[o + 12], C = Math.cos(turn), Z = Math.sin(turn), C2 = Math.cos(2 * turn), Z2 = Math.sin(2 * turn), h = k * a.haze;
       f[o] = m * h; f[o + 3] = (c1 * C - s1 * Z) * h; f[o + 6] = (c1 * Z + s1 * C) * h; f[o + 9] = (c2 * C2 - s2 * Z2) * h; f[o + 12] = (c2 * Z2 + s2 * C2) * h;
     }
-    f[30] = a.fogD; f[31] = 1 / a.fogH; f[32] = 0;
+    f[30] = a.fogD; f[31] = 1 / a.fogH; f[32] = a.veil == null ? 0.55 : a.veil;
     R.fog.color.setRGB(f[0], f[1], f[2]); R.fog.density = a.fogD;
     R.hemi.color.setRGB(p.up[0] * k, p.up[1] * k, p.up[2] * k); R.hemi.groundColor.copy(u.uGround.value); R.hemi.intensity = a.fill * (a.amb || 1);
     R.rimU.value.copy(R.hemi.color).multiplyScalar(0.34);
     // the reflection map: the same dome with the sun's glare held down (its light is R.sun's; twice would be too much)
     // and the ground below
     var em = S.mat.clone(), scene = new T.Scene(), m2 = new T.Mesh(S.dome.geometry, em);
-    em.uniforms = { tSky: u.tSky, uGround: u.uGround, uSky: { value: new T.Vector4(u.uSky.value.x, k, 3, 1) } };
+    em.uniforms = { tSky: u.tSky, uGround: u.uGround, uHazeRing: S.fogU, uSky: { value: new T.Vector4(u.uSky.value.x, k, 3, 1) } };
     m2.scale.setScalar(100); scene.add(m2);
     if (S.rt) S.rt.dispose();
     S.rt = S.pmrem.fromScene(scene, 0);
