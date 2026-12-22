@@ -282,7 +282,7 @@
     var dep = lerp(rd.depth, rd.headDepth === undefined ? rd.depth : rd.headDepth, smooth((t - d.tb) / Math.max(d.th - d.tb, 1e-3)));
     return [x, x * dep, (rd.fwd || 0) * Math.exp(-Math.pow((t - d.tb) / 0.3, 2))];
   }
-  Fig.roundDims = roundDims;
+  Fig.roundDims = roundDims; Fig.roundShape = roundShape;
   Fig.toonRamp = toonRamp;      // the three bands, shared with the museum's props (js/kit.js)
   // armCurve(len, a1, a2): the line of an arm at rest whose upper half leans out by a1 and whose forearm hangs at a2
   // (radians from straight down), easing from one to the other through the elbow. Returns f(d) = [across, down (negative),
@@ -881,6 +881,14 @@
     }
   };
   ANIM.admire = function (p, t, g, f) { stand(p, t, g, f, 0.35); (ADMIRE[g.admire] || ADMIRE.gaze)(p, t, g, f); };
+
+  // a sketchbook held against the belly (js/gear.js), quick strokes, eyes up at the picture and down again
+  ANIM.sketch = function (p, t, g, f) {
+    stand(p, t, g, f, 0.2); if (!f.m.belly) { ADMIRE.sketch(p, t); return; }
+    var up = dwell(t, 2.4, 0.4), w = Math.sin(t * 13), z = f.def.build.round.belly * f.def.build.round.depth + 0.14, y = f.m.H * 0.58;
+    at(p, f, 'L', 0.13, y - 0.04, z); at(p, f, 'R', 0.05 + 0.03 * w, y + 0.03 + 0.02 * Math.cos(t * 9), z + 0.02);
+    p.head[0] = lerp(0.3, -0.1, up); p.browA = 0.14; p.smile = 0.2; p.post = 0.2;
+  };
 
   Fig.ANIMS = ['idle', 'admire', 'walk', 'run', 'sneak', 'reach', 'kneel', 'sit', 'caught', 'cheer'];
 
