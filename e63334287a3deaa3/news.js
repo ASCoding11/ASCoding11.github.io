@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.129', title: 'Turbo Trail: a new runner and five remade worlds', kind: 'feature',
+     cover: 'Five worlds, all remade!', tags: ['Turbo Trail'], items: [
+      'Meet the courier: a finned helmet, goggles, a backpack and a scarf that streams behind you, all in your colour',
+      'Candy Coast has giant cupcakes, donuts and swirly lollipops, and Neon City has glowing towers on both sides',
+      'Lava Forge has volcanoes and stone columns, Frost Peaks has icebergs, crystals and igloos, and Star Drift has ringed planets and drifting asteroids',
+      'The levels, medal times, your bests and your ghosts are exactly as they were']},
     {date: '2026-12-21', version: '2.128', title: 'Spire: new climbers and ten remade hats', kind: 'feature',
      cover: 'New climbers!', tags: ['Spire'], items: [
       'Climbers now have real faces and real gear: a harness, a rope and a chalk bag, with a shirt in your color.',

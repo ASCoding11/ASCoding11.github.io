@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Turbo Trail: a new runner and five remade worlds": "Turbo Trail: un corredor nuevo y cinco mundos rehechos",
+    "Five worlds, all remade!": "¡Cinco mundos rehechos!",
+    "Meet the courier: a finned helmet, goggles, a backpack and a scarf that streams behind you, all in your colour": "Conoce al mensajero: casco con aleta, gafas, mochila y una bufanda que ondea detrás de ti, todo en tu color",
+    "Candy Coast has giant cupcakes, donuts and swirly lollipops, and Neon City has glowing towers on both sides": "Candy Coast tiene cupcakes gigantes, donas y paletas en espiral, y Neon City tiene torres brillantes a ambos lados",
+    "Lava Forge has volcanoes and stone columns, Frost Peaks has icebergs, crystals and igloos, and Star Drift has ringed planets and drifting asteroids": "Lava Forge tiene volcanes y columnas de piedra, Frost Peaks tiene icebergs, cristales e iglús, y Star Drift tiene planetas con anillos y asteroides a la deriva",
+    "The levels, medal times, your bests and your ghosts are exactly as they were": "Los niveles, los tiempos de medalla, tus récords y tus fantasmas siguen exactamente igual",
+    "Turbo Trail": "Turbo Trail",
     "Spire: new climbers and ten remade hats": "Spire: nuevos escaladores y diez sombreros rehechos",
     "New climbers!": "¡Nuevos escaladores!",
     "Climbers now have real faces and real gear: a harness, a rope and a chalk bag, with a shirt in your color.": "Los escaladores ahora tienen cara y equipo de verdad: arnés, cuerda y bolsa de magnesio, con una camiseta de tu color.",
