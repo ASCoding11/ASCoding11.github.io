@@ -30,9 +30,9 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
     const ctx = await browser.newContext({ viewport: { width: 240, height: 150 } }), page = await ctx.newPage(); page.errs = [];
     page.on('pageerror', (e) => page.errs.push(String(e.message || e)));
     if (DB) await DB.attach(page);
-    if (LIVE) await page.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {} });
+    if (LIVE) await page.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {} });
     else { await page.addInitScript(([uid, db]) => { window.__uid = uid;
-      try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
+      try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:mpbots', '0'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };
       window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (db ? (0, eval)(db) : {})) }; }, ['u' + i + Math.random().toString(36).slice(2, 6), DB ? DB.script : '']);
     await page.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "NetRelay.config({ url: '" + RELAY + "', getToken: () => window.__uid }); window.RELAY_ROOMS = () => " + !DB + ";" })); }
