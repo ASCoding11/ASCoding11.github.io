@@ -14,7 +14,8 @@
 
   // ------------------------------------------------------------------ the mission runner
   var Run = RP.Run = { stats: { takedowns: 0 }, interact: null };
-  Run.time = function () { var s = Math.round(G.time); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  Run.time = function () { return mmss(G.time); };
   Run.pickup = function (kind, x, z, y) { return RP.Items.pickup(kind, x, z, y); };
   Run.interactable = function (label, at, r, fn) { Run.interact = { label: label, p: new T.Vector3(at.x, at.y, at.z), r: r, fn: fn }; };
   // Things that happen a moment later (a grenade leaving the hand, the reload after the last round, the end of a
@@ -67,7 +68,7 @@
     if (!fromStep) RP.HUD.card(m.free ? 'Free roam' : 'Mission ' + m.num, m.title, m.where, 5.5);
     RP.emit('alert', RP.Alert.level);
     R.warm();
-    G.paused = false; G.running = true;
+    G.paused = false; G.running = true; sound(); keep();
     showScreen(null);
     if (!RP.test) lockPointer();
   };
@@ -75,10 +76,30 @@
     var s = mm.def.steps[mm.step]; if (!s) return;
     RP.HUD.objective(s.text, s.sub);
     G.objPos = s.at ? new T.Vector3(s.at.x, s.at.y || 0, s.at.z) : null;
-    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen }; if (mm.step > 0) RP.emit('toast', 'Checkpoint'); }
+    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, eased: RP.Locker ? RP.Locker.eased() : true }; if (mm.step > 0) RP.emit('toast', 'Checkpoint'); if (G.running) keep(); }
     if (s.enter) s.enter(mm);
     if (mm.step > 0) RP.Audio.ui('objective');
   }
+  // A reload (or new graphics, which need one) in the middle of a mission: its last checkpoint waits in this tab, and the
+  // title offers to go on from it. Quitting or finishing forgets it.
+  var KEEP = 'blacktie:run';
+  function keep() { var c = Run.cpPos; try { sessionStorage.setItem(KEEP, JSON.stringify({ v: 1, id: G.mission.id, cp: Run.cp || 0, pos: c ? [c.x, c.y, c.z] : null, yaw: Run.cpYaw || 0, s: Run.cpS })); } catch (e) {} }
+  function forget() { try { sessionStorage.removeItem(KEEP); } catch (e) {} offer(); }
+  function kept() {
+    var k = null; try { k = JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (e) {}
+    var m = k && k.v === 1 && RP.missions.list[k.id], num = function (n) { return typeof n === 'number' && isFinite(n); };
+    if (!m) return null;
+    if (!(k.cp > 0 && m.steps[k.cp] && m.steps[k.cp].checkpoint && Array.isArray(k.pos) && k.pos.length === 3 && k.pos.every(num) && k.s && ['time', 'takedowns', 'kills', 'shots', 'hits'].every(function (n) { return num(k.s[n]); }))) k.cp = 0;
+    return k;
+  }
+  function offer() { var k = kept(), b = $('btnGoOn'); b.hidden = !k; $('btnPlay').classList.toggle('primary', !k); if (k) b.textContent = 'Continue: ' + RP.missions.list[k.id].title; }
+  function goOn() {
+    var k = kept(); if (!k) return offer();
+    if (k.cp) { Run.cp = k.cp; Run.cpPos = new T.Vector3(k.pos[0], k.pos[1], k.pos[2]); Run.cpYaw = +k.yaw || 0; Run.cpS = k.s; }
+    Run.start(k.id, k.cp);
+  }
+  function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused); }
+  document.addEventListener('visibilitychange', sound);
   function stepMission(dt) {
     var mm = G.mission; if (!mm || G.over) return;
     var s = mm.def.steps[mm.step];
@@ -106,7 +127,7 @@
   RP.on('playerDead', function () { RP.after(2.6, function () { finish(false); }); });
   function finish(won) {
     if (G.over) return;
-    G.over = true;
+    G.over = true; if (won) forget();
     var mm = G.mission, d = mm.def;
     if (won && !d.free) {
       var rec = RP.save.done[d.id] || {}; rec.done = true; rec.best = Math.min(rec.best || 1e9, Math.round(G.time));
@@ -122,7 +143,7 @@
     $('resRetry').onclick = function () { Run.start(mm.id, won ? 0 : (Run.cp || 0)); };
     $('resNext').hidden = !won || !nextMission(d.id);
     $('resNext').onclick = function () { var n = nextMission(d.id); if (n) Run.start(n); };
-    RP.after(won ? 0.9 : 0, function () { G.paused = true; showScreen('results'); unlockPointer(); });
+    RP.after(won ? 0.9 : 0, function () { G.paused = true; RP.Audio.alarm(false); sound(); showScreen('results'); unlockPointer(); });
   }
   function nextMission(id) { var o = RP.missions.order.filter(function (k) { return !RP.missions.list[k].free; }); var i = o.indexOf(id); return o[i + 1] || null; }
 
@@ -194,7 +215,7 @@
   function unlockPointer() { if (document.pointerLockElement) document.exitPointerLock(); }
   function pause(on) {
     if (!G.running || G.over) return;
-    G.paused = on;
+    G.paused = on; sound();
     if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
     if (on) { $('pObj').textContent = RP.HUD.obj.text; $('pHint').textContent = RP.HUD.obj.sub; }
     showScreen(on ? 'pause' : null);
@@ -202,17 +223,22 @@
   }
   RP.on('wantPause', function () { pause(true); });
 
-  function buildMenus() {
-    // mission list
+  // the missions, with what has been done in each (made again whenever the screen opens)
+  function listMissions() {
     var list = $('missionList'), html = '';
     RP.missions.order.forEach(function (id) {
       var m = RP.missions.list[id], rec = RP.save.done[id] || {};
       html += '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : 'Mission ' + m.num) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' +
-        (rec.done ? '<span class="mdone">Completed' + (rec.ghost ? ' · Ghost' : '') + '</span>' : '') + '</button>';
+        (rec.done ? '<span class="mdone">Completed' + (rec.ghost ? ' · Ghost' : '') + (rec.best > 0 && rec.best < 1e9 ? ' · Best ' + mmss(rec.best) : '') + '</span>' : '') + '</button>';
     });
     list.innerHTML = html;
     list.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { RP.Audio.init(); Run.start(b.getAttribute('data-m')); }; });
-    $('btnPlay').onclick = function () { RP.Audio.init(); showScreen('missions'); };
+  }
+  function toTitle() { RP.Audio.alarm(false); sound(); forget(); clearWorld(); menuScene(); showScreen('title'); }
+  function buildMenus() {
+    listMissions();
+    $('btnGoOn').onclick = function () { RP.Audio.init(); goOn(); }; offer();
+    $('btnPlay').onclick = function () { RP.Audio.init(); listMissions(); showScreen('missions'); };
     $('btnFree').onclick = function () { RP.Audio.init(); Run.start('free'); };
     $('btnSettings').onclick = function () { RP.Audio.init(); openSettings('title'); };
     $('btnControls').onclick = function () { openControls('title'); };
@@ -221,8 +247,8 @@
     $('pRestart').onclick = function () { Run.start(G.mission.id, Run.cp || 0); };
     $('pSettings').onclick = function () { openSettings('pause'); };
     $('pControls').onclick = function () { openControls('pause'); };
-    $('pQuit').onclick = function () { G.running = false; G.paused = true; clearWorld(); menuScene(); showScreen('title'); };
-    $('resMenu').onclick = function () { G.running = false; clearWorld(); menuScene(); showScreen('title'); };
+    $('pQuit').onclick = function () { G.running = false; G.paused = true; toTitle(); };
+    $('resMenu').onclick = function () { G.running = false; toTitle(); };
     $('noteOk').onclick = function () { try { localStorage.setItem('blacktie:note', '1'); } catch (e) {} showScreen('title'); };
     if (RP.touch) $('tPause').addEventListener('click', function () { pause(true); });
     $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== R.qname) { R.setQuality(qWant); return; } showScreen(setFrom); };
@@ -277,7 +303,7 @@
     menuPad(dt);
     var p = G.player;
     if (G.running && p) {
-      if (RP.In.take('pause')) pause(!G.paused);
+      if (RP.In.take('pause')) { var sc = curScreen(); if (G.paused && sc && (sc.id === 'settings' || sc.id === 'controls')) goBack(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the fight)
       if (!G.paused) {
         // V: first person on and off (taken here, once per press: by the time the camera updates, the presses of
         // this frame have been handed to the simulation and cleared)

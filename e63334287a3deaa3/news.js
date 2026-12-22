@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.139', title: 'Shell Crackers: new guns, new faces and rebuilt maps', kind: 'feature',
+     cover: 'New guns, faces and maps!', tags: ['Shell Crackers'], items: [
+      'All seven guns are rebuilt from the grip up, and now you hold them in oven mitts.',
+      'Every egg gets a bigger, cheekier face and a pair of yellow boots that step as it runs.',
+      'Hits show: cracks now spread across the shell the more damage an egg takes.',
+      'The block cars, buses and trees are real ones now, and every map has proper windows, crates, hay bales and lamps.',
+      'Every wall and hiding spot is exactly where you left it.']},
     {date: '2026-12-22', version: '2.138', title: 'Props vs Hunters gets all-new models', kind: 'feature',
      cover: 'Every object remodeled!', tags: ['Props vs Hunters'], items: [
       'All 95 kinds of object are rebuilt: teddy bears with bow ties, leafy plants, plaid armchairs, stocked vending machines',
