@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.140', title: 'Putt Putt: a toy town round every hole', kind: 'feature',
+     cover: 'A toy town round every hole', tags: ['Putt Putt'], items: [
+      'Every hole has its own set: beach huts at Sandbar Bend, a big top at Loop-de-Loop, a castle at Grand Tour.',
+      'Bumpers are toadstools with a rubber ring, gates are little steam engines, and the spinner is a candy-striped bar.',
+      'Balls have dimples and a stripe, so you can see them roll.',
+      'Wooden peg people watch your ball and hop when it drops in.',
+      'Fixed: the ponds on Sandbar Bend, Grand Tour and some daily holes were hidden under the felt. Now you can see them before you splash.']},
     {date: '2026-12-22', version: '2.139', title: 'Shell Crackers: new guns, new faces and rebuilt maps', kind: 'feature',
      cover: 'New guns, faces and maps!', tags: ['Shell Crackers'], items: [
       'All seven guns are rebuilt from the grip up, and now you hold them in oven mitts.',
