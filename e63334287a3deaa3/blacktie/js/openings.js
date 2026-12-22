@@ -33,6 +33,8 @@
   var Q = {}, at = null, WHITE = new T.Color(1, 1, 1), MOVE = 5, CAP = 3000;
   function enc(v) { return Math.max(0, Math.min(255, Math.round(Math.sqrt(Math.max(0, v)) * 255))); }
 
+  // every opening so far: fn(x, y of its foot, z, yaw it faces, width, height)
+  O.each = function (fn) { for (var k in Q) for (var f = Q[k].f, i = 0; i < f.length; i += 8) fn(f[i], f[i + 1], f[i + 2], f[i + 3], f[i + 4], f[i + 5]); };
   O.reset = function () { Q = {}; O.doors = []; O.lists = []; O.trim = null; at = null; };
   O._q = function () { return Q; };   // (for tests)
   O.add = function (F, u, y, w, h, kind, o) {

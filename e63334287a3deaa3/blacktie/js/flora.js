@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   var T = THREE, M = RP.M, F = RP.Flora = {}, TAU = Math.PI * 2;
-  var DIR = 'assets/tex/', VERSION = 2;
+  var DIR = 'assets/tex/', VERSION = 3;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function lerp3(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
@@ -441,7 +441,7 @@
     MODEL[name] = function (lod) { var g = new Geo(), R = rng(name); layers(g, R, lod); return g.done(function () { return 0; }); };
   }
   var PN = [16, 9, 4, 2], PS = [0.2, 0.27, 0.42, 0.6];
-  patch('ivy', function (g, R, l) { sheet(g, R, { cell: 'ivy', n: PN[l], s: PS[l], deep: 0.16, tilt: 0.6, upr: 1.2, lo: [0.5, 0.52, 0.5], hi: [1.3, 1.28, 1.15], gloss: 0.9 }); });
+  patch('ivy', function (g, R, l) { sheet(g, R, { cell: 'ivy', n: Math.round(PN[l] * 1.2), s: PS[l] * 1.25, deep: 0.1, tilt: 0.4, upr: 1.3, lo: [0.7, 0.72, 0.7], hi: [1.18, 1.15, 1.06], gloss: 0.9 }); });
   patch('boug', function (g, R, l) { sheet(g, R, { cell: 'broad', n: Math.max(1, Math.round(PN[l] * 0.75)), s: PS[l] * 1.1, deep: 0.22, tilt: 0.9, lo: [0.45, 0.46, 0.45], hi: [1.1, 1.1, 1.0] }); sheet(g, R, { cell: 'boug', n: Math.max(1, Math.round(PN[l] * 0.7)), s: PS[l] * 0.92, deep: 0.36, tilt: 1.0, lo: [0.36, 0.7, 0.3], hi: [0.78, 1.5, 0.62], gloss: 0.1 }); });
   patch('hedge', function (g, R, l) { sheet(g, R, { cell: 'lentisk', n: Math.round(PN[l] * 1.5), s: PS[l] * 0.95, deep: 0.16, tilt: 0.8, lo: [0.55, 0.58, 0.55], hi: [1.35, 1.32, 1.2], gloss: 0.6 }); });
   // the roof of a pergola: vine leaves lying on it (+z is up), some hanging through; lemon has the fruit under it

@@ -261,7 +261,7 @@
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
       onStone: function (x, z, s, top) { reef.push(x, z, s, top); } });
     buildGreen();
-    B.finish(); RP.Flora.finish();
+    K.growClimbers(); B.finish(); RP.Flora.finish();
     RP.map.lamps = K.LAMPS.slice(); RP.map.rooms = K.ROOMS.slice();
     W.buildNav(1);
     W.buildCover();

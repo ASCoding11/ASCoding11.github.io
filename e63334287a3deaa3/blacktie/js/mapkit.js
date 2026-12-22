@@ -24,7 +24,7 @@
   var FH = K.FH = 3.2;   // storey height
 
   K.reset = function (bounds) {
-    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.RUNS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.WILD = []; K.BEDS = []; K.LINES = []; K.STRINGS = []; K.land = null; K.houses = 0; K.H = [];
+    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.RUNS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.WILD = []; K.BEDS = []; K.LINES = []; K.STRINGS = []; K.CLIMB = []; K.land = null; K.houses = 0; K.H = [];
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream
@@ -408,17 +408,34 @@
   // then a mass that widens as it climbs, thin at its edges, with gaps
   K.climbers = function (F, len, y0, top, kind) {
     var n = 5 + Math.floor(Math.random() * 6), u0 = (Math.random() - 0.5) * len * 0.5, r = M.rng(Math.floor(M.hash2(F.x + F.nx * 3, F.z + F.nz * 3 + y0) * 1e9)); K.skip(n * 7);
-    var H = Math.min(top - y0 - 0.3, 2.6 + n * 0.55 + r() * 1.5), a = fp(F, 0, 0, 0), b = fp(F, 0, 0, 1), nx = b.x - a.x, nz = b.z - a.z, lim = len / 2 - 0.45, boug = kind === 'boug', q, u, y;
-    u0 = M.clamp(u0, -lim, lim); a = fp(F, u0, y0, 0.08); b = fp(F, u0 + 0.12, y0 + Math.min(H - 0.4, 2.2), 0.1); limb(a.x, a.y - 0.1, a.z, b.x, b.y, b.z, 0.09, '#6b5a48', 'detail');
+    var set = { q: [], stem: null, root: null }, H = Math.min(top - y0 - 0.3, 2.6 + n * 0.55 + r() * 1.5), a = fp(F, 0, 0, 0), b = fp(F, 0, 0, 1), nx = b.x - a.x, nz = b.z - a.z, lim = len / 2 - 0.45, boug = kind === 'boug', q, u, y;
+    u0 = M.clamp(u0, -lim, lim); a = fp(F, u0, y0, 0.08); b = fp(F, u0 + 0.12, y0 + Math.min(H - 0.4, 2.2), 0.1); set.stem = [a.x, a.y - 0.1, a.z, b.x, b.y, b.z]; set.nx = nx; set.nz = nz; set.root = fp(F, u0, y0 + (boug ? 1.5 : 0.35), 0.03); K.CLIMB.push(set);
     for (y = boug ? 1.5 : 0.35; y < H; y += 0.78) {
       var t = y / H, half = boug ? 0.5 + 1.6 * Math.sin(Math.min(1, t * 1.15) * 2.2) : 1.5 - 0.7 * t;
       for (u = -half; u <= half + 0.01; u += 0.8) {
         var e = Math.abs(u) / (half + 0.01); if (r() < 0.12 + 0.5 * e * e * e) continue;
         q = u0 + u + (r() - 0.5) * 0.35; if (Math.abs(q) > lim) continue;
         var p = fp(F, q, y0 + y + (r() - 0.5) * 0.35, 0.03), sz = 1.0 + r() * 0.35, tl = (r() - 0.5) * 0.4;
-        FL.patch(boug ? 'boug' : 'ivy', p.x, p.y, p.z, nx - nz * tl, 0.12, nz + nx * tl, sz * (r() < 0.5 ? 1 : -1), sz, (boug ? 0.8 + 0.7 * t : 0.9) + r() * 0.4, tone(r, 0.12));
+        set.q.push([boug ? 'boug' : 'ivy', p.x, p.y, p.z, nx - nz * tl, 0.12, nz + nx * tl, sz * (r() < 0.5 ? 1 : -1), sz, (boug ? 0.8 + 0.7 * t : 0.9) + r() * 0.4, tone(r, 0.12)]);
       }
     }
+  };
+  // once every window, door and shop is in its place: the climbers, cut back round them. What no longer hangs together with
+  // the foot of its plant is gone, and so is a plant that would have to start in front of a door
+  K.growClimbers = function () {
+    var op = {}, c = 6;
+    RP.Open.each(function (x, y, z, yaw, w, h) { var k = Math.floor(x / c) + '|' + Math.floor(z / c); (op[k] || (op[k] = [])).push([x, y, z, Math.sin(yaw), Math.cos(yaw), w / 2 + 0.36, h + 0.4]); });
+    function free(p, nx, nz) {
+      var i0 = Math.floor(p[1] / c), k0 = Math.floor(p[3] / c);
+      for (var i = i0 - 1; i <= i0 + 1; i++) for (var k = k0 - 1; k <= k0 + 1; k++) { var l = op[i + '|' + k] || []; for (var j = 0; j < l.length; j++) { var o = l[j], dx = p[1] - o[0], dz = p[3] - o[2]; if (o[3] * nx + o[4] * nz > 0.8 && Math.abs(dx * nx + dz * nz) < 0.8 && Math.abs(dx * nz - dz * nx) < o[5] && p[2] > o[1] - 0.4 && p[2] < o[1] + o[6]) return false; } }
+      return true;
+    }
+    K.CLIMB.forEach(function (s) {
+      var left = s.q.filter(function (p) { return free(p, s.nx, s.nz); }), at = [[0, s.root.x, s.root.y, s.root.z]], kept = [], i;
+      while (at.length) { var a = at.pop(); left = left.filter(function (p) { if (Math.hypot(p[1] - a[1], p[2] - a[2], p[3] - a[3]) > 1.25) return true; at.push(p); kept.push(p); return false; }); }
+      if (kept.length < Math.min(3, s.q.length)) return;
+      i = s.stem; limb(i[0], i[1], i[2], i[3], i[4], i[5], 0.09, '#6b5a48', 'detail'); kept.forEach(function (p) { FL.patch.apply(FL, p); });
+    });
   };
   // plants hanging over a garden wall from (x0,z0) to (x1,z1), its top at y; (nx,nz) points to the street
   K.overWall = function (x0, z0, x1, z1, y, nx, nz, kind) {
@@ -444,7 +461,7 @@
       else if (green && k < 0.8) FL.plant('potIvy', x, y + 0.48 * s, z, r() * 6, s * 0.95, 1, tone(r, 0.1));
       else if (green) FL.plant('agave', x, y + 0.45 * s, z, r() * 6, s * 0.62, 1, tone(r, 0.1));
       else FL.plant(k < 0.6 ? 'gerRed' : 'gerPink', x, y + 0.45 * s, z, r() * 6, s * 0.98, 0.9 + r() * 0.3, tone(r, 0.08));
-      B.shade(x, y, z, 0.62 * s);
+      B.shade(x, y, z, 0.62 * s); if (!opts.far) W.addBox({ x: x, z: z, y0: y - 0.5, y1: y + 0.52 * s, hx: 0.25 * s, hz: 0.25 * s, mat: 'stone', kind: 'pot' });
     } else {
       B.box('clay', x, y, z, 0.62, 0.22, 0.24, yaw, { col: col, ao: 0.2, cls: 'detail' });
       var c = Math.cos(yaw || 0), sn = Math.sin(yaw || 0), g = M.hash2(x, z) < 0.5 ? 'gerPink' : 'gerRed';
@@ -787,14 +804,22 @@
   K.cafeTable = function (x, z, y, opts) {
     opts = opts || {};
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    TG = TG || { top: new T.CylinderGeometry(0.4, 0.39, 0.04, 12).translate(0, 0, 0),
+    TG = TG || { top: K.mason.lathe('cafetop', [[0.02, -0.022], [0.375, -0.022], [0.398, -0.012], [0.4, 0.006], [0.39, 0.018], [0, 0.02]], 24), cup: K.mason.lathe('cup', [[0.018, 0.006], [0.036, 0.03], [0.042, 0.062], [0.037, 0.062], [0.032, 0.05], [0, 0.05]], 12), saucer: K.mason.lathe('saucer', [[0.03, 0], [0.072, 0.012], [0.07, 0.015], [0, 0.006]], 14), tumbler: K.mason.lathe('tumbler', [[0, 0], [0.026, 0], [0.034, 0.11], [0.031, 0.11], [0.028, 0.07], [0, 0.07]], 12),
       stem: new T.CylinderGeometry(0.028, 0.034, 0.7, 6).translate(0, 0.35, 0), foot: new T.CylinderGeometry(0.06, 0.23, 0.05, 8).translate(0, 0.025, 0) };
     var ir = C('#2a2725'), cloth = C(opts.cloth || '#f6f1e6'), cc = C(opts.chair || '#3a3532');
     B.geo('metal', TG.foot, x, y, z, 0, 1, 1, 1, ir, { cls: 'detail' });
     B.geo('metal', TG.stem, x, y + 0.03, z, 0, 1, 1, 1, ir, { cls: 'detail' });
     B.geo('paint', TG.top, x, y + 0.75, z, 0, 1, 1, 1, cloth, { cls: 'detail' });
-    var n = opts.chairs == null ? 2 : opts.chairs, a0 = M.hash2(x, z) * 6.28;
+    var n = opts.chairs == null ? 2 : opts.chairs, a0 = M.hash2(x, z) * 6.28, rr = M.rng(Math.floor(M.hash2(x * 1.7, z * 2.3) * 1e9)), ty = y + 0.77;
     B.shade(x, y, z, 1.25);
+    // what somebody left on it: a cup or two, a glass, the sugar, the menu
+    for (var q = 0; q < Math.min(n, 1 + Math.floor(rr() * 2.6)); q++) {
+      var qa = a0 + q * 6.283 / Math.max(1, n) + (rr() - 0.5) * 0.5, qx = x + Math.cos(qa) * 0.25, qz = z + Math.sin(qa) * 0.25, wh = C('#f3efe6');
+      if (rr() < 0.7) { B.geo('paint', TG.saucer, qx, ty, qz, 0, 1, 1, 1, wh, { cls: 'detail' }); B.geo('paint', TG.cup, qx, ty + 0.004, qz, 0, 1, 1, 1, wh, { cls: 'detail' }); }
+      else B.geo('paint', TG.tumbler, qx, ty, qz, 0, 1, 1, 1, C(rr() < 0.5 ? '#d9a441' : '#b9493a'), { cls: 'detail' });
+    }
+    if (rr() < 0.6) B.box('paint', x + (rr() - 0.5) * 0.16, ty, z + (rr() - 0.5) * 0.16, 0.09, 0.055, 0.06, a0, { col: C('#a33a2c'), cls: 'detail', ao: 0 });
+    if (rr() < 0.55) { var ma = rr() * 6.28; B.box('paint', x + Math.cos(ma) * 0.17, ty, z + Math.sin(ma) * 0.17, 0.15, 0.006, 0.21, ma, { col: C('#efe7d2'), cls: 'detail', ao: 0 }); }
     for (var i = 0; i < n; i++) {
       var a = a0 + i * 6.283 / n, cx = x + Math.cos(a) * 0.74, cz = z + Math.sin(a) * 0.74, cy = Math.atan2(x - cx, z - cz) + (M.hash2(cx, cz) - 0.5) * 0.5;
       var ch = Math.cos(cy), sh = Math.sin(cy);

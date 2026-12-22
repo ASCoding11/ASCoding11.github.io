@@ -45,7 +45,18 @@
     _x.set(1, 0, 0).applyQuaternion(_q); _y.set(0, 1, 0).applyQuaternion(_q); _z.set(0, 0, 1).applyQuaternion(_q);
     if (tall) { _x.y *= tall; _y.y *= tall; _z.y *= tall; }
     F.set(k, x, y, z, _x, _y, _z, s, tint(x, y, z, r));
+    return k;
   };
+  // the last rock set down stops people, when it stands high enough out of the ground to be in their way
+  function solid(name, x, y, z, s) {
+    var k = SHAPE[name], L = k.lods[3], p = new Int16Array(k.buf, k.base + L.p, L.n * 3), g = W.terrainH(x, z), yaw = Math.atan2(-_x.z, _x.x), c = Math.cos(yaw), sn = Math.sin(yaw), top = -1e9, u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
+    for (var i = 0; i < L.n; i++) {
+      var a = p[i * 3] * L.s * s, b = p[i * 3 + 1] * L.s * s, d = p[i * 3 + 2] * L.s * s, wx = _x.x * a + _y.x * b + _z.x * d, wy = y + _x.y * a + _y.y * b + _z.y * d, wz = _x.z * a + _y.z * b + _z.z * d;
+      if (wy < g + 0.15) continue; var u = wx * c - wz * sn, v = wx * sn + wz * c; top = Math.max(top, wy); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v);
+    }
+    if (top < g + 0.5) return; var mu = (u0 + u1) / 2, mv = (v0 + v1) / 2;
+    W.addBox({ x: x + mu * c + mv * sn, z: z - mu * sn + mv * c, y0: g - 1, y1: g + (top - g) * 0.86, hx: (u1 - u0) * 0.39, hz: (v1 - v0) * 0.39, yaw: yaw, mat: 'stone', kind: 'rock' });
+  }
 
   // o: bounds, seed, road(x, z, more) is this on a road or within `more` metres of one, built(x, z) is something built
   // here, walk(x, z) do people get to this place, skip(x, z, h) leave this place alone, green(x, z, h, slope) how much grows here (0..1), wild(x, z) boulders
@@ -124,7 +135,7 @@
       if (sl < (shore ? 3 : 4.5) || (!shore && _n.y < 0.66)) continue;
       if (u > (shore ? 0.5 : 0.24) || (shore && !o.wild(px, pz)) || o.built(px, pz) || o.skip(px, pz, h)) continue;
       s = shore ? 0.4 + v * v * 2.1 : 0.16 + v * v * 0.5; if (o.road(px, pz, 0.6 + s)) continue;
-      Rk.stone(px, h + s * (shore ? 0.05 : 0.12), pz, s, r); stones++;
+      var ry = h + s * (shore ? 0.05 : 0.12), rk = Rk.stone(px, ry, pz, s, r); stones++; if (h > -0.6 && o.walk(px, pz)) solid(rk, px, ry, pz, s);
       if (o.onStone && shore && h > -1.6) o.onStone(px, pz, s, h + s * 0.55);
     }
     Rk.placed = { faces: faces, stones: stones };

@@ -137,12 +137,12 @@ def at(cv, t):
     f = t * (len(cv) - 1); i = min(int(f), len(cv) - 2); k = f - i; a, b = cv[i], cv[i + 1]; return tuple(a[j] + (b[j] - a[j]) * k for j in range(3))
 
 # a spray: twigs out from the middle of the cell with leaves along them, in layers from the shaded back to the front
-def spray(c, leaves, layers=3, twigs=7, reach=0.40, n=12, L=0.2, splay=0.9, pitch=(-0.9, 0.5), roll=0.7, dark=0.5, pairs=False, col=(0.10, 0.075, 0.045), tw=5, tint=None, under=(1.25, 1.2, 1.35), bend=0.9, start=0.12, jit=0.16, width=1.0, shade=0.42):
+def spray(c, leaves, layers=3, twigs=7, reach=0.40, n=12, L=0.2, splay=0.9, pitch=(-0.9, 0.5), roll=0.7, dark=0.5, pairs=False, col=(0.10, 0.075, 0.045), tw=5, tint=None, under=(1.25, 1.2, 1.35), bend=0.9, start=0.12, jit=0.16, width=1.0, shade=0.42, out=False):   # out: the shaded layer is the shortest (or a card reads as a pale ball with a dark rim)
     R = c.R; mid = c.w / 2
     for lay in range(layers):
         v = dark + (1 - dark) * (lay / max(1, layers - 1))
         for k in range(twigs):
-            a0 = (k + R.rand()) / twigs * 6.2832 + lay * 1.3; ln = reach * c.w * U(R, 0.72, 1.04) * (1 - 0.12 * lay); cv = curve(mid + U(R, -0.05, 0.05) * c.w, mid + U(R, -0.05, 0.05) * c.w, a0, ln, U(R, -bend, bend))
+            a0 = (k + R.rand()) / twigs * 6.2832 + lay * 1.3; ln = reach * c.w * U(R, 0.72, 1.04) * (1 - 0.12 * (layers - 1 - lay if out else lay)); cv = curve(mid + U(R, -0.05, 0.05) * c.w, mid + U(R, -0.05, 0.05) * c.w, a0, ln, U(R, -bend, bend))
             c.stem([p[:2] for p in cv], tw * SS / 2, tw * SS / 5, np.asarray(col) * v)
             for i in range(n):
                 t = start + (1 - start) * (i + R.rand() * 0.5) / n; x, y, a = at(cv, min(1, t)); tip = i == n - 1
@@ -157,7 +157,7 @@ def cell(i, w=1):
     def deco(fn): CELLS[i] = (fn, w); return fn
     return deco
 @cell(0)
-def lemon(c): spray(c, dyed(pieces('LeafSet022', [1, 2, 3, 5, 1, 2, 5, 0]), (0.088, 0.142, 0.042), 0.7), layers=3, twigs=6, n=9, L=0.225, reach=0.37, splay=0.95, col=(0.11, 0.12, 0.05), under=(1.7, 1.5, 2.2), dark=0.30, jit=0.24, shade=0.62)
+def lemon(c): spray(c, dyed(pieces('LeafSet022', [1, 2, 3, 5, 1, 2, 5, 0]), (0.088, 0.142, 0.042), 0.7), layers=3, twigs=6, n=9, L=0.225, reach=0.37, splay=0.95, col=(0.11, 0.12, 0.05), under=(1.7, 1.5, 2.2), dark=0.36, jit=0.22, shade=0.6, out=True)
 @cell(1)
 def olive(c):
     # long narrow leaves in pairs: grey-green above, silver underneath, and many turned over
@@ -205,12 +205,20 @@ def lentisk(c):
             c.leaf(P[R.randint(6)], mid - math.sin(a) * r * 1.3 + math.sin(h) * l * 0.5, mid + math.cos(a) * r * 1.3 - math.cos(h) * l * 0.5, h, l, pitch=U(R, -0.8, 0.35), roll=U(R, -0.6, 0.6), tint=(f * (1 + w), f, f * (1 - w)), under=(1.5, 1.4, 1.7), shade=0.45)
 @cell(5)
 def ivy(c):
-    R = c.R; P = dyed(pieces('LeafSet017'), (0.070, 0.118, 0.040), 0.7, 0.85)
-    for lay in range(5):
-        v = (0.24, 0.42, 0.68, 0.98, 1.3)[lay]
-        for k in range(17):
-            a = R.rand() * 6.2832; r = c.w * 0.39 * math.sqrt(R.rand()); f = v * U(R, 0.82, 1.18)
-            c.leaf(P[R.randint(6)], c.w / 2 + math.cos(a) * r, c.h / 2 + math.sin(a) * r + c.w * 0.05, math.pi + U(R, -0.9, 0.9), c.w * U(R, 0.12, 0.185), pitch=U(R, -0.9, 0.1), roll=U(R, -0.5, 0.5), tint=(f, f, f), shade=0.6)
+    # ivy on a wall: a mat of leaves, tips down, that lets go in runners all round. The shaded leaves lie only under the
+    # middle, or every card would be a pale ball with a dark rim
+    R = c.R; P = dyed(pieces('LeafSet017'), (0.070, 0.118, 0.040), 0.7, 0.85); mid = c.w / 2
+    def lf(x, y, h, l, v): f = v * U(R, 0.86, 1.14); w = U(R, -1, 1) * 0.07; c.leaf(P[R.randint(6)], x + math.sin(h) * l * 0.45, y - math.cos(h) * l * 0.45, h, l, pitch=U(R, -0.7, 0.1), roll=U(R, -0.45, 0.45), tint=(f * (1 + w), f, f * (1 - w)), shade=0.5)
+    for v, r1, n in ((0.34, 0.24, 22), (0.55, 0.29, 24)):
+        for k in range(n): a, r = R.rand() * 6.2832, c.w * r1 * math.sqrt(R.rand()); lf(mid + math.cos(a) * r, mid + math.sin(a) * r, math.pi + U(R, -0.8, 0.8), c.w * U(R, 0.11, 0.16), v)
+    for lay, v in ((0, 0.8), (1, 1.02)):
+        for k in range(9):
+            a0 = (k + 0.2 + 0.6 * R.rand()) / 9 * 6.2832 + lay * 0.35; ln = c.w * (0.44 if R.rand() < 0.55 else 0.33) * U(R, 0.85, 1.0) * (1 - 0.18 * lay); cv = curve(mid + U(R, -0.06, 0.06) * c.w, mid + U(R, -0.06, 0.06) * c.w, a0, ln, U(R, -0.9, 0.9))
+            c.stem([p[:2] for p in cv], 3.2 * SS / 2, 1.6 * SS / 2, np.asarray((0.13, 0.095, 0.05)) * v)
+            for i in range(8):
+                t = 0.2 + 0.8 * (i + R.rand() * 0.4) / 7.4; x, y, a = at(cv, min(1, t)); side = 1 if i % 2 else -1
+                h = a + side * U(R, 0.7, 1.25); h += 0.45 * math.atan2(math.sin(math.pi - h), math.cos(math.pi - h)); lf(x, y, h, c.w * U(R, 0.115, 0.16) * (1 - 0.42 * t * t), v * (1 + 0.22 * t * t))
+    for k in range(12): a, r = R.rand() * 6.2832, c.w * 0.27 * math.sqrt(R.rand()); lf(mid + math.cos(a) * r, mid + math.sin(a) * r, math.pi + U(R, -0.7, 0.7), c.w * U(R, 0.12, 0.165), 1.12)
 def bracts(c, x, y, r, v, tn):
     # three papery bracts round tiny pale flowers
     R = c.R; P = pieces('LeafSet018'); a0 = R.rand() * 6.28
@@ -224,7 +232,7 @@ def bougainvillea(c):
         v = (0.38, 0.7, 1.1)[lay]
         for k in range((26, 24, 20)[lay]): a = R.rand() * 6.2832; r = c.w * 0.4 * math.sqrt(R.rand()); w = U(R, -0.2, 0.2); bracts(c, c.w / 2 + math.cos(a) * r, c.h / 2 + math.sin(a) * r, c.w * U(R, 0.062, 0.085), v * U(R, 0.85, 1.15), mag * np.array([1 + w, 1, 1 - w]))
 @cell(7)
-def broad(c): spray(c, dyed(pieces('LeafSet024', [0, 1, 2, 3, 4, 5]), (0.098, 0.150, 0.042), 0.7), layers=3, twigs=6, n=8, L=0.20, reach=0.39, splay=1.0, col=(0.12, 0.10, 0.05), tw=4, dark=0.27, jit=0.26, shade=0.64)
+def broad(c): spray(c, dyed(pieces('LeafSet024', [0, 1, 2, 3, 4, 5]), (0.098, 0.150, 0.042), 0.7), layers=3, twigs=6, n=8, L=0.20, reach=0.39, splay=1.0, col=(0.12, 0.10, 0.05), tw=4, dark=0.34, jit=0.24, shade=0.6, out=True)
 @cell(8)
 def geranium(c):
     R = c.R; P = dyed(pieces('LeafSet025'), (0.088, 0.148, 0.044), 0.6)
