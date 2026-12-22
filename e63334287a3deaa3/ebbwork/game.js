@@ -1,5 +1,6 @@
 /* Flood Crew (first built as Ebbwork): drawing, controls, sound, HUD and menus.
-   The rules of the water and of every tool are in core.js; everything modelled is in models.js. */
+   The rules of the water and of every tool are in core.js. Everything modelled is in models.js (with kit.js, things.js and
+   hands.js), and what it is made of is in surfaces.js. */
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
@@ -75,6 +76,9 @@ var torch=new THREE.PointLight(0xffe9c4,0,18,1);camera.add(torch);
 // (never back up) if frames stay slow even after ../autores.js has lowered the resolution.
 var autoLow=/CrOS/.test(navigator.userAgent),mirrorOff=false,slowN=0,fpsT=0,fpsN=0; // mirrorOff: the next step down after Low, for slow phones: the water stops mirroring the site and shows the sky
 function quality(){var q=save.set.q;return q==='auto'?(touchUI||autoLow?'low':'high'):q}
+// what everything is made of (surfaces.js): the graphics card draws the close-up pictures, one a frame, while the menu is up
+function setLook(){var hi=quality()==='high';EWKit.K.hi=hi;EWSurf.U.uHiS.value=hi?1:0;EWSurf.init(renderer,!hi)}
+setLook();
 function resize(){var w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,quality()==='high'||touchUI?2:1); // phones ask for up to 2 so that ../autores.js, which can halve it, never takes them under 1
   renderer.setPixelRatio(pr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?86:74;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
@@ -95,34 +99,24 @@ var U={uT:{value:0},uCam:{value:new THREE.Vector3()},uSun:{value:SKY.sun},uSunC:
   uFog:{value:SKY.fog},uFogN:{value:45},uFogF:{value:210},tN:{value:noiseTex},uScan:{value:0},uTorch:{value:0},uDay:{value:1},tR:{value:null},uRefl:{value:0},uReflVP:{value:new THREE.Matrix4()},
   tRip:{value:null},uRipOn:{value:0},uMap:{value:new THREE.Vector2(1,1)},uRipPx:{value:new THREE.Vector2(0.1,0.1)},uLerp:{value:1},
   uNoSun:{value:0},uRipDbg:{value:0},uHi:{value:1},uDr:{value:[new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4()]}};
+U.tS=EWSurf.U.tS;
 var skyDome=new THREE.Mesh(new THREE.SphereGeometry(260,24,12),new THREE.ShaderMaterial({uniforms:U,side:THREE.BackSide,depthWrite:false,fog:false,
   vertexShader:'varying vec3 vDir;void main(){vDir=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader:'precision highp float;uniform sampler2D tN;uniform float uT,uNoSun;uniform vec3 uSun,uSunC,uSky,uHor;varying vec3 vDir;'+
+  fragmentShader:'precision highp float;precision highp sampler2DArray;uniform sampler2DArray tS;uniform float uT,uNoSun;uniform vec3 uSun,uSunC,uSky,uHor;varying vec3 vDir;'+
+    'float bank(vec2 p){return texture(tS,vec3(p*0.115+vec2(uT*0.0011,0.0),18.0)).b*0.66+texture(tS,vec3(p*0.31-vec2(0.0,uT*0.0017),18.0)).a*0.34;}'+
     'void main(){vec3 d=normalize(vDir);float h=max(d.y,0.0);float sd=max(dot(d,uSun),0.0);vec3 c=mix(uHor,uSky,pow(h,0.55));c=mix(c,vec3(1.0,0.86,0.62),pow(sd,5.0)*0.55*(1.0-h*0.6));'+
-    'vec2 uv=d.xz/(d.y+0.3);float n=texture2D(tN,uv*0.10+vec2(uT*0.0016,0.0)).b*0.62+texture2D(tN,uv*0.29-vec2(0.0,uT*0.0022)).r*0.38;'+
-    'float cl=smoothstep(0.50,0.72,n)*smoothstep(0.0,0.2,h);vec3 cc=mix(vec3(1.0,0.95,0.86),vec3(0.62,0.66,0.74),smoothstep(0.58,0.9,n));cc=mix(cc,vec3(1.0,0.82,0.6),pow(sd,3.0)*0.5);c=mix(c,cc,cl*0.85);'+
+    // broken cloud, lit from the sun's side: each bank is dark where there is more of it between here and the sun
+    'vec2 uv=d.xz/(d.y+0.28);float n=bank(uv);float cl=smoothstep(0.50,0.64,n)*smoothstep(0.0,0.16,h);if(cl>0.0){vec2 to=normalize(uSun.xz+1e-4)*0.16;float th=max(0.0,bank(uv+to)-0.46)*0.9+max(0.0,n-0.52)*0.7;float li=exp(-th*5.0);'+
+    'vec3 cc=mix(mix(uHor,uSky,0.5)*0.80+vec3(0.06),vec3(1.0,0.96,0.89),li);cc=mix(cc,vec3(1.0,0.83,0.6),pow(sd,3.0)*0.55*li);cc+=uSunC*pow(sd,9.0)*0.30*(1.0-cl);c=mix(c,cc,cl*(0.93-0.35*(1.0-smoothstep(0.02,0.30,h))));}'+
     'c+=(uSunC*pow(sd,260.0)*1.4+uSunC*pow(sd,22.0)*0.22)*(1.0-uNoSun);gl_FragColor=vec4(c,1.0);}'}));
 skyDome.renderOrder=-10;skyDome.frustumCulled=false;scene.add(skyDome);
 var FOGF='float fd=length(uCam-vW);gl_FragColor.rgb=mix(gl_FragColor.rgb,uFog,smoothstep(uFogN,uFogF,fd));';
 
-// The ground is three's own lit material (so it takes the sun's shadows and the torch), with our patterns added:
-// grain, paving joints, and wet ground that is darker and shines until it dries.
-var terrainMat=new THREE.MeshLambertMaterial({vertexColors:true});
-terrainMat.onBeforeCompile=function(sh){sh.uniforms.tN=U.tN;sh.uniforms.uHorC=U.uHor;sh.uniforms.uT=U.uT;sh.uniforms.uSunC=U.uSunC;sh.uniforms.uDay=U.uDay;sh.uniforms.uHi=U.uHi;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','attribute float aPat;attribute float aWet;attribute float aWd;varying float vPat;varying float vWet;varying float vWd;varying vec3 vWp;\n#include <common>').replace('#include <begin_vertex>','#include <begin_vertex>\nvPat=aPat;vWet=aWet;vWd=aWd;vWp=position;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','uniform sampler2D tN;uniform vec3 uHorC,uSunC;uniform float uT,uDay,uHi;varying float vPat;varying float vWet;varying float vWd;varying vec3 vWp;\n#include <common>')
-    .replace('#include <color_fragment>','#include <color_fragment>\nvec3 g_=texture2D(tN,vWp.xz*0.43).rgb;float big_=texture2D(tN,vWp.xz*0.071+0.3).b;diffuseColor.rgb*=(0.80+0.34*g_.b)*(0.84+0.32*big_);'+
-      'if(vPat>0.02){vec2 q_=vWp.xz/vPat;vec2 f_=abs(fract(q_)-0.5);float j_=smoothstep(0.455,0.492,max(f_.x,f_.y));vec2 id_=floor(q_);float h_=fract(sin(dot(id_,vec2(12.9898,78.233)))*43758.5453);diffuseColor.rgb*=(0.90+0.18*h_)*(1.0-0.45*j_);}'+
-      'else{diffuseColor.rgb*=0.86+0.34*texture2D(tN,vWp.xz*1.9).r;}'+
-      'float wet_=clamp(vWet,0.0,1.0);diffuseColor.rgb*=mix(1.0,0.52,wet_);'+
-      // under water the ground takes on the colour of the silt in it
-      'float uw_=smoothstep(0.0,0.18,vWd);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.32,0.25,0.15),uw_*0.55);')
-    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n'+
-      // wet paving shines a little at a low angle; grass does not
-      'float fr_=pow(1.0-abs(dot(normalize(vNormal),normalize(vViewPosition))),4.0);totalEmissiveRadiance+=uHorC*fr_*wet_*0.14*step(0.02,vPat)*(1.0-uw_);'+
-      // caustics: sunlight focused by the ripples into a moving net of bright lines on the bottom of shallow water
-      'if(uHi>0.5&&vWd>0.004&&vWd<0.3){vec2 cp_=vWp.xz*1.25;float c1_=texture2D(tN,cp_*0.61+vec2(uT*0.031,uT*0.019)).b;float c2_=texture2D(tN,cp_*0.73-vec2(uT*0.023,-uT*0.029)+0.5).b;'+
-      'float ca_=pow(max(0.0,1.0-abs(c1_-c2_)*3.2),6.0);totalEmissiveRadiance+=uSunC*uDay*ca_*0.55*smoothstep(0.004,0.03,vWd)*exp(-vWd*11.0);}')};
+// The ground is three's own lit material (so it takes the sun's shadows and the torch) with a picture for each kind of
+// ground, paving joints, silt where the flood stood, and wet ground that is darker and shines until it dries. It shares
+// this file's sky, sun and clock with every other surface.
+(function(){var k=EWSurf.sky;k.hor.value=SKY.hor;k.zen.value=SKY.zen;k.sun.value=SKY.sun;k.sunC.value=SKY.sunC;k.day=U.uDay})();
+var terrainMat=EWSurf.earth(U);
 
 // The water. Its vertices sit at the cell centres; they glide between two simulation steps (uLerp) so the surface
 // never jumps. Brown and opaque where deep, clearer where thin; a crisp foam line at the shore; patches of silt that
@@ -246,7 +240,9 @@ function renderReflection(){
   reflCam.position.set(camera.position.x,2*waterH-camera.position.y,camera.position.z);reflCam.rotation.order='YXZ';reflCam.rotation.set(-camera.rotation.x,camera.rotation.y,0);reflCam.updateMatrixWorld(true);
   reflCam.matrixWorldInverse.copy(reflCam.matrixWorld).invert();U.uReflVP.value.multiplyMatrices(reflCam.projectionMatrix,reflCam.matrixWorldInverse);
   reflPlane.constant=-(waterH+0.02);lv.wm.visible=false;var hv=hands.root.visible;hands.root.visible=false;ghost.visible=false;fx.visible=false;U.uRefl.value=0;
+  var tu=lv.tufts;if(tu)tu.visible=false;EWSurf.sky.cam.value.copy(reflCam.position);
   U.uNoSun.value=1;renderer.setRenderTarget(reflRT);renderer.render(scene,reflCam);renderer.setRenderTarget(null);U.uNoSun.value=0;
+  if(tu)tu.visible=true;EWSurf.sky.cam.value.copy(camera.position);
   reflPlane.constant=1e4;lv.wm.visible=true;hands.root.visible=hv;ghost.visible=true;fx.visible=true;U.uRefl.value=1;
 }
 var vv=[0,0],dummy=new THREE.Object3D();
@@ -270,7 +266,7 @@ function updateWaterMesh(){
   if(hw>0)waterHT=hs/hw;waterH+=(waterHT-waterH)*0.15;
   lv.wg.attributes.position.needsUpdate=true;lv.wg.attributes.aDepth.needsUpdate=true;lv.wg.attributes.aFlow.needsUpdate=true;lv.wg.attributes.aPrev.needsUpdate=true;lv.wg.attributes.aSlope.needsUpdate=true;lv.tg.attributes.aWet.needsUpdate=true;
   if(world.dirty.length){var seenV={};world.dirty.forEach(function(i){[i,i-1,i+1,i-W,i+W].forEach(function(k){if(k>=0&&k<S.n&&!seenV[k]){seenV[k]=1;lv.vert(k)}})});world.dirty.length=0;
-    lv.tg.attributes.position.needsUpdate=true;lv.tg.attributes.normal.needsUpdate=true;lv.tg.attributes.color.needsUpdate=true}
+    lv.tg.attributes.position.needsUpdate=true;lv.tg.attributes.normal.needsUpdate=true;lv.tg.attributes.color.needsUpdate=lv.tg.attributes.aPat.needsUpdate=lv.tg.attributes.aDug.needsUpdate=true;EWSurf.ground()}
 }
 
 // ---------------------------------------------------------------- splashes, rings, drops and drifting flecks
@@ -650,7 +646,7 @@ function coinsTx(){$('coins').textContent=save.coins+' ◈'}
 function jobBy(id){return EWMaps.filter(function(m){return m.id===id})[0]}
 function enter(d){
   if(lv){scene.remove(lv.grp);EWLook.dispose(lv.grp,[terrainMat,waterMat]);lv=null}
-  def=d;setEnv(def.env||def.sky);
+  setLook();EWSurf.finish();def=d;setEnv(def.env||def.sky);
   world=new EW.World(def,{hoseLen:save.gear.hose2?16:9,cableLen:save.gear.reel?18:8});lv=EWLook.level(world,{terrainMat:terrainMat,waterMat:waterMat,T:T,clip:reflPlane});scene.add(lv.grp);
   lv.stations.forEach(function(s){s.g.visible=stationOn(s.s.kind)});
   lv.prev=new Float32Array(world.S.n*2);lv.wg.setAttribute('aPrev',new THREE.BufferAttribute(lv.prev,2));lv.slope=new Float32Array(world.S.n*2);lv.wg.setAttribute('aSlope',new THREE.BufferAttribute(lv.slope,2));lv.tg.setAttribute('aWd',lv.wg.attributes.aDepth);ripSetup();
@@ -812,7 +808,8 @@ var last=performance.now(),acc=0,STEP=1/30,simMs=0;
 function frame(now){
   requestAnimationFrame(frame);
   var dt=Math.min(0.25,(now-last)/1000);last=now; // a slow frame is caught up (to a quarter of a second) rather than played in slow motion
-  if(document.hidden||!world)return;
+  if(!world){if(!document.hidden)EWSurf.work();return}
+  if(document.hidden)return;
   if(state==='play'){
     readKeys();var ox=pl.x,oz=pl.z,mn=Math.ceil(dt/0.04),mk;for(mk=0;mk<mn;mk++)movePlayer(dt/mn); // walk in short steps so a slow frame cannot carry you through a wall
     wade(dt,(pl.x-ox)/Math.max(dt,1e-3),(pl.z-oz)/Math.max(dt,1e-3));
@@ -826,7 +823,7 @@ function frame(now){
   if(state==='menu')return;
   // On Auto, when frames stay poor for nine seconds: first High drops to Low, then Low drops the mirror pass. It never steps back up.
   if(state==='play'&&save.set.q==='auto'&&!mirrorOff){fpsT+=dt;fpsN++;if(fpsT>=3){var fps=fpsN/fpsT;fpsT=0;fpsN=0;slowN=fps<(quality()==='high'?34:27)?slowN+1:0;if(slowN>=3){slowN=0;if(quality()==='high'){autoLow=true;resize();fitShadow()}else mirrorOff=true}}}
-  U.uT.value=now/1000;U.uCam.value.copy(camera.position);skyDome.position.copy(camera.position);if(state==='play')ripStep(dt);renderReflection();
+  U.uT.value=EWSurf.U.uClk.value=now/1000;U.uCam.value.copy(camera.position);EWSurf.sky.cam.value.copy(camera.position);EWSurf.tick(dt);skyDome.position.copy(camera.position);if(state==='play')ripStep(dt);renderReflection();
   renderer.render(scene,camera);
 }
 show('menu');requestAnimationFrame(frame);
