@@ -6,9 +6,34 @@
  *   runs        Continue after a reload, best times on the mission list, silence while paused, Esc in Settings, old and
  *               broken saves, and a spare car when there is none in the chase
  *   stealth     somebody sneaking up behind a guard can take them down; walking up normally is noticed
+ *   quiet       a suppressed shot kills somebody who has noticed nothing, and only a witness raises the alarm
  */
 const { ok, page, run } = require('./lib');
 run({
+  async quiet(b) {
+    const p = await page(b), r = await p.evaluate(() => {
+      const t = window.__RP__, o = {}; RP._noDraw = true;
+      // one shot at a guard of this type; `by` is a second guard 8 m off, looking at him ('sees') or away ('back')
+      const shot = (type, region, supp, by, calm) => {
+        t.start('villa'); const P = RP.G.player, G = RP.G.guards, g = G.filter(x => x.type === type)[0]; G.forEach(x => { if (x !== g) x.alive = false; });
+        P.pos.set(-60, 60, -60); g.pos.set(-150, 16.5, -20); g.patrol = null; g.state = calm === false ? 'combat' : 'idle';
+        let w = null; if (by) { w = G.filter(x => x !== g && x.type === 'sentry')[0]; w.alive = true; w.patrol = null; w.state = 'idle'; w.pos.set(-150, 16.5, -12); w.yaw = by === 'sees' ? Math.PI : 0; }
+        const d = RP.Weapons.eff('corsa', supp ? { suppressor: true } : {});
+        g.actor && g.takeDamage(d.dmg * (region === 'head' ? 3 : 1), { from: P, dir: new THREE.Vector3(0, 0, 1), point: g.pos.clone(), region: region, weapon: d, bullet: true, force: 1 });
+        return [g.alive, w && w.state, RP.Alert.level];
+      };
+      const S = RP.settings; S.difficulty = 'hard';
+      o.head = shot('sentry', 'head', true); o.chest = shot('sentry', 'torso', true); o.leg = shot('sentry', 'leg', true); o.loud = shot('sentry', 'head', false); o.awake = shot('sentry', 'head', true, null, false);
+      o.plate = shot('elite', 'torso', true); o.elite = shot('elite', 'head', true); o.sees = shot('sentry', 'head', true, 'sees'); o.back = shot('sentry', 'head', true, 'back');
+      // three quiet kills in a row leave the mission unseen; once the alarm is up, kills raise it as before
+      t.start('villa'); for (let i = 0; i < 3; i++) RP.Alert.event('kill'); o.three = [RP.Alert.level, RP.G.mission.unseen]; RP.Alert.set(1); RP.Alert.event('kill'); RP.Alert.event('kill'); o.up = RP.Alert.level;
+      const elites = d => { S.difficulty = d; t.start('villa'); return RP.G.guards.filter(g => g.type === 'elite').length; }; o.study = ['easy', 'normal', 'hard'].map(elites); return o;
+    });
+    ok(!r.head[0] && !r.chest[0] && !r.elite[0], 'a suppressed head or chest shot kills a guard who has noticed nothing', r);
+    ok(r.leg[0] && r.plate[0] && r.loud[0] && r.awake[0], 'a leg, an armoured chest, a loud gun or a guard already fighting does not', r);
+    ok(r.sees[1] === 'combat' && r.back[1] === 'idle' && r.back[2] === 0, 'only somebody who could see the kill reacts', r);
+    ok(r.three[0] === 0 && r.three[1] === true && r.up === 2, 'kills nobody noticed keep the mission unseen', r); ok(r.study.join() === '0,0,1', 'the elite in the study is for Hard', r.study);
+  },
   async checkpoint(b) {
     const p = await page(b), r = await p.evaluate(() => {
       const t = window.__RP__, R = RP.Run, o = {}, at = (x, y, z) => { const P = RP.G.player; P.pos.set(x, y, z); P.fallStart = y; };

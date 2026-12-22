@@ -34,7 +34,7 @@
       guard('enforcer', -152, 46, -Math.PI / 2);
       guard('enforcer', -184, 58, 0, { patrol: [V(-184, 58), V(-154, 60), V(-150, 48), V(-184, 46)] });
       // inside: an elite by the study door, a marksman on the roof terrace
-      guard('elite', -173, 29, Math.PI);
+      guard(RP.settings.difficulty === 'hard' ? 'elite' : 'sentry', -173, 29, Math.PI);
       guard('marksman', -160, 22, 2.4, { y: 24 + 7.5 });   // on the roof terrace's tiles
       // guests on the terrace, in little groups
       var groups = [[-178, 48], [-170, 54], [-160, 50], [-182, 58], [-166, 60]];
