@@ -244,6 +244,8 @@
     };
     var player = M.person(LOOK.player); scene.add(player); // same size as helpers and customers
     var people = [];   // helpers, by index in core.H
+    // someone leaves for good: off the scene, and their shape goes to the next one built like them (models.js fold)
+    function gone(m, driver) { scene.remove(m); M.refold(m); if (driver) M.refold(driver); }
     function helperMesh(i) {
       if (people[i]) return people[i];
       var h = core.H[i], m, driver = null;
@@ -493,7 +495,7 @@
           TR[e.tree].pop = 0;
           break;
         case 'legacy':
-          people.forEach(function (pp) { if (pp) scene.remove(pp.m); }); people.length = 0;
+          people.forEach(function (pp) { if (pp) gone(pp.m, pp.driver); }); people.length = 0;
           celebrate(3, S().p.x, S().p.z);
           break;
       }
@@ -530,7 +532,7 @@
           cm.t += dt; if (cm.z < D.SHOP.road[1] - 0.2 && !cm.onRoad) { var rdx = D.SHOP.road[0] + 0.6 - cm.x, rdz = D.SHOP.road[1] - cm.z; if (Math.hypot(rdx, rdz) < 0.3) cm.onRoad = true; }
           var to = cm.onRoad || cm.z >= D.SHOP.road[1] - 0.2 ? [D.SHOP.spawn[0] + 0.6, D.SHOP.spawn[1]] : [D.SHOP.road[0] + 0.6, D.SHOP.road[1]], dx = to[0] - cm.x, dz = to[1] - cm.z, d = Math.hypot(dx, dz);
           if (cm.t > 0.35 && d > 0.2) { var sp = Math.min(d, 2.8 * dt); cm.x += dx / d * sp; cm.z += dz / d * sp; cm.walk = true; cm.wantYaw = Math.atan2(dx, dz); } else cm.walk = cm.t <= 0.35 ? false : cm.walk;
-          if ((d < 0.3 && cm.z > 10) || cm.t > 14) { scene.remove(cm.m); delete custs[id]; continue; }
+          if ((d < 0.3 && cm.z > 10) || cm.t > 14) { gone(cm.m); delete custs[id]; continue; }
         } else {
           var ddx = cm.tx - cm.x, ddz = cm.tz - cm.z; cm.x = cm.tx; cm.z = cm.tz;
           cm.wantYaw = Math.hypot(ddx, ddz) > 1e-4 ? Math.atan2(ddx, ddz) : Math.PI / 2;   // in line they face the counter (+x)
@@ -845,7 +847,7 @@
       people.forEach(function (pp, i) { if (pp && core.H[i]) { pp.x = core.H[i].x; pp.z = core.H[i].z; } });
     };
     W.render = function () { renderer.render(scene, camera); };
-    W.resetPeople = function () { people.forEach(function (pp) { if (pp) scene.remove(pp.m); }); people.length = 0; for (var id in custs) scene.remove(custs[id].m); custs = {}; };
+    W.resetPeople = function () { people.forEach(function (pp) { if (pp) gone(pp.m, pp.driver); }); people.length = 0; for (var id in custs) gone(custs[id].m); custs = {}; };
     void tAll;
     return W;
   };
