@@ -55,7 +55,7 @@ else {
   var sys = ['stream', 'player', 'vehicle', 'traffic', 'peds', 'actors', 'heat', 'mission', 'missions/first', 'missions/road', 'missions/burglary', 'orders', 'garage', 'audio', 'hints', 'hud'];
   var only = new URLSearchParams(location.search).get('only');
   if (only !== null) { only = only.split(','); sys = sys.filter(function (s) { return only.indexOf(s) >= 0 || only.indexOf(s.split('/')[0]) >= 0; }); }
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/city.js', 'js/sites.js', 'js/render.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['../captains.js', '../shop/catalog/slickwater.js', '../lockerkit.js', 'locker.js', 'js/main.js']);
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', 'js/core.js', 'js/city.js', 'js/sites.js', 'js/render.js', 'js/people.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['../captains.js', '../shop/catalog/slickwater.js', '../lockerkit.js', 'locker.js', 'js/main.js']);
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
 }
 </script>

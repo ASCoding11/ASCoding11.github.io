@@ -164,9 +164,26 @@ and shut a gate at run time.
 | Gull Lookout | (7, 8), whole | a villa round a court, a walled garden with hedges, a front gate and a gap at the back |
 | Harbor Patrol Depot | (8, 5), whole | the depot, a fenced impound yard with containers, a locked side gate, the evidence cage |
 
+### The figures (people.js)
+
+`SW.people` draws the player and the people in jobs with the shared `../modelkit.js`: one skinned mesh and one draw call
+each, in the city's flat-shaded `SW.R.vc`. About 6,500 to 7,400 triangles (9,600 at most in an outfit and
+a hat), 3,000 for guards and patrols and for everyone on Low (5,400 at most dressed). `model(spec)` makes a shape (clothes, colours, build, `draw(S)` for markings and solid
+pieces, `hat`), `rig(model)` gives it joints, `walk` and `still` fill in a pose, `show` puts it on and `stride` puts it on
+with the feet on the real ground; the top of the file explains each. Only looks live here: where a figure stands and when it steps are player.js's and actors.js's. The people on
+the street (peds.js) are still their own instanced boxes, which cost far less for a crowd. A driver is never drawn.
+
+**Feet.** `stride` takes the body, arms and head from modelkit's cycle but works the legs out from where the feet are. A
+foot that is down keeps its place in the world while the body passes over it, rolls up on to the toe, then swings to where
+the next step lands, so it does not slide when speed, stride length or direction changes. Its timing is the phase and stride
+length player.js and actors.js already had (0 is the left foot down, pi the right, when `step` is emitted), and nothing
+reads the feet back. Standing still, a foot left out of place takes one small step to it. Feet stand on the ground as it is
+drawn: 4 cm up on pavements and lots, 15 cm on the kerb's lip. The numbers are in `SW.people.gait`; `tests/player-check.js`
+fails if a foot that is down travels 5 cm or more in a step (it measures the drawn sole, with `tests/feet.js`).
+
 ### People who are part of a job (actors.js)
 
-`SW.actors.add({ x, z, yaw, look })` makes a standing person (5 meshes or fewer, a collision circle, turns to face the
+`SW.actors.add({ x, z, yaw, look })` makes a standing person (one mesh, a collision circle, turns to face the
 player within 7 m). `thing(kind, x, y, z)` is something to carry off; `setGate(shut)` is the depot's side gate. `look` names a set of palette keys (`odell`, `nell`, `guard`, `patrol`, `dov`, `fenn`).
 `SW.actors.remove(a)`. Odell waits at Pier 4 until Borrowed Time is done, then at his garage; Nell is at the diner.
 

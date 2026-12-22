@@ -25,7 +25,7 @@ T.looks = async (b) => {
     console.log(JSON.stringify(r.n)); res('each look differs from plain and from the others' + low, !r.close.length, r.close); res('wire strings go round, junk is plain, all have words' + low, !r.wire.length && r.junk === '' && !r.desc.length, r); await clean(p, 'stage' + low);
   }
   const p = await L.open(b, { w: 480, h: 300, storage: MINE }), r = await p.evaluate(() => {
-    const K = __lockers.slickwater, V = SW.vehicles, G = SW.garage, rig = SW.player.rig, out = { foot: [], car: [], calls: [] }, sum = () => { let n = ''; for (const k in rig) { const m = rig[k] && rig[k].children && rig[k].children.filter((c) => c.isMesh)[0]; if (m) n += m.geometry.uuid + ','; } return n; };
+    const K = __lockers.slickwater, V = SW.vehicles, G = SW.garage, rig = SW.player.rig, out = { foot: [], car: [], calls: [] }, sum = () => rig.mesh.geometry.uuid;
     __sw.start(); __sw.step(2); const plain = sum(), calls = SW.R.calls, seen = {}; let meshes = 0; SW.R.scene.traverse(() => meshes++);
     for (const s of ['outfit', 'mask']) for (const it of K.items[s]) { K.wear(s, it.no); __sw.step(1); const g = sum(); if (g === plain || seen[g]) out.foot.push(it.name); seen[g] = 1; K.wear(s, 0); if (sum() !== plain) out.foot.push('back from ' + it.name); }
     const v = G.bring(SW.player.pos.x + 3, SW.player.pos.z, 0); V.enter(v); __sw.step(2); const own = SW.R.paint(v.colour);
