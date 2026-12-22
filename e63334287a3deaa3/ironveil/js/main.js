@@ -18,12 +18,17 @@
     if (MO.mp) MO.mp.screen(lobby ? 'lobby' : name); }
   MO.menu = { show: show, screens: screens, MAIN: MAIN };      // (the Locker, js/locker.js, adds its own screen)
   const bootStep = (p, t) => { $('boot-bar').style.width = (p * 100) + '%'; if (t) $('boot-sub').textContent = MO.T(t); };
-  const later = (fn) => new Promise((res) => setTimeout(() => { fn(); res(); }, 30));
+  const later = (fn) => new Promise((res, rej) => setTimeout(() => { try { fn(); res(); } catch (e) { rej(e); } }, 30));      // (rej: until December 2026 a step that failed was never heard of, and the page sat at "Building the hamlet" for good)
 
   async function boot() {
     try {
       $('logo').textContent = MO.GAME_NAME; document.title = MO.GAME_NAME;
       const canvas = $('view');
+      // the browser can take the graphics away (a phone short of memory, a driver that restarted): the textures were drawn there
+      // when the page opened, so only a reload brings them back. Stop, and say so (December 2026: the picture just froze)
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); M.lost = true; if (M.state === 'play' || M.state === 'intro') pause(true); MO.input.active = false; MO.input.unlock();
+        $('x-line').textContent = MO.T(!MO.mp && M.hasCp && M.hasCp() ? 'Your device took back the graphics memory the game was using. Reload the page to carry on; your last checkpoint is kept.' : 'Your device took back the graphics memory the game was using. Reload the page to carry on.'); $('glost').classList.add('on'); $('b-reload').focus(); });
+      $('b-reload').addEventListener('click', () => location.reload());
       const def = MO.missions.pick(); if (!MO.mp) { MO.save.last = def.id; MO.store(); } titleText(def);
       await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, 'Raising the storm'); });
       await later(() => { MO.level.build(def); bootStep(0.7, 'Building the map'); });
@@ -34,7 +39,8 @@
         MO.R.warm(); tmp.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
         let ok = false; try { ok = localStorage.getItem('ironveil:terms') === '1'; } catch (e) {}
         M.state = 'title'; show(ok ? 'title' : 'note'); $('boot').classList.add('done'); requestAnimationFrame(frame); MO.emit('ready'); });
-    } catch (e) { MO.errors.push(String(e && e.stack || e)); $('boot-sub').textContent = 'Could not start: ' + (e && e.message || e); console.error(e); }
+    } catch (e) { MO.errors.push(String(e && e.stack || e)); const s = $('boot-sub'), b = document.createElement('button'); s.textContent = MO.T('The game could not start on this device. Reload the page to try again; closing other tabs can help.');
+      b.className = 'btn go'; b.textContent = MO.T('Reload the page'); b.addEventListener('click', () => location.reload()); s.appendChild(b); console.error(e); }      // (what went wrong is in the console and MO.errors)
   }
 
   let deployT = 0;      // a deploy is fading in: a second click (a double-click on Deploy or Retry) must not start the mission twice
