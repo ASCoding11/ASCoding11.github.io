@@ -82,5 +82,27 @@ ok(s.importText(code).cash === 9 && s.importText(code).name === 'ñ', 'export/im
 ok(s.importText('not a save') === null, 'import rejects junk');
 s.wipe(); ok(s.load() === null, 'wipe');
 
+// one tab at a time: the tab opened last owns the save, an older one can never write over it again
+{
+  const A = T.store('t:tabs', 1); let quiet = 0;
+  ok(T.oneTab(A, () => quiet++) === true, 'oneTab starts');
+  ok(A.save({ cash: 5 }) === true && A.load().cash === 5, 'the only tab saves as before');
+  const before = JSON.parse(mem['t:tabs']);
+  ok(Object.keys(before).sort().join() === 'cash,savedAt,v', 'the save keeps its format');
+  const B = T.store('t:tabs', 1); T.oneTab(B);
+  ok(B.save({ cash: 70e6 }) === true, 'the newer tab saves');
+  ok(A.save({ cash: 6 }) === false && A.save({ cash: 7 }) === false, 'the older tab does not');
+  ok(B.load().cash === 70e6 && quiet === 1 && T.stale === true, 'newest progress kept, the older tab told once');
+  ok(B.save({ cash: 71e6 }) === true && B.load().cash === 71e6, 'the newer tab carries on');
+  T.stale = false;
+  const C = T.store('t:tabs', 1); T.oneTab(C);                 // "Play here": the older tab reloads and takes over
+  ok(C.load().cash === 71e6 && C.save({ cash: 72e6 }) === true && B.save({ cash: 1 }) === false && C.load().cash === 72e6, 'Play here takes over with the newest save');
+  T.stale = false;
+  const real = globalThis.localStorage;
+  globalThis.localStorage = { getItem: () => null, setItem: () => { throw new Error('full'); }, removeItem: () => {} };
+  const F = T.store('t:full', 1); ok(T.oneTab(F) === false && F.save({ cash: 1 }) === false && T.stale === false, 'blocked or full storage: no guard, no crash');
+  globalThis.localStorage = real;
+}
+
 console.log(fails ? fails + ' of ' + n + ' tycoon.js tests failed' : 'all ' + n + ' tycoon.js tests passed');
 process.exit(fails ? 1 : 0);
