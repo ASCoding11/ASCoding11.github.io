@@ -47,8 +47,8 @@
     // ---------------- the Jobs list ----------------
     'Do {t} first.': 'Primero haz {t}.', 'For {g}. Delivered {n}, best pay {c}.': 'Para {g}. Entregados: {n}. Mejor paga: {c}.', 'For {g}. As many as you like, and the pay goes up.': 'Para {g}. Todos los que quieras, y la paga va subiendo.',
     'For {g}. You are on it.': 'Para {g}. Estás en ello.', 'For {g}. Best time {t}.': 'Para {g}. Mejor tiempo: {t}.', 'For {g}. Its ring is on the map.': 'Para {g}. Su aro está en el mapa.',
-    'Play hot': 'Jugar en caliente', 'Hot: {t}.': 'En caliente: {t}.', 'Done hot, full pay': 'Hecho en caliente, paga entera', 'Hot run: the Patrol is after you already': 'En caliente: la Patrulla ya va por ti', 'You lost them. It still counts as a hot run': 'Los perdiste. Sigue contando como en caliente',
-    'Play hot: the Patrol is after you from the start. Full pay, and its own best time.': 'Jugar en caliente: la Patrulla te persigue desde el principio. Paga entera y mejor tiempo aparte.',
+    'Play hot': 'Jugar en alerta', 'Hot: {t}.': 'En alerta: {t}.', 'Done hot, full pay': 'Hecho en alerta, paga entera', 'Hot run: the Patrol is after you already': 'En alerta: la Patrulla ya va por ti', 'You lost them. It still counts as a hot run': 'Los perdiste. Sigue contando como en alerta',
+    'Play hot: the Patrol is after you from the start. Full pay, and its own best time.': 'Jugar en alerta: la Patrulla te persigue desde el principio. Paga entera y mejor tiempo aparte.',
     'Play again': 'Jugar otra vez', 'Try again': 'Reintentar', 'Start over': 'Empezar de nuevo', 'Playing a finished job again pays half, plus any bonus.': 'Repetir un trabajo terminado paga la mitad, más los extras.',
     // ---------------- the garage ----------------
     'Resprays': 'Pintura', 'Wheels': 'Ruedas', 'Horns': 'Bocinas', 'Cars': 'Autos', 'Drive off': 'Salir', 'As it came': 'Como vino', 'Its own horn': 'La suya', 'On your car': 'En tu auto', 'Yours': 'Tuyo', 'Press again to buy': 'Pulsa otra vez para comprar',
