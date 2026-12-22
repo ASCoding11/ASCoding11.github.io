@@ -48,6 +48,13 @@
       if (typeof j.settings.blood === 'boolean') S.settings.blood = j.settings.blood;
     }
   } catch (e) {}
+  /* what was saved is only as good as what wrote it: anything of the wrong kind or out of range goes back to how it starts
+     (one bad number in the look speed or the field of view used to leave the game unplayable until the save was cleared) */
+  { const s = S.settings, num = (k, a, b) => { s[k] = Number.isFinite(s[k]) ? MO.clamp(s[k], a, b) : DEF[k]; }, one = (k, l) => { if (l.indexOf(s[k]) < 0) s[k] = DEF[k]; };
+    num('sens', 0.2, 3); num('fov', 60, 95); num('vol', 0, 1); num('music', 0, 1); num('bright', 0.6, 1.6);
+    one('quality', ['auto', 'low', 'medium', 'high']); one('keys', ['mac', 'classic']); one('diff', ['recruit', 'regular', 'veteran']); one('shake', ['full', 'half', 'off']);
+    for (const k in DEF) if (typeof DEF[k] === 'boolean' && typeof s[k] !== 'boolean') s[k] = DEF[k];
+    for (const k of ['missions', 'hintsSeen', 'seen']) if (!S[k] || typeof S[k] !== 'object') S[k] = {}; }
   MO.settings = S.settings;
   /* Difficulty (Settings): how well the enemy shoots and how often his grenades come (diffK), how much a hit hurts you
      (hurtK), how many may shoot at you at once (tokens), the moment after a hit when the next does not count (guard, seconds;

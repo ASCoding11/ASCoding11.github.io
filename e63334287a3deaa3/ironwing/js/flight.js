@@ -9,6 +9,7 @@
    enough and wings level is a landing, anything else a crash. A carrier's wires stop you in its landing zone. */
 (function () {
   'use strict';
+  const READY = IW.byTouch('Ready to launch: full throttle (W)', 'Ready to launch: full throttle');
   const T = IW.TUNING, V3 = THREE.Vector3, Q = THREE.Quaternion, deg = IW.deg;
   let F = T.fighter;      // the numbers of the type being flown (P.create sets it: 'fighter' or 'jet')
   const P = IW.player = {
@@ -79,7 +80,7 @@
       if (P.gearWant > 0.5 && low) IW.hud.toast('Climb first: the gear stays down near the ground');
       else { P.gearWant = P.gearWant > 0.5 ? 0 : 1; IW.audio.clunk(); IW.hud.toast(P.gearWant ? 'Gear down' : 'Gear up'); }
     }
-    if (I.pressed('flaps')) { P.flapsWant = P.flapsWant > 0.6 ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? 'Flaps ' + Math.round(P.flapsWant * 100) + '%' : 'Flaps up'); }
+    if (I.pressed('flaps')) { P.flapsWant = P.flapsWant > 0.6 ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? IW.t('Flaps {n}%', { n: Math.round(P.flapsWant * 100) }) : 'Flaps up'); }
     let roll = (k('rollR') - k('rollL')) + (k('rollR2') - k('rollL2')), pitch = k('pitchUp') - k('pitchDown'), yaw = k('yawR') - k('yawL');
     const manual = roll !== 0 || pitch !== 0;
     const st = I.stick;
@@ -381,7 +382,7 @@
     P.vel.copy(d.vel); P.pos.addScaledVector(P.vel, dt); P.rpm = IW.damp(P.rpm, 0.2, 2, dt);
     if (P.rearmT > T.rearm) {
       const spot = d.launch(); P.state = 'fly'; P.loadout && P.place({ deck: d, lx: spot.lx, lz: spot.lz });
-      IW.hud.toast('Ready to launch: full throttle (W)'); IW.emit('rearmed', d);
+      IW.hud.toast(READY); IW.emit('rearmed', d);
     }
   }
 
@@ -467,7 +468,7 @@
     if (!P.model) return;
     P.model.root.position.copy(P.render); P.model.root.quaternion.copy(P.renderQ);
     P.ctl.canopy = P.alive && (P.state === 'rearm' || (P.grounded && P.throttle < 0.5)) ? 1 : 0;   // the hood opens on the deck
-    P.model.animate(dt, P.rpm, P.ctl);
+    P.model.animate(dt, P.rpm, P.ctl); if (P.model.stores) P.model.stores(P.bombs, P.rockets, P.loadout.rockets);
     IW.audio.engine(P.rpm, P.throttle, P.speed, P.alive && IW.playing(), P.jet);
     IW.audio.stallHorn(P.alive && (P.stalled || (P.aoa > (F.aoaLimit + 1) * deg && P.speed > 20)) && !P.grounded);
   };
@@ -520,6 +521,7 @@
     C.pos.copy(want);
     cam.position.copy(want); cam.up.copy(camUp); cam.lookAt(want.clone().addScaledVector(dir, 100));
     const sh = IW.fx.shakeAmt; if (sh > 0) { cam.rotation.x += (Math.random() - 0.5) * 0.012 * sh; cam.rotation.y += (Math.random() - 0.5) * 0.012 * sh; }
+    if (IW.touch && innerHeight > innerWidth) cam.rotateX(-7 * deg);      // a phone held upright: look a little lower, so the aircraft flies above the panels and the controls
     const wantFov = T.cam.fov + T.cam.fovBoost * IW.clamp((P.speed - 100) / 100, 0, 1);
     if (Math.abs(cam.fov - wantFov) > 0.05) { cam.fov = IW.damp(cam.fov, wantFov, 2, dt); cam.updateProjectionMatrix(); }
   };

@@ -8,7 +8,8 @@
 
    ctx (one per run):
      ctx.objective(text, x, z, r)  set the objective (x = null for one with no place, like "Lose the Harbor Patrol")
-     ctx.done(extra)               finish; extra $ (a bonus) is added to def.reward, or { pay, bonus } to replace the reward
+     ctx.done(extra)               finish; extra $ (a bonus) is added to def.reward, or { pay, bonus } to replace the reward,
+                                   or { share, bonus, note }: that share of the reward (a replay still halves it), and a line for the result card
      ctx.gauge(label, v, bad)      a bar under the objective, v 0..1 (bad: 1 when full is trouble); gauge(null) takes it away
      ctx.hold(label, x, z, r, s)   true once the player has stood still in the circle, on foot, for s seconds; shows as the
                                    gauge. For locks and for lifting things: no extra key, no extra touch button
@@ -20,7 +21,7 @@
      ctx.fail(why)                 fail; the marker comes back at once, no other penalty
      ctx.spawnCar(type, x, z, yaw, opts)   a car removed at cleanup unless the player is in it (null without vehicles)
      ctx.say(who, line)            a short line of dialogue (SW.hud.say, else a toast)
-     ctx.timer(secs, quiet)        { left, total, done, held, add(s) } counted down by the runner unless held. The HUD shows it in the
+     ctx.timer(secs, quiet)        { left, total, done, held, add(s), set(s) } counted down by the runner unless held. The HUD shows it in the
                                    objective plate (SW.mission.clock) unless quiet is true
      ctx.at(x, z, r)               the player (on foot or in a car) is within r of the point
      ctx.inCar(veh)                the player is driving veh;  ctx.speed() the player's speed in m/s
@@ -29,7 +30,7 @@
      ctx.state                     the mission's own variables;  ctx.time  seconds since start
      ctx.phase(name)               set (or with no argument read) the phase; tests follow SW.mission.phase
    Events: mission:start (def), mission:objective (def, objective), mission:phase (def, name), mission:say (who, line),
-   mission:done (def, { reward (the bonus included), bonus, time, best (true for a new best time), bestTime }), mission:fail (def, why), cash (amount, total).
+   mission:done (def, { reward (the bonus included), bonus, time, best (true for a new best time), bestTime, replay, note }), mission:fail (def, why), cash (amount, total).
    A finished job can be played again from the Jobs list (SW.mission.replay): it pays half its reward (T.replayPay) plus any
    bonus, so replays are for the time and new jobs for the money. When two jobs start at one place only the first shows. */
 (function () {
@@ -126,7 +127,7 @@
         const h = SW.hud; if (!h) return;
         if (h.say) h.say(who, line); else if (h.toast) h.toast(who ? who + ': ' + line : line, 4);
       },
-      timer(secs, quiet) { const t = { total: secs, left: secs, done: false, held: false, quiet: !!quiet, add(s) { this.left += s; this.total += s; if (this.left > 0) this.done = false; } }; timers.push(t); if (!quiet) M.clock = t; return t; },
+      timer(secs, quiet) { const t = { total: secs, left: secs, done: false, held: false, quiet: !!quiet, add(s) { this.left += s; this.total += s; if (this.left > 0) this.done = false; }, set(s) { this.left = this.total = s; this.done = false; } }; timers.push(t); if (!quiet) M.clock = t; return t; },
       at(x, z, r) { const p = playerXZ(); return !!p && SW.dist2(p.x, p.z, x, z) <= r * r; },
       inCar(veh) { const p = P(); return !!(veh && p && p.mode === 'car' && p.vehicle === veh); },
       speed: playerSpeed,
@@ -160,7 +161,7 @@
     if (M.active !== def) return;
     const ctx = M.ctx, time = Math.round((ctx ? ctx.time : 0) * 10) / 10;
     if (kind === 'done') {
-      const own = arg && typeof arg === 'object', bonus = (own ? arg.bonus : arg) | 0, base = own ? arg.pay | 0 : (def.reward | 0) * (M.replaying ? T.replayPay : 1);
+      const own = arg && typeof arg === 'object', bonus = (own ? arg.bonus : arg) | 0, base = own && arg.share == null ? arg.pay | 0 : (def.reward | 0) * (own ? arg.share : 1) * (M.replaying ? T.replayPay : 1);
       const reward = Math.round(base) + bonus, again = M.replaying;
       teardown(def); M.phase = 'done'; M.replaying = false;
       const rec = SW.save.missions[def.id] || {};
@@ -169,7 +170,7 @@
       SW.save.cash = (SW.save.cash | 0) + reward;
       const p = P(); if (p) p.cash = (p.cash | 0) + reward;
       SW.store();
-      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time, best: was > 0 && time < was, bestTime: best, replay: again });
+      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time, best: was > 0 && time < was, bestTime: best, replay: again, note: (own && arg.note) || '' });
       SW.emit('cash', reward, p ? p.cash : SW.save.cash);
       if (SW.hud && SW.hud.banner) SW.hud.banner(SW.T('{t} done', { t: def.title }), '+$' + reward);
     } else {

@@ -119,7 +119,7 @@
     if (!shopKnown) return false;      // not known yet: the plain aircraft until the shop's files have answered
     return shopOpen() ? owned(L) : IW.lockerPass();
   }
-  const money = m => WL() ? WL().format(m) : '';
+  const money = m => WL() ? IW.t(WL().format(m)) : '';
 
   // ================================================================ the paint (GLSL): one function for the aircraft and for the little pictures
   const GLSL = `
@@ -253,7 +253,7 @@
     if (!painted.has(m)) { const c = m.clone(); c.name = m.name; c.userData = { linear: true }; c.onBeforeCompile = hook; c.customProgramCacheKey = () => 'iw-locker'; painted.set(m, c); }
     return painted.get(m);
   }
-  const paintable = m => m && (/^tex_fighter|^paint/.test(m.name || '') || m === A.mat('body'));
+  const paintable = m => m && (/^tex_(fighter|jet)|^paint/.test(m.name || '') || m === A.mat('body'));
   // where every vertex sits on the aircraft at rest: read from the untouched model in the file (or, for a stand-in, a fresh one)
   function rest(model, kind) {
     const src = A.ready && A.T[kind] || A.standin.plane(kind, 'blue', true).root, dst = model.root; src.updateMatrixWorld(true);
@@ -594,7 +594,7 @@
 
   // ---- the list
   const tag = L => {
-    if (L.earn) return earned(L) ? 'Earned' : 'Earn it' + (total(L) > 1 ? ' · ' + L.earn.got() + '/' + total(L) : '');
+    if (L.earn) return earned(L) ? 'Earned' : IW.t('Earn it') + (total(L) > 1 ? ' · ' + L.earn.got() + '/' + total(L) : '');
     const it = item(L); if (!it) return shopP ? '…' : ''; return owned(L) ? 'Owned' : money(C().itemPrice(it));
   };
   function render() {
@@ -613,18 +613,18 @@
     const btn = (t, c, f, to) => { const b = mk('button', 'btn ' + (c || ''), t); b.onclick = () => { IW.audio.click(); f(); }; (to || row).appendChild(b); return b; };
     const worn = wear[tab] && may(BY[wear[tab]]) ? wear[tab] : '', it = L && !L.earn && item(L), price = it ? C().itemPrice(it) : 0;
     if (step2 && L && it) {      // the second step of buying: what, how much, what you have; two equal buttons
-      B.appendChild(mk('h3', '', 'Buy ' + L.name + '?')); p('Price: ' + money(price) + '. You have ' + money() + '.', 'how'); if (msg) p(msg, 'how');
+      B.appendChild(mk('h3', '', IW.t('Buy {look}?', { look: IW.t(L.name) }))); p(IW.t('Price: {price}. You have {n}.', { price: money(price), n: money() }), 'how'); if (msg) p(msg, 'how');
       const two = mk('div', 'two'), t0 = performance.now(); btn('Cancel', '', () => { if (busy) return; step2 = null; msg = ''; renderAct(); focusAct(); }, two).id = 'lkNo';
       const y = btn('Buy', '', () => { if (!busy && performance.now() - t0 > 450) buy(L); }, two); y.id = 'lkYes'; y.disabled = busy; B.appendChild(two); return;
     }
-    B.appendChild(row); B.appendChild(mk('h3', '', L ? L.name : S.plain)); p(L ? L.say + (S.seen ? ' ' + S.seen : '') : S.say);
-    if (L && L.earn) { const n = total(L), g = Math.min(n, L.earn.got()); p('How to earn it: ' + L.earn.how + (g >= n ? ' Done.' : n > 1 ? ' ' + g + ' of ' + n + '.' : ''), 'how'); if (n > 1 && g < n) { const b = mk('div'); b.id = 'lkBar'; const i = mk('i'); i.style.width = g / n * 100 + '%'; b.appendChild(i); b.setAttribute('role', 'img'); b.setAttribute('aria-label', g + ' of ' + n); B.appendChild(b); } }
-    if (it && !owned(L)) p(shopOpen() ? 'You are trying it on. It is yours to fly once you own it.' : money(price) + '. Not on sale yet.', 'how');
+    B.appendChild(row); B.appendChild(mk('h3', '', L ? L.name : S.plain)); p(L ? IW.t(L.say) + (S.seen ? ' ' + IW.t(S.seen) : '') : S.say);
+    if (L && L.earn) { const n = total(L), g = Math.min(n, L.earn.got()); p(IW.t('How to earn it: {how}', { how: IW.t(L.earn.how) }) + (g >= n ? ' ' + IW.t('Done.') : n > 1 ? ' ' + IW.t('{n} of {m}', { n: g, m: n }) + '.' : ''), 'how'); if (n > 1 && g < n) { const b = mk('div'); b.id = 'lkBar'; const i = mk('i'); i.style.width = g / n * 100 + '%'; b.appendChild(i); b.setAttribute('role', 'img'); b.setAttribute('aria-label', IW.t('{n} of {m}', { n: g, m: n })); B.appendChild(b); } }
+    if (it && !owned(L)) p(shopOpen() ? 'You are trying it on. It is yours to fly once you own it.' : IW.t('{price}. Not on sale yet.', { price: money(price) }), 'how');
     if (msg) p(msg, 'how');
-    if (!L) { if (worn) btn('Wear', 'cta', () => put('')); } else if (worn === L.id) btn('Take off', '', () => put('')); else if (may(L)) btn('Wear', 'cta', () => put(L.id));
+    if (!L) { if (worn) btn('Wear', 'cta', () => put('')); } else if (worn === L.id) btn(IW.t('Take off{x}', { x: '' }), '', () => put(''));   /* (its own Spanish: the order 'Take off' is another verb) */ else if (may(L)) btn('Wear', 'cta', () => put(L.id));
     else if (it && shopOpen()) {
       const w = WL(), free = w.unlimited && w.unlimited();
-      if (!free && w.balance() < price) { p('You have ' + money() + '.'); const a = mk('a', '', 'Open the shop'); a.href = SHOP; B.appendChild(a); } else btn('Buy · ' + money(price), 'cta', () => { step2 = L.id; msg = ''; renderAct(); $('lkNo').focus({ preventScroll: true }); });
+      if (!free && w.balance() < price) { p(IW.t('You have {n}.', { n: money() })); const a = mk('a', '', 'Open the shop'); a.href = SHOP; B.appendChild(a); } else btn(IW.t('Buy · {price}', { price: money(price) }), 'cta', () => { step2 = L.id; msg = ''; renderAct(); $('lkNo').focus({ preventScroll: true }); });
     }
     if (!row.children.length) row.remove();
   }
@@ -648,7 +648,7 @@
     if (IW.mission.def && IW.mission.def.id === 'school' && !before.school) return;
     try { if (sessionStorage.getItem(NOTE) === '1') return; sessionStorage.setItem(NOTE, '1'); } catch (e) {}
     const L = LOOKS.find(l => l.earn && earned(l) && !before.looks.has(l.id)), n = mk('div'); n.id = 'lkNote'; const S = L && SLOTS.find(x => x.id === L.slot);
-    n.appendChild(mk('span', '', L ? 'Earned for your Locker: ' + L.name + ', ' + S.one + '.' : 'Paint and nose art for your aircraft are in the Locker.'));
+    n.appendChild(mk('span', '', L ? IW.t('Earned for your Locker: {look}, {kind}.', { look: IW.t(L.name), kind: IW.t(S.one) }) : 'Paint and nose art for your aircraft are in the Locker.'));
     const a = mk('button', '', L ? 'See it' : 'Open'); a.onclick = () => { IW.audio.click(); open('results', L && L.id); }; const x = mk('button', 'x', 'Dismiss'); x.onclick = () => n.remove(); n.append(a, x);
     const row = $('rNext').parentNode; row.parentNode.insertBefore(n, row);
   });

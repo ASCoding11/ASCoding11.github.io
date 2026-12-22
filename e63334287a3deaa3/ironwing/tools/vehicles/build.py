@@ -7,32 +7,33 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, lib
 
 TEX = int(os.environ.get('TEX', '2048'))
-TEXTURED = ('fighter',)
+# how large each aircraft's texture set is, against TEX: whole for the two you fly, half for those you meet in the air
+SHARE = {'fighter': 1, 'jet': 1}
 
 def aircraft(kind, out):
     import aircraft as A
     lib.reset(); t = time.time()
-    root, body, glass, hero = A.build(kind)
-    props = [o for o in root.children if o.name.startswith(kind + '_prop')]
-    pmeshes = [c for p in props for c in p.children]
-    gears = [o for o in root.children if '_gear' in o.name]
-    extra = [o for o in root.children if o.type == 'MESH' and (o.name.endswith('_canopy') or o.name.endswith('_wingOut') or '_bay' in o.name)]
-    meshes = [body, glass] + hero + pmeshes + gears + extra
-    baked = TEX and kind in TEXTURED
-    paintable = [body] + hero + pmeshes + gears + extra
-    if baked:
-        import texbake; texbake.keep_base(paintable)
-    lib.ao([body] + hero + gears + extra, meshes, dist=1.4, rays=28, strength=0.8)
-    lo = A.lod(kind, root, [body, glass] + pmeshes + gears + extra, 0.12)
-    if baked:
-        lib.finish([lo, glass], uv=1.5)
-        scales = {o.name: 0.55 for o in pmeshes + gears}
-        texbake.bake(kind, paintable, TEX, os.path.join(out, 'tex'), hide=[lo, glass], scales=scales, edge_r=0.02, ao_near=0.08,
-                     ao_far=1.2, painter=texbake.fighter_painter(A.TYPES[kind]), strength=1.0)
+    root, P = A.build(kind)
+    solid = [o for o in [P['body'], P['wing'], P['hood']] + P['hero'] + P['bays'] + P['gears'] + P['props'] + P['stores'] if o]
+    still = [o for o in [P['body'], P['wing'], P['hood']] + P['hero'] + P['bays'] if o]
+    if TEX:
+        import texbake; texbake.keep_base(solid)
+    lib.ao(still + P['gears'], [P['body'], P['wing']] + P['hero'] + P['gears'] + P['bays'], dist=1.4, rays=20, strength=0.7)
+    lo = A.lod(kind, root, [P['body'], P['glass'], P['wing'], P['hood']] + P['props'] + P['gears'] + P['bays'], A.TYPES[kind].get('far', 2600) / max(1, sum(lib.tris(o) for o in solid)))
+    if TEX:
+        from planepaint import air_painter
+        lib.finish([lo], uv=1.5); hide = [lo, P['glass']]
+        # what stands apart in flight (wheels, propellers, bombs) is baked with nothing near it; small things get less of the sheet
+        scales = {o.name: 0.6 for o in P['props'] + P['gears'] + P['stores']}; size = int(TEX * SHARE.get(kind, 0.5))
+        texbake.bake(kind, solid, size, os.path.join(out, 'tex'), hide=hide, scales=scales, edge_r=0.014, ao_near=0.07, ao_far=1.0, painter=air_painter(A.TYPES[kind], A.SCHEMES[A.TYPES[kind]['scheme']]), strength=1.0,
+                     keep=('z_glass', 'z_canopy'), island_fn=A.island_scale(kind), apart=P['gears'] + P['stores'],
+                     crew=['z_' + n for n in ('skin', 'lens', 'cloth', 'vest', 'web', 'leather', 'rubber')], aboard=[P['body']])
+        for o in [P['glass']] + solid: A.glaze(o)
     else:
+        for o in [P['glass']] + solid: A.plain(o)
         lib.finish([o for o in bpy.context.scene.objects if o.type == 'MESH'], uv=1.5)
     lib.export([root], os.path.join(out, 'air_' + kind + '.glb'))
-    print('built', kind, lib.stats([root]), 'body', lib.tris(body), '%.1fs' % (time.time() - t))
+    print('built', kind, lib.stats([root]), 'body', lib.tris(P['body']), '%.1fs' % (time.time() - t), flush=True)
 
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
@@ -45,6 +46,6 @@ if __name__ == '__main__':
         if w in ('ships', 'all'):
             import ships; ships.build_all(out, TEX, os.path.join(out, 'tex'))
         if w in ('tanker', 'all'):
-            import ships; ships.build_all(out, 0, None, kinds=('tanker',))
+            import ships; ships.build_all(out, TEX, os.path.join(out, 'tex'), kinds=('tanker',))
         if w in ('ground', 'all'):
-            import ground; ground.build_all(out)
+            import ground; ground.build_all(out, TEX, os.path.join(out, 'tex'))
