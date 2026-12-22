@@ -24,8 +24,8 @@ This file is the contract between the game's files. `js/core.js`, `js/city.js`, 
 - Colours come only from `SW.PAL`. Add a key there if one is missing (say so in your report), never a bare hex.
 - No allocation in `step` or `frame`: reuse vectors and arrays, pool anything that comes and goes.
 - Never change the number of lights at run time. Shadows come from the one sun (`SW.R.sun`).
-- Few materials: `SW.R.mat('palKey')` gives a shared flat-shaded material; `SW.R.vc` is the shared vertex-coloured
-  material for merged geometry. Repeated things use `THREE.InstancedMesh`.
+- Few materials: `SW.R.mat('palKey')` gives a shared material; `SW.R.vc` is the shared vertex-coloured material for
+  merged geometry. Both are smooth-shaded: a shape brings its own normals, so a hard edge needs its own corners. Repeated things use `THREE.InstancedMesh`.
 - Each system must work with any other system missing (`?only=stream,player`): check `SW.vehicles && ...` before
   using another system, and talk through events where you can.
 - Gameplay never reads rendered meshes. Collision, sight and navigation come from `SW.city`.
@@ -40,7 +40,7 @@ has local +Z forward. The right-hand side of a heading is `(-cos yaw, 0, sin yaw
 
 | System | Budget a frame | Hard caps |
 |---|---|---|
-| Rendering | 7 ms, at most 200 draw calls and 250k triangles in view | fog hides the load edge |
+| Rendering | 7 ms, at most 200 draw calls and 300k triangles a frame, shadows included (High); 115k on Low | fog hides the load edge |
 | City streaming | 1.5 ms of building work a frame | load 2 chunks out, keep 3 |
 | Vehicles | 1 ms | 18 live cars (10 on Low), 7 with full physics |
 | Traffic and people | 1.5 ms | 28 people (14 on Low) |
@@ -181,11 +181,11 @@ and shut a gate at run time.
 ### The figures (people.js)
 
 `SW.people` draws the player and the people in jobs with the shared `../modelkit.js`: one skinned mesh and one draw call
-each, in the city's flat-shaded `SW.R.vc`. About 6,500 to 7,400 triangles (9,600 at most in an outfit and
+each, in the city's `SW.R.vc`. About 6,500 to 7,400 triangles (9,600 at most in an outfit and
 a hat), 3,000 for guards and patrols and for everyone on Low (5,400 at most dressed). `model(spec)` makes a shape (clothes, colours, build, `draw(S)` for markings and solid
 pieces, `hat`), `rig(model)` gives it joints, `walk` and `still` fill in a pose, `show` puts it on and `stride` puts it on
 with the feet on the real ground; the top of the file explains each. Only looks live here: where a figure stands and when it steps are player.js's and actors.js's. The people on
-the street (peds.js) are still their own instanced boxes, which cost far less for a crowd. A driver is never drawn.
+the street are drawn by crowd.js (below). A driver is never drawn.
 
 **Feet.** `stride` takes the body, arms and head from modelkit's cycle but works the legs out from where the feet are. A
 foot that is down keeps its place in the world while the body passes over it, rolls up on to the toe, then swings to where
@@ -252,6 +252,16 @@ the units (`vmax`), shortens their sight (`see`) and makes them corner wider (`c
 
 Noticed *before* the thing is taken: the job fails and can be tried again at once. Noticed *after*: the Patrol is
 called (heat 1) and the "unseen" bonus is gone, but the job goes on.
+
+**Hot runs.** A finished job marked `hot: true` can be played again *hot* from the Jobs list (`SW.mission.replay(id, true)`,
+`SW.mission.hot`, `canHot(def)`, `best(def, hot)`): heat 2 (`TUNING.mission.hotLevel`) from the first second, without the
+first-chase rules, for the full pay and bonus. Shaking the Patrol off early is fair play and the run stays hot; being caught
+fails it. Its best time is `SW.save.missions[id].hot` (seconds, there only once a hot run is finished; anything but a number
+above 0 is read as none); `best` stays the ordinary one. Hot: 1, 6 and 7. Not hot, tried with `hot: true` and a scripted
+driver: *Lunch Rush* (its clocks run on through the chase, unlike Shopping List's, and it is done in the slow free Pip: 1 go in 40, two
+of its three lunches cold), *Wedding Cake* (heat 2 rams, and the cake is ruined in under a minute), *Slow Tail* (nobody can hang back behind
+Fenn and run from the Patrol at once), *The Golden Gull* and *Evidence* (hiding from a guard means standing still on foot,
+which is how the Patrol catches people). A new job says which it is in this list.
 
 **Car orders** (`car-order`, repeatable, needs 1): Odell names a type; any car of that type will do, taken any way.
 Pay is `min(600, 150 + 40 x orders done)` times the car's condition (half at worst), plus a quarter if it is quick.
@@ -355,6 +365,37 @@ Low setting) keeps the flat Lambert look with no shadows; only the sky dome is a
   InstancedMesh multiplied onto the road, `TUNING.vehicle.contactShadow`).
 - Cost: two extra draw calls (sky, contact shadows) and a heavier pixel shader on High. Not yet timed on a real
   laptop or phone.
+
+### Shapes (shapes.js)
+
+`SW.shapes` is where every modelled thing in the city comes from, built at load with the shared `../modelkit.js`,
+`../carkit.js` and `../scenery.js`: the six cars and their wheel, trees, palms, planters, lamps, traffic lights, benches,
+roof units, the container ship, trawlers, harbour cranes and sailing boats. The top of the file lists them. It turns
+modelkit's roughness, metal and glow into this game's `surf` kinds, so everything is drawn with `SW.R.vc` or `SW.R.paint`.
+
+- **Cars.** `S.car(id)` gives a full body for close up and a plain one. Both are in one geometry (`paintBoth`, the plain
+  one from index `paintAt`), so the player's car keeps one paint mesh and one material whatever the distance; vehicle.js
+  picks the part to draw in `onBeforeRender`. Shadows always use the plain body. The size of a car on screen is not the
+  size it collides at: that is `spec` in vehicle.js.
+- **Street and buildings.** While a chunk is built, `layer(PROPS | FINE | FLAT | SOLID | FAR)` in stream.js says what the
+  next triangles are for. They end up sorted in the chunk's one mesh, and the range drawn is picked by distance: PROPS to
+  SOLID close up, FLAT to FAR further off, SOLID and FAR in the shadow map. Put small things that nobody sees from across
+  the street in FINE, and give anything in PROPS a plainer twin in FAR.
+- **Harbour and beach.** The moored ships and cranes, and the parasols, are two meshes of their own, drawn within
+  `TUNING.stream2.shoreSee` of their shore.
+- **Low** has only the plain shapes.
+
+### The people on the street (crowd.js)
+
+peds.js decides who somebody is, where they are and what they do; `SW.crowd` draws them. They are people.js's figures with
+the same joints and the same planted walk as the player, in 13 looks (`LOOKS`). Nobody has a mesh of their own: each
+frame a person's 17 joints and colours go into one row of a small float texture, and the vertex shader bends one shared shape
+per look for everybody who wears it. The nearest 8 within 15 m wear their look's close shape (2,900 to 3,900 triangles);
+everybody else, and everybody on Low, wears one plain figure of about 1,100 triangles that can show every kind of hair, hat,
+sleeve and skirt. So the whole street is one draw call for people further off, one for each look close by and one for
+their shadows. The close shapes are made one a frame after the game starts, about 50 ms each in the test browser.
+To add a look: add it to `LOOKS`, paint the parts that differ from person to person in the `TAG` colours, and give it the
+`BIT`s the plain figure needs. `tests/peds-check.js` then stands it up, walks it, puts a phone in its hand and lays it down.
 
 ## Checks
 

@@ -221,14 +221,17 @@
       geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 2.2); geos[mat] = BD.weld(geo); }
     rigs[key] = geos;
   }
+  /* the figure once more for a man further off than figThin metres (MO.body.thin), made with the rig, before play */
+  const thins = {}, CELL = 0.035;
+  const thinOf = (key) => { if (!thins[key]) { const o = thins[key] = {}; for (const mat in rigs[key]) o[mat] = MO.body.thin(rigs[key][mat], CELL, BI.gun); } return thins[key]; };
   const dressed = {};
   function makeBody(kind) {
     const group = new THREE.Group(), bones = {}, list = [];
     NAMES.forEach((n) => { const bn = new THREE.Bone(); bn.name = n; bones[n] = bn; list.push(bn); });
     NAMES.forEach((n) => { const p = PARENT[n], j = J[n]; if (p) { bones[p].add(bones[n]); bones[n].position.set(j[0] - J[p][0], j[1] - J[p][1], j[2] - J[p][2]); } else { group.add(bones[n]); bones[n].position.set(j[0], j[1], j[2]); } });
     group.updateMatrixWorld(true); const sk = new THREE.Skeleton(list), kits = MO.gear.KITS[kind], ki = kits ? MO.gear.pick(kind) : 0;
-    const lo = MO.R.Q.name === 'low', add = (key, hide, far) => { const geos = rigs[key], fg = far && rigs[far];
-      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); if (fg) { m.userData.fine = geos[mat]; m.userData.plain = fg[mat] || geos[mat]; } m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
+    const lo = MO.R.Q.name === 'low', add = (key, hide, far) => { const geos = rigs[key], fg = rigs[far || key], tg = thinOf(far || key);
+      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); m.userData.fine = geos[mat]; m.userData.plain = fg[mat] || geos[mat]; m.userData.thin = tg[mat] || m.userData.plain; m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
       const sh = new THREE.SkinnedMesh(shadowGeo[key], shadowMat); sh.castShadow = true; sh.layers.set(2); sh.bind(sk, new THREE.Matrix4()); if (hide) sh.visible = false; group.add(sh); return sh; };
     const sh = add(rig(kind, ki), false, lo ? null : rig(kind, ki, true));
     // The first figure of a kind (the one the loading screen draws while the shaders are built: see main.js) also carries every
@@ -529,12 +532,12 @@
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
       MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
     }
-    /* which of his two figures is drawn: the plain one once he is small on the screen (figFine metres from the camera, further
-       when it is zoomed in), with a little between going and coming back so he never flickers from one to the other. close: always
+    /* which of his three figures is drawn: the plain one once he is small on the screen (figFine metres from the camera, further
+       when it is zoomed in) and the thinned one beyond figThin, where a pixel covers more than its corners were moved, with a little between going and coming back so he never flickers from one to the other. close: always
        the full one (the Locker's, held up in front of its own camera). */
     detail() {
-      const C = MO.R.camera, d = Math.hypot(this.x - C.position.x, this.y + 1 - C.position.y, this.z - C.position.z) * Math.tan(C.fov * PI / 360) * 1.57, far = !this.close && d > (MO.R.Q.figFine || 0) * (this.far ? 0.88 : 1);
-      if (far === !!this.far) return; this.far = far; for (const m of this.group.children) if (m.userData.fine) m.geometry = far ? m.userData.plain : m.userData.fine;
+      const C = MO.R.camera, d = Math.hypot(this.x - C.position.x, this.y + 1 - C.position.y, this.z - C.position.z) * Math.tan(C.fov * PI / 360) * 1.57, Q = MO.R.Q, was = this.far || 0, far = this.close ? 0 : d > Q.figThin * (was > 1 ? 0.88 : 1) ? 2 : d > (Q.figFine || 0) * (was ? 0.88 : 1) ? 1 : 0;
+      if (far === was) return; this.far = far; for (const m of this.group.children) if (m.userData.fine) m.geometry = far > 1 ? m.userData.thin : far ? m.userData.plain : m.userData.fine;
     }
     pose(dt, sp, d) {
       const b = this.b, g = this.group, PP = MO.player.pos; g.position.set(this.x, this.y, this.z);
