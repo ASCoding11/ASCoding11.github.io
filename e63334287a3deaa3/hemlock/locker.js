@@ -603,7 +603,7 @@
   });
   // the bows in view this frame: one instanced mesh a kind, made the first time (and again, with more or fewer sides, when
   // the graphics setting changes), and one for all those farther off, a bow in its kind's main colour
-  const bows = {}, FARBOW = 'far', FAR = { bow: () => lite() ? 12 : 26 }, TINT = { 1: 0xf29a3e, 2: 0xf7922a, 3: 0xffcfae, 4: 0xb482ff, 5: 0xf9a01e, 61: 0xe5533f, 62: 0x9a90ee };
+  const bows = {}, FARBOW = 'far', FAR = { bow: () => lite() ? 12 : 26 }, TINT = { 1: 0xf29a3e, 2: 0xf7922a, 3: 0xffae70, 4: 0xb482ff, 5: 0xf9a01e, 61: 0xe5533f, 62: 0x9a90ee };
   let bowMat = null;
   function bowMesh(no) {
     if (!bowMat) bowMat = new THREE.MeshLambertMaterial({ vertexColors: true });
