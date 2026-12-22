@@ -5,6 +5,7 @@
      python3 -m http.server 8765 &
      (cd ../game-server && AUTH_MODE=off ALLOW_INSECURE_AUTH=1 PORT=2567 node src/main.js) &
      node e63334287a3deaa3/ironveil/tests/versus.js
+     RELAY=none node e63334287a3deaa3/ironveil/tests/versus.js         without the relay: ./fakedb.js stands in for the database
      BASE=http://localhost:8000 RELAY=ws://localhost:3000 node ...     servers somewhere else
 
    Three headless browsers (Playwright; software rendering, so small windows) stand in for Firebase's sign-in with a
@@ -15,22 +16,24 @@
    other side and its thrower but not his own side; the rifle butt from behind kills; the menu does not stop the
    fight; the match ends for everyone when a side reaches the limit; and a second match starts clean.
    Frame rate cannot be judged here (there is no graphics card): a full room of eight was measured by hand for the pull request that added this. */
-const { chromium } = require(process.env.PLAYWRIGHT || '/opt/node-tools/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT || (require('fs').existsSync('/opt/node-tools/node_modules/playwright') ? '/opt/node-tools/node_modules/playwright' : 'playwright'));
 const BASE = process.env.BASE || 'http://localhost:8765', RELAY = process.env.RELAY || 'ws://localhost:2567', URL = BASE + '/e63334287a3deaa3/warzone/';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  FAIL ') + what); if (!ok) failed++; };
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const DB = RELAY === 'none' ? require('./fakedb.js')() : null;
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const pages = [];
   for (let i = 0; i < 3; i++) {
     const ctx = await browser.newContext({ viewport: { width: 240, height: 150 } }), page = await ctx.newPage(); page.errs = [];
     page.on('pageerror', (e) => page.errs.push(String(e.message || e)));
-    await page.addInitScript((uid) => { window.__uid = uid;
+    if (DB) await DB.attach(page);
+    await page.addInitScript(([uid, db]) => { window.__uid = uid;
       try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };
-      window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => ({}) }; }, 'u' + i + Math.random().toString(36).slice(2, 6));
-    await page.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "NetRelay.config({ url: '" + RELAY + "', getToken: () => window.__uid }); window.RELAY_ROOMS = () => true;" }));
+      window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (db ? (0, eval)(db) : {})) }; }, ['u' + i + Math.random().toString(36).slice(2, 6), DB ? DB.script : '']);
+    await page.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "NetRelay.config({ url: '" + RELAY + "', getToken: () => window.__uid }); window.RELAY_ROOMS = () => " + !DB + ";" }));
     await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     pages.push(page);
   }

@@ -105,11 +105,15 @@
 
   // ------------------------------------------------------------------ mission 3: the coast road
   function chasers() { return RP.Vehicles.list.filter(function (v) { return v.ai && !v.dead && !v.ai.out; }).length; }
-  function pursuit(m, dt, want, level) {
+  RP.missions.stranded = stranded;   // (jobs.js too)
+  function stranded(m, dt) {
     // on foot with nothing to drive: after 8 s a car stands on the road, near enough to run to, out of sight if it can be
     var P = RP.G.player; m.foot = P.vehicle || !P.alive ? 0 : (m.foot || 0) + dt;
     if (m.foot > 8) { m.foot = 5; if (!RP.Vehicles.list.some(function (v) { return !v.ty.water && !v.dead && !v.driver && !v.ai && Math.abs(v.pos.y - P.pos.y) < 9 && v.pos.distanceTo(P.pos) < 40; }) && spareCar(P)) RP.emit('sub', 'Radio: We have left you another car on the road. The marker shows where.', 4.5); }
     if (m.spare && (P.vehicle || m.spare.dead)) { m.spare = null; var st = m.def.steps[m.step]; RP.G.objPos = st.at ? new T.Vector3(st.at.x, st.at.y || 0, st.at.z) : null; }
+  }
+  function pursuit(m, dt, want, level) {
+    stranded(m, dt);
     // keep Halcyon on your tail: up to `want` cars, a new one every so often from behind; the alert stays up
     m.chT = (m.chT == null ? 4 : m.chT) - dt;
     if (m.chT <= 0 && chasers() < want && RP.G.player.vehicle) { RP.Vehicles.chaser(75 + Math.random() * 30); m.chT = 11 + Math.random() * 6; RP.AI.line && RP.emit('sub', 'Radio: ' + ['He is on the coast road, heading east!', 'Second car, close up on him!', 'Run him off the road!'][Math.floor(Math.random() * 3)], 3); }

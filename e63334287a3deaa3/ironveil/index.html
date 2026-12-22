@@ -493,10 +493,13 @@ else {
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
   // the Locker's files, once the game has started, for a player who may see it (captains.js can also say so later, or take it back)
   document.write('<script>(' + function () {
-    var C = window.BackRoomCaptains, MO = window.MO, wait = 0, ready = false, need = ['js/looks.js'].concat(['js/locker.js']);
-    if (!MO || window.IV_MP) return;      // (WWII Frontline: Warzone's Locker is not made yet)
-    function sync() { if (!ready) return; var ok = !!(window.IV_LOCKER || (C && C.may(false, 'locker', 'ironveil-locker')));
-      if (MO.locker) MO.locker.allow(ok); else if (ok && !wait) { wait = 1; (function next() { var f = need.shift(); if (!f) { if (MO.locker) sync(); return; } if (f === 'js/looks.js' && MO.looks) return next(); var s = document.createElement('script'); s.src = f; s.onload = next; s.onerror = function () { need.unshift(f); wait = 0; }; document.head.appendChild(s); })(); } }
+    var C = window.BackRoomCaptains, MO = window.MO, ready = false, got = {}, looks = ['js/looks.js'].concat(window.IV_MP ? ['js/looks-mp.js'] : []);
+    if (!MO) return;
+    function load(list, then) { var f = list[0]; if (!f) return then && then(); if (got[f] === 2) return load(list.slice(1), then); if (got[f]) return got[f].push(function () { load(list, then); });
+      var w = got[f] = [], s = document.createElement('script'); s.src = f; s.onload = function () { got[f] = 2; load(list.slice(1), then); w.forEach(function (g) { g(); }); }; s.onerror = function () { s.remove(); setTimeout(function () { got[f] = 0; }, 5000); }; document.head.appendChild(s); }
+    // Warzone: another player here wears something: only the files that draw it, no Locker (js/mp.js)
+    MO.needLooks = function () { if (ready && window.IV_MP) load(looks, function () { if (MO.mp.newLook && !MO.looksIn) { MO.looksIn = 1; MO.mp.newLook(); } }); };
+    function sync() { if (!ready) return; var ok = !!(window.IV_LOCKER || (C && C.may(false, 'locker', 'ironveil-locker'))); if (MO.locker) MO.locker.allow(ok); else if (ok) load(looks.concat(['js/locker.js']), function () { if (MO.locker) sync(); }); }
     MO.on('ready', function () { ready = true; sync(); }); if (C) C.onChange(sync);
   } + ')()<\/script>');
 }
