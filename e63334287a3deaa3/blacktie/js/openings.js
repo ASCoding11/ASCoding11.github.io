@@ -13,8 +13,10 @@
  *
  *   O.add(F, u, y, w, h, kind, o)   an opening on a wall face F (K.faceFrame), its foot at height y, w by h metres
  *       kind   window · french (down to the floor) · door · shop · loggia (a deep open arch with a rail) · grille (a window
- *              behind iron bars) · gate (planks) · blind (a shallow niche) · lead (a church window)
- *       o      rise: height of the arch at its top (0 square) · deep · shut: 0 none, 1 open, 2 closed, 3 half closed ·
+ *              behind iron bars) · gate (planks) · blind (a shallow niche) · lead (a church window; stone tracery in a wide
+ *              one) · open (a deep dark arch: belfries, passages)
+ *       o      rise: height of the arch at its top (0 square; over half the width it is pointed) · round: a round window, w
+ *              across (h is not used) · deep · shut: 0 none, 1 open, 2 closed, 3 half closed ·
  *              edge: 0 none, 1 a plaster band, 2 the band and a cornice, 3 stone · sill (true) · col: shutters, or the
  *              wood of a door or shop · wall: the wall's colour · leaf: width of a shutter
  *   O.finish()      a mesh a chunk (B.finish calls it), an instance an opening
@@ -23,8 +25,8 @@
 (function () {
   'use strict';
   var T = THREE, O = RP.Open = {};
-  var KIND = O.KIND = { window: 0, french: 1, door: 2, shop: 3, loggia: 4, grille: 5, gate: 6, blind: 7, lead: 8 };
-  var DEEP = [0.2, 0.2, 0.3, 0.24, 1.5, 0.2, 0.22, 0.07, 0.4];
+  var KIND = O.KIND = { window: 0, french: 1, door: 2, shop: 3, loggia: 4, grille: 5, gate: 6, blind: 7, lead: 8, open: 9 };
+  var DEEP = [0.2, 0.2, 0.3, 0.24, 1.5, 0.2, 0.22, 0.07, 0.4, 1.7];
   O.U = { uSunW: { value: null }, uLit: { value: 0 }, uTrim: { value: 0 } };   // uLit: how many rooms are lit, 0 by day to 1 at dusk (R.ATMOS)
   O.TRIM = { low: 0, medium: 42, high: 65 };
   var Q = {}, at = null, WHITE = new T.Color(1, 1, 1), MOVE = 5, CAP = 3000;
@@ -37,8 +39,8 @@
     var p = RP.Kit.fp(F, u, y, 0), k = Math.floor(p.x / RP.B.CH) + '|' + Math.floor(p.z / RP.B.CH), l = Q[k] || (Q[k] = { f: [], b: [] });
     var c = o.col || WHITE, wl = o.wall || WHITE, kd = KIND[kind], shut = o.shut || 0;
     var nx = F.nx * F.c + F.nz * F.s, nz = -F.nx * F.s + F.nz * F.c;
-    l.f.push(p.x, p.y, p.z, Math.atan2(nx, nz), w, h, o.deep || DEEP[kd], o.rise || 0);
-    l.b.push(kd, shut, (o.edge || 0) + (o.sill === false ? 8 : 0), Math.round((o.leaf || w / 2) * 100), enc(c.r), enc(c.g), enc(c.b), 0, enc(wl.r), enc(wl.g), enc(wl.b), 0);
+    l.f.push(p.x, p.y, p.z, Math.atan2(nx, nz), w, o.round ? w : h, o.deep || DEEP[kd], o.round ? -1 : o.rise || 0);
+    l.b.push(kd, shut, (o.edge || 0) + (o.sill === false || o.round || kd === 9 ? 8 : 0), Math.round((o.leaf || w / 2) * 100), enc(c.r), enc(c.g), enc(c.b), 0, enc(wl.r), enc(wl.g), enc(wl.b), 0);
   };
   // the meshes of a list: { open, trim }, and the arrays they read
   O.mesh = function (l) {
@@ -99,7 +101,7 @@
   var VBODY = [
     'float oSd = oK.y > 0.5 && oK.y < 1.5 ? oK.w * 0.01 + 0.16 : 0.0, oEg = mod(oK.z, 8.0);',
     'vec2 oM = vec2(max(oSd, oEg > 0.5 ? 0.34 : 0.1), oEg > 1.5 && oEg < 2.5 ? 0.42 : oEg > 0.5 ? 0.24 : 0.06);',
-    'vQ = vec2((position.x - 0.5) * (oS.x + 2.0 * oM.x), mix(oK.z > 7.5 ? -0.02 : -0.5, oS.y + oM.y, position.y));',
+    'vQ = vec2((position.x - 0.5) * (oS.x + 2.0 * oM.x), mix(oS.w < 0.0 ? -oM.y : oK.z > 7.5 ? -0.02 : -0.5, oS.y + oM.y, position.y));',
     'vec3 transformed = oP.xyz + oTx * vQ.x + vec3(0.0, vQ.y, 0.0) + oNz * 0.012;',
     'vS = oS; vK = oK; vSc = oC.rgb * oC.rgb; vWc = oW.rgb * oW.rgb; vF = vec4(oNz.x, oNz.z, oSeed(), step(distance(cameraPosition, oP.xyz), uTrim));',
     'vec3 oR = transformed - cameraPosition; vRay = vec3(dot(oR, oTx), oR.y, dot(oR, oNz));'
@@ -125,7 +127,7 @@
       'flat varying vec4 vS; flat varying vec4 vK; flat varying vec3 vSc; flat varying vec3 vWc; flat varying vec4 vF; varying vec2 vQ; varying vec3 vRay;',
       'uniform vec3 uSunW; uniform float uLit;', RP.Sky.GLSL, RP.Scans.glsl(),
       'struct OS { vec3 c; vec3 n; vec3 e; float r; float s; float o; float a; };',   // colour, normal, own light, roughness, share of the sun, share of the sky, cover
-      'vec3 oRd, oSd; vec2 oPx, oCc; float oHw, oH, oHs, oRr, oKd, oShade = 1.0, oSun = 1.0, oSky = 1.0, oRough = 0.8; vec3 oSunL, oNm = vec3(0.0, 0.0, 1.0), oEm = vec3(0.0);',
+      'vec3 oRd, oSd; vec2 oPx, oCc; float oHw, oH, oHs, oRr, oPt = 0.0, oKd, oShade = 1.0, oSun = 1.0, oSky = 1.0, oRough = 0.8; vec3 oSunL, oNm = vec3(0.0, 0.0, 1.0), oEm = vec3(0.0);',
       'float oh(float n) { return fract(sin(n * 91.345 + vF.z * 437.585) * 47453.5453); }',
       'float oh2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7)) + vF.z * 91.7) * 43758.5453); }',
       'float cv(float d, float px) { return clamp(0.5 + d / max(px, 1e-4), 0.0, 1.0); }',   // how much of a pixel an edge covers: d metres inside it
@@ -133,13 +135,16 @@
       'float pl(float f, float w, float px) { px = min(px, 1.0); return ln(f, w, px) + ln(1.0 - f, w, px); }',   // and for a line on every whole number: f 0..1 between two of them
       'vec3 oWorld(vec3 t) { return vec3(vF.y * t.x + vF.x * t.z, t.y, -vF.x * t.x + vF.y * t.z); }',
       // distance to the outline, negative inside
-      'float oOut(vec2 q) { float d = max(abs(q.x) - oHw, max(-q.y, q.y - oH)); return oRr > 0.0 && q.y > oHs ? max(d, length(q - oCc) - oRr) : d; }',
+      'float oOut(vec2 q) { float d = max(abs(q.x) - oHw, max(-q.y, q.y - oH)); return oRr > 0.0 && q.y > oHs ? max(d, length(vec2(abs(q.x) + oPt, q.y - oCc.y)) - oRr) : d; }',
       // where the view, entering at p, meets a recess D deep: how deep, the place q, and the side's normal (0: its back)
       'float oHit(vec2 p, vec3 d, float D, out vec2 q, out vec2 n) {',
       '  q = p + d.xy * (D / max(-d.z, 0.02)); n = vec2(0.0); if (oOut(q) < 0.0) return D;',
       '  float sx = abs(d.x) < 1e-4 ? 1e5 : ((d.x > 0.0 ? oHw : -oHw) - p.x) / d.x, sy = abs(d.y) < 1e-4 ? 1e5 : ((d.y > 0.0 ? oH : 0.0) - p.y) / d.y, t = max(0.0, min(sx, sy));',
       '  n = sx < sy ? vec2(-sign(d.x), 0.0) : vec2(0.0, -sign(d.y));',
-      '  if (oRr > 0.0 && p.y + d.y * t > oHs) { vec2 o = p - oCc; float a = dot(d.xy, d.xy), b = dot(o, d.xy), c = dot(o, o) - oRr * oRr; t = max(0.0, (-b + sqrt(max(b * b - a * c, 0.0))) / max(a, 1e-6)); n = -normalize(o + d.xy * t); }',
+      '  if (oRr > 0.0 && p.y + d.y * t > oHs) {',   // the arch: a circle, or the two a pointed one is made of
+      '    float a = max(dot(d.xy, d.xy), 1e-6), t1 = 1e5; for (float k = -1.0; k < 2.0; k += 2.0) { vec2 o = p - vec2(k * oPt, oCc.y); float b = dot(o, d.xy), e = max(0.0, (-b + sqrt(max(b * b - a * (dot(o, o) - oRr * oRr), 0.0))) / a); if (e < t1) { t1 = e; n = -normalize(o + d.xy * e); } if (oPt == 0.0) break; }',
+      '    t = t1;',
+      '  }',
       '  q = p + d.xy * t; return clamp(-d.z * t, 0.0, D);',
       '}',
       // how much sun reaches a place z deep behind the wall's face: whatever comes through the opening, and past the cornice
@@ -228,8 +233,8 @@
       'OS oInner(vec2 p) {',
       '  OS s = OS(vWc, vec3(0.0, 0.0, 1.0), vec3(0.0), 0.88, 1.0, 1.0, 1.0); float D = vS.z; vec2 q, n; float z = oHit(p, oRd, D, q, n); s.s = oSunIn(q, z);',
       '  if (dot(n, n) > 0.0) {',   // the sides of the recess
-      '    s.n = vec3(n, 0.0); s.c = n.y > 0.5 ? (oKd == 4.0 ? vec3(0.34, 0.27, 0.20) : vec3(0.56, 0.53, 0.47)) : mix(vWc, vec3(0.72, 0.70, 0.64), oKd == 4.0 ? 0.15 : 0.5);',
-      '    s.o = mix(0.82, oKd == 4.0 ? 0.30 : 0.5, z / D) * (n.y < -0.5 ? 0.75 : 1.0); s.c *= 1.0 - 0.45 * exp((z - D) / 0.018) * step(oKd, 3.5);',
+      '    s.n = vec3(n, 0.0); s.c = n.y > 0.5 ? (oKd == 4.0 ? vec3(0.34, 0.27, 0.20) : vec3(0.56, 0.53, 0.47)) : mix(vWc, vec3(0.72, 0.70, 0.64), oKd == 4.0 || oKd > 7.5 ? 0.12 : 0.5);',
+      '    s.o = oKd == 9.0 ? 0.62 * exp(-z * 3.2) : mix(0.82, oKd == 4.0 ? 0.30 : 0.5, z / D) * (n.y < -0.5 ? 0.75 : 1.0); s.c *= 1.0 - 0.45 * exp((z - D) / 0.018) * step(oKd, 3.5);',
       '    return s;',
       '  }',
       '  float ax = abs(q.x), od = -oOut(q); vec3 wc = oh(12.0) < 0.62 ? vec3(0.72, 0.70, 0.63) : oh(12.0) < 0.82 ? vec3(0.20, 0.105, 0.052) : vSc;',
@@ -259,9 +264,16 @@
       '    float pk = fract(q.x / 0.145), id = floor(q.x / 0.145); s.c = oGrain(q + vec2(0.0, oh2(vec2(id, 1.0)) * 5.0), vSc) * (0.82 + 0.36 * oh2(vec2(id, 2.0))) * (1.0 - 0.7 * ln(min(pk, 1.0 - pk), 0.045, oPx.x / 0.145)) * (1.0 - 0.75 * ln(ax, 0.006, oPx.x)); s.r = 0.75;',
       '    float st = min(0.035 - min(abs(q.y - oH * 0.2), abs(q.y - oH * 0.78)), ax - oHw * 0.3), sc = cv(st, oPx.y); s.c = mix(s.c, vec3(0.045, 0.04, 0.036), sc); s.r = mix(s.r, 0.5, sc);',
       '  } else if (oKd == 7.0) { s.c = vWc * 0.93; s.o = 0.72; s.r = 0.9; }',
-      '  else {',   // leaded glass: small diamond panes, a stone mullion when it is wide
-      '    vec2 l = vec2(q.x + q.y * 0.62, q.x - q.y * 0.62) / 0.17, f = abs(fract(l) - 0.5); float ld = (0.5 - max(f.x, f.y)) * 0.17, g = cv(min(od - 0.05, ld - 0.006), oPx.x), a = oh2(floor(l)); vec3 r = oWorld(reflect(oRd, normalize(vec3((a - 0.5) * 0.12, (oh2(floor(l) + 9.0) - 0.5) * 0.12, 1.0))));',
+      '  else if (oKd == 9.0) { s.c = vWc * 0.4; s.o = 0.05; s.r = 1.0; }',
+      '  else {',   // leaded glass in small diamond panes; stone tracery in it when it is wide (two lights under a circle) or round (a rose)
+      '    float st = 1.0, hw = oHw;',   // metres into the glass from the nearest stone
+      '    if (vS.w < 0.0) { vec2 o = q - oCc; float r = length(o), sg = hw > 0.8 ? 0.62832 : 0.7854, a = abs(fract(atan(o.y, o.x) / sg) - 0.5) * sg, c = hw * 0.68;',
+      '      st = r < hw * 0.28 ? hw * 0.21 - r : min((0.5 * sg - a) * r - 0.035, r - hw * 0.35); if (r > c) st = min(st, c * sin(0.5 * sg) - 0.035 - length(vec2(r * cos(a) - c, r * sin(a)))); }',
+      '    else if (hw > 0.52) { float m = hw * 0.5, pt = step(1e-4, oPt), ty = oHs - 0.1 * hw * pt, c = m * 0.6 * pt; vec2 e = vec2(abs(ax - m), q.y - ty);',
+      '      st = q.y < ty ? ax - 0.055 : m - 0.05 + c - length(vec2(e.x + c, e.y)); st = max(st, hw * 0.29 - length(q - vec2(0.0, oHs + mix(hw * 0.667, (oH - oHs) * 0.55, pt)))); }',
+      '    vec2 l = vec2(q.x + q.y * 0.62, q.x - q.y * 0.62) / 0.17, f = abs(fract(l) - 0.5); float ld = (0.5 - max(f.x, f.y)) * 0.17, g = cv(min(min(od - 0.05, st), ld - 0.006), oPx.x), a = oh2(floor(l)), ms = cv(-max(min(od - 0.05, st), -1.0), oPx.x); vec3 r = oWorld(reflect(oRd, normalize(vec3((a - 0.5) * 0.12, (oh2(floor(l) + 9.0) - 0.5) * 0.12, 1.0))));',
       '    s.c = vec3(0.035); s.r = 0.6; float f0 = 0.08 + 0.92 * pow(1.0 - clamp(-oRd.z, 0.0, 1.0), 5.0); s.e = g * (skyAt(r, 2.0) * f0 + vec3(0.020, 0.024, 0.030) * (0.6 + a) + vec3(0.9, 0.5, 0.2) * 0.25 * uLit * (0.5 + a)); s.o *= 0.5;',
+      '    s.c = mix(s.c, vWc * 1.04, ms); s.r = mix(s.r, 0.85, ms); s.o = mix(s.o, 0.85, ms); s.n = normalize(s.n + vec3(0.0, 0.25, 0.0) * ms * smoothstep(-0.03, 0.0, st));',
       '  }',
       '  return s;',
       '}',
@@ -277,9 +289,9 @@
       'OS oOuter(vec2 p, float d) {',
       '  OS s = OS(vec3(0.0), vec3(0.0, 0.0, 1.0), vec3(0.0), 1.0, 0.0, 0.0, 0.0); float eg = mod(vK.z, 8.0), sill = step(vK.z, 7.5) * (oKd == 0.0 || oKd == 5.0 || oKd == 8.0 ? 1.0 : 0.0), ax = abs(p.x); vec2 sh = vec2(0.0); bool flat_ = vF.w < 0.5; vec3 tr = eg > 2.5 ? vec3(0.55, 0.50, 0.42) : mix(vec3(0.74, 0.72, 0.66), vWc, 0.18);',
       '  if (eg > 0.5) {',   // the surround
-      '    float bw = eg > 2.5 ? 0.17 : 0.13, k = cv(min(bw - d, p.y + (sill > 0.5 ? 0.0 : 0.6)), oPx.x); sh.x = max(sh.x, 0.30 * exp(-max(0.0, d - bw) / 0.03) * step(0.0, p.y));',
+      '    float bw = eg > 2.5 ? 0.17 : 0.13, k = cv(min(bw - d, p.y + (sill > 0.5 ? 0.0 : 0.6)), oPx.x); sh.x = max(sh.x, 0.30 * exp(-max(0.0, d - bw) / 0.03) * step(min(oHs, 0.0), p.y));',
       '    if (oSd.z > 0.04) { vec2 r = p + oSd.xy * (0.03 / oSd.z); sh.y = max(sh.y, cv(min(bw - oOut(r), r.y), 0.01 + oPx.x)); }',
-      '    vec2 gd = p.y > oHs && oRr > 0.0 ? normalize(p - oCc) : ax > oHw ? vec2(sign(p.x), 0.0) : vec2(0.0, 1.0); float bv = smoothstep(bw - 0.016, bw, d) - smoothstep(0.014, 0.0, d), jt = eg > 2.5 ? ln(abs(fract((p.y > oHs && oRr > 0.0 ? atan(p.x, p.y - oCc.y) * oRr : ax > oHw ? p.y : p.x) / 0.42) - 0.5) * 0.42, 0.004, oPx.x) : 0.0;',
+      '    vec2 gd = p.y > oHs && oRr > 0.0 ? normalize(vec2(p.x + sign(p.x) * oPt, p.y - oCc.y)) : ax > oHw ? vec2(sign(p.x), 0.0) : vec2(0.0, 1.0); float bv = smoothstep(bw - 0.016, bw, d) - smoothstep(0.014, 0.0, d), jt = eg > 2.5 ? ln(abs(fract((p.y > oHs && oRr > 0.0 ? atan(p.x, p.y - oCc.y) * oRr : ax > oHw ? p.y : p.x) / 0.42) - 0.5) * 0.42, 0.004, oPx.x) : 0.0;',
       '    oOver(s, tr * (0.94 + 0.12 * oh2(vec2(floor(p.y / 0.42), 2.0)) * step(2.5, eg)) * (1.0 - 0.45 * jt), normalize(vec3(gd * bv * 0.9, 1.0)), 0.8, 0.95, k);',
       '  }',
       '  if (eg > 1.5 && eg < 2.5) {',   // its cornice: two mouldings, the upper one further out
@@ -311,7 +323,8 @@
   ].join('\n');
   var MAIN = [
     'oSunL = directionalLights[0].color * 0.3183; oRd = normalize(vRay); oSd = vec3(dot(uSunW, vec3(vF.y, 0.0, -vF.x)), uSunW.y, dot(uSunW, vec3(vF.x, 0.0, vF.y))); oPx = abs(dFdx(vQ)) + abs(dFdy(vQ));',
-    'oHw = vS.x * 0.5; oH = vS.y; oKd = vK.x; oRr = vS.w > 0.0 ? (oHw * oHw + vS.w * vS.w) / (2.0 * vS.w) : 0.0; oHs = oH - vS.w; oCc = vec2(0.0, oH - oRr);',
+    'oHw = vS.x * 0.5; oH = vS.y; oKd = vK.x; oRr = vS.w > 0.0 ? (oHw * oHw + vS.w * vS.w) / (2.0 * vS.w) : vS.w < 0.0 ? oHw : 0.0; oHs = vS.w < 0.0 ? -1.0 : oH - vS.w; oCc = vec2(0.0, oH - oRr);',
+    'if (vS.w > oHw) { oPt = (vS.w * vS.w - oHw * oHw) / (2.0 * oHw); oRr = oHw + oPt; oCc.y = oHs; }',
     '#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0', 'if (receiveShadow) oShade = sunShade();', '#endif',
     'float oD = oOut(vQ), oE = max(oPx.x, oPx.y) * 0.5; OS oA;',
     'if (oD > oE) oA = oOuter(vQ, oD);',
@@ -359,7 +372,7 @@
         .replace('#include <normal_fragment_maps>', 'normal = normalize(mat3(viewMatrix) * oWorld(oNm));')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += oEm;').replace('#include <lights_fragment_end>', LIT);
     };
-    m.customProgramCacheKey = function () { return 'open3' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'open4' + (low ? 'L' : ''); };
     if (!O.U.uTrim.value) return;
     // (the leaf's and the outline's functions are cut out of the same code)
     var need = ['struct OS', 'float oh(float', 'float oh2(', 'float cv(', 'float ln(', 'float pl(', 'float oOut('].map(function (k) { var i = code.indexOf(k); return code.slice(i, code.indexOf('\n', i)); }).join('\n');
@@ -367,9 +380,9 @@
     t.onBeforeCompile = function (sh) {
       share(sh);
       sh.vertexShader = VERT + '\nattribute float aPiece; varying vec4 vT; flat varying vec3 vTs;\n' + sh.vertexShader.replace('#include <beginnormal_vertex>', frame + '\n' + TBODY).replace('#include <begin_vertex>', '');
-      sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'flat varying vec4 vS; flat varying vec4 vK; flat varying vec3 vSc; flat varying vec3 vWc; flat varying vec4 vF; varying vec4 vT; flat varying vec3 vTs; vec2 oPx, oCc; float oHw, oH, oHs, oRr, oSky = 1.0, oRough = 0.8;\n' + need + '\n' + LEAF + '\nvoid main() {')
+      sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'flat varying vec4 vS; flat varying vec4 vK; flat varying vec3 vSc; flat varying vec3 vWc; flat varying vec4 vF; varying vec4 vT; flat varying vec3 vTs; vec2 oPx, oCc; float oHw, oH, oHs, oRr, oPt = 0.0, oSky = 1.0, oRough = 0.8;\n' + need + '\n' + LEAF + '\nvoid main() {')
         .replace('#include <map_fragment>', TMAIN).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = oRough;').replace('#include <normal_fragment_maps>', 'normal = tN;').replace('#include <lights_fragment_end>', LIT);
     };
-    t.customProgramCacheKey = function () { return 'openTrim3'; };
+    t.customProgramCacheKey = function () { return 'openTrim4'; };
   }
 })();

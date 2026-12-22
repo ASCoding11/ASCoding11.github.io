@@ -123,6 +123,10 @@
           if (s.d < lim) { var y = sg.a[2] + (sg.b[2] - sg.a[2]) * s.t - 0.05; if (y < best) best = y; }
         }
       }
+      for (i = 0; i < L.floors.length; i++) {
+        var f = L.floors[i], dx = x - f.x, dz = z - f.z; if (Math.abs(dx * f.c - dz * f.s) > f.hx + margin || Math.abs(dx * f.s + dz * f.c) > f.hz + margin) continue;
+        best = Math.min(best, floorY(f, dx * f.s + dz * f.c, margin) - 0.12);
+      }
       for (i = 0; i < P.length; i++) {
         var p = P[i]; if (p.cut) continue;
         var d = p.r ? Math.hypot(x - p.cx, z - p.cz) - p.r : Math.hypot(Math.max(p.x0 - x, 0, x - p.x1), Math.max(p.z0 - z, 0, z - p.z1));
@@ -134,8 +138,32 @@
     var h = new Float32Array(nx * nz);
     for (var j = 0; j < nz; j++) for (var i = 0; i < nx; i++) h[j * nx + i] = L.heightAt(Bd.x0 + i * cell, Bd.z0 + j * cell);
     L.hf = { x0: Bd.x0, z0: Bd.z0, cell: cell, nx: nx, nz: nz, h: h };
+    L.floors = [];
     K.land = L;
     return L;
+  };
+
+  // The ground is a grid of points 2 m apart, and a road's levelling reaches 6 m past its kerb, so earth used to come up
+  // through paved squares, promenades and steps (the second town's whole church square lay buried). Once the floors
+  // stand, every ground point under one, or next to one, is lowered to just beneath it. more: areas to lower that have no
+  // floor of their own, as boxes {x, z, hx, hz, c, s, y1}
+  function floorY(b, lz, back) {   // a floor's height; under a stair, its height `back` metres further down, so no pit opens at its foot
+    if (!b.ramp) return b.y1;
+    return M.lerp(b.ramp[0], b.ramp[1], M.clamp((lz - (b.ramp[1] > b.ramp[0] ? back : -back) + b.hz) / (2 * b.hz), 0, 1));
+  }
+  K.onFloor = function (x, z, pad) {
+    return K.land.floors.some(function (f) { var dx = x - f.x, dz = z - f.z; return Math.abs(dx * f.c - dz * f.s) < f.hx + pad && Math.abs(dx * f.s + dz * f.c) < f.hz + pad; });
+  };
+  K.sinkLand = function (L, more) {
+    var hf = L.hf, n = hf.cell;
+    L.floors = W.boxes.filter(function (b) { return b.kind !== 'dock' && (b.kind === 'floor' || b.kind === 'mole' || b.deck || b.ramp); }).concat(more || []);
+    L.floors.forEach(function (b) {
+      var m = n * (Math.abs(b.c) + Math.abs(b.s)), r = Math.hypot(b.hx, b.hz) + 2 * m, i, j;
+      for (j = Math.max(0, Math.ceil((b.z - r - hf.z0) / n)); j < hf.nz && hf.z0 + j * n < b.z + r; j++) for (i = Math.max(0, Math.ceil((b.x - r - hf.x0) / n)); i < hf.nx && hf.x0 + i * n < b.x + r; i++) {
+        var dx = hf.x0 + i * n - b.x, dz = hf.z0 + j * n - b.z, lz = dx * b.s + dz * b.c, k = j * hf.nx + i;
+        if (Math.abs(dx * b.c - dz * b.s) < b.hx + m && Math.abs(lz) < b.hz + m) hf.h[k] = Math.min(hf.h[k], floorY(b, lz, n) - 0.12);
+      }
+    });
   };
 
   // occupancy grid so houses don't overlap roads, squares or each other (2 m cells)
@@ -335,8 +363,9 @@
   };
   // How many numbers of the shared stream each kind uses up (see the top of this section)
   var TREE_DRAWS = { pine: 61, cypress: 10, palm: 9, scrub: 6, lemon: 19, olive: 17, agave: 4 };
-  K.tree = function (kind, x, z, y) {
-    var seed = Math.floor(Math.random() * 4294967296); K.skip(TREE_DRAWS[kind] - 1);
+  // wild: nobody chose this spot, so nothing grows there if somebody has paved it
+  K.tree = function (kind, x, z, y, wild) {
+    var seed = Math.floor(Math.random() * 4294967296); K.skip(TREE_DRAWS[kind] - 1); if (wild && K.onFloor(x, z, 0.7)) return;
     tree(kind, x, z, y == null ? W.terrainH(x, z) : y, M.rng(seed));
   };
   // how far a plant's foot is sunk where the ground slopes: half of what falls away under its radius

@@ -156,6 +156,7 @@
     var p = fp(F, u, y, (o || 0) + dep / 2), q = { col: colr, ao: 0, cls: cls || 'detail' }; for (var k in more) q[k] = more[k];
     B.box(mat, p.x, y, p.z, w, h, dep, F.fyaw, q);
   }
+  K.fbox = fbox;
 
   function part(H, P) {
     var o = H.o, S = H.S, F = frames(H, P), len = [P.w, P.w, P.d, P.d], L = [], f, open = P.roof === 'flat' || P.roof === 'terrace';

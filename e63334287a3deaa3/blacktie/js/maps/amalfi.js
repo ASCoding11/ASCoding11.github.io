@@ -222,6 +222,7 @@
     buildTerraces();
     buildCove();
     buildBowlTown();
+    K.sinkLand(LAND, [{ x: 1404, z: -12.5, hx: 28, hz: 3.5, c: 1, s: 0, y1: 3.4 }]);   // (floors stand clear of the earth; before the plants, which grow on it)
     buildNature();
     K.raiseHouses();   // (every building stands, so each house knows which of its walls show)
 
@@ -277,21 +278,7 @@
     // bands of dark basalt divide the pale slabs into panels
     for (i = 0; i < 4; i++) B.box('basalt', -3.5, 4.86, -34 + i * 9.4, 31, 0.15, 0.4, 0, { col: C('#f2eee6'), ao: 0, uvs: 2.4, cls: 'shell', noSides: true });
     for (i = 0; i < 3; i++) B.box('basalt', -14 + i * 10.5, 4.862, -20, 0.4, 0.15, 36, 0, { col: C('#f2eee6'), ao: 0, uvs: 2.4, cls: 'shell', noSides: true });
-    // Fountain of Sant'Andrea: an octagonal basin on a step, a tiered stem, a figure on top (low cover)
-    var fx = -3, fz = -22, st = C('#e8e2d6');
-    B.geo('stone', new T.CylinderGeometry(3.0, 3.1, 0.16, 8), fx, y + 0.08, fz, 0.39, 1, 1, 1, C('#d9d2c4'), { uvs: 1.5, cls: 'shell' });
-    B.geo('stone', new T.CylinderGeometry(2.3, 2.4, 0.9, 8), fx, y + 0.45, fz, 0.39, 1, 1, 1, st, { uvs: 1.5, cls: 'shell' });
-    B.geo('stone', new T.CylinderGeometry(2.42, 2.42, 0.1, 8), fx, y + 0.9, fz, 0.39, 1, 1, 1, C('#f1ece2'), { uvs: 1.5, cls: 'detail' });
-    B.geo('water', new T.CylinderGeometry(2.08, 2.08, 0.04, 16), fx, y + 0.8, fz, 0, 1, 1, 1, C('#ffffff'), { cls: 'flat' });
-    B.geo('stone', new T.CylinderGeometry(0.55, 0.75, 1.5, 8), fx, y + 1.5, fz, 0, 1, 1, 1, C('#ddd6c8'), { cls: 'shell' });
-    B.geo('stone', new T.CylinderGeometry(1.15, 0.5, 0.3, 10), fx, y + 2.4, fz, 0, 1, 1, 1, st, { cls: 'detail' });
-    B.geo('water', new T.CylinderGeometry(1.02, 1.02, 0.03, 10), fx, y + 2.545, fz, 0, 1, 1, 1, C('#ffffff'), { cls: 'flat' });
-    B.geo('stone', new T.CylinderGeometry(0.28, 0.42, 1.0, 8), fx, y + 3.05, fz, 0, 1, 1, 1, C('#ddd6c8'), { cls: 'detail' });
-    B.geo('stone', B.geos.sphere, fx, y + 3.95, fz, 0, 0.6, 0.95, 0.5, C('#e7e1d4'), { cls: 'detail' });
-    B.geo('stone', B.geos.sphere, fx, y + 4.55, fz, 0, 0.34, 0.38, 0.34, C('#e7e1d4'), { cls: 'detail' });
-    for (i = 0; i < 4; i++) { var fa = i * Math.PI / 2 + 0.39; B.geo('stone', B.geos.sphere, fx + Math.cos(fa) * 1.5, y + 1.05, fz + Math.sin(fa) * 1.5, 0, 0.4, 0.4, 0.4, st, { cls: 'detail' }); }
-    W.addBox({ x: fx, z: fz, y0: y, y1: y + 0.9, hx: 2.2, hz: 2.2, yaw: 0.39, mat: 'stone', cover: true, kind: 'fountain' });
-    W.addBox({ x: fx, z: fz, y0: y, y1: y + 3.4, hx: 0.6, hz: 0.6, mat: 'stone', cover: true, kind: 'pillar' });
+    K.fountain(-3, -22, y); K.skip(32);   // (the random numbers its first version drew: without them every house would move)
     // café tables and umbrellas along the west side, planters, lamps
     for (i = 0; i < 5; i++) {
       var tz = -33 + i * 6;
@@ -369,7 +356,7 @@
     for (i = 0; i < n; i++) {
       var yy = yP + (yT - yP) * (i + 1) / n, xx = sx0 + run * (i + 0.5);
       // pale worn treads over darker risers, so the flight reads as steps from across the square
-      B.box('stone', xx, yP - 0.5, (z0 + z1) / 2, run + 0.01, yy - yP + 0.5, z1 - z0, 0, { col: C('#b3aa9a'), topCol: C(i % 2 ? '#efe9dd' : '#e6dfd1'), topMat: 'paving', topUvs: 3, ao: 0.3, uvs: 1.5, cls: 'shell' });
+      B.box('marble', xx, yP - 0.5, (z0 + z1) / 2, run + 0.01, yy - yP + 0.5, z1 - z0, 0, { col: C('#e4dccd'), topCol: C(i % 2 ? '#efe9dd' : '#e6dfd1'), topMat: 'paving', topUvs: 3, ao: 0.12, uvs: 1.5, cls: 'shell' });
     }
     // side walls of the stair (cover going up), capped
     [z0 - 0.4, z1 + 0.4].forEach(function (z) {
@@ -382,59 +369,8 @@
     // terrace in front of the church
     B.box('paving', (sx1 + 66) / 2, yT - 0.15, -26, 66 - sx1, 0.15, 40, 0, { col: C('#ddd6c9'), uvs: 3, collide: 'stone', kind: 'floor', cls: 'shell' });   // (from the top of the stair: it began half a metre over the ramp, a 0.47 m lip nobody could walk up)
     K.occMark(40, -26, 54, 44, 0, 0);
-    // porch: five arches on striped piers
-    var fx = 29, fz0 = -31, fz1 = -9, bay = (fz1 - fz0) / 5;
-    for (i = 0; i <= 5; i++) {
-      var pz = fz0 + bay * i;
-      B.box('stone', fx, yT, pz, 0.9, 4.4, 0.9, 0, { col: C('#efebe3'), collide: 'stone', cover: true, kind: 'pillar', cls: 'shell', uvs: 1.5 });
-      W.boxes[W.boxes.length - 1].y1 = yT + 6.2;
-      for (b = 0; b < 4; b++) B.box('stone', fx, yT + 0.35 + b * 1.05, pz, 0.95, 0.5, 0.95, 0, { col: C('#3a3836'), ao: 0, noTop: true, cls: 'detail', uvs: 1.5 });
-      B.box('stone', fx, yT + 4.4, pz, 1.15, 0.25, 1.15, 0, { col: C('#f3efe6'), ao: 0, cls: 'detail', uvs: 1.5 });
-      if (i < 5) {
-        B.geo('stone', K.archGeo(bay, 1.75, 1.6, true), fx - 0.44, yT + 4.65, pz + bay / 2, -Math.PI / 2, 1, 1, 1, C('#efebe3'), { cls: 'shell', uvs: 1.5 });
-        B.geo('stone', K.archRing(bay - 0.5, 1.5, 0.3, true), fx - 0.47, yT + 4.65, pz + bay / 2, -Math.PI / 2, 1, 1, 1, C('#56524c'), { cls: 'detail', uvs: 1.5 });
-      }
-    }
-    // porch roof, its back wall with the bronze doors, and the striped front above it
-    B.box('stone', fx + 2, yT + 6.4, (fz0 + fz1) / 2, 5, 0.8, fz1 - fz0 + 1, 0, { col: C('#efebe3'), cls: 'shell', uvs: 1.5, bottom: true });
-    var wf = K.faceFrame(fx + 3, (fz0 + fz1) / 2, 1, 0, 0, 0, -1, 0); wf.fyaw = -Math.PI / 2;   // (on the nave's west face: they were drawn 1.4 m inside it, so the porch had no doors)
-    [-bay, 0, bay].forEach(function (u, k) { K.fq('dark', wf, u - 1.3, u + 1.3, yT, yT + 4.0, C('#ffffff'), 0.03); K.fq('door', wf, u - 1.2, u + 1.2, yT, yT + 3.9, C(k === 1 ? '#6a7a58' : '#5b3b26'), 0.05, [0, 0, 1, 0, 1, 1, 0, 1]); });
-    W.addZone({ x0: fx - 0.5, z0: fz0, x1: fx + 4.5, z1: fz1, y0: yT - 1, y1: yT + 6, indoor: true, name: 'cathedral porch' });
-    var frontY = yT + 7.2, frontH = 13, fw = fz1 - fz0 + 1, zc = (fz0 + fz1) / 2;
-    var ff = K.faceFrame(fx + 1.6, zc, 1, 0, -0.3, 0, -1, 0);
-    K.fq('duomo', ff, -fw / 2, fw / 2, frontY, frontY + frontH, C('#ffffff'), 0, [0, 0, 1, 0, 1, 0.64, 0, 0.64], 'shell');
-    K.fq('duomo', ff, -fw / 2, fw / 2, frontY, frontY + frontH, C('#ffffff'), 0, [0, 0, 1, 0, 1, 0.64, 0, 0.64], 'far');
-    B.tri(B.bucket('duomo', fx, zc, 'shell'), V3(fx + 1.3, frontY + frontH, zc - fw / 2), V3(fx + 1.3, frontY + frontH, zc + fw / 2), V3(fx + 1.3, frontY + frontH + 6, zc), [0, 0.64, 1, 0.64, 0.5, 0.985], C('#ffffff'));
-    B.box('stone', fx + 1.9, frontY, zc, 0.6, frontH, fw, 0, { col: C('#e9e3d6'), ao: 0, cls: 'shell', uvs: 1.5, noTop: true });
-    // the nave (solid, collision), its roof, the apse dome
-    B.box('aged', fx + 18, yT, zc, 30, 18, 22, 0, { col: C('#efe6d3'), collide: 'plaster', kind: 'church', uvs: 3, cls: 'shell' });
-    B.box('aged', fx + 18, yT, zc, 30, 18, 22, 0, { col: C('#efe6d3'), uvs: 3, cls: 'far', topCol: C('#c98a66') });
-    B.box('stucco', fx + 18, yT + 18, zc, 30, 0.6, 23, 0, { col: C('#f4efe4'), ao: 0, cls: 'shell', uvs: 3 });
-    B.geo('roof', K.hipGeo(31, 23, 5), fx + 18, yT + 18.6, zc, 0, 1, 1, 1, C('#f1e2d6'), { cls: 'shell' });
-    for (i = 0; i < 5; i++) { var nf = K.faceFrame(fx + 18, zc, 1, 0, 0, i < 0 ? 0 : 11, 0, 1); K.fq('window', nf, -11 + i * 5.5 - 0.6, -11 + i * 5.5 + 0.6, yT + 10, yT + 13.2, C('#ffffff'), 0.04, [0, 0, 1, 0, 1, 1, 0, 1]); var nb = K.faceFrame(fx + 18, zc, 1, 0, 0, -11, 0, -1); K.fq('window', nb, -11 + i * 5.5 - 0.6, -11 + i * 5.5 + 0.6, yT + 10, yT + 13.2, C('#ffffff'), 0.04, [0, 0, 1, 0, 1, 1, 0, 1]); }
-    B.geo('stone', new T.CylinderGeometry(4.6, 4.6, 2.2, 12), fx + 30, yT + 19.6, -20, 0, 1, 1, 1, C('#ece6da'), { cls: 'shell', uvs: 2 });
-    B.geo('majolica', B.geos.hemi, fx + 30, yT + 20.7, -20, 0, 9, 7, 9, null, { uScale: 5, vScale: 2, cls: 'shell' });
-    B.geo('stone', B.geos.cyl8, fx + 30, yT + 24.1, -20, 0, 0.9, 1.2, 0.9, C('#ece6da'), { cls: 'detail' });
-    // the bell tower (campanile): five stages, the top with interlaced arches and a majolica cupola, four small turrets
-    var tx = 33, tz = -38, ty = yT;
-    B.box('stone', tx, ty - 3, tz, 6.4, 22, 6.4, 0, { col: C('#d9cfbd'), collide: 'stone', kind: 'tower', uvs: 1.6, cls: 'shell' });
-    B.box('stone', tx, ty - 3, tz, 6.4, 27, 6.4, 0, { col: C('#d9cfbd'), uvs: 1.6, cls: 'far', topCol: C('#d9b03a') });
-    for (i = 0; i < 4; i++) {
-      B.box('stone', tx, ty + 4 + i * 4.5, tz, 6.8, 0.35, 6.8, 0, { col: C('#efe9dc'), ao: 0, cls: 'shell', uvs: 1.5 });
-      for (b = 0; b < 4; b++) {
-        var tf = K.faceFrame(tx, tz, 1, 0, b < 2 ? 0 : (b === 2 ? 3.2 : -3.2), b === 0 ? 3.2 : b === 1 ? -3.2 : 0, b < 2 ? 0 : (b === 2 ? 1 : -1), b === 0 ? 1 : b === 1 ? -1 : 0);
-        var two = i > 1;
-        (two ? [-0.75, 0.75] : [0]).forEach(function (u) { K.fq('dark', tf, u - 0.55, u + 0.55, ty + 5.4 + i * 4.5, ty + 7.2 + i * 4.5, C('#ffffff'), 0.03); var p = K.fp(tf, u, ty + 7.2 + i * 4.5, 0.03); B.geo('dark', B.geos.halfDisc, p.x, p.y, p.z, Math.atan2(tf.nx, tf.nz), 1.1, 1.1, 1, C('#ffffff'), { cls: 'flat' }); });
-      }
-    }
-    B.geo('stone', new T.CylinderGeometry(2.7, 2.9, 5, 12), tx, ty + 21.5, tz, 0, 1, 1, 1, C('#ece6da'), { cls: 'shell', uvs: 1.6 });
-    for (i = 0; i < 12; i++) { var a = i / 12 * 6.283; B.box('dark', tx + Math.cos(a) * 2.75, ty + 20.4, tz + Math.sin(a) * 2.75, 0.6, 2.2, 0.6, -a + Math.PI / 2, { cls: 'detail' }); }
-    B.geo('majolica', B.geos.hemi, tx, ty + 24, tz, 0, 5.6, 6.2, 5.6, null, { uScale: 4, vScale: 2, cls: 'shell' });
-    for (i = 0; i < 4; i++) {
-      var ox = (i % 2 ? 2.7 : -2.7), oz = (i < 2 ? 2.7 : -2.7);
-      B.geo('stone', new T.CylinderGeometry(0.55, 0.6, 2.4, 8), tx + ox, ty + 20.2, tz + oz, 0, 1, 1, 1, C('#e2dccf'), { cls: 'shell' });
-      B.geo('majolica', B.geos.hemi8, tx + ox, ty + 21.4, tz + oz, 0, 1.2, 1.3, 1.2, null, { uScale: 2, vScale: 1, cls: 'shell' });
-    }
+    W.addZone({ x0: 28.5, z0: -31, x1: 33.5, z1: -9, y0: yT - 1, y1: yT + 6, indoor: true, name: 'cathedral porch' });
+    K.keepDraws(36, function () { K.cathedral(yT); });
     K.lamp(28, -8, yT); K.lamp(28, -32, yT);
     K.balustrade(27.2, -45.6, 27.2, -33, yT, { noCover: true }); K.balustrade(27.2, -7, 27.2, -6.2, yT, { noCover: true });
     K.planter(31, -7.5, yT, 0, { pot: true }); K.planter(31, -32.5, yT, 0, { pot: true, green: true });
@@ -522,7 +458,7 @@
       var L = Math.hypot(x1 - x0, z1 - z0), yaw = Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2;
       B.box('aged', (x0 + x1) / 2, y - 0.6, (z0 + z1) / 2, L, fh + 0.6, t, yaw, { col: wc, collide: 'plaster', kind: 'wall', uvs: 3, cover: true, cls: 'shell' });
     }
-    B.box('stone', (hx0 + hx1) / 2, y - 1, (hz0 + hz1) / 2, hx1 - hx0, 1.05, hz1 - hz0, 0, { col: C('#cfc3ae'), collide: 'stone', uvs: 1.5, cls: 'shell', topMat: 'tiles', topUvs: 2.4 });   // floor
+    B.box('stone', (hx0 + hx1) / 2, y - 1, (hz0 + hz1) / 2, hx1 - hx0, 1.05, hz1 - hz0, 0, { col: C('#cfc3ae'), collide: 'stone', uvs: 1.5, cls: 'shell', topMat: 'tiles', topUvs: 2.4, topCol: C('#b9b2a4') });   // floor
     // south front (toward the terrace): three tall French doors open onto the party
     var doors = [-176, -170, -164];
     var xs = [hx0].concat([].concat.apply([], doors.map(function (d) { return [d - 1, d + 1]; }))).concat([hx1]);
@@ -537,15 +473,13 @@
     hw(-172, hz0, -172, 23.8); hw(-182, 26, -175.4, 26); hw(-173.4, 26, -172, 26);
     B.box('aged', -174.4, y + 2.4, 26, 2, fh - 2.4, t, 0, { col: wc, collide: 'plaster', uvs: 3, cls: 'shell' });
     // ceiling and the solid upper floor, cornice, roof terrace parapet
-    B.box('facade', (hx0 + hx1) / 2, y + fh, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 3.6, hz1 - hz0 + 0.4, 0, { col: wc, collide: 'plaster', kind: 'house', cls: 'shell', fitUV: [7, 1.125], topMat: 'paving' });
+    B.box('aged', (hx0 + hx1) / 2, y + fh, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 3.6, hz1 - hz0 + 0.4, 0, { col: wc, collide: 'plaster', kind: 'house', cls: 'shell', uvs: 3, topMat: 'paving' });
     B.box('aged', (hx0 + hx1) / 2, y - 0.6, (hz0 + hz1) / 2, hx1 - hx0 + 0.4, 7.8, hz1 - hz0 + 0.4, 0, { col: wc, uvs: 3, cls: 'far', topCol: C('#c08a6c') });
-    B.box('stucco', (hx0 + hx1) / 2, y + fh - 0.1, (hz0 + hz1) / 2, hx1 - hx0 + 0.7, 0.2, hz1 - hz0 + 0.7, 0, { col: C('#f4efe4'), ao: 0, cls: 'detail', uvs: 3, noTop: true });
     // the roof terrace: a cornice in two steps, terracotta tiles on a solid slab (the marksman stands on it), a stone
     // balustrade all round (no collision, like the iron railings it replaces, so his shots go over it), a stair house
     // under a low white dome, two chimneys and potted plants; stone quoins up the four corners of the house
     var cx = (hx0 + hx1) / 2, cz = (hz0 + hz1) / 2, top = y + fh * 2 + 0.3, trimC = C('#f4efe4');
     var bx0 = hx0 - t / 2, bx1 = hx1 + t / 2, bz0 = hz0 - t / 2, bz1 = hz1 + t / 2;
-    B.box('stucco', cx, y + fh * 2 - 0.2, cz, hx1 - hx0 + 0.62, 0.2, hz1 - hz0 + 0.62, 0, { col: trimC, ao: 0, cls: 'detail', uvs: 3, noTop: true });
     B.box('stucco', cx, y + fh * 2, cz, hx1 - hx0 + 0.9, 0.3, hz1 - hz0 + 0.9, 0, { col: trimC, ao: 0, cls: 'shell', uvs: 3, topMat: 'paving', topCol: C('#c98d6a'), topUvs: 1.2, collide: 'stone', kind: 'floor' });
     K.balustrade(bx0, bz1, bx1, bz1, top, { h: 0.9, noCol: true }); K.balustrade(bx0, bz0, bx1, bz0, top, { h: 0.9, noCol: true });
     K.balustrade(bx0, bz0, bx0, bz1, top, { h: 0.9, noCol: true, noEnds: true }); K.balustrade(bx1, bz0, bx1, bz1, top, { h: 0.9, noCol: true, noEnds: true });
@@ -554,7 +488,7 @@
     B.box('stucco', shx, top + 2.6, shz, 3.5, 0.16, 4.3, 0, { col: trimC, ao: 0, cls: 'detail', uvs: 3, bottom: true });
     B.geo('stucco', domeG, shx, top + 2.76, shz, 0, 2.9, 1.15, 3.7, C('#f4f0e6'), { uScale: 4, vScale: 2, cls: 'shell' });
     var fSH = K.faceFrame(shx, shz, 1, 0, 1.6, 0, 1, 0);
-    K.fq('door', fSH, -0.48, 0.48, top, top + 2.1, C('#3e5a48'), 0.02, [0, 0, 1, 0, 1, 1, 0, 1]);
+    fSH.fyaw = Math.PI / 2; RP.Open.add(fSH, 0, top, 0.96, 2.1, 'door', { col: C('#3e5a48'), edge: 1, wall: C('#c2937a') });
     K.fq('stucco', fSH, -0.6, 0.6, top + 2.1, top + 2.22, trimC, 0.04, null, 'detail');
     [[-172.8, 19.4], [-165.4, 34.6]].forEach(function (q) {   // chimneys: a stack, a cap, a little tiled hood on four posts
       B.box('aged', q[0], top, q[1], 0.7, 1.5, 0.7, 0, { col: wc, uvs: 3, cls: 'detail', collide: 'plaster', kind: 'wall' });
@@ -573,41 +507,7 @@
         B.box('stone', X + sx * 0.01, yb, Z - sz * (0.02 + l2) / 2, 0.06, 0.44, l2 - 0.02, 0, { col: qc, ao: 0, cls: 'detail', uvs: 1.5 });
       }
     });
-    // upper-floor windows and shutters (pale green) over the painted bays on all four faces, fanlights over the French doors
-    var fS = K.faceFrame(cx, cz, 1, 0, 0, (hz1 - hz0) / 2 + 0.2, 0, 1), fN = K.faceFrame(cx, cz, 1, 0, 0, -(hz1 - hz0) / 2 - 0.2, 0, -1);
-    var fE = K.faceFrame(cx, cz, 1, 0, (hx1 - hx0) / 2 + 0.2, 0, 1, 0), fW = K.faceFrame(cx, cz, 1, 0, -(hx1 - hx0) / 2 - 0.2, 0, -1, 0);
-    var Bz = RP.MapTex.BAY, UV = [0, 0, 1, 0, 1, 1, 0, 1];
-    [[fS, hx1 - hx0 + 0.4], [fN, hx1 - hx0 + 0.4], [fE, hz1 - hz0 + 0.4], [fW, hz1 - hz0 + 0.4]].forEach(function (FL) {
-      var F = FL[0], L = FL[1], sp = L / 7;
-      for (i = 0; i < 7; i++) {
-        var u = -L / 2 + sp * (i + 0.5), w0 = y + fh + 1.0, w1 = y + fh + 2.5;
-        K.fq('window', F, u - Bz.hw * sp, u + Bz.hw * sp, w0, w1, C('#ffffff'), 0.035, UV);
-        K.fq('louvre', F, u - (Bz.hw + Bz.sh + 0.012) * sp, u - (Bz.hw + 0.012) * sp, w0, w1, C('#7fa38a'), 0.05, UV); K.fq('louvre', F, u + (Bz.hw + 0.012) * sp, u + (Bz.hw + Bz.sh + 0.012) * sp, w0, w1, C('#7fa38a'), 0.05, UV);
-      }
-    });
-    doors.forEach(function (d) { B.box('lamp', d, y + 2.7, hz1 + 0.21, 1.7, 0.6, 0.02, 0, { cls: 'flat' }); B.box('stone', d, y + 3.34, hz1 + 0.24, 2.3, 0.14, 0.1, 0, { col: C('#f4efe4'), cls: 'detail', ao: 0 }); });
-    // the ground floor: windows behind iron grilles in stone surrounds (bays 0, 2, 4, 6 front and back, 1 and 5 on the
-    // ends; the glass is on the outside only), and stone surrounds round the service door and the east door
-    var ironC = C('#2a2826');
-    function fb(F, u, y0, along, h, out, o, mat, col) {   // a box on a face: along it, h high, sticking out by out from o
-      var p = K.fp(F, u, y0, o + out / 2);
-      B.box(mat, p.x, y0, p.z, F.nz ? along : out, h, F.nz ? out : along, 0, { col: col, ao: 0, cls: 'detail' });
-    }
-    function gWin(F, u) {
-      var a = y + 0.95, b = y + 2.45;
-      K.fq('window', F, u - 0.5, u + 0.5, a, b, C('#ffffff'), 0.035, UV);
-      fb(F, u - 0.565, a - 0.06, 0.13, b - a + 0.06, 0.07, -0.01, 'stone', qc); fb(F, u + 0.565, a - 0.06, 0.13, b - a + 0.06, 0.07, -0.01, 'stone', qc);
-      fb(F, u, b, 1.3, 0.16, 0.09, -0.01, 'stone', qc); fb(F, u, a - 0.15, 1.5, 0.1, 0.17, -0.01, 'stone', qc);
-      for (var k = 0; k < 5; k++) fb(F, u - 0.4 + k * 0.2, a, 0.026, b - a, 0.026, 0.07, 'metal', ironC);
-      fb(F, u, a + 0.42, 1.0, 0.026, 0.026, 0.07, 'metal', ironC); fb(F, u, b - 0.4, 1.0, 0.026, 0.026, 0.07, 'metal', ironC);
-    }
-    [[fS, hx1 - hx0 + 0.4, [0, 2, 4, 6]], [fN, hx1 - hx0 + 0.4, [0, 2, 4, 6]], [fE, hz1 - hz0 + 0.4, [1, 5]], [fW, hz1 - hz0 + 0.4, [1, 5]]].forEach(function (FL) {
-      FL[2].forEach(function (k) { gWin(FL[0], -FL[1] / 2 + FL[1] / 7 * (k + 0.5)); });
-    });
-    [[fN, (hx0 + hx1) / 2 + 164], [fE, 0]].forEach(function (D) {   // (the openings are 2.4 m wide and 2.4 m high)
-      fb(D[0], D[1] - 1.31, y - 0.1, 0.22, 2.5, 0.08, -0.01, 'stone', qc); fb(D[0], D[1] + 1.31, y - 0.1, 0.22, 2.5, 0.08, -0.01, 'stone', qc);
-      fb(D[0], D[1], y + 2.4, 2.86, 0.24, 0.1, -0.01, 'stone', qc);
-    });
+    K.keepDraws(0, function () { K.villaFront(cx, cz, hx1 - hx0 + 0.4, hz1 - hz0 + 0.4, y, fh, [-6, 0, 6], '#ebbd9d'); }, 0.61);   // windows, doors, balcony, mouldings: landmarks.js
     W.addZone({ x0: hx0, z0: hz0, x1: hx1, z1: hz1, y0: y - 1, y1: y + fh, indoor: true, name: 'villa' });
     // ---- inside the house. The collision boxes are the same four pieces of furniture as before (desk, shelves,
     // sofa, cabinet: all cover); what is drawn is now a room.
@@ -692,15 +592,10 @@
     B.box('paving', -168, y - 0.15, 50, 40, 0.15, 28, 0, { col: C('#e4dccd'), uvs: 2.4, collide: 'stone', kind: 'floor', cls: 'shell' });
     // (the balustrade on the cliff edge opens at the head of the steps down to the landing: it used to run straight across them)
     K.balustrade(-188, 64, -179.4, 64, y); K.balustrade(-176.6, 64, -148, 64, y); K.balustrade(-188, 36, -188, 64, y); K.balustrade(-148, 44, -148, 64, y);
-    B.box('wood', -152, y, 40, 1.0, 1.15, 6, 0, { col: C('#efe9dc'), collide: 'wood', cover: true, kind: 'bar', cls: 'shell' });
-    B.box('stone', -152, y + 1.15, 40, 1.2, 0.08, 6.2, 0, { col: C('#2b2a28'), cls: 'detail', ao: 0 });
-    for (i = 0; i < 6; i++) { B.geo('glass', B.geos.cyl6, -152 + (M.hash2(i, 1) - 0.5) * 0.5, y + 1.23, 37.6 + i * 0.9, 0, 0.09, 0.3, 0.09, C('#9fd0b0'), { cls: 'detail' }); }
+    W.addBox({ x: -152, z: 40, y0: y, y1: y + 1.15, hx: 0.5, hz: 3, yaw: 0, mat: 'wood', cover: true, kind: 'bar' }); K.keepDraws(0, function () { K.bar(-152, 40, y, 6); }, 0.3);
     for (i = 0; i < 6; i++) {
       var tx = -182 + (i % 3) * 9, tz = 46 + Math.floor(i / 3) * 8;
-      // a round table under a linen cloth that falls to the floor, a candle glass in the middle
-      B.geo('paint', K.clothGeo || (K.clothGeo = K.quiet(function () { return new T.CylinderGeometry(0.86, 0.98, 0.78, 18, 1).translate(0, 0.39, 0); })), tx, y, tz, 0, 1, 1, 1, C('#cfc6b4'), { cls: 'shell', aoY: y, ao: 0.3 });
-      B.geo('glass', B.geos.cyl8, tx, y + 0.78, tz, 0, 0.12, 0.13, 0.12, C('#ffffff'), { cls: 'detail' });
-      B.box('lamp', tx, y + 0.8, tz, 0.06, 0.1, 0.06, 0, { cls: 'flat' });
+      K.partyTable(tx, tz, y, i);
       W.addBox({ x: tx, z: tz, y0: y, y1: y + 0.78, hx: 0.85, hz: 0.85, mat: 'cloth', cover: true, kind: 'table' });
     }
     // pergola with vines over the east part of the terrace
@@ -717,7 +612,7 @@
     // string lights over the terrace (bloom at dusk)
     for (i = 0; i < 4; i++) for (k = 0; k < 14; k++) {
       var sx2 = -186 + k * 2.8, sz2 = 40 + i * 6.5, sag = Math.sin(k / 13 * Math.PI) * 0.6;
-      B.box('lamp', sx2, y + 3.6 - sag, sz2, 0.1, 0.1, 0.1, 0, { cls: 'flat' });
+      K.bulb(sx2, y + 3.6 - sag, sz2);
       if (k < 13) {   // the wire the bulbs hang from
         var sagB = Math.sin((k + 1) / 13 * Math.PI) * 0.6, wy0 = y + 3.66 - sag, wy1 = y + 3.66 - sagB;
         B.quad(B.bucket('fabric', sx2, sz2, 'flat'), V3(sx2, wy0, sz2), V3(sx2 + 2.8, wy1, sz2), V3(sx2 + 2.8, wy1 + 0.025, sz2), V3(sx2, wy0 + 0.025, sz2), [0, 0, 1, 0, 1, 1, 0, 1], C('#1d1b1a'));
@@ -811,8 +706,7 @@
     B.box('rubble', x, y - 4, z, 8, 17, 8, 0.3, { col: C('#cdbfa6'), uvs: 2.4, cls: 'far' });
     for (var i = 0; i < 8; i++) B.box('rubble', x + Math.cos(i * 0.785 + 0.3) * 3.6, y + 13, z + Math.sin(i * 0.785 + 0.3) * 3.6, 1.2, 0.9, 1.2, 0.3, { col: C('#c4b69c'), cls: 'shell', uvs: 2.4 });
     B.box('rubble', x, y + 12.6, z, 8.5, 0.4, 8.5, 0.3, { col: C('#bfb197'), cls: 'shell', uvs: 2.4, noTop: true });
-    B.box('dark', x + 4.02 * Math.sin(0.3 + Math.PI / 2), y + 7, z + 4.02 * Math.cos(0.3 + Math.PI / 2), 1, 1.6, 0.02, 0.3 + Math.PI / 2, { cls: 'flat' });
-    B.box('dark', x + 4.02 * Math.sin(0.3), y + 5, z + 4.02 * Math.cos(0.3), 0.8, 1.2, 0.02, 0.3, { cls: 'flat' });
+    [[0, 0.3, 5, 0.9, 1.5], [1, 0.3 + Math.PI / 2, 7, 1, 1.8], [2, 0.3 + Math.PI, 6, 0.8, 1.4], [3, 0.3 - Math.PI / 2, 4, 0.8, 1.4]].forEach(function (q) { var a = q[1], F = K.faceFrame(x, z, 1, 0, Math.sin(a) * 4, Math.cos(a) * 4, Math.sin(a), Math.cos(a)); F.fyaw = a; RP.Open.add(F, 0, y + q[2], q[3], q[4], 'open', { rise: q[3] / 2, edge: 3, wall: C('#8d8372') }); });
   }
 
   // ---- Amalfi's houses: frontage up the main street, then terraced up both slopes
@@ -853,7 +747,7 @@
     }
     // the head of the valley: the street ends at a closed gate in an old mill wall
     K.wall(-12, -246, 16, -246, null, 6, 1.2, '#cfc3ad', { mat: 'rubble', cmat: 'stone', uvs: 2.4 });
-    var gF = K.faceFrame(2, -246, 1, 0, 0, 0.62, 0, 1); K.fq('door', gF, -1.6, 1.6, W.terrainH(2, -244), W.terrainH(2, -244) + 3.4, C('#5b4a36'), 0.03, [0, 0, 1, 0, 1, 1, 0, 1]);
+    var gF = K.faceFrame(2, -246, 1, 0, 0, 0.62, 0, 1); gF.fyaw = 0; RP.Open.add(gF, 0, W.terrainH(2, -244), 3.2, 3.7, 'gate', { rise: 1.2, edge: 3, deep: 0.5, col: C('#5b4a36'), wall: C('#8a7f6c') });
     // the slopes: rows along the contours, houses facing the sea (or the valley), stepping up the hill
     K.fillSlope({ x0: -120, x1: 130, z0: -250, z1: 10, ok: function (xx, zz) {
       var ax = Math.abs(xx - valleyX(zz));
@@ -979,7 +873,7 @@
     K.house(895, -54, 6, 8, -Math.PI / 2, { floors: 2, wall: '#efd9a0', shutter: '#6b4b33', roof: 'flat', base: y + 0.05, laundry: 1 });
     // a boat shed with an open arch, nets, fish boxes, a hauled-out row of boats, a bench, a lamp
     B.box('rubble', 867.6, y, -58, 4, 3.4, 6, 0, { col: C('#c9bfad'), uvs: 2.4, cls: 'shell', collide: 'stone', kind: 'house', topMat: 'paving' });
-    var bf = K.faceFrame(867.6, -58, 1, 0, 2, 0, 1, 0); K.fq('dark', bf, -1.6, 1.6, y, y + 2.2, C('#ffffff'), 0.03); var bp = K.fp(bf, 0, y + 2.2, 0.03); B.geo('dark', B.geos.halfDisc, bp.x, bp.y, bp.z, Math.PI / 2, 3.2, 1.6, 1, C('#ffffff'), { cls: 'flat' });
+    var bf = K.faceFrame(867.6, -58, 1, 0, 2, 0, 1, 0); bf.fyaw = Math.PI / 2; RP.Open.add(bf, 0, y, 2.9, 2.8, 'open', { rise: 1.35, edge: 3, deep: 3, wall: C('#8a7f6c') });
     [[874, -40.5, 0.1, '#f2efe8', 5], [878, -40, -0.05, '#2f6fa8', 4.5], [882, -40.4, 0.08, '#e9e2d0', 5], [886, -40, 0.0, '#c9473b', 4.5]].forEach(function (q) { K.boat(q[0], q[1], q[2], q[3], q[4], W.terrainH(q[0], q[1]) + 0.1, 0.2); });
     K.boat(879, -22, 0.2, '#f2efe8', 5); K.boat(883, -12, -0.3, '#2f6fa8', 4.5);
     K.nets(876, -46, y, '#4f7d6a'); K.nets(884.5, -45.5, y, '#a8683a'); K.box(888, -47, y, 0.3, '#6f9aa8', 3); K.box(888.8, -47.4, y, 0.8, '#6f9aa8', 2);
@@ -1002,56 +896,17 @@
     B.box('tiles', 1388, yS - 0.195, -30, 8, 0.2, 8, Math.PI / 4, { col: C('#ffffff'), uvs: 2, cls: 'shell', noSides: true });
     B.box('paving', 1421, yB - 0.2, -3, 118, 0.2, 12, 0, { col: C('#d6cfc2'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor' });
     // retaining wall between the square and the promenade, the steps down, a balustrade on top
-    K.wall(1376, -15.6, 1396.8, -15.6, yB, yS - yB, 0.8, '#d9cfbd', { mat: 'rubble', cmat: 'stone', uvs: 2.4, noCover: true });
-    K.wall(1403.2, -15.6, 1432, -15.6, yB, yS - yB, 0.8, '#d9cfbd', { mat: 'rubble', cmat: 'stone', uvs: 2.4, noCover: true });
+    K.wall(1376, -15.6, 1396.8, -15.6, yB, yS - yB, 0.8, '#d9cfbd', { mat: 'rubble', cmat: 'stone', uvs: 2.4, noCover: true, cap: true });
+    K.wall(1403.2, -15.6, 1432, -15.6, yB, yS - yB, 0.8, '#d9cfbd', { mat: 'rubble', cmat: 'stone', uvs: 2.4, noCover: true, cap: true });
     K.stair(1400, -15.9, yS, 1400, -9.2, yB, 6, { base: yB - 1, sideMat: 'rubble' });
     K.balustrade(1376.4, -16.2, 1396.9, -16.2, yS); K.balustrade(1403.1, -16.2, 1431.6, -16.2, yS);
-    // Santa Maria-style church: nave east-west under a tiled gable roof, a white front to the square with pilasters and
-    // a band of painted tiles, a majolica dome on a drum over the crossing, a bell tower standing apart
-    var cx = 1414, cz = -31, cw = 26, cd = 15, ch = 10.5, wall = C('#f6efe0'), white = C('#ffffff'), cream = C('#fbf7ee');
-    B.box('stucco', cx, yS, cz, cw, ch, cd, 0, { col: wall, uvs: 3, cls: 'shell', collide: 'plaster', kind: 'church', noTop: true });
-    B.box('stucco', cx, yS, cz, cw, ch + 1.5, cd, 0, { col: wall, uvs: 3, cls: 'far', topCol: C('#c98a66') });
-    var ev = yS + ch, rdg = ev + 3.2, rx0 = cx - cw / 2 - 0.4, rx1 = cx + cw / 2 + 0.4, zA = cz - cd / 2 - 0.5, zB = cz + cd / 2 + 0.5, rb = B.bucket('roof', cx, cz, 'shell'), rl = Math.hypot(3.2, cd / 2 + 0.5);
-    B.quad(rb, V3(rx0, ev, zB), V3(rx1, ev, zB), V3(rx1, rdg, cz), V3(rx0, rdg, cz), [0, 0, (rx1 - rx0) / 1.6, 0, (rx1 - rx0) / 1.6, rl / 1.6, 0, rl / 1.6], white);
-    B.quad(rb, V3(rx1, ev, zA), V3(rx0, ev, zA), V3(rx0, rdg, cz), V3(rx1, rdg, cz), [0, 0, (rx1 - rx0) / 1.6, 0, (rx1 - rx0) / 1.6, rl / 1.6, 0, rl / 1.6], white);
-    var gb = B.bucket('stucco', cx, cz, 'shell');
-    B.tri(gb, V3(cx - cw / 2 - 0.02, ev, cz - cd / 2), V3(cx - cw / 2 - 0.02, ev, cz + cd / 2), V3(cx - cw / 2 - 0.02, rdg - 0.1, cz), [0, 0, 5, 0, 2.5, 1], wall);
-    B.tri(gb, V3(cx + cw / 2 + 0.02, ev, cz + cd / 2), V3(cx + cw / 2 + 0.02, ev, cz - cd / 2), V3(cx + cw / 2 + 0.02, rdg - 0.1, cz), [0, 0, 5, 0, 2.5, 1], wall);
-    var wf = K.faceFrame(cx, cz, 1, 0, -cw / 2, 0, -1, 0); wf.fyaw = -Math.PI / 2;
-    K.fq('stone', wf, -cd / 2 - 0.05, cd / 2 + 0.05, yS, yS + 0.9, C('#d9d0c0'), 0.07, null, 'shell');
-    [-6.6, -2.7, 2.7, 6.6].forEach(function (u) {
-      K.fq('stucco', wf, u - 0.42, u + 0.42, yS + 0.9, ev - 1.5, cream, 0.12, null, 'detail');
-      K.fq('stucco', wf, u - 0.58, u + 0.58, ev - 1.9, ev - 1.5, cream, 0.17, null, 'detail'); K.fq('stucco', wf, u - 0.55, u + 0.55, yS + 0.9, yS + 1.25, cream, 0.16, null, 'detail');
-    });
-    K.fq('tiles', wf, -7.2, 7.2, ev - 1.5, ev - 0.95, white, 0.1, [0, 0, 28.8, 0, 28.8, 1, 0, 1], 'detail');
-    K.fq('stucco', wf, -7.6, 7.6, ev - 0.95, ev - 0.35, cream, 0.2, null, 'detail'); K.fq('stucco', wf, -7.8, 7.8, ev - 0.35, ev, cream, 0.3, null, 'detail');
-    B.tri(B.bucket('stucco', cx - cw / 2, cz, 'detail'), V3(cx - cw / 2 - 0.2, ev + 0.25, cz - cd / 2 + 1.4), V3(cx - cw / 2 - 0.2, ev + 0.25, cz + cd / 2 - 1.4), V3(cx - cw / 2 - 0.2, rdg - 0.75, cz), [0, 0, 4, 0, 2, 1], cream);
-    var op = K.fp(wf, 0, ev + 1.15, 0.24); B.geo('dark', new T.CircleGeometry(0.55, 12), op.x, op.y, op.z, -Math.PI / 2, 1, 1, 1, white, { cls: 'flat' });
-    // the door in a stone frame with its own little pediment, a round window over it, two arched niches
-    K.fq('dark', wf, -1.45, 1.45, yS, yS + 4.1, white, 0.03); K.fq('door', wf, -1.35, 1.35, yS, yS + 3.95, C('#4f6a52'), 0.05, [0, 0, 1, 0, 1, 1, 0, 1]);
-    K.fq('stone', wf, -1.85, -1.4, yS, yS + 4.2, C('#e9e2d2'), 0.16); K.fq('stone', wf, 1.4, 1.85, yS, yS + 4.2, C('#e9e2d2'), 0.16); K.fq('stone', wf, -2.05, 2.05, yS + 4.15, yS + 4.6, C('#e9e2d2'), 0.2);
-    B.tri(B.bucket('stone', cx - cw / 2, cz, 'detail'), V3(cx - cw / 2 - 0.2, yS + 4.6, cz - 2.05), V3(cx - cw / 2 - 0.2, yS + 4.6, cz + 2.05), V3(cx - cw / 2 - 0.2, yS + 5.5, cz), [0, 0, 2.7, 0, 1.35, 0.6], C('#e9e2d2'));
-    var rp = K.fp(wf, 0, yS + 7.2, 0.05); B.geo('window', new T.CircleGeometry(1.0, 14), rp.x, rp.y, rp.z, -Math.PI / 2, 1, 1, 1, white, { cls: 'flat' });
-    var rr = K.fp(wf, 0, yS + 7.2, 0.04); B.geo('stone', new T.RingGeometry(1.0, 1.28, 16), rr.x, rr.y, rr.z, -Math.PI / 2, 1, 1, 1, C('#e9e2d2'), { cls: 'flat', uvs: 1.5 });
-    [-4.65, 4.65].forEach(function (u) { K.fq('dark', wf, u - 0.6, u + 0.6, yS + 2.0, yS + 4.3, white, 0.03); var np = K.fp(wf, u, yS + 4.3, 0.03); B.geo('dark', B.geos.halfDisc, np.x, np.y, np.z, -Math.PI / 2, 1.2, 1.2, 1, white, { cls: 'flat' }); });
-    for (i = 0; i < 4; i++) { [1, -1].forEach(function (sd) { var sfF = K.faceFrame(cx, cz, 1, 0, 0, sd * cd / 2, 0, sd); K.fq('window', sfF, -9 + i * 5 - 0.5, -9 + i * 5 + 0.5, yS + 6.0, yS + 8.4, white, 0.04, [0, 0, 1, 0, 1, 1, 0, 1]); var sq = K.fp(sfF, -9 + i * 5, yS + 8.4, 0.04); B.geo('window', B.geos.halfDisc, sq.x, sq.y, sq.z, sd > 0 ? 0 : Math.PI, 1, 1, 1, white, { cls: 'flat', vScale: 0.5 }); }); }
-    // the dome: an eight-sided drum with windows, the tiled dome, a lantern
-    var dx = cx + 6, dr = 5.4;
-    B.geo('stucco', new T.CylinderGeometry(dr, dr, 4.6, 8), dx, yS + ch + 1.5, cz, 0.39, 1, 1, 1, C('#f6efe0'), { cls: 'shell', uvs: 3 });
-    for (i = 0; i < 8; i++) { var da = i * Math.PI / 4; B.box('dark', dx + Math.sin(da) * (dr * 0.924 + 0.02), yS + ch + 1.2, cz + Math.cos(da) * (dr * 0.924 + 0.02), 0.9, 1.9, 0.02, da, { cls: 'flat' }); }
-    B.geo('stucco', new T.CylinderGeometry(dr + 0.3, dr + 0.3, 0.3, 8), dx, yS + ch + 3.95, cz, 0.39, 1, 1, 1, C('#fbf7ee'), { cls: 'shell' });
-    B.geo('majolica', B.geos.hemi, dx, yS + ch + 4.1, cz, 0, dr * 2, dr * 1.65, dr * 2, null, { uScale: 6, vScale: 2.4, cls: 'shell' });
-    B.geo('stucco', B.geos.cyl8, dx, yS + ch + 4.1 + dr * 0.8, cz, 0, 1.3, 1.5, 1.3, C('#fbf7ee'), { cls: 'shell' });
-    B.geo('majolica', B.geos.hemi8, dx, yS + ch + 5.6 + dr * 0.8, cz, 0, 1.5, 1.2, 1.5, null, { uScale: 2, vScale: 1, cls: 'shell' });
-    B.box('majolica', dx, yS + ch + 0.4, cz, dr * 1.7, dr * 1.5, dr * 1.7, 0.39, { cls: 'far', uvs: 2 });
-    // the bell tower on the west side of the square
+    // the storerooms of the fishing boats under the square, their yard paved up to the promenade
+    var sF = K.faceFrame(1404, -15.2, 1, 0, 0, 0, 0, 1), sW = C('#d9cfbd'), door = ['#5f7f8c', '#7a8f7c', '#8a6a4a', '#5f7f8c', '#a3b1ad'];
+    B.box('paving', 1404, yB - 0.2, -12.3, 56, 0.2, 6.6, 0, { col: C('#cfc7b8'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor' }); sF.fyaw = 0; sW.r *= 0.42; sW.g *= 0.375; sW.b *= 0.31;
+    for (i = 0; i < 13; i++) { var su = i < 5 ? -25.6 + i * 3.9 : 1.6 + (i - 5) * 3.75; RP.Open.add(sF, su, yB, 2.3, 2.95, i % 5 === 3 ? 'open' : 'gate', { rise: 1.1, edge: 3, deep: i % 5 === 3 ? 2.6 : 0.4, col: C(door[i % 5]), wall: sW }); }
+    // the church (landmarks.js), its bell tower on the west side of the square
     var tx = 1384, tz = -41;
-    B.box('aged', tx, yS, tz, 4.6, 19, 4.6, 0, { col: C('#f3ead8'), uvs: 3, cls: 'shell', collide: 'plaster', kind: 'tower' });
-    B.box('aged', tx, yS, tz, 4.6, 22, 4.6, 0, { col: C('#f3ead8'), uvs: 3, cls: 'far' });
-    [6.5, 12.5, 18.6].forEach(function (h) { B.box('stucco', tx, yS + h, tz, 5.1, 0.35, 5.1, 0, { col: C('#fbf7ee'), cls: 'shell', ao: 0, uvs: 3 }); });
-    for (k = 0; k < 4; k++) { var bF = K.faceFrame(tx, tz, 1, 0, k === 2 ? 2.3 : k === 3 ? -2.3 : 0, k === 0 ? 2.3 : k === 1 ? -2.3 : 0, k === 2 ? 1 : k === 3 ? -1 : 0, k === 0 ? 1 : k === 1 ? -1 : 0); K.fq('dark', bF, -0.7, 0.7, yS + 14, yS + 17, C('#ffffff'), 0.03); var bq = K.fp(bF, 0, yS + 17, 0.03); B.geo('dark', B.geos.halfDisc, bq.x, bq.y, bq.z, Math.atan2(bF.nx, bF.nz), 1.4, 1.4, 1, C('#ffffff'), { cls: 'flat' }); }
-    B.geo('stucco', B.geos.cyl8, tx, yS + 18.95, tz, 0, 3.4, 1.6, 3.4, C('#f3ead8'), { cls: 'shell' });
-    B.geo('majolica', B.geos.hemi8, tx, yS + 20.5, tz, 0, 3.6, 2.6, 3.6, null, { uScale: 3, vScale: 1.5, cls: 'shell' });
+    K.keepDraws(20, function () { K.church(1414, -31, yS); K.churchTower(tx, tz, yS); });
     // the square: lamps, benches, pots, a café, bollards at the top of the steps
     K.lamp(1380, -20, yS); K.lamp(1396, -40, yS); K.lamp(1428, -20, yS);
     K.bench(1386, -19, yS, 0); K.bench(1392, -19, yS, 0); K.bin(1396, -19.5, yS);
@@ -1152,10 +1007,10 @@
       var r = rnd(), k = M.noise2(x * 0.02, z * 0.02);
       if (k < 0.25) continue;
       var te = x > 540 && x < 850 ? terr(x) : 0;
-      if (te > 0.4 && h > 9) { if (r < 0.3 && n.y > 0.9) K.tree(r < 0.22 ? 'lemon' : 'olive', x, z, h); continue; }
+      if (te > 0.4 && h > 9) { if (r < 0.3 && n.y > 0.9) K.tree(r < 0.22 ? 'lemon' : 'olive', x, z, h, true); continue; }
       var open = x > 200 && Math.abs(x - 1420) > 175 && Math.abs(x - 880) > 30;   // the wild coast: more scrub, fewer garden trees
-      if (open) K.tree(r < 0.035 ? 'pine' : r < 0.05 ? 'cypress' : r < 0.1 ? 'olive' : r < 0.13 ? 'agave' : 'scrub', x, z, h);
-      else K.tree(r < 0.05 ? 'pine' : r < 0.1 ? 'cypress' : r < 0.2 ? 'olive' : r < 0.24 && h < 60 ? 'lemon' : 'scrub', x, z, h);
+      if (open) K.tree(r < 0.035 ? 'pine' : r < 0.05 ? 'cypress' : r < 0.1 ? 'olive' : r < 0.13 ? 'agave' : 'scrub', x, z, h, true);
+      else K.tree(r < 0.05 ? 'pine' : r < 0.1 ? 'cypress' : r < 0.2 ? 'olive' : r < 0.24 && h < 60 ? 'lemon' : 'scrub', x, z, h, true);
     }
   }
 
@@ -1176,8 +1031,8 @@
       landColour(px, pz, h, 1 - n.y, o); if (o[6] > 0.3) continue;   // (beach)
       var te = px > 540 && px < 850 ? terr(px) : 0, grove = te > 0.3 && h > 9, drift = M.noise2(px * 0.031 + 5, pz * 0.031) * 0.7 + M.noise2(px * 0.11, pz * 0.11 + 8) * 0.3;
       var bush = grove || o[5] ? 0 : o[3] * M.smooth((drift - 0.28) / 0.34) * (n.y > 0.78 ? 0.95 : n.y > 0.55 ? 0.8 : n.y > 0.42 ? 0.42 : 0.15);
-      if (a < bush) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 1.7)) continue; K.shrub(px, pz, h, r, 0.72 + drift * 0.55); }
-      else if (b < (grove ? 0.62 : o[5] ? 0 : 0.14 + 0.5 * o[3]) && n.y > 0.5) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 0.7)) continue; tuft(px, pz, h, 1); }
+      if (a < bush) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 1.7) || K.onFloor(px, pz, 0.8)) continue; K.shrub(px, pz, h, r, 0.72 + drift * 0.55); }
+      else if (b < (grove ? 0.62 : o[5] ? 0 : 0.14 + 0.5 * o[3]) && n.y > 0.5) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 0.7) || K.onFloor(px, pz, 0.2)) continue; tuft(px, pz, h, 1); }
     }
     // the verges of every road: grass against the kerb, oleanders and broom a little further out on the open coast
     LAND.roads.forEach(function (rd) {

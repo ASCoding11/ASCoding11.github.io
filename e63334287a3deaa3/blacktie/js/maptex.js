@@ -76,7 +76,9 @@
   def('awning', 'awning', 0.9, 0, { ns: 0, dbl: true });
   def('rock', 'white', 0.95, 0, { scan: 'rock', um: 2, mean: [0.36, 0.335, 0.29], macro: 1, ns: 0, sn: 1.2, dirt: 0.3 });
   def('concrete', 'white', 0.9, 0, { scan: 'concrete', um: 3, mean: [0.36, 0.345, 0.315], macro: 1, ns: 0, sn: 2.2, dirt: 0.3 });
-  def('duomo', 'duomo', 0.75, 0, { scan: 'ashlar', um: 9, sn: 0.8, ns: 0.5, dirt: 0.2 });
+  def('duomo', 'duomo', 0.4, 0.3, { ns: 0.5, dirt: 0.14 });
+  def('marble', 'white', 0.6, 0, { scan: 'ashlar', um: 1.5, mean: [0.76, 0.725, 0.65], macro: 0.5, ns: 0, sn: 1, dirt: 0.24 });
+  def('dressed', 'white', 0.66, 0, { scan: 'plaster', um: 2, mean: [0.74, 0.70, 0.62], macro: 0.6, ns: 0, sn: 0.5, dirt: 0.34 });   // smooth stone without joints: mouldings, shafts, arches
   def('tiles', 'tiles', 0.28, 0, { ns: 0.3 });
   def('shop', 'shop', 0.4, 0, { flags: 2, ns: 0.3, cls: 'flat' });
   def('water', 'white', 0.04, 0.6, { ns: 0, tint: '#2f8f96', cls: 'flat' });
@@ -282,41 +284,51 @@
   };
   // the cathedral's striped front above the porch: bands of pale and grey stone, a row of interlaced blind arches,
   // three windows; the top 36 % is the gable with its gold mosaic field (mapped onto a triangle)
+  // The cathedral's mosaics. Below the diagonal: half its gable, from the middle (u 0) to one corner (u 1), up to the peak
+  // (v 1); the front shows it twice, mirrored. Above the diagonal, round (0.8, 0.8): the field over each door
   PAINT.duomo = function (c) {
-    var n = c.width, x = c.getContext('2d'), h = fbm(n, 97, [6, 30, 90], [0.4, 0.4, 0.2]);
-    paint(c, function (i, j) {
-      var v = h[j * n + i], band = Math.floor(j / (n / 26)) % 2;
-      var g = (band ? 150 : 232) + (v - 0.5) * 30; return band ? [g, g - 4, g - 12] : [g + 4, g, g - 10];
+    var n = c.width, x = c.getContext('2d'), W = 10.35, H = 5.56, i, k, a, P2 = Math.PI * 2;
+    var BLUE = '#1f4478', DEEP = '#16335c', GOLD = '#e0b24a', PALE = '#f0e2b4', GREEN = '#2f6b45', LEAF = '#4b8a52', LEMON = '#f2cf3c', RED = '#a8452f';
+    function dot(cx, cy, r, f) { x.fillStyle = f; x.beginPath(); x.arc(cx, cy, r, 0, P2); x.fill(); }
+    x.fillStyle = GOLD; x.fillRect(0, 0, n, n);
+    x.save(); x.setTransform(n / W, 0, 0, -n / H, 0, n);   // metres from the middle of the gable's foot, y up
+    var g = x.createRadialGradient(0, 2.3, 1.2, 0, 2.3, 9); g.addColorStop(0, '#f0cd6a'); g.addColorStop(0.45, '#d9a840'); g.addColorStop(1, '#a87a2a'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // the sea along the foot: three rows of waves
+    for (k = 2; k >= 0; k--) for (i = -1; i < 24; i++) { a = i * 0.5 + (k % 2) * 0.25; dot(a, 0.28 + k * 0.2, 0.27, k % 2 ? BLUE : DEEP); x.strokeStyle = PALE; x.lineWidth = 0.035; x.beginPath(); x.arc(a, 0.28 + k * 0.2, 0.25, 0.5, 2.64); x.stroke(); }
+    // lemon trees on a low hill, smaller towards the corner
+    [[3.15, 2.75], [5.35, 1.95], [7.25, 1.2]].forEach(function (t) {
+      var h = t[1], r = h * 0.27, by = 0.86;
+      x.fillStyle = GREEN; x.beginPath(); x.ellipse(t[0], 0.8, h * 0.42, 0.16, 0, 0, P2); x.fill();
+      x.strokeStyle = '#5d3d22'; x.lineWidth = h * 0.055; x.beginPath(); x.moveTo(t[0], by); x.lineTo(t[0], by + h * 0.45); x.moveTo(t[0], by + h * 0.26); x.lineTo(t[0] - r * 0.6, by + h * 0.5); x.moveTo(t[0], by + h * 0.26); x.lineTo(t[0] + r * 0.6, by + h * 0.5); x.stroke();
+      [[-0.7, 0], [0.7, 0], [0, 0.35], [-0.42, 0.75], [0.42, 0.75], [0, 1.05]].forEach(function (q) { dot(t[0] + q[0] * r, by + h * 0.52 + q[1] * r, r * 0.62, GREEN); });
+      for (i = 0; i < 22; i++) { a = i * 2.4; var q = Math.sqrt(i / 22) * r * 1.15; x.fillStyle = i % 3 ? LEAF : '#7fae5e'; x.beginPath(); x.ellipse(t[0] + Math.cos(a) * q, by + h * 0.62 + Math.sin(a) * q * 0.95, r * 0.17, r * 0.08, a, 0, P2); x.fill(); }
+      for (i = 0; i < 8; i++) { a = i * 2.4 + 0.7; q = Math.sqrt((i + 0.5) / 8) * r * 1.05; dot(t[0] + Math.cos(a) * q, by + h * 0.6 + Math.sin(a) * q, Math.max(0.065, r * 0.13), LEMON); }
     });
-    var gy = n * 0.36;   // gable above this line (canvas y from the top)
-    // gable: gold field, a deep-blue roundel, a frame
-    x.fillStyle = '#f1ead9'; x.fillRect(0, 0, n, gy);
-    x.beginPath(); x.moveTo(n * 0.06, gy - n * 0.02); x.lineTo(n * 0.5, n * 0.04); x.lineTo(n * 0.94, gy - n * 0.02); x.closePath();
-    var gg = x.createLinearGradient(0, 0, 0, gy); gg.addColorStop(0, '#e2bd5c'); gg.addColorStop(1, '#b98a2c'); x.fillStyle = gg; x.fill();
-    x.strokeStyle = '#7a5a22'; x.lineWidth = n / 90; x.stroke();
-    for (var k = 0; k < 220; k++) { x.fillStyle = k % 3 ? 'rgba(255,236,160,0.35)' : 'rgba(120,80,20,0.25)'; var tx = n * (0.1 + M.hash2(k, 1) * 0.8), ty = n * 0.06 + M.hash2(k, 2) * (gy - n * 0.1); if (Math.abs(tx - n / 2) < (ty - n * 0.04) * 1.35) x.fillRect(tx, ty, n / 90, n / 90); }
-    x.fillStyle = '#efe6cf'; x.beginPath(); x.arc(n / 2, gy * 0.62, n * 0.075, 0, 6.283); x.fill();
-    x.strokeStyle = '#f0d98a'; x.lineWidth = n / 120; x.stroke();
-    // a plain rosette in the roundel: petals round a boss (no ring of stars, which would read as a real emblem)
-    x.fillStyle = '#b9482f'; for (k = 0; k < 6; k++) { var a = k / 6 * 6.283; x.beginPath(); x.ellipse(n / 2 + Math.cos(a) * n * 0.034, gy * 0.62 + Math.sin(a) * n * 0.034, n * 0.026, n * 0.012, a, 0, 6.283); x.fill(); }
-    x.fillStyle = '#e9d28a'; x.beginPath(); x.arc(n / 2, gy * 0.62, n * 0.014, 0, 6.283); x.fill();
-    // cornice between gable and front
-    x.fillStyle = '#efe9da'; x.fillRect(0, gy - n * 0.02, n, n * 0.035); x.fillStyle = 'rgba(40,30,20,0.35)'; x.fillRect(0, gy + n * 0.015, n, n * 0.012);
-    // blind arcade: slim columns and interlaced pointed arches
-    var ay0 = gy + n * 0.07, ay1 = gy + n * 0.36, na = 11, aw = n * 0.86 / na;
-    for (k = 0; k <= na; k++) {
-      var ax = n * 0.07 + k * aw;
-      x.fillStyle = '#f4efe2'; x.fillRect(ax - n * 0.008, ay0 + n * 0.09, n * 0.016, ay1 - ay0 - n * 0.09);
-      x.fillStyle = 'rgba(30,24,18,0.3)'; x.fillRect(ax + n * 0.008, ay0 + n * 0.09, n * 0.006, ay1 - ay0 - n * 0.09);
+    // the roundel: a sun over a branch of lemons
+    dot(0, 2.45, 1.72, PALE); dot(0, 2.45, 1.62, RED); dot(0, 2.45, 1.5, PALE); dot(0, 2.45, 1.42, BLUE); dot(0, 2.45, 0.98, DEEP);
+    for (i = 0; i < 16; i++) { a = i / 16 * P2; var l = i % 2 ? 1.12 : 1.32; x.fillStyle = i % 2 ? PALE : GOLD; x.beginPath(); x.moveTo(Math.cos(a - 0.13) * 0.62, 2.45 + Math.sin(a - 0.13) * 0.62); x.lineTo(Math.cos(a) * l, 2.45 + Math.sin(a) * l); x.lineTo(Math.cos(a + 0.13) * 0.62, 2.45 + Math.sin(a + 0.13) * 0.62); x.fill(); }
+    dot(0, 2.45, 0.66, GOLD); dot(0, 2.45, 0.56, PALE);
+    x.fillStyle = GREEN; [0.6, 2.54].forEach(function (b) { x.beginPath(); x.ellipse(Math.cos(b) * 0.3, 2.6 + Math.sin(b) * 0.2, 0.26, 0.1, b, 0, P2); x.fill(); });
+    x.fillStyle = LEMON; x.beginPath(); x.ellipse(0, 2.36, 0.27, 0.35, 0, 0, P2); x.fill();
+    // a scroll of leaves up the slope, and the frame
+    for (i = 0; i < 40; i++) { var t = 0.06 + i / 40 * 0.9, sx = W * t, sy = H * (1 - t) - 0.72; if (sy < 0.95 || sx < 1.9) continue; x.fillStyle = i % 2 ? GREEN : LEAF; x.beginPath(); x.ellipse(sx, sy + (i % 2 ? 0.12 : -0.12), 0.15, 0.06, i % 2 ? 0.9 : -1.6, 0, P2); x.fill(); }
+    function edge(d, w, f) { x.strokeStyle = f; x.lineWidth = w; x.beginPath(); x.moveTo(-0.2, H - d + 0.1); x.lineTo(W + 0.2, -d - 0.1); x.stroke(); }
+    edge(0.2, 0.46, DEEP); edge(0.2, 0.3, PALE); for (i = 0; i < 60; i++) { t = i / 60; x.fillStyle = i % 2 ? RED : BLUE; x.beginPath(); x.ellipse(W * t, H * (1 - t) - 0.2, 0.075, 0.075, 0, 0, P2); x.fill(); }
+    x.fillStyle = DEEP; x.fillRect(0, 0, W, 0.1);
+    x.restore();
+    // over the doors
+    x.save(); x.beginPath(); x.moveTo(n, n * 0.04); x.lineTo(n, n * 0.3); x.lineTo(n * 0.62, n * 0.3); x.lineTo(n * 0.62, n * 0.04); x.clip(); x.setTransform(n * 0.06, 0, 0, -n * 0.08, n * 0.8, n * 0.22);
+    x.fillStyle = '#c99a3c'; x.fillRect(-3, -1, 6, 4); dot(0, 0.7, 0.5, DEEP); dot(0, 0.7, 0.44, PALE); dot(0, 0.7, 0.38, BLUE); for (i = 0; i < 8; i++) { a = i / 8 * P2; x.fillStyle = PALE; x.beginPath(); x.ellipse(Math.cos(a) * 0.2, 0.7 + Math.sin(a) * 0.2, 0.13, 0.05, a, 0, P2); x.fill(); } dot(0, 0.7, 0.09, LEMON);
+    [-1, 1].forEach(function (e) { x.strokeStyle = GREEN; x.lineWidth = 0.05; x.beginPath(); x.moveTo(e * 0.5, 0.42); x.quadraticCurveTo(e * 0.85, 0.7, e * 1.3, 0.3); x.stroke(); for (i = 0; i < 7; i++) { a = 0.55 + i * 0.11; x.fillStyle = i % 2 ? LEAF : GREEN; x.beginPath(); x.ellipse(e * a, 0.52 - Math.abs(a - 0.85) * 0.3 + (i % 2 ? 0.1 : -0.08), 0.1, 0.045, e * (i % 2 ? 0.9 : -0.7), 0, P2); x.fill(); } dot(e * 0.8, 0.36, 0.07, LEMON); });
+    x.fillStyle = DEEP; x.fillRect(-3, 0, 6, 0.1);
+    x.restore();
+    // set in small stones, each a little lighter or darker, the gold ones the most
+    var im = x.getImageData(0, 0, n, n), d = im.data, s = Math.max(2, Math.round(n / 170));
+    for (var j = 0; j < n; j++) for (i = 0; i < n; i++) {
+      k = (j * n + i) * 4; var cj = Math.floor(j / s), ci = Math.floor((i + (cj % 2) * s * 0.5) / s), gold = d[k] > 150 && d[k + 2] < 120, v = 1 + (M.hash2(ci * 1.7, cj * 2.3) - 0.5) * (gold ? 0.42 : 0.26); if (j % s === 0) v *= 0.86;
+      d[k] = Math.min(255, d[k] * v); d[k + 1] = Math.min(255, d[k + 1] * v); d[k + 2] = Math.min(255, d[k + 2] * v);
     }
-    x.strokeStyle = '#f4efe2'; x.lineWidth = n * 0.014;
-    for (k = 0; k < na - 1; k++) { var bx = n * 0.07 + k * aw; x.beginPath(); x.moveTo(bx, ay0 + n * 0.1); x.quadraticCurveTo(bx + aw * 0.2, ay0 - n * 0.02, bx + aw, ay0 + n * 0.005); x.quadraticCurveTo(bx + aw * 1.8, ay0 - n * 0.02, bx + aw * 2, ay0 + n * 0.1); x.stroke(); }
-    // three tall windows
-    for (k = -1; k <= 1; k++) {
-      var wx = n / 2 + k * n * 0.27, wy = gy + n * 0.42, ww = n * (k ? 0.07 : 0.1), wh = n * 0.17;
-      x.fillStyle = '#efe9da'; x.fillRect(wx - ww / 2 - n * 0.012, wy - n * 0.012 - ww / 2, ww + n * 0.024, wh + n * 0.024 + ww / 2);
-      x.fillStyle = '#1b2228'; x.beginPath(); x.moveTo(wx - ww / 2, wy + wh); x.lineTo(wx - ww / 2, wy); x.arc(wx, wy, ww / 2, Math.PI, 0); x.lineTo(wx + ww / 2, wy + wh); x.fill();
-    }
+    x.putImageData(im, 0, 0);
   };
   // riggiole: hand-painted blue, yellow and white tiles (stair risers, benches, the dome drum)
   PAINT.tiles = function (c) {
