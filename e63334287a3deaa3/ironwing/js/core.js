@@ -183,11 +183,11 @@
   const CAPS = window.BackRoomCaptains || null;
   IW.lockerPass = () => !!(CAPS && CAPS.may(false, 'locker', 'ironwing-locker'));      // a captain: may see it, and wear anything, while it is not public
   IW.lockerOn = () => LOCKER_PUBLIC || IW.lockerPass();
-  // locker.js is fetched the first time that is true, once the game is up; nobody else ever loads it
+  // locker.js is fetched the first time that is true, once the game is up and every model is in; nobody else ever loads it
   let lockerAsked = false;
   IW.lockerSync = function () {
     if (IW.locker) { IW.locker.access(); return; }
-    if (lockerAsked || !IW.booted || !IW.lockerOn()) return; lockerAsked = true;
+    if (lockerAsked || !IW.booted || !IW.art.all || !IW.lockerOn()) return; lockerAsked = true;
     const s = document.createElement('script'); s.src = 'js/locker.js';
     s.onload = () => { if (IW.locker) IW.locker.access(); }; s.onerror = () => { lockerAsked = false; s.remove(); };
     document.body.appendChild(s);
