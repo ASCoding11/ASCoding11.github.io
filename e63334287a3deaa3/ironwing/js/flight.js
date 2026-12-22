@@ -9,6 +9,7 @@
    enough and wings level is a landing, anything else a crash. A carrier's wires stop you in its landing zone. */
 (function () {
   'use strict';
+  const READY = IW.byTouch('Ready to launch: full throttle (W)', 'Ready to launch: full throttle');
   const T = IW.TUNING, V3 = THREE.Vector3, Q = THREE.Quaternion, deg = IW.deg;
   let F = T.fighter;      // the numbers of the type being flown (P.create sets it: 'fighter' or 'jet')
   const P = IW.player = {
@@ -381,7 +382,7 @@
     P.vel.copy(d.vel); P.pos.addScaledVector(P.vel, dt); P.rpm = IW.damp(P.rpm, 0.2, 2, dt);
     if (P.rearmT > T.rearm) {
       const spot = d.launch(); P.state = 'fly'; P.loadout && P.place({ deck: d, lx: spot.lx, lz: spot.lz });
-      IW.hud.toast(IW.touch ? 'Ready to launch: full throttle' : 'Ready to launch: full throttle (W)'); IW.emit('rearmed', d);
+      IW.hud.toast(READY); IW.emit('rearmed', d);
     }
   }
 

@@ -7,15 +7,19 @@
   const GATES = [[0, 230, 1700], [520, 320, 2800], [1350, 420, 3500], [1950, 330, 4500], [1500, 260, 5650]];
   const DRONES = { c: new V3(1100, 0, 7300), ring: 650, alt: 620 };
   const RAFT = new V3(-700, 0, 6900);
+  const HOME = IW.byTouch('On target. Bring her home, gear and hook down. Hold L if you want the landing officer to bring you in.', 'On target. Bring her home, gear and hook down. Hold Land if you want the landing officer to bring you in.');
   let G = null;
   IW.missions.register({
     id: 'school', num: 0, title: 'Flight School', kind: 'Training', mood: 'morning',
     line: 'Launch from the Resolute, fly the rings, hit the targets, land.',
     briefing: [
       'You are the newest pilot of the Resolute\'s fighter squadron. Before the squadron sails into the islands, the flight deck officer wants to see you launch, shoot, bomb and come back aboard in one piece.',
-      'On deck: full throttle and keep straight. The Kestrel lifts off past about 140 km/h. Gear up once you are climbing (G).',
-      'With a mouse, point where you want to go: the aircraft follows the camera. The small cross is where your guns hit. Practice bombs drop with B or right click: the ring on the water shows where they will land.',
-      'To land, lower the gear (G), slow down and come in from behind the carrier, or hold L and the landing officer will talk you down.'
+      IW.byTouch('On deck: full throttle and keep straight. The Kestrel lifts off past about 140 km/h. Gear up once you are climbing (G).',
+        'On deck: push the throttle bar all the way up and keep straight. The Kestrel lifts off past about 140 km/h. Once you are climbing, tap Gear to bring the wheels up.'),
+      IW.byTouch('With a mouse, point where you want to go: the aircraft follows the camera. The small cross is where your guns hit. Practice bombs drop with B or right click: the ring on the water shows where they will land.',
+        'The stick on the left flies the aircraft: pull it down to climb. The small cross is where your guns hit: hold Fire. Tap Bomb to drop a practice bomb: the ring on the water shows where it will land.'),
+      IW.byTouch('To land, lower the gear (G), slow down and come in from behind the carrier, or hold L and the landing officer will talk you down.',
+        'To land, tap Gear, slow down and come in from behind the carrier, or hold Land and the landing officer will talk you down.')
     ],
     loadout: { bombs: 2, rockets: 4 },
     medals: [
@@ -50,7 +54,7 @@
       };
       const raft = () => {
         M.obj('raft', 'Bomb the practice raft', { marker: () => RAFT });
-        M.when(() => U.alive('raft') === 0, () => { M.done('raft'); M.say('Instructor', 'On target. Bring her home, gear and hook down. Hold L if you want the landing officer to bring you in.'); land(); });
+        M.when(() => U.alive('raft') === 0, () => { M.done('raft'); M.say('Instructor', HOME); land(); });
         M.when(() => P.bombs === 0 && U.alive('raft') > 0 && IW.combat.bombs.length === 0 && !P.grounded, () => { M.say('Deck', 'Out of bombs? Land on the Resolute to rearm, then try again.'); });
       };
       const land = () => {

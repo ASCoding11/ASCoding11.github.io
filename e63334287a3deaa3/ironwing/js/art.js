@@ -643,12 +643,8 @@
   };
   const FAR = {}; let farM = null;
   const farMat = () => farM || (farM = (() => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 }); m.userData.linear = true; return m; })());
-  const DEN = { Int8Array: 127, Uint8Array: 255, Int16Array: 32767, Uint16Array: 65535 };
-  function rd(a, i, c) {   // one component, undoing meshopt's normalized quantisation (r128's getX doesn't)
-    const v = c === 0 ? a.getX(i) : c === 1 ? a.getY(i) : c === 2 ? a.getZ(i) : a.getW(i);
-    if (!a.normalized) return v; const arr = a.isInterleavedBufferAttribute ? a.data.array : a.array, d = DEN[arr.constructor.name];
-    return d ? Math.max(v / d, -1) : v;
-  }
+  // one component of a vertex. (three r187 unpacks the model files' whole numbers itself; doing it here a second time once shrank every far copy to a millimetre, so nothing on the ground was drawn past 700 m)
+  const rd = (a, i, c) => (c === 0 ? a.getX(i) : c === 1 ? a.getY(i) : a.getZ(i));
   function merged(root, parts) {
     root.updateMatrixWorld(true);
     const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), M = new THREE.Matrix4(), N = new THREE.Matrix3(), v = new THREE.Vector3();
