@@ -267,10 +267,10 @@
   }
 
   function onScreenClick(e) {
-    const b = e.target.closest('[data-act], .seg-b, .tog'); if (!b) return;
+    const b = e.target.closest('[data-act], [data-job], .seg-b, .tog'); if (!b) return;
     if (b.hasAttribute('data-slot')) { slotTab = b.getAttribute('data-slot'); armedItem = ''; drawGarage(); return; }
     if (b.hasAttribute('data-item')) { pickItem(b.getAttribute('data-item') | 0); return; }
-    if (b.hasAttribute('data-job')) { playJob(b.getAttribute('data-job')); return; }
+    if (b.hasAttribute('data-job')) { playJob(b.getAttribute('data-job'), b.hasAttribute('data-hot')); return; }
     const a = b.getAttribute('data-act'), G = SW.game;
     if (a === 'play') { G.start(); }
     else if (a === 'giveup') { G.resume(); if (SW.mission && SW.mission.abandon) SW.mission.abandon(); }
@@ -302,18 +302,20 @@
   function drawJobs() {
     const box = S.jobs.querySelector('.jobs-list'), ms = SW.mission, L = ms ? ms.list : []; box.textContent = '';
     for (let i = 0; i < L.length; i++) {
-      const d = L[i], st = ms.status(d), rec = SW.save.missions[d.id] || {}, row = el('div', 'job ' + st + (ms.active === d ? ' now' : ''), box), tx = el('div', 'job-t', row);
+      const d = L[i], st = ms.status(d), hot = !ms.canHot(d) ? 0 : ms.best(d, true) || -1, row = el('div', 'job ' + st + (ms.active === d ? ' now' : ''), box), tx = el('div', 'job-t', row);
       el('b', '', tx, st === 'locked' ? '???' : T(d.title)); el('span', '', tx, st === 'locked' ? T('Do {t} first.', { t: ms.missing(d).map((n) => T(n)).join(', ') })
         : d.repeat ? (SW.save.orders.n ? T('For {g}. Delivered {n}, best pay {c}.', { g: T(d.giver), n: SW.save.orders.n, c: fmtCash(SW.save.orders.best) }) : T('For {g}. As many as you like, and the pay goes up.', { g: T(d.giver) }))
-        : ms.active === d ? T('For {g}. You are on it.', { g: T(d.giver) }) : st === 'done' ? T('For {g}. Best time {t}.', { g: T(d.giver), t: fmtTime(num(rec.best, 0)) }) : T('For {g}. Its ring is on the map.', { g: T(d.giver) }));
-      if (ms.canReplay(d)) { const b = el('button', 'btn small', row); b.type = 'button'; b.setAttribute('data-job', d.id); el('span', 'face', b, ms.active === d ? T('Start over') : st === 'done' ? T('Play again') : T('Try again')); }
+        : ms.active === d ? T('For {g}. You are on it.', { g: T(d.giver) }) : st === 'done' ? T('For {g}. Best time {t}.', { g: T(d.giver), t: fmtTime(ms.best(d)) }) + (hot > 0 ? ' ' + T('Hot: {t}.', { t: fmtTime(hot) }) : '') : T('For {g}. Its ring is on the map.', { g: T(d.giver) }));
+      const now = ms.active === d, go = (label, h) => { const b = el('button', 'btn small' + (h ? ' hot' : ''), box2); b.type = 'button'; b.setAttribute('data-job', d.id); if (h) b.setAttribute('data-hot', '1'); el('span', 'face', b, label); }, box2 = ms.canReplay(d) ? el('div', 'job-go', row) : null;
+      if (box2) { go(now && !ms.hot ? T('Start over') : st === 'done' ? T('Play again') : T('Try again')); if (hot) go(now && ms.hot ? T('Start over') : T('Play hot'), 1); }
     }
     el('p', 'job-note', box, T('Playing a finished job again pays half, plus any bonus.'));
+    if (L.some(ms.canHot)) box.insertBefore(el('p', 'job-note hot', null, T('Play hot: the Patrol is after you from the start. Full pay, and its own best time.')), box.firstChild);
   }
-  function playJob(id) {
+  function playJob(id, hot) {
     const G = SW.game; subResume = false;
     if (SW.state === 'title') G.start(); else if (SW.state === 'pause') G.resume();
-    if (SW.state === 'play' && SW.mission) SW.mission.replay(id);
+    if (SW.state === 'play' && SW.mission) SW.mission.replay(id, hot);
   }
   // ---- the garage: one tab a slot, one button an item; an item that costs something takes a second press
   function drawGarage() {
@@ -350,7 +352,7 @@
   }
   function openResult(m, ok, detail) {
     const card = S.result, title = (m && (m.title || m.id)) || T('Job');
-    card.querySelector('.kicker').textContent = ok ? (detail && detail.replay ? T('Done again, half pay') : T('Job done')) : T('Job failed');
+    card.querySelector('.kicker').textContent = ok ? (detail && detail.hot ? T('Done hot, full pay') : detail && detail.replay ? T('Done again, half pay') : T('Job done')) : T('Job failed');
     card.querySelector('h2').textContent = T(String(title));
     let d = '';
     let t = '';
@@ -759,7 +761,7 @@
     SW.on('garage:worn', () => { if (sub === 'garage') drawGarage(); });
     SW.on('respawn', () => { timers.health = 0; lastHealth = null; });
     SW.on('heat:change', (lvl, old) => { if (lvl > (old || 0) && !calm() && D.heat.animate) D.heat.animate([{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
-    SW.on('heat:lost', () => H.toast(T('You lost them'), 3));
+    SW.on('heat:lost', () => SW.mission && SW.mission.active && SW.mission.hot ? H.toast(T('You lost them. It still counts as a hot run'), 5) : H.toast(T('You lost them'), 3));
     SW.on('heat:spotted', () => { if (clock - lastSpotToast > 5) { lastSpotToast = clock; H.toast(T('Spotted by the Harbor Patrol'), 2.4); } });
     SW.on('mission:start', () => { closeResult(); toasts.forEach((t) => t.node.remove()); toasts.length = 0; });      // a new job: nothing left over from the last one
     SW.on('mission:start', (m) => H.banner((m && (m.title || m.id)) || T('New job'), m && m.giver ? T('Job from {who}', { who: m.giver }) : T('New job')));

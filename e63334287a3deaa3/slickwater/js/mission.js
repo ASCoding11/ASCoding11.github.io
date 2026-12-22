@@ -30,20 +30,20 @@
      ctx.state                     the mission's own variables;  ctx.time  seconds since start
      ctx.phase(name)               set (or with no argument read) the phase; tests follow SW.mission.phase
    Events: mission:start (def), mission:objective (def, objective), mission:phase (def, name), mission:say (who, line),
-   mission:done (def, { reward (the bonus included), bonus, time, best (true for a new best time), bestTime, replay, note }), mission:fail (def, why), cash (amount, total).
+   mission:done (def, { reward (the bonus included), bonus, time, best (true for a new best time), bestTime, replay, hot, note }), mission:fail (def, why), cash (amount, total).
    A finished job can be played again from the Jobs list (SW.mission.replay): it pays half its reward (T.replayPay) plus any
-   bonus, so replays are for the time and new jobs for the money. When two jobs start at one place only the first shows. */
+   bonus, or all of it on a hot run (replay(id, true), jobs with hot: true), so replays are for the time and new jobs for the money. When two jobs start at one place only the first shows. */
 (function () {
   'use strict';
   const SW = window.SW;
-  const T = SW.TUNING.mission = { startR: 4, startSpeed: 2, startHold: 0.7, rearm: 2, chevronY: 7, chevronSpin: 0.9, beaconH: 90, beaconOpacity: 0.4, ringOpacity: 0.85, replayPay: 0.5, holdV: 0.35 };
+  const T = SW.TUNING.mission = { startR: 4, startSpeed: 2, startHold: 0.7, rearm: 2, chevronY: 7, chevronSpin: 0.9, beaconH: 90, beaconOpacity: 0.4, ringOpacity: 0.85, replayPay: 0.5, hotLevel: 2, holdV: 0.35 };
   // startR m (ring radius), startSpeed m/s, startHold s stopped in the ring, rearm m outside the ring before it can start again,
-  // chevronY m, chevronSpin rad/s, beaconH m, opacities 0..1, replayPay share of the reward, holdV m/s that still counts as standing still
+  // chevronY m, chevronSpin rad/s, beaconH m, opacities 0..1, replayPay share of the reward, hotLevel the heat a hot run starts with, holdV m/s that still counts as standing still
 
   const defs = [], byId = {};
   const MS = SW.missions = { list: defs, register: null, get: (id) => byId[id] || null };
   const M = SW.mission = { active: null, objective: null, phase: '', list: defs, start: null, fail: null, abandon: null, available: null, ctx: null,
-    clock: null, gauge: null, replay: null, replaying: false, status: null };      // clock: the running timer the HUD shows, or null; gauge: { label, v, bad } or null
+    clock: null, gauge: null, replay: null, replaying: false, hot: false, status: null };      // clock: the running timer the HUD shows, or null; gauge: { label, v, bad } or null
 
   // ---- the player, read defensively (player.js and vehicle.js may be missing)
   const P = () => SW.player || null;
@@ -161,20 +161,19 @@
     if (M.active !== def) return;
     const ctx = M.ctx, time = Math.round((ctx ? ctx.time : 0) * 10) / 10;
     if (kind === 'done') {
-      const own = arg && typeof arg === 'object', bonus = (own ? arg.bonus : arg) | 0, base = own && arg.share == null ? arg.pay | 0 : (def.reward | 0) * (own ? arg.share : 1) * (M.replaying ? T.replayPay : 1);
-      const reward = Math.round(base) + bonus, again = M.replaying;
-      teardown(def); M.phase = 'done'; M.replaying = false;
-      const rec = SW.save.missions[def.id] || {};
-      const was = typeof rec.best === 'number' && rec.best > 0 ? rec.best : 0, best = was ? Math.min(was, time) : time;
-      SW.save.missions[def.id] = { done: true, best: best };
+      const own = arg && typeof arg === 'object', bonus = (own ? arg.bonus : arg) | 0, base = own && arg.share == null ? arg.pay | 0 : (def.reward | 0) * (own ? arg.share : 1) * (M.replaying && !M.hot ? T.replayPay : 1);
+      const reward = Math.round(base) + bonus, again = M.replaying, hot = M.hot;
+      teardown(def); M.phase = 'done'; M.replaying = M.hot = false;
+      const cool = M.best(def), hots = M.best(def, true), was = hot ? hots : cool, best = was ? Math.min(was, time) : time;
+      const rec = SW.save.missions[def.id] = { done: true, best: hot ? cool : best }, h = hot ? best : hots; if (h) rec.hot = h;      // hot: the best time of a hot run, there only once one has been finished
       SW.save.cash = (SW.save.cash | 0) + reward;
       const p = P(); if (p) p.cash = (p.cash | 0) + reward;
       SW.store();
-      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time, best: was > 0 && time < was, bestTime: best, replay: again, note: (own && arg.note) || '' });
+      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time, best: was > 0 && time < was, bestTime: best, replay: again, hot: hot, note: (own && arg.note) || '' });
       SW.emit('cash', reward, p ? p.cash : SW.save.cash);
       if (SW.hud && SW.hud.banner) SW.hud.banner(SW.T('{t} done', { t: def.title }), '+$' + reward);
     } else {
-      teardown(def); M.phase = 'failed'; tried[def.id] = 1; M.replaying = false;
+      teardown(def); M.phase = 'failed'; tried[def.id] = 1; M.replaying = M.hot = false;
       SW.emit('mission:fail', def, arg);
       if (SW.hud && SW.hud.banner) SW.hud.banner(SW.T('Mission failed'), arg);
     }
@@ -196,16 +195,21 @@
   M.fail = (why) => { if (M.active) finish(M.active, 'fail', why || SW.T('Mission failed')); };
   /* A job again, from the Jobs list: a finished one (half pay), or one that went wrong (full pay). Whatever is going on stops, the heat is dropped, and the player stands at the
      start of the job with their own car (if they have one) beside them. */
-  M.replay = (id) => {
-    const def = byId[id], p = P(); if (!M.canReplay(def) || SW.state !== 'play' || !p) return false;
-    if (M.active) { teardown(M.active); M.replaying = false; }
+  M.replay = (id, hot) => {
+    const def = byId[id], p = P(); if (!(hot ? M.canHot(def) : M.canReplay(def)) || SW.state !== 'play' || !p) return false;
+    if (M.active) { teardown(M.active); M.replaying = M.hot = false; }
     if (SW.heat && SW.heat.clear) SW.heat.clear();
     const sp = startPoint(def), site = (SW.sites && typeof def.start === 'string' && SW.sites[def.start]) || null, st = (site && site.stand) || { x: sp.x, z: sp.z, yaw: 0 };
     if (p.place) p.place(st.x, st.z, st.yaw); if (typeof p.health === 'number') p.health = SW.TUNING.player.health;
     if (SW.garage && site && site.car) SW.garage.bring(site.car.x, site.car.z, site.car.yaw);
-    M.replaying = doneId(id); if (!M.start(id)) { M.replaying = false; return false; }
+    M.replaying = doneId(id); M.hot = !!hot; if (!M.start(id)) { M.replaying = M.hot = false; return false; }
+    if (hot && M.active === def && SW.heat && SW.heat.add) { SW.heat.easy = 0; SW.heat.add(T.hotLevel); if (SW.hud && SW.hud.toast) SW.hud.toast(SW.T('Hot run: the Patrol is after you already'), 5); }
     return true;
   };
+  /* A hot run: a finished job again with the Patrol after the player from the first second, for the full pay and a best time of its own. Only jobs marked
+     hot: true, where a chase at the start makes sense (DESIGN.md says why the others are not). Shaking them off early is fair play: the run stays hot. */
+  M.canHot = (def) => !!def && !!def.hot && doneId(def.id);
+  M.best = (def, hot) => { const r = SW.save.missions[def.id], t = r && r[hot ? 'hot' : 'best']; return typeof t === 'number' && isFinite(t) && t > 0 ? t : 0; };
   /* Done before, tried and failed since the page was opened, or going on now (that starts it over). */
   M.canReplay = (def) => !!def && !def.repeat && canStart(def) && (doneId(def.id) || !!tried[def.id] || M.active === def);
   /* What the Jobs list shows for a job: 'done', 'open', or 'locked'; repeat jobs are 'open' for good. */
@@ -302,7 +306,7 @@
     },
     reset() {
       if (M.active) { const d = M.active; teardown(d); }
-      M.phase = ''; M.replaying = false; suppress(false); hidePrompt();
+      M.phase = ''; M.replaying = M.hot = false; suppress(false); hidePrompt();
       dirty = true; layout(); disarmAll();
     },
     step(dt) {

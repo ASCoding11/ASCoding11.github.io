@@ -39,7 +39,7 @@
     return { x: pier.x + 30, z: pier.z + 30, yaw: 0 };   // no yard nearby (should not happen with this map)
   }
   SW.missions.register({
-    id: 'borrowed-time', no: 1, title: 'Borrowed Time', giver: 'Odell', start: 'pier', requires: null, reward: 400,
+    id: 'borrowed-time', no: 1, title: 'Borrowed Time', giver: 'Odell', start: 'pier', requires: null, reward: 400, hot: true,
     brief: 'A rival crew left my coupe in a dock yard. Bring it home to my garage. That one, not another.',
     setup(ctx) {
       if (SW.heat && !SW.save.missions['borrowed-time']) SW.heat.easy = T.easyUnits;      // everybody's first chase
