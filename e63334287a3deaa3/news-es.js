@@ -7,6 +7,22 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tower Defense is a real little world now": "Tower Defense ahora es un pequeño mundo de verdad",
+    "Brand-new 3D look!": "¡Nuevo look en 3D!",
+    "All six towers are rebuilt, and each one changes as it levels up: crossbows, barrel mortars, a swinging frost bell, sparking coils, lances and a golden sun": "Las seis torres son nuevas y cambian al subir de nivel: ballestas, morteros de barril, una campana de hielo que se balancea, bobinas con chispas, lanzas y un sol dorado",
+    "Meet the Gloom up close: Skitters scurry on six legs, Duskmoths flap, Splitblobs wobble, and the Gloomwarden stomps in with a crown": "Mira al Gloom de cerca: los Skitters corren con seis patas, los Duskmoths aletean, los Splitblobs tiemblan y el Gloomwarden llega con corona",
+    "Every map is a proper island, with cobbled roads, street lanterns, lily ponds, cliffs and waves rolling in": "Cada mapa es una isla de verdad, con caminos empedrados, faroles, estanques con nenúfares, acantilados y olas",
+    "Health bars now show how much health is left. Before, they looked empty": "Las barras de vida ahora muestran cuánta vida queda. Antes parecían vacías",
+    "Tower Defense": "Tower Defense",
+    "Asteroid Run goes solid: eight new runners, tiles you can almost touch and a sky full of rocks": "Asteroid Run toma cuerpo: ocho corredores nuevos, baldosas que casi puedes tocar y un cielo lleno de rocas",
+    "New runners and tunnels": "Nuevos corredores y túneles",
+    "All eight runners are full 3D models with swinging arms and legs, and each one carries the last spark on its back": "Los ocho corredores son modelos 3D completos que mueven brazos y piernas, y cada uno lleva la última chispa en la espalda",
+    "Every zone has its own kind of tile: metal panels, frost, rubble, glowing circuits and more": "Cada zona tiene su propio tipo de baldosa: paneles de metal, escarcha, escombros, circuitos brillantes y más",
+    "Cracked tiles break into pieces that drop one by one, ice has cracks deep inside, and goo bubbles": "Las baldosas agrietadas se rompen en trozos que caen uno a uno, el hielo tiene grietas por dentro y la baba burbujea",
+    "Look through the holes: stars, clouds, planets and drifting rocks": "Mira por los agujeros: estrellas, nubes, planetas y rocas a la deriva",
+    "Miss a jump and the camera looks down as your runner tumbles away": "Si fallas un salto, la cámara mira hacia abajo mientras tu corredor cae dando vueltas",
+    "The levels, speeds and jumps are exactly the same, so your best times still count": "Los niveles, las velocidades y los saltos son exactamente iguales, así que tus récords siguen valiendo",
+    "Asteroid Run": "Asteroid Run",
     "Bed Battles: faster fights, real loot drops": "Bed Battles: peleas más rápidas y botín de verdad",
     "Faster, snappier fights": "Peleas más rápidas",
     "Bed Battles": "Bed Battles",

@@ -122,6 +122,7 @@
       // slide: C while sprinting drops you low and carries you forward, then leaves you crouched
       if (I.slideP && P.sprintK > 0.5 && P.grounded && P.slideT <= 0) { P.slideT = 0.85; slx = -Math.sin(P.yaw); slz = -Math.cos(P.yaw); I.crouch = true; I.prone = false; MO.audio && MO.audio.play('cloth', { vol: 0.9 }); MO.audio && MO.audio.play('step_mud', { vol: 0.6 }); P.noise = Math.max(P.noise, 0.7); }
       P.slideT = Math.max(0, P.slideT - dt); const sliding = P.slideT > 0;
+      if (MO.mp && I.prone) { I.prone = false; I.crouch = true; }      // (Warzone: the soldier the others see can't lie down, so nobody may)
       let wantProne = I.prone && !sliding; if (!wantProne && P.proneK > 0.5 && MO.phys.blocked(P.pos.x, P.pos.y, P.pos.z, RAD * 0.8, 1.2)) wantProne = true;
       if (I.jumpP && P.proneK > 0.5) { I.prone = false; I.crouch = true; I.jumpP = false; }
       P.proneK = MO.damp(P.proneK, wantProne ? 1 : 0, 6, dt);
@@ -207,7 +208,8 @@
     if (Math.abs(cam.fov - fov) > 0.01) { cam.fov = fov; cam.updateProjectionMatrix(); }
     const u = MO.R.mFinal.uniforms; u.uHurt.value = MO.damp(u.uHurt.value, hurtK, 10, dt); u.uLow.value = MO.damp(u.uLow.value, P.alive ? MO.sat((45 - P.hp) / 45) : 1, 6, dt); u.uAim.value = P.aimK;
     const bt = P.alive ? Math.pow(MO.sat((P.cap - P.hp) / P.cap * 1.3), 0.8) : 1; blood = bt > blood ? MO.damp(blood, bt, 14, dt) : Math.max(bt, blood - dt * 0.17); wet = Math.max(0, wet - dt * 0.2);      // the lens (above): in at once, out slowly
-    for (const q of SPL) q.w = Math.max(0, q.w - dt * 0.15); if (u.uBl) { u.uBl.value.set(blood, wet, MO.settings.blood === false ? 0 : 1, cam.aspect); u.uSp.value = SPL; }
+    for (const q of SPL) q.w = Math.max(0, q.w - dt * 0.15); if (u.uBl) { u.uBl.value.set(MO.mp ? Math.min(blood, 0.35) : blood, wet, (MO.mp ? MO.mp.blood : MO.settings.blood) === false ? 0 : 1, cam.aspect);      // (Warzone: the middle of the view stays clear, and it is mud unless the player chose blood there himself)
+      u.uSp.value = SPL; }
     P.bob = bob; P.bobAmp = amp; P.landK = land; P.stepPh = stepPh; P.landY = bounce.x; P.winded = winded;      // (weapon.js: the gun's bob and its push down on landing)
   };
 })();

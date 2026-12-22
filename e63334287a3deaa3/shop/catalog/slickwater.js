@@ -1,34 +1,29 @@
-// Grand Burglary: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Grand Burglary: new items for later, not on sale yet. Drawn by slickwater/locker.js, by slot and number.
 // Priced like GTA Online; the price rows are in GTA$ (GTA Online, Tiger Shark Card).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
   game: 'slickwater', name: 'Grand Burglary', prefix: 'sl', like: 'GTA Online', bench: 'gta',
   prices: {
     paint: [10000, 20000, 25000, 50000, 75000],
-    wheels: [10000, 25000, 30000, 50000, 75000],
     horn: [5000, 10000, 25000, 50000, 90000],
     livery: [18000, 25000, 35000, 43000, 75000],
     outfit: [10000, 25000, 50000, 100000, 250000],
     mask: [5000, 10000, 25000, 50000, 100000]
   },
   slots: [
-    ['paint', 'Resprays',
-      'c: Getaway Teal, Harbour Grey, Sandy Beige, Brick Red, Ink Navy | u: Mint Cream, Olive Drab, Sunset Orange, Midnight Caper' +
-      ' | r: Plum Velvet, Lemon Flash, Pearl Moon | e: Rose Gold Shimmer, Aurora Chameleon | l: Golden Hour Gleam #FFC93C #7A5410'],
-    ['wheels', 'Wheels',
-      'c: Plain Steel, Classic Hubcaps, Painted Spokes, Whitewall Cruisers | u: Chrome Twist, Mesh Rims, Dune Racers' +
-      ' | r: Copper Spinners, Neon Ring Wheels #3DE0D0 #0B3C4A | e: Starburst Alloys, Rainbow Spin Wheels | l: Golden Halo Wheels'],
-    ['horn', 'Horns',
-      'c: Standard Honk, Soft Beep, Cheeky Toot | u: Double Chirp, Harbour Foghorn, Jazzy Sax Blare | r: Tiny Bike Bell, Caper Whistle | e: Opera Fanfare' +
-      ' | l: Golden Trumpet Salute'],
-    ['livery', 'Liveries',
-      'c: Plain Stripe, Twin Racing Stripes, Checker Band, Harbour Waves | u: Star Spangle, Diamond Plate, Flame Tips | r: Tiger Sprint, Midnight Caper Wrap' +
-      ' | e: Neon Grid Wrap, Skyline Sunset | l: Golden Crown Wrap'],
     ['outfit', 'Outfits',
-      'c: Casual Hoodie, Denim Jacket Set, Striped Tee Set, Harbour Raincoat, Night Courier Outfit' +
-      ' | u: Dockside Overalls, Cat Burglar Black, Midnight Caper Suit, Teal Tracksuit | r: Beach Day Outfit, Velvet Tux Set, Tailored Charcoal Suit' +
-      ' | e: Neon Night Jacket, Aurora Evening Gown | l: Golden Heist Tux #FFC93C #7A5410'],
-    ['mask', 'Masks',
-      'c: Plain Bandana, Striped Scarf Mask, Domino Mask | u: Fox Mask, Paper Bag Mask, Cat Eye Mask | r: Masquerade Mask, Neon Visor' +
-      ' | e: Glitter Harlequin Mask | l: Golden Phantom Mask #FFC93C #7A5410']
+      'c: Deckhand Stripes #F6F1E4 #2F8F95 | u: Harbor Raincoat #F4C430 #2F8F95, Bike Courier #2F9FA5 #FF7A59 | r: Velvet Tuxedo #8A2F7A #1C1626' +
+      ' | e: Neon Night Jacket #4A35A0 #45F0FF | l: Golden Heist Tux #FFC93C #7A5410'],
+    ['mask', 'Hats and masks',
+      'c: Knotted Bandana #2F8F95 #F6F1E4, Paper Bag #C9A06A #4A3320 | u: Flat Cap #8C8460 #5C573E, Fox Head #EE7A2E #F6F1E4 | r: Masquerade Plume #8A3FC0 #2FC0B0' +
+      ' | e: Brass Diver #D09A3C #3F9FAC | l: Golden Phantom #FFC93C #2A1F4A'],
+    ['paint', 'Paint',
+      'c: Taffy Pink #F27FB2 #8E2F5E | u: Ruby Velvet #A80F30 #FF9AA8 | r: Lilac Flake #A893E6 #F4E6FF | e: Aurora Chameleon #17B58F #7A3FE0' +
+      ' | l: Golden Hour Gleam #FFC93C #FF5A2A'],
+    ['livery', 'Liveries',
+      'c: Twin Racing Stripes #F6F1E4 #14202A | u: Harbor Waves #2F8F95 #F6F1E4 | r: Tiger Sprint #F28A24 #1E1712 | e: Neon Grid Wrap #45F0FF #FF4FB8' +
+      ' | l: Golden Crown Wrap #FFC93C #7A1230'],
+    ['horn', 'Horns',
+      'c: Slide Whistle #FF7A59 #2F8F95 | u: Bicycle Bell #D8E2E8 #7D8B92 | r: Steel Drum #C4CED6 #D8433A | e: Fairground Organ #E2B23E #8A3FC0' +
+      ' | l: Grand Fanfare #FFC93C #7A1230']
   ]
 });

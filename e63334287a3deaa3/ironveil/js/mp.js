@@ -19,10 +19,18 @@
      grenade already find them. Both sides see it that way round: on every screen you are the paratroopers.
    - WHO DECIDES A HIT: the one who fired. Your screen tests your round against the other players as it shows them
      (drawn a little in the past, netsmooth.js) and tells the man hit; his screen takes the health off and says so if
-     it killed him. So what looks like a hit to you is a hit. It also means a changed page could cheat: this is for
-     playing with friends. Checking shots on the server is the next step, and is not done here.
-   - The first to join is the host; the host only starts the match, keeps the score in `round` and ends it. If the
-     host leaves, the next oldest player is the host.
+     it killed him. So what looks like a hit to you is a hit.
+   - WHAT IS CHECKED (nothing here runs on a server, so each page checks the others): a player writes only his own node, and
+     his hits, grenades and falls travel on it (`e`, the last few, numbered), so nobody can speak for somebody else. A hit counts
+     only from a living man of the other side in this match, for no more than his gun does, no faster than it fires, a butt only
+     from beside you (allowed()). A kill is counted only from the man who fell, once a life. A change to `round` that is not a
+     valid next step is ignored and put right (onRound). What this can NOT stop: a changed page that aims for its player, sees
+     through walls or refuses to fall. That needs a server that runs the match.
+   - The first to join is the host, who starts the match. The judge (the oldest player IN the match) keeps the score in `round`
+     and ends it, so a host who quits to the room does not leave the rest in a match with no end; every page also ends it by
+     itself a few seconds after time or the limit.
+   - Two waits: a man not heard from for TV.live is not drawn; he is out of the room only after TV.here (browsers slow the
+     timers of a hidden tab to about one a minute, and the relay takes a dropped player away by itself).
    Numbers are in MO.TUNE.versus. */
 (function () {
   'use strict';
@@ -39,12 +47,19 @@
     protect: 2.5,               // seconds after coming back when nothing can hurt you (over as soon as you fire)
     send: 50,                   // milliseconds between position updates in a match (20 a second)
     idle: 2000,                 // the same in the lobby (only to say you are still there)
-    live: 12000,                // a player not heard from for this long is gone
+    live: 12000,                // a player not heard from for this long is not drawn
+    here: 90000,                // and for this long is out of the room
+    afk: 90,                    // seconds without touching anything before you are taken out of a match with others
+    afkRoom: 180,               // the same, out of a Quick match room
+    practice: 4,                // soldiers to practice on while nobody else is in the match
     head: { rifle: 200, smg: 60 },      // a round in the head: the rifle kills, the Thompson takes two
     melee: [90, 200],           // the rifle butt: from the front, from behind
     blast: 1.6,                 // a grenade against the campaign's (95 at its middle, nothing at 6 m): here it kills a whole man within about 2 m
     maxHit: 200                 // no single hit takes more than this, whatever the message says
   };
+  /* QUICK MATCH (open rooms with strangers): its button shows only when this is true. The owners decide at the opening, because a
+     changed page can still cheat there (WHAT IS CHECKED, above). Rooms with friends don't need it. */
+  const QUICK_MATCH = false;
   const TEAMS = ['Able', 'Baker'], PREFIX = 'mo', PATH = '/e63334287a3deaa3/warzone/';
   let UI = null, def = null;
 
@@ -86,7 +101,7 @@
   const script = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error(BLOCKED)); document.head.appendChild(s); });
   const cleanName = (s) => { s = String(s || '').replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 14); try { if (window.NameFilter && NameFilter.clean) s = NameFilter.clean(s); } catch (e) {} return s; };
   const Net = MP.net = {
-    ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(), sentAt: 0,
+    ready: false, uid: null, db: null, offset: 0, room: null, refs: null, j: 0, others: new Map(), sentAt: 0, off: false, pub: false, looseT: 0,
     now() { return Date.now() + this.offset; },
     async init() {
       if (this.ready) return;
@@ -100,36 +115,65 @@
       this.ready = true;
     },
     live(o) { return !!o && this.now() - o.ts < TV.live; },
-    async join(code) {
+    here(o) { return !!o && this.now() - o.ts < TV.here; },
+    loose() { return performance.now() < this.looseT; },      // just in, or just back: events were missed, so take the room's word for the score
+    async count(code) { let n = 0; (await timeout(this.db.ref('rooms/' + PREFIX + '-' + code + '/players').once('value'), 10000, BLOCKED)).forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) n++; }); return n; },
+    /* your whole entry, and its removal if you drop: at the start, and again whenever the room has lost it (a line down for longer than the relay waits) */
+    full() { const o = { n: me.name, j: this.j, tm: me.tm, sz: size, ts: Math.round(this.now()) }; if (myLook()) o.ck = this.ck = myLook(); if (MP.state === 'match' && round) { o.rid = round.id; o.k = me.k; o.d = me.d; if (document.hidden) o.aw = 1; } return o; },
+    put() { if (!this.refs || this.gone) return Promise.resolve(); this.sentAt = performance.now(); const p = this.refs.me.set(this.full()); this.refs.me.onDisconnect().remove(); return p; },
+    back() { if (!this.refs) return; this.looseT = performance.now() + 10000; this.evs = this.evs.filter((e) => e.k === 'k'); this.put().catch(() => {}); if (MP.state === 'match') send(true); },
+    /* the clock again, once the page has stopped loading (the first reading is taken while it is busiest, and was up to 0.4 s out): the server's own time written and read back, the quickest of four */
+    async clock() { let best = null; for (let i = 0; i < 4 && this.refs; i++) { const r = this.refs.me.child('t'), t0 = Date.now(); try { await r.set({ '.sv': 'timestamp' }); const t1 = Date.now(), v = (await r.once('value')).val(); if (typeof v === 'number' && (!best || t1 - t0 < best[0])) best = [t1 - t0, v - (t0 + t1) / 2]; } catch (e) { return; } }
+      if (best && best[0] < 600) this.offset = Math.round(best[1]); if (this.refs) this.refs.me.child('t').remove().catch(() => {}); },
+    async join(code, pub) {
       const room = PREFIX + '-' + code, ref = this.db.ref('rooms/' + room);
       const snap = await timeout(ref.child('players').once('value'), 10000, BLOCKED); let n = 0, tm = [0, 0], hj = Infinity, hs = 0;
-      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && this.now() - (+v.ts || 0) < TV.live) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; if ((+v.j || 0) < hj) { hj = +v.j || 0; hs = v.sz | 0; } } });
-      if (n) size = clamp(hs || TV.perTeam, 1, TV.perTeam);      // (an empty room: yours, at the size you last chose)
+      const own = snap.val() && snap.val()[this.uid]; if (own && own.j && this.now() - (+own.ts || 0) < 6000) throw new Error('This browser is already in a room. Use that tab, or close it and try again in a few seconds.');      // (one sign-in for all its tabs: they would share one soldier)
+      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; if ((+v.j || 0) < hj) { hj = +v.j || 0; hs = v.sz | 0; } } });
+      if (n) size = clamp(hs || TV.perTeam, 1, TV.perTeam); if (pub) size = TV.perTeam;      // (an empty room: yours, at the size you last chose)
       if (n >= size * 2) throw new Error(T('That room is full. Try another code.'));
-      this.room = room; this.code = code; this.others.clear(); this.j = Math.round(this.now()); me.tm = tm[1] < tm[0] ? 1 : 0;
-      this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: ref.child('round'), ev: ref.child('ev') };
-      const first = { n: me.name, j: this.j, tm: me.tm, sz: size, ts: Math.round(this.now()) }; if (myLook()) first.ck = this.ck = myLook();
-      await timeout(this.refs.me.set(first), 10000, BLOCKED);
-      this.refs.me.onDisconnect().remove();
+      this.room = room; this.code = code; this.pub = !!pub; this.gone = false; this.looseT = performance.now() + 10000; round = null; this.others.clear(); this.j = Math.round(this.now()); me.tm = tm[1] < tm[0] ? 1 : 0;
+      this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: ref.child('round') };
+      await timeout(this.put(), 10000, BLOCKED);
       const up = (s) => { if (s.key !== this.uid) onNode(s.key, s.val()); };
       this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
-      this.refs.players.on('child_removed', (s) => { if (s.key !== this.uid) onGone(s.key); });
+      this.refs.players.on('child_removed', (s) => { if (s.key !== this.uid) onGone(s.key); else this.back(); });
       this.refs.round.on('value', (s) => onRound(s.val()));
-      const t0 = this.now() - 4000; this.refs.ev.on('child_added', (s) => { const v = s.val(); if (v && v.from !== this.uid && (+v.ts || 0) > t0) onEv(v); });
-      try { history.replaceState(null, '', location.pathname + '#' + room); } catch (e) {}
+      let was = false; this.info = (s) => { const up = !!s.val(); if (up && this.off) this.back(); if (was || up) this.off = !up; was = was || up; netNote(); }; this.db.ref('.info/connected').on('value', this.info);
+      clearInterval(this.beat); this.beat = setInterval(beat, 1000); clearTimeout(this.clk); this.clk = setTimeout(() => { if (MP.state === 'lobby' && !document.hidden) this.clock(); }, 4000);
+      if (!pub) try { history.replaceState(null, '', location.pathname + '#' + room); } catch (e) {}
     },
     leave() {
-      if (this.refs) { const r = this.refs; try { r.players.off(); r.round.off(); r.ev.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
-      this.refs = null; this.room = null; this.others.clear();
-      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      clearInterval(this.beat); clearTimeout(this.clk); if (this.info) { try { this.db.ref('.info/connected').off('value', this.info); } catch (e) {} this.info = null; } this.off = false; netNote();
+      if (this.refs) { const r = this.refs; try { r.players.off(); r.round.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+      const had = !!this.refs; this.refs = null; this.room = null; this.pub = false; this.evs = []; this.others.clear();
+      if (had) try { history.replaceState(null, '', location.pathname); } catch (e) {}      // (an invite link that failed to join stays in the address, to try again)
     },
     upd(o) { if (!this.refs) return; o.ts = Math.round(this.now()); this.sentAt = performance.now(); this.refs.me.update(o).catch(() => {}); },
-    ev(o) { if (!this.refs) return; o.from = this.uid; o.ts = Math.round(this.now()); const r = this.refs.ev.push(); r.set(o).catch(() => {}); setTimeout(() => r.remove().catch(() => {}), 6000); },
+    /* tell the room something: on your own node, the last few, each with a number that only goes up (hits stay 1.5 s, the rest 6 s) */
+    evs: [], evN: 0,
+    ev(o) { if (!this.refs) return; const t = Math.round(this.now()); this.evN = o.c = Math.max(this.evN + 1, t); this.evs = this.evs.filter((e) => t - e.c < (e.k === 'h' ? 1500 : 6000)).slice(-15); this.evs.push(o); this.evNew = true; send(true); },
     /* the host: whoever has been in the room longest */
-    hostId() { let best = this.uid, bj = this.j; for (const [k, v] of this.others) { if (!this.live(v)) continue; if (v.j < bj || (v.j === bj && k < best)) { best = k; bj = v.j; } } return best; },
+    hostId() { let best = this.uid, bj = this.j; for (const [k, v] of this.others) { if (!this.here(v)) continue; if (v.j < bj || (v.j === bj && k < best)) { best = k; bj = v.j; } } return best; },
     host() { return !!this.refs && this.hostId() === this.uid; },
+    /* the judge: the same among those in the match with the game in front of them */
+    judgeId() { let best = MP.state === 'match' && !document.hidden ? this.uid : '', bj = best ? this.j : Infinity; for (const [k, v] of this.others) { if (!this.live(v) || !inMatch(v) || v.aw) continue; if (v.j < bj || (v.j === bj && k < best)) { best = k; bj = v.j; } } return best; },
+    judge() { return !!this.refs && this.judgeId() === this.uid; },
     setRound(o) { if (this.refs) this.refs.round.set(o).catch(() => {}); }
   };
+  function netNote() { const e = $('mp-net'); if (e) e.classList.toggle('on', !!Net.refs && Net.off); }
+  /* once a second, by a timer: drawing stops in a hidden tab, and a player must not fall out of the room for looking at another one */
+  let actT = performance.now(), overAt = 0, autoT = 0; ['keydown', 'pointerdown', 'pointermove', 'mousemove', 'touchstart', 'touchmove', 'wheel'].forEach((k) => addEventListener(k, () => { actT = performance.now(); }, { capture: true, passive: true }));
+  function beat() {
+    if (!Net.refs) return; const now = performance.now(), idle = (now - actT) / 1000; if (now - Net.sentAt >= TV.idle - 100) Net.upd({});
+    if (MP.state === 'match') { endCheck(); if (idle > TV.afk && foes()) { note('You were away, so you left the match.'); UI.toTitle(); } return; }
+    if (!Net.pub) return;
+    if (idle > TV.afkRoom) { leaveRoom(); err(T('You were away, so you left the room.')); return; }
+    if (MP.state === 'over') { if (overAt && now - overAt > 12000) UI.toTitle(); return; }
+    // a Quick match room starts by itself with two in it, a few seconds after the second is there
+    if (MP.state === 'lobby' && Net.host() && !going() && [...others.values()].some((o) => Net.here(o))) { if (!autoT) autoT = now; else if (now - autoT > 6000) { autoT = 0; start(); } } else autoT = 0;
+  }
+  document.addEventListener('visibilitychange', () => { if (Net.refs) Net.upd({ aw: document.hidden ? 1 : null }); });
 
   /* ------------------------------------------------------------------ you, the others, the match */
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem('ironveil:mp' + k); localStorage.setItem('ironveil:mp' + k, v); } catch (e) {} return null; };
@@ -150,13 +194,18 @@
   const made = {}; function tailor() { for (const o of others.values()) { const it = Net.live(o) && wears(o).outfit; if (it) for (const k of o.tm === me.tm ? ['f'] : ['s', 'r']) if (!made[k + it.no]) { made[k + it.no] = 1; MO.enemies.dress(k, 100 + it.no); return; } } }
   const others = Net.others;      // uid -> { n, tm, j, ts, k, d, rid, s: the newest state, pup: his soldier here, snaps, lag, sn, life }
   const inMatch = (o) => !!round && o.rid === round.id;
+  const foes = () => { for (const o of others.values()) if (inMatch(o) && Net.here(o) && o.tm !== me.tm) return true; return false; }, anyone = () => { for (const o of others.values()) if (inMatch(o) && Net.here(o)) return true; return false; };
+  /* a match is on: started, time left, and somebody in it (or it began this moment) */
+  const going = () => !!round && round.st === 'play' && TV.time - (Net.now() - round.t0) / 1000 > 5 && (Net.now() - round.t0 < 10000 || MP.state === 'match' || anyone());
+  MP.blood = store('blood') === '1'; MP.setBlood = (on) => { MP.blood = !!on; store('blood', on ? '1' : '0'); };      // red on the screen as you are hurt: only for a player who chose it here
   const teamOf = (uid) => (uid === Net.uid ? me.tm : (others.get(uid) || {}).tm);
   const nameOf = (uid) => (uid === Net.uid ? me.name : (others.get(uid) || {}).n || '?');
 
   function onNode(uid, v) {
-    if (!v || typeof v !== 'object') return;
-    const o = others.get(uid) || { snaps: [], lag: NetSmooth.lag(), sn: -1, life: -1, pup: null }; const was = o.tm;
-    o.n = cleanName(v.n) || 'Para'; o.j = +v.j || 0; o.tm = v.tm === 1 ? 1 : 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || ''; o.sz = clamp(v.sz | 0, 0, TV.perTeam);
+    if (!v || typeof v !== 'object' || !+v.j) return;      // (no j: what is left of an entry the room has dropped, until he writes it whole again)
+    const o = others.get(uid) || { j: +v.j > Net.now() - 216e5 && +v.j < Net.now() + 10000 ? +v.j : Math.round(Net.now()), snaps: [], lag: NetSmooth.lag(), sn: -1, life: -1, pup: null }; const was = o.tm;
+    o.n = cleanName(v.n) || 'Para'; if (was === undefined || !inMatch(o) || v.rid !== o.rid) o.tm = v.tm === 1 ? 1 : 0; o.aw = !!v.aw;      // (nobody changes sides in a match)
+     o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || ''; o.sz = clamp(v.sz | 0, 0, TV.perTeam);
     o.ck = typeof v.ck === 'string' && /^[0-9a-z]{3}$/.test(v.ck) ? v.ck : ''; if (o.ck && MO.needLooks) MO.needLooks();
     if (!others.has(uid)) { others.set(uid, o); if (MP.state === 'match') say(T('{n} joined', { n: o.n })); }
     if (was !== undefined && was !== o.tm && o.pup) dropPup(o);      // (changed sides: he is made again in the other uniform)
@@ -164,28 +213,55 @@
     if (s && inMatch(o) && o.ts > (o.seen || 0)) { o.seen = o.ts;
       const st = { t: o.ts, x: clamp(+s[0] || 0, -80, 80), y: clamp(+s[1] || 0, -5, 30), z: clamp(+s[2] || 0, -90, 90), h: +s[3] || 0, p: clamp(+s[4] || 0, -1.5, 1.5) };
       const life = s[12] | 0; if (life !== o.life) { o.life = life; o.snaps.length = 0; o.lag.reset(); if (o.pup) dropPup(o); }      // back in at another place: never glide there from where he fell
-      o.f = s[5] | 0; o.hp = clamp(+s[6] || 0, 0, 100); o.gun = s[7] | 0;
+      if ((o.f & 16) && !(s[5] & 16)) o.downAt = Net.now(); o.f = s[5] | 0; o.hp = clamp(+s[6] || 0, 0, 100); o.gun = s[7] | 0;
       if (o.lag.note(st.t, Net.now())) { o.snaps.push(st); if (o.snaps.length > 30) o.snaps.shift(); }
       const sn = s[8] | 0; if (o.sn >= 0 && sn !== o.sn && o.pup && o.pup.alive) shotFx(o, +s[9] || 0, +s[10] || 0, +s[11] || 0); o.sn = sn; }
+    { const E = Array.isArray(v.e) ? v.e : v.e && typeof v.e === 'object' ? Object.values(v.e) : [], fresh = o.ec === undefined; let top = o.ec || 0;
+      for (const e of E) { if (!e || typeof e !== 'object' || !(+e.c > (o.ec || 0))) continue; top = Math.max(top, +e.c); if (!fresh && +e.c < Net.now() + 5000) onEv(uid, o, e); } o.ec = Math.min(top, Net.now() + 5000); }
     if (MP.state === 'lobby') lobby();
   }
   function onGone(uid) { const o = others.get(uid); if (!o) return; if (o.pup) dropPup(o); others.delete(uid); if (MP.state === 'match') say(T('{n} left', { n: o.n })); if (MP.state === 'lobby') lobby(); }
   function onRound(v) {
-    const was = round; round = v && typeof v === 'object' && v.id ? { id: String(v.id), st: v.st, t0: +v.t0 || 0, sc: Array.isArray(v.sc) ? [v.sc[0] | 0, v.sc[1] | 0] : [0, 0], lim: clamp(v.lim | 0, 0, 99) } : null;
-    if (round && was && was.id === round.id) { sc[0] = Math.max(sc[0], round.sc[0]); sc[1] = Math.max(sc[1], round.sc[1]); } else if (round) sc = round.sc.slice();
-    if (round && round.st === 'play' && MP.state === 'lobby' && (!was || was.id !== round.id || was.st !== 'play') && Net.now() - round.t0 < 8000) enter();      // the host has started it: everyone in the lobby goes in
-    else if (round && round.st === 'over' && MP.state === 'match') over();
+    const was = round, n = v && typeof v === 'object' && v.id ? { id: String(v.id).slice(0, 12), st: v.st === 'over' ? 'over' : 'play', t0: +v.t0 || 0, sc: Array.isArray(v.sc) ? [clamp(v.sc[0] | 0, 0, 999), clamp(v.sc[1] | 0, 0, 999)] : [0, 0], lim: clamp(v.lim | 0, 1, 99), mv: String(v.mv || '') } : null;
+    if (!nextStep(was, n)) { if (was && Net.judge() && performance.now() - fixT > 2000) { fixT = performance.now(); setTimeout(() => { if (round === was && Net.judge()) Net.setRound(asSent()); }, 300); } return; }
+    round = n;
+    if (n && was && was.id === n.id) { if (MP.state === 'match' && !Net.loose()) spare -= Math.max(0, n.sc[0] - sc[0]) + Math.max(0, n.sc[1] - sc[1]); sc[0] = Math.max(sc[0], n.sc[0]); sc[1] = Math.max(sc[1], n.sc[1]); } else if (n) { sc = n.sc.slice(); spare = 3; }
+    if (n && n.st === 'play' && (MP.state === 'lobby' || MP.state === 'over') && (!was || was.id !== n.id || was.st !== 'play') && Net.now() - n.t0 < 8000) {      // the host has started it: everyone in the room goes in, also one still reading the last scores
+      if (n.mv === Net.uid) { me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); } show(''); enter(); }
+    else if (n && n.st === 'over' && MP.state === 'match') over();
     if (MP.state === 'lobby') lobby();
   }
-  function onEv(v) {
-    if (MP.state !== 'match' || !round || v.r !== round.id) return; const P = MO.player, from = String(v.from || '');
+  /* may `round` go from a to b? In a match your own count says how far the score can have come. */
+  let fixT = 0, spare = 3; const asSent = () => ({ id: round.id, st: round.st, t0: round.t0, sc: sc.slice(), lim: round.lim });
+  function nextStep(a, b) {
+    if (b && (TV.limits.indexOf(b.lim) < 0 || b.t0 > Net.now() + 10000)) return false;
+    if (MP.state !== 'match' || !a || a.st === 'over') return true;
+    if (!b || b.id !== a.id) return false;      // nobody swaps or removes the match you are in
+    if (b.t0 !== a.t0 || b.lim !== a.lim) return false;
+    if (Net.loose()) return true;
+    if (Math.max(0, b.sc[0] - sc[0]) + Math.max(0, b.sc[1] - sc[1]) > spare) return false;      // (three in a whole match may come this way: falls you never heard of)
+    return b.st !== 'over' || TV.time - (Net.now() - a.t0) / 1000 < 5 || Math.max(sc[0], sc[1]) >= a.lim - 3;
+  }
+  /* no faster than it can be done: `n` at once, then `rate` a second */
+  function often(o, key, n, rate) { const B = o.bk = o.bk || {}, t = performance.now(), b = B[key] = B[key] || { v: n, t: t }; b.v = Math.min(n, b.v + (t - b.t) / 1000 * rate); b.t = t; if (b.v < 1) return false; b.v--; return true; }
+  const GUN = { smg: { max: 26, n: 10, rate: 12.5 }, rifle: { max: 85, n: 4, rate: 5.5 } };      // weapon.js's damage and rate of fire, with room for a few arriving together
+  /* a hit he says he made on you: the health it takes, or 0 */
+  function allowed(o, v) {
+    if (o.tm === me.tm || !inMatch(o) || !Net.live(o) || !((o.f & 16) || Net.now() - (o.downAt || 0) < 700)) return 0;      // (his last round may land just after he falls)
+    const s = o.snaps[o.snaps.length - 1], P = MO.player, far = s ? Math.hypot(s.x - P.pos.x, s.z - P.pos.z) : 999;
+    if (v.kd === 'melee') return far < 4.5 && often(o, 'm', 2, 1.5) ? (+v.d >= 999 ? TV.melee[1] : TV.melee[0]) : 0;
+    const gun = v.gn === 'rifle' ? 'rifle' : 'smg', G = GUN[gun]; if (far > 200 || !often(o, gun, G.n, G.rate)) return 0;
+    return v.hd ? TV.head[gun] : clamp(+v.d || 0, 0, G.max);
+  }
+  function onEv(from, o, v) {
+    if (MP.state !== 'match' || !round || v.r !== round.id || !inMatch(o)) return; const P = MO.player;
     if (v.k === 'h') {      // a hit: his screen says his round struck you
-      if (v.to !== Net.uid || !P.alive || protectT > 0 || teamOf(from) === me.tm) return;
-      const kd = String(v.kd || ''), gun = v.gn === 'rifle' ? 'rifle' : 'smg', head = !!v.hd && kd !== 'melee';
-      const d = kd === 'melee' ? (+v.d >= 999 ? TV.melee[1] : TV.melee[0]) : head ? TV.head[gun] : clamp(+v.d || 0, 1, TV.maxHit);
-      lastBy = { uid: from, how: kd === 'melee' ? 'melee' : head ? 'head' : gun, t: MO.time }; P.damage(d, +v.x || P.pos.x, +v.z || P.pos.z);
-    } else if (v.k === 'k') killed(String(v.v || from), String(v.by || ''), String(v.how || ''), v);
-    else if (v.k === 'g') { const late = clamp((Net.now() - (+v.ts || 0)) / 1000, 0, 1.5), n = MO.actions.launch(+v.x || 0, +v.y || 0, +v.z || 0, clamp(+v.vx || 0, -30, 30), clamp(+v.vy || 0, -30, 30), clamp(+v.vz || 0, -30, 30), Math.max(0.3, 3.2 - late), teamOf(from) !== me.tm);
+      if (v.to !== Net.uid || !P.alive || protectT > 0) return; const d = allowed(o, v); if (!d) return;
+      const how = v.kd === 'melee' ? 'melee' : v.hd ? 'head' : v.gn === 'rifle' ? 'rifle' : 'smg', s = o.snaps[o.snaps.length - 1];
+      lastBy = { uid: from, how: how, t: MO.time }; P.damage(d, s ? s.x : P.pos.x, s ? s.z : P.pos.z);
+    } else if (v.k === 'k') { if (v.l === o.lastFall || !often(o, 'k', 2, 1 / (TV.respawn - 1))) return; o.lastFall = v.l; killed(from, String(v.by || ''), String(v.how || ''), v); }      // he fell: only he can say so, once a life
+    else if (v.k === 'g') { const s = o.snaps[o.snaps.length - 1], x = +v.x || 0, z = +v.z || 0; if (!s || Math.hypot(s.x - x, s.z - z) > 12 || !often(o, 'g', 3, 0.7)) return;
+      const late = clamp((Net.now() - v.c) / 1000, 0, 1.5), n = MO.actions.launch(x, clamp(+v.y || 0, -5, 30), z, clamp(+v.vx || 0, -30, 30), clamp(+v.vy || 0, -30, 30), clamp(+v.vz || 0, -30, 30), Math.max(0.3, 3.2 - late), o.tm !== me.tm);
       if (n) n.by = from; }
   }
   /* actions.js asks, as a grenade goes off within reach of you: how hard does it hurt you (times the campaign's)? Yours and theirs do, your side's do not. */
@@ -198,12 +274,12 @@
     if (by) { const t = teamOf(by); if (t === 0 || t === 1) sc[t]++; if (by === Net.uid) { me.k++; if (how === 'head') me.hk++; MO.emit('hit', how === 'head', true); MO.hud.msg(T('You got {n}', { n: nameOf(v) })); } }
     feed.push({ a: by, b: v, how: how, t: MO.time + 6 }); if (feed.length > 4) feed.shift(); hudKey = '';
     const o = others.get(v); if (o && o.pup && o.pup.alive) fall(o, by, how, w);
-    if (Net.host() && round && round.st === 'play') Net.refs.round.child('sc').set(sc).catch(() => {});
+    if (round && round.st === 'play' && Net.judge()) Net.refs.round.child('sc').set(sc).catch(() => {});
   }
   MO.on('dead', () => {
     if (MP.state !== 'match') return; const by = lastBy && MO.time - lastBy.t < 6 ? lastBy : null, P = MO.player;
     me.d++; respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : '';
-    const ev = { k: 'k', r: round.id, v: Net.uid, by: by ? by.uid : '', how: by ? by.how : '' }; Net.ev(ev); killed(Net.uid, ev.by, ev.how, ev); send(true);
+    if (prac.on) { me.d--; send(true); } else { const ev = { k: 'k', r: round.id, l: me.life, by: by ? by.uid : '', how: by ? by.how : '' }; Net.ev(ev); killed(Net.uid, ev.by, ev.how, ev); }
     MO.audio.play('mission_fail', { vol: 0.5 }); lastBy = null; void P;
   });
 
@@ -265,14 +341,15 @@
 
   /* ------------------------------------------------------------------ the match */
   function send(force) {
-    const P = MO.player, W = MO.weapon, now = performance.now(); if (!force && now - Net.sentAt < TV.send) return;
+    const P = MO.player, W = MO.weapon, now = performance.now(); if (!force && (Net.off || now - Net.sentAt < TV.send)) return;      // (line down: only the once-a-second word that you are there, or hundreds of old places would go out on its return)
     const f = (P.crouchK > 0.5 ? 1 : 0) | (P.proneK > 0.5 ? 2 : 0) | (P.aimK > 0.5 ? 4 : 0) | (P.sprintK > 0.5 ? 8 : 0) | (P.alive ? 16 : 0);
-    Net.upd({ rid: round ? round.id : '', k: me.k, d: me.d, s: [r2(P.pos.x), r2(P.pos.y), r2(P.pos.z), r3(P.yaw), r3(P.pitch), f, Math.round(P.hp), W.name.indexOf('THOMPSON') >= 0 ? 0 : 1, (W.shotN || 0) & 0xffff, r2(W.shotX || 0), r2(W.shotY || 0), r2(W.shotZ || 0), me.life] });
+    const u = { rid: round ? round.id : '', k: me.k, d: me.d, s: [r2(P.pos.x), r2(P.pos.y), r2(P.pos.z), r3(P.yaw), r3(P.pitch), f, Math.round(P.hp), W.name.indexOf('THOMPSON') >= 0 ? 0 : 1, (W.shotN || 0) & 0xffff, r2(W.shotX || 0), r2(W.shotY || 0), r2(W.shotZ || 0), me.life] };
+    if (Net.evNew) { Net.evNew = false; u.e = Net.evs.slice(); } Net.upd(u);
   }
   function comeIn() { const P = MO.player; me.life++; P.reset(spawnAt(me.tm)); MO.weapon.reset(); MO.R.hideWeapon = false; protectT = TV.protect; respawnT = 0; lastBy = null; shotSeen = MO.weapon.shotN || 0; MO.input.reset(); UI.mark(); }
   /* into the match the host started (or one already going) */
   function enter() {
-    if (MP.state === 'match' || !round) return; if (MO.locker && MO.screen === 'locker') MO.locker.close(); const M = MO.mission, A = MO.audio; MP.state = 'match'; MP.menu = false; endSent = false;
+    if (MP.state === 'match' || !round) return; note(''); actT = performance.now(); doneAt = 0; if (MO.locker && MO.screen === 'locker') MO.locker.close(); const M = MO.mission, A = MO.audio; MP.state = 'match'; MP.menu = false; endSent = false;
     A.init(); A.setVolume(MO.settings.vol); A.play('ui_click'); $('fade').classList.add('on');
     setTimeout(() => { if (MP.state !== 'match') { $('fade').classList.remove('on'); return; }
       UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.hk = 0; feed.length = 0; hudKey = boardKey = '';
@@ -284,22 +361,23 @@
   }
   /* it is over: the scores, then back to the lobby */
   /* what the earned looks count: a match played to its end against somebody. Kept only for a player who has the Locker. */
-  function tally() { if (!MO.locker || !MO.locker.may() || ![...others.values()].some((o) => inMatch(o) && Net.live(o) && o.tm !== me.tm)) return;
+  function tally() { if (!MO.locker || !MO.locker.may() || ![...others.values()].some((o) => inMatch(o) && Net.here(o) && o.tm !== me.tm)) return;
     let t; try { t = JSON.parse(localStorage.getItem('ironveil:mptally') || '{}'); } catch (e) {} if (!t || typeof t !== 'object' || Array.isArray(t)) t = {};
     const up = (k, n) => { t[k] = Math.min(1e6, Math.max(0, t[k] | 0) + n); }, won = sc[me.tm] > sc[1 - me.tm]; up('m', 1); up('k', me.k); up('h', me.hk | 0); if (won) { up('w', 1); up(me.tm ? 'b' : 'a', 1); }
     try { localStorage.setItem('ironveil:mptally', JSON.stringify(t)); } catch (e) {} }
   function over() {
-    if (MP.state !== 'match') return; tally(); MP.state = 'over'; MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
-    const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
-    $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }); board($('mp-ob'), true); if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
+    if (MP.state !== 'match') return; const lone = prac.on; stopPrac(); tally(); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
+    const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(lone && !mine && !theirs ? 'Practice over' : mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
+    const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }); board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
+    if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
     MO.audio.play(mine >= theirs ? 'mission_done' : 'mission_fail', { vol: 0.9 }); MO.audio.setIntensity(0); UI.show(''); show('mp-over');
   }
   /* out of the match (the menu's Quit, or after the scores): main.js's toTitle clears the rest and shows the lobby */
-  MP.leaveMatch = () => { clearPups(); $('intro').classList.remove('on'); MP.menu = false; respawnT = 0; protectT = 0; MO.player.god = false; $('mp-dead').classList.remove('on'); $('mp-board').classList.remove('on'); if (Net.refs) { MP.state = 'lobby'; Net.upd({ rid: '', s: null }); } else MP.state = 'join'; };
+  MP.leaveMatch = () => { stopPrac(); clearPups(); $('intro').classList.remove('on'); MP.menu = false; respawnT = 0; protectT = 0; MO.player.god = false; $('mp-dead').classList.remove('on'); $('mp-board').classList.remove('on'); if (Net.refs) { MP.state = 'lobby'; Net.upd({ rid: '', s: null, e: null }); Net.evs = []; } else MP.state = 'join'; };
 
   MP.update = (dt) => {
     const P = MO.player, W = MO.weapon, now = performance.now(), rdt = clockT ? Math.min(1, (now - clockT) / 1000) : dt; clockT = now;
-    if (MP.state !== 'match') { if (Net.refs && now - Net.sentAt > TV.idle) Net.upd({ rid: '' }); if (MP.state === 'lobby' && now - (MP.drawn || 0) > 1000) { lobby(); tailor(); } return; }
+    if (MP.state !== 'match') { if (MP.state === 'lobby' && now - (MP.drawn || 0) > 1000) { lobby(); tailor(); } return; }
     // the others: each one in the match has a soldier here once the room has said where he is; yours are posed here, theirs by enemy.js
     for (const [uid, o] of others) { const want = inMatch(o) && Net.live(o) && o.snaps.length > 0 && (o.f & 16);
       if (want && !o.pup) makePup(uid, o); else if (!want && o.pup && o.pup.alive) { if (inMatch(o) && Net.live(o) && !(o.f & 16) && (o.deadT = (o.deadT || 0) + rdt) > 0.6) fall(o, '', '', null); else if (!inMatch(o) || !Net.live(o)) dropPup(o); }
@@ -313,13 +391,34 @@
     send(false);
     // the clock and the score; the host ends it
     const left = round ? TV.time - (Net.now() - round.t0) / 1000 : 0;
-    if (Net.host() && round && round.st === 'play' && !endSent && (left <= 0 || sc[0] >= limit() || sc[1] >= limit())) { endSent = true; Net.setRound({ id: round.id, st: 'over', t0: round.t0, sc: sc, lim: limit() }); }
+    endCheck(); if (MP.state !== 'match') return; practice(rdt);
     if (def && MO.missions.byId.nightdrop.ambient) { try { MO.missions.byId.nightdrop.ambient(MO.mission, dt, {}); } catch (e) {} }      // the battery still fires at the sky over you
     hud(left);
   };
 
+  /* the end: the judge says so; a page that has heard nothing a few seconds later ends it for itself */
+  let doneAt = 0;
+  function endCheck() {
+    if (MP.state !== 'match' || !round || round.st !== 'play') return; const now = performance.now();
+    if (TV.time - (Net.now() - round.t0) / 1000 > 0 && sc[0] < round.lim && sc[1] < round.lim) { doneAt = 0; return; }
+    if (!doneAt) doneAt = now; if (!endSent && Net.judge()) { endSent = true; Net.setRound(Object.assign(asSent(), { st: 'over' })); } else if (now - doneAt > 4000) over();
+  }
+  /* PRACTICE: alone in a match, a few of the campaign's soldiers to fight at the other end, on this page only, until somebody comes in.
+     Nothing in it counts: not the score, the table, or what the earned looks count (tally). */
+  const prac = MP.prac = { on: false, t: 0, k: 0, men: [] };
+  function stopPrac() { for (const p of prac.men) if (p.s) { if (p.s.tok) { p.s.tok = false; MO.enemies.tokens--; } unlist(p.s); p.s.remove(); } prac.men = []; prac.on = false; prac.t = 0; prac.k = 0; $('mp-prac').classList.remove('on'); }
+  function practice(dt) {
+    if (anyone()) { if (prac.on) { stopPrac(); comeIn(); } prac.t = 0; return; }      // (somebody is in: both start whole, at their own ends)
+    if (!prac.on) { if ((prac.t += dt) < 3) return; prac.on = true; prac.men = Array.from({ length: TV.practice }, (_, i) => ({ s: null, t: i * 0.6, i: i })); prac.txt = ''; $('mp-prac').classList.add('on'); }
+    const tx = T('Practice until someone joins') + (prac.k ? '  ·  ' + prac.k : ''); if (tx !== prac.txt) { prac.txt = tx; $('mp-prac').textContent = tx; }
+    for (const p of prac.men) { if (p.s && p.s.alive) continue; p.t -= dt; if (p.t > 0) continue; if (p.s) { unlist(p.s); p.s.remove(); }
+      const S = SP[1 - me.tm], far = S.filter((q) => Math.hypot(q.x - MO.player.pos.x, q.z - MO.player.pos.z) > 25), L = far.length ? far : S, at = L[Math.floor(Math.random() * L.length)], P = MO.player.pos;
+      p.s = MO.enemies.spawn(p.i % 2 ? 'r' : 's', at.x, at.z, { state: 'combat' }); p.s.seen.x = P.x; p.s.seen.z = P.z; p.s.seen.t = MO.time; p.t = 8; }
+  }
+  MO.on('kill', (s) => { if (prac.on && prac.men.some((p) => p.s === s)) prac.k++; });
+
   /* ------------------------------------------------------------------ what you see: the score, who got whom, the wait to come back, the table */
-  let say = (t) => MO.hud.msg(t);
+  let say = (t) => MO.hud.msg(t), tapT = 0;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   function hud(left) {
     const P = MO.player, L = Math.max(0, Math.ceil(left)), ck = Math.floor(L / 60) + ':' + String(L % 60).padStart(2, '0'); MO.hud.clock(ck);
@@ -333,11 +432,11 @@
     const dead = !P.alive, dk = dead ? Math.max(1, Math.ceil(respawnT)) : 0; if (MP.dk !== dk) { MP.dk = dk; const d = $('mp-dead'); d.classList.toggle('on', dead);
       if (dead) { $('mp-dk').textContent = deadBy ? T('Killed by {n}', { n: deadBy }) : T('You went down'); $('mp-dt').textContent = T('Back in {s}', { s: dk }); d.querySelectorAll('.lk-plate').forEach((e) => e.remove()); if (deadUid) plate(d, deadUid, $('mp-dt')); } }
     const pk = protectT > 0; if (MP.pk !== pk) { MP.pk = pk; $('mp-safe').classList.toggle('on', pk); }
-    const on = !!MO.input.status && !MP.menu; if (MP.bon !== on) { MP.bon = on; $('mp-board').classList.toggle('on', on); boardKey = ''; } if (on) board($('mp-bb'), false);
+    const on = (!!MO.input.status || performance.now() < tapT) && !MP.menu; if (MP.bon !== on) { MP.bon = on; $('mp-board').classList.toggle('on', on); boardKey = ''; } if (on) board($('mp-bb'), false);
   }
   /* the table: each side's players, kills and deaths (Tab in a match; after the match) */
   function board(box, force) {
-    const rows = [{ uid: Net.uid, n: me.name, tm: me.tm, k: me.k, d: me.d, me: true }]; for (const [uid, o] of others) if (inMatch(o) && Net.live(o)) rows.push({ uid: uid, n: o.n, tm: o.tm, k: o.k, d: o.d });
+    const rows = [{ uid: Net.uid, n: me.name, tm: me.tm, k: me.k, d: me.d, me: true }]; for (const [uid, o] of others) if (inMatch(o) && Net.here(o)) rows.push({ uid: uid, n: o.n, tm: o.tm, k: o.k, d: o.d });
     const key = sc.join() + rows.map((r) => r.uid + r.k + '/' + r.d + r.tm + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate); if (!force && key === boardKey) return; boardKey = key; box.textContent = '';
     for (const t of [me.tm, 1 - me.tm]) { const c = el('div', 'mp-col ' + (t === me.tm ? 'f' : 'e')); c.appendChild(el('h3', '', T(TEAMS[t]) + '  ' + sc[t])); const hd = el('div', 'mp-r hd'); hd.appendChild(el('span', '', T(t === me.tm ? 'Your side' : 'Their side'))); hd.appendChild(el('em', '', T('Kills'))); hd.appendChild(el('em', '', T('Deaths'))); c.appendChild(hd);
       rows.filter((r) => r.tm === t).sort((a, b) => b.k - a.k).forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); plate(d, r.uid); d.appendChild(el('em', '', String(r.k))); d.appendChild(el('em', '', String(r.d))); c.appendChild(d); });
@@ -353,30 +452,40 @@
   const link = () => location.origin + PATH + '#' + Net.room;
   function lobby() {
     MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) return;
-    const host = Net.hostId(), list = [{ uid: Net.uid, n: me.name, tm: me.tm, j: Net.j, me: true }]; for (const [uid, o] of others) if (Net.live(o)) list.push({ uid: uid, n: o.n, tm: o.tm, j: o.j, in: inMatch(o) && round && round.st === 'play' });
+    const host = Net.hostId(), list = [{ uid: Net.uid, n: me.name, tm: me.tm, j: Net.j, me: true }]; for (const [uid, o] of others) if (Net.here(o)) list.push({ uid: uid, n: o.n, tm: o.tm, j: o.j, in: inMatch(o) && round && round.st === 'play' });
     const isHost = host === Net.uid, ho = others.get(host);
     if (!isHost && ho && ho.sz && ho.sz !== size) size = ho.sz;      // the host's size is the room's
     if (isHost && MP.sent !== size) { MP.sent = size; Net.upd({ sz: size }); }      // (also when the host left and it fell to you)
-    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate) + host + size + (round ? round.id + round.st : ''); if (key === MP.lk) return; MP.lk = key;
-    $('mp-code-l').textContent = Net.code;
+    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate) + host + size + going() + Net.pub + (round ? round.id + round.st : ''); if (key === MP.lk) return; MP.lk = key;
+    $('mp-code-k').textContent = T(Net.pub ? 'Quick match' : 'Room'); $('mp-code-l').textContent = Net.pub ? '' : Net.code; $('mp-copy').hidden = Net.pub; $('mp-start').textContent = T(Net.pub ? 'Practice now' : 'Start the match');
     for (let t = 0; t < 2; t++) { const c = $('mp-t' + t); c.textContent = ''; c.className = 'mp-col ' + (t === me.tm ? 'f' : 'e'); c.appendChild(el('h3', '', T(TEAMS[t]) + (t === me.tm ? '  ·  ' + T('your side') : '')));
       const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
       for (let i = ps.length; i < size; i++) c.appendChild(el('div', 'mp-r open', T('Open'))); }
-    const n = [0, 1].map((t) => list.filter((r) => r.tm === t).length), going = !!round && round.st === 'play' && TV.time - (Net.now() - round.t0) / 1000 > 5, over = n[0] > size || n[1] > size;
+    const n = [0, 1].map((t) => list.filter((r) => r.tm === t).length), on = going(), over = n[0] > size || n[1] > size;
     $('mp-size-l').textContent = T('{n} against {n}. First to {k}.', { n: size, k: TV.limits[size] || TV.limit });
-    for (let i = 1; i <= TV.perTeam; i++) { const b = $('mp-sz' + i); b.hidden = !isHost || going; b.classList.toggle('sel', i === size); }
-    $('mp-start').hidden = going || !isHost; $('mp-fight').hidden = !going; $('mp-swap').disabled = n[1 - me.tm] >= size;
-    $('mp-wait').textContent = going ? T('A match is going on in this room.') : isHost ? (list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T('Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
+    for (let i = 1; i <= TV.perTeam; i++) { const b = $('mp-sz' + i); b.hidden = !isHost || on || Net.pub; b.classList.toggle('sel', i === size); }
+    $('mp-start').hidden = on || !isHost || (Net.pub && list.length > 1); $('mp-fight').hidden = !on; $('mp-swap').disabled = n[1 - me.tm] >= size;
+    $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T('Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
     $('mp-start').disabled = over;
   }
-  const err = (t) => { $('mp-err').textContent = t || ''; };
-  async function join() {
-    if (MP.busy) return; const nm = cleanName($('mp-name').value) || me.name, code = String($('mp-code').value || '').toLowerCase().replace(/^mo-/, '').replace(/[^a-z0-9]/g, '').slice(0, 8) || String(Math.floor(1000 + Math.random() * 9000));
-    me.name = nm; store('name', nm); MP.busy = true; err(T('Connecting...')); $('mp-go').disabled = true;
+  const err = (t) => { $('mp-err').textContent = t || ''; }, note = (t) => { const e = $('mp-note'); if (e) { e.textContent = t ? T(t) : ''; e.hidden = !t; } };
+  const leaveRoom = () => { if (MP.state === 'over' || MP.state === 'match') UI.toTitle(); Net.leave(); round = null; size = clamp(parseInt(store('size'), 10) || TV.perTeam, 1, TV.perTeam); note(''); MP.state = 'join'; lobby(); };
+  /* the host's Start (a Quick match room's starts by itself). With one side empty and two or more on the other, the newest of them goes over. */
+  function start() {
+    if (!Net.host() || going()) return; for (const o of others.values()) o.rid = ''; const all = [{ uid: Net.uid, tm: me.tm, j: Net.j }]; for (const [uid, o] of others) if (Net.here(o)) all.push({ uid: uid, tm: o.tm, j: o.j });
+    const by = [0, 1].map((t) => all.filter((r) => r.tm === t)), many = by[0].length ? by[1].length ? null : by[0] : by[1], mv = many && many.length > 1 ? many.sort((a, b) => b.j - a.j)[0].uid : '';
+    Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: TV.limits[size] || TV.limit, mv: mv });
+  }
+  const quick = async () => { await Net.init(); let best = '', bn = -1; const n = await Promise.all([1, 2, 3, 4].map((i) => Net.count('pub-' + i))); n.forEach((c, i) => { if (c < TV.perTeam * 2 && c > bn) { bn = c; best = 'pub-' + (i + 1); } }); if (!best) throw new Error('Every room is full. Try again in a minute.'); await Net.join(best, true); };
+  async function join(q) {
+    if (MP.busy) return; q = q === true; const nm = cleanName($('mp-name').value) || me.name, typed = String($('mp-code').value || '').toLowerCase().replace(/^mo-/, '').replace(/[^a-z0-9]/g, '').slice(0, 8); let code = typed;
+    me.name = nm; store('name', nm); MP.busy = true; err(T('Connecting...')); $('mp-go').disabled = $('mp-quick').disabled = true;
     try { MO.audio.init(); MO.audio.setVolume(MO.settings.vol); MO.audio.play('ui_click'); } catch (e) {}
-    try { await Net.init(); await Net.join(code); MP.state = 'lobby'; MP.lk = ''; err(''); lobby(); }
-    catch (e) { Net.refs = null; Net.room = null; err(e && e.message || String(e)); }
-    MP.busy = false; $('mp-go').disabled = false;
+    try { if (q) await quick(); else { await Net.init(); if (!typed) for (let i = 0; i < 6; i++) { code = String(Math.floor(1000 + Math.random() * 9000)); if (!await Net.count(code)) break; }      // (a new room: one with nobody in it)
+        await Net.join(code); }
+      actT = performance.now(); MP.state = 'lobby'; MP.lk = ''; err(''); note(''); lobby(); if (q) setTimeout(() => { if (MP.state === 'lobby' && Net.pub && going()) enter(); }, 600); }
+    catch (e) { Net.leave(); err(T(e && e.message || String(e))); }
+    MP.busy = false; $('mp-go').disabled = $('mp-quick').disabled = false;
   }
   function build() {
     const css = document.createElement('style'); css.textContent = `
@@ -411,7 +520,14 @@ body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 #mp-safe{position:absolute;left:50%;top:calc(var(--gt) + 64px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#a9d6ff;opacity:0;transition:opacity .2s;white-space:nowrap}#mp-safe.on{opacity:1}
 #mp-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);background:var(--solid);border:1px solid var(--line);padding:14px 16px 16px;display:none;text-shadow:none}#mp-board.on{display:block}
 body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touch.mp .h-clock{top:calc(var(--gt) + 66px)}body.touch #mp-feed{right:calc(var(--gr) + 104px);top:var(--gt)}body.touch #mp-feed div{font-size:13px}
-@media (max-width:560px){.mp-teams{grid-template-columns:1fr}}
+#mp-prac{position:absolute;left:50%;top:calc(var(--gt) + 84px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-hot);white-space:nowrap;display:none}#mp-prac.on{display:block}
+#mp-net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:60;background:var(--solid);border:1px solid var(--line);color:var(--brass-hot);font-family:var(--f-ui);font-size:14px;letter-spacing:.08em;padding:7px 14px;white-space:nowrap;display:none}#mp-net.on{display:block}
+#mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
+body.touch #mp-score{pointer-events:auto}body.touch #mp-score::after{content:"";position:absolute;inset:-10px}
+@media (max-width:560px){.mp-teams{grid-template-columns:1fr}
+body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
+#mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 134px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}
+#mp-prac{left:auto;right:var(--gr);transform:none;top:calc(var(--gt) + 112px);font-size:11px;letter-spacing:.08em}#mp-safe{top:calc(var(--gt) + 98px)}#mp-net{font-size:12px;top:calc(env(safe-area-inset-top) + 200px)}}
 @media (max-height:460px){#mp-lobby .card>p{display:none}.mp-size{margin-bottom:6px}.mp-size .btn,.mp-code .btn{min-height:28px}#mp-lobby .card{padding-top:10px;padding-bottom:10px}#mp-lobby .t-btns .btn{min-height:36px}#mp-lobby .card h2{font-size:26px;margin-bottom:6px}.mp-code{margin-bottom:8px}.mp-code b{font-size:26px}.mp-r{min-height:24px;font-size:14px}#mp-wait{margin-top:8px}#mp-lobby .t-btns,#mp-over .t-btns{margin-top:10px}#mp-lobby .row{padding:6px 0}}
 @media (prefers-reduced-motion:reduce){#mp-feed div{animation:none}}`;
     document.head.appendChild(css); document.body.classList.add('mp');
@@ -420,39 +536,43 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
       <h2>WWII Frontline: Warzone</h2><p>Team Deathmatch in the hamlet, from one against one to four against four. A preview: play it with friends.</p>
       <div id="mp-join">
         <label class="row"><span>Your name</span><input class="mp-in" id="mp-name" maxlength="14" autocomplete="off" spellcheck="false" data-noi18n></label>
+        <div class="mp-quick"><button class="btn go" id="mp-quick">Quick match</button><span>or play with friends:</span></div>
         <label class="row"><span>Room code</span><input class="mp-in" id="mp-code" maxlength="11" autocomplete="off" spellcheck="false" placeholder="Blank for a new room"></label>
         <p id="mp-err" aria-live="polite" data-noi18n></p>
         <div class="t-btns"><button class="btn go" id="mp-go">Enter the room</button><button class="btn" id="mp-set1">Settings</button><button class="btn" id="mp-ctl1">Controls</button><a class="btn" href="/e63334287a3deaa3/">Back</a></div>
       </div>
       <div id="mp-room" hidden>
-        <div class="mp-code"><span>Room</span><b id="mp-code-l" data-noi18n></b><button class="btn" id="mp-copy">Copy invite link</button></div>
+        <p id="mp-note" aria-live="polite" data-noi18n hidden></p>
+        <div class="mp-code"><span id="mp-code-k" data-noi18n></span><b id="mp-code-l" data-noi18n></b><button class="btn" id="mp-copy">Copy invite link</button></div>
         <div class="mp-size"><span id="mp-size-l" data-noi18n></span><button class="btn" id="mp-sz1" data-noi18n>1v1</button><button class="btn" id="mp-sz2" data-noi18n>2v2</button><button class="btn" id="mp-sz3" data-noi18n>3v3</button><button class="btn" id="mp-sz4" data-noi18n>4v4</button></div>
         <div class="mp-teams" data-noi18n><div id="mp-t0"></div><div id="mp-t1"></div></div>
         <p id="mp-wait" aria-live="polite" data-noi18n></p>
-        <div class="t-btns"><button class="btn go" id="mp-start">Start the match</button><button class="btn go" id="mp-fight" hidden>Join the fight</button><button class="btn" id="mp-swap">Switch sides</button><button class="btn" id="mp-set2">Settings</button><button class="btn" id="mp-ctl2">Controls</button><button class="btn" id="mp-leave">Leave</button></div>
+        <div class="t-btns"><button class="btn go" id="mp-start" data-noi18n>Start the match</button><button class="btn go" id="mp-fight" hidden>Join the fight</button><button class="btn" id="mp-swap">Switch sides</button><button class="btn" id="mp-set2">Settings</button><button class="btn" id="mp-ctl2">Controls</button><button class="btn" id="mp-leave">Leave</button></div>
       </div></div></div>`), $('boot'));
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-over"><div class="card">
       <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div>
       <div class="t-btns"><button class="btn go" id="mp-back">Back to the room</button></div></div></div>`), $('boot'));
-    const hud = $('hud'); ['<div id="mp-score"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
+    const hud = $('hud'); ['<div id="mp-score" data-no-ad-refresh></div>', '<div id="mp-prac"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
+    const nt = el('div', '', T('Connection lost. Reconnecting...')); nt.id = 'mp-net'; nt.setAttribute('data-noi18n', ''); nt.setAttribute('role', 'status'); app.appendChild(nt); $('mp-score').addEventListener('pointerdown', () => { tapT = performance.now() + 4000; });
     $('mp-safe').textContent = T('Protected'); $('mp-name').value = me.name;
-    const m = /^#mo-([a-z0-9]{3,8})$/i.exec(location.hash); if (m) { $('mp-code').value = m[1].toLowerCase(); $('mp-go').textContent = 'Join the room'; }
+    document.querySelector('.mp-quick').hidden = !QUICK_MATCH;
+    const m = /^#mo-([a-z0-9]{3,8})$/i.exec(location.hash); if (m) { $('mp-code').value = m[1].toLowerCase(); $('mp-go').textContent = 'Join the room'; document.querySelector('.mp-quick').hidden = true; }      // (a friend sent this link: his room, not a stranger's)
     const on = (id, fn) => $(id).addEventListener('click', fn), click = () => { if (MO.audio.ready) MO.audio.play('ui_click'); };
-    on('mp-go', join); $('mp-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); }); $('mp-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
+    on('mp-go', join); on('mp-quick', () => join(true)); $('mp-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); }); $('mp-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
     ['mp-set1', 'mp-set2'].forEach((id) => on(id, () => $('b-settings').click())); ['mp-ctl1', 'mp-ctl2'].forEach((id) => on(id, () => $('b-controls').click()));
-    on('mp-leave', () => { click(); Net.leave(); round = null; MP.state = 'join'; lobby(); });
+    on('mp-leave', () => { click(); leaveRoom(); });
     for (let i = 1; i <= TV.perTeam; i++) on('mp-sz' + i, () => { if (!Net.host() || size === i) return; click(); size = i; store('size', String(i)); MP.lk = ''; lobby(); });
     on('mp-swap', () => { click(); me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); MP.lk = ''; lobby(); });
     on('mp-copy', () => { const b = $('mp-copy'), done = (ok) => { b.textContent = T(ok ? 'Copied' : 'Copy failed'); setTimeout(() => { b.textContent = T('Copy invite link'); }, 1600); };
       try { navigator.clipboard.writeText(link()).then(() => done(true), () => done(false)); } catch (e) { done(false); } });
-    on('mp-start', () => { if (!Net.host()) return; for (const o of others.values()) o.rid = ''; Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: TV.limits[size] || TV.limit }); });
+    on('mp-start', start);
     on('mp-fight', () => { if (round && round.st === 'play') enter(); });
     on('mp-back', () => { click(); UI.toTitle(); });
-    addEventListener('pagehide', () => { try { if (Net.refs) Net.refs.me.remove(); } catch (e) {} });
+    addEventListener('pagehide', () => { Net.gone = true; try { if (Net.refs) Net.refs.me.remove(); } catch (e) {} }); addEventListener('pageshow', () => { if (Net.gone) { Net.gone = false; Net.back(); } });
     if (window.BackRoomLang && BackRoomLang.apply) { BackRoomLang.apply($('mp-lobby')); BackRoomLang.apply($('mp-over')); }
   }
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests
-  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, enter: enter, TV: TV, onEv: onEv, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
+  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, enter: enter, TV: TV, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
 })();

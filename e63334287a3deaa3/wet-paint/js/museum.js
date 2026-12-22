@@ -212,6 +212,7 @@
   var miniAt = { x: -99, z: -99, a: 9 };
   function drawMini(force) {
     var c = $('miniC'); if (!c) return;
+    var tip = !!(job && job.tip && job.tip.till > job.time); if (tip !== miniAt.tip) { miniAt.tip = tip; force = true; }
     if (!force && Math.abs(miniAt.x - pos.x) + Math.abs(miniAt.z - pos.z) + Math.abs(wrap(miniAt.a - aimYaw)) * 2 < 0.25) return;
     miniAt.x = pos.x; miniAt.z = pos.z; miniAt.a = aimYaw;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth || 132, h = c.clientHeight || 126;
@@ -257,6 +258,16 @@
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "Baloo 2"'), document.fonts.load('600 20px Nunito'), document.fonts.load('800 20px Nunito')]).then(function () { ART.repaint(); }, function () {});
 
   // ------------------------------------------------------------------ one step of the world
+  // footsteps: yours, and those of any guard near enough to hear, from the side they are on
+  var tread = { x: 0, z: 0, d: 0 };
+  function feet(dt) {
+    if (dt <= 0) return; var d = Math.sqrt((pos.x - tread.x) * (pos.x - tread.x) + (pos.z - tread.z) * (pos.z - tread.z)), R = MAP.at(pos.x, pos.z), run = d / dt > 2.2; tread.x = pos.x; tread.z = pos.z;
+    if (d < 0.5) { tread.d += d; if (tread.d > (run ? 1 : 0.62)) { tread.d = 0; WP.sound.step(R && R.floor, run ? 0.8 : 0.36); } }
+    crowd.people.forEach(function (p) {
+      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2 ? 1 : 0.64)) return;
+      p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
+    });
+  }
   function step(dt) {
     var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card), m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q;
     clock += dt; if (keys.ql || keys.qr) look((keys.qr ? 1 : 0) - (keys.ql ? 1 : 0), 0, 2.1 * dt);
@@ -281,7 +292,7 @@
     blob.position.set(pos.x, 0.042, pos.z);
     var by = crowd.step(dt, pos, RADIUS); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
     var kc = 1 - Math.exp(-dt * 16); cam.x += (pos.x - cam.x) * kc; cam.z += (pos.z - cam.z) * kc;
-    setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(nearWork()); drawMini(false);
+    feet(dt); setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(nearWork()); drawMini(false);
   }
 
   var last = performance.now(), raf = 0, frames = 0;
@@ -310,6 +321,7 @@
     stop: function () { letGo(); if (held && document.exitPointerLock) document.exitPointerLock(); }, go: function () { letGo(); if (!document.body.classList.contains('touch')) hold(); } });
   job.list();
 
+  WP.sound.music(true);
   WP.museum = { pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
     look: function (v) { free = v || null; aim(); renderer.render(scene, camera); }, render: function () { aim(); renderer.render(scene, camera); },
     facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, crowd: crowd, get me() { return me; }, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,
