@@ -66,12 +66,13 @@
     away: function () { [392, 494, 587, 784, 988].forEach(function (f, i) { pluck(f, i * 0.09, 0.26); }); [392, 494, 587, 784].forEach(function (f) { note(f, 0.5, 0.9, 0.09, 'triangle'); }); }
   };
   var BASS = [110, 0, 131, 110, 147, 0, 131, 123, 110, 0, 131, 110, 165, 147, 131, 123];       // the running tune: tiptoe bass with a tick on the off beat
-  // the quiet tune: four slow bars, a low note on the first beat and a few plucks above it, never quite the same twice, with a rest after every other round
-  var BARS = [[110, [220, 262, 330, 392]], [87.3, [220, 262, 349, 440]], [130.8, [196, 262, 330, 392]], [98, [196, 247, 294, 370]]], STEP = 0.42;
+  // the quiet tune: eight slow bars, a low note on the first beat and a few plucks above it, never quite the same twice, then a rest: 40 s in all
+  var BARS = [[110, [220, 262, 330, 392]], [87.3, [220, 262, 349, 440]], [130.8, [196, 262, 330, 392]], [98, [196, 247, 294, 370]],
+    [73.4, [220, 294, 349, 440]], [98, [196, 247, 294, 392]], [87.3, [175, 262, 330, 440]], [82.4, [208, 247, 330, 415]]], STEP = 0.42;
   function quiet() {
     if (nextNote < ctx.currentTime) nextNote = ctx.currentTime + 0.8;
     while (nextNote < ctx.currentTime + 0.3) {
-      var at = nextNote - ctx.currentTime, i = bar % 8, b = BARS[Math.floor(bar / 8) % 4], rest = Math.floor(bar / 32) % 3 === 2;
+      var at = nextNote - ctx.currentTime, i = bar % 8, b = BARS[Math.floor(bar / 8) % 12 % 8], rest = Math.floor(bar / 32) % 3 === 2;
       if (i === 0 && !rest) { note(b[0], at, 1.5, 0.075, 'sine'); note(b[0] * 2, at, 0.9, 0.02, 'triangle'); } if (!rest && (i === 2 || i === 5 || Math.random() < 0.28) && i) pluck(b[1][Math.floor(Math.random() * 4)], at, 0.045 + Math.random() * 0.02);
       bar++; nextNote += STEP;
     }
