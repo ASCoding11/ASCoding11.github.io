@@ -129,13 +129,14 @@
       // only so many fighters press home on you at once (TUNING.diff.onYou); the rest take your wingmen, or circle and wait
       const full = this.team === 'red' && U.planes.filter(e => e !== this && e.alive && e.team === 'red' && e.role === 'fighter' && e.tgt === P && !e.wait).length >= diff().onYou;
       // your wingmen cover you (Recruit, Regular): fighters first, and only near you, so what they cripple is in your reach. They
-      // leave you only for a bomber about to reach its target, or while you are on the deck
+      // leave you only for a bomber about to reach its target, for whoever is after an aircraft you are escorting, or while
+      // you are on the deck
       const cover = this.leader === P && P.alive && !P.safe && !P.grounded && IW.mission.diff < 2;
       for (const e of U.planes) {
         if (!e.alive || e.team === this.team || e.safe || e.lame) continue;
         let d = e.pos.distanceTo(this.pos);
         if (cover) {
-          const t = e.role !== 'fighter' && e.st !== 'egress' && e.target && (e.target.pos || e.target), close = t && Math.hypot(t.x - e.pos.x, t.z - e.pos.z) < 4000;
+          const t = e.role !== 'fighter' && e.st !== 'egress' && e.target && (e.target.pos || e.target), close = t && Math.hypot(t.x - e.pos.x, t.z - e.pos.z) < 4000 || e.tgt && IW.mission.wards.includes(e.tgt);
           if (!close && e.pos.distanceTo(P.pos) > A.cover) continue; if (e.role !== 'fighter' && !close) d *= 2;
         } else
         if (this.escort && this.escort.alive && e.pos.distanceTo(this.escort.pos) > 3500) d += 2500;   // escorts stay near their bombers
