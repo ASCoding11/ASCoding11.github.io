@@ -44,6 +44,14 @@
   if (window.WP_LOCKED) return;
   var WP = window.WP, T = THREE, MAP = WP.MAP, ART = WP.ART, Fake = WP.Fake, L = window.BackRoomLang, PI = Math.PI;
   var SKETCH = 1.6, SWAP = 3, RUNS = 45, SIGHT = 9.5, WONDER = 0.4, CHASE = 2.95, OI = 0.8, MELT = 3, HURRY = 2.1, HEAT = 15, LOCK = 4, GRAB = 0.55, ARRESTS = 3, SLIP = 25;
+  // the four levels of each side; winning one opens the next. short: guards off duty; far: pictures a long way apart; shuts: seconds until
+  // the museum closes; sight: how far guards see; tip: least seconds between radio calls; quick: how long the thieves take over things
+  var LEVELS = {
+    thief: [{ name: 'Quiet morning', what: 'One guard is off sick.', short: 1 }, { name: 'Busy afternoon', what: 'Every guard is on duty.' },
+      { name: 'Early closing', what: 'The pictures are far apart, and the museum shuts after 5 minutes.', far: true, shuts: 300 }, { name: 'Sharp eyes', what: 'Guards see further, and the museum shuts after 4 minutes.', far: true, shuts: 240, sight: 11.5 }],
+    guard: [{ name: 'Quiet morning', what: 'The radio tells you where to look.', tip: 35 }, { name: 'Busy afternoon', what: 'The radio calls less often.', tip: 75 },
+      { name: 'Radio silence', what: 'No radio. Trust your eyes.', tip: 1e9 }, { name: 'Old hands', what: 'No radio, and the thieves work faster.', tip: 1e9, quick: 0.75 }]
+  };
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function wrap(a) { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; }
@@ -51,6 +59,13 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function say(e, text) { if (e.__said !== text) { e.__said = text; e.textContent = text; } }       // English in; lang.js puts it into Spanish
   function icon(name) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + name); s.appendChild(u); return s; }
+  // 'wetpaint:levels': the best time on each level of each side (0: not won yet) and the level last picked. Anything damaged counts as not won
+  function levels() {
+    var o = {}, q = {}; try { q = JSON.parse(stored('wetpaint:levels')) || {}; } catch (e) {}
+    ['thief', 'guard'].forEach(function (s) { var a = Array.isArray(q[s]) ? q[s] : [], old = parseFloat(stored(s === 'thief' ? 'wetpaint:best' : 'wetpaint:best-guard')); o[s] = LEVELS[s].map(function (_, i) { return typeof a[i] === 'number' && a[i] > 0 && isFinite(a[i]) ? a[i] : 0; }); o[s + 'Old'] = old > 0 && isFinite(old); o[s + 'At'] = typeof q[s + 'At'] === 'number' && LEVELS[s][q[s + 'At']] && unlocked(o, s, q[s + 'At']) ? q[s + 'At'] : 0; });
+    return o;
+  }
+  function unlocked(o, s, i) { return !i || o[s][i - 1] > 0 || o[s][i] > 0 || (i === 1 && o[s + 'Old']); }      // whoever had won before there were levels starts with two
   function stored(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
 
   L.add({
@@ -78,6 +93,12 @@
     'You lost them': 'Los perdiste', 'They arrested the wrong person!': '¡Arrestaron a la persona equivocada!', 'Locked in. Pick the lock.': 'Te encerraron. Fuerza la cerradura.', 'You are out. Walk, don’t run.': 'Estás libre. Camina, no corras.',
     'Got one. The other is still in here.': 'Uno menos. El otro sigue aquí.', 'That was a visitor!': '¡Era un visitante!', 'A picture has left the building.': 'Un cuadro salió del edificio.', 'Radio: hands on a picture!': 'Radio: ¡alguien toca un cuadro!',
     'Radio, {room}: someone is painting.': 'Radio, {room}: alguien está pintando.', 'Radio, {room}: someone is drawing.': 'Radio, {room}: alguien está dibujando.',
+    'Level': 'Nivel', 'Level {n}': 'Nivel {n}', 'locked': 'bloqueado', 'best {t}': 'mejor {t}', 'not won yet': 'sin ganar', 'Level {n} is open.': 'Se abrió el nivel {n}.', 'Next level': 'Siguiente nivel', 'Shuts': 'Cierra',
+    'Quiet morning': 'Mañana tranquila', 'One guard is off sick.': 'Un guardia está enfermo.', 'Busy afternoon': 'Tarde movida', 'Every guard is on duty.': 'Están todos los guardias.',
+    'Early closing': 'Cierre temprano', 'The pictures are far apart, and the museum shuts after 5 minutes.': 'Los cuadros están lejos entre sí y el museo cierra a los 5 minutos.', 'Sharp eyes': 'Vista de lince', 'Guards see further, and the museum shuts after 4 minutes.': 'Los guardias ven más lejos y el museo cierra a los 4 minutos.',
+    'The radio tells you where to look.': 'La radio te dice dónde buscar.', 'The radio calls less often.': 'La radio llama menos.', 'Radio silence': 'Radio en silencio', 'No radio. Trust your eyes.': 'Sin radio. Confía en tus ojos.', 'Old hands': 'Manos expertas', 'No radio, and the thieves work faster.': 'Sin radio, y los ladrones son más rápidos.',
+    'Closing time': 'Hora de cerrar', 'The museum shut with you still inside. You had {n} of the three.': 'El museo cerró contigo adentro. Tenías {n} de las tres.', 'The museum shuts in one minute.': 'El museo cierra en un minuto.',
+    'A guard saw your hands on a picture.': 'Un guardia te vio tocando un cuadro.', 'A guard saw you painting.': 'Un guardia te vio pintando.', 'A guard saw you in the staff rooms.': 'Un guardia te vio en las salas del personal.', 'A guard saw you running.': 'Un guardia te vio corriendo.', 'A guard saw you drawing.': 'Un guardia te vio dibujando.', 'Somebody noticed a fake, and then a guard knew your face.': 'Alguien descubrió una copia y después un guardia reconoció tu cara.', 'A guard knew your face from before.': 'Un guardia ya conocía tu cara.',
     'Arrests left': 'Arrestos',
     'Away clean': 'Golpe perfecto', 'You got away': 'Te escapaste', 'Caught!': '¡Te atraparon!', 'All three, and nobody noticed a thing.': 'Las tres, y nadie notó nada.', 'All three. They know by now, but you are gone.': 'Las tres. Ya lo saben, pero tú ya no estás.',
     'You left with {n} of the three.': 'Te fuiste con {n} de las tres.', 'That was their last arrest. You had {n} of the three.': 'Era su último arresto. Tenías {n} de las tres.', 'The guards spent their last arrest on the wrong person. You leave with {n} of the three.': 'Los guardias gastaron su último arresto en la persona equivocada. Te vas con {n} de las tres.',
@@ -89,7 +110,7 @@
 
   WP.heist = function (o) {
     var world = o.world, crowd = o.crowd, pos = o.pos, floor = crowd.floor, side = stored('wetpaint:side') === 'guard' ? 'guard' : 'thief';
-    var job = { pose: null, gear: { tube: false, pad: false, easel: false }, pen: null, card: false, state: 'list', wanted: [], fakes: [], time: 0, arrests: ARRESTS };
+    var job = { pose: null, gear: { tube: false, pad: false, easel: false }, pen: null, card: false, state: 'list', wanted: [], fakes: [], time: 0, arrests: ARRESTS }, saved = levels(), lvl = saved[side + 'At'], rules = LEVELS[side][lvl];
     var guards = crowd.people.filter(function (p) { return p.guard; }).map(function (p, i) { return { p: p, i: i, sus: 0, mode: 'round', why: '', sees: false, lost: 0, wait: 0, stops: [], path: null, k: 0, gx: 0, gz: 0, ask: 0, vx: 0, vz: 0 }; });
     var heat = 0, wary = false, last = { x: 0, z: 0, vx: 0, vz: 0 }, blend = false, act = '', brush = 0, over = 0, next = null, painting = false, slip = 0, ring = [], halos = [], rogues = null;       // act: 'swap', 'sketch', 'paint' or 'lock' while the hands are at it
 
@@ -99,7 +120,7 @@
     // works fit to steal: named, public, not too wide to roll up, with somewhere to stand right in front
     var fit = world.pictures.filter(function (p) { var d = ART.WORKS[p.id]; return d.title && !MAP.room[p.room].staff && !MAP.room[p.room].out && d.w <= 1.75 && d.w >= 0.55 && d.h <= 1.7 && floor.places.some(function (q) { return q.work === p.id && !q.shut && within(p, q) < 9; }); });
     function pick() {
-      var got = [], tries = 0, p; while (got.length < 3 && tries++ < 400) { p = fit[Math.floor(Math.random() * fit.length)]; if (!got.some(function (q) { return q.room === p.room || (q.x - p.x) * (q.x - p.x) + (q.z - p.z) * (q.z - p.z) < 60; })) got.push(p); }
+      var got = [], tries = 0, p, gap = rules.far ? 330 : 60; while (got.length < 3 && tries++ < 900) { if (tries === 600) gap = 60; if (tries % 40 === 0) got = []; p = fit[Math.floor(Math.random() * fit.length)]; if (!got.some(function (q) { return q.room === p.room || (q.x - p.x) * (q.x - p.x) + (q.z - p.z) * (q.z - p.z) < gap; })) got.push(p); }
       return got;
     }
     function thumb(id, w, h) {                          // the picture, painted small, to fill w × h
@@ -127,7 +148,7 @@
     function calm() { guards.forEach(function (g) { g.sus = 0; g.stops = []; g.path = null; g.why = ''; g.sees = false; if (g.mode !== 'round') { if (g.who) { crowd.back(g.who); g.who = null; } g.mode = 'round'; if (!g.p.gone) crowd.back(g.p); } }); heat = 0; crowd.gawp(null); WP.sound.chase(false); }
     function clear() {
       calm(); wary = false; if (rogues) { rogues.free(); rogues = null; } if (nabbed) { crowd.back(nabbed.p); nabbed = null; } WP.easel.shut(); painting = false; unlock(); job.fakes.forEach(function (f) { f.free(); }); halos.forEach(function (m) { o.scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); halos = []; ring.forEach(function (m) { m.visible = false; });
-      job.fakes = []; job.arrests = ARRESTS; job.pose = task = null; act = ''; out = 0; over = slip = 0; next = null; hold = null; job.tip = null; busy = 0; job.time = job.shook = 0; job.by = null; job.gear.tube = job.gear.pad = job.gear.easel = false;
+      job.fakes = []; job.arrests = ARRESTS; job.pose = task = null; act = ''; out = 0; over = slip = 0; next = null; hold = null; job.tip = null; job.gave = ''; busy = 0; job.time = job.shook = 0; job.by = null; job.gear.tube = job.gear.pad = job.gear.easel = false;
     }
     function work(p) { return { p: p, id: p.id, step: 0, copy: null, fake: null, prog: 0, drawn: 0 }; }
     // the sketches of the three are worked out while the list is on the screen, one at a time
@@ -136,9 +157,9 @@
     function list(again) { var was = job.wanted; clear(); job.wanted = again ? was.map(function (w) { return work(w.p); }) : pick().map(work); job.state = 'list'; o.put(22.5, 35.1, PI); openList(); hud(); setTimeout(prepare, 250); }
     function start() {
       clear(); job.wanted = job.wanted.map(function (w) { var n = work(w.p); n.copy = w.copy && !w.copy.like ? w.copy : null; return n; }); job.state = 'on'; shut(); world.ready(job.wanted.map(function (w) { return w.p.room; })); stored('wetpaint:side', side); o.become(side);
-      guards.forEach(function (g, i) { crowd.gone(g.p, side === 'guard' && i > 1); });                    // on the guards' side you take somebody's place
+      guards.forEach(function (g, i) { crowd.gone(g.p, side === 'guard' ? i > 1 : i >= guards.length - (rules.short || 0)); });                    // on the guards' side you take somebody's place
       if (side === 'thief') { job.wanted.forEach(function (w) { halos.push(w.halo = halo(w.p)); }); o.put(22.5, 35.1, PI); }
-      else { o.put(22.5, 31.2, PI); rogues = WP.rogues({ job: job, crowd: crowd, world: world, floor: floor, pos: pos, o: o, go: go, walk: walk, face: face, line: line, sees: sees, watched: watched, within: within, OUT: OUT, hang: hang, putBack: putBack, copyOf: copyOf, guards: guards, radio: tellAll, tip: tip, gone: stolen, hud: hud }); }
+      else { o.put(22.5, 31.2, PI); rogues = WP.rogues({ level: rules, job: job, crowd: crowd, world: world, floor: floor, pos: pos, o: o, go: go, walk: walk, face: face, line: line, sees: sees, watched: watched, within: within, OUT: OUT, hang: hang, putBack: putBack, copyOf: copyOf, guards: guards, radio: tellAll, tip: tip, gone: stolen, hud: hud }); }
       WP.sound.play('swap'); hud(); if (side === 'guard') toast('Look for a sketchbook, an easel or hands on a picture.'); o.go();
     }
     function wander() { clear(); job.state = 'free'; job.wanted = []; shut(); guards.forEach(function (g) { crowd.gone(g.p, false); }); o.become('thief'); o.put(22.5, 31.2, PI); hud(); o.go(); }
@@ -192,6 +213,7 @@
     function face(g, a, dt) { g.p.yaw = wrap(g.p.yaw + clamp(wrap(a - g.p.yaw) * (1 - Math.exp(-dt * 10)), -8 * dt, 8 * dt)); }
     function set(g, mode) { if (g.mode === mode) return; if (g.mode === 'round') { crowd.take(g.p); g.vx = g.p.vx || 0; g.vz = g.p.vz || 0; } g.mode = mode; g.path = null; g.ask = 0; g.wait = 0; g.p.ctl.anim = null; if (mode === 'round') { g.stops = []; g.sus = Math.min(g.sus, 0.2); crowd.back(g.p); } }
     function spot(g) {                                  // that is the one!
+      if (heat <= 0) job.gave = g.why === 'They know your face' && !job.fakes.some(function (f) { return f.noticed; }) ? 'known' : g.why;      // what started this chase, for the card at the end
       if (g.mode !== 'chase') { WP.sound.play('seen'); set(g, 'chase'); g.wait = OI; }
       g.sus = 1; g.lost = 0; heat = HEAT; WP.easel.shut(); radio(g, wary ? 9 : 1);
     }
@@ -229,7 +251,7 @@
     }
     function mind(g, dt) {
       if (g.p.gone) return; if (g.mode === 'nab') { g.wait += dt; walk(g, 0, 0, dt); face(g, Math.atan2(g.who.x - g.p.x, g.who.z - g.p.z), dt); if (g.wait > 2.6) { crowd.back(g.who); g.who = null; set(g, 'round'); } return; }
-      var p = g.p, v = sees(p, pos.x, pos.z, g.mode === 'chase' ? 15 : SIGHT, g.mode === 'chase' ? 2.2 : 1.05), d = Math.sqrt(near(g)), b = v ? bother(v, d) : null, s; g.sees = v > 0;
+      var p = g.p, v = sees(p, pos.x, pos.z, g.mode === 'chase' ? 15 : rules.sight || SIGHT, g.mode === 'chase' ? 2.2 : 1.05), d = Math.sqrt(near(g)), b = v ? bother(v, d) : null, s; g.sees = v > 0;
       if (g.mode === 'chase') {
         if (v && blend && d > MELT) v = 0;                                // among the visitors, and not close enough to be sure which one is you
         if (v) { g.lost = 0; last.x = pos.x; last.z = pos.z; last.vx = o.vel.x; last.vz = o.vel.z; heat = HEAT; } else g.lost += dt;
@@ -343,7 +365,7 @@
       if (dt <= 0) return; flight(dt); if (WP.locker) WP.locker.step(dt); drying(job.state === 'on' ? dt : 0);
       if (job.state === 'on' && side === 'guard') { job.time += dt; collar(dt); if (job.state === 'on') { rogues.step(dt); guards.forEach(function (g) { if (g.mode === 'search') search(g, dt); }); } crowd.gawp(null); }
       else if (job.state === 'on') {
-        job.time += dt; blend = inCrowd(); hands(dt); if (slip > 0) { slip -= dt; if (heat > 0 || !(o.room() && o.room().staff)) slip = 0; }
+        job.time += dt; blend = inCrowd(); if (rules.shuts && job.time >= rules.shuts) { WP.sound.play('lost'); end('shut', 1.4); } else hands(dt); if (slip > 0) { slip -= dt; if (heat > 0 || !(o.room() && o.room().staff)) slip = 0; }
         if (job.state === 'on') { guards.forEach(function (g) { if (job.state === 'on') mind(g, dt); }); if (heat > 0 && !guards.some(function (g) { return g.mode === 'chase'; })) { heat -= dt; if (heat <= 0) { guards.forEach(function (g) { if (g.mode === 'search') set(g, 'round'); }); job.shook++; toast('You lost them'); } } }
         var on = guards.some(function (g) { return g.mode === 'chase'; }); crowd.gawp(on || o.speed() > 2.6 ? pos : null); WP.sound.chase(on && job.state === 'on'); halos.forEach(function (m, i) { m.material.opacity = 0.62 + 0.3 * Math.sin(job.time * 3); m.visible = job.wanted[i].step < 3 && !!world.shown[job.wanted[i].p.room]; });
       } else if (over > 0) {
@@ -370,6 +392,7 @@
     }
     function screen(dt) {
       var on = job.state === 'on', thief = side === 'thief', best = null, chase = false, i, g, b, x, y, z, off, cam = o.camera, W = o.view.w, H = o.view.h, a;
+      x = on && rules.shuts ? clock(Math.max(0, Math.ceil(rules.shuts - job.time))) : ''; if (shutsIn.__x !== x) { shutsIn.__x = x; shutsIn.hidden = !x; shutsIn.textContent = x ? L.t('Shuts') + ' ' + x : ''; shutsIn.classList.toggle('soon', rules.shuts - job.time < 60); if (x === '1:00') toast('The museum shuts in one minute.', true); }
       if (toastFor > 0 && (toastFor -= dt) <= 0) toastEl.classList.remove('on');
       if (thief) job.wanted.forEach(function (w, n) { var c = chips[n]; if (!c || w.step < 3 || !w.fake) return; x = Math.round(clamp(1 - w.fake.age / (w.fake.holds + RUNS * 0.1), 0, 1) * 50); if (x !== c.at) { c.at = x; c.dry.style.transform = 'scaleX(' + x / 50 + ')'; c.el.classList.toggle('runs', x === 0); } });
       for (i = 0; i < guards.length; i++) {
@@ -396,6 +419,17 @@
     btn.addEventListener('pointerdown', press(true)); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { btn.addEventListener(n, press(false)); }); btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
     // ------------------------------------------------------------------ the cards
+    var lvls = $('levels'), lvlT = $('lvlT'), shutsIn = $('shutsIn'), opened = false;
+    function level(i) { lvl = saved[side + 'At'] = i; rules = LEVELS[side][i]; stored('wetpaint:levels', JSON.stringify({ thief: saved.thief, guard: saved.guard, thiefAt: saved.thiefAt, guardAt: saved.guardAt })); }
+    function steps() {                                  // one button a level: its number, and your best time or a lock
+      while (lvls.firstChild) lvls.removeChild(lvls.firstChild);
+      LEVELS[side].forEach(function (q, i) {
+        var b = el('button'), ok = unlocked(saved, side, i), t = saved[side][i], s = el('span', '', ok ? (t ? clock(t) : '\u2013') : ''); b.type = 'button'; b.disabled = !ok; b.setAttribute('aria-pressed', i === lvl); b.appendChild(el('b', '', String(i + 1))); s.setAttribute('data-noi18n', ''); if (!ok) s.appendChild(icon('shut')); b.appendChild(s);
+        b.setAttribute('aria-label', L.t('Level {n}').replace('{n}', i + 1) + ', ' + L.t(q.name) + ', ' + (!ok ? L.t('locked') : t ? L.t('best {t}').replace('{t}', clock(t)) : L.t('not won yet')));
+        b.addEventListener('click', function () { if (i === lvl) return; WP.sound.play('tap'); var far = rules.far; level(i); if (!far !== !rules.far) list(); else steps(); lvls.children[i].focus({ preventScroll: true }); }); lvls.appendChild(b);
+      });
+      lvlT.__said = ''; say(lvlT, L.t(rules.name) + '. ' + L.t(rules.what));
+    }
     var card = $('jobCard'), pics = $('cardPics'), sides = [$('sideThief'), $('sideGuard')];
     function open() { job.card = true; card.hidden = false; document.body.classList.add('carded'); o.stop(); hudEl.hidden = true; pill.classList.remove('on'); pill.__x = ''; doEl.classList.remove('on'); btn.classList.remove('on'); doEl.__on = false; document.body.classList.remove('doing'); toastEl.classList.remove('on'); badges.forEach(function (b) { b.classList.remove('on'); b.__on = false; }); }
     function shut() { job.card = false; card.hidden = true; document.body.classList.remove('carded'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
@@ -403,24 +437,26 @@
       while (pics.firstChild) pics.removeChild(pics.firstChild);
       job.wanted.forEach(function (w) { var f = el('figure', end ? ((w.step === 4) === (side === 'thief') ? 'got' : 'not') : ''), c = el('figcaption'), t = el('b', '', title(w.id)), r = el('span', '', MAP.room[w.p.room].name), pic = el('div', 'pic'); t.setAttribute('data-noi18n', ''); if (!w.big) w.big = thumb(w.id, 150, 112); pic.appendChild(w.big); pic.appendChild(el('em', '', String(roomNo(w.p)))); f.appendChild(pic); c.appendChild(t); c.appendChild(r); f.appendChild(c); pics.appendChild(f); });
     }
+    // what started the chase that ended it
+    var GAVE = { 'Hands off the pictures': 'A guard saw your hands on a picture.', 'No painting in here': 'A guard saw you painting.', 'Staff only': 'A guard saw you in the staff rooms.', 'No running in here': 'A guard saw you running.', 'What are you drawing?': 'A guard saw you drawing.', 'They know your face': 'Somebody noticed a fake, and then a guard knew your face.', known: 'A guard knew your face from before.' };
     function clock(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + t % 60; }
     function words() {                                  // the list, told to a thief or to a guard
       var thief = side === 'thief'; card.className = 'list ' + side; say($('cardT'), thief ? 'Today\u2019s shopping list' : 'A tip has come in'); say($('cardS'), thief ? 'Three pictures. You paint the fakes yourself.' : 'Two thieves are among the visitors, after these three.'); say($('go'), thief ? 'Start the job' : 'Start the shift'); say($('other'), 'A different list'); say($('looks'), thief ? 'Change who you are' : 'Change your outfit');
-      sides[0].setAttribute('aria-pressed', thief); sides[1].setAttribute('aria-pressed', !thief);
+      sides[0].setAttribute('aria-pressed', thief); sides[1].setAttribute('aria-pressed', !thief); steps();
     }
     function openList() { open(); words(); fill(false); $('go').focus({ preventScroll: true }); }
-    sides.forEach(function (b, i) { b.addEventListener('click', function () { WP.sound.play('tap'); side = i ? 'guard' : 'thief'; if (job.state === 'list') words(); }); });
+    sides.forEach(function (b, i) { b.addEventListener('click', function () { WP.sound.play('tap'); var was = side, far = rules.far; side = i ? 'guard' : 'thief'; if (was !== side) { lvl = saved[side + 'At']; rules = LEVELS[side][lvl]; } if (job.state === 'list') { if (!far !== !rules.far) list(); else words(); } }); });
     function best(key) { var v = parseFloat(stored(key)); return v > 0 && isFinite(v) ? v : 0; }        // a damaged time counts as none
     function openEnd() {
-      var thief = side === 'thief', n = count(4), seen = job.fakes.filter(function (f) { return f.noticed; }).length, ok = job.state === 'away' || job.state === 'won', key = thief ? 'wetpaint:best' : 'wetpaint:best-guard', all = ok && (thief ? n === 3 : true), was = best(key), rec = all && (!was || job.time < was), on = got(), t, s; calm(); job.pose = null;
-      if (rec) stored(key, job.time.toFixed(1)); open(); card.className = (ok ? 'end ' : 'end bad ') + side;
-      if (thief) { t = !ok ? 'Caught!' : all && !seen && !wary ? 'Away clean' : 'You got away'; s = !ok ? 'That was their last arrest. You had {n} of the three.' : job.fired ? 'The guards spent their last arrest on the wrong person. You leave with {n} of the three.' : all ? (seen || wary ? 'All three. They know by now, but you are gone.' : 'All three, and nobody noticed a thing.') : 'You left with {n} of the three.'; n = ok ? n : on; }
+      var thief = side === 'thief', n = count(4), seen = job.fakes.filter(function (f) { return f.noticed; }).length, ok = job.state === 'away' || job.state === 'won', key = thief ? 'wetpaint:best' : 'wetpaint:best-guard', all = ok && (thief ? n === 3 : true), old = best(key), was = saved[side][lvl], rec = all && (!was || job.time < was), on = got(), t, s; calm(); job.pose = null;
+      if (all && (!old || job.time < old)) stored(key, job.time.toFixed(1)); opened = false; if (rec) { opened = lvl < 3 && !unlocked(saved, side, lvl + 1); saved[side][lvl] = Math.round(job.time * 10) / 10; level(lvl); } open(); card.className = (ok ? 'end ' : 'end bad ') + side;
+      if (job.state === 'shut') { t = 'Closing time'; s = 'The museum shut with you still inside. You had {n} of the three.'; n = on; } else if (thief) { t = !ok ? 'Caught!' : all && !seen && !wary ? 'Away clean' : 'You got away'; s = !ok ? 'That was their last arrest. You had {n} of the three.' : job.fired ? 'The guards spent their last arrest on the wrong person. You leave with {n} of the three.' : all ? (seen || wary ? 'All three. They know by now, but you are gone.' : 'All three, and nobody noticed a thing.') : 'You left with {n} of the three.'; n = ok ? n : on; }
       else { t = ok ? 'Case closed' : n === 3 ? 'They got away' : 'Out of arrests'; s = ok ? (n ? 'Both thieves. {n} of the three pictures got out first.' : 'Both thieves, and all three pictures are here.') : n === 3 ? 'All three pictures are gone.' : 'There was still a thief in the building.'; }
-      job.fired = false; say($('cardT'), t); $('cardS').__said = ''; say($('cardS'), L.t(s).replace('{n}', n)); fill(true);
-      $('sTime').textContent = clock(job.time); say($('sWhat'), thief ? 'Fakes noticed' : 'Pictures stolen'); $('sSeen').textContent = thief ? seen : count(4); say($('sBestT'), thief ? 'Best for all three' : 'Quickest case'); $('sBest').textContent = rec ? clock(job.time) : was ? clock(was) : '\u2013'; $('sNew').hidden = !rec; say($('go'), thief ? 'Another job' : 'Another shift'); say($('other'), 'Same list again'); $('go').focus({ preventScroll: true });
+      job.fired = false; say($('cardT'), t); $('cardS').__said = ''; say($('cardS'), (job.state === 'caught' && GAVE[job.gave] ? L.t(GAVE[job.gave]) + ' ' : '') + L.t(s).replace('{n}', n) + (opened ? ' ' + L.t('Level {n} is open.').replace('{n}', lvl + 2) : '')); fill(true);
+      $('sTime').textContent = clock(job.time); say($('sWhat'), thief ? 'Fakes noticed' : 'Pictures stolen'); $('sSeen').textContent = thief ? seen : count(4); say($('sBestT'), thief ? 'Best for all three' : 'Quickest case'); $('sBest').textContent = rec ? clock(job.time) : was ? clock(was) : '\u2013'; $('sNew').hidden = !rec; say($('go'), opened ? 'Next level' : thief ? 'Another job' : 'Another shift'); say($('other'), 'Same list again'); $('go').focus({ preventScroll: true });
       if (WP.locker) WP.locker.done({ side: side, ok: ok, all: all, clean: thief && all && !seen && !wary, shook: job.shook, time: job.time, ids: thief ? job.wanted.filter(function (w) { return w.step === 4; }).map(function (w) { return w.id; }) : [] });
     }
-    $('go').addEventListener('click', function () { WP.sound.play('tap'); if (job.state === 'list') start(); else list(); });
+    $('go').addEventListener('click', function () { WP.sound.play('tap'); if (job.state === 'list') start(); else { if (opened) level(lvl + 1); opened = false; list(); } });
     $('other').addEventListener('click', function () { WP.sound.play('tap'); if (job.state === 'list') { list(); return; } list(true); start(); });
     $('browse').addEventListener('click', wander);
     var mutes = document.querySelectorAll('[data-mute]'); function muted() { Array.prototype.forEach.call(mutes, function (m) { say(m, WP.sound.mute() ? 'Sound off' : 'Sound on'); m.setAttribute('aria-pressed', WP.sound.mute() ? 'false' : 'true'); }); }
@@ -429,7 +465,7 @@
     var leave = $('newJob'), sure = false; function ask(on) { sure = on; say(leave, on ? 'Give up this round?' : 'Start a job'); }
     leave.addEventListener('click', function () { if ((job.state === 'on' || job.state === 'nabbed') && !sure) { ask(true); return; } ask(false); o.closeMap(); list(); });
     job.mapShut = function () { if (sure) ask(false); };
-    document.addEventListener('backroom:lang', function () { hud(); if (job.card) fill(/\bend\b/.test(card.className)); });
+    document.addEventListener('backroom:lang', function () { hud(); if (job.card) { fill(/\bend\b/.test(card.className)); steps(); } });
 
     // ------------------------------------------------------------------ on the map
     job.marks = function (g, X, Z, r) {

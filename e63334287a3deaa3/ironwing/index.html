@@ -445,7 +445,9 @@ body.touch #prompt{bottom:auto;top:30%;font-size:16px}
     'js/story.js', 'js/cine.js', 'js/films.js',
     'js/hud.js', 'js/touch.js', 'js/menus.js', 'js/main.js', '/analytics/tracker.js'];
   if (!window.IW_PREVIEW) L.unshift('/e63334287a3deaa3/stats.js');
-  L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; if (/stats\.js$/.test(src)) s.setAttribute('data-game', 'ironwing'); document.body.appendChild(s); });
+  L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false;
+    if (/stats\.js$/.test(src)) { s.setAttribute('data-game', 'ironwing'); s.setAttribute('data-board-in', '#title .col'); }   /* (its Leaderboard button lives in the title menu, never over the stick) */
+    document.body.appendChild(s); });
 })();
 </script>
 </body>

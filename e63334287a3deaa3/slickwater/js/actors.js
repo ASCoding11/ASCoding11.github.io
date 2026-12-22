@@ -11,7 +11,7 @@
    walkTo(a, x, z, speed)       send somebody there in a straight line; a.there is true on arrival
    notice                       the highest notice of any guard, 0..1 (the HUD's gauge during a burglary)
    thing(kind, x, y, z)         'gull', 'ledger', 'case': a small mesh to look at, or to hand to SW.player.hold()
-   Each figure is five small meshes sharing SW.R.vc; the cones share two materials. */
+   Each figure is people.js's person, one mesh sharing SW.R.vc; the cones share two materials. */
 (function () {
   'use strict';
   const SW = window.SW, C = SW.city;
@@ -26,46 +26,36 @@
     rays: 14, coneY: 0.1,         // rays drawn in a cone, m above the ground
     faceR: 7                      // m within which somebody standing turns to the player
   };
+  // who they are (people.js's spec). A torch is held along the forearm, so it points where the arm does.
+  // Guards come several at a time and are seen from further off, so they have the cheaper shape everywhere.
+  const badge = (S, x, y, col) => { const z = S.z(x, y, 1); S.add('chest', (g) => g.box(x, y - 0.022, z, 0.04, 0.012, y + 0.022, 0.008, col)); };
+  const torch = (S) => S.add('haR', (g) => g.box(-0.18, 0.62, 0.01, 0.05, 0.05, 0.83, 0.015, 'steel').box(-0.18, 0.57, 0.01, 0.085, 0.085, 0.63, 0.025, 'steel', 0.055, 0.055).box(-0.18, 0.562, 0.01, 0.07, 0.07, 0.572, 0.02, ['sun', 'lamp']));
+  const uniform = (S, dark, tie) => { S.band('top', 0.93, 0.985, dark); S.shape('top', 1, [[-0.014, 1.45], [0.014, 1.45], [0.024, 1.13], [-0.024, 1.13]], tie); badge(S, 0.09, 1.31, 'carE'); };
   const LOOKS = {
-    odell:  { top: 'carB', legs: 'carB', skin: 'skinC', hair: 'wallF', hat: 'carE', shirt: 'clothE', wide: 1.18 },
-    nell:   { top: 'clothA', legs: 'clothF', skin: 'skinA', hair: 'brick', apron: 'paper', shirt: 'clothA', wide: 1.05 },
-    guard:  { top: 'clothD', legs: 'ink', skin: 'skinB', hair: 'ink', hat: 'clothD', shirt: 'clothE', wide: 1.08, torch: true },
-    patrol: { top: 'patrolBand', legs: 'ink', skin: 'skinA', hair: 'ink', hat: 'patrolBand', shirt: 'patrol', wide: 1.08, torch: true },
-    dov:    { top: 'clothC', legs: 'clothB', skin: 'skinB', hair: 'tyre', shirt: 'clothE', wide: 0.96, bag: 'brick' },
-    fenn:   { top: 'carF', legs: 'clothF', skin: 'skinA', hair: 'roof', hat: 'roof', shirt: 'clothE', wide: 0.96 }
+    odell:  { skin: 'skinC', hair: 'wallF', beard: 0.95, build: { waist: 1.5, chest: 1.26, hip: 1.2, shoulder: 1.12 }, c: { top: 'carB', legs: 'carB', collar: 'clothE', cuff: 'clothE' }, hat: { top: true, draw: (S) => S.cap('carE') },
+      draw(S) { S.shape('top', 1, [[-0.008, 1.6], [0.008, 1.6], [0.008, 0.8], [-0.008, 0.8]], 'clothE'); S.shape('top', 1, [[0.06, 1.24], [0.13, 1.24], [0.13, 1.33], [0.06, 1.33]], '#287a80'); S.band('sleeve', 1.02, 1.06, 'clothE'); S.shape('top', -1, [[-0.11, 1.22], [0.11, 1.22], [0.11, 1.32], [-0.11, 1.32]], 'carE'); } },
+    nell:   { skin: 'skinA', hair: 'brick', style: 'bun', build: { shoulder: 0.98, chest: 1.06, waist: 1.12, hip: 1.18 }, slen: 0.2, top: 'tee', tuck: true, c: { top: 'clothA', legs: 'clothF', collar: 'paper' },
+      draw(S) { S.band('top legs', 1.0, 1.06, 'paper'); S.hide('top', 0.7, 1.001); S.shape('top', 1, [[-0.095, 1.05], [0.095, 1.05], [0.075, 1.36], [-0.075, 1.36]], 'paper'); S.band('sleeve', 1.18, 1.23, 'paper');
+        S.add('skirt', (g) => { const N = 8, at = (i, t) => { const a = -1.1 + 2.2 * i / N; return [Math.sin(a) * (0.2 + 0.02 * t), 1.055 - 0.48 * t, Math.cos(a) * (0.146 + 0.06 * t)]; }; for (let j = 0; j < 3; j++) for (let i = 0; i < N; i++) { const a = at(i, j / 3), b = at(i + 1, j / 3), c = at(i + 1, (j + 1) / 3), d = at(i, (j + 1) / 3); g.tri(a, d, c, 'paper').tri(a, c, b, 'paper').tri(a, c, d, 'clothE').tri(a, b, c, 'clothE'); } }); } },
+    guard:  { detail: 0, skin: 'skinB', hair: 'ink', build: { chest: 1.14, waist: 1.18 }, torch: true, c: { top: 'clothD', legs: 'ink', collar: 'clothE', sole: 'tyre' }, hat: { top: true, draw: (S) => S.cap('clothD', 'ink') }, draw(S) { uniform(S, 'ink', 'ink'); torch(S); } },
+    patrol: { detail: 0, skin: 'skinA', hair: 'ink', build: { chest: 1.12, waist: 1.14 }, torch: true, c: { top: 'patrolBand', legs: 'ink', collar: 'patrol', sole: 'tyre' }, hat: { top: true, draw: (S) => S.cap('patrolBand', 'ink') }, draw(S) { uniform(S, 'ink', 'patrol'); S.band('sleeve', 1.2, 1.24, 'patrol'); S.shape('top', -1, [[-0.12, 1.24], [0.12, 1.24], [0.12, 1.3], [-0.12, 1.3]], 'patrol'); torch(S); } },
+    dov:    { skin: 'skinB', hair: 'tyre', style: 'side', build: { shoulder: 1.0, chest: 1.0, waist: 1.0 }, c: { top: 'clothC', legs: 'clothB', collar: 'clothE', cuff: 'clothE' },
+      draw(S) { for (let s = -1; s <= 1; s += 2) S.shape('top collar', 1, [[s * 0.07, 1.6], [s * 0.11, 1.6], [s * 0.12, 1.1], [s * 0.08, 1.1]], 'brick'); const z = S.z(0, 1.2, -1); S.add('chest', (g) => g.box(0, 1.0, z - 0.06, 0.3, 0.14, 1.4, 0.05, 'brick', 0.26, 0.12).box(0, 1.03, z - 0.14, 0.2, 0.04, 1.2, 0.02, '#8f4c36')); } },
+    fenn:   { skin: 'skinA', hair: 'roof', build: { shoulder: 1.0, chest: 1.0, waist: 1.0 }, c: { top: 'carF', legs: 'clothF', collar: 'clothE', cuff: 'clothE' }, hat: { top: true, draw: (S) => S.cap('roof') }, draw(S) { S.shape('top', 1, [[-0.007, 1.6], [0.007, 1.6], [0.007, 0.8], [-0.007, 0.8]], 'clothF'); S.band('top', 0.8, 0.9, '#4a6890'); } }
   };
   const A = SW.actors = { list: [], notice: 0, LOOKS: LOOKS, alarmed: false };
-  const Geo = () => new SW.FigureGeo();
+  const Geo = () => new SW.people.Geo();
   const P = () => SW.player;
   const cache = {}, HZ = SW.TUNING.world.road;
   let matCalm = null, matHot = null, pdist = { x: 0, z: 0 };
 
-  // ---- the figure: body, two arms, two legs
-  function parts(look) {
-    if (cache[look]) return cache[look];
-    const L = LOOKS[look] || LOOKS.guard, w = L.wide || 1, m = cache[look] = {};
-    const b = Geo().box(0, 0.86, 0, 0.36 * w, 0.23, 1.0, 0.05, L.legs)
-      .box(0, 0.98, 0, 0.38 * w, 0.24 * w, 1.44, 0.06, L.top, 0.47 * w, 0.25).box(0, 1.44, 0.005, 0.45 * w, 0.23, 1.5, 0.08, L.top, 0.34 * w, 0.2)
-      .box(0, 1.44, 0.06, 0.16, 0.1, 1.51, 0.03, L.shirt).box(0, 1.48, 0, 0.1, 0.1, 1.55, 0.03, L.skin).box(0, 1.53, 0.005, 0.2, 0.23, 1.77, 0.05, L.skin, 0.21, 0.23)
-      .box(0, 1.69, -0.01, 0.22, 0.25, 1.78, 0.06, L.hair).box(0, 1.57, -0.12, 0.2, 0.04, 1.75, 0.02, L.hair)
-      .box(0.05, 1.65, 0.114, 0.035, 0.02, 1.675, 0.008, 'ink').box(-0.05, 1.65, 0.114, 0.035, 0.02, 1.675, 0.008, 'ink').box(0, 1.61, 0.12, 0.035, 0.03, 1.65, 0.008, L.skin);
-    if (L.hat) b.box(0, 1.75, -0.005, 0.245, 0.27, 1.84, 0.06, L.hat, 0.21, 0.23).box(0, 1.75, 0.17, 0.2, 0.12, 1.77, 0.04, L.hat);
-    if (L.apron) b.box(0, 0.72, 0.125 * w, 0.32 * w, 0.03, 1.36, 0.01, L.apron, 0.24 * w, 0.03);
-    if (L.bag) b.box(-0.06, 0.92, -0.19, 0.34, 0.16, 1.34, 0.05, L.bag);
-    m.body = b.mesh().geometry;
-    m.arm = Geo().box(0, -0.3, 0, 0.12, 0.13, 0.02, 0.035, L.top, 0.14, 0.15).box(0, -0.52, 0.01, 0.1, 0.11, -0.28, 0.03, L.top).box(0, -0.62, 0.015, 0.08, 0.09, -0.52, 0.025, L.skin).mesh().geometry;
-    m.leg = Geo().box(0, -0.86, 0, 0.13, 0.14, 0.03, 0.035, L.legs, 0.17 * w, 0.18).box(0, -0.9, 0.05, 0.12, 0.27, -0.82, 0.04, 'tyre').mesh().geometry;
-    if (L.torch) m.torch = Geo().box(0, -0.63, 0.12, 0.06, 0.26, -0.55, 0.02, 'steel').box(0, -0.64, 0.26, 0.1, 0.04, -0.54, 0.03, 'sun').mesh().geometry;
-    return m;
-  }
+  // ---- the figure: one shape a look, kept; each person has their own joints
   function figure(look) {
-    const m = parts(look), w = (LOOKS[look] || {}).wide || 1, g = new THREE.Group(), j = { g: g };
-    const mk = (geo, x, y) => { const o = new THREE.Mesh(geo, SW.R.vc); o.castShadow = true; o.position.set(x, y, 0); g.add(o); return o; };
-    j.body = mk(m.body, 0, 0); j.aL = mk(m.arm, 0.28 * w, 1.42); j.aR = mk(m.arm, -0.28 * w, 1.42); j.lL = mk(m.leg, 0.1, 0.9); j.lR = mk(m.leg, -0.1, 0.9);
-    if (m.torch) { const t = new THREE.Mesh(m.torch, SW.R.vc); j.aR.add(t); }
-    g.name = 'actor-' + look; SW.R.scene.add(g); return j;
+    const m = cache[look] || (cache[look] = SW.people.model(LOOKS[look] || LOOKS.guard)), r = SW.people.rig(m); r.t = nextId * 1.7; r.P = {};
+    r.g.name = 'actor-' + look; SW.R.scene.add(r.g); return r;
   }
 
+  const STEPS = 4.3, CYCLE = Math.PI * 2 / STEPS;          // phase for each metre walked, and m in a whole cycle of two steps
   // ---- a cone on the ground: a fan from the guard's feet, each ray cut where it meets a wall
   function cone() {
     const n = T.rays + 1, g = new THREE.BufferGeometry(), pos = new Float32Array((n + 1) * 3), nor = new Float32Array((n + 1) * 3), ix = [];
@@ -87,7 +77,7 @@
   let nextId = 1;
   function base(o) {
     const a = { id: nextId++, kind: o.look || 'guard', x: o.x, z: o.z, pos: { x: o.x, z: o.z }, yaw: o.yaw || 0, home: o.yaw || 0, look: o.yaw || 0, ph: 0, v: 0, fig: null, cone: null, ring: null, guard: false, hidden: false, to: null, there: true };
-    if (SW.R && SW.R.scene && SW.FigureGeo) a.fig = figure(a.kind);
+    if (SW.R && SW.R.scene && SW.people) a.fig = figure(a.kind);
     A.list.push(a); return a;
   }
   A.add = (o) => {
@@ -105,7 +95,7 @@
   A.remove = (a) => {
     const i = A.list.indexOf(a); if (i < 0) return; A.list.splice(i, 1);
     if (a.ring) { const ch = C.chunkAt(a.ring.x, a.ring.z), k = ch ? ch.circles.indexOf(a.ring) : -1; if (k >= 0) ch.circles.splice(k, 1); }
-    if (a.fig) SW.R.scene.remove(a.fig.g); if (a.cone) { SW.R.scene.remove(a.cone); a.cone.geometry.dispose(); }
+    if (a.fig) { SW.R.scene.remove(a.fig.g); a.fig.dispose(); } if (a.cone) { SW.R.scene.remove(a.cone); a.cone.geometry.dispose(); }
   };
   A.walkTo = (a, x, z, speed) => { a.to = { x: x, z: z, v: speed || T.walk }; a.there = false; if (a.ring) { const ch = C.chunkAt(a.ring.x, a.ring.z), k = ch ? ch.circles.indexOf(a.ring) : -1; if (k >= 0) ch.circles.splice(k, 1); a.ring = null; } };
   A.clearAlarm = () => { A.alarmed = false; };
@@ -117,7 +107,7 @@
     case: (g) => g.box(0, 0, 0, 0.5, 0.16, 0.34, 0.03, 'brick').box(0, 0.34, 0, 0.14, 0.05, 0.4, 0.01, 'ink')
   };
   A.thing = (kind, x, y, z) => {
-    if (!SW.FigureGeo || !SW.R || !SW.R.scene) return { mesh: null, kind: kind };
+    if (!SW.people || !SW.R || !SW.R.scene) return { mesh: null, kind: kind };
     const g = Geo(); (THINGS[kind] || THINGS.case)(g); const m = g.mesh(); m.position.set(x || 0, y || 0, z || 0); m.name = 'thing-' + kind; SW.R.scene.add(m); return { mesh: m, kind: kind };
   };
   A.drop = (t) => { if (t && t.mesh && t.mesh.parent) t.mesh.parent.remove(t.mesh); if (t && t.mesh) t.mesh.geometry.dispose(); };
@@ -126,7 +116,7 @@
   let gateMesh = null, gateOpen = 0, gateShut = true;
   A.setGate = (shut) => { const g = SW.sites && SW.sites.depot.gate; if (!g || shut === gateShut) return; gateShut = shut; if (shut) C.addBox(g); else { C.removeBox(g); if (SW.audio && SW.audio.play) SW.audio.play('door', { x: g.x0, z: g.z0 }); } };
   function makeGate() {
-    const b = SW.sites && SW.sites.depot.gate; if (!b || !SW.FigureGeo) return; const w = b.z1 - b.z0, g = Geo();
+    const b = SW.sites && SW.sites.depot.gate; if (!b || !SW.people) return; const w = b.z1 - b.z0, g = Geo();
     for (let k = 0; k <= 6; k++) g.box(0, 0.1, k * (w - 0.1) / 6 + 0.05, 0.07, 0.07, b.h, 0.02, 'patrolBand');
     for (const y of [0.25, 1.15, b.h - 0.2]) g.box(0, y, w / 2, 0.09, w, y + 0.1, 0.02, 'patrolBand');
     g.box(0, 1.0, w - 0.2, 0.2, 0.22, 1.3, 0.03, 'carE');
@@ -199,7 +189,7 @@
     reset() { A.alarmed = false; A.notice = 0; A.setGate(true); hosts(true); },
     step(dt) {
       let n = 0;
-      for (let i = 0; i < A.list.length; i++) { const a = A.list[i]; if (a.guard) { stepGuard(a, dt); if (a.notice > n) n = a.notice; } else stepStander(a, dt); a.pos.x = a.x; a.pos.z = a.z; a.ph += a.v * dt * 4.3; }
+      for (let i = 0; i < A.list.length; i++) { const a = A.list[i]; if (a.guard) { stepGuard(a, dt); if (a.notice > n) n = a.notice; } else stepStander(a, dt); a.pos.x = a.x; a.pos.z = a.z; a.ph += a.v * dt * STEPS; }
       A.notice = n; if ((hostT += dt) > 1) { hostT = 0; hosts(false); }
     },
     frame(dt) {
@@ -210,9 +200,9 @@
         const a = A.list[i], f = a.fig; if (!f) continue;
         const d2 = SW.dist2(cam.x, cam.z, a.x, a.z), vis = !a.hidden && d2 < 22500; f.g.visible = vis; if (a.cone) a.cone.visible = vis && d2 < 6400;
         if (!vis) continue;
-        const wk = SW.sat(a.v / 1.2), s = Math.sin(a.ph), up = a.called ? 2.4 : 0;
-        f.g.position.set(a.x, 0.04 + Math.abs(s) * 0.02 * wk, a.z); f.g.rotation.y = a.yaw;
-        f.lL.rotation.x = -0.55 * s * wk; f.lR.rotation.x = 0.55 * s * wk; f.aL.rotation.set(0.5 * s * wk - up, 0, 0.07); f.aR.rotation.set(-0.5 * s * wk - (a.guard ? 0.5 : 0), 0, -0.07);
+        f.t += dt; const Q = SW.people.walk(f.P, a.ph, a.v, f.t);
+        if (a.guard) { Q.ra = 0.25 + Q.ra * 0.15; Q.re = 1.0; Q.ro = 0.08; if (a.called) { Q.la = 2.5; Q.le = 0.5; Q.lo = 0.2; } else Q.ny += SW.clamp(SW.angDiff(a.yaw, a.look), -0.9, 0.9) * 0.9; }
+        f.g.position.set(a.x, 0.04, a.z); f.g.rotation.y = a.yaw; SW.people.stride(f, Q, a.ph, a.v, CYCLE, 1 - Math.exp(-14 * dt), dt);
         if (a.cone && a.cone.visible && redo) drawCone(a);
       }
     }

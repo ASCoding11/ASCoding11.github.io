@@ -200,6 +200,25 @@
   RP.on = function (n, f) { (subs[n] = subs[n] || []).push(f); };
   RP.emit = function (n, a, b, c) { var l = subs[n]; if (l) for (var i = 0; i < l.length; i++) l[i](a, b, c); };
 
+  // ------------------------------------------------------------------ words
+  // RP.t(english, { parts }): the player's language (../lang.js, js/es.js), kept so the HUD can ask every frame. Translate
+  // the parts too: RP.t('Picked up {w}', { w: RP.t(name) }). For showing only: never save it or compare it.
+  // RP.again(text): the same text in the language of now, whether it is English or something RP.t made before a switch.
+  var made = new Map(), from = new Map();
+  RP.t = function (en, vars) {
+    if (typeof en !== 'string' || !en) return en == null ? '' : String(en);
+    var k = en; if (vars) for (var v in vars) k += '\u0001' + vars[v];
+    var s = made.get(k); if (s !== undefined) return s;
+    var L = window.BackRoomLang; s = L ? L.t(en, vars) : en.replace(/\{(\w+)\}/g, function (m, n) { return vars && vars[n] != null ? vars[n] : m; });
+    if (made.size > 600) made.clear(); if (from.size > 600) from.clear();
+    made.set(k, s); if (s !== en) from.set(s, [en, vars]); return s;
+  };
+  RP.again = function (s) {
+    var f = from.get(s); if (!f) return RP.t(s); if (!f[1]) return RP.t(f[0]);
+    var v = {}; for (var k in f[1]) v[k] = typeof f[1][k] === 'string' ? RP.again(f[1][k]) : f[1][k]; return RP.t(f[0], v);
+  };
+  document.addEventListener('backroom:lang', function () { made.clear(); });
+
   // ------------------------------------------------------------------ the live game state (filled by main.js)
   RP.G = {
     time: 0,          // s of simulation since the mission started
