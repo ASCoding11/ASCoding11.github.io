@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.150', title: 'Bed Battles: everything is blocks and pixel art now', kind: 'feature',
+     cover: 'Blocky new look', tags: ['Bed Battles'], items: [
+      'Sleepers, beds, stalls, forges, trees and clouds are all rebuilt out of blocks, in one pixel-art style.',
+      'Every sword, pick, axe and bow is redrawn, and the picture in your hotbar matches the one in your hand.',
+      'Bright blue skies replace the purple dusk, so players and bridges are easier to spot.',
+      'Lighter to run: about half the drawing work per frame, which helps slower laptops.']},
     {date: '2026-12-22', version: '2.149', title: 'Leaf Sweep looks like real autumn', kind: 'feature',
      cover: 'Real autumn trees', tags: ['Leaf Sweep'], items: [
       'Every garden in all nine stories is rebuilt: trees with branches and thousands of leaves, mossy brick and stone, planks, cobbles and rippling water',
