@@ -63,7 +63,7 @@
       lift: 5.1e-4, bleed: 1320, push: 3.5,                 // g per (m/s)^2 the wing can give; speed lost in a turn (m/s^2 x (m/s)^2 per g^2); m/s^2 of engine to win it back
       fighterHp: 55, bomberHp: 170, torpHp: 80, diveHp: 85,
       fireRange: 650, fireCone: 4,                          // m, degrees
-      lame: 0.3, lameFor: 45, cover: 3000,                  // the finish is yours (Recruit, Regular): the share of its health an enemy aircraft has left when your side has done with it; s before it goes in by itself; m from you that your wingmen fight in
+      lame: 0.3, lameFor: 45, queue: 2, cover: 3000,                  // the finish is yours (Recruit, Regular): the share of its health an enemy aircraft has left when your side has done with it; s before it goes in by itself; how many wait for you at once; m from you that your wingmen fight in
       floor: 90                                             // m, AI never flies lower than this unless it means to
     },
     diff: [                                                 // Recruit, Regular, Veteran

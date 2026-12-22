@@ -78,7 +78,9 @@
       // It is lame then: out of the fight, slow and smoking, and they leave it to you (lameStep)
       if (this.team === 'red' && from && !from.isPlayer && IW.mission.diff < 2) {
         if (this.lame) return; const left = this.maxHp * A.lame;
-        if (this.hp - a <= left) { this.hp = Math.min(this.hp, left); this.lame = from; this.lameT = 0; this.lastHit = from; if (this.role === 'fighter') { this.st = 'lame'; this.tgt = null; this.wait = false; } IW.emit('lame', this, from); return; }
+        if (U.planes.filter(e => e.lame && e.alive).length >= A.queue) a *= 0.1;      // two are waiting for you already: the rest they only keep busy
+        if (this.hp - a <= left) { this.hp = Math.min(this.hp, left); this.lame = from; this.lameT = 0; this.lastHit = from; if (this.role === 'fighter') { this.st = 'lame'; this.tgt = null; this.wait = false; } else { this.payload = 0; this.st = 'egress'; this.stT = 0; }      // a bomber lets its bombs go and turns for home
+          IW.emit('lame', this, from); return; }
       }
       this.hp -= a; this.lastHit = from; if (this.role === 'fighter' && Math.random() < 0.08 * a && this.st !== 'evade' && !this.lame) this.evade();
       if (this.hp <= 0) this.die(from);
@@ -96,13 +98,8 @@
       IW.emit('kill', this, from);
     }
     // lame (see damage): it goes in by itself in the end, and its killer is whoever crippled it, so nothing ever waits on it;
-    // not while you are after it, though. A bomber goes in before it reaches its target
-    lameStep(dt) {
-      const to = this.pos.clone().sub(P.pos), d = to.length(), yours = P.alive && d < 1500 && P.fwd().dot(to) > d * 0.9;
-      this.lameT += yours ? dt * 0.25 : dt;
-      const t = this.role !== 'fighter' && this.st !== 'egress' && this.target && (this.target.pos || this.target);
-      if (this.lameT > A.lameFor || t && Math.hypot(t.x - this.pos.x, t.z - this.pos.z) < 1500) this.die(this.lame);
-    }
+    // hardly while you are near, though
+    lameStep(dt) { this.lameT += P.alive && !P.safe && this.pos.distanceTo(P.pos) < 2200 ? dt * 0.25 : dt; if (this.lameT > A.lameFor) this.die(this.lame); }
     // ------------------------------------------------------------ the brain
     think(dt) {
       this.stT += dt; this.retarget -= dt;
@@ -153,10 +150,9 @@
     }
     fighter(dt) {
       // quit (a direction): it has broken off and is going home at full speed; gone once it is far from you
-      if (this.lame && !this.quit) {      // limping: a slow, weaving circle round you, within your reach, losing height
-        const r = this.pos.clone().sub(P.pos).setY(0), d = r.length() || 1; r.multiplyScalar(1 / d);
-        const w = new V3(-r.z, 0, r.x).multiplyScalar(this.dir.x * -r.z + this.dir.z * r.x >= 0 ? 1 : -1).addScaledVector(r, IW.clamp((900 - d) / 700, -1, 0.6)).applyAxisAngle(UPW, 0.35 * Math.sin(this.lameT * 0.7)); w.y = IW.clamp((700 - this.pos.y) / 1500, -0.12, 0.1);
-        return [w.normalize(), 92 * this.sk];
+      if (this.lame) {      // limping (whatever else it was told): slow, nearly straight and sinking, so it is an easy chase even from low down; it bends back only when it is getting out of your reach
+        const to = P.pos.clone().sub(this.pos).setY(0), d = to.length() || 1, w = this.dir.clone().setY(0).normalize().applyAxisAngle(UPW, 0.12 * Math.sin(this.lameT * 0.9)); if (d > 1900) w.addScaledVector(to, 0.8 / d);
+        w.normalize(); w.y = IW.clamp((280 - this.pos.y) / 900, -0.2, 0.1); return [w.normalize(), 92 * this.sk];
       }
       if (this.quit) { if (this.pos.distanceTo(IW.player.pos) > 6500) this.gone = true; const d = this.quit.clone(); d.y = IW.clamp((1600 - this.pos.y) / 700, -0.1, 0.3); return [d.normalize(), 175 * this.sk]; }
       if (this.retarget <= 0 || (this.tgt && (!this.tgt.alive || this.tgt.safe || this.tgt.lame))) this.pickTarget();
@@ -259,7 +255,7 @@
       // egress: pull out, climb away from the target, and leave the area
       this.low = false;
       const away = this.exit ? this.exit.clone().sub(this.pos) : this.pos.clone().sub(tp); away.y = 0; if (away.lengthSq() < 1) away.copy(this.dir); away.normalize();   // exit: where it goes home to (the bombers you escort)
-      const want = this.dir.clone().lerp(away, IW.clamp(this.stT * 0.3, 0, 1)); want.y = IW.clamp((1200 - this.pos.y) / 300, -0.1, 0.5); want.normalize();
+      const want = this.dir.clone().lerp(away, IW.clamp(this.stT * 0.3, 0, 1)); want.y = IW.clamp(((this.lame ? 350 : 1200) - this.pos.y) / 300, this.lame ? -0.2 : -0.1, this.lame ? 0.1 : 0.5); want.normalize();
       if (this.stT > 50 && this.pos.distanceTo(IW.player.pos) > 7000 && !this.exit) this.gone = true;
       return [want, A.bomberSpeed + 10];
     }
@@ -297,7 +293,7 @@
         return;
       }
       if (this.st === 'land') return this.landStep(dt);
-      const [want, sp0] = this.think(dt), sp = this.lame ? Math.min(sp0, 92 * this.sk) : sp0;
+      const [want, sp0] = this.think(dt), sp = this.lame ? Math.min(sp0, (this.role === 'fighter' ? 92 : 80) * this.sk) : sp0;
       const D = diff(), gmax = (this.role === 'fighter' ? A.fighterG : A.bomberG) * (this.team === 'red' ? D.aiTurn : 1) * (this.role === 'fighter' ? this.skill * 0.15 + 0.85 : 1);
       // a fighter obeys the same sums as yours: slow, the wing cannot give full g; and a hard turn costs speed that the engine
       // only wins back slowly (TUNING.ai.lift, bleed, push: the Kestrel's own figures)

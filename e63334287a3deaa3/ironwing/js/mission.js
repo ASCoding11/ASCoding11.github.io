@@ -107,7 +107,7 @@
       const sl = slots[i], start = o && o.pos ? o.pos.clone() : P.pos.clone();
       if (P.grounded) { start.addScaledVector(f, 900 + i * 60); start.y = 380 + i * 20; }
       start.addScaledVector(side, sl[0]);
-      const w = IW.units.spawnPlane({ kind: P.jet ? 'jet' : 'fighter', team: 'blue', role: 'fighter', pos: start, dir: f, leader: P, slot: sl, tag: 'wing', name: ['Hale', 'Okoro', 'Brandt', 'Ruiz'][i], skill: 1.1, hpK: 1.6 });
+      const w = IW.units.spawnPlane({ kind: P.jet ? 'jet' : 'fighter', team: 'blue', role: 'fighter', pos: start, dir: f, leader: P, slot: sl, tag: 'wing', name: ['Hale', 'Okoro', 'Brandt', 'Ruiz'][i], skill: 1.1, hpK: 1.6, tough: M.diff < 2 ? 0.45 : 1 });      // tough: on Recruit and Regular they hold enemies off you and leave you the finish, so they must last
       w.speed = P.grounded ? 120 : Math.max(120, P.vel.length()); out.push(w);
     }
     return out;
