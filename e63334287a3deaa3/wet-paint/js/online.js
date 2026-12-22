@@ -205,9 +205,9 @@
   // a visitor near enough to see a thief at it waits for a guard to come by (js/heist.js: witness, listen). Worked out by each guard's own screen
   function witnesses() {
     var k, b, p, a, best, bd; for (k in R.bodies) {
-      b = R.bodies[k]; a = ANIMS[b.anim]; if (b.guard || b.p.jailed || b.busy < 1 || (a !== 'sketch' && a !== 'kneel') || b.told === a + b.at) continue; p = b.p; best = null; bd = 81;
+      b = R.bodies[k]; a = ANIMS[b.anim]; if (b.guard || b.p.jailed || b.busy < 1 || (a !== 'sketch' && a !== 'kneel' && (a !== 'reach' || b.at < 0)) || b.told === a + b.at) continue; p = b.p; best = null; bd = 81;
       crowd.people.forEach(function (q) { var d = (q.x - p.x) * (q.x - p.x) + (q.z - p.z) * (q.z - p.z); if (q.guard || q.net || q.trip || q.gone || d >= bd || !job.line(q.x, q.z, p.x, p.z)) return; bd = d; best = q; });
-      if (best && MAP.at(p.x, p.z) && job.witness(best, p.id, a === 'kneel' ? 'paint' : 'sketch', MAP.at(p.x, p.z))) b.told = a + b.at;
+      if (best && MAP.at(p.x, p.z) && job.witness(best, p.id, a === 'kneel' ? 'paint' : a === 'reach' ? 'swap' : 'sketch', MAP.at(p.x, p.z))) b.told = a + b.at;
     }
   }
   // once a second, by whoever has been here longest: who has gone, and is it over?

@@ -496,13 +496,13 @@
       });
       rest.eyeL = [eyeX, eyeY, eyeZ]; rest.eyeR = [-eyeX, eyeY, eyeZ];
       var br = f.brow || [0.05, 0.009, 0], browY = eyeY + (f.browY || 0.055), bp = [];
-      for (j = 0; j <= 8; j++) { var bx = eyeX + (j / 8 - 0.5) * br[0], by = browY + (j / 8 - 0.5) * 2 * br[2] - Math.pow(j / 4 - 1, 2) * 0.005; bp.push([bx, by, headPt(bx, by) + br[1] * 0.25]); }
+      for (j = 0; j <= 8; j++) { var bx = eyeX + (j / 8 - 0.5) * br[0], by = browY + (j / 8 - 0.5) * 2 * br[2] - Math.pow(j / 4 - 1, 2) * (f.arch || 0.005); bp.push([bx, by, headPt(bx, by) + br[1] * 0.25]); }
       sym(eye(tube(bp, function (t) { return br[1] * (0.72 + 0.28 * Math.sin(Math.PI * Math.min(1, t * 1.15 + 0.1))); }, { rs: 8 })), f.browCol || def.hair, 'browL', 0);
       rest.browL = [eyeX, browY, headPt(eyeX, browY)]; rest.browR = [-eyeX, browY, rest.browL[2]];
       var nose = f.nose, noseY = hcy + f.noseY, noseZ = headPt(0, noseY), noseCol = f.noseCol || mix(def.skin, '#d4614f', 0.14);
       add(melt(xf(ball({ rx: nose.r * (nose.w || 1), ry: nose.r * (nose.h || 1), rz: nose.r, rings: 10, segs: 16 }), { p: [0, noseY, noseZ + nose.r * 0.12] }), { near: nose.r * 0.55 }), noseCol, 'head', 0.7).gloss = 0.35;
       var mY = hcy + f.mouthY, mw = f.mouthW, mp = [], lipCol = f.lip || mix(def.skin, '#5a1f24', 0.72);
-      for (j = 0; j <= 12; j++) { var mx = (j / 12 - 0.5) * mw, my = mY + 0.013 * (Math.pow(2 * mx / mw, 2) - 0.5); mp.push([mx, my, headPt(mx, my) + 0.001]); }
+      for (j = 0; j <= 12; j++) { var mx = (j / 12 - 0.5) * mw, my = mY + (f.grin || 0.013) * (Math.pow(2 * mx / mw, 2) - 0.5); mp.push([mx, my, headPt(mx, my) + 0.001]); }
       add(eye(tube(mp, f.lipR || 0.0046, { rs: 6 })), lipCol, 'mouth', 0);
       add(eye(xf(ball({ rx: 0.02, ry: 0.023, rz: 0.005, rings: 7, segs: 12 }), { p: [0, mY - 0.004, headPt(0, mY - 0.004)] })), '#5b2230', 'mouthO', 0);
       add(eye(xf(ball({ rx: 0.012, ry: 0.009, rz: 0.004, rings: 5, segs: 9 }), { p: [0, mY - 0.016, headPt(0, mY - 0.016) + 0.003] })), '#e0757c', 'mouthO', 0);
