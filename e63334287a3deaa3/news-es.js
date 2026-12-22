@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The thing in the water has a new face": "Lo que hay en el agua estrena cara",
+    "New monster, new swimmers": "Nuevo monstruo y nadadores",
+    "The monster is rebuilt from the bones up: ribs, a knobbly spine, long hands that trail in the water and far too many teeth.": "El monstruo está rehecho de pies a cabeza: costillas marcadas, una espalda huesuda, manos largas que arrastra por el agua y demasiados dientes.",
+    "Swimmers are real people now, in wetsuits, caps and goggles in your colour, and they creep, wade, jump and land like it.": "Los nadadores ahora parecen personas de verdad, con neopreno, gorro y gafas de tu color, y se agachan, vadean, saltan y aterrizan como tales.",
+    "Look out for new ladders, valves, lifebuoys and rusty pipes, all wet and shining under the few lights that still work.": "Hay escaleras, válvulas, salvavidas y tuberías oxidadas nuevas, todo mojado y brillante bajo las pocas luces que aún funcionan.",
+    "It hunts exactly as before, so stay quiet.": "Caza igual que antes, así que no hagas ruido.",
+    "Dark Splash": "Dark Splash",
     "New karts, new drivers, rebuilt arenas": "Karts nuevos, pilotos nuevos, arenas reconstruidas",
     "New karts and arenas": "Karts y arenas nuevos",
     "Every kart is a proper go-kart now, with a finned engine, twin exhausts, a rear wing and a driver gripping the wheel": "Cada kart es ahora un go-kart de verdad, con motor con aletas, dos escapes, alerón trasero y un piloto agarrado al volante",

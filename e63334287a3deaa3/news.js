@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.126', title: 'The thing in the water has a new face', kind: 'feature',
+     cover: 'New monster, new swimmers', tags: ['Dark Splash'], items: [
+      'The monster is rebuilt from the bones up: ribs, a knobbly spine, long hands that trail in the water and far too many teeth.',
+      'Swimmers are real people now, in wetsuits, caps and goggles in your colour, and they creep, wade, jump and land like it.',
+      'Look out for new ladders, valves, lifebuoys and rusty pipes, all wet and shining under the few lights that still work.',
+      'It hunts exactly as before, so stay quiet.']},
     {date: '2026-12-21', version: '2.125', title: 'New karts, new drivers, rebuilt arenas', kind: 'feature',
      cover: 'New karts and arenas', tags: ['Rumble Karts'], items: [
       'Every kart is a proper go-kart now, with a finned engine, twin exhausts, a rear wing and a driver gripping the wheel',
