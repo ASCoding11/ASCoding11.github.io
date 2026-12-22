@@ -110,6 +110,9 @@
   function damage(g, amt, info) {
     if (!g.alive) { if (g.actor.rag && info && info.dir) RP.Rag.push(g.actor, info.dir.clone().multiplyScalar(info.force || 1), info.point); return; }
     if (g.ko) return;
+    // a suppressed round into somebody who has not noticed anything puts him down: head, or chest when he wears no armour
+    var quiet = info && info.bullet && info.weapon && info.weapon.suppressed && info.from && info.from.team === 'player' && (g.state === 'idle' || g.state === 'patrol' || g.state === 'suspicious');
+    if (quiet && (info.region === 'head' || info.region === 'torso' && !(g.armour > 0))) { g.hp = 0; g.quiet = true; kill(g, info); return; }
     // armour soaks torso hits
     if (g.armour > 0 && info && info.region === 'torso') { var ab = Math.min(g.armour, amt * 0.5); g.armour -= ab; amt -= ab; }
     // elites sometimes slip a melee attack
@@ -142,8 +145,13 @@
     dropGun(g, imp.clone().multiplyScalar(0.6).add(new T.Vector3((Math.random() - 0.5) * 1.5, 1.5, (Math.random() - 0.5) * 1.5)));
     RP.emit('guardDown', g, info);
     if (info && info.from && info.from.team === 'player') { RP.G.player.kills++; RP.Alert.event('kill', g); }
-    // nearby guards react
-    RP.G.guards.forEach(function (o) { if (o !== g && o.alive && o.pos.distanceTo(g.pos) < 22) { alertGuard(o, RP.G.player.pos, false); if (Math.random() < 0.3) say(o, 'down'); } });
+    // nearby guards react; to a quiet kill, only those facing it with a clear view, or right beside it
+    RP.G.guards.forEach(function (o) { if (o !== g && o.alive && o.pos.distanceTo(g.pos) < 22 && (!g.quiet || witness(o, g))) { alertGuard(o, RP.G.player.pos, false); if (Math.random() < 0.3) say(o, 'down'); } });
+  }
+  function witness(o, g) {
+    var dx = g.pos.x - o.pos.x, dz = g.pos.z - o.pos.z;
+    if (Math.hypot(dx, dz) < 3 && Math.abs(g.pos.y - o.pos.y) < 2) return true;
+    return Math.abs(M.wrap(Math.atan2(dx, dz) - o.yaw)) / D2R < o.ty.fov / 2 && W.los(o.pos.x, o.pos.y + 1.65, o.pos.z, g.pos.x, g.pos.y + 1.2, g.pos.z);
   }
   // his weapon falls where he does, to be picked up
   function dropGun(g, v) {
@@ -570,7 +578,8 @@
   AL.reset = function (enabled) { AL.level = 0; AL.prog = 0; AL.seenT = -99; AL.searchCentre = null; AL.searchR = 0; AL.spawned = 0; AL.enabled = enabled !== false; AL.reinfT = 0; RP.Audio.alarm(false); RP.emit('alert', 0); };
   AL.spotted = function (g) { if (!AL.enabled) return; if (AL.level === 0) set(1, g); AL.seen(RP.G.player.pos); };
   AL.seen = function (pos) { AL.seenT = RP.G.time; AL.searchCentre = pos.clone(); };
-  AL.event = function (kind) { if (!AL.enabled) return; AL.prog += kind === 'kill' ? 1 : 0.25; check(); };
+  AL.event = function (kind) { if (!AL.enabled || AL.level === 0) return;   // (nobody knows yet: a kill nobody noticed raises nothing)
+    AL.prog += kind === 'kill' ? 1 : 0.25; check(); };
   function set(l, g) {
     l = M.clamp(l, 0, 5); if (l === AL.level) return;
     var up = l > AL.level; AL.level = l;

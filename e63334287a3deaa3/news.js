@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.141', title: 'Bed Battles: faster fights, real loot drops', kind: 'feature',
+     cover: 'Faster, snappier fights', tags: ['Bed Battles'], items: [
+      'Copper and silver ingots and moonstones now pop out of the forges and land on the pad, ready to grab.',
+      'New pixel-art ingots and moonstone, in the world and in your HUD.',
+      'Walk, sprint and sneak faster, and build twice as fast when you hold Place.',
+      'Quicker combos: shorter hit cooldown and a snappier sword swing.',
+      'Blocks crack in ten stages as you dig and burst into chunks when they break.']},
     {date: '2026-12-22', version: '2.140', title: 'Putt Putt: a toy town round every hole', kind: 'feature',
      cover: 'A toy town round every hole', tags: ['Putt Putt'], items: [
       'Every hole has its own set: beach huts at Sandbar Bend, a big top at Loop-de-Loop, a castle at Grand Tour.',
