@@ -381,6 +381,7 @@
     'Everyone here goes in when you start.': 'Todos los que están aquí entran cuando empieces.', 'Waiting for {n} to start the match.': 'Esperando a que {n} empiece la partida.',
     'That room is full. Try another code.': 'Esa sala está llena. Prueba otro código.', 'Connecting...': 'Conectando...',
     'Quick match': 'Partida rápida', 'Practice now': 'Practicar ahora', 'or play with friends:': 'o juega con amigos:', 'Practice until someone joins': 'Práctica hasta que entre alguien', 'Practice over': 'Fin de la práctica',
+    'Nobody is in room {c} yet. If a friend gave you this code, check it with them.': 'Todavía no hay nadie en la sala {c}. Si un amigo te dio este código, compruébalo con él.',
     'Nobody else is here yet. The match starts by itself when someone comes in.': 'Todavía no hay nadie más. La partida empieza sola cuando entre alguien.', 'The match starts by itself in a moment.': 'La partida empieza sola en un momento.',
     'Every room is full. Try again in a minute.': 'Todas las salas están llenas. Prueba otra vez en un minuto.', 'Connection lost. Reconnecting...': 'Conexión perdida. Reconectando...',
     'You were away, so you left the match.': 'No estabas, así que saliste de la partida.', 'You were away, so you left the room.': 'No estabas, así que saliste de la sala.',
