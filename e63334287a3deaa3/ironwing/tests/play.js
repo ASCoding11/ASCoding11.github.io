@@ -7,7 +7,10 @@
 
    Everything goes through the ?test hooks (window.__IW__) and the game's own inputs, stepped without waiting.
    landing   by hand with the mouse, direct mouse and touch; what must still go wrong; the wire holds whatever you do to the
-             stick; short landings still catch it; auto-land is quick, hands back control and is left alone by fighters. */
+             stick; short landings still catch it; auto-land is quick, hands back control and is left alone by fighters.
+   ending    pausing just after a win or a death still brings the results or the failed screen.
+   open      with the preview gate off (as on the day it opens): nothing of stats.js shows in flight, in a film or over the
+             pause menu, on a phone or a laptop, and its button is in the title menu. */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765', want = process.argv[2]; let bad = 0, n = 0;
 const ok = (c, what, more) => { n++; if (!c) bad++; console.log((c ? '  ok   ' : '  FAIL ') + what + (more !== undefined && (!c || process.env.V) ? ': ' + JSON.stringify(more) : '')); };
@@ -67,6 +70,30 @@ const PARTS = {
     p = await open(b, { touch: true, vp: { width: 844, height: 390 } });
     for (const o of [{ mode: 'touch', slope: 3.5 }, { mode: 'touch', slope: 3.5, pull: 1 }]) { r = await land(o); ok(r.end === 'landed', 'touch: a hand landing ' + JSON.stringify(o), r); }
     ok(!p.errs.length, 'no errors on touch', p.errs); await p.context().close();
+  },
+  async ending(b) {
+    const p = await open(b);
+    for (const [how, scr] of [['complete', 'results'], ['fail', 'failed']]) for (const wait of [200, 3000]) {
+      await start(p, 'school'); await p.evaluate(() => __IW__.pauseLoop(false)); await p.evaluate(h => { IW.mission[h]('Test.'); }, how); await p.waitForTimeout(150); await p.evaluate(() => IW.app.pause()); const a = await p.evaluate(() => IW.state()); await p.waitForTimeout(wait);
+      const mid = await p.evaluate(() => IW.menus.cur); await p.evaluate(() => IW.app.resume()); await p.waitForTimeout(3000); const r = await p.evaluate(() => [IW.state(), IW.menus.cur]);
+      ok(a === 'paused' && mid === 'pause' && r[0] === 'results' && r[1] === scr, how + ', paused for ' + wait + ' ms: ' + scr + ' comes after Resume', [a, mid, r]); await p.evaluate(() => __IW__.pauseLoop(true)); }
+    await start(p, 'school'); await p.evaluate(() => { IW.mission.fail('Test.'); IW.app.pause(); IW.app.quit(); }); await p.waitForTimeout(2600); ok(await p.evaluate(() => IW.state() === 'menu' && IW.menus.cur === 'campaign'), 'quitting from that pause leaves nothing behind');
+    await start(p, 'school'); await p.evaluate(() => { IW.mission.fail('Test.'); }); await start(p, 'school'); await p.waitForTimeout(2600); ok(await p.evaluate(() => IW.state() === 'play' && !IW.mission.failed), 'nor does restarting');
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async open(b) {
+    const seen = p => p.evaluate(() => ['brlb-open', 'brlb-pin'].map(id => document.getElementById(id)).filter(e => e && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })).map(e => { const r = e.getBoundingClientRect(); return e.id + '@' + [r.left, r.top, r.right, r.bottom].map(Math.round).join(); }));
+    for (const o of [{ vp: { width: 844, height: 390 }, touch: true }, { vp: { width: 1366, height: 640 } }]) {
+      const at = o.vp.width + 'x' + o.vp.height, c = await b.newContext(Object.assign({ viewport: o.vp }, o.touch ? { hasTouch: true, isMobile: true } : {})); await c.route(/firebase|gstatic|googleapis/, r => r.abort());
+      await c.addInitScript(() => { Object.defineProperty(window, 'IW_PREVIEW', { get: () => false, set() {} }); localStorage.setItem('ironwing:terms', '1'); });
+      const p = await c.newPage(); p.setDefaultTimeout(240000); p.errs = []; p.on('pageerror', e => p.errs.push(String(e))); await p.goto(BASE + '/e63334287a3deaa3/ironwing/?q=0&noclouds'); await p.waitForFunction(() => window.IW && IW.state && IW.state() === 'menu');
+      await p.waitForFunction(() => document.getElementById('brlb-open')); await p.waitForTimeout(1200); const t = await p.evaluate(() => ({ in: !!document.querySelector('#title .col #brlb-open'), n: document.querySelectorAll('#brlb-open').length })); ok(t.in && t.n === 1, at + ': the button is in the title menu', t);
+      const over = await p.evaluate(() => { const q = document.getElementById('brlb-pin'); if (!q || !q.checkVisibility()) return []; const w = q.parentNode.getBoundingClientRect(); return [...document.querySelectorAll('#title button:not(#brlb-open)')].filter(e => { const r = e.getBoundingClientRect(); return !e.closest('.brlb') && r.width && !e.id.startsWith('brlb') && r.left < w.right && r.right > w.left && r.top < w.bottom && r.bottom > w.top; }).map(e => e.id || e.textContent); }); ok(!over.length, at + ': and covers no other button there', over);
+      await p.evaluate(() => IW.app.start('school', 0)); await p.waitForFunction(() => IW.state() === 'film'); await p.waitForTimeout(9500); let s = await seen(p); ok(!s.length, at + ': nothing over a film after 9 s', s);
+      await p.keyboard.press('Space'); await p.keyboard.press('Space'); await p.waitForFunction(() => IW.state() === 'play'); await p.evaluate(() => { if (document.exitPointerLock) document.exitPointerLock(); }); await p.waitForTimeout(9500); s = await seen(p); ok(!s.length, at + ': nothing in flight after 9 s untouched', s);
+      await p.evaluate(() => IW.app.pause()); await p.waitForTimeout(9000); s = await seen(p); ok(!s.length && await p.evaluate(() => IW.state() === 'paused'), at + ': nothing over the pause menu', s);
+      ok(!p.errs.length, at + ': no errors', p.errs); await c.close();
+    }
   }
 };
 (async () => { const b = await chromium.launch(); for (const k of Object.keys(PARTS)) { if (want && want !== k) continue; console.log(k); try { await PARTS[k](b); } catch (e) { ok(false, k + ' stopped: ' + e.message.split('\n')[0]); } } await b.close(); console.log(bad ? bad + ' of ' + n + ' failed' : 'all ' + n + ' passed'); process.exit(bad ? 1 : 0); })();
