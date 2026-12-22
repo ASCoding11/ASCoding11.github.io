@@ -14,8 +14,9 @@ a sun that stood at 2 or 5 degrees towards where the game's own sun is and makes
 
 The printed table, all linear and relative to the picture's own strength:
     up      average light from the sky on level ground (without the sun): the colour of the sky fill
-    ring    the haze: the sky's colour all the way round, 2 to 7 degrees and 18 to 32 degrees up, each as five colours
-            (mean, cos a, sin a, cos 2a, sin 2a), a measured from the sun's direction
+    ring    the haze: the sky's colour all the way round, 2 to 7 degrees and 18 to 32 degrees up, each as sixteen colours,
+            one every 22.5 degrees from left to right with the sun at number 8. (A low sun is far too sharp a peak for a
+            few waves: they swing below nothing beside it and glow on the side away from it)
 """
 import os, sys
 import numpy as np
@@ -100,7 +101,7 @@ def main():
         rings = []
         for lo, hi in ((2, 7), (18, 32)):
             r = np.minimum(full[(np.degrees(eg0) > lo) & (np.degrees(eg0) < hi)].mean(0), 4)
-            rings += [r.mean(0), 2 * (r * np.cos(az)[:, None]).mean(0), 2 * (r * np.sin(az)[:, None]).mean(0), 2 * (r * np.cos(2 * az)[:, None]).mean(0), 2 * (r * np.sin(2 * az)[:, None]).mean(0)]
+            rings += list(np.roll(r, 128, 0).reshape(16, 256, 3).mean(1))
         f3 = lambda c: ', '.join('%.3f' % x for x in c)
         print('    %s: { up: [%s], ring: [%s] },   // sun at %.1f degrees, %d + %d KB' % (name, f3(up), ', '.join(f3(c) for c in rings), sun, sz // 1024, size // 1024))
 

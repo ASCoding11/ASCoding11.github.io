@@ -146,7 +146,10 @@
           // close up the two big scans are only blurs of a few texels, so there they fade to a broad change of tone and the
           // small one takes over, twice: at its own size and again at a quarter of it
           '  float nr = 1.0 - smoothstep(4.0, 26.0, camD);',
-          '  vec4 a = lSide(SCAN_cliff, ' + inv('cliff') + ', rOff, rRo, 1.3 * (1.0 - 0.8 * nr), 1.0 + 7.0 * nr); rcol = pow(a.rgb * ' + g('cliff', ONE) + ', vec3(0.72)); rcol = mix(vec3(dot(rcol, vec3(0.33))), rcol, 0.7) * ' + v3(LIME) + '; rH = a.a;',
+          '  vec4 a = lSide(SCAN_cliff, ' + inv('cliff') + ', rOff, rRo, 1.3 * (1.0 - 0.8 * nr), 1.0 + 7.0 * nr);',
+          // from far off that scan is only a row of dots: there it gives way to itself four times the size
+          '  { float fr = smoothstep(200.0, 480.0, camD) * 0.85; if (fr > 0.0) { vec3 o2 = vec3(0.0); float ro2 = 0.0; vec4 a2 = lSide(SCAN_cliff, ' + inv('cliff', 0.23) + ', o2, ro2, 1.5, 1.0); a = mix(a, a2, fr); rOff = mix(rOff, o2, fr); rRo = mix(rRo, ro2, fr); } }',
+          '  rcol = pow(a.rgb * ' + g('cliff', ONE) + ', vec3(0.72)); rcol = mix(vec3(dot(rcol, vec3(0.33))), rcol, 0.7) * ' + v3(LIME) + '; rH = a.a;',
           '  float side = smoothstep(0.35, 0.8, slp), wz = lBw.x / max(lBw.x + lBw.z, 1e-3); vec2 wA = vWP.xy, wB = vWP.zy + vec2(40.0, 0.0);',   // the two ways a wall can run
           LOW ? '' : '  if (camD < 260.0) { float ck = 1.0 - smoothstep(140.0, 260.0, camD), rx = 0.0; vec4 b = lSide(SCAN_crag, ' + inv('crag') + ', rOff, rx, 1.25 * ck * (1.0 - 0.6 * nr), 1.0 + 3.0 * nr);',
           LOW ? '' : '    vec3 r8 = b.rgb * ' + g('crag', ONE) + '; r8 = mix(vec3(dot(r8, vec3(0.33))), r8, 0.35); rcol *= mix(vec3(1.0), 0.42 + 0.58 * r8, ck * (1.0 - 0.45 * nr)); rH = mix(rH, b.a, 0.5 * ck); }',
@@ -178,7 +181,7 @@
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(lRo, 0.05, 1.0);')
         .replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(normalize(lWN + lOff), 0.0)).xyz);');
     };
-    land.customProgramCacheKey = function () { return 'landK' + (LOW ? 'l' : ''); };
+    land.customProgramCacheKey = function () { return 'landL' + (LOW ? 'l' : ''); };
   };
 
   // the ground's textures: normals; tint and plants; what lies where

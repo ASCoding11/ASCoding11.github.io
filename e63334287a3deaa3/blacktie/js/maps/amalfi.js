@@ -75,22 +75,6 @@
     }
     return h;
   }
-  // beyond the map's edge (the far ring): the same coast carried on, rising to the mountains behind
-  function outerH(x, z) {
-    var xc = M.clamp(x, BOUNDS.x0, BOUNDS.x1), zc = M.clamp(z, BOUNDS.z0, BOUNDS.z1);
-    var e = Math.max(BOUNDS.x0 - x, x - BOUNDS.x1, 0), nrt = Math.max(BOUNDS.z0 - z, 0);
-    var cz = 44 + 60 * G(x, -700, 260) + 90 * G(x, 2300, 320) + 30 * Math.sin(x * 0.006) - (z > BOUNDS.z0 ? 0 : 0);
-    var d = (e > 0 ? M.lerp(coastZ(xc), cz, M.smooth(e / 300)) : coastZ(xc)) - z;
-    if (d < 0) return Math.max(-30, d * 0.3);
-    var edge = W.terrainH(xc, zc), far = Math.max(e, nrt), n = M.fbm(x * 0.004, z * 0.004, 3);
-    // inland: the ground at the map's edge carried on, climbing gently to ridges a kilometre back
-    var h = edge * M.smooth(d / 60) + far * (0.16 + 0.1 * M.noise2(x * 0.002, 7)) + (n - 0.5) * 70 * M.smooth(far / 300) + Math.abs(M.noise2(x * 0.0035, z * 0.0035) - 0.5) * 240 * M.smooth(far / 700);
-    if (e > 0) h = M.lerp(h, Math.min(d * 1.2, 30 + d * 0.42) + far * 0.08 + (n - 0.5) * 60, M.smooth(e / 200) * (nrt > 0 ? 0.5 : 1));
-    return Math.max(h, d < 40 ? -30 : 2);
-  }
-  // Li Galli-like islets off the bowl town (far ring only)
-  function isletH(x, z) { return 46 * G(Math.hypot(x - 1250, z - 900), 0, 70) + 30 * G(Math.hypot(x - 1420, z - 980), 0, 50) + 22 * G(Math.hypot(x - 1090, z - 1010), 0, 40) - 6; }
-
   // ---- the coast road east of Amalfi, laid along the cliff top
   var ROADY = [[188, 22], [260, 26], [335, 29], [420, 32], [470, 34], [560, 35], [700, 36], [820, 34], [852, 32], [908, 32], [950, 34], [1010, 38], [1090, 42], [1160, 45], [1252, 49.5]];
   function roadY(x) { for (var i = 0; i < ROADY.length - 1; i++) if (x <= ROADY[i + 1][0]) { var a = ROADY[i], b = ROADY[i + 1]; return a[1] + (b[1] - a[1]) * M.clamp((x - a[0]) / (b[0] - a[0]), 0, 1); } return ROADY[ROADY.length - 1][1]; }
@@ -252,7 +236,8 @@
     K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
-    B.setLand({ hf: hf, cap: LAND.cap, bed: LAND.bed, outer: function (x, z) { return Math.max(outerH(x, z), isletH(x, z)); }, colour: landColour, ringX: 1792, ringN: 1408, ringCell: 64 });
+    RP.Far.plan({ bounds: BOUNDS, base: baseH, coast: coastZ });   // (the coast past either end and the mountains behind: far.js)
+    B.setLand({ hf: hf, cap: LAND.cap, bed: LAND.bed, outer: RP.Far.height, x0: RP.Far.x0, x1: RP.Far.x1, z0: RP.Far.z0, colour: landColour, ringX: 1536, ringN: 1408, ringCell: RP.R.qname === 'low' ? 64 : 32 });
     // the cliffs' scanned rock (rocks.js): off the lemon terraces, the towns and the beaches
     var reef = RP.map.reef = [];
     RP.Rocks.clothe({ bounds: BOUNDS, seed: 4211, road: LAND.onRoad, built: function (x, z) { return K.occAt(x, z) || K.onFloor(x, z, 0.5); }, walk: function (x, z) { return LAND.onRoad(x, z, 6) || K.occAt(x + 4, z) || K.occAt(x - 4, z) || K.occAt(x, z + 4) || K.occAt(x, z - 4); },
@@ -260,12 +245,13 @@
       wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
       onStone: function (x, z, s, top) { reef.push(x, z, s, top); } });
+    RP.Far.dress(reef);
     buildGreen();
     K.growClimbers(); B.finish(); RP.Flora.finish();
     RP.map.lamps = K.LAMPS.slice(); RP.map.rooms = K.ROOMS.slice();
     W.buildNav(1);
     W.buildCover();
-    RP.map.hf = hf;
+    RP.map.hf = hf; RP.map.seaBed = RP.Far.depths(hf);
     RP.map.houses = K.houses;
     Math.random = RP._random;
   }
@@ -274,7 +260,7 @@
   // and beach
   function landColour(x, z, h, slope, out, outer) {
     var r = 1, g = 1, b = 1, veg = 0.85, dry = 0, lawn = 0;
-    if (outer) { out[0] = 0.98; out[1] = 1; out[2] = 1.02; out[3] = h < 1 ? 0 : 0.9; return; }
+    if (outer) return RP.Far.colour(x, z, h, slope, out);
     var occ = K.occAt(x, z), te = terrAt(x, z);
     // Villa Calcara's estate is marked occupied only to keep houses off it: inside its walls the garden is a watered
     // lawn (it read as grey trodden earth), and outside them the headland keeps its own scrub

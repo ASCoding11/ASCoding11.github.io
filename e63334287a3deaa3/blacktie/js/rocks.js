@@ -58,7 +58,7 @@
     W.addBox({ x: x + mu * c + mv * sn, z: z - mu * sn + mv * c, y0: g - 1, y1: g + (top - g) * 0.86, hx: (u1 - u0) * 0.39, hz: (v1 - v0) * 0.39, yaw: yaw, mat: 'stone', kind: 'rock' });
   }
 
-  // o: bounds, seed, road(x, z, more) is this on a road or within `more` metres of one, built(x, z) is something built
+  // o: bounds, seed, far (a coast only seen from a distance: fewer, larger pieces), road(x, z, more) is this on a road or within `more` metres of one, built(x, z) is something built
   // here, walk(x, z) do people get to this place, skip(x, z, h) leave this place alone, green(x, z, h, slope) how much grows here (0..1), wild(x, z) boulders
   // allowed at this shore
   Rk.clothe = function (o) {
@@ -120,15 +120,15 @@
     }
     // The high walls first, in big overlapping slabs. (A wall of a hundred metres is hardly ten metres deep on the map, so
     // a point every few metres of map is far too few for it: more tries the steeper it is)
-    var step = low ? 9 : 5.2, slabs, k, px, pz, u, s, v;
-    for (slabs = 1; slabs >= 0; slabs--) for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) for (k = 0; k < (low ? 3 : 7); k++) {
+    var step = low ? 9 : o.far ? 7 : 5.2, slabs, k, px, pz, u, s, v;
+    for (slabs = 1; slabs >= 0; slabs--) for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) for (k = 0; k < (low ? 3 : !o.far ? 7 : slabs ? 6 : 2); k++) {
       px = x + (r() - 0.5) * step; pz = z + (r() - 0.5) * step; h = W.terrainH(px, pz); if (h < 0.5) continue;
       var ny = W.terrainN(px, pz, _n).y; if (ny > (slabs || k ? 0.42 : 0.74) || o.skip(px, pz, h)) continue;
       s = slabs ? 1.35 + r() * 1.15 : 0.95 + r() * r() * (k ? 0.8 : 1.5); if (near(px, pz, s, slabs ? 2.7 : 2.6)) continue;
       face(px, pz, s, slabs ? 0.3 - 0.3 * r() : k ? 0.1 - 0.25 * r() : -0.05 - 0.32 * r(), slabs);
     }
     // boulders: in the shallows and along the shore below cliffs, and fallen where a slope meets level ground
-    step = low ? 5 : 3.1;
+    step = low ? 5 : o.far ? 5.5 : 3.1;
     for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) {
       px = x + (r() - 0.5) * step; pz = z + (r() - 0.5) * step; u = r(); v = r(); h = W.terrainH(px, pz); if (h < -2.6 || h > 60) continue;
       W.terrainN(px, pz, _n); var shore = h < 1.6, sl = Math.max(W.terrainH(px + 5, pz), W.terrainH(px - 5, pz), W.terrainH(px, pz + 5), W.terrainH(px, pz - 5)) - h;

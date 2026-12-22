@@ -346,11 +346,12 @@
     // the far coast is seen well past the preset's draw distance (as bare terrain and plain boxes), so the camera's
     // far plane moves out; the chunks' own ranges keep the cost where it was
     R.camera.far = 9000; R.camera.updateProjectionMatrix();
-    B._farKey = '';
+    B._farKey = null;
   };
 
   // ------------------------------------------------------------------ terrain chunks
-  // B.setLand({ hf, bounds, outer(x, z) -> height beyond the bounds, colour(x, z, h, slope, out[4]) })
+  // B.setLand({ hf, outer(x, z) -> height beyond the bounds, x0, x1, z0: where the coarse ring starts to the west, east and north (B.addPatch
+  // fills what lies between there and hf), colour(x, z, h, slope, out[10]) })
   //   builds the land textures (normals and tint, one texel per heightfield cell) and the far mesh (8 m cells for
   //   every chunk plus a coarse ring of hills beyond the map's edge); 2 m and 4 m meshes are made when first shown.
   B.setLand = function (land) {
@@ -387,15 +388,14 @@
     B._ringStart = 0;
     var ring = [];
     if (land.outer) {
-      var S = land.ringCell || 64, bx0 = hf.x0, bx1 = hf.x0 + (hf.nx - 1) * hf.cell, bz0 = hf.z0, bz1 = hf.z0 + (hf.nz - 1) * hf.cell;
+      var S = land.ringCell || 64, bx0 = land.x0 == null ? hf.x0 : land.x0, bx1 = land.x1 == null ? hf.x0 + (hf.nx - 1) * hf.cell : land.x1, bz0 = land.z0 == null ? hf.z0 : land.z0, bz1 = hf.z0 + (hf.nz - 1) * hf.cell;
       var ex = land.ringX || 1536, en = land.ringN || 1280;
       var rx0 = bx0 - ex, rx1 = bx1 + ex, rz0 = bz0 - en, rz1 = bz1;
       var nxr = Math.round((rx1 - rx0) / S), nzr = Math.round((rz1 - rz0) / S), base = pos.length / 3, tmpC = [0, 0, 0, 0], nn = new T.Vector3();
       for (var j = 0; j <= nzr; j++) for (var i = 0; i <= nxr; i++) {
         var x = rx0 + i * S, z = rz0 + j * S, inside = x >= bx0 && x <= bx1 && z >= bz0 && z <= bz1;
-        var h = inside ? W.terrainH(x, z) : land.outer(x, z);
-        if (inside) { W.terrainN(x, z, nn); h -= 0.5; }
-        else { var e = 12, hx = land.outer(x + e, z) - land.outer(x - e, z), hz = land.outer(x, z + e) - land.outer(x, z - e); nn.set(-hx, 2 * e, -hz).normalize(); }
+        if (x > bx0 && x < bx1 && z > bz0 && z < bz1) { pos.push(x, 0, z); nrm.push(0, 127, 0); col.push(181, 181, 181, 200); continue; }   // (never drawn: the map and its wings lie there)
+        var h = land.outer(x, z) - (inside ? 0.5 : 0), e = S * 0.75, hx = land.outer(x + e, z) - land.outer(x - e, z), hz = land.outer(x, z + e) - land.outer(x, z - e); nn.set(-hx, 2 * e, -hz).normalize();
         pos.push(x, h, z); nrm.push(nn.x * 127, nn.y * 127, nn.z * 127);
         land.colour(x, z, h, 1 - nn.y, tmpC, true);
         col.push(enc(tmpC[0] * 0.5), enc(tmpC[1] * 0.5), enc(tmpC[2] * 0.5), Math.min(tmpC[3], 0.95) * 250);
@@ -420,7 +420,7 @@
     }
     B._ring = new Uint32Array(ring);
     B.farLand = landGlobal(pos, nrm, col, B._ring.length + B.chunkList.reduce(function (n, q) { return n + (q.farLand ? q.farLand.length : 0); }, 0));
-    B._farKey = B._midKey = '';
+    B._farKey = B._midKey = null;   // (not '': that is also the key when nothing of the map is far off, and the hills beyond it would never be drawn)
   };
   function landGlobal(pos, nrm, col, indexCount) {
     var g = new T.BufferGeometry();
@@ -487,6 +487,30 @@
     RP.R.scene.add(m);
     return m;
   }
+
+  // ground outside the map's own bounds, drawn whole from its own heightfield (far.js), or its columns i0 to i1 of it; open sea is left out
+  B.addPatch = function (hf, colour, i0, i1) {
+    i0 = i0 || 0; if (i1 == null) i1 = hf.nx - 1;
+    var W0 = hf.nx, n = i1 - i0 + 1, m = hf.nz, H = new Float32Array(n * m), P = [], N = [], C = [], I = [], c = [1, 1, 1, 1], i, j, k, v = new T.Vector3();
+    for (j = 0; j < m; j++) for (i = 0; i < n; i++) H[j * n + i] = hf.h[j * W0 + i + i0];
+    function at(i, j) { return hf.h[Math.min(m - 1, Math.max(0, j)) * W0 + Math.min(W0 - 1, Math.max(0, i + i0))]; }
+    for (j = 0; j < m; j++) for (i = 0; i < n; i++) {
+      var h = at(i, j); v.set((at(i - 1, j) - at(i + 1, j)) / (i + i0 && i + i0 < W0 - 1 ? 2 : 1), hf.cell, (at(i, j - 1) - at(i, j + 1)) / (j && j < m - 1 ? 2 : 1)).normalize();
+      P.push(hf.x0 + (i + i0) * hf.cell, h, hf.z0 + j * hf.cell); N.push(v.x * 127, v.y * 127, v.z * 127); colour(P[P.length - 3], P[P.length - 1], h, 1 - v.y, c);
+      C.push(enc(c[0] * 0.5), enc(c[1] * 0.5), enc(c[2] * 0.5), Math.min(c[3], 0.95) * 250);
+    }
+    for (j = 0; j < m - 1; j++) for (i = 0; i < n - 1; i++) {
+      var a = j * n + i, b = a + 1, d = a + n, e = d + 1; if (Math.max(H[a], H[b], H[d], H[e]) < -7) continue;
+      if (Math.abs(H[a] - H[e]) < Math.abs(H[b] - H[d])) I.push(a, d, e, a, e, b); else I.push(a, d, b, b, d, e);
+    }
+    // a strip hanging from each edge closes the slits to its coarser or finer neighbours
+    function hang(get, l) { for (k = 0; k < l; k++) { var a = get(k), b = get(k + 1), s = P.length / 3; if (Math.max(H[a], H[b]) < -7) continue; [a, b].forEach(function (q) { P.push(P[q * 3], P[q * 3 + 1] - 40, P[q * 3 + 2]); N.push(N[q * 3], N[q * 3 + 1], N[q * 3 + 2]); C.push(C[q * 4], C[q * 4 + 1], C[q * 4 + 2], C[q * 4 + 3]); }); I.push(a, s, b, b, s, s + 1, a, b, s, b, s + 1, s); } }
+    hang(function (k) { return k; }, n - 1); hang(function (k) { return (m - 1) * n + k; }, n - 1); hang(function (k) { return k * n; }, m - 1); hang(function (k) { return k * n + n - 1; }, m - 1);
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(N), 3, true)); g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(C), 4, true));
+    g.setIndex(new T.BufferAttribute(new (P.length / 3 > 65535 ? Uint32Array : Uint16Array)(I), 1)); g.computeBoundingSphere();
+    var o = new T.Mesh(g, RP.mat.land); o.receiveShadow = !!RP.R.q.wide; o.castShadow = !!RP.R.q.wide; o.matrixAutoUpdate = false; if (RP.R.q.wide) o.layers.enable(1); RP.R.scene.add(o);
+    return o;
+  };
 
   // ------------------------------------------------------------------ streaming: called every frame with the camera
   function setVis(m, on) { if (m && m.visible !== on) m.visible = on; }

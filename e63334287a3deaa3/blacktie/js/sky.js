@@ -18,11 +18,17 @@
   var T = THREE, R = RP.R, S = RP.Sky = {};
   var DIR = 'assets/sky/', VERSION = 1;
   // printed by tools/sky/pack.py: up, the sky's average light on level ground; ring, its colour all the way round at two
-  // heights (2 to 7 and 18 to 32 degrees), each as mean, cos a, sin a, cos 2a, sin 2a, with a measured from the sun
+  // heights (2 to 7 and 18 to 32 degrees), each as sixteen colours from left to right with the sun at number 8
   S.PIC = {
-    afternoon: { up: [0.343, 0.402, 0.593], ring: [0.406, 0.437, 0.533, 0.208, 0.245, 0.292, -0.003, -0.006, -0.014, 0.094, 0.108, 0.131, -0.002, -0.002, -0.002, 0.266, 0.336, 0.546, 0.179, 0.230, 0.344, -0.022, -0.023, -0.027, 0.053, 0.079, 0.144, -0.015, -0.014, -0.016] },   // sun at 45.6 degrees
-    golden: { up: [0.222, 0.274, 0.357], ring: [0.352, 0.277, 0.233, 0.256, 0.106, -0.001, -0.063, -0.040, -0.016, 0.233, 0.121, 0.046, -0.073, -0.046, -0.019, 0.345, 0.418, 0.506, 0.234, 0.208, 0.144, -0.060, -0.044, -0.018, 0.163, 0.184, 0.189, -0.086, -0.068, -0.036] },   // sun at 8.9 degrees
-    dusk: { up: [0.301, 0.278, 0.364], ring: [1.008, 0.739, 0.341, 1.579, 1.167, 0.413, 0.386, 0.239, 0.113, 1.000, 0.838, 0.277, 0.387, 0.240, 0.067, 0.379, 0.330, 0.397, 0.304, 0.242, 0.246, 0.205, 0.186, 0.219, 0.132, 0.085, 0.071, 0.189, 0.169, 0.181] }   // sun at 4.8 degrees
+    afternoon: { up: [0.343, 0.402, 0.593], ring: [   // sun at 45.6 degrees
+      0.273, 0.276, 0.346, 0.275, 0.282, 0.348, 0.3, 0.302, 0.367, 0.273, 0.295, 0.378, 0.302, 0.326, 0.409, 0.4, 0.434, 0.532, 0.537, 0.588, 0.71, 0.704, 0.778, 0.938, 0.727, 0.824, 1.014, 0.647, 0.714, 0.854, 0.518, 0.573, 0.686, 0.414, 0.439, 0.529, 0.316, 0.336, 0.411, 0.297, 0.302, 0.356, 0.267, 0.268, 0.323, 0.254, 0.261, 0.33,
+      0.099, 0.141, 0.289, 0.113, 0.157, 0.305, 0.208, 0.246, 0.381, 0.209, 0.248, 0.389, 0.165, 0.215, 0.373, 0.362, 0.425, 0.611, 0.357, 0.458, 0.724, 0.566, 0.697, 1.072, 0.553, 0.727, 1.172, 0.407, 0.523, 0.842, 0.236, 0.35, 0.637, 0.282, 0.345, 0.532, 0.311, 0.348, 0.485, 0.111, 0.156, 0.303, 0.134, 0.171, 0.306, 0.14, 0.175, 0.308] },
+    golden: { up: [0.222, 0.274, 0.357], ring: [   // sun at 8.9 degrees
+      0.299, 0.294, 0.291, 0.248, 0.253, 0.264, 0.164, 0.18, 0.214, 0.171, 0.178, 0.2, 0.201, 0.194, 0.196, 0.331, 0.281, 0.232, 0.519, 0.406, 0.283, 0.831, 0.513, 0.282, 1.119, 0.56, 0.247, 0.505, 0.347, 0.242, 0.378, 0.296, 0.231, 0.165, 0.157, 0.168, 0.121, 0.14, 0.175, 0.139, 0.156, 0.189, 0.191, 0.206, 0.234, 0.256, 0.265, 0.275,
+      0.233, 0.346, 0.5, 0.228, 0.337, 0.485, 0.202, 0.299, 0.434, 0.196, 0.266, 0.369, 0.213, 0.264, 0.342, 0.32, 0.341, 0.372, 0.526, 0.536, 0.523, 1.045, 1.095, 1.046, 0.759, 0.819, 0.854, 0.41, 0.511, 0.619, 0.346, 0.441, 0.546, 0.251, 0.301, 0.371, 0.184, 0.25, 0.346, 0.178, 0.256, 0.37, 0.202, 0.298, 0.435, 0.225, 0.33, 0.476] },
+    dusk: { up: [0.301, 0.278, 0.364], ring: [   // sun at 4.8 degrees
+      0.072, 0.069, 0.09, 0.053, 0.051, 0.068, 0.046, 0.047, 0.065, 0.05, 0.049, 0.066, 0.064, 0.059, 0.074, 0.118, 0.099, 0.111, 0.421, 0.285, 0.204, 3.117, 1.809, 0.698, 4, 3.896, 1.457, 3.988, 2.991, 1.077, 2.413, 1.291, 0.558, 0.99, 0.552, 0.326, 0.364, 0.239, 0.21, 0.201, 0.165, 0.177, 0.135, 0.134, 0.16, 0.098, 0.097, 0.12,
+      0.155, 0.144, 0.197, 0.155, 0.141, 0.188, 0.148, 0.139, 0.187, 0.151, 0.143, 0.193, 0.143, 0.135, 0.181, 0.171, 0.156, 0.201, 0.212, 0.188, 0.232, 0.333, 0.28, 0.331, 0.748, 0.505, 0.534, 1.302, 1.11, 1.19, 0.953, 0.861, 0.992, 0.531, 0.496, 0.619, 0.338, 0.319, 0.419, 0.27, 0.25, 0.335, 0.242, 0.219, 0.299, 0.214, 0.193, 0.262] }
   };
   var pics = {};
   // uSky: the sun's direction round the compass (in turns), strength, the brightest light kept, 1: the ground below
@@ -55,21 +61,23 @@
   };
 
   // ------------------------------------------------------------------ the haze
-  // S.fogU, eleven vec3s: [0..4] the lower ring and [5..9] the upper one as mean, x, z, x x - z z, 2 x z of the
-  // direction looked along, [10] (how dense, 1 / the height over which it thins, how much of it lies over the sky's own
-  // picture, which has some already). It thins with height, so hilltops stay clear above a hazy sea
-  S.fogU = S.U.uHazeRing = { value: new Float32Array(33) };
+  // S.fogU, 34 vec3s: [0..15] the lower ring and [16..31] the upper one, sixteen colours round the compass joined by a
+  // smooth curve, [32] (how dense, 1 / the height over which it thins, how much of it lies over the sky's own picture,
+  // which has some already), [33] the sun's direction in turns. It thins with height, so hilltops stay clear above a hazy sea
+  S.fogU = S.U.uHazeRing = { value: new Float32Array(102) };
   S.HAZE_GLSL = [
-    'uniform vec3 uHazeRing[11];',
+    'uniform vec3 uHazeRing[34];',
     'vec3 hazeAt(vec3 d){',
-    '  vec2 a = d.xz / max(length(d.xz), 0.001), b = vec2(a.x * a.x - a.y * a.y, 2.0 * a.x * a.y);',
-    '  vec3 lo = uHazeRing[0] + uHazeRing[1] * a.x + uHazeRing[2] * a.y + uHazeRing[3] * b.x + uHazeRing[4] * b.y;',
-    '  vec3 hi = uHazeRing[5] + uHazeRing[6] * a.x + uHazeRing[7] * a.y + uHazeRing[8] * b.x + uHazeRing[9] * b.y;',
-    '  return max(mix(lo, hi, smoothstep(0.0, 0.42, d.y)), vec3(0.02));',
+    '  float t = (atan(d.z, d.x) * 0.1591549 - uHazeRing[33].x + 2.5) * 16.0, f = fract(t), g = 1.0 - f; int n = int(t) + 15;',
+    '  vec4 w = vec4(g * g * g, 3.0 * f * f * f - 6.0 * f * f + 4.0, 3.0 * g * g * g - 6.0 * g * g + 4.0, f * f * f) / 6.0;',
+    '  int a = n & 15, b = (n + 1) & 15, c = (n + 2) & 15, e = (n + 3) & 15;',
+    '  vec3 lo = uHazeRing[a] * w.x + uHazeRing[b] * w.y + uHazeRing[c] * w.z + uHazeRing[e] * w.w;',
+    '  vec3 hi = uHazeRing[a + 16] * w.x + uHazeRing[b + 16] * w.y + uHazeRing[c + 16] * w.z + uHazeRing[e + 16] * w.w;',
+    '  return mix(lo, hi, smoothstep(0.0, 0.42, d.y));',
     '}',
     'float hazeOver(vec3 v){',   // how much of what lies at v (from the camera) the haze hides
-    '  float dy = v.y * uHazeRing[10].y, k = abs(dy) > 0.002 ? (1.0 - exp(-dy)) / dy : 1.0;',
-    '  return 1.0 - exp(-uHazeRing[10].x * length(v) * min(1.6, exp(-cameraPosition.y * uHazeRing[10].y)) * k);',
+    '  float dy = v.y * uHazeRing[32].y, k = abs(dy) > 0.002 ? (1.0 - exp(-dy)) / dy : 1.0;',
+    '  return 1.0 - exp(-uHazeRing[32].x * length(v) * min(1.6, exp(-cameraPosition.y * uHazeRing[32].y)) * k);',
     '}'
   ].join('\n');
   S.patchFog = function () {
@@ -149,7 +157,7 @@
     var mat = S.mat = new T.ShaderMaterial({
       uniforms: S.U, side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
       vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
-      fragmentShader: S.GLSL + '\n' + S.HAZE_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec3 c = skyAt(d, 0.0);\n c = mix(c, hazeAt(d), (1.0 - uSky.w) * (1.0 - exp(-uHazeRing[10].z * uHazeRing[10].x / (uHazeRing[10].y * max(d.y, 0.004)))));\n c = mix(c, uGround, uSky.w * smoothstep(0.03, -0.09, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
+      fragmentShader: S.GLSL + '\n' + S.HAZE_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec3 c = skyAt(d, 0.0);\n c = mix(c, hazeAt(d), (1.0 - uSky.w) * (1.0 - exp(-uHazeRing[32].z * uHazeRing[32].x / (uHazeRing[32].y * max(d.y, 0.004)))));\n c = mix(c, uGround, uSky.w * smoothstep(0.03, -0.09, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
     });
     S.dome = new T.Mesh(new T.SphereGeometry(1, 32, 16), mat);
     S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = -10;
@@ -160,14 +168,10 @@
   S.set = function (name, a) {
     var p = S.PIC[name], sun = R.sunDir, turn = Math.atan2(sun.z, sun.x), u = S.U, k = a.sky, i, c;
     u.tSky.value = pics[name]; u.uSky.value.set(turn / (2 * Math.PI), k, 14, 0); u.uGround.value.setRGB(a.bounce[0], a.bounce[1], a.bounce[2]);
-    // the rings, turned to where the sun is
-    var f = S.fogU.value, r = p.ring;
-    for (var ring = 0; ring < 2; ring++) for (c = 0; c < 3; c++) {
-      var o = ring * 15 + c, m = r[o], c1 = r[o + 3], s1 = r[o + 6], c2 = r[o + 9], s2 = r[o + 12], C = Math.cos(turn), Z = Math.sin(turn), C2 = Math.cos(2 * turn), Z2 = Math.sin(2 * turn), h = k * a.haze;
-      f[o] = m * h; f[o + 3] = (c1 * C - s1 * Z) * h; f[o + 6] = (c1 * Z + s1 * C) * h; f[o + 9] = (c2 * C2 - s2 * Z2) * h; f[o + 12] = (c2 * Z2 + s2 * C2) * h;
-    }
-    f[30] = a.fogD; f[31] = 1 / a.fogH; f[32] = a.veil == null ? 0.55 : a.veil;
-    R.fog.color.setRGB(f[0], f[1], f[2]); R.fog.density = a.fogD;
+    var f = S.fogU.value, mean = [0, 0, 0];
+    for (i = 0; i < 96; i++) { f[i] = p.ring[i] * k * a.haze; if (i < 48) mean[i % 3] += f[i] / 16; }
+    f[96] = a.fogD; f[97] = 1 / a.fogH; f[98] = a.veil == null ? 0.55 : a.veil; f[99] = turn / (2 * Math.PI);
+    R.fog.color.setRGB(mean[0], mean[1], mean[2]); R.fog.density = a.fogD;
     R.hemi.color.setRGB(p.up[0] * k, p.up[1] * k, p.up[2] * k); R.hemi.groundColor.copy(u.uGround.value); R.hemi.intensity = a.fill * (a.amb || 1);
     R.rimU.value.copy(R.hemi.color).multiplyScalar(0.34);
     // the reflection map: the same dome with the sun's glare held down (its light is R.sun's; twice would be too much)

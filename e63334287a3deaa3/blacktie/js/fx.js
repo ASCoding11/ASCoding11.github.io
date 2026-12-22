@@ -54,20 +54,20 @@
     g.setAttribute('iSt', new T.InstancedBufferAttribute(S, 3));    // rotation, stretch, tile of the sheet
     g.instanceCount = 0;
     var mat = new T.ShaderMaterial({
-      uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, fogColor: { value: R.fog.color }, fogDensity: { value: R.fog.density } },
+      uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, uHazeRing: RP.Sky.fogU },
       transparent: true, depthWrite: false, blending: additive ? T.AdditiveBlending : T.NormalBlending,
       vertexShader: [
-        'attribute vec4 iPos; attribute vec4 iCol; attribute vec3 iSt; varying vec2 vUv; varying vec4 vCol; varying float vFog;',
+        'attribute vec4 iPos; attribute vec4 iCol; attribute vec3 iSt; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt;',
         'void main(){ vUv = (uv * 0.94 + 0.03 + vec2(mod(iSt.z, 2.0), floor(iSt.z * 0.5))) * 0.5; vCol = iCol;',
         '  vec4 mv = viewMatrix * vec4(iPos.xyz, 1.0);',
         '  float c = cos(iSt.x), s = sin(iSt.x); vec2 p = position.xy; p.y *= iSt.y; p = vec2(c*p.x - s*p.y, s*p.x + c*p.y);',
-        '  mv.xy += p * iPos.w; vFog = -mv.z; gl_Position = projectionMatrix * mv; }'
+        '  mv.xy += p * iPos.w; vAt = mv.xyz * mat3(viewMatrix); gl_Position = projectionMatrix * mv; }'
       ].join('\n'),
       fragmentShader: [
-        'uniform sampler2D tMap; uniform vec3 fogColor; uniform float fogDensity; varying vec2 vUv; varying vec4 vCol; varying float vFog;',
+        'uniform sampler2D tMap; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt;', RP.Sky.HAZE_GLSL,
         'void main(){ float a = texture2D(tMap, vUv).a * vCol.a; if (a < 0.004) discard;',
-        '  float f = 1.0 - exp(-fogDensity*fogDensity*vFog*vFog);',
-        (additive ? '  gl_FragColor = vec4(vCol.rgb * a * (1.0 - f), 1.0);' : '  gl_FragColor = vec4(mix(vCol.rgb, fogColor, f), a);'),
+        '  float f = hazeOver(vAt);',
+        (additive ? '  gl_FragColor = vec4(vCol.rgb * a * (1.0 - f), 1.0);' : '  gl_FragColor = vec4(mix(vCol.rgb, hazeAt(normalize(vAt)), f), a);'),
         '}'
       ].join('\n')
     });

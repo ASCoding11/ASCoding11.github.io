@@ -426,7 +426,7 @@
     }).then(function () {
       var t0 = performance.now();
       var map = RP.maps.list.amalfi.build();
-      RP.Sea.build(map.hf, map.reef);
+      RP.Sea.build(map.seaBed, map.reef);
       RP.Cars.finish();
       RP.FX.init();
       RP.buildMs = performance.now() - t0;
