@@ -138,9 +138,10 @@
     const E = N.E, t = ctx.currentTime;
     E.subG.gain.setTargetAtTime(ch.sub, t, 0.05);
   }
+  const running = () => SW.state === 'play' && !(SW.hud && SW.hud.mapOpen && SW.hud.mapOpen());      // the big map holds the game still (main.js), so engines and sirens stop too
   function engineFrame(dt) {
     const E = N.E, P = SW.player, veh = P && P.mode === 'car' && P.vehicle;
-    const on = !!veh && SW.state === 'play';
+    const on = !!veh && running();
     if (on && veh.type !== curType && !engOn) applyChar(veh.type);
     if (on !== engOn) { engOn = on; if (on) { rpm = 0.15; load = 0; } }
     if (!on) {
@@ -234,7 +235,7 @@
     let pc = 0, sc = 0;
     for (let i = 0; i < passC.length; i++) passC[i] = null;
     for (let i = 0; i < sirC.length; i++) sirC[i] = null;
-    if (list && SW.state === 'play') {
+    if (list && running()) {
       const pr2 = T.passR * T.passR, sr2 = T.sirenR * T.sirenR;
       for (let i = 0; i < list.length; i++) {
         const v = list[i]; if (!v || !v.pos) continue;
