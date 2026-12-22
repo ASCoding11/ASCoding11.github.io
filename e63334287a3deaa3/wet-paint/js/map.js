@@ -16,6 +16,7 @@
  *   MAP.blocked(x, z)       true for walls, for anything outside, and for cells a prop stands on
  *   MAP.move(p, dx, dz, r)  slide a circle of radius r from p = {x, z} by (dx, dz), stopping at whatever is blocked
  *   MAP.block(x0, z0, x1, z1) / MAP.blockDisc(x, z, r)    mark the floor under a prop as blocked
+ *   MAP.seats, looks, stands     where people sit, what they stop to look at and where they wait (js/props.js notes them down, js/crowd.js uses them)
  *   MAP.high                how high the furniture on each cell stands (js/world.js fills it in), for the camera
  *   MAP.check()             a report on the plan: rooms no one can reach, narrow doors, dead ends
  */
@@ -208,6 +209,6 @@
     return { problems: out, reach: reach, open: open, seen: seen };
   }
 
-  WP.MAP = { CELL: CELL, BUILDING: BUILDING, ROOF: ROOF, PAL: PAL, ROOMS: ROOMS, DOORS: DOORS, SCREENS: SCREENS, screen: screen, room: byId, x0: x0, z0: z0, x1: x1, z1: z1, W: W, D: D, kind: kind, door: door, prop: prop, high: high,
+  WP.MAP = { seats: [], looks: [], stands: [], CELL: CELL, BUILDING: BUILDING, ROOF: ROOF, PAL: PAL, ROOMS: ROOMS, DOORS: DOORS, SCREENS: SCREENS, screen: screen, room: byId, x0: x0, z0: z0, x1: x1, z1: z1, W: W, D: D, kind: kind, door: door, prop: prop, high: high,
     ci: ci, cj: cj, at: at, blocked: blocked, blockedCell: blockedCell, block: block, blockDisc: blockDisc, move: move, check: check };
 })();

@@ -1,7 +1,7 @@
 /*
  * Wet Paint: the museum page (index.html). Builds the museum (js/world.js), stands the player in the entrance hall
- * as one of the cast (js/cast.js), and lets them walk every room. There is no game yet: no visitors, guards or goals. This is the
- * museum, to walk and judge.
+ * as one of the cast (js/cast.js), and lets them walk every room. The visitors and the guards on
+ * their rounds are js/crowd.js. There is no game yet: nothing to steal, and the guards do not mind you.
  *
  * THE CAMERA follows the player from behind at about head height and turns wherever they look: the mouse on a computer
  * (click first: the pointer is held until Esc; dragging works where a browser will not hold it), a finger on the right
@@ -52,19 +52,22 @@
   if (!WP.castMember(who)) who = 'juniper';
   shape = { belly: WP.castMember(who).build.round.belly };
   var me = Fig.create(WP.castMember(who), { seed: 0.31, anim: 'idle' }).own();
-  var RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42), WALK = 1.5, RUN = 3.3;
+  var RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42), WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   // drawn after the building, so that the outline pass below can tell what the building hides
   me.mesh.material.transparent = true; me.mesh.renderOrder = 3;
   if (me.ink) { me.ink.material.transparent = true; me.ink.renderOrder = 3; }
   var ghost = new T.SkinnedMesh(me.mesh.geometry, new T.MeshBasicMaterial({ color: lin(PAL.ink), transparent: true, opacity: 0.3, depthFunc: T.GreaterDepth, depthWrite: false,
     stencilWrite: true, stencilRef: 1, stencilFunc: T.NotEqualStencilFunc, stencilZPass: T.ReplaceStencilOp }));
-  ghost.bind(me.skeleton, me.mesh.bindMatrix); ghost.renderOrder = 2; ghost.frustumCulled = false; me.root.add(ghost);
+  ghost.bindMode = T.DetachedBindMode; ghost.bind(me.skeleton, me.mesh.bindMatrix); ghost.renderOrder = 2; ghost.frustumCulled = false; me.root.add(ghost);
   var blobC = document.createElement('canvas'); blobC.width = blobC.height = 64;
   (function () { var g = blobC.getContext('2d'), gr = g.createRadialGradient(32, 32, 4, 32, 32, 31); gr.addColorStop(0, 'rgba(35,27,40,.5)'); gr.addColorStop(0.6, 'rgba(35,27,40,.28)'); gr.addColorStop(1, 'rgba(35,27,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); })();
   var blob = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: new T.CanvasTexture(blobC), transparent: true, depthWrite: false }));
   blob.rotation.x = -PI / 2; blob.scale.set(shape.belly * 3.1, shape.belly * 2.7, 1); blob.renderOrder = 1.5; scene.add(blob);
   scene.add(me.root);
+
+  // ------------------------------------------------------------------ everyone else. The clock starts a little way in, so some are already walking
+  var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob }), peopleReady = false;
 
   // ------------------------------------------------------------------ input
   var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
@@ -86,7 +89,7 @@
   document.addEventListener('pointerlockchange', function () { held = document.pointerLockElement === canvas; drag = null; quiet = performance.now() + 60; document.body.classList.toggle('held', held); if (!held) letGo(); });
   document.addEventListener('mousemove', function (e) {
     if (mapOpen || document.body.classList.contains('touch') || !(held || drag)) return;
-    var dx = e.movementX || 0, dy = e.movementY || 0; if (performance.now() < quiet || Math.abs(dx) > 300 || Math.abs(dy) > 300) return;       // browsers can report one wild jump as the pointer is taken
+    var dx = e.movementX || 0, dy = e.movementY || 0; if ((e.timeStamp || performance.now()) < quiet || Math.abs(dx) > 300 || Math.abs(dy) > 300) return;       // browsers can report one wild jump as the pointer is taken
     look(dx, dy, held ? 0.0024 : 0.005);
   });
   window.addEventListener('mouseup', function () { drag = null; });
@@ -136,7 +139,7 @@
     if (free) {                                                       // tests and screenshots: from anywhere to anywhere, or straight down on a stretch of floor
       if (free.from) { camera.position.set(free.from[0], free.from[1], free.from[2]); tgt.set(free.to[0], free.to[1], free.to[2]); camera.lookAt(tgt); camera.updateMatrixWorld(); world.see(free.all ? null : camera, here); }
       else { var d = free.span / (2 * Math.tan(camera.fov * PI / 360)), p = (free.pitch === undefined ? 52 : free.pitch) * PI / 180; camera.position.set(free.x, Math.sin(p) * d, free.z + Math.cos(p) * d); tgt.set(free.x, 0, free.z); camera.lookAt(tgt); world.see(null); }
-      me.root.visible = !free.hide; return;
+      me.root.visible = !free.hide; crowd.draw(dt || 0, camera, !free.from); return;
     }
     var c = Math.cos(tilt), dx = -Math.sin(aimYaw) * c, dy = Math.sin(tilt), dz = -Math.cos(aimYaw) * c, b = boom(dx, dy, dz);
     if (dt === undefined) far = b.want; else far += (b.want - far) * (1 - Math.exp(-dt * (b.want < far ? 16 : 5)));
@@ -145,7 +148,7 @@
     var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, world.ceiling(px, pz) - 0.16 - HEAD - dy * far));
     camera.position.set(px, HEAD + dy * far + up, pz); tgt.set(cam.x - dx * 2.2, HEAD - dy * 2.2 + up - squeeze * 0.85, cam.z - dz * 2.2); camera.lookAt(tgt); camera.updateMatrixWorld();
     var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1); me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
-    world.see(camera, here);
+    world.see(camera, here); crowd.draw(dt || 0, camera);
   }
 
   // ------------------------------------------------------------------ what the screen says
@@ -256,6 +259,7 @@
     else { me.play('run', 0.2); me.rate = clamp(moving / me.runSpeed, 0.7, 2); }
     me.root.position.set(pos.x, 0, pos.z); me.root.rotation.y = yaw; me.update(dt);
     blob.position.set(pos.x, 0.042, pos.z);
+    var by = crowd.step(dt, pos, RADIUS); if (by.x || by.z) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
     var kc = 1 - Math.exp(-dt * 16); cam.x += (pos.x - cam.x) * kc; cam.z += (pos.z - cam.z) * kc;
     setRoom(MAP.at(pos.x, pos.z)); setWork(nearWork()); drawMini(false);
   }
@@ -266,6 +270,7 @@
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (mapOpen) return;
     step(dt); aim(dt); renderer.render(scene, camera);
+    if (!peopleReady && frames % 3 === 0) peopleReady = !crowd.ready();                                          // those not met yet, a kind at a time
     if (++frames % (moving < 0.2 ? 2 : 8) === 0 && here) { var sh = world.warm(here.id); if (sh && sh.done === sh.items.length && renderer.initTexture) renderer.initTexture(sh.texture); }       // the other rooms' pictures, one at a time
   }
   document.addEventListener('visibilitychange', function () {         // nothing runs while the tab is out of sight
@@ -280,6 +285,6 @@
 
   WP.museum = { pos: pos, keys: keys, stick: stick, put: function (x, z, face) { pos.x = cam.x = x; pos.z = cam.z = z; vel.x = vel.z = 0; if (face !== undefined) yaw = aimYaw = face; step(0); aim(); }, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
     look: function (v) { free = v || null; aim(); renderer.render(scene, camera); }, render: function () { aim(); renderer.render(scene, camera); },
-    facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, me: me, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,
+    facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, crowd: crowd, me: me, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,
     info: function () { return { room: here && here.id, work: shownWork && shownWork.id, moving: moving, anim: me.anim, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, stats: world.stats, shown: Object.keys(world.shown).filter(function (k) { return world.shown[k]; }) }; } };
 })();

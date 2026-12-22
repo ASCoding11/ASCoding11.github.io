@@ -65,9 +65,16 @@
 
   // ------------------------------------------------------------------ parts: plain arrays in model space
   // { pos, uv, idx, skin } where skin is one array per vertex of [bone, weight, bone, weight ...], or part.bone = one bone.
-  function newPart() { return { pos: [], uv: [], idx: [], skin: [] }; }
+  function newPart() { return { pos: [], uv: [], idx: [], far: [], skin: [] }; }
+  function thin(n) {                                  // which of n rows to keep: the first, the last, and evenly between
+    var s = n - 1, k = s <= 4 ? s : Math.max(4, Math.round(s / (s > 20 ? 2.4 : 2))), out = [], i;
+    for (i = 0; i <= k; i++) out.push(Math.round(i * s / k)); return out;
+  }
   function grid(part, rows, n) {
     for (var j = 0; j < rows - 1; j++) for (var i = 0; i < n - 1; i++) { var a = j * n + i, b = a + 1, c = a + n, d = c + 1; part.idx.push(a, b, d, a, d, c); }
+    // the same surface from fewer of the same points, for a figure far away: about every other ring and column
+    var J = thin(rows), I = thin(n), v = part.far;
+    for (j = 0; j < J.length - 1; j++) for (i = 0; i < I.length - 1; i++) { a = J[j] * n + I[i]; b = J[j] * n + I[i + 1]; c = J[j + 1] * n + I[i]; d = J[j + 1] * n + I[i + 1]; v.push(a, b, d, a, d, c); }
     return part;
   }
   // loft: a skin over rings stacked upwards (ascending y). ring = { x, y, z, rx, rz, sq, v, w }.
@@ -145,10 +152,11 @@
   }
   // mirror: the same part on the character's other side (bones swapped left for right)
   function mirror(part) {
-    var q = { pos: part.pos.slice(), uv: part.uv.slice(), idx: [], ow: part.ow, bone: part.bone === undefined ? undefined : SWAP[part.bone] }, i;
+    var q = { pos: part.pos.slice(), uv: part.uv.slice(), idx: [], far: [], ow: part.ow, bone: part.bone === undefined ? undefined : SWAP[part.bone] }, i;
     q.skin = part.skin.map(function (s) { if (!s) return s; var o = s.slice(); for (var k = 0; k < o.length; k += 2) o[k] = SWAP[o[k]]; return o; });
     for (i = 0; i < q.pos.length; i += 3) q.pos[i] = -q.pos[i];
     for (i = 0; i < part.idx.length; i += 3) q.idx.push(part.idx[i], part.idx[i + 2], part.idx[i + 1]);
+    for (i = 0; i < part.far.length; i += 3) q.far.push(part.far[i], part.far[i + 2], part.far[i + 1]);
     return q;
   }
   // smooth normals, welded where vertices share a place (seams and poles), so shading and the ink line have no cracks
@@ -166,8 +174,10 @@
 
   // ------------------------------------------------------------------ the atlas: one canvas per character
   // Sizes below are in 512ths of the canvas; AK scales them, so the atlas can be made sharper or lighter in one place.
+  // A description may ask for a smaller sheet (def.atlas, in px): the museum's crowd does on a phone.
   var AT = 1024, AK = AT / 512;
-  function Atlas() {
+  function Atlas(size) {
+    AT = size || 1024; AK = AT / 512;
     var c = this.canvas = document.createElement('canvas'); c.width = c.height = AT;
     this.ctx = c.getContext('2d'); this.ctx.fillStyle = '#808080'; this.ctx.fillRect(0, 0, AT, AT);
     this.sw = {}; this.n = 0; this.x = 6 * AK; this.y = 56 * AK; this.rowH = 0;
@@ -292,10 +302,10 @@
   var TEMPLATES = {};
   Fig.template = function (def) { return TEMPLATES[def.id] || (TEMPLATES[def.id] = buildTemplate(def)); };
   // forget(id): drop a built character and free its geometry, texture and material. Dispose its figures first.
-  Fig.forget = function (id) { var t = TEMPLATES[id]; if (!t) return; t.geo.dispose(); t.tex.dispose(); t.mat.dispose(); delete TEMPLATES[id]; };
+  Fig.forget = function (id) { var t = TEMPLATES[id]; if (!t) return; t.geo.dispose(); t.geoFar.dispose(); t.tex.dispose(); t.mat.dispose(); delete TEMPLATES[id]; };
 
   function buildTemplate(def) {
-    var b = def.build, f = def.face, col = def.colors, A = new Atlas(), parts = [], rest = {}, rd = b.round, rdBot = 0, rdD = rd && roundDims(rd);
+    var b = def.build, f = def.face, col = def.colors, A = new Atlas(def.atlas), parts = [], rest = {}, rd = b.round, rdBot = 0, rdD = rd && roundDims(rd);
     function roundAt(y) { return roundShape(rd, (y - rdBot) / rd.h); }
     function roundW(te) {                   // which bones carry the round shell at this height
       var wh = smooth((te - (rdD.tj - 0.11)) / 0.2), wc = (1 - wh) * smooth((te - rdD.tj * 0.42) / 0.26), wsp = (1 - wh - wc) * smooth((te - rdD.tj * 0.08) / 0.3);
@@ -590,7 +600,8 @@
     var nv = 0, ni = 0;
     parts.forEach(function (p) { nv += p.pos.length / 3; ni += p.idx.length; });
     var pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), si = new Uint16Array(nv * 4), sw = new Float32Array(nv * 4), ow = new Float32Array(nv);
-    var idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), vo = 0, io = 0;
+    var idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), vo = 0, io = 0, far = [];
+    function size(a) { var lo = [9, 9, 9], hi = [-9, -9, -9], i, k; for (i = 0; i < a.length; i++) { k = i % 3; if (a[i] < lo[k]) lo[k] = a[i]; if (a[i] > hi[k]) hi[k] = a[i]; } return Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]); }
     parts.forEach(function (p) {
       var c = p.pos.length / 3, i, k;
       pos.set(p.pos, vo * 3); nor.set(normals(p), vo * 3); uv.set(p.uv, vo * 2);
@@ -604,6 +615,7 @@
         pairs.forEach(function (q, k) { si[o + k] = q[0]; sw[o + k] = q[1] / sum; });
       }
       for (i = 0; i < p.idx.length; i++) idx[io + i] = p.idx[i] + vo;
+      if (size(p.pos) > 0.026) for (i = 0; i < p.far.length; i++) far.push(p.far[i] + vo);       // from afar, buttons and glints are gone
       vo += c; io += p.idx.length;
     });
     var geo = new T.BufferGeometry();
@@ -612,10 +624,13 @@
     geo.boundingSphere = new T.Sphere(new T.Vector3(0, m.H * 0.5, 0), m.H * 0.85);
     geo.boundingBox = new T.Box3(new T.Vector3(-m.H * 0.6, -0.1, -m.H * 0.6), new T.Vector3(m.H * 0.6, m.H * 1.3, m.H * 0.6));
 
+    var geoFar = new T.BufferGeometry(); Object.keys(geo.attributes).forEach(function (k) { geoFar.setAttribute(k, geo.attributes[k]); });
+    geoFar.setIndex(new T.BufferAttribute(nv > 65535 ? new Uint32Array(far) : new Uint16Array(far), 1)); geoFar.boundingSphere = geo.boundingSphere; geoFar.boundingBox = geo.boundingBox;
+
     var tex = new T.CanvasTexture(A.canvas);
     tex.encoding = T.sRGBEncoding; tex.anisotropy = 4;
     var mat = new T.MeshToonMaterial({ map: tex, gradientMap: toonRamp() });
-    return { geo: geo, tex: tex, mat: mat, rest: rest, m: m, verts: nv, tris: ni / 3, atlas: A.canvas };
+    return { geo: geo, geoFar: geoFar, tex: tex, mat: mat, rest: rest, m: m, verts: nv, tris: ni / 3, trisFar: far.length / 3, atlas: A.canvas };
   }
 
   // ------------------------------------------------------------------ gait: how one character carries itself
@@ -886,11 +901,14 @@
       bn.position.set(r[0] - rest[p][0], r[1] - rest[p][1], r[2] - rest[p][2]); self.bones[p].add(bn);
     });
     this.bones.root.updateMatrixWorld(true);
-    this.skeleton = new T.Skeleton(list);
-    this.mesh = new T.SkinnedMesh(tp.geo, tp.mat); this.mesh.add(this.bones.root); this.mesh.bind(this.skeleton);
+    // the bones are not in the scene: they are worked out in the figure's own space, in update() and only then, so a
+    // figure that is not posed this frame (far away, or out of sight) costs nothing but its place
+    this.skeleton = new T.Skeleton(list); this.skeleton.fresh = true;
+    var sk = this.skeleton, work = sk.update; sk.update = function () { if (sk.fresh) { sk.fresh = false; work.call(sk); } };
+    this.mesh = new T.SkinnedMesh(tp.geo, tp.mat); this.mesh.bindMode = T.DetachedBindMode; this.mesh.bind(this.skeleton, new T.Matrix4());
     this.mesh.castShadow = true; this.mesh.boundingSphere = tp.geo.boundingSphere.clone();
     this.root = new T.Group(); this.root.add(this.mesh);
-    if (opts.outline !== false) { this.ink = new T.SkinnedMesh(tp.geo, inkMaterial()); this.ink.bind(this.skeleton, this.mesh.bindMatrix); this.ink.boundingSphere = tp.geo.boundingSphere.clone(); this.root.add(this.ink); }
+    if (opts.outline !== false) { this.ink = new T.SkinnedMesh(tp.geo, inkMaterial()); this.ink.bindMode = T.DetachedBindMode; this.ink.bind(this.skeleton, this.mesh.bindMatrix); this.ink.boundingSphere = tp.geo.boundingSphere.clone(); this.root.add(this.ink); }
     this.off = { thigh: new T.Vector3(tp.m.hipX, 0, 0), shin: new T.Vector3(0, -tp.m.thighLen, 0), foot: new T.Vector3(0, -tp.m.shinLen, 0) };
     this.browRest = this.bones.browL.position.y;
     this.pose = newPose(); this.q = POSED.map(function () { return new T.Quaternion(); }); this.qFrom = POSED.map(function () { return new T.Quaternion(); }); this.qTo = POSED.map(function () { return new T.Quaternion(); });
@@ -981,11 +999,12 @@
     bn.mouthO.scale.setScalar(Math.max(0.001, s.open));
 
     // hanging things: plumb, and swung by how their hook is thrown about
+    bn.root.updateMatrixWorld(true); this.skeleton.fresh = true;
     if (this.dangles.length && dt > 0) {
-      this.root.updateMatrixWorld(true);
+      this.root.updateWorldMatrix(true, false);
       this.root.getWorldQuaternion(QA);
       this.dangles.forEach(function (d) {
-        d.bone.getWorldPosition(V);
+        V.setFromMatrixPosition(d.bone.matrixWorld).applyMatrix4(self.root.matrixWorld);
         if (!d.init) { d.last.copy(V); d.init = true; }
         VA.copy(V).sub(d.last).divideScalar(dt); VB.copy(VA).sub(d.vel).divideScalar(dt); d.vel.copy(VA); d.last.copy(V);
         d.acc.lerp(VB.clampLength(0, 40), 0.3);
@@ -993,14 +1012,16 @@
         var w2 = 9.8 / d.len * 2.2;
         d.ox += (-w2 * d.ax - 5 * d.ox + VB.z / d.len) * dt; d.ax = clamp(d.ax + d.ox * dt, -1, 1);
         d.oz += (-w2 * d.az - 5 * d.oz - VB.x / d.len) * dt; d.az = clamp(d.az + d.oz * dt, -1, 1);
-        d.bone.parent.getWorldQuaternion(QB);
-        d.bone.quaternion.copy(QB.invert()).multiply(QA).multiply(QC.setFromEuler(E.set(d.ax, 0, d.az, 'XYZ')));
+        QB.setFromRotationMatrix(d.bone.parent.matrixWorld);
+        d.bone.quaternion.copy(QB.invert()).multiply(QC.setFromEuler(E.set(d.ax, 0, d.az, 'XYZ'))); d.bone.updateMatrixWorld(true);
       });
     }
     return this;
   };
   // its own copies of the shared materials, for one that is drawn differently from the rest (the player fades up close)
   Figure.prototype.own = function () { this.mesh.material = this.mesh.material.clone(); if (this.ink) this.ink.material = inkMaterial(true); return this; };
+  // far(true): the same figure from far fewer triangles, for one that is small on the screen
+  Figure.prototype.far = function (on) { var g = on ? this.template.geoFar : this.template.geo; if (this.mesh.geometry !== g) { this.mesh.geometry = g; if (this.ink) this.ink.geometry = g; } return this; };
   Figure.prototype.dispose = function () { this.skeleton.dispose(); if (this.root.parent) this.root.parent.remove(this.root); };
 
   Fig.create = function (def, opts) { return new Figure(def, opts); };
