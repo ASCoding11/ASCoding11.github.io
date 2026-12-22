@@ -1,0 +1,106 @@
+/*
+ * Wet Paint: the computer's two thieves (WP.rogues), for a round played as the guard. They are two of the visitors, taken
+ * off the crowd's timetable (js/crowd.js), and they do what a player would: sketch, paint in a quiet corner, swap, carry
+ * the tube out. Between times they wander and admire like everybody else.
+ *
+ *   var r = WP.rogues(k)     k: what js/heist.js lends them (its walking, its eyes, its fakes)
+ *   r.step(dt)
+ *   r.of(p)                  the thief this visitor is, or null
+ *   r.catch(t)               arrested: gives up what they carry. Returns how many are still free
+ *   r.lock(t)                off to the Security Office, behind bars
+ *   r.scare(x, z, far)       everybody is running: run too
+ *   r.free()                 the round is over: back into the crowd
+ *
+ * WHAT GIVES THEM AWAY: a sketchbook held up at a picture on the list, a little easel in a corner, hands on a picture, and
+ * running for it when they know you saw them. They will not start while a guard can see them, and stop when one does
+ * (CLOSE, for drawing); the longer they have to wait, the more they dare. A tube on the back means nothing by itself.
+ * t.plan: 'roam', 'sketch', 'paint', 'swap', 'out', 'flee'; t.at: 'going' or 'there'.
+ */
+(function () {
+  'use strict';
+  if (window.WP_LOCKED) return;
+  var WP = window.WP, MAP = WP.MAP, PI = Math.PI, SKETCH = 3.2, PAINT = 15, SWAP = 3.4, RUN = 3.05, CLOSE = 5, EYES = 11;
+  function wrap(a) { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  WP.rogues = function (k) {
+    var crowd = k.crowd, floor = k.floor, job = k.job, pos = k.pos, list = [], doors = floor.places.filter(function (q) { return q.kind !== 'sit' && !q.shut && q.room !== 'steps'; });
+    // quiet corners to paint in, some of them where only the staff go
+    var corners = []; ['cloak', 'reading', 'cafe', 'antiq', 'jewel', 'shop', 'stores', 'studio', 'staff', 'dock'].forEach(function (id) { var R = MAP.room[id], r = R.r; [[r[0] + 1.1, r[1] + 1.1], [r[2] - 1.1, r[1] + 1.1], [r[0] + 1.1, r[3] - 1.1], [r[2] - 1.1, r[3] - 1.1]].forEach(function (q) { var c = floor.near(q[0], q[1], id, 1.6), x, z; if (c < 0) return; x = MAP.x0 + (c % MAP.W + 0.5) * MAP.CELL; z = MAP.z0 + (Math.floor(c / MAP.W) + 0.5) * MAP.CELL; if (floor.field('guard', floor.posts[0])[c] < 65535) corners.push({ x: x, z: z, room: id, staff: !!R.staff, a: Math.atan2(x - R.cx, z - R.cz) }); }); });
+
+    (function pickTwo() {
+      var able = crowd.people.filter(function (p) { return !p.guard && !p.ctl && p.sit < 0.05 && !p.seated && (p.x - pos.x) * (p.x - pos.x) + (p.z - pos.z) * (p.z - pos.z) > 60; }), n, p, t;
+      for (n = 0; n < 2 && able.length; n++) { p = able.splice(Math.floor(Math.random() * able.length), 1)[0]; crowd.take(p); p.flee = null; t = { p: p, i: n, vx: 0, vz: 0, path: null, k: 0, ask: 0, gx: 0, gz: 0, plan: 'roam', at: 'going', to: null, w: null, wait: 0, left: 0, roams: n ? 2 : 1, dare: 0, breath: 6, paint: 0, carry: null, caught: false, stuck: 0, seen: 0, tube: p.tube }; list.push(t); }
+    })();
+
+    function kind(t) { var R = MAP.at(t.p.x, t.p.z); return (R && R.staff) || !R || (t.to && t.to.staff) ? 'guard' : 'visitor'; }
+    function me() { return { x: pos.x, z: pos.z, yaw: k.o.facing() }; }
+    function eyed(t, far) { return k.sees(me(), t.p.x, t.p.z, far, 0.95) > 0; }                                     // can the player see them?
+    function badge(t) { return k.guards.some(function (g) { return !g.p.gone && k.sees(g.p, t.p.x, t.p.z, 9, 1.05) > 0 ? (t.by = g, true) : false; }); }      // or one of the others?
+    function away(q) { return Math.sqrt((q.x - pos.x) * (q.x - pos.x) + (q.z - pos.z) * (q.z - pos.z)); }
+    function off(t, q) { return Math.sqrt((q.x - t.p.x) * (q.x - t.p.x) + (q.z - t.p.z) * (q.z - t.p.z)); }
+    function clearHands(t) { t.p.ctl.anim = null; t.p.pad = t.p.easel = false; }
+    function head(t, plan, q) { t.plan = plan; t.at = 'going'; t.to = q; t.path = null; t.ask = 0; t.wait = 0; t.stuck = 0; clearHands(t); }
+    function pickFrom(all, score) { var best = null, bs = -1e9, i, q, s; for (i = 0; i < 16; i++) { q = all[Math.floor(Math.random() * all.length)]; s = score(q); if (s > bs) { bs = s; best = q; } } return best; }
+    function roam(t) { var q = pickFrom(doors, function (q) { var d = off(t, q); return -Math.abs(d - 9) + Math.random() * 6 - (list.some(function (u) { return u !== t && u.to === q; }) ? 50 : 0); }); head(t, 'roam', q); t.left = rnd(4, 9); }
+    function front(w) { return floor.places.filter(function (q) { return q.work === w.id && !q.shut && k.within(w.p, q) < 9; })[0]; }
+    // what next?
+    function plan(t) {
+      if (t.carry) { var a = k.OUT[0], b = k.OUT[1]; head(t, 'out', off(t, a) + (away(a) < 9 ? 25 : 0) < off(t, b) + (away(b) < 9 ? 25 : 0) + 14 ? a : { x: b.x, z: b.z, room: b.room, staff: true }); return; }
+      if (t.roams > 0) { t.roams--; roam(t); return; }
+      if (!t.w) { var free = job.wanted.filter(function (w) { return w.step < 3 && !list.some(function (u) { return !u.caught && u.w === w; }); }); t.w = free.length ? pickFrom(free, function (w) { return -off(t, w.p) + rnd(0, 20) + (away(w.p) < 8 ? -15 : 0); }) : null; if (!t.w) { roam(t); return; } }
+      if (t.w.step === 0) head(t, 'sketch', front(t.w)); else if (t.w.step === 1) head(t, 'paint', pickFrom(corners, function (q) { return Math.min(14, away(q)) * 1.4 - off(t, q) * 0.5 + rnd(0, 14) - (list.some(function (u) { return u !== t && u.to === q; }) ? 60 : 0); })); else head(t, 'swap', front(t.w));
+    }
+    function flee(t, long) {
+      var q = pickFrom(doors, function (q) { return away(q) - off(t, q) * 0.35 + rnd(0, 6); }); if (t.w && t.w.step === 2 && t.w.fake) roll(t.w, 0); head(t, 'flee', q); t.left = long || rnd(3.5, 5.5); t.roams = 1 + Math.round(Math.random());
+    }
+    function roll(w, to) { w.prog = to; if (w.fake) { w.fake.show(to); w.fake.group.visible = to > 0 && !!k.world.shown[w.p.room]; } }
+
+    function act(t, dt) {
+      var p = t.p, w = t.w, q = t.to, d, seen, ok; t.breath = Math.min(6, t.breath + dt * 0.6);
+      if (t.plan === 'flee') {
+        t.left -= dt; t.breath -= dt * 1.6; d = k.go(t, q.x, q.z, t.breath > 0 ? RUN : WP.PACE, dt, kind(t)); if (d < 0.6 || t.left < 0 || t.breath <= 0) { t.plan = 'roam'; plan(t); } return;
+      }
+      if (t.at === 'going') {
+        d = k.go(t, q.x, q.z, WP.PACE, dt, kind(t)); if (p.go < 0.1) t.stuck += dt; else t.stuck = Math.max(0, t.stuck - dt);
+        if (d < 0.3 || (t.stuck > 2.5 && d < 1.2)) { t.at = 'there'; t.wait = 0; t.stuck = 0; } else if (t.stuck > 4) { t.roams = Math.max(t.roams, 1); plan(t); } return;
+      }
+      k.walk(t, 0, 0, dt); if (q.a !== undefined) k.face(t, q.a, dt); t.wait += dt;
+      if (t.plan === 'roam') { p.ctl.anim = t.wait > 0.5 && t.wait < t.left - 1 ? 'admire' : null; if (t.wait > t.left) plan(t); return; }
+      if (t.plan === 'out') { w = t.carry; w.step = 4; t.carry = null; t.w = null; p.tube = t.tube; t.roams = 1; k.gone(w); if (job.state === 'on') plan(t); return; }
+      if (t.plan === 'sketch') {
+        ok = t.dare > 30 || !(eyed(t, EYES) && away(p) < 8); if (!p.pad) { p.ctl.anim = 'admire'; if (t.wait > 1 && ok) { p.pad = true; t.left = SKETCH; } else if (t.wait > 9) { t.dare += 9; t.roams = 1; plan(t); } return; }
+        p.ctl.anim = 'sketch'; if (eyed(t, CLOSE)) { t.dare += 4; t.roams = 1; plan(t); return; } t.left -= dt; if (t.left <= 0) { w.step = 1; k.copyOf(w); t.paint = 0; t.roams = 1; plan(t); } return;
+      }
+      if (t.plan === 'paint') {
+        if (!p.easel) { if (t.wait > 0.8) { if (eyed(t, EYES)) { t.roams = 1; plan(t); return; } p.easel = true; } return; }
+        p.ctl.anim = 'kneel'; if (eyed(t, 8)) { t.seen += dt; if (t.seen > 0.5) { t.seen = 0; if (away(p) < 5) flee(t); else { t.roams = 1; plan(t); } return; } } else t.seen = 0;
+        t.paint += dt; if (t.paint > PAINT) { WP.easel.auto(w.copy, rnd(0.7, 0.98), rnd(0.02, 0.16)); w.step = 2; t.roams = 1; t.dare = 0; plan(t); } return;
+      }
+      if (t.plan === 'swap') {
+        if (!(w.prog > 0)) {
+          p.ctl.anim = 'admire'; seen = eyed(t, EYES) || badge(t); if (t.wait > 1.2 && !k.watched(w, p) && (!seen || (t.dare > 40 && away(p) > 5))) { if (!w.fake) k.hang(w); roll(w, 0.001); t.seen = 0; } else if (t.wait > 12) { t.dare += 12; t.roams = 1; plan(t); } return;
+        }
+        p.ctl.anim = 'reach'; if (q) k.face(t, Math.atan2(-w.p.nx, -w.p.nz), dt); roll(w, w.prog + dt / SWAP);
+        if (eyed(t, EYES)) { t.seen += dt; if (t.seen > 0.7) { flee(t); return; } } else if (badge(t)) { t.seen += dt; if (t.seen > 0.9) { k.radio(w); flee(t); return; } } else t.seen = Math.max(0, t.seen - dt);
+        if (w.prog >= 1) { w.step = 3; w.fake.done = true; w.fake.roll.visible = false; t.carry = w; p.tube = true; t.dare = 0; t.roams = Math.random() < 0.5 ? 1 : 0; if (t.roams) { t.roams = 0; roam(t); } else plan(t); }
+      }
+    }
+    return {
+      list: list,
+      step: function (dt) {
+        list.forEach(function (t) {
+          if (t.caught || job.state !== 'on') return; if (!t.to) plan(t); act(t, dt);
+          // you, running straight at somebody who has something to hide
+          if (t.plan !== 'flee' && t.breath > 4 && k.o.speed() > 2.3 && (t.carry || t.p.pad || t.p.easel || (t.w && t.w.prog > 0)) && away(t.p) < 4.5 && eyed(t, 5)) flee(t);
+        });
+        job.wanted.forEach(function (w) { if (w.fake && w.step < 3) w.fake.group.visible = w.prog > 0 && !!k.world.shown[w.p.room]; });
+      },
+      of: function (p) { return list.filter(function (t) { return t.p === p && !t.caught; })[0] || null; },
+      catch: function (t) { t.caught = true; t.p.jailed = true; if (t.carry) { k.putBack(t.carry); t.carry.told = false; } else if (t.w && t.w.step === 2 && t.w.fake) k.putBack(t.w); t.carry = t.w = null; k.hud(); return list.filter(function (u) { return !u.caught; }).length; },
+      lock: function (t) { var p = t.p; p.tube = t.tube; p.ctl.anim = null; p.go = 0; p.x = t.i ? 20.8 : 21.8; p.z = 2.95; p.yaw = 0; job.barsUp(true); },
+      scare: function (x, z, far) { list.forEach(function (t) { var dx = t.p.x - x, dz = t.p.z - z; if (!t.caught && dx * dx + dz * dz < far * far) { flee(t, 5); t.breath = 6; } }); },
+      free: function () { list.forEach(function (t) { t.p.jailed = t.p.pad = t.p.easel = false; t.p.tube = t.tube; crowd.back(t.p); }); list = []; }
+    };
+  };
+})();

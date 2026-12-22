@@ -2,7 +2,8 @@
  * Wet Paint: the sounds (WP.sound), all made here with Web Audio: no files. Plucked strings and soft wood, like a
  * tiptoe tune: small sounds for small sins, a low brass stab when somebody sees you.
  *
- *   WP.sound.play('swap')      brush (one stroke), swap, look (a guard wonders), seen, found (a fake is noticed), lost, caught, away, tap
+ *   WP.sound.play('swap')      brush (one stroke), pencil, pick (at a lock), swap, got (a thief by the collar), oops (the wrong person, and everybody runs),
+ *                              look (a guard wonders), seen, found (a fake is noticed), lost, caught, away, tap
  *   WP.sound.chase(true)       the running tune, until chase(false)
  *   WP.sound.mute([on])        off or on; remembered in localStorage 'wetpaint:mute'. Returns the setting.
  * Nothing sounds before the player's first press (browsers do not allow it) or while the tab is hidden.
@@ -42,6 +43,10 @@
   var SOUNDS = {
     tap: function () { pluck(523, 0, 0.16); },
     brush: function () { hush(0, 0.2, 0.16, 1500, 2600); },
+    pencil: function () { hush(0, 0.1, 0.1, 4200, 5600); hush(0.11, 0.08, 0.07, 5200, 3900); },
+    pick: function () { note(1760, 0, 0.05, 0.1, 'square', 1400); note(2093, 0.13, 0.04, 0.07, 'square', 1760); },
+    got: function () { [262, 330, 392, 523].forEach(function (f, i) { brass(f, i * 0.1, i > 2 ? 0.5 : 0.12, 0.13); }); },
+    oops: function () { brass(196, 0, 0.2, 0.18); brass(185, 0.22, 0.5, 0.18, 139); for (var i = 0; i < 9; i++) { note(620 + Math.random() * 500, 0.3 + Math.random() * 0.5, 0.18, 0.05, 'triangle', 900 + Math.random() * 500); hush(0.4 + i * 0.12, 0.06, 0.08, 320, 200); } },
     swap: function () { hush(0, 0.26, 0.2, 2600, 900); [392, 523, 659].forEach(function (f, i) { pluck(f, 0.05 + i * 0.075, 0.26); }); },
     look: function () { pluck(330, 0, 0.24); pluck(440, 0.11, 0.24); },
     seen: function () { brass(147, 0, 0.42, 0.2); brass(156, 0, 0.42, 0.16); note(988, 0, 0.16, 0.1, 'square', 1175); },

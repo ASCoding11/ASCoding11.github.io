@@ -9,7 +9,8 @@
  * so one hand is enough. It never leaves the building: it comes closer when a wall, a ceiling or tall furniture is in
  * the way (boom() below), and the player fades out when it is right behind them.
  * WALKING is relative to the camera: up is away from it. THE PLAYER is a circle on the plan's grid (WP.MAP.move),
- * drawn as whoever was picked on cast.html ('wetpaint:who', read here, never written; Juniper until someone is).
+ * drawn as whoever was picked on cast.html ('wetpaint:who', read here, never written; Juniper until someone is), or, on the
+ * guards' side, as Officer Vale in the outfit picked there: become() changes one for the other.
  * Where furniture hides them, their outline shows through it. This file stores nothing (js/heist.js keeps the best time, js/sound.js the mute button).
  *
  *   WP.museum (for tests): { pos, put(x, z, face), turn(yaw, pitch), keys, step(dt), look(view), world, me, renderer, scene, camera, info() }
@@ -47,24 +48,27 @@
   var world = WP.world(scene);
 
   // ------------------------------------------------------------------ the player: whoever was chosen on cast.html
-  var who = null, shape;
+  var who = null, shape, me, ghost;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
   if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'juniper';
-  shape = { belly: WP.castMember(who).build.round.belly };
-  var me = Fig.create(WP.castMember(who), { seed: 0.31, anim: 'idle' }).own();
-  var RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42), WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
+  var RADIUS, HEAD, side = 'thief', WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
-  // drawn after the building, so that the outline pass below can tell what the building hides
-  me.mesh.material.transparent = true; me.mesh.renderOrder = 3;
-  if (me.ink) { me.ink.material.transparent = true; me.ink.renderOrder = 3; }
-  var ghost = new T.SkinnedMesh(me.mesh.geometry, new T.MeshBasicMaterial({ color: lin(PAL.ink), transparent: true, opacity: 0.3, depthFunc: T.GreaterDepth, depthWrite: false,
-    stencilWrite: true, stencilRef: 1, stencilFunc: T.NotEqualStencilFunc, stencilZPass: T.ReplaceStencilOp }));
-  ghost.bindMode = T.DetachedBindMode; ghost.bind(me.skeleton, me.mesh.bindMatrix); ghost.renderOrder = 2; ghost.frustumCulled = false; me.root.add(ghost);
+  var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
+  function become(as) {
+    if (me && as === side) return; side = as; var def = as === 'guard' ? WP.castMember('vale', WP.guardWear()) : WP.castMember(who); if (me) { scene.remove(me.root); me.mesh.material.dispose(); if (me.ink) me.ink.material.dispose(); ghost.material.dispose(); }
+    shape = { belly: def.build.round.belly }; RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42); me = Fig.create(def, { seed: 0.31, anim: 'idle' }).own(); HEAD = me.height + 0.14;
+    // drawn after the building, so that the outline pass below can tell what the building hides
+    me.mesh.material.transparent = true; me.mesh.renderOrder = 3;
+    if (me.ink) { me.ink.material.transparent = true; me.ink.renderOrder = 3; }
+    ghost = new T.SkinnedMesh(me.mesh.geometry, new T.MeshBasicMaterial({ color: lin(PAL.ink), transparent: true, opacity: 0.3, depthFunc: T.GreaterDepth, depthWrite: false,
+      stencilWrite: true, stencilRef: 1, stencilFunc: T.NotEqualStencilFunc, stencilZPass: T.ReplaceStencilOp }));
+    ghost.bindMode = T.DetachedBindMode; ghost.bind(me.skeleton, me.mesh.bindMatrix); ghost.renderOrder = 2; ghost.frustumCulled = false; me.root.add(ghost);
+    blob.scale.set(shape.belly * 3.1, shape.belly * 2.7, 1); scene.add(me.root);
+  }
   var blobC = document.createElement('canvas'); blobC.width = blobC.height = 64;
   (function () { var g = blobC.getContext('2d'), gr = g.createRadialGradient(32, 32, 4, 32, 32, 31); gr.addColorStop(0, 'rgba(35,27,40,.5)'); gr.addColorStop(0.6, 'rgba(35,27,40,.28)'); gr.addColorStop(1, 'rgba(35,27,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); })();
-  var blob = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: new T.CanvasTexture(blobC), transparent: true, depthWrite: false }));
-  blob.rotation.x = -PI / 2; blob.scale.set(shape.belly * 3.1, shape.belly * 2.7, 1); blob.renderOrder = 1.5; scene.add(blob);
-  scene.add(me.root);
+  blobM.map = new T.CanvasTexture(blobC); blob.rotation.x = -PI / 2; blob.renderOrder = 1.5; scene.add(blob);
+  become('thief');
 
   // ------------------------------------------------------------------ everyone else. The clock starts a little way in, so some are already walking
   var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob, wear: WP.guardWear() }), peopleReady = false;
@@ -73,7 +77,7 @@
   var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false, act: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
   var CODES = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'run', ShiftRight: 'run', KeyQ: 'ql', KeyE: 'qr', KeyF: 'act', Space: 'act' }, job = null;
   window.addEventListener('keydown', function (e) {
-    if (job && job.card) return;
+    if ((job && job.card) || WP.easel.on) return;
     if (e.code === 'KeyM' && !e.repeat) { showMap(!mapOpen); return; }
     if (e.code === 'Escape' && mapOpen) { showMap(false); return; }
     var c = CODES[e.code]; if (!c || mapOpen || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -119,11 +123,13 @@
   if (phone) document.body.classList.add('touch');
 
   // ------------------------------------------------------------------ camera
-  var view = { w: 1, h: 1 }, reach = 3.4, far = reach, cam = { x: pos.x, z: pos.z }, free = null, HEAD = me.height + 0.14, tgt = new T.Vector3();
+  var beside = false;                                                 // the easel is up: the player stands at the left of the picture, where it does not hide them
+  var view = { w: 1, h: 1 }, reach = 3.4, far = reach, cam = { x: pos.x, z: pos.z }, free = null, tgt = new T.Vector3();
   function resize() {
     view.w = window.innerWidth; view.h = window.innerHeight; renderer.setSize(view.w, view.h, false); camera.aspect = view.w / view.h;
     // 52 degrees from top to bottom; an upright phone gets more, so that it still sees 44 degrees across
-    camera.fov = clamp(2 * Math.atan(Math.tan(22 * PI / 180) / camera.aspect) * 180 / PI, 52, 78); camera.updateProjectionMatrix(); drawMini(true);
+    camera.fov = clamp(2 * Math.atan(Math.tan(22 * PI / 180) / camera.aspect) * 180 / PI, 52, 78);
+    if (beside && view.w > 900 && view.h > 560) camera.setViewOffset(view.w, view.h, view.w * 0.32, 0, view.w, view.h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); drawMini(true);
   }
   // boom(): how far behind the head the camera can be, looking the way it looks now. A wall, floor or ceiling between it and
   // the player stops it; tall furniture only matters where the camera itself would stand (the player's outline shows through the rest)
@@ -251,7 +257,7 @@
     else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? RUN : WALK * clamp(m / 0.7, 0.35, 1); } }
     fx = Math.sin(aimYaw); fz = Math.cos(aimYaw); q = ix; ix = -fz * q - fx * iz; iz = fx * q - fz * iz;                                  // from the screen's directions to the museum's
     var kv = 1 - Math.exp(-dt * 11); vel.x += (ix * speed - vel.x) * kv; vel.z += (iz * speed - vel.z) * kv;
-    var bx = pos.x, bz = pos.z; MAP.move(pos, vel.x * dt, vel.z * dt, RADIUS);
+    var bx = pos.x, bz = pos.z, pen = job && job.pen; MAP.move(pos, vel.x * dt, vel.z * dt, RADIUS); if (pen) { pos.x = clamp(pos.x, pen[0], pen[2]); pos.z = clamp(pos.z, pen[1], pen[3]); }
     var went = dt > 0 ? Math.sqrt((pos.x - bx) * (pos.x - bx) + (pos.z - bz) * (pos.z - bz)) / dt : 0;
     moving += (went - moving) * (1 - Math.exp(-dt * 14));
     if (!hinted && moving > 0.6) { hinted = true; document.body.classList.add('moved'); }                 // the how-to line has done its job
@@ -264,8 +270,9 @@
     else if (moving < (WALK + RUN) / 2) { me.play('walk', 0.2); me.rate = clamp(moving / me.walkSpeed, 0.6, 2.6); }
     else { me.play('run', 0.2); me.rate = clamp(moving / me.runSpeed, 0.7, 2); }
     me.root.position.set(pos.x, 0, pos.z); me.root.rotation.y = yaw; me.update(dt);
+    if (job) { WP.gear.put(me, 'tube', job.gear.tube); WP.gear.put(me, 'pad', job.gear.pad); WP.gear.put(me, 'easel', job.gear.easel); WP.gear.follow(me); }
     blob.position.set(pos.x, 0.042, pos.z);
-    var by = crowd.step(dt, pos, RADIUS); if (by.x || by.z) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
+    var by = crowd.step(dt, pos, RADIUS); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
     var kc = 1 - Math.exp(-dt * 16); cam.x += (pos.x - cam.x) * kc; cam.z += (pos.z - cam.z) * kc;
     setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(nearWork()); drawMini(false);
   }
@@ -291,13 +298,13 @@
   raf = requestAnimationFrame(tick);
 
   // ------------------------------------------------------------------ the job
-  job = WP.heist({ world: world, crowd: crowd, me: me, who: who, pos: pos, vel: vel, radius: RADIUS, keys: keys, scene: scene, camera: camera, view: view, put: put,
+  job = WP.heist({ world: world, crowd: crowd, who: function () { return who; }, pos: pos, vel: vel, radius: function () { return RADIUS; }, facing: function () { return aimYaw; }, become: become, aside: function (on) { beside = on; resize(); }, keys: keys, scene: scene, camera: camera, view: view, put: put,
     speed: function () { return moving; }, room: function () { return here; }, closeMap: function () { wasHeld = false; if (mapOpen) showMap(false); },
     stop: function () { letGo(); if (held && document.exitPointerLock) document.exitPointerLock(); }, go: function () { letGo(); if (!document.body.classList.contains('touch')) hold(); } });
   job.list();
 
   WP.museum = { pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
     look: function (v) { free = v || null; aim(); renderer.render(scene, camera); }, render: function () { aim(); renderer.render(scene, camera); },
-    facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, crowd: crowd, me: me, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,
+    facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, crowd: crowd, get me() { return me; }, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,
     info: function () { return { room: here && here.id, work: shownWork && shownWork.id, moving: moving, anim: me.anim, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, stats: world.stats, shown: Object.keys(world.shown).filter(function (k) { return world.shown[k]; }) }; } };
 })();
