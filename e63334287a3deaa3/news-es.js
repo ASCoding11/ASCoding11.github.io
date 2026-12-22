@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: rounder fighters and a rebuilt island": "Battle Royale: luchadores más redondeados y una isla renovada",
+    "New fighters and island": "Nuevos luchadores e isla",
+    "Fighters have real heads, hands, boots and faces instead of boxes, from the front and from behind": "Los luchadores tienen cabezas, manos, botas y caras de verdad en lugar de cajas, por delante y por detrás",
+    "Glide in under a new curved wing with ribs and a scalloped edge": "Baja planeando bajo una nueva ala curva, con costillas y borde ondulado",
+    "Leafy trees, layered firs, mossy boulders and full bushes cover Gullrock Isle": "Árboles frondosos, abetos por capas, rocas con musgo y arbustos tupidos cubren la isla Gullrock",
+    "The parked cars and the farm's tractor are proper vehicles now, with windows, wheels and lights": "Los coches aparcados y el tractor de la granja ya son vehículos de verdad, con ventanas, ruedas y luces",
+    "Every wall, tree and rock is as solid as before, so your best cover still works": "Cada muro, árbol y roca es tan sólido como antes, así que tu mejor cobertura sigue sirviendo",
+    "Battle Royale": "Battle Royale",
     "Bed Battles: new sleepers, islands and gear": "Bed Battles: nuevos dormilones, islas y equipo",
     "Sleepers and islands rebuilt": "Dormilones e islas rehechos",
     "Every sleeper gets a real face, hair, animal slippers and pajamas in their team's pattern, and armor you can see: a quilted vest, steel or moonstone scales": "Cada dormilón tiene cara, pelo, pantuflas de animalitos y pijama con el dibujo de su equipo, y una armadura que se ve: chaleco acolchado, acero o escamas de piedra lunar",

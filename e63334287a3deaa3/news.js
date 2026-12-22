@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.136', title: 'Battle Royale: rounder fighters and a rebuilt island', kind: 'feature',
+     cover: 'New fighters and island', tags: ['Battle Royale'], items: [
+      'Fighters have real heads, hands, boots and faces instead of boxes, from the front and from behind',
+      'Glide in under a new curved wing with ribs and a scalloped edge',
+      'Leafy trees, layered firs, mossy boulders and full bushes cover Gullrock Isle',
+      'The parked cars and the farm\'s tractor are proper vehicles now, with windows, wheels and lights',
+      'Every wall, tree and rock is as solid as before, so your best cover still works']},
     {date: '2026-12-21', version: '2.135', title: 'Bed Battles: new sleepers, islands and gear', kind: 'feature',
      cover: 'Sleepers and islands rebuilt', tags: ['Bed Battles'], items: [
       'Every sleeper gets a real face, hair, animal slippers and pajamas in their team\'s pattern, and armor you can see: a quilted vest, steel or moonstone scales',
