@@ -183,7 +183,7 @@
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; }
     return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#lockerDone, #missionsBack, #setBack, #ctlBack, #pResume, #resMenu, #noteOk'); if (b) b.click(); }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#lockerDone, #missionsBack, #setBack, #ctlBack, #mapBack, #pResume, #resMenu, #noteOk'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false };
   function menuPad(dt) {
     if (!curScreen() || !navigator.getGamepads) return;
@@ -227,6 +227,13 @@
     showScreen(on ? 'pause' : null);
     if (on) unlockPointer(); else lockPointer();
   }
+  // the full map (js/map.js): the game waits behind it, and Close goes back to where it was opened from
+  var mapFrom = null;
+  function openMap(from) {
+    if (!G.running || G.over) return;
+    mapFrom = from; G.paused = true; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
+    showScreen('map'); unlockPointer(); RP.Map.open();
+  }
   function pauseText() { $('pObj').textContent = RP.again(RP.HUD.obj.text); $('pHint').textContent = RP.again(RP.HUD.obj.sub); }
   RP.on('wantPause', function () { pause(true); });
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
@@ -259,11 +266,12 @@
     $('pResume').onclick = function () { pause(false); };
     $('pRestart').onclick = function () { Run.start(G.mission.id, Run.cp || 0); };
     $('pSettings').onclick = function () { openSettings('pause'); };
+    $('pMap').onclick = function () { openMap('pause'); }; $('mapBack').onclick = function () { pause(mapFrom === 'pause'); };
     $('pControls').onclick = function () { openControls('pause'); };
     $('pQuit').onclick = function () { G.running = false; G.paused = true; toTitle(); };
     $('resMenu').onclick = function () { G.running = false; toTitle(); };
     $('noteOk').onclick = function () { try { localStorage.setItem('blacktie:note', '1'); } catch (e) {} showScreen('title'); };
-    if (RP.touch) $('tPause').addEventListener('click', function () { pause(true); });
+    if (RP.touch) { $('tPause').addEventListener('click', function () { pause(true); }); $('tMap').addEventListener('click', function () { openMap(null); }); }
     $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== R.qname) { R.setQuality(qWant); return; } showScreen(setFrom); };
   }
   // the controls of the device in hand first, the others a tab away
@@ -316,7 +324,8 @@
     menuPad(dt);
     var p = G.player;
     if (G.running && p) {
-      if (RP.In.take('pause')) { var sc = curScreen(); if (G.paused && sc && (sc.id === 'settings' || sc.id === 'controls')) goBack(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the fight)
+      if (RP.In.take('pause')) { var sc = curScreen(); if (G.paused && sc && (sc.id === 'settings' || sc.id === 'controls' || sc.id === 'map')) goBack(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the fight)
+      if (RP.In.take('map')) { var on = curScreen(); if (!on) openMap(null); else if (on.id === 'map') goBack(); else if (on.id === 'pause') openMap('pause'); }
       if (!G.paused) {
         // V: first person on and off (taken here, once per press: by the time the camera updates, the presses of
         // this frame have been handed to the simulation and cleared)
@@ -331,7 +340,7 @@
         blend(acc / STEP);
         RP.Cam.update(dt, p);
         RP.Player.frame(p, sdt);
-        RP.AI.frame(sdt);
+        RP.AI.frame(sdt); RP.Map.watch(sdt);
         RP.FX.update(sdt);
         RP.HUD.update(dt, p);
         RP.Audio.indoor = !!W.indoor(p.pos.x, p.pos.y + 1, p.pos.z);
