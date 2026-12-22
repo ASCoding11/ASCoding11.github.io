@@ -442,10 +442,12 @@
     }
     var asks = [0, 1].map(function () { var b = el('i', 'badge ask', '\u2026'); b.setAttribute('data-noi18n', ''); $('badges').appendChild(b); return b; });
     // a mark over somebody's head, or at the edge of the screen on their side
+    var mark = { x: 0, y: 0 };
     function pin(b, p, size) {
       var cam = o.camera, x, y, off, a; V.set(p.x, 1.95, p.z).applyMatrix4(cam.matrixWorldInverse); off = V.z > -0.2; V.applyMatrix4(cam.projectionMatrix); x = V.x; y = -V.y; if (off) { x = -x; y = 1; }
       off = off || Math.abs(x) > 0.94 || y < -0.9 || y > 0.9; if (off) { a = Math.max(Math.abs(x) / 0.9, Math.abs(y) / 0.62, 1e-6); x /= a; y /= a; }
-      b.style.transform = 'translate(' + ((x + 1) * o.view.w / 2).toFixed(1) + 'px,' + ((y + 1) * o.view.h / 2).toFixed(1) + 'px) translate(-50%,-50%) scale(' + size.toFixed(2) + ')'; if (b.__off !== off) { b.__off = off; b.classList.toggle('off', off); }
+      a = 24 * size; mark.x = (x + 1) * o.view.w / 2; mark.y = (y + 1) * o.view.h / 2; WP.keep(mark, a, a, a, a, !off, WP.keep.pin);
+      b.style.transform = 'translate(' + mark.x.toFixed(1) + 'px,' + mark.y.toFixed(1) + 'px) translate(-50%,-50%) scale(' + size.toFixed(2) + ')'; if (b.__off !== off) { b.__off = off; b.classList.toggle('off', off); }
     }
     function screen(dt) {
       var on = job.state === 'on', thief = side === 'thief', best = null, chase = false, i, g, b, x, y, z, off, cam = o.camera, W = o.view.w, H = o.view.h, a;
