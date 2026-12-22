@@ -30,7 +30,7 @@
   const KEY = 'ironwing:locker', NOTE = 'ironwing:lockernote', SHOP = '/e63334287a3deaa3/shop/';
   const SLOTS = [
     { id: 'camo', name: 'Camouflage', one: 'camouflage', plain: 'Squadron blue', say: 'The paint your squadron gave you.' },
-    { id: 'decal', name: 'Nose art', one: 'nose art', plain: 'No nose art', say: 'A plain nose.' },
+    { id: 'decal', name: 'Nose art', one: 'nose art', plain: 'No nose art', say: 'A plain nose.', seen: 'You see it on the title screen and in the opening film, not from behind in flight.' },
     { id: 'badge', name: 'Wing badge', one: 'wing badge', plain: 'No badge', say: 'Plain wings.' },
     { id: 'smoke', name: 'Wingtip trails', one: 'wingtip trails', plain: 'No trails', say: 'Clean wingtips.' }
   ];
@@ -617,7 +617,7 @@
       const two = mk('div', 'two'), t0 = performance.now(); btn('Cancel', '', () => { if (busy) return; step2 = null; msg = ''; renderAct(); focusAct(); }, two).id = 'lkNo';
       const y = btn('Buy', '', () => { if (!busy && performance.now() - t0 > 450) buy(L); }, two); y.id = 'lkYes'; y.disabled = busy; B.appendChild(two); return;
     }
-    B.appendChild(row); B.appendChild(mk('h3', '', L ? L.name : S.plain)); p(L ? L.say : S.say);
+    B.appendChild(row); B.appendChild(mk('h3', '', L ? L.name : S.plain)); p(L ? L.say + (S.seen ? ' ' + S.seen : '') : S.say);
     if (L && L.earn) { const n = total(L), g = Math.min(n, L.earn.got()); p('How to earn it: ' + L.earn.how + (g >= n ? ' Done.' : n > 1 ? ' ' + g + ' of ' + n + '.' : ''), 'how'); if (n > 1 && g < n) { const b = mk('div'); b.id = 'lkBar'; const i = mk('i'); i.style.width = g / n * 100 + '%'; b.appendChild(i); b.setAttribute('role', 'img'); b.setAttribute('aria-label', g + ' of ' + n); B.appendChild(b); } }
     if (it && !owned(L)) p(shopOpen() ? 'You are trying it on. It is yours to fly once you own it.' : money(price) + '. Not on sale yet.', 'how');
     if (msg) p(msg, 'how');
