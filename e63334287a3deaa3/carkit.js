@@ -7,6 +7,7 @@
  *   MK.wheel(opts)   one wheel turning round the x axis, the same from both sides, so a game can use one InstancedMesh
  *   MK.buggy(spec)   an open dune buggy with a roll cage, a driver and long suspension, given back the same way as MK.car
  *   MK.racer(spec)   an open-wheel racing car with wings, sidepods and a halo
+ *   MK.kart(spec)    a toy go-kart with a driver, as two shapes: one to paint and one in its own colours
  *   MK.CARS          ready shapes: hatch, compact, sedan, exec, coupe, gt, muscle, suv, offroad, pickup, van, super, hyper,
  *                    concept, convertible, classic
  *
@@ -424,12 +425,79 @@
     const g = MK.join(out); return { geo: g, wheels, rings: { nose, pod, cover }, tris: g.index.count / 3 };
   };
 
+  /* A toy go-kart with a big-headed driver, 4.3 m long and 2.7 m wide over the wheels (radius 0.52, at x 1.2, z 1.2 and -1.15).
+   * Always given back as two shapes: paint (left white, so one material's colour paints it) and trim (everything else, in
+   * its own colours). second (stripes), trim, suit, visor, steel, lamp and tail are colours, driver false leaves the seat
+   * empty and 'only' gives just the driver (hips at y 1.16, z -0.42), bare true leaves off the shape of the wing at the back, detail 0..2 */
+  MK.kart = function (o) {
+    const s = Object.assign({ second: '#f6f4ff', trim: '#2e2942', suit: '#cdc7e0', glove: '#3a3458', visor: '#17132c', steel: '#a5a1b8', engine: '#575070', lamp: '#fff3b0', tail: '#ff3b4e', driver: true, detail: 1 }, o);
+    const D = s.detail, P = [], X = [], PM = { r: 0.24, m: 0.1 }, WH = { r: 0.28 }, TR = { r: 0.62 }, ST = { r: 0.3, m: 0.5 }, seg = [10, 18, 28][D], sub = [1, 2, 3][D], ts = [4, 7, 10][D];
+    const ao = (g) => { const p = g.attributes.position.array, N = g.attributes.normal.array, C = g.attributes.color.array; for (let i = 0; i < p.length; i += 3) { const k = lerp(0.62, 1, smooth(0.3, 0.95, p[i + 1])) * (1 - 0.3 * Math.max(0, -N[i + 1])); C[i] *= k; C[i + 1] *= k; C[i + 2] *= k; } return g; };
+    const paint = (g) => P.push(ao(MK.paint(g, '#ffffff', PM))), put = (g, c, m) => X.push(ao(MK.paint(g, c, m || TR))), both = (f) => { f(1); f(-1); };
+    const bar = (p, r, c, m, o2) => put(MK.tube(p, r, ts, o2 || (D ? { sub: 3 } : { straight: true })), c || s.trim, m), bx = (w, h, d, r) => D ? MK.box(w, h, d, r) : new T.BoxGeometry(w, h, d).deleteAttribute('uv');
+    const ringsOf = (a) => a.map((r) => ({ z: r[0], y: r[1], w: r[2], f: r[3], b: r[4], n: r[5], x: r[6] || 0 }));
+    // the body in one piece, from the tail over the cockpit to the nose, with a stripe down the nose
+    const body = ringsOf([[-1.3, 0.76, 0.56, 0.24, 0.24, 3.4], [-0.95, 0.74, 0.78, 0.38, 0.28, 3.6], [-0.2, 0.74, 0.86, 0.43, 0.3, 3.8], [0.5, 0.74, 0.8, 0.44, 0.3, 3.6], [1.0, 0.73, 0.63, 0.36, 0.28, 3.2], [1.5, 0.7, 0.54, 0.25, 0.24, 3], [1.98, 0.64, 0.4, 0.12, 0.16, 2.8]]);
+    paint(MK.loft(body, { axis: 'z', seg: seg + 4, sub, cap: ['round', 'round'], round: 0.4 }));
+    put(MK.patch(body, { wide: 0.15, t: [0.62, 0.985], grid: [D ? 4 : 2, D ? 9 : 5], off: 0.012 }), s.second, WH);
+    { // the padded edge of the cockpit and the dark of the seat inside it
+      const n = [10, 16, 22][D], L = []; for (let i = 0; i < n; i++) { const a = i / n * PI * 2, c = Math.cos(a), q = Math.sin(a); L.push([0.6 * Math.sign(c) * Math.pow(Math.abs(c), 0.7), 1.17, -0.3 + 0.68 * Math.sign(q) * Math.pow(Math.abs(q), 0.7)]); }
+      put(MK.tube(L.concat([L[0]]), 0.075, ts, { straight: true }), s.trim); put(MK.at(MK.slab(L.map((p) => [p[0], p[2]]), 0.04, 0), 0, 1.16, 0, PI / 2), '#17132c', { r: 0.9 });
+    }
+    // the panel in front of the wheel, with a round number plate on it
+    paint(MK.at(MK.slab([[-0.5, -0.05], [0.5, -0.05], [0.44, 0.34], [0.3, 0.5], [-0.3, 0.5], [-0.44, 0.34]], 0.1, D ? 0.03 : 0), 0, 1.12, 0.72, -0.5));
+    put(MK.at(MK.at(MK.turn([[0.19, 0], [0.19, 0.025], [0, 0.025]], [10, 18, 24][D]), 0, 0, 0, PI / 2), 0, 1.12 + 0.24 * Math.cos(0.5) + 0.05 * Math.sin(0.5), 0.72 - 0.24 * Math.sin(0.5) + 0.05 * Math.cos(0.5), -0.5), s.second, WH);
+    // the floor, a wide bumper in front with two lamps, side pods with a stripe, and a bar round the back
+    put(MK.at(bx(1.7, 0.12, 3.3, 0.04), 0, 0.44, 0), s.trim);
+    const fr = [-1.24, -1.0, -0.5, 0.5, 1.0, 1.24].map((x) => ({ x, y: 0.56, z: 2.02 - 0.16 * x * x, w: Math.abs(x) > 1.1 ? 0.12 : 0.17, f: Math.abs(x) > 1.1 ? 0.14 : 0.2, b: Math.abs(x) > 1.1 ? 0.14 : 0.18, n: 3 }));
+    paint(MK.loft(fr, { axis: 'x', seg: seg - 2, sub: sub, cap: 'round' })); put(MK.patch(fr, { axis: 'x', a: [PI * 0.62, PI * 0.38], t: [0.02, 0.98], grid: [D ? 2 : 1, D ? 12 : 6], off: 0.014 }), s.second, WH);
+    const pod = ringsOf([[-0.52, 0.74, 0.17, 0.2, 0.22, 3], [-0.25, 0.75, 0.24, 0.25, 0.26, 3.2], [0.25, 0.75, 0.24, 0.24, 0.26, 3.2], [0.56, 0.72, 0.16, 0.16, 0.2, 3]]);
+    both((g) => {
+      const at = (q, x, y, z) => MK.at(q, g * x, y, z);
+      paint(at(MK.loft(pod, { axis: 'z', seg: seg - 2, sub, cap: 'round' }), 1.1, 0, 0)); put(at(MK.patch(pod, { a: [PI * 0.4, PI * 0.6], t: [0.06, 0.94], grid: [2, D ? 6 : 3], off: 0.014 }), 1.1, 0, 0), s.second, WH);
+      put(MK.at(MK.at(MK.turn([[0.15, -0.06], [0.17, 0.0], [0.15, 0.05], [0.125, 0.055]], [10, 16, 20][D]), 0, 0, 0, PI / 2), g * 0.62, 0.66, 2.1), s.trim); put(at(MK.ball(0.125, 0.125, 0.05, [6, 10, 14][D]), 0.62, 0.66, 2.15), s.lamp, { r: 0.2, e: 0.5 });
+      bar([[g * 0.5, 0.62, 1.2], [g * 1.0, 0.54, 1.2]], 0.07, s.steel, ST, { straight: true }); bar([[g * 0.4, 0.6, -1.15], [g * 1.0, 0.56, -1.15]], 0.09, s.steel, ST, { straight: true });
+      put(MK.at(bx(0.4, 0.17, 0.08, 0.03), g * 0.72, 0.8, -1.86), s.tail, { r: 0.25, e: 0.45 }); put(MK.at(bx(0.5, 0.27, 0.12, 0.04), g * 0.72, 0.8, -1.8), s.trim);
+      // exhausts, swept out of the engine
+      bar([[g * 0.22, 0.98, -1.35], [g * 0.42, 0.95, -1.5], [g * 0.44, 0.88, -1.72], [g * 0.45, 0.86, -2.02]], D ? [0.085, 0.09, 0.1, 0.125] : 0.11, s.steel, ST); put(at(MK.ball(0.09, 0.09, 0.012, D ? 10 : 6), 0.45, 0.86, -2.026), '#17132c', { r: 0.9 });
+      // the wing's posts and end plates
+      if (!s.bare) { put(MK.at(MK.slab([[1.28, 0.84], [1.5, 0.84], [1.78, 1.8], [1.5, 1.8]].map((p) => [p[0], p[1]]), 0.12, D ? 0.02 : 0), g * 0.62, 0, 0, 0, PI / 2), s.trim); paint(MK.at(MK.slab([[1.2, 1.72], [1.32, 2.02], [1.98, 2.1], [2.08, 1.96], [2.04, 1.62], [1.36, 1.58]], 0.09, D ? 0.03 : 0), g * 1.31, 0, 0, 0, PI / 2)); }
+    });
+    bar([[-1.02, 0.6, -1.7], [-0.95, 0.6, -1.95], [0, 0.6, -2.0], [0.95, 0.6, -1.95], [1.02, 0.6, -1.7]], 0.09, s.trim, TR);
+    if (!s.bare) { const w = (x0, t, dy) => foil([-x0, 0, x0].map((x) => ({ x, y: 1.83 + dy, z: -1.63, c: 0.84, a: 0.13, t, k: 0.06 })), [4, 6, 9][D]); paint(w(1.29, 0.17, 0)); put(w(0.24, 0.19, 0.008), s.second, WH); }
+    // the engine behind the seat: a finned block with a chrome filter on top
+    put(MK.at(bx(0.66, 0.42, 0.5, 0.06), 0, 1.02, -1.42), s.engine, { r: 0.5, m: 0.4 }); for (let i = 0; i < (D ? 4 : 2); i++) put(MK.at(bx(0.78, D ? 0.045 : 0.07, 0.6, 0.015), 0, 1.09 + i * (D ? 0.085 : 0.17), -1.42), s.steel, ST);
+    put(MK.at(MK.turn([[0, 0], [0.17, 0], [0.19, 0.03], [0.19, 0.12], [0.17, 0.15], [0, 0.16]], [10, 16, 22][D]), 0, 1.4, -1.42), s.steel, ST);
+    // the seat, and the steering wheel on its column
+    put(MK.loft([{ y: 1.05, z: -0.88, w: 0.5, f: 0.1, b: 0.1, n: 4 }, { y: 1.45, z: -0.97, w: 0.5, f: 0.1, b: 0.1, n: 4 }, { y: 1.78, z: -1.04, w: 0.38, f: 0.09, b: 0.09, n: 3.4 }], { seg: seg - 2, sub, cap: 'round' }), s.trim, { r: 0.7 });
+    { const wh = new T.TorusGeometry(0.29, 0.055, [4, 6, 8][D], [10, 18, 26][D]); wh.deleteAttribute('uv'); put(MK.at(wh, 0, 1.47, 0.3, -0.75), s.trim); put(MK.at(MK.at(MK.turn([[0, 0], [0.1, 0], [0.1, 0.05], [0, 0.06]], D ? 14 : 8), 0, 0, 0, PI / 2 + PI), 0, 1.47, 0.3, -0.75), s.second, WH); both((g) => bar([[g * 0.08, 1.47, 0.3], [g * 0.27, 1.47, 0.3]], 0.035, s.steel, ST, { straight: true })); bar([[0, 1.45, 0.33], [0, 1.2, 0.62]], 0.05, s.steel, ST, { straight: true }); }
+    if (s.driver === 'only') { P.length = 0; X.length = 0; }
+    if (s.driver) {
+      const SU = { r: 0.85 }, hy = 2.02, hz = -0.46;
+      put(MK.loft([{ y: 1.08, z: -0.5, w: 0.36, f: 0.25, b: 0.22, n: 2.4 }, { y: 1.32, z: -0.52, w: 0.37, f: 0.25, b: 0.22, n: 2.4 }, { y: 1.5, z: -0.55, w: 0.4, f: 0.21, b: 0.2, n: 2.3 }, { y: 1.62, z: -0.54, w: 0.24, f: 0.17, b: 0.17 }, { y: 1.72, z: -0.5, w: 0.17, f: 0.16, b: 0.16 }], { seg, sub: sub + 1, cap: 'flat' }), (x, y) => y > 1.6 ? s.glove : s.suit, SU);
+      both((g) => {
+        put(MK.tube([[g * 0.33, 1.5, -0.55], [g * 0.53, 1.36, -0.32], [g * 0.5, 1.33, 0.0], [g * 0.29, 1.5, 0.23]], [0.125, 0.12, 0.105, 0.09], ts + 1, { sub: [1, 3, 5][D] }), s.suit, SU);
+        put(MK.at(MK.ball(0.12, 0.115, 0.125, [5, 8, 12][D]), g * 0.28, 1.52, 0.27), s.glove);
+        bar([[g * 0.17, 1.58, -0.36], [g * 0.18, 1.38, -0.27], [g * 0.14, 1.18, -0.25]], 0.045, s.trim, TR); // belts
+      });
+      // the helmet: painted, with a chin, a wrapped visor, a stripe over the top and a rubber edge
+      const el = (d, k) => { const j = d[1] < 0 && d[2] > 0 ? 0.09 * Math.min(1, -d[1] * 1.6) * d[2] : 0; return [d[0] * 0.5 * k * (1 - 0.14 * Math.max(0, -d[1])), hy + d[1] * (d[1] > 0 ? 0.52 : 0.46) * k, hz + (d[2] * (d[2] > 0 ? 0.54 : 0.55) + j) * k]; };
+      paint(MK.blob([12, 20, 30][D], [8, 14, 20][D], (d) => el(d, 1)));
+      const skin = (a0, a1, e0, e1, k, nu, nv, round) => { const rows = []; for (let i = 0; i <= nv; i++) { const r = []; for (let j = 0; j <= nu; j++) { const u = j / nu * 2 - 1, v = i / nv, q = round ? Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(u), round))) : 1, a = lerp(a0, a1, (u + 1) / 2), m = (e0 + e1) / 2, e = m + (lerp(e0, e1, v) - m) * q; r.push(el([Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)], k)); } rows.push(r); } return MK.sheet(rows, () => 'v', false).v; };
+      put(skin(-1.32, 1.32, -0.3, 0.52, 1.012, [10, 18, 26][D], D ? 5 : 3, 7), s.trim); put(skin(-1.22, 1.22, -0.22, 0.44, 1.035, [10, 18, 26][D], D ? 5 : 3, 7), s.visor, { r: 0.08, m: 0.25 });
+      { const rows = [], n = [7, 13, 18][D]; for (let i = 0; i <= n; i++) { const e = lerp(0.56, 2.75, i / n); rows.push([-1, -0.34, 0.34, 1].map((u) => { const x = u * 0.17; return el([x, Math.sin(e) * Math.sqrt(1 - x * x), Math.cos(e) * Math.sqrt(1 - x * x)], 1.012); })); } put(MK.sheet(rows, () => 'v', false).v, s.second, WH); }
+      if (D) both((g) => put(MK.at(MK.at(MK.turn([[0, 0], [0.075, 0], [0.07, 0.03], [0, 0.035]], 12), 0, 0, 0, 0, 0, -g * PI / 2), g * 0.495, hy + 0.06, hz + 0.12), s.steel, ST));
+    }
+    const wheels = [[1.2, 1.2, true], [1.25, -1.15, false]].flatMap((w) => [1, -1].map((g) => ({ x: g * w[0], y: 0.52, z: w[1], r: 0.52, w: 0.5, front: w[2] })));
+    const p = MK.join(P), t = MK.join(X); return { paint: p, trim: t, wheels, tris: (p.index.count + t.index.count) / 3 };
+  };
+
   /* r radius, w width, rim: 'five' | 'multi' | 'steel' | 'dish' | 'turbine' | 'aero' | 'wire', c rim colour, tyre colour,
-   * parts true for { tyre, rim, dark } apart, knob true for off-road tread, detail 0..2, hub colour, sides 1 for a wheel only seen from its +x side (half the
+   * parts true for { tyre, rim, dark } apart, knob true for off-road tread, detail 0..2, hub colour, metal how metallic the rim is (0.85), sides 1 for a wheel only seen from its +x side (half the
    * triangles; turn it round for the other side of the car) */
   MK.wheel = function (o) {
     o = Object.assign({ r: 0.33, w: 0.24, rim: 'five', c: '#c9d0d8', tyre: '#17181b', detail: 1 }, o);
-    const r = o.r, h = o.w / 2, D = o.detail, seg = [14, 22, 32][D], G = [], ri = r * (o.size || 0.68), add = (g, c, m) => G.push(tag(MK.paint(g, c, m), c === o.tyre ? 'tyre' : c === o.c ? 'rim' : 'dark')), M = { r: 0.28, m: 0.85 };
+    const r = o.r, h = o.w / 2, D = o.detail, seg = [14, 22, 32][D], G = [], ri = r * (o.size || 0.68), add = (g, c, m) => G.push(tag(MK.paint(g, c, m), c === o.tyre ? 'tyre' : c === o.c ? 'rim' : 'dark')), M = { r: 0.28, m: o.metal == null ? 0.85 : o.metal };
     add(MK.wheelTurn([[ri * 0.98, -h * 0.86], [ri * 1.02, -h * 0.97], [r * 0.86, -h], [r * 0.955, -h * 0.90], [r * 0.99, -h * 0.70], [r, -h * 0.4], [r, h * 0.4], [r * 0.99, h * 0.70], [r * 0.955, h * 0.90], [r * 0.86, h], [ri * 1.02, h * 0.97], [ri * 0.98, h * 0.86]], seg, { crease: 30 }), o.tyre, { r: 0.92 });
     if (o.knob) { const n = [12, 18, 24][D]; for (let i = 0; i < n; i++) for (const sg of [1, -1]) { const a = (i + (sg > 0 ? 0.5 : 0)) / n * PI * 2; add(MK.at(MK.at(new T.BoxGeometry(h * 0.85, r * 0.09, r * 0.16).deleteAttribute('uv'), sg * h * 0.52, r * 1.0, 0), 0, 0, 0, a), o.tyre, { r: 0.95 }); } }
     if (o.sides === 1) add(MK.wheelTurn([[ri * 0.99, -h * 0.80], [0, -h * 0.70]], seg), '#111317', { r: 0.8 });

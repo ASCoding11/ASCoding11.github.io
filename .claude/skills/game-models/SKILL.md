@@ -40,7 +40,7 @@ examples.
 - **Cars** (`e63334287a3deaa3/carkit.js`, loaded after modelkit.js): `MK.car({ kind, L, W, H, wb, wr, paint, stripe, wing, detail })`
   gives `geo` (the whole body, one draw call), `tail` (the rear lights, a separate small mesh so they can brighten) and
   `wheels` (where each one goes). `MK.wheel({ r, w, rim })` is the wheel; `sides: 1` draws only the outside for half the
-  triangles, and turns by half a circle for the other side. `MK.CARS` lists the ready kinds, and `MK.buggy()` is an open buggy with a driver, and `MK.racer()` an open-wheel racing car. `extra(put, body)` adds
+  triangles, and turns by half a circle for the other side. `MK.CARS` lists the ready kinds, and `MK.buggy()` is an open buggy with a driver, `MK.racer()` an open-wheel racing car, and `MK.kart()` a toy go-kart with its driver. `extra(put, body)` adds
   parts of your own, with helpers for where the bodywork is (`body.topC(z)`, `body.hw`). Keep finished shapes in a
   table by kind, colour and look, so a street of the same car is built once. Garage Tycoon is the example.
   `parts: true` gives one shape per material instead (`parts.paint`, `second`, `glass`, `trim`, `lamp`; a wheel gives `tyre`,
