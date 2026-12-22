@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New karts, new drivers, rebuilt arenas": "Karts nuevos, pilotos nuevos, arenas reconstruidas",
+    "New karts and arenas": "Karts y arenas nuevos",
+    "Every kart is a proper go-kart now, with a finned engine, twin exhausts, a rear wing and a driver gripping the wheel": "Cada kart es ahora un go-kart de verdad, con motor con aletas, dos escapes, alerón trasero y un piloto agarrado al volante",
+    "Wyoming Wesley got a full makeover: shaggy hump, curved horns and a very angry stare": "Wyoming Wesley estrena aspecto: joroba peluda, cuernos curvos y una mirada muy enojada",
+    "Plank crates, ice crystals, block-built igloos and a volcano with lava running down its side": "Cajas de tablones, cristales de hielo, iglús hechos de bloques y un volcán con lava que baja por la ladera",
+    "Rockets, mines, boomerangs and ? boxes are redrawn too, and everything still hits exactly the same": "Los cohetes, minas, bumeranes y cajas ? también son nuevos, y todo sigue golpeando exactamente igual",
+    "Rumble Karts": "Rumble Karts",
     "Every car on the grid is new": "Todos los autos de la parrilla son nuevos",
     "Redesigned race cars": "Autos de carreras rediseñados",
     "Curved bodywork, layered front wings, a halo over the cockpit and real suspension arms on all 22 cars": "Carrocería curva, alerones delanteros de varias capas, un halo sobre la cabina y brazos de suspensión de verdad en los 22 autos",

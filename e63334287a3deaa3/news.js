@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.125', title: 'New karts, new drivers, rebuilt arenas', kind: 'feature',
+     cover: 'New karts and arenas', tags: ['Rumble Karts'], items: [
+      'Every kart is a proper go-kart now, with a finned engine, twin exhausts, a rear wing and a driver gripping the wheel',
+      'Wyoming Wesley got a full makeover: shaggy hump, curved horns and a very angry stare',
+      'Plank crates, ice crystals, block-built igloos and a volcano with lava running down its side',
+      'Rockets, mines, boomerangs and ? boxes are redrawn too, and everything still hits exactly the same']},
     {date: '2026-12-21', version: '2.124', title: 'Every car on the grid is new', kind: 'feature',
      cover: 'Redesigned race cars', tags: ['Slipstream'], items: [
       'Curved bodywork, layered front wings, a halo over the cockpit and real suspension arms on all 22 cars',
