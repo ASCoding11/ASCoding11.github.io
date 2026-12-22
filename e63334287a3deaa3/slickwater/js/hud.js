@@ -1,10 +1,13 @@
 /* Slickwater: the HUD, the menus and the touch controls. Plain DOM over the 3D view, styled in hud.css.
-   SW.hud = { toast(text, secs), prompt(textOrNull), banner(title, sub), say(who, line), toggleMap(), screen() }
+   SW.hud = { toast(text, secs), prompt(textOrNull), banner(title, sub), say(who, line), hint(textOrNull), toggleMap(),
+              mapOpen(), covered(), screen() }
+     hint(text)   a tip in the bottom centre, until hint(null) (hints.js decides which and when)
+     covered()    true while the "turn your phone" card hides the view; main.js pauses then
 
    Reads, always defensively (any of these may be missing):
      SW.player   { pos, yaw, camYaw, mode 'foot'|'car', vehicle, health, cash }
      SW.heat     { level, state 'pursuit'|'search', zone {x,z,r}, timer (s left to lose them), bust (0..1), units }
-     SW.mission  { active {title}, objective {text,x,z,r}, list }   SW.city (the minimap is drawn from it)
+     SW.mission  { active {title}, objective {text,x,z,r}, clock {left}, list }   SW.city (the minimap is drawn from it)
    Listens: state, game:start, respawn, heat:change, heat:lost, heat:spotted, mission:start, mission:objective,
      mission:done, mission:fail, cash, veh:crash.
    DOM is written only when a value changes (txt/show/cls cache the last value on the node). The minimap is
@@ -26,6 +29,7 @@
   function sty(e, p, v) { const k = '__s' + p; if (e[k] !== v) { e[k] = v; e.style[p] = v; } }
   const fmtCash = (n) => '$' + Math.round(n).toLocaleString('en-US');
   const fmtDist = (m) => (m < 1000 ? Math.round(m / 5) * 5 + ' m' : (m / 1000).toFixed(1) + ' km');
+  const fmtTime = (s) => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
   const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
 
   // ---- colours: CSS variables from SW.PAL, and mixes for the map
@@ -67,7 +71,7 @@
   const toasts = [];                              // { node, t, out }
   const subsQ = [];                               // [who, line]
   let lastDistrict = null, lastHealth = null, cashShown = 0, cashTarget = 0, lastFlash = -9, lastSpotToast = -9;
-  let mapOpen = false, sub = null, base = null, resultOn = false;
+  let mapOpen = false, sub = null, base = null, resultOn = false, resultAt = 0;
 
   // ---- API
   H.toast = (text, secs) => {
@@ -87,7 +91,12 @@
     show(D.banner, true); timers.banner = secs || 3.4; restartAnim(D.banner);
   };
   H.say = (who, line) => { if (!built || !line) return; subsQ.push([who ? T(String(who)) : '', T(String(line))]); if (!timers.subs) nextSub(); };
+  H.hint = (text) => { if (!built) return; if (text == null) { show(D.hint, false); return; } txt(D.hintT, T(String(text))); show(D.hint, true); restartAnim(D.hint); };
   H.toggleMap = () => setMap(!mapOpen);
+  H.mapOpen = () => mapOpen;
+  H.talking = () => timers.subs > 0;
+  const PORTRAIT = mq('(orientation: portrait) and (max-width: 760px)');      // the same rule as .sw-rotate in hud.css
+  H.covered = () => !!SW.touch && PORTRAIT.matches;
   H.screen = () => (sub || base || (resultOn ? 'result' : null));
 
   function restartAnim(n) { if (calm() || !n.animate) return; n.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
@@ -106,7 +115,8 @@
 
     // objective (top left)
     D.obj = el('div', 'sw-obj plate tab', tl); D.obj.setAttribute('data-box', 'objective');
-    D.obj.innerHTML = '<div class="obj-head">' + icon('pin', 'ic-acc') + '<span class="obj-title lbl"></span><span class="obj-dist num"></span></div><div class="obj-text"></div>';
+    D.obj.innerHTML = '<div class="obj-head">' + icon('pin', 'ic-acc') + '<span class="obj-title lbl"></span><span class="obj-clock num"></span><span class="obj-dist num"></span></div><div class="obj-text"></div>';
+    D.objClock = D.obj.querySelector('.obj-clock'); show(D.objClock, false);
     D.objTitle = D.obj.querySelector('.obj-title'); D.objDist = D.obj.querySelector('.obj-dist'); D.objText = D.obj.querySelector('.obj-text');
     show(D.obj, false);
 
@@ -128,7 +138,8 @@
     // status (bottom right; top right under the heat meter on touch screens)
     D.status = el('div', 'sw-status', SW.touch ? tr : br);
     D.speed = el('div', 'sw-speed plate tab tab-teal', D.status); D.speed.setAttribute('data-box', 'speed');
-    D.speed.innerHTML = '<div class="spd-row"><span class="spd-n num"></span><span class="spd-u">' + T('km/h') + '</span></div><div class="spd-type">' + icon('car', 'ic-teal') + '<span></span></div>';
+    D.speed.innerHTML = '<div class="spd-row"><span class="spd-n num"></span><span class="spd-u">' + T('km/h') + '</span></div><div class="spd-type">' + icon('car', 'ic-teal') + '<span></span></div><div class="spd-cond" role="img" aria-label="' + T('Condition of the car') + '"><i></i></div>';
+    D.speedCond = D.speed.querySelector('.spd-cond'); D.speedCondI = D.speedCond.firstChild;
     D.speedN = D.speed.querySelector('.spd-n'); D.speedType = D.speed.querySelector('.spd-type span');
     show(D.speed, false);
     D.health = el('div', 'sw-health plate', D.status); D.health.setAttribute('data-box', 'health');
@@ -147,7 +158,8 @@
     D.dist.innerHTML = '<span class="lbl">' + T('Now entering') + '</span><span class="dn"></span>'; D.distT = D.dist.querySelector('.dn'); show(D.dist, false);
     D.toasts = el('div', 'sw-toasts', tc); D.toasts.setAttribute('aria-live', 'polite');
 
-    // bottom centre: caught bar, prompt, subtitles
+    // bottom centre: tip, caught bar, prompt, subtitles
+    D.hint = el('div', 'sw-hint plate', bc); D.hint.setAttribute('data-box', 'hint'); D.hint.setAttribute('role', 'status'); D.hint.innerHTML = '<span class="hint-k">' + T('Tip') + '</span><span class="hint-t"></span>'; D.hintT = D.hint.lastChild; show(D.hint, false);
     D.caught = el('div', 'sw-caught plate', bc); D.caught.setAttribute('data-box', 'caught');
     D.caught.innerHTML = '<span class="ct-l">' + T('CAUGHT') + '</span><span class="ct-bar"><i></i></span>';
     D.caughtI = D.caught.querySelector('i'); show(D.caught, false);
@@ -162,17 +174,18 @@
 
   // =========================================================================================== screens
   const btn = (act, label, primary) => '<button type="button" class="btn' + (primary ? ' primary' : '') + '" data-act="' + act + '"><span class="face">' + T(label) + '</span></button>';
+  const home = '<a class="btn" href="/e63334287a3deaa3/"><span class="face">' + T('Back Room') + '</span></a>';
   const kc = (k, wide) => '<kbd class="key' + (wide ? ' wide' : '') + '">' + k + '</kbd>';
   function buildScreens() {
     scrRoot = el('div', 'sw-screens', document.getElementById('screens'));
     const mk = (name, html, extra) => { const s = el('section', 'scr scr-' + name + (extra ? ' ' + extra : ''), scrRoot); s.innerHTML = html; s.hidden = true; s.setAttribute('data-s', name); S[name] = s; return s; };
 
     mk('title', '<div class="title-band"><div class="title-in">' +
-      '<span class="tag">' + T('Preview build') + '</span>' +
+      (window.SW_PREVIEW ? '<span class="tag">' + T('Preview build') + '</span>' : '') +
       '<h1 class="wordmark"><span class="wm-a">' + T('Grand') + ' </span><span class="wm-b">' + T('Burglary') + '</span></h1>' +
       '<div class="wake" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<p class="pitch">' + T('A sunlit harbor town, a ring of borrowed keys, and a Harbor Patrol that never takes the afternoon off.') + '</p>' +
-      '<div class="menu">' + btn('play', 'Play', true) + btn('howto', 'How to play') + btn('settings', 'Settings') + '</div>' +
+      '<div class="menu">' + btn('play', 'Play', true) + btn('howto', 'How to play') + btn('settings', 'Settings') + home + '</div>' +
       '</div></div>');
 
     const touchHow = '<div class="how-touch">' +
@@ -192,7 +205,7 @@
       '<div class="krow"><span class="kset">' + kc(T('Shift'), true) + '</span><span>' + T('Run') + '</span></div>' +
       '<div class="krow"><span class="kset">' + kc('E') + '</span><span>' + T('Get in or out of a car') + '</span></div>' +
       '<div class="krow"><span class="kset">' + kc(T('Space'), true) + '</span><span>' + T('Handbrake') + '</span></div>' +
-      '<div class="krow"><span class="kset">' + kc('H') + kc('C') + '</span><span>' + T('Horn, camera') + '</span></div>' +
+      '<div class="krow"><span class="kset">' + kc('H') + kc('C') + '</span><span>' + T('Horn, camera near or far') + '</span></div>' +
       '<div class="krow"><span class="kset">' + kc('M') + kc(T('Esc'), true) + '</span><span>' + T('City map, pause') + '</span></div></div>';
     mk('howto', '<div class="panel wide"><h2>' + T('How to play') + '</h2><div class="how-grid">' + (SW.touch ? touchHow : keysHow) +
       '<ul class="basics">' +
@@ -209,10 +222,11 @@
       '<label class="set-row"><span class="set-l">' + T('Look sensitivity') + '</span><span class="set-c"><input type="range" min="0.3" max="2.5" step="0.1" data-set="sens"><output class="num"></output></span></label>' +
       '<label class="set-row"><span class="set-l">' + T('Volume') + '</span><span class="set-c"><input type="range" min="0" max="1" step="0.05" data-set="vol"><output class="num"></output></span></label>' +
       '<div class="set-row"><span class="set-l">' + T('Invert look up and down') + '</span><button type="button" class="tog" data-set="invertY" aria-pressed="false"><span class="face"></span></button></div>' +
+      '<div class="set-row"><span class="set-l">' + T('Camera further back') + '</span><button type="button" class="tog" data-set="farCam" aria-pressed="false"><span class="face"></span></button></div>' +
       '<div class="set-row"><span class="set-l">' + T('Reduce motion and flashes') + '</span><button type="button" class="tog" data-set="reduceMotion" aria-pressed="false"><span class="face"></span></button></div>' +
       '</div><div class="menu row">' + btn('back', 'Done', true) + '</div></div>', 'sub');
 
-    mk('pause', '<div class="panel"><h2>' + T('Paused') + '</h2><div class="menu">' + btn('resume', 'Resume', true) + btn('howto', 'How to play') + btn('settings', 'Settings') + btn('quit', 'Quit to title') + '</div></div>');
+    mk('pause', '<div class="panel"><h2>' + T('Paused') + '</h2><div class="menu">' + btn('resume', 'Resume', true) + btn('howto', 'How to play') + btn('settings', 'Settings') + btn('quit', 'Quit to title') + home + '</div></div>');
     mk('caught', '<div class="panel alert"><span class="kicker">' + T('Run to ground') + '</span><h2>' + T('Caught by the Harbor Patrol') + '</h2>' +
       '<p>' + T('They write you a fine, take it out of your cash and let you go from the Patrol Depot with a warning.') + '</p>' +
       '<div class="menu row">' + btn('respawn', 'Continue', true) + '</div></div>');
@@ -222,7 +236,7 @@
 
     // mission result card: not a game state; shows over play, closes itself
     S.result = el('section', 'scr-result', scrRoot); S.result.hidden = true; S.result.setAttribute('data-box', 'result');
-    S.result.innerHTML = '<div class="panel card"><span class="kicker"></span><h2></h2><p class="res-d"></p><div class="menu row">' + btn('closeresult', 'Continue', true) + '</div></div>';
+    S.result.innerHTML = '<div class="panel card" data-act="closeresult"><span class="kicker"></span><h2></h2><p class="res-d"></p><p class="res-t"></p></div>';      // a tap or any key closes it
 
     // the big map
     S.map = el('section', 'sw-bigmap', scrRoot); S.map.hidden = true;
@@ -277,15 +291,21 @@
     card.querySelector('.kicker').textContent = ok ? T('Job done') : T('Job failed');
     card.querySelector('h2').textContent = T(String(title));
     let d = '';
-    if (ok) { const r = num(detail && detail.reward, num(m && m.reward, 0)) + num(detail && detail.bonus, 0); d = r ? T('You earned {cash}.', { cash: fmtCash(r) }) : T('Nicely done.'); }
+    let t = '';
+    if (ok) {
+      const r = num(detail && detail.reward, num(m && m.reward, 0)), b = num(detail && detail.bonus, 0);        // reward already holds the bonus
+      d = !r ? T('Nicely done.') : b ? T('You earned {cash}, with a {bonus} bonus.', { cash: fmtCash(r), bonus: fmtCash(b) }) : T('You earned {cash}.', { cash: fmtCash(r) });
+      if (detail && detail.time) t = detail.best ? T('Time {t}. Your best yet!', { t: fmtTime(detail.time) }) : T('Time {t}. Best {b}.', { t: fmtTime(detail.time), b: fmtTime(num(detail.bestTime, detail.time)) });
+    }
     else d = typeof detail === 'string' && detail ? T(detail) : T('Try it again from its marker on the map.');
-    card.querySelector('.res-d').textContent = d;
-    cls(card, 'fail', !ok); card.hidden = false; resultOn = true; show(D.banner, false); cls(hudRoot, 'result-on', true); timers.result = 8; restartAnim(card.firstChild);
+    card.querySelector('.res-d').textContent = d; card.querySelector('.res-t').textContent = t; card.querySelector('.res-t').hidden = !t;
+    cls(card, 'fail', !ok); card.hidden = false; resultOn = true; resultAt = clock; show(D.banner, false); cls(hudRoot, 'result-on', true); timers.result = ok ? 4.5 : 4; restartAnim(card.firstChild);
   }
   function closeResult() { resultOn = false; cls(hudRoot, 'result-on', false); if (S.result) S.result.hidden = true; timers.result = 0; const v = document.getElementById('view'); if (v && SW.state === 'play') v.focus({ preventScroll: true }); }
 
   // keyboard: Esc closes the map or a sub-screen before main.js sees it; M toggles the map; arrows move menu focus
   function onKey(e) {
+    if (resultOn && !e.repeat && clock - resultAt > 0.6) closeResult();                    // any fresh key press; the key still does its own job
     if (e.code === 'Escape' && (mapOpen || sub)) { e.stopPropagation(); e.preventDefault(); if (mapOpen) setMap(false); else closeSub(); return; }
     if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey) { if (SW.state === 'play' || mapOpen) setMap(!mapOpen); return; }
     const cur = sub || base;
@@ -419,6 +439,8 @@
   const unitPos = (u) => (u && (u.pos || (u.veh && u.veh.pos) || (u.vehicle && u.vehicle.pos) || u));
   const unitSees = (u) => !!(u && (u.sees || u.seesPlayer || u.canSee || u.seeing || u.spotted));
 
+  const hasXZ = (o) => !!o && typeof o.x === 'number' && typeof o.z === 'number' && isFinite(o.x) && isFinite(o.z);      // an objective with no place has x = null, and isFinite(null) is true
+
   // shapes, drawn in pixel space
   function diamond(g, x, y, r, fill, stroke, lw) { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.lineWidth = lw; g.strokeStyle = stroke; g.stroke(); } }
   function arrow(g, x, y, a, r, fill, stroke, lw) {
@@ -477,7 +499,7 @@
     }
     const ob = SW.mission && SW.mission.objective;
     let off = false;
-    if (ob && isFinite(ob.x) && isFinite(ob.z)) {
+    if (hasXZ(ob)) {
       const ox = sx(ob.x, ob.z), oy = sy(ob.x, ob.z), m = 14 * dp;
       if (ox < m || oy < m || ox > Sz - m || oy > Sz - m) {
         off = true; const dx = ox - cx, dy = oy - cy, t = Math.min((dx > 0 ? Sz - m - cx : cx - m) / Math.abs(dx || 1e-6), (dy > 0 ? Sz - m - cy : cy - m) / Math.abs(dy || 1e-6));
@@ -538,7 +560,7 @@
     });
     missionMarks().forEach((m) => diamond(g, sx(m.x), sy(m.z), 8 * dp, m.done ? null : MC.accent, m.done ? MC.accent : MC.ink, 2 * dp));
     const ob = SW.mission && SW.mission.objective;
-    if (ob && isFinite(ob.x)) diamond(g, sx(ob.x), sy(ob.z), 10 * dp, MC.accent, MC.ink, 2.5 * dp);
+    if (hasXZ(ob)) diamond(g, sx(ob.x), sy(ob.z), 10 * dp, MC.accent, MC.ink, 2.5 * dp);
     const v = playerView(); arrow(g, sx(v.x), sy(v.z), -v.yaw, 11 * dp, MC.accent, MC.paper, 2.5 * dp);
     // north
     g.fillStyle = MC.shade; g.fillRect(Sz - 40 * dp, 10 * dp, 30 * dp, 30 * dp); arrow(g, Sz - 25 * dp, 25 * dp, 0, 9 * dp, MC.paper);
@@ -560,13 +582,14 @@
     sty(D.caughtI, 'transform', 'scaleX(' + bust.toFixed(2) + ')');
   }
   function updateObjective(v) {
-    const ms = SW.mission, ob = ms && ms.objective;
+    const ms = SW.mission, ob = ms && ms.objective, ck = ms && ms.clock;
+    show(D.objClock, !!ck); if (ck) { txt(D.objClock, fmtTime(ck.left)); cls(D.objClock, 'late', ck.left <= 10); }
     const has = !!(ob && ob.text);
     show(D.obj, has);
     if (!has) return;
     txt(D.objText, T(String(ob.text)));
     const title = ms.active && (ms.active.title || ms.active.id); txt(D.objTitle, title ? T(String(title)) : T('Objective'));
-    if (isFinite(ob.x) && isFinite(ob.z)) { const d = Math.hypot(ob.x - v.x, ob.z - v.z); txt(D.objDist, fmtDist(d)); txt(D.miniDist, fmtDist(d)); show(D.objDist, true); } else show(D.objDist, false);
+    if (hasXZ(ob)) { const d = Math.hypot(ob.x - v.x, ob.z - v.z); txt(D.objDist, fmtDist(d)); txt(D.miniDist, fmtDist(d)); show(D.objDist, true); } else show(D.objDist, false);
   }
   function vehName(veh) {
     if (veh.spec && veh.spec.name) return veh.spec.name;
@@ -576,7 +599,8 @@
   function updateStatus(v, dt) {
     const P = SW.player, veh = P && P.mode === 'car' && P.vehicle;
     show(D.speed, !!veh);
-    if (veh) { txt(D.speedN, Math.round(Math.abs(num(veh.speed, 0)) * 3.6)); txt(D.speedType, T(vehName(veh))); }
+    if (veh) { txt(D.speedN, Math.round(Math.abs(num(veh.speed, 0)) * 3.6)); txt(D.speedType, T(vehName(veh)));
+      const h = SW.sat(num(veh.health, 100) / 100); sty(D.speedCondI, 'transform', 'scaleX(' + h.toFixed(2) + ')'); cls(D.speedCond, 'low', h < 0.3); }
     // health: only while below full or for a moment after it changes
     const max = SW.TUNING.player.health || 100, hp = P ? num(P.health, max) : max;
     if (lastHealth !== null && hp !== lastHealth) { timers.health = 2.5; if (hp < lastHealth - 0.5) flash(SW.sat((lastHealth - hp) / 40) * 0.6 + 0.4); }
@@ -639,7 +663,7 @@
     if (!built) return;
     for (const k in timers) timers[k] = 0;
     toasts.forEach((t) => t.node.remove()); toasts.length = 0; subsQ.length = 0;
-    show(D.subs, false); show(D.banner, false); show(D.dist, false); show(D.cashPop, false); H.prompt(null); closeResult(); setMap(false);
+    show(D.hint, false); show(D.subs, false); show(D.banner, false); show(D.dist, false); show(D.cashPop, false); H.prompt(null); closeResult(); setMap(false);
     lastDistrict = null; lastHealth = null; lastHeat = { lvl: -1, state: '' };
     const P = SW.player; cashTarget = cashShown = P ? num(P.cash, SW.save.cash || 0) : (SW.save.cash || 0);
     mini.last = -1; touchRelease(); lastCar = null;

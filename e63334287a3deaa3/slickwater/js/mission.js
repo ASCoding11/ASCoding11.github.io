@@ -11,7 +11,8 @@
      ctx.fail(why)                 fail; the marker comes back at once, no other penalty
      ctx.spawnCar(type, x, z, yaw, opts)   a car removed at cleanup unless the player is in it (null without vehicles)
      ctx.say(who, line)            a short line of dialogue (SW.hud.say, else a toast)
-     ctx.timer(secs)               { left, total, done, add(s) } counted down by the runner
+     ctx.timer(secs, quiet)        { left, total, done, add(s) } counted down by the runner. The HUD shows it in the
+                                   objective plate (SW.mission.clock) unless quiet is true
      ctx.at(x, z, r)               the player (on foot or in a car) is within r of the point
      ctx.inCar(veh)                the player is driving veh;  ctx.speed() the player's speed in m/s
      ctx.scripted(fn)              runs fn with crimes not counting (SW.heat.suppress around it)
@@ -19,7 +20,7 @@
      ctx.state                     the mission's own variables;  ctx.time  seconds since start
      ctx.phase(name)               set (or with no argument read) the phase; tests follow SW.mission.phase
    Events: mission:start (def), mission:objective (def, objective), mission:phase (def, name), mission:say (who, line),
-   mission:done (def, { reward, bonus, time }), mission:fail (def, why), cash (amount, total). */
+   mission:done (def, { reward (the bonus included), bonus, time, best (true for a new best time), bestTime }), mission:fail (def, why), cash (amount, total). */
 (function () {
   'use strict';
   const SW = window.SW;
@@ -29,7 +30,8 @@
 
   const defs = [], byId = {};
   const MS = SW.missions = { list: defs, register: null, get: (id) => byId[id] || null };
-  const M = SW.mission = { active: null, objective: null, phase: '', list: defs, start: null, fail: null, abandon: null, available: null, ctx: null };
+  const M = SW.mission = { active: null, objective: null, phase: '', list: defs, start: null, fail: null, abandon: null, available: null, ctx: null,
+    clock: null };                  // clock: the running timer the HUD shows, or null
 
   // ---- the player, read defensively (player.js and vehicle.js may be missing)
   const P = () => SW.player || null;
@@ -98,7 +100,7 @@
         const h = SW.hud; if (!h) return;
         if (h.say) h.say(who, line); else if (h.toast) h.toast(who ? who + ': ' + line : line, 4);
       },
-      timer(secs) { const t = { total: secs, left: secs, done: false, add(s) { this.left += s; this.total += s; if (this.left > 0) this.done = false; } }; timers.push(t); return t; },
+      timer(secs, quiet) { const t = { total: secs, left: secs, done: false, quiet: !!quiet, add(s) { this.left += s; this.total += s; if (this.left > 0) this.done = false; } }; timers.push(t); if (!quiet) M.clock = t; return t; },
       at(x, z, r) { const p = playerXZ(); return !!p && SW.dist2(p.x, p.z, x, z) <= r * r; },
       inCar(veh) { const p = P(); return !!(veh && p && p.mode === 'car' && p.vehicle === veh); },
       speed: playerSpeed,
@@ -122,7 +124,7 @@
       if (p && p.vehicle === v) { if (v.owner === 'mission') v.owner = null; continue; }    // the player keeps the car they sit in
       if (SW.vehicles && SW.vehicles.remove) { try { SW.vehicles.remove(v); } catch (e) {} }
     }
-    cars = []; timers = [];
+    cars = []; timers = []; M.clock = null;
     suppress(false);
     M.active = null; M.ctx = null; M.objective = null;
     dirty = true; disarmAll();
@@ -134,11 +136,12 @@
       const bonus = arg | 0, reward = (def.reward | 0) + bonus;
       teardown(def); M.phase = 'done';
       const rec = SW.save.missions[def.id] || {};
-      SW.save.missions[def.id] = { done: true, best: rec.best ? Math.min(rec.best, time) : time };
+      const was = typeof rec.best === 'number' && rec.best > 0 ? rec.best : 0, best = was ? Math.min(was, time) : time;
+      SW.save.missions[def.id] = { done: true, best: best };
       SW.save.cash = (SW.save.cash | 0) + reward;
       const p = P(); if (p) p.cash = (p.cash | 0) + reward;
       SW.store();
-      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time });
+      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time, best: was > 0 && time < was, bestTime: best });
       SW.emit('cash', reward, p ? p.cash : SW.save.cash);
       if (SW.hud && SW.hud.banner) SW.hud.banner(SW.T('{t} done', { t: def.title }), '+$' + reward);
     } else {
@@ -151,12 +154,13 @@
   M.start = (id) => {
     const def = byId[id];
     if (!def || M.active || !canStart(def)) return false;
-    errored = false; cars = []; timers = []; suppress(false);
+    errored = false; cars = []; timers = []; M.clock = null; suppress(false);
     M.active = def; M.objective = null; M.phase = 'setup';
     const ctx = M.ctx = makeCtx(def);
     hidePrompt();
     SW.emit('mission:start', def);
     if (SW.hud && SW.hud.banner) SW.hud.banner(def.title, def.giver ? SW.T('for {g}', { g: def.giver }) : '');
+    if (def.brief) ctx.say(def.giver || '', SW.T(def.brief));
     if (def.setup) { try { def.setup(ctx); } catch (e) { report(def, e); if (M.active === def) finish(def, 'fail', SW.T('Something went wrong')); return false; } }
     return M.active === def || M.phase === 'done';
   };

@@ -168,7 +168,21 @@ These came out of building the systems and are part of the contract now.
   `settings (key, value)`, and for tests `traffic:spawn`, `traffic:despawn`, `peds:spawn`, `peds:despawn`.
   `ped:report` carries peds.js's own copy of the crime, with `.src` the original object.
 - **The map key** is handled by hud.js on the key itself, because `SW.input.pressed` is cleared by the fixed step
-  before `frame` runs. Anything that must react to a press in `frame` has the same problem.
+  before `frame` runs. Anything that must react to a press in `frame` has the same problem. The pause key is read in
+  main.js *before* that frame's steps, for the same reason.
+- **Pausing.** Also when the mouse is let go (`pointerlock`, false) and while `SW.hud.covered()` (a phone held
+  upright).
+- **Touch or mouse.** `SW.touch` is true only when a finger is the main pointer (`pointer: coarse`), so a laptop with
+  a touch screen gets the mouse and keyboard game.
+- **Job clock.** `ctx.timer(secs)` shows in the objective plate through `SW.mission.clock`; pass `true` as the second
+  argument for a timer the player should not see.
+- **First-run tips** (`js/hints.js`): one plate, one tip at a time, each remembered in `SW.save.hints[id]`.
+- **Two camera distances**: C or the setting, `SW.settings.farCam`, times `TUNING.cam.far`.
+- **Damage.** `veh.health` under 50 smokes; under 30 the player's car loses power (`TUNING.vehicle.limp*`). The
+  Patrol's cars never slow down, so chases are as before.
+- **Light knocks.** The player's car closing at 2 to 5 m/s emits `veh:tap` (a warning); from 5 m/s it is a crime.
+- **Street furniture is solid** (lamp posts, traffic lights, benches are circles in `chunk.circles`), and the traffic
+  lights the cars obey are drawn: a pole per arriving lane, the lit lenses one InstancedMesh.
 - **Per-file tuning blocks:** `TUNING.vehicle`, `.foot`, `.stream2`, `.audio`, `.mission`, `.missions`, and the
   patrol block in heat.js.
 
