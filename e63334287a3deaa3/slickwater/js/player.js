@@ -24,7 +24,7 @@
     wallGap: 0.45,        // m, the camera stays this far short of a wall
     camMinY: 0.35,        // m, lowest the camera goes
     useBlock: 0.4,        // s, 'use' is ignored after any mode change
-    hitSpeed: 4,          // m/s relative speed at which a car knocks the player down
+    hitSpeed: 4,          // m/s the car itself is moving at the player when it knocks them down (running into a still car is only a bump)
     hitDmg: 5.5,          // health points per m/s above hitSpeed - 1
     hitCool: 1.0,         // s between knock-downs
     throwK: 0.55,         // fraction of the closing speed the player is thrown at
@@ -161,10 +161,10 @@
         if (ef < er) { nf = Math.sign(f) || 1; nr = 0; dep = ef + r; } else { nr = Math.sign(rt) || 1; nf = 0; dep = er + r; } }
       const nx = nf * s - nr * c, nz = nf * c + nr * s;          // back to world
       P.pos.x += nx * dep; P.pos.z += nz * dep;
-      // the car's velocity toward the player, against the player's own
+      // the car's own velocity toward the player
       let vx = v.vel ? v.vel.x : 0, vz = v.vel ? v.vel.z : 0;
       if (!v.vel || (vx === 0 && vz === 0 && v.speed)) { vx = s * (v.speed || 0); vz = c * (v.speed || 0); }
-      const rel = (vx - P.vel.x) * nx + (vz - P.vel.z) * nz;
+      const rel = vx * nx + vz * nz;
       if (rel > TF.hitSpeed && hitCool <= 0 && !tum.on && P.alive) {
         hitCool = TF.hitCool;
         const dmg = (rel - TF.hitSpeed + 1) * TF.hitDmg;
@@ -211,6 +211,7 @@
 
   function step(dt) {
     const startMode = P.mode;
+    if (SW.input.pressed('camera')) { SW.settings.farCam = !SW.settings.farCam; SW.store(); SW.emit('settings', 'farCam', SW.settings.farCam); }      // C: the near or the far camera, on foot and in cars
     if (startMode !== lastMode) { lastMode = startMode; useBlock = TF.useBlock; }
     if (useBlock > 0) useBlock -= dt;
     if (hitCool > 0) hitCool -= dt;
@@ -365,7 +366,7 @@
     wasCar = false;
     const cp = Math.cos(P.camPitch), spch = Math.sin(P.camPitch), fx = Math.sin(P.camYaw), fz = Math.cos(P.camYaw);
     // where the full distance would put the camera, and how much of that is clear of buildings (seen from the player)
-    let want = TC.footDist;
+    let want = TC.footDist * (SW.settings.farCam ? TC.far : 1);
     {
       const hd = want * cp, cx = piv.x - fx * hd, cz = piv.z - fz * hd, len = Math.sqrt((cx - ix) * (cx - ix) + (cz - iz) * (cz - iz));
       if (len > 1e-4) { const t = Math.min(SW.city.raycast(ix, iz, cx, cz), rayCars(ix, iz, cx, cz, TF.pivotY, TC.footHeight + want * spch));

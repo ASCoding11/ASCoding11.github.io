@@ -66,7 +66,7 @@
     world: { chunk: 96, road: 16, walk: 3, lane: 2.5, n: 10 },      // m: chunk size, road width curb to curb plus both sidewalks, sidewalk width, lane centre offset from the road centre; n chunks a side
     stream: { load: 2, keep: 3, msPerFrame: 1.5, fog: 0.0042 },     // chunks (Chebyshev) built around the player; chunks kept before unloading (hysteresis); build budget ms a frame; FogExp2 density
     player: { walk: 2.2, run: 5.6, accel: 22, radius: 0.35, height: 1.75, health: 100, useRange: 3.2 },      // m/s, m/s, m/s2, m, m, points, m to a car door
-    cam: { footDist: 4.6, footHeight: 1.9, carDist: 7.4, carHeight: 2.7, fov: 62, fovSpeed: 12, sens: 0.0024 },   // m, m, m, m, degrees, extra degrees at top speed, radians a pixel
+    cam: { footDist: 4.6, footHeight: 1.9, carDist: 7.4, carHeight: 2.7, far: 1.6, fov: 62, fovSpeed: 12, sens: 0.0024 },   // m, m, m, m, x the distance and height with the far camera (C), degrees, extra degrees at top speed, radians a pixel
     budget: { cars: 18, carsLow: 10, fullSim: 7, peds: 28, pedsLow: 14, police: 4, drawCalls: 200 },             // hard caps on live things
     /* Spawning (after Obbe Vermeij's account of GTA 3: far when the spot is on screen, near when it is not; a thing
        must be off screen for a grace time before it may be removed). Distances in m from the camera. */
@@ -80,14 +80,28 @@
   SW.time = 0;                  // s of play simulated (main.js)
   SW.low = false;               // low quality: phones and ?low (render.js)
 
-  // ---- settings and save. localStorage 'slickwater:save' = { v: 1, settings: {quality, sens, vol, invertY, reduceMotion}, missions: {id: {done, best}}, cash }
+  /* ---- settings and save. localStorage 'slickwater:save' =
+       { v: 1, settings: {quality, sens, vol, invertY, reduceMotion, farCam}, missions: {id: {done, best}}, cash,
+         hints: {id: 1} }        (hints: the first-run tips already shown)
+     Older v: 1 saves have fewer fields; every field is checked here, so a missing or damaged one gets its default. */
   const KEY = 'slickwater:save';
-  const DEF = { quality: 'auto', sens: 1, vol: 0.8, invertY: false, reduceMotion: false };
-  const S = SW.save = { v: 1, settings: Object.assign({}, DEF), missions: {}, cash: 0 };
-  try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.cash = j.cash | 0; } } catch (e) {}
+  const DEF = { quality: 'auto', sens: 1, vol: 0.8, invertY: false, reduceMotion: false, farCam: false };
+  const S = SW.save = { v: 1, settings: Object.assign({}, DEF), missions: {}, cash: 0, hints: {} };
+  const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
+  try {
+    const j = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (isObj(j) && j.v === 1) {
+      if (isObj(j.settings)) for (const k in j.settings) if (!(k in DEF) || (typeof j.settings[k] === typeof DEF[k] && j.settings[k] === j.settings[k])) S.settings[k] = j.settings[k];
+      if (isObj(j.missions)) S.missions = j.missions;
+      if (typeof j.cash === 'number' && isFinite(j.cash)) S.cash = Math.round(SW.clamp(j.cash, 0, 1e9));
+      if (isObj(j.hints)) S.hints = j.hints;
+    }
+  } catch (e) {}
   SW.settings = S.settings;
   SW.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-  SW.touch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch');
+  /* Touch controls only where a finger is the main pointer. A laptop or Chromebook with a touch screen has a trackpad
+     or mouse as its main pointer: it gets the mouse and keyboard game and the High look. */
+  SW.touch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !P.has('notouch') && (!window.matchMedia || window.matchMedia('(pointer: coarse)').matches);
   SW.test = P.has('test');
   SW.errors = [];
   window.addEventListener('error', (e) => { SW.errors.push(String(e.message || e)); });

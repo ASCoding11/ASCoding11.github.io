@@ -74,7 +74,14 @@
     shove: 2,             // m/s closing speed that knocks a parked car loose
     spin: 0.5,            // x yaw kick from an off-centre hit
     dmg: 1.2,             // health points per m/s of closing speed
-    crimeMin: 2,          // m/s the player's car must be closing at for 'hitcar' / 'hitpatrol'
+    crimeMin: 5,          // m/s the player's car must be closing at for 'hitcar' / 'hitpatrol'
+    tapMin: 2,            // m/s: from here up to crimeMin it is only a tap: 'veh:tap' and a warning, no crime
+    // ---- damage (the car the player is in; the Patrol and traffic keep their pace)
+    smokeAt: 50,          // health below which a car smokes
+    smokeRate: 16,        // puffs a second from a car at 0 health
+    smokeLife: 1.3,       // s a puff lasts
+    limpAt: 30,           // health below which the player's car loses power ...
+    limpMin: 0.3,         // ... down to this share of its engine and top speed at 0
     crimeGap: 1,          // s between crimes from this file
     pedMin: 1.5,          // m/s a car must be doing to hit a person
     pedCrime: 3,          // m/s at which the player hitting a person is a crime
@@ -360,6 +367,34 @@
   // =====================================================================================================
   // set-up
   // =====================================================================================================
+  /* Smoke from a damaged car: one InstancedMesh of little grey lumps, reused in turn. */
+  const PUFFS = 36, puff = { mesh: null, next: 0, live: 0, x: new Float32Array(PUFFS), y: new Float32Array(PUFFS), z: new Float32Array(PUFFS), age: new Float32Array(PUFFS).fill(9), s: new Float32Array(PUFFS) };
+  function smokeInit() {
+    const m = puff.mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), SW.R.mat('steel', { transparent: true, opacity: 0.42, depthWrite: false }), PUFFS);
+    m.frustumCulled = false; m.castShadow = false; m.receiveShadow = false; m.renderOrder = 3; m.visible = false;
+    for (let i = 0; i < PUFFS; i++) m.setMatrixAt(i, ZERO);
+    SW.R.scene.add(m);
+  }
+  function smoke(dt) {
+    const p = puff; let live = 0;
+    for (let i = 0; i < list.length; i++) {
+      const v = list[i]; if (v.health >= TV.smokeAt || !v.mesh) continue;
+      v.smokeT = (v.smokeT || 0) + dt * TV.smokeRate * (0.35 + 0.65 * (1 - v.health / TV.smokeAt)); if (v.smokeT < 1) continue; v.smokeT = 0;
+      const k = p.next; p.next = (k + 1) % PUFFS; const f = v.length * 0.36, w = (k % 5 - 2) * 0.12;
+      p.x[k] = v.ix + Math.sin(v.iyaw) * f + Math.cos(v.iyaw) * w; p.z[k] = v.iz + Math.cos(v.iyaw) * f - Math.sin(v.iyaw) * w; p.y[k] = 1.05; p.age[k] = 0; p.s[k] = 0.22 + (k % 3) * 0.06;
+    }
+    q1.identity();
+    for (let k = 0; k < PUFFS; k++) {
+      if (p.age[k] >= TV.smokeLife) continue;
+      p.age[k] += dt; const t = p.age[k] / TV.smokeLife; live++;
+      if (t >= 1) { p.age[k] = 9; p.mesh.setMatrixAt(k, ZERO); continue; }
+      p.y[k] += dt * 1.5; const s = p.s[k] * (0.5 + 2.4 * t) * (t > 0.7 ? (1 - t) / 0.3 : 1);
+      v3a.set(p.x[k], p.y[k], p.z[k]); v3b.set(s, s, s); m4.compose(v3a, q1, v3b); p.mesh.setMatrixAt(k, m4);
+    }
+    if (live || p.live) p.mesh.instanceMatrix.needsUpdate = true;
+    p.live = live; p.mesh.visible = live > 0;
+  }
+
   function init() {
     if (!SW.player) {                 // testing without player.js: the least that lets a car be driven
       stub = true;
@@ -390,7 +425,7 @@
     lampMesh.frustumCulled = false;
     for (let i = 0; i < MAXV * 4; i++) { wheelMesh.setMatrixAt(i, ZERO); lampMesh.setMatrixAt(i, ZERO); lampMesh.setColorAt(i, LAMP.brakeOff); }
     SW.R.scene.add(wheelMesh); SW.R.scene.add(lampMesh);
-    aoMesh = contactShadows(); SW.R.scene.add(aoMesh);
+    aoMesh = contactShadows(); SW.R.scene.add(aoMesh); smokeInit();
     for (let i = MAXV - 1; i >= 0; i--) freeSlots.push(i);
     // warm the pools so the first spawns of a game do not build anything
     const warm = { hatch: 4, sedan: 5, coupe: 3, pickup: 3, van: 3, cruiser: T.budget.police };
@@ -541,6 +576,7 @@
   // =====================================================================================================
   function drive(v, dt) {
     const s = v.spec, c = v.ctrl, empty = v.driver === null;
+    const pw = v.driver === 'player' && v.health < TV.limpAt ? TV.limpMin + (1 - TV.limpMin) * v.health / TV.limpAt : 1;      // a wrecked engine
     let thr = empty ? 0 : SW.clamp(num(c.throttle), -1, 1), st = empty ? 0 : SW.clamp(num(c.steer), -1, 1);
     const br = empty ? 0 : SW.sat(num(c.brake)), hb = !!c.handbrake;
     v.steerSm = moveTo(v.steerSm, st, (st * v.steerSm > 0 && Math.abs(st) >= Math.abs(v.steerSm) ? TV.steerIn : TV.steerBack) * dt);
@@ -552,7 +588,8 @@
     let a = 0, braking = br > 0.05 || hb;
     if (thr > 0) {
       if (vf < -0.5) { a = thr * s.brake; braking = true; }
-      else a = thr * s.accel * Math.max(0, 1 - TV.engineFade * vf / s.topSpeed);
+      else a = thr * s.accel * pw * Math.max(0, 1 - TV.engineFade * vf / s.topSpeed);
+      if (pw < 1 && vf > s.topSpeed * pw) a = Math.min(a, -TV.coast);
     } else if (thr < 0) {
       if (vf > 0.5) { a = thr * s.brake; braking = true; }
       else a = thr * s.accel * TV.revAccel * SW.sat((vf + s.revTop) / 1.5);
@@ -660,6 +697,7 @@
       b.health = Math.max(0, b.health - closing * TV.dmg * (imb ? a.mass / (a.mass + b.mass) : 0.6));
       if (SW.time - a.crashT > TV.crashGap || SW.time - b.crashT > TV.crashGap) { a.crashT = b.crashT = SW.time; SW.emit('veh:crash', a, b, closing); }
     }
+    if (other && pc > TV.tapMin && pc <= TV.crimeMin) SW.emit('veh:tap', P.vehicle || a, other, pc);
     if (other && pc > TV.crimeMin && SW.time - lastCrime >= TV.crimeGap) {
       lastCrime = SW.time; const pv = P.vehicle || a, patrol = other.driver === 'patrol';
       SW.emit('crime', { type: patrol ? 'hitpatrol' : 'hitcar', x: pv.pos.x, z: pv.pos.z, severity: patrol ? 2 : 1 });    // a fresh object: listeners keep it
@@ -783,6 +821,7 @@
       place(v, alpha);
     }
     wheelMesh.instanceMatrix.needsUpdate = true; lampMesh.instanceMatrix.needsUpdate = true; if (aoMesh) aoMesh.instanceMatrix.needsUpdate = true;
+    if (play) smoke(dt);
     if (lampDirty && lampMesh.instanceColor) { lampMesh.instanceColor.needsUpdate = true; lampDirty = false; }
     const P = SW.player;
     if (P && P.mode === 'car' && P.vehicle && !P.vehicle.removed && SW.state !== 'title' && SW.state !== 'boot') chase(P, P.vehicle, dt, play);
@@ -806,10 +845,10 @@
     const vf = v.vel.x * fx0 + v.vel.z * fz0, vl = -v.vel.x * fz0 + v.vel.z * fx0;
     let want = v.iyaw; if (vf > 2 && sp > 4) want -= SW.clamp(Math.atan2(vl, vf), -0.9, 0.9) * TV.camSlip;
     cam.yaw = SW.dampAng(cam.yaw, want, TV.camYawK, dt);
-    const frac = SW.sat(sp / s.topSpeed), yaw = cam.yaw + cam.orbY;
+    const frac = SW.sat(sp / s.topSpeed), yaw = cam.yaw + cam.orbY, fk = SW.settings.farCam ? TC.far : 1, cd = TC.carDist * fk, chh = TC.carHeight * fk;
     cam.extra = SW.damp(cam.extra, frac * TV.camSpeedDist + Math.max(0, s.length - 4.3) * 0.7 + Math.max(0, s.height - 1.5) * 1.6, 3, dt);
-    const el0 = Math.atan2(TC.carHeight - TV.camPivotY + Math.max(0, s.height - 1.5) * 0.7, TC.carDist);
-    const el = SW.clamp(el0 + cam.orbP, TV.camPitchMin, TV.camPitchMax), full = Math.sqrt(TC.carDist * TC.carDist + (TC.carHeight - TV.camPivotY) * (TC.carHeight - TV.camPivotY)) + cam.extra;
+    const el0 = Math.atan2(chh - TV.camPivotY + Math.max(0, s.height - 1.5) * 0.7, cd);
+    const el = SW.clamp(el0 + cam.orbP, TV.camPitchMin, TV.camPitchMax), full = Math.sqrt(cd * cd + (chh - TV.camPivotY) * (chh - TV.camPivotY)) + cam.extra;
     const fx = Math.sin(yaw), fz = Math.cos(yaw), ce = Math.cos(el);
     // never inside a building: cast from the car to where the camera wants to be and stop short
     let dist = full;
