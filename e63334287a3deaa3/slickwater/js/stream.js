@@ -6,11 +6,12 @@
      prime(x, z)   build everything within TUNING.stream.load of the point at once (start, respawn, teleport)
 
    How it draws. Every chunk is ONE merged, vertex-coloured mesh on SW.R.vc: ground, markings, curbs, buildings,
-   lamps, trees and benches. Under and around the chunks sits ONE always-drawn backdrop mesh: the far ground (the
+   lamps, traffic lights, trees and benches. Under and around the chunks sits ONE always-drawn backdrop mesh: the far ground (the
    same colours as the near ground, 12 cm lower), every building of the city as a plain box a little smaller than
    the real one (so it hides inside the detailed building once that is built), the sea, the quay, the piers, the
    moored ships and the beach. So a chunk that is not built yet is a simpler city in the haze, never a hole.
-   Draw calls from this file: one per chunk in view plus the backdrop, plus the chunks inside the sun's shadow box.
+   Draw calls from this file: one per chunk in view plus the backdrop, one for the lit traffic light lenses, plus the
+   chunks inside the sun's shadow box.
 
    Flat gameplay. The ground is flat at y = 0 for every system, so sidewalks and lots are drawn only 4 cm up and
    the "raised curb" is a 15 cm lip along the carriageway edge: it looks like a curb and nothing has to climb it.
@@ -193,9 +194,10 @@
     LC[0] = a[0] + (c[0] - a[0]) * t; LC[1] = a[1] + (c[1] - a[1]) * t; LC[2] = a[2] + (c[2] - a[2]) * t; return LC;
   }
   function lotSurf(district) { const S = SF(); return district === 'heights' || district === 'park' ? S.grass : district === 'oldtown' ? S.sand : S.paving; }
-  const FD = [0, 0, 0, 0];
+  const FD = [0, 0, 0, 0]; let FRONT = -1;      // FRONT: a building placed by hand (sites.js) says which face has the doors
   function mainFace(x0, z0, x1, z1) {      // the face nearest the street (chunk coordinates); FD holds each face's distance
     FD[0] = z0 - RD; FD[1] = CH - x1; FD[2] = CH - z1; FD[3] = x0 - RD;
+    if (FRONT >= 0) return FRONT;
     let m = 0; for (let k = 1; k < 4; k++) if (FD[k] < FD[m] - 0.01) m = k; return m;
   }
 
@@ -260,7 +262,7 @@
     }
     // aprons round the buildings
     for (let k = 0; k < ch.buildings.length; k++) {
-      const b = ch.buildings[k]; if (b.kind === 'container') continue;
+      const b = ch.buildings[k]; if (b.kind === 'container' || b.paved) continue;
       if (ch.district === 'heights') mix(K.walk, K.sand, 0.35); else mix(K.walk, K.wallF, ch.district === 'docks' ? 0 : 0.25, ch.district === 'docks' ? 0.9 : 1);
       top(Math.max(RD, b.x0 - ch.x - 1.2), Math.max(RD, b.z0 - ch.z - 1.2), Math.min(CH, b.x1 - ch.x + 1.2), Math.min(CH, b.z1 - ch.z + 1.2), WY + 0.05);
     }
@@ -319,7 +321,36 @@
     mix(K.steel, K.ink, 0.4); box(-0.8, 0, -0.2, -0.7, 0.4, 0.2, NOTOP); box(0.7, 0, -0.2, 0.8, 0.4, 0.2, NOTOP);
     xf0();
   }
-  function props(ch) { for (let k = 0; k < ch.props.length; k++) { const p = ch.props[k]; if (p.type === 'lamp') lamp(p, ch); else if (p.type === 'tree') tree(p, ch); else if (p.type === 'bench') bench(p, ch); } }
+  /* A traffic light: a pole on the far corner, an arm over the lane, and a head that faces the cars coming to it. The
+     three lenses here are dark; the lit one is an instance drawn by signals() below. */
+  const SIG = { arm: 3.1, y: 5.35, gap: 0.5, r: 0.2 };      // m: pole to the middle of the lane, height of the middle lens, lens spacing, lens radius
+  function signal(p, ch) {
+    xf(p.x - ch.x, 0, p.z - ch.z, SW.yawTo(-p.dx, -p.dz), 1);                  // local +Z faces the driver, so the lane is toward local -X
+    mix(K.steel, K.ink, 0.55); box(-0.14, 0, -0.14, 0.14, 0.9, 0.14, NOTOP); box(-0.08, 0.9, -0.08, 0.08, 6.1, 0.08, NOTOP); box(-SIG.arm - 0.3, 5.98, -0.06, 0.08, 6.1, 0.06, 0);
+    col(K.ink); box(-SIG.arm - 0.33, SIG.y - 0.82, -0.16, -SIG.arm + 0.33, SIG.y + 0.82, 0.12, 0);
+    for (let k = -1; k <= 1; k++) { mix(K.ink, K.steel, 0.3); const y = SIG.y + k * SIG.gap; Q(-SIG.arm - 0.2, y - 0.2, 0.13, -SIG.arm + 0.2, y - 0.2, 0.13, -SIG.arm + 0.2, y + 0.2, 0.13, -SIG.arm - 0.2, y + 0.2, 0.13, 0, 0, 1); }
+    xf0();
+  }
+  /* Block letters, 5 by 7, for the signs on the named places: each row's runs of lit cells are one flat quad. */
+  const FONT = { A: '0E11111F111111', B: '1E11111E11111E', D: '1E11111111111E', E: '1F10101E10101F', G: '0E11101711110F', H: '1111111F111111', I: '0E04040404040E', K: '11121418141211', L: '1010101010101F', N: '11191513111111',
+    O: '0E11111111110E', P: '1E11111E101010', R: '1E11111E141211', S: '0F10100E01011E', T: '1F040404040404', U: '1111111111110E', "'": '04040800000000', 4: '02060A121F0202' };
+  function sign(p, ch) {
+    const n = p.text.length, u = p.h * 0.62 / 7, w = (n * 6 - 1) * u, W2 = w / 2 + p.h * 0.32, h2 = p.h / 2;
+    xf(p.x - ch.x, p.y, p.z - ch.z, p.yaw, 1);                                   // local +Z faces the reader and local +X runs to the reader's right
+    col(K[p.bg] || K.ink); box(-W2, -h2, -0.16, W2, h2, 0, BOTTOM); mix(K[p.bg] || K.ink, K.paper, 0.55); box(-W2 - 0.06, -h2 - 0.09, -0.18, W2 + 0.06, -h2, 0.05, BOTTOM);
+    mix(K.steel, K.ink, 0.4); for (let s = -1; s < 2; s += 2) box(s * W2 * 0.7 - 0.06, -h2 - 0.7, -0.14, s * W2 * 0.7 + 0.06, -h2, -0.04, NOTOP);
+    for (let i = 0; i < n; i++) {
+      const g = FONT[p.text[i]]; if (!g) continue;
+      for (let r = 0; r < 7; r++) {
+        const row = parseInt(g.substr(r * 2, 2), 16), y1 = (3.5 - r) * u; let c = 0;
+        while (c < 5) { if (!(row >> (4 - c) & 1)) { c++; continue; } let e = c; while (e < 5 && (row >> (4 - e) & 1)) e++;
+          const xa = -w / 2 + (i * 6 + c) * u, xb = -w / 2 + (i * 6 + e) * u; col(K[p.col] || K.paper, 1.05); Q(xa, y1 - u, 0.03, xb, y1 - u, 0.03, xb, y1, 0.03, xa, y1, 0.03, 0, 0, 1); c = e; }
+      }
+    }
+    xf0();
+  }
+  function pave(p, ch) { if (p.key === 'road') col(K.road, 1.1); else mix(K[p.key] || K.walk, K.walk, 0.35); top(p.x0 - ch.x, p.z0 - ch.z, p.x1 - ch.x, p.z1 - ch.z, WY + 0.05); }
+  function props(ch) { for (let k = 0; k < ch.props.length; k++) { const p = ch.props[k]; if (p.type === 'lamp') lamp(p, ch); else if (p.type === 'tree') tree(p, ch); else if (p.type === 'bench') bench(p, ch); else if (p.type === 'signal') signal(p, ch); else if (p.type === 'sign') sign(p, ch); else if (p.type === 'pave') pave(p, ch); } }
 
   // ---- buildings (chunk coordinates)
   const ACC = ['awning', 'accent', 'carE', 'patrolBand'];
@@ -491,11 +522,25 @@
     }
     ovr = -1;
   }
+  // ---- the small solid things sites.js puts up: walls, hedges, crates, stands, and the roof of the evidence cage
+  function fixture(b, x0, z0, x1, z1, h, ch) {
+    if (b.kind === 'wall') { if (ch.district !== 'heights') mix(K.steel, K.wallF, 0.35); else mix(K.wallA, K.wallF, 0.4); box(x0, 0, z0, x1, h, z1, NOTOP); mix(K.curb, K.wallF, 0.3); box(x0 - 0.07, h, z0 - 0.07, x1 + 0.07, h + 0.12, z1 + 0.07, BOTTOM); }
+    else if (b.kind === 'hedge') { mixL(K.grass, K.seaDeep, 0.3, 0.78); box(x0, 0, z0, x1, h * 0.62, z1, NOTOP); mixL(K.grass, K.seaDeep, 0.18, 0.95); box(x0 - 0.06, h * 0.62, z0 - 0.06, x1 + 0.06, h, z1 + 0.06, BOTTOM); }
+    else if (b.kind === 'crate') {
+      mix(K.wallB, K.brick, 0.25); box(x0 + 0.05, 0, z0 + 0.05, x1 - 0.05, h - 0.05, z1 - 0.05, 0); mix(K.wallB, K.brick, 0.45, 0.78);
+      for (let k = 0; k < 4; k++) { face(k, x0 + 0.05, z0 + 0.05, x1 - 0.05, z1 - 0.05); fbox(0, 0, flen, 0.18, 0, 0.05, 0); fbox(0, h - 0.23, flen, h - 0.05, 0, 0.05, 0); fbox(0, 0.18, 0.18, h - 0.23, 0, 0.05, 0); fbox(flen - 0.18, 0.18, flen, h - 0.23, 0, 0.05, 0); }
+    } else if (b.kind === 'plinth') { mix(K.wallF, K.walk, 0.4); box(x0 + 0.08, 0.12, z0 + 0.08, x1 - 0.08, h - 0.1, z1 - 0.08, NOTOP); mix(K.wallF, K.walk, 0.15); box(x0, 0, z0, x1, 0.12, z1, 0); box(x0, h - 0.1, z0, x1, h, z1, BOTTOM); }
+    else if (b.kind === 'cageroof') { mix(K.steel, K.ink, 0.35); box(x0, h - 0.18, z0, x1, h, z1, BOTTOM); for (let k = 0; k < 4; k++) { const x = k & 1 ? x1 - 0.3 : x0 + 0.1, z = k > 1 ? z1 - 0.3 : z0 + 0.1; box(x, 0, z, x + 0.2, h - 0.18, z + 0.2, NOTOP); } }
+  }
+  const FIXTURE = { wall: 1, hedge: 1, crate: 1, plinth: 1, cageroof: 1 };
   function building(b, ch) {
     const x0 = b.x0 - ch.x, z0 = b.z0 - ch.z, x1 = b.x1 - ch.x, z1 = b.z1 - ch.z;
+    if (FIXTURE[b.kind]) { fixture(b, x0, z0, x1, z1, b.h, ch); return; }
+    FRONT = b.front === undefined ? -1 : b.front;
     if (b.kind === 'tower') tower(b, x0, z0, x1, z1, b.h, ch); else if (b.kind === 'house') house(b, x0, z0, x1, z1, b.h, ch);
     else if (b.kind === 'warehouse') warehouse(b, x0, z0, x1, z1, b.h, ch); else if (b.kind === 'container') container(b, x0, z0, x1, z1, b.h);
     else shop(b, x0, z0, x1, z1, b.h, ch);
+    FRONT = -1;
   }
 
   // ---- turning the scratch buffers into a mesh
@@ -577,7 +622,8 @@
     for (let n = 0; n < C.chunks.length; n++) {                                             // far buildings: plain boxes inside the real ones
       const ch = C.chunks[n];
       for (let k = 0; k < ch.buildings.length; k++) {
-        const b = ch.buildings[k], wc = K[b.wall] || K.wallA, rs = roofSpec(b), fi = b.kind === 'container' ? 0.15 : b.kind === 'tower' ? 2.4 : FI;
+        const b = ch.buildings[k]; if (b.thin) continue;
+        const wc = K[b.wall] || K.wallA, rs = roofSpec(b), fi = b.kind === 'container' ? 0.15 : b.kind === 'tower' ? 2.4 : FI;
         const x0 = b.x0 + fi, z0 = b.z0 + fi, x1 = b.x1 - fi, z1 = b.z1 - fi, hh = b.h - rs.rise - (b.kind === 'container' ? 0.1 : 0.6);
         if (x1 - x0 < 0.5 || z1 - z0 < 0.5) continue;
         if (b.kind === 'tower') mix(wc, K.glass, 0.3); else col(wc, 0.97);
@@ -686,8 +732,36 @@
     for (let j = Math.max(0, cj - TS.load); j <= Math.min(N, cj + TS.load); j++) for (let i = Math.max(0, ci - TS.load); i <= Math.min(N, ci + TS.load); i++) buildNow(i + j * NN);
     S.pending = 0;
   };
+  // ---- the lit lens of every traffic light near the target: one InstancedMesh, written again only when a light changes
+  const LENS = { mesh: null, max: 4 * (2 * TS.load + 1) * (2 * TS.load + 1), key: -1, at: -9, n: -1, m: new THREE.Matrix4(), q: new THREE.Quaternion(), p: new THREE.Vector3(), s: new THREE.Vector3(1, 1, 1), up: new THREE.Vector3(0, 1, 0), col: null };
+  function lensInit() {
+    LENS.mesh = new THREE.InstancedMesh(new THREE.CircleGeometry(SIG.r, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }), LENS.max);
+    LENS.col = { red: SW.lin(SW.PAL.danger), amber: SW.lin(SW.PAL.sun), green: SW.lin(SW.PAL.ok) };
+    LENS.mesh.setColorAt(0, LENS.col.red); LENS.mesh.count = 0; LENS.mesh.frustumCulled = false; LENS.mesh.name = 'sw-signals'; SW.R.scene.add(LENS.mesh);
+  }
+  function signals(ci, cj) {
+    if (!LENS.mesh || (Math.abs(SW.time - LENS.at) < 0.1 && LENS.n === S.loaded)) return; LENS.at = SW.time; LENS.n = S.loaded;
+    let n = 0, key = ci * 31 + cj * 977 + 7;
+    for (let pass = 0; pass < 2; pass++) {                                  // first see whether anything changed, then write
+      if (pass) { if (key === LENS.key) return; LENS.key = key; }
+      n = 0;
+      for (let j = Math.max(1, cj - TS.load); j <= Math.min(N - 1, cj + TS.load); j++) for (let i = Math.max(1, ci - TS.load); i <= Math.min(N - 1, ci + TS.load); i++) {
+        if (!meshes[i + j * NN]) continue;                                   // its poles are not drawn yet
+        const ps = C.chunks[i + j * NN].props;
+        for (let k = 0; k < ps.length; k++) {
+          const p = ps[k]; if (p.type !== 'signal') continue;
+          const st = C.light(C.edge(i - p.dx + (j - p.dz) * NN, i + j * NN), SW.time), y = st === 'red' ? 1 : st === 'amber' ? 0 : -1;
+          if (!pass) { key = (key * 33 + y + 2 + k * 5 + i * 7 + j * 11) | 0; continue; }
+          LENS.q.setFromAxisAngle(LENS.up, SW.yawTo(-p.dx, -p.dz)); LENS.p.set(p.x + p.dz * SIG.arm - p.dx * 0.15, SIG.y + y * SIG.gap, p.z - p.dx * SIG.arm - p.dz * 0.15);
+          LENS.m.compose(LENS.p, LENS.q, LENS.s); LENS.mesh.setMatrixAt(n, LENS.m); LENS.mesh.setColorAt(n, LENS.col[st]); n++;
+        }
+      }
+    }
+    LENS.mesh.count = n; LENS.mesh.instanceMatrix.needsUpdate = true; LENS.mesh.instanceColor.needsUpdate = true;
+  }
   function frame() {
     const p = target(), ci = ci_(p.x), cj = ci_(p.z);
+    signals(ci, cj);
     if (wantPrime) { wantPrime = false; S.prime(p.x, p.z); return; }
     if (ci !== lastI || cj !== lastJ) { lastI = ci; lastJ = cj; rescan(ci, cj); }
     if (!S.pending && job < 0) return;
@@ -705,7 +779,7 @@
   }
   function init() {
     palette(); TRUNK[0] = K.skinC[0] * 0.6 + K.roof[0] * 0.4; TRUNK[1] = K.skinC[1] * 0.6 + K.roof[1] * 0.4; TRUNK[2] = K.skinC[2] * 0.6 + K.roof[2] * 0.4;
-    LOW = SW.low; far = backdrop(); wantPrime = true;
+    LOW = SW.low; far = backdrop(); lensInit(); wantPrime = true;
   }
   SW.on('game:start', () => { wantPrime = true; });
   SW.on('respawn', () => { wantPrime = true; });

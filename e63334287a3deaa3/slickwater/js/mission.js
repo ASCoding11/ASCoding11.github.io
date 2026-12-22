@@ -1,5 +1,6 @@
 /* Slickwater: the mission runner. Missions are data plus three functions (missions/*.js register them):
-     SW.missions.register({ id, title, giver, brief, start: placeName or { x, z }, requires: id or null, reward,
+     SW.missions.register({ id, title, giver, brief, start: placeName or { x, z }, requires: id, [ids] or null, reward,
+                            no: its place in the Jobs list, repeat: true for a job that never runs out,
                             setup(ctx), step(dt, ctx), cleanup(ctx), on: { eventName(ctx, a, b, c) } })
    A mission is started from its marker in the world: a coral ring on the ground with a turning chevron above it.
    The player stops inside the ring (on foot or in a car, slower than T.startSpeed) for T.startHold seconds.
@@ -7,11 +8,20 @@
 
    ctx (one per run):
      ctx.objective(text, x, z, r)  set the objective (x = null for one with no place, like "Lose the Harbor Patrol")
-     ctx.done(extra)               finish; extra $ (a bonus) is added to def.reward
+     ctx.done(extra)               finish; extra $ (a bonus) is added to def.reward, or { pay, bonus } to replace the reward
+     ctx.gauge(label, v, bad)      a bar under the objective, v 0..1 (bad: 1 when full is trouble); gauge(null) takes it away
+     ctx.hold(label, x, z, r, s)   true once the player has stood still in the circle, on foot, for s seconds; shows as the
+                                   gauge. For locks and for lifting things: no extra key, no extra touch button
+     ctx.actor(o), ctx.guard(o), ctx.thing(kind, x, y, z)   from actors.js, taken away again at the end
+     ctx.gate(shut)                the side gate of the impound yard; shut again at the end
+     ctx.patrol(n)                 somebody has called it in: heat goes up to at least n where the player is
+     ctx.patrol(n, x, z)           the same, but all they were told is the car and that it was at x, z: they comb the streets round there
+     ctx.own(fn)                   run fn at the end, however the run ends
      ctx.fail(why)                 fail; the marker comes back at once, no other penalty
      ctx.spawnCar(type, x, z, yaw, opts)   a car removed at cleanup unless the player is in it (null without vehicles)
      ctx.say(who, line)            a short line of dialogue (SW.hud.say, else a toast)
-     ctx.timer(secs)               { left, total, done, add(s) } counted down by the runner
+     ctx.timer(secs, quiet)        { left, total, done, add(s) } counted down by the runner. The HUD shows it in the
+                                   objective plate (SW.mission.clock) unless quiet is true
      ctx.at(x, z, r)               the player (on foot or in a car) is within r of the point
      ctx.inCar(veh)                the player is driving veh;  ctx.speed() the player's speed in m/s
      ctx.scripted(fn)              runs fn with crimes not counting (SW.heat.suppress around it)
@@ -19,17 +29,20 @@
      ctx.state                     the mission's own variables;  ctx.time  seconds since start
      ctx.phase(name)               set (or with no argument read) the phase; tests follow SW.mission.phase
    Events: mission:start (def), mission:objective (def, objective), mission:phase (def, name), mission:say (who, line),
-   mission:done (def, { reward, bonus, time }), mission:fail (def, why), cash (amount, total). */
+   mission:done (def, { reward (the bonus included), bonus, time, best (true for a new best time), bestTime }), mission:fail (def, why), cash (amount, total).
+   A finished job can be played again from the Jobs list (SW.mission.replay): it pays half its reward (T.replayPay) plus any
+   bonus, so replays are for the time and new jobs for the money. When two jobs start at one place only the first shows. */
 (function () {
   'use strict';
   const SW = window.SW;
-  const T = SW.TUNING.mission = { startR: 4, startSpeed: 2, startHold: 0.7, rearm: 2, chevronY: 7, chevronSpin: 0.9, beaconH: 90, beaconOpacity: 0.4, ringOpacity: 0.85 };
+  const T = SW.TUNING.mission = { startR: 4, startSpeed: 2, startHold: 0.7, rearm: 2, chevronY: 7, chevronSpin: 0.9, beaconH: 90, beaconOpacity: 0.4, ringOpacity: 0.85, replayPay: 0.5, holdV: 0.35 };
   // startR m (ring radius), startSpeed m/s, startHold s stopped in the ring, rearm m outside the ring before it can start again,
-  // chevronY m, chevronSpin rad/s, beaconH m, opacities 0..1
+  // chevronY m, chevronSpin rad/s, beaconH m, opacities 0..1, replayPay share of the reward, holdV m/s that still counts as standing still
 
   const defs = [], byId = {};
   const MS = SW.missions = { list: defs, register: null, get: (id) => byId[id] || null };
-  const M = SW.mission = { active: null, objective: null, phase: '', list: defs, start: null, fail: null, abandon: null, available: null, ctx: null };
+  const M = SW.mission = { active: null, objective: null, phase: '', list: defs, start: null, fail: null, abandon: null, available: null, ctx: null,
+    clock: null, gauge: null, replay: null, replaying: false, status: null };      // clock: the running timer the HUD shows, or null; gauge: { label, v, bad } or null
 
   // ---- the player, read defensively (player.js and vehicle.js may be missing)
   const P = () => SW.player || null;
@@ -45,7 +58,7 @@
     return s;
   }
   function doneId(id) { const m = SW.save.missions[id]; return !!(m && m.done); }
-  function canStart(def) { return !def.requires || doneId(def.requires); }
+  function canStart(def) { return !def.requires || (Array.isArray(def.requires) ? def.requires.every(doneId) : doneId(def.requires)); }
 
   // ---- event forwarding: a def's on handlers run only while it is the active mission (there is no SW.off)
   const hooked = {};
@@ -56,7 +69,7 @@
   MS.register = (def) => {
     if (!def || !def.id || byId[def.id]) return null;
     def.requires = def.requires || null; def.reward = def.reward || 0;
-    defs.push(def); byId[def.id] = def;
+    defs.push(def); byId[def.id] = def; defs.sort((a, b) => (a.no || 50) - (b.no || 50));      // no: the place in the Jobs list
     if (def.on) for (const k in def.on) hook(k);
     dirty = true; return def;
   };
@@ -69,7 +82,8 @@
   }
 
   // ---- a run
-  let cars = [], timers = [], errored = false;
+  let cars = [], timers = [], ends = [], errored = false, holdKey = '', holdT = 0;
+  const gauge = { label: '', v: 0, bad: 0 }, tried = {};
   function report(def, e) {
     if (!errored) { errored = true; SW.errors.push('mission ' + (def && def.id) + ': ' + (e && e.stack || e)); console.error(e); }
   }
@@ -85,6 +99,20 @@
         SW.emit('mission:objective', def, M.objective);
       },
       done(extra) { finish(def, 'done', extra || 0); },
+      own(fn) { ends.push(fn); },
+      gauge(label, v, bad) { if (label == null) { M.gauge = null; return; } gauge.label = label; gauge.v = SW.sat(v); gauge.bad = bad ? 1 : 0; M.gauge = gauge; },
+      hold(label, x, z, r, secs) {
+        const key = Math.round(x * 10) + ',' + Math.round(z * 10), p = P(), still = !!p && p.mode === 'foot' && !p.tumbling && playerSpeed() < T.holdV && ctx.at(x, z, r);
+        if (holdKey !== key) { holdKey = key; holdT = 0; }
+        holdT = still ? holdT + SW.TUNING.step : Math.max(0, holdT - 2 * SW.TUNING.step);
+        ctx.gauge(label, holdT / secs, 0); if (holdT < secs) return false;
+        holdKey = ''; holdT = 0; return true;
+      },
+      actor(o) { const A = SW.actors; if (!A) return null; const a = A.add(o); ends.push(() => A.remove(a)); return a; },
+      guard(o) { const A = SW.actors; if (!A) return null; const a = A.guard(o); ends.push(() => A.remove(a)); return a; },
+      thing(kind, x, y, z) { const A = SW.actors; if (!A) return null; const t = A.thing(kind, x, y, z); ends.push(() => A.drop(t)); return t; },
+      gate(shut) { const g = SW.actors && SW.actors.setGate; if (!g) return; g(!!shut); if (!shut) ends.push(() => g(true)); },
+      patrol(n, x, z) { const H = SW.heat, p = playerXZ(), said = x !== undefined; if (H && H.add && p && (H.level | 0) < n) H.add(n - (H.level | 0), said ? x : p.x, said ? z : p.z, said); },
       fail(why) { finish(def, 'fail', why || 'Mission failed'); },
       spawnCar(type, x, z, yaw, opts) {
         if (!SW.vehicles || !SW.vehicles.spawn) return null;
@@ -98,7 +126,7 @@
         const h = SW.hud; if (!h) return;
         if (h.say) h.say(who, line); else if (h.toast) h.toast(who ? who + ': ' + line : line, 4);
       },
-      timer(secs) { const t = { total: secs, left: secs, done: false, add(s) { this.left += s; this.total += s; if (this.left > 0) this.done = false; } }; timers.push(t); return t; },
+      timer(secs, quiet) { const t = { total: secs, left: secs, done: false, quiet: !!quiet, add(s) { this.left += s; this.total += s; if (this.left > 0) this.done = false; } }; timers.push(t); if (!quiet) M.clock = t; return t; },
       at(x, z, r) { const p = playerXZ(); return !!p && SW.dist2(p.x, p.z, x, z) <= r * r; },
       inCar(veh) { const p = P(); return !!(veh && p && p.mode === 'car' && p.vehicle === veh); },
       speed: playerSpeed,
@@ -122,7 +150,8 @@
       if (p && p.vehicle === v) { if (v.owner === 'mission') v.owner = null; continue; }    // the player keeps the car they sit in
       if (SW.vehicles && SW.vehicles.remove) { try { SW.vehicles.remove(v); } catch (e) {} }
     }
-    cars = []; timers = [];
+    for (let i = 0; i < ends.length; i++) { try { ends[i](); } catch (e) { report(def, e); } }
+    cars = []; timers = []; ends = []; M.clock = null; M.gauge = null; holdKey = ''; holdT = 0;
     suppress(false);
     M.active = null; M.ctx = null; M.objective = null;
     dirty = true; disarmAll();
@@ -131,18 +160,20 @@
     if (M.active !== def) return;
     const ctx = M.ctx, time = Math.round((ctx ? ctx.time : 0) * 10) / 10;
     if (kind === 'done') {
-      const bonus = arg | 0, reward = (def.reward | 0) + bonus;
-      teardown(def); M.phase = 'done';
+      const own = arg && typeof arg === 'object', bonus = (own ? arg.bonus : arg) | 0, base = own ? arg.pay | 0 : (def.reward | 0) * (M.replaying ? T.replayPay : 1);
+      const reward = Math.round(base) + bonus, again = M.replaying;
+      teardown(def); M.phase = 'done'; M.replaying = false;
       const rec = SW.save.missions[def.id] || {};
-      SW.save.missions[def.id] = { done: true, best: rec.best ? Math.min(rec.best, time) : time };
+      const was = typeof rec.best === 'number' && rec.best > 0 ? rec.best : 0, best = was ? Math.min(was, time) : time;
+      SW.save.missions[def.id] = { done: true, best: best };
       SW.save.cash = (SW.save.cash | 0) + reward;
       const p = P(); if (p) p.cash = (p.cash | 0) + reward;
       SW.store();
-      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time });
+      SW.emit('mission:done', def, { reward: reward, bonus: bonus, time: time, best: was > 0 && time < was, bestTime: best, replay: again });
       SW.emit('cash', reward, p ? p.cash : SW.save.cash);
       if (SW.hud && SW.hud.banner) SW.hud.banner(SW.T('{t} done', { t: def.title }), '+$' + reward);
     } else {
-      teardown(def); M.phase = 'failed';
+      teardown(def); M.phase = 'failed'; tried[def.id] = 1; M.replaying = false;
       SW.emit('mission:fail', def, arg);
       if (SW.hud && SW.hud.banner) SW.hud.banner(SW.T('Mission failed'), arg);
     }
@@ -151,23 +182,46 @@
   M.start = (id) => {
     const def = byId[id];
     if (!def || M.active || !canStart(def)) return false;
-    errored = false; cars = []; timers = []; suppress(false);
+    errored = false; cars = []; timers = []; ends = []; M.clock = null; M.gauge = null; holdKey = ''; holdT = 0; suppress(false);
     M.active = def; M.objective = null; M.phase = 'setup';
     const ctx = M.ctx = makeCtx(def);
-    hidePrompt();
+    hidePrompt(); hush();
     SW.emit('mission:start', def);
     if (SW.hud && SW.hud.banner) SW.hud.banner(def.title, def.giver ? SW.T('for {g}', { g: def.giver }) : '');
+    if (def.brief) ctx.say(def.giver || '', SW.T(def.brief));
     if (def.setup) { try { def.setup(ctx); } catch (e) { report(def, e); if (M.active === def) finish(def, 'fail', SW.T('Something went wrong')); return false; } }
     return M.active === def || M.phase === 'done';
   };
   M.fail = (why) => { if (M.active) finish(M.active, 'fail', why || SW.T('Mission failed')); };
-  M.abandon = () => { if (M.active) finish(M.active, 'fail', SW.T('Mission abandoned')); };
+  /* A job again, from the Jobs list: a finished one (half pay), or one that went wrong (full pay). Whatever is going on stops, the heat is dropped, and the player stands at the
+     start of the job with their own car (if they have one) beside them. */
+  M.replay = (id) => {
+    const def = byId[id], p = P(); if (!M.canReplay(def) || SW.state !== 'play' || !p) return false;
+    if (M.active) { teardown(M.active); M.replaying = false; }
+    if (SW.heat && SW.heat.clear) SW.heat.clear();
+    const sp = startPoint(def), site = (SW.sites && typeof def.start === 'string' && SW.sites[def.start]) || null, st = (site && site.stand) || { x: sp.x, z: sp.z, yaw: 0 };
+    if (p.place) p.place(st.x, st.z, st.yaw); if (typeof p.health === 'number') p.health = SW.TUNING.player.health;
+    if (SW.garage && site && site.car) SW.garage.bring(site.car.x, site.car.z, site.car.yaw);
+    M.replaying = doneId(id); if (!M.start(id)) { M.replaying = false; return false; }
+    return true;
+  };
+  /* Done before, tried and failed since the page was opened, or going on now (that starts it over). */
+  M.canReplay = (def) => !!def && !def.repeat && canStart(def) && (doneId(def.id) || !!tried[def.id] || M.active === def);
+  /* What the Jobs list shows for a job: 'done', 'open', or 'locked'; repeat jobs are 'open' for good. */
+  M.status = (def) => (doneId(def.id) && !def.repeat ? 'done' : canStart(def) ? 'open' : 'locked');
+  M.missing = (def) => (def.requires ? [].concat(def.requires).filter((id) => !doneId(id)).map((id) => (byId[id] ? byId[id].title : id)) : []);
+  const hush = () => { if (SW.hud && SW.hud.hush) SW.hud.hush(); };       // drops what the last job still had to say
+  M.abandon = () => { if (!M.active) return; hush(); finish(M.active, 'fail', SW.T('Mission abandoned')); };
   let avail = [], dirty = true;
   M.available = () => { refresh(); return avail.slice(); };
   function refresh() {
     if (!dirty) return; dirty = false; avail.length = 0;
     if (M.active) return;
-    for (let i = 0; i < defs.length; i++) { const d = defs[i]; if (!doneId(d.id) && canStart(d) && startPoint(d)) avail.push(d); }
+    for (let i = 0; i < defs.length; i++) {
+      const d = defs[i], s = startPoint(d); if ((doneId(d.id) && !d.repeat) || !canStart(d) || !s) continue;
+      let taken = false; for (let k = 0; k < avail.length; k++) { const o = startPoint(avail[k]); if (SW.dist2(o.x, o.z, s.x, s.z) < 1) taken = true; }
+      if (!taken) avail.push(d);
+    }
   }
 
   // ---- world markers (pooled; shared materials from SW.R.mat)
@@ -227,7 +281,7 @@
       if (spd < T.startSpeed) m.hold += dt; else m.hold = 0;
       if (m.hold >= T.startHold) { m.hold = 0; M.start(m.def.id); return; }
     }
-    if (inAny) setPrompt(SW.T('Stop here to start {t}', { t: inAny.def.title })); else hidePrompt();
+    if (inAny) setPrompt(SW.T(tried[inAny.def.id] ? 'Stop here to try {t} again' : 'Stop here to start {t}', { t: SW.T(inAny.def.title) })); else hidePrompt();
   }
 
   SW.on('state', (s) => {
@@ -247,7 +301,7 @@
     },
     reset() {
       if (M.active) { const d = M.active; teardown(d); }
-      M.phase = ''; suppress(false); hidePrompt();
+      M.phase = ''; M.replaying = false; suppress(false); hidePrompt();
       dirty = true; layout(); disarmAll();
     },
     step(dt) {

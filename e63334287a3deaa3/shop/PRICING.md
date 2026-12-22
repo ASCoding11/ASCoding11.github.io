@@ -97,7 +97,7 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | Game (folder) | Priced like | Currency | Slots | On sale | Not yet | Cheapest | Dearest |
 |---|---|---|---|---|---|---|---|
 | 2048 (`2048`) | 2048 (mobile) | usd | 5 | 8 | 42 | $0.49 | $3.99 |
-| Agent 00X (`blacktie`) | Hitman: World of Assassination | usd | 5 | 0 | 47 | $0.49 | $7.99 |
+| Agent 00X (`blacktie`) | Hitman: World of Assassination | usd | 4 | 0 | 30 | $0.49 | $7.99 |
 | Asteroid Run (`asteroid-run`) | Subway Surfers / Run 3 | usd | 6 | 59 | 72 | $0.49 | $4.99 |
 | Backrooms 1v1–4v4 (`backrooms-1v1`) | Fortnite (1v1 build fights) | vbucks | 9 | 77 | 85 | $0.99 | $19.99 |
 | Backrooms Escape (`backrooms-escape`) | Dead by Daylight | auric | 5 | 0 | 44 | $0.49 | $4.99 |
@@ -171,11 +171,11 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | WWII: Ironwing (`ironwing`) | War Thunder | eagles | 5 | 0 | 46 | $0.49 | $7.99 |
 | Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.49 | $2.99 |
 
-74 games: 1766 game items on sale (when payments open), 4329 not on sale yet. Packs cost the sum of their items.
+74 games: 1766 game items on sale (when payments open), 4312 not on sale yet. Packs cost the sum of their items.
 
 ## Items not on sale yet (`shop/catalog/`)
 
-Every live and preview game (archived games and the Daily Puzzles hub aside) has a file in `shop/catalog/` with new skins and other items for later: about 4,300 in all, each with a name, rarity, colours and its price from the game's rows. Nothing on the site loads these files and no game shows or draws them. Only `server-data.js` reads them, so the server catalogue lists and prices them but marks them **not on sale**: the server refuses to sell, gift or pack them (answer `soon`), no chest can roll one, and none is ever given away free. `shop/catalog/README.md` explains the format and the steps to put a game's items on sale (draw them in the game first).
+Every live and preview game (archived games and the Daily Puzzles hub aside) has a file in `shop/catalog/` with new skins and other items for later: about 4,300 in all, each with a name, rarity, colours and its price from the game's rows. Nothing on the site loads these files, except the games that already draw theirs with `lockerkit.js` (Agent 00X so far; only the captains see it). Otherwise only `server-data.js` reads them, so the server catalogue lists and prices them but marks them **not on sale**: the server refuses to sell, gift or pack them (answer `soon`), no chest can roll one, and none is ever given away free. `shop/catalog/README.md` explains the format and the steps to put a game's items on sale (draw them in the game first).
 
 ## Tycoon games (`tycoon-shop.js`, `rbx` on every item)
 

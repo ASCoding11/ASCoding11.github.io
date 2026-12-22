@@ -210,8 +210,14 @@ async function fullHud(p, name, minFont) {
     ok(await p.evaluate(() => SW.input.axis('moveZ') === 1), 'GAS -> moveZ 1');
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     ok(await p.evaluate(() => SW.input.axis('moveZ') === 0), 'GAS release -> 0');
+    const hb = await p.evaluate(() => { const r = document.querySelector('.b-horn').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: hb.x, y: hb.y, id: 3 }] }); const hon = await p.evaluate(() => !!SW.input.held('horn'));
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    ok(hon && !(await p.evaluate(() => !!SW.input.held('horn'))) && hb.w >= 44 && hb.h >= 44, 'HORN button sounds while held (' + Math.round(hb.w) + ' x ' + Math.round(hb.h) + ')');
     await p.evaluate(() => { SW.hud.prompt('Press Exit to get out'); __sw.step(1); });
     await shot(p, 'phone-hud-car');
+    for (const [w, h] of [[667, 375], [640, 360]]) { await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => __sw.step(1)); await layoutCheck(p, 'phone car buttons ' + w + 'x' + h, 14); await shot(p, 'phone-car-' + w); }
+    await p.setViewportSize({ width: 844, height: 390 }); await p.evaluate(() => __sw.step(1));
     await p.click('.b-pause'); ok(await p.evaluate(() => SW.state === 'pause'), 'PAUSE button pauses'); await shot(p, 'pause-phone');
     await p.click('.scr-pause [data-act=resume]');
     await p.click('.b-map'); await p.evaluate(() => __sw.step(1)); ok(await vis(p, '.sw-bigmap'), 'MAP button opens the map'); await shot(p, 'bigmap-phone');

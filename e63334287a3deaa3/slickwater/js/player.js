@@ -24,7 +24,7 @@
     wallGap: 0.45,        // m, the camera stays this far short of a wall
     camMinY: 0.35,        // m, lowest the camera goes
     useBlock: 0.4,        // s, 'use' is ignored after any mode change
-    hitSpeed: 4,          // m/s relative speed at which a car knocks the player down
+    hitSpeed: 4,          // m/s the car itself is moving at the player when it knocks them down (running into a still car is only a bump)
     hitDmg: 5.5,          // health points per m/s above hitSpeed - 1
     hitCool: 1.0,         // s between knock-downs
     throwK: 0.55,         // fraction of the closing speed the player is thrown at
@@ -80,6 +80,7 @@
     const m = new THREE.Mesh(g, SW.R.vc); m.castShadow = true; m.receiveShadow = false;
     return m;
   };
+  SW.FigureGeo = Geo;                                   // actors.js builds its people and things with the same prisms
   const grp = (parent, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); parent.add(o); return o; };
 
   /* About 1.76 m tall, built facing +Z with the feet on y = 0. Joints: hips (bob), torso (lean), shoulders and
@@ -134,6 +135,19 @@
     prevYaw = P.yaw;
     SW.emit('player:down', P.pos.x, P.pos.z);
   }
+  /* Put the player somewhere at once, on foot (jobs played again, being caught). The camera and the city go along. */
+  P.place = (x, z, yaw) => {
+    if (P.mode === 'car') { const v = P.vehicle; if (v) { v.vel.set(0, 0, 0); if (SW.vehicles && SW.vehicles.exit) { try { SW.vehicles.exit(); } catch (e) {} } if (v.driver === 'player') v.driver = null; } P.mode = 'foot'; P.vehicle = null; }
+    lastMode = 'foot'; clearTumble(); placeAt(x, z, yaw || 0); useBlock = TF.useBlock;
+    if (SW.stream && SW.stream.prime) SW.stream.prime(x, z);
+  };
+  /* Carry a mesh in both hands (null to stop). It is only looks: the job that asked keeps track of the thing itself. */
+  let held = null;
+  P.hold = (mesh) => {
+    if (held && held.parent) held.parent.remove(held);
+    held = mesh || null; P.holding = !!held;
+    if (held && J.torso) { held.position.set(0, 0.12, 0.36); held.rotation.set(0, 0, 0); J.torso.add(held); }
+  };
   /* Other systems hurt the player through this. A hard hit (20+) from a known point knocks the player down. */
   P.hurt = (amount, fromX, fromZ) => {
     if (!P.alive || !(amount > 0)) return;
@@ -161,10 +175,10 @@
         if (ef < er) { nf = Math.sign(f) || 1; nr = 0; dep = ef + r; } else { nr = Math.sign(rt) || 1; nf = 0; dep = er + r; } }
       const nx = nf * s - nr * c, nz = nf * c + nr * s;          // back to world
       P.pos.x += nx * dep; P.pos.z += nz * dep;
-      // the car's velocity toward the player, against the player's own
+      // the car's own velocity toward the player
       let vx = v.vel ? v.vel.x : 0, vz = v.vel ? v.vel.z : 0;
       if (!v.vel || (vx === 0 && vz === 0 && v.speed)) { vx = s * (v.speed || 0); vz = c * (v.speed || 0); }
-      const rel = (vx - P.vel.x) * nx + (vz - P.vel.z) * nz;
+      const rel = vx * nx + vz * nz;
       if (rel > TF.hitSpeed && hitCool <= 0 && !tum.on && P.alive) {
         hitCool = TF.hitCool;
         const dmg = (rel - TF.hitSpeed + 1) * TF.hitDmg;
@@ -211,6 +225,7 @@
 
   function step(dt) {
     const startMode = P.mode;
+    if (SW.input.pressed('camera')) { SW.settings.farCam = !SW.settings.farCam; SW.store(); SW.emit('settings', 'farCam', SW.settings.farCam); }      // C: the near or the far camera, on foot and in cars
     if (startMode !== lastMode) { lastMode = startMode; useBlock = TF.useBlock; }
     if (useBlock > 0) useBlock -= dt;
     if (hitCool > 0) hitCool -= dt;
@@ -292,6 +307,7 @@
     J.hips.position.y = 0.93 - wk * SW.lerp(0.035, 0.07, rk) * (1 - Math.abs(c)) + rk * -0.03 + breathe;
     J.torso.rotation.set(wk * SW.lerp(0.05, 0.2, rk) + breathe, wk * 0.12 * s * SW.lerp(0.5, 1, rk), 0);
     J.tilt.rotation.set(0, 0, SW.clamp(-turnRate * 0.04 * wk, -0.22, 0.22)); J.tilt.position.y = 0;
+    if (held) { J.shL.rotation.set(-0.75, 0, -0.12); J.shR.rotation.set(-0.75, 0, 0.12); J.elL.rotation.x = J.elR.rotation.x = -0.75; }
     if (tum.on) poseTumble();
   }
   function poseTumble() {
@@ -365,7 +381,7 @@
     wasCar = false;
     const cp = Math.cos(P.camPitch), spch = Math.sin(P.camPitch), fx = Math.sin(P.camYaw), fz = Math.cos(P.camYaw);
     // where the full distance would put the camera, and how much of that is clear of buildings (seen from the player)
-    let want = TC.footDist;
+    let want = TC.footDist * (SW.settings.farCam ? TC.far : 1);
     {
       const hd = want * cp, cx = piv.x - fx * hd, cz = piv.z - fz * hd, len = Math.sqrt((cx - ix) * (cx - ix) + (cz - iz) * (cz - iz));
       if (len > 1e-4) { const t = Math.min(SW.city.raycast(ix, iz, cx, cz), rayCars(ix, iz, cx, cz, TF.pivotY, TC.footHeight + want * spch));

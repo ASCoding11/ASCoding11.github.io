@@ -38,10 +38,19 @@
     const ox = i * CH, oz = j * CH, hasLot = i < N && j < N, id = hasLot ? C.district(i, j) : C.district(Math.min(i, N - 1), Math.min(j, N - 1));
     const D = SW.DISTRICTS[id], r = SW.rng(9173 + i * 131 + j * 7919);
     const ch = { i: i, j: j, x: ox, z: oz, district: id, hasLot: hasLot, buildings: [], props: [], parking: [], boxes: [], circles: [] };
-    const lamp = (x, z) => ch.props.push({ type: 'lamp', x: x, z: z, yaw: 0 });
-    lamp(ox + 14.2, oz + 14.2);
-    if (j < N) { lamp(ox + 1.8, oz + 56); lamp(ox + 14.2, oz + 56); }
-    if (i < N) { lamp(ox + 56, oz + 1.8); lamp(ox + 56, oz + 14.2); }
+    // street furniture is solid: a post is a small circle, a bench a row of three. Posts stand far enough
+    // back from the kerb (mid-block 7.2 m from the road's middle) that a car running wide out of a corner clears them
+    const lamp = (x, z) => { ch.props.push({ type: 'lamp', x: x, z: z, yaw: 0 }); ch.circles.push({ x: x, z: z, r: 0.15, post: true }); };
+    const bench = (x, z, yaw) => { ch.props.push({ type: 'bench', x: x, z: z, yaw: yaw }); for (let k = -1; k <= 1; k++) ch.circles.push({ x: x + Math.cos(yaw) * k * 0.62, z: z - Math.sin(yaw) * k * 0.62, r: 0.28 }); };
+    lamp(ox + 14, oz + 14);
+    if (j < N) { lamp(ox + 0.8, oz + 56); lamp(ox + 15.2, oz + 56); }
+    if (i < N) { lamp(ox + 56, oz + 0.8); lamp(ox + 56, oz + 15.2); }
+    /* Traffic lights: at a four-way crossroads each arriving lane has a pole on the far right corner with an arm over
+       the lane. (dx, dz) is the way that lane's cars drive; the state is C.light. */
+    if (i > 0 && j > 0 && i < N && j < N) for (let k = 0; k < 4; k++) {
+      const dx = [1, 0, -1, 0][k], dz = [0, 1, 0, -1][k], x = ox + RD / 2 + dx * 7.3 - dz * 5.6, z = oz + RD / 2 + dz * 7.3 + dx * 5.6;
+      ch.props.push({ type: 'signal', x: x, z: z, dx: dx, dz: dz }); ch.circles.push({ x: x, z: z, r: 0.15, post: true });
+    }
     if (!hasLot) return ch;
     const lx = ox + RD, lz = oz + RD, L = CH - RD;            // the lot: 80 x 80 m
     if (id === 'park') {
@@ -51,7 +60,7 @@
         if (pts.every((p) => SW.dist2(p.x, p.z, x, z) > 81) && Math.abs(x - (lx + L / 2)) > 4 && Math.abs(z - (lz + L / 2)) > 4) pts.push({ x: x, z: z });
       }
       pts.forEach((p) => { ch.props.push({ type: 'tree', x: p.x, z: p.z, yaw: r() * 6.28, s: 0.8 + r() * 0.6 }); ch.circles.push({ x: p.x, z: p.z, r: 0.45 }); });
-      for (let k = 0; k < 4; k++) ch.props.push({ type: 'bench', x: lx + L / 2 + (k < 2 ? -3 : 3), z: lz + 14 + (k % 2) * 52, yaw: k < 2 ? Math.PI / 2 : -Math.PI / 2 });
+      for (let k = 0; k < 4; k++) bench(lx + L / 2 + (k < 2 ? -3 : 3), lz + 14 + (k % 2) * 52, k < 2 ? Math.PI / 2 : -Math.PI / 2);
       return ch;
     }
     // split the lot into parcels with 4 m alleys between them
@@ -74,7 +83,7 @@
       }
       if (kind === 'plaza') {
         ch.props.push({ type: 'tree', x: px + pw / 2, z: pz + pd / 2, yaw: r() * 6.28, s: 1 }); ch.circles.push({ x: px + pw / 2, z: pz + pd / 2, r: 0.45 });
-        ch.props.push({ type: 'bench', x: px + pw / 2 + 3, z: pz + pd / 2, yaw: -Math.PI / 2 });
+        bench(px + pw / 2 + 3, pz + pd / 2, -Math.PI / 2);
         continue;
       }
       const in0 = 1 + r() * 2.5, in1 = 1 + r() * 2.5, in2 = 1 + r() * 2.5, in3 = 1 + r() * 2.5;
@@ -102,12 +111,13 @@
     return lz < w || lz > RD - w ? 'walk' : 'road';
   };
 
-  // ---- collision. Solids are the building boxes and a few circles (tree trunks). The world edge is a wall.
+  // ---- collision. Solids are the building boxes and small circles (tree trunks, posts, benches). The world edge is a wall.
   const hit = { nx: 0, nz: 0, depth: 0 };
   /* Push the circle at p (an object with x and z, changed in place) of radius r out of every solid and back inside
      the world. Returns null when nothing was touched, else a shared { nx, nz, depth } for the deepest contact
-     (the normal points from the solid to the circle). Copy it if you need it after the next call. */
-  C.resolveCircle = (p, r) => {
+     (the normal points from the solid to the circle). Copy it if you need it after the next call. noPosts: ignore
+     lamp posts and traffic lights (the crowd on the sidewalks, who would only get in each other's way round them). */
+  C.resolveCircle = (p, r, noPosts) => {
     let any = false; hit.depth = 0;
     const i0 = Math.floor((p.x - r) / CH), i1 = Math.floor((p.x + r) / CH), j0 = Math.floor((p.z - r) / CH), j1 = Math.floor((p.z + r) / CH);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
@@ -126,7 +136,8 @@
         p.x += nx * dep; p.z += nz * dep; any = true; if (dep > hit.depth) { hit.depth = dep; hit.nx = nx; hit.nz = nz; }
       }
       for (let k = 0; k < ch.circles.length; k++) {
-        const c = ch.circles[k], dx = p.x - c.x, dz = p.z - c.z, rr = r + c.r, d2 = dx * dx + dz * dz;
+        const c = ch.circles[k]; if (noPosts && c.post) continue;
+        const dx = p.x - c.x, dz = p.z - c.z, rr = r + c.r, d2 = dx * dx + dz * dz;
         if (d2 >= rr * rr || d2 < 1e-8) continue;
         const d = Math.sqrt(d2), dep = rr - d; p.x += dx / d * dep; p.z += dz / d * dep; any = true;
         if (dep > hit.depth) { hit.depth = dep; hit.nx = dx / d; hit.nz = dz / d; }

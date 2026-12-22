@@ -352,6 +352,16 @@
     },
     thud(d, t, p, a) { return Math.max(tone(d, t, 'sine', 90 * p, 46, 0.14, 0.6 * a, 0.004, 0, 0.07), noiseHit(d, t, 'lowpass', 600 * p, 250, 0.1, 0.7, 0.3 * a, 0.003, 0.05)); },
     horn(d, t, p, a, o) {
+      if (o && o.seq) {                                  // a garage horn: o.seq = [[Hz, start s, length s], ...]
+        let end = t;
+        for (const n of o.seq) {
+          const s = t + n[1], q = s + n[2], lp2 = ctx.createBiquadFilter(), e2 = ctx.createGain(); lp2.type = 'lowpass'; lp2.frequency.value = 2200; lp2.connect(e2); e2.connect(d);
+          const a1 = osc('square', n[0] * p, lp2), a2 = osc('sawtooth', n[0] * 1.26 * p, lp2);
+          e2.gain.setValueAtTime(0, s); e2.gain.linearRampToValueAtTime(0.11 * a, s + 0.012); e2.gain.setValueAtTime(0.11 * a, q); e2.gain.linearRampToValueAtTime(0, q + 0.05);
+          a1.start(s); a2.start(s); a1.stop(q + 0.08); a2.stop(q + 0.08); if (q > end) end = q;
+        }
+        return end + 0.06;
+      }
       const f = ((o && o.pitch) || 392) * p, dur = (o && o.dur) || 0.32, lp = ctx.createBiquadFilter(), e = ctx.createGain();
       lp.type = 'lowpass'; lp.frequency.value = 2200; lp.connect(e); e.connect(d);
       const o1 = osc('square', f, lp), o2 = osc('sawtooth', f * 1.26, lp);
@@ -417,7 +427,7 @@
       if (!ctx || !N || !SND[name]) return false;
       if (hidden) return false;
       const now = ctx.currentTime, o = opts || {}, ui = !!UI[name];
-      if (!ui && SW.state !== 'play' && SW.state !== 'caught' && SW.state !== 'down') return false;
+      if (!ui && !o.preview && SW.state !== 'play' && SW.state !== 'caught' && SW.state !== 'down') return false;      // preview: trying a horn in the garage
       if (lastPlay[name] !== undefined && now - lastPlay[name] < (name === 'step' ? 0.06 : 0.04) && name !== 'crash') return false;
       lastPlay[name] = now;
       let a = fin(o.vol) ? SW.clamp(o.vol, 0, 1.5) : 1, p = 1;
@@ -510,7 +520,7 @@
     SW.on('horn', (src) => {
       const p = posOf(src), mine = SW.player && SW.player.mode === 'car' && src === SW.player.vehicle;
       const ty = src && src.type && CARS[src.type];
-      play('horn', { x: mine || !p ? undefined : p.x, z: mine || !p ? undefined : p.z, pitch: ty ? ty.horn : 392, src: src || null, dur: 0.3 });
+      play('horn', { x: mine || !p ? undefined : p.x, z: mine || !p ? undefined : p.z, pitch: ty ? ty.horn : 392, src: src || null, dur: 0.3, seq: src && src.hornSeq });
     });
     SW.on('player:enter', (veh) => { const p = posOf(veh); play('door', { x: p && p.x, z: p && p.z, vol: 0.9 }); });
     SW.on('player:exit', (veh) => { const p = posOf(veh) || posOf(SW.player); play('door', { x: p && p.x, z: p && p.z, vol: 0.9, pitch: 0.95 }); });
