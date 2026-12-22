@@ -329,7 +329,7 @@
       },
       parking: function (g) {
         var lm = std(0xffffff, 0.6);
-        void lm; L.QUEUE.forEach(function (q) { g.add(mesh(box(1.6, 0.18, 0.3), concrete, q.x, 0.09, q.z + (q.z < 0 ? -2.1 : 2.1), false)); });
+        void lm; L.QUEUE.forEach(function (q) { if (q.z > 0) g.add(mesh(box(1.6, 0.18, 0.3), concrete, q.x, 0.09, q.z + 2.1, false)); });   // (the front row drives out forwards, to the bays)
       },
       staff: function (g) {
         var cl = walls(g, A.staff[0], A.staff[1], 8, 8, 3.4, std(0x8fe87a, 0.8), null, { side: 's', w: 1.6 });

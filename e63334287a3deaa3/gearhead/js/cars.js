@@ -86,11 +86,15 @@
     function routeTo(v, to, from) {
       var p = [], x = v.x, z = v.z;
       if (from === 'road') p = v.path.length && z < 44 ? [] : ENTRY.slice();   // (already round the corner)
-      else if (from === 'queue') p.push({ x: x, z: LANE });
-      else if (from === 'bay') p.push({ x: x, z: FROMBAY });
+      else if (from === 'queue') {
+        // the front row drives straight across to the bays (not from x 18.8: your own car stands there); the back row reverses out
+        if (to.kind === 'bay' && Math.abs(z + 8) < 1.5 && x < 16) { v.path = [{ x: x, z: TOBAY }, { x: to.x, z: TOBAY }, { x: to.x, z: to.z }]; v.face = to.face; return; }
+        p.push({ x: x, z: LANE, back: Math.abs(z) > 4 });
+      }
+      else if (from === 'bay') p.push({ x: x, z: FROMBAY, back: true });
       if (to.kind === 'queue') { if (from === 'road') p.push({ x: 28, z: -LANE }); p.push({ x: to.x, z: -LANE }, { x: to.x, z: to.z }); }
       else if (to.kind === 'bay') { if (from !== 'bay') { if (from === 'queue') p.push({ x: 28, z: LANE }); p.push({ x: 28, z: TOBAY }); } p.push({ x: to.x, z: TOBAY }, { x: to.x, z: to.z }); }
-      else if (to.kind === 'exit') { p.push({ x: 24, z: FROMBAY }, { x: 24, z: 51 }, { x: -280, z: 51 }); }
+      else if (to.kind === 'exit') { if (from === 'way') p.push(z > -14 ? { x: 24, z: Math.max(z, LANE) } : { x: x, z: FROMBAY }); if (z <= -14 || from !== 'way') p.push({ x: 24, z: FROMBAY }); p.push({ x: 24, z: 51 }, { x: -280, z: 51 }); }
       v.path = p; v.face = to.face;
     }
     function targetOf(c, qi) {
@@ -123,9 +127,9 @@
     function placeAt(v, t) { v.x = t.x; v.z = t.z; v.yaw = t.face || 0; v.path = []; v.where = t.kind; v.key = t.key || ''; v.dest = t; }
     // send a car to its next place: driving, or popping over when the lanes are full or it never got to the last one
     function go(v, t, rolling) {
-      var from = v.where, late = v.path.length > 0 && from === 'bay';
+      var from = v.path.length && v.where === 'bay' ? 'way' : v.where;   // (paid before it got there: it turns round where it is)
       v.where = t.kind; v.dest = t;
-      if (v.hop || late || rolling >= ROLL) { if (v.hop && !v.hop.out) v.hop.out = true; pop(v); return; }
+      if (v.hop || rolling >= ROLL) { if (v.hop && !v.hop.out) v.hop.out = true; pop(v); return; }
       v.path = v.path.length && from !== 'road' ? [] : v.path; routeTo(v, t, from);
     }
     LF.sync = function (dt, first) {
@@ -173,7 +177,7 @@
           var B = LF.block;
           if (B && d > 0.05) { var ax = v.x + dx / d * 3.2, az = v.z + dz / d * 3.2; if (Math.hypot(ax - B.x, az - B.z) < 2.6 && (v.blocked = (v.blocked || 0) + dt) < 3) { v.sp = 0; } else if (Math.hypot(ax - B.x, az - B.z) >= 2.6) v.blocked = 0; }
           var step = Math.min(d, v.sp * dt);
-          if (d > 0.05) { var ty = Math.atan2(dx, dz), dy = ty - v.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2; v.yaw += dy * Math.min(1, dt * 7); v.x += dx / d * step; v.z += dz / d * step; v.spin = step; v.steer = Math.max(-1, Math.min(1, dy)); }
+          if (d > 0.05) { var ty = Math.atan2(dx, dz) + (p.back ? Math.PI : 0), dy = ty - v.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2; v.yaw += dy * Math.min(1, dt * 7) * Math.min(1, v.sp / 3); v.x += dx / d * step; v.z += dz / d * step; v.spin = p.back ? -step : step; v.steer = Math.max(-1, Math.min(1, dy)); }
           if (d - step < 0.05) v.path.shift();
         } else {
           v.sp = 0; v.spin = 0; v.steer = 0;
