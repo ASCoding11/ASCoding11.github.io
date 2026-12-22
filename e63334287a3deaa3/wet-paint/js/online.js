@@ -163,7 +163,8 @@
   }
   // what somebody painted, once all of it is here
   function picture(w) {
-    var a, f; if (!w || !w.v || !(a = R.art[w.v]) || a.made || w.step < 2) return; for (var i = 0; i < a.of; i++) if (!a.got[i]) return; if (R.st.w[job.wanted.indexOf(w)].painter === N.uid && w.copy) return;
+    var a, f; if (!w || !w.v || !(a = R.art[w.v]) || a.made || w.step < 2) return; for (var i = 0; i < a.of; i++) if (!a.got[i]) return; if (R.st.w[job.wanted.indexOf(w)].painter === N.uid && w.copy && w.copy.like) return;
+    if (!WP.ART.loaded(w.id)) { if (!a.waits) { a.waits = true; WP.ART.when(w.id, function () { a.waits = false; if (R && R.art[w.v] === a && job.wanted.indexOf(w) >= 0) picture(w); }); } return; }       // just come in, and the picture it is a copy of is still on its way
     a.made = true; w.copy = WP.easel.unpack(w.id, a.got.join('')); f = w.fake; if (f) { f.free(); job.fakes.splice(job.fakes.indexOf(f), 1); w.fake = null; job.hang(w); if (f.done) { w.fake.done = true; w.fake.show(1); w.fake.roll.visible = false; w.fake.hung = f.hung; w.fake.holds = f.holds; w.fake.noticed = f.noticed; } }
   }
   N.on.moved = moved; function moved(id, p) {
