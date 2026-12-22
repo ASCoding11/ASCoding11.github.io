@@ -227,21 +227,7 @@
   }
   /* an open staff car (or, closed, Marcel's black saloon), its nose toward local +z */
   function car(b, x, z, ry, mat, closed) {
-    b.at(x, 0, z, ry);
-    b.box(mat, 1.66, 0.52, 4.3, 0, 0.8, -0.15, { ch: 0.14 }); b.box(mat, 1.04, 0.44, 1.35, 0, 0.95, 1.55, { ch: 0.12 });
-    b.box('steel_dark', 0.86, 0.5, 0.06, 0, 0.9, 2.24, { ch: 0.02 }); for (let i = 0; i < 8; i++) b.box('steel', 0.03, 0.44, 0.03, -0.36 + i * 0.103, 0.9, 2.28, { ch: 0, col: 0.6 });
-    b.box('steel_dark', 1.8, 0.1, 0.1, 0, 0.45, 2.32, { ch: 0.03 }); b.box('steel_dark', 1.8, 0.1, 0.1, 0, 0.45, -2.42, { ch: 0.03 });
-    for (const s of [-1, 1]) {
-      for (const wz of [1.45, -1.4]) { b.cyl('rubber', 0.38, 0.38, 0.22, s * 0.76, 0.38, wz, { rz: PI / 2, seg: 16 }); b.cyl('steel', 0.2, 0.2, 0.24, s * 0.76, 0.38, wz, { rz: PI / 2, seg: 10, col: 0.5 });
-        b.box(mat, 0.32, 0.07, 1.05, s * 0.76, 0.84, wz, { ch: 0.03 }); }
-      b.box(mat, 0.26, 0.05, 1.6, s * 0.9, 0.5, 0.02, { ch: 0.02, col: 0.8 });
-      b.cyl('steel_dark', 0.12, 0.12, 0.16, s * 0.48, 1.15, 2.08, { rx: PI / 2, seg: 10 }); b.cyl('glass', 0.09, 0.09, 0.02, s * 0.48, 1.15, 2.17, { rx: PI / 2, seg: 10 }); }
-    b.box('glass', 1.42, 0.42, 0.03, 0, 1.3, 0.72, { ch: 0, rx: -0.18 }); b.box('steel_dark', 1.5, 0.04, 0.05, 0, 1.52, 0.68, { ch: 0.01, rx: -0.18 });
-    if (closed) { b.box(mat, 1.58, 0.62, 2.4, 0, 1.36, -0.55, { ch: 0.16 }); for (const s of [-1, 1]) b.box('glass', 0.02, 0.4, 2.0, s * 0.8, 1.38, -0.5, { ch: 0 }); b.box('glass', 1.3, 0.36, 0.02, 0, 1.38, -1.76, { ch: 0, rx: 0.2 }); }
-    else { b.box('leather_dark', 1.36, 0.22, 0.6, 0, 1.04, 0.15, { ch: 0.06 }); b.box('leather_dark', 1.36, 0.22, 0.6, 0, 1.04, -1.0, { ch: 0.06 });
-      b.box('leather_dark', 1.36, 0.45, 0.14, 0, 1.3, -0.18, { ch: 0.05 }); b.box('leather_dark', 1.36, 0.45, 0.14, 0, 1.3, -1.32, { ch: 0.05 });
-      b.box('canvas_dark', 1.56, 0.3, 0.55, 0, 1.18, -2.05, { ch: 0.12 }); b.cyl('steel_dark', 0.012, 0.012, 0.9, 0.55, 1.5, 1.0, { seg: 4, rx: 0.2 }); }
-    b.cyl('rubber', 0.37, 0.37, 0.2, 0, 0.78, -2.52, { rx: PI / 2, seg: 16 });
+    b.at(x, 0, z, ry); PR.staffCar(b, mat, closed);      // vehicles.js
     /* colliders fitted to it (until December 2026 one 1.5 m box over the whole car): the running gear and running boards,
        the body (stand on it), the bonnet and grille, the windscreen; closed, the saloon's roof; open, the seat backs, the
        folded hood and the spare wheel. A round over the body and past the windscreen goes on through */
