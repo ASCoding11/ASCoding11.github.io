@@ -53,6 +53,7 @@
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
+  HW.lite = S().set.q === 'low';   // Low graphics gets plainer shapes (made once, as the page opens)
   var W = HW.makeWorld(renderer, core);
   function applyQuality() {
     var q = S().set.q;
