@@ -5,7 +5,8 @@ later, already named and priced, but **not on sale yet**. Nobody can buy, gift, 
 them.
 
 - **No game or shop page loads these files**, except the games that already draw theirs (Agent 00X with `../lockerkit.js`,
-  Wet Paint with its own `js/locker.js`, WWII: Frontline and Ironwing with their own `js/locker.js`, Warzone with Frontline's), where only the captains see them. `shop/tools/server-data.js` reads them (in name order, after
+  Wet Paint with its own `js/locker.js`, WWII: Frontline and Ironwing with their own `js/locker.js`, Warzone with Frontline's, the three tycoon games
+  with `tycoon-looks.js`), where only the captains see them. `shop/tools/server-data.js` reads them (in name order, after
   `cosmetics.js` and `wallet.js`), and writes every item into `functions/_catalog.js` with its price and a 1 at the end
   that means "not on sale yet". The wallet refuses those items with reason `soon` (buy and gift), `owned.js` never counts
   them, and no pack may hold one. The only page that reads them is the admin page's Pricing tab, in a sandbox, to show
@@ -61,5 +62,8 @@ like, in which currency), then is one call:
 2. Add `live: true` to its file, load the file on the game's page and the shop page straight after `cosmetics.js`,
    and run `server-data.js`: the items lose their "not on sale yet" mark and sell at the price-book price.
 3. From then on, never rename, reorder or remove one of its items: players own them by id.
+
+The tycoon games are past step 1: their files list exactly what the game draws (`js/looks.js`), and the game fetches its
+file itself. For them step 2 is only `live: true` and `server-data.js`; `shop/tests/looks.test.mjs` checks it.
 
 Prices for everything (on sale or not) are explained in `shop/PRICING.md`.

@@ -9,7 +9,7 @@
  * so one hand is enough. It never leaves the building: it comes closer when a wall, a ceiling or tall furniture is in
  * the way (boom() below), and the player fades out when it is right behind them.
  * WALKING is relative to the camera: up is away from it. THE PLAYER is a circle on the plan's grid (WP.MAP.move),
- * drawn as whoever was picked on cast.html ('wetpaint:who', read here, never written; Juniper until someone is), or, on the
+ * drawn as whoever was picked on cast.html ('wetpaint:who', read here, never written; Milo until someone is), or, on the
  * guards' side, as Officer Vale in the outfit picked there: become() changes one for the other.
  * Where furniture hides them, their outline shows through it. This file stores nothing (js/heist.js keeps the best time, js/sound.js the mute button).
  *
@@ -56,16 +56,15 @@
   // ------------------------------------------------------------------ the player: whoever was chosen on cast.html
   var who = null, shape, me, ghost, wears = null;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
-  if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'juniper';
+  if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'milo';
   var RADIUS, HEAD, side = 'thief', WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
   function become(as) {
-    var w = as === 'guard' ? WP.guardWear() : null; if (me && as === side && w === wears) return; side = as; wears = w; var def = w ? WP.castMember('vale', w) : WP.castMember(who); if (me) { scene.remove(me.root); me.mesh.material.dispose(); if (me.ink) me.ink.material.dispose(); ghost.material.dispose(); }
+    var w = as === 'guard' ? WP.guardWear() : null; if (me && as === side && w === wears) return; side = as; wears = w; var def = w ? WP.castMember('vale', w) : WP.castMember(who); if (me) { scene.remove(me.root); me.mesh.material.dispose(); ghost.material.dispose(); }
     shape = { belly: def.build.round.belly }; RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42); me = Fig.create(def, { seed: 0.31, anim: 'idle' }).own(); HEAD = me.height + 0.14;
     // drawn after the building, so that the outline pass below can tell what the building hides
     me.mesh.material.transparent = true; me.mesh.renderOrder = 3;
-    if (me.ink) { me.ink.material.transparent = true; me.ink.renderOrder = 3; }
     ghost = new T.SkinnedMesh(me.mesh.geometry, new T.MeshBasicMaterial({ color: lin(PAL.ink), transparent: true, opacity: 0.3, depthFunc: T.GreaterDepth, depthWrite: false,
       stencilWrite: true, stencilRef: 1, stencilFunc: T.NotEqualStencilFunc, stencilZPass: T.ReplaceStencilOp }));
     ghost.bindMode = T.DetachedBindMode; ghost.bind(me.skeleton, me.mesh.bindMatrix); ghost.renderOrder = 2; ghost.frustumCulled = false; me.root.add(ghost);
@@ -80,14 +79,14 @@
   var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob, wear: WP.guardWear() }), peopleReady = false;
 
   // ------------------------------------------------------------------ input
-  var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false, act: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
+  var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false, act: false, tap: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
   var CODES = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'run', ShiftRight: 'run', KeyQ: 'ql', KeyE: 'qr', KeyF: 'act', Space: 'act' }, job = null;
   window.addEventListener('keydown', function (e) {
     if ((job && job.card) || WP.easel.on) return;
     if (e.code === 'KeyM' && !e.repeat) { showMap(!mapOpen); return; }
     if (e.code === 'Escape' && mapOpen) { showMap(false); return; }
     var c = CODES[e.code]; if (!c || mapOpen || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.code.indexOf('Arrow') === 0 || e.code === 'Space') e.preventDefault(); if (c === 'act' && e.repeat) return; keys[c] = true;
+    if (e.code.indexOf('Arrow') === 0 || e.code === 'Space') e.preventDefault(); if (c === 'act' && e.repeat) return; keys[c] = true; if (c === 'act') keys.tap = true;
   });
   window.addEventListener('keyup', function (e) { var c = CODES[e.code]; if (c) keys[c] = false; });
   function letGo() { for (var c in keys) keys[c] = false; stick.on = false; stick.x = stick.z = 0; eye.id = null; rest(); }
@@ -168,7 +167,7 @@
 
   // ------------------------------------------------------------------ what the screen says
   var here = null, shownWork = null, shownOurs = false, hinted = false;
-  function roomTag(R) { return !R ? '' : R.no ? L.t('Room {n}', { n: R.no }) : R.out ? L.t('Outside') : L.t('Staff only'); }
+  function roomTag(R) { return !R ? '' : R.no ? String(R.no) : R.out ? L.t('Outside') : L.t('Staff only'); }
   function setRoom(R, force) {
     if (R === here && !force) return; here = R;
     $('plateNo').textContent = roomTag(R); $('roomName').textContent = R ? L.t(R.name) : '';
@@ -178,7 +177,7 @@
   function setWork(p, force) {
     var ours = !!(p && job && job.faked(p)); if (p === shownWork && ours === shownOurs && !force) return; shownWork = p; shownOurs = ours;
     var box = $('label'); if (!p) { box.classList.remove('on'); return; }
-    var d = ART.WORKS[p.id]; $('lblTitle').textContent = L.get() === 'es' && d.es ? d.es : d.title; $('lblBy').textContent = ours ? L.t('Yours. Still wet.') : d.by + ', ' + (d.yr ? d.yr : L.t('date unknown')); box.classList.add('on');
+    $('lblTitle').textContent = ART.title(p.id); $('lblBy').textContent = ours ? L.t('Yours. Still wet.') : ART.by(p.id); box.classList.add('on');
   }
   // the work the player is standing at: in front of it, close enough to read its label, and looking roughly its way
   function nearWork() {
@@ -235,7 +234,7 @@
       var tag = R.no ? String(R.no) : R.staff ? String.fromCharCode(64 + staffLetter(R)) : '', on = R === here; if (!tag) return;
       g.fillStyle = on ? PAL.brass : R.staff ? PAL.paper : PAL.ink; g.beginPath(); g.arc(m(R.cx), mz(R.cz), rad, 0, 7); g.fill();
       if (R.staff || on) { g.strokeStyle = PAL.ink; g.lineWidth = 1.5 * dpr; g.stroke(); }
-      g.fillStyle = R.staff && !on ? PAL.ink : PAL.paper; g.font = '700 ' + Math.round(rad * 1.05) + 'px "DM Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tag, m(R.cx), mz(R.cz) + rad * 0.06);
+      g.fillStyle = R.staff && !on ? PAL.ink : PAL.paper; g.font = '700 ' + Math.round(rad * 1.05) + 'px Nunito, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tag, m(R.cx), mz(R.cz) + rad * 0.06);
     });
     if (job) job.marks(g, m, mz, 6 * dpr);
     marker(g, m(pos.x), mz(pos.z), 6 * dpr);                          // you are here
@@ -256,9 +255,19 @@
   $('mapClose').addEventListener('click', function () { showMap(false); });
   document.addEventListener('backroom:lang', function () { setRoom(here, true); setWork(shownWork, true); ART.repaint(); if (mapOpen) drawMap(); });
   // signs are lettered on canvases, which do not wait for the web fonts: letter them again once both have arrived
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('20px "DM Serif Display"'), document.fonts.load('700 20px "DM Sans"'), document.fonts.load('20px "DM Sans"')]).then(function () { ART.repaint(); }, function () {});
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "Baloo 2"'), document.fonts.load('600 20px Nunito'), document.fonts.load('800 20px Nunito')]).then(function () { ART.repaint(); }, function () {});
 
   // ------------------------------------------------------------------ one step of the world
+  // footsteps: yours, and those of any guard near enough to hear, from the side they are on
+  var tread = { x: 0, z: 0, d: 0 };
+  function feet(dt) {
+    if (dt <= 0) return; var d = Math.sqrt((pos.x - tread.x) * (pos.x - tread.x) + (pos.z - tread.z) * (pos.z - tread.z)), R = MAP.at(pos.x, pos.z), run = d / dt > 2.2; tread.x = pos.x; tread.z = pos.z;
+    if (d < 0.5) { tread.d += d; if (tread.d > (run ? 1 : 0.62)) { tread.d = 0; WP.sound.step(R && R.floor, run ? 0.8 : 0.36); } }
+    crowd.people.forEach(function (p) {
+      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2 ? 1 : 0.64)) return;
+      p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
+    });
+  }
   function step(dt) {
     var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card), m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q;
     clock += dt; if (keys.ql || keys.qr) look((keys.qr ? 1 : 0) - (keys.ql ? 1 : 0), 0, 2.1 * dt);
@@ -283,7 +292,7 @@
     blob.position.set(pos.x, 0.042, pos.z);
     var by = crowd.step(dt, pos, RADIUS); if ((by.x || by.z) && !pen) MAP.move(pos, by.x, by.z, RADIUS);                  // people give way a little, and so do you
     var kc = 1 - Math.exp(-dt * 16); cam.x += (pos.x - cam.x) * kc; cam.z += (pos.z - cam.z) * kc;
-    setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(nearWork()); drawMini(false);
+    feet(dt); setRoom(MAP.at(pos.x, pos.z)); if (job) job.step(dt); setWork(nearWork()); drawMini(false);
   }
 
   var last = performance.now(), raf = 0, frames = 0;
@@ -312,6 +321,7 @@
     stop: function () { letGo(); if (held && document.exitPointerLock) document.exitPointerLock(); }, go: function () { letGo(); if (!document.body.classList.contains('touch')) hold(); } });
   job.list();
 
+  WP.sound.music(true);
   WP.museum = { pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
     look: function (v) { free = v || null; aim(); renderer.render(scene, camera); }, render: function () { aim(); renderer.render(scene, camera); },
     facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, crowd: crowd, get me() { return me; }, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,

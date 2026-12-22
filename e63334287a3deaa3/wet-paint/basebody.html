@@ -34,7 +34,7 @@ window.WP_PREVIEW = true;
 <meta name="theme-color" content="#ece3d2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="wp.css">
 </head>
 <body class="base">
@@ -47,7 +47,7 @@ window.WP_PREVIEW = true;
 <section id="card">
   <p class="kind"><i></i><b>Step one: the shape</b><span id="cH" data-noi18n></span></p>
   <h1>Base body</h1>
-  <p class="bio">A big round body with a smaller round head on top, smoothed into one. No neck, short arms and shorter legs. Every character will be this body with its own face, hair and clothes. Move the sliders until the shape is right.</p>
+  <p class="bio">One soft shape, widest at the hips and a little squared off, with the head growing out of it. Every character is this body with its own face, hair and clothes. Move the sliders to try another shape.</p>
   <div id="sliders"></div>
   <div class="chips" id="views" role="group" aria-label="View"></div>
   <div class="chips" id="anims" role="group" aria-label="Animation"></div>
@@ -74,9 +74,9 @@ window.WP_PREVIEW = true;
 
   L.add({
     'The base body': 'El cuerpo base', 'Back to the museum': 'Volver al museo', 'The tall museum models are saved here': 'Los modelos altos de museo están guardados aquí', 'Step one: the shape': 'Paso uno: la forma', 'Base body': 'Cuerpo base',
-    'A big round body with a smaller round head on top, smoothed into one. No neck, short arms and shorter legs. Every character will be this body with its own face, hair and clothes. Move the sliders until the shape is right.':
-      'Un cuerpo grande y redondo con una cabeza redonda más pequeña encima, unidos en una sola forma. Sin cuello, con brazos cortos y piernas aún más cortas. Cada personaje será este cuerpo con su propia cara, pelo y ropa. Mueve los controles hasta que la forma quede bien.',
-    'Height': 'Altura', 'Body width': 'Ancho del cuerpo', 'Head width': 'Ancho de la cabeza', 'Head sunk in': 'Cabeza hundida', 'Smoothing': 'Suavizado', 'Depth': 'Fondo', 'Legs': 'Piernas', 'Arms': 'Brazos', 'Limb width': 'Grosor',
+    'One soft shape, widest at the hips and a little squared off, with the head growing out of it. Every character is this body with its own face, hair and clothes. Move the sliders to try another shape.':
+      'Una sola forma suave, más ancha en las caderas y un poco cuadrada, de la que sale la cabeza. Cada personaje es este cuerpo con su propia cara, pelo y ropa. Mueve los controles para probar otra forma.',
+    'Height': 'Altura', 'Hip width': 'Ancho de la cadera', 'Shoulder width': 'Ancho de los hombros', 'Head width': 'Ancho de la cabeza', 'Neck': 'Cuello', 'Squareness': 'Forma cuadrada', 'Depth': 'Fondo', 'Legs': 'Piernas', 'Arms': 'Brazos', 'Limb width': 'Grosor',
     'Front': 'Frente', 'Three-quarter': 'Tres cuartos', 'Side': 'Lado', 'Back': 'Espalda', 'View': 'Vista', 'Animation': 'Animación',
     'Idle': 'Quieto', 'Walk': 'Caminar', 'Run': 'Correr', 'Sneak': 'Sigilo', 'Reach': 'Alcanzar', 'Caught': 'Atrapado', 'Cheer': 'Festejo',
     'Reset shape': 'Restablecer forma', 'Copy numbers': 'Copiar números', 'Copied. Paste them wherever you like.': 'Copiados. Pégalos donde quieras.'
@@ -94,10 +94,10 @@ window.WP_PREVIEW = true;
   } catch (e) {}
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({ v: BASE.VERSION }, shape))); } catch (e) {} }
 
-  var LABEL = { height: 'Height', belly: 'Body width', head: 'Head width', sink: 'Head sunk in', blend: 'Smoothing', depth: 'Depth', leg: 'Legs', arm: 'Arms', limb: 'Limb width' };
+  var LABEL = { height: 'Height', belly: 'Hip width', chest: 'Shoulder width', head: 'Head width', neck: 'Neck', square: 'Squareness', depth: 'Depth', leg: 'Legs', arm: 'Arms', limb: 'Limb width' };
   function shows(k, v) {                    // the number beside a slider, in units a person would use
     if (k === 'height' || k === 'leg' || k === 'arm') return Math.round(v * 100) + ' cm';
-    if (k === 'belly' || k === 'head') return Math.round(v * 200) + ' cm';
+    if (k === 'belly' || k === 'chest' || k === 'head') return Math.round(v * 200) + ' cm';
     return Math.round(v * 100) + '%';
   }
   var inputs = {}, outs = {}, dirty = true;

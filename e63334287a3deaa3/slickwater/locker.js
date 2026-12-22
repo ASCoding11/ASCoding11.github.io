@@ -10,8 +10,8 @@
  * numbers 1 to 99 and its saves are untouched, and nothing sold here may look or sound like one of its cash items.
  *
  * LOOKS ONLY. Nothing in the game reads any of this:
- *   - an outfit or hat swaps the geometry of the figure's nine meshes (player.js builds them; this file only needs the
- *     joints, SW.player.rig). Same joints, same materials, same number of draw calls. The player's circle, speed and
+ *   - an outfit or hat swaps the geometry of the figure's one mesh (js/people.js makes it; this file only needs
+ *     SW.player.rig.mesh). Same joints, same material, one draw call. The player's circle, speed and
  *     camera are untouched.
  *   - paint and livery are one material on the body mesh of the player's own car. veh.colour, the vehicle and its handling
  *     are untouched, and heat.js and peds.js never look at a colour: people and patrols recognise the same car. No paint or
@@ -35,216 +35,157 @@
   if (!SW || !window.BackRoomLockerKit) return;
   const Lk = SW.Locker = { kit: null };
 
-  // =====================================================================================================
-  // a small builder for flat-faced shapes. A colour is '#hex' or ['#hex', 'surface'] (render.js, SW.R.SURF)
-  // =====================================================================================================
-  const lin = {};
-  const colOf = (h) => lin[h] || (lin[h] = SW.lin(h));
-  function Geo() { this.p = []; this.c = []; this.s = []; this.m = null; }
-  Geo.prototype.tri = function (a, b, c, col) {
-    const surf = typeof col === 'string' ? 0 : SW.R.SURF[col[1]] || 0, k = colOf(typeof col === 'string' ? col : col[0]), e = this.m && this.m.elements;
-    [a, b, c].forEach((q) => {
-      let x = q[0], y = q[1], z = q[2];
-      if (e) { const X = x, Y = y, Z = z; x = e[0] * X + e[4] * Y + e[8] * Z + e[12]; y = e[1] * X + e[5] * Y + e[9] * Z + e[13]; z = e[2] * X + e[6] * Y + e[10] * Z + e[14]; }
-      this.p.push(x, y, z); this.c.push(k.r, k.g, k.b); this.s.push(surf);
-    });
-  };
-  // everything fn adds is turned (radians, Y then X then Z) and moved
-  Geo.prototype.at = function (x, y, z, rx, ry, rz, fn) {
-    const was = this.m, m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx || 0, ry || 0, rz || 0, 'YXZ')).setPosition(x, y, z);
-    this.m = was ? was.clone().multiply(m) : m; fn(this); this.m = was; return this;
-  };
-  // two rings of [x, z] points joined up, and closed at both ends unless open
-  Geo.prototype.rings = function (a, y0, b, y1, col, open) {
-    const n = a.length, P = (r, y) => [r[0], y, r[1]];
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n; this.tri(P(a[i], y0), P(b[j], y1), P(a[j], y0), col); this.tri(P(a[i], y0), P(b[i], y1), P(b[j], y1), col); }
-    if (!open) for (let i = 1; i < n - 1; i++) { this.tri(P(b[0], y1), P(b[i + 1], y1), P(b[i], y1), col); this.tri(P(a[0], y0), P(a[i], y0), P(a[i + 1], y0), col); }
-    return this;
-  };
-  // player.js's own shape: a box with its upright edges cut by ch; the top may be another size (tw, td) and off centre (ox, oz)
-  Geo.prototype.box = function (cx, y0, cz, w, d, y1, ch, col, tw, td, ox, oz) {
-    tw = tw === undefined ? w : tw; td = td === undefined ? d : td; ox = ox || 0; oz = oz || 0;
-    const ring = (W, D, C, x, z) => [[-W / 2 + C, -D / 2], [W / 2 - C, -D / 2], [W / 2, -D / 2 + C], [W / 2, D / 2 - C], [W / 2 - C, D / 2], [-W / 2 + C, D / 2], [-W / 2, D / 2 - C], [-W / 2, -D / 2 + C]].map((q) => [q[0] + x, q[1] + z]);
-    return this.rings(ring(w, d, ch, cx, cz), y0, ring(tw, td, ch * Math.min(tw / w, td / d), cx + ox, cz + oz), y1, col);
-  };
-  // a round (n-sided) solid from [radius, y] pairs, bottom to top; sz stretches it along z
-  Geo.prototype.turn = function (cx, cz, prof, n, col, sz) {
-    const ring = (r) => { const o = []; r = Math.max(1e-4, r); for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2; o.push([cx + Math.cos(a) * r, cz + Math.sin(a) * r * (sz || 1)]); } return o; };
-    for (let k = 0; k < prof.length - 1; k++) this.rings(ring(prof[k][0]), prof[k][1], ring(prof[k + 1][0]), prof[k + 1][1], col, true);
-    const a = ring(prof[0][0]), ya = prof[0][1], b = ring(prof[prof.length - 1][0]), yb = prof[prof.length - 1][1];
-    for (let i = 1; i < n - 1; i++) { this.tri([a[0][0], ya, a[0][1]], [a[i][0], ya, a[i][1]], [a[i + 1][0], ya, a[i + 1][1]], col); this.tri([b[0][0], yb, b[0][1]], [b[i + 1][0], yb, b[i + 1][1]], [b[i][0], yb, b[i][1]], col); }
-    return this;
-  };
-  // a flat shape on a plane z, seen from +z (dir 1) or -z (dir -1). pts [x, y] round a convex outline
-  Geo.prototype.flat = function (pts, z, col, dir) {
-    let ar = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; ar += a[0] * b[1] - b[0] * a[1]; }
-    const P = (ar > 0) === (dir > 0) ? pts : pts.slice().reverse(), V = (q) => [q[0], q[1], z];
-    for (let i = 1; i < P.length - 1; i++) this.tri(V(P[0]), V(P[i]), V(P[i + 1]), col);
-    return this;
-  };
-  // the same, seen from both sides
-  Geo.prototype.card = function (pts, col, col2) { return this.flat(pts, 0.004, col, 1).flat(pts, -0.004, col2 || col, -1); };
-  Geo.prototype.build = function () {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
-    g.setAttribute('surf', new THREE.BufferAttribute(new Uint8Array(this.s), 1)); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
-  };
+  // The builder for solid pieces (box, turn, flat, card, at ...) is js/people.js's. A colour is '#hex' or ['#hex', 'surface'].
+  const Geo = SW.people.Geo;
 
   // =====================================================================================================
-  // the figure. The nine parts of player.js's buildFigure, by joint: torso (with the head), and an upper arm (sh),
-  // forearm (el), thigh (hp) and shin (kn) on each side. Same sizes; an outfit gives colours and extra pieces.
+  // the figure is js/people.js's: an outfit or a hat is a few lines of what is different. All in metres, standing:
+  // hem 0.86, waist 1.06, shoulders 1.4, neck 1.5, wrist 0.86, elbow 1.12, knee 0.5; arms at x 0.207, legs at x 0.093.
   // =====================================================================================================
-  const PLAIN = { top: '#ff7a59', legs: '#3b4046', skin: '#b9825c', shoe: '#1e2022', sole: '#f1ece0', shirt: '#f1ece0', hair: '#14202a' };
-  const PARTS = ['torso', 'shR', 'shL', 'elR', 'elL', 'hpR', 'hpL', 'knR', 'knL'];
-  // the jacket body's width, depth and corner at height y (0.04 .. 0.5), so bands sit on it
-  const girth = (y) => { const t = SW.sat((y - 0.04) / 0.46); return [0.36 + 0.1 * t, 0.22 + 0.02 * t, 0.06 * Math.min((0.36 + 0.1 * t) / 0.36, (0.22 + 0.02 * t) / 0.22)]; };
-  const band = (g, y0, y1, col, out) => { const o = (out === undefined ? 0.006 : out) * 2, a = girth(y0), b = girth(y1); return g.box(0, y0, 0, a[0] + o, a[1] + o, y1, a[2], col, b[0] + o, b[1] + o); };
-  // a band round an upper arm, a forearm, a thigh or a shin
-  const cuff = (g, w, d, y0, y1, col, out) => { const o = (out || 0.008) * 2; return g.box(0, y0, 0, w + o, d + o, y1, 0.035, col); };
-
-  function person(o, hat) {
-    const c = Object.assign({}, PLAIN, o || {}), out = {}, H = hat || {};
-    const t = out.torso = new Geo();
-    t.box(0, -0.08, 0, 0.34, 0.21, 0.06, 0.05, c.belt || c.legs).box(0, 0.04, 0, 0.36, 0.22, 0.5, 0.06, c.top, 0.46, 0.24).box(0, 0.5, 0.005, 0.44, 0.22, 0.56, 0.08, c.yoke || c.top, 0.34, 0.2);
-    t.box(0, 0.5, 0.06, 0.16, 0.1, 0.57, 0.03, c.collar || c.shirt).box(0, 0.55, 0, 0.1, 0.1, 0.62, 0.03, c.skin);
-    if (!H.whole) {
-      t.box(0, 0.6, 0.005, 0.2, 0.23, 0.84, 0.05, c.skin, 0.21, 0.23);
-      if (!H.top) t.box(0, 0.76, -0.01, 0.22, 0.25, 0.85, 0.06, c.hair);
-      t.box(0, 0.64, -0.12, 0.2, 0.04, 0.82, 0.02, c.hair);
-      if (!H.face) t.box(0.05, 0.72, 0.114, 0.035, 0.02, 0.745, 0.008, c.hair).box(-0.05, 0.72, 0.114, 0.035, 0.02, 0.745, 0.008, c.hair);
-      if (!H.nose) t.box(0, 0.68, 0.12, 0.035, 0.03, 0.72, 0.008, c.skin);
-    }
-    if (c.torso) c.torso(t); if (H.draw) H.draw(t);
-    for (let s = -1; s <= 1; s += 2) {
-      const k = s < 0 ? 'R' : 'L', a = out['sh' + k] = new Geo(), f = out['el' + k] = new Geo(), h = out['hp' + k] = new Geo(), n = out['kn' + k] = new Geo();
-      a.box(0, -0.29, 0, 0.12, 0.13, 0.02, 0.035, c.sleeve || c.top, 0.14, 0.15); if (c.upper) c.upper(a, s);
-      f.box(0, -0.22, 0, 0.1, 0.11, 0, 0.03, c.fore || c.top); if (c.cuff !== null) f.box(0, -0.235, 0, 0.11, 0.12, -0.2, 0.03, c.cuff || c.shirt);
-      f.box(0, -0.33, 0.005, 0.08, 0.09, -0.235, 0.025, c.glove || c.skin); if (c.lower) c.lower(f, s);
-      h.box(0, -0.45, 0, 0.14, 0.16, 0.04, 0.04, c.legs, 0.16, 0.18); if (c.thigh) c.thigh(h, s);
-      n.box(0, -0.37, 0, 0.12, 0.13, 0.02, 0.035, c.shin || c.legs, 0.14, 0.15).box(0, -0.45, 0.05, 0.12, 0.27, -0.37, 0.04, c.shoe).box(0, -0.45, 0.05, 0.125, 0.275, -0.435, 0.04, c.sole); if (c.calf) c.calf(n, s);
-    }
-    return out;
-  }
-  const lapels = (g, col, bottom) => { for (let s = -1; s <= 1; s += 2) g.at(s * 0.1, 0.5, 0.128, -0.02, 0, s * 0.2, () => g.box(0, bottom - 0.5, 0, 0.05, 0.014, 0.05, 0.004, col, 0.1, 0.014)); };
-  const bow = (g, col) => { for (let s = -1; s <= 1; s += 2) g.box(s * 0.038, 0.545, 0.135, 0.056, 0.028, 0.6, 0.006, col); g.box(0, 0.555, 0.142, 0.024, 0.03, 0.59, 0.005, col); };
-  // two coat tails behind the hips, hanging a little away from the legs
-  const tails = (g, col, lining, len, w) => { for (let s = -1; s <= 1; s += 2) g.at(s * 0.088, 0.06, -0.112, 0.3, 0, s * 0.05, () => { g.box(s * -0.02, -len, 0, w * 0.38, 0.014, 0, 0.004, col, w, 0.02, s * 0.02); g.box(s * -0.02, -len + 0.015, 0.012, w * 0.34, 0.008, -0.01, 0.003, lining, w * 0.9, 0.008, s * 0.02); }); };
+  const PLAIN = SW.PLAYER_LOOK || {}, SKIN = '#b9825c';
   const GOLD = ['#ffac24', 'metal'], GOLD2 = ['#cc7416', 'metal'], STEEL = ['#c4d0d8', 'metal'], BRASS = ['#dc8f38', 'metal'], CYAN = ['#1fdcff', 'lamp'], PINK = ['#ff2fa0', 'lamp'];
+  // a small thing standing on the front (1) or back (-1) of the clothes at x, y
+  const on = (S, bone, x, y, dir, fn) => { const z = S.z(x, y, dir); S.add(bone, (g) => g.at(x, y, z, 0, dir < 0 ? Math.PI : 0, 0, () => fn(g))); };
+  const knob = (S, x, y, col, r) => on(S, 'body', x, y, 1, (g) => g.box(0, -(r || 0.012), 0.002, 2 * (r || 0.012), 0.014, r || 0.012, 0.005, col));
+  const bow = (S, col) => on(S, 'chest', 0, 1.452, 1, (g) => { for (let s = -1; s <= 1; s += 2) g.at(s * 0.036, 0, 0.012, 0, 0, 0, () => g.box(0, -0.024, 0, 0.06, 0.026, 0.024, 0.006, col)); g.box(0, -0.015, 0.018, 0.024, 0.026, 0.015, 0.005, col); });
+  // an open dinner jacket: the shirt front, then a lapel down each side of it
+  const front = (S, shirt, lapel, y0) => { S.shape('top collar', 1, [[-0.1, 1.5], [0.1, 1.5], [0.012, y0], [-0.012, y0]], shirt); for (let s = -1; s <= 1; s += 2) S.shape('top collar', 1, [[s * 0.075, 1.5], [s * 0.135, 1.47], [s * 0.125, 1.37], [s * 0.012, y0 - 0.02], [s * 0.012, y0 + 0.02]], lapel); };
+  // two coat tails behind the hips
+  const tails = (S, col, lining, len, w) => S.add('skirt', (g) => { for (let s = -1; s <= 1; s += 2) g.at(s * 0.085, 0.99, S.z(0, 0.95, -1) + 0.012, 0.1, 0, s * 0.05, () => { const N = 4; for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N, W = (t) => w * (1 - 0.55 * t), X = (t) => -s * 0.028 * t, y0 = -len * b, y1 = -len * a; g.box(X(b), y0, 0, W(b), 0.018, y1, 0.004, col, W(a), 0.018, X(a) - X(b)); g.box(X(b), y0, 0.011, W(b) * 0.9, 0.006, y1, 0.002, lining, W(a) * 0.9, 0.006, X(a) - X(b)); } }); });
+  /* A skirt of cloth round the hips from y0 down to y1 (a raincoat, an apron): half widths w and depths d at the top and
+     bottom, from angle a0 to a1 (0 is the front, pi the back). rows: [how far down 0..1, colour]. Lined, so it is seen from inside too. */
+  const skirt = (S, y0, y1, w0, d0, w1, d1, rows, lining, a0, a1) => S.add('skirt', (g) => {
+    const N = a1 - a0 > 5 ? 16 : 8, at = (i, t, k) => { const a = a0 + (a1 - a0) * i / N; return [Math.sin(a) * ((w0 + (w1 - w0) * t) - k), y0 + (y1 - y0) * t, Math.cos(a) * ((d0 + (d1 - d0) * t) - k)]; };
+    let t0 = 0; rows.forEach((r) => { const n = Math.max(1, Math.round((r[0] - t0) / 0.2)); for (let j = 0; j < n; j++) { const a = t0 + (r[0] - t0) * j / n, b = t0 + (r[0] - t0) * (j + 1) / n; for (let i = 0; i < N; i++) { const A = at(i, a, 0), B = at(i + 1, a, 0), C = at(i + 1, b, 0), D = at(i, b, 0); g.tri(A, D, C, r[1]).tri(A, C, B, r[1]); const E = at(i, a, 0.008), F = at(i + 1, a, 0.008), G = at(i + 1, b, 0.008), H = at(i, b, 0.008); g.tri(E, G, H, lining).tri(E, F, G, lining); } } t0 = r[0]; });
+  });
 
   const OUTFIT = {
     // ---- priced
-    1: { top: '#f6f1e4', legs: '#234a6b', shoe: '#7a4a2a', fore: PLAIN.skin, cuff: null, collar: '#2f8f95', shin: PLAIN.skin,
-      torso(g) { for (let i = 0; i < 4; i++) band(g, 0.09 + i * 0.105, 0.135 + i * 0.105, '#2f8f95'); g.at(0, 0.47, -0.125, -0.12, 0, 0, () => g.box(0, -0.13, 0, 0.3, 0.016, 0.07, 0.01, '#2f8f95')); g.at(0, 0.47, -0.135, -0.12, 0, 0, () => g.box(0, -0.115, 0, 0.26, 0.008, -0.1, 0.003, '#f6f1e4')); },
-      upper(g) { cuff(g, 0.125, 0.135, -0.14, -0.09, '#2f8f95', 0.004); cuff(g, 0.12, 0.13, -0.29, -0.245, '#2f8f95', 0.008); }, calf(g) { cuff(g, 0.135, 0.145, -0.08, 0.02, '#2f5f88', 0.008); } },
-    2: { top: '#f4c430', legs: '#3b4046', shoe: '#2f8f95', cuff: '#c9991c', collar: '#f4c430', belt: '#f4c430',
-      torso(g) { g.at(0, 0.5, -0.13, 0.35, 0, 0, () => g.box(0, -0.12, -0.02, 0.26, 0.09, 0.1, 0.03, '#e0ad1e', 0.32, 0.13)); g.at(0, 0.565, -0.06, -0.3, 0, 0, () => g.box(0, -0.03, 0, 0.26, 0.2, 0.04, 0.05, '#c9991c', 0.3, 0.2));
-        g.box(0, 0.02, 0.118, 0.025, 0.012, 0.5, 0.003, '#c9991c'); for (let i = 0; i < 4; i++) g.box(0.035, 0.1 + i * 0.11, 0.126, 0.05, 0.016, 0.125 + i * 0.11, 0.004, '#2a2e33'); band(g, 0.2, 0.235, '#f6f1e4', 0.005); },
-      upper(g) { cuff(g, 0.12, 0.13, -0.2, -0.165, '#f6f1e4', 0.006); }, thigh(g, s) { g.box(s * 0.005, -0.36, 0, 0.205, 0.25, 0.03, 0.05, '#f4c430', 0.175, 0.2).box(s * 0.005, -0.33, 0, 0.213, 0.258, -0.295, 0.05, '#f6f1e4'); }, calf(g) { g.box(0, -0.38, 0, 0.15, 0.17, -0.12, 0.04, '#2f8f95').box(0, -0.15, 0, 0.158, 0.178, -0.115, 0.04, '#f6f1e4'); } },
-    3: { top: '#2f9fa5', yoke: '#f6f1e4', legs: '#2a2e33', shin: PLAIN.skin, shoe: '#f6f1e4', sole: '#ff7a59', cuff: '#2a2e33', glove: '#2a2e33', collar: '#2a2e33',
-      torso(g) { band(g, 0.43, 0.5, '#f6f1e4', 0.003);
-        g.box(0, 0.06, -0.2, 0.36, 0.15, 0.44, 0.03, '#ff7a59', 0.38, 0.16).box(0, 0.36, -0.205, 0.395, 0.185, 0.475, 0.03, '#d8563f').box(0, 0.23, -0.283, 0.3, 0.012, 0.275, 0.003, ['#f6f1e4', 'lamp']).box(-0.1, 0.31, -0.3, 0.03, 0.02, 0.38, 0.004, STEEL).box(0.1, 0.31, -0.3, 0.03, 0.02, 0.38, 0.004, STEEL);
-        for (let s = -1; s <= 1; s += 2) g.box(s * 0.135, 0.06, 0.12, 0.045, 0.02, 0.52, 0.005, '#d8563f').box(s * 0.135, 0.5, 0, 0.045, 0.27, 0.57, 0.005, '#d8563f'); },
-      upper(g) { cuff(g, 0.12, 0.13, -0.16, -0.12, '#f6f1e4', 0.006); }, calf(g) { cuff(g, 0.13, 0.14, -0.03, 0.02, '#2a2e33', 0.006); cuff(g, 0.12, 0.13, -0.37, -0.27, '#f6f1e4', 0.006); } },
-    4: { top: '#8a2f7a', legs: '#2a2338', shoe: ['#1c1626', 'metal'], sole: '#1c1626', collar: '#f6f1e4', belt: '#1c1626',
-      torso(g) { g.flat([[-0.075, 0.5], [0.075, 0.5], [0.03, 0.14], [-0.03, 0.14]], 0.127, '#f6f1e4', 1); lapels(g, '#1c1626', 0.17); bow(g, '#1c1626'); tails(g, '#8a2f7a', '#1c1626', 0.36, 0.17);
-        for (let i = 0; i < 2; i++) g.box(0, 0.07 + i * 0.05, 0.12, 0.022, 0.016, 0.092 + i * 0.05, 0.005, GOLD); g.box(0.15, 0.37, 0.125, 0.055, 0.014, 0.41, 0.004, '#ff7a59'); g.box(0, 0.14, -0.119, 0.13, 0.012, 0.165, 0.004, '#5f1f55'); for (let s = -1; s <= 1; s += 2) g.box(s * 0.05, 0.138, -0.124, 0.026, 0.012, 0.167, 0.004, GOLD); g.box(0, 0.52, -0.09, 0.2, 0.06, 0.585, 0.02, '#1c1626'); },
-      upper(g) { g.box(0, -0.02, 0, 0.15, 0.16, 0.035, 0.04, '#a03c8e'); }, lower(g, s) { g.box(s * 0.054, -0.19, -0.02, 0.012, 0.02, -0.17, 0.003, GOLD); }, thigh(g, s) { g.box(s * 0.077, -0.45, 0, 0.012, 0.035, 0.02, 0.003, '#8a2f7a'); }, calf(g, s) { g.box(s * 0.068, -0.37, 0, 0.012, 0.035, 0.02, 0.003, '#8a2f7a'); } },
-    5: { top: '#4a35a0', yoke: '#5b43bd', legs: '#2f2566', shoe: '#5b43bd', sole: CYAN, cuff: CYAN, collar: PINK, glove: '#2f2566',
-      torso(g) { band(g, 0.045, 0.07, CYAN, 0.006); for (let s = -1; s <= 1; s += 2) g.box(s * 0.14, 0.5, 0, 0.02, 0.235, 0.572, 0.004, PINK);
-        g.box(0, 0.07, 0.115, 0.016, 0.02, 0.5, 0.003, PINK);
-        for (let i = 0; i < 3; i++) for (let s = -1; s <= 1; s += 2) { const y = 0.36 - i * 0.095, w = 0.15 - i * 0.02; g.flat([[0, y - 0.075], [s * w, y + 0.03], [s * w, y + 0.075], [0, y - 0.03]], -0.128, i === 1 ? PINK : CYAN, -1); } },
-      upper(g, s) { g.box(s * 0.066, -0.29, 0, 0.012, 0.022, 0.02, 0.003, CYAN); }, lower(g, s) { g.box(s * 0.052, -0.2, 0, 0.012, 0.022, 0, 0.003, CYAN); }, thigh(g, s) { g.box(s * 0.077, -0.45, 0, 0.012, 0.022, 0.02, 0.003, PINK); }, calf(g, s) { g.box(s * 0.067, -0.37, 0, 0.012, 0.022, 0.02, 0.003, PINK); } },
-    6: { top: GOLD, yoke: GOLD, legs: '#f6f1e4', shoe: GOLD2, sole: '#7a1230', collar: '#f6f1e4', belt: '#7a1230', cuff: '#f6f1e4', glove: '#f6f1e4',
-      torso(g) { g.flat([[-0.085, 0.5], [0.085, 0.5], [0.035, 0.12], [-0.035, 0.12]], 0.127, '#f6f1e4', 1); lapels(g, '#7a1230', 0.14); bow(g, '#7a1230'); band(g, 0.045, 0.1, '#7a1230', 0.008);
-        for (let i = 0; i < 3; i++) g.box(0, 0.16 + i * 0.09, 0.132, 0.02, 0.014, 0.18 + i * 0.09, 0.005, ['#8fe8ff', 'lamp']); tails(g, GOLD, '#7a1230', 0.48, 0.17); g.box(0, 0.51, -0.085, 0.24, 0.07, 0.6, 0.02, '#7a1230');
-        // the diamond on the back: a faceted gem on a crimson plate
-        g.flat([[-0.125, 0.365], [-0.066, 0.445], [0.066, 0.445], [0.125, 0.365], [0, 0.165]], -0.126, '#7a1230', -1); g.flat([[-0.1, 0.36], [-0.055, 0.42], [0.055, 0.42], [0.1, 0.36], [0, 0.2]], -0.131, ['#8fe8ff', 'lamp'], -1);
-        g.flat([[-0.055, 0.42], [0, 0.36], [-0.1, 0.36]], -0.135, ['#d8fbff', 'lamp'], -1); g.flat([[0.055, 0.42], [0.1, 0.36], [0, 0.36]], -0.135, ['#4fb8e0', 'lamp'], -1); g.flat([[-0.035, 0.36], [0.035, 0.36], [0, 0.2]], -0.135, ['#d8fbff', 'lamp'], -1); },
-      upper(g, s) { g.box(s * 0.015, 0.0, 0, 0.2, 0.2, 0.045, 0.05, GOLD2, 0.16, 0.17); for (let i = -2; i <= 2; i++) g.box(s * 0.095, -0.06, i * 0.036, 0.018, 0.024, 0.005, 0.004, GOLD); }, lower(g) { cuff(g, 0.1, 0.11, -0.2, -0.15, '#7a1230', 0.012); },
-      thigh(g, s) { g.box(s * 0.077, -0.45, 0, 0.014, 0.045, 0.02, 0.003, GOLD); }, calf(g, s) { g.box(s * 0.067, -0.37, 0, 0.014, 0.045, 0.02, 0.003, GOLD); } },
+    1: { top: 'tee', slen: 0.24, c: { top: '#f6f1e4', collar: '#2f8f95', legs: '#234a6b', shoe: '#7a4a2a' }, draw(S) {
+      const T = '#2f8f95'; for (let i = 0; i < 5; i++) S.band('top', 0.9 + i * 0.1, 0.945 + i * 0.1, T); S.band('sleeve', 1.24, 1.29, T); S.band('sleeve', 1.1, 1.185, T);
+      // the sailor collar: a square on the back, two points in front
+      S.add('chest', (g) => { const z = S.z(0, 1.34, -1); g.at(0, 1.46, z + 0.004, 0.09, 0, 0, () => g.box(0, -0.2, -0.012, 0.29, 0.016, 0.0, 0.006, T, 0.25, 0.016, 0, 0.012).box(0, -0.18, -0.021, 0.25, 0.006, -0.165, 0.002, '#f6f1e4').box(-0.12, -0.18, -0.021, 0.014, 0.006, -0.02, 0.002, '#f6f1e4', 0.014, 0.006, 0.008, 0.011).box(0.12, -0.18, -0.021, 0.014, 0.006, -0.02, 0.002, '#f6f1e4', 0.014, 0.006, -0.008, 0.011)); });
+      for (let s = -1; s <= 1; s += 2) S.shape('top collar', 1, [[s * 0.05, 1.5], [s * 0.14, 1.47], [s * 0.015, 1.27], [0, 1.31]], T); on(S, 'chest', 0, 1.29, 1, (g) => { g.box(0, -0.02, 0.006, 0.045, 0.024, 0.022, 0.006, '#ff7a59'); for (let s = -1; s <= 1; s += 2) g.at(s * 0.012, -0.01, 0.006, 0, 0, s * 0.3, () => g.box(0, -0.09, 0, 0.034, 0.012, 0, 0.003, '#ff7a59')); });
+      S.scale(S.band('legs', -1, 0.33, SKIN), 0.8); S.scale(S.band('legs', 0.33, 0.4, '#3f74a0'), 1.16); } },
+    2: { tuck: true, c: { top: '#f4c430', collar: '#c9991c', cuff: '#c9991c', legs: '#3b4046', shoe: '#2f8f95' }, draw(S) {
+      const Y = '#f4c430', D = '#c9991c', W = '#f6f1e4'; S.band('top', 1.13, 1.17, W); S.band('sleeve', 1.13, 1.17, W); S.shape('top', 1, [[-0.012, 1.48], [0.012, 1.48], [0.012, 0.8], [-0.012, 0.8]], D);
+      skirt(S, 1.075, 0.56, 0.172, 0.132, 0.24, 0.205, [[0.7, Y], [0.79, W], [1, Y]], D, 0, Math.PI * 2); for (let i = 0; i < 4; i++) knob(S, 0.036, 1.1 + i * 0.09, '#2a2e33');
+      S.hide('legs', 0.62, 1.2);
+      S.scale(S.band('legs', -1, 0.4, '#2f8f95'), 1.12); S.scale(S.band('legs', 0.36, 0.4, W), 1.06);
+      // the hood, down: a soft roll across the back of the neck, open at the top
+      S.add('chest', (g) => g.at(0, 1.47, -0.115, -0.35, 0, 0, () => { g.box(0, -0.15, -0.03, 0.14, 0.05, -0.05, 0.02, Y, 0.27, 0.13).box(0, -0.05, -0.03, 0.27, 0.13, 0.035, 0.05, Y, 0.3, 0.16).box(0, 0.035, -0.03, 0.26, 0.12, 0.04, 0.045, D); })); } },
+    3: { top: 'tee', bottom: 'shorts', socks: { c: '#f6f1e4', h: 0.45 }, c: { top: '#2f9fa5', collar: '#2a2e33', legs: '#2a2e33', shoe: '#f6f1e4', sole: '#ff7a59', glove: '#2a2e33' }, draw(S) {
+      const C = '#ff7a59', D = '#d8563f', W = '#f6f1e4'; S.band('top', 1.33, 1.6, W); S.band('sleeve', 1.25, 1.285, W); for (let s = -1; s <= 1; s += 2) { S.shape('top collar', 1, [[s * 0.08, 1.6], [s * 0.125, 1.6], [s * 0.135, 1.0], [s * 0.09, 1.0]], D); S.shape('top collar', -1, [[s * 0.08, 1.6], [s * 0.125, 1.6], [s * 0.125, 1.4], [s * 0.08, 1.4]], D); }
+      S.add('chest', (g) => { const z = S.z(0, 1.2, -1); g.at(0, 0, z, 0, 0, 0, () => { g.box(0, 1.0, -0.085, 0.36, 0.16, 1.39, 0.03, C, 0.38, 0.17).box(0, 1.31, -0.088, 0.4, 0.2, 1.425, 0.03, D).box(0, 1.17, -0.171, 0.3, 0.012, 1.215, 0.003, [W, 'lamp']); for (let s = -1; s <= 1; s += 2) g.box(s * 0.1, 1.255, -0.187, 0.032, 0.02, 1.33, 0.004, STEEL); }); }); } },
+    4: { c: { top: '#8a2f7a', collar: '#1c1626', legs: '#2a2338', shoe: ['#1c1626', 'metal'], sole: '#1c1626', cuff: '#f6f1e4' }, draw(S) {
+      const K = '#1c1626', P = '#8a2f7a'; front(S, '#f6f1e4', K, 1.08); bow(S, K); tails(S, P, K, 0.4, 0.17); S.seam('legs', P, 0.02); for (let i = 0; i < 2; i++) knob(S, 0, 0.98 + i * 0.065, GOLD); on(S, 'chest', 0.115, 1.3, 1, (g) => g.box(0, -0.02, 0.004, 0.05, 0.016, 0.022, 0.004, '#ff7a59'));
+      S.band('top', 0.995, 1.025, '#5f1f55'); for (let s = -1; s <= 1; s += 2) on(S, 'body', s * 0.05, 1.01, -1, (g) => g.box(0, -0.014, 0.003, 0.028, 0.014, 0.014, 0.004, GOLD)); } },
+    5: { c: { top: '#4a35a0', collar: PINK, cuff: CYAN, legs: '#2f2566', shoe: '#5b43bd', sole: CYAN, glove: '#2f2566' }, draw(S) {
+      S.band('top', 1.36, 1.6, '#5b43bd'); S.band('top', 0.8, 0.9, CYAN); S.seam('sleeve', CYAN, 0.012); S.seam('legs', PINK, 0.013); S.shape('top', 1, [[-0.009, 1.6], [0.009, 1.6], [0.009, 0.9], [-0.009, 0.9]], PINK);
+      for (let i = 0; i < 3; i++) for (let s = -1; s <= 1; s += 2) { const y = 1.3 - i * 0.1, w = 0.15 - i * 0.02; S.shape('top', -1, [[0, y - 0.08], [s * w, y + 0.03], [s * w, y + 0.075], [0, y - 0.035]], i === 1 ? PINK : CYAN); } } },
+    6: { c: { top: GOLD, collar: '#7a1230', cuff: '#7a1230', legs: '#f6f1e4', shoe: GOLD2, sole: '#7a1230', glove: '#f6f1e4' }, draw(S) {
+      const R = '#7a1230', ICE = ['#8fe8ff', 'lamp'], PALE = ['#d8fbff', 'lamp']; front(S, '#f6f1e4', R, 1.12); bow(S, R); tails(S, GOLD, R, 0.52, 0.17); S.seam('legs', GOLD, 0.024); S.band('top', 0.99, 1.075, R); for (let i = 0; i < 3; i++) knob(S, 0, 1.13 + i * 0.09, ICE, 0.011);
+      // the diamond on the back
+      const Y = (q) => q.map((v) => [v[0], v[1] + 0.94]); S.shape('top', -1, Y([[-0.135, 0.37], [-0.07, 0.455], [0.07, 0.455], [0.135, 0.37], [0, 0.155]]), R); S.shape('top', -1, Y([[-0.106, 0.365], [-0.057, 0.428], [0.057, 0.428], [0.106, 0.365], [0, 0.195]]), ICE);
+      S.shape('top', -1, Y([[-0.057, 0.428], [0, 0.365], [-0.106, 0.365]]), PALE); S.shape('top', -1, Y([[0.057, 0.428], [0.106, 0.365], [0, 0.365]]), ['#4fb8e0', 'lamp']); S.shape('top', -1, Y([[-0.037, 0.365], [0.037, 0.365], [0, 0.195]]), PALE);
+      for (let s = -1; s <= 1; s += 2) S.add(s < 0 ? 'shR' : 'shL', (g) => g.at(s * 0.2, 1.4, 0, 0, 0, s * -0.14, () => { g.box(0, 0.035, 0, 0.17, 0.17, 0.065, 0.05, GOLD2, 0.13, 0.13); for (let i = 0; i < 9; i++) { const a = (i - 4) * 0.36; g.box(s * Math.cos(a) * 0.075, -0.025, Math.sin(a) * 0.075, 0.02, 0.02, 0.04, 0.004, GOLD); } })); } },
     // ---- earned
-    61: { top: '#f6f1e4', legs: '#3f6fb0', shoe: '#7a4a2a', fore: PLAIN.skin, cuff: null, collar: '#f6f1e4', glove: '#e2b23e',
-      torso(g) { band(g, 0.03, 0.2, '#3f6fb0', 0.012); g.box(0, 0.18, 0.118, 0.25, 0.022, 0.42, 0.01, '#3f6fb0').box(0, 0.27, 0.132, 0.13, 0.014, 0.37, 0.006, '#325a92').box(0.03, 0.31, 0.14, 0.014, 0.012, 0.43, 0.003, STEEL);
-        for (let s = -1; s <= 1; s += 2) { g.at(s * 0.065, 0.34, -0.128, 0, 0, s * -0.36, () => g.box(0, -0.18, 0, 0.05, 0.016, 0.2, 0.005, '#3f6fb0')); g.box(s * 0.12, 0.42, 0.126, 0.05, 0.02, 0.52, 0.005, '#3f6fb0').box(s * 0.13, 0.5, 0, 0.05, 0.25, 0.568, 0.005, '#3f6fb0').box(s * 0.12, 0.4, 0.138, 0.035, 0.012, 0.435, 0.005, BRASS); }
-        band(g, 0.0, 0.06, '#7a4a2a', 0.022); g.box(-0.13, -0.07, -0.135, 0.1, 0.05, 0.07, 0.01, '#5f3820').box(-0.15, 0.02, -0.145, 0.025, 0.02, 0.17, 0.004, STEEL).box(-0.15, 0.15, -0.145, 0.06, 0.024, 0.2, 0.01, STEEL).box(-0.1, 0.03, -0.145, 0.028, 0.028, 0.14, 0.008, '#d8563f').box(0.14, -0.06, -0.13, 0.08, 0.04, 0.06, 0.01, '#5f3820').box(0, 0.01, 0.14, 0.06, 0.014, 0.055, 0.004, BRASS); },
-      upper(g) { cuff(g, 0.12, 0.13, -0.29, -0.23, '#ff7a59', 0.012); }, thigh(g, s) { g.box(0, -0.4, 0.083, 0.1, 0.014, -0.28, 0.006, '#325a92').box(s * 0.02, -0.16, -0.09, 0.1, 0.014, -0.04, 0.006, '#325a92'); }, calf(g) { cuff(g, 0.12, 0.13, -0.37, -0.31, '#8fb0dc', 0.01); } },
-    62: { top: '#fbf8f1', legs: '#6f7f8c', shoe: '#2a2e33', belt: '#fbf8f1', cuff: '#2f8f95', collar: '#fbf8f1',
-      torso(g) { for (let i = 0; i < 3; i++) for (let s = -1; s <= 1; s += 2) g.box(s * 0.055, 0.2 + i * 0.1, 0.125, 0.028, 0.016, 0.228 + i * 0.1, 0.007, '#2f8f95'); band(g, -0.03, 0.08, '#2f8f95', 0.012);
-        g.box(0, 0.53, 0.01, 0.2, 0.2, 0.585, 0.05, '#ff7a59').box(0.02, 0.45, 0.13, 0.05, 0.02, 0.55, 0.008, '#ff7a59', 0.03, 0.02);
-        for (let s = -1; s <= 1; s += 2) { g.at(s * 0.05, 0.035, -0.14, 0, 0, s * 0.5, () => g.box(0, -0.035, 0, 0.1, 0.025, 0.035, 0.01, '#2f8f95')); g.at(s * 0.03, 0.02, -0.142, 0.1, 0, s * 0.16, () => g.box(0, -0.2, 0, 0.045, 0.012, 0, 0.004, '#2f8f95')); }
-        // the diner's fish on the back
-        g.flat([[-0.12, 0.33], [-0.05, 0.38], [0.04, 0.37], [0.075, 0.33], [0.04, 0.29], [-0.05, 0.28]], -0.127, '#2f8f95', -1); g.flat([[0.06, 0.33], [0.13, 0.385], [0.13, 0.275]], -0.127, '#2f8f95', -1); g.box(-0.075, 0.332, -0.13, 0.014, 0.006, 0.346, 0.002, '#fbf8f1'); },
-      upper(g) { cuff(g, 0.125, 0.135, -0.29, -0.26, '#2f8f95', 0.004); }, thigh(g, s) { g.box(0, -0.42, 0.1, 0.17, 0.016, 0.05, 0.005, '#2f8f95'); g.box(s * -0.005, -0.3, 0.11, 0.1, 0.01, -0.16, 0.004, '#287a80'); for (let i = 0; i < 4; i++) cuff(g, 0.145, 0.165, -0.42 + i * 0.12, -0.38 + i * 0.12, '#e6eaec', 0.006); }, calf(g) { for (let i = 0; i < 3; i++) cuff(g, 0.125, 0.135, -0.34 + i * 0.12, -0.3 + i * 0.12, '#e6eaec', 0.006); } }
+    61: { top: 'tee', slen: 0.17, tuck: true, c: { top: '#f6f1e4', collar: '#f6f1e4', legs: '#3f6fb0', shoe: '#7a4a2a', glove: '#e2b23e' }, draw(S) {
+      const B = '#3f6fb0', D = '#325a92', L = '#7a4a2a'; S.band('top', 0.8, 1.13, B); S.shape('top', 1, [[-0.13, 1.1], [0.13, 1.1], [0.115, 1.35], [-0.115, 1.35]], B); S.shape('top', 1, [[-0.065, 1.2], [0.065, 1.2], [0.065, 1.3], [-0.065, 1.3]], D); S.band('sleeve', 1.23, 1.27, '#ff7a59');
+      for (let s = -1; s <= 1; s += 2) { S.shape('top collar', 1, [[s * 0.075, 1.33], [s * 0.115, 1.33], [s * 0.12, 1.6], [s * 0.08, 1.6]], B); S.shape('top collar', -1, [[s * 0.075, 1.6], [s * 0.125, 1.6], [s * -0.045, 1.12], [s * -0.1, 1.12]], B); on(S, 'chest', s * 0.095, 1.335, 1, (g) => g.box(0, -0.018, 0.002, 0.036, 0.012, 0.018, 0.004, BRASS)); }
+      on(S, 'chest', 0.03, 1.29, 1, (g) => g.box(0, -0.04, 0.004, 0.014, 0.014, 0.06, 0.003, STEEL)); skirt(S, 0.995, 0.93, 0.188, 0.145, 0.192, 0.146, [[1, L]], L, 0, Math.PI * 2); S.scale(S.band('legs', -1, 0.18, '#8fb0dc'), 1.08);
+      S.shape('legs', 1, [[-0.13, 0.46], [-0.045, 0.46], [-0.045, 0.6], [-0.13, 0.6]], D); S.shape('legs', 1, [[0.045, 0.46], [0.13, 0.46], [0.13, 0.6], [0.045, 0.6]], D);
+      // the tool belt
+      on(S, 'hips', 0, 0.96, 1, (g) => g.box(0, -0.026, 0.022, 0.06, 0.018, 0.026, 0.004, BRASS));
+      S.add('hips', (g) => { const z = S.z(0.1, 0.95, -1) - 0.045; g.box(-0.1, 0.84, z, 0.11, 0.055, 0.985, 0.01, '#5f3820').box(-0.125, 0.94, z - 0.012, 0.026, 0.02, 1.1, 0.004, STEEL).box(-0.125, 1.08, z - 0.012, 0.064, 0.024, 1.135, 0.01, STEEL).box(-0.075, 0.95, z - 0.006, 0.028, 0.028, 1.07, 0.008, '#d8563f').box(0.1, 0.85, z, 0.09, 0.05, 0.98, 0.01, '#5f3820'); }); } },
+    62: { tuck: true, c: { top: '#fbf8f1', collar: '#ff7a59', cuff: '#2f8f95', legs: '#6f7f8c', shoe: '#2a2e33' }, draw(S) {
+      const T = '#2f8f95', C = '#ff7a59'; for (let i = 0; i < 7; i++) S.band('legs', 0.1 + i * 0.12, 0.15 + i * 0.12, '#e6eaec'); for (let i = 0; i < 3; i++) for (let s = -1; s <= 1; s += 2) knob(S, s * 0.055, 1.14 + i * 0.09, T, 0.014);
+      S.band('top collar', 1.455, 1.7, C); on(S, 'chest', 0.015, 1.45, 1, (g) => { g.box(0, -0.02, 0.006, 0.045, 0.026, 0.02, 0.008, C); g.at(0.01, -0.01, 0.006, 0, 0, 0.25, () => g.box(0, -0.085, 0, 0.034, 0.014, 0, 0.004, C, 0.05, 0.014)); });
+      skirt(S, 1.075, 0.985, 0.178, 0.14, 0.186, 0.142, [[1, T]], T, 0, Math.PI * 2); skirt(S, 1.03, 0.5, 0.185, 0.145, 0.2, 0.2, [[0.3, T], [1, T]], '#287a80', -1.05, 1.05); on(S, 'skirt', 0, 0.86, 1, (g) => g.box(0, -0.06, 0.04, 0.12, 0.012, 0.06, 0.004, '#287a80'));
+      for (let s = -1; s <= 1; s += 2) on(S, 'hips', s * 0.052, 1.03, -1, (g) => { g.at(0, 0, 0.026, 0, 0, s * -0.5, () => g.box(0, -0.036, 0, 0.1, 0.026, 0.036, 0.01, T)); g.at(s * 0.016, -0.02, 0.026, -0.1, 0, s * -0.16, () => g.box(0, -0.2, 0, 0.045, 0.012, 0, 0.004, T)); });
+      // the diner's fish on the back
+      const F = (q) => q.map((v) => [v[0] * 1.1, v[1] + 0.94]); S.shape('top', -1, F([[-0.12, 0.33], [-0.05, 0.38], [0.04, 0.37], [0.075, 0.33], [0.04, 0.29], [-0.05, 0.28]]), T); S.shape('top', -1, F([[0.06, 0.33], [0.13, 0.385], [0.13, 0.275]]), T); S.shape('top', -1, F([[-0.085, 0.332], [-0.07, 0.332], [-0.07, 0.347], [-0.085, 0.347]]), '#fbf8f1'); } }
   };
 
-  // ---- hats and masks. The head is 0.2 wide, from y 0.6 to 0.85, its face at z 0.12.
-  // whole: covers the head; top / face / nose: which of the plain head's own pieces it takes the place of
+  // ---- hats and masks. Solid ones are drawn round a head 0.2 wide, from y 0.6 to 0.85 with its face at z 0.12, and
+  // sized on to the real one (piece). whole: takes the place of the head; top: flattens the hair
+  const piece = (fn, k) => (S) => S.add('head', (g) => { const q = k || [1.03, 1.12, 1.03]; g.at(0, S.HY - 0.722 * q[1], 0, 0, 0, 0, () => fn(g), q); });
+  // cloth that follows the head: rings of its outline from height to height, a little further out
+  const wrap = (g, S, ys, out, fr, col) => { for (let i = 0; i < ys.length - 1; i++) g.rings(S.head(ys[i], out, fr[i], 16), ys[i], S.head(ys[i + 1], out, fr[i + 1], 16), ys[i + 1], col, true); };
+  // a small thing lying on that cloth (or on a hard mask) at angle a round the head (0: the front) and height y
+  const lay = (g, S, a, y, out, fr, fn) => { const e = S.head(y, out, fr, 64), at = (k) => e[((Math.round((Math.PI / 2 - k) / (Math.PI / 32) - 0.5) % 64) + 64) % 64], p = at(a), q = at(a + 0.1), o = at(a - 0.1); g.at(p[0], y, p[1], 0, Math.atan2(o[1] - q[1], q[0] - o[0]), 0, () => fn(g)); };
   const HAT = {
-    1: { nose: true, draw(g) {
-      const C = '#2f8f95', D = '#f6f1e4'; g.box(0, 0.6, 0.005, 0.226, 0.262, 0.715, 0.055, C, 0.232, 0.262); g.at(0, 0.61, 0.133, 0.08, 0, 0, () => g.card([[-0.095, 0.01], [0.095, 0.01], [0, -0.13]], C));
-      [[-0.06, 0.68], [0.06, 0.68], [0, 0.65], [-0.03, 0.61], [0.045, 0.615]].forEach((q) => g.box(q[0], q[1] - 0.009, 0.139, 0.018, 0.006, q[1] + 0.009, 0.002, D)); for (let s = -1; s <= 1; s += 2) for (let i = 0; i < 3; i++) g.box(s * 0.116, 0.63 + (i % 2) * 0.045, -0.06 + i * 0.06, 0.006, 0.018, 0.648 + (i % 2) * 0.045, 0.002, D);
-      g.box(0, 0.645, -0.15, 0.06, 0.05, 0.7, 0.015, '#287a80'); for (let s = -1; s <= 1; s += 2) g.at(s * 0.02, 0.665, -0.16, 0.35, 0, s * 0.42, () => g.box(0, -0.17, 0, 0.07, 0.012, 0, 0.003, C, 0.035, 0.012)); } },
-    2: { whole: true, draw(g) {
+    1: { draw(S) {
+      const C = '#2f8f95', K = '#287a80', D = '#f6f1e4'; S.add('head', (g) => g.at(0, S.HY, 0, 0, 0, 0, () => {
+        wrap(g, S, [-0.15, -0.1, -0.05, -0.008], 0.012, [0.012, 0.02, 0.026, 0.024], C); g.at(0, -0.125, 0.118, 0.12, 0, 0, () => g.card([[-0.08, 0.02], [0.08, 0.02], [0, -0.15]], C));
+        for (let k = 0; k < 2; k++) for (let i = -3; i <= 3; i++) if (k || i > -3) lay(g, S, (i - (k ? 0 : 0.5)) * 0.62, k ? -0.095 : -0.045, 0.012, k ? 0.02 : 0.026, () => g.box(0, -0.009, 0.001, 0.018, 0.006, 0.009, 0.002, D));
+        g.box(0, -0.075, -0.125, 0.075, 0.06, -0.012, 0.018, K); for (let s = -1; s <= 1; s += 2) g.at(s * 0.024, -0.045, -0.145, 0.4, 0, s * 0.45, () => g.box(0, -0.2, 0, 0.085, 0.012, 0, 0.003, C, 0.045, 0.012)); })); } },
+    2: { whole: true, draw: piece((g) => {
       const C = '#c9a06a', K = '#3a2818'; g.box(0, 0.575, 0.005, 0.285, 0.29, 0.9, 0.025, C, 0.27, 0.27); for (let i = 0; i < 5; i++) for (let s = -1; s <= 1; s += 2) g.at(-0.104 + i * 0.052, 0.9, 0.005 + s * 0.128, 0, 0, 0, () => g.card([[-0.026, -0.005], [0.026, -0.005], [0, 0.035]], C, '#a8824f'));
       for (let s = -1; s <= 1; s += 2) g.box(s * 0.06, 0.72, 0.147, 0.055, 0.012, 0.775, 0.004, K); g.box(0, 0.638, 0.151, 0.1, 0.006, 0.656, 0.002, K); for (let s = -1; s <= 1; s += 2) g.at(s * 0.058, 0.652, 0.151, 0, 0, s * 0.8, () => g.box(0, -0.009, 0, 0.04, 0.006, 0.009, 0.002, K));
-      g.box(0, 0.6, -0.139, 0.2, 0.01, 0.64, 0.003, '#b48c58'); for (let s = -1; s <= 1; s += 2) g.at(0, 0.765, -0.142, 0, 0, s * 0.785, () => g.box(0, -0.065, 0, 0.026, 0.008, 0.065, 0.002, '#d8563f')); } },
-    3: { top: true, draw(g) {
-      const C = '#8c8460', D = '#5c573e'; g.box(0, 0.755, -0.01, 0.228, 0.258, 0.8, 0.06, D); g.at(0, 0.8, 0.0, 0.1, 0, 0, () => { g.box(0, -0.012, 0.005, 0.27, 0.3, 0.03, 0.08, C, 0.3, 0.33); g.box(0, 0.03, 0.005, 0.3, 0.33, 0.075, 0.09, C, 0.2, 0.22); g.box(0, 0.073, -0.005, 0.03, 0.03, 0.088, 0.008, D); for (let i = -1; i <= 1; i++) g.box(i * 0.07, 0.0, 0.005, 0.014, 0.334, 0.034, 0.003, D, 0.014, 0.34); band2(g, D); });
-      g.at(0, 0.775, 0.12, 0.28, 0, 0, () => g.box(0, -0.012, 0.045, 0.2, 0.12, 0.006, 0.05, D)); } },
-    4: { whole: true, draw(g) {
+      g.box(0, 0.6, -0.139, 0.2, 0.01, 0.64, 0.003, '#b48c58'); for (let s = -1; s <= 1; s += 2) g.at(0, 0.765, -0.142, 0, 0, s * 0.785, () => g.box(0, -0.065, 0, 0.026, 0.008, 0.065, 0.002, '#d8563f')); }) },
+    3: { top: true, draw(S) {
+      const D = '#5c573e'; S.add('head', (g) => g.at(0, S.HY, 0, 0.02, 0, 0, () => { wrap(g, S, [0.045, 0.09], 0.014, [0, 0], D);
+        g.at(0, 0.085, 0.005, 0.1, 0, 0, () => { g.box(0, -0.01, 0, 0.27, 0.31, 0.01, 0.09, D); g.box(0, 0.083, 0, 0.032, 0.032, 0.105, 0.008, D);
+          // the check: the crown in squares of three shades, two one way and two the other
+          const N = 20, Y = [[0.86, -0.012], [1, 0.022], [0.97, 0.05], [0.78, 0.074], [0.48, 0.089], [0.02, 0.092]], q = (i, k) => { const a = (i + 0.5) / N * Math.PI * 2; return [Math.sin(a) * 0.168 * Y[k][0], Y[k][1], Math.cos(a) * 0.188 * Y[k][0]]; };
+          for (let k = 0; k < 5; k++) for (let i = 0; i < N; i++) { const n = (i >> 1 & 1) + (k & 1), c = n === 2 ? '#4a4530' : n ? '#8c8460' : '#e3dab0'; g.tri(q(i, k + 1), q(i, k), q(i + 1, k), c).tri(q(i, k + 1), q(i + 1, k), q(i + 1, k + 1), c); } });
+        g.at(0, 0.07, 0.13, 0.24, 0, 0, () => g.box(0, -0.012, 0.045, 0.21, 0.13, 0.008, 0.05, D)); })); } },
+    4: { whole: true, draw: piece((g) => {
       const C = '#ee7a2e', W = '#fbf3e4', K = '#2a1a14'; g.box(0, 0.6, -0.01, 0.2, 0.21, 0.7, 0.06, W, 0.29, 0.27).box(0, 0.7, -0.01, 0.29, 0.27, 0.86, 0.07, C, 0.25, 0.24).box(0, 0.86, -0.01, 0.25, 0.24, 0.885, 0.06, C, 0.14, 0.14);
       g.at(0, 0.7, 0.12, Math.PI / 2, 0, 0, () => { g.box(0, 0, -0.012, 0.15, 0.1, 0.13, 0.03, C, 0.055, 0.045); g.box(0, 0, 0.02, 0.13, 0.05, 0.122, 0.02, W, 0.045, 0.03); g.box(0, 0.125, -0.008, 0.045, 0.04, 0.155, 0.012, K); });
       for (let s = -1; s <= 1; s += 2) { g.at(s * 0.09, 0.86, -0.02, 0, 0, s * -0.2, () => { g.box(0, 0, 0, 0.1, 0.05, 0.1, 0.012, C, 0.05, 0.035); g.box(0, 0.1, 0, 0.05, 0.035, 0.145, 0.008, K, 0.008, 0.01); g.flat([[-0.03, 0.01], [0.03, 0.01], [0, 0.09]], 0.027, W, 1); }); g.at(s * 0.075, 0.765, 0.125, 0, s * 0.25, s * 0.35, () => g.box(0, -0.014, 0, 0.055, 0.014, 0.014, 0.004, K)); g.at(s * 0.14, 0.69, 0.05, 0, 0, s * -0.5, () => g.box(0, -0.04, 0, 0.03, 0.12, 0.05, 0.01, W, 0.01, 0.06)); }
-      g.box(0, 0.62, -0.15, 0.09, 0.02, 0.82, 0.008, W, 0.03, 0.02); } },
-    5: { face: true, draw(g) {
+      g.box(0, 0.62, -0.15, 0.09, 0.02, 0.82, 0.008, W, 0.03, 0.02); }) },
+    5: { draw: piece((g) => {
       const V = '#8a3fc0', F = ['#2fc0b0', '#8a3fc0', '#ffc93c', '#ff7a59', '#2fc0b0'];
       for (let s = -1; s <= 1; s += 2) g.at(s * 0.058, 0.735, 0.128, 0, s * 0.28, s * 0.16, () => { g.box(0, -0.042, 0, 0.13, 0.016, 0.045, 0.006, GOLD); g.box(0, -0.034, 0.006, 0.114, 0.016, 0.037, 0.006, V); g.box(0, -0.012, 0.012, 0.055, 0.014, 0.014, 0.005, '#f6f1e4'); g.box(0, -0.011, 0.016, 0.02, 0.014, 0.012, 0.005, '#14202a'); });
-      g.box(0, 0.715, -0.018, 0.234, 0.28, 0.75, 0.05, GOLD);
+      g.box(0, 0.715, -0.004, 0.232, 0.27, 0.745, 0.05, GOLD);
       // a fan of plumes over the head, standing across it so it shows from in front and behind
       F.forEach((c, i) => { const a = (i - 2) * 0.36; g.at(0, 0.8, -0.05 - Math.abs(i - 2) * 0.012, -0.18, 0, -a, () => { const L = 0.36 - Math.abs(i - 2) * 0.035; g.card([[-0.012, 0], [0.012, 0], [0.045, L * 0.55], [0.036, L * 0.86], [0, L], [-0.036, L * 0.86], [-0.045, L * 0.55]], c); g.box(0, 0, 0, 0.008, 0.016, L * 0.86, 0.002, GOLD); g.box(0, L * 0.68, 0, 0.034, 0.016, L * 0.8, 0.006, i % 2 ? '#ffc93c' : '#f6f1e4'); }); });
-      g.box(0, 0.8, 0.095, 0.045, 0.03, 0.85, 0.01, ['#ff4f7a', 'lamp']); } },
-    6: { whole: true, draw(g) {
+      g.flat([[-0.024, 0.782], [0, 0.812], [0.024, 0.782], [0, 0.752]], 0.158, ['#ff4f7a', 'lamp'], 1); g.box(0, 0.745, 0.142, 0.036, 0.03, 0.8, 0.008, GOLD); }) },
+    6: { whole: true, draw: piece((g) => {
       const n = 10, GL = ['#7fe6ee', 'lamp']; g.turn(0, 0, [[0.245, 0.5], [0.25, 0.53], [0.2, 0.575], [0.155, 0.6], [0.19, 0.64], [0.21, 0.72], [0.195, 0.81], [0.14, 0.885], [0.06, 0.915]], n, BRASS); g.turn(0, 0, [[0.262, 0.505], [0.262, 0.53]], n, GOLD2); g.turn(0, 0, [[0.172, 0.59], [0.172, 0.614]], n, GOLD2); g.turn(0, 0, [[0.04, 0.9], [0.05, 0.93], [0.02, 0.96]], 8, GOLD2);
       const port = (ry, r, y) => g.at(Math.sin(ry) * 0.185, y, Math.cos(ry) * 0.185, 0, ry, 0, () => g.at(0, 0, 0, Math.PI / 2, 0, 0, () => { g.turn(0, 0, [[r, 0], [r, 0.035], [r * 0.8, 0.045]], 10, GOLD2); g.turn(0, 0, [[r * 0.76, 0.03], [r * 0.76, 0.048]], 10, GL); for (let k = -1; k <= 1; k++) g.box(k * r * 0.42, 0.04, 0, 0.009, r * 1.5, 0.056, 0.002, BRASS); }));
       port(0, 0.088, 0.725); port(Math.PI / 2, 0.06, 0.73); port(-Math.PI / 2, 0.06, 0.73);
       for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + 0.39; g.box(Math.sin(a) * 0.236, 0.53, Math.cos(a) * 0.236, 0.03, 0.03, 0.558, 0.008, STEEL); }
-      g.box(0, 0.65, -0.21, 0.07, 0.07, 0.75, 0.015, GOLD2); g.at(0, 0.7, -0.245, 0.45, 0, 0, () => g.turn(0, 0, [[0.026, -0.24], [0.026, 0.02]], 8, '#d8563f')); } },
-    7: { top: true, face: true, nose: true, draw(g) {
+      g.box(0, 0.65, -0.21, 0.07, 0.07, 0.75, 0.015, GOLD2); g.at(0, 0.7, -0.245, 0.45, 0, 0, () => g.turn(0, 0, [[0.026, -0.24], [0.026, 0.02]], 8, '#d8563f')); }) },
+    7: { top: true, draw(S) { piece((g) => {
       const N = '#3a2a66', n = 12; g.turn(0, -0.005, [[0.2, 0.805], [0.215, 0.815], [0.2, 0.832]], n, GOLD); g.turn(0, -0.005, [[0.126, 0.83], [0.128, 0.9]], n, GOLD); g.turn(0, -0.005, [[0.124, 0.9], [0.14, 1.12]], n, N); g.turn(0, -0.005, [[0.147, 1.115], [0.147, 1.135], [0.13, 1.142]], n, GOLD);
       const gem = (z, d) => g.flat([[-0.035, 0.9], [0, 0.945], [0.035, 0.9], [0, 0.85]], z, ['#ff1f4a', 'lamp'], d).flat([[-0.05, 0.9], [0, 0.965], [0.05, 0.9], [0, 0.832]], z - d * 0.004, GOLD, d); gem(0.142, 1); gem(-0.152, -1);
       for (let s = -1; s <= 1; s += 2) for (let i = 0; i < 2; i++) g.at(s * (0.14 + i * 0.012), 0.92 + i * 0.03, -0.02 - i * 0.03, -0.25 - i * 0.3, 0, s * -0.42, () => g.card([[-0.018, 0], [0.018, 0], [0.034, 0.14], [0, 0.22], [-0.034, 0.14]], GOLD, GOLD));
-      g.box(0, 0.605, 0.122, 0.2, 0.035, 0.81, 0.012, GOLD, 0.215, 0.03).box(0, 0.675, 0.147, 0.035, 0.035, 0.76, 0.01, GOLD, 0.03, 0.012); for (let s = -1; s <= 1; s += 2) { g.at(s * 0.055, 0.745, 0.139, 0, 0, s * 0.2, () => g.box(0, -0.017, 0, 0.06, 0.014, 0.017, 0.005, '#2a1a10')); g.at(s * 0.055, 0.745, 0.147, 0, 0, s * 0.2, () => g.box(0, -0.009, 0, 0.034, 0.01, 0.009, 0.003, ['#fff2b0', 'lamp'])); } g.box(0, 0.635, 0.142, 0.07, 0.01, 0.645, 0.003, '#7a4a08'); } },
+    })(S);
+      // the mask goes round the face, so its features lie on a curve
+      S.add('head', (g) => g.at(0, S.HY, 0, 0, 0, 0, () => {
+        const Y = [-0.14, -0.1, -0.05, 0.01, 0.085], fr = [0.004, 0.016, 0.022, 0.02, 0.012], R = Y.map((y, k) => S.head(y, 0.014, fr[k], 32)), n = (i) => (i + 32) % 32, v = (i, k) => [R[k][n(i)][0], Y[k], R[k][n(i)][1]];
+        for (let k = 0; k < 4; k++) for (let i = 1; i < 14; i++) { const a = v(i, k), b = v(i + 1, k), c = v(i + 1, k + 1), d = v(i, k + 1); g.tri(a, c, b, GOLD).tri(a, d, c, GOLD).tri(a, b, c, GOLD2).tri(a, c, d, GOLD2); }
+        g.box(0, -0.055, 0.137, 0.034, 0.032, 0.04, 0.01, GOLD, 0.026, 0.012);
+        for (let s = -1; s <= 1; s += 2) lay(g, S, s * 0.47, 0.02, 0.014, 0.02, () => g.at(0, 0, 0, 0, 0, s * 0.2, () => { g.box(0, -0.018, 0, 0.058, 0.01, 0.018, 0.003, '#2a1a10'); g.box(0, -0.009, 0.005, 0.034, 0.01, 0.009, 0.003, ['#fff2b0', 'lamp']); }));
+        lay(g, S, 0, -0.088, 0.014, 0.018, () => g.box(0, -0.007, 0.004, 0.05, 0.014, 0.007, 0.002, '#7a4a08')); })); } },
     // ---- earned
-    61: { whole: true, draw(g) {
+    61: { whole: true, draw: piece((g) => {
       const W = '#fbf8f1', n = 10; g.turn(0, -0.01, [[0.13, 0.585], [0.155, 0.62], [0.168, 0.72], [0.158, 0.8], [0.12, 0.87], [0.05, 0.9]], n, W, 1.12); g.box(0, 0.685, 0.1, 0.27, 0.19, 0.79, 0.06, '#2c5f78', 0.25, 0.17).box(0, 0.79, 0.09, 0.262, 0.2, 0.812, 0.06, '#ff7a59', 0.24, 0.18).box(0, 0.6, 0.115, 0.17, 0.13, 0.665, 0.05, '#ff7a59', 0.2, 0.13).box(0, 0.75, 0.192, 0.14, 0.008, 0.765, 0.003, '#8fd0d6');
-      for (let s = -1; s <= 1; s += 2) { ribs(g, s * 0.05); g.box(s * 0.166, 0.69, 0, 0.02, 0.07, 0.76, 0.01, '#2a2e33'); } g.box(0, 0.84, -0.14, 0.2, 0.1, 0.865, 0.02, '#ff7a59', 0.22, 0.07, 0, -0.04); g.box(0, 0.67, -0.194, 0.1, 0.02, 0.77, 0.006, '#ffc93c').box(0, 0.69, -0.206, 0.024, 0.01, 0.752, 0.003, '#14202a'); } },
-    62: { draw(g) {
+      for (let s = -1; s <= 1; s += 2) { ribs(g, s * 0.05); g.box(s * 0.166, 0.69, 0, 0.02, 0.07, 0.76, 0.01, '#2a2e33'); } g.box(0, 0.84, -0.14, 0.2, 0.1, 0.865, 0.02, '#ff7a59', 0.22, 0.07, 0, -0.04); g.box(0, 0.67, -0.194, 0.1, 0.02, 0.77, 0.006, '#ffc93c').box(0, 0.69, -0.206, 0.024, 0.01, 0.752, 0.003, '#14202a'); }) },
+    62: { draw: piece((g) => {
       const W = '#fbf8f1', G = '#9fb0bc', Y = '#ffb52e'; g.turn(0, -0.01, [[0.125, 0.835], [0.145, 0.86], [0.12, 0.885]], 9, '#b08a4f'); g.turn(0, -0.01, [[0.13, 0.862], [0.118, 0.9], [0.09, 0.9]], 9, '#d8b878'); [[0.13, 0.4], [-0.12, 2.1], [0.02, 3.6]].forEach((q) => g.at(q[0], 0.87, -0.05 + q[1] * 0.02, 0.4, q[1], 0.9, () => g.box(0, -0.05, 0, 0.012, 0.012, 0.07, 0.003, '#8a6a38')));
       g.at(0, 0.89, -0.02, 0, 0, 0, () => { g.at(0, 0.06, 0, Math.PI / 2 - 0.25, 0, 0, () => g.box(0, -0.13, 0, 0.07, 0.06, 0.02, 0.02, W, 0.14, 0.13).box(0, 0.02, 0, 0.14, 0.13, 0.12, 0.045, W, 0.075, 0.07));
         for (let s = -1; s <= 1; s += 2) { g.at(s * 0.075, 0.075, -0.02, Math.PI / 2 - 0.2, 0, s * 0.1, () => { g.box(0, -0.18, 0, 0.02, 0.03, 0.09, 0.006, G, 0.026, 0.11); g.box(0, -0.21, 0, 0.012, 0.014, -0.15, 0.003, '#2a2e33', 0.021, 0.035); }); }
-        g.box(0, 0.09, 0.1, 0.08, 0.08, 0.2, 0.025, W, 0.085, 0.09).box(0, 0.2, 0.1, 0.085, 0.09, 0.225, 0.025, W, 0.05, 0.05); g.at(0, 0.165, 0.14, Math.PI / 2 + 0.08, 0, 0, () => g.box(0, 0, 0, 0.032, 0.032, 0.075, 0.008, Y, 0.014, 0.016)); for (let s = -1; s <= 1; s += 2) g.box(s * 0.043, 0.17, 0.118, 0.006, 0.016, 0.187, 0.002, '#14202a'); }); } }
+        g.box(0, 0.09, 0.1, 0.08, 0.08, 0.2, 0.025, W, 0.085, 0.09).box(0, 0.2, 0.1, 0.085, 0.09, 0.225, 0.025, W, 0.05, 0.05); g.at(0, 0.165, 0.14, Math.PI / 2 + 0.08, 0, 0, () => g.box(0, 0, 0, 0.032, 0.032, 0.075, 0.008, Y, 0.014, 0.016)); for (let s = -1; s <= 1; s += 2) g.box(s * 0.043, 0.17, 0.118, 0.006, 0.016, 0.187, 0.002, '#14202a'); }); }) }
   };
   // the helmet's two stripes, over the top and down the back, just off its surface
   function ribs(g, x) {
     const P = [[-0.196, 0.62], [-0.212, 0.72], [-0.2, 0.8], [-0.15, 0.874], [-0.05, 0.908], [0.05, 0.904], [0.13, 0.866]];
     for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], q = [[x - 0.018, a], [x + 0.018, a], [x + 0.018, b], [x - 0.018, b]].map((k) => [k[0], k[1][1], k[1][0]]); g.tri(q[0], q[2], q[1], '#ff7a59'); g.tri(q[0], q[3], q[2], '#ff7a59'); }
   }
-  // the flat cap's check, across it
-  function band2(g, col) { for (let i = -1; i <= 1; i++) g.box(0, 0.0, 0.005 + i * 0.08, 0.304, 0.014, 0.034, 0.003, col, 0.31, 0.014); }
-
-  // geometry for the parts a look changes: only what differs from the plain figure
-  function figureParts(outfit, hat) {
-    const o = OUTFIT[outfit], h = HAT[hat]; if (!o && !h) return null;
-    const p = person(o, h), out = {}; (o ? PARTS : ['torso']).forEach((k) => { out[k] = p[k].build(); }); return out;
+  /* The shape of the player in an outfit and a hat (0: none). It fits the same joints as the plain one, so putting it on is
+     one swap of the mesh's geometry. */
+  function figure(outfit, hat, detail) {
+    const o = OUTFIT[outfit], h = HAT[hat]; return SW.people.model(Object.assign({}, PLAIN, o ? { top: 'long', bottom: 'pants' } : null, o, { c: Object.assign({}, o ? null : PLAIN.c, o && o.c), hat: h, detail: detail }));
   }
-  // the figure's own meshes, by joint name (each joint's first mesh, from player.js's buildFigure)
-  function meshesOf(rig) { const m = {}; PARTS.forEach((k) => { const c = rig[k] && rig[k].children.filter((x) => x.isMesh)[0]; if (c) m[k] = c; }); return PARTS.every((k) => m[k]) ? m : null; }
-  function dresser(meshes) {
-    const own = {}; let mine = null, key = '0:0'; PARTS.forEach((k) => { own[k] = meshes[k].geometry; });
+  function dresser(mesh) {
+    const own = mesh.geometry; let mine = null, key = '0:0';
     return { set(outfit, hat) {
-      const k2 = (OUTFIT[outfit] ? outfit : 0) + ':' + (HAT[hat] ? hat : 0); if (k2 === key) return; key = k2;
-      const next = figureParts(outfit, hat); PARTS.forEach((k) => { meshes[k].geometry = next && next[k] || own[k]; });
-      if (mine) for (const k in mine) mine[k].dispose(); mine = next;
+      const k = (OUTFIT[outfit] ? outfit : 0) + ':' + (HAT[hat] ? hat : 0); if (k === key) return; key = k;
+      const next = k === '0:0' ? null : figure(outfit, hat); mesh.geometry = next ? next.geo : own; if (mine) mine.dispose(); mine = next;
     } };
   }
 
@@ -520,17 +461,14 @@
       const sun = new THREE.DirectionalLight(SW.lin(SW.PAL.sun).getHex(), TR.sun); sun.position.set(-3, 5, 5); sc.add(sun);
       const spot = new THREE.Mesh(keep(new THREE.CircleGeometry(1, 32)), keep(new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false }))); spot.rotation.x = -Math.PI / 2; spot.position.y = 0.004; sc.add(spot);
       const mesh = (geo) => new THREE.Mesh(geo, vc);
-      // the person: the plain figure from the same code, in the game's standing pose
-      const man = new THREE.Group(), J = {}, plain = person(null, null), grp = (p, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); p.add(o); return o; };
-      const hips = grp(man, 0, 0.93, 0); J.torso = grp(hips, 0, 0, 0);
-      for (let s = -1; s <= 1; s += 2) { const k = s < 0 ? 'R' : 'L'; J['sh' + k] = grp(J.torso, s * 0.27, 0.47, 0); J['el' + k] = grp(J['sh' + k], 0, -0.28, 0); J['hp' + k] = grp(hips, s * 0.1, -0.04, 0); J['kn' + k] = grp(J['hp' + k], 0, -0.44, 0); J['sh' + k].rotation.z = s * 0.1; J['el' + k].rotation.x = -0.22; J['hp' + k].rotation.x = s * 0.06; J['kn' + k].rotation.x = 0.05; }
-      PARTS.forEach((k) => J[k].add(mesh(keep(plain[k].build())))); sc.add(man);
+      // the person: the player's own shape, standing
+      const plain = keep(figure(0, 0)), who = SW.people.rig(plain, vc), man = who.g; keep(who); SW.people.show(who, SW.people.still({}, 0.4)); sc.add(man);
       // the car: a Skimmer in its first colour
       const M = SW.vehicles.TYPES.coupe.model, car = new THREE.Group(), own = keep(SW.R.paint('carA').clone()), paint = new THREE.Mesh(keep(M.paint.clone()), own), g = new Geo();
       M.wheels.forEach((w) => wheelParts(g, M.rw, M.ww, w.x, w.z)); M.lamps.forEach((l) => g.box(l.x, l.y - l.sy / 2, l.z, l.sx, l.sz, l.y + l.sy / 2, 0.01, ['#a83424', 'lamp']));
       car.add(paint, mesh(keep(M.detail.clone())), mesh(keep(g.build()))); sc.add(car);
       const horn = mesh(new THREE.BufferGeometry()); sc.add(horn);
-      S = { sc: sc, bin: bin, man: man, dress: dresser(meshesOf(J)), car: car, paint: paint, own: own, set: carSet(), horn: horn, hornNo: -1, spot: spot, cam: new THREE.PerspectiveCamera(30, 1, 0.1, 60), t0: performance.now() };
+      S = { sc: sc, bin: bin, man: man, dress: dresser(who.mesh), car: car, paint: paint, own: own, set: carSet(), horn: horn, hornNo: -1, spot: spot, cam: new THREE.PerspectiveCamera(30, 1, 0.1, 60), t0: performance.now() };
     },
     show(k, slot) {
       const isCar = slot === 'paint' || slot === 'livery', isHorn = slot === 'horn'; S.man.visible = !isCar && !isHorn; S.car.visible = isCar; S.horn.visible = isHorn; S.spot.visible = !isHorn;
@@ -672,9 +610,9 @@
   SW.on('heat:lost', () => { const k = Lk.kit; if (!k) return; const v = SW.player && SW.player.vehicle; k.count('lost'); if (SW.heat && SW.heat.level >= 2) k.count('lost2'); if (v && v.type === 'van') k.count('lostvan'); });
   window.addEventListener('pagehide', flush);
   SW.system({ name: 'locker', order: 95,
-    init() { const m = SW.player && SW.player.rig && meshesOf(SW.player.rig); if (m) me = dresser(m); make(); },
+    init() { const r = SW.player && SW.player.rig; if (r && r.mesh) me = dresser(r.mesh); make(); },
     step(dt) { const P = SW.player; if (P && P.mode === 'car' && P.vehicle && P.vehicle.driver === 'player') drove(P.vehicle, dt); },
     frame() { if (wornNow.paint || wornNow.livery) uTime.value = calm() ? 2.6 : SW.time % 3600; if (SW.state === 'play' && Lk.isOpen()) SW.game.pause(); }
   });
-  if (navigator.webdriver) Lk._t = { OUTFIT: OUTFIT, HAT: HAT, PAINT: PAINT, LIVERY: LIVERY, HORN: HORN, HORNLOOK: HORNLOOK, EARNED: EARNED, ES: ES, DESC: DESC, cars: cars, run: run, flush: flush, worn: () => wornNow };
+  if (navigator.webdriver) Lk._t = { figure: figure, OUTFIT: OUTFIT, HAT: HAT, PAINT: PAINT, LIVERY: LIVERY, HORN: HORN, HORNLOOK: HORNLOOK, EARNED: EARNED, ES: ES, DESC: DESC, cars: cars, run: run, flush: flush, worn: () => wornNow };
 })();

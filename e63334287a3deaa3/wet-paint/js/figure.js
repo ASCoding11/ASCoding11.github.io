@@ -1,13 +1,13 @@
 /*
  * Wet Paint: figures (WP.Figure). Every character is modelled, painted and animated here, in code: no model files.
  *
- * THE LOOK (see the style brief at the top of ../index.html, the museum page): flat colour, three bands of cel shading and a dark ink
- * line round every part. Two kinds of body are built here: the game's round one (build.round: a big ball for the body
- * and a smaller ball for the head, smoothed into one shell with no neck; see roundShape below) and the tall, tapered
- * people of the saved museum models (a torso profile, a neck and a separate head).
+ * THE LOOK (see the style brief at the top of ../index.html, the museum page): soft vinyl-toy
+ * colour, smooth shading with a warm key light, a little shine and no lines drawn round anything. Two kinds of body are built here: the game's own (build.round: a soft, slightly
+ * squared body, widest at the hips, with the head rising out of it in one shell; see roundShape below) and the tall, tapered
+ * people of the saved museum models (a torso profile, a neck and a separate head), which keep the older cel-shaded look
+ * with an ink line: Fig.toon = true before the first figure is made.
  *
- * ONE CHARACTER = ONE SKINNED MESH (plus the same geometry again, inside out and a little fatter, for the ink line):
- * two draw calls, however many clothes, hats and bags it wears. buildTemplate() makes a character once from its entry
+ * ONE CHARACTER = ONE SKINNED MESH: one draw call, however many clothes, hats and bags it wears. buildTemplate() makes a character once from its entry
  * (the base body in basebody.js, the tall saved set in museummodels.js): the body from `build`, the face from `face`, and the
  * hair, hats and props from its `extras(X)` function, which gets the small modelling kit below. Colours go on a
  * 1024 x 1024 canvas (the atlas): plain parts point at a small swatch, the torso, arms, legs, head and skirt get a
@@ -152,7 +152,7 @@
   }
   // mirror: the same part on the character's other side (bones swapped left for right)
   function mirror(part) {
-    var q = { pos: part.pos.slice(), uv: part.uv.slice(), idx: [], far: [], ow: part.ow, bone: part.bone === undefined ? undefined : SWAP[part.bone] }, i;
+    var q = { pos: part.pos.slice(), uv: part.uv.slice(), idx: [], far: [], ow: part.ow, gloss: part.gloss, along: part.along, fix: part.fix, bone: part.bone === undefined ? undefined : SWAP[part.bone] }, i;
     q.skin = part.skin.map(function (s) { if (!s) return s; var o = s.slice(); for (var k = 0; k < o.length; k += 2) o[k] = SWAP[o[k]]; return o; });
     for (i = 0; i < q.pos.length; i += 3) q.pos[i] = -q.pos[i];
     for (i = 0; i < part.idx.length; i += 3) q.idx.push(part.idx[i], part.idx[i + 2], part.idx[i + 1]);
@@ -235,6 +235,45 @@
   };
 
   // ------------------------------------------------------------------ shared materials
+  // soft(): what everything in the game is made of: smooth, matt plastic, like a vinyl toy. Light wraps round a shape instead of
+  // stopping at a line, the shaded side keeps its colour, edges catch a little light, and creases are darkened from a value
+  // baked into the mesh. o: any MeshLambertMaterial settings, plus
+  //   baked   the mesh has the `soft` attribute: [open sky 0..1, gloss 0..1] at each corner
+  //   gloss   one gloss for the whole mesh, when it has not
+  var LAMBERT = T.ShaderChunk.lights_lambert_pars_fragment.replace(/void RE_Direct_Lambert[\s\S]*?\n}/, [
+    'vec3 softSpec = vec3( 0.0 ); float softGloss = 0.0;',
+    'void RE_Direct_Lambert( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in LambertMaterial material, inout ReflectedLight reflectedLight ) {',
+    '  float w = saturate( ( dot( geometryNormal, directLight.direction ) + 0.38 ) / 1.38 ); w = mix( w, w * w * ( 3.0 - 2.0 * w ), 0.6 );',
+    '  reflectedLight.directDiffuse += w * directLight.color * BRDF_Lambert( material.diffuseColor );',
+    '  float h = saturate( dot( geometryNormal, normalize( directLight.direction + geometryViewDir ) ) );',
+    '  softSpec += directLight.color * w * ( softGloss * softGloss * 0.5 * pow( h, 90.0 ) + softGloss * 0.10 * pow( h, 14.0 ) );',
+    '}'].join('\n'));
+  function softShader(sh) {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n#ifdef SOFT_BAKED\nattribute vec2 soft;\n#endif\nvarying vec2 vSoft;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef SOFT_BAKED\nvSoft = soft;\n#else\nvSoft = vec2( 1.0, SOFT_GLOSS );\n#endif');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', 'varying vec2 vSoft;\n' + LAMBERT)
+      .replace('#include <lights_lambert_fragment>', '#include <lights_lambert_fragment>\n\tsoftGloss = vSoft.y;')
+      .replace('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;', [
+        'float sky = vSoft.x, edge = 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ); edge *= edge * edge;',
+        'vec3 outgoingLight = reflectedLight.directDiffuse * mix( 0.55, 1.0, sky ) + reflectedLight.indirectDiffuse * mix( 0.3, 1.0, sky );',
+        // the shaded side stays rich instead of going grey, and the rim picks up the room
+        'float dim = saturate( 1.0 - dot( outgoingLight, vec3( 0.333 ) ) / max( 0.02, dot( diffuseColor.rgb, vec3( 0.333 ) ) ) );',
+        'outgoingLight *= mix( vec3( 1.0 ), pow( max( diffuseColor.rgb, vec3( 0.02 ) ), vec3( 0.35 ) ) / max( 0.05, dot( pow( max( diffuseColor.rgb, vec3( 0.02 ) ), vec3( 0.35 ) ), vec3( 0.333 ) ) ), dim * 0.7 );',
+        'outgoingLight += softSpec * sky + diffuseColor.rgb * edge * 0.22 * sky;'].join('\n\t'));
+  }
+  function soft(o) {
+    var p = {}, k, m; for (k in o) if (k !== 'baked' && k !== 'gloss') p[k] = o[k];
+    m = new T.MeshLambertMaterial(p); m.defines = {}; if (o.baked) m.defines.SOFT_BAKED = ''; else m.defines.SOFT_GLOSS = (o.gloss || 0.0001).toFixed(4);
+    m.onBeforeCompile = softShader; m.customProgramCacheKey = softKey; return m;
+  }
+  function softKey() { return 'soft'; }
+  // a copy that keeps the shading (three.js leaves onBeforeCompile behind)
+  function copyOf(m) { var c = m.clone(), k; c.defines = {}; for (k in m.defines) c.defines[k] = m.defines[k]; c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; return c; }
+  Fig.soft = soft; Fig.copyOf = copyOf;
+
+  // The saved museum models (museummodels.html) keep the look they were made in: Fig.toon = true before the first figure is
+  // built gives flat bands of light and an ink line, and nothing else on the site uses it.
+  Fig.toon = false;
   var ramp = null, uOutline = { value: OUTLINE }, outlineMat = null;
   function toonRamp() {
     if (ramp) return ramp;
@@ -244,46 +283,46 @@
     ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.generateMipmaps = false; ramp.needsUpdate = true;
     return ramp;
   }
-  function inkMaterial(own) {
-    if (outlineMat && !own) return outlineMat;
-    var outlineM = new T.MeshBasicMaterial({ color: new T.Color(INK).convertSRGBToLinear(), side: T.BackSide });
-    outlineM.onBeforeCompile = function (sh) {       // push every vertex out along its normal before the bones move it
+  function inkMaterial() {
+    if (outlineMat) return outlineMat;
+    outlineMat = new T.MeshBasicMaterial({ color: new T.Color(INK).convertSRGBToLinear(), side: T.BackSide });
+    outlineMat.onBeforeCompile = function (sh) {       // push every vertex out along its normal before the bones move it
       sh.uniforms.uOutline = uOutline;
       sh.vertexShader = 'uniform float uOutline;\nattribute float ow;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\ttransformed += normalize( normal ) * uOutline * ow;');
     };
-    if (!own) outlineMat = outlineM;
-    return outlineM;
+    return outlineMat;
   }
 
   // ------------------------------------------------------------------ build a character once
-  // A round body (build.round) is body and head in one shell: a big ball below (radius `belly`), a smaller ball on top
-  // (radius `head`) sunk `sink` of its own height into the big one, and the two smoothed into each other (`blend`: 0 leaves
-  // the crease of two balls, 1 and more fills it in). No neck. The balls are true circles when the body's height h equals
-  // roundDims().H; a taller or shorter h stretches both. depth / headDepth = how deep each is for its width, fwd = how far
-  // the belly sticks out in front.
-  // roundDims(rd): where things sit, as fractions of the height (0 base .. 1 crown): tb / th the two centres, tj the join
+  // A round body (build.round) is body and head in one shell, with no neck: a soft-cornered block, wide at the hips and
+  // narrower at the shoulders, that runs up into a round head. `belly`, `chest` and `head` are half widths at the hips, the
+  // shoulders and the head, `h` the whole height. `square` (0 .. 1) is how boxy it is: how tight the corners at the bottom
+  // are and how flat the sides and front. `neck` (0 .. 1) is how far it nips in between the shoulders and the head.
+  // depth / headDepth = how deep each is for its width, fwd = how far the belly sticks out in front.
+  // roundDims(rd): where things sit, as fractions of the height (0 base .. 1 crown): tb the widest place, th the middle of the head, tj the join
+  var DIMS = new WeakMap();
   function roundDims(rd) {
-    var H = 2 * rd.belly + 2 * rd.head * (1 - rd.sink), cb = rd.belly, ch = H - rd.head, D = Math.max(ch - cb, 1e-3);
-    var yj = cb + (D * D + rd.belly * rd.belly - rd.head * rd.head) / (2 * D);
-    return { H: H, cb: cb, ch: ch, tb: cb / H, th: ch / H, tj: clamp(yj / H, 0.2, 0.9),
-      k: Math.max(1e-4, Math.min((rd.blend || 0) * rd.head, ch - rd.head, H - 2 * rd.belly)) };      // the smoothing never reaches the base or the crown, so both stay closed
+    var d = DIMS.get(rd); if (d) return d;
+    var hh = rd.head * 1.06, ch = rd.h - hh, top = ch - hh * 0.12, y, a, best = 0, tb = 0.3, tj = top * 0.95 / rd.h;
+    d = { H: rd.h, ch: ch, hh: hh, top: top, k: lerp(0.17, 0.05, rd.neck === undefined ? 0.4 : rd.neck), nb: lerp(2.3, 4.6, rd.square || 0), sq: lerp(2, 3, rd.square || 0) };
+    for (y = 0; y < top; y += rd.h / 200) { a = bodyW(rd, d, y); if (a > best) { best = a; tb = y / rd.h; } if (y > ch - hh && a > headW(rd, d, y)) tj = y / rd.h; }
+    d.tb = tb; d.th = ch / rd.h; d.tj = clamp(tj + 0.01, 0.2, 0.9); DIMS.set(rd, d); return d;
   }
-  // roundShape(rd, t): [half width, half depth, forward shift] at t = 0 (its base) .. 1 (its crown)
+  function bodyW(rd, d, y) {
+    var t = 2 * y / d.top - 1, w; if (t <= -1) return 0;
+    w = lerp(rd.belly, rd.chest, smooth((t + 0.75) / 1.5));
+    return w * (t > 0 ? 1 - Math.pow(t, 3) : Math.pow(1 - Math.pow(-t, d.nb), 1 / d.nb));        // below 0 past its top, so that it leaves the head alone gently
+  }
+  function headW(rd, d, y) { var t = (y - d.ch) / d.hh; return t <= -1 || t >= 1 ? 0 : rd.head * Math.pow(1 - Math.pow(Math.abs(t), 2.15), 1 / 2.15); }
+  // roundShape(rd, t): [half width, half depth, forward shift, squareness] at t = 0 (its base) .. 1 (its crown)
   function roundShape(rd, t) {
     t = clamp(t, 0, 1);
-    var d = roundDims(rd), y = t * d.H, lo = 0, hi = Math.max(rd.belly, rd.head) + d.k, i, x, a, c, h;
-    for (i = 0; i < 22; i++) {            // the edge of the two balls' smooth union at this height, by halving
-      x = (lo + hi) / 2;
-      a = Math.sqrt(x * x + (y - d.cb) * (y - d.cb)) - rd.belly; c = Math.sqrt(x * x + (y - d.ch) * (y - d.ch)) - rd.head;
-      h = Math.max(d.k - Math.abs(a - c), 0) / d.k;
-      if (Math.min(a, c) - h * h * d.k / 4 < 0) lo = x; else hi = x;
-    }
-    x = (lo + hi) / 2;
-    var dep = lerp(rd.depth, rd.headDepth === undefined ? rd.depth : rd.headDepth, smooth((t - d.tb) / Math.max(d.th - d.tb, 1e-3)));
-    return [x, x * dep, (rd.fwd || 0) * Math.exp(-Math.pow((t - d.tb) / 0.3, 2))];
+    var d = roundDims(rd), y = t * rd.h, a = bodyW(rd, d, y), c = headW(rd, d, y), h = Math.max(d.k - Math.abs(a - c), 0) / d.k, x, up = smooth((t - d.tj + 0.16) / 0.2);
+    x = c <= 0 && t < d.th ? Math.max(a, 0) : Math.max(a, c) + h * h * d.k / 4;
+    return [x, x * lerp(rd.depth, rd.headDepth === undefined ? rd.depth : rd.headDepth, up), (rd.fwd || 0) * Math.exp(-Math.pow((t - d.tb) / 0.3, 2)), lerp(d.sq, 2.12, up)];
   }
   Fig.roundDims = roundDims; Fig.roundShape = roundShape;
-  Fig.toonRamp = toonRamp;      // the three bands, shared with the museum's props (js/kit.js)
+  Fig.toonRamp = toonRamp;
   // armCurve(len, a1, a2): the line of an arm at rest whose upper half leans out by a1 and whose forearm hangs at a2
   // (radians from straight down), easing from one to the other through the elbow. Returns f(d) = [across, down (negative),
   // angle there] for a point d metres along the arm from the shoulder.
@@ -298,7 +337,6 @@
     };
   }
   Fig.armCurve = armCurve;
-  Fig.roundShape = roundShape;
   var TEMPLATES = {};
   Fig.template = function (def) { return TEMPLATES[def.id] || (TEMPLATES[def.id] = buildTemplate(def)); };
   // forget(id): drop a built character and free its geometry, texture and material. Dispose its figures first.
@@ -314,12 +352,42 @@
     if (rd) {             // stand-ins, so the rest of the builder finds the torso, neck and head it expects
       rdBot = b.leg - (rd.drop === undefined ? 0.09 : rd.drop);
       var rdTop = rdBot + rd.h, rdSh = rdBot + rd.h * (rd.shoulderT === undefined ? rdD.tj - 0.05 : rd.shoulderT), rdFace = rdBot + rd.h * (rd.faceT === undefined ? rdD.th : rd.faceT), rdF = roundAt(rdFace);
-      b = Object.assign({}, b, { torso: rdSh - b.leg, cap: 0, sq: rd.sq || 2, neck: [0, roundAt(rdSh)[0] * 0.8], head: { rx: rdF[0], ry: rdTop - rdFace, rz: rdF[1], z: rdF[2], sq: rd.sq || 2, taper: 0 } });
+      b = Object.assign({}, b, { torso: rdSh - b.leg, cap: 0, sq: rdF[3], neck: [0, roundAt(rdSh)[0] * 0.8], head: { rx: rdF[0], ry: rdTop - rdFace, rz: rdF[1], z: rdF[2], sq: rdF[3], taper: 0 } });
     }
     var hipY = b.leg, shY = hipY + b.torso, capH = b.cap === undefined ? 0.05 : b.cap, crotch = 0.09;
     var neckY = shY + capH, headY = neckY + b.neck[0], hd = b.head, hcy = rd ? rdFace : headY + hd.ry * 0.82, hcz = hd.z === undefined ? 0.012 : hd.z;
     var spineY = hipY + 0.28 * b.torso, chestY = hipY + 0.6 * b.torso;
     if (rd) { spineY = rdBot + rd.h * rdD.tj * 0.46; chestY = rdBot + rd.h * rdD.tj * 0.72; neckY = rdBot + rd.h * (rdD.tj - 0.08); headY = rdBot + rd.h * (rdD.tj - 0.03); }
+
+    // ---- round bodies: how far a place is from the body's surface (below 0 inside it), and which way that surface faces there
+    var TAB = [], TN = 160, j0;
+    if (rd) for (j0 = 0; j0 <= TN; j0++) TAB.push(roundShape(rd, j0 / TN));
+    function bodyDist(x, y, z) {
+      var c = 0.01, yy = clamp(y, rdBot + c, rdBot + rd.h - c), f = (yy - rdBot) / rd.h * TN, i = Math.min(TN - 1, Math.floor(f)), k = f - i, a = TAB[i], e = TAB[i + 1], over = Math.abs(y - yy);
+      var rx = lerp(a[0], e[0], k), rz = lerp(a[1], e[1], k), n = lerp(a[3], e[3], k), d;
+      d = (Math.pow(Math.pow(Math.abs(x) / rx, n) + Math.pow(Math.abs(z - lerp(a[2], e[2], k)) / rz, n), 1 / n) - 1) * Math.min(rx, rz);
+      d /= Math.sqrt(1 + Math.pow((e[0] - a[0]) * TN / rd.h, 2));                    // near the crown and the base the surface lies flat: across is further than out
+      return over ? Math.sqrt(over * over + Math.pow(Math.max(d + c, 0), 2)) - c : d;
+    }
+    function bodyNormal(x, y, z, out) {
+      var h = 0.004; out[0] = bodyDist(x + h, y, z) - bodyDist(x - h, y, z); out[1] = bodyDist(x, y + h, z) - bodyDist(x, y - h, z); out[2] = bodyDist(x, y, z + h) - bodyDist(x, y, z - h);
+      var l = Math.sqrt(out[0] * out[0] + out[1] * out[1] + out[2] * out[2]) || 1; out[0] /= l; out[1] /= l; out[2] /= l; return out;
+    }
+    // melt(): a part that grows out of the body instead of being stuck to it. Where it comes near the surface it swells a little
+    // (`fill`, metres) and its shading turns into the body's, so there is no seam. near: how far off that starts; upto: only this
+    // far down the part (part.along); pad: how thick the cloth on the body is there
+    function melt(part, o) {
+      var nn = normals(part), i, q = [0, 0, 0];
+      function k(i, x, y, z) { var a = part.along && o.upto ? 1 - smooth((part.along[i] - o.upto * 0.4) / (o.upto * 0.6)) : 1; return a <= 0 ? 0 : a * (1 - smooth((bodyDist(x, y, z) - (o.pad || 0)) / o.near)); }
+      if (o.fill) for (i = 0; i < part.pos.length / 3; i++) { var v = k(i, part.pos[i * 3], part.pos[i * 3 + 1], part.pos[i * 3 + 2]); v *= v * o.fill; part.pos[i * 3] += nn[i * 3] * v; part.pos[i * 3 + 1] += nn[i * 3 + 1] * v; part.pos[i * 3 + 2] += nn[i * 3 + 2] * v; }
+      part.fix = function (n, p) {
+        for (var i = 0; i < p.length / 3; i++) {
+          var a = i * 3, v = k(i, p[a], p[a + 1], p[a + 2]); if (v <= 0) continue; bodyNormal(p[a], p[a + 1], p[a + 2], q);
+          var x = lerp(n[a], q[0], v), y = lerp(n[a + 1], q[1], v), z = lerp(n[a + 2], q[2], v), l = Math.sqrt(x * x + y * y + z * z) || 1; n[a] = x / l; n[a + 1] = y / l; n[a + 2] = z / l;
+        }
+      };
+      return part;
+    }
 
     function add(part, paint, bone, ow) {
       var i, uv = part.uv;
@@ -345,7 +413,7 @@
       }
       return out;
     }
-    function torsoAt(y) { var s = shapeAt((y - hipY) / b.torso); return { rx: s[0], rz: s[1], z: s[2], sq: b.sq || 2 }; }
+    function torsoAt(y) { var s = shapeAt((y - hipY) / b.torso); return { rx: s[0], rz: s[1], z: s[2], sq: rd ? s[3] : b.sq || 2 }; }
     function torsoPt(x, y, pad) { var s = torsoAt(y); return s.z + (s.rz + (pad || 0)) * selli(x / (s.rx + (pad || 0)), s.sq); }
     function torsoW(y) {
       var d = 0.11 * b.torso, wc = smooth((y - (chestY - d)) / (2 * d)), ws = (1 - wc) * smooth((y - (spineY - d)) / (2 * d));
@@ -368,13 +436,13 @@
       for (j = 0, tq = -1; j < tRing.length; j++) {
         var te = tRing[j]; if (te - tq < 0.008 && te < 1) continue; tq = te;
         var ye = rdBot + te * rd.h, se = roundAt(ye);
-        rings.push({ y: ye, rx: Math.max(se[0], 1e-4), rz: Math.max(se[1], 1e-4), z: se[2], sq: b.sq, v: te, w: roundW(te) });
+        rings.push({ y: ye, rx: Math.max(se[0], 1e-4), rz: Math.max(se[1], 1e-4), z: se[2], sq: se[3], v: te, w: roundW(te) });
       }
       rT = rH = A.region(384, 256); PT = PH = new Painter(A, rT);
       PT.t = function (t) { return tv(hipY + t * b.torso); };
       PT.y = function (y) { return tv(y); };                                    // v for a height in metres
-      PT.x = function (x, t) { return 0.5 + Math.asin(clamp(x / shapeAt(t)[0], -1, 1)) / TAU; };
-      PT.at = function (x, y) { return [0.5 + Math.asin(clamp(x / roundAt(y)[0], -1, 1)) / TAU, tv(y)]; };
+      PT.at = function (x, y) { var q = roundAt(y); return [0.5 + Math.asin(spow(clamp(x / q[0], -1, 1), q[3] / 2)) / TAU, tv(y)]; };
+      PT.x = function (x, t) { return PT.at(x, hipY + t * b.torso)[0]; };
       PT.fill(col.top); PT.band(0, tv(rdBot + rd.h * (b.waist === undefined ? rdD.tb * 0.85 : b.waist)), col.bottom);
       PT.band(tv(rdBot + rd.h * (b.collar === undefined ? rdD.tj : b.collar)), 1, def.skin);              // above the join it is all head
       if (def.paint && def.paint.torso) def.paint.torso.call(def, PT);
@@ -412,10 +480,38 @@
     }
     if (f.blush) [1, -1].forEach(function (k) { var q = PH.at(k * (eyeX + 0.014), eyeY - 0.042); PH.dot(q[0], q[1], 11, f.blush, true); });
     if (def.paint && def.paint.head) def.paint.head.call(def, PH, { eyeX: eyeX, eyeY: eyeY });
-    if (rd) add(loft(rings, 28), rT); else add(xf(ball({ rx: hd.rx, ry: hd.ry, rz: hd.rz, sq: hd.sq, taper: hd.taper, rings: 14, segs: 20 }), { p: [0, hcy, hcz] }), rH, 'head');
+    if (rd) add(loft(rings, 32), rT, null, 1); else add(xf(ball({ rx: hd.rx, ry: hd.ry, rz: hd.rz, sq: hd.sq, taper: hd.taper, rings: 14, segs: 20 }), { p: [0, hcy, hcz] }), rH, 'head');
 
+    // ---- the face of a round body: glossy oval eyes that lie in the head, soft brows, a nose and ears that grow out of it
+    if (rd) {
+      var er = f.eyeR || 1, eyeZ = headPt(eyeX, eyeY), en = bodyNormal(eyeX, eyeY, eyeZ, [0, 0, 0]), ey = Math.atan2(en[0], en[2]), ep = -Math.asin(clamp(en[1], -1, 1)), dark = f.eyeCol || '#1d1a22';
+      var eye = function (q) { q.lit = true; return q; }, eL = [0.0128 * er, 0.0188 * er];
+      sym(eye(xf(ball({ rx: eL[0], ry: eL[1], rz: 0.0085, rings: 10, segs: 16 }), { p: [eyeX, eyeY, eyeZ], r: [ep, ey, 0], order: 'YXZ' })), dark, 'eyeL', 0).gloss = 1;
+      parts[parts.length - 1].gloss = 1;
+      [1, -1].forEach(function (k) {                 // the light in them: on the same side in both, a big one above and a small one below
+        [[0.32, 0.36, 0.30], [-0.36, -0.42, 0.15]].forEach(function (h, i) {
+          var x = k * eyeX + h[0] * eL[0], y = eyeY + h[1] * eL[1], q = eye(xf(ball({ rx: eL[0] * h[2], ry: eL[0] * h[2] * 1.12, rz: 0.0024, rings: 5, segs: 9 }), { p: [x, y, headPt(k * eyeX, eyeY) + 0.0072 + (k * h[0] < 0 ? 0.0012 : -0.0012) ], r: [ep, k * ey, 0], order: 'YXZ' }));
+          add(q, i ? '#8f8a9a' : '#ffffff', k > 0 ? 'eyeL' : 'eyeR', 0);
+        });
+      });
+      rest.eyeL = [eyeX, eyeY, eyeZ]; rest.eyeR = [-eyeX, eyeY, eyeZ];
+      var br = f.brow || [0.05, 0.009, 0], browY = eyeY + (f.browY || 0.055), bp = [];
+      for (j = 0; j <= 8; j++) { var bx = eyeX + (j / 8 - 0.5) * br[0], by = browY + (j / 8 - 0.5) * 2 * br[2] - Math.pow(j / 4 - 1, 2) * 0.005; bp.push([bx, by, headPt(bx, by) + br[1] * 0.25]); }
+      sym(eye(tube(bp, function (t) { return br[1] * (0.72 + 0.28 * Math.sin(Math.PI * Math.min(1, t * 1.15 + 0.1))); }, { rs: 8 })), f.browCol || def.hair, 'browL', 0);
+      rest.browL = [eyeX, browY, headPt(eyeX, browY)]; rest.browR = [-eyeX, browY, rest.browL[2]];
+      var nose = f.nose, noseY = hcy + f.noseY, noseZ = headPt(0, noseY), noseCol = f.noseCol || mix(def.skin, '#d4614f', 0.14);
+      add(melt(xf(ball({ rx: nose.r * (nose.w || 1), ry: nose.r * (nose.h || 1), rz: nose.r, rings: 10, segs: 16 }), { p: [0, noseY, noseZ + nose.r * 0.12] }), { near: nose.r * 0.55 }), noseCol, 'head', 0.7).gloss = 0.35;
+      var mY = hcy + f.mouthY, mw = f.mouthW, mp = [], lipCol = f.lip || mix(def.skin, '#5a1f24', 0.72);
+      for (j = 0; j <= 12; j++) { var mx = (j / 12 - 0.5) * mw, my = mY + 0.013 * (Math.pow(2 * mx / mw, 2) - 0.5); mp.push([mx, my, headPt(mx, my) + 0.001]); }
+      add(eye(tube(mp, f.lipR || 0.0046, { rs: 6 })), lipCol, 'mouth', 0);
+      add(eye(xf(ball({ rx: 0.02, ry: 0.023, rz: 0.005, rings: 7, segs: 12 }), { p: [0, mY - 0.004, headPt(0, mY - 0.004)] })), '#5b2230', 'mouthO', 0);
+      add(eye(xf(ball({ rx: 0.012, ry: 0.009, rz: 0.004, rings: 5, segs: 9 }), { p: [0, mY - 0.016, headPt(0, mY - 0.016) + 0.003] })), '#e0757c', 'mouthO', 0);
+      rest.mouth = rest.mouthO = [0, mY, headPt(0, mY)];
+      var earY = eyeY - 0.012, earX = headRx(earY);
+      if (f.ear) sym(melt(xf(ball({ rx: 0.017 * f.ear, ry: 0.036 * f.ear, rz: 0.026 * f.ear, rings: 9, segs: 14 }), { p: [earX * 0.985, earY, hcz - 0.006], r: [0, -0.3, -0.12] }), { near: 0.012 }), def.skin, 'head', 0.7);
+    } else {
     // ---- face: bead eyes, brows, nose, mouth, ears
-    var er = f.eyeR || 1, eyeZ = headPt(eyeX, eyeY), eyeTurn = Math.asin(clamp(eyeX / headRx(eyeY), -1, 1)) * 0.8, ink = def.ink || INK;
+    er = f.eyeR || 1; eyeZ = headPt(eyeX, eyeY); var eyeTurn = Math.asin(clamp(eyeX / headRx(eyeY), -1, 1)) * 0.8, ink = def.ink || INK;
     sym(xf(ball({ rx: 0.0155 * er, ry: 0.0215 * er, rz: 0.011, rings: 6, segs: 8 }), { p: [eyeX, eyeY, eyeZ - 0.002], r: [0, eyeTurn, 0] }), ink, 'eyeL', 0.25);
     add(xf(ball({ rx: 0.0042 * er, ry: 0.0042 * er, rz: 0.003, rings: 4, segs: 6 }), { p: [eyeX + 0.0045 * er, eyeY + 0.0075 * er, eyeZ + 0.0085] }), '#ffffff', 'eyeL', 0);
     add(xf(ball({ rx: 0.0042 * er, ry: 0.0042 * er, rz: 0.003, rings: 4, segs: 6 }), { p: [-eyeX + 0.0045 * er, eyeY + 0.0075 * er, eyeZ + 0.0085] }), '#ffffff', 'eyeR', 0);
@@ -424,24 +520,25 @@
       var c = Math.cos(a), si = Math.sin(a), x0 = eyeX + 0.0155 * er * c, y0 = eyeY + 0.0215 * er * si, x1 = x0 + f.lash * c, y1 = y0 + f.lash * si * 0.9;
       sym(tube([[x0, y0, headPt(x0, y0) + 0.004], [x1, y1, headPt(x1, y1) + 0.007]], function (t) { return 0.0042 - 0.0022 * t; }, { rs: 5 }), ink, 'eyeL', 0);
     });
-    var br = f.brow || [0.03, 0.0045, 0], browY = eyeY + (f.browY || 0.04), bp = [];
-    for (j = 0; j <= 4; j++) { var bx = eyeX + (j / 4 - 0.5) * br[0], by = browY + (j / 4 - 0.5) * 2 * br[2] - Math.pow(j / 2 - 1, 2) * 0.003; bp.push([bx, by, headPt(bx, by) + 0.003]); }
+    br = f.brow || [0.03, 0.0045, 0]; browY = eyeY + (f.browY || 0.04); bp = [];
+    for (j = 0; j <= 4; j++) { bx = eyeX + (j / 4 - 0.5) * br[0]; by = browY + (j / 4 - 0.5) * 2 * br[2] - Math.pow(j / 2 - 1, 2) * 0.003; bp.push([bx, by, headPt(bx, by) + 0.003]); }
     sym(tube(bp, br[1], { rs: 5 }), f.browCol || def.hair, 'browL', 0.3);
     rest.browL = [eyeX, browY, headPt(eyeX, browY)]; rest.browR = [-eyeX, browY, rest.browL[2]];
-    var nose = f.nose, noseY = hcy + f.noseY, noseZ = headPt(0, noseY), noseCol = f.noseCol || mix(def.skin, '#d4614f', 0.28), np;
+    nose = f.nose; noseY = hcy + f.noseY; noseZ = headPt(0, noseY); noseCol = f.noseCol || mix(def.skin, '#d4614f', 0.28); var np;
     if (nose.kind === 'ball') np = xf(ball({ rx: nose.r * (nose.w || 1), ry: nose.r * (nose.h || 1), rz: nose.r, rings: 8, segs: 10 }), { p: [0, noseY, noseZ + nose.r * 0.45] });
     else {       // a cone pointing forwards; `droop` tips it down (+) or up (-), `flat` squashes it into a wedge
       var L = nose.len, R = nose.r;
       np = xf(lathe([[R, -0.012], [R * 0.96, L * 0.25], [R * 0.72, L * 0.62], [R * 0.42, L * 0.9], [1e-5, L]], { segs: 10, depth: nose.flat || 1 }), { p: [0, noseY, noseZ - 0.004], r: [PI / 2 + (nose.droop || 0), 0, 0] });
     }
     add(np, noseCol, 'head', 0.7);
-    var mY = hcy + f.mouthY, mw = f.mouthW, mp = [];
-    for (j = 0; j <= 8; j++) { var mx = (j / 8 - 0.5) * mw, my = mY + 0.011 * (Math.pow(2 * mx / mw, 2) - 0.5); mp.push([mx, my, headPt(mx, my) + (f.mouthZ || 0) + 0.0025]); }
+    mY = hcy + f.mouthY; mw = f.mouthW; mp = [];
+    for (j = 0; j <= 8; j++) { mx = (j / 8 - 0.5) * mw; my = mY + 0.011 * (Math.pow(2 * mx / mw, 2) - 0.5); mp.push([mx, my, headPt(mx, my) + (f.mouthZ || 0) + 0.0025]); }
     add(tube(mp, f.lipR || 0.0042, { rs: 5 }), f.lip || mix(def.skin, '#4a1c22', 0.78), 'mouth', 0.3);
     add(xf(ball({ rx: 0.015, ry: 0.019, rz: 0.006, rings: 6, segs: 8 }), { p: [0, mY - 0.003, headPt(0, mY) + (f.mouthZ || 0) + 0.002] }), '#4a1c26', 'mouthO', 0.3);
     rest.mouth = rest.mouthO = [0, mY, headPt(0, mY)];
-    var earY = eyeY - 0.012, earX = headRx(earY);
+    earY = eyeY - 0.012; earX = headRx(earY);
     if (f.ear) sym(xf(ball({ rx: 0.011 * f.ear, ry: 0.027 * f.ear, rz: 0.019 * f.ear, rings: 6, segs: 8 }), { p: [earX * 0.99 + 0.004 * f.ear, earY, hcz - 0.012], r: [0, -0.35, 0] }), def.skin, 'head', 0.7);
+    }
 
     // ---- limbs: a tube with two bones, cloth down to `cover` (a fraction of its length from the top) and skin below
     function limb(o) {
@@ -467,11 +564,20 @@
       rr.push(ring(o.y1 + R0 * 0.9, 1e-5, 1));
       return loft(rr, o.segs || 10);
     }
+    // softLimb: the round body's arms and legs, one smooth shape from inside the body to the finger tips or the ankle.
+    // o.size(d) = [half across, half front to back] d metres down from the joint; o.w(d) = the bones that carry it there;
+    // stops = the d of each ring; total = the d that is v = 0 in its painting; o.shut: it ends in a round cap by itself
+    function softLimb(o) {
+      var rings = [], along = [], i, k, n = o.segs || 16;
+      for (i = o.stops.length - 1; i >= 0; i--) { var d = o.stops[i], q = o.size(d); rings.push({ x: o.x, z: o.z + (q[2] || 0), y: o.y - d, rx: Math.max(q[0], 1e-5), rz: Math.max(q[1], 1e-5), sq: q[3] || 2, v: clamp(1 - d / o.total, 0, 1), w: o.w(d) }); for (k = 0; k <= n; k++) along.push(d); }
+      var part = loft(rings, n); part.along = along; return part;
+    }
+    function spread(list) { list.sort(function (a, b) { return a - b; }); return list.filter(function (v, i) { return !i || i === list.length - 1 || v - list[i - 1] > 0.0025; }); }
     var ar = b.arm, shx = s1[0] - ar.r0 * (ar.inset === undefined ? 0.3 : ar.inset), shy = shY - ar.r0 * 0.3, shz = s1[2];
-    var ye = shy - ar.len * 0.5, yw = shy - ar.len, sleeve = ar.sleeve, aext = sleeve > 1 ? (sleeve - 1) * ar.len : 0;
-    var rA = A.region(64, 128), PA = new Painter(A, rA);
+    var ye = shy - ar.len * 0.5, yw = shy - ar.len, sleeve = ar.sleeve, hs = b.hand || 1, handCol = col.hand || def.skin, handLen = 0.128 * hs, aext = rd ? handLen : sleeve > 1 ? (sleeve - 1) * ar.len : 0;
+    var rA = A.region(96, 160), PA = new Painter(A, rA);
     PA.s = function (k) { return 1 - k * ar.len / (ar.len + aext); };       // k = fraction of the arm down from the shoulder
-    PA.fill(def.skin); PA.band(PA.s(sleeve), 1, col.sleeve || col.top);
+    PA.fill(rd ? handCol : def.skin); if (rd) PA.band(PA.s(1.03), 1, def.skin); PA.band(PA.s(sleeve), 1, col.sleeve || col.top);
     if (def.paint && def.paint.arm) def.paint.arm.call(def, PA);
     // The arm need not rest straight down: the upper arm can lean out from the shoulder by `tilt` and the forearm hang at
     // `hang` (radians from straight down; hang defaults to tilt), curving through the elbow, so the arm lies round a body
@@ -479,19 +585,57 @@
     var tl = ar.tilt || 0, tl2 = ar.hang === undefined ? tl : ar.hang, bendArm = armCurve(ar.len, tl, tl2);
     function out(q) { var c = bendArm(shy - q[1]), ox = q[0] - shx; return [shx + c[0] + ox * Math.cos(c[2]), shy + c[1] + ox * Math.sin(c[2]), q[2]]; }
     function lean(part) { return tl || tl2 ? warp(part, function (x, y, z) { return out([x, y, z]); }) : part; }
-    sym(lean(limb({ x: shx, z: shz, y1: shy, yj: ye, y0: yw, r: [ar.r0, lerp(ar.r0, ar.r1, 0.6), ar.r1], cover: sleeve, cloth: ar.cuff || 0.006, flare: ar.flare, ext: aext, upper: BI.armL, lower: BI.foreL, soft: rd ? ar.r0 * 0.9 : 0 })), rA);
-    var hs = b.hand || 1, handCol = col.hand || def.skin;
-    sym(lean(xf(ball({ rx: 0.023 * hs, ry: 0.05 * hs, rz: 0.037 * hs, rings: 7, segs: 10 }), { p: [shx, yw - 0.034 * hs, shz + 0.004] })), handCol, 'handL');
-    sym(lean(xf(ball({ rx: 0.0115 * hs, ry: 0.022 * hs, rz: 0.0125 * hs, rings: 5, segs: 8 }), { p: [shx - 0.005, yw - 0.02 * hs, shz + 0.036 * hs], r: [0.55, 0, 0] })), handCol, 'handL');
-
     var hx = b.hipGap, ya = b.ankle || 0.075, yk = ya + (hipY - ya) * 0.52;
-    var rL = A.region(64, 160), PL = new Painter(A, rL);
+    var rL = A.region(96, 128), PL = new Painter(A, rL);
     PL.s = function (k) { return 1 - k; };                                  // k = fraction of the leg down from the hip
     PL.fill(col.leg || def.skin); if (col.sock) PL.band(0, PL.s(col.sockTop || 0.82), col.sock);
     PL.band(PL.s(b.trouser), 1, col.bottom);
     if (def.paint && def.paint.leg) def.paint.leg.call(def, PL);
+    var sh = b.shoe, heel = sh.heel || 0.07, i1;
+    if (rd) {
+      // ---- arms: from under the shoulder, a little thinner at the wrist, into a mitten of a hand
+      var aL = ar.len, cov = sleeve * aL, cl = ar.cuff === undefined ? 0.008 : ar.cuff, stA = [-0.95, -0.8, -0.55, -0.25].map(function (k) { return k * ar.r0; });
+      for (i1 = 0; i1 <= 12; i1++) stA.push(i1 / 12 * aL); for (i1 = 1; i1 <= 10; i1++) stA.push(aL + handLen * Math.sin(i1 / 10 * PI / 2)); if (sleeve > 0.03) stA.push(cov - 0.012, cov - 0.003, cov, cov + 0.004);
+      var sizeA = function (d) {
+        var r, h, c;
+        if (d < 0) { c = Math.sqrt(Math.max(0, 1 - Math.pow(d / (ar.r0 * 0.955), 2))); return [ar.r0 * c, ar.r0 * c]; }
+        r = d < aL ? lerp(ar.r0, ar.r1, smooth(d / aL * 0.96)) : ar.r1;
+        if (d > aL) {
+          h = (d - aL) / handLen; c = h < 0.5 ? 1 : Math.pow(Math.max(0, 1 - Math.pow((h - 0.5) / 0.5, 2.3)), 1 / 2.3);
+          r = [lerp(ar.r1, 0.049 * hs, smooth(h / 0.4)) * c, lerp(ar.r1, 0.069 * hs, smooth(h / 0.45)) * c, 0.004 * smooth(h), 2.2];
+        } else r = [r, r];
+        if (d <= cov) { c = cl + (ar.flare || 0) * Math.pow(d / Math.max(cov, 0.01), 2.2); c *= d > cov - 0.0025 ? 0.55 : 1; r[0] += c; r[1] += c; }
+        return r;
+      };
+      var weighA = function (d) {
+        var c = 1 - smooth((d + ar.r0 * 0.9) / (ar.r0 * 2.2)), e = smooth((d - aL * 0.5 + 0.085) / 0.17), h = smooth((d - aL + 0.035) / 0.055);
+        return [BI.chest, c, BI.armL, (1 - c) * (1 - e), BI.foreL, (1 - c) * e * (1 - h), BI.handL, (1 - c) * e * h];
+      };
+      sym(melt(lean(softLimb({ x: shx, y: shy, z: shz, stops: spread(stA), size: sizeA, w: weighA, total: aL + aext })), { near: 0.045, fill: 0.012, upto: 0.17, pad: b.cloth || 0 }), rA);
+      var thumb = lean(xf(ball({ rx: 0.0225 * hs, ry: 0.041 * hs, rz: 0.0235 * hs, rings: 9, segs: 14 }), { p: [shx - 0.002, yw - 0.038 * hs, shz + 0.066 * hs], r: [-0.5, 0, 0] })); thumb.lit = true; sym(thumb, handCol, 'handL'); parts[parts.length - 1].lit = true;
+      // ---- legs: short and thick, straight out of the hips
+      var lL = hipY - ya, tr = b.trouser * lL, tc = b.trouserR === undefined ? 0.008 : b.trouserR, stL = [-0.9, -0.7, -0.4].map(function (k) { return k * b.legR[0]; });
+      for (i1 = 0; i1 <= 10; i1++) stL.push(i1 / 10 * lL); if (b.trouser > 0.03 && b.trouser < 0.9) stL.push(tr - 0.012, tr - 0.003, tr, tr + 0.004); if (b.trouser >= 0.9) tr = lL; stL.push(lL + 0.004, lL + 0.008);
+      var sizeL = function (d) {
+        var r, c; if (d < 0) { c = Math.sqrt(Math.max(0, 1 - Math.pow(d / (b.legR[0] * 0.905), 2))); return [b.legR[0] * c, b.legR[0] * c]; }
+        if (d > lL + 0.006) return [0, 0]; r = d < lL * 0.5 ? lerp(b.legR[0], b.legR[1], smooth(d / lL * 2)) : lerp(b.legR[1], b.legR[2], smooth(d / lL * 2 - 1));
+        if (d <= tr) { c = tc + (b.hem || 0) * Math.pow(d / Math.max(tr, 0.01), 2.2); r += c * (d > tr - 0.0025 && tr < lL ? 0.55 : 1); } else if (tr === lL) r += tc + (b.hem || 0) - 0.006;
+        return [r, r];
+      };
+      var weighL = function (d) { var c = 1 - smooth((d + 0.075) / 0.15), e = smooth((d - (hipY - yk) + 0.055) / 0.11); return [BI.hips, c, BI.thighL, (1 - c) * (1 - e), BI.shinL, (1 - c) * e]; };
+      sym(melt(softLimb({ x: hx, y: hipY, z: 0, stops: spread(stL), size: sizeL, w: weighL, total: lL }), { near: 0.06, fill: 0.004, upto: 0.16 }), rL);
+      // ---- shoes: a rounded upper with a low toe, on a thick sole
+      var boot = sh.kind === 'boot', upper = xf(ball({ rx: sh.w / 2, ry: sh.h * 0.66, rz: sh.len / 2, sq: 2.35, rings: 12, segs: 18 }), {});
+      warp(upper, function (x, y, z) { var k = z / (sh.len / 2); if (k > -0.1) y *= y > 0 ? 1 - 0.34 * smooth((k + 0.1) / 0.9) : 1; return [x * (1 - 0.07 * k * k), y, z]; });
+      sym(xf(upper, { p: [hx, sh.h * 0.5, sh.len / 2 - heel] }), sh.color, 'footL').gloss = sh.gloss === undefined ? 0.3 : sh.gloss; parts[parts.length - 1].gloss = parts[parts.length - 2].gloss;
+      sym(xf(ball({ rx: sh.w / 2 * 1.04, ry: 0.023, rz: sh.len / 2 * 1.035, sq: 2.6, rings: 7, segs: 18 }), { p: [hx, 0.023, sh.len / 2 - heel] }), sh.sole || '#f4f1ea', 'footL');
+      if (boot) sym(xf(lathe([[b.legR[2] - 0.01, ya - 0.045], [b.legR[2] + 0.014, ya - 0.03], [b.legR[2] + 0.018, ya + 0.02], [b.legR[2] + 0.02, ya + 0.05], [b.legR[2] + 0.012, ya + 0.062], [b.legR[2] - 0.01, ya + 0.06]], { segs: 18 }), { p: [hx, 0, 0] }), sh.color, 'shinL').gloss = 0.3;
+    } else {
+    sym(lean(limb({ x: shx, z: shz, y1: shy, yj: ye, y0: yw, r: [ar.r0, lerp(ar.r0, ar.r1, 0.6), ar.r1], cover: sleeve, cloth: ar.cuff || 0.006, flare: ar.flare, ext: aext, upper: BI.armL, lower: BI.foreL, soft: rd ? ar.r0 * 0.9 : 0 })), rA);
+    
+    sym(lean(xf(ball({ rx: 0.023 * hs, ry: 0.05 * hs, rz: 0.037 * hs, rings: 7, segs: 10 }), { p: [shx, yw - 0.034 * hs, shz + 0.004] })), handCol, 'handL');
+    sym(lean(xf(ball({ rx: 0.0115 * hs, ry: 0.022 * hs, rz: 0.0125 * hs, rings: 5, segs: 8 }), { p: [shx - 0.005, yw - 0.02 * hs, shz + 0.036 * hs], r: [0.55, 0, 0] })), handCol, 'handL');
     sym(limb({ x: hx, z: 0, y1: hipY, yj: yk, y0: ya, r: b.legR, cover: b.trouser, cloth: b.trouserR || 0.006, flare: b.hem, upper: BI.thighL, lower: BI.shinL, blend: 0.06, soft: rd ? b.legR[1] * 0.9 : 0 }), rL);
-    var sh = b.shoe, heel = sh.heel || 0.07;
     var shoe = ball({ rx: sh.w / 2, ry: sh.h * 0.62, rz: sh.len / 2, sq: 2.5, rings: 9, segs: 12 });
     warp(shoe, function (x, y, z) {
       var k = z / (sh.len / 2);
@@ -502,6 +646,7 @@
     sym(xf(shoe, { p: [hx, sh.h * 0.38, sh.len / 2 - heel] }), sh.color, 'footL');
     sym(xf(ball({ rx: sh.w / 2 * (sh.kind === 'point' ? 0.9 : 1.05), ry: 0.013, rz: sh.len / 2 * 1.03, sq: 2.5, rings: 4, segs: 12 }), { p: [hx, 0.012, sh.len / 2 - heel] }), sh.sole || INK, 'footL');
     if (sh.kind === 'boot') sym(xf(lathe([[b.legR[2] + 0.012, ya - 0.02], [b.legR[2] + 0.02, ya + 0.03], [b.legR[2] + 0.021, ya + 0.075], [b.legR[2] + 0.012, ya + 0.082]], { segs: 10 }), { p: [hx, 0, 0] }), sh.color, 'shinL');
+    }
 
     // ---- skirt or coat tails: hangs from the hips, and swings with whichever thigh is nearer
     if (b.skirt) {
@@ -531,7 +676,7 @@
       armTilt: tl, armHang: tl2, stiff: rd ? (rd.stiff === undefined ? 0.5 : rd.stiff) : 0, armClear: rd ? (rd.armClear === undefined ? 0.3 : rd.armClear) : 0 };
 
     // ---- hair, hats and props: the character's own function, with this kit
-    var X = { m: m, def: def, ball: ball, lathe: lathe, tube: tube, loft: loft, xf: xf, warp: warp, mirror: mirror, add: add, sym: sym, mix: mix,
+    var X = { m: m, def: def, melt: rd ? melt : null, bodyDist: rd ? bodyDist : null, ball: ball, lathe: lathe, tube: tube, loft: loft, xf: xf, warp: warp, mirror: mirror, add: add, sym: sym, mix: mix,
       round: rd ? { bot: rdBot, h: rd.h, join: rdBot + rdD.tj * rd.h, wide: rdBot + rdD.tb * rd.h } : null, headPt: headPt, headRx: headRx, torsoAt: torsoAt, torsoPt: torsoPt,
       // a shell that hugs the skull: hair, a beanie, a bandana. front/back/side set the edge (-1 chin .. 1 crown), band keeps only a strip
       shell: function (o) {
@@ -541,7 +686,7 @@
           for (var jj = 0; jj <= nrg; jj++) for (var ii = 0; ii <= segs; ii++) {
             var uu = ii / segs, ang = (uu - 0.5) * TAU, l0 = o.line ? o.line(ang) : lerp(o.front, o.back, (1 - Math.cos(ang)) / 2) + (o.side || 0) * Math.pow(Math.sin(ang), 2);
             var l1 = o.band ? Math.min(1, l0 + o.band) : 1, lv = lerp(l0, l1, Math.sin(jj / nrg * PI / 2)), yy = Math.min(hcy + lv * hd.ry, topY - 1e-4), q = roundAt(yy);
-            part.pos.push(spow(Math.sin(ang), e) * q[0] * sc, hcy + (yy - hcy) * sc, q[2] + spow(Math.cos(ang), e) * q[1] * sc);
+            part.pos.push(spow(Math.sin(ang), 2 / q[3]) * q[0] * sc, hcy + (yy - hcy) * sc, q[2] + spow(Math.cos(ang), 2 / q[3]) * q[1] * sc);
             part.uv.push(uu, jj / nrg); part.skin.push(null);
           }
           return grid(part, nrg + 1, segs + 1);
@@ -565,12 +710,12 @@
       // cling: a part laid on the body bends with it (each point follows the bones that carry the shell at its height)
       cling: function (part) { for (var i = 0; i < part.pos.length / 3; i++) part.skin[i] = roundW(clamp((part.pos[i * 3 + 1] - rdBot) / rd.h, 0, 1)); part.bone = undefined; return part; },
       // on: a place on the body: y metres up, `a` radians round from the front (+ towards the character's left), pad off the surface
-      on: function (y, a, pad) { var q = roundAt(y), e = 2 / (b.sq || 2); pad = pad || 0; return [spow(Math.sin(a), e) * (q[0] + pad), y, q[2] + spow(Math.cos(a), e) * (q[1] + pad)]; },
+      on: function (y, a, pad) { var q = roundAt(y), e = 2 / q[3]; pad = pad || 0; return [spow(Math.sin(a), e) * (q[0] + pad), y, q[2] + spow(Math.cos(a), e) * (q[1] + pad)]; },
       // layer: cloth over the body, from height y0 up to y1 and from angle a0 round to a1 (default: all the way round). Any of
       // these may be functions: y0(angle), y1(angle), pad(k, angle) with k = 0 at the hem .. 1 at the top, a0(k), a1(k).
       // hang: 1 lets it fall straight from the widest part of the body instead of tucking in under the belly.
       layer: function (o) {
-        var nr = o.rings || 10, ns = o.segs || 26, part = newPart(), e = 2 / (b.sq || 2), wide = roundAt(rdBot + rdD.tb * rd.h), wideY = rdBot + rdD.tb * rd.h, i, j;
+        var nr = o.rings || 10, ns = o.segs || 26, part = newPart(), e, wide = roundAt(rdBot + rdD.tb * rd.h), wideY = rdBot + rdD.tb * rd.h, i, j;
         function val(v, x, y) { return typeof v === 'function' ? v(x, y) : v; }
         var open = o.a0 !== undefined, cols = [], rows = [-1];
         for (i = 0; i <= ns; i++) cols.push(i / ns);
@@ -579,7 +724,7 @@
         rows.forEach(function (kr) {
           var k = clamp(kr, 0, 1), A0 = open ? val(o.a0, k) : -PI, A1 = open ? val(o.a1, k) : PI;
           cols.forEach(function (cr) {
-            var u = clamp(cr, 0, 1), a = lerp(A0, A1, u), y = lerp(val(o.y0, a), val(o.y1, a), k), q = roundAt(y).slice(), pad = val(o.pad === undefined ? 0.02 : o.pad, k, a);
+            var u = clamp(cr, 0, 1), a = lerp(A0, A1, u), y = lerp(val(o.y0, a), val(o.y1, a), k), q = roundAt(y).slice(), pad = val(o.pad === undefined ? 0.02 : o.pad, k, a); e = 2 / q[3];
             if (o.hang && y < wideY) { q[0] = lerp(q[0], wide[0], o.hang); q[1] = lerp(q[1], wide[1], o.hang); q[2] = lerp(q[2], wide[2], o.hang); }
             if (cr < 0 || cr > 1 || kr < 0 || kr > 1) pad = o.hang && kr < 0 ? pad - 0.022 : -0.004;
             part.pos.push(spow(Math.sin(a), e) * (q[0] + pad), y, q[2] + spow(Math.cos(a), e) * (q[1] + pad));
@@ -587,6 +732,20 @@
           });
         });
         return grid(part, rows.length, cols.length);
+      },
+      // hug: something with a thickness of its own laid on the body and standing out from it squarely (hair, above all): from the
+      // edge y0(angle) up to y1 (default: over the crown), `pad`(k, angle, y) metres thick, k = 0 at the edge .. 1 at the top.
+      // Its edge is rounded over; `lip` is how far up the rounding goes
+      hug: function (o) {
+        var nr = o.rings || 16, ns = o.segs || 40, part = newPart(), top = rdBot + rd.h, y1 = o.y1 === undefined ? top - 0.0006 : o.y1, i, j, q = [0, 0, 0], lip = o.lip || 0.16;
+        for (j = -1; j <= nr; j++) for (i = 0; i <= ns; i++) {
+          var a = (i / ns - 0.5) * TAU, k = Math.max(0, j / nr), y0 = typeof o.y0 === 'function' ? o.y0(a) : o.y0, y = lerp(y0, y1, Math.sin(k * PI / 2)), s = roundAt(y), e = 2 / s[3], x = spow(Math.sin(a), e) * s[0], z = s[2] + spow(Math.cos(a), e) * s[1];
+          var p = typeof o.pad === 'function' ? o.pad(k, a, y) : o.pad, r = k < lip ? Math.sqrt(Math.max(0, 1 - Math.pow(1 - k / lip, 2))) : 1; p = j < 0 ? -0.006 : lerp(0.35, 1, r) * p; bodyNormal(x, y, z, q);
+          if (k > 0.97) { var up = (k - 0.97) / 0.03; q[0] *= 1 - up; q[2] *= 1 - up; q[1] = lerp(q[1], 1, up); }
+          if (j === nr && o.y1 === undefined) x = z = 0;                    // closed over the crown
+          part.pos.push(x + q[0] * p, y + q[1] * p, z + q[2] * p); part.uv.push(i / ns, k); part.skin.push(null);
+        }
+        return grid(part, nr + 2, ns + 1);
       },
       // a piece of the atlas to paint on: P draws on it, r is what add() wants
       region: function (w, h, fill) { var r = A.region(w, h), P = new Painter(A, r); if (fill) P.fill(fill); return { r: r, P: P }; },
@@ -598,13 +757,34 @@
 
     // ---- one geometry
     var nv = 0, ni = 0;
+    // bake(): how much open sky each corner of a part sees (creases, armpits and the soles of the feet see little), by feeling
+    // outwards from it for the body, the arms, the legs and the floor; and how glossy the part is
+    var limbs = [];
+    if (rd) {
+      [[0.1, ar.len * 0.55], [ar.len * 0.55, ar.len + handLen * 0.6]].forEach(function (d) { limbs.push([out([shx, shy - d[0], shz]), out([shx, shy - d[1], shz]), ar.r1 * 0.95]); });
+      limbs.push([[hx, hipY - 0.02, 0], [hx, ya, 0], b.legR[1] * 0.95]);
+    }
+    function near(x, y, z) {
+      var d = Math.min(bodyDist(x, y, z), y + 0.004), i, l, k, a, b, c, dx, dy, dz, sx, w; 
+      for (i = 0; i < limbs.length; i++) { l = limbs[i]; a = l[0]; b = l[1]; for (k = -1; k <= 1; k += 2) { sx = x * k; dx = b[0] - a[0]; dy = b[1] - a[1]; dz = b[2] - a[2]; w = clamp(((sx - a[0]) * dx + (y - a[1]) * dy + (z - a[2]) * dz) / (dx * dx + dy * dy + dz * dz), 0, 1); c = Math.sqrt(Math.pow(sx - a[0] - dx * w, 2) + Math.pow(y - a[1] - dy * w, 2) + Math.pow(z - a[2] - dz * w, 2)) - l[2]; if (c < d) d = c; } }
+      return d;
+    }
+    function bake(p, n, sf, o) {
+      var i, a, x, y, z, occ, in0, q = [0, 0, 0], g = p.gloss === undefined ? 0.16 : p.gloss, S = [0.018, 0.05, 0.11], W = [0.28, 0.34, 0.38], k;
+      for (i = 0; i < p.pos.length / 3; i++) {
+        a = i * 3; x = p.pos[a]; y = p.pos[a + 1]; z = p.pos[a + 2]; sf[o + i * 2 + 1] = g; if (p.lit) { sf[o + i * 2] = 1; continue; }
+        in0 = p.fix ? bodyDist(x, y, z) : 0; if (in0 < 0) { bodyNormal(x, y, z, q); x -= q[0] * in0; y -= q[1] * in0; z -= q[2] * in0; }       // the hidden end of a limb: as if it were on the surface
+        for (occ = 0, k = 0; k < 3; k++) occ += W[k] * (1 - clamp(near(x + n[a] * S[k], y + n[a + 1] * S[k], z + n[a + 2] * S[k]) / S[k], 0, 1));
+        sf[o + i * 2] = clamp(1 - occ * 1.05, 0, 1);
+      }
+    }
     parts.forEach(function (p) { nv += p.pos.length / 3; ni += p.idx.length; });
-    var pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), si = new Uint16Array(nv * 4), sw = new Float32Array(nv * 4), ow = new Float32Array(nv);
+    var pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), si = new Uint16Array(nv * 4), sw = new Float32Array(nv * 4), ow = new Float32Array(nv), sf = new Float32Array(nv * 2);
     var idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), vo = 0, io = 0, far = [];
     function size(a) { var lo = [9, 9, 9], hi = [-9, -9, -9], i, k; for (i = 0; i < a.length; i++) { k = i % 3; if (a[i] < lo[k]) lo[k] = a[i]; if (a[i] > hi[k]) hi[k] = a[i]; } return Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]); }
     parts.forEach(function (p) {
       var c = p.pos.length / 3, i, k;
-      pos.set(p.pos, vo * 3); nor.set(normals(p), vo * 3); uv.set(p.uv, vo * 2);
+      var pn = normals(p); if (p.fix) p.fix(pn, p.pos); pos.set(p.pos, vo * 3); nor.set(pn, vo * 3); uv.set(p.uv, vo * 2); if (rd) bake(p, pn, sf, vo * 2);
       for (i = 0; i < c; i++) {
         var s = p.skin[i], o = (vo + i) * 4;
         ow[vo + i] = p.ow === undefined ? 1 : p.ow;
@@ -620,7 +800,7 @@
     });
     var geo = new T.BufferGeometry();
     geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.BufferAttribute(nor, 3)); geo.setAttribute('uv', new T.BufferAttribute(uv, 2));
-    geo.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new T.BufferAttribute(sw, 4)); geo.setAttribute('ow', new T.BufferAttribute(ow, 1)); geo.setIndex(new T.BufferAttribute(idx, 1));
+    geo.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new T.BufferAttribute(sw, 4)); if (Fig.toon) geo.setAttribute('ow', new T.BufferAttribute(ow, 1)); else if (rd) geo.setAttribute('soft', new T.BufferAttribute(sf, 2)); geo.setIndex(new T.BufferAttribute(idx, 1));
     geo.boundingSphere = new T.Sphere(new T.Vector3(0, m.H * 0.5, 0), m.H * 0.85);
     geo.boundingBox = new T.Box3(new T.Vector3(-m.H * 0.6, -0.1, -m.H * 0.6), new T.Vector3(m.H * 0.6, m.H * 1.3, m.H * 0.6));
 
@@ -629,7 +809,7 @@
 
     var tex = new T.CanvasTexture(A.canvas);
     tex.encoding = T.sRGBEncoding; tex.anisotropy = 4;
-    var mat = new T.MeshToonMaterial({ map: tex, gradientMap: toonRamp() });
+    var mat = Fig.toon ? new T.MeshToonMaterial({ map: tex, gradientMap: toonRamp() }) : soft({ map: tex, baked: !!rd, gloss: 0.12 });
     return { geo: geo, geoFar: geoFar, tex: tex, mat: mat, rest: rest, m: m, verts: nv, tris: ni / 3, trisFar: far.length / 3, atlas: A.canvas };
   }
 
@@ -855,7 +1035,7 @@
     },
     heels: function (p, t, g, f) {                    // hands behind him, rocking heel to toe, unconvinced
       var r = Math.sin(t * 1.3); p.footL[0] += 0.2 * Math.max(0, r) - 0.12 * Math.max(0, -r); p.footR[0] = p.footL[0]; p.pz = 0.03 * r; p.spine[0] = -0.06 + 0.05 * r;
-      at(p, f, 'L', 0.17, 0.68, -0.34, 1, [1, 0, -0.3]); at(p, f, 'R', 0.17, 0.66, -0.34, 1, [1, 0, -0.3]); p.head[0] = -0.1; p.head[2] = 0.1 * Math.sin(t * 0.6); p.browA = 0.22; p.browY = -0.2; p.smile = -0.35;
+      at(p, f, 'L', 0.17, 0.68, -0.34, 1, [1, 0, -0.3]); at(p, f, 'R', 0.17, 0.66, -0.34, 1, [1, 0, -0.3]); p.head[0] = -0.1; p.head[2] = 0.1 * Math.sin(t * 0.6); p.browA = 0.05; p.browY = 0.15; p.smile = 0.3;
     },
     tilt: function (p, t, g, f) {                     // hand to her chin, head right over on one side
       var k = dwell(t, 5.4, 0.7) * 2 - 1; at(p, f, 'R', 0.085, 0.885, 0.285, 1, [1, -0.7, 0]); at(p, f, 'L', 0.17, 0.68, 0.36, 1, [1, -0.4, 0]); p.head[2] = -0.2 * k; p.head[0] = -0.05; p.browY = 0.6; p.browA = -0.1; p.smile = 0.35;
@@ -886,7 +1066,7 @@
   ANIM.sketch = function (p, t, g, f) {
     stand(p, t, g, f, 0.2); if (!f.m.belly) { ADMIRE.sketch(p, t); return; }
     var up = dwell(t, 2.4, 0.4), w = Math.sin(t * 13), z = f.def.build.round.belly * f.def.build.round.depth + 0.14, y = f.m.H * 0.58;
-    at(p, f, 'L', 0.13, y - 0.04, z); at(p, f, 'R', 0.05 + 0.03 * w, y + 0.03 + 0.02 * Math.cos(t * 9), z + 0.02);
+    at(p, f, 'L', 0.12, y - 0.1, z - 0.03); at(p, f, 'R', 0.05 + 0.03 * w, y + 0.01 + 0.02 * Math.cos(t * 9), z - 0.045);
     p.head[0] = lerp(0.3, -0.1, up); p.browA = 0.14; p.smile = 0.2; p.post = 0.2;
   };
 
@@ -916,7 +1096,7 @@
     this.mesh = new T.SkinnedMesh(tp.geo, tp.mat); this.mesh.bindMode = T.DetachedBindMode; this.mesh.bind(this.skeleton, new T.Matrix4());
     this.mesh.castShadow = true; this.mesh.boundingSphere = tp.geo.boundingSphere.clone();
     this.root = new T.Group(); this.root.add(this.mesh);
-    if (opts.outline !== false) { this.ink = new T.SkinnedMesh(tp.geo, inkMaterial()); this.ink.bindMode = T.DetachedBindMode; this.ink.bind(this.skeleton, this.mesh.bindMatrix); this.ink.boundingSphere = tp.geo.boundingSphere.clone(); this.root.add(this.ink); }
+    if (Fig.toon && opts.outline !== false) { this.ink = new T.SkinnedMesh(tp.geo, inkMaterial()); this.ink.bindMode = T.DetachedBindMode; this.ink.bind(this.skeleton, this.mesh.bindMatrix); this.ink.boundingSphere = tp.geo.boundingSphere.clone(); this.root.add(this.ink); }
     this.off = { thigh: new T.Vector3(tp.m.hipX, 0, 0), shin: new T.Vector3(0, -tp.m.thighLen, 0), foot: new T.Vector3(0, -tp.m.shinLen, 0) };
     this.browRest = this.bones.browL.position.y;
     this.pose = newPose(); this.q = POSED.map(function () { return new T.Quaternion(); }); this.qFrom = POSED.map(function () { return new T.Quaternion(); }); this.qTo = POSED.map(function () { return new T.Quaternion(); });
@@ -1027,12 +1207,11 @@
     return this;
   };
   // its own copies of the shared materials, for one that is drawn differently from the rest (the player fades up close)
-  Figure.prototype.own = function () { this.mesh.material = this.mesh.material.clone(); if (this.ink) this.ink.material = inkMaterial(true); return this; };
+  Figure.prototype.own = function () { this.mesh.material = copyOf(this.mesh.material); return this; };
   // far(true): the same figure from far fewer triangles, for one that is small on the screen
   Figure.prototype.far = function (on) { var g = on ? this.template.geoFar : this.template.geo; if (this.mesh.geometry !== g) { this.mesh.geometry = g; if (this.ink) this.ink.geometry = g; } return this; };
   Figure.prototype.dispose = function () { this.skeleton.dispose(); if (this.root.parent) this.root.parent.remove(this.root); };
 
   Fig.create = function (def, opts) { return new Figure(def, opts); };
   Fig.heightOf = function (def) { return Fig.template(def).m.H; };
-  Fig.setOutline = function (w) { uOutline.value = w; };
 })();

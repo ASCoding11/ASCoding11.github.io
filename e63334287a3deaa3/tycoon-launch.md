@@ -24,7 +24,6 @@ ready to paste. Nothing in this file is live. Opening them is the owners' decisi
 9. What's new: save its entry as one new file in `news/`. No version or date: the merge adds them.
 10. Pictures: check that `preview.jpg` still looks like the game. If you take a new one (1920 x 1200), run
     `python3 .github/scripts/previews.py e63334287a3deaa3/<folder>` and remake the 560 x 350 thumbnail in `m/thumbs/`.
-    **Idle Woodshop Tycoon needs a new one:** its picture still shows the old green pads, and they are yellow now.
 11. `README.md`: take "preview, admin page only" out of the game's section and out of the "Search engines" list, and
     remove its preview button from the admin page.
 
@@ -55,7 +54,7 @@ Back Room card:
 ```html
       <article class="project gc">
         <a class="shot" href="/e63334287a3deaa3/heartwood/" aria-label="Open Idle Woodshop Tycoon" tabindex="-1">
-          <img src="/e63334287a3deaa3/heartwood/preview.jpg" srcset="/e63334287a3deaa3/heartwood/preview-640.webp 640w, /e63334287a3deaa3/heartwood/preview-1280.webp 1280w, /e63334287a3deaa3/heartwood/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Idle Woodshop Tycoon in play, a bright low-poly lumber camp on green grass seen from above: the lumberjack in a red plaid shirt and yellow hat stands by the sawmill, helpers carry tall stacks of logs from the pine trees, a straight line of colourful customers waits at a striped counter where a cashier serves them, and dashed yellow upgrade pads stand in groups with YOUR GEAR, CREW and SHOP painted on the ground." width="1920" height="1200" loading="lazy">
+          <img src="/e63334287a3deaa3/heartwood/preview.jpg" srcset="/e63334287a3deaa3/heartwood/preview-640.webp 640w, /e63334287a3deaa3/heartwood/preview-1280.webp 1280w, /e63334287a3deaa3/heartwood/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Idle Woodshop Tycoon in play, a bright low-poly lumber camp on green grass seen from above: the lumberjack in a red plaid shirt and yellow hat holds a tall stack of logs between the pine trees and the sawmill, helpers carry planks, a straight line of colourful customers waits at a striped counter where a cashier serves them, and dashed yellow upgrade pads stand in groups with YOUR GEAR, CREW and SHOP painted on the ground." width="1920" height="1200" loading="lazy">
           <span class="gc-genre"><b style="margin:0 6px 0 -4px;padding:1px 6px;border-radius:999px;background:#3f6b52;color:#fff;font-weight:700">New</b>Idle arcade</span>
           <span class="gc-cover" aria-hidden="true">Idle Woodshop Tycoon</span>
         </a>
@@ -108,7 +107,7 @@ Spanish for the card and the phone row (`es.js`):
     "Start a new camp for Legacy points that raise all your income for good": "Empieza un campamento nuevo y gana puntos de Legado que suben tus ingresos para siempre",
     "WASD or the arrow keys to walk, or hold the mouse button and point. On a phone, drag anywhere for a joystick. Works either way up. Pick Low, Medium or High graphics in Settings.": "WASD o las flechas para caminar, o mantén pulsado el botón del mouse y apunta. En el móvil, arrastra en cualquier parte para usar un joystick. Funciona en vertical y en horizontal. Elige gráficos bajos, medios o altos en Ajustes.",
     "Chop trees, serve a line of customers and hire a lumber crew. Just keep them awake.": "Tala árboles, atiende una fila de clientes y contrata un equipo de leñadores. Eso sí, que no se duerma.",
-    "Idle Woodshop Tycoon in play, a bright low-poly lumber camp on green grass seen from above: the lumberjack in a red plaid shirt and yellow hat stands by the sawmill, helpers carry tall stacks of logs from the pine trees, a straight line of colourful customers waits at a striped counter where a cashier serves them, and dashed yellow upgrade pads stand in groups with YOUR GEAR, CREW and SHOP painted on the ground.": "Idle Woodshop Tycoon en juego, un aserradero alegre de pocos polígonos visto desde arriba: el leñador de camisa roja a cuadros y gorro amarillo está junto a la sierra, los ayudantes llevan pilas altas de troncos desde los pinos, una fila de clientes de colores espera en un mostrador a rayas donde atiende un cajero, y hay placas amarillas de mejora agrupadas con YOUR GEAR, CREW y SHOP pintados en el suelo.",
+    "Idle Woodshop Tycoon in play, a bright low-poly lumber camp on green grass seen from above: the lumberjack in a red plaid shirt and yellow hat holds a tall stack of logs between the pine trees and the sawmill, helpers carry planks, a straight line of colourful customers waits at a striped counter where a cashier serves them, and dashed yellow upgrade pads stand in groups with YOUR GEAR, CREW and SHOP painted on the ground.": "Idle Woodshop Tycoon en juego, un aserradero alegre de pocos polígonos visto desde arriba: el leñador de camisa roja a cuadros y gorro amarillo está junto a la sierra, los ayudantes llevan pilas altas de troncos desde los pinos, una fila de clientes de colores espera en un mostrador a rayas donde atiende un cajero, y hay placas amarillas de mejora agrupadas con YOUR GEAR, CREW y SHOP pintados en el suelo.",
 ```
 
 Phone row:
@@ -345,7 +344,7 @@ Back Room card:
         </a>
         <div class="body">
           <h3>Idle Garage Tycoon</h3>
-          <p class="gc-blurb">Fix cars in a shower of coins and build a rusty two-bay garage into a hypercar empire, then drive and race the cars you collect.</p>
+          <p class="gc-blurb">Fix cars in a shower of coins and build a rusty one-bay garage into a hypercar empire, then drive and race the cars you collect.</p>
           <ul class="gc-chips" aria-label="At a glance"><li>Solo</li><li>15 cars</li><li>Tycoon</li><li>Saves itself</li></ul>
           <details class="gc-more">
             <summary aria-label="More about Idle Garage Tycoon"><span aria-hidden="true"></span></summary>
@@ -377,7 +376,7 @@ Spanish for the card and the phone row (`es.js`):
     "More about Idle Garage Tycoon": "Más sobre Idle Garage Tycoon",
     "Car tycoon": "Magnate de autos",
     "New · Car tycoon": "Nuevo · Magnate de autos",
-    "Fix cars in a shower of coins and build a rusty two-bay garage into a hypercar empire, then drive and race the cars you collect.": "Arregla autos entre lluvias de monedas y convierte un taller oxidado de dos puestos en un imperio de hiperdeportivos; luego maneja y corre con los autos que coleccionas.",
+    "Fix cars in a shower of coins and build a rusty one-bay garage into a hypercar empire, then drive and race the cars you collect.": "Arregla autos entre lluvias de monedas y convierte un taller oxidado de un solo puesto en un imperio de hiperdeportivos; luego maneja y corre con los autos que coleccionas.",
     "15 cars": "15 autos",
     "Tycoon": "Magnate",
     "A bright third-person garage tycoon. Fix customers' cars with your own hands, step on glowing pads to build, then hire a crew (mechanics, a cashier, a valet, a detailer and a foreman) who run the shop without you, as long as you catch them slacking. Grow from a backyard garage to a glass showroom, a collector gallery and new districts on the coast and in the valley.": "Un alegre magnate de taller en tercera persona. Arregla los autos de los clientes con tus propias manos, pisa las placas brillantes para construir y contrata un equipo (mecánicos, un cajero, un valet, un detallista y un capataz) que lleve el taller sin ti, siempre que lo pilles holgazaneando. Pasa de un taller de barrio a una sala de exhibición de cristal, una galería de colección y barrios nuevos en la costa y en el valle.",
@@ -438,7 +437,7 @@ What's new (`news/idle-garage-tycoon.json`):
     "Tycoon"
   ],
   "items": [
-    "Start with a rusty two-bay garage and one old hatchback, and build it into a hypercar empire.",
+    "Start with a rusty one-bay garage and one old hatchback, and build it into a hypercar empire.",
     "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.",
     "Hire a crew who run the garage without you, and catch them when they nap on the job.",
     "Restore wrecks, sell from your showroom and fill a collection book of 15 cars in seven rarities.",
@@ -448,7 +447,7 @@ What's new (`news/idle-garage-tycoon.json`):
     "New game: Idle Garage Tycoon": "Juego nuevo: Idle Garage Tycoon",
     "Idle Garage Tycoon": "Idle Garage Tycoon",
     "Tycoon": "Magnate",
-    "Start with a rusty two-bay garage and one old hatchback, and build it into a hypercar empire.": "Empieza con un taller oxidado de dos puestos y un hatchback viejo, y conviértelo en un imperio de hiperdeportivos.",
+    "Start with a rusty one-bay garage and one old hatchback, and build it into a hypercar empire.": "Empieza con un taller oxidado de un solo puesto y un hatchback viejo, y conviértelo en un imperio de hiperdeportivos.",
     "Fix cars with your own hands and watch the coins fly in. Back-to-back jobs build a combo, and golden lucky customers tip big.": "Arregla autos con tus propias manos y mira cómo vuelan las monedas. Los trabajos seguidos arman un combo y los clientes de la suerte dorados dejan grandes propinas.",
     "Hire a crew who run the garage without you, and catch them when they nap on the job.": "Contrata un equipo que lleve el taller sin ti y píllalo cuando se duerma en el trabajo.",
     "Restore wrecks, sell from your showroom and fill a collection book of 15 cars in seven rarities.": "Restaura chatarras, vende en tu sala y completa un álbum de 15 autos en siete rarezas.",

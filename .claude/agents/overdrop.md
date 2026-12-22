@@ -11,7 +11,7 @@ Overdrop (Back Room; formerly Rollaway, and the folder, saved data, stats names 
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/rollaway/`: `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/rollaway/`: `city.js` (the city and the glow), `es.js`, `index.html`, `preview.jpg`, `skyway.js` (models and materials)
 - Docs: the bullet for `e63334287a3deaa3/rollaway/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/rollaway.jpg`.
 

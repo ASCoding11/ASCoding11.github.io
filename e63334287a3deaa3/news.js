@@ -117,6 +117,19 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.145', title: 'Sloped now drops through a whole city at night', kind: 'feature',
+     cover: 'A whole city below you', tags: ['Sloped'], items: [
+      'Look down: streets full of traffic, a river, highways and flying cars, with six kinds of skyscraper rushing past.',
+      'Every hazard is a real machine now: ribbed rollers, swinging hammers on gantries, crushers on rails and bladed rotors.',
+      'The track is bolted steel plates that catch the glow of its own edges, and your ball rolls in a steel cage that lights up in its colour.',
+      'Same courses, same speed, same bests. On a slow computer, set Graphics to Low in Settings.']},
+    {date: '2026-12-22', version: '2.144', title: 'Sky Duel has a whole new sky, and new planes to fill it', kind: 'feature',
+     cover: 'New planes, new world!', tags: ['Sky Duel'], items: [
+      'All four planes are rebuilt, with a pilot at the controls, real engines, and wing flaps and tails that move as you turn',
+      'Fly over snowy peaks, striped red canyons and blue lakes, and look for the sailing boats, the little villages and the lighthouse',
+      'Fluffier clouds to fly through, and a new view from every cockpit',
+      'Each ring now shows what it gives you: a spanner, a missile or a flare',
+      'Pick your plane from pictures of the real thing, in your colour']},
     {date: '2026-12-22', version: '2.143', title: 'Tower Defense is a real little world now', kind: 'feature',
      cover: 'Brand-new 3D look!', tags: ['Tower Defense'], items: [
       'All six towers are rebuilt, and each one changes as it levels up: crossbows, barrel mortars, a swinging frost bell, sparking coils, lances and a golden sun',

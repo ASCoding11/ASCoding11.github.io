@@ -45,7 +45,7 @@
   AI.line = function (key, g) {
     var l = LINES[key]; if (!l) return '';
     var s = l[Math.floor(Math.random() * l.length)];
-    return s.replace('{p}', placeName(g ? g.pos : RP.G.player.pos)).replace('{c}', 'wall');
+    return RP.t(s, { p: RP.t(placeName(g ? g.pos : RP.G.player.pos)), c: RP.t('wall') });
   };
   function placeName(p) {
     var S = RP.map && RP.map.spots, best = 'town', bd = 1e9;
@@ -584,7 +584,7 @@
     l = M.clamp(l, 0, 5); if (l === AL.level) return;
     var up = l > AL.level; AL.level = l;
     if (up) {
-      RP.Audio.radio(); RP.emit('sub', 'Radio: ' + RADIO[Math.min(RADIO.length - 1, l - 1)].replace('{p}', placeName(RP.G.player.pos)), 3);
+      RP.Audio.radio(); RP.emit('sub', 'Radio: ' + RP.t(RADIO[Math.min(RADIO.length - 1, l - 1)], { p: RP.t(placeName(RP.G.player.pos)) }), 3);
       RP.Audio.ui('alert');
       if (l >= 3) RP.Audio.alarm(true);
       AL.reinfT = 3 + Math.random() * 3;

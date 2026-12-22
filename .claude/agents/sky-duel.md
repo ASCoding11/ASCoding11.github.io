@@ -7,11 +7,11 @@ You are the specialist for **Sky Duel**, a game on Arjun's site (ascoding11.gith
 
 ## What it is
 
-Sky Duel (Back Room), an original arcade dogfighting game for up to 8 planes (three.js r128 with `../autores.js`; one self-contained `index.html`, everything drawn and synthesised in code). **Modes:** Duel (1v1), free-for-all and 2v2 (Blue vs Orange), first to the kill target (5 to 20) or most kills when the clock runs out; solo against bots, or online. **The map** is one height function (`terrainRaw`, whole-number hash noise so every browser builds the same land) sampled on a 150 × 150 grid over 6 km: green hills, lakes and sharp peaks in the west, a red-rock plateau cut by canyons in the east (`CANYONS` are the centre lines), a ring of mountains round it, and clouds you can fly through (the screen whites out inside one). `terrainH` reads the same two triangles per grid square that the mesh draws, so what you see is what you hit. Past `ARENA_R` a pilot gets 8 seconds to turn back.
+Sky Duel (Back Room), an original arcade dogfighting game for up to 8 planes (three.js r128 with `../autores.js`; the game in `index.html`, planes in `airframes.js`, land and sky in `landscape.js`, everything drawn and synthesised in code). **Modes:** Duel (1v1), free-for-all and 2v2 (Blue vs Orange), first to the kill target (5 to 20) or most kills when the clock runs out; solo against bots, or online. **The map** is one height function (`terrainRaw`, whole-number hash noise so every browser builds the same land) sampled on a 150 × 150 grid over 6 km: green hills, lakes and sharp peaks in the west, a red-rock plateau cut by canyons in the east (`CANYONS` are the centre lines), a ring of mountains round it, and clouds you can fly through (the screen whites out inside one). `terrainH` reads the same two triangles per grid square that the mesh draws, so what you see is what you hit. Past `ARENA_R` a pilot gets 8 seconds to turn back.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/sky-duel/`: `es.js`, `hangar.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/sky-duel/`: `airframes.js`, `es.js`, `hangar.js`, `index.html`, `landscape.js`, `preview.jpg`
 - Docs: the bullet for `e63334287a3deaa3/sky-duel/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/sky-duel/"` with `data-invite="vq"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/sky-duel.jpg`.
