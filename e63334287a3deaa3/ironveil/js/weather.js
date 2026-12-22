@@ -18,7 +18,7 @@
   'use strict';
   const MO = window.MO, W = MO.weather = { wind: new THREE.Vector3(), drift: new THREE.Vector3(), gust: 1, fires: [] };
   const R01 = Math.random, rr = (a) => (Math.random() - 0.5) * a, NL = 8, ND = 8;
-  let S = null, mood = null, low = false, snowy = false, flakes = [], puffs, flames, smoke, stepFx = 0, slideT = 0, enT = 0;
+  let S = null, mood = null, low = false, snowy = false, flakes = [], puffs, flames, smoke, stepFx = 0, slideT = 0, enT = 0, warm = false;
   const amb = new THREE.Vector3(), lp = [], lc = [], ld = [], dry = [], dryY = [];
   for (let i = 0; i < NL; i++) { lp.push(new THREE.Vector3(0, -1e4, 0)); lc.push(new THREE.Vector3()); ld.push(1); }
   for (let i = 0; i < ND; i++) { dry.push(new THREE.Vector4(1e6, 1e6, 1e6, 1e6)); dryY.push(-1e6); }
@@ -56,11 +56,11 @@
   }
 
   /* ---- particles simulated on the CPU, in fixed pools: powder (lit, alpha), flames and embers (additive), smoke (alpha) */
-  const PV = `attribute vec3 iPos; attribute vec4 iData; attribute vec3 iCol; attribute vec3 iCol2; attribute vec3 iVel; attribute vec2 iX; varying vec2 vUv; varying vec4 vCol; varying vec3 vX; varying float vD;
+  const PV = `uniform float uTurn; attribute vec3 iPos; attribute vec4 iData; attribute vec3 iCol; attribute vec3 iCol2; attribute vec3 iVel; attribute vec2 iX; varying vec2 vUv; varying vec4 vCol; varying vec3 vX; varying float vD;
     void main(){ vec4 mv = viewMatrix * vec4(iPos, 1.0); float s = iData.x, r = iData.y; vec2 c = position.xy;
       if (iX.y > 0.5) { vec3 vv = (viewMatrix * vec4(iVel, 0.0)).xyz; vec2 d = normalize(vv.xy + vec2(1e-5)); mv.xy += d * c.y * (s + length(vv.xy) * 0.035) + vec2(-d.y, d.x) * c.x * max(s * 0.35, -mv.z * 0.0012); }      // an ember: a streak along its motion
       else mv.xy += vec2(c.x * cos(r) - c.y * sin(r), c.x * sin(r) + c.y * cos(r)) * s;
-      gl_Position = projectionMatrix * mv; vUv = position.xy + 0.5; vCol = vec4(mix(iCol, iCol2, iData.w), iData.z); vX = vec3(iX, iData.w); vD = -mv.z; }`;
+      gl_Position = projectionMatrix * mv; vUv = position.xy + 0.5; vCol = vec4(mix(iCol, iCol2, min(1.0, iData.w * uTurn)), iData.z); vX = vec3(iX, iData.w); vD = -mv.z; }`;
   const NOISE = `float hh(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
     float nn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hh(i), hh(i + vec2(1, 0)), f.x), mix(hh(i + vec2(0, 1)), hh(i + vec2(1, 1)), f.x), f.y); }`;
   const FLAME = `precision highp float; uniform float uTime; varying vec2 vUv; varying vec4 vCol; varying vec3 vX; ${NOISE}
@@ -84,7 +84,7 @@
       this.p = f(3); this.v = f(3); this.life = f(1); this.max = f(1); this.size = f(1); this.grow = f(1); this.rot = f(1); this.spin = f(1); this.a = f(1); this.drag = f(1); this.grav = f(1); this.fin = f(1);
       const g = this.geo = quad(), at = (k) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n * k), k); a.setUsage(THREE.DynamicDrawUsage); return a; };
       g.setAttribute('iPos', this.aP = at(3)); g.setAttribute('iData', this.aD = at(4)); g.setAttribute('iCol', this.aC = at(3)); g.setAttribute('iCol2', this.aC2 = at(3)); g.setAttribute('iVel', this.aV = at(3)); g.setAttribute('iX', this.aX = at(2));
-      const m = new THREE.ShaderMaterial({ vertexShader: PV, fragmentShader: frag, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: uniforms || {} });
+      const m = new THREE.ShaderMaterial({ vertexShader: PV, fragmentShader: frag, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: Object.assign({ uTurn: { value: 1 } }, uniforms) });
       this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = order; S.add(this.mesh);
     }
     /* position, velocity, life (s), size and growth (m, m/s), colour at birth and at death, alpha, drag, gravity (negative
@@ -122,10 +122,10 @@
     if (mood.snowfall) { fall(Math.round(7000 * k * mood.snowfall), [38, 24, 38], 0.03, 1.15, 1, false, 0.35, 24);
       fall(Math.round(420 * k * mood.snowfall), [7, 5, 7], 0.03, 1.6, 1.35, false, 0.12, 3.2, 0.4, 0.45); }      // the near layer: flakes streaking past your eyes, thin and faint (drawn whole and opaque they looked like saucers)
     if (mood.ash) fall(Math.round(1800 * k * mood.ash), [30, 14, 30], 0.007, 0.12, 0.55, true, 0.4, 18);
-    const fu = { uTime: MO.shared.uTime }, su = { uFog: { value: MO.sky.fogColor }, uFogD: { value: mood.fogD || 0.01 } };
+    const fu = { uTime: MO.shared.uTime }, su = { uFog: { value: MO.sky.fogColor }, uFogD: { value: mood.fogD || 0.01 }, uTurn: { value: 2.2 } };      // (uTurn: how much sooner than its life the smoke loses the fire's glow: dark by half way up)
     puffs = new Pool(low ? 220 : 340, SMOKE, false, 16, { uFog: { value: MO.sky.fogColor }, uFogD: { value: (mood.fogD || 0.01) * 0.6 } });
     flames = new Pool(low ? 420 : 640, FLAME, true, 21, fu); smoke = new Pool(low ? 300 : 460, SMOKE, false, 15, su);
-    for (const f of MO.props.burning) W.fire(f.x, f.y, f.z, f.s, f);
+    for (const f of MO.props.burning) W.fire(f.x, f.y, f.z, f.s, f); warm = W.fires.length > 0;
     // no snow under the first eight roofs (MO.props.dry), up to their ceilings
     for (let i = 0; i < ND; i++) { const d = MO.props.dry[i]; if (d) { dry[i].set(d.minX, d.minZ, d.maxX, d.maxZ); dryY[i] = d.y !== undefined ? d.y : d.maxY - 1; } else { dry[i].set(1e6, 1e6, 1e6, 1e6); dryY[i] = -1e6; } }
     MO.on('reflect', (on) => { for (const m of flakes) m.visible = !on; flames.mesh.visible = !on; puffs.mesh.visible = !on; });
@@ -180,6 +180,16 @@
     for (let i = 0; i < list.length; i++) { const s = list[i]; if (!s || !s.alive || !(s.speed > 1.3) || (s.y || 0) > 0.3) continue;
       const d = Math.hypot(s.x - pp.x, s.z - pp.z); if (d > 40 || R01() > s.speed * 0.13) continue; if (!W.snowAt(s.x, 0, s.z, 1)) continue; powder(s.x, 0, s.z, 0.8, rr(1), rr(1)); } };
 
+  /* the fires: flames, embers and smoke, fed less the farther they are */
+  function burn(dt, pp) {
+    for (const f of W.fires) { const d = Math.hypot(f.x - pp.x, f.z - pp.z); if (d > 150) continue; const s = f.s, nearK = d < 70 ? 1 : 0.45;
+      f.ft += dt * 40 * s * nearK; f.et += dt * 7 * s * nearK; f.st += dt * (d < 90 ? 10 : 5) * f.sm * (0.6 + 0.4 * s); f.t += dt;
+      while (f.ft > 1) { f.ft -= 1; const core = R01() < 0.3, sz = (core ? 0.45 : 0.75 + R01() * 0.55) * s, up = (core ? 0.9 : 1.3 + R01() * 1.3) * Math.sqrt(s);
+        flames.add(f.x + rr(core ? 0.5 : 1.0) * s, f.y + R01() * 0.25 * s, f.z + rr(core ? 0.5 : 1.0) * s, rr(0.4), up, rr(0.4), core ? 0.3 + R01() * 0.2 : 0.45 + R01() * 0.45, sz, -0.35 * s, 1, 1, 1, 0.8, 0.7, 0.6, 0.95, 1.2, -0.6, rr(1.5), 0, 1); }
+      while (f.et > 1) { f.et -= 1; flames.add(f.x + rr(0.8) * s, f.y + 0.4 * s, f.z + rr(0.8) * s, rr(2.2), 2.4 + R01() * 3.5, rr(2.2), 1.4 + R01() * 2.0, 0.025, 0, 4.2, 1.7, 0.35, 2.2, 0.5, 0.08, 1, 0.6, -0.5, 0, 1, 0); }
+      while (f.st > 1) { f.st -= 1; const inside = f.roof < 1e8, life = inside ? 2.5 + R01() * 1.5 : 7 + R01() * 5, up = inside ? Math.max(0.1, (f.roof - f.y - 0.6) / life) : 1.3 + R01() * 0.9;
+        smoke.add(f.x + rr(0.7) * s, f.y + (0.9 + R01() * 0.5) * s * (inside ? 0.4 : 1), f.z + rr(0.7) * s, rr(0.4), up, rr(0.4), life, (0.9 + R01() * 0.5) * s * (inside ? 0.5 : 1), (inside ? 0.25 : 0.6 + R01() * 0.4) * (0.7 + 0.3 * s), 0.2, 0.1, 0.045, 0.045, 0.043, 0.046, (inside ? 0.35 : 0.72) * f.sm, inside ? 0.12 : 0.35, inside ? 0 : -0.12, rr(0.35), 0, 1); } }
+  }
   W.update = (dt, time) => {
     if (!S || !puffs) return;
     // the wind: the mood's, in gusts (and a slow swing of its heading)
@@ -198,14 +208,10 @@
       enT -= dt; if (enT <= 0) { enT = 0.12; kickAll(MO.enemies.list, pp); kickAll(MO.squad && MO.squad.list, pp); }
       breathT -= dt * (P.sprintK > 0.5 ? 1.7 : 1); if (breathT <= 0 && P.alive !== false) { breathT = 2.8 + R01() * 1.4; const cam = MO.R.camera, fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
         breath(cam.position.x + fx * 0.45, cam.position.y - 0.14, cam.position.z + fz * 0.45, fx, fz, 0.9, 2.2); if (++breathN % 2 === 0) { breatheAll(MO.enemies.list, pp); breatheAll(MO.squad && MO.squad.list, pp); } } }
-    // the fires: flames, embers and smoke, fed less the farther they are
-    for (const f of W.fires) { const d = Math.hypot(f.x - pp.x, f.z - pp.z); if (d > 150) continue; const s = f.s, nearK = d < 70 ? 1 : 0.45;
-      f.ft += dt * 40 * s * nearK; f.et += dt * 7 * s * nearK; f.st += dt * (d < 90 ? 10 : 5) * f.sm * (0.6 + 0.4 * s); f.t += dt;
-      while (f.ft > 1) { f.ft -= 1; const core = R01() < 0.3, sz = (core ? 0.45 : 0.75 + R01() * 0.55) * s, up = (core ? 0.9 : 1.3 + R01() * 1.3) * Math.sqrt(s);
-        flames.add(f.x + rr(core ? 0.5 : 1.0) * s, f.y + R01() * 0.25 * s, f.z + rr(core ? 0.5 : 1.0) * s, rr(0.4), up, rr(0.4), core ? 0.3 + R01() * 0.2 : 0.45 + R01() * 0.45, sz, -0.35 * s, 1, 1, 1, 0.8, 0.7, 0.6, 0.95, 1.2, -0.6, rr(1.5), 0, 1); }
-      while (f.et > 1) { f.et -= 1; flames.add(f.x + rr(0.8) * s, f.y + 0.4 * s, f.z + rr(0.8) * s, rr(2.2), 2.4 + R01() * 3.5, rr(2.2), 1.4 + R01() * 2.0, 0.025, 0, 4.2, 1.7, 0.35, 2.2, 0.5, 0.08, 1, 0.6, -0.5, 0, 1, 0); }
-      while (f.st > 1) { f.st -= 1; const inside = f.roof < 1e8, life = inside ? 2.5 + R01() * 1.5 : 7 + R01() * 5, up = inside ? Math.max(0.1, (f.roof - f.y - 0.6) / life) : 1.3 + R01() * 0.9;
-        smoke.add(f.x + rr(0.7) * s, f.y + (0.9 + R01() * 0.5) * s * (inside ? 0.4 : 1), f.z + rr(0.7) * s, rr(0.4), up, rr(0.4), life, (0.9 + R01() * 0.5) * s * (inside ? 0.5 : 1), (inside ? 0.25 : 0.6 + R01() * 0.4) * (0.7 + 0.3 * s), 0.2, 0.1, 0.045, 0.045, 0.043, 0.046, (inside ? 0.35 : 0.72) * f.sm, inside ? 0.12 : 0.35, inside ? 0 : -0.12, rr(0.35), 0, 1); } }
+    // what was burning when the mission opened has burned for a while: its smoke is already up (until December 2026 it began
+    // with none, and for the first seconds the glider's was a round orange ball in the sky)
+    if (warm) { warm = false; for (let i = 0; i < 45; i++) { burn(0.2, pp); flames.update(0.2); smoke.update(0.2); } }
+    burn(dt, pp);
     puffs.update(dt); flames.update(dt); smoke.update(dt);
   };
 })();
