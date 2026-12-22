@@ -9,6 +9,8 @@
  *   WP.easel.open(copies, o)       put them on the easel, the first one up; o.close(finished) is called when it is folded away
  *   WP.easel.shut()                fold it away now (somebody has you by the collar)
  *   WP.easel.on                    is it open?
+ *   WP.easel.pack(c)               what was painted, as a short string (an online round sends it to the others: 0.3 to 4 kB)
+ *   WP.easel.unpack(id, s)         a copy of that picture painted like that
  *   WP.easel.auto(c, share, slop)  tests, and the computer's thieves: paint that share of it, with that share of mistakes
  *
  * THE SKETCH. The picture is cut down to at most six colours (a k-means over a small copy of it, always the same for the same
@@ -118,6 +120,21 @@
     rate(c); c.done = c.like >= ENOUGH; return c.like;
   }
 
+  // ---- a copy in a few letters: its colours, then every cell (STEP pixels a side) as a letter, a for "like the one above", b for bare paper, c and on for
+  // the colours, with how many in a row when there is more than one
+  function pack(c) {
+    var o = c.cols.map(function (q) { return q.map(function (v) { return ('0' + Math.round(clamp(v, 0, 255)).toString(16)).slice(-2); }).join(''); }).join('') + '.', i, v, was = -1, n = 0;
+    function put() { if (n) o += String.fromCharCode(97 + was) + (n > 1 ? n : ''); } for (i = 0; i < c.paint.length; i++) { v = i >= c.sw && c.paint[i] === c.paint[i - c.sw] ? 0 : c.paint[i] + 1; if (v === was) n++; else { put(); was = v; n = 1; } } put(); return o;
+  }
+  function unpack(id, s) {
+    var c = copy(id), cut = String(s).split('.'), cols = (cut[0].match(/[0-9a-f]{6}/g) || []).slice(0, 8).map(function (h) { return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }), i = 0, x, y, k, p, v, W = c.W, g = c.canvas.getContext('2d'), im = g.getImageData(0, 0, W, c.H), d = im.data;
+    (cut[1] || '').replace(/([a-i])(\d{0,5})/g, function (_, a, n) { v = a.charCodeAt(0) - 97; for (n = +n || 1; n > 0 && i < c.paint.length; n--, i++) c.paint[i] = v ? Math.min(v - 1, cols.length) : i >= c.sw ? c.paint[i - c.sw] : 0; return ''; });
+    for (y = 0; y < c.H; y++) for (x = 0; x < W; x++) { p = c.paint[Math.floor(y / STEP) * c.sw + Math.floor(x / STEP)]; if (!p) continue; p = cols[p - 1]; i = y * W + x; k = i * 4; v = ((i * 7919) % 13) - 6 + Math.sin((x + y * 2.2) * 0.35) * 6; d[k] = p[0] + v; d[k + 1] = p[1] + v; d[k + 2] = p[2] + v; }
+    // their colours, by the nearest one here: another browser can mix them a little differently, or find one more or one fewer in the same picture
+    var like = cols.map(function (q) { var b = 0, a, m = 1e9; for (a = 0; a < c.cols.length; a++) { v = gap(q, c.cols[a]); if (v < m) { m = v; b = a; } } return b + 1; }); for (i = 0; i < c.paint.length; i++) if (c.paint[i]) c.paint[i] = like[c.paint[i] - 1];
+    g.putImageData(im, 0, 0); rate(c); c.done = true; return c;
+  }
+
   // ------------------------------------------------------------------ the easel on the screen
   var box = null, pc, rc, hint, list = [], cur = null, opt = {}, hue = 0, size = 0, SIZES = [0.085, 0.045, 0.022], down = null, dirty = false, seen = -1, armed = false;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -172,5 +189,5 @@
   function open(copies, o) { if (!box) build(); if (!copies.length) return; list = copies.slice(); opt = o || {}; E.on = true; armed = false; if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); box.hidden = false; document.body.classList.add('painting'); put(list[0]); }
   function shut(done) { if (!E.on) return; E.on = false; down = null; box.hidden = true; document.body.classList.remove('painting'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (opt.close) opt.close(!!done); }
 
-  var E = WP.easel = { on: false, copy: copy, look: look, open: open, shut: function () { shut(false); }, auto: auto, fill: fill, rate: rate, stroke: stroke, ENOUGH: ENOUGH, now: function () { return cur; }, choose: choose };
+  var E = WP.easel = { on: false, copy: copy, look: look, open: open, shut: function () { shut(false); }, auto: auto, pack: pack, unpack: unpack, fill: fill, rate: rate, stroke: stroke, ENOUGH: ENOUGH, now: function () { return cur; }, choose: choose };
 })();

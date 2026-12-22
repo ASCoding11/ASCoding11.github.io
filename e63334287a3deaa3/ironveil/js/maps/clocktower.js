@@ -449,7 +449,7 @@
         if (!st.roof && st.shT > 7) { st.roof = true; incoming(T.x + 0.8, TOP + 0.2, T.z - 0.6, 'roof'); }
         if (!st.direct && st.shT > 16) { st.direct = true; incoming(T.x - 0.4, BELL + 1.6, T.z + 0.5, 'direct'); }
         const left = Math.max(0, Math.ceil(17.1 - st.shT)); MO.hud.clock(P.pos.y > 9 && P.alive ? MO.T('Get down: {t}', { t: '0:' + (left < 10 ? '0' : '') + left }) : '');
-        if (P.pos.y < 1 && inT) escape(M, st);
+        if (P.pos.y < 1) escape(M, st);      // (down the stairs, or off a sill of the belfry: until 22 December 2026 only inside the tower, so whoever jumped was left with nowhere to go)
       }
       // --- out through the bakery (ammunition on the way) to the truck
       if (st.phase === 'escape' && P.alive) {

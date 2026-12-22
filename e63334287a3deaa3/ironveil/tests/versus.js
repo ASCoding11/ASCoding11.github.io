@@ -6,6 +6,7 @@
      (cd ../game-server && AUTH_MODE=off ALLOW_INSECURE_AUTH=1 PORT=2567 node src/main.js) &
      node e63334287a3deaa3/ironveil/tests/versus.js
      RELAY=none node e63334287a3deaa3/ironveil/tests/versus.js         without the relay: ./fakedb.js stands in for the database
+     RELAY=live node e63334287a3deaa3/ironveil/tests/versus.js         the site's own sign-in and relay, in a room with a random code (three real connections for a few minutes: run it by hand, not in a loop)
      BASE=http://localhost:8000 RELAY=ws://localhost:3000 node ...     servers somewhere else
 
    Three headless browsers (Playwright; software rendering, so small windows) stand in for Firebase's sign-in with a
@@ -17,23 +18,24 @@
    fight; the match ends for everyone when a side reaches the limit; and a second match starts clean.
    Frame rate cannot be judged here (there is no graphics card): a full room of eight was measured by hand for the pull request that added this. */
 const { chromium } = require(process.env.PLAYWRIGHT || (require('fs').existsSync('/opt/node-tools/node_modules/playwright') ? '/opt/node-tools/node_modules/playwright' : 'playwright'));
-const BASE = process.env.BASE || 'http://localhost:8765', RELAY = process.env.RELAY || 'ws://localhost:2567', URL = BASE + '/e63334287a3deaa3/warzone/';
+const BASE = process.env.BASE || 'http://localhost:8765', RELAY = process.env.RELAY || 'ws://localhost:2567', LIVE = RELAY === 'live', PROXY = LIVE && process.env.HTTPS_PROXY, URL = BASE + '/e63334287a3deaa3/warzone/';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  FAIL ') + what); if (!ok) failed++; };
 
 (async () => {
   const DB = RELAY === 'none' ? require('./fakedb.js')() : null;
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], proxy: PROXY ? { server: PROXY, bypass: 'localhost,127.0.0.1' } : undefined });
   const pages = [];
   for (let i = 0; i < 3; i++) {
     const ctx = await browser.newContext({ viewport: { width: 240, height: 150 } }), page = await ctx.newPage(); page.errs = [];
     page.on('pageerror', (e) => page.errs.push(String(e.message || e)));
     if (DB) await DB.attach(page);
-    await page.addInitScript(([uid, db]) => { window.__uid = uid;
+    if (LIVE) await page.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {} });
+    else { await page.addInitScript(([uid, db]) => { window.__uid = uid;
       try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} })); } catch (e) {}
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };
       window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (db ? (0, eval)(db) : {})) }; }, ['u' + i + Math.random().toString(36).slice(2, 6), DB ? DB.script : '']);
-    await page.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "NetRelay.config({ url: '" + RELAY + "', getToken: () => window.__uid }); window.RELAY_ROOMS = () => " + !DB + ";" }));
+    await page.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: "NetRelay.config({ url: '" + RELAY + "', getToken: () => window.__uid }); window.RELAY_ROOMS = () => " + !DB + ";" })); }
     await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     pages.push(page);
   }
@@ -72,13 +74,13 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   check(seen[0].foes.join() === 'Birch' && seen[0].mates.join() === 'Cedar' && seen[1].foes.sort().join() === 'Alder,Cedar' && !seen[1].mates.length, 'each sees the others as soldiers on the right side');
   const at = await a.evaluate(() => { const s = MO.enemies.list.find((q) => q.net); return Math.hypot(s.x - 0, s.z - 60); }); check(at < 0.5, 'a player standing still is drawn where he is (' + at.toFixed(2) + ' m off)');
   // --- A fires down the lane: through his own side, into the other
-  await free(b);      // (he stands where he is; once down he must come back at his own end, not be put back here)
+  await free(b);      // (he stands where he is, at z 60; once down he must come back at his own end, not be put back here)
   await a.evaluate(() => { const P = MO.player; clearInterval(window.__h); for (let i = 0; i < 100 && MO.enemies.list.some((q) => q.net && q.alive); i++) { P.pos.set(0, 0, 68); P.yaw = 0; P.pitch = -0.03; MO.input.fire = true; window.__mo.step(1); } MO.input.fire = false; }); await sleep(3000);      // (stepped, so it is the same burst however slow this machine draws)
   const hb = await hurts(b), hc = await hurts(c); check(hb.length > 0 && !hc.length, 'rounds pass your own side (' + hc.length + ' hits) and hit the other (' + hb.length + ')');
   const sc1 = await all(() => MO.mp._.sc().join('-')); check(sc1.every((s) => s === '1-0'), 'the kill is counted once on every screen: ' + sc1.join(', '));
   check(await a.evaluate(() => MO.mp.me.k === 1) && await b.evaluate(() => MO.mp.me.d === 1), 'the killer has a kill and the man down a death');
   await b.waitForFunction(() => MO.player.alive, null, { timeout: 30000 });
-  const back = await b.evaluate(() => [MO.player.pos.z, MO.player.hp]); check(back[0] < -40 && back[1] === 100, 'he comes back whole at his own end (z ' + back[0].toFixed(0) + ')');
+  const back = await b.evaluate(() => [MO.player.pos.z, MO.player.hp, MO.mp._.endOf(MO.mp.me.tm)]); check((back[2] ? back[0] < -40 : back[0] > 20 && back[0] < 50) && back[1] === 100, 'he comes back whole at his own end (z ' + back[0].toFixed(0) + ')');
   await sleep(2500); check(await a.evaluate(() => MO.enemies.list.filter((s) => s.net && s.alive).length === 1 && MO.mp._.corpses.length === 1), 'the others see him back, and his body where he fell');
   await hold(a, 0, 68, 0);
   // --- a grenade: sent as A's, it goes off between B and C, 2.6 m from each

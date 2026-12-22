@@ -73,7 +73,7 @@
     'Health': 'Salud', 'Stamina': 'Aguante', 'Hunger': 'Hambre', 'Rest': 'Descanso',
     'Get ready': 'Prepárate', 'Day {n} · {phase}': 'Día {n} · {phase}',
     'Morning': 'Mañana', 'Midday': 'Mediodía', 'Afternoon': 'Tarde', 'Dusk': 'Anochecer', 'Dawn': 'Amanecer', 'Night': 'Noche',
-    'You start with nothing. Pick what you will run for.': 'Empiezas sin nada. Elige por qué vas a correr.',
+    'You start with nothing. Pick what you will run for.': 'Empiezas sin nada. Elige adónde correr.',
     'GO': '¡YA!',
     'You are in the fog. Get back inside the wall.': 'Estás en la niebla. Vuelve adentro del muro.',
     'The fog is closing in': 'La niebla se está cerrando', 'Fog closes in {t}': 'La niebla se cierra en {t}', 'The fog has closed': 'La niebla ya se cerró',
@@ -160,8 +160,9 @@
       'Anillo blanco: el muro de niebla ahora. Punteado: dónde se detendrá después. Manchas de color: los peligros de ahora.',
 
     // ---------------- touch buttons and keys ----------------
-    'Run': 'Correr', 'Duck': 'Agachar', 'Hit': 'Golpe', 'Block': 'Guardia', 'Jump': 'Saltar', 'Pack': 'Mochila', 'Log': 'Diario', 'Map': 'Mapa',
-    'Sleep': 'Dormir', 'Throw': 'Lanzar',
+    // (Run to Throw are round buttons as small as 46 px across: short words; ui.js's fitTouch sets a long one smaller)
+    'Run': 'Correr', 'Duck': 'Agachar', 'Hit': 'Golpe', 'Block': 'Guardia', 'Jump': 'Saltar', 'Pack': 'Bolsa', 'Log': 'Diario', 'Map': 'Mapa',
+    'Sleep': 'Dormir', 'Throw': 'Tirar',
     'Left stick': 'Palanca izquierda', 'move': 'moverse', 'Drag the right side': 'Arrastra el lado derecho', 'look and aim': 'mirar y apuntar',
     'swing (hold for a heavy cut, or to draw the bow)': 'golpear (mantén para un corte fuerte, o para tensar el arco)',
     'raise your guard (with a bow: aim)': 'subir la guardia (con arco: apuntar)', 'pick up, climb a tree': 'recoger, trepar a un árbol',

@@ -57,11 +57,11 @@
   var who = null, shape, me, ghost, wears = null;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
   if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'milo';
-  var RADIUS, HEAD, side = 'thief', WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
+  var RADIUS, HEAD, side = 'thief', as_ = null, WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
-  function become(as) {
-    var w = as === 'guard' ? WP.guardWear() : null; if (me && as === side && w === wears) return; side = as; wears = w; var def = w ? WP.castMember('vale', w) : WP.castMember(who); if (me) { scene.remove(me.root); me.mesh.material.dispose(); ghost.material.dispose(); }
+  function become(as, look) {                         // look: an online thief is dressed as whichever visitor the round says
+    var w = as === 'guard' ? WP.guardWear() : null, id = look || who; if (me && as === side && w === wears && id === as_) return; side = as; wears = w; as_ = id; var def = w ? WP.castMember('vale', w) : WP.castMember(id); if (me) { scene.remove(me.root); me.mesh.material.dispose(); ghost.material.dispose(); }
     shape = { belly: def.build.round.belly }; RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42); me = Fig.create(def, { seed: 0.31, anim: 'idle' }).own(); HEAD = me.height + 0.14;
     // drawn after the building, so that the outline pass below can tell what the building hides
     me.mesh.material.transparent = true; me.mesh.renderOrder = 3;
@@ -76,7 +76,8 @@
   become('thief');
 
   // ------------------------------------------------------------------ everyone else. The clock starts a little way in, so some are already walking
-  var crowd = WP.crowd(scene, world, { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30, phone: phone, blob: blob, wear: WP.guardWear() }), peopleReady = false;
+  function people() { return { visitors: phone ? 26 : 46, guards: phone ? 3 : 4, seed: Math.floor(Math.random() * 1e9), time: 30 }; }
+  var crowd = WP.crowd(scene, world, Object.assign(people(), { phone: phone, blob: blob, wear: WP.guardWear() })), peopleReady = false;
 
   // ------------------------------------------------------------------ input
   var keys = { up: false, down: false, left: false, right: false, run: false, ql: false, qr: false, act: false, tap: false }, stick = { on: false, id: null, ox: 0, oy: 0, x: 0, z: 0 }, mapOpen = false;
@@ -269,10 +270,10 @@
     });
   }
   function step(dt) {
-    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card), m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q;
+    var ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0), pose = job && job.pose, still = pose || (job && job.card) || mapOpen, m = still ? 0 : Math.sqrt(ix * ix + iz * iz), speed = 0, fx, fz, q, fast = job && job.net && side === 'guard' ? job.net.RUN : RUN;       // online, a guard is a little quicker than a thief who runs
     clock += dt; if (keys.ql || keys.qr) look((keys.qr ? 1 : 0) - (keys.ql ? 1 : 0), 0, 2.1 * dt);
-    if (m > 0) { ix /= m; iz /= m; speed = keys.run ? RUN : WALK; }
-    else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? RUN : WALK * clamp(m / 0.7, 0.35, 1); } }
+    if (m > 0) { ix /= m; iz /= m; speed = keys.run ? fast : WALK; }
+    else if (stick.on && !still) { m = Math.sqrt(stick.x * stick.x + stick.z * stick.z); if (m > 0.14) { ix = stick.x / m; iz = stick.z / m; speed = m > 0.86 ? fast : WALK * clamp(m / 0.7, 0.35, 1); } }
     fx = Math.sin(aimYaw); fz = Math.cos(aimYaw); q = ix; ix = -fz * q - fx * iz; iz = fx * q - fz * iz;                                  // from the screen's directions to the museum's
     var kv = 1 - Math.exp(-dt * 11); vel.x += (ix * speed - vel.x) * kv; vel.z += (iz * speed - vel.z) * kv;
     var bx = pos.x, bz = pos.z, pen = job && job.pen; MAP.move(pos, vel.x * dt, vel.z * dt, RADIUS); if (pen) { pos.x = clamp(pos.x, pen[0], pen[2]); pos.z = clamp(pos.z, pen[1], pen[3]); }
@@ -298,9 +299,10 @@
   var last = performance.now(), raf = 0, frames = 0;
   function tick(now) {
     raf = requestAnimationFrame(tick);
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (mapOpen) return;
-    step(dt); aim(dt); renderer.render(scene, camera);
+    // a slow computer: alone, the game simply runs slower. With friends it keeps up, in several small steps, or whoever has it would walk slower than the rest
+    var live = !!(job && job.net), dt = Math.max(0, Math.min(live ? 0.3 : 0.05, (now - last) / 1000)), n = Math.max(1, Math.ceil(dt / 0.05 - 0.001)), i; last = now;
+    if (mapOpen) { if (live) { for (i = 0; i < n; i++) step(dt / n); if (++frames % 20 === 0) drawMap(); } return; }                              // the map stops the game, but not one with other people in it
+    for (i = 0; i < n; i++) step(dt / n); aim(Math.min(dt, 0.05)); renderer.render(scene, camera);
     if (!peopleReady && frames % 3 === 0) peopleReady = !crowd.ready();                                          // those not met yet, a kind at a time
     if (++frames % (moving < 0.2 ? 2 : 8) === 0 && here) { var sh = world.warm(here.id); if (sh && sh.done === sh.items.length && renderer.initTexture) renderer.initTexture(sh.texture); }       // the other rooms' pictures, one at a time
   }
@@ -316,13 +318,13 @@
   raf = requestAnimationFrame(tick);
 
   // ------------------------------------------------------------------ the job
-  job = WP.heist({ world: world, crowd: crowd, who: function () { return who; }, pos: pos, vel: vel, radius: function () { return RADIUS; }, facing: function () { return aimYaw; }, become: become, aside: function (on) { beside = on; resize(); }, keys: keys, scene: scene, camera: camera, view: view, put: put,
+  job = WP.heist({ people: function () { peopleReady = false; return people(); }, world: world, crowd: crowd, who: function () { return who; }, pos: pos, vel: vel, radius: function () { return RADIUS; }, facing: function () { return aimYaw; }, become: become, aside: function (on) { beside = on; resize(); }, keys: keys, scene: scene, camera: camera, view: view, put: put,
     speed: function () { return moving; }, room: function () { return here; }, closeMap: function () { wasHeld = false; if (mapOpen) showMap(false); },
     stop: function () { letGo(); if (held && document.exitPointerLock) document.exitPointerLock(); }, go: function () { letGo(); if (!document.body.classList.contains('touch')) hold(); } });
   job.list();
 
   WP.sound.music(true);
-  WP.museum = { pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
+  WP.museum = { who: function () { return who; }, pos: pos, keys: keys, stick: stick, job: job, put: put, turn: function (a, t) { if (a !== undefined) aimYaw = a; if (t !== undefined) tilt = t; aim(); }, face: function (a, t) { aimYaw = a; tilt = t; }, frame: function (dt) { step(dt); aim(dt); }, step: step,
     look: function (v) { free = v || null; aim(); renderer.render(scene, camera); }, render: function () { aim(); renderer.render(scene, camera); },
     facing: function () { return { yaw: aimYaw, tilt: tilt, far: far, held: held, reach: reach }; }, world: world, crowd: crowd, get me() { return me; }, renderer: renderer, scene: scene, camera: camera, view: view, showMap: showMap,
     info: function () { return { room: here && here.id, work: shownWork && shownWork.id, moving: moving, anim: me.anim, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, stats: world.stats, shown: Object.keys(world.shown).filter(function (k) { return world.shown[k]; }) }; } };

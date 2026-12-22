@@ -6,29 +6,19 @@
    WR.storyKit.plan(def) takes a plan (every field as in STORIES.md) and fills in:
    - `start`: rake (pull and push) in hand, tutorial lines already seen, unless def.start is given;
    - `walls(W)` from def.wallList, a list of ['x', z, from, to, [gaps], height] / ['z', x, from, to, [gaps], height];
-   - scenery beyond the walls (def.ring: { x, z, rx, rz, n, skip(x, z) }): a ring of trees and low hills, drawn into
-     the shared batch before def.draw runs, so the horizon is never empty. */
+   - scenery beyond the walls (def.ring: { x, z, rx, rz, n, skip(x, z) }): trees, fields and low hills
+     (plants.js, country), made before def.draw runs, so the horizon is never empty. */
 (function () {
   'use strict';
   var WR = window.WR = window.WR || {};
   WR.PLANS = WR.PLANS || {};
   var GROUNDS = [
-    { id: 'lawn', tex: 'lawn', scale: 0.5, friction: 7.5, map: '#86a85c' },
-    { id: 'pave', tex: 'pave', scale: 0.5, friction: 3.2, map: '#c9c2b0' },
-    { id: 'deck', tex: 'deck', scale: 0.8, friction: 4.2, map: '#c79a62', step: 'wood' },
-    { id: 'gravel', tex: 'gravel', scale: 0.6, friction: 6.0, map: '#d6c8a4' }
+    { id: 'lawn', friction: 7.5, map: '#86a85c' },
+    { id: 'pave', friction: 3.2, map: '#c9c2b0' },
+    { id: 'deck', friction: 4.2, map: '#c79a62', step: 'wood' },
+    { id: 'gravel', friction: 6.0, map: '#d6c8a4' }
   ];
-  function ring(ctx, o) {
-    var B = ctx.B, r = ctx.rng(o.seed || 91), canopy = ctx.plan.canopy, k, n = o.n || 36;
-    for (k = 0; k < n; k++) {
-      var a = k / n * 6.283 + r() * 0.1, f = 1 + r() * 0.45, tx = o.x + Math.cos(a) * o.rx * f, tz = o.z + Math.sin(a) * o.rz * f, s = 1.8 + r() * 1.4;
-      if (o.skip && o.skip(tx, tz)) continue;
-      B.cyl(tx, 2 * s, tz, 0.25 * s, 0.4 * s, 4 * s, '#5a4634', 5);
-      B.ball(tx, 5.2 * s, tz, 2.7 * s, 2.3 * s, 2.7 * s, canopy[k % canopy.length], 8);
-      B.ball(tx + 1.6 * s, 4.3 * s, tz + 0.6 * s, 1.8 * s, 1.5 * s, 1.8 * s, canopy[(k + 2) % canopy.length], 7);
-    }
-    for (k = 0; k < 9; k++) { var h = k / 9 * 6.283 + 0.3; B.ball(o.x + Math.cos(h) * 190, -8, o.z + Math.sin(h) * 170, 80 + r() * 40, 26 + r() * 14, 60 + r() * 30, o.hill && o.hill[k % o.hill.length] || (k % 2 ? '#7f9552' : '#8a9a58'), 10); }
-  }
+  function ring(ctx, o) { ctx.country(ctx, o); }
   function plan(def) {
     var own = { draw: def.draw };
     def.grounds = def.grounds || GROUNDS;

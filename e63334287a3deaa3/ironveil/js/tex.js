@@ -16,7 +16,7 @@
   'use strict';
   const MO = window.MO;
   const V4 = () => new THREE.Vector4(1e6, 1e6, 1e6, 1e6);
-  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
+  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uFar: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
     /* the weathering layer (patchStd), all set from the mood by sky.js: uWet rain wetness, uDust dry dust, uSnow snow cover,
        uGrime grime and runs, uFade sun fading, uSpecK how much sky the world reflects (1: as three works it out), uDustC
        and uSnowC their colours, uRoomAmb how much light reaches a dark room behind a window */
@@ -454,7 +454,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
      (after the lighting); key names the shader variant; own and card as below */
   MO.patchStd = (m, o) => {
     o = o || {}; const S = MO.shared, k1 = (v) => ({ value: v === undefined ? 1 : v });
-    m.userData.u = { uWet: S.uWet, uFig: S.uFig, uWetK: k1(o.wet), uMacro: { value: o.macro === undefined ? 0.5 : o.macro },
+    m.userData.u = { uWet: S.uWet, uFig: S.uFig, uFar: S.uFar, uWetK: k1(o.wet), uMacro: { value: o.macro === undefined ? 0.5 : o.macro },
       uDust: S.uDust, uSnow: S.uSnow, uGrime: S.uGrime, uFade: S.uFade, uSpecK: S.uSpecK, uDustC: S.uDustC, uSnowC: S.uSnowC, uScorch: S.uScorch, uScN: S.uScN,
       uDryB: S.uDryB, uDryY: S.uDryY, uDryN: S.uDryN, uDustK: k1(o.dust), uSnowK: k1(o.snow), uGrimeK: k1(o.grime), uSpecM: k1(o.spec), tWear: S.tWear, uWallT: { value: o.wall || 0 } };
     m.onBeforeCompile = (sh) => {
@@ -497,6 +497,12 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     vec3 cloth = mix(vec3(dot(diffuseColor.rgb, vec3(0.333))), diffuseColor.rgb, 0.8) * 3.2;
     reflectedLight.directDiffuse += uFig * cloth * (1.5 * rimF * (0.4 + 0.6 * saturate(wNf.y * 0.6 + 0.5)) + 0.12); }      // (and a little all over, so he is never quite as black as what is behind him)
 ` + (o.fend || ''));
+      // On Low a man far off is a few dark pixels, so from 10 m out, in full at 24, he catches more of that light, as if the
+      // moon stood over your left shoulder, and less of all the rest: helmet, one shoulder and an arm bright, the other side
+      // of him dark, so he shows against a black hedge and a pale wall alike (sky.js: far). Only Low's shader has it.
+      if (MO.R.Q.name === 'low') f = f.replace('+ 0.12); }', `+ 0.12);
+    float farK = smoothstep(10.0, 24.0, length(vViewPosition)); reflectedLight.directDiffuse *= 1.0 - 0.6 * farK * min(uFar, 1.0); reflectedLight.indirectDiffuse *= 1.0 - 0.6 * farK * min(uFar, 1.0);
+    reflectedLight.directDiffuse += uFar * farK * uFig * mix(vec3(dot(cloth, vec3(0.333))), cloth, 0.5) * pow(saturate(dot(normal, vec3(-0.53, 0.72, 0.45))), 1.8); }`).replace('uniform vec3 uFig;', 'uniform vec3 uFig; uniform float uFar;');
       if (oneRead(m)) f = f.replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness * texelRoughness.b;').replace('#include <aomap_fragment>', AO1);
       if (LB1 !== LB0) f = f.replace('#include <lights_fragment_begin>', LB1);
       sh.fragmentShader = f;

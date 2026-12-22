@@ -134,15 +134,32 @@
       m.count = k; m.castShadow = false; m.receiveShadow = true; scene.add(m); return m;
     }
     var deco = [];
-    deco.push(scatter(new THREE.IcosahedronGeometry(0.16, 0), M.mat('#ffffff'), 360, 11, ['#ff5d8f', '#ffd23f', '#ffffff', '#b28dff', '#ff9f1c', '#4fc3ff'], 0.7, 1.3, 0.6, [-60, 60, -60, 40]));
-    deco.push(scatter(new THREE.IcosahedronGeometry(0.6, 1), M.mat('#ffffff'), 90, 12, ['#3fcf5a', '#5be36f', '#2fb64c', '#7ee36a'], 0.6, 1.3, 0.45, [-60, 60, -60, 40], bushTint));
-    deco.push(scatter(new THREE.DodecahedronGeometry(0.45, 0), M.mat('#ffffff'), 50, 13, ['#c9d1e0', '#aab4c8', '#e0e6f0'], 0.5, 1.2, 0.3, [-60, 60, -60, 40]));
+    var W0 = M.wild, vcol = HW.Craft.material('toon'), all = [-60, 60, -60, 40];
+    // flowers: the petals take the colour of the spot, the stems (a second mesh on the same spots) stay green
+    var fl = W0.flower(); deco.push(scatter(fl[1], vcol, 360, 11, ['#ff5d8f', '#ffd23f', '#ffffff', '#b28dff', '#ff9f1c', '#4fc3ff'], 1.1, 1.9, 0, all));
+    var stems = new THREE.InstancedMesh(fl[0], vcol, 360); stems.instanceMatrix = deco[0].instanceMatrix; stems.count = deco[0].count; stems.receiveShadow = true; deco[0].add(stems);
+    deco.push(scatter(W0.bush(), vcol, 90, 12, ['#3fcf5a', '#5be36f', '#2fb64c', '#7ee36a'], 0.6, 1.3, 0.45, all, bushTint));
+    deco.push(scatter(W0.rock(5, 0.45), vcol, 50, 13, ['#c9d1e0', '#aab4c8', '#e0e6f0'], 0.5, 1.2, 0.3, all));
     // the far lands get their own scenery: ice shards on the ridge, dark rock and glowing crystals in the canyon
-    deco.push(scatter(new THREE.ConeGeometry(0.28, 0.9, 5), M.mat('#ffffff', { emissive: '#0a2a3d' }), 34, 14, ['#9fd6ef', '#c9ecfb', '#7cc4e6'], 0.7, 1.6, 0.45, core.AREA.frost.rect));
-    deco.push(scatter(new THREE.DodecahedronGeometry(0.55, 0), M.mat('#ffffff'), 36, 15, ['#5a3a30', '#6b443a', '#472e27'], 0.6, 1.6, 0.3, core.AREA.ember.rect));
-    deco.push(scatter(new THREE.OctahedronGeometry(0.3, 0), M.mat('#ffffff', { emissive: '#7a2400' }), 30, 16, ['#ffb13b', '#ff7a3d', '#ffd23f'], 0.6, 1.3, 0.34, core.AREA.ember.rect));
+    deco.push(scatter(W0.shards(4, 1.1, 0.17, 3), HW.Craft.material('toon', '#0a2a3d'), 34, 14, ['#9fd6ef', '#c9ecfb', '#7cc4e6'], 0.7, 1.6, 0.36, core.AREA.frost.rect));
+    deco.push(scatter(W0.rock(9, 0.55), vcol, 36, 15, ['#5a3a30', '#6b443a', '#472e27'], 0.6, 1.6, 0.3, core.AREA.ember.rect));
+    deco.push(scatter(W0.shards(5, 0.72, 0.1, 7), HW.Craft.material('toon', '#7a2400'), 30, 16, ['#ffb13b', '#ff7a3d', '#ffd23f'], 0.6, 1.3, 0.24, core.AREA.ember.rect));
+    // tufts of longer grass
+    deco.push(scatter(W0.tuft(), vcol, 420, 17, ['#5fc94a', '#7edb58', '#4fb84a'], 0.8, 1.5, 0, all, function (x, z) { return inA('frost', x, z) ? ['#eaf7ff', '#b9dff2'] : inA('ember', x, z) ? ['#b5653a', '#8a4a2c'] : inA('hills', x, z) ? ['#e0a93a', '#c98f2c', '#f0c052'] : inA('redwoods', x, z) ? ['#2f9e6c', '#3cb87e'] : null; }));
+    // along the stream: reeds and stones on the banks, lily pads on the water, and the bridge customers come over
     (function () {
-      var r = rng(77), coneG = new THREE.ConeGeometry(1.4, 3.6, 7), ballG = new THREE.IcosahedronGeometry(1.5, 1), trunkG = new THREE.CylinderGeometry(0.25, 0.3, 1.4, 6);
+      var bx = D.SHOP.spawn[0], b = M.bridge(2.3, 4.5), r = rng(31); b.position.set(bx, 0, 14.6); scene.add(b);
+      function along(geo, n, cols, at, sMin, sMax) {
+        var m = new THREE.InstancedMesh(geo, vcol, n), o = new THREE.Object3D(), c = new THREE.Color(), k = 0;
+        for (var i = 0; i < n * 3 && k < n; i++) { var x = -44 + r() * 88, q = at(r), s1 = sMin + r() * (sMax - sMin); if (Math.abs(x - bx) < 2) continue; o.position.set(x, q[1] * s1, q[0]); o.rotation.set(0, r() * 6.28, 0); o.scale.setScalar(s1); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k, c.copy(lin(cols[Math.floor(r() * cols.length)]))); k++; }
+        m.count = k; m.receiveShadow = true; scene.add(m); return m;
+      }
+      deco.push(along(W0.reeds(), 46, ['#ffffff', '#e2f0d2', '#fff3d0'], function (r) { return [r() < 0.4 ? 13.1 + r() * 0.3 : 16.0 + r() * 0.4, 0]; }, 0.8, 1.3));
+      along(W0.rock(12, 0.4), 60, ['#c9d1e0', '#aab4c8', '#e0d3b0'], function (r) { return [r() < 0.5 ? 12.85 + r() * 0.35 : 16.1 + r() * 0.35, 0.14]; }, 0.4, 0.95);
+      deco.push(along(W0.lily(), 30, ['#4fc46a', '#3fae5c', '#6cd67c'], function (r) { return [13.6 + r() * 1.9, 0.035]; }, 0.8, 1.3));
+    })();
+    (function () {
+      var r = rng(77), coneG = W0.farFir(), ballG = W0.farRound(), trunkG = W0.farTrunk();
       var cones = [], balls = [];
       for (var i = 0; i < 900 && cones.length + balls.length < 420; i++) {
         var x = -70 + r() * 140, z = -70 + r() * 110;
@@ -150,10 +167,15 @@
         if (inside || (z > 12 && z < 19 && Math.abs(x) < 70)) continue;
         (r() < 0.55 ? cones : balls).push([x, z, 0.8 + r() * 0.8, r()]);
       }
-      function inst(geo, list, cols, y) {
-        var m = new THREE.InstancedMesh(geo, M.mat('#ffffff'), list.length), o = new THREE.Object3D(), c = new THREE.Color();
-        list.forEach(function (q, i) { o.position.set(q[0], y * q[2], q[1]); o.scale.setScalar(q[2]); o.rotation.set(0, q[3] * 6, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); c.copy(lin(cols[Math.floor(q[3] * cols.length)])); m.setColorAt(i, c); });
-        m.castShadow = false; m.receiveShadow = false; scene.add(m);
+      // (in blocks: five across, by behind, beside and in front of the camp, so only those in view are drawn)
+      function blockOf(q) { return Math.min(4, Math.floor((q[0] + 70) / 28)) + (q[1] < -40 ? 0 : q[1] < 12.5 ? 5 : 10); }
+      function inst(geo, whole, cols, y) {
+        for (var blk = 0; blk < 15; blk++) (function () {
+          var list = whole.filter(function (q) { return blockOf(q) === blk; }); if (!list.length) return;
+          var m = new THREE.InstancedMesh(geo, vcol, list.length), o = new THREE.Object3D(), c = new THREE.Color();
+          list.forEach(function (q, i) { o.position.set(q[0], y * q[2], q[1]); o.scale.setScalar(q[2]); o.rotation.set(0, q[3] * 6, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); c.copy(lin(cols[Math.floor(q[3] * cols.length)])); m.setColorAt(i, c); });
+          m.castShadow = false; m.receiveShadow = false; scene.add(m);
+        })();
       }
       inst(coneG, cones, ['#2fb64c', '#3fcf5a', '#27a046'], 2.9);
       inst(ballG, balls, ['#6cc22c', '#86d93a', '#ff7a45', '#ffb13b', '#ff5d8f'], 2.6);
@@ -167,7 +189,7 @@
       var sd = D.STATIONS[k], g = stationG(k);
       var zin = M.zone('down', '#3f8cff'), zout = M.zone('up', '#2ec46b');
       zin.position.set(sd.in[0], 0, sd.in[1]); zout.position.set(sd.out[0], 0, sd.out[1]); scene.add(zin); scene.add(zout);
-      var pallet = M.rbox(1.5, 0.16, 1.2, '#c98b4b', sd.out[0], 0.08, sd.out[1] - 1.1); scene.add(pallet);
+      var pallet = M.pallet(1.5, 1.2, 0.16); pallet.position.set(sd.out[0], 0, sd.out[1] - 1.1); scene.add(pallet);
       ST[k] = { g: g, zin: zin, zout: zout, pallet: pallet, inItems: [], outItems: [], shown: false, pop: 1, run: 0, belt: 0 };
     }
     for (var k0 in D.STATIONS) buildStation(k0);
@@ -189,7 +211,7 @@
       // the Great Lodge is built again with each new floor, dropping in on top of the last
       var n = core.padLv('lodge'), L = SHED.lodge;
       if (n !== lodgeN) {
-        if (L) { scene.remove(L.g); L.g.traverse(function (o) { if (o.isMesh && o.geometry && o.geometry !== M.G.box && o.geometry !== M.G.cone4) o.geometry.dispose(); }); }
+        if (L) { scene.remove(L.g); M.drop(L.g); }
         var b = D.SHEDS.lodge, grew = n > lodgeN && started; lodgeN = n; delete SHED.lodge;
         if (n) { L = SHED.lodge = { g: M.lodge(b[1] - b[0], b[3] - b[2], n), pop: grew ? 0 : 1 }; L.g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); scene.add(L.g); if (grew) { confetti(L.g.position.x, L.g.position.z + 2, lowQ ? 30 : 80); ring(L.g.position.x, L.g.position.z, '#ffd23f', 6, 0.8, 0); } }
       }
@@ -272,7 +294,7 @@
     };
     var player = M.person(LOOK.player); scene.add(player); // same size as helpers and customers
     var people = [];   // helpers, by index in core.H
-    // someone leaves for good: off the scene, and their shape goes to the next one built like them (models.js fold)
+    // someone leaves for good: off the scene, and their shape goes to the next one built like them (folk.js)
     function gone(m, driver) { scene.remove(m); M.refold(m); if (driver) M.refold(driver); }
     function helperMesh(i) {
       if (people[i]) return people[i];
@@ -292,13 +314,13 @@
     function setLooks(w) {
       w = w || {};
       scene.remove(player); M.refold(player); player = M.person(w.worker || LOOK.player); scene.add(player); W.player = player; setGold(gold);
-      if (petG) { scene.remove(petG); petG.traverse(function (o) { if (o.isMesh && !Object.keys(M.G).some(function (k) { return M.G[k] === o.geometry; })) o.geometry.dispose(); }); petG = null; }
+      if (petG) { scene.remove(petG); M.drop(petG); petG = null; }
       if (w.pet) { petG = M.pet(w.pet); petP.x = pv.x - 1.1; petP.z = pv.z + 0.7; petP.yaw = 0; scene.add(petG); }
       if (theme !== (w.theme || null)) {
         theme = w.theme || null;
-        for (var k in ST) { var old = ST[k].g; ST[k].g = stationG(k); ST[k].g.visible = old.visible; scene.remove(old); }
-        scene.remove(market); market = M.market(D.MARKET, theme); scene.add(market);
-        scene.remove(counterG); counterG = M.counter(theme); placeCounter();
+        for (var k in ST) { var old = ST[k].g; ST[k].g = stationG(k); ST[k].g.visible = old.visible; scene.remove(old); M.drop(old); }
+        scene.remove(market); M.drop(market); market = M.market(D.MARKET, theme); scene.add(market);
+        scene.remove(counterG); M.drop(counterG); counterG = M.counter(theme); placeCounter();
       }
     }
     // it trots after you, a step behind and to the side, and sits down when you stop
@@ -314,7 +336,8 @@
     }
     function setGold(on) {
       gold = !!on;
-      player.userData.blade.material = M.mat(gold ? '#ffd23f' : '#cfd8e3', gold ? { emissive: '#7a5200' } : null);
+      var bl = player.userData.blade; bl.userData.own = bl.userData.own || bl.material;
+      bl.material = gold ? M.mat('#ffd23f', { emissive: '#7a5200' }) : bl.userData.own;
     }
 
     // ---------------------------------------------------------------- items: stacks and things in the air
@@ -559,6 +582,7 @@
     var counterG = M.counter();
     function placeCounter() { counterG.position.set(D.SHOP.counter[0], 0, D.SHOP.counter[1]); scene.add(counterG); }
     placeCounter();
+    var stockP = M.pallet(1.35, 1.6, 0.12); stockP.position.set(D.SHOP.stockAt[0], 0, D.SHOP.stockAt[1]); scene.add(stockP);   // what carriers bring waits here
     var CUST_SHIRT = ['#ff5d8f', '#3f8cff', '#2ec46b', '#ff9f1c', '#b28dff', '#ffd23f', '#00c2c7', '#ff6b4a'];
     var CUST_PANTS = ['#2b2d42', '#3c6fd8', '#6a4a2c', '#8a8fa3', '#1f9e55'];
     var CUST_SKIN = ['#f6c9a0', '#e0a679', '#c98d62', '#8d5a3b', '#f2bb8c'];
@@ -570,7 +594,7 @@
       if (!c) return null;
       var L = c.look, pick = function (a, k) { return a[Math.floor(L / k) % a.length]; };
       var hat = L % 3 === 0;
-      var m = M.person({ shirt: pick(CUST_SHIRT, 1), plaid: false, pants: pick(CUST_PANTS, 7), skin: pick(CUST_SKIN, 31), hair: pick(CUST_HAIR, 101), hat: pick(CUST_SHIRT, 13), hatKind: hat ? 'cap' : 'none', bun: L % 5 === 1, beard: L % 7 === 2 ? '#4a2f1a' : '', axe: false, noPack: true });
+      var m = M.person({ shirt: pick(CUST_SHIRT, 1), plaid: false, pants: pick(CUST_PANTS, 7), skin: pick(CUST_SKIN, 31), hair: pick(CUST_HAIR, 101), hat: pick(CUST_SHIRT, 13), hatKind: hat ? 'cap' : 'none', bun: L % 5 === 1, style: Math.floor(L / 3) % 3, hairKind: ['short', 'curly', 'long', 'swept'][Math.floor(L / 11) % 4], beard: L % 7 === 2 ? '#4a2f1a' : '', axe: false, noPack: true });
       m.position.set(c.x, 0, c.z); scene.add(m);
       return (custs[id] = { m: m, x: c.x, z: c.z, yaw: Math.PI / 2, got: [], inbound: 0, leaving: false, t: 0, happy: 0, pop: 0 });
     }

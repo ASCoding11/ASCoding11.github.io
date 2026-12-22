@@ -336,9 +336,11 @@ root.EWThaw={temp:temp,meltF:meltF,snowLeft:snowLeft,scoop:scoopSnow,drop:dropSn
 // batches (dry stone, snow, lit windows) that the job's look then turns into meshes: one draw call each. CW is the world
 // being built (thawInit sets it), for walls that follow the ground up the lane.
 var LK=null,TX=null,UG=null,HEAP=null;
-function lk(H){if(!LK)LK={stone:new H.Batch(),snow:new H.Batch(),glow:new H.Batch(),drips:[],halos:[],lit:[]};return LK}
+function lk(H){if(!LK)LK={stone:new H.Batch(H.LAY.rubble),snow:new H.Batch(H.LAY.snow),glow:new H.Batch(),drips:[],halos:[],lit:[]};return LK}
 function ug(){if(UG)return UG;var T3=root.THREE;function ni(g){var n=g.index?g.toNonIndexed():g;n.computeVertexNormals();return n}
-  var cone=ni(new T3.ConeGeometry(1,1,7,1));cone.translate(0,0.5,0);                       // a cone standing on y=0, its tip at y=1
+  // one tier of a fir standing on y=0, its tip at y=1: nine boughs that droop at their ends
+  var P=[],k,N=9;for(k=0;k<N*2;k++){var a=k/(N*2)*6.2832,b=(k+1)/(N*2)*6.2832,ra=k%2?0.70:1,rb=k%2?1:0.70,ya=k%2?0.10:-0.07,yb=k%2?-0.07:0.10;P.push(0,1,0,Math.sin(b)*rb,yb,Math.cos(b)*rb,Math.sin(a)*ra,ya,Math.cos(a)*ra,0,0.22,0,Math.sin(a)*ra,ya,Math.cos(a)*ra,Math.sin(b)*rb,yb,Math.cos(b)*rb)}
+  var cone=new T3.BufferGeometry();cone.setAttribute('position',new T3.Float32BufferAttribute(P,3));cone.computeVertexNormals();
   var ici=ni(new T3.ConeGeometry(1,1,5,1));ici.rotateX(Math.PI);ici.translate(0,-0.5,0);   // an icicle hanging from y=0 down to y=-1
   UG={cone:cone,ici:ici,rock:ni(new T3.IcosahedronGeometry(1,0))};return UG}
 function put(Bt,H,g,x,y,z,sx,sy,sz,ry,col){H.E.set(0,ry||0,0);H.Q.setFromEuler(H.E);H.M4.compose(H.V.set(x,y,z),H.Q,H.SC.set(sx,sy,sz));Bt.geo(g,H.M4,col)}
@@ -348,10 +350,6 @@ function texes(H){if(TX)return TX;var r=H.rnd(4711);
   function speck(x,N,n){for(var k=0;k<n;k++){x.fillStyle=r()<0.5?'rgba(0,0,0,'+(0.04+r()*0.07)+')':'rgba(255,255,255,'+(0.04+r()*0.07)+')';x.fillRect(r()*N,r()*N,1+r()*2,1+r()*2)}}
   function glowDot(c0,c1,c2){return canvasTex(64,64,function(x){var g=x.createRadialGradient(32,32,0,32,32,31);g.addColorStop(0,c0);g.addColorStop(0.3,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,64,64)})}
   TX={
-    // dry stone: rough courses of grey stones with dark gaps between them
-    stone:H.tex(256,function(x,N){x.fillStyle='#57534c';x.fillRect(0,0,N,N);var y=0;while(y<N){var h=9+Math.floor(r()*13),xx=-Math.floor(r()*24);
-        while(xx<N){var wd=16+Math.floor(r()*36),v=150+Math.floor(r()*62),t=Math.floor(r()*12)-6;x.fillStyle='rgb('+(v+t)+','+(v+2)+','+(v-5-t)+')';rrect(x,xx+1.5,y+1.5,wd-3,h-3,3);if(xx+wd>N)rrect(x,xx-N+1.5,y+1.5,wd-3,h-3,3);
-          x.fillStyle='rgba(255,255,255,0.12)';x.fillRect(xx+4,y+2,Math.max(1,wd-9),2);xx+=wd}y+=h}speck(x,N,2200)}),
     // snow: white with soft blue-grey hollows and a few glints
     snow:H.tex(128,function(x,N){x.fillStyle='#f2f5f8';x.fillRect(0,0,N,N);for(var k=0;k<40;k++){var cx=r()*N,cy=r()*N,rad=6+r()*18,g=x.createRadialGradient(cx,cy,0,cx,cy,rad);g.addColorStop(0,'rgba(190,207,224,0.38)');g.addColorStop(1,'rgba(190,207,224,0)');x.fillStyle=g;x.fillRect(cx-rad,cy-rad,rad*2,rad*2)}
       for(k=0;k<260;k++){x.fillStyle='rgba(255,255,255,'+(0.5+r()*0.5)+')';x.fillRect(r()*N,r()*N,1,1)}}),
@@ -360,11 +358,10 @@ function texes(H){if(TX)return TX;var r=H.rnd(4711);
         [['rgba(30,50,66,0.8)',2.6],['rgba(255,255,255,0.95)',1]].forEach(function(st){x.strokeStyle=st[0];x.lineWidth=st[1];x.beginPath();pts.forEach(function(p,j){if(j)x.lineTo(p[0],p[1]);else x.moveTo(p[0],p[1])});x.stroke()})}}),
     halo:glowDot('rgba(255,236,190,1)','rgba(255,186,104,0.5)','rgba(255,150,70,0)'),
     puff:glowDot('rgba(255,255,255,0.9)','rgba(255,255,255,0.45)','rgba(255,255,255,0)')};
-  TX.stone.repeat.set(0.45,0.45);   // (the batches map 0.8 of a tile to a metre: this makes the stones 10 to 25 cm high)
   return TX}
 // a fir under snow: dark tiers, each with snow lying on its upper side
 function fir(Bp,X,H,x,y,z,h,r){var g=ug().cone,tr=h*0.3;Bp.cyl(x,y-0.2,z,Math.max(0.06,h*0.03),h*0.3,0x4a3a2c);
-  for(var k=0;k<4;k++){var t=k/4,ty=y+h*(0.16+t*0.6),rr=tr*(1-t*0.66),th=h*(0.34-t*0.04),a=r()*3;put(Bp,H,g,x,ty,z,rr,th,rr,a,H.shade(0x22362a,0.8+r()*0.35));put(X.snow,H,g,x,ty+th*0.24,z,rr*0.84,th*0.6,rr*0.84,a+0.4,0xffffff)}}
+  for(var k=0;k<6;k++){var t=k/6,ty=y+h*(0.12+t*0.70),rr=tr*(1-t*0.80),th=h*(0.27-t*0.05),a=r()*3;put(Bp,H,g,x,ty,z,rr,th,rr,a,H.shade(0x2a4234,0.8+r()*0.35));put(X.snow,H,g,x,ty+th*0.13,z,rr*0.93,th*0.87,rr*0.93,a,0xffffff)}}
 // a lantern: an iron frame round a warm light, with a glow round it
 function lantern(B,X,x,y,z,big){var k,f=0x1d2125;B.plain.box(x-0.12,y-0.17,z-0.12,x+0.12,y-0.13,z+0.12,f);B.plain.box(x-0.12,y+0.12,z-0.12,x+0.12,y+0.16,z+0.12,f);
   for(k=0;k<4;k++){var px=x+(k&1?0.1:-0.1),pz=z+(k&2?0.1:-0.1);B.plain.box(px-0.016,y-0.13,pz-0.016,px+0.016,y+0.12,pz+0.016,f)}
@@ -374,10 +371,10 @@ function snowPole(B,x,gy,z){for(var k=0;k<4;k++)B.plain.box(x-0.035,gy+k*0.4,z-0
 
 // ---------------------------------------------------------------- the kinds of wall the jobs use
 function dryStone(B,b,H,r){var X=lk(H),w=CW,lx=(b.x1-b.x0)>=(b.z1-b.z0),len=lx?b.x1-b.x0:b.z1-b.z0,wd=lx?b.z1-b.z0:b.x1-b.x0,h=b.y1-b.y0-0.6,n=Math.max(1,Math.round(len/0.5)),sl=len/n,k,q;
-  function bx(Bt,a0,a1,y0,y1,t0,t1,col){if(lx)Bt.box(b.x0+a0,y0,b.z0+t0,b.x0+a1,y1,b.z0+t1,col);else Bt.box(b.x0+t0,y0,b.z0+a0,b.x0+t1,y1,b.z0+a1,col)}
+  function bx(Bt,a0,a1,y0,y1,t0,t1,col,ly){if(lx)Bt.box(b.x0+a0,y0,b.z0+t0,b.x0+a1,y1,b.z0+t1,col,ly);else Bt.box(b.x0+t0,y0,b.z0+a0,b.x0+t1,y1,b.z0+a1,col,ly)}
   for(k=0;k<n;k++){var a=k*sl,e=a+sl,m=(a+e)/2,gy=w?(lx?w.groundAt(b.x0+m,(b.z0+b.z1)/2):w.groundAt((b.x0+b.x1)/2,b.z0+m)):b.y0+0.6,top=gy+h;
     bx(X.stone,a,e,gy-0.45,top-0.1,0,wd,H.shade(0xf4efe6,0.86+r()*0.18));
-    for(q=0;q<2;q++){var c0=a+q*sl/2+0.03;bx(X.stone,c0,c0+sl/2-0.06,top-0.1,top+0.04+r()*0.05,0.06,wd-0.06,H.shade(0xe6e1d6,0.78+r()*0.22))}   // cope stones set on edge
+    for(q=0;q<2;q++){var c0=a+q*sl/2+0.03;bx(X.stone,c0,c0+sl/2-0.06,top-0.1,top+0.04+r()*0.05,0.06,wd-0.06,H.shade(0xd2cdc2,0.78+r()*0.22),H.LAY.stone)}   // cope stones set on edge
     var sh=0.05+r()*0.04;bx(X.snow,a-0.005,e+0.005,top-0.02,top+sh,-0.03,wd+0.03,0xffffff);bx(X.snow,a+0.03,e-0.03,top+sh-0.01,top+sh+0.035,0.06,wd-0.06,0xffffff)}}   // and snow along the top
 function kerbStone(B,b,H){var X=lk(H),gy=CW?CW.groundAt((b.x0+b.x1)/2,(b.z0+b.z1)/2):b.y0+0.6;X.stone.box(b.x0,gy-0.3,b.z0,b.x1,b.y1,b.z1,0xe4dfd5);X.snow.box(b.x0-0.01,b.y1-0.01,b.z0-0.01,b.x1+0.01,b.y1+0.035,b.z1+0.01,0xffffff)}
 // a stone building under snow: walls, a snowy roof with the slates showing at the eaves and icicles under them, chimneys.
@@ -393,7 +390,7 @@ function building(B,b,H,r,o){var X=lk(H),x0=b.x0,x1=b.x1,z0=b.z0,z1=b.z1,y1=b.y1
   (o.chim||[]).forEach(function(c){var top=y1+rh+0.6;X.stone.box(c[0]-0.32,y1+rh*0.35,c[1]-0.28,c[0]+0.32,top,c[1]+0.28,H.shade(sc,0.95));X.snow.box(c[0]-0.35,top,c[1]-0.31,c[0]+0.35,top+0.08,c[1]+0.31,0xffffff);B.plain.cyl(c[0]+0.1,top+0.08,c[1],0.08,0.24,0x8e5a42)});
   function fbox(side,a0,a1,ya,yb,d0,d1,Bt,col){if(side==='s')Bt.box(a0,ya,z1+d0,a1,yb,z1+d1,col);else if(side==='n')Bt.box(a0,ya,z0-d1,a1,yb,z0-d0,col);else if(side==='e')Bt.box(x1+d0,ya,a0,x1+d1,yb,a1,col);else Bt.box(x0-d1,ya,a0,x0-d0,yb,a1,col)}
   function win(side,a,ya,ww,wh,lit){var t=0.08,fr=0xd9d3c5,gc=lit?H.shade(0xffc46c,0.8+r()*0.3):0x25313b;
-    fbox(side,a,a+ww,ya,ya+wh,-0.02,0.015,lit?X.glow:B.glass,gc);if(lit&&side==='s')X.lit.push([a,ya,z1+0.015,ww,wh,gc]);   // (the inn's puddles mirror the lit ones)
+    if(side==='s')B.win.glass(a,ya,z1+0.015,1,0,ww,wh,(a*0.37+ya*0.11+9)%1,lit?0.9:0,0);else if(side==='n')B.win.glass(a+ww,ya,z0-0.015,-1,0,ww,wh,(a*0.41+ya*0.11+9)%1,lit?0.9:0,0);else if(side==='e')B.win.glass(x1+0.015,ya,a+ww,0,-1,ww,wh,(a*0.43+ya*0.11+9)%1,lit?0.9:0,0);else B.win.glass(x0-0.015,ya,a,0,1,ww,wh,(a*0.47+ya*0.11+9)%1,lit?0.9:0,0);if(lit&&side==='s')X.lit.push([a,ya,z1+0.015,ww,wh,gc]);   // (the inn's puddles mirror the lit ones)
     fbox(side,a-t,a+ww+t,ya-t,ya,0,0.09,B.plain,fr);fbox(side,a-t,a+ww+t,ya+wh,ya+wh+t,0,0.09,B.plain,fr);fbox(side,a-t,a,ya,ya+wh,0,0.09,B.plain,fr);fbox(side,a+ww,a+ww+t,ya,ya+wh,0,0.09,B.plain,fr);
     fbox(side,a+ww/2-0.022,a+ww/2+0.022,ya,ya+wh,0.015,0.05,B.plain,0x2c3035);fbox(side,a,a+ww,ya+wh*0.52-0.022,ya+wh*0.52+0.022,0.015,0.05,B.plain,0x2c3035);
     fbox(side,a-0.13,a+ww+0.13,ya-t-0.07,ya-t,0,0.17,B.plain,0xcdc6b7);fbox(side,a-0.11,a+ww+0.11,ya-t,ya-t+0.045,0.01,0.16,X.snow,0xffffff)}
@@ -402,7 +399,7 @@ function building(B,b,H,r,o){var X=lk(H),x0=b.x0,x1=b.x1,z0=b.z0,z1=b.z1,y1=b.y1
 // a small bell-cote standing on a roof or a gable
 function bellcote(B,X,H,x,y,z,sc,ridge){X.stone.box(x-0.4,y,z-0.4,x+0.4,y+1.1,z+0.4,sc);
   if(ridge==='x')B.plain.box(x-0.42,y+0.45,z-0.2,x+0.42,y+0.95,z+0.2,0x14171a);else B.plain.box(x-0.2,y+0.45,z-0.42,x+0.2,y+0.95,z+0.42,0x14171a);
-  B.plain.cone(x,y+0.5,z,0.16,0.32,0x6a5530);X.snow.pitch(x-0.52,z-0.52,x+0.52,z+0.52,y+1.1,0.4,0xffffff,X.stone,sc,ridge)}
+  B.plain.cone(x,y+0.5,z,0.16,0.32,0x6a5530);X.snow.pitch(x-0.52,z-0.52,x+0.52,z+0.52,y+1.1,0.4,0xffffff,X.stone,sc,ridge,{in:0.12})}
 if(root.EWLook){var KL=root.EWLook;
   KL.kind('thaw_drystone',dryStone);
   KL.kind('thaw_kerb',kerbStone);
@@ -415,7 +412,7 @@ if(root.EWLook){var KL=root.EWLook;
     o.door('n',7.4,1.2,2.15,0x4a3122)});
   // the porch: two stone sides under one snowy roof
   KL.kind('thaw_porch',function(B,b,H,r){var X=lk(H),sc=0xece7de;X.stone.box(b.x0,b.y0,b.z0,b.x1,b.y1,b.z1,sc);
-    if(b.x0<7)X.snow.pitch(b.x0-0.25,b.z0-0.3,b.x0+3.25,b.z1+0.05,b.y1,1.1,0xffffff,X.stone,sc,'z')});
+    if(b.x0<7)X.snow.pitch(b.x0-0.25,b.z0-0.3,b.x0+3.25,b.z1+0.05,b.y1,1.1,0xffffff,X.stone,sc,'z',{walls:[b.x0,b.z0,b.x0+3,b.z1]})});
   // the school: tall Victorian windows, a bell-cote on the ridge, two chimneys
   KL.kind('thaw_school',function(B,b,H,r){var o=building(B,b,H,r,{ridge:'x',rh:2.7,chim:[[2.6,3],[15,3]]}),gy=o.gy;
     [0.8,3.05,5.3,7.55,11.4,13.65,15.9].forEach(function(x){o.win('s',x,gy+0.85,0.95,1.95,false)});   // (broad day: no lights on)
@@ -424,7 +421,7 @@ if(root.EWLook){var KL=root.EWLook;
   // the boiler house: stone walls; the room gets a low snowy roof and a lintel over its door
   KL.kind('thaw_boiler',function(B,b,H,r){var X=lk(H),sc=0xe9e4da;X.stone.box(b.x0,b.y0,b.z0,b.x1,b.y1,b.z1,sc);
     if(b.x0===17.5)X.snow.box(b.x0-0.05,b.y1,b.z0-0.05,b.x1+0.05,b.y1+0.12,b.z1+0.05,0xffffff);
-    if(b.x0===18.5&&b.z0===0){X.snow.pitch(18.3,-0.25,23.7,5.75,b.y1,0.7,0xffffff,X.stone,sc,'x');X.stone.box(20.5,b.y0+0.6+0.17+2.2,5.0,21.5,b.y1,5.5,sc)}});
+    if(b.x0===18.5&&b.z0===0){X.snow.pitch(18.3,-0.25,23.7,5.75,b.y1,0.7,0xffffff,X.stone,sc,'x',{walls:[18.5,0,23.5,5.5]});X.stone.box(20.5,b.y0+0.6+0.17+2.2,5.0,21.5,b.y1,5.5,sc)}});
   // a cottage on the green: door and windows facing the beck
   KL.kind('thaw_cottage',function(B,b,H,r){var o=building(B,b,H,r,{ridge:'z',rh:2.0,chim:[[(b.x0+b.x1)/2,b.z0+0.5]]}),gy=o.gy,zm=(b.z0+b.z1)/2;
     o.door('e',zm-0.45,0.9,2.0,[0x2f6f6a,0x8c2f2a,0x2e4a78][Math.floor(r()*3)]);o.win('e',b.z0+0.5,gy+1.0,0.9,1.1,r()<0.6);o.win('e',b.z1-1.4,gy+1.0,0.9,1.1,r()<0.6);
@@ -559,11 +556,11 @@ function apron(w,L,grp,opt,bg,A,keep){var THREE=root.THREE,S=w.S,W=w.W,Hh=w.H,tc
     done:function(){pa.needsUpdate=true;ca.needsUpdate=true}}}
 
 // What lies round the map: snowfields (leaving gaps where the job says), firs in clumps, field walls and a farm or two
-function fellsAround(o){return function(B,H,w,ao){var X=lk(H),r=H.rnd((w.def.seed||5)*31+7),dw=w.def.w,dh=w.def.h,A=14,F=150,bg=o.bg!=null?o.bg:ao.bg,col=0xe8edf1,k,j,gp=o.gaps||{};
-    function strip(x0,z0,x1,z1,cut,alongX){if(!cut){B.plain.box(x0,bg-0.6,z0,x1,bg-0.02,z1,col);return}if(alongX){B.plain.box(x0,bg-0.6,z0,cut[0],bg-0.02,z1,col);B.plain.box(cut[1],bg-0.6,z0,x1,bg-0.02,z1,col)}}
-    strip(-F,-F,dw+F,-A,gp.n,true);strip(-F,dh+A,dw+F,dh+F,gp.s,true);B.plain.box(-F,bg-0.6,-A,-A,bg-0.02,dh+A,col);B.plain.box(dw+A,bg-0.6,-A,dw+F,bg-0.02,dh+A,col);
+function fellsAround(o){return function(B,H,w,ao){var X=lk(H),r=H.rnd((w.def.seed||5)*31+7),dw=w.def.w,dh=w.def.h,A=14,F=150,bg=o.bg!=null?o.bg:ao.bg,col=0xe8edf1,k,j,gp=o.gaps||{},SN=H.LAY.snow;
+    function strip(x0,z0,x1,z1,cut,alongX){if(!cut){B.plain.box(x0,bg-0.6,z0,x1,bg-0.02,z1,col,SN);return}if(alongX){B.plain.box(x0,bg-0.6,z0,cut[0],bg-0.02,z1,col,SN);B.plain.box(cut[1],bg-0.6,z0,x1,bg-0.02,z1,col,SN)}}
+    strip(-F,-F,dw+F,-A,gp.n,true);strip(-F,dh+A,dw+F,dh+F,gp.s,true);B.plain.box(-F,bg-0.6,-A,-A,bg-0.02,dh+A,col,SN);B.plain.box(dw+A,bg-0.6,-A,dw+F,bg-0.02,dh+A,col,SN);
     // the corners between the aprons
-    [[-A,-A,0.25,0.25],[dw-0.25,-A,dw+A,0.25],[-A,dh-0.25,0.25,dh+A],[dw-0.25,dh-0.25,dw+A,dh+A]].forEach(function(c){B.plain.box(c[0],bg-0.6,c[1],c[2],bg-0.03,c[3],col)});
+    [[-A,-A,0.25,0.25],[dw-0.25,-A,dw+A,0.25],[-A,dh-0.25,0.25,dh+A],[dw-0.25,dh-0.25,dw+A,dh+A]].forEach(function(c){B.plain.box(c[0],bg-0.6,c[1],c[2],bg-0.03,c[3],col,SN)});
     var cx=ao.cx,cz=ao.cz,R=Math.max(dw,dh)*0.5+A+5;
     for(k=0;k<(o.clumps||10);k++){var a=r()*6.283,d=R+r()*34;if(o.skip&&o.skip(a)){r();r();continue}var fx=cx+Math.cos(a)*d,fz=cz+Math.sin(a)*d,nn=2+Math.floor(r()*4);for(j=0;j<nn;j++)fir(B.plain,X,H,fx+(r()-0.5)*7,bg,fz+(r()-0.5)*7,4+r()*5.5,r)}
     // field walls running off across the snow
@@ -582,9 +579,8 @@ function edgeWater(grp,opt,x0,z0,x1,z1){var THREE=root.THREE,m=new THREE.Mesh(ne
 // Everything a Big Thaw job draws: the extra batches, the snow, the cover, the grates, the fells, breath and drips.
 // o: {cover(x,z,i) → 0..1 or -1, progress(w) → 0..1 (how far the thaw has gone, for the cover), keep(i,side)}
 function thawLook(L,w,H,B,grp,opt,o){var THREE=root.THREE,X=lk(H),tx=texes(H);LK=null;
-  var stoneM=new THREE.MeshLambertMaterial({vertexColors:true,map:tx.stone}),snowM=new THREE.MeshLambertMaterial({vertexColors:true,map:tx.snow}),glowM=new THREE.MeshBasicMaterial({vertexColors:true});
-  [stoneM,snowM,glowM].forEach(function(m){if(opt.clip)m.clippingPlanes=[opt.clip]});
-  var ms=X.stone.mesh(stoneM),mn=X.snow.mesh(snowM),mg=X.glow.mesh(glowM);if(ms)grp.add(ms);if(mn)grp.add(mn);if(mg){mg.castShadow=false;grp.add(mg)}
+  var glowM=new THREE.MeshBasicMaterial({vertexColors:true});if(opt.clip)glowM.clippingPlanes=[opt.clip];
+  var ms=H.merge([X.stone,X.snow],H.mats(opt.clip).plain),mg=X.glow.mesh(glowM);if(ms)grp.add(ms);if(mg){mg.castShadow=false;grp.add(mg)}
   var halo=null;if(X.halos.length){var hp=[];X.halos.forEach(function(h){hp.push(h[0],h[1],h[2])});var hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(hp,3));
     halo=new THREE.Points(hg,new THREE.PointsMaterial({size:1.5,map:tx.halo,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:o.halo==null?0.5:o.halo}));halo.frustumCulled=false;halo.renderOrder=9;grp.add(halo)}
   var S=w.S,bg=0,bn=0,x,z;for(x=0;x<w.W;x++){bg+=S.g[x]+S.g[(w.H-1)*w.W+x];bn+=2}for(z=0;z<w.H;z++){bg+=S.g[z*w.W]+S.g[z*w.W+w.W-1];bn+=2}bg=o.bg!=null?o.bg:bg/bn-0.04;   // (as models.js works it out for around)
@@ -624,7 +620,7 @@ chapel.around=fellsAround({clumps:11,walls:5,farms:2,lit:true});
 chapel.look=function(L,w,H,B,grp,opt){var X=lk(H),gy=w.groundAt(13.45,21.5);
   // the noticeboard with the chapel's name on it, and stone gate pillars where the lane comes into the forecourt
   // (the board stands just behind the painted sign the build put at x 13.48, facing the forecourt)
-  B.wood.box(13.5,gy-0.2,20.92,13.6,gy+1.95,21.0,0x3d3428);B.wood.box(13.5,gy-0.2,22.0,13.6,gy+1.95,22.08,0x3d3428);B.plain.box(13.47,gy+0.95,20.85,13.55,gy+1.75,22.15,0x2e4a3f);X.snow.pitch(13.27,20.72,13.77,22.28,gy+1.95,0.24,0xffffff,B.wood,0x3d3428,'z');
+  B.wood.box(13.5,gy-0.2,20.92,13.6,gy+1.95,21.0,0x3d3428);B.wood.box(13.5,gy-0.2,22.0,13.6,gy+1.95,22.08,0x3d3428);B.plain.box(13.47,gy+0.95,20.85,13.55,gy+1.75,22.15,0x2e4a3f);X.snow.pitch(13.27,20.72,13.77,22.28,gy+1.95,0.24,0xffffff,B.wood,0x3d3428,'z',{in:0.08,t:0.03});
   [[2.05,18.45],[13.5,18.45]].forEach(function(p){var g0=w.groundAt(p[0]+0.22,p[1]+0.3);X.stone.box(p[0],g0-0.4,p[1],p[0]+0.45,g0+1.35,p[1]+0.6,0xeeeae2);X.snow.box(p[0]-0.04,g0+1.35,p[1]-0.04,p[0]+0.49,g0+1.45,p[1]+0.64,0xffffff)});
   lantern(B,X,2.28,w.groundAt(2.27,18.75)+1.62,18.75,false);
   var o=thawLook(L,w,H,B,grp,opt,{halo:0.3,cover:function(x,z){if(z>=19)return x<2.6||x>13.4?0.45+0.5*World.vnoise(x*0.6,z*0.6,3):-1;return x<5.5||x>=10.5?0.12+0.85*World.vnoise(x*0.55,z*0.55,2):-1}});

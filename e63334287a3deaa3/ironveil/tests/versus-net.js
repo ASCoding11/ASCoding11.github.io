@@ -62,6 +62,12 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   await enter(c, '7001'); await go(c, 'mp-fight'); await inPlay(c); await sleep(1000); await DB.cut(b); await sleep(800); check(await b.evaluate(() => document.getElementById('mp-net').classList.contains('on')), 'a player whose line drops is told so'); await sleep(21000); await DB.mend(b); await sleep(1500);
   check(await a.evaluate(() => { const o = MO.mp._.others.get('ub'); return !!o && o.n === 'Birch' && o.tm === 1 && MO.mp.net.hostId() === 'ua' && MO.enemies.list.some((s) => s.net === o); }), 'back after 22 s: the same name, the same side, not the host, and on the map', await a.evaluate(() => { const o = MO.mp._.others.get('ub'); return o && [o.n, o.tm, MO.mp.net.hostId()]; }));
   check(await b.evaluate(() => !document.getElementById('mp-net').classList.contains('on') && MO.mp.state === 'match'), 'and the message has gone');
+  // --- the relay closes the room and opens an empty one (seen once on the real one, in the middle of a match: everybody's connection closed and a new room opened). What is there
+  // when the pages look again is what they have sent since: a position, without the name, the side or the time of joining
+  { const was = [await sc(a), await sc(b)], id = await a.evaluate(() => MO.mp._.round().id); DB.write([['rooms/mo-7001', { players: Object.fromEntries(['ua', 'ub', 'uc'].map((u) => [u, { ts: Date.now(), k: 0, d: 0 }])) }]]); await sleep(5000);
+    const r = room(), w = ['ua', 'ub', 'uc'].filter((u) => !(r.players[u] && r.players[u].j && r.players[u].n)); check(!w.length, 'a room that starts again empty: every page puts its whole entry back', w);
+    check(!!r.round && r.round.id === id && r.round.st === 'play' && [await sc(a), await sc(b)].join() === was.join(), 'and the match goes on with its score', [r.round, was]);
+    check(await b.evaluate(() => MO.mp._.others.size === 2 && [...MO.mp._.others.values()].every((o) => o.rid === MO.mp._.round().id && MO.mp.net.now() - o.ts < 3000)), 'and everybody still sees everybody'); }
 
   // --- the host quits to the room; the others' match still ends
   await a.evaluate(() => { clearInterval(window.__hp); MO.input.pauseP = true; }); await sleep(500); await go(a, 'b-quit'); await a.waitForFunction(() => MO.mp.state === 'lobby'); await sleep(500);

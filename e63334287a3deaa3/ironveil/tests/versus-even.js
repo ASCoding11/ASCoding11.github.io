@@ -28,9 +28,14 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   const finish = async (s) => { for (const p of pages) await p.evaluate((s) => { const c = MO.mp._.sc(); c[0] = s[0]; c[1] = s[1]; }, s); for (const p of pages) await until(p, () => MO.mp.state === 'over', 20000); await sleep(500); };
   const did = async (o) => { for (const p of pages) await p.evaluate(([k, d]) => { MO.mp.me.k = k; MO.mp.me.d = d; }, o[p.uid]); await sleep(900); };
 
+  // --- the start places: enough of them, and no two sides that can see each other
+  const st = await a.evaluate(() => [MO.mp._.SP, MO.mp._.NEAR].map((S) => { let see = 0, all = 0; for (const p of S[0]) for (const q of S[1]) { all++; if (MO.phys.los(p.x, 1.65, p.z, q.x, 1.2, q.z)) see++; } return [Math.min(S[0].length, S[1].length), see, all]; })); check(st.every((q) => q[0] >= 6 && q[1] <= q[2] * 0.005), 'no start where the two sides see each other', st);
+
   // --- Alder and Cedar against Birch: a walkover
   await enter(a, '7001'); await sleep(300); await enter(b, '7001'); await sleep(300); await enter(c, '7001'); await sleep(300); check((await Promise.all(pages.map((p) => p.evaluate(() => MO.mp.me.tm)))).join() === '0,1,0', 'two against one'); check(!(await vis(a, 'mp-even')), 'before any match, nothing is offered');
-  await go(a, 'mp-start'); for (const p of pages) await inPlay(p); await did({ ua: [14, 1], ub: [2, 20], uc: [6, 1] });
+  // which end each page puts the first side at, and whether each player stands at his own (the first end is z > 0)
+  const ends = async () => { const r = await Promise.all(pages.map((p) => p.evaluate(() => { const e = MO.mp._.endOf(MO.mp.me.tm); return [MO.mp._.endOf(0), (MO.player.pos.z > 0 ? 0 : 1) === e]; }))); return r.every((q) => q[0] === r[0][0] && q[1]) ? r[0][0] : JSON.stringify(r); };
+  await go(a, 'mp-start'); for (const p of pages) await inPlay(p); const end1 = await ends(); check(end1 === 0 || end1 === 1, 'every page agrees who has which end, and each player starts at his', end1); await did({ ua: [14, 1], ub: [2, 20], uc: [6, 1] });
   await b.evaluate(() => MO.mp._.setFalls([1, 1, 1, 0, 0].map((r) => ({ reload: false, run: !!r, far: false, open: false, nade: false })), 1)); await a.evaluate(() => MO.mp._.setFalls([1, 1, 1].map(() => ({ run: true })), 0)); await finish([20, 2]);
   check(await vis(b, 'mp-tip') && /running 3 of the 5/.test(await text(b, 'mp-tip')), 'the losing side gets a tip about how he fell', await text(b, 'mp-tip')); check(!(await vis(a, 'mp-tip')), 'the winning side gets none');
   if (process.env.SHOTS) { await b.setViewportSize({ width: 844, height: 390 }); await sleep(400); await b.screenshot({ path: process.env.SHOTS + '/tip.png', timeout: 90000 }); }
@@ -38,7 +43,9 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   check(await vis(a, 'mp-even') && !(await vis(b, 'mp-even')) && /one-sided/.test(await text(a, 'mp-wait')), 'the host, and only the host, is offered even sides');
   await go(a, 'mp-even'); await sleep(200); check(/Cedar/.test(await text(a, 'mp-wait')) && !/Alder|Birch/.test(await text(a, 'mp-wait')), 'pressed, it names who would change sides', await text(a, 'mp-wait')); check((await c.evaluate(() => MO.mp.me.tm)) === 0, 'and nobody has moved yet');
   if (process.env.SHOTS) { await a.setViewportSize({ width: 390, height: 844 }); await sleep(400); await a.screenshot({ path: process.env.SHOTS + '/even.png', timeout: 90000 }); }
-  await go(a, 'mp-start'); for (const p of pages) await inPlay(p); check((await Promise.all(pages.map((p) => p.evaluate(() => MO.mp.me.tm)))).join() === '0,1,1' && await a.evaluate(() => [...MO.mp._.others.values()].every((o) => o.tm === 1)), 'Start moves that player, on every page'); check(await until(c, () => /evened/.test(document.getElementById('hud').textContent), 9000), 'who is told so in the match');
+  await go(a, 'mp-start'); for (const p of pages) await inPlay(p); check((await Promise.all(pages.map((p) => p.evaluate(() => MO.mp.me.tm)))).join() === '0,1,1' && await a.evaluate(() => [...MO.mp._.others.values()].every((o) => o.tm === 1)), 'Start moves that player, on every page'); const end2 = await ends(); check(end2 === 1 - end1, 'the sides change ends for the next match', [end1, end2]);
+  await sleep(1500); const mk = await c.evaluate(() => [...MO.mp._.others.values()].map((o) => [o.tm === MO.mp.me.tm, o.pup ? o.pup.marks.length : 0, o.pup ? Math.sign(o.pup.marks[0].material.color.r - o.pup.marks[0].material.color.b) : 0].join(':')).sort().join()); check(mk === 'false:2:1,true:3:-1', 'the other side wears orange on both arms, your own blue on the arms and round the helmet', mk);
+  check(await until(c, () => /evened/.test(document.getElementById('hud').textContent), 9000), 'who is told so in the match');
 
   // --- a close match, and the sums by themselves
   await finish([20, 17]); for (const p of pages) await go(p, 'mp-back'); await sleep(1500); check(!(await vis(a, 'mp-even')), 'after a close match nothing is offered');

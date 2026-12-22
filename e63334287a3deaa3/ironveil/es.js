@@ -21,7 +21,8 @@
     'Done': 'Listo', 'Load': 'Carga', 'Duck': 'Agachar', 'Hold': 'Mantén',
     // ---- pause, death, debrief
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart mission': 'Reiniciar misión', 'Quit': 'Salir', 'Guns destroyed: {n} of 3': 'Cañones destruidos: {n} de 3',
-    'Killed in action': 'Caído en combate', 'Try again': 'Reintentar', 'That farmhouse is held. Clear it room by room: the gun is in the yard beyond.': 'Esa granja está ocupada. Despéjala habitación por habitación: el cañón está en el patio de detrás.', 'The roadblock is clear. Now the bridge: mind the gun at the far end.': 'El control está despejado. Ahora el puente: cuidado con la ametralladora del otro extremo.', 'You go back in from the drop zone.': 'Vuelves a entrar desde la zona de salto.',
+    'Killed in action': 'Caído en combate', 'Mission failed': 'Misión fallida', 'Continue': 'Continuar', 'Carry on from your last checkpoint.': 'Sigue desde tu último punto de control.',
+    'Press again to start over': 'Pulsa otra vez para empezar de nuevo', 'Press again to quit': 'Pulsa otra vez para salir', 'Try again': 'Reintentar', 'That farmhouse is held. Clear it room by room: the gun is in the yard beyond.': 'Esa granja está ocupada. Despéjala habitación por habitación: el cañón está en el patio de detrás.', 'The roadblock is clear. Now the bridge: mind the gun at the far end.': 'El control está despejado. Ahora el puente: cuidado con la ametralladora del otro extremo.', 'You go back in from the drop zone.': 'Vuelves a entrar desde la zona de salto.',
     'Mission complete': 'Misión cumplida', 'The battery is silent. The second wave is coming in clean.': 'La batería calló. La segunda oleada entra sin problemas.', 'Play again': 'Jugar otra vez', 'Title': 'Inicio',
     'Time': 'Tiempo', 'Accuracy': 'Puntería', 'Enemies down': 'Enemigos abatidos', 'Retries': 'Reintentos',
     'Ragged': 'A duras penas', 'Loud': 'Ruidoso', 'Steady': 'Firme', 'Clean': 'Limpio', 'Sharp': 'Afilado', 'Textbook': 'De manual',
@@ -345,7 +346,10 @@
     'THE ARDENNES': 'LAS ARDENAS',
     // ---- WWII Frontline: Warzone (js/mp.js)
     'WWII Frontline: Warzone': 'WWII Frontline: Warzone', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
-    'Team Deathmatch in the hamlet, from one against one to four against four. A preview: play it with friends.': 'Duelo por equipos en la aldea, desde uno contra uno hasta cuatro contra cuatro. Es una versión de prueba: juégala con amigos.',
+    'The hamlet, night': 'La aldea, de noche', 'The crossroads, day': 'El cruce, de día', 'Play {m}': 'Jugar en: {m}', 'Loading the map...': 'Cargando el mapa...',
+    '{n} has an older copy of this page and can\'t come to this map. Ask them to reload it.': '{n} tiene una copia antigua de esta página y no puede venir a este mapa. Pídele que la recargue.',
+    'This match needs the newest version. Reload the page.': 'Esta partida necesita la versión más nueva. Recarga la página.',
+    'Team Deathmatch, from one against one to four against four. A preview: play it with friends.': 'Duelo por equipos, desde uno contra uno hasta cuatro contra cuatro. Es una versión de prueba: juégala con amigos.',
     '{n} against {n}. First to {k}.': '{n} contra {n}. Gana quien llegue a {k}.',
     'Your name': 'Tu nombre', 'Room code': 'Código de sala', 'Blank for a new room': 'Vacío para una sala nueva', 'Enter the room': 'Entrar en la sala', 'Join the room': 'Unirse a la sala',
     'Room': 'Sala', 'Copy invite link': 'Copiar enlace de invitación', 'Copied': 'Copiado', 'Copy failed': 'No se pudo copiar',

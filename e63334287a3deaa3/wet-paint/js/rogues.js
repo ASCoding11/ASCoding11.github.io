@@ -16,6 +16,8 @@
  * (CLOSE, for drawing); the longer they have to wait, the more they dare. A tube on the back means nothing by itself.
  * THE RADIO: once one of them has been sketching for a moment, or painting for a few, somebody tells the guards which room (k.tip), at
  * most once every k.level.tip seconds (heist.js), so a guard on the move has somewhere to go and one who stands still never gets there in time.
+ * WITNESSES: a visitor who really was near enough and had them in sight while they drew or painted, or saw the same person come back to a
+ * picture they had drawn, is handed to heist.js (k.clue), which lets the player ask. No visitor there, no clue: a clue is always true.
  * t.plan: 'roam', 'sketch', 'paint', 'swap', 'out', 'flee'; t.at: 'going' or 'there'.
  */
 (function () {
@@ -47,6 +49,11 @@
     function roam(t) { var q = pickFrom(doors, function (q) { var d = off(t, q); return -Math.abs(d - 9) + Math.random() * 6 - (list.some(function (u) { return u !== t && u.to === q; }) ? 50 : 0); }); head(t, 'roam', q); t.left = rnd(4, 9); }
     function front(w) { return floor.places.filter(function (q) { return q.work === w.id && !q.shut && k.within(w.p, q) < 9; })[0]; }
     function tip(t, what) { var R = MAP.at(t.p.x, t.p.z); if (quiet > 0 || !R || eyed(t, 14)) return; quiet = k.level.tip; k.tip(R, what); }
+    function clue(t, what) {
+      var R = MAP.at(t.p.x, t.p.z), best = null, bd = 81; if (!R || t.told === what + (t.w && t.w.id)) return;
+      crowd.people.forEach(function (q) { var dx = q.x - t.p.x, dz = q.z - t.p.z, d = dx * dx + dz * dz; if (q.guard || q.gone || q.ctl || q.flee || q.jailed || d >= bd || !k.line(q.x, q.z, t.p.x, t.p.z)) return; bd = d; best = q; });
+      if (best && k.clue(best, t.p.id, what, R)) t.told = what + (t.w && t.w.id);
+    }
     // what next?
     function plan(t) {
       if (t.carry) { var a = k.OUT[0], b = k.OUT[1]; head(t, 'out', off(t, a) + (away(a) < 9 ? 25 : 0) < off(t, b) + (away(b) < 9 ? 25 : 0) + 14 ? a : { x: b.x, z: b.z, room: b.room, staff: true }); return; }
@@ -74,16 +81,16 @@
       if (t.plan === 'out') { w = t.carry; w.step = 4; t.carry = null; t.w = null; p.tube = t.tube; t.roams = 1; k.gone(w); if (job.state === 'on') plan(t); return; }
       if (t.plan === 'sketch') {
         ok = t.dare > 30 || !(eyed(t, EYES) && away(p) < 8); if (!p.pad) { p.ctl.anim = 'admire'; if (t.wait > 1 && ok) { p.pad = true; t.left = SKETCH * quick; } else if (t.wait > 9) { t.dare += 9; t.roams = 1; plan(t); } return; }
-        p.ctl.anim = 'sketch'; if (eyed(t, CLOSE)) { t.dare += 4; t.roams = 1; plan(t); return; } t.left -= dt; if (t.left < SKETCH * quick - 1.2) tip(t, 'sketch'); if (t.left <= 0 && WP.ART.loaded(w.id)) { w.step = 1; k.copyOf(w); t.paint = 0; t.roams = Math.random() < 0.5 ? 1 : 0; plan(t); } return;
+        p.ctl.anim = 'sketch'; if (eyed(t, CLOSE)) { t.dare += 4; t.roams = 1; plan(t); return; } t.left -= dt; if (t.left < SKETCH * quick - 1.2) { tip(t, 'sketch'); clue(t, 'sketch'); } if (t.left <= 0 && WP.ART.loaded(w.id)) { w.step = 1; w.by = t; k.copyOf(w); t.paint = 0; t.roams = Math.random() < 0.5 ? 1 : 0; plan(t); } return;
       }
       if (t.plan === 'paint') {
         if (!p.easel) { if (t.wait > 0.8) { if (eyed(t, EYES)) { t.roams = 1; plan(t); return; } p.easel = true; } return; }
         p.ctl.anim = 'kneel'; if (eyed(t, 8)) { t.seen += dt; if (t.seen > 0.5) { t.seen = 0; if (away(p) < 5) flee(t); else { t.roams = 1; plan(t); } return; } } else t.seen = 0;
-        t.paint += dt; if (t.paint > 5) tip(t, 'paint'); if (t.paint > PAINT * quick) { WP.easel.auto(w.copy, rnd(0.84, 0.99), rnd(0.02, 0.12)); w.step = 2; t.roams = Math.random() < 0.5 ? 1 : 0; t.dare = 0; plan(t); } return;
+        t.paint += dt; if (t.paint > 5) { tip(t, 'paint'); clue(t, 'paint'); } if (t.paint > PAINT * quick) { WP.easel.auto(w.copy, rnd(0.84, 0.99), rnd(0.02, 0.12)); w.step = 2; t.roams = Math.random() < 0.5 ? 1 : 0; t.dare = 0; plan(t); } return;
       }
       if (t.plan === 'swap') {
         if (!(w.prog > 0)) {
-          p.ctl.anim = 'admire'; seen = eyed(t, EYES) || badge(t); if (t.wait > 1.2 && !k.watched(w, p) && (!seen || (t.dare > 40 && away(p) > 5))) { if (!w.fake) k.hang(w); roll(w, 0.001); t.seen = 0; } else if (t.wait > 12) { t.dare += 12; t.roams = 1; plan(t); } return;
+          p.ctl.anim = 'admire'; if (w.by === t) clue(t, 'back'); seen = eyed(t, EYES) || badge(t); if (t.wait > 1.2 && !k.watched(w, p) && (!seen || (t.dare > 40 && away(p) > 5))) { if (!w.fake) k.hang(w); roll(w, 0.001); t.seen = 0; } else if (t.wait > 12) { t.dare += 12; t.roams = 1; plan(t); } return;
         }
         p.ctl.anim = 'reach'; if (q) k.face(t, Math.atan2(-w.p.nx, -w.p.nz), dt); roll(w, w.prog + dt / SWAP / quick);
         if (eyed(t, EYES)) { t.seen += dt; if (t.seen > 0.7) { flee(t); return; } } else if (badge(t)) { t.seen += dt; if (t.seen > 0.9) { k.radio(w); flee(t); return; } } else t.seen = Math.max(0, t.seen - dt);

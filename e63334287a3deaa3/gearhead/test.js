@@ -495,7 +495,7 @@ test('passes: each one pays at every stage, from the first bays to the last buil
   const at = (upto, perks) => { const c = mk(); buildAll(c, upto); c.setPerks(perks); D.STAFF.forEach(st => { c.S.staff[st.id] = c.staffCap(st.id); }); run(c, 600, 0.25); const l = c.S.life; run(c, 1200, 0.25); return c.S.life - l; };
   ['bay4', 'lounge', 'hypershow', 'arena'].forEach(up => {
     const base = at(up, {});
-    [['x2', 1.95], ['mega', 1.95], ['auto', 1.13], ['speed', 1.38], ['vip', 1.15], ['crew1', 1.33]].forEach(([k, min]) => { const r = at(up, { [k]: true }) / base; assert.ok(r >= min, up + ' ' + k + ' x' + r.toFixed(2)); });
+    [['x2', 1.95], ['mega', 1.95], ['auto', 1.33], ['speed', 1.38], ['vip', 1.15], ['crew1', 1.33]].forEach(([k, min]) => { const r = at(up, { [k]: true }) / base; assert.ok(r >= min, up + ' ' + k + ' x' + r.toFixed(2)); });
   });
 });
 test('perks: auto-collect sends staff takings straight to cash', () => {

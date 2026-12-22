@@ -10,6 +10,7 @@ import { OWNERS } from '../../../functions/_captains.js';
 import * as wallet from '../../../functions/api/wallet/index.js';
 import * as buy from '../../../functions/api/wallet/buy.js';
 import * as tycoon from '../../../functions/api/wallet/tycoon.js';
+import * as prices from '../../../functions/api/prices.js';
 import { resetPricesCache } from '../../../functions/_prices.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
@@ -20,7 +21,7 @@ const ALICE = 'aliceAAAAAAAAAAAAAAAAAAAAAA1', CAP = OWNERS[0];
 const keys = await makeKeys(), env = { FIREBASE_SERVICE_ACCOUNT: keys.serviceAccount, ALLOWED_ORIGINS: BASE };
 let fs = fakeFirestore();
 globalThis.fetch = (u, o) => fakeFetch(keys, fs, fakeStripe({}))(u, o);
-const ROUTES = { 'wallet': wallet, 'wallet/buy': buy, 'wallet/tycoon': tycoon };
+const ROUTES = { 'wallet': wallet, 'wallet/buy': buy, 'wallet/tycoon': tycoon, 'prices': prices };
 const seed = (uid, w) => fs.docs.set('wallets/' + uid, { fields: encFields(Object.assign({ balance: 0, owned: {}, recent: [], notices: [], reqs: {}, created: 1, updated: 1 }, w)), v: 1 });
 const bal = uid => Number(fs.docs.get('wallets/' + uid).fields.balance.integerValue);
 
@@ -42,11 +43,11 @@ async function open(game, o) {
     if (o.late && o.late.hold && req.method() === 'GET') { o.late.hold = false; await new Promise(go => { o.late.go = go; }); }   // hold this answer back
     r.fulfill({ status: res.status, headers: Object.assign({ 'Content-Type': 'application/json' }, cors), body: text });
   });
-  const token = o.uid ? await keys.token(o.uid) : '';
-  await ctx.addInitScript(([uid, token]) => {
-    const u = uid ? { uid, isAnonymous: false, providerData: [{ providerId: 'google.com' }], getIdToken: () => Promise.resolve(token) } : null;
-    window.SiteAccount = { boot: () => Promise.resolve(u), user: () => u, signIn: () => Promise.resolve(u), onChange: () => {} };
-  }, [o.uid || '', token]);
+  const token = o.uid || o.later ? await keys.token(o.uid || o.later) : '';      // later: signed out until the page asks them to sign in
+  await ctx.addInitScript(([uid, token, later]) => {
+    const mk = uid => ({ uid, isAnonymous: false, providerData: [{ providerId: 'google.com' }], getIdToken: () => Promise.resolve(token) }); let u = uid ? mk(uid) : null;
+    window.SiteAccount = { boot: () => Promise.resolve(u), user: () => u, signIn: () => { window.asked = (window.asked || 0) + 1; if (later) u = mk(later); return Promise.resolve(u); }, onChange: () => {} };
+  }, [o.uid || '', token, o.later || '']);
   const page = await ctx.newPage(); page.setDefaultTimeout(60000);
   page.on('pageerror', e => errors.push(String(e))); page.on('request', r => got.push(r.url()));
   const load = async () => {
@@ -86,6 +87,21 @@ for (const game of Object.keys(GAMES)) {
       if (o.pay) { await page.evaluate(() => TycoonShop.open()); await page.waitForSelector('.ts-it'); assert.equal(await page.locator('.tl-it,[data-k="looks"]').count(), 0); }
       assert.ok(!(await page.evaluate(() => !!window.TycoonLooks))); assert.ok(!got.some(u => /looks\.js/.test(u))); assert.deepEqual(errors, []); await ctx.close();
     }
+  });
+
+  test(game + ': signed out, on sale: everything is there at its price, a price asks for a sign-in, and signing in buys nothing', async () => {
+    fs = fakeFirestore(); CATALOG.PUBLIC = true; resetPricesCache(); seed(ALICE, { balance: 5000 });
+    const { ctx, page, errors, got } = await open(game, { later: ALICE, pay: true, live: true, vp: { width: 390, height: 780 }, touch: true });
+    await page.waitForFunction(() => TycoonShop.available()); await page.evaluate(() => TycoonShop.open()); await page.waitForSelector('.ts-it'); await page.waitForSelector('.tl-it'); await page.waitForTimeout(600);
+    const seen = await page.evaluate(g => { const C = TycoonShop.CATALOG, t = q => (document.querySelector(q) || {}).textContent || ''; return {
+      want: C.PASSES[g].map(p => ['pass:' + p.id, TycoonShop.price(p.id)]).concat(C.PRODUCTS.map(p => ['prod:' + p.id, TycoonShop.price(p.id)])).filter(x => t('.ts-b[data-a="buy"][data-k="' + x[0] + '"]').trim() !== x[1]), sign: t('.ts-sign'), looks: document.querySelectorAll('.tl-it [data-v="buy"]').length, msg: t('#ts-msg'), wide: document.documentElement.scrollWidth - innerWidth, bal: !!document.querySelector('.ts-bal') }; }, game);
+    assert.deepEqual(seen.want, [], 'each at its price'); assert.match(seen.sign, /Sign in with Google/); assert.ok(seen.looks >= 7, 'looks: ' + seen.looks); assert.equal(seen.msg, '', 'no warning on opening'); assert.ok(seen.wide <= 0); assert.equal(seen.bal, false, 'no balance to show');
+    const b = '.ts-b[data-a="buy"][data-k="pass:mega"]'; await page.click(b); assert.equal((await page.textContent(b)).trim(), 'Sign in to buy'); assert.equal(await page.evaluate(() => window.asked || 0), 0, 'one tap only says so');
+    await page.click(b); await page.waitForSelector('.ts-bal'); assert.equal(await page.evaluate(() => window.asked), 1); await page.waitForTimeout(400);
+    assert.equal((await page.textContent(b)).trim(), await page.evaluate(() => TycoonShop.price('mega')), 'the price again, to tap once more'); assert.equal(await page.locator('.ts-sign').count(), 0);
+    assert.ok(await page.evaluate(() => { const r = document.querySelector('[data-sec="mega"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'back at what was tapped');
+    assert.equal(bal(ALICE), 5000); assert.ok(!got.some(u => /wallet\/(buy|tycoon)/.test(u)), 'nothing was bought');
+    CATALOG.PUBLIC = false; assert.deepEqual(errors, []); await ctx.close();
   });
 
   test(game + ': on sale: try on, change your mind, buy with two taps, wear, take off, still there after a reload, gone when signed out', async () => {

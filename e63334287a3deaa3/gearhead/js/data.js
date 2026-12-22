@@ -185,7 +185,8 @@
   D.OFFLINE = { cap: 3 * 3600, perkCap: 6 * 3600 };
   // The passes that do something other than double: each also adds a flat part to every job and sale, because faster work or
   // more hands stop mattering once the divisions earn most of the money (measured in shop/PRICING.md). hands: each Extra Hands.
-  D.PERK = { auto: 1.2, speed: 1.4, vip: 1.2, hands: 1.35 };
+  // auto: Auto-Collect; with 1.5 or more, every pass together mostly finishes the game in under 1.7 days.
+  D.PERK = { auto: 1.4, speed: 1.4, vip: 1.2, hands: 1.35 };
   D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5] };
 
   /* Upgrades with levels (bought with x1, x10, x25, x100, next milestone or max). Each level multiplies by

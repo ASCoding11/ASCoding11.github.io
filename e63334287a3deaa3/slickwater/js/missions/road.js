@@ -118,7 +118,7 @@
         if (d < T.far) s.lost += dt; if (s.lost > T.watchT) { ctx.phase('leave'); if (s.man) s.man.hidden = true; ctx.say('Odell', SW.T('Gull Lookout. So that is where my gull went. Now slip away before he comes out.')); }
         return;
       }
-      ctx.gauge(null); ctx.objective(SW.T('Leave without a fuss'), null, null, 0);
+      ctx.gauge(SW.T('Distance'), d / T.clearR); ctx.objective(SW.T('Leave without a fuss'), null, null, 0);
       if (d > T.clearR && heat() === 0) ctx.done();
     },
     on: {

@@ -210,6 +210,8 @@ A bigger pack is never worse value: a dollar buys 16 minutes of income as a Cash
 
 Measured by playing each game with a bot that plays like a kid, three 12-minute visits a day. The first column is how much faster money comes in with the pass, at the same point of the same game (seven points from minute 22 to minute 400, two seeds, ten runs a point): the average, then the lowest and highest point. The second is how many days until everything is built, over three seeds. Measure again after changing a pass, a cost or an ad.
 
+The Woodshop's Auto-Collect and the Mine's Auto-Run cost two thirds of 2x Profits, so on top of the work they save, every sale pays 60% more. It was 20% until December 2026, which saved 0 to 1.7 days for the second-highest price of each game's own passes. The Garage's Auto-Collect went from 20% to 40%, not 60%: from 50% up, every pass together finishes that game in under 1.7 days on most seeds. `tycoon-test.js` checks that all three stay worth their price and never pay more than 2x Profits, and that every pass's text says the number the game uses.
+
 **Idle Woodshop Tycoon**
 
 | Pass or ad | Money, average (low to high) | Everything built |
@@ -217,7 +219,7 @@ Measured by playing each game with a bot that plays like a kid, three 12-minute 
 | Free, no ads | | 13.0 to 13.3 days |
 | Free, every ad every day | | 9.7 to 11.0 |
 | 2x Profits, or Mega Profits | x2.00 | 8.0 to 8.3 |
-| Auto-Collect | x1.20 (1.13 to 1.24) | 11.7 to 13.0 |
+| Auto-Collect | x1.65 (1.48 to 2.00) | 9.7 to 10.0 |
 | Faster Crews | x1.36 (1.17 to 1.51) | 9.3 to 9.7 |
 | Bigger Yards | x1.24 (1.12 to 1.33) | 10.6 to 11.0 |
 | Golden Axe | x1.28 (1.18 to 1.34) | 10.0 to 11.0 |
@@ -233,29 +235,29 @@ Measured by playing each game with a bot that plays like a kid, three 12-minute 
 | Free, no ads | | 11.3 to 13.0 days |
 | Free, every ad every day | | 9.0 to 9.3 |
 | 2x Profits, or Mega Profits | x2.10 (2.00 to 2.32) | 7.3 to 8.0 |
-| Auto-Run | x1.21 (1.18 to 1.27) | 11.3 |
+| Auto-Run | x1.65 (1.60 to 1.78) | 9.3 |
 | Faster Crews | x1.54 (1.49 to 1.65) | 8.7 to 9.3 |
 | Deep Bins | x1.24 (1.17 to 1.66) | 10.3 to 11.3 |
 | Express Lift | x1.22 (1.20 to 1.27) | 10.3 to 11.3 |
 | Idle Pro | x2.00 while away | 9.7 to 11.0 |
 | Extra Hands I | x1.38 (1.15 to 1.52) | 10.0 |
 | Extra Hands I, II and III | x2.5 (1.52 to 2.94) | 7.0 to 7.3 |
-| Every pass | | 3.0 |
+| Every pass | | 2.3 |
 
 **Idle Garage Tycoon** (nine points from minute 4 to minute 430, two seeds, four runs a point)
 
 | Pass or ad | Money, average (low to high) | Everything built |
 |---|---|---|
-| Free, no ads | | 12.3 to 14.0 days |
+| Free, no ads | | 12.7 to 14.0 days |
 | Free, every ad every day | | 11.7 to 12.0 |
-| 2x Profits, or Mega Profits | x2.06 (2.00 to 2.50) | 8.3 to 8.7 |
-| Auto-Collect | x1.21 (1.19 to 1.27) | 11.3 to 12.3 |
+| 2x Profits, or Mega Profits | x2.06 (2.00 to 2.50) | 8.0 to 9.3 |
+| Auto-Collect | x1.42 (1.40 to 1.49) | 10.3 to 10.7 |
 | Turbo Crew | x1.50 (1.42 to 1.63) | 11.0 to 11.7 |
-| VIP | x1.39 (1.16 to 1.72) | 11.3 to 11.7 |
+| VIP | x1.39 (1.16 to 1.72) | 11.3 to 12.0 |
 | Idle Pro | x1.7 to x4.4 for 5 hours away, x2.0 to x5.4 for a night | 10.7 to 11.0 |
 | Extra Hands I | x1.67 (1.35 to 2.49) | 10.3 to 11.7 |
 | Extra Hands I, II and III | x3.74 (2.42 to 7.48) | 8.2 to 8.6 |
-| Every pass | x51 (20 to 112) | 1.7 to 2.1 |
+| Every pass | x60 (23 to 133) | 1.7 to 1.8 |
 
 Idle Pro adds nothing to a break under 3 hours once the Founder upgrade "Offline earnings" is full; its text in the shop then offers only the longer hours.
 
