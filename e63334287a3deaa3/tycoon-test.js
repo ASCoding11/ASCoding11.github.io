@@ -263,6 +263,21 @@ async function shopTests() {
     const none = page(wallet().answer, { v: 1 }, null); ok(typeof none.win.TycoonShop.attach === 'function' && none.win.TycoonShop.perksNow('motherlode').auto === false, 'so does a browser with no storage at all');
     ok(!C.PASSES.motherlode.some(p => /hauler|warehouse|surface store|shaft bin/.test(p.desc)) && /coffee/.test(C.PASSES.motherlode.find(p => p.id === 'auto').desc), 'the Mine\u2019s passes use its own words, and Auto-Run says nobody stops for coffee');
   }
+  {   // the part each pass adds to every sale: its text says the same number as the game uses, in both languages
+    const es = {}, win = { document: { createElement: () => ({}), addEventListener() {}, querySelectorAll: () => [] }, navigator: {}, location: { hostname: 'localhost' }, addEventListener() {}, setInterval: () => 0, setTimeout: () => 0, clearTimeout() {}, BackRoomLang: { add: o => Object.assign(es, o) } };
+    win.window = win; vm.runInContext(src, vm.createContext(win)); const C = win.TycoonShop.CATALOG;
+    const FLAT = { heartwood: { auto: 'tip', storage: 'yards' }, motherlode: { auto: 'auto', lift: 'lift', storage: 'bins' }, gearhead: { auto: 'auto', speed: 'speed', vip: 'vip' } };
+    Object.keys(FLAT).forEach(g => {
+      const PK = require('./' + g + '/js/data.js').PERK, f = Object.assign({ crew1: 'hands', crew2: 'hands', crew3: 'hands' }, FLAT[g]), x2 = C.PASSES[g].find(p => p.id === 'x2');
+      Object.keys(f).forEach(id => { const p = C.PASSES[g].find(x => x.id === id), pct = Math.round(PK[f[id]] * 100 - 100) + '%', sp = es[p.desc] || '';
+        ok(new RegExp(' ' + pct + '( more)?( too)?\\.$').test(p.desc), g + ' ' + id + ': the text says ' + pct); ok(sp.includes(' ' + pct + ' '), g + ' ' + id + ': so does the Spanish');
+        ok(PK[f[id]] < 2 && p.rbx < x2.rbx, g + ' ' + id + ': costs less than 2x Profits and pays less'); });
+      // the Woodshop's Auto-Collect and the Mine's Auto-Run cost two thirds of 2x Profits, so they pay close to two thirds of what it adds (measured in shop/PRICING.md)
+      if (g !== 'gearhead') { const p = C.PASSES[g].find(x => x.id === 'auto'); ok((PK[f.auto] - 1) / p.rbx >= 0.85 / x2.rbx, g + ': ' + p.name + ' is worth its price next to 2x Profits'); }
+      // the Garage's Auto-Collect costs more than Turbo Crew and pays as much; more would finish the game too fast with every pass
+      else ok(PK.auto >= PK.speed && PK.auto >= 1.4, g + ': Auto-Collect is worth its price next to Turbo Crew');
+    });
+  }
 }
 
 shopTests().catch(e => { fails++; n++; console.log('FAIL shop tests threw', e); }).then(() => {

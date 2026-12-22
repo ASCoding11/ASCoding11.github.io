@@ -268,7 +268,7 @@
 /* rotate card: portrait phones */
 .sw-rotate { display: none; position: absolute; inset: 0; z-index: 5; pointer-events: auto; align-items: center; justify-content: center; text-align: center; background: var(--sw-ink); padding: 24px; }
 .rot-in h2 { font-family: var(--f-head); font-size: 24px; text-transform: uppercase; margin: 18px 0 8px; }
-.rot-in p { color: var(--paper-2); margin: 0; }
+.rot-in p { color: var(--paper-2); margin: 0; } .rot-in .menu { justify-content: center; margin-top: 22px; }
 .rot-in .ic { display: inline-block; width: 64px; height: 64px; }
 .rot-ph { color: var(--sw-paper); transform: rotate(90deg); } .rot-turn { color: var(--sw-accent); margin-left: 12px; }
 @media (orientation: portrait) and (max-width: 760px) { .sw-is-touch .sw-rotate { display: flex; } }
