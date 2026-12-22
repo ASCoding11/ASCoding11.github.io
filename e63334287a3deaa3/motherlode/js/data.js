@@ -153,7 +153,7 @@
   D.STAR = { unit: 1e5, k: 10, pow: 0.066, bonus: 0.1, min: 3, old: { unit: 1e5, k: 10, pow: 0.1 } };
   D.BAL = 2;                                       // which price list a save was made with
   // What the shop's passes add to every sale past their name: Auto-Run, Express Lift, Deep Bins, each Extra Hands.
-  D.PERK = { auto: 1.2, lift: 1.2, bins: 1.2, hands: 1.15 };
+  D.PERK = { auto: 1.6, lift: 1.2, bins: 1.2, hands: 1.15 };
   // THE GOLDEN HEADFRAME: opens once every mine is open, one floor at a time, each +`per` on every sale for good. Never full.
   D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999 };
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good
