@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.143', title: 'Tower Defense is a real little world now', kind: 'feature',
+     cover: 'Brand-new 3D look!', tags: ['Tower Defense'], items: [
+      'All six towers are rebuilt, and each one changes as it levels up: crossbows, barrel mortars, a swinging frost bell, sparking coils, lances and a golden sun',
+      'Meet the Gloom up close: Skitters scurry on six legs, Duskmoths flap, Splitblobs wobble, and the Gloomwarden stomps in with a crown',
+      'Every map is a proper island, with cobbled roads, street lanterns, lily ponds, cliffs and waves rolling in',
+      'Health bars now show how much health is left. Before, they looked empty']},
     {date: '2026-12-22', version: '2.142', title: 'Asteroid Run goes solid: eight new runners, tiles you can almost touch and a sky full of rocks', kind: 'feature',
      cover: 'New runners and tunnels', tags: ['Asteroid Run'], items: [
       'All eight runners are full 3D models with swinging arms and legs, and each one carries the last spark on its back',
