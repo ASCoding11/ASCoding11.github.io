@@ -403,14 +403,19 @@
   // far down the parapets go
   K.greatStair = function (x0, x1, z0, z1, y0, y1, g) {
     var n = Math.round((y1 - y0) / 0.174), run = (x1 - x0) / n, rise = (y1 - y0) / n, m = RP.R.qname === 'low' ? 1 : Math.round((z1 - z0) / 1.5), base = C('#efe9de'), i, j, k, us = 2, wall = tone('#cdc3b1', 1);
+    // (the riser leans out to meet the nosing, and each tread runs on a little under the next riser: seen from below, or
+    // where one row's joints fall between the next row's, no light gets through)
     for (i = 0; i < n; i++) {
-      var x = x0 + run * i, y = y0 + rise * i, top = y + rise, off = m > 1 && i % 2 ? 0.5 : 0;
+      var x = x0 + run * i, y = y0 + rise * i, top = y + rise, off = m > 1 && i % 2 ? 0.5 : 0, f = x - 0.03, n1 = f + 0.012, e = top - 0.045, bk = x + run + 0.02, o = i * 0.37;
       for (j = 0; j < m + (off ? 1 : 0); j++) {
-        var a = z0 + (z1 - z0) * Math.max(0, (j - off) / m), b = z0 + (z1 - z0) * Math.min(1, (j + 1 - off) / m), q = 0.84 + 0.16 * RP.M.hash2(i * 1.7 + 3, j * 2.3), h = B.bucket('dressed', (x0 + x1) / 2, (a + b) / 2, 'shell'), o = i * 0.37;
-        var c = [0.5, 0.68, 1, 0.76].map(function (v) { return base.clone().multiplyScalar(v * q); }), f = x - 0.03, e = top - 0.045;
-        B.quad(h, V3(x, y, a), V3(x, y, b), V3(x, e, b), V3(x, e, a), [a / us, o, b / us, o, b / us, o + 0.07, a / us, o + 0.07], c[0], c[0], c[1], c[1]);
-        B.quad(h, V3(f, e, a), V3(f, e, b), V3(f + 0.012, top, b), V3(f + 0.012, top, a), [a / us, o, b / us, o, b / us, o + 0.02, a / us, o + 0.02], c[2]);
-        B.quad(h, V3(f + 0.012, top, b), V3(x + run, top, b), V3(x + run, top, a), V3(f + 0.012, top, a), [b / us, o, b / us, o + 0.17, a / us, o + 0.17, a / us, o], c[2], c[3], c[3], c[2]);
+        var a = z0 + (z1 - z0) * Math.max(0, (j - off) / m), b = z0 + (z1 - z0) * Math.min(1, (j + 1 - off) / m), hs = RP.M.hash2(i * 1.7 + 3, j * 2.3), q = 0.76 + 0.24 * hs, wm = RP.M.hash2(j * 3.1 + 7, i * 1.3) - 0.5, h = B.bucket('dressed', (x0 + x1) / 2, (a + b) / 2, 'shell');
+        var tint = base.clone(); tint.r *= q * (1 + wm * 0.07); tint.g *= q; tint.b *= q * (1 - wm * 0.1);
+        [[a, m > 1 ? b - 0.016 : b, 1], [b - 0.016, b, 0.3]].forEach(function (p, w) {   // the block, and the joint after it
+          if (w && m < 2) return; var a = p[0], b = p[1], c = [0.5, 0.68, 1, 0.76].map(function (v) { return tint.clone().multiplyScalar(v * p[2]); }), u = hs * 1.3;
+          B.quad(h, V3(x, y - 0.02, a), V3(x, y - 0.02, b), V3(f, e, b), V3(f, e, a), [a / us + u, o, b / us + u, o, b / us + u, o + 0.07, a / us + u, o + 0.07], c[0], c[0], c[1], c[1]);
+          B.quad(h, V3(f, e, a), V3(f, e, b), V3(n1, top, b), V3(n1, top, a), [a / us + u, o, b / us + u, o, b / us + u, o + 0.02, a / us + u, o + 0.02], c[2]);
+          B.quad(h, V3(n1, top, b), V3(bk, top, b), V3(bk, top, a), V3(n1, top, a), [b / us + u, o, b / us + u, o + 0.18, a / us + u, o + 0.18, a / us + u, o], c[2], c[3], c[3], c[2]);
+        });
       }
     }
     [z0 - 0.4, z1 + 0.4].forEach(function (z) {

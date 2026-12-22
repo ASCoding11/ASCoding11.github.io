@@ -226,6 +226,18 @@
       else B.quad(h, P(-hw, lo, zb), P(hw, lo, zb), P(hw, yy, zb), P(-hw, yy, zb), [0, 0, width / 1.2, 0, width / 1.2, 0.15, 0, 0.15], dk, dk, col, col);
     }
   };
+  // Steps laid on a lane are walked on by way of the land under them. Where a square was levelled across the end of the lane
+  // that land is gone, so those flights get a ramp of their own. Run it once everything stands
+  K.holdSteps = function () {
+    K.FLIGHTS.forEach(function (f) {
+      var gap = 0, low = 1e9, yaw = Math.atan2(f.s, f.c);
+      for (var k = 0; k < f.n; k++) for (var q = -1; q < 2; q++) {
+        var lz = (k + 0.5) * f.run, lx = q * f.hw * 0.7, y = f.y + f.rise * (f.rise >= 0 ? k + 1 : k) / f.n, g = W.ground(f.x + lx * f.c + lz * f.s, f.z - lx * f.s + lz * f.c, y + 0.5, 0.05).y;
+        gap = Math.max(gap, y - g); low = Math.min(low, g);
+      }
+      if (gap > 0.24) W.addBox({ x: f.x + f.s * f.L / 2, z: f.z + f.c * f.L / 2, y0: low - 0.3, y1: Math.max(f.y, f.y + f.rise), hx: f.hw, hz: f.L / 2, yaw: yaw, mat: 'stone', ramp: [f.y, f.y + f.rise], kind: 'stairs', deck: true });
+    });
+  };
   // Where a pot stands: in the middle of the tread it is over when there are steps there, else on the ground (at y still, when
   // whatever it stands on has no collision yet). Doors on stair lanes are level with their house, not with the steps outside
   K.footing = function (x, y, z, door) {

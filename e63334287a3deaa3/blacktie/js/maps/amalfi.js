@@ -234,6 +234,7 @@
         clear: function (x, z) { return !LAND.onRoad(x, z, 1.2) && !K.onFloor(x, z, 0.6) && (Math.abs(x - 640) > 11 || Math.abs(z + 16) > 11); }, solid: function (x, z) { return Math.hypot(x - 640, z + 10) < 60 || z > coast0(x) - OFF - 24; } });   // (by the farm and along the road)
     }, 0.37);
     K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
+    K.holdSteps();
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
     RP.Far.plan({ bounds: BOUNDS, base: baseH, coast: coastZ });   // (the coast past either end and the mountains behind: far.js)
@@ -429,8 +430,8 @@
       var t, rk = M.rng(8100 + i), ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L;
       for (k = -1.6; k < L + 1.6; k += 1.15) [[4.1, 0.9, 1.0], [5.7, 0.1, 1.2], [7.6, -0.9, 1.3]].forEach(function (q, j) {
         var s = q[2] * (0.75 + rk() * 0.5), v = k + (j % 2) * 0.6 + (rk() - 0.5) * 0.8, o = q[0] + (rk() - 0.5) * 0.9, d = rk();
-        var bx = a[0] + ux * v + sx * o, bz = a[1] + uz * v + sz * o, clear = mole.every(function (m, n) { return !n || K.segDist(bx, bz, mole[n - 1][0], mole[n - 1][1], m[0], m[1]) > 3.2 + s * 0.7; });
-        if ((j && d > 0.86) || !clear) return; RP.Rocks.stone(bx, q[1] + (d - 0.5) * 0.7, bz, s, rk);
+        var bx = a[0] + ux * v + sx * o, bz = a[1] + uz * v + sz * o, clear = mole.every(function (m, n) { return !n || K.segDist(bx, bz, mole[n - 1][0], mole[n - 1][1], m[0], m[1]).d > 3.2 + s * 0.7; });
+        if ((j && d > 0.86) || !clear) return; RP.Rocks.stone(bx, Math.min(q[1] + (d - 0.5) * 0.7, s * 0.55), bz, s, rk);   // (none hangs clear of the water)
       });
       W.addBox({ x: (a[0] + b[0]) / 2 + sx * 5.6, z: (a[1] + b[1]) / 2 + sz * 5.6, y0: -5, y1: 0.9, hx: 2, hz: L / 2 + 1.7, yaw: yaw, mat: 'stone', kind: 'rocks' });
       for (k = 1; k < L / 9; k++) { t = k / (L / 9); K.bollard(a[0] + (b[0] - a[0]) * t - sx * 2.9, a[1] + (b[1] - a[1]) * t - sz * 2.9, 2.2, 'iron'); }
@@ -680,9 +681,9 @@
     // the lower terrace (16.5 to 18 m, rising westward), by the stair path: its frame follows the ground, posts
     // between the trees (which stand on a 6 x 5 m grid)
     (function (p) {
-      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) K.tree('lemon', p[0] - 6 + a * 6, p[1] - 5 + b * 5, p[2]);
+      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) { var mid = a === 1 && b === 1; K.tree('lemon', p[0] - 6 + a * 6 - (mid ? 2.6 : 0), p[1] - 5 + b * 5 - (mid ? 2.6 : 0), p[2]); }   // (the middle one clear of the foot of the steps)
       K.wall(p[0] - 12, p[1] + 9, p[0] + 12, p[1] + 9, p[2] - 3, 3.1, 0.7, '#b9ac96', { mat: 'rubble', cmat: 'stone', uvs: 2 });
-      K.pergola(p[0], p[1], 18, 15, p[2], 0, { h: 3.0, cols: 3, rows: 2, col: '#6d5a45', follow: true, lemons: true, draws: 0 });
+      K.pergola(p[0], p[1] - 0.8, 18, 15, p[2], 0, { h: 3.0, cols: 3, rows: 2, col: '#6d5a45', follow: true, lemons: true, draws: 0 });   // (0.8: no post stands on the steps)
     })([-150, -10, 16.5]);
     // steps from the villa down to its private landing
     K.stair(-178, 64, y, -178, 80, 3, 2.2, { base: 0, sideMat: 'rubble', cls: 'shell' });   // starts flush with the terrace's edge (half a metre out left a gap to fall into at the top)
