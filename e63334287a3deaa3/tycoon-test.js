@@ -229,7 +229,7 @@ async function shopTests() {
     ok(/for up to 8 hours instead of 5\./.test(await html('motherlode', away(0.5, 5))), 'Idle Pro: the hours Star Powers add');
     const g = await html('gearhead'), m = await html('motherlode');
     ok(/Every job and every sale pays double for 2 hours\. Stacks with 2x Profits\. It keeps counting down while you are away\./.test(g) && !/All income|very employee/.test(g), 'boosts and Turbo Crew say what they do in the Garage');
-    ok(/Every sale pays double for 10 minutes\.</.test(m) && !/counting down/.test(m), 'and boosts in the Mine, where they wait for you');
+    for (const h of [m, await html('heartwood')]) ok(/Every sale pays double for 10 minutes\. It keeps counting down while you are away\.</.test(h) && !/Every job/.test(h), 'and so do boosts in the other two games');
   }
   {
     const mem2 = {}, ls = { getItem: k => (k in mem2 ? mem2[k] : null), setItem: (k, v) => { mem2[k] = String(v); }, removeItem: k => { delete mem2[k]; } };

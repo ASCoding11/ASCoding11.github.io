@@ -116,14 +116,13 @@
     { id: 'boost30', name: '2x Boost: 30 minutes', rbx: 99, ico: 'bolt', boost: [2, 1800], desc: 'Every sale pays double for 30 minutes. Stacks with 2x Profits.' },
     { id: 'boost120', name: '2x Boost: 2 hours', rbx: 299, ico: 'bolt', boost: [2, 7200], desc: 'Every sale pays double for 2 hours. Stacks with 2x Profits.' }
   ];
-  // Games whose boosts run down while the player is away, so the shop says so (motherlode's wait until they are back).
-  var BOOST_AWAY = { heartwood: 1, gearhead: 1 };
-  // An item's text in this game, for this player. Boosts: what they double, and that they keep running while away. Idle
+  // An item's text in this game, for this player. Boosts: what they double, and that they run down while the player is away
+  // too (every tycoon's away pay counts them, so a game that stops doing that must change this text and tycoon-ads.js). Idle
   // Pro: the away rate the player has now (core.offlineEff(), which upgrades can have raised past 50% in Idle Garage
   // Tycoon) and the hours they have now (core.offlineCap(), which Star Powers raise in Idle Mine Tycoon).
   function textOf(it, own) {
     if (it.boost) return L(G.game === 'gearhead' ? 'Every job and every sale pays double for {t}.' : 'Every sale pays double for {t}.', { t: L(it.boost[1] < 3600 ? it.boost[1] / 60 + ' minutes' : it.boost[1] / 3600 + ' hours') }) +
-      (it.boost[1] > 600 ? ' ' + L('Stacks with 2x Profits.') : '') + (BOOST_AWAY[G.game] ? ' ' + L('It keeps counting down while you are away.') : '');
+      (it.boost[1] > 600 ? ' ' + L('Stacks with 2x Profits.') : '') + ' ' + L('It keeps counting down while you are away.');
     if (it.id === 'offline' && G.core.offlineEff && G.core.offlineCap) try {
       var p = Math.round(G.core.offlineEff() * 100), h = Math.round(G.core.offlineCap() / 360) / 10;
       if (!(p > 0 && h > 0)) return L(it.desc);

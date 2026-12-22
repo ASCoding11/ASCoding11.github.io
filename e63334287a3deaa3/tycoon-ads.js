@@ -40,7 +40,6 @@
     cash: { title: '10 minutes of income', ask: 'Watch a short ad to get {m} right now?' },
     away: { title: 'Double your earnings', ask: 'Watch a short ad to double what you earned while away?' }
   };
-  var BOOST_AWAY = { heartwood: 1, gearhead: 1 };   // games whose boosts run down while the player is away (as in tycoon-shop.js), so the prompt says so
   var KEY = 'tycoonads:v1';
   var api = window.TycoonAds = { ADS: ADS, LIMITS: LIMITS };
   var G = null;                // { game, core, toast }
@@ -163,7 +162,7 @@
   function ask(kind, fn) {
     var k = KINDS[kind] || { ask: 'Watch a short ad for a reward?' }, min = value(kind), txt = L(k.ask, { m: money(min) });
     var o = showOv('<div class="ta-tv" aria-hidden="true">\uD83D\uDCFA</div><h2>' + esc(txt) + '</h2>' +
-      '<p>' + (kind === 'boost' && BOOST_AWAY[G.game] ? esc(L('It keeps counting down while you are away.')) + '<br>' : '') + esc(L('{n} left today', { n: left(kind) })) + '</p>' +
+      '<p>' + (kind === 'boost' ? esc(L('It keeps counting down while you are away.')) + '<br>' : '') + esc(L('{n} left today', { n: left(kind) })) + '</p>' +
       '<div class="ta-row"><button type="button" class="ta-b" data-a="yes">' + esc(L('Watch ad')) + '</button><button type="button" class="ta-b alt" data-a="no">' + esc(L('No thanks')) + '</button></div>' +
       (practice() ? '<small class="ta-small">' + esc(L('Practice ad: real ads start when ads are switched on.')) + '</small>' : ''));
     o.addEventListener('click', function (e) {
