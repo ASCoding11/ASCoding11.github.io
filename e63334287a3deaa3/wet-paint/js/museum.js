@@ -299,9 +299,10 @@
   var last = performance.now(), raf = 0, frames = 0;
   function tick(now) {
     raf = requestAnimationFrame(tick);
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (mapOpen) { if (job && job.net) { step(dt); if (++frames % 20 === 0) drawMap(); } return; }                              // the map stops the game, but not one with other people in it
-    step(dt); aim(dt); renderer.render(scene, camera);
+    // a slow computer: alone, the game simply runs slower. With friends it keeps up, in several small steps, or whoever has it would walk slower than the rest
+    var live = !!(job && job.net), dt = Math.max(0, Math.min(live ? 0.3 : 0.05, (now - last) / 1000)), n = Math.max(1, Math.ceil(dt / 0.05 - 0.001)), i; last = now;
+    if (mapOpen) { if (live) { for (i = 0; i < n; i++) step(dt / n); if (++frames % 20 === 0) drawMap(); } return; }                              // the map stops the game, but not one with other people in it
+    for (i = 0; i < n; i++) step(dt / n); aim(Math.min(dt, 0.05)); renderer.render(scene, camera);
     if (!peopleReady && frames % 3 === 0) peopleReady = !crowd.ready();                                          // those not met yet, a kind at a time
     if (++frames % (moving < 0.2 ? 2 : 8) === 0 && here) { var sh = world.warm(here.id); if (sh && sh.done === sh.items.length && renderer.initTexture) renderer.initTexture(sh.texture); }       // the other rooms' pictures, one at a time
   }
