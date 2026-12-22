@@ -34,7 +34,7 @@
  *        changed(worn)   what this player wears changed: { slot: number }, 0 for plain
  *        button(open)    make and place the Locker button, return it; it is removed again if the player may not see it
  *        stage    the preview: { setup(renderer), show(looks, slot) (dress the model), draw(renderer, slot, yaw, aspect),
- *                 thumbYaw } or null for none
+ *                 thumbYaw, sway: { slot: radians } (swing to and fro by that much instead of turning right round) } or null for none
  *        THREE()  three.js, when the preview is first opened
  *        show(el), hide(el)   optional: how the game shows a full-screen panel (default: el.hidden)
  *        theme    CSS variables for the screen (see css()), es: { English: Spanish } for the game's own looks
@@ -60,7 +60,7 @@
   var FIRST_EARNED = 61;
 
   var ES = {
-    'Locker': 'Vestuario', 'Done': 'Listo', 'Plain': 'Original', 'Wearing': 'Puesto', 'Trying on': 'Probando', 'Earned': 'Ganado', 'Yours': 'Tuyo',
+    'Locker': 'Vestuario', 'Done': 'Listo', 'Plain': 'Original', 'Wearing': 'Puesto', 'Trying on': 'Probando', 'Earned': 'Ganado', 'Not earned': 'Sin ganar', 'Yours': 'Tuyo',
     'Common': 'Común', 'Uncommon': 'Poco común', 'Rare': 'Raro', 'Epic': 'Épico', 'Legendary': 'Legendario',
     'Buy it': 'Comprar', 'Not now': 'Ahora no', 'Buying…': 'Comprando…', 'Wear it': 'Ponértelo', 'Dismiss': 'Cerrar', 'Looks': 'Aspectos',
     'Get emeralds': 'Conseguir esmeraldas', 'Go to the shop': 'Ir a la tienda',
@@ -232,7 +232,7 @@
     }
 
     // ---------------- the screen ----------------
-    var ui = null, tab = cfg.slots[0].id, sel = 0, ask = false, busy = false, err = '', yaw = 0, spin = true, R = null, V = null, raf = 0, lastT = 0, back = null, thumbs = {}, queue = [], shown = '';
+    var ui = null, tab = cfg.slots[0].id, sel = 0, ask = false, busy = false, err = '', yaw = 0, turned = 0, spin = true, R = null, V = null, raf = 0, lastT = 0, back = null, thumbs = {}, queue = [], shown = '';
     function isOpen() { return !!ui && !ui.root.hidden; }
     function build() {
       if (ui) return ui; css();
@@ -257,7 +257,7 @@
       return (ui = { root: r, tabs: tabs, stage: stage, cv: cv, tag: tg, info: info, grid: grid, done: x });
     }
     function open() {
-      if (!on()) return; build(); back = document.activeElement; ask = false; err = ''; spin = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); yaw = (cfg.stage && cfg.stage.thumbYaw) || 0;
+      if (!on()) return; build(); back = document.activeElement; ask = false; err = ''; spin = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); yaw = (cfg.stage && cfg.stage.thumbYaw) || 0; turned = 0;
       sel = worn()[tab]; shown = '';
       if (cfg.show) cfg.show(ui.root); else ui.root.hidden = false;
       load1(); draw(); gridDraw(); ui.done.focus({ preventScroll: true });
@@ -271,13 +271,13 @@
       if (back && back.isConnected && back.focus) back.focus({ preventScroll: true });
     }
     function pick(slot, no) {
-      if (busy) return; var moved = slot !== tab; tab = slot; sel = no | 0; ask = false; err = '';
+      if (busy) return; var moved = slot !== tab; tab = slot; sel = no | 0; turned = 0; ask = false; err = '';
       if (!sel || owns(ITEMS[slot][sel])) wear(slot, sel);
       draw(); if (moved) gridDraw();
     }
     function status(it) {
       if (worn()[it.slot] === it.no) return T('Wearing');
-      if (it.earn) return isEarned(it) ? T('Earned') : (it.of > 1 ? T('{a} of {b}', { a: Math.floor(far(it)), b: it.of }) : T('Earned')) ;
+      if (it.earn) return isEarned(it) ? T('Earned') : (it.of > 1 ? T('{a} of {b}', { a: Math.floor(far(it)), b: it.of }) : T('Not earned')) ;
       if (!free() && owns(it)) return T('Yours');
       return money(mangos(it));
     }
@@ -373,7 +373,7 @@
       }
       var w = ui.stage.clientWidth, h = ui.stage.clientHeight, pr = Math.min(2, window.devicePixelRatio || 1); if (!w || !h) return;
       if (ui.cv.width !== Math.floor(w * pr) || ui.cv.height !== Math.floor(h * pr)) { R.setPixelRatio(pr); R.setSize(w, h, false); }
-      dressStage(); if (spin) yaw += dt * 0.5; cfg.stage.draw(R, tab, yaw, w / h, false);
+      dressStage(); if (spin) { var sw = cfg.stage.sway && cfg.stage.sway[tab]; turned += dt; yaw = (cfg.stage.thumbYaw || 0) + (sw ? sw * Math.sin(turned * 0.7) : turned * 0.5); } cfg.stage.draw(R, tab, yaw, w / h, false);
     }
 
     // ---------------- the results screen ----------------
