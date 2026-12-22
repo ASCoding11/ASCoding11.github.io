@@ -4,12 +4,12 @@
  *
  *   land      K.makeLand: a heightfield from a base shape + flattened pads + road beds; K.occ*: a 2 m occupancy grid
  *   streets   K.roads (ribbons, steps, parapets), K.stair, K.steps, K.tunnel, K.bridge
- *   buildings K.house (stucco house with painted bays, real windows near the camera, balconies, shops, signs, awnings,
- *             roofs: flat terrace, barrel vaults, dome, tiles), K.arcade, K.archOver, K.frontage, K.fillSlope
+ *   buildings K.house and K.archOver (houses.js), K.arcade, K.frontage (houses along a street), K.fillSlope (up a hillside)
  *   walls     K.wall, K.balustrade, K.parapet, K.railing
  *   props     K.lamp, K.wallLamp, K.crate, K.car, K.scooter, K.boat, K.umbrella, K.lounger, K.cafeTable, K.planter,
  *             K.bollard, K.bin, K.bench, K.nets, K.laundry, K.pergola, K.rocks
- *   plants    K.tree (pine, cypress, palm, lemon, olive, scrub), K.climbers
+ *   plants    K.tree (pine, cypress, palm, lemon, olive, agave, scrub), K.shrub, K.hedge, K.climbers, K.overWall (the plants
+ *             themselves are in flora.js)
  *
  * Everything that can stop a person or a bullet also adds a box to RP.W; the drawn meshes are never collided with.
  * Detail classes (see build.js): big shapes go in 'shell', small relief and props in 'detail', wall decals in 'flat',
@@ -24,7 +24,7 @@
   var FH = K.FH = 3.2;   // storey height
 
   K.reset = function (bounds) {
-    K.bounds = bounds; K.LAMPS = []; K.land = null; K.houses = 0;
+    K.bounds = bounds; K.LAMPS = []; K.land = null; K.houses = 0; K.H = [];
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream
@@ -288,171 +288,137 @@
     for (i = opts.noEnds ? 1 : 0; i <= (opts.noEnds ? np - 1 : np); i++) { t = i / np; B.box('stone', x0 + (x1 - x0) * t, y, z0 + (z1 - z0) * t, 0.36, h + 0.06, 0.36, yaw, { col: cc, ao: 0.1, cls: 'shell', uvs: 1.5 }); }
     if (!opts.noCol) W.addBox({ x: cx, z: cz, y0: y, y1: y + h, hx: L / 2, hz: 0.17, yaw: yaw, mat: 'stone', cover: !opts.noCover, kind: 'balustrade', see: true });
   };
-  // an iron railing (cut-out texture) with collision
+  // a barrel vault along local z: w wide, rising h, d long, its texture at true size. o: uvs, cls, inside (a ceiling)
+  K.vault = function (mat, x, y, z, yaw, w, h, d, col, o) {
+    var q = { uvs: 3, cls: 'shell', uScale: Math.PI * Math.sqrt((w * w / 4 + h * h) / 2), vScale: d }; for (var k in o) q[k] = o[k];
+    B.geo(mat, B.geos.vault, x, y, z, yaw, w, h * 2, d, col, q);
+  };
+  // an iron railing (see-through) with a solid handrail, and collision
   K.railing = function (x0, z0, y0, x1, z1, y1, opts) {
     opts = opts || {};
-    var L = Math.hypot(x1 - x0, z1 - z0), h = opts.h || 1.0, bk = B.bucket('rail', (x0 + x1) / 2, (z0 + z1) / 2, 'flat');
+    var L = Math.hypot(x1 - x0, z1 - z0), h = opts.h || 1.0, bk = B.bucket('rail', (x0 + x1) / 2, (z0 + z1) / 2);
     B.quad(bk, V3(x0, y0, z0), V3(x1, y1, z1), V3(x1, y1 + h, z1), V3(x0, y0 + h, z0), [0, 0, L, 0, L, 1, 0, 1], C('#ffffff'));
+    B.geo('metal', B.geos.beam, x0, y0 + h - 0.02, z0, Math.atan2(x1 - x0, z1 - z0), 0.05, 0.03, Math.hypot(L, y1 - y0), C('#242220'), { pitch: -Math.atan2(y1 - y0, L), cls: 'detail' });
     if (!opts.noCol) W.addBox({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, y0: Math.min(y0, y1), y1: Math.max(y0, y1) + h, hx: L / 2, hz: 0.06, yaw: Math.atan2(x1 - x0, z1 - z0) + Math.PI / 2, mat: 'metal', see: true, kind: 'railing' });
   };
 
   // ------------------------------------------------------------------ plants
-  function leaf(x, y, z, sx, sy, sz, hex, rot) { B.leaf(x, y, z, sx, sy, sz, Cv(hex, 0.85 + Math.random() * 0.3), rot); }
-  K.leaf = leaf;
+  // The plants themselves (models, pictures, drawing) are in flora.js; this file says where they stand, what of them is
+  // solid, and gives them their pots and walls. Their variety comes from private random streams, and each still uses up
+  // as many numbers of the map's one shared stream as the code it replaced (K.skip), so changing a plant never moves
+  // the houses and rocks placed after it.
+  var FL = RP.Flora;
+  K.skip = function (n) { while (n-- > 0) Math.random(); };
+  function tone(r, k) { var t = 1 + (r() - 0.5) * 2 * k, w = (r() - 0.5) * k; return [t * (1 + w), t, t * (1 - w)]; }   // a plant's own shade of its colour
   // a tapering branch from (x0,y0,z0) to (x1,y1,z1), r0 its diameter at the base
   function limb(x0, y0, z0, x1, y1, z1, r0, hex, cls) {
     var dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, L = Math.sqrt(dx * dx + dy * dy + dz * dz);
     B.geo('bark', B.geos.limb, x0, y0, z0, Math.atan2(dx, dz), r0, L, r0, C(hex), { pitch: Math.acos(M.clamp(dy / L, -1, 1)), cls: cls || 'detail', uvs: 1 });
   }
   K.limb = limb;
-  // a clipped hedge, len along x, base at y0: a subdivided box whose edges are rounded (radius rr) and whose surface is
-  // pushed in and out (lump), mapped in metres like a box, instead of a sharp-edged box of leaves
-  var hedgeG = {};
-  K.hedge = function (x, y0, z, len, h, d, yaw, col, o) {
-    o = o || {};
-    var key = [len, h, d].join('x'), g = hedgeG[key];
-    if (!g) {
-      g = hedgeG[key] = new T.BoxGeometry(len, h, d, Math.max(4, Math.round(len / 0.3)), Math.max(3, Math.round(h / 0.25)), Math.max(3, Math.round(d / 0.25)));
-      var P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, v = new T.Vector3(), c = new T.Vector3(), n = new T.Vector3();
-      var rr = Math.min(0.3, h / 3, d / 3), ex = len / 2 - rr, ey = h / 2 - rr, ez = d / 2 - rr;
-      for (var i = 0; i < P.count; i++) {
-        v.fromBufferAttribute(P, i); c.set(M.clamp(v.x, -ex, ex), M.clamp(v.y, -ey, ey), M.clamp(v.z, -ez, ez));
-        n.subVectors(v, c); if (n.lengthSq() < 1e-10) n.set(0, 1, 0); n.normalize(); v.copy(c).addScaledVector(n, rr);
-        P.setXYZ(i, v.x, v.y + h / 2, v.z); N.setXYZ(i, n.x, n.y, n.z);
-        if (Math.abs(n.y) > 0.7) U.setXY(i, v.x, v.z); else U.setXY(i, v.x + v.z, v.y + h / 2);
+  // a clipped hedge, len along x, base at y0: a dark core with leafy patches laid over it, those along the top edges
+  // leaning so that the corners come out rounded
+  K.hedge = function (x, y0, z, len, h, d, yaw) {
+    var c = Math.cos(yaw || 0), s = Math.sin(yaw || 0), r = M.rng(Math.floor(M.hash2(x, z) * 1e9)), nx = Math.max(1, Math.round(len / 0.95)), ny = Math.max(1, Math.round(h / 0.8)), w = len / nx, i, j;
+    B.box('paint', x, y0, z, len - 0.24, h - 0.12, d - 0.24, yaw || 0, { col: C('#141c0c'), cls: 'shell', ao: 0.4 });
+    function put(lx, y, lz, ax, ay, az, pw, ph) { FL.patch('hedge', x + lx * c + lz * s, y, z - lx * s + lz * c, ax * c + az * s, ay, -ax * s + az * c, pw * (r() < 0.5 ? 1.12 : -1.12), ph * 1.12, 0.9 + r() * 0.4, tone(r, 0.12)); }
+    for (i = 0; i < nx; i++) {
+      var lx = -len / 2 + (i + 0.5) * w;
+      for (j = -1; j <= 1; j += 2) {
+        for (var k = 0; k < ny; k++) put(lx, y0 + (k + 0.5) * h / ny, j * (d / 2 - 0.12), 0, 0, j, w, h / ny);
+        put(lx, y0 + h - 0.1, j * (d / 2 - 0.1), 0, 0.75, j * 0.65, w, 0.4);
       }
+      put(lx, y0 + h - 0.1, 0, 0, 1, 0.02, w, d);
     }
-    B.geo('foliage', g, x, y0, z, yaw || 0, 1, 1, 1, col, { cls: 'shell', aoY: y0, ao: 0.3, lump: o.lump == null ? 0.12 : o.lump });
-    if (o.collide !== false) W.addBox({ x: x, z: z, y0: y0, y1: y0 + h, hx: len / 2, hz: d / 2, yaw: yaw || 0, mat: 'cloth', cover: true, kind: 'hedge' });
+    for (j = -1; j <= 1; j += 2) for (k = 0; k < ny; k++) put(j * (len / 2 - 0.12), y0 + (k + 0.5) * h / ny, 0, j, 0, 0, d, h / ny);
+    W.addBox({ x: x, z: z, y0: y0, y1: y0 + h, hx: len / 2, hz: d / 2, yaw: yaw || 0, mat: 'cloth', cover: true, kind: 'hedge' });
   };
-  // How many numbers each of these kinds used to draw from the map's one shared random stream. They now take their
-  // variety from a private stream (seeded by the first of those draws) and use up the rest, so reshaping a tree
-  // never moves the houses, rocks and plants that are placed after it.
+  // How many numbers of the shared stream each kind uses up (see the top of this section)
   var TREE_DRAWS = { pine: 61, cypress: 10, palm: 9, scrub: 6, lemon: 19, olive: 17, agave: 4 };
   K.tree = function (kind, x, z, y) {
-    var nd = TREE_DRAWS[kind];
-    if (!nd) return tree(kind, x, z, y);
-    var shared = Math.random, seed = Math.floor(shared() * 4294967296);
-    for (var q = 1; q < nd; q++) shared();
-    Math.random = M.rng(seed);
-    try { tree(kind, x, z, y); } finally { Math.random = shared; }
+    var seed = Math.floor(Math.random() * 4294967296); K.skip(TREE_DRAWS[kind] - 1);
+    tree(kind, x, z, y == null ? W.terrainH(x, z) : y, M.rng(seed));
   };
-  function tree(kind, x, z, y) {
-    y = y == null ? W.terrainH(x, z) : y;
-    var r = Math.random, i;
-    if (kind === 'pine') {   // umbrella pine: tall bare trunk, boughs forking under a wide domed crown of several lobes
-      var h = 8.5 + r() * 5, lx = (r() - 0.5) * 0.22, lz = (r() - 0.5) * 0.22, cr = 3.1 + r() * 1.3;
-      B.geo('bark', B.geos.cyl6, x, y - 0.3, z, 0, 0.5, h, 0.5, C('#6f5d4f'), { pitch: lx, roll: lz, cls: 'shell', uvs: 1 });
-      var tx = x - Math.sin(lz) * h * 0.95, tz = z + Math.sin(lx) * h * 0.95, cy = y + h + 0.2, crownN = V3(tx, cy - cr * 1.6, tz);
-      // the dome is drawn at any distance; the lobes round it and the boughs only near the camera
-      B.geo('foliage', B.geos.blob8, tx, cy + cr * 0.12, tz, r() * 3, cr * 2.15, cr * 0.72, cr * 2.15, C('#2b401c'), { cls: 'shell', aoY: cy - cr * 0.3, ao: 0.3, uScale: 12, vScale: 4, lump: cr * 0.3, normFrom: crownN });
-      for (i = 0; i < 4; i++) {
-        var a = i / 4 * 6.28 + r() * 0.7, rr = cr * (0.55 + r() * 0.2), lw = cr * (1.0 + r() * 0.35), ly = cy - 0.15 + r() * 0.5;
-        B.geo('foliage', B.geos.blob6, tx + Math.cos(a) * rr, ly, tz + Math.sin(a) * rr, r() * 3, lw, cr * (0.42 + r() * 0.14), lw, Cv('#2e441e', 0.9 + r() * 0.2), { cls: 'detail', aoY: ly - cr * 0.22, ao: 0.3, uScale: 6, vScale: 3, lump: cr * 0.15, normFrom: crownN });
-        if (i % 2 === 0) B.geo('bark', B.geos.cyl5, tx, cy - 1.7, tz, a, 0.2, rr * 1.05 + 0.6, 0.2, C('#665547'), { pitch: 0.95, cls: 'detail', uvs: 1 });   // a bough out to the lobe
-      }
-      for (i = 0; i < 9; i++) { a = i / 7 * 6.28; rr = i < 7 ? (i ? cr * (0.75 + r() * 0.35) : 0) : cr * 0.4; leaf(tx + Math.cos(a) * rr, cy + (i < 7 ? 0.2 : cr * 0.3) + r() * 0.6, tz + Math.sin(a) * rr, 4.2 + r() * 2, 1.5 + r(), 4.2 + r() * 2, i % 3 ? '#415e2c' : '#4f6e33'); }
-      B.shade(tx, y, tz, cr * 1.25);
+  // how far a plant's foot is sunk where the ground slopes: half of what falls away under its radius
+  function sink(x, z, rad) { W.terrainN(x, z, _tn); return Math.min(0.9, rad * 0.5 * Math.sqrt(Math.max(0, 1 - _tn.y * _tn.y)) / Math.max(0.35, _tn.y)); }
+  var _tn = new T.Vector3();
+  function tree(kind, x, z, y, r) {
+    var yaw = 0, s;
+    if (kind === 'pine') {   // umbrella pine, 9.5 to 15 m
+      var h = 8.5 + r() * 5, cr = 3.1 + r() * 1.3; s = cr / 3.9; yaw = r() * 6.28;
+      FL.plant('pine', x, y - 0.1, z, yaw, s, h / 10.4 / s, tone(r, 0.14)); B.shade(x, y, z, cr * 1.25);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + h * 0.8, hx: 0.3, hz: 0.3, mat: 'wood', see: true });
-    } else if (kind === 'cypress') {   // a dark spindle, a little off true, on a short stem
-      var hc = 8 + r() * 6, cw = 1.7 + r() * 0.7;
-      B.geo('bark', B.geos.cyl6, x, y - 0.3, z, 0, 0.3, 1.3, 0.3, C('#5d4c3d'), { cls: 'shell', uvs: 1 });
-      B.geo('foliage', B.geos.cone, x, y + 0.6, z, r() * 3, cw, hc, cw, C('#27431f'), { cls: 'shell', aoY: y + 0.6, ao: 0.4, pitch: (r() - 0.5) * 0.06, roll: (r() - 0.5) * 0.06, uScale: 4, vScale: hc / 1.6 });
-      B.geo('foliage', B.geos.cone, x, y + 0.5, z, r() * 3, cw * 1.12, hc * 0.42, cw * 1.12, C('#223a1b'), { cls: 'shell', aoY: y + 0.5, ao: 0.4, uScale: 4, vScale: hc * 0.42 / 1.6 });   // fuller at the foot
-      for (i = 0; i < 5; i++) { var t = i / 5; leaf(x, y + 1.3 + t * hc * 0.78, z, cw * 1.25 * (1 - t * 0.72), hc / 4, cw * 1.25 * (1 - t * 0.72), '#2c4a2a'); }
-      B.shade(x, y, z, cw * 0.9);
+    } else if (kind === 'cypress') {   // 8 to 14 m
+      var hc = 8 + r() * 6, cw = 1.7 + r() * 0.7; s = cw / 2; yaw = r() * 6.28;
+      FL.plant('cypress', x, y - 0.15, z, yaw, s, hc / 10.6 / s, tone(r, 0.12)); B.shade(x, y, z, cw * 0.9);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hc, hx: 0.6, hz: 0.6, mat: 'wood', see: true });
-    } else if (kind === 'palm') {   // a Canary palm: a trunk of diamond leaf scars swelling at the foot, a crown of arching fronds
-      var hp = 6 + r() * 3, pl = (r() - 0.5) * 0.16, pr = (r() - 0.5) * 0.1;
-      B.geo('palm', B.geos.cyl8, x, y - 0.2, z, 0, 0.42, hp, 0.42, C('#b0a28f'), { pitch: pl, roll: pr, cls: 'shell', uScale: 3, vScale: hp / 0.9, uOff: r() });
-      B.geo('palm', B.geos.cone, x, y - 0.2, z, 0, 0.78, 2.2, 0.78, C('#a69887'), { pitch: pl, roll: pr, cls: 'shell', uScale: 5, vScale: 2.6 });
-      var px = x - Math.sin(pr) * hp, pz = z + Math.sin(pl) * hp, py = y - 0.2 + hp * Math.cos(pl) * Math.cos(pr);
-      B.geo('palm', B.geos.blob, px, py - 0.15, pz, r() * 6.28, 0.86, 0.95, 0.86, C('#9c8f6a'), { cls: 'shell', uScale: 4, vScale: 2 });   // the pruned leaf bases
-      // Each frond is a midrib curve with leaflets either side (the 'frond' cut-out texture, v along the rib in 0.8 m
-      // tiles), the two halves folded down from the rib, more so toward the tip, and a little sideways curl. Lower
-      // fronds are older: longer, more drooping and more olive. A few young fronds stand up out of the centre.
-      var fb = B.bucket('frond', x, z, 'shell');
-      var frond = function (fa, fL, up0, dr, W0, cE, cR, curl, NS) {
-        var ca = Math.cos(fa), sa = Math.sin(fa), prevR = null, prevL = null, prevRt = null, v0 = 0, v = 0;
-        for (var q = 0; q <= NS; q++) {
-          var ft = q / NS, od = 0.25 + fL * ft, oy = py + 0.1 + up0 * ft - dr * ft * ft, side = curl * ft * ft;
-          var wv = Math.max(0.02, W0 * Math.pow(Math.sin(Math.PI * (0.07 + 0.93 * ft)), 0.7)), fold = wv * (0.3 + 0.4 * ft);
-          var rib = V3(px + ca * od - sa * side, oy, pz + sa * od + ca * side);
-          if (prevR) v += prevR.distanceTo(rib) / 0.8;
-          var eL = V3(rib.x - sa * wv, oy - fold, rib.z + ca * wv), eR = V3(rib.x + sa * wv, oy - fold, rib.z - ca * wv);
-          if (prevR) {
-            B.quad(fb, prevL, prevR, rib, eL, [0, v0, 0.5, v0, 0.5, v, 0, v], cE, cR, cR, cE);
-            B.quad(fb, prevR, prevRt, eR, rib, [0.5, v0, 1, v0, 1, v, 0.5, v], cR, cE, cE, cR);
-          }
-          prevR = rib; prevL = eL; prevRt = eR; v0 = v;
-        }
-      };
-      var nf = 16;
-      for (i = 0; i < nf; i++) {
-        var upper = i < 8, fa = (i % 8) / 8 * 6.28 + (upper ? 0 : 0.39) + (r() - 0.5) * 0.3, tn = 0.9 + r() * 0.2;
-        frond(fa, (upper ? 3.3 : 3.9) + r() * 0.8, upper ? 2.2 + r() * 0.7 : 0.6 + r() * 0.5, upper ? 2.7 : 3.5, 0.62 + r() * 0.1,
-          Cv(upper ? '#44662b' : '#54652e', tn), Cv(upper ? '#5c7634' : '#6a7136', tn), (r() - 0.5) * 0.9, 7);
-      }
-      for (i = 0; i < 3; i++) frond(i * 2.09 + r(), 1.5 + r() * 0.5, 2.0 + r() * 0.4, 0.9, 0.3, Cv('#527636', 1), Cv('#6a8040', 1), 0, 4);
-      B.shade(px, y, pz, 2.4);
+    } else if (kind === 'palm') {   // Canary palm, 6 to 9 m to the crown
+      var hp = 6 + r() * 3; s = 0.9 + r() * 0.2; yaw = r() * 6.28;
+      FL.plant('palm', x, y - 0.1, z, yaw, s, hp / 7.5 / s, tone(r, 0.1)); B.shade(x, y, z, 2.4);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hp, hx: 0.25, hz: 0.25, mat: 'wood', see: true });
     } else if (kind === 'lemon') {
-      // a short trunk forking into three limbs that carry a rounded crown of five lobes, lemons hanging at its skin
-      var th = 0.8 + r() * 0.35, tl = (r() - 0.5) * 0.16, tr = (r() - 0.5) * 0.16, tw = r() * 6.28, cw = 1.05 + r() * 0.3;
-      var tx2 = x + Math.sin(tl) * th, tz2 = z + Math.sin(tr) * th, ty2 = y + th, cy2 = y + th + 0.95 + cw * 0.3;
-      limb(x, y - 0.2, z, tx2, ty2, tz2, 0.24, '#6d5a45', 'detail');
-      for (i = 0; i < 3; i++) {
-        var la = tw + i * 2.09 + (r() - 0.5) * 0.6, lr = cw * (0.45 + r() * 0.2), lh = 0.55 + r() * 0.35;
-        var lx2 = tx2 + Math.cos(la) * lr, lz2 = tz2 + Math.sin(la) * lr, ly2 = ty2 + lh;
-        limb(tx2, ty2 - 0.05, tz2, lx2, ly2, lz2, 0.13, '#6d5a45', 'detail');
-        limb(lx2, ly2 - 0.03, lz2, lx2 + Math.cos(la + 0.6) * 0.35, ly2 + 0.45, lz2 + Math.sin(la + 0.6) * 0.35, 0.07, '#6d5a45', 'detail');
-        leaf(lx2 + Math.cos(la) * 0.25, ly2 + 0.45, lz2 + Math.sin(la) * 0.25, cw * 1.35, cw * 1.05, cw * 1.35, i ? '#42692b' : '#3b6026');
-      }
-      leaf(tx2, cy2, tz2, cw * 2.15, cw * 1.6, cw * 2.15, '#3f6629');
-      leaf(tx2 + (r() - 0.5) * 0.4, cy2 + cw * 0.55, tz2 + (r() - 0.5) * 0.4, cw * 1.5, cw * 1.0, cw * 1.5, '#4a7530');
-      for (i = 0; i < 9; i++) {
-        var fa = r() * 6.28, fy = r(), fr = cw * (1.0 - Math.abs(fy - 0.45) * 0.5);
-        leaf(tx2 + Math.cos(fa) * fr, cy2 - cw * 0.45 + fy * cw * 1.1, tz2 + Math.sin(fa) * fr, 0.33, 0.36, 0.33, r() < 0.2 ? '#c9c23a' : '#f2d23a');
-      }
-      B.shade(tx2, y - 0.4, tz2, cw * 1.3);
+      s = 0.86 + r() * 0.26; yaw = r() * 6.28; FL.plant('lemon', x, y - 0.05, z, yaw, s, 0.92 + r() * 0.16, tone(r, 0.12)); B.shade(x, y, z, s * 1.6);
     } else if (kind === 'olive') {
-      // a gnarled grey trunk that leans and twists, splits into limbs, and a loose silvery crown of separate lobes
-      var oh = 1.4 + r() * 0.6, ol = r() * 6.28, ok = 0.25 + r() * 0.25, ow = 1.1 + r() * 0.35;
-      var mx2 = x + Math.cos(ol) * ok * 0.6, mz2 = z + Math.sin(ol) * ok * 0.6, my2 = y + oh * 0.55;
-      var ox2 = x + Math.cos(ol + 1.1) * ok, oz2 = z + Math.sin(ol + 1.1) * ok, oy2 = y + oh;
-      limb(x, y - 0.2, z, mx2, my2, mz2, 0.46, '#7d7162', 'detail'); limb(mx2, my2 - 0.1, mz2, ox2, oy2, oz2, 0.36, '#7d7162', 'detail');
-      for (i = 0; i < 4; i++) {
-        var oa = ol + i * 1.57 + (r() - 0.5) * 0.8, orr = ow * (0.7 + r() * 0.5), oyy = oy2 + 0.6 + r() * 0.7;
-        var bx2 = ox2 + Math.cos(oa) * orr, bz2 = oz2 + Math.sin(oa) * orr;
-        limb(ox2, oy2 - 0.08, oz2, bx2, oyy, bz2, 0.15, '#7a6e60', 'detail');
-        leaf(bx2, oyy + 0.4, bz2, ow * 1.7 * (0.85 + r() * 0.3), ow * 1.05, ow * 1.7, i % 2 ? '#7d8a5a' : '#6f7d50');
-      }
-      leaf(ox2, oy2 + 1.15, oz2, ow * 1.9, ow * 1.0, ow * 1.9, '#869463');
-      B.shade(ox2, y, oz2, ow * 1.6);
-    } else if (kind === 'agave') {
-      for (i = 0; i < 2; i++) leaf(x, y + 0.45, z, 1.5, 1.0, 1.5, '#6f8f7a');
-    } else {   // scrub (maquis) on the cliffs: one bush, often with a second leaning on it, now and then broom in flower
-      var sw = 1.5 + r() * 1.5, sh = 0.8 + r() * 0.8, sc2 = r();
-      leaf(x, y + sh * 0.45, z, sw, sh, sw, sc2 < 0.3 ? '#6d7a45' : sc2 < 0.36 ? '#a39845' : '#4b6233');
-      if (r() < 0.6) { var sa2 = r() * 6.28, sd = sw * 0.45; leaf(x + Math.cos(sa2) * sd, y + sh * 0.3, z + Math.sin(sa2) * sd, sw * 0.75, sh * 0.7, sw * 0.75, r() < 0.5 ? '#3f5a2c' : '#5a6e3a'); }
-    }
-   }
-  // bougainvillea or ivy on a wall face: F is a face frame from faceFrame()
-  K.climbers = function (F, len, y0, top, hex) {
-    var n = 5 + Math.floor(Math.random() * 6), u0 = (Math.random() - 0.5) * len * 0.5;
+      s = 0.86 + r() * 0.3; yaw = r() * 6.28; FL.plant('olive', x, y - 0.05, z, yaw, s, 0.92 + r() * 0.18, tone(r, 0.12)); B.shade(x, y, z, s * 2);
+    } else if (kind === 'agave') {   // or its neighbour on these rocks, the prickly pear
+      s = 0.85 + r() * 0.5; yaw = r() * 6.28; FL.plant(r() < 0.35 ? 'pricklypear' : 'agave', x, y - sink(x, z, 0.4), z, yaw, s, 1, tone(r, 0.15));
+    } else K.shrub(x, z, y, r, 1);
+  }
+  // the scrub of these cliffs (macchia): one bush, often with a second leaning on it. big: size
+  var SCRUB = [['lentisk', 0.42], ['arbutus', 0.6], ['rosemary', 0.76], ['cistus', 0.88], ['broom', 1]];
+  K.shrub = function (x, z, y, r, big) {
+    var n = r() < 0.55 ? 2 : 1, patch = M.noise2(x * 0.045 + 7, z * 0.045 - 3) * 0.7;   // (kinds grow in drifts, not evenly mixed)
     for (var i = 0; i < n; i++) {
-      var u = u0 + (Math.random() - 0.5) * len * 0.45, yy = y0 + 0.8 + Math.random() * Math.min(top - y0 - 1, 7), p = fp(F, u, yy, 0.28);
-      leaf(p.x, p.y, p.z, 1.4 + Math.random(), 1.2 + Math.random(), 0.7, Math.random() < 0.75 ? hex : '#3f6b2c');
+      var k = (patch + r() * 0.42) % 1, q = 0; while (k > SCRUB[q][1]) q++;
+      var s = (0.62 + r() * 0.6) * big * (i ? 0.72 : 1), a = r() * 6.28, d = i ? 0.95 * big : 0, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d, py = i ? W.terrainH(px, pz) : y;
+      FL.plant(SCRUB[q][0], px, py - sink(px, pz, s), pz, r() * 6.28, s, 0.85 + r() * 0.35, tone(r, 0.2));
     }
   };
+  // Bougainvillea ('boug') or ivy on a wall face (F: a frame from faceFrame()), from the ground at y0 up to top: a stem,
+  // then a mass that widens as it climbs, thin at its edges, with gaps
+  K.climbers = function (F, len, y0, top, kind) {
+    var n = 5 + Math.floor(Math.random() * 6), u0 = (Math.random() - 0.5) * len * 0.5, r = M.rng(Math.floor(M.hash2(F.x + F.nx * 3, F.z + F.nz * 3 + y0) * 1e9)); K.skip(n * 7);
+    var H = Math.min(top - y0 - 0.3, 2.6 + n * 0.55 + r() * 1.5), a = fp(F, 0, 0, 0), b = fp(F, 0, 0, 1), nx = b.x - a.x, nz = b.z - a.z, lim = len / 2 - 0.45, boug = kind === 'boug', q, u, y;
+    u0 = M.clamp(u0, -lim, lim); a = fp(F, u0, y0, 0.08); b = fp(F, u0 + 0.12, y0 + Math.min(H - 0.4, 2.2), 0.1); limb(a.x, a.y - 0.1, a.z, b.x, b.y, b.z, 0.09, '#6b5a48', 'detail');
+    for (y = boug ? 1.5 : 0.35; y < H; y += 0.78) {
+      var t = y / H, half = boug ? 0.5 + 1.6 * Math.sin(Math.min(1, t * 1.15) * 2.2) : 1.5 - 0.7 * t;
+      for (u = -half; u <= half + 0.01; u += 0.8) {
+        var e = Math.abs(u) / (half + 0.01); if (r() < 0.12 + 0.5 * e * e * e) continue;
+        q = u0 + u + (r() - 0.5) * 0.35; if (Math.abs(q) > lim) continue;
+        var p = fp(F, q, y0 + y + (r() - 0.5) * 0.35, 0.03), sz = 1.0 + r() * 0.35, tl = (r() - 0.5) * 0.4;
+        FL.patch(boug ? 'boug' : 'ivy', p.x, p.y, p.z, nx - nz * tl, 0.12, nz + nx * tl, sz * (r() < 0.5 ? 1 : -1), sz, (boug ? 0.8 + 0.7 * t : 0.9) + r() * 0.4, tone(r, 0.12));
+      }
+    }
+  };
+  // plants hanging over a garden wall from (x0,z0) to (x1,z1), its top at y; (nx,nz) points to the street
+  K.overWall = function (x0, z0, x1, z1, y, nx, nz, kind) {
+    var L = Math.hypot(x1 - x0, z1 - z0), r = M.rng(Math.floor(M.hash2(x0 * 1.7, z0 * 1.3) * 1e9)), w = Math.min(L * 0.85, 2.6 + r() * 2.4), m = 0.5 + (r() - 0.5) * (1 - w / L), n = Math.max(2, Math.round(w / 0.85));
+    for (var i = 0; i < n; i++) {
+      var t = m + ((i + 0.5) / n - 0.5) * w / L, px = x0 + (x1 - x0) * t, pz = z0 + (z1 - z0) * t, e = 1 - Math.abs((i + 0.5) / n - 0.5) * 2, c = tone(r, 0.12), dn = 1 + Math.floor(r() * 1.6 * (0.4 + e));
+      FL.patch(kind, px, y + 0.04, pz, nx * 0.25, 1, nz * 0.25, 1.15, 0.85, 1.2 + e * 0.8, c);
+      for (var k = 0; k < dn; k++) FL.patch(kind, px + nx * 0.24, y - 0.28 - k * 0.72, pz + nz * 0.24, nx, 0.15, nz, 1.05 + r() * 0.2, 1, 1.1 - k * 0.3, c);
+    }
+  };
+  // A pot plant: a terracotta pot on the ground (pot: true) or a trough on a balcony. green: leaves only (a clipped ball
+  // on a stem, trailing ivy or an agave), else geraniums
+  var POT = null, POT2 = null;   // (POT2: a plain one for roofs, opts.far)
   K.planter = function (x, y, z, yaw, opts) {
-    opts = opts || {};
+    opts = opts || {}; K.skip(2);
+    var r = M.rng(Math.floor(M.hash2(x * 1.31, z * 0.77 + y) * 1e9)), clay = tone(r, 0.1), col = C('#b0694a'); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
     if (opts.pot) {
-      B.geo('stucco', B.geos.cyl8, x, y, z, 0, 0.62, 0.55, 0.62, C('#b5643f'), { cls: 'detail', uvs: 1 });
-      leaf(x, y + 0.9, z, 1.1, 1.0, 1.1, opts.hex || (M.hash2(x, z) < 0.5 ? '#3f6b2c' : '#c43d77'));
+      if (opts.far && !POT2) POT2 = K.quiet(function () { return new T.LatheGeometry([[0.18, 0], [0.262, 0.4], [0.303, 0.42], [0.303, 0.515], [0.25, 0.5], [0, 0.46]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 8); });
+      if (!POT) POT = K.quiet(function () { return new T.LatheGeometry([[0, 0], [0.165, 0], [0.185, 0.03], [0.262, 0.39], [0.262, 0.405], [0.3, 0.415], [0.306, 0.5], [0.29, 0.515], [0.262, 0.51], [0.255, 0.46], [0, 0.455]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 14); });
+      var s = 0.9 + r() * 0.35, green = opts.green == null ? M.hash2(x, z) < 0.5 : opts.green, k = r();
+      B.geo('clay', opts.far ? POT2 : POT, x, y, z, r() * 6, s, s, s, col, { cls: 'detail', uScale: 1.7, vScale: 0.9, aoY: y, ao: 0.25 });
+      if (green && k < 0.55) FL.plant('topiary', x, y + 0.46 * s, z, r() * 6, s * (0.85 + r() * 0.2), 1, tone(r, 0.1));
+      else if (green && k < 0.8) FL.plant('potIvy', x, y + 0.48 * s, z, r() * 6, s * 0.95, 1, tone(r, 0.1));
+      else if (green) FL.plant('agave', x, y + 0.45 * s, z, r() * 6, s * 0.62, 1, tone(r, 0.1));
+      else FL.plant(k < 0.6 ? 'gerRed' : 'gerPink', x, y + 0.45 * s, z, r() * 6, s * 0.98, 0.9 + r() * 0.3, tone(r, 0.08));
+      B.shade(x, y, z, 0.62 * s);
     } else {
-      B.box('stucco', x, y, z, 0.6, 0.32, 0.26, yaw, { col: C('#b5643f'), ao: 0, cls: 'detail' });
-      leaf(x, y + 0.5, z, 0.8, 0.6, 0.8, opts.hex || (M.hash2(x, z) < 0.5 ? '#c43d77' : '#d1443a'));
+      B.box('clay', x, y, z, 0.62, 0.22, 0.24, yaw, { col: col, ao: 0.2, cls: 'detail' });
+      var c = Math.cos(yaw || 0), sn = Math.sin(yaw || 0), g = M.hash2(x, z) < 0.5 ? 'gerPink' : 'gerRed';
+      for (var i = -1; i <= 1; i += 2) FL.plant(r() < 0.18 ? 'potIvy' : g, x + c * i * 0.16, y + 0.17, z - sn * i * 0.16, r() * 6, 0.42 + r() * 0.14, 1, tone(r, 0.08));
     }
   };
   // Run fn on a private random stream, using up exactly n numbers of the shared one (what the code it replaced drew),
@@ -470,8 +436,8 @@
   // its depth, cross pieces resting on the main beams every 70 cm and overhanging them, and vines along the cross
   // pieces and up some posts (lemons: fruit hanging under the leaves). x, z its centre; w across (local x), d along
   // (local z); y the ground (or floor) level; opts: h (clear height, default 2.5), cols/rows (spans across and along),
-  // stone (plaster pillars, solid unless noCol), follow, collide (wooden posts solid too), leaf (vine colour), vines: false, lemons, draws (shared random numbers to
-  // use up: by default what the old builder drew). (Until December 2026 the beams and posts were laid on separate
+  // stone (plaster pillars, solid unless noCol), follow, collide (wooden posts solid too), vines: false, lemons, draws (shared random numbers to
+  // use up: by default what the old builder drew), fill (0..1: how closely the leaves cover it, default 0.8). (Until December 2026 the beams and posts were laid on separate
   // grids at one fixed height, so on the terraces beams floated across the stair path at head height.)
   var _pg = { post: null };
   K.pergola = function (x, z, w, d, y, yaw, opts) {
@@ -513,19 +479,24 @@
       var ya = A[jj].y + (A[jj + 1].y - A[jj].y) * f + BT, yz = Z[jj].y + (Z[jj + 1].y - Z[jj].y) * f + BT;
       var pa = wp(-w / 2, -d / 2 + d * u), pz2 = wp(w / 2, -d / 2 + d * u);
       beam(pa.x, ya, pa.z, pz2.x, yz, pz2.z, RT, RT * 1.4, bc, 0.3, 0.3);
-      // vines: clumps strung along the cross piece, with gaps, lemons under them
-      if (opts.vines !== false && k % 2 === 0) for (var v = 0; v < nx * 2; v++) {
-        if (r() < 0.3) continue;
-        var t = (v + 0.5 + (r() - 0.5) * 0.6) / (nx * 2), vx = pa.x + (pz2.x - pa.x) * t, vz = pa.z + (pz2.z - pa.z) * t, vy = ya + (yz - ya) * t + RT * 1.4;
-        leaf(vx, vy + 0.08, vz, 1.1 + r() * 0.7, 0.42 + r() * 0.2, 1.1 + r() * 0.7, opts.leaf || (r() < 0.5 ? '#4b6d33' : '#557a39'));
-        if (opts.lemons && r() < 0.7) leaf(vx + (r() - 0.5) * 0.6, vy - 0.22, vz + (r() - 0.5) * 0.6, 0.32, 0.34, 0.32, '#f2d23a');
+    }
+    // the roof of leaves lies on the cross pieces, a metre square a piece, following the frame's slope, with holes for the
+    // sun to fall through (lemons: fruit hanging under it)
+    if (opts.vines !== false) {
+      var roofAt = function (u, v) { var j = Math.min(nz - 1, Math.floor(v * nz)), f = v * nz - j, a = top[0][j].y + (top[0][j + 1].y - top[0][j].y) * f, b = top[nx][j].y + (top[nx][j + 1].y - top[nx][j].y) * f; return a + (b - a) * u + BT + RT * 1.4; };
+      var cu = Math.max(1, Math.round(w / 0.98)), cv = Math.max(1, Math.round(d / 0.98)), fill = opts.fill || 0.8;
+      for (i = 0; i < cu; i++) for (j = 0; j < cv; j++) {
+        var u0 = (i + 0.5) / cu, v0 = (j + 0.5) / cv, q0 = wp((u0 - 0.5) * w, (v0 - 0.5) * d);
+        if (r() * 0.5 + M.noise2(q0.x * 0.55, q0.z * 0.55) * 0.5 > fill * 0.86) continue;
+        var ha = roofAt(u0, v0), gu = (roofAt(Math.min(1, u0 + 0.02), v0) - roofAt(Math.max(0, u0 - 0.02), v0)) / (0.04 * w), gv = (roofAt(u0, Math.min(1, v0 + 0.02)) - roofAt(u0, Math.max(0, v0 - 0.02))) / (0.04 * d);
+        FL.patch(opts.lemons ? 'lemonroof' : 'vine', q0.x + (r() - 0.5) * 0.2, ha + 0.02, q0.z + (r() - 0.5) * 0.2, -gu * c - gv * s + s * 0.02, 1, gu * s - gv * c + c * 0.02, 1.02 * (r() < 0.5 ? 1 : -1), 1.02 * (r() < 0.5 ? 1 : -1), 0.85 + r() * 0.5, tone(r, 0.12));
       }
     }
     // a vine up some posts
     if (opts.vines !== false && !opts.stone) for (i = 0; i <= nx; i++) for (j = 0; j <= nz; j++) {
       if (r() < 0.55) continue;
       var pt = top[i][j];
-      for (var vk = 0; vk < 3; vk++) leaf(pt.x + (r() - 0.5) * 0.12, pt.g + h * (0.3 + vk * 0.28), pt.z + (r() - 0.5) * 0.12, 0.42 - vk * 0.04, h * 0.3, 0.42 - vk * 0.04, vk ? '#4b6d33' : '#46692f');
+      FL.plant('postvine', pt.x, pt.g, pt.z, r() * 6, 0.9 + r() * 0.3, h / (0.9 + r() * 0.3), tone(r, 0.12));
     }
   }
   // a beam (rectangular section ww x hh, laid on its underside) from point a to point b, extended past a by e0 and
@@ -537,26 +508,16 @@
   }
   K.beam = beam;
 
-  // ------------------------------------------------------------------ houses
+  // ------------------------------------------------------------------ buildings (the houses themselves are in houses.js)
   // a face frame: centre x,z; yaw; lx,lz the face's centre in house space; nx,nz its outward normal in house space
   function faceFrame(x, z, c, s, lx, lz, nx, nz) { return { x: x, z: z, c: c, s: s, lx: lx, lz: lz, nx: nx, nz: nz, tx: nz, tz: -nx, yaw: 0 }; }
   function fp(F, u, y, o) { var px = F.lx + F.tx * u + F.nx * o, pz = F.lz + F.tz * u + F.nz * o; return V3(F.x + px * F.c + pz * F.s, y, F.z - px * F.s + pz * F.c); }
-  var UV01 = [0, 0, 1, 0, 1, 1, 0, 1];
   // a rectangle on a face from u0..u1 along it, y0..y1, pushed out by o
   function fq(mat, F, u0, u1, y0, y1, colr, o, uv, cls, c2) {
     var bk = B.bucket(mat, F.x, F.z, cls);
     B.quad(bk, fp(F, u0, y0, o), fp(F, u1, y0, o), fp(F, u1, y1, o), fp(F, u0, y1, o), uv || [u0, y0, u1, y0, u1, y1, u0, y1], colr, colr, c2 || colr, c2 || colr);
   }
   K.faceFrame = faceFrame; K.fq = fq; K.fp = fp;
-  // a box sitting on a face (sills, balcony slabs, lanterns): centre u, bottom y, size w x h, sticking out dep
-  function fbox(mat, F, u, y, w, h, dep, colr, cls, o) {
-    var p = fp(F, u, y, (o || 0) + dep / 2);
-    B.box(mat, p.x, y, p.z, w, h, dep, F.fyaw, { col: colr, ao: 0, cls: cls || 'detail' });
-  }
-  K.WALLS = ['#f1ebdd', '#ede2c6', '#efd9a0', '#ebc79a', '#e8b897', '#e4a998', '#efe6d2', '#d99f6f', '#f3e3b5', '#e9cfa8', '#f4efe6', '#e7c08a'];
-  K.PASTEL = ['#f4eee2', '#f0c9a6', '#eaa58c', '#f2dca2', '#e8b4a0', '#f6f1e8', '#e6966f', '#f1d3b4', '#dfa07e', '#f3e6c4', '#f7f3ec', '#e9bfa9', '#d98a6a', '#f2e2cf'];
-  K.SHUTTERS = ['#3e6b52', '#2f5d4a', '#4f7a5a', '#6b4b33', '#3a6a72', '#e9e5db', '#7f9a86', '#2f4f6e'];
-  K.DOORS = ['#5b3b26', '#3e5a48', '#6e4a2e', '#2f4a5e', '#4a3324', '#7a5a3a'];
   var hipCache = {};
   K.hipGeo = function (w, d, h) {
     var k = w.toFixed(1) + '|' + d.toFixed(1) + '|' + h.toFixed(1); if (hipCache[k]) return hipCache[k];
@@ -572,222 +533,6 @@
     return (hipCache[k] = g);
   };
 
-  // house: centre x,z; width w (local x, along the street), depth d; yaw: local +z faces the street.
-  // opts: floors, wall, shutter, door (sRGB hex), roof ('flat'|'vault'|'tile'|'dome'), base (street level y; default the
-  //   ground in front), shop (true or a sign index), sides ('party': blank side walls), noBack (blank back wall),
-  //   arched (arched top-floor windows), balc (0..1 chance per bay), awning, lamp, plain (no clutter), grille
-  K.house = function (x, z, w, d, yaw, opts) {
-    opts = opts || {};
-    var floors = opts.floors || 3, c = Math.cos(yaw), s = Math.sin(yaw), r = Math.random, i;
-    var hs = [];
-    for (var a = -1; a <= 1; a += 2) for (var b = -1; b <= 1; b += 2) hs.push(W.terrainH(x + (a * w / 2) * c + (b * d / 2) * s, z - (a * w / 2) * s + (b * d / 2) * c));
-    var yFront = opts.base != null ? opts.base : W.terrainH(x + (d / 2 + 0.8) * s, z + (d / 2 + 0.8) * c);
-    var gMin = Math.min(hs[0], hs[1], hs[2], hs[3], yFront) - 0.6, gMax = Math.max(hs[0], hs[1], hs[2], hs[3]);
-    var y0 = yFront;
-    // a house dug deep into the hill gets extra storeys so some of it shows above the ground behind
-    if (opts.base == null && gMax - y0 > (floors - 1.2) * FH) floors = Math.min(6, Math.ceil((gMax - y0) / FH + 1.3));
-    var top = y0 + floors * FH;
-    var wc = Cv(opts.wall || K.WALLS[0], 0.95 + r() * 0.07), wd = wc.clone().multiplyScalar(0.74), sc = C(opts.shutter || K.SHUTTERS[0]);
-    var wm = wc.clone().multiplyScalar(0.87);   // walls lighten from the street up to the eaves (grime below, sky above): it gives stacked houses depth
-    // A house dug into a steep slope shows five or six storeys on its downhill side and reads as a tower block. Its
-    // top two storeys are painted as a second house standing behind the first (another colour from the palette, the
-    // lower one's cornice between them), the way the real town stacks. Drawing only: the collision box is the same.
-    var sf = opts.base == null && floors >= 5 ? floors - 2 : 0, ys = y0 + sf * FH, wc2 = wc, wm2 = wm;
-    if (sf) {
-      var pal = opts.palette || K.WALLS, pi = Math.floor(M.hash2(x * 0.37 + 5.1, z * 0.91) * pal.length) % pal.length;
-      wc2 = Cv(pal[pi], 0.97); if (Math.abs(wc2.r - wc.r) + Math.abs(wc2.g - wc.g) + Math.abs(wc2.b - wc.b) < 0.08) wc2 = Cv(pal[(pi + 3) % pal.length], 0.97);
-      wm2 = wc2.clone().multiplyScalar(0.87);
-    }
-    var white = C('#ffffff'), stoneC = C('#ddd4c4'), trim = C('#f1ece1');
-    K.houses++;
-    // ---- collision, far box, foundation
-    W.addBox({ x: x, z: z, y0: gMin, y1: top, hx: w / 2, hz: d / 2, yaw: yaw, mat: 'plaster', kind: 'house' });
-    var faces = [faceFrame(x, z, c, s, 0, d / 2, 0, 1), faceFrame(x, z, c, s, 0, -d / 2, 0, -1), faceFrame(x, z, c, s, w / 2, 0, 1, 0), faceFrame(x, z, c, s, -w / 2, 0, -1, 0)];
-    var lens = [w, w, d, d], fy = [yaw, yaw + Math.PI, yaw + Math.PI / 2, yaw - Math.PI / 2];
-    var roof = opts.roof || 'flat', roofC = roof === 'tile' ? C('#c47a52') : roof === 'flat' ? Cv(r() < 0.5 ? '#c9b6a2' : '#d9d2c4', 0.9) : wc;
-    var bays = [], blank = [];
-    for (var f = 0; f < 4; f++) {
-      faces[f].fyaw = fy[f];
-      blank[f] = (f === 1 && (opts.noBack || opts.base == null)) || (f > 1 && opts.sides === 'party') || lens[f] < 2.6;
-      bays[f] = Math.max(1, Math.round(lens[f] / 3.3));
-      var n = bays[f], len = lens[f], F = faces[f], mat = blank[f] ? 'aged' : 'facade';
-      var uv = blank[f] ? [0, y0 / 3, len / 3, y0 / 3, len / 3, top / 3, 0, top / 3] : [0, 0, n, 0, n, floors, 0, floors];
-      if (sf) {
-        var uvL = blank[f] ? [0, y0 / 3, len / 3, y0 / 3, len / 3, ys / 3, 0, ys / 3] : [0, 0, n, 0, n, sf, 0, sf];
-        var uvU = blank[f] ? [0, ys / 3, len / 3, ys / 3, len / 3, top / 3, 0, top / 3] : [0, sf, n, sf, n, floors, 0, floors];
-        fq(mat, F, -len / 2, len / 2, y0, ys, wd, 0, uvL, 'far', wc);
-        fq(mat, F, -len / 2, len / 2, ys, top, wm2, 0, uvU, 'far', wc2);
-      } else fq(mat, F, -len / 2, len / 2, y0, top, wd, 0, uv, 'far', wc);
-      // shell: a darker foot (rising damp, splashes), then the wall
-      var v1 = 1.3 / FH, uvA = blank[f] ? [0, y0 / 3, len / 3, y0 / 3, len / 3, (y0 + 1.3) / 3, 0, (y0 + 1.3) / 3] : [0, 0, n, 0, n, v1, 0, v1];
-      var uvB = blank[f] ? [0, (y0 + 1.3) / 3, len / 3, (y0 + 1.3) / 3, len / 3, top / 3, 0, top / 3] : [0, v1, n, v1, n, floors, 0, floors];
-      fq(mat, F, -len / 2, len / 2, y0, y0 + 1.3, wd, 0, uvA, 'shell', wm);
-      if (sf) {
-        fq(mat, F, -len / 2, len / 2, y0 + 1.3, ys, wm, 0, blank[f] ? [0, (y0 + 1.3) / 3, len / 3, (y0 + 1.3) / 3, len / 3, ys / 3, 0, ys / 3] : [0, v1, n, v1, n, sf, 0, sf], 'shell', wc);
-        fq(mat, F, -len / 2, len / 2, ys, top, wm2, 0, uvU, 'shell', wc2);
-      } else fq(mat, F, -len / 2, len / 2, y0 + 1.3, top, wm, 0, uvB, 'shell', wc);
-    }
-    var hf = B.bucket('aged', x, z, 'far');
-    B.quad(hf, fp(faces[0], -w / 2, top, 0), fp(faces[0], w / 2, top, 0), fp(faces[1], -w / 2, top, 0), fp(faces[1], w / 2, top, 0), [0, 0, 1, 0, 1, 1, 0, 1], roofC);
-    if (y0 - gMin > 0.05) B.box('rubble', x, gMin, z, w + 0.1, y0 - gMin + 0.02, d + 0.1, yaw, { col: C('#b9ada0'), ao: 0.3, noTop: true, uvs: 2, cls: 'shell' });
-    // stone or painted base course on the street side, a cornice, a string course under the first-floor windows
-    if (!opts.noPlinth) B.box(opts.plinthMat || 'stone', x, y0, z, w + 0.07, 0.85, d + 0.07, yaw, { col: C(opts.plinth || '#c9bfb0'), ao: 0.25, noTop: false, uvs: 1.6, cls: 'shell' });
-    B.box('stucco', x, top - 0.26, z, w + 0.36, 0.26, d + 0.36, yaw, { col: trim, ao: 0.12, uvs: 3, cls: 'shell', bottom: true });
-    if (sf) B.box('stucco', x, ys - 0.2, z, w + 0.3, 0.22, d + 0.3, yaw, { col: trim, ao: 0.12, uvs: 3, cls: 'shell', bottom: true });   // the lower house's cornice
-    if (floors > 2 && M.hash2(x * 0.7, z * 1.3) < 0.6) B.box('stucco', x, y0 + FH - 0.08, z, w + 0.12, 0.14, d + 0.12, yaw, { col: trim, ao: 0, uvs: 3, cls: 'detail', noTop: false });
-
-    // ---- windows, doors, balconies: drawn near the camera only, exactly over the painted bays
-    var Bz = RP.MapTex.BAY, doorBay = Math.floor(bays[0] / 2), shopN = 0, lowQ = RP.R.qname === 'low';
-    var doorC = C(opts.door || K.DOORS[Math.floor(M.hash2(x, z * 3) * K.DOORS.length)]);
-    for (f = 0; f < 4; f++) {
-      if (blank[f] || (lowQ && f > 0)) continue;   // Low keeps the painted bays on the side walls and draws real windows on the front only
-      n = bays[f]; len = lens[f]; F = faces[f];
-      var sp = len / n, hw = Bz.hw * sp, shw = Bz.sh * sp;
-      for (var bay = 0; bay < n; bay++) {
-        var u = -len / 2 + sp * (bay + 0.5);
-        var colBalc = f === 0 && M.hash2(x + bay * 13.7, z - 3.1) < (opts.balc == null ? 0.38 : opts.balc);
-        for (var fl = 0; fl < floors; fl++) {
-          var fyb = y0 + fl * FH, wy = fyb + 1.0, wh = 1.5;
-          if (f !== 0 && fl < 2) {   // side and back windows the hill has buried
-            var gp = fp(F, u, 0, 0.4); if (W.terrainH(gp.x, gp.z) > wy - 0.5) continue;
-          }
-          if (fl === 0 && f === 0) {
-            if (bay === doorBay && !opts.noDoor) {
-              // front door in a stone frame, a fanlight over some
-              var dw = Math.min(0.78, sp * 0.3);
-              fq('dark', F, u - dw - 0.02, u + dw + 0.02, y0, y0 + 2.42, white, 0.045);
-              fq('door', F, u - dw, u + dw, y0, y0 + 2.36, doorC, 0.06, UV01);
-              fq('stone', F, u - dw - 0.2, u - dw, y0, y0 + 2.5, stoneC, 0.075); fq('stone', F, u + dw, u + dw + 0.2, y0, y0 + 2.5, stoneC, 0.075);
-              fq('stone', F, u - dw - 0.26, u + dw + 0.26, y0 + 2.42, y0 + 2.7, stoneC, 0.085);
-              if (M.hash2(x * 2.1, z) < 0.5) { var pd = fp(F, u, y0 + 2.7, 0.07); B.geo('window', B.geos.halfDisc, pd.x, pd.y, pd.z, F.fyaw, dw * 2, dw * 1.6, 1, white, { cls: 'flat' }); }
-              // a step or two where the street is lower than the floor
-              var gd = fp(F, u, 0, 0.7), gy = W.terrainH(gd.x, gd.z);
-              if (y0 - gy > 0.14) { var stp = fp(F, u, 0, 0.45); B.box('stone', stp.x, Math.min(gy, y0 - 0.5) - 0.2, stp.z, dw * 2 + 0.7, y0 - Math.min(gy, y0 - 0.5) + 0.2, 0.9, F.fyaw, { col: stoneC, cls: 'detail', uvs: 1.2 }); }
-              if (opts.lamp !== false && M.hash2(x, z * 1.9) < 0.7) K.wallLamp(F, u + dw + 0.7, y0 + 2.75);
-              continue;
-            }
-            if (opts.shop != null && opts.shop !== false) {
-              var sw = Math.min(1.25, sp * 0.42), si = (typeof opts.shop === 'number' ? opts.shop : Math.floor(M.hash2(x * 1.7, z * 0.9) * 16)) + shopN;
-              fq('shop', F, u - sw, u + sw, y0 + 0.02, y0 + 2.5, white, 0.06, UV01);
-              var suv = RP.MapTex.signUV(si);
-              fq('sign', F, u - Math.min(sw, 1.15), u + Math.min(sw, 1.15), y0 + 2.56, y0 + 3.0, white, 0.08, [suv[0], suv[1], suv[2], suv[1], suv[2], suv[3], suv[0], suv[3]]);
-              if (opts.awning !== false && M.hash2(x + bay, z * 2.3) < 0.75) K.awning(F, u, y0 + 2.52, sw * 2 + 0.2, 1.25, (si + bay) % 4);
-              shopN++;
-              continue;
-            }
-            // ground-floor window behind an iron grille
-            fq('window', F, u - hw, u + hw, wy, wy + wh, white, 0.035, UV01);
-            fq('rail', F, u - hw - 0.05, u + hw + 0.05, wy - 0.05, wy + wh + 0.05, white, 0.1, [0, 0, hw * 2 + 0.1, 0, hw * 2 + 0.1, 1.2, 0, 1.2]);
-            continue;
-          }
-          var balc = colBalc && fl > 0 && M.hash2(x - fl * 3.3, z + bay) < 0.8;
-          var arched = opts.arched && fl === floors - 1 && fl > 0;
-          var w0 = balc ? fyb + 0.12 : wy, w1 = wy + wh + (arched ? 0 : 0);
-          fq('window', F, u - hw, u + hw, w0, w1, white, 0.035, UV01);
-          if (arched) { var pa = fp(F, u, w1, 0.035); B.geo('window', B.geos.halfDisc, pa.x, pa.y, pa.z, F.fyaw, hw * 2, hw * 2, 1, white, { cls: 'flat', vScale: 0.5 }); }
-          // louvred shutters: open against the wall, a few closed, a few half open
-          var hsh = M.hash2(x * 3 + bay + f * 7, z + fl * 7);
-          if (hsh < 0.16) { fq('louvre', F, u - hw, u, w0, w1, sc, 0.06, UV01); fq('louvre', F, u, u + hw, w0, w1, sc, 0.06, UV01); }
-          else {
-            fq('louvre', F, u - hw - shw - 0.012 * sp, u - hw - 0.012 * sp, w0, w1, sc, 0.055, UV01);
-            fq('louvre', F, u + hw + 0.012 * sp, u + hw + shw + 0.012 * sp, w0, w1, sc, 0.055, UV01);
-          }
-          if (f === 0 || fl > 0) {
-            if (balc) K.balcony(F, u, fyb + 0.02, hw * 2 + shw * 1.2 + 0.5, opts);
-            else if (f === 0) fq('stone', F, u - hw - 0.12, u + hw + 0.12, wy - 0.11, wy, stoneC, 0.09);
-          }
-          if (opts.frames && f === 0) fq('stucco', F, u - hw - 0.1, u + hw + 0.1, w1, w1 + 0.16, trim, 0.05, null, 'flat');
-        }
-      }
-    }
-    // ---- roof
-    if (roof === 'flat') {
-      B.quad(B.bucket('paving', x, z, 'shell'), fp(faces[0], -w / 2, top, 0), fp(faces[0], w / 2, top, 0), fp(faces[1], -w / 2, top, 0), fp(faces[1], w / 2, top, 0), [0, 0, w / 3, 0, w / 3, d / 3, 0, d / 3], roofC);
-      // parapet: the outer faces are part of the shell; the inner faces and the top are drawn near the camera only
-      var pc = wc, ph = 0.8, pt = 0.24;
-      B.box('aged', x, top, z, w, ph, d, yaw, { col: pc, ao: 0.1, uvs: 3, cls: 'shell', noTop: true });
-      for (f = 0; f < 4; f++) {
-        var PF = faces[f], pl = lens[f], pb = B.bucket('aged', x, z, 'detail'), po = -pt;
-        B.quad(pb, fp(PF, pl / 2 - pt, top, po), fp(PF, -pl / 2 + pt, top, po), fp(PF, -pl / 2 + pt, top + ph, po), fp(PF, pl / 2 - pt, top + ph, po), [0, 0, pl / 3, 0, pl / 3, ph / 3, 0, ph / 3], pc);
-        B.quad(pb, fp(PF, -pl / 2, top + ph, 0), fp(PF, pl / 2, top + ph, 0), fp(PF, pl / 2 - pt, top + ph, po), fp(PF, -pl / 2 + pt, top + ph, po), [0, 0, pl / 3, 0, pl / 3, 0.1, 0, 0.1], trim);
-      }
-      if (!opts.plain) K.roofClutter(x, z, w, d, yaw, top, wc);
-    } else if (roof === 'vault') {
-      // barrel vaults running front to back, the classic roof of the coast
-      var nv = M.clamp(Math.round(w / 4.6), 1, 3), vw = w / nv, vr = Math.min(vw * 0.34, 1.7), vcol = Cv('#f2ede2', 0.97);
-      for (i = 0; i < nv; i++) {
-        var vx = -w / 2 + vw * (i + 0.5), cxv = x + vx * c, czv = z - vx * s;
-        B.geo('stucco', B.geos.vault8, cxv, top, czv, yaw, vw, vr * 2, d, vcol, { uvs: 3, cls: 'shell' });
-        var e1 = fp(faces[0], vx, top, 0), e2 = fp(faces[1], -vx, top, 0);
-        B.geo('aged', B.geos.halfDisc7, e1.x, e1.y, e1.z, yaw, vw, vr * 2, 1, wc, { cls: 'shell', uScale: vw / 3, vScale: vr / 3 });
-        B.geo('aged', B.geos.halfDisc7, e2.x, e2.y, e2.z, yaw + Math.PI, vw, vr * 2, 1, wc, { cls: 'shell', uScale: vw / 3, vScale: vr / 3 });
-      }
-    } else if (roof === 'dome') {
-      // a low whitewashed dome on a flat roof (Positano), parapet round it
-      var dr = Math.min(w, d) * 0.78;
-      B.quad(B.bucket('stucco', x, z, 'shell'), fp(faces[0], -w / 2, top, 0), fp(faces[0], w / 2, top, 0), fp(faces[1], -w / 2, top, 0), fp(faces[1], w / 2, top, 0), [0, 0, w / 3, 0, w / 3, d / 3, 0, d / 3], Cv('#efe9dc', 0.95));
-      B.geo('stucco', B.geos.hemi8, x, top, z, yaw, dr, dr * 0.62, dr, Cv('#f4f0e6', 0.98), { uScale: 4, vScale: 2, cls: 'shell' });
-      B.box('aged', x, top, z, w, 0.45, d, yaw, { col: wc, ao: 0, uvs: 3, cls: 'shell', noTop: true });
-    } else {
-      B.geo('roof', K.hipGeo(w + 0.7, d + 0.7, Math.min(w, d) * 0.3), x, top, z, yaw, 1, 1, 1, white, { cls: 'shell' });
-    }
-    // ---- dressing: drainpipe, climbers, laundry, plants by the door
-    if (!opts.plain) {
-      if (M.hash2(x * 1.9, z * 0.3) < 0.45) fbox('metal', faces[0], w / 2 - 0.25, y0 + 0.3, 0.09, top - y0 - 0.6, 0.09, C('#8f8a80'), 'detail');
-      if (M.hash2(x * 1.3, z) < 0.32) K.climbers(faces[0], w, y0, top, M.hash2(x, z * 2) < 0.6 ? '#c2337a' : '#3f6b2c');
-      if (floors > 1 && M.hash2(x * 0.37, z * 2.9) < (opts.laundry == null ? 0.22 : opts.laundry)) K.laundry(faces[0], (M.hash2(x, z) - 0.5) * w * 0.4, y0 + FH * (1 + Math.floor(M.hash2(z, x) * (floors - 1))) + 0.75, Math.min(3.4, w * 0.5));
-      if (opts.base != null && M.hash2(x * 5.1, z * 0.77) < 0.4) { var pp = fp(faces[0], -w / 2 + 0.7 + M.hash2(x, z) * 0.5, 0, 0.5); K.planter(pp.x, yFront, pp.z, 0, { pot: true }); }
-    }
-    return { top: top, y0: y0, faces: faces, floors: floors };
-  };
-  // balcony on a face: slab, iron railing (three cut-out quads), sometimes flower boxes
-  K.balcony = function (F, u, y, w, opts) {
-    var dep = 0.85, slabC = C('#e2d9c9'), white = C('#ffffff');
-    fbox('stone', F, u, y - 0.12, w, 0.12, dep, slabC, 'detail', 0);
-    var a = fp(F, u - w / 2, y, dep - 0.03), b = fp(F, u + w / 2, y, dep - 0.03), a0 = fp(F, u - w / 2, y, 0), b0 = fp(F, u + w / 2, y, 0), h = B.bucket('rail', F.x, F.z, 'flat');
-    B.quad(h, a, b, V3(b.x, y + 1, b.z), V3(a.x, y + 1, a.z), [0, 0, w, 0, w, 1, 0, 1], white);
-    B.quad(h, a0, a, V3(a.x, y + 1, a.z), V3(a0.x, y + 1, a0.z), [0, 0, dep, 0, dep, 1, 0, 1], white);
-    B.quad(h, b, b0, V3(b0.x, y + 1, b0.z), V3(b.x, y + 1, b.z), [0, 0, dep, 0, dep, 1, 0, 1], white);
-    if (M.hash2(F.x + u * 3, F.z + y) < 0.45) { var p = fp(F, u + (M.hash2(u, y) - 0.5) * w * 0.4, y + 0.02, dep - 0.2); K.planter(p.x, y + 0.02, p.z, F.fyaw); }
-  };
-  // a striped awning sloping out from a face; variant 0..3 picks the cloth
-  K.awning = function (F, u, y, w, out, variant) {
-    var h = B.bucket('awning', F.x, F.z, 'detail'), u0 = (variant % 4) * 0.25 + 0.001, u1 = u0 + 0.248, drop = 0.5, white = C('#ffffff');
-    var a = fp(F, u - w / 2, y + 0.25, 0.05), b = fp(F, u + w / 2, y + 0.25, 0.05), cP = fp(F, u + w / 2, y + 0.25 - drop, out), d = fp(F, u - w / 2, y + 0.25 - drop, out);
-    B.quad(h, d, cP, b, a, [u0, 0, u1, 0, u1, 1, u0, 1], white);
-    B.quad(h, V3(d.x, d.y - 0.22, d.z), V3(cP.x, cP.y - 0.22, cP.z), cP, d, [u0, 0, u1, 0, u1, 0.2, u0, 0.2], white);
-  };
-  // a washing line along a face with a few cloths
-  K.laundry = function (F, u, y, len) {
-    var CL = ['#f4f0e8', '#e9e2d0', '#9fb7c9', '#d9a0a0', '#f1d98a', '#f4f0e8', '#b9c9a8'];
-    fbox('metal', F, u, y + 0.0, len, 0.015, 0.015, C('#d8d4cc'), 'detail', 0.45);
-    var n = Math.max(2, Math.round(len / 0.8)), h = B.bucket('fabric', F.x, F.z, 'detail');
-    for (var i = 0; i < n; i++) {
-      var cu = u - len / 2 + len * (i + 0.5) / n, cw = 0.28 + M.hash2(cu, y) * 0.3, chh = 0.45 + M.hash2(y, cu) * 0.55;
-      var cc = C(CL[Math.floor(M.hash2(cu * 3, y * 7) * CL.length)]);
-      B.quad(h, fp(F, cu - cw / 2, y - chh, 0.46), fp(F, cu + cw / 2, y - chh, 0.5), fp(F, cu + cw / 2, y, 0.46), fp(F, cu - cw / 2, y, 0.46), UV01, cc);
-    }
-  };
-  // a lantern on a wall bracket (lights up at dusk)
-  K.wallLamp = function (F, u, y) {
-    var p = fp(F, u, y, 0.32);
-    fbox('metal', F, u, y + 0.3, 0.04, 0.04, 0.36, C('#1f1c1a'), 'detail', 0);
-    B.box('metal', p.x, y + 0.26, p.z, 0.2, 0.06, 0.2, F.fyaw, { col: C('#1f1c1a'), ao: 0, cls: 'detail' });
-    B.box('lamp', p.x, y - 0.04, p.z, 0.16, 0.3, 0.16, F.fyaw, { cls: 'flat', ao: 0 });
-    K.LAMPS.push(V3(p.x, y + 0.1, p.z));
-  };
-  // things on a flat roof terrace: water tank, chimney, pergola, pots, an aerial, a line of washing
-  K.roofClutter = function (x, z, w, d, yaw, top, wc) {
-    var c = Math.cos(yaw), s = Math.sin(yaw), h = M.hash2(x * 0.91, z * 1.37), k = Math.floor(h * 8);
-    function at(lx, lz) { return { x: x + lx * c + lz * s, z: z - lx * s + lz * c }; }
-    var p;
-    if (k === 0 || k === 5) { p = at(w * 0.2, -d * 0.2); B.box('aged', p.x, top, p.z, 1.6, 1.5, 1.6, yaw, { col: wc, cls: 'shell', uvs: 3 }); }
-    if (k === 1 || k === 6) { p = at(-w * 0.18, -d * 0.2); B.geo('paint', B.geos.cyl8, p.x, top + 0.25, p.z, 0, 1.1, 1.2, 1.1, C('#cfd3d4'), { cls: 'detail' }); B.box('metal', p.x, top, p.z, 1.0, 0.25, 1.0, yaw, { col: C('#6b6a68'), cls: 'detail', ao: 0 }); }
-    if (k === 2 && w > 5 && d > 5) K.pergola(x, z, w * 0.5, d * 0.5, top, yaw, { h: 2.2, noCol: true, leaf: '#4f7636' });
-    if (k === 3 || k === 7) { p = at(w * 0.25, d * 0.1); B.box('aged', p.x, top, p.z, 0.6, 1.3, 0.6, yaw, { col: wc, cls: 'detail', uvs: 3 }); B.box('roof', p.x, top + 1.3, p.z, 0.8, 0.12, 0.8, yaw, { col: C('#ffffff'), cls: 'detail', ao: 0 }); }
-    if (k === 4 || k === 6) { p = at(-w * 0.3, d * 0.25); K.planter(p.x, top, p.z, 0, { pot: true }); p = at(w * 0.3, d * 0.3); K.planter(p.x, top, p.z, 0, { pot: true, hex: '#3f6b2c' }); }
-    if (h > 0.55) { p = at(-w * 0.3, -d * 0.3); B.box('metal', p.x, top, p.z, 0.03, 2.2, 0.03, yaw, { col: C('#55524e'), cls: 'detail', ao: 0 }); B.box('metal', p.x, top + 1.9, p.z, 0.8, 0.02, 0.02, yaw, { col: C('#55524e'), cls: 'detail', ao: 0 }); }
-  };
   // an arcade (portico) in front of a row of buildings: piers, round arches, a terrace on top.
   // from (x0,z0) to (x1,z1) along the building line; out: depth toward the open side (left of the direction a->b)
   K.arcade = function (x0, z0, x1, z1, y, out, opts) {
@@ -819,23 +564,6 @@
     W.addBox({ x: mx, z: mz, y0: y + h + 0.5, y1: y + h + 0.9, hx: L / 2 + 0.3, hz: out / 2 + 0.15, yaw: yaw, mat: 'plaster', kind: 'roof' });
     if (opts.rail !== false) K.railing(x0 + ox * out, z0 + oz * out, y + h + 0.88, x1 + ox * out, z1 + oz * out, y + h + 0.88, { noCol: true });
   };
-  // a building bridging a lane (supportico): two side piers, rooms above, a vault under them
-  K.archOver = function (x, z, yaw, span, depth, y, opts) {
-    opts = opts || {};
-    var c = Math.cos(yaw), s = Math.sin(yaw), clear = opts.clear || 3.3, floors = opts.floors || 2, wc = C(opts.wall || '#efe4cc'), top = y + clear + floors * FH;
-    [-1, 1].forEach(function (sd) {
-      var lx = sd * (span / 2 + 0.45);
-      B.box('aged', x + lx * c, y - 1, z - lx * s, 0.9, clear + 1.2, depth, yaw, { col: wc, uvs: 3, cls: 'shell', collide: 'plaster', kind: 'pier', cover: true });
-    });
-    B.box('facade', x, y + clear, z, span + 1.8, floors * FH, depth, yaw, { col: wc, cls: 'shell', fitUV: [Math.max(1, Math.round((span + 1.8) / 3.3)), floors], topMat: 'paving', ao: 0.12 });
-    B.box('facade', x, y + clear, z, span + 1.8, floors * FH, depth, yaw, { col: wc, cls: 'far', fitUV: [Math.max(1, Math.round((span + 1.8) / 3.3)), floors], noTop: false });
-    W.addBox({ x: x, z: z, y0: y + clear, y1: top, hx: span / 2 + 0.9, hz: depth / 2, yaw: yaw, mat: 'plaster', kind: 'house' });
-    B.geo('aged', B.geos.vault, x, y + clear - span * 0.25, z, yaw, span, span * 0.5, depth, Cv('#e6dac0', 0.85), { uvs: 3, cls: 'shell', inside: true });
-    [-1, 1].forEach(function (sd) { B.geo('aged', K.archGeo(span, span * 0.25 + 0.02, span * 0.25), x + sd * (depth / 2 + 0.01) * s, y + clear - span * 0.25, z + sd * (depth / 2 + 0.01) * c, sd > 0 ? yaw : yaw + Math.PI, 1, 1, 1, wc, { cls: 'shell', uvs: 3 }); });
-    B.box('stucco', x, top - 0.2, z, span + 2.1, 0.22, depth + 0.3, yaw, { col: C('#f1ece1'), ao: 0, cls: 'shell', uvs: 3 });
-    W.addZone({ x0: x - span / 2 - depth / 2, z0: z - span / 2 - depth / 2, x1: x + span / 2 + depth / 2, z1: z + span / 2 + depth / 2, y0: y - 1, y1: y + clear, indoor: true, name: opts.name || 'archway' });
-    K.LAMPS.push(V3(x, y + clear - 0.6, z)); B.box('lamp', x, y + clear - 0.75, z, 0.2, 0.3, 0.2, yaw, { cls: 'flat', ao: 0 });
-  };
   // houses along both sides of a road (pts [[x,z,y],...], width w): tight frontage, shops on the ground floor
   K.frontage = function (pts, w, rnd, opts) {
     opts = opts || {};
@@ -862,14 +590,14 @@
             if (clear && Math.hypot(wx1 - wx0, wz1 - wz0) > 1.5) {
               var wy = Math.min(a[2] + (b[2] - a[2]) * t0, a[2] + (b[2] - a[2]) * t1), wh = 2.3 + Math.abs(b[2] - a[2]) * (t1 - t0);
               K.wall(wx0, wz0, wx1, wz1, wy, wh, 0.45, rnd() < 0.5 ? '#e6dccb' : '#d9cdb6', { cap: true, mat: rnd() < 0.4 ? 'rubble' : 'aged', cmat: 'stone', uvs: 2.6 });
-              if (rnd() < 0.6) { var lx2 = (wx0 + wx1) / 2 + nx * side * 0.5, lz2 = (wz0 + wz1) / 2 + nz * side * 0.5; leaf(lx2, wy + wh + 0.3, lz2, 2.6, 1.3, 1.6, rnd() < 0.5 ? '#c2337a' : '#3f6b2c'); leaf(lx2 + (wx1 - wx0) * 0.2, wy + wh + 0.2, lz2 + (wz1 - wz0) * 0.2, 2.2, 1.2, 1.4, '#3f6b2c'); }
+              if (rnd() < 0.6) { var bg = rnd() < 0.5; K.skip(4); K.overWall(wx0, wz0, wx1, wz1, wy + wh, -nx * side, -nz * side, bg ? 'boug' : 'ivy'); }
               if (rnd() < 0.3) K.tree(rnd() < 0.5 ? 'lemon' : 'olive', (wx0 + wx1) / 2 + nx * side * 2.6, (wz0 + wz1) / 2 + nz * side * 2.6);
             }
             continue;
           }
           var pal = opts.palette || K.WALLS;
           K.house(x, z, hwid - 0.15, d, yaw, { floors: (opts.minF || 3) + Math.floor(rnd() * (opts.varF || 3)), wall: pal[Math.floor(rnd() * pal.length)], shutter: K.SHUTTERS[Math.floor(rnd() * K.SHUTTERS.length)],
-            roof: opts.roofs ? opts.roofs(rnd) : rnd() < 0.3 ? 'vault' : 'flat', shop: rnd() < (opts.shops == null ? 0.5 : opts.shops) ? true : null, arched: rnd() < 0.3, sides: opts.sides === undefined ? 'party' : opts.sides, noBack: true, laundry: 0.35, balc: opts.balc,
+            roof: opts.roofs ? opts.roofs(rnd) : rnd() < 0.3 ? 'vault' : 'flat', shop: rnd() < (opts.shops == null ? 0.5 : opts.shops) ? true : null, arched: rnd() < 0.3, laundry: 0.35, balc: opts.balc, palette: pal,
             base: W.terrainH(x - nx * side * (d / 2 + 0.8), z - nz * side * (d / 2 + 0.8)) });
           K.occMark(x, z, hwid, d, yaw, 0.2, rowId + side); placed++;
         }
@@ -898,7 +626,7 @@
         if (opts.gaps !== false && M.noise2(xx * 0.04, zz * 0.04) < 0.22 && (!reg.core || !reg.core(xx, zz))) continue;   // gaps of garden and rock
         var fl = opts.floors || [2, 3];
         K.house(xx, zz, w2, d2, yaw2, { floors: fl[0] + Math.floor(rnd() * fl[1]), wall: pal[Math.floor(rnd() * pal.length)], shutter: K.SHUTTERS[Math.floor(rnd() * K.SHUTTERS.length)],
-          roof: opts.roofs ? opts.roofs(rnd) : (rnd() < 0.35 ? 'vault' : (rnd() < 0.12 ? 'tile' : (rnd() < 0.04 ? 'dome' : 'flat'))), arched: rnd() < 0.25, balc: opts.balc, noPlinth: rnd() < 0.5 });
+          roof: opts.roofs ? opts.roofs(rnd) : (rnd() < 0.35 ? 'vault' : (rnd() < 0.12 ? 'tile' : (rnd() < 0.04 ? 'dome' : 'flat'))), arched: rnd() < 0.25, balc: opts.balc, noPlinth: rnd() < 0.5, palette: pal });
         K.occMark(xx, zz, w2, d2, yaw2, opts.mark == null ? 0.6 : opts.mark); n++;
         if (rnd() < (opts.trees == null ? 0.35 : opts.trees)) {
           var tx = xx + (rnd() - 0.5) * 10 + Math.sin(yaw2) * (d2 / 2 + 2), tz = zz + Math.cos(yaw2) * (d2 / 2 + 2);
@@ -1252,7 +980,7 @@
     for (var i = 0; i < (n || 3); i++) {
       var a = M.hash2(x + i, z) * 6.28, rr = i ? r * (0.5 + M.hash2(z, i) * 0.7) : 0, s = r * (i ? 0.45 + M.hash2(i, x) * 0.5 : 1);
       var px = x + Math.cos(a) * rr, pz = z + Math.sin(a) * rr, py = (y == null ? W.terrainH(px, pz) : y) - s * 0.25;
-      B.geo('rock', B.geos.blob, px, py + s * 0.35, pz, a, s * 2.1, s * (opts.tall || 1.3), s * 1.8, Cv('#cfc6b4', 0.8 + M.hash2(px, pz) * 0.3), { cls: 'shell', uScale: 3, vScale: 2 });
+      RP.Rocks.stone(px, py + s * 0.3, pz, s * 1.05, M.rng(Math.floor(px * 7 + pz * 13) + 9000), (opts.tall || 1.3) * 0.85);
       if (!opts.noCol && s > 0.5) W.addBox({ x: px, z: pz, y0: py - 1, y1: py + s * (opts.tall || 1.3) * 0.75, hx: s * 0.75, hz: s * 0.65, yaw: a, mat: 'stone', cover: s > 0.8, kind: 'rock' });
     }
   };
@@ -1271,20 +999,20 @@
     }
     return pts;
   }
+  function segs(w) { return w > 4.2 ? 24 : 12; }   // (24: the same as the vaults')
   K.archGeo = function (w, h, rise, pointed) {
     var k = 'p' + w.toFixed(2) + '|' + h + '|' + rise + '|' + !!pointed; if (archCache[k]) return archCache[k];
-    var n = 12, a = archPts(w - 0.02, rise, pointed, n), pos = [], uv = [], idx = [];
+    var n = segs(w), a = archPts(w - 0.02, rise, pointed, n), pos = [], uv = [], idx = [];
     // a strip between the arch curve and the panel's top edge
     for (var i = 0; i <= n; i++) { pos.push(a[i][0], a[i][1], 0, a[i][0], h, 0); uv.push(a[i][0], a[i][1], a[i][0], h); }
     for (i = 0; i < n; i++) { var v = i * 2; idx.push(v, v + 2, v + 1, v + 1, v + 2, v + 3); }
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     return (archCache[k] = g);
   };
-  // the ring of voussoirs round an arch of span w and the given rise, t thick
   // the curved underside of an arch of that span and rise, `depth` thick (centred on z = 0), facing down and in
   K.archSoffit = function (w, rise, depth, pointed) {
     var k = 's' + w.toFixed(2) + '|' + rise + '|' + depth + '|' + !!pointed; if (archCache[k]) return archCache[k];
-    var n = 12, a = archPts(w - 0.02, rise, pointed, n), pos = [], uv = [], idx = [], hd = depth / 2, run = 0;
+    var n = segs(w), a = archPts(w - 0.02, rise, pointed, n), pos = [], uv = [], idx = [], hd = depth / 2, run = 0;
     for (var i = 0; i <= n; i++) {
       if (i) run += Math.hypot(a[i][0] - a[i - 1][0], a[i][1] - a[i - 1][1]);
       pos.push(a[i][0], a[i][1], hd, a[i][0], a[i][1], -hd); uv.push(run, 0, run, depth);
@@ -1296,10 +1024,11 @@
     if (N.getY(mid) > 0) { for (i = 0; i < idx.length; i += 3) { var t = idx[i + 1]; idx[i + 1] = idx[i + 2]; idx[i + 2] = t; } g.setIndex(idx); g.computeVertexNormals(); }
     return (archCache[k] = g);
   };
+  // the ring of voussoirs round an arch of span w and the given rise, t thick
   K.archRing = function (w, rise, t, pointed) {
     var k = 'r' + w.toFixed(2) + '|' + rise + '|' + t + '|' + !!pointed; if (archCache[k]) return archCache[k];
-    var n = 12, a = archPts(w, rise, pointed, n), b = archPts(w + t * 2, rise + t, pointed, n), pos = [], uv = [], idx = [];
-    for (var i = 0; i <= n; i++) { pos.push(a[i][0], a[i][1], 0, b[i][0], b[i][1], 0); uv.push(i / n * 6, 0, i / n * 6, t); }
+    var n = segs(w), a = archPts(w, rise, pointed, n), b = archPts(w + t * 2, rise + t, pointed, n), pos = [], uv = [], idx = [];
+    for (var i = 0; i <= n; i++) { pos.push(a[i][0], a[i][1], 0, b[i][0], b[i][1], 0); uv.push(i / n * w * 1.2, 0, i / n * w * 1.2, t); }
     for (i = 0; i < n; i++) { var v = i * 2; idx.push(v, v + 2, v + 1, v + 1, v + 2, v + 3); }
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     return (archCache[k] = g);
@@ -1318,7 +1047,7 @@
       [-1, 1].forEach(function (sd) {
         B.box('concrete', cx + sd * (hw + 0.5) * c, yl - 1, cz - sd * (hw + 0.5) * s, 1.0, clear - 1.4 + 1 + (ym - yl), Ln + 0.4, dir, { col: C('#b9b2a4'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'tunnel', ao: 0.3 });
       });
-      B.geo('concrete', B.geos.vault, cx, ym + clear - 1.45, cz, dir, hw * 2 + 0.05, 2.9, Ln + 0.4, Cv('#b0a999', 0.85), { uvs: 3, cls: 'shell', inside: true });
+      K.vault('concrete', cx, ym + clear - 1.45, cz, dir, hw * 2 + 0.05, 1.45, Ln + 0.4, Cv('#b0a999', 0.85), { inside: true });
       // a raised kerb along each wall
       [-1, 1].forEach(function (sd) { B.box('concrete', cx + sd * (hw - 0.32) * c, yl - 0.5, cz - sd * (hw - 0.32) * s, 0.66, (ym - yl) + 0.5 + 0.2, Ln + 0.4, dir, { col: C('#a9a294'), uvs: 3, cls: 'shell', ao: 0 }); });
       // lamps along the crown
@@ -1339,7 +1068,7 @@
       g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(nrm), 3, true));
       g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(colA), 4, true));
       g.setIndex(idx); g.computeBoundingSphere();
-      var lid = new T.Mesh(g, RP.mat.land); lid.receiveShadow = true; lid.castShadow = true; lid.matrixAutoUpdate = false; lid.visible = false;
+      var lid = new T.Mesh(g, RP.mat.land); lid.receiveShadow = true; lid.castShadow = true; lid.layers.enable(1); lid.matrixAutoUpdate = false; lid.visible = false;
       RP.R.scene.add(lid); var ch = B.chunkAt(cx, cz); (ch.extra = ch.extra || []).push(lid);
       var nb = Math.max(1, Math.round(Ln / 6));
       for (q = 0; q < nb; q++) {
@@ -1393,7 +1122,7 @@
         B.box('rubble', p[0], g, p[1], w + 1.2, p[2] - 1.4 - g, 2.6, dir, { col: sc, uvs: 2.2, cls: 'shell', collide: 'stone', kind: 'pier' });
       });
       var rise = Math.min(Ln * 0.45, ym - 1.5 - floor - 1);
-      B.geo('rubble', B.geos.vault, cx, ym - 1.5 - rise, cz, dir + Math.PI / 2, Ln - 2.4, rise * 2, w + 1.2, Cv(opts.col || '#cfc4b0', 0.8), { uvs: 2.2, cls: 'shell', inside: true });
+      K.vault('rubble', cx, ym - 1.5 - rise, cz, dir + Math.PI / 2, Ln - 2.4, rise, w + 1.2, Cv(opts.col || '#cfc4b0', 0.8), { uvs: 2.2, inside: true });
       // spandrels: the wall between the arch and the deck on each side, as a fan of quads
       [-1, 1].forEach(function (sd) {
         var h = B.bucket('rubble', cx, cz, 'shell'), N = 10, R = (Ln - 2.4) / 2, ox = sd * (w / 2 + 0.6) * c, oz = -sd * (w / 2 + 0.6) * s;

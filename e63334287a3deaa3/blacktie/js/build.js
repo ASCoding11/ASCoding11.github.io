@@ -7,11 +7,12 @@
  *   'shell'   walls, roofs, paving, roads: drawn out to the preset's draw distance, casts shadows
  *   'detail'  balconies, props, street clutter: drawn near the camera only, casts shadows
  *   'flat'    windows, shutters, signs, lamps: drawn near the camera only, no shadows
+ *   'veil'    railings: blended, so far off they thin out to a grey haze instead of breaking up into dashes
  *   'far'     one plain box per building, all chunks in one mesh: drawn for the chunks beyond the draw distance
  *
  * The terrain is cut into the same chunks at three resolutions (2 m, 4 m, and 8 m merged into one mesh for the far
  * coast, 16 m on Low). The middle and far meshes list only the chunks that are in view, so each is one draw call. B.stream(camera), called every frame from RP.Sea.update, shows what is near, hides the rest, and builds a
- * chunk's terrain meshes the first time they are needed. Tree crowns and bushes are one InstancedMesh per chunk.
+ * chunk's terrain meshes the first time they are needed. Plants are drawn by flora.js.
  *
  * UVs are in metres (the code-made textures tile per metre or per few metres). Every vertex carries a colour that
  * tints the texture and holds a little baked ambient occlusion (darker at the foot of walls and under eaves); the
@@ -21,10 +22,10 @@
   'use strict';
   var T = THREE, M = RP.M, W = RP.W;
   var B = RP.B = {};
-  var CH = B.CH = 128;
+  var CH = B.CH = 128, CELL = 64;   // chunk side (m); the many small things go in smaller cells, so fewer are drawn round the edges
   // how far each class is drawn, per quality preset (metres from the camera to the chunk's edge)
   B.RANGE = {
-    // near: detail and flat classes; fol: tree crowns and bushes; tnear: finest terrain; far: shells and mid terrain (beyond it a
+    // near: detail and flat classes; fol: the soft shade under trees and tables; tnear: finest terrain; far: shells and mid terrain (beyond it a
     // chunk is in the far meshes); civ: how far bystanders are drawn; steps: terrain cell size (m) near, mid, far
     low:    { near: 72,  fol: 100, tnear: 28,  far: 250, civ: 110, steps: [2, 4, 16] },
     medium: { near: 150, fol: 200, tnear: 80,  far: 480, civ: 240, steps: [2, 4, 8] },
@@ -64,13 +65,13 @@
   var WHITE = new T.Color(1, 1, 1);
   B.reset = function () {
     B.buckets = {}; B.handles = {}; B.chunks = {}; B.chunkList = []; B.meshes = []; B.instanced = []; B.tris = 0; B.cls = 'shell';
-    B.leaves = {}; B.shades = {}; B.land = null; B.farTown = null; B.farLand = null; B.midLand = null;
+    B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null;
   };
   function chunkOf(cx, cz) {
     var k = cx + '|' + cz, c = B.chunks[k];
     if (!c) {
       c = B.chunks[k] = { cx: cx, cz: cz, x0: cx * CH, z0: cz * CH, x1: (cx + 1) * CH, z1: (cz + 1) * CH, d: 1e9,
-        shell: null, detail: null, flat: null, leaf: null, shade: null, tn: null, far: false, mid: false, farTown: null, farLand: null, midLand: null };
+        shell: null, open: null, trim: null, flat: null, veil: null, leaf: null, shade: null, tn: null, far: false, mid: false, farTown: null, farLand: null, midLand: null };
       B.chunkList.push(c);
     }
     return c;
@@ -81,11 +82,11 @@
     if (cls && cls.indexOf('noshadow') >= 0) cls = 'flat';
     var def = RP.MTDEF[mat] || RP.MTDEF.stucco;
     cls = cls || def.cls || B.cls;
-    var cx = Math.floor(x / CH), cz = Math.floor(z / CH), k = cls + '|' + cx + '|' + cz, hk = k + '|' + mat;
+    var S = cls === 'detail' ? CELL : CH, cx = Math.floor(x / S), cz = Math.floor(z / S), k = cls + '|' + cx + '|' + cz, hk = k + '|' + mat;
     var h = B.handles[hk];
     if (h) return h;
     var b = B.buckets[k];
-    if (!b) { b = B.buckets[k] = new Bucket(cls, cx, cz); chunkOf(cx, cz); }
+    if (!b) { b = B.buckets[k] = new Bucket(cls, cx, cz); if (S === CH) chunkOf(cx, cz); }
     return (B.handles[hk] = { b: b, mt: def.id, tint: def.tint || null, dbl: !!def.dbl });
   }
   B.bucket = bucket;
@@ -239,18 +240,6 @@
     }
   };
 
-  // ------------------------------------------------------------------ crowns and bushes (one InstancedMesh per chunk)
-  var _lm = new T.Matrix4(), _lq = new T.Quaternion(), _le = new T.Euler(), _lp = new T.Vector3(), _ls = new T.Vector3();
-  B.leaf = function (x, y, z, sx, sy, sz, color, rot) {
-    var k = Math.floor(x / CH) + '|' + Math.floor(z / CH), l = B.leaves[k];
-    if (!l) { l = B.leaves[k] = { m: [], c: [], k: [], cx: Math.floor(x / CH), cz: Math.floor(z / CH) }; }
-    _le.set(0, rot == null ? Math.random() * 6.28 : rot, 0); _lq.setFromEuler(_le);
-    var fruit = Math.max(sx, sy, sz) < 0.5, fk = fruit ? 0.36 : 1;   // fruit: drawn life-size (it was placed as a 30 cm dot on a card)
-    _lm.compose(_lp.set(x, y, z), _lq, _ls.set(sx * fk, sy * fk, sz * fk));
-    for (var i = 0; i < 16; i++) l.m.push(_lm.elements[i]);
-    l.c.push(color.r, color.g, color.b);
-    l.k.push(fruit ? 0 : 1);   // fruit is plain and glossy
-  };
   // ------------------------------------------------------------------ ground shade (one InstancedMesh per chunk)
   // A soft dark patch on the ground under a tree, a parasol, a table, a parked car: what makes things stand on the
   // ground where the sun's shadow map does not reach (everywhere on Low, beyond about 34 m on the other presets).
@@ -278,17 +267,18 @@
   }
   B.finish = function () {
     var R = RP.R, low = R.qname === 'low';
-    B.range = B.RANGE[R.qname] || B.RANGE.medium;
+    B.range = B.RANGE[R.qname] || B.RANGE.medium; RP.MapTex.veilU.value = B.range.near;
     var farParts = [];
     Object.keys(B.buckets).forEach(function (k) {
       var b = B.buckets[k]; if (!b.ni) return;
-      var c = chunkOf(b.cx, b.cz);
       if (b.cls === 'far') { farParts.push(b); return; }
-      var mesh = new T.Mesh(geoFrom(b), RP.mat.town);
-      mesh.castShadow = b.cls !== 'flat'; mesh.receiveShadow = true;
-      if (mesh.castShadow) mesh.customDepthMaterial = RP.MapTex.depth;   // shadows cut out like the town shader (palm leaflets)
+      var veil = b.cls === 'veil', mesh = new T.Mesh(geoFrom(b), veil ? RP.mat.veil : RP.mat.town);
+      mesh.castShadow = b.cls !== 'flat' && !veil; mesh.receiveShadow = true;
+      if (mesh.castShadow) mesh.customDepthMaterial = RP.MapTex.depth;   // shadows cut out like the town shader (railings)
+      if (b.cls === 'shell') mesh.layers.enable(1);   // the sun's wide shadow map draws layer 1 (render.js)
       mesh.matrixAutoUpdate = false; mesh.updateMatrix(); mesh.visible = false;
-      R.scene.add(mesh); B.meshes.push(mesh); c[b.cls] = mesh;
+      R.scene.add(mesh); B.meshes.push(mesh);
+      if (b.cls === 'detail') B.cells.push({ m: mesh, x0: b.cx * CELL, z0: b.cz * CELL, x1: (b.cx + 1) * CELL, z1: (b.cz + 1) * CELL, on: false }); else chunkOf(b.cx, b.cz)[b.cls] = mesh;
       B.tris += b.ni / 3;
     });
     // the far town: every chunk's building boxes in one mesh; the index buffer lists only the chunks that are far
@@ -308,34 +298,11 @@
       g.setAttribute('uv', new T.BufferAttribute(all.uv.slice(0, nv * 2), 2));
       g.setAttribute('aCol', new T.BufferAttribute(all.col.slice(0, nv * 4), 4, true));
       var ia = new T.BufferAttribute(new Uint32Array(ni), 1); ia.setUsage(T.DynamicDrawUsage); g.setIndex(ia); g.setDrawRange(0, 0);
-      var fm = new T.Mesh(g, RP.mat.town); fm.frustumCulled = false; fm.castShadow = false; fm.receiveShadow = false; fm.matrixAutoUpdate = false;
+      var fm = new T.Mesh(g, RP.mat.town); fm.frustumCulled = false; fm.castShadow = false; fm.receiveShadow = !!R.q.wide; fm.matrixAutoUpdate = false;
       R.scene.add(fm); B.farTown = fm;
     }
     B.buckets = {}; B.handles = {};
-    // crowns and bushes
-    var q = R.q.fol;
-    Object.keys(B.leaves).forEach(function (k) {
-      var l = B.leaves[k], n = l.c.length / 3, keep = [];
-      for (var i = 0; i < n; i++) if (q >= 1 || M.hash2(i * 0.37 + l.cx, 1.3 + l.cz) < q) keep.push(i);
-      if (!keep.length) return;
-      var geo = B.geos.crown.clone(), kinds = new Float32Array(keep.length);
-      var im = new T.InstancedMesh(geo, RP.mat.leaves, keep.length), col = new T.Color();
-      var gL = B.geos.crownL.clone();
-      im.userData.geos = [geo, B.geos.crownM === B.geos.crownL ? gL : B.geos.crownM.clone(), gL];
-      for (i = 0; i < keep.length; i++) {
-        var s = keep[i]; _lm.fromArray(l.m, s * 16); im.setMatrixAt(i, _lm);
-        im.setColorAt(i, col.setRGB(l.c[s * 3], l.c[s * 3 + 1], l.c[s * 3 + 2]));
-        kinds[i] = l.k[s];
-      }
-      var kA = new T.InstancedBufferAttribute(kinds, 1);
-      im.userData.geos.forEach(function (g) { g.setAttribute('iKind', kA); });   // one attribute, shared by the three shapes
-      im.customDepthMaterial = RP.mat.leavesDepth;
-      im.instanceColor.needsUpdate = true; im.castShadow = !low; im.receiveShadow = true; im.matrixAutoUpdate = false;
-      im.computeBoundingSphere(); im.visible = false;
-      R.scene.add(im); B.instanced.push(im); chunkOf(l.cx, l.cz).leaf = im;
-      B.tris += keep.length * 80;
-    });
-    B.leaves = {};
+    RP.Open.finish();   // windows and doors
     // ground shade
     var sg = null, smat = null;
     Object.keys(B.shades).forEach(function (k) {
@@ -345,7 +312,7 @@
         smat = new T.MeshBasicMaterial({ map: RP.tex.blob, color: 0x000000, transparent: true, opacity: low ? 0.46 : 0.32, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
       }
       var im = new T.InstancedMesh(sg, smat, n);
-      for (var i = 0; i < n; i++) { _lm.fromArray(l.m, i * 16); im.setMatrixAt(i, _lm); }
+      for (var i = 0; i < n; i++) { _sm.fromArray(l.m, i * 16); im.setMatrixAt(i, _sm); }
       im.castShadow = false; im.receiveShadow = false; im.matrixAutoUpdate = false; im.renderOrder = 1;
       im.computeBoundingSphere(); im.visible = false;
       R.scene.add(im); B.instanced.push(im); chunkOf(l.cx, l.cz).shade = im;
@@ -366,7 +333,7 @@
     var hf = land.hf, R = RP.R;
     B.range = B.RANGE[R.qname] || B.RANGE.medium;
     var ST = B.range.steps;
-    RP.MapTex.land(land);
+    RP.Land.set(land);
     // mid and far meshes: every chunk at the middle and the coarse cell size, each merged into one mesh whose index
     // buffer lists only the chunks at that distance; the far one also carries the ring of hills beyond the map
     var cx0 = Math.floor(hf.x0 / CH), cx1 = Math.ceil((hf.x0 + (hf.nx - 1) * hf.cell) / CH) - 1, cz0 = Math.floor(hf.z0 / CH), cz1 = Math.ceil((hf.z0 + (hf.nz - 1) * hf.cell) / CH) - 1;
@@ -381,6 +348,11 @@
       c.box = new T.Box3(new T.Vector3(c.x0, Math.min(lo, 0) - 4, c.z0), new T.Vector3(c.x1, hi + 45, c.z1));
     }
     B.midLand = landGlobal(mp, mn, mc, B.chunkList.reduce(function (n, q) { return n + (q.midLand ? q.midLand.length : 0); }, 0));
+    if (R.q.wide) {   // the same hills for the sun's wide shadow map: the chunks that stand in it, wherever the camera looks
+      var sg = new T.BufferGeometry(), mg = B.midLand.geometry, si = new T.BufferAttribute(new Uint32Array(mg.index.count), 1); si.setUsage(T.DynamicDrawUsage);
+      Object.keys(mg.attributes).forEach(function (k) { sg.setAttribute(k, mg.attributes[k]); }); sg.setIndex(si); sg.setDrawRange(0, 0);
+      var sm = B.sunLand = new T.Mesh(sg, RP.mat.land); sm.frustumCulled = false; sm.castShadow = true; sm.matrixAutoUpdate = false; sm.layers.set(1); R.scene.add(sm);
+    }
     var pos = [], nrm = [], col = [], idx = [];
     for (cz = cz0; cz <= cz1; cz++) for (cx = cx0; cx <= cx1; cx++) {
       c = chunkOf(cx, cz); i0 = idx.length;
@@ -431,7 +403,7 @@
     g.setAttribute('normal', new T.BufferAttribute(new Int8Array(nrm), 3, true));
     g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(col), 4, true));
     var ia = new T.BufferAttribute(new Uint32Array(indexCount), 1); ia.setUsage(T.DynamicDrawUsage); g.setIndex(ia); g.setDrawRange(0, 0);
-    var m = new T.Mesh(g, RP.mat.land); m.frustumCulled = false; m.receiveShadow = false; m.castShadow = false; m.matrixAutoUpdate = false;
+    var m = new T.Mesh(g, RP.mat.land); m.frustumCulled = false; m.receiveShadow = !!RP.R.q.wide; m.castShadow = false; m.matrixAutoUpdate = false;
     RP.R.scene.add(m);
     return m;
   }
@@ -485,7 +457,7 @@
     g.setAttribute('aCol', new T.BufferAttribute(new Uint8Array(col), 4, true));
     g.setIndex(new T.BufferAttribute(new Uint16Array(idx), 1));
     g.computeBoundingSphere();
-    var m = new T.Mesh(g, RP.mat.land); m.receiveShadow = true; m.castShadow = false; m.matrixAutoUpdate = false; m.visible = false;
+    var m = new T.Mesh(g, RP.mat.land); m.receiveShadow = true; m.castShadow = true; m.matrixAutoUpdate = false; m.visible = false;
     RP.R.scene.add(m);
     return m;
   }
@@ -508,15 +480,7 @@
       c.vFol = c.vFol ? d < rg.fol + H : d < rg.fol;
       c.vTn = c.vTn ? d < rg.tnear + H : d < rg.tnear;
       var inR = !c.vFar;
-      setVis(c.shell, inR); setVis(c.detail, c.vNear); setVis(c.flat, c.vNear); setVis(c.leaf, c.vFol); setVis(c.shade, c.vFol);
-      if (c.detail) c.detail.castShadow = d < 70;   // small things only throw shadows worth drawing close by
-      // crowns: the full ball in and next to the camera's chunk, coarser further out; leaf shadows there only (the
-      // sun's shadow map covers about 35 m round the player)
-      if (c.leaf && c.vFol) {
-        var lg = c.leaf.userData.geos, gl = lg[d < 30 ? 0 : d < 150 ? 1 : 2];
-        if (c.leaf.geometry !== gl) c.leaf.geometry = gl;
-        c.leaf.castShadow = !!RP.R.q.shadow && d < 30;
-      }
+      setVis(c.shell, inR); setVis(c.open, inR); setVis(c.flat, c.vNear); if (c.veil) setVis(c.veil, c.vNear); setVis(c.shade, c.vFol);
       if (c.extra) for (var q = 0; q < c.extra.length; q++) setVis(c.extra[q], inR);
       if (B.land && c.farLand) {
         // the finest terrain mesh is made the first time it is wanted, a few milliseconds' worth a frame; until
@@ -531,6 +495,11 @@
       } else { c.far = c.vFar; c.farT = c.vFar; }
       if (c.farT) fkey += i + ',';
     }
+    for (i = 0; i < B.cells.length; i++) {
+      c = B.cells[i]; dx = px < c.x0 ? c.x0 - px : px > c.x1 ? px - c.x1 : 0; dz = pz < c.z0 ? c.z0 - pz : pz > c.z1 ? pz - c.z1 : 0; d = dx * dx + dz * dz;
+      c.on = d < (c.on ? (rg.near + H) * (rg.near + H) : rg.near * rg.near); setVis(c.m, c.on); c.m.castShadow = d < 2500;   // (they throw shadows only where the sharp shadow map reaches)
+    }
+    RP.Open.stream(cam);
     if (mkey !== B._midKey) { B._midKey = mkey; refill(B.midLand, 'midLand', null, function (c) { return c.mid; }); }
     if (fkey !== B._farKey) {
       B._farKey = fkey;
@@ -562,6 +531,13 @@
       else if (!farV && vh._farHid) { vg.visible = true; vh._farHid = false; }
     }
   };
+  // the sun's wide shadow map moves: ax, ay its axes, a, b its middle along them, X, Y half its sides
+  B.wideSun = function (ax, ay, a, b, X, Y) {
+    refill(B.sunLand, 'midLand', null, function (c) {
+      var x = (c.x0 + c.x1) / 2, z = (c.z0 + c.z1) / 2, y = c.box ? (c.box.min.y + c.box.max.y) / 2 : 0, r = 92 + (c.box ? (c.box.max.y - c.box.min.y) / 2 : 0);
+      return Math.abs(x * ax.x + z * ax.z - a) < X + r && Math.abs(x * ay.x + y * ay.y + z * ay.z - b) < Y + r;
+    });
+  };
   function refill(mesh, field, always, test) {
     if (!mesh) return;
     var ia = mesh.geometry.index, arr = ia.array, n = 0, L = B.chunkList;
@@ -579,7 +555,7 @@
     G.cyl = new T.CylinderGeometry(0.5, 0.5, 1, 12, 1); G.cyl.translate(0, 0.5, 0);
     G.cyl8 = new T.CylinderGeometry(0.5, 0.5, 1, 8, 1); G.cyl8.translate(0, 0.5, 0);
     G.cyl6 = new T.CylinderGeometry(0.5, 0.5, 1, 6, 1); G.cyl6.translate(0, 0.5, 0);
-    G.limb = new T.CylinderGeometry(0.33, 0.5, 1, 7, 1, true); G.limb.translate(0, 0.5, 0);   // a tapering branch, open (its ends are inside a trunk or a crown)
+    G.limb = new T.CylinderGeometry(0.33, 0.5, 1, 7, 1, true); G.limb.translate(0, 0.5, 0);   // a tapering branch, open (its ends are inside other wood)
     G.beam = new T.BoxGeometry(1, 1, 1); G.beam.translate(0, 0.5, 0.5);   // a timber from its start along +z, its underside on the line
     G.cone = new T.ConeGeometry(0.5, 1, 10, 1); G.cone.translate(0, 0.5, 0);
     G.cone8 = new T.ConeGeometry(0.5, 1, 8, 1, true); G.cone8.translate(0, 0.5, 0);
@@ -596,35 +572,12 @@
     G.hemi8 = new T.SphereGeometry(0.5, 8, 3, 0, Math.PI * 2, 0, Math.PI / 2);
     // barrel vault (half cylinder along local z, arching up from y = 0), 1 x 0.5 x 1, open at both ends (close them
     // with halfDisc); drawn with { inside: true } it is the ceiling of a passage or tunnel
-    G.vault = new T.CylinderGeometry(0.5, 0.5, 1, 12, 1, true, -Math.PI / 2, Math.PI); G.vault.rotateX(-Math.PI / 2);
+    G.vault = new T.CylinderGeometry(0.5, 0.5, 1, 24, 1, true, -Math.PI / 2, Math.PI); G.vault.rotateX(-Math.PI / 2);
     G.vault8 = new T.CylinderGeometry(0.5, 0.5, 1, 7, 1, true, -Math.PI / 2, Math.PI); G.vault8.rotateX(-Math.PI / 2);   // house roofs
     G.halfDisc7 = new T.CircleGeometry(0.5, 7, 0, Math.PI);
     // half disc (the end wall of a vault, the head of an arched window): unit diameter, in the xy plane, facing +z
     G.halfDisc = new T.CircleGeometry(0.5, 10, 0, Math.PI);
-    // a crown: a lumpy ball (unit diameter) with normals straight out from its centre, so it shades as one soft mass
-    // of leaves rather than a faceted rock; a little flatter underneath. A vertex colour darkens the inside and the
-    // underside (the leaves the sun never reaches). Low: the coarser ball. (Until December 2026 crowns were three
-    // crossed alpha cards and a flat one, which looked like paper cut-outs up close.)
-    // three levels of detail, picked per chunk by distance (B.stream): High 180, 80 and 20 triangles; Medium and Low
-    // 80, 20, 20 (thousands of crowns are in view at once, so the near ball is what the frame time hangs on)
-    var hiQ = RP.R && RP.R.qname === 'high';
-    G.crownL = crownGeo(0); G.crown = crownGeo(hiQ ? 2 : 1); G.crownM = hiQ ? crownGeo(1) : G.crownL;
   };
-  function crownGeo(detail) {
-    var g = new T.IcosahedronGeometry(0.5, detail), P = g.attributes.position, n = P.count, nrm = new Float32Array(n * 3), col = new Float32Array(n * 3), v = new T.Vector3();
-    for (var i = 0; i < n; i++) {
-      v.fromBufferAttribute(P, i).normalize();
-      nrm[i * 3] = v.x; nrm[i * 3 + 1] = v.y; nrm[i * 3 + 2] = v.z;
-      var k = 1 + 0.16 * Math.sin(v.x * 5.1 + 1.3) * Math.sin(v.y * 4.7 + 0.4) * Math.sin(v.z * 5.6 + 2.2) + 0.07 * Math.sin(v.x * 11.3 + v.z * 9.1 + v.y * 7.7);
-      var y = v.y * (v.y < 0 ? 0.82 : 1);
-      P.setXYZ(i, v.x * 0.5 * k, y * 0.5 * k, v.z * 0.5 * k);
-      var t = M.clamp(0.5 + v.y * 0.42 + (k - 1) * 1.2, 0, 1), c = 0.62 + 0.38 * t;
-      col[i * 3] = c; col[i * 3 + 1] = c; col[i * 3 + 2] = c * (0.95 + 0.05 * t);
-    }
-    g.setAttribute('normal', new T.BufferAttribute(nrm, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
-    g.deleteAttribute('uv'); g.computeBoundingSphere();
-    return g;
-  }
   function mergeGeos(list) {
     var pos = [], nrm = [], uv = [], idx = [], base = 0;
     list.forEach(function (g) {

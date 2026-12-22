@@ -1,0 +1,133 @@
+/*
+ * The sky (RP.Sky): a photograph of the whole sky for each time of day (assets/sky, packed by tools/sky; Poly Haven,
+ * CC0). Everything that depends on the sky reads the same picture, so it all agrees:
+ *
+ *   the dome     S.dome, drawn behind everything
+ *   the light    S.env, the reflection map: what every standard material is lit by in the shade, and mirrors. Plants
+ *                and other Lambert materials take the sky's average light from the hemisphere light instead (R.hemi)
+ *   the haze     distant things fade into the sky's own colour in that direction (warm toward the sun, blue away from
+ *                it). three's fog chunks are replaced once, before any material compiles, so every material gets it
+ *   the sea      mirrors it through skyAt() (sea.js)
+ *
+ * The pictures hold the sky above the horizon only: once round from left to right with the sun in the middle, from the
+ * horizon up to straight overhead, more rows near the horizon. tools/sky/pack.py describes how light is stored and
+ * prints S.PIC. R.ATMOS (render.js) says which picture goes with which time of day, and how strong it is.
+ */
+(function () {
+  'use strict';
+  var T = THREE, R = RP.R, S = RP.Sky = {};
+  var DIR = 'assets/sky/', VERSION = 1;
+  // printed by tools/sky/pack.py: up, the sky's average light on level ground; ring, its colour all the way round at two
+  // heights (2 to 7 and 18 to 32 degrees), each as mean, cos a, sin a, cos 2a, sin 2a, with a measured from the sun
+  S.PIC = {
+    afternoon: { up: [0.343, 0.402, 0.593], ring: [0.406, 0.437, 0.533, 0.208, 0.245, 0.292, -0.003, -0.006, -0.014, 0.094, 0.108, 0.131, -0.002, -0.002, -0.002, 0.266, 0.336, 0.546, 0.179, 0.230, 0.344, -0.022, -0.023, -0.027, 0.053, 0.079, 0.144, -0.015, -0.014, -0.016] },   // sun at 45.6 degrees
+    golden: { up: [0.222, 0.274, 0.357], ring: [0.352, 0.277, 0.233, 0.256, 0.106, -0.001, -0.063, -0.040, -0.016, 0.233, 0.121, 0.046, -0.073, -0.046, -0.019, 0.345, 0.418, 0.506, 0.234, 0.208, 0.144, -0.060, -0.044, -0.018, 0.163, 0.184, 0.189, -0.086, -0.068, -0.036] },   // sun at 8.9 degrees
+    dusk: { up: [0.301, 0.278, 0.364], ring: [1.008, 0.739, 0.341, 1.579, 1.167, 0.413, 0.386, 0.239, 0.113, 1.000, 0.838, 0.277, 0.387, 0.240, 0.067, 0.379, 0.330, 0.397, 0.304, 0.242, 0.246, 0.205, 0.186, 0.219, 0.132, 0.085, 0.071, 0.189, 0.169, 0.181] }   // sun at 4.8 degrees
+  };
+  var pics = {};
+  // uSky: the sun's direction round the compass (in turns), strength, the brightest light kept, 1: the ground below
+  S.U = { tSky: { value: null }, uSky: { value: new T.Vector4(0, 1, 14, 0) }, uGround: { value: new T.Color() } };
+  // skyAt(direction, lod): the sky's light; a higher lod is a softer picture (rough reflections)
+  S.GLSL = [
+    'uniform sampler2D tSky; uniform vec4 uSky; uniform vec3 uGround;',
+    'vec3 skyAt(vec3 d, float lod){',
+    '  float e = asin(clamp(d.y, 0.0, 1.0)) * 0.63662;',
+    '  vec2 uv = vec2(0.5 + atan(d.z, d.x) * 0.1591549 - uSky.x, (sqrt(0.3025 + 1.8 * e) - 0.55) / 0.9);',
+    '  vec3 s = pow(textureLod(tSky, uv, lod).rgb, vec3(2.2));',
+    '  return min(s / (1.004 - s), vec3(uSky.z)) * uSky.y;',
+    '}'
+  ].join('\n');
+
+  S.load = function () {
+    var low = R.qname === 'low';
+    return Promise.all(Object.keys(S.PIC).map(function (k) {
+      return new Promise(function (res, rej) {
+        var im = new Image();
+        im.onerror = function () { rej(new Error('sky ' + k)); };
+        im.onload = function () {
+          var t = pics[k] = new T.Texture(im);   // plain numbers, not a colour picture: the shader undoes its own curve
+          t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true;
+          t.needsUpdate = true; R.renderer.initTexture(t); res();
+        };
+        im.src = DIR + k + (low ? '.low' : '') + '.webp?v=' + VERSION;
+      });
+    }));
+  };
+
+  // ------------------------------------------------------------------ the haze
+  // S.fogU, eleven vec3s: [0..4] the lower ring and [5..9] the upper one as mean, x, z, x x - z z, 2 x z of the
+  // direction looked along, [10] (how dense, 1 / the height over which it thins, unused). It thins with height, so
+  // hilltops stay clear above a hazy sea
+  S.fogU = { value: new Float32Array(33) };
+  S.HAZE_GLSL = [
+    'uniform vec3 uHazeRing[11];',
+    'vec3 hazeAt(vec3 d){',
+    '  vec2 a = d.xz / max(length(d.xz), 0.001), b = vec2(a.x * a.x - a.y * a.y, 2.0 * a.x * a.y);',
+    '  vec3 lo = uHazeRing[0] + uHazeRing[1] * a.x + uHazeRing[2] * a.y + uHazeRing[3] * b.x + uHazeRing[4] * b.y;',
+    '  vec3 hi = uHazeRing[5] + uHazeRing[6] * a.x + uHazeRing[7] * a.y + uHazeRing[8] * b.x + uHazeRing[9] * b.y;',
+    '  return max(mix(lo, hi, smoothstep(0.0, 0.42, d.y)), vec3(0.02));',
+    '}',
+    'float hazeOver(vec3 v){',   // how much of what lies at v (from the camera) the haze hides
+    '  float dy = v.y * uHazeRing[10].y, k = abs(dy) > 0.002 ? (1.0 - exp(-dy)) / dy : 1.0;',
+    '  return 1.0 - exp(-uHazeRing[10].x * length(v) * min(1.6, exp(-cameraPosition.y * uHazeRing[10].y)) * k);',
+    '}'
+  ].join('\n');
+  S.patchFog = function () {
+    var SC = T.ShaderChunk;
+    SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
+    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_fragment = [
+      '#ifdef USE_FOG',
+      '\tvec3 fCol = hazeAt( normalize( vFogDir ) );',
+      '\t#if defined( TONE_MAPPING )',
+      '\t\tfCol = toneMapping( fCol );',
+      '\t#endif',
+      '\tfCol = linearToOutputTexel( vec4( fCol, 1.0 ) ).rgb;',
+      '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fCol, hazeOver( vFogDir ) );',
+      '#endif'
+    ].join('\n');
+    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) T.ShaderLib[k].uniforms.uHazeRing = S.fogU;
+    T.UniformsLib.fog.uHazeRing = S.fogU;
+    // a material lit by the reflection map takes all its shade light from there: the hemisphere light is for the rest
+    var lf = SC.lights_fragment_begin, key = '#if ( NUM_HEMI_LIGHTS > 0 )';
+    if (lf.indexOf(key) >= 0) SC.lights_fragment_begin = lf.replace(key, '#if ( NUM_HEMI_LIGHTS > 0 ) && ! ( defined( STANDARD ) && defined( USE_ENVMAP ) )');
+  };
+
+  // ------------------------------------------------------------------ the dome and the reflection map
+  S.build = function () {
+    var mat = S.mat = new T.ShaderMaterial({
+      uniforms: S.U, side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
+      vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
+      fragmentShader: S.GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec3 c = skyAt(d, 0.0);\n c = mix(c, uGround, uSky.w * smoothstep(0.03, -0.09, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
+    });
+    S.dome = new T.Mesh(new T.SphereGeometry(1, 32, 16), mat);
+    S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = -10;
+    R.scene.add(S.dome);
+    S.pmrem = new T.PMREMGenerator(R.renderer);
+  };
+  // the time of day: a is an R.ATMOS entry. The sun's own light is R.sun; this sets everything the sky gives
+  S.set = function (name, a) {
+    var p = S.PIC[name], sun = R.sunDir, turn = Math.atan2(sun.z, sun.x), u = S.U, k = a.sky, i, c;
+    u.tSky.value = pics[name]; u.uSky.value.set(turn / (2 * Math.PI), k, 14, 0); u.uGround.value.setRGB(a.bounce[0], a.bounce[1], a.bounce[2]);
+    // the rings, turned to where the sun is
+    var f = S.fogU.value, r = p.ring;
+    for (var ring = 0; ring < 2; ring++) for (c = 0; c < 3; c++) {
+      var o = ring * 15 + c, m = r[o], c1 = r[o + 3], s1 = r[o + 6], c2 = r[o + 9], s2 = r[o + 12], C = Math.cos(turn), Z = Math.sin(turn), C2 = Math.cos(2 * turn), Z2 = Math.sin(2 * turn), h = k * a.haze;
+      f[o] = m * h; f[o + 3] = (c1 * C - s1 * Z) * h; f[o + 6] = (c1 * Z + s1 * C) * h; f[o + 9] = (c2 * C2 - s2 * Z2) * h; f[o + 12] = (c2 * Z2 + s2 * C2) * h;
+    }
+    f[30] = a.fogD; f[31] = 1 / a.fogH; f[32] = 0;
+    R.fog.color.setRGB(f[0], f[1], f[2]); R.fog.density = a.fogD;
+    R.hemi.color.setRGB(p.up[0] * k, p.up[1] * k, p.up[2] * k); R.hemi.groundColor.copy(u.uGround.value); R.hemi.intensity = a.fill;
+    R.rimU.value.copy(R.hemi.color).multiplyScalar(0.34);
+    // the reflection map: the same dome with the sun's glare held down (its light is R.sun's; twice would be too much)
+    // and the ground below
+    var em = S.mat.clone(), scene = new T.Scene(), m2 = new T.Mesh(S.dome.geometry, em);
+    em.uniforms = { tSky: u.tSky, uGround: u.uGround, uSky: { value: new T.Vector4(u.uSky.value.x, k, 3, 1) } };
+    m2.scale.setScalar(100); scene.add(m2);
+    if (S.rt) S.rt.dispose();
+    S.rt = S.pmrem.fromScene(scene, 0);
+    em.dispose();
+    R.scene.environment = S.rt.texture; R.scene.environmentIntensity = 1;
+  };
+})();

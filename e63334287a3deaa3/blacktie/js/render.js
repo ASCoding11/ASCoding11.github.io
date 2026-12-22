@@ -1,6 +1,6 @@
 /*
- * Rendering (RP.R): the renderer and its quality presets, the sky, sun and haze, the times of day (R.ATMOS) and the
- * frame path. Since December 2026 the frame path works the way Midnight Ops' does (ironveil/js/render.js):
+ * Rendering (RP.R): the renderer and its quality presets, the sun, the times of day (R.ATMOS) and the frame path (the
+ * sky, its light and the haze are sky.js). Since December 2026 the frame path works the way Midnight Ops' does (ironveil/js/render.js):
  *
  *   scene -> one half-float (HDR) target, multisampled on High
  *         -> bloom: a Karis-averaged bright pass, a chain of five halvings, each added back into the one above
@@ -20,12 +20,12 @@
   var T = THREE;
 
   var Q = RP.QUALITY = {
-    // pr: pixel-ratio cap · shadow: sun shadow map
-    // size · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
+    // pr: pixel-ratio cap · shadow: the size of the sun's shadow map close to the player · wide: the one for the whole
+    // town (its size, how far it reaches each way in metres) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
     // lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
-    low:    { pr: 0.85, shadow: 0,    post: false, msaa: 0, sea: 0, far: 420, lod: [8, 22],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
-    medium: { pr: 1.25, shadow: 1024, post: true,  msaa: 0, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
-    high:   { pr: 1.5,  shadow: 2048, post: true,  msaa: 4, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
+    low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, sea: 0, far: 420, lod: [8, 22],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
+    medium: { pr: 1.25, shadow: 1024, wide: [2048, 190], post: true,  msaa: 2, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
+    high:   { pr: 1.5,  shadow: 2048, wide: [3072, 220], post: true,  msaa: 4, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
   };
 
   var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, stats: { calls: 0, tris: 0 },
@@ -57,14 +57,20 @@
       sun.shadow.bias = -0.00035; sun.shadow.normalBias = 0.035;
     }
     R.scene.add(sun); R.scene.add(sun.target);
+    // the shadows of the whole town: a second light that gives no light. What it draws is on layer 1
+    if (R.q.wide) {
+      var wide = R.wide = new T.DirectionalLight(0xffffff, 0), wc = wide.shadow.camera;
+      wide.castShadow = true; wide.shadow.mapSize.set(R.q.wide[0], R.q.wide[0]); wide.shadow.bias = -0.0002; wide.shadow.normalBias = 0.12;
+      wide.shadow.autoUpdate = false; wc.near = 1; wc.far = 1700; wc.layers.set(1);
+      R.scene.add(wide); R.scene.add(wide.target);
+    }
     R.hemi = new T.HemisphereLight(0xbfd8ff, 0x8a7a62, 0.55);
     R.scene.add(R.hemi);
     R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };   // the sky's sheen on cloth and hair (chars.js)
-    R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);
-    patchFog();
-    if (R.q.shadow) patchShadowEdge();
-    buildSky();
-    R.pmrem = new T.PMREMGenerator(r);
+    R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);   // (its colour and density are only read by fx.js: every other material has sky.js's haze)
+    RP.Sky.patchFog();
+    patchSun();
+    RP.Sky.build();
     if (R.q.post) buildPost(); else lowToneMapping();
     R.resize();
     // phones send 'resize' before the page has its new size (the toolbar hiding, turning the phone): look again a
@@ -106,155 +112,73 @@
     if (te > 0) { T.ShaderChunk.tonemapping_pars_fragment = tp.slice(0, ti) + tm + tp.slice(te + 1); R.renderer.toneMapping = T.CustomToneMapping; }
   }
 
-  // ------------------------------------------------------------------ haze that takes the colour of the sky behind it
-  // three's fog is one flat colour, so far hills went one beige whatever stood behind them. The built-in fog chunks
-  // are replaced once, before any material compiles: the haze thins with height (hilltops stay clear above a hazy
-  // sea) and takes the sky's own gradient and sun glow in the direction looked along. Every material with fog gets it;
-  // the numbers live in one shared array (R.fogU) that R.setAtmos fills:
-  //   [0] zenith, [1] horizon, [2] sun colour x haze, [3] direction to the sun, [4] (unused, 1 / scale height, unused)
-  function patchFog() {
-    var SC = T.ShaderChunk;
-    R.fogU = { value: new Float32Array(15) };
-    SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
-    SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
-    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n\tuniform vec3 uSkyFog[5];\n\tuniform float fogDensity;\n#endif\n#define fogDepth vFogDepth\n';
-    SC.fog_fragment = [
-      '#ifdef USE_FOG',
-      '\tvec3 fDir = normalize( vFogDir );',
-      '\tfloat fDy = vFogDir.y * uSkyFog[4].y;',
-      '\tfloat fK = abs( fDy ) > 0.002 ? ( 1.0 - exp( - fDy ) ) / fDy : 1.0;',
-      '\tfloat fTau = fogDensity * length( vFogDir ) * min( 1.6, exp( ( uSkyFog[4].z - cameraPosition.y ) * uSkyFog[4].y ) ) * fK;',
-      '\tfloat fogFactor = 1.0 - exp( - fTau );',
-      '\tvec3 fCol = mix( uSkyFog[0], uSkyFog[1], pow( 1.0 - clamp( fDir.y, 0.0, 1.0 ), 4.0 ) );',
-      '\tfCol += uSkyFog[2] * ( pow( max( dot( fDir, uSkyFog[3] ), 0.0 ), 6.0 ) * 0.28 );',
-      '\t#if defined( TONE_MAPPING )',
-      '\t\tfCol = toneMapping( fCol );',
+  // ------------------------------------------------------------------ the sun
+  // Two shadow maps: a sharp one over a square 34 m each way round the player, drawn every frame, and a wide one over
+  // the whole neighbourhood (R.q.wide), drawn again only when the player has gone some way: without it the hillside
+  // town has no shadows and looks flat. sunShade() reads the sharp one and goes over to the wide one across its last
+  // fifth, so no line travels with you. The sun is the only light of its kind, so three's loop over them is replaced;
+  // a material may define SUN_SHADE (it has read sunShade() already) and SUN_PART, a share of the sun it works out itself (openings.js)
+  function patchSun() {
+    var SC = T.ShaderChunk, lf = SC.lights_fragment_begin, a = lf.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'), b = lf.indexOf('#endif', lf.indexOf('#pragma unroll_loop_end', a)) + 6;
+    SC.lights_fragment_begin = lf.slice(0, a) + [
+      '#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )',
+      '\tgetDirectionalLightInfo( directionalLights[ 0 ], directLight );',
+      '\t#ifdef SUN_SHADE',
+      '\t\tdirectLight.color *= SUN_SHADE;',
+      '\t#elif defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0',
+      '\t\tif ( receiveShadow ) directLight.color *= sunShade();',
       '\t#endif',
-      '\tfCol = linearToOutputTexel( vec4( fCol, 1.0 ) ).rgb;',
-      '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fCol, fogFactor );',
-      '#endif'
-    ].join('\n');
-    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) T.ShaderLib[k].uniforms.uSkyFog = R.fogU;
-    T.UniformsLib.fog.uSkyFog = R.fogU;
-  }
-
-  // The sun's shadow map covers a square 34 m each way round the player; each of three's shadow lookups fades its
-  // shadow out over the last fifth of it, so no hard line of shadow travels with you across a square
-  function patchShadowEdge() {
-    var c = T.ShaderChunk.shadowmap_pars_fragment, key = 'float getShadow(', ret = 'return mix( 1.0, shadow, shadowIntensity );', out = '', i = 0, j, n = 0;
-    while ((j = c.indexOf(key, i)) >= 0) {
-      var r = c.indexOf(ret, j); if (r < 0) break;
-      out += c.slice(i, r) + '{ vec2 sfe = abs( shadowCoord.xy - 0.5 ) * 2.0; shadow = mix( shadow, 1.0, smoothstep( 0.78, 1.0, max( sfe.x, sfe.y ) ) ); } ' + ret;
-      i = r + ret.length; n++;
-    }
-    if (n) T.ShaderChunk.shadowmap_pars_fragment = out + c.slice(i);
-  }
-
-  // ------------------------------------------------------------------ sky (one GLSL function shared with the sea)
-  // skyBase: the gradient and the glow round the sun (what the haze uses too); skyCol adds the sun's disc and the ground
-  // below the horizon (the sea reflects that). The dome draws skyBase, then clouds, then the disc.
-  R.SKY_GLSL = [
-    'uniform vec3 uSunDir; uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSunCol; uniform vec3 uGround; uniform float uHaze;',
-    'vec3 skyBase(vec3 d){',
-    '  float h = pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0);',
-    '  vec3 c = mix(uZenith, uHorizon, h);',
-    '  float sd = max(dot(d, uSunDir), 0.0);',
-    '  c += uSunCol * (pow(sd, 6.0) * 0.28 * uHaze + pow(sd, 64.0) * 0.6);',
-    '  return c;',
-    '}',
-    'vec3 skyDisc(vec3 d){ return uSunCol * smoothstep(0.9993, 0.99965, max(dot(d, uSunDir), 0.0)) * 14.0; }',
-    'vec3 skyCol(vec3 d){ return mix(skyBase(d) + skyDisc(d), uGround, smoothstep(-0.02, -0.3, d.y)); }'
-  ].join('\n');
-  // clouds: one layer of warped noise seen from below, lit on the side toward the sun and grey underneath, drifting;
-  // they sink into the haze toward the horizon
-  var CLOUD_GLSL = [
-    'uniform float uCloudT; uniform vec4 uCloud; uniform vec3 uCloudLit; uniform vec3 uCloudDark; uniform float uDisc;',
-    'float cH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
-    'float cN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(cH(i), cH(i+vec2(1.,0.)), f.x), mix(cH(i+vec2(0.,1.)), cH(i+vec2(1.,1.)), f.x), f.y); }',
-    'float cF(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < CLOUD_OCT; i++) { s += a * cN(p); p = p * 2.07 + vec2(13.7, 5.3); a *= 0.5; } return s; }',
-    'vec4 skyClouds(vec3 d){',
-    '  if (d.y <= 0.004 || uCloud.w <= 0.0) return vec4(0.0);',
-    '  vec2 uv = d.xz / (d.y + 0.11) * uCloud.z; vec2 w = vec2(uCloudT * 0.0035, uCloudT * 0.0012);',
-    '  float base = cF(uv * 0.6 + w);',
-    '  float det = cF(uv * 2.3 + w * 2.2 + base);',
-    '  float m = smoothstep(uCloud.x, uCloud.x + uCloud.y, base * 0.75 + det * 0.32);',
-    '  if (m <= 0.001) return vec4(0.0);',
-    '  vec2 sdir = normalize(uSunDir.xz + vec2(1e-4));',
-    '  float shade = clamp((base - cF((uv + sdir * 0.2) * 0.6 + w)) * 3.2 + 0.6, 0.0, 1.0);',
-    '  float sd = max(dot(d, uSunDir), 0.0);',
-    '  vec3 cc = mix(uCloudDark, uCloudLit, shade * (0.5 + 0.5 * m));',
-    '  cc += uSunCol * pow(sd, 12.0) * 0.8 * (1.0 - m * 0.5);',
-    '  float hz = pow(1.0 - clamp(d.y, 0.0, 1.0), 5.0);',
-    '  return vec4(cc, m * uCloud.w * (1.0 - hz * 0.9));',
-    '}'
-  ].join('\n');
-
-  function buildSky() {
-    R.skyU = { uSunDir: { value: R.sunDir.clone() }, uZenith: { value: new T.Color() }, uHorizon: { value: new T.Color() }, uSunCol: { value: new T.Color() }, uGround: { value: new T.Color() }, uHaze: { value: 1 } };
-    R.cloudU = { uCloudT: { value: 0 }, uCloud: { value: new T.Vector4(0.5, 0.3, 1, 1) }, uCloudLit: { value: new T.Color() }, uCloudDark: { value: new T.Color() }, uDisc: { value: 1 } };
-    var mat = new T.ShaderMaterial({
-      uniforms: Object.assign({}, R.skyU, R.cloudU), side: T.BackSide, depthWrite: false, fog: false, toneMapped: true, defines: { CLOUD_OCT: R.qname === 'low' ? 3 : 5 },
-      vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w*0.99999; }',
-      fragmentShader: R.SKY_GLSL + '\n' + CLOUD_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec4 cl = skyClouds(d);\n vec3 c = mix(skyBase(d), cl.rgb, cl.a) + skyDisc(d) * uDisc * (1.0 - cl.a);\n c = mix(c, uGround, smoothstep(-0.02, -0.3, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
-    });
-    R.sky = new T.Mesh(new T.SphereGeometry(1, 32, 16), mat);
-    R.sky.scale.setScalar(1000); R.sky.frustumCulled = false; R.sky.renderOrder = -10;
-    R.scene.add(R.sky);
+      '\t#ifdef SUN_PART',
+      '\t\tdirectLight.color *= SUN_PART;',
+      '\t#endif',
+      '\tRE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );',
+      '#endif'].join('\n') + lf.slice(b);
+    var one = function (i) { return 'getShadow( directionalShadowMap[ ' + i + ' ], directionalLightShadows[ ' + i + ' ].shadowMapSize, 1.0, directionalLightShadows[ ' + i + ' ].shadowBias, directionalLightShadows[ ' + i + ' ].shadowRadius, vDirectionalShadowCoord[ ' + i + ' ] )'; };
+    SC.shadowmap_pars_fragment += [
+      '',
+      '#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0',
+      'float sunShade() {',
+      '\tvec2 e = abs( vDirectionalShadowCoord[ 0 ].xy - 0.5 ) * 2.0; float k = smoothstep( 0.8, 1.0, max( e.x, e.y ) ), s = 1.0;',
+      '\tif ( k < 1.0 ) s = ' + one(0) + ';',
+      '\t#if NUM_DIR_LIGHT_SHADOWS > 1',
+      '\tif ( k > 0.0 ) { e = abs( vDirectionalShadowCoord[ 1 ].xy - 0.5 ) * 2.0; float f = smoothstep( 0.86, 1.0, max( e.x, e.y ) ), w = 1.0; if ( f < 1.0 ) w = ' + one(1) + '; s = mix( s, mix( w, 1.0, f ), k ); }',
+      '\t#else',
+      '\ts = mix( s, 1.0, k );',
+      '\t#endif',
+      '\treturn s;',
+      '}',
+      '#endif'].join('\n');
   }
 
   // ------------------------------------------------------------------ times of day
-  // Colours in sRGB. sun: direction toward it · sunI, hemiI: the sun's and the sky fill's strength · fogD: haze per
-  // metre at sea level · fogH: the height over which it thins · haze: the glow round the sun in the haze ·
-  // cloud: cov (lower: more sky covered), soft, scale (smaller: bigger clouds), k (opacity), lit and dark sides (HDR) ·
+  // Each has its photograph of the sky (RP.Sky.PIC, by the same name). sun: direction toward it (the light may stand a
+  // little higher than in the photograph, or everything would be in shadow) · sunCol (sRGB), sunI: its light · sky: the
+  // photograph's strength · fill: how much of the sky's average light plants get · bounce: light off the ground (linear) ·
+  // lit: how many rooms have a light on (0 to 1) · haze: how bright it is against the sky · fogD: haze per metre at sea level · fogH: the height over which it thins.
+  // Together they are set so that a grey card (18%) in the sun comes out near 165 of 255, a white wall (60%) near 235
+  // and a dark leaf (6%) near 85, as in a well exposed photograph.
   // look: the final pass's grade (Midnight Ops' moods in daylight): exp exposure, lift how much the dark part of the
   // picture is raised, sat saturation, cool added to the shadows, warm multiplied into the highlights, con contrast,
   // vig vignette, bloom (its strength) and glow (how bright a thing must be, in sunlit-white-walls, to bloom)
   R.ATMOS = {
-    afternoon: { sun: [0.55, 0.5, 0.62], sunCol: '#fff1dc', sunI: 3.0, zenith: '#2c66c2', horizon: '#c0d6ea', ground: '#6d7b86',
-      hemiSky: '#bcd0ec', hemiGround: '#a18a6c', hemiI: 0.78, fog: '#c3d3e2', fogD: 0.00046, fogH: 200, haze: 1,
-      cloud: { cov: 0.55, soft: 0.2, scale: 0.9, k: 0.96, lit: [1.5, 1.46, 1.38], dark: [0.5, 0.57, 0.7] },
-      look: { exp: 0.92, lift: 1.25, sat: 1.1, cool: [-0.01, 0.004, 0.02], warm: [1.05, 1.0, 0.94], con: 1.06, vig: 0.26, bloom: 0.1, glow: 1.25 } },
-    golden: { sun: [-0.62, 0.24, 0.56], sunCol: '#ffc58a', sunI: 3.1, zenith: '#3f6cb4', horizon: '#efc9a2', ground: '#6b6058',
-      hemiSky: '#aebfdc', hemiGround: '#a8805c', hemiI: 0.82, fog: '#e9cfb2', fogD: 0.0006, fogH: 180, haze: 1.5,
-      cloud: { cov: 0.55, soft: 0.24, scale: 0.75, k: 0.9, lit: [1.5, 1.14, 0.78], dark: [0.5, 0.46, 0.55] },
-      look: { exp: 1.0, lift: 1.3, sat: 1.12, cool: [-0.014, 0.004, 0.026], warm: [1.07, 1.0, 0.9], con: 1.08, vig: 0.3, bloom: 0.12, glow: 1.15 } },
-    // dusk: the sun just above the sea in the west, warm and low, the shade a clean blue rather than the lavender wash it
-    // used to be (the sky fill was 1.75 strong and lilac, so every wall and cliff came out the same flat pink)
-    dusk: { sun: [-0.74, 0.19, 0.44], sunCol: '#ffa868', sunI: 3.2, zenith: '#24407e', horizon: '#eea47a', ground: '#4c4450',
-      hemiSky: '#93abc9', hemiGround: '#7d735c', hemiI: 0.95, fog: '#b9a0a0', fogD: 0.00058, fogH: 180, haze: 2,
-      cloud: { cov: 0.47, soft: 0.3, scale: 0.6, k: 0.9, lit: [1.3, 0.68, 0.44], dark: [0.17, 0.17, 0.28] },
-      look: { exp: 1.32, lift: 1.4, sat: 1.08, cool: [-0.018, 0.002, 0.034], warm: [1.08, 1.0, 0.88], con: 1.1, vig: 0.34, bloom: 0.16, glow: 1.0 } }
+    afternoon: { sun: [0.55, 0.66, 0.62], sunCol: '#fff0dc', sunI: 1.35, sky: 0.9, fill: 1, bounce: [0.27, 0.24, 0.19], haze: 0.95, fogD: 0.00046, fogH: 200,
+      look: { exp: 0.92, lift: 1.25, sat: 1.06, cool: [-0.004, 0.002, 0.01], warm: [1.04, 1.0, 0.95], con: 1.06, vig: 0.26, bloom: 0.1, glow: 1.5 } },
+    golden: { sun: [-0.62, 0.23, 0.56], sunCol: '#ffcf9a', sunI: 1.35, lit: 0.2, sky: 1, fill: 1, bounce: [0.17, 0.13, 0.10], haze: 1, fogD: 0.0006, fogH: 180,
+      look: { exp: 1.0, lift: 1.3, sat: 1.06, cool: [-0.005, 0.003, 0.013], warm: [1.05, 1.0, 0.93], con: 1.07, vig: 0.3, bloom: 0.12, glow: 1.5 } },
+    // dusk: the sun almost in the sea in the west, warm and low, the shade a soft violet blue
+    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, lit: 1, sky: 0.8, fill: 1, bounce: [0.10, 0.085, 0.08], haze: 0.6, fogD: 0.00058, fogH: 180,
+      look: { exp: 1.3, lift: 1.35, sat: 1.05, cool: [-0.006, 0.002, 0.018], warm: [1.06, 1.0, 0.91], con: 1.08, vig: 0.34, bloom: 0.16, glow: 1.35 } }
   };
 
   R.setAtmos = function (name) {
-    var a = R.ATMOS[name] || R.ATMOS.afternoon; R.atmos = a; R.atmosName = name;
+    if (!R.ATMOS[name]) name = 'afternoon';
+    var a = R.atmos = R.ATMOS[name]; R.atmosName = name;
     R.sunDir.set(a.sun[0], a.sun[1], a.sun[2]).normalize();
-    var u = R.skyU;
-    u.uSunDir.value.copy(R.sunDir);
-    u.uZenith.value.copy(RP.col(a.zenith)); u.uHorizon.value.copy(RP.col(a.horizon));
-    u.uSunCol.value.copy(RP.col(a.sunCol)); u.uGround.value.copy(RP.col(a.ground)); u.uHaze.value = a.haze;
-    var cu = R.cloudU, cl = a.cloud;
-    cu.uCloud.value.set(cl.cov, cl.soft, cl.scale, cl.k); cu.uCloudLit.value.fromArray(cl.lit); cu.uCloudDark.value.fromArray(cl.dark);
     R.sun.color.copy(RP.col(a.sunCol)); R.sun.intensity = a.sunI;
-    R.hemi.color.copy(RP.col(a.hemiSky)); R.hemi.groundColor.copy(RP.col(a.hemiGround)); R.hemi.intensity = a.hemiI;
-    R.fog.color.copy(RP.col(a.fog)); R.fog.density = a.fogD;
-    R.rimU.value.copy(R.hemi.color).multiplyScalar(a.hemiI * 0.34);
-    var f = R.fogU.value, z = u.uZenith.value, hz = u.uHorizon.value, sc = u.uSunCol.value;
-    f[0] = z.r; f[1] = z.g; f[2] = z.b; f[3] = hz.r; f[4] = hz.g; f[5] = hz.b;
-    f[6] = sc.r * a.haze; f[7] = sc.g * a.haze; f[8] = sc.b * a.haze;
-    f[9] = R.sunDir.x; f[10] = R.sunDir.y; f[11] = R.sunDir.z;
-    f[12] = 0; f[13] = 1 / a.fogH; f[14] = 0;
+    RP.Sky.set(name, a);
     R.renderer.toneMappingExposure = a.look.exp * 0.8;   // (Low: with no shadows everything stands in full sun)
     if (R.post) R.post.look(a.look);
-    // the reflection map, from the sky alone (glass, sea, metal); the sun's disc is dimmed in it, or every window and
-    // car roof mirroring it turns into a white bloom
-    var envScene = new T.Scene(), em = R.sky.material.clone();
-    em.uniforms = Object.assign({}, R.skyU, R.cloudU, { uDisc: { value: 0.1 } });
-    var sky2 = new T.Mesh(R.sky.geometry, em); sky2.scale.setScalar(100); envScene.add(sky2);
-    if (R.envRT) R.envRT.dispose();
-    R.envRT = R.pmrem.fromScene(envScene, 0.02);
-    em.dispose();
-    R.scene.environment = R.envRT.texture;
+    if (RP.Open) RP.Open.U.uLit.value = a.lit || 0;
     if (RP.Sea) RP.Sea.atmos();
   };
 
@@ -270,8 +194,29 @@
     } else s.target.position.copy(p);
     s.position.copy(s.target.position).addScaledVector(D, 120);
     s.target.updateMatrixWorld();
-    R.sky.position.copy(R.camera.position);
+    if (R.wide) wideSun(p);
+    RP.Sky.dome.position.copy(R.camera.position);
   };
+
+  // The wide map stays where it is until the player is 45 m from its middle (or the time of day changes). Seen from a low
+  // sun level ground is foreshortened, so the map is less tall than wide, with room for the hills (they reach about 150 m)
+  var _wp = new T.Vector3(1e9, 0, 0), _wd = new T.Vector3(), _wm = new T.Vector3();
+  function wideSun(p) {
+    var D = R.sunDir, w = R.wide, dx = p.x - _wp.x, dz = p.z - _wp.z;
+    if (dx * dx + dz * dz < 2025 && _wd.equals(D)) return;
+    _wp.copy(p); _wd.copy(D);
+    var X = R.q.wide[1], Y = X * D.y + 85 * Math.sqrt(1 - D.y * D.y), c = w.shadow.camera, sx = 2 * X / R.q.wide[0], sy = 2 * Y / R.q.wide[0];
+    c.left = -X; c.right = X; c.top = Y; c.bottom = -Y; c.updateProjectionMatrix();
+    _wm.copy(p); _wm.y += 45;
+    _ax.set(-D.z, 0, D.x).normalize(); _ay.crossVectors(D, _ax).normalize();
+    var a = Math.round(_wm.dot(_ax) / sx) * sx, b = Math.round(_wm.dot(_ay) / sy) * sy;
+    w.target.position.copy(_ax).multiplyScalar(a).addScaledVector(_ay, b).addScaledVector(D, _wm.dot(D));
+    w.position.copy(w.target.position).addScaledVector(D, 800);
+    w.target.updateMatrixWorld();
+    if (RP.B.wideSun) RP.B.wideSun(_ax, _ay, a, b, X, Y);
+    if (RP.Flora.wideSun) RP.Flora.wideSun(_ax, _ay, a, b, X, Y);
+    w.shadow.needsUpdate = true; R.wideDraws = (R.wideDraws || 0) + 1;
+  }
 
   // ------------------------------------------------------------------ the HDR frame path (Medium, High)
   var VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
@@ -369,7 +314,7 @@
       var u = P.fin.uniforms;
       u.uExp.value = L.exp; u.uLift.value = L.lift; u.uSat.value = L.sat; u.uCool.value.fromArray(L.cool); u.uWarm.value.fromArray(L.warm);
       u.uCon.value = L.con; u.uVig.value = L.vig; u.uBloom.value = L.bloom;
-      P.pre.uniforms.uGlow.value = 3.2 * L.glow / L.exp;   // a sunlit white wall is about 3 before exposure
+      P.pre.uniforms.uGlow.value = 1.6 * L.glow / L.exp;   // a sunlit white wall is about 1 before exposure
     };
     P.size = function (w, h) {
       P.hdr.setSize(w, h);
@@ -390,7 +335,6 @@
     r.info.reset();
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
-    R.cloudU.uCloudT.value += dt;
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it

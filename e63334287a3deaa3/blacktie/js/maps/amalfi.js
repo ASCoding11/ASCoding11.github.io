@@ -181,9 +181,10 @@
 
   // ------------------------------------------------------------------ the build
   function build() {
+    RP.MapTex.build(); RP.Land.build();
     rnd = M.rng(1977);
     Math.random = rnd;   // the map is the same on every visit (restored at the end)
-    RP.MapTex.build();
+    for (var i = 0; i < 28; i++) rnd();   // (what making the textures used to draw from it: without these every house would move)
     W.reset(BOUNDS);
     W.water = 0;
     B.reset(); K.reset(BOUNDS);
@@ -222,10 +223,19 @@
     buildCove();
     buildBowlTown();
     buildNature();
+    K.raiseHouses();   // (every building stands, so each house knows which of its walls show)
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
     B.setLand({ hf: hf, cap: LAND.cap, outer: function (x, z) { return Math.max(outerH(x, z), isletH(x, z)); }, colour: landColour, ringX: 1792, ringN: 1408, ringCell: 64 });
-    B.finish();
+    // the cliffs' scanned rock (rocks.js): off the lemon terraces, the towns and the beaches
+    var reef = RP.map.reef = [];
+    RP.Rocks.clothe({ bounds: BOUNDS, seed: 4211, road: LAND.onRoad, built: K.occAt, walk: function (x, z) { return LAND.onRoad(x, z, 6) || K.occAt(x + 4, z) || K.occAt(x - 4, z) || K.occAt(x, z + 4) || K.occAt(x, z - 4); },
+      skip: function (x, z, h) { return (x > 540 && x < 850 && terr(x) > 0.25 && h > 7) || (x > -206 && x < -130 && z > 5 && z < 75) || (Math.abs(x) < 62 && z > 10) || (Math.abs(x - 1420) < 80 && z > 0) || (Math.abs(x - 880) < 19 && z > -56); },
+      wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
+      green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
+      onStone: function (x, z, s, top) { reef.push(x, z, s, top); } });
+    buildGreen();
+    B.finish(); RP.Flora.finish();
     RP.map.lamps = K.LAMPS.slice();
     W.buildNav(1);
     W.buildCover();
@@ -234,31 +244,30 @@
     Math.random = RP._random;
   }
 
-  // tint (1 = plain rock/scrub) and vegetation amount for the terrain textures and the far ring
+  // what the ground is made of (see landmat.js): a tint (1 = plain), plants, then dry-stone walls on steep faces, lawn
+  // and beach
   function landColour(x, z, h, slope, out, outer) {
-    var r = 1, g = 1, b = 1, veg = 0.85, built = 0;   // built: steep faces here are dry-stone walls (towns, terraces)
+    var r = 1, g = 1, b = 1, veg = 0.85, dry = 0, lawn = 0;
     if (outer) { out[0] = 0.98; out[1] = 1; out[2] = 1.02; out[3] = h < 1 ? 0 : 0.9; return; }
     var occ = K.occAt(x, z), te = x > 540 && x < 850 ? terr(x) : 0;
     // Villa Calcara's estate is marked occupied only to keep houses off it: inside its walls the garden is a watered
     // lawn (it read as grey trodden earth), and outside them the headland keeps its own scrub
-    var villa = x > -204 && x < -132 && z > 7 && z < 73, lawn = x > -196.5 && x < -137.5 && z > 5.5 && z < 66;
-    if (lawn) { r = 0.84; g = 1.05; b = 0.78; veg = 0.97; built = 1; }
-    else if (occ && !villa) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; built = 1; }
-    else if (te > 0.3 && h > 9) { r = 0.9; g = 0.98; b = 0.8; veg = 0.95; built = 1; }
+    var villa = x > -204 && x < -132 && z > 7 && z < 73;
+    if (x > -196.5 && x < -137.5 && z > 5.5 && z < 66) { lawn = 1; veg = 1; dry = 1; }
+    else if (occ && !villa) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; }
+    else if (te > 0.3 && h > 9) { veg = 0.7; dry = 1; }
     else {
       // inside the towns the ground between houses is trodden earth and garden, not macchia
       var axA = Math.abs(x - valleyX(z)), axP = Math.abs(x - 1420);
-      if ((x < 200 && axA < 105) || (axP < 150 && z < 0)) { veg = axA < 60 || axP < 110 ? 0.2 : 0.5; r = 1.06; g = 1.02; b = 0.96; built = 1; }
+      if ((x < 200 && axA < 105) || (axP < 150 && z < 0)) { veg = axA < 60 || axP < 110 ? 0.22 : 0.5; r = 1.04; g = 1.01; b = 0.97; }
     }
-    // beaches: grey-gold sand, darker where the sea wets it (the three town beaches are sand right up to their walls)
+    // beaches: grey shingle (the three town beaches run right up to their walls)
     var beach = (Math.abs(x) < 62 && z > 21) || (Math.abs(x - 880) < 17 && z > -45) || (Math.abs(x - 1420) < 78 && z > 3.2), top = beach ? 3.4 : 2.2;
-    if (h < top && slope < 0.3) {
-      var s = M.smooth((top - h) / (beach ? 0.5 : 1.0)) * (1 - M.smooth((slope - 0.12) / 0.18));
-      r = M.lerp(r, 1.36, s); g = M.lerp(g, 1.27, s); b = M.lerp(b, 1.1, s); veg *= 1 - s;
-    }
-    if (h < 0.3) { var wet = M.smooth((0.3 - h) / 0.5); r *= 1 - 0.3 * wet; g *= 1 - 0.27 * wet; b *= 1 - 0.22 * wet; veg = 0; }
+    var s = h < top && slope < 0.3 ? M.smooth((top - h) / (beach ? 0.5 : 1.0)) * (1 - M.smooth((slope - 0.12) / 0.18)) : 0;
+    r = M.lerp(r, 1, s); g = M.lerp(g, 1, s); b = M.lerp(b, 1, s); veg *= 1 - s;
+    if (h < 0.3) veg = 0;
     if (h < -1) { var dp = M.smooth((-1 - h) / 6); r *= 1 - 0.45 * dp; g *= 1 - 0.3 * dp; b *= 1 - 0.2 * dp; }
-    out[0] = r; out[1] = g; out[2] = b; out[3] = veg; out[4] = h > 0.6 ? built : 0;
+    out[0] = r; out[1] = g; out[2] = b; out[3] = veg; out[4] = h > 0.6 ? dry : 0; out[5] = lawn; out[6] = s;
   }
 
   // ---- Piazza Duomo: the fountain, cafés, shops round the square, the Porta della Marina
@@ -317,7 +326,7 @@
     for (i = 0; i < 5; i++) {
       if (i === 1) continue;   // (its plot is the mouth of the stair lane up to the lemon terraces, which used to run through it)
       var hz = -34 + i * 7.6;
-      K.house(-24, hz, 7.4, 10, Math.PI / 2, { floors: 4 + (i % 2), wall: west[i], shutter: SHUTTERS[i % 3], roof: i % 2 ? 'vault' : 'flat', shop: i * 2, base: y, sides: 'party', noBack: true, balc: 0, frames: true, awning: false, lamp: false });
+      K.house(-24, hz, 7.4, 10, Math.PI / 2, { floors: 4 + (i % 2), wall: west[i], shutter: SHUTTERS[i % 3], roof: i % 2 ? 'vault' : 'flat', shop: i * 2, base: y, balc: 0, frames: true, awning: false, lamp: false, gf: 4.28, deck: true });
       K.occMark(-24, hz, 10, 7.4, 0, 0.5);
     }
     // an arcade runs along the west row: cafés and shops in its shade, a terrace with a rail on top
@@ -325,25 +334,20 @@
     var north = ['#f2e9d5', '#e8c597', '#efd9a0'];
     for (i = 0; i < 2; i++) {
       var hx = i ? 10 : -14;
-      K.house(hx, -45, 9, 9, 0, { floors: 4, wall: north[i], shutter: SHUTTERS[i], roof: 'flat', shop: 10 + i * 3, base: y, noBack: true, frames: true });
+      K.house(hx, -45, 9, 9, 0, { floors: 4, wall: north[i], shutter: SHUTTERS[i], roof: 'flat', shop: 10 + i * 3, base: y, frames: true });
       K.occMark(hx, -45, 9, 9, 0, 0.5);
     }
     // the south row with the Porta della Marina: an arch through the houses to the waterfront
-    K.house(-15, 2.6, 22, 8, Math.PI, { floors: 4, wall: '#efe4cc', shutter: '#3e6b52', roof: 'flat', base: y, shop: 5, noBack: false, frames: true });
-    K.house(14, 2.6, 18, 8, Math.PI, { floors: 3, wall: '#ecc9a0', shutter: '#3a6a72', roof: 'vault', base: y, shop: 8, noBack: false });
+    K.house(-15, 2.6, 22, 8, Math.PI, { floors: 4, wall: '#efe4cc', shutter: '#3e6b52', roof: 'flat', base: y, shop: 5, frames: true, back: true });
+    K.house(14, 2.6, 18, 8, Math.PI, { floors: 3, wall: '#ecc9a0', shutter: '#3a6a72', roof: 'vault', base: y, shop: 8, mass: 'one', back: true });
     K.occMark(-15, 2.6, 22, 8, 0, 0.4); K.occMark(14, 2.6, 18, 8, 0, 0.4);
     // the gate: rooms over the passage, a vault under them, a shallow arch on each face; open passage at x -4..5
-    var gw = C('#efe4cc');
-    B.box('aged', 0.5, y + 4.2, 2.6, 9, 9, 8, 0, { col: gw, collide: 'plaster', kind: 'gate', uvs: 3, cls: 'shell', topMat: 'paving' });
-    B.box('aged', 0.5, y + 4.2, 2.6, 9, 9, 8, 0, { col: gw, uvs: 3, cls: 'far' });
-    B.geo('aged', B.geos.vault, 0.5, y + 2.6, 2.6, 0, 9, 3.2, 8, Cv('#e6dac0', 0.88), { uvs: 3, cls: 'shell', inside: true });
+    K.quiet(function () { K.rooms(0.5, 2.6, 9, 8, Math.PI, y + 4.2, y + 13.2, 'gate', { wall: '#efe4cc', shutter: '#3e6b52', frames: true }); });
+    K.vault('aged', 0.5, y + 2.6, 2.6, 0, 9, 1.6, 8, Cv('#e6dac0', 0.88), { inside: true });
     [[-1.42, Math.PI], [6.62, 0]].forEach(function (f) {
-      B.geo('aged', K.archGeo(9, 2.2, 1.6), 0.5, y + 2.6, f[0], f[1], 1, 1, 1, gw, { cls: 'shell', uvs: 3 });
+      B.geo('aged', K.archGeo(9, 1.62, 1.6), 0.5, y + 2.6, f[0], f[1], 1, 1, 1, Cv('#efe4cc', 0.87), { cls: 'shell', uvs: 3 });
       B.geo('stone', K.archRing(9, 1.6, 0.42), 0.5, y + 2.6, f[0] + (f[1] ? -0.04 : 0.04), f[1], 1, 1, 1, C('#d8cfbf'), { cls: 'detail', uvs: 1.5 });
-      B.box('stone', 0.5, y + 4.75, f[0] + (f[1] ? -0.06 : 0.06), 9.4, 0.3, 0.14, 0, { col: C('#d8cfbf'), cls: 'detail', ao: 0, uvs: 1.5 });
     });
-    var gf = K.faceFrame(0.5, 2.6, -1, 0, 0, 4, 0, 1); gf.fyaw = Math.PI;   // the piazza face (north)
-    [-2.6, 0, 2.6].forEach(function (u) { K.fq('window', gf, u - 0.5, u + 0.5, y + 6.1, y + 7.7, C('#ffffff'), 0.035, [0, 0, 1, 0, 1, 1, 0, 1]); K.fq('louvre', gf, u - 1.05, u - 0.52, y + 6.1, y + 7.7, C('#3e6b52'), 0.05, [0, 0, 1, 0, 1, 1, 0, 1]); K.fq('louvre', gf, u + 0.52, u + 1.05, y + 6.1, y + 7.7, C('#3e6b52'), 0.05, [0, 0, 1, 0, 1, 1, 0, 1]); });
     W.addZone({ x0: -4, z0: -1.4, x1: 5, z1: 6.6, y0: 0, y1: 9, indoor: true, name: 'Porta della Marina' });
     // the way down through the gate: a paved ramp of long shallow steps (the walking surface is one smooth ramp box)
     W.addBox({ x: 0.5, z: 3, y0: -1, y1: 5, hx: 4.5, hz: 6, mat: 'stone', ramp: [5, 2.6], kind: 'ramp', deck: true });
@@ -352,8 +356,7 @@
       var zs = -3 + 12 * (i + 0.5) / nS, ys = 5 - 2.4 * (i + 1) / nS;
       B.box(i % 4 === 0 ? 'basalt' : 'paving', 0.5, 1.9, zs, 9, ys - 1.9 + 0.075, 12 / nS + 0.01, 0, { col: C(i % 4 === 0 ? '#f2eee6' : '#d9d2c5'), ao: 0.1, uvs: i % 4 === 0 ? 2.4 : 3, cls: 'shell' });
     }
-    K.wallLamp(K.faceFrame(-4.0, 2.6, 1, 0, 0, 0, 1, 0), 0, y + 2.2); K.LAMPS.push(V3(0.5, y + 3.6, 2.6));
-    B.box('lamp', 0.5, y + 3.75, 2.6, 0.26, 0.4, 0.26, 0, { cls: 'flat', ao: 0 }); B.box('metal', 0.5, y + 4.15, 2.6, 0.03, 0.3, 0.03, 0, { col: C('#1f1c1a'), cls: 'detail', ao: 0 });
+    K.wallLamp(K.faceFrame(-4.0, 2.6, 1, 0, 0, 0, 1, 0), 0, y + 2.2); K.hangLamp(0.5, y + 4.2, 2.6);
   }
   function Cv(hex, k) { return col(hex).multiplyScalar(k); }
 
@@ -434,7 +437,7 @@
     }
     K.lamp(28, -8, yT); K.lamp(28, -32, yT);
     K.balustrade(27.2, -45.6, 27.2, -33, yT, { noCover: true }); K.balustrade(27.2, -7, 27.2, -6.2, yT, { noCover: true });
-    K.planter(31, -7.5, yT, 0, { pot: true }); K.planter(31, -32.5, yT, 0, { pot: true, hex: '#3f6b2c' });
+    K.planter(31, -7.5, yT, 0, { pot: true }); K.planter(31, -32.5, yT, 0, { pot: true, green: true });
   }
 
   // ---- the waterfront: beach with umbrellas, the harbour breakwater and quay, moored boats, palms
@@ -560,7 +563,7 @@
       B.box('stucco', q[0], top + 1.8, q[1], 0.9, 0.05, 0.9, 0, { col: trimC, ao: 0, cls: 'detail', bottom: true });
       B.geo('roof', K.hipGeo(0.9, 0.9, 0.28), q[0], top + 1.85, q[1], 0, 1, 1, 1, C('#ffffff'), { cls: 'detail' });
     });
-    [[-181.2, 35.2, '#3f6b2c'], [-181.2, 18.8, '#4a7a34'], [-176.2, 35.2, '#c43d77'], [-166, 35.2, '#3f6b2c'], [-159, 35.2, '#4a7a34']].forEach(function (q) { K.planter(q[0], top, q[1], 0, { pot: true, hex: q[2] }); });
+    [[-181.2, 35.2, 1], [-181.2, 18.8, 1], [-176.2, 35.2, 0], [-166, 35.2, 1], [-159, 35.2, 1]].forEach(function (q) { K.planter(q[0], top, q[1], 0, { pot: true, green: !!q[2] }); });
     var qc = C('#efe5d2');
     [[bx0, bz0, -1, -1], [bx1, bz0, 1, -1], [bx1, bz1, 1, 1], [bx0, bz1, -1, 1]].forEach(function (q) {
       var X = q[0], Z = q[1], sx = q[2], sz = q[3];
@@ -704,10 +707,13 @@
     for (i = 0; i < 4; i++) for (k = 0; k < 2; k++) {
       var px = -160 + i * 3.5, pz = 44 + k * 8;
       B.box('stucco', px, y, pz, 0.45, 2.9, 0.45, 0, { col: C('#efe9dc'), collide: 'plaster', kind: 'pillar', cls: 'shell', uvs: 3 });
-      K.leaf(px, y + 3.05, pz + 2, 3.5, 0.6, 5, '#4b6d33');
+      K.skip(2);
     }
     for (i = 0; i < 4; i++) B.box('bark', -160 + i * 3.5, y + 2.9, 48, 0.12, 0.12, 9, 0, { col: C('#7a6652'), ao: 0, cls: 'detail' });
     for (i = 0; i < 7; i++) B.box('bark', -154.75, y + 3.02, 44 + i * 1.33, 11.4, 0.07, 0.07, 0, { col: C('#7a6652'), ao: 0, cls: 'detail' });
+    K.keepDraws(0, function () {   // vine leaves over it
+      for (var a = 0; a < 12; a++) for (var b = 0; b < 9; b++) if (Math.random() < 0.8) RP.Flora.patch('vine', -159.9 + a * 0.98 + (Math.random() - 0.5) * 0.2, y + 3.1, 44.1 + b + (Math.random() - 0.5) * 0.2, 0, 1, 0.02, 1.02, 1.02, 0.85 + Math.random() * 0.5);
+    }, 0.37);
     // string lights over the terrace (bloom at dusk)
     for (i = 0; i < 4; i++) for (k = 0; k < 14; k++) {
       var sx2 = -186 + k * 2.8, sz2 = 40 + i * 6.5, sag = Math.sin(k / 13 * Math.PI) * 0.6;
@@ -774,8 +780,7 @@
       // on the lawn itself: the garden falls away north of the house to the lemon terrace's level (about 20 m), and
       // set at the house's level these floated three and a half metres up
       var hb = Math.min(W.terrainH(hx2 - 2, 11.6), W.terrainH(hx2 + 2, 11.6), W.terrainH(hx2, 12.4)) - 0.25;
-      K.hedge(hx2, hb, 12, 4.4, 1.25, 1.0, 0, C('#35522a'));
-      K.leaf(hx2, hb + 1.3, 12, 4.6, 0.8, 1.6, '#3f6131', 0); K.leaf(hx2, hb + 0.8, 12, 4.6, 1.2, 1.5, '#3f6131', 0);
+      K.hedge(hx2, hb, 12, 4.4, 1.25, 1.0, 0); K.skip(i ? 2 : 6);   // (6: the first of the old hedges also made its shape)
     }
     [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-141, 14.5]].forEach(function (t) { K.tree('lemon', t[0], t[1], y); });   // round the pool, not in it
     // lemon terraces below the villa (stealth route): dry-stone retaining walls and pergolas
@@ -968,10 +973,10 @@
     K.occMark(880, -53, 26, 24, 0, 0);
     B.box('paving', 880.5, y - 0.2, -53, 25, 0.25, 22, 0, { col: C('#cfc8ba'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'floor' });
     // houses at the back and along the east wall, built into the rock
-    K.house(872, -66, 8, 6, 0, { floors: 2, wall: '#f0e4c8', shutter: '#3a6a72', roof: 'vault', base: y + 0.05, noBack: true, laundry: 1, balc: 0 });
-    K.house(881, -67, 7, 6, 0, { floors: 3, wall: '#e8b897', shutter: '#3e6b52', roof: 'flat', base: y + 0.05, noBack: true, shop: 9 });
-    K.house(889.5, -66, 7, 6, 0, { floors: 2, wall: '#f4efe6', shutter: '#2f4f6e', roof: 'vault', base: y + 0.05, noBack: true });
-    K.house(895, -54, 6, 8, -Math.PI / 2, { floors: 2, wall: '#efd9a0', shutter: '#6b4b33', roof: 'flat', base: y + 0.05, noBack: true, laundry: 1 });
+    K.house(872, -66, 8, 6, 0, { floors: 2, wall: '#f0e4c8', shutter: '#3a6a72', roof: 'vault', base: y + 0.05, laundry: 1, balc: 0 });
+    K.house(881, -67, 7, 6, 0, { floors: 3, wall: '#e8b897', shutter: '#3e6b52', roof: 'flat', base: y + 0.05, shop: 9 });
+    K.house(889.5, -66, 7, 6, 0, { floors: 2, wall: '#f4efe6', shutter: '#2f4f6e', roof: 'vault', base: y + 0.05 });
+    K.house(895, -54, 6, 8, -Math.PI / 2, { floors: 2, wall: '#efd9a0', shutter: '#6b4b33', roof: 'flat', base: y + 0.05, laundry: 1 });
     // a boat shed with an open arch, nets, fish boxes, a hauled-out row of boats, a bench, a lamp
     B.box('rubble', 867.6, y, -58, 4, 3.4, 6, 0, { col: C('#c9bfad'), uvs: 2.4, cls: 'shell', collide: 'stone', kind: 'house', topMat: 'paving' });
     var bf = K.faceFrame(867.6, -58, 1, 0, 2, 0, 1, 0); K.fq('dark', bf, -1.6, 1.6, y, y + 2.2, C('#ffffff'), 0.03); var bp = K.fp(bf, 0, y + 2.2, 0.03); B.geo('dark', B.geos.halfDisc, bp.x, bp.y, bp.z, Math.PI / 2, 3.2, 1.6, 1, C('#ffffff'), { cls: 'flat' });
@@ -1058,8 +1063,8 @@
     for (i = 0; i < 7; i++) K.tree('palm', 1372 + i * 17, -6.8, yB);
     for (i = 0; i < 6; i++) K.lamp(1378 + i * 18, 1.6, yB);
     for (i = 0; i < 5; i++) { K.bench(1380 + i * 20, 1.2, yB, 0); if (i % 2) K.bin(1383 + i * 20, 1.4, yB); }
-    K.house(1444, -13.5, 20, 7, 0, { floors: 2, wall: '#f6f1e8', shutter: '#3a6a72', roof: 'flat', base: yB, shop: 6, noBack: true, balc: 0.8, sides: 'party', frames: true });
-    K.house(1463, -13.5, 14, 7, 0, { floors: 3, wall: '#eaa58c', shutter: '#3e6b52', roof: 'vault', base: yB, shop: 11, noBack: true, balc: 0.8, sides: 'party' });
+    K.house(1444, -13.5, 20, 7, 0, { floors: 2, wall: '#f6f1e8', shutter: '#3a6a72', roof: 'flat', base: yB, shop: 6, balc: 0.8, frames: true });
+    K.house(1463, -13.5, 14, 7, 0, { floors: 3, wall: '#eaa58c', shutter: '#3e6b52', roof: 'vault', base: yB, shop: 11, balc: 0.8 });
     K.occMark(1451, -13.5, 36, 9, 0, 0);
     for (i = 0; i < 6; i++) { K.cafeTable(1437 + i * 3.2, -7.4, yB, { chairs: 2 }); if (i % 2 === 0) K.umbrella(1438.5 + i * 3.2, -7.2, yB, 1, { r: 2.6 }); }
     K.scooter(1470.5, -8.4, 1.5, '#c7d9d2', yB); K.scooter(1472, -8.5, 1.6, '#e8d9a8', yB); K.car(1368.5, -3, 0.05, '#e8e2cf', 'van', yB);
@@ -1129,7 +1134,7 @@
       for (i = 0; i < Lp.length - 1; i++) {
         var a = Lp[i], b = Lp[i + 1], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, dir = Math.atan2(b[0] - a[0], b[1] - a[1]), nx = Math.cos(dir), nz = -Math.sin(dir);
         if (i % 2 === 0) K.lamp(a[0] + nx * 1.7, a[1] + nz * 1.7, null);
-        K.planter(mx - nx * 1.2, W.terrainH(mx - nx * 1.2, mz - nz * 1.2), mz - nz * 1.2, 0, { pot: true, hex: i % 2 ? '#c43d77' : '#3f6b2c' });
+        K.planter(mx - nx * 1.2, W.terrainH(mx - nx * 1.2, mz - nz * 1.2), mz - nz * 1.2, 0, { pot: true, green: i % 2 === 0 });
       }
     }
     D.forEach(function (p, q) { if (q % 2 === 0 && q < D.length - 1) { var n2 = D[q + 1], dir = Math.atan2(n2[0] - p[0], n2[1] - p[1]); K.lamp(p[0] + Math.cos(dir) * 3.1, p[1] - Math.sin(dir) * 3.1, null); } });
@@ -1152,6 +1157,46 @@
       if (open) K.tree(r < 0.035 ? 'pine' : r < 0.05 ? 'cypress' : r < 0.1 ? 'olive' : r < 0.13 ? 'agave' : 'scrub', x, z, h);
       else K.tree(r < 0.05 ? 'pine' : r < 0.1 ? 'cypress' : r < 0.2 ? 'olive' : r < 0.24 && h < 60 ? 'lemon' : 'scrub', x, z, h);
     }
+  }
+
+  // ---- the green over everything: macchia on the open slopes, dry grass and flowers on the ground, oleanders by the road
+  // From its own random stream, after the map is finished: it only fills ground nothing else has taken.
+  function buildGreen() {
+    var r = M.rng(4207), FL = RP.Flora, low = RP.R.qname === 'low', n = new T.Vector3(), o = [], x, z, h, step = low ? 3 : 2.15, k;
+    function tint(a) { var t = 1 + (r() - 0.5) * a, w = (r() - 0.5) * a; return [t * (1 + w), t, t * (1 - w)]; }
+    function tuft(x, z, h, s) {
+      var c = M.noise2(x * 0.09 + 31, z * 0.09) * 0.75 + r() * 0.35, kind = c < 0.42 ? 'grass' : c < 0.92 ? 'straw' : 'flowers', t = tint(0.3);
+      if (kind === 'flowers') { var f = Math.floor(M.noise2(x * 0.05, z * 0.05 + 9) * 3.99); t = [[1.05, 0.9, 0.35], [1, 1, 1], [0.85, 0.66, 1.05], [1.1, 0.75, 0.75]][f]; }
+      FL.plant(kind, x, h - 0.02, z, r() * 6.28, s * (0.75 + r() * 0.6), 0.8 + r() * 0.5, t);
+    }
+    for (z = BOUNDS.z0 + 3; z < BOUNDS.z1 - 3; z += step) for (x = BOUNDS.x0 + 3; x < BOUNDS.x1 - 3; x += step) {
+      var px = x + (r() - 0.5) * step, pz = z + (r() - 0.5) * step, a = r(), b = r();
+      h = W.terrainH(px, pz); if (h < 1.8) continue;
+      W.terrainN(px, pz, n); if (n.y < 0.33) continue;
+      landColour(px, pz, h, 1 - n.y, o); if (o[6] > 0.3) continue;   // (beach)
+      var te = px > 540 && px < 850 ? terr(px) : 0, grove = te > 0.3 && h > 9, drift = M.noise2(px * 0.031 + 5, pz * 0.031) * 0.7 + M.noise2(px * 0.11, pz * 0.11 + 8) * 0.3;
+      var bush = grove || o[5] ? 0 : o[3] * M.smooth((drift - 0.28) / 0.34) * (n.y > 0.78 ? 0.95 : n.y > 0.55 ? 0.8 : n.y > 0.42 ? 0.42 : 0.15);
+      if (a < bush) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 1.7)) continue; K.shrub(px, pz, h, r, 0.72 + drift * 0.55); }
+      else if (b < (grove ? 0.62 : o[5] ? 0 : 0.14 + 0.5 * o[3]) && n.y > 0.5) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 0.7)) continue; tuft(px, pz, h, 1); }
+    }
+    // the verges of every road: grass against the kerb, oleanders and broom a little further out on the open coast
+    LAND.roads.forEach(function (rd) {
+      (rd.segs || []).forEach(function (sg) {
+        if (sg.bridge || sg.tunnel) return;
+        var ax = sg.a[0], az = sg.a[1], L = Math.hypot(sg.b[0] - ax, sg.b[1] - az), ux = (sg.b[0] - ax) / L, uz = (sg.b[1] - az) / L, m = Math.round(L * (low ? 0.9 : 2.2)), i, side, off, t, q;
+        for (i = 0; i < m; i++) {
+          t = r() * L; side = r() < 0.5 ? -1 : 1; off = rd.w / 2 + 0.55 + r() * r() * 3.6; px = ax + ux * t - uz * off * side; pz = az + uz * t + ux * off * side;
+          h = W.terrainH(px, pz); if (h < 2) continue; q = K.occAt(px, pz); if ((q && q !== 2) || LAND.onRoad(px, pz, 0.45)) continue; W.terrainN(px, pz, n); if (n.y < 0.6) continue;
+          landColour(px, pz, h, 1 - n.y, o); if (o[5] || o[6] > 0.3 || r() > 0.35 + o[3]) continue;
+          tuft(px, pz, h, 0.85);
+        }
+        if (ax > 195 && Math.abs(ax - 1420) > 130) for (t = 2 + r() * 7; t < L; t += 5 + r() * 9) {
+          side = r() < 0.5 ? -1 : 1; off = rd.w / 2 + 2.4 + r() * 1.4; px = ax + ux * t - uz * off * side; pz = az + uz * t + ux * off * side; h = W.terrainH(px, pz);
+          if (h < 4 || K.occAt(px, pz) || LAND.onRoad(px, pz, 2)) continue; W.terrainN(px, pz, n); if (n.y < 0.72) continue;
+          k = M.noise2(px * 0.02, pz * 0.02 + 4); FL.plant(k < 0.62 ? 'oleander' : 'broom', px, h - 0.12, pz, r() * 6.28, 0.75 + r() * 0.45, 0.9 + r() * 0.25, k < 0.3 ? [0.98, 1.02, 1] : [1, 1, 1]);
+        }
+      });
+    });
   }
 
   RP.maps.register({

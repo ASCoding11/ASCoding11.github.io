@@ -398,21 +398,22 @@
     try {
       R.init(canvas);
     } catch (e) { $('loadText').textContent = 'This device could not start 3D graphics (WebGL).'; return; }
-    RP.buildTextures(); RP.buildMaterials();
+    RP.buildTextures();
     RP.In.init(canvas);
     RP.HUD.init();
     buildMenus();
     if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false;
     var bar = $('loadBar');
-    $('loadText').textContent = 'Loading people and animation';
-    RP.Chars.load(function (k) { bar.style.width = Math.round(k * 80) + '%'; }).then(function () {
+    $('loadText').textContent = 'Loading people and places';
+    var got = [0, 0], step = function (i) { return function (k) { got[i] = k; bar.style.width = Math.round((got[0] * 0.5 + got[1] * 0.5) * 80) + '%'; }; };
+    Promise.all([RP.Chars.load(step(0)), RP.Scans.load(step(1)), RP.Flora.load(), RP.Sky.load(), RP.Rocks.load()]).then(function () {
       $('loadText').textContent = 'Building the coast';
       bar.style.width = '85%';
       return new Promise(function (res) { setTimeout(res, 30); });
     }).then(function () {
       var t0 = performance.now();
       var map = RP.maps.list.amalfi.build();
-      RP.Sea.build(map.hf);
+      RP.Sea.build(map.hf, map.reef);
       RP.FX.init();
       RP.buildMs = performance.now() - t0;
       menuScene();

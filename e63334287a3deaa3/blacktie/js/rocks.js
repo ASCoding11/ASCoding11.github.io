@@ -1,0 +1,115 @@
+/*
+ * Rock (RP.Rocks): scanned cliffs and boulders (Poly Haven, CC0) set into the hillsides. The ground itself is a grid of
+ * heights two metres apart, so on its own every cliff is a smooth slope with a photograph of rock on it; these give it
+ * ledges, cracks and a skyline.
+ *
+ *   assets/rocks.bin   eight rocks at four levels of detail, made by tools/rocks (pack.mjs describes the file)
+ *   Rk.clothe(o)       covers the steep open slopes of a map with faces, puts boulders where cliffs meet the ground or the
+ *                      sea, and leaves plants on the ledges. Nothing it places reaches over a road, a building or ground
+ *                      people walk on. No collision: the slopes behind are already too steep to climb
+ *   Rk.stone(...)      one loose rock
+ *
+ * They are drawn by flora.js (F.set) in the land's own material (landmat.js), so stone and ground always match.
+ */
+(function () {
+  'use strict';
+  var T = THREE, M = RP.M, W = RP.W, Rk = RP.Rocks = {}, F = RP.Flora, VERSION = 1, SHAPE = {};
+  var FACES = [['faceA', 0.42], ['faceB', 0.62], ['faceC', 0.8], ['faceD', 1]];   // (with running shares)
+
+  Rk.load = function () {
+    return fetch('assets/rocks.bin?v=' + VERSION).then(function (r) { if (!r.ok) throw new Error('rocks'); return r.arrayBuffer(); }).then(function (buf) {
+      var len = new DataView(buf).getUint32(0, true), base = 4 + len;
+      JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, len))).forEach(function (k) {
+        SHAPE[k.name] = k; k.buf = buf; k.base = base;
+        F.MODEL[k.name] = function (lod) { return geometry(k, k.lods[lod]); };
+        F.KIND[k.name] = [k.kind, k.kind === 'face' ? 7.4 : 2.1, 0, 1, function () { return RP.mat.land; }];
+      });
+    });
+  };
+  function geometry(k, L) {
+    var g = new T.BufferGeometry(), p = new Int16Array(k.buf, k.base + L.p, L.n * 3), v = new Uint8Array(k.buf, k.base + L.v, L.n * 2), P = new Float32Array(L.n * 3), C = new Uint8Array(L.n * 4), i;
+    for (i = 0; i < P.length; i++) P[i] = p[i] * L.s;
+    for (i = 0; i < L.n; i++) { var t = (0.4 + 0.75 * M.smooth(v[i * 2] / 215)) * Math.pow(v[i * 2 + 1] / 128, 0.55); C[i * 4] = C[i * 4 + 1] = C[i * 4 + 2] = Math.round(Math.sqrt(M.clamp(t / 2, 0, 1)) * 255); C[i * 4 + 3] = 252; }
+    g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(k.buf, k.base + L.q, L.n * 3), 3, true)); g.setAttribute('aCol', new T.BufferAttribute(C, 4, true));
+    g.setIndex(new T.BufferAttribute(new Uint16Array(k.buf, k.base + L.x, L.i), 1));
+    return g;
+  }
+  var _x = new T.Vector3(), _y = new T.Vector3(), _z = new T.Vector3(), _q = new T.Quaternion(), _n = new T.Vector3();
+  // limestone goes from grey to buff along the coast, and no two blocks are quite the same
+  function tint(x, y, z, r) { var b = M.noise2(x * 0.017 + 9, z * 0.017 + y * 0.03), k = 0.86 + 0.26 * r(); return [k * (0.97 + 0.12 * b), k, k * (1.05 - 0.17 * b)]; }
+
+  // one loose rock about 2 s metres across; tall stretches it upward
+  Rk.stone = function (x, y, z, s, r, tall) {
+    var k = 'stone' + 'ABCD'[Math.floor(r() * 3.999)];
+    _q.setFromEuler(new T.Euler((r() - 0.5) * 0.9, r() * 6.283, (r() - 0.5) * 0.9));
+    _x.set(1, 0, 0).applyQuaternion(_q); _y.set(0, 1, 0).applyQuaternion(_q); _z.set(0, 0, 1).applyQuaternion(_q);
+    if (tall) { _x.y *= tall; _y.y *= tall; _z.y *= tall; }
+    F.set(k, x, y, z, _x, _y, _z, s, tint(x, y, z, r));
+  };
+
+  // o: bounds, seed, road(x, z, more) is this on a road or within `more` metres of one, built(x, z) is something built
+  // here, walk(x, z) do people get to this place, skip(x, z, h) leave this place alone, green(x, z, h, slope) how much grows here (0..1), wild(x, z) boulders
+  // allowed at this shore
+  Rk.clothe = function (o) {
+    var r = M.rng(o.seed || 4211), b = o.bounds, low = RP.R.qname === 'low', done = {}, faces = 0, stones = 0, i, j, x, z, h;
+    function near(x, z, s) {
+      var cx = Math.floor(x / 24), cz = Math.floor(z / 24);
+      for (var a = -1; a < 2; a++) for (var c = -1; c < 2; c++) { var l = done[(cx + a) * 4096 + cz + c]; if (l) for (var i = 0; i < l.length; i += 4) { var dx = l[i] - x, dz = l[i + 2] - z, dy = l[i + 1] - h, d = (s + l[i + 3]) * 2.75; if (dx * dx + dz * dz + dy * dy < d * d) return true; } }
+      return false;
+    }
+    // the outermost points of a face (its coarsest level, without the walls that run back into the hill)
+    function rim(name) { var k = SHAPE[name]; if (k.rim) return k.rim; var L = k.lods[3], p = new Int16Array(k.buf, k.base + L.p, L.n * 3), out = []; for (var i = 0; i < L.n; i++) if (p[i * 3 + 2] * L.s > -3) out.push(p[i * 3] * L.s, p[i * 3 + 1] * L.s, p[i * 3 + 2] * L.s); return (k.rim = out); }
+    function fits(name, cx, cy, cz, s) {
+      var p = rim(name), bad = 0, n = p.length / 3;
+      for (var i = 0; i < p.length; i += 3) {
+        var a = p[i] * s, c = p[i + 1] * s, d = p[i + 2] * s, wx = cx + _x.x * a + _y.x * c + _z.x * d, wy = cy + _x.y * a + _y.y * c + _z.y * d, wz = cz + _x.z * a + _y.z * c + _z.z * d, g = W.terrainH(wx, wz);
+        if (wy < g + 0.05) continue;   // inside the hill
+        if (o.built(wx, wz) || o.road(wx, wz, 1.4)) return false;
+        if (g > 0.6 && wy - g > (o.walk(wx, wz) ? 0.6 : 1.3)) { W.terrainN(wx, wz, _n); if (_n.y > 0.8 && ++bad > n * 0.035) return false; }   // over ground people can walk on, or standing up over a brow
+      }
+      return true;
+    }
+    function ledges(name, cx, cy, cz, s, grow) {
+      var k = SHAPE[name], L = k.lods[2], p = new Int16Array(k.buf, k.base + L.p, L.n * 3), q = new Int8Array(k.buf, k.base + L.q, L.n * 3), want = Math.round(grow * s * 3.4 + r());
+      for (var t = 0; t < 40 && want > 0; t++) {
+        var i = Math.floor(r() * L.n) * 3, ny = (_x.y * q[i] + _y.y * q[i + 1] + _z.y * q[i + 2]) / 127; if (ny < 0.55 || p[i + 2] * L.s < -2) continue;
+        var a = p[i] * L.s * s, c = p[i + 1] * L.s * s, d = p[i + 2] * L.s * s, wx = cx + _x.x * a + _y.x * c + _z.x * d, wy = cy + _x.y * a + _y.y * c + _z.y * d, wz = cz + _x.z * a + _y.z * c + _z.z * d;
+        if (wy < W.terrainH(wx, wz) + 0.2) continue; want--;
+        var u = r(), kd = u < 0.34 ? 'rosemary' : u < 0.52 ? 'lentisk' : u < 0.55 ? 'broom' : u < 0.82 ? 'straw' : 'grass', sz = /straw|grass/.test(kd) ? 0.8 + r() * 0.7 : 0.4 + r() * 0.5, g = 0.85 + r() * 0.3;
+        F.plant(kd, wx, wy - 0.12, wz, r() * 6.28, sz, 0.8 + r() * 0.4, [g, g, g]);
+      }
+    }
+    var step = low ? 9 : 5.2;
+    for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) {
+      var px = x + (r() - 0.5) * step, pz = z + (r() - 0.5) * step, u = r(), s = 0.95 + r() * r() * 1.5, v = r(), w = r(), up = r(); h = W.terrainH(px, pz);
+      if (h < 0.5 || W.terrainN(px, pz, _n).y > 0.74 || o.skip(px, pz, h)) continue;
+      if (near(px, pz, s)) continue;
+      for (var tries = 0; tries < 3; tries++, s *= 0.72) {
+        // the slope over the whole piece, not only under its middle
+        var L = s * 3.2, gx = (W.terrainH(px + L, pz) - W.terrainH(px - L, pz)) / (2 * L), gz = (W.terrainH(px, pz + L) - W.terrainH(px, pz - L)) / (2 * L); _z.set(-gx, 1, -gz).normalize(); if (_z.y > 0.8 || s < 0.45) break;
+        _x.set(_z.z, 0, -_z.x).normalize(); _y.crossVectors(_z, _x);
+        // how far the ground is from that plane, on average and at worst
+        var sum = 0, sq = 0, m = 0; for (i = -2; i < 3; i++) for (j = -2; j < 3; j++) { var ex = px + (_x.x * i + _y.x * j) * s * 2, ey = h + (_x.y * i + _y.y * j) * s * 2, ez = pz + (_x.z * i + _y.z * j) * s * 2, e = (W.terrainH(ex, ez) - ey) * _z.y; sum += e; sq += e * e; m++; }
+        sum /= m; var dev = Math.sqrt(Math.max(0, sq / m - sum * sum)); if (dev > s * 1.5) continue;
+        for (i = 0; FACES[i][1] < v; i++); var name = FACES[i][0];
+        // beds of limestone dip the same way for a long stretch of coast; the blocky face can stand on its head
+        var turn = (M.noise2(px * 0.006, pz * 0.006 + 40) - 0.5) * 0.9 + (w - 0.5) * 0.24 + (name === 'faceA' && up < 0.5 ? Math.PI : 0), ct = Math.cos(turn), st = Math.sin(turn);
+        var tx = _x.clone(); _x.multiplyScalar(ct).addScaledVector(_y, st); _y.multiplyScalar(ct).addScaledVector(tx, -st);
+        var off = sum - (0.05 + 0.32 * u) * s, ok = false; for (var q = 0; q < 3 && !ok; q++, off -= 0.55 * s) { var cx = px + _z.x * off, cy = h + _z.y * off, cz = pz + _z.z * off; ok = fits(name, cx, cy, cz, s); if (ok) { F.set(name, cx, cy, cz, _x, _y, _z, s, tint(cx, cy, cz, r)); ledges(name, cx, cy, cz, s, o.green(px, pz, h)); } }
+        if (ok) { var key = Math.floor(px / 24) * 4096 + Math.floor(pz / 24); (done[key] || (done[key] = [])).push(px, h, pz, s); faces++; break; }
+      }
+    }
+    // boulders: in the shallows and along the shore below cliffs, and fallen where a slope meets level ground
+    step = low ? 5 : 3.1;
+    for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) {
+      px = x + (r() - 0.5) * step; pz = z + (r() - 0.5) * step; u = r(); v = r(); h = W.terrainH(px, pz); if (h < -2.6 || h > 60) continue;
+      W.terrainN(px, pz, _n); var shore = h < 1.6, sl = Math.max(W.terrainH(px + 5, pz), W.terrainH(px - 5, pz), W.terrainH(px, pz + 5), W.terrainH(px, pz - 5)) - h;
+      if (sl < (shore ? 3 : 4.5) || (!shore && _n.y < 0.66)) continue;
+      if (u > (shore ? 0.5 : 0.24) || (shore && !o.wild(px, pz)) || o.built(px, pz) || o.skip(px, pz, h)) continue;
+      s = shore ? 0.4 + v * v * 2.1 : 0.16 + v * v * 0.5; if (o.road(px, pz, 0.6 + s)) continue;
+      Rk.stone(px, h + s * (shore ? 0.05 : 0.12), pz, s, r); stones++;
+      if (o.onStone && shore && h > -1.6) o.onStone(px, pz, s, h + s * 0.55);
+    }
+    Rk.placed = { faces: faces, stones: stones };
+  };
+})();
