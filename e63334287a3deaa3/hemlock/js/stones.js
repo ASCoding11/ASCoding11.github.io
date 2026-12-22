@@ -6,7 +6,7 @@
  * made to fit those: a boulder is flat on top just where someone standing on it stands, the paving of the ring in the
  * middle is level with its top, and nothing sticks out further than it stops you by more than a hand.
  *
- *   Stones.rock(seed)              a boulder, 1 across from its middle, standing on y = -0.2, flat at y = TOP
+ *   Stones.rock(seed, lite)        a boulder, 1 across from its middle, standing on y = -0.2, flat at y = TOP
  *   Stones.block(w, h, d, o)       a cut block with worn edges and corners
  *   Stones.menhir(w, h, d)         the tall stone in the middle: tapered, its top broken off at a slant
  *   Stones.column(h, seed)         a broken column: fluted drums, one on another, on a square foot
@@ -39,7 +39,8 @@
   }
 
   // A boulder: a ball cut by a dozen flat faces whose edges have worn round. One face is its top.
-  S.rock = function (seed) {
+  // (lite: the same boulder with under half the corners, for Fast)
+  S.rock = function (seed, lite) {
     const r = HK.rng(7000 + seed * 91), P = [], side = 8 + (seed % 2);
     P.push([(r() - 0.5) * 0.1, 1, (r() - 0.5) * 0.1, S.TOP]);
     for (let i = 0; i < side; i++) { const a = (i + (r() - 0.5) * 0.7) / side * TAU, e = -0.1 + r() * 0.5; P.push([Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e), 0.8 + r() * 0.18]); }
@@ -47,7 +48,7 @@
     P.push([0, -1, 0, 0.7]);
     for (const q of P) { const l = Math.hypot(q[0], q[1], q[2]); q[0] /= l; q[1] /= l; q[2] /= l; }
     const K = 34;
-    return shape(new THREE.IcosahedronGeometry(1, 5), (x, y, z, o) => {
+    return shape(new THREE.IcosahedronGeometry(1, lite ? 3 : 5), (x, y, z, o) => {
       const l = Math.hypot(x, y, z); x /= l; y /= l; z /= l;
       let s = Math.pow(1 / 1.03, K);
       for (const q of P) { const d = (x * q[0] + y * q[1] + z * q[2]) / q[3]; if (d > 0.2) s += Math.pow(d, K); }
