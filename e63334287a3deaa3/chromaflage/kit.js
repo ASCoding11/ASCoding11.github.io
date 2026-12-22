@@ -27,10 +27,9 @@
  * own node as kt, the same string, only when something is worn.
  *
  * What it costs: every hat and every tool is ONE mesh (its pieces merged, with vertex colours; one geometry per item
- * shared by every body wearing it, one material for all). A seeker who wears anything gets the blaster drawn as one
- * merged mesh too (the chosen tool, or the plain blaster's look) in place of its three pieces, and a hat takes the
- * place of the Turkey Week pilgrim hat, so a dressed seeker is never more draw calls than a plain one (a hat and a tool:
- * 3 instead of 4, or 5 in Turkey Week). The effects are a handful of short-lived pieces, like the page's own confetti.
+ * shared by every body wearing it, one material for all). A tool takes the place of the blaster's two pieces and a hat
+ * the place of the Turkey Week pilgrim hat, so a dressed seeker is never more draw calls than a plain one plus its hat.
+ * The effects are a handful of short-lived pieces, like the page's own confetti.
  */
 window.ChromaKit=function(X){
 'use strict';
@@ -295,10 +294,6 @@ function star5(b,col,p,R,tilt){for(let i=0;i<5;i++){const a=i/5*TAU;b.add(new TH
 // ---------- tools, drawn held upright in the hand (the hand at the origin, +y up, +z forward); toolGeo turns them to
 // the way the hand holds the blaster: the Doll aims with its arm out and the blaster standing up on its fist, the
 // Block holds it level at its side ----------
-const blasterBuild=kind=>()=>{const b=new Bake();   // the plain blaster's look, as one mesh
-  if(kind===0){b.add(Box(),'#ffc83d',[0,0,.09],[.09,.11,.28]);b.add(Cyl(1,1,10),'#1f1b33',[0,0,.28],[.032,.15,.032],[Math.PI/2,0,0]);b.add(Sph(10,8),'#ff6a9e',[0,.085,.04],[.065,.065,.065])}
-  else{b.add(Box(),'#ffc83d',[0,0,0],[.1,.12,.32]);b.add(Cyl(1,1,10),'#1f1b33',[0,0,.22],[.035,.16,.035],[Math.PI/2,0,0])}
-  return b.done()};
 const TOOL_BUILD=[
   // 1 Magnifying Glass: a wooden handle held upright, a brass ring and a pale lens facing forward
   ()=>{const b=new Bake();
@@ -382,7 +377,7 @@ const geoCache={};
 function geoOf(key,build){return geoCache[key]||(geoCache[key]=build())}
 const hatGeo=n=>geoOf('h'+n,HAT_BUILD[n-1]);
 const toolNat=n=>geoOf('n'+n,()=>TOOL_BUILD[n-1]().scale(1.2,1.2,1.2));   // a fifth bigger than drawn, to read at a distance
-const toolGeo=(n,kind)=>!n?geoOf('b'+kind,blasterBuild(kind)):kind?toolNat(n):geoOf('t'+n,()=>toolNat(n).clone().rotateX(Math.PI/2));
+const toolGeo=(n,kind)=>kind?toolNat(n):geoOf('t'+n,()=>toolNat(n).clone().rotateX(Math.PI/2));
 // where the head is in the gear's own space, per body shape: [x,y,z], scale [x,y,z] (head units to metres)
 const HEAD=[{p:[0,.97,0],s:[.205,.205,.205]},{p:[0,.9,.005],s:[.3,.22,.24]}];   // the Block's just wide enough to cover its top corners
 
@@ -405,7 +400,7 @@ function dress(av){
     const m=new THREE.Mesh(hatGeo(k[0]),KMAT);m.position.set(...H.p);m.scale.set(...H.s);m.castShadow=true;m.userData.kit=1;av.gear.add(m);ck.hat=m;
     for(const o of av.gear.children)if(o!==m&&X.tkHats.has(o)&&o.visible){o.visible=false;ck.hid.push(o)}   // the hat replaces the pilgrim hat
   }
-  if(av.gun){
+  if(av.gun&&k[1]){   // no tool chosen: the page's own blaster stays
     for(const o of av.gun.children)if(o.visible){o.visible=false;ck.hid.push(o)}
     const m=new THREE.Mesh(toolGeo(k[1],av.kind?1:0),KMAT);m.castShadow=true;m.userData.kit=1;av.gun.add(m);ck.tool=m;
   }
