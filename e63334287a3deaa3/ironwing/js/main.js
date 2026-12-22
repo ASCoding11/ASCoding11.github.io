@@ -45,11 +45,12 @@
     progress(1, '');
     state = 'menu';
     if (UI.needsGate()) UI.show('gate'); else UI.title();
+    IW.booted = true; IW.lockerSync();
     requestAnimationFrame(frame);
   }
 
   // ---------------------------------------------------------------- app control
-  const app = IW.app = {};
+  const app = IW.app = { orbit: backdropCam };
   app.start = async function (id, cp, fromSave, o) {
     const def = IW.missions.byId[id]; if (!def) return;
     if (!IW.unlocked(id)) { UI.campaign(); return; }
@@ -92,7 +93,8 @@
     UI.show('pause');
   };
   app.resume = function () { if (state !== 'paused') return; UI.hideAll(); state = 'play'; document.body.classList.add('playing'); acc = 0; if (!IW.touch) IW.input.requestLock(); };
-  app.quit = function () { state = 'menu'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); backdrop(); UI.campaign(); };
+  app.toMenu = function () { state = 'menu'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); backdrop(); };
+  app.quit = function () { app.toMenu(); UI.campaign(); };
   IW.on('escape', () => {
     if (state === 'film') { IW.cine.key(); return; }
     if (state === 'play') app.pause();
@@ -127,6 +129,7 @@
     IW.camera.frame(dt);
     IW.combat.frame();
     IW.fx.frame(dt);
+    if (IW.locker) IW.locker.frame(dt);
     W.frame(dt, P.render);
     IW.hud.frame(dt);
     IW.touchUI.frame();
@@ -139,6 +142,7 @@
     P.frame(alpha, dt); U.frame(alpha, dt);
     IW.cine.update(dt);
     if (state !== 'film' || !IW.cine.world()) return;      // the film ended in that call (play has begun: the next frame is the game's), or the chart covers the picture
+    if (IW.locker) IW.locker.frame(dt);
     IW.combat.frame(); IW.fx.frame(dt); W.frame(dt, W.camera.position); W.draw(dt);
   }
   function frame(now) {
@@ -161,7 +165,7 @@
     } else if (state === 'menu' || state === 'results' || state === 'paused') {
       if (state !== 'paused') { IW.time += dt; U.step(Math.min(dt, 0.05)); IW.combat.step(Math.min(dt, 0.05)); }
       U.frame(1, dt);
-      if (state === 'menu') backdropCam(dt);
+      if (state === 'menu' && !(IW.locker && IW.locker.stage(dt))) backdropCam(dt);
       IW.combat.frame(); IW.fx.frame(state === 'paused' ? 0 : dt); W.frame(state === 'paused' ? 0 : dt, W.camera.position);
       W.draw(dt);
     }
