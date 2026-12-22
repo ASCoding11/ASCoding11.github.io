@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.142', title: 'Asteroid Run goes solid: eight new runners, tiles you can almost touch and a sky full of rocks', kind: 'feature',
+     cover: 'New runners and tunnels', tags: ['Asteroid Run'], items: [
+      'All eight runners are full 3D models with swinging arms and legs, and each one carries the last spark on its back',
+      'Every zone has its own kind of tile: metal panels, frost, rubble, glowing circuits and more',
+      'Cracked tiles break into pieces that drop one by one, ice has cracks deep inside, and goo bubbles',
+      'Look through the holes: stars, clouds, planets and drifting rocks',
+      'Miss a jump and the camera looks down as your runner tumbles away',
+      'The levels, speeds and jumps are exactly the same, so your best times still count']},
     {date: '2026-12-22', version: '2.141', title: 'Bed Battles: faster fights, real loot drops', kind: 'feature',
      cover: 'Faster, snappier fights', tags: ['Bed Battles'], items: [
       'Copper and silver ingots and moonstones now pop out of the forges and land on the pad, ready to grab.',
