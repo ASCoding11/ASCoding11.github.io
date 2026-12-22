@@ -81,7 +81,7 @@
   /* ------------------------------------------------------------------ the maps: two of the campaign's, nobody in them. mid: where the sides meet;
      zone: where each side comes in, [x0, x1, z0, z1]: the first side's end, the second's, then the closer pair for a small match.
      A page builds one map as it opens (?map=<id>, the hamlet if none), so changing it opens the page again (changeMap). */
-  MO.sky.MOODS.day = Object.assign({}, MO.sky.MOODS.dawn, { sun: [0.62, 0.62, -0.48], light: [1.0, 0.93, 0.82], lightI: 2.1, hemiSky: [0.42, 0.5, 0.62], hemiGnd: [0.14, 0.13, 0.11], hemiI: 1.15, fog: [0.26, 0.3, 0.35], fogD: 0.0055,
+  MO.sky.MOODS.day = Object.assign({}, MO.sky.MOODS.dawn, { sun: [0.62, 0.62, -0.48], light: [1.0, 0.93, 0.82], lightI: 2.1, hemiSky: [0.42, 0.5, 0.62], hemiGnd: [0.36, 0.36, 0.27], hemiI: 1.7, fog: [0.26, 0.3, 0.35], fogD: 0.0055,
     zen: [0.13, 0.23, 0.42], hor: [0.4, 0.46, 0.52], cloudA: [0.2, 0.22, 0.26], cloudB: [0.8, 0.79, 0.77], rim: [1.0, 0.92, 0.8], halo: [1.0, 0.92, 0.78], band: [0, 0, 0], below: [0.05, 0.055, 0.06], cover: 0.14, rain: 0, rainVol: 0.12, wet: 0.08 });      // a dry morning with high cloud
   const MAPS = {
     hamlet: { base: 'nightdrop', name: 'The hamlet, night', mid: [18, -9.5], zone: [[-46, 46, 52, 72], [-46, 46, -72, -52], [-30, 46, 22, 36], [-30, 46, -56, -42]] },
