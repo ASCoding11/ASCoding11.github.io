@@ -66,7 +66,7 @@
     'Get close to somebody and hold': 'Acércate a alguien y mantén', 'Get close to somebody and hold the button.': 'Acércate a alguien y mantén el botón.',
     'That is all you get. Take a visitor by mistake and the whole room runs.': 'No tienes más. Si te llevas a un visitante por error, toda la sala sale corriendo.',
     'Start the job': 'Empezar el golpe', 'Start the shift': 'Empezar el turno', 'A different list': 'Otra lista', 'Just look around': 'Solo mirar', 'Change who you are': 'Cambiar de personaje', 'Change your outfit': 'Cambiar de uniforme', 'Sound on': 'Con sonido', 'Sound off': 'Sin sonido',
-    'walk': 'caminar', 'run': 'correr', 'look': 'mirar', 'map': 'mapa',
+    'walk': 'caminar', 'run': 'correr', 'look': 'mirar', 'map and pause': 'mapa y pausa',
     'Sketch it': 'Dibújalo', 'Paint it': 'Píntalo', 'Swap it': 'Cámbialo', 'Get it out': 'Sácalo', 'Out': 'Afuera', 'Stolen': 'Robado', 'It’s a fake!': '¡Es una copia!',
     'Paint your copy': 'Pinta tu copia', 'Paint your copies': 'Pinta tus copias', 'Swap it for your fake': 'Cámbialo por tu copia', 'Somebody is looking at it': 'Alguien lo está mirando', 'Leave with {n} of 3': 'Irte con {n} de 3', 'Pick the lock': 'Forzar la cerradura', 'Arrest this visitor': 'Arrestar a este visitante',
     'A guard is watching you': 'Un guardia te está mirando', 'Run!': '¡Corre!', 'They are looking for you': 'Te están buscando', 'Hidden in the crowd': 'Escondido entre la gente',
@@ -403,8 +403,9 @@
     }
     function openList() { open(); words(); fill(false); $('go').focus({ preventScroll: true }); }
     sides.forEach(function (b, i) { b.addEventListener('click', function () { WP.sound.play('tap'); side = i ? 'guard' : 'thief'; if (job.state === 'list') words(); }); });
+    function best(key) { var v = parseFloat(stored(key)); return v > 0 && isFinite(v) ? v : 0; }        // a damaged time counts as none
     function openEnd() {
-      var thief = side === 'thief', n = count(4), seen = job.fakes.filter(function (f) { return f.noticed; }).length, ok = job.state === 'away' || job.state === 'won', key = thief ? 'wetpaint:best' : 'wetpaint:best-guard', all = ok && (thief ? n === 3 : true), was = parseFloat(stored(key)) || 0, rec = all && (!was || job.time < was), on = got(), t, s; calm(); job.pose = null;
+      var thief = side === 'thief', n = count(4), seen = job.fakes.filter(function (f) { return f.noticed; }).length, ok = job.state === 'away' || job.state === 'won', key = thief ? 'wetpaint:best' : 'wetpaint:best-guard', all = ok && (thief ? n === 3 : true), was = best(key), rec = all && (!was || job.time < was), on = got(), t, s; calm(); job.pose = null;
       if (rec) stored(key, job.time.toFixed(1)); open(); card.className = (ok ? 'end ' : 'end bad ') + side;
       if (thief) { t = !ok ? 'Caught!' : all && !seen && !wary ? 'Away clean' : 'You got away'; s = !ok ? 'That was their last arrest. You had {n} of the three.' : job.fired ? 'The guards spent their last arrest on the wrong person. You leave with {n} of the three.' : all ? (seen || wary ? 'All three. They know by now, but you are gone.' : 'All three, and nobody noticed a thing.') : 'You left with {n} of the three.'; n = ok ? n : on; }
       else { t = ok ? 'Case closed' : n === 3 ? 'They got away' : 'Out of arrests'; s = ok ? (n ? 'Both thieves. {n} of the three pictures got out first.' : 'Both thieves, and all three pictures are here.') : n === 3 ? 'All three pictures are gone.' : 'There was still a thief in the building.'; }

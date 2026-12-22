@@ -5,12 +5,13 @@
  *   WP.sound.play('swap')      brush (one stroke), pencil, pick (at a lock), swap, got (a thief by the collar), oops (the wrong person, and everybody runs),
  *                              look (a guard wonders), seen, found (a fake is noticed), lost, caught, away, tap
  *   WP.sound.chase(true)       the running tune, until chase(false)
+ *   WP.sound.pause(true)       hold the tune while the map has the game stopped, until pause(false)
  *   WP.sound.mute([on])        off or on; remembered in localStorage 'wetpaint:mute'. Returns the setting.
  * Nothing sounds before the player's first press (browsers do not allow it) or while the tab is hidden.
  */
 (function () {
   'use strict';
-  var WP = window.WP = window.WP || {}, KEY = 'wetpaint:mute', AC = window.AudioContext || window.webkitAudioContext, ctx = null, out = null, noise = null, off = false, chasing = false, beat = 0, nextBeat = 0;
+  var WP = window.WP = window.WP || {}, KEY = 'wetpaint:mute', AC = window.AudioContext || window.webkitAudioContext, ctx = null, out = null, noise = null, off = false, chasing = false, paused = false, beat = 0, nextBeat = 0;
   try { off = localStorage.getItem(KEY) === '1'; } catch (e) {}
 
   function wake() {
@@ -57,12 +58,13 @@
   };
   var BASS = [110, 0, 131, 110, 147, 0, 131, 123, 110, 0, 131, 110, 165, 147, 131, 123];       // the running tune: tiptoe bass with a tick on the off beat
   setInterval(function () {
-    if (!chasing || off || !ctx || ctx.state !== 'running') return; var step = 0.165; if (nextBeat < ctx.currentTime) nextBeat = ctx.currentTime + 0.05;
+    if (!chasing || paused || off || !ctx || ctx.state !== 'running') return; var step = 0.165; if (nextBeat < ctx.currentTime) nextBeat = ctx.currentTime + 0.05;
     while (nextBeat < ctx.currentTime + 0.25) { var f = BASS[beat % BASS.length], at = nextBeat - ctx.currentTime; if (f) pluck(f, at, 0.3); if (beat % 2) hush(at, 0.04, 0.08, 6000); beat++; nextBeat += step; }
   }, 90);
   WP.sound = {
     play: function (n) { if (!off && ctx && ctx.state === 'running' && SOUNDS[n]) SOUNDS[n](); },
     chase: function (on) { if (on && !chasing) beat = 0; chasing = on; },
+    pause: function (on) { paused = !!on; },
     mute: function (on) { if (on !== undefined) { off = !!on; try { if (off) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) {} if (out) out.gain.value = off ? 0 : 0.55; } return off; }
   };
 })();
