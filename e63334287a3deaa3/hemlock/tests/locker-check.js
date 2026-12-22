@@ -68,7 +68,8 @@ PART.looks = async () => {
     const none = { outfit: 0, pack: 0, bow: 0, victory: 0 };
     const rnd = Math.random, pic = (slot, no) => { let s = 1; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; const q = pic1(slot, no); Math.random = rnd; return q; };
     const pic1 = (slot, no) => { st.show(Object.assign({}, none, { [slot]: no }), slot); let all = []; for (const y of slot === 'outfit' ? [0.3, 3.4] : [0.45]) { st.draw(R, slot, y, W / H, true); g.clearRect(0, 0, W, H); g.drawImage(R.domElement, 0, 0); all.push(...g.getImageData(0, 0, W, H).data); } return all; };
-    const diff = (a, b) => { let n = 0, m = 0; for (let i = 0; i < a.length; i += 4) { if (a[i + 3] < 40 && b[i + 3] < 40) continue; m++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) n++; } return n / m; };
+    // (the empty ground is no part of the picture, whether it is clear or, behind a bow, light: the colour of the bottom left corner)
+    const diff = (a, b) => { let n = 0, m = 0; const q = (H - 1) * W * 4, bare = d => i => d[i + 3] < 40 || (d[q + 3] > 200 && Math.abs(d[i] - d[q]) + Math.abs(d[i + 1] - d[q + 1]) + Math.abs(d[i + 2] - d[q + 2]) < 8), A = bare(a), B = bare(b); for (let i = 0; i < a.length; i += 4) { if (A(i) && B(i)) continue; m++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) n++; } return n / m; };
     for (const slot in kit.items) {
       const l = kit.items[slot], pics = [['plain', pic(slot, 0)]];
       const again = diff(pic(slot, 0), pics[0][1]); if (again > 0.04) out.bad.push(slot + ' plain draws differently twice: ' + again.toFixed(3));
@@ -136,7 +137,8 @@ PART.looks = async () => {
     return out;
   });
   for (const b of r.bad) ok(false, b);
-  for (const k in r.items) { const [d, who, , , desc] = r.items[k]; ok(d > (k.startsWith('bow') ? 0.06 : 0.1), k + ' is hardly different from ' + who + ' (' + d + ')'); ok(desc > 20, k + ' has no description'); }
+  console.log('  bows, how different from the nearest: ' + Object.keys(r.items).filter(k => k.startsWith('bow')).map(k => k.slice(4) + ' ' + r.items[k][0]).join(', '));
+  for (const k in r.items) { const [d, who, , , desc] = r.items[k]; ok(d > (k.startsWith('bow') ? 0.4 : 0.1), k + ' is hardly different from ' + who + ' (' + d + ')'); ok(desc > 20, k + ' has no description'); }
   for (const k in r.free) ok(r.free[k] > 0.15, k + ' is hardly different from something free (' + r.free[k] + ')');
   for (const k in r.shows) if (k[0] !== '0') for (const n in r.shows[k]) ok(r.shows[k][n] > 0.35 * r.shows['0' + k], n + ' hides the free choice ' + k + ' (' + r.shows[k][n] + ', without it ' + r.shows['0' + k] + ')');
   ok(r.hats.length === 4, 'outfits with a hat of their own: ' + r.hats.join(', '));
@@ -278,10 +280,13 @@ PART.page = async () => {
       const pics = [...document.querySelectorAll('.lk-grid canvas')].map(c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data), n = 160 * 160 * 4;
       const low = pics.map(d => { let k = 0; for (let i = n * 0.8; i < n; i += 4) if (d[i + 3] > 200) k++; return k / (160 * 32); });
       let near = 1e9; for (let a = 0; a < pics.length; a++) for (let b = 0; b < a; b++) { let k = 0; for (let i = 0; i < n; i += 4) if (Math.abs(pics[a][i] - pics[b][i]) + Math.abs(pics[a][i + 1] - pics[b][i + 1]) + Math.abs(pics[a][i + 2] - pics[b][i + 2]) > 90) k++; near = Math.min(near, k); }
+      // the colour of each as a whole, its ground left out (the bottom left corner)
+      const q = n - 160 * 4, own = pics.map(d => { const m = [0, 0, 0]; let k = 0; for (let i = 0; i < n; i += 4) { if (d[i + 3] < 40 || (d[q + 3] > 200 && Math.abs(d[i] - d[q]) + Math.abs(d[i + 1] - d[q + 1]) + Math.abs(d[i + 2] - d[q + 2]) < 60)) continue; k++; for (let j = 0; j < 3; j++) m[j] += d[i + j]; } return m.map(v => v / k); });
+      let hue = 1e9, two = ''; const nm = [...document.querySelectorAll('.lk-grid .lk-t span')].map(e => e.textContent); for (let a = 0; a < own.length; a++) for (let b = 0; b < a; b++) { const v = Math.hypot(...own[a].map((x, j) => x - own[b][j])); if (v < hue) { hue = Math.round(v); two = nm[b] + ' and ' + nm[a]; } }
       const cv = document.querySelector('.lk-stage canvas'); let sets = 0; const o = new MutationObserver(l => { sets += l.length; }); o.observe(cv, { attributes: true, attributeFilter: ['width', 'height'] }); await new Promise(r => setTimeout(r, 1500)); o.disconnect();
-      return { low: Math.min(...low), near, sets, scale: AutoRes.scale };
+      return { low: Math.min(...low), near, hue, two, sets, scale: AutoRes.scale };
     });
-    console.log('  ' + slot + ' tiles ' + JSON.stringify(t)); ok(t.scale < 1, 'the resolution is down'); ok(t.low > 0.25, slot + ': a small picture leaves the bottom of its tile empty (' + t.low + ')'); ok(t.near > 300, slot + ': two small pictures look alike (' + t.near + ')'); ok(t.sets <= 2, slot + ': the big picture was set up again ' + t.sets + ' times in 1.5 s');
+    console.log('  ' + slot + ' tiles ' + JSON.stringify(t)); ok(t.scale < 1, 'the resolution is down'); ok(t.low > 0.25, slot + ': a small picture leaves the bottom of its tile empty (' + t.low + ')'); if (slot === 'bow') ok(t.hue > 15, t.two + ' are the same colour in their small pictures (' + t.hue + ')'); ok(t.near > 300, slot + ': two small pictures look alike (' + t.near + ')'); ok(t.sets <= 2, slot + ': the big picture was set up again ' + t.sets + ' times in 1.5 s');
   }
   await c.close();
   // Spanish: every word
