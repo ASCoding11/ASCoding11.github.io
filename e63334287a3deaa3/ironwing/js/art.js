@@ -541,31 +541,61 @@
     if (IW.world.Q && IW.world.Q.name === 'low') { m.map = halved(m.map); m.normalMap = m.roughnessMap = m.metalnessMap = m.aoMap = null; m.roughness = key === 'tex_deck' ? 0.85 : 0.55; m.metalness = key === 'tex_deck' ? 0.05 : 0.2; }
     m.userData.linear = true; return (TEXM[key] = m);
   }
+  /* Low draws lighter copies of the models: other lists of triangles over the same points (assets/lite.gz, 0.2 MB, made by
+     tools/vehicles/lite.mjs; only Low fetches it). Each model has two or three levels, near to far, and changes over where the
+     difference is under a pixel or so. A list that does not fit its model any more is left out, and without the file (or in
+     a browser that cannot unpack it) Low draws the full models. */
+  let liteP = null, LITE = null; A.lite = { pieces: 0, used: 0, stale: [] };
+  const isLow = () => !!(IW.world.Q && IW.world.Q.name === 'low');
+  const loadLite = () => liteP || (liteP = !isLow() || !window.MeshoptDecoder || !window.DecompressionStream ? Promise.resolve() : fetch('assets/lite.gz')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(async z => { await window.MeshoptDecoder.ready; const u = new Uint8Array(z), b = u[0] === 31 && u[1] === 139 ? await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : z;      // (a server may have unpacked it already)
+      const n = new DataView(b).getUint32(0, true); LITE = { b, at: 4 + n, T: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))) }; A.lite.pieces = Object.keys(LITE.T).length; })
+    .catch(e => console.warn('WWII: Ironwing: no lighter models for Low; using the full ones', e)));
+  function lighten(o, mat) {
+    let e = null, k = ''; for (let p = o; p && !e; p = p.parent) if (p.name) e = LITE.T[k = p.name + '|' + mat]; if (!e) return;
+    const g = o.geometry, pos = g.attributes.position; if (pos.count !== e.v || !g.index || g.index.count !== e.i) { A.lite.stale.push(k); return; }
+    let last = g; const L = e.lv.map(l => { if (!l) return last;
+      const ix = e.v > 65535 ? new Uint32Array(l[0]) : new Uint16Array(l[0]); if (l[0]) window.MeshoptDecoder.decodeIndexBuffer(new Uint8Array(ix.buffer), l[0], ix.BYTES_PER_ELEMENT, new Uint8Array(LITE.b, LITE.at + l[1], l[2]));
+      const h = new THREE.BufferGeometry(); h.attributes = g.attributes; h.setIndex(new THREE.BufferAttribute(ix, 1)); h.boundingBox = g.boundingBox; h.boundingSphere = g.boundingSphere; return (last = h); });
+    for (const h of L) { h.userData.shared = true; h.userData.lite = L; } o.geometry = L[0]; A.lite.used++;
+  }
+  // a model's pieces that have lighter copies, and the level they are at; far: how many of the distances in `at` (metres) it is past
+  const lites = root => { const l = []; root.traverse(o => { if (o.isMesh && o.geometry.userData.lite) l.push(o); }); return l.length ? { l, k: 0 } : null; };
+  const LITE_AT = { air: [90], ship: [120, 320], ground: [170] };      // (to a ship: metres to her nearest end)
+  function setLite(S, dist, at) {
+    if (!S) return; dist /= Math.max(1, (IW.R.h || 0) / 650); let k = 0; while (k < at.length && dist > at[k]) k++;      // (a taller picture shows more: 650 is a laptop's height on Low)
+    if (k !== S.k) { S.k = k; for (const o of S.l) { const L = o.geometry.userData.lite; o.geometry = L[Math.min(k, L.length - 1)]; } }
+  }
   function prep(root, group) {
     root.traverse(o => {
       if (!o.isMesh) return;
-      const name = (o.material && o.material.name || 'paint').replace(/\.\d+$/, '');
+      const name = (o.material && o.material.name || 'paint').replace(/\.\d+$/, ''); if (LITE) lighten(o, name);
       o.userData.crew = /_crew$/.test(name); o.material = /^tex_/.test(name) ? texMat(o.material, group) : gm(name, group); o.geometry.userData.shared = true;
       o.castShadow = name !== 'rail' && name !== 'net' && (group !== 'ground' || !/_dead$/.test(o.name)); o.receiveShadow = group !== 'air';      // (a railing's shadow would be a solid wall)
     });
   }
   A.adopt = function (root, group) { prep(root, group); A.T[root.name] = root; };
-  // The game opens on three files; the fourth, the later missions' aircraft and the tanker, follows once the menu is up
-  // (A.loadRest, awaited by a mission's start and by the Locker). A.all: everything has been tried.
-  const read = (L, f, group) => new Promise((res, rej) => L.load('assets/' + f + '.glb', g => {
+  // The menu needs two files, the aircraft and the ships. The ground (buildings, trees, bombs) and the later missions' aircraft
+  // and tanker follow, in that order, once it is up (A.loadRest, awaited by a mission's start and by the Locker).
+  // A.all: everything has been tried.
+  const read = (L, f, group) => new Promise((res, rej) => L.load('assets/' + f + '.glb', async g => {
+    await loadLite();
     for (const o of g.scene.children.slice()) { if (A.T[o.name]) console.warn('WWII: Ironwing: two models are named ' + o.name + '; root names must be unique across the files'); A.adopt(o, group === 'mixed' ? (SHIP[o.name] ? 'ship' : 'air') : group); }
     res();
   }, undefined, rej));
   const loader = () => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); return L; };
   A.load = function (onProgress) {
     if (IW.params.has('standin') || !THREE.GLTFLoader) return Promise.resolve(false);
-    const L = loader(), files = [['aircraft', 'air'], ['ships', 'ship'], ['ground', 'ground']]; let done = 0;
+    const L = loader(), files = [['aircraft', 'air'], ['ships', 'ship']]; let done = 0;
     return Promise.all(files.map(([f, group]) => read(L, f, group).then(() => { if (onProgress) onProgress(++done / files.length); })))
       .then(() => { A.ready = true; return true; }).catch(e => { console.warn('WWII: Ironwing models did not load; using the code-made stand-ins', e); A.T = {}; A.ready = false; return false; });
   };
   let rest = null; A.all = false;
-  A.loadRest = () => rest || (rest = (A.ready ? read(loader(), 'campaign', 'mixed') : Promise.resolve())
-    .catch(e => console.warn('WWII: Ironwing: the later missions\' models did not load; using the code-made stand-ins', e)).then(() => { A.all = true; }));
+  A.loadRest = () => rest || (rest = (async () => {
+    if (A.ready) for (const [f, group] of [['ground', 'ground'], ['campaign', 'mixed']]) await read(loader(), f, group).catch(e => console.warn('WWII: Ironwing: ' + f + ' did not load; using the code-made stand-ins', e));
+    A.all = true;
+  })());
   // the people aboard: a part of the model of their own, hidden once their ship is sinking or their aircraft is lost
   A.crew = (root, on) => root.traverse(o => { if (o.userData.crew) o.visible = on; });
   const clone = name => (A.ready && A.T[name] ? A.T[name].clone(true) : null);
@@ -601,8 +631,9 @@
     parts.home = [home(wo), home(parts.aileronL)].filter(Boolean);
     // what hangs under the player's wings: hidden until stores() is told what is left
     const load = { bomb: [], rocket: [] }; for (const k in load) for (let i = 0, o; (o = get('_' + k + i)); i++) { o.visible = false; load[k].push(o); if (hi.includes(o)) hi.splice(hi.indexOf(o), 1); }
-    const near2 = () => (IW.world.Q && IW.world.Q.name === 'low' ? 260 * 260 : 450 * 450);      // how near an aircraft must be for its full model
-    let spin = 0, far = false, gearK = -1, hoodK = 0, bayK = 0;
+    const near = () => (isLow() ? 260 : 450);      // how near an aircraft must be for its full model
+    const light = hero ? null : lites(root), GONE = 9000;      // (on Low, past 9 km an aircraft is less than a pixel or two: nothing is drawn)
+    let spin = 0, far = false, gone = false, gearK = -1, hoodK = 0, bayK = 0;
     const ease = k => k * k * (3 - 2 * k);
     return {
       root, parts,
@@ -621,9 +652,9 @@
       },
       animate(dt, rpm, ctl) {
         // the reduced copy far away (never for your own aircraft)
-        const isFar = !!(!hero && lod && root.position.distanceToSquared(IW.world.camera.position) > near2());
-        if (isFar !== far) { far = isFar; lod.visible = far; for (const o of hi) o.visible = !far; }
-        if (far) return;
+        const dist = hero ? 0 : root.position.distanceTo(IW.world.camera.position), isFar = !!(!hero && lod && dist > near()), isGone = isFar && isLow() && dist > GONE;
+        if (isFar !== far || isGone !== gone) { far = isFar; gone = isGone; lod.visible = far && !gone; for (const o of hi) o.visible = !far; }
+        if (far) return; setLite(light, dist, LITE_AT.air);
         spin += dt * (4 + rpm * 70); const fast = rpm > 0.35;
         for (const p of parts.prop) { p.rotation.z = -spin; p.userData.blades.visible = !fast; p.userData.disc.visible = fast; }
         if (ctl && parts.aileronL) {
@@ -674,11 +705,12 @@
     }
     const lod = get('_lod1'), hi = root.children.filter(o => o !== lod && (o.isMesh || o.type === 'Group'));
     if (lod) { lod.visible = false; root.onBeforeRender = null; out.lod = { lod, hi, far: false, at: Math.max(1500, C.len * 12) }; }      // at: metres; a small ship goes over to her far copy sooner
+    out.lites = lites(root);
     out.radars = root.children.filter(o => /_radar\d+$/.test(o.name));   // turned by the ship (units.js)
     return out;
   };
   A.shipLod = function (art, dist) {   // called by the ship each frame
-    const L = art.lod; if (!L) return; const far = dist > L.at * (IW.world.Q && IW.world.Q.name === 'low' ? 0.55 : 1);
+    const L = art.lod; if (!L) return; const far = dist > L.at * (isLow() ? 0.55 : 1); if (!far) setLite(art.lites, dist - art.len / 2, LITE_AT.ship);
     if (far !== L.far) { L.far = far; L.lod.visible = far; for (const o of L.hi) o.visible = !far; }
   };
   A.structure = function (kind, team) {
@@ -696,11 +728,11 @@
     if (l1) root.remove(l1); if (d1) root.remove(d1);
     const far = { live: new THREE.Mesh(F.live, farMat()), dead: new THREE.Mesh(F.dead, farMat()), on: null };
     far.live.visible = far.dead.visible = false; far.live.receiveShadow = far.dead.receiveShadow = true; root.add(far.live, far.dead);
-    return { root, live, dead, gun, antenna, far, h: H[kind] || 6 };
+    return { root, live, dead, gun, antenna, far, lites: lites(root), h: H[kind] || 6 };
   };
   // called by the structure each step: picks near or far and live or wrecked
   A.structLod = function (art, dist, alive) {
-    const F = art.far; if (!F) return; const far = dist > 700, near = !far;
+    const F = art.far; if (!F) return; const far = dist > 700, near = !far; if (near) setLite(art.lites, dist, LITE_AT.ground);
     art.live.visible = alive && near; art.dead.visible = !alive && near;
     if (art.gun) art.gun.yaw.visible = alive && near; if (art.antenna) art.antenna.visible = alive && near;
     F.live.visible = alive && far; F.dead.visible = !alive && far;

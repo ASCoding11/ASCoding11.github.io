@@ -1,5 +1,5 @@
 /* WWII: Ironwing mission runner. A mission is data plus a few functions, registered with IW.missions.register({ id, num,
-   title, kind, line, mood, briefing: [...], loadout: { bombs, rockets }, build(M), setup(M, cp, data), step?(M, dt),
+   title, kind, line, mood, briefing: [...], strike (true: the way back out after rearming is cut, flight.js), loadout: { bombs, rockets }, build(M), setup(M, cp, data), step?(M, dt),
    medals: [{ text, ok(stats, M) }] x3 }). `build` lays out the world (islands, airfields, ships, targets); `setup`
    places the player for a checkpoint and starts the script. The script uses M.obj(id, text, { optional, marker,
    count }), M.done(id), M.lose(id), M.when(cond, fn), M.after(sec, fn), M.say(who, text), M.checkpoint(n, data),
@@ -113,6 +113,15 @@
     return out;
   };
 
+  // your wingmen, back in formation beside you wherever you are now (the cut back to the fight after rearming)
+  M.gather = function () {
+    const P = IW.player, f = P.fwd().setY(0).normalize(), side = new V3().crossVectors(f, new V3(0, 1, 0)).normalize();
+    for (const w of IW.units.planes) {
+      if (w.tag !== 'wing' || !w.alive || w.falling) continue;
+      w.pos.copy(P.pos).addScaledVector(side, w.slot[0]).addScaledVector(f, w.slot[2]); w.pos.y += w.slot[1]; w.dir.copy(f); w.bank = 0; w.speed = P.vel.length(); w.vel.copy(f).multiplyScalar(w.speed);
+      w.tgt = null; w.st = 'attack'; w.stT = 0; w.trailSt = {}; w.orient(); w.prev.copy(w.pos); w.prevQ.copy(w.q);
+    }
+  };
   // a flight of enemy fighters in a loose vic: { n, pos, toward | dir, kind ('raider' or 'ejet'), tag, hunt (the tag
   // they go for first: the bombers or jets you are escorting), skill, home, hpK }
   M.bandits = function (o) {
