@@ -24,7 +24,7 @@
   WP.guide = function (o) {
     var floor = o.floor, pos = o.pos, mesh = new T.InstancedMesh(new T.PlaneGeometry(0.58, 0.86).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: arrow(), transparent: true, depthWrite: false }), MANY);
     var pin = document.getElementById('pin'), use = pin.querySelector('use'), far = pin.querySelector('b'), m = new T.Matrix4(), q = new T.Quaternion(), UP = new T.Vector3(0, 1, 0), P = new T.Vector3(), S = new T.Vector3(), V = new T.Vector3();
-    var goal = null, pts = null, len = 0, wait = 0, sx = 1e9, sz = 1e9, time = 0, on = false, said = -1, side = false, me = { left: 0 };
+    var goal = null, pts = null, len = 0, wait = 0, sx = 1e9, sz = 1e9, time = 0, on = false, said = -1, side = false, flip = false, me = { left: 0 };
     mesh.frustumCulled = false; mesh.renderOrder = 1.7; mesh.visible = false; o.scene.add(mesh);
     function find() {
       var R = MAP.at(pos.x, pos.z), kind = goal.guard || (R && (R.staff || R.id === 'yard')) ? 'guard' : 'visitor', w; if (goal.kind !== kind) { goal.kind = kind; goal.c = floor.on(kind, goal.x, goal.z); }
@@ -48,7 +48,7 @@
       // the marker: over it, or at the edge of the screen on its side
       dx = goal.at[0] - pos.x; dz = goal.at[2] - pos.z; show = dx * dx + dz * dz > 5; if (show !== on) { on = show; pin.classList.toggle('on', on); } if (!on) return;
       V.set(goal.at[0], goal.at[1], goal.at[2]).applyMatrix4(o.camera.matrixWorldInverse); off = V.z > -0.2; V.applyMatrix4(o.camera.projectionMatrix); x = V.x; y = -V.y; if (off) { x = -x; y = 0.2; }
-      off = off || Math.abs(x) > 0.93; if (off) { a = Math.max(Math.abs(x) / 0.93, 1e-6); x /= a; y = clamp(y / a, -0.3, 0.3); } y = clamp(y, -0.66, 0.7);
+      k = 1 - 84 / o.view.w; off = off || Math.abs(x) > k; if (off) { a = Math.max(Math.abs(x) / k, 1e-6); x /= a; y = clamp(y / a, o.view.h < 521 ? 0 : -0.3, 0.3); } y = clamp(y, -0.66, 0.7); k = (1 - x) * o.view.w / 2 < 110; if (k !== flip) { flip = k; pin.classList.toggle('flip', k); }      // no room for the distance on its right
       pin.style.transform = 'translate(' + ((x + 1) * o.view.w / 2).toFixed(1) + 'px,' + ((y + 1) * o.view.h / 2).toFixed(1) + 'px)'; if (off !== side) { side = off; pin.classList.toggle('off', off); } if (off) pin.style.setProperty('--turn', x > 0 ? '-90deg' : '90deg');
       k = Math.round(me.left || Math.sqrt(dx * dx + dz * dz)); if (k !== said) { said = k; far.textContent = k + ' m'; }
     };

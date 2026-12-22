@@ -22,7 +22,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
       const n = J.arrests; for (let i = 0; i < 600 && !(J.pen && J.state === 'on'); i++) M.step(1 / 20); out.caught = [J.arrests, n, J.pen, J.state]; M.put(21.3, 3.75, 0); K.act = true; for (let i = 0; i < 160 && J.pen; i++) M.step(1 / 20); K.act = false; out.free = !J.pen;
     }
     J.list(); J.start(); aside(); J.wanted.forEach(w => { w.copy = WP.easel.copy(w.id); WP.easel.auto(w.copy, 1, 0); w.step = 2; });
-    J.wanted.forEach(w => { const s = stand(w.p); M.crowd.people.forEach(q => { q.walk = true; }); aside(); M.put(s.x, s.z); K.act = true; for (let i = 0; i < 120 && w.step < 3; i++) J.step(1 / 20); K.act = false; }); out.swapped = J.wanted.map(w => w.step);
+    J.wanted.forEach(w => { const s = stand(w.p); M.crowd.people.forEach(q => { if (!q.guard && Math.hypot(q.x - w.p.x, q.z - w.p.z) < 5) { M.crowd.take(q); q.x = 22.5; q.z = 33; } }); aside(); M.put(s.x, s.z); K.act = true; for (let i = 0; i < 120 && w.step < 3; i++) J.step(1 / 20); K.act = false; }); out.swapped = J.wanted.map(w => w.step);
     M.put(J.OUT[0].x, J.OUT[0].z); for (let i = 0; i < 200 && !J.card; i++) J.step(1 / 20); out.end = J.state; return out;
   });
   ok(r.fit >= 36 && !r.cant.length, r.fit + ' paintings on offer, every one can be sketched', r.cant); ok(r.chase.run[0] === 'chase', 'running past a guard gets you chased', r.chase); ok(r.chase.staff[0] === 'chase', 'so does being in a staff room', r.chase); ok(r.chase.walk[0] !== 'chase', 'a stroll does not', r.chase);

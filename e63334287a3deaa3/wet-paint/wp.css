@@ -146,7 +146,7 @@ body.museum #gl{cursor:default}
 #plate span{flex:none;display:grid;place-items:center;min-width:32px;height:32px;padding:0 9px;border-radius:16px;background:var(--brass);color:#fff;font-size:16px;font-weight:800}#plate span:empty{display:none}
 #plate b{font-family:var(--f-title);font-weight:700;font-size:23px;line-height:1.1;padding-top:2px}
 #plate.staff span{background:var(--ox)}
-#plate #shutsIn{font:800 16px/1 var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap;padding:7px 11px;border-radius:999px;background:var(--wall);color:var(--ink)}#plate #shutsIn.soon{background:var(--ox);color:#fff}#plate #shutsIn[hidden]{display:none}
+#shutsIn{margin-right:auto;padding:0 16px;height:46px;display:flex;align-items:center;border-radius:14px;background:var(--card);color:var(--ink);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 6px 18px rgba(35,27,36,.16)}#shutsIn.soon{background:var(--ox);color:#fff}#shutsIn[hidden]{display:none}
 #plate.in{animation:plate .45s ease-out}
 @keyframes plate{from{transform:translateY(-6px);opacity:.35}to{transform:none;opacity:1}}
 /* the plan in the corner: press it for the map */
@@ -210,7 +210,7 @@ body.touch #hint{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
   #miniC{width:92px;height:88px}
   #mini span{display:none}
   #stick{width:96px;height:96px}
-  body.touch #label,body.touch #hint{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px))}        /* the stick and the body own the bottom of a phone on its side */
+  body.touch #label{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px))}body.touch.museum #hint{bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:min(420px,calc(100% - 320px));font-size:15px;padding:7px 16px}        /* the stick and the body own the bottom of a phone on its side */
   #label{padding:7px 16px 8px}#label b{font-size:17px}
   #mapview{padding-top:calc(8px + env(safe-area-inset-top,0px))}
   .sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -240,7 +240,7 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 
 #pin svg{position:absolute;left:-23px;top:-60px;width:46px;height:46px;padding:10px;border-radius:50%;background:var(--sun);fill:var(--ink);box-shadow:0 4px 12px rgba(35,27,36,.35)}
 #pin i{position:absolute;left:-8px;top:-17px;border:8px solid transparent;border-top:11px solid var(--sun);border-bottom:0}
 #pin b{position:absolute;left:28px;top:-51px;padding:3px 10px;border-radius:12px;background:var(--card);font-size:16px;font-weight:800;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
-#pin.off svg{top:-23px}#pin.off i{left:-8px;top:-5px;transform:rotate(var(--turn)) translateY(29px)}#pin.off b{left:0;top:28px;transform:translateX(-50%)}
+#pin.off svg{top:-23px}#pin.off i{left:-8px;top:-5px;transform:rotate(var(--turn)) translateY(29px)}#pin.off b{left:0;top:28px;transform:translateX(-50%)}#pin.flip:not(.off) b{left:auto;right:28px}
 body.carded #pin,body.easel #pin{visibility:hidden}
 /* somebody is watching */
 #watch{position:fixed;z-index:7;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);opacity:0;transition:opacity .16s,transform .16s ease-out;pointer-events:none;display:flex;align-items:center;gap:12px;min-width:250px;padding:9px 20px 13px 14px;background:var(--card);border-radius:14px;box-shadow:0 6px 18px rgba(35,27,36,.2);overflow:hidden}
@@ -279,7 +279,7 @@ body.touch.doing #label{opacity:0}
 /* the four levels: round buttons with your best time (or a padlock), and what is different about the one picked */
 .lvl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:0 0 14px}#lvlH{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#levels{display:flex;gap:6px}
 #levels button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:58px;min-height:40px;padding:0 13px;border:0;border-radius:999px;background:var(--wall);color:var(--ink);font-size:14px}#levels button:hover:enabled{background:var(--floor)}
-#levels b{font-family:var(--f-title);font-weight:700;font-size:20px;line-height:1;padding-top:2px}#levels button span{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-dim);display:flex}#levels svg{width:15px;height:15px;fill:currentColor}#levels button:disabled{color:var(--ink-dim);cursor:default}
+#levels b{font-family:var(--f-title);font-weight:700;font-size:20px;line-height:1;padding-top:2px}#levels button span{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-dim);display:flex}#levels svg{width:15px;height:15px;fill:currentColor}#levels button span:empty{display:none}#levels button:disabled{color:var(--ink-dim);cursor:default}
 #levels button[aria-pressed=true]{background:var(--ink);color:var(--paper)}#levels button[aria-pressed=true] span{color:var(--paper)}#lvlT{margin:0;font-size:16px;line-height:1.3;color:var(--ink-dim)}#jobCard.end .lvl{display:none}
 #cardPics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 #cardPics figure{margin:0;min-width:0}
@@ -300,25 +300,33 @@ body.touch.doing #label{opacity:0}
 #jobCard footer button,#jobCard footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:transparent;font-size:16px;font-weight:700;color:var(--ink-dim);text-decoration:none}#jobCard footer button:hover,#jobCard footer a:hover{background:var(--wall);color:var(--ink)}
 #jobCard #go{flex:0 0 100%;justify-content:center;max-width:340px;margin:0 calc(50% - 170px) 6px;min-height:60px;border-radius:18px;background:var(--sun);color:var(--ink);font:700 27px/1 var(--f-title);box-shadow:0 5px 0 var(--sun-deep)}#jobCard #go:hover{background:#ffd152}#jobCard #go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun-deep)}
 body.carded #hint,body.carded #label,body.carded #touch,body.carded #hud{visibility:hidden}
-@media (min-width:761px) and (max-height:860px){#jobCard.thief.list #cardS{display:none}#jobCard.thief.list #cardT{margin-bottom:10px}}
-@media (min-width:761px) and (max-height:760px){.lvl{margin-bottom:10px}#jobCard .paper{padding-top:12px;padding-bottom:10px}#cardT{margin-top:2px;font-size:36px}#cardS{margin-bottom:10px}#cardPics canvas{aspect-ratio:1.62;object-fit:cover}.how{margin-top:10px;padding:11px 14px}#jobCard .keys{margin-top:9px}#jobCard footer{margin-top:10px}}
+@media (min-width:761px) and (max-height:860px){#jobCard.thief.list #cardS{display:none}#jobCard.thief.list #cardT{margin-bottom:10px}.lvl{margin-bottom:10px}#jobCard .paper{padding-top:12px;padding-bottom:10px}#cardT{margin-top:2px;font-size:36px}#cardS{margin-bottom:10px}#cardPics canvas{aspect-ratio:1.62;object-fit:cover}.how{margin-top:10px;padding:11px 14px}#jobCard .keys{margin-top:9px}#jobCard footer{margin-top:10px}}
+@media (min-width:761px) and (min-height:521px) and (max-height:700px){       /* a small laptop, with the browser's own bars on it */
+  #jobCard{padding:8px}#jobCard .paper{width:min(820px,100%);padding:8px 26px 8px}#cardT{font-size:31px}.lvl{margin-bottom:8px}#levels button{min-height:36px}#jobCard.list #cardS{display:none}#cardPics canvas{aspect-ratio:2.05}#cardPics .pic{border-width:5px}#cardPics figcaption{margin-top:3px}
+  .how{margin-top:8px;padding:9px 12px;gap:8px;font-size:15px;line-height:1.2}.how svg{width:34px;height:34px;padding:7px}.how b{font-size:18px}#jobCard .keys{margin-top:7px}#jobCard footer{margin-top:7px}#jobCard #go{min-height:52px;font-size:25px;margin-bottom:3px}#jobCard footer button,#jobCard footer a{min-height:40px}
+}
 @media (max-width:760px){
-  #jobCard{padding:8px}#jobCard .paper{padding:12px 14px 14px;border-radius:20px}#jobCard header{flex-wrap:wrap;justify-content:center;gap:8px}#jobCard .mark{flex:1 0 100%;margin:0;text-align:center}
+  #jobCard{padding:8px}#jobCard .paper{padding:12px 14px 14px;border-radius:20px}#jobCard header{flex-wrap:wrap;gap:8px}#jobCard .mark{flex:1 0 calc(100% - 170px);margin:0}#jobCard header>:last-child{order:1}#sides{order:2;flex:1}#sides button{flex:1}#jobCard [data-mute]{order:3}
   #cardT{font-size:29px;margin-top:8px}#cardS{font-size:16px;line-height:1.25;margin-bottom:10px}
   .lvl{margin-bottom:10px;gap:6px}#levels{flex:1 0 100%}#levels button{flex:1;min-width:0;padding:0 4px;min-height:44px}#lvlT{font-size:14px;text-align:center}#jobCard.thief.list #cardS{display:none}#jobCard.thief.list #cardT{margin-bottom:8px}
   #cardPics{gap:9px}#cardPics .pic{border-width:4px}#cardPics b{font-size:15px}#cardPics span{font-size:14px}
   .how,.how.guard{grid-template-columns:1fr;gap:8px;margin-top:12px;padding:10px 12px}.how li{display:flex;align-items:center;gap:12px;text-align:left}.how svg{flex:none;width:38px;height:38px;padding:8px}.how b{font-size:17px}
-  .sum{gap:8px;padding:10px}.sum dt{font-size:14px;line-height:1.2}.sum dd{font-size:23px}#jobCard footer{margin-top:12px}#jobCard footer button,#jobCard footer a{padding:0 10px}
+  .sum{gap:8px;padding:10px}.sum dt{font-size:14px;line-height:1.2}.sum dd{font-size:23px}#jobCard footer{margin-top:12px;gap:0}#jobCard footer button,#jobCard footer a{flex:0 1 auto;text-align:center;line-height:1.15;padding:0 6px;font-size:14px}#jobCard footer #go{font-size:26px;flex:0 0 100%;max-width:none;margin:0 0 6px}
+  #shutsIn{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));top:calc(130px + env(safe-area-inset-top,0px));height:36px;padding:0 11px;font-size:15px}
   #job{left:calc(10px + env(safe-area-inset-left,0px));top:calc(62px + env(safe-area-inset-top,0px))}.goal{width:min(272px,calc(100vw - 142px));gap:9px;padding:6px 10px 6px 6px}.gpic,.gpic canvas{width:52px!important;height:52px!important}.gpic svg{width:30px;height:30px}.gtxt b{font-size:17px}.gsub{font-size:14px}
   .chip canvas{width:44px!important;height:44px!important}.cuffs>span:first-child{display:none}.cuffs{padding:9px}
   #watch{top:calc(200px + env(safe-area-inset-top,0px));min-width:230px}#toast{top:calc(204px + env(safe-area-inset-top,0px));font-size:16px;border-radius:18px}#watch.on~#toast{top:calc(268px + env(safe-area-inset-top,0px))}
 }
+@media (max-width:760px) and (min-height:521px) and (max-height:820px){#jobCard footer{position:sticky;bottom:-8px;margin:10px -14px -14px;padding:8px 14px 10px;background:var(--paper);border-radius:0 0 20px 20px}#jobCard footer #go{min-height:54px;font-size:24px}#jobCard footer button,#jobCard footer a{padding:0 4px}}
+@media (max-width:350px){#jobCard header{gap:6px}#sides button,[data-mute]{padding:0 8px;font-size:14px}#cardT{font-size:24px}#cardS,#lvlT{font-size:14px}.lvl{margin-bottom:8px}}
+@media (max-width:380px){#jobCard footer>:not(#go){flex:1 1 0;justify-content:center;padding:0 2px}}
 @media (max-height:520px){
   #jobCard{padding:6px}#jobCard .paper{width:min(860px,100%);padding:6px 16px 8px}#jobCard .mark{flex:none;margin-right:auto}#jobCard .mark b{font-size:20px}#jobCard header{flex-wrap:nowrap}#cardT{font-size:24px;margin:0}#cardS{font-size:14px;margin-bottom:6px}
-  .lvl{margin-bottom:6px;flex-wrap:nowrap}#levels button{min-width:54px;padding:0 9px}#lvlT{font-size:14px;line-height:1.2}#jobCard.list #cardS{display:none}
+  .lvl{margin-bottom:6px;flex-wrap:nowrap}#levels button{min-width:54px;padding:0 9px}#lvlT{font-size:14px;line-height:1.2}#jobCard.list #cardS{display:none}#jobCard.list #cardT{float:left;margin:8px 18px 0 0;font-size:22px}#lvlT{flex:1}#levels{flex:none}#cardPics{clear:both}
   #cardPics{gap:12px}#cardPics .pic{border-width:4px}#cardPics canvas{aspect-ratio:2.5;object-fit:cover}#cardPics figcaption{margin-top:3px}#cardPics b{font-size:15px}#cardPics span{display:none}
   .how,.how.guard{margin-top:6px;padding:7px 10px;gap:10px;font-size:14px;line-height:1.2;grid-template-columns:repeat(4,1fr)}.how.guard{grid-template-columns:1.35fr 1fr 1fr}.how li{display:flex;align-items:center;gap:8px;text-align:left}.how svg{flex:none;width:32px;height:32px;padding:7px}.how b{font-size:16px}.keys{display:none!important}.sum{margin-top:6px;padding:6px 10px}
   #jobCard footer{flex-wrap:nowrap;margin-top:8px}#jobCard #go{flex:1 1 220px;max-width:280px;margin:0 10px 4px 0;min-height:48px;font-size:22px}
+  #shutsIn{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));top:calc(116px + env(safe-area-inset-top,0px));height:34px;padding:0 12px;font-size:15px}
   #job{left:calc(12px + env(safe-area-inset-left,0px));top:calc(48px + env(safe-area-inset-top,0px));gap:5px}.goal{width:272px;gap:9px;padding:5px 10px 5px 5px}.gpic,.gpic canvas{width:46px!important;height:46px!important}.gpic svg{width:28px;height:28px}.gtxt b{font-size:16px}.gsub{font-size:14px}.gstep{display:none}
   .chip canvas{width:38px!important;height:38px!important}.cuffs>span:first-child{display:none}.cuffs{padding:8px}
   #watch{top:calc(8px + env(safe-area-inset-top,0px));padding:5px 16px 9px 12px}#toast{top:calc(74px + env(safe-area-inset-top,0px));font-size:15px;padding:8px 16px}

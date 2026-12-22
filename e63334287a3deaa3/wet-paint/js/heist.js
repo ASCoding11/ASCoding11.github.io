@@ -48,7 +48,7 @@
   // the museum closes; sight: how far guards see; tip: least seconds between radio calls; quick: how long the thieves take over things
   var LEVELS = {
     thief: [{ name: 'Quiet morning', what: 'One guard is off sick.', short: 1 }, { name: 'Busy afternoon', what: 'Every guard is on duty.' },
-      { name: 'Early closing', what: 'The pictures are far apart, and the museum shuts after 5 minutes.', far: true, shuts: 300 }, { name: 'Sharp eyes', what: 'Guards see further, and the museum shuts after 4 minutes.', far: true, shuts: 240, sight: 10.5 }],
+      { name: 'Early closing', what: 'The paintings are far apart, and the museum shuts after 7 minutes.', far: true, shuts: 420 }, { name: 'Sharp eyes', what: 'Guards see further, and the museum shuts after 6 minutes.', far: true, shuts: 360, sight: 10 }],
     guard: [{ name: 'Quiet morning', what: 'The radio tells you where to look.', tip: 35 }, { name: 'Busy afternoon', what: 'The radio calls less often.', tip: 75 },
       { name: 'Radio silence', what: 'No radio. Trust your eyes.', tip: 1e9 }, { name: 'Old hands', what: 'No radio, and the thieves work faster.', tip: 1e9, quick: 0.75 }]
   };
@@ -93,7 +93,7 @@
     'Radio, {room}: someone is painting.': 'Radio, {room}: alguien está pintando.', 'Radio, {room}: someone is drawing.': 'Radio, {room}: alguien está dibujando.',
     'Level': 'Nivel', 'Level {n}': 'Nivel {n}', 'locked': 'bloqueado', 'best {t}': 'mejor {t}', 'not won yet': 'sin ganar', 'Level {n} is open.': 'Se abrió el nivel {n}.', 'Next level': 'Siguiente nivel', 'Shuts': 'Cierra',
     'Quiet morning': 'Mañana tranquila', 'One guard is off sick.': 'Un guardia está enfermo.', 'Busy afternoon': 'Tarde movida', 'Every guard is on duty.': 'Están todos los guardias.',
-    'Early closing': 'Cierre temprano', 'The pictures are far apart, and the museum shuts after 5 minutes.': 'Los cuadros están lejos entre sí y el museo cierra a los 5 minutos.', 'Sharp eyes': 'Vista de lince', 'Guards see further, and the museum shuts after 4 minutes.': 'Los guardias ven más lejos y el museo cierra a los 4 minutos.',
+    'Early closing': 'Cierre temprano', 'The paintings are far apart, and the museum shuts after 7 minutes.': 'Los cuadros están lejos entre sí y el museo cierra a los 7 minutos.', 'Sharp eyes': 'Vista de lince', 'Guards see further, and the museum shuts after 6 minutes.': 'Los guardias ven más lejos y el museo cierra a los 6 minutos.',
     'The radio tells you where to look.': 'La radio te dice dónde buscar.', 'The radio calls less often.': 'La radio llama menos.', 'Radio silence': 'Radio en silencio', 'No radio. Trust your eyes.': 'Sin radio. Confía en tus ojos.', 'Old hands': 'Manos expertas', 'No radio, and the thieves work faster.': 'Sin radio, y los ladrones son más rápidos.',
     'Closing time': 'Hora de cerrar', 'The museum shut with you still inside. You had {n} of the three.': 'El museo cerró contigo adentro. Tenías {n} de las tres.', 'The museum shuts in one minute.': 'El museo cierra en un minuto.',
     'A guard saw your hands on a picture.': 'Un guardia te vio tocando un cuadro.', 'A guard saw you painting.': 'Un guardia te vio pintando.', 'A guard saw you in the staff rooms.': 'Un guardia te vio en las salas del personal.', 'A guard saw you running.': 'Un guardia te vio corriendo.', 'A guard saw you drawing.': 'Un guardia te vio dibujando.', 'Somebody noticed a fake, and then a guard knew your face.': 'Alguien descubrió una copia y después un guardia reconoció tu cara.', 'A guard knew your face from before.': 'Un guardia ya conocía tu cara.',
@@ -114,9 +114,9 @@
 
     // ------------------------------------------------------------------ the list
     // is someone at `at` close enough to put their hands on it? How far off they are, or 99
-    function within(p, at) { var rx = at.x - p.x, rz = at.z - p.z, off = rx * p.nx + rz * p.nz, side = Math.abs(rx * p.nz - rz * p.nx); return off > 0.2 && off < 2.35 && side < p.w / 2 + 0.45 ? off + side : 99; }
+    function within(p, at) { var rx = at.x - p.x, rz = at.z - p.z, off = rx * p.nx + rz * p.nz, side = Math.abs(rx * p.nz - rz * p.nx); return off > 0.15 && off < 2.9 && side < p.w / 2 + 0.75 ? off + side : 99; }
     // works fit to steal: named, public, not too wide to roll up, with somewhere to stand right in front
-    var fit = world.pictures.filter(function (p) { var d = ART.WORKS[p.id]; return d.copy && !MAP.room[p.room].staff && !MAP.room[p.room].out && d.w <= 1.75 && d.w >= 0.55 && d.h <= 1.7 && floor.places.some(function (q) { return q.work === p.id && !q.shut && within(p, q) < 9; }); });
+    var fit = world.pictures.filter(function (p) { var d = ART.WORKS[p.id]; return d.copy && !MAP.room[p.room].staff && !MAP.room[p.room].out && d.w <= 1.75 && d.w >= 0.55 && d.h <= 1.7 && floor.places.some(function (q) { return q.work === p.id && !q.shut && within(p, q) < 2.7; }); });
     function pick() {
       var got = [], tries = 0, p, gap = rules.far ? 330 : 60; while (got.length < 3 && tries++ < 900) { if (tries === 600) gap = 60; if (tries % 40 === 0) got = []; p = fit[Math.floor(Math.random() * fit.length)]; if (!got.some(function (q) { return q.room === p.room || (q.x - p.x) * (q.x - p.x) + (q.z - p.z) * (q.z - p.z) < gap; })) got.push(p); }
       return got;
@@ -450,7 +450,7 @@
     function steps() {                                  // one button a level: its number, and your best time or a lock
       while (lvls.firstChild) lvls.removeChild(lvls.firstChild);
       LEVELS[side].forEach(function (q, i) {
-        var b = el('button'), ok = unlocked(saved, side, i), t = saved[side][i], s = el('span', '', ok ? (t ? clock(t) : '\u2013') : ''); b.type = 'button'; b.disabled = !ok; b.setAttribute('aria-pressed', i === lvl); b.appendChild(el('b', '', String(i + 1))); s.setAttribute('data-noi18n', ''); if (!ok) s.appendChild(icon('shut')); b.appendChild(s);
+        var b = el('button'), ok = unlocked(saved, side, i), t = saved[side][i], s = el('span', '', ok && t ? clock(t) : ''); b.type = 'button'; b.disabled = !ok; b.setAttribute('aria-pressed', i === lvl); b.appendChild(el('b', '', String(i + 1))); s.setAttribute('data-noi18n', ''); if (!ok) s.appendChild(icon('shut')); b.appendChild(s);
         b.setAttribute('aria-label', L.t('Level {n}').replace('{n}', i + 1) + ', ' + L.t(q.name) + ', ' + (!ok ? L.t('locked') : t ? L.t('best {t}').replace('{t}', clock(t)) : L.t('not won yet')));
         b.addEventListener('click', function () { if (i === lvl) return; WP.sound.play('tap'); var far = rules.far; level(i); if (!far !== !rules.far) list(); else steps(); lvls.children[i].focus({ preventScroll: true }); }); lvls.appendChild(b);
       });
