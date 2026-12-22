@@ -145,6 +145,7 @@
   C.skip = () => { if (!C.on) return; C.stop(true); };
   C.stop = (skipped) => {
     if (!C.on) return; C.on = false; const cb = done, id = MO.missions.current.id; done = null;
+    const cur = skipped && film && film.shots[si]; if (cur && cur.off && S) { try { cur.off(S); } catch (e) { MO.errors.push('cine off: ' + e.message); } }      // (skipped in the middle of a shot: it puts back what it changed)
     if (S) S.clear(); S = null; el.box.classList.remove('on'); el.map.classList.remove('on'); el.black.style.opacity = 0; capKey = '';
     const cam = MO.R.camera; cam.fov = fov0; cam.updateProjectionMatrix(); MO.fx.shake = 0;
     (MO.save.seen = MO.save.seen || {})[id] = 1; MO.store();
