@@ -172,7 +172,7 @@ which prints, for each slot, how many items are on sale and how many aren't yet,
 | WWII: Ironwing (`ironwing`) | War Thunder | eagles | 5 | 0 | 46 | $0.49 | $7.99 |
 | Yardstick (`yardstick`) | daily puzzle apps | usd | 3 | 0 | 20 | $0.49 | $2.99 |
 
-75 games: 1766 game items on sale (when payments open), 4294 not on sale yet. Packs cost the sum of their items.
+75 games: 1766 game items on sale (when payments open), 4278 not on sale yet. Packs cost the sum of their items.
 
 ## Items not on sale yet (`shop/catalog/`)
 
