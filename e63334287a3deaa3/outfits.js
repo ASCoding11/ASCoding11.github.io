@@ -1,7 +1,7 @@
 /*
- * Back Room: outfits for the blocky climbers of Spire, Turbo Trail and Escapade (captains only for now).
+ * Back Room: outfits for the runners of Spire, Turbo Trail and Escapade (captains only for now).
  *
- * The three games draw the same blocky body (Spire's climber: legs, a torso, arms and a head on the same pivots), so one
+ * The three games draw the same runner (runner.js; the outfits are written on the box body it replaced, see below), so one
  * set of outfits is drawn here for all three. Each game's own wardrobe.js (spire/, turbo-trail/, escapade/) fetches this
  * file only when it is needed (this player may open the Wardrobe, or someone in the room wears an outfit), together
  * with ../cosmetics.js for the names; nobody else ever downloads it. The outfit numbers here are the `no` of each game's
@@ -23,8 +23,8 @@
  * the runner with av.run.fit: one mesh bound to the runner's joints, bending at the knees and elbows, with the player's own
  * skin, ears, nose and (where nothing covers it) hair. Boxes are cut finely enough to bend, and all have rounded edges.
  *
- * How it is drawn, and what it costs: on the runner, one mesh of about 6,000 to 17,000 triangles. On a page that still has the box
- * body, an outfit is five meshes (the body and head, two arms, two legs), each one merged geometry with vertex colours, sharing one material per page; the pictures on the faces of the boxes (faces, numbers,
+ * How it is drawn, and what it costs: on the runner, one mesh of about 6,000 to 17,000 triangles. On a page with the old box
+ * body (none is left), an outfit is five meshes (the body and head, two arms, two legs), each one merged geometry with vertex colours, sharing one material per page; the pictures on the faces of the boxes (faces, numbers,
  * ties, pinstripes) come from one shared atlas texture, painted only for the outfits in use. The plain climber is
  * 6 to 11 draw calls (Spire and Escapade's head alone is six), so a dressed one costs the same or less. Looks only:
  * nothing here touches the physics; every outfit fits the same body with the same pivots, so the hit box, speed and
