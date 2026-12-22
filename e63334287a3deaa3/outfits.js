@@ -508,8 +508,8 @@ window.BlockFits = function (THREE) {
   // bound to its joints
   const geoCache = new Map(), _m = new THREE.Matrix4(), _e = new THREE.Euler(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(1, 1, 1), _p = new THREE.Vector3(), _n3 = new THREE.Matrix3(), _c = new THREE.Color(), _v = new THREE.Vector3();
   const PIVOT = { body: [0, 0, 0], armL: [-.64, 1.52, 0], armR: [.64, 1.52, 0], legL: [-.22, .8, 0], legR: [.22, .8, 0] };
-  function partGeo(no, part, T, RUN) {
-    const def = OUTFITS[no], key = no + part + (def.teamless && !RUN ? '' : T);
+  function partGeo(no, part, T, RUN, flat) { // flat: a hat of the page's own goes on top, so the hair is pressed down
+    const def = OUTFITS[no], key = no + part + (def.teamless && !RUN ? '' : T) + (flat ? 'h' : '');
     let g = geoCache.get(key); if (g) return g;
     const pieces = def.pieces || (def.pieces = def.build());
     const list = RUN ? pieces : pieces.filter(p => p.part === part);
@@ -549,7 +549,7 @@ window.BlockFits = function (THREE) {
       src.dispose();
     }
     if (RUN) { // the person inside: neck, ears, nose and hair where the outfit leaves them bare
-      const hd = list.find(p => p.w === .54 && p.h === .48), bare = hd && hd.c === SKIN && /^face:/.test(hd.f || ''), G = hd && RUN.bits(T, bare, bare && !list.some(p => p.part === 'body' && p.y + p.h / 2 > 2.06));
+      const hd = list.find(p => p.w === .54 && p.h === .48), bare = hd && hd.c === SKIN && /^face:/.test(hd.f || ''), G = hd && RUN.bits(T, bare, bare && !list.some(p => p.part === 'body' && p.y + p.h / 2 > 2.06), flat);
       if (G) { const A = G.attributes, base = pos.length / 3, tc = new THREE.Color(T); for (let i = 0; i < A.position.count; i++) { pos.push(A.position.getX(i), A.position.getY(i), A.position.getZ(i)); nor.push(A.normal.getX(i), A.normal.getY(i), A.normal.getZ(i)); uv.push(PLAIN[0], PLAIN[1]); const t = A.tm.getX(i) > .5; col.push(A.color.getX(i) * (t ? tc.r : 1), A.color.getY(i) * (t ? tc.g : 1), A.color.getZ(i) * (t ? tc.b : 1)); glw.push(0); for (let k = 0; k < 4; k++) { ski.push(A.skinIndex.array[i * 4 + k]); skw.push(A.skinWeight.array[i * 4 + k]); } }
         for (let i = 0; i < G.index.count; i++) idx.push(base + G.index.array[i]); }
     }
@@ -593,15 +593,16 @@ window.BlockFits = function (THREE) {
     opts = opts || {};
     no = OUTFITS[no] ? no : 0;
     const T = /^#[0-9a-f]{6}$/i.test(color || '') ? color : '#ff5e6c';
-    if (av.__bf && av.__bf.no === no && av.__bf.T === T && !!av.__bf.ghost === !!opts.ghost) return no > 0;
+    const flat = !!(no && av.fig && av.hat && av.hatId !== 'halo' && !(OUTFITS[no] && OUTFITS[no].hat === false)); // a hat of the page's own on top
+    if (av.__bf && av.__bf.no === no && av.__bf.T === T && !!av.__bf.ghost === !!opts.ghost && av.__bf.flat === flat) return no > 0;
     undress(av);
     if (!no) return false;
     if (!av.__bfDispose) { const d = av.dispose; av.__bfDispose = true; if (d) av.dispose = function () { undress(av); return d.apply(av, arguments); }; }   // the page's dispose() takes the outfit off first
     const def = OUTFITS[no], glow = Math.max(opts.glow || 0, def.glow || 0);
     const mat = opts.ghost ? material(glow, opts.ghost, !!av.fig) : material(glow, 0, !!av.fig);
-    const w = { no, T, ghost: opts.ghost, meshes: [], hidden: [], ghostMat: opts.ghost ? mat : null };
+    const w = { no, T, flat, ghost: opts.ghost, meshes: [], hidden: [], ghostMat: opts.ghost ? mat : null };
     if (av.fig) { // the cartoon figure of runner.js: one mesh on its joints, so an outfit bends at the knees and elbows like it does
-      av.fig.wear(partGeo(no, 'fig', T, opts.run || av.run), mat, av.layer); w.restore = () => av.fig.bare(); if (opts.ghost) { const s = [av.shirt, av.pants]; av.shirt = av.pants = mat; w.restore = () => { av.fig.bare(); av.shirt = s[0]; av.pants = s[1]; }; }
+      av.fig.wear(partGeo(no, 'fig', T, opts.run || av.run, flat), mat, av.layer); w.restore = () => av.fig.bare(); if (opts.ghost) { const s = [av.shirt, av.pants]; av.shirt = av.pants = mat; w.restore = () => { av.fig.bare(); av.shirt = s[0]; av.pants = s[1]; }; }
       av.__bf = w; return true;
     }
     // hide the page's own body meshes (the pivots stay, so the page's animation moves the outfit)

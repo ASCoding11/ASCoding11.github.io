@@ -11,7 +11,8 @@
  *   MK.rock(seed, { w, h, d, c, cap, capAt, lite })    a boulder or a sea stack with flat broken faces; cap: colour of what lies on top
  *   MK.peak(seed, { w, h, rock, snow, snowAt, lite })  a mountain with ridges and a snow line
  *   MK.hill(seed, { w, h, d, low, top, lite })         a soft mound
- *   MK.block(w, h, d, r, uv)                           a box with truly rounded-off edges (only 44 triangles), one set of points per face
+ *   MK.block(w, h, d, r)                               a box with truly rounded-off edges (only 44 triangles), one set of points per face
+ *   MK.drum(r, h, seg, b)                              a cylinder with its rims rounded off the same way (seg x 8 triangles)
  */
 (function () {
   'use strict';
@@ -131,5 +132,22 @@
     for (let a = 0; a < 3; a++) { const b = (a + 1) % 3, c = (a + 2) % 3; for (const sa of [-1, 1]) for (const sb of [-1, 1]) { const q = [-1, 1].map((sc) => { const s = []; s[a] = sa; s[b] = sb; s[c] = sc; const i = at[key(face(a, sa), s)]; return [copy(i), copy(at[key(face(b, sb), s)], i)]; }); tri(q[0][0], q[1][0], q[1][1]); tri(q[0][0], q[1][1], q[0][1]); } }
     for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) { const s = [x, y, z], i = at[key(face(0, x), s)]; tri(copy(i), copy(at[key(face(1, y), s)], i), copy(at[key(face(2, z), s)], i)); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(nor), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(uv), 2)); g.setIndex(idx); g.userData.r = r; return g;
+  };
+
+  // A cylinder with both rims cut off at b and shaded round. Its own faces (caps, then the side) come first, with
+  // CylinderGeometry's kind of uv; the points of the cut rims start at userData.rim.
+  MK.drum = function (r, h, seg, b) {
+    b = Math.min(b == null ? 0.07 : b, 0.24 * Math.min(r * 2, h)); const pos = [], nor = [], uv = [], idx = [], y = h / 2;
+    const put = (a, q, py, n, u, v) => { pos.push(Math.cos(a) * q, py, Math.sin(a) * q); nor.push(...n); uv.push(u, v); return pos.length / 3 - 1; }, ang = (j) => j / seg * TAU;
+    for (const s of [1, -1]) {
+      const c = put(0, 0, y * s, [0, s, 0], 0.5, 0.5); for (let j = 0; j <= seg; j++) { const a = ang(j), k = 1 - b / r; put(a, r - b, y * s, [0, s, 0], 0.5 + Math.cos(a) * 0.5 * k, 0.5 + Math.sin(a) * 0.5 * k); }
+      for (let j = 0; j < seg; j++) s > 0 ? idx.push(c, c + 2 + j, c + 1 + j) : idx.push(c, c + 1 + j, c + 2 + j);
+    }
+    const band = (y0, q0, n0, y1, q1, n1) => { // from the lower ring to the upper one
+      const o = pos.length / 3; for (let j = 0; j <= seg; j++) { const a = ang(j), c = Math.cos(a), s = Math.sin(a); put(a, q0, y0, [c * n0[0], n0[1], s * n0[0]], j / seg, (y0 + y) / h); put(a, q1, y1, [c * n1[0], n1[1], s * n1[0]], j / seg, (y1 + y) / h); }
+      for (let j = 0; j < seg; j++) { const i = o + j * 2; idx.push(i, i + 1, i + 3, i, i + 3, i + 2); }
+    };
+    band(b - y, r, [1, 0], y - b, r, [1, 0]); const rim = pos.length / 3; band(y - b, r, [1, 0], y, r - b, [0, 1]); band(-y, r - b, [0, -1], b - y, r, [1, 0]);
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(nor), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(uv), 2)); g.setIndex(idx); g.userData.r = b; g.userData.rim = rim; return g;
   };
 })();
