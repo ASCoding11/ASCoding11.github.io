@@ -153,6 +153,12 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 textarea{width:100%;min-height:70px;border-radius:12px;border:1px solid var(--line);padding:8px;font:12px monospace}
 input[type=range]{width:160px;accent-color:var(--ink)}
 #title .card{width:min(480px,100%)}
+/* Customize: the panel moves aside so the car stays in view */
+#panel.look{background:none;justify-content:flex-end;align-items:stretch}
+#panel.look .card{width:min(430px,48vw)}
+body.studio :is(#till,#found,#boosts,#hObj,#guide,#prompt,#mAd,#mBoost,#touch,#mHint){visibility:hidden}
+#panel.look #tabs{flex-wrap:nowrap;overflow-x:auto}
+@media (max-width:700px) and (orientation:portrait){#panel.look{align-items:flex-end}#panel.look .card{width:100%;max-height:56%}}
 #title .hero{background:linear-gradient(135deg,#1d2b44,#2d4a76 60%,#d8b04a);color:#fff;padding:22px 20px 18px}
 #title .hero h1{font-size:46px;line-height:1}
 #title .hero p{margin:6px 0 0;color:#dfe8f5}
@@ -353,11 +359,13 @@ b.red,.ds b.red{color:#e8455b}
   #toasts{top:calc(118px + var(--st))}
   #banner .b1{font-size:34px}
   #banner .b2{font-size:14px}
-  #title .hero h1{font-size:38px}
+  #title .hero h1{font-size:34px}
+  #title .hero{padding:12px 20px 10px}
+  #title .mini p{margin:0;font-size:13.5px;line-height:1.35}
   .mb{height:32px}
   #tStick{width:104px;height:104px;bottom:calc(12px + var(--sb))}
   #tAct{width:72px;height:72px;bottom:calc(14px + var(--sb))}
-  #tJump{right:calc(100px + var(--sr));bottom:calc(10px + var(--sb));width:52px;height:52px}
+  #tJump{right:calc(100px + var(--sr));bottom:calc(10px + var(--sb));width:52px;height:52px;font-size:10px}
   #tGas{width:70px;height:70px;bottom:calc(14px + var(--sb))}
   #tBrake{right:calc(98px + var(--sr));bottom:calc(10px + var(--sb));width:56px;height:56px}
   #tExit{bottom:calc(96px + var(--sb));width:46px;height:46px}
@@ -490,7 +498,7 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
 
   <div class="overlay" id="title">
     <div class="card">
-      <div class="hero"><div class="burst"></div><h1>Idle Garage Tycoon</h1><p>Start with a rusty two-bay garage and one old hatchback. Build it into a hypercar empire.</p></div>
+      <div class="hero"><div class="burst"></div><h1>Idle Garage Tycoon</h1><p>Start with a rusty one-bay garage and one old hatchback. Build it into a hypercar empire.</p></div>
       <div class="mini">
         <div class="keys kbonly"><kbd>W A S D</kbd> walk or drive · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump / drift · <kbd>E</kbd> use, hold to work · <kbd>F</kbd> leave a car · <kbd>R</kbd> reset car · move the mouse to look · <kbd>Tab</kbd> hold for the cursor · <kbd>B</kbd> business · <kbd>C</kbd> cars</div>
         <p>Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.</p>

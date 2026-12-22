@@ -76,7 +76,7 @@
     { id: 'parking', name: 'Customer parking', stage: 1, cost: 1000, need: ['wait'], desc: 'Room for more cars: 30% more customers.' },
     // Stage 2: professional repair shop
     { id: 'expand', name: 'Garage expansion', stage: 2, cost: 2200, need: ['parking'], desc: 'Rebuild the garage with a third bay. Opens bodywork and paint.', big: true },
-    { id: 'staff', name: 'Staff room', stage: 2, cost: 3800, need: ['expand'], desc: 'Hire more staff in the Business panel.' },
+    { id: 'staff', name: 'Staff room', stage: 2, cost: 3800, need: ['expand'], desc: 'Hire more staff in the Staff panel.' },
     { id: 'valet', name: 'Hire a valet', stage: 2, cost: 4800, need: ['staff'], hire: 'valet', desc: 'Parks the next car the moment a bay is free, and takes finished cars away.' },
     { id: 'bay4', name: 'Fourth bay', stage: 2, cost: 6500, need: ['staff'], desc: 'One more bay.' },
     { id: 'breakroom', name: 'Break room', stage: 2, cost: 8500, need: ['bay4'], desc: 'Coffee and a bench: helpers slack off far less, and only take short breaks.' },
@@ -96,7 +96,7 @@
     { id: 'fountain', name: 'Fountain plaza', stage: 4, cost: 2800000, need: ['gallery'], desc: 'Landscaping and a fountain: 15% more buyers.' },
     { id: 'coast', name: 'Open Harbor Row', stage: 4, cost: 4500000, need: ['gallery'], lvl: 6, desc: 'Unlock the coast district: richer customers and a new lot.', big: true },
     // Stage 5: automotive corporation
-    { id: 'track', name: 'Ridge Circuit grandstand', stage: 5, cost: 12000000, need: ['coast'], desc: 'Opens the Ridge Circuit race. Race prizes x2.', big: true },
+    { id: 'track', name: 'Ridge Circuit grandstand', stage: 5, cost: 12000000, need: ['coast'], desc: 'Opens the Ridge Circuit race. Town Sprint prizes x2.', big: true },
     { id: 'parts', name: 'Parts works', stage: 5, cost: 25000000, need: ['coast'], desc: 'A factory that makes performance kits and sells them.', big: true },
     { id: 'hq', name: 'Corporate headquarters', stage: 5, cost: 60000000, need: ['parts'], desc: 'All staff 25% faster. All sales 10% higher.', big: true },
     // Stage 6: hypercar empire (Harbor Row)
@@ -256,7 +256,8 @@
   ];
 
   /* Objectives: a checklist, one at a time (the HUD shows it with the next two). Checked by core.js (OBJ there);
-     cash is the reward, paid the moment it is ticked. The early ones come every few seconds on purpose. */
+     cash is the reward, paid the moment it is ticked. The early ones come every few seconds on purpose. The save holds
+     the place in this list (S.obj), so moving one needs a step in core.js sanitize (S.objV says which order it counts in). */
   D.OBJECTIVES = [
     { id: 'serve1', text: 'Fix your first car (hold E at the bay)', touch: 'Fix your first car (hold USE at the bay)', cash: 10 },
     { id: 'tools', text: 'Buy the tool rack (step on its pad)', cash: 15 },
@@ -265,8 +266,8 @@
     { id: 'collect', text: 'Collect the coins in the cash register', cash: 30 },
     { id: 'serve10', text: 'Fix 10 cars', cash: 60 },
     { id: 'lift', text: 'Install the vehicle lift', cash: 60 },
-    { id: 'combo', text: 'Fix cars back to back for a x1.5 combo', cash: 80 },
-    { id: 'sign', text: 'Give the garage fresh paint and a sign', cash: 100 },
+    { id: 'combo', text: 'Fix 3 cars in a row yourself', cash: 40 },
+    { id: 'sign', text: 'Give the garage fresh paint and a sign', cash: 140 },
     { id: 'cashier', text: 'Hire a cashier to empty the register', cash: 120 },
     { id: 'mech2', text: 'Hire a second mechanic', cash: 160 },
     { id: 'drive', text: 'Drive your old Kettle (press E next to it)', touch: 'Drive your old Kettle (tap USE next to it)', cash: 100 },
@@ -275,7 +276,6 @@
     { id: 'gift', text: 'Grab a gift box on the lot', cash: 150 },
     { id: 'sprint', text: 'Finish the Town Sprint (drive to the start arch)', cash: 300 },
     { id: 'expand', text: 'Build the garage expansion', cash: 400 },
-    { id: 'staff', text: 'Hire a third mechanic', cash: 500 },
     { id: 'valet', text: 'Hire a valet', cash: 700 },
     { id: 'train', text: 'Train a helper (Staff panel)', cash: 600 },
     { id: 'breakroom', text: 'Build the break room', cash: 1000 },
@@ -288,6 +288,7 @@
     { id: 'sell1', text: 'Sell a car from the showroom', cash: 4000 },
     { id: 'foreman', text: 'Hire a foreman', cash: 5000 },
     { id: 'custom', text: 'Customize a car', cash: 6000 },
+    { id: 'staff', text: 'Hire a third mechanic (Staff panel)', cash: 500 },
     { id: 'rep5', text: 'Reach reputation level 5', cash: 12000 },
     { id: 'glass', text: 'Build the glass luxury showroom', cash: 40000 },
     { id: 'coast', text: 'Open Harbor Row', cash: 100000 },
@@ -298,10 +299,11 @@
   ];
 
   /* The rush: what makes quick play pay more. COMBO: each car you finish yourself within COMBO.gap seconds of the
-     last adds a step (up to max); pay x (1 + per x steps). LUCKY: a golden customer every min..max seconds pays
+     last adds a step (up to max); pay x (1 + per x steps). The objective asks for something easier: row cars of your
+     own, each within rowGap seconds (with one bay of your own the next car needs 13 to 16 s, longer than the combo's gap). LUCKY: a golden customer every min..max seconds pays
      mult x the job and a tip worth tip seconds of income. GIFT: a gift box drops on the lot every min..max seconds,
      stays life seconds, and holds secs seconds of income (at least least). */
-  D.COMBO = { gap: 9, per: 0.1, max: 10 };
+  D.COMBO = { gap: 9, per: 0.1, max: 10, row: 3, rowGap: 25 };
   D.LUCKY = { min: 70, max: 130, mult: 4, tip: 20 };
   D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8 };
 

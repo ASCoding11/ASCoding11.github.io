@@ -50,7 +50,7 @@
       up: {}, cars: [{ uid: 1, id: 'kettle', c: Object.assign({}, LOOKS, { paint: -1 }), gal: false }], stock: [], seen: { kettle: 1 },
       resto: null, cust: [], buyers: [], kits: 0, washT: 0, shipT: 30, kitT: 0, arriveT: 0, buyT: 10, uidN: 10, time: 0,
       stats: { serve: 0, restore: 0, sell: 0, race: 0, custom: 0, contracts: 0, collect: 0, prestige: 0, drove: 0, gifts: 0, lucky: 0, woke: 0 },
-      races: {}, contracts: { offer: [], active: [], done: {} }, obj: 0, ach: {}, boosts: {}, redeemed: [], gifts: {},
+      races: {}, contracts: { offer: [], active: [], done: {} }, obj: 0, objV: 2, ach: {}, boosts: {}, redeemed: [], gifts: {},
       lastSeen: 0, cycleN: 0, fpAll: 0
     };
   }
@@ -60,6 +60,8 @@
     if (!o || typeof o !== 'object') return S;
     ['cash', 'till', 'life', 'cycle', 'rep', 'fp', 'kits', 'washT', 'shipT', 'kitT', 'arriveT', 'buyT', 'time', 'lastSeen', 'cycleN'].forEach(function (k) { S[k] = num(o[k], S[k]); });
     S.uidN = Math.max(10, num(o.uidN, 10)); S.obj = Math.min(D.OBJECTIVES.length, Math.floor(num(o.obj)));
+    // the third mechanic moved from place 17 to 29 (Dec 2026): a save that counted in the old order keeps its objective
+    if (num(o.objV) < 2 && S.obj > 17 && S.obj <= 29) S.obj--;
     if (o.built) for (var k in o.built) if (PAD[k] && o.built[k]) S.built[k] = 1;
     if (o.staff) for (k in S.staff) S.staff[k] = Math.floor(num(o.staff[k]));
     if (o.up) for (k in o.up) if (UPG[k]) S.up[k] = Math.min(UPG[k].max, Math.floor(num(o.up[k])));
@@ -113,7 +115,7 @@
     var now = opts.now || function () { return Date.now(); };
     core.now = now;
     var rnd = opts.random || Math.random;
-    var srcSum = {}, srcRate = {};   // income by source: this second's sum, and a slow average a second
+    var srcSum = {}, srcRate = {}, srcW = 0;   // income by source: this second's sum, a slow average a second, and how much of that average is filled in (0 to 1), so the Business panel is right soon after a load
     var win = [], winT = 0, winSum = 0, svcSum = 0, svc = 0;    // income per second over the last 20 s of business time
     var offAcc = null;                       // while running offline time: where its money went
     function emit(e) { core.ev.push(e); if (core.ev.length > 200) core.ev.shift(); }
@@ -199,7 +201,7 @@
         if (sl) {
           sl.t += dt;
           if (sl.t >= sl.max) { delete slack[k]; slackNext[k] = slackGap(); emit({ t: 'slackEnd', key: k }); }
-          else if (S.staff.foreman > 0 && sl.t >= D.SLACK.foreman / core.trainMult('foreman')) core.wake(k, 'foreman');
+          else if (S.staff.foreman > 0 && sl.t >= D.SLACK.foreman / (core.trainMult('foreman') * core.staffMult())) core.wake(k, 'foreman');
           return;
         }
         if (slackNext[k] == null) {   // the very first slacker of a new game comes soon, so the player meets the idea
@@ -263,11 +265,11 @@
       return out;
     };
     // the combo: your own finished cars, each within D.COMBO.gap seconds of the last
-    core.combo = { n: 0, t: -1, best: 0 };
+    core.combo = { n: 0, t: -1, best: 0, row: 0 };   // row: your own cars in a row, for the objective (D.COMBO.rowGap)
     core.comboMult = function () { return 1 + D.COMBO.per * core.combo.n; };
     function finishJob(c, byMe) {
       var j = JOB[c.job], tip = 0;
-      if (byMe) { core.combo.n = core.combo.t >= 0 && S.time - core.combo.t <= D.COMBO.gap ? Math.min(D.COMBO.max, core.combo.n + 1) : 0; core.combo.t = S.time; core.combo.best = Math.max(core.combo.best, core.combo.n); }
+      if (byMe) { core.combo.row = core.combo.t >= 0 && S.time - core.combo.t <= D.COMBO.rowGap ? core.combo.row + 1 : 1; core.combo.n = core.combo.t >= 0 && S.time - core.combo.t <= D.COMBO.gap ? Math.min(D.COMBO.max, core.combo.n + 1) : 0; core.combo.t = S.time; core.combo.best = Math.max(core.combo.best, core.combo.n); }
       var pay = j.pay * core.payMult(c.vip) * (byMe ? core.comboMult() : 1);
       if (c.lucky) { pay *= D.LUCKY.mult; tip = Math.max(50, core.liveRate() * D.LUCKY.tip); S.stats.lucky = (S.stats.lucky || 0) + 1; }
       earn(pay, 'service', byMe ? 'hand' : 'till');
@@ -302,7 +304,7 @@
         }
       }
       // auto-restore: the restorers buy the next wreck and send finished cars to the showroom (or the collection)
-      if (S.auto.resto && S.staff.restorer > 0 && has('resto') && (restoT += dt) >= 2) {
+      if (!core.hold && S.auto.resto && S.staff.restorer > 0 && has('resto') && (restoT += dt) >= 2) {
         restoT = 0;
         if (core.restoreReady()) core.finishRestore(!has('show'));
         else if (!S.resto) {
@@ -312,12 +314,14 @@
         }
       }
       // the foreman: every few seconds, the cheapest upgrade or training within the budget
-      if (S.staff.foreman > 0 && S.auto.foreman) {
-        foreT += dt * core.trainMult('foreman') * S.staff.foreman;
+      if (!core.hold && S.staff.foreman > 0 && S.auto.foreman) {
+        foreT += dt * core.trainMult('foreman') * core.staffMult() * S.staff.foreman;
         if (foreT >= D.FOREMAN.every) { foreT = 0; foremanBuy(); }
       }
     }
     var cashT = 0, restoT = 0, foreT = 0;
+    // true while the shop is open (game.js): the staff spend nothing, so the cash a Buy now pack tops up is still there
+    core.hold = false;
     core.foremanPick = function () {
       var best = null;
       D.UPGRADES.forEach(function (u) { if (u.need && !has(u.need)) return; var q = core.upgradeQuote(u.id, 1); if (q.n && (!best || q.cost < best.cost)) best = { kind: 'up', id: u.id, cost: q.cost }; });
@@ -441,7 +445,7 @@
        tunnel), the dealership, the gallery, the parts works, then one line for each division. */
     core.incomeBy = function () {
       var out = [], tot = 0;
-      function add(id, name, keys, ok) { if (!ok) return; var r = 0; keys.forEach(function (k) { r += srcRate[k] || 0; }); out.push({ id: id, name: name, rate: r }); tot += r; }
+      function add(id, name, keys, ok) { if (!ok) return; var r = 0; keys.forEach(function (k) { r += srcRate[k] || 0; }); r /= Math.max(0.2, srcW); out.push({ id: id, name: name, rate: r }); tot += r; }
       add('garage', 'Garage', ['service', 'detail', 'wash'], true);
       add('dealer', 'Dealership', ['sales'], has('show'));
       add('gallery', 'Collector gallery', ['gallery'], has('gallery'));
@@ -499,7 +503,7 @@
       return { ok: true };
     };
     function stepResto(dt) {
-      if (S.resto && S.staff.restorer > 0 && !core.restoreReady())
+      if (S.resto && S.staff.restorer > 0 && !core.restoreReady() && (S.resto.paid || !core.hold))
         restoreAdd(dt * STAFF.restorer.speed * roleWork('restorer', S.staff.restorer) * core.trainMult('restorer') * core.staffMult() * core.restoreSpeed() * upMult('resgear') * core.workMult());
     }
 
@@ -671,7 +675,7 @@
       var u = UPG[id], L = S.up[id] || 0;
       // the kit counts levels from 1 (cost(c0, g, L) is the price at level L); ours start at 0, so shift by one
       var n = T.qty(mode, u.c0, u.g, L + 1, S.cash, u.max + 1, MS1);
-      return { n: n, cost: Math.ceil(T.bulk(u.c0, u.g, L + 1, n)), level: L, next: T.next(L, D.MILESTONES) };
+      return { n: n, cost: Math.ceil(T.bulk(u.c0, u.g, L + 1, n)), level: L, next: T.next(L, D.MILESTONES.filter(function (m) { return m <= u.max; })) };
     };
     core.upgrade = function (id, mode) {
       var u = UPG[id]; if (!u || (u.need && !has(u.need))) return { ok: false, why: 'Not open yet' };
@@ -760,7 +764,7 @@
     core.distinctOwned = function () { var o = {}; S.cars.forEach(function (c) { o[c.id] = 1; }); return Object.keys(o).length; };
     var OBJ = {
       serve1: function () { return S.stats.serve >= 1; }, tools: function () { return has('tools'); }, serve10: function () { return S.stats.serve >= 10; },
-      lift: function () { return has('lift'); }, combo: function () { return core.combo.best >= 5; }, parking: function () { return has('parking'); },
+      lift: function () { return has('lift'); }, combo: function () { return core.combo.row >= D.COMBO.row || S.staff.mechanic >= core.bays(); }, parking: function () { return has('parking'); },
       gift: function () { return (S.stats.gifts || 0) >= 1; }, lucky: function () { return (S.stats.lucky || 0) >= 1; },
       bay2: function () { return has('bay2'); }, mech1: function () { return S.staff.mechanic >= 1; }, drive: function () { return S.stats.drove >= 1; },
       collect: function () { return S.stats.collect >= 1 || core.perks.auto || S.staff.cashier > 0; }, sprint: function () { return !!(S.races.sprint && S.races.sprint.best); },
@@ -810,7 +814,7 @@
       stepSlack(dt); stepService(dt); stepCrew(dt); stepMachines(dt); stepResto(dt); stepSales(dt); stepRush(dt);
       goalT += dt; if (goalT >= 0.5) { goalT = 0; stepContracts(); stepGoals(); }
       winT += dt;
-      if (winT >= 1) { win.push(winSum / winT); winSum = 0; winT = 0; if (win.length > 30) win.shift(); var s = 0; win.forEach(function (x) { s += x; }); core.rate = s / win.length; svc = svc * 0.97 + svcSum * 0.03; svcSum = 0; for (var sk in srcRate) if (!(sk in srcSum)) srcSum[sk] = 0; for (sk in srcSum) { srcRate[sk] = srcRate[sk] == null ? srcSum[sk] * 0.2 : srcRate[sk] * 0.965 + srcSum[sk] * 0.035; } srcSum = {}; }
+      if (winT >= 1) { win.push(winSum / winT); winSum = 0; winT = 0; if (win.length > 30) win.shift(); var s = 0; win.forEach(function (x) { s += x; }); core.rate = s / win.length; svc = svc * 0.97 + svcSum * 0.03; svcSum = 0; srcW = srcW * 0.965 + 0.035; for (var sk in srcRate) if (!(sk in srcSum)) srcSum[sk] = 0; for (sk in srcSum) { srcRate[sk] = srcRate[sk] == null ? srcSum[sk] * (srcW < 0.2 ? 0.035 : 0.2) : srcRate[sk] * 0.965 + srcSum[sk] * 0.035; } srcSum = {}; }
       for (var k in S.boosts) if (S.boosts[k].until <= tnow()) { delete S.boosts[k]; if (!offAcc) emit({ t: 'boostEnd', id: k }); }
     };
 
@@ -828,10 +832,13 @@
       core.ev = core.ev.filter(function (e) { return e.t === 'ach' || e.t === 'obj' || e.t === 'level' || e.t === 'contract'; });
       return { away: seconds, eff: eff, total: acc.total, gross: eff ? acc.total / eff : 0, by: acc.by, spent: Math.max(0, cash0 + acc.total - S.cash), till: till0 };
     }
+    // A clock set back does not move lastSeen back (setting it forward again would pay for the same hours twice), unless
+    // it is more than two days out: then the old time was the wrong one.
+    function seen(t) { return S.lastSeen > t && S.lastSeen - t < 172800000 ? S.lastSeen : t; }
     // Pays for the time since lastSeen, once: lastSeen moves to now before anything else can run.
     core.welcomeBack = function () {
       var t = now(), secs = T.away(S.lastSeen, t, core.offlineCap()), raw = S.lastSeen > 0 ? Math.max(0, (t - S.lastSeen) / 1000) : 0;
-      S.lastSeen = t;
+      S.lastSeen = t = seen(t);
       if (secs < 60) return null;
       // boosts count down while away (their expiry is a real time, so nothing to do) ; only automated work runs
       var r = runAway(secs, core.offlineEff());
@@ -839,7 +846,7 @@
       S.lastSeen = t;
       return r;
     };
-    core.touch = function () { S.lastSeen = now(); };
+    core.touch = function () { S.lastSeen = seen(now()); };
     core.skipTime = function (seconds) {
       seconds = Math.min(T.safe(seconds), 7 * 86400);
       var keep = S.lastSeen; S.lastSeen = now();
@@ -859,7 +866,7 @@
       S.cash = 500 * fpl('capital');
       if (fpl('garage')) { S.built.tools = 1; S.built.bay2 = 1; }
       if (fpl('crew')) startCrew();
-      S.stats.prestige++; srcRate = {}; srcSum = {}; win = []; core.rate = 0; svc = 0; svcSum = 0;
+      S.stats.prestige++; srcRate = {}; srcSum = {}; srcW = 0; win = []; core.rate = 0; svc = 0; svcSum = 0;
       core.gift = null; giftT = D.GIFT.min; luckyDue = false; core.combo.n = 0; slack = {}; burst = {}; slackNext = {}; run = null;   // nothing of the old company's lot carries over
       S.lastSeen = now();
       spawnCustomer('bay').bay = 0;
@@ -933,7 +940,23 @@
     return core;
   }
 
-  var api = { makeCore: makeCore, sanitize: sanitize, migrate: migrate, VERSION: VERSION, fresh: fresh };
+  /* The page's one way to write the save (game.js). save() runs every 5 s, after each purchase and as the page closes;
+     replace(code) puts a pasted save code in its place, and wipe() deletes it. After either one the page reloads, and
+     nothing it still holds may be written over the result, so save() does nothing from then on. */
+  function makeSaver(store, core) {
+    var api = {
+      done: false,
+      save: function () { if (api.done) return false; core.touch(); return store.save(core.S); },
+      replace: function (text) {
+        var o = store.importText(text); if (!o || api.done) return false;
+        api.done = !!store.save(sanitize(o)); return api.done;
+      },
+      wipe: function () { api.done = true; store.wipe(); }
+    };
+    return api;
+  }
+
+  var api = { makeCore: makeCore, makeSaver: makeSaver, sanitize: sanitize, migrate: migrate, VERSION: VERSION, fresh: fresh };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.GH = root.GH || {}; for (var k in api) root.GH[k] = api[k]; }
 })(typeof window !== 'undefined' ? window : globalThis);

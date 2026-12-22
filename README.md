@@ -154,11 +154,11 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
     - the far lands (Frost Ridge, Ember Canyon and starwood open in order, new trees only at the end of the list), best wood first (a dearer piece pushes into a full pile and is cut and shelved first, lumberjacks move to the newest grove, most customers ask for the newest wood, the newest wood takes most of the sales), and helpers never standing inside a building;
     - away earnings (with a cashier and before one, the 3 h cap), saves including the line and the helpers' loads, old and junk saves, determinism, passes (Mega Profits ×2 and ×4 with x2, unknown perks harmless), helper caps (normal max, +1 per Extra Hands, single posts stay one, never taken away), hooks, and Legacy (points, seeds, every upgrade's price and effect, Head start and Old friends, a second camp reaching the forest in well under half the time, and saves from before seeds);
     - a 100-minute pacing bot. It prints first money, first pad, first helper, each area, each wood, every hire with the gaps between them, and each hire's cost in seconds of income, and checks that hires come more slowly later on, that the forest, workshop and hills come inside 9, 16 and 30 minutes, redwood inside about an hour and Frost Ridge inside 100 minutes with no Legacy at all.
-- `e63334287a3deaa3/gearhead/`: Idle Garage Tycoon (formerly Gearhead; **preview, admin page only** until payments are open to everyone: `../tycoon-gate.js`, the first script in its `<head>`, sends anyone without the `tycoons:preview` flag, which the admin page's "Idle Garage Tycoon (preview)" button sets, to the Back Room; while it is a preview it has no Back Room card, phone row, typed address or What's new entry, and their texts wait in `tycoon-launch.md`), a bright, candy-coloured third-person 3D garage tycoon built for a fast, happy start: start with a rusty two-bay garage and one old hatchback (the Kettle) on Maple Street and build it up pad by pad into a hypercar dealership, a collector gallery and a second district on the coast, Harbor Row (three.js: the site's r187 build `/lib/three/r187/three.min.js` with its r128 layer, then `../autores.js`, then `../tycoon.js`, `../wallet.js`, `../tycoon-shop.js` and `../tycoon-ads.js`; no Firebase, no rooms, no banner ads, only rewarded ads the player chooses to watch; `stats.js` counts play time under `gearhead`). **Cars**: every car is made by `../carkit.js` (`M.car` in `js/models.js`; `SHAPE` there picks the ready body for each kind of car, while length, width, axles and wheel size still come from the `B` table, which parking and driving use). Shapes are kept per car, colour and look, customers' cars and phones get the lighter version (`M.lowCars`), and the game sets `MK.linear = false` because it writes its colours straight to the screen.
+- `e63334287a3deaa3/gearhead/`: Idle Garage Tycoon (formerly Gearhead; **preview, admin page only** until payments are open to everyone: `../tycoon-gate.js`, the first script in its `<head>`, sends anyone without the `tycoons:preview` flag, which the admin page's "Idle Garage Tycoon (preview)" button sets, to the Back Room; while it is a preview it has no Back Room card, phone row, typed address or What's new entry, and their texts wait in `tycoon-launch.md`), a bright, candy-coloured third-person 3D garage tycoon built for a fast, happy start: start with a rusty one-bay garage and one old hatchback (the Kettle) on Maple Street and build it up pad by pad into a hypercar dealership, a collector gallery and a second district on the coast, Harbor Row (three.js: the site's r187 build `/lib/three/r187/three.min.js` with its r128 layer, then `../autores.js`, then `../tycoon.js`, `../wallet.js`, `../tycoon-shop.js` and `../tycoon-ads.js`; no Firebase, no rooms, no banner ads, only rewarded ads the player chooses to watch; `stats.js` counts play time under `gearhead`). **Cars**: every car is made by `../carkit.js` (`M.car` in `js/models.js`; `SHAPE` there picks the ready body for each kind of car, while length, width, axles and wheel size still come from the `B` table, which parking and driving use). Shapes are kept per car, colour and look, customers' cars and phones get the lighter version (`M.lowCars`), and the game sets `MK.linear = false` because it writes its colours straight to the screen.
   - **Files.**
     - `index.html`: markup, styles, HUD, panels and touch controls.
     - `es.js`: its Spanish, through `BackRoomLang.add`.
-    - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 71 tests of the economy with no browser, including the helper caps, Extra Hands and Mega Profits, the divisions, Motor Valley, the Founder bonus and its save migration, and a pacing bot that buys every helper and plays on to the Gigaplant; add `--pace` to print its timeline, each helper's purchase time and price, and the Motor Valley long tail.
+    - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 81 tests of the economy and saving with no browser, including two tabs on one save, Load code, the helper caps, Extra Hands and Mega Profits, the divisions, Motor Valley, the Founder bonus and its save migration, and a pacing bot that buys every helper and plays on to the Gigaplant; add `--pace` to print its timeline, each helper's purchase time and price, and the Motor Valley long tail.
     - Plain scripts in `js/`, loaded in this order:
       - `data.js`: every number and list. 7 rarities, 16 cars, 10 jobs, 41 pads, 12 divisions (`DIVISIONS`), 8 kinds of helper (`STAFF`, with training costs), `TRAIN`, `PAYROLL`, `STAGE_PAY`, `CHANGE`, `CASHIER`, `DETAIL`, `SLACK`, `FOREMAN`, `OFFLINE`, upgrades, restoration stages, customization, 2 races, contracts, 9 Founder upgrades (with `LEGACY`, `FOUND_POW` and `FOUND_MIN` for the Founder bonus), 37 objectives with rewards, 22 achievements, and the rush settings `COMBO`, `LUCKY` and `GIFT`. Adding a car or pad needs no other change; a new pad also wants a place in `world.js`'s `PADPOS`.
       - `core.js`: the whole business as plain JavaScript, node-loadable, with no three.js (`GH.makeCore(saved, {now, random})`).
@@ -176,7 +176,7 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
   - **Play.**
     - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look).
     - Hold E at a bay with a customer car to do the job; the money goes straight to cash. Staff takings go to the cash register, which you walk onto to collect.
-    - Pads glow on the lot with a price card and a beam: green with a bouncing arrow when you can afford them, orange with a savings bar when you can't, purple when locked. Walking onto one buys it. Big buildings ask first, and Settings can switch to press-E-to-buy.
+    - Pads glow on the lot with a price card and a beam: green with a bouncing arrow when you can afford them, orange with a savings bar when you can't, purple when locked. Walking onto one buys it, or if you wait on it, it buys when the cash comes in (`padArm` in `game.js`: only a pad you walked onto yourself, once per step on, never behind the shop). Big buildings ask first, and Settings can switch to press-E-to-buy.
     - Stages: backyard garage, painted garage with a sign, expanded service center (4 then 6 bays), restoration bay, showroom, customization studio, outdoor lot, lounge, glass luxury showroom, collector gallery, fountain plaza, Harbor Row (the gate arm on the coast road opens), Ridge Circuit grandstand, parts works, headquarters, hypercar pavilion, car elevator tower, cliffside estate, private marina, then Motor Valley: the valley and its toll road, design studio, engine plant, wind tunnel, motor museum, grand arena and gigaplant.
     - Departments:
       - Service: bays and jobs.
@@ -189,7 +189,7 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
       - Races.
     - Cars: Kettle, Sprig, Haulwell, Meridian, Zest, Ridgeback, Vela, Brawler (gold on the Town Sprint), Mudlark, Regent, Sovereign, Halcyon (gold on the Ridge Circuit), Vortexa, Apex Nova, Aurora Zero (own 12 cars and found a company once) and Founder 01 (perk only). Names and shapes are invented; there are no real brands.
   - **The rush.**
-    - **Combo** (`D.COMBO`): each car you finish yourself within 9 s of the last adds x0.1 to its pay, up to x2.0. A chip with a draining bar shows it, and a banner appears at x1.5 and x2.0. Staff work never combos.
+    - **Combo** (`D.COMBO`): each car you finish yourself within 9 s of the last adds x0.1 to its pay, up to x2.0. A chip with a draining bar shows it, and a banner appears at x1.5 and x2.0. Staff work never combos. The objective is separate (`core.combo.row`): 3 cars in a row by yourself, each within 25 s of the last, and it passes by itself once a mechanic holds every bay.
     - **Lucky customer** (`D.LUCKY`): every 70–130 s of play the next customer is a golden car with a LUCKY tag and sparkles. It pays 4x plus a tip of 20 s of what the business earns now (`core.liveRate`, at least $50; the tip is its own income source, `tip`), and triples the reputation.
     - **Gift box** (`D.GIFT`): after your 3rd car, a box drops on the lot every 45–90 s at one of 8 spots (`L.GIFTS`). It stays for 40 s and pays 25 s of what the business earns now (`core.liveRate`, at least $25) when you walk into it (`core.openGift`). Neither is sized by lifetime earnings any more, so a new company does not open on a windfall from the old one, and founding clears a box left on the lot.
     - None of the three runs while you are away.
@@ -199,7 +199,7 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
   - **Helpers and slacking.**
     - Every helper is bought, never free. Pads hire the first of each: Hire a mechanic, Hire a cashier, Hire a second mechanic, Hire a valet, Hire a detailer and Hire a foreman; the Break room is a pad too. More come from the Staff panel (`H`, or the Staff button) as buildings open slots.
     - **Caps.** Each role has a normal max from the buildings (`core.staffBase(role)`), and `core.staffCap(role)` adds 1 for each Extra Hands pass owned (`crew1`–`crew3`, `core.crewExtra()`), so up to +3. A role at its cap shows "Max", and `core.hire` refuses past it. While the shop is open to the player, one "Need more people?" row at the top of the Staff panel offers the next Extra Hands pass ("+1 🥭 71", `TycoonShop.open('crew')`). Staff are never taken away: a save with more helpers than the cap (or one that loses a pass) keeps them all. Mechanics past the number of bays are assistants, each adding 25% to the bays' work (`core.mechAssist`), and every foreman counts.
-    - Mechanics work bays. The cashier empties the register every 8 s. The valet brings the next car into a free bay at once (without one a bay stands empty 3 s between cars) and runs to it. The detailer polishes each finished car for 30% more, into the register. Restorers can buy wrecks (up to 20% of cash) and finish them for the showroom by themselves (auto-restore, on by default). The foreman buys the cheapest upgrade or training within 10/25/50% of your cash every 5 s (on/off), and wakes slackers. Each walks where they work.
+    - Mechanics work bays. The cashier empties the register every 8 s. The valet brings the next car into a free bay at once (without one a bay stands empty 3 s between cars) and runs to it. The detailer polishes each finished car for 30% more, into the register. Restorers can buy wrecks (up to 20% of cash) and finish them for the showroom by themselves (auto-restore, on by default). The foreman buys the cheapest upgrade or training within 10/25/50% of your cash every 5 s (on/off), and wakes slackers; training, the headquarters and the Speed Pass make both faster, like everyone else's work. While the shop is open (`core.hold`) nobody spends your cash, so a Buy now pack still covers what it is for. Each walks where they work.
     - Training (Staff panel, `core.train`): +12% speed a level, doubled at levels 10, 25 and 40 (the max).
     - Slacking (`D.SLACK`, runtime only, never saved): every 60–120 s of play each helper may nap ("Zzz"), play on their phone or lean on a car for up to 20 s, and their work stops. The first one comes 40–55 s after the first hire. A bubble shows over them, or a pink arrow at the screen edge when they are out of view. Walking within 2.4 m or tapping/clicking them wakes them: a pop, "Back to work! x2", a chime, a buzz on phones, and 8 s at double speed. The break room makes slacking 2.5x rarer and breaks at most 8 s (helpers near it sit on its bench, the rest have a coffee); the foreman wakes anyone after 4 s (less when trained); the Speed Pass halves it. Nobody slacks while you are away or in `skipTime`.
     - Objectives walk through it (hire the cashier, wake a slacker, train a helper, build the break room...), and the "Full crew" and "Rise and shine" awards count it.
@@ -233,19 +233,19 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
       | Five pads | 60 s |
       | Cashier | 2.2 min |
       | Valet | 6.3 min |
-      | Detailer | 9.0 min |
-      | Showroom | 11.7 min |
+      | Detailer | 8.8 min |
+      | Showroom | 11.4 min |
       | Foreman | 12.4 min |
-      | Harbor Row | 29 min |
-      | Headquarters | 43 min |
-      | Hypercar pavilion | 53 min |
-      | Car elevator tower | 79 min |
-      | Cliffside estate | 2 h 9 m |
-      | Private marina | 2 h 59 m |
-      | Motor Valley | 3 h 33 m |
-      | Engine plant | 4 h 29 m |
-      | Motor museum | 5 h 25 m |
-      | Gigaplant | 6 h 33 m |
+      | Harbor Row | 27 min |
+      | Headquarters | 40 min |
+      | Hypercar pavilion | 51 min |
+      | Car elevator tower | 78 min |
+      | Cliffside estate | 2 h 3 m |
+      | Private marina | 2 h 52 m |
+      | Motor Valley | 3 h 26 m |
+      | Engine plant | 4 h 20 m |
+      | Motor museum | 5 h 16 m |
+      | Gigaplant | 6 h 23 m |
 
       Helpers come further apart as the game goes on: 6 bought in the first 12 minutes, then about one every 2.4 minutes early on and one every 12 minutes in the last third, each costing about 30 s of income at first and about 2 minutes of income late.
 
@@ -258,16 +258,17 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
     - The Founder tab leads with a card: the points you would get, "All income x1.0 → x1.6", a line saying whether it is worth it yet, and the Found button. Founding plays a short ceremony (the points count up, the new bonus, confetti), then reloads the page so the lot is rebuilt from nothing, and the new company opens with a "Company 2 · All income x1.6" banner.
     - Founder upgrades (9): starting capital, service revenue, cheaper construction, faster restoration, reputation, offline earnings, a better starting garage, Loyal crew (12 FP: every company starts with a mechanic and a cashier, their pads built) and Fast hands (+10% work speed a level for you and every helper, 10 levels from 4 FP).
   - **Saved data.**
-    - localStorage `gearhead:v2` through `Tycoon.store` (with `gearhead:v2:bak`). It is saved every 5 s, on `pagehide` and when the tab is hidden.
+    - localStorage `gearhead:v2` through `Tycoon.store` (with `gearhead:v2:bak`). It is saved every 5 s, on `pagehide` and when the tab is hidden, through `GH.makeSaver(store, core)` in `core.js`, which writes nothing more once a save code or a reset has replaced the save (or the closing page would put the old game back). `Tycoon.oneTab` lets only the last opened tab save; an older one stops and shows a card. A shop purchase is saved before it is claimed on the server.
     - The rebalanced economy starts fresh. The old preview key `gearhead:v1` is left untouched and no longer read.
     - Settings has Copy save code / Load code (Tycoon.exportText/importText) and Reset everything (asks first).
     - Saves from before the helpers load as they were: the new fields (`staff.cashier/valet/detailer/foreman`, `lv` training levels, `auto` foreman and auto-restore settings, `stats.woke`) get defaults, and a hire pad counts as built when its helper is already hired.
     - Saves from before the Founder bonus get `fpAll` from their points, unspent plus what their Founder upgrades cost (`sanitize`), so nobody loses the bonus they had earned. Every other field is unchanged; the seven Motor Valley pads and the Brand licensing upgrade simply start unbuilt.
+    - `objV` 2 marks saves whose place in the objectives list counts the third mechanic at its later spot; `sanitize` moves older ones back a step. A clock set back pays nothing twice (`lastSeen` only goes back when it is more than 2 days ahead).
     - Away time (`lastSeen`) pays once on the next visit, at 50% efficiency (+10% per Founder level), capped at 3 h (`D.OFFLINE`). Only work bought staff and machines do counts; the player's own bays earn nothing while away, and nobody slacks while you are away or in `skipTime`.
-    - A "Welcome back!" card says how long you were away and how much of it counted ("3h 00m max"), and counts the money up under a shower of coins. The cash counter rolls up when you press Collect. A "Watch ad: double it" button shows there while a rewarded ad is ready.
-  - **Graphics:** Low / Medium / High in Settings (phones start on Low, computers on Medium), plus `autores.js`. Low also halves the sparkle and confetti pools.
+    - A "Welcome back!" card says how long you were away and how much of it counted ("3h 00m max"), what your staff spent of it, and counts the money up under a shower of coins. The cash counter rolls up when you press Collect. A "Watch ad: double it" button shows there while a rewarded ad is ready.
+  - **Graphics:** Low / Medium / High in Settings (phones start on Low, computers on Medium), plus `autores.js`. Low also halves the sparkle and confetti pools. Each building is folded into a few shapes when it is built (`buildStruct`, `M.bake`; roofs and moving parts stay apart, so mark new ones), and cars more than 34 m away (24 m on phones) swap to one shape each (`M.lod`).
   - **Touch.**
-    - `body.touch` is set on the first touch. It shows a left stick and Use/Jump on foot, and Gas/Brake/Drift/Reset/Exit when driving.
+    - `body.touch` is set at load on a phone or tablet, or on the first touch. It shows a left stick and Use/Jump on foot, and Gas/Brake/Drift/Reset/Exit when driving.
     - On phones Business folds into Menu; Staff and Menu stay. Upright, the top-right buttons stack in a column (Menu, then Staff, then the shop and ad buttons) so nothing covers the Next step card.
     - Upright, the goal bar and objective sit above the controls, and higher while driving.
     - Tapping a slacking helper (or their bubble) wakes them, like walking up to them.
@@ -275,9 +276,11 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
     - Upright, the opening camera sits further back (14.5 m) so the first pad's price card is in view, and the race clock sits below the Register chip.
     - Checked at 390 x 844 upright and 844 x 390 sideways with nothing overlapping, on foot and driving (the Reset button sits a little higher so it clears Gas).
   - **Layout notes.**
-    - The cash register and its pad sit just off the customer cars' lane (pad at z -21, the lane is z -18).
+    - The cash register and its pad sit just off the customer cars' lane (pad at z -21; cars drive in to the bays along z -19.2 and out along z -16.8).
     - "YOUR CAR" (`L.HOMECAR`) is clear of the exit lane, so customer cars no longer drive through it.
     - A customer car that finds your car parked in its way waits up to 3 s, then squeezes past.
+    - Waiting cars keep one space each, drive on the right and stay a car's length apart. The front row drives straight across to the bays; the back row and the bays reverse out. A late business serves more cars a second than the lanes hold, so past 10 moving cars, or when one is stuck, a car pops out where it is and in where it is going (`ROLL`, `pop` in `cars.js`).
+    - Customize shows the car on the studio's turntable beside the panel (`studioCam`), or above it on an upright phone.
   - **Dev tools:** `?dev=1` only on localhost/127.0.0.1 or in an automated browser (`navigator.webdriver`) adds `Gearhead.dev` (cash, rep, late (built up to the headquarters), end (everything built), founder (adds points), info (draw calls and triangles), skip, run (plays N seconds at once, slacking included), player, cam, drive, car, startRace, race (the race object), press...).
   - **Shop.**
     - The Shop button (`#mShop`, a green gem with a shine, in the top bar; `#tShop` among the panel tabs) and two shortcuts carry `data-tycoon-shop` and stay hidden until payments are on (see "Tycoon perks" under `cosmetics.js`). The shortcuts are a "+" inside the cash chip (`cash`) and a glowing orange "2x" button with the boost's time left (`boost`).
@@ -296,7 +299,7 @@ Personal site hosted with GitHub Pages at **https://ascoding11.github.io**, the 
       - speed makes staff 50% faster and halves slacking.
       - vip makes 1 customer in 5 a VIP who pays 2.5x (gold tag), and puts a gold VIP tag and plate on the player.
       - offline makes away time 100% with a 6 h cap.
-      - car adds the Founder 01 (gold and black, its own body, never sellable).
+      - car adds the Founder 01 (black and gold whatever its paint, gold rims, `founderTrim` in `models.js`, never sellable).
     - `core.addBoost(id, mult, seconds)`: saved; the same id extends it. The HUD shows the time left, and it counts down while away.
     - `core.cashFor(seconds)` = seconds x max(income per second, 0.5 + lifetime earnings / 3000).
     - `core.grant(cash, why)`: cash only, not counted for Founder Points.
