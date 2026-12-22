@@ -68,6 +68,9 @@ set the camera, `&lod` shows the far mesh, `&dead` the wrecked building).
 - `lite.mjs`: reads the four packed files and writes `assets/lite.gz`: for every larger piece, two or three shorter lists of
   triangles over the same points (how far a surface may move is set at the top: 1 to 8 cm for aircraft, 5 to 50 cm for
   ships). The model files themselves are not changed. `tests/play.js low` fails when the lists no longer fit the models.
+- `split.mjs` (run by `pack.mjs`): moves the normal and the occlusion-roughness-metal pictures of a packed file into
+  `<file>-maps.bin` beside it, byte for byte. three.js fetches that file by itself when a material asks for one of them; on
+  Low, `js/art.js` takes the asking out, so Low downloads 3.2 MB less. Commit both files together.
 - `build.py`: the driver. `pack.mjs`: welds, de-duplicates and meshopt-compresses a GLB (it keeps materials apart
   and keeps empty nodes, because the game reads both by name), turns the baked textures into WebP and points each
   `tex_` material's occlusion at its ORM map.

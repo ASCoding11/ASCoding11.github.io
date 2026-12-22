@@ -32,7 +32,8 @@
     // ---- settings
     'Graphics': 'Gráficos', 'Low (fast)': 'Bajos (rápido)', 'Medium': 'Medios', 'High': 'Altos', 'Mouse flying': 'Vuelo con ratón', 'Mouse aim (plane follows the camera)': 'Apuntar (el avión sigue la cámara)', 'Direct (mouse moves the stick)': 'Directo (el ratón mueve la palanca)',
     'Mouse speed': 'Velocidad del ratón', 'Invert pitch (direct)': 'Invertir el cabeceo (directo)', 'Aim assist': 'Ayuda para apuntar', 'Brightness': 'Brillo', 'Volume': 'Volumen', 'Reduced motion': 'Menos movimiento', 'Mute (M)': 'Silenciar (M)', 'Language': 'Idioma', 'Done': 'Listo',
-    'Shadows and detail change on the next mission': 'Las sombras y el detalle cambian en la próxima misión', 'Sound off': 'Sonido apagado', 'Sound on': 'Sonido encendido',
+    'Shadows and detail change the next time you open the game.': 'Las sombras y el detalle cambian la próxima vez que abras el juego.',
+    'The graphics stopped. Your progress is saved: reload the page to carry on.': 'Los gráficos se han detenido. Tu progreso está guardado: recarga la página para seguir.', 'Sound off': 'Sonido apagado', 'Sound on': 'Sonido encendido',
     // ---- the controls
     'Mouse': 'Ratón', 'Aim: the plane turns to follow your aim (Settings can switch to direct)': 'Apuntar: el avión gira hacia donde apuntas (en Ajustes puedes pasar a directo)', 'Click': 'Clic', 'Space': 'Espacio', 'Guns': 'Ametralladoras', 'Right click': 'Clic derecho',
     'Drop a bomb (the ring shows where it will land)': 'Soltar una bomba (el aro muestra dónde caerá)', 'Fire a rocket': 'Lanzar un cohete', 'Throttle up / down (S at zero on a deck brakes)': 'Subir / bajar potencia (S a cero en cubierta frena)', 'Roll': 'Alabeo',
@@ -44,7 +45,7 @@
     'THR': 'GAS', 'Fire': 'Fuego', 'Bomb': 'Bomba', 'Rkt': 'Coh.', 'Gear': 'Tren', 'Land': 'Pista',
     // ---- in the air: the panels, marks and warnings
     'Objectives': 'Objetivos', '(bonus)': '(extra)', 'SPD': 'VEL', 'ALT': 'ALT', 'GEAR UP': 'TREN ↑', 'GEAR DN': 'TREN ↓', 'GEAR …': 'TREN …', 'FLP': 'FLP', 'GUNS': 'BALAS', 'BOMBS': 'BOMBAS', 'ROCKETS': 'COHETES', 'AIRFRAME': 'FUSELAJE',
-    'DOWN': 'ELIMINADO', 'Escort': 'Escolta', 'Aircraft': 'Avión', 'LANDED': 'EN TIERRA', 'LOST': 'PERDIDO', 'HIGH': 'ALTO', 'LOW': 'BAJO', 'ON SLOPE': 'EN SENDA', 'STALL': 'PÉRDIDA', 'PULL UP': 'SUBE', 'DAMAGED': 'DAÑADO', 'RADAR CEILING: GET DOWN': 'TECHO DE RADAR: BAJA',
+    'RETURN TO THE FIGHT': 'VUELVE AL COMBATE', 'DOWN': 'ELIMINADO', 'Escort': 'Escolta', 'Aircraft': 'Avión', 'LANDED': 'EN TIERRA', 'LOST': 'PERDIDO', 'HIGH': 'ALTO', 'LOW': 'BAJO', 'ON SLOPE': 'EN SENDA', 'STALL': 'PÉRDIDA', 'PULL UP': 'SUBE', 'DAMAGED': 'DAÑADO', 'RADAR CEILING: GET DOWN': 'TECHO DE RADAR: BAJA',
     '{n} bombers': '{n} bombarderos', '{n} flying': '{n} en vuelo', '{a} landed, {b} flying': '{a} en tierra, {b} en vuelo', '{n} left': 'quedan {n}', '{n}% afloat': '{n}% a flote',
     // ---- messages
     'Objective done': 'Objetivo cumplido', 'Bonus done': 'Extra cumplido', 'Checkpoint': 'Punto de control', 'Climb first: the gear stays down near the ground': 'Sube primero: cerca del suelo el tren no se recoge', 'Gear down': 'Tren abajo', 'Gear up': 'Tren arriba', 'Flaps {n}%': 'Flaps {n}%', 'Flaps up': 'Flaps arriba',
@@ -63,7 +64,7 @@
     'Shot down.': 'Te derribaron.', 'Hit a structure.': 'Chocaste con una construcción.', 'Landed with the gear up.': 'Aterrizaste con el tren recogido.', 'Flew into the ground.': 'Te estrellaste contra el suelo.', 'Hit the sea.': 'Caíste al mar.', 'Came down too hard.': 'Bajaste con demasiada fuerza.', 'Caught a wingtip.': 'Tocaste con la punta del ala.', 'Too fast for the deck.': 'Demasiado rápido para la cubierta.', 'Touched down nose first.': 'Tocaste primero con el morro.',
     // ---- who is speaking
     'Strike lead': 'Líder de ataque', 'Radar': 'Radar', 'Instructor': 'Instructor', 'Deck': 'Cubierta', 'Kestrel Field': 'Campo Kestrel', 'Kalder': 'Kalder', 'Herons': 'Herons', 'Ferry flight': 'Traslado',
-    'Heron One': 'Heron Uno', 'Heron Two': 'Heron Dos', 'Heron Three': 'Heron Tres', 'Heron Four': 'Heron Cuatro', 'Heron Five': 'Heron Cinco', 'Heron Six': 'Heron Seis', 'Heron {n}': 'Heron {n}', 'Ferry One': 'Ferry Uno', 'Ferry Two': 'Ferry Dos', 'Ferry Three': 'Ferry Tres', 'Ferry Four': 'Ferry Cuatro',
+    'Heron One': 'Heron Uno', 'Heron Two': 'Heron Dos', 'Heron Three': 'Heron Tres', 'Heron Four': 'Heron Cuatro', 'Heron Five': 'Heron Cinco', 'Heron Six': 'Heron Seis', 'Heron Seven': 'Heron Siete', 'Heron Eight': 'Heron Ocho', 'Heron Nine': 'Heron Nueve', 'Heron Ten': 'Heron Diez', 'Ferry One': 'Ferry Uno', 'Ferry Two': 'Ferry Dos', 'Ferry Three': 'Ferry Tres', 'Ferry Four': 'Ferry Cuatro',
     // ---- objectives more than one mission has
     'Take off': 'Despega', 'Land on the Resolute': 'Aterriza en el Resolute', 'Land at Kestrel Field': 'Aterriza en Campo Kestrel', 'Sink the cruiser': 'Hunde el crucero', 'Sink the cruiser too': 'Hunde también el crucero', 'Bring both wingmen home': 'Trae de vuelta a tus dos compañeros', 'The Resolute was sunk.': 'Hundieron el Resolute.',
     'Finish in under {n} minutes': 'Termina en menos de {n} minutos', 'Take less than {n} damage': 'Recibe menos de {n} de daño', 'Shoot down {n} aircraft yourself': 'Derriba tú mismo {n} aviones',

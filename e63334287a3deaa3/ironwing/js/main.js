@@ -73,8 +73,8 @@
     else play();
   };
   app.continueGame = function () {
-    const cp = IW.save.cp;
-    if (cp && IW.missions.byId[cp.mission]) { app.start(cp.mission, cp.idx, true); return; }
+    const cp = IW.missions.cp();
+    if (cp) { app.start(cp.mission, cp.idx, true); return; }
     // no checkpoint: the briefing of the mission you are on (core.js picks it), or the flight plan once all are flown
     if (IW.missions.list.every(d => (IW.save.missions[d.id] || {}).done)) UI.campaign(); else UI.briefing(IW.missions.pick());
   };
@@ -104,6 +104,9 @@
     else if (UI.cur === 'briefing') UI.show('campaign');
     else if (UI.cur === 'campaign' || UI.cur === 'story') UI.show('title');
   });
+  IW.on('pausekey', () => { if (state === 'paused' && UI.cur === 'pause') app.resume(); });      // (P again: it resumes, as Esc does)
+  // the graphics card was reset: the game waits in the pause menu, and carries on once the picture is back (world.js)
+  IW.on('gfxlost', () => app.pause());
   IW.on('lostlock', () => { if (state === 'play' && !IW.touch && !IW.test) app.pause(); });
   // the results or the failed screen, a moment after the mission ends. Paused in that moment, it waits and comes on Resume
   let ending = null;
@@ -157,6 +160,7 @@
     requestAnimationFrame(frame);
     if (loopPaused) return;
     const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
+    IW.music.frame();
     if (state === 'play') {
       acc += IW.touchUI.blocked ? 0 : dt; let n = 0;
       while (acc >= STEP && n < 6) { simulate(STEP); acc -= STEP; n++; if (state !== 'play') break; }
