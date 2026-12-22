@@ -1,23 +1,26 @@
 /*
- * Wet Paint: the museum's pictures (WP.ART). Every painting, poster, board and sign that hangs in the museum is drawn
- * here, in code, onto one canvas (the atlas): no image files, and nothing copied from a real painting. Each kind of
- * picture is a small painter function (a landscape, a seascape, a still life, a portrait of one of the museum's round
- * people, an abstract, a pot-painters' frieze, a mosaic, a map...) that a work's entry steers with a few options and a
- * seed, so the same painter gives many different pictures.
+ * Wet Paint: the museum's pictures (WP.ART). Every painting, poster, board, sign and window view in the museum is drawn
+ * here, in code, onto canvases: no image files, and nothing copied from a real painting. Each kind of picture is a
+ * small painter function (a landscape, a seascape, a still life, a portrait of one of the museum's round people, an
+ * abstract, a pot-painters' frieze, a mosaic, a map...) that a work's entry steers with a few options and a seed, so
+ * the same painter gives many different pictures.
  *
  *   WORKS[id] = { k: painter, o: options, s: seed, w, h: size on the wall in metres, frame: 'gold' | 'wood' | 'black' |
- *                 'white' | 'board' | 'none', title, es (the title in Spanish), by, yr }
- *   ART.use(id)      -> { def, u0, v0, u1, v1 }   gives the work a place on the atlas (first call) and its corners
- *   ART.texture()    -> the atlas as a texture (painted on first call). ART.repaint() draws it again: the few works
- *                       with words on them follow the language, and the lettering waits for the web fonts.
- *   ART.white        -> [u, v] of a plain white patch, for the walls that share the pictures' material
+ *                 'white' | 'board' | 'none', title, es (the title in Spanish), by, yr, q: drawn q times as finely }
+ *
+ * SHEETS. Each room has one canvas (a sheet) with everything that hangs in it, so a room is one texture and one draw:
+ *   var sh = ART.sheet('grand')   sh.use(id) -> a place on it; sh.uv(place) -> its corners, once every use() is done
+ *   sh.texture                    the texture; blank until sh.paint(n) has drawn its works (n at a time; no n: the rest)
+ *   sh.white                      a plain white patch (corners 'white' in js/world.js), for the walls sharing the material
+ * ART.density is how many pixels a metre of picture gets: 300 on a computer, less on a phone. ART.repaint() draws the
+ * sheets that have words again: they follow the language, and the lettering waits for the web fonts.
  *
  * A work with a title gets a label in the game when you stand in front of it; titles and painters' names are made up.
  */
 (function () {
   'use strict';
   var WP = window.WP = window.WP || {}, T = THREE, PI = Math.PI, TAU = PI * 2, MAP = WP.MAP, L = window.BackRoomLang;
-  var PX = 256, COLS = 8, PAD = 4;
+  var PAD = 6;
   var SERIF = '"DM Serif Display", Georgia, "Times New Roman", serif', SANS = '"DM Sans", system-ui, sans-serif';
   function tr(s) { return L && L.t ? L.t(s) : s; }
 
@@ -33,7 +36,7 @@
   };
   var SKIES = {
     day:    { sky: ['#8fc0e0', '#dcebe6'], sun: '#fff6d8', far: '#9db7c4', hills: ['#8fb07a', '#6f9a62', '#4f7d52'], dark: '#35553c', cloud: '#f6f3ea', water: ['#9cc8dc', '#5f9dbd'] },
-    dusk:   { sky: ['#40466e', '#b9647a', '#f0a05e', '#f6cf8a'], sun: '#ffe9b0', far: '#6a5a80', hills: ['#5d5a7a', '#474a66', '#2f3550'], dark: '#1f2338', cloud: '#f0a878', water: ['#f0b070', '#5a5a86'] },
+    dusk:   { sky: ['#40466e', '#b9647a', '#f0a05e', '#f6cf8a'], sun: '#ffe9b0', far: '#6a5a80', hills: ['#5d5a7a', '#474a66', '#2f3550'], dark: '#1f2338', cloud: '#f8d3ae', water: ['#f0b070', '#5a5a86'] },
     night:  { sky: ['#141a36', '#2c3a66'], sun: '#f3f0dc', far: '#26315a', hills: ['#22305a', '#1a2648', '#121b36'], dark: '#0c1226', cloud: '#34416e', water: ['#2c3a66', '#141a36'] },
     autumn: { sky: ['#c9d8d6', '#f2e6c8'], sun: '#fff3cf', far: '#b6a48a', hills: ['#d0a04e', '#b9762f', '#8f5426'], dark: '#5a3620', cloud: '#fbf5e6', water: ['#d9e0d2', '#9fb0a4'] },
     rain:   { sky: ['#66757f', '#aab6b8'], sun: null, far: '#8796a0', hills: ['#7d927c', '#5f7866', '#48604f'], dark: '#2f4238', cloud: '#525f6a', water: ['#9aa8aa', '#66757f'] }
@@ -77,7 +80,7 @@
       if (o.time === 'night') { ell(g, x, y, 15 * u, 15 * u, S.sun); ell(g, x + 6 * u, y - 4 * u, 13 * u, 13 * u, S.sky[0]); }
       else { g.globalAlpha = 0.3; ell(g, x, y, 36 * u, 36 * u, S.sun); g.globalAlpha = 1; ell(g, x, y, 18 * u, 18 * u, S.sun); }
     }
-    n = o.time === 'rain' ? 8 : 3; for (i = 0; i < n; i++) cloud(g, r() * w, hz * (0.1 + r() * (o.time === 'rain' ? 0.6 : 0.4)), (24 + r() * 30) * u, S.cloud, r);
+    n = o.time === 'rain' ? 8 : 3; for (i = 0; i < n; i++) cloud(g, r() * w, hz * (0.1 + r() * (o.time === 'rain' ? 0.6 : o.mount ? 0.16 : 0.4)), (24 + r() * 30) * u, S.cloud, r);
     if (o.mount) {
       var pts = [[0, hz + 20 * u]]; n = 7; for (i = 0; i <= n; i++) pts.push([w * i / n, hz - (i % 2 ? 46 + r() * 50 : 8 + r() * 22) * u]); pts.push([w, hz + 20 * u]); poly(g, pts, S.far);
       for (i = 1; i <= n; i += 2) { x = pts[i + 1][0]; y = pts[i + 1][1]; poly(g, [[x, y], [x - 12 * u, y + 20 * u], [x - 3 * u, y + 15 * u], [x + 4 * u, y + 22 * u], [x + 12 * u, y + 19 * u]], 'rgba(255,255,255,.75)'); }
@@ -250,6 +253,17 @@
         g.fill(); g.globalAlpha = 1;
       }
       line(g, [[w * 0.12, h * 0.84], [w * 0.5, h * 0.78], [w * 0.88, h * 0.86]], C.ink, 3 * u);
+    } else if (o.kind === 'quarters') {    // a grid of quarter circles, turned any way
+      var n4 = 4, cw = w / n4, ch = h / n4;
+      for (j = 0; j < n4; j++) for (i = 0; i < n4; i++) {
+        g.fillStyle = (i + j) % 2 ? C.paper || '#f4eedd' : '#e6dcc6'; g.fillRect(i * cw, j * ch, cw + 1, ch + 1); var t4 = Math.floor(r() * 4), qx4 = (i + (t4 & 1)) * cw, qy4 = (j + (t4 >> 1)) * ch;
+        g.save(); g.beginPath(); g.rect(i * cw, j * ch, cw, ch); g.clip(); ell(g, qx4, qy4, cw * 0.94, ch * 0.94, set[Math.floor(r() * set.length)]); if (r() > 0.4) ell(g, qx4, qy4, cw * 0.45, ch * 0.45, r() > 0.5 ? C.ink : '#f4eedd'); g.restore();
+      }
+    } else if (o.kind === 'dashes') {      // hundreds of short strokes that lean where an unseen hill would be
+      for (j = 0; j < 17; j++) for (i = 0; i < 24; i++) { x = (i + 0.5 + (j % 2) * 0.4) / 24.4 * w; y = (j + 0.5) / 17 * h; var lean = Math.sin(i * 0.36) * 0.8 + Math.cos(j * 0.42 + 1) * 0.7, dl = Math.min(w / 24, h / 17) * 0.36; line(g, [[x - Math.cos(lean) * dl, y - Math.sin(lean) * dl], [x + Math.cos(lean) * dl, y + Math.sin(lean) * dl]], i === 17 && j === 5 ? C.coral : j > 11 ? C.teal : '#e9dfc8', 5 * u); }
+    } else if (o.kind === 'bars') {        // upright stripes of every width
+      x = 0; i = 0; while (x < w) { var bw = (5 + r() * r() * 46) * u; g.fillStyle = i === 13 ? C.coral : i % 2 ? '#efe9dc' : r() < 0.22 ? C.mustard : C.ink; g.fillRect(x, 0, bw + 1, h); x += bw; i++; }
+      g.fillStyle = '#efe9dc'; g.fillRect(0, h * 0.93, w, h * 0.07);
     } else if (o.kind === 'gem') {
       g.fillStyle = lg(g, 0, 0, w, h, ['#1d2140', '#34264a']); g.fillRect(0, 0, w, h);
       var cx = w / 2, cy = h * 0.52, R = Math.min(w, h) * 0.36, top = [], f = ['#bfe6ee', '#8fd0e0', '#e9f7fa', '#6fb6cc', '#a8dce8', '#d6f0f4', '#7fc4d6', '#c9ecf2'];
@@ -465,6 +479,84 @@
     g.fillText(parts[0], w / 2, h * 0.37, w * 0.78); g.fillText(parts.slice(1).join(' '), w / 2, h * 0.65, w * 0.78);
   };
 
+  // ---- things that are part of the building
+  PAINT.view = function (g, w, h, r, o) {                 // what a window looks out on: sky, clouds and the tops of the trees
+    var u = Math.min(w, h) / 256, i, x, dusk = o.time === 'dusk';
+    g.fillStyle = lg(g, 0, 0, 0, h, dusk ? ['#e9a77e', '#f8dcae'] : ['#a9d3ea', '#e4f1ee']); g.fillRect(0, 0, w, h);
+    for (i = 0; i < 3; i++) cloud(g, r() * w, h * (0.14 + r() * 0.3), (34 + r() * 26) * u, 'rgba(255,255,255,.75)', r);
+    if (o.town) for (x = -10 * u; x < w;) { i = (34 + r() * 40) * u; var tall = h * (0.24 + r() * 0.16); g.fillStyle = ['#d8a58c', '#cdb9a0', '#b9c2c6', '#d9c79c'][Math.floor(r() * 4)]; g.fillRect(x, h - tall, i, tall); g.fillStyle = 'rgba(70,60,70,.35)'; g.fillRect(x + i * 0.2, h - tall * 0.75, i * 0.2, tall * 0.22); g.fillRect(x + i * 0.6, h - tall * 0.75, i * 0.2, tall * 0.22); x += i; }
+    for (x = -20 * u; x < w + 20 * u; x += 26 * u) ell(g, x, h * (0.94 + r() * 0.06), (24 + r() * 14) * u, (26 + r() * 22) * u, ['#7fa873', '#6b975f', '#8fb583'][Math.floor(r() * 3)]);
+    poly(g, [[w * 0.12, 0], [w * 0.34, 0], [w * 0.1, h], [-w * 0.12, h]], 'rgba(255,255,255,.16)'); poly(g, [[w * 0.42, 0], [w * 0.5, 0], [w * 0.26, h], [w * 0.18, h]], 'rgba(255,255,255,.12)');
+  };
+  PAINT.pane = function (g, w, h, r, o) {                 // the same window from outside: dark glass, a bit of sky in it
+    g.fillStyle = lg(g, 0, 0, w * 0.3, h, ['#7f9aa8', '#53687a', '#465565']); g.fillRect(0, 0, w, h);
+    poly(g, [[w * 0.2, 0], [w * 0.5, 0], [w * 0.1, h], [-w * 0.2, h]], 'rgba(255,255,255,.18)'); poly(g, [[w * 0.62, 0], [w * 0.7, 0], [w * 0.3, h], [w * 0.22, h]], 'rgba(255,255,255,.12)');
+  };
+  PAINT.skylight = function (g, w, h, r, o) {
+    g.fillStyle = lg(g, 0, 0, w, h, ['#cfe7f2', '#eef7f6', '#d8ecf3']); g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 4; i++) cloud(g, r() * w, r() * h, w * (0.12 + r() * 0.1), 'rgba(255,255,255,.7)', r);
+  };
+  // wallpaper: a metre square that repeats, white with a faint figure in it; the wall's own colour is laid over it.
+  // Drawn past its edges on purpose, so its margin carries the pattern on.
+  PAINT.paper = function (g, w, h, r, o) {
+    var i, j, x, y, dk = 'rgba(60,40,50,' + (o.a || 0.09) + ')', lt = 'rgba(255,255,255,.5)', n = o.n || 4, q = w / n;
+    g.fillStyle = '#f4f2ee'; g.fillRect(-PAD, -PAD, w + 2 * PAD, h + 2 * PAD);
+    if (o.kind === 'stripe') { for (i = -1; i <= n; i++) { g.fillStyle = dk; g.fillRect((i + 0.25) * q, -PAD, q * 0.5, h + 2 * PAD); g.fillStyle = lt; g.fillRect((i + 0.2) * q, -PAD, q * 0.03, h + 2 * PAD); g.fillRect((i + 0.77) * q, -PAD, q * 0.03, h + 2 * PAD); } return; }
+    if (o.kind === 'tile') {
+      for (j = -1; j <= n; j++) for (i = -1; i <= n; i++) { g.fillStyle = (i * 7 + j * 13) % 5 === 0 ? 'rgba(60,40,50,.05)' : 'rgba(255,255,255,.4)'; g.fillRect(i * q, j * q, q, q); }
+      g.fillStyle = 'rgba(60,50,50,.2)'; for (i = 0; i <= n; i++) { g.fillRect(i * q - w * 0.004, -PAD, w * 0.008, h + 2 * PAD); g.fillRect(-PAD, i * q - w * 0.004, w + 2 * PAD, w * 0.008); } return;
+    }
+    for (j = -1; j <= n; j++) for (i = -1; i <= n; i++) {
+      x = (i + (j & 1 ? 0.5 : 0)) * q; y = j * q;
+      if (o.kind === 'diamond') { poly(g, [[x, y - q * 0.16], [x + q * 0.16, y], [x, y + q * 0.16], [x - q * 0.16, y]], dk); ell(g, x, y, q * 0.04, q * 0.04, lt); continue; }
+      ell(g, x, y + q * 0.1, q * 0.2, q * 0.19, dk); ell(g, x, y - q * 0.14, q * 0.12, q * 0.11, dk);                 // the museum's figure: a big circle, a small one, and two leaves
+      ell(g, x - q * 0.3, y + q * 0.02, q * 0.05, q * 0.15, dk, 0.5); ell(g, x + q * 0.3, y + q * 0.02, q * 0.05, q * 0.15, dk, -0.5); ell(g, x, y - q * 0.34, q * 0.025, q * 0.06, dk);
+    }
+  };
+  PAINT.exit = function (g, w, h, r, o) {
+    var u = h / 100, x = w * 0.2;
+    g.fillStyle = '#3f7a5c'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 3 * u; g.strokeRect(5 * u, 5 * u, w - 10 * u, h - 10 * u);
+    g.fillStyle = C.white; g.fillRect(x - 14 * u, 22 * u, 28 * u, 56 * u); poly(g, [[x + 22 * u, 38 * u], [x + 22 * u, 62 * u], [x + 40 * u, 50 * u]], C.white);
+    text(g, tr('EXIT'), w * 0.68, h * 0.54, 40 * u, '700 ' + SANS, C.white, 'center', w * 0.5);
+  };
+  PAINT.clock = function (g, w, h, r, o) {
+    var cx = w / 2, cy = h / 2, R = w * 0.5, i, a;
+    g.fillStyle = C.brassDark; g.fillRect(0, 0, w, h); ell(g, cx, cy, R, R, C.brass); ell(g, cx, cy, R * 0.88, R * 0.88, C.paper);
+    for (i = 0; i < 12; i++) { a = i / 12 * TAU; line(g, [[cx + Math.sin(a) * R * 0.68, cy - Math.cos(a) * R * 0.68], [cx + Math.sin(a) * R * 0.79, cy - Math.cos(a) * R * 0.79]], C.ink, R * (i % 3 ? 0.03 : 0.07)); }
+    line(g, [[cx, cy], [cx - R * 0.36, cy - R * 0.24]], C.ink, R * 0.08); line(g, [[cx, cy], [cx + R * 0.16, cy - R * 0.62]], C.ink, R * 0.05); ell(g, cx, cy, R * 0.07, R * 0.07, C.brass);
+  };
+  function wrap(g, s, maxW) { var out = [], ln = ''; s.split(' ').forEach(function (word) { var t = ln ? ln + ' ' + word : word; if (g.measureText(t).width > maxW && ln) { out.push(ln); ln = word; } else ln = t; }); if (ln) out.push(ln); return out; }
+  PAINT.panel = function (g, w, h, r, o) {                // the words by the door of a gallery: its name and a few lines about it
+    var R = MAP.room[o.room], T2 = TEXTS[o.room], es = L && L.get && L.get() === 'es', px = h * 0.052, y, k, lines;
+    g.fillStyle = C.paper; g.fillRect(0, 0, w, h); g.fillStyle = C.brass; g.fillRect(0, 0, w * 0.022, h);
+    ell(g, w * 0.13, h * 0.13, h * 0.056, h * 0.056, C.ink); text(g, String(R.no), w * 0.13, h * 0.133, h * 0.07, SANS, C.paper);
+    text(g, tr(R.name), w * 0.24, h * 0.134, h * 0.105, SERIF, C.ink, 'left', w * 0.7);
+    g.fillStyle = 'rgba(35,29,36,.25)'; g.fillRect(w * 0.08, h * 0.235, w * 0.84, h * 0.004);
+    do { g.font = px + 'px ' + SANS; lines = wrap(g, es ? T2[1] : T2[0], w * 0.84); px *= 0.95; } while (lines.length * px * 1.5 > h * 0.66 && px > 4);
+    px /= 0.95; y = h * 0.3; for (k = 0; k < lines.length; k++) text(g, lines[k], w * 0.08, y + k * px * 1.46, px, SANS, '#4a4048', 'left', w * 0.86);
+  };
+  PAINT.way = function (g, w, h, r, o) {                  // a sign over a doorway: which room it leads to
+    var R = MAP.room[o.room], staff = R.staff, dark = staff ? '#7c2a34' : C.ink, tag = R.no ? String(R.no) : '', px = h * 0.44, s = R.out ? tr('EXIT') : staff ? tr('Staff only') : tr(R.name), x0;
+    g.fillStyle = dark; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(243,236,220,.55)'; g.lineWidth = h * 0.02; g.strokeRect(h * 0.09, h * 0.09, w - h * 0.18, h - h * 0.18);
+    g.font = px + 'px ' + SERIF; var tw = Math.min(g.measureText(s).width, w * (tag ? 0.66 : 0.84)), dot = tag ? h * 0.62 : 0, gap = tag ? h * 0.16 : 0; x0 = (w - tw - dot - gap) / 2;
+    if (tag) { ell(g, x0 + dot / 2, h / 2, dot / 2, dot / 2, C.brass); text(g, tag, x0 + dot / 2, h * 0.52, h * 0.4, SANS, C.paper); }
+    text(g, s, x0 + dot + gap, h * 0.53, px, SERIF, C.paper, 'left', tw + 1);
+  };
+  PAINT.gauge = function (g, w, h, r, o) {                // the little box that watches how damp a gallery is
+    g.fillStyle = C.white; g.fillRect(0, 0, w, h); g.fillStyle = '#c9d6c4'; g.fillRect(w * 0.14, h * 0.18, w * 0.72, h * 0.4); text(g, (48 + Math.floor(r() * 6)) + '%', w / 2, h * 0.39, h * 0.28, '700 ' + SANS, C.ink); ell(g, w * 0.24, h * 0.78, w * 0.05, w * 0.05, '#5d9a6a');
+  };
+
+  // the lines on each gallery's wall text: [English, Spanish]
+  var TEXTS = {
+    grand: ['The best of the collection, or at least the biggest. Most of these were bought in one afternoon in 1887 by a founder who had been told there would be snacks. Please stay behind the ropes.', 'Lo mejor de la colecci\u00f3n, o al menos lo m\u00e1s grande. Casi todo se compr\u00f3 en una sola tarde de 1887, por un fundador al que le hab\u00edan prometido bocadillos. No cruces los cordones.'],
+    portrait: ['Two hundred years of people sitting still. Look at the hands, the hats and the eyebrows: painters were paid extra for all three. Several sitters asked to be made taller. None were.', 'Doscientos a\u00f1os de gente sentada sin moverse. Mira las manos, los sombreros y las cejas: a los pintores les pagaban m\u00e1s por las tres cosas. Varios pidieron salir m\u00e1s altos. No lo consiguieron.'],
+    land: ['Hills, weather, and the occasional cow just out of frame. Odalys Verran painted the same field for thirty years and said she had nearly got it right.', 'Colinas, mal tiempo y alguna vaca que qued\u00f3 fuera del cuadro. Odalys Verran pint\u00f3 el mismo campo durante treinta a\u00f1os y dijo que casi le hab\u00eda salido bien.'],
+    court: ['Stone, bronze and daylight. The founder stands in the middle, holding the brush he never used. Please do not climb him.', 'Piedra, bronce y luz natural. En el centro est\u00e1 el fundador, con el pincel que nunca us\u00f3. No te subas a \u00e9l.'],
+    antiq: ['Pots, coins and a mosaic with six hundred pieces, of which we have five hundred and ninety-eight. If you find a small blue square, tell a member of staff.', 'Vasijas, monedas y un mosaico de seiscientas piezas, de las que tenemos quinientas noventa y ocho. Si encuentras un cuadradito azul, avisa al personal.'],
+    modern: ['Everything here is finished. We checked.', 'Todo lo que hay aqu\u00ed est\u00e1 terminado. Lo hemos comprobado.'],
+    jewel: ['The Brindle Crown has been stolen four times and returned four times, twice by the same person. It is the reason for the ropes.', 'La corona Brindle ha sido robada cuatro veces y devuelta cuatro veces, dos de ellas por la misma persona. Por eso hay cordones.']
+  };
+
   // ------------------------------------------------------------------ the works
   var WORKS = {
     // Grand Gallery
@@ -519,6 +611,74 @@
     gift: { k: 'sign', o: { icon: 'gift', ground: '#8a6a2a' }, s: 94, w: 0.6, h: 0.6, frame: 'none' },
     books: { k: 'sign', o: { icon: 'book', ground: '#3f5a48' }, s: 95, w: 0.6, h: 0.6, frame: 'none' },
     founder: { k: 'portrait', o: { coat: '#3a3a3a', skin: '#d9b08a', hat: 'top', collar: 'lapel', extra: 'book', mouth: 'line', bg: ['#3f4a3a', '#2a3028'] }, s: 96, w: 0.8, h: 1.0, frame: 'wood', title: 'The Founder, Reading', es: 'El fundador, leyendo', by: 'J. Quillfeather', yr: 1887 },
+    // Grand Gallery, the other three walls
+    regatta: { k: 'sea', o: {}, s: 201, w: 2.6, h: 1.5, frame: 'gold', title: 'The Regatta, Moments Before', es: 'La regata, momentos antes', by: 'Ansel Brack', yr: 1882 },
+    harvest: { k: 'land', o: { time: 'autumn', field: 1, hay: 1, village: 1 }, s: 202, w: 2.4, h: 1.4, frame: 'gold', title: 'Harvest, With Complaints', es: 'La cosecha, con quejas', by: 'Mirelle Sant', yr: 1906 },
+    supper: { k: 'still', o: { kind: 'fruit', bg: ['#2a2430', '#4a3a44'], cloth: '#d9cdb4' }, s: 203, w: 1.5, h: 1.1, frame: 'gold', title: 'Supper for One, Again', es: 'Cena para uno, otra vez', by: 'T. Hollin', yr: 1911 },
+    moonrise: { k: 'land', o: { time: 'night', lake: 1, mount: 1, trees: 'pine' }, s: 204, w: 2.0, h: 1.3, frame: 'gold', title: 'Moonrise Over the Wrong Lake', es: 'La luna sale sobre el lago equivocado', by: 'P. Almarez', yr: 1890 },
+    peonies: { k: 'still', o: { kind: 'flowers', bg: ['#4a3040', '#6a4a56'] }, s: 205, w: 1.1, h: 1.4, frame: 'gold', title: 'Peonies, Probably', es: 'Peon\u00edas, probablemente', by: 'Mirelle Sant', yr: 1914 },
+    squall: { k: 'sea', o: { storm: 1 }, s: 206, w: 1.8, h: 1.2, frame: 'gold', title: 'Squall at Half Past Four', es: 'Chubasco a las cuatro y media', by: 'Ansel Brack', yr: 1891 },
+    causeway: { k: 'land', o: { time: 'dusk', road: 1, village: 1, lake: 1 }, s: 207, w: 1.8, h: 1.2, frame: 'gold', title: 'The Causeway Home', es: 'El camino de vuelta', by: 'Odalys Verran', yr: 1878 },
+    nettles: { k: 'still', o: { kind: 'flowers', bg: ['#38452f', '#5a6a48'] }, s: 208, w: 1.0, h: 1.3, frame: 'gold', title: 'Nettles in a Good Vase', es: 'Ortigas en un buen jarr\u00f3n', by: 'T. Hollin', yr: 1909 },
+    snowless: { k: 'land', o: { time: 'rain', mount: 1, village: 1 }, s: 209, w: 1.6, h: 1.1, frame: 'gold', title: 'Winter, Without the Snow', es: 'Invierno, sin la nieve', by: 'P. Almarez', yr: 1887 },
+    buoy: { k: 'sea', o: {}, s: 210, w: 1.3, h: 1.0, frame: 'gold', title: 'Portrait of a Buoy', es: 'Retrato de una boya', by: 'Ansel Brack', yr: 1895 },
+    committee: { k: 'land', o: { time: 'dusk', cypress: 1, lake: 1, horizon: 0.5 }, s: 211, w: 2.4, h: 1.4, frame: 'gold', title: 'Chosen by Committee', es: 'Elegido por comit\u00e9', by: 'P. Almarez', yr: 1898 },
+    dunes: { k: 'sea', o: {}, s: 212, w: 1.7, h: 1.2, frame: 'gold', title: 'The Sea, Taking Its Time', es: 'El mar, sin prisa', by: 'Ansel Brack', yr: 1884 },
+    hay2: { k: 'land', o: { time: 'day', hay: 1, field: 1 }, s: 14, w: 1.6, h: 1.1, frame: 'bare', title: 'Hay, Mostly (Copy)', es: 'Heno, sobre todo (copia)', by: 'Nobody will say', yr: 0 },
+    // Portrait Gallery, the other three walls
+    judge: { k: 'portrait', o: { coat: '#2a2630', skin: '#e2bfa4', hair: 'wig', hairCol: '#e6e0d4', collar: 'ruff', mouth: 'frown', brow: 'down', bg: ['#4a3432', '#2c2224'] }, s: 221, w: 1.1, h: 1.4, frame: 'gold', title: 'The Judge, Before Lunch', es: 'El juez, antes de comer', by: 'School of Vane', yr: 1779 },
+    poet: { k: 'portrait', o: { coat: '#4a3a5a', skin: '#d9ae88', hair: 'side', hairCol: '#4a2f22', collar: 'lapel', extra: 'book', mouth: 'line', brow: 'up', drape: '#5a3a30' }, s: 222, w: 0.9, h: 1.2, frame: 'wood', title: 'A Poet Between Rhymes', es: 'Una poeta entre rimas', by: 'Lin Ashby', yr: 1887 },
+    baker: { k: 'portrait', o: { coat: '#c9b48a', skin: '#8a5a3c', hat: 'beret', trim: '#efe8da', collar: 'lapel', extra: 'cutlery', mouth: 'smile', bg: ['#6a4a36', '#3f2c24'] }, s: 223, w: 0.9, h: 1.2, frame: 'wood', title: 'The Baker Who Paid in Bread', es: 'La panadera que pag\u00f3 con pan', by: 'Unknown hand', yr: 1844 },
+    colonel: { k: 'portrait', o: { coat: '#4a5a3a', skin: '#e9c4a2', hat: 'bicorne', collar: 'high', extra: 'sash', mouth: 'line', brow: 'down', bg: ['#5a6a5a', '#2f3a34'] }, s: 224, w: 1.1, h: 1.4, frame: 'gold', title: 'Colonel Asquith Did Not Fall Off', es: 'El coronel Asquith no se cay\u00f3', by: 'School of Vane', yr: 1809 },
+    heiress: { k: 'portrait', o: { coat: '#3a6a6a', skin: '#f0cfb4', hair: 'bun', hairCol: '#a8602e', collar: 'ruff', extra: 'pearls', mouth: 'smile', brow: 'up', oval: 1, drape: '#6a3a4a' }, s: 225, w: 1.0, h: 1.3, frame: 'gold', title: 'The Heiress, Unsurprised', es: 'La heredera, nada sorprendida', by: 'J. Quillfeather', yr: 1796 },
+    botanist: { k: 'portrait', o: { coat: '#3f5a3a', skin: '#b98a62', hat: 'top', collar: 'lapel', extra: 'monocle', mouth: 'smile', bg: ['#5a6a48', '#343f2c'] }, s: 226, w: 1.0, h: 1.3, frame: 'wood', title: 'A Botanist Meets a New Leaf', es: 'Un bot\u00e1nico ante una hoja nueva', by: 'Lin Ashby', yr: 1901 },
+    twin2: { k: 'portrait', o: { coat: '#8a5a2a', skin: '#f0d0b0', hair: 'cap', hairCol: '#c98a3a', collar: 'lapel', mouth: 'frown', dx: 30 }, s: 227, w: 0.8, h: 1.0, frame: 'wood', title: 'The Other Twin', es: 'El otro gemelo', by: 'Unknown hand', yr: 1837 },
+    magnate: { k: 'portrait', o: { coat: '#2c2c34', skin: '#e4b894', hair: 'side', hairCol: '#8a8480', collar: 'lapel', extra: 'moustache', mouth: 'line', brow: 'down', bg: ['#4f3f2c', '#2e251c'] }, s: 228, w: 1.1, h: 1.4, frame: 'gold', title: 'He Owned Eleven Bridges', es: 'Era due\u00f1o de once puentes', by: 'J. Quillfeather', yr: 1868 },
+    nana: { k: 'portrait', o: { coat: '#6a4a5a', skin: '#cfa07a', hat: 'bonnet', collar: 'high', trim: '#d8c9b0', mouth: 'held', brow: 'up' }, s: 229, w: 0.8, h: 1.0, frame: 'wood', title: 'Nana, Told Not to Laugh', es: 'Nana, aguantando la risa', by: 'Unknown hand', yr: 1851 },
+    regent: { k: 'portrait', o: { coat: '#5a2f52', skin: '#dcb090', hat: 'crown', collar: 'high', extra: 'medals', mouth: 'queasy', brow: 'up', bg: ['#3a3050', '#241c34'], drape: '#8a6a2a' }, s: 230, w: 1.2, h: 1.5, frame: 'gold', title: 'The Regent on a Boat', es: 'El regente en un barco', by: 'School of Vane', yr: 1788 },
+    // Landscape Room, the other three walls
+    panorama: { k: 'land', o: { time: 'day', mount: 1, lake: 1, village: 1, horizon: 0.5 }, s: 241, w: 5.2, h: 1.7, frame: 'wood', title: 'The Whole Valley, Less One House', es: 'El valle entero, menos una casa', by: 'Odalys Verran', yr: 1880 },
+    gate: { k: 'land', o: { time: 'autumn', road: 1, trees: 'round' }, s: 242, w: 1.3, h: 1.0, frame: 'wood', title: 'The Gate Is Open', es: 'La verja est\u00e1 abierta', by: 'Mirelle Sant', yr: 1903 },
+    pines: { k: 'land', o: { time: 'dusk', trees: 'pine', mount: 1 }, s: 243, w: 1.1, h: 0.85, frame: 'wood', title: 'Pines, Minding Their Business', es: 'Pinos a lo suyo', by: 'P. Almarez', yr: 1889 },
+    ditch: { k: 'land', o: { time: 'rain', field: 1, road: 1 }, s: 244, w: 1.5, h: 1.0, frame: 'wood', title: 'A Handsome Ditch', es: 'Una zanja bien bonita', by: 'Odalys Verran', yr: 1872 },
+    stars: { k: 'land', o: { time: 'night', mount: 1, trees: 'pine', horizon: 0.66 }, s: 245, w: 1.2, h: 1.5, frame: 'wood', title: 'More Stars Than Needed', es: 'M\u00e1s estrellas de las necesarias', by: 'P. Almarez', yr: 1896 },
+    cove: { k: 'sea', o: {}, s: 246, w: 1.6, h: 1.1, frame: 'wood', title: 'The Cove, From Memory', es: 'La cala, de memoria', by: 'Ansel Brack', yr: 1899 },
+    hayday: { k: 'land', o: { time: 'day', hay: 1, village: 1 }, s: 247, w: 1.4, h: 1.0, frame: 'wood', title: 'Two Haystacks and a Long Lunch', es: 'Dos pajares y un almuerzo largo', by: 'Mirelle Sant', yr: 1905 },
+    // Modern Wing, the other three walls
+    six: { k: 'abstract', o: { kind: 'quarters' }, s: 251, w: 1.5, h: 1.5, frame: 'black', title: 'Loud Circle No. 6', es: 'C\u00edrculo ruidoso n.\u00ba 6', by: 'Ada Fenn', yr: 1966 },
+    static: { k: 'abstract', o: { kind: 'dashes', ground: '#2a2c3a' }, s: 252, w: 1.5, h: 1.2, frame: 'black', title: 'Static, Politely', es: 'Interferencia, con educaci\u00f3n', by: 'Tobias Reel', yr: 1978 },
+    barcode: { k: 'abstract', o: { kind: 'bars' }, s: 253, w: 2.2, h: 1.3, frame: 'white', title: 'Forty Stripes, One Sorry', es: 'Cuarenta rayas, una arrepentida', by: 'R. Solano', yr: 1973 },
+    floorplan: { k: 'abstract', o: { kind: 'blocks' }, s: 254, w: 1.2, h: 1.5, frame: 'black', title: 'Plan for a House With No Doors', es: 'Plano de una casa sin puertas', by: 'Ada Fenn', yr: 1970 },
+    puddle: { k: 'abstract', o: { kind: 'blobs', ground: '#f1ece0', cols: [C.teal, C.mustard, C.blush] }, s: 255, w: 1.8, h: 1.2, frame: 'white', title: 'Puddles I Have Known', es: 'Charcos que he conocido', by: 'R. Solano', yr: 1985 },
+    gemsong: { k: 'abstract', o: { kind: 'blocks', ground: '#dfe6df' }, s: 256, w: 1.1, h: 1.1, frame: 'black', title: 'Square, Trying', es: 'Cuadrado, haciendo lo que puede', by: 'Tobias Reel', yr: 1988 },
+    nothing: { k: 'abstract', o: { kind: 'blank' }, s: 257, w: 1.4, h: 1.0, frame: 'white', title: 'Untitled (Dry)', es: 'Sin t\u00edtulo (seco)', by: 'Tobias Reel', yr: 1991 },
+    // Sculpture Court, Antiquities, Jewel Room, Caf\u00e9, shop, reading room and hall
+    geese: { k: 'tapestry', o: {}, s: 261, w: 2.4, h: 1.6, frame: 'wood', title: 'Two More Geese', es: 'Otros dos gansos', by: 'The Lowmill weavers', yr: 1604 },
+    banquet: { k: 'frieze', o: {}, s: 262, w: 2.8, h: 1.0, frame: 'stone', title: 'Banquet, Third Course', es: 'Banquete, tercer plato', by: 'Workshop of the Round Potter', yr: 0 },
+    tiles: { k: 'mosaic', o: {}, s: 263, w: 1.3, h: 1.3, frame: 'stone', title: 'Another Fish', es: 'Otro pez', by: 'Floor of a bath house', yr: 0 },
+    oldmap2: { k: 'map', o: {}, s: 264, w: 1.6, h: 1.1, frame: 'wood', title: 'The Same Place, Later', es: 'El mismo lugar, m\u00e1s tarde', by: 'Surveyor unknown', yr: 1561 },
+    runners: { k: 'frieze', o: { fragment: 1 }, s: 265, w: 1.6, h: 0.8, frame: 'stone', title: 'Fragment: A Different Queue', es: 'Fragmento: otra fila', by: 'Workshop of the Round Potter', yr: 0 },
+    guardian: { k: 'portrait', o: { coat: '#3a3a4a', skin: '#c99a74', hat: 'top', collar: 'lapel', extra: 'monocle', mouth: 'line', brow: 'down', bg: ['#2a2a40', '#1c1c2c'] }, s: 266, w: 1.0, h: 1.3, frame: 'gold', title: 'The First Night Watchman', es: 'El primer vigilante nocturno', by: 'School of Vane', yr: 1814 },
+    ring: { k: 'abstract', o: { kind: 'gem' }, s: 267, w: 1.0, h: 1.0, frame: 'gold', title: 'Study of a Slightly Smaller Diamond', es: 'Estudio de un diamante algo m\u00e1s peque\u00f1o', by: 'Lin Ashby', yr: 1903 },
+    teapot: { k: 'still', o: { kind: 'breakfast', bg: ['#5a4a44', '#7a6458'], cloth: '#cfd6cc' }, s: 268, w: 1.2, h: 0.9, frame: 'wood', title: 'The Good Teapot', es: 'La tetera buena', by: 'T. Hollin', yr: 1908 },
+    pears: { k: 'still', o: { kind: 'fruit', bg: ['#3f4a3a', '#5f6a50'], cloth: '#efe6d0' }, s: 269, w: 1.1, h: 0.8, frame: 'wood', title: 'Pears in Order of Trust', es: 'Peras por orden de confianza', by: 'T. Hollin', yr: 1913 },
+    scholar: { k: 'portrait', o: { coat: '#5a3a2e', skin: '#ecc8aa', hair: 'wig', hairCol: '#d9d2c4', collar: 'high', extra: 'book', mouth: 'smile', bg: ['#33443a', '#222e28'] }, s: 270, w: 0.9, h: 1.2, frame: 'wood', title: 'A Scholar, Page Nine', es: 'Un erudito, p\u00e1gina nueve', by: 'J. Quillfeather', yr: 1799 },
+    opening: { k: 'land', o: { time: 'day', village: 1, road: 1 }, s: 271, w: 2.0, h: 1.3, frame: 'gold', title: 'Opening Day, 1887 (The Queue)', es: 'D\u00eda de la inauguraci\u00f3n, 1887 (la fila)', by: 'Odalys Verran', yr: 1887 },
+    fern2: { k: 'poster', o: { kind: 'prints', s0: 97 }, s: 97, w: 1.3, h: 1.0, frame: 'white' },
+    cream: { k: 'banner', o: { col: C.coral, ground: '#f6f0e2' }, s: 88, w: 1.2, h: 1.7, frame: 'none' },
+    // the building's own: window views, glass, wallpaper and signs
+    view: { k: 'view', o: { town: 1 }, s: 301, w: 1.4, h: 1.8, frame: 'none' },
+    view2: { k: 'view', o: {}, s: 302, w: 1.4, h: 1.8, frame: 'none' },
+    pane: { k: 'pane', o: {}, s: 303, w: 0.7, h: 0.9, frame: 'none' },
+    skylight: { k: 'skylight', o: {}, s: 304, w: 1.0, h: 1.0, frame: 'none' },
+    damask: { k: 'paper', o: { n: 4 }, s: 305, w: 1, h: 1, frame: 'none', tile: 1 },
+    ogee: { k: 'paper', o: { n: 2, a: 0.1 }, s: 306, w: 1, h: 1, frame: 'none', tile: 1 },
+    stripe: { k: 'paper', o: { kind: 'stripe', n: 5, a: 0.07 }, s: 307, w: 1, h: 1, frame: 'none', tile: 1 },
+    diamond2: { k: 'paper', o: { kind: 'diamond', n: 6, a: 0.13 }, s: 308, w: 1, h: 1, frame: 'none', tile: 1 },
+    walltile: { k: 'paper', o: { kind: 'tile', n: 5 }, s: 309, w: 1, h: 1, frame: 'none', tile: 1 },
+    exit: { k: 'exit', o: {}, s: 310, w: 0.56, h: 0.22, frame: 'none', q: 1.6, words: 1 },
+    clock: { k: 'clock', o: {}, s: 311, w: 0.6, h: 0.6, frame: 'none' },
+    gauge: { k: 'gauge', o: {}, s: 312, w: 0.12, h: 0.16, frame: 'none', q: 1.6 },
     // behind the scenes
     cctv: { k: 'cctv', o: {}, s: 101, w: 2.6, h: 1.0, frame: 'black' },
     keys: { k: 'keys', o: {}, s: 102, w: 0.7, h: 0.9, frame: 'none' },
@@ -533,51 +693,70 @@
     staffkey: { k: 'sign', o: { icon: 'key', ground: '#4a5058' }, s: 110, w: 0.4, h: 0.4, frame: 'none' }
   };
 
-  // ------------------------------------------------------------------ the atlas
-  var used = {}, order = [], taken = [], rows = 1, canvas = null, tex = null;
-  function place(cw, ch) {
-    for (var y = 0; y < 16; y++) for (var x = 0; x + cw <= COLS; x++) {
-      var ok = true, i, j;
-      for (j = 0; ok && j < ch; j++) for (i = 0; ok && i < cw; i++) if (taken[(y + j) * COLS + x + i]) ok = false;
-      if (!ok) continue;
-      for (j = 0; j < ch; j++) for (i = 0; i < cw; i++) taken[(y + j) * COLS + x + i] = 1;
-      rows = Math.max(rows, y + ch); return [x, y];
+  Object.keys(TEXTS).forEach(function (id, i) { WORKS['panel-' + id] = { k: 'panel', o: { room: id }, s: 400 + i, w: 1.0, h: 0.8, frame: 'none', q: 1.6, words: 1 }; });
+  MAP.ROOMS.forEach(function (R, i) { WORKS['way-' + R.id] = { k: 'way', o: { room: R.id }, s: 420 + i, w: 1.7, h: 0.3, frame: 'none', q: 1.5, words: 1 }; });
+  ['menu', 'banner', 'banner2', 'cream', 'plan', 'wet', 'name'].forEach(function (id) { WORKS[id].words = 1; });
+
+  // ------------------------------------------------------------------ the sheets
+  var sheets = {}, EDGE = { gold: C.gold, wood: C.wood, black: '#201c22', white: '#f2efe8', board: C.wood, stone: C.stone, none: null, bare: '#e9e2d2' };
+  function Sheet(name) { this.name = name; this.items = []; this.by = {}; this.done = 0; this.w = 0; this.h = 0; this.texture = null; this.canvas = null; }
+  Sheet.prototype.use = function (id) {
+    var u = this.by[id]; if (u) return u;
+    var d = WORKS[id]; if (!d) throw new Error('art: no work called ' + id); if (this.w) throw new Error('art: ' + id + ' asked for after ' + this.name + ' was laid out');
+    var ppm = ART.density * (d.q || 1), k = Math.min(1, 1500 / (Math.max(d.w, d.h) * ppm));
+    u = { id: id, def: d, x: 0, y: 0, pw: Math.max(8, Math.round(d.w * ppm * k)), ph: Math.max(8, Math.round(d.h * ppm * k)) };
+    this.items.push(u); this.by[id] = u; return u;
+  };
+  // lay everything out: tallest first, in rows, on the narrowest sheet that comes out no taller than it is wide (nearly)
+  Sheet.prototype.pack = function () {
+    if (this.w) return this;
+    var list = this.items.slice().sort(function (a, b) { return b.ph - a.ph; }), w = 256, h, P2 = 2 * PAD;
+    function lay(W) {
+      var x = 16 + P2, y = 0, row = 0, k, u;                                  // the first 16 px stay plain white
+      for (k = 0; k < list.length; k++) { u = list[k]; if (u.pw + P2 > W) return Infinity; if (x + u.pw + P2 > W) { x = 0; y += row; row = 0; } u.x = x + PAD; u.y = y + PAD; x += u.pw + P2; row = Math.max(row, u.ph + P2); }
+      return y + Math.max(row, 16);
     }
-    throw new Error('art: atlas full');
-  }
-  taken[0] = 1;                             // the first cell is the plain white patch
-  function use(id) {
-    if (used[id]) return used[id];
-    var d = WORKS[id]; if (!d) throw new Error('art: no work called ' + id);
-    var cw = d.w >= 1.9 ? 2 : 1, ch = d.h >= 1.9 ? 2 : 1, at = place(cw, ch), bw = cw * PX - 2 * PAD, bh = ch * PX - 2 * PAD, s = Math.min(bw / d.w, bh / d.h), pw = Math.floor(d.w * s), ph = Math.floor(d.h * s);
-    var u = used[id] = { id: id, def: d, x: at[0] * PX + PAD + Math.floor((bw - pw) / 2), y: at[1] * PX + PAD + Math.floor((bh - ph) / 2), pw: pw, ph: ph, bx: at[0] * PX, by: at[1] * PX, bw: cw * PX, bh: ch * PX };
-    order.push(u); if (tex) throw new Error('art: ' + id + ' asked for after the atlas was painted');
-    return u;
-  }
-  function corners(u) { var H = rows * PX; return { u0: (u.x + 0.5) / (COLS * PX), u1: (u.x + u.pw - 0.5) / (COLS * PX), v0: 1 - (u.y + u.ph - 0.5) / H, v1: 1 - (u.y + 0.5) / H }; }
-  var EDGE = { gold: C.gold, wood: C.wood, black: '#201c22', white: '#f2efe8', board: C.wood, stone: C.stone, none: null, bare: '#e9e2d2' };
-  function paint() {
-    var g = canvas.getContext('2d');
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#fff'; g.fillRect(0, 0, canvas.width, canvas.height);
-    order.forEach(function (u) {
-      var d = u.def;
-      g.save(); g.beginPath(); g.rect(u.bx, u.by, u.bw, u.bh); g.clip();
-      g.translate(u.x, u.y);
-      g.save(); g.beginPath(); g.rect(0, 0, u.pw, u.ph); g.clip(); PAINT[d.k](g, u.pw, u.ph, rng(d.s), d.o || {}); g.restore();
-      // run the picture's own edge out into its margin, so nothing foreign bleeds in when it is drawn small
-      g.globalAlpha = 1; g.fillStyle = EDGE[d.frame] || '#888';
-      if (EDGE[d.frame]) { g.fillRect(-PAD * 4, -PAD * 4, u.pw + PAD * 8, PAD * 4 - 0); g.fillRect(-PAD * 4, u.ph, u.pw + PAD * 8, PAD * 4); g.fillRect(-PAD * 4, 0, PAD * 4, u.ph); g.fillRect(u.pw, 0, PAD * 4, u.ph); }
-      g.restore();
+    while ((h = lay(w)) > w * 1.25 && w < 2048) w *= 2;
+    this.w = w; this.h = Math.ceil(h / 4) * 4;
+    var c = this.canvas = document.createElement('canvas'); c.width = this.w; c.height = this.h; var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    var t = this.texture = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter;
+    return this;
+  };
+  Sheet.prototype.uv = function (u) { return { u0: (u.x + 0.5) / this.w, u1: (u.x + u.pw - 0.5) / this.w, v0: 1 - (u.y + u.ph - 0.5) / this.h, v1: 1 - (u.y + 0.5) / this.h }; };
+  Sheet.prototype.whiteAt = function () { return [6 / this.w, 1 - 6 / this.h]; };
+  Sheet.prototype.draw = function (u) {
+    var g = this.canvas.getContext('2d'), d = u.def, e = d.frame === 'none' ? null : EDGE[d.frame];
+    g.save(); g.setTransform(1, 0, 0, 1, u.x, u.y); g.globalAlpha = 1;
+    g.beginPath(); g.rect(-PAD, -PAD, u.pw + 2 * PAD, u.ph + 2 * PAD); g.clip();
+    if (e) { g.fillStyle = e; g.fillRect(-PAD, -PAD, u.pw + 2 * PAD, u.ph + 2 * PAD); }          // the frame's colour runs round the picture, so nothing foreign bleeds in when it is drawn small
+    if (e) { g.beginPath(); g.rect(0, 0, u.pw, u.ph); g.clip(); }
+    PAINT[d.k](g, u.pw, u.ph, rng(d.s), d.o || {});
+    g.restore();
+    if (!e && !d.tile) {                                                       // no frame: the picture's own edge runs on into the margin
+      var c = this.canvas, x = u.x, y = u.y, w = u.pw, h = u.ph; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
+      g.drawImage(c, x, y, w, 1, x, y - PAD, w, PAD); g.drawImage(c, x, y + h - 1, w, 1, x, y + h, w, PAD);
+      g.drawImage(c, x, y - PAD, 1, h + 2 * PAD, x - PAD, y - PAD, PAD, h + 2 * PAD); g.drawImage(c, x + w - 1, y - PAD, 1, h + 2 * PAD, x + w, y - PAD, PAD, h + 2 * PAD); g.restore();
+    }
+  };
+  // blank(): show the sheet as it stands, white where nothing is painted yet: the walls look right and the pictures follow
+  Sheet.prototype.blank = function () { if (this.blanked || !this.items.length) return; this.blanked = true; this.pack(); this.texture.needsUpdate = true; };
+  // paint(n): draw up to n more works (all that are left without n); true once the sheet is finished
+  Sheet.prototype.paint = function (n) {
+    if (this.done >= this.items.length) return true;
+    this.pack(); n = n || 1e9;
+    while (n-- > 0 && this.done < this.items.length) this.draw(this.items[this.done++]);
+    if (this.done < this.items.length) return false;
+    this.texture.needsUpdate = true; return true;
+  };
+  function repaint() {
+    Object.keys(sheets).forEach(function (k) {
+      var sh = sheets[k], hit = false;                                             // what is not painted yet will be, with the right words
+      sh.items.slice(0, sh.done).forEach(function (u) { if (u.def.words) { sh.draw(u); hit = true; } }); if (hit && sh.done >= sh.items.length) sh.texture.needsUpdate = true;
     });
   }
-  function texture() {
-    if (tex) return tex;
-    canvas = document.createElement('canvas'); canvas.width = COLS * PX; canvas.height = rows * PX; paint();
-    tex = new T.CanvasTexture(canvas); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; tex.generateMipmaps = true; tex.minFilter = T.LinearMipmapLinearFilter;
-    return tex;
-  }
-  function repaint() { if (!tex) return; paint(); tex.needsUpdate = true; }
+  // one work at a time while nothing else is going on; false when every sheet is finished
+  function warm() { for (var k in sheets) if (sheets[k].w && sheets[k].done < sheets[k].items.length) { sheets[k].paint(1); return true; } return false; }
 
-  WP.ART = { WORKS: WORKS, C: C, use: use, corners: corners, texture: texture, repaint: repaint, PAINT: PAINT, rng: rng,
-    white: function () { return [PX / 2 / (COLS * PX), 1 - PX / 2 / (rows * PX)]; }, rows: function () { return rows; }, canvas: function () { return canvas; } };
+  var ART = WP.ART = { WORKS: WORKS, C: C, PAINT: PAINT, rng: rng, density: 300, sheets: sheets, repaint: repaint, warm: warm,
+    sheet: function (name) { return sheets[name] || (sheets[name] = new Sheet(name)); } };
 })();
