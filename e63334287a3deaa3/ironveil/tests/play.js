@@ -154,7 +154,7 @@ function installBot([route, SK]) {
     if (k === 'use') { const t = MO.level.targets.find((q) => q.id === w[1]); if (!t || t.planted) { B.i++; B.spot = null; B.path = null; return; }
       if ((t.y0 || 0) > 1) { P.yaw += MO.clamp(MO.angDiff(P.yaw, Math.atan2(-(t.x - P.pos.x), -(t.z - P.pos.z))), -6 * dt, 6 * dt); P.pitch += (-0.5 - P.pitch) * 0.2; I.use = true; return; }      // up on a roof, where 'straight' points brought it
       if (!B.spot) { B.spotT = (B.spotT || 0) - dt; if (B.spotT > 0) return; B.spotT = 1; B.spot = spotFor(t); if (!B.spot) return; }      // (looked for once a second: it is many path searches)
-      if (Math.hypot(B.spot[0] - P.pos.x, B.spot[1] - P.pos.z) > 0.45) { goTo(B.spot[0], B.spot[1], dt); return; }
+      { const sd = Math.hypot(B.spot[0] - P.pos.x, B.spot[1] - P.pos.z); if (sd > 0.45 || (sd > 0.12 && Math.hypot(t.x - P.pos.x, t.z - P.pos.z) > (t.reach || 2.6) - 0.05)) { goTo(B.spot[0], B.spot[1], dt); return; } }      // (near the spot but a hair too far to reach the thing: the last half-step too; it once stood 2.3005 m from plans you take from 2.3 m)
       P.yaw += MO.clamp(MO.angDiff(P.yaw, Math.atan2(-(t.x - P.pos.x), -(t.z - P.pos.z))), -6 * dt, 6 * dt); P.pitch += (-0.25 - P.pitch) * 0.2; I.use = true; return; }
     if (k === 'wait') { if (Math.hypot(w[1] - P.pos.x, w[2] - P.pos.z) < 1.2) { B.waitT += dt; if (B.waitT > w[3]) { B.waitT = 0; B.i++; B.path = null; } return; } goTo(w[1], w[2], dt); return; }
     if (k === 'hold') { if (Math.hypot(w[1] - P.pos.x, w[2] - P.pos.z) > 1.5) goTo(w[1], w[2], dt); return; }
@@ -375,6 +375,12 @@ async function soundRun(DUR) {
     await toPlay(); await ev(() => MO.mission.fail('The charge went off.')); await wait(1700); const h1 = await ev(() => document.getElementById('d-head').textContent); await ev(() => __mo.deploy(true)); await back(); await toPlay(); await die(); const h2 = await ev(() => document.getElementById('d-head').textContent);
     (h1 === 'Mission failed' && h2 === 'Killed in action' ? pass : fail)('the clock run out says "' + h1 + '", a death says "' + h2 + '"');
     // a checkpoint is still there when the page is opened again; so is a save from before there was one
+    // the last screen's numbers cover the whole mission, not the last life; and an enemy is solid
+    { const r = await ev(() => { const E = MO.enemies, P = MO.player, M = MO.mission; M.begin(false); E.kills = 5; P.shots = 100; P.hits = 30; M.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: 0 }); M.begin(true); E.kills = 2; P.shots = 10; P.hits = 10; const a = Object.values(M.tally()).join(); M.resume(); M.begin(true); const b = Object.values(M.tally()).join(); M.begin(false); return [a, b, Object.values(M.tally()).join()]; });
+      (r.join('|') === '7,110,40|5,100,30|0,0,0' ? pass : fail)('men down, rounds and hits add up over retries, come back with Continue and start again at nought: ' + r.join(' | '));
+      const d = await ev(() => { const E = MO.enemies, P = MO.player, I = MO.input, poll = I.poll, raf = window.requestAnimationFrame; window.requestAnimationFrame = () => 0; E.list.slice().forEach((s) => s.remove()); E.list.length = 0; P.god = true; __mo.step(130); E.spawn('r', P.pos.x, P.pos.z - 4); const s = E.list[0], x = s.x, z = s.z; P.pos.x = x; P.yaw = 0; let m = 9; I.poll = (dt) => { poll(dt); I.my = 1; };
+        for (let i = 0; i < 90; i++) { s.x = x; s.z = z; __mo.step(1); m = Math.min(m, Math.hypot(x - P.pos.x, z - P.pos.z)); } I.poll = poll; P.god = false; const past = P.pos.z < z - 0.5 && Math.abs(P.pos.x - x) < 0.5; window.requestAnimationFrame = raf; raf(() => {}); return [+m.toFixed(2), past]; });
+      (d[0] > 0.55 && !d[1] ? pass : fail)('you cannot walk through a living enemy (nearest ' + d[0] + ' m)'); }
     const reopen = async () => { await page.reload({ waitUntil: 'load' }); await page.waitForFunction('window.__ready === true', null, { timeout: 180000 }); await wait(200); };
     const cp = await ev(() => { MO.mission.time = 100; const t = MO.level.targets[0]; t.planted = true; t.destroyed = true; MO.mission.checkpoint({ x: 0, z: 14, yaw: 1 }); return MO.save.cp; }); await reopen();
     const shown = await ev(() => !document.getElementById('b-cont').hidden); if (shown) { await click('b-cont'); await back(); }

@@ -450,6 +450,7 @@
       this.speed = MO.damp(this.speed, sp, 8, dt);
       if (this.speed > 0.05) { const wd = Math.hypot(tx - this.x, tz - this.z) || 1; let nx = this.x + (tx - this.x) / wd * this.speed * dt, nz = this.z + (tz - this.z) / wd * this.speed * dt;
         for (const o of EN.list) { if (o === this || !o.alive) continue; const ox = nx - o.x, oz = nz - o.z, od = Math.hypot(ox, oz); if (od < 0.7 && od > 1e-3) { nx += ox / od * (0.7 - od) * 0.5; nz += oz / od * (0.7 - od) * 0.5; } }
+        if (P.alive && Math.abs(P.pos.y - this.y) < 1.4) { const ex = nx - P.pos.x, ez = nz - P.pos.z, ed = Math.hypot(ex, ez); if (ed < 1.15 && ed > 1e-3) { const k = Math.min(1.15 - ed, this.speed * 1.2 * dt) / ed; nx += ex * k; nz += ez * k; } }      // (nor through you: he stops at arm's length)
         MO.phys.move(tmp, nx, 0, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
         this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
       // --- a hit's shove: a quick step or two the way it pushed him (not a man on a gun, on a perch or on the ground)
