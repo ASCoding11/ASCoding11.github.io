@@ -46,9 +46,11 @@
     let ql = HK.settings.quality;
     if (ql === 'auto') ql = autoQ();
     if (ql !== G.coverQ) { G.coverQ = ql; HK.Cover.build(scene, ql); }
-    W.lodNear = ql === 'low' ? 44 : ql === 'high' ? 110 : 80;
-    W.treeDetail(ql !== 'low'); W.waterDetail(ql !== 'low'); HK.Body.dirtDetail(ql !== 'low'); HK.Body.clothDetail(ql !== 'low'); W.litterDetail(ql === 'low' ? 0 : ql === 'high' ? 2 : 1); W.rockDetail(ql === 'low' ? 1 : 2); W.contactShade(ql !== 'low');
+    W.lodNear = ql === 'low' ? 38 : ql === 'high' ? 110 : 80;
+    W.treeDetail(ql !== 'low', !!q.post); W.waterDetail(ql !== 'low'); HK.Body.dirtDetail(ql !== 'low'); HK.Body.clothDetail(ql !== 'low'); W.litterDetail(ql === 'low' ? 0 : ql === 'high' ? 2 : 1); W.rockDetail(ql === 'low' ? 1 : 2); W.contactShade(ql !== 'low');
     HK.Body.hiDist = ql === 'low' ? 9 : ql === 'high' ? 26 : 16;
+    HK.Items.nearDist = ql === 'low' ? 5 : ql === 'high' ? 18 : 11;
+    HK.Fauna.layers = ql === 'low' ? 0 : ql === 'high' ? 9 : 6;
   };
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
@@ -422,6 +424,7 @@
     d = Math.max(0.3, d - 0.1);
     camDist = d < camDist ? d : damp(camDist, d, 5, dt);
     camera.position.copy(pivot).addScaledVector(dir, -camDist);
+    W.watch(pivot);      // (no leaves between the lens and whoever it follows)
     // never under water (there is nothing drawn down there): over a pond or a flood the lens stays above the surface
     if (W.waterDepth(camera.position.x, camera.position.z) > 0) camera.position.y = Math.max(camera.position.y, W.levelAt(camera.position.x, camera.position.z) + 0.2);
     // the boom passes through tree trunks, but the lens never sits inside or right against one: it slides round
@@ -500,6 +503,7 @@
   function render(dt, alpha) {
     if (alpha == null) alpha = 1;
     updateCamera(dt, alpha);
+    if (M.phase === 'menu' || G.freeCam) W.watch(null);
     if (G.freeCam) { const f = G.freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); camera.fov = f[6] || 40; camera.updateProjectionMatrix(); if (M.me) M.me.hidden = false; }
     const menu = M.phase === 'menu';
     HK.Sky.update(menu ? 45 : Math.max(0, M.time()), camera.position);

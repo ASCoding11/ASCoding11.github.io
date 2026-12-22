@@ -21,6 +21,11 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
       if (how !== 'run') continue;
       const n = J.arrests; for (let i = 0; i < 600 && !(J.pen && J.state === 'on'); i++) M.step(1 / 20); out.caught = [J.arrests, n, J.pen, J.state]; M.put(21.3, 3.75, 0); K.act = true; for (let i = 0; i < 160 && J.pen; i++) M.step(1 / 20); K.act = false; out.free = !J.pen;
     }
+    out.waits = [];                                        // somebody stands at the painting you want to swap: they move on, and soon
+    for (let n = 0; n < 6; n++) {
+      J.list(); J.start(); aside(); for (let i = 0; i < 40; i++) M.step(1 / 20); const at = (q, p) => !p.guard && !p.walk && !p.ctl && p.leg.place.work === q.id && Math.hypot(p.x - p.leg.place.x, p.z - p.leg.place.z) < 0.5 && p.leg.t2 - M.crowd.time() > 9, q = J.fit.find(q => M.crowd.people.some(p => at(q, p)) && !out.waits.some(w => w[0] === q.id)); if (!q) continue;
+      const w = J.wanted[0]; w.p = q; w.id = q.id; w.copy = WP.easel.copy(q.id); WP.easel.auto(w.copy, 1, 0); w.step = 2; const s = stand(q); M.put(s.x + q.nx * 0.5, s.z + q.nz * 0.5); let t = 0; for (; t < 30; t += 1 / 20) { aside(); M.step(1 / 20); K.act = true; if (w.prog > 0) break; } K.act = false; out.waits.push([q.id, +t.toFixed(1)]);
+    }
     J.list(); J.start(); aside(); J.wanted.forEach(w => { w.copy = WP.easel.copy(w.id); WP.easel.auto(w.copy, 1, 0); w.step = 2; });
     J.wanted.forEach(w => { const s = stand(w.p); M.crowd.people.forEach(q => { if (!q.guard && Math.hypot(q.x - w.p.x, q.z - w.p.z) < 5) { M.crowd.take(q); q.x = 22.5; q.z = 33; } }); aside(); M.put(s.x, s.z); K.act = true; for (let i = 0; i < 120 && w.step < 3; i++) J.step(1 / 20); K.act = false; }); out.swapped = J.wanted.map(w => w.step);
     M.put(J.OUT[0].x, J.OUT[0].z); for (let i = 0; i < 200 && !J.card; i++) J.step(1 / 20); out.end = J.state; return out;
@@ -45,6 +50,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
   });
   ok(c.looks.length >= 4 && c.looks.every(l => l[2] && l[3]), 'witnesses know what every visitor wears (LOOKS in js/heist.js against js/cast.js)', c.looks); ok(c.seen.length >= 6 && !c.bad.length, c.seen.length + ' clues, each about a thief who was there', c); ok(c.told === c.seen.length, 'and told when you walk up', c);
   ok(r.fit >= 36 && !r.cant.length, r.fit + ' paintings on offer, every one can be sketched', r.cant); ok(r.chase.run[0] === 'chase', 'running past a guard gets you chased', r.chase); ok(r.chase.staff[0] === 'chase', 'so does being in a staff room', r.chase); ok(r.chase.walk[0] !== 'chase', 'a stroll does not', r.chase);
+  ok(r.waits.length >= 3 && r.waits.every(w => w[1] < 7), 'whoever stands at your painting moves on: ' + r.waits.map(w => w[1] + ' s').join(', '), r.waits);
   ok(r.caught[0] === r.caught[1] - 1 && r.caught[2], 'caught: one arrest fewer, and locked in', r.caught); ok(r.free, 'the lock can be picked', r); ok(r.swapped.every(s => s === 3), 'all three can be swapped', r.swapped); ok(r.end === 'away', 'and carried out', r.end); ok(!errors.length, 'no errors', errors);
   console.log(JSON.stringify(r.chase)); console.log(bad ? bad + ' FAILED' : 'all passed'); await b.close(); process.exit(bad ? 1 : 0);
 })();

@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles: everything is blocks and pixel art now": "Bed Battles: ahora todo son bloques y pixel art",
+    "Blocky new look": "Nuevo estilo de bloques",
+    "Bed Battles": "Bed Battles",
+    "Sleepers, beds, stalls, forges, trees and clouds are all rebuilt out of blocks, in one pixel-art style.": "Durmientes, camas, puestos, forjas, árboles y nubes están rehechos con bloques, en un solo estilo de pixel art.",
+    "Every sword, pick, axe and bow is redrawn, and the picture in your hotbar matches the one in your hand.": "Todas las espadas, picos, hachas y arcos están redibujados, y el dibujo de tu barra es igual al que llevas en la mano.",
+    "Bright blue skies replace the purple dusk, so players and bridges are easier to spot.": "Un cielo azul y claro reemplaza el atardecer morado, así que es más fácil ver a los jugadores y los puentes.",
+    "Lighter to run: about half the drawing work per frame, which helps slower laptops.": "Más ligero: cerca de la mitad de trabajo de dibujo por cuadro, lo que ayuda a las laptops más lentas.",
     "Leaf Sweep looks like real autumn": "Leaf Sweep parece otoño de verdad",
     "Real autumn trees": "Árboles de otoño de verdad",
     "Every garden in all nine stories is rebuilt: trees with branches and thousands of leaves, mossy brick and stone, planks, cobbles and rippling water": "Todos los jardines de las nueve historias son nuevos: árboles con ramas y miles de hojas, ladrillo y piedra con musgo, tablones, adoquines y agua con ondas",

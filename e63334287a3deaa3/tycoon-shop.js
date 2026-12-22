@@ -263,7 +263,7 @@
     var at = writes;
     return call('wallet').then(function (st) { return at === writes ? adopt(st) : refresh(); }, function (e) {
       SV.ready = true;
-      if (e.reason === 'signin') { SV.signedIn = false; SV.owned = []; SV.grants = []; lsSet({ owned: [], at: Date.now() }); applyPerks(); }
+      if (e.reason === 'signin') { SV.signedIn = false; SV.owned = []; SV.grants = []; lsSet({ owned: [], at: Date.now() }); applyPerks(); if (api.isOpen()) publicPrices(); }
       else if (e.reason === 'closed') { SV.signedIn = true; SV.closed = true; var c = lsGet(); if (c.cap) { c.cap = 0; lsSet(c); } applyPerks(); }   // not a captain
       else SV.error = e.message;
       render();
@@ -271,6 +271,12 @@
   }
 
   // ---------------------------------------------------------------- applying
+  var askedP = false;
+  function publicPrices() {
+    if (askedP) return; askedP = true;
+    fetch(API + 'prices').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && SV.signedIn === false && Object.prototype.hasOwnProperty.call(d, 'prices')) { reprice(d.prices); LIVE = d.prices; lookPrices(); shown = {}; render(); }   // (nothing can be bought yet, so no "a price changed")
+    }).catch(function () { askedP = false; });
+  }
   function applyPerks() { if (G && G.core && G.core.setPerks) try { G.core.setPerks(perksFrom(SV.owned, G.game, allPasses(G.game))); } catch (e) {} if (window.TycoonLooks) TycoonLooks.refresh(); }
   function applyProduct(k) {
     var p = prodOf(k), c = G.core; if (!p) return '';
@@ -324,11 +330,12 @@
   }
   function looksHost() {
     return { core: G.core, L: L, esc: esc, svg: svg, on: looksOn, all: function () { return allPasses(G.game); }, has: function (id) { return SV.owned.indexOf(id) >= 0; },
-      words: function (m) { return m % MPE ? mgStr(m) : emStr(m / MPE); }, chip: function (m) { return m % MPE ? MANGO + ' ' + m : GEM + ' ' + m / MPE; },
+      sure: sureStr, words: function (m) { return m % MPE ? mgStr(m) : emStr(m / MPE); }, chip: function (m) { return m % MPE ? MANGO + ' ' + m : GEM + ' ' + m / MPE; },
       say: say, render: render, close: close, open: function (s) { api.open(s); }, buy: buyLook };
   }
   function buyLook(id, price) {
     if (busy || !G || !(price > 0)) return;
+    if (SV.signedIn === false) return signIn('look:' + id);
     busy = true; render(); msg(L('Buying…'));
     call('wallet/buy', { what: 'item:' + id, req: rid(), expect: price }).then(function (d) {
       busy = false; if (d.state) adopt(d.state);
@@ -338,7 +345,7 @@
       if (e.reason === 'price' && e.data && Object.prototype.hasOwnProperty.call(e.data, 'prices')) { LIVE = e.data.prices; reprice(LIVE); lookPrices(); }
       if (e.reason === 'signin') SV.signedIn = false;
       render();
-      msg(e.reason === 'funds' ? L('You need {n} more. Get emeralds below.', { n: balStr((e.data && e.data.need) || 0) }) : e.message, true);
+      msg(e.reason === 'funds' ? L('You need {n} more. Tap + for emeralds.', { n: balStr((e.data && e.data.need) || 0) }) : e.message, true);
     });
   }
 
@@ -363,6 +370,7 @@
     gem: '<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/>'
   };
   function svg(k, cls) { return '<svg class="' + (cls || 'ts-i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || '') + '</svg>'; }
+  function tile(k) { return '<i class="ts-tile" style="--c:' + (TILE[k] || '#16a34a') + '">' + svg(k) + '</i>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function emStr(n) { return L(n === 1 ? '{n} emerald' : '{n} emeralds', { n: n }); }
   function mgStr(n) { return L(n === 1 ? '{n} mango' : '{n} mangos', { n: n }); }
@@ -377,27 +385,39 @@
     return r ? (e ? emStr(e) + ' ' : '') + mgStr(r) : emStr(e);
   }
 
-  var CSS = '.ts-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef2ef;user-select:none;-webkit-user-select:none}' +
-    '.ts-card{width:min(760px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,#16201b,#101714);border:1px solid rgba(80,220,150,.28);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:16px 16px 14px;position:relative;-webkit-overflow-scrolling:touch;touch-action:pan-y}' +
-    '.ts-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-right:44px}.ts-hd h2{margin:0;font-size:21px;font-weight:800;letter-spacing:.01em;flex:1;min-width:140px}' +
-    '.ts-bal{display:flex;align-items:center;gap:6px;background:rgba(40,200,120,.14);border:1px solid rgba(60,220,140,.35);border-radius:999px;padding:5px 11px;color:#7ff0b0;white-space:nowrap}.ts-bal .ts-i{width:17px;height:17px}' +
-    '.ts-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}' +
-    '.ts-tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#e0a63a;color:#231a06;border-radius:6px;padding:2px 7px}' +
-    '.ts-h3{margin:14px 2px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#9fb5aa}' +
-    '.ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}' +
-    '.ts-hl{animation:tsHl 1.6s ease-out}@keyframes tsHl{0%,40%{box-shadow:0 0 0 3px #ffd34d,0 0 22px rgba(255,211,77,.7)}100%{box-shadow:0 0 0 0 rgba(255,211,77,0)}}' +
-    '.ts-it{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px}' +
-    '.ts-it .ts-i{width:30px;height:30px;flex:none;color:#7ff0b0;background:rgba(60,220,140,.12);border-radius:9px;padding:5px;box-sizing:border-box}' +
-    '.ts-it b{display:block;font-size:15px}.ts-it small{display:block;color:#b9c8c0;font-weight:500;font-size:12.5px;margin:2px 0 7px}.ts-it em{font-style:normal;color:#ffd77a;font-size:12.5px;display:block;margin:-4px 0 6px}' +
-    '.ts-b{border:0;border-radius:9px;padding:7px 12px;font:inherit;font-weight:800;cursor:pointer;background:#2fd384;color:#06210f;min-height:34px}.ts-b[disabled]{opacity:.5;cursor:default}.ts-b.sure{background:#ffcf4a;color:#2a1c00}.ts-b.own{background:transparent;color:#7ff0b0;border:1px solid rgba(60,220,140,.4)}' +
-    'a.ts-b{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}.ts-b.alt{background:rgba(255,255,255,.1);color:#fff}.ts-msg{margin:8px 2px 0;min-height:18px;color:#ffd77a}.ts-msg.bad{color:#ff9a8a}' +
-    '.ts-ft{margin:12px 2px 0;color:#8ea398;font-weight:500;font-size:12px}.ts-ft a{color:#7ff0b0}' +
-    '.ts-gate{padding:22px 6px;text-align:center}.ts-gate p{margin:0 0 12px;color:#c9d6cf;font-weight:500}' +
+  // The panel is drawn like the games' own: white cards, a thick outline in the game's own ink and chunky buttons (LOOK below
+  // has each game's colours; the ink and the two fonts are the game's own variables). Gearhead's panels have no outline.
+  var LOOK = { motherlode: ['#ffe766', '#ffbe2b', '#f6f1fc'], heartwood: ['#8fe8a6', '#4fd07f', '#f2f7fd'], gearhead: ['#ffffff', '#e4f3fb', '#f3f5f9'] };
+  var TILE = { x2: '#f59e0b', auto: '#2f9be8', speed: '#f97316', box: '#8b5cf6', moon: '#4f6bff', crew: '#ec4f86', crown: '#d97706', cash: '#16a34a', bolt: '#f97316', gem: '#16a34a' };
+  var CSS = '.ts-ov{--tsi:var(--ink,#1f2a44);--tsb:2px solid var(--tsi);--tss:0 3px 0 var(--tsi);position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(18,14,36,.6);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));font:700 14px/1.35 var(--f-b,system-ui,-apple-system,"Segoe UI",sans-serif);color:var(--tsi);user-select:none;-webkit-user-select:none}' +
+    '.ts-card.flat{--tsb:1px solid rgba(29,43,68,.2);--tss:0 2px 6px rgba(20,30,50,.16)}' +
+    '.ts-card{width:min(780px,100%);max-height:100%;overflow:auto;background:#fff;border:3px solid var(--tsi);border-radius:24px;box-shadow:0 5px 0 var(--tsi),0 24px 60px rgba(10,10,30,.45);padding:0 16px 14px;box-sizing:border-box;position:relative;-webkit-overflow-scrolling:touch;touch-action:pan-y}.ts-card.flat{border:0;box-shadow:0 24px 60px rgba(10,20,40,.4)}' +
+    // (the title, the way out, the balance and the tabs stay in view while the shop scrolls)
+    '.ts-top{position:sticky;top:0;z-index:2;margin:0 -16px 12px;padding:11px 16px 10px;background:linear-gradient(180deg,var(--ts1),var(--ts2));border-bottom:3px solid var(--tsi)}.flat .ts-top{border-bottom:1px solid rgba(29,43,68,.16)}' +
+    '.ts-hd{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding-right:48px;min-height:40px}.ts-hd h2{margin:0;font:700 23px/1.1 var(--f-d,var(--f-b,system-ui,sans-serif));flex:1;min-width:130px;color:var(--tsi)}' +
+    '.ts-bal{display:flex;align-items:center;gap:6px;background:#fff;border:var(--tsb);border-radius:999px;padding:4px 11px;min-height:36px;box-sizing:border-box;color:var(--tsi);font-weight:800;white-space:nowrap;text-decoration:none}.ts-bal .ts-i{width:18px;height:18px;color:#15803d}.ts-bal i{font:900 17px/20px var(--f-b,system-ui,sans-serif);width:20px;text-align:center;border-radius:50%;background:#15803d;color:#fff;margin-right:-5px}' +
+    '.ts-x{position:absolute;top:11px;right:12px;width:40px;height:40px;border-radius:14px;border:var(--tsb);background:#fff;box-shadow:var(--tss);color:var(--tsi);font:900 22px/1 var(--f-b,system-ui,sans-serif);cursor:pointer;padding:0}' +
+    '.ts-tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:var(--tsi);color:#fff;border-radius:6px;padding:2px 7px}' +
+    '.ts-h3{margin:20px 2px 9px;font:700 18px/1.2 var(--f-d,var(--f-b,system-ui,sans-serif));color:var(--tsi)}.ts-h3:first-child{margin-top:2px}[data-sec]{scroll-margin:120px 0 20px}' +
+    '.ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:11px}' +
+    '.ts-hl{animation:tsHl 1.6s ease-out}@keyframes tsHl{0%,40%{box-shadow:0 0 0 4px #ffb400,0 0 22px rgba(255,180,0,.8)}100%{box-shadow:0 0 0 0 rgba(255,180,0,0)}}' +
+    '.ts-it{display:flex;gap:11px;align-items:stretch;background:var(--ts3);border:var(--tsb);border-radius:16px;box-shadow:var(--tss);padding:11px}.ts-it>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}' +
+    '.ts-tile{flex:none;width:44px;height:44px;border-radius:13px;border:var(--tsb);box-sizing:border-box;display:grid;place-items:center;background:var(--c);color:#fff}.ts-tile .ts-i{width:27px;height:27px;stroke-width:2.4}' +
+    '.ts-it b{display:block;font:700 16.5px/1.15 var(--f-d,var(--f-b,system-ui,sans-serif))}.ts-it small{display:block;color:#4d5670;font-weight:700;font-size:13px;line-height:1.3;margin:3px 0 9px}.ts-it em{font-style:normal;font-weight:800;color:#15703a;font-size:13.5px;display:block;margin:-3px 0 8px}' +
+    '.ts-b{border:var(--tsb);border-radius:13px;padding:6px 14px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(180deg,#7bea93,#3fcf70);box-shadow:var(--tss);color:#0b2914;min-height:40px}.ts-b:active{transform:translateY(2px);box-shadow:none}.ts-it .ts-b{margin-top:auto;min-width:88px}.ts-b[disabled]{opacity:.55;cursor:default}.ts-b.sure{background:linear-gradient(180deg,#ffe569,#ffc526);color:#2b1c00}.ts-b.own,.ts-b.own[disabled]{background:none;box-shadow:none;border:2px solid #15803d;color:#15703a;opacity:1}' +
+    'a.ts-b{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}.ts-b.alt{background:#fff;color:var(--tsi)}' +
+    '.ts-msg{position:absolute;left:12px;right:12px;top:calc(100% + 9px);margin:0 auto;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;background:var(--tsi);color:#fff;border-radius:13px;padding:8px 15px;font-weight:800;text-align:center;box-shadow:0 8px 22px rgba(10,10,30,.4);pointer-events:none}.ts-msg.bad{background:#a5142a}.ts-msg:empty{display:none}' +
+    '.ts-ft{margin:16px 2px 0;color:#4d5670;font-size:12.5px}.ts-ft a{color:#15703a;font-weight:900}' +
+    '.ts-gate{padding:22px 6px;text-align:center}.ts-gate p{margin:0 0 14px;font-size:15px}' +
+    '.ts-sign{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:0 0 4px;padding:10px 13px;border:var(--tsb);border-radius:16px;background:#e8f4ff}.ts-sign p{margin:0;flex:1 1 240px;font-size:13.5px}' +
     '.ts-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483001;background:#12301f;color:#bfffd9;border:1px solid rgba(60,220,140,.5);border-radius:999px;padding:8px 16px;font:700 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .4s}' +
-    '.ts-small{width:min(400px,100%)}.ts-q{padding:4px 2px 2px}.ts-q p{margin:0 0 12px;color:#dfe9e3;font-weight:600;font-size:15px}.ts-q .ts-it{margin-bottom:12px}.ts-row{display:flex;gap:8px;flex-wrap:wrap}.ts-row .ts-b{flex:1;min-height:42px;font-size:15px}' +
-    '.ts-perk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px;padding:9px 11px;border:1px solid rgba(255,211,77,.45);border-radius:12px;background:rgba(255,211,77,.07)}.ts-perk b{font-size:14px}.ts-perk small{flex:1 1 220px;color:#c9d6cf;font-weight:500;font-size:12.5px}.ts-seg{display:flex;gap:4px}.ts-seg .ts-b{min-height:32px;padding:5px 14px}.ts-seg .ts-b[aria-pressed="false"]{background:rgba(255,255,255,.08);color:#dfe9e3}' +
-    '.ts-nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}.ts-nav .ts-b{min-height:32px;padding:5px 13px;background:rgba(255,255,255,.1);color:#fff}' +
-    '@media (max-width:520px){.ts-card{padding:12px}.ts-grid{grid-template-columns:1fr}.ts-hd h2{font-size:18px}}';
+    '.ts-small{width:min(420px,100%)}.ts-q{padding:2px}.ts-q p{margin:0 0 12px;font-size:15.5px}.ts-q .ts-it{margin-bottom:14px}.ts-q .ts-it small{margin-bottom:0}.ts-row{display:flex;gap:10px;flex-wrap:wrap}.ts-row .ts-b{flex:1;min-height:46px;font-size:16px}' +
+    '.ts-perk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:9px 13px;border:2px dashed #b57f00;border-radius:16px;background:#fff8dc}.ts-perk b{font-size:14px}.ts-perk small{flex:1 1 220px;color:#5b4a12;font-weight:700;font-size:13px}.ts-seg{display:flex;gap:6px}.ts-seg .ts-b{min-height:36px;padding:4px 14px}.ts-seg .ts-b[aria-pressed="false"]{background:#fff;color:var(--tsi)}' +
+    '.ts-nav{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 0}.ts-nav .ts-b{min-height:36px;padding:4px 14px;font-size:14px;background:#fff;color:var(--tsi)}' +
+    '@media (max-width:520px){.ts-card{padding:0 12px 12px}.ts-top{margin:0 -12px 11px;padding:9px 12px}.ts-grid{grid-template-columns:1fr}.ts-hd h2{font-size:20px;min-width:110px}.ts-x{top:9px;right:10px}.ts-nav .ts-b{padding:4px 11px}}' +
+    '.ts-it.ts-big{grid-column:1/-1;background:linear-gradient(100deg,#fff1b8,#ffd766)}.ts-big small{color:#55400a}' +
+    // a phone on its side: one line, the tabs where the shop's name was
+    '@media (max-height:480px){.ts-top{padding:6px 12px}.ts-x{top:6px}.ts-t2{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}.ts-t2 .ts-nav{order:-1;margin:0;flex:1 0 auto;padding-right:0}.ts-t2 h2{display:none}.ts-t2 .ts-hd{flex:0 1 auto}[data-sec]{scroll-margin:66px 0 12px}}';
   var buying = null;           // the Buy now card whose pack is being paid in right now
   var ov = null, msgT = 0, sure = '', sureT = 0, qb = null;
   var shown = {}, hold = 0;    // what each button on screen sells: 'pass:x2' / 'prod:cash5' -> { price (mangos), cash }; hold: buttons are dead until then
@@ -448,14 +468,21 @@
     e.stopImmediatePropagation();
   }, true);
 
+  function sureStr(p) { return SV.signedIn === false ? L('Sign in to buy') : L('Confirm: {p}', { p: p }); }      // what a price says once it is tapped
   function render() {
     if (!ov || !ov.parentNode || !G) return;
     var game = G.game, h = '', was = shown, moved = false;
     shown = {};
-    h += '<div class="ts-card' + (qb ? ' ts-small' : '') + '"><div class="ts-hd"><h2>' + esc(qb ? L('Buy now') : L('{g} Shop', { g: GAMES[game] })) + '</h2>';
-    if (SV.signedIn && !SV.closed) h += '<span class="ts-bal">' + svg('gem') + esc(balStr(SV.balance)) + '</span>';
+    var goods = SV.ready && !qb && !SV.closed && !(SV.error && SV.signedIn !== false && !SV.balance && !SV.owned.length);
+    h += '<div class="ts-card' + (game === 'gearhead' ? ' flat' : '') + (qb ? ' ts-small' : '') + '" style="' + (LOOK[game] || LOOK.heartwood).map(function (c, i) { return '--ts' + (i + 1) + ':' + c; }).join(';') + '"><div class="ts-top' + (goods ? ' ts-t2' : '') + '"><div class="ts-hd"><h2>' + esc(qb ? L('Buy now') : L('{g} Shop', { g: GAMES[game] })) + '</h2>';
+    // the balance is the way to more emeralds, too (another tab; coming back to this one looks again)
+    if (SV.signedIn && !SV.closed) h += SV.captain || qb ? '<span class="ts-bal">' + svg('gem') + esc(balStr(SV.balance)) + '</span>'
+      : '<a class="ts-bal" href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener" title="' + esc(L('Get emeralds')) + '">' + svg('gem') + esc(balStr(SV.balance)) + '<i>+</i></a>';
     if (SV.test) h += '<span class="ts-tag">' + esc(L('Test mode')) + '</span>';
     h += '<button type="button" class="ts-x" data-a="close" aria-label="' + esc(L('Close')) + '">&times;</button></div>';
+    var looks = goods && looksOn() && window.TycoonLooks ? TycoonLooks.html(busy) : '';
+    if (goods) h += '<div class="ts-nav">' + [['passes', 'Passes'], looks && ['looks', 'Looks'], ['cash', 'Cash'], ['boost', 'Boosts']].map(function (x) { return x ? '<button type="button" class="ts-b" data-a="go" data-s="' + x[0] + '">' + esc(L(x[1])) + '</button>' : ''; }).join('') + '</div>';
+    h += '<div class="ts-msg" id="ts-msg" role="status"></div></div>';
     // A captain's switch for the free passes, whatever the wallet says (it is this browser's choice only).
     if (captain() && !qb) {
       var pOn = capPerksOn(game);
@@ -463,21 +490,20 @@
         '<div class="ts-seg"><button type="button" class="ts-b" data-a="perks" data-v="1" aria-pressed="' + pOn + '">' + esc(L('On')) + '</button><button type="button" class="ts-b" data-a="perks" data-v="0" aria-pressed="' + !pOn + '">' + esc(L('Off')) + '</button></div></div>';
     }
     if (!SV.ready) h += '<div class="ts-gate"><p>' + esc(L('Opening your wallet…')) + '</p></div>';
-    else if (SV.signedIn === false) h += '<div class="ts-gate"><p>' + esc(L('Passes and boosts belong to your Google account, so they work on every device you sign in on.')) + '</p><button type="button" class="ts-b" data-a="signin">' + esc(L('Sign in with Google')) + '</button></div>';
     else if (SV.closed) h += '<div class="ts-gate"><p>' + esc(L('The shop isn’t open yet.')) + '</p></div>';
-    else if (SV.error && !SV.balance && !SV.owned.length) h += '<div class="ts-gate"><p>' + esc(SV.error) + '</p><button type="button" class="ts-b alt" data-a="retry">' + esc(L('Try again')) + '</button></div>';
+    else if (!goods && !qb) h += '<div class="ts-gate"><p>' + esc(SV.error) + '</p><button type="button" class="ts-b alt" data-a="retry">' + esc(L('Try again')) + '</button></div>';
     else if (qb) h += quickHtml();
     else {
+      // Signed out: everything is here to look at, at its price; a price asks for a sign-in when it is tapped.
+      if (SV.signedIn === false) h += '<div class="ts-sign"><p>' + esc(L('Passes and boosts belong to your Google account, so they work on every device you sign in on.')) + '</p><button type="button" class="ts-b" data-a="signin">' + esc(L('Sign in with Google')) + '</button></div>';
       var passHtml = function (p) {
         var own = hasPass(game, p.id), k = 'pass:' + p.id;
         shown[k] = { price: mangosOf(p), cash: 0 };
-        return '<div class="ts-it" data-sec="' + p.id + '">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(textOf(p, own)) + '</small>' +
+        return '<div class="ts-it' + (p.id === 'mega' ? ' ts-big' : '') + '" data-sec="' + p.id + '">' + tile(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(textOf(p, own)) + '</small>' +
           (own ? '<button type="button" class="ts-b own" disabled>' + esc(L('Owned')) + '</button>'
-            : '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: priceWords(p) }) : priceChip(p)) + '</button>') + '</div></div>';
+            : '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? sureStr(priceWords(p)) : priceChip(p)) + '</button>') + '</div></div>';
       };
       var mine = (PASSES[game] || []).filter(function (p) { return !/^crew/.test(p.id); }), crew = (PASSES[game] || []).filter(function (p) { return /^crew/.test(p.id); });
-      var looks = looksOn() && window.TycoonLooks ? TycoonLooks.html(busy) : '';
-      h += '<div class="ts-nav">' + [['passes', 'Passes'], looks && ['looks', 'Looks'], ['cash', 'Cash'], ['boost', 'Boosts']].map(function (x) { return x ? '<button type="button" class="ts-b" data-a="go" data-s="' + x[0] + '">' + esc(L(x[1])) + '</button>' : ''; }).join('') + '</div>';
       h += '<div class="ts-h3" data-sec="passes">' + esc(L('Game passes: buy once, keep for good')) + '</div><div class="ts-grid">' + mine.map(passHtml).join('') + '</div>';
       if (crew.length) h += '<div class="ts-h3">' + esc(L(crewHead[game])) + '</div><div class="ts-grid">' + crew.map(passHtml).join('') + '</div>';
       h += looks;
@@ -488,10 +514,10 @@
         secs[sec] = 1;
         shown[k] = { price: mangosOf(p), cash: sure === k && was[k] ? was[k].cash : worth(p) };   // a price tapped once keeps its amount
         if (p.cash) now = L('Worth {m} right now', { m: money(shown[k].cash) });
-        h += '<div class="ts-it"' + tag + '>' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(textOf(p)) + '</small>' + (now ? '<em data-w="' + k + '">' + esc(now) + '</em>' : '') +
-          '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? L('Confirm: {p}', { p: priceWords(p) }) : priceChip(p)) + '</button></div></div>';
+        h += '<div class="ts-it"' + tag + '>' + tile(p.ico) + '<div><b>' + esc(L(p.name)) + '</b><small>' + esc(textOf(p)) + '</small>' + (now ? '<em data-w="' + k + '">' + esc(now) + '</em>' : '') +
+          '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? sureStr(priceWords(p)) : priceChip(p)) + '</button></div></div>';
       });
-      h += '</div><div class="ts-msg" id="ts-msg"></div>';
+      h += '</div>';
       h += '<div class="ts-ft">' + esc(L('Prices are in emeralds (7 for $0.99) and mangos (17 make an emerald). Tap a price, then tap again to confirm.')) + ' <a href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a></div>';
     }
     h += '</div>';
@@ -530,15 +556,20 @@
       }
       buy('prod:' + qb.offer.id, qb); return;
     }
-    if (a === 'signin') {
-      store().then(function (St) { if (!St || !St.signIn) throw new Error('no'); return St.signIn(); }).then(function () { SV.ready = false; render(); return refresh(); }, function () { SV.error = L('Couldn’t sign in. Try again.'); render(); });
-      return;
-    }
+    if (a === 'signin') return signIn('');
     if (a === 'buy') {
       var k = b.getAttribute('data-k');
       if (sure !== k) { sure = k; clearTimeout(sureT); sureT = setTimeout(function () { sure = ''; render(); }, 4000); render(); return; }
-      sure = ''; buy(k);
+      sure = ''; if (SV.signedIn === false) return signIn(k.indexOf('pass:') ? (prodOf(k.slice(5)) || {}).cash ? 'cash' : 'boost' : k.slice(5));
+      buy(k);
     }
+  }
+  // back: the part of the shop to come back to. Signing in never buys by itself: the player taps the price again.
+  function signIn(back) {
+    store().then(function (St) { if (!St || !St.signIn) throw new Error('no'); return St.signIn(); }).then(function () {
+      SV.ready = false; if (!api.isOpen()) return open(back);        // from the Trying on bar, with the shop put away
+      want = back || ''; render(); return refresh();
+    }, function () { var t = L('Couldn’t sign in. Try again.'); if (!api.isOpen()) return say(t); render(); msg(t, true); });
   }
   function buy(k, q) {
     if (busy || !G) return;
@@ -563,7 +594,7 @@
       if (e.reason === 'price' && e.data && Object.prototype.hasOwnProperty.call(e.data, 'prices')) reprice(e.data.prices);
       if (e.reason === 'funds' && e.data && e.data.need > 0) SV.balance = Math.max(0, tag.price - e.data.need);   // so Buy now offers emeralds instead
       render();
-      if (e.reason === 'funds') msg(L(q ? 'You need {n} more.' : 'You need {n} more. Get emeralds below.', { n: balStr((e.data && e.data.need) || 0) }), true);
+      if (e.reason === 'funds') msg(L(q ? 'You need {n} more.' : 'You need {n} more. Tap + for emeralds.', { n: balStr((e.data && e.data.need) || 0) }), true);
       else if (e.reason === 'signin') { SV.signedIn = false; render(); }
       else msg(e.message, true);
     });
@@ -596,13 +627,13 @@
     if (!o) return '<div class="ts-q"><p>' + esc(L('That costs more than our biggest cash pack right now.')) + '</p><div class="ts-row"><button type="button" class="ts-b alt" data-a="full">' + esc(L('See the shop')) + '</button></div></div>';
     shown['prod:' + o.id] = { price: mangosOf(p), cash: o.cash };
     // Not enough emeralds: the button goes to where they are sold (another tab; coming back to this one looks again).
-    var broke = !SV.captain && SV.balance < mangosOf(p), buyB = broke
+    var out = SV.signedIn === false, broke = !out && !SV.captain && SV.balance < mangosOf(p), buyB = out ? '<button type="button" class="ts-b" data-a="signin">' + esc(L('Sign in to buy')) + '</button>' : broke
       ? '<a class="ts-b" href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a>'
       : '<button type="button" class="ts-b" data-a="qbuy"' + (busy ? ' disabled' : '') + '>' + esc(L('Buy for {p}', { p: priceWords(p) })) + '</button>';
     return '<div class="ts-q"><p><b>' + esc(qb.label) + '</b><br>' + esc(L('You need {n} more.', { n: money(qb.short) })) + '</p>' +
-      '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + ': +' + esc(money(o.cash)) + '</b><small>' + esc(L('Pays for it right away. Any cash left over is yours.')) + '</small></div></div>' +
-      (broke ? '<p>' + esc(L('It costs {p} and you have {b}.', { p: priceWords(p), b: balStr(SV.balance) })) + '</p>' : '') +
-      '<div class="ts-row">' + buyB + '<button type="button" class="ts-b alt" data-a="full">' + esc(L('More options')) + '</button></div><div class="ts-msg" id="ts-msg"></div></div>';
+      '<div class="ts-it">' + tile(p.ico) + '<div><b>' + esc(L(p.name)) + ': +' + esc(money(o.cash)) + '</b><small>' + esc(L('Pays for it right away. Any cash left over is yours.')) + '</small></div></div>' +
+      (out ? '<p>' + esc(L('It costs {p}.', { p: priceWords(p) })) + '</p>' : broke ? '<p>' + esc(L('It costs {p} and you have {b}.', { p: priceWords(p), b: balStr(SV.balance) })) + '</p>' : '') +
+      '<div class="ts-row">' + buyB + '<button type="button" class="ts-b alt" data-a="full">' + esc(L('More options')) + '</button></div></div>';
   }
   api.quickOffer = function (short) { return api.available() && settled() ? quickOffer(short) : null; };
   api.quickBuy = function (short, label, done) {
@@ -667,7 +698,7 @@
     'Game passes: buy once, keep for good': 'Pases: se compran una vez y son para siempre', 'Cash and boosts: buy any time': 'Dinero y potenciadores: cómpralos cuando quieras',
     'Owned': 'Tuyo', 'Confirm: {p}': 'Confirmar: {p}', 'Worth {m} right now': 'Vale {m} ahora mismo', 'Buying…': 'Comprando…',
     'Done. Thanks for supporting the site!': 'Listo. ¡Gracias por apoyar el sitio!', '{n} is yours': '{n} ya es tuyo', '{n} is on': '{n} está activo', '{n}: +{m}': '{n}: +{m}',
-    'You need {n} more. Get emeralds below.': 'Te faltan {n}. Consigue esmeraldas abajo.', 'Get emeralds': 'Conseguir esmeraldas',
+    'You need {n} more. Tap + for emeralds.': 'Te faltan {n}. Toca + para conseguir esmeraldas.', 'Sign in to buy': 'Inicia sesión para comprar', 'It costs {p}.': 'Cuesta {p}.', 'Get emeralds': 'Conseguir esmeraldas',
     'Couldn’t sign in. Try again.': 'No se pudo iniciar sesión. Inténtalo de nuevo.', 'Something went wrong. Try again in a minute.': 'Algo salió mal. Inténtalo en un minuto.',
     'Prices are in emeralds (7 for $0.99). Tap a price, then tap again to confirm.': 'Los precios están en esmeraldas (7 por US$0,99). Toca un precio y vuelve a tocarlo para confirmar.',
     '2x Profits': 'Ganancias x2', 'Auto-Collect': 'Recogida automática', 'Auto-Run': 'Marcha automática', 'Faster Crews': 'Equipos más rápidos', 'Turbo Crew': 'Equipo turbo',

@@ -30,6 +30,14 @@
  *   c.panic(x, z, far, but)       everybody on their feet within `far` metres runs for it, except `but`; c.wild: seconds until it is over
  *   c.gone(p, on)                 not in the museum (or back in it): a guard whose place the player takes
  *   p.tube, p.pad, p.easel        what they have on them (js/gear.js). A few visitors have been to the shop and carry a tube
+ *
+ * FOR AN ONLINE ROUND (js/online.js), where the same people have to be in the same places in every browser:
+ *   c.open({ visitors, guards, seed, time, clock })   start again with other people. clock(): the time everybody shares, in seconds, if there is one
+ *   c.add(id, guard, wear), c.drop(p)    another player's body, among the people. Whoever added it moves it (p.x, z, yaw, go, p.ctl.anim)
+ *   c.seize(p, t, x, z)           a visitor by the collar at time t, by somebody standing at (x, z)
+ *   c.rush(t, x, z, far, salt)    everybody near (x, z) runs for it, at time t
+ * The last two leave the timetable alone: the person makes a trip (p.trip) worked out from it, the time and the salt, and ends up where the
+ * timetable wants them, so that no two browsers ever disagree for longer than that.
  */
 (function () {
   'use strict';
@@ -180,7 +188,7 @@
 
   // ==================================================================== a crowd
   WP.crowd = function (scene, world, o) {
-    var T = THREE, MAP = WP.MAP, Fig = WP.Figure, floor = Floor(world), roll = dice(o.seed | 0), shopRoll = dice((o.seed | 0) ^ 0x2f6b1d37), guardRoll = dice((o.seed | 0) ^ 0x5bd1e995), people = [], queue = [], time = o.time || 0, RAD = 0.36, SIT = 0.75, TURN = 0.35;      // TURN: seconds to turn round before setting off
+    var T = THREE, MAP = WP.MAP, Fig = WP.Figure, floor = Floor(world), roll = null, shopRoll = null, guardRoll = null, people = [], time = 0, tock = null, extra = 0, RAD = 0.36, SIT = 0.75, TURN = 0.35;      // TURN: seconds to turn round before setting off
     // the looks: the cast's fixed set of visitors, every one of them, every day
     var types = WP.CAST.filter(function (c) { return c.role === 'visitor'; }).map(function (c) { return c.id; });
 
@@ -236,36 +244,77 @@
     }
     function gone(p, on) { if (p.gone === on) return; p.gone = on; if (on) { take(p); p.x = -60; p.z = -60; if (p.fig) scene.remove(p.fig.root); p.shown = false; } else { var q = p.guard ? floor.posts[p.n % floor.posts.length] : floor.places[0]; p.x = q.x; p.z = q.z; back(p); } }
 
-    (function cast() {
-      var i, id, guard, kind, list, q, bag = [], p; for (i = 0; i < o.visitors + o.guards; i++) {
+    function cast() {
+      var i, id, guard, kind, list, q, bag = [], p; taken = { visitor: [], guard: [] }; roll = dice(o.seed | 0); shopRoll = dice((o.seed | 0) ^ 0x2f6b1d37); guardRoll = dice((o.seed | 0) ^ 0x5bd1e995);
+      for (i = 0; i < o.visitors + o.guards; i++) {
         guard = i >= o.visitors; kind = guard ? 'guard' : 'visitor'; if (!guard) { if (!bag.length) bag = types.slice(); id = bag.splice(Math.floor(roll() * bag.length), 1)[0]; } else id = (i - o.visitors) % 2 ? 'hobbs' : 'vale';
         p = { n: i, id: id, guard: guard, tube: !guard && shopRoll() < 0.17, pad: false, easel: false, gone: false, flee: null, kind: kind, lately: [], place: null, seed: guard ? guardRoll() : roll(), x: 0, z: 0, yaw: 0, ox: 0, oz: 0, vx: 0, vz: 0, go: 0, state: 'idle', up: 0, fig: null, shown: false, clock: 0 };
         list = guard ? floor.posts : floor.places; do { q = list[Math.floor(die(p) * list.length)]; } while (taken[kind][q.n] || q.shut); p.place = q; hold(p, q, 1);
         p.legs = [{ t0: 0, t1: 0, t2: die(p) * 14, path: null, len: 0, place: q, k: 0 }]; people.push(p);
       }
-    })();
+    }
+    cast();
 
     // where the timetable has someone at time t: fills `at`
     var at = { x: 0, z: 0, dx: 0, dz: 0, walk: false, a: 0, sit: 0 };
+    function along(P, d, g) {                          // d metres down a path; g.k remembers how far it had got
+      var a, b, k; if (g.k >= P.length - 1 || P[g.k][2] > d) g.k = 0; while (g.k < P.length - 2 && P[g.k + 1][2] <= d) g.k++;
+      a = P[g.k]; b = P[g.k + 1]; k = (d - a[2]) / Math.max(1e-6, b[2] - a[2]); at.x = a[0] + (b[0] - a[0]) * k; at.z = a[1] + (b[1] - a[1]) * k; k = Math.max(1e-6, b[2] - a[2]); at.dx = (b[0] - a[0]) / k; at.dz = (b[1] - a[1]) / k; at.a = Math.atan2(at.dx, at.dz);
+    }
     function where(p, t) {
-      while (p.legs.length > 1 && p.legs[0].t2 <= t) p.legs.shift();
-      var g = p.leg = p.legs[0], q = g.place, d, a, b, k, P;
-      at.sit = 0; at.walk = t < g.t1 && !!g.path;
-      if (at.walk) {
-        d = Math.max(0, t - g.t0 - TURN) * WP.PACE; P = g.path; if (g.k >= P.length - 1 || P[g.k][2] > d) g.k = 0; while (g.k < P.length - 2 && P[g.k + 1][2] <= d) g.k++;
-        a = P[g.k]; b = P[g.k + 1]; k = (d - a[2]) / Math.max(1e-6, b[2] - a[2]); at.x = a[0] + (b[0] - a[0]) * k; at.z = a[1] + (b[1] - a[1]) * k; k = Math.max(1e-6, b[2] - a[2]); at.dx = (b[0] - a[0]) / k; at.dz = (b[1] - a[1]) / k; at.a = Math.atan2(at.dx, at.dz); at.left = g.len - d;
-      } else {
+      while (p.legs.length > 1 && p.legs[0].t2 <= t) p.legs.shift(); p.leg = p.legs[0];
+      if (p.trip) { if (t < p.trip.end) return onTrip(p.trip, t); p.trip = null; }
+      return onLeg(p, p.leg, t);
+    }
+    function onLeg(p, g, t) {
+      var q = g.place, d, k; at.sit = 0; at.walk = t < g.t1 && !!g.path;
+      if (at.walk) { d = Math.max(0, t - g.t0 - TURN) * WP.PACE; along(g.path, d, g); at.left = g.len - d; }
+      else {
         at.x = q.x; at.z = q.z; at.dx = at.dz = 0; at.a = q.a; at.left = 0;
         if (p.guard) at.a += 0.6 * Math.sin((t - g.t1) * 0.8);          // a guard at a post looks from side to side
         if (q.kind === 'sit') { k = Math.min(1, (t - g.t1 - 0.35) / SIT, (g.t2 - t - 0.1) / SIT); k = clamp(k, 0, 1); at.sit = k = k * k * (3 - 2 * k); at.x += (q.sx - q.x) * k; at.z += (q.sz - q.z) * k; }
       }
       return at;
     }
+    // ---- trips: something happened to a visitor in an online round. parts: [{ t, x, z, a } to stand there, { t, path, v } to go down a path], each until the
+    // next begins; end: when they are back at a stop of their own timetable. Everything in one comes from the timetable, the time it began and
+    // dice of its own, so every browser makes the same trip, however late it hears of it.
+    function onTrip(trip, t) {
+      var i = trip.parts.length - 1, q, d; while (i > 0 && trip.parts[i].t > t) i--; q = trip.parts[i]; at.sit = 0; at.walk = !!q.path;
+      if (q.path) { d = Math.min(q.path.len, Math.max(0, t - q.t) * q.v); along(q.path.pts, d, q); at.left = q.path.len - d; if (at.left <= 0) at.walk = false; } else { at.x = q.x; at.z = q.z; at.a = q.a; at.dx = at.dz = 0; at.left = 0; }
+      return at;
+    }
+    function there(p, t) { var i = 0; if (p.trip && t < p.trip.end) return onTrip(p.trip, t); while (i < p.legs.length - 1 && p.legs[i].t2 <= t) i++; return onLeg(p, p.legs[i], t); }
+    // home(p, trip, x, z, t): from (x, z) at t, on to the first of their own stops they can still be at
+    function home(p, trip, x, z, t) {
+      var c = floor.on('visitor', x, z), n, i, g, w, t1, v = WP.PACE * 1.1; for (n = 0; n < 12; n++) {
+        for (i = 0; i < p.legs.length; i++) { g = p.legs[i]; if (g.t2 < t + 2) continue; w = floor.way('visitor', c, g.place); if (!w) continue; t1 = t + w.len / v; if (Math.max(t1, g.t1) > g.t2 - 1) continue; if (w.pts.length > 1) trip.parts.push({ t: t, path: w, v: v, k: 0 }); trip.parts.push({ t: t1, x: g.place.x, z: g.place.z, a: g.place.a }); trip.end = Math.max(t1, g.t1) + 0.01; p.trip = trip; return; }
+        plan(until(p));                                // none of those: see what they do next
+      }
+    }
+    function seize(p, t, x, z) {
+      if (!p || p.guard || p.net || time - t > 40) return; var s = there(p, t), q = { t: t, x: s.x, z: s.z, a: Math.atan2(x - s.x, z - s.z) }; p.trip = null; home(p, { parts: [q], end: 0, held: t + 2.6 }, q.x, q.z, t + 2.6);
+    }
+    var REFUGE = null;
+    function rush(t, x, z, far, salt) {
+      if (time - t > 40) return; c.wild = Math.max(c.wild, 7); if (!REFUGE) refuges();
+      people.slice().forEach(function (p) {
+        if (p.guard || p.net || (p.trip && t < p.trip.end)) return; var s = there(p, t), dx = s.x - x, dz = s.z - z, r, best = null, bd = -1e9, w, len, q, sx = s.x, sz = s.z; if (s.sit > 0.02 || dx * dx + dz * dz > far * far) return;
+        r = dice((salt | 0) ^ (p.n + 1) * 7919); q = { t: t, x: sx, z: sz, a: Math.atan2(-dx, -dz) }; var go = t + r() * 0.7;
+        REFUGE.forEach(function (f) { var a = (f.x - sx) * (f.x - sx) + (f.z - sz) * (f.z - sz), b = (f.x - x) * (f.x - x) + (f.z - z) * (f.z - z), k = b - a * 0.4 + r() * 60; if (a > 36 && a < 520 && k > bd) { bd = k; best = f; } });
+        w = best && floor.way('visitor', floor.on('visitor', sx, sz), best); if (!w || w.pts.length < 2) return;
+        len = Math.min(w.len, 6 * FLEE); w = cut(w, len); best = w.pts[w.pts.length - 1]; home(p, { parts: [q, { t: go, path: w, v: FLEE, k: 0 }, { t: go + w.len / FLEE, x: best[0], z: best[1], a: Math.atan2(x - best[0], z - best[1]) }], end: 0 }, best[0], best[1], go + w.len / FLEE + 1.5 + r() * 3);
+      });
+    }
+    function cut(w, len) { if (w.len <= len) return w; var o = [], i; for (i = 0; i < w.pts.length && w.pts[i][2] < len; i++) o.push(w.pts[i]); along(w.pts, len, { k: 0 }); o.push([at.x, at.z, len]); return { pts: o, len: len }; }
+    // somewhere to run to: one place in every public room, their maps worked out beforehand
+    function refuges() { var got = {}; REFUGE = floor.places.filter(function (q) { if (q.shut || q.kind === 'sit' || q.room === 'steps' || got[q.room]) return false; got[q.room] = true; floor.field('visitor', q); return true; }); }
 
     // ------------------------------------------------------------------ the last step: what this browser makes of it
     var gawp = null, push = { x: 0, z: 0 }, box = { x: 0, z: 0 }, LANE = 0.2;
     function step(dt, me, radius) {
-      time += dt; if (c.wild > 0) c.wild -= dt; plan(time); if (dt > 0) { plan(time + 5, 1); floor.warm(0.6); }
+      if (tock && dt > 0) { d = tock(); if (d > time + 1 || d < time - 2) people.forEach(function (q) { q.live = false; }); time = d < time - 2 ? time : Math.max(time, d); } else time += dt;
+      if (c.wild > 0) c.wild -= dt; plan(time); if (dt > 0) { plan(time + 5, 1); floor.warm(0.6); }
       var i, j, p, q, w, x, z, dx, dz, d, r, k, s, live, wx, wz, seat; push.x = push.z = 0;
       for (i = 0; i < people.length; i++) {
         p = people[i]; if (p.gone) { p.live = false; continue; } if (p.flee && dt > 0) run(p, dt); if (p.ctl) { p.tx = p.x; p.tz = p.z; p.sit = p.lx = p.lz = p.dx = p.dz = 0; p.walk = p.seated = false; p.live = true; continue; }
@@ -296,7 +345,7 @@
         k = Math.exp(-dt * (p.walk ? 0.9 : 1.6)); p.ox *= k; p.oz *= k; d = Math.sqrt(p.ox * p.ox + p.oz * p.oz); if (d > 0.9) { p.ox *= 0.9 / d; p.oz *= 0.9 / d; }
         // aside from the timetable's spot only as far as the floor allows; then ease over to it
         x = p.x; z = p.z; seat = p.sit > 0 || p.seated; box.x = p.tx; box.z = p.tz; if (seat) { box.x += p.ox; box.z += p.oz; } else { MAP.move(box, p.lx + p.ox, p.lz + p.oz, RAD); p.ox = box.x - p.tx - p.lx; p.oz = box.z - p.tz - p.lz; }
-        k = 1 - Math.exp(-dt * 7); wx = (box.x - x) * k; wz = (box.z - z) * k; d = Math.sqrt(wx * wx + wz * wz); s = 2.1 * dt; if (d > s) { wx *= s / d; wz *= s / d; }
+        k = 1 - Math.exp(-dt * 7); wx = (box.x - x) * k; wz = (box.z - z) * k; d = Math.sqrt(wx * wx + wz * wz); s = (p.trip ? 4.6 : 2.1) * dt; if (d > s) { wx *= s / d; wz *= s / d; }
         if (seat || d > 0.9 * k) { p.x += wx; p.z += wz; p.seated = p.sit > 0 || (seat && MAP.blocked(p.x, p.z)); }                  // on and off a bench, which is blocked floor (or left a long way behind)
         else { box.x = x; box.z = z; MAP.move(box, wx, wz, RAD); p.x = box.x; p.z = box.z; }
         k = 1 - Math.exp(-dt * 9); p.vx += ((p.x - x) / dt - p.vx) * k; p.vz += ((p.z - z) / dt - p.vz) * k; p.go = Math.sqrt(p.vx * p.vx + p.vz * p.vz);
@@ -304,7 +353,7 @@
       }
       return push;
     }
-    function give(p) { return p.flee ? 0.5 : p.sit > 0.1 || p.ctl ? 0 : p.walk ? 1 : 0.25; }
+    function give(p) { return p.trip && time < p.trip.held ? 0 : p.flee ? 0.5 : p.sit > 0.1 || p.ctl ? 0 : p.walk ? 1 : 0.25; }
     // someone ahead, a second or so away and in the way: start drifting to the side they are not on
     function dodge(p, q, dt) {
       var dx = q.x - p.x, dz = q.z - p.z, on = dx * p.dx + dz * p.dz, side = dx * -p.dz + dz * p.dx, gap = 2 * RAD + 0.12, s;      // side: how far to the right of our line they are
@@ -314,27 +363,35 @@
 
     // ------------------------------------------------------------------ the bodies, made a kind at a time
     var kinds = {}, wantKinds = [], spot = new T.Vector3(), ball = new T.Sphere(), frustum = new T.Frustum(), pv = new T.Matrix4(), NEAR = o.phone ? 4.2 : 7, tick = 0, blobs, M = new T.Matrix4(), stats = { shown: 0, far: 0, posed: 0 };
-    people.forEach(function (p) { if (wantKinds.indexOf(p.id) < 0) wantKinds.push(p.id); });
+    var spare = {}, CAP = people.length + 12;
+    function kindOf(p) { return p.guard && p.wear ? p.id + '/' + p.wear : p.id; }
+    function wanted(p) { var k = kindOf(p); if (!kinds[k] && wantKinds.indexOf(k) < 0) wantKinds.push(k); }
+    people.forEach(wanted);
     function make(p) {
-      if (p.fig) return p.fig; var def = kinds[p.id]; if (!def) { def = kinds[p.id] = WP.castMember(p.id, p.guard ? o.wear : undefined); if (o.phone) def.atlas = 512; }
+      if (p.fig) return p.fig; var k = kindOf(p), def = kinds[k], old = spare[k] && spare[k].pop(); if (old) { p.fig = old.fig; p.solid = old.solid; p.soft = old.soft; p.isFar = old.isFar; return p.fig; }
+      if (!def) { def = kinds[k] = WP.castMember(p.id, p.guard ? p.wear || o.wear : undefined); if (o.phone) def.atlas = 512; }
       p.fig = Fig.create(def, { seed: p.seed, anim: 'idle' }); return p.fig;
+    }
+    function shelve(p) {                               // out of the scene, and the body kept for the next of that kind
+      var f = p.fig, k = kindOf(p); if (!f) return; ['tube', 'pad', 'easel'].forEach(function (n) { WP.gear.put(f, n, false); }); scene.remove(f.root); if (p.faded) { f.mesh.material = p.solid; p.faded = false; } f.root.visible = true;
+      (spare[k] = spare[k] || []).push({ fig: f, solid: p.solid, soft: p.soft, isFar: p.isFar }); p.fig = null; p.shown = false;
     }
     // dress(outfit): every guard in another outfit (guardwear.js), without starting again
     function dress(wear) {
       o.wear = wear; people.forEach(function (p) {
-        if (!p.guard) return; delete kinds[p.id]; if (wantKinds.indexOf(p.id) < 0) wantKinds.push(p.id); if (!p.fig) return;
+        if (!p.guard || p.wear) return; delete kinds[p.id]; (spare[p.id] || []).forEach(function (q) { q.fig.dispose(); }); delete spare[p.id]; wanted(p); if (!p.fig) return;
         p.fig.dispose(); p.fig = p.solid = p.soft = null; p.faded = p.isFar = p.shown = false;
       });
     }
     // ready(): build one more kind of person; false when there is nothing left to do
-    function ready() { var i, id = wantKinds.shift(); if (!id) return false; for (i = 0; i < people.length; i++) if (people[i].id === id) make(people[i]); return true; }
-    if (o.blob) { blobs = new T.InstancedMesh(o.blob.geometry, o.blob.material, people.length); blobs.frustumCulled = false; blobs.renderOrder = 1.5; blobs.count = 0; scene.add(blobs); }
+    function ready() { var i, id = wantKinds.shift(); if (!id) return false; for (i = 0; i < people.length; i++) if (kindOf(people[i]) === id) make(people[i]); return true; }
+    if (o.blob) { blobs = new T.InstancedMesh(o.blob.geometry, o.blob.material, CAP); blobs.frustumCulled = false; blobs.renderOrder = 1.5; blobs.count = 0; scene.add(blobs); }
     function inView(x, z) {                            // is this spot in a room that is being drawn (either room, in a doorway)?
       var c = MAP.cj(z) * MAP.W + MAP.ci(x), d = MAP.door[c], R; if (d) { d = MAP.DOORS[d - 1]; return !!(world.shown[d.a] || world.shown[d.b]); }
       R = MAP.at(x, z); return !!R && !!world.shown[R.id];
     }
     function act(p, f) {
-      var st = p.ctl && p.ctl.anim ? p.ctl.anim : p.ctl && p.go > 2.2 ? 'run' : p.sit > 0.45 ? 'sit' : p.go > 0.28 ? 'walk' : p.walk || p.sit > 0 ? 'idle' : null, k = p.leg.place.kind, since = time - p.leg.t1;
+      var st = p.trip && time < p.trip.held ? 'caught' : p.ctl && p.ctl.anim ? p.ctl.anim : (p.ctl || p.trip) && p.go > 2.2 ? 'run' : p.sit > 0.45 ? 'sit' : p.go > 0.28 ? 'walk' : p.walk || p.sit > 0 ? 'idle' : null, k = p.leg.place.kind, since = time - p.leg.t1;
       if (!st) st = (k === 'art' || k === 'look') && since > 0.5 && (time + p.seed * 40) % 17 < 12 ? 'admire' : 'idle';
       p.state = st; f.play(st, st === 'sit' ? 0.45 : st === 'walk' ? 0.22 : 0.4); f.rate = st === 'walk' ? clamp(p.go / f.walkSpeed, 0.5, 2.6) : st === 'run' ? clamp(p.go / f.runSpeed, 0.7, 2) : 1;
     }
@@ -346,7 +403,7 @@
         if (see) { ball.center.set(p.x, 0.65, p.z); ball.radius = 1.1; see = frustum.intersectsSphere(ball); }
         f = p.fig;
         if (see && !f) {                               // someone not made yet: at once if their kind has been, or if they are close; else their kind is next
-          if (kinds[p.id] || everyone || c.distanceTo(ball.center) < 9) f = make(p); else if (wantKinds[0] !== p.id) { k = wantKinds.indexOf(p.id); if (k > 0) { wantKinds.splice(k, 1); wantKinds.unshift(p.id); } }
+          k = kindOf(p); if (kinds[k] || everyone || c.distanceTo(ball.center) < 9) f = make(p); else if (wantKinds[0] !== k) { s = wantKinds.indexOf(k); if (s > 0) { wantKinds.splice(s, 1); wantKinds.unshift(k); } }
         }
         if (!f) continue;
         if (!see) { if (p.shown) { p.shown = false; scene.remove(f.root); } continue; }
@@ -356,7 +413,7 @@
         if (dt > 0 && gap && (tick + i) % (gap + 1)) { /* not this frame */ } else { act(p, f); f.update(Math.min(0.1, p.clock)); p.clock = 0; stats.posed++; carry(p, f, 'tube'); carry(p, f, 'pad'); carry(p, f, 'easel'); if (f.gear) WP.gear.follow(f); }
         // someone between the camera and the player turns see-through before the camera is inside them
         y = clamp(c.y, 0.3, f.height - 0.25); s = Math.sqrt((c.x - p.x) * (c.x - p.x) + (c.y - y) * (c.y - y) + (c.z - p.z) * (c.z - p.z)); near = clamp((s - 0.5) / 0.45, 0, 1); fade(p, f, near);
-        if (blobs) { s = p.fig.def.build.round.belly; M.makeRotationX(-PI / 2); M.scale(spot.set(s * 3.1, s * 2.7, 1)); M.setPosition(p.x, 0.041, p.z); blobs.setMatrixAt(n++, M); }
+        if (blobs && n < CAP) { s = p.fig.def.build.round.belly; M.makeRotationX(-PI / 2); M.scale(spot.set(s * 3.1, s * 2.7, 1)); M.setPosition(p.x, 0.041, p.z); blobs.setMatrixAt(n++, M); }
       }
       if (blobs) { blobs.count = n; blobs.instanceMatrix.needsUpdate = true; }
     }
@@ -367,7 +424,16 @@
       if (!p.faded) { f.mesh.material = p.soft; p.faded = true; }
       p.soft.opacity = a; f.root.visible = a > 0.03;
     }
-    var c = { wild: 0 }; plan(time); people.forEach(function (p) { where(p, time); }); step(0, { x: -99, z: -99 }, 0);
-    var all = { people: people, looks: types, step: step, draw: draw, ready: ready, dress: dress, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone }; for (var k in all) c[k] = all[k]; return c;
+    function open(q) {
+      people.forEach(shelve); people.length = 0; o.visitors = q.visitors; o.guards = q.guards; o.seed = q.seed; tock = null; gawp = null; c.wild = 0; cast(); begin(q.time || 0); tock = q.clock || null; people.forEach(wanted); if (tock) refuges();
+    }
+    function begin(t) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); step(0, { x: -99, z: -99 }, 0); }
+    function add(id, guard, wear) {
+      var place = { n: -1, kind: '', x: 0, z: 0, room: '', clash: [], a: 0 }, p = { n: 900 + extra++, id: id, guard: guard, wear: wear || null, net: true, tube: false, pad: false, easel: false, gone: false, flee: null, kind: guard ? 'guard' : 'visitor', lately: [], place: place, seed: (extra * 0.37) % 1, x: -60, z: -60, yaw: 0, ox: 0, oz: 0, vx: 0, vz: 0, go: 0, state: 'idle', up: 0, fig: null, shown: false, clock: 0, ctl: { anim: null } };
+      p.legs = [{ t0: time, t1: time, t2: Infinity, path: null, len: 0, place: place, k: 0 }]; p.leg = p.legs[0]; people.push(p); wanted(p); return p;
+    }
+    function drop(p) { var i = people.indexOf(p); if (i < 0) return; shelve(p); people.splice(i, 1); }
+    var c = { wild: 0 }; begin(o.time || 0);
+    var all = { people: people, looks: types, step: step, draw: draw, ready: ready, dress: dress, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone, open: open, add: add, drop: drop, seize: seize, rush: rush, there: function (p, t) { var q = there(p, t); return { x: q.x, z: q.z, a: q.a, walk: q.walk, sit: q.sit }; } }; for (var k in all) c[k] = all[k]; return c;
   };
 })();

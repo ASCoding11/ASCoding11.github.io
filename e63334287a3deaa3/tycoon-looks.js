@@ -83,7 +83,7 @@
     bar.innerHTML = swatch(l) + '<span><small>' + e(L(mine ? 'Wearing' : 'Trying on')) + '</small><b>' + e(L(l.name)) + '</b></span>' +
       (mine ? '<button type="button" class="tl-b" data-t="wear">' + e(L('Keep it on')) + '</button>'
         : l.earn ? '<em>' + e(earnTxt(l)) + '</em>'
-          : p ? '<button type="button" class="tl-b' + (sure ? ' sure' : '') + '" data-t="buy">' + e(sure ? L('Confirm: {p}', { p: H.words(p) }) : H.chip(p)) + '</button>' : '') +
+          : p ? '<button type="button" class="tl-b' + (sure ? ' sure' : '') + '" data-t="buy">' + e(sure ? H.sure(H.words(p)) : H.chip(p)) + '</button>' : '') +
       (sure ? '' : '<button type="button" class="tl-b alt" data-t="shop">' + e(L('Shop')) + '</button>') + '<button type="button" class="tl-x" data-t="x" aria-label="' + e(L('Take it off')) + '">&times;</button>'; place(true);
   }
   /* The bar goes where the game's own controls are not: a player has to be able to walk about in what they try on. It
@@ -149,7 +149,7 @@
           '<small>' + e(l.earn && !mine ? earnTxt(l) : L(l.desc)) + '</small><div class="tl-row">' +
           (mine ? '<button type="button" class="ts-b' + (on ? ' own' : '') + '" data-a="look" data-v="' + (on ? 'off' : 'wear') + '" data-k="' + k + '">' + e(L(on ? 'Take off' : 'Wear')) + '</button>'
             : '<button type="button" class="ts-b alt" data-a="look" data-v="try" data-k="' + k + '">' + e(L('Try on')) + '</button>' +
-              (l.earn ? '' : p ? '<button type="button" class="ts-b' + (sureId === k ? ' sure' : '') + '" data-a="look" data-v="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + e(sureId === k ? L('Confirm: {p}', { p: H.words(p) }) : H.chip(p)) + '</button>' : '')) +
+              (l.earn ? '' : p ? '<button type="button" class="ts-b' + (sureId === k ? ' sure' : '') + '" data-a="look" data-v="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + e(sureId === k ? H.sure(H.words(p)) : H.chip(p)) + '</button>' : '')) +
           '</div></div></div>';
       });
       h += '</div>';
@@ -181,11 +181,11 @@
     if (n) { save(o); H.render(); }
   }
 
-  var CSS = '.tl-h{margin:10px 2px 6px;font-weight:800;font-size:14px;color:#dfe9e3}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}' +
-    '.tl-it{display:flex;gap:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:9px}.tl-it.on{border-color:#ffd34d;background:rgba(255,211,77,.09)}' +
-    '.tl-it>div{min-width:0;flex:1;display:flex;flex-direction:column}.tl-it b{font-size:14.5px}.tl-it small{color:#b9c8c0;font-weight:500;font-size:12.5px;margin:1px 0}.tl-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}.tl-row .ts-b{padding:6px 11px}' +
-    '.tl-sw{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}.tl-ic{width:24px;height:24px;color:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.65))}' +
-    '.tl-it .tl-r{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.05em}.tl-it .common{color:#c3cbd4}.tl-it .uncommon{color:#7fe08a}.tl-it .rare{color:#79b8ff}.tl-it .epic{color:#d29bff}.tl-it .legendary{color:#ffcf4a}.tl-it .earned{color:#ffb27a}' +
+  var CSS = '.tl-h{margin:12px 2px 7px;font:700 15px/1.2 var(--f-d,var(--f-b,system-ui,sans-serif))}.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:11px}' +
+    '.tl-it{display:flex;gap:11px;background:var(--ts3,#f3f5f9);border:var(--tsb,2px solid #1f2a44);border-radius:16px;box-shadow:var(--tss,none);padding:11px}.tl-it.on{background:#fff3c4}' +
+    '.tl-it>div{min-width:0;flex:1;display:flex;flex-direction:column}.tl-it b{font:700 16px/1.15 var(--f-d,var(--f-b,system-ui,sans-serif))}.tl-it small{color:#4d5670;font-weight:700;font-size:13px;line-height:1.3;margin:2px 0}.tl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:7px}.tl-row .ts-b{padding:5px 11px;min-width:0}' +
+    '.tl-sw{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(20,16,40,.55)}.tl-ic{width:26px;height:26px;color:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.75))}' +
+    '.tl-it .tl-r{font-weight:900;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}.tl-it .common{color:#566074}.tl-it .uncommon{color:#176b33}.tl-it .rare{color:#1a57b5}.tl-it .epic{color:#7a2cc0}.tl-it .legendary{color:#8a5200}.tl-it .earned{color:#a3400a}' +
     '.tl-bar{--tl-t:env(safe-area-inset-top,0px);--tl-r:env(safe-area-inset-right,0px);--tl-b:env(safe-area-inset-bottom,0px);--tl-l:env(safe-area-inset-left,0px);position:fixed;left:0;top:0;z-index:60;display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100vw - 20px);box-sizing:border-box;padding:8px 10px;border-radius:16px;background:#14201a;border:2px solid #ffd34d;box-shadow:0 10px 30px rgba(0,0,0,.45);color:#fff;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none}' +
     '.tl-bar .tl-sw{width:36px;height:36px;border-radius:10px}.tl-bar span:not(.tl-sw){min-width:92px;overflow-wrap:break-word}.tl-bar small{display:block;font-size:11px;color:#ffd77a}.tl-bar em{font-style:normal;font-weight:600;font-size:12px;color:#c9d6cf;max-width:170px}' +
     '.tl-b{border:0;border-radius:10px;min-height:38px;padding:7px 12px;font:inherit;font-weight:800;cursor:pointer;background:#2fd384;color:#06210f}.tl-b.alt{background:rgba(255,255,255,.14);color:#fff}.tl-b.sure{background:#ffcf4a;color:#2a1c00}' +
