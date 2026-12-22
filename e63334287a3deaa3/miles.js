@@ -164,6 +164,7 @@
     'stackfall': { classic: { div: 200, cap: 1000 }, sand: { div: 200, cap: 1000 }, lines: [5, 1000] },
     'melon-merge': { score: { div: 10, cap: 1500 }, melons: [50, 1500] },
     'puffer-party': { wins: [20, 2000], answers: [1, 1000] },
+    'longhunt': { stars: [25, 1500], open: { div: 10, cap: 1500 } },
     'daily': { done: [5, 2000], streak: [10, 1000] }   // every daily puzzle at once, through the Daily Puzzles page's counts
   };
   // The site's two owners, by account uid (public ids: the key of each person's leaderboard node and Online node),
@@ -301,6 +302,7 @@
     'sandspike': { c: '#1F7FA6', e: '<path d="M2.8 12.4h10.4" stroke="#FFE2A0" stroke-width="1.4" stroke-linecap="round"/><path d="M8 12.2V6.6" stroke="#fff" stroke-width=".8"/><circle cx="8" cy="5.6" r="2.9" fill="#fff"/><path d="M8 2.7c-1.4 1.3-1.4 4.4 0 5.8M5.2 4.9c1.8.4 3.9.3 5.6-.2" fill="none" stroke="#FFC94A" stroke-width=".8"/>' },
     'fairwild': { c: '#2F6B3E', e: '<path d="M2.8 12.2c2.6-1.6 7.8-1.6 10.4 0" fill="#7FC46A" stroke="#fff" stroke-width=".6"/><path d="M8.6 11.2V3.6" stroke="#fff" stroke-width=".8" stroke-linecap="round"/><path d="M8.9 3.7l3.4 1.3-3.4 1.3z" fill="#E8463A"/><circle cx="5.4" cy="10.6" r="1.05" fill="#fff"/>' },
     'stringwatch': { c: '#5A1622', e: '<path d="M4.2 4.4h7.6M8 3.4v3.2" stroke="#D9A441" stroke-width="1.2" stroke-linecap="round"/><path d="M5 4.6v3.6M11 4.6v3.6M8 6.6v1" stroke="#fff" stroke-width=".5"/><circle cx="8" cy="9.6" r="2.4" fill="#EFE3CF"/><circle cx="7.1" cy="9.4" r=".45" fill="#1A0D0D"/><circle cx="8.9" cy="9.4" r=".45" fill="#1A0D0D"/><path d="M7.2 10.8h1.6" stroke="#8A1220" stroke-width=".6"/>' },
+    'longhunt': { c: '#2B3A2C', e: '<circle cx="8" cy="8" r="4.3" fill="none" stroke="#fff" stroke-width=".9"/><path d="M8 2.4v3.4M8 10.2v3.4M2.4 8h3.4M10.2 8h3.4" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><circle cx="8" cy="8" r="1.1" fill="#FF7A3C"/>' },
     'daily': { c: '#3E525C', e: '<rect x="4" y="4.4" width="8" height="7.4" rx="1" fill="#fff"/><rect x="4" y="4.4" width="8" height="2.1" fill="#FF6B5B"/><path d="M5.9 9.1l1.4 1.3 2.8-2.6" fill="none" stroke="#3E525C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>' },
     'hunch': { c: '#5547C9', e: '<path d="M8 3.4a3 3 0 0 1 1.8 5.4v1.3H6.2V8.8A3 3 0 0 1 8 3.4z" fill="#FFE066"/><rect x="6.4" y="10.6" width="3.2" height="1.3" rx=".4" fill="#fff"/>' },
     'fourcast': { c: '#336396', e: '<path d="M5.3 9.6a2 2 0 0 1 .4-3.9 2.6 2.6 0 0 1 5 .6 1.7 1.7 0 0 1 .2 3.3z" fill="#fff"/><path d="M6.1 11l-.4 1M8.1 11l-.4 1M10.1 11l-.4 1" stroke="#9FD3FF" stroke-width="1" stroke-linecap="round"/>' },
