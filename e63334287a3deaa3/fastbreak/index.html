@@ -293,9 +293,13 @@ function resize() {
   camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
+// Lettering painted before the display font has arrived comes out in a plain one: those pictures are painted again when it lands.
+const FONT = '46px Anton', early = []; let fontIn = !document.fonts || document.fonts.check(FONT);
+if (!fontIn) document.fonts.load(FONT).then(() => { fontIn = true; for (const [t, draw] of early.splice(0)) { const c = t.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); draw(g, c.width, c.height); t.needsUpdate = true; } }).catch(() => {});
 function ctex(w, h, draw) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = ANISO; return t;
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = h; let words = false; if (!fontIn) { const f = g.fillText; g.fillText = function () { words = true; f.apply(g, arguments); }; }
+  draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = ANISO; if (words) early.push([t, draw]); return t;
 }
 
 // ---------- the court ----------
