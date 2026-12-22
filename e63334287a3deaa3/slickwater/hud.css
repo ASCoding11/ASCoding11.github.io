@@ -337,6 +337,17 @@
   .big-c { width: min(calc(100vh - 80px), calc(100vw - 80px)); height: min(calc(100vh - 80px), calc(100vw - 80px)); }
   .scr-result { top: calc(var(--pt) + 4px); }
 }
+/* very short screens (a small phone on its side with the browser's bars showing): the title fits, and the cash sits beside the
+   minimap so that nothing reaches the thumb stick */
+@media (max-height: 380px) { .sw-is-touch { --map: 94px; } }
+@media (max-height: 350px) {
+  .pitch { display: none; } .tag { margin-bottom: 6px; } .wake { margin: 8px 0 10px; }
+  .title-band { overflow-y: auto; align-items: safe center; }
+  .sw-is-touch { --map: 78px; }
+  .sw-hud.touch .hc-tl { flex-direction: row; flex-wrap: wrap; align-items: flex-end; } .sw-hud.touch .sw-obj { flex: 0 0 100%; }
+  .sw-hud.touch .cash-sep, .sw-hud.touch .sw-cash .dist-n, .sw-hud.touch .sw-cash svg { display: none; }
+  .stick { width: 96px; height: 96px; }
+}
 /* narrow windows: the centre columns move above and below the corners */
 @media (max-width: 760px) {
   .how-grid { grid-template-columns: 1fr; } .gar-list { grid-template-columns: 1fr 1fr; }
