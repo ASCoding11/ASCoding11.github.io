@@ -696,5 +696,15 @@ function longGame(perks, seed, days) {
   const far = MLCore.create({ v: 3, gid: '', goal: 999, totalEarn: 5e12 }); ok(far.S.goal === D.GOALS.length + 6 && far.goal().n === 1e13, 'a save that says it is past the end picks up at the next amount it has not earned');
 }
 
+// ---- the shop and the ads get a core of their own (game.js shopCore): everything they ask of it must be there
+{
+  const read = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), asked = {};
+  for (const f of ['../tycoon-shop.js', '../tycoon-ads.js', '../tycoon-looks.js']) for (const m of read(f).matchAll(/\bG\.core\.(\w+)/g)) asked[m[1]] = 1;
+  const at = read('js/game.js').split('var shopCore = {')[1] || '', body = at.slice(0, at.indexOf('\n  window.Motherlode')), names = Object.keys(asked);
+  const gone = names.filter(n => !new RegExp('(^|[\\s,{])(' + n + ':|get ' + n + '\\()').test(body));
+  ok(names.length >= 8 && !gone.length, 'the shop and the ads find all they ask for' + (gone.length ? ', not: ' + gone.join(', ') : ''));
+  const c = fresh(), h = () => c.offlineCap() / 3600, was = h(); c.setPerks({ offline: true }); ok(near(h() - was, 3), 'Idle Pro adds the 3 hours its text says (' + (h() - was) + ')');
+}
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

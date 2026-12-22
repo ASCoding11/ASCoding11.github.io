@@ -1515,10 +1515,12 @@
   }
 
   // ---------------------------------------------------------------- start
-  // what the shop and the ads see: always the live core (a loaded save code replaces it)
+  // what the shop and the ads see: always the live core (a loaded save code replaces it). Everything they ask of a core
+  // must be passed on here (test.js checks it): without settled(), a new player was offered ads from the first second
   var shopCore = { setPerks: function (p) { core.setPerks(p); }, addBoost: function (a, b, c) { var r = core.addBoost(a, b, c); save(); return r; },
     cashFor: function (s, running) { return core.cashFor(s, running); }, grant: function (c, w) { var r = core.grant(c, w); save(); return r; }, redeem: function (id, fn) { var r = core.redeem(id, fn); save(); return r; },
-    skipTime: function (s) { return core.skipTime(s); }, get redeemed() { return core.redeemed; } };
+    skipTime: function (s) { return core.skipTime(s); }, settled: function () { return core.settled(); }, offlineCap: function () { return core.offlineCap(); }, offlineEff: function () { return core.offlineEff(); },
+    get S() { return core.S; }, get redeemed() { return core.redeemed; } };
   window.Motherlode = { core: core, save: save, store: store, openPanel: openPanel, openMines: openMines, openSettings: openSettings, openStars: openStars, openTrophies: openTrophies,
     openCrew: openCrew, openMenu: openMenu, welcome: welcome, cine: cine, slackPos: slackPos, trainX: trainX,
     scrollTo: function (y) { camGoal = null; vy = 0; camY = y; clampCam(); }, toScreen: toScreen, world: { ROW: ROW, UPB: UPB, MGR: MGR, LIFTB: LIFTB, YARDB: YARDB, LIFTM: LIFTM, YARDM: YARDM, RAIL0: RAIL0, RAIL1: RAIL1, RAILY: RAILY }, setPerks: function (p) { core.setPerks(p); save(); }, toast: toast };
