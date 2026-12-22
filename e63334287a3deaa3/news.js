@@ -117,6 +117,24 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.149', title: 'Leaf Sweep looks like real autumn', kind: 'feature',
+     cover: 'Real autumn trees', tags: ['Leaf Sweep'], items: [
+      'Every garden in all nine stories is rebuilt: trees with branches and thousands of leaves, mossy brick and stone, planks, cobbles and rippling water',
+      'Leather gloves, a burlap sack that fills up with leaves, and a new rake, blower, net and leaf vacuum in your hands',
+      'Lantern Night has a real fair: goods on every stall, a fair organ, stained glass in the church and villagers with faces for the lantern walk',
+      'Your leaves, acorns and open gates are exactly where you left them']},
+    {date: '2026-12-22', version: '2.148', title: 'The puppets got a lot creepier', kind: 'feature',
+     cover: 'Creepier puppets', tags: ['Stringwatch'], items: [
+      'Vell, Pirouette, Gully and the Prompter are carved again from scratch: cracked paint, jointed wooden limbs, a jaw that drops open and eyes that follow you.',
+      'Your booth is a real 1960s projection room now, with a film projector, an old telephone, a hand-cranked generator and peeling plaster overhead.',
+      'All eight cameras look into rebuilt rooms: rows of theatre seats, a stage with a velvet curtain, and a dressing room mirror with a real reflection.',
+      'When the power runs out, Vell\'s glowing eyes now always show up in the left doorway.']},
+    {date: '2026-12-22', version: '2.147', title: 'Flood Crew: all 19 places look real now', kind: 'feature',
+     cover: 'Every flood looks real', tags: ['Flood Crew'], items: [
+      'Pell Street is a real row of shops: loaves in the bakery, crates of fruit at the greengrocer, tins in the hardware shop, all mirrored in the flood.',
+      'Brick, slate, stone, timber and snow have real texture up close, and you can see into the rooms behind the windows.',
+      'All nine tools are rebuilt, held in proper work gloves.',
+      'Night Shift gets lit shop fronts, a bike workshop under the railway, a tiled station and big blue pumps.']},
     {date: '2026-12-22', version: '2.146', title: 'Backrooms Escape: the thing in Level 0 is worse up close', kind: 'feature',
      cover: 'A far scarier monster', tags: ['Backrooms Escape'], items: [
       'The monster is rebuilt from the bones out: a starved black body with ribs and a spine you can count, long grasping hands and a jaw that tears open.',

@@ -122,6 +122,12 @@
     // hit and kill feedback at the centre of the gun cross
     if (hitT > 0 && gc.on) { hitT -= 1 / 60; const r = (hitBig ? 15 : 9) * k; g.strokeStyle = hitBig ? COL.brass : COL.ink; g.lineWidth = 2; g.beginPath(); for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { g.moveTo(gc.x + sx * r * 0.45, gc.y + sy * r * 0.45); g.lineTo(gc.x + sx * r, gc.y + sy * r); } g.stroke(); }
     if (killT > 0 && gc.on) { killT -= 1 / 60; txt('DOWN', gc.x, gc.y - 26 * k, 18, COL.brass, 'center', true); }
+    // rocket mark: where a rocket fired now would hit, while there is something in front to fire at
+    if (P.rockets > 0 && !P.grounded && P.state === 'fly') {
+      const near = e => { if (!e.alive || e.team === 'blue') return false; const d = e.pos.distanceTo(P.pos); return d < 1400 && e.pos.clone().sub(P.pos).dot(f) > d * 0.8; };
+      const r = IW.units.structures.some(near) || IW.units.ships.some(near) ? IW.combat.predictRocket(P) : null, p = r && proj(r.p);
+      if (p && p.on) { const on = r.hit && r.hit.team !== 'blue', q = (on ? 9 : 7) * k; g.strokeStyle = on ? COL.brass : 'rgba(228,224,210,.85)'; g.lineWidth = on ? 2.6 : 1.8; g.beginPath(); for (const x of [-1, 1]) { g.moveTo(p.x + x * q * 1.5, p.y - q * 1.1); g.lineTo(p.x + x * q * 0.55, p.y); g.lineTo(p.x + x * q * 1.5, p.y + q * 1.1); } g.stroke(); g.fillStyle = g.strokeStyle; g.fillRect(p.x - k, p.y - k, 2 * k, 2 * k); }
+    }
     // bomb ring: where a bomb dropped now would land
     if (P.bombs > 0 && !P.grounded && P.state === 'fly') {
       const b = IW.combat.predictBomb(P);
