@@ -64,7 +64,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const tm = await all(() => MO.mp.me.tm); check(tm.join('') === '010', 'three join one room: sides ' + tm.join(', ') + ' (0 Able, 1 Baker)');
   check(await a.evaluate(() => !document.getElementById('mp-start').hidden) && await b.evaluate(() => document.getElementById('mp-start').hidden), 'only the first in the room can start the match');
   await a.click('#mp-start'); await inPlay(); await sleep(2500);
-  check((await all(() => MO.mp._.round().lim)).join() === '30,30,30', 'a 4v4 match is first to 30');
+  check((await all(() => MO.mp._.round().lim)).join() === '20,20,20', 'three players in a room for eight: first to 20, by the fuller side');
   await all(() => { window.__hurts = []; MO.on('hurt', (n) => window.__hurts.push(Math.round(n))); });
   // --- who sees whom: A and C (Able) on the lane, B (Baker) beyond C from A
   await hold(a, 0, 68, 0); await hold(c, 0.9, 65, 0.4); await hold(b, 0, 60, Math.PI); await sleep(4000);

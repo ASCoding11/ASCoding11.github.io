@@ -225,6 +225,9 @@
       } else if (lb > 0) { ico = '💜'; txt = t('Start a new camp'); sub = t('+{p}% sales, for good', { p: pct(lb) }); }
       else { ico = '🌳'; txt = t('Keep the camp growing'); sub = t('Legacy at {m} earned this run', { m: money(D.LEGACY.unit) }); bar = Math.min(1, s.run / D.LEGACY.unit); }
     }
+    // under it, the big order (core.js D.ORDER): something that is always finished within a visit
+    var o = s.tut < TUT.length ? null : s.ord, ord = o ? '📦 ' + t('Order for {w}', { w: t(D.ORDER.who[o.w]) }) + ': ' + Math.min(o.got, o.n) + '/' + o.n + (o.pay > 0 ? ' · +' + money(o.pay) : '') : '';
+    if ($('gOrd').textContent !== ord) { $('gOrd').textContent = ord; $('gOrd').hidden = !ord; }
     var key = [ico, txt, sub, bar >= 0 ? Math.round(bar * 100) : -1, lang()].join('|');
     if (key !== goalKey) {
       goalKey = key;
@@ -431,14 +434,15 @@
       var h = '<div class="cArea"><h3>' + esc(areas[a].name) + '</h3>';
       areas[a].rows.forEach(function (r) {
         var isHire = !!core.HIRE[core.PAD[r.pad].kind] && core.PAD[r.pad].kind !== 'coffee';
-        var lvTxt = r.max > 1 || (isHire && core.canExtra(r.pad)) ? (isHire ? '👷 ' + r.lv : t('Lv {n}', { n: r.lv })) + '/' + r.max : r.lv ? '✓' : '';
-        // at a hire's max: "Max", and (while the shop is open to you) a locked +1 slot from the Extra Hands pass.
+        var free = isHire ? core.extraOf(r.pad) : 0;   // from the Extra Hands passes
+        var lvTxt = r.max > 1 || (isHire && core.canExtra(r.pad)) ? (isHire ? '👷 ' + r.lv : t('Lv {n}', { n: r.lv })) + '/' + Math.max(r.lv, r.max) + (free ? ' +' + free : '') : r.lv ? '✓' : '';
+        // at a hire's max: "Max", and (while the shop is open to you) one more from the next Extra Hands pass.
         // Short of cash: the button still works while the shop is open, and offers to buy the difference (instant buy).
-        var extra = r.done && isHire && core.canExtra(r.pad) && av && nx ? '<button class="btn cMore" type="button" data-more="1" data-no-ad-refresh>🔒 ' + esc(t('+1 helper')) + ' <span class="chip">' + esc(TycoonShop.price(nx)) + '</span></button>' : '';
+        var extra = r.done && isHire && core.canExtra(r.pad) && av && nx ? '<button class="btn cMore" type="button" data-more="1" data-no-ad-refresh>' + esc(t('+1 helper')) + ' <span class="chip">' + esc(TycoonShop.price(nx)) + '</span></button>' : '';
         var quick = !r.done && !r.can && r.vis && av;
         h += '<div class="cPad"><div class="cTop"><b>' + esc(r.name) + '</b><span class="cLv">' + esc(lvTxt) + '</span>' +
           (r.done ? '<span class="cMax">' + esc(t('MAX')) + '</span>' + extra : '<button class="btn cBuy' + (r.can ? ' can' : '') + (quick ? ' quick' : '') + '" type="button" data-buy="' + r.pad + '"' + ((r.can || quick) && r.vis ? '' : ' disabled') + ' data-no-ad-refresh>' + esc(isHire ? t('Hire') : r.lv ? t('Upgrade') : t('Build')) + ' · ' + esc(r.cost) + '</button>') + '</div>';
-        key.push(r.pad, r.lv, r.can, r.vis, r.cost, r.max);
+        key.push(r.pad, r.lv, r.can, r.vis, r.cost, r.max, free);
         r.helpers.forEach(function (i) {
           var hh = core.H[i], st = core.helperStatus(hh), ro = ROLE[hh.role === 'op' ? hh.st0 : hh.role] || ROLE.carry, slack = !!BUB[st] && st !== 'break';
           h += '<div class="cHelp' + (slack ? ' slack' : '') + '"><span class="cIco">' + ro[0] + '</span><span>' + esc(t(ro[1])) + ' #' + (hh.n + 1) + '</span><span class="cSt">' + (BUB[st] || '') + ' ' + esc(t(STAT[st] || 'Walking')) + '</span></div>';
@@ -589,6 +593,8 @@
         else if (p.kind === 'fork') toast(esc(t('A forklift driver joined your camp!')), true);
         else if (p.kind === 'boss') toast(esc(t('A foreman joined your camp: no more slacking!')), true);
         else if (p.kind === 'wood') banner(t('New wood: {w}!', { w: t(D.SPECIES[p.id].name) }), woodLine(p.id));
+        else if (p.kind === 'lodge') banner(e.lv === 1 ? t('The Great Lodge stands!') : t('Great Lodge: floor {n}', { n: e.lv }), t('Every sale pays {p}% more now, for good', { p: Math.round(D.LODGE.per * 100 * e.lv) }));
+        else if (LADDER[p.kind] && e.lv === 1) toast(esc(t(LADDER[p.kind])), true);
         else if (p.kind === 'coffee' && e.lv === 1) toast(esc(t('Coffee stand open: helpers take proper breaks now')), true);
         else if ((p.max || 1) > 1) { float(t('Level {l}!', { l: e.lv }), p.x, 1.4, p.z, 'wake'); if (e.lv >= core.padMax(p.id)) toast(esc(t('{n}: all the way up!', { n: padName(p) })), true); }
         else toast(esc(t('{n}: done!', { n: padName(p) })), true);
@@ -612,6 +618,10 @@
         else if (Math.hypot(wh.x - S().p.x, wh.z - S().p.z) < 12) A.wake();
         break;
       case 'grant': if (e.cash > 0) { coinShower(e.cash); float('+' + money(e.cash), W.headPos().x, W.headPos().y + 0.6, W.headPos().z, 'money big'); } break;
+      case 'order':
+        toast('📦 ' + esc(t('Order for {w} done: +{m}', { w: t(D.ORDER.who[e.w]), m: money(e.pay) })), true); A.milestone(); buzz(40);
+        var go = $('gOrd'); go.classList.remove('done'); void go.offsetWidth; go.classList.add('done'); save();
+        break;
       case 'legacy': cashShown = S().cash; chipKey = ''; break;
       case 'served':
         // a sale you made yourself: what it paid, over the customer
@@ -620,6 +630,8 @@
       case 'lup': A.milestone(); buzz(30); save(); break;
     }
   }
+  // what a level of the later ladders does, said once, with the first
+  var LADDER = { nursery: 'Tree nursery: every level, trees grow back faster', kiln: 'Drying kiln: every level, everything sells for more', carve: 'Carving bench: every level, furniture sells for more' };
   // "Oak sells for 5x Pine": a new wood next to the best one you had
   function woodLine(sp) {
     var i = D.WOODS.indexOf(sp), prev = D.WOODS[i - 1]; if (!prev) return '';
@@ -664,10 +676,10 @@
     if (offlineResult && offlineResult.paid > 0) showWelcome(offlineResult);
   }
   $('play').addEventListener('click', startGame);
-  var welcomeR = null, adDoubled = false;
+  var welcomeR = null, adPaid = false;
   function showWelcome(r) {
     var real = r.real != null ? r.real : r.away, capH = Math.round((r.cap || core.offlineCap()) / 3600);
-    welcomeR = r; adDoubled = false;
+    welcomeR = r; adPaid = false;
     $('wBody').innerHTML = '<p>' + esc(t('You were away for {t}.', { t: T.time(real) })) + '</p>' +
       '<div class="bigm">+' + esc(money(r.paid)) + '</div>' +
       '<p>' + esc(t('Your helpers kept the camp going at {p}%.', { p: Math.round(r.eff * 100) })) + '</p>' +
@@ -676,12 +688,12 @@
     $('welcome').hidden = false;
   }
   $('wAd').addEventListener('click', function () {
-    var r = welcomeR; if (!r || adDoubled || !window.TycoonAds) return;
+    var r = welcomeR; if (!r || adPaid || !window.TycoonAds) return;
     TycoonAds.watch('away', function () {
-      if (adDoubled) return; adDoubled = true;
-      core.grant(r.paid, 'ad'); save();
+      if (adPaid) return; adPaid = true;
+      core.grant(r.paid * TycoonAds.AWAY, 'ad'); save();
       $('wAd').hidden = true;
-      $('wBody').querySelector('.bigm').textContent = '+' + money(r.paid * 2);
+      $('wBody').querySelector('.bigm').textContent = '+' + money(r.paid * (1 + TycoonAds.AWAY));
     });
   });
   $('wOk').addEventListener('click', function () { $('welcome').hidden = true; $('wAd').hidden = true; if (offlineResult) coinShower(offlineResult.paid); offlineResult = null; welcomeR = null; A.tada(); });
@@ -846,8 +858,8 @@
   if (window.TycoonShop) {
     var shopCore = Object.create(core); shopCore.setPerks = function (p) { var r = window.Heartwood.setPerks(p); save(); return r; };
     shopCore.redeem = function (id, fn) { var r = core.redeem(id, fn); save(); return r; };   // saved before the shop claims it on the server
-    TycoonShop.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
-    // rewarded ads (watch a short ad: 2x for 1 hour, free cash, double the welcome-back pay)
+    TycoonShop.attach({ game: 'heartwood', core: shopCore, looks: 'js/looks.js', toast: function (txt) { toast(esc(txt)); } });
+    // rewarded ads (watch a short ad: 2x for 3 minutes, free cash, 25% more welcome-back pay)
     if (window.TycoonAds) TycoonAds.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
   }
   requestAnimationFrame(frame);

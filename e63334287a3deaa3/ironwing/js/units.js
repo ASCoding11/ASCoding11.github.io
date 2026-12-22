@@ -72,6 +72,7 @@
       // where the smoke trail starts (visual only): the first hit's spot in the aircraft's own frame, else the engine
       if (!this.smokeAt) this.smokeAt = point ? point.clone().sub(this.pos).applyQuaternion(tq.copy(this.q).invert()).clampLength(0, this.big ? 7 : 4) : new V3(0, 0, 3);
       if (this.tough && from && !from.isPlayer) a *= this.tough;      // tough: how much of the AI's fire an escorted aircraft feels (so an escort lasts minutes, not seconds)
+      if (this.team === 'red' && this.role === 'fighter' && from) a *= from.isPlayer ? diff().hitYou : from.isPlane ? diff().hitWing : 1;
       this.hp -= a; this.lastHit = from; if (this.role === 'fighter' && Math.random() < 0.08 * a && this.st !== 'evade') this.evade();
       if (this.hp <= 0) this.die(from);
     }
@@ -112,30 +113,33 @@
     }
     evade() { this.st = 'evade'; this.stT = 0; this.evDur = 2.2 + Math.random() * 2; const s = Math.random() < 0.5 ? 1 : -1; this.evAxis = new V3().crossVectors(this.dir, UPW).normalize().multiplyScalar(s).add(new V3(0, Math.random() - 0.4, 0)).normalize(); }
     pickTarget() {
-      let best = null, bd = this.team === 'blue' ? 5200 : 6500;
+      let best = null, bd = this.team === 'blue' ? 5200 : 6500; this.wait = false;
+      // only so many fighters press home on you at once (TUNING.diff.onYou); the rest take your wingmen, or circle and wait
+      const full = this.team === 'red' && U.planes.filter(e => e !== this && e.alive && e.team === 'red' && e.role === 'fighter' && e.tgt === P && !e.wait).length >= diff().onYou;
       for (const e of U.planes) {
         if (!e.alive || e.team === this.team || e.safe) continue;
         let d = e.pos.distanceTo(this.pos);
         if (this.escort && this.escort.alive && e.pos.distanceTo(this.escort.pos) > 3500) d += 2500;   // escorts stay near their bombers
         if (this.team === 'blue' && e.role && e.role !== 'fighter') d *= 0.7;                          // wingmen go for the bombers first
-        if (e.isPlayer && this.team === 'red') d *= 0.8;
+        if (e.isPlayer && full) d += 5000;
         if (this.hunt && e.tag === this.hunt) d *= 0.3;                                                // sent after one flight (interceptors after the bombers you escort)
-        if (d < bd) { bd = d; best = e; }
+        if (d < bd || (e.isPlayer && full && !best && d < bd + 5000)) { bd = d; best = e; }
       }
+      this.wait = full && best === P;
       this.tgt = best; this.retarget = 1.2 + Math.random();
     }
     fighter(dt) {
       // quit (a direction): it has broken off and is going home at full speed; gone once it is far from you
       if (this.quit) { if (this.pos.distanceTo(IW.player.pos) > 6500) this.gone = true; const d = this.quit.clone(); d.y = IW.clamp((1600 - this.pos.y) / 700, -0.1, 0.3); return [d.normalize(), 175 * this.sk]; }
-      if (this.retarget <= 0 || (this.tgt && !this.tgt.alive)) this.pickTarget();
+      if (this.retarget <= 0 || (this.tgt && (!this.tgt.alive || this.tgt.safe))) this.pickTarget();
       const D = diff();
       if (this.st === 'evade') {
         if (this.stT > this.evDur) this.st = 'attack';
-        return [this.dir.clone().addScaledVector(this.evAxis, 1.6).normalize(), 160 * this.sk];
+        return [this.dir.clone().addScaledVector(this.evAxis, 1.6).normalize(), A.chase * this.sk];
       }
       if (this.st === 'extend') {
         if (this.stT > 2.6) this.st = 'attack';
-        return [this.extDir, 165 * this.sk];
+        return [this.extDir, A.chase * this.sk];
       }
       const t = this.tgt;
       if (!t) {
@@ -150,6 +154,13 @@
         if (this.escort && this.escort.alive) { const e = this.escort; const p = e.pos.clone().addScaledVector(e.dir, 300); p.y += 250 + this.slotH; return [p.sub(this.pos).normalize(), e.speed + (p.distanceTo(this.pos) > 500 ? 40 : 15)]; }
         if (this.home) { const p = this.home.clone(); p.y = 1200; const to = p.sub(this.pos); if (to.length() < 600) return [this.dir.clone().applyAxisAngle(UPW, 0.35 * dt * 4).setY(0).normalize(), 120 * this.sk]; return [to.normalize(), 130 * this.sk]; }
         return [this.dir.clone().setY(this.pos.y < 900 ? 0.15 : 0).normalize(), 130 * this.sk];
+      }
+      // waiting its turn: a wide circle round you, out of gun range
+      if (this.wait) {
+        const r = this.pos.clone().sub(t.pos).setY(0), d = r.length() || 1; r.multiplyScalar(1 / d);
+        const w = new V3(-r.z, 0, r.x).multiplyScalar(this.dir.x * -r.z + this.dir.z * r.x >= 0 ? 1 : -1).addScaledVector(r, IW.clamp((1300 - d) / 500, -1.5, 1.5)); w.y = IW.clamp((t.pos.y + 250 - this.pos.y) / 500, -0.3, 0.3);
+        if (this.stT > 1.5 && d < 700 && Math.random() < dt * this.skill && t.isPlayer && t.fwd().angleTo(this.pos.clone().sub(t.pos).normalize()) < 12 * deg) this.evade();
+        return [w.normalize(), 125 * this.sk];
       }
       // lead pursuit with the guns' flight time
       const rv = t.vel.clone().sub(this.vel), tt = IW.intercept(this.pos, t.pos, rv, T.guns.speed) || 0.5;
@@ -178,7 +189,7 @@
           }
         }
       } else if (this.burst < -1.3) this.burst = 0;
-      const sp = dist > 900 ? 165 * this.sk : IW.clamp(t.isPlayer ? IW.player.speed + 10 : t.speed + 8, 95, 170 * this.sk);
+      const sp = dist > 900 ? A.chase * this.sk : IW.clamp(t.isPlayer ? IW.player.speed + 10 : t.speed + 8, 95, A.chase * this.sk);
       return [dirT, sp];
     }
     attacker(dt) {
@@ -260,10 +271,14 @@
       if (this.st === 'land') return this.landStep(dt);
       const [want, sp] = this.think(dt);
       const D = diff(), gmax = (this.role === 'fighter' ? A.fighterG : A.bomberG) * (this.team === 'red' ? D.aiTurn : 1) * (this.role === 'fighter' ? this.skill * 0.15 + 0.85 : 1);
-      const rate = Math.min(1.6, gmax * T.g / Math.max(45, this.speed));
+      // a fighter obeys the same sums as yours: slow, the wing cannot give full g; and a hard turn costs speed that the engine
+      // only wins back slowly (TUNING.ai.lift, bleed, push: the Kestrel's own figures)
+      const ftr = this.role === 'fighter', vk = this.speed / this.sk;
+      const rate = Math.min(1.6, (ftr ? Math.min(gmax, A.lift * vk * vk * (this.team === 'red' ? D.aiTurn : 1)) : gmax) * T.g / Math.max(45, this.speed));
       const ang = this.dir.angleTo(want), old = tC.copy(this.dir);
       if (ang > 1e-4) { const ax = tA.crossVectors(this.dir, want); if (ax.lengthSq() < 1e-10) ax.set(0, 1, 0); ax.normalize(); this.dir.applyAxisAngle(ax, Math.min(ang, rate * dt)).normalize(); }
-      const acc = (sp - this.speed) * 0.45 - this.dir.y * T.g * 0.55; this.speed = IW.clamp(this.speed + acc * dt, 55, 230 * this.sk);
+      const gs = ftr ? Math.min(ang / dt, rate) * this.speed / T.g : 0;
+      const acc = (ftr ? Math.min((sp - this.speed) * 0.45, A.push * this.sk) - A.bleed * gs * gs / (vk * vk) : (sp - this.speed) * 0.45) - this.dir.y * T.g * 0.55; this.speed = IW.clamp(this.speed + acc * dt, 55, 230 * this.sk);
       this.vel.copy(this.dir).multiplyScalar(this.speed); this.pos.addScaledVector(this.vel, dt);
       // bank into the turn (left turn about +up = left bank)
       const w = tA.crossVectors(old, this.dir).multiplyScalar(1 / dt); const up = tB.set(0, 1, 0);

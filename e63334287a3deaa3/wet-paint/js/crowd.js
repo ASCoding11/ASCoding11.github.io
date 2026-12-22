@@ -70,7 +70,11 @@
       many = p.w > 2.4 ? 3 : p.w > 1.35 ? 2 : 1;
       for (i = 0; i < many; i++) {
         u = (i - (many - 1) / 2) * Math.min(1.05, p.w / many + 0.2);
-        for (o = out; o < out + 1.3; o += 0.25) { x = p.x + p.nx * o + p.nz * u; z = p.z + p.nz * o - p.nx * u; c = near(x, z, p.room, 0.3); if (c >= 0) { put(places, 'art', c, p.room, p.x + p.nz * u * 0.4, p.z - p.nx * u * 0.4, { work: p.id }); break; } }
+        // straight in front if that is free, or a step to one side of a bench, a rope or a guard's spot
+        [0, 0.45, -0.45, 0.8, -0.8].some(function (s) {
+          for (o = out; o < out + 1.3; o += 0.25) { x = p.x + p.nx * o + p.nz * (u + s); z = p.z + p.nz * o - p.nx * (u + s); c = near(x, z, p.room, 0.3); if (c >= 0 && put(places, 'art', c, p.room, p.x + p.nz * u * 0.4, p.z - p.nx * u * 0.4, { work: p.id })) return true; }
+          return false;
+        });
       }
     });
     MAP.looks.forEach(function (q, n) {
@@ -358,10 +362,10 @@
     }
     function carry(p, f, n) { var on = p[n]; if (on ? !(f.gear && f.gear[n] && f.gear[n].g.visible) : f.gear && f.gear[n] && f.gear[n].g.visible) WP.gear.put(f, n, on); }
     function fade(p, f, a) {
-      if (a >= 1) { if (p.faded) { f.mesh.material = p.solid[0]; f.ink.material = p.solid[1]; p.faded = false; f.root.visible = true; } return; }
-      if (!p.solid) { p.solid = [f.mesh.material, f.ink.material]; f.own(); p.soft = [f.mesh.material, f.ink.material]; p.soft.forEach(function (m) { m.transparent = true; }); }
-      if (!p.faded) { f.mesh.material = p.soft[0]; f.ink.material = p.soft[1]; p.faded = true; }
-      p.soft[0].opacity = p.soft[1].opacity = a; f.root.visible = a > 0.03;
+      if (a >= 1) { if (p.faded) { f.mesh.material = p.solid; p.faded = false; f.root.visible = true; } return; }
+      if (!p.solid) { p.solid = f.mesh.material; f.own(); p.soft = f.mesh.material; p.soft.transparent = true; }
+      if (!p.faded) { f.mesh.material = p.soft; p.faded = true; }
+      p.soft.opacity = a; f.root.visible = a > 0.03;
     }
     var c = { wild: 0 }; plan(time); people.forEach(function (p) { where(p, time); }); step(0, { x: -99, z: -99 }, 0);
     var all = { people: people, looks: types, step: step, draw: draw, ready: ready, dress: dress, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone }; for (var k in all) c[k] = all[k]; return c;

@@ -1,7 +1,7 @@
 /*
  * Wet Paint: the easel (WP.easel). You paint your own fakes. A sketch gives you the picture's shapes in pencil and its few
- * main colours, already mixed; you lay the paint on with a brush, and how like the real thing it is decides how long it
- * will fool anybody.
+ * main colours, already mixed. Tap a shape to fill it, or drag to paint by hand; how like the real thing it is decides how
+ * long it will fool anybody.
  *
  *   var c = WP.easel.copy(id)      a blank canvas with the sketch of that picture on it (ART.WORKS id):
  *                                  { id, canvas, ref, cols, target, paint, like, holds, done }
@@ -18,7 +18,7 @@
  * Wherever the right colour is down, the finer lines of the original come up in it (`fine`), so a careful copy looks careful.
  * Every colour has to be there, too: one only counts as there once a third of its shapes (THERE) are filled, and the likeness is cut down
  * for each that is missing. So one colour swept over everything never passes, not even on a picture that is nearly all one colour.
- * HOLDS: how many seconds the fake will hang before it runs: from 35 for a copy that only just passes to 170 for a perfect one;
+ * HOLDS: how many seconds the fake will hang before it runs: from 60 for a copy that only just passes to 170 for a perfect one;
  * going over wet paint again and again, shorter.
  *
  * The easel is ordinary page elements over the running museum: the guards do not stop while you paint.
@@ -26,7 +26,7 @@
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var WP = window.WP, ART = WP.ART, L = window.BackRoomLang, PI = Math.PI, STEP = 3, LONG = 340, ENOUGH = 0.5, THERE = 0.3, PAPER = '#f3ead6';
+  var WP = window.WP, ART = WP.ART, L = window.BackRoomLang, PI = Math.PI, STEP = 3, LONG = 340, ENOUGH = 0.7, THERE = 0.3, TAP = 9, PAPER = '#f3ead6';
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function canvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -34,15 +34,15 @@
   function gap(a, b) { var r = a[0] - b[0], g = a[1] - b[1], u = a[2] - b[2]; return Math.sqrt(r * r * 0.9 + g * g * 1.3 + u * u * 0.8); }
 
   L.add({
-    'Your copy': 'Tu copia', 'Likeness': 'Parecido', 'Fold it away': 'Guardar', 'The original': 'El original', 'Good enough': 'Con esto basta', 'Not like it yet': 'Todavía no se parece',
-    'It will hold for about {n} s.': 'Aguantará unos {n} s.', 'Some colours are still missing.': 'Todavía faltan colores.', 'Fill the pencil shapes with the right colours.': 'Rellena las formas a lápiz con los colores correctos.',
+    'Your copy': 'Tu copia', 'Likeness': 'Parecido', 'Fold it away': 'Guardar', 'The original': 'El original', 'Keep painting': 'Sigue pintando',
+    'It will hold for about {n} s.': 'Aguantará unos {n} s.', 'Some colours are still missing.': 'Todavía faltan colores.', 'Tap a shape to fill it, or drag to paint by hand.': 'Toca una forma para rellenarla, o arrastra para pintar a mano.', 'Done': 'Lista',
     'Big brush': 'Pincel grande', 'Medium brush': 'Pincel mediano', 'Small brush': 'Pincel pequeño', 'Colour {n}': 'Color {n}', 'The easel': 'El caballete'
   });
 
   // ------------------------------------------------------------------ the sketch
   function study(id) {
     var d = ART.WORKS[id], k = LONG / Math.max(d.w * 1.0, d.h * 1.12), W = Math.round(d.w * k), H = Math.round(d.h * k), ref = canvas(W, H), gw = Math.max(8, Math.round(W / 9)), gh = Math.max(8, Math.round(H / 9)), i, j, n, q, best, bd, e;
-    ART.PAINT[d.k](ref.getContext('2d'), W, H, ART.rng(d.s), d.o || {});
+    ART.draw(id, ref.getContext('2d'), W, H);
     var half = canvas(gw * 3, gh * 3), hc = half.getContext('2d'); hc.imageSmoothingQuality = 'high'; hc.drawImage(ref, 0, 0, gw * 3, gh * 3); var sc = canvas(gw, gh), sg = sc.getContext('2d', { willReadFrequently: true }); sg.imageSmoothingQuality = 'high'; sg.drawImage(half, 0, 0, gw, gh);
     var px = sg.getImageData(0, 0, gw, gh).data, pts = []; for (i = 0; i < gw * gh; i++) pts.push([px[i * 4], px[i * 4 + 1], px[i * 4 + 2]]);
     // the colours: start from the ones furthest apart, settle, then drop any two that are nearly the same
@@ -55,11 +55,21 @@
     cols.sort(function (a, b) { return b[0] * 0.3 + b[1] * 0.59 + b[2] * 0.11 - a[0] * 0.3 - a[1] * 0.59 - a[2] * 0.11; });
     // who owns each cell, with lone specks given to their neighbours
     var own = pts.map(near), was = own.slice(); for (n = 0; n < 2; n++) { was = own.slice(); for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) { var c = {}, m = 0, w = was[j * gw + i]; for (var b = -1; b < 2; b++) for (var a = -1; a < 2; a++) { if (i + a < 0 || j + b < 0 || i + a >= gw || j + b >= gh) continue; q = was[(j + b) * gw + i + a]; c[q] = (c[q] || 0) + 1; } for (q in c) if (c[q] > m) { m = c[q]; w = +q; } if ((c[was[j * gw + i]] || 0) < 4) own[j * gw + i] = w; } }
+    // shapes too small to bother with go to whoever surrounds them: what is left can be filled with a tap each
+    for (n = 0; n < 4; n++) {
+      var done = new Uint8Array(gw * gh), few = Math.max(5, gw * gh * 0.007); for (i = 0; i < gw * gh; i++) {
+        if (done[i]) continue; var pile = [i], all = [i], by = {}, most = 0, to = own[i], v; done[i] = 1;
+        while (pile.length) { q = pile.pop(); [q % gw ? q - 1 : -1, q % gw < gw - 1 ? q + 1 : -1, q - gw, q + gw].forEach(function (z) { if (z < 0 || z >= gw * gh) return; if (own[z] === own[i]) { if (!done[z]) { done[z] = 1; pile.push(z); all.push(z); } } else by[own[z]] = (by[own[z]] || 0) + 1; }); }
+        if (all.length >= few) continue; for (v in by) if (by[v] > most) { most = by[v]; to = +v; } all.forEach(function (z) { own[z] = to; });
+      }
+    }
     // up to full size with soft borders: each colour's share of a pixel is blended from the four cells round it, and the largest wins
     var target = new Uint8Array(W * H), cell = new Float32Array(cols.length), x, y, fx, fy, x0, y0, x1, y1; for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
       fx = (x + 0.5) / W * gw - 0.5; fy = (y + 0.5) / H * gh - 0.5; x0 = clamp(Math.floor(fx), 0, gw - 1); y0 = clamp(Math.floor(fy), 0, gh - 1); x1 = Math.min(gw - 1, x0 + 1); y1 = Math.min(gh - 1, y0 + 1); fx = clamp(fx - x0, 0, 1); fy = clamp(fy - y0, 0, 1); cell.fill(0);
       cell[own[y0 * gw + x0]] += (1 - fx) * (1 - fy); cell[own[y0 * gw + x1]] += fx * (1 - fy); cell[own[y1 * gw + x0]] += (1 - fx) * fy; cell[own[y1 * gw + x1]] += fx * fy; best = 0; for (i = 1; i < cols.length; i++) if (cell[i] > cell[best]) best = i; target[y * W + x] = best;
     }
+    // an average is always a bit grey: a little more colour in the pots
+    cols = cols.map(function (c) { var m = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11; return c.map(function (v) { return clamp(m + (v - m) * 1.3, 0, 255); }); });
     return { W: W, H: H, ref: ref, cols: cols, target: target };
   }
   function copy(id) {
@@ -75,7 +85,7 @@
     var x, y, t, p, k, sum = 0, there = 0, n = 0, got = c.count.map(function () { return 0; }); for (y = 0; y < c.sh; y++) for (x = 0; x < c.sw; x++) { p = c.paint[y * c.sw + x]; if (!p) continue; t = c.target[Math.min(c.H - 1, y * STEP + 1) * c.W + Math.min(c.W - 1, x * STEP + 1)]; if (p - 1 === t) got[t]++; sum += c.weigh[t] * (p - 1 === t ? 1 : 0.5 * clamp(1 - gap(c.cols[p - 1], c.cols[t]) / 110, 0, 1)); }
     for (k = 0; k < got.length; k++) if (c.count[k]) { n++; there += Math.min(1, got[k] / c.count[k] / THERE); }
     there = n ? there / n : 0; c.all = there > 0.8 || sum < ENOUGH; c.like = clamp(sum * 1.04 * there, 0, 1);
-    c.holds = Math.round(clamp(35 + 135 * Math.pow(clamp((c.like - ENOUGH) / (1 - ENOUGH), 0, 1), 1.2) - 45 * Math.min(1, c.over / (c.sw * c.sh)), 25, 170)); return c.like;
+    c.holds = Math.round(clamp(60 + 110 * Math.pow(clamp((c.like - ENOUGH) / (1 - ENOUGH), 0, 1), 1.2) - 45 * Math.min(1, c.over / (c.sw * c.sh)), 25, 170)); return c.like;
   }
   // the original's own lines, wherever the right colour is down: a soft mask on a small canvas, then the picture through it
   function fine(c) {
@@ -93,6 +103,15 @@
       for (b = Math.max(0, Math.ceil(y - q)); b <= Math.min(c.sh - 1, y + q); b++) for (a = Math.max(0, Math.ceil(x - q)); a <= Math.min(c.sw - 1, x + q); a++) { if ((a - x) * (a - x) + (b - y) * (b - y) > q * q) continue; s = b * c.sw + a; if (c.paint[s] && c.paint[s] !== k + 1) c.over++; c.paint[s] = k + 1; }
     }
   }
+  // a whole shape at once, in its own colour: everything joined to (x, y) that wants the same
+  function fill(c, x, y) {
+    var W = c.W, H = c.H, i = clamp(Math.floor(y), 0, H - 1) * W + clamp(Math.floor(x), 0, W - 1), k = c.target[i], was = new Uint8Array(W * H), pile = [i], g = c.canvas.getContext('2d'), im = g.getImageData(0, 0, W, H), d = im.data, col = c.cols[k], z, v; was[i] = 1;
+    while (pile.length) {
+      i = pile.pop(); x = i % W; y = (i - x) / W; v = ((i * 7919) % 13) - 6 + Math.sin((x + y * 2.2) * 0.35) * 6; d[i * 4] = col[0] + v; d[i * 4 + 1] = col[1] + v; d[i * 4 + 2] = col[2] + v; if (x % STEP === 1 && y % STEP === 1) { z = (y - 1) / STEP * c.sw + (x - 1) / STEP; c.paint[z] = k + 1; }
+      if (x && !was[i - 1] && c.target[i - 1] === k) { was[i - 1] = 1; pile.push(i - 1); } if (x < W - 1 && !was[i + 1] && c.target[i + 1] === k) { was[i + 1] = 1; pile.push(i + 1); } if (y && !was[i - W] && c.target[i - W] === k) { was[i - W] = 1; pile.push(i - W); } if (y < H - 1 && !was[i + W] && c.target[i + W] === k) { was[i + W] = 1; pile.push(i + W); }
+    }
+    g.putImageData(im, 0, 0); return k;
+  }
   // painted without a hand: dabs in the target's own colours, some of them left out and some of them wrong
   function auto(c, share, slop) {
     var x, y, r = 7, t; for (y = r * 0.5; y < c.H; y += r) for (x = r * 0.5; x < c.W; x += r) { if (Math.random() > share) continue; t = c.target[Math.floor(y) * c.W + Math.floor(x)]; if (Math.random() < (slop || 0)) t = Math.floor(Math.random() * c.cols.length); stroke(c, x - r * 0.4, y, x + r * 0.4, y, r * 0.62, t); }
@@ -107,9 +126,9 @@
     // on a phone the tap that opens the easel ends in a click on whatever has just appeared under the finger: only presses that began in here count
     box.addEventListener('pointerdown', function () { armed = true; }, true);
     box.addEventListener('click', function (e) { if (!armed && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true);
-    pc.addEventListener('pointerdown', function (e) { if (e.button || down) return; e.preventDefault(); try { pc.setPointerCapture(e.pointerId); } catch (er) {} var p = at(e); down = { id: e.pointerId, x: p[0], y: p[1], len: 0 }; dab(p[0], p[1]); });
-    pc.addEventListener('pointermove', function (e) { if (!down || e.pointerId !== down.id) return; (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (q) { var p = at(q); dab(p[0], p[1]); }); });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { pc.addEventListener(n, function (e) { if (down && e.pointerId === down.id) { down = null; rate(cur); tell(); } }); });
+    pc.addEventListener('pointerdown', function (e) { if (e.button || down) return; e.preventDefault(); try { pc.setPointerCapture(e.pointerId); } catch (er) {} var p = at(e); down = { id: e.pointerId, x: p[0], y: p[1], len: 0, x0: p[0], y0: p[1], far: 0 }; });
+    pc.addEventListener('pointermove', function (e) { if (!down || e.pointerId !== down.id) return; (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (q) { var p = at(q); down.far = Math.max(down.far, Math.abs(p[0] - down.x0) + Math.abs(p[1] - down.y0)); if (down.far > TAP) dab(p[0], p[1]); }); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { pc.addEventListener(n, function (e) { if (!down || e.pointerId !== down.id) return; var q = down, k; down = null; if (q.far <= TAP && n === 'pointerup') { k = fill(cur, q.x0, q.y0); WP.sound.play('brush'); if (k !== hue) choose(k); } rate(cur); seen = -1; tell(); }); });
     $('eShut').addEventListener('click', function () { shut(false); }); $('eDone').addEventListener('click', finish);
     window.addEventListener('keydown', function (e) {
       if (!E.on || e.metaKey || e.ctrlKey || e.altKey) return; var n = /^Digit([1-6])$/.exec(e.code);
@@ -131,10 +150,10 @@
   }
   function choose(k) { hue = k; Array.prototype.forEach.call($('eCols').children, function (b, i) { b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); }); wash(); show(); }
   function brush(k) { size = k; Array.prototype.forEach.call($('eSizes').children, function (b, i) { b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); }); pc.style.cursor = 'crosshair'; }
-  function title() { var d = ART.WORKS[cur.id]; $('eTitle').textContent = L.get() === 'es' && d.es ? d.es : d.title; }
+  function title() { $('eTitle').textContent = ART.title(cur.id); }
   function tell() {
-    fine(cur); wash(); show(); var n = Math.round(cur.like * 100); if (n === seen) return; seen = n; var ok = cur.like >= ENOUGH; $('eLike').textContent = n + '%'; $('eBar').style.transform = 'scaleX(' + n / 100 + ')'; box.classList.toggle('ok', ok); $('eDone').disabled = !ok; $('eDone').textContent = ok ? 'Good enough' : 'Not like it yet';
-    $('eHold').textContent = L.t(ok ? 'It will hold for about {n} s.' : !cur.all ? 'Some colours are still missing.' : 'Fill the pencil shapes with the right colours.').replace('{n}', Math.round(cur.holds / 5) * 5);
+    fine(cur); wash(); show(); var n = Math.floor(cur.like * 100 + 0.001); if (n === seen) return; seen = n; var ok = cur.like >= ENOUGH; $('eLike').textContent = n + '%'; $('eBar').style.transform = 'scaleX(' + n / 100 + ')'; box.classList.toggle('ok', ok); $('eDone').disabled = !ok; $('eDone').textContent = ok ? 'Done' : 'Keep painting';
+    $('eHold').textContent = L.t(ok ? 'It will hold for about {n} s.' : !cur.all ? 'Some colours are still missing.' : 'Tap a shape to fill it, or drag to paint by hand.').replace('{n}', Math.round(cur.holds / 5) * 5);
   }
   function tabs() {
     var t = $('eTabs'); while (t.firstChild) t.removeChild(t.firstChild); t.hidden = list.length < 2;
@@ -150,8 +169,8 @@
   // as large as fits, whatever the shape of the picture and the screen
   function fit() { pc.style.width = pc.style.height = rc.style.width = rc.style.height = '0px'; var r = $('eWork').getBoundingClientRect(), k = Math.min((r.width - 12) / cur.W, (r.height - 12) / cur.H); pc.style.width = Math.floor(cur.W * k) + 'px'; pc.style.height = Math.floor(cur.H * k) + 'px'; r = $('eOrig').getBoundingClientRect(); k = Math.min((r.width - 6) / cur.W, (r.height - 6) / cur.H); rc.style.width = Math.floor(cur.W * k) + 'px'; rc.style.height = Math.floor(cur.H * k) + 'px'; }
   function finish() { if (cur.like < ENOUGH) return; cur.done = true; var c = cur, left = list.filter(function (q) { return !q.done; }); if (opt.done) opt.done(c); if (left.length) { list = left; put(left[0]); } else shut(true); }
-  function open(copies, o) { if (!box) build(); if (!copies.length) return; list = copies.slice(); opt = o || {}; E.on = true; armed = false; box.hidden = false; document.body.classList.add('painting'); put(list[0]); }
+  function open(copies, o) { if (!box) build(); if (!copies.length) return; list = copies.slice(); opt = o || {}; E.on = true; armed = false; if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); box.hidden = false; document.body.classList.add('painting'); put(list[0]); }
   function shut(done) { if (!E.on) return; E.on = false; down = null; box.hidden = true; document.body.classList.remove('painting'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (opt.close) opt.close(!!done); }
 
-  var E = WP.easel = { on: false, copy: copy, look: look, open: open, shut: function () { shut(false); }, auto: auto, rate: rate, stroke: stroke, ENOUGH: ENOUGH, now: function () { return cur; }, choose: choose };
+  var E = WP.easel = { on: false, copy: copy, look: look, open: open, shut: function () { shut(false); }, auto: auto, fill: fill, rate: rate, stroke: stroke, ENOUGH: ENOUGH, now: function () { return cur; }, choose: choose };
 })();

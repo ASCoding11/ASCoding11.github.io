@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sky Duel has a whole new sky, and new planes to fill it": "Sky Duel estrena cielo, y aviones nuevos para llenarlo",
+    "New planes, new world!": "¡Aviones y mundo nuevos!",
+    "All four planes are rebuilt, with a pilot at the controls, real engines, and wing flaps and tails that move as you turn": "Los cuatro aviones son nuevos, con un piloto a los mandos, motores de verdad, y alerones y colas que se mueven al girar",
+    "Fly over snowy peaks, striped red canyons and blue lakes, and look for the sailing boats, the little villages and the lighthouse": "Vuela sobre picos nevados, cañones rojos a rayas y lagos azules, y busca los veleros, los pueblitos y el faro",
+    "Fluffier clouds to fly through, and a new view from every cockpit": "Nubes más esponjosas para atravesar y una vista nueva desde cada cabina",
+    "Each ring now shows what it gives you: a spanner, a missile or a flare": "Cada anillo ahora muestra lo que da: una llave, un misil o una bengala",
+    "Pick your plane from pictures of the real thing, in your colour": "Elige tu avión con imágenes del avión de verdad, en tu color",
+    "Sky Duel": "Sky Duel",
     "Tower Defense is a real little world now": "Tower Defense ahora es un pequeño mundo de verdad",
     "Brand-new 3D look!": "¡Nuevo look en 3D!",
     "All six towers are rebuilt, and each one changes as it levels up: crossbows, barrel mortars, a swinging frost bell, sparking coils, lances and a golden sun": "Las seis torres son nuevas y cambian al subir de nivel: ballestas, morteros de barril, una campana de hielo que se balancea, bobinas con chispas, lanzas y un sol dorado",

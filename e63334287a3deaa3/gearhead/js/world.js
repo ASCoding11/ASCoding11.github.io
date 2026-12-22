@@ -38,7 +38,7 @@
     glass: [28, 2], gallery: [-38, 28], fountain: [8, 18], coast: [118, 34],
     track: [8, -112], parts: [-104, -8], hq: [-10, -54],
     hypershow: [168, 18], tower: [212, -2], estate: [236, -36], marina: [196, 62],
-    valley: [-168, 60], studio: [-198, 104], plant: [-164, 104], tunnel: [-198, 126], museum: [-164, 126], arena: [-198, 146], giga: [-167, 146],
+    valley: [-168, 60], studio: [-198, 104], plant: [-164, 104], tunnel: [-198, 126], museum: [-164, 126], arena: [-198, 146], cup: [-201, 146], giga: [-167, 146],
     // helper pads (hiring a cashier, valet, detailer or foreman, and the break room)
     cashier: [9.5, -24.5], mech2: [-20, -14.5], valet: [0, -14], breakroom: [-46, -19], detailer: [38, -24], foreman: [-54, -14]
   };
@@ -270,7 +270,7 @@
       var tx = canvasTex(512, Math.round(512 * h / w), function (x, cw, ch) {
         x.fillStyle = bg; x.fillRect(0, 0, cw, ch);
         x.fillStyle = fg; x.font = (font || '800') + ' ' + Math.round(ch * 0.56) + 'px Nunito, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-        x.fillText(text, cw / 2, ch / 2 + 2);
+        x.fillText(text, cw / 2, ch / 2 + 2, cw * 0.94);
       });
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx }));
       return m;
@@ -509,7 +509,7 @@
     /* Motor Valley (stage 7): six big works either side of an avenue, south of the main road. Each is a few large
        shapes (they are seen from far off), solid all the way through, with its name on the side facing the avenue.
        VOLH is how tall each solid building is, for the camera (W.camClear). */
-    var VOLH = { hq: 46, studio: 9, plant: 12, tunnel: 9, museum: 13, arena: 9, giga: 14 };
+    var VOLH = { hq: 46, studio: 9, plant: 12, tunnel: 9, museum: 13, arena: 13, giga: 14 };
     function solid(id, w, d) { return [{ x0: A[id][0] - w / 2, z0: A[id][1] - d / 2, x1: A[id][0] + w / 2, z1: A[id][1] + d / 2 }]; }
     function sideSign(g, text, bg, fg, w, h, east, hw, y) { var sg = sign(text, bg, fg, w, h, '900'); sg.position.set(east ? hw + 0.12 : -hw - 0.12, y, 0); sg.rotation.y = east ? Math.PI / 2 : -Math.PI / 2; g.add(sg); return sg; }
     STRUCT.valley = function (g) {   // an arch over the avenue where it leaves the main road
@@ -549,12 +549,68 @@
       sideSign(g, 'MOTOR MUSEUM', '#b8901f', '#fff', 10, 1.3, false, 9.9, 8.6);
       return solid('museum', 19, 19);
     };
-    STRUCT.arena = function (g) {   // a bowl of stands with four light masts
-      g.add(mesh(new THREE.CylinderGeometry(10, 8, 8, 28, 1, true), new THREE.MeshToonMaterial({ color: 0xff3d5e, side: THREE.DoubleSide }), 0, 4, 0));
-      g.add(mesh(cyl(8, 8, 0.3, 28), std(0x3fcf5a, 0.9), 0, 0.2, 0, false)); var rim = mesh(new THREE.TorusGeometry(10, 0.45, 8, 28), white, 0, 8, 0, false); rim.rotation.x = Math.PI / 2; g.add(rim);
-      [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (c) { g.add(mesh(cyl(0.25, 0.3, 15, 6), steel, c[0] * 8.6, 7.5, c[1] * 8.6, false)); g.add(mesh(box(2.4, 1.4, 0.4), M.lightMat, c[0] * 8.6, 15, c[1] * 8.6, false)); });
-      sideSign(g, 'GRAND ARENA', '#ff3d5e', '#fff', 10, 1.3, true, 10.1, 9.6);
+    /* The Grand Arena, the last building and the goal of the game: a bowl of stands, open towards the avenue, so from its
+       pad you look in through the gate at the seats, the crowd and the winner's steps. A roof ring on masts goes over the
+       top, and the sign is part of the gate. The Grand Cups won (core.S.cups) stand on the steps, and the board says how many. */
+    STRUCT.arena = function (g) {
+      var GAP = 0.62, A0 = Math.PI / 2 + GAP, AL = Math.PI * 2 - GAP * 2, redM = M.toon({ color: 0xff3d5e, side: THREE.DoubleSide }), whiteM = M.toon({ color: 0xffffff, side: THREE.DoubleSide }), goldT = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x9a6a00 });
+      function wallRing(r, r2, h, m, y) { g.add(mesh(new THREE.CylinderGeometry(r2, r, h, 40, 1, true, A0, AL), m, 0, y, 0)); }
+      function flatRing(r0, r1, m, y) { var o = mesh(new THREE.RingGeometry(r0, r1, 40, 1, GAP, AL), m, 0, y, 0); o.rotation.x = -Math.PI / 2; g.add(o); return o; }
+      // the outside: a red wall with white pillars and dark archways, a gold rail on top
+      wallRing(9.7, 10, 9.4, redM, 4.7); wallRing(10.12, 10.12, 0.7, whiteM, 9.4); wallRing(10.16, 10.16, 0.22, goldT, 9.85); wallRing(9.8, 9.8, 0.5, whiteM, 0.25);
+      for (var i = 0; i <= 14; i++) {
+        var a = A0 + AL * i / 14, sx = Math.sin(a), cz = Math.cos(a), pil = mesh(box(0.7, 9.4, 0.5), white, sx * 9.95, 4.7, cz * 9.95); pil.rotation.y = a; g.add(pil);
+        if (i < 14) { var b = a + AL / 28, ar = mesh(box(2, 3, 0.3), navy, Math.sin(b) * 9.72, 1.9, Math.cos(b) * 9.72, false); ar.rotation.y = b; g.add(ar); var wn = mesh(box(2, 1.5, 0.3), goldT, Math.sin(b) * 9.9, 6.8, Math.cos(b) * 9.9, false); wn.rotation.y = b; g.add(wn); }
+      }
+      // the stands: five steps of seats in blocks of colour, people in most of them
+      var seatC = [std(0x2f5bff, 0.6), std(0xffd21f, 0.6), std(0x2f5bff, 0.6), std(0xffffff, 0.6)], shirtC = [0xff5ad1, 0xff8a1f, 0x3ddc6a, 0x1fc8ff, 0xffffff, 0xff3d5e].map(function (c) { return std(c, 0.7); }), skinC = [0xffc99e, 0xc98a5e, 0x8d5a3b].map(function (c) { return std(c, 0.7); }), stepM = M.toon({ color: 0xcfd8ea, side: THREE.DoubleSide });
+      for (var t = 0; t < 5; t++) {
+        var r0 = 4.9 + t * 0.98, y = 1.3 + t * 1.55; wallRing(r0, r0, 1.55, stepM, y - 0.775); flatRing(r0, r0 + 1, stepM, y);
+        var n = 16 + t * 3;
+        for (var k = 0; k < n; k++) {
+          var q = A0 + AL * (k + 0.5) / n, x = Math.sin(q) * (r0 + 0.5), z = Math.cos(q) * (r0 + 0.5);
+          var st = mesh(box(0.72, 0.5, 0.4), seatC[Math.floor((k + 0.5) / n * 8) % 4], Math.sin(q) * (r0 + 0.68), y + 0.3, Math.cos(q) * (r0 + 0.68), false); st.rotation.y = q; g.add(st);
+          if ((k * 7 + t * 5) % 4) { g.add(mesh(cyl(0.2, 0.24, 0.6, 6), shirtC[(k * 5 + t) % 6], x, y + 0.45, z, false)); g.add(mesh(sphLow, skinC[(k + t) % 3], x, y + 0.95, z, false)); }
+        }
+      }
+      // the floor: a ring of track round the winner's steps, and a red carpet out through the gate
+      g.add(mesh(cyl(4.9, 4.9, 0.2, 36), std(0x4a5168, 0.9), 0, 0.12, 0, false)); g.add(mesh(cyl(3, 3, 0.24, 30), std(0x3fcf5a, 0.9), 0, 0.12, 0, false));
+      g.add(mesh(box(10.5, 0.06, 2.6), std(0xe0203f, 0.8), 7.2, 0.26, 0, false));
+      g.add(mesh(box(2.2, 0.5, 4.8), white, -0.6, 0.5, 0)); g.add(mesh(box(1.5, 0.6, 3.4), goldT, -0.9, 1.05, 0)); g.add(mesh(box(1, 0.7, 1.5), white, -1.1, 1.7, 0));
+      // the roof: a white ring over the back rows on masts, with the lights on its edge
+      var roof = flatRing(6.9, 11.2, whiteM, 12.6); roof.scale.set(1, 1, 1); wallRing(11.2, 11.2, 0.5, redM, 12.6); wallRing(6.9, 6.9, 0.35, goldT, 12.5);
+      for (i = 0; i <= 8; i++) { a = A0 + AL * i / 8; g.add(mesh(cyl(0.16, 0.2, 13.4, 6), steel, Math.sin(a) * 10.5, 6.7, Math.cos(a) * 10.5, false)); g.add(mesh(box(1.1, 0.5, 0.5), M.lightMat, Math.sin(a) * 7, 12.1, Math.cos(a) * 7, false)); }
+      // the gate: two towers, a beam across them that carries the sign, a gold cup on top
+      [-1, 1].forEach(function (s) {
+        g.add(mesh(box(2.4, 13, 2.2), navy, 8.6, 6.5, s * 5.7)); g.add(mesh(box(2.7, 0.6, 2.5), goldT, 8.6, 13.2, s * 5.7)); g.add(mesh(box(2.5, 0.5, 2.3), goldT, 8.6, 0.25, s * 5.7));
+        [3.4, 6.2].forEach(function (y) { g.add(mesh(box(0.2, 1.7, 1), M.lightMat, 9.75, y, s * 5.7, false)); });
+        g.add(mesh(cyl(0.06, 0.06, 3.4, 5), steel, 8.6, 15.1, s * 5.7, false)); g.add(mesh(box(0.06, 0.9, 1.6), red, 8.6, 16.3, s * 5.7 + 0.8, false));
+      });
+      g.add(mesh(box(2, 3, 9.4), red, 8.6, 10.9, 0)); g.add(mesh(box(2.15, 0.3, 9.4), goldT, 8.6, 12.5, 0, false)); g.add(mesh(box(2.15, 0.3, 9.4), goldT, 8.6, 9.3, 0, false));
+      var sg = sign('GRAND ARENA', '#ff3d5e', '#fff', 8.4, 1.8, '900'); sg.position.set(9.62, 10.9, 0); sg.rotation.y = Math.PI / 2; g.add(sg);
+      var top = trophy(2.3); top.position.set(8.6, 12.6, 0); g.add(top);
+      // the board over the far seats, and room for the cups (setCups)
+      W.cupBoard = sign('GRAND CUPS: 0', '#16204a', '#ffd21f', 6.4, 1.2, '900'); W.cupBoard.position.set(-8.6, 10.6, 0); W.cupBoard.rotation.y = Math.PI / 2; g.add(W.cupBoard); g.add(mesh(box(0.3, 1.5, 6.8), goldT, -8.8, 10.6, 0, false));
+      W.cupG = new THREE.Group(); W.cupG.userData.own = true; g.add(W.cupG); W.cupN = -1;
       return solid('arena', 20, 20);
+    };
+    var sphLow = new THREE.SphereGeometry(0.2, 7, 5);
+    // a gold cup with two handles, s high
+    function trophy(s) {
+      var c = new THREE.Group(), m = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x9a6a00 });
+      c.add(mesh(box(0.56, 0.16, 0.56), dark, 0, 0.08, 0)); c.add(mesh(cyl(0.07, 0.17, 0.26, 10), m, 0, 0.28, 0)); c.add(mesh(cyl(0.32, 0.12, 0.5, 14), m, 0, 0.64, 0)); c.add(mesh(cyl(0.35, 0.35, 0.06, 14), m, 0, 0.9, 0));
+      [-1, 1].forEach(function (x) { var h = mesh(handleG, m, 0, 0.68, x * 0.32); h.rotation.y = Math.PI / 2; c.add(h); });
+      c.scale.setScalar(s); return c;
+    }
+    var handleG = new THREE.TorusGeometry(0.15, 0.035, 6, 12);
+    // the Grand Cups won so far: the newest (up to seven) on the winner's steps, the count on the board
+    W.setCups = function (n) {
+      if (!W.cupG || W.cupN === n) return; W.cupN = n;
+      while (W.cupG.children.length) { var o = W.cupG.children[0]; W.cupG.remove(o); if (o.isMesh) o.geometry.dispose(); }
+      [[-1.1, 2.05, 0, 1.7], [-0.9, 1.35, 1.2, 1.35], [-0.9, 1.35, -1.2, 1.35], [-0.6, 0.75, 2, 1.1], [-0.6, 0.75, -2, 1.1], [0.2, 0.75, 1.1, 0.9], [0.2, 0.75, -1.1, 0.9]].slice(0, n).forEach(function (q) { var c = trophy(q[3]); c.position.set(q[0], q[1], q[2]); W.cupG.add(c); });
+      M.bake(W.cupG);
+      var old = W.cupBoard, T = window.BackRoomLang ? BackRoomLang.t('GRAND CUPS: {n}', { n: n }) : 'GRAND CUPS: ' + n, nb = sign(T, '#16204a', '#ffd21f', 6.4, 1.2, '900');
+      old.material.map.dispose(); old.material.dispose(); old.material = nb.material; nb.geometry.dispose();
     };
     STRUCT.giga = function (g) {   // the biggest shed on the map, striped, with three stacks
       g.add(mesh(box(42, 11, 16), white, 0, 5.5, 0)); g.add(mesh(box(42.2, 2, 16.2), red, 0, 8.6, 0, false)); g.add(mesh(box(42.2, 1, 16.2), navy, 0, 2.2, 0, false));
@@ -566,6 +622,29 @@
 
     // ---------- the garage: rebuilt when it changes (old -> painted -> expanded -> with the annex)
     var garage = new THREE.Group(); root.add(garage); var garageKey = '';
+    /* THE SHOP'S COLOURS (looks.js): a set for the garage and the register, at every size of the garage. wall, roof, trim,
+       sign and ink (its letters), and band: 'check' (a checkered strip along the roof), 'awning' (striped awnings over the
+       bays), 'neon' (glowing tubes in trim and glow) or 'gold' (gold edges and a cup on the roof). Returns true if it changed. */
+    var theme = null;
+    W.setTheme = function (t) { if (t === theme) return false; theme = t; garageKey = ''; buildKiosk(); return true; };
+    function dressGarage(g, x0, x1, z1, h, slots) {
+      var parts = W.garageTop.parts, w = x1 - x0 + 1, cx = (x0 + x1) / 2;
+      function add(o) { g.add(o); parts.push(o); return o; }
+      if (theme.band === 'check') {
+        var n = Math.round(w / 0.5) * 2, tx = canvasTex(n * 8, 16, function (x) { for (var i = 0; i < n; i++) for (var j = 0; j < 2; j++) { x.fillStyle = (i + j) % 2 ? '#15161f' : '#ffffff'; x.fillRect(i * 8, j * 8, 8, 8); } });
+        tx.magFilter = THREE.NearestFilter; add(new THREE.Mesh(new THREE.BoxGeometry(w, 0.7, 0.2), new THREE.MeshBasicMaterial({ map: tx }))).position.set(cx, h + 0.25, z1 + 0.62);
+      } else if (theme.band === 'awning') {
+        var ax = canvasTex(256, 32, function (x) { for (var i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#ffffff' : '#ff5fa8'; x.fillRect(i * 32, 0, 32, 32); } }), am = M.toon({ map: ax, side: THREE.DoubleSide });
+        for (var i = 0; i < slots; i++) { var a = add(new THREE.Mesh(new THREE.BoxGeometry(5.7, 0.12, 1.7), am)); a.position.set(L.BAYS[i].x, 4.05, z1 + 0.95); a.rotation.x = 0.42; a.castShadow = true; }
+      } else if (theme.band === 'neon') {
+        var c1 = new THREE.MeshBasicMaterial({ color: theme.trim }), c2 = new THREE.MeshBasicMaterial({ color: theme.glow });
+        add(mesh(box(w + 0.1, 0.16, 0.16), c1, cx, h + 0.46, z1 + 0.62, false)); add(mesh(box(w + 0.1, 0.12, 0.12), c2, cx, h + 0.12, z1 + 0.68, false)); add(mesh(box(w - 1, 0.12, 0.1), c2, cx, 4, z1 + 0.24, false));
+        for (i = 0; i <= slots; i++) { var tb = mesh(box(0.12, 3.6, 0.12), i % 2 ? c2 : c1, L.BAYS[0].x - 3.2 + i * 6.4, 1.95, z1 + 0.32, false); g.add(tb); }
+      } else if (theme.band === 'gold') {
+        add(mesh(box(w + 0.2, 0.5, 0.3), goldM, cx, h + 0.25, z1 + 0.6)); [-1, 1].forEach(function (s) { add(mesh(box(0.3, 0.5, 15.6), goldM, cx + s * (w / 2 + 0.05), h + 0.25, -31.75)); });
+        var c = trophy(2.4); c.position.set(cx, h + 0.4, z1 - 3); c.traverse(function (o) { o.userData.keep = true; }); add(c);
+      }
+    }
     var shutterM = M.toon({ map: canvasTex(128, 128, function (x, w, h) {
       x.fillStyle = '#dfe6f2'; x.fillRect(0, 0, w, h);
       for (var i = 0; i < 9; i++) { x.fillStyle = '#b9c4d8'; x.fillRect(0, i * 14 + 11, w, 3); x.fillStyle = '#f4f7fc'; x.fillRect(0, i * 14, w, 2); }
@@ -573,11 +652,12 @@
     }) });
     function buildGarage(core) {
       var n = core.bays(), painted = core.has('sign'), big = core.has('expand'), annex = core.has('bay6');
-      var key = n + '|' + painted + big + annex; if (key === garageKey) return false;
+      var key = n + '|' + painted + big + annex + (theme ? theme.wall + theme.band : ''); if (key === garageKey) return false;
       garageKey = key;
       while (garage.children.length) garage.remove(garage.children[0]);
       dynBoxes.garage = [];
       var g = garage, wallM = big ? std(0xffffff, 0.7) : painted ? cream : rust, roofM = big ? navy : painted ? std(0xff3d4e, 0.7) : oldRoof, trim = big ? red : painted ? red : std(0x24b5a0, 0.9);
+      if (theme) { wallM = std(theme.wall, 0.7); roofM = std(theme.roof, 0.7); trim = theme.band === 'gold' ? goldM : std(theme.trim, 0.6); }
       var slots = big ? (annex ? 6 : 4) : 2, x0 = L.BAYS[0].x - 3.4, x1 = L.BAYS[slots - 1].x + 3.4, z0 = -39, z1 = -24.5, h = big ? 6.2 : 4.4;
       var cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
       var wl = [[x0, z0, x1, z0 + 0.35], [x0, z0, x0 + 0.35, z1], [x1 - 0.35, z0, x1, z1]];
@@ -596,25 +676,29 @@
         else { g.add(mesh(box(5.6, 0.02, 0.25), std(0xffd21f, 0.6), bx, 0.11, z1 - 0.6, false)); var lamp = mesh(box(3, 0.1, 0.4), M.lightMat, bx, h - 0.3, cz, false); g.add(lamp); }
       }
       // the sign
-      if (painted || big) { var sg = sign(big ? 'TYCOON SERVICE CENTER' : 'TYCOON GARAGE', big ? '#2f5bff' : '#ff3d4e', '#fff', big ? 16 : 9, big ? 1.6 : 1.3); sg.position.set(cx, h - 0.9, z1 + 0.2); g.add(sg); W.garageTop.parts.push(sg); }
+      if (painted || big) { var sg = sign(big ? 'TYCOON SERVICE CENTER' : 'TYCOON GARAGE', theme ? theme.sign : big ? '#2f5bff' : '#ff3d4e', theme ? theme.ink : '#fff', big ? 16 : 9, big ? 1.6 : 1.3); sg.position.set(cx, h - 0.9, z1 + 0.2); g.add(sg); W.garageTop.parts.push(sg); }
       else {   // the old hand-painted board stands on the roof edge, a little crooked, clear of the doors
-        var ol = sign('GARAGE', '#24b5a0', '#fff4e0', 6.4, 1.25, '900'); ol.position.set(cx, h + 1.15, z1 + 0.3); ol.rotation.z = -0.04; g.add(ol); W.garageTop.parts.push(ol);
+        var ol = sign('GARAGE', theme ? theme.sign : '#24b5a0', theme ? theme.ink : '#fff4e0', 6.4, 1.25, '900'); ol.position.set(cx, h + 1.15, z1 + 0.3); ol.rotation.z = -0.04; g.add(ol); W.garageTop.parts.push(ol);
         [-2.6, 2.6].forEach(function (sx) { var po = mesh(box(0.14, 0.8, 0.14), std(0x7a5a3a, 0.9), cx + sx, h + 0.6, z1 + 0.22, false); g.add(po); W.garageTop.parts.push(po); });
       }
+      if (theme) dressGarage(g, x0, x1, z1, h, slots);
       W.garageTop.parts.forEach(function (o) { o.userData.keep = true; }); M.bake(g);
       return true;
     }
 
     // ---------- the cash register kiosk (always there)
-    (function () {
-      var g = new THREE.Group(); g.position.set(L.REG.x, 0, L.REG.z); root.add(g);
-      g.add(mesh(box(3, 1.1, 1.2), std(0x2f6bff, 0.5), 0, 0.55, 0)); g.add(mesh(box(0.8, 0.5, 0.6), std(0xffd21f, 0.4), 0, 1.35, 0));
+    boxes.push({ x0: L.REG.x - 1.6, z0: L.REG.z - 0.7, x1: L.REG.x + 1.6, z1: L.REG.z + 0.7 });
+    var kiosk = null; buildKiosk();
+    function buildKiosk() {
+      if (kiosk) root.remove(kiosk);
+      var g = kiosk = new THREE.Group(); g.position.set(L.REG.x, 0, L.REG.z); root.add(g);
+      g.add(mesh(box(3, 1.1, 1.2), std(theme ? theme.roof : 0x2f6bff, 0.5), 0, 0.55, 0)); if (theme) g.add(mesh(box(3.2, 0.14, 1.4), theme.band === 'gold' ? goldM : std(theme.trim, 0.5), 0, 1.13, 0));
+      g.add(mesh(box(0.8, 0.5, 0.6), std(0xffd21f, 0.4), 0, 1.35, 0));
       g.add(mesh(cyl(0.06, 0.06, 2.4, 6), steel, 1.2, 1.2, 0));
       var s = sign('$', '#ffc21f', '#fff', 0.9, 0.9, '900'); s.position.set(1.2, 2.6, 0.02); g.add(s); var s2 = s.clone(); s2.rotation.y = Math.PI; s2.position.z = -0.02; g.add(s2);
-      boxes.push({ x0: L.REG.x - 1.6, z0: L.REG.z - 0.7, x1: L.REG.x + 1.6, z1: L.REG.z + 0.7 });
       var pad = mesh(cyl(1.4, 1.4, 0.08, 28), new THREE.MeshStandardMaterial({ color: 0xffc21f, emissive: 0xff9a00, emissiveIntensity: 0.4, roughness: 0.4, metalness: 0.3 }), 0, 0.05, L.REGPAD.z - L.REG.z, false);
       pad.userData.keep = true; g.add(pad); W.regPad = pad; M.bake(g);
-    })();
+    }
     // the Kettle's spot, a dealer's desk is in the showroom, the start arches
     (function () {
       var lm = std(0xffffff, 0.6);
@@ -710,14 +794,14 @@
       var cl = STRUCT[id](g) || [];
       g.traverse(function (o) { if (o.isMesh && !o.material.transparent) { o.castShadow = true; } });
       // fold the building into a few shapes; roofs that lift off and parts that move stay on their own
-      var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht].concat(W.brushes || [], W.flags || [], W.roofs).filter(function (o) { return o && o.parent === g; });
+      var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });
       own.forEach(function (o) { g.remove(o); }); M.bake(g); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); });
       W.structs[id] = { g: g, cl: cl };
       return W.structs[id];
     }
     W.sync = function (core, animate) {
       var changed = buildGarage(core);
-      D.PADS.forEach(function (p) {
+      D.PADS.concat(D.CUP).forEach(function (p) {
         var st = core.padState(p.id), pad = W.pads[p.id];
         // the building
         if (st === 'built') {
@@ -741,6 +825,7 @@
           pad.beam.visible = st === 'open'; pad.arrow.visible = st === 'open' && aff >= 1;
         } else if (pad) { pad.g.visible = false; }
       });
+      if (core.has('arena')) W.setCups(core.S.cups);
       // the Harbor Row gate
       var open = core.has('coast'); W.gateOpen = open; W.gateSign.visible = !open;
       // the small showroom gives way to the glass one
