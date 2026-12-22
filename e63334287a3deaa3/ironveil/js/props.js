@@ -196,17 +196,22 @@
   /* a branch along points: MO.tube's shape, with fewer segments on Low */
   const limb = (pts, r, seg) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(q[0], q[1], q[2]))), LOW ? Math.max(3, pts.length * 2 - 1) : Math.max(4, pts.length * 4), r, LOW ? 4 : seg, false);
   /* one mass of leaves with leaf cards over the half that faces out from the crown's middle (ox, oy, oz) */
+  /* a crown's masses (December 2026): the solid ball inside is under two thirds of the mass and lighter, and its cards stand at every depth
+     round it, some on the inner side too. It was as big as the mass, with cards only on its skin: on Low a black, faceted boulder with specks
+     round it. (CORE its share, CORECOL its brightness.) */
+  const CORE = 0.62, CORECOL = 0.7;
   function clump(b, q, s, cx, cy, cz, r, sy, ox, oy, oz, shade, cards, floor, mat, core, cm) {
-    const rc = r * (core || 1); b.add(lump(Math.floor(q() * 6)), mat || 'leaves', xf(cx, cy, cz, (q() - 0.5) * 0.4, q() * 6.28, 0, rc, rc * sy, rc), 0.3 * shade);
+    const rc = r * (core || 1), crown = mat === 'leaves', low = floor === undefined ? 2.5 * s : floor; b.add(lump(Math.floor(q() * 6)), mat || 'leaves', xf(cx, cy, cz, (q() - 0.5) * 0.4, q() * 6.28, 0, rc, rc * sy, rc), (crown ? CORECOL : 0.3) * shade);
     for (let k = 0; k < cards; k++) {
-      let dx = q() * 2 - 1, dy = q() * 2 - 1, dz = q() * 2 - 1; const l = Math.hypot(dx, dy, dz) || 1, e = r * (0.9 + q() * 0.25); dx /= l; dy /= l; dz /= l;
-      if (dx * ox + dy * oy + dz * oz < 0) { dx = -dx; dy = -dy; dz = -dz; }
-      const sz = (1.3 + q() * 0.8) * s, y = cy + dy * e * sy, c = (0.45 + q() * 0.8) * shade * (cm || 1); if (y - 0.45 * sz < (floor === undefined ? 2.5 * s : floor)) continue;     // none below head height (a tree's)
+      let dx = q() * 2 - 1, dy = q() * 2 - 1, dz = q() * 2 - 1; const l = Math.hypot(dx, dy, dz) || 1, e = r * (crown ? 0.62 + q() * 0.48 : 0.9 + q() * 0.25); dx /= l; dy /= l; dz /= l;
+      if (dx * ox + dy * oy + dz * oz < 0 && !(crown && k % 5 < 2)) { dx = -dx; dy = -dy; dz = -dz; }
+      const sz = (1.3 + q() * 0.8) * s, c = (0.45 + q() * 0.8) * shade * (cm || 1); let y = cy + dy * e * sy;
+      if (y - 0.45 * sz < low) { if (!crown || y < low - 0.3 * s) continue; y = low + 0.45 * sz; }     // none below head height (a tree's); one a little too low goes up to it, so the crown's underside is leaves too
       b.card('leafcard', sz, cx + dx * e, y, cz + dz * e, dx, dy + 0.2, dz, c);
     }
   }
   function broadleaf(b, q, x, z, s, h, lx, lz, th, bare, apple) {
-    const fork = apple ? (2.9 + q() * 0.4) * s : th, tx = x + lx * fork, tz = z + lz * fork, cards = LOW ? 10 : 16;
+    const fork = apple ? (2.9 + q() * 0.4) * s : th, tx = x + lx * fork, tz = z + lz * fork, cards = LOW ? 22 : 26;
     b.cyl('bark', (apple ? 0.11 : 0.13) * s, (apple ? 0.2 : 0.27) * s, fork + 0.25 * s, x + lx * fork * 0.5, (fork + 0.25 * s) / 2, z + lz * fork * 0.5, { seg: LOW ? 6 : 8, rz: -lx, rx: lz });
     { const bot = (apple ? 0.2 : 0.27) * s, top = (apple ? 0.11 : 0.13) * s, fh = (apple ? 0.55 : 0.75) * s; foot(b, x, z, bot - (bot - top) * (fh - 0.14) / (fork + 0.25 * s), fh, lz, -lx); }
     const L = 3 + Math.floor(q() * 3), a0 = q() * 6.283, reach = (apple ? 2.0 : 2.1) * s, lift = apple ? 0.6 : 1.0, ends = [];
@@ -223,12 +228,12 @@
     const cy = fork + reach * lift * 0.75 + (apple ? 0.4 : 0.8) * s, top = cy + 1.7 * s, sh = (y) => 0.72 + 0.5 * MO.clamp((y - fork) / Math.max(0.5, top - fork), 0, 1);
     for (const [ex, ey, ez] of ends) {
       const r = (apple ? 1.15 + q() * 0.3 : 1.45 + q() * 0.4) * s, py = ey + r * 0.3;
-      clump(b, q, s, ex, py, ez, r, 0.8 + q() * 0.15, ex - tx, py - cy, ez - tz, sh(py), cards);
+      clump(b, q, s, ex, py, ez, r, 0.8 + q() * 0.15, ex - tx, py - cy, ez - tz, sh(py), cards, undefined, 'leaves', CORE);
     }
-    clump(b, q, s, tx, cy - 0.3 * s, tz, (apple ? 1.4 : 1.9) * s, 0.7, 0, -1, 0, sh(cy) * 0.85, LOW ? 3 : 5);     // a core, so no sky shows between the masses
+    clump(b, q, s, tx, cy - 0.3 * s, tz, (apple ? 1.05 : 1.35) * s, 0.7, 0, -1, 0, sh(cy) * 0.85, LOW ? 3 : 5);     // a core, so no sky shows between the masses
     for (let i = 0, nt = apple ? 1 : 1 + Math.floor(q() * 2); i < nt; i++) {
       const a = q() * 6.28, d = (nt > 1 ? 0.7 : 0.3) * s, px = tx + Math.cos(a) * d, pz = tz + Math.sin(a) * d, r = (apple ? 1.25 : 1.55 + q() * 0.3) * s, py = cy + (apple ? 0.1 : 0.35) * s;
-      clump(b, q, s, px, py, pz, r, 0.85, px - tx, 1.2, pz - tz, sh(py + r * 0.5), cards);
+      clump(b, q, s, px, py, pz, r, 0.85, px - tx, 1.2, pz - tz, sh(py + r * 0.5), cards, undefined, 'leaves', CORE);
     }
   }
   function poplar(b, q, x, z, s, h, lx, lz) {
