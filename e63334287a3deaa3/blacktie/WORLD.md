@@ -22,6 +22,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), pools |
 | `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
+| `js/fx.js` | smoke, dust, fire and explosions, lit by the sun and the sky like everything else; bullet marks; the dark patch under a car |
 
 ## Rules that are easy to break
 
@@ -42,7 +43,8 @@ surface that must be brighter needs a `def` with a higher `mean`. The table in `
 
 **Collision is separate from what is drawn.** `B.box(…, { collide })`, `W.addBox` and the heightfield are all that people, cars and
 bullets touch. `ramp` slopes a box's top, `deck: true` lets the path grid walk on it, `cover: true` offers it as cover. Plants never
-collide; trunks, pots and big boulders have boxes of their own.
+collide; trunks, pots and big boulders have boxes of their own. `K.steps` are laid on the land and walked on as land; where such a flight stands
+clear of it, `K.holdSteps` (run at the end) gives it a sloping box to walk on.
 
 ## The land
 
@@ -56,7 +58,10 @@ Beyond the map (`far.js`) the coast carries on from the same formulas: 384 m on 
 and trees (4 m apart either end, 8 m behind; twice that on Low), then a coarse ring out to the mountains.
 
 Steep open slopes are clothed with scanned rock (`Rk.clothe`): big overlapping slabs on walls, smaller pieces between,
-boulders where a cliff meets ground or sea. Nothing may reach over a road, a building or ground people walk on.
+boulders where a cliff meets ground or sea. Nothing may reach over a road, a building or ground people walk on, and a rock that would
+come up through a road is let down until it doesn't. Every quality has the same rocks in the same places, so the boxes that stop people
+are the same too (only the coast beyond the map has fewer on Low). Low reads no relief pictures: `lRise` in `landmat.js` makes the rock's
+relief from how light its colour picture is.
 
 ## Roads and walls
 
@@ -99,9 +104,9 @@ Measured in this repo's test browser (software drawing, so only counts are meani
 
 | | Low | Medium | High |
 |---|---|---|---|
-| draw calls | COSTLOWC | COSTMEDC | COSTHIC |
-| triangles | COSTLOWT | COSTMEDT | COSTHIT |
-| scenery downloaded | COSTLOWD | COSTMEDD | COSTHID |
+| draw calls | 155 | 320 | 355 |
+| triangles | 525,000 | 1.57 million | 2.13 million |
+| scenery downloaded | 1.6 MB | 5.0 MB | 11.5 MB |
 
 ## Making the assets again
 
