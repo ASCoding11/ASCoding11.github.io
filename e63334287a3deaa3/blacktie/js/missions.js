@@ -38,8 +38,9 @@
       guard('marksman', -160, 22, 2.4, { y: 24 + 7.5 });   // on the roof terrace's tiles
       // guests on the terrace, in little groups
       var groups = [[-178, 48], [-170, 54], [-160, 50], [-182, 58], [-166, 60]];
-      groups.forEach(function (g, i) { for (var k = 0; k < 3; k++) { var a = k / 3 * 6.28 + i; RP.AI.spawnCiv({ x: g[0] + Math.cos(a) * 0.9, z: g[1] + Math.sin(a) * 0.9, yaw: a + Math.PI }, { talk: k !== 1, wander: 0 }); } });
-      for (var i = 0; i < 4; i++) RP.AI.spawnCiv({ x: -186 + i * 7, z: 42 }, { wander: 5 });
+      var DRESS = ['partym1', 'partyf1', 'partym2', 'partyf2', 'partym1', 'partyf1', 'partyf2', 'partym2'];
+      groups.forEach(function (g, i) { for (var k = 0; k < 3; k++) { var a = k / 3 * 6.28 + i; RP.AI.spawnCiv({ x: g[0] + Math.cos(a) * 0.9, z: g[1] + Math.sin(a) * 0.9, yaw: a + Math.PI }, { kind: 'party', body: DRESS[(i * 3 + k) % 8], talk: k !== 1, wander: 0 }); } });
+      for (var i = 0; i < 4; i++) RP.AI.spawnCiv({ x: -186 + i * 7, z: 42 }, { kind: i % 2 ? 'party' : 'waiter', wander: 5 });
       pickup('armour', -150, -6, 16.5); pickup('health', -179, 4.6, 20); pickup('mod:suppressor', -144.5, -11.5, 16.5);
       m.unseen = true;
     },

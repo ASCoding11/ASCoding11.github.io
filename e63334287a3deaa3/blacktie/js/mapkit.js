@@ -24,7 +24,7 @@
   var FH = K.FH = 3.2;   // storey height
 
   K.reset = function (bounds) {
-    K.bounds = bounds; K.LAMPS = []; K.land = null; K.houses = 0; K.H = [];
+    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.land = null; K.houses = 0; K.H = [];
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream
@@ -1063,15 +1063,20 @@
     return (archCache[k] = g);
   };
 
+  // the inside of something, for the light (sky.js): its middle, half its size, its turn, bottom and top, how much of the
+  // sky's light there is away from the doors, and the doors as [x, y, z, how far their light reaches]
+  K.room = function (x, z, hx, hz, yaw, y0, y1, dark, doors) { K.ROOMS.push({ x: x, z: z, hx: hx, hz: hz, c: Math.cos(yaw), s: Math.sin(yaw), y0: y0, y1: y1, dark: dark, doors: doors }); };
+
   // ------------------------------------------------------------------ tunnels and bridges
   // A short rock tunnel on a road (one of the road's `tunnels` ranges [i0, i1], whose bed makeLand cut as a narrow
   // trench): lined side walls and vault, a lid of rock with the hill's own shape over the trench, a stone arch at each mouth.
   K.tunnel = function (L, road, range, opts) {
     opts = opts || {};
-    var i0 = range[0], i1 = range[1], w = road.w, clear = opts.clear || 5.2, hw = w / 2 + 0.6;
+    var i0 = range[0], i1 = range[1], w = road.w, clear = opts.clear || 5.2, hw = w / 2 + 0.6, mouths = [i0, i1].map(function (i) { var p = road.pts[i]; return [p[0], p[2] + 2.5, p[1], 13]; });
     for (var k = i0; k < i1; k++) {
       var a = road.pts[k], b = road.pts[k + 1], Ln = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = Math.atan2(b[0] - a[0], b[1] - a[1]);
       var cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2, c = Math.cos(dir), s = Math.sin(dir), ym = (a[2] + b[2]) / 2, yl = Math.min(a[2], b[2]);
+      K.room(cx, cz, hw + 0.3, Ln / 2 + 0.05, dir, yl - 0.5, Math.max(a[2], b[2]) + clear + 0.2, 0.3, mouths);
       // lining: side walls (collision) and the vault
       [-1, 1].forEach(function (sd) {
         B.box('concrete', cx + sd * (hw + 0.5) * c, yl - 1, cz - sd * (hw + 0.5) * s, 1.0, clear - 1.4 + 1 + (ym - yl), Ln + 0.4, dir, { col: C('#b9b2a4'), uvs: 3, cls: 'shell', collide: 'stone', kind: 'tunnel', ao: 0.3 });

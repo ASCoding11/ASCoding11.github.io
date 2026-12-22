@@ -434,6 +434,7 @@
       showScreen(seen || RP.test ? 'title' : 'note');
       requestAnimationFrame(frame);
       window.__ready = true;
+      RP.Chars.loadLate().then(function () { window.__late = true; });
     }).catch(function (e) {
       console.error(e);
       $('loadText').textContent = 'Something failed to load: ' + (e && e.message || e) + '. Try reloading the page.';

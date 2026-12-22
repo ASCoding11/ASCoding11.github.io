@@ -2,7 +2,8 @@
  * Rendering (RP.R): the renderer and its quality presets, the sun, the times of day (R.ATMOS) and the frame path (the
  * sky, its light and the haze are sky.js). Since December 2026 the frame path works the way Midnight Ops' does (ironveil/js/render.js):
  *
- *   scene -> one half-float (HDR) target, multisampled on High
+ *   scene -> one half-float (HDR) target, multisampled, with its depth kept as a texture
+ *         -> contact shading at half size from that depth: corners, the foot of a wall, under a ledge, between leaves
  *         -> bloom: a Karis-averaged bright pass, a chain of five halvings, each added back into the one above
  *         -> one final pass: edge smoothing, a light sharpen, bloom, exposure with the dark part of the picture lifted
  *            (so shade stays readable without washing out the light), the ACES filmic curve with highlights drawn back
@@ -22,10 +23,10 @@
   var Q = RP.QUALITY = {
     // pr: pixel-ratio cap · shadow: the size of the sun's shadow map close to the player · wide: the one for the whole
     // town (its size, how far it reaches each way in metres) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
-    // lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
-    low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, sea: 0, far: 420, lod: [8, 22],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
-    medium: { pr: 1.25, shadow: 1024, wide: [2048, 190], post: true,  msaa: 2, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
-    high:   { pr: 1.5,  shadow: 2048, wide: [3072, 220], post: true,  msaa: 4, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
+    // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
+    low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, ao: 0, sea: 0, far: 420, lod: [8, 22],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
+    medium: { pr: 1.25, shadow: 1024, wide: [2048, 190], post: true,  msaa: 2, ao: 9, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
+    high:   { pr: 1.5,  shadow: 2048, wide: [3072, 220], post: true,  msaa: 4, ao: 15, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
   };
 
   var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, stats: { calls: 0, tris: 0 },
@@ -153,7 +154,8 @@
   // ------------------------------------------------------------------ times of day
   // Each has its photograph of the sky (RP.Sky.PIC, by the same name). sun: direction toward it (the light may stand a
   // little higher than in the photograph, or everything would be in shadow) · sunCol (sRGB), sunI: its light · sky: the
-  // photograph's strength · fill: how much of the sky's average light plants get · bounce: light off the ground (linear) ·
+  // photograph's strength · amb: how much more light it gives than it shows (a street is also lit by the houses across
+  // it) · fill: how much of the sky's average light plants get · bounce: light off the ground (linear) ·
   // lit: how many rooms have a light on (0 to 1) · haze: how bright it is against the sky · fogD: haze per metre at sea level · fogH: the height over which it thins.
   // Together they are set so that a grey card (18%) in the sun comes out near 165 of 255, a white wall (60%) near 235
   // and a dark leaf (6%) near 85, as in a well exposed photograph.
@@ -161,13 +163,13 @@
   // picture is raised, sat saturation, cool added to the shadows, warm multiplied into the highlights, con contrast,
   // vig vignette, bloom (its strength) and glow (how bright a thing must be, in sunlit-white-walls, to bloom)
   R.ATMOS = {
-    afternoon: { sun: [0.55, 0.66, 0.62], sunCol: '#fff0dc', sunI: 1.35, sky: 0.9, fill: 1, bounce: [0.27, 0.24, 0.19], haze: 0.95, fogD: 0.00046, fogH: 200,
-      look: { exp: 0.92, lift: 1.25, sat: 1.06, cool: [-0.004, 0.002, 0.01], warm: [1.04, 1.0, 0.95], con: 1.06, vig: 0.26, bloom: 0.1, glow: 1.5 } },
-    golden: { sun: [-0.62, 0.23, 0.56], sunCol: '#ffcf9a', sunI: 1.35, lit: 0.2, sky: 1, fill: 1, bounce: [0.17, 0.13, 0.10], haze: 1, fogD: 0.0006, fogH: 180,
-      look: { exp: 1.0, lift: 1.3, sat: 1.06, cool: [-0.005, 0.003, 0.013], warm: [1.05, 1.0, 0.93], con: 1.07, vig: 0.3, bloom: 0.12, glow: 1.5 } },
+    afternoon: { sun: [0.55, 0.66, 0.62], sunCol: '#fff0dc', sunI: 1.27, sky: 0.95, amb: 1.85, fill: 0.75, bounce: [0.28, 0.235, 0.175], haze: 0.92, fogD: 0.00046, fogH: 200,
+      look: { exp: 0.84, lift: 1.05, sat: 1.1, cool: [-0.004, 0.002, 0.01], warm: [1.04, 1.0, 0.95], con: 1.1, vig: 0.2, bloom: 0.1, glow: 1.6 } },
+    golden: { sun: [-0.62, 0.23, 0.56], sunCol: '#ffd3a4', sunI: 1.32, lit: 0.2, sky: 1, amb: 1.35, fill: 0.9, bounce: [0.20, 0.145, 0.105], haze: 1, fogD: 0.0006, fogH: 180,
+      look: { exp: 0.96, lift: 1.12, sat: 1.06, cool: [-0.005, 0.003, 0.013], warm: [1.05, 1.0, 0.94], con: 1.09, vig: 0.24, bloom: 0.12, glow: 1.5 } },
     // dusk: the sun almost in the sea in the west, warm and low, the shade a soft violet blue
-    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, lit: 1, sky: 0.8, fill: 1, bounce: [0.10, 0.085, 0.08], haze: 0.6, fogD: 0.00058, fogH: 180,
-      look: { exp: 1.3, lift: 1.35, sat: 1.05, cool: [-0.006, 0.002, 0.018], warm: [1.06, 1.0, 0.91], con: 1.08, vig: 0.34, bloom: 0.16, glow: 1.35 } }
+    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, lit: 1, sky: 0.8, amb: 1.3, fill: 0.95, bounce: [0.12, 0.095, 0.085], haze: 0.6, fogD: 0.00058, fogH: 180,
+      look: { exp: 1.26, lift: 1.18, sat: 1.05, cool: [-0.006, 0.002, 0.018], warm: [1.06, 1.0, 0.91], con: 1.08, vig: 0.34, bloom: 0.16, glow: 1.35 } }
   };
 
   R.setAtmos = function (name) {
@@ -225,6 +227,46 @@
     if (add) { m.blending = T.AdditiveBlending; m.transparent = true; }
     return m;
   }
+  // ------------------------------------------------------------------ contact shading
+  // How much of the sky each spot can't see because something stands within a metre or two of it, from the depth picture
+  // alone (after McGuire's scalable ambient obscurance): a spiral of samples round each pixel, at half size, two blurs
+  // that stop at edges, and the final pass spreads the result over the full-size picture along the same edges. It only
+  // takes away light from the sky and off the walls, so the final pass lets most of it go again in full sun.
+  // uV: half the picture's width and height one metre away · uNF: near, far
+  var DEPTH = 'uniform sampler2D tD; uniform vec2 uV; uniform vec2 uNF; float dist(vec2 uv){ return uNF.x * uNF.y / (uNF.y - (uNF.y - uNF.x) * texture2D(tD, uv).x); }\n';
+  function buildAO(P, dt) {
+    var o = { type: T.HalfFloatType, format: T.RGFormat, depthBuffer: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter };
+    P.aoA = new T.WebGLRenderTarget(4, 4, o); P.aoB = new T.WebGLRenderTarget(4, 4, o);
+    P.aoU = { tD: { value: dt }, uV: { value: new T.Vector2(1, 1) }, uNF: { value: new T.Vector2(0.08, 650) } };
+    P.ao = pass(DEPTH + [
+      'uniform vec2 uPx; uniform vec2 uHp; uniform vec2 uR; uniform float uK;',
+      // (from the middle of a depth texel, or a wall seen edge-on speckles)
+      'vec3 pos(vec2 uv){ uv = (floor(uv / uPx) + 0.5) * uPx; float z = dist(uv); return vec3((uv * 2.0 - 1.0) * uV * z, z); }',
+      'void main(){',
+      '  vec2 c = vUv + 0.25 * uPx; vec3 p = pos(c); if (p.z > 420.0) { gl_FragColor = vec4(1.0, p.z, 0.0, 1.0); return; }',
+      // the surface's own direction, from whichever neighbours lie on it
+      '  vec3 l = p - pos(c - vec2(uPx.x, 0.0)), r = pos(c + vec2(uPx.x, 0.0)) - p, d = p - pos(c - vec2(0.0, uPx.y)), u = pos(c + vec2(0.0, uPx.y)) - p;',
+      '  vec3 n = normalize(cross(abs(d.z) < abs(u.z) ? d : u, abs(l.z) < abs(r.z) ? l : r));',
+      '  float R = uR.x + uR.y * p.z, rp = min(R / (p.z * 2.0 * uV.y * uHp.y), 90.0), bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
+      '  float a0 = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
+      '  for (int i = 0; i < AO_N; i++) {',
+      '    float t = (float(i) + 0.6) / float(AO_N), a = a0 + float(i) * 2.39996; vec2 q = c + vec2(cos(a), sin(a)) * (rp * t * sqrt(t) + 1.0) * uHp;',
+      '    vec3 v = pos(q) - p; float vv = dot(v, v), f = max(R2 - vv, 0.0) / R2;',
+      '    sum += f * f * max((dot(v, n) - bias) / (0.02 + vv), 0.0);',
+      '  }',
+      '  float ao = 1.0 - uK * R * sum / float(AO_N); ao = ao > 0.5 ? ao : 0.5 * exp((ao - 0.5) * 2.0);',   // (never quite black)
+      '  gl_FragColor = vec4(mix(ao, 1.0, smoothstep(180.0, 420.0, p.z)), p.z, 0.0, 1.0);',
+      '}'
+    ].join('\n'), Object.assign({ uPx: { value: new T.Vector2() }, uHp: { value: new T.Vector2() }, uR: { value: new T.Vector2(1.9, 0.016) }, uK: { value: 1.35 } }, P.aoU));
+    P.ao.defines = { AO_N: R.q.ao };
+    P.aoBlur = pass([
+      'uniform sampler2D tA; uniform vec2 uDir;',
+      'void main(){ vec2 c = texture2D(tA, vUv).rg; float s = c.r * 0.28, w = 0.28, k = 14.0 / (0.25 + c.g);',
+      '  for (int i = 1; i <= 3; i++) { float g = i == 1 ? 0.22 : i == 2 ? 0.14 : 0.07; for (int j = -1; j <= 1; j += 2) { vec2 q = texture2D(tA, vUv + uDir * float(i * j)).rg; float e = g * max(0.0, 1.0 - abs(q.g - c.g) * k); s += q.r * e; w += e; } }',
+      '  gl_FragColor = vec4(s / w, c.g, 0.0, 1.0); }'
+    ].join('\n'), { tA: { value: null }, uDir: { value: new T.Vector2() } });
+  }
+
   var LEVELS = 5;
   function buildPost() {
     var P = R.post = {};
@@ -234,7 +276,9 @@
     P.cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     P.quad = new T.Mesh(tri); P.quad.frustumCulled = false;
     P.scene = new T.Scene(); P.scene.add(P.quad);
-    P.hdr = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: true, samples: R.q.msaa });
+    var dt = new T.DepthTexture(4, 4, T.UnsignedIntType); dt.minFilter = dt.magFilter = T.NearestFilter;
+    P.hdr = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: true, samples: R.q.msaa, depthTexture: dt });
+    buildAO(P, dt);
     P.bl = [];
     for (var i = 0; i < LEVELS; i++) P.bl.push(new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }));
 
@@ -262,8 +306,13 @@
 
     P.fin = pass([
       'uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uAA; uniform float uSharp;',
-      'uniform float uExp; uniform float uLift; uniform float uSat; uniform vec3 uCool; uniform vec3 uWarm; uniform float uCon; uniform float uVig; uniform float uBloom;',
+      'uniform float uExp; uniform float uLift; uniform float uSat; uniform vec3 uCool; uniform vec3 uWarm; uniform float uCon; uniform float uVig; uniform float uBloom; uniform float uHue;',
       'uniform vec3 uFlash; uniform float uHurt; uniform float uLow; uniform float uTime;',
+      DEPTH, 'uniform sampler2D tAO; uniform vec2 uHp; uniform float uAO;',
+      // the half-size shading spread along the edges of the full-size picture: of the four nearest, those at this depth
+      'float contact(){ float z = dist(vUv), s = 0.0, w = 0.0, k = 10.0 / (0.25 + z); vec2 p = vUv / uHp - 0.5, i = floor(p), f = p - i;',
+      '  for (int y = 0; y < 2; y++) for (int x = 0; x < 2; x++) { vec2 o = vec2(float(x), float(y)), q = texture2D(tAO, (i + o + 0.5) * uHp).rg, b = mix(1.0 - f, f, o); float e = b.x * b.y * max(0.002, 1.0 - abs(q.g - z) * k) + 1e-5; s += q.r * e; w += e; }',
+      '  return s / w; }',
       'float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }',
       'vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }',
       'float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
@@ -289,10 +338,11 @@
       '  vec3 c = scene(vUv);',
       '  { vec3 bl = (texture2D(tA, vUv + vec2(uPx.x, 0.0)).rgb + texture2D(tA, vUv - vec2(uPx.x, 0.0)).rgb + texture2D(tA, vUv + vec2(0.0, uPx.y)).rgb + texture2D(tA, vUv - vec2(0.0, uPx.y)).rgb) * 0.25;',
       '    vec3 dd = c - bl; c = max(c + dd * uSharp * (1.0 - smoothstep(0.05, 0.3, length(dd))), 0.0); }',   // sharpen the flat parts only
+      '  if (uAO > 0.0) { float ao = mix(1.0, contact(), uAO); c *= mix(ao, 1.0, 0.65 * smoothstep(0.25, 1.1, luma(c))); }',
       '  c += texture2D(tB, vUv).rgb * uBloom + uFlash;',
       '  c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, luma(c)));',   // the dark part of the picture gets more light
       '  c = mix(vec3(luma(c)), c, uSat);',
-      '  vec3 t = aces(c); float tl = luma(t);',
+      '  float mx = max(c.r, max(c.g, c.b)); vec3 t = mix(aces(c), c / max(mx, 1e-5) * aces(vec3(mx)), uHue); float tl = luma(t);',   // (channel by channel an orange evening burns out to lemon yellow)
       '  t = mix(vec3(tl), t, 1.0 - 0.22 * smoothstep(0.6, 1.0, tl));',      // bright lights roll toward white, not neon
       '  t += uCool * (1.0 - smoothstep(0.0, 0.35, tl));',
       '  t *= mix(vec3(1.0), uWarm, smoothstep(0.45, 1.0, tl));',
@@ -306,14 +356,15 @@
       '  gl_FragColor = vec4(t, 1.0);',
       '}'
     ].join('\n'), {
+      tD: P.aoU.tD, uV: P.aoU.uV, uNF: P.aoU.uNF, tAO: { value: P.aoA.texture }, uHp: { value: new T.Vector2() }, uAO: { value: R.q.ao ? 1 : 0 },
       tA: { value: null }, tB: { value: null }, uPx: { value: new T.Vector2() }, uAA: { value: 1 }, uSharp: { value: 0.25 },
-      uExp: { value: 1 }, uLift: { value: 1.3 }, uSat: { value: 1.1 }, uCool: { value: new T.Vector3() }, uWarm: { value: new T.Vector3(1, 1, 1) }, uCon: { value: 1.05 }, uVig: { value: 0.3 }, uBloom: { value: 0.12 },
+      uExp: { value: 1 }, uLift: { value: 1.3 }, uSat: { value: 1.1 }, uCool: { value: new T.Vector3() }, uWarm: { value: new T.Vector3(1, 1, 1) }, uCon: { value: 1.05 }, uVig: { value: 0.3 }, uBloom: { value: 0.12 }, uHue: { value: 0.35 },
       uFlash: { value: R.flash }, uHurt: { value: 0 }, uLow: { value: 0 }, uTime: { value: 0 }
     });
     P.look = function (L) {
       var u = P.fin.uniforms;
       u.uExp.value = L.exp; u.uLift.value = L.lift; u.uSat.value = L.sat; u.uCool.value.fromArray(L.cool); u.uWarm.value.fromArray(L.warm);
-      u.uCon.value = L.con; u.uVig.value = L.vig; u.uBloom.value = L.bloom;
+      u.uHue.value = L.hue == null ? 0.35 : L.hue; u.uCon.value = L.con; u.uVig.value = L.vig; u.uBloom.value = L.bloom;
       P.pre.uniforms.uGlow.value = 1.6 * L.glow / L.exp;   // a sunlit white wall is about 1 before exposure
     };
     P.size = function (w, h) {
@@ -321,6 +372,8 @@
       var bw = w, bh = h;
       for (var i = 0; i < LEVELS; i++) { bw = Math.max(2, bw >> 1); bh = Math.max(2, bh >> 1); P.bl[i].setSize(bw, bh); }
       P.w = w; P.h = h; P.fin.uniforms.uPx.value.set(1 / w, 1 / h);
+      var aw = Math.max(2, w >> 1), ah = Math.max(2, h >> 1); P.aoA.setSize(aw, ah); P.aoB.setSize(aw, ah);
+      P.ao.uniforms.uPx.value.set(1 / w, 1 / h); P.ao.uniforms.uHp.value.set(1 / aw, 1 / ah); P.fin.uniforms.uHp.value.set(1 / aw, 1 / ah);
       // drawn below the screen's own resolution (a dense screen past the preset's cap, or ../autores.js stepping down on
       // a slow laptop) the picture is stretched and goes soft: sharpen more the further below it is
       var css = (R.renderer.domElement.clientWidth || w) * (window.devicePixelRatio || 1);
@@ -335,12 +388,20 @@
     r.info.reset();
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
+    RP.Sky.rooms(R.camera.position, dt);
+    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.8;
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it
       var bs = r.getDrawingBufferSize(_bs), w = Math.max(4, bs.x | 0), h = Math.max(4, bs.y | 0);
       if (w !== P.w || h !== P.h) P.size(w, h);
       r.setRenderTarget(P.hdr); r.clear(); r.render(R.scene, R.camera);
+      if (P.fin.uniforms.uAO.value > 0) {
+        var cam = R.camera, pe = cam.projectionMatrix.elements; P.aoU.uV.value.set(1 / pe[0], 1 / pe[5]); P.aoU.uNF.value.set(cam.near, cam.far);
+        P.blit(P.ao, P.aoA);
+        P.aoBlur.uniforms.tA.value = P.aoA.texture; P.aoBlur.uniforms.uDir.value.set(1 / P.aoA.width, 0); P.blit(P.aoBlur, P.aoB);
+        P.aoBlur.uniforms.tA.value = P.aoB.texture; P.aoBlur.uniforms.uDir.value.set(0, 1 / P.aoA.height); P.blit(P.aoBlur, P.aoA);
+      }
       P.pre.uniforms.tA.value = P.hdr.texture; P.pre.uniforms.uPx.value.set(1 / w, 1 / h); P.blit(P.pre, P.bl[0]);
       for (var i = 1; i < LEVELS; i++) { P.down.uniforms.tA.value = P.bl[i - 1].texture; P.down.uniforms.uPx.value.set(1 / P.bl[i - 1].width, 1 / P.bl[i - 1].height); P.blit(P.down, P.bl[i]); }
       r.autoClear = false;

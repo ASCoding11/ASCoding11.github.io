@@ -49,6 +49,12 @@ def yellow(a): r, g, b = a[..., 0], a[..., 1], a[..., 2]; return soft(ndimage.bi
 def notbox(*bs): return lambda a: 1 - np.clip(sum(box(*b)(a) for b in bs), 0, 1)
 def dark(a): return soft(a[..., :3].max(2) < 78, 2)                                   # the suit's cloth, not the shirt's shadows
 def grey(a): r, g, b = a[..., 0], a[..., 1], a[..., 2]; return soft(np.abs(r - b) < 34, 1.5)
+def navy(a): r, b = a[..., 0], a[..., 2]; return soft((b - r > 4) & (_l(a) < 130), 1.2)
+def _uv(a): H, W = a.shape[:2]; return np.abs((np.arange(W) + .5) / W - .5)[None], ((np.arange(H) + .5) / H)[:, None]
+def waistcoat(a):                                                                       # over the shirt: back above, front below, cut away at the arms and the neck
+    u, y = _uv(a); arm = np.interp(y, [.20, .30, .42, .50], [.2, .112, .112, .2]); neck = np.interp(y, [.30, .33, .345, .43, .605], [0, .045, .062, .062, 0])
+    return soft((y < .705) & (u < np.minimum(arm, .176)) & (u >= neck), 1)
+def bowtie(a): u, y = _uv(a); return soft((u < .029) & (np.abs(y - .428) < .003 + u * .36), .8)
 BOOTS = either(box(.02, .375, .26, .465, 3), box(.74, .375, .98, .465, 3), box(.235, .70, .322, .87, 3), box(.678, .70, .765, .87, 3), box(.20, .865, .425, 1, 3), box(.575, .865, .80, 1, 3))   # the soldier's
 HANDS = [(0, .86, .205, 1), (.795, .86, 1, 1)]
 
@@ -71,4 +77,13 @@ CAST = {
     'civf1':    {'src': 'Adults/Female_Adult_03', 'bare': True},
     'civf2':    {'src': 'Adults/Female_Adult_13', 'bare': True},
     'civf3':    {'src': 'Adults/Female_Adult_17', 'bare': True},
+    # the villa's party: a black dinner suit, an ivory dinner jacket, a waiter in a black waistcoat; a belted evening
+    # dress (left pale: the game colours it) and a short one in gold
+    'partym1':  {'src': 'Professions/Business_Male_01', 'ops': {'body': [tint((19, 19, 22), 1, box(.355, .855, .605, 1), .45), mul((.86, .86, 1.02), both(notbox((.355, .855, .605, 1), *HANDS), dark))]}},
+    'partym2':  {'src': 'Professions/Business_Male_02', 'ops': {'body': [tint((19, 19, 22), 1, box(.355, .862, .605, 1), .45), tint((18, 18, 21), 1, both(navy, either(box(0, 0, .285, .432), box(.715, 0, 1, .432))), .8),
+                 tint((206, 196, 172), 1, both(navy, either(box(.285, 0, .715, .857), box(0, .432, .285, .83), box(.715, .432, 1, .83))), .42)]}},
+    'waiter':   {'src': 'Professions/Business_Male_06', 'ops': {'body': [tint((27, 27, 31), 1, waistcoat, .9), tint((16, 16, 18), 1, bowtie, .3)]}},
+    'partyf1':  {'src': 'Adults/Female_Adult_11', 'ops': {'body': [tint((24, 20, 20), 1, both(notskin, either(box(0, .85, .325, 1), box(.675, .85, 1, 1), box(.13, .1, .33, .29), box(.67, .1, .87, .29))), .8),
+                 tint((188, 182, 178), 1, both(notskin, either(box(.33, 0, .67, 1), box(0, .405, 1, .60))), .75)]}},
+    'partyf2':  {'src': 'Adults/Female_Party_02', 'bare': True, 'ops': {'body': [tint((168, 138, 92), 1, both(notskin, box(.32, 0, .68, .81)), 1.1)]}},
 }

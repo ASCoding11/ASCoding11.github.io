@@ -25,7 +25,7 @@
   var X = RP.MapTex = {};
   X.veilU = { value: 150 };   // how far off railings are drawn (m)
   X.glowU = { value: 1 };   // how brightly lamps glow: set from the time of day (RP.Sea.atmos)
-  var LAYERS = ['white', 'facade', 'facade2', 'majolica', 'door', 'window', 'louvre', 'rail', 'signs', 'awning', 'duomo', 'tiles', 'shop'];
+  var LAYERS = ['white', 'facade', 'majolica', 'rail', 'signs', 'awning', 'duomo', 'tiles', 'rug', 'art', 'books'];
   X.LAYERS = LAYERS;
   // invented shop names for the sign layer (2 columns x 8 rows); RP.MapTex.SIGNS[i] -> uv rectangle via X.signUV(i)
   X.SIGNS = ['CAFFÈ CAMPANILE', 'PASTICCERIA TRE LIMONI', 'TRATTORIA SCOGLIO ROSSO', 'CERAMICHE ONDA BLU', 'GELATERIA NUVOLA', 'ALIMENTARI DONNA ILDE',
@@ -39,20 +39,19 @@
   // pictures). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
   // wall takes more than a floor people walk on). macro: how much the tone drifts over tens of metres. scan: the photographed surface, um: how many metres one unit of
   // this material's uvs covers (the builders give uvs in metres / uvs), mean: its average colour (linear; [1, 1, 1] when
-  // it only adds grain to a picture), sn: how strong its normals are, wear: how much weathered plaster comes through
+  // it only adds grain to a picture), turn: the scan a quarter round, sn: how strong its normals are, wear: how much weathered plaster comes through
   function def(name, layer, rough, metal, o) {
     o = o || {};
     var m = o.mean || [1, 1, 1];
     DEF[name] = { id: nId, layer: LAYERS.indexOf(layer), rough: rough, metal: metal || 0, emis: o.emis || 0, flags: o.flags || 0, ns: o.ns == null ? 1 : o.ns,
       macro: o.macro || 0, thin: !!o.thin, tint: o.tint ? (o.tint.isColor ? o.tint : RP.col(o.tint)) : null, cls: o.cls || null, dbl: !!o.dbl, dirt: o.dirt || 0,
-      scan: o.scan ? SC.id[o.scan] : -1, suv: o.scan ? (o.um || 1) / SC.size(o.scan) : 1, sn: o.sn == null ? 1 : o.sn, mean: m, gain: o.scan ? SC.gain(o.scan, m[0], m[1], m[2]) : [1, 1, 1], rk: o.scan ? SC.rough(o.scan, rough) : 1, wear: o.wear || 0 };
+      scan: o.scan ? SC.id[o.scan] : -1, suv: (o.turn ? -1 : 1) * (o.scan ? (o.um || 1) / SC.size(o.scan) : 1), sn: o.sn == null ? 1 : o.sn, mean: m, gain: o.scan ? SC.gain(o.scan, m[0], m[1], m[2]) : [1, 1, 1], rk: o.scan ? SC.rough(o.scan, rough) : 1, wear: o.wear || 0 };
     MT[name] = nId++;
   }
   var LIME = [0.78, 0.755, 0.70];   // whitewash: what the painted houses' colours are laid over
-  def('stucco', 'white', 0.92, 0, { scan: 'plaster', um: 3, mean: LIME, macro: 0.8, ns: 0, sn: 1.6, wear: 0.10, dirt: 0.15 });
-  def('aged', 'white', 0.93, 0, { scan: 'plaster', um: 3, mean: [0.75, 0.72, 0.66], macro: 1, ns: 0, sn: 1.8, wear: 0.27, dirt: 0.26 });
+  def('stucco', 'white', 0.92, 0, { scan: 'plaster', um: 3, mean: LIME, macro: 0.8, ns: 0, sn: 0.6, wear: 0.10, dirt: 0.15 });
+  def('aged', 'white', 0.93, 0, { scan: 'plaster', um: 3, mean: [0.75, 0.72, 0.66], macro: 1, ns: 0, sn: 0.6, wear: 0.27, dirt: 0.26 });
   def('facade', 'facade', 0.9, 0, { scan: 'plaster', um: 3.2, macro: 0.8, ns: 0.5, sn: 1.6, wear: 0.12, dirt: 0.18 });
-  def('facade2', 'facade2', 0.9, 0, { scan: 'plaster', um: 3.2, macro: 0.8, ns: 0.5, sn: 1.6, wear: 0.12, dirt: 0.18 });
   def('stone', 'white', 0.8, 0, { scan: 'ashlar', um: 1.5, mean: [0.57, 0.525, 0.44], macro: 0.6, ns: 0, sn: 1.5, dirt: 0.3 });
   def('rubble', 'white', 0.95, 0, { scan: 'rubble', um: 2.2, mean: [0.43, 0.385, 0.315], macro: 1, ns: 0, sn: 1.2, dirt: 0.3 });
   def('paving', 'white', 0.62, 0, { scan: 'slabs', um: 3, mean: [0.44, 0.405, 0.345], macro: 0.9, ns: 0, sn: 3, dirt: 0.16 });
@@ -68,9 +67,6 @@
   def('fabric', 'white', 0.9, 0, { ns: 0, dbl: true });
   def('lamp', 'white', 1, 0, { ns: 0, emis: 5.5, tint: new T.Color(1, 0.78, 0.44), cls: 'flat' });
   def('gold', 'white', 0.3, 1, { ns: 0, tint: '#c9a24a' });
-  def('door', 'door', 0.6, 0, { ns: 0.8, cls: 'flat' });
-  def('window', 'window', 0.5, 0, { flags: 2, ns: 0.3, cls: 'flat' });
-  def('louvre', 'louvre', 0.6, 0, { ns: 1, cls: 'flat' });
   def('rail', 'rail', 0.5, 0.5, { flags: 1, ns: 0, cls: 'veil', dbl: true, thin: true });
   def('sign', 'signs', 0.6, 0, { ns: 0, cls: 'flat' });
   def('awning', 'awning', 0.9, 0, { ns: 0, dbl: true });
@@ -80,7 +76,17 @@
   def('marble', 'white', 0.6, 0, { scan: 'ashlar', um: 1.5, mean: [0.76, 0.725, 0.65], macro: 0.5, ns: 0, sn: 1, dirt: 0.24 });
   def('dressed', 'white', 0.66, 0, { scan: 'plaster', um: 2, mean: [0.74, 0.70, 0.62], macro: 0.6, ns: 0, sn: 0.5, dirt: 0.34 });   // smooth stone without joints: mouldings, shafts, arches
   def('tiles', 'tiles', 0.28, 0, { ns: 0.3 });
-  def('shop', 'shop', 0.4, 0, { flags: 2, ns: 0.3, cls: 'flat' });
+  // indoors: smooth plaster; planed wood, its grain along the piece; cloth; lacquer; a lampshade, a mirror
+  def('lime', 'white', 0.9, 0, { macro: 0.35, ns: 0.25 });
+  def('timber', 'white', 0.5, 0, { scan: 'planks', um: 1, turn: true, mean: [0.36, 0.30, 0.25], ns: 0, sn: 0.7 });
+  def('cloth', 'white', 0.95, 0, { ns: 0 });
+  def('gloss', 'white', 0.12, 0, { ns: 0 });
+  def('shade', 'white', 1, 0, { ns: 0, emis: 1.1, tint: new T.Color(1, 0.80, 0.50), cls: 'flat' });
+  def('mirror', 'white', 0.03, 1, { ns: 0, tint: '#c9cfd0' });
+  def('rug', 'rug', 0.95, 0, { ns: 0 });
+  def('art', 'art', 0.5, 0, { ns: 0.3 });
+  def('books', 'books', 0.7, 0, { ns: 0.35 });
+  def('leaf', 'white', 0.55, 0, { ns: 0, dbl: true });
   def('water', 'white', 0.04, 0.6, { ns: 0, tint: '#2f8f96', cls: 'flat' });
   def('bark', 'white', 0.95, 0, { scan: 'bark', um: 1, mean: [0.60, 0.56, 0.50], ns: 0, sn: 1.4, thin: true });
   def('drystone', 'white', 0.95, 0, { scan: 'drystone', um: 2.4, mean: [0.36, 0.325, 0.265], macro: 1, ns: 0, sn: 1.3, dirt: 0.2 });
@@ -188,7 +194,6 @@
     x.fillStyle = 'rgba(40,36,30,0.3)'; x.fillRect(wl - n * 0.03, yb + n * 0.035, (wr - wl) + n * 0.06, n * 0.012);
   }
   PAINT.facade = function (c) { facadeLayer(c, 13, 0); };
-  PAINT.facade2 = function (c) { facadeLayer(c, 14, 1); };
   // majolica fish-scale tiles: yellow, green and blue glaze in zigzag bands (the church domes)
   PAINT.majolica = function (c) {
     var n = c.width, rows = 12, cols = 8, COLS = [[236, 190, 44], [34, 122, 78], [236, 190, 44], [40, 92, 150]];
@@ -203,49 +208,6 @@
       var sh = edge ? 0.5 : 0.82 + 0.3 * (1 - fv) + (M.hash2(cc * 3.3, rr * 7.7) - 0.5) * 0.14;
       return [col[0] * sh, col[1] * sh, col[2] * sh];
     });
-  };
-  // a panelled double door in a stone frame (pale, so the vertex colour paints it brown, green or blue)
-  PAINT.door = function (c) {
-    var n = c.width, x = c.getContext('2d'), h = fbm(n, 73, [3, 60], [0.4, 0.6]);
-    paint(c, function (i, j) { var v = h[j * n + (i * 7 % n)]; var g = 196 + (v - 0.5) * 46; return [g, g, g]; });
-    x.strokeStyle = grey(70, 0.9); x.lineWidth = n / 64; x.strokeRect(n / 128, n / 128, n - n / 64, n - n / 64);
-    x.fillStyle = grey(40, 0.9); x.fillRect(n / 2 - n / 200, 0, n / 100, n);
-    for (var s = 0; s < 2; s++) for (var p = 0; p < 3; p++) {
-      var px = n * (0.07 + s * 0.5), pw = n * 0.36, py = n * (0.06 + p * 0.31), ph = n * (p === 2 ? 0.27 : 0.27);
-      x.fillStyle = grey(120, 0.55); x.fillRect(px, py, pw, ph);
-      x.fillStyle = grey(232, 0.9); x.fillRect(px + n * 0.02, py + n * 0.02, pw - n * 0.04, ph - n * 0.04);
-      x.strokeStyle = grey(90, 0.6); x.lineWidth = n / 256; x.strokeRect(px + n * 0.045, py + n * 0.045, pw - n * 0.09, ph - n * 0.09);
-    }
-    x.fillStyle = '#b89a52'; x.beginPath(); x.arc(n * 0.455, n * 0.52, n * 0.018, 0, 6.283); x.arc(n * 0.545, n * 0.52, n * 0.018, 0, 6.283); x.fill();
-  };
-  // a casement window: white frame, six panes of dark glass (alpha 0 = glass for the shader), a curtain behind one side
-  PAINT.window = function (c, mask) {
-    var n = c.width, x = c.getContext('2d'), m = mask.getContext('2d');
-    x.fillStyle = '#ebe6da'; x.fillRect(0, 0, n, n);
-    m.fillStyle = '#000'; m.fillRect(0, 0, n, n);
-    var f = n * 0.07, mw = n * 0.035;
-    for (var s = 0; s < 2; s++) for (var p = 0; p < 3; p++) {
-      var px = f + s * (n / 2 - f + mw / 2) + (s ? mw / 2 : 0), pw = n / 2 - f - mw, py = f + p * ((n - 2 * f) / 3) + (p ? mw / 2 : 0), ph = (n - 2 * f) / 3 - (p ? mw / 2 : 0) - (p < 2 ? mw / 2 : 0);
-      var g = x.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, '#2b3a45'); g.addColorStop(1, '#141b20');
-      x.fillStyle = g; x.fillRect(px, py, pw, ph);
-      m.fillStyle = '#fff'; m.fillRect(px, py, pw, ph);
-    }
-    // curtain
-    x.fillStyle = 'rgba(232,226,210,0.5)'; x.beginPath(); x.moveTo(f, f); x.lineTo(n * 0.36, f); x.quadraticCurveTo(n * 0.2, n * 0.5, n * 0.14, n - f); x.lineTo(f, n - f); x.fill();
-    m.fillStyle = 'rgba(0,0,0,0.6)'; m.beginPath(); m.moveTo(f, f); m.lineTo(n * 0.36, f); m.quadraticCurveTo(n * 0.2, n * 0.5, n * 0.14, n - f); m.lineTo(f, n - f); m.fill();
-    x.fillStyle = 'rgba(0,0,0,0.25)'; x.fillRect(0, 0, n, f * 0.5);   // shadow of the lintel
-  };
-  // louvred shutter leaf (pale: tinted by the vertex colour)
-  PAINT.louvre = function (c) {
-    var n = c.width, x = c.getContext('2d');
-    x.fillStyle = grey(215); x.fillRect(0, 0, n, n);
-    var slat = n / 22;
-    for (var y = n * 0.06; y < n * 0.94; y += slat) {
-      var g = x.createLinearGradient(0, y, 0, y + slat); g.addColorStop(0, grey(238)); g.addColorStop(0.7, grey(170)); g.addColorStop(1, grey(96));
-      x.fillStyle = g; x.fillRect(n * 0.1, y, n * 0.8, slat);
-    }
-    x.fillStyle = grey(205); x.fillRect(n * 0.1, n * 0.47, n * 0.8, n * 0.06);
-    x.strokeStyle = grey(110, 0.8); x.lineWidth = n / 128; x.strokeRect(n / 256, n / 256, n - n / 128, n - n / 128);
   };
   // wrought-iron railing, cut out: 1 tile = 1 m wide and 1 m tall
   // a metre of iron railing: a flat handrail, a row of rings under it, square bars between two thin rails
@@ -330,37 +292,91 @@
     }
     x.putImageData(im, 0, 0);
   };
-  // riggiole: hand-painted blue, yellow and white tiles (stair risers, benches, the dome drum)
+  // riggiole, glazed by hand (floors, stair risers, church friezes): four make a rosette in faded blue and ochre
   PAINT.tiles = function (c) {
-    var n = c.width, x = c.getContext('2d'), k = 4, s = n / k;
-    x.fillStyle = '#f2efe4'; x.fillRect(0, 0, n, n);
-    for (var j = 0; j < k; j++) for (var i = 0; i < k; i++) {
-      var cx = i * s + s / 2, cy = j * s + s / 2;
-      x.fillStyle = '#2a5a9a'; x.beginPath(); x.moveTo(cx, cy - s * 0.42); x.lineTo(cx + s * 0.42, cy); x.lineTo(cx, cy + s * 0.42); x.lineTo(cx - s * 0.42, cy); x.fill();
-      x.fillStyle = '#e8b93a'; x.beginPath(); x.arc(cx, cy, s * 0.17, 0, 6.283); x.fill();
-      x.fillStyle = '#f2efe4'; x.beginPath(); x.arc(cx, cy, s * 0.07, 0, 6.283); x.fill();
-      x.fillStyle = '#3f8a5e'; for (var q = 0; q < 4; q++) { x.beginPath(); x.arc(i * s + (q % 2) * s, j * s + (q >> 1) * s, s * 0.1, 0, 6.283); x.fill(); }
-      x.strokeStyle = 'rgba(120,112,96,0.7)'; x.lineWidth = Math.max(1, n / 300); x.strokeRect(i * s, j * s, s, s);
+    var n = c.width, x = c.getContext('2d'), k = 4, s = n / k, i, j, q, rnd = M.rng(31);
+    var BLUE = '#7d93a8', PALE = '#b9c3c8', OCHRE = '#c9a566', SAGE = '#93a184';
+    for (j = 0; j < k; j++) for (i = 0; i < k; i++) {
+      var g = 214 + rnd() * 16; x.fillStyle = rgb(g + 5, g, g - 16); x.fillRect(i * s, j * s, s, s);
+      x.save(); x.beginPath(); x.rect(i * s, j * s, s, s); x.clip(); x.translate((i + (i % 2 ? 0 : 1)) * s, (j + (j % 2 ? 0 : 1)) * s); x.scale(i % 2 ? 1 : -1, j % 2 ? 1 : -1);   // (0, 0): where the four meet
+      x.lineWidth = s * 0.035; x.strokeStyle = BLUE;
+      x.beginPath(); x.arc(0, 0, s * 0.8, 0, 1.571); x.stroke(); x.beginPath(); x.arc(0, 0, s * 0.72, 0, 1.571); x.lineWidth = s * 0.012; x.stroke();
+      for (q = 0; q < 3; q++) { var a = q * 0.7854; x.save(); x.rotate(a); x.fillStyle = q === 1 ? PALE : BLUE; x.beginPath(); x.moveTo(s * 0.16, 0); x.quadraticCurveTo(s * 0.4, -s * 0.17, s * 0.66, 0); x.quadraticCurveTo(s * 0.4, s * 0.17, s * 0.16, 0); x.fill(); x.fillStyle = q === 1 ? BLUE : PALE; x.beginPath(); x.moveTo(s * 0.26, 0); x.quadraticCurveTo(s * 0.4, -s * 0.07, s * 0.55, 0); x.quadraticCurveTo(s * 0.4, s * 0.07, s * 0.26, 0); x.fill(); x.restore(); }
+      x.fillStyle = OCHRE; x.beginPath(); x.arc(0, 0, s * 0.17, 0, 6.283); x.fill(); x.fillStyle = '#e3dcc8'; x.beginPath(); x.arc(0, 0, s * 0.075, 0, 6.283); x.fill();
+      x.fillStyle = SAGE; x.beginPath(); x.arc(s, s, s * 0.3, 0, 6.283); x.fill(); x.fillStyle = '#ddd5c0'; x.beginPath(); x.arc(s, s, s * 0.2, 0, 6.283); x.fill(); x.fillStyle = OCHRE; x.beginPath(); x.arc(s, s, s * 0.1, 0, 6.283); x.fill();
+      x.restore();
+      x.strokeStyle = 'rgba(112,102,84,0.55)'; x.lineWidth = Math.max(1, n / 340); x.strokeRect(i * s, j * s, s, s);
     }
+    for (q = 0; q < 260; q++) { x.fillStyle = 'rgba(' + (rnd() < 0.6 ? '236,230,214,' : '90,80,64,') + (rnd() * 0.1).toFixed(3) + ')'; x.beginPath(); x.ellipse(rnd() * n, rnd() * n, n * (0.004 + rnd() * 0.05), n * (0.003 + rnd() * 0.02), rnd() * 3, 0, 6.283); x.fill(); }   // wear
   };
-  // a shop front: dark wood frame, big glass with goods as soft shapes behind it, a stall-riser at the bottom
-  PAINT.shop = function (c, mask) {
-    var n = c.width, x = c.getContext('2d'), m = mask.getContext('2d'), rnd = M.rng(101);
-    x.fillStyle = '#d9d2c2'; x.fillRect(0, 0, n, n); m.fillStyle = '#000'; m.fillRect(0, 0, n, n);
-    var gx = n * 0.07, gy = n * 0.08, gw = n * 0.86, gh = n * 0.74;
-    var g = x.createLinearGradient(0, gy, 0, gy + gh); g.addColorStop(0, '#3a4a55'); g.addColorStop(0.5, '#1c242a'); g.addColorStop(1, '#2a2622');
-    x.fillStyle = g; x.fillRect(gx, gy, gw, gh);
-    for (var k = 0; k < 14; k++) {   // goods on shelves
-      x.fillStyle = ['rgba(232,190,70,0.75)', 'rgba(210,90,60,0.7)', 'rgba(240,236,220,0.7)', 'rgba(70,130,150,0.7)'][k % 4];
-      var sx = gx + gw * (0.06 + (k % 7) * 0.13), sy = gy + gh * (k < 7 ? 0.5 : 0.78);
-      x.beginPath(); x.ellipse(sx, sy, gw * 0.04, gh * (0.05 + rnd() * 0.06), 0, 0, 6.283); x.fill();
+
+  // a carpet, its long side up: border, field and medallion, one quarter drawn four times
+  PAINT.rug = function (c) {
+    var n = c.width, x = c.getContext('2d'), h = n / 2, RED = '#7d2a26', NAVY = '#22304a', SAND = '#cdb083', BLUE = '#5d7f93', ROSE = '#b2604a', i;
+    x.fillStyle = SAND; x.fillRect(0, 0, n, n);
+    function el(px, py, a, b, col, r) { x.fillStyle = col; x.beginPath(); x.ellipse(px * h, py * h, a * h, b * h, r || 0, 0, 6.283); x.fill(); }
+    function flower(px, py, s, a, b) { for (var k = 0; k < 6; k++) el(px + Math.cos(k * 1.047) * s * 0.62, py + Math.sin(k * 1.047) * s * 0.42, s * 0.4, s * 0.27, a, k * 1.047); el(px, py, s * 0.34, s * 0.23, b); }
+    for (i = 0; i < 4; i++) {
+      x.save(); x.translate(h, h); x.scale(i % 2 ? -1 : 1, i > 1 ? -1 : 1);   // (0, 0): the middle of the carpet; 1: its edge
+      x.fillStyle = NAVY; x.fillRect(0, 0, h * 0.95, h * 0.965); x.fillStyle = SAND; x.fillRect(0, 0, h * 0.71, h * 0.8); x.fillStyle = RED; x.fillRect(0, 0, h * 0.685, h * 0.783);
+      for (var k = 0; k < 6; k++) { flower(0.83, 0.07 + k * 0.145, 0.1, k % 2 ? ROSE : SAND, k % 2 ? SAND : BLUE); if (k < 5) el(0.83, 0.142 + k * 0.145, 0.025, 0.02, BLUE); } for (k = 0; k < 4; k++) { flower(0.09 + k * 0.2, 0.882, 0.1, k % 2 ? SAND : ROSE, k % 2 ? BLUE : SAND); }
+      el(0.685, 0.783, 0.34, 0.24, SAND); el(0.685, 0.783, 0.315, 0.222, NAVY); flower(0.56, 0.695, 0.13, ROSE, SAND);   // the corner piece
+      x.fillStyle = RED; x.strokeStyle = SAND; x.lineWidth = n * 0.006;
+      [[0.36, 0.46, SAND], [0.335, 0.435, NAVY], [0.24, 0.31, SAND], [0.222, 0.29, RED]].forEach(function (q) { x.fillStyle = q[2]; x.beginPath(); x.moveTo(0, -1); x.lineTo(0, q[1] * h); x.quadraticCurveTo(q[0] * h * 0.42, q[1] * h * 0.74, q[0] * h * 0.62, q[1] * h * 0.6); x.quadraticCurveTo(q[0] * h * 0.72, q[1] * h * 0.3, q[0] * h, 0); x.lineTo(0, -1); x.fill(); });
+      flower(0.0, 0.0, 0.17, SAND, BLUE); flower(0.17, 0.2, 0.07, SAND, ROSE); flower(0, 0.36, 0.06, ROSE, SAND); flower(0.28, 0, 0.06, ROSE, SAND);
+      [[0.5, 0.12], [0.42, 0.34], [0.55, 0.4], [0.2, 0.52], [0.34, 0.62], [0.1, 0.68], [0.6, 0.25]].forEach(function (q, k) { flower(q[0], q[1], 0.062, k % 2 ? SAND : BLUE, k % 2 ? NAVY : SAND); el(q[0] + 0.07, q[1] + 0.05, 0.03, 0.012, ROSE, 0.7); });
+      x.restore();
     }
-    x.fillStyle = 'rgba(220,200,160,0.5)'; x.fillRect(gx, gy + gh * 0.58, gw, gh * 0.015); x.fillRect(gx, gy + gh * 0.86, gw, gh * 0.015);
-    m.fillStyle = '#fff'; m.fillRect(gx, gy, gw, gh);
-    x.fillStyle = '#d9d2c2'; x.fillRect(n * 0.5 - n * 0.012, gy, n * 0.024, gh); m.fillStyle = '#000'; m.fillRect(n * 0.5 - n * 0.012, gy, n * 0.024, gh);
-    x.fillStyle = 'rgba(0,0,0,0.3)'; x.fillRect(gx, gy, gw, n * 0.03);
-    x.strokeStyle = 'rgba(60,50,40,0.6)'; x.lineWidth = n / 128; x.strokeRect(gx, gy, gw, gh);
-    x.fillStyle = 'rgba(80,70,60,0.35)'; x.fillRect(n * 0.04, gy + gh + n * 0.03, n * 0.92, n * 0.1);
+    var y, rnd = M.rng(5); for (y = 0; y < n; y++) { x.fillStyle = rnd() < 0.5 ? 'rgba(0,0,0,' + rnd() * 0.13 + ')' : 'rgba(255,240,210,' + rnd() * 0.09 + ')'; x.fillRect(0, y, n, 1); }   // the wool's own bands
+    x.fillStyle = '#d9cba8'; x.fillRect(0, 0, n, n * 0.012); x.fillRect(0, n * 0.988, n, n * 0.012);
+  };
+  // four shelves of books, 1.5 m of each: leather and cloth spines, gilt bands, a few leaning, a few gaps
+  PAINT.books = function (c) {
+    var n = c.width, x = c.getContext('2d'), rnd = M.rng(12), h = n / 4, COL = ['#5e2320', '#2d4437', '#2a3650', '#7b5a34', '#3b2e28', '#a58d66', '#4c2f38', '#37504f', '#6b452d', '#b7a47e', '#26262a', '#7d3a2c'], r, i;
+    x.fillStyle = '#17110c'; x.fillRect(0, 0, n, n);
+    for (r = 0; r < 4; r++) for (var u = 0; u < n;) {
+      var set = rnd() < 0.3 ? 3 + Math.floor(rnd() * 5) : 1, w0 = n * (0.014 + rnd() * 0.02), hh = h * (0.6 + rnd() * 0.27), col = COL[Math.floor(rnd() * COL.length)]; if (rnd() < 0.05) { u += w0 * 2; continue; }
+      for (i = 0; i < set && u < n; i++) {
+        var w = set > 1 ? w0 : w0 * (0.8 + rnd() * 0.4), y0 = (r + 1) * h - hh, g = x.createLinearGradient(u, 0, u + w, 0); x.fillStyle = col; x.fillRect(u, y0, w - 1, hh);
+        g.addColorStop(0, 'rgba(0,0,0,0.5)'); g.addColorStop(0.3, 'rgba(255,240,210,0.16)'); g.addColorStop(0.6, 'rgba(0,0,0,0.02)'); g.addColorStop(1, 'rgba(0,0,0,0.6)');
+        x.fillStyle = rnd() < 0.75 ? 'rgba(206,170,96,0.75)' : 'rgba(230,222,200,0.6)'; if (set > 1 || rnd() < 0.7) { [0.1, 0.13, 0.86].forEach(function (b) { x.fillRect(u, y0 + hh * b, w - 1, Math.max(1, h * 0.012)); }); x.fillRect(u + w * 0.28, y0 + hh * (0.24 + rnd() * 0.04), w * 0.42, hh * (0.1 + rnd() * 0.16)); }
+        x.fillStyle = g; x.fillRect(u, y0, w - 1, hh); u += w;
+      }
+    }
+    for (r = 0; r < 4; r++) { var d = x.createLinearGradient(0, r * h, 0, (r + 1) * h); d.addColorStop(0, 'rgba(0,0,0,0.75)'); d.addColorStop(0.45, 'rgba(0,0,0,0.12)'); d.addColorStop(1, 'rgba(0,0,0,0.05)'); x.fillStyle = d; x.fillRect(0, r * h, n, h); }   // the shelf above shades them
+  };
+  // four paintings, laid on in strokes from a scene worked out point by point: the coast at sunset, lemons and a jug, a
+  // town on its hill, a bay by moonlight
+  PAINT.art = function (c) {
+    var n = c.width, x = c.getContext('2d'), h = n / 2, rnd = M.rng(77), mix = function (a, b, t) { t = M.clamp(t, 0, 1); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+    var SC4 = [function (u, v) {   // u right, v down, 0 to 1
+      var g = Math.exp(-((u - 0.36) * (u - 0.36) * 9 + (v - 0.44) * (v - 0.44) * 30)), cl = 0.62 + 0.22 * v + Math.sin(v * 17) * 0.03 + Math.sin(v * 41) * 0.012;
+      if (u > cl && v > 0.2 + (1 - u) * 0.35) return mix([120, 78, 66], [214, 150, 96], Math.sin(u * 40 + v * 23) * 0.3 + 0.45 - (u - cl) * 1.4);
+      if (v < 0.52) return mix(mix([64, 92, 132], [236, 160, 98], v * 1.9), [255, 232, 170], g * 1.2);
+      return mix(mix([92, 110, 128], [30, 66, 84], (v - 0.52) * 2.3), [255, 206, 130], Math.max(0, 1 - Math.abs(u - 0.36) * (7 - v * 4)) * (0.5 + 0.5 * Math.sin(v * 130)));
+    }, function (u, v) {
+      var r = [54, 46, 38], k; if (v > 0.66) r = mix([196, 178, 146], [128, 104, 78], (v - 0.66) * 2 + Math.abs(u - 0.4)); else r = mix([74, 78, 58], [38, 34, 28], u * 0.9 + v * 0.3);
+      var jx = (u - 0.68) / (0.13 + 0.03 * Math.sin(v * 9)), jy = (v - 0.52) / 0.27; if (Math.abs(jx) < 1 && Math.abs(jy) < 1) r = mix(mix([226, 224, 212], [70, 92, 128], jx * 0.7 + 0.35), [44, 82, 140], Math.sin(v * 60) * Math.cos(u * 60) > 0.45 ? 0.8 : 0);
+      [[0.3, 0.7, 0.12], [0.47, 0.76, 0.115], [0.16, 0.77, 0.1], [0.37, 0.56, 0.1]].forEach(function (q) { k = Math.hypot((u - q[0]) / 1.2, v - q[1]) / q[2]; if (k < 1) r = mix([250, 218, 84], [150, 104, 26], (u - q[0] + v - q[1]) / q[2] * 0.42 + 0.4); });
+      return r;
+    }, function (u, v) {
+      var hill = 0.62 - 0.42 * Math.sin(u * 2.5 + 0.2) + Math.sin(u * 19) * 0.012; if (v < hill) return mix([96, 142, 188], [214, 222, 214], v * 1.5 + Math.max(0, Math.sin(u * 7 + v * 13)) * 0.25);
+      if (v > 0.8) return mix([42, 96, 128], [118, 168, 176], Math.sin(v * 90 + u * 8) * 0.5 + 0.3);
+      var a = Math.floor(u * 13 + Math.floor(v * 12) * 0.5), b = Math.floor(v * 12), q = M.hash2(a, b), W4 = [[236, 214, 168], [226, 160, 120], [240, 232, 216], [204, 112, 88], [232, 190, 96]]; if (q < 0.2) return [92, 112, 66];
+      var fu = (u * 13 + b * 0.5) % 1, fv = (v * 12) % 1; if (fu > 0.35 && fu < 0.55 && fv > 0.35 && fv < 0.75) return [70, 74, 80]; return mix(W4[Math.floor(q * 24) % 5], [110, 84, 84], fu > 0.78 ? 0.55 : 0);
+    }, function (u, v) {
+      var m = Math.hypot(u - 0.62, v - 0.24), ld = 0.5 - 0.16 * Math.max(0, 0.42 - u) * 2.4 + Math.sin(u * 15) * 0.01; if (m < 0.055) return [252, 244, 210];
+      if (v < ld) return mix(mix([20, 30, 58], [64, 86, 118], v * 1.6), [168, 178, 176], Math.exp(-m * 9)); if (v < 0.52) return [18, 22, 32];
+      return mix([20, 34, 56], [226, 220, 180], Math.max(0, 1 - Math.abs(u - 0.62) * (9 - v * 6)) * (0.45 + 0.55 * Math.sin(v * 150 + u * 20)));
+    }];
+    SC4.forEach(function (fn, k) {
+      x.save(); x.beginPath(); x.rect((k % 2) * h, (1 - (k >> 1)) * h, h, h); x.clip(); x.translate((k % 2) * h, (1 - (k >> 1)) * h); x.lineCap = 'round';
+      for (var pass = 0; pass < 3; pass++) for (var i = 0, cnt = [500, 1500, 2200][pass]; i < cnt; i++) {
+        var u = rnd(), v = rnd(), p = fn(u, v), j = (rnd() - 0.5) * 26, l = [0.06, 0.032, 0.016][pass], a = (rnd() - 0.5) * 1.1 + (k === 1 ? 0.8 : 0);
+        x.strokeStyle = rgb(p[0] + j, p[1] + j, p[2] + j * 0.8); x.lineWidth = h * [0.05, 0.022, 0.011][pass]; x.beginPath(); x.moveTo((u - Math.cos(a) * l) * h, (v - Math.sin(a) * l) * h); x.lineTo((u + Math.cos(a) * l) * h, (v + Math.sin(a) * l) * h); x.stroke();
+      }
+      x.restore();
+    });
   };
 
   // ------------------------------------------------------------------ build the arrays and the materials
@@ -450,7 +466,7 @@
       ].join('\n') + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', [
           'int tFl = int(vD1.x + 0.5), tCut = tFl & 3;',
-          'vec2 tUv = vUvm * vD2.y, tDx = dFdx(tUv), tDy = dFdy(tUv);',   // (before any discard or branch: derivatives need every pixel of the quad to run them)
+          'bool tTn = vD2.y < 0.0; vec2 tUv = (tTn ? vUvm.yx : vUvm) * abs(vD2.y), tDx = dFdx(tUv), tDy = dFdy(tUv);',   // (before any discard or branch: derivatives need every pixel of the quad to run them)
           'vec4 tTx = vD0.x > 0.5 ? texture(tArr, vec3(vUvm, vD0.x)) : vec4(1.0);',
           '#ifdef TOWN_VEIL', 'if (tTx.a < 0.01) discard; diffuseColor.a = tTx.a * (1.0 - smoothstep(uVeil * 0.7, uVeil, length(vViewPosition)));', '#else', 'if (tCut == 1 && tTx.a < 0.5) discard;', '#endif',
           // thin things (beams, poles, railings, lamp posts) dissolve within a metre of the camera: a third-person camera
@@ -465,7 +481,7 @@
           'if (vD2.x > -0.5) {',
           '  vec4 tS = textureGrad(uSA, vec3(tUv, vD2.x), tDx, tDy); vec3 tC = tS.rgb * vD3.rgb;',
           '  #ifdef TOWN_NORMALS',
-          '  vec3 tB = textureGrad(uSB, vec3(tUv, vD2.x), tDx, tDy).xyz; tNt = (tB.xy * 2.0 - 1.0) * vD2.z; tRough = clamp(tB.z * vD3.w, 0.05, 1.0);',
+          '  vec3 tB = textureGrad(uSB, vec3(tUv, vD2.x), tDx, tDy).xyz; tNt = (tB.xy * 2.0 - 1.0) * vD2.z; if (tTn) tNt = tNt.yx; tRough = clamp(tB.z * vD3.w, 0.05, 1.0);',
           // a photograph of stains and damp eight metres across, over everything: what stops a long wall or a square
           // from reading as one tile repeated
           '  float tGr = textureGrad(uSA, vec3(tUv.yx * 0.37 + 0.17, SCAN_aged), tDx.yx * 0.37, tDy.yx * 0.37).g * ' + f4(1 / mAged[3]) + ';',
@@ -480,7 +496,7 @@
           '      vec3 tOc = vec3(0.70, 0.675, 0.62) * mix(1.0, tOl, 0.6) * mix(vec3(1.0), tO / max(dot(tO, vec3(0.3, 0.55, 0.15)), 0.02) * vec3(0.81, 1.02, 1.42), 0.35);',
           '      tC = mix(tC, tOc, tW * 0.7); tTint = mix(tTint, mix(tTint, vec3(dot(tTint, vec3(0.3, 0.55, 0.15))), 0.4), tW * 0.7);',
           '      #ifdef TOWN_NORMALS',
-          '      vec3 tOn = textureGrad(uSB, vec3(tUv, SCAN_aged), tDx, tDy).xyz; tNt = mix(tNt, (tOn.xy * 2.0 - 1.0) * 1.8, tW * 0.7);',
+          '      vec3 tOn = textureGrad(uSB, vec3(tUv, SCAN_aged), tDx, tDy).xyz; tNt = mix(tNt, (tOn.xy * 2.0 - 1.0) * vD2.z * 1.5, tW * 0.7);',
           '      #endif',
           '    }',
           '    float tSk = tNoise(vec2(tAl * 2.3, vWP.y * 0.13 + 5.0)) * 0.6 + tNoise(vec2(tAl * 7.1, vWP.y * 0.21)) * 0.4;',
@@ -510,7 +526,7 @@
         ].join('\n'))
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += tGw;');
     };
-    town.customProgramCacheKey = function () { return 'town5' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
+    town.customProgramCacheKey = function () { return 'town6' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
     return town;
     }
     // the town's shadows: a depth material that cuts out what the town shader cuts out (railings)

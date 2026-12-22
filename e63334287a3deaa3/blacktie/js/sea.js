@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, M = RP.M;
-  var S = RP.Sea = {};
+  var S = RP.Sea = { pools: [] };
   var WAVES = [   // the swell: direction x, z, wavelength m, amplitude m
     [0.8, 0.6, 38, 0.22], [0.3, 0.95, 21, 0.13], [-0.5, 0.86, 13, 0.07], [0.95, -0.3, 8, 0.035]
   ];
@@ -145,18 +145,60 @@
     S.step = INNER * 2 / seg;
     var m = S.mesh = new T.Mesh(g, mat);
     m.frustumCulled = false; m.renderOrder = 2;
-    R.scene.add(m);
+    R.scene.add(m); S.pools.forEach(function (P) { makePool(P, u); });
     S.atmos();
     return m;
   };
-  // a still pool (the villa's): a glassy, see-through teal surface over a tiled basin built by the map
-  S.pool = function (x, y, z, w, d) {
-    var g = new T.PlaneGeometry(w, d, 1, 1); g.rotateX(-Math.PI / 2);
-    var m = new T.Mesh(g, new T.MeshPhysicalMaterial({ color: RP.col('#3f9aa0'), roughness: 0.04, metalness: 0, transparent: true, opacity: 0.62,
-      envMapIntensity: 1.1, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false }));
-    m.position.set(x, y, z); m.renderOrder = 2; m.receiveShadow = true;
-    R.scene.add(m); return m;
-  };
+  // A still pool (the villa's). Drawn whole by one shader: the floor and sides as they look through the water (bent,
+  // tiled, with the light playing on them), lamps under the surface after dark, and a mirror of the sky, the land behind
+  // and the buildings beside it, each a box [x, z, half width, half depth, top]
+  S.pool = function (x, y, z, w, d, boxes) { S.pools.push([x, y, z, w, d, boxes || []]); RP.Kit.skip(12); };   // (12: what the old one drew from the map's stream)
+  function makePool(P, u) {
+    var v = Object.assign({}, u, { uP: { value: new T.Vector4(P[0], P[2], P[3] / 2, P[4] / 2) }, uLit: RP.MapTex.glowU, uBox: { value: new Float32Array(10) } });
+    P[5].slice(0, 2).forEach(function (b, i) { for (var k = 0; k < 5; k++) v.uBox.value[i * 5 + k] = b[k]; });
+    var m = new T.Mesh(new T.PlaneGeometry(P[3], P[4]).rotateX(-Math.PI / 2), new T.ShaderMaterial({
+      uniforms: v, fog: true, transparent: true, defines: S.mat.defines,
+      vertexShader: 'varying vec3 vW;\n#include <fog_pars_vertex>\nvoid main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}',
+      fragmentShader: [
+        RP.Sky.GLSL,
+        'uniform float uTime; uniform float uLit; uniform sampler2D tLand; uniform sampler2D tWave; uniform vec4 uHF; uniform vec4 uP; uniform float uBox[10]; uniform vec3 uSunDir; uniform vec3 uSun; uniform vec3 uFill; varying vec3 vW;',
+        '#include <fog_pars_fragment>',
+        'float land(vec2 p){ return texture2D(tLand, (p - uHF.xy) / uHF.zw).r; }',
+        'void main(){',
+        '  vec3 V = cameraPosition - vW; float dist = length(V); V /= dist; vec2 p = vW.xz;',
+        '  vec4 a = texture2D(tWave, p * 0.083 + uTime * vec2(0.011, -0.008)), b = texture2D(tWave, vec2(-p.y, p.x) * 0.21 + uTime * vec2(-0.017, 0.013));',
+        '  vec2 sl = a.xy * 0.010 + vec2(b.y, -b.x) * 0.012; vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y));',
+        // down through the water to the floor, or to a side
+        '  vec3 r = refract(-V, N, 0.752); float D = 0.62, t = D / max(-r.y, 0.05); vec2 q = p - uP.xy;',
+        '  vec2 tw = (sign(r.xz) * uP.zw - q) / (abs(r.xz) + 1e-4) * sign(r.xz) * sign(r.xz); float side = min(tw.x, tw.y); bool wall = side < t; t = min(t, max(side, 0.0));',
+        '  vec3 h = vec3(q.x, 0.0, q.y) + r * t; vec2 e = wall ? (tw.x < tw.y ? h.zy : h.xy) : h.xz;',
+        '  vec2 g = abs(fract(e * 4.0) - 0.5), fw = fwidth(e * 4.0); float line = clamp((0.05 - min(0.5 - g.x, 0.5 - g.y)) / max(max(fw.x, fw.y), 0.02) + 0.5, 0.0, 1.0) * (1.0 - smoothstep(0.15, 0.6, max(fw.x, fw.y)));',
+        '  float mot = fract(sin(dot(floor(e * 4.0), vec2(12.99, 78.23))) * 43758.5); vec3 tile = mix(vec3(0.30, 0.46, 0.47), vec3(0.40, 0.57, 0.56), mot * (1.0 - smoothstep(0.3, 1.2, max(fw.x, fw.y)))) * (1.0 - 0.25 * line);',
+        '  float ca = texture2D(tWave, h.xz * 0.16 + sl * 3.0 + uTime * 0.013).a * texture2D(tWave, h.zx * 0.13 - uTime * 0.011).a; ca = smoothstep(0.16, 0.42, ca) * 1.5;',
+        '  float gone = t + D * 0.6; vec3 thru = exp(-vec3(1.15, 0.20, 0.17) * gone);',
+        '  vec3 body = tile * thru * (uSun * max(uSunDir.y, 0.0) * (0.35 + ca) + uFill * 0.75) + vec3(0.010, 0.055, 0.060) * (uFill + uSun * 0.2) * gone;',
+        '  if (uLit > 0.02) { float l = 0.0; for (int i = 0; i < 6; i++) { vec2 s = vec2(i < 3 ? -1.0 : 1.0, (float(i - (i / 3) * 3) - 1.0) * 0.66) * uP.zw; float dd = length(vec3(h.xz - s, (h.y + 0.35) * 2.0)); l += 1.0 / (0.12 + dd * dd * 0.55); }',
+        '    body += tile * vec3(0.16, 0.95, 1.0) * thru * l * (0.75 + 0.35 * ca) * 0.75 * uLit; }',
+        // the mirror
+        '  vec3 rf = reflect(-V, N); rf.y = abs(rf.y) + 0.004; rf = normalize(rf); vec3 refl = skyAt(rf, 1.0);',
+        '  #ifdef SEA_FINE',
+        '  { float s = 6.0; for (int i = 0; i < 9; i++) { vec3 c = vW + rf * s; float y = land(c.xz), k = smoothstep(-1.5, 2.5, y - c.y); refl = mix(refl, (uSun * 0.22 + uFill * 0.8) * mix(vec3(0.25, 0.235, 0.20), vec3(0.075, 0.09, 0.045), step(y, vW.y + 3.0)), k * 0.8); s *= 1.45; } }',
+        '  #endif',
+        '  for (int i = 0; i < 10; i += 5) { if (uBox[i + 2] <= 0.0) break; vec2 c = vec2(uBox[i], uBox[i + 1]), hs = vec2(uBox[i + 2], uBox[i + 3]), o = p - c; vec2 inv = 1.0 / (abs(rf.xz) + 1e-4) * sign(rf.xz + 1e-6);',
+        '    vec2 t0 = (-hs - o) * inv, t1 = (hs - o) * inv, lo = min(t0, t1), hi = max(t0, t1); float n = max(lo.x, lo.y), f = min(hi.x, hi.y), y = vW.y + rf.y * n;',
+        '    if (n > 0.0 && f > n && y < uBox[i + 4]) { bool fx = lo.x > lo.y; vec2 at = o + rf.xz * n; float u = fx ? at.y : at.x, up = y - vW.y; vec3 nn = fx ? vec3(-sign(rf.x), 0.0, 0.0) : vec3(0.0, 0.0, -sign(rf.z));',
+        '      vec3 w = vec3(0.60, 0.36, 0.23); if (abs(up - 3.5) < 0.14 || up > 6.9) w = vec3(0.62, 0.57, 0.48);',
+        '      vec2 wn = vec2(abs(fract(u / 4.4 + 0.5) - 0.5) * 4.4, up > 3.6 ? up - 5.2 : up - 1.6); vec3 cl = w * (uSun * max(dot(nn, uSunDir), 0.0) + uFill * 0.7);',
+        '      if (abs(wn.y) < 0.8 && wn.x < 0.95) cl = wn.x < 0.46 ? mix(vec3(0.03, 0.04, 0.045) * uFill, vec3(1.5, 0.86, 0.36), uLit * 0.8) : vec3(0.10, 0.23, 0.18) * uFill; refl = cl; } }',
+        '  float fres = 0.02 + 0.98 * pow(1.0 - max(dot(N, V), 0.0), 5.0); vec3 col = mix(body, refl, fres);',
+        '  vec3 H = normalize(uSunDir + V); vec2 hv = -H.xz / max(H.y, 0.05) - sl * 1.6; col += uSun * min(exp(-dot(hv, hv) / 0.0009) * 30.0, 6.0) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0));',
+        '  gl_FragColor = vec4(col, mix(0.86, 1.0, fres));',
+        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '  #include <fog_fragment>',
+        '}'
+      ].join('\n')
+    }));
+    m.position.set(P[0], P[1], P[2]); m.renderOrder = 2; R.scene.add(m);
+  }
   // the time of day changed: the light on the water; street lamps and lit windows glow at dusk, barely by day
   S.atmos = function () {
     if (RP.MapTex) RP.MapTex.glowU.value = R.atmosName === 'dusk' ? 1 : R.atmosName === 'golden' ? 0.3 : 0.015;

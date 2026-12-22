@@ -76,7 +76,10 @@
     var SC = T.ShaderChunk;
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
-    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
+    SC.lights_fragment_maps += [
+      '', '#ifdef USE_FOG', '\tfloat roomK = roomLight( cameraPosition + vFogDir );',
+      '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance *= roomK; iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
       '\tvec3 fCol = hazeAt( normalize( vFogDir ) );',
@@ -87,11 +90,47 @@
       '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fCol, hazeOver( vFogDir ) );',
       '#endif'
     ].join('\n');
-    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) T.ShaderLib[k].uniforms.uHazeRing = S.fogU;
-    T.UniformsLib.fog.uHazeRing = S.fogU;
+    for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { T.ShaderLib[k].uniforms.uHazeRing = S.fogU; T.ShaderLib[k].uniforms.uRooms = S.roomU; }
+    T.UniformsLib.fog.uHazeRing = S.fogU; T.UniformsLib.fog.uRooms = S.roomU;
     // a material lit by the reflection map takes all its shade light from there: the hemisphere light is for the rest
     var lf = SC.lights_fragment_begin, key = '#if ( NUM_HEMI_LIGHTS > 0 )';
     if (lf.indexOf(key) >= 0) SC.lights_fragment_begin = lf.replace(key, '#if ( NUM_HEMI_LIGHTS > 0 ) && ! ( defined( STANDARD ) && defined( USE_ENVMAP ) )');
+  };
+
+  // ------------------------------------------------------------------ rooms
+  // Inside a room or a tunnel little of the sky's light arrives, and only near its doors. RP.map.rooms (K.room) lists
+  // them; S.rooms, every frame, hands the shaders the four nearest and the six nearest doors. S.roomU, fifteen vec4s:
+  // [0..7] four rooms as (x, z, cos, sin), (half width, half depth, bottom, top); [8..13] doors as (x, y, z, how far
+  // their light reaches); [14] (1: any at all, how much light there is away from the doors)
+  S.roomU = { value: new Float32Array(60) }; S.inside = 0;
+  S.ROOM_GLSL = [
+    'uniform vec4 uRooms[15];',
+    'float roomLight(vec3 p){',
+    '  if (uRooms[14].x < 0.5) return 1.0;',
+    '  for (int i = 0; i < 8; i += 2) { vec4 a = uRooms[i], b = uRooms[i + 1]; vec2 d = p.xz - a.xy;',
+    '    if (abs(d.x * a.z - d.y * a.w) < b.x && abs(d.x * a.w + d.y * a.z) < b.y && p.y > b.z && p.y < b.w) {',
+    '      float g = 0.0; for (int j = 8; j < 14; j++) { vec3 e = p - uRooms[j].xyz; float q = max(0.0, 1.0 - dot(e, e) / (uRooms[j].w * uRooms[j].w)); g += q * q; }',
+    '      return mix(uRooms[14].y, 1.0, min(1.0, g)); } }',
+    '  return 1.0;',
+    '}'
+  ].join('\n');
+  function roomLight(p) {   // the same sum, for the eye of the camera
+    var U = S.roomU.value, i, j; if (U[56] < 0.5) return 1;
+    for (i = 0; i < 32; i += 8) { var dx = p.x - U[i], dz = p.z - U[i + 1]; if (Math.abs(dx * U[i + 2] - dz * U[i + 3]) < U[i + 4] && Math.abs(dx * U[i + 3] + dz * U[i + 2]) < U[i + 5] && p.y > U[i + 6] && p.y < U[i + 7]) {
+      var g = 0; for (j = 32; j < 56; j += 4) { var ex = p.x - U[j], ey = p.y - U[j + 1], ez = p.z - U[j + 2], q = Math.max(0, 1 - (ex * ex + ey * ey + ez * ez) / (U[j + 3] * U[j + 3])); g += q * q; } return U[57] + (1 - U[57]) * Math.min(1, g); } }
+    return 1;
+  }
+  S.rooms = function (cam, dt) {
+    var U = S.roomU.value, L = (RP.map && RP.map.rooms) || [], near = [], doors = [], i;
+    for (i = 0; i < L.length; i++) { var r = L[i], d = Math.hypot(r.x - cam.x, r.z - cam.z) - Math.max(r.hx, r.hz); if (d < 70) near.push([d, r]); }
+    U[56] = near.length ? 1 : 0;
+    if (near.length) {
+      near.sort(function (a, b) { return a[0] - b[0]; }); near.length = Math.min(4, near.length); U[57] = near[0][1].dark;
+      for (i = 0; i < 4; i++) { var q = near[i] && near[i][1], o = i * 8; if (!q) { U[o + 4] = U[o + 5] = -1; continue; } U[o] = q.x; U[o + 1] = q.z; U[o + 2] = q.c; U[o + 3] = q.s; U[o + 4] = q.hx; U[o + 5] = q.hz; U[o + 6] = q.y0; U[o + 7] = q.y1; q.doors.forEach(function (D) { if (doors.indexOf(D) < 0) doors.push(D); }); }
+      doors.sort(function (a, b) { return Math.hypot(a[0] - cam.x, a[2] - cam.z) - Math.hypot(b[0] - cam.x, b[2] - cam.z); });
+      for (i = 0; i < 6; i++) { var D = doors[i]; o = 32 + i * 4; if (D) { U[o] = D[0]; U[o + 1] = D[1]; U[o + 2] = D[2]; U[o + 3] = D[3]; } else { U[o + 1] = -1e4; U[o + 3] = 1; } }
+    }
+    var to = 1 - roomLight(cam); S.inside += (to - S.inside) * (dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2));   // the eye takes a moment to get used to it
   };
 
   // ------------------------------------------------------------------ the dome and the reflection map
@@ -118,7 +157,7 @@
     }
     f[30] = a.fogD; f[31] = 1 / a.fogH; f[32] = 0;
     R.fog.color.setRGB(f[0], f[1], f[2]); R.fog.density = a.fogD;
-    R.hemi.color.setRGB(p.up[0] * k, p.up[1] * k, p.up[2] * k); R.hemi.groundColor.copy(u.uGround.value); R.hemi.intensity = a.fill;
+    R.hemi.color.setRGB(p.up[0] * k, p.up[1] * k, p.up[2] * k); R.hemi.groundColor.copy(u.uGround.value); R.hemi.intensity = a.fill * (a.amb || 1);
     R.rimU.value.copy(R.hemi.color).multiplyScalar(0.34);
     // the reflection map: the same dome with the sun's glare held down (its light is R.sun's; twice would be too much)
     // and the ground below
@@ -128,6 +167,6 @@
     if (S.rt) S.rt.dispose();
     S.rt = S.pmrem.fromScene(scene, 0);
     em.dispose();
-    R.scene.environment = S.rt.texture; R.scene.environmentIntensity = 1;
+    R.scene.environment = S.rt.texture; R.scene.environmentIntensity = a.amb || 1;
   };
 })();
