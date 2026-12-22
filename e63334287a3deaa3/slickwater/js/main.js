@@ -32,7 +32,7 @@
        press on a frame that ran no step (never at 60 Hz). Also paused while the "turn your phone" card covers the view. */
     if (SW.state === 'play' && (SW.input.pressed('pause') || (SW.hud && SW.hud.covered && SW.hud.covered()))) { SW.input.endStep(); G.pause(); }
     else if (SW.state === 'pause' && SW.input.pressed('pause')) { SW.input.endStep(); if (performance.now() - letGoAt > 300) G.resume(); }      // not the same Esc that let the mouse go
-    if (SW.state === 'play') {
+    if (SW.state === 'play' && !(SW.hud && SW.hud.mapOpen && SW.hud.mapOpen())) {        // the big map holds the game still: nobody is caught while reading it
       acc += dt; let n = 0;
       while (acc >= STEP && n < 6) { tick(STEP); acc -= STEP; n++; }
       if (n === 6) acc = 0;

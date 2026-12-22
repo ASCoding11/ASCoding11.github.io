@@ -9,11 +9,13 @@
   const rec = d => IW.save.missions[d.id] || {}, allDone = () => IW.missions.list.every(d => rec(d).done);
   const label = d => (d.num ? 'Mission ' + d.num : 'Training') + ' · ' + d.title;
   UI.hideAll = function () { SCREENS.forEach(s => { $(s).hidden = true; }); UI.cur = null; document.body.classList.toggle('playing', IW.playing && IW.playing()); };
+  UI.screens = SCREENS;      // (js/locker.js adds its own)
   UI.show = function (s) {
     if (s === 'settings' || s === 'controls') { if (UI.cur !== 'settings' && UI.cur !== 'controls') UI.back = UI.cur || 'title'; }
     SCREENS.forEach(x => { $(x).hidden = x !== s; }); UI.cur = s;
     document.body.classList.remove('playing');
     if (s === 'title') title(); if (s === 'campaign') campaign(); if (s === 'story') story(); if (s === 'settings') settingsFill();
+    IW.emit('screen', s);
   };
   UI.needsGate = () => { try { return localStorage.getItem('ironwing:terms') !== '1'; } catch (e) { return true; } };
   $('gateOk').onclick = () => { try { localStorage.setItem('ironwing:terms', '1'); } catch (e) {} UI.show('title'); };

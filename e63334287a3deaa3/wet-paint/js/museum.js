@@ -249,7 +249,7 @@
   function showMap(on) {
     var had = held; mapOpen = on; letGo(); WP.sound.pause(on); if (on && held && document.exitPointerLock) { document.exitPointerLock(); wasHeld = had; } else if (!on && wasHeld) { wasHeld = false; hold(); } $('mapview').hidden = !on; document.body.classList.toggle('mapopen', on);
     if (on) { drawMap(); Array.prototype.forEach.call(document.querySelectorAll('#mapview li'), function (li) { li.classList.toggle('here', !!here && li.dataset.room === here.id); }); $('mapClose').focus(); }
-    else { last = performance.now(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+    else { if (job) job.mapShut(); last = performance.now(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
   }
   $('mini').addEventListener('click', function () { showMap(true); });
   $('mapClose').addEventListener('click', function () { showMap(false); });
