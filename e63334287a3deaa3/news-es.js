@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms 1v1–4v4: real hazmat suits, a scarier Entity and a rebuilt Level 0": "Backrooms 1v1–4v4: trajes de protección de verdad, una Entidad más siniestra y un Nivel 0 reconstruido",
+    "Rebuilt suits, guns and rooms": "Trajes, armas y salas nuevos",
+    "No more box people: hazmat suits with a hood, visor, breathing hoses and air tanks, and knees that bend when you run": "Se acabaron los muñecos de cajas: trajes con capucha, visor, tubos de aire y bombonas, y rodillas que se doblan al correr",
+    "The Entity you practice against wears a torn black suit with a glowing slashed visor": "La Entidad con la que practicas lleva un traje negro rasgado y un visor brillante lleno de cortes",
+    "Level 0 is rebuilt: pressed wallpaper, loop carpet, dropped ceilings, door frames, water stains and dark corners": "El Nivel 0 es nuevo: papel pintado en relieve, moqueta, techos de placas, marcos de puerta, manchas de agua y rincones oscuros",
+    "Your builds are real plywood now, with frames, braces and knots, and every window you cut gets its own frame": "Tus construcciones ahora son de contrachapado, con marcos, refuerzos y nudos, y cada ventana que cortas tiene su propio marco",
+    "Hits, builds, maps and ranked ratings work exactly as before": "Los impactos, las construcciones, los mapas y la clasificación funcionan igual que antes",
+    "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
     "Updraft: a new climber and a rebuilt world, all 6,000 m of it": "Updraft: un escalador nuevo y un mundo reconstruido, los 6.000 m",
     "New look, street to star": "Nuevo aspecto de arriba abajo",
     "Your climber has a real build now: face, hands, boots, and a rucksack with straps and a bedroll": "Tu escalador ahora tiene cuerpo de verdad: cara, manos, botas y una mochila con correas y saco enrollado",

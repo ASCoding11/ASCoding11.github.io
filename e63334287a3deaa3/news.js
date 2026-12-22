@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.132', title: 'Backrooms 1v1–4v4: real hazmat suits, a scarier Entity and a rebuilt Level 0', kind: 'feature',
+     cover: 'Rebuilt suits, guns and rooms', tags: ['Backrooms 1v1–4v4'], items: [
+      'No more box people: hazmat suits with a hood, visor, breathing hoses and air tanks, and knees that bend when you run',
+      'The Entity you practice against wears a torn black suit with a glowing slashed visor',
+      'Level 0 is rebuilt: pressed wallpaper, loop carpet, dropped ceilings, door frames, water stains and dark corners',
+      'Your builds are real plywood now, with frames, braces and knots, and every window you cut gets its own frame',
+      'Hits, builds, maps and ranked ratings work exactly as before']},
     {date: '2026-12-21', version: '2.131', title: 'Updraft: a new climber and a rebuilt world, all 6,000 m of it', kind: 'feature',
      cover: 'New look, street to star', tags: ['Updraft'], items: [
       'Your climber has a real build now: face, hands, boots, and a rucksack with straps and a bedroll',
