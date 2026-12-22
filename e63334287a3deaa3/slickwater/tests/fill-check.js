@@ -37,5 +37,12 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); 
   ok(r.shares.every((x) => x >= 25), 'each is at least a quarter built: ' + r.shares.join(' ') + ' %'); console.log('     lots still under 15 % built: ' + r.bare.join(', '));
   ok(!r.bad.length, 'houses and shops inside their plots, alleys a car wide, no bay, tree or bench built over, all of it on foot and a way through by car ' + r.bad.slice(0, 12).join('; '));
   ok(r.road === 0 && r.walk === 0, 'every lane and pavement in the city is clear of buildings ' + r.road + ' ' + r.walk); ok(r.pts > 20 && !r.stuck.length && r.bays === 0, r.pts + ' places jobs use: none on these lots; every parking bay is free ' + r.stuck + (r.bays || ''));
+  const g = await o.p.evaluate(() => {      // from the gap between a gable wall and the boards of its roof, straight up: the underside of the roof, not the sky
+    let n = 0, sky = 0; const ray = new THREE.Raycaster(); SW.R.scene.updateMatrixWorld(true);
+    SW.city.FILL.forEach((k) => { const a = k.split(','), c = SW.city.chunk(+a[0], +a[1]); SW.stream.prime(c.x + 48, c.z + 48); SW.R.scene.updateMatrixWorld(true);
+      c.buildings.filter((b) => b.kind === 'house' && b.seed % 3).forEach((b) => { const w = b.x1 - b.x0, d = b.z1 - b.z0, X = w >= d, y = b.h - Math.min(3.6, b.h * 0.36, Math.min(w, d) * 0.35) + 0.15;
+        for (const e of [-1, 1]) for (const v of [0.25, 0.75]) { const along = e < 0 ? (X ? b.x0 : b.z0) - 0.2 : (X ? b.x1 : b.z1) + 0.2, over = (X ? b.z0 : b.x0) + (X ? d : w) * v; ray.set(new THREE.Vector3(X ? along : over, y, X ? over : along), new THREE.Vector3(0, 1, 0)); ray.far = 4; n++; if (!ray.intersectObjects(SW.R.scene.children, true).length) sky++; } }); });
+    return { n, sky }; });
+  ok(g.n >= 8 && g.sky === 0, 'no sky between a gable and its roof: ' + g.sky + ' of ' + g.n + ' places');
   ok(!r.errors.length && !o.p.errs.length, 'no errors ' + r.errors.concat(o.p.errs)); await o.b.close(); console.log(fails ? 'FAILED: ' + fails : 'all filled lot checks passed'); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
