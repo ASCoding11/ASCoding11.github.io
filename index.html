@@ -2,12 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-// On ascoding11.com (not ascoding11.github.io) the landing page is the showcase (showcase/). Only a bare visit goes there:
-// anything after the address (#new, invite links like #br-1234, #pt- parties, ?game=) still opens this page.
-// It comes before every other script, so a bare visit doesn't wait for any of them before it moves on.
-if(/^(www\.)?ascoding11\.com$/.test(location.hostname)&&!location.hash&&!location.search)location.replace('/showcase/');
-</script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script>/* A game card's picture comes as a WebP copy of its preview.jpg (srcset: preview-640.webp, preview-1280.webp); if a copy is missing, the preview.jpg itself (src) shows instead */document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')&&i.closest('.br-games')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -357,7 +351,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .br-door h2{font:700 clamp(54px,9vw,112px)/.86 var(--head);letter-spacing:-.055em;text-transform:none;margin:0 0 0 -.04em}
 .br-door p{margin:14px 0 0;max-width:52ch;color:var(--ink-2);font-size:17px}
 .br-door .hm-btn{min-height:54px;padding:14px 24px;font-size:16px;border-radius:14px}
-/* #new (the showcase's link) adds three game pictures to the band (script at the bottom) */
+/* #new (the old showcase page's link) adds three game pictures to the band (script at the bottom) */
 .br-door .br-art{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
 .br-door .br-art img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 @media (max-width:560px){.br-door .hm-btn{width:100%;justify-content:center}}
@@ -1390,8 +1384,8 @@ section#work{padding-top:clamp(36px,6vh,72px)}
       if(html&&!shown)reveal(html,'/'+key+'/');else if(!html)room=key;
     }).catch(function(){room=key});
   }
-  // The showcase link, home page + #new, keeps the main site as it is and fills out the Games band at the bottom:
-  // three game pictures and a line about what is inside. The band's button (and the pictures) then open the whole
+  // The old showcase page's link, home page + #new (still works for anyone who has it), keeps the main site as it is
+  // and fills out the Games band at the bottom: three game pictures and a line about what is inside. The band's button (and the pictures) then open the whole
   // Back Room here without the code, with its Party, Online (chat) and Leaderboard panels; on a phone too, since the
   // phone version has no Online panel. This does put the Back Room's folder name in this page.
   var full=false;
@@ -1406,7 +1400,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
       art.addEventListener('click',function(){var b=document.getElementById('brOpen');if(b)b.click()});
       door.appendChild(art);
     }
-    // The "Tell Arjun" feedback bar (feedback.js, in the Back Room folder) goes at the top of the page, so showcase
+    // The "Tell Arjun" feedback bar (feedback.js, in the Back Room folder) goes at the top of the page, so those
     // visitors can send a note before opening the games. reveal() loads it again later; it only draws the bar once.
     var fbs=document.createElement('script');fbs.src='/e63334287a3deaa3/feedback.js';document.body.appendChild(fbs);
   }
