@@ -10,8 +10,8 @@
  * `frame(room, side)` turns that into museum metres. Ceilings only have an underside, so a camera above the building
  * looks straight in (tests and maps use that).
  *
- * WHAT IS DRAWN. Each room is a group of about six meshes: its walls, ceiling and pictures (one unlit mesh, one sheet
- * of art), its floor, its furniture (WP.kit: a toon mesh and an ink line), its glass and its light. see(camera) shows
+ * WHAT IS DRAWN. Each room is a group of about five meshes: its walls, ceiling and pictures (one unlit mesh, one sheet
+ * of art), its floor, its furniture (WP.kit), its glass and its light. see(camera) shows
  * only the rooms that can be seen from where the camera is: it starts in the camera's room and looks through each
  * doorway in turn, narrowing the view to the opening (a "portal" walk), so a full museum costs a few rooms.
  *
@@ -260,7 +260,7 @@
     }
     // the woodwork (or plaster) along a wall: skirting, dado cap, picture rail, cornice, and the casing of each doorway
     function trims(o, F, H, st, ops) {
-      var K = o.kit, L = F.L, edge = 0.13, runs = [], x = 0; K.push(F.ox, 0, F.oz, F.ry); K.line = 0.7;
+      var K = o.kit, L = F.L, edge = 0.13, runs = [], x = 0; K.push(F.ox, 0, F.oz, F.ry); 
       ops.slice().sort(function (p, q) { return p.a0 - q.a0; }).forEach(function (op) { runs.push([x, op.a0 - (st.door ? edge : 0)]); x = op.a1 + (st.door ? edge : 0); }); runs.push([x, L]);
       runs.forEach(function (r) {
         var w = r[1] - r[0], c = (r[0] + r[1]) / 2, h = st.skirtH || 0.18; if (w < 0.02) return;
@@ -281,7 +281,7 @@
         }
         K.box(c, d.top + d.rise - 0.04, 0.05, 0.2, 0.26, 0.1, col, { skip: 'n' });                       // the keystone
       });
-      K.line = 1; K.pop();
+      K.pop();
     }
     function opsOn(R, F) {                     // the doorways in one wall of a room, as distances along it
       var out = [];
@@ -309,14 +309,14 @@
       function N(n) { return ew ? [n, 0, 0] : [0, 0, n]; }
       S.to(N(1), [P(a0, 0, b0), P(a0, 0, b1), P(a0, d.top, b1), P(a0, d.top, b0)], tone(hex, 0.84)); S.to(N(-1), [P(a1, 0, b0), P(a1, 0, b1), P(a1, d.top, b1), P(a1, d.top, b0)], tone(hex, 0.78));
       var n = d.rise ? ARC : 1; for (k = 0; k < n; k++) { var t0 = k / n, t1 = (k + 1) / n, pa = a0 + d.w * t0, pb = a0 + d.w * t1; S.to([0, -1, 0], [P(pa, archY(d, t0), b0), P(pb, archY(d, t1), b0), P(pb, archY(d, t1), b1), P(pa, archY(d, t0), b1)], tone(hex, 0.7)); }
-      o.kit.line = 0; o.kit.box((r[0] + r[2]) / 2, 0.001, (r[1] + r[3]) / 2, ew ? d.w : 0.25, 0.008, ew ? 0.25 : d.w, d.staff ? '#8e9499' : '#c3b79f', { skip: 'b' }); o.kit.line = 1;
+      o.kit.box((r[0] + r[2]) / 2, 0.001, (r[1] + r[3]) / 2, ew ? d.w : 0.25, 0.008, ew ? 0.25 : d.w, d.staff ? '#8e9499' : '#c3b79f', { skip: 'b' }); 
     });
     // the free-standing screens: both faces, both ends, and a cap
     MAP.SCREENS.forEach(function (sc, n) {
       var o = roomFor(sc.room), r = sc.r, h = sc.h, hex = PAL[sc.wall]; sc.n = n;
       sc.faces = { s: { ox: r[0], oz: r[3], dx: 1, dz: 0, nx: 0, nz: 1, L: r[2] - r[0], ry: 0, side: 'n', room: sc.room, screen: sc }, n: { ox: r[2], oz: r[1], dx: -1, dz: 0, nx: 0, nz: -1, L: r[2] - r[0], ry: PI, side: 's', room: sc.room, screen: sc } };
       [sc.faces.s, sc.faces.n, { ox: r[0], oz: r[1], dx: 0, dz: 1, nx: -1, nz: 0, L: r[3] - r[1], ry: -PI / 2, side: 'e' }, { ox: r[2], oz: r[3], dx: 0, dz: -1, nx: 1, nz: 0, L: r[3] - r[1], ry: PI / 2, side: 'w' }].forEach(function (F) { wall(o, F, h, hex, {}, [], true); });
-      var K = o.kit; K.line = 0.8; K.box((r[0] + r[2]) / 2, h, (r[1] + r[3]) / 2, r[2] - r[0] + 0.08, 0.06, 0.33, '#e6dcc6'); K.box((r[0] + r[2]) / 2, 0, (r[1] + r[3]) / 2, r[2] - r[0] + 0.06, 0.14, 0.31, '#cfc4ad', { skip: 'b' }); K.line = 1;
+      var K = o.kit; K.box((r[0] + r[2]) / 2, h, (r[1] + r[3]) / 2, r[2] - r[0] + 0.08, 0.06, 0.33, '#e6dcc6'); K.box((r[0] + r[2]) / 2, 0, (r[1] + r[3]) / 2, r[2] - r[0] + 0.06, 0.14, 0.31, '#cfc4ad', { skip: 'b' }); 
     });
 
     // ---- things on walls
@@ -330,7 +330,6 @@
       var X0 = a - w - fw, X1 = a + w + fw, Y0 = y - h - fw, Y1 = y + h + fw, x0 = a - w, x1 = a + w, y0 = y - h, y1 = y + h, hex = PAL[MAP.room[roomId].wall], k = opt.dim ? 0.85 : 1;
       function flat(p0, q0, p1, q1, z, c, pic) { S.quad(on(F, p0, q0, z), on(F, p1, q0, z), on(F, p1, q1, z), on(F, p0, q1, z), c, pic); }
       flat(X0 + 0.05, Y0 - 0.09, X1 + 0.05, Y1 - 0.06, 0.003, tone(F.screen ? PAL[F.screen.wall] : hex, 0.76));                        // its shadow
-      flat(X0 - 0.012, Y0 - 0.012, X1 + 0.012, Y1 + 0.012, 0.006, tone(PAL.ink, 1));                                            // a thin line round it, like everything else has
       S.quad(on(F, X0, Y1, dep), on(F, X1, Y1, dep), on(F, X1, Y1, 0), on(F, X0, Y1, 0), tone(col, 1.12)); S.quad(on(F, X0, Y0, 0), on(F, X1, Y0, 0), on(F, X1, Y0, dep), on(F, X0, Y0, dep), tone(col, 0.55));
       S.quad(on(F, X0, Y0, 0), on(F, X0, Y0, dep), on(F, X0, Y1, dep), on(F, X0, Y1, 0), tone(col, 0.82)); S.quad(on(F, X1, Y0, dep), on(F, X1, Y0, 0), on(F, X1, Y1, 0), on(F, X1, Y1, dep), tone(col, 0.72));
       if (fw) {                                                       // a moulded frame: a flat outer band, then a slope down to the picture
@@ -340,18 +339,18 @@
         S.quad(on(F, a0, b0, dep), on(F, x0, y0, zi), on(F, x0, y1, zi), on(F, a0, b1, dep), tone(col, 0.78)); S.quad(on(F, a1, b1, dep), on(F, x1, y1, zi), on(F, x1, y0, zi), on(F, a1, b0, dep), tone(col, 1.1));
         flat(x0, y0, x1, y1, zi, [k, k, k], pl);
       } else flat(x0, y0, x1, y1, dep, [k, k, k], pl);
-      if (d.title) {                                                  // the label beside it, and the light on it
-        var lx = X1 + 0.16, ly = Math.max(1.0, y0 + 0.08); if (opt.label === 'l') lx = X0 - 0.16;
-        flat(lx - 0.1, ly - 0.065, lx + 0.1, ly + 0.065, 0.014, tone(PAL.paper, 1)); flat(lx - 0.08, ly + 0.02, lx + 0.05, ly + 0.034, 0.016, tone(PAL.inkSoft, 1)); flat(lx - 0.08, ly - 0.012, lx + 0.07, ly - 0.004, 0.016, tone(PAL.inkSoft, 1.7)); flat(lx - 0.08, ly - 0.034, lx + 0.02, ly - 0.026, 0.016, tone(PAL.inkSoft, 1.7));
+      if (d.title) {                                                  // the label under it, and the light on it
+        var tl = o.sheet.use('tag-' + id), tw = tl.def.w / 2, th = tl.def.h / 2, ty = Y0 - 0.1 - th;
+        flat(a - tw + 0.012, ty - th - 0.018, a + tw + 0.012, ty + th - 0.008, 0.01, tone(F.screen ? PAL[F.screen.wall] : hex, 0.8)); flat(a - tw, ty - th, a + tw, ty + th, 0.018, [1, 1, 1], tl);
         if (!opt.unlit) {
           var gw = w + fw + 0.55, gt = Y1 + (F.screen ? 0.12 : 0.55), gb = Math.max(0.05, Y0 - 0.55); if (F.screen) gt = Math.min(gt, F.screen.h);
           o.glow.quad('wash', [on(F, a - gw, gb, 0.009), on(F, a + gw, gb, 0.009), on(F, a + gw, gt, 0.009), on(F, a - gw, gt, 0.009)], '#ffe3b0', 0.3);
           o.glow.quad('pool', [on(F, a - gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 1.9), on(F, a + gw * 0.9, 0.034, 0.1), on(F, a - gw * 0.9, 0.034, 0.1)], '#ffe3b0', 0.14);
           var K = o.kit, lamp = F.screen ? 'arm' : o.style.lamp, lw = Math.min(0.9, d.w * 0.42), H = MAP.room[roomId].h, xi;
-          K.push(F.ox, 0, F.oz, F.ry); K.line = 0.6;
+          K.push(F.ox, 0, F.oz, F.ry); 
           if (lamp === 'arm') { K.bar(a, Y1 + 0.02, 0.02, a, Y1 + 0.12, 0.17, 0.012, brass, 5); K.bar(a - lw / 2, Y1 + 0.13, 0.18, a + lw / 2, Y1 + 0.13, 0.18, 0.026, brass, 8); }
           else if (lamp === 'track') for (xi = 0; xi < (d.w > 1.7 ? 2 : 1); xi++) { var tx = a + (d.w > 1.7 ? (xi - 0.5) * d.w * 0.5 : 0); K.bar(tx, H - 0.1, 1.05, tx, H - 0.16, 1.0, 0.014, '#2c2730', 5); K.bar(tx, H - 0.14, 1.04, tx, H - 0.31, 0.86, 0.045, '#2c2730', 9, { r1: 0.055 }); }
-          K.line = 1; K.pop();
+          K.pop();
         }
       }
       pictures.push({ id: id, x: F.ox + F.dx * a, z: F.oz + F.dz * a, nx: F.nx, nz: F.nz, y: y, w: d.w + 2 * fw, room: roomId, face: zi === undefined ? dep : zi, dep: dep, pl: pl, sheet: o.sheet });
@@ -359,7 +358,6 @@
     // sticker(room, id, u, y, side, out): a sign or notice lying flat on a wall: no frame, no light, no label
     function sticker(roomId, id, u, y, side, out) {
       var o = roomFor(roomId), F = wallOf(roomId, side), a = along(F, u), pl = o.sheet.use(id), w = pl.def.w / 2, h = pl.def.h / 2, z = out || 0.02;
-      o.S.quad(on(F, a - w - 0.012, y - h - 0.012, z * 0.6), on(F, a + w + 0.012, y - h - 0.012, z * 0.6), on(F, a + w + 0.012, y + h + 0.012, z * 0.6), on(F, a - w - 0.012, y + h + 0.012, z * 0.6), tone(PAL.ink, 1));
       o.S.quad(on(F, a - w, y - h, z), on(F, a + w, y - h, z), on(F, a + w, y + h, z), on(F, a - w, y + h, z), [1, 1, 1], pl);
     }
     // pic(room, id, four corners): a work on anything else (an easel, a table, a floor sign)
@@ -371,14 +369,14 @@
     function win(roomId, side, u, q) {
       q = q || {}; var o = roomFor(roomId), F = wallOf(roomId, side), a = along(F, u), w = q.w || 1.4, h = q.h || 1.8, y0 = q.y === undefined ? 0.95 : q.y, hw = w / 2, pl = o.sheet.use(q.view || 'view'), col = q.col || o.style.door || '#efe6d4', K = o.kit, i;
       o.S.quad(on(F, a - hw, y0, 0.012), on(F, a + hw, y0, 0.012), on(F, a + hw, y0 + h, 0.012), on(F, a - hw, y0 + h, 0.012), [1, 1, 1], pl);
-      K.push(F.ox, 0, F.oz, F.ry); K.line = 0.7;
+      K.push(F.ox, 0, F.oz, F.ry); 
       K.box(a - hw - 0.05, y0 - 0.05, 0.04, 0.1, h + 0.1, 0.08, col, { skip: 'n' }); K.box(a + hw + 0.05, y0 - 0.05, 0.04, 0.1, h + 0.1, 0.08, col, { skip: 'n' }); K.box(a, y0 + h, 0.05, w + 0.28, 0.12, 0.1, col, { skip: 'n' }); K.box(a, y0 - 0.09, 0.09, w + 0.3, 0.09, 0.18, col, { skip: 'n' });
-      K.line = 0.45; K.box(a, y0, 0.026, 0.04, h, 0.028, col, { skip: 'n' }); for (i = 1; i < 3; i++) K.box(a, y0 + h * i / 3 - 0.02, 0.026, w, 0.036, 0.026, col, { skip: 'n' });
+      K.box(a, y0, 0.026, 0.04, h, 0.028, col, { skip: 'n' }); for (i = 1; i < 3; i++) K.box(a, y0 + h * i / 3 - 0.02, 0.026, w, 0.036, 0.026, col, { skip: 'n' });
       if (q.curtain) {
-        K.line = 0.7; K.bar(a - hw - 0.34, y0 + h + 0.26, 0.14, a + hw + 0.34, y0 + h + 0.26, 0.14, 0.02, brass, 7); K.ball(a - hw - 0.36, y0 + h + 0.26, 0.14, 0.04, 0.04, 0.04, brass, 7); K.ball(a + hw + 0.36, y0 + h + 0.26, 0.14, 0.04, 0.04, 0.04, brass, 7);
+        K.bar(a - hw - 0.34, y0 + h + 0.26, 0.14, a + hw + 0.34, y0 + h + 0.26, 0.14, 0.02, brass, 7); K.ball(a - hw - 0.36, y0 + h + 0.26, 0.14, 0.04, 0.04, 0.04, brass, 7); K.ball(a + hw + 0.36, y0 + h + 0.26, 0.14, 0.04, 0.04, 0.04, brass, 7);
         [-1, 1].forEach(function (s) { for (i = 0; i < 3; i++) K.cyl(a + s * (hw + 0.06 + i * 0.11), 0.06, 0.13, 0.075, 0.055, y0 + h + 0.18, q.curtain, 8, { sz: 0.8, bottom: true }); });
       }
-      K.line = 1; K.pop();
+      K.pop();
       if (!q.dark) o.glow.quad('sun', [on(F, a - hw - 0.5, 0.036, 2.9), on(F, a + hw - 0.3, 0.036, 2.9), on(F, a + hw + 0.05, 0.036, 0.5), on(F, a - hw - 0.05, 0.036, 0.5)], '#fff1cf', side === 's' ? 0.34 : 0.2);
       if (side === 's') facade.push({ x: u, w: w, h: h, y: y0 });
     }
@@ -410,7 +408,7 @@
         g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.floor.p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.floor.uv, 2)); g.setAttribute('color', new T.Float32BufferAttribute(o.floor.c, 3)); g.setIndex(o.floor.i);
         m = floorMats[o.R.floor] || (floorMats[o.R.floor] = new T.MeshBasicMaterial({ map: floorTexture(o.R.floor), vertexColors: true })); add(o, new T.Mesh(g, m), 'floor', o.floor.i.length / 3);
       }
-      if (o.kit.tris()) { m = o.kit.mesh(null, o.style.tint); add(o, m, 'things', o.kit.tris() * 2); stats.propTris += o.kit.tris() * 2; stats.meshes++; }
+      if (o.kit.tris()) { m = o.kit.mesh(null, o.style.tint); add(o, m, 'things', o.kit.tris()); stats.propTris += o.kit.tris(); stats.meshes++; }
       if (o.glass.tris()) add(o, o.glass.mesh('glass'), 'glass', o.glass.tris());
       if (o.glow.i.length) { g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.glow.p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(o.glow.c, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.glow.uv, 2)); g.setIndex(o.glow.i); m = new T.Mesh(g, glowMat); m.renderOrder = 2; add(o, m, 'glow', o.glow.i.length / 3); }
       scene.add(o.group);

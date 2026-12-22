@@ -9,7 +9,7 @@
  * so one hand is enough. It never leaves the building: it comes closer when a wall, a ceiling or tall furniture is in
  * the way (boom() below), and the player fades out when it is right behind them.
  * WALKING is relative to the camera: up is away from it. THE PLAYER is a circle on the plan's grid (WP.MAP.move),
- * drawn as whoever was picked on cast.html ('wetpaint:who', read here, never written; Juniper until someone is), or, on the
+ * drawn as whoever was picked on cast.html ('wetpaint:who', read here, never written; Milo until someone is), or, on the
  * guards' side, as Officer Vale in the outfit picked there: become() changes one for the other.
  * Where furniture hides them, their outline shows through it. This file stores nothing (js/heist.js keeps the best time, js/sound.js the mute button).
  *
@@ -56,16 +56,15 @@
   // ------------------------------------------------------------------ the player: whoever was chosen on cast.html
   var who = null, shape, me, ghost, wears = null;
   try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
-  if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'juniper';
+  if (!WP.CAST.some(function (c) { return c.id === who && c.role === 'visitor'; })) who = 'milo';
   var RADIUS, HEAD, side = 'thief', WALK = WP.PACE, RUN = 3.3;      // walking, the player moves exactly like the crowd
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   var blobM = new T.MeshBasicMaterial({ transparent: true, depthWrite: false }), blob = new T.Mesh(new T.PlaneGeometry(1, 1), blobM);
   function become(as) {
-    var w = as === 'guard' ? WP.guardWear() : null; if (me && as === side && w === wears) return; side = as; wears = w; var def = w ? WP.castMember('vale', w) : WP.castMember(who); if (me) { scene.remove(me.root); me.mesh.material.dispose(); if (me.ink) me.ink.material.dispose(); ghost.material.dispose(); }
+    var w = as === 'guard' ? WP.guardWear() : null; if (me && as === side && w === wears) return; side = as; wears = w; var def = w ? WP.castMember('vale', w) : WP.castMember(who); if (me) { scene.remove(me.root); me.mesh.material.dispose(); ghost.material.dispose(); }
     shape = { belly: def.build.round.belly }; RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42); me = Fig.create(def, { seed: 0.31, anim: 'idle' }).own(); HEAD = me.height + 0.14;
     // drawn after the building, so that the outline pass below can tell what the building hides
     me.mesh.material.transparent = true; me.mesh.renderOrder = 3;
-    if (me.ink) { me.ink.material.transparent = true; me.ink.renderOrder = 3; }
     ghost = new T.SkinnedMesh(me.mesh.geometry, new T.MeshBasicMaterial({ color: lin(PAL.ink), transparent: true, opacity: 0.3, depthFunc: T.GreaterDepth, depthWrite: false,
       stencilWrite: true, stencilRef: 1, stencilFunc: T.NotEqualStencilFunc, stencilZPass: T.ReplaceStencilOp }));
     ghost.bindMode = T.DetachedBindMode; ghost.bind(me.skeleton, me.mesh.bindMatrix); ghost.renderOrder = 2; ghost.frustumCulled = false; me.root.add(ghost);
@@ -168,7 +167,7 @@
 
   // ------------------------------------------------------------------ what the screen says
   var here = null, shownWork = null, shownOurs = false, hinted = false;
-  function roomTag(R) { return !R ? '' : R.no ? L.t('Room {n}', { n: R.no }) : R.out ? L.t('Outside') : L.t('Staff only'); }
+  function roomTag(R) { return !R ? '' : R.no ? String(R.no) : R.out ? L.t('Outside') : L.t('Staff only'); }
   function setRoom(R, force) {
     if (R === here && !force) return; here = R;
     $('plateNo').textContent = roomTag(R); $('roomName').textContent = R ? L.t(R.name) : '';
@@ -178,7 +177,7 @@
   function setWork(p, force) {
     var ours = !!(p && job && job.faked(p)); if (p === shownWork && ours === shownOurs && !force) return; shownWork = p; shownOurs = ours;
     var box = $('label'); if (!p) { box.classList.remove('on'); return; }
-    var d = ART.WORKS[p.id]; $('lblTitle').textContent = L.get() === 'es' && d.es ? d.es : d.title; $('lblBy').textContent = ours ? L.t('Yours. Still wet.') : d.by + ', ' + (d.yr ? d.yr : L.t('date unknown')); box.classList.add('on');
+    $('lblTitle').textContent = ART.title(p.id); $('lblBy').textContent = ours ? L.t('Yours. Still wet.') : ART.by(p.id); box.classList.add('on');
   }
   // the work the player is standing at: in front of it, close enough to read its label, and looking roughly its way
   function nearWork() {
@@ -234,7 +233,7 @@
       var tag = R.no ? String(R.no) : R.staff ? String.fromCharCode(64 + staffLetter(R)) : '', on = R === here; if (!tag) return;
       g.fillStyle = on ? PAL.brass : R.staff ? PAL.paper : PAL.ink; g.beginPath(); g.arc(m(R.cx), mz(R.cz), rad, 0, 7); g.fill();
       if (R.staff || on) { g.strokeStyle = PAL.ink; g.lineWidth = 1.5 * dpr; g.stroke(); }
-      g.fillStyle = R.staff && !on ? PAL.ink : PAL.paper; g.font = '700 ' + Math.round(rad * 1.05) + 'px "DM Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tag, m(R.cx), mz(R.cz) + rad * 0.06);
+      g.fillStyle = R.staff && !on ? PAL.ink : PAL.paper; g.font = '700 ' + Math.round(rad * 1.05) + 'px Nunito, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tag, m(R.cx), mz(R.cz) + rad * 0.06);
     });
     if (job) job.marks(g, m, mz, 6 * dpr);
     marker(g, m(pos.x), mz(pos.z), 6 * dpr);                          // you are here
@@ -255,7 +254,7 @@
   $('mapClose').addEventListener('click', function () { showMap(false); });
   document.addEventListener('backroom:lang', function () { setRoom(here, true); setWork(shownWork, true); ART.repaint(); if (mapOpen) drawMap(); });
   // signs are lettered on canvases, which do not wait for the web fonts: letter them again once both have arrived
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('20px "DM Serif Display"'), document.fonts.load('700 20px "DM Sans"'), document.fonts.load('20px "DM Sans"')]).then(function () { ART.repaint(); }, function () {});
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px "Baloo 2"'), document.fonts.load('600 20px Nunito'), document.fonts.load('800 20px Nunito')]).then(function () { ART.repaint(); }, function () {});
 
   // ------------------------------------------------------------------ one step of the world
   function step(dt) {

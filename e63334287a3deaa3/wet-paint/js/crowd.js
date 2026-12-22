@@ -358,10 +358,10 @@
     }
     function carry(p, f, n) { var on = p[n]; if (on ? !(f.gear && f.gear[n] && f.gear[n].g.visible) : f.gear && f.gear[n] && f.gear[n].g.visible) WP.gear.put(f, n, on); }
     function fade(p, f, a) {
-      if (a >= 1) { if (p.faded) { f.mesh.material = p.solid[0]; f.ink.material = p.solid[1]; p.faded = false; f.root.visible = true; } return; }
-      if (!p.solid) { p.solid = [f.mesh.material, f.ink.material]; f.own(); p.soft = [f.mesh.material, f.ink.material]; p.soft.forEach(function (m) { m.transparent = true; }); }
-      if (!p.faded) { f.mesh.material = p.soft[0]; f.ink.material = p.soft[1]; p.faded = true; }
-      p.soft[0].opacity = p.soft[1].opacity = a; f.root.visible = a > 0.03;
+      if (a >= 1) { if (p.faded) { f.mesh.material = p.solid; p.faded = false; f.root.visible = true; } return; }
+      if (!p.solid) { p.solid = f.mesh.material; f.own(); p.soft = f.mesh.material; p.soft.transparent = true; }
+      if (!p.faded) { f.mesh.material = p.soft; p.faded = true; }
+      p.soft.opacity = a; f.root.visible = a > 0.03;
     }
     var c = { wild: 0 }; plan(time); people.forEach(function (p) { where(p, time); }); step(0, { x: -99, z: -99 }, 0);
     var all = { people: people, looks: types, step: step, draw: draw, ready: ready, dress: dress, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone }; for (var k in all) c[k] = all[k]; return c;

@@ -3,7 +3,8 @@
  * nothing else: the wearer's body, size, face, walk, speed and eyesight come from cast.js and heist.js and never look at it.
  *
  * Whatever they wear, both sides of a chase have to know a guard on sight, so dressGuard() puts the same three things on
- * every outfit: the oxblood armband, the brass badge on the chest and the torch on the hip. No visitor has any of them.
+ * every outfit: the oxblood armband, the brass badge on the chest (the hero wears his emblem there) and the torch on the hip.
+ * No visitor has any of them.
  *
  *   WP.GUARDWEAR               the list: { id, name, line, es: { name, line }, later }. `later` marks the ones meant to be
  *                              unlocked or bought one day. There is no shop yet: here everything can be worn
@@ -21,16 +22,16 @@
 
   // ------------------------------------------------------------------ on every outfit
   function armband(P) { P.band(P.s(0.44), P.s(0.27), C.ox); P.band(P.s(0.29), P.s(0.265), C.brass); P.band(P.s(0.445), P.s(0.42), C.brass); }
-  function badge(X, pad) { var b = X.on(0.76, 0.42, pad || 0.034); X.add(X.cling(X.xf(X.ball({ rx: 0.026, ry: 0.032, rz: 0.009, rings: 6, segs: 10 }), { p: b, r: [-0.5, 0.42, 0] })), C.brass, null, 0.6); }
+  function badge(X, pad) { var b = X.on(0.74, 0.46, pad || 0.03); X.add(X.cling(X.xf(X.ball({ rx: 0.026, ry: 0.031, rz: 0.009, rings: 8, segs: 14 }), { p: b, r: [-0.24, 0.42, 0] })), C.brass, null, 0.6).gloss = 0.8; }
   function torch(X, a) {                             // on the belt
-    var q = X.on(0.545, a, 0.055); X.add(X.cling(X.xf(X.lathe([[0.001, -0.075], [0.019, -0.074], [0.019, 0.025], [0.03, 0.045], [0.031, 0.068], [0.001, 0.07]], { segs: 12 }), { p: q })), C.rubber, null, 0.7);
+    var q = X.on(0.53, a, 0.036); X.add(X.cling(X.xf(X.lathe([[0.001, -0.075], [0.019, -0.074], [0.019, 0.025], [0.03, 0.045], [0.031, 0.068], [0.001, 0.07]], { segs: 12 }), { p: q })), C.rubber, null, 0.7);
     X.add(X.cling(X.xf(X.lathe([[0.026, 0], [0.027, 0.003], [0.001, 0.004]], { segs: 12 }), { p: [q[0], q[1] + 0.07, q[2]] })), C.yellow, null, 0);
   }
 
   // ------------------------------------------------------------------ shared pieces
   function belt(X, y, w, color, buckle, pad) {
-    strap(X, [[y, -PI], [y, -PI / 2], [y, 0], [y, PI / 2], [y, PI]], w, color, pad || 0.03);
-    X.add(X.cling(X.xf(X.ball({ rx: 0.036, ry: 0.028, rz: 0.012, sq: 4, rings: 6, segs: 10 }), { p: [0, y, X.torsoPt(0, y, (pad || 0.03) + 0.02)] })), buckle, null, 0.6);
+    pad = pad || 0.028; X.add(X.layer({ y0: y - w, y1: y + w, rings: 6, segs: 36, pad: function (k) { return pad - 0.004 + 0.009 * Math.sqrt(Math.max(0, 1 - Math.pow(2 * k - 1, 2))); } }), color).gloss = 0.35;
+    X.add(X.cling(X.xf(X.ball({ rx: 0.034, ry: w * 1.25, rz: 0.01, sq: 3.4, rings: 8, segs: 16 }), { p: [0, y, X.torsoPt(0, y, pad + 0.005)] })), buckle).gloss = 0.7;
   }
   // a box on the body: pouches, packs, cards. a = angle round, s = half sizes [across, up, out]
   function box(X, y, a, pad, s, color, sq) { return X.add(X.cling(X.xf(X.ball({ rx: s[0], ry: s[1], rz: s[2], sq: sq || 4, rings: 7, segs: 12 }), { p: X.on(y, a, pad), r: [0, a, 0] })), color, null, 0.7); }
@@ -64,7 +65,7 @@
         ring(X, -0.035, 0.026, C.ox, { a0: 0.16, a1: TAU - 0.16, n: 24, rs: 7 });
         belt(X, 0.545, 0.021, C.rubber, C.brass);
         X.sym(X.cling(X.xf(X.ball({ rx: 0.05, ry: 0.014, rz: 0.036, rings: 6, segs: 10 }), { p: X.on(0.845, PI / 2, -0.012), r: [0, 0, -0.75] })), C.ox, null, 0.7);                     // epaulettes
-        me.buttons[1].forEach(function (x) { buttons(X, me.buttons[0], x, C.brass, me.buttons[2]); });
+        buttons(X, [0.78, 0.69, 0.6, 0.46], 0.035, C.brass, 0.012);
         // a peaked cap: band, crown, peak, badge
         var y = me.cap.y, r = me.cap.r || [-0.07, 0, 0], h = X.m.head, yy = h.cy + y, rr = X.headRx(yy);
         hat(X, y, [[1.0, -0.012], [1.035, 0], [1.035, 0.044], [1.0, 0.05]], C.oxDark, { r: r });
@@ -84,18 +85,13 @@
         arm: function (P) { P.band(P.s(0.54), P.s(0.5), mix(C.shirt, '#3b4050', 0.18)); }, leg: function (P) { P.line([[0.5, 0], [0.5, 1]], 1.4, mix(C.greyDark, '#000000', 0.25)); }
       },
       wear: function (X) {
-        // the vest: ribbed hem, a deep V and a cable down each side
-        var v = X.region(300, 120, C.wine), P = v.P, i, k; P.band(0, 0.09, mix(C.wine, '#000000', 0.2)); for (i = 0; i < 44; i++) P.rect(i / 44, 0, i / 44 + 0.007, 0.09, mix(C.wine, '#ffffff', 0.12));
-        [0.13, 0.3, 0.5, 0.7, 0.87].forEach(function (u) { for (k = 0; k < 9; k++) { P.line([[u - 0.012, 0.12 + k * 0.098], [u + 0.012, 0.17 + k * 0.098]], 1.8, mix(C.wine, '#ffffff', 0.2)); P.line([[u + 0.012, 0.12 + k * 0.098], [u - 0.012, 0.17 + k * 0.098]], 1.8, mix(C.wine, '#000000', 0.2)); } });
-        P.rect(0, 0, 0.012, 1, mix(C.wine, '#ffffff', 0.14)); P.rect(0.988, 0, 1, 1, mix(C.wine, '#ffffff', 0.14));
-        X.add(X.layer({ y0: 0.4, y1: 0.85, a0: function (q) { return Math.max(0.004, (q - 0.5) * 0.95); }, a1: function (q) { return TAU - Math.max(0.004, (q - 0.5) * 0.95); }, hang: 0.5, rings: 14, segs: 32, pad: 0.022 }), v.r);
-        collar(X, C.white); tie(X, C.mustard, 0.7, 0.012);
-        // the pass on its cord, and a pencil
-        strap(X, [[0.875, 0.85], [0.8, 0.5], [0.655, 0.26]], 0.006, C.teal, 0.032); strap(X, [[0.875, -0.85], [0.8, -0.35], [0.655, 0.2]], 0.006, C.teal, 0.032);
-        box(X, 0.61, 0.23, 0.034, [0.036, 0.046, 0.007], C.white); box(X, 0.622, 0.21, 0.041, [0.013, 0.016, 0.004], C.slate, 2.4); box(X, 0.585, 0.24, 0.041, [0.024, 0.005, 0.003], C.ox);
-        // keys on the hip away from the torch
-        var side = this.side, q = X.on(0.5, -side * 0.62, 0.05); X.add(X.cling(X.xf(X.tube([[0.024, 0, 0], [0, 0.024, 0], [-0.024, 0, 0], [0, -0.024, 0]], 0.005, { rs: 5, closed: true }), { p: q, r: [0, -side * 0.62, 0] })), C.brass, null, 0.4);
-        [-0.42, 0, 0.42].forEach(function (t, n) { X.add(X.cling(X.xf(X.ball({ rx: 0.0085, ry: 0.034, rz: 0.005, sq: 3, rings: 6, segs: 8 }), { p: [q[0] + Math.sin(t) * 0.05, q[1] - 0.02 - Math.cos(t) * 0.034, q[2] + 0.004], r: [0, 0, t] })), n % 2 ? C.silver : C.brass, null, 0.5); });
+        // the vest: a ribbed hem and a deep V
+        var v = X.region(300, 120, C.wine), P = v.P, w2 = mix(C.wine, '#000000', 0.16); P.band(0, 0.1, w2); P.rect(0, 0, 0.012, 1, w2); P.rect(0.988, 0, 1, 1, w2);
+        X.add(X.layer({ y0: 0.365, y1: 0.85, a0: function (q) { return Math.max(0.004, (q - 0.5) * 0.95); }, a1: function (q) { return TAU - Math.max(0.004, (q - 0.5) * 0.95); }, hang: 0.6, rings: 14, segs: 36, pad: 0.02 }), v.r);
+        collar(X, C.white); tie(X, C.mustard, 0.66, 0.012);
+        // the pass on its cord
+        strap(X, [[0.875, 0.85], [0.8, 0.5], [0.665, 0.26]], 0.0055, C.teal, 0.026); strap(X, [[0.875, -0.85], [0.8, -0.35], [0.665, 0.2]], 0.0055, C.teal, 0.026);
+        box(X, 0.615, 0.23, 0.028, [0.036, 0.046, 0.007], C.white); box(X, 0.627, 0.21, 0.035, [0.013, 0.016, 0.004], C.slate, 2.4); box(X, 0.59, 0.24, 0.035, [0.024, 0.005, 0.003], C.ox);
         // the eyeshade: a band and a wide green peak
         var h = X.m.head, yy = h.cy + 0.098, rr = X.headRx(yy);
         hat(X, 0.098, [[1.04, -0.016], [1.1, -0.01], [1.1, 0.016], [1.03, 0.022]], C.bottle, { r: [-0.1, 0, 0] });
@@ -189,39 +185,32 @@
     });
 
   outfit('hero', true,
-    ['Captain Frame', 'A cape, a mask and a gold frame on the chest. Nobody asked for this, and everyone feels safer.'],
-    ['Capitán Marco', 'Capa, antifaz y un marco dorado en el pecho. Nadie lo pidió, y todos se sienten más seguros.'], {
-      colors: { top: C.jade, sleeve: C.jade, bottom: C.plum, leg: C.jade, sock: C.gold, sockTop: 0.62, hand: C.gold },
-      build: { waist: 0.27, trouser: 0, arm: { cuff: 0.004 }, shoe: { kind: 'boot', color: C.gold, sole: C.mustardDark, w: 0.15 } },
-      face: { brow: undefined },
+    ['Captain Brindle', 'Blue suit, red cape, a gold B on the chest. Cannot fly. Has asked for a skylight anyway.'],
+    ['Capitán Brindle', 'Traje azul, capa roja y una B dorada en el pecho. No sabe volar. Aun así, ha pedido una claraboya.'], {
+      badge: false,
+      colors: { top: C.royal, sleeve: C.royal, bottom: C.royal, leg: C.royal },
+      build: { waist: 0.2, trouser: 0.62, trouserR: 0.002, arm: { sleeve: 0.98, cuff: 0.004 }, shoe: { kind: 'boot', color: C.cape, sole: C.capeDark, w: 0.172, gloss: 0.5 } },
       paint: {
-        torso: function (P) {
-          var y0 = 0.62, y1 = 0.8, w = 0.095, m = 0.71, i;
-          function q(x0, a, x1, b, col) { P.poly([P.at(x0, a), P.at(x1, a), P.at(x1, b), P.at(x0, b)], col); }
-          q(-w - 0.007, y0 - 0.007, w + 0.007, y1 + 0.007, C.jadeDark); q(-w, y0, w, y1, C.gold); q(-w + 0.02, y0 + 0.02, w - 0.02, y1 - 0.02, C.mustardDark); q(-w + 0.027, y0 + 0.027, w - 0.027, y1 - 0.027, C.cream);
-          // in the frame, a watching eye
-          var top = [], bot = []; for (i = 0; i <= 12; i++) { var t = i / 12 * 2 - 1; top.push(P.at(t * 0.054, m + 0.03 * (1 - t * t))); bot.unshift(P.at(t * 0.054, m - 0.026 * (1 - t * t))); }
-          P.poly(top.concat(bot), C.plum); var c = P.at(0, m + 0.002); P.dot(c[0], c[1], 5.2, C.gold); P.dot(c[0], c[1], 2.8, C.ink);
-        },
-        arm: function (P) { P.band(P.s(1), P.s(0.66), C.gold); P.band(P.s(0.69), P.s(0.64), C.mustardDark); }, leg: function (P) { P.band(P.s(0.65), P.s(0.6), C.mustardDark); },
-        // the mask, painted on under the eyes so the ink beads stand out on it
-        head: function (P, f) {
-          var up = [], low = [], i, a, q, eye = Math.abs(P.at(f.eyeX, f.eyeY)[0] - 0.5) * TAU;       // eye: how far round the head each eye sits
-          for (i = -30; i <= 30; i++) { a = i / 30 * 1.9; q = Math.abs(a); up.push([0.5 + a / TAU, P.y(f.eyeY + (q < 1 ? 0.043 - 0.016 * Math.exp(-q * q * 60) - 0.024 * q * q : 0.019))]); low.unshift([0.5 + a / TAU, P.y(f.eyeY - Math.max(0.004, 0.044 * (1 - Math.pow((q - eye) / 0.5, 2))))]); }
-          P.poly(up.concat(low), C.gold);
-        }
+        torso: function (P) { P.band(0, P.y(0.885), C.royal); [1, -1].forEach(function (k) { P.poly([P.at(k * 0.13, 0.84), P.at(k * 0.4, 0.84), P.at(k * 0.4, 0.24), P.at(k * 0.19, 0.24)], C.royalDark); }); },       // darker panels down the sides
+        arm: function (P) { P.band(P.s(1), P.s(0.86), C.sun); }, leg: function (P) { P.band(0, P.s(0.62), C.cape); }
       },
       wear: function (X) {
-        belt(X, 0.5, 0.022, C.gold, C.plum, 0.012);
-        // the cape: hangs from the shoulders, clear of the arms, and spreads in folds towards the hem
-        var c = X.region(260, 130, C.plum), i; for (i = 0; i < 9; i++) c.P.line([[(i + 0.5) / 9, 0], [0.5 + ((i + 0.5) / 9 - 0.5) * 0.9, 0.9]], 2.4, C.plumDark); c.P.band(0, 0.045, C.gold);
-        X.add(X.layer({ y0: function (a) { return 0.2 + 0.02 * Math.cos(a * 2); }, y1: 0.885, a0: function (k) { return 1.95 - 0.95 * Math.pow(k, 5); }, a1: function (k) { return TAU - 1.95 + 0.95 * Math.pow(k, 5); }, hang: 1, rings: 14, segs: 36, pad: function (k, a) { return 0.03 + (1 - k) * (0.075 + 0.026 * Math.sin(a * 9)); } }), c.r);
-        ring(X, -0.028, 0.024, C.gold, { rs: 8, dip: 0.015 });
-        X.add(X.cling(X.xf(X.ball({ rx: 0.03, ry: 0.03, rz: 0.014, sq: 3.4, rings: 6, segs: 10 }), { p: [0, 0.852, X.torsoPt(0, 0.852, 0.03)], r: [-0.4, 0, PI / 4] })), C.plum, null, 0.6);
-        X.sym(X.xf(X.ball({ rx: 0.012, ry: 0.05, rz: 0.03, rings: 6, segs: 8 }), { p: onArm(X, 0.86), r: [0, 0, 0.5] }), C.gold, 'foreL', 0.6);                                                       // a fin on each gauntlet
+        belt(X, 0.47, 0.024, C.sun, C.cape, 0.01);
+        // the emblem: a gold disc with the museum's B standing up on it
+        var q = X.on(0.705, 0, 0.004), i, B = [], g = [-0.2, 0, 0];
+        function on(part, x, y, z) { return X.cling(X.xf(X.xf(part, { p: [x, y, z] }), { p: q, r: g })); }
+        X.add(on(X.ball({ rx: 0.083, ry: 0.083, rz: 0.012, sq: 2, rings: 12, segs: 32 }), 0, 0, 0), C.sun).gloss = 0.7;
+        X.add(on(X.tube((function () { var p = []; for (i = 0; i < 32; i++) p.push([Math.cos(i / 32 * TAU) * 0.076, Math.sin(i / 32 * TAU) * 0.076, 0.006]); return p; })(), 0.0075, { rs: 8, closed: true }), 0, 0, 0), C.cape).gloss = 0.4;
+        X.add(on(X.tube([[-0.024, -0.042, 0], [-0.024, 0, 0], [-0.024, 0.042, 0]], 0.0098, { rs: 8 }), 0, 0, 0.013), C.cape).lit = true;
+        [[0.0205, 0.02], [-0.0215, 0.0225]].forEach(function (o, n) { B = [[-0.024, o[0] + o[1], 0]]; for (i = -6; i <= 6; i++) B.push([(n ? 0.009 : 0.004) + Math.cos(i / 6 * PI / 2) * o[1], o[0] - Math.sin(i / 6 * PI / 2) * o[1], 0]); B.push([-0.024, o[0] - o[1], 0]); X.add(on(X.tube(B, 0.0088, { rs: 8 }), 0, 0, 0.013), C.cape).lit = true; });
+        // the cape: from the shoulders, clear of the arms, spreading in soft folds to the hem
+        var c = X.region(260, 130, C.cape); c.P.clip(function (x) { var y0 = c.P.Y(1), y1 = c.P.Y(0), gr = x.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, C.cape); gr.addColorStop(1, C.capeDark); x.fillStyle = gr; x.fillRect(c.P.X(0) - 9, y0 - 9, c.P.r.w + 18, y1 - y0 + 18); });
+        X.add(X.layer({ y0: function (a) { return 0.17 + 0.012 * Math.cos(a * 7); }, y1: 0.882, a0: function (k) { return 2.0 - 1.05 * Math.pow(k, 5); }, a1: function (k) { return TAU - 2.0 + 1.05 * Math.pow(k, 5); }, hang: 1, rings: 18, segs: 54,
+          pad: function (k, a) { return 0.022 + (1 - k) * (0.085 + 0.02 * Math.cos(a * 7)) * (0.35 + 0.65 * (1 - k)); } }), c.r).gloss = 0.22;
+        ring(X, -0.022, 0.018, C.cape, { rs: 10, n: 36, a0: 0.5, a1: TAU - 0.5, dip: 0.02, pad: 0.004 });
+        [1, -1].forEach(function (k) { X.add(X.cling(X.xf(X.ball({ rx: 0.021, ry: 0.021, rz: 0.011, rings: 8, segs: 14 }), { p: X.on(0.868, k * 0.56, 0.018), r: [-0.3, k * 0.56, 0] })), C.sun).gloss = 0.8; });       // the clasps
       }
     });
-  function onArm(X, k) { var a = X.arm([X.m.sh.x, lerp(X.m.sh.y || X.m.elbowY, X.m.wristY, k), X.m.sh.z]); return [a[0] + 0.062, a[1], a[2]]; }
 
   // ------------------------------------------------------------------ putting one on
   function find(id) { return LIST.filter(function (o) { return o.id === id; })[0]; }
@@ -231,7 +220,7 @@
     return {
       shape: me.shape, skin: me.skin, hair: me.hairCol, gait: me.gait, colors: o.colors, build: o.build, face: face,
       paint: { torso: p.torso, arm: function (P) { if (p.arm) p.arm(P); armband(P); }, leg: p.leg, head: function (P, f) { if (me.skinMarks) me.skinMarks(P, f); if (p.head) p.head(P, f); } },
-      extras: function (X) { me.hair(X, o.under); o.side = me.belt > 0 ? 1 : -1; o.wear(X, me); me.trim && me.trim(X); badge(X, o.badge); torch(X, me.belt); }
+      extras: function (X) { me.hair(X, o.under); o.side = me.belt > 0 ? 1 : -1; o.wear(X, me); me.trim && me.trim(X); if (o.badge !== false) badge(X, o.badge); torch(X, me.belt); }
     };
   };
   WP.guardWear = function () { var id = null; try { id = localStorage.getItem('wetpaint:guard'); } catch (e) {} return find(id) ? id : LIST[0].id; };
