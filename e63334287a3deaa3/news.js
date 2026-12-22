@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.149', title: 'Leaf Sweep looks like real autumn', kind: 'feature',
+     cover: 'Real autumn trees', tags: ['Leaf Sweep'], items: [
+      'Every garden in all nine stories is rebuilt: trees with branches and thousands of leaves, mossy brick and stone, planks, cobbles and rippling water',
+      'Leather gloves, a burlap sack that fills up with leaves, and a new rake, blower, net and leaf vacuum in your hands',
+      'Lantern Night has a real fair: goods on every stall, a fair organ, stained glass in the church and villagers with faces for the lantern walk',
+      'Your leaves, acorns and open gates are exactly where you left them']},
     {date: '2026-12-22', version: '2.148', title: 'The puppets got a lot creepier', kind: 'feature',
      cover: 'Creepier puppets', tags: ['Stringwatch'], items: [
       'Vell, Pirouette, Gully and the Prompter are carved again from scratch: cracked paint, jointed wooden limbs, a jaw that drops open and eyes that follow you.',

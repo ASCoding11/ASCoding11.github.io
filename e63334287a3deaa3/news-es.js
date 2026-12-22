@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep looks like real autumn": "Leaf Sweep parece otoño de verdad",
+    "Real autumn trees": "Árboles de otoño de verdad",
+    "Every garden in all nine stories is rebuilt: trees with branches and thousands of leaves, mossy brick and stone, planks, cobbles and rippling water": "Todos los jardines de las nueve historias son nuevos: árboles con ramas y miles de hojas, ladrillo y piedra con musgo, tablones, adoquines y agua con ondas",
+    "Leather gloves, a burlap sack that fills up with leaves, and a new rake, blower, net and leaf vacuum in your hands": "Guantes de cuero, un saco de arpillera que se llena de hojas, y rastrillo, sopladora, red y aspiradora nuevos en tus manos",
+    "Lantern Night has a real fair: goods on every stall, a fair organ, stained glass in the church and villagers with faces for the lantern walk": "Noche de faroles tiene una feria de verdad: puestos llenos, un órgano de feria, vitrales en la iglesia y vecinos con cara en el paseo de los faroles",
+    "Your leaves, acorns and open gates are exactly where you left them": "Tus hojas, bellotas y portones abiertos están justo donde los dejaste",
+    "Leaf Sweep": "Leaf Sweep",
     "The puppets got a lot creepier": "Las marionetas dan mucho más miedo",
     "Creepier puppets": "Marionetas más siniestras",
     "Vell, Pirouette, Gully and the Prompter are carved again from scratch: cracked paint, jointed wooden limbs, a jaw that drops open and eyes that follow you.": "Vell, Pirouette, Gully y el Apuntador están tallados de nuevo desde cero: pintura agrietada, brazos y piernas de madera articulados, una mandíbula que se abre y ojos que te siguen.",
