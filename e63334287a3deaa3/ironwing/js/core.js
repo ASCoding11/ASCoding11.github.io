@@ -59,14 +59,18 @@
     ai: {
       fighterSpeed: 135, bomberSpeed: 105, torpSpeed: 95,   // m/s cruise
       fighterG: 6.5, bomberG: 2.4,                          // max g in a turn
+      chase: 145,                                           // m/s, a fighter flat out (the Kestrel: 148); jets half as fast again
+      lift: 5.1e-4, bleed: 1320, push: 3.5,                 // g per (m/s)^2 the wing can give; speed lost in a turn (m/s^2 x (m/s)^2 per g^2); m/s^2 of engine to win it back
       fighterHp: 55, bomberHp: 170, torpHp: 80, diveHp: 85,
       fireRange: 650, fireCone: 4,                          // m, degrees
       floor: 90                                             // m, AI never flies lower than this unless it means to
     },
     diff: [                                                 // Recruit, Regular, Veteran
-      { aiAim: 0.45, dmgTaken: 0.5, aiTurn: 0.82, aaAim: 0.55, assist: 1.4 },
-      { aiAim: 0.8, dmgTaken: 1, aiTurn: 0.93, aaAim: 0.85, assist: 1 },
-      { aiAim: 1.05, dmgTaken: 1.45, aiTurn: 1.03, aaAim: 1.1, assist: 0.6 }
+      // aiTurn: how hard enemy fighters turn; onYou: how many of them attack you at once; hitYou, hitWing: what your rounds and
+      // your wingmen's do to an enemy fighter (so most of the kills are yours to take)
+      { aiAim: 0.45, dmgTaken: 0.5, aiTurn: 0.5, onYou: 1, hitYou: 1.8, hitWing: 0.5, aaAim: 0.55, assist: 1.4 },
+      { aiAim: 0.52, dmgTaken: 0.65, aiTurn: 0.52, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.6, assist: 1 },
+      { aiAim: 1.05, dmgTaken: 1.45, aiTurn: 0.85, onYou: 3, hitYou: 1, hitWing: 0.8, aaAim: 1.1, assist: 0.6 }
     ],
     cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7 },  // m behind, m above, degrees, degrees at top speed, 1/s
     autoland: { range: 9000, clear: 2200, speed: 52, cut: 900 },   // m, m (no enemy planes nearer), m/s on finals, m from touchdown where the picture comes back
@@ -124,7 +128,7 @@
   //   cp: { mission, diff, idx, data }, seen: { id: 1 } (opening films already watched), last: id (the mission last started) }
   const KEY = 'ironwing:save';
   const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, motion: false, mute: false };
-  function fresh() { return { v: 2, diff: 1, missions: {}, settings: Object.assign({}, DEFAULT_SETTINGS), cp: null, seen: {}, last: null }; }
+  function fresh() { return { v: 2, diff: 0, missions: {}, settings: Object.assign({}, DEFAULT_SETTINGS), cp: null, seen: {}, last: null }; }
   function load() {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
