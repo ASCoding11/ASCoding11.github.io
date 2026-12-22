@@ -88,10 +88,15 @@
     crossroads: { base: 'crossroads', name: 'The crossroads, day', mood: 'day', mid: [0, 0], zone: [[-46, 46, 52, 72], [-46, 46, -72, -56], [-44, 44, 28, 46], [-44, 44, -50, -30]] }
   };
   const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'hamlet', other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
+  /* LEAVES BY DAY. The campaign's leaves are painted for the night (the mass inside a crown nearly black, so a tree is a shape against the sky);
+     under a day's sky that made every crown a black boulder from below. On the day map they are lighter, and some of the light comes through them. */
+  function dayLeaves() { for (const [n, k, thru] of [['leaves', 5, 1], ['hedge', 2, 0.5], ['leafcard', 1.4, 0.7]]) { const m = MO.mat(n), was = m.onBeforeCompile, key = m.customProgramCacheKey;
+    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= ' + k.toFixed(2) + ';')
+      .replace('vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
   MP.def = () => {
     if (def) return def; const base = MO.missions.byId[MAPS[MAP].base];
     def = Object.assign({}, base, { id: 'versus', num: 0, title: 'WWII Frontline: Warzone', line: 'Team Deathmatch.', exitHold: true, mood: MAPS[MAP].mood || base.mood,
-      build: (b, L, rnd) => { base.build(b, L, rnd); L.posts = []; L.gates = []; if (MAP === 'crossroads') L.targets = []; },      // the hamlet's guns and nests stay as cover; no soldiers, and no tanks at the crossroads
+      build: (b, L, rnd) => { if (MAPS[MAP].mood === 'day') dayLeaves(); base.build(b, L, rnd); L.posts = []; L.gates = []; if (MAP === 'crossroads') L.targets = []; },      // the hamlet's guns and nests stay as cover; no soldiers, and no tanks at the crossroads
       objective: () => ({ title: 'Team Deathmatch' }), marks: () => [], update: null, onBegin: null, onBlow: null, intro: null });
     return def;
   };
@@ -595,7 +600,7 @@
 #mp-wait{margin:14px 0 0}
 #mp-tip{margin:12px 0 0;padding-left:10px;border-left:3px solid var(--brass)}#mp-tip[hidden]{display:none}#mp-even.sel{box-shadow:inset 0 0 0 1px var(--brass);color:var(--brass-hot)}
 #mp-oh{margin-bottom:4px}#mp-ol{font-family:var(--f-num);font-size:26px;letter-spacing:.06em;color:var(--ink)}
-body.mp .h-alert,body.mp #h-status,body.mp #h-objs{display:none}
+body.mp .h-obj b{white-space:nowrap}body.mp .h-alert,body.mp #h-status,body.mp #h-objs{display:none}
 #mp-score{position:absolute;left:var(--gl);top:calc(var(--gt) + 30px);display:flex;align-items:baseline;gap:10px;font-family:var(--f-num);font-weight:600;font-size:26px;line-height:1;letter-spacing:.05em;font-variant-numeric:tabular-nums}
 #mp-score b{font-weight:600}#mp-score .f,#mp-feed .f{color:#a9d6ff}#mp-score .e,#mp-feed .e{color:#ffab98}#mp-score i{font-style:normal;font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--faint);padding:1px 5px}
 body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
