@@ -45,7 +45,7 @@
   var camera = new THREE.PerspectiveCamera(62, 1, 0.3, 1600);
   var hemi = new THREE.HemisphereLight(0xd8f0ff, 0x9ad07a, 0.55); scene.add(hemi);
   var sun = new THREE.DirectionalLight(0xfff0d2, 0.6); sun.position.set(60, 90, 40); scene.add(sun); scene.add(sun.target);
-  sun.shadow.camera.left = sun.shadow.camera.bottom = -60; sun.shadow.camera.right = sun.shadow.camera.top = 60; sun.shadow.camera.near = 1; sun.shadow.camera.far = 260; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -60; sun.shadow.camera.right = sun.shadow.camera.top = 60; sun.shadow.camera.near = 1; sun.shadow.camera.far = 260; sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.2;   // (less than this and low bonnets and sills throw comb-like streaks)
   (function sky() {
     var cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; var x = cv.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
     g.addColorStop(0, '#2f8cff'); g.addColorStop(0.3, '#4fb4ff'); g.addColorStop(0.46, '#9fe2ff'); g.addColorStop(0.5, '#ffe9c2'); g.addColorStop(1, '#ffe9c2'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
@@ -330,6 +330,16 @@
 
   // ---------- the camera
   var shake = 0, camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), swoop = null, swPos = new THREE.Vector3(), swLook = new THREE.Vector3();
+  // Customize: the camera goes to the car on the studio's turntable, and the picture is shifted into the part of the
+  // screen the panel leaves free (left of it, or above it on an upright phone).
+  function inStudio() { return tab === 'cust' && !$('panel').hidden && core.has('custom'); }
+  function studioCam() {
+    var w = innerWidth, h = innerHeight, r = document.querySelector('#panel .card').getBoundingClientRect(), up = r.width > w * 0.8;
+    var top = up ? 110 : 0, fw = up ? w : r.left, fh = (up ? r.top : h) - top, sx = Math.round(w / 2 - fw / 2), sy = Math.round(h / 2 - top - fh / 2);
+    var half = Math.tan(camera.fov * Math.PI / 360), d = Math.min(15, Math.max(2.4 + 2.9 / (half * camera.aspect * fw / w), 2.4 + 1.5 / (half * fh / h)));
+    camera.setViewOffset(w, h, sx, sy, w, h);
+    camera.position.set(L.STUDIO.x + 0.42 * d, 1 + 0.2 * d, L.STUDIO.z + 0.885 * d); camera.lookAt(L.STUDIO.x, 0.85, L.STUDIO.z);
+  }
   function updateCam(dt) {
     var tx, ty, tz;
     if (P.mode === 'drive') {
@@ -363,7 +373,9 @@
       camPos.lerp(swPos, w); camLook.lerp(swLook, w);
       if (k >= 1) swoop = null;
     }
-    camera.position.copy(camPos); camera.lookAt(camLook);
+    var stu = inStudio(); if (stu !== !!document.body.classList.contains('studio')) document.body.classList.toggle('studio', stu);
+    pg.visible = !stu && P.mode === 'walk';
+    if (stu) studioCam(); else { if (camera.view) camera.clearViewOffset(); camera.position.copy(camPos); camera.lookAt(camLook); }
     sun.position.set(tx + 60, 90, tz + 40); sun.target.position.set(tx, 0, tz);
     GH.dome.position.set(camPos.x, 0, camPos.z);
   }
@@ -733,7 +745,7 @@
   });
   function openPanel(t) { if (!$('title').hidden) return; tab = t || tab; $('panel').hidden = false; renderPanel(); var tb = document.querySelector('#tabs [data-tab="' + tab + '"]'); if (tb) { var ts = $('tabs'), a = tb.getBoundingClientRect(), b = ts.getBoundingClientRect(); ts.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }   // only the strip: scrollIntoView moved the whole page on phones
     keys = {}; eHeld = false; Au.sfx('click'); }
-  function closePanel() { $('panel').hidden = true; shownTab = ''; life.studioCar(null); save(); }
+  function closePanel() { $('panel').hidden = true; $('panel').classList.remove('look'); shownTab = ''; life.studioCar(null); save(); }
   $('pClose').onclick = closePanel;
   $('panel').addEventListener('click', function (e) { if (e.target === $('panel')) closePanel(); });
   document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { openPanel(b.getAttribute('data-tab')); }); });
@@ -752,7 +764,7 @@
     if (!tabOpen(tab)) tab = 'biz';
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
     var body = $('pBody'), y = tab === shownTab ? body.scrollTop : 0;   // a tab you switch to opens at its top; a redraw keeps your place
-    shownTab = tab;
+    shownTab = tab; $('panel').classList.toggle('look', tab === 'cust' && core.has('custom')); if (tab !== 'cust') life.studioCar(null);
     body.innerHTML = TABS[tab]();
     body.scrollTop = y;
     body.querySelectorAll('[data-do]').forEach(function (b) { b.addEventListener('click', function () { doPanel(b.getAttribute('data-do'), b.getAttribute('data-a'), b.getAttribute('data-b')); }); });
@@ -1264,6 +1276,7 @@
     world.update(dt, core, camPos);
     updateCam(dt);
     hud(dt); updateFloats(dt); rollCash(dt); rush(dt); slackers(dt);
+    M.lod(camera);
     renderer.render(scene, camera);
     saveT += dt; if (saveT > 5) { saveT = 0; save(); }
   }

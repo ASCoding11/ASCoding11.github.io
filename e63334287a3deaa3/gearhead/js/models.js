@@ -55,7 +55,7 @@
     super: { L: 4.5, W: 2.02, clr: 0.2, nose: 0.8, noseH: 0.36, hood: 0.66, belt: 0.72, deck: 0.92, tail: 0.15, tailH: 0.62, roof: 1.15, cab: [0.75, 0.0, -0.9, -1.95], wr: 0.35, wb: [1.45, -1.4], wing: true, intakes: true },
     hyper: { L: 4.75, W: 2.06, clr: 0.18, nose: 0.95, noseH: 0.32, hood: 0.6, belt: 0.66, deck: 0.86, tail: 0.1, tailH: 0.7, roof: 1.1, cab: [0.85, 0.15, -0.65, -1.9], wr: 0.36, wb: [1.55, -1.45], wing: 2, fin: true, intakes: true },
     concept: { L: 4.9, W: 2.0, clr: 0.22, nose: 1.1, noseH: 0.3, hood: 0.55, belt: 0.6, deck: 0.7, tail: 0.6, tailH: 0.55, roof: 1.05, cab: [1.1, 0.3, -0.7, -1.95], wr: 0.36, wb: [1.6, -1.5], glow: true, covers: true },
-    founder: { L: 4.8, W: 2.04, clr: 0.22, nose: 0.85, noseH: 0.38, hood: 0.7, belt: 0.74, deck: 0.88, tail: 0.2, tailH: 0.66, roof: 1.18, cab: [0.6, -0.1, -0.85, -1.9], wr: 0.36, wb: [1.55, -1.45], twinFin: true, wing: true }
+    founder: { L: 4.8, W: 2.04, clr: 0.22, nose: 0.85, noseH: 0.38, hood: 0.7, belt: 0.74, deck: 0.88, tail: 0.2, tailH: 0.66, roof: 1.18, cab: [0.6, -0.1, -0.85, -1.9], wr: 0.36, wb: [1.55, -1.45], wing: true }
   };
   M.BODIES = B;
 
@@ -120,31 +120,69 @@
   MK.linear = false;   // this game writes its colours straight to the screen (see THE LOOK)
   var SHAPE = {
     hatch: { kind: 'hatch', chrome: true, lamp: 'round', lip: false }, compact: { kind: 'compact' }, pickup: { kind: 'pickup' }, sedan: { kind: 'sedan' }, hothatch: { kind: 'hatch', lamp: 'slim', rear: 'round', lip: true, H: 1.42 },
-    suv: { kind: 'suv' }, coupe: { kind: 'coupe', lip: false }, muscle: { kind: 'muscle' }, offroad: { kind: 'offroad' }, exec: { kind: 'exec' }, gt: { kind: 'gt' }, convertible: { kind: 'convertible' },
-    super: { kind: 'super' }, hyper: { kind: 'hyper' }, concept: { kind: 'concept', glow: true }, founder: { kind: 'super', twinFin: true }
+    suv: { kind: 'suv', roofWing: true }, coupe: { kind: 'coupe', lip: false }, muscle: { kind: 'muscle' }, offroad: { kind: 'offroad', roofWing: true }, exec: { kind: 'exec' }, gt: { kind: 'gt' }, convertible: { kind: 'convertible' },
+    super: { kind: 'super' }, hyper: { kind: 'hyper' }, concept: { kind: 'concept', glow: true }, founder: { kind: 'hyper', founder: true }
   };
-  var SHINE = [{ r: 0.24, m: 0.12 }, { r: 0.3, m: 0.5 }, { r: 0.85, m: 0.0 }, { r: 0.12, m: 0.3, e: 0.12 }];   // gloss, metallic, matte, pearl
+  var SHINE = [{ r: 0.24, m: 0.12 }, { r: 0.34, m: 0.45, e: 0.3 }, { r: 0.85, m: 0.0 }, { r: 0.12, m: 0.3, e: 0.12 }];   // gloss, metallic, matte, pearl (e lifts the colour: metal reflects the sky instead of showing its own)
   var RIM = ['steel', 'five', 'multi', 'turbine', 'wire', 'dish'], TINT = ['#2b6f9e', '#1d4066', '#0c1424'];
   var carGeo = {}, wheelC = {}, carMat = null;
   M.reflect = null;    // the sky the paint and glass reflect, set by game.js once there is a renderer
   function carMaterial() { if (!carMat) { carMat = MK.mat({ env: 0.9, more: M.reflect ? { envMap: M.reflect } : {} }); } return carMat; }
+  // The Founder's Car: gold pinstripes over the black, a gold splitter and sills, light strips, and tail fins either side of the wing.
+  function founderTrim(put, c, b) {
+    var G = '#ffc828', GM = { r: 0.22, m: 0.6, e: 0.4 }, K = { r: 0.35, m: 0.2 }, i;
+    [-1, 1].forEach(function (s) {
+      var line = [], z0 = b.wb[1] + b.wr * 1.12 + 0.04, z1 = b.wb[0] - b.wr * 1.12 - 0.04; for (i = 0; i <= 10; i++) line.push(c.side(z0 + (z1 - z0) * i / 10, 0.47, s, 0.006));
+      put(MK.tube(line, 0.011, 5, { straight: true }), G, GM);
+      put(MK.at(MK.box(0.05, 0.05, 1.7, 0.015), s * (c.hw - 0.03), 0.17, 0.05), G, GM);
+      put(MK.at(MK.slab([[0, -0.06], [0.95, -0.06], [1.02, 0.24], [0.8, 0.24]], 0.035, 0.01), s * c.hw * 0.74, c.over(-1.6, s * c.hw * 0.74, 0)[1], -1.12, 0, Math.PI / 2), '#14161d', K);
+      put(MK.at(MK.box(0.04, 0.02, 0.24, 0.008), s * c.hw * 0.74, c.over(-1.6, s * c.hw * 0.74, 0)[1] + 0.243, -2.03), G, GM);
+    });
+    var lip = []; for (i = -6; i <= 6; i++) { var x = i / 6 * c.hw * 0.78, f = c.front(x, 0.2, -0.045); lip.push([x, 0.205, f.z]); } put(MK.tube(lip, 0.024, 6, { straight: true }), G, GM);
+  }
   function carShape(car, b, looks, col, detail) {
     var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, detail].join('|'); if (carGeo[k]) return carGeo[k];
     var light = looks.paint === 7 || col === '#f3efe6' || col === '#fff4e0' || col === '#f0f6ff', sc = car.id === 'founder' ? '#111318' : light ? '#2b2f3a' : '#f3efe6';
     var o = Object.assign({ L: b.L, W: b.W, wb: b.wb, wr: b.wr, detail: detail, paint: col, glass: TINT[looks.tint || 0], shine: SHINE[looks.finish || 0] }, SHAPE[car.body] || SHAPE.sedan);
     if (looks.stripe === 1) o.stripe = { c: sc, x: [-0.21, 0.21], w: 0.28 };
     if (looks.stripe === 2) o.flash = { c: sc };
-    if (looks.spoiler === 1) { o.lip = true; o.wing = 0; } if (looks.spoiler === 2 && !MK.CARS[o.kind].wing) o.wing = 1;
+    if (o.founder) { o.lower = o.roof = o.wingC = '#14161d'; if (looks.finish === 1) o.shine = { r: 0.2, m: 0.5, e: 0.36 }; if (!looks.stripe) o.stripe = null; }   // black below and on top, in whatever colour it is painted
+    var roofWing = looks.spoiler === 2 && o.roofWing;   // tall cars wear it over the back window, not across it
+    if (looks.spoiler === 1) { o.lip = true; o.wing = 0; } if (looks.spoiler === 2 && !roofWing && !MK.CARS[o.kind].wing) o.wing = 1;
     o.extra = function (put, c) {
-      if (o.twinFin) [-1, 1].forEach(function (s) { put(MK.at(MK.slab([[0, 0], [1.3, 0], [1.1, 0.16], [0.35, 0.10]], 0.04, 0.01), s * 0.42, c.topC(1.0) - 0.01, 1.95, 0, Math.PI / 2), '#15171d', { r: 0.4 }); });
+      if (roofWing) { var K = MK.CARS[o.kind], ry = K.H, rz = K.cab.z[2] * b.L / K.L; put(MK.at(MK.box(b.W * 0.72, 0.035, 0.42, 0.014), 0, ry + 0.09, rz - 0.12, 0.1), col, o.shine); [-1, 1].forEach(function (s) { put(MK.at(MK.box(0.05, 0.12, 0.2, 0.012), s * b.W * 0.26, ry + 0.03, rz - 0.02), '#15171d', { r: 0.5 }); }); }
+      if (o.founder) founderTrim(put, c, b);
       if (o.glow) { [-1, 1].forEach(function (s) { put(MK.at(MK.box(0.03, 0.035, b.L * 0.5, 0.012), s * (c.hw - 0.012), 0.24, 0.05), '#5ff6ff', { r: 0.4, e: 1 }); }); put(MK.at(MK.box(b.W * 0.62, 0.03, 0.04, 0.012), 0, c.topC(c.zR) - 0.05, c.zR - 0.02), '#5ff6ff', { r: 0.4, e: 1 }); }
     };
     return (carGeo[k] = MK.car(o));
   }
   function wheelShape(b, car, style, col, detail) {
-    var knob = car.body === 'offroad', k = [b.wr, style, style === 5 ? col : '', knob, detail].join('|');
-    return wheelC[k] || (wheelC[k] = MK.wheel({ r: b.wr, w: car.tier >= 5 ? 0.3 : 0.26, rim: RIM[style] || 'five', c: style === 5 ? col : style === 0 ? '#aeb8c4' : '#e3e9f2', knob: knob, detail: detail, sides: 1 }));
+    var knob = car.body === 'offroad', k = [b.wr, style, style === 5 ? col : '', car.id === 'founder', knob, detail].join('|');
+    return wheelC[k] || (wheelC[k] = MK.wheel({ r: b.wr, w: car.tier >= 5 ? 0.3 : 0.26, rim: RIM[style] || 'five', c: style === 5 ? col : car.id === 'founder' ? '#ffc828' : style === 0 ? '#aeb8c4' : '#e3e9f2', knob: knob, detail: detail, sides: 1 }));
   }
+
+  // Far off, a car is one shape (body, lights and wheels folded together, the plainest version of each) instead of seven.
+  var cars = [], farC = {}, farP = new THREE.Vector3();
+  function farShape(car, b, looks, col, style) {
+    var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, style].join('|'); if (farC[k]) return farC[k];
+    var S = carShape(car, b, looks, col, 0), wg = wheelShape(b, car, style, col, 0), list = [S.geo, S.tail];
+    [[b.wb[0], 1], [b.wb[0], -1], [b.wb[1], 1], [b.wb[1], -1]].forEach(function (p) { list.push(MK.at(wg.clone(), p[1] * (b.W / 2 - 0.15), b.wr, p[0], 0, p[1] < 0 ? Math.PI : 0)); });
+    return (farC[k] = MK.join(list));
+  }
+  /* lod(camera), once a frame: cars more than FAR metres away swap to that one shape (and back, a little nearer, so they
+     don't flicker at the line). At most two new shapes are folded a frame. userData.noFar keeps a car as it is. */
+  M.lod = function (camera) {
+    var FAR = M.lowCars ? 24 : 34, made = 0;
+    cars = cars.filter(function (g) {
+      if (!g.parent) return false;
+      var u = g.userData; if (u.noFar) return true;
+      var d = farP.setFromMatrixPosition(g.matrixWorld).distanceTo(camera.position), far = u.farOn ? d > FAR - 4 : d > FAR;
+      if (far === !!u.farOn) return true;
+      if (far && !u.farMesh) { if (made++ > 1) return true; u.farMesh = mesh(u.far(), carMaterial(), 0, 0, 0); g.add(u.farMesh); }
+      u.farOn = far; u.farMesh.visible = far; u.body.visible = !far; u.wheels.forEach(function (w) { w.piv.visible = !far; });
+      return true;
+    });
+  };
 
   /* car(id, looks, opts) -> Group (forward +z). looks: { paint (-1 = the car's own colour), finish, wheels, tint,
      stripe, spoiler } as saved per car. opts.colour overrides the paint (customer cars), opts.ghost makes it see-through. */
@@ -165,6 +203,7 @@
       var wm = mesh(wg, main, 0, 0, 0, !ghostM && detail > 0); if (p[1] < 0) wm.rotation.y = Math.PI; spin.add(wm); piv.add(spin); root.add(piv); wheels.push({ piv: piv, spin: spin, front: i < 2 });
     });
     root.userData.wheels = wheels; root.userData.body = body; root.userData.def = b; root.userData.car = car;
+    if (!ghostM) { root.userData.far = function () { return farShape(car, b, looks, col, wstyle); }; cars.push(root); }
     // a soft blob shadow under the car (always; real shadows add to it on higher settings)
     if (!opts.ghost && !opts.noBlob) root.add(M.blob(b.W + 0.6, b.L + 0.6));
     return root;
