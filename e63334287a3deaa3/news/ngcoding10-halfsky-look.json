@@ -1,0 +1,21 @@
+{
+  "kind": "feature",
+  "title": "Halfsky: a redrawn sky, hills and blocks",
+  "cover": "A brand new look",
+  "tags": [
+    "Halfsky"
+  ],
+  "items": [
+    "The sun glows on the horizon and the moon is a real crescent.",
+    "Two rows of hills with mist between them in each half, so the world has depth.",
+    "Blocks and ground are shaded with a lit edge, and both runners cast light. Jumps, speed and levels are the same."
+  ],
+  "es": {
+    "Halfsky: a redrawn sky, hills and blocks": "Halfsky: cielo, colinas y bloques redibujados",
+    "A brand new look": "Un aspecto nuevo",
+    "Halfsky": "Halfsky",
+    "The sun glows on the horizon and the moon is a real crescent.": "El sol brilla en el horizonte y la luna es una media luna de verdad.",
+    "Two rows of hills with mist between them in each half, so the world has depth.": "Dos filas de colinas con niebla entre ellas en cada mitad: el mundo tiene profundidad.",
+    "Blocks and ground are shaded with a lit edge, and both runners cast light. Jumps, speed and levels are the same.": "Los bloques y el suelo tienen sombra y un borde iluminado, y los dos corredores dan luz. Saltos, velocidad y niveles siguen igual."
+  }
+}
