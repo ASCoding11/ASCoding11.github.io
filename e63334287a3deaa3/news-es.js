@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Escapade: new characters with real faces": "Escapade: nuevos personajes con cara de verdad",
+    "New characters!": "¡Nuevos personajes!",
+    "The box people are gone. Escapers now have faces that blink, hoodies in your color, and elbows and knees that bend.": "Adiós a la gente de cajas. Ahora los escapistas tienen caras que parpadean, sudaderas de tu color y codos y rodillas que se doblan.",
+    "Every color is its own person, with a different look and hairstyle. Try a few!": "Cada color es una persona distinta, con su propio aspecto y peinado. ¡Prueba varios!",
+    "Desks have drawers, fridges have doors, and the shark in Fish Tank finally looks like a shark.": "Los escritorios tienen cajones, las neveras tienen puertas y el tiburón de la pecera por fin parece un tiburón.",
+    "Outside the walls: new trees, hills and snowy mountains.": "Al otro lado de los muros: nuevos árboles, colinas y montañas nevadas.",
+    "Escapade": "Escapade",
     "The thing in the water has a new face": "Lo que hay en el agua estrena cara",
     "New monster, new swimmers": "Nuevo monstruo y nadadores",
     "The monster is rebuilt from the bones up: ribs, a knobbly spine, long hands that trail in the water and far too many teeth.": "El monstruo está rehecho de pies a cabeza: costillas marcadas, una espalda huesuda, manos largas que arrastra por el agua y demasiados dientes.",

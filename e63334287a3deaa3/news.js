@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.127', title: 'Escapade: new characters with real faces', kind: 'feature',
+     cover: 'New characters!', tags: ['Escapade'], items: [
+      'The box people are gone. Escapers now have faces that blink, hoodies in your color, and elbows and knees that bend.',
+      'Every color is its own person, with a different look and hairstyle. Try a few!',
+      'Desks have drawers, fridges have doors, and the shark in Fish Tank finally looks like a shark.',
+      'Outside the walls: new trees, hills and snowy mountains.']},
     {date: '2026-12-21', version: '2.126', title: 'The thing in the water has a new face', kind: 'feature',
      cover: 'New monster, new swimmers', tags: ['Dark Splash'], items: [
       'The monster is rebuilt from the bones up: ribs, a knobbly spine, long hands that trail in the water and far too many teeth.',
