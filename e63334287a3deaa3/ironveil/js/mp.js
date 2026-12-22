@@ -163,12 +163,13 @@
       const room = PREFIX + '-' + code, ref = this.db.ref('rooms/' + room);
       const snap = await timeout(ref.child('players').once('value'), 10000, BLOCKED); let n = 0, tm = [0, 0], hj = Infinity, hs = 0, hm = '';
       const own = snap.val() && snap.val()[this.uid]; if (own && !res && own.j && this.now() - (+own.ts || 0) < 6000) throw new Error('This browser is already in a room. Use that tab, or close it and try again in a few seconds.');      // (one sign-in for all its tabs: they would share one soldier)
-      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; if ((+v.j || 0) < hj) { hj = +v.j || 0; hs = v.sz | 0; hm = mapOf(v.mp) || 'hamlet'; } } });
+      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; if ((+v.j || 0) < hj) { hj = +v.j || 0; hs = v.sz | 0; hm = v.mp === undefined ? 'hamlet' : mapOf(v.mp) || '?'; } } });
       if (n) size = clamp(hs || TV.perTeam, 1, TV.perTeam); if (pub) size = TV.perTeam;      // (an empty room: yours, at the size you last chose)
+      if (n && !res && !pub && hm === '?') throw new Error('This match needs the newest version. Reload the page.');
       if (n && !res && !pub && hm !== MAP) { reopen(hm, { c: code }); return false; }      // (his room is on the other map: this page opens again on it, and comes straight in)
       if (n >= size * 2) throw new Error(T('That room is full. Try another code.'));
       this.room = room; this.code = code; this.pub = !!pub; this.gone = false; this.looseT = performance.now() + 10000; round = null; this.others.clear(); this.j = res && res.j ? res.j : Math.round(this.now()); me.tm = res && res.j ? (res.tm ? 1 : 0) : tm[1] < tm[0] ? 1 : 0;
-      this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: ref.child('round') };
+      this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: MAP === 'hamlet' ? ref.child('round') : ref.child('round').child(MAP) };      // (a match on another map stands one step further in: a page opened before there were two maps sees no match there, and waits in the room instead of walking the wrong map)
       await timeout(this.put(), 10000, BLOCKED);
       const up = (s) => { if (s.key !== this.uid) onNode(s.key, s.val()); };
       this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
@@ -242,7 +243,7 @@
     if (!v || typeof v !== 'object' || !+v.j) return;      // (no j: what is left of an entry the room has dropped, until he writes it whole again)
     const o = others.get(uid) || { j: +v.j > Net.now() - 216e5 && +v.j < Net.now() + 10000 ? +v.j : Math.round(Net.now()), snaps: [], lag: NetSmooth.lag(), sn: -1, life: -1, pup: null }; const was = o.tm;
     o.n = cleanName(v.n) || 'Para'; if (was === undefined || !inMatch(o) || v.rid !== o.rid) o.tm = v.tm === 1 ? 1 : 0; o.aw = !!v.aw;      // (nobody changes sides in a match)
-     o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || ''; o.sz = clamp(v.sz | 0, 0, TV.perTeam); o.mp = mapOf(v.mp) || 'hamlet';
+     o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || ''; o.sz = clamp(v.sz | 0, 0, TV.perTeam); o.mp = v.mp === undefined ? 'hamlet' : mapOf(v.mp) || '?'; o.old = v.mp === undefined;
     o.ck = typeof v.ck === 'string' && /^[0-9a-z]{3}$/.test(v.ck) ? v.ck : ''; if (o.ck && MO.needLooks) MO.needLooks();
     if (!others.has(uid)) { others.set(uid, o); if (MP.state === 'match') say(T('{n} joined', { n: o.n })); }
     if (was !== undefined && was !== o.tm && o.pup) dropPup(o);      // (changed sides: he is made again in the other uniform)
@@ -422,7 +423,7 @@
     for (let m = 0; m < 1 << n; m++) { const q = gap(m); if (Math.abs(2 * q.c - n) > 1 || q.c > size || n - q.c > size) continue; if (!best || q.g < best.g - 0.01 || (q.g < best.g + 0.01 && q.mv < best.mv)) { best = q; bm = m; } }
     return best && (was.g - best.g >= 3 || Math.abs(2 * was.c - n) > 1) ? all.filter((r, i) => ((bm >> i) & 1) !== r.tm).map((r) => r.uid) : [];
   }
-  const present = () => { const all = [{ uid: Net.uid, tm: me.tm, j: Net.j }]; for (const [uid, o] of others) if (Net.here(o)) all.push({ uid: uid, tm: o.tm, j: o.j }); return all; };
+  const present = () => { const all = [{ uid: Net.uid, tm: me.tm, j: Net.j }]; for (const [uid, o] of others) if (Net.here(o) && !(o.old && MAP !== 'hamlet')) all.push({ uid: uid, tm: o.tm, j: o.j }); return all; };
   /* it is over: the scores, then back to the lobby */
   /* what the earned looks count: a match played to its end against somebody. Kept only for a player who has the Locker. */
   function tally() { if (!MO.locker || !MO.locker.may() || ![...others.values()].some((o) => inMatch(o) && Net.here(o) && o.tm !== me.tm)) return;
@@ -520,10 +521,10 @@
     MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) return;
     const host = Net.hostId(), list = [{ uid: Net.uid, n: me.name, tm: me.tm, j: Net.j, me: true }]; for (const [uid, o] of others) if (Net.here(o)) list.push({ uid: uid, n: o.n, tm: o.tm, j: o.j, in: inMatch(o) && round && round.st === 'play' });
     const isHost = host === Net.uid, ho = others.get(host), on0 = MP.leaving;
-    if (!isHost && ho && !Net.pub && ho.mp !== MAP && !on0 && performance.now() > backT) { reopen(ho.mp, { c: Net.code, j: Net.j, tm: me.tm }); return; }
+    if (!isHost && ho && !Net.pub && ho.mp !== '?' && !ho.old && ho.mp !== MAP && !on0 && performance.now() > backT) { reopen(ho.mp, { c: Net.code, j: Net.j, tm: me.tm }); return; }
     if (!isHost && ho && ho.sz && ho.sz !== size) size = ho.sz;      // the host's size is the room's
     if (isHost && MP.sent !== size) { MP.sent = size; Net.upd({ sz: size }); }      // (also when the host left and it fell to you)
-    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate) + host + size + going() + Net.pub + (round ? round.id + round.st : '') + evenOn + !!last; if (key === MP.lk) return; MP.lk = key;
+    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '') + ((others.get(r.uid) || {}).mp || '') + !!(others.get(r.uid) || {}).old).join() + !!(MO.looks && MO.looks.plate) + host + size + going() + Net.pub + (round ? round.id + round.st : '') + evenOn + !!last; if (key === MP.lk) return; MP.lk = key;
     $('mp-code-k').textContent = T(Net.pub ? 'Quick match' : 'Room'); $('mp-code-l').textContent = Net.pub ? '' : Net.code; $('mp-copy').hidden = Net.pub; $('mp-start').textContent = T(Net.pub ? 'Practice now' : 'Start the match');
     for (let t = 0; t < 2; t++) { const c = $('mp-t' + t); c.textContent = ''; c.className = 'mp-col ' + (t === me.tm ? 'f' : 'e'); c.appendChild(el('h3', '', T(TEAMS[t]) + (t === me.tm ? '  ·  ' + T('your side') : '')));
       const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
@@ -536,6 +537,8 @@
     $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T('Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
     const mv = isHost && !on && !Net.pub ? evenOut(present()) : [], eb = $('mp-even'); if (!mv.length) evenOn = false; eb.hidden = !mv.length; eb.classList.toggle('sel', evenOn); eb.setAttribute('aria-pressed', String(evenOn));
     if (mv.length) $('mp-wait').textContent = evenOn ? T('When you start, these change sides: {n}.', { n: mv.map(nameOf).join(', ') }) : T('The last match was one-sided. You can even the sides before the next one.');
+    const od = MAP === 'hamlet' ? [] : list.filter((r) => !r.me && others.get(r.uid).old); if (od.length) $('mp-wait').textContent = T('{n} has an older copy of this page and can\'t come to this map. Ask them to reload it.', { n: od.map((r) => r.n).join(', ') });
+    if (!isHost && ho && ho.mp === '?') $('mp-wait').textContent = T('This match needs the newest version. Reload the page.');      // (the room went to a map this page has never heard of)
     $('mp-start').disabled = over && !evenOn;
   }
   const err = (t) => { $('mp-err').textContent = t || ''; }, note = (t) => { const e = $('mp-note'); if (e) { e.textContent = t ? T(t) : ''; e.hidden = !t; } };
