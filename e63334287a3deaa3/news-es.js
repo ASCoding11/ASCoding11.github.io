@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New game: Long Hunt": "Juego nuevo: Long Hunt",
+    "Long Hunt": "Long Hunt",
+    "Sniper": "Francotirador",
+    "One rifle, 20 hunts and four wild places: find the right animal, read the wind and make the shot.": "Un rifle, 20 cacerías y cuatro lugares salvajes: busca al animal correcto, lee el viento y acierta el tiro.",
+    "Bullets drop and drift on the way, so use the marks in the scope, and hold your breath to steady it.": "Las balas caen y se desvían en el camino: usa las marcas de la mira y aguanta la respiración para afinarla.",
+    "Herds run when they hear you, wolves go for the sheep, and a wounded buffalo comes for you.": "Las manadas huyen al oírte, los lobos van por las ovejas y un búfalo herido viene por ti.",
+    "Earn stars and money to open new places and fit a better barrel, scope and muffler.": "Gana estrellas y dinero para abrir lugares nuevos e instalar mejor cañón, mira y silenciador.",
+    "Open Season gives you three minutes to set a score for the leaderboard.": "Temporada abierta te da tres minutos para dejar tu puntaje en la tabla de posiciones.",
     "ascoding11.com opens straight on the home page": "ascoding11.com se abre directamente en la página de inicio",
     "No more showcase page first: ascoding11.com now takes you right to the home page, and old showcase links go there too.": "Se acabó pasar primero por la vitrina: ascoding11.com te lleva directo a la página de inicio, y los enlaces antiguos a la vitrina también.",
     "Backrooms 1v1–4v4: real hazmat suits, a scarier Entity and a rebuilt Level 0": "Backrooms 1v1–4v4: trajes de protección de verdad, una Entidad más siniestra y un Nivel 0 reconstruido",

@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.133', title: 'New game: Long Hunt', kind: 'game',
+     games: ['Long Hunt:longhunt'], img: 'm/thumbs/longhunt.jpg', tags: ['Long Hunt', 'Sniper'], items: [
+      'One rifle, 20 hunts and four wild places: find the right animal, read the wind and make the shot.',
+      'Bullets drop and drift on the way, so use the marks in the scope, and hold your breath to steady it.',
+      'Herds run when they hear you, wolves go for the sheep, and a wounded buffalo comes for you.',
+      'Earn stars and money to open new places and fit a better barrel, scope and muffler.',
+      'Open Season gives you three minutes to set a score for the leaderboard.']},
     {date: '2026-12-21', version: '2.132.1', title: 'ascoding11.com opens straight on the home page', kind: 'fix',
      items: [
       'No more showcase page first: ascoding11.com now takes you right to the home page, and old showcase links go there too.']},
