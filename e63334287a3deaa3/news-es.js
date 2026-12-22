@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms Escape: the thing in Level 0 is worse up close": "Backrooms Escape: la cosa del Nivel 0 es peor de cerca",
+    "A far scarier monster": "Un monstruo mucho más aterrador",
+    "The monster is rebuilt from the bones out: a starved black body with ribs and a spine you can count, long grasping hands and a jaw that tears open.": "El monstruo está rehecho desde los huesos: un cuerpo negro y hambriento con costillas y columna que puedes contar, manos largas y una mandíbula que se desgarra al abrirse.",
+    "Level 0 looks real now: peeling wallpaper, leaking ceiling tiles, damp carpet, and light that spills through every doorway.": "El Nivel 0 ahora parece real: papel tapiz que se despega, techos con goteras, alfombra húmeda y luz que se cuela por cada puerta.",
+    "You can see the flashlight in your hand, and on computers it throws real shadows.": "Ahora ves la linterna en tu mano, y en computadoras proyecta sombras de verdad.",
+    "The tapes are real video cassettes with glowing reels, almond water comes in proper bottles, and the exit is a heavy steel fire door.": "Las cintas son videocasetes de verdad con carretes que brillan, el agua de almendras viene en botellas y la salida es una pesada puerta de acero contra incendios.",
+    "Backrooms Escape": "Backrooms Escape",
     "Sloped now drops through a whole city at night": "Sloped ahora cae por toda una ciudad de noche",
     "A whole city below you": "Toda una ciudad bajo tus pies",
     "Look down: streets full of traffic, a river, highways and flying cars, with six kinds of skyscraper rushing past.": "Mira abajo: calles llenas de tráfico, un río, autopistas y autos voladores, con seis tipos de rascacielos que pasan a toda velocidad.",

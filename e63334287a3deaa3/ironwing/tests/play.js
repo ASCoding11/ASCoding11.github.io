@@ -8,6 +8,11 @@
    Everything goes through the ?test hooks (window.__IW__) and the game's own inputs, stepped without waiting.
    landing   by hand with the mouse, direct mouse and touch; what must still go wrong; the wire holds whatever you do to the
              stick; short landings still catch it; auto-land is quick, hands back control and is left alone by fighters.
+   helper    the mouse helper: the nose keeps up with a moving circle, hard turns hold their height, a dive at a target stays
+             yours until the last safe moment, and the sea and a mountain range are still cleared with the aim held into them.
+   rockets   with the HUD's rocket mark on a flak pit, a rocket from under either wing hits it, from 400 to 1,100 m.
+   keys      with the mouse still, the arrows and A D fly a turn that holds when you let go; with it moving, they roll as before.
+   drones    the fleet leaves Flight School's target drones to you.
    fight     enemy fighters can be beaten: no faster than you flat out, slower round a long turn, and only 1 / 2 / 3 on you at
              once; a new save starts on Recruit and a saved difficulty is left alone.
    ending    pausing just after a win or a death still brings the results or the failed screen.
@@ -72,6 +77,50 @@ const PARTS = {
     p = await open(b, { touch: true, vp: { width: 844, height: 390 } });
     for (const o of [{ mode: 'touch', slope: 3.5 }, { mode: 'touch', slope: 3.5, pull: 1 }]) { r = await land(o); ok(r.end === 'landed', 'touch: a hand landing ' + JSON.stringify(o), r); }
     ok(!p.errs.length, 'no errors on touch', p.errs); await p.context().close();
+  },
+  async helper(b) {
+    const p = await open(b);
+    for (const [kind, id, v, lag, near] of [['Kestrel', 'atoll', 125, 1, 420], ['jet', 'narrows', 200, 2.2, 620]]) { await start(p, id);
+      const r = await p.evaluate(([kind, v]) => { __IW__.god(true); const D = Math.PI / 180, P = IW.player, C = IW.camera, out = { died: 0 }; for (const e of IW.units.planes) if (!e.isPlayer) e.gone = true; __IW__.step(2); IW.input.sim('thrUp', true); __IW__.step(120); IW.input.sim('thrUp', false);
+        const aim = (h, e) => C.aim.set(Math.sin(h) * Math.cos(e), Math.sin(e), Math.cos(h) * Math.cos(e)), put = y => __IW__.teleport(-30000, y, -30000, 0, 0, 1, v), off = () => C.aim.angleTo(P.fwd()) / D;
+        put(1200); let lo = 1e9; for (let i = 0; i < 16 * 60; i++) { aim(Math.min(180, i * 2) * D, 0); __IW__.step(1); lo = Math.min(lo, P.pos.y); } out.lost = Math.round(1200 - lo); out.end = +off().toFixed(1);
+        put(1500); let sum = 0; for (let i = 0; i < 14 * 60; i++) { aim(i / 5 * D, 0); __IW__.step(1); if (i >= 8 * 60) sum += off() / 360; } out.lag = +sum.toFixed(2);
+        put(1500); aim(8 * D, 0); let over = 0; for (let i = 0; i < 360; i++) { __IW__.step(1); over = Math.max(over, Math.atan2(P.fwd().x, P.fwd().z) / D - 8); } out.overshoot = +over.toFixed(1);
+        out.dives = [15, 30, 50].map(dive => { put(900 + dive * 20); let low = 1e9, at = null, on = 0; for (let i = 0; i < 3600 && P.alive; i++) { aim(0, -dive * D); __IW__.step(1); low = Math.min(low, P.pos.y); if (off() < 2.5) on++; if (at == null && on > 30 && off() > 6) at = Math.round(P.pos.y / Math.sin(dive * D)); if (at != null && P.vel.y > 0) break; } if (!P.alive) out.died++; return [at, Math.round(low)]; });
+        if (kind === 'jet') for (const x of [-5000, -3500, -2200, 2200, 3500, 5000]) for (const y of [150, 350, 600]) { if (!P.alive) break; __IW__.teleport(x, y, 4800, 0, 0, 1, v); for (let i = 0; i < 45 * 60 && P.alive; i++) { aim(0, -2 * D); __IW__.step(1); } if (!P.alive) { out.died++; out.hill = [x, y]; } }
+        return out; }, [kind, v]);
+      ok(r.lost < 20 && r.end < 3, kind + ': a hard turn right round holds its height', r); ok(r.lag < lag, kind + ': the nose keeps up with a circle moving 12 degrees a second (within ' + lag + ')', r.lag); ok(r.overshoot < 1.2, kind + ': and does not swing past a small correction', r.overshoot);
+      ok(r.dives.every(d => d[0] < near), kind + ': dives of 15, 30 and 50 degrees stay yours to within ' + near + ' m', r.dives); ok(!r.died && r.dives.every(d => d[1] > 12), kind + ': and still miss the sea' + (kind === 'jet' ? ', and the hills' : ''), r); }
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async rockets(b) {
+    const p = await open(b); await start(p, 'reefraid');
+    const r = await p.evaluate(() => { __IW__.god(true); const V = THREE.Vector3, P = IW.player, pit = IW.units.byTag('flak')[0], out = {}; pit.damage = () => {}; for (const e of IW.units.planes) if (!e.isPlayer) e.gone = true; __IW__.step(2); if (!IW.combat.predictRocket) return { none: 'no rocket mark in this build' };
+      const at = pit.pos.clone(); at.y += pit.hy * 0.5;
+      for (const d of [400, 700, 1100]) for (const wing of [0, 1]) { const from = at.clone().add(new V(-Math.cos(0.21) * d, Math.sin(0.21) * d, 0)); let up = 0, side = 0, r = null;
+        for (let n = 0; n < 12; n++) { const a = at.clone().add(new V(0, up, side)).sub(from).normalize(); __IW__.teleport(from.x, from.y, from.z, a.x, a.y, a.z, 125); r = IW.combat.predictRocket(P); if (r.hit === pit) break; const k = d / Math.max(50, r.p.distanceTo(from)), hit = from.clone().add(r.p.clone().sub(from).multiplyScalar(k)); up += (at.y - hit.y) * 0.8; side += (at.z - hit.z) * 0.8; }
+        const h0 = IW.mission.stats.rocketHits; P.rkN = wing; IW.combat.rocket(P); __IW__.teleport(from.x, from.y + 900, from.z, -1, 0, 0, 125); __IW__.step(300); out[d + (wing ? ' right' : ' left')] = [r.hit === pit, IW.mission.stats.rocketHits - h0]; }
+      return out; });
+    ok(!r.none && Object.values(r).every(x => x[0]), 'the mark finds the pit from 400, 700 and 1,100 m', r); ok(!r.none && Object.values(r).every(x => x[1] === 1), 'and the rocket, from either wing, hits what the mark is on', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async keys(b) {
+    const p = await open(b); await start(p, 'atoll');
+    const fly = (keys, moving, s) => p.evaluate(([keys, moving, s]) => { __IW__.god(true); const D = 180 / Math.PI, P = IW.player; for (const e of IW.units.planes) if (!e.isPlayer) e.gone = true; __IW__.teleport(-20000, 1500, -20000, 0, 0, 1, 120); P.throttle = 1; IW.camera.mouse(moving ? 1 : 0, 0); __IW__.step(moving ? 30 : 240);
+      const hd = () => Math.atan2(P.fwd().x, P.fwd().z) * D, h0 = hd(), aim0 = IW.camera.aim.clone(); let bank = 0; for (const a of keys) IW.input.sim(a, true); for (let i = 0; i < s * 60; i++) { if (moving) IW.camera.mouse(0, 0); __IW__.step(1); bank = Math.max(bank, Math.abs(P.bank() * D)); } const aimMoved = IW.camera.aim.angleTo(aim0) * D; for (const a of keys) IW.input.sim(a, false); const y = P.pos.y;
+      const wrap = d => ((d + 540) % 360) - 180, right = -wrap(hd() - h0); __IW__.step(180); const after = -wrap(hd() - h0); return { right: Math.round(right), after3s: Math.round(after), bank: Math.round(bank), level: Math.round(P.bank() * D), climb: Math.round(Math.asin(P.fwd().y) * D), rose: Math.round(P.pos.y - 1500), aimMoved: Math.round(aimMoved) }; }, [keys, moving, s]);
+    let r = await fly(['rollR'], false, 4); ok(r.right > 45 && Math.abs(r.after3s - r.right) < 12 && Math.abs(r.level) < 12 && Math.abs(r.rose) < 120, 'D for four seconds turns right, and the new heading holds', r);
+    r = await fly(['rollL2'], false, 4); ok(r.right < -45 && Math.abs(r.after3s - r.right) < 12, 'left arrow turns left', r);
+    r = await fly(['pitchUp'], false, 3); ok(r.climb > 12 && r.rose > 60 && Math.abs(r.level) < 12, 'down arrow climbs, and keeps climbing', r);
+    r = await fly(['rollR'], true, 1); ok(r.aimMoved === 0 && r.bank > 60, 'with the mouse in use D still rolls and leaves the circle alone', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async drones(b) {
+    const p = await open(b); await start(p, 'school');
+    const r = await p.evaluate(() => { __IW__.god(true); const P = IW.player, U = IW.units; P.pos.y += 0; for (let i = 0; i < 4; i++) { const cv = U.ships.find(s => s.team === 'blue'), a = i * 1.57; U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: cv.pos.clone().add(new THREE.Vector3(Math.cos(a) * 900, 300, Math.sin(a) * 900)), dir: new THREE.Vector3(-Math.sin(a), 0, Math.cos(a)), home: cv.pos.clone(), ring: 900, tag: 'near' }); }
+      __IW__.step(60 * 60); const left = U.byTag('near').filter(d => d.alive), hp = left.reduce((s, d) => s + d.hp, 0), n = left.length; if (left[0]) left[0].damage(500, P, 'gun'); return { left: n, hp, mine: left[0] && !left[0].alive }; });
+    ok(r.left === 4 && r.hp === 88, 'a minute beside the fleet leaves four drones untouched', r); ok(r.mine, 'and your own guns still bring one down', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async fight(b) {
     for (const [name, sv, is] of [['a new save starts on Recruit', null, 0], ['a saved Regular stays Regular', 1, 1], ['a saved Veteran stays Veteran', 2, 2]]) {

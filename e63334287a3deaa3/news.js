@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.146', title: 'Backrooms Escape: the thing in Level 0 is worse up close', kind: 'feature',
+     cover: 'A far scarier monster', tags: ['Backrooms Escape'], items: [
+      'The monster is rebuilt from the bones out: a starved black body with ribs and a spine you can count, long grasping hands and a jaw that tears open.',
+      'Level 0 looks real now: peeling wallpaper, leaking ceiling tiles, damp carpet, and light that spills through every doorway.',
+      'You can see the flashlight in your hand, and on computers it throws real shadows.',
+      'The tapes are real video cassettes with glowing reels, almond water comes in proper bottles, and the exit is a heavy steel fire door.']},
     {date: '2026-12-22', version: '2.145', title: 'Sloped now drops through a whole city at night', kind: 'feature',
      cover: 'A whole city below you', tags: ['Sloped'], items: [
       'Look down: streets full of traffic, a river, highways and flying cars, with six kinds of skyscraper rushing past.',

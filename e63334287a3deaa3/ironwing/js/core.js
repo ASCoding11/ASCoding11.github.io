@@ -52,7 +52,7 @@
       converge: 380                    // m, wing guns cross here
     },
     bomb: { speed: 0, drag: 0.012, direct: 700, near: 260, nearR: 26, landR: 34, landDmg: 420 },   // dmg per hit, radii in m
-    rocket: { speed: 60, boost: 320, burn: 1.1, dmg: 150, r: 11, life: 5 },   // m/s added at launch, m/s gained while burning, s
+    rocket: { speed: 60, boost: 320, burn: 1.1, dmg: 150, r: 11, life: 5, converge: 600 },   // m/s added at launch, m/s gained while burning, s; m where the two wings' rockets meet
     torpedo: { speed: 22, dmg: 420, life: 70 },
     flak: { speed: 650, r: 32, dmg: 34, cool: 2.4, range: 4200 },     // heavy AA: m/s shell, m burst radius, s between rounds
     light: { speed: 800, rate: 7, dmg: 1.6, range: 1700, spread: 0.012 },   // light AA cannon
@@ -66,10 +66,10 @@
       floor: 90                                             // m, AI never flies lower than this unless it means to
     },
     diff: [                                                 // Recruit, Regular, Veteran
-      // aiTurn: how hard enemy fighters turn; onYou: how many of them attack you at once; hitYou, hitWing: what your rounds and
-      // your wingmen's do to an enemy fighter (so most of the kills are yours to take)
-      { aiAim: 0.45, dmgTaken: 0.5, aiTurn: 0.5, onYou: 1, hitYou: 1.8, hitWing: 0.5, aaAim: 0.55, assist: 1.4 },
-      { aiAim: 0.52, dmgTaken: 0.65, aiTurn: 0.52, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.6, assist: 1 },
+      // aiTurn: how hard enemy fighters turn; onYou: how many of them attack you at once; hitYou: what your rounds do to an
+      // enemy fighter; hitWing: what your wingmen's do to any enemy aircraft (so most of the kills are yours to take)
+      { aiAim: 0.45, dmgTaken: 0.5, aiTurn: 0.5, onYou: 1, hitYou: 1.8, hitWing: 0.5, aaAim: 0.42, assist: 1.4 },
+      { aiAim: 0.52, dmgTaken: 0.65, aiTurn: 0.52, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.55, assist: 1 },
       { aiAim: 1.05, dmgTaken: 1.45, aiTurn: 0.85, onYou: 3, hitYou: 1, hitWing: 0.8, aaAim: 1.1, assist: 0.6 }
     ],
     cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7 },  // m behind, m above, degrees, degrees at top speed, 1/s
