@@ -24,10 +24,13 @@
  * PRESTIGE. prestige(value, unit) = floor(10 * sqrt(value / unit)), unit 1e6 by default ($1M = 10, $100M = 100).
  *
  * SAVING. store(key, version, migrate) gives { load(), save(obj), wipe(), exportText(obj), importText(text) }.
- * save() writes the object (with v = version and savedAt) to localStorage[key], after moving the last good save to
+ * save() writes the object (with v and savedAt) to localStorage[key], after moving the last good save to
  * key + ':bak'; load() reads key, falls back to the backup if the main one is missing or broken, runs migrate(obj, v)
  * for older versions, and returns null when there is nothing (or storage is blocked: the game then just plays without
  * saving). exportText / importText are a copy-paste code (base64 JSON) for moving a save between browsers.
+ * v is the store's version, or the object's own v where that is higher: a game that numbers its saves itself (Idle Mine
+ * Tycoon's are v 3 in a version 1 store) gets its own number back. Until December 2026 the store wrote its version over it,
+ * so a save with v 1 can still be one of those newer ones: tell its age from the fields it has.
  *
  * ONE TAB AT A TIME. Two tabs of the same game each hold their own copy of the save, so the older one would write over
  * the newer one's progress (and over cash the player paid for). One line, straight after the game has loaded its save:
@@ -152,6 +155,7 @@
   function ls() { try { return root.localStorage || null; } catch (e) { return null; } }
   function parse(s) { if (!s) return null; try { var o = JSON.parse(s); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
   T.store = function (key, version, migrate) {
+    function verOf(o) { return typeof o.v === 'number' && isFinite(o.v) && o.v > version ? o.v : version; }
     var api = {
       ok: true,
       key: key,
@@ -162,12 +166,12 @@
         var o = parse(raw) || parse(bak);
         if (!o) return null;
         if (migrate && (o.v || 0) < version) { try { o = migrate(o, o.v || 0) || o; } catch (e) {} }
-        o.v = version;
+        o.v = verOf(o);
         return o;
       },
       save: function (obj) {
         var st = ls(); if (!st) { api.ok = false; return false; }
-        obj.v = version; obj.savedAt = Date.now();
+        obj.v = verOf(obj); obj.savedAt = Date.now();
         var s;
         try { s = JSON.stringify(obj); } catch (e) { return false; }
         try {
@@ -180,7 +184,7 @@
       wipe: function () { var st = ls(); if (!st) return; try { st.removeItem(key); st.removeItem(key + ':bak'); } catch (e) {} },
       exportText: function (obj) {
         var copy = {}; for (var k in obj) copy[k] = obj[k];
-        copy.v = version;
+        copy.v = verOf(copy);
         var s = JSON.stringify(copy);
         try { return (root.btoa ? root.btoa(unescape(encodeURIComponent(s))) : Buffer.from(s, 'utf8').toString('base64')); } catch (e) { return ''; }
       },

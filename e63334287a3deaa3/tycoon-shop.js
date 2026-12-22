@@ -69,9 +69,9 @@
     ],
     motherlode: [
       { id: 'x2', name: '2x Profits', rbx: 449, ico: 'x2', desc: 'Every ore sale pays double, for good.' },
-      { id: 'auto', name: 'Auto-Run', rbx: 299, ico: 'auto', desc: 'Every shaft, the lift and the warehouse run themselves, no manager needed.' },
-      { id: 'speed', name: 'Faster Crews', rbx: 199, ico: 'speed', desc: 'Miners, haulers and the lift move 50% faster.' },
-      { id: 'storage', name: 'Deep Bins', rbx: 149, ico: 'box', desc: 'Every shaft bin and surface store holds twice as much.' },
+      { id: 'auto', name: 'Auto-Run', rbx: 299, ico: 'auto', desc: 'Every shaft, the lift and the minecart run themselves, no managers needed. Nobody slacks off or stops for coffee.' },
+      { id: 'speed', name: 'Faster Crews', rbx: 199, ico: 'speed', desc: 'Miners, the lift and the minecart move 50% faster.' },
+      { id: 'storage', name: 'Deep Bins', rbx: 149, ico: 'box', desc: 'Every shaft’s crate and the ore pile hold twice as much.' },
       { id: 'offline', name: 'Idle Pro', rbx: 199, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
       { id: 'lift', name: 'Express Lift', rbx: 249, ico: 'lift', desc: 'The lift carries twice as much, in a gold-trimmed cage.' }
     ],
@@ -96,9 +96,10 @@
   ];
   var crewDesc = {
     heartwood: 'Room for 1 more lumberjack in each area, 1 more carrier, forklift driver and foreman. You still pay each hire in game cash.',
-    motherlode: 'Room for 1 more hired miner in every shaft. You still pay each hire in game cash.',
-    gearhead: 'Room for 1 more of every kind of employee you have unlocked. You still pay each hire in game cash.'
+    motherlode: 'Room for 1 more hired hand in every shaft, +25% output each. You still pay each hire in game cash.',
+    gearhead: 'Room for 1 more of every kind of helper you have unlocked. You still pay each hire in game cash.'
   };
+  var crewHead = { heartwood: 'More helpers: past the usual max', motherlode: 'More hired hands: past the usual max', gearhead: 'More helpers: past the usual max' };
   // Each game gets its own copy of the shared passes, so a live price change for one game's pass (reprice, below) stays in
   // that game.
   Object.keys(PASSES).forEach(function (g) { PASSES[g] = PASSES[g].concat(SHARED.map(function (x) { var c = {}; for (var k in x) c[k] = x[k]; if (!c.desc) c.desc = crewDesc[g]; return c; })); });
@@ -142,8 +143,8 @@
   var CATALOG = { usdToMangos: usdToMangos, MPE: MPE, GAMES: GAMES, PASSES: PASSES, PRODUCTS: PRODUCTS, reprice: reprice };
 
   var api = window.TycoonShop = { CATALOG: CATALOG };
-  var hasLS = true; try { hasLS = !!window.localStorage; } catch (e) {}   // blocked storage throws: the shop still runs, it just remembers nothing
-  if (!window.document || !document.createElement || !hasLS || /^build$/.test((window.location || {}).hostname)) return;   // server-data.js reads CATALOG only
+  // (Blocked or missing storage doesn't stop the shop: every use of it below is guarded, it just remembers nothing.)
+  if (!window.document || !document.createElement || /^build$/.test((window.location || {}).hostname)) return;   // server-data.js reads CATALOG only
 
   // ---------------------------------------------------------------- state
   var API = /(^|\.)ascoding11\.com$/.test(location.hostname) ? '/api/' : 'https://ascoding11.com/api/';
@@ -286,15 +287,16 @@
   function svg(k, cls) { return '<svg class="' + (cls || 'ts-i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[k] || '') + '</svg>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function emStr(n) { return L(n === 1 ? '{n} emerald' : '{n} emeralds', { n: n }); }
+  function mgStr(n) { return L(n === 1 ? '{n} mango' : '{n} mangos', { n: n }); }
   // An item's price: in mangos for the server, as words for the confirm step, and as a short chip for buttons.
   var GEM = '\uD83D\uDC8E', MANGO = '\uD83E\uDD6D';
   function mangosOf(it) { return it.mg ? it.mg : it.em * MPE; }
-  function priceWords(it) { return it.mg ? L(it.mg === 1 ? '{n} mango' : '{n} mangos', { n: it.mg }) : emStr(it.em); }
+  function priceWords(it) { return it.mg ? mgStr(it.mg) : emStr(it.em); }
   function priceChip(it) { return it.mg ? MANGO + ' ' + it.mg : GEM + ' ' + it.em; }
   function balStr(m) {
     if (SV.captain) return L('Captain: free');
     var e = Math.floor(m / MPE), r = m - e * MPE;
-    return r ? L('{e} emeralds {m} mangos', { e: e, m: r }) : emStr(e);
+    return r ? (e ? emStr(e) + ' ' : '') + mgStr(r) : emStr(e);
   }
 
   var CSS = '.ts-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef2ef;user-select:none;-webkit-user-select:none}' +
@@ -310,7 +312,7 @@
     '.ts-it .ts-i{width:30px;height:30px;flex:none;color:#7ff0b0;background:rgba(60,220,140,.12);border-radius:9px;padding:5px;box-sizing:border-box}' +
     '.ts-it b{display:block;font-size:15px}.ts-it small{display:block;color:#b9c8c0;font-weight:500;font-size:12.5px;margin:2px 0 7px}.ts-it em{font-style:normal;color:#ffd77a;font-size:12.5px;display:block;margin:-4px 0 6px}' +
     '.ts-b{border:0;border-radius:9px;padding:7px 12px;font:inherit;font-weight:800;cursor:pointer;background:#2fd384;color:#06210f;min-height:34px}.ts-b[disabled]{opacity:.5;cursor:default}.ts-b.sure{background:#ffcf4a;color:#2a1c00}.ts-b.own{background:transparent;color:#7ff0b0;border:1px solid rgba(60,220,140,.4)}' +
-    '.ts-b.alt{background:rgba(255,255,255,.1);color:#fff}.ts-msg{margin:8px 2px 0;min-height:18px;color:#ffd77a}.ts-msg.bad{color:#ff9a8a}' +
+    'a.ts-b{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}.ts-b.alt{background:rgba(255,255,255,.1);color:#fff}.ts-msg{margin:8px 2px 0;min-height:18px;color:#ffd77a}.ts-msg.bad{color:#ff9a8a}' +
     '.ts-ft{margin:12px 2px 0;color:#8ea398;font-weight:500;font-size:12px}.ts-ft a{color:#7ff0b0}' +
     '.ts-gate{padding:22px 6px;text-align:center}.ts-gate p{margin:0 0 12px;color:#c9d6cf;font-weight:500}' +
     '.ts-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483001;background:#12301f;color:#bfffd9;border:1px solid rgba(60,220,140,.5);border-radius:999px;padding:8px 16px;font:700 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .4s}' +
@@ -391,7 +393,7 @@
       };
       var mine = (PASSES[game] || []).filter(function (p) { return !/^crew/.test(p.id); }), crew = (PASSES[game] || []).filter(function (p) { return /^crew/.test(p.id); });
       h += '<div class="ts-h3" data-sec="passes">' + esc(L('Game passes: buy once, keep for good')) + '</div><div class="ts-grid">' + mine.map(passHtml).join('') + '</div>';
-      if (crew.length) h += '<div class="ts-h3">' + esc(L('More helpers: past the usual max')) + '</div><div class="ts-grid">' + crew.map(passHtml).join('') + '</div>';
+      if (crew.length) h += '<div class="ts-h3">' + esc(L(crewHead[game])) + '</div><div class="ts-grid">' + crew.map(passHtml).join('') + '</div>';
       h += '<div class="ts-h3">' + esc(L('Cash and boosts: buy any time')) + '</div><div class="ts-grid">';
       var secs = {};
       PRODUCTS.forEach(function (p) {
@@ -460,6 +462,7 @@
       busy = false;
       if (e.reason && e.reason !== 'server' && tag.cash > 0) setDue(what, 0);   // refused, so nothing is on its way (a lost connection may still have bought it)
       if (e.reason === 'price' && e.data && Object.prototype.hasOwnProperty.call(e.data, 'prices')) reprice(e.data.prices);
+      if (e.reason === 'funds' && e.data && e.data.need > 0) SV.balance = Math.max(0, tag.price - e.data.need);   // so Buy now offers emeralds instead
       render();
       if (e.reason === 'funds') msg(L(q ? 'You need {n} more.' : 'You need {n} more. Get emeralds below.', { n: balStr((e.data && e.data.need) || 0) }), true);
       else if (e.reason === 'signin') { SV.signedIn = false; render(); }
@@ -483,10 +486,14 @@
     var o = qb.offer || (qb.offer = quickOffer(qb.short)), p = o && prodOf(o.id);   // one offer for as long as the card is open
     if (!o) return '<div class="ts-q"><p>' + esc(L('That costs more than our biggest cash pack right now.')) + '</p><div class="ts-row"><button type="button" class="ts-b alt" data-a="full">' + esc(L('See the shop')) + '</button></div></div>';
     shown['prod:' + o.id] = { price: mangosOf(p), cash: o.cash };
+    // Not enough emeralds: the button goes to where they are sold (another tab; coming back to this one looks again).
+    var broke = !SV.captain && SV.balance < mangosOf(p), buyB = broke
+      ? '<a class="ts-b" href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a>'
+      : '<button type="button" class="ts-b" data-a="qbuy"' + (busy ? ' disabled' : '') + '>' + esc(L('Buy for {p}', { p: priceWords(p) })) + '</button>';
     return '<div class="ts-q"><p><b>' + esc(qb.label) + '</b><br>' + esc(L('You need {n} more.', { n: money(qb.short) })) + '</p>' +
       '<div class="ts-it">' + svg(p.ico) + '<div><b>' + esc(L(p.name)) + ': +' + esc(money(o.cash)) + '</b><small>' + esc(L('Pays for it right away. Any cash left over is yours.')) + '</small></div></div>' +
-      '<div class="ts-row"><button type="button" class="ts-b" data-a="qbuy"' + (busy ? ' disabled' : '') + '>' + esc(L('Buy for {p}', { p: priceWords(p) })) + '</button>' +
-      '<button type="button" class="ts-b alt" data-a="full">' + esc(L('More options')) + '</button></div><div class="ts-msg" id="ts-msg"></div></div>';
+      (broke ? '<p>' + esc(L('It costs {p} and you have {b}.', { p: priceWords(p), b: balStr(SV.balance) })) + '</p>' : '') +
+      '<div class="ts-row">' + buyB + '<button type="button" class="ts-b alt" data-a="full">' + esc(L('More options')) + '</button></div><div class="ts-msg" id="ts-msg"></div></div>';
   }
   api.quickOffer = function (short) { return api.available() ? quickOffer(short) : null; };
   api.quickBuy = function (short, label, done) {
@@ -541,7 +548,7 @@
     'Owner passes': 'Pases de dueño', 'On': 'Sí', 'Off': 'No',
     'On: as a captain you own every pass here for free.': 'Sí: como capitán tienes gratis todos los pases de este juego.',
     'Off: you play with only what your account bought, like everyone else.': 'No: juegas solo con lo que compró tu cuenta, como todos los demás.',
-    '{n} emerald': '{n} esmeralda', '{n} emeralds': '{n} esmeraldas', '{e} emeralds {m} mangos': '{e} esmeraldas {m} mangos',
+    '{n} emerald': '{n} esmeralda', '{n} emeralds': '{n} esmeraldas', 'It costs {p} and you have {b}.': 'Cuesta {p} y tienes {b}.',
     'Opening your wallet…': 'Abriendo tu billetera…', 'Sign in with Google': 'Iniciar sesión con Google', 'Try again': 'Reintentar',
     'Passes and boosts belong to your Google account, so they work on every device you sign in on.': 'Los pases y potenciadores son de tu cuenta de Google, así que funcionan en cualquier dispositivo donde inicies sesión.',
     'The shop isn’t open yet.': 'La tienda todavía no está abierta.', 'Sign in with Google to use the shop.': 'Inicia sesión con Google para usar la tienda.',
@@ -558,11 +565,11 @@
     'Every sale pays double, for good.': 'Cada venta paga el doble, para siempre.', 'Every ore sale pays double, for good.': 'Cada venta de mineral paga el doble, para siempre.',
     'Every job and every sale pays double, for good.': 'Cada trabajo y cada venta pagan el doble, para siempre.',
     'Money banks itself, and finished planks fly to you from a few steps away.': 'El dinero se guarda solo y las tablas terminadas vuelan hacia ti desde unos pasos.',
-    'Every shaft, the lift and the warehouse run themselves, no manager needed.': 'Cada pozo, el ascensor y el depósito funcionan solos, sin gerente.',
+    'Every shaft, the lift and the minecart run themselves, no managers needed. Nobody slacks off or stops for coffee.': 'Cada pozo, el ascensor y la vagoneta funcionan solos, sin gerentes. Nadie holgazanea ni para a tomar café.',
     'Pay from finished jobs and sales goes straight into your cash.': 'El pago de trabajos y ventas va directo a tu dinero.',
     'Every worker, truck and machine works 50% faster.': 'Cada trabajador, camión y máquina trabaja un 50% más rápido.',
-    'Miners, haulers and the lift move 50% faster.': 'Mineros, cargadores y el ascensor van un 50% más rápido.', 'Every employee works 50% faster.': 'Cada empleado trabaja un 50% más rápido.',
-    'Carry twice as much, and every pile and helper holds double.': 'Carga el doble, y cada pila y ayudante guarda el doble.', 'Every shaft bin and surface store holds twice as much.': 'Cada tolva y depósito de superficie guarda el doble.',
+    'Miners, the lift and the minecart move 50% faster.': 'Los mineros, el ascensor y la vagoneta van un 50% más rápido.', 'Every employee works 50% faster.': 'Cada empleado trabaja un 50% más rápido.',
+    'Carry twice as much, and every pile and helper holds double.': 'Carga el doble, y cada pila y ayudante guarda el doble.', 'Every shaft’s crate and the ore pile hold twice as much.': 'El cajón de cada pozo y el montón de mineral guardan el doble.',
     'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.': 'Ganancias mientras no estás al 100% en vez del 50%, hasta 6 horas en vez de 3.',
     'Your own axe or saw hits twice as hard, and shines gold.': 'Tu propia hacha o sierra pega el doble de fuerte y brilla dorada.',
     'The lift carries twice as much, in a gold-trimmed cage.': 'El ascensor lleva el doble, en una jaula con detalles dorados.',
@@ -574,11 +581,11 @@
     'All income doubled for 2 hours. Stacks with 2x Profits.': 'Todos los ingresos al doble por 2 horas. Se suma a Ganancias x2.',
     'Shop': 'Tienda', '{n} mango': '{n} mango', '{n} mangos': '{n} mangos',
     'Prices are in emeralds (7 for $0.99) and mangos (17 make an emerald). Tap a price, then tap again to confirm.': 'Los precios están en esmeraldas (7 por US$0,99) y mangos (17 hacen una esmeralda). Toca un precio y vuelve a tocarlo para confirmar.',
-    'More helpers: past the usual max': 'Más ayudantes: por encima del máximo', 'Extra Hands I': 'Manos extra I', 'Extra Hands II': 'Manos extra II', 'Extra Hands III': 'Manos extra III',
+    'More helpers: past the usual max': 'Más ayudantes: por encima del máximo', 'More hired hands: past the usual max': 'Más ayudantes contratados: por encima del máximo', 'Extra Hands I': 'Manos extra I', 'Extra Hands II': 'Manos extra II', 'Extra Hands III': 'Manos extra III',
     'Mega Profits': 'Megaganancias',
     'Room for 1 more lumberjack in each area, 1 more carrier, forklift driver and foreman. You still pay each hire in game cash.': 'Espacio para 1 leñador más en cada zona, 1 cargador, 1 montacarguista y 1 capataz más. Cada contratación se paga aparte con dinero del juego.',
-    'Room for 1 more hired miner in every shaft. You still pay each hire in game cash.': 'Espacio para 1 minero contratado más en cada pozo. Cada contratación se paga aparte con dinero del juego.',
-    'Room for 1 more of every kind of employee you have unlocked. You still pay each hire in game cash.': 'Espacio para 1 empleado más de cada tipo que tengas desbloqueado. Cada contratación se paga aparte con dinero del juego.',
+    'Room for 1 more hired hand in every shaft, +25% output each. You still pay each hire in game cash.': 'Espacio para 1 ayudante más en cada pozo, +25% de producción cada uno. Cada contratación se paga aparte con dinero del juego.',
+    'Room for 1 more of every kind of helper you have unlocked. You still pay each hire in game cash.': 'Espacio para 1 ayudante más de cada tipo que tengas desbloqueado. Cada contratación se paga aparte con dinero del juego.',
     'It keeps counting down while you are away.': 'Sigue corriendo mientras no estás.', 'A price just changed. Check it before you tap.': 'Un precio acaba de cambiar. Míralo antes de tocar.',
     'Another 2x on every sale. With 2x Profits, that is 4x.': 'Otro x2 en cada venta. Con Ganancias x2, es x4.',
     'Cash Bag': 'Bolsa de dinero', '5 minutes of your income, now.': '5 minutos de tus ingresos, ya.',

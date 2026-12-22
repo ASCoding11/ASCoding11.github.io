@@ -106,6 +106,19 @@ s.wipe(); ok(s.load() === null, 'wipe');
   globalThis.localStorage = real;
 }
 
+// ---- a game's own save number (Idle Mine Tycoon writes v 3 into a version 1 store)
+{
+  const seen = [], V = T.store('t:ver', 1, (o, v) => { seen.push(v); return o; });
+  V.save({ v: 3, cash: 1 }); ok(V.load().v === 3 && JSON.parse(mem['t:ver']).v === 3, 'the store keeps a game\u2019s own higher version');
+  ok(V.importText(V.exportText({ v: 3, cash: 1 })).v === 3, 'and so does the save text');
+  mem['t:ver'] = JSON.stringify({ v: 1, cash: 2, gid: 'x' }); ok(V.load().v === 1 && V.load().gid === 'x', 'a save already written with v 1 loads as it is');
+  V.save({ cash: 3 }); ok(V.load().v === 1, 'no number of its own: the store\u2019s');
+  for (const bad of ['9', NaN, Infinity, null, -2]) { V.save({ v: bad, cash: 4 }); ok(V.load().v === 1, 'a broken version (' + bad + ') becomes the store\u2019s'); }
+  ok(seen.length === 0, 'none of these is migrated'); mem['t:ver'] = JSON.stringify({ cash: 5 }); V.load(); ok(seen.join() === '0', 'a save from before versions still is');
+  const V2 = T.store('t:ver', 2, (o, v) => { o.from = v; return o; }); mem['t:ver'] = JSON.stringify({ v: 1, cash: 6 });
+  const up = V2.load(); ok(up.from === 1 && up.v === 2, 'and a lower one is migrated and moves up');
+}
+
 // ---- the shop (tycoon-shop.js) in a pretend page: what a button shows is what a tap buys
 async function shopTests() {
   const fs = require('fs'), vm = require('vm'), path = require('path');
@@ -116,7 +129,7 @@ async function shopTests() {
       appendChild(c) { c.parentNode = this; this.children.push(c); }, removeChild(c) { c.parentNode = null; this.children = this.children.filter(x => x !== c); }, remove() {}, querySelector(q) { return q === '#ts-msg' && /id="ts-msg"/.test(this.innerHTML) ? this.msg || (this.msg = mk()) : null; }, querySelectorAll: () => [] });
     const body = mk(), made = [];
     const document = { readyState: 'complete', visibilityState: 'visible', head: mk(), body, createElement: () => { const e = mk(); made.push(e); return e; }, getElementById: () => null, querySelectorAll: () => [], addEventListener() {}, dispatchEvent() {} };
-    const win = { document, navigator: { webdriver: true }, location: { hostname: 'localhost' }, localStorage: ls || { getItem: () => null, setItem() {}, removeItem() {} }, addEventListener() {}, CustomEvent: function () {},
+    const win = { document, navigator: { webdriver: true }, location: { hostname: 'localhost' }, localStorage: ls !== undefined ? ls : { getItem: () => null, setItem() {}, removeItem() {} }, addEventListener() {}, CustomEvent: function () {},
       setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, console, clock: 0, Date: { now: () => Date.now() + win.clock }, Tycoon: T, BackRoomWallet: { PAYMENTS: { enabled: true } }, Store: { user: async () => ({ getIdToken: async () => 't' }) },
       fetch: async (u, o) => { const r = server(o.body ? JSON.parse(o.body) : null); return { ok: r.status === 200, status: r.status, json: async () => r.body }; } };
     win.window = win;
@@ -171,6 +184,19 @@ async function shopTests() {
     ok(w.bal === 5000 - 238, 'and the new price is charged once it has been seen');
   }
   {
+    const inc = { v: 26.25 }, w = wallet({ bal: 32 }), P = page(w.answer, inc);      // 1 emerald and 15 mangos: too little for a crate
+    P.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle();
+    ok(/Get emeralds<\/a>/.test(P.html()) && !/data-a="qbuy"/.test(P.html()) && /It costs 7 emeralds and you have 1 emerald 15 mangos\./.test(P.html()), 'too few emeralds: Buy now offers emeralds, and says 1 emerald');
+    w.bal = 119; P.win.TycoonShop._test.adopt({ balance: w.bal, owned: [], grants: [] });
+    ok(/Buy for 7 emeralds/.test(P.html()) && !/Get emeralds/.test(P.html()), 'and the Buy button is back once there are enough');
+    w.answer = null; const X = wallet({ bal: 119 }), Y = page(b => b && b.what ? { status: 402, body: { reason: 'funds', error: 'x', need: 87, balance: 32 } } : X.answer(b), inc);
+    Y.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle(); Y.tap('qbuy'); await settle();
+    ok(/Get emeralds<\/a>/.test(Y.html()) && /You need 5 emeralds 2 mangos more\./.test(Y.msg()), 'the same when only the server knows: ' + Y.msg());
+    P.win.TycoonShop._test.adopt({ balance: 18, owned: [], grants: [] }); ok(/you have 1 emerald 1 mango\./.test(P.html()), 'one of each');
+    P.win.TycoonShop._test.adopt({ balance: 3, owned: [], grants: [] }); ok(/you have 3 mangos\./.test(P.html()), 'and no "0 emeralds" in front of mangos');
+    P.win.TycoonShop._test.adopt({ balance: 0, captain: true, owned: [], grants: [] }); ok(/data-a="qbuy"/.test(P.html()), 'a captain, who pays nothing, always gets the Buy button');
+  }
+  {
     const mem2 = {}, ls = { getItem: k => (k in mem2 ? mem2[k] : null), setItem: (k, v) => { mem2[k] = String(v); }, removeItem: k => { delete mem2[k]; } };
     const w = wallet({ drop: true }), P = page(w.answer, { v: 26.25 }, ls);
     P.win.TycoonShop.quickBuy(9600, 'Pad', () => {}); await settle(); P.tap('qbuy'); await settle();
@@ -187,6 +213,8 @@ async function shopTests() {
     const ctx = { document: { createElement: () => ({}), addEventListener() {}, querySelectorAll: () => [] }, navigator: {}, location: { hostname: 'localhost' }, addEventListener() {}, setInterval: () => 0, setTimeout: () => 0, clearTimeout() {} };
     const w = ctx.window = Object.create(ctx, { localStorage: { get() { throw new Error('denied'); } } });   // what a browser with site data blocked does
     vm.runInContext(src, vm.createContext(ctx)); ok(typeof w.TycoonShop.perksNow === 'function' && w.TycoonShop.perksNow('heartwood').x2 === false, 'blocked storage: the shop still loads');
+    const none = page(wallet().answer, { v: 1 }, null); ok(typeof none.win.TycoonShop.attach === 'function' && none.win.TycoonShop.perksNow('motherlode').auto === false, 'so does a browser with no storage at all');
+    ok(!C.PASSES.motherlode.some(p => /hauler|warehouse|surface store|shaft bin/.test(p.desc)) && /coffee/.test(C.PASSES.motherlode.find(p => p.id === 'auto').desc), 'the Mine\u2019s passes use its own words, and Auto-Run says nobody stops for coffee');
   }
 }
 
