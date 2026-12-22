@@ -75,6 +75,8 @@ window.WP_PREVIEW = true;
 <script src="js/basebody.js"></script>
 <script src="js/cast.js"></script>
 <script src="js/guardwear.js"></script>
+<script src="../shop/catalog/wet-paint.js"></script>
+<script src="js/looks.js"></script>
 <script src="js/lineup.js"></script>
 <script>
 if (!window.WP_LOCKED) (function () {
@@ -85,7 +87,7 @@ if (!window.WP_LOCKED) (function () {
   WP.lineup({
     fit: 19,
     cast: WP.CAST.filter(function (c) { return c.role === 'visitor'; }).map(function (c) { return member(c.id); })
-      .concat(WP.GUARDWEAR.map(function (o, i) { return member(guards[i % guards.length], o.id); })),
+      .concat(WP.GUARDWEAR.filter(function (o) { return !WP.LOCKER_PUBLIC || !o.later; }).map(function (o, i) { return member(guards[i % guards.length], o.id); })),
     words: function (def, es) {
       var c = entry(def), o = wear(def), e = es ? c.es : c; if (!o) return e;
       return { name: (es ? o.es : o).name, tag: es ? 'Conjunto de guardia' : 'Guard outfit', sub: def.name, bio: (es ? o.es : o).line, walk: e.walk, look: e.look,

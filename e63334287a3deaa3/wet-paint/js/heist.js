@@ -123,7 +123,7 @@
     function calm() { guards.forEach(function (g) { g.sus = 0; g.stops = []; g.path = null; g.why = ''; g.sees = false; if (g.mode !== 'round') { if (g.who) { crowd.back(g.who); g.who = null; } g.mode = 'round'; if (!g.p.gone) crowd.back(g.p); } }); heat = 0; crowd.gawp(null); WP.sound.chase(false); }
     function clear() {
       calm(); wary = false; if (rogues) { rogues.free(); rogues = null; } if (nabbed) { crowd.back(nabbed.p); nabbed = null; } WP.easel.shut(); painting = false; unlock(); job.fakes.forEach(function (f) { f.free(); }); halos.forEach(function (m) { o.scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); halos = []; ring.forEach(function (m) { m.visible = false; });
-      job.fakes = []; job.arrests = ARRESTS; job.pose = task = null; act = ''; out = 0; over = 0; next = null; hold = null; busy = 0; job.time = 0; job.by = null; job.gear.tube = job.gear.pad = job.gear.easel = false;
+      job.fakes = []; job.arrests = ARRESTS; job.pose = task = null; act = ''; out = 0; over = 0; next = null; hold = null; busy = 0; job.time = job.shook = 0; job.by = null; job.gear.tube = job.gear.pad = job.gear.easel = false;
     }
     function work(p) { return { p: p, id: p.id, step: 0, copy: null, fake: null, prog: 0, drawn: 0 }; }
     // the sketches of the three are worked out while the list is on the screen, one at a time
@@ -141,7 +141,7 @@
     function count(step) { return job.wanted.filter(function (w) { return w.step === step; }).length; }
     function got() { return count(3) + count(4); }
     function end(state, wait, pose) { job.state = state; over = wait; next = openEnd; job.pose = pose || null; WP.easel.shut(); WP.sound.chase(false); guards.forEach(function (g) { if (!pose || pose.anim !== 'caught') g.sus = 0; }); }
-    function away() { job.wanted.forEach(function (w) { if (w.step === 3) w.step = 4; }); job.gear.tube = false; end('away', 1.5, { anim: 'cheer', yaw: null }); WP.sound.play('away'); }
+    function away() { job.wanted.forEach(function (w) { if (w.step === 3) w.step = 4; }); job.gear.tube = false; end('away', 1.5, { anim: 'cheer', yaw: null }); WP.sound.play('away'); if (WP.locker) WP.locker.away(o.scene, pos); }
     function caught(g) {
       var pose = { anim: 'caught', yaw: Math.atan2(g.p.x - pos.x, g.p.z - pos.z) }; job.arrests--; job.by = g; end(job.arrests > 0 ? 'nabbed' : 'caught', 2.2, pose); if (job.arrests > 0) next = lockUp; hud();
       g.p.yaw = Math.atan2(pos.x - g.p.x, pos.z - g.p.z); g.p.go = 0; g.p.ctl.anim = 'reach'; WP.sound.play('caught');
@@ -262,7 +262,7 @@
     }
     function send(x, z, n) { guards.filter(function (g) { return !g.p.gone && (g.mode === 'round' || g.mode === 'look'); }).sort(function (a, b) { return Math.abs(a.p.x - x) + Math.abs(a.p.z - z) - Math.abs(b.p.x - x) - Math.abs(b.p.z - z); }).slice(0, n).forEach(function (g) { set(g, 'search'); g.stops = [{ x: x, z: z, t: 4, fake: true }]; }); }
     function alarm(f) { f.noticed = true; wary = true; toast('A fake has been noticed!', true); WP.sound.play('found'); send(f.p.x + f.p.nx * 1.3, f.p.z + f.p.nz * 1.3, 2); hud(); }
-    function hang(w) { w.fake = new Fake(o.scene, w.p, 7 + Math.floor(Math.random() * 1e6), copyOf(w)); job.fakes.push(w.fake); return w.fake; }
+    function hang(w) { w.fake = new Fake(o.scene, w.p, 7 + Math.floor(Math.random() * 1e6), copyOf(w), side === 'thief' && WP.locker ? WP.locker.paint : null); job.fakes.push(w.fake); return w.fake; }
 
     // ------------------------------------------------------------------ the thief's hands
     function target() {
@@ -333,11 +333,11 @@
 
     // ------------------------------------------------------------------ one step
     job.step = function (dt) {
-      if (dt <= 0) return; flight(dt); drying(job.state === 'on' ? dt : 0);
+      if (dt <= 0) return; flight(dt); if (WP.locker) WP.locker.step(dt); drying(job.state === 'on' ? dt : 0);
       if (job.state === 'on' && side === 'guard') { job.time += dt; collar(dt); if (job.state === 'on') { rogues.step(dt); guards.forEach(function (g) { if (g.mode === 'search') search(g, dt); }); } crowd.gawp(null); }
       else if (job.state === 'on') {
         job.time += dt; blend = inCrowd(); hands(dt);
-        if (job.state === 'on') { guards.forEach(function (g) { if (job.state === 'on') mind(g, dt); }); if (heat > 0 && !guards.some(function (g) { return g.mode === 'chase'; })) { heat -= dt; if (heat <= 0) { guards.forEach(function (g) { if (g.mode === 'search') set(g, 'round'); }); toast('You lost them'); } } }
+        if (job.state === 'on') { guards.forEach(function (g) { if (job.state === 'on') mind(g, dt); }); if (heat > 0 && !guards.some(function (g) { return g.mode === 'chase'; })) { heat -= dt; if (heat <= 0) { guards.forEach(function (g) { if (g.mode === 'search') set(g, 'round'); }); job.shook++; toast('You lost them'); } } }
         var on = guards.some(function (g) { return g.mode === 'chase'; }); crowd.gawp(on || o.speed() > 2.6 ? pos : null); WP.sound.chase(on && job.state === 'on'); halos.forEach(function (m, i) { m.material.opacity = 0.62 + 0.3 * Math.sin(job.time * 3); m.visible = job.wanted[i].step < 3 && !!world.shown[job.wanted[i].p.room]; });
       } else if (over > 0) {
         guards.forEach(function (g) { if (g.p.ctl && !g.p.gone) walk(g, 0, 0, dt); }); if (job.by) face(job.by, Math.atan2(pos.x - job.by.p.x, pos.z - job.by.p.z), dt);
@@ -411,6 +411,7 @@
       else { t = ok ? 'Case closed' : n === 3 ? 'They got away' : 'Out of arrests'; s = ok ? (n ? 'Both thieves. {n} of the three pictures got out first.' : 'Both thieves, and all three pictures are here.') : n === 3 ? 'All three pictures are gone.' : 'There was still a thief in the building.'; }
       job.fired = false; say($('cardT'), t); $('cardS').__said = ''; say($('cardS'), L.t(s).replace('{n}', n)); fill(true);
       $('sTime').textContent = clock(job.time); say($('sWhat'), thief ? 'Fakes noticed' : 'Pictures stolen'); $('sSeen').textContent = thief ? seen : count(4); say($('sBestT'), thief ? 'Best for all three' : 'Quickest case'); $('sBest').textContent = rec ? clock(job.time) : was ? clock(was) : '\u2013'; $('sNew').hidden = !rec; say($('go'), thief ? 'Another job' : 'Another shift'); say($('other'), 'Same list again'); $('go').focus({ preventScroll: true });
+      if (WP.locker) WP.locker.done({ side: side, ok: ok, all: all, clean: thief && all && !seen && !wary, shook: job.shook, time: job.time, ids: thief ? job.wanted.filter(function (w) { return w.step === 4; }).map(function (w) { return w.id; }) : [] });
     }
     $('go').addEventListener('click', function () { WP.sound.play('tap'); if (job.state === 'list') start(); else list(); });
     $('other').addEventListener('click', function () { WP.sound.play('tap'); if (job.state === 'list') { list(); return; } list(true); start(); });
@@ -427,7 +428,7 @@
       if (got() || side === 'guard') OUT.forEach(function (q) { var x = X(q.x), y = Z(q.z), s = r * 1.5, d = q.room === 'yard' ? -1 : 1; g.fillStyle = P.brass; g.strokeStyle = P.ink; g.lineWidth = r * 0.4; g.beginPath(); g.moveTo(x - s, y - d * s * 0.6); g.lineTo(x + s, y - d * s * 0.6); g.lineTo(x, y + d * s); g.closePath(); g.fill(); g.stroke(); });
     };
     job.start = start; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.barsUp = barsUp;
-    job.side = function (s) { if (s) { side = s; if (job.state === 'list') words(); } return side; }; job.rogues = function () { return rogues; }; job.nab = nab; job.caught = caught;
+    job.side = function (s) { if (s) { side = s; if (job.state === 'list') words(); } return side; }; job.rogues = function () { return rogues; }; job.nab = nab; job.caught = caught; job.hang = hang;
     job.info = function () { return { state: job.state, side: side, got: got(), out: count(4), steps: job.wanted.map(function (w) { return w.step; }).join(''), arrests: job.arrests, heat: heat, wary: wary, blend: blend, time: job.time, act: act, pen: !!job.pen, task: task && task.label, guards: guards.map(function (g) { return g.p.gone ? 'gone' : g.mode + ':' + g.sus.toFixed(2); }) }; };
     return job;
   };

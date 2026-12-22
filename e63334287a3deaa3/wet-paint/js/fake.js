@@ -1,7 +1,8 @@
 /*
  * Wet Paint: a fake on the wall (WP.Fake): the copy somebody painted at the easel (js/paint.js), still wet.
  *
- *   var f = new WP.Fake(scene, p, seed, copy)    p: the picture it covers (world.pictures), copy: from WP.easel.copy()
+ *   var f = new WP.Fake(scene, p, seed, copy, dye)    p: the picture it covers (world.pictures), copy: from WP.easel.copy(),
+ *                                                     dye(runs), if given, recolours the runs (js/locker.js), never their shape or timing
  *   f.show(k)      unrolled over the original this far, 0 to 1
  *   f.wet(k)       0 fresh, 1 ruined: it sags, runs down the wall and makes a pool on the floor
  *   f.age, f.holds seconds since it was hung, and how many it lasts before it runs (js/heist.js counts)
@@ -15,7 +16,7 @@
   function lin(hex) { return new T.Color(hex).convertSRGBToLinear(); }
 
   // Three layers: the copy over the picture (unrolled from left to right by show(p)), the drips down the wall, the pool on the floor
-  function Fake(scene, p, seed, copy) {
+  function Fake(scene, p, seed, copy, dye) {
     var d = ART.WORKS[p.id], r = ART.rng(seed), w = 288, h = Math.round(w * d.h / d.w), i;
     if (h > 420) { w = Math.round(w * 420 / h); h = 420; }
     this.p = p; this.d = d; this.w = w; this.h = h; this.age = 0; this.holds = copy.holds; this.k = 0; this.drawn = -1; this.noticed = false; this.seen = 0; this.done = false; this.group = new T.Group(); this.scene = scene;
@@ -32,6 +33,7 @@
     var all = g.getImageData(0, 0, w, h).data; this.runs = []; for (i = 0; i < 15; i++) {
       var x = (i + 0.2 + r() * 0.6) / 15, y = 0.12 + r() * 0.72, c = (Math.floor(y * h) * w + Math.floor(x * w)) * 4; this.runs.push({ x: x, y: y, w: 0.012 + r() * 0.02, len: 0.5 + r() * 0.9, wait: r() * 0.45, col: 'rgb(' + all[c] + ',' + all[c + 1] + ',' + all[c + 2] + ')' });
     }
+    if (dye) dye(this.runs);
     this.sag = []; var s = 0; for (i = 0; i <= 48; i++) { s = clamp(s + (r() - 0.5) * 0.7, 0, 1); this.sag.push(s); }
     this.wallC = canvas(w, 160); this.wallT = tex(this.wallC); this.wall = new T.Mesh(new T.PlaneGeometry(d.w, d.w * 160 / w), new T.MeshBasicMaterial({ map: this.wallT, transparent: true, depthWrite: false })); this.wall.position.set(0, -d.h / 2 - d.w * 80 / w + 0.01, p.dep + 0.012); this.wall.visible = false; this.wall.renderOrder = 1; this.group.add(this.wall);
     this.pool = new T.Group(); this.pool.rotation.x = -PI / 2; this.pool.position.set(0, -p.y + 0.037, 0.3); this.pool.visible = false; this.group.add(this.pool);
@@ -49,7 +51,7 @@
     for (i = 0; i < 48; i++) { m = Math.pow(k, 1.6) * this.sag[i] * h * 0.2; g.drawImage(this.src, i * s, 0, s, 3, i * s, 0, s + 0.6, m + 3); g.drawImage(this.src, i * s, 0, s, h - m, i * s, m, s + 0.6, h - m); }
     for (i = 0; i < this.runs.length; i++) {
       q = this.runs[i]; m = clamp((k - q.wait) / (1 - q.wait), 0, 1); if (!m) continue; x = q.x * w; rw = q.w * w * (0.7 + m * 0.6); y0 = q.y * h; len = q.len * h * m; end = y0 + len;
-      g.strokeStyle = W.strokeStyle = W.fillStyle = g.fillStyle = q.col; g.lineCap = W.lineCap = 'round'; g.lineWidth = W.lineWidth = rw * 2; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, Math.min(h + 20, end)); g.stroke(); g.beginPath(); g.arc(x, end, rw * 1.5, 0, 7); g.fill();
+      g.strokeStyle = W.strokeStyle = W.fillStyle = g.fillStyle = q.ink || q.col; g.lineCap = W.lineCap = 'round'; g.lineWidth = W.lineWidth = rw * 2; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, Math.min(h + 20, end)); g.stroke(); g.beginPath(); g.arc(x, end, rw * 1.5, 0, 7); g.fill();
       g.globalAlpha = 0.35; g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, rw * 0.35); g.beginPath(); g.moveTo(x - rw * 0.4, y0 + rw); g.lineTo(x - rw * 0.4, Math.min(h + 20, end)); g.stroke(); g.globalAlpha = 1;
       if (end > h) { any = true; end = Math.min(148, end - h); W.beginPath(); W.moveTo(x, -20); W.lineTo(x, end); W.stroke(); W.beginPath(); W.arc(x, end, rw * 1.5, 0, 7); W.fill(); }
     }
