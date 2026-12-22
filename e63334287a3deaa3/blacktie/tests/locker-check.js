@@ -100,6 +100,13 @@ const PARTS = {
     await p.click('#lockerBuy'); await p.waitForTimeout(700); await p.click('#lockerYes'); await p.waitForTimeout(700);
     const a = await p.evaluate(() => ({ bal: BackRoomWallet.balance(), wire: RP.Locker.kit.wire(), txt: document.querySelector('.lk-info').innerText }));
     ok(a.wire === 's3' && a.bal < bal, 'buying takes the price and puts it on', a);
+    // the price can be pressed on short windows too, upright and sideways (nothing lies over it)
+    for (const [w, h] of [[640, 360], [568, 320], [640, 420], [390, 640], [360, 470]]) {
+      await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => RP.Locker.kit.pick('suit', 9)); await p.waitForTimeout(150);
+      const hit = () => p.evaluate(() => { const b = document.getElementById('lockerBuy') || document.getElementById('lockerYes'); b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); });
+      ok(await hit(), `${w}x${h}: the price can be pressed`); await p.evaluate(() => document.getElementById('lockerBuy').click()); await p.waitForTimeout(550); ok(await hit(), `${w}x${h}: and so can the yes`); await p.evaluate(() => document.getElementById('lockerNo').click());
+    }
+    await p.setViewportSize({ width: 1000, height: 640 });
     await p.evaluate(() => RP.Locker.kit.pick('car', 61)); ok(/To earn it/.test(await p.evaluate(() => document.querySelector('.lk-info').innerText)) && !(await p.$('#lockerBuy')), 'an earned look has no price');
     ok(await p.evaluate(() => { RP.Locker.kit.wear('car', 61); return RP.Locker.kit.wire() === 's3'; }), 'an unearned look can’t be worn');
     await p.reload(); await p.waitForFunction('window.__ready', null, { timeout: 90000 }); await p.waitForFunction(() => RP.Locker.kit.wire() === 's3', null, { timeout: 15000 }).catch(() => {});
