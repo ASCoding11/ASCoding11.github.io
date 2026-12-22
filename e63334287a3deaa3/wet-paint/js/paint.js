@@ -95,10 +95,13 @@
   }
 
   // ------------------------------------------------------------------ the easel on the screen
-  var box = null, pc, rc, hint, list = [], cur = null, opt = {}, hue = 0, size = 0, SIZES = [0.085, 0.045, 0.022], down = null, dirty = false, seen = -1;
+  var box = null, pc, rc, hint, list = [], cur = null, opt = {}, hue = 0, size = 0, SIZES = [0.085, 0.045, 0.022], down = null, dirty = false, seen = -1, armed = false;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function build() {
     box = $('easel'); pc = $('ePaint'); rc = $('eRef'); hint = canvas(4, 4);
+    // on a phone the tap that opens the easel ends in a click on whatever has just appeared under the finger: only presses that began in here count
+    box.addEventListener('pointerdown', function () { armed = true; }, true);
+    box.addEventListener('click', function (e) { if (!armed && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true);
     pc.addEventListener('pointerdown', function (e) { if (e.button || down) return; e.preventDefault(); try { pc.setPointerCapture(e.pointerId); } catch (er) {} var p = at(e); down = { id: e.pointerId, x: p[0], y: p[1], len: 0 }; dab(p[0], p[1]); });
     pc.addEventListener('pointermove', function (e) { if (!down || e.pointerId !== down.id) return; (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (q) { var p = at(q); dab(p[0], p[1]); }); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { pc.addEventListener(n, function (e) { if (down && e.pointerId === down.id) { down = null; rate(cur); tell(); } }); });
@@ -142,7 +145,7 @@
   // as large as fits, whatever the shape of the picture and the screen
   function fit() { pc.style.width = pc.style.height = rc.style.width = rc.style.height = '0px'; var r = $('eWork').getBoundingClientRect(), k = Math.min((r.width - 12) / cur.W, (r.height - 12) / cur.H); pc.style.width = Math.floor(cur.W * k) + 'px'; pc.style.height = Math.floor(cur.H * k) + 'px'; r = $('eOrig').getBoundingClientRect(); k = Math.min((r.width - 6) / cur.W, (r.height - 6) / cur.H); rc.style.width = Math.floor(cur.W * k) + 'px'; rc.style.height = Math.floor(cur.H * k) + 'px'; }
   function finish() { if (cur.like < ENOUGH) return; cur.done = true; var c = cur, left = list.filter(function (q) { return !q.done; }); if (opt.done) opt.done(c); if (left.length) { list = left; put(left[0]); } else shut(true); }
-  function open(copies, o) { if (!box) build(); if (!copies.length) return; list = copies.slice(); opt = o || {}; E.on = true; box.hidden = false; document.body.classList.add('painting'); put(list[0]); }
+  function open(copies, o) { if (!box) build(); if (!copies.length) return; list = copies.slice(); opt = o || {}; E.on = true; armed = false; box.hidden = false; document.body.classList.add('painting'); put(list[0]); }
   function shut(done) { if (!E.on) return; E.on = false; down = null; box.hidden = true; document.body.classList.remove('painting'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (opt.close) opt.close(!!done); }
 
   var E = WP.easel = { on: false, copy: copy, look: look, open: open, shut: function () { shut(false); }, auto: auto, rate: rate, stroke: stroke, ENOUGH: ENOUGH, now: function () { return cur; }, choose: choose };
