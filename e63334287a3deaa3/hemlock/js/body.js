@@ -1811,6 +1811,7 @@
   };
   // shared with the animals (fauna.js)
   B.Builder = Builder; B.material = material;
+  B.fit = { headPt, thAt, HEAD_UP };          // (for locker.js: what goes on a head)
   // ---- the wounds (rig.js's c.wounds) into this body's shader (WOUND_GLSL): for each, where it is round in the bind pose
   // (its part's joint there, BIND, plus its own point: each part's frame in rig.js is the bind pose's left, up and
   // forward turned with that part), which way the blow went in, along the cut, and how fresh and strong it is

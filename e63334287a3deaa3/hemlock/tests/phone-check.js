@@ -1,10 +1,12 @@
 /*
  * Hunger Trials' touch buttons and pause screen, checked in a real browser:
  * `node e63334287a3deaa3/hemlock/tests/phone-check.js` from the repo root (it serves the folder itself; needs
- * Playwright). Two parts; name one to run it alone:
+ * Playwright). Three parts; name one to run it alone:
  *   labels  in English and Spanish, on a phone upright, sideways and a small one sideways: every word is inside its round
  *           button (its corners too), no two buttons touch, and the buttons are the size they always were. The page's
  *           fonts are blocked, so the words are as wide as they get.
+ *   start   the words under the countdown, in both languages at the same sizes, touch no button and stay on the screen,
+ *           and are at most two lines on a phone held sideways
  *   pause   the words across the middle (the countdown, a banner) are not seen on the pause screen, and carry on from
  *           where they were afterwards
  * SHOTS=<folder> keeps pictures of the screen.
@@ -46,6 +48,24 @@ const PARTS = {
       }
       ok(at.en.every((q, i) => q.x === at.es[i].x && q.y === at.es[i].y), w + 'x' + h + ': the buttons are in the same places in both languages');
       ok(at.en.find(q => q.id === 'tPack').word === 'Pack' && at.es.every((q, i) => q.id === 'tMenu' || q.word !== at.en[i].word), w + 'x' + h + ': the words are in the language chosen');
+      await p.context().close();
+    }
+  },
+  async start(b) {
+    for (const [w, h] of [[667, 320], [844, 390], [390, 844]]) {
+      const p = await page(b, w, h, true);
+      for (const lang of ['en', 'es']) {
+        await p.evaluate(l => BackRoomLang.set(l), lang); const say = lang + ' ' + w + 'x' + h;
+        await p.evaluate(() => { HK.Match.t0 = HK.now() + 6500; }); await p.waitForFunction(s => { const e = document.querySelector('#big small'); return e && e.textContent === HK.t(s); }, 'You start with nothing. Pick what you will run for.');
+        const m = await p.evaluate(() => {
+          const s = document.querySelector('#big small'), g = document.createRange(); g.selectNodeContents(s); const L = [...g.getClientRects()].filter(q => q.width), n = document.getElementById('big'), d = document.createRange(); d.selectNodeContents(n.firstChild);
+          const N = d.getBoundingClientRect(), all = [{ left: N.left, right: N.right, top: N.top + N.height * 0.12, bottom: N.bottom - N.height * 0.12 }, ...L], hit = [];
+          for (const e of document.querySelectorAll('#touch .tb')) { const q = e.getBoundingClientRect(), cx = q.x + q.width / 2, cy = q.y + q.height / 2; for (const l of all) { const dx = Math.max(l.left - cx, 0, cx - l.right), dy = Math.max(l.top - cy, 0, cy - l.bottom); if (Math.hypot(dx, dy) < q.width / 2 + 2) { hit.push(e.textContent); break; } } }
+          return { text: s.textContent, lines: new Set(L.map(l => Math.round(l.top))).size, hit, on: all.every(l => l.left >= 0 && l.right <= innerWidth && l.top >= 0 && l.bottom <= innerHeight) };
+        });
+        ok(!m.hit.length, say + ': the start message touches no button', m); ok(m.on, say + ': the start message is on the screen', m); if (w > h) ok(m.lines <= 2, say + ': the start message is at most two lines', m);
+        await shot(p, 'start-' + w + 'x' + h + '-' + lang);
+      }
       await p.context().close();
     }
   },
