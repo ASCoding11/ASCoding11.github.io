@@ -176,8 +176,8 @@
   }
   var tint = el('canvas');
   function drawAway(cv, key, k) {
-    var g = coat(cv), W = cv.width, H = cv.height, u = H / 2.75, G = GETAWAY[key], i, q, x, y, s; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#c9d6d4'; g.fillRect(0, 0, W, H); g.fillStyle = '#d8cfbd'; g.fillRect(0, H * 0.86, W, H);
-    function me() { g.fillStyle = '#231b24'; g.beginPath(); g.ellipse(W / 2, H * 0.92 - 0.42 * u, 0.3 * u, 0.42 * u, 0, 0, 7); g.fill(); dot(g, W / 2, H * 0.92 - 0.98 * u, 0.23 * u); }
+    var g = coat(cv), W = cv.width, H = cv.height, u = H / 2.75, G = GETAWAY[key], i, q, x, y, s; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#2f3a53'; g.fillRect(0, 0, W, H); g.fillStyle = '#454f69'; g.fillRect(0, H * 0.86, W, H);          // dusk, so that the getaway is the brightest thing in it
+    function me() { var s = shootMe(); g.globalAlpha = 0.45; g.fillStyle = '#141a28'; g.beginPath(); g.ellipse(W / 2, H * 0.92, 0.42 * u, 0.08 * u, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.drawImage(s, W / 2 - ME.w / 2 * u, H * 0.92 - (ME.h - ME.under) * u, ME.w * u, ME.h * u); }
     if (!G) { me(); return; } var bits = []; for (i = 0; i < G.n; i++) { q = place(G, i, k); bits.push([q, i]); } bits.sort(function (a, b) { return a[0][2] - b[0][2]; }); var stood = false;
     bits.forEach(function (b) {
       q = b[0]; if (!stood && q[2] >= 0) { me(); stood = true; g.globalAlpha = 1; } x = W / 2 + q[0] * u; y = H * 0.92 - q[1] * u; s = G.size * q[5] * u; if (s < 0.5) return;
@@ -185,16 +185,33 @@
       g.globalAlpha = clamp((1 - k) * 4, 0, 1); g.save(); g.translate(x, y); g.rotate(-q[3]); g.scale(q[4], 1); g.drawImage(tint, -s / 2, -s / 2, s, s); g.restore();
     }); g.globalAlpha = 1; if (!stood) me();
   }
+  // the player's own thief, cheering as they do on the way out, photographed once for every tile and the preview. Pieces fly behind
+  // them too, so the photo needs a clear background: taken against black and against white, the difference is what can be seen through
+  var ME = { w: 1.7, h: 1.95, under: 0.1 }, DUSK = 0.8, mine = null, mineId = '';          // metres in the photo, and how much of it is below the feet; DUSK turns the light down on them
+  function shootMe() {
+    var id = M.who(), k = Math.min(1, M.view.w / 255, M.view.h / 292), w = Math.floor(255 * k), h = Math.floor(292 * k), cam, a, b, g, A, B, i, v, was; if (mine && mineId === id) return mine;
+    cam = new T.OrthographicCamera(-ME.w / 2, ME.w / 2, ME.h - ME.under, -ME.under, 0.1, 20); cam.position.set(0, 0, 6);
+    set(); was = studio.background; a = snap(WP.castMember(id), 'cheer', w, h, cam, [new T.Color(0, 0, 0), new T.Color(1, 1, 1)]); studio.background = was; b = a[1]; a = a[0];
+    g = a.getContext('2d'); A = g.getImageData(0, 0, a.width, a.height); B = b.getContext('2d').getImageData(0, 0, a.width, a.height).data;
+    for (i = 0; i < B.length; i += 4) { v = 255 - (B[i + 1] - A.data[i + 1]); A.data[i + 3] = v; if (v > 0) { v = 255 * DUSK / v; A.data[i] *= v; A.data[i + 1] *= v; A.data[i + 2] *= v; } } g.putImageData(A, 0, 0);
+    mineId = id; return (mine = a);
+  }
   // a guard in an outfit, photographed once with the museum's own renderer (in a corner of its canvas, behind the locker)
   var shots = {}, studio = null;
+  function set() { if (studio) return; studio = new T.Scene(); studio.background = new T.Color('#ddd2bd'); studio.add(new T.HemisphereLight(lin('#eef0ff'), lin('#f1dcc4'), 0.62)); var sun = new T.DirectionalLight(lin('#fff3e0'), 0.56); sun.position.set(-3, 6, 7); studio.add(sun); }
+  // one figure, once against each background; cam is a camera or a function of the figure
+  function snap(def, anim, w, h, cam, backs) {
+    var R = M.renderer, d = R.getPixelRatio(), f, out; if (document.body.classList.contains('touch')) def.atlas = 512;
+    f = WP.Figure.create(def, { seed: 0.3, anim: anim }); f.update(0.5); f.root.rotation.y = 0.35; studio.add(f.root); if (typeof cam === 'function') cam = cam(f);
+    out = backs.map(function (back) {
+      studio.background = back; R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.render(studio, cam); var c = el('canvas'); c.width = Math.round(w * d); c.height = Math.round(h * d);
+      c.getContext('2d').drawImage(R.domElement, 0, R.domElement.height - c.height, c.width, c.height, 0, 0, c.width, c.height); return c;
+    });
+    R.setScissorTest(false); R.setViewport(0, 0, M.view.w, M.view.h); studio.remove(f.root); f.dispose(); if (![{ fig: M.me }].concat(M.crowd.people).some(function (p) { return p.fig && p.fig.def.id === def.id; })) WP.Figure.forget(def.id); M.render(); return out;
+  }
   function shoot(wearId) {
-    if (shots[wearId]) return shots[wearId]; var R = M.renderer, d = R.getPixelRatio(), who = WP.CAST.filter(function (c) { return c.role === 'guard'; }), n = WP.GUARDWEAR.map(function (o) { return o.id; }).indexOf(wearId), def = WP.castMember(who[n % who.length].id, wearId), f, w, h, c, cam, sun;
-    if (document.body.classList.contains('touch')) def.atlas = 512;
-    if (!studio) { studio = new T.Scene(); studio.background = new T.Color('#ddd2bd'); studio.add(new T.HemisphereLight(lin('#eef0ff'), lin('#f1dcc4'), 0.62)); sun = new T.DirectionalLight(lin('#fff3e0'), 0.56); sun.position.set(-3, 6, 7); studio.add(sun); }
-    f = WP.Figure.create(def, { seed: 0.3, anim: 'idle' }); f.update(0.5); f.root.rotation.y = 0.35; studio.add(f.root);
-    w = Math.min(240, M.view.w); h = Math.min(300, M.view.h); cam = new T.PerspectiveCamera(24, w / h, 0.1, 20); cam.position.set(0, f.height * 0.62, f.height * 2.75); cam.lookAt(0, f.height * 0.5, 0);
-    R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.render(studio, cam); c = el('canvas'); c.width = Math.round(w * d); c.height = Math.round(h * d); c.getContext('2d').drawImage(R.domElement, 0, R.domElement.height - c.height, c.width, c.height, 0, 0, c.width, c.height);
-    R.setScissorTest(false); R.setViewport(0, 0, M.view.w, M.view.h); studio.remove(f.root); f.dispose(); if (![{ fig: M.me }].concat(M.crowd.people).some(function (p) { return p.fig && p.fig.def.id === def.id; })) WP.Figure.forget(def.id); M.render(); return (shots[wearId] = c);
+    if (shots[wearId]) return shots[wearId]; var who = WP.CAST.filter(function (c) { return c.role === 'guard'; }), n = WP.GUARDWEAR.map(function (o) { return o.id; }).indexOf(wearId), w = Math.min(240, M.view.w), h = Math.min(300, M.view.h); set();
+    return (shots[wearId] = snap(WP.castMember(who[n % who.length].id, wearId), 'idle', w, h, function (f) { var cam = new T.PerspectiveCamera(24, w / h, 0.1, 20); cam.position.set(0, f.height * 0.62, f.height * 2.75); cam.lookAt(0, f.height * 0.5, 0); return cam; }, [studio.background])[0]);
   }
   function drawGuard(cv, id) { var g = coat(cv), s = shoot(id), k = Math.min(cv.width / s.width, cv.height / s.height); g.fillStyle = '#ddd2bd'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(s, (cv.width - s.width * k) / 2, (cv.height - s.height * k) / 2, s.width * k, s.height * k); }
   function miniCard(key) { var c = el('div', 'paper lkMini' + (key ? ' lk-' + key : '')), i, row; c.appendChild(el('b', '', t('Steal these 3 paintings'))); c.appendChild(el('span', '', t('Get out'))); row = el('div'); for (i = 0; i < 3; i++) row.appendChild(el('i')); c.appendChild(row); c.appendChild(el('u', '', t('Play'))); return c; }
