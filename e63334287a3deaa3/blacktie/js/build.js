@@ -265,6 +265,24 @@
     for (var i = 0; i < 16; i++) l.m.push(_sm.elements[i]);
   };
 
+  // Low: only the crowns within CLOSE m have the fuller ball. They move out of their chunk's own mesh into one shared mesh
+  // (one more draw call), worked out again every few metres you go. More than CLOSE_N of them: a smaller circle.
+  var CLOSE = 28, CLOSE_N = 700;
+  function closeUp(px, pz, L) {
+    var cl = B.close, u = cl.userData, near = L.filter(function (c) { return c.leaf && c.vFol && c.d < CLOSE; }), key = near.map(function (c) { return c.cx + '|' + c.cz; }).join(); if (key === u.key && Math.hypot(px - u.x, pz - u.z) < 4) return;
+    u.key = key; u.x = px; u.z = pz; var r2 = CLOSE * CLOSE, n, tries, i;
+    for (tries = 0; tries < 6; tries++) { n = 0; near.forEach(function (c) { var A = c.leaf.userData.all; for (i = 0; i < A.n; i++) { var x = A.m[i * 16 + 12] - px, z = A.m[i * 16 + 14] - pz; if (x * x + z * z < r2) n++; } }); if (n <= CLOSE_N) break; r2 *= 0.7; }
+    n = 0; function put(A, i, im, kind, to) { im.instanceMatrix.array.set(A.m.subarray(i * 16, i * 16 + 16), to * 16); im.instanceColor.array.set(A.c.subarray(i * 3, i * 3 + 3), to * 3); kind.array[to] = A.k[i]; }
+    function sent(im, kind) { im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = kind.needsUpdate = true; }
+    u.had.forEach(function (c) { if (near.indexOf(c) >= 0) return; var im = c.leaf, A = im.userData.all, kd = im.geometry.attributes.iKind; im.instanceMatrix.array.set(A.m); im.instanceColor.array.set(A.c); kd.array.set(A.k); im.count = A.n; sent(im, kd); });
+    var ck = cl.geometry.attributes.iKind; near.forEach(function (c) {
+      var im = c.leaf, A = im.userData.all, kd = im.geometry.attributes.iKind, rest = 0;
+      for (i = 0; i < A.n; i++) { var x = A.m[i * 16 + 12] - px, z = A.m[i * 16 + 14] - pz; if (x * x + z * z < r2 && n < CLOSE_N) put(A, i, cl, ck, n++); else put(A, i, im, kd, rest++); }
+      im.count = rest; sent(im, kd);
+    });
+    u.had = near; cl.count = n; cl.visible = n > 0; sent(cl, ck);
+  }
+
   // ------------------------------------------------------------------ finish: buckets -> meshes, per chunk
   function geoFrom(b) {
     var g = new T.BufferGeometry();
@@ -275,6 +293,21 @@
     g.setIndex(new T.BufferAttribute(b.n > 65535 ? b.idx.slice(0, b.ni) : new Uint16Array(b.idx.subarray(0, b.ni)), 1));
     g.computeBoundingSphere();
     return g;
+  }
+  // Low: a block of 128 m is a lot to draw for the corner of it that is in view, so its bigger meshes are cut into four
+  // by where their triangles lie. The four share one set of vertices, and each is skipped when it is out of the picture:
+  // the same picture from fewer triangles. -> a group that stands in for the mesh
+  function quarter(mesh, c) {
+    var g = mesh.geometry, I = g.index.array, P = g.attributes.position.array, mx = c.x0 + CH / 2, mz = c.z0 + CH / 2, part = [[], [], [], []], i, out = new T.Group();
+    if (I.length < 6000) return mesh;
+    for (i = 0; i < I.length; i += 3) { var a = I[i] * 3, b = I[i + 1] * 3, d = I[i + 2] * 3; part[((P[a] + P[b] + P[d]) / 3 > mx ? 1 : 0) + ((P[a + 2] + P[b + 2] + P[d + 2]) / 3 > mz ? 2 : 0)].push(I[i], I[i + 1], I[i + 2]); }
+    part.forEach(function (ix) {
+      if (!ix.length) return; var q = new T.BufferGeometry(), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], k, v; for (k in g.attributes) q.setAttribute(k, g.attributes[k]);
+      q.setIndex(new T.BufferAttribute(new I.constructor(ix), 1)); ix.forEach(function (n) { for (v = 0; v < 3; v++) { var x = P[n * 3 + v]; if (x < lo[v]) lo[v] = x; if (x > hi[v]) hi[v] = x; } });
+      q.boundingBox = new T.Box3(new T.Vector3().fromArray(lo), new T.Vector3().fromArray(hi)); q.boundingSphere = q.boundingBox.getBoundingSphere(new T.Sphere());
+      var m = new T.Mesh(q, mesh.material); m.receiveShadow = mesh.receiveShadow; m.castShadow = mesh.castShadow; m.matrixAutoUpdate = false; out.add(m);
+    });
+    out.matrixAutoUpdate = false; out.visible = mesh.visible; if (mesh.parent) { mesh.parent.add(out); mesh.parent.remove(mesh); } return out;
   }
   B.finish = function () {
     var R = RP.R, low = R.qname === 'low';
@@ -288,7 +321,7 @@
       mesh.castShadow = b.cls !== 'flat'; mesh.receiveShadow = true;
       if (mesh.castShadow) mesh.customDepthMaterial = RP.MapTex.depth;   // shadows cut out like the town shader (palm leaflets)
       mesh.matrixAutoUpdate = false; mesh.updateMatrix(); mesh.visible = false;
-      R.scene.add(mesh); B.meshes.push(mesh); c[b.cls] = mesh;
+      R.scene.add(mesh); B.meshes.push(mesh); c[b.cls] = low && b.cls === 'detail' ? quarter(mesh, c) : mesh;
       B.tris += b.ni / 3;
     });
     // the far town: every chunk's building boxes in one mesh; the index buffer lists only the chunks that are far
@@ -332,10 +365,16 @@
       im.customDepthMaterial = RP.mat.leavesDepth;
       im.instanceColor.needsUpdate = true; im.castShadow = !low; im.receiveShadow = true; im.matrixAutoUpdate = false;
       im.computeBoundingSphere(); im.visible = false;
+      if (low) { im.geometry = gL; im.userData.all = { m: im.instanceMatrix.array.slice(), c: im.instanceColor.array.slice(), k: kinds.slice(), n: keep.length }; }
       R.scene.add(im); B.instanced.push(im); chunkOf(l.cx, l.cz).leaf = im;
       B.tris += keep.length * 80;
     });
-    B.leaves = {};
+    B.leaves = {}; B.close = null;
+    if (low) {   // the crowns near you, whichever chunk they are in, with the fuller ball (closeUp)
+      var cg = B.geos.crown.clone(), ck = new T.InstancedBufferAttribute(new Float32Array(CLOSE_N), 1); cg.setAttribute('iKind', ck);
+      var cl = B.close = new T.InstancedMesh(cg, RP.mat.leaves, CLOSE_N); cl.instanceColor = new T.InstancedBufferAttribute(new Float32Array(CLOSE_N * 3), 3);
+      cl.count = 0; cl.frustumCulled = false; cl.castShadow = false; cl.receiveShadow = true; cl.matrixAutoUpdate = false; cl.userData = { x: 1e9, z: 1e9, key: '', had: [] }; R.scene.add(cl); B.instanced.push(cl);
+    }
     // ground shade
     var sg = null, smat = null;
     Object.keys(B.shades).forEach(function (k) {
@@ -509,10 +548,13 @@
       c.vTn = c.vTn ? d < rg.tnear + H : d < rg.tnear;
       var inR = !c.vFar;
       setVis(c.shell, inR); setVis(c.detail, c.vNear); setVis(c.flat, c.vNear); setVis(c.leaf, c.vFol); setVis(c.shade, c.vFol);
+      if (c.vNear && c.detail && c.detail.isGroup) c.detail.children.forEach(function (m) {   // (Low: each quarter by its own distance, a little further than a whole chunk's)
+        var b = m.geometry.boundingBox, ex = Math.max(b.min.x - px, 0, px - b.max.x), ez = Math.max(b.min.z - pz, 0, pz - b.max.z), e = rg.near + 18; if (m.visible) e += H; m.visible = ex * ex + ez * ez < e * e;
+      });
       if (c.detail) c.detail.castShadow = d < 70;   // small things only throw shadows worth drawing close by
       // crowns: the full ball in and next to the camera's chunk, coarser further out; leaf shadows there only (the
       // sun's shadow map covers about 35 m round the player)
-      if (c.leaf && c.vFol) {
+      if (c.leaf && c.vFol && !B.close) {
         var lg = c.leaf.userData.geos, gl = lg[d < 30 ? 0 : d < 150 ? 1 : 2];
         if (c.leaf.geometry !== gl) c.leaf.geometry = gl;
         c.leaf.castShadow = !!RP.R.q.shadow && d < 30;
@@ -522,7 +564,7 @@
         // the finest terrain mesh is made the first time it is wanted, a few milliseconds' worth a frame; until
         // then the chunk shows in the middle mesh
         var wantN = inR && c.vTn;
-        if (wantN && !c.tn && !c._tnTried && performance.now() - t0 < 6) { c.tn = landMesh(c, rg.steps[0]); c._tnTried = true; }
+        if (wantN && !c.tn && !c._tnTried && performance.now() - t0 < 6) { c.tn = landMesh(c, rg.steps[0]); c._tnTried = true; if (c.tn && B.close) c.tn = quarter(c.tn, c); }
         if (wantN && !c.tn) wantN = false;
         setVis(c.tn, wantN);
         var seen = !c.box || _fr.intersectsBox(c.box);
@@ -531,6 +573,7 @@
       } else { c.far = c.vFar; c.farT = c.vFar; }
       if (c.farT) fkey += i + ',';
     }
+    if (B.close) closeUp(px, pz, L);
     if (mkey !== B._midKey) { B._midKey = mkey; refill(B.midLand, 'midLand', null, function (c) { return c.mid; }); }
     if (fkey !== B._farKey) {
       B._farKey = fkey;
