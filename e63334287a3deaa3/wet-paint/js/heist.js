@@ -159,7 +159,7 @@
     function work(p) { return { p: p, id: p.id, step: 0, copy: null, fake: null, prog: 0, drawn: 0 }; }
     // the sketches of the three are worked out while the list is on the screen, one at a time
     function prepare() { var w = job.wanted.filter(function (q) { return !q.copy; })[0]; if (w && (job.state === 'list' || job.state === 'on')) { ART.when(w.id, function () { if (!w.copy) w.copy = WP.easel.copy(w.id); setTimeout(prepare, 60); }); } }
-    function copyOf(w) { return w.copy || (w.copy = WP.easel.copy(w.id)); }
+    function copyOf(w) { if (w.copy) return w.copy; var c = WP.easel.copy(w.id); if (ART.loaded(w.id)) w.copy = c; return c; }       // before its picture has arrived there is nothing to copy yet: don't keep that one
     function list(again) { if (net) part(); var was = job.wanted; clear(); job.wanted = again ? was.map(function (w) { return work(w.p); }) : pick().map(work); job.state = 'list'; o.put(22.5, 35.1, PI); openList(); hud(); setTimeout(prepare, 250); }
     function start() {
       clear(); job.wanted = job.wanted.map(function (w) { var n = work(w.p); n.copy = w.copy && !w.copy.like ? w.copy : null; return n; }); job.state = 'on'; shut(); world.ready(job.wanted.map(function (w) { return w.p.room; })); stored('wetpaint:side', side); o.become(side);
@@ -197,7 +197,7 @@
       if (bars) bars.forEach(function (g) { g.visible = on; });
     }
     function unlock() { job.pen = null; picking = 0; barsUp(false); }
-    function putBack(w) { if (w.fake) { w.fake.free(); job.fakes.splice(job.fakes.indexOf(w.fake), 1); w.fake = null; } w.prog = 0; w.copy = WP.easel.copy(w.id); w.step = 1; }
+    function putBack(w) { if (w.fake) { w.fake.free(); job.fakes.splice(job.fakes.indexOf(w.fake), 1); w.fake = null; } w.prog = 0; w.copy = null; copyOf(w); w.step = 1; }
     function lockUp() {
       fade(); if (!net) job.wanted.forEach(function (w) { if (w.step === 3) putBack(w); }); calm(); wary = true; job.state = 'on'; job.pose = null; job.by = null; o.keys.act = false; job.pen = CELL; picking = 0; barsUp(true); o.put(21.4, 2.95, 0.05); toast('Locked in. Pick the lock.', true); hud(); if (!WP.easel.on) o.go();
     }
@@ -322,7 +322,7 @@
     function mine() { return net ? net.mine() : count(3); }
     function scratch(dt, name, every) { brush -= dt; if (brush <= 0) { brush = every; WP.sound.play(name); } }
     function hands(dt) {
-      var w = target(), n = mine(), i, q, d, down = o.keys.act, tap = o.keys.tap || down, todo = job.wanted.filter(function (v) { return v.step === 1 && !(net && net.busy(v)); }); task = null; o.keys.tap = false; job.pose = null; act = ''; job.gear.pad = false; job.gear.easel = painting; job.gear.tube = n > 0;       // tap: a quick press is never lost, however slow the frames
+      var w = target(), n = mine(), i, q, d, down = o.keys.act, tap = o.keys.tap || down, todo = job.wanted.filter(function (v) { return v.step === 1 && ART.loaded(v.id) && !(net && net.busy(v)); }); task = null; o.keys.tap = false; job.pose = null; act = ''; job.gear.pad = false; job.gear.easel = painting; job.gear.tube = n > 0;       // tap: a quick press is never lost, however slow the frames
       if (painting) { act = 'paint'; job.pose = { anim: 'kneel', yaw: null }; settle(null, dt); return; }
       if (job.pen) {
         q = GATES.filter(function (g) { return (pos.x - g.x) * (pos.x - g.x) + (pos.z - g.z) * (pos.z - g.z) < 2.6; })[0]; if (!q) { picking = 0; return; }

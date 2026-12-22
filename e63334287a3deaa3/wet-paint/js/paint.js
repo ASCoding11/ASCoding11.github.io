@@ -130,6 +130,8 @@
     var c = copy(id), cut = String(s).split('.'), cols = (cut[0].match(/[0-9a-f]{6}/g) || []).slice(0, 8).map(function (h) { return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }), i = 0, x, y, k, p, v, W = c.W, g = c.canvas.getContext('2d'), im = g.getImageData(0, 0, W, c.H), d = im.data;
     (cut[1] || '').replace(/([a-i])(\d{0,5})/g, function (_, a, n) { v = a.charCodeAt(0) - 97; for (n = +n || 1; n > 0 && i < c.paint.length; n--, i++) c.paint[i] = v ? Math.min(v - 1, cols.length) : i >= c.sw ? c.paint[i - c.sw] : 0; return ''; });
     for (y = 0; y < c.H; y++) for (x = 0; x < W; x++) { p = c.paint[Math.floor(y / STEP) * c.sw + Math.floor(x / STEP)]; if (!p) continue; p = cols[p - 1]; i = y * W + x; k = i * 4; v = ((i * 7919) % 13) - 6 + Math.sin((x + y * 2.2) * 0.35) * 6; d[k] = p[0] + v; d[k + 1] = p[1] + v; d[k + 2] = p[2] + v; }
+    // their colours, by the nearest one here: another browser can mix them a little differently, or find one more or one fewer in the same picture
+    var like = cols.map(function (q) { var b = 0, a, m = 1e9; for (a = 0; a < c.cols.length; a++) { v = gap(q, c.cols[a]); if (v < m) { m = v; b = a; } } return b + 1; }); for (i = 0; i < c.paint.length; i++) if (c.paint[i]) c.paint[i] = like[c.paint[i] - 1];
     g.putImageData(im, 0, 0); rate(c); c.done = true; return c;
   }
 
