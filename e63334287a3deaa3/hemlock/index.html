@@ -23,6 +23,7 @@ window.HL_PREVIEW = true;
 <script src="/namefilter.js"></script> <!-- keeps rude words out of names: the box here, and everyone's in net.js -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
 <script src="js/es.js"></script> <!-- the game's Spanish words -->
+<script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while its shop is shut (locker.js) -->
 <!-- The game's display name, in one place: everything else on the page and in the scripts (HK.GAME_NAME) reads it from here -->
 <title>Hunger Trials</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -123,7 +124,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #big{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;font:800 64px/1.05 var(--f-big);text-shadow:0 4px 18px #000;letter-spacing:.06em;white-space:nowrap}
 body.paused #big{visibility:hidden}      /* it would show through the pause screen; still there underneath for when you go back */
 #big .az{font-size:.6em;color:#ffd9a0}#big .az.gift{color:#ffd36b}
-#big small{display:block;font:600 20px var(--f-hud);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px;white-space:normal}
+#big small{display:block;font:600 20px var(--f-hud);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px;white-space:normal;text-wrap:balance;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8)}      /* (dark close round the letters: they read over bright grass) */
 #tag{position:absolute;transform:translate(-50%,-100%);font-weight:700;font-size:15px;text-shadow:0 1px 3px #000;white-space:nowrap}
 #vig{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(140,10,8,.75) 100%)}
 #fogv{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(210,224,228,.25) 0%,rgba(210,224,228,.8) 100%);transition:opacity .6s}
@@ -318,7 +319,8 @@ body.touch #feed{display:none}
 }
 @media (orientation:landscape) and (max-height:350px){
   #tMore{right:calc(max(16px,env(safe-area-inset-right,0px)) + 84px)}      /* a very short screen: Jump reaches up to this row, so it steps to the left of it */
-  body #big{top:42%}      /* (and the words across the middle start under it) */
+  body #big{top:42%}      /* (and the words across the middle start under it, small enough to stay between Duck and Use) */
+  body #big small{font-size:14px;letter-spacing:.03em;width:240px;margin-top:4px}
 }
 @media (orientation:portrait){
   /* upright: bars and counts across the top, compass under them; belt above the stick and buttons */
@@ -335,7 +337,8 @@ body.touch #feed{display:none}
      down), and with the controls gone the prompt drops to the bottom */
   body.touch #watch{top:calc(178px + env(safe-area-inset-top,0px));left:auto;right:max(12px,env(safe-area-inset-right,0px));width:min(200px,52vw);max-height:calc(100% - 200px)}
   body.touch.watching #prompt{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
-  #big{font-size:44px;top:32%}
+  #big{font-size:44px;top:32%;width:64vw}      /* (up to the button column) */
+  #big small{font-size:18px;letter-spacing:.12em}
 }
 /* the end screen's account of the match */
 #endSum{text-align:left;margin:-8px 0 16px}
@@ -355,7 +358,7 @@ body.touch #feed{display:none}
 #endSum li.win em{color:var(--st)}
 #endSum li.you{background:rgba(143,174,90,.26);box-shadow:inset 0 0 0 1px rgba(143,174,90,.65)}
 @media (max-width:480px){ #endSum .me{grid-template-columns:repeat(4,1fr)} #endSum .me div:first-child{grid-column:span 2} }      /* 2+1+1 over 1+1+1+1 */
-@media (max-height:520px){ #big{top:34%;font-size:44px} h1{font-size:44px} .tagline{margin:4px 0 10px}
+@media (max-height:520px){ #big{top:34%;font-size:44px} #big small{font-size:17px;letter-spacing:.12em} h1{font-size:44px} .tagline{margin:4px 0 10px}
   #end h2{margin-bottom:4px} #endLine{margin:2px 0 10px;font-size:17px} #endSum{margin:0 0 10px} #endSum .me b{font-size:16px} #endSum ol{max-height:30vh} }
 @media (prefers-reduced-motion:reduce){ #logbook{transition:none} #sleep{transition:none} #hazLine.bad{animation:none} }
 </style>
@@ -516,6 +519,9 @@ body.touch #feed{display:none}
 <script src="js/ui.js"></script>
 <script src="js/net.js"></script>
 <script src="js/main.js"></script>
+<script src="/e63334287a3deaa3/shop/catalog/hemlock.js"></script>
+<script src="/e63334287a3deaa3/lockerkit.js"></script>
+<script src="locker.js"></script>
 <!--/PAGE-->
 </body>
 </html>

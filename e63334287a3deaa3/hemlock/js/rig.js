@@ -595,7 +595,7 @@
       if (!fall) { const kR = c.mir ? c.kneeS : c.kneeP, kL = c.mir ? c.kneeP : c.kneeS; if (kR > 0.4 && !inR) tR = H.press; if (kL > 0.4 && !inL) tL = H.press; }
       // (and landing hard, open, the fingers to the ground)
       // (and clenched, celebrating a win)
-      if (c.winUp > 0.3 && !fall) { if (!inR) tR = H.fist; if (!inL) tL = H.fist; }
+      if (c.winUp > 0.3 && !fall) { const h = c.winOpen ? H.open : H.fist; if (!inR) tR = h; if (!inL) tL = h; }
       if ((c.plantP || c.plantS) && !fall) { const pR = c.mir ? c.plantS : c.plantP, pL = c.mir ? c.plantP : c.plantS; if (pR > 0.3 && !inR) tR = H.open; if (pL > 0.3 && !inL) tL = H.open; }
       // (and taking the next arrow: open to let go and reach for it, pinching it from the quiver to the string)
       if (inL && cls === 'bow') tR = c.aimK > 0.6 || (c.rlP < BOW_NOCK && c.aimK > 0.05) ? (c.rlP < 0.47 ? H.open : c.rlP < BOW_NOCK && c.arrowsN > 0 ? H.hold : H.hook) : free;
@@ -809,6 +809,7 @@
     return Math.random() < 0.35 ? 0 : (Math.random() < 0.5 ? -1 : 1) * (0.55 + Math.random() * 0.5);
   }
   function winPose(c, cls, rest) {
+    if (HK.Locker && HK.Locker.win(c, cls, rest, winP)) return winP;
     const t = c.winT, w = c.winUp;
     mix(rest, WIN_P[cls] || WIN_P.item, w, winP);
     // each pump: the raised hand (both, empty-handed) dips and thrusts back up
@@ -1605,7 +1606,7 @@
     const fH = c.fdHs || (c.fdHs = [0, 0, 0]), fT = c.fdH || ZERO3, lkK = c.fid === 'look' ? c.fidK : 0;
     for (let i = 0; i < 3; i++) fH[i] = damp(fH[i], fT[i], 12, dt);
     // head: follows where the character is looking (and snaps back from a blow)
-    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK + fH[0] - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + LAND.head * (c.hardDip || 0) + WIN.head * c.winUp + SET.head * c.setK + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
+    const hp = df.on ? df.hp + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF : (clamp(c.pitch * 0.7 + clamp(joltH * 0.34 * jW[1], -0.5, 0.5) * c.flinchF, -0.75, 0.75) - 0.5 * c.buckleK + fH[0] - 0.13 * c.hurtK * (1 - c.combatK) + c.windK * (WIND.head + 0.05 * br) + LAND.head * (c.hardDip || 0) + (c.winHd == null ? WIN.head : c.winHd) * c.winUp + SET.head * c.setK + c.swimK * lerp(0.28, 1.2, c.swimMv)) * (1 - c.lieK), chp = Math.cos(hp), shp = Math.sin(hp);
     fr.hf.copy(Fb).multiplyScalar(chp).addScaledVector(Ub, shp);
     const hyw = df.on ? df.hy + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide : (c.lookYaw * (1 - lkK) + fH[1] + clamp(joltH * 0.3 * jW[1], -0.45, 0.45) * c.flinchSide) * (1 - c.lieK) * (1 - c.swimK) * (1 - c.climbK);
     if (Math.abs(hyw) > 0.002) {
@@ -2052,7 +2053,7 @@
     const J = c.J, f = c.fr;
     // ---- the body itself: one skinned mesh per contender (body.js), bent to this step's joints
     let b = c.body;
-    if (!b) b = c.body = HK.Body.make(_scene, c.look);
+    if (!b) b = c.body = HK.Locker ? HK.Locker.body(_scene, c) : HK.Body.make(_scene, c.look);
     HK.Body.show(b, near, HK.World.shadows && _d2 < 55 * 55);
     HK.Body.pack(b, near && c.hasPack);       // the pack's shoulder straps (the pack itself is drawn below)
     HK.Body.pose(b, c, _off);
@@ -2091,9 +2092,9 @@
     } else c.swU = null;
     if (_d2 < 30 * 30) wadeFx(c); else c.wF = null;
     // ---- what is on their back
-    if (c.hasPack) {
-      _c0.copy(J.chest).addScaledVector(f.cf, -0.2).addScaledVector(f.cu, 0.02); ell(_c0, f.cr, f.cu, f.cf, 0.15, 0.2, 0.1, cLeather);
-      _c0.addScaledVector(f.cu, 0.14).addScaledVector(f.cf, -0.005); ell(_c0, f.cr, f.cu, f.cf, 0.142, 0.075, 0.095, cLid);
+    if (c.hasPack && !(near && b.pkOwn)) {          // (pkOwn: a pack from the Locker, drawn with its straps; far off, the plain one in its colours)
+      _c0.copy(J.chest).addScaledVector(f.cf, -0.2).addScaledVector(f.cu, 0.02); ell(_c0, f.cr, f.cu, f.cf, 0.15, 0.2, 0.1, b.pkA || cLeather);
+      _c0.addScaledVector(f.cu, 0.14).addScaledVector(f.cf, -0.005); ell(_c0, f.cr, f.cu, f.cf, 0.142, 0.075, 0.095, b.pkB || cLid);
       if (near) {
         _c0.copy(J.chest).addScaledVector(f.cf, -0.3).addScaledVector(f.cu, -0.06); ell(_c0, f.cr, f.cu, f.cf, 0.085, 0.07, 0.035, cBelt);
       }
@@ -2149,7 +2150,7 @@
       _c0.copy(wp.pos).add(_c2).addScaledVector(wp.dir, wp.sl).add(_off);
       const k = c.act.what === c.item ? bitten(c.act) : 1;
       _mm.compose(_c0, wp.quat, _x.set(k, k, k));
-      I.drawAt(c.item, _mm);
+      if (!(HK.Locker && HK.Locker.bow(c, c.item, _mm))) I.drawAt(c.item, _mm);
       if (c.item === 'bow') {
         // the string, from the bow's tips to its middle, or once drawn to the fingers hooked on it (body.js's HOOKAT)
         const h = L2 && c.rlP >= BOW_NOCK ? smooth(0.5, 0.75, c.aimK) : 0;
@@ -2465,7 +2466,7 @@
       _co.add(_off); _cx.crossVectors(_cy, _cz);
       _mm.makeBasis(_cx, _cy, _cz).setPosition(_co);
       const sh = GEAR_SHAPES[bit];
-      for (let j = cm & bit ? 0 : 1; j < sh.length; j++) HK.Items.drawAt(sh[j], _mm);
+      for (let j = cm & bit ? 0 : 1; j < sh.length; j++) if (!(HK.Locker && HK.Locker.bow(c, sh[j], _mm))) HK.Items.drawAt(sh[j], _mm);
       if (bit === 1) hanger(c);
     }
   }
