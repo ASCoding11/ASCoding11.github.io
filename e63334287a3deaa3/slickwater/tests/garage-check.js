@@ -26,7 +26,8 @@ const stored = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('slickwat
         }
         return { gos, done }; }, [id]);
       if (ok(!!q.done && q.done.replay === true, id + ': played again to the end, on go ' + q.gos)) {
-        const full = id === 'borrowed-time' ? 400 : 250; ok(q.paid === q.done.reward && q.done.reward - q.done.bonus === full / 2, id + ': the second time pays half, $' + (q.done.reward - q.done.bonus) + ' and $' + q.done.bonus + ' bonus');
+        const full = id === 'borrowed-time' ? 400 : 250, cold = +((/^Cold lunches: (\d) of 3/.exec(q.done.note || '') || [])[1] || 0);      // the driver is late with a lunch in about two goes in five: that third then pays half (mission-check.js), to the dollar
+        ok(q.paid === q.done.reward && q.done.reward - q.done.bonus === Math.round(full / 2 * (1 - cold / 6)), id + ': the second time pays half, $' + (q.done.reward - q.done.bonus) + ' and $' + q.done.bonus + ' bonus');
         ok(q.saved.best === 1 && q.done.best === false, id + ': a slower time does not replace the best one'); console.log('     ' + id + ' took ' + Math.floor(q.done.time / 60) + ':' + ('0' + Math.round(q.done.time % 60)).slice(-2)); }
     }
     await o.ctx.close();
