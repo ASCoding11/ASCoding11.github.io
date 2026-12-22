@@ -18,7 +18,7 @@
     ammo: T.guns.ammo, bombs: 0, rockets: 0, loadout: { bombs: 0, rockets: 0 }, ctl: { pitch: 0, roll: 0, yaw: 0, flaps: 0, gear: 1 },
     render: new V3(), renderQ: new Q(), landedByHand: 0, landings: 0, rearmT: 0, deadT: 0, smokeT: 0, hits: [], radius: 6, isPlayer: true
   };
-  const tF = new V3(), tU = new V3(), tR = new V3(), tA = new V3(), tB = new V3(), tq = new Q();
+  const tF = new V3(), tU = new V3(), tR = new V3(), tA = new V3(), tB = new V3(), tW = new V3(), tq = new Q();
   P.fwd = (out) => (out || new V3()).set(0, 0, 1).applyQuaternion(P.q);
   P.up = (out) => (out || new V3()).set(0, 1, 0).applyQuaternion(P.q);
   P.hitSpheres = function () {   // gameplay hit volumes (world space), never read from the mesh
@@ -96,6 +96,8 @@
       // let go of the stick and the wings level themselves
       if (!st.active && !manual) { out.roll = IW.clamp(-bankAngle() * 1.6, -0.6, 0.6); }
       out.pitch = aoaLimit(out.pitch);
+    } else if (mode === 'aim' && steer(manual, roll, pitch, dt)) {
+      Object.assign(out, instructor(IW.camera.aim, out.yaw));
     } else if (mode === 'aim' && !manual) {
       Object.assign(out, instructor(IW.camera.aim, out.yaw));
     } else {
@@ -103,6 +105,19 @@
       if (mode === 'aim') { const ins = instructor(IW.camera.aim, out.yaw); if (!pitch) out.pitch = ins.pitch; if (!roll) out.roll = ins.roll; }
     }
     return out;
+  }
+  // no mouse (a trackpad player, or a hand off it): if it has not moved for three seconds when a key goes down, the arrows and
+  // A D move the circle instead of the stick, up to 28 degrees ahead of the nose, and the instructor flies the turn. Let go
+  // and the aircraft keeps the heading it has reached
+  let keySteer = false, keyWas = false;
+  function steer(on, roll, pitch, dt) {
+    const C = IW.camera; C.quiet = (C.quiet || 0) + dt;
+    if (on && !keyWas) keySteer = C.quiet > 3 && !P.grounded; keyWas = on;
+    if (!keySteer) return false;
+    const f = P.fwd(tF), h = Math.atan2(f.x, f.z), e = Math.asin(IW.clamp(f.y, -1, 1)), a = C.aim, lim = 28 * deg;
+    if (!on) { keySteer = false; C.point(h, e); return true; }
+    const y = IW.clamp(IW.wrapPi(Math.atan2(a.x, a.z) - h) - roll * 70 * deg * dt, -lim, lim), ap = Math.asin(IW.clamp(a.y, -1, 1));
+    const p = IW.clamp(ap + pitch * 45 * deg * dt, Math.max(e - lim, -65 * deg), Math.min(e + lim, 65 * deg)); C.point(h + y, p); return true;
   }
   P.bank = bankAngle;
   function bankAngle() { tU.set(0, 1, 0).applyQuaternion(tq.copy(P.q).invert()); return Math.atan2(tU.x, tU.y); }
@@ -123,6 +138,22 @@
     }
     return null;
   };
+  // must the pull-out start now? Fly the next few seconds as a hard pull from here and see whether it clears the sea and the
+  // land ahead (along the turn you are in). Asked every step, so a dive at a target goes on until the last safe moment and
+  // rising ground is seen coming
+  const LOOK = [0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.8, 3.2, 3.6, 4, 4.5, 5, 5.7, 6.5];
+  function mustPull(margin) {
+    const V = P.speed, vy = P.vel.y, a = IW.clamp(Math.min(0.5 * T.rho * V * V * F.wing * 1.2 / F.mass, (F.gLimit || 7) * T.g) * 0.75 - T.g, 1.5, 40), bank = bankAngle(), wait = 0.3 + Math.abs(bank) / 1.8;
+    const fall = T.g * (1 - Math.cos(bank)) * 0.6, v1 = vy - fall * wait;      // what it loses while the wings come level
+    const top = Math.max(v1, V * 0.6), tc = (top - v1) / a;      // it climbs no steeper than about 37 degrees
+    for (const t of LOOK) {
+      const u = Math.max(0, t - wait), w = Math.min(u, tc), s = Math.min(t, wait), y = P.pos.y + vy * s - 0.5 * fall * s * s + v1 * w + 0.5 * a * w * w + top * (u - w);
+      const h = turnW * t * 0.5, k = Math.abs(h) > 0.01 ? Math.sin(h) / h : 1, c = Math.cos(h) * k * t, q = Math.sin(h) * k * t;      // the chord of the turn
+      const land = IW.world.landAt(P.pos.x + P.vel.x * c + P.vel.z * q, P.pos.z + P.vel.z * c - P.vel.x * q); if (y < (land > 0 ? land + margin * 1.6 : margin)) return true;
+    }
+    return false;
+  }
+  let pulling = false, holdP = 0, turnW = 0, lastPsi = 0; const aimW = new V3(), lastAim = new V3(0, 0, 1);      // turnW: how fast the flight path is turning (rad/s, left is plus); aimW: how fast the circle is
   // the mouse-aim instructor: fly the stick so the nose follows the aim direction
   function instructor(aim, yawIn) {
     tA.copy(aim).applyQuaternion(tq.copy(P.q).invert());   // aim in the aircraft's own frame
@@ -130,11 +161,23 @@
     const pErr = Math.atan2(tA.y, Math.max(0.05, tA.z)), yErr = Math.atan2(-tA.x, Math.max(0.05, tA.z));
     // far off: bank so the aim is overhead and pull; close: bank in proportion to the sideways error (lift turns the
     // flight path; rudder alone would only skid)
-    const rAim = Math.atan2(-tA.x, Math.abs(tA.y) + 0.06 + Math.max(0, tA.z) * 0.02);
-    const rSmall = IW.clamp(yErr * 14, -1.1, 1.1) - bankAngle();
+    let rAim = Math.atan2(-tA.x, Math.abs(tA.y) + 0.06 + Math.max(0, tA.z) * 0.02);
+    // a hard turn with the aim near the horizon holds its height: bank a little less than fully over, and less still while
+    // the flight path sags below the aim
+    const hold = IW.sstep(-0.45, -0.12, aim.y) * IW.sstep(8 * deg, 25 * deg, off);
+    if (hold > 0 && P.speed > 30) {
+      const up = (0.15 + 1.6 * IW.clamp(aim.y - P.vel.y / P.speed, -0.09, 0.5)) * Math.max(0.35, Math.sin(off)) * hold;
+      tB.set(aim.x, aim.y + up, aim.z).applyQuaternion(tq); rAim = Math.atan2(-tB.x, Math.abs(tB.y) + 0.06 + Math.max(0, tB.z) * 0.02);
+    }
+    // the circle is moving: bank and pull for its turn as well as for the error, or the nose trails it all the way round.
+    // What is still missing after that builds up slowly (holdP)
+    tB.crossVectors(lastAim, aim).multiplyScalar(60).clampLength(0, 1); lastAim.copy(aim); aimW.lerp(tB, 0.1);
+    const w = Math.max(P.speed, 40), lead = Math.atan(-w * aimW.y / T.g); tW.copy(aimW).applyQuaternion(tq);
+    const close = off < 12 * deg && !P.grounded; holdP = close ? IW.clamp(holdP + pErr * 2.5 / 60, -0.2, 0.4) : holdP * 0.9;
+    const rSmall = IW.clamp(yErr * 14 + lead * 0.9, -1.35, 1.35) - bankAngle();
     const b = IW.sstep(5 * deg, 22 * deg, off);
     const rollErr = IW.lerp(rSmall, rAim, b);
-    let pitch = IW.clamp(pErr * 4.5 - P.w.p * 0.35, -0.6, 1);
+    let pitch = IW.clamp(pErr * 4.5 + holdP + IW.clamp(-tW.x * 0.9, -0.5, 0.8) - P.w.p * 0.35, -0.6, 1);
     if (tA.z < 0) pitch = 1 * (tA.y >= -0.3 ? 1 : 0.6);                 // behind you: pull through
     pitch = aoaLimit(pitch);
     const roll = IW.clamp(rollErr * 2.6 - P.w.r * 0.25, -1, 1);
@@ -155,11 +198,11 @@
       }
       return { pitch, roll, yaw };
     }
-    // the instructor will not fly you into the sea: low and sinking, it levels the wings and pulls
-    const h = P.pos.y - Math.max(0, IW.world.landAt(P.pos.x + P.vel.x * 2, P.pos.z + P.vel.z * 2)), sink = -P.vel.y;
-    if (!P.grounded && (h < 45 || (sink > 3 && h / sink < 3.5 + P.speed / 60))) {
-      const bank = bankAngle(), lvl = IW.clamp(-bank * 2.6 - P.w.r * 0.2, -1, 1);
-      return { pitch: Math.abs(bank) < 1.2 ? aoaLimit(1) : 0.2, roll: lvl, yaw: 0, avoid: true };
+    // the instructor will not fly you into the sea or a hillside: at the last safe moment it levels the wings and pulls
+    pulling = !P.grounded && mustPull(pulling ? 34 : 22);
+    if (pulling) {
+      const bank = bankAngle(), lvl = IW.clamp(-bank * 2.6 - P.w.r * 0.2, -1, 1); holdP = 0;
+      return { pitch: Math.abs(bank) < 1.2 ? aoaLimit(1) : 0, roll: lvl, yaw: 0, avoid: true };
     }
     return { pitch, roll, yaw };
   }
@@ -172,6 +215,7 @@
     if (P.state === 'autoland') return autolandStep(dt);
     if (P.state === 'rearm') return rearmStep(dt);
     if (!P.alive) return;
+    { const psi = Math.atan2(P.vel.x, P.vel.z); turnW = IW.damp(turnW, IW.clamp(IW.wrapPi(psi - lastPsi) / dt, -1, 1), 5, dt); lastPsi = psi; }
     const c = controls(dt);
     if (I.held('land')) { landHold += dt; if (landHold > 0.5) { landHold = -99; tryAutoland(); } } else landHold = 0;
     if (P.arrest) c.pitch = c.roll = c.yaw = 0;      // on the wire the aircraft is not yours to fly
@@ -436,7 +480,9 @@
     C.look.yaw = C.look.pitch = 0; chaseQ.copy(P.q); C.pos.copy(P.pos).addScaledVector(f, -T.cam.dist);
   };
   // mouse movement: in aim mode it moves the aim; in direct mode it moves the stick (input.js keeps mdx/mdy for that)
+  C.point = function (h, e) { cy = h; cp = e; C.aim.set(Math.sin(h) * Math.cos(e), Math.sin(e), Math.cos(h) * Math.cos(e)); };      // put the circle on a heading and a climb angle
   C.mouse = function (dx, dy) {
+    C.quiet = 0;
     const S = IW.S, k = 0.0022 * S.sens;
     if (IW.input.held('look')) { C.look.yaw -= dx * k; C.look.pitch = IW.clamp(C.look.pitch - dy * k, -1.2, 1.2); return; }
     if (S.control === 'direct' || IW.touch) { IW.input.mdx = (IW.input.mdx || 0) + dx; IW.input.mdy = (IW.input.mdy || 0) + dy; return; }

@@ -153,17 +153,28 @@
   C.rocket = function (P) {
     const R = T.rocket, fwd = new V3(0, 0, 1).applyQuaternion(P.q), side = new V3(-1, 0, 0).applyQuaternion(P.q);
     P.rkN = (P.rkN || 0) + 1;
-    const pos = P.pos.clone().addScaledVector(side, (P.rkN % 2 ? 1 : -1) * 3.2).addScaledVector(new V3(0, 1, 0).applyQuaternion(P.q), -0.6);
+    const off = (P.rkN % 2 ? 1 : -1) * 3.2, pos = P.pos.clone().addScaledVector(side, off).addScaledVector(new V3(0, 1, 0).applyQuaternion(P.q), -0.6);
+    fwd.multiplyScalar(R.converge).addScaledVector(side, -off).normalize();      // from under each wing in to the line of the nose, like the guns
     const m = IW.art.rocketMesh(); IW.world.world.add(m);
     rockets.push({ pos, vel: P.vel.clone().addScaledVector(fwd, R.speed), dir: fwd.clone(), t: 0, owner: P, team: P.team, mesh: m });
     IW.audio.whoosh(pos); if (P.isPlayer) IW.mission.stats.rockets++;
+  };
+  function rocketStep(r, dt) { const R = T.rocket; if (r.t < R.burn) r.vel.addScaledVector(r.dir, R.boost / R.burn * dt); r.vel.y -= T.g * dt * 0.6; r.pos.addScaledVector(r.vel, dt); r.t += dt; }
+  // where a rocket fired now would hit (the HUD's rocket mark): the same sums as a real one, down the line of the nose
+  C.predictRocket = function (P) {
+    const R = T.rocket, W = IW.world, fwd = new V3(0, 0, 1).applyQuaternion(P.q), r = { pos: P.pos.clone().addScaledVector(new V3(0, 1, 0).applyQuaternion(P.q), -0.6), vel: P.vel.clone().addScaledVector(fwd, R.speed), dir: fwd, t: 0 };
+    while (r.t < R.life) {
+      p0.copy(r.pos); rocketStep(r, 1 / 60); p1.copy(r.pos);
+      const s = IW.units.shipAt(r.pos) || IW.units.structures.find(g => g.alive && g.test(p0, p1) >= 0); if (s) return { p: r.pos, t: r.t, hit: s };
+      if (r.pos.y < Math.max(W.landAt(r.pos.x, r.pos.z), 0)) return { p: r.pos, t: r.t };
+    }
+    return null;
   };
   function stepRockets(dt) {
     const R = T.rocket, W = IW.world;
     for (let i = rockets.length - 1; i >= 0; i--) {
       const r = rockets[i]; p0.copy(r.pos);
-      if (r.t < R.burn) r.vel.addScaledVector(r.dir, R.boost / R.burn * dt);
-      r.vel.y -= T.g * dt * 0.6; r.pos.addScaledVector(r.vel, dt); r.t += dt; p1.copy(r.pos);
+      rocketStep(r, dt); p1.copy(r.pos);
       r.mesh.position.copy(r.pos); r.mesh.quaternion.setFromUnitVectors(new V3(0, 0, 1), r.vel.clone().normalize());
       if (r.t < R.burn + 0.3 && (r.tr = (r.tr || 0) + dt) > 0.025) { r.tr = 0; IW.fx.rocketTrail(r.pos); }
       let boom = r.t > R.life, direct = null;
