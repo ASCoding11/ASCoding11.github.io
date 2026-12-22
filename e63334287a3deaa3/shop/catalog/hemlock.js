@@ -14,7 +14,7 @@
       'l: Aurora Warden #36E6D0 #FF6FC0, Sunfire Regent #D8241C #FFC531'],
     ['pack', "Backpacks", 'c: Rolled Blanket #C8402F #F2E6C8, Canvas Sack #EADFC2 #3F78D0 | u: Wicker Basket #E2B45E #D6402F | r: Lantern Frame #D2874A #FFC23C | e: Marching Drum #E03A34 #FFC23C | ' +
       'l: Gilded Traveler #9340D6 #FFC531'],
-    ['bow', "Bows", 'c: Willow Switch #F7B04E #D8552E | u: Reed Bow #FFA838 #C23A2C | r: Birch Longbow #FFE2A8 #3F78D0 | e: Frostwood Bow #F4E8FF #9A5CF4 | l: Golden Hawk #FFC53A #C22A22'],
+    ['bow', "Bows", 'c: Willow Switch #F7B04E #D8552E | u: Reed Bow #FF74BD #FFE45C | r: Birch Longbow #FFE2A8 #3F78D0 | e: Frostwood Bow #F4E8FF #9A5CF4 | l: Golden Hawk #FFC53A #C22A22'],
     ['victory', "Victory moves", 'c: Take a Bow | u: Salute | r: Open Arms | e: Heartbeat | l: Crown the Sky']
   ]
 });
