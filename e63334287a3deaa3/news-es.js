@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak and Blitzline boards always show their own lettering": "Los letreros de Fastbreak y Blitzline siempre usan sus propias letras",
+    "On a slow connection the arena boards and field lettering could come up in a plain font; they now switch to the right one as soon as it loads": "Con una conexión lenta, los letreros del estadio y las letras del campo podían salir con una fuente normal; ahora cambian a la correcta en cuanto se carga",
+    "Eleven games have new card pictures, including a dunk for Fastbreak and a catch under the lights for Blitzline": "Once juegos tienen nuevas imágenes en sus tarjetas, como un mate en Fastbreak y una recepción bajo las luces en Blitzline",
+    "Fastbreak": "Fastbreak",
+    "Blitzline": "Blitzline",
     "Turbo Trail: a new runner and five remade worlds": "Turbo Trail: un corredor nuevo y cinco mundos rehechos",
     "Five worlds, all remade!": "¡Cinco mundos rehechos!",
     "Meet the courier: a finned helmet, goggles, a backpack and a scarf that streams behind you, all in your colour": "Conoce al mensajero: casco con aleta, gafas, mochila y una bufanda que ondea detrás de ti, todo en tu color",

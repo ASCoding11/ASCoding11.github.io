@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-21', version: '2.129.1', title: 'Fastbreak and Blitzline boards always show their own lettering', kind: 'fix',
+     tags: ['Fastbreak', 'Blitzline'], items: [
+      'On a slow connection the arena boards and field lettering could come up in a plain font; they now switch to the right one as soon as it loads',
+      'Eleven games have new card pictures, including a dunk for Fastbreak and a catch under the lights for Blitzline']},
     {date: '2026-12-21', version: '2.129', title: 'Turbo Trail: a new runner and five remade worlds', kind: 'feature',
      cover: 'Five worlds, all remade!', tags: ['Turbo Trail'], items: [
       'Meet the courier: a finned helmet, goggles, a backpack and a scarf that streams behind you, all in your colour',
