@@ -25,6 +25,25 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     J.wanted.forEach(w => { const s = stand(w.p); M.crowd.people.forEach(q => { if (!q.guard && Math.hypot(q.x - w.p.x, q.z - w.p.z) < 5) { M.crowd.take(q); q.x = 22.5; q.z = 33; } }); aside(); M.put(s.x, s.z); K.act = true; for (let i = 0; i < 120 && w.step < 3; i++) J.step(1 / 20); K.act = false; }); out.swapped = J.wanted.map(w => w.step);
     M.put(J.OUT[0].x, J.OUT[0].z); for (let i = 0; i < 200 && !J.card; i++) J.step(1 / 20); out.end = J.state; return out;
   });
+  // the witnesses in a guard's round: what they say a visitor wears is what js/cast.js puts on him, and each clue is about a thief who was there
+  const c = await p.evaluate(() => {
+    const M = WP.museum, J = M.job, out = { looks: [], seen: [], bad: [], told: 0 };
+    const hue = { Blue: (r, g, b) => b > r && b > g, Red: (r, g, b) => r > 1.6 * g && r > 1.6 * b, Green: (r, g, b) => g > r && g > b, White: (r, g, b) => Math.min(r, g, b) > 205 };
+    WP.CAST.filter(q => q.role === 'visitor').forEach(q => { const l = J.LOOKS[q.id], h = hue[(l || '').split(' ')[0]], v = parseInt(q.make().colors.top.slice(1), 16); out.looks.push([q.id, l, !!l && q.tag.indexOf(l) === 0, !!h && h(v >> 16, v >> 8 & 255, v & 255)]); });
+    for (let n = 0; n < 4 && out.seen.length < 6; n++) {
+      J.list(); document.getElementById('sideGuard').click(); J.start(); M.put(22.5, 34);
+      for (let i = 0; i < 4000 && J.state === 'on' && out.seen.length < 6; i++) {
+        M.step(1 / 20);
+        J.clues.slice().forEach(q => {
+          if (q.__seen) return; q.__seen = true; const t = J.rogues().list.find(t => !t.caught && t.p.id === q.id && Math.hypot(t.p.x - q.p.x, t.p.z - q.p.z) < 9.6 && (WP.MAP.at(t.p.x, t.p.z) || {}).id === q.at);
+          out.seen.push(q.what + ' ' + q.id + ' ' + q.at); if (!t) out.bad.push(q.what + ' ' + q.id + ' ' + q.at);
+          M.put(q.p.x, q.p.z); M.step(1 / 20); if (J.heard === q && J.known.indexOf(q.id) >= 0) out.told++; M.put(22.5, 34);
+        });
+      }
+    }
+    return out;
+  });
+  ok(c.looks.length >= 4 && c.looks.every(l => l[2] && l[3]), 'witnesses know what every visitor wears (LOOKS in js/heist.js against js/cast.js)', c.looks); ok(c.seen.length >= 6 && !c.bad.length, c.seen.length + ' clues, each about a thief who was there', c); ok(c.told === c.seen.length, 'and told when you walk up', c);
   ok(r.fit >= 36 && !r.cant.length, r.fit + ' paintings on offer, every one can be sketched', r.cant); ok(r.chase.run[0] === 'chase', 'running past a guard gets you chased', r.chase); ok(r.chase.staff[0] === 'chase', 'so does being in a staff room', r.chase); ok(r.chase.walk[0] !== 'chase', 'a stroll does not', r.chase);
   ok(r.caught[0] === r.caught[1] - 1 && r.caught[2], 'caught: one arrest fewer, and locked in', r.caught); ok(r.free, 'the lock can be picked', r); ok(r.swapped.every(s => s === 3), 'all three can be swapped', r.swapped); ok(r.end === 'away', 'and carried out', r.end); ok(!errors.length, 'no errors', errors);
   console.log(JSON.stringify(r.chase)); console.log(bad ? bad + ' FAILED' : 'all passed'); await b.close(); process.exit(bad ? 1 : 0);

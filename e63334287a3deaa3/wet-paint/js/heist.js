@@ -405,6 +405,7 @@
     // top left: what to do next (a card), then the three pictures, small, with how far each has got, and how many arrests are left
     var aimEl = el('div', 'goal'), aimPic = el('span', 'gpic'), aimN = el('span', 'gstep'), aimT = el('b'), aimS = el('span', 'gsub'), aimW = null, aimKey = '', guide = WP.guide({ scene: o.scene, camera: o.camera, view: o.view, floor: floor, pos: pos });
     (function () { var t = el('span', 'gtxt'); aimS.setAttribute('data-noi18n', ''); aimN.setAttribute('data-noi18n', ''); t.appendChild(aimN); t.appendChild(aimT); t.appendChild(aimS); aimEl.appendChild(aimPic); aimEl.appendChild(t); })();
+    if (window.ResizeObserver) new ResizeObserver(function () { document.body.style.setProperty('--hud', Math.ceil(hudEl.getBoundingClientRect().bottom) + 'px'); }).observe(hudEl);      // on a phone, messages go below it (wp.css)
     function hud() {
       hudEl.hidden = job.state !== 'on' && job.state !== 'nabbed'; aimKey = ''; if (hudEl.hidden) { guide.to(null); return; } while (hudEl.firstChild) hudEl.removeChild(hudEl.firstChild); chips = []; var i, a, b, row = el('div', 'chips3'); hudEl.appendChild(aimEl);
       job.wanted.forEach(function (w) {
@@ -418,17 +419,18 @@
     function stand(w) { if (!w.spot) w.spot = floor.places.filter(function (q) { return q.work === w.id && !q.shut; }).sort(function (a, b) { return within(w.p, a) - within(w.p, b); })[0]; return w.spot; }
     function nearest(step) { var c = floor.on('visitor', pos.x, pos.z), best = null, bd = 1e9; job.wanted.forEach(function (w) { if (w.step !== step) return; var d = floor.field('visitor', stand(w))[c]; if (!best || d < bd) { bd = d; best = w; } }); return best; }
     function middle(q) { return floor.places.filter(function (p) { return p.room === q.room && !p.shut; }).sort(function (a, b) { return Math.hypot(a.x - q.x, a.z - q.z) - Math.hypot(b.x - q.x, b.z - q.z); })[0]; }      // somewhere to stand near the middle of a room
+    function wearing() { return job.known.map(function (id) { return L.t(LOOKS[id]); }).join(' + '); }
     function lead(chase) {
       var thief = side === 'thief', touch = document.body.classList.contains('touch'), s = 5, w = null, key, t, sub, pic, k, to = null, call = null;
       if (job.pen) { s = 0; t = 'You are locked in'; sub = touch ? 'Hold the button at a cell door.' : 'Hold F at a cell door.'; pic = 'lock'; }
-      else if (!thief) { w = job.wanted.filter(function (q) { return q.told && q.step < 4; })[0] || null; call = !w && job.tip && job.tip.till > job.time ? job.tip : null; t = w ? 'Somebody is stealing this!' : call ? 'Check this room' : job.heard ? 'Look for' : 'Find the two thieves'; sub = w ? '' : call ? MAP.room[call.room].name : job.heard ? job.known.map(function (id) { return L.t(LOOKS[id]); }).join(' + ') + (job.known.length > 1 ? '' : ' \u00b7 ' + L.t(job.heard.room)) : 'Watch for sketching, painting or hands on a painting.'; pic = 'hand'; }
+      else if (!thief) { w = job.wanted.filter(function (q) { return q.told && q.step < 4; })[0] || null; call = !w && job.tip && job.tip.till > job.time ? job.tip : null; t = w ? 'Somebody is stealing this!' : call ? 'Check this room' : job.heard ? 'Look for' : 'Find the two thieves'; sub = w ? '' : call ? MAP.room[call.room].name : job.heard ? wearing() + (job.known.length > 1 ? '' : ' \u00b7 ' + L.t(job.heard.room)) : 'Watch for sketching, painting or hands on a painting.'; pic = 'hand'; }
       else {
         job.wanted.forEach(function (q) { s = Math.min(s, q.step); }); if (s > 3) s = 3; k = target(); w = s === 1 || s === 3 ? null : k && k.step === s ? k : aimW && aimW.step === s && job.wanted.indexOf(aimW) >= 0 ? aimW : nearest(s);
         t = ['Go and sketch this', 'Paint your copies', 'Hang your fake here', 'Get out!'][s]; sub = s === 1 ? (touch ? 'Tap the brush when no guard is near.' : 'Press F when no guard is near.') : s === 3 ? 'Follow the arrows to the front steps.' : ''; pic = STEPS[s === 3 ? 3 : s][0];
       }
-      aimW = w; key = s + t + (!thief && job.heard ? sub : '') + (w ? w.id : call ? call.room : '') + L.get();
+      aimW = w; key = s + t + (!thief && job.heard ? sub + wearing() : '') + (w ? w.id : call ? call.room : '') + L.get();
       if (key !== aimKey) {
-        aimKey = key; say(aimT, t); aimS.textContent = L.t(w ? MAP.room[w.p.room].name : sub); aimN.textContent = thief && !job.pen ? L.t('Step {n} of 4').replace('{n}', s + 1) : ''; while (aimPic.firstChild) aimPic.removeChild(aimPic.firstChild);
+        aimKey = key; say(aimT, t); aimS.textContent = L.t(w ? MAP.room[w.p.room].name : sub) + (!thief && job.heard && call ? ' \u00b7 ' + L.t('Look for') + ': ' + wearing() : ''); aimN.textContent = thief && !job.pen ? L.t('Step {n} of 4').replace('{n}', s + 1) : ''; while (aimPic.firstChild) aimPic.removeChild(aimPic.firstChild);
         if (w) { if (!w.goal) w.goal = thumb(w.id, 72, 72); aimPic.appendChild(w.goal); } else aimPic.appendChild(icon(pic)); aimPic.classList.toggle('sym', !w); aimEl.classList.remove('new'); void aimEl.offsetWidth; aimEl.classList.add('new');
       }
       if (!chase && !painting && !job.pen && !job.card) {
@@ -531,7 +533,7 @@
       job.wanted.forEach(function (w) { var x = X(w.p.x + w.p.nx * 0.5), y = Z(w.p.z + w.p.nz * 0.5), s = r * 1.25, done = side === 'thief' ? w.step > 2 : w.step === 4; g.lineWidth = r * 0.45; g.strokeStyle = P.ink; g.fillStyle = done ? P.paper : (w.fake && w.fake.noticed) || w.told ? '#b5463f' : P.brassLight; g.beginPath(); g.rect(x - s, y - s, 2 * s, 2 * s); g.fill(); g.stroke(); if (done) { g.beginPath(); g.moveTo(x - s * 0.5, y); g.lineTo(x - s * 0.1, y + s * 0.45); g.lineTo(x + s * 0.55, y - s * 0.45); g.stroke(); } });
       if (got() || side === 'guard') OUT.forEach(function (q) { var x = X(q.x), y = Z(q.z), s = r * 1.5, d = q.room === 'yard' ? -1 : 1; g.fillStyle = P.brass; g.strokeStyle = P.ink; g.lineWidth = r * 0.4; g.beginPath(); g.moveTo(x - s, y - d * s * 0.6); g.lineTo(x + s, y - d * s * 0.6); g.lineTo(x, y + d * s); g.closePath(); g.fill(); g.stroke(); });
     };
-    job.start = start; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.barsUp = barsUp;
+    job.start = start; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.LOOKS = LOOKS; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.barsUp = barsUp;
     job.side = function (s) { if (s) { side = s; if (job.state === 'list') words(); } return side; }; job.rogues = function () { return rogues; }; job.nab = nab; job.caught = caught; job.hang = hang;
     job.info = function () { return { state: job.state, side: side, got: got(), out: count(4), steps: job.wanted.map(function (w) { return w.step; }).join(''), arrests: job.arrests, heat: heat, wary: wary, blend: blend, time: job.time, act: act, pen: !!job.pen, task: task && task.label, guards: guards.map(function (g) { return g.p.gone ? 'gone' : g.mode + ':' + g.sus.toFixed(2); }) }; };
     return job;
