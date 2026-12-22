@@ -108,7 +108,8 @@
       if (n >= size * 2) throw new Error(T('That room is full. Try another code.'));
       this.room = room; this.code = code; this.others.clear(); this.j = Math.round(this.now()); me.tm = tm[1] < tm[0] ? 1 : 0;
       this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: ref.child('round'), ev: ref.child('ev') };
-      await timeout(this.refs.me.set({ n: me.name, j: this.j, tm: me.tm, sz: size, ts: Math.round(this.now()) }), 10000, BLOCKED);
+      const first = { n: me.name, j: this.j, tm: me.tm, sz: size, ts: Math.round(this.now()) }; if (myLook()) first.ck = this.ck = myLook();
+      await timeout(this.refs.me.set(first), 10000, BLOCKED);
       this.refs.me.onDisconnect().remove();
       const up = (s) => { if (s.key !== this.uid) onNode(s.key, s.val()); };
       this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
@@ -136,7 +137,17 @@
   let size = clamp(parseInt(store('size'), 10) || TV.perTeam, 1, TV.perTeam);      // players a side: the host's choice, followed by the rest
   const limit = () => (round && +round.lim) || TV.limits[size] || TV.limit;
   let clockT = 0;      // the real clock, seconds (the game's own runs slow under 20 frames a second; these waits must not)
-  let round = null, sc = [0, 0], feed = [], respawnT = 0, protectT = 0, lastBy = null, shotSeen = 0, corpses = [], endSent = false, deadBy = '', sendT = 0, hudKey = '', boardKey = '', introT = 0;
+  let round = null, sc = [0, 0], feed = [], respawnT = 0, protectT = 0, lastBy = null, shotSeen = 0, corpses = [], endSent = false, deadBy = '', deadUid = '', sendT = 0, hudKey = '', boardKey = '', introT = 0;
+  /* LOOKS (the Locker: looks-mp.js, locker.js): what a player wears travels on his node as `ck`, only when he wears something. Whoever
+     draws him needs the looks' own files: index.html fetches them (MO.needLooks) when the first such player arrives.
+     A new outfit shows from his next life, his card and emblem at once. Only drawn: never read by hits, scores or movement. */
+  const myLook = () => (MO.locker && MO.looks.wire ? MO.looks.wire(MO.locker.wearing()) : '');
+  const wears = (o) => { if (!o.ck || !MO.looks || !MO.looks.read) return {}; if (o.wk !== o.ck) { o.wk = o.ck; o.w = MO.looks.read(o.ck); } return o.w; };
+  const worn = (uid) => (uid === Net.uid ? (MO.locker ? MO.locker.wearing() : {}) : wears(others.get(uid) || {}));
+  const plate = (box, uid, before) => { const p = MO.looks && MO.looks.plate && MO.looks.plate(worn(uid)); if (p) box.insertBefore(p, before || null); };
+  MP.newLook = () => { const ck = myLook(); if (Net.refs && ck !== (Net.ck || '')) { Net.ck = ck; Net.upd({ ck: ck || null }); } MP.lk = ''; boardKey = ''; if (MP.state === 'lobby') lobby(); };
+  /* in the lobby, one a second: make the figures of the outfits in the room, so none has to be made in the middle of the fight */
+  const made = {}; function tailor() { for (const o of others.values()) { const it = Net.live(o) && wears(o).outfit; if (it) for (const k of o.tm === me.tm ? ['f'] : ['s', 'r']) if (!made[k + it.no]) { made[k + it.no] = 1; MO.enemies.dress(k, 100 + it.no); return; } } }
   const others = Net.others;      // uid -> { n, tm, j, ts, k, d, rid, s: the newest state, pup: his soldier here, snaps, lag, sn, life }
   const inMatch = (o) => !!round && o.rid === round.id;
   const teamOf = (uid) => (uid === Net.uid ? me.tm : (others.get(uid) || {}).tm);
@@ -146,6 +157,7 @@
     if (!v || typeof v !== 'object') return;
     const o = others.get(uid) || { snaps: [], lag: NetSmooth.lag(), sn: -1, life: -1, pup: null }; const was = o.tm;
     o.n = cleanName(v.n) || 'Para'; o.j = +v.j || 0; o.tm = v.tm === 1 ? 1 : 0; o.ts = Math.min(+v.ts || 0, Net.now() + 5000); o.k = clamp(v.k | 0, 0, 999); o.d = clamp(v.d | 0, 0, 999); o.rid = v.rid || ''; o.sz = clamp(v.sz | 0, 0, TV.perTeam);
+    o.ck = typeof v.ck === 'string' && /^[0-9a-z]{3}$/.test(v.ck) ? v.ck : ''; if (o.ck && MO.needLooks) MO.needLooks();
     if (!others.has(uid)) { others.set(uid, o); if (MP.state === 'match') say(T('{n} joined', { n: o.n })); }
     if (was !== undefined && was !== o.tm && o.pup) dropPup(o);      // (changed sides: he is made again in the other uniform)
     const s = Array.isArray(v.s) && v.s.length >= 13 ? v.s : null;
@@ -183,14 +195,14 @@
   /* someone went down (you tell the room when it is you; everyone counts it the same way) */
   function killed(v, by, how, w) {
     if (!by || by === v || teamOf(by) === teamOf(v)) by = '';      // his own grenade, or nobody's doing: no score
-    if (by) { const t = teamOf(by); if (t === 0 || t === 1) sc[t]++; if (by === Net.uid) { me.k++; MO.emit('hit', how === 'head', true); MO.hud.msg(T('You got {n}', { n: nameOf(v) })); } }
+    if (by) { const t = teamOf(by); if (t === 0 || t === 1) sc[t]++; if (by === Net.uid) { me.k++; if (how === 'head') me.hk++; MO.emit('hit', how === 'head', true); MO.hud.msg(T('You got {n}', { n: nameOf(v) })); } }
     feed.push({ a: by, b: v, how: how, t: MO.time + 6 }); if (feed.length > 4) feed.shift(); hudKey = '';
     const o = others.get(v); if (o && o.pup && o.pup.alive) fall(o, by, how, w);
     if (Net.host() && round && round.st === 'play') Net.refs.round.child('sc').set(sc).catch(() => {});
   }
   MO.on('dead', () => {
     if (MP.state !== 'match') return; const by = lastBy && MO.time - lastBy.t < 6 ? lastBy : null, P = MO.player;
-    me.d++; respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : '';
+    me.d++; respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : '';
     const ev = { k: 'k', r: round.id, v: Net.uid, by: by ? by.uid : '', how: by ? by.how : '' }; Net.ev(ev); killed(Net.uid, ev.by, ev.how, ev); send(true);
     MO.audio.play('mission_fail', { vol: 0.5 }); lastBy = null; void P;
   });
@@ -223,7 +235,8 @@
     return false;
   }
   function makePup(uid, o) {
-    const foe = o.tm !== me.tm, s0 = o.snaps[o.snaps.length - 1], s = MO.enemies.actor(foe ? (o.gun === 1 ? 'r' : 's') : 'f', s0.x, s0.z);
+    const foe = o.tm !== me.tm, s0 = o.snaps[o.snaps.length - 1], fit = wears(o).outfit; if (fit) MO.gear.next = 100 + fit.no;
+    const s = MO.enemies.actor(foe ? (o.gun === 1 ? 'r' : 's') : 'f', s0.x, s0.z);
     s.net = o; o.uid = uid; s.name = o.n; s.y = s0.y; s.h = s0.h + Math.PI; s.state = 'combat'; s.update = puppetUpdate; s.foe = foe; s.fo = { live: false }; s.hurtT = 0; s.target = null;
     if (foe) { s.hit = puppetHit; MO.enemies.list.push(s); } else MO.squad.list.push(s);
     o.pup = s; return s;
@@ -259,10 +272,10 @@
   function comeIn() { const P = MO.player; me.life++; P.reset(spawnAt(me.tm)); MO.weapon.reset(); MO.R.hideWeapon = false; protectT = TV.protect; respawnT = 0; lastBy = null; shotSeen = MO.weapon.shotN || 0; MO.input.reset(); UI.mark(); }
   /* into the match the host started (or one already going) */
   function enter() {
-    if (MP.state === 'match' || !round) return; const M = MO.mission, A = MO.audio; MP.state = 'match'; MP.menu = false; endSent = false;
+    if (MP.state === 'match' || !round) return; if (MO.locker && MO.screen === 'locker') MO.locker.close(); const M = MO.mission, A = MO.audio; MP.state = 'match'; MP.menu = false; endSent = false;
     A.init(); A.setVolume(MO.settings.vol); A.play('ui_click'); $('fade').classList.add('on');
     setTimeout(() => { if (MP.state !== 'match') { $('fade').classList.remove('on'); return; }
-      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = 0; feed.length = 0; hudKey = boardKey = '';
+      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.hk = 0; feed.length = 0; hudKey = boardKey = '';
       comeIn(); M.state = 'play'; M.time = 0; MO.R.warm();
       MO.hud.show(true); MO.hud.setMarks([]); MO.hud.objective('', T('Team Deathmatch'), 0, 0, ''); MO.hud.escort(''); MO.input.active = true; MO.input.lock();
       A.pause(false); A.setRain(1); A.setMusic(true); A.setIntensity(0.45); A.play('mission_start', { vol: 0.8 });
@@ -270,10 +283,15 @@
       send(true); $('fade').classList.remove('on'); }, 650);
   }
   /* it is over: the scores, then back to the lobby */
+  /* what the earned looks count: a match played to its end against somebody. Kept only for a player who has the Locker. */
+  function tally() { if (!MO.locker || !MO.locker.may() || ![...others.values()].some((o) => inMatch(o) && Net.live(o) && o.tm !== me.tm)) return;
+    let t; try { t = JSON.parse(localStorage.getItem('ironveil:mptally') || '{}'); } catch (e) {} if (!t || typeof t !== 'object' || Array.isArray(t)) t = {};
+    const up = (k, n) => { t[k] = Math.min(1e6, Math.max(0, t[k] | 0) + n); }, won = sc[me.tm] > sc[1 - me.tm]; up('m', 1); up('k', me.k); up('h', me.hk | 0); if (won) { up('w', 1); up(me.tm ? 'b' : 'a', 1); }
+    try { localStorage.setItem('ironveil:mptally', JSON.stringify(t)); } catch (e) {} }
   function over() {
-    if (MP.state !== 'match') return; MP.state = 'over'; MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
+    if (MP.state !== 'match') return; tally(); MP.state = 'over'; MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
     const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
-    $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }); board($('mp-ob'), true);
+    $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }); board($('mp-ob'), true); if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
     MO.audio.play(mine >= theirs ? 'mission_done' : 'mission_fail', { vol: 0.9 }); MO.audio.setIntensity(0); UI.show(''); show('mp-over');
   }
   /* out of the match (the menu's Quit, or after the scores): main.js's toTitle clears the rest and shows the lobby */
@@ -281,7 +299,7 @@
 
   MP.update = (dt) => {
     const P = MO.player, W = MO.weapon, now = performance.now(), rdt = clockT ? Math.min(1, (now - clockT) / 1000) : dt; clockT = now;
-    if (MP.state !== 'match') { if (Net.refs && now - Net.sentAt > TV.idle) Net.upd({ rid: '' }); if (MP.state === 'lobby' && now - (MP.drawn || 0) > 1000) lobby(); return; }
+    if (MP.state !== 'match') { if (Net.refs && now - Net.sentAt > TV.idle) Net.upd({ rid: '' }); if (MP.state === 'lobby' && now - (MP.drawn || 0) > 1000) { lobby(); tailor(); } return; }
     // the others: each one in the match has a soldier here once the room has said where he is; yours are posed here, theirs by enemy.js
     for (const [uid, o] of others) { const want = inMatch(o) && Net.live(o) && o.snaps.length > 0 && (o.f & 16);
       if (want && !o.pup) makePup(uid, o); else if (!want && o.pup && o.pup.alive) { if (inMatch(o) && Net.live(o) && !(o.f & 16) && (o.deadT = (o.deadT || 0) + rdt) > 0.6) fall(o, '', '', null); else if (!inMatch(o) || !Net.live(o)) dropPup(o); }
@@ -313,16 +331,16 @@
         if (f.a) { r.appendChild(el('b', teamOf(f.a) === me.tm ? 'f' : 'e', nameOf(f.a))); r.appendChild(el('i', '', T(f.how === 'head' ? 'headshot' : f.how === 'grenade' ? 'grenade' : f.how === 'melee' ? 'rifle butt' : f.how === 'smg' ? 'Thompson' : 'rifle'))); }
         r.appendChild(el('b', teamOf(f.b) === me.tm ? 'f' : 'e', nameOf(f.b))); if (!f.a) r.appendChild(el('i', '', T('down'))); fd.appendChild(r); } }
     const dead = !P.alive, dk = dead ? Math.max(1, Math.ceil(respawnT)) : 0; if (MP.dk !== dk) { MP.dk = dk; const d = $('mp-dead'); d.classList.toggle('on', dead);
-      if (dead) { $('mp-dk').textContent = deadBy ? T('Killed by {n}', { n: deadBy }) : T('You went down'); $('mp-dt').textContent = T('Back in {s}', { s: dk }); } }
+      if (dead) { $('mp-dk').textContent = deadBy ? T('Killed by {n}', { n: deadBy }) : T('You went down'); $('mp-dt').textContent = T('Back in {s}', { s: dk }); d.querySelectorAll('.lk-plate').forEach((e) => e.remove()); if (deadUid) plate(d, deadUid, $('mp-dt')); } }
     const pk = protectT > 0; if (MP.pk !== pk) { MP.pk = pk; $('mp-safe').classList.toggle('on', pk); }
     const on = !!MO.input.status && !MP.menu; if (MP.bon !== on) { MP.bon = on; $('mp-board').classList.toggle('on', on); boardKey = ''; } if (on) board($('mp-bb'), false);
   }
   /* the table: each side's players, kills and deaths (Tab in a match; after the match) */
   function board(box, force) {
     const rows = [{ uid: Net.uid, n: me.name, tm: me.tm, k: me.k, d: me.d, me: true }]; for (const [uid, o] of others) if (inMatch(o) && Net.live(o)) rows.push({ uid: uid, n: o.n, tm: o.tm, k: o.k, d: o.d });
-    const key = sc.join() + rows.map((r) => r.uid + r.k + '/' + r.d + r.tm).join(); if (!force && key === boardKey) return; boardKey = key; box.textContent = '';
+    const key = sc.join() + rows.map((r) => r.uid + r.k + '/' + r.d + r.tm + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate); if (!force && key === boardKey) return; boardKey = key; box.textContent = '';
     for (const t of [me.tm, 1 - me.tm]) { const c = el('div', 'mp-col ' + (t === me.tm ? 'f' : 'e')); c.appendChild(el('h3', '', T(TEAMS[t]) + '  ' + sc[t])); const hd = el('div', 'mp-r hd'); hd.appendChild(el('span', '', T(t === me.tm ? 'Your side' : 'Their side'))); hd.appendChild(el('em', '', T('Kills'))); hd.appendChild(el('em', '', T('Deaths'))); c.appendChild(hd);
-      rows.filter((r) => r.tm === t).sort((a, b) => b.k - a.k).forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); d.appendChild(el('em', '', String(r.k))); d.appendChild(el('em', '', String(r.d))); c.appendChild(d); });
+      rows.filter((r) => r.tm === t).sort((a, b) => b.k - a.k).forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); plate(d, r.uid); d.appendChild(el('em', '', String(r.k))); d.appendChild(el('em', '', String(r.d))); c.appendChild(d); });
       box.appendChild(c); }
   }
 
@@ -339,10 +357,10 @@
     const isHost = host === Net.uid, ho = others.get(host);
     if (!isHost && ho && ho.sz && ho.sz !== size) size = ho.sz;      // the host's size is the room's
     if (isHost && MP.sent !== size) { MP.sent = size; Net.upd({ sz: size }); }      // (also when the host left and it fell to you)
-    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0)).join() + host + size + (round ? round.id + round.st : ''); if (key === MP.lk) return; MP.lk = key;
+    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate) + host + size + (round ? round.id + round.st : ''); if (key === MP.lk) return; MP.lk = key;
     $('mp-code-l').textContent = Net.code;
     for (let t = 0; t < 2; t++) { const c = $('mp-t' + t); c.textContent = ''; c.className = 'mp-col ' + (t === me.tm ? 'f' : 'e'); c.appendChild(el('h3', '', T(TEAMS[t]) + (t === me.tm ? '  ·  ' + T('your side') : '')));
-      const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
+      const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
       for (let i = ps.length; i < size; i++) c.appendChild(el('div', 'mp-r open', T('Open'))); }
     const n = [0, 1].map((t) => list.filter((r) => r.tm === t).length), going = !!round && round.st === 'play' && TV.time - (Net.now() - round.t0) / 1000 > 5, over = n[0] > size || n[1] > size;
     $('mp-size-l').textContent = T('{n} against {n}. First to {k}.', { n: size, k: TV.limits[size] || TV.limit });
@@ -433,6 +451,8 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
     addEventListener('pagehide', () => { try { if (Net.refs) Net.refs.me.remove(); } catch (e) {} });
     if (window.BackRoomLang && BackRoomLang.apply) { BackRoomLang.apply($('mp-lobby')); BackRoomLang.apply($('mp-over')); }
   }
+  /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
+  let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests
   MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, enter: enter, TV: TV, onEv: onEv, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
 })();
