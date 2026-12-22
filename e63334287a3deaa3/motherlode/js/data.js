@@ -23,7 +23,7 @@
   // Output of shaft i at level L ($/s): mine.mult * P0 * PG^i * L * 2^milestones. Upgrade: C0 * PG^i * G^(L-1).
   D.SHAFT = {
     walk: 0.6, dig: 1.2,                          // seconds at normal speed; a trip is walk + dig + walk = 2.4 s
-    P0: 0.84, PG: 8,                               // output of a level-1 first shaft ($0.84/s: 16% under the old $1, to go with the slower 2.4 s trip) and the step to the next shaft
+    P0: 0.8, PG: 8,                                // output of a level-1 first shaft ($0.80/s) and the step to the next shaft
     C0: 4, G: 1.15,                                // first upgrade price and growth per level
     crateSec: 45,                                  // the crate holds this many seconds of output (x2 with Deep Bins)
     unlock0: 2500, unlockG: 12,                      // building shaft i (i >= 1) costs mult * unlock0 * unlockG^(i-1)
@@ -54,8 +54,8 @@
     boss: 150                                      // the minecart manager (the driver) costs mult * boss
   };
   // HIRED HANDS: extra miners a shaft hires on top of the ones its levels bring. Each one adds `bonus` to that shaft's
-  // output. A shaft can hire `max` of them from play; every Extra Hands pass from the shop (TycoonShop.crew(perks), 0-3)
-  // adds one more slot to every shaft. Price of the next one: mine.mult * c0 * SHAFT.PG^i * g^hands. Saves keep any
+  // output. A shaft can hire `max` of them from play; every Extra Hands pass from the shop puts one more, free, in
+  // every shaft. Price of the next one: mine.mult * c0 * SHAFT.PG^i * g^hands. Saves keep any
   // hands they already have, even past the cap.
   D.HANDS = { max: 2, c0: 250, g: 8, bonus: 0.25, top: 8 };
   D.TAPBURST = { sec: 2, mult: 2 };                // tapping a moving lift or minecart hurries it (2 s); a tapped shaft digs faster for 1 s
@@ -115,24 +115,26 @@
     { id: 'sunny', name: 'Sunny Hollow', mult: 1, cost: 0, shafts: 10, ores: [0, 1, 1, 2, 3, 4, 4, 5, 6, 7],
       pal: { sky: ['#3fb6ff', '#9be3ff'], hill: '#5fd35a', hill2: '#36b04a', grass: '#7ee04f', dirt: '#c98a4b',
              rock: ['#d9874a', '#c06d36', '#a85a2c', '#8e4a26'], tunnel: '#5a3420', tunnel2: '#7a4a2c', beam: '#ffb43a', accent: '#ff7a1a' } },
-    { id: 'ruby', name: 'Ruby Ridge', mult: 5e4, cost: 1e7, unlockG: 14, shafts: 10, ores: [2, 3, 3, 4, 4, 5, 5, 6, 6, 7],
+    { id: 'ruby', name: 'Ruby Ridge', mult: 5e4, cost: 1e7, unlockG: 14, rule: { tap: 3 }, ruleTx: 'Soft rock: every tap chips off 3 times as much.', shafts: 10, ores: [2, 3, 3, 4, 4, 5, 5, 6, 6, 7],
       pal: { sky: ['#ff8a5c', '#ffd27a'], hill: '#ff9e6b', hill2: '#e8744b', grass: '#ffcf6a', dirt: '#e0784a',
              rock: ['#e8604f', '#cf4a45', '#b33a43', '#93303f'], tunnel: '#4a1830', tunnel2: '#6c2440', beam: '#ffd23a', accent: '#ff2e6c' } },
-    { id: 'frost', name: 'Frostfang Peak', mult: 2.5e9, cost: 1e11, unlockG: 16, shafts: 10, ores: [3, 4, 4, 5, 5, 6, 6, 7, 7, 7],
+    { id: 'frost', name: 'Frostfang Peak', mult: 2.5e9, cost: 1e11, unlockG: 16, rule: { cart: 1.4 }, ruleTx: 'Icy rails: the minecart runs 40% faster.', shafts: 10, ores: [3, 4, 4, 5, 5, 6, 6, 7, 7, 7],
       pal: { sky: ['#6b7bff', '#b8c8ff'], hill: '#e8f4ff', hill2: '#b8d8ff', grass: '#f4fbff', dirt: '#9fc2ff',
              rock: ['#7fb0ff', '#5f8fef', '#4a72d6', '#3a58b8'], tunnel: '#1c2460', tunnel2: '#2c3a88', beam: '#8ff0ff', accent: '#46e6ff' } },
     // The deep mines step further still (x2M, x100M, x10B). They are priced for a company with Stars (a first run
     // would need days to reach one), and their shafts get dearer faster, so each takes two or three runs to build out.
-    // Tuned with a bot that cashes in every 20 minutes: Frostfang on run 3, Cinder on run 5, Comet on run 7, Prism
-    // around run 11, everything built after about 6 hours, with each cash-in worth x1.5 to x5 income.
+    // Tuned with a bot that plays like a kid, three 12-minute visits a day: Ruby Ridge opens on day 1, Frostfang and Cinder on day
+    // 2, Comet on day 4, Prism on day 7 and the last shaft is built around day 12 (day 3 to 4 with every pass). old, oldG: the
+    // prices before December 2026, for the run a save from then is in.
+    // rule: the one thing that is different down there (core.js rule); ruleTx says it on the mine's card.
     // tree: the scenery beside the mine; night: a moon and stars instead of the sun; flowers: false leaves the grass bare.
-    { id: 'cinder', name: 'Cinder Gorge', mult: 5e15, cost: 2e19, unlockG: 20, shafts: 10, ores: [2, 4, 8, 8, 5, 9, 9, 6, 7, 9], tree: 'spire', flowers: false,
+    { id: 'cinder', name: 'Cinder Gorge', mult: 5e15, cost: 2e20, unlockG: 23, old: 2e19, oldG: 20, rule: { lift: 1.4 }, ruleTx: 'Hot air: the lift runs 40% faster.', shafts: 10, ores: [2, 4, 8, 8, 5, 9, 9, 6, 7, 9], tree: 'spire', flowers: false,
       pal: { sky: ['#4a1d4f', '#ff8a4a'], hill: '#7a3350', hill2: '#55233f', grass: '#b06a5a', dirt: '#6e3a3c',
              rock: ['#7c4152', '#693648', '#582c40', '#472437'], tunnel: '#22101c', tunnel2: '#42202e', beam: '#ff9a3a', accent: '#ff5a1f' } },
-    { id: 'comet', name: 'Comet Crater', mult: 5e23, cost: 2e28, unlockG: 34, shafts: 10, ores: [3, 10, 10, 4, 11, 11, 6, 7, 11, 10], tree: 'boulder', flowers: false, night: true,
+    { id: 'comet', name: 'Comet Crater', mult: 5e23, cost: 8e28, unlockG: 53, old: 2e28, oldG: 34, rule: { load: 1.5 }, ruleTx: 'Low gravity: the lift and every wagon carry half as much again.', shafts: 10, ores: [3, 10, 10, 4, 11, 11, 6, 7, 11, 10], tree: 'boulder', flowers: false, night: true,
       pal: { sky: ['#101642', '#4b3fa6'], hill: '#5d6ed0', hill2: '#3d4a9a', grass: '#93a6f5', dirt: '#5a66b8',
              rock: ['#5f6cc8', '#4f5ab2', '#414a9a', '#343c82'], tunnel: '#131739', tunnel2: '#252c61', beam: '#ffd86a', accent: '#ffd21f' } },
-    { id: 'prism', name: 'Prism Deep', mult: 5e33, cost: 1e39, unlockG: 60, shafts: 10, ores: [5, 6, 11, 11, 7, 12, 12, 7, 12, 12], tree: 'crystal', flowers: false,
+    { id: 'prism', name: 'Prism Deep', mult: 5e33, cost: 1.2e41, unlockG: 68, old: 1e39, oldG: 60, rule: { every: 10, pays: 3 }, ruleTx: 'Crystal echo: every 10th sale pays 3 times as much.', shafts: 10, ores: [5, 6, 11, 11, 7, 12, 12, 7, 12, 12], tree: 'crystal', flowers: false,
       pal: { sky: ['#ff9ad5', '#b8f4ff'], hill: '#c9acff', hill2: '#a184f2', grass: '#b8ffe0', dirt: '#a5d6ff',
              rock: ['#b79cf5', '#a488ea', '#9274dc', '#8062cc'], tunnel: '#3a2470', tunnel2: '#5a3aa0', beam: '#fff07a', accent: '#ff6ad5' } }
   ];
@@ -146,8 +148,14 @@
   // starts the mines again. Each Star is +10% income for good. pow is small on purpose: with twice the income a run
   // gets several thousand times further in the same 20 minutes, so a gentle curve keeps every cash-in a clear step
   // forward (about one new mine every two or three runs) instead of a leap straight to the end.
-  //   $5.8M -> 5 Stars (x1.5)   $1.3B -> 15 (x2.6)   $1T -> 40   $1aa -> 90   $1ad -> 240   $1ag -> 620   $1ak -> 2,500
-  D.STAR = { unit: 1e5, k: 10, pow: 0.1, bonus: 0.1, min: 3 };
+  //   $5.8M -> 3 Stars (x1.3)   $1.3B -> 8 (x1.8)   $1T -> 18   $1aa -> 35   $1ad -> 169   $1ag -> 694   $1ak -> 4,355
+  // old: the curve before December 2026, for saves from then (core.js sanitize).
+  D.STAR = { unit: 1e5, k: 10, pow: 0.066, bonus: 0.1, min: 3, old: { unit: 1e5, k: 10, pow: 0.1 } };
+  D.BAL = 2;                                       // which price list a save was made with
+  // What the shop's passes add to every sale past their name: Auto-Run, Express Lift, Deep Bins, each Extra Hands.
+  D.PERK = { auto: 1.2, lift: 1.2, bins: 1.2, hands: 1.15 };
+  // THE GOLDEN HEADFRAME: opens once every mine is open, one floor at a time, each +`per` on every sale for good. Never full.
+  D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999 };
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good
 
   // STAR POWERS: permanent upgrades bought with Stars. Spending Stars never lowers the income bonus: every Star ever

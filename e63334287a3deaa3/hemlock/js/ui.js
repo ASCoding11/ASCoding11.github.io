@@ -270,6 +270,8 @@
     $('hud').hidden = !!name && name !== 'pause';      // (the end screen says it all itself)
     $('touch').hidden = !HK.isTouch || !!name;
     if (name) { if (UI.packOpen) { UI.packOpen = false; $('pack').hidden = true; } UI.toggleLog(false); UI.toggleMap(false); }
+    document.body.classList.toggle('paused', name === 'pause');      // (the words across the middle wait underneath: #big)
+    fitTouch();
     if (name && document.pointerLockElement) document.exitPointerLock();
   };
   UI.lobby = function (players, isHost, code, note) {
@@ -319,7 +321,7 @@
   UI.watchPick = function (i) { const M = HK.Match, l = standing(M); if (l[i]) { M.spec = l[i].id; watchT = 0; } };
   function updateWatch(dt, me, M) {
     const on = !me.alive && M.phase === 'play' && !UI.screen;
-    if (cache.watching !== on) { cache.watching = on; document.body.classList.toggle('watching', on); $('watch').hidden = !on; watchSig = ''; watchT = 0; }
+    if (cache.watching !== on) { cache.watching = on; document.body.classList.toggle('watching', on); $('watch').hidden = !on; watchSig = ''; watchT = 0; if (!on) fitTouch(); }
     if (!on) return;
     const quick = M.spec + '|' + M.aliveCount();                    // someone fell, or you switched: at once
     if (quick !== watchQuick) { watchQuick = quick; watchT = 0; }
@@ -337,7 +339,7 @@
   }
   UI.update = function (dt, me, camYaw, view) {
     const M = HK.Match;
-    if (bigT > 0) { bigT -= dt; if (bigT <= 0) { $('big').innerHTML = ''; document.body.classList.remove('banner'); } }
+    if (bigT > 0 && !(HK.Game.paused && M.mode !== 'online')) { bigT -= dt; if (bigT <= 0) { $('big').innerHTML = ''; document.body.classList.remove('banner'); } }
     if (!me) return;
     updateWatch(dt, me, M);
     if (UI.mapOpen) { mapT -= dt; if (mapT <= 0) { mapT = 0.25; drawMap(); } }
@@ -447,7 +449,24 @@
 
   // ------------------------------------------------------------------ touch controls
   const TC = UI.touch = { mx: 0, mz: 0, lx: 0, ly: 0, atk: false, blk: false, run: false, crouch: false, jump: false, use: false, atkEdge: false, eat: false, sleep: false, throwIt: false, drop: false };
+  // Every button's word inside its circle, corners and all: a word too long for it at the usual size (Spanish, or a phone
+  // that couldn't load the narrow font) is set smaller, never the button.
+  function fitTouch() {
+    if (!HK.isTouch || $('touch').hidden) return;
+    const r = document.createRange();
+    for (const b of document.querySelectorAll('#touch .tb')) {
+      const room = b.offsetWidth / 2 - 2;
+      if (room <= 0) continue;                                      // (not showing: watching)
+      b.style.fontSize = ''; r.selectNodeContents(b);
+      for (let px = parseFloat(getComputedStyle(b).fontSize); px > 7; px -= 0.5) {
+        const t = r.getBoundingClientRect();
+        if (Math.hypot(t.width, t.height) / 2 <= room) break;
+        b.style.fontSize = px - 0.5 + 'px';
+      }
+    }
+  }
   function initTouch() {
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitTouch);
     document.body.classList.add('touch');
     const stick = $('stick'), nub = stick.firstElementChild;
     let sid = null;
@@ -622,6 +641,7 @@
     // English / Spanish switched (lang.js): redo what this file put together itself (fixed page text switches by itself)
     document.addEventListener('backroom:lang', () => {
       cache = {}; beltSig = ''; delete cache.prompt;
+      fitTouch();
       if (cmp) cmp.label();
       if (UI.logOpen) renderLog();
       if (UI.packOpen) renderPack();

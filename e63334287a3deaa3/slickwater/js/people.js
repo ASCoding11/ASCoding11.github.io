@@ -96,6 +96,15 @@
     n = Object.keys(w).sort((x, y) => w[y] - w[x]).slice(0, 4); let sum = 0; n.forEach((k) => { sum += w[k]; }); const m = (p, q) => p.map((v, i) => v + (q[i] - v) * t);
     return { p: m(a.p, b.p), n: m(a.n, b.n), c: m(a.c, b.c), b: [0, 1, 2, 3].map((i) => +(n[i] || 0)), w: [0, 1, 2, 3].map((i) => (n[i] === undefined ? 0 : w[n[i]] / sum)) };
   };
+  /* modelkit's fingers are straight. Here they are rolled in towards the palm, a loose fist: everything below the knuckles
+     is bent round a circle on the inner side. */
+  const FIST = { y: 0.046, thumb: 0.0255, r: 0.0098 };      // the knuckles below the wrist, where the thumb starts, the circle (all in hand sizes)
+  const fist = (v, wrist) => {
+    const k = BUILD.hand * H, d = wrist * H - FIST.y * k - v.p[1], s = v.p[0] > 0 ? -1 : 1; if (!(v.b[0] === BI.haL || v.b[0] === BI.haR)) return;
+    if (v.p[2] > FIST.thumb * k) { const t = Math.max(0, d + 0.024 * k); v.p[0] += s * t * 0.55; v.p[2] -= t * 0.4; return; }      // the thumb lies over them
+    if (d <= 0) return; const x0 = s * (0.004 * k - ARM), R = FIST.r * k, u = (v.p[0] - x0) * s - d * 0.2, a = Math.min(d / R, 3.4), c = Math.cos(a), q = Math.sin(a);
+    v.p[0] = x0 + s * (R - (R - u) * c); v.p[1] = wrist * H - FIST.y * k - (R - u) * q; v.n = [v.n[0] * c + s * v.n[1] * -q, v.n[1] * c + s * v.n[0] * q, v.n[2]];
+  };
   const copyV = (v) => ({ p: v.p.slice(), n: v.n, c: v.c, b: v.b, w: v.w });
   // which joints a point of a solid piece follows
   const BIND = {
@@ -175,6 +184,7 @@
       const p = v.map((q) => q.p), ux = p[1][0] - p[0][0], uy = p[1][1] - p[0][1], uz = p[1][2] - p[0][2], wx = p[2][0] - p[0][0], wy = p[2][1] - p[0][1], wz = p[2][2] - p[0][2]; if (Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx) < 1e-9) continue;
       if (!spec.tuck && part === 'legs' && p.every((q) => q[1] > 0.93)) continue;            // under the jacket, where it could only poke through
       if (hat.whole && v.every((q) => q.b[0] === BI.head && q.w[0] > 0.999)) continue;
+      v.forEach((q) => fist(q, r.J.wrist));
       if (part) v.forEach((q) => { q.c = [q.c[0], q.c[0], q.c[0]]; }); T.push({ v: v, part: part, col: null, solid: false });
     }
     G.dispose();

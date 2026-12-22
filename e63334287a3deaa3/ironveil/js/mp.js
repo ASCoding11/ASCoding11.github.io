@@ -61,6 +61,20 @@
   /* QUICK MATCH (open rooms with strangers): its button shows only when this is true. The owners decide at the opening, because a
      changed page can still cheat there (WHAT IS CHECKED, above). Rooms with friends don't need it. */
   const QUICK_MATCH = false;
+  /* TELLING THE SIDES APART without the name tags. As each player sees it, on every quality: everyone on the other side wears the
+     flared helmet and a wide orange band on both arms; everyone on his own side the round helmet with a pale blue band round it, and
+     blue bands on the arms. Lit, so they show in the dark; blue against orange, and a band on the head or none, so it does not rest on
+     colour alone. Both sides are marked alike, a Locker outfit can't cover it (its colours lie under the bands), and nobody can turn it off. */
+  for (const k of ['r', 's', 'f']) for (const q of MO.gear.KITS[k]) { q.helm = k === 'f' ? 'fc' : 'flare'; delete q.nvg; delete q.mount; delete q.up; }
+  const MARK = { foe: [1.0, 0.17, 0.03], own: [0.16, 0.5, 1.0], k: 0.9 }, markGeo = {}, markMat = {};
+  function mark(s, foe) {
+    const M = markMat[foe] || (markMat[foe] = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(...(foe ? MARK.foe : MARK.own)).multiplyScalar(MARK.k) }));
+    if (!markGeo.arm) { markGeo.arm = new THREE.CylinderGeometry(0.084, 0.079, 0.17, 12, 1, true); markGeo.head = new THREE.CylinderGeometry(0.146, 0.152, 0.045, 18, 1, true); }
+    const put = (bone, g, y, z, sz) => { const m = new THREE.Mesh(g, M); m.position.set(0, y, z); m.scale.z = sz; m.castShadow = false; m.name = 'mark'; m.userData.z = sz; s.b[bone].add(m); s.marks.push(m); }; s.marks = [];
+    put('lUp', markGeo.arm, -0.15, 0, 1); put('rUp', markGeo.arm, -0.15, 0, 1); if (!foe) put('head', markGeo.head, 0.2, 0, 1.16);
+  }
+  /* beyond 20 m the bands grow with the distance (1.9 times at most), or at 40 m on low quality they would be two pixels */
+  function markSize(s) { const c = MO.R.camera.position, k = clamp(Math.hypot(s.x - c.x, s.z - c.z) / 20, 1, 1.9); for (const m of s.marks) m.scale.set(k > 1.02 ? 1 + (k - 1) * 0.6 : 1, k, m.userData.z * (1 + (k - 1) * 0.6)); }
   const TEAMS = ['Able', 'Baker'], PREFIX = 'mo', PATH = '/e63334287a3deaa3/warzone/';
   let UI = null, def = null;
 
@@ -228,12 +242,12 @@
   }
   function onGone(uid) { const o = others.get(uid); if (!o) return; if (o.pup) dropPup(o); others.delete(uid); if (MP.state === 'match') say(T('{n} left', { n: o.n })); if (MP.state === 'lobby') lobby(); }
   function onRound(v) {
-    const was = round, n = v && typeof v === 'object' && v.id ? { id: String(v.id).slice(0, 12), st: v.st === 'over' ? 'over' : 'play', t0: +v.t0 || 0, sc: Array.isArray(v.sc) ? [clamp(v.sc[0] | 0, 0, 999), clamp(v.sc[1] | 0, 0, 999)] : [0, 0], lim: clamp(v.lim | 0, 1, 99), mv: String(v.mv || '') } : null;
+    const was = round, n = v && typeof v === 'object' && v.id ? { id: String(v.id).slice(0, 12), st: v.st === 'over' ? 'over' : 'play', t0: +v.t0 || 0, sc: Array.isArray(v.sc) ? [clamp(v.sc[0] | 0, 0, 999), clamp(v.sc[1] | 0, 0, 999)] : [0, 0], lim: clamp(v.lim | 0, 1, 99), mv: String(v.mv || '').slice(0, 300) } : null;
     if (!nextStep(was, n)) { if (was && Net.judge() && performance.now() - fixT > 2000) { fixT = performance.now(); setTimeout(() => { if (round === was && Net.judge()) Net.setRound(asSent()); }, 300); } return; }
     round = n;
     if (n && was && was.id === n.id) { if (MP.state === 'match' && !Net.loose()) spare -= Math.max(0, n.sc[0] - sc[0]) + Math.max(0, n.sc[1] - sc[1]); sc[0] = Math.max(sc[0], n.sc[0]); sc[1] = Math.max(sc[1], n.sc[1]); } else if (n) { sc = n.sc.slice(); spare = 3; }
     if (n && n.st === 'play' && (MP.state === 'lobby' || MP.state === 'over') && (!was || was.id !== n.id || was.st !== 'play') && Net.now() - n.t0 < 8000) {      // the host has started it: everyone in the room goes in, also one still reading the last scores
-      if (n.mv === Net.uid) { me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); } show(''); enter(); }
+      if (n.mv.split(',').indexOf(Net.uid) >= 0) { me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); setTimeout(() => { if (MP.state === 'match') say(T('The sides were evened. You are with {t} now.', { t: T(TEAMS[me.tm]) })); }, 4600); } last = null; evenOn = false; show(''); enter(); }
     else if (n && n.st === 'over' && MP.state === 'match') over();
     if (MP.state === 'lobby') lobby();
   }
@@ -272,7 +286,7 @@
   }
   /* actions.js asks, as a grenade goes off within reach of you: how hard does it hurt you (times the campaign's)? Yours and theirs do, your side's do not. */
   MP.blast = (n) => { const by = n.by || Net.uid; if (MP.state !== 'match' || protectT > 0) return 0; if (by !== Net.uid && teamOf(by) === me.tm) return 0; lastBy = { uid: by, how: 'grenade', t: MO.time }; return TV.blast; };
-  MO.on('nade', (n) => { n.by = Net.uid; if (MP.state === 'match' && round) Net.ev({ k: 'g', r: round.id, x: r2(n.p.x), y: r2(n.p.y), z: r2(n.p.z), vx: r2(n.v.x), vy: r2(n.v.y), vz: r2(n.v.z) }); });
+  MO.on('nade', (n) => { n.by = Net.uid; thrown++; if (MP.state === 'match' && round) Net.ev({ k: 'g', r: round.id, x: r2(n.p.x), y: r2(n.p.y), z: r2(n.p.z), vx: r2(n.v.x), vy: r2(n.v.y), vz: r2(n.v.z) }); });
 
   /* someone went down (you tell the room when it is you; everyone counts it the same way) */
   function killed(v, by, how, w) {
@@ -284,7 +298,7 @@
   }
   MO.on('dead', () => {
     if (MP.state !== 'match') return; const by = lastBy && MO.time - lastBy.t < 6 ? lastBy : null, P = MO.player;
-    me.d++; respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : '';
+    if (!prac.on) falls.push(fellHow(by)); me.d++; respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : '';
     if (prac.on) { me.d--; send(true); } else { const ev = { k: 'k', r: round.id, l: me.life, by: by ? by.uid : '', how: by ? by.how : '' }; Net.ev(ev); killed(Net.uid, ev.by, ev.how, ev); }
     MO.audio.play('mission_fail', { vol: 0.5 }); lastBy = null; void P;
   });
@@ -321,7 +335,7 @@
     const s = MO.enemies.actor(foe ? (o.gun === 1 ? 'r' : 's') : 'f', s0.x, s0.z);
     s.net = o; o.uid = uid; s.name = o.n; s.y = s0.y; s.h = s0.h + Math.PI; s.state = 'combat'; s.update = puppetUpdate; s.foe = foe; s.fo = { live: false }; s.hurtT = 0; s.target = null;
     if (foe) { s.hit = puppetHit; MO.enemies.list.push(s); } else MO.squad.list.push(s);
-    o.pup = s; return s;
+    mark(s, foe); o.pup = s; return s;
   }
   function unlist(s) { for (const L of [MO.enemies.list, MO.squad.list]) { const i = L.indexOf(s); if (i >= 0) L.splice(i, 1); } }
   /* his soldier goes */
@@ -358,13 +372,40 @@
     if (MP.state === 'match' || !round) return; note(''); actT = performance.now(); doneAt = 0; if (MO.locker && MO.screen === 'locker') MO.locker.close(); const M = MO.mission, A = MO.audio; MP.state = 'match'; MP.menu = false; endSent = false;
     A.init(); A.setVolume(MO.settings.vol); A.play('ui_click'); $('fade').classList.add('on');
     setTimeout(() => { if (MP.state !== 'match') { $('fade').classList.remove('on'); return; }
-      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.hk = 0; feed.length = 0; hudKey = boardKey = '';
+      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.hk = 0; falls = []; thrown = 0; feed.length = 0; hudKey = boardKey = '';
       comeIn(); M.state = 'play'; M.time = 0; MO.R.warm();
       MO.hud.show(true); MO.hud.setMarks([]); MO.hud.objective('', T('Team Deathmatch'), 0, 0, ''); MO.hud.escort(''); MO.input.active = true; MO.input.lock();
       A.pause(false); A.setRain(1); A.setMusic(true); A.setIntensity(0.45); A.play('mission_start', { vol: 0.8 });
       $('i-a').textContent = T('Team Deathmatch'); $('i-b').textContent = T('{a} against {b}. First to {n}.', { a: T(TEAMS[me.tm]), b: T(TEAMS[1 - me.tm]), n: limit() }); const s = $('intro'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); introT = 3.6;
       send(true); $('fade').classList.remove('on'); }, 650);
   }
+  /* HOW YOU FELL, kept on this page for one match: the losing side's last screen gives one tip, and only for something that happened at least twice and in
+     two falls out of five (or no grenade thrown in three lives). Nothing of it is sent or saved. */
+  let falls = [], thrown = 0;
+  function fellHow(by) {
+    const P = MO.player, W = MO.weapon, o = by && others.get(by.uid), s = o && o.snaps[o.snaps.length - 1]; let open = true;
+    for (let i = 0; i < 8 && open; i++) { const a = i * Math.PI / 4; if (!MO.phys.los(P.pos.x, P.pos.y + 0.8, P.pos.z, P.pos.x + Math.cos(a) * 3, P.pos.y + 0.8, P.pos.z + Math.sin(a) * 3)) open = false; }
+    const shot = !!by && by.how !== 'grenade' && by.how !== 'melee';
+    return { reload: shot && W.reloading, run: shot && P.sprintK > 0.5, far: shot && !!s && Math.hypot(s.x - P.pos.x, s.z - P.pos.z) > 45, open: shot && open, nade: !!by && by.how === 'grenade' };
+  }
+  const TIPS = [['reload', 'You were reloading {n} of the {d} times you fell. Get behind a wall before you reload.'], ['run', 'You were running {n} of the {d} times you fell. Slow down for the last stretch, so your gun is up.'],
+    ['nade', 'Grenades got you {n} of the {d} times you fell. Move off as soon as one lands near you.'], ['far', 'You were hit from far off {n} of the {d} times you fell. Keep to the walls, and take out the rifle for long shots.'],
+    ['open', 'You fell in the open {n} of the {d} times. Go from wall to wall, and stop only behind something.']];
+  function tip() {
+    const d = falls.length; let best = null; for (const [k, t] of TIPS) { const n = falls.filter((f) => f[k]).length; if (n >= 2 && n / d >= 0.4 && (!best || n > best.n)) best = { n: n, t: t }; }
+    return best ? T(best.t, { n: best.n, d: d }) : d >= 3 && !thrown ? T('You threw no grenades. Every life starts with two: throw one before you go round a corner.') : '';
+  }
+  /* A LOPSIDED MATCH: the room's host may have the next Start even the sides out (a button, off until pressed). `last`: who did how well. */
+  let last = null, evenOn = false; const worth = (k, d) => 2 + Math.max(0, k - d * 0.25);      // (never nothing: one more man on a side always helps it)
+  function lopsided() { const hi = Math.max(sc[0], sc[1]), lo = Math.min(sc[0], sc[1]); last = null; evenOn = false; if (hi < 8 || lo > hi * 0.6) return; last = { [Net.uid]: worth(me.k, me.d) }; for (const [uid, o] of others) if (inMatch(o) && Net.here(o)) last[uid] = worth(o.k | 0, o.d | 0); }
+  /* who should change sides: of every way to split those here (as many on each side, give or take one), the closest in what they did, and of those the fewest moves. [] when it would gain nothing. */
+  function evenOut(all) {
+    if (!last || all.length < 3 || all.length > 8) return []; const n = all.length, ks = Object.values(last), mean = ks.reduce((a, b) => a + b, 0) / Math.max(1, ks.length), v = all.map((r) => (last[r.uid] === undefined ? mean : last[r.uid])), gap = (m) => { let a = 0, b = 0, c = 0, mv = 0; for (let i = 0; i < n; i++) { const t = (m >> i) & 1; if (t) { a += v[i]; c++; } else b += v[i]; if (t !== all[i].tm) mv++; } return { g: Math.abs(a - b), c: c, mv: mv }; };
+    let now = 0; all.forEach((r, i) => { if (r.tm) now |= 1 << i; }); const was = gap(now); let best = null, bm = now;
+    for (let m = 0; m < 1 << n; m++) { const q = gap(m); if (Math.abs(2 * q.c - n) > 1 || q.c > size || n - q.c > size) continue; if (!best || q.g < best.g - 0.01 || (q.g < best.g + 0.01 && q.mv < best.mv)) { best = q; bm = m; } }
+    return best && (was.g - best.g >= 3 || Math.abs(2 * was.c - n) > 1) ? all.filter((r, i) => ((bm >> i) & 1) !== r.tm).map((r) => r.uid) : [];
+  }
+  const present = () => { const all = [{ uid: Net.uid, tm: me.tm, j: Net.j }]; for (const [uid, o] of others) if (Net.here(o)) all.push({ uid: uid, tm: o.tm, j: o.j }); return all; };
   /* it is over: the scores, then back to the lobby */
   /* what the earned looks count: a match played to its end against somebody. Kept only for a player who has the Locker. */
   function tally() { if (!MO.locker || !MO.locker.may() || ![...others.values()].some((o) => inMatch(o) && Net.here(o) && o.tm !== me.tm)) return;
@@ -375,6 +416,7 @@
     if (MP.state !== 'match') return; const lone = prac.on; stopPrac(); tally(); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
     const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(lone && !mine && !theirs ? 'Practice over' : mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
     const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }); board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
+    lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
     if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
     MO.audio.play(mine >= theirs ? 'mission_done' : 'mission_fail', { vol: 0.9 }); MO.audio.setIntensity(0); UI.show(''); show('mp-over');
   }
@@ -387,7 +429,7 @@
     // the others: each one in the match has a soldier here once the room has said where he is; yours are posed here, theirs by enemy.js
     for (const [uid, o] of others) { const want = inMatch(o) && Net.live(o) && o.snaps.length > 0 && (o.f & 16);
       if (want && !o.pup) makePup(uid, o); else if (!want && o.pup && o.pup.alive) { if (inMatch(o) && Net.live(o) && !(o.f & 16) && (o.deadT = (o.deadT || 0) + rdt) > 0.6) fall(o, '', '', null); else if (!inMatch(o) || !Net.live(o)) dropPup(o); }
-      if (want) o.deadT = 0; if (o.pup && o.pup.alive && !o.pup.foe) o.pup.update(dt); }
+      if (o.pup && o.pup.alive) markSize(o.pup); if (want) o.deadT = 0; if (o.pup && o.pup.alive && !o.pup.foe) o.pup.update(dt); }
     for (const c of corpses) { c.deadT += dt; c.pose(dt, 0, 0); if (!c.pooled && c.rag && (c.rag.asleep || c.rag.t > 3)) { c.pooled = true; MO.wounds && MO.wounds.settle(c); } }
     while (corpses.length && corpses[0].deadT > 25) bury();
     // you: down for a few seconds, then back in at your end; safe for a moment, until you fire
@@ -462,7 +504,7 @@
     const isHost = host === Net.uid, ho = others.get(host);
     if (!isHost && ho && ho.sz && ho.sz !== size) size = ho.sz;      // the host's size is the room's
     if (isHost && MP.sent !== size) { MP.sent = size; Net.upd({ sz: size }); }      // (also when the host left and it fell to you)
-    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate) + host + size + going() + Net.pub + (round ? round.id + round.st : ''); if (key === MP.lk) return; MP.lk = key;
+    const key = list.map((r) => r.uid + r.n + r.tm + (r.in ? 1 : 0) + ((others.get(r.uid) || {}).ck || '')).join() + !!(MO.looks && MO.looks.plate) + host + size + going() + Net.pub + (round ? round.id + round.st : '') + evenOn + !!last; if (key === MP.lk) return; MP.lk = key;
     $('mp-code-k').textContent = T(Net.pub ? 'Quick match' : 'Room'); $('mp-code-l').textContent = Net.pub ? '' : Net.code; $('mp-copy').hidden = Net.pub; $('mp-start').textContent = T(Net.pub ? 'Practice now' : 'Start the match');
     for (let t = 0; t < 2; t++) { const c = $('mp-t' + t); c.textContent = ''; c.className = 'mp-col ' + (t === me.tm ? 'f' : 'e'); c.appendChild(el('h3', '', T(TEAMS[t]) + (t === me.tm ? '  ·  ' + T('your side') : '')));
       const ps = list.filter((r) => r.tm === t).sort((a, b) => a.j - b.j); ps.forEach((r) => { const d = el('div', 'mp-r' + (r.me ? ' me' : '')); d.appendChild(el('span', '', r.n)); plate(d, r.uid); d.appendChild(el('em', '', r.uid === host ? T('Host') : r.in ? T('In the fight') : '')); c.appendChild(d); });
@@ -472,13 +514,16 @@
     for (let i = 1; i <= TV.perTeam; i++) { const b = $('mp-sz' + i); b.hidden = !isHost || on || Net.pub; b.classList.toggle('sel', i === size); }
     $('mp-start').hidden = on || !isHost || (Net.pub && list.length > 1); $('mp-fight').hidden = !on; $('mp-swap').disabled = n[1 - me.tm] >= size;
     $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T('Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
-    $('mp-start').disabled = over;
+    const mv = isHost && !on && !Net.pub ? evenOut(present()) : [], eb = $('mp-even'); if (!mv.length) evenOn = false; eb.hidden = !mv.length; eb.classList.toggle('sel', evenOn); eb.setAttribute('aria-pressed', String(evenOn));
+    if (mv.length) $('mp-wait').textContent = evenOn ? T('When you start, these change sides: {n}.', { n: mv.map(nameOf).join(', ') }) : T('The last match was one-sided. You can even the sides before the next one.');
+    $('mp-start').disabled = over && !evenOn;
   }
   const err = (t) => { $('mp-err').textContent = t || ''; }, note = (t) => { const e = $('mp-note'); if (e) { e.textContent = t ? T(t) : ''; e.hidden = !t; } };
   const leaveRoom = () => { if (MP.state === 'over' || MP.state === 'match') UI.toTitle(); Net.leave(); round = null; size = clamp(parseInt(store('size'), 10) || TV.perTeam, 1, TV.perTeam); note(''); MP.state = 'join'; lobby(); };
   /* the host's Start (a Quick match room's starts by itself). With one side empty and two or more on the other, the newest of them goes over. */
   function start() {
-    if (!Net.host() || going()) return; for (const o of others.values()) o.rid = ''; const all = [{ uid: Net.uid, tm: me.tm, j: Net.j }]; for (const [uid, o] of others) if (Net.here(o)) all.push({ uid: uid, tm: o.tm, j: o.j });
+    if (!Net.host() || going()) return; for (const o of others.values()) o.rid = ''; const all = present(), ev = evenOn ? evenOut(all) : [];
+    if (ev.length) { const a = all.filter((r) => (ev.indexOf(r.uid) >= 0 ? 1 - r.tm : r.tm) === 0).length; Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(Math.max(a, all.length - a)), mv: ev.join() }); return; }
     const by = [0, 1].map((t) => all.filter((r) => r.tm === t)), many = by[0].length ? by[1].length ? null : by[0] : by[1], mv = many && many.length > 1 ? many.sort((a, b) => b.j - a.j)[0].uid : '', most = Math.max(by[0].length, by[1].length) - (mv ? 1 : 0);
     Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(most), mv: mv });
   }
@@ -511,6 +556,7 @@
 .mp-r span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mp-r em{font-style:normal;font-family:var(--f-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
 .mp-r.me{box-shadow:inset 3px 0 0 var(--brass)}.mp-r.open{color:rgba(232,227,214,.3);font-weight:500;background:none;border:1px dashed var(--line)}.mp-r.hd{background:none;min-height:22px}.mp-r.hd span,.mp-r.hd em{font-family:var(--f-ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:500}
 #mp-wait{margin:14px 0 0}
+#mp-tip{margin:12px 0 0;padding-left:10px;border-left:3px solid var(--brass)}#mp-tip[hidden]{display:none}#mp-even.sel{box-shadow:inset 0 0 0 1px var(--brass);color:var(--brass-hot)}
 #mp-oh{margin-bottom:4px}#mp-ol{font-family:var(--f-num);font-size:26px;letter-spacing:.06em;color:var(--ink)}
 body.mp .h-alert,body.mp #h-status,body.mp #h-objs{display:none}
 #mp-score{position:absolute;left:var(--gl);top:calc(var(--gt) + 30px);display:flex;align-items:baseline;gap:10px;font-family:var(--f-num);font-weight:600;font-size:26px;line-height:1;letter-spacing:.05em;font-variant-numeric:tabular-nums}
@@ -530,7 +576,7 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
 #mp-net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:60;background:var(--solid);border:1px solid var(--line);color:var(--brass-hot);font-family:var(--f-ui);font-size:14px;letter-spacing:.08em;padding:7px 14px;white-space:nowrap;display:none}#mp-net.on{display:block}
 #mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
 body.touch:has(#mp-board.on) #touch{opacity:.15}
-@media (max-width:560px){.mp-teams{grid-template-columns:1fr}
+@media (max-width:560px){.mp-teams{grid-template-columns:1fr}#mp-lobby .card>h2:has(~ #mp-room:not([hidden]))+p,#mp-lobby .mp-r.open~.mp-r.open{display:none}
 body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
 #mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 134px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}
 #mp-prac{left:auto;right:var(--gr);transform:none;top:calc(var(--gt) + 112px);font-size:11px;letter-spacing:.08em}#mp-safe{top:calc(var(--gt) + 98px)}#mp-net{font-size:12px;top:calc(env(safe-area-inset-top) + 200px)}}
@@ -553,10 +599,10 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
         <div class="mp-size"><span id="mp-size-l" data-noi18n></span><button class="btn" id="mp-sz1" data-noi18n>1v1</button><button class="btn" id="mp-sz2" data-noi18n>2v2</button><button class="btn" id="mp-sz3" data-noi18n>3v3</button><button class="btn" id="mp-sz4" data-noi18n>4v4</button></div>
         <div class="mp-teams" data-noi18n><div id="mp-t0"></div><div id="mp-t1"></div></div>
         <p id="mp-wait" aria-live="polite" data-noi18n></p>
-        <div class="t-btns"><button class="btn go" id="mp-start" data-noi18n>Start the match</button><button class="btn go" id="mp-fight" hidden>Join the fight</button><button class="btn" id="mp-swap">Switch sides</button><button class="btn" id="mp-set2">Settings</button><button class="btn" id="mp-ctl2">Controls</button><button class="btn" id="mp-leave">Leave</button></div>
+        <div class="t-btns"><button class="btn go" id="mp-start" data-noi18n>Start the match</button><button class="btn go" id="mp-fight" hidden>Join the fight</button><button class="btn" id="mp-even" aria-pressed="false" hidden>Even the sides</button><button class="btn" id="mp-swap">Switch sides</button><button class="btn" id="mp-set2">Settings</button><button class="btn" id="mp-ctl2">Controls</button><button class="btn" id="mp-leave">Leave</button></div>
       </div></div></div>`), $('boot'));
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-over"><div class="card">
-      <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div>
+      <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div><p id="mp-tip" data-noi18n hidden></p>
       <div class="t-btns"><button class="btn go" id="mp-back">Back to the room</button></div></div></div>`), $('boot'));
     const hud = $('hud'); ['<div id="mp-score" data-no-ad-refresh></div>', '<div id="mp-prac"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
     const nt = el('div', '', T('Connection lost. Reconnecting...')); nt.id = 'mp-net'; nt.setAttribute('data-noi18n', ''); nt.setAttribute('role', 'status'); app.appendChild(nt); addEventListener('pointerdown', (e) => { if (!MO.touch || MP.state !== 'match' || MP.menu) return; const r = $('mp-score').getBoundingClientRect(), p = 10; if (e.clientX < r.left - p || e.clientX > r.right + p || e.clientY < r.top - p || e.clientY > r.bottom + p) return; e.stopPropagation(); tapT = performance.now() < tapT ? 0 : performance.now() + 4000; }, true);      // (the touch layer lies over the score, so the tap is caught before it; a second tap puts the table away)
@@ -569,6 +615,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
     on('mp-leave', () => { click(); leaveRoom(); });
     for (let i = 1; i <= TV.perTeam; i++) on('mp-sz' + i, () => { if (!Net.host() || size === i) return; click(); size = i; store('size', String(i)); MP.lk = ''; lobby(); });
     on('mp-swap', () => { click(); me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); MP.lk = ''; lobby(); });
+    on('mp-even', () => { click(); evenOn = !evenOn; MP.lk = ''; lobby(); });
     on('mp-copy', () => { const b = $('mp-copy'), done = (ok) => { b.textContent = T(ok ? 'Copied' : 'Copy failed'); setTimeout(() => { b.textContent = T('Copy invite link'); }, 1600); };
       try { navigator.clipboard.writeText(link()).then(() => done(true), () => done(false)); } catch (e) { done(false); } });
     on('mp-start', start);
@@ -580,5 +627,5 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests
-  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, at: spawnAt, enter: enter, TV: TV, GUN: GUN, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
+  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, at: spawnAt, enter: enter, TV: TV, GUN: GUN, mark: mark, markSize: markSize, tip: tip, setFalls: (f, t) => { falls = f; thrown = t; }, evenOut: evenOut, setLast: (l) => { last = l; }, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
 })();

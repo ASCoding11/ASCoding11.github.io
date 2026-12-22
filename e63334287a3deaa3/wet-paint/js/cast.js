@@ -1,6 +1,6 @@
 /*
- * Wet Paint: the cast (WP.CAST). Four visitors and two guards, everyone in the museum. Each one is the round base body
- * (basebody.js) with its own colours, face, hair, clothes and walk. The four visitors are a fixed set: every museum, every
+ * Wet Paint: the cast (WP.CAST). Four visitors and two guards, all boys, everyone in the museum. Each one is the base body
+ * (basebody.js) with its own colours, face, hair, clothes and walk. The visitors wear plain clothes: a tee, a hoodie, a jumper. The four visitors are a fixed set: every museum, every
  * day, is full of a dozen exact doubles of each, and a thief is one more copy: only what they do gives them away.
  * Don't add a fifth lightly: the fewer looks there are, the better everybody hides. (Six spares are in sparecast.js.)
  *
@@ -14,9 +14,9 @@
  *   shape    small differences in size: metres added to the base shape's numbers (height, belly, head)
  *   skin, hair, colors, face, paint, extras, gait     as in figure.js; `build` is merged over the base body's
  *
- * CLOTHES are layers of cloth over the ball (X.layer), hats sit on the head's own outline (hat(), below), and anything
- * laid on the body bends with it (X.cling). Heights are metres on the standard body: hem of a coat 0.33, widest part of
- * the belly 0.585, where the head meets the body 0.90, eyes 1.05, crown 1.24. y() below scales them to another body.
+ * CLOTHES are layers of cloth over the body (X.layer; tee() below), hair hugs the head (X.hug; crop() and curls() below), hats
+ * sit on the head's own outline (hat()), and anything laid on the body bends with it (X.cling). Heights are metres on the
+ * standard body: hem of a shirt 0.36, widest part 0.39, shoulders 0.82, where the head meets the body 0.90, eyes 1.03, crown 1.24.
  *
  * Every name, face, outfit and line here is our own.
  */
@@ -36,14 +36,16 @@
     mustard: '#d9a035', mustardDark: '#b98326', wine: '#7d2b3f', bottle: '#2f6b4c', denim: '#4a6ea8', denimDark: '#38568a', straw: '#ecc774', strawDark: '#cfa350',
     check: '#d8453b', welly: '#3f8a52', orange: '#f0822e', violet: '#6a4bb0', teal: '#1f8f8a', tealDark: '#17716d', mint: '#bfe3d3',
     yellow: '#f6c52e', yellowDark: '#d9a51c', navy: '#2d3f6b', pink: '#f3a6b4', pinkPale: '#fbdfe0', flour: '#fffdf6', grey: '#8b8d97', greyDark: '#6d6f7a',
-    tartan: '#b5303c', lilac: '#b7a0dc', lilacDark: '#967cc2', rose: '#e86a86', silver: '#d3d6dd', rubber: '#26282e', brown: '#4d3222', shirt: '#c6dae8', night: '#333947', nightDark: '#22262f', moss: '#6d7a45', mossDark: '#4b5631', earth: '#7d6547', sand: '#bfae80', jade: '#1e8a6e', jadeDark: '#14604c', chestnut: '#8a4a28', ginger: '#c96a2c', raven: '#231f29', copper: '#a8432a'
+    tartan: '#b5303c', lilac: '#b7a0dc', lilacDark: '#967cc2', rose: '#e86a86', silver: '#d3d6dd', rubber: '#26282e', brown: '#4d3222', shirt: '#c6dae8', night: '#333947', nightDark: '#22262f', moss: '#6d7a45', mossDark: '#4b5631', earth: '#7d6547', sand: '#bfae80', jade: '#1e8a6e', jadeDark: '#14604c', chestnut: '#8a4a28', ginger: '#c96a2c', raven: '#231f29', copper: '#a8432a',
+    royal: '#2f6bd3', royalDark: '#2558b3', cape: '#d8342f', capeDark: '#a82427', sun: '#f4bf32',
+    sky: '#58a9e8', jeans: '#3f5f94', jeansDark: '#324d7a', tomato: '#dc4f4a', tomatoDark: '#b93d3c', charcoal: '#474b57', leaf: '#4fa56b', leafDark: '#3d8755', chino: '#cdb68d', chinoDark: '#b39b71', chalk: '#f5f5f2', marl: '#c9ced6', harbour: '#34466f', trainer: '#fbfaf6', sole: '#e3e1da', hazel: '#8a5a35', soot: '#2a2528', carrot: '#c8642f'
   };
   WP.CASTPAL = C;
 
   // ------------------------------------------------------------------ shared pieces
   // The clothes, hair and faces below are measured on a body 0.75 m wide with a head 0.44 m wide (the base body's first
   // size). DRAWN holds those halves: onHead() and castMember() bring everything down or up to the body in use.
-  var DRAWN = { belly: 0.375, head: 0.22 };
+  var DRAWN = { belly: 0.274, head: 0.2 };
   // a part placed on the head: p is metres from the middle of the head on the body it was drawn for
   function onHead(X, part, p, r, s) { var h = X.m.head, k = h.ry / 0.2215, w = h.rx / 0.2215; s = s === undefined ? [1, 1, 1] : typeof s === 'number' ? [s, s, s] : s; return X.xf(part, { p: [p[0] * w, h.cy + p[1] * k, h.cz + p[2] * w], r: r, s: [s[0] * w, s[1] * k, s[2] * w] }); }
   // hat: a turned shape sat on the head at height h (metres above the middle of the head). prof is [radius / head radius there, y]
@@ -114,178 +116,150 @@
       y0: function (a) { var k = (1 - Math.cos(a)) / 2; return h.cy + lerp(o.front, o.down, Math.min(1, Math.pow(k / (o.part || 0.42), o.steep || 3))) + (o.wave || 0) * Math.sin(a * 9); },
       pad: function (k, a) { return (o.pad || 0.02) + (o.fall || 0) * Math.pow(1 - k, 1.5) * Math.min(1, (1 - Math.cos(a))); } }), color, o.stiff === false ? null : 'head', o.ow);
   }
-  WP.TAILOR = { lerp: lerp, clamp: clamp, rng: rng, onHead: onHead, hat: hat, lump: lump, specs: specs, tache: tache, beard: beard, buttons: buttons, strap: strap, ring: ring, tail: tail, bob: bob, add: add };
+  // ---- hair, modelled as one soft piece. crop: short hair. front, side, back: where its edge runs, in metres above the middle of
+  // the head; part: how much higher the edge is on his left than on his right (a side parting); pad: how thick; and up to three
+  // `swell`s: [angle, height, how far round, how far up, how much thicker]
+  function near2(x, w) { return Math.exp(-Math.pow(x / w, 2)); }
+  function turn(a, b) { var d = a - b; return Math.atan2(Math.sin(d), Math.cos(d)); }
+  function edge(X, o) {
+    var h = X.m.head, k = h.ry / 0.215;
+    return function (a) {
+      var q = Math.abs(a), w = clamp((q - (o.wide || 0.8)) / 0.38, 0, 1), v = clamp((q - 1.62) / 0.5, 0, 1); w = w * w * (3 - 2 * w); v = v * v * (3 - 2 * v);
+      return h.cy + k * lerp(lerp(o.front + (o.part || 0) * Math.sin(a) + (o.wave || 0) * Math.cos(a * (o.waves || 7)), o.side, w), o.back, v);
+    };
+  }
+  function crop(X, o, color) {
+    var h = X.m.head, k = h.ry / 0.215, part = X.hug({ y0: edge(X, o), rings: o.rings || 16, segs: o.segs || 44, lip: o.lip, pad: function (t, a, y) {
+      var p = o.pad, v = (y - h.cy) / k; (o.swell || []).forEach(function (s) { p += s[4] * near2(turn(a, s[0]) * (v > 0.17 ? 1 - Math.min(0.85, (v - 0.17) / 0.05) : 1), s[2]) * near2(v - s[1], s[3]); });
+      p *= 1 - (o.taper === undefined ? 0.45 : o.taper) * clamp((Math.abs(a) - 1.1) / 0.8, 0, 1) * (1 - clamp(t / 0.45, 0, 1));       // cut close at the nape and over the ears
+      return (p + (o.lock || 0) * Math.sin(a * (o.locks || 9) + v * 14) * Math.min(1, (0.215 - v) / 0.08)) * k; } });
+    return X.add(part, color, 'head');
+  }
+  // curls: the same, bunched into soft round lumps
+  function curls(X, o, color) {
+    var h = X.m.head, n = o.n || 46, r = o.r || 0.36, C2 = [], i, t, y; for (i = 0; i < n; i++) { y = 1 - 1.55 * (i + 0.5) / n; t = i * 2.39996; C2.push([Math.sqrt(1 - y * y) * Math.sin(t), y, Math.sqrt(1 - y * y) * Math.cos(t)]); }
+    return X.add(X.hug({ y0: edge(X, o), rings: 26, segs: 60, lip: 0.1, pad: function (k, a, yy) {
+      var v = clamp((yy - h.cy) / h.ry, -1, 1), c = Math.sqrt(1 - v * v), x = c * Math.sin(a), z = c * Math.cos(a), best = 0; C2.forEach(function (q) { var d = Math.sqrt(Math.pow(x - q[0], 2) + Math.pow(v - q[1], 2) + Math.pow(z - q[2], 2)); if (d < r) best = Math.max(best, Math.sqrt(1 - d * d / (r * r))); });
+      return o.pad + o.lump * best; } }), color, 'head');
+  }
+  // tee: a shirt, jumper or hoodie: cloth hanging from the shoulders to y0, with a round neck. rib paints a knitted band at the hem
+  function tee(X, o) {
+    var r = X.region(300, 110, o.color), P = r.P; if (o.paint) o.paint(P); if (o.rib) { P.band(0, 0.1, o.rib); }
+    X.add(X.layer({ y0: o.y0 || 0.365, y1: function (a) { return (o.y1 || 0.882) - (o.dip === undefined ? 0.02 : o.dip) * Math.pow(0.5 + 0.5 * Math.cos(a), 3); }, hang: o.hang === undefined ? 0.6 : o.hang, rings: 14, segs: 36,
+      pad: function (k) { return (o.pad || 0.013) * (0.55 + 0.45 * Math.min(1, (1 - k) * 6)) + (o.loose || 0.003) * (1 - k); } }), r.r).gloss = o.gloss === undefined ? 0.1 : o.gloss;
+    return r;
+  }
+  // collar: a soft ring of cloth round the neck
+  function collar(X, r, color, o) { o = o || {}; return ring(X, o.dy === undefined ? -0.018 : o.dy, r, color, { rs: 10, n: 36, dip: o.dip === undefined ? 0.02 : o.dip, pad: o.pad === undefined ? r * 0.15 : o.pad }); }
+  WP.TAILOR = { crop: crop, curls: curls, tee: tee, collar: collar, lerp: lerp, clamp: clamp, rng: rng, onHead: onHead, hat: hat, lump: lump, specs: specs, tache: tache, beard: beard, buttons: buttons, strap: strap, ring: ring, tail: tail, bob: bob, add: add };
 
   // ------------------------------------------------------------------ the cast
   var CAST = WP.CAST = [];
   function add(id, name, role, words, es, make) { CAST.push({ id: id, name: name, role: role, tag: words[0], bio: words[1], walk: words[2], look: words[3], es: { tag: es[0], bio: es[1], walk: es[2], look: es[3] }, make: make }); }
 
-  add('fenwick', 'Fenwick', 'visitor',
-    ['The Birdwatcher', 'Came in for the heron in the landscape room and has now identified every bird in the building. There are thirty-one.', 'Slow and careful, as if something might fly off.', 'Leans in, sure that he saw a wing move.'],
-    ['El observador de aves', 'Entró por la garza de la sala de paisajes y ya identificó todas las aves del edificio. Son treinta y una.', 'Lento y con cuidado, como si algo fuera a salir volando.', 'Se inclina, seguro de que vio moverse un ala.'],
+  // ---- four visitors in plain clothes
+  add('milo', 'Milo', 'visitor',
+    ['Blue tee, jeans', 'Came in to get out of the rain. It stopped an hour ago and he is still here.', 'An easy stroll.', 'A hand to his chin, head on one side.'],
+    ['Camiseta azul, vaqueros', 'Entró para escapar de la lluvia. Paró hace una hora y ahí sigue.', 'Un paseo tranquilo.', 'La mano en la barbilla, la cabeza ladeada.'],
     function () {
       return {
-        shape: { height: 0.02 }, skin: '#efc3a0', hair: C.ginger, colors: { top: C.sage, bottom: C.bark, leg: C.cream, sock: C.cream },
-        build: { trouser: 0.5, trouserR: 0.012, shoe: { color: C.leather, sole: C.brown, kind: 'boot' } },
-        face: { eyeR: 1.45, eyeX: 0.07, brow: [0.062, 0.011, 0.004], browY: 0.066, browCol: C.ginger, nose: { kind: 'ball', r: 0.036, w: 1.05 }, noseCol: '#dd8a68', noseY: -0.032, mouthY: -0.092, mouthW: 0.07, blush: '#f09a7c' },
-        paint: { torso: function (P) { P.vstripes(46, mix(C.sage, '#000000', 0.09), 0.4, P.y(0.42), P.y(0.905)); P.band(P.y(0.4), P.y(0.425), C.leather); }, arm: function (P) { P.band(P.s(1), P.s(0.9), mix(C.sage, '#000000', 0.2)); } },
+        skin: '#f3c6a2', hair: C.hazel, colors: { top: C.sky, bottom: C.jeans, sleeve: C.sky, leg: C.jeans },
+        build: { trouser: 1, trouserR: 0.006, cloth: 0.012, arm: { sleeve: 0.5, cuff: 0.013, flare: 0.006 }, shoe: { color: C.trainer, sole: C.sole } },
+        face: { eyeR: 1.95, eyeX: 0.071, brow: [0.05, 0.0085, -0.002], browY: 0.064, nose: { kind: 'ball', r: 0.021 }, noseY: -0.042, mouthY: -0.08, mouthW: 0.078, blush: '#f2ab92', ear: 1 },
+        paint: { torso: wearTrousers(C.jeans) , leg: function (P) { P.band(0, 0.07, C.jeansDark); } },
         extras: function (X) {
-          beard(X, { len: 0.075, color: C.ginger, pad: 0.06, waves: 17 }); tache(X, { w: 0.075, y: 0.026, r0: 0.02, r1: 0.007, droop: 0.022, color: C.ginger });
-          bob(X, { front: 0.13, down: -0.05, pad: 0.014, part: 0.35 }, C.ginger);
-          // a wide-brimmed field hat, dipped at the front, with a cord and a feather
-          hat(X, 0.112, [[0.98, 0], [1.62, -0.012], [1.66, -0.004], [1.6, 0.008], [1.06, 0.022], [1.0, 0.07], [0.92, 0.125], [0.7, 0.152], [0.02, 0.158]], C.olive, { segs: 28, r: [0.04, 0, 0.03], warp: function (x, y, z) { var l = Math.sqrt(x * x + z * z); return [x, y + (l > 0.24 ? -0.03 * Math.cos(Math.atan2(x, z) * 2) * (l - 0.24) / 0.1 : 0), z]; } });
-          hat(X, 0.137, [[1.075, 0], [1.1, 0.008], [1.09, 0.026], [1.06, 0.032]], C.bark, { r: [0.04, 0, 0.03] });
-          X.add(onHead(X, X.ball({ rx: 0.016, ry: 0.085, rz: 0.006, rings: 8, segs: 8 }), [0.205, 0.215, 0.03], [0.15, 0, -0.5]), C.turquoise, 'head', 0.7);
-          // the field vest: open at the front, four pockets
-          var v = X.region(300, 110, C.khaki), P = v.P;
-          P.band(0, 0.05, C.khakiDark); P.rect(0, 0, 0.012, 1, C.khakiDark); P.rect(0.988, 0, 1, 1, C.khakiDark);
-          [0.075, 0.925].forEach(function (u) { [[0.16, 0.42], [0.6, 0.78]].forEach(function (q) { P.rect(u - 0.045, q[0], u + 0.045, q[1], mix(C.khaki, '#ffffff', 0.18)); P.rect(u - 0.05, q[1] - 0.03, u + 0.05, q[1] + 0.035, C.khakiDark); P.dot(u, q[1], 1.8, C.brass); }); });
-          P.band(0.8, 0.825, C.khakiDark); P.line([[0.5, 0.05], [0.5, 0.8]], 1.6, C.khakiDark); P.rect(0.42, 0.3, 0.58, 0.6, mix(C.khaki, '#ffffff', 0.14)); P.rect(0.415, 0.55, 0.585, 0.62, C.khakiDark); P.dot(0.5, 0.585, 2.2, C.brass);        // the back: a yoke, a seam and a map pocket
-          X.add(X.layer({ y0: 0.4, y1: 0.86, a0: function (k) { return 0.42 - 0.12 * k; }, a1: function (k) { return TAU - 0.42 + 0.12 * k; }, hang: 0.5, rings: 9, segs: 30, pad: function (k) { return 0.026; } }), v.r);
-          // binoculars on a strap round the neck
-          X.pivot('dangle', X.on(0.86, 0, 0.02), 0.2);
-          strap(X, [[0.9, 1.6], [0.885, 0.8], [0.79, 0.16]], 0.007, C.ink, 0.034); strap(X, [[0.9, -1.6], [0.885, -0.8], [0.79, -0.16]], 0.007, C.ink, 0.034);
-          var bz = X.torsoPt(0, 0.735, 0.045);
-          [1, -1].forEach(function (k) { X.add(X.cling(X.xf(X.lathe([[0.001, 0], [0.034, 0.001], [0.036, 0.05], [0.028, 0.06], [0.026, 0.092], [0.022, 0.094], [0.001, 0.094]], { segs: 12 }), { p: [k * 0.037, 0.69, bz], r: [0.1, 0, k * 0.08] })), C.rubber, null, 0.7); X.add(X.cling(X.xf(X.lathe([[0.027, 0], [0.034, 0.004], [0.034, 0.016], [0.027, 0.02]], { segs: 10 }), { p: [k * 0.0395, 0.722, bz + 0.003], r: [0.1, 0, k * 0.08] })), C.brass, null, 0.3); });
-          X.add(X.cling(X.xf(X.ball({ rx: 0.022, ry: 0.012, rz: 0.012, rings: 5, segs: 8 }), { p: [0, 0.745, bz] })), C.brass, null, 0.5);
+          tee(X, { color: C.sky }); collar(X, 0.0095, mix(C.sky, '#1d4f86', 0.22));
+          crop(X, { front: 0.1, part: 0.03, side: 0.0, back: -0.085, pad: 0.021, swell: [[-0.35, 0.13, 0.75, 0.06, 0.03], [0.6, 0.17, 0.9, 0.06, 0.012]], lock: 0.0035, locks: 8 }, C.hazel);
         },
-        gait: { cadence: 1.35, stride: 0.46, sway: 0.022, admire: 'lean', smile: 0.4, toe: 0.16 }
+        gait: { cadence: 1.7, stride: 0.52, sway: 0.022, admire: 'tilt', smile: 0.6, toe: 0.16 }
       };
     });
 
-  add('juniper', 'Juniper', 'visitor',
-    ['The Gardener', 'Waters the courtyard on Thursdays and stays for the still lifes. Has notes on how those flowers were arranged.', 'Big, cheerful stomps. Wellies do not do quiet.', 'Hands on her hips, sizing up the flowers.'],
-    ['La jardinera', 'Riega el patio los jueves y se queda por las naturalezas muertas. Tiene opiniones sobre cómo pusieron esas flores.', 'Pisotones grandes y alegres. Las botas de agua no saben ir en silencio.', 'Manos en la cintura, evaluando las flores.'],
+  add('dev', 'Dev', 'visitor',
+    ['Red hoodie, joggers', 'Here for a school project due tomorrow. Has written the date and the word \u201cart\u201d.', 'Slow and loose, hands swinging.', 'Hands behind him, rocking on his heels.'],
+    ['Sudadera roja, pantalón deportivo', 'Vino por un trabajo de clase para mañana. Lleva escrita la fecha y la palabra «arte».', 'Lento y relajado, balanceando los brazos.', 'Las manos a la espalda, meciéndose sobre los talones.'],
     function () {
       return {
-        shape: { height: -0.03 }, skin: '#f6d0ae', hair: C.copper, colors: { top: C.check, bottom: C.denim, sleeve: C.check, leg: C.denim },
-        build: { waist: 0.4, trouser: 1, trouserR: 0.014, arm: { sleeve: 0.62, cuff: 0.016 }, shoe: { color: C.welly, sole: C.cream, kind: 'boot', w: 0.16 } },
-        face: { eyeR: 1.7, eyeX: 0.08, lash: 0.018, brow: [0.045, 0.007, 0.002], browY: 0.068, browCol: C.copper, nose: { kind: 'ball', r: 0.024 }, noseCol: '#ea9070', noseY: -0.03, mouthY: -0.084, mouthW: 0.1, blush: '#f5917a' },
-        paint: {
-          torso: function (P) { gingham(P, P.y(0.6), P.y(0.905), 26, 7); var yb = P.y(0.62); P.band(yb - 0.012, yb, C.denimDark); P.rect(0.375, yb - 0.05, 0.625, P.y(0.83), C.denim); P.rect(0.44, P.y(0.67), 0.56, P.y(0.76), C.denimDark); P.rect(0.45, P.y(0.678), 0.55, P.y(0.748), mix(C.denim, '#ffffff', 0.14)); P.line([[0.5, P.y(0.6)], [0.5, 0]], 1.4, C.denimDark); },
-          arm: function (P) { gingham(P, P.s(0.6), 1, 5, 5); },
-          leg: function (P) { P.line([[0.75, 0], [0.75, 1]], 1.4, C.denimDark); },
-          head: function (P, f) { freckles(P, f, '#cf8458'); }
-        },
+        shape: { height: 0.015 }, skin: '#a8683f', hair: C.soot, colors: { top: C.tomato, bottom: C.charcoal, sleeve: C.tomato, leg: C.charcoal },
+        build: { trouser: 0.93, trouserR: 0.008, hem: -0.004, cloth: 0.016, arm: { sleeve: 0.98, cuff: 0.012 }, shoe: { color: C.trainer, sole: C.marl } },
+        face: { eyeR: 1.95, eyeX: 0.071, brow: [0.052, 0.0095, 0.001], browY: 0.064, nose: { kind: 'ball', r: 0.0225 }, noseY: -0.042, mouthY: -0.082, mouthW: 0.085, blush: '#bb6f4c', ear: 1 },
+        paint: { torso: wearTrousers(C.charcoal), arm: function (P) { P.band(P.s(0.98), P.s(0.86), C.tomatoDark); } },
         extras: function (X) {
-          var h = X.m.head;
-          bob(X, { front: 0.115, down: -0.06, pad: 0.018, part: 0.4 }, C.copper);
-          // plaits over the shoulders
-          [1, -1].forEach(function (k) {
-            for (var i = 0; i < 6; i++) { var y = h.cy - 0.075 - i * 0.047, a = k * lerp(1.28, 0.72, i / 5); X.add(X.cling(X.xf(X.ball({ rx: 0.036 - i * 0.0015, ry: 0.031, rz: 0.03, rings: 6, segs: 9 }), { p: X.on(y, a, 0.03), r: [0, a, i % 2 ? 0.35 : -0.35] })), C.copper, null, 0.7); }
-            X.add(X.cling(X.xf(X.ball({ rx: 0.022, ry: 0.014, rz: 0.022, rings: 5, segs: 8 }), { p: X.on(h.cy - 0.352, k * 0.69, 0.03) })), C.yellow, null, 0.6);
-            X.add(X.cling(X.xf(X.ball({ rx: 0.026, ry: 0.034, rz: 0.022, rings: 6, segs: 8 }), { p: X.on(h.cy - 0.385, k * 0.67, 0.03) })), C.copper, null, 0.7);
-          });
-          // sun hat: wide straw brim, a red band and a daisy
-          var b = X.region(150, 60, C.straw); b.P.hstripes(0, 1, 12, C.strawDark, 0.22);
-          hat(X, 0.105, [[0.98, 0], [1.72, -0.028], [1.76, -0.02], [1.7, -0.008], [1.05, 0.022], [1.02, 0.08], [0.9, 0.13], [0.6, 0.156], [0.02, 0.162]], b.r, { segs: 28, r: [-0.13, 0, 0], z: -0.015, warp: function (x, y, z) { var l = Math.sqrt(x * x + z * z); return [x, y + (l > 0.24 ? 0.014 * Math.sin(Math.atan2(x, z) * 5) * (l - 0.24) / 0.12 : 0), z]; } });
-          hat(X, 0.13, [[1.07, -0.004], [1.1, 0.004], [1.09, 0.032], [1.05, 0.038]], C.check, { r: [-0.13, 0, 0], z: -0.015 });
-          for (var i = 0; i < 6; i++) { var t = i / 6 * TAU; X.add(onHead(X, X.ball({ rx: 0.02, ry: 0.02, rz: 0.008, rings: 5, segs: 7 }), [0.115 + Math.cos(t) * 0.026, 0.158 + Math.sin(t) * 0.026, 0.188], [0, 0.5, 0]), C.white, 'head', 0.4); }
-          X.add(onHead(X, X.ball({ rx: 0.016, ry: 0.016, rz: 0.012, rings: 5, segs: 8 }), [0.117, 0.158, 0.196], [0, 0.5, 0]), C.yellow, 'head', 0.4);
-          // dungaree straps and brass buttons
-          strap(X, [[0.815, 0.36], [0.89, 0.5], [0.905, 1.0]], 0.017, C.denim, 0.008); strap(X, [[0.815, -0.36], [0.89, -0.5], [0.905, -1.0]], 0.017, C.denim, 0.008);
-          strap(X, [[0.905, 1.0], [0.88, 2.2], [0.6, 2.95]], 0.017, C.denim, 0.008); strap(X, [[0.905, -1.0], [0.88, -2.2], [0.6, -2.95]], 0.017, C.denim, 0.008);
-          [1, -1].forEach(function (k) { X.add(X.cling(X.xf(X.ball({ rx: 0.018, ry: 0.018, rz: 0.008, rings: 5, segs: 9 }), { p: X.on(0.808, k * 0.355, 0.022), r: [-0.6, k * 0.35, 0] })), C.brass, null, 0.5); });
+          tee(X, { color: C.tomato, y0: 0.35, pad: 0.018, loose: 0.01, rib: C.tomatoDark, paint: function (P) { P.poly([[0.385, 0.13], [0.615, 0.13], [0.585, 0.42], [0.415, 0.42]], mix(C.tomato, C.tomatoDark, 0.45)); } });
+          // the hood, down: a roll of cloth, thin in front and thick behind
+          ring(X, -0.004, function (t) { return 0.02 + 0.026 * Math.pow(Math.abs(t - 0.5) * 2, 1.4); }, C.tomato, { n: 44, rs: 12, dip: 0.035, pad: 0.004 });
+          X.add(X.melt(X.cling(X.xf(X.ball({ rx: 0.15, ry: 0.1, rz: 0.062, sq: 2.3, rings: 14, segs: 26 }), { p: X.on(0.805, PI, 0.004), r: [0.16, 0, 0] })), { near: 0.03, pad: 0.016 }), C.tomato, null, 1);
+          [1, -1].forEach(function (k) { X.add(X.cling(X.tube([X.on(0.856, k * 0.2, 0.024), X.on(0.81, k * 0.21, 0.024), X.on(0.755 + (k > 0 ? 0 : 0.012), k * 0.2, 0.022)], 0.0052, { rs: 7 })), C.chalk, null, 0.3); });
+          curls(X, { front: 0.105, side: 0.03, back: -0.07, pad: 0.014, lump: 0.03 }, C.soot);
         },
-        gait: { cadence: 1.8, stride: 0.6, knee: 1.15, kneeLift: 0.2, bounce: 0.02, sway: 0.03, armSwing: 0.7, admire: 'hips', smile: 0.85, toe: 0.26 }
+        gait: { cadence: 1.55, stride: 0.52, sway: 0.03, twist: 0.16, armSwing: 0.55, admire: 'heels', smile: 0.5, toe: 0.2 }
       };
     });
 
-  add('umberto', 'Umberto', 'visitor',
-    ['The Football Fan', 'Came to town for the match, got the date wrong by a week, and decided to see the sights. Go Harbour Rovers.', 'Swaggers like they won. They did not play.', 'Throws his arms up at a good one. Goal.'],
-    ['El hincha', 'Vino a la ciudad por el partido, se equivocó de semana y decidió hacer turismo. Vamos, Harbour Rovers.', 'Camina como si hubieran ganado. No jugaron.', 'Levanta los brazos ante uno bueno. Gol.'],
+  add('theo', 'Theo', 'visitor',
+    ['Green jumper, glasses', 'Reads every label from start to finish, then reads the fire notice.', 'Small, tidy steps.', 'Leans in close to see the brushwork.'],
+    ['Jersey verde, gafas', 'Lee cada cartela de principio a fin y luego lee el aviso de incendios.', 'Pasos cortos y ordenados.', 'Se acerca mucho para ver las pinceladas.'],
     function () {
       return {
-        shape: { height: 0.05, belly: 0.01 }, skin: '#dba67c', hair: C.brown, colors: { top: C.white, bottom: C.navy, sleeve: C.white, leg: C.navy },
-        build: { trouser: 1, trouserR: 0.014, arm: { cuff: 0.012 }, shoe: { color: C.grey, sole: C.white } },
-        face: { eyeR: 1.45, eyeX: 0.078, brow: [0.075, 0.015, 0.002], browY: 0.058, browCol: C.brown, nose: { kind: 'ball', r: 0.038, h: 1.1 }, noseCol: '#c97a55', noseY: -0.03, mouthY: -0.1, mouthW: 0.09, blush: '#dd7f5f' },
-        paint: { torso: function (P) { P.band(P.y(0.4), P.y(0.905), C.white); }, arm: function (P) { P.band(P.s(1), P.s(0.92), C.teal); P.band(P.s(0.86), P.s(0.82), C.teal); }, leg: function (P) { P.line([[0.75, 0], [0.75, 1]], 1.4, mix(C.navy, '#000000', 0.3)); } },
+        shape: { height: -0.015 }, skin: '#f7d3b8', hair: C.carrot, colors: { top: C.leaf, bottom: C.chino, sleeve: C.leaf, leg: C.chino },
+        build: { trouser: 1, trouserR: 0.006, cloth: 0.014, arm: { sleeve: 0.98, cuff: 0.01 }, shoe: { color: C.leather, sole: C.brown } },
+        face: { eyeR: 1.8, eyeX: 0.071, brow: [0.048, 0.008, 0.002], browY: 0.072, nose: { kind: 'ball', r: 0.02 }, noseY: -0.044, mouthY: -0.084, mouthW: 0.066, blush: '#f5b098', ear: 1 },
+        paint: { torso: wearTrousers(C.chino), arm: function (P) { P.band(P.s(0.98), P.s(0.89), C.leafDark); }, leg: function (P) { P.band(0, 0.08, C.chinoDark); } },
         extras: function (X) {
-          var h = X.m.head, i;
-          bob(X, { front: 0.12, down: -0.04, pad: 0.014, part: 0.4 }, C.brown);
-          tache(X, { w: 0.088, y: 0.028, r0: 0.023, r1: 0.006, droop: 0.01, curl: 0.016, color: C.brown });
-          // bobble hat
-          var k = X.region(140, 70, C.teal); k.P.band(0.28, 0.44, C.white); k.P.band(0.62, 0.76, C.white); k.P.vstripes(26, mix(C.teal, '#000000', 0.12), 0.3, 0, 0.2);
-          hat(X, 0.075, [[1.02, -0.004], [1.07, 0.004], [1.07, 0.044], [1.045, 0.052], [1.02, 0.09], [0.9, 0.15], [0.6, 0.195], [0.02, 0.212]], k.r, { r: [-0.08, 0, 0] });
-          X.add(onHead(X, lump(X, { rx: 0.066, ry: 0.066, rz: 0.066, rings: 9, segs: 14 }, 4, 0.07, 6), [0, 0.32, -0.028]), C.white, 'head');
-          // a padded gilet, quilted in rows
-          var g = X.region(300, 120, C.orange); g.P.rect(0, 0, 0.012, 1, mix(C.orange, '#000000', 0.25)); g.P.rect(0.988, 0, 1, 1, mix(C.orange, '#000000', 0.25)); for (i = 1; i < 6; i++) g.P.band(i / 6 - 0.012, i / 6 + 0.012, mix(C.orange, '#000000', 0.2));
-          X.add(X.layer({ y0: 0.4, y1: 0.87, a0: function (q) { return 0.24 + 0.1 * q; }, a1: function (q) { return TAU - 0.24 - 0.1 * q; }, hang: 0.5, rings: 24, segs: 28, pad: function (q) { return 0.016 + 0.026 * Math.sqrt(Math.abs(Math.sin(q * 6 * PI))); } }), g.r);
-          // the scarf: wound once, both ends down the front
-          var sc = X.region(60, 160, C.white); sc.P.hstripes(0, 1, 7, C.teal, 0.5);
-          ring(X, -0.03, 0.043, C.teal, { rs: 9, lumps: 3 });
-          tail(X, 0.875, 0.5, 0.2, 0.05, sc.r, 0.14, 0.05); tail(X, 0.875, 0.6, -0.12, 0.05, sc.r, -0.16, 0.05);
-          X.add(X.cling(X.xf(X.ball({ rx: 0.062, ry: 0.05, rz: 0.036, rings: 7, segs: 12 }), { p: X.on(0.862, 0.08, 0.036) })), C.teal, null, 0.8);
+          tee(X, { color: C.leaf, y0: 0.355, pad: 0.015, loose: 0.007, rib: C.leafDark }); collar(X, 0.017, C.leafDark);
+          crop(X, { front: 0.12, part: -0.012, side: 0.02, back: -0.075, pad: 0.018, swell: [[0.1, 0.155, 0.7, 0.05, 0.04]], lock: 0.004, locks: 7 }, C.carrot);
+          specs(X, { rx: 0.047, ry: 0.045, r: 0.0058, color: '#3a3440', pad: 0.016 });
         },
-        gait: { cadence: 1.5, stride: 0.56, sway: 0.05, twist: 0.2, armOut: 0.16, armSwing: 0.55, chin: -0.05, admire: 'goal', smile: 0.75, toe: 0.3 }
+        gait: { cadence: 1.85, stride: 0.46, sway: 0.018, admire: 'lean', smile: 0.45, toe: 0.12 }
       };
     });
 
-  add('beata', 'Beata', 'visitor',
-    ['The Knitter', 'Eleven grandchildren, eleven jumpers a winter. Studies the abstract room for patterns and drops the occasional stitch.', 'A shuffle, with her bag swinging.', 'Nose nearly on the canvas, counting stitches.'],
-    ['La tejedora', 'Once nietos, once suéteres cada invierno. Estudia la sala abstracta en busca de patrones y se le escapa algún punto.', 'Arrastra los pies y el bolso se balancea.', 'La nariz casi en el lienzo, contando puntos.'],
+  add('sam', 'Sam', 'visitor',
+    ['White tee, shorts', 'Lost his family in the Grand Gallery and is not looking very hard.', 'Bouncy, a little too quick for a museum.', 'Hands on his hips, not sure about this one.'],
+    ['Camiseta blanca, pantalón corto', 'Perdió a su familia en la Gran galería y no la busca con muchas ganas.', 'A saltitos, un poco rápido para un museo.', 'Las manos en la cintura, sin acabar de convencerse.'],
     function () {
       return {
-        shape: { height: -0.08, belly: 0.005 }, skin: '#f0c9ac', hair: C.silver, colors: { top: C.rose, bottom: C.rose, sleeve: C.lilac, leg: C.cream, skirt: C.rose, sock: C.cream },
-        build: { trouser: 0, arm: { cuff: 0.018 }, skirt: { from: 0.36, to: 0.13, r: 0.43, rz: 0.42, curve: 0.7, swing: 0.7 }, shoe: { color: C.bark, sole: C.brown } },
-        face: { eyeR: 1.35, eyeX: 0.076, brow: [0.045, 0.008, 0.004], browY: 0.082, browCol: C.silver, nose: { kind: 'ball', r: 0.028 }, noseCol: '#e59880', noseY: -0.036, mouthY: -0.09, mouthW: 0.075, blush: '#f29a90' },
-        paint: {
-          torso: function (P) { flowers(P, 0.1, P.y(0.9), 40, 3); }, skirt: function (P) { flowers(P, 0, 1, 34, 7); P.band(0, 0.05, C.white); },
-          arm: function (P) { cable(P, 6); P.band(P.s(1), P.s(0.92), C.lilacDark); }
-        },
+        shape: { height: -0.03 }, skin: '#eab98d', hair: C.raven, colors: { top: C.chalk, bottom: C.harbour, sleeve: C.chalk, leg: '#eab98d', sock: C.chalk, sockTop: 0.8 },
+        build: { trouser: 0.5, trouserR: 0.014, hem: 0.006, legR: [0.12, 0.094, 0.084], cloth: 0.012, arm: { sleeve: 0.5, cuff: 0.013, flare: 0.006 }, shoe: { color: C.harbour, sole: C.trainer } },
+        face: { eyeR: 1.95, eyeX: 0.072, brow: [0.046, 0.0085, -0.003], browY: 0.062, nose: { kind: 'ball', r: 0.0195 }, noseY: -0.042, mouthY: -0.08, mouthW: 0.082, blush: '#eba07c', ear: 1 },
+        paint: { torso: wearTrousers(C.harbour) },
         extras: function (X) {
-          var h = X.m.head, i;
-          bob(X, { front: 0.125, down: -0.05, pad: 0.026, part: 0.46, steep: 2.4, wave: 0.004 }, C.silver);
-          // a big bun with the needles kept in it
-          X.add(onHead(X, lump(X, { rx: 0.115, ry: 0.1, rz: 0.105, rings: 11, segs: 18 }, 12, 0.045, 4), [0, 0.235, -0.09]), C.silver, 'head');
-          [1, -1].forEach(function (k) { X.add(onHead(X, X.tube([[-k * 0.15, 0.17, -0.06], [k * 0.2, 0.35, -0.12]], 0.0085, { rs: 6 }), [0, 0, 0]), C.bottle, 'head', 0.6); X.add(onHead(X, X.ball({ rx: 0.02, ry: 0.02, rz: 0.02, rings: 6, segs: 8 }), [k * 0.21, 0.355, -0.122]), C.yellow, 'head', 0.6); });
-          specs(X, { rx: 0.062, ry: 0.058, r: 0.009, color: C.ox, pad: 0.028 });
-          // a chunky cardigan
-          var c = X.region(300, 120, C.lilac); cable(c.P, 40); c.P.band(0, 0.08, C.lilacDark); c.P.rect(0, 0, 0.02, 1, C.lilacDark); c.P.rect(0.98, 0, 1, 1, C.lilacDark); [0.1, 0.9].forEach(function (u) { c.P.rect(u - 0.05, 0.18, u + 0.05, 0.4, mix(C.lilac, '#ffffff', 0.12)); c.P.rect(u - 0.05, 0.36, u + 0.05, 0.4, C.lilacDark); });
-          X.add(X.layer({ y0: 0.4, y1: 0.875, a0: function (k) { return 0.3 + 0.08 * k; }, a1: function (k) { return TAU - 0.3 - 0.08 * k; }, hang: 0.6, rings: 10, segs: 30, pad: 0.03 }), c.r);
-          ring(X, -0.04, 0.026, C.lilacDark, { a0: 0.42, a1: TAU - 0.42, n: 24 });
-          // the knitting bag, on her left arm
-          var o = X.arm([X.m.sh.x, lerp(X.m.elbowY, X.m.wristY, 0.55), X.m.sh.z]); X.pivot('bag', o, 0.18);
-          X.add(X.xf(X.tube([[-0.06, -0.15, 0], [-0.05, -0.04, 0], [0, 0.012, 0], [0.05, -0.04, 0], [0.06, -0.15, 0]], 0.009, { rs: 6 }), { p: o, r: [0, PI / 2, 0] }), C.leather, 'bag', 0.6);
-          var bg = X.region(70, 50, C.teal); flowers(bg.P, 0, 1, 7, 5);
-          X.add(X.xf(X.ball({ rx: 0.1, ry: 0.078, rz: 0.06, sq: 2.7, rings: 8, segs: 16 }), { p: [o[0], o[1] - 0.2, o[2]], r: [0, PI / 2, 0] }), bg.r, 'bag');
-          X.add(X.xf(lump(X, { rx: 0.05, ry: 0.045, rz: 0.045, rings: 7, segs: 10 }, 2, 0.05, 6), { p: [o[0], o[1] - 0.125, o[2] + 0.028] }), C.rose, 'bag', 0.7);
+          tee(X, { color: C.chalk }); collar(X, 0.0095, C.marl);
+          crop(X, { front: 0.082, wide: 0.95, side: -0.012, back: -0.095, pad: 0.03, wave: 0.004, waves: 11, swell: [[0, 0.1, 1.1, 0.07, 0.006]], lock: 0.003, locks: 10 }, C.raven);
         },
-        gait: { cadence: 1.7, stride: 0.34, sway: 0.018, stoop: 0.12, armSwing: 0.3, elbow: 0.6, admire: 'squint', smile: 0.65, toe: 0.14 }
+        gait: { cadence: 1.9, stride: 0.54, bounce: 0.02, sway: 0.02, admire: 'hips', smile: 0.7, toe: 0.2 }
       };
     });
 
   // The two guards: the face, the hair and the walk are theirs, the clothes come from guardwear.js. `hair(X, under)` puts their
   // hair on, less anything that would poke through a helmet; `trim` is what they wear whatever the outfit; belt is the side the torch hangs.
   add('hobbs', 'Chief Hobbs', 'guard',
-    ['Head of Security', 'Has walked these rooms every night for twenty-six years and knows every creak in the floor. New creaks make him suspicious.', 'Slow, heavy, and never the way you expect.', 'Feet planted, thumbs in his belt, watching the people and not the paintings.'],
-    ['Jefe de seguridad', 'Recorre estas salas cada noche desde hace veintiséis años y conoce cada crujido del suelo. Los crujidos nuevos le dan mala espina.', 'Lento, pesado y nunca por donde esperas.', 'Pies plantados, pulgares en el cinturón, mirando a la gente y no a los cuadros.'],
+    ['Head of Security', 'Twenty-six years on these floors. He knows every creak, and new creaks make him suspicious.', 'Slow, heavy, and never the way you expect.', 'Feet planted, thumbs in his belt, watching the people and not the paintings.'],
+    ['Jefe de seguridad', 'Veintiséis años en estas salas. Conoce cada crujido del suelo, y los nuevos le dan mala espina.', 'Lento, pesado y nunca por donde esperas.', 'Pies plantados, pulgares en el cinturón, mirando a la gente y no a los cuadros.'],
     function (wear) {
       return WP.dressGuard(wear, {
-        shape: { height: 0.08, belly: 0.015 }, skin: '#e7b592', hairCol: C.grey, belt: -1.15, cap: { y: 0.12 }, buttons: [[0.8, 0.71, 0.625, 0.46], [0.075, -0.075], 0.0145],
-        face: { eyeR: 1.3, eyeX: 0.072, brow: [0.078, 0.016, -0.007], browY: 0.052, browCol: C.grey, nose: { kind: 'ball', r: 0.04, h: 0.95 }, noseCol: '#cf7c5e', noseY: -0.03, mouthY: -0.108, mouthW: 0.06, blush: '#dc8468' },
-        hair: function (X) { bob(X, { front: 0.12, down: -0.05, pad: 0.012, part: 0.42 }, C.grey); },
-        trim: function (X) { tache(X, { w: 0.098, y: 0.034, r0: 0.033, r1: 0.014, droop: 0.05, color: C.grey }); },
+        shape: { height: 0.07, belly: 0.012, chest: 0.01 }, skin: '#e9b896', hairCol: C.greyDark, belt: -1.15, cap: { y: 0.1 },
+        face: { eyeR: 1.75, eyeX: 0.069, brow: [0.062, 0.0125, -0.006], browY: 0.056, nose: { kind: 'ball', r: 0.027, h: 0.95 }, noseY: -0.04, mouthY: -0.1, mouthW: 0.05, blush: '#dc8468', ear: 1.05 },
+        hair: function (X) { crop(X, { front: 0.12, side: 0.0, back: -0.08, pad: 0.014 }, C.greyDark); },
+        trim: function (X) { tache(X, { w: 0.066, y: 0.028, r0: 0.0185, r1: 0.008, droop: 0.022, color: C.greyDark }); },
         gait: { cadence: 1.25, stride: 0.52, sway: 0.045, drop: 0.05, lean: -0.02, armOut: 0.12, armSwing: 0.3, admire: 'belt', smile: -0.2, toe: 0.28 }
       });
     });
 
   add('vale', 'Officer Vale', 'guard',
-    ['The Night Shift', 'First month on the job and already has three theories about the missing teaspoons. One of them is good.', 'Fast and springy, and suddenly round the corner.', 'Up on her toes to see over everyone.'],
-    ['El turno de noche', 'Lleva un mes en el puesto y ya tiene tres teorías sobre las cucharitas perdidas. Una es buena.', 'Rápida y ligera, y de pronto a la vuelta de la esquina.', 'De puntillas para ver por encima de todos.'],
+    ['The Night Shift', 'First month on the job and already has three theories about the missing teaspoons. One of them is good.', 'Fast and springy, and suddenly round the corner.', 'Up on his toes to see over everyone.'],
+    ['El turno de noche', 'Lleva un mes en el puesto y ya tiene tres teorías sobre las cucharitas perdidas. Una es buena.', 'Rápido y ligero, y de pronto a la vuelta de la esquina.', 'De puntillas para ver por encima de todos.'],
     function (wear) {
       return WP.dressGuard(wear, {
-        shape: { height: 0.01, belly: -0.015 }, skin: '#c98c62', hairCol: C.copper, belt: 1.15, cap: { y: 0.11, r: [-0.12, 0, 0.09] }, buttons: [[0.8, 0.72, 0.64, 0.46], [0.03], 0.0135],
-        face: { eyeR: 1.65, eyeX: 0.078, lash: 0.016, brow: [0.052, 0.009, -0.004], browY: 0.062, browCol: C.copper, nose: { kind: 'ball', r: 0.025 }, noseCol: '#b06a45', noseY: -0.032, mouthY: -0.086, mouthW: 0.075, blush: '#c96a4c' },
-        skinMarks: function (P, f) { freckles(P, f, '#8f5636'); },
-        hair: function (X, under) {
-          var i, r = rng(21);
-          bob(X, { front: 0.12, down: -0.05, pad: under ? 0.012 : 0.02, part: 0.42 }, C.copper);
-          for (i = 0; i < 17; i++) { var up = i % 2, a = lerp(1.2, TAU - 1.2, i / 16), q = 0.05 + 0.024 * r(), y = 0.03 * (r() - 0.5), z = 0.012 * r(); if (under && up) continue; X.add(X.xf(lump(X, { rx: q, ry: q * 0.95, rz: q * 0.9, rings: 7, segs: 10 }, i + 3, 0.09, 4), { p: X.on(X.m.head.cy + (up ? 0.062 : under ? -0.055 : -0.03) + y, a, 0.03 + z) }), C.copper, 'head', 0.7); }
-        },
+        shape: { height: 0.02, belly: -0.012 }, skin: '#c98f66', hairCol: C.soot, belt: 1.15, cap: { y: 0.1, r: [-0.1, 0, 0.05] },
+        face: { eyeR: 1.95, eyeX: 0.07, brow: [0.054, 0.0098, -0.004], browY: 0.064, nose: { kind: 'ball', r: 0.0215 }, noseY: -0.042, mouthY: -0.082, mouthW: 0.07, blush: '#c96a4c', ear: 1 },
+        hair: function (X, under) { crop(X, under ? { front: 0.12, side: 0.01, back: -0.07, pad: 0.012 } : { front: 0.115, part: 0.015, side: 0.01, back: -0.075, pad: 0.016, swell: [[-0.1, 0.16, 0.8, 0.05, 0.03]], lock: 0.003 }, C.soot); },
         gait: { cadence: 2.0, stride: 0.56, bounce: 0.022, sway: 0.02, armSwing: 0.65, elbow: 0.45, lean: 0.05, admire: 'tiptoe', smile: 0.35 }
       });
     });
+
+  // trousers, as painted on the body under the hem of a shirt
+  function wearTrousers(c) { return function (P) { P.band(0, P.y(0.44), c); }; }
 
   // ------------------------------------------------------------------ patterns
   function gingham(P, v0, v1, nu, nv) { var c = P.c; c.save(); c.globalAlpha = 0.45; P.band(v0, v1, C.white); P.vstripes(nu, C.white, 0.5, v0, v1); P.hstripes(v0, v1, nv, C.white, 0.5); c.restore(); }

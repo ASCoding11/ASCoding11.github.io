@@ -28,7 +28,6 @@
     this.out = canvas(w, h); this.out.getContext('2d').drawImage(this.src, 0, 0); this.map = tex(this.out);
     this.geo = new T.PlaneGeometry(1, 1); this.face = new T.Mesh(this.geo, new T.MeshBasicMaterial({ map: this.map })); this.face.position.z = p.face + 0.006; this.group.add(this.face);
     this.roll = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, d.h + 0.05, 12), new T.MeshBasicMaterial({ color: lin('#efe6d2') })); this.roll.position.z = p.dep + 0.03; this.group.add(this.roll);
-    this.edge = new T.Mesh(new T.CylinderGeometry(0.056, 0.056, d.h + 0.075, 12), new T.MeshBasicMaterial({ color: lin(MAP.PAL.ink), side: T.BackSide })); this.roll.add(this.edge);
     // the runs: where each starts, how wide, how far it gets, and how long it waits; its colour is the picture's own
     var all = g.getImageData(0, 0, w, h).data; this.runs = []; for (i = 0; i < 15; i++) {
       var x = (i + 0.2 + r() * 0.6) / 15, y = 0.12 + r() * 0.72, c = (Math.floor(y * h) * w + Math.floor(x * w)) * 4; this.runs.push({ x: x, y: y, w: 0.012 + r() * 0.02, len: 0.5 + r() * 0.9, wait: r() * 0.45, col: 'rgb(' + all[c] + ',' + all[c + 1] + ',' + all[c + 2] + ')' });

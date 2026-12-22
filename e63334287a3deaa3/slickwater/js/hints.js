@@ -13,9 +13,9 @@
       keys: 'Click the view to look around. W A S D to walk, Shift to run.', touch: 'Drag on the left to walk, on the right to look around.' },
     { id: 'jobs', secs: 14, when: () => seen('move') && !job() && !!(SW.mission && SW.mission.available().length), until: job,
       keys: 'Stand in the coral ring to start a job. On the map, jobs are coral diamonds.', touch: 'Stand in the coral ring to start a job. On the map, jobs are coral diamonds.' },
-    { id: 'heat', secs: 15, when: () => heat() > 0, until: () => heat() === 0,
+    { id: 'heat', now: true, secs: 15, when: () => heat() > 0, until: () => heat() === 0,
       keys: 'The Harbor Patrol is after you. Get out of the red ring on the map and stay out of sight.', touch: 'The Harbor Patrol is after you. Get out of the red ring on the map and stay out of sight.' },
-    { id: 'search', secs: 10, when: () => heat() > 0 && SW.heat.state === 'search', until: () => heat() === 0,
+    { id: 'search', now: true, secs: 10, when: () => heat() > 0 && SW.heat.state === 'search', until: () => heat() === 0,
       keys: 'They lost sight of you. Stay hidden until the HEAT bar runs out.', touch: 'They lost sight of you. Stay hidden until the HEAT bar runs out.' },
     { id: 'drive', secs: 10, when: inCar, until: () => !inCar(),
       keys: 'W to drive, S to brake and reverse, A and D to steer. Space is the handbrake.', touch: 'Hold Gas to drive and steer with your left thumb. Brake also reverses.' },
@@ -44,7 +44,7 @@
         put(!busy); if (busy) return;
         t += dt;
         if (t >= T.minShow && !seen(cur.id)) { SW.save.hints[cur.id] = 1; SW.store(); }
-        if (t >= cur.secs || (t >= T.minShow && cur.until())) close();
+        if (t >= cur.secs || ((cur.now || t >= T.minShow) && cur.until())      /* now: wrong the moment it no longer holds */) close();
         return;
       }
       if (wait > 0) { wait -= dt; return; }

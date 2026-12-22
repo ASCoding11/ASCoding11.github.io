@@ -122,6 +122,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .slot small{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:12px;color:var(--ink-dim);white-space:nowrap}
 #ammo{padding:0 10px;height:40px;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
 #big{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;font:800 64px/1.05 var(--f-big);text-shadow:0 4px 18px #000;letter-spacing:.06em;white-space:nowrap}
+body.paused #big{visibility:hidden}      /* it would show through the pause screen; still there underneath for when you go back */
 #big .az{font-size:.6em;color:#ffd9a0}#big .az.gift{color:#ffd36b}
 #big small{display:block;font:600 20px var(--f-hud);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px;white-space:normal}
 #tag{position:absolute;transform:translate(-50%,-100%);font-weight:700;font-size:15px;text-shadow:0 1px 3px #000;white-space:nowrap}
@@ -315,6 +316,10 @@ body.touch #feed{display:none}
   body.touch #top{width:min(196px,24vw)}
   body.touch #hazLine{font-size:14px}
   body.touch #logbook{top:calc(8px + env(safe-area-inset-top,0px));font-size:18px;padding:8px 14px 6px;max-height:calc(100% - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+@media (orientation:landscape) and (max-height:350px){
+  #tMore{right:calc(max(16px,env(safe-area-inset-right,0px)) + 84px)}      /* a very short screen: Jump reaches up to this row, so it steps to the left of it */
+  body #big{top:42%}      /* (and the words across the middle start under it) */
 }
 @media (orientation:portrait){
   /* upright: bars and counts across the top, compass under them; belt above the stick and buttons */

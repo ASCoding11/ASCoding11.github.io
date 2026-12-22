@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sloped now drops through a whole city at night": "Sloped ahora cae por toda una ciudad de noche",
+    "A whole city below you": "Toda una ciudad bajo tus pies",
+    "Look down: streets full of traffic, a river, highways and flying cars, with six kinds of skyscraper rushing past.": "Mira abajo: calles llenas de tráfico, un río, autopistas y autos voladores, con seis tipos de rascacielos que pasan a toda velocidad.",
+    "Every hazard is a real machine now: ribbed rollers, swinging hammers on gantries, crushers on rails and bladed rotors.": "Cada peligro es ahora una máquina de verdad: rodillos con nervios, martillos que cuelgan de pórticos, aplastadores sobre rieles y rotores con cuchillas.",
+    "The track is bolted steel plates that catch the glow of its own edges, and your ball rolls in a steel cage that lights up in its colour.": "La pista es de placas de acero atornilladas que reflejan el brillo de sus bordes, y tu bola rueda en una jaula de acero que se ilumina con su color.",
+    "Same courses, same speed, same bests. On a slow computer, set Graphics to Low in Settings.": "Los mismos recorridos, la misma velocidad y los mismos récords. En una computadora lenta, pon los Gráficos en Bajos en Ajustes.",
+    "Sloped": "Sloped",
     "Sky Duel has a whole new sky, and new planes to fill it": "Sky Duel estrena cielo, y aviones nuevos para llenarlo",
     "New planes, new world!": "¡Aviones y mundo nuevos!",
     "All four planes are rebuilt, with a pilot at the controls, real engines, and wing flaps and tails that move as you turn": "Los cuatro aviones son nuevos, con un piloto a los mandos, motores de verdad, y alerones y colas que se mueven al girar",

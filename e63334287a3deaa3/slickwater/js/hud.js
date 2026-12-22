@@ -254,11 +254,12 @@
     S.map.innerHTML = '<div class="panel map-panel"><div class="map-head"><h2>' + T('Slickwater') + '</h2><span class="map-hint">' + (SW.touch ? T('Tap to close') : T('M or Esc to close')) + '</span></div><canvas class="big-c"></canvas>' +
       '<div class="map-key"><span><i class="k-you"></i>' + T('You') + '</span><span><i class="k-obj"></i>' + T('Objective') + '</span><span><i class="k-job"></i>' + T('Job') + '</span><span><i class="k-place"></i>' + T('Place') + '</span><span><i class="k-bay"></i>' + T('Your garage') + '</span><span><i class="k-heat"></i>' + T('Patrol search') + '</span></div></div>';
     S.bigC = S.map.querySelector('canvas');
-    S.map.addEventListener('click', () => setMap(false));
+    let down = false;      // the finger that opened the map (a touch button acts as it goes down) lifts over it: only a tap that began on the map closes it
+    S.map.addEventListener('pointerdown', () => { down = true; }); S.map.addEventListener('click', () => { if (down) setMap(false); down = false; });
 
     // rotate card (portrait phones)
     S.rotate = el('section', 'sw-rotate', scrRoot);
-    S.rotate.innerHTML = '<div class="rot-in">' + icon('phone', 'rot-ph') + icon('turn', 'rot-turn') + '<h2>' + T('Turn your phone sideways') + '</h2><p>' + T('Grand Burglary plays in landscape.') + '</p></div>';
+    S.rotate.innerHTML = '<div class="rot-in">' + icon('phone', 'rot-ph') + icon('turn', 'rot-turn') + '<h2>' + T('Turn your phone sideways') + '</h2><p>' + T('Grand Burglary plays in landscape.') + '</p><div class="menu row">' + home + '</div></div>';
 
     scrRoot.addEventListener('click', onScreenClick);
     scrRoot.addEventListener('input', onSetting);
@@ -759,6 +760,7 @@
     SW.on('heat:change', (lvl, old) => { if (lvl > (old || 0) && !calm() && D.heat.animate) D.heat.animate([{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
     SW.on('heat:lost', () => H.toast(T('You lost them'), 3));
     SW.on('heat:spotted', () => { if (clock - lastSpotToast > 5) { lastSpotToast = clock; H.toast(T('Spotted by the Harbor Patrol'), 2.4); } });
+    SW.on('mission:start', () => { closeResult(); toasts.forEach((t) => t.node.remove()); toasts.length = 0; });      // a new job: nothing left over from the last one
     SW.on('mission:start', (m) => H.banner((m && (m.title || m.id)) || T('New job'), m && m.giver ? T('Job from {who}', { who: m.giver }) : T('New job')));
     SW.on('mission:objective', () => { if (!calm() && D.obj.animate) D.obj.animate([{ transform: 'translateX(-10px)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
     SW.on('mission:done', (m, detail) => openResult(m, true, detail));
