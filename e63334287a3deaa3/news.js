@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.138', title: 'Props vs Hunters gets all-new models', kind: 'feature',
+     cover: 'Every object remodeled!', tags: ['Props vs Hunters'], items: [
+      'All 95 kinds of object are rebuilt: teddy bears with bow ties, leafy plants, plaid armchairs, stocked vending machines',
+      'A new hunter with orange goggles, a headset, a packed backpack and a scoped toy blaster',
+      'Rooms to match: shelves of separate books and toys, a proper car in the garage, a stone fountain, thick jungle bushes',
+      'Disguises are still exact copies, and sizes, speeds, health and aiming haven\'t changed']},
     {date: '2026-12-22', version: '2.137', title: 'Chromaflage\'s nine maps, rebuilt in detail', kind: 'feature',
      cover: 'New look for all 9 maps', tags: ['Chromaflage'], items: [
       'Books and tins stand out of their shelves, chairs have turned legs, beds have real pillows and doorways have carved frames',

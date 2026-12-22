@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Props vs Hunters gets all-new models": "Props vs Hunters estrena modelos",
+    "Every object remodeled!": "¡Todos los objetos, renovados!",
+    "All 95 kinds of object are rebuilt: teddy bears with bow ties, leafy plants, plaid armchairs, stocked vending machines": "Los 95 tipos de objeto, rehechos: ositos de peluche con pajarita, plantas frondosas, sillones a cuadros, máquinas expendedoras llenas",
+    "A new hunter with orange goggles, a headset, a packed backpack and a scoped toy blaster": "Un cazador nuevo con gafas naranjas, auriculares, mochila cargada y un lanzador de juguete con mira",
+    "Rooms to match: shelves of separate books and toys, a proper car in the garage, a stone fountain, thick jungle bushes": "Salas a juego: estantes con libros y juguetes sueltos, un coche de verdad en el garaje, una fuente de piedra y arbustos densos en la jungla",
+    "Disguises are still exact copies, and sizes, speeds, health and aiming haven't changed": "Los disfraces siguen siendo copias exactas, y tamaños, velocidades, vida y puntería no cambian",
+    "Props vs Hunters": "Props vs Hunters",
     "Chromaflage's nine maps, rebuilt in detail": "Los nueve mapas de Chromaflage, renovados al detalle",
     "New look for all 9 maps": "Los 9 mapas se ven nuevos",
     "Books and tins stand out of their shelves, chairs have turned legs, beds have real pillows and doorways have carved frames": "Los libros y las latas sobresalen de los estantes, las sillas tienen patas torneadas, las camas llevan almohadas de verdad y las puertas tienen marcos con molduras",
