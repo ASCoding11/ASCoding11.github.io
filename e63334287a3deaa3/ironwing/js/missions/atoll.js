@@ -54,7 +54,7 @@
         groups.forEach((g, gi) => {
           const a = g.from, dist = 10500, pos = new V3(Math.sin(a) * dist, g.alt, Math.cos(a) * dist);
           const pick = (i) => { const pref = targets.filter(e => g.role === 'dive' ? e.kind === 'fuel' || e.kind === 'tower' : e.kind === 'hangar'); const L = pref.length ? pref : targets; return L[(i + gi) % Math.max(1, L.length)]; };
-          const r = U.raid({ pos, dir: new V3(-Math.sin(a), 0, -Math.cos(a)), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: pick(0), tag, escort: gi === 0 ? esc - (M.diff < 2 ? 1 : 0) : 0, escortTag: tag, wave });
+          const r = U.raid({ pos, dir: new V3(-Math.sin(a), 0, -Math.cos(a)), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: pick(0), tag, escort: gi === 0 ? esc - (M.diff < 1 ? 1 : 0) : 0, escortTag: tag, wave });
           r.planes.forEach((p, i) => p.target = pick(i));
         });
         const bearing = Math.round(((-groups[0].from / IW.deg) % 360 + 360) % 360);   // a compass bearing: +X is west, so the angle runs the other way

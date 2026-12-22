@@ -10,6 +10,7 @@
   const U = IW.units = { planes: [], ships: [], structures: [], targets: [], airfields: [] };
   const tA = new V3(), tB = new V3(), tC = new V3(), UPW = new V3(0, 1, 0), mB = new THREE.Matrix4(), tq = new Q();
   const diff = () => T.diff[IW.mission.diff];
+  const aaAim = () => diff().aaAim * (IW.mission.def && IW.mission.def.aa || 1);      // a mission can have gentler gunners (`aa`)
   function segSphere(p0, p1, c, r) {
     const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z, fx = p0.x - c.x, fy = p0.y - c.y, fz = p0.z - c.z;
     const a = dx * dx + dy * dy + dz * dz, b = 2 * (fx * dx + fy * dy + fz * dz), cc = fx * fx + fy * fy + fz * fz - r * r;
@@ -425,10 +426,10 @@
         const o = this.toWorld(g.l.x, g.l.y, g.l.z); let best = null, bd = g.heavy ? F.range : L.range;
         for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone') continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y - 5) { bd = d; best = e; } }
         if (!best) { g.cd = 0.6 + Math.random() * 0.5; continue; }
-        if (g.heavy) { if (bd > 500) IW.combat.flak(o, best, 1 / D.aaAim, this); g.cd = F.cool * (0.8 + Math.random() * 0.5); continue; }
+        if (g.heavy) { if (bd > 500) IW.combat.flak(o, best, 1 / aaAim(), this); g.cd = F.cool * (0.8 + Math.random() * 0.5); continue; }
         if (lightBudget-- <= 0) { g.cd = 0.2; continue; }
         const tt = bd / L.speed, aim = best.pos.clone().addScaledVector(best.vel, tt); aim.y += 0.5 * T.g * tt * tt; aim.sub(o).normalize();
-        const err = L.spread / D.aaAim; aim.x += (Math.random() - 0.5) * err * 2; aim.y += (Math.random() - 0.5) * err * 2; aim.z += (Math.random() - 0.5) * err * 2; aim.normalize();
+        const err = L.spread / aaAim(); aim.x += (Math.random() - 0.5) * err * 2; aim.y += (Math.random() - 0.5) * err * 2; aim.z += (Math.random() - 0.5) * err * 2; aim.normalize();
         IW.combat.shoot(o, aim, this, L.speed, L.dmg, g.n % 2 === 0, 2.4); g.n++;
         g.cd = g.n % 18 === 0 ? 1.5 + Math.random() * 1.5 : 1 / L.rate;
       }
@@ -498,9 +499,9 @@
       this.track = best;
       if (best) { const to = best.pos.clone().sub(o); const yaw = Math.atan2(to.x, to.z) - this.yaw; this.art.gun.yaw.rotation.y = IW.wrapPi(yaw); this.art.gun.pitch.rotation.x = -Math.atan2(to.y, Math.hypot(to.x, to.z)); }
       if (this.cd > 0 || !best) { if (!best && this.cd <= 0) this.cd = 0.7; return; }
-      if (heavy) { if (bd > 400) IW.combat.flak(o, best, 1 / D.aaAim, this); this.cd = F.cool * (0.7 + Math.random() * 0.5); return; }
+      if (heavy) { if (bd > 400) IW.combat.flak(o, best, 1 / aaAim(), this); this.cd = F.cool * (0.7 + Math.random() * 0.5); return; }
       const tt = bd / L.speed, aim = best.pos.clone().addScaledVector(best.vel, tt); aim.y += 0.5 * T.g * tt * tt; aim.sub(o).normalize();
-      const err = L.spread / D.aaAim; aim.x += (Math.random() - 0.5) * err * 2; aim.y += (Math.random() - 0.5) * err * 2; aim.z += (Math.random() - 0.5) * err * 2; aim.normalize();
+      const err = L.spread / aaAim(); aim.x += (Math.random() - 0.5) * err * 2; aim.y += (Math.random() - 0.5) * err * 2; aim.z += (Math.random() - 0.5) * err * 2; aim.normalize();
       IW.combat.shoot(o.addScaledVector(aim, 3), aim, this, L.speed, L.dmg, this.n % 2 === 0, 2.4); this.n++;
       if (this.n % 4 === 0) IW.audio.gun(o, false);
       this.cd = this.n % 16 === 0 ? 1.6 + Math.random() * 1.4 : 1 / L.rate;
