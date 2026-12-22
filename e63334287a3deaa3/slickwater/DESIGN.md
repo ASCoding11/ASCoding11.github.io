@@ -160,6 +160,15 @@ New optional fields, each checked on load in core.js, so an older save simply la
 | `garage` | `{ owned: { slot: [n] }, worn: { slot: n } }` | garage.js |
 | `settings.farCam` | boolean | player.js |
 
+### Filled lots (the end of city.js)
+The generator makes a plot a little square (a tree and two benches) two times in five, so some lots came out nearly bare. `FILL` lists six
+of them in Gull Heights; a second pass puts houses and shops on their leftover plots, on the street corners first. A plot over
+30 m wide gets a row of small buildings, not one big box, and the plot furthest from the corners stays open, with two more trees
+and a bench. It has random numbers of its own, so no other lot, tree or parking bay moved. The alleys, the parking and one way
+through by car stay. Fourteen more bare lots were tried and left as they are: seen by a driver on the busiest street beside them, parking or
+an older building hides whatever is added. Empty on purpose: the parks, Midtown's plazas, the docks' yards and quay, and the
+lots sites.js builds on. `tests/fill-check.js` holds all of it.
+
 ### Named places are real places (sites.js, drawn by stream.js)
 
 `js/sites.js` runs right after city.js and rebuilds five lots or parts of lots by hand: it clears a rectangle
