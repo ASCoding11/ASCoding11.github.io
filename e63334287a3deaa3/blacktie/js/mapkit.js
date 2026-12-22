@@ -652,24 +652,65 @@
     B.shade(x, y, z, 0.42);
     W.addBox({ x: x, z: z, y0: y, y1: y + 3.8, hx: 0.09, hz: 0.09, mat: 'metal', see: true });
   };
+  // small parts of a thing standing at (x, z) and turned by yaw: put(mat, lx, y, lz, w, h, d, col, opts) lays a box at (lx, lz) in its own frame
+  function partsAt(x, z, yaw) {
+    var c = Math.cos(yaw), s = Math.sin(yaw);
+    return function (mat, lx, y, lz, w, h, d, col, o) { o = o || {}; o.col = col; o.cls = 'detail'; if (o.ao == null) o.ao = 0; B.box(mat, x + lx * c + lz * s, y, z - lx * s + lz * c, w, h, d, yaw, o); };
+  }
+  function turned(name, P, n) { return K.mason.lathe(name, P, n); }
+  function shaded(hex, k) { var c = C(hex); return new T.Color(c.r * k, c.g * k, c.b * k); }
+  // a packing case: boards inside a frame of battens, a brace across each side
   K.crate = function (x, z, yaw, h, hex, y) {
-    y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y; h = h || 1;
-    B.box('wood', x, y, z, 1.1, h, 1.1, yaw || 0, { col: C(hex || '#a98a63'), collide: 'wood', cover: true, kind: 'crate', uvs: 1, cls: 'detail' });
+    y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y; h = h || 1; yaw = yaw || 0; hex = hex || '#a98a63';
+    var put = partsAt(x, z, yaw), c = Math.cos(yaw), s = Math.sin(yaw), fr = shaded(hex, 0.86), br = shaded(hex, 0.95), i, k, t = 0.026, a = 0.55, b = 0.09;
+    put('wood', 0, y + 0.02, 0, 1.1 - 2 * t, h - 0.04, 1.1 - 2 * t, C(hex), { uvs: 0.9, ao: 0.25 });
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (q) { put('timber', q[0] * (a - b / 2), y, q[1] * (a - b / 2), b, h, b, fr, { uvs: 0.7 }); });
+    for (i = 0; i < 4; i++) {
+      var sx = [0, 1, 0, -1][i], sz = [1, 0, -1, 0][i], w = 1.1 - 2 * b;
+      [0.012, h - b - 0.004].forEach(function (yy) { put('timber', sx * (a - t / 2), y + yy, sz * (a - t / 2), sx ? t : w, b, sx ? w : t, fr, { uvs: 0.7, bottom: true }); });
+      // the brace: a flat board from one bottom corner to the other top corner
+      var hw = w / 2, y0 = y + b, y1 = y + h - b, L = Math.hypot(2 * hw, y1 - y0), nx = -(y1 - y0) / L * b * 0.5, ny = 2 * hw / L * b * 0.5, hd = B.bucket('timber', x, z, 'detail'), f = i % 2 ? 1 : -1;
+      var P = function (u, yy, o) { var lx = sx * (a - t + o) + sz * u, lz = sz * (a - t + o) - sx * u; return V3(x + lx * c + lz * s, yy, z - lx * s + lz * c); };
+      var A = [[-hw * f, y0], [hw * f, y1]], q0 = [A[0][0] - nx * f, y0 - ny + b * 0.5], q1 = [A[1][0] - nx * f, y1 - ny - b * 0.5], q2 = [A[1][0] + nx * f, y1 + ny - b * 0.5], q3 = [A[0][0] + nx * f, y0 + ny + b * 0.5];
+      var Q = f > 0 ? [q0, q1, q2, q3] : [q1, q0, q3, q2], u = L / 0.7; B.quad(hd, P(Q[0][0], Q[0][1], t), P(Q[1][0], Q[1][1], t), P(Q[2][0], Q[2][1], t), P(Q[3][0], Q[3][1], t), [0, 0, u, 0, u, 0.13, 0, 0.13], br, br, br, br);
+      [[Q[0], Q[1]], [Q[2], Q[3]]].forEach(function (e) { B.quad(hd, P(e[0][0], e[0][1], 0), P(e[1][0], e[1][1], 0), P(e[1][0], e[1][1], t), P(e[0][0], e[0][1], t), [0, 0, u, 0, u, 0.04, 0, 0.04], fr, fr, fr, fr); });
+    }
+    for (k = -1; k <= 1; k += 2) put('timber', k * 0.3, y + h - 0.012, 0, b, 0.03, 1.02, fr, { uvs: 0.7 });
+    W.addBox({ x: x, z: z, y0: y, y1: y + h, hx: 0.55, hz: 0.55, yaw: yaw, mat: 'wood', cover: true, kind: 'crate' });
   };
-  // small stacking fruit / fish crates (no cover: too low)
+  // stacking boxes from the harbour and the lemon terraces (no cover: too low): slatted sides, the top one full of
+  // lemons (yellow) or of fish on ice (blue), empty otherwise
   K.box = function (x, z, y, yaw, hex, n) {
-    for (var i = 0; i < (n || 1); i++) B.box('wood', x + (M.hash2(x, i) - 0.5) * 0.08, y + i * 0.3, z, 0.6, 0.28, 0.42, (yaw || 0) + (M.hash2(z, i) - 0.5) * 0.3, { col: C(hex || '#b99a6e'), cls: 'detail', uvs: 0.8 });
+    n = n || 1; var lemons = hex === '#e9c93a', fish = hex === '#6f9aa8', col = C(lemons || !hex ? '#b99a6e' : hex), edge = shaded(lemons || !hex ? '#b99a6e' : hex, 0.82), mt = fish ? 'paint' : 'timber', i, j, k;
+    var ball = K.mason.ball = K.mason.ball || K.quiet(function () { return new T.SphereGeometry(1, 7, 5); });
+    for (i = 0; i < n; i++) {
+      var X = x + (M.hash2(x, i) - 0.5) * 0.08, r = (yaw || 0) + (M.hash2(z, i) - 0.5) * 0.3, put = partsAt(X, z, r), yy = y + i * 0.29, c = Math.cos(r), s = Math.sin(r);
+      put(mt, 0, yy + 0.012, 0, 0.56, 0.012, 0.38, edge, { uvs: 0.6 });
+      [-1, 1].forEach(function (q) {
+        [0.02, 0.15].forEach(function (h) { put(mt, 0, yy + h, q * 0.2, 0.6, 0.105, 0.014, col, { uvs: 0.6, bottom: true }); put(mt, q * 0.293, yy + h, 0, 0.014, 0.105, 0.386, col, { uvs: 0.6, bottom: true }); });
+        [-1, 1].forEach(function (p) { put(mt, q * 0.268, yy, p * 0.176, 0.036, 0.28, 0.034, edge, { uvs: 0.6 }); });
+      });
+      if (i < n - 1 || !(lemons || fish)) continue;
+      if (fish) put('dressed', 0, yy + 0.03, 0, 0.55, 0.17, 0.37, C('#dce7ea'), { uvs: 0.4 });
+      for (j = 0; j < (fish ? 6 : 5); j++) for (k = 0; k < (fish ? 1 : 3); k++) {
+        var h1 = M.hash2(X * 7 + j, z * 5 + k), h2 = M.hash2(z * 9 + k, X * 3 + j), lx = fish ? (j - 2.5) * 0.085 : (j - 2) * 0.105 + (h1 - 0.5) * 0.03, lz = fish ? (h1 - 0.5) * 0.08 : (k - 1) * 0.115 + (h2 - 0.5) * 0.03;
+        B.geo('paint', ball, X + lx * c + lz * s, yy + (fish ? 0.212 : 0.205 + h1 * 0.035), z - lx * s + lz * c, r + (fish ? 1.35 + h2 * 0.5 : h1 * 6), fish ? 0.135 : 0.058, fish ? 0.02 : 0.045, fish ? 0.032 : 0.046, fish ? C(j % 3 ? '#8fa3ad' : '#b0644e') : C(h2 < 0.2 ? '#c9c04a' : '#ecc62e'), { cls: 'detail', ao: 0 });
+      }
+    }
   };
+  // a mooring post of cast iron, or a low stone post that keeps cars off a square
   K.bollard = function (x, z, y, kind) {
-    y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    if (kind === 'iron') { B.geo('metal', B.geos.cyl8, x, y, z, 0, 0.36, 0.5, 0.36, C('#2b2826'), { cls: 'detail' }); B.geo('metal', B.geos.cyl8, x, y + 0.5, z, 0, 0.5, 0.14, 0.5, C('#2b2826'), { cls: 'detail' }); }
-    else { B.geo('stone', B.geos.cyl8, x, y, z, 0, 0.3, 0.8, 0.3, C('#d2c9b8'), { cls: 'detail', uvs: 1 }); B.geo('stone', B.geos.blob, x, y + 0.82, z, 0, 0.34, 0.26, 0.34, C('#d2c9b8'), { cls: 'detail' }); }
-    W.addBox({ x: x, z: z, y0: y, y1: y + (kind === 'iron' ? 0.64 : 0.9), hx: 0.18, hz: 0.18, mat: kind === 'iron' ? 'metal' : 'stone', see: true, kind: 'bollard' });
+    y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y; var iron = kind === 'iron';
+    if (iron) B.geo('paint', turned('moor', [[0.27, 0], [0.27, 0.035], [0.185, 0.055], [0.14, 0.10], [0.122, 0.26], [0.13, 0.40], [0.175, 0.465], [0.215, 0.50], [0.222, 0.54], [0.19, 0.59], [0.10, 0.625], [0, 0.635]], 14), x, y, z, 0, 1, 1, 1, C('#2c2f31'), { cls: 'detail', ao: 0.2 });
+    else B.geo('dressed', turned('post', [[0.20, 0], [0.20, 0.075], [0.165, 0.10], [0.152, 0.16], [0.130, 0.66], [0.150, 0.695], [0.155, 0.735], [0.135, 0.80], [0.075, 0.865], [0, 0.885]], 12), x, y, z, 0, 1, 1, 1, C('#e2d9c8'), { cls: 'detail', uvs: 1, ao: 0.25 });
+    W.addBox({ x: x, z: z, y0: y, y1: y + (iron ? 0.64 : 0.9), hx: 0.18, hz: 0.18, mat: iron ? 'metal' : 'stone', see: true, kind: 'bollard' });
   };
+  // a litter bin: a ribbed steel drum on a foot, open at the top
   K.bin = function (x, z, y, yaw) {
-    y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    B.geo('paint', B.geos.cyl8, x, y, z, yaw || 0, 0.5, 0.85, 0.5, C('#3f5a48'), { cls: 'detail' });
-    B.geo('metal', B.geos.cyl8, x, y + 0.85, z, 0, 0.56, 0.06, 0.56, C('#2b2a28'), { cls: 'detail' });
+    y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y; var g = C('#3c5a49'), i;
+    B.geo('paint', turned('bin', [[0.17, 0], [0.17, 0.02], [0.05, 0.045], [0.045, 0.13], [0.19, 0.14], [0.205, 0.16], [0.222, 0.80], [0.246, 0.81], [0.250, 0.845], [0.232, 0.86], [0.212, 0.845], [0.208, 0.70]], 16), x, y, z, 0, 1, 1, 1, g, { cls: 'detail', ao: 0.25 });
+    B.geo('paint', turned('bin-in', [[0.209, 0.75], [0.200, 0.52], [0, 0.52]], 12), x, y, z, 0, 1, 1, 1, C('#101312'), { cls: 'detail', ao: 0 });
+    for (i = 0; i < 12; i++) { var a = (yaw || 0) + i / 12 * 2 * Math.PI, r = 0.218; B.box('paint', x + Math.sin(a) * r, y + 0.19, z + Math.cos(a) * r, 0.032, 0.58, 0.016, a, { col: g, cls: 'detail', ao: 0 }); }
     W.addBox({ x: x, z: z, y0: y, y1: y + 0.9, hx: 0.26, hz: 0.26, mat: 'metal', cover: false, kind: 'bin', see: true });
   };
   // a park bench: three seat slats and two back slats (leaning back) on cast-iron ends with arm rests
@@ -747,224 +788,30 @@
     [[-0.27, 0.85], [0.27, 0.85], [-0.27, -0.25], [0.27, -0.25]].forEach(function (l) { q = P(l[0], l[1]); B.box('paint', q.x, y, q.z, 0.04, 0.22, 0.04, yaw, { col: fr, ao: 0.2, cls: 'detail', noTop: true }); });
   };
   // ---- parked vehicles (static cover; the ones you drive are in vehicles.js)
-  // a model made of ordinary meshes (a THREE.Group, nose toward +z) baked into the chunk's static geometry: each
-  // part keeps its own colour; glass and bright metal go to those materials, everything else is paint
-  function bake(root, x, y, z, yaw, o) {
-    o = o || {};
-    var VM = RP.Vehicles.mats();
-    root.position.set(x, y, z); root.rotation.set(0, yaw, 0); root.updateMatrixWorld(true);
-    root.traverse(function (m) {
-      if (!m.isMesh) return;
-      var g = m.geometry, mt = m.material, lamp = mt === VM.head || mt === VM.tail;
-      if (g.type === 'TorusGeometry' || (o.closed && mt === VM.seat)) return;   // trim rings, and seats nobody can see
-      if (!g.boundingSphere) g.computeBoundingSphere();
-      if (!lamp && g.boundingSphere.radius < (o.minR || 0.14)) return;          // handles, spokes, mirror arms
-      var name = mt === VM.glass ? 'glass' : mt.metalness > 0.5 ? 'metal' : 'paint';
-      B.geo(name, g, x, y, z, 0, 1, 1, 1, name === 'glass' ? C('#ffffff') : mt.color, { cls: 'detail', matrix: m.matrixWorld });
-    });
-  }
-  function part(root, geo, mat, x, y, z, rx, ry, rz) { var m = new T.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.rotation.set(rx || 0, ry || 0, rz || 0); root.add(m); return m; }
-  function flatMat(hex, metal) { return { color: C(hex), metalness: metal || 0 }; }
-  function tyre(root, R, w, x, z) {
-    part(root, new T.CylinderGeometry(R, R, w, 16), flatMat('#151515'), x, R, z, 0, 0, Math.PI / 2);
-    part(root, new T.CylinderGeometry(R * 0.6, R * 0.6, w * 1.04, 12), flatMat('#b9bdc2', 0.9), x, R, z, 0, 0, Math.PI / 2);
-    part(root, new T.CylinderGeometry(R * 0.2, R * 0.24, w * 1.12, 8), flatMat('#2a2b2e'), x, R, z, 0, 0, Math.PI / 2);
-  }
-  // an invented small three-wheel delivery van (a cab on one front wheel, an open load bed with crates of lemons)
-  // and a compact car (the Lucciola's own model), parked as cover
+  // all of them, the boats and the nets are shapes of RP.Cars (cars.js, craft.js), drawn in full only near the camera
+  var P = function () { return RP.Cars.park.apply(null, arguments); };
+  function foot(x, z, y) { return y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y; }
+  // the lemon van (kind 'van') or a compact car (the Lucciola), parked as cover
   K.car = function (x, z, yaw, hex, kind, y) {
-    y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    var c = Math.cos(yaw), s = Math.sin(yaw), PF = RP.Vehicles.prof, g = new T.Group();
-    if (kind === 'van') {
-      var body = flatMat(hex), dark = flatMat('#1b1b1d'), rub = flatMat('#232427'), trim = flatMat('#2c2d30'), wood = flatMat('#8a6a48'),
-        chrome = flatMat('#c9ccd0', 0.9), VM = RP.Vehicles.mats(), GL = VM.glass,
-        bed = { color: C(hex).clone().multiplyScalar(0.9), metalness: 0 }, rib = { color: C(hex).clone().multiplyScalar(0.78), metalness: 0 };
-      // cab: profile [z, y] extruded across its width. The extrusion's bevel grows the outline by cb all round, so
-      // the screen and windows are set on the grown surface (cb out along the face's normal), not inside the body
-      var cb = 0.05, CW = 1.36, hw = CW / 2;
-      part(g, PF([[-0.3, 0.36], [0.9, 0.36], [0.98, 0.38, 0.98, 0.6], [0.97, 0.98], [0.76, 1.56], [0.7, 1.68, 0.56, 1.68], [-0.2, 1.68], [-0.3, 1.68, -0.3, 1.58]], CW, cb), body);
-      var FA = [0.97, 0.98], fl = Math.hypot(-0.21, 0.58), fu = [-0.21 / fl, 0.58 / fl], fn = [fu[1], -fu[0]];
-      var onF = function (t, o) { return [FA[0] + fu[0] * t * fl + fn[0] * o, FA[1] + fu[1] * t * fl + fn[1] * o]; };
-      var quadF = function (t0, t1, o0, o1) { return [onF(t0, o0), onF(t0, o1), onF(t1, o1), onF(t1, o0)]; };
-      var frontZ = function (yy, o) { var t = (yy - FA[1] - fn[1] * o) / fu[1]; return FA[0] + fn[0] * o + fu[0] * t; };   // the screen's line, moved o along its normal, at height yy
-      part(g, PF(quadF(0.03, 0.97, cb - 0.01, cb + 0.008), CW - 0.1, 0.003), rub);                    // windscreen rubber
-      part(g, PF(quadF(0.06, 0.94, cb, cb + 0.014), CW - 0.16, 0.003), GL);                           // windscreen
-      // door windows, each in a rubber frame on the flat side, with the quarter-light bar; door shut lines and handle
-      part(g, PF([[-0.195, 1.035], [frontZ(1.035, -0.015), 1.035], [frontZ(1.585, -0.015), 1.585], [-0.1, 1.585], [-0.195, 1.585, -0.195, 1.49]], CW + 0.006, 0.002), rub);
-      part(g, PF([[-0.17, 1.06], [frontZ(1.06, -0.04), 1.06], [frontZ(1.56, -0.04), 1.56], [-0.1, 1.56], [-0.17, 1.56, -0.17, 1.49]], CW + 0.012, 0.002), GL);
-      part(g, new T.BoxGeometry(CW + 0.016, 0.5, 0.025), rub, 0, 1.31, 0.4);
-      part(g, new T.BoxGeometry(CW + 0.004, 1.19, 0.012), trim, 0, 1.025, -0.215);
-      part(g, new T.BoxGeometry(CW + 0.004, 0.012, 1.11), trim, 0, 0.43, 0.34);
-      part(g, new T.BoxGeometry(CW + 0.004, 0.6, 0.012), trim, 0, 0.73, 0.895);
-      part(g, new T.BoxGeometry(CW + 0.03, 0.026, 0.11), chrome, 0, 1.0, -0.1);
-      // the front: two round lamps in chrome rings, indicators, an intake with a bar, a badge, bumper and wipers
-      [-1, 1].forEach(function (sd) {
-        part(g, new T.CylinderGeometry(0.085, 0.085, 0.04, 14), chrome, sd * 0.42, 0.82, 1.024, Math.PI / 2, 0, 0);
-        part(g, new T.SphereGeometry(0.07, 10, 6).scale(1, 1, 0.45), VM.head, sd * 0.42, 0.82, 1.04);
-        part(g, new T.BoxGeometry(0.11, 0.05, 0.03), flatMat('#e3902a'), sd * 0.42, 0.69, 1.03);
-        part(g, new T.BoxGeometry(0.42, 0.014, 0.014), dark, sd * 0.22, onF(0.07, cb + 0.02)[1], onF(0.07, cb + 0.02)[0]);
-        // mirror on a short arm off the screen pillar
-        part(g, new T.BoxGeometry(0.17, 0.022, 0.022), dark, sd * (hw + 0.07), 1.08, 0.86);
-        part(g, new T.BoxGeometry(0.04, 0.15, 0.1), dark, sd * (hw + 0.16), 1.14, 0.86);
-        part(g, new T.BoxGeometry(0.02, 0.022, 0.84), trim, sd * (hw - 0.008), 1.695, 0.19);   // roof gutter
-      });
-      part(g, new T.BoxGeometry(0.52, 0.08, 0.03), dark, 0, 0.56, 1.03);
-      part(g, new T.BoxGeometry(0.54, 0.014, 0.014), chrome, 0, 0.56, 1.048);
-      part(g, new T.BoxGeometry(0.14, 0.03, 0.012), chrome, 0, 0.93, 1.03);
-      part(g, new T.BoxGeometry(1.3, 0.1, 0.12), dark, 0, 0.36, 1.02);
-      // back of the cab: a small window in its rubber
-      part(g, new T.BoxGeometry(0.98, 0.42, 0.01), rub, 0, 1.33, -0.353);
-      part(g, new T.BoxGeometry(0.92, 0.36, 0.01), GL, 0, 1.33, -0.358);
-      // frame and load bed: a wooden floor, ribbed steel drop sides on dark corner posts, lamps, plate and mud flaps
-      part(g, new T.BoxGeometry(0.9, 0.14, 2.9), dark, 0, 0.38, -0.75);
-      part(g, new T.BoxGeometry(1.3, 0.1, 0.08), dark, 0, 0.38, -2.18);
-      part(g, new T.BoxGeometry(1.42, 0.06, 1.8), wood, 0, 0.6, -1.27);
-      [-1, 1].forEach(function (sd) {
-        part(g, new T.BoxGeometry(0.035, 0.36, 1.8), bed, sd * 0.6925, 0.81, -1.27);
-        part(g, new T.BoxGeometry(0.05, 0.03, 1.82), body, sd * 0.6925, 1.0, -1.27);
-        [0.74, 0.88].forEach(function (ry) { part(g, new T.BoxGeometry(0.014, 0.03, 1.74), rib, sd * 0.716, ry, -1.27); });
-        part(g, new T.BoxGeometry(0.05, 0.42, 0.05), trim, sd * 0.7, 0.81, -2.15);
-        part(g, new T.BoxGeometry(0.05, 0.42, 0.05), trim, sd * 0.7, 0.81, -0.39);
-        part(g, new T.BoxGeometry(0.12, 0.08, 0.03), VM.tail, sd * 0.55, 0.5, -2.235);
-        part(g, new T.BoxGeometry(0.2, 0.22, 0.012), dark, sd * 0.6, 0.2, -1.83);
-      });
-      part(g, new T.BoxGeometry(1.42, 0.36, 0.035), bed, 0, 0.81, -2.1525);
-      part(g, new T.BoxGeometry(1.44, 0.03, 0.05), body, 0, 1.0, -2.1525);
-      [0.74, 0.88].forEach(function (ry) { part(g, new T.BoxGeometry(1.36, 0.03, 0.014), rib, 0, ry, -2.176); });
-      part(g, new T.BoxGeometry(1.42, 0.36, 0.035), bed, 0, 0.81, -0.3875);
-      part(g, new T.BoxGeometry(0.32, 0.11, 0.012), flatMat('#e9e6d8'), 0, 0.5, -2.23);
-      // slatted crates (dark between the slats) heaped with lemons, tomatoes and oranges; one stacked
-      var fruitG = new T.SphereGeometry(0.07, 7, 5), crateW = flatMat('#b08f64');
-      [[-0.31, -0.66, 0, '#e9c93a', 0.03], [0.31, -0.67, 0, '#c9402e', -0.04], [-0.31, -1.15, 0, '#e08a2a', 0.02], [0.31, -1.16, 0, '#e9c93a', -0.02],
-       [-0.3, -1.64, 0, '#c9402e', 0.05], [-0.3, -0.68, 1, '#e9c93a', -0.07]].forEach(function (k, ki) {
-        var cy = 0.63 + k[2] * 0.275, cr = k[4], cg = new T.Group(); cg.position.set(k[0], cy, k[1]); cg.rotation.y = cr; g.add(cg);
-        part(cg, new T.BoxGeometry(0.53, 0.25, 0.39), dark, 0, 0.13, 0);
-        [0.04, 0.135, 0.23].forEach(function (sy) { part(cg, new T.BoxGeometry(0.56, 0.07, 0.42), crateW, 0, sy, 0); });
-        for (var fi = 0; fi < 9; fi++) {
-          var fx = ((fi % 3) - 1) * 0.165 + (M.hash2(ki, fi) - 0.5) * 0.04, fz = (Math.floor(fi / 3) - 1) * 0.125 + (M.hash2(fi, ki + 7) - 0.5) * 0.03;
-          var fc = C(k[3]).clone().multiplyScalar(0.86 + M.hash2(ki + 3, fi) * 0.24);
-          part(cg, fruitG, { color: fc, metalness: 0 }, fx, 0.255 + M.hash2(fi + 5, ki) * 0.03, fz).scale.set(1, 0.85, 1);
-        }
-      });
-      tyre(g, 0.25, 0.16, 0, 0.6); tyre(g, 0.25, 0.18, 0.6, -1.5); tyre(g, 0.25, 0.18, -0.6, -1.5);
-      bake(g, x, y, z, yaw, { minR: 0.05 });
-      B.shade(x - s * 0.6, y, z - c * 0.6, 1.1, 2.0, yaw);
-      W.addBox({ x: x - s * 0.6, z: z - c * 0.6, y0: y, y1: y + 1.85, hx: 0.72, hz: 1.55, yaw: yaw, mat: 'car', cover: true, kind: 'car' });
-      return;
-    }
-    bake(RP.Vehicles.model('city', hex), x, y, z, yaw, { closed: true });
-    B.shade(x, y, z, 1.25, 2.3, yaw);
-    W.addBox({ x: x, z: z, y0: y, y1: y + 1.42, hx: 0.84, hz: 1.92, yaw: yaw, mat: 'car', cover: true, kind: 'car' });
+    y = foot(x, z, y); var c = Math.cos(yaw), s = Math.sin(yaw), van = kind === 'van', o = van ? 0.6 : 0;
+    P(van ? 'van' : 'city', hex, x, y, z, yaw); B.shade(x - s * o, y, z - c * o, van ? 1.1 : 1.25, van ? 2.0 : 2.3, yaw);
+    W.addBox({ x: x - s * o, z: z - c * o, y0: y, y1: y + (van ? 1.85 : 1.42), hx: van ? 0.72 : 0.84, hz: van ? 1.55 : 1.92, yaw: yaw, mat: 'car', cover: true, kind: 'car' });
   };
-  // an invented step-through scooter on its stand (low cover): a tail cowl with a seam and vents, a saddle with a
-  // rack behind it, a ribbed floor over a dark tunnel, a leg shield that narrows as it rises and leans back toward the
-  // bars, a headset with the lamp and mirrors, and a real arched mudguard over the front wheel
-  function arcPts(cz, cy, r0, r1, a0, a1, n) {   // a band of an arch in [z, y], from angle a0 to a1 (0 = forward, up is +)
-    var out = [], i, a;
-    for (i = 0; i <= n; i++) { a = a0 + (a1 - a0) * i / n; out.push([cz + r1 * Math.cos(a), cy + r1 * Math.sin(a)]); }
-    for (i = n; i >= 0; i--) { a = a0 + (a1 - a0) * i / n; out.push([cz + r0 * Math.cos(a), cy + r0 * Math.sin(a)]); }
-    return out;
-  }
   K.scooter = function (x, z, yaw, hex, y) {
-    y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    var PF = RP.Vehicles.prof, VM = RP.Vehicles.mats(), g = new T.Group(), body = flatMat(hex || '#c7d9d2'), dark = flatMat('#1b1b1d'),
-      seat = flatMat('#2a2420'), chrome = flatMat('#c9ccd0', 0.9), seam = { color: C(hex || '#c7d9d2').clone().multiplyScalar(0.55), metalness: 0 };
-    part(g, PF([[-0.12, 0.3], [-0.7, 0.33], [-0.86, 0.38, -0.88, 0.5], [-0.8, 0.66, -0.66, 0.7], [-0.2, 0.7], [-0.08, 0.66, -0.07, 0.5]], 0.36, 0.05), body);   // tail cowl
-    part(g, new T.BoxGeometry(0.372, 0.4, 0.01), seam, 0, 0.52, -0.45);                                                                // cowl seam
-    [0.47, 0.52, 0.57].forEach(function (vy) { part(g, new T.BoxGeometry(0.376, 0.016, 0.15), dark, 0, vy, -0.64); });                 // vents
-    part(g, PF([[-0.78, 0.74], [-0.78, 0.82, -0.68, 0.84], [-0.18, 0.84], [-0.1, 0.82, -0.12, 0.74]], 0.3, 0.035), seat);                       // saddle
-    part(g, new T.BoxGeometry(0.33, 0.012, 0.6), chrome, 0, 0.738, -0.45);                                                                // saddle trim
-    [-0.1, 0.1].forEach(function (rx) { part(g, new T.BoxGeometry(0.016, 0.016, 0.2), chrome, rx, 0.79, -0.9); });                      // rack
-    part(g, new T.BoxGeometry(0.22, 0.016, 0.016), chrome, 0, 0.79, -0.99);
-    part(g, new T.BoxGeometry(0.11, 0.05, 0.04), VM.tail, 0, 0.6, -0.935);                                                               // tail lamp
-    part(g, new T.BoxGeometry(0.17, 0.1, 0.012), flatMat('#e9e6d8'), 0, 0.43, -0.94, 0.15, 0, 0);                                       // plate
-    part(g, new T.CylinderGeometry(0.04, 0.045, 0.42, 8), dark, 0.17, 0.2, -0.72, Math.PI / 2, 0, 0);                                     // exhaust
-    part(g, new T.BoxGeometry(0.34, 0.05, 0.62), body, 0, 0.3, 0.2);                                                                     // floor
-    [-0.1, 0, 0.1].forEach(function (rx) { part(g, new T.BoxGeometry(0.014, 0.01, 0.54), dark, rx, 0.328, 0.2); });                     // its rubber strips
-    part(g, new T.BoxGeometry(0.2, 0.12, 0.6), dark, 0, 0.21, 0.2);                                                                      // tunnel under it
-    // leg shield: drawn flat in [x, y] (turned a quarter so the profile faces forward), then leaned back toward the bars
-    part(g, PF([[-0.23, 0], [0.23, 0], [0.24, 0.32], [0.2, 0.56, 0.13, 0.64], [-0.13, 0.64], [-0.2, 0.56, -0.24, 0.32]], 0.036, 0.012), body, 0, 0.29, 0.52, -0.2, Math.PI / 2, 0);
-    part(g, new T.BoxGeometry(0.05, 0.5, 0.05), dark, 0.075, 0.46, 0.66, -0.2, 0, 0);                                                  // fork link
-    part(g, PF(arcPts(0.72, 0.21, 0.235, 0.262, -0.15, 2.15, 10), 0.13, 0.01), body);                                                  // front mudguard
-    // headset: a rounded nacelle with the lamp in a chrome ring, bars, grips and two round mirrors
-    part(g, PF([[0.3, 0.96], [0.46, 0.96], [0.5, 1.0, 0.47, 1.06], [0.3, 1.08], [0.26, 1.02, 0.3, 0.96]], 0.26, 0.03), body);
-    part(g, new T.CylinderGeometry(0.068, 0.068, 0.03, 12), chrome, 0, 1.01, 0.52, Math.PI / 2, 0, 0);
-    part(g, new T.SphereGeometry(0.056, 10, 6).scale(1, 1, 0.5), VM.head, 0, 1.01, 0.535);
-    part(g, new T.CylinderGeometry(0.03, 0.03, 0.2, 6), dark, 0, 0.88, 0.4, -0.2, 0, 0);                                                 // column
-    part(g, new T.CylinderGeometry(0.016, 0.016, 0.62, 6), chrome, 0, 1.08, 0.36, 0, 0, Math.PI / 2);                                    // bars
-    [-1, 1].forEach(function (sd) {
-      part(g, new T.CylinderGeometry(0.026, 0.026, 0.12, 8), dark, sd * 0.31, 1.08, 0.36, 0, 0, Math.PI / 2);                             // grip
-      part(g, new T.CylinderGeometry(0.007, 0.007, 0.22, 5), chrome, sd * 0.24, 1.18, 0.37, 0, 0, sd * 0.25);                            // mirror stalk
-      part(g, new T.CylinderGeometry(0.05, 0.05, 0.018, 12), chrome, sd * 0.27, 1.29, 0.37, Math.PI / 2, 0, 0);                          // mirror
-    });
-    part(g, new T.BoxGeometry(0.05, 0.3, 0.05), chrome, 0.1, 0.16, -0.1, 0, 0, -0.5);                                                    // stand
-    tyre(g, 0.21, 0.1, 0, 0.72); tyre(g, 0.21, 0.1, 0, -0.6);
-    bake(g, x, y, z, yaw, { minR: 0.04 });
-    B.shade(x, y, z, 0.5, 1.15, yaw);
+    y = foot(x, z, y); P('scooter', hex || '#c7d9d2', x, y, z, yaw); B.shade(x, y, z, 0.5, 1.15, yaw);
     W.addBox({ x: x, z: z, y0: y, y1: y + 1.05, hx: 0.3, hz: 0.9, yaw: yaw, mat: 'metal', cover: true, kind: 'scooter' });
   };
-  var boatG = {};
-  function boatGeo(len) {
-    if (boatG[len]) return boatG[len];
-    var g = new T.SphereGeometry(1, 12, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
-    g.scale(1.05, 0.65, len / 2); g.translate(0, 0.6, 0);
-    var p = g.attributes.position;
-    for (var i = 0; i < p.count; i++) { var z = p.getZ(i), t = Math.abs(z) / (len / 2); p.setX(i, p.getX(i) * (1 - Math.pow(t, 3) * 0.7)); if (p.getY(i) > 0.55) p.setY(i, 0.6 + Math.pow(t, 2) * 0.35); }
-    g.computeVertexNormals();
-    return (boatG[len] = g);
-  }
-  // trim for a gozzo of length len, in the hull's own space (so a hauled-out boat's tilt carries it):
-  //   wood: the gunwale cap (outer rim to the inner hull) and two thwarts; band: the coloured strake under the rim and
-  //   the tall stem posts at bow and stern
-  var trimG = {};
-  function boatTrim(len) {
-    if (trimG[len]) return trimG[len];
-    var hl = len / 2, N = 40, wood = { p: [], n: [] }, band = { p: [], n: [] };
-    function rim(a) {   // the hull's top edge (boatGeo's equator after its pinch and sheer)
-      var t = Math.abs(Math.sin(a)), x = 1.05 * Math.cos(a) * (1 - Math.pow(t, 3) * 0.7), z = hl * Math.sin(a), y = 0.6 + t * t * 0.35;
-      var nx = x / (1.05 * 1.05), nz = z / (hl * hl), l = Math.hypot(nx, nz) || 1;
-      return { x: x, y: y, z: z, nx: nx / l, nz: nz / l };
-    }
-    function quad(o, a, b, c, d, n0, n1, out) {   // a b (top) c d (bottom), normals n0 for a/c, n1 for b/d; out: wind for an outside face
-      var vs = out ? [a, b, c, b, d, c] : [a, c, b, b, c, d], ns = out ? [n0, n1, n0, n1, n1, n0] : [n0, n0, n1, n1, n0, n1];
-      vs.forEach(function (v, i) { o.p.push(v[0], v[1], v[2]); var n = ns[i]; o.n.push(n[0], n[1], n[2]); });
-    }
-    for (var i = 0; i < N; i++) {
-      var A = rim(i / N * 6.2832), Bq = rim((i + 1) / N * 6.2832);
-      // cap: outer rim down to the inner hull (scaled 0.93, 0.92, 0.96, as K.boat draws it), facing up
-      quad(wood, [A.x, A.y + 0.01, A.z], [Bq.x, Bq.y + 0.01, Bq.z], [A.x * 0.93, A.y * 0.92, A.z * 0.96], [Bq.x * 0.93, Bq.y * 0.92, Bq.z * 0.96], [0, 1, 0], [0, 1, 0]);
-      // the coloured strake just under the rim, standing proud of the planking
-      var o = 0.018;
-      quad(band, [A.x + A.nx * o, A.y - 0.03, A.z + A.nz * o], [Bq.x + Bq.nx * o, Bq.y - 0.03, Bq.z + Bq.nz * o],
-        [A.x + A.nx * o * 0.6, A.y - 0.17, A.z + A.nz * o * 0.6], [Bq.x + Bq.nx * o * 0.6, Bq.y - 0.17, Bq.z + Bq.nz * o * 0.6], [A.nx, 0, A.nz], [Bq.nx, 0, Bq.nz], true);
-    }
-    function box(o, w, h, d, x, y, z, rx) {
-      var g = new T.BoxGeometry(w, h, d); if (rx) g.rotateX(rx); g.translate(x, y, z); g = g.toNonIndexed();
-      var P = g.attributes.position, Nn = g.attributes.normal;
-      for (var k = 0; k < P.count; k++) { o.p.push(P.getX(k), P.getY(k), P.getZ(k)); o.n.push(Nn.getX(k), Nn.getY(k), Nn.getZ(k)); }
-    }
-    [-0.12, 0.2].forEach(function (f) { var t = Math.abs(f) / 0.5, w = 2 * 1.05 * 0.9 * (1 - Math.pow(t, 3) * 0.7); box(wood, w, 0.05, 0.26, 0, 0.45, f * len); });
-    box(band, 0.07, 0.62, 0.08, 0, 1.0, hl * 0.985, -0.18);    // the bow's tall stem post, raked forward
-    box(band, 0.07, 0.42, 0.08, 0, 0.92, -hl * 0.985, 0.14);   // the stern post
-    function geo(o) { var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(o.n, 3)); return g; }
-    return (trimG[len] = { wood: geo(wood), band: geo(band) });
-  }
-  // a small wooden boat (gozzo): afloat (y = sea level) or hauled out on the sand (y given, tilt)
+  // a small wooden boat (gozzo): afloat (no y) or hauled out on the sand (y given, tilt)
+  var BOATS = {};
   K.boat = function (x, z, yaw, hex, len, y, tilt) {
-    len = len || 6; y = y == null ? -0.1 : y;
-    var band = C(M.hash2(x, z) < 0.5 ? '#2f6fa8' : M.hash2(x, z) < 0.75 ? '#3a8b6f' : '#b8433a'), O = { cls: 'detail', roll: tilt || 0 }, tr = boatTrim(len);
-    B.geo('paint', boatGeo(len), x, y, z, yaw, 1, 1, 1, C(hex || '#f2efe8'), { cls: 'shell', roll: tilt || 0 });
-    B.geo('wood', boatGeo(len), x, y, z, yaw, 0.93, 0.92, 0.96, C('#8a6a48'), { cls: 'detail', roll: tilt || 0, inside: true });   // the open hull inside
-    B.geo('wood', tr.wood, x, y, z, yaw, 1, 1, 1, C('#a88458'), O);
-    B.geo('paint', tr.band, x, y, z, yaw, 1, 1, 1, band, O);
-    if (y > 0) W.addBox({ x: x, z: z, y0: y - 0.2, y1: y + 0.95, hx: 0.95, hz: len * 0.45, yaw: yaw, mat: 'wood', cover: true, kind: 'boat' });
+    len = len || 6; var h = M.hash2(x, z), big = len > 5.4, on = y != null;
+    if (!BOATS[len]) { BOATS[len] = 1; K.skip(44); }   // (what the old hulls' shapes drew from the map's random stream, once per length)
+    P((big ? 'gozzo-' : 'row-') + (h < 0.5 ? 'blue' : h < 0.75 ? 'green' : 'red'), hex || '#f2efe8', x, on ? y : -0.2, z, yaw, { roll: tilt || 0, s: len / (big ? 6.5 : 5), bob: !on });
+    if (on) W.addBox({ x: x, z: z, y0: y - 0.2, y1: y + 0.95, hx: 0.95, hz: len * 0.45, yaw: yaw, mat: 'wood', cover: true, kind: 'boat' });
+    else W.addBox({ x: x, z: z, y0: -0.7, y1: 0.6, hx: 0.9 * len / (big ? 6.5 : 5), hz: len * 0.45, yaw: yaw, mat: 'wood', kind: 'moored' });
   };
   // a heap of fishing nets with floats
-  K.nets = function (x, z, y, hex) {
-    y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    B.geo('fabric', B.geos.blob, x, y + 0.12, z, M.hash2(x, z) * 3, 1.5, 0.5, 1.1, C(hex || '#4f7d6a'), { cls: 'detail' });
-    for (var i = 0; i < 4; i++) B.geo('paint', B.geos.blob, x + (M.hash2(x, i) - 0.5) * 1.1, y + 0.3, z + (M.hash2(z, i) - 0.5) * 0.8, 0, 0.22, 0.22, 0.22, C(i % 2 ? '#e8743a' : '#f2efe6'), { cls: 'detail' });
-  };
+  K.nets = function (x, z, y, hex) { P('nets', hex || '#4f7d6a', x, foot(x, z, y), z, M.hash2(x, z) * 6, { s: 0.92 + M.hash2(z, x) * 0.3 }); };
   // boulders: a few lumps of rock (sea stacks at the foot of cliffs, rockfall by the road)
   K.rocks = function (x, z, y, r, n, opts) {
     opts = opts || {};

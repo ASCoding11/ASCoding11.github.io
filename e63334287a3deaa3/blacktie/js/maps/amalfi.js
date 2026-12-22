@@ -425,11 +425,12 @@
     B.geo('paint', B.geos.cone, -6, 9.24, 112, 0, 1.6, 0.7, 1.6, C('#c43b31'), { cls: 'shell' });
     B.box('lamp', -6, 8.5, 112, 0.5, 0.5, 0.5, 0, { cls: 'flat' });
     W.addBox({ x: -6, z: 112, y0: 0, y1: 8, hx: 1, hz: 1, mat: 'plaster' });
-    // boats moored inside the harbour, bows to the quay; a few pulled up on the beach
-    var bc = ['#f2efe8', '#e9e2d0', '#2f6fa8', '#f2efe8', '#c9473b', '#f2efe8'];
-    for (i = 0; i < 9; i++) K.boat(10 + i * 2.6, 39 + (i % 2) * 0.6, 0.05 * (i % 3), bc[i % bc.length], 5 + (i % 3));
-    for (i = 0; i < 5; i++) K.boat(14 + i * 3.1, 70 + (i % 2) * 6, 1.6 + 0.1 * i, bc[(i + 2) % bc.length], 7);
-    [[-25, 31.5, 1.3, '#2f6fa8', 5], [-21, 32, 1.45, '#f2efe8', 4.5], [-41.5, 30, 1.9, '#e9e2d0', 5], [5.5, 30, 1.2, '#c9473b', 4.5]].forEach(function (q) { K.boat(q[0], q[1], q[2], q[3], q[4], W.terrainH(q[0], q[1]) + 0.05, 0.22); });
+    // small boats hauled up on the shingle, bigger ones moored off it (clear of the launch at the mole)
+    var bc = ['#f2efe8', '#e9e2d0', '#2f6fa8', '#f2efe8', '#c9473b', '#f2efe8'], up = function (x, z, yaw, hex, len, list) { K.boat(x, z, yaw, hex, len, W.terrainH(x, z) + 0.05, list); };
+    for (i = 0; i < 5; i++) up(11.2 + i * 3.4, 37.9 + (i % 2) * 0.5, [0.1, -0.07, 0.04, -0.12, 0.08][i], bc[i % bc.length], [5, 4.5, 5, 4.5, 5][i], [0.12, -0.1, 0.11, 0.13, -0.12][i]);
+    for (i = 0; i < 4; i++) K.boat(1.5 + i * 4.2, 48.5 + (i % 2) * 1.6, 0.3 + 0.12 * (i % 3), bc[(i + 1) % bc.length], [6, 7, 5, 6][i]);
+    for (i = 0; i < 5; i++) K.boat(9 + i * 3.2, 70 + (i % 2) * 7.4, 1.6 + 0.1 * i, bc[(i + 2) % bc.length], 7);
+    [[-25, 31.5, 1.3, '#2f6fa8', 5], [-21, 32, 1.45, '#f2efe8', 4.5], [-41.5, 30, 1.9, '#e9e2d0', 5], [3.2, 33.5, 0.5, '#c9473b', 4.5]].forEach(function (q) { up(q[0], q[1], q[2], q[3], q[4], 0.14); });
     K.nets(-23, 29.4, null, '#4f7d6a'); K.nets(3.6, 28.2, null, '#a8683a');
     // bollards, crates, fish boxes on the quay (cover)
     for (i = 0; i < 6; i++) K.bollard(12 + i * 5.5, 33.3, 1.6, 'iron');
@@ -793,20 +794,14 @@
     K.parapet(999.68, 50.0, 37.25, 1002.6, 57.0, ly, { deep: 4.5 }); K.parapet(1022.9, 54.5, 38.5, 1021.2, 57.0, ly, { deep: 4.5 });
     K.parapet(1002.6, 57.0, ly, 1001.33, 63.7, ly, { deep: 4 }); K.parapet(1021.2, 57.0, ly, 1022.67, 63.7, ly, { deep: 4 });
     for (i = 0; i < 9; i++) { var c0 = Math.PI * (0.05 + 0.9 * i / 9), c1 = Math.PI * (0.05 + 0.9 * (i + 1) / 9); K.parapet(lx + Math.cos(c0) * 10.8, lz + Math.sin(c0) * 10.8, ly, lx + Math.cos(c1) * 10.8, lz + Math.sin(c1) * 10.8, ly, { deep: 3 }); }
-    // the coach: long box body, band of glass, wheels
-    var cy = ly + 0.02, cyaw = Math.PI / 2 + 0.06, cc = Math.cos(cyaw), cs = Math.sin(cyaw);
-    B.box('paint', lx, cy + 0.45, lz + 4.5, 2.5, 2.75, 10.5, cyaw, { col: C('#2f5f8f'), cls: 'shell', ao: 0.15 });
-    B.box('paint', lx, cy + 0.45, lz + 4.5, 2.54, 0.9, 10.54, cyaw, { col: C('#e9e4d6'), cls: 'detail', ao: 0, noTop: true });
-    B.box('glass', lx, cy + 1.75, lz + 4.5, 2.56, 0.95, 10.0, cyaw, { cls: 'detail', noTop: true });
-    [-3.6, 3.4].forEach(function (o) { [-1.1, 1.1].forEach(function (sd) { B.geo('dark', B.geos.cyl8, lx + sd * cc + o * cs, cy + 0.5, lz + 4.5 - sd * cs + o * cc, cyaw, 1.0, 0.3, 1.0, C('#ffffff'), { roll: Math.PI / 2, cls: 'detail' }); }); });
+    // the coach
+    var cyaw = Math.PI / 2 + 0.06; RP.Cars.park('coach', '#2f5f8f', lx, ly + 0.01, lz + 4.5, cyaw); B.shade(lx, ly, lz + 4.5, 1.7, 5.9, cyaw);
     W.addBox({ x: lx, z: lz + 4.5, y0: ly, y1: ly + 3.2, hx: 1.27, hz: 5.3, yaw: cyaw, mat: 'car', cover: true, kind: 'bus' });
     // the shelter
-    B.box('metal', lx - 5.5, ly + 2.3, lz - 2.2, 3.6, 0.08, 1.5, 0.15, { col: C('#3a4a55'), cls: 'shell', ao: 0, bottom: true });
-    B.box('glass', lx - 5.5 - Math.sin(0.15) * 0.7, ly + 0.2, lz - 2.2 - Math.cos(0.15) * 0.7, 3.5, 2.0, 0.04, 0.15, { cls: 'detail' });
-    [-1.7, 1.7].forEach(function (o) { B.box('metal', lx - 5.5 + o * Math.cos(0.15), ly, lz - 2.2 - o * Math.sin(0.15), 0.07, 2.3, 0.07, 0.15, { col: C('#3a4a55'), cls: 'detail', ao: 0 }); });
+    RP.Cars.park('shelter', '#d9d2bf', lx - 5.5, ly, lz - 2.2, 0.15);
     K.bench(lx - 5.5, lz - 2.3, ly, 0.15); K.bin(lx - 3, lz - 2.6, ly);
     W.addBox({ x: lx - 5.5 - Math.sin(0.15) * 0.7, z: lz - 2.2 - Math.cos(0.15) * 0.7, y0: ly, y1: ly + 2.3, hx: 1.75, hz: 0.06, yaw: 0.15, mat: 'glass', see: true, kind: 'shelter' });
-    K.lamp(lx + 6, lz - 3, ly); K.tree('pine', lx - 8.4, lz + 1.4); K.kerb(lx - 8.4, lz + 1.4, ly, 1.05); K.scooter(lx + 7.5, lz + 1, 0.4, '#b8433a', ly);
+    K.lamp(lx + 9.3, lz - 1.5, ly); K.tree('pine', lx - 8.4, lz + 1.4); K.kerb(lx - 8.4, lz + 1.4, ly, 1.05); K.scooter(lx + 7.5, lz + 1, 0.4, '#b8433a', ly);
     // rock fall and sea stacks at the foot of the cliffs
     [[250, 52, 2.2], [300, 78, 3.2], [345, 96, 4], [410, 60, 2.4], [520, 62, 2.6], [600, 66, 2.2], [760, 60, 2.8], [945, 62, 3], [1040, 104, 4.2], [1168, 86, 3.6], [1230, 44, 2.4], [1300, 30, 2.2], [1560, 46, 3], [1640, 98, 4.5], [-232, 70, 3], [-120, 86, 3.4], [96, 70, 2.6]].forEach(function (q) {
       K.rocks(q[0], q[1], Math.max(W.terrainH(q[0], q[1]), -1.2), q[2], 4, { tall: 1.5 + M.hash2(q[0], q[1]) });
@@ -859,7 +854,7 @@
     // a boat shed with an open arch, nets, fish boxes, a hauled-out row of boats, a bench, a lamp
     B.box('rubble', 867.6, y, -58, 4, 3.4, 6, 0, { col: C('#c9bfad'), uvs: 2.4, cls: 'shell', collide: 'stone', kind: 'house', topMat: 'paving' });
     var bf = K.faceFrame(867.6, -58, 1, 0, 2, 0, 1, 0); bf.fyaw = Math.PI / 2; RP.Open.add(bf, 0, y, 2.9, 2.8, 'open', { rise: 1.35, edge: 3, deep: 3, wall: C('#8a7f6c') });
-    [[874, -40.5, 0.1, '#f2efe8', 5], [878, -40, -0.05, '#2f6fa8', 4.5], [882, -40.4, 0.08, '#e9e2d0', 5], [886, -40, 0.0, '#c9473b', 4.5]].forEach(function (q) { K.boat(q[0], q[1], q[2], q[3], q[4], W.terrainH(q[0], q[1]) + 0.1, 0.2); });
+    [[874.6, -36.6, 0.1, '#f2efe8', 5], [877.7, -35.4, -0.05, '#2f6fa8', 4.5], [880.9, -36.8, 0.08, '#e9e2d0', 5], [883.6, -34.6, -0.06, '#c9473b', 4.5]].forEach(function (q) { K.boat(q[0], q[1], q[2], q[3], q[4], W.terrainH(q[0], q[1]) + 0.05, 0.12); });
     K.boat(879, -22, 0.2, '#f2efe8', 5); K.boat(883, -12, -0.3, '#2f6fa8', 4.5);
     K.nets(876, -46, y, '#4f7d6a'); K.nets(884.5, -45.5, y, '#a8683a'); K.box(888, -47, y, 0.3, '#6f9aa8', 3); K.box(888.8, -47.4, y, 0.8, '#6f9aa8', 2);
     K.crate(870.5, -47, 0.3, 1, null, y); K.crate(891, -59, 0.1, 0.9, '#7d8a8c', y);
@@ -919,8 +914,8 @@
       K.umbrella(x, z, ty, lido, { r: 2.5 });
       K.lounger(x + 1, z + 0.5, W.terrainH(x + 1, z + 0.5), 0.05, lido ? '#9fb7c9' : '#f1c9a8'); K.lounger(x - 0.9, z + 0.5, W.terrainH(x - 0.9, z + 0.5), -0.05, lido ? '#9fb7c9' : '#f1c9a8');
     }
-    [[1414, 9, 0.1, '#f2efe8', 5], [1418, 9.6, -0.1, '#2f6fa8', 5], [1422, 9.2, 0.05, '#c9473b', 4.5], [1426, 9.8, 0.0, '#e9e2d0', 5], [1416, 14, 0.15, '#3a8b6f', 4.5], [1424, 14.4, -0.05, '#f2efe8', 5]].forEach(function (q) { K.boat(q[0], q[1], q[2], q[3], q[4], W.terrainH(q[0], q[1]) + 0.1, 0.2); });
-    K.nets(1420, 6.6, null, '#4f7d6a'); K.nets(1411.5, 12, null, '#a8683a');
+    [[1413.6, 13.4, 0.1, '#f2efe8', 5], [1417, 14, -0.1, '#2f6fa8', 5], [1422.6, 13.6, 0.05, '#c9473b', 4.5], [1426.2, 14.2, 0.0, '#e9e2d0', 5], [1415.4, 20.4, 0.15, '#3a8b6f', 4.5], [1424.6, 21, -0.05, '#f2efe8', 5]].forEach(function (q, i) { K.boat(q[0], q[1], q[2], q[3], q[4], W.terrainH(q[0], q[1]) + 0.05, i % 2 ? 0.13 : -0.12); });
+    K.nets(1412, 10.4, null, '#4f7d6a'); K.nets(1428.4, 11.4, null, '#a8683a');
     B.box('wood', 1436, W.terrainH(1436, 15), 15, 1.2, 2.2, 1.2, 0, { col: C('#f2efe8'), cls: 'detail' }); B.box('paint', 1436, W.terrainH(1436, 15) + 2.2, 15, 1.5, 0.08, 1.5, 0, { col: C('#c9402e'), cls: 'detail', ao: 0 });
     // the ferry pier on the west side, boats moored off it
     var py0 = 6, py1 = 56;
@@ -1085,7 +1080,7 @@
         { x: 1060, z: coast0(1060) - OFF }, { x: 1206, z: coast0(1206) - OFF }, { x: 880, z: -56 }, { x: 1300, z: -40 }, { x: 1420, z: -152 }, { x: 1540, z: -96 }, { x: 1458, z: -56 }, { x: 1400, z: -104 }, { x: 1390, z: -28 }, { x: 1470, z: -2 }];
       S.ledger = RP.map.spots.ledger || S.ledger;
       // cars and launches to take (RP.Vehicles, main.js): [type, x, z, yaw]
-      RP.map.vehicles = [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, Math.PI / 2], ['boat', 30, 52, Math.PI / 2], ['boat', -178, 91, Math.PI / 2],
+      RP.map.vehicles = [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, Math.PI / 2], ['boat', 30.2, 52, 0], ['boat', -178, 91, Math.PI / 2],
         ['city', 470, 33.6, Math.PI / 2 + 0.1], ['boat', 880, -2, 0], ['city', 1019, 58.6, Math.PI / 2], ['spider', 1393, -149.6, 1.72], ['city', 1457, -61.6, 1.4], ['boat', 1361.9, 40, 0]];   // (the chase's launch lies alongside the pier, at the gangway)
       RP.map.minimap = K.minimap(LAND, { squares: [[-19, -38, 12, -2], [1376, -44, 1432, -16]] });
       RP.map.onRoad = LAND.onRoad;

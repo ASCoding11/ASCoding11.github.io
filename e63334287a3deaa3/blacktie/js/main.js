@@ -345,7 +345,7 @@
     }
     if (!G.running || G.paused) RP.In.clearEdges();
     RP.windU.value += dt;
-    RP.Sea.update(G.time + (G.running ? 0 : performance.now() / 1000), R.camera);
+    var clock = G.time + (G.running ? 0 : performance.now() / 1000); RP.Sea.update(clock, R.camera); RP.Cars.stream(R.camera.position, clock);
     if (!RP._noDraw) R.draw(dt);
     perf(dt);
   }
@@ -427,6 +427,7 @@
       var t0 = performance.now();
       var map = RP.maps.list.amalfi.build();
       RP.Sea.build(map.hf, map.reef);
+      RP.Cars.finish();
       RP.FX.init();
       RP.buildMs = performance.now() - t0;
       menuScene();

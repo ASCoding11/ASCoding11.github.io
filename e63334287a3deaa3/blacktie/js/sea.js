@@ -29,6 +29,12 @@
     }
     return y;
   };
+  // a hull lying at (x, z), hl half its length and hw half its width: how high the swell lifts it and how it tilts it
+  S.t = 0;
+  S.ride = function (x, z, yaw, hl, hw, out) {
+    var s = Math.sin(yaw), c = Math.cos(yaw), t = S.t, bow = S.height(x + s * hl, z + c * hl, t), aft = S.height(x - s * hl, z - c * hl, t), l = S.height(x + c * hw, z - s * hw, t), r = S.height(x - c * hw, z + s * hw, t);
+    out.y = (bow + aft + l + r) / 4; out.pitch = Math.atan2(aft - bow, 2 * hl); out.roll = Math.atan2(l - r, 2 * hw); return out;
+  };
 
   // the tiling picture of wind waves: sixty waves that all fit the tile a whole number of times, most of them running
   // with the wind, longer ones higher. red, green: slope along x and z; blue: slope squared; alpha: height (0..1)
@@ -208,7 +214,7 @@
     if (RP.B && RP.B.stream) RP.B.stream(cam);   // the map's chunks follow the camera too (see build.js)
     RP.Flora.stream(cam);                        // and so do the plants (flora.js)
     if (!S.mesh) return;
-    S.mat.uniforms.uTime.value = t;
+    S.mat.uniforms.uTime.value = S.t = t;
     var st = S.step;
     S.mesh.position.set(Math.round(cam.position.x / st) * st, 0, Math.round(cam.position.z / st) * st);
   };

@@ -5,7 +5,8 @@
  *   RP.Cars.model(type, hex)   one to drive: a THREE.Group, nose toward +z, standing on y = 0, driver on the +x side. One
  *                              child per kind of surface (paint, glass, seat, trim: everything else, coloured by corner;
  *                              tail: the brake lamps), then the steering wheel (userData.wheel) and the wheels (.wheels)
- *   RP.Cars.park(type, hex, x, y, z, yaw, pitch, roll)   one that stands there: in full near the camera, one light shape far off
+ *   RP.Cars.park(type, hex, x, y, z, yaw, {roll, s (scale), bob (afloat)})   one that stands there: in full near the camera,
+ *                              one light shape far off (stream moves them between the two, finish builds them after the map)
  *   RP.Cars.Bag                a heap of triangles that ends up as smooth shapes, for anything else worth making
  *
  * How a body is made. Its outline seen from above is a smooth line round the car from the middle of the tail to the middle
@@ -215,7 +216,7 @@
   function Shape(sp) {
     var S = this, n = sp.out.length - 1, raw = spline(sp.out, [0, 3, 7]), mx = 0, z0 = 0, z1 = 0, u, q;
     for (u = 0; u <= n; u += 0.02) { q = raw(u); mx = Math.max(mx, q[0]); z0 = Math.min(z0, q[1]); z1 = Math.max(z1, q[1]); }
-    var kx = sp.W / 2 / mx, kz = sp.L / (z1 - z0), oz = -(z0 + z1) / 2; S.n = n; S.sp = sp; S.wz = [sp.wb / 2, -sp.wb / 2];
+    var kx = sp.W / 2 / mx, kz = sp.L / (z1 - z0), oz = -(z0 + z1) / 2; S.n = n; S.sp = sp; S.wz = sp.wb ? [sp.wb / 2, -sp.wb / 2] : [];
     function col(t) { var c = raw(t); c[0] *= kx; c[1] = (c[1] + oz) * kz; c[3] *= kx; c[7] *= kx; return c; }
     var N8 = 64, tab = []; for (var i = 0; i <= n * N8; i++) tab.push(col(i / N8)[1]);
     S.tz = function (z) { var a = 0, b = n * N8; while (b - a > 1) { var m = (a + b) >> 1; if (tab[m] < z) a = m; else b = m; } return (a + clamp((z - tab[a]) / (tab[b] - tab[a] || 1), 0, 1)) / N8; };   // where along the outline it is this far forward
@@ -223,7 +224,7 @@
     S.wall = function (t, v) {
       var c = col(t), up = v >= 0.5, f = Math.abs(v * 2 - 1) * PI / 2, e = up ? c[6] : c[10], cs = Math.cos(f), sn = Math.sin(f), r = Math.pow(Math.pow(cs, e) + Math.pow(sn, e), -1 / e), X = r * cs, Y = r * sn;
       var ix = up ? c[3] : c[7], iz = up ? c[4] : c[8], sh = up ? S.tip(iz) : 0, y = c[2] + sh + ((up ? c[5] : c[9]) - c[2] - sh) * Y - sh * X, x = c[0] - ix * (1 - X), z = c[1] - iz * (1 - X);
-      if (sp.flare) for (var w = 0; w < 2; w++) { var d = Math.hypot(z - S.wz[w], y - sp.R) - sp.arch; x += sp.flare * Math.exp(-Math.pow(Math.max(0, d) / 0.055, 2)) * clamp(c[0] / 0.6, 0, 1); }   // the lip round each arch stands out a little
+      if (sp.flare) for (var w = 0; w < S.wz.length; w++) { var d = Math.hypot(z - S.wz[w], y - sp.R) - sp.arch; x += sp.flare * Math.exp(-Math.pow(Math.max(0, d) / 0.055, 2)) * clamp(c[0] / 0.6, 0, 1); }   // the lip round each arch stands out a little
       return [x, y, z];
     };
     var slope = [0, 0]; S.tip = function (iz) { return iz > 0 ? slope[1] * iz : -slope[0] * iz; };   // (the lid goes down toward the nose and the tail: the curve over the edge starts off just as steep)
@@ -234,7 +235,7 @@
     };
     S.normal = function (t, v) { var e = 0.004, a = S.wall(Math.max(0, t - e * 6), v), b = S.wall(Math.min(n, t + e * 6), v), c = S.wall(t, Math.max(0, v - e)), d = S.wall(t, Math.min(1, v + e)); return unit(cross(sub(d, c), sub(b, a))); };
     // the height of the cut-out over a wheel at z (0: none there)
-    S.archY = function (z) { for (var w = 0; w < 2; w++) { var d = Math.abs(z - S.wz[w]); if (d < sp.arch) return sp.R + Math.sqrt(sp.arch * sp.arch - d * d); } return 0; };
+    S.archY = function (z) { for (var w = 0; w < S.wz.length; w++) { var d = Math.abs(z - S.wz[w]); if (d < sp.arch) return sp.R + Math.sqrt(sp.arch * sp.arch - d * d); } return 0; };
     // on the nose or the tail, at x and height y: { p, n, t, v }
     var tn = S.tz(sp.L / 2 - 0.34), tt = S.tz(-sp.L / 2 + 0.34);
     S.end = function (x, y, back) {
@@ -365,12 +366,18 @@
       if (C2.closed) { along(w.a2, w.b2, v0); go(w.b1, v0 + dv * 0.32); go(w.b, v0 + dv); up(w.b, v0 + dv, v1 - dv); go(w.b, v1 - dv); go(w.b1, v1 - dv * 0.32); along(w.b2, w.a2, v1); go(w.a1, v1 - dv * 0.32); go(w.a, v1 - dv); up(w.a, v1 - dv, v0 + dv); go(w.a, v0 + dv); go(w.a1, v0 + dv * 0.32); }
       else if (w.ca) { along(n, w.a2, v1); go(w.a1, v1 - dv * 0.32); go(w.a, v1 - dv); up(w.a, v1 - dv, v0 + dv); go(w.a, v0 + dv); go(w.a1, v0 + dv * 0.32); along(w.a2, n, v0); }
       else { along(0, w.b2, v0); go(w.b1, v0 + dv * 0.32); go(w.b, v0 + dv); up(w.b, v0 + dv, v1 - dv); go(w.b, v1 - dv); go(w.b1, v1 - dv * 0.32); along(w.b2, 0, v1); }
-      if (D > 1) B.sweep(P, N, [[-0.016, -0.006], [-0.015, 0.005], [0.013, 0.005], [0.014, -0.006]], 'trim', 'rubber', C2);
+      if (D > 1) B.sweep(P, N, [[-0.016, -0.032], [-0.015, 0.005], [0.013, 0.005], [0.014, -0.032]], 'trim', 'rubber', C2);
       B.sweep(P, N, [[-0.007, 0.002], [-0.004, 0.0095], [0.006, 0.0095], [0.009, 0.002]], 'trim', 'chrome', C2);
     });
     // the gutter over the doors
     if (D) { var P2 = [], N2 = []; for (i = 0; i <= 26; i++) { var tt = lerp(G.tz(G.z0 + 0.34), G.tz(G.z1 - 0.30), i / 26); P2.push(G.at(tt, 0.835)); N2.push(G.normal(tt, 0.835)); } B.sweep(P2, N2, [[-0.006, -0.004], [-0.007, 0.014], [0.004, 0.014], [0.006, -0.004]], 'trim', 'chrome'); }
     return W;
+  }
+
+  // what the cabin looks like from inside: the same skin, coarser, turned round and a little smaller
+  function lining(H, S) {
+    var L = new Bag(), g = H.group().g, f = function (p) { return [p[0] - 0.022 * clamp(p[0] / 0.3, -1, 1), p[1] - 0.014, p[2] - 0.022 * clamp(p[2] / 0.8, -1, 1)]; }; cabin(L, S, 0, []);
+    L.t.forEach(function (q) { if (q.k !== 'glass') H.t.push({ p: [f(q.p[0]), f(q.p[2]), f(q.p[1])], k: 'trim', s: 'roofing', g: g }); });
   }
 
   // a rounded panel laid on the nose or tail: x0..x1, y0..y1, corners of radius r, standing off by `off`
@@ -419,7 +426,7 @@
     3: [[[0.05, 0.88], [0.35, 1], [0.75, 0.96], [0.9, 0.76], [0.75, 0.57], [0.4, 0.53], [0.8, 0.47], [0.97, 0.26], [0.8, 0.05], [0.4, 0], [0.02, 0.12]]], 4: [[[0.74, 0], [0.74, 1], [0, 0.28], [1, 0.28]]],
     5: [[[0.9, 1], [0.18, 1], [0.1, 0.55], [0.5, 0.64], [0.86, 0.54], [0.97, 0.3], [0.82, 0.06], [0.45, 0], [0.03, 0.1]]], 6: [S6], 7: [[[0, 1], [1, 1], [0.36, 0]]],
     8: [[[0.5, 1], [0.17, 0.92], [0.1, 0.75], [0.24, 0.58], [0.5, 0.53], [0.76, 0.58], [0.9, 0.75], [0.83, 0.92], [0.5, 1]], [[0.5, 0.53], [0.12, 0.44], [0, 0.25], [0.14, 0.05], [0.5, 0], [0.86, 0.05], [1, 0.25], [0.88, 0.44], [0.5, 0.53]]], 9: [S6.map(function (p) { return [1 - p[0], 1 - p[1]]; })],
-    A: [[[0, 0], [0.5, 1], [1, 0]], [[0.17, 0.32], [0.83, 0.32]]], C: [C0], D: [[[0, 0], [0, 1], [0.55, 1], [0.88, 0.86], [1, 0.6], [1, 0.4], [0.88, 0.14], [0.55, 0], [0, 0]]], E: [[[1, 1], [0, 1], [0, 0], [1, 0]], [[0, 0.52], [0.8, 0.52]]], F: [[[1, 1], [0, 1], [0, 0]], [[0, 0.52], [0.8, 0.52]]],
+    A: [[[0, 0], [0.5, 1], [1, 0]], [[0.17, 0.32], [0.83, 0.32]]], B: [[[0, 0], [0, 1], [0.55, 1], [0.86, 0.92], [0.92, 0.76], [0.82, 0.59], [0.5, 0.53], [0, 0.53]], [[0.5, 0.53], [0.88, 0.46], [1, 0.26], [0.9, 0.07], [0.55, 0], [0, 0]]], C: [C0], D: [[[0, 0], [0, 1], [0.55, 1], [0.88, 0.86], [1, 0.6], [1, 0.4], [0.88, 0.14], [0.55, 0], [0, 0]]], E: [[[1, 1], [0, 1], [0, 0], [1, 0]], [[0, 0.52], [0.8, 0.52]]], F: [[[1, 1], [0, 1], [0, 0]], [[0, 0.52], [0.8, 0.52]]],
     G: [C0.concat([[0.96, 0.46], [0.58, 0.46]])], I: [[[0.5, 1], [0.5, 0]]], L: [[[0, 1], [0, 0], [1, 0]]], M: [[[0, 0], [0, 1], [0.5, 0.3], [1, 1], [1, 0]]], N: [[[0, 0], [0, 1], [1, 0], [1, 1]]], O: [O0], P: [P0], R: [P0, [[0.52, 0.48], [1, 0]]],
     S: [[[0.94, 0.84], [0.72, 0.98], [0.4, 1], [0.12, 0.9], [0.06, 0.72], [0.2, 0.57], [0.8, 0.43], [0.95, 0.26], [0.86, 0.08], [0.55, 0], [0.22, 0.03], [0.03, 0.17]]], T: [[[0, 1], [1, 1]], [[0.5, 1], [0.5, 0]]], U: [[[0, 1], [0, 0.32], [0.14, 0.08], [0.5, 0], [0.86, 0.08], [1, 0.32], [1, 1]]], V: [[[0, 1], [0.5, 0], [1, 1]]], ' ': []
   };
@@ -555,9 +562,7 @@
     B.rbox(w * 1.72, 0.14, 0.48, 0.05, 'seat', null, place(0, 0.45, o.bench + 0.18, 0, -0.08, 0)); B.rbox(w * 1.72, 0.42, 0.13, 0.05, 'seat', null, place(0, 0.70, o.bench - 0.12, 0, -0.22, 0));
     B.group(); var zs = Math.min(o.bench - 0.22, -0.9); B.quad([-w, yb - 0.02, z0], [-w, yb - 0.02, zs], [w, yb - 0.02, zs], [w, yb - 0.02, z0], 'trim', 'plastic');
     B.rbox(w * 1.98, 0.17, 0.36, 0.05, 'trim', 'plastic', place(0, yb - 0.075, o.dash, 0, 0.05, 0));
-    if (D) { B.rbox(0.36, 0.10, 0.16, 0.035, 'trim', 'plastic', place(o.seat[0], yb + 0.01, o.dash - 0.12, 0, 0, 0)); [0.075, -0.075].forEach(function (x) { B.turn([[0, 0.002], [0.045, 0.004], [0.050, 0.008], [0.054, 0]], 14, 'trim', ['dial', 'chrome', 'chrome'], place(o.seat[0] + x, yb + 0.012, o.dash - 0.205, PI / 2, 0, 0)); }); B.rbox(0.20, 0.055, 0.02, 0.008, 'trim', 'plastic', place(0, S.cab.at(S.cab.n, 0.86)[1] - 0.05, S.cab.at(S.cab.n, 0.84)[2] - 0.06, 0, 0.2, 0));
-      // the roof's lining, seen through the windows
-      var G = S.cab, R = []; for (var i = 0; i <= 14; i++) { var e = G.at(i / 14 * G.n, 0.90), row = []; for (var k = 0; k <= 3; k++) row.push([e[0] * 0.97 * (1 - k / 3), e[1] - 0.016 + sp.crown * 0.5 * (k / 3), e[2] * 0.985]); R.push(row); } H.group(); H.sheet(R, ['trim', 'roofing'], true); }
+    if (D) { B.rbox(0.36, 0.10, 0.16, 0.035, 'trim', 'plastic', place(o.seat[0], yb + 0.01, o.dash - 0.12, 0, 0, 0)); [0.075, -0.075].forEach(function (x) { B.turn([[0, 0.002], [0.045, 0.004], [0.050, 0.008], [0.054, 0]], 14, 'trim', ['dial', 'chrome', 'chrome'], place(o.seat[0] + x, yb + 0.012, o.dash - 0.205, PI / 2, 0, 0)); }); B.rbox(0.20, 0.055, 0.02, 0.008, 'trim', 'plastic', place(0, S.cab.at(S.cab.n, 0.86)[1] - 0.05, S.cab.at(S.cab.n, 0.84)[2] - 0.06, 0, 0.2, 0)); }
   }
   // two bumpers, each a bright blade with a rubber strip
   function bumpers(S, H, B, D, yf, yr, zf, zr, off) {
@@ -613,7 +618,15 @@
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n { float up = inverseTransformDirection(reflect(-normalize(vViewPosition), normal), viewMatrix).y; clearcoatRadiance *= 0.25 + 0.75 * smoothstep(0.0, 0.30, up); }');
     };
     wood.customProgramCacheKey = function () { return 'varnish1'; };
-    return (MAT = { varnish: wood, trim: trim, trimOn: trimOn, tail: tail, tailOn: tailOn, lit: lit, glass: glass, seat: new T.MeshStandardMaterial({ color: RP.col('#6b3a20'), roughness: 0.5 }) });
+    // netting in a heap: strands of two layers over the dark between them. uv in metres along the net
+    var net = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 }); net.name = 'net';
+    net.onBeforeCompile = function (sh) {
+      sh.vertexShader = 'varying vec2 vNt;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vNt = uv;');
+      sh.fragmentShader = 'varying vec2 vNt;\nfloat mesh_(vec2 p, float s, float r) { vec2 q = vec2(p.x + p.y, p.x - p.y) / s, w = max(fwidth(q), vec2(1e-4)), d = abs(fract(q) - 0.5), l = clamp((r - d) / w + 0.5, 0.0, 1.0) * min(vec2(1.0), 2.0 * r / w); return max(l.x, l.y); }\n' + sh.fragmentShader
+        .replace('#include <color_fragment>', '#include <color_fragment>\n { float a = mesh_(vNt + 0.006 * sin(vNt.yx * 60.0), 0.034, 0.10), b = mesh_(vNt * mat2(0.82, 0.57, -0.57, 0.82) + 0.01 * sin(vNt.yx * 23.0), 0.041, 0.10); diffuseColor.rgb *= 0.26 + 1.3 * a + 0.65 * b * (1.0 - a); }');
+    };
+    net.customProgramCacheKey = function () { return 'net1'; };
+    return (MAT = { varnish: wood, net: net, trim: trim, trimOn: trimOn, tail: tail, tailOn: tailOn, lit: lit, glass: glass, seat: new T.MeshStandardMaterial({ color: RP.col('#6b3a20'), roughness: 0.5 }) });
   };
   var PAINT = {};
   C.paint = function (hex) {
@@ -636,7 +649,7 @@
   }
   function shapes(type, D) {
     var k = type + D; if (GEO[k]) return GEO[k]; var sp = SPEC[type], S = new Shape(sp), H = new Bag(), B = new Bag(), seams = [];
-    var sk = skin(H, S, D, seams); if (sp.cab) cabin(H, S, D, seams); CAR[type](S, H, B, D, sk); H.mirror(); B.t = H.t.concat(B.t);
+    var sk = skin(H, S, D, seams); if (sp.cab) { cabin(H, S, D, seams); if (D) lining(H, S); } CAR[type](S, H, B, D, sk); H.mirror(); B.t = H.t.concat(B.t);
     var uv = function (p, q) { return q.k === 'paint' ? [seamDist(p, seams, true), seamDist(p, seams, false)] : styleUv(q); };
     var open = function (p) { var y = S.archY(p[2]), o = 0.62 + 0.38 * sstep(0.17, 0.36, p[1]); return y && Math.abs(p[0]) > 0.5 ? o * (0.72 + 0.28 * sstep(0, 0.05, Math.hypot(p[2] - (p[2] > 0 ? sp.wb / 2 : -sp.wb / 2), p[1] - sp.R) - sp.arch)) : o; };
     return (GEO[k] = { S: S, geo: D ? B.finish({ uv: uv, open: open }) : null, bag: B, sp: sp });
@@ -653,7 +666,7 @@
   function wheelsAt(type) { var sp = SPEC[type], x = sp.W / 2 - sp.wide / 2 - 0.028, z = sp.wb / 2; return [[1, x, z], [-1, -x, z], [1, x, -z], [-1, -x, -z]].map(function (k) { return { side: k[0], x: k[1], y: sp.R, z: k[2] }; }); }
   C.model = function (type, hex) {
     var D = near(), g = new T.Group(), G = geos(type, D), ty = RP.Vehicles.TYPES[type], Q = C.mats();
-    ['paint', 'varnish', 'coat', 'glass', 'seat', 'trim', 'tail'].forEach(function (k) { if (G[k]) g.add(g.userData[k] = mesh(G[k], matOf(k, hex))); });
+    Object.keys(G).forEach(function (k) { if (G[k]) g.add(g.userData[k] = mesh(G[k], matOf(k, hex))); });
     if (!GEO.steer) GEO.steer = steering().finish().trim; var sw = mesh(GEO.steer, Q.trim), se = ty.seat, yb = ty.open ? 0.70 : 0.78; if (ty.water) { sw.position.set(se[0], 0.72, se[2] + 0.5); sw.rotation.x = -0.5; } else { sw.position.set(se[0], yb, se[2] + 0.44); sw.rotation.x = -0.45; } g.add(sw); g.userData.wheel = sw;
     g.userData.wheels = []; if (SPEC[type] && !MAKE[type]) wheelsAt(type).forEach(function (k) { var w = mesh(wheelGeo(type, k.side, D), Q.trim), spin = new T.Group(), piv = new T.Group(); spin.add(w); piv.position.set(k.x, k.y, k.z); piv.add(spin); g.add(piv); g.userData.wheels.push({ piv: piv, spin: spin, front: k.z > 0 }); });
     return g;
@@ -677,10 +690,15 @@
   var PARK = [], LOTS = {}, last = new T.Vector3(1e9, 0, 0);
   // how near a thing has to be to be drawn in full, and how far off it is still drawn, in metres (n, at the quality's own scale)
   var NEAR = { low: 0.5, medium: 1, high: 1.6 }, REACH = C.REACH = { city: [50, 1], berlina: [50, 1], spider: [50, 1] };
+  C.parked = function () { return PARK; };
   C.clear = function () { PARK.forEach(function (o) { if (o.g && o.g.parent) o.g.parent.remove(o.g); }); Object.keys(LOTS).forEach(function (k) { if (LOTS[k].parent) LOTS[k].parent.remove(LOTS[k]); }); PARK = []; LOTS = {}; last.set(1e9, 0, 0); };
-  C.park = function (type, hex, x, y, z, yaw, pitch, roll) { PARK.push({ type: type, hex: hex, m: new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(pitch || 0, yaw || 0, roll || 0, 'YXZ')), new T.Vector3(1, 1, 1)), x: x, y: y, z: z, lvl: 9 }); };
+  C.park = function (type, hex, x, y, z, yaw, o) {
+    o = o || {}; var r = { type: type, hex: hex, m: new T.Matrix4(), x: x, y: y, z: z, yaw: yaw || 0, pitch: o.pitch || 0, roll: o.roll || 0, s: o.s || 1, bob: o.bob ? 1 + PARK.length : 0, lvl: 9 }; put(r, 0, 0, 0); PARK.push(r);
+  };
+  var _p = new T.Vector3(), _q = new T.Quaternion(), _e = new T.Euler(), _s = new T.Vector3();
+  function put(r, dy, dp, dr) { r.m.compose(_p.set(r.x, r.y + dy, r.z), _q.setFromEuler(_e.set(r.pitch + dp, r.yaw, r.roll + dr, 'YXZ')), _s.setScalar(r.s)); }
   // everything a parked one is made of, as one still picture: kind of surface -> geometry
-  function still(type) {
+  function parts(type) {
     var D = near(), k = 's' + type + D; if (GEO[k]) return GEO[k]; var G = geos(type, D), out = {}; Object.keys(G).forEach(function (n) { out[n] = G[n]; }); if (MAKE[type]) return (GEO[k] = out);
     out.trim = join([[G.trim, 0, 0, 0]].concat(wheelsAt(type).map(function (w) { return [wheelGeo(type, w.side, D), w.x, w.y, w.z]; }))); return (GEO[k] = out);
   }
@@ -693,25 +711,50 @@
     });
     Object.keys(A).forEach(function (k) { g.setAttribute(k, new T.BufferAttribute(A[k], k === 'uv' ? 2 : 3)); }); g.setIndex(new T.BufferAttribute(I, 1)); g.computeBoundingSphere(); return g;
   }
+  // over the bottom boards of an open boat afloat, a sheet nobody sees: it keeps the sea from being drawn inside the hull
+  var _ride = {}, LID;
+  function lid(type) {
+    var k = 'lid' + type, L; if (GEO[k] === undefined) { L = MAKE[type](0).lid; GEO[k] = L ? C.fan(L) : null; } if (!GEO[k]) return null;
+    LID = LID || new T.MeshBasicMaterial({ colorWrite: false, side: T.DoubleSide }); var m = new T.Mesh(GEO[k], LID); m.name = 'lid'; m.renderOrder = 1; m.matrixAutoUpdate = false; return m;
+  }
+  C.fan = function (P) { var g = new T.BufferGeometry(), v = [], ix = []; P.forEach(function (p, i) { v.push(p[0], p[1], p[2]); if (i > 1) ix.push(0, i - 1, i); }); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setIndex(ix); g.computeVertexNormals(); return g; };
+  C.still = function (type, hex) { var g = new T.Group(), G = parts(type); Object.keys(G).forEach(function (k) { g.add(mesh(G[k], matOf(k, hex))); }); g.add(C.shade(type)); g.children.forEach(function (m) { m.matrixAutoUpdate = false; }); g.matrixAutoUpdate = false; return g; };
   function lotMat() {
     if (lotMat.m) return lotMat.m; var m = lotMat.m = RP.farMat().clone(); m.name = 'parked-far';
-    m.onBeforeCompile = function (sh) { sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', 'vColor = color.r < 0.0 ? instanceColor : color;'); }; m.customProgramCacheKey = function () { return 'parked1'; }; return m;
+    m.onBeforeCompile = function (sh) { sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', 'vColor = vec4(color.r < 0.0 ? instanceColor : color, 1.0);'); }; m.customProgramCacheKey = function () { return 'parked1'; }; return m;
   }
   // after the map is built: one full copy of each parked thing (they share their shapes), and one set of far shapes per type
+  // stood on the ground: tilted the way the ground runs under it and let down until it touches. REST[type] = the points it
+  // can stand on (wheels, a hull's bottom), sunk in by `sink`; o.roll given by the map stays as a list to one side
+  var REST = C.REST = {};
+  function rest(o) {
+    var R = REST[o.type], W = RP.W; if (!R && SPEC[o.type] && !MAKE[o.type]) R = REST[o.type] = { at: [].concat.apply([], wheelsAt(o.type).map(function (w) { return [[w.x, 0, w.z]]; })), sink: 0.004 };
+    if (o.bob || !R) return; var c = Math.cos(o.yaw), s = Math.sin(o.yaw), y0 = o.y, hx = 0, hz = 0, up = function (x, z) { return W.ground(o.x + (x * c + z * s) * o.s, o.z + (z * c - x * s) * o.s, y0 + 0.4, 0.5).y; };
+    R.at.forEach(function (p) { hx = Math.max(hx, Math.abs(p[0])); hz = Math.max(hz, Math.abs(p[2])); }); hx = Math.max(hx, 0.2);
+    o.pitch += Math.atan2(up(0, -hz) - up(0, hz), 2 * hz * o.s); o.roll += Math.atan2(up(hx, 0) - up(-hx, 0), 2 * hx * o.s); o.y = 0; put(o, 0, 0, 0);
+    var y = -1e9; R.at.forEach(function (p) { _p.set(p[0], p[1], p[2]).applyMatrix4(o.m); y = Math.max(y, W.ground(_p.x, _p.z, y0 + 0.4, 0.5).y - _p.y); }); o.y = y - (R.sink || 0); put(o, 0, 0, 0);
+  }
   C.finish = function () {
+    PARK.forEach(rest);
     var by = {}; PARK.forEach(function (o) { (by[o.type] = by[o.type] || []).push(o); });
     Object.keys(by).forEach(function (t) {
-      var G = still(t), im = LOTS[t] = new T.InstancedMesh(plain(t), lotMat(), by[t].length); im.name = 'parked ' + t; im.frustumCulled = false; im.count = 0; im.instanceColor = new T.InstancedBufferAttribute(new Float32Array(by[t].length * 3), 3); im.matrixAutoUpdate = false; im.userData.list = by[t]; RP.R.scene.add(im);
-      by[t].forEach(function (o) { var g = o.g = new T.Group(); Object.keys(G).forEach(function (k) { var m = mesh(G[k], matOf(k, o.hex)); m.matrixAutoUpdate = false; g.add(m); }); var sh = C.shade(t); sh.matrixAutoUpdate = false; g.add(sh); g.matrixAutoUpdate = false; g.matrix.copy(o.m); g.visible = false; g.updateMatrixWorld(true); RP.R.scene.add(g); });
+      var im = LOTS[t] = new T.InstancedMesh(plain(t), lotMat(), by[t].length); im.name = 'parked ' + t; im.frustumCulled = false; im.count = 0; im.instanceColor = new T.InstancedBufferAttribute(new Float32Array(by[t].length * 3), 3); im.matrixAutoUpdate = false; im.userData.list = by[t]; RP.R.scene.add(im);
+      by[t].forEach(function (o) { var g = o.g = C.still(t, o.hex); if (o.bob && MAKE[t] && lid(t)) g.add(lid(t)); g.matrix.copy(o.m); g.visible = false; g.updateMatrixWorld(true); RP.R.scene.add(g); });
     });
   };
-  C.stream = function (cam) {
+  C.stream = function (cam, t) {
+    // boats afloat near the camera ride the swell
+    for (var i = 0; i < PARK.length; i++) {
+      var b = PARK[i]; if (!b.bob || b.lvl > 1 || (b.x - cam.x) * (b.x - cam.x) + (b.z - cam.z) * (b.z - cam.z) > 44100) continue;
+      RP.Sea.ride(b.x, b.z, b.yaw, 2.1 * b.s, 0.7 * b.s, _ride); put(b, _ride.y + Math.sin(t * 0.9 + b.bob * 1.7) * 0.012, _ride.pitch, _ride.roll + Math.sin(t * 1.1 + b.bob) * 0.03);
+      if (b.lvl) { LOTS[b.type].setMatrixAt(b.i, b.m); LOTS[b.type].instanceMatrix.needsUpdate = true; } else { b.g.matrix.copy(b.m); b.g.updateMatrixWorld(true); }
+    }
     if (!PARK.length || last.distanceToSquared(cam) < 1) return; last.copy(cam); var q = NEAR[RP.R.qname] || 1, far = (RP.B && RP.B.range && RP.B.range.far) || 480, col = new T.Color();
     Object.keys(LOTS).forEach(function (t) {
       var im = LOTS[t], L = im.userData.list, r = REACH[t] || [30, 0.5], ch = false, n = 0; L.forEach(function (o) { var d = Math.hypot(o.x - cam.x, o.y - cam.y, o.z - cam.z), l = d < r[0] * q * (o.lvl === 0 ? 1.06 : 1) ? 0 : d < far * r[1] ? 1 : 2; if (l !== o.lvl) { o.lvl = l; o.g.visible = l === 0; ch = true; } });
-      if (!ch) return; L.forEach(function (o) { if (o.lvl !== 1) return; im.setMatrixAt(n, o.m); im.instanceColor.setXYZ(n, col.copy(RP.col(o.hex)).r, col.g, col.b); n++; }); im.count = n; im.visible = n > 0; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
+      if (!ch) return; L.forEach(function (o) { if (o.lvl !== 1) return; o.i = n; im.setMatrixAt(n, o.m); im.instanceColor.setXYZ(n, col.copy(RP.col(o.hex)).r, col.g, col.b); n++; }); im.count = n; im.visible = n > 0; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
     });
   };
   C.U = { lerp: lerp, clamp: clamp, sstep: sstep, sub: sub, add: add, mid: mid, cross: cross, dot: dot, unit: unit, dist: dist, by: by, plate: plate, seat: seat, sideWheel: wheel };
-  C.body = function (sp, D, more) { var S = new Shape(sp), H = new Bag(), B = new Bag(), seams = [], sk = skin(H, S, D, seams); if (sp.cab) cabin(H, S, D, seams); more(S, H, B, sk, { panel: panel, lamp: lamp, bumpers: bumpers, sideTrim: sideTrim, wipers: wipers }); H.mirror(); B.t = H.t.concat(B.t); return { S: S, bag: B, uv: function (p, q) { return q.k === 'paint' ? [seamDist(p, seams, true), seamDist(p, seams, false)] : styleUv(q); } }; };
+  C.body = function (sp, D, more) { var S = new Shape(sp), H = new Bag(), B = new Bag(), seams = [], sk = skin(H, S, D, seams); if (sp.cab) { cabin(H, S, D, seams); if (D) lining(H, S); } more(S, H, B, sk, { panel: panel, lamp: lamp, bumpers: bumpers, sideTrim: sideTrim, wipers: wipers }); H.mirror(); B.t = H.t.concat(B.t); return { S: S, bag: B, uv: function (p, q) { return q.k === 'paint' ? [seamDist(p, seams, true), seamDist(p, seams, false)] : styleUv(q); } }; };
 })();
