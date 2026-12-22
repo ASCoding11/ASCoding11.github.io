@@ -74,7 +74,13 @@
       if (!this.smokeAt) this.smokeAt = point ? point.clone().sub(this.pos).applyQuaternion(tq.copy(this.q).invert()).clampLength(0, this.big ? 7 : 4) : new V3(0, 0, 3);
       if (this.tough && from && !from.isPlayer) a *= this.tough;      // tough: how much of the AI's fire an escorted aircraft feels (so an escort lasts minutes, not seconds)
       if (this.team === 'red' && from && from.isPlane) a *= !from.isPlayer ? diff().hitWing : this.role === 'fighter' ? diff().hitYou : 1;
-      this.hp -= a; this.lastHit = from; if (this.role === 'fighter' && Math.random() < 0.08 * a && this.st !== 'evade') this.evade();
+      // the finish is yours: on Recruit and Regular whatever anyone else does to an enemy aircraft stops short of killing it.
+      // It is lame then: out of the fight, slow and smoking, and they leave it to you (lameStep)
+      if (this.team === 'red' && from && !from.isPlayer && IW.mission.diff < 2) {
+        if (this.lame) return; const left = this.maxHp * A.lame;
+        if (this.hp - a <= left) { this.hp = Math.min(this.hp, left); this.lame = from; this.lameT = 0; this.lastHit = from; if (this.role === 'fighter') { this.st = 'lame'; this.tgt = null; this.wait = false; } IW.emit('lame', this, from); return; }
+      }
+      this.hp -= a; this.lastHit = from; if (this.role === 'fighter' && Math.random() < 0.08 * a && this.st !== 'evade' && !this.lame) this.evade();
       if (this.hp <= 0) this.die(from);
     }
     die(from) {
@@ -88,6 +94,14 @@
       else if (!this.smokeAt) this.smokeAt = new V3(0, 0, 3);
       this.trailSt = {};
       IW.emit('kill', this, from);
+    }
+    // lame (see damage): it goes in by itself in the end, and its killer is whoever crippled it, so nothing ever waits on it;
+    // not while you are after it, though. A bomber goes in before it reaches its target
+    lameStep(dt) {
+      const to = this.pos.clone().sub(P.pos), d = to.length(), yours = P.alive && d < 1500 && P.fwd().dot(to) > d * 0.9;
+      this.lameT += yours ? dt * 0.25 : dt;
+      const t = this.role !== 'fighter' && this.st !== 'egress' && this.target && (this.target.pos || this.target);
+      if (this.lameT > A.lameFor || t && Math.hypot(t.x - this.pos.x, t.z - this.pos.z) < 1500) this.die(this.lame);
     }
     // ------------------------------------------------------------ the brain
     think(dt) {
@@ -117,11 +131,19 @@
       let best = null, bd = this.team === 'blue' ? 5200 : 6500; this.wait = false;
       // only so many fighters press home on you at once (TUNING.diff.onYou); the rest take your wingmen, or circle and wait
       const full = this.team === 'red' && U.planes.filter(e => e !== this && e.alive && e.team === 'red' && e.role === 'fighter' && e.tgt === P && !e.wait).length >= diff().onYou;
+      // your wingmen cover you (Recruit, Regular): fighters first, and only near you, so what they cripple is in your reach. They
+      // leave you only for a bomber about to reach its target, or while you are on the deck
+      const cover = this.leader === P && P.alive && !P.safe && !P.grounded && IW.mission.diff < 2;
       for (const e of U.planes) {
-        if (!e.alive || e.team === this.team || e.safe) continue;
+        if (!e.alive || e.team === this.team || e.safe || e.lame) continue;
         let d = e.pos.distanceTo(this.pos);
+        if (cover) {
+          const t = e.role !== 'fighter' && e.st !== 'egress' && e.target && (e.target.pos || e.target), close = t && Math.hypot(t.x - e.pos.x, t.z - e.pos.z) < 4000;
+          if (!close && e.pos.distanceTo(P.pos) > A.cover) continue; if (e.role !== 'fighter' && !close) d *= 2;
+        } else
         if (this.escort && this.escort.alive && e.pos.distanceTo(this.escort.pos) > 3500) d += 2500;   // escorts stay near their bombers
         if (this.team === 'blue' && e.role && e.role !== 'fighter') d *= 0.7;                          // wingmen go for the bombers first
+        if (this.team === 'blue' && e.tgt === P && !e.wait) d *= 0.5;                                  // and before anyone, whoever is on you
         if (e.isPlayer && full) d += 5000;
         if (this.hunt && e.tag === this.hunt) d *= 0.3;                                                // sent after one flight (interceptors after the bombers you escort)
         if (d < bd || (e.isPlayer && full && !best && d < bd + 5000)) { bd = d; best = e; }
@@ -131,8 +153,13 @@
     }
     fighter(dt) {
       // quit (a direction): it has broken off and is going home at full speed; gone once it is far from you
+      if (this.lame && !this.quit) {      // limping: a slow, weaving circle round you, within your reach, losing height
+        const r = this.pos.clone().sub(P.pos).setY(0), d = r.length() || 1; r.multiplyScalar(1 / d);
+        const w = new V3(-r.z, 0, r.x).multiplyScalar(this.dir.x * -r.z + this.dir.z * r.x >= 0 ? 1 : -1).addScaledVector(r, IW.clamp((900 - d) / 700, -1, 0.6)).applyAxisAngle(UPW, 0.35 * Math.sin(this.lameT * 0.7)); w.y = IW.clamp((700 - this.pos.y) / 1500, -0.12, 0.1);
+        return [w.normalize(), 92 * this.sk];
+      }
       if (this.quit) { if (this.pos.distanceTo(IW.player.pos) > 6500) this.gone = true; const d = this.quit.clone(); d.y = IW.clamp((1600 - this.pos.y) / 700, -0.1, 0.3); return [d.normalize(), 175 * this.sk]; }
-      if (this.retarget <= 0 || (this.tgt && (!this.tgt.alive || this.tgt.safe))) this.pickTarget();
+      if (this.retarget <= 0 || (this.tgt && (!this.tgt.alive || this.tgt.safe || this.tgt.lame))) this.pickTarget();
       const D = diff();
       if (this.st === 'evade') {
         if (this.stT > this.evDur) this.st = 'attack';
@@ -243,7 +270,7 @@
         g.cd -= dt; if (g.cd > 0) continue;
         const o = g.o.clone().applyQuaternion(this.q).add(this.pos);
         let best = null, bd = 520;
-        for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role && e.role !== 'fighter' && !e.isPlayer) continue; const d = e.pos.distanceTo(o); if (d < bd) { bd = d; best = e; } }
+        for (const e of U.planes) { if (!e.alive || e.team === this.team || e.lame || e.role && e.role !== 'fighter' && !e.isPlayer) continue; const d = e.pos.distanceTo(o); if (d < bd) { bd = d; best = e; } }
         if (!best) { g.cd = 0.5; continue; }
         const tt = bd / T.guns.speed, aim = best.pos.clone().addScaledVector(best.vel.clone().sub(this.vel), tt).sub(o).normalize();
         const err = 0.03 / D.aiAim; aim.x += (Math.random() - 0.5) * err; aim.y += (Math.random() - 0.5) * err; aim.z += (Math.random() - 0.5) * err; aim.normalize();
@@ -270,7 +297,7 @@
         return;
       }
       if (this.st === 'land') return this.landStep(dt);
-      const [want, sp] = this.think(dt);
+      const [want, sp0] = this.think(dt), sp = this.lame ? Math.min(sp0, 92 * this.sk) : sp0;
       const D = diff(), gmax = (this.role === 'fighter' ? A.fighterG : A.bomberG) * (this.team === 'red' ? D.aiTurn : 1) * (this.role === 'fighter' ? this.skill * 0.15 + 0.85 : 1);
       // a fighter obeys the same sums as yours: slow, the wing cannot give full g; and a hard turn costs speed that the engine
       // only wins back slowly (TUNING.ai.lift, bleed, push: the Kestrel's own figures)
@@ -285,7 +312,7 @@
       const w = tA.crossVectors(old, this.dir).multiplyScalar(1 / dt); const up = tB.set(0, 1, 0);
       const wantBank = IW.clamp(-Math.atan(w.dot(up) * this.speed / T.g), -1.4, 1.4);
       this.bank = IW.damp(this.bank, wantBank, 3, dt); this.orient();
-      if (this.role !== 'fighter' && this.role !== 'drone' && this.role !== 'ferry') this.gunnersStep(dt);
+      if (this.lame) this.lameStep(dt); else if (this.role !== 'fighter' && this.role !== 'drone' && this.role !== 'ferry') this.gunnersStep(dt);
       // damage shows: a thin grey trail from about a third down, black smoke past half, fire near the end
       const dk = 1 - this.hp / this.maxHp;
       if (dk > 0.3 && this.smokeAt) IW.fx.trail(tA.copy(this.smokeAt).applyQuaternion(this.q).add(this.pos), this.vel, IW.clamp((dk - 0.3) / 0.6, 0, 1) * 0.85, dt, this.trailSt || (this.trailSt = {}));
@@ -424,7 +451,7 @@
       for (const g of this.guns) {
         g.cd -= dt; if (g.cd > 0) continue;
         const o = this.toWorld(g.l.x, g.l.y, g.l.z); let best = null, bd = g.heavy ? F.range : L.range;
-        for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone') continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y - 5) { bd = d; best = e; } }
+        for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone' || e.lame) continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y - 5) { bd = d; best = e; } }
         if (!best) { g.cd = 0.6 + Math.random() * 0.5; continue; }
         if (g.heavy) { if (bd > 500) IW.combat.flak(o, best, 1 / aaAim(), this); g.cd = F.cool * (0.8 + Math.random() * 0.5); continue; }
         if (lightBudget-- <= 0) { g.cd = 0.2; continue; }
@@ -495,7 +522,7 @@
       this.cd -= dt;
       const o = this.pos.clone(); o.y += heavy ? 2.8 : 2.4;
       let best = null, bd = heavy ? F.range : L.range;
-      if (this.cd <= 0 || this.track) for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone') continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y) { bd = d; best = e; } }
+      if (this.cd <= 0 || this.track) for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone' || e.lame) continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y) { bd = d; best = e; } }
       this.track = best;
       if (best) { const to = best.pos.clone().sub(o); const yaw = Math.atan2(to.x, to.z) - this.yaw; this.art.gun.yaw.rotation.y = IW.wrapPi(yaw); this.art.gun.pitch.rotation.x = -Math.atan2(to.y, Math.hypot(to.x, to.z)); }
       if (this.cd > 0 || !best) { if (!best && this.cd <= 0) this.cd = 0.7; return; }

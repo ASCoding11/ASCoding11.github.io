@@ -68,8 +68,6 @@
         M.when(() => lost() > 2, () => M.fail('Too few of the jets got through.'));
         M.when(() => flying().length === 0 && landed() >= 2, () => {
           M.done('escort'); M.say('Kestrel Field', landed() === 4 ? 'All four Whistlers are on the ground. Beautiful work. Bring yourself in.' : landed() + ' Whistlers are on the ground. Bring yourself in, Kestrel.');
-          // the jets are down, so what is left breaks off: auto-land will not start with an enemy close, and you may have no rounds left
-          for (const e of U.byTag('bandit')) if (e.alive) e.quit = e.pos.clone().setY(0).normalize();
           M.obj('land', 'Land at Kestrel Field', { marker: () => field.toWorld(0, RW.y + 30, -RW.len / 2 + 200) });
           M.when(() => P.state === 'rearm' || (P.grounded && P.speed < 3), () => { M.done('land'); M.after(2, () => M.complete()); });
         });

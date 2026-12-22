@@ -13,6 +13,8 @@
    rockets   with the HUD's rocket mark on a flak pit, a rocket from under either wing hits it, from 400 to 1,100 m.
    keys      with the mouse still, the arrows and A D fly a turn that holds when you let go; with it moving, they roll as before.
    drones    the fleet leaves Flight School's target drones to you.
+   home      in every mission that ends on a deck, an enemy on your tail and no rounds left never keeps you from auto-land.
+   finish    your side cripples enemy aircraft and leaves you the finish; one nobody finishes goes in by itself.
    fight     enemy fighters can be beaten: no faster than you flat out, slower round a long turn, and only 1 / 2 / 3 on you at
              once; a new save starts on Recruit and a saved difficulty is left alone.
    ending    pausing just after a win or a death still brings the results or the failed screen.
@@ -120,6 +122,37 @@ const PARTS = {
     const r = await p.evaluate(() => { __IW__.god(true); const P = IW.player, U = IW.units; P.pos.y += 0; for (let i = 0; i < 4; i++) { const cv = U.ships.find(s => s.team === 'blue'), a = i * 1.57; U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: cv.pos.clone().add(new THREE.Vector3(Math.cos(a) * 900, 300, Math.sin(a) * 900)), dir: new THREE.Vector3(-Math.sin(a), 0, Math.cos(a)), home: cv.pos.clone(), ring: 900, tag: 'near' }); }
       __IW__.step(60 * 60); const left = U.byTag('near').filter(d => d.alive), hp = left.reduce((s, d) => s + d.hp, 0), n = left.length; if (left[0]) left[0].damage(500, P, 'gun'); return { left: n, hp, mine: left[0] && !left[0].alive }; });
     ok(r.left === 4 && r.hp === 88, 'a minute beside the fleet leaves four drones untouched', r); ok(r.mine, 'and your own guns still bring one down', r);
+    ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async home(b) {
+    const p = await open(b); const ids = await p.evaluate(() => IW.missions.list ? IW.missions.list.map(m => m.id) : []); let n = 0;
+    for (const id of ids) {
+      await start(p, id);
+      const r = await p.evaluate(() => { const P = IW.player, U = IW.units, M = IW.mission, land = () => M.objs.some(o => o.id === 'land' && o.state === 'active'); __IW__.god(true);
+        const tail = () => U.spawnPlane({ kind: 'raider', role: 'fighter', team: 'red', tag: 'left', skill: 1, pos: P.pos.clone().addScaledVector(P.fwd(), -700), dir: P.fwd().clone() });
+        if (P.grounded) { const w = P.pos; __IW__.teleport(w.x, w.y + 600, w.z, 0, 0, 1, 130); }
+        for (let i = 0; i < 900 && !land(); i++) { __IW__.step(30); P.throttle = 0.8; if (P.pos.y < 400) __IW__.teleport(P.pos.x, 700, P.pos.z, P.fwd().x, 0, P.fwd().z, 130); for (const e of U.targets.slice()) if (e.alive && !e.isPlayer && e.team === 'red' && e.tag !== 'left') e.damage(1e6, P, 'bomb', e.pos); const fl = U.byTag('ferry')[0]; if (fl && M.objs.some(o => o.id === 'meet' && o.state === 'active')) { const w = fl.pos.clone().add(new THREE.Vector3(0, 80, -300)); __IW__.teleport(w.x, w.y, w.z, fl.dir.x, 0, fl.dir.z, 130); } else for (const e of U.byTag('ferry')) e.arrived = true; for (const e of (M.testGates || [])) e.passed = true; if (!U.byTag('left').some(e => e.alive)) tail(); }
+        if (!land()) return { land: false, objs: M.objs.filter(o => o.state === 'active').map(o => o.id) };
+        // a late one as well, on your tail five seconds in: it has 45 s before it gives up and then needs time to draw 2,200 m away, unless the ships get it
+        P.ammo = 0; const d = U.decks()[0], at = () => { const w = d.toWorld(0, 500, -4000); __IW__.teleport(w.x, w.y, w.z, d.dir.x, 0, d.dir.z, 120); }; at(); for (const e of U.byTag('left')) e.pos.copy(P.pos).addScaledVector(P.fwd(), -700); __IW__.step(300); const late = tail(); const near = P.canAutoland();
+        let ok = null; for (let i = 0; i < 120 && ok === null; i++) { __IW__.step(60); if (P.pos.distanceTo(d.toWorld(0, 0, 0)) > 6500) at(); if (late.alive && !late.quit) late.pos.copy(P.pos).addScaledVector(P.fwd(), -700); const c = P.canAutoland(); if (c && c !== 'enemy') ok = i + 1; }      // it never loses you: only going home of its own accord sets you free
+        return { land: true, first: near === 'enemy' ? 'refused' : 'ok', okAfter: ok, wentHome: !!late.quit }; });
+      if (!r.land && !['longreach', 'narrows', 'school'].includes(id)) ok(false, id + ' reaches its landing', r); else if (r.land) { n++; ok(r.first === 'refused' && r.okAfter !== null && r.okAfter <= 90, id + ': auto-land is free again within 90 s', r); }
+    }
+    ok(n >= 7, 'every mission that ends on a deck was tried', n); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
+  async finish(b) {
+    const p = await open(b);
+    for (const diff of [0, 1, 2]) {
+      await start(p, 'atoll', diff);
+      const r = await p.evaluate(() => { __IW__.god(true); const P = IW.player, U = IW.units, V = THREE.Vector3; for (const e of U.planes) if (!e.isPlayer) e.gone = true; __IW__.teleport(-20000, 1500, -20000, 0, 0, 1, 120); __IW__.step(2);
+        const mk = (kind, role, o) => U.spawnPlane(Object.assign({ kind, role, team: 'red', tag: 'x', pos: P.pos.clone().add(new V(600, 0, 1500)), dir: new V(0, 0, 1) }, o || {})), wing = U.spawnPlane({ kind: 'fighter', role: 'fighter', team: 'blue', tag: 'wing', name: 'Hale', pos: P.pos.clone().add(new V(0, 3000, -9000)), dir: new V(0, 0, 1) });
+        const a = mk('raider', 'fighter'), b = mk('bomber', 'bomber', { target: { pos: P.pos.clone().add(new V(0, -1500, 60000)), alive: true } }), out = {}; for (const e of [a, b]) for (let i = 0; i < 400; i++) e.damage(2, wing, 'gun', e.pos);
+        out.alive = [a.alive, b.alive]; if (!a.alive) return out; out.left = +(a.hp / a.maxHp).toFixed(2); __IW__.step(30); out.fights = !!a.tgt; const k0 = IW.mission.stats.kills; let n = 0; while (a.alive && n < 99) { a.damage(IW.TUNING.guns.dmg, P, 'gun', a.pos); n++; } out.rounds = n; out.yours = IW.mission.stats.kills - k0;
+        wing.gone = true; P.pos.y += 0; let s = 0; __IW__.teleport(-20000, 1500, -20000, 0, 0, -1, 120); while (b.alive && s < 90) { __IW__.step(60); s++; } out.aloneFor = s; return out; });
+      if (diff < 2) { ok(r.alive[0] && r.alive[1] && r.left === 0.3 && !r.fights, 'difficulty ' + diff + ': 800 damage from a wingman leaves both alive and out of the fight', r); ok(r.yours === 1 && r.rounds <= 8, 'and a few of your rounds finish it, to your name', r); ok(r.aloneFor >= 20 && r.aloneFor <= 45, 'one nobody finishes goes in by itself', r); }
+      else ok(!r.alive[0] && !r.alive[1], 'Veteran: a wingman finishes what he starts, as before', r);
+    }
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   async fight(b) {

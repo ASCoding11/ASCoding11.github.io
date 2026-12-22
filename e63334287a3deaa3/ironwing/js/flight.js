@@ -394,7 +394,7 @@
     let best = null, bd = T.autoland.range;
     for (const d of IW.units.decks()) { const l = d.toLocal(P.pos); const dist = Math.hypot(l.x, l.z); if (dist < bd) { bd = dist; best = d; } }
     if (!best) return null;
-    for (const e of IW.units.planes) if (e.alive && e.team !== 'blue' && e.role !== 'drone' && e.pos.distanceTo(P.pos) < T.autoland.clear) return 'enemy';
+    for (const e of IW.units.planes) if (e.alive && e.team !== 'blue' && e.role !== 'drone' && !e.lame && e.pos.distanceTo(P.pos) < T.autoland.clear) return 'enemy';
     return best;
   };
   function tryAutoland() {
