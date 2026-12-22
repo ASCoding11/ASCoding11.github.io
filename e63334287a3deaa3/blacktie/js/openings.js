@@ -32,13 +32,14 @@
   var Q = {}, at = null, WHITE = new T.Color(1, 1, 1), MOVE = 5, CAP = 3000;
   function enc(v) { return Math.max(0, Math.min(255, Math.round(Math.sqrt(Math.max(0, v)) * 255))); }
 
-  O.reset = function () { Q = {}; O.lists = []; O.trim = null; at = null; };
+  O.reset = function () { Q = {}; O.doors = []; O.lists = []; O.trim = null; at = null; };
   O._q = function () { return Q; };   // (for tests)
   O.add = function (F, u, y, w, h, kind, o) {
     o = o || {};
     var p = RP.Kit.fp(F, u, y, 0), k = Math.floor(p.x / RP.B.CH) + '|' + Math.floor(p.z / RP.B.CH), l = Q[k] || (Q[k] = { f: [], b: [] });
     var c = o.col || WHITE, wl = o.wall || WHITE, kd = KIND[kind], shut = o.shut || 0;
     var nx = F.nx * F.c + F.nz * F.s, nz = -F.nx * F.s + F.nz * F.c;
+    if (kd === 2 || kd === 3 || kd === 6 || kd === 9 || kd === 1) O.doors.push([p.x, p.y, p.z, w / 2]);   // (nothing is put down in front of these)
     l.f.push(p.x, p.y, p.z, Math.atan2(nx, nz), w, o.round ? w : h, o.deep || DEEP[kd], o.round ? -1 : o.rise || 0);
     l.b.push(kd, shut, (o.edge || 0) + (o.sill === false || o.round || kd === 9 ? 8 : 0), Math.round((o.leaf || w / 2) * 100), enc(c.r), enc(c.g), enc(c.b), 0, enc(wl.r), enc(wl.g), enc(wl.b), 0);
   };

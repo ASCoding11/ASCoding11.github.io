@@ -24,7 +24,7 @@
   var FH = K.FH = 3.2;   // storey height
 
   K.reset = function (bounds) {
-    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.WALLS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.land = null; K.houses = 0; K.H = [];
+    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.WALLS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.WILD = []; K.BEDS = []; K.land = null; K.houses = 0; K.H = [];
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream
@@ -328,11 +328,45 @@
   };
   // How many numbers of the shared stream each kind uses up (see the top of this section)
   var TREE_DRAWS = { pine: 61, cypress: 10, palm: 9, scrub: 6, lemon: 19, olive: 17, agave: 4 };
-  // wild: nobody chose this spot, so nothing grows there if somebody has paved it
+  // wild: nobody chose this spot, so it is only noted down; what stands there in the end (K.plantWild) depends on whether
+  // it was built over or paved
   K.tree = function (kind, x, z, y, wild) {
     var seed = Math.floor(Math.random() * 4294967296); K.skip(TREE_DRAWS[kind] - 1); if (wild && K.onFloor(x, z, 0.7)) return;
     var late = K.land && K.land.onRoad(x, z, 0.6); if (late && late.late) return;
+    if (wild) { K.WILD.push([kind, x, z, y == null ? W.terrainH(x, z) : y, seed]); return; }
     tree(kind, x, z, y == null ? W.terrainH(x, z) : y, M.rng(seed));
+  };
+  // The wild plants noted down, now that the towns stand. paved(x, z): how much of the ground there is paving (a half: its
+  // edge). A tree in paving gets a kerbed bed; what would have been scrub there is a pot against the nearest wall, or nothing.
+  var BED = { pine: 1, cypress: 0.72, olive: 0.9, lemon: 0.7 };
+  K.plantWild = function (paved) {
+    K.WILD.forEach(function (w) {
+      var kind = w[0], x = w[1], z = w[2], y = w[3], r = M.rng(w[4]); if (paved(x, z) < 0.5) { tree(kind, x, z, y, r); return; }
+      if (BED[kind]) { if (W.blocked(x, y + 0.4, z, BED[kind] + 0.55, 1.5) || (K.land.onRoad(x, z, BED[kind] + 0.3))) return; var e = K.treeBed(x, z, BED[kind]); if (e != null) tree(kind, x, z, e - 0.02, r); return; }
+      if (r() < 0.45) return;
+      var at = hug(x, z, y); if (at) K.keepDraws(0, function () { K.pot(at.x, at.y, at.z, r); }, r());
+    });
+    K.WILD = [];
+  };
+  // the nearest spot against a wall, within 4 m, that is clear of doors, beds and other pots
+  function hug(x, z, y) {
+    for (var d = 0.3; d < 4; d += 0.2) for (var k = 0; k < 20; k++) {
+      var a = k / 20 * Math.PI * 2, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d, py = W.terrainH(px, pz), b; if (Math.abs(py - y) > 1.5) continue;
+      b = W.blocked(px, py + 0.35, pz, 0.62, 1); if (!b || b === true || b.y1 < py + 1.6 || b.kind !== 'house' || W.blocked(px, py + 0.35, pz, 0.47, 1)) continue;
+      if (K.land.onRoad(px, pz, 0.15) || Math.abs(W.terrainH(px + 0.4, pz) - py) > 0.12 || Math.abs(W.terrainH(px, pz + 0.4) - py) > 0.12) continue;
+      if (RP.Open.doors.some(function (q) { return Math.abs(q[1] - py) < 1.6 && Math.hypot(q[0] - px, q[2] - pz) < q[3] + 0.85; }) || K.BEDS.some(function (q) { return Math.hypot(q[0] - px, q[1] - pz) < q[2] + 1.1; })) continue;
+      K.BEDS.push([px, pz, 0.45]); return { x: px, y: py, z: pz };
+    }
+    return null;
+  }
+  // a big terracotta pot with a small lemon tree, an oleander or an agave in it, or two ordinary ones side by side
+  var BIGPOT = [[0, 0], [0.62, 0], [0.66, 0.04], [0.86, 0.6], [0.91, 0.62], [0.91, 0.68], [0.875, 0.7], [0.94, 0.88], [1.05, 0.9], [1.09, 0.95], [1.06, 1], [0.96, 1], [0.93, 0.92], [0, 0.9]];
+  K.pot = function (x, y, z, r) {
+    var k = r(), s = 0.9 + r() * 0.25, clay = tone(r, 0.12), col = C('#a9664a').clone(); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
+    if (k > 0.7) { K.planter(x, y, z, 0, { pot: true }); return; }
+    B.geo('clay', K.mason.lathe('bigpot', BIGPOT, 18), x, y - 0.02, z, r() * 6, 0.4 * s, 0.62 * s, 0.4 * s, col, { cls: 'detail', uScale: 2.4, vScale: 1.2, aoY: y, ao: 0.25 });
+    if (k < 0.36) FL.plant('lemon', x, y + 0.5 * s, z, r() * 6, 0.44 * s, 1.05, tone(r, 0.1)); else if (k < 0.56) FL.plant('oleander', x, y + 0.5 * s, z, r() * 6, 0.6 * s, 1.1, tone(r, 0.1)); else FL.plant('agave', x, y + 0.56 * s, z, r() * 6, 0.62 * s, 1, tone(r, 0.1));
+    B.shade(x, y, z, 0.78 * s); W.addBox({ x: x, z: z, y0: y - 0.5, y1: y + 0.6 * s, hx: 0.36 * s, hz: 0.36 * s, mat: 'stone', kind: 'pot' });
   };
   // how far a plant's foot is sunk where the ground slopes: half of what falls away under its radius
   function sink(x, z, rad) { W.terrainN(x, z, _tn); return Math.min(0.9, rad * 0.5 * Math.sqrt(Math.max(0, 1 - _tn.y * _tn.y)) / Math.max(0.35, _tn.y)); }
@@ -340,7 +374,7 @@
   function tree(kind, x, z, y, r) {
     var yaw = 0, s;
     if (kind === 'pine') {   // umbrella pine, 9.5 to 15 m
-      var h = 8.5 + r() * 5, cr = 3.1 + r() * 1.3; s = cr / 3.9; yaw = r() * 6.28;
+      var h = 8.5 + r() * 5, cr = 3.1 + r() * 1.3; s = (cr / 3.9 * 0.3 + h / 10.4 * 0.7) * 1.06; cr = s * 3.9; yaw = r() * 6.28;
       FL.plant('pine', x, y - 0.1, z, yaw, s, h / 10.4 / s, tone(r, 0.14)); B.shade(x, y, z, cr * 1.25);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + h * 0.8, hx: 0.3, hz: 0.3, mat: 'wood', see: true });
     } else if (kind === 'cypress') {   // 8 to 14 m
@@ -348,7 +382,7 @@
       FL.plant('cypress', x, y - 0.15, z, yaw, s, hc / 10.6 / s, tone(r, 0.12)); B.shade(x, y, z, cw * 0.9);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hc, hx: 0.6, hz: 0.6, mat: 'wood', see: true });
     } else if (kind === 'palm') {   // Canary palm, 6 to 9 m to the crown
-      var hp = 6 + r() * 3; s = 0.9 + r() * 0.2; yaw = r() * 6.28;
+      var hp = 6 + r() * 3; s = (0.9 + r() * 0.2) * 0.4 + hp / 7.5 * 0.6; yaw = r() * 6.28;
       FL.plant('palm', x, y - 0.1, z, yaw, s, hp / 7.5 / s, tone(r, 0.1)); B.shade(x, y, z, 2.4);
       W.addBox({ x: x, z: z, y0: y - 1, y1: y + hp, hx: 0.25, hz: 0.25, mat: 'wood', see: true });
     } else if (kind === 'lemon') {
@@ -399,7 +433,7 @@
   var POT = null, POT2 = null;   // (POT2: a plain one for roofs, opts.far)
   K.planter = function (x, y, z, yaw, opts) {
     opts = opts || {}; K.skip(2);
-    var r = M.rng(Math.floor(M.hash2(x * 1.31, z * 0.77 + y) * 1e9)), clay = tone(r, 0.1), col = C('#b0694a'); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
+    var r = M.rng(Math.floor(M.hash2(x * 1.31, z * 0.77 + y) * 1e9)), clay = tone(r, 0.1), col = C('#b0694a').clone(); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
     if (opts.pot) {
       if (opts.far && !POT2) POT2 = K.quiet(function () { return new T.LatheGeometry([[0.18, 0], [0.262, 0.4], [0.303, 0.42], [0.303, 0.515], [0.25, 0.5], [0, 0.46]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 8); });
       if (!POT) POT = K.quiet(function () { return new T.LatheGeometry([[0, 0], [0.165, 0], [0.185, 0.03], [0.262, 0.39], [0.262, 0.405], [0.3, 0.415], [0.306, 0.5], [0.29, 0.515], [0.262, 0.51], [0.255, 0.46], [0, 0.455]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 14); });

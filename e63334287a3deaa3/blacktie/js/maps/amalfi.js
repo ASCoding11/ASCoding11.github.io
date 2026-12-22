@@ -1023,7 +1023,11 @@
   // From its own random stream, after the map is finished: it only fills ground nothing else has taken.
   function buildGreen() {
     var r = M.rng(4207), FL = RP.Flora, low = RP.R.qname === 'low', n = new T.Vector3(), o = [], x, z, h, step = low ? 3 : 2.15, k;
+    function ground(x, z, h, slope) { o[7] = o[8] = o[9] = 0; landColour(x, z, h, slope, o); return Math.max(o[7], o[8], o[9]); }   // (fills o; returns how much is paved)
+    K.plantWild(function (x, z) { return ground(x, z, W.terrainH(x, z), 0); });
     function tint(a) { var t = 1 + (r() - 0.5) * a, w = (r() - 0.5) * a; return [t * (1 + w), t, t * (1 - w)]; }
+    // in paving only the odd weed comes up, at the foot of a wall
+    function weed(x, z, h) { if (r() > 0.6 || !W.blocked(x, h + 0.3, z, 0.5, 1) || W.blocked(x, h + 0.3, z, 0.1, 1) || K.BEDS.some(function (q) { return Math.hypot(q[0] - x, q[1] - z) < q[2] + 0.4; })) return; tuft(x, z, h, 0.5); }
     function tuft(x, z, h, s) {
       var c = M.noise2(x * 0.09 + 31, z * 0.09) * 0.75 + r() * 0.35, kind = c < 0.42 ? 'grass' : c < 0.92 ? 'straw' : 'flowers', t = tint(0.3);
       if (kind === 'flowers') { var f = Math.floor(M.noise2(x * 0.05, z * 0.05 + 9) * 3.99); t = [[1.05, 0.9, 0.35], [1, 1, 1], [0.85, 0.66, 1.05], [1.1, 0.75, 0.75]][f]; }
@@ -1033,7 +1037,8 @@
       var px = x + (r() - 0.5) * step, pz = z + (r() - 0.5) * step, a = r(), b = r();
       h = W.terrainH(px, pz); if (h < 1.8) continue;
       W.terrainN(px, pz, n); if (n.y < 0.33) continue;
-      landColour(px, pz, h, 1 - n.y, o); if (o[6] > 0.3) continue;   // (beach)
+      var pv = ground(px, pz, h, 1 - n.y); if (o[6] > 0.3) continue;   // (beach)
+      if (pv > 0.46) { if (n.y > 0.8 && b < 0.5 && !LAND.onRoad(px, pz, 0.3) && !K.onFloor(px, pz, 0.1)) weed(px, pz, h); continue; }
       var te = px > 540 && px < 850 ? terr(px) : 0, grove = te > 0.3 && h > 9, drift = M.noise2(px * 0.031 + 5, pz * 0.031) * 0.7 + M.noise2(px * 0.11, pz * 0.11 + 8) * 0.3;
       var bush = grove || o[5] ? 0 : o[3] * M.smooth((drift - 0.28) / 0.34) * (n.y > 0.78 ? 0.95 : n.y > 0.55 ? 0.8 : n.y > 0.42 ? 0.42 : 0.15);
       if (a < bush) { if (K.occAt(px, pz) || LAND.onRoad(px, pz, 1.7) || K.onFloor(px, pz, 0.8)) continue; K.shrub(px, pz, h, r, 0.72 + drift * 0.55); }
@@ -1047,8 +1052,8 @@
         for (i = 0; i < m; i++) {
           t = r() * L; side = r() < 0.5 ? -1 : 1; off = rd.w / 2 + 0.55 + r() * r() * 3.6; px = ax + ux * t - uz * off * side; pz = az + uz * t + ux * off * side;
           h = W.terrainH(px, pz); if (h < 2) continue; q = K.occAt(px, pz); if ((q && q !== 2) || LAND.onRoad(px, pz, 0.45) || K.onPaved(px, pz, 0.1)) continue; W.terrainN(px, pz, n); if (n.y < 0.6) continue;
-          landColour(px, pz, h, 1 - n.y, o); if (o[5] || o[6] > 0.3 || r() > 0.35 + o[3]) continue;
-          tuft(px, pz, h, 0.85);
+          var pv = ground(px, pz, h, 1 - n.y); if (o[5] || o[6] > 0.3 || r() > 0.35 + o[3]) continue;
+          if (pv > 0.46) weed(px, pz, h); else tuft(px, pz, h, 0.85);
         }
         if (ax > 195 && Math.abs(ax - 1420) > 130) for (t = 2 + r() * 7; t < L; t += 5 + r() * 9) {
           side = r() < 0.5 ? -1 : 1; off = rd.w / 2 + 2.4 + r() * 1.4; px = ax + ux * t - uz * off * side; pz = az + uz * t + ux * off * side; h = W.terrainH(px, pz);

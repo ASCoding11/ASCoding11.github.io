@@ -157,7 +157,7 @@ def cell(i, w=1):
     def deco(fn): CELLS[i] = (fn, w); return fn
     return deco
 @cell(0)
-def lemon(c): spray(c, dyed(pieces('LeafSet022', [1, 2, 3, 5, 1, 2, 5, 0]), (0.088, 0.142, 0.042), 0.7), layers=3, twigs=8, n=11, L=0.195, reach=0.36, splay=0.85, col=(0.11, 0.12, 0.05), under=(1.7, 1.5, 2.2), dark=0.42)
+def lemon(c): spray(c, dyed(pieces('LeafSet022', [1, 2, 3, 5, 1, 2, 5, 0]), (0.088, 0.142, 0.042), 0.7), layers=3, twigs=6, n=9, L=0.225, reach=0.37, splay=0.95, col=(0.11, 0.12, 0.05), under=(1.7, 1.5, 2.2), dark=0.30, jit=0.24, shade=0.62)
 @cell(1)
 def olive(c):
     # long narrow leaves in pairs: grey-green above, silver underneath, and many turned over
@@ -169,21 +169,21 @@ def pine(c):
     def tuft(x, y, a, r, v):
         # a brush of long needles round the end of a shoot: hundreds of strokes from dark to light
         d = int(r * 1.35); im = [Image.new('L', (2 * d, 2 * d)) for _ in range(4)]; dr = [ImageDraw.Draw(q) for q in im]
-        for i in range(210):
-            g = min(3, int(i / 210 * 4)); aa = a + (R.rand() ** 0.8) * 2.0 * (1 if R.rand() < 0.5 else -1); l = r * U(R, 0.7, 1.12) * (1 - 0.18 * abs(aa - a) / 2.0); b = U(R, -0.25, 0.25); s0 = R.rand() * 0.22 * r; x0, y0 = d - math.sin(a) * s0, d - math.cos(a) * s0; pts = []
+        for i in range(130):
+            g = min(3, int(i / 130 * 4)); aa = a + (R.rand() ** 0.8) * 2.0 * (1 if R.rand() < 0.5 else -1); l = r * U(R, 0.7, 1.12) * (1 - 0.18 * abs(aa - a) / 2.0); b = U(R, -0.25, 0.25); s0 = R.rand() * 0.22 * r; x0, y0 = d - math.sin(a) * s0, d - math.cos(a) * s0; pts = []
             for q in range(5): t = q / 4; an = aa + b * t; pts.append((x0 - math.sin(an) * l * t, y0 - math.cos(an) * l * t))
             dr[g].line(pts, fill=255, width=3 if g < 3 else 2, joint='curve')
         for g, q in enumerate(im):
             A = np.asarray(q, np.float32) / 255; Y, X = np.mgrid[0:2 * d, 0:2 * d]; nx, ny = (X - d) / r * 0.7, -(Y - d) / r * 0.7; nz = np.sqrt(np.clip(1 - nx * nx - ny * ny, 0.2, 1)); nn = np.stack([nx, ny, nz], -1).astype(np.float32); nn /= np.linalg.norm(nn, axis=-1, keepdims=True)
-            k = v * (0.34, 0.62, 1.0, 1.55)[g]; h = U(R, -0.1, 0.1); C = np.zeros((2 * d, 2 * d, 3), np.float32) + np.array([0.082 * (1 + h), 0.128, 0.040 * (1 - h)], np.float32) * k; C *= (0.85 + 0.3 * R.rand(2 * d, 2 * d, 1)).astype(np.float32)
+            k = v * (0.30, 0.60, 1.05, 1.75)[g]; h = U(R, -0.1, 0.1); C = np.zeros((2 * d, 2 * d, 3), np.float32) + np.array([0.082 * (1 + h), 0.128, 0.040 * (1 - h)], np.float32) * k; C *= (0.85 + 0.3 * R.rand(2 * d, 2 * d, 1)).astype(np.float32)
             c.comp(int(x) - d, int(c.h - y) - d, C, A, nn, shade=0.35 if g == 0 else 0.12, blur=7, off=(5, 9))
-    for lay in range(4):
-        v = (0.42, 0.62, 0.84, 1.05)[lay]
-        for k in range((8, 7, 6, 4)[lay]):
-            n = (8, 7, 6, 4)[lay]; a0 = (k + R.rand()) / n * 6.2832 + lay * 1.1; cv = curve(mid, mid, a0, c.w * U(R, 0.17, 0.34) * (1.02, 0.95, 0.75, 0.35)[lay], U(R, -0.6, 0.6)); c.stem([p[:2] for p in cv], 7, 4, np.array([0.13, 0.085, 0.05]) * v)
-            for t in ((0.5, 1.0) if lay < 2 else (1.0,)):   # (the twigs are covered again by the last tufts, below)
-                x, y, a = at(cv, t); sd = 0 if t == 1 else U(R, 0.5, 1.0) * (1 if R.rand() < 0.5 else -1); tuft(x, y, a + sd, c.w * U(R, 0.13, 0.155), v * U(R, 0.85, 1.15))
-    for k in range(4): tuft(mid + U(R, -0.05, 0.05) * c.w, mid + U(R, -0.05, 0.05) * c.w, k * 1.57 + R.rand(), c.w * U(R, 0.12, 0.14), 1.08)
+    for lay in range(3):
+        v = (0.40, 0.72, 1.05)[lay]; m = (9, 8, 6)[lay]
+        for k in range(m):
+            a0 = (k + R.rand() * 0.7) / m * 6.2832 + lay * 1.1; cv = curve(mid, mid, a0, c.w * U(R, 0.62, 1.0) * (0.36, 0.33, 0.24)[lay], U(R, -0.6, 0.6)); c.stem([p[:2] for p in cv], 7, 4, np.array([0.13, 0.085, 0.05]) * v)
+            x, y, a = at(cv, 1.0); tuft(x, y, a, c.w * U(R, 0.105, 0.125), v * U(R, 0.85, 1.15))
+            if lay == 1: x, y, a = at(cv, 0.45); tuft(x, y, a + U(R, 0.5, 1.0) * (1 if R.rand() < 0.5 else -1), c.w * U(R, 0.09, 0.11), v * U(R, 0.7, 0.95))
+    for k in range(2): tuft(mid + U(R, -0.05, 0.05) * c.w, mid + U(R, -0.05, 0.05) * c.w, k * 3.1 + R.rand(), c.w * U(R, 0.11, 0.125), 1.05)
 @cell(3)
 def cypress(c):
     # flat sprays of scale leaves, all reaching upward
@@ -207,10 +207,10 @@ def lentisk(c):
 def ivy(c):
     R = c.R; P = dyed(pieces('LeafSet017'), (0.070, 0.118, 0.040), 0.7, 0.85)
     for lay in range(5):
-        v = (0.32, 0.5, 0.7, 0.92, 1.15)[lay]
-        for k in range(30):
+        v = (0.24, 0.42, 0.68, 0.98, 1.3)[lay]
+        for k in range(17):
             a = R.rand() * 6.2832; r = c.w * 0.39 * math.sqrt(R.rand()); f = v * U(R, 0.82, 1.18)
-            c.leaf(P[R.randint(6)], c.w / 2 + math.cos(a) * r, c.h / 2 + math.sin(a) * r + c.w * 0.05, math.pi + U(R, -0.9, 0.9), c.w * U(R, 0.095, 0.15), pitch=U(R, -0.9, 0.1), roll=U(R, -0.5, 0.5), tint=(f, f, f), shade=0.42)
+            c.leaf(P[R.randint(6)], c.w / 2 + math.cos(a) * r, c.h / 2 + math.sin(a) * r + c.w * 0.05, math.pi + U(R, -0.9, 0.9), c.w * U(R, 0.12, 0.185), pitch=U(R, -0.9, 0.1), roll=U(R, -0.5, 0.5), tint=(f, f, f), shade=0.6)
 def bracts(c, x, y, r, v, tn):
     # three papery bracts round tiny pale flowers
     R = c.R; P = pieces('LeafSet018'); a0 = R.rand() * 6.28
@@ -218,19 +218,19 @@ def bracts(c, x, y, r, v, tn):
 @cell(6)
 def bougainvillea(c):
     R = c.R; G = dyed(pieces('LeafSet024'), (0.080, 0.135, 0.040))
-    m = pieces('LeafSet018')[0].mean; mag = np.array([0.62, 0.035, 0.27]) / m
+    m = pieces('LeafSet018')[0].mean; mag = np.array([0.50, 0.042, 0.225]) / m
     for k in range(30): a = R.rand() * 6.2832; r = c.w * 0.36 * math.sqrt(R.rand()); f = U(R, 0.4, 0.8); c.leaf(G[R.randint(6)], c.w / 2 + math.cos(a) * r, c.h / 2 + math.sin(a) * r, a + math.pi / 2 + U(R, -0.8, 0.8), c.w * U(R, 0.11, 0.16), pitch=U(R, -0.8, 0.3), roll=U(R, -0.6, 0.6), tint=(f, f, f))
     for lay in range(3):
-        v = (0.55, 0.8, 1.05)[lay]
-        for k in range(30): a = R.rand() * 6.2832; r = c.w * 0.4 * math.sqrt(R.rand()); w = U(R, -0.12, 0.12); bracts(c, c.w / 2 + math.cos(a) * r, c.h / 2 + math.sin(a) * r, c.w * U(R, 0.062, 0.085), v * U(R, 0.85, 1.15), mag * np.array([1 + w, 1, 1 - w]))
+        v = (0.38, 0.7, 1.1)[lay]
+        for k in range((26, 24, 20)[lay]): a = R.rand() * 6.2832; r = c.w * 0.4 * math.sqrt(R.rand()); w = U(R, -0.2, 0.2); bracts(c, c.w / 2 + math.cos(a) * r, c.h / 2 + math.sin(a) * r, c.w * U(R, 0.062, 0.085), v * U(R, 0.85, 1.15), mag * np.array([1 + w, 1, 1 - w]))
 @cell(7)
-def broad(c): spray(c, dyed(pieces('LeafSet024', [0, 1, 2, 3, 4, 5]), (0.098, 0.150, 0.042), 0.7), layers=4, twigs=8, n=9, L=0.155, reach=0.38, splay=0.95, col=(0.12, 0.10, 0.05), tw=4, dark=0.36)
+def broad(c): spray(c, dyed(pieces('LeafSet024', [0, 1, 2, 3, 4, 5]), (0.098, 0.150, 0.042), 0.7), layers=3, twigs=6, n=8, L=0.20, reach=0.39, splay=1.0, col=(0.12, 0.10, 0.05), tw=4, dark=0.27, jit=0.26, shade=0.64)
 @cell(8)
 def geranium(c):
     R = c.R; P = dyed(pieces('LeafSet025'), (0.088, 0.148, 0.044), 0.6)
     for lay in range(4):
-        v = (0.36, 0.58, 0.82, 1.08)[lay]
-        for k in range(24): a = R.rand() * 6.2832; r = c.w * 0.36 * math.sqrt(R.rand()); f = v * U(R, 0.85, 1.15); b = R.rand() * 6.2832; l = c.w * U(R, 0.13, 0.19); c.leaf(P[R.randint(9)], c.w / 2 + math.cos(a) * r + math.sin(b) * l / 2, c.h / 2 + math.sin(a) * r - math.cos(b) * l / 2, b, l, pitch=U(R, -0.7, 0.7), roll=U(R, -0.7, 0.7), tint=(f, f, f), shade=0.42)
+        v = (0.27, 0.5, 0.82, 1.2)[lay]
+        for k in range(16): a = R.rand() * 6.2832; r = c.w * 0.36 * math.sqrt(R.rand()); f = v * U(R, 0.85, 1.15); b = R.rand() * 6.2832; l = c.w * U(R, 0.155, 0.225); c.leaf(P[R.randint(9)], c.w / 2 + math.cos(a) * r + math.sin(b) * l / 2, c.h / 2 + math.sin(a) * r - math.cos(b) * l / 2, b, l, pitch=U(R, -0.7, 0.7), roll=U(R, -0.7, 0.7), tint=(f, f, f), shade=0.6)
 @cell(9)
 def umbel(c):
     # heads of five-petalled florets, white (the plant colours them)
@@ -259,31 +259,31 @@ def grass(c):
 @cell(11)
 def straw(c):
     # dry summer grass gone to seed
-    D = dyed(GRASS(), (0.40, 0.315, 0.150), 0.25, 0.8); P = dyed(GRASS(), (0.17, 0.185, 0.060), 0.5); blades(c, D * 4 + P, 90, (0.32, 0.72), 0.33, lambda R: (1, 1, 1), width=0.55)
-    H = dyed(slim(pieces('Foliage002'), 0.2) + slim(pieces('Foliage004'), 0.3), (0.42, 0.32, 0.165), 0.5); blades(c, H, 40, (0.55, 0.97), 0.33, lambda R: (1, 1, 1), lean=0.6, width=0.95, shade=0.2)
+    D = dyed(GRASS(), (0.36, 0.300, 0.170), 0.25, 0.8); P = dyed(GRASS(), (0.17, 0.185, 0.060), 0.5); blades(c, D * 4 + P, 90, (0.32, 0.72), 0.33, lambda R: (1, 1, 1), width=0.55)
+    H = dyed(slim(pieces('Foliage002'), 0.2) + slim(pieces('Foliage004'), 0.3), (0.37, 0.300, 0.180), 0.5); blades(c, H, 40, (0.55, 0.97), 0.33, lambda R: (1, 1, 1), lean=0.6, width=0.95, shade=0.2)
 @cell(12, 2)
 def frond(c):
-    # a palm leaf two cells long, base at the left: a midrib with some sixty leaflets a side
-    R = c.R; P = dyed(slim(pieces('Foliage008') + pieces('Foliage001'), 0.16), (0.085, 0.125, 0.040), 0.5); y0 = c.h / 2; L = c.w * 0.90
+    # a palm leaf two cells long, base at the left: a midrib with some ninety leaflets a side
+    R = c.R; P = dyed(slim(pieces('Foliage008') + pieces('Foliage001'), 0.16), (0.074, 0.116, 0.036), 0.5); y0 = c.h / 2; L = c.w * 0.90
     for lay in range(2):
-        for i in range(30):
-            t = 0.02 + 0.97 * (i + lay * 0.5) / 30; x = t * L
+        for i in range(46):
+            t = 0.02 + 0.97 * (i + lay * 0.5) / 46; x = t * L
             for sd in (-1, 1):
                 ln = c.h * 0.48 * min(1.0, 0.32 + t * 3.2) * (1 - 0.72 * max(0, (t - 0.35) / 0.65) ** 1.5) * U(R, 0.86, 1.03); a = -math.pi / 2 + sd * (1.05 - 0.6 * t) * U(R, 0.92, 1.08) + (0.05 if lay else -0.04); f = (0.72, 1.0)[lay] * U(R, 0.82, 1.18)
-                c.leaf(P[R.randint(len(P))], x, y0, a, ln, pitch=U(R, -0.35, 0.1), roll=sd * U(R, 0.2, 0.8), tint=(f, f, f), under=(1.1, 1.1, 1.1), width=0.5 * c.h * 0.5 / ln, shade=0.25)
+                c.leaf(P[R.randint(len(P))], x, y0, a, ln, pitch=U(R, -0.35, 0.1), roll=sd * U(R, 0.2, 0.8), tint=(f, f, f), under=(1.1, 1.1, 1.1), width=0.66 * c.h * 0.5 / ln, shade=0.25)
     c.stem([(0, y0), (L * 0.5, y0), (L * 0.99, y0)], 13, 3, (0.30, 0.30, 0.12))
 @cell(14)
 def broom(c):
     # rush-like green rods with pea flowers near their ends
-    R = c.R; P = pieces('LeafSet018'); m = P[0].mean; yel = np.array([0.80, 0.52, 0.015]) / m
+    R = c.R; P = pieces('LeafSet018'); m = P[0].mean; yel = np.array([0.70, 0.47, 0.03]) / m
     for lay in range(3):
         v = (0.5, 0.75, 1.0)[lay]
         for k in range(20):
             a0 = U(R, -0.75, 0.75); cv = curve(c.w * (0.5 + U(R, -0.13, 0.13)), c.h * U(R, 0.0, 0.12), a0, c.h * U(R, 0.6, 0.88), U(R, -0.35, 0.35)); g = v * U(R, 0.85, 1.15); c.stem([p[:2] for p in cv], 4.2, 2.0, np.array([0.085, 0.13, 0.035]) * g, shade=0.25)
-            if R.rand() < 0.75:
-                for i in range(7):
-                    x, y, a = at(cv, 0.52 + 0.48 * (i + R.rand() * 0.6) / 7)
-                    for q in range(2): f = v * U(R, 0.8, 1.15); c.leaf(P[R.randint(3)], x, y, a + (1 if (i + q) % 2 else -1) * U(R, 0.5, 1.2), c.w * U(R, 0.034, 0.05), pitch=U(R, -0.6, 0.3), roll=U(R, -0.7, 0.7), tint=tuple(yel * f), width=2.4, shade=0.3)
+            if R.rand() < 0.5:
+                for i in range(10):
+                    x, y, a = at(cv, 0.45 + 0.55 * (i + R.rand() * 0.6) / 10)
+                    for q in range(2): f = v * U(R, 0.8, 1.15); c.leaf(P[R.randint(3)], x, y, a + (1 if (i + q) % 2 else -1) * U(R, 0.5, 1.2), c.w * U(R, 0.022, 0.034), pitch=U(R, -0.6, 0.3), roll=U(R, -0.7, 0.7), tint=tuple(yel * f), width=2.2, shade=0.4)
 @cell(15)
 def rosemary(c):
     # upright shoots set all round with short narrow leaves, a few pale blue flowers

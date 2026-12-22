@@ -226,6 +226,15 @@
       for (j = Math.max(0, Math.ceil((p.z0 - hf.z0) / hf.cell)); j < hf.nz && hf.z0 + j * hf.cell < p.z1; j++) for (i = Math.max(0, Math.ceil((p.x0 - hf.x0) / hf.cell)); i < hf.nx && hf.x0 + i * hf.cell < p.x1; i++) if (L.bed[j * hf.nx + i] > 1 && p.sd(hf.x0 + i * hf.cell, hf.z0 + j * hf.cell) > -0.5) L.bed[j * hf.nx + i] = 1;
     });
   };
+  // draw the land a few centimetres (cm) lower along a path [[x, z], ...] laid on it, out to `w` metres from its middle
+  K.sinkUnder = function (P, w, cm) {
+    var L = K.land, hf = L.hf, i, j, k;
+    for (k = 0; k < P.length - 1; k++) {
+      var a = P[k], b = P[k + 1], x0 = Math.min(a[0], b[0]) - w, x1 = Math.max(a[0], b[0]) + w, z0 = Math.min(a[1], b[1]) - w, z1 = Math.max(a[1], b[1]) + w;
+      for (j = Math.max(0, Math.ceil((z0 - hf.z0) / hf.cell)); j < hf.nz && hf.z0 + j * hf.cell <= z1; j++) for (i = Math.max(0, Math.ceil((x0 - hf.x0) / hf.cell)); i < hf.nx && hf.x0 + i * hf.cell <= x1; i++)
+        if (K.segDist(hf.x0 + i * hf.cell, hf.z0 + j * hf.cell, a[0], a[1], b[0], b[1]).d < w) L.bed[j * hf.nx + i] = Math.max(L.bed[j * hf.nx + i], cm);
+    }
+  };
   // a line of pale stones let into paving: P [[x, z], ...]
   K.inlay = function (P, w, mat, col) { K.keepDraws(0, function () { B.ribbon(mat || 'dressed', P.map(function (p) { return { x: p[0], z: p[1] }; }), w, { cls: 'flat', lift: 0.012, uvs: 1.5, cols: [-w / 2, w / 2], col: col || C('#b9b1a0') }); }); };
   K.onPaved = function (x, z, pad) { return K.PAVE.some(function (p) { return !p.loose && x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1 && p.sd(x, z) > -pad; }); };
@@ -420,6 +429,18 @@
   };
   // the round kerb of a bed left open in paving
   K.kerb = function (x, z, y, r) { B.geo('dressed', lathe('kerb', [[1.1, -0.2], [1.1, 0.13], [1.08, 0.15], [0.94, 0.15], [0.92, 0.13], [0.92, -0.2]], 22), x, y, z, 0, r, 1, r, STONE, { cls: 'shell', uScale: r * 4, vScale: 0.6, uvs: 1.6 }); };
+  // The bed of a tree that stands in paving: a round kerb with earth in it, level, so on a slope its lower side is a small
+  // wall. Returns the height of the earth, or null where the ground is too steep for one.
+  K.BEDS = [];
+  K.treeBed = function (x, z, r, y) {
+    var lo = 1e9, hi = -1e9, i, n = 16, h; for (i = 0; i < 8; i++) { h = y == null ? W.terrainH(x + Math.cos(i * PI / 4) * r * 1.1, z + Math.sin(i * PI / 4) * r * 1.1) : y; lo = Math.min(lo, h); hi = Math.max(hi, h); }
+    if (hi - lo > 0.8) return null;
+    K.quiet(function () { K.kerb(x, z, hi, r); if (hi - lo > 0.12) B.geo('dressed', lathe('kerbwall', [[1.1, -1], [1.1, 0]], 22), x, hi, z, 0, r, 1, r, STONE, { cls: 'shell', uScale: r * 4, vScale: 0.62, uvs: 1.6 }); });
+    var bk = B.bucket('earth', x, z, 'detail'), e = hi + 0.09, c = { x: x, y: e + 0.05, z: z }, P = []; for (i = 0; i <= n; i++) P.push({ x: x + Math.cos(i / n * PI * 2) * r * 0.95, y: e - 0.02, z: z + Math.sin(i / n * PI * 2) * r * 0.95 });
+    for (i = 0; i < n; i++) { var a = P[i + 1], b = P[i]; B.tri(bk, c, a, b, [c.x / 1.7, c.z / 1.7, a.x / 1.7, a.z / 1.7, b.x / 1.7, b.z / 1.7]); }
+    if (hi - lo > 0.2) W.addBox({ x: x, z: z, y0: lo - 0.3, y1: hi + 0.1, hx: r * 0.85, hz: r * 0.85, mat: 'stone', kind: 'bed' });
+    K.BEDS.push([x, z, r]); return e;
+  };
   // the round mirror on the outside of a blind bend
   function mirror(x, z, y, nx, nz) {
     var yaw = Math.atan2(nx, nz), o = { cls: 'detail', pitch: PI / 2 + 0.12 }; pole(x, z, y, 2.5);

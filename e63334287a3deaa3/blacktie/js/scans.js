@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   var T = THREE, S = RP.Scans = {};
-  var DIR = 'assets/tex/', VERSION = 2;
+  var DIR = 'assets/tex/', VERSION = 3;
   S.L = [
     ['plaster', 3, 0.3984, 0.3920, 0.3719, 0.70],
     ['aged', 3, 0.6140, 0.4825, 0.3459, 0.62],
@@ -36,7 +36,8 @@
     ['lawn', 1.6, 0.1115, 0.1405, 0.0305, 0.26],
     ['pebbles', 2.2, 0.1826, 0.1536, 0.1222, 0.81],
     ['bark', 2.1, 0.1702, 0.1349, 0.1055, 0.69],
-    ['palmbark', 1.3, 0.3235, 0.2714, 0.2161, 0.70]
+    ['palmbark', 1.3, 0.3235, 0.2714, 0.2161, 0.70],
+    ['pinebark', 2, 0.1209, 0.0773, 0.0472, 0.71]
   ];
   S.id = {}; S.L.forEach(function (l, i) { S.id[l[0]] = i; });
   S.size = function (name) { return S.L[S.id[name]][1]; };

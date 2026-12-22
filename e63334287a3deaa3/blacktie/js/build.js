@@ -212,7 +212,7 @@
   // A strip along a line: roads, lanes, paths. pts [{x, z, y?}]: it lies on the ground (what people stand on) unless y is
   // given. opts: col, lift, uvs, cls; cols: where its lengthwise lines run, in metres from the middle, left to right
   // (as many as a strip that wide needs, unless given); centre: u counts from the middle; skirt: its rims turn down
-  // this far; dense: the points are close enough together already
+  // this far; step: metres between its rows (2); dense: the points are close enough together already
   B.ribbon = function (mat, pts, width, opts) {
     opts = opts || {};
     var col = opts.col || WHITE, lift = opts.lift == null ? 0.015 : opts.lift, us = opts.uvs || 2, hw = width / 2, rs = [], cols = opts.cols, sk = opts.skirt || 0, dim = col.clone().multiplyScalar(0.6), i, j, k;
@@ -220,7 +220,7 @@
     if (opts.dense) rs = pts;
     else {
       for (i = 0; i < pts.length - 1; i++) {
-        var a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 2));
+        var a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (opts.step || 2)));
         for (k = 0; k < n; k++) { var t = k / n; rs.push({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, y: a.y != null && b.y != null ? a.y + (b.y - a.y) * t : null }); }
       }
       rs.push(pts[pts.length - 1]);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack the scanned surfaces (fetch.py) into the files the game loads.
 
-    python3 -I pack.py <folder fetch.py filled> <out: blacktie/assets/tex>      (needs numpy and Pillow)
+    python3 -I pack.py <folder fetch.py filled> <out: blacktie/assets/tex> [only these layers, with commas]     (needs numpy and Pillow)
 
 For each layer of layers.json, a picture of three squares under each other (Medium 512, High 1024):
     1  colour, with the crevice shading (ambient occlusion) multiplied in
@@ -62,6 +62,8 @@ def main():
     os.makedirs(out, exist_ok=True)
     total = {}
     for l in json.load(open(os.path.join(HERE, 'layers.json'))):
+        if len(sys.argv) > 3 and l['name'] not in sys.argv[3].split(','):
+            continue
         d = os.path.join(src, l['name'])
         col = lin(load(d + '/color.jpg', 3))
         ao = load(d + '/ao.jpg', 1) if os.path.exists(d + '/ao.jpg') else np.ones_like(col[..., :1])

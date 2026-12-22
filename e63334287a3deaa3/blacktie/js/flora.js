@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   var T = THREE, M = RP.M, F = RP.Flora = {}, TAU = Math.PI * 2;
-  var DIR = 'assets/tex/', VERSION = 1;
+  var DIR = 'assets/tex/', VERSION = 2;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function lerp3(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
@@ -47,7 +47,7 @@
 
   // ------------------------------------------------------------------ building models
   // A model under construction. Kinds of surface: 0 a leaf card, cut out · 1 a leafy mass (the same pictures, nothing
-  // cut) · 2 bark · 3 palm trunk · 4 plain colour. Colours are linear; for 0 and 1 they multiply the picture.
+  // cut) · 2 bark · 3 palm trunk · 4 plain colour · 5 pine bark. Colours are linear; for 0 and 1 they multiply the picture.
   function Geo() { this.p = []; this.n = []; this.c = []; this.u = []; this.f = []; this.i = []; this.w = []; this.k = 0; this.sparse = false; }
   Geo.prototype.v = function (x, y, z, nx, ny, nz, c, m, u, v, kind, flut, gloss) {
     this.p.push(x, y, z); this.n.push(nx, ny, nz); this.c.push(c[0] * m, c[1] * m, c[2] * m); this.u.push(u, v); this.f.push(flut || 0, kind, gloss || 0); this.w.push(this.sparse ? 1 : 0);
@@ -73,7 +73,7 @@
 
   // Wood: a trunk or limb that follows a curve through pts and tapers from r0 to r1. o: c its colour, rad and tub how
   // finely it is built, tile metres of bark a repeat, flare how far the foot spreads into roots, knob lumpiness, pow
-  // where along it the taper happens, kind the surface (2 bark, 3 palm)
+  // where along it the taper happens, kind the surface (2 bark, 3 palm, 5 pine)
   var _c = new T.Vector3(), _d = new T.Vector3(), _a = new T.Vector3(), _b = new T.Vector3();
   function wood(g, pts, r0, r1, o) {
     var cv = new T.CatmullRomCurve3(pts.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); })), rad = o.rad || 5, tub = o.tub || 2, tile = o.tile || 1.4, len = cv.getLength();
@@ -91,55 +91,74 @@
     }
     for (j = 0; j < tub; j++) for (k = 0; k < rad; k++) { var a = base + j * (rad + 1) + k; g.q(a, a + 1, a + rad + 2, a + rad + 1); }
   }
-  // the dark heart of a crown: a lump of the same foliage with nothing cut out. det 1 near, 0 further off, -1 the plainest
-  function heart(g, r, det, x, y, z, sy, o, shade) {
-    var s = det < 0 ? new T.OctahedronGeometry(r, 0) : new T.IcosahedronGeometry(r, det), P = s.attributes.position, map = {}, R = rect(o.cell), um = (R[0] + R[2]) / 2, vm = (R[1] + R[3]) / 2, i, ids = [];
-    var ky = o.y0 == null ? 0 : o.y0, kh = (o.y1 == null ? 1 : o.y1) - ky;
-    for (i = 0; i < P.count; i++) {
-      var a = P.getX(i) / r, b = P.getY(i) / r, c = P.getZ(i) / r, key = Math.round(a * 50) + '|' + Math.round(b * 50) + '|' + Math.round(c * 50), id = map[key];
-      if (id == null) {
-        var f = det < 1 ? 1 : 0.88 + 0.24 * h3(a * 3 + x, b * 3 + y, c * 3 + z), px = a * f * r + x, py = b * f * r * sy + y, pz = c * f * r + z;
-        if (o.floor != null) py = Math.max(py, o.floor);
-        var wx = px - o.c[0], wy = py - o.c[1], wz = pz - o.c[2], wl = Math.sqrt(wx * wx + wy * wy + wz * wz) || 1, t = clamp((py - ky) / kh, 0, 1);
-        id = map[key] = g.v(px, py, pz, a * 0.45 + wx / wl * 0.55, b * 0.45 + wy / wl * 0.55 + 0.14, c * 0.45 + wz / wl * 0.55, lerp3(o.lo, o.hi, t * 0.6), shade * (0.62 + 0.38 * clamp(b * 0.6 + 0.6, 0, 1)), um + (a + c * 0.5) * 0.07, vm + (b + c * 0.35) * 0.07, 1, 0, 0);
-      }
-      ids.push(id);
-    }
-    for (i = 0; i < ids.length; i++) g.i.push(ids[i]);
-    s.dispose();
-  }
-  // Leaf cards scattered over a ball. o: R random, n how many, x y z rx ry rz the ball, s half a card's width (sy: half its
-  // height), cell, lo and hi (colour at the crown's foot and top, y0..y1), c the crown's centre, up lean towards the
-  // top, flat how far cards lie level, r0..r1 how deep in the ball they sit, tilt how far they turn from facing out,
-  // floor none below this height, avoid other lumps (none where it would be buried in one), flower a petal colour,
-  // fold bend each card along its middle by this angle, so it is never a thin line from the side, own how far a lump is
-  // lit by itself rather than as part of the crown, upr keep the picture upright, wavering this much
-  function cards(g, o) {
-    var R = o.R, n = o.n, cr = o.c || [o.x, o.y, o.z], q = rect(o.cell), flat = o.flat || 0, tilt = o.tilt == null ? 1.5 : o.tilt, r0 = o.r0 == null ? 0.78 : o.r0, r1 = o.r1 == null ? 1.02 : o.r1;
-    var spin = R() * TAU, cf = Math.cos(o.fold || 0), sf = Math.sin(o.fold || 0), du = (q[2] - q[0]) / 2, dv = (q[3] - q[1]) / 2, um = q[0] + du, vm = q[1] + dv, k, j;
+  // A crown: leaf cards, gathered in a list before anything is built. So each can be shaded by the leaves round it (how much
+  // of the sky reaches it through them) and lit as part of the whole, and a plant further off is the same plant with fewer,
+  // larger cards. o: cell the picture, lo and hi its colour (times the picture) where no sky and where the whole sky reaches
+  // it, c the crown's middle, s half a card's width, gloss, thick how much the leaves shade each other, up how far
+  // cards lean to the light, keep the share of cards kept at each level
+  function Crown(R, o) { this.R = R; this.o = o; this.l = []; }
+  Crown.prototype.card = function (x, y, z, nx, ny, nz, q) {
+    var R = this.R, o = this.o, l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1, k = 0.82 + R() * 0.36, a = R(), f = R() < 0.5 ? 1 : -1, h = R(), m = R(); q = q || o;
+    this.l.push({ x: x, y: y, z: z, nx: nx / l, ny: ny / l, nz: nz / l, s: (q.s || o.s) * k, t: (q.tall || o.tall || 1), a: a, f: f, h: (h - 0.5) * 0.1, m: 0.9 + m * 0.2, cell: q.cell || o.cell, fl: q.flower || null, up: o.upr });
+  };
+  // n cards over a ball: radius r, sy its squash. q: d0 and d1 how far down and up it is covered (-1 its foot, 1 its top), r0 and
+  // r1 how deep the cards sit, tilt how far they turn from facing out, avoid other balls (nothing where it would be buried)
+  Crown.prototype.ball = function (x, y, z, r, sy, n, q) {
+    var R = this.R, o = this.o, d0 = q.d0 == null ? -1 : q.d0, d1 = q.d1 == null ? 1 : q.d1, r0 = q.r0 == null ? 0.74 : q.r0, r1 = q.r1 == null ? 1 : q.r1, tilt = q.tilt == null ? 0.8 : q.tilt, spin = R() * TAU, k, j;
     for (k = 0; k < n; k++) {
-      // spread evenly round the ball (a sunflower spiral), so no bald patch shows the heart
-      var dy = 1 - 2 * (k + 0.5) / n, rad = Math.sqrt(Math.max(0, 1 - dy * dy)), ph = k * 2.39996 + spin, dx = Math.cos(ph) * rad + (R() - 0.5) * 0.3, dz = Math.sin(ph) * rad + (R() - 0.5) * 0.3;
-      dy += (o.up || 0) + (R() - 0.5) * 0.3; var l = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1; dx /= l; dy /= l; dz /= l;
-      var rr = r0 + R() * (r1 - r0), px = o.x + dx * o.rx * rr, py = o.y + dy * o.ry * rr, pz = o.z + dz * o.rz * rr, ra = R(), rb = R(), rc = R(), rd = R(), re = R(), rf = R(), rs = R(), fu = R() < 0.5 ? 1 : -1, bur = false;
-      if (o.floor != null && py < o.floor) continue;
-      if (o.avoid) for (j = 0; j < o.avoid.length; j++) { var av = o.avoid[j]; if (av === o.self) continue; var ex = (px - av[0]) / av[3], ey = (py - av[1]) / (av[3] * (av[4] || 1)), ez = (pz - av[2]) / av[3]; if (ex * ex + ey * ey + ez * ez < 0.36) { bur = true; break; } }
-      if (bur) continue;
-      var nx = dx * (1 - flat) + (ra - 0.5) * tilt, ny = dy * (1 - flat) + flat + (rb - 0.5) * tilt, nz = dz * (1 - flat) + (rc - 0.5) * tilt, ax, ay, az, bx, by, bz, ct, st;
-      if (o.upr != null) ny *= 0.35;
-      l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l;
-      if (o.upr != null) { bx = -nx * ny; by = 1 - ny * ny; bz = -nz * ny; l = Math.sqrt(bx * bx + by * by + bz * bz) || 1; bx /= l; by /= l; bz /= l; ax = by * nz - bz * ny; ay = bz * nx - bx * nz; az = bx * ny - by * nx; rd = (rd - 0.5) * o.upr / TAU; }
-      else { ax = ny * 0.37 - nz * 0.61; ay = nz * 0.7 - nx * 0.37; az = nx * 0.61 - ny * 0.7; l = Math.sqrt(ax * ax + ay * ay + az * az) || 1; ax /= l; ay /= l; az /= l; bx = ny * az - nz * ay; by = nz * ax - nx * az; bz = nx * ay - ny * ax; }
-      ct = Math.cos(rd * TAU); st = Math.sin(rd * TAU); var tx = ax * ct + bx * st, ty = ay * ct + by * st, tz = az * ct + bz * st; bx = bx * ct - ax * st; by = by * ct - ay * st; bz = bz * ct - az * st; ax = tx; ay = ty; az = tz;
-      var own = o.own || 0, sz = 0.78 + rs * 0.5, s = o.s * sz, s2 = (o.sy || o.s) * sz, t = lerp(clamp((py - o.y0) / (o.y1 - o.y0), 0, 1), clamp(dy * 0.6 + 0.5, 0, 1), own), dep = 0.55 + 0.45 * clamp((rr - 0.45) / 0.5, 0, 1), hue = o.flower ? 0 : (rf - 0.5) * 0.14;
-      var c = o.flower || lerp3(o.lo, o.hi, t * t * (3 - 2 * t)), m = o.flower ? 0.88 + re * 0.22 : (0.86 + re * 0.28) * dep;
-      c = [c[0] * (1 + hue), c[1], c[2] * (1 - hue)];
-      var sx = px - cr[0], sy = py - cr[1], szz = pz - cr[2]; l = Math.sqrt(sx * sx + sy * sy + szz * szz) || 1; var wc = 0.7 - 0.45 * own;
-      sx = sx / l * wc + dx * (1 - wc); sy = sy / l * wc + dy * (1 - wc) + (o.flower ? 0.5 : 0.2); szz = szz / l * wc + dz * (1 - wc);
-      card(g, px, py, pz, ax, ay, az, bx, by, bz, nx, ny, nz, s, s2, o.fold ? 1 : 0, cf, sf, sx, sy, szz, c, m, um, vm, du * fu, dv, o.gloss);
+      var dy = d0 + (d1 - d0) * (k + 0.5) / n + (R() - 0.5) * 0.2, h = Math.sqrt(Math.max(0, 1 - dy * dy)), a = spin + k * 2.39996 + (R() - 0.5) * 0.5, dx = Math.cos(a) * h, dz = Math.sin(a) * h, rr = r * (r0 + R() * (r1 - r0));
+      var px = x + dx * rr, py = y + dy * rr * sy, pz = z + dz * rr, bur = false, t1 = R() - 0.5, t2 = R() - 0.5, t3 = R() - 0.5;
+      if (o.floor != null && py < o.floor) py = o.floor + (o.floor - py) * 0.3;
+      if (q.avoid) for (j = 0; j < q.avoid.length; j++) { var v = q.avoid[j]; if (v === q.self) continue; var ex = (px - v[0]) / v[3], ey = (py - v[1]) / (v[3] * (v[4] || 1)), ez = (pz - v[2]) / v[3]; if (ex * ex + ey * ey + ez * ez < 0.42) { bur = true; break; } }
+      if (!bur) this.card(px, py, pz, dx + t1 * tilt, dy / Math.max(0.5, sy) + t2 * tilt + (o.up || 0), dz + t3 * tilt, q);
     }
+  };
+  // Leaf per cubic metre on a grid, and from it, at any point: how much of the sky is seen from there, and which way is out
+  function field(l, thick) {
+    var a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9], i, j, k, q;
+    l.forEach(function (c) { var p = [c.x, c.y, c.z]; for (i = 0; i < 3; i++) { a[i] = Math.min(a[i], p[i]); b[i] = Math.max(b[i], p[i]); } });
+    var h = Math.max(0.05, Math.max(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 26), n = [0, 1, 2].map(function (i) { return Math.ceil((b[i] - a[i]) / h) + 5; }), D = new Float32Array(n[0] * n[1] * n[2]), B = new Float32Array(D.length);
+    function at(x, y, z) { var i = Math.floor((x - a[0]) / h) + 2, j = Math.floor((y - a[1]) / h) + 2, k = Math.floor((z - a[2]) / h) + 2; return i < 0 || j < 0 || k < 0 || i >= n[0] || j >= n[1] || k >= n[2] ? -1 : (k * n[1] + j) * n[0] + i; }
+    l.forEach(function (c) { if (c.fl) return; var A = 0.5 * 2.2 * c.s * c.s * c.t / (h * h * h) / 7 * thick, r = c.s * 0.55; [[0, 0, 0], [r, 0, 0], [-r, 0, 0], [0, r, 0], [0, -r, 0], [0, 0, r], [0, 0, -r]].forEach(function (d) { q = at(c.x + d[0], c.y + d[1], c.z + d[2]); if (q >= 0) D[q] += A; }); });
+    for (k = 1; k < n[2] - 1; k++) for (j = 1; j < n[1] - 1; j++) for (i = 1; i < n[0] - 1; i++) { q = (k * n[1] + j) * n[0] + i; var sx = n[0], sz = n[0] * n[1]; B[q] = D[q] * 0.28 + (D[q - 1] + D[q + 1] + D[q - sx] + D[q + sx] + D[q - sz] + D[q + sz]) * 0.12; }
+    function den(x, y, z) { var q = at(x, y, z); return q < 0 ? 0 : B[q]; }
+    var DIR = [[0, 1, 0, 0.28]], e = 0.7071; for (i = 0; i < 4; i++) { var w = i * TAU / 4 + 0.4; DIR.push([Math.cos(w) * e, e, Math.sin(w) * e, 0.13], [Math.cos(w + 0.8), 0.05, Math.sin(w + 0.8), 0.05]); }
+    return {
+      sky: function (x, y, z) { var v = 0; for (var d = 0; d < DIR.length; d++) { var u = DIR[d], t = 0; for (var s = 1; s < 26; s++) { var q = at(x + u[0] * h * s, y + u[1] * h * s, z + u[2] * h * s); if (q < 0) break; t += B[q]; if (t * h > 5) break; } v += u[3] * Math.exp(-t * h); } return v; },
+      out: function (x, y, z, o) { var r = h * 1.6; o[0] = den(x - r, y, z) - den(x + r, y, z); o[1] = den(x, y - r, z) - den(x, y + r, z); o[2] = den(x, y, z - r) - den(x, y, z + r); var m = Math.sqrt(o[0] * o[0] + o[1] * o[1] + o[2] * o[2]); if (m > 1e-5) { o[0] /= m; o[1] /= m; o[2] /= m; } return m; }
+    };
   }
-  // one card: its middle, its two edges a and b, its face n, half sizes, the light normal (sx, sy, sz)
+  // n of the cards, spread as evenly as they go: each next one is the furthest from all those chosen
+  function spread(l, n) {
+    var d = new Float32Array(l.length).fill(1e9), out = [], c = l[0], i, b;
+    while (out.length < n) { out.push(c); b = -1; for (i = 0; i < l.length; i++) { var q = l[i], e = (q.x - c.x) * (q.x - c.x) + (q.y - c.y) * (q.y - c.y) + (q.z - c.z) * (q.z - c.z); if (e < d[i]) d[i] = e; if (b < 0 || d[i] > d[b]) b = i; } c = l[b]; }
+    return out;
+  }
+  var KEEP = [1, 0.42, 0.17, 0.075], _o = [0, 0, 0];
+  Crown.prototype.build = function (g, lod) {
+    var o = this.o, F0 = field(this.l, o.thick || 1), sets = {}, C = o.c || [0, 0, 0], fold = lod === 0 ? (o.fold == null ? 0.35 : o.fold) : 0, cf = Math.cos(fold), sf = Math.sin(fold), keep = (o.keep || KEEP)[lod], turn = [0, 0.15, 0.35, 0.5][lod];
+    this.l.forEach(function (c) { var k = c.cell + (c.fl ? 1 : 0); (sets[k] = sets[k] || []).push(c); });
+    Object.keys(sets).forEach(function (key) {
+      var S = sets[key], n = Math.min(S.length, Math.max(lod > 2 ? 5 : 8, Math.round(S.length * keep))), gr = Math.sqrt(S.length / n) * [1, 0.95, 0.9, 0.84][lod], q = rect(S[0].cell), du = (q[2] - q[0]) / 2, dv = (q[3] - q[1]) / 2, um = q[0] + du, vm = q[1] + dv;
+      if (n < S.length) S = spread(S, n);
+      S.forEach(function (c) {
+        var nx = c.nx, ny = c.ny, nz = c.nz, ax, ay, az, bx, by, bz, l, a = c.a, s = c.s * gr, s2 = s * c.t, id = [], rows = fold ? 3 : 2, j, e, fl = c.fl;
+        if (turn && F0.out(c.x, c.y, c.z, _o) > 1e-5) { nx = lerp(nx, _o[0], turn); ny = lerp(ny, _o[1], turn); nz = lerp(nz, _o[2], turn); l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l; }
+        if (c.up != null) { ny *= 0.35; l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l; bx = -nx * ny; by = 1 - ny * ny; bz = -nz * ny; l = Math.sqrt(bx * bx + by * by + bz * bz) || 1; bx /= l; by /= l; bz /= l; ax = by * nz - bz * ny; ay = bz * nx - bx * nz; az = bx * ny - by * nx; a = (a - 0.5) * c.up / TAU; }
+        else { ax = ny * 0.37 - nz * 0.61; ay = nz * 0.7 - nx * 0.37; az = nx * 0.61 - ny * 0.7; l = Math.sqrt(ax * ax + ay * ay + az * az) || 1; ax /= l; ay /= l; az /= l; bx = ny * az - nz * ay; by = nz * ax - nx * az; bz = nx * ay - ny * ax; }
+        var ct = Math.cos(a * TAU), st = Math.sin(a * TAU), tx = ax * ct + bx * st, ty = ay * ct + by * st, tz = az * ct + bz * st; bx = bx * ct - ax * st; by = by * ct - ay * st; bz = bz * ct - az * st; ax = tx; ay = ty; az = tz;
+        g.sparse = !!fl;
+        for (j = 0; j < rows; j++) for (e = -1; e <= 1; e += 2) {
+          var qy = fold ? j - 1 : j * 2 - 1, b = qy * cf * s2, d = -Math.abs(qy) * sf * s2, w = e * s, x = c.x + ax * w + bx * b + nx * d, y = c.y + ay * w + by * b + ny * d, z = c.z + az * w + bz * b + nz * d;
+          var V = clamp(F0.sky(lerp(c.x, x, 0.7), lerp(c.y, y, 0.7), lerp(c.z, z, 0.7)) * 1.18, 0, 1), has = F0.out(x, y, z, _o) > 1e-5, ox = x - C[0], oy = y - C[1], oz = z - C[2]; l = Math.sqrt(ox * ox + oy * oy + oz * oz) || 1;
+          var hx = (has ? _o[0] * 0.55 : 0) + ox / l * 0.5 + nx * 0.2, hy = (has ? _o[1] * 0.55 : 0) + oy / l * 0.5 + ny * 0.2 + (fl ? 0.5 : 0.22), hz = (has ? _o[2] * 0.55 : 0) + oz / l * 0.5 + nz * 0.2, col = fl || lerp3(o.lo, o.hi, V);
+          id.push(g.v(x, y, z, hx, hy, hz, fl ? col : [col[0] * (1 + c.h), col[1], col[2] * (1 - c.h)], c.m * (fl ? 0.55 + 0.45 * V : 0.4 + 0.6 * V), um + e * du * 0.985 * c.f, vm + qy * dv * 0.985, 0, Math.min(1, s), fl ? 0 : (o.gloss == null ? 0.5 : o.gloss) * (0.3 + 0.7 * V)));
+        }
+        g.q(id[0], id[1], id[3], id[2]); if (fold) g.q(id[2], id[3], id[5], id[4]); g.sparse = false;
+      });
+    });
+  };
+  // one card built straight away: its middle, its two edges a and b, its face n, half sizes, the light normal (sx, sy, sz)
   function card(g, px, py, pz, ax, ay, az, bx, by, bz, nx, ny, nz, s, s2, fold, cf, sf, sx, sy, sz, c, m, um, vm, du, dv, gloss) {
     var rows = fold ? 3 : 2, id = [], j, e;
     for (j = 0; j < rows; j++) for (e = -1; e <= 1; e += 2) {
@@ -148,19 +167,16 @@
     }
     g.q(id[0], id[1], id[3], id[2]); if (fold) g.q(id[2], id[3], id[5], id[4]);
   }
-  // A crown: lumps [x, y, z, r, squash], each a heart wrapped in cards. lod 0 is the plant beside you (small cards, many),
-  // 3 the far distance (a few big cards round a big heart). o: what cards() takes, and size, dens: card size and number,
-  // hs: the heart's share, fleck: [colour, share, cell, size] for blossom
-  function crown(g, lod, R, lumps, o) {
-    var K = [0.4, 0.58, 0.66, 0.72][lod] * (o.size || 1), hs = [0.62, 0.6, 0.64, 0.72][lod] * (o.hs || 1);
+  // A bush: a crown over lumps [x, y, z, r, squash]. o: as Crown, and dens the number of cards, tilt, fleck: [colour, share,
+  // size] for blossom
+  function bush(g, lod, R, lumps, o) {
+    var C = new Crown(R, o);
     lumps.forEach(function (L) {
-      var x = L[0], y = L[1], z = L[2], r = L[3], sy = L[4] || 1, s = r * K;
-      if (o.hs !== 0) heart(g, r * hs, lod === 0 ? 1 : lod === 3 ? -1 : 0, x, y, z, sy, o, [0.42, 0.48, 0.62, 0.75][lod]);
-      var n = Math.max(lod > 1 ? 4 : 8, Math.round((o.dens || 1) * [7, 6.2, 5.8, 5.6][lod] * r * r / (s * s) * (0.55 + 0.45 * sy)));
-      var q = { R: R, n: n, x: x, y: y, z: z, rx: r, ry: r * sy, rz: r, s: s, sy: o.tall ? s * o.tall : 0, cell: o.cell, lo: o.lo, hi: o.hi, y0: o.y0, y1: o.y1, c: o.c, up: o.up, flat: o.flat, tilt: (o.tilt == null ? 1.5 : o.tilt) * [1, 0.9, 0.62, 0.5][lod], own: o.own, floor: o.floor, avoid: lod < 2 ? lumps : null, self: L, fold: lod ? 0 : 0.45, upr: o.upr, gloss: o.gloss };
-      cards(g, q);
-      if (o.fleck) { q.n = Math.max(2, Math.round(n * o.fleck[1])); q.cell = o.fleck[2]; q.s = o.fleck[4] || s * (o.fleck[3] || 0.8); q.sy = 0; q.flower = o.fleck[0]; q.r0 = 0.96; q.r1 = 1.1; q.tilt = 0.45; q.gloss = 0; g.sparse = true; cards(g, q); g.sparse = false; }
+      var r = L[3], sy = L[4] || 1, n = Math.max(5, Math.round((o.dens || 1) * 5.2 * r * r * (0.5 + 0.5 * sy) / (o.s * o.s * (o.tall || 1))));
+      C.ball(L[0], L[1], L[2], r, sy, n, { avoid: lumps, self: L, tilt: o.tilt }); C.ball(L[0], L[1], L[2], r * 0.55, sy, Math.ceil(n * 0.22), { tilt: 1.6 });
+      if (o.fleck) C.ball(L[0], L[1], L[2], r, sy, Math.max(2, Math.round(n * o.fleck[1])), { avoid: lumps, self: L, tilt: 0.5, r0: 0.98, r1: 1.1, d0: -0.3, cell: 'umbel', s: o.fleck[2], flower: o.fleck[0] });
     });
+    C.build(g, lod); return C;
   }
   // limbs from the trunk (tp(y): the point on it at height y; from, to: the span they leave) to the lumps
   function limbs(g, lod, R, lumps, tp, from, to, r0, o) {
@@ -210,20 +226,32 @@
   // ------------------------------------------------------------------ the plants (metres, at scale 1)
   var MODEL = {}, seedOf = {};
   function rng(k) { return M.rng(seedOf[k] || (seedOf[k] = 101 + 37 * Object.keys(seedOf).length)); }
-  var BARK = { pine: [0.185, 0.122, 0.088], cypress: [0.150, 0.110, 0.080], lemon: [0.165, 0.130, 0.095], olive: [0.215, 0.190, 0.155], vine: [0.130, 0.095, 0.065] };
+  var BARK = { pine: [0.165, 0.108, 0.074], pinelimb: [0.190, 0.108, 0.062], cypress: [0.150, 0.110, 0.080], lemon: [0.165, 0.130, 0.095], olive: [0.215, 0.190, 0.155], vine: [0.130, 0.095, 0.065] };
 
-  // Umbrella pine, 11.5 m: a tall bare trunk that forks high into limbs carrying a wide, shallow, many-lobed dome
+  // Umbrella pine, 11.6 m: a tall bare trunk, leaning a little, that opens high up into limbs like the ribs of an umbrella,
+  // and on them a wide, shallow dome of cushions of needles
   MODEL.pine = function (lod) {
-    var g = new Geo(), R = rng('pine'), i, L = [], a, tp = function (y) { return [0.12 * Math.sin(y * 0.55), y, 0.1 * Math.sin(y * 0.4 + 1)]; };
-    wood(g, [[0, -0.4, 0], tp(2.8), tp(5.6), tp(8.4), tp(9.6)], 0.33, 0.17, { rad: [11, 7, 5, 3][lod], tub: [12, 5, 3, 1][lod], flare: lod < 2 ? 0.45 : 0, knob: lod ? 0 : 0.1, c: BARK.pine, tile: 1.5 });
+    var g = new Geo(), R = rng('pine'), N = 31, P = [], i, k, a, M0 = [];
+    function tp(y) { var t = y / 9.4; return [0.62 * t * t - 0.2 * Math.sin(t * 4.4), y, 0.24 * Math.sin(t * 3.4)]; }
+    var hx = tp(9.4)[0], hz = tp(9.4)[2], C = new Crown(R, { cell: 'pine', lo: [0.4, 0.45, 0.5], hi: [1.28, 1.26, 1.08], s: 0.4, c: [hx, 8.2, hz], gloss: 0.2, up: 0.15, thick: 1.15 });
+    for (i = 0; i < N; i++) {
+      var q = Math.sqrt((i + 0.6) / N), th = i * 2.39996 + (R() - 0.5) * 0.5, rr = 3.05 * q * (1 + 0.1 * Math.sin(th * 2 + 1) + 0.07 * Math.sin(th * 3) + (R() - 0.5) * 0.14);
+      P.push([hx + Math.cos(th) * rr, 11.25 - 1.3 * Math.pow(q, 2.3) + (R() - 0.5) * 0.34, hz + Math.sin(th) * rr, lerp(0.98, 0.76, q) * (0.88 + R() * 0.26), 0.56]);
+    }
+    P.forEach(function (p) { C.ball(p[0], p[1], p[2], p[3], 0.56, 16, { d0: -0.25, tilt: 0.95, avoid: P, self: p, r0: 0.7 }); C.ball(p[0], p[1] - 0.12, p[2], p[3] * 0.7, 0.4, 3, { d0: -1, d1: 0, tilt: 1.2 }); });
+    wood(g, [[0, -0.4, 0], tp(2.6), tp(5.2), tp(7.6), tp(9.4)], 0.25, 0.15, { rad: [11, 7, 5, 3][lod], tub: [13, 6, 3, 2][lod], flare: lod < 2 ? 0.4 : 0, knob: lod ? 0 : 0.09, c: BARK.pine, tile: 1.7, uk: 1.1, kind: 5 });
     if (lod < 2) {
-      L.push([0, 11.35, 0, 1.45, 0.5]);
-      for (i = 0; i < 5; i++) { a = i / 5 * TAU + 0.3; L.push([Math.cos(a) * 1.75, 11.0 + R() * 0.25, Math.sin(a) * 1.75, 1.25 + R() * 0.2, 0.5]); }
-      for (i = 0; i < 9; i++) { a = i / 9 * TAU + R() * 0.3; var rr = 3.0 + R() * 0.55; L.push([Math.cos(a) * rr, 10.25 + R() * 0.35, Math.sin(a) * rr, 1.0 + R() * 0.25, 0.48]); }
-    } else if (lod === 2) { L.push([0, 11.1, 0, 2.2, 0.4]); for (i = 0; i < 6; i++) { a = i / 6 * TAU; L.push([Math.cos(a) * 2.5, 10.45 + R() * 0.3, Math.sin(a) * 2.5, 1.6, 0.42]); } }
-    else { L.push([0.2, 11.0, 0, 2.3, 0.4]); for (i = 0; i < 4; i++) { a = i / 4 * TAU + 0.4; L.push([Math.cos(a) * 2.2, 10.5, Math.sin(a) * 2.2, 1.9, 0.4]); } }
-    limbs(g, lod, R, L, tp, 7.2, 9.5, 0.13, { c: BARK.pine, tile: 1.2, bow: 0.35, twigs: 2, max: 7 });
-    crown(g, lod, R, L, { cell: 'pine', lo: [0.5, 0.52, 0.5], hi: [1.45, 1.4, 1.2], y0: 9.8, y1: 12.0, c: [0, 7.4, 0], up: 0.12, tilt: 1.2, floor: 9.72, own: 0.25, size: 1.08, dens: 0.95, gloss: 0.2 });
+      for (i = 0; i < 8; i++) {
+        a = i * 2.39996 + 0.6; var y0 = lerp(6.9, 9.25, i / 7), b = tp(y0), r1 = 1.5 + R() * 0.6, e = [hx + Math.cos(a) * r1, 10.05 + R() * 0.3, hz + Math.sin(a) * r1], m = [lerp(b[0], e[0], 0.5), lerp(y0, e[1], 0.42), lerp(b[2], e[2], 0.5)];
+        wood(g, [b, m, e], lerp(0.115, 0.085, i / 7), 0.05, { rad: lod ? 4 : 6, tub: lod ? 2 : 4, c: BARK.pinelimb, tile: 1.2, ground: false, kind: 5 }); M0.push([b, m, e]);
+      }
+      P.forEach(function (p, n) {   // each cushion hangs on the nearest rib
+        var best = 0, bd = 1e9; M0.forEach(function (m, j) { var d = Math.hypot(m[2][0] - p[0], m[2][2] - p[2]); if (d < bd) { bd = d; best = j; } });
+        if (lod && n % 2) return; var m = M0[best], f = lerp3(m[1], m[2], 0.35 + 0.6 * h3(n, 3, 1)), e = [p[0], p[1] - p[3] * 0.18, p[2]], c = [lerp(f[0], e[0], 0.55), lerp(f[1], e[1], 0.4), lerp(f[2], e[2], 0.55)];
+        wood(g, [f, c, e], 0.042, 0.014, { rad: lod ? 3 : 4, tub: lod ? 1 : 3, c: BARK.pinelimb, tile: 1, ground: false, kind: 5 });
+      });
+    }
+    C.build(g, lod);
     return g.done();
   };
   // Italian cypress, 11 m: a dense dark spindle of upright sprays, fullest a quarter of the way up
@@ -260,7 +288,7 @@
       }
       for (j = 0; j < seg; j++) { var b = j * 3; g.q(id[b], id[b + 3], id[b + 4], id[b + 1]); g.q(id[b + 1], id[b + 4], id[b + 5], id[b + 2]); }
     }
-    var tiers = [[11, 2.7, 2.9, 1.3, 0.46, [0.85, 1.05, 0.7], [1.3, 1.4, 0.9]], [18, 3.9, 1.9, 2.7, 0.6, [0.7, 0.8, 0.6], [1.2, 1.25, 0.85]], [17, 4.0, 0.45, 3.1, 0.6, [0.6, 0.62, 0.45], [1.0, 0.98, 0.6]]], k = [1, 0.8, 0.6, 0.42][lod];
+    var tiers = [[13, 2.7, 2.9, 1.3, 0.5, [0.8, 0.95, 0.7], [1.2, 1.25, 0.9]], [21, 3.9, 1.9, 2.7, 0.66, [0.62, 0.72, 0.58], [1.08, 1.1, 0.82]], [20, 4.0, 0.45, 3.1, 0.66, [0.48, 0.52, 0.42], [0.88, 0.88, 0.6]]], k = [1, 0.8, 0.6, 0.42][lod];
     tiers.forEach(function (q2, ti) { var n = Math.round(q2[0] * k); for (var f = 0; f < n; f++) { var m = 0.85 + R() * 0.3; frond((f + ti * 0.33 + (R() - 0.5) * 0.5) / n * TAU, q2[1] * (0.88 + R() * 0.24), q2[2] * (0.85 + R() * 0.3), q2[3] * (0.85 + R() * 0.3), q2[4] * (1 + lod * 0.08), q2[5].map(function (v) { return v * m; }), q2[6].map(function (v) { return v * m; }), 0.62); } });
     if (lod < 2) {
       for (i = 0; i < 7; i++) frond(i / 7 * TAU + R() * 0.5, 1.5 + R() * 0.5, -1.5, 1.6 + R() * 0.6, 0.42, [2.6, 1.5, 0.95], [2.9, 1.7, 1.1], 0.5);   // dead leaves hanging under the crown
@@ -268,24 +296,34 @@
     }
     return g.done(function (x, y, z) { var r = Math.sqrt(x * x + z * z); return 0.0016 * y * Math.sqrt(y) + 0.02 * Math.max(0, r - 0.4); }, 0.12);
   };
-  // Lemon, 3.2 m: a short trunk, a round dense crown, fruit hanging at its skin
+  // Lemon, 3.2 m: a short trunk, a round dense crown that comes well down, fruit hanging at its skin
   MODEL.lemon = function (lod) {
-    var g = new Geo(), R = rng('lemon'), i, tp = function (y) { return [0.04 * Math.sin(y * 3), y, 0.03 * Math.sin(y * 2 + 1)]; };
-    var L = lod < 2 ? [[0, 2.35, 0, 0.86, 0.92], [0.66, 2.0, 0.22, 0.68], [-0.58, 2.08, -0.38, 0.7], [0.12, 1.92, -0.7, 0.64], [-0.24, 1.86, 0.68, 0.68], [0.16, 2.8, 0.1, 0.6]] : lod === 2 ? [[0, 2.1, 0, 1.15, 0.88], [0.15, 2.65, 0, 0.75]] : [[0, 2.2, 0, 1.28, 0.9]];
-    wood(g, [[0, -0.2, 0], tp(0.35), tp(0.7), tp(1.1)], 0.11, 0.08, { rad: [8, 6, 4, 3][lod], tub: [6, 3, 1, 1][lod], flare: lod ? 0 : 0.5, fh: 0.16, knob: lod ? 0 : 0.12, c: BARK.lemon, tile: 0.8 });
-    limbs(g, lod, R, L, tp, 0.8, 1.1, 0.05, { c: BARK.lemon, tile: 0.7 });
-    crown(g, lod, R, L, { cell: 'lemon', lo: [0.55, 0.58, 0.55], hi: [1.35, 1.3, 1.15], y0: 1.1, y1: 3.1, c: [0, 1.95, 0], gloss: 0.9, size: 1.05 });
+    var g = new Geo(), R = rng('lemon'), i, L = [[0, 2.35, 0, 0.72, 0.95]], tp = function (y) { return [0.05 * Math.sin(y * 3), y, 0.04 * Math.sin(y * 2 + 1)]; };
+    for (i = 0; i < 13; i++) { var a0 = i * 2.39996, dy = 0.95 - 1.5 * (i + 0.5) / 13, h = Math.sqrt(1 - dy * dy), q = 0.78 + R() * 0.12; L.push([Math.cos(a0) * h * q, 2.05 + dy * 0.86, Math.sin(a0) * h * q, 0.46 + R() * 0.12, 0.9]); }
+    wood(g, [[0, -0.2, 0], tp(0.35), tp(0.7), tp(1.15)], 0.1, 0.075, { rad: [8, 6, 4, 3][lod], tub: [6, 3, 1, 1][lod], flare: lod ? 0 : 0.5, fh: 0.16, knob: lod ? 0 : 0.12, c: BARK.lemon, tile: 0.8 });
+    limbs(g, lod, R, L.slice(0, 7), tp, 0.75, 1.15, 0.042, { c: BARK.lemon, tile: 0.7, twigs: 1 });
+    bush(g, lod, R, L, { cell: 'lemon', lo: [0.42, 0.5, 0.46], hi: [1.12, 1.08, 0.86], c: [0, 1.7, 0], gloss: 0.8, s: 0.27, dens: 0.72, tilt: 1.0, thick: 1 });
     var nf = [30, 20, 9, 0][lod];
-    for (i = 0; i < nf; i++) { var l = L[i % L.length], a = R() * TAU, b = -0.75 + R() * 1.15, r = l[3] * (0.9 + R() * 0.12), s = (lod === 2 ? 0.062 : 0.038) * (0.85 + R() * 0.3); ball(g, l[0] + Math.cos(a) * Math.cos(b) * r, l[1] + Math.sin(b) * r * (l[4] || 1) - 0.05, l[2] + Math.sin(a) * Math.cos(b) * r, s, s * 1.32, R() < 0.15 ? [0.42, 0.46, 0.05] : [0.78, 0.50, 0.025], lod ? -1 : 0, 0.7); }
+    for (i = 0; i < nf; i++) { var l = L[1 + i % 13], a = Math.atan2(l[2], l[0]) + (R() - 0.5) * 1.6, b = -0.75 + R() * 1.15, r = l[3] * (0.95 + R() * 0.12), s = (lod === 2 ? 0.062 : 0.038) * (0.85 + R() * 0.3); ball(g, l[0] + Math.cos(a) * Math.cos(b) * r, l[1] + Math.sin(b) * r * 0.9 - 0.05, l[2] + Math.sin(a) * Math.cos(b) * r, s, s * 1.32, R() < 0.15 ? [0.42, 0.46, 0.05] : [0.78, 0.50, 0.025], lod ? -1 : 0, 0.7); }
     return g.done();
   };
-  // Olive, 3.9 m: a gnarled grey trunk, limbs you can see between separate silvery clouds of leaf
+  // Olive, 4 m: an old trunk of stems grown round each other, limbs you can see, and thin grey-green sprays with sky between
   MODEL.olive = function (lod) {
-    var g = new Geo(), R = rng('olive'), pts = [[0, -0.25, 0], [0.12, 0.45, 0.05], [-0.05, 0.95, 0.12], [0.1, 1.5, 0.05]], tp = function (y) { var t = clamp(y / 1.5, 0, 1) * 2, i = Math.min(1, Math.floor(t)); return lerp3(pts[i + 1], pts[Math.min(3, i + 2)], t - i); };
-    var L = lod < 2 ? [[0.05, 2.95, 0, 0.84, 0.8], [1.0, 2.5, 0.28, 0.74, 0.74], [-0.95, 2.62, -0.32, 0.78, 0.74], [0.22, 2.45, -1.0, 0.7, 0.74], [-0.16, 2.4, 1.0, 0.72, 0.74], [0.45, 3.4, 0.35, 0.6, 0.8], [-0.55, 3.28, 0.45, 0.56, 0.8]] : lod === 2 ? [[0, 2.75, 0, 1.2, 0.72], [0.75, 2.55, 0.3, 0.85, 0.7], [-0.7, 2.7, -0.4, 0.85, 0.7]] : [[0, 2.7, 0, 1.45, 0.72]];
-    wood(g, pts, 0.25, 0.17, { rad: [11, 7, 5, 3][lod], tub: [11, 5, 2, 1][lod], flare: lod < 2 ? 0.7 : 0, fh: 0.3, knob: lod ? 0.12 : 0.36, c: BARK.olive, tile: 0.9 });
-    limbs(g, lod, R, L, tp, 1.1, 1.5, 0.085, { c: BARK.olive, tile: 0.7, knob: 0.2, max: 5 });
-    crown(g, lod, R, L, { cell: 'olive', lo: [0.55, 0.58, 0.6], hi: [1.35, 1.32, 1.3], y0: 1.8, y1: 3.9, c: [0, 2.4, 0], hs: 0.86, dens: 0.92, gloss: 0.4, own: 0.35 });
+    var g = new Geo(), R = rng('olive'), i, j, L = [], M0 = [], w = { c: BARK.olive, tile: 0.9 };
+    var C = new Crown(R, { cell: 'olive', lo: [0.42, 0.46, 0.5], hi: [1.28, 1.24, 1.16], s: 0.27, c: [0, 2.0, 0], gloss: 0.35, up: 0.2, thick: 0.85 });
+    if (lod < 2) for (i = 0; i < 3; i++) {
+      var pts = []; for (j = 0; j < 5; j++) { var t = j / 4, a = i * TAU / 3 + t * 2.3, r = lerp(0.12, 0.075, t); pts.push([Math.cos(a) * r + 0.1 * Math.sin(t * 5), -0.25 + t * 1.75, Math.sin(a) * r + 0.08 * Math.sin(t * 4 + 1)]); }
+      wood(g, pts, 0.15 - i * 0.012, 0.1, { rad: lod ? 5 : 8, tub: lod ? 4 : 10, flare: 0.75, fh: 0.24, knob: lod ? 0.1 : 0.34, c: BARK.olive, tile: 0.9 });
+    } else wood(g, [[0, -0.25, 0], [0.09, 0.45, 0.04], [0.02, 1.0, 0.07], [0.05, 1.5, 0]], 0.24, 0.17, { rad: 5 - lod + 1, tub: 4 - lod, c: BARK.olive, tile: 0.9 });
+    for (i = 0; i < 24; i++) {   // sprays over a wide, low crown, the lowest at its rim
+      var dy2 = 1 - 1.45 * (i + 0.5) / 24, h2 = Math.sqrt(Math.max(0, 1 - dy2 * dy2)), a2 = i * 2.39996 + R() * 0.5, q = 0.74 + R() * 0.3; L.push([Math.cos(a2) * h2 * 1.55 * q, 2.62 + dy2 * 1.12 * (0.85 + R() * 0.2), Math.sin(a2) * h2 * 1.55 * q, 0.42 + R() * 0.16, 0.74]);
+    }
+    if (lod < 2) {
+      for (i = 0; i < 5; i++) { var a3 = i * 2.39996 + 1, e = [Math.cos(a3) * 0.95, 2.35 + R() * 0.35, Math.sin(a3) * 0.95], b = [0.05 + Math.cos(a3) * 0.06, 1.3 + i * 0.05, Math.sin(a3) * 0.06], m = [e[0] * 0.55, 1.9 + R() * 0.15, e[2] * 0.55]; wood(g, [b, m, e], 0.085, 0.035, { rad: lod ? 4 : 6, tub: lod ? 2 : 5, c: BARK.olive, tile: 0.7, knob: 0.25, ground: false }); M0.push([b, m, e]); }
+      L.forEach(function (p, n) { if (lod && n % 2) return; var best = 0, bd = 1e9; M0.forEach(function (m, k) { var d = Math.hypot(m[2][0] - p[0], m[2][1] - p[1], m[2][2] - p[2]); if (d < bd) { bd = d; best = k; } }); var m = M0[best], f = lerp3(m[1], m[2], 0.3 + 0.7 * h3(n, 5, 2)); wood(g, [f, [lerp(f[0], p[0], 0.5), lerp(f[1], p[1], 0.62), lerp(f[2], p[2], 0.5)], [p[0], p[1] - 0.05, p[2]]], 0.028, 0.009, { rad: lod ? 3 : 4, tub: lod ? 1 : 3, c: BARK.olive, tile: 0.6, ground: false }); });
+    }
+    L.forEach(function (p) { C.ball(p[0], p[1], p[2], p[3], 0.74, 13, { tilt: 1.1, r0: 0.45, avoid: L.length ? null : null }); });
+    C.build(g, lod);
     return g.done();
   };
   // Agave, 1.6 m across: a rosette of thick, channelled, blue-grey blades
@@ -316,21 +354,22 @@
     var cap = [40, 30, 14, 8][lod]; for (i = 0; i < pads.length && i < cap; i++) pad.apply(null, pads[i]);
     return g.done(function () { return 0; });
   };
-  // shrubs of the macchia, about 2 m across: a few lumps of leaf on the ground
+  // shrubs of the macchia, about 2 m across: stems from one foot into a low, uneven crown of leaf
   function shrub(name, o) {
     MODEL[name] = function (lod) {
-      var g = new Geo(), R = rng(name), h = o.h || 1, L = [[0, 0.62, 0, 0.62, 0.9], [0.56, 0.42, 0.2, 0.5, 0.85], [-0.5, 0.46, -0.26, 0.52, 0.85], [0.1, 0.4, -0.56, 0.47, 0.85], [-0.16, 0.42, 0.56, 0.47, 0.85], [0.3, 0.86, -0.1, 0.38, 0.9]], Q = lod < 2 ? L : lod === 2 ? [[0, 0.5, 0, 0.8, 0.75], [0.3, 0.7, 0.2, 0.5, 0.8]] : [[0, 0.5, 0, 0.92, 0.72]], i;
-      Q = Q.map(function (l) { return [l[0], l[1] * h, l[2], l[3], (l[4] || 1) * Math.pow(h, 0.7)]; });
-      if (lod === 0) for (i = 0; i < 7; i++) { var a = R() * TAU, d = 0.35 + R() * 0.35; wood(g, [[Math.cos(a) * 0.08, -0.1, Math.sin(a) * 0.08], [Math.cos(a) * d * 0.5, 0.3 * h, Math.sin(a) * d * 0.5], [Math.cos(a) * d, 0.65 * h, Math.sin(a) * d]], 0.022, 0.008, { rad: 4, tub: 2, c: BARK.lemon, tile: 0.5 }); }
-      crown(g, lod, R, Q, { cell: o.cell, lo: o.lo || [0.5, 0.52, 0.5], hi: o.hi || [1.35, 1.32, 1.2], y0: 0, y1: 1.2 * h, c: [0, 0.15, 0], size: o.size || 1.15, dens: o.dens || 1, floor: 0.03, gloss: o.gloss, fleck: o.fleck ? [o.fleck[0], o.fleck[1], 'umbel', 0.6, lod < 2 ? o.fleck[2] : 0] : null, up: o.up, own: 0.3, tall: o.tall, upr: o.upr });
+      var g = new Geo(), R = rng(name), h = o.h || 1, L = [[0.04, 0.6, 0, 0.44, 0.9]], i, k = Math.pow(h, 0.7);
+      for (i = 0; i < 9; i++) { var a = i * 2.39996 + R() * 0.4, t = (i + 0.5) / 9, d = 0.34 + 0.34 * t + R() * 0.1, r = 0.34 + R() * 0.12; L.push([Math.cos(a) * d, lerp(0.72, 0.3, t) + R() * 0.1, Math.sin(a) * d, r, 0.9]); }
+      L = L.map(function (l) { return [l[0], l[1] * h, l[2], l[3], l[4] * k]; });
+      if (lod === 0) L.slice(0, 7).forEach(function (l) { wood(g, [[l[0] * 0.12, -0.1, l[2] * 0.12], [l[0] * 0.5, l[1] * 0.5, l[2] * 0.5], [l[0], l[1], l[2]]], 0.022, 0.008, { rad: 4, tub: 2, c: BARK.lemon, tile: 0.5 }); });
+      bush(g, lod, R, L, { cell: o.cell, lo: o.lo || [0.42, 0.46, 0.44], hi: o.hi || [1.2, 1.16, 1.02], c: [0, 0.1, 0], s: o.s || 0.2, dens: o.dens || 0.72, floor: 0.05, gloss: o.gloss, fleck: o.fleck, up: o.up == null ? 0.15 : o.up, tilt: o.tilt == null ? 1.1 : o.tilt, tall: o.tall, thick: 0.9 });
       return g.done();
     };
   }
-  shrub('lentisk', { cell: 'lentisk', gloss: 0.6 });
-  shrub('arbutus', { cell: 'broad', h: 1.45, lo: [0.42, 0.46, 0.48], hi: [1.05, 1.08, 1.1], gloss: 0.8 });
-  shrub('rosemary', { cell: 'rosemary', h: 0.72, up: 0.25, gloss: 0.15 });
-  shrub('oleander', { cell: 'olive', h: 1.9, lo: [0.34, 0.5, 0.26], hi: [0.85, 1.15, 0.6], gloss: 0.6, up: 0.15, fleck: [[1.15, 0.38, 0.62], 0.5, 0.21] });
-  shrub('cistus', { cell: 'rosemary', h: 0.6, lo: [0.6, 0.62, 0.4], hi: [1.25, 1.3, 0.8], fleck: [[1.05, 0.98, 0.98], 0.34, 0.15] });
+  shrub('lentisk', { cell: 'lentisk', gloss: 0.5 });
+  shrub('arbutus', { cell: 'broad', h: 1.45, lo: [0.36, 0.42, 0.42], hi: [0.95, 0.96, 0.92], gloss: 0.7, s: 0.23 });
+  shrub('rosemary', { cell: 'rosemary', h: 0.72, up: 0.3, gloss: 0.15, s: 0.18 });
+  shrub('oleander', { cell: 'olive', h: 1.9, lo: [0.3, 0.44, 0.24], hi: [0.78, 1.02, 0.56], gloss: 0.5, up: 0.25, s: 0.24, fleck: [[1.0, 0.36, 0.56], 0.34, 0.17] });
+  shrub('cistus', { cell: 'rosemary', h: 0.6, lo: [0.5, 0.52, 0.34], hi: [1.12, 1.16, 0.72], s: 0.18, fleck: [[0.98, 0.92, 0.92], 0.26, 0.12] });
   // Spanish broom, 1.7 m: a fan of green rods in yellow flower
   MODEL.broom = function (lod) {
     var g = new Geo(), R = rng('broom'), lo = [0.5, 0.62, 0.7], hi = [0.62, 0.7, 2.2];
@@ -350,34 +389,34 @@
   // low mounds of wild flowers (white: the plant's own colour comes with it)
   MODEL.flowers = function (lod) {
     var g = new Geo(), R = rng('flowers');
-    crown(g, Math.max(1, lod), R, lod < 2 ? [[0, 0.13, 0, 0.27, 0.7], [0.24, 0.1, 0.12, 0.2, 0.7], [-0.2, 0.1, -0.16, 0.2, 0.7]] : [[0, 0.12, 0, 0.34, 0.6]], { cell: 'rosemary', lo: [0.5, 0.6, 0.35], hi: [1.0, 1.15, 0.6], y0: 0, y1: 0.35, c: [0, -0.1, 0], floor: 0.02, size: 1.2, hs: lod > 1 ? 1 : 0.7, fleck: [[1.3, 1.3, 1.3], 0.9, 'umbel', 0.6, lod < 2 ? 0.075 : 0.14] });
+    bush(g, Math.max(1, lod), R, [[0, 0.13, 0, 0.27, 0.7], [0.24, 0.1, 0.12, 0.2, 0.7], [-0.2, 0.1, -0.16, 0.2, 0.7]], { cell: 'rosemary', lo: [0.42, 0.5, 0.3], hi: [0.95, 1.05, 0.58], c: [0, -0.1, 0], floor: 0.02, s: 0.1, dens: 0.8, fleck: [[1.2, 1.2, 1.2], 0.7, 0.065] });
     return g.done(function (x, y) { return 0.03 * y; });
   };
 
   // ------------------------------------------------------------------ garden plants
   function potted(name, cell, fl, o) {
     MODEL[name] = function (lod) {   // stands in a pot: its foot at y 0, about 0.9 m across
-      var g = new Geo(), R = rng(name), L = lod < 2 ? [[0, 0.3, 0, 0.32, 0.85], [0.2, 0.22, 0.1, 0.25], [-0.18, 0.24, -0.1, 0.25], [0.03, 0.2, -0.2, 0.23], [-0.05, 0.2, 0.22, 0.23]] : [[0, 0.26, 0, 0.42, 0.8]];
-      crown(g, lod, R, L, { cell: cell, lo: [0.5, 0.52, 0.5], hi: [1.25, 1.25, 1.15], y0: 0, y1: 0.65, c: [0, 0.05, 0], size: 1.12, gloss: 0.3, fleck: fl && [fl, lod < 2 ? 0.5 : 0.35, 'umbel', 0.6, lod < 2 ? 0.095 : 0.17] });
+      var g = new Geo(), R = rng(name), L = [[0, 0.3, 0, 0.32, 0.85], [0.2, 0.22, 0.1, 0.25], [-0.18, 0.24, -0.1, 0.25], [0.03, 0.2, -0.2, 0.23], [-0.05, 0.2, 0.22, 0.23]];
+      bush(g, lod, R, L, { cell: cell, lo: [0.42, 0.46, 0.42], hi: [1.15, 1.12, 1.0], c: [0, 0.05, 0], s: 0.105, dens: 0.8, gloss: 0.3, fleck: fl && [fl, 0.42, 0.075] });
       return g.done(function (x, y) { return 0.01 * y; });
     };
   }
   potted('gerRed', 'geranium', [0.72, 0.045, 0.035]); potted('gerPink', 'geranium', [0.95, 0.2, 0.36]);
   MODEL.potIvy = function (lod) {   // trailing ivy, spilling over the rim
     var g = new Geo(), R = rng('potIvy');
-    crown(g, lod, R, lod < 2 ? [[0, 0.16, 0, 0.32, 0.75], [0.26, 0.02, 0.1, 0.2, 1.3], [-0.22, 0.0, 0.16, 0.2, 1.4], [0.02, -0.02, -0.27, 0.2, 1.3]] : [[0, 0.1, 0, 0.42, 0.85]], { cell: 'ivy', lo: [0.55, 0.55, 0.5], hi: [1.3, 1.3, 1.15], y0: -0.3, y1: 0.45, c: [0, 0, 0], size: 1.15, gloss: 0.8 });
+    bush(g, lod, R, [[0, 0.16, 0, 0.32, 0.75], [0.26, 0.02, 0.1, 0.2, 1.3], [-0.22, 0.0, 0.16, 0.2, 1.4], [0.02, -0.02, -0.27, 0.2, 1.3]], { cell: 'ivy', lo: [0.45, 0.48, 0.44], hi: [1.2, 1.18, 1.05], c: [0, 0, 0], s: 0.11, dens: 0.8, gloss: 0.7 });
     return g.done(function () { return 0; });
   };
   MODEL.postvine = function (lod) {   // a vine up a post: a metre high, stretched to the post's height
     var g = new Geo(), R = rng('postvine');
-    cards(g, { R: R, n: [34, 16, 8, 4][lod], x: 0, y: 0.5, z: 0, rx: 0.2, ry: 0.56, rz: 0.2, s: [0.11, 0.15, 0.2, 0.26][lod], sy: [0.05, 0.065, 0.09, 0.12][lod], cell: 'broad', lo: [0.5, 0.52, 0.48], hi: [1.15, 1.15, 1.0], y0: 0, y1: 1, c: [0, 0.5, 0], r0: 0.6, r1: 1.1, tilt: 1, own: 1, floor: 0.02 });
+    var C = new Crown(R, { cell: 'broad', lo: [0.45, 0.48, 0.44], hi: [1.1, 1.08, 0.95], s: 0.1, tall: 0.5, c: [0, 0.5, 0], floor: 0.02, fold: 0 }); C.ball(0, 0.5, 0, 0.2, 2.8, 34, { r0: 0.6, r1: 1.1, tilt: 1 }); C.build(g, lod);
     return g.done(function () { return 0; });
   };
   MODEL.topiary = function (lod) {   // a clipped ball on a stem
     var g = new Geo(), R = rng('topiary');
     wood(g, [[0, -0.05, 0], [0.01, 0.35, 0.01], [0, 0.75, 0]], 0.03, 0.025, { rad: 5, tub: 2, c: BARK.lemon, tile: 0.4 });
-    crown(g, lod, R, [[0, 1.0, 0, 0.4, 1]], { cell: 'lentisk', lo: [0.5, 0.54, 0.5], hi: [1.3, 1.3, 1.15], y0: 0.6, y1: 1.4, c: [0, 1.0, 0], size: 0.95, dens: 1.35, gloss: 0.6 });
-    crown(g, Math.max(1, lod), R, [[0, 0.03, 0, 0.24, 0.5]], { cell: 'ivy', lo: [0.6, 0.6, 0.5], hi: [1.1, 1.1, 1.0], y0: 0, y1: 0.2, c: [0, 0, 0] });
+    bush(g, lod, R, [[0, 1.0, 0, 0.4, 1]], { cell: 'lentisk', lo: [0.5, 0.54, 0.5], hi: [1.2, 1.18, 1.05], c: [0, 1.0, 0], s: 0.12, dens: 1.5, tilt: 0.5, gloss: 0.5 });
+    bush(g, Math.max(1, lod), R, [[0, 0.03, 0, 0.24, 0.5]], { cell: 'ivy', lo: [0.5, 0.52, 0.45], hi: [1.05, 1.05, 0.95], c: [0, 0, 0], s: 0.1 });
     return g.done(function (x, y) { return 0.004 * y; });
   };
 
@@ -434,7 +473,7 @@
     var low = RP.R.qname === 'low', S = RP.Scans, uA = { value: texA }, uN = { value: texN };
     var m = F.mat = new T.MeshLambertMaterial({ side: T.DoubleSide, alphaTest: 0.4 });
     if (RP.R.q.msaa) m.alphaToCoverage = true;
-    var mb = S.L[S.id.bark], mp = S.L[S.id.palmbark], v3 = function (l) { return 'vec3(' + l.slice(2, 5).map(function (x) { return x.toFixed(4); }).join(', ') + ')'; };
+    var mb = S.L[S.id.bark], mp = S.L[S.id.palmbark], mn = S.L[S.id.pinebark], v3 = function (l) { return 'vec3(' + l.slice(2, 5).map(function (x) { return x.toFixed(4); }).join(', ') + ')'; };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA; sh.uniforms.tLeafN = uN; sh.uniforms.uSA = S.uSA; sh.uniforms.uSB = S.uSB; sh.uniforms.uFoc = F.focU;
       sh.vertexShader = WIND + '\nvarying vec3 vPcol; varying vec2 vPuv; varying vec3 vFx;\n' + sh.vertexShader.replace('#include <begin_vertex>', BODY + '\nvPcol = aCol.rgb * aCol.rgb * 2.0;');
@@ -449,16 +488,19 @@
           '#include <color_fragment>',
           'float pK = floor(vFx.x + 0.5); vec2 pT = vec2(0.0); vec2 pX = dFdx(vPuv), pY = dFdy(vPuv);',
           'if (pK < 1.5) {',
+          '  if (pK < 0.5) { pX *= 0.7; pY *= 0.7; }',   // (a little sharper than its size asks for: leaves keep their sparkle)
           '  vec4 lf = textureGrad(tLeaf, vPuv, pX, pY);',
           '  if (pK < 0.5) { vec2 d = pX * ' + (low ? '1024.0' : '2048.0') + ', e = pY * ' + (low ? '1024.0' : '2048.0') + '; float mp = max(0.0, 0.5 * log2(max(dot(d, d), dot(e, e)))); diffuseColor.a = lf.a * (1.0 + vFx.z * mp);',
           // blossom: as the picture shrinks, single flowers become single dots instead of a white patch
           '    if (vFx.z < 0.1) { vec2 ce = floor(vPuv * ' + (low ? '1024.0' : '2048.0') + ' * exp2(-ceil(mp))); diffuseColor.a = step(mix(0.4, 0.1 + 0.8 * fract(52.9829189 * fract(dot(ce, vec2(0.06711056, 0.00583715)))), min(1.0, mp * 0.5)), lf.a); } }',
+          // a card seen nearly edge on shows nothing: it would be a blade sticking out of the crown
+          '  if (pK < 0.5 && vFx.z > 0.2) { vec3 gn = cross(dFdx(vViewPosition), dFdy(vViewPosition)); diffuseColor.a *= smoothstep(0.1, 0.34, abs(dot(gn, vViewPosition)) / max(1e-12, length(gn) * length(vViewPosition))); }',
           '  diffuseColor.rgb *= lf.rgb * vPcol;',
           '  #ifdef PLANT_N', '  pT = (textureGrad(tLeafN, vPuv, pX, pY).xy * 2.0 - 1.0) * 0.8;', '  #endif',
-          '} else if (pK < 3.5) {',
-          '  vec3 bu = vec3(vPuv, pK < 2.5 ? SCAN_bark : SCAN_palmbark); vec4 bk = textureGrad(uSA, bu, pX, pY);',
-          '  diffuseColor.rgb *= vPcol * bk.rgb / (pK < 2.5 ? ' + v3(mb) + ' : ' + v3(mp) + ');',
-          '  #ifdef PLANT_N', '  pT = (textureGrad(uSB, bu, pX, pY).xy * 2.0 - 1.0) * (pK < 2.5 ? 1.5 : 4.0); pT *= min(1.0, 0.9 / max(length(pT), 1e-3));', '  #endif',
+          '} else if (pK < 3.5 || pK > 4.5) {',
+          '  vec3 bu = vec3(vPuv, pK < 2.5 ? SCAN_bark : pK < 3.5 ? SCAN_palmbark : SCAN_pinebark); vec4 bk = textureGrad(uSA, bu, pX, pY);',
+          '  diffuseColor.rgb *= vPcol * bk.rgb / (pK < 2.5 ? ' + v3(mb) + ' : pK < 3.5 ? ' + v3(mp) + ' : ' + v3(mn) + ');',
+          '  #ifdef PLANT_N', '  pT = (textureGrad(uSB, bu, pX, pY).xy * 2.0 - 1.0) * (pK < 2.5 || pK > 4.5 ? 1.5 : 4.0); pT *= min(1.0, 0.9 / max(length(pT), 1e-3));', '  #endif',
           '} else diffuseColor.rgb *= vPcol;',
           // the dissolve near the camera and across the line to the player
           'if (pK < 1.5) { vec3 fp = -vViewPosition; float fd = length(fp), ft = dot(fp, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), fk = smoothstep(0.9, 2.4, fd);',
@@ -467,7 +509,7 @@
         ].join('\n'))
         .replace('#include <normal_fragment_maps>', [
           'normal = normalize(vNormal);',   // a leaf is lit the same from both sides
-          '#ifdef PLANT_N', 'if (pK < 3.5) normal = pBump(normal, pT, vPuv, -vViewPosition);', '#endif'
+          '#ifdef PLANT_N', 'if (pK < 3.5 || pK > 4.5) normal = pBump(normal, pT, vPuv, -vViewPosition);', '#endif'
         ].join('\n'))
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
@@ -480,7 +522,7 @@
           '#endif'
         ].join('\n'));
     };
-    m.customProgramCacheKey = function () { return 'plant2' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'plant3' + (low ? 'L' : ''); };
     var d = F.depth = new T.MeshDepthMaterial({ side: T.DoubleSide });
     d.onBeforeCompile = function (sh) {
       sh.uniforms.uWind = RP.windU; sh.uniforms.tLeaf = uA;

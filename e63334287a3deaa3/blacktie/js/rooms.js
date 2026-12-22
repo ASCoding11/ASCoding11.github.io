@@ -219,9 +219,11 @@
   };
   // the garden north of the house: flagged paths over the lawn, flowering borders at the foot of the walls
   K.villaGarden = function (y) {
-    var W = RP.W, F2 = RP.Flora, P = function (l) { return l.map(function (q) { return { x: q[0], z: q[1] }; }); }, o = { col: C('#cfc6b4'), uvs: 3, cls: 'shell', lift: 0.045 }, r = M.rng(19), i;
-    B.ribbon('flags', P([[-171, 7], [-171, 12.4], [-170.2, 14.6], [-168.2, 16.2], [-165.6, 16.9], [-163.2, 17], [-157.2, 16.4], [-152, 15.4], [-146, 14.4], [-138.6, 13.2]]), 1.5, o);
-    B.ribbon('flags', P([[-157.75, 27], [-153.95, 27]]), 1.7, o);
+    var W = RP.W, F2 = RP.Flora, P = function (l) { return l.map(function (q) { return { x: q[0], z: q[1] }; }); }, o = { col: C('#cfc6b4'), uvs: 3, cls: 'shell', lift: 0.03, step: 0.5, cols: [-0.75, -0.25, 0.25, 0.75], skirt: 0.12 }, r = M.rng(19), i;
+    var walk = [[-171, 7], [-171, 12.4], [-170.2, 14.6], [-168.2, 16.2], [-165.6, 16.9], [-163.2, 17], [-157.2, 16.4], [-152, 15.4], [-146, 14.4], [-138.6, 13.2]];
+    K.sinkUnder(walk, 2.1, 5); K.sinkUnder([[-157.75, 27], [-153.95, 27]], 2.1, 5);
+    B.ribbon('flags', P(walk), 1.5, o);
+    o.cols = [-0.85, -0.3, 0.3, 0.85]; B.ribbon('flags', P([[-157.75, 27], [-153.95, 27]]), 1.7, o);
     function bush(k, x, z, s) { var h = W.terrainH(x, z); F2.plant(k, x, h - 0.06, z, r() * 6, s * (0.85 + r() * 0.3), 0.9 + r() * 0.2, [0.92 + r() * 0.16, 0.94 + r() * 0.12, 0.9 + r() * 0.16]); }
     function row(x0, z0, x1, z1, step, kinds) { var L = Math.hypot(x1 - x0, z1 - z0), n = Math.round(L / step), i; for (i = 0; i <= n; i++) { var t = i / n, k = kinds[i % kinds.length]; bush(k, x0 + (x1 - x0) * t + (r() - 0.5) * 0.2, z0 + (z1 - z0) * t + (r() - 0.5) * 0.2, k === 'oleander' ? 0.62 : k === 'flowers' ? 1.1 : 0.55); } }
     var A = ['flowers', 'rosemary', 'flowers', 'cistus', 'flowers', 'oleander'], N = ['oleander', 'flowers', 'flowers', 'cistus', 'flowers'];

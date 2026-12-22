@@ -93,6 +93,7 @@
   def('flags', 'white', 0.75, 0, { scan: 'flags', um: 3, mean: [0.35, 0.33, 0.29], macro: 0.9, ns: 0, sn: 2.2, dirt: 0.16 });
   def('clay', 'white', 0.85, 0, { scan: 'plaster', um: 1, mean: [1, 1, 1], ns: 0, sn: 1.5 });   // terracotta pots (the colour comes with the vertices)
 
+  def('earth', 'white', 0.96, 0, { scan: 'scree', um: 1.7, mean: [0.150, 0.108, 0.075], macro: 0.5, ns: 0, sn: 1.6, dirt: 0 });   // the beds of trees in paving
   def('road', 'white', 0.92, 0, { scan: 'asphalt', um: 4, mean: [0.168, 0.160, 0.147], macro: 0.8, ns: 0, sn: 1.5, dirt: 0.34, flags: 8 });
   def('roadsign', 'roadsigns', 0.4, 0, { ns: 0 });
 

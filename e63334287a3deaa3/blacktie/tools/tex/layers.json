@@ -19,5 +19,6 @@
   { "name": "lawn",     "src": "ambientcg:Grass004",               "size": 1.6,  "flat": 0.6,  "ao": 0.8 },
   { "name": "pebbles",  "src": "polyhaven:ganges_river_pebbles",   "size": 2.2,  "flat": 0.4,  "ao": 1.0 },
   { "name": "bark",     "src": "polyhaven:bark_willow_02",         "size": 2.1,  "flat": 0.5,  "ao": 1.0 },
-  { "name": "palmbark", "src": "polyhaven:palm_tree_bark",         "size": 1.3,  "flat": 0.5,  "ao": 1.0 }
+  { "name": "palmbark", "src": "polyhaven:palm_tree_bark",         "size": 1.3,  "flat": 0.5,  "ao": 1.0 },
+  { "name": "pinebark", "src": "polyhaven:pine_bark",              "size": 2.0,  "flat": 0.4,  "ao": 1.0 }
 ]
