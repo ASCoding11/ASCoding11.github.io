@@ -10,7 +10,8 @@
    same colours as the near ground, 12 cm lower), every building of the city as a plain box a little smaller than
    the real one (so it hides inside the detailed building once that is built), the sea, the quay, the piers, the sailing
    boats and the sand. So a chunk that is not built yet is a simpler city in the haze, never a hole. The harbour (moored
-   ships, cranes) and the beach's parasols are two more meshes, drawn within TUNING.stream2.shoreSee of their shore.
+   ships, cranes) and the beach's parasols are two more meshes, drawn within TUNING.stream2.shoreSee of their shore (on
+   Low only the stretch of each that is in view and within TUNING.stream2.lowSee).
    Draw calls from this file: one per chunk in view plus the backdrop, at most one for the harbour or the parasols, one
    for the lit traffic light lenses, plus the chunks inside the sun's shadow box.
 
@@ -36,6 +37,7 @@
     pierLen: 84,          // m, length of the south piers
     beach: 36,            // m, width of the north beach
     shoreSee: 430,        // m, how near the harbour or the beach the ships, cranes and parasols are drawn
+    lowSee: { ship: 385, crane: 385, boat: 300, parasol: 240, back: 8 },      // the same on Low, for each one by itself: m from the camera, and m further before it goes again
     nearIn: 24, nearOut: 30, // m from the camera to a chunk's edge, where it gains and loses its close-up layers
     maxVerts: 131072      // vertices in the shared build buffers (one chunk uses about a tenth of this)
   };
@@ -778,17 +780,31 @@
     const m = new THREE.Mesh(geometry(), SW.R.vc); m.frustumCulled = name !== 'sw-backdrop'; if (m.frustumCulled) m.geometry.computeBoundingSphere();
     m.matrixAutoUpdate = false; m.name = name; S.stats.backdropTris += ni / 3; SW.R.scene.add(m); return m;
   }
+  /* On Low the pieces of the shore are remembered one by one, in order along it, so that one draw call can still show just
+     the stretch of them that is near enough and in view. stand() is called once a piece is written. */
+  let stands = [];
+  function stand(kind, x, z, r) { if (LOW) stands.push({ kind: kind, x: x, z: z, r: r, i0: stands.length ? stands[stands.length - 1].i1 : 0, i1: ni, on: false }); }
+  function shorePiece(name) { const m = piece(name); if (LOW) m.userData.stands = stands; stands = []; return m; }
+  function shore(m, c) {
+    let a = -1, b = 0; const L = m.userData.stands;
+    for (let i = 0; i < L.length; i++) {
+      const s = L[i], see = T2.lowSee[s.kind] + (s.on ? T2.lowSee.back : 0); s.on = SW.dist2(s.x, s.z, c.x, c.z) < see * see; if (!s.on) continue;
+      ball.center.set(s.x, 5, s.z); ball.radius = s.r; if (!view.intersectsSphere(ball)) continue;
+      if (a < 0) a = s.i0; b = s.i1;
+    }
+    m.visible = a >= 0; if (m.visible) m.geometry.setDrawRange(a, b - a);
+  }
   /* What stands on the south piers and on the north beach. Each is a mesh of its own, shown within T2.shoreSee m: from the
      other end of the city it is all haze. */
   function harbour() {
     begin(); const q0 = -0.7;
-    crane(4 * CH + RD + 40, q0 - 30, Math.PI / 2, K.carE); crane(4 * CH + RD + 40, q0 - 62, Math.PI / 2, K.carE); crane(6 * CH + RD + 40, q0 - 36, -Math.PI / 2, K.carA);
-    ship(4 * CH + RD + 40 + 6 + 9.5, q0 - 46, Math.PI, 78, 15, 3.6, K.patrolBand, true, 4107);
-    ship(6 * CH + RD + 40 - 6 - 8, q0 - 40, 0, 62, 13, 3.2, K.carD, true, 977);
-    ship(1 * CH + RD + 40 + 6 + 4, q0 - 30, Math.PI, 19, 6, 1.4, K.carA, false, 31);
-    ship(8 * CH + RD + 40 - 6 - 3.6, q0 - 24, 0.05, 16, 5.4, 1.3, K.carB, false, 57);
-    ship(3 * CH + RD + 40 + 6 + 3.8, q0 - 34, Math.PI, 17, 5.6, 1.3, K.carE, false, 83);
-    return piece('sw-harbour');
+    const at = (n) => n * CH + RD + 40, list = [
+      ['crane', at(4), q0 - 30, Math.PI / 2, K.carE], ['crane', at(4), q0 - 62, Math.PI / 2, K.carE], ['crane', at(6), q0 - 36, -Math.PI / 2, K.carA],
+      ['ship', at(4) + 6 + 9.5, q0 - 46, Math.PI, 78, 15, 3.6, K.patrolBand, true, 4107], ['ship', at(6) - 6 - 8, q0 - 40, 0, 62, 13, 3.2, K.carD, true, 977],
+      ['boat', at(1) + 6 + 4, q0 - 30, Math.PI, 19, 6, 1.4, K.carA, false, 31], ['boat', at(8) - 6 - 3.6, q0 - 24, 0.05, 16, 5.4, 1.3, K.carB, false, 57], ['boat', at(3) + 6 + 3.8, q0 - 34, Math.PI, 17, 5.6, 1.3, K.carE, false, 83]];
+    if (LOW) list.sort((a, b) => a[1] - b[1]);                                                  // west to east: see shore()
+    for (const l of list) { if (l[0] === 'crane') crane(...l.slice(1)); else ship(...l.slice(1)); stand(l[0], l[1], l[2], l[0] === 'crane' ? 34 : l[4] / 2 + 8); }
+    return shorePiece('sw-harbour');
   }
   function parasols() {
     begin(); const q1 = W + 0.7, BW = T2.beach, SY = T2.seaY;
@@ -805,21 +821,25 @@
         const lx = x + s * 1.15, lz = z + 0.5; col(K.wallF); box(lx - 0.33, y + 0.22, lz - 0.95, lx + 0.33, y + 0.3, lz + 0.55, 0); Q(lx - 0.33, y + 0.3, lz + 0.55, lx + 0.33, y + 0.3, lz + 0.55, lx + 0.33, y + 0.85, lz + 0.98, lx - 0.33, y + 0.85, lz + 0.98, 0, 1, -0.7); Q(lx - 0.33, y + 0.3, lz + 0.56, lx + 0.33, y + 0.3, lz + 0.56, lx + 0.33, y + 0.85, lz + 0.99, lx - 0.33, y + 0.85, lz + 0.99, 0, -1, 0.7);
         for (let k = -1; k < 2; k += 2) box(lx - 0.3, y - 0.1, lz - 0.2 + k * 0.6, lx + 0.3, y + 0.22, lz - 0.14 + k * 0.6, NOTOP); col(s > 0 ? c : K.sea, 1.05); top(lx - 0.24, lz - 0.9, lx + 0.24, lz + 0.4, y + 0.315);
       }
+      stand('parasol', x, z, 3);
     }
-    return piece('sw-parasols');
+    return shorePiece('sw-parasols');
   }
 
   // ---- streaming
   const S = SW.stream = { loaded: 0, pending: 0, stats: { builds: 0, ms: 0, maxChunkMs: 0, maxStepMs: 0, maxStepKind: 0, tris: 0, trisFar: 0, maxTris: 0, dropped: 0, backdropTris: 0 } };
   const meshes = new Array(NN * NN).fill(null);
   let job = -1, jobStep = 0, jobMs = 0, lastI = -99, lastJ = -99, wantPrime = true, far = null, shoreS = null, shoreN = null;
+  const view = new THREE.Frustum(), viewM = new THREE.Matrix4(), ball = new THREE.Sphere();
   const cheb = (n, ci, cj) => Math.max(Math.abs((n % NN) - ci), Math.abs(((n / NN) | 0) - cj));
   function unload(n) { const m = meshes[n]; if (!m) return; SW.R.scene.remove(m); m.geometry.dispose(); meshes[n] = null; S.loaded--; }
   /* Which layers a chunk shows (see layer()). */
   function drawRange() { const g = this.geometry, a = g.userData.at; if (this.userData.near) g.setDrawRange(0, a[FAR]); else g.setDrawRange(a[FLAT], a[5] - a[FLAT]); }
   function shadowRange() { const g = this.geometry, a = g.userData.at; g.setDrawRange(a[SOLID], a[5] - a[SOLID]); }
   function detail() {
-    const c = SW.R.camera.position; shoreS.visible = c.z < T2.shoreSee; shoreN.visible = c.z > W - T2.shoreSee;
+    const E = SW.R.camera, c = E.position;
+    if (SW.low) { E.updateMatrixWorld(); view.setFromProjectionMatrix(viewM.multiplyMatrices(E.projectionMatrix, E.matrixWorldInverse)); shore(shoreS, c); shore(shoreN, c); }
+    else { shoreS.visible = c.z < T2.shoreSee; shoreN.visible = c.z > W - T2.shoreSee; }
     for (let n = 0; n < meshes.length; n++) {
       const m = meshes[n]; if (!m) continue;
       const dx = Math.max(0, m.position.x - c.x, c.x - m.position.x - CH), dz = Math.max(0, m.position.z - c.z, c.z - m.position.z - CH), d = Math.max(Math.sqrt(dx * dx + dz * dz), c.y - 40), near = !SW.low && d < (m.userData.near ? T2.nearOut : T2.nearIn);

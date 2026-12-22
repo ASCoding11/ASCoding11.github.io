@@ -30,6 +30,8 @@
    a plainer one beyond TUNING.vehicle.nearIn. All wheels of all cars are two InstancedMeshes (near and far, packed
    afresh every frame); all brake lamps and patrol roof lamps are another (unlit, coloured per instance, so a lamp
    lighting up is a colour write, never a new light). So a car costs 2 draw calls plus its share of 3.
+   Low has one plain car (shapes.js plainCar) and one plain wheel for everybody but the player, at every distance: see
+   plain() and rolling().
 
    TUNING ROUTINE: tests/vehicle-check.js (check 4, the bot lap). Numbers from the last run are in that file's
    header. Run it before and after any change to TYPES or TUNING.vehicle. */
@@ -142,7 +144,7 @@
   const MAXV = 48;                    // wheel and lamp slots; far above budget.cars so mission cars always fit
   const list = V.list, pools = {}, freeSlots = [];
   let nextId = 1, stub = false, stepNo = 0, enterStamp = -1, lastCrime = -99, hornWas = false, lastAlpha = 0;
-  let wheelNear = null, wheelFar = null, lampMesh = null, aoMesh = null, lampDirty = false, rnd = SW.rng(4471);
+  let wheelNear = null, wheelFar = null, wheelPlain = null, view = null, viewM = null, ball = null, lampMesh = null, aoMesh = null, lampDirty = false, rnd = SW.rng(4471);
   let m4 = null, m4b = null, q1 = null, e1 = null, v3a = null, v3b = null, ZERO = null;
   const tp = { x: 0, z: 0 }, pedBuf = [];
   const WHITE = new THREE.Color(1, 1, 1), eye = { x: 0, z: 0 };
@@ -227,8 +229,9 @@
       m.lampM = m.lamps.map((l) => new THREE.Matrix4().makeRotationY(l.ry).multiply(new THREE.Matrix4().makeScale(l.sx, l.sy, l.sz)).setPosition(l.x, l.y, l.z));
       pools[id] = [];
     }
-    const wheels = (near) => { const m = new THREE.InstancedMesh(SW.shapes.wheel(near), SW.R.vc, MAXV * 4); m.castShadow = !near; m.receiveShadow = true; m.frustumCulled = false; m.count = 0; m.userData.tint = []; m.setColorAt(0, WHITE); SW.R.scene.add(m); return m; };
+    const wheels = (near, geo) => { const m = new THREE.InstancedMesh(geo || SW.shapes.wheel(near), SW.R.vc, MAXV * 4); m.castShadow = !near; m.receiveShadow = true; m.frustumCulled = false; m.count = 0; m.userData.tint = []; m.setColorAt(0, WHITE); SW.R.scene.add(m); return m; };
     wheelFar = wheels(false); wheelNear = SW.low ? wheelFar : wheels(true);
+    if (SW.low) { wheelPlain = wheels(false, SW.shapes.wheelPlain()); view = new THREE.Frustum(); viewM = new THREE.Matrix4(); ball = new THREE.Sphere(); }
     lampMesh = new THREE.InstancedMesh(SW.low ? new THREE.BoxGeometry(1, 1, 1) : MK.box(1, 1, 1, 0.2), new THREE.MeshBasicMaterial({ color: 0xffffff }), MAXV * 4);
     lampMesh.frustumCulled = false;
     for (let i = 0; i < MAXV * 4; i++) { lampMesh.setMatrixAt(i, ZERO); lampMesh.setColorAt(i, LAMP.brakeOff); }
@@ -625,16 +628,33 @@
   /* The full shape close to the camera, a plainer one further off; the gap between the two distances stops a car that
      sits on the line from changing back and forth. */
   function lod(v) {
+    if (SW.low) return plain(v);
     const dx = v.ix - eye.x, dz = v.iz - eye.z, d = dx * dx + dz * dz, m = v.spec.model, near = !SW.low && d < (v.near ? TV.nearOut * TV.nearOut : TV.nearIn * TV.nearIn);
     if (v.near === near) return; v.near = near;
     v.mesh.children[0].userData.near = near; v.mesh.children[1].geometry = near ? m.detail : m.detailFar;
   }
-  /* A car's four wheels go at the end of the near or the far wheel mesh. A near wheel has a face on its +x side only, so
+  /* On Low every car is the plain one, whatever its distance, but for the car the player is in, their own from the garage, and
+     one they got out of until they are nearOut m away: those keep the fuller shape. */
+  function plain(v) {
+    const m = v.spec.model, c = v.mesh.children, near = v.driver === 'player' || v.owner === 'own' || (!!v.near && SW.dist2(v.ix, v.iz, eye.x, eye.z) < TV.nearOut * TV.nearOut);
+    if (v.near === near) return; v.near = near;
+    c[0].geometry = near ? m.paint : m.paintLow; c[1].geometry = near ? m.detail : m.detailLow;
+  }
+  /* Low has no shadows, so the wheels of a car the camera cannot see are left out. This runs after everything that moves the
+     camera (see the 'wheels' system below), so it is this frame's view that decides. */
+  function rolling() {
+    if (!wheelPlain) return;
+    const E = SW.R.camera; E.updateMatrixWorld(); view.setFromProjectionMatrix(viewM.multiplyMatrices(E.projectionMatrix, E.matrixWorldInverse));
+    wheelFar.count = wheelPlain.count = 0;
+    for (let i = 0; i < list.length; i++) { const v = list[i]; if (!v.mesh || v.slot < 0) continue; ball.center.set(v.ix, 0.5, v.iz); ball.radius = v.radius + 0.6; if (view.intersectsSphere(ball)) wheels(v); }
+    wheelFar.instanceMatrix.needsUpdate = wheelPlain.instanceMatrix.needsUpdate = true;
+  }
+  /* A car's four wheels go at the end of the near, the far or (on Low) the plain wheel mesh. A near or plain wheel has a face on its +x side only, so
      on the car's right it is turned round and spun the other way. */
   function wheels(v) {
-    const M = v.near ? wheelNear : wheelFar, m = v.spec.model, s = Math.sin(v.iyaw), c = Math.cos(v.iyaw), T4 = M.userData.tint;
+    const M = wheelPlain && !v.near ? wheelPlain : v.near ? wheelNear : wheelFar, half = M !== wheelFar, m = v.spec.model, s = Math.sin(v.iyaw), c = Math.cos(v.iyaw), T4 = M.userData.tint;
     for (let k = 0; k < 4; k++) {
-      const w = m.wheels[k], back = v.near && w.x < 0, i = M.count++;
+      const w = m.wheels[k], back = half && w.x < 0, i = M.count++;
       e1.set(back ? -v.spin : v.spin, v.iyaw - (w.front ? v.steerAng : 0) + (back ? Math.PI : 0), 0); q1.setFromEuler(e1);
       v3a.set(v.ix + c * w.x + s * w.z, m.rw, v.iz - s * w.x + c * w.z); v3b.set(m.ww, m.rw, m.rw);
       m4.compose(v3a, q1, v3b); M.setMatrixAt(i, m4);
@@ -654,7 +674,7 @@
         v.roll = SW.damp(v.roll, SW.clamp(-v.ay * TV.bodyRoll, -TV.bodyMax, TV.bodyMax), TV.bodyK, dt);
         v.pitch = SW.damp(v.pitch, SW.clamp(-v.ax * TV.bodyPitch, -TV.bodyMax, TV.bodyMax), TV.bodyK, dt);
       }
-      place(v, alpha); if (v.mesh) { lod(v); if (v.slot >= 0) wheels(v); }
+      place(v, alpha); if (v.mesh) { lod(v); if (v.slot >= 0 && !wheelPlain) wheels(v); }
     }
     wheelNear.instanceMatrix.needsUpdate = wheelFar.instanceMatrix.needsUpdate = true; lampMesh.instanceMatrix.needsUpdate = true; if (aoMesh) aoMesh.instanceMatrix.needsUpdate = true;
     if (play) smoke(dt);
@@ -725,4 +745,5 @@
   }
 
   SW.system({ name: 'vehicles', order: 20, init: init, reset: reset, step: step, frame: frame });
+  SW.system({ name: 'wheels', order: 65, frame: rolling });
 })();
