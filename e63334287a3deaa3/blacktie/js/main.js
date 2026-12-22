@@ -33,7 +33,7 @@
   }
   Run.start = function (id, fromStep) {
     var m = RP.missions.list[id]; if (!m) return;
-    clearWorld();
+    clearWorld(); RP.HUD.reset(); RP.In.reset();
     G.mission = { def: m, id: id, step: fromStep || 0, reinforce: m.reinforce, spawns: m.spawns };
     var mm = G.mission;
     for (var k in m) if (typeof m[k] !== 'function' && !(k in mm)) mm[k] = m[k];
@@ -59,9 +59,7 @@
       if (mm.waveGuards) mm.waveGuards.forEach(function (list, wi) { if (wi < fromStep - 1) list.forEach(function (g) { g.hp = 0; g.alive = false; g.actor.root.visible = false; g.ghost = true; }); });
     }
     enterStep(mm);
-    // the opening card: which mission, and the point of it
-    if (!fromStep) RP.HUD.banner(m.free ? 'Free roam · ' + m.where : 'Mission ' + m.num + ' · ' + m.where, m.goalTitle || m.title, m.goal || '', 6);
-    else { var cs = m.steps[fromStep]; RP.HUD.banner('Checkpoint', cs.text, cs.sub, 3.5); }
+    if (!fromStep) RP.HUD.card(m.free ? 'Free roam' : 'Mission ' + m.num, m.title, m.where, 5.5);
     RP.emit('alert', RP.Alert.level);
     R.warm();
     G.paused = false; G.running = true;
@@ -74,7 +72,7 @@
     G.objPos = s.at ? new T.Vector3(s.at.x, s.at.y || 0, s.at.z) : null;
     if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; if (mm.step > 0) RP.emit('toast', 'Checkpoint'); }
     if (s.enter) s.enter(mm);
-    if (mm.step > 0) { RP.Audio.ui('objective'); RP.HUD.banner('New objective', s.text, s.sub, 4); }
+    if (mm.step > 0) RP.Audio.ui('objective');
   }
   function stepMission(dt) {
     var mm = G.mission; if (!mm || G.over) return;
@@ -152,7 +150,7 @@
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; }
     return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('.back, #setBack, #ctlBack, #pResume, #resMenu, #noteOk'); if (b) b.click(); }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#missionsBack, #setBack, #ctlBack, #pResume, #resMenu, #noteOk'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false };
   function menuPad(dt) {
     if (!curScreen() || !navigator.getGamepads) return;
@@ -192,6 +190,7 @@
     if (!G.running || G.over) return;
     G.paused = on;
     if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
+    if (on) { $('pObj').textContent = RP.HUD.obj.text; $('pHint').textContent = RP.HUD.obj.sub; }
     showScreen(on ? 'pause' : null);
     if (on) unlockPointer(); else lockPointer();
   }
@@ -210,24 +209,34 @@
     $('btnPlay').onclick = function () { RP.Audio.init(); showScreen('missions'); };
     $('btnFree').onclick = function () { RP.Audio.init(); Run.start('free'); };
     $('btnSettings').onclick = function () { RP.Audio.init(); openSettings('title'); };
-    $('btnControls').onclick = function () { showScreen('controls'); $('ctlBack').onclick = function () { showScreen('title'); }; };
+    $('btnControls').onclick = function () { openControls('title'); };
     $('missionsBack').onclick = function () { showScreen('title'); };
     $('pResume').onclick = function () { pause(false); };
     $('pRestart').onclick = function () { Run.start(G.mission.id, Run.cp || 0); };
     $('pSettings').onclick = function () { openSettings('pause'); };
-    $('pControls').onclick = function () { showScreen('controls'); $('ctlBack').onclick = function () { showScreen('pause'); }; };
+    $('pControls').onclick = function () { openControls('pause'); };
     $('pQuit').onclick = function () { G.running = false; G.paused = true; clearWorld(); menuScene(); showScreen('title'); };
     $('resMenu').onclick = function () { G.running = false; clearWorld(); menuScene(); showScreen('title'); };
     $('noteOk').onclick = function () { try { localStorage.setItem('blacktie:note', '1'); } catch (e) {} showScreen('title'); };
     if (RP.touch) $('tPause').addEventListener('click', function () { pause(true); });
     $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== R.qname) { R.setQuality(qWant); return; } showScreen(setFrom); };
   }
+  // the controls of the device in hand first, the others a tab away
+  function openControls(from) {
+    showTab(RP.touch && RP.In.lastDevice !== 'pad' ? 'touch' : RP.In.lastDevice === 'pad' ? 'pad' : 'keys');
+    $('ctlBack').onclick = function () { showScreen(from); }; showScreen('controls');
+  }
+  function showTab(k) {
+    document.querySelectorAll('#ctlTabs .btn').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-c') === k); b.onclick = function () { showTab(b.getAttribute('data-c')); }; });
+    document.querySelectorAll('.ctl').forEach(function (c) { c.hidden = c.getAttribute('data-c') !== k; });
+    document.querySelectorAll('.ctl [data-ic]').forEach(function (s) { if (!s.firstChild) s.innerHTML = RP.HUD.icon(s.getAttribute('data-ic')); });
+  }
   var setFrom = 'title', qWant = null;
   function openSettings(from) {
     setFrom = from; qWant = null; showScreen('settings');
     var S = RP.settings, f = $('setForm');
     f.quality.value = R.qname; f.targeting.value = S.targeting; f.difficulty.value = S.difficulty;
-    f.sens.value = S.sens; f.volume.value = S.volume; f.invertY.checked = S.invertY; f.blood.checked = S.blood; f.camShake.checked = S.camShake; f.vibrate.checked = S.vibrate !== false; f.fov.value = S.fov || 0;
+    f.sens.value = S.sens; f.volume.value = S.volume; f.invertY.checked = S.invertY; f.blood.checked = S.blood; f.camShake.checked = S.camShake; f.vibrate.checked = S.vibrate !== false; f.fov.value = S.fov || 0; f.aimSens.value = S.aimSens || 1; f.subtitles.checked = S.subtitles !== false;
     f.onchange = function (e) {
       var t = e.target;
       if (t.name === 'quality') { qWant = t.value; $('qNote').hidden = qWant === R.qname; return; }   // applied by Done (the page reloads)
@@ -286,7 +295,7 @@
       }
       R.followSun(p.pos);
     } else if (!G.running) {
-      menuCamera(dt); RP.FX.update(dt);
+      menuCamera(dt); RP.FX.update(dt); RP.HUD.warmIcons();
       RP.W.navWarm(8);   // the path grid's edge checks (about a second of work in all) are done here, behind the title, not during play
     }
     if (!G.running || G.paused) RP.In.clearEdges();

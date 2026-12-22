@@ -464,7 +464,7 @@
         if (!best || score > best.score) best = { score: score, box: b, nx: h.nx, nz: h.nz, t: h.t, hit: hit, top: top };
       }
     }
-    if (!best) { RP.emit('toast', 'No cover nearby'); return; }
+    if (!best) { RP.emit('callout', 'No cover nearby'); return; }
     var c = p.cover = { box: best.box, n: new T.Vector3(best.nx, 0, best.nz), low: best.top < 1.45, top: best.top, side: 1, edge: 0, enterFrom: p.pos.clone(), entering: true, out: 0, peek: 0, blind: false };
     c.target = best.hit.clone().addScaledVector(c.n, p.radius + 0.06); c.target.y = p.pos.y;
     // face along the wall toward the camera's side
@@ -807,7 +807,7 @@
     if (!I.pressed('throw')) return;
     var id = p.throwId, inv = p.inv[id];
     if (id === 'sticky' && RP.Combat.detonateSticky(p)) { RP.Audio.ui('tick'); return; }
-    if (!inv || inv.reserve <= 0) { RP.emit('toast', 'No ' + (WP.DEFS[id] ? WP.DEFS[id].name.toLowerCase() + 's' : 'throwables') + ' left'); return; }
+    if (!inv || inv.reserve <= 0) { RP.emit('callout', 'No ' + (WP.DEFS[id] ? WP.DEFS[id].name.toLowerCase() + 's' : 'throwables') + ' left'); return; }
     inv.reserve--;
     p.actor.playUpper('throw', { fade: 0.08, speed: 1.6 });
     p.reload = null;
@@ -828,7 +828,7 @@
     if (p.state === 'roll' && info && info.bullet) amt *= 0.5;   // rolling is harder to hit cleanly
     if (info && info.from && info.from !== p && !info.fall) amt *= RP.diff().dmgTaken;
     // a melee attack during a dodge misses and opens a counter
-    if (info && info.melee && p.state === 'dodge') { p.countered = true; p.counterT = 0.9; RP.emit('toast', 'Counter!'); return; }
+    if (info && info.melee && p.state === 'dodge') { p.countered = true; p.counterT = 0.9; RP.emit('callout', 'Counter'); return; }
     if (p.armour > 0 && info && info.region === 'torso' && !info.fall) { var ab = Math.min(p.armour, amt * 0.66); p.armour -= ab; amt -= ab; }
     p.hp -= amt; p.lastHit = RP.G.time;
     RP.emit('hurt', p, info);

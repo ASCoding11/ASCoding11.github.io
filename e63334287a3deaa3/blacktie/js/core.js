@@ -62,7 +62,7 @@
   RP.settings = {
     quality: null,             // 'low' | 'medium' | 'high' (null: picked on first run)
     targeting: null,           // 'assistFull' | 'assistPartial' | 'freeAssist' | 'free'
-    sens: 1, invertY: false, fov: 0, volume: 0.8, music: 0.4,
+    sens: 1, aimSens: 1, invertY: false, fov: 0, volume: 0.8, music: 0.4,
     blood: false,              // content toggle: off by default (hits show dust instead)
     camShake: true, subtitles: true, firstPerson: false,
     vibrate: true,             // haptic feedback: phone vibration and gamepad rumble (RP.haptic)
