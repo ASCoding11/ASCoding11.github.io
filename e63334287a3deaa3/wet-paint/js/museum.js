@@ -1,6 +1,6 @@
 /*
- * Wet Paint: the museum page (index.html). Builds the museum (js/world.js), stands the base body in the entrance hall
- * as the player, and lets them walk every room. There is no game yet: no visitors, guards or goals. This is the
+ * Wet Paint: the museum page (index.html). Builds the museum (js/world.js), stands the player in the entrance hall
+ * as one of the cast (js/cast.js), and lets them walk every room. There is no game yet: no visitors, guards or goals. This is the
  * museum, to walk and judge.
  *
  * THE CAMERA follows the player from behind at about head height and turns wherever they look: the mouse on a computer
@@ -9,7 +9,7 @@
  * so one hand is enough. It never leaves the building: it comes closer when a wall, a ceiling or tall furniture is in
  * the way (boom() below), and the player fades out when it is right behind them.
  * WALKING is relative to the camera: up is away from it. THE PLAYER is a circle on the plan's grid (WP.MAP.move),
- * drawn as the base body with the shape saved on basebody.html ('wetpaint:baseshape', read here, never written).
+ * drawn as whoever was picked on cast.html ('wetpaint:who', read here, never written; Juniper until someone is).
  * Where furniture hides them, their outline shows through it. Nothing is stored by this page.
  *
  *   WP.museum (for tests): { pos, put(x, z, face), turn(yaw, pitch), keys, step(dt), look(view), world, me, renderer, scene, camera, info() }
@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var T = THREE, WP = window.WP, MAP = WP.MAP, PAL = MAP.PAL, Fig = WP.Figure, BASE = WP.BASE, ART = WP.ART, L = window.BackRoomLang, PI = Math.PI;
+  var T = THREE, WP = window.WP, MAP = WP.MAP, PAL = MAP.PAL, Fig = WP.Figure, ART = WP.ART, L = window.BackRoomLang, PI = Math.PI;
   var $ = function (id) { return document.getElementById(id); };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lin(hex) { return new T.Color(hex).convertSRGBToLinear(); }
@@ -31,7 +31,7 @@
     'Close': 'Cerrar', 'Map': 'Mapa', 'Behind the scenes': 'Tras bambalinas', 'Galleries': 'Salas',
     'Click, then move the mouse to look around. WASD to walk, Shift to run, M for the map.': 'Haz clic y mueve el rat\u00f3n para mirar. WASD para caminar, May\u00fas para correr, M para el mapa.',
     'Left thumb walks: push further to run. Right thumb looks around.': 'Pulgar izquierdo para caminar: empuja m\u00e1s para correr. Pulgar derecho para mirar.', 'EXIT': 'SALIDA',
-    'date unknown': 'fecha desconocida', 'The base body': 'El cuerpo base', 'The tall museum models': 'Los modelos altos de museo', 'The workshop': 'El taller',
+    'date unknown': 'fecha desconocida', 'Choose who you are': 'Elige quién eres', 'The base body': 'El cuerpo base', 'The tall museum models': 'Los modelos altos de museo', 'The workshop': 'El taller',
     'WET PAINT': 'PINTURA FRESCA', 'NEW WORKS': 'OBRAS NUEVAS', 'The museum': 'El museo'
   });
 
@@ -46,14 +46,12 @@
   var key = new T.DirectionalLight(lin('#fff3e0'), 0.56); key.position.set(-5, 10, 6); scene.add(key);
   var world = WP.world(scene);
 
-  // ------------------------------------------------------------------ the player: the base body, in the shape saved on basebody.html
-  var shape = {}, k;
-  for (k in BASE.SHAPE) shape[k] = BASE.SHAPE[k];
-  try {
-    var saved = JSON.parse(localStorage.getItem('wetpaint:baseshape') || 'null');
-    if (saved && saved.v === BASE.VERSION) for (k in BASE.SHAPE) if (typeof saved[k] === 'number' && isFinite(saved[k])) shape[k] = clamp(saved[k], BASE.RANGE[k][0], BASE.RANGE[k][1]);
-  } catch (e) {}
-  var me = Fig.create(BASE.base(shape), { seed: 0.31, anim: 'idle' });
+  // ------------------------------------------------------------------ the player: whoever was chosen on cast.html
+  var who = null, shape;
+  try { who = localStorage.getItem('wetpaint:who'); } catch (e) {}
+  if (!WP.castMember(who)) who = 'juniper';
+  shape = { belly: WP.castMember(who).build.round.belly };
+  var me = Fig.create(WP.castMember(who), { seed: 0.31, anim: 'idle' }).own();
   var RADIUS = clamp(shape.belly * 0.96, 0.3, 0.42), WALK = 1.5, RUN = 3.3;
   var pos = { x: 22.5, z: 31.2 }, vel = { x: 0, z: 0 }, yaw = PI, moving = 0;
   // drawn after the building, so that the outline pass below can tell what the building hides

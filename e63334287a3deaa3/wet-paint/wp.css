@@ -26,6 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tagn b{display:block;font-family:var(--f-title);font-weight:400;font-size:19px;line-height:1.1}
 .tagn span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-top:2px}
 .tagn.guard span{color:var(--ox)}
+body.tight .tagn span{display:none}                                   /* no room for the roles side by side: names only */
 body.focus .tagn{opacity:0}
 #hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;font-size:13px;font-weight:500;color:var(--ink-dim);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap;transition:opacity .25s}
 body.focus #hint{opacity:0;pointer-events:none}
@@ -48,9 +49,11 @@ body.focus #hint{opacity:0;pointer-events:none}
 #anims button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:500}
 #anims button:hover{border-color:var(--ink)}
 #anims button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.nav{display:flex;gap:8px;margin-top:14px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .nav button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:500;padding:0 14px}
 .nav button:hover{border-color:var(--ink)}
+.nav #pick{flex:1 0 100%;min-height:48px;border:0;background:var(--ox);color:var(--paper);font-size:15px;font-weight:700}
+.nav #pick:hover{background:#7a2631}
 .nav .arrow{width:48px;padding:0;font-size:20px;line-height:1}
 .nav #back{margin-right:auto}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -59,7 +62,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (max-width:760px) and (orientation:portrait){
   .mark b{font-size:24px}.mark span{font-size:10.5px}
   .tagn b{font-size:17px}
-  #card{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:50%;border-radius:14px 14px 0 0;border-width:1px 0 0;padding:16px calc(18px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
+  #card{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:58%;border-radius:14px 14px 0 0;border-width:1px 0 0;padding:16px calc(18px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
   #card h1{font-size:34px}
   #card .tagl{margin:4px 0 8px;font-size:14px}
   #card .bio{font-size:14px;margin-bottom:10px}
@@ -80,7 +83,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   #anims{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:8px 16px 2px;gap:5px;scrollbar-width:none}
   #anims::-webkit-scrollbar{display:none}
   #anims button{flex:none;min-height:32px;padding:0 10px;font-size:12.5px}
-  .nav{margin-top:6px}.nav button{min-height:36px}
+  .nav #pick{order:1;flex:1 1 auto;min-height:36px;font-size:13.5px;padding:0 8px}.nav #prev,.nav #next{order:2}.nav #back{margin:0}.nav{margin-top:6px;flex-wrap:nowrap}.nav button{min-height:36px}
   .mark b{font-size:22px}.mark span{display:none}
   body.focus .mark{visibility:hidden}
   #hint{bottom:8px}
