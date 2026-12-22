@@ -5,7 +5,7 @@
  *   pictures  assets/tex/leaves.*.webp, sixteen photographs of twigs in one atlas, made from CC0 photographs of single
  *             leaves by tools/flora/sprays.py; bark comes from the scans (scans.js)
  *   models    MODEL.<kind>(lod) builds a plant at four levels of detail: a trunk that forks into limbs (wood), and a
- *             crown of lumps, each a dark leafy heart wrapped in cards cut out of the atlas (crown). A card is lit as
+ *             crown of cushions made of cards cut out of the atlas (Crown). A card is lit as
  *             part of the whole crown and not as a flat piece of paper, darker the deeper it sits, and lets the sun through
  *   placing   F.plant(kind, x, y, z, yaw, scale, squash, tint) and F.patch(...) for pieces that lie on a wall, hedge or
  *             pergola; F.set(...) for the scanned rocks (rocks.js), which are drawn by the same machinery; then F.finish().

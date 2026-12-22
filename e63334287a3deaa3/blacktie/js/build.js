@@ -609,24 +609,12 @@
     G.beam = new T.BoxGeometry(1, 1, 1); G.beam.translate(0, 0.5, 0.5);   // a timber from its start along +z, its underside on the line
     G.cone = new T.ConeGeometry(0.5, 1, 10, 1); G.cone.translate(0, 0.5, 0);
     G.cone8 = new T.ConeGeometry(0.5, 1, 8, 1, true); G.cone8.translate(0, 0.5, 0);
-    G.cone5 = new T.ConeGeometry(0.5, 1, 5, 1); G.cone5.translate(0, 0.5, 0);
     G.sphere = new T.SphereGeometry(0.5, 12, 8);
-    G.blob = new T.SphereGeometry(0.5, 6, 4);
-    // (made without touching the map's random stream: see RP.Kit.quiet)
-    RP.Kit.quiet(function () {
-      G.blob8 = new T.SphereGeometry(0.5, 8, 5);
-      G.blob6 = new T.SphereGeometry(0.5, 6, 3);
-      G.cyl5 = new T.CylinderGeometry(0.5, 0.5, 1, 5, 1); G.cyl5.translate(0, 0.5, 0);
-    });
     G.hemi = new T.SphereGeometry(0.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
     G.hemi8 = new T.SphereGeometry(0.5, 8, 3, 0, Math.PI * 2, 0, Math.PI / 2);
-    // barrel vault (half cylinder along local z, arching up from y = 0), 1 x 0.5 x 1, open at both ends (close them
-    // with halfDisc); drawn with { inside: true } it is the ceiling of a passage or tunnel
+    // barrel vault (half cylinder along local z, arching up from y = 0), 1 x 0.5 x 1, open at both ends; drawn with
+    // { inside: true } it is the ceiling of a passage
     G.vault = new T.CylinderGeometry(0.5, 0.5, 1, 24, 1, true, -Math.PI / 2, Math.PI); G.vault.rotateX(-Math.PI / 2);
-    G.vault8 = new T.CylinderGeometry(0.5, 0.5, 1, 7, 1, true, -Math.PI / 2, Math.PI); G.vault8.rotateX(-Math.PI / 2);   // house roofs
-    G.halfDisc7 = new T.CircleGeometry(0.5, 7, 0, Math.PI);
-    // half disc (the end wall of a vault, the head of an arched window): unit diameter, in the xy plane, facing +z
-    G.halfDisc = new T.CircleGeometry(0.5, 10, 0, Math.PI);
   };
   function mergeGeos(list) {
     var pos = [], nrm = [], uv = [], idx = [], base = 0;

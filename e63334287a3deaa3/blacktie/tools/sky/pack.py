@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack the photographed skies (fetch.sh) into the pictures the game loads, and print the table js/render.js carries.
+"""Pack the photographed skies (fetch.sh) into the pictures the game loads, and print the table js/sky.js carries.
 
     python3 -I pack.py <folder fetch.sh filled> <out: blacktie/assets/sky>      (needs numpy and Pillow)
 
@@ -9,7 +9,7 @@ goes from the horizon (bottom row) to straight up, with more rows near the horiz
     height above the horizon = 90 degrees x (0.55 v + 0.45 v v)
 
 Light is stored as s = (x / (x + 1)) ^ (1 / 2.2), so a white cloud, the glow round the sun and a deep blue all keep
-their detail in 8 bits; the shader undoes it (SKY_GLSL). `lift` stretches the sky just above the horizon, which raises
+their detail in 8 bits; the shader undoes it (S.GLSL). `lift` stretches the sky just above the horizon, which raises
 a sun that stood at 2 or 5 degrees towards where the game's own sun is and makes the far clouds larger.
 
 The printed table, all linear and relative to the picture's own strength:

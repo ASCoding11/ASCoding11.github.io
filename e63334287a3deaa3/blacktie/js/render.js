@@ -68,7 +68,7 @@
     R.hemi = new T.HemisphereLight(0xbfd8ff, 0x8a7a62, 0.55);
     R.scene.add(R.hemi);
     R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };   // the sky's sheen on cloth and hair (chars.js)
-    R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);   // (its colour and density are only read by fx.js: every other material has sky.js's haze)
+    R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);   // (turns the haze on in every material; what it looks like is sky.js's)
     RP.Sky.patchFog();
     patchSun();
     RP.Sky.build();

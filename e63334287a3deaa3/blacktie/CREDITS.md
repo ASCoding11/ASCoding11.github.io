@@ -21,8 +21,8 @@ painted out. The library's people are made-up characters, not real ones.
 | `enforcer.glb` | Professions/Police_Male_02 | `civf1.glb` | Adults/Female_Adult_03 |
 | `elite.glb` | Professions/Business_Male_05 | `civf2.glb` | Adults/Female_Adult_13 |
 | `marksman.glb` | Professions/Military_Male_06 | `civf3.glb` | Adults/Female_Adult_17 |
-| `partym1.glb` | Professions/Business_Male_01 | `partyf1.glb` | Adults/Female_Party_02 |
-| `partym2.glb` | Professions/Business_Male_02 | `partyf2.glb` | Adults/Female_Adult_11 |
+| `partym1.glb` | Professions/Business_Male_01 | `partyf1.glb` | Adults/Female_Adult_11 |
+| `partym2.glb` | Professions/Business_Male_02 | `partyf2.glb` | Adults/Female_Party_02 |
 | `waiter.glb` | Professions/Business_Male_06 | | |
 
 The skeleton's bone names and rest orientations are those of the Universal Animation Library by Quaternius (CC0).
