@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blockstorm: new fighters, new guns and a soaked neon skyline": "Blockstorm: luchadores nuevos, armas nuevas y una ciudad de neón bajo la lluvia",
+    "New fighters, guns and city": "Luchadores, armas y ciudad nuevos",
+    "Fighters have real faces, hair, jackets, sneakers and knees that bend, and your picture on the menu is now your fighter in 3D": "Los luchadores tienen cara, pelo, chaqueta, zapatillas y rodillas que se doblan, y tu foto del menú ahora es tu luchador en 3D",
+    "All 11 kinds of gun are rebuilt, from the Pocket Pop to the minigun with spinning barrels, and they shine in the light around you": "Los 11 tipos de arma están rehechos, desde la Pocket Pop hasta la Minigun de cañones giratorios, y brillan con la luz que te rodea",
+    "Every rooftop is wet: neon, crates and signs reflect in the floor, and rain rings spread in the puddles": "Todas las azoteas están mojadas: el neón, las cajas y los carteles se reflejan en el suelo, y la lluvia dibuja ondas en los charcos",
+    "A new storm sky and a lit-up city with traffic far below the glass bridges": "Un cielo de tormenta nuevo y una ciudad iluminada, con tráfico muy por debajo de los puentes de cristal",
+    "Same maps, same aim, same damage. Slower computers switch to a lighter look by themselves": "Los mismos mapas, la misma puntería y el mismo daño. Los ordenadores más lentos pasan solos a un aspecto más ligero",
+    "Blockstorm": "Blockstorm",
     "New game: Long Hunt": "Juego nuevo: Long Hunt",
     "Long Hunt": "Long Hunt",
     "Sniper": "Francotirador",
