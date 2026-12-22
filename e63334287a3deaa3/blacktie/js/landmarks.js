@@ -87,7 +87,7 @@
   }
   // o: n (blocks), alt (every other one's colour), out (how far off the wall it starts), back (seen from behind too), cls
   K.rib = function (mat, F, u, y, w, rise, t, dep, col, o) {
-    o = o || {}; var z = o.out || 0, f = z + dep, n = o.n || 12, a = arc(w, rise, n), b = arc(w, rise, n, t), bk = B.bucket(smooth(mat), F.x, F.z, o.cls || 'detail'), i, c, s = 0, l, q; n = a.length - 1;
+    o = o || {}; var z = o.out || 0, f = z + dep, n = o.n || 12, a, b, bk = B.bucket(smooth(mat), F.x, F.z, o.cls || 'detail'), i, c, s = 0, l, q; if (B.lite && !o.alt) n = Math.max(6, Math.round(n * 0.6)); a = arc(w, rise, n); b = arc(w, rise, n, t); n = a.length - 1;
     var P = function (p, z) { return fp(F, u + p[0], y + p[1], z); };
     for (i = 0; i < n; i++) {
       c = o.alt && i % 2 ? o.alt : col; l = Math.hypot(b[i + 1][0] - b[i][0], b[i + 1][1] - b[i][1]); q = [s / 1.5, 0, (s + l) / 1.5, 0, (s + l) / 1.5, t / 1.5, s / 1.5, t / 1.5]; s += l;
@@ -99,12 +99,12 @@
   };
   // a filled arch (the field over a door)
   function lunette(mat, F, u, y, w, rise, out, uv, col) {
-    var P = arc(w, rise, 14), bk = B.bucket(mat, F.x, F.z, 'detail'), i, a, b;
+    var P = arc(w, rise, B.lite ? 8 : 14), bk = B.bucket(mat, F.x, F.z, 'detail'), i, a, b;
     for (i = 0; i < P.length - 1; i++) { a = P[i]; b = P[i + 1]; B.quad(bk, fp(F, u + a[0], y, out), fp(F, u + b[0], y, out), fp(F, u + b[0], y + b[1], out), fp(F, u + a[0], y + a[1], out), [uv(a[0]), uv(0, 0), uv(b[0]), uv(0, 0), uv(b[0]), uv(0, b[1]), uv(a[0]), uv(0, a[1])], col || WHITE); }
   }
   // a turned ring lying on a face: round windows
   function ring(mat, F, u, y, r, t, dep, col) {
-    var n = 28, bk = B.bucket(smooth(mat), F.x, F.z, 'detail'), i, a, b, P = function (a, r, z) { return fp(F, u + Math.sin(a) * r, y + Math.cos(a) * r, z); };
+    var n = B.lite ? 14 : 28, bk = B.bucket(smooth(mat), F.x, F.z, 'detail'), i, a, b, P = function (a, r, z) { return fp(F, u + Math.sin(a) * r, y + Math.cos(a) * r, z); };
     for (i = 0; i < n; i++) { a = -i / n * 2 * PI; b = -(i + 1) / n * 2 * PI; var q = [i * 0.2, 0, i * 0.2 + 0.2, 0, i * 0.2 + 0.2, 0.2, i * 0.2, 0.2]; B.quad(bk, P(b, r, dep * 0.55), P(a, r, dep * 0.55), P(a, r + t * 0.5, dep), P(b, r + t * 0.5, dep), q, col); B.quad(bk, P(b, r + t * 0.5, dep), P(a, r + t * 0.5, dep), P(a, r + t, dep * 0.4), P(b, r + t, dep * 0.4), q, col); }
   }
 
@@ -127,12 +127,22 @@
 
   // ------------------------------------------------------------------ turned pieces
   var LAT = {};
-  function lathe(name, P, n) { return LAT[name] || (LAT[name] = K.quiet(function () { return new T.LatheGeometry(P.map(function (p) { return new T.Vector2(p[0], p[1]); }), n || 10); })); }
+  // (on Low with little more than half the sides, and only the corners of the profile that show)
+  function lathe(name, P, n) { return LAT[name] || (LAT[name] = K.quiet(function () { return new T.LatheGeometry((B.lite ? plainer(P) : P).map(function (p) { return new T.Vector2(p[0], p[1]); }), B.lite ? Math.max(6, Math.round((n || 10) * 0.57)) : n || 10); })); }
+  function plainer(P) {
+    var r = 1e-6, lo = 1e9, hi = -1e9, keep = [0, P.length - 1]; P.forEach(function (p) { r = Math.max(r, Math.abs(p[0])); lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }); var h = hi - lo || 1;
+    (function cut(a, b) {
+      var far = 0.04, at = -1, ax = P[a][0] / r, ay = P[a][1] / h, dx = P[b][0] / r - ax, dy = P[b][1] / h - ay, l = Math.sqrt(dx * dx + dy * dy), i, d;
+      for (i = a + 1; i < b; i++) { var px = P[i][0] / r - ax, py = P[i][1] / h - ay; d = l < 1e-3 ? Math.sqrt(px * px + py * py) : Math.abs(px * dy - py * dx) / l; if (d > far) { far = d; at = i; } }
+      if (at > 0) { keep.push(at); cut(a, at); cut(at, b); }
+    })(0, P.length - 1);
+    return keep.sort(function (a, b) { return a - b; }).map(function (i) { return P[i]; });
+  }
   K.post = function (F, u, y, h, r, out, col, o) {
     o = o || {}; var p = fp(F, u, y, out), mat = smooth(o.mat || 'marble'), q = { cls: o.cls || 'detail', uvs: 1.5 };
-    B.geo(mat, lathe('foot', [[1.5, 0], [1.55, 0.18], [1.45, 0.36], [1.18, 0.46], [1.16, 0.62], [1.3, 0.74], [1.24, 0.9], [1, 1]], 8), p.x, y, p.z, 0, r, r, r, col, q);
+    B.geo(mat, lathe('foot', B.lite ? [[1.5, 0], [1.5, 0.36], [1.17, 0.52], [1.28, 0.82], [1, 1]] : [[1.5, 0], [1.55, 0.18], [1.45, 0.36], [1.18, 0.46], [1.16, 0.62], [1.3, 0.74], [1.24, 0.9], [1, 1]], 8), p.x, y, p.z, 0, r, r, r, col, q);
     B.geo(mat, lathe('shaft', [[1, 0], [1, 1]], 8), p.x, y + r, p.z, 0, r, h - 2.9 * r, r, col, { cls: q.cls, uvs: 1.5, vScale: h, uScale: 0.4 });
-    B.geo(mat, lathe('head', [[0.94, 0], [1.12, 0.1], [1, 0.22], [1.02, 0.6], [1.3, 1.1], [1.62, 1.45]], 8), p.x, y + h - 1.9 * r, p.z, 0, r, r, r, col, q);
+    B.geo(mat, lathe('head', B.lite ? [[1.02, 0], [1.02, 0.6], [1.62, 1.45]] : [[0.94, 0], [1.12, 0.1], [1, 0.22], [1.02, 0.6], [1.3, 1.1], [1.62, 1.45]], 8), p.x, y + h - 1.9 * r, p.z, 0, r, r, r, col, q);
     fbox(mat, F, u, y + h - 0.45 * r, 3.5 * r, 0.45 * r, 3.5 * r, col, q.cls, out - 1.75 * r, { bottom: true, uvs: 1.5 });
   };
   function finial(x, y, z, s) {   // a gilt ball and a slender cross
@@ -516,10 +526,11 @@
 
   // ------------------------------------------------------------------ the party on its terrace
   var bottle = [[0, 0], [1, 0], [1, 3.6], [0.92, 4.2], [0.42, 5.1], [0.36, 5.4], [0.36, 7], [0.44, 7.05], [0.44, 7.3], [0, 7.3]], coupe = [[0.9, 0], [0.86, 0.06], [0.12, 0.14], [0.1, 1.9], [0.3, 2.2], [0.82, 2.7], [1, 3.5], [1.02, 4.3]];
-  function glassware(x, y, z, s, wine) { B.geo('glass', lathe('coupe', coupe, 8), x, y, z, 0, s, s, s, C('#e9f1f2'), { cls: 'detail' }); if (wine) B.geo('paint', lathe('wine', [[0.16, 2.2], [0.72, 2.7], [0.9, 3.4], [0, 3.42]], 8), x, y, z, 0, s, s, s, wine, { cls: 'detail' }); }
+  function coupeLow() { return LAT.coupeLow || (LAT.coupeLow = K.quiet(function () { return new T.LatheGeometry([[0.86, 0], [0.11, 0.2], [0.11, 2.1], [1.02, 4.3]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 5); })); }
+  function glassware(x, y, z, s, wine) { B.geo('glass', B.lite ? coupeLow() : lathe('coupe', coupe, 8), x, y, z, 0, s, s, s, C('#e9f1f2'), { cls: 'detail' }); if (wine) B.geo('paint', lathe('wine', B.lite ? [[0.9, 3.4], [0, 3.42]] : [[0.16, 2.2], [0.72, 2.7], [0.9, 3.4], [0, 3.42]], 8), x, y, z, 0, s, s, s, wine, { cls: 'detail' }); }
   function cloth() {   // a round table's linen: a flat top, folds that deepen towards the floor
     if (LAT.cloth) return LAT.cloth;
-    var n = 56, Y = [0.78, 0.765, 0.66, 0.38, 0], R = [0.83, 0.86, 0.875, 0.905, 0.95], P = [], U = [], I = [], i, j, a, r;
+    var n = B.lite ? 26 : 56, Y = [0.78, 0.765, 0.66, 0.38, 0], R = [0.83, 0.86, 0.875, 0.905, 0.95], P = [], U = [], I = [], i, j, a, r;
     for (j = 0; j < 5; j++) for (i = 0; i <= n; i++) { a = i / n * PI * 2; r = R[j] + 0.052 * (1 - Y[j] / 0.78) * Math.cos(13 * a + Math.sin(3 * a) * 1.3) + 0.014 * (1 - Y[j] / 0.78) * Math.sin(5 * a); P.push(Math.sin(a) * r, Y[j], Math.cos(a) * r); U.push(i / n * 3, Y[j]); }
     for (j = 0; j < 4; j++) for (i = 0; i < n; i++) { a = j * (n + 1) + i; I.push(a + n + 1, a + n + 2, a + 1, a + n + 1, a + 1, a); }
     P.push(0, 0.78, 0); U.push(0, 0); for (i = 0; i < n; i++) I.push(P.length / 3 - 1, i, i + 1);
@@ -534,11 +545,11 @@
     for (i = 0; i < 5; i++) { a = i * 1.26 + r() * 0.6; glassware(x + Math.sin(a) * (0.5 + r() * 0.16), t, z + Math.cos(a) * (0.5 + r() * 0.16), 0.042, i % 3 ? C('#e8c877') : null); }
     for (i = 0; i < 2; i++) {   // plates of things to eat
       a = i * 2.8 + 0.5 + r(); var px = x + Math.sin(a) * 0.34, pz = z + Math.cos(a) * 0.34; B.geo('paint', lathe('plate', [[0.5, 0], [0.62, 0.03], [1, 0.1], [0.98, 0.12], [0.6, 0.06], [0, 0.05]], 16), px, t, pz, 0, 0.15, 0.15, 0.15, C('#f4f1ea'), { cls: 'detail' });
-      for (var j = 0; j < 6; j++) B.geo('paint', B.geos.hemi8, px + Math.sin(j * 1.05) * 0.07, t + 0.008, pz + Math.cos(j * 1.05) * 0.07, j, 0.045, 0.05, 0.045, C(FOOD[(k + i + (j % 2)) % 5]), { cls: 'detail' });
+      for (var j = 0; j < 6; j += B.lite ? 2 : 1) B.geo('paint', B.geos.hemi8, px + Math.sin(j * 1.05) * 0.07, t + 0.008, pz + Math.cos(j * 1.05) * 0.07, j, 0.045, 0.05, 0.045, C(FOOD[(k + i + (j % 2)) % 5]), { cls: 'detail' });
     }
   };
   // a string of bulbs at one step of its curve
-  K.bulb = function (x, y, z) { B.geo('lamp', lathe('bulb', [[0, 0], [0.7, 0.25], [1, 0.75], [0.85, 1.25], [0.36, 1.75]], 7), x, y - 0.07, z, 0, 0.042, 0.042, 0.042, WHITE, { cls: 'flat' }); B.geo('metal', B.geos.cyl6, x, y, z, 0, 0.036, 0.055, 0.036, C('#2a2622'), { cls: 'detail' }); };
+  K.bulb = function (x, y, z) { B.geo('lamp', lathe('bulb', [[0, 0], [0.7, 0.25], [1, 0.75], [0.85, 1.25], [0.36, 1.75]], 7), x, y - 0.07, z, 0, 0.042, 0.042, 0.042, WHITE, { cls: 'flat' }); B.geo('metal', B.geos.baluster, x, y, z, 0, 0.036, 0.055, 0.036, C('#2a2622'), { cls: 'detail' }); };
   // the bar, long along z, served from the east
   K.bar = function (x, z, y, len) {
     var F = frame(x, z, -0.44, 0, -1, 0), wd = C('#8a5d3c'), dk = C('#5f3f2a'), brass = C('#b08a3e'), n = 6, s = len / n, i, k, r = RP.M.rng(77), top = y + 1.2;

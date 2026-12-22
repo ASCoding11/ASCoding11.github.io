@@ -60,7 +60,7 @@
 
   // hf: the land's heights; reef: rocks standing in the water, [x, z, half size, top] four numbers each
   S.build = function (hf, reef) {
-    var q = R.q.sea, seg = q === 2 ? 220 : q === 1 ? 150 : 80;
+    var q = R.q.sea, seg = q === 2 ? 220 : q === 1 ? 150 : 12;   // (Low: no swell, so hardly any corners)
     // a square grid that is fine under the camera and stretches out past the horizon (16 km across)
     var g = new T.PlaneGeometry(2, 2, seg, seg); g.rotateX(-Math.PI / 2);
     var gp = g.attributes.position, INNER = 420, OUTER = 8000;

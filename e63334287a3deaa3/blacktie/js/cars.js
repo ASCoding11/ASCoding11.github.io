@@ -76,13 +76,15 @@
     return function (p) { return [e[0] * p[0] + e[4] * p[1] + e[8] * p[2] + e[12], e[1] * p[0] + e[5] * p[1] + e[9] * p[2] + e[13], e[2] * p[0] + e[6] * p[1] + e[10] * p[2] + e[14]]; };
   }
   C.place = place;
+  // the far shapes on Low are plainer still: square boxes, rounder things with fewer sides
+  var LITE = false;
   // a box with its edges taken off, middle at 0
   Bag.prototype.rbox = function (w, h, d, r, k, s, at) {
-    this.group(); var n0 = this.t.length, X = w / 2, Y = h / 2, Z = d / 2, B = this; r = Math.min(r, X * 0.98, Y * 0.98, Z * 0.98);
+    this.group(); var n0 = this.t.length, X = w / 2, Y = h / 2, Z = d / 2, B = this; r = LITE ? 0 : Math.min(r, X * 0.98, Y * 0.98, Z * 0.98);
     function V(ax, x, y, z) { return ax === 0 ? [x * X, y * (Y - r), z * (Z - r)] : ax === 1 ? [x * (X - r), y * Y, z * (Z - r)] : [x * (X - r), y * (Y - r), z * Z]; }
     function q(a, b, c, e) { var m = add(add(add(a, b, 1), c, 1), e, 1), nn = cross(sub(b, a), sub(c, a)); if (dot(nn, m) < 0) B.quad(a, e, c, b, k, s); else B.quad(a, b, c, e, k, s); }
     [-1, 1].forEach(function (t) {
-      q(V(0, t, -1, -1), V(0, t, 1, -1), V(0, t, 1, 1), V(0, t, -1, 1)); q(V(1, -1, t, -1), V(1, 1, t, -1), V(1, 1, t, 1), V(1, -1, t, 1)); q(V(2, -1, -1, t), V(2, 1, -1, t), V(2, 1, 1, t), V(2, -1, 1, t));
+      q(V(0, t, -1, -1), V(0, t, 1, -1), V(0, t, 1, 1), V(0, t, -1, 1)); q(V(1, -1, t, -1), V(1, 1, t, -1), V(1, 1, t, 1), V(1, -1, t, 1)); q(V(2, -1, -1, t), V(2, 1, -1, t), V(2, 1, 1, t), V(2, -1, 1, t)); if (LITE) return;
       [-1, 1].forEach(function (u) {
         q(V(0, t, u, -1), V(1, t, u, -1), V(1, t, u, 1), V(0, t, u, 1)); q(V(0, t, -1, u), V(2, t, -1, u), V(2, t, 1, u), V(0, t, 1, u)); q(V(1, -1, t, u), V(2, -1, t, u), V(2, 1, t, u), V(1, 1, t, u));
         [-1, 1].forEach(function (v) { var a = V(0, t, u, v), b = V(1, t, u, v), c = V(2, t, u, v), nn = cross(sub(b, a), sub(c, a)); if (dot(nn, a) < 0) B.tri(a, c, b, k, s); else B.tri(a, b, c, k, s); });
@@ -93,7 +95,7 @@
   // turned on the x axis: prof [[radius, x], ...]; styles per piece, or one. A line going outward faces +x, one going back faces
   // outward: so a knob runs from its middle out and back, a dish from its middle out and forward
   Bag.prototype.turn = function (prof, n, k, st, at, a0, a1) {
-    this.group(); var n0 = this.t.length, i, j, R = [], full = a0 == null; if (full) { a0 = 0; a1 = 2 * PI; }
+    if (LITE) n = Math.ceil(n * 0.75); this.group(); var n0 = this.t.length, i, j, R = [], full = a0 == null; if (full) { a0 = 0; a1 = 2 * PI; }
     for (i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * (i === n && full ? 0 : i / n), c = Math.cos(a), s = Math.sin(a); R.push(prof.map(function (p) { return [p[1], p[0] * c, p[0] * s]; })); }
     for (i = 0; i < n; i++) for (j = 0; j < prof.length - 1; j++) {
       var S = typeof st === 'string' ? st : st[j]; if (!S) continue; var A = R[i][j], Bq = R[i][j + 1], Cq = R[i + 1][j + 1], D = R[i + 1][j];
@@ -115,6 +117,7 @@
     return this;
   };
   Bag.prototype.tube = function (P, r, n, k, s, closed) {
+    if (LITE) n = 3;
     var N = P.map(function (p, i) { var a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], t = unit(sub(b, a)); return Math.abs(t[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]; }), sec = [];
     for (var i = 0; i <= n; i++) sec.push([-Math.cos(i / n * 2 * PI) * r, Math.sin(i / n * 2 * PI) * r]); return this.sweep(P, N, sec, k, s, { closed: closed });
   };
@@ -276,11 +279,13 @@
 
   // the painted skin, its glass, and what shows through it. D: 2 close up, 1 close up on Low (phones), 0 far away
   function by(D, a, b, c) { return D > 1 ? a : D ? b : c; }
+  function lo(a, b) { return LITE ? b : a; }
+  C.lo = lo;   // (for craft.js)
   function skin(B, S, D, seams) {
     var sp = S.sp, n = S.n, i, j, k, w, t, L = sp.L, ts = [], must = [], hole = sp.hole;
     // ---- where to cut the side into columns: evenly, closer round the corners, exactly round the arches, at the doors
     var ns = by(D, 3, 2, 1); for (i = 0; i <= n * ns; i++) ts.push(i / ns);
-    var na = by(D, 16, 10, 6); S.wz.forEach(function (z) { for (i = 0; i <= na; i++) must.push(S.tz(z + Math.cos(PI * i / na) * sp.arch * 0.99995)); must.push(S.tz(z - sp.arch - 0.04), S.tz(z + sp.arch + 0.04)); });
+    var na = by(D, 16, 10, lo(6, 4)); S.wz.forEach(function (z) { for (i = 0; i <= na; i++) must.push(S.tz(z + Math.cos(PI * i / na) * sp.arch * 0.99995)); must.push(S.tz(z - sp.arch - 0.04), S.tz(z + sp.arch + 0.04)); });
     if (D) sp.doors.forEach(function (d) { must.push(S.tz(d[0]), S.tz(d[1])); });
     // (the lid is cut at the same places: where the bonnet and boot start and end, and the hole for the cabin)
     var h0 = hole ? hole.z0 : S.cab.z0 + 0.03, h1 = hole ? hole.z1 : S.cab.z1 - 0.03;
@@ -288,7 +293,7 @@
     [h0, h1].forEach(function (z, e) { var sg = e ? -1 : 1; (D ? [0, 0.006, 0.02, 0.05, 0.1] : [0, 0.03, 0.1]).forEach(function (d) { must.push(lidT(z + sg * d)); }); });
     if (D && sp.bonnet) must.push(lidT(sp.bonnet.z0), lidT(sp.bonnet.z1)); if (D && sp.boot) must.push(lidT(sp.boot.z0), lidT(sp.boot.z1));
     ts = ts.filter(function (a) { return !must.some(function (b) { return Math.abs(a - b) < by(D, 0.09, 0.16, 0.3); }); }); ts = uniq(ts.concat(must, [0, n]), 0.0015);
-    var vs = by(D, [0, 0.1, 0.22, 0.36, 0.5, 0.6, 0.68, 0.735, 0.78, 0.825, 0.88, 0.94, 1], [0, 0.1, 0.3, 0.5, 0.64, 0.73, 0.8, 0.88, 1], [0, 0.25, 0.5, 0.7, 0.8, 1]);
+    var vs = by(D, [0, 0.1, 0.22, 0.36, 0.5, 0.6, 0.68, 0.735, 0.78, 0.825, 0.88, 0.94, 1], [0, 0.1, 0.3, 0.5, 0.64, 0.73, 0.8, 0.88, 1], lo([0, 0.25, 0.5, 0.7, 0.8, 1], [0, 0.45, 0.76, 1]));
     // how far from the middle the hole for the cabin reaches
     var half = hole ? function (z) { var q = Math.abs((z - (h0 + h1) / 2) / ((h1 - h0) / 2)); return q >= 1 ? 0 : hole.x * Math.pow(1 - Math.pow(q, hole.p), 1 / hole.p); } : function (z) { return z <= h0 || z >= h1 ? 0 : S.cab.xAt(clamp(z, S.cab.z0, S.cab.z1)) - 0.015; };
     var cols = ts.map(function (t2) {
@@ -298,7 +303,7 @@
     B.group(); var g = B.g; if (D) gaps();
     B.sheet(cols, ['paint']);
     // ---- the lid: strips across the car at each column, as far in as the hole
-    var nl = by(D, 7, 5, 3), lidR = cols.map(function (c, ci) {
+    var nl = by(D, 7, 5, lo(3, 1)), lidR = cols.map(function (c, ci) {
       var e = c[c.length - 1], xs = e[0], z = e[2], xh = Math.min(half(z), xs * 0.97), row = [], xl = null, b = z >= 0 ? sp.bonnet : sp.boot;
       if (b && D) xl = lerp(b.x0, b.x1, clamp((z - b.z0) / (b.z1 - b.z0), 0, 1));
       for (k = 0; k <= nl; k++) { var x; if (xl != null && xh === 0 && xs > xl + 0.03) x = k <= 2 ? lerp(xs, xl, k / 2) : lerp(xl, 0, (k - 2) / (nl - 2)); else x = lerp(xs, xh, k / nl); row.push([x, S.lidY(x, z, xs, e[1]), z]); }
@@ -306,9 +311,9 @@
     });
     B.g = g; B.sheet(lidR, ['paint']);
     // ---- under the car, inside the arches
-    B.group(); B.sheet(cols.map(function (c) { var x = c[0][0], y = c[0][1], z = c[0][2], u = sp.floor - 0.03, a = S.archY(z); return a && y > a - 0.01 && x > 0.4 ? [[0, u, z], [x - sp.wide - 0.09, u, z]] : [[0, Math.max(u, y - 0.02), z], [Math.max(0, x - 0.10), Math.max(u, y - 0.02), z], [Math.max(0, x - 0.012), y, z]]; }).map(function (r) { return r.length === 3 ? r : [r[0], r[1], r[1]]; }), ['trim', 'shade']);
+    B.group(); if (!LITE) B.sheet(cols.map(function (c) { var x = c[0][0], y = c[0][1], z = c[0][2], u = sp.floor - 0.03, a = S.archY(z); return a && y > a - 0.01 && x > 0.4 ? [[0, u, z], [x - sp.wide - 0.09, u, z]] : [[0, Math.max(u, y - 0.02), z], [Math.max(0, x - 0.10), Math.max(u, y - 0.02), z], [Math.max(0, x - 0.012), y, z]]; }).map(function (r) { return r.length === 3 ? r : [r[0], r[1], r[1]]; }), ['trim', 'shade']);
     S.wz.forEach(function (z0) {
-      var A = [], In = [], P = [], N = [], m = by(D, 14, 9, 5), x1 = 0; for (i = 0; i <= m; i++) { var a = PI * i / m, z = z0 + Math.cos(a) * sp.arch * 0.9999, y = sp.R + Math.sin(a) * sp.arch, tt = S.tz(z), yb = S.wall(tt, 0)[1]; y = Math.max(y, yb); var p = S.wall(tt, S.vAt(tt, y)); A.push(p); In.push([p[0] - sp.wide - 0.1, p[1], p[2]]); P.push(p); N.push(S.normal(tt, S.vAt(tt, y))); x1 = p[0] - sp.wide - 0.1; }
+      var A = [], In = [], P = [], N = [], m = by(D, 14, 9, lo(5, 4)), x1 = 0; for (i = 0; i <= m; i++) { var a = PI * i / m, z = z0 + Math.cos(a) * sp.arch * 0.9999, y = sp.R + Math.sin(a) * sp.arch, tt = S.tz(z), yb = S.wall(tt, 0)[1]; y = Math.max(y, yb); var p = S.wall(tt, S.vAt(tt, y)); A.push(p); In.push([p[0] - sp.wide - 0.1, p[1], p[2]]); P.push(p); N.push(S.normal(tt, S.vAt(tt, y))); x1 = p[0] - sp.wide - 0.1; }
       B.group(); B.sheet([A, In], ['trim', 'black'], true);
       var fan = [x1, sp.R * 0.7, z0]; for (i = 0; i < m; i++) B.tri(In[i + 1], In[i], fan, 'trim', 'shade');
       if (D > 1) B.sweep(P, N, [[-0.008, -0.012], [-0.008, 0.004], [0.004, 0.005], [0.012, -0.004]], 'paint');   // the rolled edge
@@ -356,7 +361,7 @@
       } else B.quad(a, b, c, d, 'glass');
     }
     // the roof
-    var nl = by(D, 6, 4, 2), roof = R.map(function (c) { var e = c[c.length - 1], row = []; for (var k = 0; k <= nl; k++) { var x = e[0] * (1 - k / nl), q = e[0] > 1e-5 ? x / e[0] : 1; row.push([x, e[1] + sp.crown * (1 - Math.pow(q, 2.4)) * roofEase(e[2]), e[2]]); } return row; });
+    var nl = by(D, 6, 4, lo(2, 1)), roof = R.map(function (c) { var e = c[c.length - 1], row = []; for (var k = 0; k <= nl; k++) { var x = e[0] * (1 - k / nl), q = e[0] > 1e-5 ? x / e[0] : 1; row.push([x, e[1] + sp.crown * (1 - Math.pow(q, 2.4)) * roofEase(e[2]), e[2]]); } return row; });
     function roofEase(z) { var za = G.at(0, 1)[2], zb = G.at(n, 1)[2], q = clamp((z - za) / (zb - za), 0, 1); return Math.pow(4 * q * (1 - q), 0.45); }
     B.g = g; B.sheet(roof, [K1, K2]);
     // the frames: a dark seal with a bright strip on it
@@ -400,7 +405,7 @@
   function sgn(x) { return Math.abs(x) < 1e-6 ? 0 : x < 0 ? -1 : 1; }
   // a rail that follows the nose or tail (a bumper): height y, out to x on each side then back along the side to z
   function rail(B, S, back, y, zEnd, off, sec, s, D) {
-    var P = [], N = [], n = S.n, tE = S.tz(zEnd), m = by(D, 18, 12, 6), i; for (i = 0; i <= m; i++) { var t = back ? lerp(0, tE, i / m) : lerp(tE, n, i / m), v = S.vAt(t, y), p = S.wall(t, v), q = S.normal(t, v); q = unit([q[0], 0, q[2]]); P.push([p[0] + q[0] * off, y, p[2] + q[2] * off]); N.push(q); }
+    var P = [], N = [], n = S.n, tE = S.tz(zEnd), m = by(D, 18, 12, lo(6, 4)), i; for (i = 0; i <= m; i++) { var t = back ? lerp(0, tE, i / m) : lerp(tE, n, i / m), v = S.vAt(t, y), p = S.wall(t, v), q = S.normal(t, v); q = unit([q[0], 0, q[2]]); P.push([p[0] + q[0] * off, y, p[2] + q[2] * off]); N.push(q); }
     B.sweep(P, N, sec, 'trim', s, { caps: false }); return { P: P, N: N };
   }
   // a round lamp facing out of the nose
@@ -445,6 +450,10 @@
   // a wheel on the x axis with its outside toward +x
   function wheel(kind, R, w, D) {
     var B = new Bag(), n = by(D, 26, 16, 11), h = w / 2, i, a, k;
+    if (!D) {   // from afar: a tyre and a bright disc in it
+      B.turn([[0.64 * R, h * 0.95], [0.93 * R, h * 0.96], [R, h * 0.55], [R, -h * 0.7], [0.0, -h * 0.7]], lo(9, 12), 'trim', ['tyre', 'tyre', 'tread', 'black']);
+      B.turn([[0.0, h * 0.86], [0.34 * R, h * 0.62], [0.66 * R, h * 0.95]], lo(9, 12), 'trim', kind === 'city' ? ['chrome', 'silver'] : 'silver'); return B;
+    }
     B.turn([[0.60 * R, h * 0.80], [0.655 * R, h * 0.97], [0.72 * R, h * 1.0], [0.84 * R, h * 1.03], [0.93 * R, h * 0.96], [0.985 * R, h * 0.76], [R, h * 0.55], [R, -h * 0.55], [0.985 * R, -h * 0.76], [0.93 * R, -h * 0.96], [0.84 * R, -h * 1.03], [0.66 * R, -h * 0.97], [0.55 * R, -h * 0.7], [0.0, -h * 0.55]],
       n, 'trim', ['tyre', 'tyre', 'tyre', 'tyre', 'tread', 'tread', 'tread', 'tread', 'tread', 'tyre', 'tyre', 'black', 'black']);
     if (D > 1) for (k = -1; k <= 1; k++) B.turn([[R * 1.0008, k * h * 0.32 + 0.004], [R * 1.0008, k * h * 0.32 - 0.004]], n, 'trim', 'shade');   // the grooves
@@ -675,9 +684,9 @@
   C.lamps = function (g, on, brake) { var Q = C.mats(), u = g.userData, k = brake ? 2 : on ? 1 : 0; if (u.lamps === k || !u.tail) return; u.lamps = k; u.trim.material = k ? Q.trimOn : Q.trim; u.tail.material = k > 1 ? Q.lit : k ? Q.tailOn : Q.tail; };
   // the same thing in one piece, for the distance and for its shadow. Painted corners are marked with a red of -1
   function plain(type) {
-    var k = 'f' + type; if (GEO[k]) return GEO[k]; var B = new Bag(), mark = new T.Color(-1, 1, 1);
+    var k = 'f' + type; if (GEO[k]) return GEO[k]; var B = new Bag(), mark = new T.Color(-1, 1, 1); LITE = RP.R.qname === 'low';
     if (MAKE[type]) B.t = MAKE[type](0).bag.t; else { B.t = shapes(type, 0).bag.t.slice(); wheelsAt(type).forEach(function (w, i) { wheelGeo(type, w.side, 0).t.forEach(function (q) { B.t.push({ p: q.p.map(function (p) { return [p[0] + w.x, p[1] + w.y, p[2] + w.z]; }), k: 'trim', s: q.s, g: q.g + (i + 1) * 0.1 }); }); }); }
-    return (GEO[k] = B.finish({ one: true, hex: { paint: mark, coat: mark, glass: RP.col('#1d2829'), seat: RP.col('#6b3a20') } }).one);
+    LITE = false; return (GEO[k] = B.finish({ one: true, hex: { paint: mark, coat: mark, glass: RP.col('#1d2829'), seat: RP.col('#6b3a20') } }).one);
   }
   function farGeo(type, hex) {
     var k = 'f' + type + hex, G = plain(type), H = GEO[k]; if (H) return H; H = GEO[k] = new T.BufferGeometry(); H.setIndex(G.index); H.setAttribute('position', G.attributes.position); H.setAttribute('normal', G.attributes.normal); H.boundingSphere = G.boundingSphere;

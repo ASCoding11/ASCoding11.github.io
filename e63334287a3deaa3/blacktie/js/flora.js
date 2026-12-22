@@ -465,7 +465,7 @@
   };   // (rocks.js adds its own, with the land's material as a fifth entry)
   // metres at which a plant steps down a level, and at last out of sight (divided by its scale)
   var DIST = {
-    low: { tree: [0, 26, 80, 420], bush: [0, 13, 42, 150], ground: [0, 9, 20, 30], pot: [0, 9, 30, 70], patch: [0, 13, 42, 200], face: [0, 18, 42, 260], stone: [0, 6, 24, 220] },
+    low: { tree: [0, 26, 80, 420], bush: [0, 17, 17, 150], ground: [0, 12, 12, 30], pot: [0, 14, 14, 70], patch: [0, 13, 42, 200], face: [0, 20, 50, 260], stone: [0, 7, 22, 190] },
     medium: { tree: [24, 62, 170, 650], bush: [13, 34, 85, 270], ground: [8, 20, 42, 62], pot: [9, 22, 55, 130], patch: [12, 30, 80, 340], face: [11, 32, 95, 900], stone: [8, 24, 70, 480] },
     high: { tree: [38, 110, 270, 900], bush: [22, 58, 140, 400], ground: [13, 32, 68, 100], pot: [14, 36, 90, 190], patch: [20, 50, 130, 480], face: [20, 58, 165, 1500], stone: [13, 38, 110, 700] }
   };
@@ -588,7 +588,8 @@
         g.far = Math.max(g.far, g.T[3] * g.k[i]);
       }
       G.push(g);
-      for (j = 0; j < 4; j++) { if (j === 0 && g.T[0] === 0) { g.mesh.push(null); continue; } g.mesh.push(instanced(MODEL[kind](j), false, K[4] && K[4]())); }
+      for (j = 0; j < 4; j++) { if (g.T[j] === (j ? g.T[j - 1] : 0)) { g.mesh.push(null); continue; }   // (a level that is never used)
+         g.mesh.push(instanced(MODEL[kind](j), false, K[4] && K[4]())); }
       if (shadow && K[3] >= 0) { g.sh = instanced(g.mesh[K[3]].geometry, true, K[4] && K[4]()); g.sh.castShadow = true; }
       if (R.q.wide && /tree|bush|face|stone/.test(K[0])) { g.wd = instanced(g.mesh[3].geometry, true, K[4] && K[4]()); g.wd.castShadow = true; g.wd.layers.set(1); }   // the sun's wide map
     });
@@ -638,7 +639,7 @@
     _pm.copy(cam.projectionMatrix); var e = _pm.elements, w5 = 0.0875;
     e[0] = 1 / ((1 / e[0] + w5) / (1 - w5 / e[0])); e[5] = 1 / ((1 / e[5] + w5) / Math.max(0.2, 1 - w5 / e[5]));
     _fr.setFromProjectionMatrix(_pm.multiply(cam.matrixWorldInverse));
-    var pl = _fr.planes, i, j, q, c, g, near = [], shadow = R.q.shadow > 0;
+    var pl = _fr.planes, i, j, q, c, g, near = [], shadow = R.q.shadow > 0, by1 = RP.B.lite ? 220 : 70, away = RP.B.lite ? 0.12 : 0.24;   // (nearer than that, each is tested against the view)
     for (i = 0; i < G.length; i++) { g = G[i]; g.cnt[0] = g.cnt[1] = g.cnt[2] = g.cnt[3] = 0; g.scnt = 0; }
     for (i = 0; i < cells.length; i++) {
       c = cells[i]; var ex = Math.max(0, Math.abs(cx - c.cx) - CS / 2), ez = Math.max(0, Math.abs(cz - c.cz) - CS / 2), in6 = true; c.d = Math.sqrt(ex * ex + ez * ez);
@@ -648,7 +649,7 @@
     near.sort(function (a, b) { return a.d - b.d; });   // nearest first, so what is behind them is skipped cheaply
     pn = 0;
     for (i = 0; i < near.length; i++) {
-      c = near[i]; var one = c.d < 70;
+      c = near[i]; var one = c.d < by1;
       for (var h = 0; h < c.rg.length; h += 3) {
         var gi = c.rg[h], b = c.rg[h + 2]; g = G[gi]; if (c.d > g.far) continue;
         var r = g.r, t = g.T, lod = g.lod, kk = g.k;
@@ -658,7 +659,7 @@
           // a plant keeps its level until it is clearly past the line, so one on the line does not flicker
           if (L < 0) L = d < t[0] ? 0 : d < t[1] ? 1 : d < t[2] ? 2 : d < t[3] ? 3 : 4; else { while (L > 0 && d < t[L - 1] * 0.94) L--; while (L < 4 && d > t[L] * 1.06) L++; }
           lod[j] = L; if (L > 3) continue;
-          if (g.back) { var w = g.m, z = j * 9; if (dx * w[z + 6] + dy * w[z + 7] + dz * w[z + 8] > 0.24 * d * s * s) continue; }   // set in a slope that faces away
+          if (g.back) { var w = g.m, z = j * 9; if (dx * w[z + 6] + dy * w[z + 7] + dz * w[z + 8] > away * d * s * s) continue; }   // set in a slope that faces away
           if (one) { var rad = g.rad * s, out = false; for (var u = 0; u < 4; u++) { q = pl[u]; if (q.normal.x * px + q.normal.y * py + q.normal.z * pz + q.constant < -rad) { out = true; break; } } if (out) continue; }
           if (pn + 2 > pick.length) { var np = new Int32Array(pick.length * 2); np.set(pick); pick = np; }
           pick[pn++] = j; pick[pn++] = gi * 4 + L; g.cnt[L]++;

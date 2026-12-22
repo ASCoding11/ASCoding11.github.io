@@ -15,6 +15,7 @@
   // a moulding round an opening or a picture, in the plane of the wall: P its inner corners [u, y] anticlockwise, prof
   // [away from the opening, out of the wall]
   K.casing = function (mat, F, P, prof, col, closed, cls) {
+    if (B.lite && prof.length > 3) prof = prof.filter(function (q, i) { return i < 2 || i === prof.length - 1 || (i === 4 && prof.length > 5); });   // (on Low the main lines of the moulding)
     var n = P.length, m = closed ? n : n - 1, N = [], Vv = [], i, j, a, b, L, bk = B.bucket(mat, F.x, F.z, cls || 'detail');
     for (i = 0; i < m; i++) { a = P[i]; b = P[(i + 1) % n]; L = Math.hypot(b[0] - a[0], b[1] - a[1]); N.push([(b[1] - a[1]) / L, -(b[0] - a[0]) / L, L]); }
     for (i = 0; i < n; i++) { a = N[closed ? (i + m - 1) % m : Math.max(0, i - 1)]; b = N[closed ? i : Math.min(m - 1, i)]; L = 1 + a[0] * b[0] + a[1] * b[1]; Vv.push([(a[0] + b[0]) / L, (a[1] + b[1]) / L]); }
@@ -49,7 +50,7 @@
   var CU = {};
   function drape(s) {   // hangs from y 0 down 1, gathered in at the tie
     if (CU[s]) return CU[s];
-    var nx = 22, ny = 12, P = [], U = [], I = [], i, j;
+    var nx = B.lite ? 11 : 22, ny = B.lite ? 5 : 12, P = [], U = [], I = [], i, j;
     for (j = 0; j <= ny; j++) for (i = 0; i <= nx; i++) {
       var t = j / ny, k = i / nx, g = t < 0.6 ? 1 - 0.62 * Math.pow(t / 0.6, 2.2) : 0.38 + 0.2 * (t - 0.6) / 0.4, f = Math.sin(k * 25 + Math.sin(t * 3) * 0.7) * (0.045 - 0.018 * (1 - g)) + 0.075;
       P.push(s * k * g * 0.62, -t, f + 0.05 * (1 - g)); U.push(k, t);
@@ -80,10 +81,10 @@
   function pad(w, h, d, r, puff) {
     var key = [w, h, d, r, puff || 0].join(); if (RB[key]) return RB[key];
     return (RB[key] = K.quiet(function () {
-      var g = new T.BoxGeometry(w, h, d, 5, 5, 5), p = g.attributes.position, n = g.attributes.normal, H = [w / 2, h / 2, d / 2], v = [0, 0, 0], c = [0, 0, 0], i, j, l;
+      var sg = B.lite ? 3 : 5, g = new T.BoxGeometry(w, h, d, sg, sg, sg), p = g.attributes.position, n = g.attributes.normal, H = [w / 2, h / 2, d / 2], v = [0, 0, 0], c = [0, 0, 0], i, j, l;
       for (i = 0; i < p.count; i++) {
         v[0] = p.getX(i); v[1] = p.getY(i); v[2] = p.getZ(i); l = 0;
-        for (j = 0; j < 3; j++) { var t = v[j] / H[j], a = Math.abs(t), k = H[j] - r; v[j] = (a > 0.9 ? 1 : a > 0.5 ? k / H[j] : t * k / H[j] / 0.6) * (t < 0 && a > 0.5 ? -1 : 1) * H[j]; c[j] = M.clamp(v[j], -k, k); l += (v[j] - c[j]) * (v[j] - c[j]); }
+        for (j = 0; j < 3; j++) { var t = v[j] / H[j], a = Math.abs(t), k = H[j] - r; v[j] = (a > 0.9 ? 1 : a > 0.5 || sg === 3 ? k / H[j] : t * k / H[j] / 0.6) * (t < 0 && (a > 0.5 || sg === 3) ? -1 : 1) * H[j]; c[j] = M.clamp(v[j], -k, k); l += (v[j] - c[j]) * (v[j] - c[j]); }
         l = Math.sqrt(l) || 1; var q = [(v[0] - c[0]) / l, (v[1] - c[1]) / l, (v[2] - c[2]) / l], s = (puff || 0) * (1 - Math.pow(c[0] / H[0], 2)) * (1 - Math.pow(c[1] / H[1], 2)) * (1 - Math.pow(c[2] / H[2], 2));
         p.setXYZ(i, c[0] + q[0] * (r + s), c[1] + q[1] * (r + s), c[2] + q[2] * (r + s));
         var m = [q[0] + (puff ? c[0] / H[0] * 0.35 : 0), q[1] + (puff ? c[1] / H[1] * 0.2 : 0), q[2] + (puff ? c[2] / H[2] * 0.35 : 0)]; l = Math.hypot(m[0], m[1], m[2]) || 1; n.setXYZ(i, m[0] / l, m[1] / l, m[2] / l);
@@ -111,7 +112,7 @@
   var FLAME = [[0, 0], [0.5, 0.18], [0.62, 0.42], [0.36, 0.8], [0, 1.15]];
   // hangs from a ceiling at y: n candle arms r out from a turned stem
   K.chandelier = function (x, y, z, r, n, drop) {
-    var arm = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0.03, 0, 0), V3(0.35, -0.2, 0), V3(0.75, -0.16, 0), V3(1, 0.1, 0)]), 9, 0.022, 5); }), i, a, b = y - drop;
+    var arm = K.quiet(function () { return new T.TubeGeometry(new T.CatmullRomCurve3([V3(0.03, 0, 0), V3(0.35, -0.2, 0), V3(0.75, -0.16, 0), V3(1, 0.1, 0)]), B.lite ? 5 : 9, 0.022, B.lite ? 3 : 5); }), i, a, b = y - drop;
     B.geo('metal', B.geos.cyl6, x, b + 0.4, z, 0, 0.018, drop - 0.4, 0.018, BRASS, { cls: 'detail' }); B.geo('metal', lathe('rose', [[0, -0.05], [0.5, -0.05], [0.9, -0.02], [1, 0]], 12), x, y, z, 0, 0.12, 0.8, 0.12, BRASS, { cls: 'detail' });
     B.geo('metal', lathe('stem', [[0, -0.16], [0.4, -0.12], [0.9, 0], [0.5, 0.12], [0.35, 0.2], [1, 0.36], [0.6, 0.5], [0.25, 0.62], [0.55, 0.8], [0.2, 1]], 10), x, b, z, 0, 0.075, 0.42, 0.075, BRASS, { cls: 'detail' });
     for (i = 0; i < n; i++) {
@@ -160,16 +161,17 @@
   var KEN;
   K.kentia = function (x, y, z, s, k) {
     if (!KEN) KEN = K.quiet(function () {
-      var P = [], N = [], U = [], I = [], r = M.rng(9), f, i, n = 14;
+      var P = [], N = [], U = [], I = [], r = M.rng(9), f, i, n = B.lite ? 9 : 14, m = B.lite ? 6 : 22, thick = B.lite ? 1.7 : 1;
       function tri(a, b, c, nn) { var o = P.length / 3; [a, b, c].forEach(function (p) { P.push(p.x, p.y, p.z); N.push(nn.x, nn.y, nn.z); U.push(0, 0); }); I.push(o, o + 1, o + 2); }
       for (f = 0; f < 9; f++) {
         var a = f * 2.4 + r() * 0.4, up = 0.75 + r() * 0.75, len = 1.15 + r() * 0.45, d = V3(Math.sin(a), 0, Math.cos(a)), sd = V3(d.z, 0, -d.x);
         var at = function (t) { return V3(0, 0, 0).addScaledVector(d, len * (0.12 * t + 0.62 * t * t)).add(V3(0, 0.1 + up * 1.35 * t - (0.55 + up * 0.25) * t * t * t, 0)); };
-        for (i = 0; i < 22; i++) { var p0 = at(i / 22), p1 = at((i + 1) / 22), w = V3(0, 0, 0).copy(sd).multiplyScalar(0.009 * (1 - i / 26)), nn = V3(0, 1, 0); tri(p0.clone().add(w), p0.clone().sub(w), p1, nn); }
+        for (i = 0; i < m; i++) { var p0 = at(i / m), p1 = at((i + 1) / m), w = V3(0, 0, 0).copy(sd).multiplyScalar(0.009 * (1 - i / m * 0.85)), nn = V3(0, 1, 0); tri(p0.clone().add(w), p0.clone().sub(w), p1, nn); }
         for (i = 0; i < n; i++) for (var e = -1; e <= 1; e += 2) {   // leaflets, longest in the middle, hanging a little
           var t = 0.34 + 0.64 * i / n, q = at(t), g = at(t + 0.02).sub(at(t)).normalize(), l = 0.42 * Math.sin(Math.PI * (0.2 + 0.72 * i / n)) + 0.05, o = V3(0, 0, 0).copy(sd).multiplyScalar(e * 0.86).addScaledVector(g, 0.62).add(V3(0, 0.1, 0)).normalize();
-          var m = q.clone().addScaledVector(o, l * 0.5), tip = q.clone().addScaledVector(o, l).add(V3(0, -l * 0.3, 0)), wv = V3(0, 0, 0).copy(g).multiplyScalar(0.021), nm = V3(0, 1, 0).addScaledVector(sd, -e * 0.45).addScaledVector(d, 0.25).normalize();
-          tri(q, m.clone().add(wv), m.clone().sub(wv), nm); tri(m.clone().add(wv), tip, m.clone().sub(wv), nm);
+          var md = q.clone().addScaledVector(o, l * 0.5), tip = q.clone().addScaledVector(o, l).add(V3(0, -l * 0.3, 0)), wv = V3(0, 0, 0).copy(g).multiplyScalar(0.021 * thick), nm = V3(0, 1, 0).addScaledVector(sd, -e * 0.45).addScaledVector(d, 0.25).normalize();
+          if (B.lite) { tri(q.clone().add(wv), tip, q.clone().sub(wv), nm); continue; }
+          tri(q, md.clone().add(wv), md.clone().sub(wv), nm); tri(md.clone().add(wv), tip, md.clone().sub(wv), nm);
         }
       }
       var G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I); return G;

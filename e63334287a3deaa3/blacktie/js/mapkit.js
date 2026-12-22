@@ -307,7 +307,7 @@
     var n = Math.floor(L / 0.34);
     for (var i = 0; i < n; i++) {
       var t = (i + 0.5) / n;
-      B.geo('stone', B.geos.cyl6, x0 + (x1 - x0) * t, y + 0.16, z0 + (z1 - z0) * t, 0, 0.16, h - 0.3, 0.16, cc, { uvs: 1, cls: 'detail' });
+      B.geo('stone', B.geos.baluster, x0 + (x1 - x0) * t, y + 0.16, z0 + (z1 - z0) * t, 0, 0.16, h - 0.3, 0.16, cc, { uvs: 1, cls: 'detail' });
     }
     var np = Math.max(1, Math.round(L / 4));   // piers (noEnds: none at the two ends, where a crossing run has its own)
     for (i = opts.noEnds ? 1 : 0; i <= (opts.noEnds ? np - 1 : np); i++) { t = i / np; B.box('stone', x0 + (x1 - x0) * t, y, z0 + (z1 - z0) * t, 0.36, h + 0.06, 0.36, yaw, { col: cc, ao: 0.1, cls: 'shell', uvs: 1.5 }); }
@@ -316,7 +316,7 @@
   // a barrel vault along local z: w wide, rising h, d long, its texture at true size. o: uvs, cls, inside (a ceiling)
   K.vault = function (mat, x, y, z, yaw, w, h, d, col, o) {
     var q = { uvs: 3, cls: 'shell', uScale: Math.PI * Math.sqrt((w * w / 4 + h * h) / 2), vScale: d }; for (var k in o) q[k] = o[k];
-    B.geo(mat, B.geos.vault, x, y, z, yaw, w, h * 2, d, col, q);
+    B.geo(mat, q.inside ? B.geos.vault : B.geos.roofVault, x, y, z, yaw, w, h * 2, d, col, q);
   };
   // an iron railing (see-through) with a solid handrail, and collision
   K.railing = function (x0, z0, y0, x1, z1, y1, opts) {
@@ -485,8 +485,8 @@
     opts = opts || {}; K.skip(2);
     var r = M.rng(Math.floor(M.hash2(x * 1.31, z * 0.77 + y) * 1e9)), clay = tone(r, 0.1), col = C('#b0694a').clone(); col.r *= clay[0]; col.g *= clay[1]; col.b *= clay[2];
     if (opts.pot) {
-      if (opts.far && !POT2) POT2 = K.quiet(function () { return new T.LatheGeometry([[0.18, 0], [0.262, 0.4], [0.303, 0.42], [0.303, 0.515], [0.25, 0.5], [0, 0.46]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 8); });
-      if (!POT) POT = K.quiet(function () { return new T.LatheGeometry([[0, 0], [0.165, 0], [0.185, 0.03], [0.262, 0.39], [0.262, 0.405], [0.3, 0.415], [0.306, 0.5], [0.29, 0.515], [0.262, 0.51], [0.255, 0.46], [0, 0.455]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 14); });
+      if (opts.far && !POT2) POT2 = K.mason.lathe('pot2', B.lite ? [[0.18, 0], [0.303, 0.46], [0.29, 0.515], [0, 0.47]] : [[0.18, 0], [0.262, 0.4], [0.303, 0.42], [0.303, 0.515], [0.25, 0.5], [0, 0.46]], 8);
+      if (!POT) POT = K.mason.lathe('pot', B.lite ? [[0.175, 0], [0.262, 0.4], [0.303, 0.42], [0.303, 0.515], [0.25, 0.49], [0, 0.46]] : [[0, 0], [0.165, 0], [0.185, 0.03], [0.262, 0.39], [0.262, 0.405], [0.3, 0.415], [0.306, 0.5], [0.29, 0.515], [0.262, 0.51], [0.255, 0.46], [0, 0.455]], 14);
       var s = 0.9 + r() * 0.35, green = opts.green == null ? M.hash2(x, z) < 0.5 : opts.green, k = r(), ft = opts.far ? null : K.footing(x, y, z, opts.door);
       if (opts.door && !ft.step && y - ft.y > 0.6) return;   // (beside a door: not down in a gap between house and stair)
       if (ft) { x = ft.x; y = ft.y; z = ft.z; }
@@ -553,7 +553,7 @@
       beam(a.x, a.y, a.z, e.x, e.y, e.z, BT, BT, bc, ex0, ex1);
     }
     // cross pieces: every ~0.7 m along the depth, resting on the beams (height read off each beam where they cross)
-    var nr = Math.max(2, Math.round(d / 0.7));
+    var nr = Math.max(2, Math.round(d / (B.lite ? 1.1 : 0.7)));
     for (var k = 0; k <= nr; k++) {
       var u = k / nr, jj = Math.min(nz - 1, Math.floor(u * nz)), f = u * nz - jj;
       var A = top[0], Z = top[nx];
@@ -734,7 +734,7 @@
   var LG = null;
   function lampGeos() {
     if (LG) return LG;
-    LG = { foot: new T.CylinderGeometry(0.085, 0.17, 0.62, 8).translate(0, 0.31, 0), post: new T.CylinderGeometry(0.04, 0.06, 2.95, 6).translate(0, 1.475, 0),
+    LG = { foot: new T.CylinderGeometry(0.085, 0.17, 0.62, B.lite ? 5 : 8, 1, B.lite).translate(0, 0.31, 0), post: new T.CylinderGeometry(0.04, 0.06, 2.95, B.lite ? 4 : 6, 1, B.lite).translate(0, 1.475, 0),
       glass: new T.CylinderGeometry(0.175, 0.105, 0.36, 6).translate(0, 0.18, 0), cap: new T.ConeGeometry(0.23, 0.2, 6).translate(0, 0.1, 0),
       ring: new T.CylinderGeometry(0.1, 0.1, 0.07, 8).translate(0, 0.035, 0), knob: new T.ConeGeometry(0.035, 0.16, 5).translate(0, 0.03, 0) };
     return LG;
@@ -744,10 +744,10 @@
     var dk = C('#1f1c1a'), G = lampGeos();
     B.geo('metal', G.foot, x, y, z, 0, 1, 1, 1, dk, { cls: 'detail' });
     B.geo('metal', G.post, x, y + 0.6, z, 0, 1, 1, 1, dk, { cls: 'shell' });
-    B.geo('metal', G.ring, x, y + 3.5, z, 0, 1.25, 1, 1.25, dk, { cls: 'detail' });
+    if (!B.lite) B.geo('metal', G.ring, x, y + 3.5, z, 0, 1.25, 1, 1.25, dk, { cls: 'detail' });
     B.geo('lamp', G.glass, x, y + 3.57, z, 0.26, 1, 1, 1, C('#ffffff'), { cls: 'flat' });
     B.geo('metal', G.cap, x, y + 3.93, z, 0.26, 1, 1, 1, dk, { cls: 'detail' });
-    B.geo('metal', G.knob, x, y + 4.15, z, 0, 1, 1, 1, dk, { cls: 'detail' });
+    if (!B.lite) B.geo('metal', G.knob, x, y + 4.15, z, 0, 1, 1, 1, dk, { cls: 'detail' });
     K.LAMPS.push(V3(x, y + 3.8, z));
     B.shade(x, y, z, 0.42);
     W.addBox({ x: x, z: z, y0: y, y1: y + 3.8, hx: 0.09, hz: 0.09, mat: 'metal', see: true });
@@ -838,7 +838,7 @@
   K.cafeTable = function (x, z, y, opts) {
     opts = opts || {};
     y = y == null ? W.ground(x, z, W.terrainH(x, z) + 1).y : y;
-    TG = TG || { top: K.mason.lathe('cafetop', [[0.02, -0.022], [0.375, -0.022], [0.398, -0.012], [0.4, 0.006], [0.39, 0.018], [0, 0.02]], 24), cup: K.mason.lathe('cup', [[0.018, 0.006], [0.036, 0.03], [0.042, 0.062], [0.037, 0.062], [0.032, 0.05], [0, 0.05]], 12), saucer: K.mason.lathe('saucer', [[0.03, 0], [0.072, 0.012], [0.07, 0.015], [0, 0.006]], 14), tumbler: K.mason.lathe('tumbler', [[0, 0], [0.026, 0], [0.034, 0.11], [0.031, 0.11], [0.028, 0.07], [0, 0.07]], 12),
+    TG = TG || { top: K.mason.lathe('cafetop', B.lite ? [[0.375, -0.022], [0.4, 0.006], [0, 0.02]] : [[0.02, -0.022], [0.375, -0.022], [0.398, -0.012], [0.4, 0.006], [0.39, 0.018], [0, 0.02]], 24), cup: K.mason.lathe('cup', B.lite ? [[0.024, 0], [0.042, 0.062], [0, 0.045]] : [[0.018, 0.006], [0.036, 0.03], [0.042, 0.062], [0.037, 0.062], [0.032, 0.05], [0, 0.05]], 12), saucer: K.mason.lathe('saucer', [[0.03, 0], [0.072, 0.012], [0.07, 0.015], [0, 0.006]], 14), tumbler: K.mason.lathe('tumbler', B.lite ? [[0.026, 0], [0.034, 0.11], [0, 0.075]] : [[0, 0], [0.026, 0], [0.034, 0.11], [0.031, 0.11], [0.028, 0.07], [0, 0.07]], 12),
       stem: new T.CylinderGeometry(0.028, 0.034, 0.7, 6).translate(0, 0.35, 0), foot: new T.CylinderGeometry(0.06, 0.23, 0.05, 8).translate(0, 0.025, 0) };
     var ir = C('#2a2725'), cloth = C(opts.cloth || '#f6f1e6'), cc = C(opts.chair || '#3a3532');
     B.geo('metal', TG.foot, x, y, z, 0, 1, 1, 1, ir, { cls: 'detail' });
@@ -849,7 +849,7 @@
     // what somebody left on it: a cup or two, a glass, the sugar, the menu
     for (var q = 0; q < Math.min(n, 1 + Math.floor(rr() * 2.6)); q++) {
       var qa = a0 + q * 6.283 / Math.max(1, n) + (rr() - 0.5) * 0.5, qx = x + Math.cos(qa) * 0.25, qz = z + Math.sin(qa) * 0.25, wh = C('#f3efe6');
-      if (rr() < 0.7) { B.geo('paint', TG.saucer, qx, ty, qz, 0, 1, 1, 1, wh, { cls: 'detail' }); B.geo('paint', TG.cup, qx, ty + 0.004, qz, 0, 1, 1, 1, wh, { cls: 'detail' }); }
+      if (rr() < 0.7) { if (!B.lite) B.geo('paint', TG.saucer, qx, ty, qz, 0, 1, 1, 1, wh, { cls: 'detail' }); B.geo('paint', TG.cup, qx, ty + 0.004, qz, 0, 1, 1, 1, wh, { cls: 'detail' }); }
       else B.geo('paint', TG.tumbler, qx, ty, qz, 0, 1, 1, 1, C(rr() < 0.5 ? '#d9a441' : '#b9493a'), { cls: 'detail' });
     }
     if (rr() < 0.6) B.box('paint', x + (rr() - 0.5) * 0.16, ty, z + (rr() - 0.5) * 0.16, 0.09, 0.055, 0.06, a0, { col: C('#a33a2c'), cls: 'detail', ao: 0 });
@@ -859,7 +859,7 @@
       var ch = Math.cos(cy), sh = Math.sin(cy);
       [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]].forEach(function (l) {   // legs; the back pair run up into the back's uprights
         var back = l[1] < 0;
-        B.box('metal', cx + l[0] * ch + l[1] * sh, y, cz - l[0] * sh + l[1] * ch, 0.028, back ? 0.86 : 0.44, 0.028, cy, { col: ir, cls: 'detail', ao: 0, noTop: !back });
+        B.box('metal', cx + l[0] * ch + l[1] * sh, y, cz - l[0] * sh + l[1] * ch, 0.028, back ? 0.86 : 0.44, 0.028, cy, { col: ir, cls: 'detail', ao: 0, noTop: !back || B.lite });
       });
       B.box('paint', cx, y + 0.43, cz, 0.4, 0.035, 0.4, cy, { col: cc, cls: 'detail', ao: 0, bottom: true });
       B.box('paint', cx - sh * 0.17, y + 0.76, cz - ch * 0.17, 0.38, 0.09, 0.022, cy, { col: cc, cls: 'detail', ao: 0 });
@@ -877,7 +877,7 @@
     B.geo('metal', B.geos.cyl6, x, y, z, 0, 0.5, 0.06, 0.5, C('#8f8d88'), { cls: 'detail' });
     B.geo('awning', B.geos.cone8, x, y + 1.95, z, rot, r, 0.55, r, C('#ffffff'), uo);
     B.geo('awning', UG.val, x, y + 1.95, z, rot, r, 0.16, r, Cv('#ffffff', 0.9), uo);
-    B.geo('metal', UG.knob, x, y + 2.56, z, 0, 1, 1, 1, C('#e3e1dc'), { cls: 'detail' });
+    if (!B.lite) B.geo('metal', UG.knob, x, y + 2.56, z, 0, 1, 1, 1, C('#e3e1dc'), { cls: 'detail' });
     B.shade(x, y, z, r * 0.62);
   };
   // a sun lounger: a low frame on four legs, a mattress, and a head end propped up

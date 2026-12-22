@@ -13,7 +13,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, M = RP.M, W = RP.W, Rk = RP.Rocks = {}, F = RP.Flora, VERSION = 2, SHAPE = {};
+  var T = THREE, M = RP.M, W = RP.W, Rk = RP.Rocks = {}, F = RP.Flora, VERSION = 3, SHAPE = {};
   var FACES = [['faceA', 0.42], ['faceB', 0.62], ['faceC', 0.8], ['faceD', 1]];   // (with running shares)
 
   Rk.load = function () {
@@ -21,7 +21,7 @@
       var len = new DataView(buf).getUint32(0, true), base = 4 + len;
       JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, len))).forEach(function (k) {
         SHAPE[k.name] = k; k.buf = buf; k.base = base;
-        F.MODEL[k.name] = function (lod) { return geometry(k, k.lods[lod]); };
+        F.MODEL[k.name] = function (lod) { return geometry(k, k.lods[RP.R.qname === 'low' ? lod + 1 : lod]); };   // (five levels: Low uses the four coarser ones)
         F.KIND[k.name] = [k.kind, k.kind === 'face' ? 7.4 : 2.1, 0, 1, function () { return RP.mat.land; }];
       });
     });

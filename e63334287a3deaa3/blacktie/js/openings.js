@@ -35,7 +35,7 @@
 
   // every opening so far: fn(x, y of its foot, z, yaw it faces, width, height)
   O.each = function (fn) { for (var k in Q) for (var f = Q[k].f, i = 0; i < f.length; i += 8) fn(f[i], f[i + 1], f[i + 2], f[i + 3], f[i + 4], f[i + 5]); };
-  O.reset = function () { Q = {}; O.doors = []; O.lists = []; O.trim = null; at = null; };
+  O.reset = function () { Q = {}; O.doors = []; O.lists = []; O.trim = O.one = null; at = null; };
   O._q = function () { return Q; };   // (for tests)
   O.add = function (F, u, y, w, h, kind, o) {
     o = o || {};
@@ -70,8 +70,23 @@
     });
     return { open: o, trim: O.U.uTrim.value ? make(pos, nrm, idx, O.trimMat, pc) : null, f: f, b: bb.array };
   };
+  // Low: one mesh for them all, holding those that are in range and in the picture; they are kept in squares of 32 m
+  function finishLow() {
+    var by = {}, i, j, k, v = new T.Vector3();
+    for (k in Q) { var ij = k.split('|'), c = RP.B.chunkAt((+ij[0] + 0.5) * RP.B.CH, (+ij[1] + 0.5) * RP.B.CH), f = Q[k].f, b = Q[k].b;
+      for (i = 0; i < f.length; i += 8) { var q = Math.floor(f[i] / 32) + '|' + Math.floor(f[i + 2] / 32), l = by[q] || (by[q] = { c: c, f: [], b: [], box: new T.Box3(), on: false });
+        for (j = 0; j < 8; j++) l.f.push(f[i + j]); for (j = 0; j < 12; j++) l.b.push(b[i * 1.5 + j]); l.box.expandByPoint(v.set(f[i], f[i + 1], f[i + 2])); v.y += f[i + 5]; l.box.expandByPoint(v); O.n++; } }
+    for (k in by) { l = by[k]; l.f = new Float32Array(l.f); l.b = new Uint8Array(l.b); l.box.expandByScalar(3); O.lists.push(l); }
+    if (!O.n) return; O.one = O.mesh({ f: new Array(O.n * 8).fill(0), b: new Array(O.n * 12).fill(0) }).open; O.one.name = 'open'; O.one.frustumCulled = false; O.one.geometry.instanceCount = 0; O.one.visible = false; RP.R.scene.add(O.one);
+  }
+  function streamLow(fr) {
+    var same = true, n = 0, L = O.lists, i, l, g = O.one.geometry, F = g.attributes.oP.data, G = g.attributes.oK.data;
+    for (i = 0; i < L.length; i++) { l = L[i]; var on = !l.c.vFar && fr.intersectsBox(l.box); if (on !== l.on) { l.on = on; same = false; } }
+    if (same) return; for (i = 0; i < L.length; i++) if (L[i].on) { l = L[i]; F.array.set(l.f, n * 8); G.array.set(l.b, n * 12); n += l.f.length / 8; }
+    F.clearUpdateRanges(); G.clearUpdateRanges(); F.addUpdateRange(0, n * 8); G.addUpdateRange(0, n * 12); F.needsUpdate = G.needsUpdate = true; g.instanceCount = n; O.one.visible = n > 0;
+  }
   O.finish = function () {
-    O.n = 0; O.lists = [];
+    O.n = 0; O.lists = []; if (RP.B.lite) { finishLow(); Q = {}; return; }
     Object.keys(Q).forEach(function (k) {
       var ij = k.split('|'), c = RP.B.chunkAt((+ij[0] + 0.5) * RP.B.CH, (+ij[1] + 0.5) * RP.B.CH), m = O.mesh(Q[k]);
       c.open = m.open; m.open.visible = false; RP.R.scene.add(m.open); O.n += m.f.length / 8; O.lists.push({ c: c, f: m.f, b: m.b });
@@ -80,7 +95,8 @@
     if (!O.U.uTrim.value || !O.n) return;
     O.trim = O.mesh({ f: new Array(CAP * 8).fill(0), b: new Array(CAP * 12).fill(0) }).trim; O.trim.frustumCulled = false; O.trim.geometry.instanceCount = 0; RP.R.scene.add(O.trim);
   };
-  O.stream = function (cam) {
+  O.stream = function (cam, fr) {
+    if (O.one) { streamLow(fr); return; }
     var p = cam.position, g, F, G, f, b, n = 0, r = O.U.uTrim.value + MOVE, i, j, q, l, a, dx, dy, dz;
     if (!O.trim || (at && at.distanceToSquared(p) < MOVE * MOVE)) return;
     at = (at || new T.Vector3()).copy(p); g = O.trim.geometry; F = g.attributes.oP.data; G = g.attributes.oK.data; f = F.array; b = G.array;

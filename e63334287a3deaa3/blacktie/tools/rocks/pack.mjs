@@ -1,4 +1,4 @@
-/* Step 2 of 2: thins the rocks read.py wrote to four levels of detail and packs them into one small file for js/rocks.js.
+/* Step 2 of 2: thins the rocks read.py wrote to five levels of detail and packs them into one small file for js/rocks.js.
 
      MESHOPT_DIR=<folder with node_modules/meshoptimizer> node pack.mjs <work folder> <blacktie/assets/rocks.bin>
 
@@ -10,7 +10,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { createRequire }
 const { MeshoptSimplifier } = createRequire(path.join(process.env.MESHOPT_DIR, 'x.js'))('meshoptimizer');
 await MeshoptSimplifier.ready;
 const [work, out] = process.argv.slice(2), index = JSON.parse(fs.readFileSync(path.join(work, 'index.json')));
-const TRIS = { face: [4200, 1300, 380, 110], stone: [1100, 420, 150, 48] };
+const TRIS = { face: [4200, 1300, 380, 110, 26], stone: [1100, 420, 150, 48, 18] };   // (the last one: far off on Low)
 const rd = (f, C) => { const b = fs.readFileSync(path.join(work, f)); return new C(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
 const head = [], parts = []; let at = 0;
 const put = (a) => { const b = Buffer.from(a.buffer, a.byteOffset, a.byteLength), o = at; parts.push(b); at += b.length; if (at & 3) { parts.push(Buffer.alloc(4 - (at & 3))); at += 4 - (at & 3); } return o; };

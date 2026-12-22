@@ -141,10 +141,16 @@
     B.quad(bk, fp(F, u0, a0, 0), fp(F, u1, a1, 0), fp(F, u1, b1, 0), fp(F, u0, b0, 0), [u0 / 3 + o, a0 / 3, u1 / 3 + o, a1 / 3, u1 / 3 + o, b1 / 3, u0 / 3 + o, b0 / 3],
       c0.copy(P.wall).multiplyScalar(lit(H, a0, g0)), c1.copy(P.wall).multiplyScalar(lit(H, a1, g1)), c2.copy(P.wall).multiplyScalar(lit(H, b1, g1)), c3.copy(P.wall).multiplyScalar(lit(H, b0, g0)));
   }
+  // (on Low, pieces whose foot runs on in one line are drawn as one: a wall stands 0.45 m in the ground)
+  function runsOn(S, i, j) {
+    for (var a = S[i][0], b = S[j][1], k = i; k < j; k++) { var y = a + (b - a) * (k + 1 - i) / (j + 1 - i); if (Math.abs(S[k][1] - y) > 0.25 || Math.abs(S[k + 1][0] - y) > 0.25) return false; }
+    return true;
+  }
   function wall(H, P, F, len, L, yt) {
-    var bk = B.bucket(P.mat, F.x, F.z, 'shell'), n = L.flat ? 1 : L.seg.length, sink = P.from != null ? 0 : 0.45, i;
-    for (i = 0; i < n; i++) {
-      var u0 = -len / 2 + len * i / n, u1 = -len / 2 + len * (i + 1) / n, g0 = L.flat ? L.lo : L.seg[i][0], g1 = L.flat ? L.lo : L.seg[i][1], dirt = P.from != null ? -99 : 0;
+    var bk = B.bucket(P.mat, F.x, F.z, 'shell'), n = L.flat ? 1 : L.seg.length, sink = P.from != null ? 0 : 0.45, i, j;
+    for (i = 0; i < n; i = j) {
+      for (j = i + 1; B.lite && j < n && runsOn(L.seg, i, j);) j++;
+      var u0 = -len / 2 + len * i / n, u1 = -len / 2 + len * j / n, g0 = L.flat ? L.lo : L.seg[i][0], g1 = L.flat ? L.lo : L.seg[j - 1][1], dirt = P.from != null ? -99 : 0;
       if (Math.min(g0, g1) > yt - 0.05) continue;
       var m0 = Math.min(yt, g0 + 1.3), m1 = Math.min(yt, g1 + 1.3);
       strip(bk, H, P, F, u0, u1, Math.min(g0, yt) - sink, Math.min(g1, yt) - sink, m0, m1, g0 + dirt, g1 + dirt);
@@ -157,7 +163,7 @@
     fq(blank ? 'aged' : 'facade', F, -len / 2, len / 2, y, P.top, c0.copy(P.wall).multiplyScalar(0.76), 0, blank ? [0, y / 3, len / 3, y / 3, len / 3, P.top / 3, 0, P.top / 3] : [0, v0, n, v0, n, v1, 0, v1], 'far', c1.copy(P.wall));
   }
   function fbox(mat, F, u, y, w, h, dep, colr, cls, o, more) {   // a box on a face: centre u, foot y, standing dep out from o
-    var p = fp(F, u, y, (o || 0) + dep / 2), q = { col: colr, ao: 0, cls: cls || 'detail' }; for (var k in more) q[k] = more[k];
+    var p = fp(F, u, y, (o || 0) + dep / 2), q = { col: colr, ao: 0, cls: cls || 'detail', noBack: B.lite && !o }; for (var k in more) q[k] = more[k];
     B.box(mat, p.x, y, p.z, w, h, dep, F.fyaw, q);
   }
   K.fbox = fbox;
@@ -311,12 +317,12 @@
         if (!on[f]) continue;
         a = -len[f] / 2 + (on[ENDS[f][0]] ? t : 0); b = len[f] / 2 - (on[ENDS[f][1]] ? t : 0); e = B.bucket(P.mat, P.x, P.z, 'detail');
         B.quad(e, fp(F[f], b, y, -t), fp(F[f], a, y, -t), fp(F[f], a, y + h, -t), fp(F[f], b, y + h, -t), [0, 0, (b - a) / 3, 0, (b - a) / 3, h / 3, 0, h / 3], c0.copy(P.wall).multiplyScalar(0.86), c0, P.wall, P.wall);
-        fbox('stucco', F[f], (a + b) / 2 + ((on[ENDS[f][1]] ? t : 0) - (on[ENDS[f][0]] ? t : 0)) / 2, y + h - 0.02, len[f] + 0.06, 0.07, t + 0.06, TRIM, 'detail', -t - 0.03, { uvs: 3 });
+        fbox('stucco', F[f], (a + b) / 2 + ((on[ENDS[f][1]] ? t : 0) - (on[ENDS[f][0]] ? t : 0)) / 2, y + h - 0.02, len[f] + 0.06, 0.07, t + 0.06, TRIM, 'detail', -t - 0.03, { uvs: 3, noEnds: B.lite });
         if (P.rail) { a = fp(F[f], -len[f] / 2 + 0.1, 0, -0.1); b = fp(F[f], len[f] / 2 - 0.1, 0, -0.1); K.railing(a.x, a.z, y + h + 0.05, b.x, b.z, y + h + 0.05, { h: 0.78, noCol: true }); }
       }
       if (!o.plain && P.from == null) clutter(H, P, F);
     } else if (r === 'vault') {   // barrel vaults front to back, the classic roof of the coast
-      if (!DISC) DISC = new T.CircleGeometry(0.5, 24, 0, Math.PI);
+      if (!DISC) DISC = new T.CircleGeometry(0.5, B.lite ? 10 : 24, 0, Math.PI);   // (as many steps as the vault)
       n = M.clamp(Math.round(w / 4.4), 1, 4); var vw = w / n, vr = Math.min(vw * 0.34, 1.6), vc = Cv(q < 0.6 ? '#efe9dd' : '#d6cdbd', 0.97);
       for (i = 0; i < n; i++) {
         m = -w / 2 + vw * (i + 0.5); a = fp(F[0], m, y, 0); b = fp(F[1], -m, y, 0);
@@ -340,8 +346,8 @@
   function chimney(x, y, z, yaw, P, h) {
     var c = Math.cos(yaw), s = Math.sin(yaw), i, a, b;
     B.box(P.mat, x, y, z, 0.62, h, 0.62, yaw, { col: P.wall, uvs: 3, cls: 'shell' }); B.box('stucco', x, y + h, z, 0.76, 0.08, 0.76, yaw, { col: TRIM, ao: 0, cls: 'detail', bottom: true });
-    for (i = 0; i < 4; i++) { a = i % 2 ? 0.27 : -0.27; b = i < 2 ? 0.27 : -0.27; B.box('stucco', x + a * c + b * s, y + h + 0.08, z - a * s + b * c, 0.13, 0.24, 0.13, yaw, { col: TRIM, ao: 0, cls: 'detail', noTop: true }); }
-    B.box('stucco', x, y + h + 0.1, z, 0.36, 0.2, 0.36, yaw, { col: C('#4a4038'), ao: 0, cls: 'detail', noTop: true });
+    if (!B.lite) for (i = 0; i < 4; i++) { a = i % 2 ? 0.27 : -0.27; b = i < 2 ? 0.27 : -0.27; B.box('stucco', x + a * c + b * s, y + h + 0.08, z - a * s + b * c, 0.13, 0.24, 0.13, yaw, { col: TRIM, ao: 0, cls: 'detail', noTop: true }); }
+    B.box('stucco', x, y + h + 0.08, z, B.lite ? 0.54 : 0.36, 0.24, B.lite ? 0.54 : 0.36, yaw, { col: C('#4a4038'), ao: 0, cls: 'detail', noTop: true });
     B.geo('roof', K.hipGeo(0.86, 0.86, 0.24), x, y + h + 0.32, z, yaw, 1, 1, 1, WHITE, { cls: 'detail' });
   }
   // life on a roof terrace: chimneys, a stair head, pots, a pergola, a water tank, an aerial, washing
@@ -383,19 +389,19 @@
         return { g: g, w: w };
       }
       function fold(x, v, a, k, p) { return a * (0.18 + 0.82 * v) * (Math.sin(x * k + p + v * 0.8) + 0.35 * Math.sin(x * k * 2.3 + p * 2)); }
-      function hung(w, h, spans, a, k, p) { return function (u, v) { var x = (u - 0.5) * w; return [x * (1 - 0.05 * v), -v * h - 0.04 * Math.abs(Math.sin(u * Math.PI * spans)) * (1 - v * 0.8), 0.014 + fold(x, v, a, k, p)]; }; }
+      var lo = B.lite; function hung(w, h, spans, a, k, p) { return function (u, v) { var x = (u - 0.5) * w; return [x * (1 - 0.05 * v), -v * h - 0.04 * Math.abs(Math.sin(u * Math.PI * spans)) * (1 - v * 0.8), 0.014 + fold(x, v, a, k, p)]; }; }
       return [
-        [make(1.4, [[12, 4, hung(1.4, 1.3, 3, 0.05, 9, 0.4)], [8, 2, function (u, v) { var q = hung(1.36, 0.62, 3, 0.03, 7, 2)(1 - u, v); q[2] = -q[2] - 0.01; return q; }]]), make(1.1, [[10, 4, hung(1.1, 1.05, 2, 0.045, 11, 1.7)]])],
-        [make(0.52, [[5, 4, hung(0.52, 0.98, 1, 0.026, 13, 0.3)]]), make(0.44, [[4, 3, hung(0.44, 0.62, 1, 0.022, 14, 2.2)]])],
+        [make(1.4, lo ? [[6, 2, hung(1.4, 1.3, 3, 0.05, 9, 0.4)]] : [[12, 4, hung(1.4, 1.3, 3, 0.05, 9, 0.4)], [8, 2, function (u, v) { var q = hung(1.36, 0.62, 3, 0.03, 7, 2)(1 - u, v); q[2] = -q[2] - 0.01; return q; }]]), make(1.1, [[lo ? 5 : 10, lo ? 2 : 4, hung(1.1, 1.05, 2, 0.045, 11, 1.7)]])],
+        [make(0.52, [[lo ? 3 : 5, lo ? 1 : 4, hung(0.52, 0.98, 1, 0.026, 13, 0.3)]]), make(0.44, [[lo ? 2 : 4, lo ? 1 : 3, hung(0.44, 0.62, 1, 0.022, 14, 2.2)]])],
         [make(0.8, [   // a shirt pegged by its shoulders
-          [6, 5, function (u, v) { var x = (u - 0.5) * (0.5 + 0.06 * v); return [x, -v * 0.68 - 0.07 * (1 - v) * Math.max(0, 1 - Math.abs(u - 0.5) * 5) - 0.02 * Math.abs(u - 0.5) * (1 - v), 0.012 + fold(x, v, 0.022, 15, 0.8)]; }],
-          [2, 2, function (u, v) { return [0.24 + u * 0.13 - v * 0.02 * u, -0.01 - u * 0.21 - v * (0.2 - u * 0.05), 0.012 + 0.03 * Math.sin(u * 3 + v)]; }],
-          [2, 2, function (u, v) { return [-0.37 + u * 0.13 + v * 0.02 * (1 - u), -0.22 + u * 0.21 - v * (0.15 + u * 0.05), 0.012 + 0.03 * Math.sin(u * 2.4 + v + 1)]; }]
+          [lo ? 2 : 6, lo ? 2 : 5, function (u, v) { var x = (u - 0.5) * (0.5 + 0.06 * v); return [x, -v * 0.68 - 0.07 * (1 - v) * Math.max(0, 1 - Math.abs(u - 0.5) * 5) - 0.02 * Math.abs(u - 0.5) * (1 - v), 0.012 + fold(x, v, 0.022, 15, 0.8)]; }],
+          [lo ? 1 : 2, lo ? 1 : 2, function (u, v) { return [0.24 + u * 0.13 - v * 0.02 * u, -0.01 - u * 0.21 - v * (0.2 - u * 0.05), 0.012 + 0.03 * Math.sin(u * 3 + v)]; }],
+          [lo ? 1 : 2, lo ? 1 : 2, function (u, v) { return [-0.37 + u * 0.13 + v * 0.02 * (1 - u), -0.22 + u * 0.21 - v * (0.15 + u * 0.05), 0.012 + 0.03 * Math.sin(u * 2.4 + v + 1)]; }]
         ])],
         [make(0.5, [   // trousers by the waist
-          [4, 2, function (u, v) { var x = (u - 0.5) * 0.42; return [x, -v * 0.27, 0.012 + fold(x, v, 0.014, 16, 0.2)]; }],
-          [3, 4, function (u, v) { var x = lerp(-0.21, -0.004, u); return [x * (1 - 0.12 * v) - 0.012 * v, -0.27 - v * 0.74, 0.012 + fold(x, 0.3 + v * 0.7, 0.018, 21, 0.2)]; }],
-          [3, 4, function (u, v) { var x = lerp(0.004, 0.21, u); return [x * (1 - 0.12 * v) + 0.012 * v, -0.27 - v * 0.72, 0.012 + fold(x, 0.3 + v * 0.7, 0.018, 19, 1.4)]; }]
+          [lo ? 2 : 4, lo ? 1 : 2, function (u, v) { var x = (u - 0.5) * 0.42; return [x, -v * 0.27, 0.012 + fold(x, v, 0.014, 16, 0.2)]; }],
+          [lo ? 1 : 3, lo ? 1 : 4, function (u, v) { var x = lerp(-0.21, -0.004, u); return [x * (1 - 0.12 * v) - 0.012 * v, -0.27 - v * 0.74, 0.012 + fold(x, 0.3 + v * 0.7, 0.018, 21, 0.2)]; }],
+          [lo ? 1 : 3, lo ? 1 : 4, function (u, v) { var x = lerp(0.004, 0.21, u); return [x * (1 - 0.12 * v) + 0.012 * v, -0.27 - v * 0.72, 0.012 + fold(x, 0.3 + v * 0.7, 0.018, 19, 1.4)]; }]
         ])]
       ];
     }));
@@ -411,7 +417,7 @@
   function cloths(F, u, y, len, out, whole) {
     var G = garments(), rope = C('#9a948a'), W2 = (whole || len) / 2, sag = Math.min(0.16, W2 * 0.035), i, k, x = u - len / 2 + 0.08, n = 0, p;
     function at(v) { var t = (v - u) / W2; return y - sag * (1 - t * t); }
-    for (i = 0; i < 4; i++) { var ua = u - W2 + W2 * i / 2, ub = ua + W2 / 2, m = (ua + ub) / 2; fbox('stone', F, m, (at(ua) + at(ub)) / 2 - 0.006, W2 / 2 + 0.02, 0.012, 0.012, rope, 'detail', out - 0.006, { noTop: false }); }
+    for (i = 0; i < 4; i++) { var ua = u - W2 + W2 * i / 2, ub = ua + W2 / 2, m = (ua + ub) / 2; fbox('stone', F, m, (at(ua) + at(ub)) / 2 - 0.006, W2 / 2 + 0.02, 0.012, 0.012, rope, 'detail', out - 0.006, { noTop: B.lite, noEnds: B.lite }); }
     while (x < u + len / 2 - 0.3 && n < 14) {
       var a = M.hash2(x * 5.1 + F.x, y + F.z), b = M.hash2(y * 3.3 + x, x * 7.7), kind = a < 0.34 ? 0 : a < 0.62 ? 1 : a < 0.84 ? 2 : 3, g = G[kind][Math.floor(b * G[kind].length)], w = g.w * (0.92 + b * 0.16); n++;
       if (x + w > u + len / 2) { if (kind === 1) break; x += 0.05; g = G[1][1]; w = g.w; if (x + w > u + len / 2) break; kind = 1; }
@@ -432,10 +438,10 @@
   K.balcony = function (F, u, y, w) {
     var dep = 0.85, h = B.bucket('rail', F.x, F.z), iron = C('#242220'), a = fp(F, u - w / 2 + 0.03, y, dep - 0.04), b = fp(F, u + w / 2 - 0.03, y, dep - 0.04), a0 = fp(F, u - w / 2 + 0.03, y, 0), b0 = fp(F, u + w / 2 - 0.03, y, 0), sd, p;
     function up(p) { return new T.Vector3(p.x, y + 1, p.z); }
-    fbox('stone', F, u, y - 0.1, w, 0.1, dep, C('#e2d9c9'), 'detail', 0, { bottom: true, uvs: 1.5 }); fbox('stone', F, u, y - 0.16, w - 0.1, 0.06, dep - 0.06, C('#d5cbba'), 'detail', 0, { noTop: true, bottom: true, uvs: 1.5 });
-    for (sd = -1; sd <= 1; sd += 2) { fbox('stone', F, u + sd * (w / 2 - 0.28), y - 0.38, 0.13, 0.22, 0.34, C('#d5cbba'), 'detail', 0, { noTop: true, bottom: true }); fbox('stone', F, u + sd * (w / 2 - 0.28), y - 0.27, 0.13, 0.11, 0.6, C('#d5cbba'), 'detail', 0, { noTop: true, bottom: true }); }
+    fbox('stone', F, u, y - 0.1, w, 0.1, dep, C('#e2d9c9'), 'detail', 0, { bottom: true, uvs: 1.5 }); if (!B.lite) fbox('stone', F, u, y - 0.16, w - 0.1, 0.06, dep - 0.06, C('#d5cbba'), 'detail', 0, { noTop: true, bottom: true, uvs: 1.5 });
+    for (sd = -1; sd <= 1; sd += 2) { if (!B.lite) fbox('stone', F, u + sd * (w / 2 - 0.28), y - 0.38, 0.13, 0.22, 0.34, C('#d5cbba'), 'detail', 0, { noTop: true, bottom: true }); fbox('stone', F, u + sd * (w / 2 - 0.28), y - (B.lite ? 0.3 : 0.27), 0.13, B.lite ? 0.2 : 0.11, B.lite ? 0.52 : 0.6, C('#d5cbba'), 'detail', 0, { noTop: true, bottom: true }); }
     B.quad(h, a, b, up(b), up(a), [0, 0, w, 0, w, 1, 0, 1], WHITE); B.quad(h, a0, a, up(a), up(a0), [0, 0, dep, 0, dep, 1, 0, 1], WHITE); B.quad(h, b, b0, up(b0), up(b), [0, 0, dep, 0, dep, 1, 0, 1], WHITE);
-    fbox('metal', F, u, y + 0.98, w, 0.03, 0.05, iron, 'detail', dep - 0.065); for (sd = -1; sd <= 1; sd += 2) fbox('metal', F, u + sd * (w / 2 - 0.03), y + 0.98, 0.05, 0.03, dep - 0.04, iron, 'detail', 0);
+    fbox('metal', F, u, y + 0.98, w, 0.03, 0.05, iron, 'detail', dep - 0.065, { noEnds: B.lite }); if (!B.lite) for (sd = -1; sd <= 1; sd += 2) fbox('metal', F, u + sd * (w / 2 - 0.03), y + 0.98, 0.05, 0.03, dep - 0.04, iron, 'detail', 0);
     if (M.hash2(F.x + u * 3, F.z + y) < 0.5) { p = fp(F, u + (M.hash2(u, y) - 0.5) * w * 0.4, 0, dep - 0.2); K.planter(p.x, y, p.z, F.fyaw); }
   };
   // a striped awning sloping out from a face; variant 0..3 picks the cloth
@@ -471,6 +477,7 @@
     if (LAN[arm]) return LAN[arm];
     return (LAN[arm] = K.quiet(function () {
       var L = [], z = arm ? 0.36 : 0, k, g, a;
+      if (B.lite) return plainLantern(arm, z);
       function put(g, x, y, zz) { g.translate(x, y, zz); L.push(g); }
       function tube(p, r, n) { L.push(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(function (q) { return new T.Vector3(0, q[0], q[1]); })), n, r, 4)); }
       function four(r0, r1, h, open) { g = new T.CylinderGeometry(r0, r1, h, 4, 1, open); g.rotateY(Math.PI / 4); return g; }
@@ -483,6 +490,14 @@
       g = four(0.116, 0.076, 0.264, true); g.translate(0, -0.266, z);
       return { iron: B.mergeGeos(L), glass: g };
     }));
+  }
+  // the same from the same distance on Low: an arm, a cap, a foot and four corner strips round the glass
+  function plainLantern(arm, z) {
+    var L = [], k, g = arm ? new T.TubeGeometry(new T.CatmullRomCurve3([[0.05, 0.01], [0.12, 0.2], [0, 0.36]].map(function (q) { return new T.Vector3(0, q[0], q[1]); })), 4, 0.013, 3) : new T.CylinderGeometry(0.008, 0.008, 0.5, 3, 1, true).translate(0, 0.22, 0);
+    L.push(g); if (arm) L.push(new T.PlaneGeometry(0.075, 0.34).translate(0, -0.05, 0.02));
+    L.push(new T.ConeGeometry(0.17, 0.12, 4, 1, true).rotateY(Math.PI / 4).translate(0, -0.065, z), new T.ConeGeometry(0.09, 0.06, 4, 1, true).rotateX(Math.PI).rotateY(Math.PI / 4).translate(0, -0.425, z));
+    for (k = 0; k < 4; k++) L.push(new T.PlaneGeometry(0.022, 0.28).rotateX(0.165).translate(0, 0, 0.104).rotateY(Math.PI / 4 + k * Math.PI / 2).translate(0, -0.265, z));
+    return { iron: B.mergeGeos(L), glass: new T.CylinderGeometry(0.116, 0.076, 0.264, 4, 1, true).rotateY(Math.PI / 4).translate(0, -0.266, z) };
   }
   function hang(G, x, y, z, yaw) { B.geo('metal', G.iron, x, y, z, yaw, 1, 1, 1, C('#1f1c1a'), { cls: 'detail' }); B.geo('lamp', G.glass, x, y, z, yaw, 1, 1, 1, WHITE, { cls: 'flat' }); }
   K.wallLamp = function (F, u, y) {
