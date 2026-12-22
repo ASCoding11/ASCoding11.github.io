@@ -199,7 +199,7 @@
   function clearTumble() { tum.on = false; tum.t = 0; P.tumbling = false; hitCool = 0; }
 
   function init() {
-    fig = buildFigure();
+    fig = buildFigure(); P.rig = J;      // the joints, for locker.js
     promptDrive = SW.touch ? SW.T('Tap DRIVE') : SW.T('Press E to drive');
     SW.on('player:enter', () => { useBlock = TF.useBlock; });
     SW.on('player:exit', () => { useBlock = TF.useBlock; });

@@ -19,6 +19,7 @@ window.BT_PREVIEW = true;
 </script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while its shop is shut (see locker.js) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="js/es.js"></script> <!-- the game's Spanish -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agent 00X</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -64,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 .card{background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:26px 28px;max-width:560px;width:100%;max-height:100%;overflow:auto}
 /* a card whose middle scrolls between a fixed head and foot */
 .card.tall{display:flex;flex-direction:column;overflow:hidden} .card.tall>.body{overflow:auto;min-height:0;margin:0 -10px;padding:0 10px;scrollbar-width:thin;scrollbar-color:rgba(246,241,231,.3) transparent}
-.title{position:absolute;left:max(clamp(24px,5vw,84px),env(safe-area-inset-left));bottom:clamp(24px,10vh,110px);max-width:460px}
+.title{position:absolute;left:max(clamp(24px,5vw,84px),env(safe-area-inset-left));bottom:clamp(24px,10vh,110px);max-width:min(460px,calc(100vw - 48px))}
 .title h1{margin:0;font-family:var(--f-title);font-variant-numeric:lining-nums;text-shadow:0 2px 30px rgba(0,0,0,.5)}
 .title h1 em{display:block;font:600 15px/1 var(--f-cond);letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin:0 0 14px 3px}
 .title h1 span{display:block;font-weight:600;font-size:clamp(30px,5.4vh,50px);line-height:1;letter-spacing:.3em;text-transform:uppercase;margin-left:2px}
@@ -93,6 +94,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 .set label{color:rgba(246,241,231,.82)} .set select,.set input[type=range]{width:100%;min-height:36px;background:#1b2438;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit}
 .set input[type=range]{border:0;background:transparent;padding:0;accent-color:var(--gold)} .set input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);justify-self:start}
 .set .note{grid-column:1/-1;font-size:12.5px;line-height:1.45;color:var(--ink-dim);margin:-4px 0 4px}
+.set .lng{--accent:var(--gold);--accent-ink:#1d1a10;--panel:#1b2438;--ink-2:var(--ink-dim)}
 .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap} .tabs .btn{min-height:38px;padding:7px 16px;font-size:13.5px} .tabs .btn[aria-pressed=true]{background:var(--gold);color:#1d1a10;border-color:var(--gold)}
 .ctl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;font-size:14px;line-height:1.4;align-items:start} .ctl[hidden]{display:none}
 .ctl kbd,#prompt kbd{font:600 13px/1.2 var(--f-cond);letter-spacing:.05em;background:rgba(246,241,231,.14);border:1px solid rgba(246,241,231,.3);border-bottom-width:2px;border-radius:5px;padding:2px 8px;white-space:nowrap}
@@ -296,7 +298,7 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 </head>
 <body>
 <canvas id="view"></canvas>
-<div id="hud" hidden>
+<div id="hud" data-noi18n hidden>
   <div id="hurt"></div>
   <div id="scope"></div>
   <div id="cross"><i></i><i></i><i></i><i></i><i></i></div>
@@ -318,18 +320,18 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 <div id="touch" hidden>
   <div id="tStick"><div id="tKnob"></div></div>
   <button class="tb" id="tFire" data-act="fire" data-ic="fire" data-bare aria-label="Fire" data-no-ad-refresh></button>
-  <button class="tb" id="tAim" data-act="aim" data-ic="aim" aria-label="Aim" data-no-ad-refresh></button>
-  <button class="tb" id="tJump" data-act="jump" data-ic="jump" aria-label="Jump" data-no-ad-refresh></button>
-  <button class="tb" id="tCover" data-act="cover" data-ic="cover" aria-label="Cover" data-no-ad-refresh></button>
-  <button class="tb" id="tReload" data-act="reload" data-ic="reload" aria-label="Reload" data-no-ad-refresh></button>
-  <button class="tb" id="tMelee" data-act="melee" data-ic="melee" aria-label="Hit" data-no-ad-refresh></button>
-  <button class="tb" id="tThrow" data-act="throw" data-ic="throw" aria-label="Throw" data-no-ad-refresh></button>
-  <button class="tb" id="tStealth" data-act="stealth" data-ic="sneak" aria-label="Sneak" data-no-ad-refresh></button>
-  <button class="tb" id="tGo" data-act="go" data-ic="go" aria-label="Go" data-no-ad-refresh></button>
-  <button class="tb" id="tStop" data-act="stop" data-ic="stop" aria-label="Brake" data-no-ad-refresh></button>
-  <button class="tb" id="tHand" data-act="jump" data-ic="hand" aria-label="Slide" data-no-ad-refresh></button>
+  <button class="tb" id="tAim" data-act="aim" data-ic="aim" data-word="Aim" aria-label="Aim" data-no-ad-refresh></button>
+  <button class="tb" id="tJump" data-act="jump" data-ic="jump" data-word="Jump" aria-label="Jump" data-no-ad-refresh></button>
+  <button class="tb" id="tCover" data-act="cover" data-ic="cover" data-word="Cover" aria-label="Cover" data-no-ad-refresh></button>
+  <button class="tb" id="tReload" data-act="reload" data-ic="reload" data-word="Reload" aria-label="Reload" data-no-ad-refresh></button>
+  <button class="tb" id="tMelee" data-act="melee" data-ic="melee" data-word="Hit" aria-label="Hit" data-no-ad-refresh></button>
+  <button class="tb" id="tThrow" data-act="throw" data-ic="throw" data-word="Throw" aria-label="Throw" data-no-ad-refresh></button>
+  <button class="tb" id="tStealth" data-act="stealth" data-ic="sneak" data-word="Sneak" aria-label="Sneak" data-no-ad-refresh></button>
+  <button class="tb" id="tGo" data-act="go" data-ic="go" data-word="Go" aria-label="Go" data-no-ad-refresh></button>
+  <button class="tb" id="tStop" data-act="stop" data-ic="stop" data-word="Brake" aria-label="Brake" data-no-ad-refresh></button>
+  <button class="tb" id="tHand" data-act="jump" data-ic="hand" data-word="Slide" aria-label="Slide" data-no-ad-refresh></button>
   <button class="tb" id="tWheel" data-act="wheel" aria-label="Weapons" data-no-ad-refresh></button>
-  <button id="tUse" data-act="interact" data-no-ad-refresh></button>
+  <button id="tUse" data-noi18n data-act="interact" data-no-ad-refresh></button>
   <button class="tb" id="tPause" data-tap data-ic="pause" data-bare aria-label="Pause" data-no-ad-refresh></button>
 </div>
 <div id="fps" hidden></div>
@@ -360,7 +362,7 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 <div class="screen" id="missions" hidden><div class="wrap"><div class="shead"><button class="btn" id="missionsBack">Back</button><h2>Missions</h2></div><div id="missionList"></div></div></div>
 
 <div class="screen" id="pause" hidden><div class="card">
-  <h2>Paused</h2><div id="pObj"></div><div id="pHint"></div>
+  <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div>
   <div class="menu">
     <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button>
     <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
@@ -375,6 +377,7 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
 <div class="screen" id="settings" hidden><div class="card tall">
   <h2>Settings</h2>
   <div class="body"><form id="setForm" class="set" onsubmit="return false">
+    <label>Language</label><div data-lang-toggle></div>
     <label for="sQ">Graphics</label><select id="sQ" name="quality"><option value="low">Low (Chromebooks, phones)</option><option value="medium">Medium</option><option value="high">High</option></select>
     <div class="note" id="qNote" hidden>The new graphics setting is applied when you press Done: the page reloads.</div>
     <label for="sD">Difficulty</label><select id="sD" name="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>

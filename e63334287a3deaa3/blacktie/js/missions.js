@@ -186,7 +186,7 @@
         m.bT -= dt; if (m.bT > 0) return false; m.bT = 0.4;
         var p = RP.G.player, left = 0, nearest = null, nd = 1e9;
         m.bounty.forEach(function (g) { if (!g.alive) return; left++; var d = g.pos.distanceTo(p.pos); if (d < nd) { nd = d; nearest = g; } });
-        if (left !== m.bLeft) { m.bLeft = left; RP.HUD.objective('Clear Halcyon out of Amalfi', (m.bounty.length - left) + ' of ' + m.bounty.length + ' guards down'); }
+        if (left !== m.bLeft) { m.bLeft = left; RP.HUD.objective('Clear Halcyon out of Amalfi', RP.t('{n} of {m} guards down', { n: m.bounty.length - left, m: m.bounty.length })); }
         RP.G.objPos = nearest ? (RP.G.objPos || new T.Vector3()).set(nearest.pos.x, nearest.pos.y + 2.1, nearest.pos.z) : null;
         return left === 0;
       } }],

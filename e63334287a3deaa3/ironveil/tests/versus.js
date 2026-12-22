@@ -46,7 +46,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const hurts = (p) => p.evaluate(() => { const h = window.__hurts || []; window.__hurts = []; return h; });
 
   console.log('WWII Frontline: Warzone');
-  for (const p of pages) { await p.goto(URL); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); }
+  for (const p of pages) { await p.goto(URL); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate(() => { MO.R.render = () => {}; MO.mp._.TV.afk = 1e9; }); }      // (drawing off: at under a frame a second here the players would time out. And nobody touches a key, so nobody is away. versus-net.js checks that)
   check(await a.evaluate(() => document.getElementById('mp-lobby').classList.contains('on') && !document.getElementById('title').classList.contains('on')), 'the page opens on the lobby, not the campaign title');
   check((await a.evaluate(() => MO.mp._.SP.map((s) => s.length))).every((n) => n >= 8), 'each side has at least eight places to come in');
   const enter = async (p, i) => { await p.fill('#mp-name', names[i]); await p.fill('#mp-code', code); await p.click('#mp-go'); };
@@ -97,7 +97,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   const t0 = await c.evaluate(() => MO.time); await sleep(1500); const m = await c.evaluate(() => [MO.mp.menu, document.getElementById('pause').classList.contains('on'), MO.mission.state, MO.time]);
   check(m[0] && m[1] && m[2] === 'play' && m[3] > t0, 'Esc opens the menu and the fight goes on behind it'); await c.click('#b-resume'); await sleep(400);
   // --- the end, and again
-  await a.evaluate(() => { MO.mp._.sc()[0] = MO.mp._.round().lim; }); await sleep(3500);
+  await all(() => { MO.mp._.sc()[0] = MO.mp._.round().lim; }); await sleep(3500);      // (on every page: one page alone can't end it, versus-net.js)
   const end = await all(() => [MO.mp.state, document.getElementById('mp-over').classList.contains('on'), document.getElementById('mp-oh').textContent]);
   check(end.every((e) => e[0] === 'over' && e[1]) && end[0][2] === 'Victory' && end[1][2] === 'Defeat', 'the match ends for everyone at the limit: ' + end.map((e) => e[2]).join(', '));
   for (const p of pages) await p.click('#mp-back'); await sleep(2500);

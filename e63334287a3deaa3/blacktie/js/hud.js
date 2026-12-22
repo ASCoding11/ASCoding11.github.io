@@ -25,6 +25,7 @@
   var T = THREE, M = RP.M, WP = RP.Weapons, TU = RP.TUNING, DEG = 180 / Math.PI;
   var H = RP.HUD = { fade: 1, lastAction: 0, subs: [], calls: [], callT: 0, obj: { text: '', sub: '', hintT: 0, swapT: 0, next: null } };
   var $ = function (id) { return document.getElementById(id); };
+  var t = RP.t, again = RP.again;   // words: see core.js. What the HUD is given is English, or a sentence RP.t put together
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // the page is only touched when something changed
   function txt(el, s) { s = String(s); if (el._t !== s) { el._t = s; el.textContent = s; } }
@@ -113,7 +114,17 @@
     RP.on('shot', function () { H.lastAction = RP.G.time; });
     buildWheel();
     if (RP.touch) H.buildTouch();
+    words(); document.addEventListener('backroom:lang', words);
   };
+  // the HUD is data-noi18n (much of it is written every frame), so it says its own words again when the language changes
+  function words() {
+    var e = H.el, o = H.obj, p = RP.G.player;
+    txt(e.stealthTag, t('Sneaking')); txt(e.objective.children[0], t('New objective')); txt(e.objective.children[1], again(o.text)); txt(e.objective.children[2], again(o.sub)); H._rects = null;
+    (H.cardWas || []).forEach(function (w, i) { txt(e.card.children[i], again(w)); });
+    renderSubs(); if (H.callWas) txt(e.callout, again(H.callWas)); Array.prototype.forEach.call(e.feed.children, function (d) { d.textContent = again(d._k) + (d._n > 1 ? '  x' + d._n : ''); });
+    if (H.interact) H.interact = again(H.interact);
+    if (p && RP.G.running) { txt(e.wName, t(RP.Player.def(p).name)); H.update(0, p); }
+  }
   // canvas size for the map, and the corners the objective marker steps round
   function measure() {
     H._rects = null;
@@ -138,13 +149,13 @@
   function setObjective(text, sub) {
     var o = H.obj, e = H.el.objective, raw = sub; sub = H.say(raw);
     o.text = text; o.raw = raw; o.sub = sub; o.next = null; o.hintT = 9;
-    txt(e.children[1], text); txt(e.children[2], sub);
+    txt(e.children[1], again(text)); txt(e.children[2], again(sub));
     cls(e, 'done', false); cls(e, 'calm', false); cls(e, 'on', !!text); cls(e, 'new', !!text); H._rects = null;
   }
   H.objective = function (text, sub) {
     var o = H.obj, e = H.el.objective, raw = sub; text = text || ''; sub = H.say(raw);
     if (text === (o.next ? o.next.text : o.text)) {   // the same job, a new count: show the line under it again for a moment
-      if (o.next) o.next.sub = raw; else if (sub !== o.sub) { o.raw = raw; o.sub = sub; txt(e.children[2], sub); o.hintT = Math.max(o.hintT, 5); cls(e, 'calm', false); }
+      if (o.next) o.next.sub = raw; else if (sub !== o.sub) { o.raw = raw; o.sub = sub; txt(e.children[2], again(sub)); o.hintT = Math.max(o.hintT, 5); cls(e, 'calm', false); }
       return;
     }
     if (o.text && text) { o.next = { text: text, sub: raw }; o.swapT = 1; cls(e, 'done', true); cls(e, 'new', false); cls(e, 'calm', true); }   // tick the old one first
@@ -153,24 +164,24 @@
   // the keyboard put down for a gamepad (or back): a hint that names a button names the new one
   function newDevice() {
     H._dev = RP.In.lastDevice; var o = H.obj; if (!o.raw || typeof o.raw === 'string') return;
-    o.sub = H.say(o.raw); txt(H.el.objective.children[2], o.sub); o.hintT = Math.max(o.hintT, 6); cls(H.el.objective, 'calm', false);
+    o.sub = H.say(o.raw); txt(H.el.objective.children[2], again(o.sub)); o.hintT = Math.max(o.hintT, 6); cls(H.el.objective, 'calm', false);
   }
   H.card = function (kicker, title, place, secs) {
-    var c = H.el.card; txt(c.children[0], kicker || ''); txt(c.children[1], title || ''); txt(c.children[2], place || '');
+    var c = H.el.card; H.cardWas = [kicker || '', title || '', place || '']; H.cardWas.forEach(function (w, i) { txt(c.children[i], again(w)); });
     cls(c, 'on', true); H.cardT = secs || 5;
   };
   function renderSubs() {
     H.el.subs.innerHTML = H.subs.map(function (s) {
       var i = s.text.indexOf(': '), who = i > 0 && i < 18 ? s.text.slice(0, i) : '';
-      return '<div>' + (who ? '<b>' + esc(who) + '</b>' + esc(s.text.slice(i + 2)) : esc(s.text)) + '</div>';
+      return '<div>' + (who ? '<b>' + esc(again(who)) + '</b>' + esc(again(s.text.slice(i + 2))) : esc(again(s.text))) + '</div>';
     }).join('');
   }
-  function callout(text) { txt(H.el.callout, text); cls(H.el.callout, 'on', true); H.callT = 1.8; }
+  function callout(text) { H.callWas = text; txt(H.el.callout, again(text)); cls(H.el.callout, 'on', true); H.callT = 1.8; }
   function feed(text) {
     if (RP.touch) { if (H.calls.indexOf(text) < 0 && H.calls.length < 4) H.calls.push(text); return; }   // a phone has one place for messages: they take turns there
     var f = H.el.feed, last = f.lastChild, d;
-    if (last && last._k === text && !last._out) { last._n++; last.textContent = text + '  x' + last._n; d = last; clearTimeout(d._a); clearTimeout(d._b); }
-    else { d = document.createElement('div'); d._k = text; d._n = 1; d.textContent = text; f.appendChild(d); while (f.children.length > 4) f.removeChild(f.firstChild); }
+    if (last && last._k === text && !last._out) { last._n++; last.textContent = again(text) + '  x' + last._n; d = last; clearTimeout(d._a); clearTimeout(d._b); }
+    else { d = document.createElement('div'); d._k = text; d._n = 1; d.textContent = again(text); f.appendChild(d); while (f.children.length > 4) f.removeChild(f.firstChild); }
     d._a = setTimeout(function () { d._out = true; d.className = 'out'; }, 2600); d._b = setTimeout(function () { d.remove(); }, 3000);
   }
   H.dmgArc = function (a) {
@@ -178,7 +189,7 @@
     H.el.dmgDir.appendChild(d); setTimeout(function () { d.remove(); }, 1200);
   };
   var KEYS = { fire: 'Click', interact: 'E', enter: 'F', cover: 'Q', jump: 'Space', reload: 'R' }, PADS = { fire: 'RT', interact: 'Y', enter: 'Y', cover: 'RB', jump: 'A', reload: 'X' };
-  function keyCap(a) { return RP.In.lastDevice === 'pad' ? '<kbd class="pad">' + (PADS[a] || '') + '</kbd>' : '<kbd>' + (KEYS[a] || '') + '</kbd>'; }
+  function keyCap(a) { return RP.In.lastDevice === 'pad' ? '<kbd class="pad">' + (PADS[a] || '') + '</kbd>' : '<kbd>' + t(KEYS[a] || '') + '</kbd>'; }
 
   // ------------------------------------------------------------------ the weapon wheel
   function owned(p, cat) { return WP.byCat(cat).filter(function (id) { return p.inv[id]; }); }
@@ -220,7 +231,7 @@
   };
   function take(p, id) {
     if (!id || !p.inv[id]) return;
-    if (WP.DEFS[id].cat === 'throw') { p.throwId = id; feed(WP.DEFS[id].name + ' ready'); } else RP.Player.equip(p, id);
+    if (WP.DEFS[id].cat === 'throw') { p.throwId = id; feed(t('{w} ready', { w: t(WP.DEFS[id].name) })); } else RP.Player.equip(p, id);
   }
   // phones: everything you carry, one tap each
   function cards(p) {
@@ -233,7 +244,7 @@
     });
     g.innerHTML = html;
     g.querySelectorAll('.wcard').forEach(function (b) { b.onclick = function () { var q = RP.G.player; H.closeWheel(false); if (q) take(q, b.getAttribute('data-id')); }; });
-    var dr = $('wDrop'); dr.hidden = p.cur === 'fists'; dr.textContent = 'Drop the ' + WP.DEFS[p.cur].name;
+    var dr = $('wDrop'); dr.hidden = p.cur === 'fists'; dr.textContent = t('Drop the {w}', { w: t(WP.DEFS[p.cur].name) });
   }
   H.stepWheel = function (p) {
     var I = RP.In;
@@ -281,7 +292,7 @@
 
   // ------------------------------------------------------------------ phone buttons
   H.buildTouch = function () {
-    document.querySelectorAll('#touch [data-ic]').forEach(function (b) { b.innerHTML = H.icon(b.getAttribute('data-ic')) + (b.getAttribute('aria-label') && !b.hasAttribute('data-bare') ? '<i>' + b.getAttribute('aria-label') + '</i>' : ''); });
+    document.querySelectorAll('#touch [data-ic]').forEach(function (b) { b.innerHTML = H.icon(b.getAttribute('data-ic')) + (b.getAttribute('data-word') ? '<i>' + b.getAttribute('data-word') + '</i>' : ''); });
     var e = H.el, w = $('tWheel'); w.appendChild(e.wIcon); w.appendChild(e.wAmmo); w.appendChild(e.wLoad); $('tThrow').appendChild(e.wThrowN);
     e.tl.appendChild(e.alert);
     // a tap on the objective brings its hint back (the touch layer lies over it, so the tap is looked for there)
@@ -317,7 +328,7 @@
     if (H._sc !== !!RP.Cam.scoped) { H._sc = !!RP.Cam.scoped; document.body.classList.toggle('scoped', H._sc); }
     // ---- weapon: its outline and rounds; gone after a few quiet seconds (phones keep it, it is a button)
     var key = p.cur + (inv.mods ? JSON.stringify(inv.mods) : '');
-    if (key !== H._wKey) { H._wKey = key; e.wIcon.src = H.gunIcon(p.cur, inv.mods); txt(e.wName, d.name); H.nameT = 3; H.lastAction = RP.G.time; }
+    if (key !== H._wKey) { H._wKey = key; e.wIcon.src = H.gunIcon(p.cur, inv.mods); txt(e.wName, t(d.name)); H.nameT = 3; H.lastAction = RP.G.time; }
     if (H.nameT > 0) H.nameT -= dt; cls(e.wName, 'on', H.nameT > 0 || p.aiming);
     cls(e.wAmmo, 'none', d.melee);
     if (!d.melee) { txt(e.wMag, inv.mag); txt(e.wRes, inv.reserve); cls(e.wAmmo, 'low', inv.mag <= Math.ceil(d.mag * 0.25)); cls(e.wAmmo, 'out', inv.mag === 0); }
@@ -335,14 +346,14 @@
     speed(p.vehicle);
     // ---- prompts
     if (RP.touch) {
-      if (p.tdTarget) useButton('fire', 'Takedown'); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', 'Get out'); else useButton('', '');
+      if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');
       cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover');
     } else {
       var pr = '';
-      if (p.tdTarget) pr = keyCap('fire') + 'Takedown';
+      if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) pr = keyCap('interact') + esc(H.interact);
-      else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + 'Leave cover' + (p.cover && p.cover.low ? keyCap('jump') + 'Vault' : '');
-      else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + 'Reload';
+      else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
+      else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + t('Reload');
       if (pr && H._pr !== pr) { H._pr = pr; e.prompt.innerHTML = pr; }
       cls(e.prompt, 'on', !!pr);
     }
@@ -376,7 +387,7 @@
     var a = H.el.alert, l = A.level, hunt = l > 0 && A.coolT > 0.8;
     if (H._al > 0 && l === 0) H.lostT = 3; H._al = l; if (H.lostT > 0) H.lostT -= dt;
     cls(a, 'on', l > 0 || H.lostT > 0); cls(a, 'hunt', hunt); cls(a, 'lost', l === 0);
-    txt(a.children[0], l === 0 ? 'You lost them' : hunt ? 'Searching' : 'Alert');
+    txt(a.children[0], t(l === 0 ? 'You lost them' : hunt ? 'Searching' : 'Alert'));
     var pips = a.children[1].children; for (var i = 0; i < 5; i++) cls(pips[i], 'on', i < l);
     css(a.children[2].firstChild, 'transform', 'scaleX(' + (hunt ? M.clamp(1 - A.coolT / (TU.alertCool[l] || 20), 0, 1) : l > 0 ? 1 : 0).toFixed(3) + ')');
   }
@@ -437,7 +448,7 @@
   }
   function speed(v) {
     var s = H.el.speed; cls(s, 'on', !!v); if (!v) return;
-    txt(s.children[0], v.ty.water ? Math.round(Math.abs(v.v) * 1.944) : Math.round(Math.abs(v.v) * 3.6)); txt(s.children[1], v.ty.water ? 'kn' : 'km/h');
+    txt(s.children[0], v.ty.water ? Math.round(Math.abs(v.v) * 1.944) : Math.round(Math.abs(v.v) * 3.6)); txt(s.children[1], t(v.ty.water ? 'kn' : 'km/h'));
     var hp = M.clamp(v.hp / (v.ty.hp || v.hpMax || 100), 0, 1); css(s.children[2].firstChild, 'transform', 'scaleX(' + (hp || 0).toFixed(2) + ')'); cls(s, 'bad', hp < 0.35);
   }
 

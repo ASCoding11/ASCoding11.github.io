@@ -67,7 +67,7 @@
       if (mm.waveGuards) mm.waveGuards.forEach(function (list, wi) { if (wi < fromStep - 1) list.forEach(function (g) { g.hp = 0; g.alive = false; g.actor.root.visible = false; g.ghost = true; }); });
     }
     enterStep(mm);
-    if (!fromStep) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : 'Mission ' + m.num, m.title, m.where, 5.5);
+    if (!fromStep) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : RP.t('Mission {n}', { n: m.num }), m.title, m.where, 5.5);
     RP.emit('alert', RP.Alert.level);
     R.warm();
     G.paused = false; G.running = true; sound(); keep();
@@ -94,7 +94,7 @@
     if (!(k.cp > 0 && m.steps[k.cp] && m.steps[k.cp].checkpoint && Array.isArray(k.pos) && k.pos.length === 3 && k.pos.every(num) && k.s && ['time', 'takedowns', 'kills', 'shots', 'hits'].every(function (n) { return num(k.s[n]); }))) k.cp = 0;
     return k;
   }
-  function offer() { var k = kept(), b = $('btnGoOn'); b.hidden = !k; $('btnPlay').classList.toggle('primary', !k); if (k) b.textContent = 'Continue: ' + RP.missions.list[k.id].title; }
+  function offer() { var k = kept(), b = $('btnGoOn'); b.hidden = !k; $('btnPlay').classList.toggle('primary', !k); if (k) b.textContent = RP.t('Continue: {title}', { title: RP.t(RP.missions.list[k.id].title) }); }
   function goOn() {
     var k = kept(); if (!k) return offer();
     if (k.cp) { Run.cp = k.cp; Run.cpPos = new T.Vector3(k.pos[0], k.pos[1], k.pos[2]); Run.cpYaw = +k.yaw || 0; Run.cpS = k.s; }
@@ -113,7 +113,7 @@
     var p = G.player;
     // interactables (set first; a weapon swap prompt from RP.Items wins)
     RP.HUD.interact = null;
-    if (Run.interact && p.alive && p.pos.distanceTo(Run.interact.p) < Run.interact.r) RP.HUD.interact = Run.interact.label;
+    if (Run.interact && p.alive && p.pos.distanceTo(Run.interact.p) < Run.interact.r) RP.HUD.interact = RP.t(Run.interact.label);
     RP.Items.update(dt);
     RP.W.navWarm(1.5);
     RP.Traffic.update(dt);
@@ -206,7 +206,7 @@
     mp.a = a; mp.b = b;
   }
   window.addEventListener('keydown', function (e) {
-    if (!curScreen()) return;
+    if (!curScreen() || e.defaultPrevented) return;   // (the language switch has arrows of its own)
     var el = document.activeElement, plain = !el || el === document.body || el.tagName === 'BUTTON' || el.tagName === 'A';
     if (e.code === 'ArrowDown' || (plain && e.code === 'ArrowRight')) { moveFocus(1); e.preventDefault(); }
     else if (e.code === 'ArrowUp' || (plain && e.code === 'ArrowLeft')) { moveFocus(-1); e.preventDefault(); }
@@ -223,11 +223,14 @@
     if (!G.running || G.over) return;
     G.paused = on; sound();
     if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
-    if (on) { $('pObj').textContent = RP.HUD.obj.text; $('pHint').textContent = RP.HUD.obj.sub; }
+    if (on) pauseText();
     showScreen(on ? 'pause' : null);
     if (on) unlockPointer(); else lockPointer();
   }
+  function pauseText() { $('pObj').textContent = RP.again(RP.HUD.obj.text); $('pHint').textContent = RP.again(RP.HUD.obj.sub); }
   RP.on('wantPause', function () { pause(true); });
+  // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
+  document.addEventListener('backroom:lang', function () { offer(); listMissions(); if (G.running) pauseText(); });
 
   // the missions, with what has been done in each (made again whenever the screen opens)
   function listMissions() {
@@ -238,8 +241,8 @@
         if (!jobs) { jobs = true; html += '<h3 class="mhead">Jobs <span>Play them again for a better medal</span></h3>'; }
         html += '<button class="mcard job" data-m="' + id + '"><span class="mnum">' + m.kind + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' + RP.Jobs.line(m, rec) + '</button>'; return;
       }
-      html += '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : 'Mission ' + m.num) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' +
-        (rec.done ? '<span class="mdone">Completed' + (rec.ghost ? ' · Ghost' : '') + (rec.best > 0 && rec.best < 1e9 ? ' · Best ' + mmss(rec.best) : '') + '</span>' : '') + '</button>';
+      html += '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (m.free ? 'Open world' : RP.t('Mission {n}', { n: m.num })) + '</span><b>' + m.title + '</b><em>' + m.where + '</em><p>' + m.blurb + '</p>' +
+        (rec.done ? '<span class="mdone">' + RP.t('Completed') + (rec.ghost ? ' · ' + RP.t('Ghost') : '') + (rec.best > 0 && rec.best < 1e9 ? ' · ' + RP.t('Best {v}', { v: mmss(rec.best) }) : '') + '</span>' : '') + '</button>';
     });
     list.innerHTML = html;
     list.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { RP.Audio.init(); Run.start(b.getAttribute('data-m')); }; });
@@ -437,7 +440,7 @@
       RP.Chars.loadLate().then(function () { window.__late = true; });
     }).catch(function (e) {
       console.error(e);
-      $('loadText').textContent = 'Something failed to load: ' + (e && e.message || e) + '. Try reloading the page.';
+      $('loadText').textContent = RP.t('Something failed to load: {e}. Try reloading the page.', { e: e && e.message || e });
     });
   }
   window.addEventListener('pointerdown', function () { RP.Audio.init(); }, { once: false });

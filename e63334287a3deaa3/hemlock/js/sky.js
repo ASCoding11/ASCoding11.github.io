@@ -1,6 +1,7 @@
 /*
  * Hunger Trials: sky, sun and moon, fog, and the day and night clock.
- * Sky.update(t) takes seconds since play began: a long day (TUNING.DAY_LEN), then a shorter night (TUNING.NIGHT_LEN).
+ * Sky.update(t) takes seconds since play began: a long day (TUNING.DAY_LEN; the first only TUNING.DAY_ONE), then a
+ * shorter night (TUNING.NIGHT_LEN).
  * Sky.night is 0 by day and 1 in the dark; other systems read it (wolves hunt, sleep restores more, you see less far).
  */
 (function () {
@@ -85,6 +86,8 @@
 
   // t: seconds since play began. focus: where the camera is looking from (the shadow map follows it).
   S.update = function (t, focus) {
+    const now = t;
+    t = t < T.DAY_ONE ? t * T.DAY_LEN / T.DAY_ONE : t - T.DAY_ONE + T.DAY_LEN;
     const cyc = T.DAY_LEN + T.NIGHT_LEN, f = ((t % cyc) + cyc) % cyc, day = f < T.DAY_LEN;
     S.dayNum = Math.floor(t / cyc) + 1;
     let L, el, az;
@@ -111,17 +114,17 @@
     const u = S.domeMat.uniforms;
     u.top.value.copy(top); u.hor.value.copy(hor);
     // clouds: white by day, warm at the edges of the day, dark slate at night
-    u.time.value = t;
+    u.time.value = now;
     u.cloudCol.value.copy(C.cloudNight).lerp(C.cloudDay, smooth(0.15, 0.85, L)).lerp(C.cloudDusk, gold * 0.6);
     u.cloudShade.value.copy(u.cloudCol.value).multiplyScalar(0.62).lerp(hor, 0.25);
     const low = 1 - smooth(0.12, 0.6, S.sunDir.y);
     if (day) { tmp.copy(C.sunHigh).lerp(C.sunLow, low); u.sunCol.value.copy(tmp); u.disc.value = 1; }
     else { u.sunCol.value.copy(C.moon).multiplyScalar(0.9); u.disc.value = 0.7; }
     S.sun.color.copy(day ? tmp : C.moon);
-    S.sun.intensity = day ? 1.12 * smooth(0.02, 0.3, S.sunDir.y) * (0.45 + 0.55 * L) : 0.3 * smooth(0.02, 0.25, S.sunDir.y) * (1 - smooth(0.2, 0.5, L));
+    S.sun.intensity = day ? 1.12 * smooth(0.02, 0.3, S.sunDir.y) * (0.45 + 0.55 * L) : 0.85 * smooth(0.02, 0.25, S.sunDir.y) * (1 - smooth(0.2, 0.5, L));
     S.hemi.color.copy(C.hemiNightSky).lerp(C.hemiDaySky, smooth(0.1, 0.9, L));
     S.hemi.groundColor.copy(C.hemiNightGnd).lerp(C.hemiDayGnd, smooth(0.1, 0.9, L));
-    S.hemi.intensity = lerp(0.46, 0.66, smooth(0.1, 0.9, L));
+    S.hemi.intensity = lerp(1.05, 0.66, smooth(0.1, 0.9, L));
     const fog = S.scene.fog;
     fog.color.copy(hor);
     fog.near = lerp(18, 70, smooth(0.05, 0.9, L)); fog.far = S.fogFar = lerp(150, 350, smooth(0.05, 0.9, L));
