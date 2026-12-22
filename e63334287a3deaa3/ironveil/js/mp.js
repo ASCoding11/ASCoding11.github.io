@@ -107,7 +107,11 @@
     if (!SP[0].length) SP[0].push({ x: MO.level.spawn.x, z: MO.level.spawn.z }); if (!SP[1].length) SP[1].push({ x: MO.level.exit.x, z: MO.level.exit.z + 4 });
   }
   /* yours: the place at your end furthest from the nearest of them (of the best three, one at random) */
-  function spawnAt(team) {
+  /* the ends are not equal (on the hamlet, in a small match, one walks about 80 m to the middle and the other about 60), so they change over
+     every match: which end a side has goes by the match's id, odd or even, and the host makes each id the other kind from the last. */
+  const odd = (id) => (id ? id.charCodeAt(id.length - 1) & 1 : 0), endOf = (team) => (odd(round && round.id) ? 1 - team : team);
+  function newId() { const was = round && round.id; let id = ''; do id = Math.random().toString(36).slice(2, 8); while (id.length < 6 || (was && odd(id) === odd(was))); return id; }
+  function spawnAt(side) { const team = endOf(side);
     const foes = MO.enemies.list.filter((s) => s.alive && s.net), small = round && round.lim <= TV.close && NEAR[0].length && NEAR[1].length;
     const seen = (p) => foes.some((s) => MO.phys.los(p.x, 1.6, p.z, s.x, 1.5, s.z));      // (a small match: the near places first, unless one of them is close to it or looking at it)
     if (small) { const ok = NEAR[team].filter((p) => foes.every((s) => Math.hypot(s.x - p.x, s.z - p.z) > 40) && !seen(p)); if (ok.length) return place(ok[Math.floor(Math.random() * ok.length)]); }
@@ -466,7 +470,7 @@
     if (!prac.on) { if ((prac.t += dt) < 3) return; prac.on = true; prac.men = Array.from({ length: TV.practice }, (_, i) => ({ s: null, t: i * 0.6, i: i })); prac.txt = ''; $('mp-prac').classList.add('on'); }
     const tx = T('Practice until someone joins') + (prac.k ? '  ·  ' + prac.k : ''); if (tx !== prac.txt) { prac.txt = tx; $('mp-prac').textContent = tx; }
     for (const p of prac.men) { if (p.s && p.s.alive) continue; p.t -= dt; if (p.t > 0) continue; if (p.s) { unlist(p.s); p.s.remove(); }
-      const S = SP[1 - me.tm], far = S.filter((q) => Math.hypot(q.x - MO.player.pos.x, q.z - MO.player.pos.z) > 25), L = far.length ? far : S, at = L[Math.floor(Math.random() * L.length)], P = MO.player.pos;
+      const S = SP[endOf(1 - me.tm)], far = S.filter((q) => Math.hypot(q.x - MO.player.pos.x, q.z - MO.player.pos.z) > 25), L = far.length ? far : S, at = L[Math.floor(Math.random() * L.length)], P = MO.player.pos;
       p.s = MO.enemies.spawn(p.i % 2 ? 'r' : 's', at.x, at.z, { state: 'combat' }); p.s.seen.x = P.x; p.s.seen.z = P.z; p.s.seen.t = MO.time; p.t = 8; }
   }
   MO.on('kill', (s) => { if (prac.on && prac.men.some((p) => p.s === s)) prac.k++; });
@@ -529,9 +533,9 @@
   /* the host's Start (a Quick match room's starts by itself). With one side empty and two or more on the other, the newest of them goes over. */
   function start() {
     if (!Net.host() || going()) return; for (const o of others.values()) o.rid = ''; const all = present(), ev = evenOn ? evenOut(all) : [];
-    if (ev.length) { const a = all.filter((r) => (ev.indexOf(r.uid) >= 0 ? 1 - r.tm : r.tm) === 0).length; Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(Math.max(a, all.length - a)), mv: ev.join() }); return; }
+    if (ev.length) { const a = all.filter((r) => (ev.indexOf(r.uid) >= 0 ? 1 - r.tm : r.tm) === 0).length; Net.setRound({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(Math.max(a, all.length - a)), mv: ev.join() }); return; }
     const by = [0, 1].map((t) => all.filter((r) => r.tm === t)), many = by[0].length ? by[1].length ? null : by[0] : by[1], mv = many && many.length > 1 ? many.sort((a, b) => b.j - a.j)[0].uid : '', most = Math.max(by[0].length, by[1].length) - (mv ? 1 : 0);
-    Net.setRound({ id: Math.random().toString(36).slice(2, 8), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(most), mv: mv });
+    Net.setRound({ id: newId(), st: 'play', t0: Math.round(Net.now()), sc: [0, 0], lim: goal(most), mv: mv });
   }
   const quick = async () => { await Net.init(); let best = '', bn = -1; const n = await Promise.all([1, 2, 3, 4].map((i) => Net.count('pub-' + i))); n.forEach((c, i) => { if (c < TV.perTeam * 2 && c > bn) { bn = c; best = 'pub-' + (i + 1); } }); if (!best) throw new Error('Every room is full. Try again in a minute.'); await Net.join(best, true); };
   async function join(q) {
@@ -633,5 +637,5 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests
-  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, NEAR: NEAR, at: spawnAt, enter: enter, TV: TV, GUN: GUN, mark: mark, markSize: markSize, tip: tip, setFalls: (f, t) => { falls = f; thrown = t; }, evenOut: evenOut, setLast: (l) => { last = l; }, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
+  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, NEAR: NEAR, at: spawnAt, endOf: endOf, newId: newId, enter: enter, TV: TV, GUN: GUN, mark: mark, markSize: markSize, tip: tip, setFalls: (f, t) => { falls = f; thrown = t; }, evenOut: evenOut, setLast: (l) => { last = l; }, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
 })();
