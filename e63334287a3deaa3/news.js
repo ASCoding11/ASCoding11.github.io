@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.151', title: 'Kartwheel: new karts, racers and scenery', kind: 'feature',
+     cover: 'New karts and scenery', tags: ['Kartwheel', 'Archive'], items: [
+      'All eight racers and their karts are rebuilt: light ones carry a whip flag, heavy ones a roll bar and big pipes, and every kart wears its number.',
+      'All four tracks have new scenery: a full grandstand, windmills and balloons, a boardwalk with beach huts, a volcano with rivers of lava, and a space station.',
+      'The karts drive exactly as before. Pick Modern under Graphics to see the most detail. Kartwheel is in the Archive tab.']},
     {date: '2026-12-22', version: '2.150', title: 'Bed Battles: everything is blocks and pixel art now', kind: 'feature',
      cover: 'Blocky new look', tags: ['Bed Battles'], items: [
       'Sleepers, beds, stalls, forges, trees and clouds are all rebuilt out of blocks, in one pixel-art style.',
