@@ -18,8 +18,8 @@ srgb = lambda c: np.where(c <= 0.0031308, c * 12.92, 1.055 * np.clip(c, 1e-9, No
 
 # ---------------------------------------------------------------- the photographs, cut into single leaves
 # id: quarter turns (counter-clockwise) that bring the tip to the top
-SRC = {'LeafSet002': 0, 'LeafSet003': 0, 'LeafSet013': 0, 'LeafSet017': 0, 'LeafSet018': 0, 'LeafSet019': 3, 'LeafSet022': 0, 'LeafSet024': 0, 'LeafSet025': 0,
-       'Foliage001': 0, 'Foliage002': 0, 'Foliage003': 0, 'Foliage004': 0, 'Foliage006': 0, 'Foliage008': 1}
+SRC = {'LeafSet002': 0, 'LeafSet013': 0, 'LeafSet017': 0, 'LeafSet018': 0, 'LeafSet019': 3, 'LeafSet022': 0, 'LeafSet024': 0, 'LeafSet025': 0,
+       'Foliage001': 0, 'Foliage002': 0, 'Foliage004': 0, 'Foliage006': 0, 'Foliage008': 1}
 def components(m, minpx):
     h, w = m.shape; lab = np.zeros((h, w), np.int32); n = 0; out = []
     for y, x in zip(*np.nonzero(m)):

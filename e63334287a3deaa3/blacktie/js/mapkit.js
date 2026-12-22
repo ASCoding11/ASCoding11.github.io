@@ -24,7 +24,7 @@
   var FH = K.FH = 3.2;   // storey height
 
   K.reset = function (bounds) {
-    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.RUNS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.WILD = []; K.BEDS = []; K.LINES = []; K.STRINGS = []; K.CLIMB = []; K.land = null; K.houses = 0; K.H = [];
+    K.bounds = bounds; K.LAMPS = []; K.ROOMS = []; K.RUNS = []; K.MOUTHS = []; K.PAVE = []; K.OLD = []; K.WILD = []; K.BEDS = []; K.LINES = []; K.FLIGHTS = []; K.HUNG = []; K.STRINGS = []; K.CLIMB = []; K.land = null; K.houses = 0; K.H = [];
     K.occN = Math.ceil((bounds.x1 - bounds.x0) / OC) + 1;
     K.occ = new Uint16Array(K.occN * (Math.ceil((bounds.z1 - bounds.z0) / OC) + 1)); K.occId = 3;
     // the shared shapes are made on a private stream; 76 is what making them used to draw from the map's stream
@@ -216,6 +216,7 @@
     var cc = C(opts.col || '#cfc6b6'), cd = C(opts.col2 || opts.col || '#c6bcab'), up = rise >= 0, hw = width / 2;
     var c = Math.cos(yaw), s = Math.sin(yaw), run = L / n, h = B.bucket(opts.mat || 'stone', (x0 + x1) / 2, (z0 + z1) / 2, opts.cls || 'detail'), dk = new T.Color();
     function P(lx, y, lz) { return V3(x0 + lx * c + lz * s, y, z0 - lx * s + lz * c); }
+    K.FLIGHTS.push({ x: x0, z: z0, y: y0, rise: rise, n: n, run: run, hw: hw, L: L, c: c, s: s });
     // each step is a tread and the riser on its downhill side (the sides are hidden by the ground or the stair's body)
     for (var i = 0; i < n; i++) {
       var za = run * i, zb = run * (i + 1), yy = y0 + rise * (up ? i + 1 : i) / n, col = i % 2 ? cc : cd, lo = yy - Math.abs(rise) / n - 0.02;
@@ -224,6 +225,19 @@
       if (up) B.quad(h, P(hw, lo, za), P(-hw, lo, za), P(-hw, yy, za), P(hw, yy, za), [0, 0, width / 1.2, 0, width / 1.2, 0.15, 0, 0.15], dk, dk, col, col);
       else B.quad(h, P(-hw, lo, zb), P(hw, lo, zb), P(hw, yy, zb), P(-hw, yy, zb), [0, 0, width / 1.2, 0, width / 1.2, 0.15, 0, 0.15], dk, dk, col, col);
     }
+  };
+  // Where a pot stands: in the middle of the tread it is over when there are steps there, else on the ground (at y still, when
+  // whatever it stands on has no collision yet). Doors on stair lanes are level with their house, not with the steps outside
+  K.footing = function (x, y, z, door) {
+    for (var i = 0; i < K.FLIGHTS.length; i++) {
+      var f = K.FLIGHTS[i], dx = x - f.x, dz = z - f.z, lx = dx * f.c - dz * f.s, lz = dx * f.s + dz * f.c;
+      if (Math.abs(lx) > f.hw || lz < 0 || lz >= f.L) continue;
+      var k = Math.floor(lz / f.run), ty = f.y + f.rise * (f.rise >= 0 ? k + 1 : k) / f.n;
+      if (ty > y + 1 || ty < y - 4) continue;
+      lz = (k + 0.5) * f.run; return { x: f.x + lx * f.c + lz * f.s, y: ty, z: f.z - lx * f.s + lz * f.c, step: true };
+    }
+    var g = W.ground(x, z, y + 0.1, 0.3).y, lo = Math.min(g, W.ground(x + 0.18, z, y + 0.1, 0.3).y, W.ground(x - 0.18, z, y + 0.1, 0.3).y, W.ground(x, z + 0.18, y + 0.1, 0.3).y, W.ground(x, z - 0.18, y + 0.1, 0.3).y);
+    return { x: x, y: y - g > 3 && !door ? y : Math.max(lo, g - 0.12), z: z };
   };
   // a free-standing stair: steps, a solid body under them, a ramp box to walk on, optional side walls
   K.stair = function (x0, z0, y0, x1, z1, y1, width, opts) {
@@ -425,6 +439,7 @@
   K.growClimbers = function () {
     var op = {}, c = 6;
     RP.Open.each(function (x, y, z, yaw, w, h) { var k = Math.floor(x / c) + '|' + Math.floor(z / c); (op[k] || (op[k] = [])).push([x, y, z, Math.sin(yaw), Math.cos(yaw), w / 2 + 0.36, h + 0.4]); });
+    K.HUNG.forEach(function (q) { var k = Math.floor(q[0] / c) + '|' + Math.floor(q[2] / c); (op[k] || (op[k] = [])).push(q); });
     function free(p, nx, nz) {
       var i0 = Math.floor(p[1] / c), k0 = Math.floor(p[3] / c);
       for (var i = i0 - 1; i <= i0 + 1; i++) for (var k = k0 - 1; k <= k0 + 1; k++) { var l = op[i + '|' + k] || []; for (var j = 0; j < l.length; j++) { var o = l[j], dx = p[1] - o[0], dz = p[3] - o[2]; if (o[3] * nx + o[4] * nz > 0.8 && Math.abs(dx * nx + dz * nz) < 0.8 && Math.abs(dx * nz - dz * nx) < o[5] && p[2] > o[1] - 0.4 && p[2] < o[1] + o[6]) return false; } }
@@ -455,7 +470,9 @@
     if (opts.pot) {
       if (opts.far && !POT2) POT2 = K.quiet(function () { return new T.LatheGeometry([[0.18, 0], [0.262, 0.4], [0.303, 0.42], [0.303, 0.515], [0.25, 0.5], [0, 0.46]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 8); });
       if (!POT) POT = K.quiet(function () { return new T.LatheGeometry([[0, 0], [0.165, 0], [0.185, 0.03], [0.262, 0.39], [0.262, 0.405], [0.3, 0.415], [0.306, 0.5], [0.29, 0.515], [0.262, 0.51], [0.255, 0.46], [0, 0.455]].map(function (p) { return new T.Vector2(p[0], p[1]); }), 14); });
-      var s = 0.9 + r() * 0.35, green = opts.green == null ? M.hash2(x, z) < 0.5 : opts.green, k = r();
+      var s = 0.9 + r() * 0.35, green = opts.green == null ? M.hash2(x, z) < 0.5 : opts.green, k = r(), ft = opts.far ? null : K.footing(x, y, z, opts.door);
+      if (opts.door && !ft.step && y - ft.y > 0.6) return;   // (beside a door: not down in a gap between house and stair)
+      if (ft) { x = ft.x; y = ft.y; z = ft.z; }
       B.geo('clay', opts.far ? POT2 : POT, x, y, z, r() * 6, s, s, s, col, { cls: 'detail', uScale: 1.7, vScale: 0.9, aoY: y, ao: 0.25 });
       if (green && k < 0.55) FL.plant('topiary', x, y + 0.46 * s, z, r() * 6, s * (0.85 + r() * 0.2), 1, tone(r, 0.1));
       else if (green && k < 0.8) FL.plant('potIvy', x, y + 0.48 * s, z, r() * 6, s * 0.95, 1, tone(r, 0.1));

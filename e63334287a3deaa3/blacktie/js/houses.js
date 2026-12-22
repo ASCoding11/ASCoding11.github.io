@@ -423,7 +423,7 @@
     var o = H.o, x = H.x, z = H.z, p; if (P.rear || L[0].lo > H.y0 + 0.5) return;
     if (P.main && M.hash2(x * 1.3, z) < 0.32) K.climbers(F[0], P.w, H.y0, P.top, M.hash2(x, z * 2) < 0.6 ? 'boug' : 'ivy');
     if (P.main && P.F > 1 && M.hash2(x * 0.37, z * 2.9) < (o.laundry == null ? 0.22 : o.laundry)) K.laundry(F[0], (M.hash2(x, z) - 0.5) * P.w * 0.4, level(H, 1 + Math.floor(M.hash2(z, x) * (P.F - 1))) + 0.7, Math.min(3.4, P.w * 0.5));
-    if (P.main && o.base != null && M.hash2(x * 5.1, z * 0.77) < 0.5) { p = fp(F[0], -P.w / 2 + 0.55, 0, 0.5); K.planter(p.x, H.y0, p.z, 0, { pot: true }); }
+    if (P.main && o.base != null && M.hash2(x * 5.1, z * 0.77) < 0.5) { p = fp(F[0], -P.w / 2 + 0.55, 0, 0.5); K.planter(p.x, H.y0, p.z, 0, { pot: true, door: true }); }
   }
   // a balcony: a slab on two brackets, an iron railing, sometimes a trough of flowers
   K.balcony = function (F, u, y, w) {
@@ -442,7 +442,8 @@
     B.quad(h, d, c, b, a, [u0, 0, u1, 0, u1, 1, u0, 1], WHITE);
     B.quad(h, new T.Vector3(d.x, d.y - 0.22, d.z), new T.Vector3(c.x, c.y - 0.22, c.z), c, d, [u0, 0, u1, 0, u1, 0.2, u0, 0.2], WHITE);
   };
-  K.laundry = function (F, u, y, len) {   // on a house front, from two iron arms
+  K.laundry = function (F, u, y, len) {   // on a house front, from two iron arms (climbers keep off it)
+    var m = fp(F, u, 0, 0); K.HUNG.push([m.x, y - 1.05, m.z, Math.sin(F.fyaw), Math.cos(F.fyaw), len / 2 + 0.3, 1.5]);
     cloths(F, u, y, len - 0.1, 0.46, len); for (var e = -1; e <= 1; e += 2) { fbox('metal', F, u + e * len / 2, y - 0.012, 0.022, 0.022, 0.5, C('#3a3633'), 'detail', 0); fbox('metal', F, u + e * len / 2, y - 0.2, 0.05, 0.24, 0.015, C('#3a3633'), 'detail', 0); }
   };
   // Washing strung from house to house over a street, at the middle (x, z): dir the street's way. The line runs from wall to
