@@ -101,7 +101,7 @@
     'Closing time': 'Hora de cerrar', 'The museum shut with you still inside. You had {n} of the three.': 'El museo cerró contigo adentro. Tenías {n} de las tres.', 'The museum shuts in one minute.': 'El museo cierra en un minuto.',
     'A guard saw your hands on a picture.': 'Un guardia te vio tocando un cuadro.', 'A guard saw you painting.': 'Un guardia te vio pintando.', 'A guard saw you in the staff rooms.': 'Un guardia te vio en las salas del personal.', 'A guard saw you running.': 'Un guardia te vio corriendo.', 'A guard saw you drawing.': 'Un guardia te vio dibujando.', 'Somebody noticed a fake, and then a guard knew your face.': 'Alguien descubrió una copia y después un guardia reconoció tu cara.', 'A guard knew your face from before.': 'Un guardia ya conocía tu cara.',
     'Somebody saw something. Walk up to them.': 'Alguien vio algo. Acércate.', 'Look for': 'Busca', 'Blue tee': 'Camiseta azul', 'Red hoodie': 'Sudadera roja', 'Green jumper': 'Jersey verde', 'White tee': 'Camiseta blanca',
-    '\u201c{look}, drawing in {room}.\u201d': '\u201c{look}, dibujaba en {room}.\u201d', '\u201c{look}, painting in {room}.\u201d': '\u201c{look}, pintaba en {room}.\u201d', '\u201c{look}, back at the same painting in {room}.\u201d': '\u201c{look}, otra vez ante el mismo cuadro en {room}.\u201d',
+    '\u201c{look}, drawing in {room}.\u201d': '\u201c{look}, dibujaba en {room}.\u201d', '\u201c{look}, hands on a painting in {room}.\u201d': '\u201c{look}, con las manos en un cuadro en {room}.\u201d', '\u201c{look}, painting in {room}.\u201d': '\u201c{look}, pintaba en {room}.\u201d', '\u201c{look}, back at the same painting in {room}.\u201d': '\u201c{look}, otra vez ante el mismo cuadro en {room}.\u201d',
     'Arrests left': 'Arrestos',
     'Away clean': 'Golpe perfecto', 'You got away': 'Te escapaste', 'Caught!': '¡Te atraparon!', 'All three, and nobody noticed a thing.': 'Las tres, y nadie notó nada.', 'All three. They know by now, but you are gone.': 'Las tres. Ya lo saben, pero tú ya no estás.',
     'You left with {n} of the three.': 'Te fuiste con {n} de las tres.', 'That was their last arrest. You had {n} of the three.': 'Era su último arresto. Tenías {n} de las tres.', 'The guards spent their last arrest on the wrong person. You leave with {n} of the three.': 'Los guardias gastaron su último arresto en la persona equivocada. Te vas con {n} de las tres.',
@@ -310,7 +310,12 @@
     function target() {
       var best = null, bd = 9, R = o.room(); job.wanted.forEach(function (w) { var d = w.step > 2 || !R || R.id !== w.p.room ? 99 : within(w.p, pos); if (d < bd) { bd = d; best = w; } }); return best;
     }
-    function watched(w, but) { return crowd.people.some(function (p) { return p !== but && !p.guard && !p.walk && !p.ctl && p.leg.place.work === w.id && Math.abs(p.x - p.leg.place.x) + Math.abs(p.z - p.leg.place.z) < 0.9; }); }
+    function looks(p, w) { return !p.guard && !p.walk && !p.ctl && p.leg.place.work === w.id && Math.abs(p.x - p.leg.place.x) + Math.abs(p.z - p.leg.place.z) < 0.9; }
+    function watched(w, but) { return crowd.people.some(function (p) { return p !== but && looks(p, w); }); }
+    // stand beside somebody with your fake ready, and in a few seconds they have seen enough and walk on (their timetable alone can keep them there for half a
+    // minute). With friends nobody is in the way, since everybody has to have the same visitors: whoever is near is a witness instead (js/online.js)
+    var MANNERS = 4, crowded = 0;
+    function move(w, dt) { if (!w || w.step !== 2 || w.prog || !watched(w)) { crowded = 0; return; } if ((crowded += dt) < MANNERS) return; crowded = 0; crowd.people.forEach(function (p) { if (looks(p, w)) { crowd.take(p); crowd.back(p); } }); }
     var task = null, out = 0;
     function facing(p) { return Math.atan2(-p.nx, -p.nz); }
     // how many originals are in your own tube
@@ -334,7 +339,7 @@
         task = { icon: 'pencil', label: 'Hold to sketch', k: w.drawn }; if (down) { act = 'sketch'; w.drawn += dt / SKETCH; job.gear.pad = true; job.pose = { anim: 'sketch', yaw: facing(w.p) }; scratch(dt, 'pencil', 0.24); }
         if (w.drawn >= 1 && ART.loaded(w.id)) { if (net) net.did('sk', w); w.step = 1; copyOf(w); o.keys.act = false; job.pose = task = null; act = ''; toast('Sketched. Now paint it in a quiet corner.'); WP.sound.play('tap'); hud(); }
       } else if (w && w.step === 2) {
-        task = { icon: 'swap', label: 'Hold to swap in your fake', k: w.prog }; if (!w.prog && watched(w)) { task.label = 'Somebody is looking at it'; task.no = true; }
+        if (!net) move(w, dt); task = { icon: 'swap', label: 'Hold to swap in your fake', k: w.prog }; if (!net && !w.prog && watched(w)) { task.label = 'Somebody is looking at it'; task.no = true; }
         else if (down) { if (!w.fake) hang(w); act = 'swap'; w.prog += dt / SWAP; scratch(dt, 'brush', 0.42); job.pose = { anim: 'reach', yaw: facing(w.p) }; }
       } else if (todo.length) { task = { icon: 'brush', label: todo.length > 1 ? 'Paint your copies' : 'Paint your copy', k: 0 }; if (watching(rules.sight || SIGHT)) { task.label = 'Not here: a guard can see you'; task.no = true; } else if (tap) { o.keys.act = false; easel(todo); return; } }
       settle(w, dt);
@@ -380,7 +385,7 @@
     // ---- witnesses. A visitor who saw something waits for you to come by, for as long as they remember it: walk up and they tell you what
     // the person was wearing (four sorts of visitor, a dozen or so of each, so it is never one name). What you know stays on the card, top left
     var LOOKS = { milo: 'Blue tee', dev: 'Red hoodie', theo: 'Green jumper', sam: 'White tee' }, REMEMBER = 70, EARSHOT = 2.8;
-    var SAYS = { sketch: '\u201c{look}, drawing in {room}.\u201d', paint: '\u201c{look}, painting in {room}.\u201d', back: '\u201c{look}, back at the same painting in {room}.\u201d' };
+    var SAYS = { swap: '\u201c{look}, hands on a painting in {room}.\u201d', sketch: '\u201c{look}, drawing in {room}.\u201d', paint: '\u201c{look}, painting in {room}.\u201d', back: '\u201c{look}, back at the same painting in {room}.\u201d' };
     function told(t, c) { return L.t(t).replace('{look}', L.t(LOOKS[c.id])).replace('{room}', L.t(c.room)); }
     function witness(p, id, what, R) {
       if (!LOOKS[id] || job.clues.length > 1 || job.clues.some(function (c) { return c.p === p; })) return false;
