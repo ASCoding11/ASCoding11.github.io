@@ -28,6 +28,9 @@ let failed = 0; const check = (ok, what, got) => { console.log((ok ? '  ok   ' :
   const finish = async (s) => { for (const p of pages) await p.evaluate((s) => { const c = MO.mp._.sc(); c[0] = s[0]; c[1] = s[1]; }, s); for (const p of pages) await until(p, () => MO.mp.state === 'over', 20000); await sleep(500); };
   const did = async (o) => { for (const p of pages) await p.evaluate(([k, d]) => { MO.mp.me.k = k; MO.mp.me.d = d; }, o[p.uid]); await sleep(900); };
 
+  // --- the start places: enough of them, and no two sides that can see each other
+  const st = await a.evaluate(() => [MO.mp._.SP, MO.mp._.NEAR].map((S) => { let see = 0, all = 0; for (const p of S[0]) for (const q of S[1]) { all++; if (MO.phys.los(p.x, 1.65, p.z, q.x, 1.2, q.z)) see++; } return [Math.min(S[0].length, S[1].length), see, all]; })); check(st.every((q) => q[0] >= 6 && q[1] <= q[2] * 0.005), 'no start where the two sides see each other', st);
+
   // --- Alder and Cedar against Birch: a walkover
   await enter(a, '7001'); await sleep(300); await enter(b, '7001'); await sleep(300); await enter(c, '7001'); await sleep(300); check((await Promise.all(pages.map((p) => p.evaluate(() => MO.mp.me.tm)))).join() === '0,1,0', 'two against one'); check(!(await vis(a, 'mp-even')), 'before any match, nothing is offered');
   await go(a, 'mp-start'); for (const p of pages) await inPlay(p); await did({ ua: [14, 1], ub: [2, 20], uc: [6, 1] });

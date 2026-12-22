@@ -98,6 +98,12 @@
         if (!Ph.walkable(x, zz) || Ph.blocked(x, 0, zz, 0.5, 1.8) || Ph.floor(x, 0, zz, 0.2) > 0.3) continue;
         const p = Ph.path(x, zz, mid[0], mid[1]), e = p && p[p.length - 1]; if (!e || Math.hypot(e.x - mid[0], e.z - mid[1]) > 3) continue;
         to.push({ x: x, z: zz }); } }
+    // a start place that can see any start place of the other side is no use: at the start nobody knows where the others come in. The pairs
+    // that see each other are broken up by dropping the place that sees most, one at a time (never below six a side).
+    for (const S of [SP, NEAR]) { const sees = (p, q) => MO.phys.los(p.x, 1.65, p.z, q.x, 1.0, q.z) || MO.phys.los(q.x, 1.65, q.z, p.x, 1.0, p.z);
+      const n = S.map((L, t) => L.map((p) => S[1 - t].filter((q) => sees(p, q))));
+      for (;;) { let bt = -1, bi = -1, bn = 0; for (let t = 0; t < 2; t++) if (S[t].length > 6) n[t].forEach((l, i) => { if (l.length > bn) { bn = l.length; bt = t; bi = i; } }); if (bt < 0) break;
+        const p = S[bt][bi]; S[bt].splice(bi, 1); n[bt].splice(bi, 1); n[1 - bt].forEach((l) => { const k = l.indexOf(p); if (k >= 0) l.splice(k, 1); }); } }
     if (!SP[0].length) SP[0].push({ x: MO.level.spawn.x, z: MO.level.spawn.z }); if (!SP[1].length) SP[1].push({ x: MO.level.exit.x, z: MO.level.exit.z + 4 });
   }
   /* yours: the place at your end furthest from the nearest of them (of the best three, one at random) */
@@ -105,7 +111,7 @@
     const foes = MO.enemies.list.filter((s) => s.alive && s.net), small = round && round.lim <= TV.close && NEAR[0].length && NEAR[1].length;
     const seen = (p) => foes.some((s) => MO.phys.los(p.x, 1.6, p.z, s.x, 1.5, s.z));      // (a small match: the near places first, unless one of them is close to it or looking at it)
     if (small) { const ok = NEAR[team].filter((p) => foes.every((s) => Math.hypot(s.x - p.x, s.z - p.z) > 40) && !seen(p)); if (ok.length) return place(ok[Math.floor(Math.random() * ok.length)]); }
-    const c = SP[team].map((p) => { let d = 60; for (const s of foes) d = Math.min(d, Math.hypot(s.x - p.x, s.z - p.z)); return { p: p, d: d + Math.random() * 6 }; }).sort((a, b) => b.d - a.d);
+    const hid = SP[team].filter((p) => !seen(p)), c = (hid.length ? hid : SP[team]).map((p) => { let d = 60; for (const s of foes) d = Math.min(d, Math.hypot(s.x - p.x, s.z - p.z)); return { p: p, d: d + Math.random() * 6 }; }).sort((a, b) => b.d - a.d);
     return place(c[Math.floor(Math.random() * Math.min(3, c.length))].p);
   }
   function place(p) {
@@ -627,5 +633,5 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests
-  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, at: spawnAt, enter: enter, TV: TV, GUN: GUN, mark: mark, markSize: markSize, tip: tip, setFalls: (f, t) => { falls = f; thrown = t; }, evenOut: evenOut, setLast: (l) => { last = l; }, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
+  MP._ = { others: others, sc: () => sc, round: () => round, corpses: corpses, SP: SP, NEAR: NEAR, at: spawnAt, enter: enter, TV: TV, GUN: GUN, mark: mark, markSize: markSize, tip: tip, setFalls: (f, t) => { falls = f; thrown = t; }, evenOut: evenOut, setLast: (l) => { last = l; }, dbg: () => ({ protectT: protectT, respawnT: respawnT, lastBy: lastBy }) };
 })();
