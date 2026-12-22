@@ -91,7 +91,9 @@
   function wrap(a) { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; }
   function look(dx, dy, k) { aimYaw = wrap(aimYaw - dx * k); tilt = clamp(tilt + dy * k * 0.8, UP, DOWN); lastLook = clock; }
   function hold() { if (held || !canvas.requestPointerLock) return; quiet = performance.now() + 250; try { var q = canvas.requestPointerLock(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
-  document.addEventListener('pointerlockchange', function () { held = document.pointerLockElement === canvas; drag = null; quiet = performance.now() + 60; document.body.classList.toggle('held', held); if (!held) letGo(); });
+  // the browser takes a moment to hand the mouse over: if the easel, the map or a card was opened meanwhile, give it straight back
+  document.addEventListener('pointerlockchange', function () { if (document.pointerLockElement === canvas && (mapOpen || WP.easel.on || (job && job.card))) { if (mapOpen) wasHeld = true; document.exitPointerLock(); return; }
+    held = document.pointerLockElement === canvas; drag = null; quiet = performance.now() + 60; document.body.classList.toggle('held', held); if (!held) letGo(); });
   document.addEventListener('mousemove', function (e) {
     if (mapOpen || document.body.classList.contains('touch') || !(held || drag)) return;
     var dx = e.movementX || 0, dy = e.movementY || 0; if ((e.timeStamp || performance.now()) < quiet || Math.abs(dx) > 300 || Math.abs(dy) > 300) return;       // browsers can report one wild jump as the pointer is taken
