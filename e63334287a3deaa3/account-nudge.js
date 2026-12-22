@@ -160,6 +160,8 @@
     'gridpop:best', 'gridpop:mute', 'gridpop:seen',
     'stackfall:mute', 'stackfall:sandColours',
     'melon-merge:best', 'melon-merge:mute', 'melon-merge:faces',
+    // Long Hunt's stars, money, rifle parts, bests and settings
+    'longhunt:v1',
     // Rampline's garage (car, paint, pattern, rims, trail, name)
     'rampline:garage'
   ];
