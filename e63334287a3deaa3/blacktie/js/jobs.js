@@ -113,10 +113,10 @@
 
   job({
     id: 'job-launch', kind: 'Boat run', title: 'Launch Circuit', where: 'Amalfi harbour and bay', atmos: 'afternoon', water: true,
-    blurb: 'Take the launch from the pier, out round the buoys in the bay and back past the harbour mouth. The hull slides: turn early.',
-    start: { x: 34, z: 46, y: 2.2, yaw: -0.5 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [60, 70, 95],
+    blurb: 'Take the launch from the pier, out round the buoys in the bay and back to the harbour mouth. The hull slides: turn early.',
+    start: { x: 34, z: 46, y: 2.2, yaw: -0.5 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [67, 78, 105],
     setup: function (m) {
-      m.gates = [[70, 92], [130, 120], [180, 170], [120, 215], [40, 185], [-40, 205], [-90, 150], [-20, 120], [48, 88]].map(function (g, i, A) {
+      m.gates = [[4, 60], [-26, 96], [0, 138], [70, 128], [130, 120], [180, 170], [120, 215], [40, 185], [-40, 205], [-90, 150], [-30, 100]].map(function (g, i, A) {
         var a = A[i - 1] || [30, 60], b = A[i + 1] || g, yaw = Math.atan2(b[0] - a[0], b[1] - a[1]); return { x: g[0], z: g[1], y: W.water, r: 9, o: gate(g[0], g[1], W.water, yaw, 8, true) }; });
       m.gi = 0; light(m);
     },

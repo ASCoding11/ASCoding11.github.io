@@ -82,7 +82,7 @@
     'The High Road': 'La ruta alta', 'Viaduct to the far piazzetta': 'Del viaducto a la plazoleta vecina',
     'Over the viaduct, through the second tunnel and down the hairpins into the next town, in the evening traffic.': 'Cruza el viaducto y el segundo túnel, y baja las curvas cerradas hasta el pueblo vecino, con el tráfico del atardecer.',
     'Boat run': 'Contrarreloj en lancha', 'Launch Circuit': 'Circuito en lancha', 'Amalfi harbour and bay': 'Puerto y bahía de Amalfi',
-    'Take the launch from the pier, out round the buoys in the bay and back past the harbour mouth. The hull slides: turn early.': 'Toma la lancha del muelle, rodea las boyas de la bahía y vuelve por la entrada del puerto. El casco patina: gira con tiempo.',
+    'Take the launch from the pier, out round the buoys in the bay and back to the harbour mouth. The hull slides: turn early.': 'Toma la lancha del muelle, rodea las boyas de la bahía y vuelve por la entrada del puerto. El casco patina: gira con tiempo.',
     'Take the launch at the pier': 'Toma la lancha del muelle', 'Steer between the buoys': 'Pasa entre las boyas', 'The gold pair is next': 'El par dorado es el siguiente', '{n} of {m} pairs': '{n} de {m} pares',
     'F beside it. The clock starts when you are aboard.': 'F a su lado. El reloj empieza cuando estás a bordo.', 'Y beside it. The clock starts when you are aboard.': 'Y a su lado. El reloj empieza cuando estás a bordo.', 'Tap Drive beside it. The clock starts when you are aboard.': 'Toca Conducir a su lado. El reloj empieza cuando estás a bordo.',
     'Stand': 'Resistencia', 'Hold the Square': 'Defiende la plaza', 'Piazza Duomo, Amalfi': 'Piazza Duomo, Amalfi', 'Overrun': 'Te superaron',
