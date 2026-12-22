@@ -45,7 +45,7 @@
     skinA: '#e9c3a0', skinB: '#b9825c', skinC: '#7a5238', clothA: '#d8563f', clothB: '#2f6f8f', clothC: '#e2b23e', clothD: '#4c5a50', clothE: '#f1ece0', clothF: '#3b4046',
     pntFerry: '#f7f5ee', pntTar: '#22262a', pntMoss: '#6b7d4f', pntTide: '#7fb3b8', pntCoral: '#ff7a59', pntQuay: '#f0c419', pntPlum: '#6d4566', pntCopper: '#a65f34',      // garage.js: resprays and wheels
     rimWhite: '#ffffff', rimSoot: '#2c3034', rimBrass: '#c9962f', rimCoral: '#ff6a47', rimSea: '#4fb0a6',
-    accent: '#ff7a59', danger: '#ff4a26', ok: '#58c08a', ink: '#14202a', paper: '#f6f1e4', plate: 'rgba(16,26,34,.72)'
+    accent: '#ff7a59', danger: '#ff4a26', amber: '#ffa400', ok: '#58c08a', ink: '#14202a', paper: '#f6f1e4', plate: 'rgba(16,26,34,.72)'
   };
   SW.lin = (hex, mul) => { const c = new THREE.Color(hex), f = (v) => Math.pow(v, 2.2) * (mul || 1); return new THREE.Color(f(c.r), f(c.g), f(c.b)); };
 

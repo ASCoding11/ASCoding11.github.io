@@ -736,7 +736,7 @@
   const LENS = { mesh: null, max: 4 * (2 * TS.load + 1) * (2 * TS.load + 1), key: -1, at: -9, n: -1, m: new THREE.Matrix4(), q: new THREE.Quaternion(), p: new THREE.Vector3(), s: new THREE.Vector3(1, 1, 1), up: new THREE.Vector3(0, 1, 0), col: null };
   function lensInit() {
     LENS.mesh = new THREE.InstancedMesh(new THREE.CircleGeometry(SIG.r, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }), LENS.max);
-    LENS.col = { red: SW.lin(SW.PAL.danger), amber: SW.lin(SW.PAL.sun), green: SW.lin(SW.PAL.ok) };
+    LENS.col = { red: SW.lin(SW.PAL.danger), amber: SW.lin(SW.PAL.amber), green: SW.lin(SW.PAL.ok) };
     LENS.mesh.setColorAt(0, LENS.col.red); LENS.mesh.count = 0; LENS.mesh.frustumCulled = false; LENS.mesh.name = 'sw-signals'; SW.R.scene.add(LENS.mesh);
   }
   function signals(ci, cj) {
