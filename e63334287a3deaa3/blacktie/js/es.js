@@ -104,7 +104,7 @@
     'Aim assist': 'Ayuda al apuntar', 'Full: locks on and follows': 'Completa: fija y sigue', 'Partial: snaps on, then lets go': 'Parcial: fija y suelta', 'Light: slows over a target': 'Ligera: frena sobre el blanco', 'Off': 'Apagada',
     'All but Off also help when you fire without aiming: shots near a guard go to them and the view drifts onto them. Flick the view while locked on to switch target.':
       'Todas menos Apagada ayudan también al disparar sin apuntar: los tiros cerca de un guardia van hacia él y la vista se le acerca sola. Con el blanco fijado, mueve rápido la vista para cambiar a otro.',
-    'Look speed': 'Velocidad de la vista', 'Look speed while aiming': 'Velocidad al apuntar', 'Invert look up and down': 'Invertir la vista vertical', 'Field of view': 'Campo de visión', 'Volume': 'Volumen', 'Subtitles': 'Subtítulos', 'Camera shake': 'Sacudida de cámara', 'Vibration': 'Vibración', 'Blood effects': 'Efectos de sangre',
+    'Look speed': 'Velocidad de la vista', 'Look speed while aiming': 'Velocidad al apuntar', 'Invert look up and down': 'Invertir la vista vertical', 'Field of view': 'Campo de visión', 'Volume': 'Volumen', 'Music': 'Música', 'Subtitles': 'Subtítulos', 'Camera shake': 'Sacudida de cámara', 'Vibration': 'Vibración', 'Blood effects': 'Efectos de sangre',
 
     // ---------------- controls ----------------
     'Keyboard and mouse': 'Teclado y mouse', 'Controller': 'Control', 'Touch': 'Pantalla táctil', 'Mouse': 'Mouse', 'Right mouse or Shift': 'Clic derecho o Shift', 'Left mouse': 'Clic izquierdo', 'Space': 'Espacio', 'Click': 'Clic', 'Ctrl or C': 'Ctrl o C',
