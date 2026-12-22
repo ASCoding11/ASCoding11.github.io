@@ -2,12 +2,14 @@
  * Hunger Trials' Locker: outfits, backpacks, bows and victory moves (see ../lockerkit.js for who may see it, buying,
  * earning and the screen). Priced looks are in shop/catalog/hemlock.js, in the same order as DESC below.
  *
- * LOOKS ONLY. The free Your look (face, hair, skin, beard, clothes) stays as it is, free; an outfit goes over it. Play is
- * full of hiding, so every look keeps these rules, and tests/locker-check.js measures them:
+ * LOOKS ONLY. The free Your look stays as it is, all of it free. An outfit goes over its clothes and leaves the rest to be
+ * seen: face, marks, hair, beard, skin, build, a scarf or hood, and headwear too unless the outfit has a hat of its own
+ * (Frost Wanderer's cap, the three crowns). The Locker's choice is kept in hemlock:locker, never in the settings, and
+ * travels online at the end of the look's own line (HK.lookOf and HK.gearOf in core.js). Play is full of hiding, so every look keeps these rules, and tests/locker-check.js measures them:
  *   - no greens, browns or greys of the forest: each outfit stands out from bushes, grass, bark, water and rock at least
  *     as much as the free look that stands out least, by day and by night;
  *   - gear lies on the body: within 4 cm of it, 7 at the neck and head (the hit boxes are the joints, and never change),
- *     blood shows on it, and the contender's own colour still shows;
+ *     a blow's scuff shows on it, and the contender's own colour still shows;
  *   - no cloak or pack hides what someone carries: gear on the back stays under the slung bow and spear, a pack fills no
  *     more room than the plain one, and a bow keeps the plain one's size and bend.
  *
@@ -17,7 +19,7 @@
  * nothing to do each frame. The same goes for a pack, joined to its shoulder straps' mesh. A bow is one instanced mesh
  * for each kind of bow in view.
  *
- * The game calls (each only draws): body, bow, win (rig.js), dress (match.js), wire (net.js).
+ * The game calls (each only draws, but wire, which reads): body, bow, win (rig.js), dress (match.js), wire (net.js).
  */
 (function () {
   'use strict';
@@ -30,8 +32,9 @@
 
   // ------------------------------------------------------------------ making gear
   // what gear is made of: [shine, tightness], how it takes a soaking and dirt, its cloth detail (1 woven, 2 leather,
-  // 3 knitted), how blood shows on it
-  const KIND = { cloth: [[0, 1], 1, 0.8, 1, 1], leather: [[0.2, 26], 0.5, 0.6, 2, 0.8], knit: [[0, 1], 1, 0.7, 3, 1], metal: [[0.75, 34], 0.15, 0.25, 0, 0.9], fur: [[0, 1], 0.7, 0.6, 0, 1], plain: [[0.08, 18], 0.3, 0.3, 0, 0.9] };
+  // 3 knitted), how much the grey scuff of a blow shows on it (body.js's WNDR; as on the
+  // clothes it covers, so that someone hurt looks no less so)
+  const KIND = { cloth: [[0, 1], 1, 0.8, 1, 1], leather: [[0.2, 26], 0.5, 0.6, 2, 0.75], knit: [[0, 1], 1, 0.7, 3, 1], metal: [[0.75, 34], 0.15, 0.25, 0, 0.75], fur: [[0, 1], 0.7, 0.6, 0, 1], plain: [[0.08, 18], 0.3, 0.3, 0, 0.9] };
   // garments (body.js's codes)
   const TORSO = 1, SKIRT = 2, ARM = 3, LEG = 4, FOOT = 5;
   const COLL = 8;
@@ -95,8 +98,11 @@
   // is lifted (a number, or of the corner), o.c its colour (a hex, or a THREE.Color of the corner), o.k its kind, o.d
   // how many times the triangles by its edge are cut into four first (for a finely drawn edge), o.gar another garment's stitching,
   // o.t its shade, o.wall false: no walls down from its edges, o.thin: cut as finely far away, or a stripe breaks up
-  function shell(out, src, near, o) {
-    const seen = new Map(), H = typeof o.h === 'function' ? o.h : () => o.h, kind = o.k || 'cloth';
+  // long: hair down the back, under which every piece lies flatter, or the thick ones come through it
+  const flat = v => 1 - 0.6 * (v.z < 0 ? smooth(0.15, 0.115, Math.abs(v.x)) * smooth(1.2, 1.25, v.y) : 0);
+  function shell(out, src, near, o, long) {
+    const h0 = typeof o.h === 'function' ? o.h : () => o.h, H = long ? v => h0(v) * flat(v) : h0;
+    const seen = new Map(), kind = o.k || 'cloth';
     const col = typeof o.c === 'function' ? o.c : () => hx(o.c), T = o.t || (() => 1);
     const at = v => { let i = seen.get(v); if (i == null) { const h = H(v); i = out.vert([v.x + v.nx * h, v.y + v.ny * h, v.z + v.nz * h], [v.nx, v.ny, v.nz], v.w, shade(col(v), T(v)), kind, o.gar == null ? v.g : o.gar); seen.set(v, i); } return i; };
     const one = (tri, d) => {
@@ -195,9 +201,12 @@
   }
   const ballAt = (p, r, c, kind, sy) => paint(G.place(G.ball(1, 1), p[0], p[1], p[2], 0, 0, 0, r, r * (sy || 1), r), c, kind);
   // fur round the neck: soft lumps on the collar's line, lower in front
-  function furRing(gear, c, r) {
+  // (under a scarf there is none, and long hair lies over it behind)
+  function furRing(gear, L, c, r) {
+    if (L.scarf) return;
     for (let k = 0; k < 15; k++) {
       const a = k / 15 * 2 * PI, cp = Math.cos(a);
+      if (L.hairStyle === 1 && cp < -0.1) continue;
       gear.solid([ballAt([Math.sin(a) * 0.098, 1.517 - 0.034 * cp, cp * 0.096], (r || 0.033) * (k % 2 ? 1 : 0.88), shade(hx(c), k % 2 ? 1 : 0.88).clone(), 'fur', 0.95)], 1);
     }
   }
@@ -208,15 +217,17 @@
   // ------------------------------------------------------------------ the outfits
   // Each: look, what it changes of the free clothes' colours and extras (never hair, face or skin); make(o), its gear:
   // o.s(shell), o.dye(dye), o.gear, o.near (the detailed body; the far one gets the big shapes), o.L the look.
-  // The free look's straps, guards and hood come off under it, so nothing pokes through; its scarf where there is a collar.
-  const OFF = { scarf: false, strap: false, guard: false, hood: false, vneck: false };
+  // The free look keeps its face, hair, build, scarf or hood, and what is on its head too, unless the outfit has a hat of
+  // its own (wear in its look; an outfit with only a headband, `band`, gives way to headwear you chose). Its strap,
+  // forearm guards and open collar come off under the outfit, so nothing pokes through.
+  const OFF = { strap: false, guard: false, vneck: false };
   const cuffs = (o, c, k, a, b, h) => o.s({ on: [ARM], f: v => band(arm(v), a || 0.36, b || 0.5), h: h || 0.0075, c, k: k || 'leather', gar: 0 });
   const greaves = (o, c, k, rim) => {
     o.s({ on: [LEG], d: 2, f: v => all(band(v.y, 0.085, 0.36), v.z + 0.02, 0.36 - v.y - 0.5 * Math.max(0, ax(v) - 0.095)), h: 0.011, c, k, gar: 0 });
     o.s({ on: [LEG], d: 2, f: v => all(0.034 - Math.hypot(ax(v) - 0.095, v.y - 0.435), v.z), h: 0.013, c: rim, k, gar: 0 });
   };
   const O = [];
-  O[1] = { look: { pants: 0xf2a56a, boots: 0xc67f45, belt: 0xb5622f, scarf: null }, make(o) {
+  O[1] = { look: { pants: 0xf2a56a, boots: 0xc67f45, belt: 0xb5622f }, make(o) {
     // Trail Runner: a pale race band round the chest, striped, and matching wrists and knees
     o.s({ on: [TORSO], d: 1, f: v => band(v.y, 1.15, 1.345), h: 0.005, c: 0xf0e6cc });
     for (const y of [1.172, 1.302]) o.s({ on: [TORSO], d: 3, f: v => band(v.y, y, y + 0.021), h: 0.0075, c: 0xe8732c, thin: true });
@@ -264,7 +275,7 @@
     const len = (v, r) => r + (v.g === TORSO ? smooth(0.03, -0.05, v.z) * 0.26 * smooth(0.15, 0.4, r) : 0);
     [[0.4, 0xffd34a, 0.0055], [0.33, 0xf98a26, 0.0095], [0.235, 0xdf3a22, 0.0135]].forEach(([r, c, h], i) =>
       o.s({ on: [TORSO, ARM], d: 2, f: v => all(v.g === ARM ? 0.215 - arm(v) : 1, len(v, v.g === ARM ? r * 0.78 : r - (v.z > 0 ? 0.06 : 0)) - down(v) - 0.055 * saw(v.g === ARM ? roundArm(v) : round(v) * 1.4 + 0.2 * i, 0.62)), h, c, t: v => 0.92 + 0.1 * Math.sin(round(v) * 14) }));
-    furRing(o.gear, 0xf9a63a, 0.024);
+    furRing(o.gear, o.L, 0xf9a63a, 0.024);
     o.gear.solid([ballAt([0, 1.432, o.front(0, 1.432) + 0.012], 0.016, 0xffe27a, 'metal')], 1);
     cuffs(o, 0xdf3a22, 'leather');
   } };
@@ -283,25 +294,25 @@
     o.dye({ on: [SKIRT], f: v => smooth(0.87, 0.842, v.y), c: 0xffffff });
     o.s({ on: [ARM], f: v => band(arm(v), 0.45, 0.515), h: 0.013, c: 0xffffff, k: 'fur', gar: 0, t: v => 0.9 + 0.1 * Math.sin(roundArm(v) * 9) });
     o.s({ on: [LEG], f: v => band(v.y, 0.27, 0.35), h: 0.014, c: 0xffffff, k: 'fur', gar: 0, t: v => 0.9 + 0.1 * Math.sin(round(v) * 30) });
-    furRing(o.gear, 0xffffff);
+    furRing(o.gear, o.L, 0xffffff);
     crown(o.gear, o.L, 16, (at, a, k) => [ballAt(at(brim([0.064, 0.043, -0.034], a) + 0.012, a, 0.012), k % 2 ? 0.0185 : 0.0165, 0xffffff, 'fur')]);
   } };
-  O[9] = { look: { pants: 0xb23a2c, boots: 0xe0a93a, belt: 0xd23a2a, wear: 1, wearC: 0xd23a2a }, make(o) {
+  O[9] = { look: { pants: 0xb23a2c, boots: 0xe0a93a, belt: 0xd23a2a, wear: 1, wearC: 0xd23a2a }, band: true, make(o) {
     // Golden Tracker: rows of golden scales front and back, golden forearms and shins, a red sash and headband
     o.s({ on: [TORSO], d: 1, f: v => v.y - 1.03, h: 0.003, c: 0xb8860f });
     lames((i, y) => o.s({ on: [TORSO], d: o.near ? 2 : 1, f: v => all(v.y - (y + 0.02 - 0.02 * lobe(round(v) * 0.15 + (i % 2) * 0.0236, 0.0471)), y + 0.075 - v.y), h: v => 0.0115 - 0.1 * Math.max(0, v.y - y), c: 0xffc23a, k: 'metal', wall: false, t: v => 0.72 + 0.42 * smooth(y + 0.055, y, v.y) }), 10, 1.04, 0.047);
     lames((i, r) => o.s({ on: [ARM], d: 1, f: v => all(r - arm(v) + 0.012 * lobe(roundArm(v), 0.8), v.y - 1.405, arm(v) + 0.04), h: 0.012 - i * 0.0035, c: 0xffc23a, k: 'metal', gar: 0, t: () => 1 - 0.13 * i }), 3, 0.03, 0.036);
     o.s({ on: [TORSO], d: 2, f: v => 0.026 - Math.abs(v.y - 1.245 - v.x * 1.15 * (v.z > 0 ? 1 : -0.6)), h: 0.015, c: 0xd92c22, thin: true });
     cuffs(o, 0xffc23a, 'metal'); greaves(o, 0xffc23a, 'metal', 0xd92c22);
-    crown(o.gear, o.L, 1, at => [ballAt(at(0.074, 0, 0.01), 0.0135, 0xffd86a, 'metal', 1.25)]);
+    if (!o.yours) crown(o.gear, o.L, 1, at => [ballAt(at(0.074, 0, 0.01), 0.0135, 0xffd86a, 'metal', 1.25)]);
   } };
-  O[10] = { look: { pants: 0x4a68cc, boots: 0xf2b45a, belt: 0xf4f1f6, wear: 1, wearC: 0xf3f0f8 }, make(o) {
+  O[10] = { look: { pants: 0x4a68cc, boots: 0xf2b45a, belt: 0xf4f1f6, wear: 1, wearC: 0xf3f0f8 }, band: true, make(o) {
     // Silver Heron: rows of silver-white feathers over the shoulders and down the arms to the elbow, and three plumes
     const feather = (r, w, h, c, i) => o.s({ on: [TORSO, ARM], d: 2, f: v => all(v.g === ARM ? all(0.31 - arm(v), v.y - 1.4) : 1, i < 9 ? down(v) - r + 0.125 : 1, r - down(v) - 0.04 * saw(v.g === ARM ? roundArm(v) + i * 0.24 : round(v) * 1.1 + i * 0.19, w)), h, c, k: 'fur', wall: false, t: v => 0.86 + 0.16 * (1 - saw(v.g === ARM ? roundArm(v) + i * 0.24 : round(v) * 1.1 + i * 0.19, w)) });
     o.s({ on: [TORSO], f: v => v.y - 1.03, h: 0.003, c: 0x9db4e4 });
     feather(0.415, 0.46, 0.005, 0x8fa6de, 0); feather(0.35, 0.46, 0.0075, 0xdfe6f8, 1); feather(0.285, 0.42, 0.01, 0xffffff, 0); feather(0.215, 0.4, 0.0125, 0xd4def6, 1); feather(0.15, 0.36, 0.015, 0xffffff, 0);
     o.dye({ on: [SKIRT], f: v => smooth(0.87, 0.842, v.y), c: 0xf4f1f6 });
-    const at = headAt(o.L); for (const [a, l] of [[1.75, 0.05], [2.0, 0.068], [2.25, 0.054]]) { const p = at(0.05, a, 0.008); o.gear.solid([blade(p, [p[0] + 0.01, p[1] + l * 0.8, p[2] - l * 0.75], [1, 0, 0], 0.022, a === 2 ? 0xffffff : 0x9db4f0, 'fur')], 2); }
+    const at = headAt(o.L); for (const [a, l] of [[1.75, 0.05], [2.0, 0.068], [2.25, 0.054]]) { const p = at(0.05, a, o.L.wear === 3 ? 0.016 : 0.008); o.gear.solid([blade(p, [p[0] + 0.01, p[1] + l * 0.8, p[2] - l * 0.75], [1, 0, 0], 0.022, a === 2 ? 0xffffff : 0x9db4f0, 'fur')], 2); }
     cuffs(o, 0xf4f1f6, 'leather');
   } };
   const AUR = v => { const t = clamp((v.g === ARM ? 0.105 + arm(v) : 1.53 - v.y) / 0.42, 0, 1); return t < 0.5 ? mixc(0x36e6d0, 0x7a6cff, t * 2) : mixc(0x7a6cff, 0xff6fc0, t * 2 - 1); };
@@ -327,7 +338,7 @@
     o.s({ on: [TORSO], d: 2, f: v => all(cape(v), 0.026 - cape(v)), h: 0.0125, c: 0xffc531, k: 'metal' });
     lames((i, r) => { for (const e of [0, 1]) o.s({ on: [ARM], d: 1, f: v => all(e ? 0.014 - (r - arm(v)) : 1, r - arm(v), v.y - 1.405, arm(v) + 0.05), h: 0.0155 - i * 0.004 + e * 0.002, c: e ? 0xffc531 : 0xd8241c, k: e ? 'metal' : 'leather', gar: 0 }); }, 3, 0.03, 0.045);
     o.dye({ on: [SKIRT], f: v => v.z < 0.03 ? smooth(1.0, 0.98, v.y) : 0, c: 0xd8241c }); o.dye({ on: [SKIRT], f: v => smooth(0.86, 0.842, v.y), c: 0xffc531 });
-    o.gear.solid(Array.from({ length: 13 }, (_, k) => { const a = PI + (k - 6) * 0.3; return blade([Math.sin(a) * 0.094, 1.5, Math.cos(a) * 0.09], [Math.sin(a) * 0.118, 1.567, Math.cos(a) * 0.108], outOf(a), 0.05, k % 2 ? 0xd8241c : 0xffc531, k % 2 ? 'cloth' : 'metal', 0.005); }), 1);
+    if (!o.L.scarf) o.gear.solid(Array.from({ length: 13 }, (_, k) => { const a = PI + (k - 6) * 0.3; return blade([Math.sin(a) * 0.094, 1.5, Math.cos(a) * 0.09], [Math.sin(a) * 0.118, 1.567, Math.cos(a) * 0.108], outOf(a), 0.05, k % 2 ? 0xd8241c : 0xffc531, k % 2 ? 'cloth' : 'metal', 0.005); }), 1);
     crown(o.gear, o.L, 13, (at, a, k, top, lo) => [blade(at(lo + 0.004, a, 0.0075), at(Math.min(0.115, top + (k % 2 ? 0.014 : 0.032)), a, 0.022), outOf(a), 0.022, k % 2 ? 0xffe08a : 0xffc531, 'metal', 0.006)].concat(k ? [] : ballAt(at(0.074, a, 0.013), 0.012, 0xe5281f, 'metal')));
     cuffs(o, 0xffc531, 'metal'); greaves(o, 0xffc531, 'metal', 0xd8241c);
   } };
@@ -445,42 +456,44 @@
   // from, and it stops at once when they move, exactly as the plain one does (rig.js's WIN: about 2.9 s, c.winUp how
   // much of it shows). Each: open (hands open), at(t, armed) a pose: h the weapon hand and l the other, right, up and
   // forward from the chest; d which way the weapon points; ln lean forward, tw turn, rl tip; hd the hips' drop, hz back;
-  // up how far the head tips back. Between the times given it eases from one to the next.
+  // up how far the head tips back; sh and sd, h and d for a spear, whose butt is three quarters of a metre behind the
+  // hand and must stay out of the body. Between the times given it eases from one to the next.
   const key = (t, ks) => { let i = 0; while (i < ks.length - 1 && t > ks[i + 1][0]) i++; if (i >= ks.length - 1) return ks[ks.length - 1][1]; const a = ks[i], b = ks[i + 1], u = smooth(a[0], b[0], t), o = {}; for (const k in a[1]) o[k] = Array.isArray(a[1][k]) ? a[1][k].map((v, j) => lerp(v, b[1][k][j], u)) : lerp(a[1][k], b[1][k], u); return o; };
-  const pose = o => Object.assign({ h: [0.24, -0.3, 0.06], l: [-0.24, -0.3, 0.06], d: [0.35, -0.6, 0.5], ln: 0, tw: 0, rl: 0, hz: 0, hd: 0, up: 0 }, o);
+  const pose = o => { const p = Object.assign({ h: [0.24, -0.3, 0.06], l: [-0.24, -0.3, 0.06], d: [0.35, -0.6, 0.5], ln: 0, tw: 0, rl: 0, hz: 0, hd: 0, up: 0 }, o); p.sh = o.sh || p.h; p.sd = o.sd || p.d; return p; };
   const WINS = [];
   { // Take a Bow: one arm swept wide, the other across the middle, down low, and up again
-    const lo = pose({ h: [0.47, -0.02, -0.06], d: [0.92, 0.2, -0.3], l: [0.02, -0.2, 0.21], ln: 0.85, hz: -0.12, hd: 0.04, up: -0.5 }), hi = pose({ h: [0.5, 0.12, 0.08], d: [0.8, 0.55, 0.1], l: [-0.5, 0.12, 0.08], ln: -0.06, up: 0.12 });
+    const lo = pose({ h: [0.47, -0.02, -0.06], d: [0.92, 0.2, -0.3], sh: [0.56, 0, 0.1], sd: [-0.25, 1, 0.25], l: [0.02, -0.2, 0.21], ln: 0.85, hz: -0.12, hd: 0.04, up: -0.5 }), hi = pose({ h: [0.5, 0.12, 0.08], d: [0.8, 0.55, 0.1], sh: [0.54, 0.05, 0.08], sd: [0.12, 1, 0], l: [-0.5, 0.12, 0.08], ln: -0.06, up: 0.12 });
     WINS[1] = { open: true, at: t => key(t, [[0, hi], [0.45, hi], [1, lo], [1.5, lo], [2.05, hi]]) };
   }
   { // Salute: the weapon upright before the face (empty-handed, a hand to the brow), held, and brought sharply down
-    const a = armed => pose({ h: armed ? [0.03, 0.06, 0.27] : [0.13, 0.33, 0.13], d: [0, 1, 0.04], l: [-0.2, -0.34, 0], ln: -0.05, up: 0.05 }), b = pose({ h: [0.42, -0.28, 0.16], d: [0.5, -0.75, 0.42], l: [-0.2, -0.34, 0], ln: 0.1, up: -0.2 });
+    const a = armed => pose({ h: armed ? [0.03, 0.06, 0.27] : [0.13, 0.33, 0.13], d: [0, 1, 0.04], l: [-0.2, -0.34, 0], ln: -0.05, up: 0.05 }), b = pose({ h: [0.42, -0.28, 0.16], d: [0.5, -0.75, 0.42], sh: [0.42, -0.3, 0.2], sd: [0.06, 1, 0.05], l: [-0.2, -0.34, 0], ln: 0.1, up: -0.2 });
     WINS[2] = { open: true, at: (t, armed) => key(t, [[0, a(armed)], [1.35, a(armed)], [1.55, b], [2.1, b]]) };
   }
   { // Open Arms: both arms rise slowly out and up, the head going back, to take it all in
-    const a = pose({ h: [0.34, -0.22, 0.12], d: [0.6, -0.4, 0.4], l: [-0.34, -0.22, 0.12], ln: 0.12, up: -0.2 }), b = pose({ h: [0.56, 0.38, 0], d: [0.45, 0.88, 0], l: [-0.56, 0.38, 0], ln: -0.22, up: 0.55 });
+    const a = pose({ h: [0.34, -0.22, 0.12], d: [0.6, -0.4, 0.4], sh: [0.44, -0.2, 0.16], sd: [0.08, 1, 0.05], l: [-0.34, -0.22, 0.12], ln: 0.12, up: -0.2 }), b = pose({ h: [0.56, 0.38, 0], d: [0.45, 0.88, 0], sd: [0.18, 1, 0], l: [-0.56, 0.38, 0], ln: -0.22, up: 0.55 });
     WINS[3] = { open: true, at: t => key(t, [[0, a], [0.35, a], [1.3, b], [2.4, b]]) };
   }
   { // Heartbeat: the free fist beats the chest three times, and on the third the weapon goes up
-    const ks = [], out = pose({ h: [0.3, -0.22, 0.14], d: [0.35, -0.5, 0.7], l: [-0.22, 0.02, 0.36], tw: -0.12, up: -0.1 }), on = pose({ h: [0.3, -0.24, 0.12], d: [0.35, -0.5, 0.7], l: [-0.03, 0.03, 0.165], tw: 0.1, hd: 0.035, up: -0.18 });
+    const ks = [], out = pose({ h: [0.3, -0.22, 0.14], d: [0.35, -0.5, 0.7], sh: [0.42, -0.2, 0.16], sd: [0.06, 1, 0.05], l: [-0.22, 0.02, 0.36], tw: -0.12, up: -0.1 }), on = pose({ h: [0.3, -0.24, 0.12], d: [0.35, -0.5, 0.7], sh: [0.42, -0.22, 0.16], sd: [0.06, 1, 0.05], l: [-0.03, 0.03, 0.165], tw: 0.1, hd: 0.035, up: -0.18 });
     [0.2, 0.62, 1.04].forEach(t => ks.push([t, out], [t + 0.16, on], [t + 0.2, on])); ks.push([1.62, pose({ h: [0.27, 0.6, 0.14], d: [0.1, 0.98, 0.1], l: [-0.05, 0.03, 0.17], ln: -0.12, up: 0.45 })], [2.4, pose({ h: [0.27, 0.6, 0.14], d: [0.1, 0.98, 0.1], l: [-0.05, 0.03, 0.17], ln: -0.12, up: 0.45 })]);
     WINS[4] = { at: t => key(t, ks) };
   }
   { // Crown the Sky: the weapon drawn in one great circle round and over, then held high in both hands
-    const circ = (a, o) => pose(Object.assign({ h: [0.12 + 0.42 * Math.sin(a), 0.16 + 0.42 * Math.cos(a), 0.2], d: [Math.sin(a), Math.cos(a), 0.25], l: [-0.34, -0.12, 0.1], tw: 0.35 * Math.sin(a - 0.5), rl: 0.12 * Math.sin(a), up: 0.12 }, o));
-    const top = pose({ h: [0.05, 0.63, 0.13], d: [0, 1, 0.06], l: [-0.05, 0.62, 0.13], ln: -0.16, up: 0.6 });
+    const circ = (a, o) => { const p = circ1(a, o); p.sh = [p.h[0], p.h[1], 0.36]; p.sd = [p.d[0], p.d[1], 0]; return p; };
+    const circ1 = (a, o) => pose(Object.assign({ h: [0.12 + 0.42 * Math.sin(a), 0.16 + 0.42 * Math.cos(a), 0.2], d: [Math.sin(a), Math.cos(a), 0.25], l: [-0.34, -0.12, 0.1], tw: 0.35 * Math.sin(a - 0.5), rl: 0.12 * Math.sin(a), up: 0.12 }, o));
+    const top = pose({ h: [0.05, 0.61, 0.2], d: [0, 1, -0.08], sh: [0.05, 0.56, 0.28], sd: [0, 1, -0.3], l: [-0.05, 0.59, 0.2], ln: -0.16, up: 0.6 });
     WINS[5] = { at: t => key(t, [[0, circ(2.1)], [0.25, circ(2.1)], [0.5, circ(3.5, { h: [-0.05, -0.24, 0.3] })], [0.75, circ(4.7, { h: [-0.22, 0.16, 0.26] })], [1.0, circ(6.0)], [1.25, circ(7.2)], [1.6, top], [2.5, top]]) };
   }
   { // Howl: down on bent knees, a hand to the mouth, then the head thrown back to call the whole forest
-    const a = pose({ h: [0.3, -0.26, 0.2], d: [0.5, -0.45, 0.6], l: [-0.1, 0.1, 0.24], ln: 0.45, hd: 0.13, up: -0.35 }), b = pose({ h: [0.42, -0.14, -0.06], d: [0.75, 0.15, -0.2], l: [-0.085, 0.36, 0.17], ln: -0.24, hd: 0.05, up: 0.85 });
+    const a = pose({ h: [0.3, -0.26, 0.2], d: [0.5, -0.45, 0.6], sh: [0.44, -0.1, 0.24], sd: [0.1, 1, -0.1], l: [-0.1, 0.1, 0.24], ln: 0.45, hd: 0.13, up: -0.35 }), b = pose({ h: [0.42, -0.14, -0.06], d: [0.75, 0.15, -0.2], sh: [0.48, -0.1, 0.12], sd: [0.1, 1, 0.05], l: [-0.085, 0.36, 0.17], ln: -0.24, hd: 0.05, up: 0.85 });
     WINS[61] = { open: true, at: t => key(t, [[0, a], [0.4, a], [0.95, b], [2.4, b]]) };
   }
   const WL = 12;       // (the grip along a weapon: rig.js's LG, off)
   Locker.win = function (c, cls, rest, out) {
     const W = c.worn && WINS[c.worn.victory];
     if (!W) { c.winHd = null; c.winOpen = false; return false; }
-    const armed = cls !== 'fist' && cls !== 'item', o = W.at(c.winT, armed), w = c.winUp, l = Math.hypot(o.d[0], o.d[1], o.d[2]);
-    const to = [o.h[0], o.h[1], o.h[2], o.d[0] / l, o.d[1] / l, o.d[2] / l, o.tw, o.ln, 0, o.l[0], o.l[1], o.l[2], 0, 0, 0, o.hz, o.hd, 0.03, -0.03, 0.09, o.rl, 0, 0];
+    const armed = cls !== 'fist' && cls !== 'item', o = W.at(c.winT, armed), w = c.winUp, h = cls === 'spear' ? o.sh : o.h, d = cls === 'spear' ? o.sd : o.d, l = Math.hypot(d[0], d[1], d[2]);
+    const to = [h[0], h[1], h[2], d[0] / l, d[1] / l, d[2] / l, o.tw, o.ln, 0, o.l[0], o.l[1], o.l[2], 0, 0, 0, o.hz, o.hd, 0.03, -0.03, 0.09, o.rl, 0, 0];
     for (let i = 0; i < to.length; i++) out[i] = lerp(rest[i], to[i], w);
     if (rest[WL] > 0.5 && w > 0.5) out[WL] = 0;
     c.winHd = o.up; c.winOpen = !!W.open;
@@ -488,22 +501,24 @@
   };
 
   // ------------------------------------------------------------------ on a contender
-  // what c wears, when a match is made (match.js): your own from your Locker (online, as you joined with it), a bot's
-  // nothing, another player's from their node (net.js), and only for someone who may see the Locker themselves
+  // what c wears, when a match is made (match.js): a bot nothing; you alone, what is in your Locker; online, everybody as
+  // their look says (HK.lookOf's `gear`, the end of the line `lk`; yours as you sent it), whoever is looking: the Locker
+  // itself is only for those who may see it, and only they can send anything. parse() turns numbers it doesn't know to 0
   const NONE = { outfit: 0, pack: 0, bow: 0, victory: 0 };
-  Locker.dress = function (c, p) { c.worn = p.bot || !kit.on() ? NONE : kit.parse(p.local && M.mode !== 'online' ? kit.wire() : p.lw || ''); };
+  Locker.dress = function (c, p) { c.worn = p.bot ? NONE : kit.parse(p.local && M.mode !== 'online' ? kit.wire() : p.look && p.look.gear || ''); };
   Locker.wire = () => kit.wire();
   // the look with an outfit's own colours and none of the extras it covers (the free look itself is left alone)
+  const yours = (look, o) => !!(o.band && look.wear);
   function under(look, o) {
     const L = Object.assign({}, look, OFF);
-    for (const k in o.look) L[k] = k === 'wear' ? o.look[k] : k === 'scarf' ? look.scarf : hx(o.look[k]);
+    for (const k in o.look) if (k.slice(0, 4) !== 'wear' || !yours(look, o)) L[k] = k === 'wear' ? o.look[k] : hx(o.look[k]);
     return L;
   }
-  function gearUp(geo, L, o, near) {
+  function gearUp(geo, L, o, near, own) {
     const gear = new Gear(), src = new Source(geo);
     // (how far forward the chest is at x, y: where a brooch or a badge goes)
     const front = (x, y) => { let z = 0; for (const t of src.tris(TORSO)) for (const v of t) if (Math.abs(v.x - x) < 0.045 && Math.abs(v.y - y) < 0.045) z = Math.max(z, v.z); return z || 0.12; };
-    o.make({ s: x => shell(gear, src, near, x), front, dye: x => dye(geo, x), gear, near, L });
+    o.make({ s: x => shell(gear, src, near, x, L.hairStyle === 1), front, dye: x => dye(geo, x), gear, near, L, yours: own });
     return join(geo, gear);
   }
   function packUp(geo, P) { const gear = new Gear(); gear.solid(P.make(true), 1); return join(geo, gear); }
@@ -511,11 +526,12 @@
     const w = c.worn, o = w && O[w.outfit], P = w && PK[w.pack];
     if (!o && !P) return B.make(scene, c.look);
     const L = o ? under(c.look, o) : c.look, body = B.make(scene, L), mk = body.mk;
-    if (o) gearUp(body.lo.geometry, L, o, false);
+    const own = o && yours(c.look, o);
+    if (o) gearUp(body.lo.geometry, L, o, false, own);
     body.mk = (q, part) => {
       const m = mk(q, part);
       if (part === 'pack') { if (P) { packUp(m.geometry, P); m.castShadow = true; } }
-      else if (o) gearUp(m.geometry, L, o, !!q);
+      else if (o) gearUp(m.geometry, L, o, !!q, own);
       return m;
     };
     if (P) { body.pkOwn = true; body.pkA = hx(P.a); body.pkB = hx(P.b); }
@@ -652,7 +668,7 @@
       'A short cloak in three tongues of flame, from red to yellow, down to the belt behind.',
       'Pale steel, front and back, each with a yellow bolt down it. Blue shoulders and steel shins.',
       'An ice-blue coat with white fur at the neck, wrists, hem and boots, and a cap edged in fur.',
-      'Rows of golden scales front and back, golden forearms and shins, and a red sash and headband.',
+      'Rows of golden scales front and back, golden forearms and shins, and a red sash. Bareheaded, a red headband too.',
       'Rows of silver-white feathers over the shoulders and down the arms, and three plumes at the back of the head.',
       'A cloak in the colours of the northern lights, ribbon over ribbon, on white armour. A star at the clasp and a crown of ice.',
       'A golden breastplate with a rising sun, a red cape edged in gold, layered shoulders and a crown of rays.'
@@ -681,7 +697,7 @@
     ]
   };
   const say = {
-    outfit: 'Worn over the look you chose in Your look. Your own contender colour still shows.',
+    outfit: 'Goes over the clothes you chose in Your look. Your face, hair and scarf or hood stay, and your own contender colour still shows.',
     pack: 'Shows when you carry a backpack you found in the arena.', bow: 'Shows on any bow while you carry it.', victory: 'What you do when you are the last one standing.'
   };
 
@@ -740,7 +756,7 @@
     return {
       'Outfits': 'Atuendos', 'Backpacks': 'Mochilas', 'Bows': 'Arcos', 'Victory moves': 'Gestos de victoria',
       'Your own clothes': 'Tu propia ropa', 'Plain pack': 'Mochila sencilla', 'Plain bow': 'Arco sencillo', 'Weapon high': 'Arma en alto',
-      [say.outfit]: 'Se lleva sobre el aspecto que elegiste en Tu aspecto. Tu color de contendiente se sigue viendo.',
+      [say.outfit]: 'Va sobre la ropa que elegiste en Tu aspecto. Tu cara, tu pelo y tu bufanda o capucha se quedan, y tu color de contendiente se sigue viendo.',
       [say.pack]: 'Se ve cuando llevas una mochila que encontraste en la arena.', [say.bow]: 'Se ve en cualquier arco mientras lo llevas.', [say.victory]: 'Lo que haces cuando eres la última persona en pie.',
       'Trail Runner': 'Corredor de senderos', 'Ferry Hand': 'Barquero', 'River Walker': 'Caminante del río', 'Harvest Coat': 'Abrigo de cosecha', 'Rose Ranger': 'Guardabosques de la rosa', 'Ember Cloak': 'Capa de brasas',
       'Storm Hunter': 'Cazatormentas', 'Frost Wanderer': 'Errante de la escarcha', 'Golden Tracker': 'Rastreador dorado', 'Silver Heron': 'Garza plateada', 'Aurora Warden': 'Guardián de la aurora', 'Sunfire Regent': 'Regente del fuego solar',
@@ -756,7 +772,7 @@
       [DESC.outfit[5]]: 'Una capa corta en tres lenguas de fuego, del rojo al amarillo, que por detrás llega al cinturón.',
       [DESC.outfit[6]]: 'Acero claro por delante y por detrás, con un rayo amarillo en cada lado. Hombros azules y espinilleras de acero.',
       [DESC.outfit[7]]: 'Un abrigo azul hielo con piel blanca en el cuello, las muñecas, el bajo y las botas, y un gorro ribeteado de piel.',
-      [DESC.outfit[8]]: 'Hileras de escamas doradas por delante y por detrás, antebrazos y espinillas dorados, y banda y cinta rojas.',
+      [DESC.outfit[8]]: 'Hileras de escamas doradas por delante y por detrás, antebrazos y espinillas dorados, y una banda roja. Con la cabeza descubierta, también una cinta roja.',
       [DESC.outfit[9]]: 'Hileras de plumas blancas y plateadas sobre los hombros y los brazos, y tres plumas en la parte de atrás de la cabeza.',
       [DESC.outfit[10]]: 'Una capa con los colores de la aurora boreal, cinta sobre cinta, encima de una armadura blanca. Una estrella en el broche y una corona de hielo.',
       [DESC.outfit[11]]: 'Una coraza dorada con un sol naciente, una capa roja ribeteada de oro, hombreras en capas y una corona de rayos.',

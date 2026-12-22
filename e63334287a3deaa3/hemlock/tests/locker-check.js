@@ -1,7 +1,7 @@
 /*
  * Checks Hunger Trials' Locker (../locker.js) in a real browser: node + Playwright, nothing real reached.
- *   python3 -m http.server 8972        (from the repo root, in another terminal)
- *   node e63334287a3deaa3/hemlock/tests/locker-check.js [looks|contrast|page|play|room ...]     (no name: all of them)
+ *   python3 -m http.server 8962        (from the repo root, in another terminal)
+ *   node e63334287a3deaa3/hemlock/tests/locker-check.js [looks|contrast|page|buy|play|wire|room|same|cost ...]     (no name: all of them)
  * PORT or BASE choose the address; SHOTS a folder to put pictures in. Ends with 1 if anything failed.
  *
  *   looks      every look draws, and draws differently from plain and from the others; gear stays by the body, a pack
@@ -11,27 +11,36 @@
  *   page       nobody else sees a trace; captains' Locker at three sizes and in Spanish
  *   buy        once on sale: a player who is no captain tries on, says not now, buys
  *   play       earned looks unlock exactly when they say; the winner's move stops when they move
- *   room       two players and an onlooker in one room (?net=local); a database that turns the new field down
+ *   wire       the look's line with what is worn at its end: there and back, an old one, junk, and read by a page from before
+ *   room       two players and an onlooker in one room (?net=local); a database that turns the line down
+ *   same       with the Locker off: what is sent and every pixel drawn are those of the game before it (from git, BEFORE)
+ *   cost       twelve dressed players against twelve plain ones, on Fast: draw calls and triangles
  */
 'use strict';
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), hook = require('./locker-hookup.js');
-const BASE = process.env.BASE || 'http://localhost:' + (process.env.PORT || 8972), GAME = BASE + '/e63334287a3deaa3/hemlock/', DIR = path.join(__dirname, '..') + '/', SHOTS = process.env.SHOTS || '';
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), git = require('child_process').execFileSync;
+const BASE = process.env.BASE || 'http://localhost:' + (process.env.PORT || 8962), GAME = BASE + '/e63334287a3deaa3/hemlock/', DIR = path.join(__dirname, '..') + '/', SHOTS = process.env.SHOTS || '';
+const BEFORE = 'd4c48f62';          // (the last commit of the game without the Locker)
 let passed = 0, failed = 0;
 const ok = (v, what) => { if (v) passed++; else { failed++; console.log('  FAILED  ' + what); } };
 const errors = [];
 let browser = null;
+const old = f => git('git', ['show', BEFORE + ':e63334287a3deaa3/hemlock/' + f], { cwd: DIR, maxBuffer: 1 << 26 }).toString();
 async function context(o) {
   o = o || {};
   const c = await browser.newContext(Object.assign({ viewport: { width: 900, height: 600 } }, o.ctx));
   c.asked = [];
   c.on('request', r => c.asked.push(r.url()));
   await c.route(u => u.origin !== new URL(BASE).origin, r => r.abort());
-  await c.route(u => /\/hemlock\/(index\.html|js\/\w+\.js)?$/.test(u.pathname), r => {
+  // (a stand-in for a database that turns lines down: only in this test's copy of net.js. refuse: a test of the node)
+  if (o.refuse) await c.route('**/hemlock/js/net.js', r => {
+    const was = fs.readFileSync(DIR + 'js/net.js', 'utf8'), a = '    async join(room, node, cb) {\n      this.cb = cb;';
+    if (was.split(a).length !== 2) throw new Error('net.js: the place for the refusing database has moved');
+    r.fulfill({ contentType: 'text/javascript', body: was.replace(a, () => "    async join(room, node, cb) {\n      (window.__joins = window.__joins || []).push(node.lk || ''); if ((" + o.refuse + ")(node)) throw new Error('The database refused the room (test).');\n      this.cb = cb;") });
+  });
+  // (the game as it was before the Locker)
+  if (o.before) await c.route(u => /\/hemlock\/(index\.html|js\/\w+\.js)?$/.test(u.pathname), r => {
     const f = new URL(r.request().url()).pathname.split('/hemlock/')[1] || 'index.html';
-    let t = hook.patch(f, fs.readFileSync(DIR + f, 'utf8'));
-    // (a stand-in for a database that turns fields down: only in this test's copy)
-    if (f === 'js/net.js' && o.refuse) t = t.replace("    async join(room, node, cb) {\n      this.cb = cb;", "    async join(room, node, cb) {\n      (window.__joins = window.__joins || []).push(Object.keys(node)); if (" + JSON.stringify(o.refuse) + ".some(k => k in node)) throw new Error('The database refused the room (test).');\n      this.cb = cb;");
-    r.fulfill({ body: t, contentType: /js$/.test(f) ? 'text/javascript' : 'text/html' });
+    r.fulfill({ contentType: /js$/.test(f) ? 'text/javascript' : 'text/html', body: old(f) });
   });
   if (o.live) await c.route('**/shop/catalog/hemlock.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(DIR + '../shop/catalog/hemlock.js', 'utf8').replace("game: 'hemlock',", "game: 'hemlock', live: true,") }));
   if (o.init) await c.addInitScript(o.init);
@@ -70,6 +79,19 @@ PART.looks = async () => {
       }
       out.n[slot] = [l.filter(i => !i.earn).length, l.filter(i => i.earn).length];
     }
+    // nor like anything free: each outfit against the free clothes, scarf or hood and headwear in every combination
+    const LK = { s: 77, h: 1, c: 2, k: 3, b: 0, o: 0, f: 0, y: 0, e: 1, m: 0, w: 0, n: 0 }, as = o => { st.free(); HK.settings.look = HK.lookOf(Object.assign({}, LK, o)); st.setup(R); };
+    const free = []; for (let o = 0; o < 3; o++) for (let n = 0; n < 3; n++) for (let w = 0; w < 4; w++) { as({ o, n, w }); free.push(pic('outfit', 0)); }
+    as({}); out.free = {}; for (const it of kit.items.outfit) { const q = pic('outfit', it.no); out.free[it.name] = +Math.min(...free.map(f => diff(q, f))).toFixed(3); }
+    // and every free choice still shows on someone wearing one (but clothes, which it covers, and headwear under a hat);
+    // seen from close by, the head and shoulders, before and behind
+    const bust = no => { const r0 = R.render; R.render = (s, c) => { c.fov = 7.5; c.updateProjectionMatrix(); const P = st.peek().who.pos; c.lookAt(P.x, P.y + 1.5, P.z); r0.call(R, s, c); }; const q = pic('outfit', no); R.render = r0; return q; };
+    out.shows = {}; out.hats = []; out.moved = { y: 1 };
+    const none1 = {}; for (const [k, v] of [['', 0], ['h', 0], ['h', 4], ['c', 4], ['k', 5], ['b', 2], ['m', 3], ['f', 2], ['y', 1], ['n', 1], ['n', 2], ['w', 1], ['w', 2], ['w', 3]]) {
+      as(k ? { [k]: v } : {});
+      for (const it of [{ no: 0, name: '' }].concat(kit.items.outfit)) { const q = bust(it.no), id = it.no; if (!k) { none1[id] = q; continue; } if (!id) { out.shows['0' + k + v] = +diff(q, none1[0]).toFixed(3); continue; } const hat = L.parts.O[id].look.wear && !L.parts.O[id].band; if (hat && out.hats.indexOf(it.name) < 0) out.hats.push(it.name); if (!(hat && k === 'w')) (out.shows[k + v] = out.shows[k + v] || {})[it.name] = +diff(q, none1[id]).toFixed(3); }
+    }
+    as({});
     st.free(); R.dispose();
     // the wire: every look goes there and back; anything else is plain
     const plain = JSON.stringify(none);
@@ -115,6 +137,11 @@ PART.looks = async () => {
   });
   for (const b of r.bad) ok(false, b);
   for (const k in r.items) { const [d, who, , , desc] = r.items[k]; ok(d > (k.startsWith('bow') ? 0.06 : 0.1), k + ' is hardly different from ' + who + ' (' + d + ')'); ok(desc > 20, k + ' has no description'); }
+  for (const k in r.free) ok(r.free[k] > 0.15, k + ' is hardly different from something free (' + r.free[k] + ')');
+  for (const k in r.shows) if (k[0] !== '0') for (const n in r.shows[k]) ok(r.shows[k][n] > 0.35 * r.shows['0' + k], n + ' hides the free choice ' + k + ' (' + r.shows[k][n] + ', without it ' + r.shows['0' + k] + ')');
+  ok(r.hats.length === 4, 'outfits with a hat of their own: ' + r.hats.join(', '));
+  console.log('  least difference from the 36 free ways to dress: ' + Object.entries(r.free).map(q => q.join(' ')).join(', '));
+  console.log('  how much of each free choice still shows on an outfit, at least: ' + Object.keys(r.shows).filter(k => k[0] !== '0').map(k => k + ' ' + Math.min(...Object.values(r.shows[k])) + '/' + r.shows['0' + k]).join(', '));
   for (const k in r.far) { ok(r.far[k][0] < 0.04, k + ': gear ' + (r.far[k][0] * 100).toFixed(1) + ' cm off the body'); ok(r.far[k][1] < 0.07, k + ': ' + (r.far[k][1] * 100).toFixed(1) + ' cm off the neck or head'); ok(r.tris[k][0] < 4 && r.tris[k][1] < 13000, k + ' is heavy: ' + r.tris[k]); }
   ok(r.longest <= 16, 'the wire is short');
   console.log('  looks (priced, earned): ' + JSON.stringify(r.n));
@@ -275,14 +302,62 @@ PART.play = async () => {
       me.winS = 9; let n = 0; K.key('KeyW', true); while (n < 40 && me.winUp > 0.05) { K.step(1); n++; } K.key('KeyW', false);
       res[no] = { up, rest, moved, n };
     }
+    // a spear's shaft behind the hand stays out of the body, all through each move
+    const V = () => new THREE.Vector3(), g0 = V(), g1 = V(); res.butt = {};
+    for (const no of [0].concat(kit.items.victory.map(i => i.no))) {
+      kit.wear('victory', no); HK.Game.startSolo('T'); const me = M.me; M.phase = 'play'; for (const q of M.chars) q.frozen = false; me.belt = [{ type: 'spear', n: 1 }, null, null, null]; me.sel = 0; me.refreshItem(); K.step(60); M.finish(me.id); let least = 9;
+      for (let i = 0; i < 200; i++) { K.step(1); if (me.item !== 'spear' || me.winUp < 0.97) continue; g0.copy(me.wp.pos).addScaledVector(me.wp.dir, -0.12); g1.copy(me.wp.pos).addScaledVector(me.wp.dir, -0.74); least = Math.min(least, Math.sqrt(HK.segSegDist2(g0, g1, me.J.hips, me.J.head))); }
+      res.butt[no] = +least.toFixed(3);
+    }
     // in a fight nothing of it shows: only a winner at the end gets the move
     kit.wear('victory', 5); HK.Game.startSolo('T'); M.phase = 'play'; let any = 0; for (let i = 0; i < 60; i++) { K.step(1); any = Math.max(any, M.me.winUp || 0); } res.play = any;
     return res;
   });
   ok(v.play === 0, 'no move during play');
+  for (const no in v.butt) ok(v.butt[no] > 0.13 && v.butt[no] < 9, 'victory ' + no + ': the spear’s butt is ' + v.butt[no] + ' m from the middle of the body'); console.log('  the spear’s butt, from the middle of the body (m): ' + JSON.stringify(v.butt)); delete v.butt;
   for (const no in v) if (no !== 'play') { const a = v[no], d = Math.max(...a.rest.map((x, i) => Math.abs(x - v[0].rest[i]))); ok(a.up > 0.9 && a.moved < 0.05, 'victory ' + no + ' shows and stays put (' + a.up + ', ' + a.moved + ')'); ok(a.n <= v[0].n + 1 && a.n < 40, 'victory ' + no + ' stops as fast as the plain one (' + a.n + ' steps, ' + v[0].n + ')'); if (+no) ok(d > 0.15, 'victory ' + no + ' looks like the plain one'); }
   console.log('  the moves stop after (steps of a 60th): ' + Object.keys(v).filter(k => k !== 'play').map(k => k + ': ' + v[k].n).join(', '));
   await c2.close();
+};
+// ------------------------------------------------------------------------------------------------------------- wire
+PART.wire = async () => {
+  const c = await context(), p = await open(c, '&locker=1');
+  // a page from before the Locker: its own HK.lookOf, taken from its core.js
+  const src = old('js/core.js'), a = src.indexOf('  HK.lookOf = function (v) {'), z = src.indexOf('\n  };\n', a);
+  ok(a > 0 && z > a && !/gear/.test(src), 'the old lookOf was found');
+  const r = await p.evaluate(([oldLookOf]) => {
+    const was = new Function('HK', oldLookOf + '\nreturn HK.lookOf;')({}), kit = HK.Locker.kit, bad = [], J = JSON.stringify, say = (v, w) => { if (!v) bad.push(w); };
+    const looks = [{ s: 123456789, h: 9, c: 9, k: 7, b: 3, o: 2, f: 5, y: 1, e: 6, m: 3, w: 3, n: 2 }, Object.assign({ s: 7 }, HK.LOOK_ANY), { s: 999999999, h: -1, c: 0, k: 3, b: -1, o: 0, f: -1, y: 0, e: -1, m: 0, w: 0, n: -1 }].map(HK.lookOf);
+    const gears = ['', 'o1', 'p6', 'b5', 'v5', 'o63v61', 'o11p5b4v5', 'o63p62b62v61']; let longest = 0;
+    for (const l of looks) for (const g of gears) {
+      const s = HK.lookStr(Object.assign({}, l, g ? { gear: g } : {})), q = HK.lookOf(s); longest = Math.max(longest, s.length);
+      say(s === HK.lookStr(l) + (g ? ',' + g : ''), 'the line: ' + s); say((q.gear || '') === g && J(Object.assign({}, q, { gear: undefined })) === J(l), 'there and back: ' + s); say(HK.lookStr(q) === s, 'and there again: ' + s);
+      say(J(was(s)) === J(l), 'a page from before reads ' + s + ' as ' + J(was(s)));
+    }
+    // an old line is read as it always was, and nobody has anything on
+    for (const s of ['5,1,2,3,0,1', '77,1,2,3,0,1,4,1,2,3,1,2', '7,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1', '42,,,,,,,,,,,', 'abc,1', '', '1e3,2.4,x,3']) { const q = HK.lookOf(s); say(J(q) === J(was(s)) && !(q && 'gear' in q), 'an old line: ' + s); }
+    // junk at the end: plain, and the look before it still counts
+    const L0 = '77,1,2,3,0,1,4,1,2,3,1,2', junk = ['o0', 'o011', 'o111', 'O1', 'o1 ', ' o1', 'o1;p2', 'p1o1', 'o1o2', 'z3', '__proto__', 'constructor', 'o-1', 'o1.5', '1e3', '<img src=x onerror=alert(1)>', '"><b>', 'o1p1b1v1x', 'o١', 'NaN', 'o1p1b1v1'.repeat(9), 'o' + '1'.repeat(500)];
+    for (const g of junk) { const q = HK.lookOf(L0 + ',' + g); say(q && !('gear' in q) && J(q) === J(was(L0)), 'junk: ' + g.slice(0, 40)); }
+    for (const s of [L0 + ',o1,p2', L0 + ',o1,' + 'x'.repeat(90)]) say(HK.lookOf(s).gear === 'o1', 'what a later page may add after it is left alone');
+    say(HK.lookOf(L0 + ',' + ','.repeat(1e6) + 'o1').gear === undefined, 'a line a million long');
+    // not a line at all: an object from the network can't carry it, nor can a saved look
+    for (const v of [{ s: 1, gear: 'o1' }, { s: 1, gear: { toString: () => 'o1' } }, JSON.parse('{"s":1,"__proto__":{"gear":"o1"}}'), [1, 2], 5, true, null]) say(!(HK.lookOf(v) || {}).gear, 'not a line: ' + J(v));
+    // numbers of the right shape that nobody sells are plain, and nothing has got into the prototypes
+    const worn = g => { const c = {}; HK.Locker.dress(c, { look: HK.lookOf(L0 + ',' + g) }); return kit.wireOf(c.worn); };
+    say(worn('o13p7b6v6') === '' && worn('o99') === '' && worn('o11p99b4v5') === 'o11b4v5' && worn('o11p5b4v5') === 'o11p5b4v5', 'only looks there are'); say(({}).gear === undefined && ({}).worn === undefined, 'the prototypes');
+    { const c = {}; HK.Locker.dress(c, { bot: true, look: HK.lookOf(L0 + ',o1') }); say(kit.wireOf(c.worn) === '', 'a bot is plain'); }
+    // what is worn never gets into the settings
+    kit.wear('outfit', 3); HK.saveSettings(); const saved = localStorage.getItem('hemlock:settings'); say(!/gear|o3/.test(saved) && JSON.parse(localStorage.getItem('hemlock:locker')).w === 'o3', 'kept in the Locker’s own place: ' + saved);
+    return { bad, longest };
+  }, [src.slice(a, z + 5)]);
+  for (const b of r.bad) ok(false, b); ok(!r.bad.length, 'the line'); ok(r.longest <= 60, 'the longest line is ' + r.longest); console.log('  the longest line: ' + r.longest + ' characters');
+  await c.close();
+  // settings saved before the Locker, with a look and without one, load
+  for (const look of ['"look":{"s":5,"h":1,"c":2,"k":3,"b":0,"o":1},', '']) {
+    const c1 = await context({ init: "if (!localStorage.getItem('hemlock:settings')) localStorage.setItem('hemlock:settings', '{\"v\":1,\"name\":\"Ada\"," + look.replace(/"/g, '\\"') + "\"sens\":1.5}')" }), q = await open(c1, '');
+    ok(await q.evaluate(l => HK.settings.sens === 1.5 && HK.settings.name === 'Ada' && (l ? HK.settings.look.s === 5 && HK.settings.look.h === 1 && HK.settings.look.n === -1 : HK.settings.look.s >= 0) && !('gear' in HK.settings.look), !!look), 'old settings load' + (look ? ' with their look' : '')); await c1.close();
+  }
 };
 // ------------------------------------------------------------------------------------------------------------- room
 PART.room = async () => {
@@ -295,16 +370,65 @@ PART.room = async () => {
   for (const p of pages) await p.waitForFunction('HK.Net.others.size === 2', null, { timeout: 15000 });
   await pages[0].evaluate(() => HK.Game.startOnline(false)); for (const p of pages) await p.waitForFunction('HK.Match.chars.length === 3', null, { timeout: 15000 });
   const see = await Promise.all(pages.map(p => p.evaluate(() => Object.fromEntries(HK.Match.chars.map(c => [c.name, HK.Locker.kit.wireOf(c.worn)])))));
-  ok(JSON.stringify(see[0]) === JSON.stringify({ Ada: 'o11p5b4v5', Bo: 'o6', Cy: '' }), 'Ada sees ' + JSON.stringify(see[0])); ok(JSON.stringify(see[1]) === JSON.stringify(see[0]), 'Bo sees the same ' + JSON.stringify(see[1])); ok(Object.values(see[2]).every(v => !v), 'Cy, no captain, sees everyone plain ' + JSON.stringify(see[2]));
-  const drawn = await pages[1].evaluate(() => { const K = __HK__, M = HK.Match, a = M.chars.find(c => c.name === 'Ada'); K.manual(true); K.nodraw(false); a.item = 'bow'; a.hasPack = true; const f = [Math.sin(a.yaw), Math.cos(a.yaw)]; K.free([a.pos.x + f[0] * 2.6, a.pos.y + 1.4, a.pos.z + f[1] * 2.6, a.pos.x, a.pos.y + 1, a.pos.z, 45]); K.draw(); K.draw(); return { own: !!(a.body && a.body.pkOwn), bow: HK.Game.scene.children.some(o => o.isInstancedMesh && o.count === 1 && o.geometry === (window.__b = o.geometry) && o.visible && o.instanceMatrix.count === 24) }; });
-  ok(drawn.own && drawn.bow, 'Bo draws Ada’s outfit, pack and bow ' + JSON.stringify(drawn)); await shot(pages[1], 'room-ada');
-  await c.close();
-  // the database turning fields down: the new one goes first, then the look; anything else is still an error
-  for (const [refuse, joins, joined] of [[['lw'], 2, true], [['lw', 'lk'], 3, true], [['n'], 3, false], [[], 1, true]]) {
-    const c1 = await context({ refuse }), p = await open(c1, '&net=local&locker=1');
-    const r = await p.evaluate(async () => { __HK__.nodraw(true); HK.Locker.kit.wear('outfit', 3); let e = ''; try { await HK.Net.join('Ada', 'lk2'); } catch (x) { e = x.message; } return { j: window.__joins, e, lw: HK.Net.lw, s: HK.UI.screen }; });
-    ok(r.j.length === joins && (r.s === 'lobby') === joined && !!r.e === !joined, 'refusing ' + refuse + ': ' + JSON.stringify(r)); ok(r.lw === (refuse.length ? '' : 'o3'), 'you see yourself as the others do'); await c1.close();
+  ok(JSON.stringify(see[0]) === JSON.stringify({ Ada: 'o11p5b4v5', Bo: 'o6', Cy: '' }), 'Ada sees ' + JSON.stringify(see[0])); ok(JSON.stringify(see[1]) === JSON.stringify(see[0]), 'Bo sees the same ' + JSON.stringify(see[1])); ok(JSON.stringify(see[2]) === JSON.stringify(see[0]), 'Cy, no captain, sees them too ' + JSON.stringify(see[2]));
+  ok(await pages[2].evaluate(() => !HK.Locker.kit.on() && !document.getElementById('btnLocker') && !document.querySelector('.lk,.lk-note')), 'and nothing else of the Locker');
+  // what each sent: one field, and Cy's just as before
+  const lines = await pages[0].evaluate(() => [...HK.Net.others.values()].map(o => [o.n, o.lk, HK.lookStr(o.lk)])); ok(lines.find(l => l[0] === 'Cy')[2].split(',').length === 12 && lines.find(l => l[0] === 'Bo')[2].endsWith(',o6'), 'the lines ' + JSON.stringify(lines.map(l => l[2])));
+  for (const [i, who] of [[1, 'Bo'], [2, 'Cy']]) {
+    const drawn = await pages[i].evaluate(() => { const K = __HK__, M = HK.Match, a = M.chars.find(c => c.name === 'Ada'); K.manual(true); K.nodraw(false); a.item = 'bow'; a.hasPack = true; const f = [Math.sin(a.yaw), Math.cos(a.yaw)]; K.free([a.pos.x + f[0] * 2.6, a.pos.y + 1.4, a.pos.z + f[1] * 2.6, a.pos.x, a.pos.y + 1, a.pos.z, 45]); K.draw(); K.draw(); return { own: !!(a.body && a.body.pkOwn), bow: HK.Game.scene.children.some(o => o.isInstancedMesh && o.count === 1 && o.visible && o.instanceMatrix.count === 24) }; });
+    ok(drawn.own && drawn.bow, who + ' draws Ada’s outfit, pack and bow ' + JSON.stringify(drawn)); await shot(pages[i], 'room-ada-' + who);
   }
+  await c.close();
+  // the database turning the line down: first what is worn goes, then the look; anything else is still an error
+  for (const [name, refuse, joins, end, joined, w] of [['the longer line', "n => (n.lk || '').split(',').length > 12", 2, 12, true, 3], ['any look', 'n => !!n.lk', 3, 1, true, 3], ['any look, nothing worn', 'n => !!n.lk', 2, 1, true, 0], ['everything', 'n => true', 3, 1, false, 3], ['nothing', 'n => false', 1, 13, true, 3]]) {
+    const c1 = await context({ refuse }), p = await open(c1, '&net=local&locker=1');
+    const r = await p.evaluate(async w => { __HK__.nodraw(true); HK.Locker.kit.wear('outfit', w); let e = ''; try { await HK.Net.join('Ada', 'lk2'); } catch (x) { e = x.message; } const s = HK.UI.screen; let me = null; if (!e) { for (let i = 0; i < 200 && !HK.Net.isHost; i++) await new Promise(k => setTimeout(k, 50)); HK.Game.startOnline(true); me = HK.Locker.kit.wireOf(HK.Match.me.worn); } return { j: window.__joins, e, s, me }; }, w);
+    ok(r.j.length === joins && r.j[joins - 1].split(',').length === end && (r.s === 'lobby') === joined && !!r.e === !joined, 'refusing ' + name + ': ' + JSON.stringify(r)); if (joined) ok(r.me === (end === 13 ? 'o3' : ''), 'you see yourself as the others do (' + name + ': ' + r.me + ')'); await c1.close();
+  }
+};
+// ------------------------------------------------------------------------------------------------------------- same
+PART.same = async () => {
+  // the same match, clock and dice on the game before the Locker and on this one with it off: every pixel, and what is sent
+  const res = [];
+  for (const before of [true, false]) {
+    const c = await context({ before, ctx: { viewport: { width: 480, height: 320 } }, init: "localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: 'Ada', quality: 'low', look: { s: 77, h: 1, c: 2, k: 3, b: 0, o: 1, f: 2, y: 1, e: 1, m: 1, w: 2, n: 1 } }));" + (before ? '' : "localStorage.setItem('hemlock:locker', JSON.stringify({v:1,w:'o12p6b5v5',e:['o63'],c:{},n:[]}));") }), p = await open(c, '&bots=11&seed=11&net=local');
+    res.push(await p.evaluate(async before => {
+      const K = window.__HK__, M = HK.Match, out = { shots: [], sent: '', locker: !!HK.Locker, off: before || !HK.Locker.kit.on() };
+      K.manual(true); K.nodraw(true); let seed = 1, now = 100000; Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647; performance.now = () => now;
+      const src = HK.Game.renderer.domElement, cv = document.createElement('canvas'); cv.width = src.width; cv.height = src.height; const g = cv.getContext('2d', { willReadFrequently: true });
+      const pic = f => { K.nodraw(false); K.free(f); K.draw(); g.drawImage(src, 0, 0); const d = g.getImageData(0, 0, cv.width, cv.height).data; let h = 2166136261, sum = 0; for (let i = 0; i < d.length; i++) { h = Math.imul(h ^ d[i], 16777619); sum += d[i]; } K.nodraw(true); return (h >>> 0) + ':' + sum; };
+      let T = 50; M.time = () => T; HK.Game.startSolo('T'); seed = 5; for (const a of M.chars) { a.frozen = false; } M.phase = 'play';
+      M.chars.forEach((a, i) => { a.hasPack = i % 2 === 0; a.pack = a.hasPack ? [null, null, null, null, null, null] : null; a.belt = [{ type: ['bow', 'sword', 'spear', 'axe'][i % 4], n: 1 }, { type: 'bow', n: 1 }, null, null]; a.arrowsN = i % 3 ? 5 : 0; a.refreshItem(); });
+      for (let i = 0; i < 40; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; }
+      for (const a of M.chars) { const f = [Math.sin(a.yaw), Math.cos(a.yaw)], q = a.pos; for (const [d, s] of [[2.5, 1], [2.5, -1], [16, 1]]) out.shots.push(pic([q.x + f[0] * d * s, q.y + 1.5, q.z + f[1] * d * s, q.x, q.y + 1, q.z, 40])); }
+      M.finish(M.me.id); for (let i = 0; i < 70; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; } { const a = M.me, q = a.pos; out.shots.push(pic([q.x + 2, q.y + 1.5, q.z + 2, q.x, q.y + 1, q.z, 40])); out.up = a.winUp; }
+      HK.Game.toMenu(); await HK.Net.join('Ada', 'sm1');
+      out.sent = await new Promise(ok => { const b = new BroadcastChannel('hemlock-hk-sm1'); b.onmessage = e => { if (e.data.t === 'set') { b.close(); ok(e.data.v); } }; b.postMessage({ t: 'hello', uid: 'x' }); });
+      delete out.sent.ts; delete out.sent.j; return out;
+    }, before)); await c.close();
+  }
+  const [a, b] = res; ok(!a.locker && b.locker && b.off, 'the old game and the new one, the Locker off'); ok(a.up > 0.9 && b.up === a.up, 'the winner’s move ' + a.up + ' ' + b.up);
+  ok(new Set(a.shots).size > 30, 'the pictures are of different things (' + new Set(a.shots).size + ')'); const n = a.shots.filter((s, i) => s !== b.shots[i]).length; ok(!n, n + ' of ' + a.shots.length + ' pictures differ');
+  ok(JSON.stringify(a.sent) === JSON.stringify(b.sent) && b.sent.lk === '77,1,2,3,0,1,2,1,1,1,2,1', 'sent before ' + JSON.stringify(a.sent) + ', now ' + JSON.stringify(b.sent)); console.log('  ' + a.shots.length + ' pictures, ' + n + ' differ; sent: ' + JSON.stringify(b.sent));
+};
+// ------------------------------------------------------------------------------------------------------------- cost
+PART.cost = async () => {
+  const c = await context({ init: "localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: 'Ada', quality: 'low' }))" }), p = await open(c, '&locker=1&bots=11&seed=11');
+  const r = await p.evaluate(() => {
+    const K = window.__HK__, M = HK.Match, kit = HK.Locker.kit, R = HK.Game.renderer, out = {}; K.manual(true); K.nodraw(true); let now = 1e5; performance.now = () => now; let T = 50; M.time = () => T;
+    HK.Game.startSolo('T'); M.phase = 'play'; const a0 = M.chars[0], O = kit.items.outfit, P = kit.items.pack, Bw = kit.items.bow, at = HK.World.marks[0];
+    // twelve in a crowd in front of the camera, a pack and a bow each, others' weapons with bots' own clothes
+    M.chars.forEach((a, i) => { a.reset(at.x + (i % 4 - 1.5) * 0.9, at.y, at.z - Math.floor(i / 4) * 1.1, 0); a.hasPack = true; a.pack = [null, null, null, null, null, null]; a.belt = [{ type: 'bow', n: 1 }, null, null, null]; a.arrowsN = 5; a.refreshItem(); for (let k = 0; k < 20; k++) a.animate(1 / 30); });
+    const see = (name, d, dress) => {
+      M.chars.forEach((a, i) => { if (a.body) { HK.Body.drop(a.body); a.body = null; } a.worn = dress ? { outfit: O[i % O.length].no, pack: P[i % P.length].no, bow: Bw[i % Bw.length].no, victory: 0 } : { outfit: 0, pack: 0, bow: 0, victory: 0 }; });
+      K.nodraw(false); K.free([at.x, at.y + 2, at.z + d, at.x, at.y + 1, at.z - 1, d > 20 ? 14 : 50]); for (let k = 0; k < 3; k++) K.draw(); const q = R.info.render; out[name] = [q.calls, q.triangles]; K.nodraw(true);
+    };
+    for (const d of [5, 30]) { see('plain ' + d + ' m', d, false); see('dressed ' + d + ' m', d, true); }
+    out.q = HK.settings.quality; return out;
+  });
+  console.log('  twelve in view on Fast [draw calls, triangles]: ' + JSON.stringify(r));
+  for (const d of [5, 30]) { const a = r['plain ' + d + ' m'], b = r['dressed ' + d + ' m']; ok(b[0] <= a[0] + 7, 'at ' + d + ' m: ' + (b[0] - a[0]) + ' more draw calls'); ok(b[1] - a[1] < (d < 10 ? 700000 : 130000), 'at ' + d + ' m: ' + (b[1] - a[1]) + ' more triangles'); }
+  await c.close();
 };
 
 (async () => {
