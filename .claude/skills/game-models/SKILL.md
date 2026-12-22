@@ -46,6 +46,13 @@ examples.
   `parts: true` gives one shape per material instead (`parts.paint`, `second`, `glass`, `trim`, `lamp`; a wheel gives `tyre`,
   `rim`, `dark`), for games that put team colours or decals on the paint themselves (Boostball).
 
+- **Cartoon runner** (`e63334287a3deaa3/runner.js`): the chunky figure of the obby games, for any game with toy-like people.
+  `Runner(THREE, { kit })`, then `make(colour)`; add a kit to `KITS` for a new game. Colours painted `TEAM`, `TEAM2` and `TEAM3`
+  become the player's own, and every kit shares the same joints and animation.
+- **Scenery** (`e63334287a3deaa3/scenery.js`): `tree`, `pine`, `palm`, `bush`, `rock`, `peak`, `hill` and `block` (a box with
+  rounded edges for 44 triangles). Merge them all into one mesh. Set `MK.linear` before making any: a page without
+  `outputEncoding` needs it false, or everything comes out too dark.
+
 A person faces +z, and their own left is +x. A car's nose is +z and its wheels stand on y = 0.
 
 ## Rules

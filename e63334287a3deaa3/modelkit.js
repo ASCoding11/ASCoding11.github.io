@@ -151,12 +151,13 @@
   // A skin lying on part of a loft: a stripe, a panel, a sticker. `rings` and `axis` are the loft's own; a: [from, to] is the
   // angle round it (PI / 2 is the top on axis z), t: [from, to] how far along (0..1), grid: [round, along], off: how far
   // it stands off the surface. wide: half a width in metres instead of `a`, for a strip along the top that stays as wide all
-  // the way (axis z). uv: [u0, v0, u1, v1] maps a picture on it, u along the loft, v round it.
+  // the way (axis z). uv: [u0, v0, u1, v1] maps a picture on it, u along the loft, v round it. a can be a function of how far
+  // along the patch it is (0..1), for one that narrows (a pocket).
   MK.patch = function (rings, o) {
     const R = rings.map(ring), axis = o.axis || 'z', nu = (o.grid || [4, 8])[0], nv = (o.grid || [4, 8])[1], n = R.length - 1, off = o.off == null ? 0.005 : o.off, e = 1e-3;
     const P = (a, t) => ringPoint(ringAt(R, clamp(t, 0, 1) * n), a, axis, [0, 0, 0]), pos = [], nor = [], idx = [], uv = o.uv ? [] : null, U = o.uv;
     for (let i = 0; i <= nv; i++) for (let j = 0; j <= nu; j++) {
-      const t = lerp(o.t[0], o.t[1], i / nv), c = ringAt(R, clamp(t, 0, 1) * n), A = o.wide ? Math.acos(Math.pow(Math.min(0.97, o.wide / c[3]), c[6] / 2)) : 0, a = o.wide ? lerp(PI - A, A, j / nu) : lerp(o.a[0], o.a[1], j / nu), p = P(a, t), a1 = P(a + e, t), a0 = P(a - e, t), t1 = P(a, t + e), t0 = P(a, t - e);
+      const t = lerp(o.t[0], o.t[1], i / nv), c = ringAt(R, clamp(t, 0, 1) * n), A = o.wide ? Math.acos(Math.pow(Math.min(0.97, o.wide / c[3]), c[6] / 2)) : 0, ar = typeof o.a === 'function' ? o.a(i / nv) : o.a, a = o.wide ? lerp(PI - A, A, j / nu) : lerp(ar[0], ar[1], j / nu), p = P(a, t), a1 = P(a + e, t), a0 = P(a - e, t), t1 = P(a, t + e), t0 = P(a, t - e);
       const ux = a1[0] - a0[0], uy = a1[1] - a0[1], uz = a1[2] - a0[2], vx = t1[0] - t0[0], vy = t1[1] - t0[1], vz = t1[2] - t0[2];
       let x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; const l = (Math.hypot(x, y, z) || 1) * (x * (p[0] - c[0]) + y * (p[1] - c[1]) + z * (p[2] - c[2]) < 0 ? -1 : 1); x /= l; y /= l; z /= l;
       pos.push(p[0] + x * off, p[1] + y * off, p[2] + z * off); nor.push(x, y, z); if (uv) uv.push(lerp(U[0], U[2], i / nv), lerp(U[1], U[3], j / nu));
