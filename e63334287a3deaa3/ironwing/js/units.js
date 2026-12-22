@@ -68,11 +68,11 @@
     spheres() { const out = []; for (const s of SPHERES[this.kind]) out.push([new V3(s[0], s[1], s[2]).applyQuaternion(this.q).add(this.pos), s[3]]); return out; }
     test(p0, p1) { if (this.falling) return -1; let best = -1; for (const [c, r] of this.spheres()) { const t = segSphere(p0, p1, c, r * (this.team === 'red' && IW.mission.diff === 0 ? 1.25 : 1)); if (t >= 0 && (best < 0 || t < best)) best = t; } return best; }
     damage(a, from, kind, point) {
-      if (!this.alive) return;
+      if (!this.alive || this.role === 'drone' && !(from && from.isPlayer)) return;      // the target drones are yours to hit
       // where the smoke trail starts (visual only): the first hit's spot in the aircraft's own frame, else the engine
       if (!this.smokeAt) this.smokeAt = point ? point.clone().sub(this.pos).applyQuaternion(tq.copy(this.q).invert()).clampLength(0, this.big ? 7 : 4) : new V3(0, 0, 3);
       if (this.tough && from && !from.isPlayer) a *= this.tough;      // tough: how much of the AI's fire an escorted aircraft feels (so an escort lasts minutes, not seconds)
-      if (this.team === 'red' && this.role === 'fighter' && from) a *= from.isPlayer ? diff().hitYou : from.isPlane ? diff().hitWing : 1;
+      if (this.team === 'red' && from && from.isPlane) a *= !from.isPlayer ? diff().hitWing : this.role === 'fighter' ? diff().hitYou : 1;
       this.hp -= a; this.lastHit = from; if (this.role === 'fighter' && Math.random() < 0.08 * a && this.st !== 'evade') this.evade();
       if (this.hp <= 0) this.die(from);
     }
@@ -423,7 +423,7 @@
       for (const g of this.guns) {
         g.cd -= dt; if (g.cd > 0) continue;
         const o = this.toWorld(g.l.x, g.l.y, g.l.z); let best = null, bd = g.heavy ? F.range : L.range;
-        for (const e of U.planes) { if (!e.alive || e.team === this.team) continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y - 5) { bd = d; best = e; } }
+        for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone') continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y - 5) { bd = d; best = e; } }
         if (!best) { g.cd = 0.6 + Math.random() * 0.5; continue; }
         if (g.heavy) { if (bd > 500) IW.combat.flak(o, best, 1 / D.aaAim, this); g.cd = F.cool * (0.8 + Math.random() * 0.5); continue; }
         if (lightBudget-- <= 0) { g.cd = 0.2; continue; }
@@ -494,7 +494,7 @@
       this.cd -= dt;
       const o = this.pos.clone(); o.y += heavy ? 2.8 : 2.4;
       let best = null, bd = heavy ? F.range : L.range;
-      if (this.cd <= 0 || this.track) for (const e of U.planes) { if (!e.alive || e.team === this.team) continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y) { bd = d; best = e; } }
+      if (this.cd <= 0 || this.track) for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone') continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y) { bd = d; best = e; } }
       this.track = best;
       if (best) { const to = best.pos.clone().sub(o); const yaw = Math.atan2(to.x, to.z) - this.yaw; this.art.gun.yaw.rotation.y = IW.wrapPi(yaw); this.art.gun.pitch.rotation.x = -Math.atan2(to.y, Math.hypot(to.x, to.z)); }
       if (this.cd > 0 || !best) { if (!best && this.cd <= 0) this.cd = 0.7; return; }
