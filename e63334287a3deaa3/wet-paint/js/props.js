@@ -10,6 +10,8 @@
  * on a north or south wall, a z on the others. A label goes to the right of its picture as you face it, so leave
  * 26 cm there. wallAt(along, side, fn) draws on a wall: x to the right, y up, z out of it. Things hanging from the
  * ceiling (pendant, tube, chandelier, beam) start above 2.1 m, where the camera ignores them.
+ * FOR THE CROWD (js/crowd.js): benches and sofas note their own seats; look(x, z, r) marks something worth stopping at (r:
+ * how far its edge is from its middle) and stand(x, z, turn) a place to wait, facing `turn`. They only make notes.
  * Keep 1.25 m clear between things where people should pass, and doorways empty: WP.MAP.check() reports the rest.
  */
 (function () {
@@ -43,9 +45,15 @@
     function thin(w, fn) { var was = K.line; K.line = w; fn(); K.line = was; }
     function world(x, y, z) { var v = new THREE.Vector3(x, y, z); if (K.m) v.applyMatrix4(K.m); return [v.x, v.y, v.z]; }
 
+    // notes for the crowd: a seat (in the furniture's own directions, z out of its front), a thing to look at, a place to wait
+    function seat(x, z) { var p = world(x, 0, z), q = world(x, 0, z + 1); MAP.seats.push({ x: p[0], z: p[2], a: Math.atan2(q[0] - p[0], q[2] - p[2]), room: here }); }
+    function look(x, z, r) { MAP.looks.push({ x: x, z: z, r: r, room: here }); }
+    function stand(x, z, a) { MAP.stands.push({ x: x, z: z, a: a, room: here }); }
+
     // ---------------------------------------------------------------- the furniture
-    function bench(len, col) { K.rbox(0, 0.36, 0, len, 0.1, 0.46, 0.03, col || P.wood); K.box(-len / 2 + 0.18, 0, 0, 0.1, 0.36, 0.36, P.woodDark); K.box(len / 2 - 0.18, 0, 0, 0.1, 0.36, 0.36, P.woodDark); }
+    function bench(len, col) { seat(-len / 4, 0); seat(len / 4, 0); K.rbox(0, 0.36, 0, len, 0.1, 0.46, 0.03, col || P.wood); K.box(-len / 2 + 0.18, 0, 0, 0.1, 0.36, 0.36, P.woodDark); K.box(len / 2 - 0.18, 0, 0, 0.1, 0.36, 0.36, P.woodDark); }
     function padBench(len, col) {
+      seat(-len / 4, 0); seat(len / 4, 0);
       K.box(0, 0.1, 0, len, 0.2, 0.54, P.walnut); K.rbox(0, 0.3, 0, len - 0.02, 0.16, 0.52, 0.05, col || P.cushion); thin(0.4, function () { for (var x = -len / 2 + 0.3; x < len / 2 - 0.2; x += 0.3) { K.ball(x, 0.462, 0.1, 0.016, 0.008, 0.016, P.brass, 6); K.ball(x, 0.462, -0.1, 0.016, 0.008, 0.016, P.brass, 6); } });
       [-1, 1].forEach(function (s) { K.box(s * (len / 2 - 0.1), 0, 0.2, 0.07, 0.1, 0.07, P.brass); K.box(s * (len / 2 - 0.1), 0, -0.2, 0.07, 0.1, 0.07, P.brass); });
     }
@@ -148,6 +156,7 @@
     function officeChair(col) { K.cyl(0, 0, 0, 0.26, 0.26, 0.04, P.metalDark, 5); K.cyl(0, 0.04, 0, 0.03, 0.03, 0.36, P.metalDark, 6); K.box(0, 0.4, 0, 0.44, 0.08, 0.44, col || P.cobalt); K.box(0, 0.5, -0.2, 0.42, 0.46, 0.07, col || P.cobalt, { rx: 0.12 }); }
     function lockers(n, col) { for (var i = 0; i < n; i++) { var x = (i - (n - 1) / 2) * 0.4; K.box(x, 0, 0, 0.385, 1.8, 0.5, col || P.kitchen); thin(0.4, function () { K.box(x, 1.4, 0.251, 0.2, 0.06, 0.006, P.metalDark); K.box(x + 0.12, 0.95, 0.255, 0.03, 0.1, 0.012, P.metalLight); }); } }
     function sofa(len, col, light) {
+      if (len < 1.5) seat(0, 0.1); else { seat(-len / 4, 0.1); seat(len / 4, 0.1); }
       K.rbox(0, 0.1, 0.05, len, 0.3, 0.72, 0.05, col); K.rbox(0, 0.1, -0.31, len, 0.74, 0.22, 0.08, col); K.rbox(-len / 2 + 0.1, 0.1, 0.05, 0.22, 0.5, 0.74, 0.07, col); K.rbox(len / 2 - 0.1, 0.1, 0.05, 0.22, 0.5, 0.74, 0.07, col);
       K.rbox(0, 0.38, 0.12, len - 0.44, 0.13, 0.56, 0.05, light || col); K.rbox(0, 0.5, -0.16, len - 0.5, 0.32, 0.14, 0.05, light || col, { rx: -0.2 });
       thin(0.5, function () { [-1, 1].forEach(function (s) { K.box(s * (len / 2 - 0.1), 0, 0.3, 0.07, 0.1, 0.07, P.woodDark); K.box(s * (len / 2 - 0.1), 0, -0.3, 0.07, 0.1, 0.07, P.woodDark); }); });
@@ -250,6 +259,7 @@
     at(28.4, 32.45, 0, function () { K.box(0, 0, 0, 0.9, 1.1, 0.3, P.walnut); thin(0.4, function () { for (var j = 0; j < 3; j++) for (var i = 0; i < 4; i++) K.box(-0.32 + i * 0.21, 0.2 + j * 0.3, -0.155, 0.17, 0.22, 0.02, pick(P.goods)); }); }); foot(28.4, 32.45, 0.9, 0.5);
     at(22.5, 32.45, 0, function () { rug(2.6, 0.9, P.metalDark, P.black); });
     ctx.pool({ b: [19.6, 26.6, 25.4, 31.6], a: 0.1, f: 0.9 });
+    look(26.75, 31.3, 0.3); stand(17.0, 30.95, 0); stand(18.4, 30.95, 0); stand(21.2, 28.0, PI * 0.9); stand(24.0, 30.4, -PI * 0.6); stand(28.4, 31.2, 0);
 
     // ================================================================= CLOAKROOM
     room('cloak');
@@ -260,6 +270,7 @@
     at(12.75, 30.5, 0, function () { counter(3.0, 0.55, 1.0, P.wood, P.woodLight); thin(0.5, function () { K.cyl(-1.1, 1.0, 0, 0.06, 0.05, 0.05, P.brass, 8); K.ball(-1.1, 1.08, 0, 0.03, 0.03, 0.03, P.brass, 6); K.box(0.6, 1.0, 0, 0.3, 0.03, 0.22, P.paper); }); }); foot(12.75, 30.5, 3.0, 0.5);
     at(13.1, 32.72, PI, function () { shelfUnit(3.3, 1.5, 0.5, 4, 'bags', true); }); foot(13.1, 32.75, 3.3, 0.5);
     at(11.7, 29.95, 0, function () { K.cyl(0, 0, 0, 0.15, 0.17, 0.5, P.brass, 10, { top: P.black }); thin(0.5, function () { K.bar(0.03, 0.2, 0, 0.1, 1.0, 0.06, 0.018, P.cobalt, 5); K.bar(-0.04, 0.2, 0.02, -0.12, 0.95, -0.03, 0.018, P.coral, 5); K.bar(0, 0.2, -0.04, 0.02, 1.05, -0.1, 0.018, P.black, 5); }); }); D(11.7, 29.95, 0.2);
+    stand(12.4, 29.5, 0); stand(13.6, 29.5, 0);
 
     // ================================================================= CAFE
     room('cafe');
@@ -289,6 +300,7 @@
     cafeSet(8.6, 26.6, 3, 0.4, P.wood); cafeSet(5.4, 30.3, 2, 0.2, P.wood); cafeSet(8.4, 31.3, 3, 1.3, P.wood); cafeSet(1.7, 26.4, 2, 0.9, P.wood);
     at(10.45, 25.6, 0, function () { plant('bush', 1.3); }); D(10.45, 25.6, 0.3); at(10.45, 32.45, 0, function () { plant('fern', 1.3); }); D(10.45, 32.45, 0.3);
     ctx.pool({ b: [4, 26, 10, 32], a: 0.06, f: 1 });
+    stand(3.75, 29.6, -PI / 2); stand(3.75, 30.9, -PI / 2); look(8.6, 26.6, 0.95); look(8.4, 31.3, 0.95); look(5.4, 30.3, 0.95);
 
     // ================================================================= GIFT SHOP
     room('shop');
@@ -308,6 +320,7 @@
     at(38.9, 26.85, 0, spinner); D(38.9, 26.85, 0.28); at(30.9, 26.4, 0, spinner); D(30.9, 26.4, 0.28);
     at(37.4, 32.72, PI, function () { shelfUnit(3.6, 1.3, 0.5, 3, 'goods', true); }); foot(37.375, 32.75, 3.75, 0.5);
     at(39.5, 31.6, 0, function () { K.cyl(0, 0, 0, 0.2, 0.22, 0.6, P.card, 10, { top: P.black }); thin(0.5, function () { for (var i = 0; i < 5; i++) K.cyl((R() - 0.5) * 0.2, 0.3, (R() - 0.5) * 0.2, 0.04, 0.04, 0.6 + R() * 0.3, pick(P.goods), 6); }); }); D(39.5, 31.6, 0.24);
+    look(35.6, 31.0, 0.5); look(33.2, 26.6, 0.5); look(38.9, 26.85, 0.3); look(30.9, 26.4, 0.3); stand(32.0, 30.6, 0); stand(37.8, 26.2, PI * 0.8); stand(37.0, 31.9, 0);
 
     // ================================================================= READING ROOM
     room('reading');
@@ -328,6 +341,7 @@
     at(41.0, 32.2, PI * 0.75, function () { sofa(0.95, P.leather, P.cushionWarm); }); D(41.0, 32.2, 0.5);
     at(41.0, 26.6, PI / 2, function () { sofa(0.95, P.leather, P.cushionWarm); }); D(41.0, 26.6, 0.5);
     at(43.95, 28.75, 0, function () { K.cyl(0, 0, 0, 0.2, 0.16, 0.04, P.walnut, 10); K.cyl(0, 0.04, 0, 0.03, 0.03, 0.6, P.walnut, 6); K.ball(0, 0.92, 0, 0.26, 0.26, 0.26, P.water, 12, { rz: 0.4 }); thin(0.5, function () { K.ball(0.1, 1.0, 0.16, 0.12, 0.1, 0.1, P.leaf, 6); K.ball(-0.14, 0.86, 0.14, 0.09, 0.12, 0.1, P.leafLight, 6); }); }); D(43.95, 28.75, 0.3);
+    stand(43.8, 27.2, PI / 2); stand(43.8, 30.4, PI / 2); stand(40.9, 26.0, PI); look(43.95, 28.75, 0.3);
 
     // ================================================================= PORTRAIT GALLERY
     room('portrait');
@@ -344,6 +358,7 @@
       pot('vase', 0, 0.78, 0, 1.1, P.cobalt, P.gold); thin(0.5, function () { K.cyl(-0.6, 0.78, 0, 0.05, 0.03, 0.3, P.brass, 6); K.cyl(0.6, 0.78, 0, 0.05, 0.03, 0.3, P.brass, 6); });
     }); foot(0.625, 22.0, 0.75, 2.0);
     ctx.pool({ b: [0.8, 17.0, 11.4, 18.4], a: 0.09, f: 0.8 });
+    look(11.5, 18.45, 0.35); look(11.5, 22.55, 0.35);
 
     // ================================================================= GRAND GALLERY
     room('grand');
@@ -371,6 +386,7 @@
     at(40.3, 18.85, 0, function () { stool(P.wood); }); D(40.3, 18.85, 0.2);
     at(33.6, 24.2, 0, function () { plant('bush', 1.3); }); D(33.6, 24.2, 0.3); at(44.4, 24.2, 0, function () { plant('bush', 1.3); }); D(44.4, 24.2, 0.3);
     ctx.pool({ b: [36.4, 17.6, 41.6, 22], a: 0.1, f: 0.9 });
+    look(40.3, 17.9, 0.4); for (var ps = 0; ps < 5; ps++) at(38.9, 20.7, ps / 5 * TAU, function () { seat(0, 0.58); });
 
     // ================================================================= SCULPTURE COURT
     room('court');
@@ -397,6 +413,7 @@
     at(13.6, 13.0, 0, function () { bench(1.8, P.stone); }); foot(13.6, 13.0, 1.8, 0.5);
     at(19.9, 15.45, 0, function () { plant('tree', 1.25); }); D(19.9, 15.45, 0.3); at(25.1, 15.45, 0, function () { plant('tree', 1.25); }); D(25.1, 15.45, 0.3);
     for (var pi = 0; pi < 3; pi++) for (var pj = 0; pj < 2; pj++) ctx.pool({ b: [12.6 + pi * 4.7, 8.2 + pj * 3.7, 12.6 + pi * 4.7 + 3.9, 8.2 + pj * 3.7 + 2.9], a: 0.11, f: 0.5 });
+    [[22.5, 11.25, 1.3], [14.75, 9.25, 0.5], [16.75, 14.25, 0.5], [26.2, 15.1, 0.35], [26.2, 7.85, 0.35], [12.1, 7.9, 0.4], [16.5, 8.6, 0.7]].forEach(function (q) { look(q[0], q[1], q[2]); });
 
     // ================================================================= ANTIQUITIES
     room('antiq');
@@ -414,6 +431,7 @@
     at(10.3, 15.2, 0, function () { K.cyl(0, 0, 0, 0.34, 0.31, 0.12, P.stone, 12); K.cyl(0, 0.12, 0, 0.25, 0.23, 1.2, P.stone, 12); K.cyl(0, 1.32, 0, 0.23, 0.17, 0.14, P.stoneDark, 6, { turn: 0.3 }); }); D(10.3, 15.2, 0.36);
     at(8.6, 9.6, 0, function () { bench(1.6, P.stone); }); foot(8.6, 9.625, 1.6, 0.5);
     ctx.pool({ b: [1.2, 8.4, 9.8, 14.6], a: 0.07, f: 1 });
+    [[2.0, 10.0, 0.5], [2.0, 13.25, 0.5], [8.9, 14.4, 0.5], [5.25, 11.75, 0.7], [5.0, 8.625, 0.55], [10.2, 7.9, 0.45], [10.3, 15.2, 0.35]].forEach(function (q) { look(q[0], q[1], q[2]); });
 
     // ================================================================= MODERN WING
     room('modern');
@@ -426,6 +444,7 @@
     at(36.3, 9.0, 0, function () { K.cyl(0, 0, 0, 0.5, 0.5, 0.08, P.white, 14); K.ball(0, 0.5, 0, 0.42, 0.42, 0.42, P.cobalt, 12); K.ball(0.05, 1.18, 0, 0.3, 0.3, 0.3, P.white, 12); K.ball(-0.02, 1.66, 0.02, 0.2, 0.2, 0.2, P.coral, 10); }); D(36.3, 9.0, 0.5);
     at(31.25, 15.0, 0, function () { K.box(0, 0.12, 0, 2.0, 0.3, 0.5, P.black); K.box(0, 0, 0, 1.7, 0.12, 0.34, P.metalDark); }); foot(31.25, 15.0, 2.0, 0.5);
     ctx.pool({ b: [28.2, 8.2, 36.6, 12.4], a: 0.09, f: 1 });
+    look(32.25, 10.0, 1.2); look(28.9, 14.6, 0.95); look(36.3, 9.0, 0.5);
 
     // ================================================================= JEWEL ROOM
     room('jewel');
@@ -450,6 +469,7 @@
     at(38.25, 14.4, PI / 2, function () { showcase(1.4, 0.6, 0.45, P.black); jewels(); }); foot(38.125, 14.375, 0.75, 1.5);
     ctx.pool({ x: 41.4, z: 11.0, r: 1.3, a: 0.3, f: 0.8 }); ctx.pool({ b: [38.8, 7.1, 44.0, 8.0], a: 0.16, f: 0.6 });
     [[44.4, 9.0], [44.4, 13.6], [38.4, 8.6], [38.4, 14.4]].forEach(function (p) { ctx.pool({ x: p[0], z: p[1], r: 0.8, a: 0.2, f: 0.6 }); });
+    look(41.4, 11.0, 1.25); look(44.6, 9.0, 0.4); look(44.6, 13.6, 0.4); look(38.15, 8.6, 0.4); look(38.15, 14.4, 0.4);
 
     // ================================================================= STAFF CORRIDOR
     room('corridor');
@@ -569,6 +589,7 @@
     at(16.5, 33.8, 0, function () { bench(1.8); }); foot(16.5, 33.75, 1.8, 0.5); at(28.9, 33.8, 0, function () { bench(1.8); }); foot(28.9, 33.75, 1.8, 0.5);
     at(14.0, 36.9, 0, lampPost); D(14.0, 36.9, 0.16); at(31.25, 36.9, 0, lampPost); D(31.25, 36.9, 0.16);
     at(22.5, 35.4, 0, function () { thin(0.4, function () { K.box(0, 0.004, 0, 3.4, 0.008, 2.4, P.stoneDark, { skip: 'b' }); K.box(0, 0.01, 0, 3.0, 0.008, 2.0, P.stone, { skip: 'b' }); }); });
+    stand(19.4, 36.3, PI * 0.8); stand(20.6, 36.6, -PI * 0.7); stand(26.0, 35.9, PI); stand(29.5, 35.6, PI * 0.9);
     // the forecourt's open sides: hedges down both flanks and a chained row of bollards along the street, so the edge of the map is something you can see
     at(12.7, 35.98, 0, function () { hedge(0.6, 3.25, 0.8); }); at(32.55, 35.98, 0, function () { hedge(0.6, 3.25, 0.8); });
     (function () {
