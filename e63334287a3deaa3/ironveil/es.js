@@ -42,7 +42,7 @@
     'Keys': 'Teclas', 'Mac: Shift aims, Control sprints': 'Mac: Mayús apunta, Control corre', 'Classic: Shift sprints, right click aims': 'Clásico: Mayús corre, clic derecho apunta', 'Automatic reload': 'Recarga automática',
     'Grenades': 'Granadas', 'Ammunition': 'Munición', 'No grenades left': 'No quedan granadas', '+20 rounds, +1 grenade': '+20 balas, +1 granada', 'Silent takedown': 'Eliminación silenciosa', 'M to close': 'M para cerrar', 'Nade': 'Grana',
     // control hints (hud.js) and their switch in Settings
-    'Control hints': 'Consejos de controles', 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.': 'Estás muy herido: ponte a cubierto. Unos segundos lejos del fuego y recuperas la salud.',
+    'Control hints': 'Consejos de controles', 'Badly hurt: get behind cover. A few seconds out of fire and most of your health comes back.': 'Estás muy herido: ponte a cubierto. Unos segundos lejos del fuego y recuperas casi toda la salud.',
     'Tap Load to reload': 'Toca Carga para recargar', 'Rifle butt: silent, and it kills at once from behind': 'Culatazo: silencioso, y por la espalda mata de un golpe',
     'Hold to aim down the sights': 'Mantén para apuntar con la mira', 'Tap Aim to look down the sights, then hold Fire': 'Toca Apuntar para mirar por la mira y mantén Disparar',
     'Go prone': 'Cuerpo a tierra', 'Stay low and out of the light: they take longer to see you.': 'Mantente agachado y lejos de la luz: tardan más en verte.',
@@ -277,7 +277,7 @@
     'Four miles of hedgerow': 'Seis kilómetros de setos',
     'The guns were quiet. Now the landings needed a road inland, and the road needed a bridge.': 'Los cañones callaban. Ahora el desembarco necesitaba una carretera hacia el interior, y la carretera necesitaba un puente.',
     'Normandy. 6 June 1944, 05:40': 'Normandía. 6 de junio de 1944, 05:40',
-    'Three of us left out of twelve: Hale, Marsh and me. We walked until the sky went grey.': 'Quedábamos tres de doce: Hale, Marsh y yo. Caminamos hasta que el cielo se puso gris.',
+    'The others stayed to hold the guns. Hale, Marsh and I walked until the sky went grey.': 'Los demás se quedaron a defender los cañones. Hale, Marsh y yo caminamos hasta que el cielo se puso gris.',
     'One low stone bridge, the only one for ten miles that would carry a tank.': 'Un puente bajo de piedra, el único en quince kilómetros que aguantaba un tanque.',
     'They had it wired to blow, and a machine gun looking straight down it.': 'Lo tenían preparado para volar, y una ametralladora apuntando justo a lo largo.',
     'We would go in along the river bank.': 'Entraríamos por la orilla del río.',
