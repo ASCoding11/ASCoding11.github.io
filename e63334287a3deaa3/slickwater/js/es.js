@@ -29,7 +29,7 @@
     'Drive': 'Subir', 'Gas': 'Acelerar', 'Brake': 'Frenar', 'Exit': 'Bajar', 'Horn': 'Bocina', 'Map': 'Mapa', 'Pause': 'Pausa',
     'Tap DRIVE': 'Toca SUBIR', 'Press E to drive': 'Pulsa E para subir', 'Turn your phone sideways': 'Pon el teléfono de lado', 'Grand Burglary plays in landscape.': 'Grand Burglary se juega en horizontal.',
     // ---------------- the HUD and the map ----------------
-    'HEAT': 'ALERTA', 'Heat level {n} of {m}': 'Nivel de alerta {n} de {m}', 'SEARCHING': 'BUSCANDO', 'PURSUIT': 'PERSECUCIÓN', 'REPORTED': 'AVISADOS', 'CAUGHT': 'ATRAPADO', 'km/h': 'km/h',
+    'HEAT': 'ALERTA', 'Heat level {n} of {m}': 'Nivel de alerta {n} de {m}', 'SEARCHING': 'BUSCANDO', 'PURSUIT': 'PERSECUCIÓN', 'REPORTED': 'AVISADOS', 'CAUGHT': 'ATRAPADO', 'Hemmed in! Go': '¡Te cierran! Sal', 'Cornered! Run': '¡Te rodean! Corre', 'km/h': 'km/h',
     'Condition of the car': 'Estado del auto', 'Health': 'Salud', 'Now entering': 'Llegando a', 'Tip': 'Consejo', 'Tap to close': 'Toca para cerrar', 'M or Esc to close': 'M o Esc para cerrar',
     'You': 'Tú', 'Objective': 'Objetivo', 'Place': 'Lugar', 'Your garage': 'Tu taller', 'Patrol search': 'Zona de búsqueda',
     'Spotted by the Harbor Patrol': 'La Patrulla del Puerto te vio', 'You lost them': 'Los perdiste', 'New job': 'Nuevo trabajo', 'Job from {who}': 'Trabajo de {who}', 'for {g}': 'para {g}',

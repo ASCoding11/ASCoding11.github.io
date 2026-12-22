@@ -233,7 +233,7 @@
     }
 
     // ---------------- the screen ----------------
-    var ui = null, tab = cfg.slots[0].id, sel = 0, ask = false, busy = false, err = '', yaw = 0, turned = 0, spin = true, R = null, V = null, raf = 0, lastT = 0, back = null, thumbs = {}, queue = [], shown = '';
+    var ui = null, tab = cfg.slots[0].id, sel = 0, ask = false, busy = false, err = '', yaw = 0, turned = 0, spin = true, R = null, V = null, raf = 0, lastT = 0, back = null, thumbs = {}, queue = [], shown = '', sized = '';
     function isOpen() { return !!ui && !ui.root.hidden; }
     function build() {
       if (ui) return ui; css();
@@ -351,7 +351,7 @@
     function stageUp() {
       if (R || !cfg.stage) return !!R;
       try {
-        V = cfg.THREE(); R = new V.WebGLRenderer({ canvas: ui.cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
+        sized = ''; V = cfg.THREE(); R = new V.WebGLRenderer({ canvas: ui.cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
         R.setClearColor(0, 0); cfg.stage.setup(R); shown = '';
       } catch (e) { try { console.error(e); } catch (_) {} R = null; cfg.stage = null; }
       return !!R;
@@ -370,10 +370,11 @@
       var q1 = null; while (queue.length && !q1) { q1 = queue.shift(); if (!q1[2].isConnected) q1 = null; }
       if (q1) {
         var k = empty(); k[q1[0]] = q1[1]; R.setPixelRatio(1); R.setSize(160, 160, false); cfg.stage.show(k, q1[0]); cfg.stage.draw(R, q1[0], cfg.stage.thumbYaw || 0, 1, true);
-        var c = el('canvas'); c.width = c.height = 160; c.getContext('2d').drawImage(ui.cv, 0, 0); thumbs[q1[0] + q1[1]] = c; q1[2].getContext('2d').drawImage(c, 0, 0); dressStage(true);
+        var c = el('canvas'); c.width = c.height = 160; c.getContext('2d').drawImage(ui.cv, 0, 0, 160, 160); sized = ''; thumbs[q1[0] + q1[1]] = c; q1[2].getContext('2d').drawImage(c, 0, 0); dressStage(true);
       }
       var w = ui.stage.clientWidth, h = ui.stage.clientHeight, pr = Math.min(2, window.devicePixelRatio || 1); if (!w || !h) return;
-      if (ui.cv.width !== Math.floor(w * pr) || ui.cv.height !== Math.floor(h * pr)) { R.setPixelRatio(pr); R.setSize(w, h, false); }
+      // (what was asked for, not the canvas's own size: on a slow computer autores.js makes that smaller, for the small pictures too)
+      if (sized !== w + 'x' + h + 'x' + pr) { sized = w + 'x' + h + 'x' + pr; R.setPixelRatio(pr); R.setSize(w, h, false); }
       dressStage(); if (spin) { var sw = cfg.stage.sway && cfg.stage.sway[tab]; turned += dt; yaw = (cfg.stage.thumbYaw || 0) + (sw ? sw * Math.sin(turned * 0.7) : turned * 0.5); } cfg.stage.draw(R, tab, yaw, w / h, false);
     }
 

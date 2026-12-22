@@ -168,7 +168,7 @@
     D.hint = el('div', 'sw-hint plate', bc); D.hint.setAttribute('data-box', 'hint'); D.hint.setAttribute('role', 'status'); D.hint.innerHTML = '<span class="hint-k">' + T('Tip') + '</span><span class="hint-t"></span>'; D.hintT = D.hint.lastChild; show(D.hint, false);
     D.caught = el('div', 'sw-caught plate', bc); D.caught.setAttribute('data-box', 'caught');
     D.caught.innerHTML = '<span class="ct-l">' + T('CAUGHT') + '</span><span class="ct-bar"><i></i></span>';
-    D.caughtI = D.caught.querySelector('i'); show(D.caught, false);
+    D.caughtL = D.caught.firstChild; D.caughtI = D.caught.querySelector('i'); show(D.caught, false);
     D.prompt = el('div', 'sw-prompt plate', bc); D.prompt.setAttribute('data-box', 'prompt'); D.promptT = el('span', '', D.prompt); show(D.prompt, false);
     D.subs = el('div', 'sw-subs plate', bc); D.subs.setAttribute('data-box', 'subs'); D.subs.setAttribute('aria-live', 'polite');
     D.subsWho = el('span', 'sub-who', D.subs); D.subsLine = el('span', 'sub-line', D.subs); show(D.subs, false);
@@ -646,7 +646,7 @@
     sty(D.heatBarI, 'transform', 'scaleX(' + tm.toFixed(2) + ')');
     let bust = Hh ? num(Hh.bust, 0) : 0; if (bust > 1) bust = bust / (SW.TUNING.heat.bustTime || 2.5);
     bust = SW.sat(bust);
-    show(D.caught, bust > 0.005 && lvl > 0);
+    show(D.caught, bust > 0.005 && lvl > 0); txt(D.caughtL, bust >= 1 ? T('CAUGHT') : SW.player && SW.player.mode === 'car' ? T('Hemmed in! Go') : T('Cornered! Run'));
     sty(D.caughtI, 'transform', 'scaleX(' + bust.toFixed(2) + ')');
   }
   function updateObjective(v) {

@@ -349,6 +349,8 @@
     'THE ARDENNES': 'LAS ARDENAS',
     // ---- WWII Frontline: Warzone (js/mp.js)
     'WWII Frontline: Warzone': 'WWII Frontline: Warzone', 'Team Deathmatch': 'Duelo por equipos', 'Team Deathmatch in the hamlet.': 'Duelo por equipos en la aldea.',
+    'Bot': 'Bot', 'Bots: on': 'Bots: sí', 'Bots: off': 'Bots: no', 'Bots fill the empty places, so you can start now. Send the link to bring friends in.': 'Los bots ocupan los puestos vacíos, así que ya puedes empezar. Envía el enlace para traer a tus amigos.',
+    'You are all on one side: you will fight the bots together.': 'Estáis todos en el mismo bando: lucharéis juntos contra los bots.',
     'The hamlet, night': 'La aldea, de noche', 'The crossroads, day': 'El cruce, de día', 'Play {m}': 'Jugar en: {m}', 'Loading the map...': 'Cargando el mapa...',
     '{n} has an older copy of this page and can\'t come to this map. Ask them to reload it.': '{n} tiene una copia antigua de esta página y no puede venir a este mapa. Pídele que la recargue.',
     'This match needs the newest version. Reload the page.': 'Esta partida necesita la versión más nueva. Recarga la página.',

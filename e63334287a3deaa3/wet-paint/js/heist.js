@@ -76,8 +76,8 @@
     'Steal these 3 paintings': 'Roba estos 3 cuadros', 'Swap each one for a fake you paint yourself. Act like a visitor.': 'Cambia cada uno por una copia que pintas tú. Actúa como un visitante.',
     'Protect these 3 paintings': 'Protege estos 3 cuadros', 'Two of the visitors are thieves. Catch them both.': 'Dos de los visitantes son ladrones. Atrápalos a los dos.',
     'Sketch': 'Dibuja', 'Paint': 'Pinta', 'Swap': 'Cambia', 'Escape': 'Escapa', 'Play': 'Jugar', 'Play again': 'Jugar otra vez', 'Other paintings': 'Otros cuadros', 'Same paintings': 'Los mismos cuadros', 'Just explore': 'Solo explorar', 'Change character': 'Cambiar personaje', 'Change uniform': 'Cambiar uniforme',
-    'Stand at a painting and hold': 'Ponte ante un cuadro y mantén', 'Stand at a painting and hold the button': 'Ponte ante un cuadro y mantén el botón', 'Colour in your copy, out of sight': 'Colorea tu copia sin que te vean', 'Hang your fake when nobody is looking': 'Cuelga tu copia cuando nadie mire', 'Follow the arrows out of the museum': 'Sigue las flechas hasta la salida',
-    'Careful': 'Cuidado', 'Look for sketching, painting or hands on a painting': 'Busca a quien dibuje, pinte o toque un cuadro', 'Get close and hold': 'Acércate y mantén', 'Get close and hold the button': 'Acércate y mantén el botón', 'You only have 3 arrests': 'Solo tienes 3 arrestos',
+    'Stand at a painting and hold': 'Ponte ante un cuadro y mantén', 'Stand at a painting and hold the button': 'Ponte ante un cuadro y mantén el botón', 'Hang your fake when nobody is looking': 'Cuelga tu copia cuando nadie mire', 'Follow the arrows out of the museum': 'Sigue las flechas hasta la salida',
+    'Listen': 'Escucha', 'Walk up to visitors with a speech bubble': 'Acércate a los visitantes con un globo de diálogo', 'Careful': 'Cuidado', 'Look for sketching, painting or hands on a painting': 'Busca a quien dibuje, pinte o toque un cuadro', 'Get close and hold': 'Acércate y mantén', 'Get close and hold the button': 'Acércate y mantén el botón', 'You only have 3 arrests': 'Solo tienes 3 arrestos',
     'Step {n} of 4': 'Paso {n} de 4', 'Go and sketch this': 'Ve a dibujar este', 'Hang your fake here': 'Cuelga tu copia aquí', 'Get out!': '¡Sal de aquí!', 'Follow the arrows to the front steps.': 'Sigue las flechas hasta la escalinata.',
     'Press F when no guard is near.': 'Pulsa F cuando no haya guardias cerca.', 'Tap the brush when no guard is near.': 'Toca el pincel cuando no haya guardias cerca.', 'You are locked in': 'Estás encerrado', 'Hold F at a cell door.': 'Mantén F ante una puerta de la celda.', 'Hold the button at a cell door.': 'Mantén el botón ante una puerta de la celda.',
     'Find the two thieves': 'Encuentra a los dos ladrones', 'Watch for sketching, painting or hands on a painting.': 'Fíjate en quien dibuje, pinte o toque un cuadro.', 'Somebody is stealing this!': '¡Alguien está robando este!', 'Not here: a guard can see you': 'Aquí no: te ve un guardia',
@@ -315,7 +315,7 @@
     // stand beside somebody with your fake ready, and in a few seconds they have seen enough and walk on (their timetable alone can keep them there for half a
     // minute). With friends nobody is in the way, since everybody has to have the same visitors: whoever is near is a witness instead (js/online.js)
     var MANNERS = 4, crowded = 0;
-    function move(w, dt) { if (!w || w.step !== 2 || w.prog || !watched(w)) { crowded = 0; return; } if ((crowded += dt) < MANNERS) return; crowded = 0; crowd.people.forEach(function (p) { if (looks(p, w)) { crowd.take(p); crowd.back(p); } }); }
+    function move(w, dt) { if (!w || w.step !== 2 || w.prog || !watched(w)) { crowded = 0; return; } if ((crowded += dt) < MANNERS) return; crowded = 0; crowd.people.forEach(function (p) { if (!looks(p, w)) return; crowd.floor.places.forEach(function (q) { if (q.work === w.id && p.lately.indexOf(q.n) < 0) p.lately.push(q.n); }); crowd.take(p); crowd.back(p); }); }       // and not straight back to the same painting
     var task = null, out = 0;
     function facing(p) { return Math.atan2(-p.nx, -p.nz); }
     // how many originals are in your own tube
@@ -471,10 +471,14 @@
     }
     var asks = [0, 1].map(function () { var b = el('i', 'badge ask', '\u2026'); b.setAttribute('data-noi18n', ''); $('badges').appendChild(b); return b; });
     // a mark over somebody's head, or at the edge of the screen on their side
+    var mark = { x: 0, y: 0 };
     function pin(b, p, size) {
       var cam = o.camera, x, y, off, a; V.set(p.x, 1.95, p.z).applyMatrix4(cam.matrixWorldInverse); off = V.z > -0.2; V.applyMatrix4(cam.projectionMatrix); x = V.x; y = -V.y; if (off) { x = -x; y = 1; }
       off = off || Math.abs(x) > 0.94 || y < -0.9 || y > 0.9; if (off) { a = Math.max(Math.abs(x) / 0.9, Math.abs(y) / 0.62, 1e-6); x /= a; y /= a; }
-      b.style.transform = 'translate(' + ((x + 1) * o.view.w / 2).toFixed(1) + 'px,' + ((y + 1) * o.view.h / 2).toFixed(1) + 'px) translate(-50%,-50%) scale(' + size.toFixed(2) + ')'; if (b.__off !== off) { b.__off = off; b.classList.toggle('off', off); }
+      a = 24 * size; mark.x = (x + 1) * o.view.w / 2; mark.y = (y + 1) * o.view.h / 2; var wide = a, tall = a;
+      if (b.classList.contains('tag')) { if (!b.__wide) b.__wide = b.offsetWidth / 2; wide = Math.max(a, b.__wide * size); tall = 14 * size; mark.x = clamp(mark.x, wide + 6, o.view.w - wide - 6); }        // a friend's name (js/online.js)
+      WP.keep(mark, wide, tall, wide, tall, !off, WP.keep.pin);
+      b.style.transform = 'translate(' + mark.x.toFixed(1) + 'px,' + mark.y.toFixed(1) + 'px) translate(-50%,-50%) scale(' + size.toFixed(2) + ')'; if (b.__off !== off) { b.__off = off; b.classList.toggle('off', off); }
     }
     function screen(dt) {
       var on = job.state === 'on', thief = side === 'thief', best = null, chase = false, i, g, b, x, y, z, off, cam = o.camera, W = o.view.w, H = o.view.h, a;
