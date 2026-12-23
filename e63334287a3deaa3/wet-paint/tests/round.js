@@ -28,7 +28,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     }
     J.list(); J.start(); aside(); J.wanted.forEach(w => { w.copy = WP.easel.copy(w.id); WP.easel.auto(w.copy, 1, 0); w.step = 2; });
     J.wanted.forEach(w => { const s = stand(w.p); M.crowd.people.forEach(q => { if (!q.guard && Math.hypot(q.x - w.p.x, q.z - w.p.z) < 5) { M.crowd.take(q); q.x = 22.5; q.z = 33; } }); aside(); M.put(s.x, s.z); K.act = true; for (let i = 0; i < 120 && w.step < 3; i++) J.step(1 / 20); K.act = false; }); out.swapped = J.wanted.map(w => w.step);
-    M.put(J.OUT[0].x, J.OUT[0].z); for (let i = 0; i < 200 && !J.card; i++) J.step(1 / 20); out.end = J.state; return out;
+    M.put(J.OUT[0].x, J.OUT[0].z); for (let i = 0; i < 200 && !J.card; i++) J.step(1 / 20); out.end = J.state; out.fakes = [...document.querySelectorAll('#cardPics .fake figcaption span')].map(q => q.textContent); const say = document.getElementById('cardS'); out.said = [say.textContent]; BackRoomLang.set('es'); out.said.push(say.textContent); BackRoomLang.set('en'); out.said.push(say.textContent); return out;
   });
   // the witnesses in a guard's round: what they say a visitor wears is what js/cast.js puts on him, and each clue is about a thief who was there
   const c = await p.evaluate(() => {
@@ -69,6 +69,6 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
   ok(!cam.near.length && !cam.left.length && cam.faded && cam.back, 'the camera has room at every painting: a screen in its way fades out, and comes back', cam);
   ok(r.fit >= 36 && !r.cant.length, r.fit + ' paintings on offer, every one can be sketched', r.cant); ok(r.chase.run[0] === 'chase', 'running past a guard gets you chased', r.chase); ok(r.chase.staff[0] === 'chase', 'so does being in a staff room', r.chase); ok(r.chase.walk[0] !== 'chase', 'a stroll does not', r.chase);
   ok(r.waits.length === 5 && r.waits.every(w => w[1] < 5), 'whoever stands at your painting moves on: ' + r.waits.map(w => w[1] + ' s').join(', '), r.waits);
-  ok(r.caught[0] === r.caught[1] - 1 && r.caught[2], 'caught: one arrest fewer, and locked in', r.caught); ok(r.free, 'the lock can be picked', r); ok(r.swapped.every(s => s === 3), 'all three can be swapped', r.swapped); ok(r.end === 'away', 'and carried out', r.end); ok(!errors.length, 'no errors', errors);
+  ok(r.caught[0] === r.caught[1] - 1 && r.caught[2], 'caught: one arrest fewer, and locked in', r.caught); ok(r.free, 'the lock can be picked', r); ok(r.swapped.every(s => s === 3), 'all three can be swapped', r.swapped); ok(r.end === 'away', 'and carried out', r.end); ok(r.fakes.length === 3 && r.fakes.every(t => /^Your fake: \d+%$/.test(t)), 'the last card shows the three fakes: ' + r.fakes.join(', '), r.fakes); ok(r.said[0] === r.said[2] && r.said[0] !== r.said[1], 'and says it in Spanish when asked', r.said); ok(!errors.length, 'no errors', errors);
   console.log(JSON.stringify(r.chase)); console.log(bad ? bad + ' FAILED' : 'all passed'); await b.close(); process.exit(bad ? 1 : 0);
 })();
