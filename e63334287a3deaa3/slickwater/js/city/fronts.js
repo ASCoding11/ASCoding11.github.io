@@ -1,8 +1,8 @@
 /*
  * Real shapes on the fronts near you (RP.Fronts): fire escapes, metal and stone cornices, window units, awnings, door canopies,
- * area railings and steps, sidewalk sheds. The walls themselves are flat (facade.js): this file works out the same bays, floors, shops
- * and doors from the same numbers, so everything sits on the window or door it belongs to. If you change how facade.js lays a wall
- * out, change lay() and hash() here too.
+ * area railings and steps, balconies, sidewalk sheds. The walls themselves are flat (facade.js): RP.Facade.lay and RP.Facade.look give this file
+ * the same bays, floors and colours as the shader has, so everything sits on the window or door it belongs to. If you change how facade.js lays
+ * a wall out, change RP.Facade.lay with it (and the shader's dice, h11 and h21 here).
  *
  *   wall(t, o, S, L)   one wall of a tile: what goes on it. S: the set the things go in, L: solid boxes to come
  *   Tiles are worked through a little at a time (B.MS milliseconds a frame), the nearest first; 'near' and 'far' (collide.js) bring
@@ -107,26 +107,37 @@
       [-1, 1].forEach(function (s) { var x = s * (w / 2 - 0.06), k = F.geo.IRON; rail(g, [x, 0.06], [x, 0.8], 0.35, 1.25, l ? 2 : 6, 0.017, k); S.tube(g, [[x, 1.25, 0.8], [x, 1.08, 1.16], [x, 0.175, 1.18]], 0.024, l ? 3 : 5, k, 'paint'); if (!l) { S.ball(g, x, 1.3, 0.8, 0.05, 6, 4, k, 'paint'); S.ball(g, x, 1.1, 1.17, 0.05, 6, 4, k, 'paint'); } });
     });
   };
+  // a balcony 3 m wide, 1.45 deep, its floor at 0; kind 0 bars, 1 glass, 2 a solid front
+  J.balcony = function (kind) {
+    return lv(3, function (g, l) {
+      var w = 3, d = 1.45, c = [0.44, 0.43, 0.40], h = 1.05, x = w / 2; box(g, 0, -0.18, d / 2, w, 0.18, d, c, 'stone', { skip: 'k' });
+      if (kind === 0 && l < 2) { var n = l ? 9 : 24, r = l ? 0.024 : 0.016; rail(g, [-x + 0.03, d - 0.04], [x - 0.03, d - 0.04], 0, h, n, r, F.geo.IRON); [-x + 0.03, x - 0.03].forEach(function (e) { rail(g, [e, 0.02], [e, d - 0.04], 0, h, l ? 3 : 10, r, F.geo.IRON); }); return; }
+      var k = kind === 1 ? [0.40, 0.46, 0.46] : kind ? W : F.geo.IRON, m = kind === 1 ? 'chrome' : 'paint', y0 = kind === 0 ? 0.45 : 0.04, t = kind === 0 ? 0.03 : 0.05; if (kind === 0) { box(g, 0, h - 0.04, d - 0.04, w, 0.05, 0.04, k, 'dull', { skip: 'lr' }); [-x, 0, x].forEach(function (e) { box(g, e * 0.98, 0, d - 0.04, 0.05, h, 0.05, k, 'dull', { skip: 'tb' }); }); }
+      box(g, 0, y0, d - 0.04, w, kind === 0 ? 0.05 : h - y0, t, k, m, {}); if (l < 2) [-x + 0.03, x - 0.03].forEach(function (e) { box(g, e, y0, d / 2, t, h - y0, d - 0.06, k, m, { skip: 'fk' }); }); if (kind === 1 && l < 2) box(g, 0, h, d - 0.04, w, 0.04, 0.06, F.geo.GALV, 'galv', {});
+    });
+  };
   B.jobs = function () {
     var q = RP.R.qname, k = q === 'high' ? 1.4 : q === 'low' ? 0.5 : 1;
     return [['fe0', 'escape', 0, [17, 48, 260], 2.6, 1.6, 1], ['fe1', 'escape', 1, [17, 48, 260], 2.8, 1.6, 1], ['fe2', 'escape', 2, [17, 48, 260], 2.9, 1.2, 1], ['cor0', 'cornice', 0, [26, 70, 230], 1.2, 0.5, 2], ['cor1', 'cornice', 1, [26, 70, 230], 1.2, 0.5, 2], ['acu', 'unit', 0, [20, 110], 0.6, 0.2, 1],
-      ['awn0', 'awning', 0, [18, 50, 170], 2.9, -0.4, 2], ['awn1', 'awning', 1, [18, 50, 170], 2.9, -0.4, 2], ['canopy', 'canopy', 0, [16, 45, 170], 2.7, 1.8, 2], ['poles', 'poles', 0, [16, 120], 2.7, 1.2, 1], ['railing', 'railing', 0, [10, 28, 80], 0.8, 0.5, 1], ['steps', 'steps', 0, [12, 35, 110], 1.3, 0.5, 1]
+      ['awn0', 'awning', 0, [18, 50, 170], 2.9, -0.4, 2], ['awn1', 'awning', 1, [18, 50, 170], 2.9, -0.4, 2], ['canopy', 'canopy', 0, [16, 45, 170], 2.7, 1.8, 2], ['poles', 'poles', 0, [16, 120], 2.7, 1.2, 1], ['railing', 'railing', 0, [10, 28, 80], 0.8, 0.5, 1], ['steps', 'steps', 0, [12, 35, 110], 1.3, 0.5, 1], ['bal0', 'balcony', 0, [14, 46, 300], 1.9, 0.4, 1], ['bal1', 'balcony', 1, [14, 46, 300], 1.9, 0.4, 1], ['bal2', 'balcony', 2, [14, 46, 300], 1.9, 0.4, 1]
     ].map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: d[4], cy: d[5], cast: q === 'low' ? -1 : d[6] }); }; });
   };
 
   // ------------------------------------------------------------------ how the shader lays a wall out
-  var IRONS = null, CLOTH = null, TR = null, DK = null;
+  var IRONS = null, CLOTH = null, SEEN = {}, LY = {};
   function lin(hex, k, m) { var c = RP.col(hex), l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return P.tint((l + (c.r - l) * k) * m, (l + (c.g - l) * k) * m, (l + (c.b - l) * k) * m); }
   function colours() {
     IRONS = [[0.022, 0.023, 0.025], [0.022, 0.023, 0.025], [0.03, 0.045, 0.036], [0.075, 0.03, 0.022], [0.05, 0.05, 0.05], [0.3, 0.27, 0.21]].map(function (c) { return P.tint(c[0], c[1], c[2]); });
     CLOTH = [[0.02, 0.11, 0.06], [0.26, 0.025, 0.025], [0.02, 0.045, 0.16], [0.03, 0.03, 0.03], [0.30, 0.13, 0.02], [0.12, 0.02, 0.035], [0.05, 0.12, 0.13]].map(function (c) { return P.tint(c[0], c[1], c[2]); });
-    TR = RP.Facade.STYLES.map(function (s) { return s.trim.map(function (c) { return lin(c, 0.75, 0.9); }); }); DK = RP.Facade.STYLES.map(function (s) { return s.dark.map(function (c) { return lin(c, 1, 1); }); });
+    // (the colours of a building's trim and dark parts: look())
   }
+  // a building's trim and dark colour as tints, k: how much of the colour stays
+  function look(si, tint, sd) { var id = si * 65536 + tint * 256 + sd, o = SEEN[id]; if (!o) { var c = RP.Facade.look(si, tint, sd); o = SEEN[id] = c.mat ? { trim: lin(c.trim, 1, 1), dark: lin(c.dark, 1, 1), step: lin(c.trim, 0.9, 0.95) } : { trim: lin(c.trim, 0.75, 0.9), dark: lin(c.dark, 1, 1), step: lin(c.trim, 0.7, 0.85) }; } return o; }
   var q = {};
   function lay(t, j, i) {   // wall i of the tile
     var I = j.I, U = j.U, b = j.B, o = i * 16, e = i * 32, dx = (I[o + 2] - I[o]) / 64, dz = (I[o + 3] - I[o + 1]) / 64, wl = Math.sqrt(dx * dx + dz * dz); if (wl < 0.3) return null;
     q.x0 = t.x0 + 128 + I[o] / 64; q.z0 = t.z0 + 128 + I[o + 1] / 64; q.dx = dx / wl; q.dz = dz / wl; q.wl = wl; q.y0 = U[o + 4] / 64; q.par = b[e + 28] * 0.1; q.y1 = U[o + 5] / 64 + q.par; q.off = U[o + 12] / 64; q.L = Math.max(U[o + 13] / 64, wl);
-    q.si = b[e + 16]; q.tint = b[e + 17] & 7; q.sd = b[e + 18]; q.bf = b[e + 19]; q.fh = b[e + 20] * 0.02 + 2; q.gh = b[e + 21] * 0.1; q.wf = b[e + 23]; q.ws = b[e + 31]; q.b = b[e + 30];
+    q.si = b[e + 16]; q.tint = b[e + 17]; q.sd = b[e + 18]; q.bf = b[e + 19]; q.fh = b[e + 20] * 0.02 + 2; q.gh = b[e + 21] * 0.1; q.wf = b[e + 23]; q.ws = b[e + 31]; q.b = b[e + 30];
     q.yaw = Math.atan2(q.dz, -q.dx); q.nx = q.dz; q.nz = -q.dx; q.st = RP.Facade.STYLES[q.si]; q.seed = q.sd + q.si * 7; return q.st ? q : null;
   }
   function at(u) { var s = q.L - q.off - u; q.s = s; q.px = q.x0 + q.dx * s; q.pz = q.z0 + q.dz * s; return s >= 0 && s <= q.wl; }   // the point u metres along the run; false: on another wall of it
@@ -135,12 +146,22 @@
   }
   function solid(j, x, z, hx, hz, y0, y1, yaw, mat) { j.L.push({ x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, yaw: yaw, mat: mat, kind: 'street' }); }
 
+  // balconies, where the shader has a door for them: before every second bay, the outer ones, pairs, or all of them
+  function balconies(j, H, foot, front) {
+    if (q.L <= 6 || q.wl < 2) return; var o = RP.Facade.lay(q.si, q.L, H, q.fh, q.gh, front, foot, LY), r = h11(q.seed + 91), k = h11(q.seed + 92), odd = Math.floor(h11(q.seed + 93) * 2), b, f, y; if (o.nb < 2) return;
+    for (b = 0; b < o.nb; b++) {
+      if (!(r < 0.4 ? (b + odd) % 2 : r < 0.65 ? Math.min(b, o.nb - 1 - b) < 1 : r < 0.85 ? (b + 1) % 4 > 1 : 1) || !at(o.edge + (b + 0.5) * o.bw)) continue;
+      for (f = 1; f < o.nfl; f++) { y = q.gh + f * o.fh; if (y > q.y0 + 0.5 && y < H - 1.2) j.S.add(k < 0.45 ? 'bal0' : k < 0.75 ? 'bal1' : 'bal2', q.px, y, q.pz, q.yaw, (o.bw - 0.24) / 3, 1, k < 0.75 ? P.WHITE : look(q.si, q.tint, q.sd).trim); }
+    }
+  }
+
   function wall(t, j, i) {
-    if (!lay(t, j, i)) return; var s = q.st, S = j.S, face = q.wf & 3, foot = !!(q.wf & 128), H = q.y1 - q.par, corH = s.cor > 0 && q.wf & 64 ? s.ch : 0, k, n, u, y, hh = RP.Flora.hash; if (!face) return;
-    var edge = Math.min(s.edge, q.L * 0.12), nb = Math.max(1, Math.floor((q.L - 2 * edge) / s.bay + 0.5)), bw = (q.L - 2 * edge) / nb, wh = Math.min(s.h, q.fh - s.sill - 0.25), nf = 0; while (nf < 40 && H - corH * 0.7 - (q.gh + nf * q.fh) >= s.sill + wh * 0.85) nf++;
+    if (!lay(t, j, i)) return; var s = q.st, S = j.S, face = q.wf & 3, foot = !!(q.wf & 128), H = q.y1 - q.par, corH = s.cor > 0 && q.wf & 64 ? s.ch : 0, k, n, u, y, hh = RP.Flora.hash; if (q.bf & 4 && face) balconies(j, H, foot, face !== 3); if (face !== 1 && face !== 2) return;
+    var o = RP.Facade.lay(q.si, q.L, H, q.fh, q.gh, true, foot, LY), C = look(q.si, q.tint, q.sd); q.fh = o.fh;
+    var edge = o.edge, nb = o.nb, bw = o.bw, wh = o.wh, nf = 0; while (nf < 40 && H - corH * 0.7 - (q.gh + nf * q.fh) >= s.sill + wh * 0.85) nf++;
     // the cornice, in lengths that fill this wall
     if (corH && s.cor < 3 && q.wl > 0.9) {
-      n = Math.max(1, Math.round(q.wl / CW)); var cw = q.wl / n, col = s.cor === 1 ? DK[q.si][(q.sd >> 2) & 7] : TR[q.si][(q.tint + (q.sd & 1)) & 7];
+      n = Math.max(1, Math.round(q.wl / CW)); var cw = q.wl / n, col = s.cor === 1 ? C.dark : C.trim;
       for (k = 0; k < n; k++) S.add(s.cor === 1 ? 'cor0' : 'cor1', q.x0 + q.dx * (k + 0.5) * cw + q.nx * 0.01, q.y1 - corH + 0.02, q.z0 + q.dz * (k + 0.5) * cw + q.nz * 0.01, q.yaw, cw / CW, corH, col);
     }
     // the fire escape: two bays wide, from the first floor over the shops to the last
@@ -149,8 +170,8 @@
       for (m = 0; m < N; m++) { var b0 = clamp(Math.round(nb * (m + 0.5) / N - wide / 2), 0, nb - wide); u = edge + (b0 + wide / 2) * bw; if (!at(u)) continue; for (k = 0; k < nf; k++) { y = q.gh + k * q.fh + Math.max(0.2, s.sill - 0.42); S.add(k === nf - 1 ? 'fe1' : k ? 'fe0' : 'fe2', q.px, y, q.pz, q.yaw, wide * bw / FW, q.fh / FH, c); } }
     }
     // window units: in the very windows where the shader puts them
-    if (s.ac > 0 && s.type !== 5 && q.si !== 7 && q.si !== 21 && q.L > 2.3 && RP.R.qname !== 'low') {
-      var a0 = Math.max(0, Math.floor((q.L - q.off - q.wl - edge) / bw)), a1 = Math.min(nb - 1, Math.floor((q.L - q.off - edge) / bw)), f1 = Math.min(nf, 9); for (k = 0; k < f1; k++) { if (foot && k < 0) continue; for (n = a0; n <= a1; n++) { if (h21(n + q.seed * 0.71, k + q.seed * 0.71) >= s.ac) continue; if (!at(edge + (n + 0.5) * bw)) continue; y = q.gh + k * q.fh + s.sill; if (y < q.y0 || y > H - 0.5) continue; S.add('acu', q.px - q.nx * 0.1, y, q.pz - q.nz * 0.1, q.yaw); } }
+    if (s.ac > 0 && s.type !== 5 && q.si !== 7 && q.si !== 21 && q.si !== 43 && q.L > 2.3 && RP.R.qname !== 'low') {
+      var a0 = Math.max(0, Math.floor((q.L - q.off - q.wl - edge) / bw)), a1 = Math.min(nb - 1, Math.floor((q.L - q.off - edge) / bw)), f1 = Math.min(nf, 9), w; for (k = 0; k < f1; k++) for (n = a0; n <= a1; n++) for (w = 0; w < o.G; w++) { if (h21(n * o.G + w + q.seed * 0.71, k + q.seed * 0.71) >= s.ac || !at(RP.Facade.win(o, n, w))) continue; y = q.gh + k * q.fh + s.sill; if (y < q.y0 || y > H - 0.5) continue; S.add('acu', q.px - q.nx * 0.1, y, q.pz - q.nz * 0.1, q.yaw); }
     }
     if (!foot || q.y0 > 1) return;
     var shed = q.y1 > 16 && q.wl > 7 && hh(t.tx * 311 + q.b, t.tz * 97 + q.sd, 7) < 0.055;
@@ -163,11 +184,11 @@
       return;
     }
     // the front door
-    var gb = s.base === 3 ? 3.1 : s.base === 4 ? 4.6 : s.base === 2 ? 3.3 : bw, main = q.wf & 12 || face === 1; n = Math.max(1, Math.floor((q.L - 0.8) / gb + 0.5)); sw = (q.L - 0.8) / n; if (!main || q.L <= 3.5) return;
+    if (s.base === 5) return; var gb = s.base === 3 ? 3.1 : s.base === 4 ? 4.6 : s.base === 2 ? 3.3 : bw, main = q.wf & 12 || face === 1; n = Math.max(1, Math.floor((q.L - 0.8) / gb + 0.5)); sw = (q.L - 0.8) / n; if (!main || q.L <= 3.5) return;
     var dk = Math.floor(n * (s.base === 1 ? (h11(q.seed + 1) < 0.5 ? 0.02 : 0.98) : 0.5)), du = 0.4 + (dk + 0.5) * sw, here = at(du);
-    if (here && s.base === 2 && (q.si === 4 || q.si === 5) && !shed && hh(q.sd, q.b, 9) < 0.5 && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
+    if (here && s.base === 2 && (q.si === 4 || q.si === 5 || q.si === 40 || q.si === 41) && !shed && hh(q.sd, q.b, 9) < 0.5 && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
     if (q.si === 1 && !shed) {   // a brownstone: steps to the door, a railing round the area in front
-      if (here && clear(2.6, 0.8)) { S.add('steps', q.px, 0, q.pz, q.yaw, 1, 1, lin(s.trim[q.tint], 0.7, 0.85)); solid(j, q.px + q.nx * 0.42, q.pz + q.nz * 0.42, 0.85, 0.42, -0.2, 0.35, q.yaw, 'stone'); solid(j, q.px + q.nx * 1.04, q.pz + q.nz * 1.04, 0.85, 0.2, -0.2, 0.18, q.yaw, 'stone'); }
+      if (here && clear(2.6, 0.8)) { S.add('steps', q.px, 0, q.pz, q.yaw, 1, 1, C.step); solid(j, q.px + q.nx * 0.42, q.pz + q.nz * 0.42, 0.85, 0.42, -0.2, 0.35, q.yaw, 'stone'); solid(j, q.px + q.nx * 1.04, q.pz + q.nz * 1.04, 0.85, 0.2, -0.2, 0.18, q.yaw, 'stone'); }
       n = Math.floor(q.wl / 1.2); for (k = 0; k < n; k++) { var sm = (q.wl - n * 1.2) / 2 + (k + 0.5) * 1.2; u = q.L - q.off - sm; if (Math.abs(u - du) < 1.42) continue; at(u); if (!clear(3.4, 0.5)) continue; S.add('railing', q.px + q.nx * 1.15, 0.15, q.pz + q.nz * 1.15, q.yaw); solid(j, q.px + q.nx * 1.15, q.pz + q.nz * 1.15, 0.6, 0.06, 0.1, 1.1, q.yaw, 'metal'); }
     }
   }
