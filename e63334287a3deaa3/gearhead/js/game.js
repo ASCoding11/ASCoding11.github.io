@@ -173,13 +173,14 @@
   var keys = {}, mouse = { down: false, x: 0, y: 0, moved: 0 }, cam = { yaw: P.yaw + Math.PI, pitch: innerWidth < innerHeight ? 0.5 : 0.42, dist: innerWidth < innerHeight ? 14.5 : 10, idle: 0, cl: 1 }, ePressed = false, eHeld = false;
   var stick = { x: 0, y: 0, id: null }, look = { id: null, x: 0, y: 0 }, tbtn = {};
   var started = false;
-  function anyOverlay() { return !$('panel').hidden || !$('dlg').hidden || !$('title').hidden; }
+  function anyOverlay() { return !$('panel').hidden || !$('dlg').hidden || !$('title').hidden || barnV.isOpen(); }
   addEventListener('keydown', function (e) {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     if (window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()) return;   // the shop panel has the keys
     if (window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen()) return;     // so does an ad
     var k = e.key.toLowerCase();
-    if (k === 'escape') { if (founding) return; if (!$('dlg').hidden) closeDlg(); else if (!$('panel').hidden) closePanel(); else openPanel('set'); return; }
+    if (k === 'escape') { if (founding) return; if (!$('dlg').hidden) closeDlg(); else if (barnV.isOpen()) barnV.close(); else if (!$('panel').hidden) closePanel(); else openPanel('set'); return; }
+    if (barnV.isOpen() && $('dlg').hidden) { if (k.indexOf('arrow') === 0 || k === ' ' || k === 'enter') e.preventDefault(); barnV.key(k, true); return; }
     if (anyOverlay()) { if (!$('title').hidden && (k === 'enter' || k === ' ')) { e.preventDefault(); begin(); } return; }
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'tab'].indexOf(k) >= 0) e.preventDefault();
     if (k === 'tab') { tabHeld = true; freeMouse(); }
@@ -187,7 +188,7 @@
     keys[k] = true; if (k === 'e') eHeld = true;
     Au.start();
   });
-  addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = false; if (k === 'e') eHeld = false; if (k === 'tab' && tabHeld) { tabHeld = false; lockMouse(); } });
+  addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); keys[k] = false; barnV.key(k, false); if (k === 'e') eHeld = false; if (k === 'tab' && tabHeld) { tabHeld = false; lockMouse(); } });
   addEventListener('blur', function () { keys = {}; eHeld = false; tabHeld = false; });
   // ---------- mouse look (computers): the cursor is captured, so just moving the mouse turns the camera. Hold Tab to
   // get the cursor back and click buttons or helpers; let go and it's captured again. Esc also frees it (the browser's
@@ -429,6 +430,7 @@
       if (core.jobs.wants('stage') && S.auto.resto && core.staffCount('restorer')) return { kind: 'info', text: tr('The next wreck is on its way') };   // (no panel in the middle of a job of today)
       return { kind: 'panel', tab: 'resto', text: S.resto ? tr('Finish the restoration') : tr('Buy a wreck to restore') };
     }
+    if (near(world.barnDoor.x, world.barnDoor.z, 3.4)) return core.barn.open() ? { kind: 'barn', text: core.barn.crates() ? tr('Work on the wreck in the old barn') : tr('Look into the old barn') } : { kind: 'info', text: tr('The old barn is nailed shut. This opens it: {p}', { p: tr(PAD[D.BARN.need].name) }) };
     var buyer = life.buyerNear(P.x, P.z, 2.6);
     if (buyer && buyer.ready) return { kind: 'sell', buyer: buyer.buyer };
     if (core.has('custom') && near(L.STUDIO.x, L.STUDIO.z + 3, 5)) return { kind: 'panel', tab: 'cust', text: tr('Customize a car') };
@@ -485,6 +487,7 @@
       }
       if (act.kind === 'sell') { txt = key + tr('Close the deal'); if (ePressed) { var amt = core.sellTo(act.buyer); if (amt) { Au.sfx('cash'); } } }
       if (act.kind === 'panel') { txt = key + esc(act.text); if (ePressed) openPanel(act.tab); }
+      if (act.kind === 'barn') { txt = key + esc(act.text); if (ePressed) openBarn(); }
       if (act.kind === 'enter') { txt = key + esc(act.text); if (ePressed) enterCar(); }
       if (act.kind === 'race') { txt = key + esc(act.text) + (document.body.classList.contains('touch') ? '' : ' · <kbd>F</kbd> ' + tr('get out')); if (ePressed) startRace(act.id); }
       else if (wasDrive && ePressed) exitCar();
@@ -537,6 +540,16 @@
     save(); dirtyPanel = true;
   }
   function collect() { var a = core.collect(); if (a > 0) { Au.sfx('till'); floatText('+' + money(a), L.REG.x, 2.6, L.REG.z, 'big'); coinsFrom3D(L.REG.x, 1.4, L.REG.z, Math.min(16, 5 + Math.round(Math.log(1 + a))), 0); world.sparkle(L.REG.x, 1.6, L.REG.z, 14); buzz(25); } }
+
+  // ---------- the old barn: the wrecks you rebuild by hand (rules js/barn.js, the work js/barnview.js)
+  var barnV = GH.BarnView({
+    renderer: renderer, core: core, el: $('barn'), tr: tr, sfx: function (n, x) { Au.sfx(n, x); }, buzz: buzz, done: save, engine: function (on, rpm, load) { Au.engine(on, rpm, load); },
+    drive: function (id) {   // out through the doors in the car you just finished
+      var c = S.cars.filter(function (x) { return x.id === id; })[0], d = world.barnDoor; if (!c) return;
+      spawnCar(c.uid, d.x + 1.5, d.z, Math.PI / 2); P.x = d.x; P.z = d.z; enterCar(); save();
+    }
+  });
+  function openBarn() { if (barnV.open()) { barnMute = 0; keys = {}; eHeld = false; $('prompt').hidden = true; freeMouse(); Au.sfx('door'); } }
 
   // ---------- races
   function startRace(id) {
@@ -696,21 +709,26 @@
     $('obj').title = tr('Next step') + ' ' + Math.min(S.obj + 1, D.OBJECTIVES.length) + ' / ' + D.OBJECTIVES.length;
   }
   var aim = null, jobSeen = '', jobAt = -1e9;   // jobSeen, jobAt: today's jobs as they stood, and when one last moved on
-  // 'pad', 'job' or '': what the second line is about. A job you are in the middle of, then a pad you can pay for or will be able to
-  // within a minute, then a job there is time for while you save up
+  // 'pad', 'barn', 'job' or '': what the second line is about. A job you are in the middle of, then a pad you can pay for or will be able
+  // to within a minute, then crates waiting at the old barn, then a job there is time for while you save up
+  var barnMute = 0;   // seconds the barn's line has been up since you last went in or a crate came
   function secondLine() {
     if (race.run || objBusy) return '';
     var js = core.jobs.today().map(function (j) { return j.i + j.n; }).join('|'); if (js !== jobSeen) { if (jobSeen) jobAt = performance.now(); jobSeen = js; }
     var job = !!core.jobs.line(), a = aim && aim.pad ? core.padCost(aim.pad) : 0;
     if (job && (performance.now() - jobAt < 60000 || (P.mode === 'drive' && core.jobs.drop()))) return 'job';
+    if (core.barn.crates() > 0 && !(a && S.cash + core.income() * 60 >= a) && !(job && barnMute > 90)) return 'barn';   // crates wait: say so, for a minute and a half of a visit if one of today's jobs waits too
     if (aim && (!job || (a && S.cash + core.income() * 60 >= a))) return 'pad';
     return job ? 'job' : S.obj >= D.OBJECTIVES.length - 1 ? 'pad' : '';
   }
   function goalBox(goal) {
-    var done = !goal && !objBusy, w = second, pad = done || w === 'pad', job = done ? !race.run && !!core.jobs.line() : w === 'job';
+    var done = !goal && !objBusy, w = second, bn = w === 'barn', pad = done || bn || w === 'pad', job = done ? !race.run && !!core.jobs.line() : w === 'job';
     $('objList').hidden = done || (!!race.run && !objBusy); $('goal').hidden = !pad || !!race.run;
     TycoonJobs.line(jobLn, core.jobs, !job);
-    if (pad) {
+    if (bn) {
+      var bj = core.barn.now(), bt = core.barn.crates() > 1 ? tr('Old barn: {n} crates wait for you', { n: core.barn.crates() }) : tr('Old barn: a crate waits for you'), bp = bj.job + '/' + bj.of;
+      if ($('goalX').textContent !== bt) $('goalX').textContent = bt; if ($('goalP').textContent !== bp) { $('goalP').textContent = bp; $('goalBar').style.width = bj.job / bj.of * 100 + '%'; } $('goal').classList.remove('full');
+    } else if (pad) {
       var a = done || !aim ? null : aim, g = core.nextGoal(), id = a ? a.pad : g ? g.id : null, c = id ? core.padCost(id) : 0, tx, pct = id ? Math.min(1, S.cash / c) : 1;
       var v = { n: a ? a.lvl : g ? g.n || g.lvl : 0, p: a && id ? tr(PAD[id].name) : g ? tr(g.name) : '', m: money(c), l: money(c - S.cash) };
       if (!a) tx = !g ? tr('Everything built!') : g.n ? tr('Next: Grand Cup {n}', v) : g.open ? tr('Next: {p}', v) : tr('Next: {p} (reputation level {n})', v);
@@ -721,7 +739,7 @@
       $('goal').classList.toggle('full', pct >= 1 && !!id);
     }
     // the arrow goes to the line it is about: the pad's, the job's, or else the goal's (a gift box brings its own sign)
-    var gEl = $('guide'), home = race.run ? $('objRow') : guideFor === 'pad' && pad ? $('gRow') : guideFor === 'job' && job ? $('jRow') : $('objList').hidden && pad ? $('gRow') : $('objRow');
+    var gEl = $('guide'), home = race.run ? $('objRow') : (guideFor === 'pad' || guideFor === 'barn') && pad ? $('gRow') : guideFor === 'job' && job ? $('jRow') : $('objList').hidden && pad ? $('gRow') : $('objRow');
     if (gEl.parentNode !== home) home.appendChild(gEl);
     $('jRow').hidden = !job; $('objRow').hidden = $('objList').hidden && !(home === $('objRow') && !gEl.hidden);
     $('obj').hidden = $('objRow').hidden && $('goal').hidden && $('jRow').hidden;
@@ -764,6 +782,7 @@
     }
     // no place of its own: a pad, if the box names it (the goal's own pad, or the one on the second line)
     if (!t && !race.run && aim && aim.pad && (second === 'pad' || aim.why === 'goal') && !(aim.why === 'rep' && S.cash < core.padCost(aim.pad)) && world.pads[aim.pad] && world.pads[aim.pad].g.visible) { t = world.pads[aim.pad]; guideFor = second === 'pad' ? 'pad' : 'goal'; }
+    if (!t && second === 'barn') { t = world.barnDoor; guideFor = 'barn'; }
     var nx = !o && !t && !race.run ? core.nextGoal() : null; if (nx && nx.open && nx.pct >= 1 && world.pads[nx.id] && world.pads[nx.id].g.visible) { t = world.pads[nx.id]; guideFor = 'pad'; }   // every goal done: the next building, once you can pay for it
     var gift = !t && !race.run && P.mode === 'walk' && !!(core.gift && world.giftAt); if (gift) t = world.giftAt;
     guideTarget = t && P.mode === 'walk' ? t : null;
@@ -793,9 +812,17 @@
   }
 
   // ---------- core events
+  var later = [];
   function events() {
     var ev = core.ev; core.ev = [];
+    if (later.length && !anyOverlay()) { ev = later.concat(ev); later = []; }
     ev.forEach(function (e) {
+      if (e.t === 'barnOpen' || e.t === 'crate') {   // the old barn: said once there is nothing in front of the town
+        barnMute = 0; if (barnV.isOpen()) barnV.crate(); else if (anyOverlay()) later.push(e);
+        else if (e.t === 'barnOpen') { banner(tr('The old barn is open!'), tr('Something rusty is waiting for you inside'), 'gold'); Au.sfx('fanfare'); }
+        else toast(e.left > 1 ? tr('Old barn: {n} crates wait for you', { n: e.left }) : tr('A crate of parts came to the old barn'), 'gold');
+      }
+      if (e.t === 'barn') { dirtyPanel = true; save(); if (e.whole) toast(tr('You own the {c} now!', { c: CAR[e.car].name }), 'gold'); }
       if (e.t === 'pay' && e.to === 'hand' && e.where === 'service') bumpCash();
       if (e.t === 'jobdone') {
         var b = L.BAYS[e.bay];
@@ -1080,6 +1107,7 @@
     h += '<div class="sec"><h3>' + tr('Looks') + '</h3>';
     h += '<div class="row"><div class="grow"><div class="nm">' + tr('Paint colour') + ' <span class="ds">' + money(core.customCost(custUid, 'paint', 0)) + '</span></div><div class="acts" style="justify-content:flex-start">' + D.PAINTS.map(function (p, i) { return '<button type="button" class="swatch' + (c.c.paint === i ? ' on' : '') + '" style="background:' + p + '" data-do="cset" data-a="paint" data-b="' + i + '" title="' + p + '"></button>'; }).join('') + '</div></div></div>';
     ['finish', 'wheels', 'tint', 'stripe', 'spoiler'].forEach(function (k) {
+      if ((CAR[c.id].skip || []).indexOf(k) >= 0) return;   // (a barn find keeps its own shape)
       var p = D.CUSTOM[k];
       h += '<div class="row"><div class="grow"><div class="nm">' + tr(p.name) + ' <span class="ds">' + money(core.customCost(custUid, k, 1)) + '</span></div><div class="seg">' + p.opts.map(function (o, i) { return '<button type="button" data-do="cset" data-a="' + k + '" data-b="' + i + '" class="' + ((c.c[k] || 0) === i ? 'on' : '') + '">' + tr(o) + '</button>'; }).join('') + '</div></div></div>';
     });
@@ -1294,7 +1322,7 @@
       P: P, world: world, life: life, race: race
     };
   }
-  window.Gearhead.P = P;
+  window.Gearhead.P = P; window.Gearhead.barnV = barnV;
 
   // ---------- the rush, every frame: gift boxes, the trail, the combo timer, VIP sparkle
   var sparkT = 0;
@@ -1386,7 +1414,10 @@
     if (!$('title').hidden || (wbHold && !$('dlg').hidden)) core.youFirst();   // the foreman's minute starts when you are in, not while you read
     econ(Math.min(0.5, real));
     events(); dropTick(dt);
-    padSyncT -= dt; if (padSyncT <= 0) { padSyncT = 0.25; world.sync(core); }
+    padSyncT -= dt; if (padSyncT <= 0) { padSyncT = 0.25; world.sync(core); world.setBarn(core.barn.open(), core.barn.crates()); if (second === 'barn' && !anyOverlay()) barnMute += 0.25; }
+    if (barnV.isOpen()) {   // inside the old barn: the business runs on, the town is not drawn
+      life.update(dt, t, first); rollCash(dt); barnV.frame(dt); saveT += dt; if (saveT > 5) { saveT = 0; save(); } return;
+    }
     var paused = !$('panel').hidden || !$('dlg').hidden || !$('title').hidden;
     // movement in small steps, so a slow frame never lets anything pass through a wall
     var n = Math.max(1, Math.ceil(dt / (1 / 60))), h = dt / n;

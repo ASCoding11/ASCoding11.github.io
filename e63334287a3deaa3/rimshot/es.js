@@ -124,7 +124,7 @@
     'Power: 6 s of shots pulled into the rim and loose balls pulled to his hands': 'Poder: 6 s en que el aro atrae sus tiros y las pelotas sueltas van a sus manos',
     'Power: freezes a nearby player in ice': 'Poder: congela en hielo a un jugador cercano',
     'Power: his next shot is a fireball that can’t be blocked': 'Poder: su próximo tiro es una bola de fuego que no se puede tapar',
-    'Power: 5 s force field: no steals, no ankle-breakers, a bigger block': 'Poder: 5 s de campo de fuerza: sin robos, sin rompetobillos y tapones más grandes',
+    'Power: 7 s force field: no steals, no ankle-breakers, a bigger block': 'Poder: 7 s de campo de fuerza: sin robos, sin rompetobillos y tapones más grandes',
     'Heroes': 'Los héroes',
     "have a power in place of the Heat move: when Heat is full, Heat sets it off. Voltrex runs faster, Skyburst jumps higher and dunks from far out, Lodestar's shots and loose balls are pulled in, Glacier freezes the other player, Cinder's next shot is an unblockable fireball, and Bulwark's force field stops steals.": 'tienen un poder en lugar de la jugada de Fuego: cuando el Fuego está lleno, el botón de Fuego lo activa. Voltrex corre más rápido, Skyburst salta más alto y hace mates desde lejos, a Lodestar el aro le atrae los tiros y las pelotas sueltas, Glacier congela al otro jugador, el próximo tiro de Cinder es una bola de fuego imposible de tapar y el campo de fuerza de Bulwark frena los robos.',
     // games to a score, the house rules, step-backs, fouls, tips and the Street Tour (December 2026)
