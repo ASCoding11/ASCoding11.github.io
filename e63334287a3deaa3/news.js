@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.156', title: 'Curb Club: skate for two minutes, link everything', kind: 'game',
+     games: ['Curb Club:skate'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
+      'Skateboarding with flips, grabs, grinds and lip tricks, linked into one long combo.',
+      'Four spots with ten goals each, named gaps and a hidden golden wheel.',
+      'Score battles and trick duels for up to 8 online, or against bots.',
+      'Ten skaters, ten boards and eight outfits, all earned by playing.']},
     {date: '2026-12-22', version: '2.155', title: 'Patch Attack', kind: 'game',
      games: ['Patch Attack:turf'], img: 'm/thumbs/turf.jpg', tags: ['Patch Attack', 'Arena', 'Multiplayer', 'Bots'], items: [
       'Pull a ribbon out of your patch, loop it home, and everything inside is yours.',
