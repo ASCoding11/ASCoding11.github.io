@@ -229,18 +229,18 @@
   const POST = () => MK.mix(hex('steel'), hex('ink'), 0.55), mx = (a, b, t) => MK.mix(hex(a), hex(b), t);
   const plain = (w, h, d) => new THREE.BoxGeometry(w, h, d).deleteAttribute('uv');
   /* A broad-leaved street tree 5.9 m tall with a crown about 4.3 m across, standing on y = 0. */
-  function tree(seed, top, far) {
+  function tree(seed, top, far, tiny) {                       // tiny: a quarter of the far one, for Low from a block away
     const r = MK.rand(seed), n = MK.noise(seed), L = [], H = 5.9, W = 4.3, trunk = '#6f5743', lean = (r() - 0.5) * 0.5, dark = MK.mix(top, '#12324a', 0.55), lite = MK.mix(top, '#e4f2a4', 0.2);
     L.push(MK.paint(MK.loft([{ y: -0.05, w: 0.26 }, { y: 0.3, w: 0.17 }, { x: lean * 0.4, y: 1.7, w: 0.13 }, { x: lean, y: 3.4, w: 0.09 }], { seg: far ? 4 : 7, sub: 1, cap: 'none' }), (x, y) => MK.mix(MK.mix(trunk, '#000000', 0.35), trunk, smooth(0, 1.6, y)), { r: 0.85 }));
     if (!far) for (const s of [-1, 1]) L.push(MK.paint(MK.tube([[lean * 0.4, 1.6, 0], [s * 0.55, 2.4, s * 0.2], [s * 0.95, 3.2, s * 0.3]], [0.085, 0.06, 0.035], 4, { straight: true }), trunk, { r: 0.85 }));
-    const C = [[lean, 4.0, 0, 1.45]]; for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2 + r() * 0.7; C.push([Math.cos(a) * W * 0.27, 3.0 + r() * 1.0, Math.sin(a) * W * 0.27, 0.95 + r() * 0.3]); } C.push([lean + (r() - 0.5) * 0.7, 4.95, (r() - 0.5) * 0.7, 0.95]);
-    for (const [x, y, z, q] of C) L.push(MK.paint(MK.blob(far ? 5 : 8, far ? 4 : 6, (d) => { const b = 1 + 0.24 * n(d[0] * 2.4 + x * 7, d[1] * 2.4 + y * 7, d[2] * 2.4 + z * 7); return [x + d[0] * q * b, y + d[1] * q * b * 0.86, z + d[2] * q * b]; }),
+    const C = [[lean, 4.0, 0, 1.45]]; for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2 + r() * 0.7; C.push([Math.cos(a) * W * 0.27, 3.0 + r() * 1.0, Math.sin(a) * W * 0.27, 0.95 + r() * 0.3]); } if (tiny) C.splice(0, 7, [lean, 3.75, 0, 1.75], [W * 0.24, 3.4, W * 0.12, 1.2], [-W * 0.22, 3.5, -W * 0.16, 1.2]); C.push([lean + (r() - 0.5) * 0.7, 4.95, (r() - 0.5) * 0.7, 0.95]);
+    for (const [x, y, z, q] of C) L.push(MK.paint(MK.blob(far ? 5 : 8, tiny ? 3 : far ? 4 : 6, (d) => { const b = 1 + 0.24 * n(d[0] * 2.4 + x * 7, d[1] * 2.4 + y * 7, d[2] * 2.4 + z * 7); return [x + d[0] * q * b, y + d[1] * q * b * 0.86, z + d[2] * q * b]; }),
       (px, py, pz, nx, ny) => MK.mix(MK.mix(dark, top, smooth(1.9, 4.3, py)), lite, 0.8 * smooth(0, 1, ny) * smooth(2.8, 5.6, py)), { r: 0.85 }));
     return MK.join(L);
   }
   /* A palm 6 m tall: a ringed trunk leaning a little, nine arching fronds with toothed edges, a bunch of nuts. */
-  function palm(seed, top, far) {
-    const r = MK.rand(seed), L = [], trunk = '#8d7355', bend = (r() - 0.5) * 0.9, H = 5.5, tip = [bend, H, 0], n = 9, S = far ? 3 : 7, dark = MK.mix(top, '#0f3d2c', 0.5), lite = MK.mix(top, '#eef7a0', 0.3), P = [], I = [], N = far ? 3 : 8;
+  function palm(seed, top, far, tiny) {
+    const r = MK.rand(seed), L = [], trunk = '#8d7355', bend = (r() - 0.5) * 0.9, H = 5.5, tip = [bend, H, 0], n = tiny ? 7 : 9, S = tiny ? 2 : far ? 3 : 7, dark = MK.mix(top, '#0f3d2c', 0.5), lite = MK.mix(top, '#eef7a0', 0.3), P = [], I = [], N = far ? 3 : 8;
     const R = []; for (let k = 0; k <= N; k++) { const u = k / N; R.push({ x: bend * u * u, y: u * H, w: (0.21 - 0.09 * u) * (k === 0 ? 1.35 : far ? 1 : k % 2 ? 1.1 : 0.94) }); }
     L.push(MK.paint(MK.loft(R, { seg: far ? 4 : 7, sub: 1, cap: 'none' }), (x, y) => MK.mix(trunk, '#3d2c1e', 0.25 + 0.25 * Math.sin(y * 9)), { r: 0.85 }));
     for (let i = 0; i < n; i++) {
@@ -393,8 +393,8 @@
   S.props = (sig, low) => {
     const P = { trees: [], treesFar: [], palms: [], palmsFar: [], shrubs: [] }, leaf = K().leaf, green = [mx('grass', 'seaDeep', 0.22), mx('grass', 'seaDeep', 0.42), mx('grass', 'carE', 0.16)];
     const leafy = (g) => { const t = S.stamp(g); for (let i = 0; i < t.count; i++) if (t.c[i * 3 + 1] > t.c[i * 3] * 1.08) t.s[i] = leaf; return t; };                    // what is green is leaves
-    for (let k = 0; k < 6; k++) { P.treesFar.push(leafy(tree(k + 11, green[k % 3], true))); if (!low) P.trees.push(leafy(tree(k + 11, green[k % 3]))); }
-    for (let k = 0; k < 3; k++) { const c = mx('grass', 'seaDeep', 0.25 + k * 0.1); P.palmsFar.push(leafy(palm(k + 5, c, true))); if (!low) P.palms.push(leafy(palm(k + 5, c))); }
+    for (let k = 0; k < 6; k++) { P.treesFar.push(leafy(tree(k + 11, green[k % 3], true))); if (!low) P.trees.push(leafy(tree(k + 11, green[k % 3]))); else { P.trees.push(P.treesFar[k]); P.treesFar[k] = leafy(tree(k + 11, green[k % 3], true, true)); } }
+    for (let k = 0; k < 3; k++) { const c = mx('grass', 'seaDeep', 0.25 + k * 0.1); P.palmsFar.push(leafy(palm(k + 5, c, true))); if (!low) P.palms.push(leafy(palm(k + 5, c))); else { P.palms.push(P.palmsFar[k]); P.palmsFar[k] = leafy(palm(k + 5, c, true, true)); } }
     if (low) return P;
     for (let k = 0; k < 3; k++) P.shrubs.push(leafy(shrubs(k + 3)));
     P.lampArm = S.stamp(lampArm()); P.lampLantern = S.stamp(lampLantern()); P.signal = S.stamp(signal(sig)); P.bench = S.stamp(bench()); P.ac = S.stamp(acUnit()); P.tank = S.stamp(waterTank()); P.vent = S.stamp(vent()); P.pot = S.stamp(pot());

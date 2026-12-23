@@ -261,6 +261,9 @@
       else { const f = smooth(m.fall); P.ll = 0.45 * f; P.lk = 1.9 * f; P.rl = 0.8 * f; P.rk = 1.7 * f; P.la = P.ra = -0.75 * f; P.lo = P.ro = 0.3; P.le = P.re = 0.25; P.sx = P.cx = 0.3 * Math.sin(Math.PI * f); P.nx = 0.3 * f; }
       const c = Math.cos(m.pitch), s = Math.sin(m.pitch), hip = m.y + r.hipY - (r.hipY - 0.18) * s * s; g.rotation.set(m.pitch, m.yaw, 0); g.position.set(m.x - Math.sin(m.yaw) * s * r.hipY, hip - c * r.hipY, m.z - Math.cos(m.yaw) * s * r.hipY);
       A.show(r, P, k); g.updateMatrixWorld(true); let up = 0; for (const n in LOW) up = Math.max(up, m.y + LOW[n] - r.B[n].matrixWorld.elements[13]); g.position.y += up;       // no hand or foot in the ground
+    } else if (m.sit) {                                      // on a bench or a stool, 46 cm up, hands on their knees
+      for (const q in P) P[q] = 0; P.float = 1; P.ll = P.rl = 1.45; P.lk = P.rk = 1.42; P.lz = P.rz = 0.1; P.la = P.ra = 0.62; P.le = P.re = 0.5; P.cx = 0.06 + Math.sin(b.t * 0.9) * 0.015; P.ny = Math.sin(b.t * 0.31) * 0.35;
+      g.position.set(m.x, m.y + 0.52 - r.hipY, m.z); g.rotation.set(0, m.yaw, 0); A.show(r, P, k);
     } else {
       g.position.set(m.x, m.y, m.z); g.rotation.set(0, m.yaw, 0); A.walk(P, m.ph, m.speed, b.t);
       if (m.arm > 0.01) { const a = smooth(Math.min(1, m.arm)), l = SW.lerp; P.ra = l(P.ra || 0, 1.02, a); P.re = l(P.re || 0, 2.42, a); P.ro = l(P.ro || 0, 0.34, a); P.rt = l(P.rt || 0, -0.5, a); P.la = l(P.la || 0, 0.15, a); P.nz = -0.12 * a; }

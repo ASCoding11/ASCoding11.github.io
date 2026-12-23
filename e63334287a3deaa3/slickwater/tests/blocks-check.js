@@ -1,0 +1,55 @@
+/* What is on the ground of the blocks: BASE=... node tests/blocks-check.js   (exit 1 on any failure). About 40 s.
+   js/blocks.js: every touched lot can still be walked all over and driven through, nothing stands on a bay, a job, a hidden thing or in
+   the way of a jump, what is solid is the same on Low, eyes and cameras pass over low things and wheels do not, chases across the blocks,
+   people on them, and that it costs no draw call. */
+const { open } = require('./bot.js');
+let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; return c; };
+const SAVE = { v: 1, cash: 500, missions: { 'borrowed-time': { done: true, best: 90 } }, hints: { move: 1, jobs: 1, heat: 1, search: 1, drive: 1, map: 1, camera: 1, wreck: 1, radio: 1 } };
+(async () => {
+  const o = await open({ q: 'low', save: SAVE }), p = o.p, b = o.b;
+  const r = await p.evaluate(() => {
+    const C = SW.city, K = SW.blocks.BLOCKS, bad = [], shut = [], pts = [], out = { lots: 0, ideas: {}, spots: 0, solids: 0 }, say = (c, t) => bad.push(c.i + ',' + c.j + ' ' + t);
+    const add = (v, n) => { if (!v || typeof v !== 'object') return; if (typeof v.x === 'number' && typeof v.z === 'number') { pts.push([n, v.x, v.z]); return; } for (const k in v) add(v[k], n + '.' + k); }; add(SW.sites, 'sites'); add(C.places, 'places'); add(C.start, 'start'); SW.finds.list.forEach((d) => { add(d.cases, d.id); add({ x: d.mark.x, z: d.mark.z }, d.mark.name); });
+    for (const key in K) {
+      const [i, j] = key.split(',').map(Number), c = C.chunk(i, j), L = K[key], x0 = c.x + 16, z0 = c.z + 16; out.lots++; (out.ideas[c.district] = out.ideas[c.district] || {})[L[0]] = 1;
+      L.slice(1).forEach((q, n) => {                         // each rectangle of ground
+        const [x, z, w, d] = q; if (x < x0 + 2 || z < z0 + 2 || x + w > x0 + 78 || z + d > z0 + 78) say(c, 'near the kerb'); c.buildings.forEach((e) => { if (x < e.x1 + 2.9 && x + w > e.x0 - 2.9 && z < e.z1 + 2.9 && z + d > e.z0 - 2.9) say(c, L[0] + ' ' + n + ' against a ' + e.kind + ' ' + [x, z, x + w, z + d, e.x0, e.z0, e.x1, e.z1].map((v) => v.toFixed(1))); });
+        c.parking.forEach((e) => { if (x < e.x + 1.7 && x + w > e.x - 1.7 && z < e.z + 3.2 && z + d > e.z - 3.2) say(c, L[0] + ' ' + n + ' on a bay'); }); c.props.forEach((e) => { if (e.type === 'tree' && e.x > x - 2 && e.x < x + w + 2 && e.z > z - 2 && e.z < z + d + 2) say(c, L[0] + ' ' + n + ' on a tree'); });
+        pts.forEach((e) => { if (e[1] > x - 3 && e[1] < x + w + 3 && e[2] > z - 3 && e[2] < z + d + 3) say(c, L[0] + ' ' + n + ' by ' + e[0]); }); L.slice(n + 2).forEach((e) => { if (x < e[0] + e[2] + 2.5 && x + w > e[0] - 2.5 && z < e[1] + e[3] + 2.5 && z + d > e[1] - 2.5) say(c, L[0] + ' rectangles too close'); });
+      });
+      const mine = c.boxes.filter((e) => e.kind === 'block'); out.solids += mine.length; mine.forEach((e) => { if (!L.slice(1).some((q) => e.x0 >= q[0] - 0.3 && e.x1 <= q[0] + q[2] + 0.3 && e.z0 >= q[1] - 0.3 && e.z1 <= q[1] + q[3] + 0.3)) say(c, L[0] + ' solid outside its ground'); });
+      c.spots.forEach((s) => { out.spots++; const t = { x: s.x, z: s.z }; if (C.surface(s.x, s.z) !== 'lot') say(c, 'somebody off the lot'); if (!s.sit && C.resolveCircle(t, 0.25, true)) say(c, L[0] + ' somebody standing in something at ' + [s.x.toFixed(1), s.z.toFixed(1)]); });
+      // fill-check.js's rules: a 0.5 m map of the lot and the pavement round it
+      const G = 0.5, W = 176, at = (n) => (n + 0.5) * G - 4, map = (rad) => { const m = new Uint8Array(W * W), t = { x: 0, z: 0 }; for (let v = 0; v < W; v++) for (let u = 0; u < W; u++) { t.x = x0 + at(u); t.z = z0 + at(v); m[v * W + u] = C.resolveCircle(t, rad, true) ? 0 : 1; } return m; };
+      const spread = (m, seed) => { const q = []; for (let k = 0; k < W * W; k++) if (m[k] && seed(k % W, (k / W) | 0)) { m[k] = 2; q.push(k); } while (q.length) { const k = q.pop(), x = k % W; [x ? k - 1 : -1, x < W - 1 ? k + 1 : -1, k - W, k + W].forEach((e) => { if (e >= 0 && e < W * W && m[e] === 1) { m[e] = 2; q.push(e); } }); } return m; };
+      const f = spread(map(0.35), (u, v) => u < 4 || v < 4 || u > W - 5 || v > W - 5); let n = 0; for (let k = 0; k < W * W; k++) if (f[k] === 1) n++; if (n) say(c, n / 4 + ' m2 nobody can walk to');
+      const car = map(1.15), free = (ew) => { const m = car.slice(); for (let v = 0; v < W; v++) for (let u = 0; u < W; u++) if (ew ? v <= 8 || v >= W - 9 : u <= 8 || u >= W - 9) m[v * W + u] = 0; spread(m, (u, v) => (ew ? u : v) === 6); for (let k = 0; k < W; k++) if (m[ew ? k * W + W - 7 : (W - 7) * W + k] === 2) return true; return false; };
+      const had = c.boxes, hadC = c.circles, now = [free(true), free(false)]; if (!now[0] && !now[1]) say(c, 'no way through for a car'); void had; void hadC;
+      const all = spread(car.slice(), (u, v) => u < 4 || v < 4 || u > W - 5 || v > W - 5); let pocket = 0; for (let k = 0; k < W * W; k++) if (all[k] === 1) pocket++; if (pocket > 40) shut.push(key + ' ' + pocket / 4 + ' m2');
+    }
+    // low things: eyes over them, wheels and feet not
+    const low = []; C.chunks.forEach((c) => c.boxes.forEach((e) => { if (e.kind === 'block') low.push(e); })); out.seeOver = low.filter((e) => e.h < 1.1).every((e) => e.low); out.tall = low.filter((e) => e.h >= 1.6).every((e) => !e.low);
+    { const e = low.find((q) => q.low), x = (e.x0 + e.x1) / 2, z = (e.z0 + e.z1) / 2; out.ray = [C.raycast(x, e.z0 - 0.4, x, e.z1 + 0.4), C.raycast(x, e.z0 - 0.4, x, e.z1 + 0.4, true) < 1]; }
+    const sum = () => C.chunks.map((c) => [c.boxes.length, c.circles.length, c.spots.length].join()).join(';'); out.key = sum(); out.bad = bad; out.shut = shut; out.dropped = SW.stream.stats.dropped; return out; });
+  ok(!r.bad.length, r.lots + ' lots, ' + r.solids + ' solid boxes, ' + r.spots + ' places to stand or sit: clear of buildings, trees, bays, jobs and hidden things, all of it on foot and a way through by car ' + r.bad.slice(0, 14).join('; '));
+  ok(!r.shut.length, 'no corner a car could be shut in ' + r.shut.join('; ')); const ids = Object.keys(r.ideas).map((k) => Object.keys(r.ideas[k])), flat = ids.flat(); ok(ids.every((a) => a.length >= 4) && new Set(flat).size === flat.length, 'at least four ideas a district and none in two: ' + JSON.stringify(ids)); ok(r.seeOver && r.tall && r.ray[0] === 1 && r.ray[1], 'low things are looked over and driven into ' + r.ray);
+
+  // ---- people on the blocks
+  const q = await p.evaluate(() => { __sw.start(); B.draw(false); const P = SW.player, out = { idle: 0, sit: 0, max: 0, left: 0, ran: 0, back: 0, on: 0 }; SW.traffic.density = 0; SW.TUNING.pedsAI.idle = 1;
+    P.place(40, 607, 0); B.step(900); let L = SW.peds.list.filter((a) => a.state === 'idle'); out.idle = L.length; out.sit = L.filter((a) => a.sit).length; out.max = SW.peds.list.length; out.cap = SW.TUNING.budget.pedsLow; out.still = L.every((a) => a.vel.x === 0);
+    const b2 = L[0], a = L.slice().sort((x, y) => Math.hypot(y.pos.x - b2.pos.x, y.pos.z - b2.pos.z) - Math.hypot(x.pos.x - b2.pos.x, x.pos.z - b2.pos.z))[0]; a.t = 0; SW.emit('veh:crash', { pos: { x: b2.pos.x + 1, z: b2.pos.z } }, null, 12); __sw.step(2); out.ran = b2.state; out.left = a.state; SW.TUNING.pedsAI.idle = 0; const all = L.slice(), ids = all.map((e) => e.id); all.forEach((e) => { e.t = Math.min(e.t, 1); }); B.step(3600); out.off = all.filter((e, i) => e.id === ids[i] && SW.peds.list.includes(e) && SW.city.surface(e.pos.x, e.pos.z) === 'lot').length; out.err = SW.errors; return out; });
+  ok(q.idle >= 6 && q.sit >= 1 && q.still && q.max <= q.cap, q.idle + ' people on the blocks, ' + q.sit + ' sitting, ' + q.max + ' in all of ' + q.cap); ok(q.ran === 'flee' && q.left === 'walk' && q.off === 0, 'they run from a crash, get up and go when they have had enough, and find the pavement ' + JSON.stringify(q));
+
+  // ---- chases across the blocks: the player drives straight over the middle of a lot, a patrol car behind
+  const h = await p.evaluate(() => { const P = SW.player, out = { units: 0, stuck: [], runs: [] }, C = SW.city; SW.peds.density = 0; SW.TUNING.pedsAI.idle = 0.3;
+    for (const [i, j] of [[0, 6], [1, 9], [2, 5], [5, 0], [5, 1], [2, 1], [4, 2], [5, 4], [3, 5], [6, 4]]) { SW.heat.clear(); const c = C.chunk(i, j); P.place(c.x + 5.5, c.z + 30, 0); B.step(120); SW.vehicles.list.slice().forEach((v) => SW.vehicles.remove(v)); const v = SW.vehicles.spawn('coupe', c.x + 10, c.z + 56, Math.PI / 2, { sim: 'parked' }); SW.vehicles.enter(v); SW.heat.add(2); B.step(240);
+      __sw.press('moveZ', 1); B.step(200); __sw.press('moveZ', 0); const at = SW.heat.units.map((u) => [u, u.pos.x, u.pos.z, 0, 0]); for (let t = 0; t < 12; t++) { B.step(60); at.forEach((a) => { if (!SW.heat.units.includes(a[0])) { a[4] = 1; return; } const x = a[0].pos.x, z = a[0].pos.z; if (Math.hypot(x - a[1], z - a[2]) > 3 || Math.hypot(x - P.pos.x, z - P.pos.z) < 25) { a[1] = x; a[2] = z; a[3] = 0; } else a[3]++; if (a[3] > 6 && !a[4]) a[5] = 1; }); }
+      at.forEach((a) => { out.units++; if (a[5]) out.stuck.push([i, j, Math.round(a[1]), Math.round(a[2])]); }); if (SW.state !== 'play') { SW.game.respawn(); B.step(5); } } out.err = SW.errors; return out; });
+  ok(h.units >= 10 && !h.stuck.length, 'ten chases over the blocks: ' + h.units + ' patrol cars, none left stuck ' + JSON.stringify(h.stuck)); ok(!h.err.length && !p.errs.length, 'no errors ' + JSON.stringify(h.err.concat(p.errs)));
+
+  // ---- drawing: the same solids on High, one mesh a block as before, and no two layers of ground closer than a centimetre
+  const g = await p.evaluate(() => { const C = SW.city, out = { tris: 0, near: 0, gap: 9 }; C.chunks.forEach((c) => { const q = c.props.filter((e) => e.type === 'block'); if (!q.length) return; if (q.length > 1) out.twice = 1; const s = q[0].make(true), ys = [...new Set(s.flat.p.filter((v, i) => i % 3 === 1).map((v) => v.toFixed(3)))].map(Number).sort((a, d) => a - d); for (let k = 1; k < ys.length; k++) out.gap = Math.min(out.gap, ys[k] - ys[k - 1]); if (ys[0] < 0.049 || ys[ys.length - 1] > 0.129) out.high = [c.i, c.j, ys]; out.tris = Math.max(out.tris, s.flat.i.length / 3); out.near = Math.max(out.near, s.solid.i.length / 3); }); SW.stream.prime(300, 600); out.names = SW.R.scene.children.filter((m) => /block/.test(m.name)).length; return out; });
+  ok(!g.twice && !g.names && !g.high && g.gap > 0.0045 && g.tris <= 360 && g.near <= 1500, 'on Low a lot is at most ' + g.tris + ' triangles of ground and ' + g.near + ' of things close by, in the mesh of its block ' + JSON.stringify(g)); await o.ctx.close();
+  const k = await open({ browser: b, save: SAVE }), z = await k.p.evaluate(() => ({ key: SW.city.chunks.map((c) => [c.boxes.length, c.circles.length, c.spots.length].join()).join(';'), low: SW.low, drop: SW.stream.stats.dropped, err: SW.errors })); ok(!z.low && z.key === r.key && !z.drop && !r.dropped && !z.err.length, 'High and Low have the same solid things and the same places to sit');
+  await b.close(); console.log(fails ? 'FAILED: ' + fails : 'all block checks passed'); process.exit(fails ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

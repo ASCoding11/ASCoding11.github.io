@@ -264,13 +264,19 @@
   }
   function markerFor(k) {
     while (pool.length <= k) {
-      const g = new THREE.Group(), ring = new THREE.Mesh(ringGeo, matRing), chev = new THREE.Mesh(chevGeo, matChev);
+      const g = new THREE.Group(), ring = new THREE.Object3D(), chev = new THREE.Object3D();
       ring.position.y = 0.06; ring.scale.set(T.startR, 1, T.startR); ring.renderOrder = 1;
-      chev.position.y = T.chevronY; chev.scale.setScalar(1.4); chev.castShadow = false;
+      chev.position.y = T.chevronY; chev.scale.setScalar(1.4);
       g.add(ring); g.add(chev); g.visible = false; root.add(g);
       pool.push({ g: g, ring: ring, chev: chev, def: null, armed: false, hold: 0, inside: false });
     }
     return pool[k];
+  }
+  /* However many start markers there are, their rings are one draw call and their chevrons another. */
+  const all = [];
+  function drawMarkers() {
+    if (!all.length) for (const q of [[ringGeo, matRing, 'ring'], [chevGeo, matChev, 'chev']]) { const o = new THREE.InstancedMesh(q[0], q[1], 16); o.frustumCulled = false; o.renderOrder = q[2] === 'ring' ? 1 : 0; o.userData.part = q[2]; root.add(o); all.push(o); }
+    for (const o of all) { let n = 0; for (let k = 0; k < pool.length && n < 16; k++) { const m = pool[k]; if (!m.g.visible) continue; m.g.updateMatrixWorld(true); o.setMatrixAt(n++, m[o.userData.part].matrixWorld); } o.count = n; o.visible = n > 0; if (n) o.instanceMatrix.needsUpdate = true; }
   }
   function layout() {
     if (!root) return;
@@ -343,6 +349,7 @@
         const m = pool[k]; m.g.visible = show && !!m.def;
         if (m.g.visible) { m.chev.rotation.y = spin * T.chevronSpin; m.chev.position.y = T.chevronY + Math.sin(spin * 1.6 + k) * 0.35; }
       }
+      drawMarkers();
       const o = M.objective, on = !!(M.active && o && o.x != null);
       beacon.visible = beaconRing.visible = on;
       if (on) {

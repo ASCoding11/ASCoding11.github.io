@@ -193,7 +193,7 @@
       A.notice = n; if ((hostT += dt) > 1) { hostT = 0; hosts(false); }
     },
     frame(dt) {
-      if (gateMesh) { gateOpen = SW.damp(gateOpen, gateShut ? 0 : 1, 5, dt); gateMesh.rotation.y = -1.75 * gateOpen; }
+      if (gateMesh) { gateOpen = SW.damp(gateOpen, gateShut ? 0 : 1, 5, dt); gateMesh.rotation.y = -1.75 * gateOpen; gateMesh.visible = !far(gateMesh.position, 200); }      // 308 triangles nobody can make out from further off
       if (!A.list.length) return;
       const cam = SW.R.camera.position; coneT += dt; const redo = coneT > 0.05; if (redo) coneT = 0;
       for (let i = 0; i < A.list.length; i++) {

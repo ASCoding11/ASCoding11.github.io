@@ -5,6 +5,7 @@
      'walk'   round the block on the sidewalk line (C.sidewalk), keeping right     'wait'  at the kerb for a gap or a red light
      'cross'  over the road to the next block                                     'aside' stepped out of the player's way, looking at them
      'flee'   running from a threat                                               'tumble' 'down' 'getup'  hit by a car: thrown, lying, rising
+     'idle'   on a block, standing or sitting where it was built for that (C.chunks[].spots, js/blocks.js), for a while
      'report' standing still, phone up, calling a crime in
    Nobody dies and nothing stays on the ground: a person who is hit gets up and runs.
 
@@ -12,7 +13,7 @@
    TUNING.peds.reportTime seconds the first to finish emits 'ped:report' (ped, crime) once for that crime; crime is this
    file's own copy { type, x, z, severity, time, reported, src } (src is the object the 'crime' event carried). Scare a
    reporter with a car, or hit them, and that call is never made. witnesses() counts calm people ('walk', 'wait',
-   'cross', 'aside') and anyone already reporting that same crime.
+   'cross', 'aside', 'idle') and anyone already reporting that same crime.
 
    Spawning follows the same rule as traffic (far when the spot is in view, near and hidden when it is not; out of
    view for `grace` seconds before removal). 'peds:spawn' and 'peds:despawn' (ped, info) report each one for tests.
@@ -36,7 +37,8 @@
     hitSpeed: 1.5, throw: 0.55, throwMax: 9, hop: 2.2, hopPerSpeed: 0.1, hopMax: 4.5, gravity: 14,   // m/s to knock down; share of the car's speed kept; m/s; m/s up; per m/s; m/s; m/s2
     lie: 2, lieVar: 1, getUp: 0.7, afterHit: 5,  // s lying, s extra at random, s to rise, s running afterwards
     ejectFlee: 6,                                // s a thrown-out driver runs
-    stuck: 4, stuckOff: 1.2, detour: 6           // s without progress before turning back; s, off the sidewalk, before going round; m
+    stuck: 4, stuckOff: 1.2, detour: 6,          // s without progress before turning back; s, off the sidewalk, before going round; m
+    idle: 0.3, idleFor: 40, idleVar: 60, idleLook: 4       // the chance that somebody new is found on a block and not on the sidewalk; s they stay, s more at random; m at which they look at the player
   };
   /* The kinds of people. speed is times TUNING.peds.walk; top and legs are clothing palette keys; sleeves is the
      chance the arms take the top's colour (else bare). District pedMix weights name these ids. */
@@ -63,7 +65,7 @@
       hitT: -9, touch: 0, cool: 0, offT: 0, stuckT: 0, lx: 0, lz: 0,
       px: 0, pz: 0, pyaw: 0, pph: 0, py: 0, ppitch: 0, parm: 0, cTop: null, cLegs: null, cSkin: null, cHair: null, cArm: null, body: null, newLook: false };
   }
-  const calm = (p) => p.state === 'walk' || p.state === 'wait' || p.state === 'cross' || p.state === 'aside';
+  const calm = (p) => p.state === 'walk' || p.state === 'idle' || p.state === 'wait' || p.state === 'cross' || p.state === 'aside';
 
   // ---- the camera's view (the same test traffic.js uses)
   const view = { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: -1, rx: 1, ry: 0, rz: 0, hx: 0, hz: 1, tan: 1, tanIn: 1, cos: 0, wide: false, px: 0, pz: 0, vx: 0, vz: 0, sp: 0, lx: 0, lz: 0, has: false, player: false };
@@ -264,6 +266,10 @@
     } else stand(p);
     if (p.t <= 0) { p.state = 'walk'; p.cool = A.asideCool; }
   }
+  function idle(p, dt) {
+    const P = SW.player; stand(p); p.t -= dt; if (P && P.pos && !p.sit && SW.dist2(p.pos.x, p.pos.z, P.pos.x, P.pos.z) < A.idleLook * A.idleLook) faceTo(p, P.pos.x, P.pos.z, dt); else p.yaw = SW.dampAng(p.yaw, p.tx, 4, dt);
+    if (p.t <= 0) rejoin(p);
+  }
   function startFlee(p, x, z, secs, threat) {
     if (p.crime) { p.crime = null; } p.pending = null;
     p.state = 'flee'; p.t = secs; p.tx = x; p.tz = z; p.threat = threat || null; p.dodge = 0; p.free = 0; p.side = (p.id & 1) ? 1 : -1; p.brisk = 0;
@@ -359,6 +365,7 @@
       case 'wait': wait(p, dt); break;
       case 'cross': cross(p, dt); break;
       case 'aside': aside(p, dt); break;
+      case 'idle': idle(p, dt); break;
       case 'flee': flee(p, dt); break;
       case 'tumble': tumble(p, dt); break;
       case 'down': down(p, dt); break;
@@ -392,7 +399,7 @@
     p.y = 0; p.vy = 0; p.pitch = 0; p.arm = 0; p.crime = null; p.pending = null; p.ph = rnd() * 6; p.hitT = -9; p.touch = 0; p.cool = 0; p.offT = 0; p.stuckT = 0;
     p.cTop = pick(T.top); p.cLegs = pick(T.legs); p.cSkin = pick(SKIN); p.cHair = pick(HAIR); p.cArm = rnd() < T.sleeves ? p.cTop : p.cSkin;
     p.px = x; p.pz = z; p.pyaw = p.yaw; p.pph = p.ph; p.py = 0; p.ppitch = 0; p.parm = 0;
-    p.newLook = true; list.push(p); return p;
+    p.sit = false; p.newLook = true; list.push(p); return p;
   }
   function note(name, p, why) {
     const dx = p.pos.x - view.x, dz = p.pos.z - view.z;
@@ -428,6 +435,12 @@
     const d = (seen ? TP.spawnSeen + Math.min(15, sp * 0.4) : TP.spawnUnseen) + 1 + rnd() * A.spawnBand;
     const x = view.x + ax * d, z = view.z + az * d;
     const i = Math.floor((x - 8) / CH), j = Math.floor((z - 8) / CH); if (!lotOk(i, j)) return false;
+    const S = C.chunk(i, j).spots; if (S && S.length && rnd() < A.idle) {
+      const s = S[(rnd() * S.length) | 0], see = spotOk(s.x, s.z); if (!see) return false; for (let k = 0; k < list.length; k++) if (SW.dist2(list[k].pos.x, list[k].pos.z, s.x, s.z) < 0.5) return false;
+      for (let k = 0; k < vN; k++) if (SW.dist2(vX[k], vZ[k], s.x, s.z) < 12) return false;
+      const p = create(s.x, s.z, pickType(SW.DISTRICTS[C.district(i, j)].pedMix, rnd())); if (!p) return false; if (p.T.run) { p.type = 'local'; p.T = TYPES.local; p.base = TP.walk; }
+      p.i = i; p.j = j; p.state = 'idle'; p.sit = s.sit; p.t = A.idleFor + rnd() * A.idleVar; p.tx = p.yaw = p.pyaw = s.yaw; note('peds:spawn', p, see === 1 ? 'seen' : 'unseen'); return true;
+    }
     snapTo(C.sidewalk(i, j, rect), x, z);
     const side = snap.side, dir = rnd() < 0.5 ? 1 : -1, sx = side === 0 ? 1 : side === 2 ? -1 : 0, sz = side === 1 ? 1 : side === 3 ? -1 : 0;     // the way dir +1 walks this side
     const off = A.keepRight * dir, qx = snap.x - sz * off, qz = snap.z + sx * off;
@@ -512,7 +525,7 @@
     for (let i = 0; i < n; i++) {
       const p = list[i];
       M.x = SW.lerp(p.px, p.pos.x, alpha); M.z = SW.lerp(p.pz, p.pos.z, alpha); M.y = FOOT + SW.lerp(p.py, p.y, alpha); M.yaw = p.pyaw + SW.angDiff(p.pyaw, p.yaw) * alpha; M.pitch = SW.lerp(p.ppitch, p.pitch, alpha);
-      M.ph = SW.lerp(p.pph, p.ph, alpha); M.speed = Math.sqrt(p.vel.x * p.vel.x + p.vel.z * p.vel.z); M.cycle = cycle(M.speed); M.arm = SW.lerp(p.parm, p.arm, alpha); M.state = p.state; M.fall = p.state === 'getup' ? SW.sat(p.t / A.getUp) : 0; M.spin = SW.time * 22 + p.id;
+      M.ph = SW.lerp(p.pph, p.ph, alpha); M.speed = Math.sqrt(p.vel.x * p.vel.x + p.vel.z * p.vel.z); M.cycle = cycle(M.speed); M.arm = SW.lerp(p.parm, p.arm, alpha); M.state = p.state; M.sit = p.sit && p.state === 'idle'; M.fall = p.state === 'getup' ? SW.sat(p.t / A.getUp) : 0; M.spin = SW.time * 22 + p.id;
       if (p.newLook) { p.newLook = false; K.dress(p.body, p); }
       K.put(p.body, M);
       if (p.state === 'report' && nm < mark.instanceMatrix.count) {       // the marker over somebody calling it in

@@ -1,10 +1,12 @@
-/* Slickwater: things to find. One landmark, four hidden suitcases and a jump or two for each district. A district is one
-   row of DISTRICTS below: the rest of the file is written for any number of rows, so another one is mostly data.
+/* Slickwater: things to find. One landmark, four hidden things of one kind and a jump or two for each district. A district
+   is one row of DISTRICTS below, and a kind of thing one row of KINDS: the rest of the file is written for any number of them.
 
      id         a key of SW.DISTRICTS
      mark       the landmark: { name, line (said the first time somebody comes close), x, z, half (m, half its solid square), h,
-                shape(B, low) }. Seen from far off: one mesh for all of them, always there, with thinner haze (T.haze)
-     cases      four of Barnaby Quill's suitcases: { x, z, yaw, in } (what is in it). Picked up on foot, by walking up to one.
+                shape(B, low),
+                icon(g, x, y, s) (its picture on the maps) }. Seen from far off: one mesh for all of them, always there, with thinner haze (T.haze)
+     kind       a key of KINDS: what is hidden here
+     cases      the four of them: { x, z, yaw, in } (what it says). Picked up on foot, by walking up to one.
                 Never renumber or take one out: the save remembers them by number, from 1
      prize      cash for the fourth, once
      jumps      ramps: { id, name, x, z (the middle of the foot of the ramp), yaw (a quarter turn), len, w, h,
@@ -23,7 +25,7 @@
   const T = SW.TUNING.finds = {
     haze: 0.32,          // share of the real distance that a landmark's haze is worked out from
     reach: 1.7,          // m from a suitcase that picks it up
-    see: 70,             // m, suitcases are drawn within this
+    see: 70,             // m, hidden things are drawn within this
     size: 1.25,          // x the shape's own size (0.72 m wide)
     shakeT: 2.6, shakeFor: 0.55, shake: 0.13,      // s between shakes, s one lasts, rad
     meet: 34,            // m from a landmark where its name comes up
@@ -38,8 +40,8 @@
   // the districts
   // =====================================================================================================
   const DISTRICTS = [
-    { id: 'oldtown', prize: 250,
-      mark: { name: 'The Bent Light', line: 'Three brothers built this lighthouse. None of them were speaking.', x: 89, z: 665, half: 4.4, h: 54, shape: bentLight },
+    { id: 'oldtown', prize: 250, kind: 'suitcase',
+      mark: { name: 'The Bent Light', line: 'Three brothers built this lighthouse. None of them were speaking.', x: 89, z: 665, half: 4.4, h: 54, shape: bentLight, icon: iconTower },
       cases: [
         { x: 83.3, z: 662.6, yaw: -1.9, in: 'Forty socks, all left feet.' },
         { x: 267.2, z: 368.4, yaw: 0.5, in: 'One brick, wrapped with great care.' },
@@ -49,8 +51,32 @@
       jumps: [
         { id: 'old-1', name: 'Kipper Hop', x: 42, z: 564.5, yaw: 0, len: 9.5, w: 5, h: 2, sign: { x: 36.6, z: 498.4 } },
         { id: 'old-2', name: 'Chimney Hop', x: 42, z: 660.5, yaw: 0, len: 9.5, w: 5, h: 2, sign: { x: 47.4, z: 594.4 } }
-      ] }
+      ] },
+    { id: 'docks', prize: 250, kind: 'bottle',
+      mark: { name: 'The Wrong Anchor', line: 'Somebody ordered it in feet. Somebody else built it in metres.', x: 759, z: 87, half: 4.4, h: 46, shape: anchor, icon: iconAnchor },
+      cases: [
+        { x: 753.6, z: 85.2, yaw: -1.7, in: 'Help! I am stuck on an island. The sandwiches are very good.' },
+        { x: 53.4, z: 129.2, yaw: 1.5, in: 'Please return this bottle to the bottle shop. No hurry.' },
+        { x: 339.4, z: 129.4, yaw: 1.6, in: 'If you are reading this, I can finally stop writing them.' },
+        { x: 510.6, z: 185.6, yaw: 1.4, in: 'You may already have won a second bottle.' }
+      ],
+      jumps: [{ id: 'dock-1', name: 'Low Tide Leap', x: 656.5, z: 41, yaw: PI / 2, len: 14, w: 5, h: 1.8, sign: { x: 594.2, z: 47 } }] },
+    { id: 'downtown', prize: 250, kind: 'cactus',
+      mark: { name: 'The Mayor’s Umbrella', line: 'The mayor promised shade for the whole city. It covers one pigeon.', x: 313, z: 217, half: 3.4, h: 62, shape: umbrella, icon: iconUmbrella },
+      cases: [
+        { x: 366.4, z: 341.7, yaw: 0.1, in: 'I gave two weeks of notice. Nobody looked up.' },
+        { x: 654.9, z: 327.2, yaw: 0, in: 'They watered me with coffee. I have not slept since spring.' },
+        { x: 546.6, z: 260, yaw: 1.5, in: 'I was employee of the month. Twice. I am a cactus.' },
+        { x: 429.7, z: 540, yaw: 3.1, in: 'The window seat went to a stapler.' }
+      ],
+      jumps: [{ id: 'mid-1', name: 'Lunch Break', x: 466.5, z: 421, yaw: PI / 2, len: 11, w: 3.6, h: 2.4, sign: { x: 402.6, z: 426 } }] }
   ];
+  /* What is hidden: shape(B), who speaks, what the message at the top says, and the lines for the first and the last of the four. */
+  const KINDS = {
+    suitcase: { shape: suitcase, who: 'Barnaby Quill', toast: 'Lost suitcase: {d} {n} of {m}', first: 'The ferry lost four of my cases. This is one! I have marked your map with where the others might be.', last: 'That is every case. Take this, with my thanks.' },
+    bottle: { shape: bottle, who: 'Message in a bottle', toast: 'Bottle: {d} {n} of {m}', first: 'Dear finder: there are four of us. Your map now shows where the tide might have put the others.', last: 'That is all four. The sea says thank you, and here is what it owed the postman.' },
+    cactus: { shape: cactus, who: 'Runaway desk plant', toast: 'Desk plant: {d} {n} of {m}', first: 'Four of us walked out of the same office. Slowly. Your map shows where the others may have got to.', last: 'All four of us, out in the sun. There was a collection at the office. It is yours.' }
+  };
 
   // =====================================================================================================
   // shapes: plain arrays in stream.js's stamp layout { p, n, c, s, i, count }, flat faces, blocky with cut corners
@@ -123,6 +149,60 @@
     const R = B.oct(x, 44.9, z, 4.45), U = B.oct(x, 46.05, z, 4.45), L0 = B.oct(x, 44.9, z, 2.36), L1 = B.oct(x, 48.5, z, 2.36);
     for (let k = 0; k < 8; k++) { const m = (k + 1) % 8, a = R[k], g = L0[k]; B.box(a[0] - 0.07, 44.9, a[2] - 0.07, a[0] + 0.07, 46.1, a[2] + 0.07); B.box(g[0] - 0.09, 44.9, g[2] - 0.09, g[0] + 0.09, 48.5, g[2] + 0.09, 'du');
       for (const y of [0, 0.55]) for (const o of [c, [a[0] * 3 - x * 2, 46, a[2] * 3 - z * 2]]) { const p0 = [U[k][0], U[k][1] - y, U[k][2]], p1 = [U[m][0], U[m][1] - y, U[m][2]]; B.face([p0, p1, [p1[0], p1[1] - 0.09, p1[2]], [p0[0], p0[1] - 0.09, p0[2]]], o); } void L1; }
+  }
+
+  /* A box between two points, w wide and d deep: spokes, ropes, legs. */
+  function bar(B, a, b, w, sides) {
+    const v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(v[0], v[1], v[2]), u = Math.abs(v[1]) > l * 0.9 ? [1, 0, 0] : [0, 1, 0]; let e = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const m = Math.hypot(e[0], e[1], e[2]); e = e.map((q) => q / m * w / 2);
+    let f = [v[1] * e[2] - v[2] * e[1], v[2] * e[0] - v[0] * e[2], v[0] * e[1] - v[1] * e[0]]; const n = Math.hypot(f[0], f[1], f[2]); f = f.map((q) => q / n * w / 2);
+    const c = sides === 3 ? [[1, -0.6], [-1, -0.6], [0, 1]] : [[1, 1], [-1, 1], [-1, -1], [1, -1]], R = (p) => c.map((q) => [p[0] + e[0] * q[0] + f[0] * q[1], p[1] + e[1] * q[0] + f[1] * q[1], p[2] + e[2] * q[0] + f[2] * q[1]]); B.skin(R(a), R(b), [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]);
+  }
+  /* A turned shape: n flat sides through rings [radius, height] from the bottom up; col(side, ring) sets the colour. */
+  function turn(B, x, z, rings, n, col, off) {
+    const at = (r, k) => { const a = (k + (off === undefined ? 0.5 : off)) * PI * 2 / n; return [x + Math.sin(a) * r[0], r[1], z + Math.cos(a) * r[0]]; }, mid = [x, (rings[0][1] + rings[rings.length - 1][1]) / 2, z];
+    for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < n; k++) { if (col) col(k, i); const a = rings[i], b = rings[i + 1], f = b[0] < 0.02 ? [at(a, k), at(a, k + 1), at(b, k)] : a[0] < 0.02 ? [at(a, k), at(b, k + 1), at(b, k)] : [at(a, k), at(a, k + 1), at(b, k + 1), at(b, k)]; B.face(f, [mid[0], Math.min(mid[1], (a[1] + b[1]) / 2), mid[2]]); }
+  }
+
+  /* The Wrong Anchor: 45 m of ship's anchor, mustard, standing on its crown and set across the corner so that both streets see its
+     shape. Its arms are over the lot, well above anybody's head. */
+  function anchor(B, low) {
+    const k = 1.25, q = Math.SQRT1_2 * k, P = (u, y, t) => [u * q + t * q, 2.4 + (y - 2.4) * k, -u * q + t * q], slab = (pts, t) => {
+      let cu = 0, cy = 0; pts.forEach((p) => { cu += p[0] / pts.length; cy += p[1] / pts.length; }); const o = P(cu, cy, 0);
+      B.face(pts.map((p) => P(p[0], p[1], t)), o).face(pts.map((p) => P(p[0], p[1], -t)), o); pts.forEach((p, i) => { const e = pts[(i + 1) % pts.length]; B.face([P(p[0], p[1], t), P(e[0], e[1], t), P(e[0], e[1], -t), P(p[0], p[1], -t)], o); });
+    };
+    B.col('curb', 1.05, 'paving').box(-4.4, 0, -4.4, 4.4, 1.2, 4.4); B.col('curb', 1.25, 'paving').box(-3.4, 1.2, -3.4, 3.4, 2.4, 3.4);
+    B.col('carE', 1.05, 'plaster'); slab([[-1.5, 2.4], [1.5, 2.4], [1.05, 29.6], [-1.05, 29.6]], 1.3); slab([[-7.6, 25], [7.6, 25], [7.6, 27], [-7.6, 27]], 0.95);
+    for (const s of [-1, 1]) {
+      slab([[s * 1.3, 2.6], [s * 1.3, 6.6], [s * 6.4, 8.2], [s * 7.6, 5.0]], 1.15); slab([[s * 6.4, 8.2], [s * 7.6, 5.0], [s * 11.4, 11.4], [s * 9.2, 12.4]], 1.0);
+      B.col('ink', 1.5, 'plaster'); slab([[s * 6.6, 12.6], [s * 13.2, 10.3], [s * 12.2, 17.6]], 1.1); slab([[s * 7.6, 24.6], [s * 9.2, 24.6], [s * 9.2, 27.4], [s * 7.6, 27.4]], 1.3); B.col('carE', 1.05, 'plaster');
+    }
+    const N = 8, R = (r, k) => { const a = (k + 0.5) * PI * 2 / N; return [Math.sin(a) * r, 32.6 + Math.cos(a) * r]; }; for (let k = 0; k < N; k++) slab([R(3.9, k), R(3.9, k + 1), R(2.3, k + 1), R(2.3, k)], 0.75);
+    if (low) return;
+    B.col('steel', 0.9, 'metal'); for (let k = 0; k < 6; k++) { const y = 29.4 - k * 3.3, u = 2.6 + (k & 1) * 0.5; bar(B, P(u, y, 1.5), P(u + 0.5, y - 3.0, 1.5 + (k & 1) * 0.3), 0.7); }      // a few links of the chain that was also in metres
+    B.col('paper', 1).box(-1.3, 1.35, 3.4, 1.3, 2.2, 3.5, 'db'); B.col('ink', 1.5).box(-1.0, 1.85, 3.5, 0.8, 1.98, 3.52, 'dbulr').box(-1.0, 1.6, 3.5, 0.3, 1.72, 3.52, 'dbulr');
+  }
+
+  /* The Mayor's Umbrella: a plum and cream umbrella on a pole as tall as the towers, standing on its own handle. */
+  function umbrella(B, low) {
+    B.col('curb', 1.05, 'paving').box(-3.4, 0, -3.4, 3.4, 1.4, 3.4); B.col('curb', 1.2, 'paving').box(-2.5, 1.4, -2.5, 2.5, 2.2, 2.5);
+    B.col('brick', 0.8, 'plaster'); bar(B, [0, 2, 0], [0, 10, 0], 2.6); B.col('carE', 1); bar(B, [0, 10, 0], [0, 11.2, 0], 3); B.col('ink', 1.7, 'plaster'); bar(B, [0, 11.2, 0], [0, 56, 0], 1.5);
+    const plum = (k) => (k & 1 ? B.col('wallF', 1, 'plaster') : B.col('pntPlum', 1.35, 'plaster')), n = 8; turn(B, 0, 0, [[16.5, 43.4], [14.2, 49.6], [8.6, 54.4], [0, 57]], n, plum, 0);
+    for (let k = 0; k < n; k++) { const a = k * PI * 2 / n, b = (k + 1) * PI * 2 / n, P = (r, y, t) => [Math.sin(t) * r, y, Math.cos(t) * r]; if (k & 1) B.col('wallF', 0.62); else B.col('pntPlum', 0.8); B.face([P(16.5, 43.4, a), P(16.5, 43.4, b), P(0.7, 52, b), P(0.7, 52, a)], [0, 60, 0]); }      // from below, where most people see it
+    B.col('carE', 1.1); bar(B, [0, 56.7, 0], [0, 62, 0], 0.9);
+    if (low) return;
+    B.col('ink', 1.7); for (let k = 0; k < n; k++) { const a = k * PI * 2 / n; bar(B, [Math.sin(a) * 0.7, 37.5, Math.cos(a) * 0.7], [Math.sin(a) * 11.6, 45.9, Math.cos(a) * 11.6], 0.3, 3); B.col('carE', 1); const x = Math.sin(a) * 16.5, z = Math.cos(a) * 16.5; B.box(x - 0.25, 42.9, z - 0.25, x + 0.25, 43.5, z + 0.25, ''); B.col('ink', 1.7); }
+    B.col('steel', 1).box(1.5, 2.2, 1.5, 1.95, 2.55, 2.1, '').box(1.6, 2.5, 1.95, 1.85, 2.75, 2.2, ''); B.col('carE', 1).box(1.68, 2.58, 2.2, 1.77, 2.64, 2.3, '');      // the pigeon
+  }
+
+  /* The other hidden things. All about the size of a suitcase, local +Z their front. */
+  function bottle(B) {
+    turn(B, 0, 0, [[0.15, 0], [0.18, 0.05], [0.18, 0.36], [0.065, 0.5], [0.065, 0.62]], 6, () => B.col('ok', 0.85, 'glass')); B.col('brick', 1.1).box(-0.055, 0.6, -0.055, 0.055, 0.7, 0.055);
+    B.col('paper', 1.05).box(-0.11, 0.1, 0.12, 0.11, 0.32, 0.175, 'b'); B.col('carA', 1).box(-0.115, 0.18, 0.12, 0.115, 0.23, 0.182, 'b');
+  }
+  function cactus(B) {
+    B.col('brick', 1.15); turn(B, 0, 0, [[0.13, 0], [0.21, 0.28], [0, 0.27]], 6); B.col('ok', 0.6, 'leaf'); turn(B, 0, 0, [[0.11, 0.26], [0.13, 0.62], [0.08, 0.72], [0, 0.74]], 5);
+    for (const s of [-1, 1]) B.box(s * 0.12 + (s < 0 ? -0.11 : 0), 0.42 + s * 0.04, -0.04, s * 0.12 + (s < 0 ? 0 : 0.11), 0.49 + s * 0.04, 0.04).box(s * 0.23 - 0.04, 0.42 + s * 0.04, -0.04, s * 0.23 + 0.04, 0.61 + s * 0.05, 0.04);
+    B.col('accent', 1).box(-0.05, 0.72, -0.05, 0.05, 0.79, 0.05); B.col('carA', 1).face([[-0.045, 0.56, 0.135], [0.045, 0.56, 0.135], [0, 0.5, 0.14]], [0, 0.5, 0]).face([[0, 0.53, 0.145], [0.05, 0.36, 0.135], [0, 0.31, 0.135], [-0.05, 0.36, 0.135]], [0, 0.4, 0]);      // still in its office tie
   }
 
   /* One of Barnaby Quill's cases: mustard, two straps, a cream label, a handle. Local +Z is the side with the label. */
@@ -251,31 +331,38 @@
   // =====================================================================================================
   // finding things
   // =====================================================================================================
-  const F = SW.finds = { list: DISTRICTS, count: DISTRICTS.reduce((a, d) => a + d.cases.length, 0), got: (id) => (S.got[id] || []).length, total: () => DISTRICTS.reduce((a, d) => a + S.got[d.id].length, 0) };
-  let mesh = null, marks = null, side = null, dirty = true, wasMap = false, look = 0, view = null, viewM = null, ball = null, m4 = null, qt = null, eu = null, v3 = null, sc = null;
+  const F = SW.finds = { list: DISTRICTS, kinds: KINDS, Builder: Builder, count: DISTRICTS.reduce((a, d) => a + d.cases.length, 0), got: (id) => (S.got[id] || []).length, total: () => DISTRICTS.reduce((a, d) => a + S.got[d.id].length, 0) };
+  let marks = null, side = null, dirty = true, wasMap = false, look = 0, view = null, viewM = null, ball = null, m4 = null, qt = null, eu = null, v3 = null, sc = null;
   function found(d, n) {
-    const first = F.total() === 0, g = S.got[d.id]; g.push(n); dirty = true; const all = g.length === d.cases.length, pay = all && !S.paid[d.id], where = SW.T(SW.DISTRICTS[d.id].name);
+    const g = S.got[d.id], first = !g.length, K = KINDS[d.kind]; g.push(n); dirty = true; const all = g.length === d.cases.length, pay = all && !S.paid[d.id], where = SW.T(SW.DISTRICTS[d.id].name);
     if (pay) { S.paid[d.id] = 1; SW.save.cash = (SW.save.cash | 0) + d.prize; if (SW.player) SW.player.cash = SW.save.cash; }
     SW.store(); if (SW.audio) SW.audio.play('objective');
     if (SW.hud) {
-      SW.hud.toast(SW.T('Lost suitcase: {d} {n} of {m}', { d: where, n: g.length, m: d.cases.length }), 4);
+      SW.hud.toast(SW.T(K.toast, { d: where, n: g.length, m: d.cases.length }), 4);
       if (!(SW.mission && SW.mission.active)) {
-        SW.hud.say('Barnaby Quill', d.cases[n - 1].in);
-        if (first) SW.hud.say('Barnaby Quill', 'The ferry lost twenty of my cases. This is one! I have marked your map with where the others might be.');
-        if (all) SW.hud.say('Barnaby Quill', 'That is every case from this part of town. Take this, with my thanks.');
+        SW.hud.say(K.who, d.cases[n - 1].in);
+        if (first) SW.hud.say(K.who, K.first);
+        if (all) SW.hud.say(K.who, K.last);
       }
     }
-    SW.emit('finds:found', d, n); if (pay) SW.emit('cash', d.prize, SW.save.cash); if (all) SW.emit('finds:done', d);      // all twenty: F.total() === F.count, once the other districts are here
+    SW.emit('finds:found', d, n); if (pay) SW.emit('cash', d.prize, SW.save.cash); if (all) SW.emit('finds:done', d);
   }
 
-  // ---- the maps: a small tower for a landmark, a wedge for a ramp, and once one case has turned up a ? on the blocks the rest are in
-  const tower = (g, x, y, s) => { const P = SW.PAL; g.beginPath(); g.moveTo(x - 4 * s, y + 7 * s); g.lineTo(x + 4 * s, y + 7 * s); g.lineTo(x + 2.4 * s, y - 5 * s); g.lineTo(x, y - 9 * s); g.lineTo(x - 2.4 * s, y - 5 * s); g.closePath(); g.lineWidth = 3 * s; g.strokeStyle = P.ink; g.lineJoin = 'round'; g.stroke(); g.fillStyle = P.wallF; g.fill(); g.fillStyle = P.carA; g.fillRect(x - 3.7 * s, y + 3.6 * s, 7.4 * s, 3.4 * s); g.fillRect(x - 2.9 * s, y - 3 * s, 5.8 * s, 3.4 * s); };
-  const wedge = (g, x, y, s) => { const P = SW.PAL; g.beginPath(); g.moveTo(x - 5 * s, y + 3.5 * s); g.lineTo(x + 5 * s, y + 3.5 * s); g.lineTo(x + 5 * s, y - 4 * s); g.closePath(); g.lineWidth = 3 * s; g.strokeStyle = P.ink; g.lineJoin = 'round'; g.stroke(); g.fillStyle = P.carE; g.fill(); };
+  // ---- the maps: a small picture of a landmark, a wedge for a ramp, and once one of a kind has turned up a ? on the blocks the rest are in
+  /* Outline, then parts: pts are numbers x, y in a box about 16 high round (0, 0), y down. */
+  function ink(g, x, y, s, parts) {
+    const P = SW.PAL, go = (p) => { g.beginPath(); for (let i = 0; i < p.length; i += 2) g[i ? 'lineTo' : 'moveTo'](x + p[i] * s, y + p[i + 1] * s); g.closePath(); }; g.lineJoin = 'round'; g.lineWidth = 3 * s; g.strokeStyle = P.ink;
+    for (const q of parts) { go(q[1]); g.stroke(); } for (const q of parts) { go(q[1]); g.fillStyle = P[q[0]]; g.fill(); }
+  }
+  function iconTower(g, x, y, s) { ink(g, x, y, s, [['wallF', [-4, 7, 4, 7, 2.4, -5, 0, -9, -2.4, -5]], ['carA', [-3.8, 7, 3.8, 7, 3.4, 3.6, -3.4, 3.6]], ['carA', [-2.9, 0.4, 2.9, 0.4, 2.6, -3, -2.6, -3]]]); }
+  function iconAnchor(g, x, y, s) { ink(g, x, y, s, [['carE', [-1.3, -8, 1.3, -8, 1.3, -5, 5, -5, 5, -2.6, 1.3, -2.6, 1.3, 4.6, 4.4, 3, 3.4, 1.6, 7.6, 0, 7.4, 4.6, 0, 8.4, -7.4, 4.6, -7.6, 0, -3.4, 1.6, -4.4, 3, -1.3, 4.6, -1.3, -2.6, -5, -2.6, -5, -5, -1.3, -5]]]); }
+  function iconUmbrella(g, x, y, s) { ink(g, x, y, s, [['wallF', [-0.9, -2, 0.9, -2, 0.9, 8, -0.9, 8]], ['pntPlum', [-8, 0, -6.4, -5, 0, -8.6, 6.4, -5, 8, 0]], ['wallF', [-3, 0, -2, -7.4, 0, -8.6, 2, -7.4, 3, 0]]]); }
+  function wedge(g, x, y, s) { ink(g, x, y, s, [['carE', [-5, 3.5, 5, 3.5, 5, -4]]]); }
   F.marks = (g, X, Y, dp, big) => {
     for (const d of DISTRICTS) {
       for (const j of d.jumps || []) wedge(g, X(j.x, j.z), Y(j.x, j.z), dp);
       if (big && S.got[d.id].length) d.cases.forEach((c, i) => { if (S.got[d.id].indexOf(i + 1) >= 0) return; const k = C.chunkAt(c.x, c.z), x = X(k.x + 56, k.z + 56), y = Y(k.x + 56, k.z + 56); g.font = 15 * dp + "px 'Archivo Black','Arial Black',Impact,sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4 * dp; g.strokeStyle = SW.PAL.ink; g.strokeText('?', x, y); g.fillStyle = SW.PAL.carE; g.fillText('?', x, y); });
-      if (d.mark) tower(g, X(d.mark.x, d.mark.z), Y(d.mark.x, d.mark.z), dp * (big ? 1.1 : 1.2));
+      if (d.mark) d.mark.icon(g, X(d.mark.x, d.mark.z), Y(d.mark.x, d.mark.z), dp * (big ? 1.1 : 1.2));
     }
   };
   /* The list beside the big map. */
@@ -284,9 +371,9 @@
   }
   function fill() {
     if (!side) return; dirty = false; const row = (kind, a, b, done) => '<div class="mf' + (done ? ' done' : '') + '"><i class="mf-' + kind + '"></i><span>' + a + '</span><b class="num">' + b + '</b></div>', T2 = SW.T;
-    side.innerHTML = '<h3>' + T2('Lost suitcases') + '</h3>' + DISTRICTS.map((d) => row('case', T2(SW.DISTRICTS[d.id].name), T2('{n} of {m}', { n: F.got(d.id), m: d.cases.length }), F.got(d.id) === d.cases.length)).join('') +
+    side.innerHTML = '<h3>' + T2('Hidden things') + ' <b class="num">' + T2('{n} of {m}', { n: F.total(), m: F.count }) + '</b></h3>' + DISTRICTS.map((d) => row(d.kind, T2(SW.DISTRICTS[d.id].name), T2('{n} of {m}', { n: F.got(d.id), m: d.cases.length }), F.got(d.id) === d.cases.length)).join('') +
       '<h3>' + T2('Jumps') + '</h3>' + ramps.map((r) => row('jump', T2(r.name), J.best(r.id) ? T2('{n} m', { n: J.best(r.id).toFixed(1) }) : '–')).join('') +
-      '<h3>' + T2('Landmarks') + '</h3>' + DISTRICTS.filter((d) => d.mark).map((d) => row('mark', T2(d.mark.name), '')).join('');
+      '<div class="mf-marks"><h3>' + T2('Landmarks') + '</h3>' + DISTRICTS.filter((d) => d.mark).map((d) => row('mark', T2(d.mark.name), '')).join('') + '</div>';
   }
 
   // =====================================================================================================
@@ -308,23 +395,25 @@
     const B = Builder(); marks = [];
     DISTRICTS.forEach((d) => { if (!d.mark) return; const m = d.mark, a = B.i.length, k = B.count; m.shape(B, SW.low); for (let i = k; i < B.count; i++) { B.p[i * 3] += m.x; B.p[i * 3 + 2] += m.z; } marks.push({ x: m.x, z: m.z, h: m.h, a: a, b: B.i.length, tris: (B.i.length - a) / 3 }); });
     F.towers = new THREE.Mesh(geometry(B), farMaterial()); F.towers.name = 'sw-landmarks'; F.towers.matrixAutoUpdate = false; F.towers.frustumCulled = false; F.towers.castShadow = F.towers.receiveShadow = !SW.low; SW.R.scene.add(F.towers); F.marksDrawn = marks;
-    const K = Builder(); suitcase(K); mesh = F.mesh = new THREE.InstancedMesh(geometry(K), SW.R.vc, F.count); mesh.name = 'sw-cases'; mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = !SW.low; mesh.count = 0; mesh.visible = false; SW.R.scene.add(mesh);
+    F.meshes = {}; for (const k in KINDS) {
+      const K = Builder(); KINDS[k].shape(K); const m = F.meshes[k] = new THREE.InstancedMesh(geometry(K), SW.R.vc, 4); m.name = 'sw-finds'; m.frustumCulled = false; m.castShadow = m.receiveShadow = !SW.low; m.count = 0; m.visible = false; SW.R.scene.add(m);
+    }
     panel();
   }
   function frame() {
     const E = SW.R.camera, c = E.position; E.updateMatrixWorld(); view.setFromProjectionMatrix(viewM.multiplyMatrices(E.projectionMatrix, E.matrixWorldInverse));
     let a = -1, b = 0; for (let i = 0; i < marks.length; i++) { const m = marks[i]; ball.center.set(m.x, m.h / 2, m.z); ball.radius = m.h / 2 + 3; if (!view.intersectsSphere(ball)) continue; if (a < 0) a = m.a; b = m.b; }
     F.towers.visible = a >= 0; if (a >= 0) F.towers.geometry.setDrawRange(a, b - a);
-    let n = 0; const calm = SW.settings.reduceMotion;
+    const calm = SW.settings.reduceMotion;
     for (let i = 0; i < DISTRICTS.length; i++) {
-      const d = DISTRICTS[i], g = S.got[d.id];
+      const d = DISTRICTS[i], g = S.got[d.id], mesh = F.meshes[d.kind]; let n = 0;
       for (let k = 0; k < d.cases.length; k++) {
         const q = d.cases[k]; if (SW.dist2(q.x, q.z, c.x, c.z) > T.see * T.see || g.indexOf(k + 1) >= 0) continue; ball.center.set(q.x, 0.4, q.z); ball.radius = 0.8; if (!view.intersectsSphere(ball)) continue;
         const t = (SW.time + k * 0.7) % T.shakeT, w = calm || t > T.shakeFor ? 0 : Math.sin(t * 38) * T.shake * (1 - t / T.shakeFor);      // something inside is in a hurry to be found
         eu.set(0, q.yaw, w); qt.setFromEuler(eu); v3.set(q.x, 0.04 + Math.abs(w) * 0.35, q.z); m4.compose(v3, qt, sc); mesh.setMatrixAt(n++, m4);
       }
+      mesh.visible = n > 0; mesh.count = n; if (n) mesh.instanceMatrix.needsUpdate = true;
     }
-    mesh.visible = n > 0; mesh.count = n; if (n) mesh.instanceMatrix.needsUpdate = true;
     const open = !!(SW.hud && SW.hud.mapOpen && SW.hud.mapOpen()); if (side && (open && !wasMap || (open && dirty))) fill(); wasMap = open;
   }
   function step(dt) {

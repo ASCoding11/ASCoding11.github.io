@@ -432,7 +432,7 @@
     if (ez < m && dz < 0) f = Math.min(f, (z - m) / (z - ez)); if (ez > W - m && dz > 0) f = Math.min(f, (W - m - z) / (ez - z));
     if (f < 0) f = 0;
     ex = x + dx * len * f; ez = z + dz * len * f;
-    return len * f * C.raycast(x, z, ex, ez);
+    return len * f * C.raycast(x, z, ex, ez, true);
   }
 
   /* Within directR with a clear line: where to aim and how fast, by the level's tactic. Sets T.x, T.z, T.vmax and

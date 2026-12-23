@@ -180,14 +180,15 @@
     return any ? hit : null;
   };
   /* Line of sight on the ground plane against building boxes only. Returns the fraction 0..1 along the segment where
-     it first meets a building, or 1 when it is clear. (C.sees is the same as a yes or no.) */
-  C.raycast = (x0, z0, x1, z1) => {
+     it first meets a building, or 1 when it is clear. (C.sees is the same as a yes or no.) low: planters, tables and other things
+     nobody has to look round (box.low, blocks.js) are in the way too: for something on wheels. */
+  C.raycast = (x0, z0, x1, z1, low) => {
     let best = 1; const dx = x1 - x0, dz = z1 - z0;
     const i0 = Math.floor(Math.min(x0, x1) / CH), i1 = Math.floor(Math.max(x0, x1) / CH), j0 = Math.floor(Math.min(z0, z1) / CH), j1 = Math.floor(Math.max(z0, z1) / CH);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const ch = C.chunk(i, j); if (!ch) continue;
       for (let k = 0; k < ch.boxes.length; k++) {
-        const b = ch.boxes[k]; if (b.open) continue; let t0 = 0, t1 = best;
+        const b = ch.boxes[k]; if (b.open || (b.low && !low)) continue; let t0 = 0, t1 = best;
         if (Math.abs(dx) < 1e-9) { if (x0 < b.x0 || x0 > b.x1) continue; }
         else { let a = (b.x0 - x0) / dx, c = (b.x1 - x0) / dx; if (a > c) { const s = a; a = c; c = s; } if (a > t0) t0 = a; if (c < t1) t1 = c; if (t0 > t1) continue; }
         if (Math.abs(dz) < 1e-9) { if (z0 < b.z0 || z0 > b.z1) continue; }

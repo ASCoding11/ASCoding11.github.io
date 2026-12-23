@@ -463,16 +463,18 @@ To add a look: add it to `LOOKS`, paint the parts that differ from person to per
 
 ## Things to find (finds.js)
 
-One landmark, four hidden suitcases and a jump or two for each district, as one row each of `DISTRICTS` in `js/finds.js`. Only the
-Old Quarter is built (a trial, December 2026). Another district is a row and a landmark shape; the save, the maps, the drawing,
-the pay and `tests/finds-check.js` go through the rows.
+One landmark, four hidden things of one kind and a jump or two for each district, as one row each of `DISTRICTS` in `js/finds.js`, with
+what is hidden as a row of `KINDS` (its shape, who speaks, the lines). Built: the Old Quarter, the docks and Midtown. Another district is
+a row, a landmark shape with its map icon and a kind of thing; the save, the maps, the drawing, the pay and `tests/finds-check.js` go
+through the rows.
 
-- **The landmark.** The Bent Light, a lighthouse in the middle of town, 54 m, three blocks that lean three ways, on the empty corner of
-  lot (0, 6): so near the crossroads that it shows down two streets the length of the city. All landmarks are one mesh (one draw call,
-  at most 320 triangles each on Low) in the city's material with thinner haze (`TUNING.finds.haze`). The top of it can be seen from 98%
+- **The landmarks.** The Wrong Anchor (docks, 46 m, mustard, on the corner of lot (7, 0)), The Mayor's Umbrella (Midtown, 62 m, plum and cream, lot
+  (3, 2)) and The Bent Light, a lighthouse in the middle of town, 54 m, three blocks that lean three ways, on the empty corner of
+  lot (0, 6). Each is so near a crossroads that it shows down two streets the length of the city, and has an outline and a colour of its own. All landmarks are one mesh (one draw call,
+  at most 320 triangles each on Low) in the city's material with thinner haze (`TUNING.finds.haze`). The top of the lighthouse can be seen from 98%
   of the road within 100 m, 63% at 100 to 250 m and 37% at 250 to 400 m (worked out from the buildings, trees left out). It is solid
   (`kind: 'find'` in the chunk's boxes, not in `buildings`), so walls, sight and people know of it and the far backdrop does not draw it.
-- **The suitcases.** Barnaby Quill's lost luggage: picked up on foot, each says what was in it. The first one marks the blocks the others
+- **The hidden things.** Barnaby Quill's lost suitcases, messages in bottles, desk plants that walked out of an office: picked up on foot, each says something. The first of a district marks the blocks the others
   are in on the big map. The fourth pays the district's prize, once (`paid`). `finds:done` and `SW.finds.total()` are there for
   whatever finding all twenty will do. Never renumber one.
 - **The jump.** The rest of the game is flat; a car also has `veh.up` (m), `veh.vy`, `veh.tilt` and `veh.air`, which only `SW.jumps`
@@ -485,13 +487,33 @@ the pay and `tests/finds-check.js` go through the rows.
 - **The save** is `SW.save.hints.finds` (its shape is at the top of the file): inside `hints` because a copy of the game from before it
   keeps all of that and would drop a new field at the top, and with it the note that a prize is paid.
 - `{ type: 'stamp', x, z, yaw, stamp }` is a prop: any ready shape, drawn into its chunk's mesh by stream.js.
-- It was paid for by the sky dome, now 224 triangles instead of 960 on both looks: its shader works from each pixel's direction, so the
+- The first district was paid for by the sky dome, now 224 triangles instead of 960 on both looks: its shader works from each pixel's direction, so the
   picture is the same.
+
+## The ground of the blocks (blocks.js)
+
+What is on the bare ground, in `js/blocks.js` and nowhere else. Built for the Old Quarter, the docks and Midtown.
+
+- **`GROUND`**: a pattern on every lot of a district (chequered paving with brick bands; concrete with tarred joints, stains and a yellow line; bands of
+  granite), 6 cm up: over the lot's own ground, under the bays, the paving round buildings and the named places. Every layer
+  of ground is at least 5 mm from the next (`blocks-check.js`), which at the grazing angles of a street is metres along the ray, so nothing flickers.
+- **`BLOCKS`**: one idea a lot, in rectangles worked out from the lot: 3 m from walls, off bays, trees, jobs, hidden things and the way to and from
+  every ramp, 4 m from one another. An idea belongs to one district: laundry, market, orange garden, cafe, boules and fountain; boats on trestles, buoys,
+  ropes and chain, pallets, a sail being mended and berths; planters, desks outdoors, court, pool, giant chess and giant stationery.
+- An idea is one function, run at load for what is solid and where people may be, and again when the lot is drawn. What is solid does not depend on Low.
+- **Solid**: `box.low` (under 1.1 m) stops feet and wheels but not `C.sees`, cameras or guards; `C.raycast(..., true)` counts it, which is
+  what the patrol's cars feel their way with.
+- **Drawing**: a `{ type: 'block', make(low) }` prop: ground in the FLAT layer, things in SOLID and small things in PROPS, all in the lot's own
+  mesh, so not a draw call more. On Low the things are in the close-up layer, shown within `TUNING.stream2.lowIn` (62 m) of the lot.
+- **People**: `chunk.spots`; three in ten of the people who appear are found on one ('idle' in peds.js, sitting or standing, for 40 to 100 s) and not on the
+  sidewalk, inside the same limit on how many. They witness, report, run and are knocked over like anybody else, then walk off along the sidewalk.
+- **What paid for it on Low**: trees a block away are a simpler shape (a quarter of the triangles), every job's start ring is one instanced draw and every
+  chevron another, the impound yard's gate is not drawn beyond 200 m, and the lit lenses of the traffic lights have six sides.
 
 ## Checks
 
 From the repo root with `python3 -m http.server 8801` running: `BASE=http://localhost:8801 node
 e63334287a3deaa3/slickwater/tests/<name>-check.js` for `stream`, `vehicle`, `player`, `traffic`, `peds`, `heat`,
-`mission`, `finds`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
+`mission`, `finds`, `blocks`, `hud`, `audio`, `music`, `low` (Low graphics) and `locker` (parts: `looks horns rules garage earned shop screen`). `again` holds what replays pay, "Try again" and jobs left unfinished. Each exits 1 on a failure. `vehicle-check.js` includes the handling routine: a bot
 drives a fixed 864 m loop and reports lap time, wall hits and spin-outs for every vehicle type; run it before and
 after any handling change and keep the numbers in that file's header. The sound mix has been measured, not heard.

@@ -38,6 +38,7 @@
     beach: 36,            // m, width of the north beach
     shoreSee: 430,        // m, how near the harbour or the beach the ships, cranes and parasols are drawn
     lowSee: { ship: 385, crane: 385, boat: 300, parasol: 240, back: 8 },      // the same on Low, for each one by itself: m from the camera, and m further before it goes again
+    lowIn: 62, lowOut: 70,   // m, the same on Low, where only trees and what stands on the blocks (blocks.js) have a close-up layer
     nearIn: 24, nearOut: 30, // m from the camera to a chunk's edge, where it gains and loses its close-up layers
     maxVerts: 131072      // vertices in the shared build buffers (one chunk uses about a tenth of this)
   };
@@ -255,7 +256,7 @@
     else if (district === 'heights' || district === 'park') { a = K.grass; c = K.sand; t = district === 'park' ? 0 : 0.12; }
     LC[0] = a[0] + (c[0] - a[0]) * t; LC[1] = a[1] + (c[1] - a[1]) * t; LC[2] = a[2] + (c[2] - a[2]) * t; return LC;
   }
-  function lotSurf(district) { const S = SF(); return district === 'heights' || district === 'park' ? S.grass : district === 'oldtown' ? S.sand : S.paving; }
+  function lotSurf(district) { const S = SF(); return district === 'heights' || district === 'park' ? S.grass : S.paving; }
   const FD = [0, 0, 0, 0]; let FRONT = -1;      // FRONT: a building placed by hand (sites.js) says which face has the doors
   function mainFace(x0, z0, x1, z1) {      // the face nearest the street (chunk coordinates); FD holds each face's distance
     FD[0] = z0 - RD; FD[1] = CH - x1; FD[2] = CH - z1; FD[3] = x0 - RD;
@@ -363,7 +364,7 @@
     const v = 0.9 + hh * 0.2, w = 0.94 + ((hh * 31) % 1) * 0.14;                         // every tree its own green
     const near = palm ? PR.palms : PR.trees, away = palm ? PR.palmsFar : PR.treesFar, sy = palm ? 1 : 0.94 + ((hh * 57) % 1) * 0.14;
     if (palm) xf(lx, 0, lz, p.yaw, 0.95 + hh * 0.3); else xf(lx, 0, lz, p.yaw + hh * 6.28, s);
-    if (!LOW) { layer(PROPS); put(near[pick % near.length], v * w, v, v * (2 - w), sy); layer(FAR); }
+    layer(PROPS); put(near[pick % near.length], v * w, v, v * (2 - w), sy); layer(FAR);
     put(away[pick % away.length], v * w, v, v * (2 - w), sy); layer(SOLID);
     xf0();
   }
@@ -405,7 +406,7 @@
   }
   function pave(p, ch) { layer(FLAT); if (p.key === 'road') col(K.road, 1.1); else mix(K[p.key] || K.walk, K.walk, 0.35); top(p.x0 - ch.x, p.z0 - ch.z, p.x1 - ch.x, p.z1 - ch.z, WY + 0.05); layer(SOLID); }
   const PSTEP = 6;                        // props drawn in one step of a job
-  function props(ch, from) { for (let k = from; k < Math.min(from + PSTEP, ch.props.length); k++) { const p = ch.props[k]; if (p.type === 'lamp') lamp(p, ch); else if (p.type === 'tree') tree(p, ch); else if (p.type === 'bench') bench(p, ch); else if (p.type === 'signal') signal(p, ch); else if (p.type === 'sign') sign(p, ch); else if (p.type === 'pave') pave(p, ch); else if (p.type === 'stamp') { xf(p.x - ch.x, 0, p.z - ch.z, p.yaw, 1); put(p.stamp); xf0(); } } }      // stamp: a ready shape somebody else made (finds.js: the ramps)
+  function props(ch, from) { for (let k = from; k < Math.min(from + PSTEP, ch.props.length); k++) { const p = ch.props[k]; if (p.type === 'lamp') lamp(p, ch); else if (p.type === 'tree') tree(p, ch); else if (p.type === 'bench') bench(p, ch); else if (p.type === 'signal') signal(p, ch); else if (p.type === 'sign') sign(p, ch); else if (p.type === 'pave') pave(p, ch); else if (p.type === 'block') { const q = p.make(LOW); xf(0, 0, 0, 0, 1); layer(FLAT); put(q.flat); layer(LOW ? PROPS : SOLID); put(q.solid); if (!LOW) { layer(PROPS); put(q.near); } layer(SOLID); xf0(); } else if (p.type === 'stamp') { xf(p.x - ch.x, 0, p.z - ch.z, p.yaw, 1); put(p.stamp); xf0(); } } }      // stamp: a ready shape somebody else made (finds.js: the ramps)
 
   // ---- buildings (chunk coordinates)
   const ACC = ['awning', 'accent', 'carE', 'patrolBand'];
@@ -846,7 +847,7 @@
     else { shoreS.visible = c.z < T2.shoreSee; shoreN.visible = c.z > W - T2.shoreSee; }
     for (let n = 0; n < meshes.length; n++) {
       const m = meshes[n]; if (!m) continue;
-      const dx = Math.max(0, m.position.x - c.x, c.x - m.position.x - CH), dz = Math.max(0, m.position.z - c.z, c.z - m.position.z - CH), d = Math.max(Math.sqrt(dx * dx + dz * dz), c.y - 40), near = !SW.low && d < (m.userData.near ? T2.nearOut : T2.nearIn);
+      const dx = Math.max(0, m.position.x - c.x, c.x - m.position.x - CH), dz = Math.max(0, m.position.z - c.z, c.z - m.position.z - CH), d = Math.max(Math.sqrt(dx * dx + dz * dz), c.y - 40), near = d < (SW.low ? (m.userData.near ? T2.lowOut : T2.lowIn) : m.userData.near ? T2.nearOut : T2.nearIn);
       if (m.userData.near !== near) { m.userData.near = near; drawRange.call(m); }
     }
   }
@@ -896,7 +897,7 @@
   // ---- the lit lens of every traffic light near the target: one InstancedMesh, written again only when a light changes
   const LENS = { mesh: null, max: 4 * (2 * TS.load + 1) * (2 * TS.load + 1), key: -1, at: -9, n: -1, m: new THREE.Matrix4(), q: new THREE.Quaternion(), p: new THREE.Vector3(), s: new THREE.Vector3(1, 1, 1), up: new THREE.Vector3(0, 1, 0), col: null };
   function lensInit() {
-    LENS.mesh = new THREE.InstancedMesh(new THREE.CircleGeometry(SIG.r, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }), LENS.max);
+    LENS.mesh = new THREE.InstancedMesh(new THREE.CircleGeometry(SIG.r, SW.low ? 6 : 10), new THREE.MeshBasicMaterial({ color: 0xffffff }), LENS.max);
     LENS.col = { red: SW.lin(SW.PAL.danger), amber: SW.lin(SW.PAL.amber), green: SW.lin(SW.PAL.ok) };
     LENS.mesh.setColorAt(0, LENS.col.red); LENS.mesh.count = 0; LENS.mesh.frustumCulled = false; LENS.mesh.name = 'sw-signals'; SW.R.scene.add(LENS.mesh);
   }
