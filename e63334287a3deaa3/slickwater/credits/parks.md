@@ -12,4 +12,7 @@ rough figures of the same people in the same place. Younger artworks are not cop
 (the bull at Bowling Green, the three women at a table and the group on mushrooms in Central Park, the round mosaic near 72nd Street, the
 creatures round the zoo's clock).
 
+The old ships moored at Piers 25 and 66 are drawn by us as ships of the same kind and size lie there: no names, no likeness of one ship. The steel frame in the water at Gansevoort is
+our own shape on the old shed's place, not the artwork that stands there; so is the glass lantern on the Elevated Acre.
+
 No picture, map or 3D data of Google was used.

@@ -5,6 +5,8 @@
  *   K.wood(x, z)     how thick the trees stand there, 0 open lawn to 1 the Ramble. The one place to change where the woods are
  *   K.OFF            [x0, z0, x1, z1] each: places somebody else plants (parks.js). Nothing of ours stands there but the blades of grass.
  *                    Add to it as the file loads, before the first tile comes in
+ *   K.PLANT          [kind, x, z, height] each: single trees where a place needs them just so (two rows beside a flight of steps). The same rule:
+ *                    a building that must be seen keeps the lawn before it in OFF and puts its own trees here, in js/city/landmarks/*.js
  *   K.trees(t, S)    called by trees.js with a tile and its set of trees
  *   The rest of a tile comes a little at a time (K.MS milliseconds a frame), the nearest tile first; solid boxes with 'near' and 'far'.
  *   Grass: one draw of a square of cells that travels with you; the graphics card places every blade from its cell's own number and a
@@ -12,7 +14,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, P = RP.Pool, F = RP.Flora, S = RP.Shape, M = RP.M, L = P.LAYER, Geo = P.Geo, TAU = Math.PI * 2, K = RP.Park = { MS: 1, OFF: [] }, hh = F.hash;
+  var T = THREE, P = RP.Pool, F = RP.Flora, S = RP.Shape, M = RP.M, L = P.LAYER, Geo = P.Geo, TAU = Math.PI * 2, K = RP.Park = { MS: 1, OFF: [], PLANT: [] }, hh = F.hash;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smooth(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
   function vn(x, z, k) { var i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (hh(i, j, k) * (1 - u) + hh(i + 1, j, k) * u) * (1 - v) + (hh(i, j + 1, k) * (1 - u) + hh(i + 1, j + 1, k) * u) * v; }
@@ -51,8 +53,9 @@
       var ball = false; for (k = 0; k < 8 && !ball; k++) { var q = kd(x + Math.sin(k * 0.785) * 24, z + Math.cos(k * 0.785) * 24); if (q === 11 || q === 10) ball = true; } if (ball) continue;
       for (k = 0; k < D.length; k++) if (Math.hypot(D[k][0] - x, D[k][1] - z) < 5) { ball = true; break; } if (ball) continue;
       var r = hh(X, Z, 84), n = 0; while (r > MIX[n][1]) n++; var nm = MIX[n][0], Kd = F.KIND[nm], a = hh(X, Z, 85), H = Kd.H * (a < 0.22 ? 0.4 + a : 0.74 + 0.42 * a);
-      F.addTree(S, nm, x, 0.13, z, hh(X, Z, 86) * TAU, H, 0.94, 'w'); 
+      F.addTree(S, nm, x, 0.13, z, hh(X, Z, 86) * TAU, H, 0.94, 'w');
     }
+    K.PLANT.forEach(function (p) { if (Math.floor(p[1] / 256) === t.tx && Math.floor(p[2] / 256) === t.tz) F.addTree(S, p[0], p[1], p[4] || 0.2, p[2], hh(p[1], p[2], 87) * TAU, p[3], 1, 'w'); });
   };
 
   // ------------------------------------------------------------------ models

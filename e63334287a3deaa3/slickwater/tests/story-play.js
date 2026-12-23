@@ -41,7 +41,7 @@ async function run(b, at, max) {
         if (RP.Run.cur && RP.Run.cur.step !== mm.shownStep) { mm.shownStep = RP.Run.cur.step; return 'step'; }
       } return true;
     };
-    const a = RP.PLACES[RP.missions.list[id].at] || RP.missions.list[id].at, s0 = RP.Roads.snap(a.x, a.z); await R.go(s0 ? s0.x : a.x, s0 ? s0.z : a.z, 0); R.sim(5); const pl = plan || (RP.missions.list[id].steps[at] || {}).plan, mem = { 'golden-gull': 'gull', 'forty-seven': 'stones' }[id]; if (pl && mem) { const q = RP.part('story'); q[mem] = Object.assign({ pics: { lift: true, sky: true, list: true, gull: true } }, q[mem], { plan: pl }); } W.t0 = G.time; W.t = G.time; RP.Run.start(id, at);
+    let a = RP.missions.list[id].at; a = typeof a === 'function' ? a() : RP.PLACES[a] || a; const s0 = RP.Roads.snap(a.x, a.z); await R.go(s0 ? s0.x : a.x, s0 ? s0.z : a.z, 0); R.sim(5); const pl = plan || (RP.missions.list[id].steps[at] || {}).plan, mem = { 'golden-gull': 'gull', 'forty-seven': 'stones' }[id]; if (pl && mem) { const q = RP.part('story'); q[mem] = Object.assign({ pics: { lift: true, sky: true, list: true, gull: true } }, q[mem], { plan: pl }); } W.t0 = G.time; W.t = G.time; RP.Run.start(id, at);
   }, [id, at, E.PICK || '', E.PLAN || '']);
   let step = '', t = 0, last = 0, said = 0, how = 'time up'; const t0 = Date.now();
   while (t < max) {

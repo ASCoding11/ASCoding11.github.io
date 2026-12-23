@@ -166,7 +166,7 @@ W=1120 H=630 node e63334287a3deaa3/slickwater/tests/shot.js "q=medium&reach=300"
 
 ## 7. The files
 
-`index.html` is the page and its markup, `game.css` its styles. **`js/list.js` is the list of scripts, one line for each part, in the order they load:** add your files to your own line. A part owns the files on its line, `assets/<part>/`, `tools/<part>/`, `tests/<part>…`, `js/es/<part>.js` (Spanish) and `credits/<part>.md`. Section 8 has the few files that stand on somebody else's line.
+`index.html` is the page and its markup, `game.css` its styles. **`js/list.js` is the list of scripts, a list for each part, one file a line, in the order they load:** add your files to your own list. Git joins it (and `tests/tour.json`) by itself when two chats have added lines; `node tests/list-check.js` after a merge says whether all is well. A part owns the files on its list, `assets/<part>/`, `tools/<part>/`, `tests/<part>…`, `js/es/<part>.js` (Spanish) and `credits/<part>.md`. Section 8 has the few files that stand on somebody else's list.
 
 **When things load.** The player should be in the street after about **12 MB**; it is far more today, so everything new comes after the title unless the first picture can't do without it.
 
@@ -188,7 +188,7 @@ W=1120 H=630 node e63334287a3deaa3/slickwater/tests/shot.js "q=medium&reach=300"
 
 Each part is one session with a branch `claude/gb-<part>`. What to do next comes in messages from the lead; after that, keep making your part better: play the game, find what looks or feels worst in it, fix that.
 
-| Part (branch) | Makes | Owns besides its line |
+| Part (branch) | Makes | Owns besides its list |
 |---|---|---|
 | Lead | city data, streaming, collisions, roads, the main loop, the mission runner, saves, places; merges, plays, measures; keeps this file true | `js/city/{facade,walls,far}.js`, `js/city/landmarks.js` together with Landmarks, `tools/{city,looks}/`, `assets/city/` |
 | Streets (`streets`) | everything at eye level that isn't a wall, a car, a shop or a person: trees, lamps, signals, signs, subway entrances, stands, paint on the road; what breaks | `js/city/{pool,shapes,trees,furniture,subway,paint,props,fronts,streets}.js` |

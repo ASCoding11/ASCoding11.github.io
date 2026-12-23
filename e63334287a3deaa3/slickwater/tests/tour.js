@@ -6,7 +6,7 @@
  */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), E = process.env;
 const out = process.argv[2] || '/tmp/tour.jpg', want = process.argv.slice(3).map(s => s.toLowerCase()), W = +(E.W || 480), H = +(E.H || 270), COLS = +(E.COLS || 4), N = +(E.N || 3);
-const all = JSON.parse(fs.readFileSync(path.join(__dirname, 'tour.json'), 'utf8')), list = want.length ? all.filter(v => want.some(w => (v.area + ' ' + v.name).toLowerCase().includes(w))) : all;
+const all = JSON.parse(fs.readFileSync(path.join(__dirname, 'tour.json'), 'utf8')).filter(v => v.at), list = want.length ? all.filter(v => want.some(w => (v.area + ' ' + v.name).toLowerCase().includes(w))) : all;
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), files = [], base = out.replace(/\.jpg$/, ''); let next = 0, bad = 0;
   await Promise.all(Array.from({ length: Math.min(N, list.length) }, async () => {
@@ -18,6 +18,8 @@ const all = JSON.parse(fs.readFileSync(path.join(__dirname, 'tour.json'), 'utf8'
       else await p.evaluate(o => window.__go(o), { x: a[0], y: a[1], z: a[2], yaw: a[3] || 0, pitch: a[4] || 0 });
       first = false; await p.evaluate(f => { const c = window.RP && RP.R && RP.R.camera; if (c) { c.fov = f; c.updateProjectionMatrix(); } }, a[5] || 62);
       await p.waitForFunction('window.__ready', null, { timeout: 90000 }).catch(() => { bad++; console.log('never ready: ' + v.name); });
+      // (ready counts the buildings only: wait for what one sees from close by as well, doors, railings, statues; now: a whole one a frame)
+      await p.waitForFunction(() => { const L = window.RP && RP.Landmarks; if (!L || !L.list) return true; L.now = true; return !L.list.some(o => o.on && o.detail && !o.mesh && o.d < o.near); }, null, { timeout: 60000 }).catch(() => { bad++; console.log('details never in: ' + v.name); });
       await p.evaluate(f => { const c = RP.R.camera; if (c.fov !== f) { c.fov = f; c.updateProjectionMatrix(); } }, a[5] || 62); await p.waitForTimeout(250);
       if (a[1] < 4 && await p.evaluate(q => RP.City.kind(q[0], q[2]) === 254, a)) { bad++; console.log('stands inside a building: ' + v.name + '   (node tests/spot.js finds a good place)'); }
       files[i] = `${base}_${i}.jpg`; await p.screenshot({ path: files[i], quality: 88, type: 'jpeg' }); console.log(i, v.name, ((Date.now() - t) / 1000).toFixed(1) + ' s');
