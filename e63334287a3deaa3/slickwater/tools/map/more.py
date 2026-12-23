@@ -132,7 +132,8 @@ def places(J):
             d = ((r[0] - m[4]) ** 2 + (r[1] - m[5]) ** 2) ** .5; b = norm(r[3]); s = len(n & b) / max(1, min(len(n), len(b)))
             if (d < 12 or s > .6) and (best is None or s * 2 - d / 40 > best[0]): best = (s * 2 - d / 40, r)
         if best and year(best[1][5]): r = best[1]; F[m[0]] = [year(r[5]), A(drew(W[r[9]])), S(styled(W[r[6]]))]; m[2] in r[3] or print('fact:', m[0], '=', r[3], r[5])
-    f = os.path.join(OUT, 'more.json'); json.dump({'v': 1, 'arch': list(arch), 'style': list(style), 'places': out, 'facts': F}, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    AD = dict(l.strip().split('|') for l in open(os.path.join(HERE, 'addresses.txt'), encoding='utf-8') if l.strip() and l[0] != '#'); have = {q[0] for q in out} | {q[0] for q in json.load(open(os.path.join(OUT, 'map.json'), encoding='utf-8'))['places']}; print('addresses of nobody:', [k for k in AD if k not in have])
+    f = os.path.join(OUT, 'more.json'); json.dump({'v': 1, 'at': AD, 'arch': list(arch), 'style': list(style), 'places': out, 'facts': F}, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(len(out), 'places,', len(F), 'facts,', len(arch), 'architects,', len(style), 'styles,', os.path.getsize(f) >> 10, 'KB,', len(gzip.compress(open(f, 'rb').read())) >> 10, 'KB as sent'); print(sorted(style)); print(sorted(arch, key=lambda a: -len(a))[:25])
 
 if __name__ == '__main__':
