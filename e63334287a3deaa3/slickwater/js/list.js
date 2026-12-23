@@ -133,7 +133,7 @@
       audio
       citysound
       placesound
-       passers
+      passers
       motor
       music
       radio
