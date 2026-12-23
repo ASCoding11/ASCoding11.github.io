@@ -337,7 +337,7 @@
     }
     // of the best sixteen: hidden while he is down, and above all a clear shot when he looks out (else he stands there looking at the back of a van)
     var best = null, bs = -1e9; for (i = 0; i < n; i++) {
-      c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) sc -= g.retreat ? 3 : g.ty.side && SQ[g.ty.side] && SQ[g.ty.side].men.length > 1 ? 5 : 12;   // (one of several may sit it out behind a van; somebody alone may not)
+      c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) sc -= g.retreat ? 3 : g.mate || g.ty.side && SQ[g.ty.side] && SQ[g.ty.side].men.length > 1 ? 5 : 12;   // (one of several may sit it out behind a van; somebody alone may not)
       if (sc > bs) { bs = sc; best = c; }
     }
     return bs > -8 ? best : null;
