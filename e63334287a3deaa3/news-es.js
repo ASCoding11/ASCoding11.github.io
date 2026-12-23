@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Search: type a game we don't have and it shows our closest one": "Buscador: escribe un juego que no tenemos y te muestra el nuestro más parecido",
+    "Looking for a game from somewhere else? Search its name to see the ASCoding game most like it.": "¿Buscas un juego de otro sitio? Escribe su nombre para ver el juego de ASCoding que más se le parece.",
     "Marketplace: nothing explicit": "Marketplace: nada explícito",
     "Explicit listings and offer notes are now refused on the Marketplace, and any that were already up are taken down.": "El Marketplace ya no acepta anuncios ni notas de oferta explícitos, y los que ya estaban publicados se retiran.",
     "Curb Club: skate for two minutes, link everything": "Curb Club: patina dos minutos y únelo todo",
