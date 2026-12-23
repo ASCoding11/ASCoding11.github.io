@@ -254,6 +254,7 @@
     K.courses(N, -11.5, 11.5, yT, top, H, tone('#f1eadc', 0.74), tone('#857b70', 1.1), { yb: yT });
     for (sd = -1; sd <= 1; sd += 2) {   // its two ends: open below, a wall over them, a half pier against the nave
       F = frame(30.275, zc, 0, sd * 11.45, 0, sd); K.courses(F, -1.725, 1.725, sp, top, H, pale, band, { yb: yT }); B.box(st, 31.78, yT, zc + sd * 11.2, 0.44, 4.05, 0.5, 0, { col: pale, uvs: 1.125, cls: 'shell' });
+      W.addBox({ x: 31.79, z: zc + sd * 11.2, y0: yT, y1: top, hx: 0.25, hz: 0.31, yaw: 0, mat: 'stone', kind: 'pillar' });
     }
     var U3 = [[32, -8.55], [32, -31.45], [28.55, -31.45], [28.55, -8.55], [32, -8.55]].slice(1); U3 = [[32, -31.45], [28.55, -31.45], [28.55, -8.55], [32, -8.55]];
     K.run(st, U3, top - 0.08, CORNICE, trim, { open: true, cls: 'shell' });

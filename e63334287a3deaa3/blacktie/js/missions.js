@@ -82,9 +82,9 @@
         [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 30, -27, 13]],
         [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 31.2, -20, 13], ['elite', 20, -12, 9.5]]
       ];
-      m.waves[0].late = 3;   // (the first fight builds up: the second half of them comes once the first has been met)
+      m.waves[0].late = 3; m.waves[2].late = 2;   // (these fights build up: the second half of them comes once the first has been met)
       // with you up at the porch already, they come for it across the square instead
-      m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]];
+      m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]]; m.waves[2].alt.late = 2;
       pickup('armour', -14, 12, 2.6); pickup('mod:grip', 3.2, 12.5, 2.6); pickup('mod:extmag', -2.4, 12.5, 2.6); pickup('ammo', -16, -10, 5); pickup('health', 9, -40, 5); pickup('ammo', 12, -6, 5);
     },
     steps: [

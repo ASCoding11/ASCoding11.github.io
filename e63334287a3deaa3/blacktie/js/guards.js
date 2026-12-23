@@ -35,7 +35,7 @@
     hunt: { easy: 7, normal: 5, hard: 3.2 },   // how long you can stay out of sight before one comes to look
     call: 1.7, shout: 30, shoutIn: [0.35, 0.8], lose: 8, wary: 60,
     fire: {
-      tokens: { easy: 2, normal: 3, hard: 4 }, close: 8, hold: 3.5, rest: [0.8, 1.5], dmg: 0.62,
+      tokens: { easy: 2, normal: 3, hard: 3 }, close: 8, hold: 3.5, rest: [0.8, 1.5], dmg: 0.62,
       heat: 0.45, miss: 0.3, from: 0.5,   // how fast their aim settles on you once they fire (a second), below which every round goes past, and what part of his best a man starts from
       still: 1.3, walk: 0.9, jog: 0.62, sprint: 0.4, roll: 0.25, cover: 0.45, near: 4, pace: { easy: 1.25, normal: 1, hard: 0.85 }
     },
