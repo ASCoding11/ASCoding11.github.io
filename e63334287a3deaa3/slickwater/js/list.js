@@ -138,6 +138,7 @@
       city/landmarks/sohorows
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
+      city/landmarks/downtownmore
       city/landmarks/fultonstreet
       city/landmarks/bridgefoot
       city/beyond

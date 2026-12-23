@@ -362,5 +362,7 @@
 {"area": "midtown east", "name": "Amster Yard, the garden", "at": [1280, 1.8, -360, 60, 10]},
 {"area": "midtown east", "name": "125 East 38th, at Lexington", "at": [1048, 1.8, 562, 310, 16]},
 {"area": "midtown east", "name": "Fifth and 57th, west side", "at": [588, 1.8, -930, 290, 12]},
+{"area": "soho", "name": "478 Broadway, Hunt's iron store", "at": [884, 1.7, 4138, 85, 20]},
+{"area": "tribeca", "name": "Footbridge over Harrison Street", "at": [222, 1.7, 4831, 250, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
