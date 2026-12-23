@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.167.1', title: 'Game tabs: all of them now fit on smaller laptops', kind: 'fix',
+     items: [
+      'All the game tabs show without scrolling on smaller laptop screens.',
+      'The public Games page uses each game\'s current name.',
+      'The Back Room fits the smallest phones without sliding sideways.',
+      'Favorites has its star back in Edit layout, and the puzzle count is right.']},
     {date: '2026-12-22', version: '2.167', title: 'Slipstream: Grand Prix weekends, a championship and pit stops', kind: 'feature',
      cover: 'Championship mode added!', tags: ['Slipstream'], items: [
       'Grand Prix weekend: two qualifying laps on an empty track set your place on the grid, then you race for the win.',

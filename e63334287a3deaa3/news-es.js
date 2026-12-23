@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Game tabs: all of them now fit on smaller laptops": "Pestañas de juegos: ahora caben todas en portátiles pequeños",
+    "All the game tabs show without scrolling on smaller laptop screens.": "Todas las pestañas de juegos se ven sin desplazarse en portátiles pequeños.",
+    "The public Games page uses each game's current name.": "La página pública de juegos usa el nombre actual de cada juego.",
+    "The Back Room fits the smallest phones without sliding sideways.": "The Back Room cabe en los teléfonos más pequeños sin moverse hacia los lados.",
+    "Favorites has its star back in Edit layout, and the puzzle count is right.": "Favoritos recupera su estrella en Editar diseño, y el número de puzles es correcto.",
     "Slipstream: Grand Prix weekends, a championship and pit stops": "Slipstream: fines de semana de Gran Premio, campeonato y paradas en boxes",
     "Championship mode added!": "¡Llega el modo campeonato!",
     "Slipstream": "Slipstream",
