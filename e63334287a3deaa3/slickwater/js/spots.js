@@ -88,8 +88,9 @@
   // the benches and chairs of the parks near you: some sit there, the more the finer the hour
   var seats = { id: 'seats', m: [], x: 0, z: 0, many: true, n: function (h) { var k = RP.Parks && RP.Parks.seats ? RP.Parks.seats.length : 0; if (!k || wet()) return 0; return Math.min(26, Math.round(k * 0.3)) * (mid(h, 11.5, 19.5) ? 1 : mid(h, 8, 11.5) || mid(h, 19.5, 22.5) ? 0.6 : mid(h, 6, 8) || h >= 22.5 ? 0.2 : 0.06); } };
   X.LIST.push(seats);
+  function idler(x, z) { var I = RP.Idlers && RP.Idlers.list, i; if (I) for (i = 0; i < I.length; i++) if (Math.hypot(I[i].x - x, I[i].z - z) < 0.6) return true; return false; }   // (somebody plays chess there)
   function seat() {   // a free one, the same ones first
-    var L = RP.Parks.seats, F = G.focus, i, j, b = null, bs = 9; for (i = 0; i < 24; i++) { var q = L[Math.floor(Math.random() * L.length)]; if (!q) continue; var d = Math.hypot(q[0] - F.x, q[2] - F.z); if (d < 4) continue; for (j = 0; j < seats.m.length; j++) { var o = seats.m[j].spot; if (o && (Math.abs(o.sx - q[0]) + Math.abs(o.sz - q[2]) < 0.8 || Math.hypot(o.p.x - q[0] - Math.sin(q[3]) * 0.42, o.p.z - q[2] - Math.cos(q[3]) * 0.42) < 0.7)) break; } if (j < seats.m.length) continue; var k = h01(q[0], q[2]) + d / 160; if (k < bs) { bs = k; b = q; } }
+    var L = RP.Parks.seats, F = G.focus, i, j, b = null, bs = 9; for (i = 0; i < 24; i++) { var q = L[Math.floor(Math.random() * L.length)]; if (!q) continue; var d = Math.hypot(q[0] - F.x, q[2] - F.z); if (d < 4 || idler(q[0], q[2])) continue; for (j = 0; j < seats.m.length; j++) { var o = seats.m[j].spot; if (o && (Math.abs(o.sx - q[0]) + Math.abs(o.sz - q[2]) < 0.8 || Math.hypot(o.p.x - q[0] - Math.sin(q[3]) * 0.42, o.p.z - q[2] - Math.cos(q[3]) * 0.42) < 0.7)) break; } if (j < seats.m.length) continue; var k = h01(q[0], q[2]) + d / 160; if (k < bs) { bs = k; b = q; } }
     if (!b) return null; var s = Math.sin(b[3]), c = Math.cos(b[3]); return { x: b[0] + s * 0.42, y: b[1], z: b[2] + c * 0.42, sx: b[0], sz: b[2], yaw: b[3], pose: 'seat' };
   }
 
