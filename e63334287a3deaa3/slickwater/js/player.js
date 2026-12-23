@@ -59,7 +59,7 @@
     if (d.cat === 'throw') { e.mag = 0; e.reserve = Math.max(e.reserve, 0); }
   }
   P.give = giveWeapon;
-  function bestWeapon(p) { var pref = ['tern', 'vespa', 'corsa', 'knife', 'fists']; for (var i = 0; i < pref.length; i++) if (p.inv[pref[i]]) return pref[i]; return 'fists'; }
+  function bestWeapon(p) { var pref = ['tern', 'vespa', 'corsa', 'hush', 'knife', 'fists']; for (var i = 0; i < pref.length; i++) if (p.inv[pref[i]]) return pref[i]; return 'fists'; }
   function def(p) { var e = p.inv[p.cur]; return e && e.mods ? WP.eff(p.cur, e.mods) : WP.DEFS[p.cur]; }
   P.def = def;
 
@@ -602,7 +602,7 @@
 
   // ---- stealth takedown
   P.takedownTarget = function (p) {
-    if (!p.stealth || p.state !== 'move' || def(p).cat === 'heavy') return null;
+    if (!p.stealth || p.state !== 'move' ) return null;
     var best = null;
     RP.G.guards.forEach(function (g) {
       if (!g.alive || g.ko || g.aware > 0.7) return;
@@ -682,12 +682,12 @@
   function shoot(p, d, inv) {
     // shots are scheduled on a clock: the part of the interval already used up carries over, so a gun fires at its
     // own rate (rounding each interval up to whole 60 Hz steps made the 820 rpm SMG fire at 720)
-    var iv = 60 / d.rpm; inv.mag--; p.fireCd = (p.fireCd < -iv ? 0 : p.fireCd) + iv; p.shots++;
+    var iv = 60 / d.rpm; inv.mag--; p.fireCd = (p.fireCd < -0.02 ? 0 : p.fireCd) + iv; p.shots++;
     if (!p.aiming) p.hipT = 1.2;   // hip fire turns the body to the crosshair for a moment
     // the sight line: from the camera through the crosshair, to whatever it meets
     var aim = RP.Cam.aimRay();
     // aim assist: a sight line passing close to a guard bends onto him (camera.js, C.magnet; not for launchers)
-    var mag = !d.proj && RP.Cam.magnet ? RP.Cam.magnet(p, aim) : null;
+    var mag = RP.Cam.magnet ? RP.Cam.magnet(p, aim) : null;
     if (mag) aim.dir.copy(mag.dir);
     var aimPoint = RP.Cam.aimPoint(aim, 300);
     // muzzle (from the model if held, else the chest)
@@ -705,47 +705,46 @@
     if (mag) spread *= 1 - mag.k * (d.pellets ? 0.3 : 0.7);   // assisted shots keep most of their rounds on the body
     if (blind) { spread = d.spread[0] * 2.2 + 3; if (c.low) dir.y += 0.04; }
     if (p.state === 'air') spread += 3;
-    if (d.proj) {
-      var v = dir.clone().multiplyScalar(d.vel); if (d.proj === 'grenade') v.y += 3.5;
-      RP.Combat.throwProj(d.proj, p, mz.clone().addScaledVector(dir, reached ? 0 : 0.3), v, d);
-      RP.Combat.noise(p.pos, 60, 'shot', p);
-    } else {
-      var res = RP.Combat.fire(p, mz.clone(), dir, d, { spread: spread, suppressed: d.suppressed });
-      if (res && res.ent) {
-        p.hits++; RP.emit('hitmark', !res.ent.alive ? 'kill' : res.region === 'head' ? 'head' : 'hit');
-        if (!res.ent.alive) RP.G.hitstop = Math.max(RP.G.hitstop || 0, d.auto ? 0.03 : 0.06);   // a kill lands: the world catches for a beat
-      }
+    var res = RP.Combat.fire(p, mz, dir, d, { spread: spread, suppressed: d.suppressed });
+    if (res && res.ent) {
+      p.hits++; RP.emit('hitmark', !res.ent.alive ? 'kill' : res.region === 'head' ? 'head' : 'hit');
+      if (!res.ent.alive) { RP.G.hitstop = Math.max(RP.G.hitstop || 0, d.auto ? 0.03 : 0.06); RP.Cam.flickT = 0.75; }   // a kill lands: the world catches for a beat, and a flick of the look takes you to the next one
     }
     // feedback
-    var big = d.dmg > 50 || d.pellets || d.cat === 'heavy';
-    if (!d.suppressed || Math.random() < 0.3) RP.FX.muzzle(mz, dir, big && !d.suppressed);
-    RP.Audio.shot(d.snd, mz.clone(), { suppressed: d.suppressed, own: true });
+    var big = d.dmg > 50 || d.pellets;
+    RP.GunModels.shot(p.model);
+    if (d.taser) RP.FX.zap(mz, res && res.point); else RP.FX.muzzle(mz, dir, d.suppressed ? 'quiet' : big ? 'big' : d.shell === 1 ? 'long' : 'small');
+    if (d.taser) RP.FX.zapSound(mz); else RP.Audio.shot(d.snd, mz.clone(), { suppressed: d.suppressed, own: true });
     // weight: the view is pushed back a touch, and the phone or pad kicks with it
     RP.Cam.punch(d.suppressed ? 0.3 : (big ? 2.2 : d.auto ? 0.55 : 1.1) * (p.aiming ? 0.7 : 1));
     RP.haptic(big ? 'fireBig' : 'fire', d.auto ? 0.8 : 1);
-    if (d.rtype !== 'shell' && d.rtype !== 'break' && d.rtype !== 'revolver' && !d.proj) RP.FX.shell(p.model ? p.model.userData.eject.getWorldPosition(new T.Vector3()) : mz, dir, new T.Vector3(-dir.z, 0, dir.x).negate());
-    // recoil: the first rounds of a burst climb hard, then the muzzle settles into a smaller, weaving pattern
-    // (a learnable spray, not noise); a pause of a quarter second starts a new burst with a new weave
+    if (!d.pellets && d.rtype !== 'revolver' && !d.taser && !d.bolt) casing(p, d, mz);
+    // recoil (after WWII: Frontline): the first six rounds climb hard, then half as much. Sideways each gun follows a path of its own that
+    // can be learned (weapons.js); every burst takes it wider or narrower and a slow wander lies over it, so no two are the same
     var nowT = RP.G.time || 0;
-    if (nowT - (p.lastShotT || -9) > 0.25) { p.burstN = 0; p.burstPh = Math.random() * 6.28; }
+    if (nowT - (p.lastShotT || -9) > 0.3) { p.burstN = 0; p.burstK = 0.65 + Math.random() * 0.7; p.drift = 0; }
     p.lastShotT = nowT; var bn = p.burstN++;
-    var kick = d.recoil[0] * (p.aiming ? 0.75 : 1) * (p.stealth ? 0.85 : 1) * (bn < 7 ? 1 : 0.5) * (0.85 + Math.random() * 0.3);
-    var side = (bn < 3 ? (Math.random() - 0.5) * 0.6 : Math.sin(bn * 0.57 + p.burstPh)) * d.recoil[1];
+    p.drift = M.clamp((p.drift || 0) + (Math.random() - 0.5), -1, 1);
+    var kick = d.recoil[0] * (p.aiming ? 0.75 : 1) * (p.stealth ? 0.85 : 1) * (bn < 6 ? 1 : 0.5) * (0.78 + Math.random() * 0.44);
+    var side = (WP.path(d, bn) * (p.burstK || 1) + p.drift * 0.35 + (Math.random() - 0.5) * 0.3) * d.recoil[1];
     p.recoilP += kick * D2R; p.recoilY += side * D2R;
-    RP.Cam.kick(kick * D2R, side * 0.5 * D2R);
+    RP.Cam.kick(kick * D2R, side * 0.6 * D2R);
     RP.Cam.shake(d.auto ? 0.07 + d.recoil[0] * 0.03 : 0.16 + d.recoil[0] * 0.045);   // a jolt with every shot, bigger for the hard hitters
     p.bloom = Math.min(6, p.bloom + d.recoil[0] * 0.5);
     p.actor.playUpper(p.aiming && /pistol/.test(d.cat) ? 'firePistol' : d.oneHand ? 'firePistol' : (p.stealth ? 'fireCrouch' : 'fire'), { fade: 0.03, speed: 1.4 });
-    if (d.pump) { RP.after(0.25, function () { RP.Audio.mech('pump', p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
-    if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
-    if (inv.mag === 0 && inv.reserve > 0 && !d.proj) RP.after(0.2, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
-    if (d.proj && inv.reserve > 0) RP.after(0.3, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
+    if (d.pump) { RP.after(0.2, function () { RP.Audio.mech('pump', p.pos); if (p.cur === d.id) casing(p, d, p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
+    if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); RP.after(0.55, function () { if (p.cur === d.id) casing(p, d, p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
+    if (inv.mag === 0 && inv.reserve > 0) RP.after(d.pellets ? 0.45 : 0.25, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
     RP.emit('shot', p);
   }
+  // an empty case out of the port, to the right and up
+  var _ej = new T.Vector3(), _er = new T.Vector3();
+  function casing(p, d, at, drop) { var g = p.model, e = g && g.userData.eject; if (e) e.getWorldPosition(_ej); else _ej.copy(at); _er.set(-Math.cos(p.yaw), 0, Math.sin(p.yaw)); RP.FX.shell(_ej, _er, d.shell || 0, drop ? 0.12 : d.pump ? 0.8 : 1); }
   // reload: per type. Events are fractions of the reload time.
   function startReload(p) {
     var d = def(p), inv = p.inv[p.cur]; if (!d.mag || inv.mag >= d.mag || inv.reserve <= 0 || p.reload) return;
-    var r = p.reload = { type: d.rtype, t: 0, dur: d.reload, ev: 0, heavy: d.rtype === 'belt' };
+    var r = p.reload = { type: d.rtype, t: 0, dur: d.reload, ev: 0, in: false, empty: inv.mag === 0 };
+    if (r.type === 'mag' && inv.mag > 0) r.dur *= 0.86;   // one still in the chamber: no need to work the slide
     if (r.type === 'shell') { r.per = d.reload; p.actor.move('shellLoad', { speed: 0.48 / r.per }); }
     else if (r.type === 'revolver') r.dur = d.reload;   // the hands are driven by the actor's reload path (chars.js)
     RP.emit('reload', p);
@@ -763,11 +762,14 @@
     }
     var u = r.t / r.dur;
     var ev = [[0.2, r.type === 'revolver' ? 'open' : r.type === 'break' ? 'open' : 'magOut'], [0.62, r.type === 'revolver' ? 'shell' : r.type === 'break' ? 'shell' : 'magIn'], [0.85, r.type === 'mag' ? (d.cat === 'pistol' ? 'slide' : 'bolt') : 'close']];
-    while (r.ev < ev.length && u >= ev[r.ev][0]) { RP.Audio.mech(ev[r.ev][1], p.pos); r.ev++; }
-    if (u >= 1) {
-      var need = d.mag - inv.mag, take = Math.min(need, inv.reserve);
-      inv.mag += take; inv.reserve -= take; p.reload = null;
+    while (r.ev < ev.length && u >= ev[r.ev][0]) {
+      if (r.ev < 2 || r.type !== 'mag' || r.empty) RP.Audio.mech(ev[r.ev][1], p.pos);
+      if (r.ev === 0 && d.mag <= 6 && (r.type === 'revolver' || r.type === 'break')) for (var k = d.mag - inv.mag; k > 0; k--) casing(p, d, p.pos, true);   // the empties fall out
+      r.ev++;
     }
+    // the rounds are yours from the moment the magazine is in: break off before that and nothing has changed, after it and you can shoot
+    if (u >= 0.62 && !r.in) { r.in = true; var take = Math.min(d.mag - inv.mag, inv.reserve); inv.mag += take; inv.reserve -= take; }
+    if (u >= 1 || r.in && u > 0.86 && In().pressed('fire')) p.reload = null;
   }
 
   // ---- melee: combos with fists, swings with weapons, gun butt with firearms
@@ -837,7 +839,7 @@
     if (!I.pressed('throw')) return;
     var id = p.throwId, inv = p.inv[id];
     if (id === 'sticky' && RP.Combat.detonateSticky(p)) { RP.Audio.ui('tick'); return; }
-    if (!inv || inv.reserve <= 0) { RP.emit('callout', RP.t('No ' + (WP.DEFS[id] ? WP.DEFS[id].name.toLowerCase() + 's' : 'throwables') + ' left')); return; }
+    if (!inv || inv.reserve <= 0) { RP.emit('callout', WP.DEFS[id] ? RP.t('None left: {w}', { w: RP.t(WP.DEFS[id].name) }) : RP.t('Nothing to throw')); return; }
     inv.reserve--;
     p.actor.playUpper('throw', { fade: 0.08, speed: 1.6 });
     p.reload = null;
@@ -846,9 +848,9 @@
       if (!p.alive) return;
       var aim = RP.Cam.aimRay(), hand = p.actor.bones.hand_l.getWorldPosition(new T.Vector3());
       var dir = aim.dir.clone(); dir.y += 0.28; dir.normalize();
-      var v = dir.multiplyScalar(id === 'sticky' ? 13 : 15).add(p.vel.clone().multiplyScalar(0.5));
+      var v = dir.multiplyScalar(id === 'sticky' ? 13 : id === 'brick' ? 17 : 15).add(p.vel.clone().multiplyScalar(0.5));
       RP.Combat.throwProj(id, p, hand, v, d);
-      RP.Audio.mech('pin', p.pos);
+      if (id !== 'brick' && id !== 'sticky') RP.Audio.mech('pin', p.pos);
     });
   }
 
@@ -916,13 +918,17 @@
   // ------------------------------------------------------------------ per rendered frame: pose
   // the long gun you are not holding hangs on its sling across your back (rifle first, then SMG, shotgun, sniper)
   function backGun(p) {
-    var order = ['rifle', 'smg', 'shotgun', 'sniper', 'heavy'];
-    for (var i = 0; i < order.length; i++) { var id = RP.Items.slotOf(p, order[i]); if (id && id !== p.cur && !(p.swap && !p.swap.drawn && p.swap.to === id)) return id; }
+    var order = ['rifle', 'smg', 'shotgun', 'sniper'];
+    for (var i = 0; i < order.length; i++) { var id = RP.Items.slotOf(p, order[i]); if (id && !WP.DEFS[id].oneHand && id !== 'twinbore' && id !== p.cur && !(p.swap && !p.swap.drawn && p.swap.to === id)) return id; }
     return null;
   }
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
     a.setBack(backGun(p));
+    if (p.model && p.model.userData.w) {   // the slide, the pump, the bolt; and a hot barrel smokes
+      var gs = p._gs || (p._gs = {}), e = p.inv[p.cur], gw = p.model.userData.w; gs.empty = !!(e && d.mag && e.mag === 0 && !d.taser); gs.reload = p.reload ? (p.reload.type === 'shell' ? -1 : p.reload.t / p.reload.dur) : -1; gs.wasEmpty = !!(p.reload && p.reload.empty); gs.trig = p.fireHeld && !d.melee; RP.GunModels.work(p.model, dt, gs);
+      if (gw.heat > 0.45 && gw.t > 0.14 && gw.t < 1.6) { p._smk = (p._smk || 0) - dt; if (p._smk <= 0) { p._smk = 0.07; RP.FX.wisp(p.model.userData.muzzle.getWorldPosition(_o), gw.heat * (1 - gw.t / 1.6)); } }
+    }
     if (RP.Rag.atRest(a)) return;
     a.root.position.copy(p.rpos || p.pos); a.root.rotation.y = p.ryaw != null ? p.ryaw : p.yaw;   // drawn between simulation steps (main.js blend)
     // in cover the body is drawn a little nearer the wall than the collision circle allows, so the back rests on it,

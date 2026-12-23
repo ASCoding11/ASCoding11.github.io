@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, TABLE = 'washingtonArch';
-  var C = { knock: 0.02, slide: 6.4, slideK: 0.16 };                          // share of the cake lost per m/s of a knock; m/s2 sideways it stands; share lost a second at twice that
+  var C = { knock: 0.02, slide: 8.5, slideK: 0.1 };                          // share of the cake lost per m/s of a knock; m/s2 sideways it stands; share lost a second at twice that
   var S = { drain: 0.013, drainAlone: 0.032, pin: 7, slow: 2.6, safe: 0.5, notice: 0.13, calm: 0.05, late: 170 };   // a second: room lost while you talk, while he's alone; s a pin takes, times that by herself; room she's safe above; how fast they notice, forget; s until the real best man
   function van(mm, at) { return K.car(mm, 'van', 'cakeVan', K.curb(at), '#e9e6dc'); }
   function plaza(f, r) { return K.by(TABLE, r, f); }                             // the round square south of the arch

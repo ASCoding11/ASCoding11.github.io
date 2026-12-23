@@ -130,6 +130,15 @@ By **Nicholas Judy**, CC0 1.0, [Internet Archive](https://archive.org/details/de
 
 By **Joseph Sardin**, [bigsoundbank.com](https://bigsoundbank.com/), CC0 1.0. Sound numbers: 0148 (hits), 0257 (city), 0258 (city), 0260 (city), 0476 (city), 0840 (city), 0967 (cars), 1145 (cars), 1339 (foley), 1357 (foley), 1359 (foley), 1494 (foley), 1501 (foley), 1511 (foley), 1524 (foley), 1526 (foley), 1591 (hits), 1985 (foley), 1986 (foley), 1987 (foley), 2369 (cars), 2371 (cars), 2721 (city), 3593 (city), 3594 (city).
 
+## The radio and the score
+
+All the music was written for this game, note by note, in `tools/sound/songs.py`; no real song is played or copied. It is played by code on these instruments, and on synthesizers and a guitar amplifier written in `tools/sound/band.py`:
+
+- **[University of Iowa Electronic Music Studios](https://theremin.music.uiowa.edu/MIS.html)**: piano, guitar, double bass, vibraphone, trumpet, trombone, saxophone, violin, cello, cymbals and hand percussion. "May be downloaded and used for any projects, without restrictions."
+- **Drums by Patrick Callan** ([one](https://archive.org/details/public_domain_drum_samples_pack_for_upcoming_2026_album), [two](https://archive.org/details/HeatDish)), Public Domain Mark. He asks to be named.
+
+The hosts, the adverts and the news were written for this game in `tools/sound/words.py`. **Nobody is speaking: the voices are made by a computer**, [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), and are not meant to sound like any real person. The stations, their frequencies, artists and shops are invented.
+
 ## Looked at and left out
 
 - Freesound, Kenney and Sonniss could not be reached from where this was made; copies of the Sonniss bundles elsewhere were not used, because their licence does not clearly allow the raw files in a public repository.
