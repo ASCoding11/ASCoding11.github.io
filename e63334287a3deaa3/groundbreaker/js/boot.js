@@ -10,6 +10,6 @@
   document.addEventListener('visibilitychange', function () { if (GB.Audio.ok) GB.Audio.hold(document.hidden || GB.G.paused && GB.Menu.at === 'pause'); });
   window.addEventListener('error', function (e) { __gb.err = (e.error && e.error.stack) || e.message; });
   new Promise(function (ok, no) { new T3.TextureLoader().load('assets/fx/atlas.webp?v=' + GB.ASSET_V, ok, undefined, no); }).then(function (t) {
-    GB.FX.init(t); var ch = q.get('ch'); __gb.ready = true; if (ch && (GB.Levels[ch] || GB.Levels[+ch])) return GB.Menu.play(+ch || ch, +q.get('cp') || 0); GB.Menu.title();
+    GB.FX.init(t); var ch = q.get('ch'); __gb.ready = true; if (ch && (GB.Levels[ch] || GB.Levels[+ch])) { GB.G.fromUrl = 1; return GB.Menu.play(+ch || ch, +q.get('cp') || 0); }; GB.Menu.title();
   }).catch(fail);
 })();

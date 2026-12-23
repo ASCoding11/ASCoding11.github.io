@@ -6,12 +6,11 @@ from kokoro_onnx import Kokoro
 TTS, CACHE = sys.argv[1], sys.argv[2]; HERE = os.path.dirname(os.path.abspath(__file__)); SR = 24000
 # who: ([(voice, share)], speed, pitch in semitones, loudness)
 CAST = {
-  'kit': ([('bm_fable', .55), ('am_michael', .45)], 1.02, 0, 1), 'tern': ([('bm_george', 1)], 1.02, .4, 1), 'mor': ([('bf_emma', 1)], 1.06, 0, 1), 'horn': ([('bf_emma', 1)], 1.02, 0, 1),
-  'vane': ([('bf_isabella', .7), ('bf_emma', .3)], .92, -1.2, 1), 'fore': ([('bm_lewis', .7), ('am_onyx', .3)], .98, -1.6, 1.05),
-  'den': ([('bm_lewis', .5), ('bm_fable', .5)], .95, -1.0, 1), 'jago': ([('bm_daniel', 1)], 1.06, .5, 1), 'tam': ([('bf_lily', .6), ('bf_alice', .4)], 1.08, .5, 1) }
-WR = [([('bm_daniel', 1)], 1.12, -.8, 1.1), ([('bm_lewis', .6), ('am_fenrir', .4)], 1.1, .2, 1.1), ([('bm_fable', .5), ('am_puck', .5)], 1.14, 1.2, 1.1)]
+  'ines': ([('af_heart', .5), ('bf_lily', .5)], 1.06, .7, 1), 'mari': ([('bf_emma', .65), ('bf_isabella', .35)], .87, -1.7, .97), 'olu': ([('bm_fable', .5), ('bm_lewis', .5)], 1.04, -.6, 1), 'dot': ([('bf_alice', .6), ('af_sarah', .4)], 1.03, -1.0, 1),
+  'hush': ([('bm_daniel', .7), ('am_adam', .3)], .9, .6, .88), 'ruth': ([('bf_isabella', .6), ('af_nicole', .0), ('af_kore', .4)], 1.04, -.9, 1), 'tally': ([('bm_george', .5), ('af_nova', .5)], .93, -2.0, .95), 'radio': ([('af_bella', .6), ('bf_emma', .4)], 1.06, 0, .9),
+  'man': ([('bm_lewis', .4), ('am_michael', .6)], .98, -.4, 1), 'woman': ([('af_sarah', .5), ('bf_lily', .5)], 1.05, -.2, 1), 'kid': ([('bf_lily', .5), ('am_puck', .5)], 1.06, 3.6, 1), 'girl': ([('bf_lily', .7), ('af_sky', .3)], 1.0, 3.0, .95) }
 def lines():
-    js = 'global.window=global;require(process.argv[1]);process.stdout.write(JSON.stringify(SR.LINES))'
+    js = 'global.window=global;require(process.argv[1]);process.stdout.write(JSON.stringify(GB.LINES))'
     return json.loads(subprocess.run(['node', '-e', js, os.path.join(HERE, '..', '..', 'js', 'lines.js')], capture_output=True, text=True, check=True).stdout)
 def resample(x, k):
     n = int(len(x) / k); return np.interp(np.arange(n) * k, np.arange(len(x)), x).astype(np.float32)
@@ -23,7 +22,7 @@ def tidy(x, loud):
 def main():
     os.makedirs(CACHE, exist_ok=True); L = lines(); k = None; banks = {}
     for i, l in L.items():
-        who = l[0]; say = l[2] if len(l) > 2 else l[1]; c = WR[int(hashlib.md5(i.encode()).hexdigest(), 16) % 3] if who == 'wr' else CAST[who]; p = 2 ** (c[2] / 12); key = hashlib.sha1(json.dumps([say, c[0], c[1], c[2]]).encode()).hexdigest()[:20]; f = os.path.join(CACHE, key + '.npy')
+        who = l[0]; say = l[2] if len(l) > 2 else l[1]; c = CAST[who]; p = 2 ** (c[2] / 12); key = hashlib.sha1(json.dumps([say, c[0], c[1], c[2]]).encode()).hexdigest()[:20]; f = os.path.join(CACHE, key + '.npy')
         if not os.path.exists(f):
             if k is None: k = Kokoro(os.path.join(TTS, 'kokoro.onnx'), os.path.join(TTS, 'voices.bin'))
             v = sum(k.get_voice_style(n) * w for n, w in c[0]); x, sr = k.create(say, voice=v, speed=c[1] / p, lang='en-gb'); x = resample(np.asarray(x, np.float32), p) if p != 1 else np.asarray(x, np.float32); np.save(f, x); print(i, who, round(len(x) / sr, 2), flush=True)

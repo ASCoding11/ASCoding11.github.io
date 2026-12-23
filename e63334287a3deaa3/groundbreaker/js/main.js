@@ -37,11 +37,11 @@
   }
   function step(dt) {
     var L = G.level, i, l; G.time += dt; if (G.player) { if (GB.Use) GB.Use.step(dt, G.player); G.player.step(dt); } for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { l.forEach(function (a) { if (a.gone && a.dispose) a.dispose(); }); G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
-    GB.Combat.step(dt); GB.City.step(dt); GB.Bits.step(dt); if (GB.Rag) { GB.Rag.keep(); GB.Rag.update(dt); } stepScripts(dt); if (L.step) L.step(dt);
+    GB.Combat.step(dt); GB.City.step(dt); GB.Bits.step(dt); if (GB.Rag) { GB.Rag.keep(); GB.Rag.update(dt); } stepScripts(dt); GB.Stage.step(dt); if (L.step) L.step(dt);
   }
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
-    var L = G.level, P = G.player, l = G.actors, i; if (GB.Rag) GB.Rag.blend(al); if (P) P.draw(al, dt, real); GB.City.draw(); GB.Bits.draw(al); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real);
+    var L = G.level, P = G.player, l = G.actors, i; if (GB.Rag) GB.Rag.blend(al); if (P) P.draw(al, dt, real); GB.City.draw(); GB.Bits.draw(al); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); GB.Stage.draw(dt); if (L.draw) L.draw(dt, real);
     if (P) { GB.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 70 ? 190 : P.height > 20 ? 110 : 60); } if (GB.Water) GB.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); GB.FX.update(dt, real); if (GB.storyFrame) GB.storyFrame(G.paused ? 0 : real); if (GB.Audio) GB.Audio.frame(real); if (GB.Hud) GB.Hud.frame(real, dt); R.draw(real);
   }
   H.step = step; H.tick = tick; H.advance = function (s) { for (var t = 0; t < s - 1e-6; t += 1 / 60) { GB.In.update(1 / 60); tick(1 / 60); } };
@@ -49,7 +49,7 @@
 
   // ------------------------------------------------------------------ levels
   H.clear = function () {
-    var L = G.level; G.running = false; GB.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (GB.Use) GB.Use.clear(); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); L.root.traverse(function (o) { if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }); }
+    var L = G.level; G.running = false; GB.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (GB.Use) GB.Use.clear(); GB.Stage.clear(); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); L.root.traverse(function (o) { if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }); }
     G.level = null; GB.Combat.clear(); GB.City.reset(); GB.Bits.reset(); GB.FX.clear(); if (GB.Water) GB.Water.clear(); R.setVolume(null); GB.Cam.cine = null; GB.Cam.camMode = null; GB.Cam.trauma = 0; GB.Cam.sideK = null; GB.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (GB.Audio) GB.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0;
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
