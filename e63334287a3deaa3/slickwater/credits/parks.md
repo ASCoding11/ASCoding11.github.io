@@ -26,7 +26,7 @@ The zoo's pool and colonnade stand on their true outlines; posts, trellis, rocks
 
 Belvedere Castle stands on its true outline, but its walls, tower and roofs are our own simple drawing of it. The signs on the obelisk are marks of ours, not its writing.
 
-The work of art on the Spur's plinth, a red boat folded from paper, is ours; none of the works that stood there is copied. The stairs at the uptown end of the timber bridge are ours too: the real one leads into a square one floor up. The trains in the rail yards are a plain silver car of ours, without a name or a railway's marks. The flyover, the seats over Tenth Avenue and the steps on the High Line are our own simple drawing of them.
+The beds under planes along the sides of Sara Roosevelt Park, its halls, the sand rings of the golf range on Pier 59 and the tunnel's ventilation tower on Pier 34 are drawn by us: the map has their places, not their looks. The work of art on the Spur's plinth, a red boat folded from paper, is ours; none of the works that stood there is copied. The stairs at the uptown end of the timber bridge are ours too: the real one leads into a square one floor up. The trains in the rail yards are a plain silver car of ours, without a name or a railway's marks. The flyover, the seats over Tenth Avenue and the steps on the High Line are our own simple drawing of them.
 
 The ferry terminal on Pier 11 is our own steel and glass shed on the place of the real one.
 

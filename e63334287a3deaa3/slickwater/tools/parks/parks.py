@@ -87,7 +87,7 @@ PARKS = {
   'abzug': dict(of=[13678220], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
   'battery': dict(of=[5029111], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35, noWater=True, bed='grasses'),
   'aids': dict(of=[471549306], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
-  'corlears': dict(of=[108235832], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
+  'corlears': dict(of=[108235832], base='lawn', paths=4, pave='hexa', trees=MIX + ELM, fence='fence', edge=('low', 0.45), plant=12, lamps=17, benches=0.28),
   'teardrop': dict(of=[372721441], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
   'teardrop2': dict(of=[400780940], base='hexa', trees=MIX, fence='fence', edge=('low', 0.45), lamps=17, benches=0.35),
   # ---- plazas and gardens between buildings
@@ -131,7 +131,7 @@ PARKS = {
   'bpcn': dict(river=True, of=[129700430], clip=[-100, 5400, 300, 5830], base='hexa', trees=[['pear', 12]], edge=('kerb', 0.15), lamps=16, benches=0.4, skirt=0),
   'bpcs': dict(river=True, of=[129700430], clip=[-100, 5830, 300, 6300], base='hexa', trees=[['pear', 12]], edge=('kerb', 0.15), lamps=16, benches=0.4, skirt=0),
   'rockefeller': dict(river=True, of=[372701952], base='hexa', trees=MIX, edge=('low', 0.45), lamps=18, benches=0.4, skirt=0),
-  'stuycove': dict(river=True, of=[31009822], base='hexa', trees=[['locust', 9]], lamps=18, benches=0.35, bed='grasses', skirt=0),
+  'stuycove': dict(river=True, of=[31009822], base='bed', paths=5.5, pave='hexa', trees=[['locust', 7], ['cherry', 5]], plant=11, lamps=18, benches=0.35, bed='grasses', skirt=0),
   'pier42': dict(river=True, of=[1188665117], base='conc', trees=[['locust', 9]], lamps=20, benches=0.3, bed='grasses', skirt=0),
   'ungarden': dict(river=True, of=[9340888], base='gravel', trees=PLANE, edge=('kerb', 0.15), lamps=22, benches=0.35, skirt=0),
   'hud0': dict(river=True, bike=True, of=[20812866], clip=[-1700, -1200, 200, -760], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
@@ -141,7 +141,8 @@ PARKS = {
   'hud4': dict(river=True, bike=True, of=[20812866], clip=[-1700, 640, 200, 1080], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
   'hud5': dict(river=True, bike=True, of=[20812866], clip=[-1700, 1080, 200, 1500], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
   'hud6': dict(norail=[[-1532, 1507, -1378, 1530]], nobench=[[-1532, 1507, -1376, 1530]], add=[('lawn', [-1307,1876,-1321,1881,-1338,1887,-1385,1910,-1381,1913,-1378,1925,-1395,1931,-1394,1936,-1376,1935,-1364,1930,-1358,1919,-1354,1924,-1309,1908,-1309,1906,-1301,1899])], river=True, bike=True, of=[20812866], clip=[-1700, 1500, 200, 1900], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
-  'hud7': dict(river=True, bike=True, of=[20812866], clip=[-1700, 1900, 200, 2300], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
+  # (the golf range on Pier 59 is a field of turf with rings of sand to aim at)
+  'hud7': dict(river=True, bike=True, of=[20812866], clip=[-1700, 1900, 200, 2300], base='conc', add=[('turf', [-1253.2, 2258.2, -1266.5, 2223.8, -1119.1, 2167.0, -1105.9, 2201.4])] + [('sand', q) for q in [[-1138.7, 2203.9, 4.5], [-1165.7, 2195.1, 5], [-1186.0, 2220.1, 5.5], [-1217.5, 2216.1, 5], [-1241.6, 2237.2, 6]]], trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
   'hud8': dict(river=True, bike=True, of=[20812866], clip=[-1700, 2300, 200, 2700], minus=[[-1060, 2508, -941, 2630], [-990, 2490, -912, 2524], [-943, 2580, -905, 2594]], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
   'hud9': dict(river=True, bike=True, of=[20812866], clip=[-1700, 2700, 200, 3100], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
   'hud10': dict(add=[('lawn', [-713,3541,-715,3541,-716,3536,-713,3526,-705,3518,-697,3519,-689,3514,-687,3508,-675,3503,-666,3498,-653,3490,-638,3486,-623,3478,-611,3468,-602,3465,-593,3464,-582,3467,-581,3471,-646,3505,-652,3504,-676,3517,-678,3523])], river=True, bike=True, of=[20812866], clip=[-1700, 3100, 200, 3500], base='conc', trees=[['locust', 9], ['oak', 11]], edge=('kerb', 0.15), lamps=18, benches=0.35, bed='grasses', skirt=0),
