@@ -57,6 +57,7 @@
       cinK = c.cut || hold ? 1 : Math.min(1, cinK + dt / (c.ease || .8)); var u = M.smooth(cinK); cam.position.lerpVectors(C.pos, cp, u); cam.quaternion.slerpQuaternions(camQ, q, u); fov = M.lerp(fov, c.fov || 50, u); cinP.copy(cp); C._cq = q.clone(); C._cf = c.fov || 50; C.cut = !!c.cutOut;
     } else {
       if (cinK > 0 && C.cut) cinK = 0; if (cinK > 0) { cinK = Math.max(0, cinK - dt / .7); var u2 = M.smooth(cinK); cam.position.lerpVectors(C.pos, cinP, u2); cam.quaternion.slerpQuaternions(camQ, C._cq, u2); fov = M.lerp(fov, C._cf, u2); } else { cam.position.copy(C.pos); cam.quaternion.copy(camQ); }
+      if (C.keepOut) for (var ko = 0; ko < C.keepOut.length; ko++) C.keepOut[ko](cam.position);   /* the inside of something that moves (the serpent's head) */
     }
     var asp = cam.aspect; if (asp < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.45, 1.05 / asp)) * 180 / Math.PI);   // an upright phone sees taller, not narrower
     if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); hold = 0;

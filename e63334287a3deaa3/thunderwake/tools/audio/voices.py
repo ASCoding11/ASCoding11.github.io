@@ -8,7 +8,7 @@ TTS, CACHE = sys.argv[1], sys.argv[2]; HERE = os.path.dirname(os.path.abspath(__
 CAST = {
   'magni': ([('am_fenrir', .55), ('bm_george', .45)], 1.03, -1.6, 1.08), 'modi': ([('bm_daniel', .55), ('bm_fable', .45)], 1.07, .6, 1), 'ragna': ([('bf_emma', .6), ('bf_isabella', .4)], .92, -2.2, 1),
   'bersi': ([('bm_lewis', .7), ('bm_george', .3)], .93, -1.8, 1), 'tove': ([('bf_lily', .7), ('af_nova', .3)], 1.06, 3.2, 1), 'thrym': ([('bm_george', .5), ('bm_lewis', .5)], .96, -4.6, 1.08, 'hall'), 'busla': ([('bf_alice', .7), ('af_kore', .3)], 1.02, -3.4, 1.05, 'hall'),
-  'gate': ([('bm_lewis', 1)], .98, -4.2, 1.05, 'hall'), 'rider': ([('am_onyx', .6), ('bm_daniel', .4)], .95, -3.2, 1), 'drown': ([('bm_fable', .5), ('af_nicole', .5)], .82, -1.0, .8, 'sea') }
+  'gate': ([('bm_lewis', 1)], .98, -4.2, 1.05, 'hall'), 'rider': ([('am_onyx', .6), ('bm_daniel', .4)], .95, -3.2, 1), 'eagle': ([('bm_fable', .6), ('bm_george', .4)], .86, -6.2, 1.05, 'hall'), 'drown': ([('bm_fable', .5), ('af_nicole', .5)], .82, -1.0, .8, 'sea') }
 GI = [([('am_onyx', .6), ('bm_lewis', .4)], 1.02, -4.6, 1.08), ([('am_michael', .5), ('bm_george', .5)], 1.05, -3.8, 1.08), ([('bm_lewis', .5), ('am_fenrir', .5)], 1.0, -5.2, 1.08)]
 FO = [([('bm_daniel', .5), ('am_michael', .5)], 1.02, -.6, 1), ([('bf_alice', .7), ('bf_emma', .3)], 1.02, .4, 1), ([('bm_fable', 1)], .98, -1.2, 1), ([('bf_isabella', 1)], 1.0, 0, 1)]
 SAID = {'Selvik': 'Selvick', 'Thrym': 'Thrim', 'Tove': 'Tohva', 'Bersi': 'Bairsee', 'Magni': 'Magnee', 'Modi': 'Mohdee', 'Busla': 'Boosla'}    # spelled as they sound

@@ -508,6 +508,16 @@ def coil(k):
     for i in range(m): j = int((i + r.uniform(0, .6)) / m * n); put(o, pool[r.integers(12)] * e[min(n - 1, j)] * r.uniform(.4, 1), j)
     return drive(mix((o, 1), (noise(d, 30, 210, -2) * e * (1 + .4 * slow(d, 8)), .9), (hiss(d, lambda t, f: band(f, 350, 7000) * (f / 800 + .1) ** -.7) * e * (1 + .3 * slow(d, 16)), .7), (stick(d, 16, 30, [90, 146, 236, 390], e, .06, .6), .5), (bubbles(d, 120, np.clip(e, .01, 1), 250, 1700, .02), .25)), 1.7)
 
+# the one who makes the wind: a scream with a chest behind it, a creak of a growl, and four boats' worth of wing
+@sound(-9.5, 2, 32, over=4, bal=(10, 34, 42, 14), floor=-40, fout=.3)
+def eagleCry(k):
+    d = [2.3, 1.9][k]; f = [640, 720][k]; e = seg(d, (0, 0), (.05, 1), (d * .55, .8), (d, 0)); g = segx(d, (0, f * .7), (.10, f * 1.35), (d * .3, f * 1.12), (d * .7, f * .94), (d, f * .55)) * (1 + .02 * slow(d, 34))
+    return tail(drive(mix((osc(g, h=((1, .8), (2, 1), (3, .7), (4, .45), (5, .3), (7, .12))) * e * (1 + .5 * slow(d, 62)), 1), (osc(g * .5, h=((1, 1), (2, .7), (3, .5))) * e * (1 + .4 * slow(d, 40)), .7), (big(d, segx(d, (0, 88), (.3, 124), (d, 62)), ((0, 'a'), (d * .6, 'e'), (d, 'o')), e, .8, .45, .1, .5), .8), (noise(d, 1400, 9000, -3) * e * (1 + .5 * slow(d, 50)), .16)), 2), 2.2, .3, 150, 5000, .03, .7)
+@sound(-13, 2, 24, over=2, bal=(16, 56, 22, 6), floor=-40, fout=.3)
+def eagleLow(k): d = [1.9, 1.6][k]; f = [70, 62][k]; e = pip(d, 0, d, .25, .6); return tail(drive(mix((big(d, segx(d, (0, f), (d * .4, f * 1.25), (d, f * .8)), ((0, 'o'), (d * .5, 'a'), (d, 'o')), e, .85, .5, .05, .5), 1), (stick(d, 24, 40, [310, 520, 830, 1300], e, .015), .35)), 1.8), 1.2, .2, 80, 3000, .02, .5)
+@sound(-11, 3, 24, over=3, bal=(34, 44, 18, 4), floor=-40, fout=.2)
+def wingBeat(k): v = [1, .93, 1.06][k]; d = 1.3; return drive(mix((swish(d, 60 * v, 340 * v, 90, .34, .17, .6), 1), (noise(d, 24, 130, -2) * bump(d, .42, .16), 1.1), (hiss(d, lambda t, f: bpg(lambda t: 420 + 1500 * np.exp(-((t - .40) / .12) ** 2), .7)(t, f) * band(f, 150, 7000)) * bump(d, .44, .15) * (1 + .5 * slow(d, 44)), .5), (leather(.2, .35), .3, .62)), 1.5)
+
 # ---------------------------------------------------------------- the village and the hall
 @sound(-14, 3, 40, over=3, bal=(6, 32, 46, 16), floor=-40, fout=.16, fin=.0001)
 def anvil(k): v = [1, 1.012, .99][k]; d = 1.2; return drive(mix((crack(d, .0015, 1500, 14000), .8), (thump(d, 190, 80, .012, .035, 2.6), .8), (tones(d, np.array([1046, 1050, 2890, 2904, 4460, 5700, 7900]) * v, [1, .7, .7, .5, .22, .3, .15], [.19, .16, .10, .09, .05, .05, .03]), .9), (metal(d, 540 * v, 16, 'plate', .3, 2.2, 3000), .5), (body(d, 250, 2200, .012), .5)), 1.5)
