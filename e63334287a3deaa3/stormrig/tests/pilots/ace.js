@@ -6,7 +6,8 @@ A.target=function(P){var b=null,bd=1e9;SR.G.foes.forEach(function(f){if(!f.alive
 function goTo(P,f,p,near){v.subVectors(p,P.cpos);var L=v.length();if(L<near)return false;SR.Cam.yaw=M.dampAngle(SR.Cam.yaw,Math.atan2(v.x,v.z),7,1/60);SR.Cam.pitch=M.damp(SR.Cam.pitch,Math.asin(M.clamp(v.y/L,-1,1)),7,1/60);f.stick=[0,1];f.sprint=1;return true;}
 A.goTo=goTo;
 A.step=function(dt){var P=SR.G.player,f={};if(!P||P.dead||SR.G.cine||P.kind!=='bird')return f;if(P.frozen){if(SR.G.foes[0]&&SR.G.foes[0].mode==='held')f.aim=1;return f;}var tg=A.target(P),G=SR.G;
- if(A.way){if(!goTo(P,f,A.way,A.wayR||8))A.way=null;return f;}
+ // (close to it without Shift: flat out nobody turns tightly enough to pass within three metres of a point. And not for ever)
+ if(A.way){A.wayT=(A.wayT||0)+dt;if(A.wayT>10||!goTo(P,f,A.way,A.wayR||8)){A.way=null;A.wayT=0;}else if(P.cpos.distanceTo(A.way)<45)f.sprint=0;return f;}
  var B=G.foes.filter(function(q){return q.kind==='breakwater'})[0];if(B&&B.mode==='last'){v.subVectors(B.L.p,P.cpos);var L0=v.length();SR.Cam.yaw=M.dampAngle(SR.Cam.yaw,Math.atan2(v.x,v.z),6,dt);SR.Cam.pitch=M.damp(SR.Cam.pitch,Math.asin(v.y/L0),6,dt);if(B.tied>=1){bm+=dt;if(P.S.beam<=0&&bm>.5&&Math.floor(bm*3)%2)f.beam=1;}else{bm=0;f.storm=1;}return f;}
  if(!tg)return f;orbT-=dt;if(orbT<=0){orbT=M.rnd(3,7);orb=-orb;}
  v.subVectors(tg.c,P.cpos);var L=v.length(),yaw=Math.atan2(v.x,v.z),pit=Math.asin(M.clamp(v.y/L,-1,1));
@@ -18,8 +19,8 @@ A.step=function(dt){var P=SR.G.player,f={};if(!P||P.dead||SR.G.cine||P.kind!=='b
  else{A.st='fight';SR.Cam.yaw=M.dampAngle(SR.Cam.yaw,yaw,6.5,dt);SR.Cam.pitch=M.damp(SR.Cam.pitch,pit,6.5,dt);var e=Math.abs(M.wrap(yaw-SR.Cam.yaw))+Math.abs(pit-SR.Cam.pitch),mv=M.clamp((L-want)/12,-1,1);f.stick=[orb*.8,Math.abs(mv)>.25?mv:0];
   if(P.cpos.y<tg.c.y-6)f.jump=1;else if(P.cpos.y>tg.c.y+10)f.crouch=1;
   var sees=SR.W.los(P.cpos.x,P.cpos.y,P.cpos.z,tg.c.x,tg.c.y,tg.c.z);
-  // something in the way: up and over it; and if that does not help, somebody else first
-  if(sees)A.blind=0;else if((A.blind=(A.blind||0)+dt)>1.2){f.jump=1;f.crouch=0;if(P.cpos.y>tg.c.y+14)f.stick=[orb*.3,1];if(A.blind>8){A.pass=tg.f;A.passT=G.time+15;A.blind=0;}}
+  // something in the way: up and over it; if that does not help (he stands under a roof), down to where he can be seen from the side; and then somebody else first
+  if(sees)A.blind=0;else if((A.blind=(A.blind||0)+dt)>1.2){f.jump=1;f.crouch=0;if(P.cpos.y>tg.c.y+14)f.stick=[orb*.3,1];if(A.blind>4&&!A.way&&!tg.boss){var bw=1e9;for(var ai=0;ai<48;ai++){var an=ai%16*.3927,ar=[10,17,26][ai>>4],ax=tg.c.x+Math.sin(an)*ar,ay=tg.c.y+2.4,az=tg.c.z+Math.cos(an)*ar,aw=Math.hypot(ax-P.cpos.x,ay-P.cpos.y,az-P.cpos.z);if(aw<bw&&!SR.W.blocked(ax,ay-1,az,.6,2)&&SR.W.los(ax,ay,az,tg.c.x,tg.c.y,tg.c.z)&&SR.W.los(P.cpos.x,P.cpos.y,P.cpos.z,ax,ay,az)){bw=aw;A.way=(A.way||new T.Vector3()).set(ax,ay,az);A.wayR=3;}}if(A.way)A.blind=0;}if(A.blind>8){A.pass=tg.f;A.passT=G.time+15;A.blind=0;}}
   if(e<.16&&sees){hv+=dt;if(A.heavy&&hv%4<1){f.aim=1;}else f.fire=1;if(P.charge>=1&&P.S.beam<=0&&A.beam!==0&&e<.08&&(tg.boss||P.charge>2.5))f.beam=1;}
   if(P.spratT<=0&&e<.3){sp+=dt;if(sp<.75)f.sprat=1;else sp=0;}else sp=0;
   if(P.charge<.8&&P.stormT<=0&&P.S.storm<=0&&A.storm!==0&&(!B||B.mode==='stalk'||B.mode==='stagger'))st=.9;if(st>0){st-=dt;f.storm=1;f.beam=0;}if(P.S.storm>0)f.storm=1;

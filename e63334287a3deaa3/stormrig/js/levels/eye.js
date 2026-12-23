@@ -87,6 +87,7 @@
   }
 
   // ================================================================== the storm masts
+  var told = 0;   // (how often it has been said that their lightning can be caught)
   // the coil itself: a glowing core in copper, in a cage, on two arms that reach back to the tower
   var coilG = null, coilM = null; function coil() {
     if (!coilG) {
@@ -125,9 +126,9 @@
       t.sky -= dt; if (t.sky <= 0) { t.sky = M.rnd(.35, 1.2); F.bolt(t.crown, P1.set(t.crown.x + M.rnd(-60, 60), 330, t.crown.z + M.rnd(-60, 60)), { w: M.rnd(.6, 1.2), life: M.rnd(.16, .34), fork: 3, k: 1.3, col: BLUE, flick: .05 }); if (L.w && Math.random() < .5) L.w.flick(Math.atan2(O.x, O.z) + M.rnd(-.5, .5), M.rnd(.2, .7), .7); if (Math.random() < .3) { var a = M.pick(t.coils); if (a.alive) F.bolt(a.c, P1.set(t.base.x, a.c.y + M.rnd(6, 14), t.base.z), { w: .22, life: .2, fork: 1 }); } }
       if (!P || P.dead || G.cine || L.calm) return; var d = Math.hypot(P.cpos.x - t.base.x, P.cpos.z - t.base.z); if (t.aim) {
         t.aimT += dt; if (t.aimT < .6) t.aim.lerp(P0.copy(P.cpos).addScaledVector(P.v, .22), 1 - Math.exp(-9 * dt)); if (Math.random() < dt * 26) F.bolt(t.from.c, P1.lerpVectors(t.from.c, t.aim, M.sat(t.aimT / .85)), { w: .10, life: .08, k: .9, jag: .12 }); F.glow(t.aim.x, t.aim.y, t.aim.z, 3 + 3 * t.aimT, [.8, 1.5, 3.4], .05); if (t.aimT < .9) return;
-        F.bolt(t.from.c, t.aim, { w: .85, life: .26, fork: 3, k: 1.6, col: BLUE, flick: .05 }); at('lightningNear', t.aim, { k: 4 }); F.light(t.aim, 60, .2, [.6, .8, 1], 40); var e = P.cpos.distanceTo(t.aim); if (e < 20 && P.S.storm > 0 && P.S.drink <= 0) { P.stormT = 0; P.S.stormT = Math.max(P.S.stormT, 1.04); } else if (e < 5) P.hurt(17, { kind: 'arc', from: t.from.c.clone(), dir: P0.subVectors(P.cpos, t.from.c).normalize().clone(), at: P.cpos.clone(), force: 9 }); t.aim = null; t.zap = M.rnd(3.2, 5.2) / SR.diff().acc; return;
+        var e = P.cpos.distanceTo(t.aim), got = e < 20 && P.S.storm > 0 && P.S.drink <= 0, to = got ? P.suit.fist.r : t.aim; F.bolt(t.from.c, to, { w: .85, life: .26, fork: 3, k: 1.6, col: BLUE, flick: .05 }); at('lightningNear', to, { k: 4 }); F.light(to, 60, .2, [.6, .8, 1], 40); if (got) { told = 9; P.stormT = 0; P.S.stormT = Math.max(P.S.stormT, 1.04); } else if (e < 5) P.hurt(17, { kind: 'arc', from: t.from.c.clone(), dir: P0.subVectors(P.cpos, t.from.c).normalize().clone(), at: P.cpos.clone(), force: 9 }); t.aim = null; t.zap = M.rnd(3.2, 5.2) / SR.diff().acc; return;
       }
-      if (d < 78 && P.cpos.y < 96) { t.zap -= dt; if (t.zap <= 0) { var up = t.coils.filter(function (k) { return k.alive; }), b = null, bd = 1e9; up.forEach(function (k) { var e = k.c.distanceTo(P.cpos); if (e < bd) { bd = e; b = k; } }); if (b) { t.from = b; t.aim = P.cpos.clone(); t.aimT = 0; at('coil', b.c, { rate: 1.3, k: 4 }); } } } else t.zap = Math.max(t.zap, 1.4);
+      if (d < 78 && P.cpos.y < 96) { t.zap -= dt; if (t.zap <= 0) { var up = t.coils.filter(function (k) { return k.alive; }), b = null, bd = 1e9; up.forEach(function (k) { var e = k.c.distanceTo(P.cpos); if (e < bd) { bd = e; b = k; } }); if (b) { t.from = b; t.aim = P.cpos.clone(); t.aimT = 0; at('coil', b.c, { rate: 1.3, k: 4 }); if (told < 2 && P.stormT <= .5 && P.can.storm && !SR.Hud.tipNow) { told++; SR.Hud.tip('It is aiming at you. Move, or hold {storm} and catch it', 5); } } } } else t.zap = Math.max(t.zap, 1.4);
     };
     t.end = function () { if (hum) hum.stop(); t.coils.forEach(function (k) { if (k.alive) { F.drop(k.h); k.m.removeFromParent(); } }); g.position.copy(t.base); g.quaternion.copy(t.q); L.lv.boxes.forEach(function (b) { if (b.name === 'mast' + i) b.off = false; }); };
     // already broken, for a save point further on

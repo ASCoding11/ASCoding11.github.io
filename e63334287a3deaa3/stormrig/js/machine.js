@@ -35,9 +35,9 @@
     a4.subVectors(tipA, pa.pivot).normalize(); a5.subVectors(a3, pa.pivot).normalize(); A.rot.setFromUnitVectors(a4, a5);
     a4.copy(pa.pivot).addScaledVector(a2, d).sub(a3).applyQuaternion(q0.copy(A.rot).invert()).normalize(); a5.subVectors(tipB, tipA).normalize(); B.rot.setFromUnitVectors(a5, a4);
   };
-  MP.trace = function (o, d, maxT, extra, only) { // only(part): just these
+  MP.trace = function (o, d, maxT, extra, only, skin) { // only(part): just these. skin: a line that starts inside one and is out of it again within this many metres runs free (for the camera)
     var best = maxT, hit = null, P = this.solids; if (!this.inv) return null; a0.copy(o).applyMatrix4(this.inv); a1.copy(d).transformDirection(this.inv); var s = this.scale; extra = (extra || 0) / s;
-    for (var i = 0; i < P.length; i++) { var p = P[i]; if (!p.alive || !p.plate.on || p.ghost || only && !only(p)) continue; m0.copy(p.plate.m).invert(); a2.copy(a0).applyMatrix4(m0).sub(p.mid); a3.copy(a1).transformDirection(m0); var t0 = -1e9, t1 = 1e9, ok = true; for (var k = 0; k < 3; k++) { var O = a2.getComponent(k), D = a3.getComponent(k), H = p.half.getComponent(k) + extra; if (Math.abs(D) < 1e-7) { if (Math.abs(O) > H) { ok = false; break; } continue; } var u = (-H - O) / D, v = (H - O) / D; if (u > v) { var w = u; u = v; v = w; } if (u > t0) t0 = u; if (v < t1) t1 = v; } if (!ok || t0 > t1 || t1 < 0) continue; t0 = Math.max(0, t0) * s; if (t0 - (p.weak ? .6 * s : 0) < best) { best = t0; hit = p; } }
+    for (var i = 0; i < P.length; i++) { var p = P[i]; if (!p.alive || !p.plate.on || p.ghost || only && !only(p)) continue; m0.copy(p.plate.m).invert(); a2.copy(a0).applyMatrix4(m0).sub(p.mid); a3.copy(a1).transformDirection(m0); var t0 = -1e9, t1 = 1e9, ok = true; for (var k = 0; k < 3; k++) { var O = a2.getComponent(k), D = a3.getComponent(k), H = p.half.getComponent(k) + extra; if (Math.abs(D) < 1e-7) { if (Math.abs(O) > H) { ok = false; break; } continue; } var u = (-H - O) / D, v = (H - O) / D; if (u > v) { var w = u; u = v; v = w; } if (u > t0) t0 = u; if (v < t1) t1 = v; } if (!ok || t0 > t1 || t1 < 0 || skin && t0 < 0 && t1 * s < skin) continue; t0 = Math.max(0, t0) * s; if (t0 - (p.weak ? .6 * s : 0) < best) { best = t0; hit = p; } }
     return hit ? { t: best, part: hit } : null;
   };
   // the nearest a blast gets to it

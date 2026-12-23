@@ -52,7 +52,7 @@
   };
   function want(P) { if (!P) return ''; if (SR.Build && SR.Build.cur) return 'job'; if (G.cine) return N.skip === false ? '' : 'cine'; if (P.dead) return ''; return SETS[P.kind] ? P.kind : ''; }
   N.frame = function () {
-    if (!host || !sets.top) return; var P = G.player, s = G.paused ? '' : want(P); N.set = s; host.classList.toggle('ghost', SR.In.dev === 'pad'); host.classList.toggle('still', s === 'cine' || s === 'job' || !s);
+    if (!host || !sets.top) return; var P = G.player, s = G.paused || SR.Hud.gone ? '' : want(P); N.set = s; host.classList.toggle('ghost', SR.In.dev === 'pad'); host.classList.toggle('still', s === 'cine' || s === 'job' || !s);
     for (var n in sets) for (var i = 0, l = sets[n]; i < l.length; i++) {
       var b = l[i], o = b.o, on = !!P && (n === s || n === 'top' && s !== '' && s !== 'cine') && (!o.show || !!o.show(P)); if (on !== b.on) { b.on = on; b.el.classList.toggle('hide', !on); } if (!on) continue;
       if (o.k) { var k = Math.round(M.sat(o.k(P)) * 50) / 50; if (k !== b.k) { b.k = k; b.ring.style.strokeDasharray = k * 100 + ' 100'; b.el.classList.toggle('low', k < 1); } }

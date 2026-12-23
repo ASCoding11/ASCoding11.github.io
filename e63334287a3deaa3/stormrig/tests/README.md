@@ -13,6 +13,7 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
   pictures). `KILL=1` knocks the player out at every goal, `PHONE=1` plays on a phone held sideways, `PHONE=390x844` upright.
   `DIFF=hard` sets the difficulty, `FLASH=0` turns flashes off, `NIGHT=3 … patrol patrol` plays that night of Patrol, `HOOK=file.js` loads a script
   of your own into the page (to count or log something for a whole chapter). Run it before every change that touches the game itself.
+* `camera.js` counts how often the camera jumps or sticks to the player's back, goal by goal: `HOOK=tests/camera.js PORT=8080 node tests/whole.js 2 2 low`.
 * `ropes.js` tries a thousand landings for the men who come down ropes at the lift: none in the rock, none cut off, nothing in the rope's way.
   `PORT=8080 node tests/ropes.js`.
 * `page.js` the real page with its own clock and a real mouse: a new save and its opening, the end card, a knock-out, "Continue", and a

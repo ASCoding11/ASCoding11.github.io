@@ -29,6 +29,57 @@
         if (got < need) { at('doorDent', p); if (o.dent) o.dent(got / need, P0.clone(), kind); return; } box.off = true; h2.done = true; at('doorBurst', p); SR.hitstop(.13); SR.slow(.3, .55); Cam.shake(.7); Cam.punch(7); F.ring(p.x, p.y, p.z, .4, 4.5, .3, [2.2, 1.7, 1.1], { n: P0, a: .7 }); F.puff(p.x, p.y, p.z, 20, { s0: .6, s1: 3.2, speed: 6, area: 1, col: [.42, .39, .35] }); F.chips(p.x, p.y, p.z, P0.x, .4, P0.z, 24, [.2, .19, .17], { speed: 10 }); o.go(P0.clone(), kind);
       }; return h2;
     }
+    // The crates are part of the mine's mesh. Each finds its own triangles in it when the chapter starts, and which of them make up one board. Hit hard
+    // enough it is taken out of the mesh, and those boards fly
+    function crates() {
+      var all = L.lv.still.concat(L.lv.fine).map(function (m) { var s = m.geometry.boundingSphere, e = m.matrixWorld.elements; return { m: m, k: e[0], x: e[12], y: e[13], z: e[14], cx: s.center.x * e[0] + e[12], cz: s.center.z * e[0] + e[14], r: s.radius * e[0] }; });
+      W.boxes.forEach(function (b) {
+        var h = b.y1 - b.y0; if (b.off || b.smash || b.mat !== 'wood' || Math.min(b.hx, b.hz) < .3 || Math.max(b.hx, b.hz) > 1 || h < .5 || h > 1.7) return;
+        b.bits = []; all.forEach(function (q) { if (Math.hypot(q.cx - b.x, q.cz - b.z) < q.r + b.r) boards(b, q); }); if (b.bits.length) { b.crate = true; b.smash = function (who, kind, p) { if (!b.off) burst(b, who && who.pos || p, kind); }; unlit(b); }
+      });
+      L.on('blast', function (p, r, dmg) { if (dmg < 20) return; W.near(p.x, p.z, r, []).forEach(function (b) { if (b.crate && Math.hypot(b.x - p.x, b.z - p.z) < r * .7 + b.r && b.y0 < p.y + r) b.smash(null, 'blast', p); }); });
+    }
+    // The lamplight was worked out with the crates standing: where one stands the grid of light is dark. It takes the light from round about
+    // (the crate keeps its shadow all the same, that is in the floor's own shading: see burst)
+    function unlit(b) {
+      var v = L.lv.data.light, i, j, k, e = .4, r = b.r + 1.5, i0 = Math.floor((b.x - r - v.x) / v.cell), i1 = Math.ceil((b.x + r - v.x) / v.cell), k0 = Math.floor((b.z - r - v.z) / v.cell), k1 = Math.ceil((b.z + r - v.z) / v.cell), j1 = Math.ceil((b.y1 + .3 - v.y) / v.cell);
+      for (j = Math.max(0, Math.floor((b.y0 - .4 - v.y) / v.cell)); j < Math.min(v.ny, j1); j++) {
+        var in_ = [], n = 0, s = [0, 0, 0, 0, 0, 0, 0, 0], c; for (k = Math.max(0, k0); k < Math.min(v.nz, k1); k++) for (i = Math.max(0, i0); i < Math.min(v.nx, i1); i++) { var x = v.x + (i + .5) * v.cell, z = v.z + (k + .5) * v.cell, dx = x - b.x, dz = z - b.z, o = ((k * v.ny + j) * v.nx + i) * 4; if (Math.abs(b.c * dx - b.s * dz) < b.hx + e && Math.abs(b.s * dx + b.c * dz) < b.hz + e) in_.push(o); else if (W.caveD(x, z) > .35) { for (c = 0; c < 4; c++) { s[c] += v.a[o + c]; s[c + 4] += v.b[o + c]; } n++; } }
+        if (n) in_.forEach(function (o) { for (c = 0; c < 4; c++) { v.a[o + c] = Math.max(v.a[o + c], s[c] / n); v.b[o + c] = s[c + 4] / n; } });
+      }
+      SR.R.vol.tVolA.value.needsUpdate = SR.R.vol.tVolB.value.needsUpdate = true;
+    }
+    function raw(A) { return A.data ? { a: A.data.array, st: A.data.stride, of: A.offset } : { a: A.array, st: A.itemSize, of: 0 }; }
+    function boards(b, q) {
+      var g = q.m.geometry, A = raw(g.attributes.position), a = A.a, n = g.attributes.position.count, ix = g.index.array, k = q.k / 65535, ok = new Uint8Array(n), any = false, i, o;
+      for (i = 0; i < n; i++) { o = i * A.st + A.of; var dx = a[o] * k + q.x - b.x, dz = a[o + 2] * k + q.z - b.z, y = a[o + 1] * k + q.y; if (y > b.y0 - .04 && y < b.y1 + .45 && Math.abs(b.c * dx - b.s * dz) < b.hx + .8 && Math.abs(b.s * dx + b.c * dz) < b.hz + .8) any = ok[i] = 1; } if (!any) return;
+      // what shares a corner belongs together
+      var ids = new Map(), up = [], tri = [], by = new Map(); function root(j) { while (up[j] !== j) j = up[j] = up[up[j]]; return j; } function corner(v) { var p = v * A.st + A.of, key = a[p] + a[p + 1] * 65536 + a[p + 2] * 4294967296, j = ids.get(key); if (j == null) { ids.set(key, j = up.length); up.push(j); } return root(j); }
+      for (i = 0; i < ix.length; i += 3) if (ok[ix[i]] && ok[ix[i + 1]] && ok[ix[i + 2]]) { up[corner(ix[i + 1])] = corner(ix[i]); up[corner(ix[i + 2])] = corner(ix[i]); tri.push(i); }
+      tri.forEach(function (i) { var r = corner(ix[i]), l = by.get(r); if (!l) by.set(r, l = []); l.push(i); });
+      by.forEach(function (l) { var x0 = 65535, x1 = 0, z0 = 65535, z1 = 0, y0 = 65535, y1 = 0; l.forEach(function (i) { for (var j = 0; j < 3; j++) { var p = ix[i + j] * A.st + A.of; x0 = Math.min(x0, a[p]); x1 = Math.max(x1, a[p]); z0 = Math.min(z0, a[p + 2]); z1 = Math.max(z1, a[p + 2]); y0 = Math.min(y0, a[p + 1]); y1 = Math.max(y1, a[p + 1]); } }); var dx = (x0 + x1) / 2 * k + q.x - b.x, dz = (z0 + z1) / 2 * k + q.z - b.z, e = b.y1 - b.y0 > 1.15 && (y0 + y1) / 2 * k + q.y > b.y0 + .65 * (b.y1 - b.y0) ? .25 : .05; /* (the upper one of two may stand askew) */ if (Math.abs(b.c * dx - b.s * dz) < b.hx + e && Math.abs(b.s * dx + b.c * dz) < b.hz + e) b.bits.push({ q: q, tri: l }); });
+    }
+    // one board, as a mesh of its own that turns about its middle
+    function plank(t, wide) {
+      var q = t.q, src = q.m.geometry, ix = src.index.array, map = new Map(), I = [], g = new T.BufferGeometry(), n = 0, c = new T.Group(), m; t.tri.forEach(function (i) { for (var j = 0; j < 3; j++) { var v = ix[i + j], w = map.get(v); if (w == null) map.set(v, w = n++); I.push(w); } });
+      for (var name in src.attributes) { var A = src.attributes[name], R = raw(A), k = A.itemSize, w4 = k === 3 ? 4 : k, out = new R.a.constructor(n * w4); map.forEach(function (w, v) { for (var j = 0; j < k; j++) out[w * w4 + j] = R.a[v * R.st + R.of + j]; if (name === '_tint') out[w * w4 + 3] = Math.max(205, out[w * w4 + 3]); });   // (its inner side never saw any light)
+        g.setAttribute(name, new T.BufferAttribute(out, w4, A.normalized)); }
+      g.setIndex(I); g.computeBoundingBox(); g.computeBoundingSphere(); g.boundingBox.getCenter(c.position); g.boundingBox.getSize(P2); t.s = P2.clone().multiplyScalar(q.k); m = new T.Mesh(g, q.m.material); m.scale.set(q.k, q.k * wide, q.k); m.position.copy(c.position).multiply(m.scale).negate(); c.position.multiplyScalar(q.k).add(P2.set(q.x, q.y, q.z)); c.add(m); c.userData.g = g;
+      // its broadest side is the one it will come to lie on
+      var pa = g.attributes.position, A0 = vec(0, 0, 0), B0 = vec(0, 0, 0), C0 = vec(0, 0, 0), flat = vec(0, 1, 0), big = 0, r = 0, len = 0; function pt(i, o) { return o.fromBufferAttribute(pa, I[i]).multiply(m.scale).add(m.position); }
+      for (var i = 0; i < I.length; i += 3) { pt(i, A0); pt(i + 1, B0).sub(A0); pt(i + 2, C0).sub(A0); B0.cross(C0); var ar = B0.length(); if (ar > big * 1.02) { big = ar; flat.copy(B0).divideScalar(ar); } } for (i = 0; i < I.length; i++) { pt(i, A0); r = Math.max(r, Math.abs(A0.dot(flat))); len = Math.max(len, A0.length()); } c.userData.lie = { flat: flat, r: M.clamp(r, .015, .4), len: len }; return c;
+    }
+    function burst(b, from, kind) {
+      b.off = true; var x = b.x, y = (b.y0 + b.y1) / 2, z = b.z, d = vec(x - from.x, 0, z - from.z), push = { charge: 13, ram: 9 }[kind] || 6, l = [], rails = [], knocks = 3; if (d.lengthSq() < .01) d.set(0, 0, 1); d.normalize();
+      b.bits.forEach(function (t) { var c = plank(t, 1), s = [t.s.x, t.s.y, t.s.z].sort(function (p, q) { return p - q; }); if (t.tri.length < 13 && s[0] > .3) { c.userData.g.dispose(); for (var i = 0; i < 4; i++) l.push(null); return; } l.push(c); if (t.s.y > .07 && t.s.y < .15 && s[2] > .4) rails.push(t); });
+      // (the box inside the frame is only a skin: its sides are made of the frame's rails, twice as wide)
+      l = l.map(function (c) { return c || (rails.length ? plank(rails[Math.random() * rails.length | 0], 2.2) : null); }).filter(Boolean); if (l.length > 15) { for (var i = l.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, h = l[i]; l[i] = l[j]; l[j] = h; } l.splice(15).forEach(function (c) { c.userData.g.dispose(); }); }
+      b.bits.forEach(function (t) { var I = t.q.m.geometry.index, a = I.array; t.tri.forEach(function (i) { a[i] = a[i + 1] = a[i + 2] = 0; }); I.needsUpdate = true; }); b.bits = null;
+      // and the floor it kept dark
+      L.lv.rock.forEach(function (m) { var s = m.geometry.boundingSphere, e = m.matrixWorld.elements; if (Math.hypot(s.center.x * e[0] + e[12] - x, s.center.z * e[0] + e[14] - z) > s.radius * e[0] + 2) return; var A = raw(m.geometry.attributes.position), t = m.geometry.attributes._tint, k = e[0] / 65535, hit = false; for (var i = 0; i < t.count; i++) { var o = i * A.st + A.of, dx = A.a[o] * k + e[12] - x, dy = A.a[o + 1] * k + e[13] - b.y0, dz = A.a[o + 2] * k + e[14] - z; if (Math.abs(dy) < .4 && Math.abs(b.c * dx - b.s * dz) < b.hx + .5 && Math.abs(b.s * dx + b.c * dz) < b.hz + .5 && t.getW(i) < .86) { t.setW(i, .86); hit = true; } } if (hit) t.needsUpdate = true; });
+      l.forEach(function (c) { var o = c.position, v = vec((o.x - x) * M.rnd(2, 6) + d.x * push * M.rnd(.45, 1) + M.rnd(-1.4, 1.4), M.rnd(1.5, 5.5) + (o.y - y) * 3, (o.z - z) * M.rnd(2, 6) + d.z * push * M.rnd(.45, 1) + M.rnd(-1.4, 1.4)); SR.R.scene.add(c); SR.Foes.toss(c, v, M.rnd(7, 11), { r: c.userData.lie.r, flat: c.userData.lie.flat, len: c.userData.lie.len, ws: M.rnd(4, 13), land: function (q, im) { if (knocks-- > 0) at('stepWood', c.position, { rate: M.rnd(.7, 1), vol: Math.min(.8, im * .08) }); }, end: function () { c.userData.g.dispose(); } }); });
+      SR.Foes.wake(x, z, b.r + .9); P0.set(x, y, z); at('crate', P0); F.chips(x, y, z, d.x, .6, d.z, 30, [.42, .29, .16], { speed: 6 + push * .4, size: 1.5 }); F.puff(x, y, z, 7, { s0: .4, s1: 2, speed: 3, area: .6, col: [.46, .40, .31] }); Cam.quake(P0, 1.6); if (SR.haptic && push > 6) SR.haptic('hit');
+    }
     function shudder(g, k) { var t0 = g.userData.y0 == null ? (g.userData.y0 = g.rotation.y) : g.userData.y0; tween(.4, function (u) { g.rotation.x = Math.sin(u * 26) * .03 * k * (1 - u); g.rotation.y = t0 + Math.sin(u * 31) * .02 * k * (1 - u); }); }
     // a bottle of gas somebody left lying about. Anything at all sets it off
     var bg = null; function bottle(x, z) {
@@ -74,7 +125,7 @@
     function lamps(k, sec) { var a = lampK; lampK = k; if (sec) tween(sec, function (u) { R1(M.lerp(a, k, u) * (u < 1 && Math.random() < .12 ? .6 : 1)); }); else R1(k); }
 
     function begin() {
-      P = G.player = SR.Kettle({}); var cp = L.opts.cp || 0, S = [[-7.4, 3.0, HPI], [3.4, 2, HPI], [26.4, -22.4, HPI], [10, 27, 0], [10, 40.6, 0], [10, 46, 0], [8, 50, 0]][cp] || [-7.4, 3, HPI]; P.place(S[0], null, S[1], S[2]); Cam.snap(S[2], -.06); P.actor.root.visible = true; SR.R.casts(P.actor.root, false); P.steam = .7; P.can.charge = cp > 0; P.can.rivet = P.can.hook = cp > 1; P.can.boil = cp > 2; W.buildCover();
+      P = G.player = SR.Kettle({}); var cp = L.opts.cp || 0, S = [[-7.4, 3.0, HPI], [3.4, 2, HPI], [26.4, -22.4, HPI], [10, 27, 0], [10, 40.6, 0], [10, 46, 0], [8, 50, 0]][cp] || [-7.4, 3, HPI]; P.place(S[0], null, S[1], S[2]); Cam.snap(S[2], -.06); P.actor.root.visible = true; SR.R.casts(P.actor.root, false); P.steam = .7; P.can.charge = cp > 0; P.can.rivet = P.can.hook = cp > 1; P.can.boil = cp > 2; W.buildCover(); crates();
       var sl = SR.R.lampShadow(new T.SpotLight(SR.col(0xffdfb4), 0, 30, .46, .85, .62)); L.root.add(sl); L.root.add(sl.target); L.sl = sl; if (!SR.R.q.small) P.lamp = F.spot = sl;
       L.on('playerDown', function () { SR.Menu.fail('The Kettle has gone cold', 2.4); }); L.on('ko', function (m) { if (m.D) kos++; }); L.dyn.boards.visible = L.dyn.boardsN.visible = L.dyn.boardsE.visible = true; ['plateA', 'winchA', 'helmetA'].forEach(function (n) { L.dyn[n].visible = false; });
       if (cp >= 1) gone('gate', 'gate'); if (cp >= 2) gone('cell', 'cell'); if (cp >= 4) gone('irondoor', 'iron'); [[11.7, 13.2], [8.4, -9.5], [11.8, -16.8], [18.2, -23.8], [8.5, 24], [11.6, 29.6], [2.2, 52.6], [18.8, 55.2], [-2.6, 60.2], [22.6, 59.4], [5.6, 71.6], [16.4, 69.2]].forEach(function (b) { bottle(b[0], b[1]); }); L.dyn.bottleA.visible = false;
@@ -122,8 +173,10 @@
 
     // ---- "It's a foot thick." "So am I."
     function* iron(cp) {
-      if (cp === 3) { crew([[9.2, 23.4, 0], [10.8, 22.6, 0], [10, 21, 0]]); [den, jago, tam].forEach(follow); } goal('Open the iron door', vec(10, 1.7, 36.6)); yield near(10, 34, 6); yield say('c2_15'); yield say('c2_16'); SR.Hud.tip('A charge does the most. Take a run at it', 9); var g = L.dyn.irondoor;
-      var q = sturdy(L.solid.iron, 4, { dent: function (k, d) { shudder(g, 1); tween(.12, function (u) { g.position.z = 37 + .14 * k * u; g.rotation.x = .05 * k * u; }); for (var i = 0; i < 4; i++) F.puff(10 + M.rnd(-1.6, 1.6), 3.2, 36.8, 2, { s0: .3, s1: 1.6, speed: 1, col: [.42, .39, .35] }); }, go: function (d) { fly('irondoor', P1.copy(d).multiplyScalar(15).setY(3.4), { ws: 1.6, r: .2 }); F.light(P1.set(10, 2, 38), 12, .35, [1, .8, .6], 16); } }); yield q; SR.Hud.tip(null); SR.Hud.unmark('goal'); SR.Hud.goal(null); yield 1.1; SR.Menu.checkpoint(4);
+      if (cp === 3) { crew([[9.2, 23.4, 0], [10.8, 22.6, 0], [10, 21, 0]]); [den, jago, tam].forEach(follow); } goal('Open the iron door', vec(10, 1.7, 36.6)); var g = L.dyn.irondoor;
+      var q = sturdy(L.solid.iron, 4, { dent: function (k, d) { shudder(g, 1); tween(.12, function (u) { g.position.z = 37 + .14 * k * u; g.rotation.x = .05 * k * u; }); for (var i = 0; i < 4; i++) F.puff(10 + M.rnd(-1.6, 1.6), 3.2, 36.8, 2, { s0: .3, s1: 1.6, speed: 1, col: [.42, .39, .35] }); }, go: function (d) { fly('irondoor', P1.copy(d).multiplyScalar(15).setY(3.4), { ws: 1.6, r: .2 }); F.light(P1.set(10, 2, 38), 12, .35, [1, .8, .6], 16); } });
+      // (it takes blows from the start: whoever runs straight at it need not wait for the talk)
+      SR.run(function* () { yield near(10, 34, 6); if (!q.done) yield say('c2_15'); if (!q.done) yield say('c2_16'); if (!q.done) SR.Hud.tip('A charge does the most. Take a run at it', 9); }, 'door'); yield q; SR.Hud.tip(null); SR.Hud.unmark('goal'); SR.Hud.goal(null); yield 1.1; SR.Menu.checkpoint(4);
     }
 
     // ---- the great stope, and the lift

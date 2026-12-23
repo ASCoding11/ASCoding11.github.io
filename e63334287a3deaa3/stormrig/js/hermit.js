@@ -11,7 +11,7 @@
   'use strict';
   var T = THREE, M = SR.M, G = SR.G, W = SR.W, F = SR.FX, C = SR.Combat, Cam = SR.Cam, V3 = T.Vector3, Mc = SR.Machine, MP = Mc.prototype;
   var a0 = new V3(), a1 = new V3(), a2 = new V3(), a3 = new V3(), b0 = new V3(), b1 = new V3(), q0 = new T.Quaternion(), eu = new T.Euler(), UP = new V3(0, 1, 0), snd = function (n, p, o) { if (SR.Audio) SR.Audio.at(n, p, o); };
-  var LEG = ['0l', '1r', '2l', '0r', '1l', '2r'], HEART = new V3(0, 2.1, -3.2), LOSE = 1900, EXPO = 9.5;
+  var LEG = ['0l', '1r', '2l', '0r', '1l', '2r'], HEART = new V3(0, 2.1, -3.2), LOSE = 1900, EXPO = 9.5, _bx = [];
 
   function Hermit(x, z, o) {
     o = o || {}; Mc.call(this, 'hermit', { scale: o.scale || 1.5, lod: 60, dirt: .75 }); var me = this, s = this.scale; this.kind = 'hermit'; this.o = o; this.hush = !!o.hush; this.hpMax = this.hp = LOSE * SR.diff().hp; this.r = 2.4 * s; this.bound = 5.2 * s; this.phase = 0; this.phases = 3; this.flashK = .09; this.floorAt = function (px, pz) { return W.ground(px, pz, me.pos.y + 1.5, .5).y; };
@@ -58,7 +58,7 @@
     // tucks itself in and comes across the floor like a runaway truck. A wall stops it, and hurts
     roll: function (P, dt) {
       var t = this.mt, W0 = 1.05 / this.quick(); rest(this, 9); this.tuck = 1; if (t < dt * 1.5) { this.tell(); snd('hermitRoar', this.c); snd('whistle', this.c, { rate: .7, vol: .6 }); this.run = 0; } if (t < W0) { this.rate = t < W0 * .82 ? M.clamp(this.b * 3, -1, 1) * 1.8 : 0; this.fwd = -.8; this.liftTo = -.42; this.jit = .03; if (Math.random() < dt * 40) this.steam(M.rnd(-1, 1), 1.0, -3.2, 0, 1, -5, 1); return; }
-      this.rate = M.clamp(this.b, -1, 1) * .28; this.fwd = 8 + 9 * M.sat((t - W0) / .45); this.slide = true; this.run += this.fwd * dt; this.liftTo = -.5; this.jit = .05; a2.set(0, 0, 1.4); this.toWorld(a2); if (Math.random() < dt * 60) { F.sparks(a2.x + M.rnd(-1.5, 1.5), this.pos.y + .1, a2.z, -Math.sin(this.yaw), .6, -Math.cos(this.yaw), 5, { speed: 9 }); F.puff(a2.x, this.pos.y + .1, a2.z, 1, { s0: .7, s1: 3.4, speed: 2, a: .5 }); } Cam.quake(this.pos, 1.4 * dt * 30 / 30);
+      this.rate = M.clamp(this.b, -1, 1) * .28; this.fwd = 8 + 9 * M.sat((t - W0) / .45); this.slide = true; this.run += this.fwd * dt; this.liftTo = -.5; this.jit = .05; a2.set(0, 0, 1.4); this.toWorld(a2); crush(this, a2, 1.9, 'charge'); if (Math.random() < dt * 60) { F.sparks(a2.x + M.rnd(-1.5, 1.5), this.pos.y + .1, a2.z, -Math.sin(this.yaw), .6, -Math.cos(this.yaw), 5, { speed: 9 }); F.puff(a2.x, this.pos.y + .1, a2.z, 1, { s0: .7, s1: 3.4, speed: 2, a: .5 }); } Cam.quake(this.pos, 1.4 * dt * 30 / 30);
       if (!this.struck && this.d < 4.4 && P.height < 2.4) { this.struck = true; this.whack(P, 34, this.pos, 17, 7); } if (this.wall && t > W0 + .2) { this.crash(); return; } if (this.run > 34) { this.slide = false; this.jit = 0; this.stepTo(); this.end(.9); }
     },
     // digs up a boulder and throws it. It can be sent back
@@ -116,7 +116,9 @@
     if (P && !P.dead && this.mode !== 'dead' && !this.hush) { for (i = 0; i < 2; i++) { a1.set(0, 0, i ? -1.55 : .75); this.toWorld(a1); var ex = P.pos.x - a1.x, ez = P.pos.z - a1.z, el = Math.hypot(ex, ez) || .01, rr = (i ? 1.55 : 1.35) * this.scale + .5; if (el < rr && P.pos.y < p.y + 2.2 * this.scale) W.move(P.pos, ex / el * (rr - el) * .35, ez / el * (rr - el) * .35, .6, 1.8); } }
   };
   HP.lean = function () { var r = 0; this.legs.forEach(function (L) { if (!L.alive) r += L.side; }); return M.clamp(-r * .045, -.12, .12); };
-  HP.foot = function (L) { var f = L.foot; F.puff(f.x, f.y + .05, f.z, 2, { s0: .25, s1: 1.2, speed: 1.6, a: .4 }); if (Math.random() < .4) F.chips(f.x, f.y + .05, f.z, 0, 1, 0, 3, [.17, .155, .14], { speed: 3 }); snd('hermitStep', f, { vol: .7, rate: M.rnd(.9, 1.1) }); var P = G.player; if (P) Cam.shake(.05 * M.sat(1.3 - P.cpos.distanceTo(f) / 14)); };
+  // crates in its way
+  function crush(me, p, r, kind) { W.near(p.x, p.z, r, _bx).forEach(function (b) { if (!b.crate) return; var dx = p.x - b.x, dz = p.z - b.z; if (Math.max(0, Math.abs(b.c * dx - b.s * dz) - b.hx) < r && Math.max(0, Math.abs(b.s * dx + b.c * dz) - b.hz) < r) b.smash(me, kind, p); }); }
+  HP.foot = function (L) { var f = L.foot; crush(this, f, .3, 'step'); F.puff(f.x, f.y + .05, f.z, 2, { s0: .25, s1: 1.2, speed: 1.6, a: .4 }); if (Math.random() < .4) F.chips(f.x, f.y + .05, f.z, 0, 1, 0, 3, [.17, .155, .14], { speed: 3 }); snd('hermitStep', f, { vol: .7, rate: M.rnd(.9, 1.1) }); var P = G.player; if (P) Cam.shake(.05 * M.sat(1.3 - P.cpos.distanceTo(f) / 14)); };
 
   // ------------------------------------------------------------------ being hit
   HP.hurt = function (dmg, h) {

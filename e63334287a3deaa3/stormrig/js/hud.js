@@ -24,7 +24,9 @@
     SR.on('hit', function (f, d, h) { hitT = h && h.tick && hitT < .1 ? hitT : 0; hitK = h && h.blocked ? .3 : M.clamp(.7 + (d || 0) / 50, .7, 1.8); }); SR.on('ko', function (f) { if (f && !f.byWreck) killT = 0; }); SR.on('hurt', function (d, h) { if (h && h.dir) dmg.push({ x: h.dir.x, z: h.dir.z, t: 0, k: Math.min(1, .35 + d / 40) }); gust = 1; }); SR.on('stormCatch', function () { catchT = 0; }); SR.on('begin', function () { dmg.length = 0; hpShow = 1; });
   };
   H.show = function (on) { H.on = on; if (root) root.classList.toggle('on', on); };
-  H.clear = function () { H.marks = {}; boss = null; el.bossn.textContent = ''; H.goal(null); H.tip(null); el.toasts.innerHTML = ''; el.card.classList.remove('on'); H.bars(false); H.sub(null); H.warn = 0; };
+  H.clear = function () { H.marks = {}; boss = null; el.bossn.textContent = ''; H.goal(null); H.tip(null); el.toasts.innerHTML = ''; el.card.classList.remove('on'); H.bars(false); H.sub(null); H.warn = 0; H.lost(false); };
+  // it is over: nothing on the glass but the card that says so (and whoever is still talking)
+  H.lost = function (on) { H.gone = !!on; if (root) root.classList.toggle('lost', !!on); };
   H.goal = function (s, n) { var G_ = el.goal; if (!G_) return; if (!s) { G_.classList.remove('on'); H.goalText = null; return; } if (s !== H.goalText) { G_.classList.remove('new'); void G_.offsetWidth; G_.classList.add('new'); if (SR.Audio) SR.Audio.play('goal', { vol: .5 }); } H.goalText = s; G_.classList.add('on'); G_.querySelector('b').textContent = SR.T(s); G_.querySelector('span').textContent = n ? n.n + ' / ' + n.of : ''; };
   H.mark = function (id, pos, o) { H.marks[id] = Object.assign({ pos: pos, t: 0, k: 0 }, o); }; H.unmark = function (id) { delete H.marks[id]; };
   var tipT = 0; H.tip = function (s, sec, until) { var e = el.tip; if (!e) return; if (!s) { e.classList.remove('on'); tipT = 0; H.tipNow = null; return; } e.innerHTML = keyed(s); e.classList.add('on'); tipT = sec || 6; H.tipNow = s; H.tipDone = until || null; if (SR.Audio) SR.Audio.play('uiTick', { vol: .4 }); };

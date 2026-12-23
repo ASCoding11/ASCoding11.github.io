@@ -108,6 +108,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last
   save point. In the bird the picture goes black for a second and you are back near the fight (`K.downs` in levels/coast.js). If nothing
   has brought the player back after nine seconds (of the game's own clock: it must not overtake the story on a slow computer), menu.js does.
+  A fail clears the glass: `SR.Hud.lost` leaves nothing but the card, and the touch buttons go too.
 * **Each time you go down, it gets a little easier there.** Between the same two save points every knock-out (or being caught) takes 12% off what
   hits you, up to four times (8% on Hard), and guards notice you that much later: `SR.ease()` in core.js. It is never mentioned. The Kettle cannot
   step aside, so its plates take most of a flame, a bullet or a wrench (`PLATE` in kettle.js), and Hard raises what hits it by 25%, not 50%.
@@ -123,6 +124,19 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **The Hermit can always be finished.** Every second leg brings it down with its doors open, and so does a rock sent back or a wall. With no legs left
   the furnace boils over by itself: the doors rattle for three seconds and burst open for seven, over and over (`boils` in hermit.js).
 * **The Big Light stops in what it hits** if that is as big as the Breakwater (`stops`); men and machines it goes straight through.
+* **Lightning can be caught**: the storm's own, a pillar's in the cloud, and what a storm mast throws. A fist up (`storm`) when a mast hums, and its bolt
+  fills the suit instead of hurting it; the first times one takes aim the game says so (`told` in eye.js).
+* **The camera has room to breathe in the mine.** Where there is none behind, it climbs and slides in behind the helmet, so you look over the Kettle
+  and not at its boiler (`lift` in cam.js). Eight feelers round the way back tell it that a corner is coming, so it draws in before the view is cut off,
+  and goes out again gently. It never goes through a wall. In whole runs of chapter 2 it was close up 7% of the time (28% before) and jumped about half
+  as often. `tests/camera.js` measures it; run it after touching cam.js.
+* **The Kettle goes through things.** A charge starts where the camera looks. Whatever takes away nearly half of its speed is a crash (kettle.js), at any
+  angle: dust and stone, the suit thrown back on its heels, and Shift has to be let go before the next one. Timber does not stop it.
+* **Wood breaks into its own boards.** Every wooden box in the mine the size of a crate can be smashed by a charge, a ram, a slam, a blast or the Hermit
+  ("things that break" in boil.js). There is no second set of models: the corners of the crate's own triangles say which board each one belongs to, up to
+  fifteen of those become loose things (`SR.Foes.toss`), and the rest is taken out of the cell's mesh. Where a crate stood, the baked light has a hole:
+  `unlit` fills it from its neighbours at the start. Whatever lay on top falls (`SR.Foes.wake`).
+* **The iron door takes blows from the first moment**, also while somebody is still talking about it.
 * **The Breakwater has a blind side.** It turns nearly as fast as anybody can fly round it, so whoever gets past its shoulder it loses for about
   five seconds (its masts are on its back); then it groans and swings round hard (`aimYaw`, `lost` and `swing` in breakwater.js).
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
