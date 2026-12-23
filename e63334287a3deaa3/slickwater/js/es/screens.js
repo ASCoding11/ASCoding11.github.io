@@ -32,6 +32,11 @@
     // ---- the touch buttons
     'Change over: Mara or Jonah': 'Cambiar: Mara o Jonah', 'Radio: next station': 'Radio: siguiente estación', 'With Shift: the one before': 'Con Shift: la anterior', 'Sneaking, with nobody in reach: whistle, and they come to look': 'En sigilo, sin nadie al alcance: silbar, y vienen a mirar',
     'Whistle: they come to look': 'Silbar: vienen a mirar', 'Hit: whistle, and they come to look': 'Golpear: silbar, y vienen a mirar', 'Boat': 'Lancha', 'Speedboat': 'Lancha rápida', 'Tied up with a knot anybody could undo.': 'Amarrada con un nudo que cualquiera desharía.',
+    '{n} of {all} jobs done': '{n} de {all} trabajos hechos',
+    'New': 'Nuevo',
+    'Play': 'Jugar',
+    'Play again': 'Jugar otra vez',
+    'Find out': 'Averígualo',
     'Fire': 'Disparar', 'Jump': 'Saltar', 'Cover': 'Cubrirse', 'Hit': 'Golpear', 'Throw': 'Lanzar', 'Sneak': 'Sigilo', 'Go': 'Acelerar', 'Brake': 'Frenar', 'Slide': 'Derrapar', 'Weapons': 'Armas',
     // ---- HUD
     'New objective': 'Nuevo objetivo', 'Sneaking': 'Con sigilo', 'You lost them': 'Los perdiste', 'Guards searching': 'Los guardias te buscan', 'Guards on you': 'Guardias encima', 'City Patrol sees you': 'La patrulla te ve', 'City Patrol is looking': 'La patrulla te busca', 'You got away': 'Te escapaste', 'They remember': 'Se acuerdan', 'Your car': 'Tu coche', 'Your clothes': 'Tu ropa', 'Your face': 'Tu cara', 'A gun': 'Un arma', 'Your plate': 'Tu matrícula', 'A mask': 'Una máscara',

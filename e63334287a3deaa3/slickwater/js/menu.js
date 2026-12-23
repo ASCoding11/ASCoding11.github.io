@@ -25,7 +25,7 @@
   // back, left and right change a setting
   function curScreen() { return document.querySelector('.screen:not([hidden])'); }
   function focusables(scr) { return Array.prototype.filter.call(scr.querySelectorAll('button, a.btn, select, input'), function (el) { return !el.hidden && el.offsetParent !== null; }); }
-  function focusFirst(id) { var scr = $(id), el = scr && (scr.querySelector('.btn.primary:not([hidden]), .mcard') || focusables(scr)[0]); if (el) try { el.focus({ preventScroll: true }); } catch (e) {} }
+  function focusFirst(id) { var scr = $(id), el = scr && (scr.querySelector('.mcard[aria-current=true], .btn.primary:not([hidden])') || focusables(scr)[0]); if (el) try { el.focus({ preventScroll: true }); } catch (e) {} }
   function moveFocus(d) { var scr = curScreen(); if (!scr) return; var L = focusables(scr), i = L.indexOf(document.activeElement); i = i < 0 ? (d > 0 ? 0 : L.length - 1) : (i + d + L.length) % L.length; if (L[i]) { L[i].focus(); if (L[i].scrollIntoView) L[i].scrollIntoView({ block: 'nearest' }); } }
   function adjust(d) {   // left / right on a setting; false if the focused control is not one
     var el = document.activeElement; if (!el) return false;
@@ -56,20 +56,41 @@
   function offer() { var on = Game().saved(); $('btnGoOn').hidden = !on; $('btnPlay').classList.toggle('primary', !on); $('btnPlay').textContent = RP.t('New game'); sure = false; }
   var sure = false;
   function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
-  // the jobs that have been done, to play again, and the one that waits
+  // Jobs: the ones that have been done, to play again, and the one that waits; beside them the chosen one with what its medals ask for
+  var picked = null;
+  function kindOf(d) { return d.kind === 'heist' ? RP.t('Heist') : d.kind === 'side' ? RP.t('Side job') : RP.t('Mission {n}', { n: d.num }); }
+  function medal(on) { return '<svg viewBox="0 0 24 24" class="medal' + (on ? ' on' : '') + '" aria-hidden="true"><circle cx="12" cy="12" r="9"/>' + (on ? '<path d="M7.8 12.300l3 3 5.600-6"/>' : '') + '</svg>'; }
+  function wonOf(id, m) { var o = ((RP.save.story || {}).done || {})[id]; return !!(o && o.medals && o.medals[m.id]); }
   function listJobs() {
-    var done = (RP.save.story || {}).done || {}, L = RP.missions.list, ids = RP.missions.order.filter(function (id) { return done[id] || RP.Run.open(id); });
+    var done = (RP.save.story || {}).done || {}, L = RP.missions.list, all = RP.missions.order, ids = all.filter(function (id) { return done[id] || RP.Run.open(id); }), n = 0, m = 0, of = 0;
+    all.forEach(function (id) { if (done[id]) n++; (L[id].medals || []).forEach(function (q) { of++; if (wonOf(id, q)) m++; }); });
+    $('jobTally').textContent = RP.t('{n} of {all} jobs done', { n: n, all: all.length }) + (of ? ' \u00B7 ' + RP.t('{n} of {m} medals', { n: m, m: of }) : '');
+    if (ids.indexOf(picked) < 0) picked = ids.filter(function (id) { return !done[id]; })[0] || ids[ids.length - 1] || null;   // (the one that waits first)
     $('missionList').innerHTML = ids.map(function (id) {
-      var d = L[id], o = done[id], won = o ? (d.medals || []).filter(function (m) { return o.medals && o.medals[m.id]; }).length : 0;
-      return '<button class="mcard" data-m="' + id + '"><span class="mnum">' + esc(d.kind === 'heist' ? RP.t('Heist') : d.kind === 'side' ? RP.t('Side job') : RP.t('Mission {n}', { n: d.num })) + '</span><b>' + esc(RP.t(d.title)) + '</b><p>' + esc(RP.t(d.blurb || '')) + '</p>' + (o ? '<span class="mdone">' + esc(RP.t('Completed') + ' · ' + RP.t('Best {v}', { v: mmss(o.best) }) + ((d.medals || []).length ? ' · ' + RP.t('{n} of {m} medals', { n: won, m: d.medals.length }) : '')) + '</span>' : '') + '</button>';
+      var d = L[id]; return '<button class="mcard" data-m="' + id + '"><span class="mnum">' + (d.num || '') + '</span><b>' + esc(RP.t(d.title)) + '</b>' + (done[id] ? '<span class="won">' + (d.medals || []).map(function (q) { return medal(wonOf(id, q)); }).join('') + '</span>' : '<span class="mnew">' + esc(RP.t('New')) + '</span>') + '</button>';
     }).join('') || '<p>' + esc(RP.t('Nothing yet. The first one finds you.')) + '</p>';
-    $('missionList').querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-m'), at = RP.Run.place(L[id].at), run = function () { showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, then: function () { Game().sound(); RP.Run.start(id, 0); } }); }; RP.Audio.init(); if (!G.running) { G.running = true; RP.Clock.set(Game().hour()); } run(); }; });
+    $('missionList').querySelectorAll('[data-m]').forEach(function (b) { var id = b.getAttribute('data-m'); b.onfocus = function () { pickJob(id); }; b.onclick = function () { pickJob(id); $('jobPlay').focus(); }; });
+    pickJob(picked);
   }
+  function pickJob(id) {
+    picked = id; var d = id && RP.missions.list[id], o = d && ((RP.save.story || {}).done || {})[id]; $('missionList').querySelectorAll('[data-m]').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-m') === id); }); $('jobPick').hidden = !d; if (!d) return;
+    $('jobKind').textContent = kindOf(d); $('jobName').textContent = RP.t(d.title); $('jobWhat').textContent = RP.t(d.blurb || ''); $('jobBest').textContent = o ? RP.t('Best {v}', { v: mmss(o.best) }) : ''; $('jobPlay').textContent = RP.t(o ? 'Play again' : 'Play');
+    // 'Four tiers: most of the cake got there': its name, then what it asks. One with a name only keeps its secret
+    $('jobMedals').innerHTML = (d.medals || []).map(function (m) { var w = RP.t(m.text), k = w.indexOf(': '), won = wonOf(id, m); return '<li' + (won ? ' class="on"' : '') + '>' + medal(won) + '<span><b>' + esc(k > 0 ? w.slice(0, k) : w) + '</b>' + (k > 0 ? ' ' + esc(w.charAt(k + 2).toUpperCase() + w.slice(k + 3)) : won ? '' : ' ' + esc(RP.t('Find out'))) + '</span></li>'; }).join('');
+  }
+  function playJob() {
+    var id = picked, at = id && RP.Run.place(RP.missions.list[id].at); if (!at) return; RP.Audio.init(); if (!G.running) { G.running = true; RP.Clock.set(Game().hour()); }
+    showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, then: function () { Game().sound(); RP.Run.start(id, 0); } });
+  }
+  // the title's dial turns until the number of the line you are on stands under the mark
+  var turned = 0;
+  function dial(el) { var L = focusables($('title')), i = L.indexOf(el); if (i < 0) return; var want = -36 * i, d = ((want - turned) % 360 + 540) % 360 - 180; turned += d; $('dialG').style.transform = 'rotate(' + turned + 'deg)'; }
   function buildMenus() {
     offer(); listJobs();
     $('btnGoOn').onclick = function () { Game().play('load'); };
     $('btnPlay').onclick = function () { if (Game().saved() && !sure) { sure = true; $('btnPlay').textContent = RP.t('Start over? Press again'); return; } Game().play('new'); };
-    $('btnMissions').onclick = function () { listJobs(); showScreen('missions'); }; $('missionsBack').onclick = function () { showScreen('title'); };
+    $('btnMissions').onclick = function () { picked = null; listJobs(); showScreen('missions'); }; $('jobPlay').onclick = playJob;
+    $('title').addEventListener('focusin', function (e) { dial(e.target); }); $('title').addEventListener('mouseover', function (e) { var b = e.target.closest('.menu .btn'); if (b) dial(b); }); $('title').querySelector('.menu').addEventListener('mouseleave', function () { dial(document.activeElement); }); $('missionsBack').onclick = function () { showScreen('title'); };
     $('btnSettings').onclick = function () { RP.Audio.init(); openSettings('title'); }; $('btnControls').onclick = function () { openControls('title'); };
     $('pResume').onclick = function () { Game().pause(false); }; $('pRestart').onclick = function () { showScreen(null); G.paused = false; Game().lock(); RP.Run.retry(); }; $('pLeave').onclick = function () { Game().leave(); };
     $('pSettings').onclick = function () { openSettings('pause'); }; $('pMap').onclick = function () { openMap('pause'); }; $('mapBack').onclick = function () { Game().pause(mapFrom === 'pause'); }; $('pControls').onclick = function () { openControls('pause'); };
