@@ -2,7 +2,7 @@
 import math, os, glob
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
-from kit import WORK, rot, SURF
+from kit import WORK, rot, SURF, lin
 PI = math.pi
 # ------------------------------------------------------------------ drawing
 def font(n, s, w=None):
@@ -73,6 +73,10 @@ def pendant(R, x, y, z, drop=1.0, r=.2, col='#2f4a3c', E=1.6, light='#ffe0b4', o
     if on: R.spot((x, b + (.0 if shape == 'globe' else r * .2), z), (0, -1, 0), E, light, 179 if shape == 'globe' else angle, .5, r * .5, group)
     if on and shape != 'globe': R.spot((x, b + r * 1.2, z), (0, 1, 0), E * .22, light, 125, .8, r * .6, group)
     if on and shape == 'globe': R.spot((x, b, z), (0, 1, 0), E * .8, light, 100, .6, r * .5, group)
+def signlamp(R, x, y, out=.62, z=-.1, col='#22332d', E=.8, light='#ffd9a0'):   # a gooseneck lamp over the sign: its arm leaves the front at y and hangs its shade `out` in front
+    n = 7; R.tube([(x, y, z)] + [(x, y + .16 * math.sin(math.pi * .75 * i / n), z - out * math.sin(math.pi / 2 * i / n)) for i in range(1, n + 1)], .013, 'out:iron', '#2b2b2a', n=6); R.lathe([(.001, 0), (.05, 0), (.05, .02), (.001, .02)], x, y - .01, z - .01, 'out:iron', '#2b2b2a', 8)
+    b = y - .02; Z = z - out; pr = [(.15, 0), (.145, .015), (.08, .07), (.035, .1), (.03, .15), (.001, .16)]; R.lathe(pr, x, b, Z, 'out:paint', col, 14); R.lathe([(p[0] * .97, p[1] + .002) for p in pr[:4]], x, b, Z, 'out:paint', '#efe9da', 14, inside=True, glow=1.6)
+    R.lathe([(.001, .0), (.028, .012), (.03, .035), (.015, .06)], x, b, Z, 'out:paint', light, 8, glow=8); k = lin(light); R.signs.append([round(float(v), 3) for v in (*R._p((x, b + .02, Z)), E, *(k / k.max()))])
 def downlight(R, x, y, z, E=1.3, col='#ffe2bb', group='A', angle=48, r=.05): R.lathe([(r * 1.35, 0), (r * 1.35, .008), (r, .008)], x, y - .008, z, 'steel', '#d8d8d8', 12); R.cyl(x, y - .004, z, r, .002, 'paint', col, 12, glow=8, lamp=group); R.spot((x, y - .03, z), (0, -1, 0), E, col, angle, .6, r, group)
 def exitsign(R, x, y, z, yaw):   # y its middle
     im, d = pic(192, 96, '#e8e4da'); text(d, (96, 50), 'EXIT', font('ArchivoBlack', 62), '#d01d1d')

@@ -62,6 +62,7 @@ def make():
     sg = sign(1500, 130, '#22332d', [('PRICE & QUILL AUTO', 'AlfaSlabOne', '#e9c877', .52, .78)], seed=5); f = R.decal(sg, (3.4, 3.46, -.102), (-3.4, 3.46, -.102), (-3.4, 3.98, -.102), (3.4, 3.98, -.102), key='sign'); f.out = True
     for s, t in ((4.65, 'REPAIRS'), (-4.65, 'TYRES · BRAKES')): f = R.decal(sign(420, 100, '#22332d', [(t, 'Oswald', '#e8e0cc', .5, .6)], seed=6), (s + .95, 3.47, -.102), (s - .95, 3.47, -.102), (s - .95, 3.97, -.102), (s + .95, 3.97, -.102)); f.out = True
     R.box((win[0] + win[1]) / 2, 1.06, -.03, win[1] - win[0] + .16, .09, .16, 'out:concrete', '#9b958a', bevel=.01)
+    for x in (4.6, 2.6, .9, -.9, -2.6, -4.6): signlamp(R, x, 4.12, .6, -.1)
     # the steel window: five panes by three
     a, b, y0, y1 = win; n, m = 5, 3
     for i in range(n + 1): x = a + (b - a) * i / n; R.box(x, y0, .15, .05 if i in (0, n) else .03, y1 - y0, .05, 'paint', '#2a332f', bevel=.003); R.box(x, y0, .122, .05 if i in (0, n) else .03, y1 - y0, .006, 'out:paint', '#2a332f', bevel=0)
