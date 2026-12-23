@@ -1,5 +1,5 @@
 /*
- * The forty-eighth floor of Hale Meridian (RP.Rooms.all.office): where the buildings are bought. You ride up from the lobby (tower.lift) when no mission has the elevators; a suit may walk about
+ * The forty-eighth floor of Hale Meridian (RP.Rooms.all.office): where the buildings are bought. You ride up from the lobby (tower.lift) when no mission has the elevators; the second elevator goes on to the penthouse (penthouse.js); a suit may walk about
  * the desks, nobody may go into the corner office or the machine room. What it's made of: tools/rooms/rooms/office.py. Both ends are glass: the city stays, the tower's own face is put away.
  */
 (function () {
@@ -20,7 +20,8 @@
     step: function (r) { var h = RP.Clock.h, n = h < 7 || h >= 20; if (n !== late) { late = n; r.light(n ? 0.12 : 1, n ? 1 : 0, 2); } },
     use: function (r) {
       var p = r.points; ids = []; late = null;
-      ['lift', 'lift2'].forEach(function (n) { use(n, { at: p[n], r: 1.1, rank: 1, get label() { return RP.t('Take the elevator down'); }, when: free, fn: function () { var q = RP.Rooms.all.tower.points.lift; if (q) put(q, Math.PI + RP.Rooms.all.tower.yaw); } }); });
+      use('lift', { at: p.lift, r: 1.1, rank: 1, get label() { return RP.t('Take the elevator down'); }, when: free, fn: function () { var q = RP.Rooms.all.tower.points.lift; if (q) put(q, Math.PI + RP.Rooms.all.tower.yaw); } });
+      use('up2', { at: p.lift2, r: 1.1, rank: 1, hold: 2.8, get label() { return RP.t('Open the panel and ride to the penthouse'); }, when: function () { return free() && RP.Rooms.all.penthouse.st === 'in'; }, fn: function (w) { var q = RP.Rooms.all.penthouse.points.step; RP.emit('crime', { kind: 'trespass', pos: w.pos, by: w, loud: 0 }); put(q, q.yaw); } });
       if (r.parts.corner) r.parts.corner.lock('Mr. Hale’s office. Locked');
       use('pick', { at: p.cornerdoor, r: 1.1, rank: 3, hold: 3, get label() { return RP.t('Pick the lock'); }, when: shut, fn: function (w) { r.parts.corner.unlock(); play('mech.open', w.pos, 0.6); RP.emit('crime', { kind: 'burglary', pos: w.pos, by: w, loud: 0 }); } });
       use('in', { at: p.cornerin, r: 1, rank: 3, get label() { return RP.t('Unlock the door'); }, when: shut, fn: function () { r.parts.corner.unlock(); } });

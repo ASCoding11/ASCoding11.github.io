@@ -287,6 +287,7 @@
       rooms/gallery
       rooms/seaport
       rooms/office
+      rooms/penthouse
       rooms/pier
       rooms/nine
       rooms/stacks
