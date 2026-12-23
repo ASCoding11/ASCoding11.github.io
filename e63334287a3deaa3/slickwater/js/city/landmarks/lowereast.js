@@ -39,6 +39,7 @@
     '21 Pell': { fx: 'c', bal: [], roof: false, can: 1 }, '34 Pell': { fx: 'c', bal: [], roof: false, screen: 1 }, '36 Pell': { fx: 'ec', bal: [], tileup: 1, roof: false }, '26 Pell': { fx: 'ce', bal: [], roof: false, tow: 1 }, '30 Pell': { fx: 'ce', bal: [], roof: false, tow: 1 },
     '10 Doyers': { shops: [{ name: 'TEN DOLLAR BARBER', c: 'red' }, { name: 'NOODLE HOUSE', c: 'green', aw: 'Green' }, { name: 'HAIR SALON', c: 'white' }], c: 'yellow', fx: 'c', bal: [], tileup: 1, roof: false, can: 1 }, '11 Doyers': { shops: [{ name: 'GOLDEN TEA PARLOR', c: 'yellow', aw: 'Red', blade: 'TEA' }, { name: 'BARBER', c: 'blue' }], c: 'yellow', hd: 'flat', cn: 'gone', fx: '', tr: 'lime' }, '16 Doyers': { shops: [{ name: 'BARBER', c: 'white' }], c: 'yellow' }, '15 Doyers': { shops: [{ name: 'HAIRCUTS UPSTAIRS', c: 'teal' }, { name: 'DUMPLINGS', c: 'red', aw: 'Yellow' }] }, '3 Doyers': { shops: [{ name: 'BARBER SHOP', c: 'navy' }, { name: 'THE CROOKED BAR', c: 'black' }] }, '9 Doyers': { shops: [{ name: 'BEAUTY SALON', c: 'pink' }] }, '1 Doyers': { shops: [{ name: 'TRAVEL & PHONE CARDS', c: 'yellow' }, { name: 'BARBER', c: 'red' }] }, '121 Mulberry': { nm: 'ANNA ESPOSITO' }
   };
+  E.crown = function (h, d) { return [[0.05, 0], [0.05, h * 0.42], [d * 0.8, h * 0.66], [d, h * 0.94], [d, h], [0, h]]; };   // V.crown with the few steps one sees: there are 1,769 of them
   E.OUT = { '55 Mulberry': 1 };   // (the pavilion in Columbus Park: the parks have it)
   var K5 = { c: 5, t: 6, n: 7, st: 8, hd: 13, cn: 14, fx: 15, tr: 16, y: 17 };
 
@@ -79,7 +80,7 @@
       if (cn === 'gone') { k.wall(l, 0, 0, 0, y, H, o.h % 3 ? o.P : 'leScar'); V.slab(k, 0, l, H - 0.12, H + 0.02, 0.07, o.h % 2 ? 'leGrimT' : 'leStone', { z0: -0.3, under: true }); return; }
       if (cn === 'step' || cn === 'peak') { k.wall(l, 0, 0, 0, y, H, o.P); if (cn === 'step') { [[0.62, 0.55], [0.3, 1.05]].forEach(function (s, j) { V.slab(k, l / 2 - l * s[0] / 2, l / 2 + l * s[0] / 2, H + (j ? 0.55 : 0), H + s[1], 0.0, o.P, { z0: -0.3 }); k.quad([l / 2 + l * s[0] / 2, H + (j ? 0.55 : 0), -0.3], [l / 2 - l * s[0] / 2, H + (j ? 0.55 : 0), -0.3], [l / 2 - l * s[0] / 2, H + s[1], -0.3], [l / 2 + l * s[0] / 2, H + s[1], -0.3], o.P, P0); }); } else { k.poly([[l * 0.12, H, 0], [l * 0.88, H, 0], [l * 0.62, H + 1.1, 0], [l * 0.38, H + 1.1, 0]], o.P, { n: [0, 0, 1] }); k.poly([[l * 0.88, H, -0.02], [l * 0.12, H, -0.02], [l * 0.38, H + 1.1, -0.02], [l * 0.62, H + 1.1, -0.02]], o.P, { n: [0, 0, -1] }); } V.slab(k, 0, l, H - 0.1, H + 0.03, 0.08, o.tr, { z0: -0.3, under: true }); return; }
       d = { simp: 0.4, dent: 0.5, brac: 0.75, trip: 0.85, deep: 1.05, corb: 0.42, arch: 0.75, ped: 0.75, sun: 0.85 }[cn] || 0.6; o.d = d; k.wall(l, 0, 0, 0, y, H, T);
-      V.run(k, 0, l, y, cn === 'corb' ? [[0.06, 0], [0.06, hc * 0.4], [0.2, hc * 0.5], [0.2, hc * 0.7], [d, hc * 0.8], [d, hc], [0, hc]] : V.crown(hc, d), T); gable(k, o, f, false); return;
+      V.run(k, 0, l, y, cn === 'corb' ? [[0.06, 0], [0.06, hc * 0.4], [0.2, hc * 0.5], [0.2, hc * 0.7], [d, hc * 0.8], [d, hc], [0, hc]] : E.crown(hc, d), T); gable(k, o, f, false); return;
     }
     gable(k, o, f, true); if (o.X.nm || o.X.yr) { var s = (o.X.nm || '') + (o.X.yr ? (o.X.nm ? ' ' : '') + o.X.yr : ''), sh = Math.min(0.36, l * 0.8 / V.width(s, 1)); if (f.main) V.text(k, s, l / 2, cn === 'gone' || cn === 'step' ? H - 0.95 : y + hc * 0.12, sh, 0.09, /cream|white/.test(T) ? 'leTinbrown' : 'leTincream', { w: 1.1 }); }
     if (/gone|step|peak/.test(cn)) { if (cn !== 'gone' || o.h % 3) return; n = f.n + 1; for (i = 0; i < n; i++) { x = 0.2 + i * (l - 0.4) / (n - 1); V.slab(k, x - 0.1, x + 0.1, y - 0.05, H - 0.16, 0.02, 'leScar', { top: false }); } return; }
@@ -182,8 +183,8 @@
   // ------------------------------------------------------------------ the rows. They go into the Villages' list too, after V.rows() has made its own: so V.realShops finds the city's shops for them
   E.ROWS.forEach(function (G, gi) {
     G = G.filter(function (r) { return !(E.OUT && E.OUT[r[0]]); }); if (!G.length) return; V.ROWS.push(G); var c = G[0], hi = 0; G.forEach(function (r) { hi = Math.max(hi, r[4]); });
-    L.add('le' + gi, { local: true, rows: G, x: c[1], z: c[2], near: 58, high: Math.min(hi, 14), cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
-      shell: function (k) { G.forEach(function (r, i) { k.at(); var o = facts(r), P = r[3], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, P, o.H, { fronts: sides, rear: r[18], rearS: o.t === 'loft' ? null : o.c + 'R', par: o.has('d') || o.has('m') ? 0 : 0.35, s: o.h % 3 || /white|cream|lime|pink/.test(r[5]) ? 'vParty' : o.P }); E.shell(k, r); if (!o.has('d') && !o.has('m')) V.roofBits(k, r, { a: o.F[0].a, b: o.F[0].b, H: o.H, st: r[8] }, c[1] + i); }); },
-      detail: G.map(function (r) { return function (k) { E.detail(k, r); }; }) });
+    L.add('le' + gi, { local: true, rows: G, x: c[1], z: c[2], near: 40, high: Math.min(hi, 14), cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
+      shell: function (k) { G.forEach(function (r, i) { k.at(); var o = facts(r), P = r[3], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, P, o.H, { fronts: sides, rear: r[18], rearS: o.t === 'loft' ? null : o.c + 'R', par: 0, s: o.h % 3 || /white|cream|lime|pink/.test(r[5]) ? 'vParty' : o.P }); E.shell(k, r); if (!o.has('d') && !o.has('m')) V.roofBits(k, r, { a: o.F[0].a, b: o.F[0].b, H: o.H, st: r[8] }, c[1] + i); }); },
+      detail: G.map(function (r) { return function (k) { E.detail(k, r); var o = facts(r); if (!o.has('d') && !o.has('m')) { k.at(); k.parapet(L.wound(r[3]), o.H, 0.35, 'vParty', 0.3); } }; }) });
   });
 })();

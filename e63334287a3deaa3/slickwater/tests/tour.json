@@ -492,5 +492,6 @@
 {"area": "downtown", "name": "2 Rector Street under its copper roof", "at": [690, 1.7, 6035, 325, 34]},
 {"area": "downtown", "name": "The savings bank on Church Street", "at": [655, 1.7, 5672, 35, 14]},
 {"area": "downtown", "name": "The round corner on Greenwich Street at Chambers", "at": [355, 1.7, 5075, 125, 16]},
+{"area": "lower east side", "name": "Grand and Ludlow, the high school", "at": [1870, 40, 4170, 28, -14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
