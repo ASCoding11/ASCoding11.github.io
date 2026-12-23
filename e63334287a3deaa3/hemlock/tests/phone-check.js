@@ -27,6 +27,8 @@
  *   goals   each personal goal (js/goals.js) is reached by doing it and by nothing less, its title can be worn, and the list fits
  *   survive safe wild food and sleep mend you, and an empty stomach weakens you without killing
  *   titles  online the others see your title in the room and on the end screen; only its goal's id is sent, and an unknown one is ignored
+ *   mouse   on a computer a real click on Play solo, on Start the match and on Play again does what it says: the game never holds the
+ *           mouse while a page with buttons is up, also when the browser hands it over late, and has it once you play
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  */
@@ -134,7 +136,7 @@ const PARTS = {
   async titles(b) {      // online, on a stand-in database: the others see your title, a page from before titles still sees you, and nobody can send words of their own
     const DB = require('../../ironveil/tests/fakedb.js')(), open = async (uid, name, goal, w, h, lang) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500 }), p = await c.newPage(); p.on('pageerror', e => ok(false, 'page error', String(e.stack).slice(0, 300))); await DB.attach(p);
       await p.addInitScript(([uid, name, goal, db, lang]) => { sessionStorage.setItem('hemlock:preview', '1'); localStorage.setItem('lang:v1', lang); localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name, quality: 'low' })); if (goal) localStorage.setItem('hemlock:goals', JSON.stringify({ v: 1, n: { [goal]: 10 }, t: goal })); const auth = { currentUser: { uid }, onAuthStateChanged: f => { setTimeout(f, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp() {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, name, goal, DB.script, lang]);
-      await p.route('**/netrelay-config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(u => !u.href.startsWith(base), r => r.abort()); await p.goto(base + G + '?test'); await p.waitForFunction('window.__HK__ && document.getElementById("loading").hidden', null, { timeout: 120000 });
+      await p.route('**/netrelay-config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(u => !u.href.startsWith(base), r => r.abort()); await p.goto(base + G + '?test'); await p.waitForFunction('window.__HK__ && !LoadScreen.up', null, { timeout: 120000 });
       await p.evaluate(() => { document.getElementById('room').value = 'ttl1'; document.getElementById('btnJoin').click(); }); await p.waitForFunction('HK.UI.screen === "lobby"', null, { timeout: 60000 }); return p; };
     const a = await open('ua', 'Alder', 'quiet', 960, 540, 'en'), p = await open('ub', 'Birch', '', 390, 844, 'es'), list = q => q.evaluate(() => [...document.querySelectorAll('#plist li')].map(e => e.textContent).join(' | ')); await wait(p, 1500);
     const room = Object.values(DB.tree.rooms).find(r => r.players && r.players.ua).players, lk = room.ua.lk; ok(/,,quiet$/.test(lk) && lk.split(',').length === 14 && room.ub.lk.split(',').length === 12, 'only the goal\'s id goes online', [lk, room.ub.lk]);
@@ -257,6 +259,25 @@ const PARTS = {
       await pause(); const press = id => touch ? p.tap(id) : p.click(id); await press('#btnQuit'); await p.waitForFunction('HK.UI.screen === "menu"'); ok(!(await big()).seen, say + 'no banner on the menu'); await press('#btnSolo'); await p.waitForFunction(() => /^\d/.test(document.getElementById('big').textContent)); ok((await big()).seen, say + 'the next match counts down in sight');
       await p.context().close();
     }
+  },
+  async mouse(b) {
+    const c = await b.newContext({ viewport: { width: 1366, height: 768 } }), p = await c.newPage(); p.setDefaultTimeout(120000); p.on('pageerror', e => ok(false, 'page error', e.message));
+    await p.route(u => !u.href.startsWith(base), r => r.abort()); await p.addInitScript(() => localStorage.setItem('hemlock:preview', '1'));
+    await p.goto(base + G); await p.waitForFunction('window.HK && HK.UI && HK.UI.screen === "menu" && !LoadScreen.up');
+    const held = () => p.evaluate(() => !!document.pointerLockElement), open = () => p.evaluate(() => !document.getElementById('howto').hidden);
+    const click = async id => { const r = await p.locator(id).boundingBox(); await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2, { delay: 60 }); };
+    const start = async (id, say) => {
+      await click(id); await p.waitForFunction(() => !document.getElementById('howto').hidden); await p.waitForTimeout(2000); ok(!await held(), say + 'the mouse is free on the controls page');
+      await click('#howGo'); await p.waitForTimeout(1500); ok(!await open(), say + 'a click starts the match'); await p.waitForFunction(() => !!document.pointerLockElement, null, { timeout: 15000 }).catch(() => {}); ok(await held(), say + 'and the mouse is the game\'s again');
+    };
+    await start('#btnSolo', 'Play solo: ');
+    // a hand-over that comes late, over a page with buttons
+    await p.evaluate(() => HK.Game.pause(true)); await p.waitForFunction(() => !document.pointerLockElement);
+    const late = await p.evaluate(() => new Promise(r => { let got = 0; window.addEventListener('pointerlockchange', () => { if (document.pointerLockElement) got = 1; else if (got) r(true); }, true); document.getElementById('gl').requestPointerLock().catch(e => r(e.name + ' ' + e.message)); setTimeout(() => r(got ? 'kept' : 'never came'), 15000); })); ok(late === true, 'handed over late, over the pause page: given back', late); ok(await p.evaluate(() => HK.UI.screen) === 'pause', 'and the pause page is still there');
+    await click('#btnQuit'); await p.waitForFunction('HK.UI.screen === "menu"'); await start('#btnSolo', 'after leaving: ');
+    // you fall, and play again
+    await p.evaluate(() => { document.exitPointerLock(); HK.UI.show('end'); }); await p.waitForFunction(() => { const e = document.getElementById('btnAgain'); return e.getClientRects().length > 0; }); await start('#btnAgain', 'Play again: ');
+    await c.close();
   }
 };
 (async () => {
