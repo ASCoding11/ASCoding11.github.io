@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 18;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 21;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -239,7 +239,12 @@
   // wall, just before the building's own.
   var floor = null;
   function floors() {
-    if (floor || !head) return floor || []; floor = []; (head.floors || []).forEach(function (o) { var a = [o[0], o[1]], b = [o[2], o[3]], q = S.near(a, b); if (q) floor.push({ r: ['', 0, 0, 0, o[5], 'grey'], a: a, b: b, f: q.f, t: q.t, g: o[4], front: false }); }); return floor;
+    if (floor || !head) return floor || []; floor = []; (head.floors || []).forEach(function (o) { var a = [o[0], o[1]], b = [o[2], o[3]], q = S.near(a, b); if (!q) return; var one = function (a, b, f) { floor.push({ r: ['', 0, 0, 0, o[5], 'grey'], a: a, b: b, f: f, t: q.t, g: o[4], front: false }); };
+      if (!o[6]) return one(a, b, q.f);
+      // o[6]: [[from, to], …] in metres from a, where the building keeps its own doors: the shops that would stand there are left out, the others stand in rows to either side
+      var f = q.f, L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = L / f.nc, run = [], k = 0, at = function (c) { return [a[0] + (b[0] - a[0]) * c / f.nc, a[1] + (b[1] - a[1]) * c / f.nc]; };
+      var end = function () { var c = run[0] && run[0].at, n = 0; run.forEach(function (s) { n += s.c; if (/^(none|door|lobby|garage)$/.test(s.K.name) === false) k |= 1; }); if (n * w > 3.4 && k & 1) one(at(c), at(c + n), Object.assign({}, f, { id: f.id + 100000 * ((k >> 1) + 1), base: f.base + c, nc: n, ups: [], shops: run.map(function (s) { return Object.assign({}, s, { at: s.at - c }); }) })); k = (k >> 1) + 1 << 1; run = []; };
+      f.shops.forEach(function (s) { if (o[6].some(function (g) { return s.at * w < g[1] && (s.at + s.c) * w > g[0]; })) end(); else run.push(s); }); end(); }); return floor;
   }
   var BRICK = { red: 0, orange: 1, deep: 2, pink: 3, buff: 4, tan: 4, brown: 6, lime: 7, white: 7, cream: 7, grey: 5, dark: 2 };
   function houses(t, D, A, W, I, U, B) {
