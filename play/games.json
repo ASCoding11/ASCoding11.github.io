@@ -407,14 +407,14 @@
   "name": "Blitzline",
   "cat": "Sports",
   "players": "1, against the computer",
-  "tag": "Arcade eight-on-eight American football under stadium lights.",
-  "about": "Blitzline is original arcade American football, eight on eight, in 3D. Pick from six teams, such as the Saltmarsh Gulls and the Volt City Meteors, and call plays like Quick Slants, Four Verts or an Outside Run. Each team gets the same number of drives. A touchdown is 7, a field goal is 3, and you have four downs to gain ten yards.",
+  "tag": "Eleven-on-eleven American football under stadium lights.",
+  "about": "Blitzline is original American football, eleven on eleven, in 3D. Pick from six teams, such as the Saltmarsh Gulls and the Volt City Meteors, win the toss and play four quarters on a real clock, with kickoffs, punts, timeouts, penalties and overtime. Call one of 21 plays from five formations, such as Quick Slants, Four Verts or an Outside Run, and choose from eight defenses. A touchdown is 6, then you kick for 1 or go for 2; a field goal is 3, and you have four downs to gain ten yards.",
   "how": [
-   "Pick a play from the cards, then snap the ball.",
-   "Throw to an open receiver or run the ball yourself.",
+   "Pick a play from the cards, or take the coach's pick, then snap the ball.",
+   "Tap a receiver for a lob or hold for a bullet, or run the ball and juke, spin or truck past tacklers.",
    "On fourth down, decide whether to go for it, punt or kick a field goal."
   ],
-  "controls": "Keyboard to move, pass and run, with buttons shown in the game. Touch controls appear on phones.",
+  "controls": "Keyboard or gamepad to move, pass and run, with buttons shown in the game. Touch controls appear on phones.",
   "tips": [
    "Short slants are the safest way to keep a drive alive.",
    "For a field goal, stop the needle in the green; the green narrows with distance."
