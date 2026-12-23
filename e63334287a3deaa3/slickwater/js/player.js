@@ -400,6 +400,7 @@
   }
   P.startSwim = startSwim;
   function stepSwim(p, dt) {
+    if (RP.Shore && RP.Shore.swim(p, dt)) return;     // the current, and the launch that brings you back (shore.js)
     var I = In(), wish = wishDir(_v), mag = Math.min(1, wish.length());
     if (mag > 0.01) wish.divideScalar(Math.max(mag, 1e-3));
     var target = (I.down('sprint') ? 2.7 : 1.7) * mag;
