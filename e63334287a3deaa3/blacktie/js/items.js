@@ -151,7 +151,7 @@
       if (!d.rest) {
         d.vy -= GRAV * dt; d.g.position.y += d.vy * dt; d.g.rotation.x += d.sx * dt;
         var gy = W.ground(d.g.position.x, d.g.position.z, d.g.position.y + 0.4).y + 0.02;
-        if (d.g.position.y <= gy) { d.g.position.y = gy; d.rest = true; d.g.rotation.set(Math.PI / 2, d.g.rotation.y, 0); RP.Audio.mech && RP.Audio.mech('shell', d.g.position); }
+        if (d.g.position.y <= gy) { d.g.position.y = gy; d.rest = true; d.g.rotation.set(Math.PI / 2, d.g.rotation.y, 0); RP.Audio.mech('clink', d.g.position); }
       }
       if (d.t > 20) { d.g.parent && d.g.parent.remove(d.g); d.gone = true; }
     }
@@ -234,7 +234,7 @@
     var lie = gy + 0.03;
     if (g.position.y <= lie) {
       g.position.y = lie;
-      if (Math.abs(v.y) > 1.2) { v.y = -v.y * 0.25; v.x *= 0.5; v.z *= 0.5; it.spin.multiplyScalar(0.4); RP.Audio.step && RP.Audio.step('metal', g.position, 0.5); }
+      if (Math.abs(v.y) > 1.2) { v.y = -v.y * 0.25; v.x *= 0.5; v.z *= 0.5; it.spin.multiplyScalar(0.4); RP.Audio.mech('clink', g.position, 0.6); }
       else {
         v.set(0, 0, 0); it.spin.set(0, 0, 0);
         // lie on the side the gun is turned towards

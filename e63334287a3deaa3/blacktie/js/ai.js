@@ -161,7 +161,7 @@
     var now = RP.G.time, main = MAIN[key]; if (lastT > now) lastT = -9;   // (a new run starts the clock again)
     if (now - g.barkT < (main ? 1.2 : 3) || (!main && now - lastT < 2.4)) return;
     g.barkT = lastT = now;
-    RP.Audio.bark(g.pos, key === 'spot' || key === 'again' || key === 'nade' || key === 'nadeIn' || key === 'down' || key === 'callin');
+    RP.Audio.bark(g, key);
     if (g.pos.distanceTo(RP.G.player.pos) > 40) return;
     var at = (key === 'spot' || key === 'again') && RP.G.player ? { pos: RP.G.player.pos } : g, line = AI.line(key, at); if (line === lastLine) line = AI.line(key, at);
     lastLine = line; RP.emit('sub', g.ty.name + ': ' + line, 2.2);
