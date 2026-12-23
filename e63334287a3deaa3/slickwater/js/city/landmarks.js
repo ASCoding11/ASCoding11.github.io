@@ -35,7 +35,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, L = RP.Landmarks = { list: [], by: {}, S: {}, tris: 0 };
-  var MAXN = 2048;         // how many with a detail can be here at once: a bit each for the vertex shader (128 in a uvec4)
+  var MAXN = 2048;         // how many with parts for the distance can be here at once: a bit each for the vertex shader (128 in a uvec4)
 
   // ------------------------------------------------------------------ styles
   // bay fh: metres from bay to bay and floor to floor (walls are stretched a little so whole ones fit) · w h sill: the opening, and how
@@ -75,7 +75,7 @@
   }
   var K = Kit.prototype;
   K.at = function (x, z, yaw, y) { this.m = x == null ? null : [x, z, Math.cos(yaw || 0), Math.sin(yaw || 0), y || 0]; return this; };
-  K.far = function (b) { this.isFar = b ? 2 : 0; return this; };
+  K.far = function (b) { if (b && this.take) this.take(); this.isFar = b ? 2 : 0; return this; };
   // one corner; nx..: which way it faces
   K.v = function (x, y, z, nx, ny, nz, u, v, s, flag) {
     var m = this.m; if (m) { var a = x * m[2] + z * m[3], b = -x * m[3] + z * m[2]; x = m[0] + a; z = m[1] + b; y += m[4]; a = nx * m[2] + nz * m[3]; nz = -nx * m[3] + nz * m[2]; nx = a; }
@@ -367,12 +367,12 @@
   L.add = function (id, o) { if (L.by[id]) console.warn('landmark ' + id + ' twice'); o.id = id; o.file = here(); o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
   function mesh(k, cast) { var m = new T.Mesh(k.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
   L.uFar = uFar;
-  // a number for the shader's list of who is seen from near; only those with a detail need one, and local ones give it back
+  // a number for the shader's list of who is seen from near; only those with parts for the distance (k.far) need one, taken when the first is drawn; local ones give it back
   var free = []; for (var fi = 0; fi < MAXN - 1; fi++) free.push(MAXN - 2 - fi);
-  function number(o) { o.i = o.detail && free.length ? free.pop() : MAXN - 1; }
+  function number(o, k) { if (o.detail && o.i === MAXN - 1) { if (free.length) o.i = k.i = free.pop(); else if (!L.full) { L.full = true; console.error('landmarks: no numbers left, ' + o.id); } } }
   function shell(k, o, j) {
-    var n = k.X.length; number(o); k.lm = o; k.own = scope(o.file); k.i = o.i; k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + j * 13; k.ones = []; k.inOne = 0;
-    try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } order(k, o, n); k.ones = null; o.tris = (k.X.length - n) / 3; o.on = true;
+    var n = k.X.length; o.i = k.i = MAXN - 1; k.take = function () { number(o, k); }; k.lm = o; k.own = scope(o.file); k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + j * 13; k.ones = []; k.inOne = 0;
+    try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } order(k, o, n); k.ones = k.take = null; o.tris = (k.X.length - n) / 3; o.on = true;
   }
   // what is solid, by squares of 128 m
   function cells(list) {

@@ -19,3 +19,5 @@ Fronts checked against the designation reports of the New York City Landmarks Pr
 - Town houses: address, outline, height and, in the historic districts, date and material are the City's. Which have a stoop, their door, trim and often their colour are chance.
 
 The other towers (`js/city/landmarks/mideast-towers.js`): outlines from the City's 3D Building Model, dates and floors from PLUTO; the hotels on Lexington, the club on Vanderbilt Avenue, 125 Park, 400 Madison, 500 Park, 465 Park and 18 East 41st also from their designation reports.
+
+The small landmarks (`js/city/landmarks/mideast-small.js`): drawn after the designation reports for 233 Madison, 23 and 57 Park, 18 East 50th, 11 East 51st, 19 East 54th, 344 East 54th, 116 East 55th, 149 East 38th, 148 East 40th, 243 East 34th, 211 East 48th, 242 East 52nd, 246 East 58th and 333 East 47th.

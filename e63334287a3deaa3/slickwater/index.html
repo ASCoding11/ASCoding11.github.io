@@ -144,14 +144,19 @@ if (!window.SW_LOCKED) LoadScreen.open({
   <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div>
   <div class="menu">
     <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pLeave">Leave the job</button>
-    <button class="btn" id="pMap">Map</button><button class="btn" id="pClothes" hidden>Clothes</button><button class="btn" id="pShop" hidden>Shop</button>
+    <button class="btn" id="pMap">Map</button><button class="btn" id="pClothes" hidden>Clothes</button><button class="btn" id="pCars" hidden>Your cars</button><button class="btn" id="pShop" hidden>Shop</button>
     <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
   </div>
 </div></div>
 
-<div class="screen" id="wardrobe" hidden><div class="sheet">
-  <p id="wearWho" data-noi18n></p><h2>Clothes</h2><div id="wearRows" data-noi18n></div>
+<div class="screen dress" id="wardrobe" hidden><div class="sheet">
+  <p id="wearWho" data-noi18n></p><h2>Clothes</h2><div id="wearRows" class="wrows" data-noi18n></div>
   <div class="row"><button class="btn primary" id="wearDone">Done</button></div>
+</div></div>
+
+<div class="screen dress" id="mycars" hidden><div class="sheet">
+  <p id="carName" data-noi18n></p><h2>Your cars</h2><div id="carRows" class="wrows" data-noi18n></div><p id="carNote" data-noi18n></p>
+  <div class="row"><button class="btn primary" id="carKeep" hidden>Keep this car</button><button class="btn primary" id="carBring" hidden>Have it brought</button><button class="btn" id="carDone">Done</button><button class="btn" id="carDrop" data-noi18n hidden></button></div>
 </div></div>
 
 <div class="screen" id="results" hidden><div class="sheet">
@@ -204,7 +209,13 @@ if (!window.SW_LOCKED) LoadScreen.open({
     <label class="tc" for="sTs">Size of the touch buttons</label><input class="tc" id="sTs" type="range" name="touchSize" min="0.85" max="1.2" step="0.05">
   </div>
   </form></div>
-  <div class="row"><button class="btn primary" id="setBack">Done</button></div>
+  <div class="row"><button class="btn primary" id="setBack">Done</button><button class="btn" id="btnCredits">Credits</button></div>
+</div></div>
+
+<div class="screen" id="credits" hidden><div class="sheet tall">
+  <h2>Credits</h2>
+  <div class="body" id="credBody" tabindex="0" data-noi18n></div>
+  <div class="row"><button class="btn primary" id="credBack">Back</button></div>
 </div></div>
 
 <div class="screen" id="controls" hidden><div class="sheet tall">

@@ -37,7 +37,7 @@
 (function () {
   'use strict';
   var T = RP.Talk = { S: {}, as: {}, run: null, wait: [], heard: {}, last: {}, flags: {}, now: null, hold: 0, t: 0, errors: [], choice: null, voices: {}, bufs: {} };
-  T.NAMES = { buyer: 'Customer', mara: 'Mara', jonah: 'Jonah', odell: 'Odell', nell: 'Nell', dov: 'Dov', fenn: 'Fenn', hale: 'Hale', marlow: 'Marlow', stroud: 'Stroud', walter: 'Walter', pete: 'Pete', cole: 'Cole', philippa: 'Philippa', bestman: 'Best man', guard: 'Guard', clerk: 'Clerk', desk: 'Receptionist', guest: 'Guest', scanner: 'Patrol radio', bastion: 'Bastion radio', officer: 'Officer', gus: 'Gus', boyle: 'Boyle', pike: 'Pike', crew: 'Crew', news: 'News', host: 'Host', fare: 'Passenger', auctioneer: 'Auctioneer', seller: 'Seller', captain: 'Captain', someone: 'Someone' };
+  T.NAMES = { buyer: 'Customer', mara: 'Mara', jonah: 'Jonah', odell: 'Odell', nell: 'Nell', dov: 'Dov', fenn: 'Fenn', hale: 'Hale', marlow: 'Marlow', stroud: 'Stroud', walter: 'Walter', pete: 'Pete', cole: 'Cole', philippa: 'Philippa', bestman: 'Best man', guard: 'Guard', clerk: 'Clerk', desk: 'Receptionist', guest: 'Guest', scanner: 'Patrol radio', bastion: 'Bastion radio', officer: 'Officer', gus: 'Gus', boyle: 'Boyle', pike: 'Pike', crew: 'Crew', news: 'News', host: 'Host', fare: 'Passenger', auctioneer: 'Auctioneer', seller: 'Seller', captain: 'Captain', someone: 'Someone', leonard: 'Leonard', skip: 'Skip', ray: 'Ray', enzo: 'Enzo' };
   var PRIO = { bark: 0, chat: 1, story: 2 }, VIA = { phone: 1, radio: 1, loud: 1, tape: 1 };
   var FAR = 20;                       // m: further than this a person can't be heard; the scene waits for you
   var READ = 15.5, LEAST = 1.15;      // letters a second to read by, and the shortest line, s
