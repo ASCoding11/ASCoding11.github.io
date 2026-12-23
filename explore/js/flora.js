@@ -23,12 +23,14 @@
   ];
   // kinds only some places have: place.js names all the kinds it wants, in order (kinds: ['palm', ...])
   F.MORE = [{ id: 'palm', sheet: 6, palm: { h: 11, r: 3.6 } }, { id: 'cypress', sheet: 4, fir: { h: 5.4, r: 0.56, slim: true } },
-    { id: 'neem', sheet: 0, sp: broad({ h: 13, trunk: 0.24, fork: 0.2, spread: [0.6, 0.66, 0.8, 0.9], up: 0.12, droop: 0.12, ratio: 0.73, leaves: 6.2, card: 1.15, taper: 0.62 }) }];
+    { id: 'neem', sheet: 0, sp: broad({ h: 13, trunk: 0.24, fork: 0.2, spread: [0.6, 0.66, 0.8, 0.9], up: 0.12, droop: 0.12, ratio: 0.73, leaves: 6.2, card: 1.15, taper: 0.62 }) },
+    { id: 'umbrella', sheet: 4, umb: { h: 15, r: 6.2 } }, { id: 'holm', sheet: 0, sp: broad({ h: 10, trunk: 0.2, fork: 0.22, spread: [0.55, 0.66, 0.8, 0.9], up: 0.1, droop: 0.08, ratio: 0.72, leaves: 7.4, card: 0.95, taper: 0.62 }) }];
   F.use = ids => { const all = F.KINDS.concat(F.MORE); if (ids) F.KINDS = ids.map(id => all.find(k => k.id === id)); };
-  F.lone = k => !!(F.KINDS[k].fir || F.KINDS[k].palm);      // keeps its own shape however wide the survey says it is, and drops no leaves
+  F.lone = k => !!(F.KINDS[k].fir || F.KINDS[k].palm || F.KINDS[k].umb);      // keeps its own shape however wide the survey says it is, and drops no leaves
   // the colours of a kind in a season: [colour, share]
   F.SEASONS = {
-    autumn: { cypress: [[[0.045, 0.085, 0.04], 1], [[0.06, 0.10, 0.045], 1]], neem: [[[0.085, 0.135, 0.035], 3], [[0.115, 0.155, 0.045], 2], [[0.15, 0.16, 0.05], 1]],
+    autumn: { umbrella: [[[0.085, 0.125, 0.045], 2], [[0.105, 0.14, 0.05], 1]], holm: [[[0.06, 0.085, 0.035], 2], [[0.08, 0.10, 0.045], 1]],
+      cypress: [[[0.045, 0.085, 0.04], 1], [[0.06, 0.10, 0.045], 1]], neem: [[[0.085, 0.135, 0.035], 3], [[0.115, 0.155, 0.045], 2], [[0.15, 0.16, 0.05], 1]],
       palm: [[[0.10, 0.125, 0.05], 2], [[0.13, 0.14, 0.06], 1]],
       maple: [[[0.50, 0.17, 0.02], 3], [[0.56, 0.26, 0.03], 3], [[0.42, 0.07, 0.02], 2], [[0.50, 0.34, 0.05], 2], [[0.17, 0.21, 0.04], 1]],
       elm: [[[0.48, 0.34, 0.06], 4], [[0.38, 0.33, 0.07], 3], [[0.17, 0.23, 0.05], 3], [[0.42, 0.24, 0.05], 1]],
@@ -37,13 +39,15 @@
       small: [[[0.44, 0.09, 0.03], 2], [[0.50, 0.28, 0.05], 2], [[0.16, 0.22, 0.05], 3], [[0.35, 0.17, 0.06], 1]],
       pine: [[[0.055, 0.095, 0.045], 1], [[0.07, 0.11, 0.05], 1]], grass: [1.0, 0.8, 0.86], leafy: 1
     },
-    summer: { cypress: [[[0.05, 0.09, 0.04], 1], [[0.065, 0.105, 0.045], 1]], neem: [[[0.095, 0.15, 0.035], 3], [[0.13, 0.17, 0.045], 2]],
+    summer: { umbrella: [[[0.085, 0.13, 0.045], 2], [[0.105, 0.145, 0.05], 1]], holm: [[[0.065, 0.09, 0.038], 2], [[0.085, 0.108, 0.048], 1]],
+      cypress: [[[0.05, 0.09, 0.04], 1], [[0.065, 0.105, 0.045], 1]], neem: [[[0.095, 0.15, 0.035], 3], [[0.13, 0.17, 0.045], 2]],
       palm: [[[0.10, 0.125, 0.05], 2], [[0.13, 0.14, 0.06], 1]],
       maple: [[[0.10, 0.18, 0.03], 3], [[0.13, 0.21, 0.035], 2], [[0.17, 0.045, 0.04], 0.25]], elm: [[[0.12, 0.20, 0.04], 1], [[0.10, 0.17, 0.035], 1]], oak: [[[0.085, 0.15, 0.03], 1], [[0.11, 0.18, 0.035], 1]],
       cherry: [[[0.11, 0.19, 0.04], 3], [[0.09, 0.155, 0.035], 2]],
       small: [[[0.13, 0.21, 0.045], 3], [[0.10, 0.16, 0.04], 2], [[0.2, 0.06, 0.06], 0.4]], pine: [[[0.055, 0.10, 0.045], 1], [[0.07, 0.115, 0.05], 1]], grass: [0.84, 0.86, 0.8], leafy: 0
     },
-    spring: { cypress: [[[0.045, 0.095, 0.04], 1], [[0.06, 0.11, 0.045], 1]], neem: [[[0.08, 0.16, 0.03], 3], [[0.11, 0.18, 0.04], 2], [[0.15, 0.20, 0.05], 1]],
+    spring: { umbrella: [[[0.095, 0.145, 0.045], 2], [[0.12, 0.16, 0.055], 1]], holm: [[[0.075, 0.105, 0.04], 2], [[0.12, 0.14, 0.05], 1]],
+      cypress: [[[0.045, 0.095, 0.04], 1], [[0.06, 0.11, 0.045], 1]], neem: [[[0.08, 0.16, 0.03], 3], [[0.11, 0.18, 0.04], 2], [[0.15, 0.20, 0.05], 1]],
       palm: [[[0.10, 0.125, 0.05], 2], [[0.13, 0.14, 0.06], 1]],
       maple: [[[0.20, 0.27, 0.05], 3], [[0.24, 0.26, 0.06], 2]], elm: [[[0.19, 0.27, 0.06], 1], [[0.16, 0.25, 0.05], 1]], oak: [[[0.21, 0.24, 0.07], 1], [[0.17, 0.23, 0.05], 1]],
       cherry: [[[0.66, 0.53, 0.55], 4], [[0.68, 0.59, 0.59], 4], [[0.61, 0.41, 0.46], 2]],
@@ -92,6 +96,25 @@
     }
     b.tint(1);
   }
+  // an umbrella pine: a long bare trunk that leans a little, a handful of limbs that spread like ribs, and a wide flat-bottomed cloud of needles on top
+  function umbrella(K, b, o, seed, lod) {
+    const R = K.RNG(seed), H = o.h, lean = R() * TAU, lx = Math.cos(lean) * 0.7, lz = Math.sin(lean) * 0.7, fork = H * 0.60, at = f => [lx * f * f + 0.12 * Math.sin(f * 5 + seed), H * f, lz * f * f + 0.12 * Math.cos(f * 4 + seed)], rings = [], m = lod > 1 ? 3 : 8; for (let i = 0; i <= m; i++) { const f = i / m * 0.62; rings.push({ p: at(f), r: 0.33 - 0.17 * i / m + (i ? 0 : 0.09) }); }
+    b.set('bark'); b.tint(1.06, 0.80, 0.64); b.loft(rings, lod > 1 ? 5 : lod ? 7 : 12, {}); const top = at(0.62), puffs = [], n = lod > 1 ? 34 : 62;
+    // the puffs of needles: set in a spiral over a shallow dome, the outer ones lower
+    for (let i = 0; i < n; i++) { const f = Math.sqrt((i + 0.5) / n), a = i * 2.39996 + R() * 0.5, r = o.r * 0.90 * f * (0.9 + 0.2 * R()), y = H * (0.955 - 0.185 * Math.pow(f, 2.2)) + (R() - 0.5) * 0.5; puffs.push([top[0] + Math.cos(a) * r, y, top[2] + Math.sin(a) * r, 0.95 + 0.5 * R() - 0.25 * f, a, f]); }
+    // the limbs: from the fork out to under every fourth puff, branching once
+    if (lod < 2) for (let i = 0; i < 9; i++) {
+      const a = i / 9 * TAU + R() * 0.5, r = o.r * (0.55 + 0.28 * R()), y1 = H * 0.80, p0 = [top[0], fork + H * 0.02 * (i % 3), top[2]], c = Math.cos(a), s = Math.sin(a), q = f => [p0[0] + c * r * Math.pow(f, 1.15), p0[1] + (y1 - p0[1]) * Math.pow(f, 0.8), p0[2] + s * r * Math.pow(f, 1.15)], L = []; for (let k = 0; k <= 4; k++) L.push({ p: q(k / 4), r: 0.13 * (1 - k / 5.2) }); b.set('bark'); b.tint(0.92, 0.72, 0.60); b.loft(L, lod ? 4 : 7, {});
+      if (!lod) for (const t of [-1, 1]) { const w = q(0.5), a2 = a + t * (0.5 + 0.3 * R()), e = [w[0] + Math.cos(a2) * r * 0.55, H * 0.83, w[2] + Math.sin(a2) * r * 0.55]; b.loft([{ p: w, r: 0.075 }, { p: [(w[0] + e[0]) / 2, (w[1] + e[1]) / 2 + 0.2, (w[2] + e[2]) / 2], r: 0.05 }, { p: e, r: 0.03 }], 5, {}); }
+    }
+    b.set('leaf'); const each = lod > 1 ? 7 : lod ? 15 : 46, big = lod > 1 ? 1.9 : lod ? 1.25 : 0.74;
+    puffs.forEach(p => { for (let k = 0; k < each; k++) {
+      const v = 1 - (k + 0.5) / each * 1.45, h = Math.sqrt(Math.max(0, 1 - v * v)), a = k * 2.39996 + R() * 0.6, d = [Math.cos(a) * h, v * 0.72 + 0.10, Math.sin(a) * h], l = Math.hypot(...d), ux = d[0] / l, uy = d[1] / l, uz = d[2] / l, r0 = p[3] * (0.34 + 0.3 * R()), len = p[3] * (0.62 + 0.3 * R()) * (lod ? 1.25 : 1), w = 0.30 * big, x0 = p[0] + ux * r0, y0 = p[1] + uy * r0 * 0.75, z0 = p[2] + uz * r0, x1 = x0 + ux * len, y1 = y0 + uy * len, z1 = z0 + uz * len;
+      let sx = -uz, sz = ux; const sl = Math.hypot(sx, sz) || 1; sx /= sl; sz /= sl; const tw = R() * Math.PI, ct = Math.cos(tw), st = Math.sin(tw), vx = uy * sz, vy = uz * sx - ux * sz, vz = -uy * sx, ax = (sx * ct + vx * st) * w, ay = vy * st * w, az = (sz * ct + vz * st) * w, cell = Math.floor(R() * 4), cu = (cell % 2) * 0.5, cv = Math.floor(cell / 2) * 0.5, up = 0.55 + 0.45 * Math.max(0, uy), sh = (0.55 + 0.45 * R()) * (0.62 + 0.38 * Math.max(0, uy * 0.8 + 0.2)), N = [ux * 0.75, Math.max(0.15, uy) * 0.9 + 0.25, uz * 0.75], nl = Math.hypot(...N); N[0] /= nl; N[1] /= nl; N[2] /= nl;
+      const V = (q, x, y, z, u, t) => b.vert(x + ax * q, y + ay * q, z + az * q, N[0], N[1], N[2], cu + u, cv + t); b.tint(0.45 * sh * up); V(-1, x0, y0, z0, 0, 0); V(1, x0, y0, z0, 0.5, 0); b.tint(sh); V(1, x1, y1, z1, 0.5, 0.5); b.tint(0.45 * sh * up); V(-1, x0, y0, z0, 0, 0); b.tint(sh); V(1, x1, y1, z1, 0.5, 0.5); V(-1, x1, y1, z1, 0, 0.5);
+    } });
+    b.tint(1);
+  }
   // a clipped or loose shrub about one metre across
   function shrub(K, b, seed, lod) {
     const R = K.RNG(seed), n = lod ? 26 : 110; b.set('leaf');
@@ -115,7 +138,7 @@
     F.KINDS.forEach((kd, ki) => {
       for (let v = 0; v < 2; v++) for (let lod = 0; lod < 3; lod++) {
         const b = new K.Builder(lod === 0 ? Math.min(2, detail + 1) : 0); let r = 0;
-        if (kd.fir) (kd.fir.slim ? cypress : fir)(K, b, kd.fir, 40 + v * 9, lod); else if (kd.palm) palm(K, b, kd.palm, 60 + v * 9, lod);
+        if (kd.fir) (kd.fir.slim ? cypress : fir)(K, b, kd.fir, 40 + v * 9, lod); else if (kd.palm) palm(K, b, kd.palm, 60 + v * 9, lod); else if (kd.umb) umbrella(K, b, kd.umb, 80 + v * 9, lod);
         else {
           const sp = Object.assign({}, kd.sp);
           if (lod === 0 && detail < 2) { sp.leaves *= 0.8; sp.card *= 1.12; }

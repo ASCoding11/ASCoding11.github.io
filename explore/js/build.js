@@ -485,7 +485,7 @@
   /* ---------- beyond the edge ---------- */
   // the buildings of the city past the survey (far.json), as plain blocks: [foot, height, style, outline as steps], in half metres
   TP.beyond = function (list, bridges) {
-    const T = this, ST = ['federal', 'limemodern', 'glass', 'brickmodern', 'concrete', 'haussmann', 'annexe', 'plain30s', 'cairobrick', 'cairoplaster', , , , 'cairopaint'], big = list.reduce((m, q) => Math.max(m, Math.abs(q[3] / 2), Math.abs(q[4] / 2)), 0) > 6000, C2 = big ? 2400 : 700, cells = {};   // a whole city goes into fewer, bigger pieces
+    const T = this, ST = ['federal', 'limemodern', 'glass', 'brickmodern', 'concrete', 'haussmann', 'annexe', 'plain30s', 'cairobrick', 'cairoplaster', , , , 'cairopaint', 'romaochre', 'romapeach', 'romacream', 'romared', 'romabrick'], big = list.reduce((m, q) => Math.max(m, Math.abs(q[3] / 2), Math.abs(q[4] / 2)), 0) > 6000, C2 = big ? 2400 : 700, cells = {};   // a whole city goes into fewer, bigger pieces
     const most = T.detail < 1 ? 4500 : T.detail < 2 ? 12000 : 1e9; if (list.length > most) list = list.slice(0, most);   // the ones that matter most come first
     list.forEach((q, no) => {
       const base = q[0] / 2, h = q[1] / 2, ring = [], yards = []; let x = 0, y = 0, to = ring; for (let i = 3; i < q.length; i += 2) { if (q[i] === null) { yards.push(to = []); i++; } x += q[i] / 2; y += q[i + 1] / 2; to.push([x, y]); } const r = ringArea(ring) < 0 ? ring.reverse() : ring;   // after a null: a courtyard
