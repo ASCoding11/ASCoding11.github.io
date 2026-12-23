@@ -586,6 +586,7 @@
     $('sSens').value = s.sens; $('sVol').value = s.volume; $('sInv').checked = s.invertY; $('sQual').value = s.quality;
     $('sSens').addEventListener('input', e => { s.sens = +e.target.value; HK.saveSettings(); });
     $('sVol').addEventListener('input', e => { s.volume = +e.target.value; HK.Sfx.setVolume(s.volume); HK.saveSettings(); });
+    $('sMus').value = s.music; $('sMus').addEventListener('input', e => { s.music = +e.target.value; HK.Sfx.setMusic(); HK.saveSettings(); });
     $('sShake').value = s.shake; $('sFlash').checked = s.flash; $('sAssist').checked = s.assist || HK.isTouch; $('sAssist').disabled = HK.isTouch;
     $('sShake').addEventListener('input', e => { s.shake = +e.target.value; HK.saveSettings(); });
     $('sFlash').addEventListener('change', e => { s.flash = e.target.checked; HK.saveSettings(); });

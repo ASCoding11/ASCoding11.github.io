@@ -190,7 +190,7 @@
 
   // ---------- settings saved in this browser ----------
   const SKEY = 'hemlock:settings';
-  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'easy' };      // (bots: a newcomer starts on Easy; anyone with saved settings keeps what theirs say)
+  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, music: 0.5, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'easy' };      // (bots: a newcomer starts on Easy; anyone with saved settings keeps what theirs say)
   HK.loadSettings = function () {
     try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, { bots: 'normal' }, s); } catch (e) {}
   };

@@ -1,7 +1,7 @@
 /*
  * Hunger Trials: sound. Everything is synthesised with Web Audio (no sound files): blade whooshes, the clang of a block,
  * the ring of a parry, a thud for a hit, the bell that tolls when a contender falls, wolves, and a quiet bed of wind,
- * birds by day, crickets at night, rain under a stormfront, and the roar of a flash flood's whirlpool. Sounds with a position get quieter with distance and pan left or right.
+ * birds by day, crickets at night, quiet music (score, below), rain under a stormfront, and the roar of a flash flood's whirlpool. Sounds with a position get quieter with distance and pan left or right.
  * Nothing plays until the player clicks or taps (browsers require that); Sfx.unlock() is called from the menu.
  */
 (function () {
@@ -106,7 +106,7 @@
     snarl(d) { noise(d, 'bandpass', 380, 240, 3, 0.32, 0.9); tone(d, 'sawtooth', 95, 70, 0.3, 0.3); },
     grunt(d) { tone(d, 'sawtooth', 88, 60, 0.28, 0.5); noise(d, 'lowpass', 400, 200, 1, 0.25, 0.4); },
     yelp(d) { tone(d, 'sine', 760, 380, 0.22, 0.4); },
-    win(d) { [262, 330, 392, 523].forEach((f, i) => tone(d, 'triangle', f, f, 0.7, 0.3, i * 0.16)); },
+    win() { S.score(-1); winTune(); },
     ui(d) { tone(d, 'sine', 440, 520, 0.05, 0.2); },
     // ---- the arena's dangers (arena.js)
     alarm(d) { tone(d, 'sawtooth', 146.8, 146.8, 0.55, 0.17); tone(d, 'triangle', 293.7, 293.7, 0.55, 0.16); tone(d, 'sawtooth', 110, 109, 1.3, 0.2, 0.6); tone(d, 'triangle', 220, 218, 1.3, 0.18, 0.6); },
@@ -233,6 +233,42 @@
       }
     }
   };
+  // ---------- the music, written here note by note and played softly under everything else ----------
+  // An eighth note at a time, a fifth of a second ahead, so a slow frame never makes it stumble. Four bars of eight go round (BARS: the chord's
+  // notes, in semitones from the D below middle C). In the calm: a soft chord, a few plucked notes, and after two times round a rest, so the forest is
+  // heard. As the fog comes (k to 1): a low drum, a bass, then a hurried figure over it, and no rests. S.score(-1) stops it.
+  const BARS = [[0, 7, 12, 15], [-4, 3, 8, 12], [3, 10, 15, 19], [-2, 5, 10, 14]], hz = n => 146.83 * Math.pow(2, n / 12), EIGHTH = 0.42;
+  let mus = null, step = 0, nextAt = 0, tense = 0, lastPluck = 2;
+  function pad(f, t, dur, vol) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = R(-6, 6); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.35); g.gain.linearRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(mus); o.start(t); o.stop(t + dur + 0.05); }
+  const musicVol = () => 1.1 * Math.pow(HK.settings.music == null ? 0.5 : HK.settings.music, 2);
+  S.setMusic = () => { if (mus) mus.gain.setTargetAtTime(musicVol(), ctx.currentTime, 0.1); };
+  function musicOn() { if (!mus) { mus = ctx.createGain(); mus.gain.value = musicVol(); const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600; mus.connect(f); f.connect(master); } return mus; }
+  S.score = function (k) {
+    if (!ctx || ctx.state !== 'running') return;
+    if (k < 0) { nextAt = 0; step = 0; tense = 0; return; }
+    if (!(musicVol() > 0.0005)) return;
+    musicOn(); const now = ctx.currentTime; if (!nextAt || nextAt < now - 0.5) nextAt = now + 0.3;
+    while (nextAt < now + 0.2) {
+      tense += (k - tense) * 0.12;
+      const at = nextAt - now, i = step % 8, bar = BARS[(step >> 3) % 4], round = (step >> 5) % 3, rest = round === 2 && tense < 0.15;
+      if (!rest) {
+        if (i === 0) for (const n of bar.slice(0, 3)) pad(hz(n), nextAt, EIGHTH * 9, 0.07);
+        if (tense < 0.6 && (i === 0 || Math.random() < 0.3)) { lastPluck = Math.max(0, Math.min(3, lastPluck + (Math.random() < 0.5 ? -1 : 1))); tone(mus, 'sine', hz(bar[lastPluck] + 12), hz(bar[lastPluck] + 12), 1.4, 0.16, at); }
+      }
+      if (tense > 0.2 && (i === 0 || i === 3 || tense > 0.7 && i === 6)) tone(mus, 'sine', 92, 48, 0.32, 0.6 * tense, at);
+      if (tense > 0.35 && i % 2 === 0) tone(mus, 'triangle', hz(bar[0] - 12), hz(bar[0] - 12), 0.34, 0.34 * tense, at);
+      if (tense > 0.55) tone(mus, 'triangle', hz(bar[[1, 2, 3, 2][i % 4]]), hz(bar[[1, 2, 3, 2][i % 4]]), 0.22, 0.2 * tense, at);
+      step++; nextAt += EIGHTH * (1 - 0.32 * tense);
+    }
+  };
+  // the match won: a short tune that climbs and comes to rest on a bright chord (heard with the music off too, as the old one was)
+  function winTune() {
+    const d = out(null, 0, 0, 0.75), N = [[0, 0], [7, 0.2], [12, 0.4], [16, 0.6], [14, 1.0], [16, 1.2], [19, 1.4], [24, 1.8]];
+    for (const [n, a] of N) { tone(d, 'triangle', hz(n), hz(n), 0.9, 0.24, a); tone(d, 'sine', hz(n + 12), hz(n + 12), 0.6, 0.07, a); }
+    for (const n of [0, 7, 12, 16]) tone(d, 'triangle', hz(n), hz(n), 3, 0.12, 1.8);
+    tone(d, 'sine', 92, 48, 0.5, 0.5, 0); tone(d, 'sine', 92, 48, 0.6, 0.55, 1.8);
+  }
+  S.musicAt = () => ({ step, tense, on: !!mus, vol: mus ? mus.gain.value : 0 });      // (for the tests)
   HK.on('sfx', S.play);
   HK.on('swing', c => S.play('swing', c.pos.x, c.pos.y + 1.2, c.pos.z));
   HK.on('bell', () => S.play('bell'));
