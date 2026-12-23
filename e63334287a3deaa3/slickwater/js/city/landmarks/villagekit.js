@@ -208,7 +208,7 @@
     for (i = 0; i < n; i++) { x = X(i + 0.5); if ((i + (o.d || 0)) % 3 === 1 || n < 3 && i === n - 1) { if (!o.open) V.ironDoor(k, x, 0.32, P, Math.abs(Math.floor(o.a[0] * 7 + o.a[1] * 3)) + i * 5); V.slab(k, x - 0.95, x + 0.95, 0.1, 0.32, 0.75, 'vIron'); } }
     if (o.shop && !o.open) { var sh = o.shop; if (sh % 3 === 0 && n > 2) { V.text(k, sh === 0 ? 'ATELIER' : V.SHOPS[sh % V.SHOPS.length], len / 2, g - 0.56, 0.3, 0.1, /dark|black|olive|red/.test(c) ? 'vWhite' : 'vIron', { sp: 2.6, w: 0.8 }); } else if (sh % 3 === 1) { x = X(1) + 0.02; k.box(x, 0.62, 0.06, 0.95, g - 1.75, g - 1.0, sh % 2 ? 'vBlack' : 'vWhite', { plain: true, under: true }); k.tube([[x, g - 0.92, 0], [x, g - 0.92, 1.15]], 0.02, 3, 'vIron'); } else V.awning(k, X(0) + 0.2, X(Math.min(n, 3)) - 0.2, g - 0.9, 1.3, sh % 4 ? 'vBlack' : 'vCream', { h: 0.75, fall: 0.2 }); }
     // fire stairs, as many have them
-    if (o.esc) V.escape(k, X(Math.floor(n / 2) + (n % 2 ? 0.5 : 0)), Math.min(3.4, len * 0.45), Array.apply(null, Array(o.st - 1)).map(function (v, i) { return g + i * f + 0.32; }), { s: P, bars: 0.4 });
+    if (o.esc) V.escape(k, X(Math.floor(n / 2) + (n % 2 ? 0.5 : 0)), Math.min(3.9, len * 0.55), Array.apply(null, Array(o.st - 1)).map(function (v, i) { return g + i * f + 0.32; }), { s: P, bars: 0.4 });
     // the floors above
     var hb = 0.42, rep = t === 'w' ? nb : n, ww = (len - 2 * e) / rep, two = t === 's';
     for (j = 1; j < o.st; j += two ? 2 : 1) {
