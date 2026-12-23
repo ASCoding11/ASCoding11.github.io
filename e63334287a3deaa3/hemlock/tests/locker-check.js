@@ -454,7 +454,8 @@ PART.same = async () => {
       for (let i = 0; i < 40; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; }
       for (const a of M.chars) { const f = [Math.sin(a.yaw), Math.cos(a.yaw)], q = a.pos; for (const [d, s] of [[2.5, 1], [2.5, -1], [16, 1]]) out.shots.push(pic([q.x + f[0] * d * s, q.y + 1.5, q.z + f[1] * d * s, q.x, q.y + 1, q.z, 40])); }
       M.finish(M.me.id); for (let i = 0; i < 70; i++) { K.step(1); T += 1 / 60; now += 1000 / 60; } { const a = M.me, q = a.pos; out.shots.push(pic([q.x + 2, q.y + 1.5, q.z + 2, q.x, q.y + 1, q.z, 40])); out.up = a.winUp; }
-      HK.Game.toMenu(); await HK.Net.join('Ada', 'sm1');
+      HK.Game.toMenu(); localStorage.removeItem('hemlock:goals');      // (the win above earns a title, which has a place of its own at the end of the line: phone-check.js titles)
+      await HK.Net.join('Ada', 'sm1');
       out.sent = await new Promise(ok => { const b = new BroadcastChannel('hemlock-hk-sm1'); b.onmessage = e => { if (e.data.t === 'set') { b.close(); ok(e.data.v); } }; b.postMessage({ t: 'hello', uid: 'x' }); });
       delete out.sent.ts; delete out.sent.j; return out;
     }, before)); await c.close();
