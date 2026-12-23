@@ -162,8 +162,9 @@
       // walls shield
       if (!W.los(pos.x, pos.y + 0.4, pos.z, c.x, c.y, c.z)) return;
       // the full force over the inner third, then less and less out to the edge (it fell off so fast that a grenade had to
-      // land within a metre and a half of a man to put him down); the guards' own are filled lighter
-      var k = 1 - d / radius, hurt = Math.min(1, 1.5 * k) * (owner && owner.team === 'guard' ? 0.6 : 1);
+      // land within a metre and a half of a man to put him down); the guards' own are filled lighter, and so is a wreck coming
+      // down; your own costs you half
+      var k = 1 - d / radius, hurt = Math.min(1, 1.5 * k) * (!owner || owner.team === 'guard' ? 0.6 : owner === e ? 0.5 : 1);
       var dir = c.clone().sub(pos).normalize();
       if (e.team !== 'civ') e.takeDamage(dmg * hurt + 5, { from: owner, dir: dir, point: c, region: 'torso', explosion: true, force: 6 + 10 * k });
       else if (e.scare) e.scare(pos, 3);

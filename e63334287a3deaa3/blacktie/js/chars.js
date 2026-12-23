@@ -744,7 +744,7 @@
       // people further off are posed every other frame, those behind the camera every fourth
       var e = cam.matrixWorld.elements, rp = this.root.position, back = d > 10 && (rp.x - e[12]) * e[8] + (rp.y - e[13]) * e[9] + (rp.z - e[14]) * e[10] > 0.3 * d;
       this._turn = (this._turn || 0) + 1;
-      if (!this.isPlayer && !(this._fresh > 0) && this._turn % (back ? 4 : d > 28 ? 2 : 1)) { this._acc = (this._acc || 0) + dt; return; }
+      if (!this.isPlayer && !(this._fresh > 0) && this._turn % (back ? 4 : d > 45 ? 2 : 1)) { this._acc = (this._acc || 0) + dt; return; }
       dt += this._acc || 0; this._acc = 0;
     }
     // a new actor's first few frames go straight to their pose (every weight at its target), so nobody fades in from

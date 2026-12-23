@@ -348,7 +348,7 @@
     function seen(x, y, z) { return [1.7, 0.8].some(function (h) { return W.los(p.x, p.y + 1.6, p.z, x, y + h, z) || W.los(cam.x, cam.y, cam.z, x, y + h, z); }); }
     for (var r = 0; r <= 10.5 && out.length < n; r += 1.5) for (var k = 0; k < (r ? 9 : 1) && out.length < n; k++) {
       var a = k * 0.698 + r, x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r, c = W.navCell(x, z); if (c < 0 || !N.ok[c] || Math.abs(N.h[c] - y0) > 2.5) continue;
-      if (out.some(function (o) { return Math.hypot(o.x - x, o.z - z) < 1.4; }) || seen(x, N.h[c], z) || r > 2 && !W.path(x, z, s.x, s.z, 500, N.h[c])) continue;
+      if (out.some(function (o) { return Math.hypot(o.x - x, o.z - z) < 1.4; }) || W.blocked(x, N.h[c] + 0.1, z, TU.radius, 1.5) || seen(x, N.h[c], z) || r > 2 && !W.path(x, z, s.x, s.z, 500, N.h[c])) continue;
       out.push({ x: x, z: z, y: N.h[c] });
     }
     return out.length < n ? null : out;

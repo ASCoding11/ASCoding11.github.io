@@ -188,7 +188,7 @@
       fragmentShader: [
         'varying vec3 vP; varying vec3 vC;',
         'void main(){ float a = 1.0 - vP.x * vP.x; a *= vP.y * vP.y * smoothstep(1.0, 0.96, vP.y) * vP.z; if (a < 0.004) discard;',
-        '  gl_FragColor = ' + (R.q.post ? 'vec4(vC, a);' : 'vec4(vC * 0.42 * a, a * 0.7);'),
+        '  gl_FragColor = ' + (R.q.post ? 'vec4(vC, a);' : 'vec4(vC * 0.55 * a, a * 0.85);'),
         '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '}'].join('\n')
     }));
     m.frustumCulled = false; m.renderOrder = 6; R.scene.add(m); F.streaks = { g: g, A: A, B: B, mesh: m }; F.tracers = [];
@@ -202,7 +202,7 @@
       S.B[a] = t.x + t.dx * h; S.B[a + 1] = t.y + t.dy * h; S.B[a + 2] = t.z + t.dz * h; S.B[a + 3] = t.own;
     }
     L.length = k; S.g.instanceCount = k; S.mesh.visible = k > 0; if (!k) return;
-    S.mesh.material.uniforms.uPix.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / 900;
+    S.mesh.material.uniforms.uPix.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / M.clamp(R.renderer.domElement.height, 420, 900);   // (a small picture needs a wider one: on a phone it was thinner than a dot)
     S.g.attributes.iA.needsUpdate = S.g.attributes.iB.needsUpdate = true;
   }
 
