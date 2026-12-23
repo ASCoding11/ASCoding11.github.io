@@ -57,7 +57,7 @@
   G.pave = { value: null };
   G.load = function () {
     var one = function (d, w, h) { var t = new T.DataTexture(d, w, h, T.RGBAFormat, T.UnsignedByteType); t.minFilter = t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; }; G.pave.value = one(new Uint8Array([0, 188, 0, 255]), 1, 1);
-    return fetch('assets/tex/paving.png?v=2').then(function (q) { if (!q.ok) throw 0; return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }).then(function (m) {
+    return fetch('assets/tex/paving.png?v=3').then(function (q) { if (!q.ok) throw 0; return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }).then(function (m) {
       var t = new T.Texture(m); t.format = T.RGBAFormat; t.flipY = false; t.minFilter = t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; G.pave.value = t;
     }).catch(function () { });
   };
