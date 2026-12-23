@@ -109,7 +109,7 @@
           out(mm); K.person(mm, 'mara', sp('steps', 3, 9)); for (var i = 0; i < 5; i++) K.face(K.guard(mm, 'ring' + i, sp('ring' + i, 0 + i * 1.8, 5.5 + (i % 2)), { stay: true }), sp('steps', 3, 9));
           [0, 1].forEach(function (i) { var c = K.car(mm, 'van' + i, 'bastionVan', wrong(i ? 45 : -45, i ? -30 : 40), '#8d9094'); K.drive(mm, c, { to: function () { return v; }, near: 7, speed: 12 + i * 2, wild: 0.5 }); });
         },
-        check: function (mm, dt) { if (K.to(B) < 500) K.once(mm, 'back1'); return K.near(K.curb(B), 15) && !!K.car0(); },
+        check: function (mm, dt) { if (K.to(B) < 500) K.once(mm, 'back1'); K.fill(mm, dt, mm.said.ret1 ? 15 : 5, 'ret' + (mm.said.ret3 ? 4 : mm.said.ret2 ? 3 : mm.said.ret1 ? 2 : 1)); return K.near(K.curb(B), 15) && !!K.car0(); },
         fail: function (mm) { return mm.cars.duchess.dead ? "Walter's car. And you were nearly there" : null; } },
 
       { id: 'in', text: '', at: null,

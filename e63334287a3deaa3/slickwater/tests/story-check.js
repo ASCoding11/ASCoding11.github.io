@@ -32,7 +32,7 @@ function cars(dt) { for (const v of RP.Vehicles.list) { const c = v.ctl; if (!c)
 require('./story-bot.js'); const Bot = STORYBOT({ G, K, T, RP, DT }), { BOT, PICK } = Bot;
 // ------------------------------------------------------------------ the runner, as DESIGN.md 9 has it
 function play(id, from, o) {
-  const def = RP.missions.list[id], mm = { id, def }; said = []; o = o || {}; let n = 0, t = 0, step = from, st = 0, dist = 0, last = null, log = [], quiet = 0, worst = 0; T.heard = {};
+  const def = RP.missions.list[id], mm = { id, def }; said = []; o = o || {}; let n = 0, t = 0, step = from, st = 0, dist = 0, last = null, log = [], quiet = 0, worst = 0, where = ''; T.heard = {};
   RP.sys.run('clear'); RP.Vehicles.list.length = 0; G.ents.length = 0; G.mission = mm; const a = K.at(def.at); G.player = { pos: vec(a.x + 3, 0, a.z + 3), vel: vec(0, 0, 0), yaw: 0, hp: 100, alive: true, state: 'move', car: null, who: def.who, team: 'player' };
   def.setup(mm); def.steps[step].enter && def.steps[step].enter(mm); const picks = (o.pick || PICK[id] || []).slice(); let gone = null;
   const lost = why => { def.clear(mm); return { bad: why }; };
@@ -40,18 +40,18 @@ function play(id, from, o) {
     const s = def.steps[step], b = BOT[id][s.id], p = G.player; t += DT; st += DT; G.time += DT; RP.In.keys = {}; if (T.choice && T.choice.time - T.choice.left > 1.5 || T.choice && !T.choice.time) T.pick(picks.length ? picks.shift() : T.choice.def);
     if (!K.locked && b) b(mm); else if (K.locked && p.car && !p.car.driven) p.car.v *= 0.9; if (K.locked && p.car) { K.halt(p.car); }
     RP.Use.step(p, DT, !!RP.In.keys.interact, n++ % 2 === 0 && !!RP.In.keys.interact); RP.sys.run('step', DT); cars(DT); if (loud) while (said.length) { const l = said.shift(); console.log('   ' + Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') + '  ' + l.name + ': ' + l.text); }
-    if (last) { dist += Math.hypot(p.pos.x - last[0], p.pos.z - last[1]); } last = [p.pos.x, p.pos.z]; quiet = T.busy() ? 0 : quiet + DT; worst = Math.max(worst, quiet);
+    if (last) { dist += Math.hypot(p.pos.x - last[0], p.pos.z - last[1]); } last = [p.pos.x, p.pos.z]; quiet = T.busy() ? 0 : quiet + DT; if (quiet > worst) { worst = quiet; where = s.id; }
     const why = s.fail && s.fail(mm); if (why) return lost('lost in ' + s.id + ': ' + why);
     if (s.check(mm, DT)) { log.push(s.id + ' ' + Math.round(st) + 's' + (dist > 300 ? '/' + Math.round(dist) + 'm' : '')); st = 0; dist = 0; if (++step >= def.steps.length) { gone = true; break; } const e = def.steps[step]; if (e.enter) e.enter(mm); }
     if (RP.sys.errors.length) return lost(RP.sys.errors[0]); if (st > 420) return lost('stuck in step ' + s.id + ' after ' + Math.round(t) + ' s (' + JSON.stringify({ x: Math.round(p.pos.x), z: Math.round(p.pos.z), busy: T.busy(), run: T.run && T.run.key, lock: K.locked }) + ')');
   }
   if (!gone) return { bad: 'never ends' }; const medals = def.medals.filter(m => m.test(mm)).map(m => m.id), pay = def.reward ? def.reward(mm) : def.pay; def.clear(mm);
   const left = Object.keys(RP.Use.all).length + Object.keys(RP.Marks.all).length + Object.keys(T.as).length; if (left) return { bad: 'left behind after clear: ' + [Object.keys(RP.Use.all), Object.keys(RP.Marks.all), Object.keys(T.as)] };
-  return { t, log, medals, pay, worst };
+  return { t, log, medals, pay, worst, where };
 }
 (async () => {
   await RP.Roads.load(); let bad = T.check(); { const es = {}; const L = global.BackRoomLang, wl = global.window && window.BackRoomLang; global.BackRoomLang = window.BackRoomLang = { add: o => Object.assign(es, o) }; fs.readdirSync(path.join(dir, 'js/es')).forEach(f => load('es/' + f.slice(0, -3))); global.BackRoomLang = L; window.BackRoomLang = wl; require('../tools/story/words.js').need(es).forEach(s => bad.push('no Spanish for: ' + s)); } const id = want, def = RP.missions.list[id], out = []; for (const k in T.S) if (T.S[k].of === id || id === IDS[0] && T.S[k].of === 'any') T.S[k].L.forEach(() => {}); const t0 = Date.now();
-  const r = play(id, 0); if (r.bad) bad.push(r.bad); else out.push(def.title + ': ' + Math.floor(r.t / 60) + ':' + String(Math.round(r.t % 60)).padStart(2, '0') + ', $' + r.pay + ', medals ' + (r.medals.join(' ') || 'none') + ', longest silence ' + Math.round(r.worst) + ' s', '   ' + r.log.join(' · '));
+  const r = play(id, 0); if (r.bad) bad.push(r.bad); else out.push(def.title + ': ' + Math.floor(r.t / 60) + ':' + String(Math.round(r.t % 60)).padStart(2, '0') + ', $' + r.pay + ', medals ' + (r.medals.join(' ') || 'none') + ', longest silence ' + Math.round(r.worst) + ' s in ' + r.where, '   ' + r.log.join(' · '));
   if (!loud) { def.steps.forEach((s, i) => { if (!i || !s.checkpoint) return; if (id === 'forty-seven') RP.part('story', {}).stones.plan = s.plan || 'loud'; if (id === 'safe-deposit') { const S = RP.part('story', {}); S.deposit = { plan: s.plan || 'loud', friend: 'fenn' }; } if (id === 'golden-gull') RP.part('story', {}).gull.plan = s.plan || 'loud'; const q = play(id, i); if (q.bad) bad.push('from checkpoint ' + s.id + ': ' + q.bad); else out.push('   from ' + s.id + ': ' + Math.round(q.t) + ' s'); });
     if (id === 'wedding-cake') { const w = play(id, 2, { pick: [2, 2, 2, 2, 2, 2, 2] }); out.push('   a bad speech: ' + (w.bad || w.log.join(' · ') + ', $' + w.pay)); }
     if (id === 'golden-gull') [['clever, well', [1, 1, 2, 1, 1]], ['clever, badly', [1, 0, 0, 2, 2]], ['quiet', [2, 0, 1]], ['quiet, wrong sugar', [2, 1, 0]]].forEach(x => { const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s, $' + w.pay + ', ' + (w.medals.join(' ') || 'no medal') + ' · ' + w.log.filter(l => !/ 0s/.test(l)).join(' · ')); });

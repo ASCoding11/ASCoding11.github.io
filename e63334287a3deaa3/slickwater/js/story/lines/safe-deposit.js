@@ -295,6 +295,34 @@ stroud loud: Please be advised that you are going the wrong way.
 jonah: First time you've been wrong all day!
   > ¡Es lo primero que dices mal hoy!
 
+== ret1 chat
+jonah: Mara. If you can hear this, I'm coming back.
+  > Mara. Si me oyes, voy de regreso.
+[wait 1]
+jonah: If you can't hear this, I'm still coming back.
+  > Si no me oyes, voy de regreso igual.
+== ret2 chat
+odell phone: You're on the scanner. It says you're going the wrong way.
+  > Estás en el escáner. Dice que vas en sentido contrario.
+jonah: I was. I turned round.
+  > Iba. Ya di la vuelta.
+[wait 0.8]
+odell phone: ... Good boy.
+  > ... Bien hecho, muchacho.
+== ret3 chat
+guard radio: She's on the steps. She's got a fire extinguisher.
+  > Está en la escalinata. Tiene un extintor.
+stroud radio: How many of you are there?
+  > ¿Cuántos son ustedes?
+guard radio: Five. Two of us can see.
+  > Cinco. Dos todavía vemos.
+== ret4 chat
+jonah: Six years ago I kept driving.
+  > Hace seis años seguí manejando.
+[wait 1.2]
+jonah: Nice straight road, that was, too.
+  > Esa también era una linda recta.
+
 == told story
 mara: Nobody come any closer! It's loaded!
   > ¡Que nadie se acerque! ¡Está cargado!
