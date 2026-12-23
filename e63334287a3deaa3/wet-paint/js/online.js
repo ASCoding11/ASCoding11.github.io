@@ -41,6 +41,7 @@
   function fill(t, o) { t = L.t(t); for (var k in o) t = t.replace('{' + k + '}', o[k]); return t; }
 
   L.add({
+    '{n}%, by {name}': '{n}\u00a0%, de {name}',
     'Play with friends': 'Juega con amigos', 'Thieves against guards, for two to eight players.': 'Ladrones contra guardias, de dos a ocho jugadores.', 'Your name': 'Tu nombre', 'Make a room': 'Crear una sala', 'Got a code?': '¿Tienes un código?', 'Join': 'Entrar', 'Back': 'Volver',
     'Connecting…': 'Conectando…', 'Room': 'Sala', 'Copy invite link': 'Copiar enlace', 'Link copied': 'Enlace copiado', 'Thieves': 'Ladrones', 'Guards': 'Guardias', 'Steal all three paintings.': 'Roba los tres cuadros.', 'Work out who is stealing.': 'Descubre quién está robando.',
     'Be a thief': 'Ser ladrón', 'Be a guard': 'Ser guardia', 'You are here': 'Estás aquí', 'you': 'tú', 'Start': 'Empezar', 'Leave the room': 'Salir de la sala', 'Send your friends the link, or tell them the code.': 'Envía el enlace a tus amigos o diles el código.',
@@ -263,7 +264,9 @@
     var l = N.here(), sides = {}, n = 0; if (!N.host() || going(N.round)) return; l.forEach(function (p) { sides[p.uid] = p.sd; if (p.sd === 't') n++; }); if (!n || n === l.length) return; WP.sound.play('tap');
     N.start({ id: Math.random().toString(36).slice(2, 10), t0: Math.round(N.now()) + SOON, seed: Math.floor(Math.random() * 1e9), tw: WP.twist.green() || l.some(function (p) { return p.nw; }) ? '' : WP.twist.pick(N.round && N.round.tw), ids: job.pick().map(function (p) { return p.id; }), close: SHUTS[Math.min(n, SHUTS.length - 1)], sides: sides }).catch(function () {});
   }
-  function pics(box, end) { empty(box); job.wanted.forEach(function (w, i) { var f = el('figure', end ? ((R.st.w[i].step === 4) === (R.side === 't') ? 'got' : 'not') : ''), p = el('div', 'pic'), c = el('figcaption'), t = el('b', '', WP.ART.title(w.id)); t.setAttribute('data-noi18n', ''); p.appendChild(job.thumb(w.id, 240, 180)); f.appendChild(p); c.appendChild(t); c.appendChild(el('span', '', MAP.room[w.p.room].name)); f.appendChild(c); box.appendChild(f); }); }
+  function pics(box, end) {
+    empty(box); job.wanted.forEach(function (w, i) { var q = R.st.w[i], by = q.painter === N.uid ? 'Your fake: {n}%' : fill('{n}%, by {name}', { name: nameOf(q.painter) }); box.appendChild(job.shown(w, end ? ((q.step === 4) === (R.side === 't') ? 'got' : 'not') : '', end ? by : '')); });
+  }
   function brief() {
     var t = R.side === 't', with_ = uids(R.r, R.side).filter(function (id) { return id !== N.uid; }).map(nameOf); title(t ? 'You are a thief' : 'You are a guard', t ? 'Steal these three before the museum shuts. You look like any other visitor.' : 'Somebody is going to steal these. Catch the thieves, not the visitors.');
     pics($('netPics')); var ul = empty($('netTold')); if (job.twist) { var tw = el('li', 'today', job.twist.line()); tw.setAttribute('data-noi18n', ''); ul.appendChild(tw); } (t ? [fill('You are wearing: {look}', { look: L.t(job.LOOKS[lookOf(N.uid)]) }), L.t('Two out when the museum shuts is enough to win.')] : [fill('Catches to win: {n}. Wrong arrests allowed: {m}.', { n: R.st.need, m: WRONG - 1 }), L.t('If two are gone when the museum shuts, the thieves win.')]).concat(with_.length ? [fill('With you: {names}', { names: with_.join(', ') })] : []).forEach(function (s) { ul.appendChild(el('li', '', s)); }); $('netReady').focus({ preventScroll: true });

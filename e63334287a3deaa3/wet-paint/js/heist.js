@@ -108,7 +108,7 @@
     'Away clean': 'Golpe perfecto', 'You got away': 'Te escapaste', 'Caught!': '¡Te atraparon!', 'All three, and nobody noticed a thing.': 'Las tres, y nadie notó nada.', 'All three. They know by now, but you are gone.': 'Las tres. Ya lo saben, pero tú ya no estás.',
     'You left with {n} of the three.': 'Te fuiste con {n} de las tres.', 'That was their last arrest. You had {n} of the three.': 'Era su último arresto. Tenías {n} de las tres.', 'The guards spent their last arrest on the wrong person. You leave with {n} of the three.': 'Los guardias gastaron su último arresto en la persona equivocada. Te vas con {n} de las tres.',
     'Case closed': 'Caso cerrado', 'Out of arrests': 'Sin arrestos', 'They got away': 'Se escaparon', 'Both thieves, and all three pictures are here.': 'Los dos ladrones, y los tres cuadros siguen aquí.', 'Both thieves. {n} of the three pictures got out first.': 'Los dos ladrones. Antes salieron {n} de los tres cuadros.', 'There was still a thief in the building.': 'Todavía quedaba un ladrón en el edificio.', 'All three pictures are gone.': 'Los tres cuadros desaparecieron.',
-    'Time': 'Tiempo', 'Best for all three': 'Mejor con las tres', 'Quickest case': 'Caso más rápido', 'New best': 'Nuevo récord', 'Fakes noticed': 'Copias descubiertas', 'Pictures stolen': 'Cuadros robados', 'Yours. Still wet.': 'Es tuya. Todavía está fresca.',
+    'Time': 'Tiempo', 'Best for all three': 'Mejor con las tres', 'Quickest case': 'Caso más rápido', 'New best': 'Nuevo récord', 'Fakes noticed': 'Copias descubiertas', 'Pictures stolen': 'Cuadros robados', 'Your fake: {n}%': 'Tu copia: {n}\u00a0%', 'Their fake: {n}%': 'Su copia: {n}\u00a0%', 'Yours. Still wet.': 'Es tuya. Todavía está fresca.',
     'Swap the picture': 'Cambiar el cuadro', 'Leave the museum': 'Salir del museo', 'mouse': 'ratón', 'New game': 'Juego nuevo', 'The game': 'El juego', 'Watch': 'Vigila', 'Arrest': 'Detén'
   });
   var STEPS = [['pencil', 'Sketch it'], ['brush', 'Paint it'], ['swap', 'Swap it'], ['out', 'Get it out'], ['tick', 'Out']];
@@ -132,11 +132,17 @@
       return got;
     }
     var FACE = { kiss: 0, adele: 0, cards: 0, scream: 0.6 };             // how far down a tall picture its small copy looks (0 top, 1 bottom)
-    function thumb(id, w, h) {                          // the picture, painted small, to fill w × h (a tall one keeps its top: that is where the faces are)
+    function thumb(id, w, h, copy) {                    // the picture (or somebody's copy of it), painted small, to fill w × h (a tall one keeps its top: that is where the faces are)
       var d = ART.WORKS[id], c = document.createElement('canvas'), dpr = Math.min(window.devicePixelRatio || 1, 2), k = Math.max(w / d.w, h / d.h) * dpr, pw = Math.round(d.w * k), ph = Math.round(d.h * k), s = document.createElement('canvas');
-      s.width = pw; s.height = ph; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); function put() { ART.draw(id, s.getContext('2d'), pw, ph); c.getContext('2d').drawImage(s, (c.width - pw) / 2, (c.height - ph) * (FACE[id] === undefined ? 0.12 : FACE[id])); } put(); if (!ART.loaded(id)) ART.when(id, put); c.style.width = w + 'px'; c.style.height = h + 'px'; return c;
+      s.width = pw; s.height = ph; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); function put() { if (copy) s.getContext('2d').drawImage(WP.easel.look(copy, pw, ph), 0, 0); else ART.draw(id, s.getContext('2d'), pw, ph); c.getContext('2d').drawImage(s, (c.width - pw) / 2, (c.height - ph) * (FACE[id] === undefined ? 0.12 : FACE[id])); } put(); if (!copy && !ART.loaded(id)) ART.when(id, put); c.style.width = w + 'px'; c.style.height = h + 'px'; return c;
     }
     var title = ART.title;
+    // a picture on a card: the frame, and its name with a line under it. At the end (whose: what to call its painter's copy, '{n}' for how alike) a
+    // picture that was swapped shows the fake that hung there, with the real one small in the corner
+    function shown(w, cls, whose) {
+      var f = el('figure', cls), pic = el('div', 'pic'), c = el('figcaption'), t = el('b', '', title(w.id)), fake = whose && w.step >= 3 && w.copy && w.copy.like > 0, r = el('span', '', fake ? L.t(whose).replace('{n}', Math.floor(w.copy.like * 100 + 0.001)) : MAP.room[w.p.room].name), real, d; t.setAttribute('data-noi18n', '');
+      if (fake) { f.className += ' fake'; r.setAttribute('data-noi18n', ''); pic.appendChild(thumb(w.id, 240, 180, w.copy)); d = ART.WORKS[w.id]; real = el('i'); real.style.setProperty('--w', Math.round(Math.min(42, 36 * d.w / d.h))); real.appendChild(thumb(w.id, 100, Math.round(100 * d.h / d.w))); pic.appendChild(real); } else { if (!w.big) w.big = thumb(w.id, 240, 180); pic.appendChild(w.big); } f.appendChild(pic); c.appendChild(t); c.appendChild(r); f.appendChild(c); return f;
+    }
 
     // ------------------------------------------------------------------ marks in the museum: a glow round each work on the list, a ring at each way out
     function glowTexture() {
@@ -572,7 +578,7 @@
     function shut() { job.card = false; top.hidden = true; document.body.classList.remove('carded'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
     function fill(end) {
       while (pics.firstChild) pics.removeChild(pics.firstChild);
-      job.wanted.forEach(function (w) { var f = el('figure', end ? ((w.step === 4) === (side === 'thief') ? 'got' : 'not') : ''), c = el('figcaption'), t = el('b', '', title(w.id)), r = el('span', '', MAP.room[w.p.room].name), pic = el('div', 'pic'); t.setAttribute('data-noi18n', ''); if (!w.big) w.big = thumb(w.id, 240, 180); pic.appendChild(w.big); f.appendChild(pic); c.appendChild(t); c.appendChild(r); f.appendChild(c); pics.appendChild(f); });
+      job.wanted.forEach(function (w) { pics.appendChild(shown(w, end ? ((w.step === 4) === (side === 'thief') ? 'got' : 'not') : '', end ? side === 'thief' ? 'Your fake: {n}%' : 'Their fake: {n}%' : '')); });
     }
     // what started the chase that ended it
     var GAVE = { 'Hands off the pictures': 'A guard saw your hands on a picture.', 'No painting in here': 'A guard saw you painting.', 'Staff only': 'A guard saw you in the staff rooms.', 'This room is closed': 'A guard saw you in the closed room.', 'No running in here': 'A guard saw you running.', 'What are you drawing?': 'A guard saw you drawing.', 'They know your face': 'Somebody noticed a fake, and then a guard knew your face.', known: 'A guard knew your face from before.' };
@@ -585,12 +591,13 @@
     function openList() { open(); words(); fill(false); $('go').focus({ preventScroll: true }); }
     sides.forEach(function (b, i) { b.addEventListener('click', function () { WP.sound.play('tap'); var was = side, far = rules.far; side = i ? 'guard' : 'thief'; if (was !== side) { lvl = saved[side + 'At']; rules = LEVELS[side][lvl]; } if (job.state === 'list') { if (!far !== !rules.far) list(); else words(); } }); });
     function best(key) { var v = parseFloat(stored(key)); return v > 0 && isFinite(v) ? v : 0; }        // a damaged time counts as none
+    var ending = null;                                  // says how it ended, again, when the language changes
     function openEnd() {
       var thief = side === 'thief', n = count(4), seen = job.fakes.filter(function (f) { return f.noticed; }).length, ok = job.state === 'away' || job.state === 'won', key = thief ? 'wetpaint:best' : 'wetpaint:best-guard', all = ok && (thief ? n === 3 : true), old = best(key), was = saved[side][lvl], rec = all && (!was || job.time < was), on = got(), t, s; calm(); job.pose = null;
       if (all && (!old || job.time < old)) stored(key, job.time.toFixed(1)); opened = false; if (rec) { opened = lvl < 3 && !unlocked(saved, side, lvl + 1); saved[side][lvl] = Math.round(job.time * 10) / 10; level(lvl); } open(); today(false); card.className = (ok ? 'end ' : 'end bad ') + side;
       if (job.state === 'shut') { t = 'Closing time'; s = 'The museum shut with you still inside. You had {n} of the three.'; n = on; } else if (thief) { t = !ok ? 'Caught!' : all && !seen && !wary ? 'Away clean' : 'You got away'; s = !ok ? 'That was their last arrest. You had {n} of the three.' : job.fired ? 'The guards spent their last arrest on the wrong person. You leave with {n} of the three.' : all ? (seen || wary ? 'All three. They know by now, but you are gone.' : 'All three, and nobody noticed a thing.') : 'You left with {n} of the three.'; n = ok ? n : on; }
       else { t = ok ? 'Case closed' : n === 3 ? 'They got away' : 'Out of arrests'; s = ok ? (n ? 'Both thieves. {n} of the three pictures got out first.' : 'Both thieves, and all three pictures are here.') : n === 3 ? 'All three pictures are gone.' : 'There was still a thief in the building.'; }
-      job.fired = false; say($('cardT'), t); $('cardS').__said = ''; say($('cardS'), (job.state === 'caught' && GAVE[job.gave] ? L.t(GAVE[job.gave]) + ' ' : '') + L.t(s).replace('{n}', n) + (opened ? ' ' + L.t('Level {n} is open.').replace('{n}', lvl + 2) : '')); fill(true);
+      job.fired = false; say($('cardT'), t); var gave = job.state === 'caught' && GAVE[job.gave], up = opened && lvl + 2; ending = function () { $('cardS').__said = ''; say($('cardS'), (gave ? L.t(gave) + ' ' : '') + L.t(s).replace('{n}', n) + (up ? ' ' + L.t('Level {n} is open.').replace('{n}', up) : '')); }; ending(); fill(true);
       $('sTime').textContent = clock(job.time); say($('sWhat'), thief ? 'Fakes noticed' : 'Pictures stolen'); $('sSeen').textContent = thief ? seen : count(4); say($('sBestT'), thief ? 'Best for all three' : 'Quickest case'); $('sBest').textContent = rec ? clock(job.time) : was ? clock(was) : '\u2013'; $('sNew').hidden = !rec; say($('go'), opened ? 'Next level' : 'Play again'); say($('other'), 'Same paintings'); $('go').focus({ preventScroll: true });
       if (WP.locker) WP.locker.done({ side: side, ok: ok, all: all, clean: thief && all && !seen && !wary, shook: job.shook, time: job.time, ids: thief ? job.wanted.filter(function (w) { return w.step === 4; }).map(function (w) { return w.id; }) : [] });
     }
@@ -604,7 +611,7 @@
     leave.addEventListener('click', function () { if ((job.state === 'on' || job.state === 'nabbed') && !sure) { ask(true); return; } ask(false); o.closeMap(); if (net) net.quit(); else list(); });
     $('friends').addEventListener('click', function () { WP.sound.play('tap'); WP.online.open(); });
     job.mapShut = function () { ask(false); };
-    document.addEventListener('backroom:lang', function () { hud(); if (job.card) { fill(/\bend\b/.test(card.className)); steps(); today(job.state === 'list'); } });
+    document.addEventListener('backroom:lang', function () { hud(); if (job.card) { var end = /\bend\b/.test(card.className); fill(end); if (end) ending(); steps(); today(!end && job.state === 'list'); } });
 
     // ------------------------------------------------------------------ on the map
     job.marks = function (g, X, Z, r) {
@@ -616,7 +623,7 @@
     };
     job.start = start; job.turn = turn; job.today = tell; job.lasting = lasting; job.dog = function () { return dog; }; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.LOOKS = LOOKS; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.noted = noted; job.barsUp = barsUp;
     job.side = function (s) { if (s) { side = s; if (job.state === 'list') words(); } return side; }; job.rogues = function () { return rogues; }; job.nab = nab; job.caught = caught; job.hang = hang;
-    job.join = join; job.part = part; job.grabbed = grabbed; job.putBack = putBack; job.open = open; job.shut = shut; job.thumb = thumb; job.pick = pick; job.witness = witness; job.forget = function () { job.known = []; job.clues = []; job.heard = null; }; job.tell = tip; job.line = line; job.go = o.go; job.put = o.put; job.become = o.become; job.fade = fade;
+    job.join = join; job.part = part; job.grabbed = grabbed; job.putBack = putBack; job.open = open; job.shut = shut; job.thumb = thumb; job.shown = shown; job.pick = pick; job.witness = witness; job.forget = function () { job.known = []; job.clues = []; job.heard = null; }; job.tell = tip; job.line = line; job.go = o.go; job.put = o.put; job.become = o.become; job.fade = fade;
     job.near = function () { var w = side === 'thief' && !job.card && !job.pen && target(); return w ? w.p : null; };       // the work the button is about, for the label
     job.act = function () { return act; }; job.at = function () { return act === 'swap' || act === 'sketch' ? job.wanted.indexOf(target()) : act === 'paint' ? job.wanted.filter(function (w) { return w.copy && w.copy === WP.easel.now(); }).map(function (w) { return job.wanted.indexOf(w); })[0] : -1; };
     job.finish = function () { o.closeMap(); end('done', 0, null); next = null; hud(); };
