@@ -30,7 +30,9 @@
   Q.pick = function (a) { return a[Math.floor(this.rnd() * a.length)]; };
   Q.wx = function (x, z) { return this.x + x * this.c + z * this.s; }; Q.wz = function (x, z) { return this.z + z * this.c - x * this.s; };
   // x, z, half sizes: here a landmark's own walls stand on what the map calls open ground (tests/courts-check.js finds such places)
-  var WALLED = [181, 2102, 31, 28, -319, 1551, 9, 18, -761, 1710, 14, 15, 785, 697, 9, 12, 638, 654, 12, 16];
+  var WALLED = [181, 2102, 31, 28, -319, 1551, 9, 18, -761, 1710, 14, 15, 785, 697, 9, 12, 638, 654, 12, 16,
+    905, 218, 46, 12];   // (the last: people walk to Grand Central's doors there)
+  var PLAIN = [482, -1515, 60, 97];   // (and no murals or posters on these walls: the zoo and the Arsenal)
   // is there room: nothing of the city's there, nothing of ours, no place a mission needs, and open ground under it
   Q.free = function (x, z, r) {
     var X = this.wx(x, z), Z = this.wz(x, z), i, o, k; if (RP.Rooms && RP.Rooms.front && RP.Rooms.front(X, Z, 9)) return false;   // (nothing stands before a room's front: a car has to get in)
@@ -325,6 +327,7 @@
     if (!t.wallBuf) return 0; var I = t._wI || (t._wI = new Int16Array(t.wallBuf)), V = new Uint16Array(t.wallBuf), ox = x - t.x0 - 128, oz = z - t.z0 - 128, best = far; for (var o = 0; o < I.length; o += 16) { var ax = I[o] / 64 - ox, az = I[o + 1] / 64 - oz, ex = I[o + 2] / 64 - I[o] / 64, ez = I[o + 3] / 64 - I[o + 1] / 64, D = dx * ez - dz * ex; if (Math.abs(D) < 1e-6 || V[o + 4] / 64 > 1) continue; var s = (ax * ez - az * ex) / D, u = (ax * dz - az * dx) / D; if (s > -2 && s < best && u >= 0 && u <= 1) { best = s; _w[0] = V[o + 5] / 64; _w[1] = ex; _w[2] = ez; } } return best < far ? best : null;
   }
   function mural(L, f, c) {
+    for (var i = 0; i < PLAIN.length; i += 4) if (Math.abs(PLAIN[i] - f.x) < PLAIN[i + 2] && Math.abs(PLAIN[i + 1] - f.z) < PLAIN[i + 3]) return;
     var x = c[1], z = c[2], yaw = c[3], w = c[4], X = f.wx(x, z), Z = f.wz(x, z), dir = f.yaw + yaw, dx = sin(dir), dz = Math.cos(dir), tx = dz, tz = -dx, a = wall(f.t, X - tx * w * 0.42, Z - tz * w * 0.42, dx, dz, 3), ha = _w[0], b, hb; if (a == null) return; b = wall(f.t, X + tx * w * 0.42, Z + tz * w * 0.42, dx, dz, 3); hb = _w[0]; if (b == null || Math.abs(a - b) > 0.12) return;
     var h = w / Y.picShape[c[5]], room = Math.min(ha, hb) - 0.5; if (room < 2.2) return; if (h > room) { w *= room / h; h = room; } var m = (a + b) / 2 - 0.05, s = yaw; (U.murals = U.murals || []).length < 200 && U.murals.push({ x: X + dx * m, z: Z + dz * m, dx: dx, dz: dz, w: w, pic: c[5] }); L.sign(c[5], x + sin(s) * m, c[6] || (h > 3 ? 0.4 : 0.8), z + Math.cos(s) * m, w, h, yaw + PI - Math.atan2(b - a, w * 0.84), { wear: 0.28, c: '#e2ddd3' });
   }
