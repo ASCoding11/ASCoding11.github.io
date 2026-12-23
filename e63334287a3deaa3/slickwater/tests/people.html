@@ -33,6 +33,7 @@
     var at = STREET ? { x: STREET[0], z: STREET[1], yaw: Math.PI - STREET[2] * Math.PI / 180 } : { x: 0, z: 0, yaw: 0 };
     RP.G.focus = { x: at.x, y: 0, z: at.z, vx: 0, vz: 0 };
     if (!STREET) ['city', 'roads', 'collide'].forEach(function (k) { var o = RP.sys.get(k); if (o) o.off = true, o.load = null; });
+    RP.Chars.only = (P.get('who') || '').split(',');
     return Promise.all([RP.sys.load(), RP.Chars.load()]).then(function () {
       if (RP.Chars.loadLate) return RP.Chars.loadLate();
     }).then(function () {

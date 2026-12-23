@@ -68,18 +68,18 @@
     // Grand Burglary's own people (tools/people): a body, a head made from an invented face, and the shapes that move it
     mara: { own: 1, fem: true }, jonah: { own: 1 },
     odell: { own: 1, late: true }, nell: { own: 1, fem: true, late: true }, dov: { own: 1, late: true }, fenn: { own: 1, fem: true, late: true }, hale: { own: 1, late: true }, marlow: { own: 1, fem: true, late: true },
-    sentry: {}, sentry2: {}, enforcer: {}, marksman: {}, elite: { shades: 1 },
-    civm1: { civ: true }, civm2: { civ: true }, civm3: { civ: true }, civf1: { civ: true, fem: true }, civf2: { civ: true, fem: true }, civf3: { civ: true, fem: true },
-    // the villa's party (late: fetched once the menu is up, C.loadLate)
-    partym1: { civ: true, late: true, tints: [null] }, partym2: { civ: true, late: true, tints: [null] }, waiter: { civ: true, late: true, tints: [null] },
-    partyf1: { civ: true, fem: true, late: true, tints: ['#8a1424', '#0f5c49', '#23356e', '#d8b27a', '#2a2a30', '#b8a9c4'] }, partyf2: { civ: true, fem: true, late: true, tints: [null, '#b9c4d2', '#d08a7c', '#5f6468'] }
+    sentry: {}, sentry2: {}, enforcer: {}, marksman: {}, elite: { shades: 1 }
   };
   var KINDS = {
     mara: ['mara'], jonah: ['jonah'], odell: ['odell'], nell: ['nell'], dov: ['dov'], fenn: ['fenn'], hale: ['hale'], marlow: ['marlow'],
     agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'],
-    guest: ['civm1', 'civf1', 'civm2', 'civf2', 'civm3', 'civf3'],
-    party: ['partym1', 'partyf1', 'partym2', 'partyf1', 'partyf2'], waiter: ['waiter']
+    guest: [], party: [], waiter: []                                         // New Yorkers: filled below, and as they arrive
   };
+  // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Six come with the game; the rest arrive while it runs, a different
+  // handful each time, as many as the machine has room for (each is some 12 MB of pictures on the graphics card).
+  var FIRST = ['nym06', 'nyf01', 'nym02', 'nyf09', 'nym11', 'nyf13'], ROOM = { low: 6, medium: 22, high: 44 };
+  (function () { for (var i = 1; i <= 44; i++) { var f = i > 25, n = (f ? 'nyf' : 'nym') + ('0' + (f ? i - 25 : i)).slice(-2); BODIES[n] = { own: 1, civ: true, fem: f, ny: 1, late: FIRST.indexOf(n) < 0, tints: [null] }; } })();
+  KINDS.guest = KINDS.party = KINDS.waiter = FIRST.slice();
   var TINTS = [null, '#c9d6e8', '#ead9c4', '#b9b4ae', '#d8c0bd'];
 
   // ------------------------------------------------------------------ loading
@@ -118,7 +118,10 @@
   C.loadLate = function () {
     return C._late || (C._late = C.load().then(function () {
       // four at a time; one that does not come is left out, and the rest go on
-      var q = Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }), next = function () { var n = q.shift(); return n ? loadGLB(n, function () {}).then(function (g) { return template(n, g); }).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }).then(next) : null; };
+      var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late; }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x;
+      for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
+      ny.length = Math.min(ny.length, Math.max(0, (ROOM[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
+      var q = all.filter(function (n) { return !BODIES[n].ny; }).concat(ny), next = function () { var n = q.shift(); return n ? loadGLB(n, function () {}).then(function (g) { return template(n, g); }).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }).then(next) : null; };
       return Promise.all([next(), next(), next(), next()]);
     }).catch(function () {}));
   };
@@ -143,7 +146,7 @@
       m.map.anisotropy = low ? 2 : 6; if (m.normalMap) m.normalScale.set(1, 1);
       if (BODIES[name].own) shadeOwn(m, hair, u); else if (hair) shadeHair(m); else shade(m);
     });
-    TEMPLATES[name] = root;
+    TEMPLATES[name] = root; if (BODIES[name].ny && KINDS.guest.indexOf(name) < 0) KINDS.guest.push(name);
     return Promise.all(jobs.map(halve));
   }
 
@@ -417,7 +420,7 @@
   }
   // how people stand about: the agent and the guards square and still, guests one of these each; and what each may do
   // now and then while standing with nothing else to do (one-shots that start and end in the plain idle)
-  var IDLES = { m: ['idle', 'wait', 'scuff'], f: ['idleF', 'waitF', 'idleF'] };
+  var IDLES = { m: ['idle', 'wait', 'idle'], f: ['idleF', 'waitF', 'idleF'] };
   var HABITS = { player: ['brush1', 'neck', 'brush2', 'look'], guard: ['look'] };
   // what someone talking, listening or on the phone does (setIdle('chat'))
   var CHAT = { m: ['talk', 'talk2', 'listen', 'phone', 'text'], f: ['talkF', 'talkF2', 'textF'] };
@@ -1676,7 +1679,7 @@
   C.spawn = function (kind, opts) {
     opts = opts || {}; if (!KINDS[kind]) kind = 'sentry';
     var a = new Actor(kind, opts);
-    if (Math.random() < (a.def.shades || (a.def.civ ? 0.3 : 0))) addShades(a);
+    if (Math.random() < (a.def.shades || (a.def.civ ? 0.08 : 0))) addShades(a);
     return a;
   };
   C.KINDS = KINDS; C.BODIES = BODIES;
