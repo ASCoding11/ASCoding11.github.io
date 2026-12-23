@@ -22,7 +22,7 @@
       var a = t[0], b = t[1], q, s, w; if (o.to && b > o.to + 0.1 || o.from && b <= o.from) return; if (o.from) a = Math.max(a, o.from);
       q = typeof style === 'function' ? style(a, b, i, t) : style; if (!q) return; s = q instanceof Array ? q[0] : q; w = q instanceof Array ? q[1] : null; w = Object.assign({ t: Math.min(1.2, (b - a) * 0.15) }, w || {});
       k.prism(t[2], a, b, s, w); (t[3] || []).forEach(function (h) { var H = L.wound(h), n = H.length / 2, j; for (j = 0; j < n; j++) { var m = (j + 1) % n; k.wall(H[m * 2], H[m * 2 + 1], H[j * 2], H[j * 2 + 1], a, b, s, w); } });
-      k.cap(L.wound(t[2]), b, o.roof || 'gravel', { holes: t[3] }); if (o.par) { var par = typeof o.par === 'function' ? o.par(b) : o.par; if (o.thin && t[2].length > 12) k.cornice(L.wound(t[2]), b, [[0.02, 0], [0.02, o.ph || 1], [-0.4, o.ph || 1]], par); else k.parapet(L.wound(t[2]), b, o.ph || 1, par); }   // thin: without its inner side, for heads with many corners
+      k.cap(L.wound(t[2]), b, o.roof || 'gravel', { holes: t[3] }); if (o.par) { var par = typeof o.par === 'function' ? o.par(b) : o.par; if (!par) return; if (o.thin && t[2].length > 12) k.cornice(L.wound(t[2]), b, [[0.02, 0], [0.02, o.ph || 1], [-0.4, o.ph || 1]], par); else k.parapet(L.wound(t[2]), b, o.ph || 1, par); }   // thin: without its inner side, for heads with many corners
     });
   };
   // an outline cut into boxes: strips along x, each as wide as the outline stays the same

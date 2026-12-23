@@ -8,6 +8,16 @@
   var one = function (id, f, o) { K.add(id, Object.assign({ near: 150, build: [f] }, o || {})); };
   // six stripes on a small stick
   function rainbow(k, x, y, z, yaw) { var c = ['pkRed', 'pkGold', 'pkCream', 'pkGreen', 'pkBlue', 'pkBrown'], u = Math.cos(yaw), v = -Math.sin(yaw); k.tube([[x, y - 0.8, z], [x, y + 0.42, z]], 0.012, 4, 'pkTeak'); c.forEach(function (s, i) { var a = y + 0.4 - i * 0.065; K.face(k, [[x, a, z], [x + u * 0.55, a - 0.03, z + v * 0.55], [x + u * 0.55, a - 0.095, z + v * 0.55], [x, a - 0.065, z]], s, [-v, 0, u], true); }); }
+  // the houses in Sara Roosevelt Park: long, low, of brick, with wide windows; no shops in them (the City's plain ones go)
+  [['5_15', 42], ['6_16', 4], ['6_16', 94]].forEach(function (c, i) { RP.City.cuts['pk-roosevelt' + i] = { k: c[0], b: c[1] }; });
+  function hall(k, x, z, yaw, w, d, H, wall) {
+    k.at(x, z, yaw, Y); k.box(0, 0, w + 0.16, d + 0.16, -0.2, 0.6, 'pkGranite', { plain: true }); k.box(0, 0, w, d, 0.6, H, wall, { plain: true, top: 'gravel' }); k.box(0, 0, w + 0.12, d + 0.12, 3.35, 3.6, 'limeP', { plain: true, under: true }); k.box(0, 0, w + 0.3, d + 0.3, H - 0.3, H + 0.1, 'limeP', { plain: true, under: true, top: 'gravel' });
+    [[w, d, 0], [d, w, 1]].forEach(function (q) { [-1, 1].forEach(function (e) {
+      var n = Math.max(2, Math.round(q[0] / 3.4)), s = q[0] / n; for (var i = 0; i < n; i++) { var c = (i + 0.5) * s - q[0] / 2, door = !q[2] && i === (n >> 1), f = e * (q[1] / 2 + 0.03), put = function (a, b, y0, y1, st) { if (q[2]) k.box(f, c, b, a, y0, y1, st, { plain: true }); else k.box(c, f, a, b, y0, y1, st, { plain: true }); };
+        if (door) { put(2.5, 0.12, 0, 2.95, 'limeP'); put(2.0, 0.2, 0, 2.5, 'pkGreen'); put(0.05, 0.24, 0, 2.5, 'pkIron'); } else { put(s * 0.66, 0.1, 1.05, 2.95, 'limeP'); put(s * 0.6, 0.16, 1.15, 2.85, 'pkPane'); for (var j = -1; j < 2; j++) { var o = c; c += j * s * 0.2; put(0.05, 0.22, 1.15, 2.85, 'pkIron'); c = o; } if (H > 5.6) put(s * 0.6, 0.14, 4.1, 5.2, 'pkPane'); } } }); });
+    k.at(); k.solid(x, z, w / 2, d / 2, 0, Y + H, yaw);
+  }
+  one('roosevelt', function (k) { var a = 0.1335; hall(k, 1518.9, 3909.9, a, 16.6, 26.2, 4.7, 'pkBrick'); hall(k, 1535.4, 3916.6, a, 14.6, 10.8, 4.4, 'pkBrick'); hall(k, 1553, 4103, a, 21.8, 10.6, 6.4, 'pkBrick'); hall(k, 1588.4, 4345.6, a, 24.6, 11.8, 5.8, 'pkBrickD'); }, { near: 230 });
   one('christopher', function (k, p) {
     K.stat(k, 79.1, 3039.1, 0, 2.3, 1.2, { coat: true, arm: [0, 1] }); [[63.2, 3047.2, 0.5, 1.75, {}], [64.0, 3047.7, 0.4, 1.7, {}]].forEach(function (q) { K.man(k, q[0], Y, q[1], q[2], q[3], 'pkWhite', q[4]); }); k.box(66.8, 3050.4, 1.7, 0.45, Y, Y + 0.46, 'pkWhite', { yaw: 2.4, plain: true }); K.man(k, 66.4, Y, 3050.2, 2.4, 1.7, 'pkWhite', { sit: true, arm: [5, 5] }); K.man(k, 67.2, Y, 3050.9, 2.4, 1.62, 'pkWhite', { sit: true, arm: [5, 2] });
     // flags along its fence

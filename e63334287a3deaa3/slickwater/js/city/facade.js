@@ -257,7 +257,7 @@
     // ---- the wall itself
     '  vec2 dX = dFdx(vU), dY = dFdy(vU); bool brick = P3.x < 4.0; float near = 1.0 - smoothstep(0.03, 0.09, w.y);',
     '  if (brick && front && (low || high || ground && ((bf & 1) != 0 || P5.z == 2.0 || P5.z == 5.0))) { P3.x = SCAN_stone; P3.y = STONE_S; P7.xyz = STONE_C; P6.w = STONE_R; if (low) P5.xy = vec2(1.3, 0.56); }',   // a brick house's shop floor, lobby and base are stone
-    '  vec3 cZ = low || high ? cT : cW; vec2 uv = vec2(u, y) * P3.y; uv.x += vA.z * 0.37; vec3 tex = scan(uv, P3.x, P7.xyz); float big = texture(uSA, vec3(vec2(u, y) * 0.031 + vA.z, SCAN_stucco)).g * 1.62, streak = texture(uSA, vec3(u * 0.23 + vA.z, y * 0.021, SCAN_stucco)).g * 1.62;',
+    '  vec3 cZ = low || high ? cT : cW; vec2 uv = vec2(u, y) * P3.y; uv.x += vA.z * 0.37; vec3 tex = scan(uv, P3.x, P7.xyz); float big = stain(vec2(u, y) * 0.031 + vA.z, max(w.x, w.y) * 0.031), streak = stain(vec2(u * 0.23 + vA.z, y * 0.021), max(w.x * 0.23, w.y * 0.021));',
     '  vec3 tS = P3.x < 4.0 ? vec3(0.62 + 0.40 * big) : 0.55 + 0.45 * tex, wall = cZ * mix(vec3(1.0), tex, 0.85) * (0.72 + 0.28 * big) * (0.80 + 0.20 * streak); fRough = P5.w; vec2 nt = vec2(0.0);',
     '#ifdef RELIEF', '  { vec4 nb4 = texture(uSB, vec3(uv, P3.x)); nt = (nb4.rg * 2.0 - 1.0); fRough = clamp(P5.w * nb4.b * P6.w, 0.05, 1.0); }', '#endif',
     '  if (P5.y > 0.0) {',                                              // stone joints
@@ -266,7 +266,8 @@
     // age: stretches of brick laid again in another batch, soot washed down in runs, splashes at the foot
     '  float age = K2.w > 0.5 ? 0.12 : 0.35 + 0.65 * h11(seed + 77.0);',
     '  if (brick && P3.x < 4.0) { vec2 c = vec2(u * 0.17 + vA.z, y * 0.29), i = floor(c), f = fract(c); float r = h21(i + seed), a = step(0.10 + 0.3 * h21(i + 3.0), f.x) * step(f.x, 0.95 - 0.35 * h21(i + 5.0)) * step(0.12 + 0.3 * h21(i + 7.0), f.y) * step(f.y, 0.95 - 0.3 * h21(i + 9.0)); if (r < 0.16 * age + 0.03) wall *= mix(vec3(1.0), r < 0.09 ? vec3(1.20, 1.16, 1.12) : vec3(0.80, 0.79, 0.82), a); }',
-    '  { float run = texture(uSA, vec3(u * 0.41 + vA.z * 0.7, y * 0.013 + 0.3, SCAN_stucco)).g * 1.62; wall *= 1.0 - age * 0.42 * smoothstep(1.0, 0.62, run); float up = y + (big - 1.0) * 1.6; if (foot) wall *= mix(vec3(1.0 - 0.45 * age, 1.0 - 0.47 * age, 1.0 - 0.50 * age), vec3(1.0), smoothstep(-0.1, 1.5, up)); }',
+    '#ifdef RELIEF', '  float run = stain(vec2(u * 0.41 + vA.z * 0.7, y * 0.013 + 0.3), max(w.x * 0.41, w.y * 0.013));', '#else', '  float run = streak;', '#endif',
+    '  { wall *= 1.0 - age * 0.42 * smoothstep(1.0, 0.62, run); float up = y + (big - 1.0) * 1.6; if (foot) wall *= mix(vec3(1.0 - 0.45 * age, 1.0 - 0.47 * age, 1.0 - 0.50 * age), vec3(1.0), smoothstep(-0.1, 1.5, up)); }',
     '  float corH = P6.x > 0.5 && (wf & 64) != 0 ? P6.y : 0.0, corTop = top;',
     '  SHOPFIND float base = P5.z;',
     // glass towers, each its own rhythm (unless its flag 8 says to do as the table does): 1 wide panes, 2 bands of panels, 3 uprights
@@ -427,8 +428,8 @@
   };
   // (the walls are drawn twice: first only how far away they are, which costs next to nothing, so that the long shader runs once a pixel
   // and never for a wall that another one hides: a fifth to a third off the whole frame, tests/light-cost.js)
-  // Only the walls that can face you are drawn. What costs most in a wall is not its pixels but that there are a hundred thousand of them, and
-  // half of them look the other way. So what is drawn is a copy: first the walls that face the camera, then the rest (which only the shadow map
+  // Only the walls that can face you are drawn. There are a hundred thousand of them, and half look the other
+  // way. (The larger part of a wall's cost is still its pixels, three quarters where walls fill the picture: tests/light-parts.js.) So what is drawn is a copy: first the walls that face the camera, then the rest (which only the shadow map
   // draws), both in the list's order; the list itself (wallBuf, which shops, rooms and collisions count on) stays as it is. A wall counts as
   // facing you from SLACK metres behind its plane already, so a tile is gone through again only when you have moved about that far. A wall with
   // a parapet is drawn from above its top as well: there you see the parapet's back. The copy takes the list's place while the picture is drawn.

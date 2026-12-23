@@ -208,15 +208,16 @@
   F.height = function (kind, dbh) { var K = KIND[F.kinds[kind]]; return K.H * clamp(0.36 + 0.64 * Math.pow(dbh / (K.r * 1.9), 0.75), 0.34, 1.28); };
   // trees whose place has become a wall since they were counted (js/city/notrees.js, written by tools/streets/intrees.js)
   F.no = function (x, z) { return !!(F.NOT && F.NOT[Math.round(x) + ',' + Math.round(z)]); };
-  F.addTree = function (set, kind, x, y, z, yaw, H, dark, wood) {
-    if (F.no(x, z)) return; var K = KIND[kind], big = H > K.H * 0.72, m = big || kind === 'elm' ? kind : kind + '1', Hm = P.models[P.id[m]].H, s = H / Hm, v = hh(x, z, 1) - 0.5, w = hh(x, z, 2) - 0.5, l = (1 + w * 0.28) * (dark || 1); return set.add(m + (wood || ''), x, y, z, yaw, s * (1 + (hh(x, z, 3) - 0.5) * 0.12), s, P.tint(l * (1 + v * 0.22), l, l * (1 - v * 0.2)));
+  // wide: how far its leaves reach from the middle, where that is known (the real trees: tools/city/treesbin.py)
+  F.addTree = function (set, kind, x, y, z, yaw, H, dark, wood, wide) {
+    if (F.no(x, z)) return; var K = KIND[kind], big = H > K.H * 0.72, m = big || kind === 'elm' ? kind : kind + '1', Hm = P.models[P.id[m]].H, s = H / Hm, v = hh(x, z, 1) - 0.5, w = hh(x, z, 2) - 0.5, l = (1 + w * 0.28) * (dark || 1), sw = wide ? clamp(wide / ((K.w + K.cr * 0.35) * (m === kind ? 1 : 0.5)), s * 0.62, s * 1.6) : s * (1 + (hh(x, z, 3) - 0.5) * 0.12); return set.add(m + (wood || ''), x, y, z, yaw, sw, s, P.tint(l * (1 + v * 0.22), l, l * (1 - v * 0.2)));
   };
   function tile(t) {
     var S = P.set(), A = t.props[0], i, C = RP.City;
     if (A) for (i = 0; i < A.length; i += 6) {
-      var x = A[i], z = A[i + 2], k = Math.min(5, A[i + 4]), dbh = clamp(A[i + 5] / 5 * 0.0254, 0.07, 1.1), g = C.kind(x, z), H = F.height(k, dbh), r = hh(x, z, 9), paved = g < 4 || g === 6, c = paved ? F.curb(x, z) : null;
+      var x = A[i], z = A[i + 2], v1 = A[i + 4], q8 = Math.floor(v1 / 8) - 1, k = q8 < 0 ? Math.min(5, v1) : v1 % 8, dbh = clamp(A[i + 5] / 5 * 0.0254, 0.07, 1.1), g = C.kind(x, z), H = q8 < 0 ? F.height(k, dbh) : 1.5 + (q8 & 127) / 4, wide = q8 < 0 ? 0 : 0.8 + (q8 >> 7) / 8, r = hh(x, z, 9), paved = g < 4 || g === 6, c = paved ? F.curb(x, z) : null;
       if (c && c.d < 1.05) { x -= Math.sin(c.yaw) * (1.05 - c.d); z -= Math.cos(c.yaw) * (1.05 - c.d); }   // (the census is a little rough: a tree stands a metre behind the curb)
-      if (F.no(x, z)) continue; F.addTree(S, F.kinds[k], x, 0.15, z, A[i + 3], H); if (!paved) continue;
+      if (F.no(x, z)) continue; F.addTree(S, F.kinds[k] || 'elm', x, paved ? 0.15 : Math.max(0.1, C.floor(x, z)), z, A[i + 3], H, 1, '', wide); if (!paved || q8 >= 0 && !c) continue;
       var yaw = c ? c.yaw : A[i + 3], y = 0.15, L = r > 0.75 ? 1.5 : 1.12, dx = Math.sin(yaw), dz = Math.cos(yaw); S.add(r > 0.9 ? 'pitBig' : 'pit', x, y, z, yaw, 1);
       var q = hh(x, z, 5); if (q < 0.42) S.add(q < 0.3 ? 'guard' : 'guardHoop', x, y, z, yaw, 1);
       if (q < 0.36) { var f = hh(x, z, 6), nm = f < 0.2 ? 'bedPink' : f < 0.36 ? 'bedWhite' : f < 0.48 ? 'bedYellow' : f < 0.58 ? 'bedRed' : f < 0.8 ? 'ivybed' : 'tuft'; [[-0.42, 0.55], [-0.42, -0.55], [0.42, 0.55], [0.42, -0.55]].forEach(function (o, n) { if (nm === 'tuft' || hh(x, z, 20 + n) < 0.85) S.add(nm, x + o[0] * dx + o[1] * dz * 1.0, y + 0.02, z + o[0] * dz - o[1] * dx, yaw + Math.PI / 2 * (nm === 'tuft' ? n * 1.3 : 1) + Math.PI / 2, 0.95); }); }
