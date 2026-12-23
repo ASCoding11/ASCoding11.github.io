@@ -11,13 +11,14 @@
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/asteroid-run/">
 <meta name="description" content="Asteroid Run: Run through tile tunnels in space, and run up the walls. Free to play in your browser.">
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the Wardrobe while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="asteroid-run" data-name="Asteroid Run" data-items="ar-alien ar-trail ar-tunnel" data-locker="#wrOpen" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#05060f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
-/* Layout: a full-bleed WebGL view of the tunnel (flat colours, no lighting). Menus are flat dark cards over it (on
+/* Layout: a full-bleed WebGL view of the tunnel (solid shapes: tiles.js, runners.js, space.js). Menus are flat dark cards over it (on
    computers a demo runner keeps running behind them); in a run the HUD is three small pills along the top and the
    touch buttons sit in the bottom corners. */
 :root{
@@ -94,12 +95,12 @@ h1 span{color:var(--lime)}
 .cry{color:var(--cyan)}
 .chars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .chars button{border:2px solid transparent;border-radius:12px;background:var(--panel-2);padding:5px 2px 3px;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
-.chars button svg{width:40px;height:40px}
+.chars button canvas{width:46px;height:46px;margin:-3px 0 -2px}
 .chars button b{font-family:var(--f-d);font-weight:400;font-size:12px}
 .chars button small{font-size:9.5px;font-weight:900;color:var(--tx-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .chars button.locked small{color:var(--cyan)}
 .chars button[aria-pressed="true"]{border-color:var(--lime);background:#26306e}
-.chars button.locked svg{filter:grayscale(1) brightness(.55)}
+.chars button.locked canvas{filter:grayscale(1) brightness(.7)}
 .charinfo{margin:8px 0 0;font-weight:700;font-size:13px;color:var(--tx-2);line-height:1.35;min-height:2.7em}
 .charinfo b{color:var(--tx);font-family:var(--f-d);font-weight:400}
 .charinfo em{font-style:normal;font-weight:900;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--lime);border-radius:6px;padding:1px 6px;margin-right:2px}
@@ -206,7 +207,7 @@ body.halves #tL,body.halves #tR{display:none}
 body:not(.halves) #halfHint{display:none}
 body.touch #hint,body.touch .kbonly{display:none}
 @media (max-width:420px){
-  .chars button svg{width:34px;height:34px}
+  .chars button canvas{width:38px;height:38px}
   .chars button b{font-size:11px}
   .card{padding:14px 13px}
 }
@@ -331,6 +332,10 @@ body.touch #hint,body.touch .kbonly{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../chromaflage/shapes.js"></script> <!-- the shape tools the models are made with -->
+<script src="tiles.js"></script>
+<script src="space.js"></script>
+<script src="runners.js"></script>
 <script>
 // ==CORE==
 // Everything that decides what happens: runners, tiles, zones and levels, the map, the endless tunnel, the physics step,
@@ -1100,16 +1105,16 @@ const sfx={
   click(){tone(600,500,.04,'square',.05)}
 };
 
-// ---------- three.js scene: flat colours, no lights, no shadows ----------
-// Every material is unlit (MeshBasicMaterial), so a wall looks exactly the same once it turns into the floor.
+// ---------- three.js scene ----------
+// The models are in files of their own: tiles.js (the tunnel), runners.js (the eight runners) and space.js (crystals, the finish
+// and what is outside). There are no lights in the scene: every tile works out its own light in its own frame, so a wall looks
+// exactly the same once it turns into the floor.
 const canvas=$('view');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:set.gfx==='high',powerPreference:'high-performance'});
 const hiQ=()=>set.gfx==='high';
-function applyQuality(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,hiQ()?1.5:1));resize()}
+function applyQuality(){TILES.plain=!hiQ();renderer.setPixelRatio(Math.min(devicePixelRatio||1,hiQ()?1.5:1));resize()}
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x05060f);
-// fog only over the last few metres of the draw distance, so far rows fade in instead of popping up
-scene.fog=new THREE.Fog(0x05060f,60,74);
 const camera=new THREE.PerspectiveCamera(72,1,.1,400);
 let baseFov=72;
 function resize(){
@@ -1119,58 +1124,8 @@ function resize(){
 addEventListener('resize',resize);
 
 function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
-// tile: flat colour with a thin bright outline. The texture is only a mask (red = outline); the shader below turns it
-// into the tile's own colour (instance colour) with the outline mixed towards white (less so for a tile left in the dark).
-const tileTex=canvasTex(64,96,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4)});
-function flatTileMat(o){
-  const m=new THREE.MeshBasicMaterial(Object.assign({map:tileTex,side:THREE.DoubleSide},o||{}));
-  m.onBeforeCompile=sh=>{
-    sh.fragmentShader=sh.fragmentShader
-      .replace('#include <map_fragment>','vec4 tileMask=texture2D(map,vUv);')
-      .replace('#include <color_fragment>','#ifdef USE_COLOR\n float tileLit=clamp(max(vColor.r,max(vColor.g,vColor.b))*2.5,0.0,1.0);\n diffuseColor.rgb=mix(vColor,mix(vColor,vec3(1.0),.55*tileLit),tileMask.r);\n#endif');
-  };
-  return m;
-}
-const arrowTex=canvasTex(64,128,(g,w,h)=>{g.strokeStyle='#fff';g.lineWidth=10;g.lineCap='round';g.lineJoin='round';
-  for(const y of [20,84]){g.beginPath();g.moveTo(12,y+26);g.lineTo(32,y+6);g.lineTo(52,y+26);g.stroke()}});
-arrowTex.wrapS=arrowTex.wrapT=THREE.RepeatWrapping;
-const chevTex=canvasTex(64,64,(g,w,h)=>{g.fillStyle='#fff';g.beginPath();g.moveTo(32,4);g.lineTo(60,34);g.lineTo(46,34);g.lineTo(32,20);g.lineTo(18,34);g.lineTo(4,34);g.closePath();g.fill();
-  g.beginPath();g.moveTo(32,30);g.lineTo(60,60);g.lineTo(46,60);g.lineTo(32,46);g.lineTo(18,60);g.lineTo(4,60);g.closePath();g.fill()});
-chevTex.wrapS=chevTex.wrapT=THREE.RepeatWrapping;
-const crackTex=canvasTex(128,128,(g,w,h)=>{const R=AR.rng(7);g.strokeStyle='#fff';g.lineWidth=6;g.lineCap='round';g.lineJoin='round';
-  for(let i=0;i<3;i++){let x=64,y=64;g.beginPath();g.moveTo(x,y);const a=i/3*Math.PI*2+R()*.6;for(let k=0;k<3;k++){x+=Math.cos(a+(R()-.5)*1.2)*14;y+=Math.sin(a+(R()-.5)*1.2)*14;g.lineTo(x,y)}g.stroke()}});
-const gooTex=canvasTex(128,128,(g,w,h)=>{const R=AR.rng(3);g.fillStyle='#fff';for(let i=0;i<12;i++){g.beginPath();g.arc(14+R()*100,14+R()*100,5+R()*9,0,7);g.fill()}});
-
-const MAXI=2600;
-const tileGeo=new THREE.PlaneGeometry(1,TL);tileGeo.rotateX(-Math.PI/2);
-const tiles=new THREE.InstancedMesh(tileGeo,flatTileMat(),MAXI);tiles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-tiles.setColorAt(0,new THREE.Color());tiles.count=0;tiles.frustumCulled=false;scene.add(tiles);
-function decalMesh(tex,col,max,op){
-  const g=new THREE.PlaneGeometry(.72,TL*.76);g.rotateX(-Math.PI/2);g.translate(0,.01,0);
-  const m=new THREE.MeshBasicMaterial({map:tex,color:col,transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide});
-  const im=new THREE.InstancedMesh(g,m,max);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.count=0;im.visible=false;im.frustumCulled=false;scene.add(im);return im;
-}
-const arrows=decalMesh(arrowTex,0x14102e,700,.7);
-const chevs=decalMesh(chevTex,0x14102e,400,.7);
-const cracks=decalMesh(crackTex,0x5a2a00,700,.6);
-const goos=decalMesh(gooTex,0xf2d4ff,500,.7);
-// ramps: a flat lime wedge on the launch tile, rising towards the gap
-const rampGeo=(()=>{const w=.5,l=TL/2,h=.42,g=new THREE.BufferGeometry();
-  const v=[-w,0,l, w,0,l, w,h,-l, -w,0,l, w,h,-l, -w,h,-l,  -w,0,-l, -w,h,-l, w,h,-l, -w,0,-l, w,h,-l, w,0,-l,  -w,0,l, -w,h,-l, -w,0,-l,  w,0,l, w,0,-l, w,h,-l];
-  g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));return g})();
-const ramps=new THREE.InstancedMesh(rampGeo,new THREE.MeshBasicMaterial({color:0xd6ff7a,side:THREE.DoubleSide}),120);
-ramps.count=0;ramps.visible=false;ramps.frustumCulled=false;ramps.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(ramps);
-// Spool's bridges: see-through glowing tiles
-const bridges=new THREE.InstancedMesh(tileGeo,flatTileMat({transparent:true,opacity:.7,depthWrite:false}),80);
-bridges.setColorAt(0,new THREE.Color());bridges.count=0;bridges.visible=false;bridges.frustumCulled=false;bridges.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(bridges);
-const fallers=new THREE.InstancedMesh(tileGeo,flatTileMat(),160);
-fallers.setColorAt(0,new THREE.Color());fallers.count=0;fallers.visible=false;fallers.frustumCulled=false;fallers.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(fallers);
-// crystals: flat diamonds that spin by flipping
-const cryTex=canvasTex(64,64,(g)=>{g.beginPath();g.moveTo(32,3);g.lineTo(58,32);g.lineTo(32,61);g.lineTo(6,32);g.closePath();g.fillStyle='#3fe0ff';g.fill();g.lineWidth=5;g.strokeStyle='#fff';g.lineJoin='round';g.stroke();
-  g.beginPath();g.moveTo(32,14);g.lineTo(46,32);g.lineTo(32,32);g.closePath();g.fillStyle='rgba(255,255,255,.75)';g.fill()});
-const cryGeo=new THREE.PlaneGeometry(.62,.62);
-const cryMesh=new THREE.InstancedMesh(cryGeo,new THREE.MeshBasicMaterial({map:cryTex,transparent:true,alphaTest:.3,side:THREE.DoubleSide,fog:false}),160);
-cryMesh.count=0;cryMesh.frustumCulled=false;cryMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(cryMesh);
+const SHAPES3=CFShapes(THREE);
+const TILES=AsteroidTiles(THREE,SHAPES3,{AR,scene}),SPACE=AsteroidSpace(THREE,SHAPES3,{scene,U:TILES.U}),RUN=AsteroidRunners(THREE,SHAPES3,{U:TILES.U});
 // the landing shadow: a soft dark disc on the tile under the runner (none over a hole)
 const shadowTex=canvasTex(64,64,(g)=>{const gr=g.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(0,0,0,.85)');gr.addColorStop(.6,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)});
 const shadowGeo=new THREE.PlaneGeometry(.9,.9);shadowGeo.rotateX(-Math.PI/2);
@@ -1178,80 +1133,22 @@ const shadowGeo=new THREE.PlaneGeometry(.9,.9);shadowGeo.rotateX(-Math.PI/2);
 const shadow=new THREE.Mesh(shadowGeo,new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,depthTest:false,opacity:.6,fog:false}));
 shadow.renderOrder=4;scene.add(shadow);
 
-// the sky: a plain dark background with small white stars
-const skyGroup=new THREE.Group();scene.add(skyGroup);
-{
-  const n=900,pos=new Float32Array(n*3),R=AR.rng(42);
-  for(let i=0;i<n;i++){const z=R()*2-1,a=R()*Math.PI*2,r=Math.sqrt(1-z*z),d=300;pos[i*3]=Math.cos(a)*r*d;pos[i*3+1]=Math.sin(a)*r*d;pos[i*3+2]=z*d}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const st=new THREE.Points(g,new THREE.PointsMaterial({size:1.6,sizeAttenuation:false,color:0xcfd4ff,fog:false,depthWrite:false}));st.renderOrder=-9;skyGroup.add(st);
-}
-
-// the finish: a flat lime frame round the tunnel and a faint disc
-const gateMat=new THREE.MeshBasicMaterial({color:0xb6ff3b,side:THREE.DoubleSide});
-const gateDiscMat=new THREE.MeshBasicMaterial({color:0xb6ff3b,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false});
-let gate=null;
-function buildGate(W){
-  if(gate){scene.remove(gate);gate.traverse(o=>{if(o.geometry)o.geometry.dispose()});gate=null}
-  if(!isFinite(W.fin))return;
-  gate=new THREE.Group();const z=-W.fin*TL,R=W.a/Math.cos(Math.PI/W.N),r=R-.45,pos=[];
-  const corner=(k,rad)=>{const a=-Math.PI/2+(k-.5)*2*Math.PI/W.N;return [Math.cos(a)*rad,Math.sin(a)*rad]};
-  for(let k=0;k<W.N;k++){const a=corner(k,R),b=corner(k+1,R),c=corner(k+1,r),d=corner(k,r);
-    pos.push(a[0],a[1],z,b[0],b[1],z,c[0],c[1],z,a[0],a[1],z,c[0],c[1],z,d[0],d[1],z)}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gate.add(new THREE.Mesh(g,gateMat));
-  const disc=new THREE.Mesh(new THREE.CircleGeometry(r,W.N),gateDiscMat);disc.rotation.z=-Math.PI/2+Math.PI/W.N;disc.position.z=z;gate.add(disc);
-  scene.add(gate);
-}
-
-// ---------- the runners: flat cartoon sprites seen from behind ----------
-// Each runner is one textured plane that faces the camera, with three frames (two running steps and one in the air).
+// ---------- the runner ----------
 const OUT='#0b0d26';
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
-function drawRunner(g,ch,frame){
-  const c=hex(ch.col),c2=hex(ch.col2);
-  g.lineJoin='round';g.lineCap='round';g.lineWidth=6;g.strokeStyle=OUT;
-  const foot=(x,y,rx,ry)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fillStyle=c2;g.fill();g.stroke()};
-  const feet=(dx,y,rx,ry)=>{const a=frame===0?-8:frame===1?8:0,air=frame===2;
-    foot(64-dx,y+(air?-10:a),rx,ry);foot(64+dx,y+(air?-10:-a),rx,ry)};
-  const blob=(x,y,rx,ry,col)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fillStyle=col||c;g.fill();g.stroke()};
-  const shine=(x,y,rx,ry)=>{g.beginPath();g.ellipse(x,y,rx,ry,-.5,0,7);g.fillStyle='rgba(255,255,255,.35)';g.fill()};
-  if(ch.id==='pip'){feet(17,128,13,9);blob(64,80,38,46);shine(48,58,9,15);
-    g.beginPath();g.moveTo(64,35);g.lineTo(64,14);g.stroke();g.beginPath();g.arc(64,12,8,0,7);g.fillStyle='#ff4fa0';g.fill();g.stroke()}
-  else if(ch.id==='brick'){feet(22,130,15,10);g.beginPath();g.moveTo(26,70);g.lineTo(42,36);g.lineTo(88,32);g.lineTo(104,66);g.lineTo(98,118);g.lineTo(30,120);g.closePath();g.fillStyle=c;g.fill();g.stroke();
-    g.beginPath();g.moveTo(50,62);g.lineTo(62,74);g.moveTo(80,86);g.lineTo(90,80);g.strokeStyle=c2;g.lineWidth=5;g.stroke();g.strokeStyle=OUT;g.lineWidth=6}
-  else if(ch.id==='vex'){feet(14,130,11,8);g.beginPath();g.moveTo(64,6);g.lineTo(76,32);g.lineTo(52,32);g.closePath();g.fillStyle=c2;g.fill();g.stroke();blob(64,78,30,52);shine(52,52,7,15)}
-  else if(ch.id==='moppet'){feet(16,130,12,8);g.fillStyle=c;for(let i=0;i<7;i++){const a=-Math.PI*.95+i/6*Math.PI*.9;g.beginPath();g.arc(64+Math.cos(a)*36,82+Math.sin(a)*40,15,0,7);g.fill();g.stroke()}
-    blob(64,84,40,42);shine(48,66,9,13)}
-  else if(ch.id==='twitch'){feet(15,130,11,8);g.beginPath();g.moveTo(52,74);g.lineTo(38,36);g.moveTo(76,74);g.lineTo(90,36);g.strokeStyle=c2;g.lineWidth=6;g.stroke();g.strokeStyle=OUT;
-    for(const x of [38,90]){g.beginPath();g.arc(x,34,6,0,7);g.fillStyle=c2;g.fill();g.stroke()}
-    blob(64,98,40,32);shine(48,84,9,10)}
-  else if(ch.id==='wisp'){feet(12,132,9,7);
-    for(const [x,y,r] of [[34,92,22],[94,92,22],[46,64,24],[82,64,24],[64,50,24]]){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();g.stroke()}
-    blob(64,90,40,32);shine(50,56,10,8)}
-  else if(ch.id==='clink'){feet(18,130,13,9);
-    g.beginPath();g.moveTo(40,40);g.lineTo(40,22);g.arc(64,22,24,Math.PI,0);g.lineTo(88,40);g.lineTo(76,40);g.lineTo(76,22);g.arc(64,22,12,0,Math.PI,true);g.lineTo(52,40);g.closePath();g.fillStyle=c;g.fill();g.stroke();
-    g.fillStyle='#d8dcf0';g.fillRect(40,34,12,8);g.fillRect(76,34,12,8);
-    g.beginPath();g.roundRect?g.roundRect(30,44,68,76,16):g.rect(30,44,68,76);g.fillStyle=c2;g.fill();g.stroke();
-    g.fillStyle=c;g.fillRect(44,68,40,10);shine(44,58,6,8)}
-  else{feet(16,130,12,8);
-    g.beginPath();g.ellipse(64,44,40,12,0,0,7);g.fillStyle=c2;g.fill();g.stroke();
-    g.beginPath();g.rect(36,44,56,64);g.fillStyle=c;g.fill();g.stroke();
-    g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=3;for(let y=54;y<104;y+=10){g.beginPath();g.moveTo(38,y);g.lineTo(90,y+4);g.stroke()}g.strokeStyle=OUT;g.lineWidth=6;
-    g.beginPath();g.ellipse(64,110,40,12,0,0,7);g.fillStyle=c2;g.fill();g.stroke()}
-}
 let WR=null;   // the Wardrobe (wardrobe.js), null until a captain needs it: see the end of this script
-const runnerTex={};
-function texFor(ch){
-  if(runnerTex[ch.id])return runnerTex[ch.id];
-  const t=canvasTex(384,144,(g)=>{for(let f=0;f<3;f++){g.save();g.translate(f*128,0);drawRunner(g,ch,f);g.restore()}});
-  t.repeat.set(1/3,1);return runnerTex[ch.id]=t;
-}
+// A captain's alien from the Wardrobe is still a flat picture, on a plane that faces the camera, in place of the solid runner (RUN).
 const runGeo=new THREE.PlaneGeometry(.96,1.08);runGeo.translate(0,.54,0);
 const runMat=new THREE.MeshBasicMaterial({transparent:true,alphaTest:.4,side:THREE.DoubleSide,fog:false});
 const runner=new THREE.Mesh(runGeo,runMat);runner.renderOrder=5;
-const runRoot=new THREE.Group();runRoot.add(runner);scene.add(runRoot);
+runner.visible=false;const runRoot=new THREE.Group();runRoot.add(runner);scene.add(runRoot);
 const sizeOf=ch=>ch.id==='twitch'?.85:ch.id==='brick'?1.08:ch.id==='wisp'?.92:1;
-function setModel(ch){runMat.map=(WR&&WR.tex(ch))||texFor(ch);runMat.needsUpdate=true;G.modelCh=ch}   // WR: a captain's alien (wardrobe.js), same plane and size
+function setModel(ch){const t=WR&&WR.tex(ch);   // WR: a captain's alien (wardrobe.js), at the runner's own size
+  runner.visible=!!t;RUN.root.visible=!t;if(t){runMat.map=t;runMat.needsUpdate=true}else RUN.wear(ch);G.modelCh=ch}
+// small pictures of the runners, taken with the game's own camera and kept: from the front for the menu, from behind for the Wardrobe
+const portraits={};
+const portrait=(ch,back)=>{const k=ch.id+(back==null?'':back);return portraits[k]||(portraits[k]=RUN.portrait(ch,renderer,back==null?120:216,back))};
+const drawRunner=(g,ch,frame)=>g.drawImage(portrait(ch,frame),-8,0,144,144);   // in the 128 x 144 box the Wardrobe draws its aliens in
 
 // ---------- game state ----------
 const G={mode:'menu',W:null,s:null,ch:null,li:0,tries:1,paused:false,overlay:'menu',acc:0,hold:0,finAt:0,dying:null,
@@ -1285,54 +1182,42 @@ function input(){
 // lane frames: where each tile sits
 let laneF=[];
 const TCOL={[T.C]:0xff8a2a,[T.I]:0xd8f8ff,[T.VL]:0xffc23a,[T.VR]:0xffc23a,[T.VF]:0x3ee68a,[T.VB]:0xff5a6a,[T.B]:0xb6ff3b,[T.K]:0xb050f0,[T.S]:0x3fe0ff,[T.L]:0xffe27a,[T.BR]:0x5ef0c8};
+const ENDZ_STYLE=['launch','rubble','drift','burn','frost','hush','core'];   // the tile face of each Endless zone (THEMES)
 const zoneCols=ENDZ.map(z=>new THREE.Color(z.a)),zoneSky=ENDZ.map(z=>new THREE.Color(z.sky));
 const skyCol=new THREE.Color(),skyTo=new THREE.Color(),BLACK=new THREE.Color(0x010104);
 function setupWorld(W){
   G.W=W;laneF=[];const o={};
   for(let j=0;j<W.P;j++){AR.wallAt(W,j+.5,o,false);laneF.push({x:o.x,y:o.y,nx:o.nx,ny:o.ny,tx:o.tx,ty:o.ty,face:o.face})}
-  const th=THEMES[W.th];G.colA=new THREE.Color(th.a);G.sky0=new THREE.Color(th.sky);skyCol.copy(G.sky0);scene.background.copy(skyCol);scene.fog.color.copy(skyCol);
-  buildGate(W);G.lastRow=-99;G.fall.length=0;fallers.count=0;G.lastCr=-1;G.lastBr=-1;G.fallSeen=new Set();
-  const far=(hiQ()?50:42)*TL;scene.fog.near=far-14;scene.fog.far=far;
+  const th=THEMES[W.th];G.colA=new THREE.Color(th.a);G.sky0=new THREE.Color(th.sky);skyCol.copy(G.sky0);scene.background.copy(skyCol);
+  SPACE.gate(W,TL);SPACE.zone(W.endless?ENDZ_STYLE[0]:W.th);SPACE.cut();G.lastRow=-99;G.fall.length=0;TILES.fallers.begin();TILES.fallers.end();G.lastCr=-1;G.lastBr=-1;G.fallSeen=new Set();
+  setFog();
 }
-const _m=new THREE.Matrix4(),_m2=new THREE.Matrix4(),_c=new THREE.Color();
-function setBasis(m,f,z,lift,dirx,diry,dirz){
-  // columns: sideways, inward normal, along the tunnel; optional rotation so the decal's arrow points along dir
-  if(dirx===undefined)m.set(f.tx,f.nx,0,f.x+f.nx*lift,f.ty,f.ny,0,f.y+f.ny*lift,0,0,1,z,0,0,0,1);
-  else{ // local -Z should point along dir; X = N x Z
-    const zx=-dirx,zy=-diry,zz=-dirz;const xx=f.ny*zz-0*zy,xy=0*zx-f.nx*zz,xz=f.nx*zy-f.ny*zx;
-    m.set(xx,f.nx,zx,f.x+f.nx*lift,xy,f.ny,zy,f.y+f.ny*lift,xz,0,zz,z,0,0,0,1)}
-}
-// In the dark, tiles are lit only from a little behind the runner to LIT rows ahead (fading over the next 4).
-const LIT=14,DIM=.05;
-function litAt(W,r,r0){
-  if(!W.dk[r])return 1;
-  // full light close by, fading to a third at LIT rows ahead, then out over the next 4
-  const a=r-r0;
-  if(a<-3||a>=LIT+4)return DIM;if(a<=4)return 1;if(a<=LIT)return 1-.65*(a-4)/(LIT-4);
-  return DIM+(.35-DIM)*(1-(a-LIT)/4);
-}
+// fog only over the last few metres of the draw distance, so far rows fade in instead of popping up
+function setFog(){const far=(hiQ()?50:42)*TL;TILES.U.uFogR.value.set(far-14,far)}
+const _m=new THREE.Matrix4(),_c=new THREE.Color();
+// a tile's frame as a matrix. Columns: sideways, inward normal, along the tunnel.
+function setBasis(m,f,z,lift){m.set(f.tx,f.nx,0,f.x+f.nx*lift,f.ty,f.ny,0,f.y+f.ny*lift,0,0,1,z,0,0,0,1)}
+// In the dark, tiles are lit only from a little behind the runner to 14 rows ahead (fading over the next 4): see tiles.js.
+const nearRows=()=>hiQ()?20:9;    // rows ahead drawn with their full shapes; further off a tile is a plain slab with the same face
+const _put={near:false,dark:0,style:0,open:0,seed:0};
 function rebuildTiles(){
-  const W=G.W,s=G.s,r0=Math.floor(s.d/TL),from=Math.max(0,r0-6),to=r0+(hiQ()?50:42);
-  let n=0,na=0,nc=0,ncr=0,ng=0,nr=0;
-  for(let r=from;r<to&&r<W.rows.length;r++){
-    const row=W.rows[r],z=-(r+.5)*TL,lit=litAt(W,r,r0),base0=W.endless?zoneCols[W.zr[r]%zoneCols.length]:G.colA,tc=WR&&WR.row(W,r),base=tc?tc[0]:base0,alt=tc?tc[1]:base;
-    for(let j=0;j<W.P;j++){
+  const W=G.W,s=G.s,L=W.L,P=W.P,r0=Math.floor(s.d/TL),from=Math.max(0,r0-6),to=Math.min(W.rows.length,r0+(hiQ()?50:42)),nr=nearRows();
+  const shown=(r,j)=>{const row=W.rows[r],t=row?row[j]:0;return t&&!(t===T.C&&W.cr.has(r*64+j))};
+  TILES.begin();
+  for(let r=from;r<to;r++){
+    const row=W.rows[r],z=-(r+.5)*TL,zone=W.endless?W.zr[r]%zoneCols.length:0,base0=W.endless?zoneCols[zone]:G.colA,tc=WR&&WR.row(W,r),base=tc?tc[0]:base0,alt=tc?tc[1]:base;
+    _put.near=r-r0<nr;_put.style=TILES.style(W.endless?ENDZ_STYLE[zone]:W.th);
+    for(let j=0;j<P;j++){
       const ty=row[j];if(!ty)continue;
       if(ty===T.C&&W.cr.has(r*64+j))continue;     // shown by the falling-tile mesh
-      if(n>=MAXI)break;
-      const f=laneF[j];setBasis(_m,f,z,0);tiles.setMatrixAt(n,_m);
       if(ty===T.N)_c.copy((r+j)&1?alt:base);else _c.set(TCOL[ty]);
-      if(lit<1&&ty!==T.L)_c.multiplyScalar(lit);
-      tiles.setColorAt(n,_c);n++;
-      if(lit<.5&&ty!==T.L)continue;
-      if(ty>=T.VL&&ty<=T.VB&&na<700){const dx=ty===T.VL?-f.tx:ty===T.VR?f.tx:0,dy=ty===T.VL?-f.ty:ty===T.VR?f.ty:0,dz=ty===T.VF?-1:ty===T.VB?1:0;setBasis(_m,f,z,0,dx,dy,dz);arrows.setMatrixAt(na++,_m)}
-      else if((ty===T.B||ty===T.S)&&nc<400){setBasis(_m,f,z,0,0,0,-1);chevs.setMatrixAt(nc++,_m);if(ty===T.B&&nr<120){setBasis(_m,f,z,0);ramps.setMatrixAt(nr++,_m)}}
-      else if(ty===T.C&&ncr<700){setBasis(_m,f,z,0);cracks.setMatrixAt(ncr++,_m)}
-      else if(ty===T.K&&ng<500){setBasis(_m,f,z,0);goos.setMatrixAt(ng++,_m)}
+      // which of its sides are open (a hole next to it), and whether it lies in a corner of the tunnel
+      _put.open=(shown(r,(j+P-1)%P)?0:1)|(shown(r,(j+1)%P)?0:2)|(shown(r-1,j)?0:4)|(shown(r+1,j)?0:8)|(j%L===0?16:0)|(j%L===L-1?32:0);
+      _put.dark=W.dk[r]&&ty!==T.L?1:0;_put.seed=TILES.seedOf(r,j);
+      setBasis(_m,laneF[j],z,0);TILES.put(ty,_m,_c,_put);
     }
   }
-  tiles.count=n;tiles.instanceMatrix.needsUpdate=true;if(tiles.instanceColor)tiles.instanceColor.needsUpdate=true;
-  for(const [im,c] of [[arrows,na],[chevs,nc],[cracks,ncr],[goos,ng],[ramps,nr]]){im.count=c;im.visible=c>0;im.instanceMatrix.needsUpdate=true}
+  TILES.end();
 }
 // cracked tiles that were stepped on: shake, then drop away into space
 function updateFallers(){
@@ -1342,47 +1227,44 @@ function updateFallers(){
       G.fall.push({j,r,at:s.ch.heavy?Infinity:t,heavy:s.ch.heavy});}
     G.lastCr=W.cr.size;G.lastRow=-99;
   }
-  const r0=Math.floor(s.d/TL);let n=0;
+  const r0=Math.floor(s.d/TL);TILES.fallers.begin();_c.set(TCOL[T.C]);
   for(let i=G.fall.length-1;i>=0;i--){
     const f=G.fall[i];
     if(f.heavy&&f.at===Infinity&&r0>f.r+1)f.at=s.t+.05;
     const age=s.t-f.at;
     if(age>1.4||f.r<r0-6){G.fall.splice(i,1);continue}
-    if(n>=160)continue;
-    const L=laneF[f.j],z=-(f.r+.5)*TL;
-    if(age<0)setBasis(_m,L,z,.03+.03*Math.sin(s.t*90+f.j));   // shakes up and down before it goes
-    else{const dropD=-(5*age*age+age),sp=age*2.4;setBasis(_m,L,z,dropD);
-      _m.multiply(_m2.makeRotationX(sp*(f.j&1?1:-1)))}
-    fallers.setMatrixAt(n,_m);_c.set(TCOL[T.C]);fallers.setColorAt(n,_c);n++;
+    // shakes before it goes, then its pieces drop one after another (tiles.js)
+    setBasis(_m,laneF[f.j],-(f.r+.5)*TL,0);TILES.fallers.put(_m,_c,age<0?-.045:Math.max(.0001,age));
   }
-  fallers.count=n;fallers.visible=n>0;fallers.instanceMatrix.needsUpdate=true;if(fallers.instanceColor)fallers.instanceColor.needsUpdate=true;
+  TILES.fallers.end();
 }
 function updateBridges(){
-  const W=G.W,s=G.s;let n=0;
+  const W=G.W,s=G.s;TILES.bridges.begin();
   if(W.br.size)for(const [id,e] of W.br){
-    const left=e-s.t;if(left<=0){W.br.delete(id);continue}if(n>=80)continue;
-    const r=Math.floor(id/64),j=id%64;setBasis(_m,laneF[j],-(r+.5)*TL,.01);bridges.setMatrixAt(n,_m);
-    _c.set(TCOL[T.BR]);if(left<.6&&Math.floor(left*14)%2)_c.multiplyScalar(.45);bridges.setColorAt(n,_c);n++;
+    const left=e-s.t;if(left<=0){W.br.delete(id);continue}
+    const r=Math.floor(id/64),j=id%64;setBasis(_m,laneF[j],-(r+.5)*TL,.01);
+    _c.set(TCOL[T.BR]);if(left<.6&&Math.floor(left*14)%2)_c.multiplyScalar(.45);TILES.bridges.put(_m,_c,TILES.seedOf(r,j));
   }
-  bridges.count=n;bridges.visible=n>0;bridges.instanceMatrix.needsUpdate=true;if(bridges.instanceColor)bridges.instanceColor.needsUpdate=true;
+  TILES.bridges.end();G.bridged=W.br.size>0;
 }
 function updateCrystals(t){
-  const W=G.W,s=G.s,r0=Math.floor(s.d/TL),P=runnerPos(),mg=s.ch.mag||0;let n=0;
+  const W=G.W,s=G.s,r0=Math.floor(s.d/TL),P=runnerPos(),mg=s.ch.mag||0;let n=0;G.pull=false;
   for(const c of W.cry){
-    if(c.r<r0-3||c.r>r0+50)continue;if(s.gotIds.indexOf(c.id)>=0)continue;if(n>=160)break;
-    const f=laneF[c.l],z=-(c.r+.5)*TL,y=c.h+.32+.12*Math.sin(t*4+c.id),flip=Math.cos(t*3+c.id);
-    // a plane standing on the wall facing back down the tunnel, squashed sideways to look like it spins
-    _m.set(f.tx*flip,f.nx,0,f.x+f.nx*y,f.ty*flip,f.ny,0,f.y+f.ny*y,0,0,1,z,0,0,0,1);
+    if(c.r<r0-3||c.r>r0+50)continue;if(s.gotIds.indexOf(c.id)>=0)continue;if(n>=SPACE.gems.max)break;
+    const f=laneF[c.l],z=-(c.r+.5)*TL,y=c.h+.32+.12*Math.sin(t*4+c.id),a=t*2.6+c.id,co=Math.cos(a),si=Math.sin(a);
+    // standing on its wall, turning
+    _m.set(f.tx*co,f.nx,f.tx*si,f.x+f.nx*y,f.ty*co,f.ny,f.ty*si,f.y+f.ny*y,-si,0,co,z,0,0,0,1);
     // Clink's magnet: crystals close ahead lean in towards him
-    if(mg){const dz=-s.d-z;if(dz<0&&dz>-mg*2.2){const k=clamp(1+dz/(mg*2.2),0,1)*.55;_m.elements[12]+=(P.x-_m.elements[12])*k;_m.elements[13]+=(P.y+P.w.ny*.4-_m.elements[13])*k;_m.elements[14]+=(P.z-_m.elements[14])*k}}
-    cryMesh.setMatrixAt(n++,_m);
+    if(mg){const dz=-s.d-z;if(dz<0&&dz>-mg*2.2){const k=clamp(1+dz/(mg*2.2),0,1)*.55;G.pull=true;_m.elements[12]+=(P.x-_m.elements[12])*k;_m.elements[13]+=(P.y+P.w.ny*.4-_m.elements[13])*k;_m.elements[14]+=(P.z-_m.elements[14])*k}}
+    SPACE.gems.put(n++,_m);
   }
-  cryMesh.count=n;cryMesh.visible=n>0;cryMesh.instanceMatrix.needsUpdate=true;
+  SPACE.gems.end(n);
 }
-// sparkle bursts: small flat squares (colour per point)
+// sparkle bursts: small soft sparks (colour per point)
+const sparkTex=canvasTex(32,32,g=>{const k=g.createRadialGradient(16,16,0,16,16,16);k.addColorStop(0,'#fff');k.addColorStop(.35,'rgba(255,255,255,.85)');k.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=k;g.fillRect(0,0,32,32)});
 const PN=140,pPos=new Float32Array(PN*3),pVel=new Float32Array(PN*3),pLife=new Float32Array(PN),pCol=new Float32Array(PN*3);
 const pGeo=new THREE.BufferGeometry();pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
-const pts=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.07,vertexColors:true,depthWrite:false,fog:false}));pts.frustumCulled=false;pts.visible=false;scene.add(pts);
+const pts=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.13,map:sparkTex,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));pts.frustumCulled=false;pts.visible=false;scene.add(pts);
 let pNext=0;
 function burst(x,y,z,n,sp,col,life,grav){const cc=_c.set(col==null?0x9ff8ff:col);
   for(let i=0;i<n;i++){const k=pNext++%PN;pPos[k*3]=x;pPos[k*3+1]=y;pPos[k*3+2]=z;const a=Math.random()*6.28,b=Math.random()*2-1,q=Math.sqrt(1-b*b);
@@ -1398,7 +1280,7 @@ function begin(W,beat){
   G.s=AR.newRunner(W,G.ch,{fixed:set.fixed&&!G.demo});G.acc=0;G.finAt=0;G.dying=null;G.hold=beat;G.cam={};G.endDone=false;
   G.combo=0;G.comboAt=-9;G.bestCombo=0;G.bonus=0;G.shake=0;G.zoneShown=-1;G.trailAt=0;
   if(G.modelCh!==G.ch)setModel(G.ch);
-  runRoot.visible=true;runner.rotation.set(0,0,0);
+  runRoot.visible=true;runner.rotation.set(0,0,0);RUN.still();
   $('tA').hidden=!G.ch.bridge;$('abil').hidden=!G.ch.bridge;$('hintA').hidden=!G.ch.bridge;
   rebuildTiles();
 }
@@ -1428,7 +1310,7 @@ function onDie(){
   sfx.die();
   // a short look at the runner tumbling away into space, then straight back to the start (or the score)
   const P=runnerPos(),s=G.s;
-  G.dying={t:0,x:P.x,y:P.y,z:P.z,lx:G.cam.lx,ly:G.cam.ly,lz:G.cam.lz,nx:P.w.nx,ny:P.w.ny,v:Math.max(4,-s.vh),vd:s.vd,spin:(s.vu>=0?1:-1)*(5+Math.random()*3),cx:camera.position.x,cy:camera.position.y,cz:camera.position.z,
+  G.dying={t:0,x:P.x,y:P.y,z:P.z,lx:G.cam.lx,ly:G.cam.ly,lz:G.cam.lz,nx:P.w.nx,ny:P.w.ny,v:Math.max(4,-s.vh),vd:s.vd,spin:(s.vu>=0?1:-1)*(5+Math.random()*3),cx:camera.position.x,cy:camera.position.y,cz:camera.position.z,lift:.38*Math.max(0,s.h-P.x*P.w.nx-P.y*P.w.ny),
     dur:G.mode==='level'?.42:.6};
   flash('#ff4f6a',.25);
 }
@@ -1531,24 +1413,14 @@ function addBtn(p,t,c,fn){const b=document.createElement('button');b.type='butto
 $('results').addEventListener('click',e=>{if(e.target===$('results')&&performance.now()-G.resAt>300){sfx.click();if(G.mode==='endless')startEndless(!!G.daily);else if(G.mode==='level')startLevel(G.li)}});
 
 // ---------- menu ----------
-function charSvg(ch){
-  const c=hex(ch.col),c2=hex(ch.col2),o=' stroke="#0b0d26" stroke-width="2"';
-  const eyes=n=>n===1?'<circle cx="22" cy="21" r="5" fill="#fff"/><circle cx="22" cy="22" r="2.4" fill="#0b0d26"/>':n===3?'<circle cx="15" cy="23" r="3" fill="#fff"/><circle cx="22" cy="21" r="3" fill="#fff"/><circle cx="29" cy="23" r="3" fill="#fff"/><circle cx="15" cy="24" r="1.4" fill="#0b0d26"/><circle cx="22" cy="22" r="1.4" fill="#0b0d26"/><circle cx="29" cy="24" r="1.4" fill="#0b0d26"/>':'<circle cx="17" cy="21" r="4" fill="#fff"/><circle cx="27" cy="21" r="4" fill="#fff"/><circle cx="17" cy="22" r="2" fill="#0b0d26"/><circle cx="27" cy="22" r="2" fill="#0b0d26"/>';
-  const body={pip:'<path d="M22 10V4"'+o+'/><circle cx="22" cy="4" r="2.6" fill="#ff4fa0"'+o+'/><ellipse cx="22" cy="25" rx="13" ry="15" fill="'+c+'"'+o+'/>'+eyes(2),
-    brick:'<path d="M9 18 15 9h14l6 9-3 17H12z" fill="'+c+'"'+o+' stroke-linejoin="round"/>'+eyes(1),
-    vex:'<path d="M22 9 25 2 19 6z" fill="'+c2+'"'+o+'/><ellipse cx="22" cy="25" rx="9" ry="16" fill="'+c+'"'+o+'/>'+eyes(2).replace(/cx="17"/g,'cx="18"').replace(/cx="27"/g,'cx="26"'),
-    moppet:'<g fill="'+c+'"'+o+'><circle cx="12" cy="20" r="6"/><circle cx="32" cy="20" r="6"/><circle cx="22" cy="12" r="6"/><circle cx="22" cy="25" r="13"/></g>'+eyes(2),
-    twitch:'<path d="M17 14 12 5M27 14l5-9" stroke="'+c2+'" stroke-width="2.5"/><ellipse cx="22" cy="26" rx="13" ry="11" fill="'+c+'"'+o+'/>'+eyes(3),
-    wisp:'<g fill="'+c+'"'+o+'><circle cx="12" cy="27" r="7"/><circle cx="32" cy="27" r="7"/><circle cx="16" cy="17" r="7"/><circle cx="28" cy="17" r="7"/><ellipse cx="22" cy="26" rx="13" ry="10"/></g>'+eyes(2).replace(/cy="21"/g,'cy="24"').replace(/cy="22"/g,'cy="25"'),
-    clink:'<path d="M13 15V8a9 9 0 0 1 18 0v7h-5V8a4 4 0 0 0-8 0v7z" fill="'+c+'"'+o+'/><rect x="10" y="15" width="24" height="23" rx="6" fill="'+c2+'"'+o+'/>'+eyes(2).replace(/cy="21"/g,'cy="25"').replace(/cy="22"/g,'cy="26"'),
-    spool:'<ellipse cx="22" cy="11" rx="13" ry="4" fill="'+c2+'"'+o+'/><rect x="12" y="11" width="20" height="22" fill="'+c+'"'+o+'/><ellipse cx="22" cy="34" rx="13" ry="4" fill="'+c2+'"'+o+'/>'+eyes(2).replace(/cy="21"/g,'cy="20"').replace(/cy="22"/g,'cy="21"')}[ch.id];
-  return '<svg viewBox="0 0 44 44" aria-hidden="true">'+body+'</svg>';
-}
+// the runners' pictures are taken one a frame while the menu is open, so opening the page never waits for them
+function charPic(ch){const c=document.createElement('canvas');c.width=c.height=120;c.dataset.ch=ch.id;c.setAttribute('aria-hidden','true');if(portraits[ch.id])c.getContext('2d').drawImage(portraits[ch.id],0,0);return c}
+function nextPortrait(){const c=G.overlay==='menu'&&[...document.querySelectorAll('#chars canvas')].find(c=>!portraits[c.dataset.ch]);if(!c)return;c.getContext('2d').drawImage(portrait(charById(c.dataset.ch)),0,0)}
 const abilityOf=ch=>ch.heavy?'Cracked tiles hold':ch.dbl?'Double jump':ch.glide?'Glide':ch.mag?'Crystal magnet':ch.bridge?'Bridge':ch.id==='vex'?'Top speed, slides':ch.id==='moppet'?'Biggest jump':'All-rounder';
 function renderChars(){
   const box=$('chars');box.innerHTML='';
   for(const ch of CHARS){const b=document.createElement('button');b.type='button';const ok=unlocked(ch);
-    b.innerHTML=charSvg(ch)+'<b></b><small></small>';b.querySelector('b').textContent=ch.name;b.querySelector('small').textContent=ok?abilityOf(ch):SHOP_OPEN?'◆'+ch.cost:TX('Locked');
+    b.innerHTML='<b></b><small></small>';b.prepend(charPic(ch));b.querySelector('b').textContent=ch.name;b.querySelector('small').textContent=ok?abilityOf(ch):SHOP_OPEN?'◆'+ch.cost:TX('Locked');
     if(!ok)b.classList.add('locked');b.setAttribute('aria-pressed',String(save.ch===ch.id));b.setAttribute('aria-label',ch.name+(ok?'':' (locked)'));
     b.addEventListener('click',()=>{sfx.click();G.viewCh=ch.id;if(ok&&save.ch!==ch.id){save.ch=ch.id;saveNow();if(G.mode==='menu')startDemo()}renderChars()});box.append(b)}
   const ch=charById(G.viewCh||save.ch),ok=unlocked(ch);
@@ -1657,9 +1529,9 @@ function tick(){
 }
 function events(s){
   const ev=s.ev,real=!G.demo;
-  if(ev&EV.DJ)sfx.dj();else if(ev&EV.JUMP)sfx.jump();
+  if(ev&EV.DJ){sfx.dj();RUN.hop()}else if(ev&EV.JUMP)sfx.jump();
   if(ev&EV.BOOST)sfx.boost();
-  if(ev&EV.LAND){if(ev&EV.BIGLAND){sfx.bigland();G.shake=Math.max(G.shake,.16);const P=runnerPos();burst(P.x,P.y,P.z,10,2.2,0xffffff,.35)}else sfx.land()}
+  if(ev&EV.LAND){RUN.land(ev&EV.BIGLAND?8:3);if(ev&EV.BIGLAND){sfx.bigland();G.shake=Math.max(G.shake,.16);const P=runnerPos();burst(P.x,P.y,P.z,10,2.2,0xffffff,.35)}else sfx.land()}
   if(ev&EV.CRY){const now=s.t;G.combo=now-G.comboAt<2.4?G.combo+1:1;G.comboAt=now;G.bestCombo=Math.max(G.bestCombo,G.combo);
     sfx.cry(G.combo);const P=runnerPos();burst(P.x,P.y,P.z,16,3.5,0x9ff8ff);
     if(real&&G.combo>=2){let t='×'+G.combo;if(G.mode==='endless'&&G.combo%5===0){G.bonus++;t+=' streak +1 ◆'}pop(t,'cy')}}
@@ -1695,19 +1567,22 @@ function draw(dt){
   const r0=Math.floor(s.d/TL);
   if(r0!==G.lastRow||W.cr.size!==G.lastCr){updateFallers();G.lastRow=r0;rebuildTiles()}
   else if(G.fall.length)updateFallers();
-  if(W.br.size||bridges.visible)updateBridges();
+  if(W.br.size||G.bridged)updateBridges();
   updateCrystals(t);
-  if(arrows.visible)arrows.material.map.offset.y=-t*1.6;if(chevs.visible)chevs.material.map.offset.y=-t*3;
-  // the runner: a flat sprite standing on the wall, facing the camera
+  // the runner, standing on the wall
   const P=runnerPos(),w=P.w,D=G.dying,base=sizeOf(G.ch);
   if(D){ // tumbling away into space
-    const k=D.t;runRoot.position.set(D.x-D.nx*(D.v*k+6*k*k),D.y-D.ny*(D.v*k+6*k*k),D.z-D.vd*.6*k);
-    runner.rotation.z+=D.spin*dt;runner.scale.setScalar(base*Math.max(.3,1-k*.9));runMat.depthTest=true;
-    camera.position.set(D.cx,D.cy,D.cz);_v3.set(D.lx,D.ly,D.lz).lerp(runRoot.position,Math.min(.35,k));camera.lookAt(_v3);shadow.visible=false;
+    const k=D.t;RUN.pose(dt,{d:s.d+k*9,ground:false,vh:-4,vu:0});RUN.tumble(k,D.spin);runRoot.position.set(D.x-D.nx*(D.v*k+6*k*k),D.y-D.ny*(D.v*k+6*k*k),D.z-D.vd*.6*k);
+    runner.rotation.z+=D.spin*dt;runner.scale.setScalar(base*Math.max(.3,1-k*.9));runMat.depthTest=true;RUN.root.position.copy(runRoot.position);RUN.root.quaternion.copy(runRoot.quaternion);RUN.root.scale.copy(runner.scale);
+    // the camera coasts on over the hole and looks down it
+    const e=1-Math.exp(-k*8);camera.position.set(D.cx+D.nx*D.lift*e,D.cy+D.ny*D.lift*e,D.cz-Math.max(13,D.vd)*e*.2);
+    _v3.set(D.lx,D.ly,D.lz).lerp(runRoot.position,.9*e);camera.lookAt(_v3);shadow.visible=false;
   }else{
     runRoot.position.set(P.x,P.y,P.z);
     _m.set(w.tx,w.nx,0,0,w.ty,w.ny,0,0,0,0,1,0,0,0,0,1);runRoot.quaternion.setFromRotationMatrix(_m);
-    const step=Math.floor(s.d/1.1)&1,fr=s.g?step:2;runMat.map.offset.x=fr/3;
+    RUN.root.position.copy(runRoot.position);RUN.root.quaternion.copy(runRoot.quaternion);RUN.root.scale.setScalar(base);
+    RUN.pose(dt,{d:s.d,ground:s.g,vh:s.vh,vu:s.vu,float:s.glT>0&&!s.g&&s.vh<0,fast:s.bst>0,pull:G.pull});
+    const step=Math.floor(s.d/1.1)&1,fr=s.g?step:2;if(runner.visible)runMat.map.offset.x=fr/3;
     const run=s.g?Math.abs(Math.sin(s.d*2.85)):0,sq=s.g?1-run*.05:clamp(1+s.vh*.012,.9,1.12);
     runner.scale.set(base/Math.sqrt(sq),base*sq,base);
     runner.position.y=s.g?run*.06:0;runner.rotation.z=-clamp(s.vu*.035,-.3,.3)+(s.glT>0&&!s.g&&s.vh<0?Math.sin(t*9)*.08:0);
@@ -1728,17 +1603,23 @@ function draw(dt){
     const fk=s.bst>0?Math.min(1,s.bst/.4):0;if(Math.abs(fk-G.fovK)>.01||G.fovK){G.fovK+=(fk-G.fovK)*Math.min(1,dt*8);if(G.fovK<.01)G.fovK=0;camera.fov=baseFov+7*G.fovK;camera.updateProjectionMatrix()}
     trail(dt,P);
   }
-  skyGroup.position.copy(camera.position);
   // the sky follows the zone (Endless) and goes black in the dark
   {const zr=W.zr[r0]||0,dk=W.dk[r0];skyTo.copy(W.endless?zoneSky[zr%zoneSky.length]:G.sky0);if(dk)skyTo.copy(BLACK);
-    skyCol.lerp(skyTo,Math.min(1,dt*3));scene.background.copy(skyCol);scene.fog.color.copy(skyCol);
+    skyCol.lerp(skyTo,Math.min(1,dt*3));scene.background.copy(skyCol);
     if(W.endless&&playing()&&zr!==G.zoneShown){if(G.zoneShown>=0){banner(ENDZ[zr%ENDZ.length].n,'Zone '+(zr+1),1.3);sfx.zone()}G.zoneShown=zr;G.colA.copy(zoneCols[zr%zoneCols.length])}}
+  {const u=TILES.U,dk=W.dk[r0],zr=W.zr[r0]||0;u.uT.value=t%1000;u.uD.value=s.d;u.uFog.value.copy(skyCol);
+    // the spark on its back lights the tiles round it
+    if(RUN.root.visible)u.uSpark.value.copy(RUN.U.uLamp.value);else u.uSpark.value.set(P.x+w.nx*.55,P.y+w.ny*.55,P.z+.2);
+    u.uSparkK.value=D?Math.max(0,1-D.t*2):1;_v3.set(G.cam.ux||0,G.cam.uy||1,0);RUN.light(_v3,G.colA,dk);
+    SPACE.zone(W.endless?ENDZ_STYLE[zr%ENDZ_STYLE.length]:W.th);SPACE.frame(dt,camera,skyCol,{dark:dk,plain:!hiQ(),dpr:renderer.getPixelRatio()})}
   stepParticles(dt);if(WR)WR.step(dt);
   if(playing())updateHud();
-  if(gate)gateDiscMat.opacity=.12+.06*Math.sin(t*5);
   if(G.demo&&G.demo.still&&G.drawnStill&&!G.forceDraw)return;
   if(G.demo&&G.demo.still)G.drawnStill=true;
-  const pt1=performance.now();renderer.render(scene,camera);G.perf={draw:pt1-pt0,render:performance.now()-pt1};
+  const pt1=performance.now();renderer.render(scene,camera);
+  // the runner after everything else: in front of it all while it's on or above the floor, so it never sinks into a wall at a corner
+  if(RUN.root.visible&&runRoot.visible){renderer.autoClear=false;if(!D&&s.h>=-.05)renderer.clearDepth();renderer.render(RUN.scene,camera);renderer.autoClear=true}
+  G.perf={draw:pt1-pt0,render:performance.now()-pt1};
 }
 // the cosmetic trail: a few sparks dropped behind the runner as it runs
 function trail(dt,P){
@@ -1749,7 +1630,7 @@ function trail(dt,P){
 }
 function frame(now){
   const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
-  try{update(dt)}catch(err){console.error(err)}
+  try{update(dt);nextPortrait()}catch(err){console.error(err)}
   requestAnimationFrame(frame);
 }
 
@@ -1812,7 +1693,7 @@ $('quit').addEventListener('click',toMenu);
 for(const id of ['vol','vol2']){const el=$(id);el.value=set.vol;el.addEventListener('input',()=>{set.vol=+el.value;$('vol').value=$('vol2').value=set.vol;if(master)master.gain.value=set.vol*.5;saveSet()})}
 function renderGfx(){document.querySelectorAll('#gfxSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===set.gfx)));
   document.querySelectorAll('#jumpSeg button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='fixed')===set.fixed)))}
-document.querySelectorAll('#gfxSeg button').forEach(b=>b.addEventListener('click',()=>{set.gfx=b.dataset.q;saveSet();renderGfx();applyQuality();if(G.W){const far=(hiQ()?50:42)*TL;scene.fog.near=far-14;scene.fog.far=far}G.lastRow=-99;G.drawnStill=false}));
+document.querySelectorAll('#gfxSeg button').forEach(b=>b.addEventListener('click',()=>{set.gfx=b.dataset.q;saveSet();renderGfx();applyQuality();setFog();G.lastRow=-99;G.drawnStill=false}));
 document.querySelectorAll('#jumpSeg button').forEach(b=>b.addEventListener('click',()=>{set.fixed=b.dataset.v==='fixed';saveSet();renderGfx();if(G.s&&!G.demo)G.s.fixed=set.fixed}));
 addEventListener('resize',()=>{G.drawnStill=false;if(G.overlay==='mapMenu')drawMap()});
 
@@ -1845,7 +1726,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',wrSync);e
 if(CAPTAINS)CAPTAINS.onChange(wrSync);
 
 // Test hook (automated browsers only): step the game without waiting for frames, drive it, read its state.
-if(navigator.webdriver)window.__ar={AR,G,KB,keys,tIn,set,LABEL,ORDER,get save(){return save},set save(v){save=v},loadSave,wallet,unlocked,startLevel,startEndless,toMenu,openMap,showPause,resume,restart,renderer,scene,camera,showStory,continueRun,get WR(){return WR},wardrobeOn,wrSync,
+if(navigator.webdriver)window.__ar={AR,G,KB,keys,tIn,set,LABEL,ORDER,get save(){return save},set save(v){save=v},loadSave,wallet,unlocked,startLevel,startEndless,toMenu,openMap,showPause,resume,restart,renderer,scene,camera,showStory,continueRun,RUN,TILES,SPACE,portrait,get WR(){return WR},wardrobeOn,wrSync,
   advance(sec){G.noRender=true;try{const n=Math.round(sec/DT);for(let i=0;i<n;i++){const s=G.s;if(G.paused||s.dead||s.fin||G.dying)break;if(G.hold>0){G.hold-=DT;continue}tick()}}finally{G.noRender=false}},
   autopilot(on,beam){G.auto=on?{q:[],inp:{x:0,j:false,a:false},a:null,i:0,beam:beam||48,ahead:24}:null},
   // one real 60 Hz frame (physics and drawing), timed
@@ -1853,7 +1734,7 @@ if(navigator.webdriver)window.__ar={AR,G,KB,keys,tIn,set,LABEL,ORDER,get save(){
   frame(n){G.freeze=true;try{for(let i=0;i<(n||1);i++)update(1/60)}finally{G.freeze=false}},
   botLevel(o){const W=G.W,ch=G.ch;return AR.runBot(W,ch,o||{})},
   stepInput(inp,steps){for(let i=0;i<steps;i++){if(G.s.dead||G.s.fin)break;AR.step(G.W,G.s,inp,false);if(G.s.ev)events(G.s)}},
-  info(){return {calls:renderer.info.render.calls,tris:renderer.info.render.triangles,tiles:tiles.count}}};
+  info(){return {calls:renderer.info.render.calls,tris:renderer.info.render.triangles,tiles:TILES.count}}};
 
 setTouchUI(touchUI);renderGfx();applyQuality();renderMenu();startDemo();showOverlay('menu');
 requestAnimationFrame(t=>{last=t;frame(t)});

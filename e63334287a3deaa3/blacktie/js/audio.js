@@ -9,20 +9,23 @@
   var A = RP.Audio = { ok: false, indoor: 0 };
   var ctx, master, sfx, revOut, revIn, revSendOut, revSendIn, noiseBuf, listenerPos = new THREE.Vector3();
 
+  // silence while the game is paused, on the title and in a hidden tab (main.js `sound`): the whole context stands still
+  var held = true;                                       // (the title comes first)
+  A.hold = function (on) { held = !!on; if (!A.ok) return; if (held) ctx.suspend(); else ctx.resume(); };      // (asked for whatever the state says: it changes a moment after it is told to)
   A.init = function () {
-    if (A.ok) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    if (A.ok) { if (ctx.state === 'suspended' && !held) ctx.resume(); return; }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     A.ctx = ctx;
     master = ctx.createGain(); master.gain.value = RP.settings.volume * RP.settings.volume;   // squared: the slider then sounds even along its length (a straight gain is nearly all in the bottom third)
     var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2;
-    master.connect(comp); comp.connect(ctx.destination);
+    master.connect(comp); comp.connect(ctx.destination); A.master = master;      // js/music.js plays into it too
     sfx = ctx.createGain(); sfx.connect(master);
     revOut = ctx.createConvolver(); revOut.buffer = impulse(0.9, 3.2, 0.15); revSendOut = ctx.createGain(); revSendOut.gain.value = 0.35; revSendOut.connect(revOut); revOut.connect(master);
     revIn = ctx.createConvolver(); revIn.buffer = impulse(1.6, 2.2, 0.01); revSendIn = ctx.createGain(); revSendIn.gain.value = 0; revSendIn.connect(revIn); revIn.connect(master);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     A.ok = true;
-    ambience();
+    ambience(); A.hold(held);
   };
   A.setVolume = function (v) { if (master) master.gain.value = v * v; };
   function impulse(len, decay, predelay) {
@@ -189,7 +192,7 @@
     } else if (!on && alarmNode) { alarmNode.g.gain.setTargetAtTime(0, ctx.currentTime, 0.3); var a = alarmNode; setTimeout(function () { a.o.stop(); a.l.stop(); }, 1500); alarmNode = null; }
   };
   A.ui = function (kind) {
-    if (!A.ok) return;
+    if (!A.ok || held) return;
     var t = ctx.currentTime, d = out(null, 0.25);
     if (kind === 'tick') tone(d, t, 0.03, 1800, 1500, 'triangle', 0.2);
     else if (kind === 'ok') { tone(d, t, 0.08, 880, 880, 'triangle', 0.25); tone(d, t + 0.08, 0.12, 1320, 1320, 'triangle', 0.25); }

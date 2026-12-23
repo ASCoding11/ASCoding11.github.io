@@ -1,33 +1,41 @@
 # People build scripts (Agent 00X)
 
-Rebuild the MakeHuman-based characters in `../../assets/` (`agent.glb`, more to come). The game never runs these.
+Make the seventeen people in `../../assets/` from avatars of the Microsoft Rocketbox library (MIT; credits in
+`../../CREDITS.md`). The game never runs these.
 
-- Needs Python 3.13 with `bpy` (Blender as a module), `numpy`, `pillow` in a venv, and node with
-  `@gltf-transform/cli` for meshopt compression.
-- Sources (not committed; all CC0): MakeHuman/MPFB2 data (`dl_mpfb/x`, base mesh, targets, rig, weights) and the
-  MakeHuman system assets (`dl_mh/x`: skins, eyes, brows, lashes, hair, clothes). Download as in
-  `../../../ironveil/tools/chars/fetch.sh` into `$CHARS_WORK`.
-- The skeleton comes from the old `hero.glb` (UAL bone names and rest orientations; the motion library in
-  `../../assets/anim.bin` is baked onto it by `../anims/`):
-  `npx gltf-transform copy <old hero.glb> $CHARS_WORK/hero_plain.glb` (it is in git history, commit ce86328).
-- `mhlib.py`, `geo.py` are copies of WWII: Frontline's helpers; `mhlib.build_human` now also fits clothes and takes
-  `V` (pre-morphed vertices), lashes and eye colour.
+- Needs Python 3 with `numpy`, `scipy` and `pillow`, and Node with `meshoptimizer` (`npm install meshoptimizer` in any
+  folder outside the repo; point `MESHOPT_DIR` at it).
+- Sources (not committed, about 1 GB): `ANIM_WORK=~/animwork sh ../anims/fetch.sh people` fetches just the avatars named in
+  `cast.py` into `$ANIM_WORK/rocketbox`.
 
 ```
-export CHARS_WORK=~/rpwork
-KIND=agent bvenv/bin/python build_people.py          # -> $CHARS_WORK/agent.blend (+ tex_agent/)
-bvenv/bin/python preview.py $CHARS_WORK/agent.blend out.png torso   # Cycles still: full, back, torso, face
-KIND=agent bvenv/bin/python export_people.py $CHARS_WORK/out_agent.glb
-npx gltf-transform meshopt $CHARS_WORK/out_agent.glb ../../assets/agent.glb --level high
-python3 -I webp_glb.py ../../assets/agent.glb                      # textures to WebP (EXT_texture_webp): about half the file
+export MESHOPT_DIR=~/meshopt
+sh all.sh ~/animwork/rocketbox/Assets/Avatars ~/people [kinds]      # about 20 seconds; no kinds named: all seventeen
+cp ~/people/glb/*.glb ../../assets/                                 # then bump VERSION in ../../js/chars.js
 ```
 
-- `outfits_people.py`: `SPECS` (body, face targets, skin, hair, clothes, texture size, atlas layout) and one
-  `tex_<item>` function per clothes item that recomputes its textures from the item's UV layout: the agent's
-  tuxedo turns MakeHuman's `male_elegantsuit01` black with satin-faced lapels (texture-space polygons), pleated
-  shirt front with studs where the long tie was (the tie's vertices are pressed back onto the chest), patent
-  `shoes04`, and a modelled bow tie.
-- `webp_glb.py`: re-encodes a .glb's images as WebP in place (quality 88, alpha kept) and repacks the binary chunk,
-  including the regions EXT_meshopt_compression points at. The seven character files went from 11.8 MB to 5.4 MB.
-- `export_people.py`: one cloth atlas per character, skin, a hair/brow/lash/eye atlas, LOD1 (6k tris) and LOD2
-  (1.6k tris), meshes named `<Name>`, `<Name>Hair`, `<Name>Eyes`, `<Name>LOD1`, `<Name>LOD2`.
+The same sources give the same bytes. `all.sh` also rewrites `rig.json`, which the motion library is baked on: after
+changing `agent` or `civf1`, bake the library again (`../anims/README.md`).
+
+## Files
+
+- `cast.py`: who is in the cast. Per kind: the avatar, texture sizes, parts left off (`skip`: a holstered pistol), whether
+  the arms or legs are bare, and `ops`, small functions that recolour cloth or paint something out of a texture (the
+  agent's suit to near-black and his tie to black silk, name tapes, flags and lettering to blank cloth). Nothing on
+  anyone may read as police or carry a real name, flag or brand.
+- `people.py`: one avatar to `raw.json` and `raw.bin` (mesh, skin weights, joints) and its texture atlas. The mesh is never re-posed:
+  each game joint takes its Biped bone's place, turned the way the game's joint would be in that same pose (the notes at
+  the top say how).
+- `pack.mjs`: writes the `.glb`: `Body`, two lower-detail copies (`LOD1`, `LOD2`, 36% and 12% of the triangles, made here:
+  they share the full one's vertices) and the `Hair` cards, in small vertex formats with meshopt compression.
+- `rig.py`: writes `rig.json`: the agent's skeleton, and how each Biped bone is turned from its game joint, for
+  Rocketbox's own clips.
+- `skeleton.json`: the 67 joints' names, parents and rest pose (the names and directions of Quaternius' Universal
+  Animation Library).
+- `fbx.py`: a small reader for binary FBX files.
+
+## Adding a person
+
+Pick an avatar (each folder in the library has a picture of its avatar), add a line to `CAST` in `cast.py`, name the kind
+in `all.sh`, build, look at the atlas in `~/people/raw/<kind>/`, then list the body in `BODIES` and `KINDS` in
+`../../js/chars.js` and credit it in `../../CREDITS.md`.

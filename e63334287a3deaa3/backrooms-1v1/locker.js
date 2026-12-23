@@ -316,7 +316,7 @@ const OUTFITS=[null,
 // ---------------- variety ----------------
 {id:'astro',home:[0x3a7ae0,0x14305a],hat:1,visor:false,base:{leg:WH,boot:SV,sleeve:WH,glove:SV},
   leg:s=>[[.3,.6,.32,0,-.36,0,T],LB(-.44,.08,WH,1),[.34,.2,.42,0,-.76,-.03,SV]],
-  torso:[[.78,.74,.48,0,1.22,0,T],F(0,1.3,.38,.24,WH,1),F(-.11,1.3,.07,.07,G(0xff4a4a),2),F(0,1.3,.07,.07,G(0x7dff8a),2),F(.11,1.3,.07,.07,G(0x4ff4ff),2),F(.23,1.5,.14,.14,WH,1),F(.23,1.5,.08,.08,OR,2),
+  torso:[[.78,.74,.48,0,1.22,0,T],F(0,1.3,.38,.24,WH,1),F(-.11,1.3,.07,.07,G(0xff4a4a),2),F(0,1.3,.07,.07,G(0x7dff8a),2),F(.11,1.3,.07,.07,G(0x4ff4ff),2),F(.23,1.5,.14,.14,WH,1),F(.23,1.5,.08,.08,OR,2),band(.9,.1,SV),
     [.56,.66,.3,0,1.24,.36,WH],[.52,.05,.31,0,1.5,.36,T],[.07,.32,.07,-.31,1.3,.18,SV,0,0,0,'c'],[.07,.32,.07,.31,1.3,.18,SV,0,0,0,'c']],
   head:[[.66,.64,.66,0,.02,0,WH],[.5,.38,.04,0,.02,-.33,G(0xffb02a)],[.42,.11,.045,-.03,.12,-.333,G(0xffe6a8)],[.68,.09,.68,0,-.28,0,SV],[.07,.07,.07,.34,.16,0,SV,0,0,Math.PI/2,'c']],
   arms:[...arms2(i=>aBand(i,0,.08,T,1)),...arms2(i=>aBand(i,-.16,.06,T,1))],packless:1},
@@ -341,18 +341,27 @@ const OUTFITS=[null,
   arms:[...arms2(i=>onArm(i,0,.02,.2,.22,.15,.2,SV)),...arms2(i=>aBand(i,-.05,.06,SV))]}
 ];
 // ---------------- building an outfit ----------------
-// suit.js cuts the parts up and fits them to the real body; this file only says what they are.
-const _q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new V3();
+const PRIM={box:new THREE.BoxGeometry(1,1,1).toNonIndexed(),c:new THREE.CylinderGeometry(.5,.5,1,17).toNonIndexed(),o:new THREE.IcosahedronGeometry(.5,1).toNonIndexed()};
+const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_p=new V3(),_s=new V3(),_v=new V3(),_n=new V3(),_nm=new THREE.Matrix3(),_c=new THREE.Color(),_c2=new THREE.Color();
+const mix=(a,b,t)=>_c.setHex(a).lerp(_c2.setHex(b),t).getHex();
 // the colours for a suit key (r, b, me...) and an outfit: [main, dark shade, light shade, trim, visor]
-function palette(o,key){const S=X.SUITS[key]||X.SUITS.me,own=key==='r'||key==='b'?S:[o.home[0],o.home[1],0x7fd3ff];
-  const mix=X.SUIT.mixHex;return Object.assign(X.SUIT.colours(own),{K:mix(own[0],0x000000,.14),L:mix(own[0],0xffffff,.68)})}
+function palette(o,key){const S=X.SUITS[key]||X.SUITS.me;const m=key==='r'||key==='b'?S[0]:o.home[0],t=key==='r'||key==='b'?S[1]:o.home[1],v=key==='r'||key==='b'?S[2]:0x7fd3ff;
+  return {T:m,K:mix(m,0x000000,.14),L:mix(m,0xffffff,.68),D:t,V:v,W:0xf2f0ea}}
+function resolve(c,P){if(typeof c==='string')return c==='V'?{glow:P.V}:{lit:P[c]};if(c>0xffffff)return {glow:c-0x1000000};return {lit:c}}
+function bakeParts(list,P){const lit={p:[],n:[],c:[]},glow={p:[],n:[],c:[]};
+  for(const q of list){if(!q)continue;const [w,h,d,x,y,z,col,rx,ry,rz,shape]=q;const r=resolve(col,P),B=r.glow!=null?glow:lit,hex=r.glow!=null?r.glow:r.lit;
+    const geo=PRIM[shape||'box'];_e.set(rx||0,ry||0,rz||0);_q.setFromEuler(_e);_m.compose(_p.set(x,y,z),_q,_s.set(w,h,d));_nm.getNormalMatrix(_m);_c.setHex(hex);
+    const pos=geo.attributes.position,nor=geo.attributes.normal;
+    for(let i=0;i<pos.count;i++){_v.fromBufferAttribute(pos,i).applyMatrix4(_m);_n.fromBufferAttribute(nor,i).applyMatrix3(_nm).normalize();B.p.push(_v.x,_v.y,_v.z);B.n.push(_n.x,_n.y,_n.z);B.c.push(_c.r,_c.g,_c.b)}}
+  const geo=B=>{if(!B.p.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(B.c,3));g.setAttribute('ga',new THREE.Float32BufferAttribute(new Float32Array(B.p.length/3*2),2));g.computeBoundingSphere();SHARED.add(g);return g};
+  return {lit:geo(lit),glow:geo(glow)}}
 const SHARED=new Set();
 // The Locker's own lit material: the game's light is dim and yellow (ambient 0.4), which turns bright colours muddy, so
 // Locker items add a little light of their own (EMIS times their own colour: brighter, never darker, than the plain
 // suit). An optional per-vertex attribute ga (kind, unused) animates gun skins on one shared clock (uTime):
 // 1 glow, 2 pulsing glow, 3 rainbow flowing along the barrel, 4 a shine sweeping along it, 5 twinkling stars.
 const CLOCK={value:0};
-function lockerMat(emis,leg){const m=new THREE.MeshPhongMaterial({vertexColors:true,specular:0x2c2a26,shininess:24,morphTargets:!!leg,morphNormals:!!leg});
+function lockerMat(emis){const m=new THREE.MeshLambertMaterial({vertexColors:true});
   m.onBeforeCompile=sh=>{sh.uniforms.uTime=CLOCK;
     sh.vertexShader='attribute vec2 ga;\nvarying vec2 vGa;\nvarying vec3 vLp;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGa=ga;vLp=position;');
     sh.fragmentShader='uniform float uTime;\nvarying vec2 vGa;\nvarying vec3 vLp;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
@@ -363,18 +372,19 @@ function lockerMat(emis,leg){const m=new THREE.MeshPhongMaterial({vertexColors:t
       else if(k>3.5&&k<4.5){float w=fract(vLp.z*.9+vLp.y*.6-uTime*.55);float sw=smoothstep(.0,.06,w)*(1.-smoothstep(.06,.14,w));totalEmissiveRadiance+=vec3(1.,.98,.9)*sw*.9;}
       else if(k>4.5&&k<5.5){float tw=pow(max(0.,sin(uTime*2.6+dot(floor(vLp*60.),vec3(12.9,78.2,37.7)))),12.);totalEmissiveRadiance+=vec3(.9,.95,1.)*tw;}`)};
   m.customProgramCacheKey=()=>'lk'+emis;SHARED.add(m);return m}
-const bodyMat=lockerMat(.12),legMat=lockerMat(.12,1),gunSkinMat=lockerMat(.2),glowMat=new THREE.MeshBasicMaterial({vertexColors:true}),legGlow=new THREE.MeshBasicMaterial({vertexColors:true,morphTargets:true});SHARED.add(glowMat);SHARED.add(legGlow);
+const bodyMat=lockerMat(.22),gunSkinMat=lockerMat(.32),glowMat=new THREE.MeshBasicMaterial({vertexColors:true});SHARED.add(bodyMat);SHARED.add(glowMat);
 // the plain boxes every outfit is built on (the plain suit's own sizes and places)
-function baseParts(o){const b=o.base||{},bc=k=>b[k]!==undefined?b[k]:{leg:D,boot:SHOE,torso:T,hood:T,sleeve:T,glove:D}[k];
-  return {leg:bc('leg'),boot:bc('boot'),torso:bc('torso'),hood:bc('hood'),sleeve:bc('sleeve'),glove:bc('glove')}}
+function baseParts(o){const b=o.base||{},bc=k=>b[k]!=null?b[k]:{leg:D,boot:SHOE,torso:T,hood:T,sleeve:T,glove:D}[k];
+  const leg=[[.28,.86,.3,0,-.43,0,bc('leg')],b.boot===null?null:[.31,.16,.38,0,-.78,-.03,bc('boot')]];
+  const torso=[[.74,.72,.44,0,1.22,0,bc('torso')]];if(!o.packless&&!(o.torso||[]).some(p=>p&&p[3]===PACK[3]&&p[4]===PACK[4]&&p[5]===PACK[5]&&p[0]===PACK[0]))torso.push([...PACK,bc('torso')]);
+  const head=[[.54,.54,.54,0,0,0,bc('hood')]];if(o.visor!==false)head.push([.42,.22,.04,0,.03,-.275,V]);if(o.visor!==false||o.filter)head.push([.17,.14,.12,0,-.17,-.3,o.filter||D]);
+  const ng=o.noGlove||[0,0];const arms=[0,1].flatMap(i=>[onArm(i,0,0,0,.17,.17,.62,bc('sleeve')),ng[i]?null:onArm(i,0,0,-.245,.18,.18,.14,bc('glove'))]);
+  return {leg,torso,head,arms}}
 const bakeCache=new Map();
 function bake(no,key){const id=no+':'+key;if(bakeCache.has(id))return bakeCache.get(id);
-  const o=OUTFITS[no],B=baseParts(o),torso=(o.torso||[]).slice(),head=[];
-  if(!o.packless&&!torso.some(p=>p&&p[3]===PACK[3]&&p[4]===PACK[4]&&p[5]===PACK[5]&&p[0]===PACK[0]))torso.unshift([...PACK,B.torso]);
-  if(o.visor!==false)head.push([.47,.27,.05,0,.03,-.258,0x1c1d22],[.41,.215,.05,0,.03,-.27,V]);
-  if(o.visor!==false||o.filter)head.push([.17,.08,.17,0,-.17,-.285,o.filter||D,Math.PI/2,0,0,'c'],[.1,.03,.1,0,-.17,-.33,0x1c1d22,Math.PI/2,0,0,'c']);
-  const out=X.bakeSuit({base:B,leg:o.leg,torso,head:head.concat(o.head||[]),arms:o.arms,noGlove:o.noGlove},palette(o,key));
-  for(const L of [out,out.far||{}])for(const k in L)if(k!=='far')for(const g of [L[k].lit,L[k].glow])if(g)SHARED.add(g);
+  const o=OUTFITS[no],P=palette(o,key),B=baseParts(o),out={};
+  for(const s of [-1,1])out[s<0?'legL':'legR']=bakeParts(B.leg.concat(o.leg?o.leg(s):[]),P);
+  out.torso=bakeParts(B.torso.concat(o.torso||[]),P);out.head=bakeParts(B.head.concat(o.head||[]),P);out.arms=bakeParts(B.arms.concat(o.arms||[]),P);
   bakeCache.set(id,out);return out}
 
 // ---------------- putting an outfit on a model (index.html's makeSuit) ----------------
@@ -385,7 +395,9 @@ function dress(m){
   if(u._lkO===want)return;u._lkO=want;
   if(u._lkM){for(const x of u._lkM)if(x.parent)x.parent.remove(x);u._lkM=null}
   if(!want){for(const b of u.base)b.visible=true;if(u.tk)u.tk.visible=true;return}
-  const M=X.hang(m,bake(o,key),[bodyMat,glowMat,legMat,legGlow]);
+  const B=bake(o,key),M=[];
+  const put=(parent,g)=>{if(g.lit){const x=new THREE.Mesh(g.lit,bodyMat);parent.add(x);M.push(x)}if(g.glow){const x=new THREE.Mesh(g.glow,glowMat);parent.add(x);M.push(x)}};
+  put(u.legs[0],B.legL);put(u.legs[1],B.legR);put(m,B.torso);put(u.head,B.head);put(u.arms,B.arms);
   for(const b of u.base)b.visible=false;if(u.tk)u.tk.visible=!OUTFITS[o].hat;
   u._lkM=M;
 }
@@ -396,9 +408,11 @@ function wearOn(m,k){const u=m.userData;u.lk=worn(k)?Object.assign({},k):null;u.
 // ---------------- what this player wears ----------------
 const cat=()=>{const C=window.BackRoomCosmetics;return C&&C.gameItems?C:null};
 const FREE=()=>{const C=cat();return !(C&&C.on&&C.on())};
+const can=(slot,no)=>!window.GameShop||GameShop.has(CAT_SLOT[slot],no);   // while the shop is open, only what this player has won (../gameshop.js)
+const ownOf=k=>{for(const s of SLOTS)if(k[s]&&!can(s,k[s]))k[s]=0;return k};
 function mine(){
   if(!X.on)return parse('');
-  if(FREE())return parse(String(X.store.get('kit','')));
+  if(FREE())return ownOf(parse(String(X.store.get('kit',''))));
   const e=cat().gameEquipped(GAME)||{},k=parse('');
   for(const s of SLOTS){const it=e[CAT_SLOT[s]];if(it&&it.no>=1&&it.no<=N[s])k[s]=it.no}
   return k;
@@ -406,7 +420,7 @@ function mine(){
 let myKit=parse(''),myWire='';
 function refreshMine(){myKit=mine();myWire=wireOf(myKit);wearOn(X.player.model,myKit);X.publish()}
 function wear(slot,no){
-  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot])return false;
+  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot]||!can(slot,no))return false;
   if(FREE()){const k=parse(String(X.store.get('kit','')));k[slot]=no;X.store.set('kit',wireOf(k))}
   else{const C=cat(),it=no?C.gameItems(GAME,CAT_SLOT[slot]).find(i=>i.no===no):null;
     if(it){if(C.owned().items.indexOf(it.id)<0)return false;C.equip(it.id)}else C.unequip(GAME+':'+CAT_SLOT[slot])}
@@ -418,8 +432,8 @@ function heard(e,w){const u=e.model.userData;w=typeof w==='string'?w:'';if(u.lkw
 function suit(m){if(m.userData.lk)dress(m)}
 
 // =====================================================================
-//  Gun skins: each box of the gun recoloured, long ones cut into stripes or patches. suit.js makes
-//  them (SUIT.gun), so every skinned gun is exactly as long, and shaped, as the plain one.
+//  Gun skins: each box of the gun recoloured, long ones cut into stripes or patches. The parts come from index.html's
+//  GUN_SRC and go through the same gunFit, so every skinned gun is exactly as long, and shaped, as the plain one.
 // =====================================================================
 const hash=(a,b,c)=>{let h=Math.imul((a*73856093)^(b*19349663)^(c*83492791),0x9E3779B1);h^=h>>>15;return (h>>>0)/4294967296};
 // pal: a colour per part role (steel body, dark barrel and grip, grey parts, wood, tan, amber marker, red shells; the
@@ -467,10 +481,19 @@ const WRAPS=[null,
   {pal:{steel:0xf4f4f4,grey:0xff4fd0,dark:0x18181c,wood:0x3fe0ff,tan:0x3fe0ff,amber:0x9aff3a,red:0xf4f4f4},seg:.05,rows:1,col:(r,x,y,z,i,j,pi)=>{const h=H(pi,i,j,19);return h<.2?0xff4fd0:h<.4?0x3fe0ff:h<.58?0x9aff3a:h<.68?0x18181c:null}}
 ];
 const rgb=h=>[((h>>16)&255)/255,((h>>8)&255)/255,(h&255)/255];
+const roleOf=c=>{for(const k in X.GC)if(X.GC[k]===c)return k;return null};
 const gunCache=new Map();
 function gunGeo(wi,n){
-  n=n|0;if(!(n>=1&&n<=N.g)||!X.SUIT.GUNS[wi])return null;const id=wi+':'+n;if(gunCache.has(id))return gunCache.get(id);
-  const g=X.SUIT.gun(wi,WRAPS[n]);SHARED.add(g);gunCache.set(id,g);return g;
+  n=n|0;if(!(n>=1&&n<=N.g)||!X.GUN_SRC[wi])return null;const id=wi+':'+n;if(gunCache.has(id))return gunCache.get(id);
+  const S=WRAPS[n],[list,z0,z1]=X.GUN_SRC[wi],out=[],an=[];
+  list.forEach((p,pi)=>{const [w,h,d,x,y,z,ry,c]=p,role=roleOf(c);
+    if(role==='lens'||!role){out.push(p);an.push(role==='lens'?1:0);return}
+    const base=S.pal[role]!=null?S.pal[role]:null,nz=S.seg&&d>S.seg*1.5?Math.round(d/S.seg):1,ny=S.rows&&h>.09?2:1;
+    for(let i=0;i<nz;i++)for(let j=0;j<ny;j++){const dd=d/nz,hh=h/ny,cz=z-d/2+dd*(i+.5),cy=y-h/2+hh*(j+.5);
+      let col=S.col?S.col(role,x,cy,cz,i,j,pi):null;if(col==null)col=base;out.push([w,hh,dd,x,cy,cz,ry,col==null?c:rgb(col)]);an.push(S.an?S.an(role,i,j,pi)|0:0)}});
+  const g=X.gunFit(out,z0,z1),ga=new Float32Array(g.attributes.position.count*2);
+  an.forEach((k,pi)=>{for(let v=0;v<24;v++)ga[(pi*24+v)*2]=k});g.setAttribute('ga',new THREE.BufferAttribute(ga,2));
+  SHARED.add(g);gunCache.set(id,g);return g;
 }
 
 // =====================================================================
@@ -495,7 +518,7 @@ const BUILD_DRAW=[null,
 ];
 const buildTex=[];
 function bTex(n){if(buildTex[n])return buildTex[n];
-  const t=X.canvasTex(512,512,(g,w,h)=>{g.scale(4,4);w=h=128;const [frame,brace]=BUILD_DRAW[n](g,w,h);g.strokeStyle=frame;g.lineWidth=8;g.strokeRect(4,4,120,120);g.strokeStyle=brace;g.lineWidth=5;g.beginPath();g.moveTo(8,120);g.lineTo(120,8);g.stroke()},1,1);
+  const t=X.canvasTex(128,128,(g,w,h)=>{const [frame,brace]=BUILD_DRAW[n](g,w,h);g.strokeStyle=frame;g.lineWidth=8;g.strokeRect(4,4,120,120);g.strokeStyle=brace;g.lineWidth=5;g.beginPath();g.moveTo(8,120);g.lineTo(120,8);g.stroke()},1,1);
   return buildTex[n]=t}
 // a new piece takes its builder's build skin (by: the entity that built it, if known)
 function piece(pc,by){const k=by&&by.model&&by.model.userData.lk,n=k&&k.b|0;if(!(n>=1&&n<=N.b))return;pc.mat.map=bTex(n);pc.mat.needsUpdate=true;pc.lkb=n}
@@ -507,7 +530,7 @@ function piece(pc,by){const k=by&&by.model&&by.model.userData.lk,n=k&&k.b|0;if(!
 //  drawn only while something is playing.
 // =====================================================================
 const FX_MAX=1.5;
-function mergeColoured(list){return X.SUIT.limb('free',list,{W:0xf2f0ea}).lit}
+function mergeColoured(list){return bakeParts(list,{T:0,K:0,L:0,D:0,V:0,W:0xf2f0ea}).lit}
 let ghostGeo=null,cardGeo=null,balloonGeo=null,duckGeo=null,trophyGeo=null;
 const GEOS={
   ghost:()=>ghostGeo||(ghostGeo=mergeColoured([[.42,.46,.36,0,.25,0,0xf4f6ff],[.46,.12,.4,0,.04,0,0xf4f6ff],...[-.15,0,.15].map(x=>[.1,.1,.36,x,-.05,0,0xf4f6ff]),[.08,.1,.02,-.09,.32,-.185,0x2a2a38],[.08,.1,.02,.09,.32,-.185,0x2a2a38],[.08,.06,.02,0,.18,-.185,0x6a6a80]])),
@@ -622,20 +645,20 @@ function anim(e,dt){
 let pv=null;
 function pvInit(){
   if(pv)return pv;const scene=new THREE.Scene();
-  scene.add(new THREE.AmbientLight(0xfff0c4,.5));const sun=new THREE.DirectionalLight(0xfff0c8,.52);sun.position.set(-.7,.6,-.35);scene.add(sun);
+  scene.add(new THREE.AmbientLight(0xfff0c4,.42));const sun=new THREE.DirectionalLight(0xfff0c8,.42);sun.position.set(-.7,.6,-.35);scene.add(sun);
   const fill=new THREE.DirectionalLight(0xc4d2c4,.18);fill.position.set(.3,.25,.9);scene.add(fill);
   const cam=new THREE.PerspectiveCamera(30,1,.05,60);
-  const model=X.makeSuit('me');scene.add(model);
+  const model=X.makeSuit(...X.SUITS.me);scene.add(model);model.userData.key='me';
   const floor=new THREE.Mesh(new THREE.CircleGeometry(1.1,40),new THREE.MeshLambertMaterial({color:0x8a7a4c}));floor.rotation.x=-Math.PI/2;floor.position.y=-.005;scene.add(floor);
-  const wallMat=new THREE.MeshLambertMaterial({map:X.plyTex,vertexColors:true});
-  const wall=new THREE.Mesh(X.PIECE_GEO.wall,wallMat);wall.visible=false;scene.add(wall);
+  const wallMat=X.plyTex?new THREE.MeshLambertMaterial({map:X.plyTex}):new THREE.MeshLambertMaterial({color:0xcaa979});
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(4,4,.25),wallMat);wall.visible=false;scene.add(wall);
   const fx=makeFx({scene,floor:()=>0});
   const gun=new THREE.Mesh(new THREE.BufferGeometry(),X.gunVMat);gun.visible=false;scene.add(gun);
   return pv={scene,cam,model,floor,wall,wallMat,fx,gun,rt:null,buf:null};
 }
 // dress the preview figure in kit k with suit colours key
 function pvDress(k,key){const p=pvInit(),m=p.model,u=m.userData;
-  X.setSuit(m,key);
+  if(u.key!==key){const S=X.SUITS[key]||X.SUITS.me;u.ms.color.setHex(S[0]);u.mt.color.setHex(S[1]);u.mv.color.setHex(S[2]);u.key=key;u._lkO=null}
   wearOn(m,k);X.setGun(m,u.gunId<0?0:u.gunId);
   m.position.set(0,0,0);m.rotation.set(0,0,0);m.visible=true;
   u.legs[0].rotation.x=u.legs[1].rotation.x=0;u.arms.rotation.x=0;u.arms.position.y=1.44;u.head.rotation.set(0,0,0);u.gun.position.z=-.62;
@@ -643,7 +666,7 @@ function pvDress(k,key){const p=pvInit(),m=p.model,u=m.userData;
 }
 function pvRender(w,h,cv){
   const p=pvInit(),R=X.renderer;
-  if(!p.rt||p.rt.width!==w||p.rt.height!==h){if(p.rt)p.rt.dispose();p.rt=new THREE.WebGLRenderTarget(w,h);p.rt.texture.encoding=THREE.sRGBEncoding;p.buf=new Uint8Array(w*h*4)}
+  if(!p.rt||p.rt.width!==w||p.rt.height!==h){if(p.rt)p.rt.dispose();p.rt=new THREE.WebGLRenderTarget(w,h);p.buf=new Uint8Array(w*h*4)}
   p.cam.aspect=w/h;p.cam.updateProjectionMatrix();
   const cc=R.getClearColor(new THREE.Color()),ca=R.getClearAlpha();
   R.setRenderTarget(p.rt);R.setClearColor(0x000000,0);R.clear();R.render(p.scene,p.cam);R.readRenderTargetPixels(p.rt,0,0,w,h,p.buf);
@@ -742,7 +765,7 @@ function build(){
   if(ui)return ui;css();
   if(!window.BackRoomCosmetics&&!document.querySelector('script[src$="/cosmetics.js"]')){const s=document.createElement('script');s.src='/e63334287a3deaa3/cosmetics.js';s.onload=()=>{thumbs.clear();if(ui&&!ui.sec.hidden)draw()};document.head.appendChild(s)}
   const row=document.createElement('div');row.className='group';row.id='lkRow';
-  row.innerHTML='<span class="label">'+X.esc(TX('Locker · captains only'))+'</span><div class="row"><button class="ghost-btn" id="lkOpen" type="button">'+X.esc(TX('Locker'))+'</button><small>'+X.esc(TX('Outfits, gun skins, build skins, eliminations and celebrations. Looks only.'))+'</small></div>';
+  row.innerHTML='<span class="label gs-cap">'+X.esc(TX('Locker · captains only'))+'</span><div class="row"><button class="ghost-btn" id="lkOpen" type="button">'+X.esc(TX('Locker'))+'</button><small>'+X.esc(TX('Outfits, gun skins, build skins, eliminations and celebrations. Looks only.'))+'</small></div>';
   const pg=$('play').closest('.group');pg.insertAdjacentElement('afterend',row);
   const sec=document.createElement('section');sec.id='lkLocker';sec.className='overlay center';sec.hidden=true;sec.setAttribute('role','dialog');sec.setAttribute('aria-label',TX('Locker'));
   sec.innerHTML='<div class="lk-card"><div class="lk-head"><h2 data-noi18n>LOCKER</h2><div class="seg" id="lkTabs" role="radiogroup" aria-label="'+X.esc(TX('Locker section'))+'">'+
@@ -750,7 +773,7 @@ function build(){
     '<div class="lk-body"><div class="lk-pv"><div class="lk-stage"><canvas id="lkCv" width="300" height="300" aria-hidden="true"></canvas></div>'+
     '<div class="seg lk-team" id="lkTeam" role="radiogroup" aria-label="'+X.esc(TX('Colours'))+'"><button type="button" role="radio" data-k="me">'+X.esc(TX('Practice'))+'</button><button type="button" role="radio" data-k="r">'+X.esc(TX('Red'))+'</button><button type="button" role="radio" data-k="b">'+X.esc(TX('Blue'))+'</button></div>'+
     '<p class="lk-info" id="lkInfo" data-noi18n></p></div><div class="lk-grid" id="lkGrid" role="group" aria-label="'+X.esc(TX('Items'))+'" data-noi18n></div></div>'+
-    '<p class="lk-note">'+X.esc(TX('Free to wear while the Locker is captains only. Looks only: every outfit is the same size as the plain suit and online it is always in your team colour.'))+'</p></div>';
+    '<p class="lk-note gs-cap">'+X.esc(TX('Free to wear while the Locker is captains only. Looks only: every outfit is the same size as the plain suit and online it is always in your team colour.'))+'</p></div>';
   $('menu').insertAdjacentElement('afterend',sec);
   $('lkOpen').addEventListener('click',open);$('lkClose').addEventListener('click',close);
   sec.addEventListener('click',e=>{if(e.target===sec)close()});
@@ -766,7 +789,7 @@ function draw(){
   for(const b of $('lkTeam').children)b.setAttribute('aria-checked',String(b.dataset.k===pvKey));
   $('lkTeam').style.visibility=tab==='g'||tab==='b'?'hidden':'';
   const grid=$('lkGrid');grid.textContent='';const cur=myKit[tab]|0;
-  for(const it of [{no:0,name:'Plain',rarity:''}].concat(items(tab))){const b=document.createElement('button');b.type='button';b.className='lk-tile';b.setAttribute('aria-pressed',String(it.no===cur));if(it.desc)b.title=TX(it.desc);
+  for(const it of [{no:0,name:'Plain',rarity:''}].concat(items(tab).filter(i=>can(tab,i.no)))){const b=document.createElement('button');b.type='button';b.className='lk-tile';b.setAttribute('aria-pressed',String(it.no===cur));if(it.desc)b.title=TX(it.desc);
     const img=document.createElement('img');img.alt='';img.src=thumb(tab,it.no,tab==='g'||tab==='b'?'me':pvKey);const n=document.createElement('span');n.textContent=TX(it.name);b.append(img,n);
     if(it.rarity){const r=document.createElement('i');r.style.setProperty('--rc',RAR[it.rarity]||'#b7ad8f');r.textContent=TX(it.rarity);b.append(r)}
     b.addEventListener('click',()=>{wear(tab,it.no);playT=0;draw()});grid.appendChild(b)}
@@ -827,7 +850,7 @@ if(navigator.webdriver)window.__lk={parse,wireOf,wear,heard,get mine(){return Ob
   // plain suit in the same team colours: outline area, height and width, brightness, distance from the wall and carpet
   // colours, how much of it is close to them, and how much is in the team colour
   fair(keys,opt){keys=keys||['r','b'];const p=pvInit(),m=p.model,R=X.renderer,S=160,Hm=2.8;
-    const cam=new THREE.OrthographicCamera(-Hm/2,Hm/2,Hm,0,.1,20);const rt=new THREE.WebGLRenderTarget(S,S*2,{encoding:THREE.sRGBEncoding}),buf=new Uint8Array(S*S*2*4);
+    const cam=new THREE.OrthographicCamera(-Hm/2,Hm/2,Hm,0,.1,20);const rt=new THREE.WebGLRenderTarget(S,S*2),buf=new Uint8Array(S*S*2*4);
     const WALL=[.812,.725,.373],CARPET=[.459,.404,.247],CARPET_LIT=[.62,.56,.4],lum=c=>.2126*c[0]+.7152*c[1]+.0722*c[2],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
     function views(){const swap=[];m.traverse(o=>{if(o.isMesh&&o.visible&&o!==p.floor){swap.push([o,o.material]);o.material=new THREE.MeshBasicMaterial({color:o.material.color,vertexColors:!!o.material.vertexColors})}});
       p.floor.visible=false;p.wall.visible=false;const res=[];

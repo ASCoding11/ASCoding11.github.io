@@ -16,7 +16,7 @@
   'use strict';
   const MO = window.MO;
   const V4 = () => new THREE.Vector4(1e6, 1e6, 1e6, 1e6);
-  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
+  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uFar: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
     /* the weathering layer (patchStd), all set from the mood by sky.js: uWet rain wetness, uDust dry dust, uSnow snow cover,
        uGrime grime and runs, uFade sun fading, uSpecK how much sky the world reflects (1: as three works it out), uDustC
        and uSnowC their colours, uRoomAmb how much light reaches a dark room behind a window */
@@ -118,11 +118,13 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       c = mix(c, vec3(0.05, 0.075, 0.03), smoothstep(0.62, 0.8, fbm(uv, vec2(5.0), 4)) * 0.6);
       s.alb = c * (0.45 + 0.55 * gx * lip); s.r = 0.5 + 0.25 * n; s.ao = 0.55 + 0.45 * gx * lip;` },
     paint: { tile: 2, bump: 1.0, src: `
-      float n = fbm(uv, vec2(26.0), 5) * 0.75 + fbm(uv, vec2(4.0), 3) * 0.25, f = fbm(uv + 0.3, vec2(90.0), 3);
-      float chip = smoothstep(0.59, 0.63, n + 0.1 * f), halo = (smoothstep(0.53, 0.59, n + 0.1 * f) - chip) * 0.4;
-      float run = smoothstep(0.55, 0.9, fbm(uv, vec2(30.0, 3.0), 4)) * 0.5, rust = chip * smoothstep(0.35, 0.65, fbm(uv + 0.8, vec2(12.0), 4));
+      // chips about a centimetre across, thick only where a patch is worn (wp), and scratches there; faded unevenly by the sun (fd)
+      float wp = fbm(uv + 0.6, vec2(4.0), 4), n = fbm(uv, vec2(58.0), 4) * 0.66 + wp * 0.34, f = fbm(uv + 0.3, vec2(90.0), 3), fd = fbm(uv + 0.45, vec2(3.0), 4);
+      float scr = smoothstep(0.7, 0.76, fbm(uv + 0.2, vec2(8.0, 110.0), 3)) * smoothstep(0.52, 0.68, wp);
+      float chip = max(smoothstep(0.64, 0.665, n + 0.06 * f), scr), halo = (smoothstep(0.59, 0.64, n + 0.06 * f) - chip) * 0.4;
+      float run = smoothstep(0.55, 0.9, fbm(uv, vec2(30.0, 3.0), 4)) * 0.5, rust = chip * smoothstep(0.35, 0.65, fbm(uv + 0.8, vec2(12.0), 4)) * (1.0 - scr);
       // matte army paint (December 2026: it had a satin shine), worn through to rust and bare metal at the chips
-      s.tint = 1.0 - chip; s.alb = mix(vec3(0.62) * (0.8 + 0.3 * f) * (1.0 - 0.3 * halo - 0.35 * run), mix(mix(vec3(0.07, 0.065, 0.06), vec3(0.14, 0.12, 0.1), f), mix(vec3(0.18, 0.07, 0.025), vec3(0.26, 0.11, 0.04), f), rust), chip);
+      s.tint = 1.0 - chip; s.alb = mix(vec3(0.62) * (0.8 + 0.3 * f) * (0.84 + 0.32 * fd) * (1.0 - 0.3 * halo - 0.35 * run), mix(mix(vec3(0.07, 0.065, 0.06), vec3(0.14, 0.12, 0.1), f), mix(vec3(0.18, 0.07, 0.025), vec3(0.26, 0.11, 0.04), f), rust), chip);
       s.m = chip * 0.55 * (1.0 - rust); s.r = mix(0.68 + 0.2 * f, mix(0.75, 0.95, rust), chip); s.h = 0.5 - chip * 0.25 + f * 0.04 + rust * 0.05; s.ao = 1.0 - 0.2 * chip;` },
     /* painted boards (the rail yard's goods wagons): the paint takes the material's tint; worn edges show the dark wood */
     boards: { tile: 2, bump: 1.4, src: `
@@ -158,13 +160,19 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
       s.alb = mix(vec3(0.006, 0.014, 0.005), mix(vec3(0.03, 0.065, 0.02), vec3(0.065, 0.085, 0.025), v.z), l * l) * (0.6 + 0.8 * n);
       s.r = 0.55 + 0.3 * v2.z; s.h = l; s.ao = 0.3 + 0.7 * l * l;` },
     leafcard: { tile: 1, bump: 1.5, src: `
-      float cov = 0.0, shade = 0.0, idd = 0.0;
-      for (int l = 0; l < 3; l++) { float per = l == 0 ? 4.0 : (l == 1 ? 6.0 : 9.0); vec2 p = uv * per + float(l) * 0.37, i = floor(p), f = fract(p) - 0.5; vec2 c = mod(i, vec2(per)) + float(l) * 11.0;
-        float id = hash(c), a = id * 6.2832; vec2 o = (hash2(c + 3.1) - 0.5) * 0.3, d = f - o; d = vec2(d.x * cos(a) - d.y * sin(a), d.x * sin(a) + d.y * cos(a));
-        float w = 0.16 * (1.0 - pow(abs(d.x) / 0.33, 2.0)), lf = smoothstep(0.0, 0.03, w - abs(d.y)) * step(abs(d.x), 0.33);
-        if (lf > 0.5 * cov + 0.01) { shade = 0.55 + 0.45 * smoothstep(0.0, 0.03, abs(d.y)) ; idd = id; } cov = max(cov, lf); }
-      cov *= smoothstep(0.5, 0.4, length(uv - 0.5));
-      s.tint = cov; s.alb = mix(vec3(0.014, 0.03, 0.01), vec3(0.05, 0.075, 0.022), idd) * shade * (0.7 + 0.6 * fbm(uv, vec2(5.0), 3)); s.r = 0.86; s.h = cov * shade; s.ao = 0.6 + 0.4 * shade;` },
+      // a spray of small leaves (each about a twelfth of the card): four layers of them, the lower ones darker, dense in the
+      // middle and thinning to separate leaves and twig ends round a ragged edge
+      float cov = 0.0, shade = 0.0, idd = 0.0, rib = 0.0; vec2 pc = uv - 0.5; float th = atan(pc.y, pc.x), rr = length(pc);
+      float edge = 0.33 + 0.13 * sin(th * 5.0 + 1.3) * sin(th * 3.0 + 0.4) + 0.05 * sin(th * 11.0 + 2.0);
+      for (int k = 0; k < 7; k++) { float ta = float(k) * 0.93 + 0.35, tl = 0.3 + 0.12 * hash(vec2(float(k), 4.7)); vec2 dr = vec2(cos(ta), sin(ta)); float al = dot(pc, dr), ac = abs(dot(pc, vec2(-dr.y, dr.x)) - 0.12 * al * al);      // the twigs
+        if (al > 0.0 && al < tl && ac < 0.0065 * (1.3 - al / tl)) { cov = 1.0; shade = 0.3; idd = 0.1; } }
+      for (int l = 0; l < 4; l++) { float fl = float(l), per = 7.0 + fl * 1.0; vec2 p = uv * per + fl * vec2(0.37, 0.61), i = floor(p), c = mod(i, vec2(per)) + fl * 17.0;
+        vec2 ctr = (i + 0.5 - fl * vec2(0.37, 0.61)) / per; float dc = length(ctr - 0.5), id = hash(c + 1.7);
+        if (dc > edge + (id - 0.5) * 0.1 || hash(c + 8.3) < 0.1 + 0.3 * smoothstep(0.1, 0.4, dc)) continue;
+        vec2 f = fract(p) - 0.5; float a = atan(ctr.y - 0.5, ctr.x - 0.5) + (hash(c + 5.1) - 0.5) * 2.6; vec2 o = (hash2(c + 3.1) - 0.5) * 0.34, d = f - o; d = vec2(d.x * cos(a) + d.y * sin(a), -d.x * sin(a) + d.y * cos(a));
+        float u = d.x / 0.46, w = 0.25 * (1.0 - u * u) * (1.0 - 0.35 * u), lf = step(abs(u), 1.0) * step(abs(d.y), w);
+        if (lf > 0.5) { cov = 1.0; float ab = abs(d.y) / max(w, 0.001); rib = smoothstep(0.0, 0.12, ab); shade = (0.5 + 0.17 * fl) * (0.72 + 0.28 * rib) * (0.86 + 0.14 * step(0.0, d.y)); idd = id; } }
+      s.tint = cov; s.alb = mix(vec3(0.013, 0.029, 0.009), vec3(0.052, 0.078, 0.021), idd) * shade * (0.75 + 0.5 * fbm(uv, vec2(5.0), 3)); s.r = 0.8 + 0.1 * idd; s.h = cov * shade; s.ao = 0.55 + 0.45 * shade;` },
     needlecard: { tile: 1, bump: 1.5, src: `
       // one spruce branch along u, from the trunk (u 0) to its tip (u 1), on v 0.5: a stem, bare near the trunk, and two
       // rows of shoots angled forward, turn about on each side, every one a bottle brush of needles, reaching out to a
@@ -211,6 +219,14 @@ struct S { vec3 alb; float tint; float ao; float r; float m; float h; };
     leather: { tile: 0.25, bump: 1.4, src: `
       vec3 v = voro(uv, vec2(46.0)); float n = fbm(uv, vec2(8.0), 4), cr = smoothstep(0.02, 0.1, v.y - v.x);
       s.tint = 1.0; s.alb = vec3(0.62) * (0.6 + 0.4 * cr) * (0.7 + 0.5 * n); s.r = 0.5 + 0.3 * n; s.h = cr * 0.5 + n * 0.3; s.ao = 0.7 + 0.3 * cr;` },
+    /* the leather of your own gloves, a hand's breadth from your eye: a fine grain, long soft creases, and pale scuffs where
+       the finish has rubbed off (until December 2026 they had the boots' pebbled leather, far too coarse this near) */
+    glovehide: { tile: 0.25, bump: 0.75, src: `
+      vec3 v = voro(uv, vec2(96.0)); float n = fbm(uv, vec2(5.0), 4), g = smoothstep(0.02, 0.16, v.y - v.x);
+      float c1 = smoothstep(0.0, 0.055, abs(fbm(uv + 0.7, vec2(5.0, 8.0), 4) - 0.5)), c2 = smoothstep(0.0, 0.04, abs(fbm(uv + 0.21, vec2(15.0, 10.0), 3) - 0.5));
+      float sc = smoothstep(0.55, 0.8, fbm(uv + 0.5, vec2(8.0), 4)) * (0.5 + 0.5 * g);
+      s.tint = 1.0 - 0.035 * sc; s.alb = vec3(0.6) * (0.86 + 0.22 * n) * (0.88 + 0.12 * g) * (0.78 + 0.22 * c1) * (0.88 + 0.12 * c2) * (1.0 + 0.12 * sc);
+      s.r = 0.5 + 0.12 * n + 0.14 * sc; s.h = 0.4 + 0.07 * g + 0.2 * c1 + 0.09 * c2; s.ao = 0.75 + 0.15 * c1 + 0.1 * c2;` },
     walnut: { tile: 0.6, bump: 0.6, src: `
       float w = fbm(uv, vec2(3.0, 2.0), 4), g = 0.5 + 0.5 * sin((uv.y * 30.0 + w * 14.0) * 6.2832 / 3.0), fine = pn(uv * vec2(8.0, 260.0), vec2(8.0, 260.0));
       s.alb = mix(vec3(0.06, 0.024, 0.012), vec3(0.17, 0.075, 0.032), g * 0.7 + fine * 0.3) * (0.8 + 0.4 * w); s.r = 0.36 + 0.2 * fine; s.h = 0.5 + fine * 0.15 + g * 0.05;` },
@@ -454,7 +470,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
      (after the lighting); key names the shader variant; own and card as below */
   MO.patchStd = (m, o) => {
     o = o || {}; const S = MO.shared, k1 = (v) => ({ value: v === undefined ? 1 : v });
-    m.userData.u = { uWet: S.uWet, uFig: S.uFig, uWetK: k1(o.wet), uMacro: { value: o.macro === undefined ? 0.5 : o.macro },
+    m.userData.u = { uWet: S.uWet, uFig: S.uFig, uFar: S.uFar, uWetK: k1(o.wet), uMacro: { value: o.macro === undefined ? 0.5 : o.macro },
       uDust: S.uDust, uSnow: S.uSnow, uGrime: S.uGrime, uFade: S.uFade, uSpecK: S.uSpecK, uDustC: S.uDustC, uSnowC: S.uSnowC, uScorch: S.uScorch, uScN: S.uScN,
       uDryB: S.uDryB, uDryY: S.uDryY, uDryN: S.uDryN, uDustK: k1(o.dust), uSnowK: k1(o.snow), uGrimeK: k1(o.grime), uSpecM: k1(o.spec), tWear: S.tWear, uWallT: { value: o.wall || 0 } };
     m.onBeforeCompile = (sh) => {
@@ -497,6 +513,12 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     vec3 cloth = mix(vec3(dot(diffuseColor.rgb, vec3(0.333))), diffuseColor.rgb, 0.8) * 3.2;
     reflectedLight.directDiffuse += uFig * cloth * (1.5 * rimF * (0.4 + 0.6 * saturate(wNf.y * 0.6 + 0.5)) + 0.12); }      // (and a little all over, so he is never quite as black as what is behind him)
 ` + (o.fend || ''));
+      // On Low a man far off is a few dark pixels, so from 10 m out, in full at 24, he catches more of that light, as if the
+      // moon stood over your left shoulder, and less of all the rest: helmet, one shoulder and an arm bright, the other side
+      // of him dark, so he shows against a black hedge and a pale wall alike (sky.js: far). Only Low's shader has it.
+      if (MO.R.Q.name === 'low') f = f.replace('+ 0.12); }', `+ 0.12);
+    float farK = smoothstep(10.0, 24.0, length(vViewPosition)); reflectedLight.directDiffuse *= 1.0 - 0.6 * farK * min(uFar, 1.0); reflectedLight.indirectDiffuse *= 1.0 - 0.6 * farK * min(uFar, 1.0);
+    reflectedLight.directDiffuse += uFar * farK * uFig * mix(vec3(dot(cloth, vec3(0.333))), cloth, 0.5) * pow(saturate(dot(normal, vec3(-0.53, 0.72, 0.45))), 1.8); }`).replace('uniform vec3 uFig;', 'uniform vec3 uFig; uniform float uFar;');
       if (oneRead(m)) f = f.replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness * texelRoughness.b;').replace('#include <aomap_fragment>', AO1);
       if (LB1 !== LB0) f = f.replace('#include <lights_fragment_begin>', LB1);
       sh.fragmentShader = f;
@@ -538,7 +560,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6, grime: 0.6 }, leaves: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 }, hedge: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 },
     chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true, grime: 0.3, dust: 0.3, snow: 0.3 }, leafcard: { f: 'leafcard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, grime: 0, dust: 0.3, snow: 0.8 },
     needlecard: { f: 'needlecard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true, grime: 0, dust: 0.2 },
-    leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'leather', c: 0x6b4a28, wet: 0.4 },
+    leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'glovehide', c: 0x6b4a28, wet: 0.4 },
     walnut: { f: 'walnut', wet: 0.3 }, skin: { f: 'skin', c: 0xc98c6a, wet: 0.15 }, skin_pale: { f: 'skin', c: 0xd7a084, wet: 0.15 },
     /* December 2026: weathered siding (huts, sheds) with what is left of its paint; corrugated tin; burnt-out vehicles;
        charred timber; snow lying in drifts; rubble */

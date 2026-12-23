@@ -20,7 +20,7 @@
     scene.add(new T.HemisphereLight(lin('#dfe6ff'), lin('#f1dcc4'), 0.5));
     var key = new T.DirectionalLight(lin('#fff3e0'), 0.62);
     key.position.set(-4, 10, 9); key.target.position.set(0, 0.8, 0); key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
+    key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02; key.shadow.radius = 7;
     var sc = key.shadow.camera; sc.left = -7; sc.right = 7; sc.top = 5; sc.bottom = -2; sc.near = 1; sc.far = 30;
     scene.add(key, key.target);
 
@@ -31,15 +31,15 @@
         y = 1024 - cm / 100 * px; var big = cm % 50 === 0;
         g.fillStyle = css('--rule'); g.globalAlpha = big ? 1 : 0.5; g.fillRect(0, y - (big ? 1.5 : 0.75), 1024, big ? 3 : 1.5);
       }
-      g.globalAlpha = 1; g.fillStyle = '#b9ab8f'; g.font = '700 30px "DM Sans", system-ui, sans-serif'; g.textBaseline = 'bottom';
+      g.globalAlpha = 1; g.fillStyle = '#b9ab8f'; g.font = '700 30px Nunito, system-ui, sans-serif'; g.textBaseline = 'bottom';
       for (cm = 50; cm <= 250; cm += 50) { y = 1024 - cm / 100 * px; g.fillText(String(cm), 20, y - 5); g.fillText(String(cm), 532, y - 5); }
-      var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = T.RepeatWrapping; t.repeat.set(10, 1); t.anisotropy = 8;
+      var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = T.RepeatWrapping; t.repeat.set(10, 2.5); t.anisotropy = 8;
       return t;
     }
     var wallTex = chart();
     // the wall and floor are unlit, so they are exactly the palette's colours; shadows are laid over them on their own planes
-    var wall = new T.Mesh(new T.PlaneGeometry(40, 4), new T.MeshBasicMaterial({ map: wallTex }));
-    wall.position.set(0, 2, -0.75); scene.add(wall);
+    var wall = new T.Mesh(new T.PlaneGeometry(40, 10), new T.MeshBasicMaterial({ map: wallTex }));       // above the chart's 4 m the wall is plain
+    wall.position.set(0, 5, -0.75); scene.add(wall);
     var floor = new T.Mesh(new T.PlaneGeometry(40, 14), new T.MeshBasicMaterial({ color: lin(css('--floor')) }));
     floor.rotation.x = -PI / 2; floor.position.z = 6.25; scene.add(floor);
     var skirting = new T.Mesh(new T.BoxGeometry(40, 0.1, 0.03), new T.MeshBasicMaterial({ color: lin(css('--rule')) }));

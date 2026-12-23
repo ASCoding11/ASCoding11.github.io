@@ -9,17 +9,18 @@
  *   RP.In.take(a) true once per press, for things handled once a frame rather than in a step (pause, camera)
  *
  * Actions: up down left right sprint walk aim fire jump stealth cover reload melee throw wheel interact enter drop
- *          prev camera pause
+ *          prev camera pause map
  *
  * Keyboard and mouse (December 2026 layout):
  *   W A S D move · double-tap W to sprint (it lasts while W is held) · Alt walk
  *   Shift or the right mouse button aim (the right button also latches on a quick tap, so a trackpad can aim and click)
  *   Left mouse fire · Space jump/vault/roll · Ctrl or C stealth · Q cover · R reload · T melee · G throw · Tab wheel
- *   E use/swap · F vehicle · B drop · X previous weapon · V camera · Esc or P pause
+ *   E use/swap · F vehicle · B drop · X previous weapon · V camera · M map · Esc or P pause
  * Gamepad (standard layout): left stick move, click it to sprint; right stick look, click it for stealth; LT aim,
  *   RT fire, A jump, B melee, X reload, Y use, LB wheel, RB cover, d-pad up previous / down throw / left drop /
  *   right camera, Start pause.
- * Touch: a move stick on the left (push past its ring to sprint), drag on the right to look, and buttons.
+ * Touch: a move stick on the left (push past its ring to sprint), drag on the right to look, and buttons; in a car the
+ *   stick steers and Go and Brake are buttons (actions go and stop).
  */
 (function () {
   'use strict';
@@ -29,7 +30,7 @@
     KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
     ShiftLeft: 'aim', ShiftRight: 'aim', Space: 'jump', ControlLeft: 'stealth', ControlRight: 'stealth', KeyC: 'stealth',
     KeyQ: 'cover', KeyR: 'reload', Tab: 'wheel', KeyV: 'camera', KeyG: 'throw', KeyE: 'interact', KeyX: 'prev',
-    Escape: 'pause', KeyP: 'pause', KeyF: 'enter', KeyB: 'drop', KeyT: 'melee', AltLeft: 'walk', AltRight: 'walk'
+    Escape: 'pause', KeyP: 'pause', KeyM: 'map', KeyF: 'enter', KeyB: 'drop', KeyT: 'melee', AltLeft: 'walk', AltRight: 'walk'
   };
   var PAD = { 0: 'jump', 1: 'melee', 2: 'reload', 3: 'interact', 4: 'wheel', 5: 'cover', 6: 'aim', 7: 'fire', 9: 'pause', 11: 'stealth', 12: 'prev', 13: 'throw', 14: 'drop', 15: 'camera' };
   var TAP = 0.3;             // s: double-tap W = a press of W shorter than this, then another press within this of letting go
@@ -45,7 +46,6 @@
   function rmbDown() { if (latched) { latched = false; mouseAim = false; } else { aimT0 = performance.now(); mouseAim = true; } }
   function rmbUp() { if (aimT0 && performance.now() - aimT0 < 280) latched = true; else if (!latched) mouseAim = false; aimT0 = 0; }
   function letGoOfAim() { latched = false; mouseAim = false; aimT0 = 0; }
-  I.unlatchAim = letGoOfAim;
 
   // ---- sprint from the keyboard: tap W, then press it again at once, and you sprint until W is let go
   var wDownT = -9, wUpT = -9, kbSprint = false;
@@ -74,7 +74,7 @@
     window.addEventListener('keydown', function (e) {
       var a = KEYS[e.code]; if (!a) return;
       gameKey(e); I.lastDevice = 'kbm';
-      if (RP.G.paused && a !== 'pause') return;
+      if (RP.G.paused && a !== 'pause' && a !== 'map') return;
       if (e.repeat) return;
       if (e.code === 'KeyW' || e.code === 'ArrowUp') wDown();
       keys[a] = true;
@@ -106,26 +106,35 @@
   var wheelAcc = 0;
 
   // ------------------------------------------------------------------ touch
-  var touch = { stick: null, look: null, btn: {} };
+  // Left thumb: a stick that appears where it lands (push past its ring to sprint). Right thumb: drag to look, buttons to
+  // act; a drag that starts on Fire or Aim looks as well. Every finger is followed by its own id, so a button that
+  // changes or hides under a thumb can't stick.
+  var touch = { stick: null, look: null, held: {}, aim: false }, tEl = {};
+  function setTouchAim(on) { if (touch.aim !== on) { touch.aim = on; if (tEl.aim) tEl.aim.classList.toggle('on', on); } }
+  function dropTouches() {
+    for (var id in touch.held) touch.held[id].el.classList.remove('on');
+    touch.held = {}; touch.stick = touch.look = null; setTouchAim(false);
+    if (tEl.stick) { tEl.stick.classList.remove('on'); tEl.knob.style.transform = ''; }
+  }
   function initTouch() {
     var tl = document.getElementById('touch'); if (!tl) return;
-    var stickEl = document.getElementById('tStick'), knob = document.getElementById('tKnob');
+    tEl = { stick: document.getElementById('tStick'), knob: document.getElementById('tKnob'), aim: document.getElementById('tAim') };
     tl.addEventListener('touchstart', function (e) {
+      I.lastDevice = 'touch';
       for (var i = 0; i < e.changedTouches.length; i++) {
-        var t = e.changedTouches[i], b = t.target.closest && t.target.closest('[data-act]');
+        var t = e.changedTouches[i], b = t.target.closest && t.target.closest('[data-act]'), look = !b;
         if (b) {
           var act = b.getAttribute('data-act');
-          if (b.hasAttribute('data-toggle')) { touch.btn[act] = !touch.btn[act]; b.classList.toggle('on', !!touch.btn[act]); }
-          else { touch.btn[act] = t.identifier + 1; b.classList.add('on'); }
-          if (act === 'fire') { touch.look = { id: t.identifier, x: t.clientX, y: t.clientY }; if (RP.haptic) RP.haptic('tick'); }   // drag while firing to look
-          continue;
+          if (act === 'aim') { setTouchAim(!touch.aim); look = true; }
+          else { touch.held[t.identifier] = { act: act, el: b }; b.classList.add('on'); look = act === 'fire'; }
+          if (RP.haptic) RP.haptic('tick');
+        } else if (t.clientX < window.innerWidth * 0.42 && !touch.stick) {
+          touch.stick = { id: t.identifier, x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY }; look = false;
+          tEl.stick.style.left = (t.clientX - 60) + 'px'; tEl.stick.style.top = (t.clientY - 60) + 'px'; tEl.stick.classList.add('on');
         }
-        if (t.clientX < window.innerWidth * 0.42 && !touch.stick) {
-          touch.stick = { id: t.identifier, x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY };
-          stickEl.style.left = (t.clientX - 60) + 'px'; stickEl.style.top = (t.clientY - 60) + 'px'; stickEl.classList.add('on');
-        } else if (!touch.look) touch.look = { id: t.identifier, x: t.clientX, y: t.clientY };
+        if (look && !touch.look) touch.look = { id: t.identifier, x: t.clientX, y: t.clientY };
       }
-      e.preventDefault();
+      if (e.cancelable && !(e.target.closest && e.target.closest('[data-tap]'))) e.preventDefault();
     }, { passive: false });
     tl.addEventListener('touchmove', function (e) {
       for (var i = 0; i < e.changedTouches.length; i++) {
@@ -133,25 +142,29 @@
         if (touch.stick && t.identifier === touch.stick.id) {
           touch.stick.x = t.clientX; touch.stick.y = t.clientY;
           var dx = t.clientX - touch.stick.x0, dy = t.clientY - touch.stick.y0, L = Math.hypot(dx, dy), m = Math.min(L, 55);
-          knob.style.transform = 'translate(' + (L ? dx / L * m : 0) + 'px,' + (L ? dy / L * m : 0) + 'px)';
+          tEl.knob.style.transform = 'translate(' + (L ? dx / L * m : 0) + 'px,' + (L ? dy / L * m : 0) + 'px)';
+          tEl.stick.classList.toggle('run', L > 75);
         }
         if (touch.look && t.identifier === touch.look.id) {
           I.mouseDX += (t.clientX - touch.look.x) * 2.2; I.mouseDY += (t.clientY - touch.look.y) * 2.2;
           touch.look.x = t.clientX; touch.look.y = t.clientY;
         }
       }
-      e.preventDefault();
+      if (e.cancelable) e.preventDefault();
     }, { passive: false });
     function end(e) {
       for (var i = 0; i < e.changedTouches.length; i++) {
-        var t = e.changedTouches[i];
-        if (touch.stick && t.identifier === touch.stick.id) { touch.stick = null; stickEl.classList.remove('on'); knob.style.transform = ''; }
+        var t = e.changedTouches[i], h = touch.held[t.identifier];
+        if (touch.stick && t.identifier === touch.stick.id) { touch.stick = null; tEl.stick.classList.remove('on', 'run'); tEl.knob.style.transform = ''; }
         if (touch.look && t.identifier === touch.look.id) touch.look = null;
-        for (var a in touch.btn) if (touch.btn[a] === t.identifier + 1) { touch.btn[a] = false; var b = tl.querySelector('[data-act="' + a + '"]'); if (b) b.classList.remove('on'); }
+        if (h) { h.el.classList.remove('on'); delete touch.held[t.identifier]; }
       }
     }
     tl.addEventListener('touchend', end); tl.addEventListener('touchcancel', end);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) dropTouches(); });
   }
+  // a mission starts: nothing is still held from the last one
+  I.reset = function () { keys = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); };
 
   // ------------------------------------------------------------------ once a frame
   var _sx = 0, _sy = 0;
@@ -163,7 +176,8 @@
     prev = now; now = I.now = {};
     var k;
     for (k in keys) if (keys[k]) now[k] = true;
-    for (k in touch.btn) if (touch.btn[k]) now[k] = true;
+    for (k in touch.held) now[touch.held[k].act] = true;
+    if (touch.aim) now.aim = true;
     if (mouseAim) now.aim = true;
     if (kbSprint && now.up) now.sprint = true;
 
@@ -176,9 +190,10 @@
     if (touch.stick) {
       var dx = touch.stick.x - touch.stick.x0, dy = touch.stick.y - touch.stick.y0, l2 = Math.hypot(dx, dy), m = Math.min(1, l2 / 55);
       mx = l2 ? dx / l2 * m : 0; my = l2 ? -dy / l2 * m : 0;
-      if (l2 > 75) now.sprint = true;
-      I.lastDevice = 'touch';
+      if (l2 > 75 && !touch.aim) now.sprint = true;   // (aiming, a thumb pushed too far just runs)
     }
+    // driving by touch: the stick only steers, the pedals are buttons
+    if (I.lastDevice === 'touch' && RP.G.player && RP.G.player.vehicle) { my = (now.go ? 1 : 0) - (now.stop ? 1 : 0); now.sprint = false; }
 
     var pads = navigator.getGamepads ? navigator.getGamepads() : [], gp = null;
     for (var i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; }

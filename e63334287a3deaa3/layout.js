@@ -39,7 +39,7 @@
  *   Back Room page and the home page's copy: party (the Party panel, party.js), online (the Online panel,
  *   social.js), daily (a Daily Puzzles card, .gc-daily, if the page has one: it hasn't since every puzzle got a
  *   tile, and an old saved order that names it still loads), one per genre section (<section class="gs gs-<name>"> inside
- *   section.br-games, so a new section is picked up by itself: cars, shooters, parkour, partygames, puzzles, arcade, horror) and
+ *   section.br-games, so a new section is picked up by itself: cars, shooters, parkour, partygames, puzzles, sports, fighting, arcade, horror) and
  *   leaderboards (leaderboard.js).
  *   Phone page: party, online, every GROUPS row (its <h3> and tile grid; id "m-" + the row's name in lowercase
  *   with dashes, "daily" for a row that is only the Daily Puzzles tile, which the page no longer has) and leaderboards. A mode heading (Puzzles, Parkour…) is shown
@@ -675,7 +675,7 @@
       t = h ? h.textContent : 'Daily Puzzles'; s = 'Today’s puzzles and your streak'; cls = 'gs-puzzles';
       ic.innerHTML = svg(ICONS.daily, 21);
     } else {
-      var sec = b[id][0], h2 = sec.querySelector('.gs-head h2'), n = sec.querySelector('.gs-n'), p = sec.querySelector('.gs-tt p'), gi = sec.querySelector('.gs-ic svg');
+      var sec = b[id][0], h2 = sec.querySelector('.gs-head h2'), n = sec.querySelector('.gs-n'), p = sec.querySelector('.gs-tt p'), gi = sec.querySelector('.gs-ic svg') || doc.querySelector('.gs-nav [data-go="gs-' + id + '"] svg');
       t = h2 ? h2.textContent : id; s = (n ? (id === 'puzzles' && puzNText ? puzNText : n.textContent) : '') + (p ? (n ? ' · ' : '') + p.textContent : '');
       if (id === 'puzzles' && work.indexOf('daily') >= 0 && work[work.indexOf('puzzles') - 1] !== 'daily') s = s.replace(/\s*\+\s*daily/i, '');
       cls = 'gs-' + id;
@@ -1034,10 +1034,10 @@
     var btns = Array.prototype.slice.call(nav.querySelectorAll('[data-go]'));
     if (!btns.length) return;
     function secOf(b) { var h = byId(b.getAttribute('data-go')); return h && h.closest('section.gs'); }
-    function count() {   // li.ga-it: the Archive's rows (archive.js)
+    function count() {   // li.ga-it: the Archive's rows (archive.js); .al-it: the All tab's tiles (gamesearch.js)
       btns.forEach(function (b) {
         var s = secOf(b), sm = b.querySelector('small'); if (!s || !sm) return;
-        var n = s.querySelectorAll('article.gc, article.pz, li.ga-it').length; if (sm.textContent !== String(n)) sm.textContent = String(n);
+        var n = s.querySelectorAll('article.gc, article.pz, li.ga-it, .al-it').length; if (sm.textContent !== String(n)) sm.textContent = String(n);
         sm.setAttribute('data-noi18n', '');
       });
     }
@@ -1049,8 +1049,8 @@
     // starred a game, and on the first game type while they haven't (an empty tab is no way to start).
     var favTab = btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-favs'; })[0], favN = 0;
     try { var fv = JSON.parse(localStorage.getItem('br:favs') || '[]'); favN = Array.isArray(fv) ? fv.length : 0; } catch (e) {}
-    // New (newest.js) comes next but isn't where the page starts: it opens on the first game type, as before.
-    var first = favTab && favN ? favTab : btns.filter(function (b) { return b !== favTab && b.getAttribute('data-go') !== 'gs-new'; })[0] || btns[0];
+    // New (newest.js) and All (gamesearch.js) come next but aren't where the page starts: it opens on the first game type.
+    var first = favTab && favN ? favTab : btns.filter(function (b) { return b !== favTab && b.getAttribute('data-go') !== 'gs-new' && b.getAttribute('data-go') !== 'gs-all'; })[0] || btns[0];
     if (favTab && favN) { kept = 'favs'; try { localStorage.setItem(TAB_KEY, kept); } catch (e) {} }
     else if (favTab && kept === 'favs') { kept = ''; try { localStorage.removeItem(TAB_KEY); } catch (e) {} }
     show(btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-' + kept; })[0] || first);

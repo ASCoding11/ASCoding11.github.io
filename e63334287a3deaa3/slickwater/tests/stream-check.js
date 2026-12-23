@@ -48,6 +48,7 @@ const clean = (e) => e.filter((t) => !/fonts|ERR_|404|GPU stall/.test(t));
   const trip = await p.evaluate(() => {
     const info = SW.R.renderer.info.memory, keep = SW.TUNING.stream.keep, cap = (2 * keep + 1) * (2 * keep + 1);
     const home = () => { SW.stream.prime(900, 900); cam(40, 2, 40, 100, 2, 100); SW.stream.prime(40, 40); settle(); return seeAll(); };
+    cam(480, 30, 60, 480, 0, -40); SW.stream.prime(480, 60); __sw.step(1); cam(480, 30, 940, 480, 0, 1010); SW.stream.prime(480, 940); __sw.step(1);      // the harbour and the parasols are only sent to the graphics card once they are seen
     const g0 = home(), l0 = SW.stream.loaded; let maxLoaded = 0, holes = 0, maxPending = 0, frames = 0;
     const leg = (x0, z0, x1, z1) => { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.6);      // 0.6 m a frame is 36 m/s
       for (let k = 1; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, z = z0 + (z1 - z0) * k / n; SW.R.camera.position.set(x, 2, z);
@@ -57,12 +58,14 @@ const clean = (e) => e.filter((t) => !/fonts|ERR_|404|GPU stall/.test(t));
     return { g0: g0, g1: g1, gBack: gBack, lBack: lBack, gFar: gFar, l0: l0, l1: SW.stream.loaded, maxLoaded: maxLoaded, cap: cap, holes: holes, maxPending: maxPending, frames: frames, stats: SW.stream.stats };
   });
   check(trip.g1 === trip.g0 && trip.l1 === trip.l0, 'round trip: geometry count returns to where it was', { before: trip.g0, far: trip.gFar, after: trip.g1, loaded: trip.l1 });
-  check(trip.gBack === trip.lBack + 2 && trip.g0 === trip.l0 + 2, 'geometries alive = chunks loaded + the backdrop + the sky dome', { geometries: trip.gBack, loaded: trip.lBack });
+  check(trip.gBack === trip.lBack + 5 && trip.g0 === trip.l0 + 5, 'geometries alive = chunks loaded + the backdrop + the harbour + the parasols + the sky dome + the traffic light lenses', { geometries: trip.gBack, loaded: trip.lBack });
   check(trip.maxLoaded <= trip.cap, 'never more chunks than the keep range allows', { max: trip.maxLoaded, cap: trip.cap });
   check(trip.holes === 0, 'driving at 36 m/s never outruns the stream', { holes: trip.holes, maxPending: trip.maxPending, frames: trip.frames });
   const st = trip.stats;
   check(st.dropped === 0, 'no geometry dropped (build buffers big enough)', st.dropped);
-  check(st.tris / st.builds < 6000, 'average triangles a chunk under 6000', { avg: Math.round(st.tris / st.builds), max: st.maxTris });
+  // a chunk holds a full shape (drawn within 30 m) and a plain one (from there on): most chunks in view are the plain one
+  check(st.trisFar / st.builds < 6000, 'average triangles a chunk seen from a distance under 6000', { avg: Math.round(st.trisFar / st.builds), withDetail: Math.round(st.tris / st.builds) });
+  check(st.maxTris < 30000, 'no chunk over 30,000 triangles with all its detail', { max: st.maxTris });
   console.log('info build ms a chunk: avg ' + (st.ms / st.builds).toFixed(2) + ', worst chunk ' + st.maxChunkMs.toFixed(2) + ', worst single step ' + st.maxStepMs.toFixed(2) + ' kind ' + st.maxStepKind + ' (budget ' + 1.5 + ' a frame); backdrop triangles ' + st.backdropTris);
   // 8. every chunk of the city builds, and its triangles stay sensible
   const all = await p.evaluate(() => { let worst = 0, sum = 0, n = 0; const s = SW.stream, st = s.stats; for (let j = 0; j <= SW.city.N; j += 5) for (let i = 0; i <= SW.city.N; i += 5) { const b0 = st.builds, t0 = st.tris; s.prime(i * 96 + 8, j * 96 + 8); } 

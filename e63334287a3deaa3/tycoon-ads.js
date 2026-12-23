@@ -3,10 +3,16 @@
  * The player chooses to watch (it is never forced), and only gets the reward if they watch to the end.
  *
  * REWARDS (per game, per day, counted in this browser; the day turns over at local midnight):
- *   boost   2x income for 1 hour            (core.addBoost('ad', 2, 3600); stacks with a bought boost and 2x Profits)
- *   cash    10 minutes of income, now       (core.grant(core.cashFor(600), 'ad'))
- *   any other kind: TycoonAds.watch(kind, fn) runs fn() after the ad, for a game's own offer, e.g. doubling the
- *   welcome-back earnings ('away'). LIMITS below caps each kind.
+ *   boost   2x on every sale for 3 minutes  (core.addBoost('ad', 2, BOOST); stacks with a bought boost and 2x Profits)
+ *   cash    2 minutes of income, now        (core.grant(core.cashFor(CASH, true), 'ad'); true: only what is really running in
+ *           this run, without boosts, where a game's packs count more than that)
+ *   away    25% more of what you earned while away (TycoonAds.AWAY; the game pays it: TycoonAds.watch('away', fn))
+ *   any other kind: TycoonAds.watch(kind, fn) runs fn() after the ad, for a game's own offer. LIMITS below caps each kind.
+ * Each is a third to a half of the smallest thing the shop sells of its kind (a 10-minute boost, a 5-minute Cash Bag; Idle Pro
+ * at least doubles away pay), so an ad helps and never replaces buying. A free player who watches every ad every day builds
+ * everything 10 to 25% sooner than one who watches none (shop/PRICING.md); 2x Profits alone saves about 40%. Until December
+ * 2026 they were an hour of 2x, 10 minutes of income and double the away pay, worth more than any pass but 2x Profits.
+ * No ad is offered in a new player's first minutes: core.settled(), where a game has it.
  *
  * HOW ADS ARE SERVED. Google AdSense "H5 Games Ads" (the Ad Placement API: adBreak({type: 'reward'})), on the site's
  * existing AdSense account (CLIENT, the same publisher id as ads.txt). That program is by application: Arjun applies
@@ -34,14 +40,15 @@
     test: false,                          // true: Google serves test ads (for checking the live page)
     CLIENT: 'ca-pub-1712937102765568'
   };
-  var LIMITS = { boost: 4, cash: 5, away: 3 };      // ads a day per game, per kind (others: 3)
+  var LIMITS = { boost: 3, cash: 3, away: 3 };      // ads a day per game, per kind (others: 3)
+  var BOOST = 180, CASH = 120, AWAY = 0.25;          // seconds of 2x; seconds of income; the share of the away pay added
   var KINDS = {
-    boost: { title: '2x income for 1 hour', ask: 'Watch a short ad to get 2x income for 1 hour?' },
-    cash: { title: '10 minutes of income', ask: 'Watch a short ad to get {m} right now?' },
-    away: { title: 'Double your earnings', ask: 'Watch a short ad to double what you earned while away?' }
+    boost: { ask: 'Watch a short ad to double every sale for 3 minutes?' },
+    cash: { ask: 'Watch a short ad to get {m} right now?' },
+    away: { ask: 'Watch a short ad to get 25% more of what you earned while away?' }
   };
   var KEY = 'tycoonads:v1';
-  var api = window.TycoonAds = { ADS: ADS, LIMITS: LIMITS };
+  var api = window.TycoonAds = { ADS: ADS, LIMITS: LIMITS, BOOST: BOOST, CASH: CASH, AWAY: AWAY };
   var G = null;                // { game, core, toast }
   var pending = null;          // the showAdFn Google gave us while a rewarded ad is ready
   var waiting = false, retryT = 0, retryMs = 20000, chosen = null, playing = false, scriptP = null;
@@ -97,7 +104,7 @@
         afterAd: function () { playing = false; emit('tycoon:ad', { playing: false }); },
         beforeReward: function (showAdFn) { pending = showAdFn; waiting = false; retryMs = 20000; refreshButtons(); },
         adDismissed: function () { chosen = null; say(L('No reward: the ad was closed early.')); },
-        adViewed: function () { var c = chosen; chosen = null; if (c) reward(c.kind, c.fn); },
+        adViewed: function () { var c = chosen; chosen = null; if (c) reward(c.kind, c.fn, c.min); },
         adBreakDone: function () { pending = null; waiting = false; playing = false; refreshButtons(); later(); }
       });
     });
@@ -106,14 +113,14 @@
 
   // ---------------------------------------------------------------- rewards
   function say(t) { if (G && G.toast) try { G.toast(t); return; } catch (e) {} toastEl(t); }
-  function value(kind) { if (kind !== 'cash' || !G) return 0; try { return Math.max(0, +G.core.cashFor(600) || 0); } catch (e) { return 0; } }
-  function reward(kind, fn) {
+  function value(kind) { if (kind !== 'cash' || !G) return 0; try { return Math.max(0, +G.core.cashFor(CASH, true) || 0); } catch (e) { return 0; } }
+  function reward(kind, fn, min) {   // min: the cash the prompt promised; income may have dropped while the ad played
     if (!G) return;
     count(kind);
     try {
       if (fn) fn();
-      else if (kind === 'boost') { G.core.addBoost('ad', 2, 3600); say(L('2x income for 1 hour!')); }
-      else if (kind === 'cash') { var v = value('cash'); G.core.grant(v, 'ad'); say(L('Ad reward: +{m}', { m: money(v) })); }
+      else if (kind === 'boost') { G.core.addBoost('ad', 2, BOOST); say(L('Every sale pays double for 3 minutes!')); }
+      else if (kind === 'cash') { var v = Math.max(value('cash'), min || 0); G.core.grant(v, 'ad'); say(L('Ad reward: +{m}', { m: money(v) })); }
     } catch (e) {}
     emit('tycoon:adreward', { kind: kind });
     refreshButtons();
@@ -160,9 +167,9 @@
   }, true);
 
   function ask(kind, fn) {
-    var k = KINDS[kind] || { ask: 'Watch a short ad for a reward?' }, txt = L(k.ask, { m: money(value(kind)) });
+    var k = KINDS[kind] || { ask: 'Watch a short ad for a reward?' }, min = value(kind), txt = L(k.ask, { m: money(min) });
     var o = showOv('<div class="ta-tv" aria-hidden="true">\uD83D\uDCFA</div><h2>' + esc(txt) + '</h2>' +
-      '<p>' + esc(L('{n} left today', { n: left(kind) })) + '</p>' +
+      '<p>' + (kind === 'boost' ? esc(L('It keeps counting down while you are away.')) + '<br>' : '') + esc(L('{n} left today', { n: left(kind) })) + '</p>' +
       '<div class="ta-row"><button type="button" class="ta-b" data-a="yes">' + esc(L('Watch ad')) + '</button><button type="button" class="ta-b alt" data-a="no">' + esc(L('No thanks')) + '</button></div>' +
       (practice() ? '<small class="ta-small">' + esc(L('Practice ad: real ads start when ads are switched on.')) + '</small>' : ''));
     o.addEventListener('click', function (e) {
@@ -171,7 +178,7 @@
       if (!b) return;
       closeOv();
       if (!ready(kind)) return;
-      chosen = { kind: kind, fn: fn || null };
+      chosen = { kind: kind, fn: fn || null, min: min };
       if (practice()) playPractice();
       else if (pending) { var show = pending; pending = null; refreshButtons(); try { show(); } catch (err) { chosen = null; } }
     });
@@ -189,12 +196,13 @@
     function done(ok) {
       closeOv(); playing = false; emit('tycoon:ad', { playing: false });
       var c = chosen; chosen = null;
-      if (ok && c) reward(c.kind, c.fn); else say(L('No reward: the ad was closed early.'));
+      if (ok && c) reward(c.kind, c.fn, c.min); else say(L('No reward: the ad was closed early.'));
     }
   }
 
   // ---------------------------------------------------------------- buttons
-  function ready(kind) { return on() && !playing && left(kind) > 0 && (practice() || !!pending); }
+  function settled() { try { return !G.core.settled || !!G.core.settled(); } catch (e) { return true; } }
+  function ready(kind) { return on() && !playing && left(kind) > 0 && settled() && (practice() || !!pending); }
   var last = '';
   function refreshButtons() {
     var els = document.querySelectorAll('[data-tycoon-ad]'), st = {}, any = false;
@@ -213,6 +221,8 @@
     e.preventDefault(); e.stopPropagation();
     api.watch(b.getAttribute('data-tycoon-ad') || 'boost');
   }, true);
+
+  document.addEventListener('backroom:lang', function () { refreshButtons(); });   // "4 left" in the new language
 
   // ---------------------------------------------------------------- API
   api.available = function () { return on(); };
@@ -233,15 +243,15 @@
 
   // ---------------------------------------------------------------- Spanish
   if (window.BackRoomLang) BackRoomLang.add({
-    '2x income for 1 hour': 'Ingresos x2 durante 1 hora', '10 minutes of income': '10 minutos de ingresos', 'Double your earnings': 'Duplica tus ganancias',
-    'Watch a short ad to get 2x income for 1 hour?': '¿Ver un anuncio corto para tener ingresos x2 durante 1 hora?',
+    'Watch a short ad to double every sale for 3 minutes?': '¿Ver un anuncio corto para que cada venta pague el doble durante 3 minutos?',
+    'It keeps counting down while you are away.': 'Sigue corriendo mientras no estás.',
     'Watch a short ad to get {m} right now?': '¿Ver un anuncio corto para recibir {m} ahora mismo?',
-    'Watch a short ad to double what you earned while away?': '¿Ver un anuncio corto para duplicar lo que ganaste mientras no estabas?',
+    'Watch a short ad to get 25% more of what you earned while away?': '¿Ver un anuncio corto para recibir un 25% más de lo que ganaste mientras no estabas?',
     'Watch a short ad for a reward?': '¿Ver un anuncio corto a cambio de un premio?',
     '{n} left today': 'Quedan {n} hoy', '{n} left': 'Quedan {n}', 'Watch ad': 'Ver anuncio', 'No thanks': 'No, gracias',
     'Practice ad: real ads start when ads are switched on.': 'Anuncio de práctica: los anuncios reales empiezan cuando se activen.',
     'Practice ad': 'Anuncio de práctica', 'Close (no reward)': 'Cerrar (sin premio)',
     'No reward: the ad was closed early.': 'Sin premio: el anuncio se cerró antes de terminar.',
-    '2x income for 1 hour!': '¡Ingresos x2 durante 1 hora!', 'Ad reward: +{m}': 'Premio del anuncio: +{m}'
+    'Every sale pays double for 3 minutes!': '¡Cada venta paga el doble durante 3 minutos!', 'Ad reward: +{m}': 'Premio del anuncio: +{m}'
   });
 })();

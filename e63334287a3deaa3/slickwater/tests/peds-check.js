@@ -300,6 +300,29 @@ function monitor() {                                    // runs in the page
   ok(r.full === r.cap && r.ejected && r.after === r.cap && r.state === 'flee' && r.inList, 'eject() with the streets full: the driver appears running and the count stays at the cap ' + JSON.stringify(r));
   ok(r.end === 'walk' && r.surface === 'walk', 'and the thrown-out driver ends up walking on a sidewalk');
 
+  // ---- the bodies (js/crowd.js): every look has its close shape, stands and walks on the ground and is the size of a person
+  const crowd = await page.evaluate(() => {
+    const K = SW.crowd, ks = Object.keys(K.LOOKS), out = { looks: ks.length, bad: [], tris: [0, 0] }, c = SW.R.camera; for (let i = 0; i < ks.length + 2; i++) { K.begin(1 / 60); K.end(); }
+    const col = (k) => SW.lin(SW.PAL[k]), dress = (b, k) => { const L = K.LOOKS[k], type = L.type || 'local', long = type === 'local' ? L.sleeves : SW.PED_TYPES[type].sleeves === 1; for (let id = 1; id < 4000; id++) { const p = { id: id, type: type, cTop: col('clothA'), cLegs: col('clothF'), cSkin: col('skinB'), cHair: col('ink'), cArm: null }; p.cArm = long ? p.cTop : p.cSkin; K.dress(b, p); if (b.look.id === k) return true; } return false; };
+    // where the shader puts every corner of a shape
+    const box = (geo, b) => { const P = geo.attributes.position, I = geo.attributes.fBone, W = geo.attributes.fWeight, B = geo.attributes.fPart, d = K.data, r = b.row * K.COLS * 4, bits = d[r + 51 * 4], o = { lo: 9, hi: -9, wide: 0, nan: 0 };
+      for (let i = 0; i < P.count; i++) { const m = B.getY(i); if (m && !(m & bits)) continue; let x = 0, y = 0, z = 0; for (let k = 0; k < 4; k++) { const w = W.getComponent(i, k); if (!w) continue; const q = r + I.getComponent(i, k) * 12, e = (a) => d[q + a * 4] * P.getX(i) + d[q + a * 4 + 1] * P.getY(i) + d[q + a * 4 + 2] * P.getZ(i) + d[q + a * 4 + 3]; x += w * e(0); y += w * e(1); z += w * e(2); }
+        if (!(x === x && y === y && z === z)) o.nan++; o.lo = Math.min(o.lo, y); o.hi = Math.max(o.hi, y); o.wide = Math.max(o.wide, Math.hypot(x - b.x, z - b.z)); } return o; };
+    const m = { x: 330, y: 0.04, z: 304, yaw: 0.7, pitch: 0, ph: 0, speed: 0, cycle: 1.4, arm: 0, state: 'walk', fall: 0, spin: 0 }, b = K.bodies[0];
+    for (const k of ks) {
+      if (!dress(b, k)) { out.bad.push(k + ' is never worn'); continue; } const L = K.LOOKS[k]; if (!L.geo) { out.bad.push(k + ' has no close shape'); continue; } if (L.geo.tris > 4200) out.bad.push(k + ' has ' + L.geo.tris + ' triangles'); out.tris = [Math.max(out.tris[0], L.geo.tris), K.plain.tris];
+      const see = (what, lo, hi, wide) => { for (const g of [L.geo, K.plain]) { const q = box(g, b), n = k + (g === K.plain ? ' (plain) ' : ' ') + what; if (q.nan || q.lo < lo[0] || q.lo > lo[1] || q.hi < hi[0] || q.hi > hi[1] || q.wide > wide) out.bad.push(n + ' ' + JSON.stringify(q)); } };
+      const go = (n, o) => { Object.assign(m, { speed: 0, arm: 0, state: 'walk', pitch: 0, fall: 0 }, o); for (let i = 0; i < n; i++) { m.ph += m.speed / 60 * Math.PI * 2 / m.cycle; m.x += Math.sin(m.yaw) * m.speed / 60; m.z += Math.cos(m.yaw) * m.speed / 60; K.begin(1 / 60); K.put(b, m); } };
+      m.x = 330; m.z = 304; go(30, {}); see('standing', [0.0, 0.09], [1.6, 2.0], 0.62); for (let i = 0; i < 6; i++) { go(9, { speed: 1.3 }); see('walking', [-0.02, 0.11], [1.55, 2.0], 0.95); }
+      go(40, { arm: 1, state: 'report' }); see('on the phone', [0.0, 0.09], [1.6, 2.0], 0.7); go(20, { state: 'down', pitch: -Math.PI / 2 }); see('lying down', [-0.06, 0.12], [0.3, 0.8], 1.6); for (let i = 1; i < 6; i++) { go(6, { state: 'getup', fall: 1 - i / 6, pitch: -Math.PI / 2 * (1 - i / 6) }); see('getting up', [-0.09, 0.12], [0.5, 2.0], 1.5); }
+    }
+    // close up from T.nearIn, never more than T.nearMax of them, and everybody in view is drawn exactly once
+    K.begin(0); K.bodies.slice(0, 14).forEach((q, i) => { dress(q, ks[i % ks.length]); q.snap = true; }); c.position.set(330, 1.7, 300); c.lookAt(330, 1.2, 310); c.updateMatrixWorld(true); K.begin(0); K.bodies.slice(0, 14).forEach((q, i) => { Object.assign(m, { x: 327 + (i % 7), z: 305 + (i < 7 ? 0 : 25), speed: 0, state: 'walk', pitch: 0, arm: 0 }); K.put(q, m); }); K.end();
+    out.lod = { near: K.stats.near, far: K.stats.far, first: K.bodies.slice(0, 7).filter((q) => q.near).length, max: K.TUNING.nearMax }; return out;
+  });
+  ok(crowd.looks >= 13 && crowd.bad.length === 0, crowd.looks + ' looks, each in its close shape (at most ' + crowd.tris[0] + ' triangles) and the plain one (' + crowd.tris[1] + '), stand, walk, phone and lie down on the ground ' + JSON.stringify(crowd.bad.slice(0, 4)));
+  ok(crowd.lod.first === 7 && crowd.lod.near === 7 && crowd.lod.near + crowd.lod.far === 14, 'seven people close by wear the close shape, seven further off the plain one ' + JSON.stringify(crowd.lod));
+
   const e1 = await page.evaluate(() => SW.errors.slice());
   ok(e1.length === 0, 'no system errors ' + JSON.stringify(e1).slice(0, 300));
   await browser.close();

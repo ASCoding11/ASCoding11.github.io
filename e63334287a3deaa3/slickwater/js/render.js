@@ -32,7 +32,7 @@
     detailFar: 150         // m, distance at which fine surface detail has faded out
   };
   /* Surface kinds written per vertex by stream.js, vehicle.js and player.js (0 = no detail). */
-  R.SURF = { plain: 0, asphalt: 1, paving: 2, plaster: 3, brick: 4, glass: 5, roof: 6, grass: 7, water: 8, metal: 9, lamp: 10, rubber: 11, marking: 12, leaf: 13, sand: 14, cladding: 15 };
+  R.SURF = { plain: 0, asphalt: 1, paving: 2, plaster: 3, brick: 4, glass: 5, roof: 6, grass: 7, water: 8, metal: 9, lamp: 10, rubber: 11, marking: 12, leaf: 13, sand: 14, cladding: 15, pane: 16, chrome: 17, satin: 18, window: 19, louver: 20 };
   const mats = {};
   const U = { uTime: { value: 0 } };            // shared shader uniforms
   /* A shared flat-shaded material for one palette colour. Use these (or SW.R.vc for merged, vertex-coloured
@@ -44,9 +44,9 @@
   };
   /* Car paint: a glossy clear-coated look on High (reflects the sky), the plain material on Low. */
   R.paint = (key) => {
-    if (SW.low) return R.mat(key);
+    if (SW.low) return R.mat(key, { flatShading: false });
     const id = 'paint:' + key;
-    if (!mats[id]) mats[id] = new THREE.MeshStandardMaterial({ color: SW.lin(SW.PAL[key] || key), roughness: 0.28, metalness: 0.32, flatShading: true, envMapIntensity: 1.25 });
+    if (!mats[id]) mats[id] = new THREE.MeshStandardMaterial({ color: SW.lin(SW.PAL[key] || key), roughness: 0.28, metalness: 0.32, envMapIntensity: 1.25 });
     return mats[id];
   };
 
@@ -135,10 +135,25 @@
     }
     else if (sId < 13.5) {                                            // leaves: clumps of light and shade
       float n = swF(vWP.xz * 1.3 + vWP.y * 0.9);
-      diffuseColor.rgb *= vec3(0.86 + n * 0.3, 0.9 + n * 0.25, 0.88 + n * 0.12);
-      swRough = 0.85;
+      vec3 an = abs(vWN), aw = pow(an, vec3(4.0)); aw /= aw.x + aw.y + aw.z;      // leaves from the side each face is seen from, so they never stretch
+      float leafy = 1.0 - smoothstep(6.0, 45.0, swDist);
+      float l = (swN(vWP.zy * 7.0) * 0.55 + swN(vWP.zy * 17.0) * 0.45) * aw.x + (swN(vWP.xz * 7.0) * 0.55 + swN(vWP.xz * 17.0) * 0.45) * aw.y + (swN(vWP.xy * 7.0) * 0.55 + swN(vWP.xy * 17.0) * 0.45) * aw.z;
+      diffuseColor.rgb *= vec3(0.86 + n * 0.3, 0.9 + n * 0.25, 0.88 + n * 0.12) * (1.0 + (smoothstep(0.28, 0.66, l) - 0.6) * 0.62 * leafy);
+      swRough = 0.8;
     }
     else if (sId < 14.5) { float n = swF(xz * 1.1); diffuseColor.rgb *= 0.94 + (n - 0.5) * 0.14 + (swN(xz * 14.0) - 0.5) * 0.06 * swNear; swRough = 0.95; }
+    else if (sId < 15.5) { }
+    else if (sId < 16.5) { swRough = 0.05; swMetal = 0.8; }           // car windows
+    else if (sId < 17.5) { swRough = 0.2; swMetal = 0.9; }             // chrome and bright rims
+    else if (sId < 18.5) { swRough = 0.42; swMetal = 0.45; }           // painted or brushed metal
+    else if (sId < 19.5) {                                            // a framed window: glass with a dim room behind, no mullions of its own
+      float lit = smoothstep(0.32, 0.5, dot(vColor.rgb, vec3(0.3, 0.59, 0.11)));
+      diffuseColor.rgb *= 0.5; swEmit = vColor.rgb * lit * 0.3; swRough = 0.07; swMetal = 0.6;
+    }
+    else if (sId < 20.5) {                                            // slats: blinds, shutters, roller doors, grilles
+      float f = fract(vWP.y / 0.1), s = smoothstep(0.0, 0.3, f) * (1.0 - smoothstep(0.82, 1.0, f));
+      diffuseColor.rgb *= mix(0.84, 0.62 + 0.42 * s, swNear); swRough = 0.62;
+    }
   `;
   const FRAG_WATER_NORMAL = `
     if (abs(vSurf - 8.0) < 0.5) {
@@ -149,7 +164,7 @@
     }
   `;
   function detailMaterial() {
-    const m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.85, metalness: 0, envMapIntensity: TR.envIntensity });
+    const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, envMapIntensity: TR.envIntensity });
     m.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = U.uTime;
       sh.vertexShader = sh.vertexShader
@@ -169,7 +184,7 @@
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += swEmit;');
       if (sh.fragmentShader.indexOf('roughnessFactor = swRough') < 0 || sh.fragmentShader.indexOf('totalEmissiveRadiance += swEmit') < 0) SW.errors.push('render: detail shader patch did not apply');
     };
-    m.customProgramCacheKey = () => 'sw-detail-1';
+    m.customProgramCacheKey = () => 'sw-detail-4';
     return m;
   }
 
@@ -240,11 +255,11 @@
     sun.castShadow = !SW.low; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
     const c = sun.shadow.camera; c.left = c.bottom = -60; c.right = c.top = 60; c.near = 1; c.far = 260; c.updateProjectionMatrix();
     sc.add(sun); sc.add(sun.target);
-    R.sky = new THREE.Mesh(new THREE.SphereGeometry(TR.skyR, 32, 16), skyMaterial(!SW.low));
+    R.sky = new THREE.Mesh(new THREE.SphereGeometry(TR.skyR, 16, 8), skyMaterial(!SW.low));      // coarse on purpose: its shader works from the direction of each pixel, so it looks the same however few triangles it has
     R.sky.frustumCulled = false; R.sky.renderOrder = -10; R.sky.name = 'sw-sky'; sc.add(R.sky);
     /* merged, vertex-coloured static geometry (a chunk of city) draws with this one material: colours are written
        into the 'color' attribute as linear values (SW.lin), the surface kind into 'surf' (R.SURF) */
-    if (SW.low) R.vc = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+    if (SW.low) R.vc = new THREE.MeshLambertMaterial({ vertexColors: true });
     else {
       try { sc.environment = makeEnv(r); } catch (e) { SW.errors.push('render: environment map ' + e); }
       R.vc = detailMaterial();

@@ -10,19 +10,27 @@
      and when play starts nothing keeps the focus, so Space and Enter go to the game and not to a button left behind. */
   function show(name) { const lobby = MO.mp && name === 'title'; if (lobby) name = '';      // Versus (mp.js) has a lobby where the campaign has its title
     screens.forEach((s) => $(s).classList.toggle('on', s === name)); MO.screen = lobby ? 'title' : name;
-    let b = $(MAIN[name]); if (b && b.hidden) b = $('b-again');
+    if (name === 'title') $('b-cont').hidden = !M.saved();
+    let b = $(name === 'title' && M.saved() ? 'b-cont' : MAIN[name]); if (b && b.hidden) b = $('b-again');
+    if (name === 'title' && !MO.mp) $('t-menu').querySelectorAll('.btn').forEach((x) => x.classList.toggle('sel', x === b));      // (the lit bar on a touch screen, which takes no focus)
     if (b && !MO.touch) setTimeout(() => { if (MO.screen === name) b.focus({ preventScroll: true }); }, 60);
     else if (!name && document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
     if (MO.mp) MO.mp.screen(lobby ? 'lobby' : name); }
+  MO.menu = { show: show, screens: screens, MAIN: MAIN };      // (the Locker, js/locker.js, adds its own screen)
   const bootStep = (p, t) => { $('boot-bar').style.width = (p * 100) + '%'; if (t) $('boot-sub').textContent = MO.T(t); };
-  const later = (fn) => new Promise((res) => setTimeout(() => { fn(); res(); }, 30));
+  const later = (fn) => new Promise((res, rej) => setTimeout(() => { try { fn(); res(); } catch (e) { rej(e); } }, 30));      // (rej: until December 2026 a step that failed was never heard of, and the page sat at "Building the hamlet" for good)
 
   async function boot() {
     try {
       $('logo').textContent = MO.GAME_NAME; document.title = MO.GAME_NAME;
       const canvas = $('view');
+      // the browser can take the graphics away (a phone short of memory, a driver that restarted): the textures were drawn there
+      // when the page opened, so only a reload brings them back. Stop, and say so (December 2026: the picture just froze)
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); M.lost = true; if (M.state === 'play' || M.state === 'intro') pause(true); MO.input.active = false; MO.input.unlock();
+        $('x-line').textContent = MO.T(!MO.mp && M.hasCp && M.hasCp() ? 'Your device took back the graphics memory the game was using. Reload the page to carry on; your last checkpoint is kept.' : 'Your device took back the graphics memory the game was using. Reload the page to carry on.'); $('glost').classList.add('on'); $('b-reload').focus(); });
+      $('b-reload').addEventListener('click', () => location.reload());
       const def = MO.missions.pick(); if (!MO.mp) { MO.save.last = def.id; MO.store(); } titleText(def);
-      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, 'Raising the storm'); });
+      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, !def.mood || /^(night|snow)/.test(def.mood) ? 'Raising the storm' : 'Building the map'); });
       await later(() => { MO.level.build(def); bootStep(0.7, 'Building the map'); });
       await later(() => { MO.fx.init(); MO.fx.setDry(MO.props.dry); MO.weapon.init(); MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.95, 'Checking the weapon'); });
       await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); ui();
@@ -30,8 +38,9 @@
         const v = MO.missions.current.views[0], tmp = ['r', 's', 'f'].map((k, i) => MO.enemies.actor(k, v[3] + i * 0.8, v[5])); MO.R.camera.position.set(v[0], v[1], v[2]); MO.R.camera.lookAt(v[3], v[4], v[5]); MO.R.camera.updateMatrixWorld();
         MO.R.warm(); tmp.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
         let ok = false; try { ok = localStorage.getItem('ironveil:terms') === '1'; } catch (e) {}
-        M.state = 'title'; show(ok ? 'title' : 'note'); $('boot').classList.add('done'); requestAnimationFrame(frame); });
-    } catch (e) { MO.errors.push(String(e && e.stack || e)); $('boot-sub').textContent = 'Could not start: ' + (e && e.message || e); console.error(e); }
+        M.state = 'title'; show(ok ? 'title' : 'note'); $('boot').classList.add('done'); requestAnimationFrame(frame); MO.emit('ready'); });
+    } catch (e) { MO.errors.push(String(e && e.stack || e)); const s = $('boot-sub'), b = document.createElement('button'); s.textContent = MO.T('The game could not start on this device. Reload the page to try again; closing other tabs can help.');
+      b.className = 'btn go'; b.textContent = MO.T('Reload the page'); b.addEventListener('click', () => location.reload()); s.appendChild(b); console.error(e); }      // (what went wrong is in the console and MO.errors)
   }
 
   let deployT = 0;      // a deploy is fading in: a second click (a double-click on Deploy or Retry) must not start the mission twice
@@ -63,7 +72,13 @@
     if (deployT) { clearTimeout(deployT); deployT = 0; $('fade').classList.remove('on'); }      // (Retry, then Quit before the fade is over: quitting wins)
     if (MO.cine && MO.cine.on) { M.state = 'title'; MO.cine.stop(true); }
     M.state = 'title'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); MO.R.hideWeapon = true; MO.enemies.clear(); MO.squad.clear(); MO.audio.pause(false); MO.audio.setMusic(false); MO.audio.setRain(0.5); MO.audio.setIntensity(0); show('title'); }
-  MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; MO.input.unlock(); show(s); });
+  MO.on('state', (s) => { MO.hud.show(false); MO.input.active = false; const end = s === 'done' && !MO.mp && !MO.params.has('nocine') && MO.missions.current.num === MO.missions.list.length;
+    if (end && ending(() => { MO.input.unlock(); show('done'); })) return;      // (the last mission: the film that closes the campaign, then the grade)
+    MO.input.unlock(); show(s); });
+  /* the closing film (story.js 'end'), over the last mission's own world; false if there is none. M.state stays 'cine' while it runs */
+  function ending(then) { const f = MO.cine && MO.cine.films.end; if (!f || MO.cine.on) return false; const back = M.state;
+    MO.hud.clock(''); MO.enemies.clear(); MO.squad.clear(); MO.audio.setIntensity(0); M.state = 'cine'; show('');
+    MO.cine.play(f, () => { if (M.state !== 'cine') return; M.state = back; then(); last = performance.now(); }); return true; }
 
   function titleText(def) {
     $('t-num').textContent = 'M' + def.num; $('t-title').textContent = MO.T(def.title); $('t-place').textContent = MO.T(def.place); $('t-line').textContent = MO.T(def.line);
@@ -88,7 +103,7 @@
     for (const d of C.list) { const open = C.unlocked(d), ch = ST.chapters[d.id]; if (!ch) continue;
       const e = add(open ? (d === C.current ? 'cur' : '') : 'lock', 'M' + d.num, open ? MO.T(d.title) + '  ·  ' + MO.T(d.place) : MO.T('Locked'), open ? MO.T(ch.before) + (C.rec(d.id).done ? ' ' + MO.T(ch.after) : '') : MO.T('Finish the mission before it to read on.'));
       if (d === C.current) setTimeout(() => { try { e.scrollIntoView({ block: 'nearest' }); } catch (x) {} }, 80); }
-    $('b-ywatch').hidden = !(MO.cine && MO.cine.films[C.current.id]);
+    $('b-ywatch').hidden = !(MO.cine && MO.cine.films[C.current.id]); $('b-yend').hidden = !(MO.cine && MO.cine.films.end && C.current.num === C.list.length && C.rec(C.current.id).done);
     resetArm(false);
     show('story');
   }
@@ -99,7 +114,7 @@
   let resetT = 0;
   function resetArm(on) { const b = $('b-yreset'); if (!b) return; clearTimeout(resetT); resetT = 0; b.classList.toggle('arm', on); b.textContent = MO.T(on ? 'Press again to erase all progress' : 'Reset the story'); if (on) resetT = setTimeout(() => resetArm(false), 4000); }
   function resetStory() { if (!$('b-yreset').classList.contains('arm')) { resetArm(true); return; }
-    const first = MO.missions.list.slice().sort((a, b) => a.num - b.num)[0]; MO.save.missions = {}; MO.save.seen = {}; go(first.id); }
+    const first = MO.missions.list.slice().sort((a, b) => a.num - b.num)[0]; MO.save.missions = {}; MO.save.seen = {}; delete MO.save.cp; go(first.id); }
   function go(id) { MO.save.last = id; MO.store(); const u = new URL(location.href); u.searchParams.set('m', id); location.href = u.toString(); }
   /* the controls, written out for the chosen key layout: the Controls card in full, the title a short list */
   function keyRows() {
@@ -110,7 +125,7 @@
       mac ? ['Left Control (hold) or W twice', 'Sprint', 'Sprint'] : ['Shift (hold) or W twice', 'Sprint', 'Sprint'],
       ['Space', 'Jump', 'Jump'], ['C', 'Crouch (toggle); while sprinting: slide', 'Crouch'], ['Z', 'Prone (toggle)', ''], ['R', 'Reload (automatic when empty)', 'Reload'],
       ['E', 'Hold to plant a charge', 'Plant charge'], ['F', 'Melee: silent, kills from behind', 'Melee'], ['G', 'Throw a grenade', 'Grenade'], ['T', 'Inspect weapon', ''], ['M', 'Map', 'Map'],
-      ['1 / 2 / Q', 'Switch weapon (the mouse wheel too)', 'Switch'], ['V', 'Ping a spot', ''], ['Tab / Caps Lock', 'Status', ''], ['Esc', 'Pause', '']];
+      ['1 / 2 / Q', 'Switch weapon (the mouse wheel too)', 'Switch'], ['V', 'Ping a spot', ''], ['Tab / Caps Lock', 'Status', ''], ['Esc', 'Pause', '']].filter((r) => !MO.mp || (r[0] !== 'E' && r[0] !== 'Z'));      // (Warzone: nothing to plant, and nobody lies down)
   }
   function keyLists() {
     const ctl = $('ctl-list'), tk = $('t-keys'); ctl.textContent = ''; tk.textContent = '';
@@ -120,19 +135,26 @@
   function ui() {
     const S = MO.settings, on = (id, fn) => $(id).addEventListener('click', fn);
     on('b-accept', () => { try { localStorage.setItem('ironveil:terms', '1'); } catch (e) {} show('title'); });
-    on('b-deploy', () => deploy(false)); on('b-again', () => deploy(false)); on('b-retry', () => deploy(true)); on('b-restart', () => { MO.audio.pause(false); deploy(false); });
+    on('b-deploy', () => deploy(false)); on('b-again', () => deploy(false)); on('b-retry', () => deploy(true));
+    on('b-cont', () => { if (!deployT) deploy(M.resume()); });
+    // a button that would throw play away asks first: one press changes its words, a second within 4 s does it (`when`: only if there is something to lose)
+    const sure = (id, ask, when, fn) => { const b = $(id); let t = 0, t0 = 0, was = ''; const off = () => { if (t) { clearTimeout(t); t = 0; b.classList.remove('arm'); b.textContent = was; } };
+      on(id, () => { if (!t && when()) { was = b.textContent; b.textContent = MO.T(ask); b.classList.add('arm'); t0 = performance.now(); t = setTimeout(off, 4000); return; } if (t && performance.now() - t0 < 300) return; off(); fn(); }); };
+    sure('b-restart', 'Press again to start over', () => M.time > 20, () => { MO.audio.pause(false); deploy(false); });
+    sure('b-quit', 'Press again to quit', () => !MO.mp && M.time > 20 && !M.hasCp(), toTitle);      // (past a checkpoint, Continue on the title brings you back to it)
     // full screen where the browser allows a page to do it (Android, iPad, computers); iPhone Safari doesn't, so it gets a tip
     const de = document.documentElement, canFull = !!(de.requestFullscreen || de.webkitRequestFullscreen), isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
     $('b-full').hidden = !canFull; $('p-tip').hidden = canFull || !MO.touch;
     const fullText = () => { $('b-full').textContent = MO.T(isFull() ? 'Exit full screen' : 'Full screen'); };
     on('b-full', () => { try { if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } } catch (e) {} setTimeout(() => { fullText(); if (!isFull()) $('p-tip').hidden = false; }, 500); });
     document.addEventListener('fullscreenchange', fullText); document.addEventListener('webkitfullscreenchange', fullText); fullText();
-    on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-yreset', resetStory); on('b-ywatch', () => deploy(false, false, true)); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
-    on('b-resume', () => pause(false)); on('b-quit', toTitle); on('b-dquit', toTitle); on('b-gquit', toTitle);
+    on('b-missions', missionList); on('b-story', storyCard); on('b-yclose', () => show('title')); on('b-yreset', resetStory); on('b-ywatch', () => deploy(false, false, true)); on('b-yend', () => { MO.audio.init(); MO.audio.setVolume(MO.settings.vol); ending(storyCard); }); on('b-mclose', () => show('title')); on('b-next', () => { const n = MO.missions.list.find((d) => d.num === MO.missions.current.num + 1); if (n) go(n.id); });
+    on('b-resume', () => pause(false)); on('b-dquit', toTitle); on('b-gquit', toTitle);
     const open = (which) => () => { back = MO.screen; show(which); };
     on('b-settings', open('settings')); on('b-psettings', open('settings')); on('b-controls', open('controls')); on('b-pcontrols', open('controls'));
+    addEventListener('keydown', (e) => { const b = e.key === 'Escape' && (MO.screen === 'settings' ? 'b-sclose' : MO.screen === 'controls' ? 'b-cclose' : ''); if (b) { e.preventDefault(); e.stopPropagation(); $(b).click(); } }, true);      // (Escape is Done here; it goes no further, or it would also close the pause menu behind)
     on('b-sclose', () => { MO.store(); show(back); }); on('b-cclose', () => show(back));
-    $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = S.blood;
+    $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = $('n-blood').checked = S.blood; if (MO.mp) { $('s-diff').closest('.row').hidden = true; $('pause').querySelector('h2').textContent = 'Menu'; }
     $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); });
     $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
@@ -146,9 +168,10 @@
     $('s-flash').checked = !!S.flash; $('s-flash').addEventListener('change', (e) => { S.flash = e.target.checked; MO.applyFeel(); MO.store(); });
     $('s-vibe-row').hidden = !(MO.touch && navigator.vibrate); $('s-vibe').checked = S.vibe !== false; $('s-vibe').addEventListener('change', (e) => { S.vibe = e.target.checked; MO.store(); if (S.vibe) MO.buzz(40); });      // (only where a phone can buzz)
     $('s-keys').addEventListener('change', (e) => { S.keys = e.target.value; MO.store(); keyLists(); MO.input.reset(); });
-    $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); $('s-blood').addEventListener('change', (e) => { S.blood = e.target.checked; });
+    $('s-auto').addEventListener('change', (e) => { S.autoReload = e.target.checked; MO.store(); }); for (const id of ['s-blood', 'n-blood']) $(id).addEventListener('change', (e) => { S.blood = $('s-blood').checked = $('n-blood').checked = e.target.checked; if (MO.mp) MO.mp.setBlood(S.blood); MO.store(); });      // (in Settings, and on the note before a first visit)
+    for (const id of ['s-sens', 's-fov', 's-vol', 's-mus', 's-inv', 's-bright']) $(id).addEventListener('change', MO.store);      // kept as soon as it is let go of, not only on Done
     document.querySelectorAll('.btn').forEach((b) => b.addEventListener('pointerenter', () => { if (MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); }));
-    document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && (M.state === 'play' || M.state === 'intro')) pause(true); if (MO.mp && MO.audio.ready) MO.audio.pause(document.hidden); });
     if (MO.mp) MO.mp.ui({ show: show, pause: pause, toTitle: toTitle, mark: () => { last = performance.now(); } });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply(document.body);
   }
@@ -156,7 +179,7 @@
   let tvi = 0, tvt = 0, pauseDrawn = 0;
   function frame(now, manual) {
     if (manual !== true) requestAnimationFrame(frame);
-    let dt; if (manual === true) dt = 0.033; else { dt = Math.max(0, Math.min(0.05, (now - last) / 1000 || 0.016)); last = now; } frames++;
+    let dt, late = 0; if (manual === true) dt = 0.033; else { const raw = Math.max(0, (now - last) / 1000 || 0.016); dt = Math.min(0.05, raw); late = Math.min(0.3, raw) - dt; last = now; } frames++;
     const P = MO.player, R = MO.R, I = MO.input, st = M.state;
     if (st === 'pause') { if (now - pauseDrawn > 250) { pauseDrawn = now; R.render(MO.time, 0); } return; }      // paused: the picture behind the menu is still, so draw it four times a second (for a resize), not sixty
     MO.time += dt;
@@ -165,7 +188,13 @@
       if (MO.mp && MO.mp.menu) { if (I.pauseP) pause(false); I.mx = I.my = I.lx = I.ly = 0; I.fire = I.aim = I.sprint = I.use = false; }      // (Versus: its menu is open, the world is not stopped)
       else if (I.pauseP && (st === 'play' || st === 'intro')) { I.endFrame(); pause(true); if (!MO.mp) return; }
       if (st === 'done') { I.mx = I.my = 0; I.fire = false; }
-      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt); MO.enemies.update(dt); if (MO.mp) MO.mp.update(dt); else { MO.squad.update(dt); M.update(dt); } if (st === 'play' || st === 'intro') MO.hud.update(dt);
+      P.update(dt); MO.weapon.update(dt); MO.actions.update(dt);
+      /* Warzone below 20 frames a second: the match doesn't wait for a slow computer, so you catch up in further steps of 0.05 s at
+         most (you, your gun and your grenades). Before, everyone else kept full speed while you walked and fired in slow motion. */
+      const mapP = I.mapP;      // (the catching up below clears the presses, and this one is read after it, by hud.js: without this the map key did nothing on a slow computer)
+      if (MO.mp && st === 'play') while (late > 0.001 && P.alive) { const h = Math.min(0.05, late); late -= h; MO.time += h; I.endFrame(); I.poll(h); if (MO.mp.menu) { I.mx = I.my = I.lx = I.ly = 0; I.sprint = I.use = false; } P.update(h); MO.weapon.update(h); MO.actions.update(h); }
+      I.mapP = mapP;
+      MO.enemies.update(dt); if (MO.mp) MO.mp.update(dt); else { MO.squad.update(dt); M.update(dt); } if (st === 'play' || st === 'intro') MO.hud.update(dt);
       I.endFrame();
     } else if (st === 'cine') {      // the film before a mission: the world runs (nobody sees you), the film moves the camera
       MO.cine.update(dt); if (M.state === 'cine') MO.enemies.update(dt); I.endFrame();

@@ -1,0 +1,261 @@
+/*
+ * Ines (GB.Hero): one body with a velocity and a lot of it.
+ *
+ *   ground  runs                  air   hangs where she is, facing where you look; stops slowly
+ *   leap    thrown, not flying    fly   goes where you look, but her way only follows her nose, and every hard turn is paid for in speed
+ *   chase   after somebody she has just sent through a building       drop  C held: falls like what she weighs (from high enough, a slam)
+ *   dash    a dodge               stun  she is the one going through the building        down  on the floor; hold on, and she gets up
+ *
+ * The simulation (step, 60 Hz) knows positions, speeds and timers. How it looks (draw) is worked out from those: springs for the lean, the
+ * lag of the legs, the bank, and which authored pose shows (poses.js). P.can says which powers have come: they come late (chapters).
+ */
+(function () {
+  'use strict';
+  var T = THREE, M = GB.M, G = GB.G, W = GB.W, F = GB.FX, Cam = GB.Cam, C = GB.Combat, B = GB.Bits, V3 = T.Vector3, Q4 = T.Quaternion, H = GB.TUNING.hero, FT = GB.TUNING.foot;
+  var UP = new V3(0, 1, 0), AX = new V3(1, 0, 0), AZ = new V3(0, 0, 1), v0 = new V3(), v1 = new V3(), v2 = new V3(), v3 = new V3(), q0 = new Q4(), q1 = new Q4(), q2 = new Q4(), HIP = .95;
+  var A = function () { return GB.Audio || { play: function () {}, at: function () {}, loop: function () { return { set: function () {}, stop: function () {} }; } }; };
+  var ALL = { leap: true, fly: true, boost: true, punch: true, hay: true, chase: true, grab: true, clap: true, slam: true, dodge: true };
+
+  GB.Hero = function (o) {
+    o = o || {}; var actor = GB.Chars.spawn('ines', {}); actor.isPlayer = true; actor.noHabits = true; GB.R.scene.add(actor.root); actor.fists = { l: 0, r: 0 };
+    var P = { kind: 'ines', actor: actor, pos: new V3(), pp: new V3(), vel: new V3(), cpos: new V3(), c: null, v: new V3(), dir: new V3(0, 0, 1), spd: 0, mode: 'ground', yaw: 0, hp: H.hp, hpMax: H.hp, hitR: .55, radius: H.radius, bank: 0, fast: 0, height: 0, dead: false, frozen: false, safe: 0, lagK: .022, mid: HIP,
+      can: Object.assign({}, o.can || ALL), skill: o.skill == null ? 1 : o.skill, str: 1, tear: o.tear || 0, hurtMark: 0, rises: 0, risesLeft: 4, held: null, riseK: 0, clapT: 0, dodgeT: 0, hurtT: 9, combo: 0, broken: 0 }; P.c = P.cpos;
+    var S = P.S = { coil: -1, atk: null, hay: -1, fireT: 0, lift: 0, stun: 0, dash: 0, dashD: new V3(), dashS: 0, chase: null, chaseT: 0, hard: 0, soft: 9, turn: 0, boomed: false, furrow: 0, bob: Math.random() * 9, slamV: 0, launchT: 0, fallT: 0, last: null, lastT: 9, chain: 0, combT: 9, buf: 0, wob: Math.random() * 9, throwT: 9, upT: 9, air: 0 };
+    var acc = new V3(), pv = new V3(), sx = { x: 0, v: 0 }, sz = { x: 0, v: 0 }, sb = { x: 0, v: 0 }, flyK = 0, boostK = 0, brakeK = 0, riseK = 0, bodyYaw = 0, rollA = 0, knockA = 0, tilt = new Q4(), PO = GB.Poses.P, AN = GB.Anim;
+    var hands = actor.handAt = { l: { p: new V3(), w: 0, q: new Q4(), qw: 0, pole: new V3() }, r: { p: new V3(), w: 0, q: new Q4(), qw: 0, pole: new V3() } };
+
+    // ---------------------------------------------------------------- how she is held in the air, mixed by hand
+    var airL = actor.layer('air', { rate: 5, smooth: false, pose: function (T1) {
+      AN.copy(T1, PO.hover); AN.mix(T1, PO.hoverB, .5 + .5 * Math.sin(S.bob * .9)); var fx = M.clamp(sz.x, -1, 1), sd = M.clamp(sx.x, -1, 1), n = 1 - flyK, bad = 1 - P.skill;
+      if (fx > .01) AN.mix(T1, PO.lagF, fx * n); else if (fx < -.01) AN.mix(T1, PO.lagB, -fx * n); if (sd > .01) AN.mix(T1, PO.lagR, sd * .8 * n); else if (sd < -.01) AN.mix(T1, PO.lagL, -sd * .8 * n);
+      if (riseK > .01) AN.mix(T1, P.can.fly ? PO.rise : PO.leap, riseK * n); if (flyK > .01) { AN.mix(T1, PO.cruise, flyK); if (boostK > .01) AN.mix(T1, PO.boost, boostK * flyK); }
+      if (bad > .02) { AN.mix(T1, PO.flailA, bad * .9 * M.sat(P.v.length() / 14)); AN.mix(T1, PO.flailB, bad * M.sat(P.v.length() / 14) * (.5 + .5 * Math.sin(S.bob * 7.3))); } if (brakeK > .01) AN.mix(T1, PO.brake, brakeK); } });
+    var act = {}; ['land3', 'crouchUp', 'coil', 'hayWind', 'slamUp', 'slamFall', 'slamDown', 'hoist', 'cradle', 'knock', 'brake', 'bear', 'sit'].forEach(function (n) { act[n] = actor.layer(n, { pose: PO[n], rate: 7 }); });
+    // down, and the way up: one layer that goes through its four poses as she holds on
+    var upL = actor.layer('up', { rate: 9, pose: function (T1) { var k = P.riseK * 3; AN.copy(T1, PO.flat); AN.mix(T1, PO.fours, M.smooth(k)); AN.mix(T1, PO.knee, M.smooth(k - 1)); AN.mix(T1, PO.crouchUp, M.smooth(k - 2)); } });
+    // a blow: wind-up, the blow, the follow-through. The wind-up slows as it goes back, the blow is over in three frames
+    var hitL = actor.layer('hit', { rate: 16, pose: function (T1) { var a = S.show; if (!a) return; if (a.t < a.tw) { AN.copy(T1, PO[a.a]); if (a.b0) AN.mix(T1, PO[a.b0], 1 - M.outCubic(a.t / a.tw)); } else { AN.copy(T1, PO[a.a]); AN.mix(T1, PO[a.b], M.smooth((a.t - a.tw) / a.ts)); } } });
+    function blow(a, b, tw, ts, hold) { S.show = { a: a, b: b, b0: S.show && S.show.on ? S.show.b : null, t: 0, tw: tw, ts: ts || .07, end: tw + (ts || .07) + (hold == null ? .2 : hold), on: true }; hitL.to = 1; hitL.rate = tw > .1 ? 12 : 22; }
+    function show(n, w, rate) { var l = act[n]; l.to = w; if (rate) l.rate = rate; }
+
+    // ================================================================ the simulation
+    P.place = function (x, y, z, yaw) { P.pos.set(x, y, z); P.pp.copy(P.pos); P.vel.set(0, 0, 0); P.v.set(0, 0, 0); P.cpos.set(x, y + HIP, z); P.yaw = bodyYaw = yaw || 0; P.dir.set(Math.sin(P.yaw), 0, Math.cos(P.yaw)); P.spd = 0; var g = W.floor(x, y + .5, z); P.mode = y - g.y < .3 && !g.water ? 'ground' : 'air'; if (P.mode === 'ground') P.pos.y = P.pp.y = g.y; S.hard = S.stun = S.dash = 0; S.atk = S.chase = null; S.coil = S.hay = -1; pv.set(0, 0, 0); actor._fresh = 3; airL.w = P.mode === 'ground' ? 0 : 1; actor.root.position.copy(P.pos); sx.x = sz.x = sb.x = 0; flyK = boostK = brakeK = 0; };
+    var fl = {}, wish = new V3(), mid = new V3(), mv = { r: H.radius, breakV: H.breakV, br: 1.25, cost: 2.3, float: .6 };
+    P.grounded = function () { return P.mode === 'ground'; };
+    function setMode(m) { if (P.mode === m) return; var was = P.mode; P.mode = m; if (m === 'fly') { P.dir.copy(P.vel.lengthSq() > 144 ? v0.copy(P.vel).normalize() : Cam.fwd); P.spd = Math.max(P.vel.length(), 14); S.boomed = false; S.flyT = 0; } if (m === 'ground') { S.coy = .12; } S.air = 0; GB.emit('heroMode', m, was); }
+    P.setMode = setMode;
+    function go(dt, br) { mid.copy(P.pos); mid.y += HIP; mv.breakV = P.noBreak ? 0 : H.breakV; mv.br = br || 1.25; var R = C.move(mid, P.vel, dt, mv); P.pos.copy(mid); P.pos.y -= HIP; if (R.n) smashed(R.n); return R; }
+    function smashed(n) { P.broken += n; Cam.shake(.10 + .03 * n); GB.haptic('hit', .6); GB.R.speed *= .6; A().at('wall', P.cpos, { vol: Math.min(1, .5 + n * .1), k: 3 }); GB.emit('smashed', n, P.cpos); }
+    function stick(dt) { var g = W.ground(P.pos.x, P.pos.z, P.pos.y, .5); if (P.pos.y - g.y > .55) { setMode(P.can.fly ? 'air' : 'leap'); P.vel.y = Math.min(0, P.vel.y); } else P.pos.y = P.pos.y < g.y ? M.damp(P.pos.y, g.y, 22, dt) : Math.max(g.y, P.pos.y - 9 * dt); P.height = 0; if (GB.Water && GB.Water.on && P.pos.y < GB.Water.level - .2) { setMode('air'); P.vel.y = 7; } }
+
+    function crack(k) { // the ground pays for the take-off
+      var p = P.pos, g = W.floor(p.x, p.y + .4, p.z, fl); if (p.y - g.y > 2.5) { F.ring(P.cpos.x, P.cpos.y, P.cpos.z, .5, 3 + 7 * k, .3, [.95, .96, 1], { n: v0.copy(P.vel).normalize(), a: .5 }); return; } if (g.water) { F.splash(p.x, g.y, p.z, 1 + 2 * k); return; }
+      C.impact(v1.copy(p), 0, 1, 0, .08 + .62 * k); B.shove(p, 4 + 9 * k, .35 + .4 * k); if (g.box && g.box.bld && k > .6) GB.City.hit(v1.copy(p).setY(p.y - 1), 2.2, null, { speed: 9 }); A().play(k > .4 ? 'leapL' : 'leapS', { vol: .6 + .4 * k }); Cam.kick(-.05 * k); Cam.punch(9 * k); GB.haptic('boom', k);
+    }
+    function touchdown(into) {
+      var p = P.pos, g = W.floor(p.x, p.y + .7, p.z, fl), was = P.mode; if (g.water) { F.splash(p.x, g.y, p.z, M.clamp(into / 14, .5, 4)); P.vel.y = Math.max(P.vel.y, 3); return; } var slam = was === 'drop' && P.can.slam && into > 32; setMode('ground'); p.y = g.y; S.soft = 0; P.vel.y = 0;
+      if (into < 13) { P.vel.multiplyScalar(.55); F.puff(p.x, p.y + .05, p.z, 3, { s0: .3, s1: 1.2, speed: 1.6 }); A().play('landS'); Cam.kick(-.02); return; }
+      var k = M.sat((into - 12) / 60); P.vel.multiplyScalar(slam ? 0 : .3); S.hard = slam ? .62 : .34 + .3 * k; S.hardP = slam ? 'slamDown' : 'land3'; C.impact(v1.copy(p), 0, 1, 0, slam ? .4 + .6 * k : k * .8); Cam.kick(-.10, 0, .02); Cam.shake(.3 + .5 * k); GB.haptic('land'); GB.hitstop(slam ? .09 : .03);
+      if (slam) { var r = H.slamR * (.65 + .6 * k); C.blast(v1.copy(p).setY(p.y + .5), r, H.slam * P.str * (.6 + .6 * k), { kind: 'slam', force: 34 + 26 * k }); B.shove(p, r + 4, .6 + .5 * k); GB.City.hit(v1.copy(p).setY(p.y + 1), 2 + 3.5 * k, null, { speed: 12 }); A().play('slam'); Cam.punch(9); } else if (k > .5) { B.shove(p, 8, .5); if (g.box && g.box.bld) GB.City.hit(v1.copy(p).setY(p.y - 1), 2.2, null, { speed: 8 }); }
+      GB.emit('landed', into, slam);
+    }
+    function bump(R) { // flat into something that did not break
+      if (R.sea || R.into < 6) return; v2.set(R.x, R.y, R.z); if (R.into > 24) { C.impact(mid, R.x, R.y, R.z, M.sat(R.into / 90)); P.vel.addScaledVector(v2, 7); P.vel.y += 2; if (P.mode === 'fly') { setMode('air'); } S.stun = .35 + .3 * M.sat(R.into / 80); S.stunFree = .3; P.spd = 0; GB.haptic('boom', .8); GB.emit('bonk', R.into); } else if (P.mode === 'fly') { var into = -P.dir.dot(v2); if (into > 0) { P.dir.addScaledVector(v2, into + .05).normalize(); P.spd *= 1 - Math.min(.5, into) * .4; } if (Math.random() < .3) F.puff(P.cpos.x, P.cpos.y, P.cpos.z, 1, { s0: .3, s1: 1.4 }); }
+    }
+
+    P.step = function (dt) {
+      var In = GB.In, ctl = !P.frozen && !P.dead && S.stun <= 0 && P.mode !== 'down', mx = ctl ? In.move.x : 0, my = ctl ? In.move.y : 0, on = function (a) { return ctl && In.down(a); }, hit = function (a) { return ctl && In.pressed(a); }, AU = P.auto; if (AU) { mx = AU.x || 0; my = AU.y || 0; on = function (a) { return !!AU[a]; }; hit = function (a) { var k = AU['_' + a]; AU['_' + a] = false; return !!k; }; }
+      P.pp.copy(P.pos); var cy = Cam.yaw, sn = Math.sin(cy), cs = Math.cos(cy), wl; wish.set(sn * my - cs * mx, 0, cs * my + sn * mx); wl = wish.length();
+      P.clapT -= dt; P.dodgeT -= dt; P.hurtT += dt; P.safe -= dt; S.soft += dt; S.bob += dt; S.wob += dt; S.lift -= dt; S.lastT += dt; S.combT += dt; S.throwT += dt; S.upT += dt; S.air += dt; if (S.hard > 0) S.hard -= dt; if (S.stun > 0) S.stun -= dt; if (S.combT > .9) P.combo = 0; if (S.show && S.show.on) { S.show.t += dt; if (S.show.t > S.show.end) { S.show.on = false; hitL.to = 0; hitL.rate = 5; } }
+      if (P.hurtT > H.regenDelay && P.mode !== 'down') P.hp = Math.min(P.hpMax, P.hp + H.regen * dt);
+      if (P.mode === 'down') { stepDown(dt); P.v.copy(P.pos).sub(P.pp).divideScalar(dt); return; }
+      if (S.stun > 0) { stepStun(dt); P.v.copy(P.pos).sub(P.pp).divideScalar(dt); return; }
+      C.sight(P); fight(dt, on, hit);
+      // ---- a dodge: to the side you are pushing, or back
+      if (hit('dodge') && P.can.dodge && P.dodgeT <= 0 && !S.chase && S.hard < .25) { P.dodgeT = H.dodgeCool; S.dash = H.dodgeT; S.dashD.copy(wl > .1 ? wish : v0.copy(Cam.fwd).setY(0).negate()).normalize(); S.dashS = Math.abs(mx) > .4 ? Math.sign(mx) : 0; P.safe = Math.max(P.safe, H.dodgeT * .8); S.hay = -1; S.atk = null; if (P.mode === 'fly') P.vel.addScaledVector(S.dashD, 20); if (P.mode === 'drop') setMode('air'); A().play('whoosh', { vol: .7 }); GB.emit('dodge'); if (P.grounded()) { F.puff(P.pos.x, P.pos.y + .1, P.pos.z, 4, { s0: .3, s1: 1.5, speed: 2 }); actor.move('dodge', { speed: 1.1 }); } }
+      if (S.dash > 0 && P.mode !== 'fly') { S.dash -= dt; var dk = H.dodge * (.3 + .7 * M.smooth(S.dash / H.dodgeT * 1.5)); P.vel.x = S.dashD.x * dk; P.vel.z = S.dashD.z * dk; if (P.grounded()) { W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); stick(dt); } else { P.vel.y = M.damp(P.vel.y, 0, 6, dt); go(dt); } fin(dt); return; } S.dash = Math.max(0, S.dash - dt);
+      if (S.chase) { stepChase(dt); fin(dt); return; }
+      if (S.atk && S.atk.go) { stepLunge(dt); fin(dt); return; }
+      // ---- on the ground
+      if (P.grounded()) {
+        var busy = S.hard > 0 || S.atk, top = on('sprint') && !P.can.fly ? FT.sprint : FT.run; if (P.slow) top = Math.min(top, P.slow); if (P.held) top *= .8; if (S.coil >= 0 || S.hay >= 0) top = 1.2; if (busy) top = 0; v0.copy(wish).multiplyScalar(top); v0.x -= P.vel.x; v0.z -= P.vel.z; v0.y = 0; var ac = (wl > .05 && !busy ? FT.accel : FT.decel) * dt, dl = v0.length(); if (dl > ac) v0.multiplyScalar(ac / dl); P.vel.x += v0.x; P.vel.z += v0.z; P.vel.y = 0;
+        if (S.hard < .2) {
+          // Space: a tap is a jump. Held, she goes down on her heels and the road starts to go
+          if (on('jump') && S.coil < 0 && !S.atk && (hit('jump') || S.coilWait)) { S.coil = 0; S.coilWait = false; }
+          if (S.coil >= 0) { var was = S.coil; S.coil = Math.min(H.leapT, S.coil + dt); if (P.can.leap && was < .2 && S.coil >= .2) A().play('coil'); if (P.can.leap && S.coil > .25 && Math.random() < dt * 22) { var a = Math.random() * 6.28, r = .5 + S.coil; F.puff(P.pos.x + Math.cos(a) * r, P.pos.y + .1, P.pos.z + Math.sin(a) * r, 1, { s0: .2, s1: .9, speed: .8 }); B.chunk(P.pos.x + Math.cos(a) * r, P.pos.y + .1, P.pos.z + Math.sin(a) * r, 0, 2 + 3 * S.coil, 0, [.33, .32, .4], .12 + .15 * S.coil); Cam.shake(.02 + .03 * S.coil); } if (!on('jump')) { leap(M.sat((S.coil - .16) / (H.leapT - .16)), my); S.coil = -1; } }
+          else if (P.can.fly && (on('sprint')) && !S.atk && S.hay < 0) { S.launchT += dt; if (S.launchT > .09) { S.launchT = 0; P.vel.set(P.vel.x * 1.4, 15, P.vel.z * 1.4); setMode('fly'); P.spd = 24; P.dir.copy(Cam.fwd); if (P.dir.y < .25) { P.dir.y = .25; P.dir.normalize(); } S.lift = .45; P.pos.y += .15; crack(.22); } } else S.launchT = 0;
+        } else S.coil = -1;
+        if (P.grounded()) { if (Math.abs(P.vel.x) + Math.abs(P.vel.z) > .01) W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); stick(dt); } fin(dt); return;
+      }
+      S.coil = -1;
+      // ---- thrown up, no way yet of staying there
+      if (P.mode === 'leap') { P.vel.y -= H_G * dt; v0.copy(wish).multiplyScalar(14); P.vel.x += (v0.x - P.vel.x) * (1 - Math.exp(-dt * (wl > .1 ? .7 : .12))); P.vel.z += (v0.z - P.vel.z) * (1 - Math.exp(-dt * (wl > .1 ? .7 : .12))); if (P.can.fly && (on('sprint') || hit('jump'))) setMode('air'); land(go(dt), dt); fin(dt); return; }
+      // ---- C: she falls. That is all, and it is plenty
+      if (P.mode !== 'fly' && on('crouch') && P.can.fly && S.lift <= 0) setMode('drop'); else if (P.mode === 'drop' && !on('crouch')) setMode('air');
+      if (P.mode === 'drop') { P.vel.y = Math.max(-H.sink * 9, P.vel.y - 74 * dt); P.vel.x *= 1 - 1.2 * dt; P.vel.z *= 1 - 1.2 * dt; v0.copy(wish).multiplyScalar(16 * dt); P.vel.add(v0); land(go(dt, 1.6), dt); fin(dt); return; }
+      if (P.mode === 'air' && on('sprint') && P.can.fly && S.hay < 0 && !S.atk) { setMode('fly'); if (P.spd < 26) { P.spd = 26; P.dir.copy(Cam.fwd); } crack(.12); A().play('push'); }
+      if (P.mode === 'fly' && !on('sprint')) setMode('air');
+      if (P.mode === 'fly') stepFly(dt, mx, my, on); else {
+        P.spd = P.vel.length(); var sp = Math.hypot(P.vel.x, P.vel.z), hv = P.held ? H.hover * .7 : S.hay >= 0 ? 4 : H.hover, up = on('jump') ? H.rise : 0; if (S.lift > 0) up = Math.max(up, 4); v0.copy(wish).multiplyScalar(hv); v0.x -= P.vel.x; v0.z -= P.vel.z; v0.y = 0; v0.multiplyScalar(1 - Math.exp(-dt * (sp > hv * 1.2 ? H.stop : wl > .05 ? H.hoverK * 1.4 : H.hoverK))); P.vel.x += v0.x; P.vel.z += v0.z;
+        P.vel.y = M.damp(P.vel.y, up + (up ? 0 : Math.sin(S.bob * 1.5) * .25) + (1 - P.skill) * Math.sin(S.wob * 3.1) * 1.6, P.vel.y > 14 ? 1.15 : P.vel.y < -8 ? 2.2 : 4, dt); if (!P.can.fly) setMode('leap'); land(go(dt), dt);
+      }
+      fin(dt);
+    };
+    var H_G = 30;
+    function land(R, dt) { if (R.into > 0 && R.y > .7 && !R.sea) { if (P.mode === 'air' && P.vel.y > -2 && R.into < 3) { var g0 = W.floor(P.pos.x, P.pos.y + .4, P.pos.z, fl); if (P.pos.y - g0.y < .25 && S.lift <= 0) touchdown(R.into); return; } touchdown(R.into); } else if (R.into > 24) bump(R); else { var g = W.floor(P.pos.x, P.pos.y + .4, P.pos.z, fl); if (P.pos.y - g.y < .16 && !g.water && P.vel.y <= .3 && S.lift <= 0) touchdown(-P.vel.y); } }
+    function fin(dt) { P.v.copy(P.pos).sub(P.pp).divideScalar(dt); if (P.mode === 'ground') P.height = 0; else P.height = P.pos.y - W.floor(P.pos.x, P.pos.y + .3, P.pos.z, fl).y; }
+
+    function leap(k, my) {
+      if (!P.can.leap) { P.vel.y = 6.2; setMode('leap'); P.pos.y += .05; A().play('hop'); return; } var v = M.lerp(H.leap0, H.leap, k), f = my > .3 ? .85 : .12; v0.set(Cam.fwd.x, 0, Cam.fwd.z).normalize().multiplyScalar(f * (k > .1 ? 1 : .5)); v0.y = 1; if (my > .3 && Cam.fwd.y > .5) v0.y += Cam.fwd.y; v0.normalize(); P.vel.x = P.vel.x * .5 + v0.x * v; P.vel.z = P.vel.z * .5 + v0.z * v; P.vel.y = v0.y * v; setMode(P.can.fly ? 'air' : 'leap'); S.lift = .3; P.pos.y += .08; if (k > .06) crack(k); else { A().play('hop'); F.puff(P.pos.x, P.pos.y, P.pos.z, 3, { s1: 1.2 }); } GB.emit('leap', k);
+    }
+
+    // ---------------------------------------------------------------- flying
+    function stepFly(dt, mx, my, on) {
+      S.flyT += dt; var look = v0.copy(Cam.fwd), bad = 1 - P.skill, sf = M.sat((P.spd - 25) / (H.boost - 25)), rate = M.lerp(H.turn, H.turnFast, Math.sqrt(sf)) * (1 - .35 * bad); if (mx) { look.addScaledVector(Cam.right, mx * .55).normalize(); }
+      if (bad > .02) { look.x += Math.sin(S.wob * 2.3) * .22 * bad; look.y += Math.sin(S.wob * 3.7 + 1) * .2 * bad; look.normalize(); } if (S.lift > 0 && look.y < .2) { look.y = .2; look.normalize(); }
+      var ang = P.dir.angleTo(look), stp = Math.min(ang, Math.min(rate, ang * 5) * dt); if (ang > 1e-4) { v1.crossVectors(P.dir, look); if (v1.lengthSq() < 1e-8) v1.copy(UP); v1.normalize(); P.dir.applyAxisAngle(v1, stp).normalize(); S.turn = M.damp(S.turn, -v1.y * stp / dt, 9, dt); } else S.turn = M.damp(S.turn, 0, 9, dt);
+      // what it costs: turning, climbing. What it gives: falling, and W
+      P.spd -= H.turnCost * (stp / dt) * P.spd * (.35 + sf) * dt; P.spd -= P.dir.y * (P.dir.y > 0 ? 9 : 17) * dt; var top = P.can.boost ? H.boost : 62; if (P.held) top *= .62; if (P.capV) top = Math.min(top, P.capV);
+      if (my > .3 && P.spd < top) P.spd += H.push * (1.25 - .6 * P.spd / top) * dt; else if (my < -.3) P.spd = Math.max(8, P.spd - 58 * dt); else P.spd = M.approach(P.spd, Math.min(H.cruise, top), P.spd > H.cruise ? 7 : 30, dt); if (P.spd > top) P.spd = M.damp(P.spd, top, .8, dt); if (P.spd < 12) P.spd += 26 * dt;
+      brakeW = M.damp(brakeW, my < -.3 ? 1 : 0, 9, dt);
+      var tv = v1.copy(P.dir).multiplyScalar(P.spd), rise = (on('jump') ? 1 : 0) * 13 - (on('crouch') ? 1 : 0) * 13; tv.y += rise; P.vel.lerp(tv, 1 - Math.exp(-dt * M.lerp(H.slide, H.slideFast, sf)));
+      var before = P.vel.length(), R = go(dt, 1.35), after = P.vel.length(); if (R.n) P.spd = Math.max(16, P.spd * M.clamp(after / Math.max(1, before), .3, 1)); else if (R.into > 0) bump(R);
+      if (P.mode !== 'fly') return; if (R.sea) { P.dir.y = Math.max(P.dir.y, .03); P.dir.normalize(); }
+      // the barrier
+      if (P.spd > H.boom && !S.boomed) { S.boomed = true; F.ring(P.cpos.x, P.cpos.y, P.cpos.z, 1, 22, .5, [1.05, 1.08, 1.15], { n: P.dir, a: .75 }); F.ring(P.cpos.x, P.cpos.y, P.cpos.z, .6, 12, .36, [1, 1, 1], { n: P.dir, a: .6, delay: .05 }); for (var i = 0; i < 10; i++) { var a = i / 10 * 6.28; v2.copy(Cam.right).multiplyScalar(Math.cos(a) * 3).addScaledVector(UP, Math.sin(a) * 3); F.puff(P.cpos.x + v2.x, P.cpos.y + v2.y, P.cpos.z + v2.z, 1, { s0: 1.2, s1: 4, speed: 1, vx: v2.x * 5, vy: v2.y * 5, vz: v2.z * 5, col: [1, 1, 1], a: .6, life: .6 }); } Cam.punch(13); Cam.shake(.42); A().play('boom'); GB.haptic('boom', .6); GB.emit('sonic', P.cpos); if (P.height < 40) glassAll(P.cpos, 34); } if (P.spd < H.boom * .75) S.boomed = false;
+      // low and fast: the street comes up behind her
+      var g = W.floor(P.pos.x, P.pos.y + .3, P.pos.z, fl), h = P.pos.y - g.y; if (P.spd > H.skimV * .7) B.sweep(P.cpos, P.vel, 2.2 + 2.5 * sf); if (h < H.skimY && P.spd > H.skimV) { S.furrow -= P.spd * dt; if (S.furrow <= 0) { S.furrow = 1.9; var k = M.sat(1.25 - h / H.skimY) * (.6 + .7 * sf), yaw = Math.atan2(P.vel.x, P.vel.z); if (g.water) { F.splash(P.pos.x, g.y, P.pos.z, .8 + 1.6 * k); F.foam(P.pos.x, g.y, P.pos.z, 3 + 3 * k, 2.5); } else { if (!g.box) B.furrow(P.pos.x - P.vel.x * .03, g.y, P.pos.z - P.vel.z * .03, yaw, 1 + 1.6 * k); for (var s = -1; s < 2; s += 2) { v2.set(Math.cos(yaw) * s, 0, -Math.sin(yaw) * s); if (Math.random() < .8) B.chunk(P.pos.x + v2.x, g.y + .3, P.pos.z + v2.z, v2.x * M.rnd(3, 9) + P.vel.x * .12, M.rnd(4, 11) * (.5 + k), v2.z * M.rnd(3, 9) + P.vel.z * .12, [.33, .32, .4], M.rnd(.2, .7) * (.6 + k)); F.puff(P.pos.x + v2.x * 1.4, g.y + .4, P.pos.z + v2.z * 1.4, 1, { s0: .8, s1: 4 + 3 * k, speed: 1.5, vx: v2.x * 5 + P.vel.x * .06, vy: 1.5, vz: v2.z * 5 + P.vel.z * .06, col: GB.City.DUST, a: .7, life: 1.5 }); } Cam.shake(.05 + .05 * k); } S.skim = .12; } } S.skim = (S.skim || 0) - dt;
+      // anybody in the way
+      if (P.can.punch && P.spd > 42) for (i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f.ghost || f.flungT > 0) continue; if (f.c.distanceTo(P.cpos) < f.r + 1.5) { ram(f); break; } }
+    }
+    var brakeW = 0;
+    function glassAll(p, r) { for (var i = 0, l = GB.City.list; i < l.length; i++) { var b = l[i], cx = M.clamp(p.x, b.x, b.x + b.w), cz = M.clamp(p.z, b.z, b.z + b.d), d = Math.hypot(cx - p.x, cz - p.z); if (d > r || d < .01 || p.y > b.y0 + b.h) continue; F.chips(cx, p.y, cz, (p.x - cx) / d, .2, (p.z - cz) / d, 14, [.72, .92, 1], { speed: 10, size: .9 }); } A().play('glass', { vol: .7 }); }
+    function ram(f) { v0.copy(P.vel).normalize(); var k = M.sat(P.spd / H.boost); C.hit(f, H.ram * (.5 + .8 * k) * P.str, { kind: 'ram', from: P.cpos.clone(), dir: v0.clone(), at: f.c.clone(), force: 30 + P.spd * .55 }); C.smack(f.c, v0, .5 + .5 * k); mark(f); blow('airWindR', 'airHitR', .01, .05, .3); P.spd *= .45; P.vel.multiplyScalar(.45); P.safe = Math.max(P.safe, .4); }
+    function mark(f) { S.last = f; S.lastT = 0; }
+
+    // ---------------------------------------------------------------- fists, hands
+    function after() { var f = S.last; if (!(P.can.chase && f && f.alive && S.lastT < 2.6 && f.flungT > 0 && f.c.distanceTo(P.cpos) > 6 && S.chain < 4)) return false; S.atk = null; S.buf = 0; chase(f); return true; }
+    function fight(dt, on, hit) {
+      if (P.held) { holding(dt, on, hit); return; } if (P.carry) { return; }
+      if (S.clapB > 0) S.clapB -= dt; if (S.atk && P.can.clap && hit('clap')) S.clapB = .5;   // asked for while a blow is still finishing: it comes next
+      if (S.atk && !S.atk.go) { var a = S.atk; a.t += dt; if (!a.done && a.t >= a.hit) { a.done = true; strike(a); } if (a.t >= a.dur) S.atk = null; else if (hit('fire')) S.buf = .3; if (S.buf > 0) { S.buf -= dt; if (a.done && a.t > a.hit + .06) { if (after()) return; if (a.kind !== 'hay' && a.kind !== 'clap') { S.buf = 0; S.atk = null; punch(); } } } return; }
+      if (S.chase || S.hard > .2) return;
+      if (P.can.punch) {
+        if (hit('fire') || S.buf > 0) { S.fireT = 0; if (after()) return; if (!S.buf || on('fire')) S.armed = true; S.buf = 0; }
+        if (S.armed) { if (on('fire')) { S.fireT += dt; if (P.can.hay && S.fireT > .2 && S.hay < 0) { S.hay = 0; A().play('coil'); } } else { S.armed = false; if (S.hay >= 0) { hay(M.sat(S.hay / H.hayT)); S.hay = -1; GB.emit('haymaker'); } else if (P.mode !== 'fly' || P.spd < 60) punch(); } }
+        if (S.hay >= 0) { S.hay = Math.min(H.hayT * 1.3, S.hay + dt); if (S.hay > H.hayT * .9) { if (Math.random() < dt * 30) F.puff(P.cpos.x, P.cpos.y, P.cpos.z, 1, { s0: .3, s1: 1.3, col: [1, .95, .9], a: .4, life: .3 }); Cam.shake(dt * .5); } }
+      }
+      if (hit('aim') && P.can.grab) { var c = B.nearCar(P.cpos, 6.5), e = C.pick(P, 4.5, 1.2, function (f) { return f.stagT > 0 || f.light; }); if (e) grabFoe(e); else if (c) grabCar(c); else { GB.emit('noGrab'); } }
+      if ((hit('clap') || S.clapB > 0) && P.can.clap && P.clapT <= 0) { S.clapB = 0; P.clapT = H.clapCool; S.atk = { kind: 'clap', t: 0, hit: .24, dur: .5 }; blow('clapOpen', 'clapShut', .20, .05, .28); A().play('whoosh', { vol: .8, rate: .7 }); if (P.mode === 'fly') setMode('air'); }
+    }
+    var KEY = ['airWindR', 'airHitR', 'airWindL', 'airHitL'];
+    function punch() {
+      var f = C.pick(P, P.grounded() ? 7 : P.mode === 'fly' ? 24 : H.reach, 1.0), n = P.combo++ % 3, end = n === 2, L = n === 1; S.combT = 0; S.chain = 0; if (P.mode === 'fly') setMode('air'); A().play('swing', { rate: M.rnd(.95, 1.1) });
+      S.atk = { kind: end ? 'end' : 'jab', f: f, t: 0, hit: end ? .19 : .12, dur: end ? .42 : .27, go: false, side: L ? 'l' : 'r' }; if (end) blow(Cam.fwd.y > .35 ? 'airWindR' : 'hayWind', Cam.fwd.y > .35 ? 'upHit' : 'hayHit', .14, .06, .22); else blow(L ? 'airWindL' : 'airWindR', L ? 'airHitL' : 'airHitR', .07, .055, .12);
+      if (f) { var d = f.c.distanceTo(P.cpos) - f.r - .75; if (d > .4) { S.atk.go = true; S.atk.lt = 0; S.atk.spd = P.vel.length() + 14; } P.yaw = Math.atan2(f.c.x - P.cpos.x, f.c.z - P.cpos.z); } else { v0.copy(Cam.fwd); if (P.grounded()) v0.setY(0).normalize(); P.vel.addScaledVector(v0, 5); }
+    }
+    function hay(k) { var f = C.pick(P, 10 + 8 * k, .9); S.combT = 0; S.chain = 0; if (P.mode === 'fly') setMode('air'); S.atk = { kind: 'hay', f: f, k: k, t: .05, hit: .12, dur: .5, go: !!f && f.c.distanceTo(P.cpos) - f.r > 1.2, lt: 0, side: 'r' }; blow('hayWind', 'hayHit', S.atk.go ? .14 : .05, .06, .3); if (!f) { v0.copy(Cam.fwd); if (P.grounded()) v0.setY(0).normalize(); P.vel.addScaledVector(v0, 12 * k); } A().play('swingL'); P.safe = Math.max(P.safe, .25); }
+    // she crosses the gap herself: the fist arrives with the body behind it
+    function stepLunge(dt) {
+      var a = S.atk, f = a.f; a.lt += dt; if (!f.alive || a.lt > .5) { S.atk = null; return; } v0.subVectors(f.c, P.cpos.copy(P.pos).setY(P.pos.y + HIP)); var d = v0.length() - f.r - .75, sp = Math.max(a.kind === 'hay' ? 62 : 44, Math.min(80, a.spd || 0)); v0.normalize(); P.yaw = Math.atan2(v0.x, v0.z);
+      if (S.show) S.show.t = Math.min(S.show.t, S.show.tw * .98); if (d < sp * dt * 1.5 + .1) { P.vel.copy(v0).multiplyScalar(Math.max(0, d) / dt * .5); if (P.grounded()) { P.vel.y = 0; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); } else go(dt); a.go = false; a.t = a.hit - .035; if (S.show) S.show.t = S.show.tw; P.vel.multiplyScalar(.1); return; }
+      P.vel.copy(v0).multiplyScalar(sp); if (P.grounded()) { if (v0.y > .3) { setMode(P.can.fly ? 'air' : 'leap'); P.pos.y += .1; } else { P.vel.y = 0; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .34, 1.7); stick(dt); return; } } go(dt);
+    }
+    function strike(a) {
+      var f = a.f, k = a.k || 0, near; if (a.kind === 'clap') return clap(); if (f && f.alive && f.c.distanceTo(P.cpos) - f.r < 3.2) {
+        v0.subVectors(f.c, P.cpos).normalize(); var at = v1.copy(P.cpos).addScaledVector(v0, Math.max(.5, f.c.distanceTo(P.cpos) - f.r * .7)).clone(), dir = v0.clone(), force = 5, dmg = H.jab; if (a.kind === 'end' || a.kind === 'hay') { dir.copy(Cam.fwd); if (dir.dot(v0) < 0) dir.copy(v0); if (P.grounded() && dir.y < .12) dir.y = .12; dir.normalize(); if (a.kind === 'end') { force = H.launch; dmg = H.end; } else { force = M.lerp(H.launch * .8, H.launchHay, k); dmg = H.hay * (.45 + .55 * k); } }
+        C.hit(f, dmg * P.str, { kind: a.kind, from: P.cpos.clone(), dir: dir, at: at, force: force, k: k }); if (!f.slips) C.smack(at, dir, a.kind === 'hay' ? .6 + .4 * k : a.kind === 'end' ? .55 : .12); Cam.kick(.02, (a.side === 'l' ? -.03 : .03), 0); if (force > 20 && !f.slips) mark(f); return;
+      }
+      // nobody there: a wall will do
+      v0.copy(Cam.fwd); if (P.grounded()) { v0.y = Math.max(v0.y, -.1); v0.normalize(); } var w = W.ray(P.cpos.x, P.cpos.y, P.cpos.z, v0.x, v0.y, v0.z, 3.2 + 2 * k); if (w && a.kind !== 'jab') { v1.set(P.cpos.x, P.cpos.y, P.cpos.z).addScaledVector(v0, w.t + .4); if (w.box && w.box.bld && !P.noBreak) { near = GB.City.hit(v1, a.kind === 'hay' ? 1.4 + 2.8 * k : 1.2, v0.clone(), { speed: 12 + 14 * k }); smashed(near); } else C.impact(v1, -v0.x, -v0.y, -v0.z, .1 + .3 * k); C.smack(v1, v0, .3 + .5 * k); } var c = B.nearCar(P.cpos, 3.2); if (c && a.kind !== 'jab') { B.toss(c, v2.copy(v0).multiplyScalar(26 + 34 * k).setY(v0.y * 30 + 8), 8); c.thrown = true; C.smack(c.p, v0, .5); }
+    }
+    function clap() {
+      v0.copy(Cam.fwd); if (P.grounded() && v0.y < 0) v0.setY(0).normalize(); v1.copy(P.cpos).addScaledVector(v0, 1); C.blast(v1, H.clapR, H.clap * P.str, { kind: 'clap', force: 44, cone: .75, dir: v0.clone() }); for (var i = 0; i < 4; i++) F.ring(v1.x + v0.x * i * 3, v1.y + v0.y * i * 3, v1.z + v0.z * i * 3, .5 + i, 6 + i * 5, .32 + i * .05, [1.05, 1.05, 1.1], { n: v0, a: .7 - i * .1, delay: i * .035 });
+      for (i = 0; i < 16; i++) { v2.set(M.rnd(-1, 1), M.rnd(-.6, .8), M.rnd(-1, 1)).multiplyScalar(.45).add(v0).normalize(); F.puff(v1.x + v2.x * 2, v1.y + v2.y * 2, v1.z + v2.z * 2, 1, { s0: .8, s1: 5, speed: 1, vx: v2.x * 34, vy: v2.y * 34, vz: v2.z * 34, col: [.97, .95, .92], a: .5, life: .7 }); }
+      for (i = 0; i < B.cars.length; i++) { var c = B.cars[i]; v2.subVectors(c.p, P.cpos); var d = v2.length(); if (d < 18 && c.state !== 'held' && v2.angleTo(v0) < .7) B.toss(c, v2.normalize().multiplyScalar(10 + 22 * (1 - d / 18)).setY(5 + 8 * (1 - d / 18)), 4); } glassAll(P.cpos, 20); GB.hitstop(.06); Cam.shake(.6); Cam.punch(11); A().play('clap'); GB.haptic('boom'); if (!P.grounded()) P.vel.addScaledVector(v0, -12); GB.emit('clap', P.cpos, v0);
+    }
+    // after them. She is faster than what she has thrown; when she gets there, the next blow goes where you look
+    function chase(f) { S.chase = f; S.chaseT = 0; S.chain++; S.hay = -1; S.armed = false; if (P.grounded()) { P.pos.y += .1; crack(.3); } setMode('air'); P.safe = Math.max(P.safe, .8); P.spd = Math.max(60, P.vel.length()); A().play('push'); Cam.punch(8); GB.emit('chase', f, S.chain); }
+    function stepChase(dt) {
+      var f = S.chase; S.chaseT += dt; P.cpos.copy(P.pos).setY(P.pos.y + HIP); v0.subVectors(f.c, P.cpos); var d = v0.length(); v0.divideScalar(d || 1); if (!f.alive || S.chaseT > 1.6) { S.chase = null; P.vel.multiplyScalar(.4); return; }
+      P.spd = Math.min(210, P.spd + 260 * dt); var lead = f.vel ? f.vel.length() : 0; if (d < 1.9 + (P.spd - lead) * dt) { S.chase = null; P.vel.copy(f.vel || v0).multiplyScalar(.12); v2.copy(Cam.fwd); if (v2.y < -.2 && f.c.y - W.floor(f.c.x, f.c.y, f.c.z, fl).y < 4) v2.y = -.2; v2.normalize(); var last = S.chain >= 3; blow('airWindL', last ? 'hayHit' : S.chain % 2 ? 'airHitL' : 'airHitR', .02, .06, .3); C.hit(f, (H.chase + S.chain * 7) * P.str, { kind: 'chase', from: P.cpos.clone(), dir: v2.clone(), at: f.c.clone(), force: H.launchChase + S.chain * 6, chain: S.chain }); if (!f.slips) { C.smack(f.c, v2, .55 + S.chain * .15); mark(f); } S.lift = .2; if (last) GB.slow(.3, .5); P.dir.copy(v2); return; }
+      if (S.show && !S.show.on) blow('airWindR', 'airHitR', 9, .06, 0); P.dir.copy(v0); P.vel.copy(v0).multiplyScalar(P.spd); go(dt, 1.5); F.ring(P.cpos.x, P.cpos.y, P.cpos.z, .5, 2.6, .2, [1, .98, .95], { n: v0, a: .35 });
+    }
+
+    // ---- lifting. A car goes over her head; somebody staggered is held by the collar
+    function grabCar(c) { P.held = { car: c, t: 0, h: new V3() }; c.state = 'held'; c.v.set(0, 0, 0); c.w.set(0, 0, 0); P.held.h.copy(c.p); A().play('lift'); if (P.mode === 'fly') setMode('air'); GB.emit('lift', c); }
+    function grabFoe(f) { P.held = { foe: f, t: 0 }; f.taken = true; A().play('lift'); }
+    function drop() { var h = P.held; P.held = null; if (!h) return; if (h.car && h.car.state === 'held') { h.car.state = 'fly'; h.car.v.copy(P.vel); h.car.t = 0; } if (h.foe) h.foe.taken = false; } P.drop = drop;
+    function holding(dt, on, hit) {
+      var h = P.held; h.t += dt; if (h.foe && !h.foe.alive) { P.held = null; return; }
+      if (h.throwT != null) { h.throwT += dt; if (h.throwT >= .13) { P.held = null; S.throwT = 0; v0.subVectors(C.aim.p, h.car ? h.car.p : h.foe.c).normalize(); if (h.car) { B.toss(h.car, v1.copy(v0).multiplyScalar(66 - h.car.kind * 5).setY(v0.y * 60 + 3.5), 7); h.car.thrown = true; h.car.hitF = null; } else { h.foe.taken = false; C.hit(h.foe, 14, { kind: 'throw', dir: v0.clone(), from: P.cpos.clone(), at: h.foe.c.clone(), force: 78 }); mark(h.foe); } Cam.shake(.3); Cam.punch(6); A().play('throw'); GB.haptic('hit'); GB.emit('threw', h.car || h.foe); } return; }
+      if (h.t > .25 && (hit('aim') || hit('fire'))) { h.throwT = 0; blow('slamUp', 'heave', .07, .07, .25); }
+    }
+    function placeHeld() {
+      var h = P.held; if (!h) return; var k = M.back(M.sat(h.t / .32)), yaw = bodyYaw; if (h.car) { var c = h.car, K = B.KINDS[c.kind]; v0.set(P.cpos.x, actor.root.position.y + 1.98 + K[0] * 0 + .02, P.cpos.z); c.p.lerpVectors(h.h, v0, k); if (h.t > .4) c.p.copy(v0); c.pp.copy(c.p); q0.setFromAxisAngle(UP, yaw + Math.PI / 2); c.q.slerp(q0, h.t > .4 ? 1 : .2); c.q.multiply(q1.setFromAxisAngle(AZ, -Math.sin(S.bob * 2) * .02)); c.dirty = true; }
+      else { v0.set(Math.sin(yaw), 0, Math.cos(yaw)); h.foe.c.copy(P.cpos).addScaledVector(v0, .95); h.foe.c.y += .45; }
+    }
+
+    // ---------------------------------------------------------------- being hit, going down, getting up
+    P.hurt = function (dmg, h) {
+      if (P.dead || P.safe > 0 || P.god || P.mode === 'down') return; dmg *= GB.diff().hurt; P.hp -= dmg; P.hurtT = 0; GB.R.hurt = Math.min(1, GB.R.hurt + dmg / 50); Cam.shake(Math.min(.6, dmg / 45)); P.hurtMark = Math.min(1, P.hurtMark + dmg / 420); S.hay = -1; S.atk = null; S.chase = null; S.armed = false; S.coil = -1; if (P.held) drop();
+      if (h.force > 22) { P.vel.copy(h.dir).multiplyScalar(h.force); if (P.grounded()) { P.pos.y += .2; if (P.vel.y < 4) P.vel.y = 4; } P.mode = 'air'; S.stun = 1.5; S.stunFree = .45; S.knock = 1; C.smack(h.at || P.cpos, h.dir, M.sat(h.force / 90)); } else { if (h.dir) { P.vel.addScaledVector(h.dir, h.force || 0); actor.flinch(-h.dir.x, -h.dir.z, 1); } A().play('hurt'); }
+      GB.haptic('hurt', dmg / 20); GB.emit('hurt', dmg, h); if (P.hp <= 0) { P.hp = 0; if (P.noDown) { P.hp = 1; return; } if (h.force <= 22) { P.vel.y += 3; if (P.grounded()) P.pos.y += .1; P.mode = 'air'; S.stun = 1.2; S.knock = 1; } S.falling = true; }
+    };
+    function stepStun(dt) {
+      S.stunFree -= dt; var sp0 = P.vel.length(); P.vel.y -= (S.falling ? 30 : 14) * dt; P.vel.multiplyScalar(1 - .35 * dt); var R = go(dt, 1.35);
+      if (sp0 > 24 && Math.random() < dt * 40) F.puff(P.cpos.x, P.cpos.y, P.cpos.z, 1, { s0: .5, s1: 2.2, col: [.95, .92, .88], a: .5, life: .6 });
+      if (R.into > 11 && !R.sea) { C.impact(mid, R.x, R.y, R.z, M.sat(R.into / 80)); P.vel.multiplyScalar(.45); P.vel.addScaledVector(v0.set(R.x, R.y, R.z), 3); }
+      if (R.into > 0 && R.y > .7 && P.vel.length() < 14 || R.sea && P.vel.length() < 14) { if (S.falling) { fall(); return; } S.stun = Math.min(S.stun, .12); if (!R.sea) { setMode('ground'); S.hard = .3; S.hardP = 'land3'; } }
+      if (S.falling) { if (S.stun <= .05) S.stun = .1; return; } if (S.stunFree <= 0 && P.vel.length() < 34 || S.stun <= 0) { S.stun = 0; S.knock = 0; if (P.mode !== 'ground') setMode(P.can.fly ? 'air' : 'leap'); GB.emit('caught'); }
+    }
+    function fall() { S.falling = false; S.stun = 0; S.knock = 0; P.mode = 'down'; P.riseK = 0; S.downT = 0; S.rel = false; P.vel.set(0, 0, 0); var g = W.floor(P.pos.x, P.pos.y + .6, P.pos.z, fl); P.pos.y = g.y; A().play('down'); GB.emit('playerDown', P.rises); }
+    P.fall = fall;
+    // down. Hold anything you like; let go and she sinks back. The world goes quiet and nobody helps
+    function stepDown(dt) {
+      var In = GB.In, on = In.down('use') || In.down('jump') || In.down('fire') || (P.auto && P.auto.up), T1 = H.rise1 * (1 + .28 * Math.min(4, P.rises)); S.downT += dt; P.height = 0; if (P.stay) { P.riseK = Math.min(P.riseK, P.stay === true ? 0 : P.stay); return; }
+      if (P.risesLeft <= 0) { if (S.downT > 1.4 && !P.dead) { P.dead = true; GB.emit('playerOut'); } return; } if (S.downT < .55) return; if (on) { var w = P.riseK; P.riseK += dt / T1; if (Math.floor(w * 3) !== Math.floor(P.riseK * 3) && P.riseK < 1) { A().play('effort'); Cam.shake(.12); GB.haptic('hit'); } } else P.riseK = Math.max(0, P.riseK - dt * .5); if (P.riseK >= 1) rise();
+    }
+    function rise() {
+      P.rises++; P.risesLeft--; P.str = Math.min(1.8, P.str + .12); P.tear = Math.min(.62, P.tear + .14); P.hp = P.hpMax * .7; P.hurtT = 0; P.safe = 1.6; P.mode = 'ground'; P.riseK = 0; S.hard = .3; S.hardP = 'crouchUp'; S.upT = 0; C.impact(v1.copy(P.pos), 0, 1, 0, .45); F.ring(P.pos.x, P.pos.y + .4, P.pos.z, 1, 26, .6, [1.2, .55, .35], { look: 1, a: .9 }); C.blast(v1.copy(P.pos).setY(P.pos.y + .8), 15, 14, { kind: 'rise', force: 40 }); B.shove(P.pos, 14, .7); Cam.punch(10); Cam.shake(.6); A().play('rise'); GB.haptic('boom'); GB.emit('rose', P.rises);
+    }
+    P.revive = function () { P.dead = false; P.hp = P.hpMax; P.safe = 2; P.mode = 'ground'; P.riseK = 0; S.stun = 0; S.falling = false; };
+
+    // ================================================================ how it looks, every frame
+    var trails = null, streakT = 0, wind = null, fwdN = new V3();
+    P.draw = function (al, dt, real) {
+      var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); P.cpos.set(pos.x, pos.y + HIP, pos.z); var gnd = P.grounded(), down = P.mode === 'down', fly = P.mode === 'fly' || S.chase, sp = P.v.length(), fast = M.sat((sp - 24) / (H.boost - 24)), knock = S.stun > 0 && S.knock; P.fast = M.damp(P.fast, fly ? fast : fast * .4, 5, dt); P.lagK = fly ? .014 : .024; P.mid = down ? .5 : HIP; if (down) P.cpos.y = pos.y + .5;
+      if (dt > 0) { v0.subVectors(P.v, pv).divideScalar(Math.max(dt, 1 / 120)); pv.copy(P.v); if (v0.lengthSq() < 9e4) acc.lerp(v0, 1 - Math.exp(-dt * 14)); }
+      var sy = Math.sin(bodyYaw), cyy = Math.cos(bodyYaw), az = acc.x * sy + acc.z * cyy, ax = acc.x * -cyy + acc.z * sy, vz = P.v.x * sy + P.v.z * cyy, vx = P.v.x * -cyy + P.v.z * sy;
+      M.spring(sz, M.clamp(az * .030 + vz * .034, -1, 1), 7, .55, dt); M.spring(sx, M.clamp(ax * .030 + vx * .034, -1, 1), 7, .55, dt);
+      // which way she faces
+      var face = Cam.yaw, aim = S.atk || S.hay >= 0; if (fly) face = Math.abs(P.dir.y) > .93 ? bodyYaw : Math.atan2(P.dir.x, P.dir.z); else if (S.atk && S.atk.f) face = P.yaw; else if (knock) face = Math.atan2(-P.vel.x, -P.vel.z); else if (down) face = bodyYaw; else if (gnd && !aim && !P.held) { var hs = Math.hypot(P.vel.x, P.vel.z); face = hs > .6 ? Math.atan2(P.vel.x, P.vel.z) : bodyYaw; } if (P.face != null) face = P.face;
+      var before = bodyYaw; bodyYaw = M.dampAngle(bodyYaw, face, fly ? 12 : S.atk ? 26 : gnd ? 13 : 8, dt); actor.root.rotation.y = bodyYaw; if (!S.atk) P.yaw = bodyYaw; P.faceYaw = bodyYaw; var tr = dt > 0 ? M.wrap(bodyYaw - before) / dt : 0;
+      // the lean
+      flyK = M.damp(flyK, fly || P.mode === 'drop' ? 1 : 0, fly ? 7 : 5, dt); var pull = P.mode === 'fly' ? brakeW * M.sat(sp / 30) : !gnd && !knock ? M.sat(-az / 34) * M.sat(sp / 24) : 0; brakeK = M.damp(brakeK, pull, pull > brakeK ? 12 : 3.4, dt); boostK = M.damp(boostK, P.mode === 'fly' ? M.smooth(M.inv(H.cruise * 1.1, H.boost * .75, P.spd)) : S.chase ? 1 : 0, 4, dt); riseK = M.damp(riseK, gnd ? 0 : M.sat((P.v.y - 5) / 12) * (1 - flyK), 5, dt);
+      var hp = M.clamp(sz.x * .36, -.5, .5) - brakeK * .5 * (1 - flyK), hr = M.clamp(sx.x * .34, -.5, .5); fwdN.copy(S.chase ? P.dir : sp > 6 ? v0.copy(P.v).normalize() : P.dir); if (P.mode === 'drop') fwdN.set(0, -1, 0); var pf = Math.PI / 2 - Math.asin(M.clamp(fwdN.y, -1, 1)) - .12 * (1 - boostK) - brakeK * 1.0;
+      M.spring(sb, P.mode === 'fly' ? M.clamp(S.turn * (.55 + .55 * fast), -1.25, 1.25) : 0, 6, .7, dt); P.bank = sb.x * flyK; rollA = S.dash > 0 && !gnd && S.dashS ? S.dashS * (1 - S.dash / H.dodgeT) * Math.PI * 2 : 0;
+      q0.setFromAxisAngle(AX, hp * (gnd ? .12 : 1)); q1.setFromAxisAngle(AZ, hr * (gnd ? .1 : 1) + rollA); q0.multiply(q1); if (P.mode === 'drop') { q1.setFromAxisAngle(AX, 0); } else { q1.setFromAxisAngle(AX, pf); q2.setFromAxisAngle(UP, -sb.x + (fly ? rollA : 0) + (1 - P.skill) * Math.sin(S.wob * 1.9) * .9); q1.multiply(q2); } tilt.copy(q0).slerp(q1, M.smooth(flyK));
+      if (knock) { knockA += dt * Math.min(11, sp * .16); q1.setFromAxisAngle(AX, -.9 - Math.sin(knockA) * .5); tilt.slerp(q1, .85); } else knockA = 0; if (down) tilt.set(0, 0, 0, 1);
+      if (down) { q1.setFromAxisAngle(AX, Math.PI / 2 * (1 - M.smooth(P.riseK * 3))); tilt.multiply(q1); } actor.tilt.slerp(tilt, dt > 0 ? 1 - Math.exp(-dt * (gnd ? 14 : 22)) : 1);
+      // which poses show
+      airL.to = gnd || down ? 0 : 1; airL.rate = gnd ? 9 : 7; show('knock', knock ? 1 : 0, 10); show('coil', gnd && S.coil > .12 ? M.sat(.35 + S.coil / H.leapT) : 0, 6); show('land3', gnd && S.hard > .16 && S.hardP === 'land3' ? 1 : 0, S.hardP === 'land3' && S.hard > .16 ? 22 : 4.5); show('slamDown', gnd && S.hard > .2 && S.hardP === 'slamDown' ? 1 : 0, S.hard > .2 ? 30 : 4); show('crouchUp', gnd && S.hard > 0 && (S.hard <= .16 || S.hardP === 'crouchUp') ? .8 : 0, 7); show('hayWind', S.hay >= 0 ? 1 : 0, S.hay >= 0 ? 8 : 20); show('slamFall', P.mode === 'drop' ? 1 : 0, 9); show('hoist', P.held && P.held.car && P.held.throwT == null ? 1 : 0, 9); show('cradle', P.carry ? 1 : 0, 6); upL.to = down ? 1 : 0; upL.rate = down ? 14 : 4;
+      if (P.pose !== S.poseWas) { if (S.poseWas) actor.layer('scene').to = 0; if (P.pose) actor.layer('scene', { pose: PO[P.pose], to: 1, rate: 4 }); S.poseWas = P.pose; }
+      var hv = Math.hypot(P.v.x, P.v.z); actor.drive({ speed: gnd && S.hard < .1 ? hv : 0, dir: hv > .3 ? M.wrap(Math.atan2(P.v.x, P.v.z) - bodyYaw) : 0, strafe: aim || P.held ? 1 : 0, sprint: gnd && hv > 8 ? 1 : 0, turnRate: tr, ready: G.foes.length && P.can.punch ? .6 : 0 }); actor.setAim(gnd && !down ? M.clamp(Cam.pitch * .5, -.5, .5) : 0, gnd && !down && !P.pose ? M.clamp(M.wrap(Cam.yaw - bodyYaw), -.9, .9) * .5 : 0); actor.fists.l = actor.fists.r = P.can.punch && (S.atk || S.hay >= 0 || fly || G.foes.length) ? 1 : 0;
+      placeHeld(); hands.l.w = hands.r.w = P.held && P.held.car && P.held.throwT == null ? M.sat(P.held.t * 4) : 0; if (hands.l.w) { v0.set(-Math.cos(bodyYaw), 0, Math.sin(bodyYaw)); hands.r.p.copy(P.held.car.p).addScaledVector(v0, .42); hands.l.p.copy(P.held.car.p).addScaledVector(v0, -.42); hands.l.p.y -= .02; hands.r.p.y -= .02; }
+      var u = actor.mat.userData.u; u.uTear.value = P.tear; u.uHurt.value = Math.max(P.hurtMark, P.tear * .9);
+      actor.update(dt); actor.settle(down || gnd && P.pose && P.pose !== 'sit', dt); if (P.after) P.after(dt);
+      // what she leaves in the air
+      GB.R.speed = M.damp(GB.R.speed, P.mode === 'fly' || S.chase ? M.sat((sp - 40) / 90) : S.stun > 0 && sp > 30 ? .5 : 0, 5, real); GB.R.charge = S.hay >= 0 ? M.sat(S.hay / H.hayT) : M.damp(GB.R.charge || 0, 0, 6, real);
+      if (!trails) trails = [F.trail({ col: [1.25, .22, .14], w: .16, life: .42, n: 24, look: 0, a: .85 }), F.trail({ col: [1.15, 1.05, .85], w: .10, life: .55, n: 26, look: 0, a: .7 })]; var tk = !gnd && !down ? M.sat((sp - 26) / 40) : 0; if (tk > .02) { actor.bones.hand_l.getWorldPosition(v0); trails[0].add(v0.x, v0.y, v0.z, tk); actor.bones.foot_r.getWorldPosition(v0); trails[1].add(v0.x, v0.y, v0.z, tk); }
+      if (P.spd > H.boom && P.mode === 'fly' && dt > 0) { streakT -= dt; if (streakT <= 0) { streakT = .03; F.puff(P.cpos.x - P.dir.x * 2, P.cpos.y - P.dir.y * 2, P.cpos.z - P.dir.z * 2, 1, { s0: .5, s1: 2.2, speed: .5, col: [1, 1, 1], a: .45, life: .5 }); } }
+      F.blob(P.pos.x, W.floor(P.pos.x, P.pos.y + .3, P.pos.z, fl).y, P.pos.z, .55); if (GB.Audio) { if (!wind) wind = GB.Audio.loop('wind'); wind.set(gnd ? 0 : M.sat(sp / 95), .65 + fast * .8); }
+      // the camera's place
+      var near = !gnd || G.foes.length ? C.nearFoe ? C.nearFoe(P, 45) : null : null, fight = P.can.punch && near; if (!Cam.lockMode) Cam.mode = down ? 'down' : S.chase ? 'chase' : P.mode === 'drop' ? 'slam' : P.mode === 'fly' ? (P.spd > 82 ? 'boost' : 'fly') : P.held ? 'carry' : S.coil > .2 ? 'coil' : fight ? 'fight' : gnd ? P.camMode || 'foot' : 'hover';
+    };
+    C.nearFoe = function (P, r) { for (var i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (f.alive && !f.ghost && f.c.distanceTo(P.cpos) < r) return f; } return null; };
+    P.dispose = function () { actor.dispose(); if (trails) trails.forEach(function (t) { t.end(); }); if (wind) wind.stop(); };
+    P.shown = function () { return { mode: P.mode, spd: +P.spd.toFixed(1), hp: P.hp | 0, y: +P.pos.y.toFixed(1), atk: S.atk && S.atk.kind, chase: !!S.chase }; };
+    return P;
+  };
+})();

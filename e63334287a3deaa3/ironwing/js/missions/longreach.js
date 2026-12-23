@@ -67,7 +67,7 @@
         for (let i = 0; i < 4; i++) {
           if (M.killed.has('h' + i)) continue;
           const row = Math.ceil(i / 2), s = i === 0 ? 0 : (i % 2 ? 1 : -1), p = at.clone().addScaledVector(side, s * row * 85).addScaledVector(dir, -row * 75); p.y += row * 14;
-          const h = U.spawnPlane({ kind: 'heron', role: 'bomber', team: 'blue', pos: p, dir, target: tgt(i), alt: ALT, tag: 'heron', uid: 'h' + i, name: NAMES[i], hpK: 1.5, tough: 0.4 });
+          const h = U.spawnPlane({ kind: 'heron', role: 'bomber', team: 'blue', pos: p, dir, target: tgt(i), alt: ALT, tag: 'heron', uid: 'h' + i, name: NAMES[i], hpK: 1.85, tough: 0.4 });
           h.exit = HOME;
           if (state === 'hold') { h.role = 'drone'; h.home = new V3(0, 0, -400); h.ring = 1500 + row * 90; h.droneSpeed = 95; h.alt = 700 + row * 14; }
           if (state === 'out') { h.payload = 0; h.st = 'egress'; h.stT = 20; }

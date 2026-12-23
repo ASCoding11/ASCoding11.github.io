@@ -1,23 +1,16 @@
-// Idle Woodshop Tycoon: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Idle Woodshop Tycoon: its looks, not on sale yet. The game draws every one of them (heartwood/js/looks.js) and shows them to
+// captains; adding  live: true  below and running server-data.js puts them on sale (tycoon-looks.js).
 // Priced like Roblox tycoons; the price rows are in Robux (Roblox, in the app).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
   game: 'heartwood', name: 'Idle Woodshop Tycoon', prefix: 'hw', like: 'Roblox tycoons', bench: 'robux',
   prices: {
-    decor: [75, 150, 250, 400, 650],
     worker: [99, 199, 349, 499, 799],
     theme: [149, 249, 399, 599, 899],
     pet: [99, 199, 349, 499, 799]
   },
   slots: [
-    ['decor', 'Shop decor',
-      'c: Wooden Stool, Hanging Saw Rack, Log Pile Corner, Sawdust Jar | u: Flower Pot Shelf, Pine Wreath, Bird House' +
-      ' | r: Stained Glass Window, Lantern Garland | e: Giant Axe Sign, Fairy Light Beams | l: Golden Oak Statue #FFC93C #5A3A10'],
-    ['worker', 'Worker outfits',
-      'c: Plaid Shirt Set, Green Overalls, Red Beanie Outfit | u: Leather Apron Set, Tool Belt Outfit, Cosy Wool Vest' +
-      ' | r: Bark Bark Cloak, Forest Ranger Outfit | e: Moonlit Woodsman | l: Golden Timber Master #FFC93C #5A3A10'],
-    ['theme', 'Shop themes',
-      'c: Pine Cabin, Cosy Fireside | u: Autumn Grove | r: Snowy Lodge | e: Starlit Treehouse | l: Golden Sunrise Mill'],
-    ['pet', 'Pets',
-      'c: Woodland Beaver, Little Squirrel | u: Sleepy Owl, Pine Fox | r: Forest Hedgehog, Moss Deer | e: Moonlight Wolf Pup | l: Golden Antler Stag']
+    ['worker', 'Outfits', 'c: Green Overalls #2FA84F #FFD76A | r: Forest Ranger Outfit #5F7A3A #E8D29A | e: Moonlit Woodsman #2B2F7A #A9C4FF | l: Golden Timber Master #FFC93C #C0392B'],
+    ['theme', 'Camp colours', 'u: Autumn Grove #D9622B #7A2F4A | r: Snowy Lodge #8A5A38 #FFFFFF | e: Starlit Treehouse #6A4FC8 #FFE28A'],
+    ['pet', 'Pets', 'c: Woodland Beaver #8A5A32 #E2B98A | u: Pine Fox #FF7A2F #FFF3E0 | e: Moonlight Wolf Pup #7D9BFF #E6EEFF | l: Golden Antler Stag #A8683A #FFC93C']
   ]
 });

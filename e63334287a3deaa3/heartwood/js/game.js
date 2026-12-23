@@ -32,9 +32,12 @@
   var core = HW.makeCore(), store = T.store('heartwood:v2', 1, HW.makeCore.migrate);
   function S() { return core.S; }
   var saved = store.load(), firstVisit = !saved, offlineResult = null;
+  // Passes bought in the shop (tycoon-shop.js) count before the save loads, so Bigger Yards keeps its double loads, and
+  // before the away pay, so Idle Pro applies to it.
+  core.setPerks(window.TycoonShop && TycoonShop.perksNow ? TycoonShop.perksNow('heartwood') : {});
   if (saved) core.load(saved);
-  // Passes bought in the shop (tycoon-shop.js) count before the away pay, so Idle Pro applies to it.
-  core.setPerks(window.TycoonShop ? TycoonShop.perksNow('heartwood') : {});
+  // The camp open in a newer tab: that one has the save now, so this one stops and goes quiet (tycoon.js oneTab).
+  T.oneTab(store, function () { A.suspend(true); });
   T.sci = !!S().set.sci;
   var DEV = /[?&]dev=1\b/.test(location.search) && (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || navigator.webdriver === true);
   if (saved) offlineResult = core.offline(Date.now());
@@ -50,6 +53,7 @@
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
+  HW.lite = S().set.q === 'low';   // Low graphics gets plainer shapes (made once, as the page opens)
   var W = HW.makeWorld(renderer, core);
   function applyQuality() {
     var q = S().set.q;
@@ -65,7 +69,7 @@
   // ---------------------------------------------------------------- input
   var keys = {}, stick = null, mouse = null, started = false, everMoved = false, legacyBusy = false;
   var KEYMAP = { KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
-  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('legacy').hidden || !$('crew').hidden || legacyBusy || shopIsOpen() || adOpen(); }
+  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('legacy').hidden || !$('crew').hidden || !$('jobs').hidden || legacyBusy || shopIsOpen() || adOpen(); }
   function shopIsOpen() { return !!(window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()); }
   function adOpen() { return !!(window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen()); }
   addEventListener('keydown', function (e) {
@@ -74,8 +78,10 @@
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     var k = KEYMAP[e.code];
     if (k) { keys[k] = true; e.preventDefault(); }
-    if (e.code === 'Escape') { if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) $('legacy').hidden = true; else if (!$('crew').hidden) closeCrew(); }
-    if (e.code === 'KeyC' && !e.repeat && $('title').hidden && $('welcome').hidden && $('settings').hidden && $('legacy').hidden && !legacyBusy) { if ($('crew').hidden) openCrew(); else closeCrew(); }
+    if (e.code === 'Escape') { if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) $('legacy').hidden = true; else if (!$('crew').hidden) closeCrew(); else if (!$('jobs').hidden) closeJobs(); }
+    if (e.code === 'KeyC' && !e.repeat && $('title').hidden && $('welcome').hidden && $('settings').hidden && $('legacy').hidden && $('jobs').hidden && !legacyBusy) { if ($('crew').hidden) openCrew(); else closeCrew(); }
+    if (e.code === 'KeyJ' && !e.repeat && core.jobs.ready()) { if (!$('jobs').hidden) closeJobs(); else if (!overlayOpen()) openJobs(); }
+    if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) setMute(!S().set.mute);
     if ((e.code === 'Enter' || e.code === 'Space') && !$('title').hidden) { e.preventDefault(); startGame(); }
     A.init();
   });
@@ -90,7 +96,12 @@
     A.suspend(adPlaying || document.hidden);
     if (!adPlaying) { last = performance.now(); save(); }
   });
-  canvas.addEventListener('pointerdown', function (e) {
+  // the line of today's jobs is in the goal pill, right where a thumb walks on a phone: a tap there opens the card, a drag walks
+  var jobLn = $('jobLn'), tapJob = 0;
+  jobLn.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { pressDown(e); tapJob = stick ? performance.now() : 0; } });
+  jobLn.addEventListener('click', openJobs);
+  canvas.addEventListener('pointerdown', pressDown);
+  function pressDown(e) {
     A.init();
     if (overlayOpen()) return;
     if (e.pointerType === 'touch' || e.pointerType === 'pen') {
@@ -100,18 +111,19 @@
       var j = $('joy'); j.hidden = false; j.style.left = e.clientX + 'px'; j.style.top = e.clientY + 'px'; $('joyK').style.transform = '';
     } else if (e.button === 0) mouse = { id: e.pointerId, x: e.clientX, y: e.clientY };
     try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
-  });
+  }
   canvas.addEventListener('pointermove', function (e) {
     if (stick && e.pointerId === stick.id) {
       stick.x = e.clientX; stick.y = e.clientY;
       var dx = stick.x - stick.x0, dy = stick.y - stick.y0, d = Math.hypot(dx, dy), R = 50;
+      if (d > 10) tapJob = 0;
       if (d > R * 1.6) { stick.x0 += dx / d * (d - R * 1.6); stick.y0 += dy / d * (d - R * 1.6); var j = $('joy'); j.style.left = stick.x0 + 'px'; j.style.top = stick.y0 + 'px'; dx = stick.x - stick.x0; dy = stick.y - stick.y0; d = Math.hypot(dx, dy); }
       var k = Math.min(1, R / Math.max(d, 1e-3));
       $('joyK').style.transform = 'translate(' + (dx * Math.min(1, k)) + 'px,' + (dy * Math.min(1, k)) + 'px)';
     } else if (mouse && e.pointerId === mouse.id) { mouse.x = e.clientX; mouse.y = e.clientY; }
   });
   function endPtr(e) {
-    if (stick && e.pointerId === stick.id) { stick = null; $('joy').hidden = true; }
+    if (stick && e.pointerId === stick.id) { stick = null; $('joy').hidden = true; if (tapJob && e.type === 'pointerup' && performance.now() - tapJob < 500) openJobs(); tapJob = 0; }
     if (mouse && e.pointerId === mouse.id) mouse = null;
   }
   canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
@@ -146,11 +158,14 @@
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, big ? 3100 : 2500);
   }
   // the big moments (a new area, a new wood, a new camp) get a banner across the screen: a title and one line under it
-  var bannerT = 0;
-  function banner(title, sub, cls) {
+  // (one at a time: the next one waits for the one that is up)
+  var bannerT = 0, bannerQ = [];
+  function banner(title, sub, cls, sec) {
+    if (!$('banner').hidden) { if (bannerQ.length < 3) bannerQ.push([title, sub, cls, sec]); return; }
     var b = $('banner'); $('bnT').textContent = title; $('bnS').textContent = sub || ''; $('bnS').hidden = !sub;
-    b.className = 'show ' + (cls || ''); b.hidden = false; void b.offsetWidth; b.classList.add('in');
-    clearTimeout(bannerT); bannerT = setTimeout(function () { b.classList.remove('in'); bannerT = setTimeout(function () { b.hidden = true; }, 450); }, 3200);
+    b.className = 'show ' + (cls || ''); b.hidden = false; void b.offsetWidth; b.classList.add('in'); hudN = 0;
+    document.documentElement.style.setProperty('--bnb', Math.round(b.offsetTop + b.offsetHeight / 2) + 'px'); document.body.classList.add('bn');   // toasts go under it meanwhile
+    clearTimeout(bannerT); bannerT = setTimeout(function () { b.classList.remove('in'); bannerT = setTimeout(function () { b.hidden = true; document.body.classList.remove('bn'); if (bannerQ.length) banner.apply(null, bannerQ.shift()); }, 450); }, (sec || 3.2) * 1000);
   }
   function float(text, x, y, z, cls) {
     var p = W.toScreen(x, y, z); if (!p.on) return;
@@ -186,6 +201,26 @@
     return padName(p);
   }
 
+  // what a pad does for you, in one short line, with the real numbers of its next level (core.adds). It shows by the pad
+  // you stand next to and in the Crew panel. Every kind of pad has one: test.js checks that.
+  var DOES = {
+    trees: '{n} more trees to cut', pack: 'You carry {n} more', axe: 'Your axe hits {n}% harder', boots: 'You walk {n}% faster',
+    'spd saw': 'Planks come out {n}% faster', 'spd shop': 'Furniture comes out {n}% faster', till: 'Customers are served {n}% faster',
+    sign: '{n}% more customers and a longer line', ads: '{n}% more customers and bigger orders', price: 'Every sale pays {n}% more',
+    kiln: 'Every sale pays {n}% more', carve: 'Furniture sells for {n}% more', nursery: 'Trees grow back {n}% faster', lodge: 'Every sale pays {n}% more, in every camp',
+    crew: 'Helpers work {n}% faster and carry {m} more', bags: 'Helpers carry {n} more', coffee: 'Helpers slack off less often',
+    jack: 'Chops trees and brings the logs', carry: 'Carries planks and furniture for you', cashier: 'Serves the line and collects the money',
+    'op saw': 'Sawmill {n}% faster, and planks pay {m}% more', 'op shop': 'Workshop {n}% faster, and furniture pays {m}% more', boss: 'Wakes up helpers who slack off',
+    fork: 'Carries {n} times as much as a carrier', build: 'Makes furniture: it sells for {n}x as much as planks'
+  };
+  function padDesc(p) {
+    if (p.kind === 'area') { var w = areaWood(p.area); return w ? woodLine(w) : ''; }
+    if (p.kind === 'wood') return woodLine(p.id);
+    var d = DOES[p.kind] || DOES[p.kind + ' ' + p.st]; return d ? t(d, core.adds(p.id)) : '';
+  }
+  // the wood that grows in an area when it opens
+  function areaWood(a) { var sp = null; D.TREES.forEach(function (x) { if (x.a === a && !x.req && !sp) sp = x.sp; }); return sp; }
+
   // the goal pill: the tutorial first, then the next big thing to build
   var TUT = [
     { ico: '🌲', txt: 'Walk up to a tree' },
@@ -204,31 +239,61 @@
     else k.style.bottom = '';
   }
   function updateGoal() {
-    var s = S(), ico, txt, sub = '', bar = -1;
+    var s = S(), ico, txt, sub = '', then = '', bar = -1, lead = false;
     if (s.tut < TUT.length) {
       ico = TUT[s.tut].ico; txt = t(TUT[s.tut].txt);
-      if (s.tut === 5) { var np = core.nextPad(false); if (np) { sub = padName(np) + ' · ' + money(core.padLeft(np.id)); bar = Math.min(1, s.cash / Math.max(1, core.padLeft(np.id))); } }
+      // the words follow the arrow: at a tree with room left in your arms it is still "chop", and there is no pad to stand on until you can pay
+      if (s.tut === 1 && W.goal && W.goal.kind === 'tree') { ico = TUT[0].ico; txt = t('Chop until your arms are full'); sub = s.p.stack.length + '/' + core.stackCap(); bar = Math.min(1, s.p.stack.length / core.stackCap()); }
+      if (s.tut === 5) {
+        var np = core.aim(), nl = np ? core.padLeft(np.id) : 0;
+        if (np) { bar = Math.min(1, s.cash / Math.max(1, nl)); if (s.cash >= nl) sub = padName(np) + ' · ' + money(nl); else { txt = t('Next: {n}', { n: padName(np) }); sub = t('{m} to go', { m: money(nl - s.cash) }); } }
+      }
     } else {
-      var p = core.nextPad(false), lb = core.legacyBoost();
-      // the next big thing is minutes away? Then a new camp, once it would at least double your sales; else the
-      // cheapest pad there is, so there is always something close to aim for
-      var far = p && core.padLeft(p.id) - s.cash > Math.max(80, core.income() * 240);
-      if (far && lb < 1) { var cp = core.cheapPad(); if (cp && core.padLeft(cp.id) < core.padLeft(p.id)) { p = cp; far = false; } }
-      if (p && !(far && lb >= 1)) {
-        var left = core.padLeft(p.id);
-        ico = '⭐'; txt = t('Next: {n}', { n: padName(p) }); bar = Math.min(1, s.cash / Math.max(1, left));
-        sub = s.cash >= left ? t('Ready! Stand on its pad') : t('{m} to go', { m: money(left - s.cash) });
-      } else if (lb > 0) { ico = '💜'; txt = t('Start a new camp'); sub = t('+{p}% sales, for good', { p: pct(lb) }); }
+      // the pad the arrow leads to, or will once you can pay (core.aim); and, when that is an upgrade on the way, the next
+      // big thing under it, so the words never say one thing while the arrow says another
+      var p = core.aim(), big = core.nextPad(false), lb = core.legacyBoost(), left = p ? core.padLeft(p.id) : 0, can = p && s.cash >= left;
+      // the next big thing is minutes away? Then a new camp, once it would at least double your sales
+      var camp = core.campTime();
+      if (p && (can || !camp)) {
+        ico = '⭐'; txt = t('Next: {n}', { n: padTitle(p) }); bar = Math.min(1, s.cash / Math.max(1, left));
+        sub = can ? t(s.p.padLock === p.id ? 'Step off, then back on' : 'Ready! Stand on its pad') : t('{m} to go', { m: money(left - s.cash) });
+        if (camp) { then = t('Then: {n}', { n: t('Start a new camp') }); lead = true; }
+        else if (big && big !== p) then = t('Then: {n}', { n: padTitle(big) }) + ' · ' + money(core.padLeft(big.id));
+      } else if (lb > 0) { ico = '💜'; txt = t('Start a new camp'); sub = t('Purple button under your cash: +{p}% sales', { p: pct(lb) }); }
       else { ico = '🌳'; txt = t('Keep the camp growing'); sub = t('Legacy at {m} earned this run', { m: money(D.LEGACY.unit) }); bar = Math.min(1, s.run / D.LEGACY.unit); }
     }
+    // THE SECOND LINE: whichever matters now, never more than one (secondLine)
+    var o = s.ord, what = second = s.tut < TUT.length ? '' : secondLine(then, lead), l = '', r = '', h = core.house.now();
+    if (what === 'house') { l = '🏠 ' + t('Treehouse: {p}', { p: t(h.name) }); r = h.nail < 0 ? '🪵 ' + h.got + '/' + h.of : '🔨 ' + h.nail + '/' + D.HOUSE.nails; }
+    else if (what === 'order') { l = '📦 ' + t('Order for {w}', { w: t(D.ORDER.who[o.w]) }) + (o.pay > 0 ? ': +' + money(o.pay) : ''); r = Math.min(o.got, o.n) + '/' + o.n; }
+    else if (what === 'then') l = then;
+    if (gTwoK !== l + '|' + r) { gTwoK = l + '|' + r; $('gTwo').hidden = !l; $('gTwo').innerHTML = '<span>' + esc(l) + '</span>' + (r ? '<b>' + esc(r) + '</b>' : ''); }
+    TycoonJobs.line(jobLn, core.jobs, what !== 'job');
     var key = [ico, txt, sub, bar >= 0 ? Math.round(bar * 100) : -1, lang()].join('|');
     if (key !== goalKey) {
       goalKey = key;
       $('gIco').textContent = ico; $('gTxt').textContent = txt; $('gSub').textContent = sub;
-      $('gSub').hidden = !sub; $('gBar').hidden = bar < 0; if (bar >= 0) $('gBar').firstChild.style.width = Math.round(bar * 100) + '%';
+      $('gBar').hidden = bar < 0 && !sub; $('gBar').classList.toggle('plain', bar < 0); $('gBar').firstChild.style.width = Math.max(0, Math.round(bar * 100)) + '%';
     }
     if (s.tut !== lastTut) { lastTut = s.tut; var g = $('goal'); g.classList.remove('done'); void g.offsetWidth; g.classList.add('done'); A.milestone(); }
   }
+
+  // 'house', 'job', 'order', 'then' or '': what the second line of the box is about. The treehouse or a job while you are in the
+  // middle of it (its count moved in the last minute, or you stand by the tree), an order that is nearly filled, a new camp; then
+  // a job, a piece of the treehouse, the next big pad and the order, in that order
+  var second = '', gTwoK = '', seen = { job: '', house: '' }, movedAt = { job: -1e9, house: -1e9 };
+  function moved(k, v) { if (seen[k] !== v) { if (seen[k]) movedAt[k] = performance.now(); seen[k] = v; } return performance.now() - movedAt[k] < 60000; }
+  function secondLine(then, lead) {
+    var h = core.house.now(), job = !!core.jobs.line(), o = S().ord, P = S().p;
+    var hm = moved('house', h ? h.n + ':' + h.got + ':' + h.nail : ''), jm = moved('job', core.jobs.today().map(function (j) { return j.i + j.n; }).join('|'));
+    if (h && (hm && movedAt.house >= movedAt.job || Math.hypot(P.x - D.HOUSE.at[0], P.z - D.HOUSE.at[1]) < 7)) return 'house';
+    if (job && jm) return 'job'; if (h && hm) return 'house';
+    if (o && o.got >= o.n * 0.8) return 'order'; if (then && lead) return 'then';
+    return job ? 'job' : h ? 'house' : then ? 'then' : o ? 'order' : '';
+  }
+  // where the box ends, for the toasts under it on a computer
+  var boxY = 0;
+  function placeBox() { var b = Math.round($('goal').getBoundingClientRect().bottom); if (b && b !== boxY) { boxY = b; document.documentElement.style.setProperty('--boxb', b + 'px'); } }
 
   // labels over the pads, the zones and your stack
   // pri: lower wins when two labels overlap on screen (see declutter); by default the nearer one to the player wins
@@ -262,7 +327,7 @@
     // the HUD boxes (goal pill, corner buttons, the key hint) block labels too; they rarely move, so read them now and then
     if (hudN-- <= 0) {
       hudN = 20; hudRects = [];
-      ['goal', 'hTL', 'hTR', 'hAds', 'keys', 'buyNow', 'getCash'].forEach(function (k) { var h = $(k); if (!h || h.hidden) return; var b = h.getBoundingClientRect(); if (b.width) hudRects.push({ l: b.left, t: b.top, r: b.right, b: b.bottom }); });
+      ['goal', 'hTL', 'hTR', 'hAds', 'keys', 'buyNow', 'getCash', 'banner'].forEach(function (k) { var h = $(k); if (!h || h.hidden) return; var b = h.getBoundingClientRect(); if (k === 'banner') b = { left: h.offsetLeft - h.offsetWidth / 2, right: h.offsetLeft + h.offsetWidth / 2, top: h.offsetTop - h.offsetHeight / 2, bottom: h.offsetTop + h.offsetHeight / 2, width: 1 }; if (b.width) hudRects.push({ l: b.left, t: b.top, r: b.right, b: b.bottom }); });
     }
     for (i = 0; i < hudRects.length; i++) placed.push(hudRects[i]);
     for (i = 0; i < shown.length; i++) {
@@ -301,18 +366,24 @@
     { id: 'z-shop-in', txt: 'Planks in', st: 'shop', w: 'in' }, { id: 'z-shop-out', txt: 'Furniture', st: 'shop', w: 'out' }
   ];
   // only the pads near you (and the next goal) have a label: the rest of the camp stays quiet
-  var PAD_NEAR = 6.5, ZONE_NEAR = 5.5;
+  var PAD_NEAR = 6.5, ZONE_NEAR = 5.5, PAD_TELL = [1.7, 2.6];   // walking past, standing
   function updateLabels() {
-    var s = S(), np = core.nextPad(false), gl = W.goal, gid = np ? np.id : gl && gl.kind === 'pad' ? gl.id : null;
+    var s = S(), np = core.aim(), gl = W.goal, gid = np ? np.id : gl && gl.kind === 'pad' ? gl.id : null;
     // the bouncing goal arrow sits on top of the goal pad's label (part of it), so the two never cover each other
     var arrowPad = gl && !gl.here && gl.kind === 'pad' ? gl.id : null;
+    // the pad right next to you also says what it does
+    var tell = null, td = PAD_TELL[s.p.moving ? 0 : 1];
+    D.PADS.forEach(function (p) { var d = Math.hypot(p.x - s.p.x, p.z - s.p.z); if (d < td && core.padVisible(p)) { td = d; tell = p.id; } });
     D.PADS.forEach(function (p) {
       if (!core.padVisible(p)) { hideLabel('pad-' + p.id); return; }
       // near pads (and the next goal) show their name and price; further ones just a price chip; far ones nothing
       var d = Math.hypot(p.x - s.p.x, p.z - s.p.z), arrow = p.id === arrowPad, goal = p.id === gid || arrow;
       if (!goal && d > PAD_NEAR) { hideLabel('pad-' + p.id); return; }
-      var left = core.padLeft(p.id), can = s.cash >= left;
-      label('pad-' + p.id, 'plab' + (can ? ' can' : ''), (arrow ? '<span class="beacon"><i></i></span>' : '') + '<span class="nm">' + esc(padTitle(p)) + '</span><span class="pr"><span class="coinI">$</span>' + esc(money(left)) + '</span>', p.x, 0.3, p.z - 0.6, arrow && d > 4 ? 1.3 : goal ? 3 : 10 + d);
+      var left = core.padLeft(p.id), can = s.cash >= left, again = can && s.p.padLock === p.id;   // just bought a level here: say how to buy the next
+      // its words go under the pad while you stand on it or behind it, so they don't cover you (on a phone held sideways
+      // the goal pill is down there: over your head instead)
+      var told = p.id === tell, low = innerHeight <= 520, under = told && !low && s.p.z < p.z + 1.3;
+      label('pad-' + p.id, 'plab' + (can ? ' can' : '') + (under ? ' under' : ''), (arrow && !under ? '<span class="beacon"><i></i></span>' : '') + '<span class="nm">' + esc(again ? t('Step off, then back on') : padTitle(p)) + '</span>' + (told ? '<span class="ds">' + esc(padDesc(p)) + '</span>' : '') + '<span class="pr"><span class="coinI">$</span>' + esc(money(left)) + '</span>', p.x, 0.3, p.z + (under ? 1.6 : told && low ? -2.4 : -0.6), told ? (low && !$('banner').hidden ? 2.5 : 1.25) : arrow && d > 4 ? 1.3 : goal ? 3 : 10 + d);
     });
     // the ground spots say what they are while you learn the loop, and later only when you're next to them
     var learn = s.tut < TUT.length;
@@ -341,15 +412,23 @@
       else hideLabel('sring');
     } else { hideLabel('order'); hideLabel('sring'); }
     // money waiting on the counter: no amount, just a nudge to go and grab it (the amount pops up when you do)
-    if (s.counter > 0 && !core.autoBank()) label('z-cash', 'zlab collect', esc(t('Collect!')), D.MARKET.cash[0], 0.6, D.MARKET.cash[1] - 1.4, 1.5);
+    if (s.counter > 0 && !core.autoBank()) label('z-cash', 'zlab collect', (gl && !gl.here && gl.kind === 'cash' ? '<span class="beacon"><i></i></span>' : '') + esc(t('Collect!')), D.MARKET.cash[0], 0.6, D.MARKET.cash[1] - 1.4, 1.5);
     else zoneLabel('z-cash', t('Cash'), D.MARKET.cash[0], 0.1, D.MARKET.cash[1] - 1.6);
+    // the treehouse: what the piece needs, at the spot by the tree; a bouncing arrow over the nail to hammer in; where the zip line starts
+    var hn = core.house.now(), hq = core.house.spot(), HO = D.HOUSE, th = s.th;
+    if (hn && !hq) zoneLabel('z-house', t('{p}: {a}/{b} logs', { p: t(hn.name), a: hn.got, b: hn.of }), HO.drop[0], 0.1, HO.drop[1] + 1.55);
+    else if (th && !hn && core.house.built()) zoneLabel('z-house', core.house.built() >= core.house.all ? t('Treehouse: +{p}% on every sale', { p: Math.round((core.house.mult() - 1) * 100) }) : t('Treehouse {a}/{b}: more pieces tomorrow', { a: core.house.built(), b: core.house.all }), HO.at[0], 0.1, HO.at[1] + 4.7);
+    else hideLabel('z-house');
+    if (hq) label('nail', 'beacon', '<i></i>', hq[0], 1.7, hq[1], -1); else hideLabel('nail');
+    if (core.house.zip() && !(s.p.ride > 0)) zoneLabel('z-zip', t('Zip line'), HO.ride[0], 0.1, HO.ride[1] + 0.9); else hideLabel('z-zip');
     var lg = core.legacyGain();
     if (!W.legacyOn()) hideLabel('z-legacy');
     else if (lg >= 1) label('z-legacy', 'zlab', esc(t('Legacy: +{n}', { n: lg })), D.LEGACY.zone[0], 0.1, D.LEGACY.zone[1] + 1.55);
     else zoneLabel('z-legacy', t('Legacy'), D.LEGACY.zone[0], 0.1, D.LEGACY.zone[1] + 1.55);
     // the bouncing arrow over where to go next
-    if (gl && !gl.here && gl.kind !== 'wait' && gl.kind !== 'pad') {
-      var by = gl.kind === 'tree' ? W.treeTop(gl.tree) : gl.kind === 'pad' ? 1.2 : gl.kind === 'wake' ? 3.1 : 1.6;
+    // (part of the pad's or the Collect! label when there is one, so it never covers the words)
+    if (gl && !gl.here && gl.kind !== 'wait' && gl.kind !== 'pad' && !(gl.kind === 'cash' && s.counter > 0 && !core.autoBank())) {
+      var by = gl.kind === 'tree' ? W.treeTop(gl.tree) : gl.kind === 'wake' ? 3.1 : 1.6;
       label('beacon', 'beacon', '<i></i>', gl.x, by, gl.z, -1);
     } else hideLabel('beacon');
     // your stack
@@ -375,10 +454,16 @@
       label('hb-' + i, 'hbub ' + st, b, h.x, hy, h.z, 1.2);
       if (st === 'break') continue;
       // a slacker you can't see: an arrow on the edge of the screen points the way
-      var p = W.toScreen(h.x, 1, h.z);
-      if (p.x > m && p.x < cw - m && p.y > m + 50 && p.y < ch - m) continue;
+      edge(h.x, h.z, '💤');
+    }
+    // and one to the treehouse, while the box is about it
+    if (second === 'house') edge(D.HOUSE.drop[0], D.HOUSE.drop[1], '🏠');
+    function edge(x, z, pic) {
+      var p = W.toScreen(x, 1, z);
+      if (p.x > m && p.x < cw - m && p.y > m + 50 && p.y < ch - m) return;
       var el = edgeEls[ei];
-      if (!el) { el = edgeEls[ei] = document.createElement('div'); el.className = 'edgeA'; el.innerHTML = '<i></i><span>💤</span>'; $('labels').appendChild(el); }
+      if (!el) { el = edgeEls[ei] = document.createElement('div'); el.className = 'edgeA'; el.innerHTML = '<i></i><span></span>'; $('labels').appendChild(el); }
+      if (el.lastChild.textContent !== pic) { el.lastChild.textContent = pic; el.className = 'edgeA' + (pic === '🏠' ? ' home' : ''); }
       var cx = cw / 2, cy = ch / 2, dx = p.x - cx, dy = p.y - cy, k = Math.min((cw / 2 - m) / Math.max(1, Math.abs(dx)), (ch / 2 - m - 26) / Math.max(1, Math.abs(dy)));
       el.hidden = false; el.style.left = Math.round(cx + dx * k) + 'px'; el.style.top = Math.round(cy + dy * k) + 'px';
       el.firstChild.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
@@ -405,7 +490,7 @@
     D.AREAS.forEach(function (a) { out[a.id] = { name: t(a.name), rows: [] }; });
     function padRow(p) {
       var lv = core.padLv(p.id), max = core.padMax(p.id), left = core.padLeft(p.id), done = lv >= max;
-      return { pad: p.id, name: padName(p), lv: lv, max: max, cost: done ? '' : money(left), left: left, can: !done && s.cash >= left, vis: core.padVisible(p), done: done };
+      return { pad: p.id, name: padName(p), does: done ? '' : padDesc(p), lv: lv, max: max, cost: done ? '' : money(left), left: left, can: !done && s.cash >= left, vis: core.padVisible(p), done: done };
     }
     D.PADS.forEach(function (p) {
       var hire = core.HIRE[p.kind] && p.kind !== 'coffee', up = UPG.indexOf(p.id) >= 0;
@@ -427,14 +512,15 @@
       var h = '<div class="cArea"><h3>' + esc(areas[a].name) + '</h3>';
       areas[a].rows.forEach(function (r) {
         var isHire = !!core.HIRE[core.PAD[r.pad].kind] && core.PAD[r.pad].kind !== 'coffee';
-        var lvTxt = r.max > 1 || (isHire && core.canExtra(r.pad)) ? (isHire ? '👷 ' + r.lv : t('Lv {n}', { n: r.lv })) + '/' + r.max : r.lv ? '✓' : '';
-        // at a hire's max: "Max", and (while the shop is open to you) a locked +1 slot from the Extra Hands pass.
+        var free = isHire ? core.extraOf(r.pad) : 0;   // from the Extra Hands passes
+        var lvTxt = r.max > 1 || (isHire && core.canExtra(r.pad)) ? (isHire ? '👷 ' + r.lv : t('Lv {n}', { n: r.lv })) + '/' + Math.max(r.lv, r.max) + (free ? ' +' + free : '') : r.lv ? '✓' : '';
+        // at a hire's max: "Max", and (while the shop is open to you) one more from the next Extra Hands pass.
         // Short of cash: the button still works while the shop is open, and offers to buy the difference (instant buy).
-        var extra = r.done && isHire && core.canExtra(r.pad) && av && nx ? '<button class="btn cMore" type="button" data-more="1" data-no-ad-refresh>🔒 ' + esc(t('+1 helper')) + ' <span class="chip">' + esc(TycoonShop.price(nx)) + '</span></button>' : '';
+        var extra = r.done && isHire && core.canExtra(r.pad) && av && nx ? '<button class="btn cMore" type="button" data-more="1" data-no-ad-refresh>' + esc(t('+1 helper')) + ' <span class="chip">' + esc(TycoonShop.price(nx)) + '</span></button>' : '';
         var quick = !r.done && !r.can && r.vis && av;
         h += '<div class="cPad"><div class="cTop"><b>' + esc(r.name) + '</b><span class="cLv">' + esc(lvTxt) + '</span>' +
-          (r.done ? '<span class="cMax">' + esc(t('MAX')) + '</span>' + extra : '<button class="btn cBuy' + (r.can ? ' can' : '') + (quick ? ' quick' : '') + '" type="button" data-buy="' + r.pad + '"' + ((r.can || quick) && r.vis ? '' : ' disabled') + ' data-no-ad-refresh>' + esc(isHire ? t('Hire') : r.lv ? t('Upgrade') : t('Build')) + ' · ' + esc(r.cost) + '</button>') + '</div>';
-        key.push(r.pad, r.lv, r.can, r.vis, r.cost, r.max);
+          (r.done ? '<span class="cMax">' + esc(t('MAX')) + '</span>' + extra : '<button class="btn cBuy' + (r.can ? ' can' : '') + (quick ? ' quick' : '') + '" type="button" data-buy="' + r.pad + '"' + ((r.can || quick) && r.vis ? '' : ' disabled') + ' data-no-ad-refresh>' + esc(isHire ? t('Hire') : r.lv || r.pad !== 'coffee' ? t('Upgrade') : t('Build')) + ' · ' + esc(r.cost) + '</button>') + '</div>' + (r.does ? '<small class="cDs">' + esc(r.does) + '</small>' : '');
+        key.push(r.pad, r.lv, r.can, r.vis, r.cost, r.max, free);
         r.helpers.forEach(function (i) {
           var hh = core.H[i], st = core.helperStatus(hh), ro = ROLE[hh.role === 'op' ? hh.st0 : hh.role] || ROLE.carry, slack = !!BUB[st] && st !== 'break';
           h += '<div class="cHelp' + (slack ? ' slack' : '') + '"><span class="cIco">' + ro[0] + '</span><span>' + esc(t(ro[1])) + ' #' + (hh.n + 1) + '</span><span class="cSt">' + (BUB[st] || '') + ' ' + esc(t(STAT[st] || 'Walking')) + '</span></div>';
@@ -479,6 +565,13 @@
     if (short > 0 && shopAvail()) quickBuy(id, short);
   });
 
+  // ---------------------------------------------------------------- today's jobs: the card (what is on it is ../tycoon-jobs.js)
+  function drawJobs() { $('jbBody').innerHTML = core.jobs.card(); TycoonJobs.wire($('jbBody'), core.jobs, function () { toast('⚡ ' + esc(t('2x sales boost on!')), true); A.milestone(); save(); drawJobs(); $('jbClose').focus(); }); }
+  function openJobs() { A.init(); A.ui(); drawJobs(); $('jobs').hidden = false; keys = {}; $('jbClose').focus(); }
+  function closeJobs() { $('jobs').hidden = true; $('jbClose').blur(); }
+  $('jbClose').addEventListener('click', closeJobs);
+  $('sJobs').addEventListener('click', function () { closeSettings(); openJobs(); });
+
   // ---------------------------------------------------------------- the shop's buttons in the game
   function shopAvail() {
     try { if (window.TycoonShop && TycoonShop.available) return !!TycoonShop.available(); } catch (e) {}
@@ -498,7 +591,7 @@
   function quickBuy(id, short) {
     if (!window.TycoonShop || !TycoonShop.quickBuy) return false;
     var lv = core.padLv(id), p = core.PAD[id];
-    return TycoonShop.quickBuy(short, padTitle(p), function () {
+    return TycoonShop.quickBuy(function () { return core.padLeft(id) - S().cash; }, padTitle(p), function () {
       if (core.padLv(id) !== lv || !core.padVisible(p)) return;
       if (core.buyPad(id)) { if (S().p.pad === id) { S().p.padLock = id; S().p.padT = 0; } crewKey = ''; save(); }
     });
@@ -560,6 +653,7 @@
   }
 
   // ---------------------------------------------------------------- events from the economy
+  var news = [];   // things to say once nothing covers the camp (the title, the welcome-back card)
   var sellAcc = 0, sellT = 0, fullFlash = 0, legacyNear = false;
   function handle(e) {
     W.handle(e);
@@ -575,7 +669,7 @@
         p = core.PAD[e.pad];
         if (p.kind === 'area') {
           // which wood grows there, and how much more it is worth than your best so far
-          var aw = null; D.TREES.forEach(function (tr0) { if (tr0.a === p.area && !tr0.req && !aw) aw = tr0.sp; });
+          var aw = areaWood(p.area);
           banner(t('{a} is open!', { a: t(core.AREA[p.area].name) }), aw ? woodLine(aw) : '');
         }
         else if (p.kind === 'jack') toast(esc(t('A lumberjack joined your camp!')), true);
@@ -585,6 +679,8 @@
         else if (p.kind === 'fork') toast(esc(t('A forklift driver joined your camp!')), true);
         else if (p.kind === 'boss') toast(esc(t('A foreman joined your camp: no more slacking!')), true);
         else if (p.kind === 'wood') banner(t('New wood: {w}!', { w: t(D.SPECIES[p.id].name) }), woodLine(p.id));
+        else if (p.kind === 'lodge') banner(e.lv === 1 ? t('The Great Lodge stands!') : t('Great Lodge: floor {n}', { n: e.lv }), t('Every sale pays {p}% more now, for good', { p: Math.round(D.LODGE.per * 100 * e.lv) }));
+        else if (LADDER[p.kind] && e.lv === 1) toast(esc(t(LADDER[p.kind])), true);
         else if (p.kind === 'coffee' && e.lv === 1) toast(esc(t('Coffee stand open: helpers take proper breaks now')), true);
         else if ((p.max || 1) > 1) { float(t('Level {l}!', { l: e.lv }), p.x, 1.4, p.z, 'wake'); if (e.lv >= core.padMax(p.id)) toast(esc(t('{n}: all the way up!', { n: padName(p) })), true); }
         else toast(esc(t('{n}: done!', { n: padName(p) })), true);
@@ -594,7 +690,7 @@
         if (e.by < 0) { buzz(15); var ft = D.TREES[e.tree]; float(t('TIMBER!'), ft.x, W.treeTop(e.tree) * 0.8, ft.z, 'timber'); }
         break;
       case 'full': A.full(); fullFlash = 1.2; break;
-      case 'boost': toast(esc(t('2x sales boost on!')), true); shopKey = ''; break;
+      case 'boost': if (e.id !== 'paid2x' && e.id !== 'ad' && e.id !== 'job') toast(esc(t('2x sales boost on!')), true); shopKey = ''; break;   // the shop, the ads and today's jobs say it themselves
       case 'slack':
         var sh = core.H[e.h]; if (!sh) break;
         var near = Math.hypot(sh.x - S().p.x, sh.z - S().p.z) < 12;
@@ -608,7 +704,26 @@
         else if (Math.hypot(wh.x - S().p.x, wh.z - S().p.z) < 12) A.wake();
         break;
       case 'grant': if (e.cash > 0) { coinShower(e.cash); float('+' + money(e.cash), W.headPos().x, W.headPos().y + 0.6, W.headPos().z, 'money big'); } break;
+      case 'order':
+        toast('📦 ' + esc(t('Order for {w} done: +{m}', { w: t(D.ORDER.who[e.w]), m: money(e.pay) })), true); A.milestone(); buzz(40);
+        save();
+        break;
+      case 'job':
+        if (e.first) { toast('📋 ' + esc(TycoonJobs.says(e, core.jobs)[0]), true); break; }
+        toast('✓ ' + esc(e.title), true); TycoonJobs.says(e, core.jobs).forEach(function (s) { toast(esc(s)); });
+        A.milestone(); buzz(40); save();
+        break;
       case 'legacy': cashShown = S().cash; chipKey = ''; break;
+      // the treehouse (house.js)
+      case 'houseNew': news.push(function () { banner(t('Build a treehouse!'), t('Bring logs to the old maple in the Autumn Hills. Any wood: you pick the colors'), '', 5); }); break;
+      case 'houseDay': news.push(function () { toast('🏠 ' + esc(t('New treehouse pieces to build: {n}', { n: core.house.left() })), true); }); break;
+      case 'nails': if (core.house.built() < 2) toast('🔨 ' + esc(t('Now nail it on: walk to each hammer')), true); buzz(20); break;
+      case 'tap': buzz(10); break;
+      case 'nail': float(e.n + '/' + D.HOUSE.nails, e.x, 1.6, e.z, 'wake'); break;
+      case 'house':
+        if (e.all) banner(t('The treehouse is finished!'), t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }), '', 5);
+        else banner(t('{n}: done!', { n: t(e.name) }), e.part === 'zip' ? t('Stand at the foot of the ladder and hold on!') : t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }));
+        buzz(60); save(); break;
       case 'served':
         // a sale you made yourself: what it paid, over the customer
         if (e.by === -1 && e.v > 0) float('+' + money(e.v), e.x, 2.3, e.z, 'money small');
@@ -616,6 +731,8 @@
       case 'lup': A.milestone(); buzz(30); save(); break;
     }
   }
+  // what a level of the later ladders does, said once, with the first
+  var LADDER = { nursery: 'Tree nursery: every level, trees grow back faster', kiln: 'Drying kiln: every level, everything sells for more', carve: 'Carving bench: every level, furniture sells for more' };
   // "Oak sells for 5x Pine": a new wood next to the best one you had
   function woodLine(sp) {
     var i = D.WOODS.indexOf(sp), prev = D.WOODS[i - 1]; if (!prev) return '';
@@ -630,7 +747,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
     var real = Math.min(0.25, (now - last) / 1000); last = now;
-    if (document.hidden) return;
+    if (document.hidden || T.stale) return;
     if (adPlaying) { W.render(); return; }   // paused while a rewarded ad plays
     readInput();
     tick(real);
@@ -642,7 +759,11 @@
     W.goal = core.goal();
     W.update(real, clock);
     W.render();
-    updateCash(real); updateGoal(); updateLabels(); updateShopBits(); placeBuy(); placeHint();
+    updateCash(real); updateGoal(); updateLabels(); updateShopBits(); placeBuy(); placeHint(); placeBox();
+    if (started && !overlayOpen() && $('banner').hidden) {
+      if (news.length) news.shift()();
+      else if (core.tellCamp()) { banner(t('Time for a new camp!'), t('Purple button under your cash: start fresh, and everything sells for {x}x', { x: mult(1 + core.legacyBoost()) }), 'violet', 6); A.milestone(); save(); }
+    }
     // the star spot by the Legacy tree opens its card when you step on it (so does the button under your cash)
     var st = D.LEGACY.zone, near = W.legacyOn() && Math.hypot(S().p.x - st[0], S().p.z - st[1]) < 1.45;
     if (near && !legacyNear && $('title').hidden && !legacyBusy) openLegacy();
@@ -660,10 +781,10 @@
     if (offlineResult && offlineResult.paid > 0) showWelcome(offlineResult);
   }
   $('play').addEventListener('click', startGame);
-  var welcomeR = null, adDoubled = false;
+  var welcomeR = null, adPaid = false;
   function showWelcome(r) {
     var real = r.real != null ? r.real : r.away, capH = Math.round((r.cap || core.offlineCap()) / 3600);
-    welcomeR = r; adDoubled = false;
+    welcomeR = r; adPaid = false;
     $('wBody').innerHTML = '<p>' + esc(t('You were away for {t}.', { t: T.time(real) })) + '</p>' +
       '<div class="bigm">+' + esc(money(r.paid)) + '</div>' +
       '<p>' + esc(t('Your helpers kept the camp going at {p}%.', { p: Math.round(r.eff * 100) })) + '</p>' +
@@ -672,12 +793,12 @@
     $('welcome').hidden = false;
   }
   $('wAd').addEventListener('click', function () {
-    var r = welcomeR; if (!r || adDoubled || !window.TycoonAds) return;
+    var r = welcomeR; if (!r || adPaid || !window.TycoonAds) return;
     TycoonAds.watch('away', function () {
-      if (adDoubled) return; adDoubled = true;
-      core.grant(r.paid, 'ad'); save();
+      if (adPaid) return; adPaid = true;
+      core.grant(r.paid * TycoonAds.AWAY, 'ad'); save();
       $('wAd').hidden = true;
-      $('wBody').querySelector('.bigm').textContent = '+' + money(r.paid * 2);
+      $('wBody').querySelector('.bigm').textContent = '+' + money(r.paid * (1 + TycoonAds.AWAY));
     });
   });
   $('wOk').addEventListener('click', function () { $('welcome').hidden = true; $('wAd').hidden = true; if (offlineResult) coinShower(offlineResult.paid); offlineResult = null; welcomeR = null; A.tada(); });
@@ -742,6 +863,8 @@
     [].forEach.call($('sQ').children, function (b) { b.classList.toggle('on', b.dataset.q === s.q); });
     [].forEach.call($('sNum').children, function (b) { b.classList.toggle('on', (b.dataset.n === '1') === !!s.sci); });
     $('sSfx').value = s.sfx; $('sMus').value = s.mus;
+    [].forEach.call($('sSnd').children, function (b) { b.classList.toggle('on', (b.dataset.s === '0') === !!s.mute); });
+    $('sJobRow').hidden = !core.jobs.ready();
     $('sLegacy').textContent = S().legacy ? t('Legacy: {n} points, income +{p}%', { n: S().legacy, p: Math.round(S().legacy * D.LEGACY.per * 100) }) : '';
   }
   function closeSettings() { $('settings').hidden = true; $('sText').hidden = true; $('sImpRow').hidden = true; save(); }
@@ -749,6 +872,10 @@
   $('sClose').addEventListener('click', closeSettings);
   $('sQ').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.q = b.dataset.q; applyQuality(); syncSettings(); });
   $('sNum').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.sci = b.dataset.n === '1'; T.sci = S().set.sci; cashKey = ''; goalKey = ''; labelKeys = {}; syncSettings(); });
+  // one switch for all the sound: the speaker button (computers), M, or Settings (phones)
+  function setMute(m) { S().set.mute = !!m; A.setMute(m); $('bMute').setAttribute('aria-pressed', m ? 'true' : 'false'); syncSettings(); save(); }
+  $('bMute').addEventListener('click', function () { A.init(); setMute(!S().set.mute); });
+  $('sSnd').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setMute(b.dataset.s === '0'); });
   $('sSfx').addEventListener('input', function () { S().set.sfx = +this.value; A.setSfx(S().set.sfx); syncSettings(); });
   $('sMus').addEventListener('input', function () { S().set.mus = +this.value; A.setMusic(S().set.mus); syncSettings(); });
   $('sExport').addEventListener('click', function () {
@@ -759,7 +886,7 @@
   $('sImpGo').addEventListener('click', function () {
     var o = store.importText($('sText').value);
     if (!o) { $('sImpMsg').textContent = t('That save text could not be read.'); return; }
-    core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; cashShown = S().cash; W.resetPeople(); W.snap(); applyQuality(); syncSettings(); save(); closeSettings(); toast(esc(t('Save loaded')));
+    core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; cashShown = S().cash; W.resetPeople(); W.snap(); applyQuality(); setMute(S().set.mute); closeSettings(); toast(esc(t('Save loaded')));
   });
   var resetArmed = false;
   $('sReset').addEventListener('click', function () {
@@ -767,12 +894,13 @@
     resetArmed = false; var set = S().set; store.wipe(); core.reset(false); S().set = set; cashShown = 0; W.resetPeople(); W.snap(); save(); closeSettings(); toast(esc(t('A fresh start')));
   });
   $('sFull').addEventListener('click', function () { var el = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(function () {}); });
-  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; lgKey = ''; chipKey = ''; syncSettings(); });
+  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; lgKey = ''; chipKey = ''; if (!$('jobs').hidden) drawJobs(); syncSettings(); });
 
   // ---------------------------------------------------------------- saving and coming back
   document.addEventListener('visibilitychange', function () {
+    if (T.stale) return;
     if (document.hidden) { save(); A.suspend(true); return; }
-    A.suspend(false); last = performance.now();
+    A.suspend(adPlaying); last = performance.now();
     var r = core.offline(Date.now());
     core.ev.length = 0;
     if (r && r.paid > 0) { offlineResult = r; save(); if (started) showWelcome(r); }
@@ -830,13 +958,14 @@
     dev: DEV ? { info: function () { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; }, lateGame: lateGame, farGame: farGame, openLegacy: openLegacy, banner: banner, showWelcome: showWelcome, slackNow: core.slackNow, step: function (n) { for (var i = 0; i < n; i++) core.step(0.1, null); } } : null
   };
   syncSettings();
-  A.setSfx(S().set.sfx); A.setMusic(S().set.mus);
+  A.setSfx(S().set.sfx); A.setMusic(S().set.mus); setMute(S().set.mute);
   try { document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'heartwood', core: core } })); } catch (e) {}
   // The shop sees the core through a wrapper whose setPerks also updates the lumberjack's axe (Golden Axe).
   if (window.TycoonShop) {
     var shopCore = Object.create(core); shopCore.setPerks = function (p) { var r = window.Heartwood.setPerks(p); save(); return r; };
-    TycoonShop.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
-    // rewarded ads (watch a short ad: 2x for 1 hour, free cash, double the welcome-back pay)
+    shopCore.redeem = function (id, fn) { var r = core.redeem(id, fn); save(); return r; };   // saved before the shop claims it on the server
+    TycoonShop.attach({ game: 'heartwood', core: shopCore, looks: 'js/looks.js', toast: function (txt) { toast(esc(txt)); } });
+    // rewarded ads (watch a short ad: 2x for 3 minutes, free cash, 25% more welcome-back pay)
     if (window.TycoonAds) TycoonAds.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
   }
   requestAnimationFrame(frame);

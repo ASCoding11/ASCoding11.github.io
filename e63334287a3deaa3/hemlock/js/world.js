@@ -199,7 +199,7 @@
   W.rayKind = ''; W.rayRef = null;
   W.ray = function (ox, oy, oz, dx, dy, dz, maxD, pad, step, noTrees) {
     pad = pad || 0; step = step || 0.3;
-    W.rayKind = ''; W.rayRef = null;
+    W.rayKind = ''; W.rayRef = null; W.raySee = null;      // (noTrees 2, the camera's boom: through the tall stones too, saying which: W.seeThrough)
     let t = 0;
     while (t < maxD) {
       t = Math.min(maxD, t + step);
@@ -210,7 +210,7 @@
         const c = cell[k];
         if (y < c.y0 || y > c.y1 || (noTrees && c.kind === 'tree')) continue;
         const ex = x - c.x, ez = z - c.z, rr = c.r + pad;
-        if (ex * ex + ez * ez < rr * rr) { W.rayKind = c.kind; W.rayRef = c; return Math.max(0, t - step * 0.5); }
+        if (ex * ex + ez * ez < rr * rr) { if (noTrees === 2 && c.see != null) { W.raySee = W.raySee || c; continue; } W.rayKind = c.kind; W.rayRef = c; return Math.max(0, t - step * 0.5); }
       }
     }
     return maxD;
@@ -314,13 +314,13 @@
     // the stone ring in the middle
     const ch = W.CENTER_H;
     addCollider({ x: 0, z: 0, r: 6.2, y0: ch - 2, y1: ch + 0.5, top: true, kind: 'stone' });
-    addCollider({ x: 0, z: 0, r: 1.05, y0: ch, y1: ch + 9.6, top: false, kind: 'stone' });
+    addCollider({ x: 0, z: 0, r: 1.05, y0: ch, y1: ch + 9.6, top: false, kind: 'stone', see: ch + 0.54 });      // (see: a tall stone the camera goes through, drawn as a haze of dots from this height up)
     W.pillars = [];
     const ph = [1.4, 3.3, 2.2, 0.9, 2.8];
     for (let i = 0; i < 5; i++) {
       const a = i / 5 * Math.PI * 2 + 0.5, x = Math.cos(a) * 4.9, z = Math.sin(a) * 4.9;
       W.pillars.push({ x, z, h: ph[i] });
-      addCollider({ x, z, r: 0.52, y0: ch, y1: ch + 0.5 + ph[i], top: false, kind: 'stone' });
+      addCollider({ x, z, r: 0.52, y0: ch, y1: ch + 0.5 + ph[i], top: false, kind: 'stone', see: ch + 0.54 });
     }
     for (let i = 0; i < 12; i++) {
       const a = i / 12 * Math.PI * 2, x = Math.sin(a) * W.MARK_R, z = Math.cos(a) * W.MARK_R;
@@ -341,7 +341,7 @@
       return best;
     };
     const spire = find(() => true, (x, z, h) => h);
-    if (spire) { spire.kind = 'spire'; spire.name = 'The Spire'; lm.push(spire); addCollider({ x: spire.x, z: spire.z, r: 2.3, y0: spire.y - 3, y1: spire.y + 15, top: false, kind: 'rock' }); }
+    if (spire) { spire.kind = 'spire'; spire.name = 'The Spire'; lm.push(spire); addCollider({ x: spire.x, z: spire.z, r: 2.3, y0: spire.y - 3, y1: spire.y + 15, top: false, kind: 'rock', see: -99 }); }
     const elder = find((x, z) => W.forest(x, z) > 0.5, (x, z) => W.forest(x, z) * 10 - Math.abs(Math.hypot(x, z) - 165) * 0.03);
     if (elder) { elder.kind = 'elder'; elder.name = 'Elder Oak'; lm.push(elder); }
     const arch = find((x, z) => W.forest(x, z) < 0.45, (x, z) => -Math.abs(Math.hypot(x, z) - 150));
@@ -429,7 +429,7 @@
 
   // ------------------------------------------------------------------ making the meshes
   const cGrassA = col(0x4e7a37), cGrassB = col(0x6f9340), cDry = col(0x9a9550), cForest = col(0x3e5a2d), cDirt = col(0x7a6646),
-    cSand = col(0x9c8c62), cMud = col(0x4d5642), cRock = col(0x7e7b73), cBark = col(0x5a4332), cBarkPale = col(0xd9d6cc),
+    cSand = col(0x9c8c62), cMud = col(0x4d5642), cRock = col(0x7e7b73), cBark = col(0x655340), cBarkPale = col(0xd9d6cc),
     cLeafD = col(0x2f5a26), cLeafL = col(0x5f9a3c), cPineD = col(0x1f4226), cPineL = col(0x3d6b38), cBirchD = col(0x6f9a3a), cBirchL = col(0xa8c452),
     cStone = col(0x8b877d), cStoneD = col(0x625f58), cMoss = col(0x55703a), cScrub = col(0x4f5c35);
   const _c = new THREE.Color();
@@ -1502,20 +1502,43 @@
   };
   // the codes for each part, in order: the trunk's (n of them), 0 for the branches, then `leaves` for the rest (the crown)
   const codes = (p, trunk, n, leaves, from) => p.map((g, i) => i < n ? trunk : i >= from ? leaves : 0);
-  function oakGeo(far) {
-    const p = [], bk = bark(cBark), lf = leaf(cLeafD, cLeafL, 1);
+  // The foot of a trunk: its lowest metre spreads into roots, some further out than others.
+  function flare(g, y1, out, lobes, turn) {
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const y = p.getY(i), k = 1 - smooth(-0.1, y1, y);
+      if (k <= 0) continue;
+      const x = p.getX(i), z = p.getZ(i), l = Math.hypot(x, z) || 1, a = Math.atan2(z, x), w = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.cos(a * lobes + turn), 1.6), d = out * k * k * w;
+      p.setXYZ(i, x + x / l * d, y, z + z / l * d);
+    }
+    g.computeVertexNormals();
+    return g;
+  }
+  // Each kind of broad-leaved tree near by: its trunk and limbs, a darker middle for each mass of its crown (all but
+  // hidden, but it keeps the sky from showing through where the sprays leave gaps) and leaves all over the outside of it
+  // (flora.js). lite: fewer, bigger sprays, for Fast. Far off: a plain trunk, one ball and a dozen big sprays.
+  const OAK_CROWN = [[0, 10.2, 0, 2.9, 0.82], [2.75, 8.9, 0.75, 1.95, 0.78], [-2.45, 9.1, 2.0, 2.05, 0.78], [-0.75, 8.7, -2.9, 2.0, 0.78], [0.6, 9.3, 3.0, 1.6, 0.8], [-3.2, 9.5, -0.9, 1.6, 0.8],
+    [2.2, 10.1, -2.2, 1.8, 0.8], [1.3, 12.0, 0.9, 1.75, 0.85], [-1.4, 12.1, -0.5, 1.8, 0.85], [0.25, 13.1, -0.2, 1.2, 0.9]];
+  const BIRCH_CROWN = [[0, 8.5, 0, 1.75, 1.1], [1.25, 7.6, 0.55, 1.3, 1.15], [-1.2, 7.8, -0.75, 1.35, 1.15], [-0.45, 7.3, 1.3, 1.15, 1.1], [0.35, 7.5, -1.35, 1.1, 1.15], [0.3, 10.0, -0.2, 1.3, 1.15], [-0.25, 11.0, 0.15, 0.8, 1.2]];
+  const core = (b, i, seed, fr, lf, k) => G.paint(G.place(G.lump(G.ball(1, 1), 0.2, fr, i * seed + 1), b[0], b[1], b[2], 0, i, 0, b[3] * k, b[3] * b[4] * k, b[3] * k), lf);
+  const shadeOf = (lf, k) => (x, y, z, nx, ny, nz, o) => { lf(x, y, z, nx, ny, nz, o); o.multiplyScalar(k); };
+  function oakGeo(far, lite) {
+    const p = [], bk = bark(cBark), lf = shadeOf(leaf(cLeafD, cLeafL, 1), 0.5), cards = new HK.Flora.Cards(), look = { code: 9, tile: 'oak', dark: cLeafD, light: cLeafL, mid: [5.2, 14] };
     if (far) {
       p.push(G.paint(G.place(G.cyl(0.3, 0.46, 8, 4, true), 0, 4, 0), cBark));
-      p.push(G.paint(G.place(G.ball(1, 0), 0, 9.8, 0, 0, 0, 0, 4.5, 3.5, 4.5), lf));
-      return withBark(p, [0, 5]);
+      p.push(G.paint(G.place(G.ball(1, 0), 0, 9.8, 0, 0, 0, 0, lite ? 3.3 : 3.7, lite ? 2.6 : 2.9, lite ? 3.3 : 3.7), shadeOf(leaf(cLeafD, cLeafL, 1), 0.72)));
+      HK.Flora.crown(cards, [[0, 9.8, 0, 4.3, 0.8]], { n: lite ? 0.66 : 0.76, size: 4.1, core: 0.8, seed: 21, ...look });
+      return cards.addTo(withBark(p, [0, 5]));
     }
     // the trunk, in one piece up into the crown (two cylinders left a ragged rim where the thinner top began)
-    p.push(G.paint(G.tube([-0.15, 3.75, 7.65, 9.4, 11.1].map(y => new THREE.Vector3(0, y, 0)), [0.5, 0.405, 0.3, 0.2, 0.12], 9), bk));
+    p.push(G.paint(flare(G.tube([-0.2, 0.05, 0.3, 0.65, 1.2, 3.75, 7.65, 9.4, 11.1].map(y => new THREE.Vector3(0, y, 0)), [0.52, 0.49, 0.475, 0.465, 0.455, 0.405, 0.3, 0.2, 0.12], lite ? 9 : 14), 1.1, 0.26, 5, 0.7), bk));
     // three limbs from under the perch out to the crown's three low masses, and two from higher up into the middle one
-    limbs(p, OAK_LIMBS, 0.15, 5, bk, 0.9, 70 * Math.PI / 180);
-    const from = p.length, blobs = [[0, 10.5, 0, 3.4], [2.2, 9.3, 0.6, 2.7], [-1.9, 9.5, 1.5, 2.8], [-0.6, 9.1, -2.3, 2.7], [1.2, 11.7, -0.8, 2.3]];
-    blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.5, i * 3.7 + 1), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.8, b[3]), lf)));
-    return withBark(p, codes(p, 1, 1, 5, from));
+    limbs(p, OAK_LIMBS, 0.15, lite ? 5 : 7, bk, 0.9, 70 * Math.PI / 180);
+    const from = p.length;
+    OAK_CROWN.forEach((b, i) => p.push(core(b, i, 3.7, 1.5, lf, lite ? 0.27 : 0.42)));
+    HK.Flora.crown(cards, OAK_CROWN, { n: lite ? 2.2 : 5.4, size: lite ? 2.6 : 1.75, seed: 11, ...look });
+    HK.Flora.crown(cards, OAK_CROWN, { n: lite ? 0.9 : 1.8, size: lite ? 2.7 : 1.9, core: 0.6, shade: 0.66, seed: 12, ...look });
+    return cards.addTo(withBark(p, codes(p, 1, 1, 5, from)));
   }
   // a tier of a pine's branches: a cone whose rim is not a clean circle but a ring of drooping branch tips, the rim
   // between them drawn up and in
@@ -1538,56 +1561,109 @@
     g.computeVertexNormals();
     return g;
   }
-  function pineGeo(far) {
-    const p = [], bk = bark(cBark);
-    const lf = (x, y, z, nx, ny, nz, o) => { o.copy(cPineD).lerp(cPineL, clamp(0.35 + ny * 0.5 + HK.vnoise(x * 0.5, z * 0.5, 4) * 0.1, 0, 1)); };
+  function pineGeo(far, lite) {
+    const p = [], bk = bark(cBark), cards = new HK.Flora.Cards(), D = new THREE.Color();
+    const lf = (x, y, z, nx, ny, nz, o) => { o.copy(cPineD).lerp(cPineL, clamp(0.35 + ny * 0.5 + HK.vnoise(x * 0.5, z * 0.5, 4) * 0.1, 0, 1)).multiplyScalar(0.5); };
     // (the undersides: painted about as the tops are, and left to the light from below to darken)
     const lfU = (x, y, z, nx, ny, nz, o) => lf(x, y, z, nx, 0.25, nz, o);
     if (far) {
+      // a slim dark middle, and the whole tree's outline on three cards standing through it
       p.push(G.paint(G.place(G.cyl(0.14, 0.36, 9, 4, true), 0, 4.5, 0), cBark));
-      p.push(G.paint(G.place(tier(3, 7, 5, 0.14), 0, 8, 0), lf));
-      p.push(G.paint(G.place(tier(2, 7, 5, 0.14), 0, 13.2, 0, 0, 0.6, 0), lf));
-      return withBark(p, [0, 7, 7]);
+      p.push(G.paint(G.place(tier(lite ? 1.75 : 1.6, 10.5, 5, 0.1), 0, 10.2, 0), lf));
+      const C0 = D.clone().copy(cPineD).multiplyScalar(0.95), C1 = D.clone().copy(cPineD).lerp(cPineL, 0.75), T = HK.Flora.rect('pine', 0);
+      const nc = lite ? 2 : 3;
+      for (let i = 0; i < nc; i++) {
+        const a = i / nc * Math.PI, sx = Math.cos(a), sz = Math.sin(a);
+        cards.strip([[0, 3.0, 0], [0, 18.4, 0]], [7.6, 7.6], [sx, 0, sz], [[-sz * 0.3, 0.55, sx * 0.3], [-sz * 0.3, 0.75, sx * 0.3]], [C0, C1], 9, T);
+      }
+      return cards.addTo(withBark(p, [0, 7]));
     }
-    p.push(G.paint(G.place(G.cyl(0.1, 0.4, 16.6, 8, true), 0, 8.2, 0), bk));
+    p.push(G.paint(flare(G.tube([-0.2, 0.05, 0.3, 0.65, 1.2, 4, 8, 13, 18.1].map(y => new THREE.Vector3(0, y, 0)), [0.42, 0.405, 0.395, 0.39, 0.38, 0.33, 0.255, 0.15, 0.03], lite ? 8 : 12), 0.9, 0.2, 5, 1.9), bk));
     twigs(p, PINE_TWIGS, bk);
     const from = p.length;
     for (let i = 0; i < 5; i++) {
-      const rr = lerp(3.2, 1.15, i / 4), hh = 4.1, y0 = 6.7 + i * 2.35, g = G.lump(tier(rr, hh, 9, 0.2), 0.07, 1.1, i), u = tierUnder(g, 9, hh);
+      const rr = lerp(1.9, 0.5, i / 4), hh = 3.4 - i * 0.25, y0 = 6.95 + i * 2.05, g = G.lump(tier(rr, hh, 7, 0.2), 0.07, 1.1, i), u = tierUnder(g, 7, hh);
       p.push(G.paint(G.place(g, 0, y0 + hh / 2, 0, 0, i * 0.7, 0), lf), G.paint(G.place(u, 0, y0 + hh / 2, 0, 0, i * 0.7, 0), lfU));
     }
-    return withBark(p, codes(p, 4, 1, 7, from));
+    HK.Flora.boughs(cards, { y0: 7.5, y1: 17.7, r0: 3.55, r1: 0.42, tiers: lite ? 9 : 15, per: lite ? 8 : 11, seg: lite ? 1 : 2, wide: lite ? 0.78 : 0.6, dark: cPineD, light: cPineL, code: 9.2, seed: 31 });
+    return cards.addTo(withBark(p, codes(p, 4, 1, 7, from)));
   }
-  function birchGeo(far) {
-    const p = [], lf = leaf(cBirchD, cBirchL, 5);
+  function birchGeo(far, lite) {
+    const p = [], lf = shadeOf(leaf(cBirchD, cBirchL, 5), 0.5), cards = new HK.Flora.Cards(), look = { code: 9, tile: 'birch', dark: cBirchD, light: cBirchL, mid: [5, 12] };
     const bk = (x, y, z, nx, ny, nz, o) => { const f = HK.vnoise(y * 3.3, Math.atan2(z, x) * 1.5, 12); o.copy(cBarkPale).multiplyScalar(f > 0.45 ? 0.35 : 0.9 + f * 0.1); };
     if (far) {
       p.push(G.paint(G.place(G.cyl(0.14, 0.25, 7.5, 4, true), 0, 3.75, 0), cBarkPale));
-      p.push(G.paint(G.place(G.ball(1, 0), 0, 8.6, 0, 0, 0, 0, 2.7, 3, 2.7), lf));
-      return withBark(p, [0, 6]);
+      p.push(G.paint(G.place(G.ball(1, 0), 0, 8.6, 0, 0, 0, 0, lite ? 1.9 : 2.15, lite ? 2.1 : 2.4, lite ? 1.9 : 2.15), shadeOf(leaf(cBirchD, cBirchL, 5), 0.72)));
+      HK.Flora.crown(cards, [[0, 8.7, 0, 2.6, 1.1]], { n: lite ? 1.3 : 1.5, size: 2.9, core: 0.8, seed: 23, ...look });
+      return cards.addTo(withBark(p, [0, 6]));
     }
-    p.push(G.paint(G.place(G.cyl(0.12, 0.26, 9.4, 7, true), 0, 4.6, 0), (x, y, z, nx, ny, nz, o) => { o.copy(cBarkPale).multiplyScalar(0.93 + 0.05 * HK.vnoise(y * 0.8, Math.atan2(z, x), 12)); }));
-    limbs(p, BIRCH_LIMBS, 0.085, 5, bk, 0.7, 78 * Math.PI / 180);
-    const from = p.length, blobs = [[0, 9.3, 0, 2.3], [1.1, 8, 0.5, 1.9], [-1, 8.3, -0.7, 2]];
-    blobs.forEach((b, i) => p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.2, 1.7, i * 5.1 + 9), b[0], b[1], b[2], 0, i, 0, b[3], b[3] * 0.95, b[3]), lf)));
-    return withBark(p, codes(p, 2, 1, 6, from));
+    p.push(G.paint(flare(G.tube([-0.2, 0.05, 0.3, 0.65, 1.2, 4, 7, 9.6].map(y => new THREE.Vector3(0, y, 0)), [0.275, 0.265, 0.258, 0.253, 0.248, 0.205, 0.16, 0.1], lite ? 7 : 11), 0.8, 0.12, 4, 0.4), (x, y, z, nx, ny, nz, o) => { o.copy(cBarkPale).multiplyScalar(0.93 + 0.05 * HK.vnoise(y * 0.8, Math.atan2(z, x), 12)); }));
+    limbs(p, BIRCH_LIMBS, 0.085, lite ? 5 : 6, bk, 0.7, 78 * Math.PI / 180);
+    const from = p.length;
+    BIRCH_CROWN.forEach((b, i) => p.push(core(b, i, 5.1, 1.7, lf, lite ? 0.27 : 0.42)));
+    HK.Flora.crown(cards, BIRCH_CROWN, { n: lite ? 4.2 : 9.5, size: lite ? 1.85 : 1.22, seed: 13, ...look });
+    HK.Flora.crown(cards, BIRCH_CROWN, { n: lite ? 1.6 : 3.4, size: lite ? 1.9 : 1.3, core: 0.6, shade: 0.7, seed: 14, ...look });
+    return cards.addTo(withBark(p, codes(p, 2, 1, 6, from)));
+  }
+  // a fallen log, 3.7 m long and 0.27 to 0.33 m thick, lying along x: bark with a sag and knots in it, the stubs of
+  // three limbs, one end sawn (rings and a crack in the pale wood), the other snapped off, and moss along its back
+  // (lite: far fewer corners, for Fast)
+  function logGeo(lite) {
+    const p = [], c = [], bk = bark(cBark), nx0 = lite ? 7 : 26, na = lite ? 9 : 16, moss = col(0x445a2a), wood = col(0xa98a5c), dark = col(0x5d4327);
+    const R = (x, a) => (lerp(0.33, 0.27, (x + 1.85) / 3.7) + 0.05 * smooth(-1.35, -1.85, x)) * (1 + 0.045 * Math.sin(a * 3 + x * 1.3) + 0.05 * (HK.vnoise(x * 2.6 + 9, Math.sin(a) * 1.3 + Math.cos(a) * 2.1, 5) - 0.5));
+    const side = new THREE.BufferGeometry(), pos = [], ix = [];
+    for (let i = 0; i <= nx0; i++) for (let k = 0; k < na; k++) {
+      const a = k / na * Math.PI * 2, t = i / nx0, x = -1.85 + 3.7 * t + (i === nx0 ? 0.16 * (HK.hash(k, 3, 7) - 0.6) : 0), r = R(x, a);
+      pos.push(x, Math.sin(a) * r + 0.02 * Math.sin(t * 5), Math.cos(a) * r);
+      if (i < nx0) { const b = i * na + k, d = i * na + (k + 1) % na; ix.push(b, b + na, d, d, b + na, d + na); }
+    }
+    side.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); side.setIndex(ix); side.computeVertexNormals();
+    p.push(G.paint(side, (x, y, z, nx, ny, nz, o) => { bk(x, y, z, nx, ny, nz, o); o.lerp(moss, 0.75 * smooth(0.45, 0.95, ny + 0.9 * (HK.vnoise(x * 2.6, z * 6, 3) - 0.5))); })); c.push(3);
+    // the ends: [where, which way it faces, how far the middle sinks in]
+    for (const [x0, s, sink] of [[-1.85, -1, 0], [1.85, 1, 0.12]]) {
+      const g = new THREE.BufferGeometry(), v = [], id = [], n = lite ? 2 : 5, row = s < 0 ? 0 : nx0;
+      for (let j = 0; j <= n; j++) for (let k = 0; k < na; k++) {
+        const o = (row * na + k) * 3, f = 1 - j / n, jag = s > 0 ? 0.1 * (HK.hash(k, j, 11) - 0.5) * (j > 0 ? 1 : 0) : 0;
+        v.push(lerp(x0 - s * sink, pos[o], f) + jag, pos[o + 1] * f, pos[o + 2] * f);
+        if (j < n) { const b = j * na + k, d = j * na + (k + 1) % na; if (s < 0) id.push(b, d, b + na, d, d + na, b + na); else id.push(b, b + na, d, d, b + na, d + na); }
+      }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(id); g.computeVertexNormals();
+      p.push(G.paint(g, (x, y, z, nx, ny, nz, o) => { const r = Math.hypot(y, z); o.copy(wood).lerp(dark, s > 0 ? 0.25 + 0.5 * HK.vnoise(y * 14, z * 14, 2) : 0.12 + 0.3 * (0.5 + 0.5 * Math.sin(r * 95)) + 0.6 * smooth(0.28, 0.33, r)); })); c.push(0);
+    }
+    for (const [x, a, l, r] of [[-0.7, 1.0, 0.34, 0.07], [0.55, 2.35, 0.24, 0.06], [1.25, 0.5, 0.3, 0.05]]) {
+      const d = R(x, a) * 0.8, y = Math.sin(a), z = Math.cos(a), P = [0, 0.5, 1].map(t => new THREE.Vector3(x + 0.12 * t * t, y * (d + l * t), z * (d + l * t)));
+      p.push(G.paint(G.tube(P, [r * 1.35, r, r * 0.8], lite ? 5 : 7), bk)); c.push(0);
+      p.push(G.paint(G.place(G.ball(r * 0.8, lite ? 0 : 1), P[2].x, P[2].y, P[2].z, 0, 0, 0, 1, 0.6, 0.6), wood)); c.push(0);
+    }
+    return withBark(p, c);
+  }
+  // a thick bush, about 1 m high and 2 m across at size 1: the same way, down to the ground
+  function bushGeo(lite) {
+    const D = col(0x2c4f24), L = col(0x58853a), cards = new HK.Flora.Cards();
+    const g = withBark([G.paint(G.place(G.lump(G.ball(1, 1), 0.26, 1.7, 4), 0, 0, 0, 0, 0, 0, 0.66, 0.47, 0.66), shadeOf(leaf(D, L, 3), 0.42))], [8]);
+    HK.Flora.crown(cards, [[0, 0.0, 0, 0.98, 0.7]], { n: lite ? 9 : 14, size: lite ? 0.95 : 0.85, core: 0.6, shade: 0.62, code: 10, tile: 'bush', dark: D, light: L, mid: [-1.6, 0.6], seed: 6 });
+    HK.Flora.crown(cards, [[0, 0.02, 0, 0.98, 0.72], [0.42, -0.02, 0.3, 0.62, 0.9], [-0.4, 0, -0.28, 0.64, 0.95]], { n: lite ? 26 : 74, size: lite ? 0.92 : 0.6, core: 0.86, code: 10, tile: 'bush', dark: D, light: L, mid: [-1.6, 0.75], sky: 0.5, seed: 17 });
+    return cards.addTo(g);
   }
   // the unseen stand-in that casts a near tree's shadow: a pine's far shape, and for an oak or a birch the far shape's
   // trunk with a round ball for the crown, the far shape's ellipsoid made a little bigger. shadeMat eats it back to a
   // leafy outline no further out than 0.9 of that ellipsoid; seen from any side, the lumpy ball's outline is never less
   // than 0.896 of its size, so at 1.016 times the ellipsoid its sides always lie outside the leaves.
   function shadeGeo(type) {
-    if (type === 'pine') return pineGeo(true);
+    if (type === 'pine') {
+      const lf = cPineD;
+      return withBark([G.paint(G.place(G.cyl(0.14, 0.36, 9, 4, true), 0, 4.5, 0), cBark), G.paint(G.place(tier(3, 7, 5, 0.14), 0, 8, 0), lf), G.paint(G.place(tier(2, 7, 5, 0.14), 0, 13.2, 0, 0, 0.6, 0), lf)], [0, 7, 7]);
+    }
     const oak = type === 'oak', p = [], k = 1.016;
     p.push(G.paint(G.place(G.cyl(oak ? 0.3 : 0.14, oak ? 0.46 : 0.25, oak ? 8 : 7.5, 4, true), 0, oak ? 4 : 3.75, 0), cBark));
     p.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.04, 1.4, oak ? 3 : 7), 0, oak ? 9.8 : 8.6, 0, 0, 0, 0, (oak ? 4.5 : 2.7) * k, (oak ? 3.5 : 3) * k, (oak ? 4.5 : 2.7) * k), cBark));
     return withBark(p, [0, oak ? 5 : 6]);
   }
-  function rockGeo(seed) {
-    const g = G.lump(G.ball(1, 1), 0.24, 1.25, seed);
-    return withBark([G.paint(g, (x, y, z, nx, ny, nz, o) => {
+  function rockGeo(seed, lite) {
+    return withBark([G.paint(HK.Stones.rock(seed, lite), (x, y, z, nx, ny, nz, o) => {
       o.copy(cStoneD).lerp(cStone, clamp(0.5 + ny * 0.5 + HK.vnoise(x * 2, z * 2 + y, seed) * 0.3, 0, 1));
-      o.lerp(cMoss, smooth(0.45, 0.95, ny) * 0.45);
+      // (a little darker than the ring's stones: their steep sides catch more sun, and clothes must stand out against them)
+      o.lerp(cMoss, smooth(0.45, 0.95, ny) * 0.45).multiplyScalar(0.72);
     })], [-1]);
   }
   function stonePaint(seed) {
@@ -1658,7 +1734,7 @@
     '    float st = bkNoise(vec2(a * 48.0 + w * 8.0, y * 0.8), 48.0);',
     '    float yb = y * 1.25 + bkHash(vec2(cell, 5.0)) * 2.0, plate = bkHash(vec2(cell, floor(yb)));',
     '    float cut = pine * smoothstep(0.455, 0.49, abs(fract(yb) - 0.5)) * step(0.35, bkHash(vec2(cell, floor(yb + 0.5) + 0.5)));',
-    '    float t = (0.8 + 0.36 * smoothstep(0.0, 0.5, e)) * (0.86 + 0.26 * st) * (mix(0.9, 0.82, pine) + mix(0.2, 0.36, pine) * plate) * mix(1.0, 0.28, max(line, cut * 0.55)) * 1.12;',
+    '    float t = (0.8 + 0.36 * smoothstep(0.0, 0.5, e)) * (0.86 + 0.26 * st) * (mix(0.9, 0.82, pine) + mix(0.2, 0.36, pine) * plate) * mix(1.0, 0.42, max(line, cut * 0.5)) * 1.06;',
     '    return mix(1.0, t, 1.0 - smoothstep(18.0, 48.0, dist));',
     '  }',
     '  return 1.0;',
@@ -1791,7 +1867,15 @@
     return t;
   }
   // the bark and the leaves on or off (off on Fast); the leaves' points are worked out the first time they are needed
-  W.treeDetail = function (on) { barkU.value = on ? 1 : 0; if (on && !leafU.value) leafU.value = leafCells(); };
+  // (soft: whether the picture has several samples to a pixel for a leaf's edge to be shared out between; and Fast draws
+  // the near trees and bushes with fewer, bigger sprays, and boulders and logs with fewer corners, made the first time
+  // they are wanted)
+  let leafMat = null; const nearGeo = [];
+  W.treeDetail = function (on, soft) {
+    barkU.value = on ? 1 : 0; if (on && !leafU.value) leafU.value = leafCells();
+    HK.Flora.softU.value = soft ? 1 : 0; HK.Flora.sharp(on ? 4 : 1); leafMat.alphaToCoverage = !!soft; leafMat.needsUpdate = true;
+    for (const N of nearGeo) { const g = N[on ? 0 : 1] || (N[1] = N[2]()); for (const im of N[3]) im.geometry = g; }
+  };
   const LEAF_GLSL = [
     'uniform highp sampler3D uLeafTex;',
     'vec3 lfHash(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }',
@@ -1928,28 +2012,52 @@
     m.customProgramCacheKey = () => 'hk-tshade-' + type;
     return m;
   }
+  // (how the leaves move, and who the lens is following: x, y, z, and 1 if anyone; main.js sets it through W.watch)
+  const FL = HK.Flora, lookU = { uLfT: { value: 0 }, uLfWatch: { value: new THREE.Vector4(0, 0, 0, 0) }, uSee: { value: new THREE.Vector4(0, 0, 0, 0) }, uSeeY: { value: 0 } };
+  // the tall stone (a collider with `see`) between the lens and whoever it follows: k 0 as solid as ever, 1 nearly gone
+  W.seeing = () => lookU.uSee.value.w;
+  W.seeThrough = function (c, k) { if (c) { lookU.uSee.value.set(c.x, c.z, c.r * 1.7, k); lookU.uSeeY.value = c.see; } else lookU.uSee.value.w = 0; };
+  W.watch = function (p) { if (p) lookU.uLfWatch.value.set(p.x, p.y, p.z, 1); else lookU.uLfWatch.value.w = 0; };
   function windy(m) {
     m.onBeforeCompile = function (sh) {
-      Object.assign(sh.uniforms, galeU);
-      sh.uniforms.uBarkOn = barkU; sh.uniforms.uLeafTex = leafU;
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFootY;\n' + BARK_GLSL + '\n' + LEAF_GLSL + '\n' + STONE_GLSL)
+      Object.assign(sh.uniforms, galeU, lookU);
+      sh.uniforms.uBarkOn = barkU; sh.uniforms.uLeafTex = leafU; sh.uniforms.uCards = FL.sheetU; sh.uniforms.uCardPx = FL.sizeU; sh.uniforms.uCardSoft = FL.softU;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vFootY;\nvarying vec2 vCuv; varying vec3 vCardW; varying vec2 vCardK; uniform vec4 uLfWatch; uniform vec4 uSee; uniform float uSeeY;\n' + BARK_GLSL + '\n' + LEAF_GLSL + '\n' + STONE_GLSL + '\n' + FL.CARD_GLSL)
         .replace('#include <color_fragment>', [
           '#include <color_fragment>',
           // (the slopes of things across the screen are taken here, outside any branch, where they are always right)
           'vec3 lfPx = dFdx(vBarkP), lfPy = dFdy(vBarkP), lfSx = dFdx(-vViewPosition), lfSy = dFdy(-vViewPosition), lfG = vec3(0.0);',
-          'bool lfOn = vBark > 4.5;',
+          'bool lfOn = vBark > 4.5, cdOn = vBark > 8.5;',
+          // a spray of leaves (flora.js): which of the pixel is leaf, and its colour. It is not drawn right in front of the
+          // lens, nor between the lens and whoever it is following (uLfWatch), so nobody up a tree or walking under one is
+          // lost behind its leaves; and as a tree burns its leaves go, first here and there and then nearly all of them.
+          // a tall stone the lens looks through (W.seeThrough)
+          'if (vBark < -0.5 && uSee.w > 0.01 && vBarkP.y > uSeeY && distance(vBarkP.xz, uSee.xy) < uSee.z && cardDots(gl_FragCoord.xy) < uSee.w * 0.975) discard;',
+          'vec3 cdT = texture2D(uCards, vCuv).rgb; float cdA = cardCut(cdT, vCuv);',
+          'if (cdOn) {',
+          // (first the gaps between the leaves, which are most of a card: nothing more is worked out for them)
+          '  if (cdA < mix(0.5, 0.04, uCardSoft)) discard;',
+          // (a spray on a crown seen nearly edge on is only a spike sticking out of it)
+          '  if (vBark < 9.1 && abs(dot(normalize(cross(lfSx, lfSy)), normalize(vViewPosition))) < 0.17) discard;',
+          '  vec3 cdQ = vCardW - cameraPosition, cdS = uLfWatch.xyz - cameraPosition;',
+          '  float gone = max(vCardK.y, 1.0 - smoothstep(1.1, 2.4, length(cdQ)));',
+          '  if (uLfWatch.w > 0.5 && vBark < 9.5) gone = max(gone, 1.0 - smoothstep(0.65, 1.05, length(cdQ - cdS * clamp(dot(cdQ, cdS) / max(dot(cdS, cdS), 0.01), 0.0, 1.0))));',
+          '  if (cardDots(gl_FragCoord.xy) < gone || lfHash(vec3(floor(vCuv * 44.0), 1.0)).x < vCardK.x * 0.94) discard;',
+          '  diffuseColor.rgb = cardTone(diffuseColor.rgb, cdT);',
+          '  diffuseColor.a = mix(1.0, cdA, uCardSoft);',
+          '} else if (lfOn && (vBark > 7.5 && cardDots(gl_FragCoord.xy) < max(vCardK.y, 1.0 - smoothstep(1.1, 2.4, length(vViewPosition))) || vCardK.x > 0.3 && lfHash(floor(vBarkP * 2.6)).x < vCardK.x * 0.86)) discard;',
           'float bkH = 0.0;',
           'if (vBark > 0.5 && !lfOn && uBarkOn > 0.5) {',
           '  if (abs(vBark - 2.0) < 0.5) diffuseColor.rgb *= birchCol(vBarkP, max(length(lfPx), length(lfPy)), length(vViewPosition), bkH);',
           '  else diffuseColor.rgb *= barkTone(vBark, vBarkP, length(vViewPosition));',
           '}',
-          'if (lfOn && uBarkOn > 0.5) diffuseColor.rgb *= lfTone(vBark, vBarkP, max(length(lfPx), length(lfPy)), lfG);',
+          'if (lfOn && !cdOn && uBarkOn > 0.5) diffuseColor.rgb *= lfTone(vBark, vBarkP, max(length(lfPx), length(lfPy)), lfG);',
           // darker toward the foot, where it meets the ground and sees less of the sky (csPaint darkens the ground's side
           // of it): a trunk over its lowest metre, a boulder (a lump sunk a fifth of the way into the ground: vFootY is
           // its own height, -0.2 where it goes in), and a bush near the ground (it sits a third sunk). It fades out from
           // 28 to 40 m away, before the trees there can change to their simple far shapes, which don't have it.
           'float ftK = vBark < -0.5 ? smoothstep(-0.2, 0.32, vFootY) : vBark > 0.5 && vBark < 4.5 && abs(vBark - 3.0) > 0.5 ? smoothstep(-0.1, 1.1, vFootY)',
-          '  : abs(vBark - 8.0) < 0.5 ? smoothstep(-0.34, 0.2, vFootY) : 1.0;',
+          '  : abs(vBark - 8.0) < 0.5 || vBark > 9.5 ? smoothstep(-0.34, 0.2, vFootY) : 1.0;',
           'diffuseColor.rgb *= mix(0.61, 1.0, max(ftK, smoothstep(28.0, 40.0, length(vViewPosition))));'].join('\n'))
         // tilt the normal over each clump (bump mapping from the height's slope across the screen)
         .replace('#include <normal_fragment_maps>', [
@@ -1960,7 +2068,7 @@
           '  vec3 bkR1 = cross(lfSy, normal), bkR2 = cross(normal, lfSx); float bkDet = dot(lfSx, bkR1);',
           '  normal = normalize(abs(bkDet) * normal - sign(bkDet) * (bkD.x * bkR1 + bkD.y * bkR2));',
           '}',
-          'if (lfOn && uBarkOn > 0.5) {',
+          'if (lfOn && !cdOn && uBarkOn > 0.5) {',
           '  vec3 lfR1 = cross(lfSy, normal), lfR2 = cross(normal, lfSx); float lfDet = dot(lfSx, lfR1);',
           '  normal = normalize(abs(lfDet) * normal - sign(lfDet) * (dot(lfG, lfPx) * lfR1 + dot(lfG, lfPy) * lfR2));',
           '}',
@@ -1975,7 +2083,7 @@
           '#include <lights_fragment_end>',
           // (the sun's light through the leaves, strongest looking toward it; and the sky's, on the undersides)
           'if (lfOn) {',
-          '  vec3 lfT = BRDF_Lambert(diffuseColor.rgb * vec3(1.2, 1.3, 0.55));',
+          '  vec3 lfT = BRDF_Lambert(diffuseColor.rgb * vec3(1.2, 1.3, 0.55)) * (cdOn ? 1.55 : 1.0);',
           '  #if NUM_DIR_LIGHTS > 0',
           '    vec3 lfL = directionalLights[0].direction;',
           '    reflectedLight.directDiffuse += directionalLights[0].color * lfT * max(-dot(normal, lfL), 0.0) * (0.6 + 1.1 * pow(max(-dot(normalize(vViewPosition), lfL), 0.0), 4.0));',
@@ -1984,7 +2092,7 @@
           '    reflectedLight.indirectDiffuse += hemisphereLights[0].skyColor * lfT * max(-dot(normal, hemisphereLights[0].direction), 0.0);',
           '  #endif',
           '}'].join('\n'));
-      sh.vertexShader = W.GALE_GLSL + '\nattribute float bark;\nvarying float vBark;\nvarying vec3 vBarkP;\nvarying float vFootY;\n' + sh.vertexShader.replace('#include <begin_vertex>', [
+      sh.vertexShader = W.GALE_GLSL + '\nattribute float bark;\nvarying float vBark;\nvarying vec3 vBarkP;\nvarying float vFootY;\nattribute vec2 cuv; varying vec2 vCuv; varying vec3 vCardW; varying vec2 vCardK; uniform float uLfT;\n' + sh.vertexShader.replace('#include <begin_vertex>', [
         '#include <begin_vertex>',
         'vBark = bark; vBarkP = abs(bark - 3.0) < 0.5 ? position.yxz : position; vFootY = position.y;',
         '#ifdef USE_INSTANCING',
@@ -1995,6 +2103,25 @@
         // (the stone ring, the landmarks and the hills' trees are built where they stand, so their heights are the world's)
         '  vFootY = 9.0;',
         '#endif',
+        // (vCardK: how burnt it is, by how black its own tint has gone; and, for a bush, whether the lens is inside it)
+        // (a tree's own tint is for its leaves: its wood only takes how light or dark it is)
+        '#if defined(USE_INSTANCING_COLOR) && defined(USE_COLOR)',
+        '  if (bark < 4.5) vColor.rgb = color.rgb * dot(instanceColor.rgb, vec3(0.34));',
+        '#endif',
+        'vCuv = cuv; vCardK = vec2(0.0); vCardW = vec3(0.0);',
+        '#ifdef USE_INSTANCING_COLOR',
+        '  vCardK.x = 1.0 - smoothstep(0.2, 0.62, max(instanceColor.r, instanceColor.g));',
+        '#endif',
+        'if (bark > 8.5) {',
+        '  vec4 cdW = vec4(transformed, 1.0);',
+        '  #ifdef USE_INSTANCING',
+        '    cdW = instanceMatrix * cdW;',
+        '    if (bark > 9.5 || abs(bark - 8.0) < 0.1) vCardK.y = 1.0 - smoothstep(1.0, 1.4, distance(cameraPosition, instanceMatrix[3].xyz) / length(instanceMatrix[0].xyz));',
+        '  #endif',
+        '  vCardW = (modelMatrix * cdW).xyz;',
+        // (the leaves stir, each spray in its own time)
+        '  transformed += 0.03 * vec3(sin(uLfT * 1.7 + vCardW.x * 1.9 + vCardW.y * 1.3), 0.7 * sin(uLfT * 2.3 + vCardW.z * 1.7 + vCardW.x), cos(uLfT * 1.5 + vCardW.z * 2.1 + vCardW.y * 1.1));',
+        '}',
         GALE_BEND].join('\n'));
     };
     m.customProgramCacheKey = () => 'windy';
@@ -2086,7 +2213,7 @@
   // it has in each mesh (t.sl, -1 for none). A tree joins a mesh at the end; one leaving it gives its place to the
   // last. The changed run of places is sent to the graphics card once a frame (treeSend, slotSend).
   const treeKinds = [];
-  let rockKind = null;
+  const rockKinds = [];
   function treeMat(t) {
     _fe.set(0, t.yaw, 0); _fq.setFromEuler(_fe);
     if (t.tipA) { _fa.set(t.tipZ, 0, -t.tipX).normalize(); _fq.premultiply(_fq2.setFromAxisAngle(_fa, t.tipA)); }
@@ -2126,6 +2253,19 @@
       K.lo[k] = 1e9; K.hi[k] = -1;
     }
   }
+  // The trees nearest first, so the leaves in front are drawn before the ones behind them, which are then skipped instead
+  // of being painted over. One pass a frame, from the far end: the order hardly changes from one frame to the next, and
+  // two trees about as far as each other are left as they are.
+  function nearFirst(K, k) {
+    const l = K.l[k], im = K.m[k], M = im.instanceMatrix.array, C = im.instanceColor.array;
+    for (let i = im.count - 1; i > 0; i--) {
+      const a = l[i - 1], b = l[i];
+      if (b.d2 * 1.08 + 1 > a.d2) continue;
+      l[i - 1] = b; l[i] = a; b.sl[k] = i - 1; a.sl[k] = i;
+      M.set(b.mx, (i - 1) * 16); M.set(a.mx, i * 16); C.set(b.cl, (i - 1) * 3); C.set(a.cl, i * 3);
+      slotDirty(K, k, i - 1); slotDirty(K, k, i);
+    }
+  }
   // a tree's picture changed (burnt, tipped): into the places it has
   function treeSend(t) {
     const K = t.K;
@@ -2158,7 +2298,7 @@
       const t = trees[i], K = t.K;
       if (!K) continue;
       const dx = t.x - cx, dz = t.z - cz, d2 = dx * dx + dz * dz, inR = d2 < (t.nr ? rOut : rIn);
-      t.nr = inR;
+      t.nr = inR; t.d2 = d2;
       const by = t.tipA ? t.y : t.y + t.bc, br = t.tipA ? t.bt : t.br;
       let vis = dx * fx + (by - cy) * fy + dz * fz - br < ff;
       if (vis && P) for (let j = 0; j < 24; j += 4) if (P[j] * t.x + P[j + 1] * by + P[j + 2] * t.z + P[j + 3] < -br) { vis = false; break; }
@@ -2167,18 +2307,18 @@
       if (w1 !== (t.sl[1] >= 0)) { if (w1) slotIn(K, 1, t); else slotOut(K, 1, t); }
       if (w2 !== (t.sl[2] >= 0)) { if (w2) slotIn(K, 2, t); else slotOut(K, 2, t); }
     }
-    for (let i = 0; i < treeKinds.length; i++) slotSend(treeKinds[i]);
-    // the rocks likewise, in one mesh: those in view, and (with shadows) any near enough to cast one into it
-    if (rockKind) {
-      const K = rockKind, sr = 70 * 70;
+    for (let i = 0; i < treeKinds.length; i++) { nearFirst(treeKinds[i], 0); nearFirst(treeKinds[i], 1); slotSend(treeKinds[i]); }
+    // the rocks likewise, in a mesh for each shape: those in view, and (with shadows) any near enough to cast one into it
+    if (rockKinds.length) {
+      const sr = 70 * 70;
       for (let i = 0; i < rocks.length; i++) {
         const k = rocks[i], dx = k.x - cx, dz = k.z - cz;
         let vis = dx * fx + (k.by - cy) * fy + dz * fz - k.br < ff;
         if (vis && P) for (let j = 0; j < 24; j += 4) if (P[j] * k.x + P[j + 1] * k.by + P[j + 2] * k.z + P[j + 3] < -k.br) { vis = false; break; }
         const w = vis || (sh && dx * dx + dz * dz < sr);
-        if (w !== (k.sl[0] >= 0)) { if (w) slotIn(K, 0, k); else slotOut(K, 0, k); }
+        if (w !== (k.sl[0] >= 0)) { if (w) slotIn(k.K, 0, k); else slotOut(k.K, 0, k); }
       }
-      slotSend(K);
+      for (const K of rockKinds) slotSend(K);
     }
   }
   // k: 0 as it grew .. 1 burnt black (trunk, branches and what is left of the leaves)
@@ -2477,19 +2617,21 @@
     litterSetup();
     const terrMat = burnable(new THREE.MeshLambertMaterial({ vertexColors: true, map: grainTexture() }));
     const terrMatFar = burnable(new THREE.MeshLambertMaterial({ vertexColors: true, map: terrMat.map, side: THREE.DoubleSide }));
-    const leafMat = windy(new THREE.MeshLambertMaterial({ vertexColors: true }));
+    leafMat = windy(new THREE.MeshLambertMaterial({ vertexColors: true })); nearGeo.length = 0;
     const shadowMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
     const root = W.root = new THREE.Group();
     scene.add(root);
+    HK.Flora.sheet();
     const geos = {
       oak: [oakGeo(false), oakGeo(true), shadeGeo('oak')], pine: [pineGeo(false), pineGeo(true), shadeGeo('pine')], birch: [birchGeo(false), birchGeo(true), shadeGeo('birch')]
     };
     const shades = { oak: shadeMat('oak'), pine: shadeMat('pine'), birch: shadeMat('birch') };
     const rockG = [rockGeo(1), rockGeo(2), rockGeo(3)];
-    const bushG = withBark([G.paint(G.place(G.lump(G.ball(1, 1), 0.26, 1.7, 4), 0, 0, 0, 0, 0, 0, 1, 0.72, 1), leaf(col(0x2c4f24), col(0x58853a), 3))], [8]);
+    const bushG = bushGeo(false), bushIM = [], lite = { oak: oakGeo, pine: pineGeo, birch: birchGeo };
+    nearGeo.push([bushG, null, () => bushGeo(true), bushIM]);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), s = new THREE.Vector3(), tint = new THREE.Color();
     const rt = HK.rng(SEED + 40);
-    trees.forEach(t => { tintOf[t.i] = [0.86 + rt() * 0.24, 0.88 + rt() * 0.2, 0.84 + rt() * 0.2]; });
+    trees.forEach(t => { const a = rt(), b = rt(), c = rt(); tintOf[t.i] = [0.8 + a * 0.5, 0.88 + b * 0.24, 0.72 + c * 0.4]; });
     // The trees: three meshes for each kind over the whole arena, the full shape, the simple far shape, and an unseen
     // stand-in that casts the full ones' shadows (shadeGeo, drawn into the shadow map by shadeMat; full shapes in the
     // shadow pass would double the work). Each draws only its first few places, and W.update (treeLod) moves every tree
@@ -2511,6 +2653,7 @@
         im.castShadow = lod === 2; im.matrixAutoUpdate = false;
         root.add(im); K.m.push(im);
       }
+      for (const far of [false, true]) nearGeo.push([geos[type][far ? 1 : 0], null, () => lite[type](far, true), [K.m[far ? 1 : 0]]]);
       for (const t of list) {
         t.K = K; t.sl = [-1, -1, -1]; t.nr = false; t.mx = new Float32Array(16); t.cl = new Float32Array(3);
         // (the ball round it, for whether it is in view: how high its middle is over the foot, and how big it is, standing
@@ -2520,21 +2663,24 @@
       }
       treeKinds.push(K);
     }
-    // the rocks the same way, in one mesh (they differ by turn and squash, not by shape)
-    if (rocks.length) {
-      const g0 = rockG[0]; g0.computeBoundingSphere();
-      const im = new THREE.InstancedMesh(g0, leafMat, rocks.length), rr = g0.boundingSphere.radius + g0.boundingSphere.center.length();
+    // the rocks the same way, a mesh for each of their three shapes
+    rockG.forEach((g0, v0) => {
+      const list = rocks.filter(k => k.v === v0);
+      if (!list.length) return;
+      g0.computeBoundingSphere();
+      const im = new THREE.InstancedMesh(g0, leafMat, list.length), rr = g0.boundingSphere.radius + g0.boundingSphere.center.length();
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       im.count = 0; im.visible = false; im.frustumCulled = false;
       im.castShadow = true; im.receiveShadow = true; im.matrixAutoUpdate = false;
       root.add(im);
-      rockKind = { m: [im], l: [[]], lo: [1e9], hi: [-1] };
-      for (const k of rocks) {
+      const K = { m: [im], l: [[]], lo: [1e9], hi: [-1] };
+      rockKinds.push(K); nearGeo.push([g0, null, () => rockGeo(v0 + 1, true), [im]]);
+      for (const k of list) {
         e.set(0, k.yaw, 0); q.setFromEuler(e); v.set(k.x, k.y + k.s * k.sy * 0.2, k.z); s.set(k.s, k.s * k.sy, k.s * 1.08);
-        k.mx = m4.compose(v, q, s).toArray(new Float32Array(16)); k.sl = [-1];
+        k.mx = m4.compose(v, q, s).toArray(new Float32Array(16)); k.sl = [-1]; k.K = K;
         k.by = v.y; k.br = rr * k.s * Math.max(1.08, k.sy);
       }
-    }
+    });
     for (let cz = 0; cz < NC; cz++) for (let cx = 0; cx < NC; cx++) {
       const x0 = -HALF + cx * CH * CELL, z0 = -HALF + cz * CH * CELL, x1 = x0 + CH * CELL, z1 = z0 + CH * CELL;
       const ck = { x: (x0 + x1) / 2, z: (z0 + z1) / 2, all: [] };
@@ -2549,7 +2695,7 @@
         root.add(tf);
         // The ground is drawn after the other solid things (three.js otherwise draws its material first, as the oldest),
         // so the trees, rocks and people standing on it have already filled the depth buffer and the ground behind them
-        // isn't shaded only to be covered; then the sky (sky.js). Everything flat on the ground (the blood, the shade
+        // isn't shaded only to be covered; then the sky (sky.js). Everything flat on the ground (scorch marks, the shade
         // under people) is see-through and drawn after both, so the picture is the same.
         tm.renderOrder = tf.renderOrder = 1;
         ck.land = tm; ck.landFar = tf;
@@ -2565,7 +2711,7 @@
           im.setColorAt(i, tint.setRGB(b.tint[0], b.tint[1], b.tint[2]));
         });
         im.castShadow = false; im.matrixAutoUpdate = false;
-        root.add(im); ck.all.push(im); ck.bush = im;
+        root.add(im); ck.all.push(im); ck.bush = im; bushIM.push(im);
       }
       chunks.push(ck);
     }
@@ -2596,7 +2742,7 @@
         if (!list.length) return;
         let nv = 0, ni = 0;
         for (const t of list) { const g = geos[t.type][1]; nv += g.attributes.position.count; ni += g.index.count; }
-        const P = new Float32Array(nv * 3), Nn = new Float32Array(nv * 3), C = new Float32Array(nv * 3), B = new Float32Array(nv), I = nv < 65536 ? new Uint16Array(ni) : new Uint32Array(ni);
+        const P = new Float32Array(nv * 3), Nn = new Float32Array(nv * 3), C = new Float32Array(nv * 3), B = new Float32Array(nv), CU = new Float32Array(nv * 2), I = nv < 65536 ? new Uint16Array(ni) : new Uint32Array(ni);
         let ov = 0, oi = 0;
         for (const t of list) {
           const g = geos[t.type][1], ga = g.attributes, gi = g.index.array, n = ga.position.count;
@@ -2607,14 +2753,14 @@
             pv.fromBufferAttribute(ga.position, k).applyMatrix4(m4); P[o] = pv.x; P[o + 1] = pv.y; P[o + 2] = pv.z;
             pv.fromBufferAttribute(ga.normal, k).applyMatrix3(nm).normalize(); Nn[o] = pv.x; Nn[o + 1] = pv.y; Nn[o + 2] = pv.z;
             C[o] = ga.color.getX(k) * tint.r; C[o + 1] = ga.color.getY(k) * tint.g; C[o + 2] = ga.color.getZ(k) * tint.b;
-            B[ov + k] = ga.bark.getX(k);
+            B[ov + k] = ga.bark.getX(k); CU[(ov + k) * 2] = ga.cuv.getX(k); CU[(ov + k) * 2 + 1] = ga.cuv.getY(k);
           }
           for (let k = 0; k < gi.length; k++) I[oi + k] = gi[k] + ov;
           ov += n; oi += gi.length;
         }
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(Nn, 3));
-        g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('bark', new THREE.BufferAttribute(B, 1));
+        g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('bark', new THREE.BufferAttribute(B, 1)); g.setAttribute('cuv', new THREE.BufferAttribute(CU, 2));
         g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeBoundingSphere();
         const m = new THREE.Mesh(g, leafMat);
         m.matrixAutoUpdate = false;
@@ -2632,21 +2778,26 @@
     }
     // the stone ring in the middle: a dais with a standing stone and broken pillars, and twelve starting stones
     const parts = [], ch = W.CENTER_H;
-    parts.push(G.paint(G.place(G.cyl(6.2, 6.75, 0.7, 30), 0, ch + 0.15, 0), stonePaint(1)));
-    parts.push(G.paint(G.place(G.box(1.75, 9.3, 1.25), 0, ch + 0.5 + 4.55, 0, 0.03, 0.5, -0.02), stonePaint(2)));
-    W.pillars.forEach((p, i) => parts.push(G.paint(G.place(G.cyl(0.4, 0.5, p.h + 0.3, 9), p.x, ch + 0.35 + p.h / 2, p.z, 0, i, 0), stonePaint(3 + i))));
-    marks.forEach((m, i) => parts.push(G.paint(G.place(G.cyl(0.85, 0.98, 0.3, 16), m.x, m.y - 0.07, m.z), stonePaint(10 + i))));
+    // (the shapes are stones.js's; the base under the paving is darker, so the joints show)
+    const ST = HK.Stones, dais = ST.dais(6.25, ch + 0.5), dark = (fn, k) => (x, y, z, nx, ny, nz, o) => { fn(x, y, z, nx, ny, nz, o); o.multiplyScalar(k); };
+    dais.forEach((g, i) => { const sh = 0.88 + 0.2 * HK.hash(i, 7, 3); parts.push(G.paint(g, dark(stonePaint(1 + i % 5), i === 0 ? 0.42 : sh))); });
+    parts.push(G.paint(G.place(ST.menhir(1.8, 9.4, 1.3), 0, ch + 0.5 + 4.6, 0, 0.03, 0.5, -0.02), stonePaint(2)));
+    W.pillars.forEach((p, i) => ST.column(p.h, i + 1).forEach(g => parts.push(G.paint(G.place(g, p.x, ch + 0.49, p.z, 0, i, 0), stonePaint(3 + i)))));
+    marks.forEach((m, i) => parts.push(G.paint(G.place(ST.mark(i), m.x, m.y, m.z, 0, Math.PI / 2 - Math.atan2(m.x, m.z) + Math.PI, 0), stonePaint(10 + i))));
     for (const l of W.landmarks) {
       if (l.kind === 'spire') {
-        parts.push(G.paint(G.place(G.lump(G.cyl(0.8, 2.5, 16, 10), 0.2, 0.45, 3), l.x, l.y + 7.2, l.z, 0.03, 0.7, -0.04), stonePaint(21)));
-        parts.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.25, 1.1, 5), l.x + 2.4, l.y + 0.5, l.z + 1.1, 0, 1, 0, 1.6, 1.1, 1.4), stonePaint(22)));
+        parts.push(G.paint(G.place(ST.needle(16.4, 2.6, 0.85), l.x, l.y + 7.2, l.z, 0.03, 0.7, -0.04), stonePaint(21)));
+        parts.push(G.paint(G.place(ST.rock(5), l.x + 2.4, l.y + 0.35, l.z + 1.1, 0, 1, 0, 1.6, 1.3, 1.4), stonePaint(22)));
       } else if (l.kind === 'arch') {
         const cx = Math.cos(l.yaw), sx = Math.sin(l.yaw);
-        for (let sd = -1; sd <= 1; sd += 2) parts.push(G.paint(G.place(G.lump(G.cyl(0.58, 0.7, 5.4, 9), 0.08, 0.9, 6 + sd), l.x + cx * 2.3 * sd, l.y + 2.5, l.z - sx * 2.3 * sd), stonePaint(23 + sd)));
-        parts.push(G.paint(G.place(G.box(6.4, 0.85, 1.25), l.x, l.y + 5.5, l.z, 0, l.yaw, 0.02), stonePaint(25)));
-        parts.push(G.paint(G.place(G.box(1.5, 0.7, 1.0), l.x + sx * 2.6 + cx * 1.2, l.y + 0.3, l.z + cx * 2.6 - sx * 1.2, 0.2, l.yaw + 0.7, 0.1), stonePaint(26)));
+        for (let sd = -1; sd <= 1; sd += 2) {
+          // each leg four courses of rough blocks, each set down a little out of line with the last
+          for (let j = 0; j < 4; j++) { const w = 1.24 - j * 0.045, k = HK.hash(j, sd + 5, 11) - 0.5, dp = j ? 0 : 1.2; parts.push(G.paint(G.place(ST.block(w, 1.38 + dp, w * 0.94, { b: 0.11, n: [2, 2, 2], rough: 0.045, chip: 0.8, seed: 30 + j * 3 + sd }), l.x + cx * 2.3 * sd + k * 0.06, l.y + 0.15 + j * 1.375 - dp / 2, l.z - sx * 2.3 * sd - k * 0.05, 0, l.yaw + k * 0.16, 0), dark(stonePaint(23 + sd + j), 0.92 + 0.16 * HK.hash(j, sd, 5)))); }
+        }
+        parts.push(G.paint(G.place(ST.block(6.5, 0.9, 1.3, { b: 0.12, n: [9, 2, 2], rough: 0.05, chip: 0.9, seed: 41 }), l.x, l.y + 5.56, l.z, 0, l.yaw, 0.02), stonePaint(25)));
+        parts.push(G.paint(G.place(ST.block(1.5, 0.75, 1.05, { b: 0.1, rough: 0.04, chip: 0.9, seed: 43 }), l.x + sx * 2.6 + cx * 1.2, l.y + 0.3, l.z + cx * 2.6 - sx * 1.2, 0.2, l.yaw + 0.7, 0.1), stonePaint(26)));
       } else if (l.kind === 'stones') {
-        l.list.forEach((q, i) => parts.push(G.paint(G.place(G.lump(G.ball(1, 1), 0.16, 1.2, 30 + i), q.x, W.WATER_Y - 0.02, q.z, 0, i, 0, 0.95, 0.3, 0.9), stonePaint(30 + i))));
+        l.list.forEach((q, i) => parts.push(G.paint(G.place(ST.slab(30 + i), q.x, W.WATER_Y - 0.02, q.z, 0, i, 0, 0.9, 0.3, 0.86), stonePaint(30 + i))));
       }
     }
     const cairn = new THREE.Mesh(withBark(parts, parts.map(() => -1)), leafMat);
@@ -2654,14 +2805,11 @@
     root.add(cairn);
     // fallen logs at the caches
     if (caches.length) {
-      const lg = withBark([G.paint(G.place(G.cyl(0.27, 0.33, 3.7, 9), 0, 0, 0, 0, 0, Math.PI / 2), (x, y, z, nx, ny, nz, o) => {
-        if (Math.abs(nx) > 0.9) o.copy(col(0xb59a6a)); else bark(cBark)(x, y, z, nx, ny, nz, o);
-      })], [3]);
-      { const bk = lg.attributes.bark.array, nr = lg.attributes.normal.array; for (let i = 0; i < bk.length; i++) if (Math.abs(nr[i * 3]) > 0.9) bk[i] = 0; }
+      const lg = logGeo();
       const im = new THREE.InstancedMesh(lg, leafMat, caches.length);
       caches.forEach((c, i) => { e.set(0, c.yaw, 0); q.setFromEuler(e); v.set(c.x, c.y + 0.22, c.z); s.set(1, 1, 1); im.setMatrixAt(i, m4.compose(v, q, s)); });
       im.castShadow = true; im.receiveShadow = true; im.matrixAutoUpdate = false;
-      root.add(im);
+      root.add(im); nearGeo.push([lg, null, () => logGeo(true), [im]]);
     }
     // water: one sheet at water level; the land hides it everywhere except the ponds
     const ripple = W.ripple = rippleTexture();
@@ -2755,7 +2903,7 @@
     // the gusts over the meadow (see MD_VERT): 4 m/s toward -x, -z (as the tufts sway), slowly changing as they go
     if (t != null) litU.uMdWind.value.set((t * 4 * 0.03) % 1, 0, (t * 0.003) % 1);
     if (S && S.sun) shadeU.uTsSun.value.copy(S.sun.position).sub(S.sun.target.position).normalize();
-    if (t != null) shadeU.uTsT.value = t % 1000;
+    if (t != null) { shadeU.uTsT.value = t % 1000; lookU.uLfT.value = t % 1000; }
     for (let i = 0; i < chunks.length; i++) {
       const c = chunks[i], d = Math.hypot(c.x - cam.x, c.z - cam.z), vis = d < far + 70;
       const landFar = d > 175;

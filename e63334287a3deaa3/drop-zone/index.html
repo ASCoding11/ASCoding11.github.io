@@ -6,6 +6,7 @@
 <script src="es.js"></script> <!-- Battle Royale's own Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="drop-zone" data-name="Battle Royale" data-items="dz-outfit dz-pack dz-glider dz-trail dz-wrap dz-build dz-emote dz-victory dz-pick" data-locker="#lockerBtn" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Battle Royale</title>
 <meta name="robots" content="index,follow">
@@ -671,6 +672,7 @@ body.touch.mbar #topc{top:calc(58px + env(safe-area-inset-top,0px))}
 
 <script src="/lib/three/r187/three.min.js"></script> <!-- three.js r187 with the site's r128 layer (see lib/three/README.md) -->
 <script src="../autores.js"></script>
+<script src="shapes.js"></script> <!-- the shapes people, trees, rocks and cars are made from -->
 <script src="../keybinds.js"></script>
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
@@ -793,7 +795,10 @@ const lockerOn=()=>LOCKER_PUBLIC||!!(CAPTAINS&&CAPTAINS.may(false,'locker','drif
 let LX=null,lxAsked=false,myLx='';
 const LX_SLOTS='gtwbpevo';
 function lxOf(v){if(typeof v!=='string'||!v||v.length>24||!/^([a-z][1-9][0-9]?)+$/.test(v))return '';const seen=new Set();for(const m of v.matchAll(/([a-z])([0-9]+)/g)){if(!LX_SLOTS.includes(m[1])||seen.has(m[1]))return '';seen.add(m[1])}return v}
-const savedLx=()=>lockerOn()?lxOf(store.get('lx','')):'';   // read only while the Locker is on, like the outfit
+const LX_ITEM={g:'glider',t:'trail',w:'wrap',b:'build',p:'pack',e:'emote',v:'victory',o:'pick'};   // the slots' names in ../cosmetics.js
+const ownsLx=(k,n)=>!window.GameShop||GameShop.has(LX_ITEM[k],n);   // while the shop is open, only what this player has won (../gameshop.js)
+const lxMine=v=>v.replace(/([a-z])([0-9]+)/g,(m,k,n)=>ownsLx(k,+n)?m:'');
+const savedLx=()=>lockerOn()?lxMine(lxOf(store.get('lx',''))):'';   // read only while the Locker is on, like the outfit
 function lxLoad(){if(lxAsked)return;lxAsked=true;loadScript('locker-extra.js').then(()=>{LX=window.DriftfallExtra(LXAPI);lxSync()}).catch(e=>{lxAsked=false;console.error(e)})}
 let myName=store.get('name','')||('Glider'+Math.floor(100+Math.random()*900));
 
@@ -876,6 +881,8 @@ const KIT_TEX=(()=>{
   const N=matchMedia('(pointer: coarse)').matches?128:256,K=256/N,h=lhash,o=[0,0,0,1];
   const set=(s,r,g,b,a)=>{o[0]=s*(r==null?1:r);o[1]=s*(g==null?1:g);o[2]=s*(b==null?1:b);o[3]=a==null?1:a};
   const sm=(x,y,c,sd)=>pnoise(x/c,y/c,256/c,256/c,sd);     // smooth noise that tiles, c pixels a cell (the tile is 256 across here)
+  // how far (x,y) is from the nearest edge between scattered cells c pixels across, for cracks
+  const cells=(x,y,c,sd)=>{const n=256/c,X=x/c,Y=y/c,ix=Math.floor(X),iy=Math.floor(Y);let p=9,q=9;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=(ix+i+n)%n,b=(iy+j+n)%n,d=Math.hypot(X-ix-i-.15-.7*h(a,b,sd),Y-iy-j-.15-.7*h(a,b,sd+1));if(d<p){q=p;p=d}else if(d<q)q=d}return(q-p)*c*.5};
   const F=[
     // upright boards 25 cm wide: a dark joint, grain, nail heads, the odd butt joint
     (x,y)=>{const b=x>>5,fx=x&31,t=.84+.16*h(b,3,1),gr=.96+.04*h(x,b,2)+.04*(sm(x*4,y,32,3)-.5);
@@ -913,15 +920,19 @@ const KIT_TEX=(()=>{
     (x,y)=>{const r=y>>6,X=(x+(r&1)*64)&255,fx=X&127,fy=y&63;if(fx<3||fy<3)return set(.52);set((.76+.24*h(X>>7,r,33))*(.95+.07*h(x,y,34))*(fx<7||fy<7?.9:1)*(.96+.08*(sm(x,y,32,35)-.5)))},
     // hazard stripes
     (x,y)=>{if(((x+y)&63)<32)set(1,1,.8,.14,0);else set(1,.13,.13,.15,0)},
-    // (audit, November 2026) natural rock for rocks and boulders: broad mottling, grain, winding cracks, small pits and
-    // pale patches of lichen in its own colour
-    (x,y)=>{const m=sm(x,y,64,40),c=Math.abs(sm(x,y,48,43)-.5),c2=Math.abs(sm(x+90,y,24,44)-.5),L=sm(x,y,40,45);
-      let v=.84+.18*m+.1*(sm(x,y,16,41)-.5)+.08*(h(x,y,42)-.5);if(c<.016)v*=.6;else if(c<.03)v*=.86;if(c2<.01)v*=.75;if(h(x>>2,y>>2,46)>.985)v*=.72;
-      if(L>.77&&h(x>>1,y>>1,47)>.35){const k=.92+.08*h(x,y,48);return set(k,.7,.72,.56,0)}set(v)},
+    // natural rock for rocks and boulders: soft mottling, faint beds of stone lying on each other, here and there a crack with a lit lip,
+    // and small pale patches of lichen in their own colour
+    (x,y)=>{const m=sm(x,y,64,40),w=y+18*(m-.5),bed=sm(x,((w%256)+256)%256*4,64,41),L=sm(x,y,32,45)*.7+sm(x,y,8,46)*.3;
+      let v=.88+.16*(m-.5)+.1*(bed-.5)+.07*(sm(x,y,8,43)-.5)+.06*(h(x,y,42)-.5);
+      const c=cells(x+10*(sm(x,y,16,44)-.5),y+10*(sm(x,y,16,47)-.5),64,48),k=sm(x,y,64,49);if(k>.5){if(c<1.6)v*=.66;else if(c<4)v*=1.06}
+      if(L>.7){const q=.95+.08*h(x,y,48);return set(q,.72,.74,.6,0)}set(v)},
     // bark: wavy upright ridges with dark furrows
     (x,y)=>{const w=x+28*(sm(x,y,64,49)-.5),f=((w%22)+22)%22/22;set((.62+.38*Math.pow(Math.sin(f*3.1416),.6))*(.88+.12*h(x>>2,y>>4,50))*(.95+.1*(sm(x,y,32,51)-.5)))},
-    // leaves: lit clumps and shaded gaps, with a fine speckle
-    (x,y)=>{const a=sm(x,y,20,52),b=sm(x+40,y+70,9,53);let v=.84+.22*(sm(x,y,64,54)-.5);v*=a>.6?1.1:a<.34?.82:1;v*=b>.66?1.06:b<.3?.92:1;set(v*(.93+.1*h(x,y,55)))}
+    // leaves: small rounded leaves lying over each other every which way, each lit at its tip and dark where it goes under the next
+    (x,y)=>{let top=-1,v=.62;const X=x/18.2857,Y=y/18.2857,ix=Math.floor(X),iy=Math.floor(Y);
+      for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=(ix+i+14)%14,b=(iy+j+14)%14,z=h(a,b,52);if(z<top)continue;const t=h(a,b,53)*6.2832,dx=X-(ix+i+.2+.6*h(a,b,54)),dy=Y-(iy+j+.2+.6*h(a,b,55)),u=dx*Math.cos(t)+dy*Math.sin(t),w=dy*Math.cos(t)-dx*Math.sin(t),e=u*u*.95+w*w*(2.6+1.3*u);
+        if(e<1){top=z;v=(.8+.13*z+.13*u)*(e>.72?.86:1)*(Math.abs(w)<.05&&e<.6?1.07:1)}}
+      set(v*(.95+.1*(sm(x,y,64,56)-.5)))}
   ];
   const NL=F.length,D=new Uint8Array(N*N*4*NL);
   for(let l=0;l<NL;l++)for(let j=0;j<N;j++)for(let i=0;i<N;i++){F[l](Math.floor((i+.5)*K),Math.floor((j+.5)*K));const q=((l*N+j)*N+i)*4;
@@ -935,7 +946,7 @@ MAT.onBeforeCompile=sh=>{
   // WORLD (the island's buildings and props): dzA carries each corner's surface (a layer of KIT_TEX, 0 for none), its height
   // above the foot of the thing it belongs to, and how far indoors it is. The surface is laid on in metres (2 m a tile).
   shEd('MAT',sh).v('#include <common>','#include <common>\n#ifdef FINE\nvarying vec3 dzP;varying vec3 dzN;\n#endif\n#ifdef WORLD\nattribute vec3 dzA;varying vec3 dzU;varying vec2 dzK;\n#endif')
-    .v('#include <begin_vertex>','#include <begin_vertex>\n#ifdef FINE\ndzP=transformed;dzN=objectNormal;\n#endif\n#ifdef WORLD\n{vec3 an=abs(objectNormal);vec2 q=an.y>.5?transformed.xz:(an.x>an.z?transformed.zy:transformed.xy);dzU=vec3(q*.5,dzA.x);dzK=dzA.yz;}\n#endif')
+    .v('#include <begin_vertex>','#include <begin_vertex>\n#ifdef FINE\ndzP=transformed;dzN=objectNormal;\n#endif\n#ifdef WORLD\n{vec3 an=abs(objectNormal);float sd=fract(dzA.x+.05);if(sd>.1)an=sd<.27?vec3(1.,0.,0.):sd<.42?vec3(0.,1.,0.):vec3(0.,0.,1.);vec2 q=an.y>.5?transformed.xz:(an.x>an.z?transformed.zy:transformed.xy);dzU=vec3(q*.5,floor(dzA.x+.05));dzK=dzA.yz;}\n#endif')
     .f('#include <common>','#include <common>\n#ifdef FINE\nuniform sampler2D dzTex;varying vec3 dzP;varying vec3 dzN;\n#endif\n#ifdef WORLD\nvarying vec3 dzU;varying vec2 dzK;\n#ifdef KIT\nprecision highp sampler2DArray;uniform sampler2DArray dzArr;\n#endif\n#endif')
     .f('#include <color_fragment>','#include <color_fragment>\n#ifdef WORLD\n{\n#ifdef KIT\n'
       // the surface texture: its colour times the paint (the vertex colour) where its alpha is 1, its own colour (mortar, nail heads, stripes) where it is 0
@@ -982,14 +993,12 @@ const LDEPTH=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
 FLMAT.onBeforeCompile=sh=>{
   MAT.onBeforeCompile(sh);kneeVS(sh,true);
   shEd('FLMAT',sh).v('void main() {','attribute vec4 lzmap;attribute vec4 legA;attribute vec4 legB;\nvec3 lunpack(float c){return vec3(floor(c/65536.),floor(mod(c,65536.)/256.),mod(c,256.))/255.;}\nvoid main() {')
-    .v('#include <color_vertex>','#include <color_vertex>\n{float zi=legB.y<.5?lzmap.x:legB.y<1.5?lzmap.y:legB.y<2.5?lzmap.z:lzmap.w;vColor.rgb=lunpack(zi<.5?legA.x:zi<1.5?legA.y:zi<2.5?legA.z:zi<3.5?legA.w:legB.x);}');
+    .v('#include <color_vertex>','#include <color_vertex>\n{float zi=legB.y<.5?lzmap.x:legB.y<1.5?lzmap.y:legB.y<2.5?lzmap.z:lzmap.w;vColor.rgb=lunpack(zi<.5?legA.x:zi<1.5?legA.y:zi<2.5?legA.z:zi<3.5?legA.w:legB.x)*min(vec3(1.4),color.rgb);}');
 };
-// A unit box with rounded edges and smooth shading, for characters (a plain box pushed part of the way toward a ball).
-const ROUND_BOX=(()=>{
-  const g=new THREE.BoxGeometry(1,1,1,4,4,4).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal,v=new V3(),u=new V3(),f=new V3();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f.fromBufferAttribute(n,i);u.copy(v).normalize();v.lerp(u.clone().multiplyScalar(.62),.4);p.setXYZ(i,v.x,v.y,v.z);f.lerp(u,.55).normalize();n.setXYZ(i,f.x,f.y,f.z)}
-  return g;
-})();
+const KLITE=matchMedia('(pointer: coarse)').matches||store.get('gfx','auto')==='fast';   // phones, tablets and Fast graphics (as set when the page loads): the kit without its smallest pieces (skirting, the second step of plinths and ledges, rafter ends, strip lights)
+// The rounded shapes characters and small things are made from (shapes.js), finer on Pretty than on phones and Fast.
+const PLAIN=KLITE||store.get('light','')==='1';   // the plainer shapes: also from the next visit on a computer that Automatic had to turn all the way down (fxWatch)
+const SHP=window.DZShapes({THREE,hi:!PLAIN}),ROUND_BOX=SHP.round;
 const UNIT_BOX=new THREE.BoxGeometry(1,1,1).toNonIndexed();
 const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_s=new V3(),_p=new V3(),_e=new THREE.Euler(),_col=new THREE.Color();
 
@@ -1005,26 +1014,73 @@ let OFX=0,OFZ=0,OFY=0;
 let LAY=0,COVER=0,DECO=0,TINT=null,BW=0;   // BW 1: a body part bodyRig leaves alone (the neck, the head and its hair); 2: part of an arm (sleeve, hand)
 const _nm3=new THREE.Matrix3(),_bv=new V3();
 function bagPart(B,count){const P=curMP;if(!P)return;const start=B.p.length/3,l=P.parts[P.parts.length-1];if(l&&l.B===B&&l.start+l.count===start)l.count+=count;else P.parts.push({B,start,count})}
+// SIDES: a flat face takes its pattern (KIT_TEX) from the side it faces. The corners of a smooth shape face different ways, which would smear
+// the pattern across a triangle, so there each triangle's side is worked out once and sent along as a fraction on the layer's number.
+function sideOf(g){if(g.userData.side)return g.userData.side;const p=g.attributes.position.array,n=p.length/9,s=new Float32Array(n);
+  for(let i=0;i<n;i++){const o=i*9,ax=p[o+3]-p[o],ay=p[o+4]-p[o+1],az=p[o+5]-p[o+2],bx=p[o+6]-p[o],by=p[o+7]-p[o+1],bz=p[o+8]-p[o+2],x=Math.abs(ay*bz-az*by),y=Math.abs(az*bx-ax*bz),z=Math.abs(ax*by-ay*bx);s[i]=y>x&&y>z?.3:x>z?.15:.45}
+  return g.userData.side=s}
 function bagAdd(B,geo,m,hex,shade){
   const g=geo.index?geo.toNonIndexed():geo,pos=g.attributes.position,nor=g.attributes.normal;
   const nm=_nm3.getNormalMatrix(m);_col.setHex(hex);if(shade)_col.multiplyScalar(shade);if(TINT&&B.a){_col.r*=TINT[0];_col.g*=TINT[1];_col.b*=TINT[2]}
-  const v=_bv,P=curMP,grow=P&&!DECO;
+  const v=_bv,P=curMP,grow=P&&!DECO,k=g.userData.k,side=k&&B.a&&LAY?sideOf(g):null;   // k: a shade for each corner; side: which way its surface pattern is laid on (smooth shapes, see SIDES)
   bagPart(B,pos.count);
   if(B.pt)B.pt.push(B.p.length/3,pos.count,m.elements[12],m.elements[13],m.elements[14],BW);   // a body's parts, for bodyRig
   for(let i=0;i<pos.count;i++){
     v.fromBufferAttribute(pos,i).applyMatrix4(m);B.p.push(v.x+OFX,v.y+OFY,v.z+OFZ);if(grow)mpGrow(P,v.x+OFX,v.y+OFY,v.z+OFZ,v.x+OFX,v.y+OFY,v.z+OFZ);
     const ly=v.y;
     v.fromBufferAttribute(nor,i).applyMatrix3(nm).normalize();B.n.push(v.x,v.y,v.z);
-    B.c.push(_col.r,_col.g,_col.b);
-    if(B.a)B.a.push(LAY,Math.abs(v.y)>.5?9:ly,COVER);
+    if(k){const o=i*3;B.c.push(Math.min(1,_col.r*k[o]),Math.min(1,_col.g*k[o+1]),Math.min(1,_col.b*k[o+2]))}else B.c.push(_col.r,_col.g,_col.b);
+    if(B.a)B.a.push(side?LAY+side[i/3|0]:LAY,Math.abs(v.y)>.5?9:ly,COVER);
   }
 }
-function bagBox(B,cx,cy,cz,sx,sy,sz,hex,ry,shade){_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(cx,cy,cz),_q,_s.set(sx,sy,sz));bagAdd(B,UNIT_BOX,_m4,hex,shade)}
-// the same with far fewer triangles (48 instead of 192), for small things there are many of: held items and floor loot
-const ROUND_LO=(()=>{const g=new THREE.BoxGeometry(1,1,1,2,2,2).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal,v=new V3(),u=new V3(),f=new V3();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f.fromBufferAttribute(n,i);u.copy(v).normalize();v.lerp(u.clone().multiplyScalar(.62),.4);p.setXYZ(i,v.x,v.y,v.z);f.lerp(u,.55).normalize();n.setXYZ(i,f.x,f.y,f.z)}return g})();
-function bagRLo(B,cx,cy,cz,sx,sy,sz,hex,ry,shade){_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(cx,cy,cz),_q,_s.set(sx*1.12,sy*1.12,sz*1.12));bagAdd(B,ROUND_LO,_m4,hex,shade)}
-function bagRBox(B,cx,cy,cz,sx,sy,sz,hex,ry,shade){_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(cx,cy,cz),_q,_s.set(sx*1.12,sy*1.12,sz*1.12));bagAdd(B,ROUND_BOX,_m4,hex,shade)}
+/* Dressing a body. Outfits are written as boxes at rough places (R, L and X in OUTFITS); on a body each piece gets a shape by what it is
+   for (pieceKind: a belt, a coat skirt, a cap, a brim, a helmet, a beard) and is remembered as something others can lie on (HOSTS). A thin
+   piece (a zip, a strap, a badge, glasses, a face opening, the squares of a drawn face) is then laid on the surface behind it (lieOn), corner
+   by corner, with the gap its box had, so nothing floats in the air or sinks into a curve. */
+const KD=SHP.kinds;let HOSTS=[],EYES=0,GLASSES=0,NOSE=null,EARS=null;   // EYES 1: a bare head was drawn and wants eyes; GLASSES: which eyes something covers (1 left, 2 right)
+function pieceKind(cx,cy,cz,sx,sy,sz){
+  if(Math.abs(cx)<.06){
+    if(sx>.6&&sz>.4&&cy<1.2){if(sy<.2)return KD.strap;if(sy<.5)return KD.skirt}
+    if(cy>1.9&&cy<2.6){if(sy<=.08&&sx>=.55&&sz>=.5)return KD.brim;if(sy<=.08&&cz<-.15&&sx>=.36&&sx<=.6&&sz<=.3)return KD.brim;
+      if(sx>=.36&&sz>=.36&&Math.abs(cz)<.12){if(sy<=.12)return KD.band;if(sy<=.38)return sy/sx>.6&&sx<.5?KD.tall:KD.crown}}
+    if(cy>1.7&&cy<2.06&&sx>=.5&&sy>=.4&&sz>=.5&&sy<.7)return KD.helmet;
+    if(cz<-.2&&cy>1.52&&cy<1.72&&sx>=.2&&sx<=.45&&sy>=.12)return KD.beard}
+  return null}
+const hostAdd=(k,cx,cy,cz,sx,sy,sz,g)=>{const h=(g||.548*1.12);HOSTS.push({k,cx,cy,cz,hx:sx*h,hy:sy*h,hz:sz*h})};
+// how far out the old, puffier box had its surface there: where every piece was placed by hand
+const oldFace=(u,v)=>{const r=Math.min(.5,(u*u+v*v)*.3003);return(.548-.385*r+.28*r*r)/.548};
+// the outermost thing a piece at (x, y, z) lies on, looking along an axis (0 x, 1 y, 2 z)
+function hostAt(ax,x,y,z){let best=null,bg=.055;for(const h of HOSTS){if(h.lift||(h.k===KD.head&&y<1.63))continue;const dx=x-h.cx,dy=y-h.cy,dz=z-h.cz,d=ax===0?dx:ax===1?dy:dz,u=ax===0?dz/h.hz:dx/h.hx,v=ax===1?dz/h.hz:dy/h.hy;if(Math.abs(u)>1||Math.abs(v)>1)continue;
+    const H=ax===0?h.hx:ax===1?h.hy:h.hz,g=Math.abs(d)-H*(h.k.flat?1:oldFace(u,v));if(g<bg&&g>-.075){bg=g;best=h}}
+  return best?{h:best,gap:bg}:null}
+function lieOn(B,st,cx,cy,cz,sx,sy,sz,turned){
+  let ax=-1,H=null;for(const [a,s] of [[2,sz],[0,sx],[1,sy]]){if(s>.075||(turned&&a!==2))continue;const h=hostAt(a,cx,cy,cz);if(h&&(!H||Math.abs(h.gap)<Math.abs(H.gap)-.004)){H=h;ax=a}}
+  if(!H)return null;const h=H.h;{const a=ax===0?[cz-h.cz,sz,h.hz]:[cx-h.cx,sx,h.hx],b=ax===1?[cz-h.cz,sz,h.hz]:[cy-h.cy,sy,h.hy];if(!turned&&(Math.abs(a[0])+a[1]/2>a[2]*1.16||Math.abs(b[0])+b[1]/2>b[2]*1.16))return null}   // (something that reaches past what it is on, like a snorkel, stays straight)
+  const c=[cx,cy,cz],o=[h.cx,h.cy,h.cz],e=[h.hx,h.hy,h.hz],sg=c[ax]<o[ax]?-1:1,half=[sx,sy,sz][ax]/2,off=H.gap+Math.max(0,.012-(H.gap+half)),P=B.p,uA=ax===0?2:0,vA=ax===1?2:1;
+  for(let i=st;i<P.length;i+=3)P[i+ax]=o[ax]+sg*(e[ax]*SHP.surf(h.k,(P[i+uA]-o[uA])/e[uA],(P[i+vA]-o[vA])/e[vA],ax===1)+off)+(P[i+ax]-c[ax]);
+  if(h.k===KD.head&&ax===2&&sg<0&&cy>1.7&&cy<1.92&&sy>.05)for(const s of [-1,1])if(Math.abs(cx-s*.098)<sx/2)GLASSES|=s<0?1:2;
+  const l=B.pt.length;B.pt[l-4]=h.cx;B.pt[l-3]=h.cy;B.pt[l-2]=h.cz;H.top=off+half;   // (it moves and bends with what it lies on)
+  return H}
+// how far forward the front of the head, or of whatever covers it, is at (x, y)
+function frontZ(x,y){let z=0,lift=0;for(const h of HOSTS){if(h.lift){if(Math.abs(x-h.cx)<h.hx&&Math.abs(y-h.cy)<h.hy)lift=Math.max(lift,h.lift);continue}
+    if(h.cy<1.6||h.hx<.2||h.hz<.12)continue;const u=(x-h.cx)/h.hx,v=(y-h.cy)/h.hy;if(Math.abs(u)<.97&&Math.abs(v)<.97)z=Math.min(z,h.cz-h.hz*SHP.surf(h.k,u,v))}return z-lift}
+const onBody=(B,cx,cy,cz)=>B.pt&&BW<2&&!armOf(cx,cy,cz);
+function bagBox(B,cx,cy,cz,sx,sy,sz,hex,ry,shade){_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(cx,cy,cz),_q,_s.set(sx,sy,sz));
+  if(!onBody(B,cx,cy,cz)){bagAdd(B,UNIT_BOX,_m4,hex,shade);return}
+  const st=B.p.length,open=sx>=.26&&sx<=.6&&sy>=.26&&sz<=.12&&cz<-.2&&cy>1.68&&cy<1.95;   // (the opening of a costume head has round corners)
+  if(open)_m4.scale(_s.set(.912,.912,.912));
+  bagAdd(B,open?SHP.patch:Math.max(sx,sy,sz)>.18?SHP.plain(sx>.18?4:1,sy>.18?sy>.4?8:4:1,sz>.18?4:1):UNIT_BOX,_m4,hex,shade);   // (a long strap or panel is cut into squares, so that it bends)
+  if(!ry&&Math.min(sx,sy,sz)<=.075){const H=lieOn(B,st,cx,cy,cz,sx,sy,sz);if(H&&open)HOSTS.push({lift:H.top,cx,cy,hx:sx/2,hy:sy/2})}
+  else if(Math.min(sx,sy,sz)>.12)hostAdd(KD.flat,cx,cy,cz,sx,sy,sz,.5)}
+// the same with far fewer triangles, for small things there are many of: held items and floor loot
+const ROUND_LO=SHP.small;
+function bagRLo(B,cx,cy,cz,sx,sy,sz,hex,ry,shade){bagPiece(B,KD.small,cx,cy,cz,sx,sy,sz,hex,ry,shade)}
+function bagRBox(B,cx,cy,cz,sx,sy,sz,hex,ry,shade){bagPiece(B,KD.round,cx,cy,cz,sx,sy,sz,hex,ry,shade)}
+function bagPiece(B,k,cx,cy,cz,sx,sy,sz,hex,ry,shade){const on=onBody(B,cx,cy,cz);if(on){k=pieceKind(cx,cy,cz,sx,sy,sz)||k;if(k===KD.brim&&cz<-.15){sz*=1.5;cz-=.035}else if(k===KD.strap){sx*=.975;sz*=.98}}   // (a cap's peak reaches a little further out)
+  _e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(cx,cy,cz),_q,_s.set(sx*1.12,sy*1.12,sz*1.12));const st=B.p.length;bagAdd(B,k.geo,_m4,hex,shade);if(!on||ry)return;
+  if(Math.min(sx,sy,sz)<=.06&&k===KD.small&&sy>.06&&lieOn(B,st,cx,cy,cz,sx*1.22,sy*1.22,sz*1.22))return;
+  if(Math.min(sx,sy,sz)>.07)hostAdd(k,cx,cy,cz,sx,sy,sz)}
+function torsoOf(B,hex){_q.set(0,0,0,1);_m4.compose(_p.set(0,1.22,0),_q,_s.set(.7*1.12,.72*1.12,.42*1.12));bagAdd(B,SHP.torso(2,2,1),_m4,hex);hostAdd(KD.torso,0,1.22,0,.7,.72,.42)}
 function bagGeo(B){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(B.c,3));if(B.a)g.setAttribute('dzA',new THREE.Float32BufferAttribute(B.a,3));g.computeBoundingSphere();g.computeBoundingBox();return g}
 
 /* ---------- the land: one height function that everything uses ---------- */
@@ -1296,7 +1352,6 @@ function kb(x0,y0,z0,x1,y1,z1,hex,lay,mask,cov,sh){
 // sbox() draws its box through this when FK is set: FK is a surface per face, [hex, layer, indoors, shade] (null: the
 // box's own colour; false: leave the face out). The box counts toward its piece's size exactly as it always did.
 let FK=null,NOVIS=0,WKIT=null,SLABX=null;
-const KLITE=matchMedia('(pointer: coarse)').matches||store.get('gfx','auto')==='fast';   // phones, tablets and Fast graphics (as set when the page loads): the kit without its smallest pieces (skirting, the second step of plinths and ledges, rafter ends, strip lights)
 function kfaces(B,x0,y0,z0,x1,y1,z1,hex,sh,m,F){
   const e=.01,P=curMP;let n=0;for(let f=0;f<6;f++)if(F[f]!==false)n+=6;
   if(P&&!DECO)mpGrow(P,x0+OFX,y0+OFY,z0+OFZ,x1+OFX,y1+OFY,z1+OFZ);
@@ -1509,21 +1564,15 @@ const at=(k,x,z)=>[x+OFS[k][0],z+OFS[k][1]];
 // props
 function crate(x,z,y,s,hex){s=s||1.4;let r;const f=()=>brk(70,6,()=>{const y0=y||0,c=hex||0xa8783f;LAY=TX.PV;r=sbox(x-s/2,y0,z-s/2,x+s/2,y0+s,z+s/2,c,6);LAY=0;
   for(const v of [y0+.04,y0+s-.2])kb(x-s/2-.025,v,z-s/2-.025,x+s/2+.025,v+.16,z+s/2+.025,c,0,v>y0+.1?55:51,0,.72)});if(y)f();else onLand(x,z,.05,f);return r}
-function bale(x,z,rot){const a=rot?[1.2,2.2]:[2.2,1.2];let r;onLand(x,z,.08,()=>brk(50,6,()=>{LAY=TX.HY;r=sbox(x-a[0]/2,0,z-a[1]/2,x+a[0]/2,1.3,z+a[1]/2,0xf0cf66,6);LAY=0}));return r}
+function bale(x,z,rot){const a=rot?[1.2,2.2]:[2.2,1.2];let r;onLand(x,z,.08,()=>brk(50,6,()=>{NOVIS=1;r=sbox(x-a[0]/2,0,z-a[1]/2,x+a[0]/2,1.3,z+a[1]/2,0xf0cf66,6);NOVIS=0;if(curMP)curMP.hexv=0xf0cf66;deco(SHP.bale(),x,.65,z,2.2,1.3,1.2,0xf0cf66,TX.HY,0,rot?Math.PI/2:0)}));return r}
 function car(x,z,rot,hex){brk(260,4,()=>car0(x,z,rot,hex))}
 function car0(x,z,rot,hex){const l=rot?[2,4.2]:[4.2,2];if(curMP)curMP.hexv=hex;
   // (the boxes are the ones there always were, so what is solid is unchanged; they are no longer what is drawn)
   NOVIS=1;sbox(x-l[0]/2,.3,z-l[1]/2,x+l[0]/2,1.25,z+l[1]/2,hex,4);
   const k=.62;sbox(x-l[0]*k/2,1.25,z-l[1]*k/2,x+l[0]*k/2,1.85,z+l[1]*k/2,0x2d3a46,4);
   for(const [dx,dz] of [[-.34,-.4],[.34,-.4],[-.34,.4],[.34,.4]])sbox(x+dx*l[0]-.25,0,z+dz*l[1]-.25,x+dx*l[0]+.25,.55,z+dz*l[1]+.25,0x1b1d22,0,true);NOVIS=0;
-  // a rounded body, a glass cabin under a roof, bumpers, lights and four wheels; u runs along the car, v across it
-  const B=(u0,y0,v0,u1,y1,v1,c,lay,m,sh)=>rot?kb(x+v0,y0,z+u0,x+v1,y1,z+u1,c,lay,m==null?63:(m&12)|(m&1?16:0)|(m&2?32:0)|(m&16?1:0)|(m&32?2:0),0,sh):kb(x+u0,y0,z+v0,x+u1,y1,z+v1,c,lay,m,0,sh);
-  const R=(u,y,v,su,sy,sv,c,sh)=>deco(SOFT_BOX,rot?x+v:x+u,y,rot?z+u:z+v,(rot?sv:su)*1.05,sy*1.05,(rot?su:sv)*1.05,c,0,0,0,0,sh);
-  R(0,.74,0,4.2,.8,1.96,hex);R(-.12,1.42,0,2.35,.72,1.7,0x2b3945);B(-1.28,1.76,-.84,1.04,1.86,.84,hex,0,55,1.06);
-  for(const u of [-1.26,-.1,1.0])B(u,1.12,-.87,u+.1,1.78,.87,hex,0,48);
-  B(-2.16,.36,-.9,-2.04,.6,.9,0x3a3f46);B(2.04,.36,-.9,2.16,.6,.9,0x3a3f46);
-  for(const v of [-.62,.62]){B(2.06,.78,v-.2,2.12,.96,v+.2,0xfff2bd);B(-2.12,.78,v-.2,-2.06,.96,v+.2,0xe8443a)}
-  for(const [u,v] of [[-1.35,-.86],[1.35,-.86],[-1.35,.86],[1.35,.86]]){deco(CYL,rot?x+v:x+u,.38,rot?z+u:z+v,.38,.3,.38,0x1b1d22,0,rot?0:Math.PI/2,0,rot?Math.PI/2:0);deco(CYL,rot?x+v*1.14:x+u,.38,rot?z+u:z+v*1.14,.2,.08,.2,0xc9cdd1,0,rot?0:Math.PI/2,0,rot?Math.PI/2:0)}}
+  // what is drawn: one car from shapes.js, painted this one's colour
+  const C=SHP.car(),put=(g,c)=>deco(g,x,0,z,1,1,1,c,0,0,rot?-Math.PI/2:0,0);put(C.paint,hex);put(C.glass,0x2b3945);put(C.dark,0x1b1d22);put(C.metal,0xc9cdd1);put(C.lamp,0xfff2bd);put(C.tail,0xe8443a)}
 function fence(x0,z0,x1,z1){
   // a section at a time (a post and the rails to the next one), each its own breakable piece
   const len=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(len/3)),ax=Math.abs(x1-x0)>Math.abs(z1-z0);
@@ -1536,6 +1585,7 @@ function fence(x0,z0,x1,z1){
   }))}});
 }
 const CYL=new THREE.CylinderGeometry(1,1,1,9,1).toNonIndexed(),CONE=new THREE.ConeGeometry(1,1,7,1).toNonIndexed(),ICO=new THREE.IcosahedronGeometry(1,0).toNonIndexed(),DODE=new THREE.DodecahedronGeometry(1,0).toNonIndexed();
+const CYLR=PLAIN?CYL:new THREE.CylinderGeometry(1,1,1,18,1).toNonIndexed();   // (rounder, for what is only drawn)
 function shape(geo,x,y,z,sx,sy,sz,hex,ry,shade,B){_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz));bagAdd(B||chunkOf(x,z),geo,_m4,hex,shade||1)}
 const _rkM=new THREE.Matrix4(),_rkQ=new THREE.Quaternion(),_rkE=new THREE.Euler(),_rkP=new THREE.Vector3(),_rkS=new THREE.Vector3(),_rkV=new THREE.Vector3();
 // A rock's solid, fitted to its shape (December 2026): it was one square box round the whole rotated rock, which stood
@@ -1570,18 +1620,27 @@ function hullBoxes(geo,x,y,z,sx,sy,sz,ry,y0,out){
   return out}
 // a tree's solid is its trunk: a box as wide as the trunk (it was a hand wider, so you stopped short of the bark)
 function pine(x,z,s){brk(170,14,()=>pine0(x,z,s))}
-function pine0(x,z,s){s=s||1;const l0=LAY;LAY=TX.BK;shape(CYL,x,1.4*s,z,.32*s,2.8*s,.32*s,0x6b4a2f);const g=[0x2f7a3f,0x357f45,0x2a6b3a][Math.floor(Math.random()*3)];
-  LAY=TX.LV;shape(CONE,x,4.3*s,z,2.3*s,4*s,2.3*s,g,Math.random()*3);shape(CONE,x,6.6*s,z,1.6*s,3.2*s,1.6*s,g,Math.random()*3,1.08);LAY=l0;solid(x-.32*s,0,z-.32*s,x+.32*s,5*s,z+.32*s,14)}
+function pine0(x,z,s){s=s||1;const v=spot(x,z),g=[0x2f7a3f,0x357f45,0x2a6b3a][v%3];grown(SHP.pine(v%4),x,0,z,s,s,s,g,v,0x6b4a2f);
+  ghost(CONE,x,4.3*s,z,2.3*s,4*s,2.3*s);ghost(CONE,x,6.6*s,z,1.6*s,3.2*s,1.6*s);ghost(CYL,x,1.4*s,z,.32*s,2.8*s,.32*s);solid(x-.32*s,0,z-.32*s,x+.32*s,5*s,z+.32*s,14)}
 function oak(x,z,s){brk(170,14,()=>oak0(x,z,s))}
-function oak0(x,z,s){s=s||1;const l0=LAY;LAY=TX.BK;shape(CYL,x,1.5*s,z,.38*s,3*s,.38*s,0x70502f);const g=[0x4f9a3c,0x5aa645,0x478f35][Math.floor(Math.random()*3)];
-  LAY=TX.LV;shape(ICO,x,4.4*s,z,2.6*s,2.2*s,2.6*s,g,Math.random()*3);shape(ICO,x+.9*s,5.3*s,z-.4*s,1.6*s,1.5*s,1.6*s,g,Math.random()*3,1.08);LAY=l0;solid(x-.38*s,0,z-.38*s,x+.38*s,4*s,z+.38*s,14)}
+function oak0(x,z,s){s=s||1;const v=spot(x,z),g=[0x4f9a3c,0x5aa645,0x478f35][v%3];grown(SHP.oak(v%4),x,0,z,s,s,s,g,v,0x70502f);
+  ghost(ICO,x,4.4*s,z,2.6*s,2.2*s,2.6*s);ghost(ICO,x+.9*s,5.3*s,z-.4*s,1.6*s,1.5*s,1.6*s);ghost(CYL,x,1.5*s,z,.38*s,3*s,.38*s);solid(x-.38*s,0,z-.38*s,x+.38*s,4*s,z+.38*s,14)}
+// The shapes of trees, bushes and stones come from shapes.js: a few of each, turned by where they stand (spot), so every browser has the
+// same wood. ghost() measures a piece by its old, simpler shape, so what a tree or a rock touches and holds up hasn't changed.
+const spot=(x,z)=>Math.floor(Math.abs(Math.sin((x+OFX)*12.9898+(z+OFZ)*78.233)*43758.5453)%1*997);
+function ghost(geo,x,y,z,sx,sy,sz,ry){const P=curMP;if(!P||DECO)return;const p=geo.attributes.position;_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz));
+  for(let i=0;i<p.count;i++){const v=_bv.fromBufferAttribute(p,i).applyMatrix4(_m4);mpGrow(P,v.x+OFX,v.y+OFY,v.z+OFZ,v.x+OFX,v.y+OFY,v.z+OFZ)}}
+// a tree is one shape in two surfaces: the first `wood` corners are bark, the rest leaves
+function grown(geo,x,y,z,sx,sy,sz,hex,v,wood,B){const l0=LAY,d0=DECO,parts=geo.userData.two||(geo.userData.two=splitAt(geo,geo.userData.wood));DECO=1;
+  LAY=TX.BK;if(parts[0]&&curMP)curMP.hexv=wood;if(parts[0])shape(parts[0],x,y,z,sx,sy,sz,wood,v,1,B);LAY=TX.LV;shape(parts[1],x,y,z,sx,sy,sz,hex,v,1,B);LAY=l0;DECO=d0}
+function splitAt(g,n){if(!n)return[null,g];const cut=(a,b)=>{const q=new THREE.BufferGeometry();for(const k of ['position','normal'])q.setAttribute(k,new THREE.Float32BufferAttribute(g.attributes[k].array.slice(a*3,b*3),3));q.userData.k=g.userData.k.slice(a*3,b*3);return q};return[cut(0,n),cut(n,g.attributes.position.count)]}
 // (its turn comes from where it stands, not Math.random, so every browser has the same rock and the same solid; navBlk keeps the
 // bots' map closing the cells round a big one, as the one box did)
 const navBlk=[];
-function rock(x,z,s,hex){let r;brk(Math.round(80+60*s),6,()=>{const l0=LAY;LAY=TX.RK;const ry=(Math.abs(Math.sin(x*12.9898+z*78.233)*43758.5453)%1)*3;shape(DODE,x,s*.55,z,s,s*.8,s*.9,hex||0x8b8f94,ry);LAY=l0;
+function rock(x,z,s,hex){let r;brk(Math.round(80+60*s),6,()=>{const l0=LAY;LAY=TX.RK;if(curMP)curMP.hexv=hex||0x8b8f94;const ry=(Math.abs(Math.sin(x*12.9898+z*78.233)*43758.5453)%1)*3;const d0=DECO;DECO=1;shape(SHP.rock(!hex||hex===0x8b8f94||hex===0x9c9a90?1:0,s>2.3?1:0),x,s*.55,z,s,s*.8,s*.9,hex||0x8b8f94,ry);DECO=d0;ghost(DODE,x,s*.55,z,s,s*.8,s*.9,ry);LAY=l0;
   for(const b of hullBoxes(DODE,x,s*.55,z,s,s*.8,s*.9,ry,0,[])){const q=solid(...b,6);q.rk=1;r=r||q}
   const k=s*.72;navBlk.push({min:[x-k+OFX,OFY,z-k+OFZ],max:[x+k+OFX,OFY+s*1.15,z+k+OFZ]})});return r}
-function bush(x,z,s){const l0=LAY;LAY=TX.LV;shape(ICO,x,.5*s,z,1.1*s,.8*s,1.1*s,0x3f8a39,Math.random()*3);LAY=l0}
+function bush(x,z,s){const v=spot(x,z);grown(SHP.bush(v%4),x,0,z,s,s,s,[0x3f8a39,0x4a9440,0x3a7f3e][v%3],v)}
 
 /* ---------- Gullrock Isle: seven places joined by dirt tracks ---------- */
 // Coordinates are metres from the island's north-west corner (x east, z south). Builds and buildings share the 4 m grid,
@@ -1626,11 +1685,8 @@ function buildWorld(){
   fence(40,28,40,46);fence(40,50,40,54);fence(25,54,34,54);
   brk(220,4,()=>{if(curMP)curMP.hexv=0x3b8a3f;NOVIS=1;sbox(66,0,62,70,1.6,64,0x3b7d3a,4);sbox(66.5,1.6,62.3,68,2.6,63.7,0x2d3a46,4);sbox(64.5,0,61.6,65.6,1.3,64.4,0x1c1d20,4);NOVIS=0;
     // the tractor: a green body and bonnet, a glass cab under a roof, big rear wheels, small front ones, an exhaust
-    deco(SOFT_BOX,68.3,1,63,3.6,1.25,1.9,0x3b8a3f);deco(SOFT_BOX,65.6,.95,63,2.3,.95,1.35,0x3b8a3f);kb(64.4,.6,62.45,64.5,1.2,63.55,0x2a2d31);
-    deco(SOFT_BOX,67.25,2.05,63,1.6,1.05,1.5,0x2b3945);kb(66.4,2.5,62.2,68.1,2.62,63.8,0x3b8a3f,0,55,0,1.08);
-    for(const zz of [61.95,64.05]){deco(CYL,68.6,.85,zz,.85,.5,.85,0x1b1d22,0,Math.PI/2);deco(CYL,68.6,.85,zz+(zz<63?-.22:.22),.42,.08,.42,0xe8c33a,0,Math.PI/2);
-      deco(CYL,65.05,.55,zz+(zz<63?-.05:.05),.55,.4,.55,0x1b1d22,0,Math.PI/2);deco(CYL,65.05,.55,zz+(zz<63?-.24:.24),.26,.08,.26,0xe8c33a,0,Math.PI/2)}
-    deco(CYL,65.9,1.9,63.4,.07,1.1,.07,0x2a2d31);for(const zz of [62.55,63.45])kb(64.38,.95,zz-.12,64.44,1.12,zz+.12,0xfff2bd)});
+    const T=SHP.tractor(),W=SHP.wheel(1),put=(g,c)=>deco(g,67,0,63,1,1,1,c);put(T.paint,0x3b8a3f);put(T.dark,0x2a2d31);put(T.glass,0x2b3945);put(T.lamp,0xfff2bd);
+    for(const s of [-1,1])for(const [x,r,w] of [[68.6,.85,.52],[65.05,.55,.34]]){deco(W.tyre,x,r,63+s*1.03,r,w,r,0x1b1d22,0,Math.PI/2);deco(W.rim,x,r,63+s*1.03,r,w,r,0xe8c33a,0,Math.PI/2)}});
   floorSpots.push({x:44,y:0,z:84},{x:20,y:0,z:60},{x:82,y:0,z:52});
   });
   // ---- Signal Point (north): a lattice tower with zigzag ramps to a lookout 20 m up ----
@@ -1649,14 +1705,14 @@ function buildWorld(){
     // the mast: red and white, two drums, three panels and a beacon
     for(let k=0;k<6;k++)kb(159.7,20.9+k*2.5,43.7,160.3,23.4+k*2.5,44.3,k&1?0xf1eee6:0xc4483a,TX.PN,51);
     kb(159.1,28.3,43.1,160.9,28.42,44.9,0x8a949d,TX.PN);kb(159.1,33.3,43.1,160.9,33.42,44.9,0x8a949d,TX.PN);
-    deco(CYL,160.75,29.6,44,.85,.4,.85,0xf1eee6,0,0,0,Math.PI/2);deco(CYL,159.6,31.4,44.7,.7,.36,.7,0xf1eee6,0,Math.PI/2,0,0);
+    deco(CYLR,160.75,29.6,44,.85,.4,.85,0xf1eee6,0,0,0,Math.PI/2);deco(CYLR,159.6,31.4,44.7,.7,.36,.7,0xf1eee6,0,Math.PI/2,0,0);
     for(const [dx,dz] of [[-.5,-.5],[.38,-.5],[-.06,.5]])kb(160+dx,33.5,44+dz-.06,160+dx+.24,35.2,44+dz+.06,0xdfe4e8);
     kb(159.95,35.9,43.95,160.05,37.4,44.05,0x8a949d,0,51);shape(ICO,160,36.3,44,.34,.34,.34,0xff4a3a);
     chestSpots.push({x:166,y:12,z:46,yaw:0},{x:154,y:20,z:46,yaw:Math.PI});floorSpots.push({x:154,y:8,z:46},{x:166,y:16,z:46},{x:158,y:20,z:46});}
   const hut=house(43,12,3,2,{col:0xe4e7ea,trim:0x56616c,roof:0x3e4a55,doors:[['w',0],['s',2]],win:.5,st:'hut',
     x(side,i,lv,W,a,b,y){
       if(side==='n'&&i===1){wk(W,a+1.2,y+2.75,0,a+2.4,y+3.45,.42,0xcdd4d9,TX.PN,63^M_I);wk(W,a+1.3,y+2.85,.42,a+2.3,y+3.35,.43,0x4a545c,0,M_O)}   // a cooler on the wall
-      if(side==='e'&&i===0){wk(W,a+.5,y+2.6,.04,a+.58,y+6.4,.12,0x56616c,0,M_RING|M_T);const u=a+.54,q=W.fc+.5;deco(CYL,q,y+6,u,.7,.3,.7,0xf1eee6,0,0,0,Math.PI/2);wk(W,a+.3,y,0,a+.36,y+3.9,.05,0x56616c,0,M_O|M_U)}}});   // a dish on a pole, a cable run
+      if(side==='e'&&i===0){wk(W,a+.5,y+2.6,.04,a+.58,y+6.4,.12,0x56616c,0,M_RING|M_T);const u=a+.54,q=W.fc+.5;deco(CYLR,q,y+6,u,.7,.3,.7,0xf1eee6,0,0,0,Math.PI/2);wk(W,a+.3,y,0,a+.36,y+3.9,.05,0x56616c,0,M_O|M_U)}}});   // a dish on a pole, a cable run
   lampPost(144,58,0,-1.2);
   hut.chest(2,0,0,Math.PI);hut.floor(0,1,0);
   crate(146,52);crate(147.5,53.4,0,1.2,0x5d6b78);crate(172,40,0,1.6,0x5d6b78);floorSpots.push({x:150,y:0,z:36});
@@ -1672,7 +1728,7 @@ function buildWorld(){
       // on the roof: skylights over the atrium and four low coolers; under it and under the upper floor: strip lights
       rx(ix,iz,yy){const x=140+ix*4,z=148+iz*4;if((ix+iz)%2===0)kb(x+1.2,yy-.36,z+1.75,x+2.8,yy-.3,z+2.25,0xfffbe6,0,59);
         if(ix>=3&&ix<=8&&iz>=2&&iz<=4&&(ix+iz)%2===1){kb(x+.6,yy,z+.6,x+3.4,yy+.2,z+3.4,0x2f7a72,0,51);kb(x+.72,yy+.1,z+.72,x+3.28,yy+.17,z+3.28,0x4f8c9a,TX.GL,4)}
-        if((ix===1||ix===10)&&(iz===1||iz===5)){kb(x+1,yy,z+1.2,x+3,yy+.34,z+2.8,0xcdd4d9,TX.PN,55);deco(CYL,x+2,yy+.36,z+2,.62,.04,.62,0x4a545c);kb(x+3,yy,z+1.8,x+4,yy+.2,z+2.2,0xaab3b9,TX.PN,55)}},
+        if((ix===1||ix===10)&&(iz===1||iz===5)){kb(x+1,yy,z+1.2,x+3,yy+.34,z+2.8,0xcdd4d9,TX.PN,55);deco(CYLR,x+2,yy+.36,z+2,.62,.04,.62,0x4a545c);kb(x+3,yy,z+1.8,x+4,yy+.2,z+2.2,0xaab3b9,TX.PN,55)}},
       fx(ix,iz,lv,yy){const x=140+ix*4,z=148+iz*4;if((ix+iz)%2===0)kb(x+1.2,yy-.36,z+1.75,x+2.8,yy-.3,z+2.25,0xfffbe6,0,59)}});
     RLAY=TX.TI;staticRamp(38,40,0,2,0x2f6f68);staticRamp(43,40,0,0,0x2f6f68);RLAY=0;
     // railings round the atrium on the upper floor (gaps where the ramps arrive)
@@ -1686,8 +1742,8 @@ function buildWorld(){
     mall.chest(0,0,0,0);mall.chest(3,0,0,0);mall.chest(7,0,0,0);mall.chest(10,0,0,0);mall.chest(1,5,1,Math.PI/2);mall.chest(10,1,1,-Math.PI/2);mall.chest(5,5,0,0);
     mall.floor(6,3,0);mall.floor(2,5,0);mall.floor(9,5,0);mall.floor(5,0,1);mall.floor(6,6,1);mall.floor(0,3,1);mall.floor(11,3,1);
     // planters with a timber seat round the rim
-    for(const [x,z] of [[158,164],[168,160]])brk(70,4,()=>{if(curMP)curMP.hexv=0xcfc8b8;LAY=TX.CN;sbox(x-1,0,z-1,x+1,.8,z+1,0xd6cfbf,4);LAY=0;shape(ICO,x,1.7,z,1.1,1.3,1.1,0x3f8a39);
-      kb(x-1.08,.62,z-1.08,x+1.08,.74,z+1.08,0x9a7448,TX.PH,63);kb(x-.86,.8,z-.86,x+.86,.83,z+.86,0x5a4530,0,4);deco(ICO,x+.35,1.25,z-.3,.7,.7,.7,0x4f9a3c,0,0,1)});
+    for(const [x,z] of [[158,164],[168,160]])brk(70,4,()=>{if(curMP)curMP.hexv=0xcfc8b8;LAY=TX.CN;sbox(x-1,0,z-1,x+1,.8,z+1,0xd6cfbf,4);LAY=0;ghost(ICO,x,1.7,z,1.1,1.3,1.1);grown(SHP.bush(1),x,.72,z,1.05,1.75,1.05,0x3f8a39,1);
+      kb(x-1.08,.62,z-1.08,x+1.08,.74,z+1.08,0x9a7448,TX.PH,63);kb(x-.86,.8,z-.86,x+.86,.83,z+.86,0x5a4530,0,4);grown(SHP.bush(2),x+.35,.78,z-.3,.66,.8,.66,0x4f9a3c,2)});
     for(const [x,z] of [[184,174],[146,174],[184,150]])crate(x,z,4,1.4,0x9a7a52);}
   for(const [x,z,rot,c] of [[132,140,0,0xd44a3a],[132,148,0,0x3a76d4],[132,176,0,0xe8e2d4],[196,144,0,0x2e2e33],[196,170,0,0x4fa36a],[150,186,1,0xe0b13a],[176,186,1,0x7a4fd4],[160,138,1,0xd47a3a],[178,138,1,0x3ad4c4]]){car(x,z,rot,c);
     // parking bays painted round each car, and an empty one either side
@@ -1713,8 +1769,8 @@ function buildWorld(){
     LAY=TX.CN;for(const z of [cz0*4+.3,cz0*4+15.7])sbox(255.97,0,z-.32,256.63,12,z+.32,0x9c998f,5);LAY=0}
   const pump=house(60,29,3,2,{col:0xcfd4c9,trim:0x4b5a52,roof:0x5b6b62,doors:[['w',0],['e',1],['n',2]],win:.5,st:'pump',
     // two risers up the south wall and a gauge board by them
-    x(side,i,lv,W,a,b,y){if(side==='s'&&i===1){for(const u of [a+.9,a+1.6]){deco(CYL,u,y+2.1,W.fc+.2,.17,4.2,.17,0x5d7068);wk(W,u-.24,y+1.5,0,u+.24,y+1.62,.4,0x39453f,0,63^M_I);wk(W,u-.24,y+3.2,0,u+.24,y+3.32,.4,0x39453f,0,63^M_I)}
-      wk(W,a+2.4,y+1.3,0,a+3.4,y+2.2,.06,0x39453f,0,63^M_I);for(const u of [a+2.65,a+3.15])deco(CYL,u,y+1.75,W.fc+.08,.17,.05,.17,0xf1eee6,0,Math.PI/2)}}});
+    x(side,i,lv,W,a,b,y){if(side==='s'&&i===1){for(const u of [a+.9,a+1.6]){deco(CYLR,u,y+2.1,W.fc+.2,.17,4.2,.17,0x5d7068);wk(W,u-.24,y+1.5,0,u+.24,y+1.62,.4,0x39453f,0,63^M_I);wk(W,u-.24,y+3.2,0,u+.24,y+3.32,.4,0x39453f,0,63^M_I)}
+      wk(W,a+2.4,y+1.3,0,a+3.4,y+2.2,.06,0x39453f,0,63^M_I);for(const u of [a+2.65,a+3.15])deco(CYLR,u,y+1.75,W.fc+.08,.17,.05,.17,0xf1eee6,0,Math.PI/2)}}});
   pump.chest(0,1,0,0);pump.chest(2,0,0,Math.PI);pump.floor(1,1,0);
   chestSpots.push({x:264,y:12,z:120,yaw:0});floorSpots.push({x:264,y:12,z:92},{x:264,y:12,z:140},{x:248,y:0,z:150});
   for(const [x,z] of [[250,90],[252,92.5],[246,138]])crate(x,z,0,1.6,0x6d7c86);
@@ -1764,9 +1820,9 @@ function buildWorld(){
   {const rr=mulberry(77);
     for(let i=0;i<34;i++){const a=i/34*Math.PI*2;if([2,3,11,12,20,28,29].includes(i))continue;const d=29+rr()*4,s=3.4+rr()*2.2;const bx=248+Math.cos(a)*d,bz=248+Math.sin(a)*d,bc=rr()<.5?0x7d7470:0x8f8681;if(lrect(bx,bz,228,228,236,236)<s*.72+3)continue;   // (not across the shed's doors)
       onLand(bx,bz,.5,()=>rock(bx,bz,s,bc))}
-    shape(ICO,248,3.2,248,4.6,4.2,4.2,0x40354d,.6);shape(ICO,248,5.8,248,2.2,2,2.2,0x9a7bff,.3);
+    LAY=TX.ST;shape(SHP.rock(0,1),248,3.2,248,4.5,4.1,4.1,0x4a3d59,.6);LAY=0;shape(SHP.crystal(),248,5.8,248,2.5,2.2,2.5,0x9a7bff,.3);
     // shards of the star standing out of it (all inside its solid block)
-    for(const [dx,dy,dz,s_,rx,rz,c] of [[2.3,2.4,1.2,1.5,.5,-.6,0xb79bff],[-2.2,2.2,1.6,1.3,.4,.7,0x8d6bf0],[1,3.6,-2.2,1.6,-.6,-.3,0xc9b3ff],[-1.4,4.4,-1.2,1.2,-.4,.5,0xa98bff],[.2,1.6,2.9,1.1,.9,0,0x7a5ae0]])deco(ICO,248+dx,dy,248+dz,.5*s_,1.9*s_,.5*s_,c,0,rx,0,rz);
+    for(const [dx,dy,dz,s_,rx,rz,c] of [[2.3,2.4,1.2,1.5,.5,-.6,0xb79bff],[-2.2,2.2,1.6,1.3,.4,.7,0x8d6bf0],[1,3.6,-2.2,1.6,-.6,-.3,0xc9b3ff],[-1.4,4.4,-1.2,1.2,-.4,.5,0xa98bff],[.2,1.6,2.9,1.1,.9,0,0x7a5ae0]])deco(SHP.crystal(),248+dx,dy,248+dz,.95*s_,1.95*s_,.95*s_,c,0,rx,0,rz);
     solid(244.2,0,244.2,251.8,6.8,251.8,6);
     lampPost(238,236,1,1,4.5,0x51473a);lampPost(258,260,-1,-1,4.5,0x51473a);
     const s1=house(57,57,2,2,{col:0xd4b04a,trim:0x51473a,roof:0x51473a,doors:[['n',0],['e',1]],win:.5,st:'mine'});s1.chest(0,1,0,0);s1.floor(1,0,0);
@@ -1787,9 +1843,10 @@ function buildWorld(){
     {const E=[0x6b4a2a,0];SHADE=1;runs(()=>{for(let x=148;x<168;x+=4)for(let z=280;z<296;z+=4){SEAMM=[x<164,x>148,z<292,z>280];brk(100,10,()=>{if(curMP)curMP.hexv=0x8f9aa0;FK=[E,E,[0x9aa5ab,TX.CO],[0x8a6a44,TX.PH],E,E];sbox(x,5,z,x+4,5.3,z+4,0x6b4a2a,10);FK=null;
       kb(x+1.88,4.8,z,x+2.12,5,z+4,0x6b4a2a,TX.PV,8|1|2)});SEAMM=null}});SHADE=0}
     for(const [x,z] of [[153,286],[163,290]]){kb(x-1.2,0,z-.6,x+1.2,.28,z+.6,0xd9b98a,TX.PH,55);kb(x-1.1,.28,z-.45,x+1.1,.4,z+.5,0xcfae7c,TX.PH,55)}   // stacks of sawn planks (low, drawn only)
-    for(const [x,z,r] of [[144,284,.45],[172,288,.5],[160,300,.4],[147,300,.5]])onLand(x,z,.05,()=>{deco(CYL,x,.2,z,r,.45,r,0x6b4a2f);deco(CYL,x,.43,z,r*.88,.02,r*.88,0xd9b98a)});   // stumps
+    for(const [x,z,r] of [[144,284,.45],[172,288,.5],[160,300,.4],[147,300,.5]])onLand(x,z,.05,()=>{deco(SHP.stump(),x,-.02,z,r,.45,r,0x6b4a2f,TX.BK);deco(SHP.log().end,x,.42-.01,z,r,.03,r,0xd9b98a)});   // stumps
     chestSpots.push({x:158,y:0,z:288,yaw:0});
-    brk(120,12,()=>{for(let i=0;i<3;i++){const z=262+i*1.1;_e.set(0,0,Math.PI/2);_q.setFromEuler(_e);_m4.compose(_p.set(158,.55+(i%2)*.0,z),_q,_s.set(.55,7,.55));bagAdd(chunkOf(158,z),CYL,_m4,0x7a5232,1);for(const xe of [154.49,161.51])deco(CYL,xe,.55,z,.5,.03,.5,0xd9b98a,0,0,0,Math.PI/2)}
+    brk(120,12,()=>{if(curMP)curMP.hexv=0x7a5232;for(let i=0;i<3;i++){const z=262+i*1.1;_e.set(0,0,Math.PI/2);_q.setFromEuler(_e);_m4.compose(_p.set(158,.55,z),_q,_s.set(.55,7,.55));if(curMP){const p=CYL.attributes.position;for(let k=0;k<p.count;k++){const v=_bv.fromBufferAttribute(p,k).applyMatrix4(_m4);mpGrow(curMP,v.x+OFX,v.y+OFY,v.z+OFZ,v.x+OFX,v.y+OFY,v.z+OFZ)}}
+      deco(SHP.log().bark,158,.55,z,.55,7,.55,0x7a5232,0,i*1.3,0,Math.PI/2);deco(SHP.log().end,158,.55,z,.54,7,.54,0xd9b98a,0,i*1.3,0,Math.PI/2)}
     solid(154.5,0,261.4,161.5,1.1,264.8,12)});
     floorSpots.push({x:158,y:0,z:272},{x:146,y:0,z:276},{x:170,y:0,z:276},{x:158,y:5.3,z:288});}
   });
@@ -1991,6 +2048,8 @@ function landGeo(){
 // beaches, along the tracks and in the crater. Neither is solid. Tufts shrink away between 40 and 65 m (in the vertex
 // shader), where they would only shimmer. Pretty has 4,400 tufts and 420 stones; Fast and phones about a third of that.
 // (Trees, bushes and the boulders you can hide behind are part of the island's merged meshes, as before.)
+// a small stone: the boulders' shape at its plainest, with their shading as its colours
+function pebble(){const g=SHP.rock(0,-1),q=new THREE.BufferGeometry();q.setAttribute('position',g.attributes.position);q.setAttribute('normal',g.attributes.normal);q.setAttribute('color',new THREE.Float32BufferAttribute(g.userData.k.map(v=>v*.9),3));return q}
 let tuftIM=null,stoneIM=null;const tuftT={value:0};   // (the wind's clock: only moves on the Pretty look)
 function scatterLand(){
   const rnd=mulberry(5150),N=ctlCanvas.width,cd=ctlCanvas.getContext('2d').getImageData(0,0,N,N).data,touch=matchMedia('(pointer: coarse)').matches;
@@ -2005,7 +2064,7 @@ function scatterLand(){
     .f('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n#ifdef DOUBLE_SIDED\nnormal*=faceDirection;nonPerturbedNormal=normal;\n#endif')   // (both sides of a blade are lit like the ground under it: r187 turns a back face's normal round, this turns it back)
     .v('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed*=1.-smoothstep(40.,65.,length((modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz));\ntransformed.xz+=vec2(.11,.07)*position.y*sin(lT*1.9+instanceMatrix[3].x*.6+instanceMatrix[3].z*.45);\n#endif')};
   const NT=LITE_LAND?(touch?1200:1600):4400,NS=LITE_LAND?150:420;
-  tuftIM=new THREE.InstancedMesh(tg,tm,NT);stoneIM=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshLambertMaterial(),NS);
+  tuftIM=new THREE.InstancedMesh(tg,tm,NT);stoneIM=new THREE.InstancedMesh(pebble(),new THREE.MeshLambertMaterial({vertexColors:true}),NS);
   let n=0;for(let i=0;i<NT*14&&n<NT;i++){const x=4+rnd()*(MAP-8),z=4+rnd()*(MAP-8),h=terrainH(x,z),thick=lnoise(x/15,z/15,9);
     if(h<1.9||rnd()>.25+thick*1.1||terrainSlope(x,z)>.68||ctl(x,z,0)>.24||ctl(x,z,1)>.2)continue;
     const s=.7+rnd()*.9;_o.position.set(x,h-.03,z);_o.rotation.set(0,rnd()*6.283,0);_o.scale.set(s,s*(.8+rnd()*.6),s);_o.updateMatrix();tuftIM.setMatrixAt(n,_o.matrix);
@@ -2210,7 +2269,7 @@ function fxWatch(){
   if(!lookOn||dt<=0||dt>250||document.hidden)return;
   if(limbModels.size!==fxNew){fxNew=limbModels.size;shadowFlags()}        // players who joined since
   fxAvg+=(dt-fxAvg)*.05;
-  if(fxAvg>18&&(!window.AutoRes||AutoRes.scale<=.8)){fxFast=0;fxSlow+=dt;if(fxSlow>2000&&fxTier>0){fxMax=fxTier-1;fxTier--;fxSlow=0;fxAvg=14}}
+  if(fxAvg>18&&(!window.AutoRes||AutoRes.scale<=.8)){fxFast=0;fxSlow+=dt;if(fxSlow>2000&&fxTier>0){fxMax=fxTier-1;fxTier--;fxSlow=0;fxAvg=14;if(!fxTier)store.set('light',1)}}
   else if(fxAvg<12.5&&fxTier<fxMax){fxSlow=0;fxFast+=dt;if(fxFast>6000){fxTier++;fxFast=0}}
   else{fxSlow=0;fxFast=0}
 }
@@ -2939,19 +2998,18 @@ function bodyGeo(hex,skin,fit,face,pk){
   face=faceOf(face);   // a drawn face (see "drawn faces", below), or '' for the outfit's own eyes and mouth
   // an outfit (OUTFITS, below): its own body pieces, then its headwear, or the event's hat in its place, then the drawn face
   const O=fit?OUTFITS[fit]:null;
-  B.pt=[];BW=0;BLD=buildOf(hex,fit);   // every part is recorded, so bodyRig can give the body its shape and its bones; BLD: this body's build
+  B.pt=[];BW=0;HOSTS=[];EYES=GLASSES=0;NOSE=EARS=null;BLD=buildOf(hex,fit);   // every part is recorded, so bodyRig can give the body its shape and its bones; BLD: this body's build
   PACK_NOW=LX?pk|0:0;PACK_DONE=0;
   if(O&&O.body){const c={hex,dark,lite,skin:O.skin!=null?O.skin:skin,hair:HAIR[SKINS.indexOf(skin)%HAIR.length]||HAIR[0],face:!!face};O.body(B,c);BW=0;if(PACK_NOW&&!PACK_DONE)LX.pack(B,PACK_NOW,hex);PACK_NOW=0;const nb=B.p.length/3;if(TKON)eventHat(B);else if(O.hat)O.hat(B,c);
-    if(face)bagFace(B,faceSpot(fit),face);return bodyRig(B,nb)}
-  bagRBox(B,0,1.22,0,.7,.72,.42,hex);bagRBox(B,0,1.36,-.005,.62,.3,.44,lite);bagRBox(B,0,.9,0,.73,.1,.45,0x2b2f36);   // torso, chest panel, belt
-  BW=1;bagRBox(B,0,1.58,0,.24,.1,.24,skin);                                                                           // neck
-  bagRBox(B,0,1.79,0,.48,.48,.48,skin);                                                                               // head
+    endFace(B);if(face)bagFace(B,faceSpot(fit),face);return bodyRig(B,nb)}
+  bagPaint(B,0,1.22,0,.7,.72,.42,[8,8,2],hex,(f,i,j)=>j>4&&f[1]!=='+'?lite:undefined);bagRBox(B,0,.9,0,.73,.1,.45,0x2b2f36);   // torso, lighter across the chest, belt
+  neckOf(B,skin);headOf(B,skin,!face);BW=1;                                                                            // neck, head
   if(TKON)eventHat(B);                                                                                               // pilgrim hat (Turkey Week)
   else{bagRBox(B,0,2.07,0,.52,.15,.52,dark);bagRBox(B,0,2.02,-.27,.5,.06,.16,dark)}                                   // cap and its peak
   hairOf(B,HAIR[SKINS.indexOf(skin)%HAIR.length]||HAIR[0],false);                                                  // hair
-  if(face)bagFace(B,FACE0,face);else bagBox(B,0,1.83,-.262,.34,.08,.02,0x1d2228);BW=0;                               // a drawn face, or the visor
-  if(PACK_NOW){LX.pack(B,PACK_NOW,hex);PACK_NOW=0}else{bagRBox(B,0,1.25,.31,.44,.5,.2,dark);bagRBox(B,0,1.52,.31,.46,.06,.22,0xffc93c)}   // backpack and its roll
-  bagRBox(B,-.41,1.46,0,.17,.2,.26,hex);bagRBox(B,.41,1.46,0,.17,.2,.26,hex);                                         // shoulders
+  BW=0;endFace(B);if(face)bagFace(B,FACE0,face);                                                             // a drawn face, or eyes and a smile
+  if(PACK_NOW){LX.pack(B,PACK_NOW,hex);PACK_NOW=0}else{bagRBox(B,0,1.25,.31,.44,.5,.2,dark);rollOf(B,0xffc93c)}   // backpack and its roll
+  shouldersOf(B,hex);                                                                                                // shoulders
   armsOf(B,hex,skin);                                                                                                // arms and hands
   return bodyRig(B,B.p.length/3);
 }
@@ -2965,7 +3023,7 @@ function bodyGeo(hex,skin,fit,face,pk){
    don't change. Then each corner gets its bone: the parts of an arm (sleeve, cuff, band, hand: anything centred on an arm's
    line at shoulder height, ARM_SEG) follow that arm; the rest blends from the hips (below 0.96) to the chest (above 1.12),
    so the chest can turn over the hips without a seam. The model's units are the unscaled ones (BS scales the group). */
-const BODY_W=[[.7,1],[.84,.99],[.93,.97],[1.0,.84],[1.08,.72],[1.2,.8],[1.32,.96],[1.44,1.07],[1.75,1.07]];
+const BODY_W=[[.7,.93],[.84,.93],[.93,.9],[1.0,.84],[1.08,.79],[1.2,.83],[1.32,.9],[1.44,.92],[1.56,.86],[1.75,.8]];
 const BACK_Z=.21,BACK_K=.72,SQ_Y=1.42,sqK=x=>.45+.35*clamp((Math.abs(x)-.12)/.25,0,1),SPINE_Y=1.04,ARM_P=[[-.36,1.38,0],[.35,1.38,0]];
 const ARM_SEG=[[-.398,.064,-.142,-.544],[.3,.08,.3,-.57]];   // each arm's line seen from above (x, z to x, z), at y 1.36 (the left hand, at -0.1, -0.5, is just off its line)
 const tabAt=(T,y)=>{if(y<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(y<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return T[T.length-1][1]};
@@ -3010,14 +3068,20 @@ const legBuild=(hex,fit)=>buildOf(hex,fit).b.l;
 // of the face (eyes, beaks, beards, masks). The arms taper (ARM_TAPER, along each arm from the shoulder: a full upper arm,
 // a narrower elbow, a forearm, a slim wrist; the hands keep their size), the torso is rounder in cross-section, and the
 // shoulders are kept inside the body's hit area (SH_MAX).
-const HEAD_S=.68,HEAD_Y=1.79,HEAD_DY=2.085-(HEAD_Y+.27*HEAD_S),SH_MAX=.452;
-const ARM_TAPER=[[0,1],[.2,.94],[.36,.84],[.5,.74],[.62,.78],[.74,.75],[.9,.64],[1,.66]];
+const HEAD_S=.78,HEAD_Y=1.79,HEAD_DY=2.085-(HEAD_Y+.27*HEAD_S),SH_MAX=.452;
+const ARM_TAPER=[[-.12,.7],[0,1.12],[.2,1.04],[.36,.84],[.5,.76],[.62,.84],[.74,.82],[.9,.71],[1,.72]];
+// The head's own shape, given to everything on it alike (hair, hats, masks, a drawn face): cheeks, a narrower jaw with the chin a
+// little forward, and the back of the head tucked in toward the neck.
+const HEAD_X=[[-1.1,.6],[-.85,.72],[-.55,.88],[-.2,.985],[.15,1],[.6,.985],[1,.97],[2,.97]],_hw=[0,0,0],_ha=new V3(),_hb=new V3(),_hc=new V3();
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t),easeAt=(T,y)=>{for(let i=1;i<T.length;i++)if(y<=T[i][0]||i===T.length-1){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*ease((y-a[0])/(b[0]-a[0]))}};
+function headWarp(x,y,z,o){const u=(y-HEAD_Y)/.31,k=easeAt(HEAD_X,u),low=ease((-.05-u)/.95);
+  o[0]=x*k;o[1]=y;o[2]=z<0?z*(1-.1*low)-.035*low*ease(1-Math.abs(x)/.2):z*(1-.34*low)}
 function bodyRig(B,nb){
   const n=B.p.length/3,bone=new Uint8Array(n).fill(1),warp=new Uint8Array(n),hd=new Uint8Array(n).fill(2),hand=new Uint8Array(n),P=B.p,N=B.n,pt=B.pt||[],bl=BLD.b,fr=BLD.f;
   for(let v=nb;v<n;v++)hd[v]=1;   // headwear and the drawn face
   for(let i=0;i<pt.length;i+=6){const s0=pt[i],c=pt[i+1],x=pt[i+2],y=pt[i+3],z=pt[i+4],a=pt[i+5]===2?(x<0?2:3):pt[i+5]?0:armOf(x,y,z);
     const fc=y>1.5&&z<-.26&&Math.abs(x)<.22,w=!a&&!pt[i+5]&&s0<nb&&y<1.7&&z<.27&&!(y>1.5&&z<-.2&&Math.abs(x)<.22),back=!a&&!pt[i+5]&&s0<nb&&z>=.27&&y>.6&&y<1.75;
-    const h=s0>=nb?1:pt[i+5]===1?(y<1.66?3:1):!a&&(y>1.68||fc)?1:0;   // 1 the head, 3 the neck
+    const h=s0>=nb?1:pt[i+5]===4?0:pt[i+5]===1?(y<1.66?3:1):!a&&(y>1.68||fc)?1:0;   // 1 the head, 3 the neck
     const hn=a&&Math.hypot(x-ARM_H0[a-2][0],y-ARM_H0[a-2][1],z-ARM_H0[a-2][2])<.09;
     for(let v=s0;v<s0+c;v++){bone[v]=a||1;warp[v]=w&&!h?1:back&&!h?2:0;hd[v]=h;hand[v]=hn?1:0}}
   for(let v=0;v<n;v++)if(hd[v]===2)hd[v]=P[v*3+1]>1.5?1:0;   // corners no part claims (a drawn face): the head's if high enough
@@ -3025,8 +3089,11 @@ function bodyRig(B,nb){
   const WB=[[.9,bl.w*fr.hp],[1.08,bl.wa*(fr.hp+fr.sh)/2],[1.3,bl.w*fr.sh],[1.8,bl.w*fr.sh]];
   const si=new Uint16Array(n*4),sw=new Float32Array(n*4);
   for(let v=0;v<n;v++){const o=v*3,y=P[o+1];
-    if(hd[v]===1){const j=.88+.12*clamp((P[o+1]-1.62)/.24,0,1);P[o]=P[o]*j*HEAD_S;P[o+1]=HEAD_Y+(P[o+1]-HEAD_Y)*HEAD_S+HEAD_DY;P[o+2]*=HEAD_S;
-      const nx=N[o]/j,l=Math.hypot(nx,N[o+1],N[o+2])||1;N[o]=nx/l;N[o+1]/=l;N[o+2]/=l}
+    if(hd[v]===1){headWarp(P[o],P[o+1],P[o+2],_hw);const h=1e-3,x0=_hw[0],y0=_hw[1],z0=_hw[2];
+      // (the normal follows the bend: it stays square to two directions that lie in the surface)
+      _ha.set(N[o],N[o+1],N[o+2]);_hb.set(Math.abs(_ha.y)<.9?0:1,Math.abs(_ha.y)<.9?1:0,0).cross(_ha).normalize();_hc.crossVectors(_ha,_hb);
+      headWarp(P[o]+_hb.x*h,P[o+1]+_hb.y*h,P[o+2]+_hb.z*h,_hw);_hb.set(_hw[0]-x0,_hw[1]-y0,_hw[2]-z0);headWarp(P[o]+_hc.x*h,P[o+1]+_hc.y*h,P[o+2]+_hc.z*h,_hw);_hc.set(_hw[0]-x0,_hw[1]-y0,_hw[2]-z0);
+      _ha.crossVectors(_hb,_hc).normalize();N[o]=_ha.x;N[o+1]=_ha.y;N[o+2]=_ha.z;P[o]=x0*HEAD_S;P[o+1]=HEAD_Y+(y0-HEAD_Y)*HEAD_S+HEAD_DY;P[o+2]=z0*HEAD_S}
     else if(hd[v]===3){P[o]*=.74;P[o+2]*=.74;if(P[o+1]>1.5)P[o+1]=1.5+(P[o+1]-1.5)*1.75}
     if(bone[v]>1&&ARM_K!==1){const k=bone[v]-2,S=ARM_P[k],H=ARM_H0[k],ax=H[0]-S[0],ay=H[1]-S[1],az=H[2]-S[2],L2=ax*ax+ay*ay+az*az,t0=((P[o]-S[0])*ax+(y-S[1])*ay+(P[o+2]-S[2])*az)/L2,s=(ARM_K-1)*clamp(t0,0,1);
       P[o]+=ax*s;P[o+1]+=ay*s;P[o+2]+=az*s;
@@ -3043,12 +3110,19 @@ function bodyRig(B,nb){
     if(e>.3&&e<1.6&&y<1.66){const r=1+.65*(m/e-1);P[o]*=r;P[o+2]*=r}
     const ax=Math.abs(P[o]);if(ax>SH_MAX-.06)P[o]=Math.sign(P[o])*(SH_MAX-.06+.06*Math.tanh((ax-SH_MAX+.06)/.06));   // the shoulders stay inside the hit area
     const nx=N[o]/f,nz=N[o+2]/bl.d,l=Math.hypot(nx,ny,nz)||1;N[o]=nx/l;N[o+1]=ny/l;N[o+2]=nz/l}
+  // Soft shade where light can't reach, baked into the colours (no texture, no extra cost): under the chin, the arms and the belt, in the
+  // bend of each elbow, and a little on everything that faces the ground.
+  const C=B.c;for(let v=0;v<n;v++){const o=v*3,x=Math.abs(P[o]),y=P[o+1];let k=1-.16*Math.max(0,-N[o+1]);
+    if(hd[v]!==1){if(bone[v]===1){k*=1-.3*ease((.17-Math.hypot(P[o],P[o+2]))/.06)*ease((y-1.5)/.12);   // the neck, under the jaw
+        k*=1-.22*ease((x-.24)/.1)*ease((1.42-y)/.08)*ease((y-1.02)/.25);k*=1-.12*ease((.05-Math.abs(y-.98))/.05)}
+      else{const a=bone[v]-2,E=ARM_E[a];k*=1-.16*ease((.09-Math.hypot(P[o]-E[0],P[o+2]-E[2]))/.09)}}
+    C[o]*=k;C[o+1]*=k;C[o+2]*=k}
   const g=bagGeo(B);g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4));return g}
 // The event's headwear, the same for every outfit (it takes the place of the outfit's own): Turkey Week's pilgrim hat (brim, crown, band, buckle).
 function eventHat(B){bagRBox(B,0,2.05,0,.84,.07,.84,0x3a2a22);bagRBox(B,0,2.27,0,.46,.4,.46,0x3a2a22);bagRBox(B,0,2.13,0,.49,.1,.49,0x8a5a2b);bagBox(B,0,2.13,-.25,.15,.12,.02,0xffc93c)}
 // Legs are shaped like legs (legTx, legTz: the width and depth at a height below the hip): a full thigh, narrower at the
 // knee (KNEE_Y), a calf, and a slim ankle; the knee bends in the shader (kneeVS).
-const LEG_TX=[[0,1.06],[.3,.99],[.47,.86],[.6,.94],[.72,.92],[.9,.78],[1,.8]],LEG_TZ=[[0,1.02],[.3,.98],[.47,.86],[.62,.98],[.9,.8],[1,.82]];
+const LEG_TX=[[0,.9],[.12,.98],[.3,.97],[.47,.86],[.6,.92],[.72,.92],[.85,1.02],[1,1.02]],LEG_TZ=[[0,.96],[.12,1.02],[.3,1],[.47,.88],[.62,.98],[.74,.94],[.85,1.02],[1,1.02]];
 const legTx=y=>tabAt(LEG_TX,clamp(-y/.86,0,1)),legTz=y=>tabAt(LEG_TZ,clamp(-y/.86,0,1));
 // Held items. Every weapon is a toy blaster with its own outline, its family's body colour (WEAP[id].col) and an
 // orange toy tip, so you can tell what someone is carrying from behind them, across a field or lying on the ground:
@@ -3234,9 +3308,7 @@ const GLIDE_Y=1.76,GLU=.14;   // (the handles came down 0.14 so bent arms reach 
 const GLIDER_GEO=(()=>{const B=Bag(),K=0x2a2d34,M=0x5a606b,a=Math.atan2(.47,.8+GLU),sl=Math.hypot(.47,.8+GLU)+.13;
   for(const s of [-1,1]){bagRLo(B,s*.48,0,0,.06,.17,.06,K);bagTurn(B,0,s*.715,.45+GLU/2,0,.035,sl,.035,M,0,0,-s*a)}   // handles, struts
   bagBox(B,0,.62+GLU,0,1.62,.035,.035,M);                                                                           // crossbar
-  bagBox(B,0,.9+GLU,0,1.42,.07,1.15,0xffc93c);bagBox(B,0,.94+GLU,0,.12,.03,1.17,0xfff0b0);bagBox(B,0,.9+GLU,-.6,1.42,.1,.07,K);   // middle panel, its stripe, front edge
-  for(const s of [-1,1]){const t=s*.17,cx=s*(.7+.62*Math.cos(.17)),cy=.9+GLU+.62*Math.sin(.17);
-    bagTurn(B,0,cx,cy,0,1.25,.075,1.12,s<0?0xff6a3a:0x2f93bf,0,0,t);bagTurn(B,0,cx,cy,-.58,1.25,.1,.07,K,0,0,t);bagTurn(B,0,s*(.7+1.24*Math.cos(.17)),.9+GLU+1.24*Math.sin(.17),0,.06,.11,1.14,K,0,0,t)}   // side panels, front edge, tip
+  _m4.makeTranslation(0,.88+GLU,0);const W=SHP.wing();bagAdd(B,W.mid,_m4,0xffc93c);bagAdd(B,W.stripe,_m4,0xfff0b0);bagAdd(B,W.left,_m4,0xff6a3a);bagAdd(B,W.right,_m4,0x2f93bf);bagAdd(B,W.frame,_m4,K);
   return bagGeo(B)})();
 // The glider bends (November 2026): each side panel turns about its own hinge (GL_HX out, GL_HY up from the handles), so
 // it can snap open, flex in the air, load up on the outside of a turn and fold away; the middle, the struts' feet and the
@@ -3267,10 +3339,10 @@ const faceOf=s=>typeof s==='string'&&FACE_RE.test(s)&&s!==FACE_NONE?s:'';
 function faceBits(s){const b=new Uint8Array(FACE_W*FACE_H);if(!faceOf(s))return b;for(let i=0;i<20;i++){const v=FACE_ABC.indexOf(s[i]);for(let k=0;k<6;k++)b[i*6+k]=v>>(5-k)&1}return b}
 function faceStr(b){let s='';for(let i=0;i<20;i++){let v=0;for(let k=0;k<6;k++)v=v<<1|(b[i*6+k]?1:0);s+=FACE_ABC[v]}return faceOf(s)}
 const faceRows=rows=>{const b=new Uint8Array(FACE_W*FACE_H);rows.forEach((r,j)=>{for(let i=0;i<FACE_W;i++)if(r[i]==='#')b[j*FACE_W+i]=1});return faceStr(b)};
-const FACE0={y:1.785,cell:.036,box:[1.79,0,.48,.48,.48]},FACE_INK=0x15171b;
+const FACE0={y:1.785,cell:.036},FACE_INK=0x15171b;
 const faceSpot=fit=>{const O=OUTFITS[fit];return O&&((!TKON&&O.hat&&O.hatFace)||O.face)||FACE0};
-// how far forward the front of a rounded box is at (x, y): its middle bulges, its edges fall back (fitted to ROUND_BOX's own shape)
-function faceZ(S,x,y){if(S.flat!=null)return S.flat;const b=S.box||FACE0.box,xu=x/(b[2]*1.12),yu=(y-b[0])/(b[3]*1.12),r=Math.min(.5,xu*xu+yu*yu);return b[1]-b[4]*1.12*(.548-.385*r+.28*r*r)-(S.off||.012)}
+// just in front of the head, or of the hood, mask or helmet over it, at (x, y)
+function faceZ(S,x,y){const z=frontZ(x,y);return Math.min(z||-SHP.HEAD[2],S.flat!=null&&!z?S.flat:0)-.014}
 function bagFace(B,S,s){
   const bits=faceBits(s),c=S.cell||FACE0.cell,x0=-c*FACE_W/2,y1=(S.y||FACE0.y)+c*FACE_H/2;_col.setHex(FACE_INK);
   const put=(x,y)=>{B.p.push(x,y,faceZ(S,x,y));B.n.push(0,0,-1);B.c.push(_col.r,_col.g,_col.b)};
@@ -3312,10 +3384,8 @@ function legSpec(hex,skin,fit){const O=OUTFITS[fit],t=O&&O.legs;if(t==null)retur
 // A rounded box cut into any number of squares (cached by its three counts), for parts painted square by square. raw keeps
 // the plain box's points, which say which face and which square each triangle belongs to.
 const RSEG={};
-function roundSeg(a,b,c){const k=a+','+b+','+c;if(RSEG[k])return RSEG[k];
-  const g=new THREE.BoxGeometry(1,1,1,a,b,c).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal,v=new V3(),u=new V3(),f=new V3();g.userData.raw=new Float32Array(p.array);g.userData.seg=[a,b,c];
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f.fromBufferAttribute(n,i);u.copy(v).normalize();v.lerp(u.clone().multiplyScalar(.62),.4);p.setXYZ(i,v.x,v.y,v.z);f.lerp(u,.55).normalize();n.setXYZ(i,f.x,f.y,f.z)}
-  return RSEG[k]=g}
+function roundSeg(a,b,c){const k=a+','+b+','+c;return RSEG[k]||(RSEG[k]=SHP.box(a,b,c))}
+const isTorso=(y,sx,sy)=>y===1.22&&sx===.7&&sy===.72;   // the body itself, drawn with straight sides (SHP.torso)
 // which face ('x+', 'z-', ...) and which square (i across, j up or back) the q-th square of such a box is
 function segCell(g,q,out){const r=g.userData.raw,sg=g.userData.seg,o=q*18;let x=0,y=0,z=0;for(let k=0;k<18;k+=3){x+=r[o+k];y+=r[o+k+1];z+=r[o+k+2]}x/=6;y/=6;z/=6;
   const ax=Math.abs(x),ay=Math.abs(y),az=Math.abs(z),fl=(v,n)=>Math.min(n-1,Math.max(0,Math.floor((v+.5)*n)));
@@ -3323,32 +3393,33 @@ function segCell(g,q,out){const r=g.userData.raw,sg=g.userData.seg,o=q*18;let x=
   return out}
 const _cell={f:'',i:0,j:0};
 // adds a rounded box of a x b x c squares and colours each square with paint(face, i, j) (a colour, or undefined to keep hex)
-function bagPaint(B,cx,cy,cz,sx,sy,sz,seg,hex,paint){const g=roundSeg(seg[0],seg[1],seg[2]),st=B.c.length;_q.set(0,0,0,1);_m4.compose(_p.set(cx,cy,cz),_q,_s.set(sx*1.12,sy*1.12,sz*1.12));bagAdd(B,g,_m4,hex);
+function bagPaint(B,cx,cy,cz,sx,sy,sz,seg,hex,paint){const g=(isTorso(cy,sx,sy)?SHP.torso:roundSeg)(seg[0],seg[1],seg[2]),st=B.c.length;_q.set(0,0,0,1);_m4.compose(_p.set(cx,cy,cz),_q,_s.set(sx*1.12,sy*1.12,sz*1.12));bagAdd(B,g,_m4,hex);if(B.pt&&BW<2)hostAdd(isTorso(cy,sx,sy)?KD.torso:KD.round,cx,cy,cz,sx,sy,sz);
   for(let q=0,n=g.attributes.position.count/6;q<n;q++){segCell(g,q,_cell);const h=paint(_cell.f,_cell.i,_cell.j);if(h==null)continue;_col.setHex(h);for(let k=0;k<6;k++){const o=st+q*18+k*3;B.c[o]=_col.r;B.c[o+1]=_col.g;B.c[o+2]=_col.b}}}
 // a box turned any way round (rounded: kind 2 fine, 1 coarse, 0 plain)
-function bagTurn(B,kind,cx,cy,cz,sx,sy,sz,hex,rx,ry,rz){const k=kind?1.12:1;_e.set(rx||0,ry||0,rz||0);_q.setFromEuler(_e);_m4.compose(_p.set(cx,cy,cz),_q,_s.set(sx*k,sy*k,sz*k));bagAdd(B,kind===2?ROUND_BOX:kind?ROUND_LO:UNIT_BOX,_m4,hex)}
+function bagTurn(B,kind,cx,cy,cz,sx,sy,sz,hex,rx,ry,rz){const k=kind?1.12:1;_e.set(rx||0,ry||0,rz||0);_q.setFromEuler(_e);_m4.compose(_p.set(cx,cy,cz),_q,_s.set(sx*k,sy*k,sz*k));const st=B.p.length,flat=!kind&&!rx&&!ry&&sz<=.07&&onBody(B,cx,cy,cz);bagAdd(B,kind===2?ROUND_BOX:kind?ROUND_LO:flat&&Math.max(sx,sy)>.18?SHP.plain(sx>.18?4:1,sy>.18?4:1,1):UNIT_BOX,_m4,hex);if(flat)lieOn(B,st,cx,cy,cz,sx,sy,sz,true)}
 // which of three camouflage colours a point gets: soft blotches that run across parts
 const camoAt=(x,y,z)=>{const f=Math.sin(x*7.3+y*3.1)+Math.sin(y*8.7-z*6.2+1.7)+Math.sin(z*9.1+x*4.4+.6);return f<-.55?2:f<.5?0:1};
 // repaints everything added to the bag since `st` in camouflage, square by square (every part here is made of squares of two triangles)
-function bagCamo(B,st,cols){for(let o=st;o<B.c.length;o+=18){let x=0,y=0,z=0;for(let k=0;k<18;k+=3){x+=B.p[o+k];y+=B.p[o+k+1];z+=B.p[o+k+2]}_col.setHex(cols[camoAt(x/6,y/6,z/6)]);for(let k=0;k<18;k+=3){B.c[o+k]=_col.r;B.c[o+k+1]=_col.g;B.c[o+k+2]=_col.b}}}
+function bagCamo(B,st,cols){for(let o=st;o<B.c.length;o+=18){let x=0,y=0,z=0;_col.setHex(cols[0]);if(Math.abs(B.c[o]-_col.r)+Math.abs(B.c[o+1]-_col.g)+Math.abs(B.c[o+2]-_col.b)>.01)continue;   // (skin, hair and hands stay as they are)
+  for(let k=0;k<18;k+=3){x+=B.p[o+k];y+=B.p[o+k+1];z+=B.p[o+k+2]}_col.setHex(cols[camoAt(x/6,y/6,z/6)]);for(let k=0;k<18;k+=3){B.c[o+k]=_col.r;B.c[o+k+1]=_col.g;B.c[o+k+2]=_col.b}}}
 // The outfit leg: the standard leg's shape (the same rounded column and shoe), cut into ten bands up its length so an outfit
-// can colour them, without the two ends nobody sees. 512 triangles (the standard leg has 384). Each call gives a geometry
+// can colour them, without the two ends nobody sees. Each call gives a geometry
 // with its own per-leg colours for n legs; the shape is shared.
 let FIT_LEG_SHAPE=null;
 function fitLegGeo(n){
   if(!FIT_LEG_SHAPE){
-    const g=roundSeg(4,10,4),raw=g.userData.raw,P=g.attributes.position.array,N=g.attributes.normal.array,pos=[],nor=[],zm=[],cell={f:'',i:0,j:0};
+    const g=SHP.leg,raw=g.userData.raw,P=g.attributes.position.array,N=g.attributes.normal.array,sh=[],pos=[],nor=[],zm=[],cell={f:'',i:0,j:0};
     const KIT=[0,0,0,3,0,2,1,0,0,0],TWO=[1,1,1,2,2,0,0,0,0,0];   // per band, from the ankle up: the kit pattern and the two-part pattern
     const m=new THREE.Matrix4().compose(new V3(0,-.43,0),new THREE.Quaternion(),new V3(.26*1.12,.86*1.12,.28*1.12)),nm=new THREE.Matrix3().getNormalMatrix(m),v=new V3();
     for(let q=0;q<P.length/18;q++){segCell(g,q,cell);if(cell.f[0]==='y')continue;const b=cell.j,side=cell.f==='x+'?0:cell.f==='x-'?1:cell.f==='z+'?2:3,h=(side*7+cell.i*13+b*5)%11;
       let cx=0,cy=0,cz=0;for(let k=0;k<18;k+=3){cx+=raw[q*18+k]/6;cy+=raw[q*18+k+1]/6;cz+=raw[q*18+k+2]/6}
       const spot=b>2&&b<9&&(h===0||h===4||h===7)?1+(side+cell.i+b)%3:0,cam=b<3?3:camoAt(cx*.3,cy*.9-.43,cz*.3);
-      for(let k=0;k<6;k++){const o=q*18+k*3;v.set(P[o],P[o+1],P[o+2]).applyMatrix4(m);pos.push(v.x*legTx(v.y),v.y,v.z*legTz(v.y));v.set(N[o],N[o+1],N[o+2]).applyMatrix3(nm).normalize();nor.push(v.x,v.y,v.z);zm.push(KIT[b],TWO[b],spot,cam)}}
-    // the boot (November 2026): an ankle and heel, a lower toe out in front, and a flat sole a little wider than both
-    for(const [G,c,sz] of [[ROUND_LO,[0,-.755,.01],[.27,.2,.27]],[ROUND_LO,[0,-.805,-.135],[.25,.11,.22]],[UNIT_BOX,[0,-.848,-.055],[.29,.03,.45]]]){
-      const k=G===UNIT_BOX?1:1.12,m2=new THREE.Matrix4().compose(new V3(c[0],c[1],c[2]),new THREE.Quaternion(),new V3(sz[0]*k,sz[1]*k,sz[2]*k)),nm2=new THREE.Matrix3().getNormalMatrix(m2),SP=G.attributes.position,SN=G.attributes.normal;
-      for(let i=0;i<SP.count;i++){v.fromBufferAttribute(SP,i).applyMatrix4(m2);pos.push(v.x,v.y,v.z);v.fromBufferAttribute(SN,i).applyMatrix3(nm2).normalize();nor.push(v.x,v.y,v.z);zm.push(4,4,4,4)}}
-    FIT_LEG_SHAPE={pos:new THREE.Float32BufferAttribute(pos,3),nor:new THREE.Float32BufferAttribute(nor,3),col:new THREE.Float32BufferAttribute(new Float32Array(pos.length).fill(1),3),zm:new THREE.Float32BufferAttribute(zm,4)};
+      for(let k=0;k<6;k++){const o=q*18+k*3;v.set(P[o],P[o+1],P[o+2]).applyMatrix4(m);{const d=clamp((-.735-v.y)/.12,0,1),w=1-.3*d;pos.push(v.x*legTx(v.y)*w,Math.max(v.y,-.735+.03*d),v.z*legTz(v.y)*w)}   // (the hem hangs over the boot)
+        v.set(N[o],N[o+1],N[o+2]).applyMatrix3(nm).normalize();nor.push(v.x,v.y,v.z);zm.push(KIT[b],TWO[b],spot,cam);
+        const y=P[o+1]*.86*1.12-.43,z=P[o+2];sh.push(1-.2*ease((y+.2)/.2)-.14*ease((.1-Math.abs(y+.44))/.1)*ease(z/.3)-.22*ease((-.62-y)/.12))}}   // shade: the top, behind the knee, the hem over the boot
+    // the boot (SHP.boot): an ankle, a toe out in front, a tongue and laces, and a paler sole a little wider than all of it
+    {const b=SHP.boot;for(let i=0;i<b.part.length;i++){pos.push(b.pos[i*3],b.pos[i*3+1],b.pos[i*3+2]);nor.push(b.nor[i*3],b.nor[i*3+1],b.nor[i*3+2]);zm.push(4,4,4,4);sh.push([1,2.1,.8][b.part[i]])}}
+    FIT_LEG_SHAPE={pos:new THREE.Float32BufferAttribute(pos,3),nor:new THREE.Float32BufferAttribute(nor,3),col:new THREE.Float32BufferAttribute(sh.flatMap(k=>[k,k,k]),3),zm:new THREE.Float32BufferAttribute(zm,4)};
   }
   const S=FIT_LEG_SHAPE,g=new THREE.BufferGeometry();g.setAttribute('position',S.pos);g.setAttribute('normal',S.nor);g.setAttribute('color',S.col);g.setAttribute('lzmap',S.zm);
   for(const k of ['legA','legB']){const a=new THREE.InstancedBufferAttribute(new Float32Array(n*4),4);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a)}
@@ -3357,46 +3428,66 @@ function fitLegGeo(n){
 function kneeAttr(g,n){const a=new THREE.InstancedBufferAttribute(new Float32Array(n),1);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('legK',a);return g}
 // The standard leg: the same shape (ten bands, so the knee bends smoothly), slate trousers and a dark shoe in its vertex colours.
 const LEG_GEO=(()=>{fitLegGeo(0);const S=FIT_LEG_SHAPE,z=S.zm.array,c=new Float32Array(S.pos.count*3),a=new THREE.Color(0x2f3a4a),b=new THREE.Color(0x1b1d22);
-  for(let i=0;i<S.pos.count;i++){const k=z[i*4]===4?b:a;c[i*3]=k.r;c[i*3+1]=k.g;c[i*3+2]=k.b}
+  for(let i=0;i<S.pos.count;i++){const k=z[i*4]===4?b:a,s=S.col.array[i*3];c[i*3]=k.r*s;c[i*3+1]=k.g*s;c[i*3+2]=k.b*s}
   const g=new THREE.BufferGeometry();g.setAttribute('position',S.pos);g.setAttribute('normal',S.nor);g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeBoundingSphere();return g})();
 const STD_LEGS={pat:1,a:[0x2f3a4a,0x2f3a4a,0x2f3a4a,0x2f3a4a],shoe:0x1b1d22};   // the standard legs' colours, for the Locker's pictures
 function fitBase(B,c,torso,sleeve,hand,shoulder,o){   // o.hair false: no hair (hoods, bald costume heads); o.torso false: the outfit adds its own painted torso
-  if(!o||o.torso!==false)bagRBox(B,0,1.22,0,.7,.72,.42,torso);
-  BW=1;bagRLo(B,0,1.57,0,.22,.14,.22,c.skin);if(!o||o.head!==false)bagRBox(B,0,1.79,0,.48,.48,.48,c.skin);if(!o||o.hair!==false)hairOf(B,c.hair,o&&o.hair==='top');BW=0;   // neck, head, hair (bodyRig leaves them alone)
-  bagRBox(B,-.41,1.46,0,.17,.2,.26,shoulder);bagRBox(B,.41,1.46,0,.17,.2,.26,shoulder);
+  if(!o||o.torso!==false)torsoOf(B,torso);
+  neckOf(B,c.skin);if(!o||o.head!==false)headOf(B,c.skin,!c.face);if(!o||o.hair!==false)hairOf(B,c.hair,o&&o.hair==='top');   // neck, head, hair
+  shouldersOf(B,shoulder);
   armsOf(B,sleeve,hand);
 }
 // Both arms (a sleeve from the shoulder to the wrist, cut into eight along its length so the elbow bends smoothly) and the
 // hands (a mitten with a thumb on the inside), all marked as arm parts (BW 2) for bodyRig. The hands are where they always
 // were, so every weapon's grip still sits in the right hand.
-const ROUND_ARM=(()=>{const g=new THREE.BoxGeometry(1,1,1,3,3,8).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal,v=new V3(),u=new V3(),f=new V3();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f.fromBufferAttribute(n,i);u.copy(v).normalize();v.lerp(u.clone().multiplyScalar(.62),.4);p.setXYZ(i,v.x,v.y,v.z);f.lerp(u,.55).normalize();n.setXYZ(i,f.x,f.y,f.z)}return g})();
-// A head (the Noob's, November 2026): rounder than ROUND_BOX (pulled further toward a ball) and cut into fewer squares
-// (132 triangles instead of 192), a little taller than wide, with ears and a small nose, so a bald head reads as a head
-// and not a block. Drawn at the old head's place; bodyRig then makes it smaller like every head.
-const ROUND_HEAD=(()=>{const g=new THREE.BoxGeometry(1,1,1,3,4,3).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal,v=new V3(),u=new V3(),f=new V3();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f.fromBufferAttribute(n,i);u.copy(v).normalize();v.lerp(u.clone().multiplyScalar(.6),.62);p.setXYZ(i,v.x,v.y,v.z);f.lerp(u,.8).normalize();n.setXYZ(i,f.x,f.y,f.z)}return g})();
-function headOf(B,skin,nose){const b0=BW;BW=1;_q.set(0,0,0,1);_m4.compose(_p.set(0,1.8,0),_q,_s.set(.5,.56,.52));bagAdd(B,ROUND_HEAD,_m4,skin);
-  const ear=shadeOf(skin,.92);bagBox(B,-.255,1.78,.02,.05,.12,.1,ear);bagBox(B,.255,1.78,.02,.05,.12,.1,ear);if(nose)bagBox(B,0,1.765,-.29,.07,.09,.06,shadeOf(skin,.94));BW=b0}
+const ROUND_ARM=SHP.arm;
+// A bare head: a soft skull with ears and a small nose. Drawn at the old head's place; bodyRig then gives it its jaw and its size.
+const human=skin=>SKINS.includes(skin)||skin===0xf7c531||skin===0xf6c12c;   // (ears and a nose only on people: skin tones, the Noob's yellow and Golden's gold)
+const put1=(B,geo,x,y,z,hex,ry,rz,sx,sy,sz)=>{_e.set(0,ry||0,rz||0);_q.setFromEuler(_e);_m4.compose(_p.set(x,y,z),_q,_s.set(sx||1,sy||1,sz||1));bagAdd(B,geo,_m4,hex)};
+function headOf(B,skin,nose){const b0=BW;BW=1;hostAdd(KD.head,0,1.79,0,...SHP.HEAD,1);if(nose&&human(skin))EYES=1;put1(B,SHP.head,0,1.79,0,skin);
+  if(human(skin)){const e=shadeOf(skin,.95);EARS=B.p.length;put1(B,SHP.ear,-.288,1.785,.02,e,.3);put1(B,SHP.ear,.288,1.785,.02,e,-.3);EARS=[EARS,B.p.length];if(nose){NOSE=B.p.length;put1(B,SHP.nose,0,1.752,SHP.headZ(0,-.04)-.008,shadeOf(skin,.96));NOSE=[NOSE,B.p.length]}}BW=b0}
+// Eyes with a glint; a bare face (own) also gets brows and a small smile. They are drawn last (endFace), once it is known whether glasses, a
+// patch or a helmet cover them; eyes given a place (z) belong to a mask or a costume head and are drawn at once.
+let OWN_Y=1.8;
+function eyesOf(B,y,z){if(!z||z===-.3||z===-.28){if(!EYES)EYES=1;OWN_Y=y||1.8;return}
+  EYES=0;for(const s of [-1,1])eyeAt(B,s,y,Math.min(frontZ(s*.09,y)-.002,z+.02),.8)}
+const eyeAt=(B,s,y,z,k)=>{put1(B,SHP.eye,s*.098,y,z,0x1d2026,s*-.3,0,k,k);put1(B,SHP.glint,s*.098+.013,y+.022*k,z-.02,0xffffff,s*-.3)};
+function endFace(B){
+  const hide=r=>{for(let i=r[0];i<r[1];i+=3){B.p[i]=0;B.p[i+1]=1.79;B.p[i+2]=0}};
+  const cover=frontZ(0,1.76)<-SHP.HEAD[2]-.004;
+  if(NOSE&&cover)hide(NOSE);if(EARS)for(const h of HOSTS)if(!h.lift&&h.k!==KD.head&&h.cy>1.6&&Math.abs(h.cx)<.06&&Math.abs(1.785-h.cy)<h.hy*.8&&Math.abs(h.cz)<.2&&h.hx>.3){hide(EARS);break}
+  if(EYES!==1||cover)return;const b0=BW,Y=OWN_Y;OWN_Y=1.8;BW=1;
+  for(const s of [-1,1]){if(!(GLASSES&(s<0?1:2)))eyeAt(B,s,Y,SHP.headZ(.098,Y-1.79)-.002,1);if(Y<1.86)put1(B,SHP.brow,s*.1,Y+.098,SHP.headZ(.1,Y-1.69)-.006,0x3a2a20,s*-.3,s*.06)}
+  if(Y<1.86)put1(B,SHP.smile,0,1.64,SHP.headZ(0,-.15)-.004,0x6a2f2a);BW=b0}
+// The Banana Suit's peel: one long curved shape round the body and the head, with ridges, a brown stalk and a hole for the face. It is drawn
+// where it ends up (BW 4). Under an event's hat it stops at the shoulders, so the hat sits on the head.
+function bananaOf(B,c,Y,YD){const b0=BW,st=B.p.length;BW=4;
+  const prof=TKON?[[.2,.7],[.34,.76],[.41,.9],[.44,1.15],[.42,1.36],[.36,1.52],[.2,1.6]]:[[.14,.7],[.32,.76],[.4,.9],[.44,1.15],[.425,1.38],[.385,1.6],[.36,1.8],[.335,1.98],[.27,2.16],[.16,2.29],[.075,2.36],[.06,2.44],[.02,2.45]];
+  const n=PLAIN?10:20,g=SHP.grid(prof.map(([w,y])=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return[Math.sin(a)*w,y,Math.cos(a)*w*.78+.1*((y-1.25)/1.2)**2]})),true);
+  _m4.identity();bagAdd(B,g,_m4,Y);const d=new THREE.Color(YD),br=new THREE.Color(0x6a4a22);
+  for(let o=st;o<B.p.length;o+=3){const y=B.p[o+1],a=Math.atan2(B.p[o],B.p[o+2]-.1*((y-1.25)/1.2)**2),k=Math.max(0,Math.cos(a*5)-.55)*1.1;const q=y>2.35||y<.72?br:d,w=y>2.35||y<.72?1:k;B.c[o]+=(q.r-B.c[o])*w;B.c[o+1]+=(q.g-B.c[o+1])*w;B.c[o+2]+=(q.b-B.c[o+2])*w}
+  if(!TKON){put1(B,SHP.patch,0,1.87,-.24,c.skin,0,0,.37,.36,.06);HOSTS.push({lift:.095,cx:0,cy:1.78,hx:.3,hy:.3});EYES=0;
+    if(!c.face)for(const s of [-1,1])eyeAt(B,s,1.9,-.27,.8)}else c.face||eyesOf(B);
+  BW=b0}
+function rollOf(B,hex){const b0=BW;BW=4;put1(B,SHP.roll,0,1.6,.28,hex);BW=b0}   // the blanket rolled up on a backpack
+function neckOf(B,skin){const b0=BW;BW=4;put1(B,SHP.neck,0,0,0,skin);BW=b0}   // (BW 4: drawn where it ends up, bodyRig leaves it alone)
+function shouldersOf(B,hex){const b0=BW,k=1+(BLD.b.a-1)*.5;BW=4;for(const s of [-1,1])put1(B,SHP.cap,s*.345,1.4,0,hex,0,s*-.35,.187*1.12*k,.245*1.12,.24*1.12*k);BW=b0}   // round caps the arms turn in
 function armsOf(B,sleeve,hand){const b0=BW;BW=2;
-  for(const [x,z,r] of [[-.27,-.24,-.4],[.3,-.22,0]]){_e.set(0,r,0);_q.setFromEuler(_e);_m4.compose(_p.set(x,1.36,z),_q,_s.set(.165*1.12,.165*1.12,.6*1.12));bagAdd(B,ROUND_ARM,_m4,sleeve)}
-  bagRLo(B,-.1,1.355,-.505,.125,.14,.15,hand,-.4);bagRLo(B,.3,1.355,-.505,.125,.14,.15,hand);                    // the hands
-  bagRLo(B,-.046,1.385,-.515,.05,.055,.085,hand,-.4);bagRLo(B,.247,1.385,-.52,.05,.055,.085,hand);               // and their thumbs, on the inside
+  for(const [x,z,r] of [[-.249,-.29,-.4],[.3,-.275,0]]){_e.set(0,r,0);_q.setFromEuler(_e);_m4.compose(_p.set(x,1.36,z),_q,_s.set(.165*1.12,.165*1.12,.51*1.12));bagAdd(B,ROUND_ARM,_m4,sleeve)}
+  put1(B,SHP.hand(-1),-.1,1.355,-.505,hand,-.4);put1(B,SHP.hand(1),.3,1.355,-.505,hand);                            // the hands, closed round whatever is held
   BW=b0}
 // Hair that sits on the head (the head is a 0.48 rounded box at 1.79): over the back and the sides down to the ears, and
 // (top: a bare head, the two footballers) over the crown too, with a short fringe; not the crown under the event's hat.
 function hairOf(B,col,top){const b0=BW;BW=1;
-  // a shell the head's own shape, a little larger, set back (and up, for a bare head) so only the hair shows: round at the
-  // back and over the ears, with a hairline over the forehead; under headwear it stops below the brim
-  if(top&&!TKON){bagRBox(B,0,1.868,.035,.53,.46,.53,col);bagRLo(B,0,2.0,-.262,.42,.08,.06,col)}   // a bare head: the whole cap of hair and a short fringe
-  else bagRBox(B,0,1.815,.075,.52,.39,.47,col);
+  const st=B.c.length;put1(B,SHP.locks(top&&!TKON),0,1.79,0,col);
+  for(let o=st;o<B.c.length;o+=3){const a=Math.atan2(B.p[o],B.p[o+2]),k=.9+.13*Math.sin(a*14+B.p[o+1]*9)+.05*Math.sin(a*31);B.c[o]*=k;B.c[o+1]*=k;B.c[o+2]*=k}   // strands
   BW=b0}
 const OUTFITS=(()=>{
   const R=bagRBox,L=bagRLo,X=bagBox,WHITE=0xf2efe8,CREAM=0xf1e6cf,STEEL=0xb9c2cc,IRON=0x8d96a0,INK=0x2b2f36,GLASS=0x1d2228,GOLD=0xffc93c,DENIM=0x4a78c2,STRAW=0xffd95a,WOOD=0x9a6a3c,LENS=0x8fe3ff,RED=0xe8483f,GREEN=0x7fe06d,VEST=0xd9f24a;
   const cuffs=(B,col)=>{L(B,-.184,1.36,-.443,.19,.19,.1,col,-.4);L(B,.3,1.36,-.44,.19,.19,.1,col)};
   const pack=(B,col,d)=>{if(PACK_NOW){PACK_DONE=1;LX.pack(B,PACK_NOW,col)}else R(B,0,1.25,.31,.44,.5,d||.2,col)};
   const back=(B,c,f)=>{if(PACK_NOW){PACK_DONE=1;LX.pack(B,PACK_NOW,c.hex)}else f()};   // an outfit's own thing on its back, or the Locker's backpack in its place   // something on the back as deep as the standard backpack, so no outfit is slimmer from the side
-  const T=bagTurn,eyes=(B,y,z)=>{X(B,-.085,y||1.8,z||-.288,.045,.1,.03,INK);X(B,.085,y||1.8,z||-.288,.045,.1,.03,INK)};
+  const T=bagTurn,eyes=eyesOf;
   const tee=(B,col)=>{L(B,-.336,1.36,-.083,.19,.19,.28,col,-.4);L(B,.3,1.36,-.05,.19,.19,.28,col)};   // short sleeves over the upper arms
   // the owner's twelve (November 2026 sketches); their colours are the sketches', not the player's
   const P_BLK=0x2b2b30,P_COAT=0x3d3e45,P_TRS=0x35363c,BROWN=0x8a5a2b,T_BODY=0x8a4a2a,T_HOOD=0x74401f,T_ORANGE=0xf08a24,T_TAN=0xd9a877,N_YEL=0xf7c531,N_BLUE=0x4078b8,N_TRS=0x49607f,SHOE=0x2a2d34,
@@ -3421,9 +3512,9 @@ const OUTFITS=(()=>{
       fan(7,1.32,.74,1.02,.3,.27,[0xb5382a,T_ORANGE,0xf6a53a,0xf6a53a],1);fan(5,1.1,.54,.76,.34,.25,[GOLD,GOLD,0xffd65a],1);fan(5,1.05,.36,.5,.38,.22,[0xc23a2c,C_RED,C_RED],0)}},
   // The Noob is what everyone starts as. So that players can still be told apart, it carries the player's own colour where
   // it shows from every side: a backpack (as deep as the standard one), its straps over the shoulders and a belt.
-  {id:'noob',name:'Noob',skin:N_YEL,face:{y:1.8,cell:.034,box:[1.8,.03,.4,.44,.52]},legs:()=>[1,N_TRS,N_TRS,N_TRS,N_TRS,SHOE],
+  {id:'noob',name:'Noob',skin:N_YEL,face:{y:1.8,cell:.034},legs:()=>[1,N_TRS,N_TRS,N_TRS,N_TRS,SHOE],
     body(B,c){fitBase(B,c,N_BLUE,N_YEL,N_YEL,N_YEL,{hair:false,head:false});headOf(B,c.skin,!c.face);c.face||eyes(B,1.82,-.3);
-      back(B,c,()=>{pack(B,c.hex);L(B,0,1.52,.31,.46,.06,.22,CREAM)});L(B,0,.9,0,.73,.1,.45,c.hex);                  // backpack, its roll, belt
+      back(B,c,()=>{pack(B,c.hex);rollOf(B,CREAM)});L(B,0,.9,0,.73,.1,.45,c.hex);                  // backpack, its roll, belt
       for(const x of [-.17,.17]){X(B,x,1.34,-.25,.07,.52,.05,c.hex);X(B,x,1.52,.25,.07,.26,.05,c.hex);X(B,x,1.655,0,.07,.05,.5,c.hex)}}},   // straps: front, back, over the shoulder
   {id:'feathercap',name:'Feathercap',face:{y:1.795,cell:.034},legs:()=>[1,F_TRS,F_TRS,F_TRS,F_TRS,0x3a2a22],
     body(B,c){fitBase(B,c,F_GREEN,CREAM,c.skin,CREAM);c.face||eyes(B);
@@ -3440,17 +3531,15 @@ const OUTFITS=(()=>{
       L(B,0,2,-.02,.63,.07,.6,0x4a3020);L(B,-.13,2,-.3,.22,.16,.1,IRON);L(B,.13,2,-.3,.22,.16,.1,IRON);X(B,-.13,2,-.36,.14,.09,.03,0xbfe0f2);X(B,.13,2,-.36,.14,.09,.03,0xbfe0f2)}},   // goggle strap, goggles
   {id:'golden',name:'Golden',skin:G_GOLD,legs:()=>[1,G_GOLD,G_GOLD,G_GOLD,G_GOLD,G_DEEP],
     body(B,c){fitBase(B,c,G_GOLD,G_GOLD,G_GOLD,G_GOLD,{hair:false,torso:false});c.face||eyes(B);
-      bagPaint(B,0,1.22,0,.7,.72,.42,[8,8,2],G_GOLD,(f,i,j)=>f[0]==='z'&&Math.abs((f==='z-'?7-i:i)-j)<2?G_SHEEN:undefined);   // the sheen: a lighter band from hip to shoulder, front and back
-      X(B,-.13,2.08,-.1,.16,.03,.16,G_SHEEN);X(B,-.41,1.585,-.03,.1,.03,.12,G_SHEEN);X(B,.41,1.585,-.03,.1,.03,.12,G_SHEEN)}},   // glints on the head and shoulders
+      {const st=B.c.length,g=new THREE.Color(G_SHEEN);torsoOf(B,G_GOLD);for(let o=st;o<B.c.length;o+=3){const k=.8*Math.exp(-(((B.p[o]*(B.p[o+2]<0?1:-1)-(B.p[o+1]-1.24)*.8)/.1)**2))*Math.abs(B.n[o+2]);B.c[o]+=(g.r-B.c[o])*k;B.c[o+1]+=(g.g-B.c[o+1])*k;B.c[o+2]+=(g.b-B.c[o+2])*k}}}},   // the sheen: a lighter band from hip to shoulder, front and back
   {id:'fishface',name:'Fishface',skin:FI_ORANGE,legs:()=>[1,FI_TRS,FI_TRS,FI_TRS,FI_TRS,SHOE],
     body(B,c){fitBase(B,c,FI_TEE,FI_ORANGE,FI_ORANGE,FI_TEE,{hair:false});tee(B,FI_TEE);
       if(!c.face){eyes(B,1.9);L(B,0,1.71,-.29,.4,.1,.14,N_YEL);L(B,0,1.61,-.28,.32,.09,.12,N_YEL);X(B,0,1.66,-.345,.3,.02,.03,0xb8791a)}   // its own face: eyes and the pout (two lips and the line between)
       for(const s of [-1,1]){T(B,1,s*.38,1.87,.02,.24,.13,.07,FI_FIN,0,0,s*.4);T(B,1,s*.38,1.75,.02,.24,.13,.07,FI_FIN,0,0,s*-.4);T(B,1,s*.34,1.81,.02,.14,.16,.09,FI_ORANGE)}}},   // side fins
   {id:'soldier',name:'Army Soldier',hatFace:{y:1.735,cell:.032},legs:()=>[3,S_CAMO[0],S_CAMO[1],S_CAMO[2],S_BOOT,S_BOOT],
     body(B,c){const st=B.c.length;fitBase(B,c,S_CAMO[0],S_CAMO[0],c.skin,S_CAMO[0]);
-      // camouflage over the uniform (not over the head, hair or hands)
-      bagCamo(B,st,S_CAMO);{const sk=new THREE.Color(c.skin),hr=new THREE.Color(c.hair),pt=B.pt;let h=0;   // the neck and head back to skin, the hair to hair, the hands and thumbs to skin
-        for(let i=0;i<pt.length;i+=6){if(pt[i]<st/3)continue;const k=pt[i+5]===1?(h++<2?sk:hr):pt[i+5]===2&&pt[i+1]===144?sk:null;if(k)for(let v=pt[i];v<pt[i]+pt[i+1];v++){B.c[v*3]=k.r;B.c[v*3+1]=k.g;B.c[v*3+2]=k.b}}}
+      // camouflage over the uniform
+      bagCamo(B,st,S_CAMO);
       c.face||eyes(B,1.76);L(B,0,1.27,-.2,.5,.46,.14,S_VEST);L(B,0,1.27,.2,.5,.46,.14,S_VEST);              // vest, front and back
       X(B,-.17,1.56,0,.07,.2,.5,S_VEST);X(B,.17,1.56,0,.07,.2,.5,S_VEST);                           // its shoulder straps
       for(const x of [-.16,0,.16])L(B,x,1.12,-.27,.13,.16,.08,S_WEB);                               // pouches
@@ -3505,11 +3594,11 @@ const OUTFITS=(()=>{
   return[
   {id:'std',name:'Standard'},...NEW,
   {id:'hood',name:'Hooded Jacket',
-    body(B,c){fitBase(B,c,c.hex,c.hex,c.skin,c.hex);
+    body(B,c){fitBase(B,c,c.hex,c.hex,c.skin,c.hex,{hair:!!TKON});
       R(B,0,.9,0,.74,.12,.46,INK);X(B,0,1.26,-.25,.035,.6,.05,WHITE);                               // ribbed hem, zip
       L(B,0,1.06,-.2,.46,.2,.14,c.lite);                                                            // pouch pocket
       X(B,-.07,1.5,-.25,.025,.2,.05,WHITE);X(B,.07,1.5,-.25,.025,.2,.05,WHITE);                     // drawstrings
-      cuffs(B,c.lite);back(B,c,()=>{pack(B,c.dark);R(B,0,1.52,.31,.46,.06,.22,GOLD)})},                             // cuffs, the standard backpack and roll
+      cuffs(B,c.lite);back(B,c,()=>{pack(B,c.dark);rollOf(B,GOLD)})},                             // cuffs, the standard backpack and roll
     hat(B,c){R(B,0,1.85,.08,.62,.62,.56,c.hex);L(B,0,1.54,.2,.52,.16,.3,c.hex)}},                   // the hood up, gathered at the neck
   {id:'racer',name:'Racing Suit',hatFace:{y:1.81,cell:.034,flat:-.401},legs:h=>h,
     body(B,c){fitBase(B,c,c.hex,c.hex,INK,WHITE);
@@ -3537,7 +3626,7 @@ const OUTFITS=(()=>{
       R(B,0,.9,0,.73,.1,.45,IRON);R(B,0,1.57,0,.56,.1,.5,IRON);                                     // belt, neck ring
       L(B,0,1.3,-.22,.36,.26,.14,0xc9d1da);X(B,-.09,1.34,-.305,.05,.05,.03,RED);X(B,0,1.34,-.305,.05,.05,.03,GOLD);X(B,.09,1.34,-.305,.05,.05,.03,GREEN);   // chest box and its buttons
       bands(B,c.hex);back(B,c,()=>{R(B,0,1.28,.31,.56,.62,.24,WHITE);X(B,0,1.42,.45,.36,.06,.03,c.hex);X(B,0,1.2,.45,.2,.14,.03,IRON)})},   // arm bands, life-support pack
-    hat(B,c){R(B,0,1.83,0,.64,.6,.64,WHITE);L(B,0,1.83,-.17,.48,.34,.4,GOLD);X(B,-.395,1.8,0,.03,.12,.12,IRON);X(B,.395,1.8,0,.03,.12,.12,IRON)}},   // helmet, gold visor
+    hat(B,c){R(B,0,1.83,0,.64,.6,.64,WHITE);X(B,0,1.84,-.385,.5,.36,.05,GOLD);X(B,-.395,1.8,0,.03,.12,.12,IRON);X(B,.395,1.8,0,.03,.12,.12,IRON)}},   // helmet, gold visor
   {id:'rain',name:'Raincoat',
     body(B,c){fitBase(B,c,c.hex,c.hex,c.skin,c.hex);
       R(B,0,.82,0,.76,.26,.5,c.hex);L(B,0,1.6,0,.42,.12,.4,c.dark);                                 // the coat's skirt, collar
@@ -3643,7 +3732,7 @@ const OUTFITS=(()=>{
       R(B,0,.9,0,.73,.1,.45,0x3a7ad0);R(B,0,1.57,0,.58,.12,.52,0xb9c2cc);L(B,0,1.28,-.22,.34,.22,.12,0xdfe4ea);X(B,0,1.3,-.29,.18,.08,.02,0x3a7ad0);X(B,0,1.24,-.29,.18,.03,.02,0xe8453c);   // belt, neck ring, chest unit
       X(B,-.2,1.44,-.27,.12,.12,.02,c.hex);bands(B,0xe8453c);
       back(B,c,()=>{R(B,0,1.26,.33,.6,.66,.24,0xf4f6f8);X(B,-.14,1.4,.46,.12,.12,.03,0x3a7ad0);X(B,.14,1.4,.46,.12,.12,.03,0x3a7ad0);X(B,.25,1.62,.4,.03,.36,.03,0x8d96a0)})},   // life-support pack with an aerial
-    hat(B,c){R(B,0,1.84,0,.7,.68,.7,0xf4f6f8);L(B,0,1.83,-.22,.5,.4,.36,c.face?LENS:GOLD);X(B,0,2.2,0,.2,.04,.2,0xb9c2cc)}},   // round helmet, visor
+    hat(B,c){R(B,0,1.84,0,.7,.68,.7,0xf4f6f8);X(B,0,1.84,-.385,.52,.4,.05,c.face?LENS:GOLD);X(B,0,2.2,0,.2,.04,.2,0xb9c2cc)}},   // round helmet, visor
   {id:'farmer',name:'Farmer',face:{y:1.8,cell:.034},legs:DENIM,
     body(B,c){const BL=0x5a9ad6,BW2=0xf2efe8;fitBase(B,c,BL,BL,c.skin,BL,{torso:false});
       bagPaint(B,0,1.22,0,.7,.72,.42,[6,6,3],BL,(f,i,j)=>(i%2===0||j%2===0)?BW2:undefined);
@@ -3686,13 +3775,9 @@ const OUTFITS=(()=>{
       back(B,c,()=>{pack(B,0xb0a9d6);for(const y of [1.38,1.24,1.1])X(B,0,y,.42,.36,.05,.04,BN)})},   // a pack with rib bones on it
     hat(B,c){}},
   {id:'banana',name:'Banana Suit',face:{y:1.78,cell:.03,flat:-.345},legs:0xffd23f,
-    body(B,c){const Y=0xffe14a,YD=0xe8c02a;fitBase(B,c,Y,Y,Y,Y,{hair:false});
-      if(TKON)R(B,0,1.38,.05,.78,1.18,.62,Y);else R(B,0,1.5,.05,.78,1.5,.62,Y);   // (shorter under an event's hat, so the hat sits on top)
-      if(c.face)X(B,0,1.78,-.325,.42,.38,.03,c.skin);else{L(B,0,1.78,-.3,.42,.36,.06,c.skin);eyes(B,1.82,-.336)}   // the peel round the body and head, the face hole
-      for(const x of [-.33,0,.33])X(B,x,1.5,x?.0:.37,.03,1.3,.03,YD);T(B,0,0,1.5,-.34,.03,.9,.03,YD,0,0,0);   // ridges
-      R(B,0,.85,0,.74,.12,.48,YD);if(!TKON)T(B,1,0,2.33,.08,.16,.22,.16,0x6a4a22,-.4,0,0)}},   // the bottom and the stalk on top
+    body(B,c){const Y=0xffe14a,YD=0xe8c02a;fitBase(B,c,Y,Y,Y,Y,{hair:false});bananaOf(B,c,Y,YD)}},
   {id:'boxbot',name:'Cardboard Box Robot',hatFace:{y:1.8,box:[1.81,0,.64,.6,.62]},legs:0xc6955a,
-    body(B,c){const CB=0xc6955a,CD=0xa77a48;fitBase(B,c,CB,CB,0xd9c08a,CB);
+    body(B,c){const CB=0xc6955a,CD=0xa77a48;fitBase(B,c,CB,CB,0xd9c08a,CB,{hair:!!TKON});
       X(B,0,1.22,0,.8,.8,.5,CB);X(B,0,1.62,0,.82,.03,.52,CD);X(B,0,1.22,-.252,.06,.82,.02,0xe0d1ab);   // a box body, its flap edge, tape
       for(const [x,col] of [[-.2,0xe8453c],[0,0x3fa9f5],[.2,0xffd23f]])X(B,x,1.36,-.255,.12,.12,.02,col);X(B,0,1.12,-.255,.4,.06,.02,c.hex);   // drawn-on dials and a slot
       back(B,c,()=>{X(B,0,1.24,.34,.5,.56,.18,CB);X(B,0,1.24,.435,.06,.58,.02,0xe0d1ab)})},   // another box on the back
@@ -4562,7 +4647,9 @@ const hexNum=s=>{const n=parseInt(String(s||'').replace('#',''),16);return isFin
 // Your outfit: its place in OUTFITS. Everyone is the Noob (NOOB) unless the Locker is on for this player and they picked
 // something else there: `driftfall:skin` is read only while the Locker is on; whenever it isn't, a saved outfit is left
 // alone and the Noob is worn (see lockerSync).
-const savedSkin=()=>{if(!lockerOn())return NOOB;const i=OUTFITS.findIndex(o=>o.id===store.get('skin',''));return i<0?NOOB:i};
+// While the shop is open, a player wears and is offered only what they have won (../gameshop.js); a captain everything.
+const ownsFit=i=>i===NOOB||!window.GameShop||GameShop.has('outfit',i);
+const savedSkin=()=>{if(!lockerOn())return NOOB;const i=OUTFITS.findIndex(o=>o.id===store.get('skin',''));return i<0||!ownsFit(i)?NOOB:i};
 let mySkin=savedSkin();
 // Your drawn face (`driftfall:face`, see "drawn faces"): '' for the outfit's own. showFaces is this viewer's own switch
 // (`driftfall:faces`, '0' when off): off, every other player is drawn with their outfit's own face on this screen.
@@ -6142,10 +6229,11 @@ function arenaProps(md,A){
   const put=(x,z,sink,fn)=>{const y=OFY;OFY=terrainH(x,z)-sink;try{fn(OFY)}finally{OFY=y}};
   const box=(x0,y0,z0,x1,y1,z1,hv)=>A.solids.push({min:[x0,y0,z0],max:[x1,y1,z1],hv:hv||0});
   const tree=(x,z,s,pn)=>put(x,z,.25,y=>{const c=pn?[0x2f7a3f,0x357f45,0x2a6b3a][rnd()*3|0]:[0x4f9a3c,0x5aa645,0x478f35][rnd()*3|0];
-    if(pn){shape(CYL,x,1.4*s,z,.32*s,2.8*s,.32*s,0x6b4a2f,0,1,B);shape(CONE,x,4.3*s,z,2.3*s,4*s,2.3*s,c,rnd()*3,1,B);shape(CONE,x,6.6*s,z,1.6*s,3.2*s,1.6*s,c,rnd()*3,1.08,B);box(x-.32*s,y,z-.32*s,x+.32*s,y+5*s,z+.32*s,14)}
-    else{shape(CYL,x,1.5*s,z,.38*s,3*s,.38*s,0x70502f,0,1,B);shape(ICO,x,4.4*s,z,2.6*s,2.2*s,2.6*s,c,rnd()*3,1,B);shape(ICO,x+.9*s,5.3*s,z-.4*s,1.6*s,1.5*s,1.6*s,c,rnd()*3,1.08,B);box(x-.38*s,y,z-.38*s,x+.38*s,y+4*s,z+.38*s,14)}});
-  const rock=(x,z,s)=>put(x,z,.3*s,y=>{const c=rnd()<.5?0x8b8f94:0x9c9a90,ry=rnd()*3;shape(DODE,x,s*.55,z,s,s*.8,s*.9,c,ry,1,B);for(const b of hullBoxes(DODE,x,s*.55+y,z,s,s*.8,s*.9,ry,y,[]))box(...b,6)});
-  const bush=(x,z,s)=>put(x,z,.12,()=>shape(ICO,x,.5*s,z,1.1*s,.8*s,1.1*s,0x3f8a39,rnd()*3,1,B));
+    const k=rnd()*3;rnd();   // (two turns were drawn here once: still two, so everything after stands where it always has)
+    if(pn){grown(SHP.pine(k*9&3),x,0,z,s,s,s,c,k,0x6b4a2f,B);box(x-.32*s,y,z-.32*s,x+.32*s,y+5*s,z+.32*s,14)}
+    else{grown(SHP.oak(k*9&3),x,0,z,s,s,s,c,k,0x70502f,B);box(x-.38*s,y,z-.38*s,x+.38*s,y+4*s,z+.38*s,14)}});
+  const rock=(x,z,s)=>put(x,z,.3*s,y=>{const c=rnd()<.5?0x8b8f94:0x9c9a90,ry=rnd()*3;shape(SHP.rock(1,s>2.3?1:0),x,s*.55,z,s,s*.8,s*.9,c,ry,1,B);for(const b of hullBoxes(DODE,x,s*.55+y,z,s,s*.8,s*.9,ry,y,[]))box(...b,6)});
+  const bush=(x,z,s)=>put(x,z,.12,()=>{const k=rnd()*3;grown(SHP.bush(k*9&3),x,0,z,s,s,s,0x3f8a39,k,0,B)});
   const free=(x,z,minH,sep)=>terrainH(x,z)>minH&&terrainSlope(x,z)<.6&&A.solids.every(q=>Math.hypot((q.min[0]+q.max[0])/2-x,(q.min[2]+q.max[2])/2-z)>sep);
   const scatter=(n,tries,where,fn)=>{for(let i=0,k=0;i<tries&&k<n;i++){const x=20+rnd()*200,z=20+rnd()*200;if(where(x,z)){fn(x,z);k++}}};
   if(md==='cr'){const rim=(x,z)=>{const d=lrect(x,z,56,56,184,184);return d>6&&d<17};
@@ -7744,7 +7832,7 @@ async function quickMatch(){
   finally{busy(false)}
 }
 const sensEl=$('sens');
-{const ge=$('gfx');ge.value=gfxPref;ge.addEventListener('change',()=>{gfxPref=ge.value==='fast'?'fast':'auto';store.set('gfx',gfxPref);if(gfxPref==='auto'){fxTier=1;fxMax=2}})}
+{const ge=$('gfx');ge.value=gfxPref;ge.addEventListener('change',()=>{gfxPref=ge.value==='fast'?'fast':'auto';store.set('gfx',gfxPref);store.set('light',0);if(gfxPref==='auto'){fxTier=1;fxMax=2}})}
 function setSens(v){sens=v;sensEl.value=v;$('sensOut').textContent=v.toFixed(2);store.set('sens',v)}
 for(const el of [$('editRelease'),$('editReleaseP')]){el.checked=editRelease;el.addEventListener('change',()=>setEditRelease(el.checked))}
 sensEl.addEventListener('input',()=>setSens(parseFloat(sensEl.value)));
@@ -7910,8 +7998,8 @@ function buildLocker(){
     b.innerHTML='<img alt="" hidden><span>'+esc(o.name)+'</span>';b.addEventListener('click',()=>pick(i));grid.appendChild(b);return b});
   const tone6=()=>player.model.userData.skinIx;
   let model=null,yaw=.5,hold=0,rect=null,drawn=false,vo='';
-  function mark(){cards.forEach((b,i)=>b.setAttribute('aria-pressed',i===mySkin?'true':'false'));$('lkName').textContent=OUTFITS[mySkin].name;$('lockerBtn').title=T('Wearing: {n}',{n:T(OUTFITS[mySkin].name)})}
-  function pick(i){if(!lockerOn())return;mySkin=fitOf(i);store.set('skin',OUTFITS[mySkin].id);setModelColor(player.model,player.hex,tone6(),mySkin,myFace);if(model)setModelColor(model,player.hex,tone6(),mySkin,myFace);mark()}
+  function mark(){cards.forEach((b,i)=>{b.hidden=!ownsFit(i);b.setAttribute('aria-pressed',i===mySkin?'true':'false')});$('lkName').textContent=OUTFITS[mySkin].name;$('lockerBtn').title=T('Wearing: {n}',{n:T(OUTFITS[mySkin].name)})}
+  function pick(i){if(!lockerOn()||!ownsFit(fitOf(i)))return;mySkin=fitOf(i);store.set('skin',OUTFITS[mySkin].id);setModelColor(player.model,player.hex,tone6(),mySkin,myFace);if(model)setModelColor(model,player.hex,tone6(),mySkin,myFace);mark()}
   // a picture of every outfit in your colour, for the cards: 13 small renders the first time the Locker is opened
   // pictures of outfits in your colour, drawn from their own geometry (front, or from behind): data URLs, in the order asked for
   function pics(list,W,HH,back,faces,pk){   // faces (tests only): a drawn face for each picture; the cards show each outfit's own
@@ -8001,7 +8089,7 @@ const LXAPI={THREE,shEd,scene,camera,renderer,MAT,Bag,bagGeo,store,player,gunIM,
   get ents(){return ents},get state(){return state},get touchUI(){return touchUI},get low(){return touchUI||gfxPref==='fast'},get lookOn(){return lookOn},
   get myLx(){return myLx},setLx(v){myLx=lockerOn()?lxOf(v):'';store.set('lx',myLx);player.lx=myLx;if(LX)LX.dress(player);if(online)Net.publishSoon()},
   setLxNet(v){myLx=lockerOn()?lxOf(v):'';player.lx=myLx;if(LX)LX.dress(player);if(online)Net.publishSoon()},   // the same, not saved (an emote while it plays)
-  get MS(){return MS},canLook:()=>canLook(),kbUsed:c=>KB.actions().some(a=>a.keys.includes(c)),
+  get MS(){return MS},canLook:()=>canLook(),ownsLx,kbUsed:c=>KB.actions().some(a=>a.keys.includes(c)),
   // the emote's key: the Controls panel's Emote when it has one, else J while nothing else is on J (T is party chat's in a party frame, gamechat.js)
   isEmoteKey:c=>KB.actions().some(a=>a.id==='emote')?KB.is('emote',c):c===EMOTE_KEY0&&!KB.actionsFor(c).length,
   emoteKeyName:()=>KB.actions().some(a=>a.id==='emote')?(KB.keys('emote').length?KB.short('emote'):''):'J',get SPEED(){return SPEED}};

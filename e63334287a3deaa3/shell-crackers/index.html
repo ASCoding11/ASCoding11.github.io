@@ -6,6 +6,7 @@
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="shell-crackers" data-name="Shell Crackers" data-items="sc-egg sc-hat sc-gun sc-crack" data-locker="#kitOpen" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shell Crackers</title>
 <meta name="robots" content="index,follow">
@@ -577,6 +578,9 @@ body.touch #ksH{max-width:210px}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../chromaflage/shapes.js"></script>
+<script src="models.js"></script>
+<script src="props.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
@@ -899,7 +903,7 @@ const voxMats={};
 function voxMaterial(key){
   if(voxMats[key])return voxMats[key];
   const T=vtex();
-  const m=key==='lamp'?new THREE.MeshBasicMaterial({color:0xfff2c4}):key==='water'?new THREE.MeshLambertMaterial({map:T.water,vertexColors:true,transparent:true,opacity:.85}):new THREE.MeshLambertMaterial({map:T[key],vertexColors:true});
+  const m=key==='lamp'?new THREE.MeshBasicMaterial({color:0xfff2c4}):key==='water'?new THREE.MeshLambertMaterial({map:T.water,vertexColors:true,transparent:true,opacity:.85}):new THREE.MeshLambertMaterial({map:key==='low'?T.plain:T[key],vertexColors:true});   // low: tufts and pebbles, which throw no shadow
   if(key!=='lamp'&&key!=='water')blockTint(m,key==='grass'||key==='plain'||key==='dirt');
   return voxMats[key]=m;
 }
@@ -918,16 +922,21 @@ function blockTint(m,grid){
       .replace('#include <color_fragment>','#include <color_fragment>\n'+
       '{vec2 q=vScW.xz+vScW.y*vec2(.7,.4);float n=scN(q*.09)*.6+scN(q*.33+7.3)*.4;'+
       'diffuseColor.rgb*=1.0+(n-.5)*.3;'+
-      (grid?'float ck=mod(floor(vScW.x)+floor(vScW.z),2.0);vec2 fw=fwidth(vScW.xz);diffuseColor.rgb*=1.0+(ck-.5)*.07*(1.0-smoothstep(.2,.5,max(fw.x,fw.y)))*step(.5,vScUp);':'')+'}');
+      (grid?'float ck=mod(floor(vScW.x)+floor(vScW.z),2.0);vec2 fw=fwidth(vScW.xz);diffuseColor.rgb*=1.0+(ck-.5)*.07*(1.0-smoothstep(.2,.5,max(fw.x,fw.y)))*step(.98,vScUp);':'')+'}');
   };
   m.customProgramCacheKey=()=>gfx==='high'?'scTint1'+(grid?'g':''):'scTint0';   // Fast: one program for all, as before
 }
+// props.js: what the blocks are drawn with on Pretty (trees, crates, cars, window frames ...). Its shapes go into the same lists as
+// the blocks' faces, so they add triangles but no draw calls. On Fast the maps are plain blocks.
+let coverAt=()=>0;
+const PROPS=window.SCProps(THREE,window.CFShapes(THREE),{W,HY,G,M_,MATV,vget,vIdx,covered:(x,y,z)=>coverAt(x,y,z)>0,small:()=>mapSm,mapPebble:()=>mapIdx===4?0xc79a6b:0xb3aca2});
 let meshedAo=null;
 function meshWorld(group){
   meshedAo=gfx==='high';
   const topSolid=new Int16Array(W*W).fill(-1);
-  for(let z=0;z<W;z++)for(let x=0;x<W;x++)for(let y=HY-1;y>=0;y--){const b=vox[vIdx(x,y,z)];if(b!==0&&b!==M_.WATER&&b!==M_.BARRIER){topSolid[z*W+x]=y;break}}
+  for(let z=0;z<W;z++)for(let x=0;x<W;x++)for(let y=HY-1;y>=0;y--){const b=vox[vIdx(x,y,z)];if(b!==0&&b!==M_.WATER&&b!==M_.BARRIER&&!(meshedAo&&b===M_.LEAVES)){topSolid[z*W+x]=y;break}}   // (on Pretty a tree's real shadow does the darkening)
   const cover=(x,y,z)=>{if(x<0||z<0||x>=W||z>=W)return 0;const t=topSolid[z*W+x];return y<t?(y<G-1?2:1):0};
+  coverAt=cover;const hid=gfx==='high'?PROPS.hid:null;if(hid)PROPS.plan();
   const out={};const dims=[W,HY,W],sc=[VX,VY,VX],pos=[0,0,0],q=[0,0,0],tmp=new THREE.Color();
   const shade=[[.8,.8],[1,.55],[.9,.9]];// [axis][sign>0?0:1]
   // Soft shading in corners: each corner of a face is darkened by how many of the three blocks around it (on the open
@@ -954,7 +963,7 @@ function meshWorld(group){
         let n=0;
         for(let j=0;j<dv;j++)for(let i=0;i<du;i++){pos[ax]=d;pos[u]=i;pos[v]=j;
           const m=vget(pos[0],pos[1],pos[2]);let f=0;
-          if(m&&m!==255&&m!==M_.WATER&&m!==M_.BARRIER){const nx=pos[0]+q[0],ny=pos[1]+q[1],nz=pos[2]+q[2],nm=vget(nx,ny,nz);if(nm===0||nm===M_.WATER||nm===M_.BARRIER){const lamp=MATV[m]&&MATV[m].tex==='lamp';f=(faceMat(m,ax,sg)<<2)|(lamp?0:cover(nx,ny,nz));
+          if(m&&m!==255&&m!==M_.WATER&&m!==M_.BARRIER&&!(hid&&hid[vIdx(pos[0],pos[1],pos[2])])){const nx=pos[0]+q[0],ny=pos[1]+q[1],nz=pos[2]+q[2],nm=vget(nx,ny,nz);if(nm===0||nm===M_.WATER||nm===M_.BARRIER||hid&&nm!==255&&hid[vIdx(nx,ny,nz)]){const lamp=MATV[m]&&MATV[m].tex==='lamp';f=(faceMat(m,ax,sg)<<2)|(lamp?0:cover(nx,ny,nz));
               if(aoOn&&!lamp){ap[0]=nx;ap[1]=ny;ap[2]=nz;f|=(aoAt(ax,u,v,-1,-1)|aoAt(ax,u,v,1,-1)<<2|aoAt(ax,u,v,1,1)<<4|aoAt(ax,u,v,-1,1)<<6)<<10}}}
           else if(m===M_.WATER&&ax===1&&sg>0&&vget(pos[0],pos[1]+1,pos[2])===0)f=M_.WATER<<2;
           mask[n++]=f}
@@ -965,10 +974,15 @@ function meshWorld(group){
           for(let y=0;y<h;y++)for(let k=0;k<w;k++)mask[(j+y)*du+i+k]=0;
           i+=w}
       }}}
+  if(hid){   // how light a point on a shape is: the same rules as a block's face, worked out at the point (which way it faces, a roof over it, what stands close by)
+    const at=(x,y,z)=>{const i=Math.floor(x/VX),j=Math.floor(y/VY),k=Math.floor(z/VX),m=vget(i,j,k);return m!==0&&m!==255&&m!==M_.WATER&&m!==M_.BARRIER&&m!==M_.LAMP&&m!==M_.LEAVES?1:0},NEAR=[1,.88,.74,.62,.52];
+    PROPS.draw(out,(x,y,z,nx,ny,nz)=>{const cv=cover(Math.floor(x+nx*.3),Math.floor((y+ny*.2+.02)/VY),Math.floor(z+nz*.3)),l=Math.hypot(nx,nz)||1,X=x+nx*.3,Y=y+ny*.3,Z=z+nz*.3;let a;
+      if(Math.abs(ny)>.7)a=at(X+.42,Y,Z)+at(X-.42,Y,Z)+at(X,Y,Z+.42)+at(X,Y,Z-.42);else a=at(X,Y-.36,Z)+at(X,Y+.36,Z)+at(X-nz/l*.42,Y,Z+nx/l*.42)+at(X+nz/l*.42,Y,Z-nx/l*.42);
+      return(nx*nx*.8+ny*ny*(ny>0?1:.55)+nz*nz*.9)*(cv===2?.5:cv===1?.66:1)*NEAR[a]})}
   for(const key in out){const o=out[key];const g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.Float32BufferAttribute(o.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(o.n,3));
     g.setAttribute('uv',new THREE.Float32BufferAttribute(o.uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(o.c,3));g.setIndex(o.ix);
-    const mesh=new THREE.Mesh(g,voxMaterial(key));mesh.castShadow=key!=='lamp'&&key!=='water';mesh.receiveShadow=key!=='lamp';group.add(mesh)}
+    const mesh=new THREE.Mesh(g,voxMaterial(key));mesh.castShadow=key!=='lamp'&&key!=='water'&&key!=='low';mesh.receiveShadow=key!=='lamp';group.add(mesh)}
 }
 
 // ---------- terrain queries ----------
@@ -1062,21 +1076,26 @@ function fill(x0,y0,z0,x1,y1,z1,m){
   for(let y=y0;y<=y1;y++)for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++)put(x,y,z,m);
 }
 function clear(x0,y0,z0,x1,y1,z1){fill(x0,y0,z0,x1,y1,z1,0)}
+// What the map's shapes are drawn from on Pretty (props.js): the builder says what it has just made out of blocks. Only the look
+// comes from it; everything that moves, shoots or sees uses the blocks. boxes: [x0,y0,z0,x1,y1,z1,material]
+function made(kind,boxes,o){if(PROPS)PROPS.rec(kind,boxes,o,mirrorOn)}
 const SH=6; // one storey: a half-metre floor and 2.5 m of headroom
 function ground(top,under){fill(0,0,0,W-1,G-2,W-1,under||M_.DIRT);fill(0,G-1,0,W-1,G-1,W-1,top||M_.GRASS)}
-function perimeter(h,m){fill(0,G,0,W-1,G+h-1,0,m);fill(0,G,0,0,G+h-1,W-1,m)}
+function perimeter(h,m){fill(0,G,0,W-1,G+h-1,0,m);fill(0,G,0,0,G+h-1,W-1,m);made('wall',[],{h,m})}
 // Stairs going up: n half-metre steps starting at (x,z) heading (dx,dz), w wide, from floor height y0.
 // Headroom is cleared above every step, which also cuts the stairwell through the floor above.
 function stairs(x,z,dx,dz,y0,n,w,m){
   const px=dz?1:0,pz=dx?1:0;
   for(let k=1;k<=n;k++){const cx=x+dx*(k-1),cz=z+dz*(k-1);
     for(let s=0;s<w;s++){const X=cx+px*s,Z=cz+pz*s;fill(X,y0,Z,X,y0+k-1,Z,m);clear(X,y0+k,Z,X,y0+k+3,Z)}}
+  made('stairs',[],{x,z,dx,dz,y0,n,w,m});
 }
 // Stairs going down into the ground: n steps from surface height yTop, heading (dx,dz).
 function stairsDown(x,z,dx,dz,yTop,n,w,m){
   const px=dz?1:0,pz=dx?1:0;
   for(let k=1;k<=n;k++){const cx=x+dx*(k-1),cz=z+dz*(k-1);
     for(let s=0;s<w;s++){const X=cx+px*s,Z=cz+pz*s;clear(X,yTop-k,Z,X,yTop+3,Z);if(m)put(X,yTop-k-1,Z,m)}}
+  made('stairs',[],{x,z,dx,dz,y0:yTop,n,w,m,down:1});
 }
 // A tunnel: lined walls and floor, interior y0..y0+h-1. Lamps go in the walls.
 function tunnel(x0,z0,x1,z1,y0,h,lining,lampEvery){
@@ -1107,14 +1126,17 @@ function building(o){
   else if(o.roof==='gableX'||o.roof==='gableZ'){const rm=o.roofTile||M_.ROOF,alongX=o.roof==='gableX';
     for(let k=0;;k++){const y=top-1+k;if(alongX){const a=z0-1+k,b=z1+1-k;if(a>b)break;fill(x0-1,y,a,x1+1,y,a,rm);fill(x0-1,y,b,x1+1,y,b,rm);if(k>0){fill(x0,y,a+1,x0,y,b-1,wall);fill(x1,y,a+1,x1,y,b-1,wall)}}
       else{const a=x0-1+k,b=x1+1-k;if(a>b)break;fill(a,y,z0-1,a,y,z1+1,rm);fill(b,y,z0-1,b,y,z1+1,rm);if(k>0){fill(a+1,y,z0,b-1,y,z0,wall);fill(a+1,y,z1,b-1,y,z1,wall)}}}}
+  made('building',[],{x0,z0,x1,z1,stories,wall,trim:o.trim});
 }
 // Small props
 function crate(x,z,h,y){fill(x,y||G,z,x,(y||G)+(h||2)-1,z,M_.CRATE)}
 function hay(x0,z0,x1,z1,h,y){fill(x0,y||G,z0,x1,(y||G)+(h||2)-1,z1,M_.HAY)}
-function tree(x,z){fill(x,G,z,x,G+7,z,M_.DARKWOOD);for(let y=G+6;y<=G+10;y++){const r=y>=G+10?1:2;for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++){if(Math.abs(dx)===r&&Math.abs(dz)===r&&r>1)continue;if(!(dx===0&&dz===0&&y<=G+7))put(x+dx,y,z+dz,M_.LEAVES)}}}
-function vcyl(cx,cz,r,y0,h,m){for(let z=Math.floor(cz-r);z<=Math.ceil(cz+r);z++)for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++){if((x+.5-cx)**2+(z+.5-cz)**2<=r*r)fill(x,y0,z,x,y0+h-1,z,m)}}
-function car(x,z,alongX,m){const L=4,Wd=2;const [x1,z1]=alongX?[x+L-1,z+Wd-1]:[x+Wd-1,z+L-1];fill(x,G,z,x1,G+1,z1,m);
-  if(alongX)fill(x+1,G+2,z,x+2,G+2,z1,m);else fill(x,G+2,z+1,x1,G+2,z+2,m);}
+function tree(x,z){const b=[[x,G,z,x,G+7,z,M_.DARKWOOD]];fill(x,G,z,x,G+7,z,M_.DARKWOOD);for(let y=G+6;y<=G+10;y++){const r=y>=G+10?1:2;for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++){if(Math.abs(dx)===r&&Math.abs(dz)===r&&r>1)continue;if(!(dx===0&&dz===0&&y<=G+7)){put(x+dx,y,z+dz,M_.LEAVES);b.push([x+dx,y,z+dz,x+dx,y,z+dz,M_.LEAVES])}}}made('tree',b)}
+function vcyl(cx,cz,r,y0,h,m){const b=[];for(let z=Math.floor(cz-r);z<=Math.ceil(cz+r);z++)for(let x=Math.floor(cx-r);x<=Math.ceil(cx+r);x++){if((x+.5-cx)**2+(z+.5-cz)**2<=r*r){fill(x,y0,z,x,y0+h-1,z,m);b.push([x,y0,z,x,y0+h-1,z,m])}}made('round',b)}
+function car(x,z,alongX,m){const L=4,Wd=2;const [x1,z1]=alongX?[x+L-1,z+Wd-1]:[x+Wd-1,z+L-1],cab=alongX?[x+1,G+2,z,x+2,G+2,z1,m]:[x,G+2,z+1,x1,G+2,z+2,m];fill(x,G,z,x1,G+1,z1,m);fill(...cab);
+  made('car',[[x,G,z,x1,G+1,z1,m],cab],{hex:MATV[m].c,turn:alongX?0:Math.PI/2})}
+// a bus along x: windows down its z side
+function bus(x0,z,x1,m){fill(x0,G,z,x1,G+4,z+1,m);fill(x0,G+2,z,x1,G+3,z,M_.TRIM);made('bus',[[x0,G,z,x1,G+1,z+1,m],[x0,G+2,z,x1,G+3,z,M_.TRIM],[x0,G+2,z+1,x1,G+3,z+1,m],[x0,G+4,z,x1,G+4,z+1,m]],{hex:MATV[m].c})}
 let mapSpawns=[];
 // A spawn faces the middle of the map unless it is given a point to face (fx,fz, in metres), mirrored like the spot itself.
 function spawn(x,z,y,fx,fz){const f=fx!=null;mapSpawns.push({x,z,y:y==null?G:y,fx:f?fx:null,fz:f?fz:null});mapSpawns.push({x:W-1-x,z:W-1-z,y:y==null?G:y,fx:f?W-fx:null,fz:f?W-fz:null})}
@@ -1173,6 +1195,7 @@ function buildFarm(){
   // tractor
   fill(44,G,22,47,G+1,23,M_.CRED);fill(44,G+2,22,45,G+4,23,M_.CRED);fill(44,G+5,22,45,G+5,23,M_.METAL);
   fill(44,G,21,45,G+2,21,M_.TRIM);fill(44,G,24,45,G+2,24,M_.TRIM);fill(47,G,21,47,G+1,21,M_.TRIM);fill(47,G,24,47,G+1,24,M_.TRIM);
+  made('tractor',[[44,G,22,47,G+1,23,M_.CRED],[44,G+2,22,45,G+4,23,M_.CRED],[44,G+5,22,45,G+5,23,M_.METAL],[44,G,21,45,G+2,21,M_.TRIM],[44,G,24,45,G+2,24,M_.TRIM],[47,G,21,47,G+1,21,M_.TRIM],[47,G,24,47,G+1,24,M_.TRIM]]);
   // water trough
   fill(30,G,18,34,G+1,19,M_.DARKWOOD);fill(31,G+1,18,33,G+1,19,M_.WATER);
   for(const [x,z] of [[2,2],[20,2],[36,3],[52,3],[2,20],[2,34],[24,14],[40,25],[11,20]])spawn(x,z);
@@ -1292,7 +1315,7 @@ function buildTown(){
   stairsDown(1,35,1,0,G,5,2,M_.TILE);fill(1,G,34,5,G+1,34,M_.METAL);
   // --- street clutter ---
   car(8,32,true,M_.CBLUE);car(12,37,true,M_.CRED);car(24,32,true,M_.PLASTER);
-  fill(20,G,37,26,G+4,38,M_.CYEL);fill(20,G+2,37,26,G+3,37,M_.TRIM);   // bus
+  bus(20,37,26,M_.CYEL);
   for(const [x,z] of [[31,31],[31,14],[15,31]])tree(x,z);
   for(const [x,z] of [[6,31],[24,31],[44,31],[60,31]]){fill(x,G,z,x,G+7,z,M_.TRIM);put(x,G+8,z,M_.LAMP)}
   fill(33,G,26,36,G+1,26,M_.DARKWOOD);fill(27,G,33,27,G+1,36,M_.DARKWOOD);   // benches
@@ -1358,8 +1381,10 @@ function buildFreezer(){
 // Sunny Side Sands: the open map. A desert valley with a fort at each end of a straight road, a deep dry wash across the
 // middle (a plank bridge carries the road over it; ramps lead down in and back out), a rock mesa on each side to shoot
 // from, ruins and an oasis in the corners. Long sight lines along the road, the wash and the edges.
-function palm(x,z){fill(x,G,z,x,G+8,z,M_.DARKWOOD);for(const d of [1,2]){put(x-d,G+8,z,M_.LEAVES);put(x+d,G+8,z,M_.LEAVES);put(x,G+8,z-d,M_.LEAVES);put(x,G+8,z+d,M_.LEAVES)}put(x,G+9,z,M_.LEAVES)}
-function cactus(x,z,turn){fill(x,G,z,x,G+4,z,M_.CGRN);const a=turn?0:1,b=turn?1:0;fill(x-a,G+2,z-b,x-a,G+3,z-b,M_.CGRN);put(x+a,G+1,z+b,M_.CGRN)}
+function palm(x,z){fill(x,G,z,x,G+8,z,M_.DARKWOOD);for(const d of [1,2]){put(x-d,G+8,z,M_.LEAVES);put(x+d,G+8,z,M_.LEAVES);put(x,G+8,z-d,M_.LEAVES);put(x,G+8,z+d,M_.LEAVES)}put(x,G+9,z,M_.LEAVES);
+  made('palm',[[x,G,z,x,G+8,z,M_.DARKWOOD],[x-2,G+8,z,x-1,G+8,z,M_.LEAVES],[x+1,G+8,z,x+2,G+8,z,M_.LEAVES],[x,G+8,z-2,x,G+8,z-1,M_.LEAVES],[x,G+8,z+1,x,G+8,z+2,M_.LEAVES],[x,G+9,z,x,G+9,z,M_.LEAVES]])}
+function cactus(x,z,turn){fill(x,G,z,x,G+4,z,M_.CGRN);const a=turn?0:1,b=turn?1:0;fill(x-a,G+2,z-b,x-a,G+3,z-b,M_.CGRN);put(x+a,G+1,z+b,M_.CGRN);
+  made('cactus',[[x,G,z,x,G+4,z,M_.CGRN],[x-a,G+2,z-b,x-a,G+3,z-b,M_.CGRN],[x+a,G+1,z+b,x+a,G+1,z+b,M_.CGRN]])}
 function buildSands(){
   ground(M_.SAND,M_.SANDSTONE);
   perimeter(10,M_.REDROCK);
@@ -1382,7 +1407,7 @@ function buildSands(){
   fill(21,G+5,22,22,G+7,23,M_.REDROCK);fill(14,G+5,18,15,G+6,18,M_.REDROCK);
   fill(23,G+5,18,23,G+10,18,M_.DARKWOOD);fill(22,G+9,18,24,G+9,18,M_.DARKWOOD);     // a dead tree
   // --- the road: a broken-down bus, sandbags by the bridge ---
-  fill(20,G,35,25,G+4,36,M_.CYEL);fill(20,G+2,35,25,G+3,36,M_.TRIM);
+  fill(20,G,35,25,G+4,36,M_.CYEL);fill(20,G+2,35,25,G+3,36,M_.TRIM);made('bus',[[20,G,35,25,G+1,36,M_.CYEL],[20,G+2,35,25,G+3,36,M_.TRIM],[20,G+4,35,25,G+4,36,M_.CYEL]],{hex:MATV[M_.CYEL].c});
   fill(28,G,33,29,G+1,33,M_.SANDBAG);fill(28,G,38,29,G+1,38,M_.SANDBAG);
   // --- ruins: broken walls, columns and a paved floor ---
   fill(11,G-1,57,21,G-1,61,M_.SANDSTONE);
@@ -1448,6 +1473,7 @@ function buildHeights(){
   vcyl(14,24.5,1.5,G,3,M_.STONE);vcyl(8,20,1.2,G,4,M_.STONE);vcyl(22,9.5,1.6,G,4,M_.STONE);vcyl(27,8,1.3,G,3,M_.STONE);vcyl(53.5,9,1.5,G,5,M_.STONE);vcyl(60.5,14,1.4,G,3,M_.STONE);vcyl(10,52.5,1.5,G,4,M_.STONE);vcyl(16.5,62,1.3,G,3,M_.STONE);
   tree(3,16);tree(18,6);tree(24,3);tree(44,4);tree(66,24);tree(13,58);tree(22,66);tree(8,47);
   fill(40,G,10,45,G+2,12,M_.CYEL);fill(46,G,10,47,G+4,12,M_.CYEL);fill(46,G+3,10,47,G+3,12,M_.TRIM);    // a dump truck
+  made('tipper',[[40,G,10,45,G+2,12,M_.CYEL],[46,G,10,47,G+2,12,M_.CYEL],[46,G+3,10,47,G+3,12,M_.TRIM],[46,G+4,10,47,G+4,12,M_.CYEL]],{hex:MATV[M_.CYEL].c});
   fill(12,G,46,13,G+1,49,M_.DARKWOOD);put(12,G+2,47,M_.DARKWOOD);put(12,G+2,48,M_.DARKWOOD);           // logs
   clear(3,G-1,61,7,G-1,66);fill(3,G-2,61,7,G-2,66,M_.WATER);                                           // a pond
   crate(16,30);crate(16,29,4);crate(29,13);crate(55,16,4);crate(56,16);crate(20,56);
@@ -1565,13 +1591,14 @@ function disposeGroup(gr){while(gr.children.length){const o=gr.children.pop();o.
 // Many small meshes drawn as one: each part's geometry is moved into place (matrix) and given its colour as vertex
 // colours, so a whole group of scenery, an egg's face or a gun costs one draw call instead of dozens.
 const _mv=new V3(),_mn=new V3(),_mm3=new THREE.Matrix3(),_mc=new THREE.Color();
+// (a part given no colour keeps the vertex colours it has)
 function mergeParts(parts){
   let nv=0,ni=0;for(const q of parts){nv+=q.g.attributes.position.count;ni+=q.g.index?q.g.index.count:q.g.attributes.position.count}
   const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),col=new Float32Array(nv*3),idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni);
   let vo=0,io=0;
-  for(const q of parts){const P=q.g.attributes.position,N=q.g.attributes.normal,I=q.g.index;_mm3.getNormalMatrix(q.m);_mc.set(q.c==null?0xffffff:q.c);
+  for(const q of parts){const P=q.g.attributes.position,N=q.g.attributes.normal,I=q.g.index,C=q.c==null?q.g.attributes.color:null;_mm3.getNormalMatrix(q.m);_mc.set(q.c==null?0xffffff:q.c);
     for(let i=0;i<P.count;i++){const o=(vo+i)*3;_mv.fromBufferAttribute(P,i).applyMatrix4(q.m);pos[o]=_mv.x;pos[o+1]=_mv.y;pos[o+2]=_mv.z;
-      _mn.fromBufferAttribute(N,i).applyMatrix3(_mm3).normalize();nor[o]=_mn.x;nor[o+1]=_mn.y;nor[o+2]=_mn.z;col[o]=_mc.r;col[o+1]=_mc.g;col[o+2]=_mc.b}
+      _mn.fromBufferAttribute(N,i).applyMatrix3(_mm3).normalize();nor[o]=_mn.x;nor[o+1]=_mn.y;nor[o+2]=_mn.z;if(C){col[o]=C.getX(i);col[o+1]=C.getY(i);col[o+2]=C.getZ(i)}else{col[o]=_mc.r;col[o+1]=_mc.g;col[o+2]=_mc.b}}
     if(I)for(let i=0;i<I.count;i++)idx[io++]=I.getX(i)+vo;else for(let i=0;i<P.count;i++)idx[io++]=i+vo;
     vo+=P.count}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));
@@ -1586,7 +1613,7 @@ function buildMap(idx,sm){
   mapIdx=idx;const M=idx===RANGE_IDX?RANGE_MAP:MAPS[idx];mapCtf=ctfOn&&!!M.ctf;mapSm=sm&&M.small&&!mapCtf?1:0;   // capture the flag always plays the whole map
   Range.clear();
   vox.fill(0);mapSpawns=[];mirrorOn=true;
-  M.build();
+  PROPS.reset();M.build();
   if(mapSm)smallArena(M.small);
   if(mapCtf)ctfBases(M.ctf);
   buildNav();
@@ -1664,27 +1691,39 @@ function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a
 // =====================================================================
 const eggProfile=[];for(let i=0;i<=22;i++){const t=i/22*Math.PI;eggProfile.push(new THREE.Vector2(Math.max(.0001,Math.sin(t)*.44*(1+.12*Math.cos(t))),-Math.cos(t)*.72))}
 const eggGeo=new THREE.LatheGeometry(eggProfile,30);
-const eyeGeo=new THREE.SphereGeometry(.09,12,8),pupilGeo=new THREE.SphereGeometry(.046,10,6),browGeo=new THREE.BoxGeometry(.15,.03,.04),mouthGeo=new THREE.BoxGeometry(.12,.025,.03);
-const eyeMat=new THREE.MeshLambertMaterial({color:0xffffff}),inkMat=new THREE.MeshLambertMaterial({color:0x2b1a10});
-// the face as two meshes shared by every egg: the whites of the eyes, and the pupils, brows and mouth
-const faceGeos=(()=>{const eyes=[],ink=[];
-  for(const s of [-1,1]){eyes.push({g:eyeGeo,m:partM(.13*s,.2,-.36,1,1,.7)});ink.push({g:pupilGeo,m:partM(.125*s,.19,-.43,1,1,1)},{g:browGeo,m:partM(.13*s,.33,-.37,1,1,1,0,0,-.32*s)})}
-  ink.push({g:mouthGeo,m:partM(0,.02,-.425,1,1,1)});return{eyes:mergeParts(eyes),ink:mergeParts(ink)}})();
+const ballGeo=new THREE.SphereGeometry(.09,12,8);
+// The shapes of the eggs, their guns, the mitts and the splats are in models.js (built from ../chromaflage/shapes.js).
+const MODELS=window.SCModels(THREE,window.CFShapes(THREE),hue);
+// the face and the boots: two meshes shared by every egg, coloured by vertex like the guns
+const faceGeo=MODELS.face(),bootGeo=MODELS.boots();
+const gunMat=new THREE.MeshLambertMaterial({vertexColors:true}),_box=new THREE.BoxGeometry(1,1,1),_cyl=new THREE.CylinderGeometry(1,1,1,10);
+// an egg shell has a faint sheen
+function shellMat(map){return new THREE.MeshPhongMaterial({map,specular:0x26231f,shininess:26})}
 const eggTexCache=new Map();
 function eggTex(color,stage){
   const key=color+stage;if(eggTexCache.has(key))return eggTexCache.get(key);
   const rr=mulberry(parseInt(color.slice(1),16)+stage*7);
-  const t=canvasTex(256,128,(g,w,h)=>{
+  const t=canvasTex(512,256,(g,w,h)=>{
     g.fillStyle=color;g.fillRect(0,0,w,h);
-    const c=new THREE.Color(color),lum=c.r*.3+c.g*.59+c.b*.11;
-    for(let i=0;i<140;i++){g.fillStyle=lum>.5?'rgba(80,50,30,.18)':'rgba(255,255,255,.14)';g.beginPath();g.arc(rr()*w,rr()*h,rr()*2.2+.6,0,7);g.fill()}
-    const crack=(x,y,len)=>{g.beginPath();g.moveTo(x,y);let a=rr()*Math.PI*2;for(let k=0;k<len;k++){a+=rr()*1.4-.7;x+=Math.cos(a)*9;y+=Math.sin(a)*6;g.lineTo(x,y)}g.stroke()};
-    const n=stage===1?4:stage===2?10:0;
-    for(let i=0;i<n;i++){const x=rr()*w,y=10+rr()*70,len=4+Math.floor(rr()*6);
-      g.lineJoin='round';g.strokeStyle='rgba(43,26,16,.85)';g.lineWidth=3;const s=rr;const save=[x,y];crack(save[0],save[1],len)}
-    if(stage===2){for(let i=0;i<3;i++){const x=20+rr()*(w-40),y=18+rr()*50;g.fillStyle='#ffc93c';g.strokeStyle='#2b1a10';g.lineWidth=3;g.beginPath();for(let k=0;k<7;k++){const a=k/7*Math.PI*2,r=7+rr()*7;g.lineTo(x+Math.cos(a)*r*1.4,y+Math.sin(a)*r)}g.closePath();g.fill();g.stroke()}}
+    const c=new THREE.Color(color),lum=c.r*.3+c.g*.59+c.b*.11,dk=lum>.5?'80,50,30':'255,255,255';
+    // paler on top, a touch darker underneath, and freckles: many fine ones and a few big soft ones, thicker round the top
+    const sh=g.createLinearGradient(0,0,0,h);sh.addColorStop(0,'rgba(255,255,255,.2)');sh.addColorStop(.4,'rgba(255,255,255,0)');sh.addColorStop(.62,'rgba(60,30,20,0)');sh.addColorStop(1,'rgba(60,30,20,.26)');g.fillStyle=sh;g.fillRect(0,0,w,h);
+    for(let i=0;i<420;i++){const y=Math.pow(rr(),1.25)*h,k=rr(),q=k<.9?.5+rr()*1.3:1.8+rr()*2.4;g.fillStyle='rgba('+dk+','+(lum>.5?.1+rr()*.2:.07+rr()*.14).toFixed(2)+')';g.beginPath();g.ellipse(rr()*w,y,q/Math.max(.35,Math.sin(y/h*Math.PI)),q,0,0,7);g.fill()}
+    drawCracks(g,w,h,rr,stage);
   },true);
   t.wrapT=THREE.ClampToEdgeWrapping;eggTexCache.set(key,t);return t;
+}
+// The cracks of a hurt egg (stage 1, then 2), over whatever is painted on its shell: a few places it was hit, cracks running out
+// from each and forking; at stage 2 also three holes with the yolk showing. The face is in the middle of the picture, so the holes stay off it.
+function drawCracks(g,w,h,rr,stage){
+  if(!stage)return;const U=w/512,line=(p,lw,c,dx,dy)=>{g.strokeStyle=c;g.lineWidth=lw*U;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0]+dx,q[1]+dy):g.moveTo(q[0]+dx,q[1]+dy));g.stroke()};
+  g.lineJoin='round';g.lineCap='round';
+  const run=(x,y,a,len,lw)=>{const p=[[x,y]];for(let k=0;k<len;k++){a+=(rr()-.5)*1.5;const d=(8+rr()*12)*U;x+=Math.cos(a)*d*1.25;y+=Math.sin(a)*d;p.push([x,y]);if(lw>2&&rr()<.4)run(x,y,a+(rr()<.5?-1:1)*(.7+rr()*.5),2+(rr()*3|0),lw*.55)}
+    line(p,lw*.9,'rgba(255,250,235,.5)',1.6*U,1.6*U);line(p,lw,'rgba(43,26,16,.88)',0,0)};
+  for(let i=0,n=stage===1?3:6;i<n;i++){const x=(i+.15+rr()*.7)/n*w,y=(.16+rr()*.5)*h,a=rr()*6.3,m=3+(rr()*2|0);for(let k=0;k<m;k++)run(x,y,a+k/m*6.283+(rr()-.5)*.6,3+(rr()*4|0),stage===1?3.4:3.8)}
+  if(stage===2)for(let i=0;i<3;i++){const x=(i===0?.12:i===1?.3:.8)*w+(rr()-.5)*.1*w,y=(.2+rr()*.36)*h,n=9,o=[];for(let k=0;k<n;k++){const a=k/n*6.283,r=(13+rr()*13)*U;o.push([x+Math.cos(a)*r*1.35,y+Math.sin(a)*r])}
+    const fill=(c,k,lw,e)=>{g.fillStyle=c;g.beginPath();o.forEach((q,j)=>{const X=x+(q[0]-x)*k,Y=y+(q[1]-y)*k;j?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath();g.fill();if(lw){g.strokeStyle=e;g.lineWidth=lw*U;g.stroke()}};
+    fill('#fff6e0',1.12,3.4,'#2b1a10');fill('#b8620c',.94);g.save();g.clip();g.fillStyle='#ffc22e';g.beginPath();g.arc(x+2*U,y+5*U,20*U,0,7);g.fill();g.fillStyle='rgba(255,244,196,.9)';g.beginPath();g.ellipse(x-5*U,y-3*U,5*U,3*U,-.5,0,7);g.fill();g.restore()}
 }
 function nameSprite(name){
   const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');
@@ -1694,15 +1733,16 @@ function nameSprite(name){
 }
 function makeEgg(color,name){
   const g=new THREE.Group();
-  const mat=new THREE.MeshLambertMaterial({map:eggTex(color,0)});
+  const mat=shellMat(eggTex(color,0));
   const body=new THREE.Group();g.add(body);
   const shell=new THREE.Mesh(eggGeo,mat);shell.position.y=.72;shell.castShadow=true;body.add(shell);
   const face=new THREE.Group();face.position.y=.72;body.add(face);
-  face.add(new THREE.Mesh(faceGeos.eyes,eyeMat),new THREE.Mesh(faceGeos.ink,inkMat));
-  const gp=new THREE.Group();gp.position.set(.36,.66,-.18);body.add(gp);
+  face.add(new THREE.Mesh(faceGeo,gunMat));
+  const feet=new THREE.Mesh(bootGeo,gunMat);feet.castShadow=true;feet.visible=!turkeyOn();g.add(feet);   // the turkey has its own feet
+  const gp=new THREE.Group();gp.position.set(.47,.66,-.2);body.add(gp);
   const tag=nameSprite(name);g.add(tag);
   scene.add(g);
-  const m={g,body,shell,mat,face,gp,gun:null,gunKey:null,stage:0,tag,flash:null,flashT:0,fest:null};
+  const m={g,body,feet,shell,mat,face,gp,gun:null,gunKey:null,stage:0,tag,flash:null,flashT:0,fest:null};
   dressEgg(m);return m;
 }
 // ---------- Turkey Week (../events.js) ----------
@@ -1716,7 +1756,7 @@ const TKON=!!(EVT&&EVT.on());
 function turkeyOn(){return TKON}
 function turkeyKit(bare){
   if(bare?turkeyBare:turkeyGeo)return bare?turkeyBare:turkeyGeo;
-  const g=[],taper=new THREE.CylinderGeometry(.72,1,1,14),cone=new THREE.ConeGeometry(1,1,10),ball=eyeGeo,B=1/.09;   // ball: a 1 m sphere once scaled by B
+  const g=[],taper=new THREE.CylinderGeometry(.72,1,1,14),cone=new THREE.ConeGeometry(1,1,10),ball=ballGeo,B=1/.09;   // ball: a 1 m sphere once scaled by B
   const part=(geo,c,x,y,z,sx,sy,sz,rx,ry,rz)=>g.push({g:geo,c,m:partM(x,y,z,sx,sy,sz,rx,ry,rz)});
   // tail fan behind the egg: seven feathers over a darker, slightly bigger set
   const cols=[TK.rust,TK.beak,TK.red,TK.gold,TK.red,TK.beak,TK.rust];
@@ -1747,106 +1787,28 @@ function dressEgg(m){
 function disposeEgg(m){scene.remove(m.g);m.tag.material.map.dispose();m.tag.material.dispose();m.mat.dispose()}
 
 // ---------- gun models ----------
-// Each gun is built from boxes, rounded bars and cylinders, merged into one geometry per gun (made once, shared by every
-// egg and the view model) with its colours as vertex colours, so a gun is one draw call. Only the look lives here: the
-// muzzle point (tip) and the height of the sights are the same as before, so aiming down the sights shows the same picture.
-const gunMat=new THREE.MeshLambertMaterial({vertexColors:true}),gunGeos={},_box=new THREE.BoxGeometry(1,1,1),_cyl=new THREE.CylinderGeometry(1,1,1,10);
+// The shapes live in models.js: one geometry per gun (made once, shared by every egg) with its colours as vertex colours, so a
+// gun is one draw call. The gun in your own hands on Pretty has all the detail; every other egg's, and every gun on Fast,
+// is the same shape in far fewer triangles. Only the look is there: the muzzle point (tip) and the height of the sights are
+// the same as they always were, so aiming down the sights shows the same picture.
 // the gun in your own hands gets a slight toy-plastic shine on Pretty
 const vmGunMat=new THREE.MeshPhongMaterial({vertexColors:true,specular:0x3d3a44,shininess:42});
-// a bar with its four long edges cut off and shaded smooth, so a gun body reads as rounded plastic instead of a brick
-const _oct=new THREE.CylinderGeometry(.5412,.5412,1,8);_oct.rotateY(Math.PI/8);
-function bx(g,w,h,d,x,y,z,hex,rx){g.push({g:_box,c:hex,m:partM(x,y,z,w,h,d,rx||0)})}
-function cyl(g,r,len,x,y,z,hex){g.push({g:_cyl,c:hex,m:partM(x,y,z,r,len,r,Math.PI/2)})}
-function ob(g,w,h,d,x,y,z,hex){g.push({g:_oct,c:hex,m:partM(x,y,z,w,d,h,Math.PI/2)})}        // rounded bar along the barrel
-function pin(g,r,len,x,y,z,hex){g.push({g:_cyl,c:hex,m:partM(x,y,z,r,len,r,0,0,Math.PI/2)})}   // cylinder across the gun
-function peg(g,r,len,x,y,z,hex){g.push({g:_cyl,c:hex,m:partM(x,y,z,r,len,r)})}                // upright cylinder
-// a box on a tilted part (a grip or a magazine), moved off along that part's own length
-function tl(g,w,h,d,x,y,z,hex,rx,off){bx(g,w,h,d,x,y+off*Math.cos(rx),z+off*Math.sin(rx),hex,rx)}
+// where the light is stronger than the screen can show, the colour levels off instead of clipping (orange used to turn yellow, silver plain white)
+vmGunMat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`float lm=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
+if(lm>.7){float lk=.7+.3*(1.-exp((.7-lm)/.42));outgoingLight=mix(outgoingLight*(lk/lm),vec3(lk),.22*smoothstep(.9,1.9,lm));}
+#include <opaque_fragment>`)};
+const gunGeos={};
+// { geo, hex, sh, tip }: hex is the colour each point was made in and sh its baked shading (the Locker's skins, kit.js, need both)
+function gunShape(key,full){const id=key+(full?'+':'');return gunGeos[id]||(gunGeos[id]=MODELS.gun(key,WEAPONS[key].color,full))}
 function hue(hex,f){const c=new THREE.Color(hex);if(f<1)c.multiplyScalar(f);else c.lerp(new THREE.Color(0xffffff),f-1);return c.getHex()}
 function buildGun(key,vm,skin){
-  if(!gunGeos[key]){const g=[];gunGeos[key]={tip:gunParts(g,key)};gunGeos[key].geo=mergeParts(g)}
-  const G_=gunGeos[key],g=new THREE.Group(),S=skin&&KIT?KIT.gunGeo(key,skin):null;   // S: a Locker gun skin (kit.js)
+  const full=vm&&gfx==='high',G_=gunShape(key,full),g=new THREE.Group(),S=skin&&KIT?KIT.gunGeo(key,skin,full):null;   // S: a Locker gun skin (kit.js)
   g.add(new THREE.Mesh(S?S.geo:G_.geo,vm?(gfx==='high'?vmGunMat:gunMat):S&&S.mat||gunMat));
   const muzzle=new THREE.Object3D();muzzle.position.set(0,.015,G_.tip);g.add(muzzle);
   const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:flashTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));fl.scale.set(.42,.42,1);fl.visible=false;muzzle.add(fl);
   if(vm){const gw=new THREE.Sprite(new THREE.SpriteMaterial({map:puffTex,color:0xffb54a,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));gw.scale.set(3.2,3.2,1);fl.add(gw);fl.userData.glow=gw}
   g.userData={muzzle,flash:fl};
   return g;
-}
-function gunParts(g,key){
-  const W=WEAPONS[key],A=W.color,AL=hue(A,1.3),AD=hue(A,.7),D=0x2f2b33,K=0x211e25,M=0x56525e,L=0x938f9e,WD=0x9a6a3a,WK=0x7a4f28,CR=0xfff3d6,YK=0xffc93c;let tip=-.5;
-  // trigger guard and trigger under the body at y, centred on z
-  const guard=(y,z,len)=>{bx(g,.014,.01,len,0,y,z,K);bx(g,.014,.034,.01,0,y+.016,z-len/2,K);bx(g,.008,.028,.008,0,y+.018,z+len*.12,L,.25)};
-  // the maker's mark: a little fried egg on both sides
-  const badge=(w,y,z,r)=>{pin(g,r,w+.006,0,y,z,CR);pin(g,r*.5,w+.014,0,y+r*.12,z-r*.1,YK)};
-  if(key==='beater'){
-    ob(g,.076,.082,.42,0,.012,0,D);bx(g,.062,.05,.28,0,-.04,.03,K);                         // receiver
-    ob(g,.092,.096,.22,0,.008,-.28,A);for(const z of [-.2,-.25,-.3,-.35])bx(g,.097,.016,.026,0,.012,z,AD);   // handguard and vents
-    bx(g,.04,.01,.2,0,.056,-.28,AL);ob(g,.082,.086,.022,0,.008,-.4,M);
-    cyl(g,.016,.2,0,.015,-.49,L);cyl(g,.024,.05,0,.015,-.575,K);                            // barrel and muzzle
-    bx(g,.03,.012,.24,0,.058,-.02,M);for(const z of [-.11,-.065,-.02,.025,.07])bx(g,.034,.006,.012,0,.066,z,K);   // top rail
-    bx(g,.012,.034,.014,0,.075,-.38,K);bx(g,.04,.012,.03,0,.062,.125,K);for(const s of [-1,1])bx(g,.009,.026,.022,.015*s,.079,.125,K);   // sights
-    bx(g,.098,.014,.028,0,.03,.17,L);                                                       // charging handle
-    bx(g,.05,.16,.075,0,-.125,-.05,M,.25);tl(g,.056,.02,.082,0,-.125,-.05,A,.25,-.085);     // magazine
-    badge(.076,.012,.06,.02);
-    bx(g,.046,.125,.055,0,-.105,.115,K,-.3);guard(-.078,.05,.08);
-    bx(g,.036,.04,.16,0,.012,.27,M);ob(g,.07,.125,.1,0,-.012,.365,A);bx(g,.062,.13,.018,0,-.012,.42,K);   // stock
-    tip=-.6}
-  else if(key==='skillet'){
-    ob(g,.096,.115,.34,0,0,0,D);bx(g,.03,.01,.3,0,.06,0,M);bx(g,.1,.026,.09,0,.008,-.03,K);  // receiver, rib, loading port
-    cyl(g,.028,.52,0,.03,-.42,L);cyl(g,.034,.03,0,.03,-.665,K);                             // barrel
-    cyl(g,.022,.44,0,-.03,-.38,D);cyl(g,.026,.02,0,-.03,-.605,A);bx(g,.03,.095,.022,0,0,-.55,M);   // tube and clamp
-    ob(g,.104,.08,.18,0,-.035,-.34,WD);for(const z of [-.4,-.36,-.32,-.28])bx(g,.11,.05,.012,0,-.035,z,WK);   // pump
-    ob(g,.076,.115,.26,0,-.03,.29,WD);bx(g,.07,.125,.022,0,-.03,.43,A);                     // stock
-    bx(g,.05,.115,.06,0,-.11,.09,WK,-.3);guard(-.07,.02,.08);
-    bx(g,.012,.014,.012,0,.065,-.655,A);for(const s of [-1,1])bx(g,.01,.026,.03,.016*s,.077,-.1,A);   // sights
-    for(const s of [-1,1])for(const z of [.045,.08,.115]){peg(g,.013,.05,.054*s,-.002,z,A);peg(g,.0135,.012,.054*s,.027,z,YK)}   // spare shells
-    tip=-.68}
-  else if(key==='sunny'){
-    ob(g,.076,.098,.44,0,0,0,D);
-    cyl(g,.015,.6,0,.01,-.52,L);cyl(g,.025,.16,0,.01,-.3,D);bx(g,.042,.036,.07,0,.01,-.785,K);   // barrel, shroud, muzzle brake
-    cyl(g,.034,.3,0,.105,-.04,A);cyl(g,.043,.07,0,.105,-.2,AD);cyl(g,.036,.004,0,.105,-.236,0xcfeeff);cyl(g,.04,.05,0,.105,.12,K);   // scope
-    pin(g,.013,.1,0,.105,-.04,K);bx(g,.026,.05,.035,0,.06,-.1,K);bx(g,.026,.05,.035,0,.06,.04,K);
-    ob(g,.07,.12,.26,0,-.022,.34,WD);bx(g,.05,.028,.15,0,.05,.31,K);bx(g,.064,.125,.02,0,-.022,.48,A);   // stock, cheek rest, pad
-    bx(g,.05,.115,.06,0,-.1,.13,WK,-.3);bx(g,.05,.065,.075,0,-.078,-.06,M);guard(-.065,.06,.08);
-    pin(g,.009,.07,.05,.012,.14,L);ob(g,.026,.026,.03,.09,.012,.14,A);                      // bolt handle
-    for(const s of [-1,1])cyl(g,.007,.2,.022*s,-.04,-.3,L);bx(g,.06,.02,.02,0,-.035,-.21,K);   // folded bipod
-    badge(.076,-.005,.06,.02);
-    tip=-.82}
-  else if(key==='whisk'){
-    ob(g,.08,.108,.28,0,0,0,D);bx(g,.085,.016,.2,0,.022,0,A);
-    cyl(g,.016,.14,0,.015,-.2,L);cyl(g,.027,.09,0,.015,-.185,K);cyl(g,.03,.012,0,.015,-.16,A);cyl(g,.03,.012,0,.015,-.205,A);   // barrel and shroud
-    bx(g,.046,.24,.065,0,-.17,-.04,A,.12);for(const o of [-.02,-.065])tl(g,.05,.014,.069,0,-.17,-.04,AD,.12,o);tl(g,.052,.018,.072,0,-.17,-.04,K,.12,-.125);   // long magazine
-    bx(g,.046,.105,.055,0,-.092,.095,K,-.3);guard(-.068,.03,.075);
-    for(const s of [-1,1])bx(g,.011,.011,.2,.028*s,.03,.235,L);bx(g,.07,.075,.014,0,.005,.335,M);   // wire stock
-    bx(g,.026,.01,.2,0,.058,0,M);bx(g,.012,.022,.014,0,.073,-.1,A);for(const s of [-1,1])bx(g,.009,.022,.02,.014*s,.073,.09,A);   // rail and sights
-    badge(.08,-.014,.06,.018);
-    tip=-.28}
-  else if(key==='poacher'){
-    ob(g,.09,.128,.5,0,0,0,A);bx(g,.095,.04,.3,0,-.012,.06,AD);bx(g,.046,.01,.3,0,.064,.08,AL);
-    ob(g,.062,.066,.14,0,-.02,-.3,D);cyl(g,.016,.12,0,.01,-.42,L);cyl(g,.023,.035,0,.01,-.4625,K);   // front block, barrel, muzzle
-    bx(g,.05,.13,.08,0,-.12,.14,D,.2);tl(g,.056,.018,.086,0,-.12,.14,M,.2,-.07);            // magazine behind the grip
-    bx(g,.05,.105,.06,0,-.1,-.1,K,-.3);guard(-.07,-.165,.07);
-    bx(g,.022,.04,.022,0,.082,-.015,D);bx(g,.022,.04,.022,0,.082,-.105,D);bx(g,.03,.016,.13,0,.106,-.06,D);   // carry handle
-    bx(g,.036,.03,.012,0,.105,-.118,0xef5338);                                              // red-dot lens
-    for(const z of [0,.035,.07])bx(g,.097,.016,.016,0,.036,z,YK);                            // three pips: a three-round burst
-    bx(g,.08,.132,.02,0,0,.26,K);
-    tip=-.48}
-  else if(key==='launcher'){
-    cyl(g,.05,.72,0,.03,-.1,A);cyl(g,.057,.05,0,.03,-.45,AD);cyl(g,.042,.012,0,.03,-.478,K);   // the tube, its flared mouth
-    cyl(g,.057,.04,0,.03,.27,AD);for(const z of [-.28,-.05,.18])cyl(g,.054,.02,0,.03,z,YK);   // back end and yolk-yellow bands
-    bx(g,.044,.12,.055,0,-.06,.05,K,-.3);guard(-.03,-.02,.08);bx(g,.04,.1,.045,0,-.06,-.18,M,.15);   // grips
-    bx(g,.022,.05,.04,0,.095,-.1,K);bx(g,.04,.03,.05,0,.115,-.1,D);bx(g,.02,.022,.004,0,.115,-.126,0xef5338);   // sight
-    badge(.1,.03,.1,.024);
-    tip=-.5}
-  else{
-    ob(g,.05,.06,.22,0,.045,-.02,L);bx(g,.053,.014,.12,0,.045,-.06,A);for(const z of [.04,.056,.072])bx(g,.054,.036,.007,0,.045,z,D);   // slide
-    bx(g,.044,.03,.19,0,.008,-.005,D);bx(g,.045,.15,.07,0,-.06,.06,D,-.25);tl(g,.05,.085,.046,0,-.06,.06,A,-.25,-.014);   // frame, grip, grip panel
-    cyl(g,.014,.05,0,.045,-.15,K);
-    bx(g,.011,.014,.012,0,.08,-.115,A);for(const s of [-1,1])bx(g,.008,.014,.014,.012*s,.08,.075,K);
-    guard(-.022,-.02,.06);
-    tip=-.17}
-  return tip;
 }
 function setEggGun(m,key){
   if(m.gunKey===key)return;if(m.gun){m.gp.remove(m.gun);m.gun.userData.flash.material.dispose()}
@@ -1919,12 +1881,12 @@ function respawn(e,at){
 // =====================================================================
 // Particles and shell shards are each one instanced mesh (one draw call for all of them), with a colour per instance.
 // A free slot is scaled to nothing.
-const partGeo=new THREE.IcosahedronGeometry(1,0),_im=new THREE.Object3D(),_ic=new THREE.Color(),ZERO_M=new THREE.Matrix4().makeScale(0,0,0);
+const PART_GEO={high:new THREE.IcosahedronGeometry(1,1),fast:new THREE.IcosahedronGeometry(1,0)},_im=new THREE.Object3D(),_ic=new THREE.Color(),ZERO_M=new THREE.Matrix4().makeScale(0,0,0);
 function instPool(geo,mat,n,shadow){
   const m=new THREE.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.castShadow=!!shadow;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<n;i++){m.setMatrixAt(i,ZERO_M);m.setColorAt(i,_ic.setHex(0xffffff))}scene.add(m);return m;
 }
-const partMesh=instPool(partGeo,new THREE.MeshLambertMaterial({color:0xffffff}),240);
+const partMesh=instPool(PART_GEO[gfx],new THREE.MeshLambertMaterial({color:0xffffff}),240);
 const parts=[];
 for(let i=0;i<240;i++)parts.push({P:new V3(),r:new V3(),v:new V3(),life:0,max:1,g:0,s:.05,spin:new V3(),on:false});
 let partI=0;
@@ -1942,10 +1904,10 @@ function updateParts(dt){
     if(solidAt(P.x,P.y,P.z)){if(!solidAt(P.x,oy,P.z)){P.y=oy;p.v.y*=-.35;p.v.x*=.6;p.v.z*=.6}else{P.set(ox,oy,oz);p.v.x*=-.4;p.v.z*=-.4}}
     p.r.x+=p.spin.x*dt;p.r.y+=p.spin.y*dt;
     _im.position.copy(P);_im.rotation.set(p.r.x,p.r.y,0);_im.scale.setScalar(p.s*Math.min(1,p.life/p.max*3));_im.updateMatrix();partMesh.setMatrixAt(i,_im.matrix)}
-  if(dirty)partMesh.instanceMatrix.needsUpdate=true;
+  if(dirty)partMesh.instanceMatrix.needsUpdate=true;partMesh.count=dirty?parts.length:1;   // (nothing flying: one empty slot, not all of them)
 }
 // shell shards
-const shardGeo=new THREE.BufferGeometry();shardGeo.setAttribute('position',new THREE.Float32BufferAttribute([0,.1,0,-.09,-.07,0,.1,-.06,.01],3));shardGeo.computeVertexNormals();
+const shardGeo=MODELS.shard();
 const SHARDS=128,shardMesh=instPool(shardGeo,new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide}),SHARDS,true);
 const shards=[];for(let i=0;i<SHARDS;i++)shards.push({P:new V3(),r:new V3(),v:new V3(),sp:new V3(),s:1,life:0});
 let shardI=0;
@@ -1967,7 +1929,7 @@ function updateShards(dt){
   if(dirty)shardMesh.instanceMatrix.needsUpdate=true;
 }
 // yolk splats
-const splats=[];const whiteGeo=new THREE.CircleGeometry(1,18),yolkGeo=new THREE.CircleGeometry(.36,16);
+const splats=[];const whiteGeo=MODELS.white(),yolkGeo=MODELS.yolk();
 function spawnSplat(x,z,from){
   const y=floorBelow(x,from==null?GROUND_Y+.5:from,z);
   const g=new THREE.Group();
@@ -4160,6 +4122,7 @@ function updateModel(e,dt){
   e.walkPh+=dt*spd*2.3;
   m.body.position.y=Math.abs(Math.sin(e.walkPh))*Math.min(.08,spd*.013)*(e.onGround?1:0);
   m.body.rotation.x=-Math.min(.16,spd*.022);
+  {const k=e.onGround?Math.min(1,spd*.3):0,f=m.feet;f.rotation.y=Math.sin(e.walkPh)*.42*k;f.rotation.z=Math.cos(e.walkPh)*.14*k;f.rotation.x=e.onGround?0:.25;f.position.y=k*.02}   // stepping: one boot forward and up, then the other
   m.gp.rotation.x=e.pitch;m.face.rotation.x=e.pitch*.25;
   const st=e.hp>66?0:e.hp>33?1:2;if(st!==m.stage){m.stage=st;m.mat.map=(m.kit&&KIT&&KIT.shellTex(m,st))||eggTex(e.color,st)}
   if(!e.dummy&&m.gunKey!==e.wkey)setEggGun(m,e.wkey);
@@ -4287,7 +4250,7 @@ for(const id of ['rules','rulesNextP','rulesNextE']){rulesOptions($(id));$(id).a
 function renderGfx(){for(const b of $('gfxSeg').children)b.setAttribute('aria-pressed',String(b.dataset.q===gfx))}
 $('diffSeg').addEventListener('click',e=>{const d=e.target.dataset&&e.target.dataset.d;if(d&&DIFF[d]){diffKey=d;store.set('diff',d);renderDiff()}});
 function applyGfx(q){gfx=q;store.set('gfx',q);renderGfx();
-  renderer.shadowMap.enabled=gfx==='high';sun.castShadow=gfx==='high';vmLook();fogLook();if(vmGun)vmGun.children[0].material=gfx==='high'?vmGunMat:gunMat;if(mapIdx!==-1&&meshedAo!==(gfx==='high')){disposeGroup(mapGroup);meshWorld(mapGroup)}scene.traverse(o=>{if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.needsUpdate=true)}});resize()}
+  renderer.shadowMap.enabled=gfx==='high';sun.castShadow=gfx==='high';vmLook();fogLook();partMesh.geometry=PART_GEO[gfx];if(vmGun)setVmGun(player.wkey);if(mapIdx!==-1&&meshedAo!==(gfx==='high')){disposeGroup(mapGroup);meshWorld(mapGroup)}scene.traverse(o=>{if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.needsUpdate=true)}});resize()}
 $('gfxSeg').addEventListener('click',e=>{const q=e.target.dataset&&e.target.dataset.q;if(q)applyGfx(q)});
 // A machine that can't keep up: if frames stay slower than about 30 a second for 8 s of play even after autores.js has
 // dropped to its lowest resolution, and the player has never picked a graphics setting, switch to Fast (no shadows) and
@@ -4346,7 +4309,7 @@ let kitAsked=false;
 function kitLoad(){
   if(kitAsked)return;kitAsked=true;
   loadScript('kit.js').then(()=>{
-    KIT=window.ShellKit({THREE,scene,renderer,store,$,mergeParts,partM,canvasTex,mulberry,hue,eggGeo,eggTex,faceGeos,eyeMat,inkMat,gunMat,vmGunMat,gunGeos,buildGun,setEggGun,
+    KIT=window.ShellKit({THREE,scene,renderer,store,$,mergeParts,partM,canvasTex,mulberry,hue,eggGeo,eggTex,ballGeo,faceGeo,bootGeo,shellMat,drawCracks,gunMat,vmGunMat,gunShape,buildGun,setEggGun,
       WEAPONS,WKEYS,PRIMARIES,SHELLS,TEAM,turkeyKit,turkeyOn,floorBelow,solidAt,GRAV,emit,sfx,player,Net,
       get on(){return lockerOn()},get ents(){return ents},get gfx(){return gfx},get touch(){return touchUI},get state(){return state},get mode(){return mode},
       get ctf(){return mapCtf},get clock(){return clock},get myColor(){return myColor},get loadout(){return myLoadout},
@@ -4360,7 +4323,7 @@ function kitSync(){if(lockerOn())kitLoad();if(KIT)KIT.access()}
 function kitHeard(e,ck){if(KIT)KIT.heard(e,ck);else if(typeof ck==='string'&&/^[0-9a-z]{4}$/.test(ck)&&ck!=='0000')kitLoad()}
 kitSync();if(CAPTAINS)CAPTAINS.onChange(kitSync);
 
-if(navigator.webdriver)window.__sc={get KIT(){return KIT},lockerOn,kitLoad,get state(){return state},get mode(){return mode},get noRender(){return noRender},set noRender(v){noRender=!!v},player,get ents(){return ents},get map(){return mapIdx},get arena(){return mapSm},get layout(){return mapIdx+(mapSm?"s":"")},findPath,rayWorld,floorBelow,buildMap,MAPS,W,HY,VY,G,GROUND_Y,vox,vget,standV,nodeFor,entHits,get navN(){return navN},get navReach(){return navReach},navAt,get navY(){return navY},get perches(){return perches},spawns:()=>spawns,Net,onRemoteState,handleEvent,onMatch,endMatch,standings,DIFF,WEAPONS,fireShot,damage,throwNade,nades,addFeed,respawn,spawnSplat,keys,setPaused:v=>{paused=v},get rank(){return rank},HUMAN_W,ratingChange,applyRating,get lastRated(){return lastRated},get clock(){return clock},toMenu,loadLeaderboard,renderer,scene,camera,vmScene,vmCam,advance:s=>{noRender=true;try{for(let t=0;t<s;t+=1/30)step(1/30)}finally{noRender=false}},get matchEnds(){return matchEnds},set matchEnds(v){matchEnds=v},get remotes(){return remotes},get range(){return Range},startTraining,tryFire,buildGun,WKEYS,get vmGun(){return vmGun},get tracers(){return tracers},startReload,setLoadout,switchSlot,mapInfo,RANGE_IDX,get paused(){return paused},get hudDirty(){return hudDirty},
+if(navigator.webdriver)window.__sc={PROPS,MODELS,get KIT(){return KIT},lockerOn,kitLoad,get state(){return state},get mode(){return mode},get noRender(){return noRender},set noRender(v){noRender=!!v},player,get ents(){return ents},get map(){return mapIdx},get arena(){return mapSm},get layout(){return mapIdx+(mapSm?"s":"")},findPath,rayWorld,floorBelow,buildMap,MAPS,W,HY,VY,G,GROUND_Y,vox,vget,standV,nodeFor,entHits,get navN(){return navN},get navReach(){return navReach},navAt,get navY(){return navY},get perches(){return perches},spawns:()=>spawns,Net,onRemoteState,handleEvent,onMatch,endMatch,standings,DIFF,WEAPONS,fireShot,damage,throwNade,nades,addFeed,respawn,spawnSplat,keys,setPaused:v=>{paused=v},get rank(){return rank},HUMAN_W,ratingChange,applyRating,get lastRated(){return lastRated},get clock(){return clock},toMenu,loadLeaderboard,renderer,scene,camera,vmScene,vmCam,advance:s=>{noRender=true;try{for(let t=0;t<s;t+=1/30)step(1/30)}finally{noRender=false}},get matchEnds(){return matchEnds},set matchEnds(v){matchEnds=v},get remotes(){return remotes},get range(){return Range},startTraining,tryFire,buildGun,WKEYS,get vmGun(){return vmGun},get tracers(){return tracers},startReload,setLoadout,switchSlot,mapInfo,RANGE_IDX,get paused(){return paused},get hudDirty(){return hudDirty},
   // collision audit: the real movement, push-out and remote-drawing code, driven step by step
   botMatch:(i,n)=>{clearBots();resetFx();buildMap(i);addBots(n)},get ctf(){return{on:mapCtf,S:ctfS,base:ctfBase,spawns:ctfSpawns,posts:ctfPosts,team:player.team}},ctfDo,ctfReduce,ctfNorm,ctfFresh,ctfSync,setMode,KS,useReward,creditKill,GMODES,get rules(){return RULES},ggSet,ggTop,Vote,castVote,voteDecide,setNextRules:i=>pickRules(i),get rockets(){return rockets},get fry(){return fry},TEAM,startPractice,CTF_CAPS,ctfBotMatch:(i,n)=>{clearBots();resetFx();ctfOn=true;buildMap(i);const t=[];for(let k=0;k<n;k++)t.push(k&1);addBots(n,t);ctfSync(ctfFresh(),true);state='playing';mode='practice';player.active=false;player.alive=false;matchEnds=Date.now()+1e9},moveEntity,steer,pushOutPos,rescue,boxSolid,updateRemotes,drawClamp,simulate,simSteps,FRAME_CAP,consts:{PR,PH,STEP,JUMP,GRAV,MAX_FALL},mapSpawns:()=>mapSpawns,los};
 

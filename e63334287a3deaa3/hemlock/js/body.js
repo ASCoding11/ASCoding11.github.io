@@ -1313,8 +1313,8 @@
   // leather a little less, skin about half, hair a little; the eyes, lips, brows, stubble and metal hardly or not at all
   // (so a face stays a face)
   const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0, 0, 0.8];
-  // how a wound shows on each region (same order; WOUND_GLSL): 1 cloth, which the blood soaks into round the slit,
-  // leather less; 2 skin, the cut itself; 0 not at all (hair, the eyes, lips, brows, stubble and metal)
+  // how a blow's mark shows on each region (same order; WOUND_GLSL): 1 cloth, scuffed grey round the tear, leather
+  // less; 2 skin and 0 the rest (hair, the eyes, lips, brows, stubble and metal), where nothing shows
   const WNDR = [2, 1, 1, 1, 0.45, 0.35, 0, 0, 0, 0, 0, 0, 0, 1, 0.75, 1, 0.9, 0, 2, 1];
   // The dirt's splotches come from HK.noise3 (core.js), laid through the body in its bind pose, so they stay put on the
   // body as it moves: its r says where dirt lands first, its g lighter and darker dirt.
@@ -1327,18 +1327,14 @@
   // straight out along x at 1.44 m, its axis through z = 0), so it costs no triangles. The strip goes round 4.4 times
   // from the elbow end up toward the shoulder, each turn over the edge of the one before (bS counts the turns, round
   // the arm and along it; a dark line where each turn's edge lies on the next); while it is being wound only the turns
-  // laid so far show, the last one up to where its end has got to round the arm. Off-white linen with frayed edges and a
-  // little blood come through on the outside of the arm (where, from the contender's own place in the noise); matt
+  // laid so far show, the last one up to where its end has got to round the arm. Off-white linen with frayed edges; matt
   // (hkBand); dirt and a soaking go on it as on the rest of the arm.
   // Wounds (rig.js's c.wounds, set by B.wounds). Each is round a point in the bind pose (uWnd[4i].xyz) and reaches out
   // from it the way the blow went in (uWnd[4i+1].xyz, as far as its .w), over an ellipse of half width uWnd[4i].w
   // across the cut and half length uWnd[4i+2].w along it (uWnd[4i+2].xyz), its edge made ragged by the noise. uWnd[4i+3]
   // is how fresh it is (1 just made, 0 dried), how strong (a swim washes it out), whether it is a cut (1) or a hole, and
-  // its own place in the noise plus, in the fraction, how ragged. On cloth (vWnd up to 1; leather takes it less) the
-  // blood soaks in round a dark slit or hole, letting mostly red through and thick in the middle, so it shows on a light
-  // shirt and a dark tunic alike; on skin (vWnd 2) it is a thin red cut with a little blood round it. With Blood off in
-  // Settings (uBlood 0): a grey scuff round the tear on cloth, and nothing on skin. Fresh blood is a brighter red, drying
-  // to a dark brown. (Nothing shows more than 1.6 times its size out from its middle, even with the ragged edge, so
+  // its own place in the noise plus, in the fraction, how ragged. On cloth (vWnd up to 1; leather takes it less) that is
+  // a grey scuff round a small dark tear; on skin (vWnd 2) nothing: there is no blood in the game. (Nothing shows more than 1.6 times its size out from its middle, even with the ragged edge, so
   // everywhere else skips the noise: a body covered in wounds costs little more to draw.)
   // A hood lying on the back throws a soft shadow on the back round its edge, wider below it, where the light from
   // above throws it: darkest at the edge and gone 1.4 to 3 cm out (not along its top, which is under the rim). uHoodE is
@@ -1360,9 +1356,8 @@
     '  }',
     '  diffuseColor.rgb *= 1.0 - 0.42 * smoothstep(0.0, 0.25, hv) * (1.0 - smoothstep(0.0, mix(0.014, 0.03, smoothstep(0.35, 1.0, hv)), hd));',
     '}'].join('\n');
-  const WOUND_GLSL = ['if (uWndN > 0.5 && vWnd > 0.01) {',
-    '  bool wSk = vWnd > 1.5;',
-    '  float wS = 0.0, wC = 0.0, wF = 0.0;',
+  const WOUND_GLSL = ['if (uWndN > 0.5 && vWnd > 0.01 && vWnd < 1.5) {',
+    '  float wS = 0.0, wC = 0.0;',
     '  for (int i = 0; i < 8; i++) {',
     '    if (float(i) >= uWndN) break;',
     '    vec4 wA = uWnd[i * 4], wN = uWnd[i * 4 + 1], wU = uWnd[i * 4 + 2], wK = uWnd[i * 4 + 3];',
@@ -1373,21 +1368,15 @@
     '    if (wb > 1.6) continue;',
     '    vec3 wo = floor(wK.w) * vec3(0.37, 0.61, 0.17);',
     '    float wn = 0.6 * texture(uDirtN, vBP * 13.0 + wo).r + 0.4 * texture(uDirtN, vBP * 37.0 - wo.zxy).r;',
-    '    float we = wb * (wSk ? 1.8 : 1.0) + (wn - 0.5) * fract(wK.w) * 1.2;',
+    '    float we = wb + (wn - 0.5) * fract(wK.w) * 1.2;',
     '    float ws = wK.y * smoothstep(1.0, 0.5, we);',
-    '    float wc = wK.y * (wK.z > 0.5 ? smoothstep(wSk ? 0.0035 : 0.0055, wSk ? 0.0012 : 0.0022, wy) * smoothstep(0.85, 0.55, abs(wx) / wU.w) : smoothstep(0.009, 0.005, length(wq)));',
-    '    wS = max(wS, ws); wC = max(wC, wc); wF = max(wF, ws * wK.x);',
+    '    float wc = wK.y * (wK.z > 0.5 ? smoothstep(0.0055, 0.0022, wy) * smoothstep(0.85, 0.55, abs(wx) / wU.w) : smoothstep(0.009, 0.005, length(wq)));',
+    '    wS = max(wS, ws); wC = max(wC, wc);',
     '  }',
     '  if (wS + wC > 0.002) {',
-    '    float wFr = clamp(wF / max(wS, 0.001), 0.0, 1.0), wCl = wSk ? 0.0 : min(vWnd, 1.0);',
-    '    if (uBlood > 0.5) {',
-    '      vec3 wT = mix(vec3(0.5, 0.15, 0.11), vec3(0.75, 0.08, 0.06), wFr), wB = mix(vec3(0.075, 0.02, 0.015), vec3(0.2, 0.012, 0.01), wFr);',
-    '      if (wSk) { diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * wT, 0.6 * wS); diffuseColor.rgb = mix(diffuseColor.rgb, wB, 0.85 * wC); }',
-    '      else { diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb * wT, wB, 0.3 + 0.4 * smoothstep(0.4, 1.0, wS)), wS * wCl); diffuseColor.rgb = mix(diffuseColor.rgb, wB * 0.35, 0.85 * wC * wCl); }',
-    '    } else if (!wSk) {',
-    '      diffuseColor.rgb *= 1.0 - 0.28 * wS * wCl;',
-    '      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.025, 0.023, 0.021), 0.8 * wC * wCl);',
-    '    }',
+    '    float wCl = min(vWnd, 1.0);',
+    '    diffuseColor.rgb *= 1.0 - 0.28 * wS * wCl;',
+    '    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.025, 0.023, 0.021), 0.8 * wC * wCl);',
     '  }',
     '}'].join('\n');
   const BAND_GLSL = ['if (uBand.x + uBand.y > 0.001) {',
@@ -1403,14 +1392,6 @@
     '      float bFr = fract(bS), bW = fwidth(bS);',
     '      float lay = mix(0.82 + 0.18 * smoothstep(0.0, 0.6, bFr) - 0.3 * (1.0 - smoothstep(0.0, 0.07, bFr)), 0.9, clamp(bW * 3.0, 0.0, 1.0));',
     '      vec3 bC = vec3(0.6, 0.56, 0.46) * lay * (0.92 + 0.16 * bN.g);',
-    '      vec2 bD = vec2((bA - 1.2 - 0.8 * uDirtO.x) * 0.045, (bU - 0.3 - 0.4 * uDirtO.y) * 0.11);',
-    '      float bR = length(bD) / 0.021 + 0.5 * (bN.r - 0.5);',
-    '      if (bR < 1.6) {',
-    '        vec2 bM = texture(uDirtN, vBP * 23.0 - uDirtO).rg;',
-    '        bR += 0.55 * (bM.r - 0.5);',
-    '        float bBl = smoothstep(1.0, 0.8, bR);',
-    '        bC = mix(bC, vec3(0.2, 0.035, 0.025) * (0.85 + 0.3 * bM.g) * (1.0 - 0.4 * smoothstep(0.6, 0.95, bR)), 0.75 * bBl);',
-    '      }',
     '      diffuseColor.rgb = mix(diffuseColor.rgb, bC, inB); hkBand = inB;',
     '    }',
     '  }',
@@ -1728,7 +1709,7 @@
           .replace(/reflectedLight\.directDiffuse\s*\+=\s*irradiance\s*\*\s*BRDF_Lambert\(\s*material\.diffuseColor\s*\)\s*;/, '$&\n\t{ vec3 hv = normalize( directLight.direction + geometryViewDir ); float wk = uWet * vWet; reflectedLight.directDiffuse += directLight.color * ( RECIPROCAL_PI * ( vShine.x * ( 1.0 - 0.8 * max( hkDirt, hkBand ) ) + 0.3 * wk ) * pow( max( dot( geometryNormal, hv ), 1e-4 ), max( mix( vShine.y, 22.0, wk ), 1.0 ) ) * saturate( dot( geometryNormal, directLight.direction ) * 4.0 ) ); }');
       }
       sh.uniforms.uWet = m.userData.wet; sh.uniforms.uDirt = m.userData.dirt; sh.uniforms.uDirtO = m.userData.dirtO; sh.uniforms.uDirtN = { value: HK.noise3() }; sh.uniforms.uDirtFine = B.dirtU; sh.uniforms.uBand = m.userData.band; sh.uniforms.uBend = m.userData.bend; sh.uniforms.uClothOn = B.clothU; sh.uniforms.uHit = m.userData.hit;
-      sh.uniforms.uWnd = m.userData.wnd; sh.uniforms.uWndN = m.userData.wndN; sh.uniforms.uBlood = B.bloodU;
+      sh.uniforms.uWnd = m.userData.wnd; sh.uniforms.uWndN = m.userData.wndN;
       sh.uniforms.uHood = m.userData.hood; sh.uniforms.uHoodE = { value: HOOD_E }; sh.uniforms.uHem = m.userData.hem; sh.uniforms.uLeg = m.userData.leg; sh.uniforms.uHipT = m.userData.hipT;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 shine;\nattribute vec4 wear;\nattribute vec4 cloth;\nattribute float wnd;\nuniform vec4 uHem;\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying vec4 vCloth;\nvarying float vWnd;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShine = shine; vWet = wear.x; vDirt = wear.yzw; vBP = position; vCloth = cloth; vWnd = wnd;\n' + HEM_GLSL)
@@ -1736,7 +1717,7 @@
       // the dirt: once a spot is dirty enough it is covered, splotch by splotch as the noise allows, in the colour of
       // whichever kind of dirt it mostly is (lighter and darker by the noise's g), and its shine goes (hkDirt, which the
       // highlight above reads); then the soaking darkens dirt and all
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nuniform vec2 uHit;\nuniform vec4 uWnd[32];\nuniform float uWndN;\nuniform float uBlood;\nuniform vec2 uHood;\nuniform vec2 uHoodE[13];\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying float vWnd;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL + '\n' + CLOTH_GLSL)
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim;\nuniform float uWet;\nuniform vec3 uDirt;\nuniform vec3 uDirtO;\nuniform highp sampler3D uDirtN;\nuniform float uDirtFine;\nuniform vec2 uBand;\nuniform vec2 uHit;\nuniform vec4 uWnd[32];\nuniform float uWndN;\nuniform vec2 uHood;\nuniform vec2 uHoodE[13];\nvarying vec2 vShine;\nvarying float vWet;\nvarying vec3 vDirt;\nvarying vec3 vBP;\nvarying float vWnd;\nfloat hkDirt = 0.0;\nfloat hkBand = 0.0;\n' + DIRT_GLSL + '\n' + CLOTH_GLSL)
         .replace('#include <color_fragment>', ['#include <color_fragment>',
           // the cloth's detail (the slopes across the screen are taken here, outside any branch, where they are always right)
           'vec3 clPx = dFdx(vBP), clPy = dFdy(vBP), clSx = dFdx(-vViewPosition), clSy = dFdy(-vViewPosition);',
@@ -1830,17 +1811,15 @@
   };
   // shared with the animals (fauna.js)
   B.Builder = Builder; B.material = material;
+  B.fit = { headPt, thAt, HEAD_UP };          // (for locker.js: what goes on a head)
   // ---- the wounds (rig.js's c.wounds) into this body's shader (WOUND_GLSL): for each, where it is round in the bind pose
   // (its part's joint there, BIND, plus its own point: each part's frame in rig.js is the bind pose's left, up and
-  // forward turned with that part), which way the blow went in, along the cut, and how fresh and strong it is. Blood
-  // off in Settings, the shader draws scuffs instead (bloodU)
+  // forward turned with that part), which way the blow went in, along the cut, and how fresh and strong it is
   const WBONE = [CHEST, HIPS, UPR, FOR, UPL, FOL, THR, SHR, THL, SHL, HEAD];
-  B.bloodU = { value: 1 };
   B.wounds = function (body, c) {
     const W = c.wounds, u = body.mat.userData, n = W ? Math.min(W.length, 8) : 0;
     u.wndN.value = n;
     if (!n) return;
-    B.bloodU.value = HK.settings.blood ? 1 : 0;
     const A = u.wnd.value;
     for (let i = 0; i < n; i++) {
       const w = W[i], p = BIND[WBONE[w.part]];

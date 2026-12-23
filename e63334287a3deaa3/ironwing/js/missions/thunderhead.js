@@ -84,7 +84,7 @@
       at(146, () => {
         const l = lead(); if (l) IW.weather.strike(l.pos.clone().add(new V3(500, 700, 900)), true, 1.5);
         M.say('Hale', 'Those are not ours. Jets, from the west, and they are fast!');
-        bandits(2, new V3(4600, 150, 900), { kind: 'ejet', skill: 1.1 }); bandits(M.diff > 1 ? 3 : 2, new V3(600, 200, 5000));
+        bandits(2, new V3(4600, 150, 900), { kind: 'ejet', skill: 1.1 }); bandits(M.diff > 0 ? 3 : 2, new V3(600, 200, 5000));
       });
       at(214, () => M.say('Ferry One', 'Field in sight. Gear coming down. Keep them off us a minute longer.'));
     }

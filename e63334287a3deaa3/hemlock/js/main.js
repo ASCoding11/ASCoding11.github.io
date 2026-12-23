@@ -11,8 +11,8 @@
   const HK = window.HK, T = HK.TUNING, W = HK.World, M = HK.Match, UI = HK.UI, clamp = HK.clamp, damp = HK.damp, lerp = HK.lerp;
   const G = HK.Game = { paused: false, manual: false };
   const STEP = 1 / 60;
-  let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0;
-  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0;
+  let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0, lastSim = 0;
+  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0, seeC = null, seeK = 0;
   const keys = {}, edge = {};
   let mouseL = false, mouseR = false;
   // sprinting: W tapped twice (the second press within WW_GAP ms of the first) and kept held; letting go of W stops it
@@ -46,9 +46,11 @@
     let ql = HK.settings.quality;
     if (ql === 'auto') ql = autoQ();
     if (ql !== G.coverQ) { G.coverQ = ql; HK.Cover.build(scene, ql); }
-    W.lodNear = ql === 'low' ? 44 : ql === 'high' ? 110 : 80;
-    W.treeDetail(ql !== 'low'); W.waterDetail(ql !== 'low'); HK.Body.dirtDetail(ql !== 'low'); HK.Body.clothDetail(ql !== 'low'); W.litterDetail(ql === 'low' ? 0 : ql === 'high' ? 2 : 1); W.rockDetail(ql === 'low' ? 1 : 2); W.contactShade(ql !== 'low');
+    W.lodNear = ql === 'low' ? 38 : ql === 'high' ? 110 : 80;
+    W.treeDetail(ql !== 'low', !!q.post); W.waterDetail(ql !== 'low'); HK.Body.dirtDetail(ql !== 'low'); HK.Body.clothDetail(ql !== 'low'); W.litterDetail(ql === 'low' ? 0 : ql === 'high' ? 2 : 1); W.rockDetail(ql === 'low' ? 1 : 2); W.contactShade(ql !== 'low');
     HK.Body.hiDist = ql === 'low' ? 9 : ql === 'high' ? 26 : 16;
+    HK.Items.nearDist = ql === 'low' ? 5 : ql === 'high' ? 18 : 11;
+    HK.Fauna.layers = ql === 'low' ? 0 : ql === 'high' ? 9 : 6;
   };
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
@@ -56,7 +58,10 @@
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
 
-  G.init = function () {
+  // (in steps, each one said on the loading screen: ../loadscreen.js)
+  G.init = async function () {
+    const LS = window.LoadScreen, step = t => { LS.step(t); return LS.painted(); };
+    await step('Growing the forest');
     canvas = document.getElementById('gl');
     const q = quality();
     renderer = G.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.aa, powerPreference: 'high-performance' });
@@ -67,10 +72,13 @@
     camera = G.camera = new THREE.PerspectiveCamera(62, 1, 0.12, 900);
     HK.Sky.init(scene);
     W.init(); W.build(scene);
+    await step('Hiding weapons and supplies');
     HK.Items.build(scene); HK.Rig.build(scene); HK.FX.build(scene); HK.FX.buildExtras(scene); HK.Arena.build(scene);
+    await step('Waiting for daylight');
     G.applyQuality();
     resize();
     window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', G.hush);
     input();
     UI.init();
     UI.show('menu');
@@ -106,7 +114,7 @@
 
   // ------------------------------------------------------------------ matches
   G.startSolo = function (name) {
-    M.net = null; M.mode = 'solo'; G.paused = false;
+    M.net = null; M.mode = 'solo'; G.paused = false; G.hush();
     const seed = HK.params.has('seed') ? +HK.params.get('seed') : (Math.random() * 1e9) | 0;
     const n = HK.params.has('bots') ? clamp(+HK.params.get('bots'), 0, 11) : 11;
     const r = HK.rng(seed + 1), names = M.BOT_NAMES.slice().sort(() => r() - 0.5);
@@ -124,20 +132,27 @@
     endTimer = 0; G.endInfo = null; heroK = 0; heroT = 0;
     G.relock();
     // the first couple of matches: the essentials, while you wait on your stone
+    const show = !HK.params.has('test') || HK.params.has('card');
+    // the controls first (howto.js), and the tips once they are out of the way
+    if (show && M.phase === 'count') { G.howto(M.mode === 'online' ? 'count' : 'solo', firstTips); return; }
+    firstTips();
+  }
+  function firstTips() {
     const st = HK.settings;
     if ((st.tips || 0) < 2 && !HK.params.has('test')) {
       st.tips = (st.tips || 0) + 1; HK.saveSettings();
       const id = M.id, tips = HK.isTouch
         ? ['Hit swings. Block raises your guard: raise it just as a swing comes in and you parry.', 'Use picks things up and climbs trees. Log is the logbook: check it before you eat anything.', 'Map shows the fog wall. Stay inside it.']
         : ['Click to swing. Hold Shift (or the right button) to raise your guard: raise it just as a swing comes in and you parry.', 'Tap W twice and keep it held to sprint. E picks things up and climbs trees.', 'L is the logbook: check it before you eat anything. M shows the fog wall: stay inside it.'];
-      tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(HK.t(t)); }, 600 + i * 3400));
+      tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(HK.t(t), '', 4.6); }, 600 + i * 4400));
     }
   }
   G.enter = enter;
   G.again = function () { if (M.mode === 'online' && HK.Net.room) HK.Net.backToLobby(); else G.startSolo(G.lastName); };
   G.toMenu = function () {
     if (HK.Net.room) HK.Net.leave();
-    M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo'; G.paused = false;
+    G.howtoOff();
+    M.phase = 'menu'; M.chars.length = 0; M.animals.length = 0; M.me = null; M.net = null; M.mode = 'solo'; G.paused = false; G.hush();
     HK.Body.clear(scene);
     HK.Fauna.clear(scene);
     HK.Items.clear(); HK.FX.clear(); HK.Arena.clear(); HK.Combat.arrows.length = 0;
@@ -152,11 +167,15 @@
     HK.Net.join(name, code).then(() => { err.textContent = ''; }, e => { err.textContent = e && e.message ? HK.t(e.message) : HK.t('Could not connect.'); });
   };
   G.startOnline = function (bots) { HK.Net.hostStart(bots); };
+  // no sound while a solo match is paused (online it goes on behind the pause screen) or the page is out of sight
+  G.hush = () => HK.Sfx.hold(document.hidden || (G.paused && M.mode !== 'online' && M.phase !== 'menu'));
   G.pause = function (on) {
-    G.paused = on;
+    G.paused = on; G.hush();
     if (on) { document.getElementById('pauseNote').hidden = M.mode !== 'online'; UI.show('pause'); }
     else { UI.show(''); G.relock(); }
   };
+  // the match is over for you while the pause screen is up (net.js): nothing to go back to
+  G.closePause = function () { G.paused = false; G.hush(); endTimer = 0; G.endInfo = null; };
   G.relock = function () {
     if (HK.isTouch || UI.screen || UI.packOpen || M.phase === 'menu') return;
     try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { lookFree = true; }); } catch (e) { lookFree = true; }
@@ -180,9 +199,9 @@
       else if (c === 'KeyR') edge.eat = true;
       else if (c === 'KeyZ') edge.sleep = true;
       else if (c === 'KeyF') edge.heavy = true;
+      else if (UI.logOpen && (c === 'ArrowUp' || c === 'ArrowDown')) UI.logScroll(c === 'ArrowUp' ? -120 : 120);
       else if (c === 'KeyL' || c === 'ArrowUp') UI.toggleLog();
       else if (c === 'KeyM') UI.toggleMap();
-      else if (c === 'ArrowDown') UI.toggleLog(false);
       else if (c === 'ArrowLeft') UI.logFlip(-1);
       else if (c === 'ArrowRight') UI.logFlip(1);
       else if (/^Digit[1-4]$/.test(c) && me && me.alive) me.select(+c.slice(5) - 1);
@@ -210,7 +229,8 @@
     });
     canvas.addEventListener('wheel', e => {
       const me = M.me;
-      if (me && me.alive && !UI.screen) me.select((me.sel + (e.deltaY > 0 ? 1 : 3)) % 4);
+      if (UI.logOpen && !UI.screen) UI.logScroll(e.deltaY * (e.deltaMode === 1 ? 30 : 1));      // (the book, while it is open)
+      else if (me && me.alive && !UI.screen) me.select((me.sel + (e.deltaY > 0 ? 1 : 3)) % 4);
       e.preventDefault();
     }, { passive: false });
     document.addEventListener('pointerlockchange', () => {
@@ -240,6 +260,12 @@
       const scan = l => { for (const o of l) { if (o === me || !o.alive || o.hidden || (o.isAnimal && o.kind === 'deer')) continue; const dx = o.pos.x - me.pos.x, dz = o.pos.z - me.pos.z, d = Math.hypot(dx, dz); if (d < bd && Math.abs(HK.angDiff(Math.atan2(dx, dz), camYaw)) < 1.3) { bd = d; best = o; } } };
       scan(M.chars); scan(M.animals);
       if (best) { const ty = best.isAnimal ? best.J.sh.y : best.J.chest.y; inp.yaw = Math.atan2(best.pos.x - me.pos.x, best.pos.z - me.pos.z); inp.pitch = clamp(Math.atan2(ty - (me.pos.y + 1.3), Math.max(0.6, bd)), -1, 1); }
+    }
+    // a boar or a wolf right in front stands lower than a level swing: the blow goes down to it, whoever aims it
+    if (me.item !== 'bow' && !me.climb && (inp.pitch > -1.1) && (mouseL || tc.atk || edge.attack || edge.heavy || me.act.type === 'attack')) for (const o of M.animals) {
+      if (!o.alive || o.hidden || o.kind === 'deer') continue;
+      const dx = o.pos.x - me.pos.x, dz = o.pos.z - me.pos.z, d = Math.hypot(dx, dz);
+      if (d < 2.3 && Math.abs(HK.angDiff(Math.atan2(dx, dz), inp.yaw)) < 0.9) inp.pitch = Math.min(inp.pitch, clamp(-1.1 + (d - 0.9) * 0.45, -1.1, -0.45) + clamp(o.pos.y - me.pos.y, -0.4, 0.8) * 0.6);
     }
     inp.sprint = (wRun && !!keys.KeyW) || (tc.run && tc.mz > 0.6);
     inp.crouch = !!(keys.KeyC || keys.ControlLeft) || tc.crouch;
@@ -284,6 +310,7 @@
     if (M.stop > 0) { M.stop -= dt; scale = 0.06; }
     const running = M.phase !== 'menu' && !(G.paused && M.mode !== 'online');
     if (running && !G.manual) {
+      lastSim = performance.now();
       acc += dt * scale;
       let n = 0;
       // up to 8 steps a frame, so the game keeps real time down to about 8 frames a second before it slows
@@ -294,11 +321,21 @@
     if (endTimer > 0 && running) { endTimer -= dt; if (endTimer <= 0 && G.endInfo) UI.end(G.endInfo[0](), G.endInfo[1](), G.endInfo[2] && M.phase === 'play'); }
     render(dt, running && !G.manual ? acc / STEP : 1);
   }
+  // Online the match doesn't wait for a page that gets no frames (another tab in front, the window covered): the room's
+  // own timer (net.js) calls this twice a second, or once a second in the background, and it plays the time that has
+  // gone by without drawing it, up to two and a half seconds of it at a go. So you can still be hit, a host's bots still
+  // think, and nobody sees you leave.
+  G.background = function () {
+    const now = performance.now(), gap = now - lastSim;
+    if (G.manual || M.mode !== 'online' || M.phase === 'menu' || gap < 700) return;
+    lastSim = now; acc = 0; last = now;
+    for (let n = Math.min(150, Math.floor(gap / 1000 / STEP)); n > 0 && M.phase !== 'menu'; n--) sim(STEP);
+  };
   function frame(now) {
     requestAnimationFrame(frame);
-    const ms = now - last, dt = Math.min(0.1, ms / 1000 || 0);
+    const ms = now - last, dt = clamp(ms / 1000 || 0, 0, 0.1);
     last = now; frames++;
-    if (frames === 2) document.getElementById('loading').hidden = true;
+    if (frames === 2) window.LoadScreen.done();
     if (!G.manual && !HK.params.has('test')) G.watchFrames(ms);
     tick(dt);
   }
@@ -402,10 +439,15 @@
       const ts = W.ray(pivot.x, pivot.y, pivot.z, right.x, 0, right.z, side + 0.3, 0.12, 0.1, true);
       pivot.addScaledVector(right, Math.max(0, Math.min(side, ts - 0.3)));
     }
-    let d = W.ray(pivot.x, pivot.y, pivot.z, -dir.x, -dir.y, -dir.z, wantDist, 0.24, 0.1, true);
+    let d = W.ray(pivot.x, pivot.y, pivot.z, -dir.x, -dir.y, -dir.z, wantDist, 0.24, 0.1, 2);
+    // a tall stone at your back would press the lens against your head: the boom goes through it, and it fades from view
+    const see = W.raySee; if (see && (see === seeC || seeK < 0.05)) seeC = see;
+    seeK = damp(seeK, see && see === seeC ? 1 : 0, 12, dt); if (seeK < 0.01) { seeK = 0; seeC = null; }
+    W.seeThrough(seeC, seeK);
     d = Math.max(0.3, d - 0.1);
     camDist = d < camDist ? d : damp(camDist, d, 5, dt);
     camera.position.copy(pivot).addScaledVector(dir, -camDist);
+    W.watch(pivot);      // (no leaves between the lens and whoever it follows)
     // never under water (there is nothing drawn down there): over a pond or a flood the lens stays above the surface
     if (W.waterDepth(camera.position.x, camera.position.z) > 0) camera.position.y = Math.max(camera.position.y, W.levelAt(camera.position.x, camera.position.z) + 0.2);
     // the boom passes through tree trunks, but the lens never sits inside or right against one: it slides round
@@ -484,9 +526,11 @@
   function render(dt, alpha) {
     if (alpha == null) alpha = 1;
     updateCamera(dt, alpha);
+    if (M.phase === 'menu' || G.freeCam) W.watch(null);
     if (G.freeCam) { const f = G.freeCam; camera.position.set(f[0], f[1], f[2]); camera.lookAt(f[3], f[4], f[5]); camera.fov = f[6] || 40; camera.updateProjectionMatrix(); if (M.me) M.me.hidden = false; }
     const menu = M.phase === 'menu';
     HK.Sky.update(menu ? 45 : Math.max(0, M.time()), camera.position);
+    if (!menu && heroK > 0.01) { const w = M.byId(M.winner); if (w) HK.Sky.winner(heroK * heroK * (3 - 2 * heroK), w.pos, camera.position.x - w.pos.x, camera.position.z - w.pos.z); }
     HK.Arena.draw(camera.position, dt);
     HK.FX.fogView(menu ? null : M.zone, camera.position);
     const now = performance.now() / 1000;
@@ -510,6 +554,8 @@
     }
     HK.Sfx.listener(camera.position.x, camera.position.y, camera.position.z, viewYaw);
     HK.Sfx.tick(dt, HK.Sky.night, !menu);
+    // the music: none on the menu; it tightens over the last half minute before the fog moves and while it does (its own tune for a win)
+    const zn = M.zone; HK.Sfx.score(M.phase === 'play' && zn ? (zn.shrinking ? 1 : zn.nextIn > 0 ? clamp(1 - zn.nextIn / 30, 0, 1) : 0) : M.phase === 'count' ? 0 : -1);
   }
 
   // ------------------------------------------------------------------ test hooks (?test)
@@ -540,6 +586,6 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     // let the "Growing the forest" line paint before the land is built
-    setTimeout(() => { try { G.init(); } catch (e) { console.error(e); document.getElementById('loadT').textContent = /WebGL/i.test(e.message) ? HK.t('This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.') : HK.t('Something went wrong starting the game: {e}', { e: e.message }); } }, 30);
+    setTimeout(async () => { try { await G.init(); } catch (e) { console.error(e); window.LoadScreen.fail(/WebGL/i.test(e.message) ? HK.t('This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.') : HK.t('Something went wrong starting the game: {e}', { e: e.message })); } }, 30);
   });
 })();

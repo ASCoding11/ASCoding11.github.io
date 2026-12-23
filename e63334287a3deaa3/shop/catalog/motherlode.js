@@ -1,25 +1,18 @@
-// Idle Mine Tycoon: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Idle Mine Tycoon: its looks, not on sale yet. The game draws every one of them (motherlode/js/looks.js) and shows them to
+// captains; adding  live: true  below and running server-data.js puts them on sale (tycoon-looks.js).
 // Priced like Roblox tycoons; the price rows are in Robux (Roblox, in the app).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
   game: 'motherlode', name: 'Idle Mine Tycoon', prefix: 'ml', like: 'Roblox tycoons', bench: 'robux',
   prices: {
-    pickaxe: [99, 199, 299, 449, 699],
-    cart: [99, 199, 299, 449, 699],
     worker: [99, 199, 349, 499, 799],
+    cart: [99, 199, 299, 449, 699],
+    theme: [149, 249, 399, 599, 899],
     pet: [99, 199, 349, 499, 799]
   },
   slots: [
-    ['pickaxe', 'Pickaxes',
-      'c: Wooden Pick, Iron Pick, Stripe Handle Pick, Copper Pick | u: Candy Cane Pick, Bronze Pick, Crystal Tip Pick | r: Ruby Head Pick, Emerald Edge Pick' +
-      ' | e: Sapphire Swing Pick, Starlight Pick | l: Golden Sun Pick #FFC93C #7A5410'],
-    ['cart', 'Mine carts',
-      'c: Wooden Cart, Rusty Rolling Cart | u: Red Stripe Cart, Lantern Cart | r: Crystal Cart, Starry Night Cart | e: Rainbow Rail Cart' +
-      ' | l: Golden Treasure Cart #FFC93C #7A5410'],
-    ['worker', 'Worker outfits',
-      'c: Yellow Hard Hat Set, Dusty Overalls, Red Bandana Outfit | u: Lantern Belt Outfit, Blue Work Suit, Crystal Vest' +
-      ' | r: Starry Miner Cloak, Cavern Explorer Set | e: Gem Crown Outfit | l: Golden Foreman Suit #FFC93C #7A5410'],
-    ['pet', 'Pets',
-      'c: Cave Mole, Pebble Pup | u: Tiny Bat, Lantern Beetle | r: Crystal Fox, Sparkle Salamander | e: Gem Dragonling' +
-      ' | l: Golden Nugget Dragon #FFC93C #7A5410']
+    ['worker', 'Outfits', 'u: Cavern Explorer Set #A8743A #E8433A | e: Starry Miner Cloak #2B2F8A #FFE28A | l: Golden Foreman Suit #FFC93C #C0392B'],
+    ['cart', 'Minecarts', 'c: Red Stripe Cart #FF3F4F #FFFFFF | r: Starry Night Cart #23265C #FFE28A | l: Golden Treasure Cart #FFC93C #FF4F5E'],
+    ['theme', 'Mine colours', 'u: Candy Quarry #FF8AC4 #8FF0D0 | e: Dragon Forge #3A2230 #FF7A2F'],
+    ['pet', 'Pets', 'c: Cave Mole #7A5A48 #FF9AB0 | r: Crystal Fox #6FD8FF #FFFFFF | e: Gem Dragonling #22C58A #FF4F8B']
   ]
 });

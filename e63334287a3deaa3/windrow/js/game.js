@@ -91,7 +91,7 @@
   var capOpen = false;
   function isOpen(i) { return !!state.unlocked[i] || capOpen; }
   function openView() { return { unlocked: A.map(function (a, i) { return isOpen(i) ? 1 : 0; }) }; }
-  WR.buildGrid(state.unlocked);
+  WR.buildGrid(state.unlocked); WR.surf.init(renderer, !WR.fine);
   var world = WR.buildWorld(scene), vm = WR.buildViewModels(scene, state), fx = new WR.Fx(scene, 90), leaves = null;
   world.sun.shadow.autoUpdate = false;
   world.gates.forEach(function (G) { if (state.unlocked[G.def.area]) { G.open = G.target = 1; } });
@@ -114,7 +114,7 @@
     else { pay(w, 1); if (PLAN.gone) PLAN.gone(ar, how, idx, ctx); }   // a story's own way out of the garden (leaves.X.collect)
   }
   function applyQuality() {
-    var q = state.set.q;
+    var q = state.set.q; WR.surf.bumps(q !== 'low');
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q === 'high' ? 2 : q === 'medium' || touchDev ? 1.5 : 1));
     // nothing that casts a shadow moves, so the shadow map is drawn once and costs almost nothing after that: Medium gets it too
     world.sun.castShadow = q !== 'low'; world.blobs.visible = q === 'low'; world.sun.shadow.needsUpdate = true;
@@ -746,7 +746,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
     var ms = now - last, dt = Math.min(0.05, ms / 1000); last = now; frameN++;
-    if (document.hidden || dt <= 0) return;
+    if (document.hidden || dt <= 0) return; WR.surf.tick(now / 1000 % 3600);
     if (playing()) {
       update(dt); if (PLAN.animate) PLAN.animate(dt, ctx); draw();
       avgMs += (ms - avgMs) * 0.03;
@@ -760,6 +760,8 @@
     } else if (needRender) { draw(); }
     needRender = false;
   }
+  // the browser took the graphics card away and gave it back: draw the surfaces and the shadows again
+  canvas.addEventListener('webglcontextrestored', function () { WR.surf.redo(); world.sun.shadow.needsUpdate = true; needRender = true; });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { if (dirty || playing()) save(); Au.suspend(true); if (playing()) pause(); } else Au.suspend(false); });
   addEventListener('pagehide', function () { if (inGame) save(); });
   Au.vol = state.set.vol; world.bins.forEach(function (B) { B.heap.scale.y = 0.3 + (state.binFill || 0) * 0.9; });
@@ -768,7 +770,9 @@
   hudStatic(); titleText(); showOv(); world.refreshSigns(openView()); captainCheck();
   if (PLAN.onLoad) PLAN.onLoad(ctx);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { world.refreshSigns(openView()); });
-  requestAnimationFrame(frame);
+  // the title is up: draw the surfaces' pictures and let the driver build the garden's shaders, then start drawing
+  var t0 = performance.now();
+  (function wait() { if (WR.surf.more(scene, camera, inGame || performance.now() - t0 > 6000)) requestAnimationFrame(wait); else { last = performance.now(); requestAnimationFrame(frame); } })();
 
   // for the test scripts only (nothing in the game calls these)
   WR.test = { state: function () { return state; }, p: p, start: function () { resume(); }, hold: function (on) { mouseUse = !!on; }, key: function (c, on) { if (on) keys.add(c); else keys.delete(c); },

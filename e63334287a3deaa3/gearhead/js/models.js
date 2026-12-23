@@ -55,7 +55,7 @@
     super: { L: 4.5, W: 2.02, clr: 0.2, nose: 0.8, noseH: 0.36, hood: 0.66, belt: 0.72, deck: 0.92, tail: 0.15, tailH: 0.62, roof: 1.15, cab: [0.75, 0.0, -0.9, -1.95], wr: 0.35, wb: [1.45, -1.4], wing: true, intakes: true },
     hyper: { L: 4.75, W: 2.06, clr: 0.18, nose: 0.95, noseH: 0.32, hood: 0.6, belt: 0.66, deck: 0.86, tail: 0.1, tailH: 0.7, roof: 1.1, cab: [0.85, 0.15, -0.65, -1.9], wr: 0.36, wb: [1.55, -1.45], wing: 2, fin: true, intakes: true },
     concept: { L: 4.9, W: 2.0, clr: 0.22, nose: 1.1, noseH: 0.3, hood: 0.55, belt: 0.6, deck: 0.7, tail: 0.6, tailH: 0.55, roof: 1.05, cab: [1.1, 0.3, -0.7, -1.95], wr: 0.36, wb: [1.6, -1.5], glow: true, covers: true },
-    founder: { L: 4.8, W: 2.04, clr: 0.22, nose: 0.85, noseH: 0.38, hood: 0.7, belt: 0.74, deck: 0.88, tail: 0.2, tailH: 0.66, roof: 1.18, cab: [0.6, -0.1, -0.85, -1.9], wr: 0.36, wb: [1.55, -1.45], twinFin: true, wing: true }
+    founder: { L: 4.8, W: 2.04, clr: 0.22, nose: 0.85, noseH: 0.38, hood: 0.7, belt: 0.74, deck: 0.88, tail: 0.2, tailH: 0.66, roof: 1.18, cab: [0.6, -0.1, -0.85, -1.9], wr: 0.36, wb: [1.55, -1.45], wing: true }
   };
   M.BODIES = B;
 
@@ -120,31 +120,69 @@
   MK.linear = false;   // this game writes its colours straight to the screen (see THE LOOK)
   var SHAPE = {
     hatch: { kind: 'hatch', chrome: true, lamp: 'round', lip: false }, compact: { kind: 'compact' }, pickup: { kind: 'pickup' }, sedan: { kind: 'sedan' }, hothatch: { kind: 'hatch', lamp: 'slim', rear: 'round', lip: true, H: 1.42 },
-    suv: { kind: 'suv' }, coupe: { kind: 'coupe', lip: false }, muscle: { kind: 'muscle' }, offroad: { kind: 'offroad' }, exec: { kind: 'exec' }, gt: { kind: 'gt' }, convertible: { kind: 'convertible' },
-    super: { kind: 'super' }, hyper: { kind: 'hyper' }, concept: { kind: 'concept', glow: true }, founder: { kind: 'super', twinFin: true }
+    suv: { kind: 'suv', roofWing: true }, coupe: { kind: 'coupe', lip: false }, muscle: { kind: 'muscle' }, offroad: { kind: 'offroad', roofWing: true }, exec: { kind: 'exec' }, gt: { kind: 'gt' }, convertible: { kind: 'convertible' },
+    super: { kind: 'super' }, hyper: { kind: 'hyper' }, concept: { kind: 'concept', glow: true }, founder: { kind: 'hyper', founder: true }
   };
-  var SHINE = [{ r: 0.24, m: 0.12 }, { r: 0.3, m: 0.5 }, { r: 0.85, m: 0.0 }, { r: 0.12, m: 0.3, e: 0.12 }];   // gloss, metallic, matte, pearl
+  var SHINE = [{ r: 0.24, m: 0.12 }, { r: 0.34, m: 0.45, e: 0.3 }, { r: 0.85, m: 0.0 }, { r: 0.12, m: 0.3, e: 0.12 }];   // gloss, metallic, matte, pearl (e lifts the colour: metal reflects the sky instead of showing its own)
   var RIM = ['steel', 'five', 'multi', 'turbine', 'wire', 'dish'], TINT = ['#2b6f9e', '#1d4066', '#0c1424'];
   var carGeo = {}, wheelC = {}, carMat = null;
   M.reflect = null;    // the sky the paint and glass reflect, set by game.js once there is a renderer
   function carMaterial() { if (!carMat) { carMat = MK.mat({ env: 0.9, more: M.reflect ? { envMap: M.reflect } : {} }); } return carMat; }
+  // The Founder's Car: gold pinstripes over the black, a gold splitter and sills, light strips, and tail fins either side of the wing.
+  function founderTrim(put, c, b) {
+    var G = '#ffc828', GM = { r: 0.22, m: 0.6, e: 0.4 }, K = { r: 0.35, m: 0.2 }, i;
+    [-1, 1].forEach(function (s) {
+      var line = [], z0 = b.wb[1] + b.wr * 1.12 + 0.04, z1 = b.wb[0] - b.wr * 1.12 - 0.04; for (i = 0; i <= 10; i++) line.push(c.side(z0 + (z1 - z0) * i / 10, 0.47, s, 0.006));
+      put(MK.tube(line, 0.011, 5, { straight: true }), G, GM);
+      put(MK.at(MK.box(0.05, 0.05, 1.7, 0.015), s * (c.hw - 0.03), 0.17, 0.05), G, GM);
+      put(MK.at(MK.slab([[0, -0.06], [0.95, -0.06], [1.02, 0.24], [0.8, 0.24]], 0.035, 0.01), s * c.hw * 0.74, c.over(-1.6, s * c.hw * 0.74, 0)[1], -1.12, 0, Math.PI / 2), '#14161d', K);
+      put(MK.at(MK.box(0.04, 0.02, 0.24, 0.008), s * c.hw * 0.74, c.over(-1.6, s * c.hw * 0.74, 0)[1] + 0.243, -2.03), G, GM);
+    });
+    var lip = []; for (i = -6; i <= 6; i++) { var x = i / 6 * c.hw * 0.78, f = c.front(x, 0.2, -0.045); lip.push([x, 0.205, f.z]); } put(MK.tube(lip, 0.024, 6, { straight: true }), G, GM);
+  }
   function carShape(car, b, looks, col, detail) {
     var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, detail].join('|'); if (carGeo[k]) return carGeo[k];
     var light = looks.paint === 7 || col === '#f3efe6' || col === '#fff4e0' || col === '#f0f6ff', sc = car.id === 'founder' ? '#111318' : light ? '#2b2f3a' : '#f3efe6';
     var o = Object.assign({ L: b.L, W: b.W, wb: b.wb, wr: b.wr, detail: detail, paint: col, glass: TINT[looks.tint || 0], shine: SHINE[looks.finish || 0] }, SHAPE[car.body] || SHAPE.sedan);
     if (looks.stripe === 1) o.stripe = { c: sc, x: [-0.21, 0.21], w: 0.28 };
     if (looks.stripe === 2) o.flash = { c: sc };
-    if (looks.spoiler === 1) { o.lip = true; o.wing = 0; } if (looks.spoiler === 2 && !MK.CARS[o.kind].wing) o.wing = 1;
+    if (o.founder) { o.lower = o.roof = o.wingC = '#14161d'; if (looks.finish === 1) o.shine = { r: 0.2, m: 0.5, e: 0.36 }; if (!looks.stripe) o.stripe = null; }   // black below and on top, in whatever colour it is painted
+    var roofWing = looks.spoiler === 2 && o.roofWing;   // tall cars wear it over the back window, not across it
+    if (looks.spoiler === 1) { o.lip = true; o.wing = 0; } if (looks.spoiler === 2 && !roofWing && !MK.CARS[o.kind].wing) o.wing = 1;
     o.extra = function (put, c) {
-      if (o.twinFin) [-1, 1].forEach(function (s) { put(MK.at(MK.slab([[0, 0], [1.3, 0], [1.1, 0.16], [0.35, 0.10]], 0.04, 0.01), s * 0.42, c.topC(1.0) - 0.01, 1.95, 0, Math.PI / 2), '#15171d', { r: 0.4 }); });
+      if (roofWing) { var K = MK.CARS[o.kind], ry = K.H, rz = K.cab.z[2] * b.L / K.L; put(MK.at(MK.box(b.W * 0.72, 0.035, 0.42, 0.014), 0, ry + 0.09, rz - 0.12, 0.1), col, o.shine); [-1, 1].forEach(function (s) { put(MK.at(MK.box(0.05, 0.12, 0.2, 0.012), s * b.W * 0.26, ry + 0.03, rz - 0.02), '#15171d', { r: 0.5 }); }); }
+      if (o.founder) founderTrim(put, c, b);
       if (o.glow) { [-1, 1].forEach(function (s) { put(MK.at(MK.box(0.03, 0.035, b.L * 0.5, 0.012), s * (c.hw - 0.012), 0.24, 0.05), '#5ff6ff', { r: 0.4, e: 1 }); }); put(MK.at(MK.box(b.W * 0.62, 0.03, 0.04, 0.012), 0, c.topC(c.zR) - 0.05, c.zR - 0.02), '#5ff6ff', { r: 0.4, e: 1 }); }
     };
     return (carGeo[k] = MK.car(o));
   }
   function wheelShape(b, car, style, col, detail) {
-    var knob = car.body === 'offroad', k = [b.wr, style, style === 5 ? col : '', knob, detail].join('|');
-    return wheelC[k] || (wheelC[k] = MK.wheel({ r: b.wr, w: car.tier >= 5 ? 0.3 : 0.26, rim: RIM[style] || 'five', c: style === 5 ? col : style === 0 ? '#aeb8c4' : '#e3e9f2', knob: knob, detail: detail, sides: 1 }));
+    var knob = car.body === 'offroad', k = [b.wr, style, style === 5 ? col : '', car.id === 'founder', knob, detail].join('|');
+    return wheelC[k] || (wheelC[k] = MK.wheel({ r: b.wr, w: car.tier >= 5 ? 0.3 : 0.26, rim: RIM[style] || 'five', c: style === 5 ? col : car.id === 'founder' ? '#ffc828' : style === 0 ? '#aeb8c4' : '#e3e9f2', knob: knob, detail: detail, sides: 1 }));
   }
+
+  // Far off, a car is one shape (body, lights and wheels folded together, the plainest version of each) instead of seven.
+  var cars = [], farC = {}, farP = new THREE.Vector3();
+  function farShape(car, b, looks, col, style) {
+    var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, style].join('|'); if (farC[k]) return farC[k];
+    var S = carShape(car, b, looks, col, 0), wg = wheelShape(b, car, style, col, 0), list = [S.geo, S.tail];
+    [[b.wb[0], 1], [b.wb[0], -1], [b.wb[1], 1], [b.wb[1], -1]].forEach(function (p) { list.push(MK.at(wg.clone(), p[1] * (b.W / 2 - 0.15), b.wr, p[0], 0, p[1] < 0 ? Math.PI : 0)); });
+    return (farC[k] = MK.join(list));
+  }
+  /* lod(camera), once a frame: cars more than FAR metres away swap to that one shape (and back, a little nearer, so they
+     don't flicker at the line). At most two new shapes are folded a frame. userData.noFar keeps a car as it is. */
+  M.lod = function (camera) {
+    var FAR = M.lowCars ? 24 : 34, made = 0;
+    cars = cars.filter(function (g) {
+      if (!g.parent) return false;
+      var u = g.userData; if (u.noFar) return true;
+      var d = farP.setFromMatrixPosition(g.matrixWorld).distanceTo(camera.position), far = u.farOn ? d > FAR - 4 : d > FAR;
+      if (far === !!u.farOn) return true;
+      if (far && !u.farMesh) { if (made++ > 1) return true; u.farMesh = mesh(u.far(), carMaterial(), 0, 0, 0); g.add(u.farMesh); }
+      u.farOn = far; u.farMesh.visible = far; u.body.visible = !far; u.wheels.forEach(function (w) { w.piv.visible = !far; });
+      return true;
+    });
+  };
 
   /* car(id, looks, opts) -> Group (forward +z). looks: { paint (-1 = the car's own colour), finish, wheels, tint,
      stripe, spoiler } as saved per car. opts.colour overrides the paint (customer cars), opts.ghost makes it see-through. */
@@ -165,6 +203,7 @@
       var wm = mesh(wg, main, 0, 0, 0, !ghostM && detail > 0); if (p[1] < 0) wm.rotation.y = Math.PI; spin.add(wm); piv.add(spin); root.add(piv); wheels.push({ piv: piv, spin: spin, front: i < 2 });
     });
     root.userData.wheels = wheels; root.userData.body = body; root.userData.def = b; root.userData.car = car;
+    if (!ghostM) { root.userData.far = function () { return farShape(car, b, looks, col, wstyle); }; cars.push(root); }
     // a soft blob shadow under the car (always; real shadows add to it on higher settings)
     if (!opts.ghost && !opts.noBlob) root.add(M.blob(b.W + 0.6, b.L + 0.6));
     return root;
@@ -217,12 +256,14 @@
   var dark2 = null;
   function cap(r, len) { var k = 'cap' + r + ',' + len; return geoC[k] || (geoC[k] = new THREE.CapsuleGeometry(r, len, 4, 10)); }
   function sph(r, ws, hs, ts, tl) { var k = 's' + r + ',' + ws + ',' + (ts || 0) + ',' + (tl || 0); return geoC[k] || (geoC[k] = new THREE.SphereGeometry(r, ws, hs, 0, Math.PI * 2, ts || 0, tl || Math.PI)); }
-  M.person = function (kind, seed) {
-    var k = Object.assign({}, KIND[kind] || KIND.visitor);
+  /* look (the shop's outfits, looks.js) changes the player's colours and adds: stripe (a band down the shirt), hatKind
+     'helmet' | 'crown' | 'band' (a headset), glow (the whole suit shines a little), cape, sleeve, boots, badge (its colour). */
+  M.person = function (kind, seed, look) {
+    var k = Object.assign({}, KIND[kind] || KIND.visitor, look || {});
     if (seed != null && (kind === 'buyer' || kind === 'visitor')) { k.shirt = SHIRTS[seed % SHIRTS.length]; k.skin = SKINS[(seed >> 3) % SKINS.length]; k.hair = HAIRS[(seed >> 1) % HAIRS.length]; }
     var g = new THREE.Group(), P = {};
     // skin and shirt glow a touch, so faces stay warm in the toon shade instead of going grey-brown
-    var shirt = std(k.shirt, 0.75, 0, { emissive: k.shirt, emissiveIntensity: 0.08 }), pants = std(k.pants, 0.8), skin = std(k.skin, 0.6, 0, { emissive: k.skin, emissiveIntensity: 0.28 }), shoe = dark2 || (dark2 = std(0x2b2f3a, 0.7));
+    var shirt = std(k.shirt, 0.75, 0, { emissive: k.shirt, emissiveIntensity: k.glow ? 0.45 : 0.08 }), pants = k.glow ? std(k.pants, 0.8, 0, { emissive: k.glow, emissiveIntensity: 0.6 }) : std(k.pants, 0.8), skin = std(k.skin, 0.6, 0, { emissive: k.skin, emissiveIntensity: 0.28 }), shoe = k.boots ? std(k.boots, 0.7) : dark2 || (dark2 = std(0x2b2f3a, 0.7));
     var hairM = k.hair ? std(k.hair, 0.9) : null;
     function limb(r, h, m, x, y) { var piv = new THREE.Group(); piv.position.set(x, y, 0); var o = mesh(cap(r, h - 2 * r), m, 0, -h / 2, 0); piv.add(o); g.add(piv); return piv; }
     P.ll = limb(0.125, 0.72, pants, -0.13, 0.74); P.rl = limb(0.125, 0.72, pants, 0.13, 0.74);
@@ -251,11 +292,17 @@
       var vm = std(k.vest, 0.6);
       [-0.16, 0.16].forEach(function (x) { torso.add(mesh(box(0.2, 0.5, 0.05), vm, x, 0.06, 0.2, false)); torso.add(mesh(box(0.2, 0.05, 0.06), std(0xe8eef6, 0.2, 0.6), x, -0.06, 0.205, false)); });
     }
+    if (k.stripe) {   // a racing stripe, front and back, and a band on each sleeve
+      var sm = std(k.stripe, 0.6, 0, { emissive: k.stripe, emissiveIntensity: k.glow ? 0.8 : 0.1 });
+      torso.add(mesh(box(0.13, 0.52, 0.43), sm, 0.12, 0.08, 0, false));
+    }
+    if (k.cape) { var cp = mesh(box(0.62, 0.95, 0.05), std(k.cape, 0.8), 0, -0.12, -0.27, false); cp.rotation.x = 0.16; torso.add(cp); torso.add(mesh(cyl(0.2, 0.25, 0.09, 14), std(k.cape, 0.8), 0, 0.38, 0, false)); }
     if (k.tie) torso.add(mesh(box(0.08, 0.36, 0.03), std(k.tie, 0.5, 0.3), 0, 0.08, 0.215, false));
     if (kind === 'player') {   // a pocket patch on the tee
       torso.add(mesh(box(0.12, 0.1, 0.02), std(0xffffff, 0.8, 0, { emissive: 0xffffff, emissiveIntensity: 0.1 }), -0.13, 0.2, 0.2, false));
     }
     P.la = limb(0.095, 0.6, shirt, -0.33, 1.36); P.ra = limb(0.095, 0.6, shirt, 0.33, 1.36);
+    if (k.sleeve) [P.la, P.ra].forEach(function (l) { l.children[0].add(mesh(cyl(0.108, 0.108, 0.1, 12), std(k.sleeve, 0.6, 0, { emissive: k.sleeve, emissiveIntensity: k.glow ? 0.8 : 0.1 }), 0, -0.02, 0, false)); });
     P.la.children[0].add(mesh(sph(0.105, 10, 8), skin, 0, -0.31, 0.01, false)); P.ra.children[0].add(mesh(sph(0.105, 10, 8), skin, 0, -0.31, 0.01, false));
     if (k.clip) { var cb = mesh(box(0.34, 0.44, 0.04), std(0xb07a45, 0.8), 0.05, -0.42, 0.16, false); cb.add(mesh(box(0.28, 0.32, 0.01), std(0xffffff, 0.9), 0, -0.02, 0.025, false)); cb.rotation.x = -0.4; P.la.children[0].add(cb); }
     if (k.rag) P.ra.children[0].add(mesh(box(0.22, 0.08, 0.3), std(k.rag, 0.9), 0, -0.45, 0.05, false));
@@ -279,13 +326,22 @@
       [-1, 1].forEach(function (sx) { head.add(mesh(box(0.05, 0.12, 0.09), hairM, sx * 0.305, HY + 0.07, 0.06, false)); });
     }
     if (k.hat) {
-      var hm = std(k.hat, 0.6, 0, { emissive: k.hat, emissiveIntensity: 0.08 });
-      if (k.hard) { head.add(mesh(sph(0.36, 16, 8, 0, Math.PI / 2), hm, 0, HY + 0.06, 0)); var rim = mesh(cyl(0.41, 0.41, 0.04, 16), hm, 0, HY + 0.07, 0.02); head.add(rim); head.add(mesh(box(0.06, 0.06, 0.66), hm, 0, HY + 0.38, 0, false)); }
+      var hm = std(k.hat, 0.6, 0, { emissive: k.hat, emissiveIntensity: k.glow ? 0.5 : 0.08 });
+      if (k.hatKind === 'helmet') {   // a racing helmet with its visor pushed up: the face still shows
+        var hs = mesh(sph(0.39, 18, 12, 0, Math.PI * 0.55), hm, 0, HY + 0.03, -0.035); hs.rotation.x = -0.5; head.add(hs);
+        [-1, 1].forEach(function (s) { var ck = mesh(sph(0.16, 10, 8), hm, s * 0.29, HY - 0.1, 0.05); ck.scale.set(0.5, 1.1, 1.1); head.add(ck); });
+        var vz = mesh(box(0.5, 0.15, 0.06), k.glow ? std(k.stripe, 0.4, 0, { emissive: k.stripe, emissiveIntensity: 0.7 }) : glass(1), 0, HY + 0.36, 0.24, false); vz.rotation.x = -0.8; head.add(vz);
+        head.add(mesh(box(0.12, 0.03, 0.6), std(k.stripe || 0xffffff, 0.6), 0, HY + 0.42, -0.12, false));
+      } else if (k.hatKind === 'crown') {
+        head.add(mesh(sph(0.345, 16, 8, 0, Math.PI / 2.05), hairM || hm, 0, HY + 0.03, -0.02));
+        head.add(mesh(cyl(0.3, 0.27, 0.16, 16), hm, 0, HY + 0.33, 0));
+        for (var ci = 0; ci < 6; ci++) { var ca = ci / 6 * Math.PI * 2; head.add(mesh(cyl(0.012, 0.065, 0.17, 6), hm, Math.sin(ca) * 0.25, HY + 0.47, Math.cos(ca) * 0.25)); head.add(mesh(sph(0.035, 6, 5), std(ci % 2 ? 0xff2f5b : 0x2fc8ff, 0.4), Math.sin(ca) * 0.25, HY + 0.57, Math.cos(ca) * 0.25, false)); }
+      } else if (k.hard) { head.add(mesh(sph(0.36, 16, 8, 0, Math.PI / 2), hm, 0, HY + 0.06, 0)); var rim = mesh(cyl(0.41, 0.41, 0.04, 16), hm, 0, HY + 0.07, 0.02); head.add(rim); head.add(mesh(box(0.06, 0.06, 0.66), hm, 0, HY + 0.38, 0, false)); }
       else {   // a cap: a dome, a button, a front panel and a curved peak
         head.add(mesh(sph(0.345, 16, 8, 0, Math.PI / 2.05), hm, 0, HY + 0.05, -0.01));
         head.add(mesh(sph(0.04, 8, 6), hm, 0, HY + 0.39, -0.01, false));
         var peak = mesh(cyl(0.22, 0.22, 0.035, 16, 1), hm, 0, HY + 0.08, 0.29); peak.scale.set(1, 1, 0.7); peak.rotation.x = 0.12; head.add(peak);
-        if (kind === 'player') { var badge = mesh(cyl(0.05, 0.05, 0.02, 14), std(0xff2f5b, 0.6, 0, { emissive: 0xff2f5b, emissiveIntensity: 0.1 }), 0, HY + 0.22, 0.31, false); badge.rotation.x = Math.PI / 2 - 0.55; head.add(badge); }
+        if (kind === 'player') { var bc = k.badge || 0xff2f5b, badge = mesh(cyl(0.05, 0.05, 0.02, 14), std(bc, 0.6, 0, { emissive: bc, emissiveIntensity: 0.1 }), 0, HY + 0.22, 0.31, false); badge.rotation.x = Math.PI / 2 - 0.55; head.add(badge); }
       }
     } else if (hairM) {   // a soft hair cap with a swept fringe
       head.add(mesh(sph(0.345, 16, 8, 0, Math.PI / 2.05), hairM, 0, HY + 0.03, -0.02));
@@ -328,6 +384,66 @@
     var sh = lean * 0.3;
     P.la.position.set(-0.33, 1.36 + bob, sh + twist * 0.3); P.ra.position.set(0.33, 1.36 + bob, sh - twist * 0.3);
     P.head.position.set(sway * -0.5, 1.62 + bob, lean * 0.55); P.head.rotation.set(headX + lean * 0.25, headY - twist * 0.4, 0);
+  };
+
+  /* A pet (the shop's looks, looks.js): a small animal that trots after you. o: c, belly, tip (colours), ear 'round' |
+     'point' | 'flop', tail 'bushy' | 'thin' | 'stub', stripes, robot (built from boxes, with a lamp), glow, size, long (legs). */
+  M.pet = function (o) {
+    var g = new THREE.Group(), body = new THREE.Group(), gl = o.glow ? { emissive: o.glow, emissiveIntensity: 0.5 } : null, c = std(o.c, 0.8, 0, gl), b = std(o.belly, 0.8, 0, gl), eye = FACE.eye, leg = o.long || 0.22; g.add(body);
+    var fur = new THREE.Group(); body.add(fur);
+    function ball(m, x, y, z, sx, sy, sz, to) { var q = mesh(sph(1, 12, 9), m, x, y, z); q.scale.set(sx, sy, sz); (to || fur).add(q); return q; }
+    if (o.robot) { fur.add(mesh(box(0.44, 0.4, 0.78), c, 0, leg + 0.24, 0)); fur.add(mesh(box(0.46, 0.1, 0.5), b, 0, leg + 0.26, 0, false)); fur.add(mesh(box(0.2, 0.06, 0.3), std(o.tip, 0.4, 0, { emissive: o.tip, emissiveIntensity: 0.8 }), 0, leg + 0.45, 0, false)); }
+    else { ball(c, 0, leg + 0.24, 0, 0.25, 0.24, 0.42); ball(b, 0, leg + 0.18, 0.15, 0.19, 0.2, 0.28); if (o.stripes) [-0.2, -0.02, 0.16].forEach(function (z) { ball(std(o.stripes, 0.8), 0, leg + 0.27, z, 0.235 - Math.abs(z) * 0.12, 0.225, 0.035); }); }
+    var head = new THREE.Group(); head.position.set(0, leg + 0.52, 0.42); body.add(head);
+    if (o.robot) {
+      head.add(mesh(box(0.42, 0.36, 0.38), c, 0, 0, 0)); head.add(mesh(box(0.34, 0.2, 0.04), std(0x1b2033, 0.6), 0, 0.03, 0.19, false)); head.add(mesh(box(0.2, 0.12, 0.14), b, 0, -0.12, 0.22, false));
+      [-1, 1].forEach(function (s) { head.add(mesh(box(0.08, 0.09, 0.03), std(o.tip, 0.4, 0, { emissive: o.tip, emissiveIntensity: 0.9 }), s * 0.09, 0.04, 0.21, false)); var fe = mesh(box(0.1, 0.24, 0.06), b, s * 0.23, 0.08, 0); fe.rotation.z = s * -0.2; head.add(fe); });
+      head.add(mesh(cyl(0.015, 0.015, 0.2, 5), grey, 0, 0.27, 0, false)); head.add(mesh(sph(0.045, 8, 6), std(o.tip, 0.4, 0, { emissive: o.tip, emissiveIntensity: 0.9 }), 0, 0.38, 0, false));
+    } else {
+      ball(c, 0, 0, 0, 0.24, 0.22, 0.22, head); ball(b, 0, -0.06, 0.18, 0.12, 0.09, 0.11, head); ball(eye, 0, -0.02, 0.29, 0.045, 0.035, 0.03, head);
+      [-1, 1].forEach(function (s) {
+        ball(eye, s * 0.1, 0.05, 0.185, 0.045, 0.06, 0.03, head); ball(FACE.shine, s * 0.1 + 0.015, 0.075, 0.212, 0.014, 0.016, 0.01, head);
+        if (o.ear === 'point') { var e = mesh(cyl(0.005, 0.1, 0.2, 4), c, s * 0.14, 0.25, 0); e.rotation.y = Math.PI / 4; head.add(e); }
+        else if (o.ear === 'flop') { var f = ball(std(o.tip, 0.8, 0, gl), s * 0.23, 0.02, 0.02, 0.055, 0.16, 0.09, head); f.rotation.z = s * 0.25; }
+        else ball(c, s * 0.17, 0.18, 0, 0.09, 0.09, 0.05, head);
+      });
+    }
+    var tail = new THREE.Group(); tail.position.set(0, leg + 0.32, -0.38); body.add(tail);
+    if (o.tail === 'bushy') { ball(c, 0, 0.06, -0.24, 0.12, 0.12, 0.3, tail); ball(std(o.tip, 0.8, 0, gl), 0, 0.1, -0.48, 0.09, 0.09, 0.13, tail); }
+    else if (o.tail === 'thin') { var th = mesh(cyl(0.04, 0.055, 0.5, 8), c, 0, 0.2, -0.12); th.rotation.x = -0.5; tail.add(th); ball(std(o.tip, 0.8, 0, gl), 0, 0.44, -0.25, 0.055, 0.07, 0.055, tail); }
+    else ball(b, 0, 0.02, -0.06, 0.09, 0.09, 0.09, tail);
+    var legs = [[-0.13, 0.24], [0.13, 0.24], [-0.13, -0.24], [0.13, -0.24]].map(function (q) { var p = new THREE.Group(); p.position.set(q[0], leg + 0.1, q[1]); p.add(mesh(cyl(0.06, 0.065, leg + 0.1, 8), c, 0, -(leg + 0.1) / 2, 0)); body.add(p); return p; });
+    M.bake(fur); M.bake(head); M.bake(tail); g.add(M.blob(0.8, 1)); g.scale.setScalar(o.size || 1.3);
+    g.userData = { body: body, head: head, tail: tail, legs: legs, ph: 0, sit: 0 };
+    return g;
+  };
+  // moving 0..1: it trots; standing still it sits back and looks about
+  M.animatePet = function (p, dt, moving, t) {
+    var u = p.userData; u.ph += dt * (4 + 12 * moving); var s = Math.sin(u.ph), a = 0.75 * moving;
+    u.legs.forEach(function (l, i) { l.rotation.x = (i === 0 || i === 3 ? s : -s) * a; });
+    u.body.position.y = Math.abs(Math.cos(u.ph)) * 0.07 * moving; u.sit += ((moving < 0.08 ? 1 : 0) - u.sit) * Math.min(1, dt * 5);
+    u.body.rotation.x = -0.3 * u.sit; u.head.rotation.x = 0.28 * u.sit; u.head.rotation.y = Math.sin(t * 0.8) * 0.4 * u.sit;
+    u.tail.rotation.y = Math.sin(t * (moving > 0.1 ? 9 : 3.4)) * 0.4;
+  };
+
+  // take a person or a pet out of the scene for good, and free the shapes that were folded just for it (the shared ones stay)
+  /* A person you never lose behind a building. Buildings are drawn first (M.solid), then this flat blue copy of the
+     person, only where something already drawn is in front of them, then everything else as usual. A copy counts as half
+     a metre nearer than it is, and stops at the shins, so a floor or a doorstep never tints the feet. */
+  var GHOST = new THREE.MeshBasicMaterial({ color: 0x2f6bff, depthFunc: THREE.GreaterDepth, depthWrite: false });
+  GHOST.onBeforeCompile = function (s) {
+    s.vertexShader = 'varying float vGy;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vGy = (modelMatrix * vec4(transformed, 1.0)).y;\n vec4 gNear = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 0.5 / max(1.0, length(mvPosition.xyz))), 1.0);\n gl_Position.z = gNear.z / gNear.w * gl_Position.w;');
+    s.fragmentShader = 'varying float vGy;\n' + s.fragmentShader.replace('void main() {', 'void main() {\n if (vGy < 0.4) discard;');
+  };
+  M.ghost = function (p) {
+    var ms = []; p.traverse(function (o) { if (o.isMesh && !o.userData.blob && !o.material.transparent) ms.push(o); });
+    ms.forEach(function (o) { var c = new THREE.Mesh(o.geometry, GHOST); c.renderOrder = -1; c.userData.ghost = true; o.add(c); });
+    return p;
+  };
+  M.solid = function (g) { g.traverse(function (o) { if (o.isMesh && !o.material.transparent) o.renderOrder = -2; }); return g; };
+  M.drop = function (g) {
+    if (g.parent) g.parent.remove(g);
+    var shared = new Set(Object.keys(geoC).map(function (k) { return geoC[k]; })); g.traverse(function (o) { if (o.isMesh && !shared.has(o.geometry)) o.geometry.dispose(); });
   };
 
   // slacking poses, laid over the walk cycle: 'sit' (on a bench), 'nap' (sitting on the ground, head down),

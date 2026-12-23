@@ -221,22 +221,12 @@
       if (POND) { g.fillStyle = '#5f93a0'; g.beginPath(); g.arc(X(POND.x), Z(POND.z), POND.r * s, 0, 7); g.fill(); }
     },
     draw: function (ctx) {
-      var B = ctx.B, glow = ctx.glow, q = ctx.rng(31 + WEEK % 97), n;
+      var B = ctx.B, glow = ctx.glow, q = ctx.rng(31 + WEEK % 97);
       // the cottage plot: grass, the house, a few trees round it
-      B.box(ccx, 0.02, ccz, spare.x1 - spare.x0 - 0.5, 0.04, spare.z1 - spare.z0 - 0.5, '#7f9a52');
+      B.as('grass').box(ccx, 0.01, ccz, spare.x1 - spare.x0 - 0.5, 0.02, spare.z1 - spare.z0 - 0.5, '#6f9444', 0, 0).as();
       ctx.house(B, glow, HOUSE, [], pick([{ wall: '#efe4cc', roof: '#6d6f74', roof2: '#5d5f63', door: '#7a2f2a' }, { wall: '#e8d6b8', roof: '#a4543a', roof2: '#93482f', door: '#35604a' }, { wall: '#f2ece0', roof: '#4f5a63', roof2: '#434d55', door: '#2f4f6e' }]));
-      var canopy = ctx.plan.canopy;
-      [[spare.x0 + 1.6, spare.z0 + 1.6], [spare.x1 - 1.6, spare.z1 - 1.6], [spare.x0 + 1.6, spare.z1 - 1.6]].forEach(function (p, ti) {
-        var s = 0.8 + q() * 0.3;
-        B.cyl(p[0], 1.6 * s, p[1], 0.2 * s, 0.32 * s, 3.2 * s, '#5a4634', 5);
-        B.ball(p[0], 4.2 * s, p[1], 2 * s, 1.8 * s, 2 * s, canopy[ti % canopy.length], 8);
-      });
-      if (POND) {
-        B.cyl(POND.x, 0.16, POND.z, POND.r, POND.r + 0.12, 0.32, '#a69e8e', 30);
-        var water = new THREE.Mesh(new THREE.CircleGeometry(POND.r - 0.1, 28), new THREE.MeshLambertMaterial({ color: ctx.lin('#4f8a92'), emissive: ctx.lin('#1c3d45') }));
-        water.rotation.x = -Math.PI / 2; water.position.set(POND.x, 0.27, POND.z); ctx.scene.add(water);
-        for (n = 0; n < 8; n++) { var pa = q() * 6.28, pr = q() * (POND.r - 0.7); B.cyl(POND.x + Math.cos(pa) * pr, 0.285, POND.z + Math.sin(pa) * pr, 0.24 + q() * 0.18, 0.24, 0.02, '#4f8a3a', 9); }
-      }
+      [[spare.x0 + 1.6, spare.z0 + 1.6], [spare.x1 - 1.6, spare.z1 - 1.6], [spare.x0 + 1.6, spare.z1 - 1.6]].forEach(function (p, ti) { ctx.tree(B, p[0], p[1], 0.8 + q() * 0.3, ti + 40); });
+      if (POND) ctx.pond(B, ctx.scene, POND.x, POND.z, POND.r, { color: '#a69e8e', seed: 11 + WEEK % 40, lilies: 10 });
     },
     onLoad: function (ctx) {
       if (ctx.state.story.week !== WEEK) { ctx.state.story.week = WEEK; ctx.changed(); }

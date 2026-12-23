@@ -10,19 +10,20 @@
   const at = t => C0.clone().addScaledVector(FD, FS * t);
   let G = null;
   IW.missions.register({
-    id: 'blackwater', num: 6, title: 'Black Water', kind: 'Night strike', mood: 'night',
+    id: 'blackwater', num: 6, strike: true, title: 'Black Water', kind: 'Night strike', mood: 'night',
     line: 'Two tankers, running dark. Find them by moonlight and sink them.',
     briefing: [
       'The aircraft that cut through us over Kalder Reef were jets, and jets drink fuel. The enemy has two fleet tankers left to carry it, and tonight they are at sea, eleven kilometres north of us, with two destroyers and no lights.',
       'You launch by moonlight with two bombs and eight rockets. A tanker is a big, slow, soft target, but she takes more than one hit: put a bomb into her and finish her with rockets, or come back for more.',
       'Their gunners will see your exhaust before you see them: the tracer will show you where the ships are. Once the first tanker is burning, the whole sea will be lit, and their night fighters will come to the fire.',
-      'The Resolute will show her deck lights for you when you come home. Hold L and the landing officer will bring you in.'
+      IW.byTouch('The Resolute will show her deck lights for you when you come home. Hold L and the landing officer will bring you in.',
+        'The Resolute will show her deck lights for you when you come home. Hold Land and the landing officer will bring you in.')
     ],
     loadout: { bombs: 2, rockets: 8 },
     medals: [
       { text: 'Sink a destroyer too', ok: (s, M) => M.isDone('dd') },
       { text: 'Bring both wingmen home', ok: s => s.wingLost === 0 },
-      { text: 'Finish in under 14 minutes', ok: s => s.time < 840 }
+      { text: 'Finish in under 9 minutes', ok: s => s.time < 540 }
     ],
     build(M, data) {
       const t = data.time || 0, c = at(t);

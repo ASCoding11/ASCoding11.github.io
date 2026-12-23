@@ -1,0 +1,112 @@
+/* WWII Frontline: Warzone: computer soldiers that fill the sides (js/mp.js loads before this; Warzone only).
+
+   The room's host turns them on ("Computer soldiers", on his node as `bt`); a match keeps how many a side in `round.bt`, and each side has
+   that many less its players: one leaves when a player comes in and is back when he goes. They count like anybody: score, table, feed.
+   ONE PAGE RUNS THEM: the judge's (mp.js: the oldest player in the match with the game in front of him). It thinks for them, says ten times a
+   second where they are (`b` on its own node, one row a bot, `bc` its time), and says whom they hit and when one falls. Everybody, that page
+   too, draws them from those rows as it draws players (mp.js take: entries in its `bots`, kept apart from the players), so they move, fire and fall by the same
+   code. When the judge goes, the next one takes them on from the last rows it had.
+   A bot is a fair match for a new player: it sees what a man there could see, in front of it, takes a moment before it fires, and misses more
+   with distance and at someone moving or low. The numbers are in MO.TUNE.bots. Its name begins with "Bot": nobody should take it for a person. */
+(function () {
+  'use strict';
+  const MO = window.MO, MP = MO && MO.mp; if (!MP || !MP.forBots) return;
+  const X = MP.forBots, Net = MP.net, clamp = MO.clamp, r2 = (v) => Math.round(v * 100) / 100, R = Math.random;
+  const TB = (MO.TUNE = MO.TUNE || {}).bots = {
+    send: 100,                      // milliseconds between their rows
+    walk: 3.2, run: 4.6,            // metres a second: with someone in sight or near, and otherwise
+    see: 70, near: 9,               // how far they see in front of them, and how near they notice you behind them
+    react: [0.55, 1.0],             // seconds from seeing somebody to the first round
+    turn: 5.5,                      // how fast they come round to an aim (radians a second, at most)
+    smg: { d: 22, gap: 0.13, burst: [3, 6], rest: [0.45, 1.0], hit: 0.62, fall: 42 },      // damage; seconds between rounds, rounds in a burst, between bursts; the chance to hit up close, and the distance at which it is about a third of that
+    rifle: { d: 52, gap: 0.9, burst: [1, 2], rest: [0.8, 1.5], hit: 0.7, fall: 80 },
+    regen: [6, 14]                  // seconds unhurt before health comes back, and how much a second
+  };
+  // (measured, someone standing still in the open: down in 3.5 s at 6 m, 6 s at 30 m, 10 s at 50 m with the Thompson; 4.5 to 6.5 s with the rifle)
+  const NAMES = ['Reed', 'Walsh', 'Novak', 'Hayes', 'Doyle', 'Brandt', 'Quinn', 'Marsh'];      // 0 to 3 are side 0's, 4 to 7 side 1's
+  const B = MP.bots = { list: [], on: () => { const r = X.round(); return !!(r && r.bt); }, name: (i) => 'Bot ' + NAMES[i] };
+  const range = (a) => a[0] + R() * (a[1] - a[0]), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  let sentAt = 0, mineT = -1e9, roundId = '';
+
+  /* everybody a bot could fight, where he is now: the players from the room, you, and the other bots */
+  function men() {
+    const L = [], P = MO.player; if (MP.state === 'match') L.push({ uid: Net.uid, tm: MP.me.tm, x: P.pos.x, y: P.pos.y, z: P.pos.z, up: P.alive && !X.safe(), low: P.crouchK > 0.5 || P.proneK > 0.5, sp: Math.hypot(P.vel.x, P.vel.z) });
+    for (const [uid, o] of Net.others) { if (!X.inMatch(o) || !Net.live(o)) continue; const s = o.snaps[o.snaps.length - 1], q = o.snaps[o.snaps.length - 2]; if (!s) continue;
+      L.push({ uid: uid, tm: o.tm, x: s.x, y: s.y, z: s.z, up: !!(o.f & 16), low: !!(o.f & 3), sp: q && s.t > q.t ? Math.hypot(s.x - q.x, s.z - q.z) / (s.t - q.t) * 1000 : 0 }); }
+    for (const b of B.list) L.push({ uid: b.uid, tm: b.tm, x: b.x, y: b.y, z: b.z, up: b.up && b.safeT <= 0, low: b.low, sp: b.sp, bot: b });
+    return L;
+  }
+  const make = (i, tm) => ({ i: i, uid: 'b' + i, tm: tm, x: 0, y: 0, z: 0, yaw: 0, pitch: 0, hp: 100, up: false, low: false, sp: 0, gun: i % 4 === 1 ? 1 : 0, sn: 0, ex: 0, ey: 0, ez: 0, life: 0, k: 0, d: 0,
+    backT: R() * 1.5, safeT: 0, hurtT: 9, foe: '', seeT: 0, wait: 0, shots: 0, fireT: 0, lookT: R() * 0.4, path: null, pathT: 0, side: 1, sideT: 0, lastX: 0, lastZ: 0, stuck: 0, seenX: 0, seenZ: 0, seenT: -99, aimT: 0 });
+
+  /* who should be here: each side's bots, by their number. A judge who has just taken over begins from what the room last said of them. */
+  function roster() {
+    const r = X.round(), n = [0, 0]; n[MP.me.tm]++; for (const o of Net.others.values()) if (X.inMatch(o) && Net.here(o)) n[o.tm]++;
+    for (let t = 0; t < 2; t++) for (let j = 0; j < 4; j++) { const i = t * 4 + j, want = j < r.bt - n[t], at = B.list.findIndex((b) => b.i === i);
+      if (!want) { if (at >= 0) B.list.splice(at, 1); continue; } if (at >= 0) continue;
+      const b = make(i, t), o = X.bots.get(b.uid), s = o && o.snaps[o.snaps.length - 1];
+      if (s) { b.x = s.x; b.y = s.y; b.z = s.z; b.yaw = s.h; b.up = !!(o.f & 16); b.hp = o.hp || 100; b.life = o.life; b.sn = Math.max(0, o.sn); b.k = o.k; b.d = o.d; b.backT = b.up ? 0 : 3; } B.list.push(b); }
+  }
+  function comeIn(b, L) { const p = X.spawnAt(b.tm, L.filter((m) => m.up && m.tm !== b.tm)); b.x = p.x; b.z = p.z; b.y = 0; b.yaw = p.yaw; b.pitch = 0; b.hp = 100; b.up = true; b.life++; b.safeT = X.TV.protect; b.path = null; b.pathT = 0; b.foe = ''; b.seenT = -99; b.hurtT = 9; }
+  const eye = (b) => b.y + (b.low ? 1.1 : 1.6);
+  const clear = (b, m) => MO.phys.los(b.x, eye(b), b.z, m.x, m.y + (m.low ? 0.7 : 1.25), m.z);
+  /* the one it goes for: the nearest it can see in front of it, or right behind it; it keeps the one it has unless another is much nearer */
+  function look(b, L) {
+    let best = null, bd = 1e9; for (const m of L) { if (!m.up || m.tm === b.tm) continue; const dx = m.x - b.x, dz = m.z - b.z, d = Math.hypot(dx, dz), off = Math.abs(wrap(Math.atan2(-dx, -dz) - b.yaw));
+      if (d > TB.see || (off > 1.25 && d > (m.sp > 4 ? TB.near * 1.6 : TB.near) && b.hurtT > 1.5)) continue; const w = m.uid === b.foe ? d * 0.65 : d; if (w >= bd || !clear(b, m)) continue; best = m; bd = w; }
+    if (best) { if (b.foe !== best.uid) { b.foe = best.uid; b.wait = range(TB.react); b.shots = 0; b.fireT = 0; } b.seenX = best.x; b.seenZ = best.z; b.seenT = MO.time; } else b.foe = '';
+    return best;
+  }
+  /* where to go when nobody is in sight: where he last saw one, or towards the nearest of the others (not straight to him: a little to one side) */
+  let searched = false; function plan(b, L) {
+    if (searched) return; searched = true; let x, z; const H = MP.hold && MP.hold.on() ? MP.hold : null, g = H && (MO.time - b.seenT > 6 || R() < 0.65) ? H.goal(b, B.list) : null; if (g) { x = g.x; z = g.z; } else if (MO.time - b.seenT < 6) { x = b.seenX; z = b.seenZ; b.seenT = -99; } else { let m = null, bd = 1e9; for (const q of L) if (q.up && q.tm !== b.tm) { const d = Math.hypot(q.x - b.x, q.z - b.z) * (0.8 + R() * 0.5); if (d < bd) { bd = d; m = q; } }
+      const e = m || { x: 0, z: 0 }, w = Math.min(16, bd * 0.35 || 16); x = e.x + (R() - 0.5) * 2 * w; z = e.z + (R() - 0.5) * 2 * w; }
+    b.path = MO.phys.path(b.x, b.z, clamp(x, -70, 70), clamp(z, -74, 74)) || null; b.pathT = g ? 3 + R() * 3 : 5 + R() * 3; b.stuck = 0;
+  }
+  function step(b, dx, dz, v, dt) {      // one step, along a wall if it must
+    const l = Math.hypot(dx, dz); if (l < 1e-4) return false; const W = MO.phys.walkable, m = v * dt / l, x = b.x + dx * m, z = b.z + dz * m;
+    if (W(x, z) || !W(b.x, b.z)) { b.x = x; b.z = z; } else if (W(x, b.z)) b.x = x; else if (W(b.x, z)) b.z = z; else return false; return true;
+  }
+  function turn(b, yaw, dt, k) { const a = wrap(yaw - b.yaw), m = TB.turn * (k || 1) * dt; b.yaw = wrap(b.yaw + clamp(a, -m, m)); return Math.abs(a); }
+  function shoot(b, m, d) {
+    const G = b.gun ? TB.rifle : TB.smg; let p = G.hit * Math.exp(-d / G.fall); if (m.sp > 3) p *= 0.65; if (m.low) p *= 0.75; if (b.sp > 1.5) p *= 0.7;
+    const hit = R() < p, y0 = eye(b) - 0.15, ty = m.y + (m.low ? 0.7 : 1.2), w = hit ? 0.12 : 0.35 + d * 0.022; let x = m.x + (R() - 0.5) * 2 * w, y = ty + (R() - 0.35) * 2 * w, z = m.z + (R() - 0.5) * 2 * w;
+    if (!hit) { const k = 1 + 14 / Math.max(3, d); x = b.x + (x - b.x) * k; y = y0 + (y - y0) * k; z = b.z + (z - b.z) * k; if (Math.hypot(x - m.x, z - m.z) < 0.4) x += 0.6; }
+    const l = Math.hypot(x - b.x, y - y0, z - b.z) || 1, H = {}; if (!hit && MO.phys.ray(b.x, y0, b.z, (x - b.x) / l, (y - y0) / l, (z - b.z) / l, l, H, true)) { x = H.x; y = H.y; z = H.z; }
+    b.sn = (b.sn + 1) & 0xffff; b.ex = x; b.ey = y; b.ez = z; b.fresh = true;
+    if (hit) X.hit(b, m, Math.round(G.d * (0.8 + R() * 0.4)));
+  }
+  function think(b, L, dt) {
+    if (!b.up) { b.sp = 0; if ((b.backT -= dt) <= 0) comeIn(b, L); return; }
+    b.safeT = Math.max(0, b.safeT - dt); b.hurtT += dt; if (b.hurtT > TB.regen[0]) b.hp = Math.min(100, b.hp + TB.regen[1] * dt); b.fireT -= dt; b.wait -= dt; b.pathT -= dt; b.sideT -= dt;
+    const x0 = b.x, z0 = b.z; let m = b.foe ? L.find((q) => q.uid === b.foe && q.up) : null; if ((b.lookT -= dt) <= 0) { b.lookT = 0.25 + R() * 0.15; m = look(b, L); } else if (!m) b.foe = '';
+    if (m) { const dx = m.x - b.x, dz = m.z - b.z, d = Math.hypot(dx, dz) || 1, off = turn(b, Math.atan2(-dx, -dz), dt), G = b.gun ? TB.rifle : TB.smg; b.pitch = clamp(Math.atan2(m.y + 1.2 - eye(b), d), -1, 1);
+      b.low = d > 24 && (b.i & 1) === 1 && b.hurtT > 1; if (b.sideT <= 0) { b.side = R() < 0.4 ? 0 : R() < 0.5 ? -1 : 1; b.sideT = 0.7 + R() * 1.1; }      // it fights on the move: to one side, closer with the Thompson when far
+      const f = !b.gun && d > 22 ? 0.7 : d < 6 ? -0.6 : 0; if (!b.low && (b.side || f)) { if (!step(b, dx / d * f - dz / d * b.side * 0.8, dz / d * f + dx / d * b.side * 0.8, TB.walk * 0.7, dt)) b.side = -b.side; }
+      if (b.wait <= 0 && off < 0.16) { if (b.shots <= 0) b.shots = Math.round(range(G.burst)); if (b.fireT <= 0) { if (clear(b, m)) shoot(b, m, d); b.fireT = G.gap; if (--b.shots <= 0) b.wait = range(G.rest); } } if (b.fresh) b.safeT = 0; b.path = null; b.pathT = 0; }
+    else { b.low = false; b.pitch *= 1 - Math.min(1, dt * 4); if (!b.path || !b.path.length || b.pathT <= 0) plan(b, L);
+      if (b.path && b.path.length) { const p = b.path[0], dx = p.x - b.x, dz = p.z - b.z, d = Math.hypot(dx, dz); if (d < 0.5) b.path.shift(); else { const off = turn(b, Math.atan2(-dx, -dz), dt, 1.2), v = L.some((q) => q.up && q.tm !== b.tm && Math.hypot(q.x - b.x, q.z - b.z) < 20) ? TB.walk : TB.run; if (off < 1.2) step(b, dx, dz, Math.min(v, d / dt), dt); } }
+      else turn(b, b.yaw + 0.5, dt, 0.2); }
+    for (const q of B.list) if (q !== b && q.up) { const dx = b.x - q.x, dz = b.z - q.z, d = Math.hypot(dx, dz); if (d < 0.9) step(b, dx + (R() - 0.5) * 0.01, dz + (R() - 0.5) * 0.01, 1.2, dt); }      // not in each other's boots
+    b.y = Math.max(0, MO.phys.floor(b.x, b.y + 0.4, b.z, 0.25) || 0); if (b.y > 1) b.y = 0;
+    b.sp = Math.hypot(b.x - x0, b.z - z0) / Math.max(dt, 1e-3); if (!m && b.path && b.path.length) { b.stuck = b.sp < 0.4 ? b.stuck + dt : 0; if (b.stuck > 1.2) { b.path = null; b.stuck = 0; } }
+  }
+  /* it is hurt (a player's round, a butt, a grenade, another bot's round); `by` the one who did it */
+  B.hurt = (uid, dmg, by, how) => {
+    const b = B.list.find((q) => q.uid === uid); if (!b || !b.up || b.safeT > 0 || !(dmg > 0)) return false; b.hp -= dmg; b.hurtT = 0;
+    const m = men().find((q) => q.uid === by); if (m && !b.foe) { b.seenX = m.x; b.seenZ = m.z; b.seenT = MO.time; b.path = null; b.lookT = Math.min(b.lookT, 0.1); }
+    if (b.hp > 0) return false; b.hp = 0; b.up = false; b.sp = 0; b.d++; b.backT = X.TV.respawn; b.path = null; b.foe = ''; publish(true); X.down(b, by, how); return true;
+  };
+  B.scored = (uid) => { const b = B.list.find((q) => q.uid === uid); if (b) b.k++; };
+  /* a grenade went off: it hurts the bots of the other side from its thrower, as hard as it does a player */
+  B.boom = (by, x, y, z) => { if (!B.list.length || !Net.judge()) return; const t = X.teamOf(by); for (const b of B.list.slice()) { if (!b.up || b.tm === t) continue; const d = Math.hypot(b.x - x, b.z - z); if (d < 6 && MO.phys.los(x, y + 0.3, z, b.x, b.y + 0.9, b.z)) B.hurt(b.uid, 95 * (1 - d / 6) * X.TV.blast, by, 'grenade'); } };
+  /* the rows: number, side, kills, deaths, then what a player's own `s` holds */
+  const row = (b) => [b.i, b.tm, b.k, b.d, r2(b.x), r2(b.y), r2(b.z), r2(b.yaw), r2(b.pitch), (b.low ? 1 : 0) | (b.foe ? 4 : 0) | (!b.foe && b.sp > 4 ? 8 : 0) | (b.up ? 16 : 0), Math.round(b.hp), b.gun, b.sn, r2(b.ex), r2(b.ey), r2(b.ez), b.life];
+  function publish(force) { const now = performance.now(); if (!force && (Net.off || now - sentAt < TB.send)) return; sentAt = now; const L = B.list.map(row), t = Math.round(Net.now()); for (const b of B.list) b.fresh = false; Net.upd({ b: L.length ? L : null, bc: t }); X.take(L, t); }
+  B.update = (dt) => {      // (B.hold: the tests stop their thinking with it)
+    const r = X.round(); if (!B.on() || r.st !== 'play') { if (B.list.length) B.clear(); return; } if (r.id !== roundId) { B.list = []; roundId = r.id; }
+    if (!Net.judge()) { if (B.list.length) { B.list = []; Net.upd({ b: null, bc: null }); } mineT = -1e9; return; } const now = performance.now(); if (now - mineT > 1000) { mineT = now; roster(); }
+    dt = Math.min(dt, 0.3); searched = false; const L = men(), n = Math.max(1, Math.ceil(dt / 0.05)); if (!B.hold) for (const b of B.list) for (let i = 0; i < n; i++) think(b, L, dt / n); publish(false);
+  };
+  B.clear = () => { const had = B.list.length; B.list = []; roundId = ''; mineT = -1e9; if (had) Net.upd({ b: null, bc: null }); };
+})();

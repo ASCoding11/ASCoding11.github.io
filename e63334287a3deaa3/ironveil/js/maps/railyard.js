@@ -100,6 +100,9 @@
       for (const x of TANKS) PR.tankerBox(b, x, FT);
       // cover along the charges' lane, each just east of a charge: a stack of sleepers, a barrow of crates, a stack of drums
       PR.sleeperPile(b, chargeX(0) + 2.5, FT + 1.88, 0, 6); PR.sleeperPile(b, chargeX(1) + 2.5, FT + 1.88, 0, 7); PR.jerry(b, chargeX(1) + 4.1, FT + 1.7, 0.4); PR.sleeperPile(b, chargeX(2) + 2.5, FT + 1.88, 0, 6);
+      // a railwayman's hand lamp left on the ground by the first of them: that wagon stands furthest from the yard's lamps, and on Low it was black from 2 m away
+      { const x = chargeX(0) + 0.95, z = FT + 1.7; b.box('paint_dark', 0.17, 0.2, 0.15, x, 0.13, z, { ch: 0.02, ry: 0.5 }); b.cyl('paint_dark', 0.05, 0.075, 0.09, x, 0.27, z, { seg: 8 }); b.box('steel_dark', 0.16, 0.015, 0.015, x, 0.38, z, { ry: 0.5, ch: 0 }); b.sph('glow_warm', 0.05, x - 0.05, 0.14, z + 0.075, { seg: 8, seg2: 6 });
+        PR.lights.push({ x: x - 0.15, y: 0.6, z: z + 0.45, c: [1, 0.6, 0.25], i: 1.6, d: 8 }); }
       for (let i = 0; i < 3; i++) PR.barrel(b, 40.8 + i * 0.66, FT - 2.3, i === 1 ? 'paint_red' : 'paint_dark');
       // --- the walls: south (a bomb gap and the gate), north (the gate to the road) and the ends of the town
       PR.wall(b, -70, WS, -33.5, WS, 2.6, 0.55); PR.wall(b, -28.5, WS, 23.6, WS, 2.6, 0.55); PR.wall(b, 30.4, WS, 70, WS, 2.6, 0.55);

@@ -49,16 +49,7 @@
       ['x', -26, -26.25, 26.25], ['z', -26, -26, 17], ['z', 26, -26, 8], ['x', 17, -26.25, -11.75], ['x', 8, 11.75, 26.25],
       ['x', 8, -12, 12, [0]], ['z', -5, 8, 17], ['z', 5, 8, 17], ['z', 12, -12, 8, [-2]], ['z', -12, -12, 17, [-2]], ['x', -12, -26, 26, [19]]
     ],
-    wallStyle: { tex: function (kit) {
-      return kit.canvas(256, function (g, n) {
-        var r = kit.rng(5); g.fillStyle = '#b8ab92'; g.fillRect(0, 0, n, n);
-        for (var row = 0; row < 8; row++) for (var col = 0; col < 4; col++) {
-          var x = col * 64 + (row % 2 ? 32 : 0), y = row * 32, v = 168 + (r() * 34 | 0);
-          g.fillStyle = 'rgb(' + (v + 14) + ',' + (v - 4) + ',' + (v - 40) + ')'; g.fillRect(x + 2, y + 2, 60, 28); g.fillRect(x + 2 - 256, y + 2, 60, 28);
-        }
-        kit.speckle(g, n, 900, ['rgba(90,80,60,.18)', 'rgba(255,250,235,.15)'], 1, 2.5, r);
-      });
-    }, scale: 0.42, cap: '#d9d0bd' },
+    wallStyle: { surf: 'ashlar', color: '#c3b08a', cap: '#d9d0bd' },
     hedgeStyle: { h: 1.2 },
     hedges: HEDGES,
     bins: [{ area: 0, x: 4.05, z: 8.95 }, { area: 1, x: 11.05, z: 7.05 }, { area: 1, x: -11.05, z: -11.05 }, { area: 2, x: 25.05, z: 7.05 }, { area: 2, x: 13.05, z: -11.05 },
@@ -93,35 +84,37 @@
       g.fillStyle = '#6e6252'; PILLARS.forEach(function (p) { g.fillRect(X(p[0]) - 2, Z(p[1]) - 2, 4, 4); });
     },
     draw: function (ctx) {
-      var B = ctx.B, glow = ctx.glow, k, stone = '#c9b996', dark = '#a8977a';
+      var B = ctx.B, glow = ctx.glow, tone = ctx.tone, k, stone = '#c9b996', dark = '#a8977a', trim = '#e2d6b8';
       ctx.house(B, glow, LODGE, POTS, { wall: '#d2c3a0', trim: '#efe6d0', roof: '#5c5f66', roof2: '#4f5258', door: '#3a2a4a' });
       // the chapel and the library, both outside the courts, with tall lit windows facing the lodge and the quad
-      [[CHAPEL, 7.5, '#5c5f66'], [LIBRARY, 6, '#5c5f66']].forEach(function (b, i) {
-        var R = b[0], H = b[1], cx = (R[0] + R[1]) / 2, cz = (R[2] + R[3]) / 2, w = R[1] - R[0], d = R[3] - R[2];
-        B.box(cx, H / 2, cz, w, H, d, stone); B.box(cx, 0.3, cz, w + 0.1, 0.6, d + 0.1, dark);
-        var half = w / 2 + 0.3, rise = 2.6, len = Math.hypot(half, rise), ang = Math.atan2(rise, half);
-        var g1 = new THREE.BoxGeometry(len, 0.16, d + 0.5); g1.rotateZ(ang); B.add(g1, b[2], cx - half / 2, H + rise / 2, cz);
-        var g2 = new THREE.BoxGeometry(len, 0.16, d + 0.5); g2.rotateZ(-ang); B.add(g2, b[2], cx + half / 2, H + rise / 2, cz);
-        var face = i ? R[0] - 0.03 : R[1] + 0.03;
-        for (k = 0; k < 3; k++) { var wz = R[2] + 1.8 + k * 2.6; B.box(face, H * 0.55, wz, 0.08, H * 0.6 + 0.3, 1.3, '#e8dcc0'); glow.box(face + (i ? -0.02 : 0.02), H * 0.55, wz, 0.06, H * 0.6, 1, i ? '#ffd88c' : '#f2c27a'); }
-        for (k = 0; k < 2; k++) { var wx = R[0] + w * (k ? 0.72 : 0.28); B.box(wx, H * 0.55, R[2] - 0.03, 1.2, H * 0.6 + 0.3, 0.08, '#e8dcc0'); glow.box(wx, H * 0.55, R[2] - 0.05, 0.9, H * 0.6, 0.06, '#ffd88c'); }
+      [[CHAPEL, 7.5, 1], [LIBRARY, 6, 3]].forEach(function (b, i) {
+        var R = b[0], H = b[1], F = ctx.faces(B, R[0], R[1], R[2], R[3]), wh = H * 0.6, y0 = H * 0.55 - wh / 2 + 0.1, w = R[1] - R[0], d = R[3] - R[2], long = [], end = [], q, o = { color: stone, trim: trim, lit: i ? 0.95 : 0.8, kind: 0.5, deep: 0.24 };
+        for (k = 0; k < 3; k++) { var wz = 1.8 + k * 2.6, u = b[2] === 1 ? d - wz : wz; long.push([u - 0.62, y0, u + 0.62, y0 + wh]); } for (k = 0; k < 2; k++) { u = w * (k ? 0.28 : 0.72); end.push([u - 0.58, y0, u + 0.58, y0 + wh]); }
+        B.as('ashlar'); F.forEach(function (f, n) { var h = n === b[2] ? long : n === 0 ? end : null; if (h) f.wall(0, 0, f.len, H, h, 0.24, stone); else f.quad(0, 0, f.len, H, 0, stone); }); B.as();
+        long.forEach(function (h, n) { F[b[2]].lancet(h[0], h[1], h[2] - h[0], h[3] - h[1], { color: stone, trim: trim, lit: o.lit, kind: 0.5, deep: 0.24, seed: 0.13 + n * 0.29 + i }); }); end.forEach(function (h, n) { F[0].lancet(h[0], h[1], h[2] - h[0], h[3] - h[1], { color: stone, trim: trim, lit: o.lit, kind: 0.5, deep: 0.24, seed: 0.4 + n * 0.23 + i }); });
+        // a stepped foot, a band under the windows, a cornice, and buttresses between the windows with sloped tops
+        B.as('ashlar'); F.forEach(function (f) { f.box(-0.08, 0, f.len + 0.08, 0.6, -0.05, 0.08, dark, 0); B.as('stone'); f.box(-0.08, 0.6, f.len + 0.08, 0.66, -0.05, 0.08, trim); f.box(-0.05, y0 - 0.24, f.len + 0.05, y0 - 0.15, -0.05, 0.05, trim); f.box(-0.1, H - 0.22, f.len + 0.1, H, -0.05, 0.1, trim); B.as('ashlar'); });
+        [0.28, 3.1, 5.7, d - 0.28].forEach(function (z) { q = b[2] === 1 ? d - z : z; var f = F[b[2]]; B.as('ashlar'); f.box(q - 0.24, 0, q + 0.24, H * 0.52, 0, 0.34, tone(stone, 0.96), 0); f.box(q - 0.2, H * 0.52, q + 0.2, H * 0.8, 0, 0.2, tone(stone, 0.96), 0); B.as('stone'); [[H * 0.52, 0.34, 0.2], [H * 0.8, 0.2, 0]].forEach(function (t) { var a = [f.at(q - 0.26, t[0], t[1] + 0.03), f.at(q + 0.26, t[0], t[1] + 0.03), f.at(q + 0.26, t[0] + 0.32, t[2]), f.at(q - 0.26, t[0] + 0.32, t[2])]; B.face(a[0], a[1], a[2], a[3], f.nx, 1, f.nz, trim); [0, 1].forEach(function (e) { var s = e ? 1 : -1, c = f.at(q + s * 0.26, t[0], t[2]); B.tri(a[e], c, a[e ? 2 : 3], -f.nz * s, 0, f.nx * s, trim); }); }); });
+        ctx.roof(B, R[0] - 0.3, R[2] - 0.25, R[1] + 0.3, R[3] + 0.25, H, 2.6, 'z', { color: '#5c5f66', color2: '#54575e', board: trim, ridge: '#77746c', gable: { color: stone, surf: 'ashlar', x0: R[0], x1: R[1], z0: R[2], z1: R[3] } });
       });
-      B.box(-8.5, 10, 12.5, 1.6, 4, 1.6, stone); B.cyl(-8.5, 13.2, 12.5, 0.05, 1.1, 2.4, '#5c5f66', 4);   // the chapel's little spire
-      // sundial and the fellows' fountain
-      B.cyl(SUNDIAL.x, 0.5, SUNDIAL.z, 0.28, 0.4, 1, stone, 12); B.cyl(SUNDIAL.x, 1.04, SUNDIAL.z, 0.5, 0.5, 0.08, dark, 16); B.box(SUNDIAL.x, 1.2, SUNDIAL.z, 0.02, 0.24, 0.4, '#7a6a3a');
-      var F = FOUNTAIN; B.cyl(F.x, 0.25, F.z, F.r, F.r + 0.08, 0.5, stone, 26); B.cyl(F.x, 0.8, F.z, 0.18, 0.28, 1, dark, 12); B.cyl(F.x, 1.35, F.z, 0.7, 0.22, 0.18, stone, 18);
-      var water = new THREE.Mesh(new THREE.CircleGeometry(F.r - 0.12, 26), new THREE.MeshLambertMaterial({ color: ctx.lin('#4d8e9c'), emissive: ctx.lin('#1c3d45') }));
-      water.rotation.x = -Math.PI / 2; water.position.set(F.x, 0.44, F.z); ctx.scene.add(water);
-      // the cloister: pillars with capitals, and a covered walk from the outer walls to the ring of pillars
-      PILLARS.forEach(function (p) { B.cyl(p[0], 1.5, p[1], 0.2, 0.24, 3, stone, 10); B.box(p[0], 3.05, p[1], 0.56, 0.16, 0.56, dark); B.box(p[0], 0.1, p[1], 0.56, 0.2, 0.56, dark); });
-      [[12.25, 25.75, -11.75, -8.6], [12.25, 25.75, 4.6, 7.75], [12.25, 15.4, -8.6, 4.6], [22.6, 25.75, -8.6, 4.6]].forEach(function (b) {
-        B.box((b[0] + b[1]) / 2, 3.25, (b[2] + b[3]) / 2, b[1] - b[0], 0.22, b[3] - b[2], '#6e6a66');
-      });
-      B.box(15.4, 2.9, -2, 0.3, 0.3, 13.2, dark); B.box(22.6, 2.9, -2, 0.3, 0.3, 13.2, dark); B.box(19, 2.9, -8.6, 7.2, 0.3, 0.3, dark); B.box(19, 2.9, 4.6, 7.2, 0.3, 0.3, dark);
-      // lamp posts round the quad
-      [[-9.5, 6.5], [9.5, 6.5], [-9.5, -10.5], [9.5, -10.5], [-13.5, 15.5], [24.5, -24.5], [-24.5, -24.5]].forEach(function (l) {
-        B.cyl(l[0], 1.5, l[1], 0.05, 0.08, 3, '#2f2f33', 6); B.box(l[0], 3.02, l[1], 0.3, 0.04, 0.3, '#2f2f33'); glow.ball(l[0], 3.2, l[1], 0.16, 0.2, 0.16, '#fff1c4', 8); B.box(l[0], 3.42, l[1], 0.34, 0.05, 0.34, '#2f2f33');
-      });
+      // the chapel's bell tower and its spire, over the ridge
+      var tx = -8.5, tz = 12.5, T = ctx.faces(B, tx - 0.85, tx + 0.85, tz - 0.85, tz + 0.85); B.as('ashlar'); T.forEach(function (f) { f.wall(0, 8, 1.7, 12, [[0.5, 9.9, 1.2, 11.4]], 0.2, stone); }); B.as();
+      T.forEach(function (f) { var n; f.lancet(0.5, 9.9, 0.7, 1.5, { color: stone, trim: trim, lit: 0, kind: 1, deep: 0.2 }); B.as('timber'); for (n = 0; n < 6; n++) f.box(0.5, 9.95 + n * 0.17, 1.2, 10.05 + n * 0.17, -0.16, -0.09, '#6e6250'); B.as('stone'); f.box(-0.08, 11.72, 1.78, 11.86, -0.1, 0.08, trim); f.box(-0.12, 11.86, 1.82, 12.05, -0.1, 0.12, trim); B.as(); });
+      B.as('slate').turn([[1.06, 0], [0.62, 0.9], [0.30, 2.1], [0.04, 3.6]], tx, 12.05, tz, '#5c5f66', 4, new THREE.Matrix4().makeRotationY(Math.PI / 4).setPosition(tx, 12.05, tz)).as('metal').turn([[0.05, 0], [0.09, 0.06], [0.05, 0.12], [0.02, 0.2], [0.016, 1.0], [0, 1.02]], tx, 15.6, tz, '#8a7a4a', 8).rod(tx - 0.4, 16.25, tz, tx + 0.4, 16.25, tz, 0.014, 0.014, '#8a7a4a', 5).as();
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { B.as('stone').turn([[0.14, 0], [0.14, 0.32], [0.17, 0.35], [0.12, 0.42], [0, 0.95]], tx + c[0] * 0.82, 12.05, tz + c[1] * 0.82, trim, 4, new THREE.Matrix4().makeRotationY(Math.PI / 4).setPosition(tx + c[0] * 0.82, 12.05, tz + c[1] * 0.82)).as(); });
+      // the sundial: a turned stone post, a bronze plate and its pointer
+      var D = SUNDIAL; B.as('stone').turn([[0.46, 0], [0.46, 0.10], [0.36, 0.13], [0.34, 0.20], [0.22, 0.28], [0.17, 0.42], [0.21, 0.60], [0.22, 0.72], [0.15, 0.86], [0.17, 0.92], [0.34, 0.99], [0.36, 1.03], [0.36, 1.07], [0, 1.07]], D.x, 0, D.z, stone, 26).as('metal').turn([[0.27, 0], [0.27, 0.012], [0, 0.014]], D.x, 1.07, D.z, '#7f8f6a', 26); for (k = 0; k < 13; k++) { var a = (k - 6) * 0.26; B.box(D.x + Math.sin(a) * 0.22, 1.086, D.z + Math.cos(a) * 0.22, 0.012, 0.004, 0.06, '#3a4030', a, 0); } B.as('metal'); [-0.008, 0.008].forEach(function (e) { B.tri([D.x + e, 1.08, D.z - 0.20], [D.x + e, 1.08, D.z + 0.12], [D.x + e, 1.34, D.z - 0.20], e, 0, 0, '#7f8f6a'); }); B.as();
+      ctx.fountain(B, ctx.scene, FOUNTAIN.x, FOUNTAIN.z, FOUNTAIN.r - 0.06, stone);
+      // the cloister: pillars with a foot and a capital, arches between them, and a slate roof sloping in from the outer walls
+      PILLARS.forEach(function (p) { B.as('stone').box(p[0], 0.07, p[1], 0.56, 0.14, 0.56, dark).turn([[0.26, 0], [0.27, 0.05], [0.22, 0.09], [0.24, 0.13], [0.185, 0.18], [0.175, 1.0], [0.165, 1.98], [0.19, 2.0], [0.19, 2.03], [0.17, 2.06], [0.20, 2.16], [0.27, 2.24]], p[0], 0.14, p[1], stone, 18).box(p[0], 2.44, p[1], 0.56, 0.12, 0.56, trim).as(); });
+      var x0 = 15.4, x1 = 22.6, z0 = -8.6, z1 = 4.6; for (k = 0; k < 4; k++) [z0, z1].forEach(function (z) { ctx.arch(B, x0 + (x1 - x0) * k / 4, z, x0 + (x1 - x0) * (k + 1) / 4, z, 2.5, 3.32, 0.36, 0.2, stone); }); for (k = 0; k < 7; k++) [x0, x1].forEach(function (x) { ctx.arch(B, x, z0 + (z1 - z0) * k / 7, x, z0 + (z1 - z0) * (k + 1) / 7, 2.5, 3.32, 0.36, 0.2, stone); });
+      B.as('stone'); [[x0, z0, x1, z0], [x0, z1, x1, z1], [x0, z0, x0, z1], [x1, z0, x1, z1]].forEach(function (e) { B.bar(e[0] - 0.24, 3.32, e[1] - 0.24, e[2] + 0.24, 3.42, e[3] + 0.24, trim); }); B.as();
+      var o = [[12.05, -11.95], [25.95, -11.95], [25.95, 7.95], [12.05, 7.95]], n = [[x0 + 0.34, z0 + 0.34], [x1 - 0.34, z0 + 0.34], [x1 - 0.34, z1 - 0.34], [x0 + 0.34, z1 - 0.34]], yo = 4.25, yi = 3.34, N = [[0, 1], [-1, 0], [0, -1], [1, 0]];
+      for (k = 0; k < 4; k++) { var A = o[k], C = o[(k + 1) % 4], E = n[(k + 1) % 4], G = n[k], L = Math.hypot(C[0] - A[0], C[1] - A[1]), W2 = Math.hypot(E[0] - G[0], E[1] - G[1]), dp = Math.abs(N[k][0] ? G[0] - A[0] : G[1] - A[1]), sl = Math.hypot(dp, yo - yi), sd = Math.abs(N[k][0] ? G[1] - A[1] : G[0] - A[0]), tt = (yo - yi) / dp;
+        B.as('slate').face([A[0], yo + 0.1, A[1]], [C[0], yo + 0.1, C[1]], [E[0], yi + 0.1, E[1]], [G[0], yi + 0.1, G[1]], N[k][0] * tt, 1, N[k][1] * tt, '#5f6268', [[0, sl], [L, sl], [sd + W2, 0], [sd, 0]]).as('board').face([A[0], yo, A[1]], [C[0], yo, C[1]], [E[0], yi, E[1]], [G[0], yi, G[1]], -N[k][0] * tt, -1, -N[k][1] * tt, '#7a6248', [[0, 0], [L, 0], [L, sl], [0, sl]]).as('metal').rod(G[0], yi + 0.03, G[1], E[0], yi + 0.03, E[1], 0.05, 0.05, '#3a3d40', 8).as('stone').rod(A[0], yo + 0.12, A[1], G[0], yi + 0.12, G[1], 0.05, 0.05, '#6d6a64', 6).as();
+        // rafters under it
+        var m = Math.round(L / 1.35); for (var j = 1; j < m; j++) { var u = L * j / m; if (u < sd || u > sd + W2) continue; var ax = A[0] + (C[0] - A[0]) * u / L, az = A[1] + (C[1] - A[1]) * u / L, bx = ax + N[k][0] * dp * 0.86, bz = az + N[k][1] * dp * 0.86; B.as('timber').rod(ax, yo - 0.05, az, bx, yo - 0.05 - (yo - yi) * 0.86, bz, 0.05, 0.05, '#5e4a36', 4).as(); } }
+      [[-9.5, 6.5], [9.5, 6.5], [-9.5, -10.5], [9.5, -10.5], [-13.5, 15.5], [24.5, -24.5], [-24.5, -24.5]].forEach(function (l) { ctx.lampPost(B, glow, l[0], l[1], 3); });
     }
   });
 

@@ -9,10 +9,10 @@
   const H0 = new V3(-2600, 0, 12800), HH = 1.25, HS = 9;                         // the Hadrun: where she starts, her heading (west by north), speed
   const HD = new V3(Math.sin(HH), 0, Math.cos(HH)), HSIDE = new V3(Math.cos(HH), 0, -Math.sin(HH));
   const hadAt = t => H0.clone().addScaledVector(HD, HS * t);
-  const HOME = new V3(0, 900, -4000), ALT = 950, NAMES = ['Heron One', 'Heron Two', 'Heron Three', 'Heron Four', 'Heron Five', 'Heron Six'];
+  const HOME = new V3(0, 900, -4000), ALT = 950, NAMES = ['Heron One', 'Heron Two', 'Heron Three', 'Heron Four', 'Heron Five', 'Heron Six'], SECOND = ['Heron Seven', 'Heron Eight', 'Heron Nine', 'Heron Ten'];
   let G = null, had = null;
   IW.missions.register({
-    id: 'lastlight', num: 9, title: 'Last Light', kind: 'Fleet strike', mood: 'dusk', aircraft: 'jet',
+    id: 'lastlight', num: 9, strike: true, regular: { aiAim: 0.62, aiTurn: 0.6, seek: 0.8 }, title: 'Last Light', kind: 'Fleet strike', mood: 'dusk', aircraft: 'jet',
     line: 'The Hadrun is in the open and the sun is going down. Sink her.',
     briefing: [
       'Skarn is dark and the Hadrun has run for open water. She is thirteen kilometres north of us, steaming west into the sunset with a cruiser and three destroyers. Tonight she is in reach. Tomorrow she will not be.',
@@ -24,7 +24,7 @@
     medals: [
       { text: 'Four Herons of the first wave come home', ok: () => IW.units.byTag('heron').filter(h => h.alive).length >= 4 },
       { text: 'Sink the cruiser too', ok: (s, M) => M.isDone('ca') },
-      { text: 'Finish in under 12 minutes', ok: s => s.time < 720 }
+      { text: 'Finish in under 9 minutes', ok: s => s.time < 540 }
     ],
     step(M) {      // a Heron whose run was spoiled goes round again while she floats
       if (!had || !had.alive) return;
@@ -50,7 +50,7 @@
         for (let i = 0; i < n; i++) {
           if (M.killed.has(uid + i)) continue;
           const row = Math.ceil(i / 2), s = i === 0 ? 0 : (i % 2 ? 1 : -1), p = at.clone().addScaledVector(side, s * row * 85).addScaledVector(dir, -row * 75); p.y += row * 14;
-          const h = U.spawnPlane({ kind: 'heron', role: 'bomber', team: 'blue', pos: p, dir, target: had, alt: ALT, tag, uid: uid + i, name: names ? names[i] : 'Heron ' + (7 + i), hpK: 1.5, tough: 0.4 });
+          const h = U.spawnPlane({ kind: 'heron', role: 'bomber', team: 'blue', pos: p, dir, target: had, alt: ALT, tag, uid: uid + i, name: names[i], hpK: 1.5, tough: 0.4 });
           h.exit = HOME; if (state === 'out') { h.payload = 0; h.st = 'egress'; h.stT = 20; }
           out.push(h);
         }
@@ -75,7 +75,7 @@
         // the first wave spent and she still floats: the second wave comes
         M.when(() => loaded(herons) === 0 && had.alive && !M.flags.second, () => {
           M.flags.second = 1;
-          M.after(cp >= 2 ? 15 : 40, () => { if (!had.alive) return; M.say('Resolute', 'Second wave is eight kilometres out: four more Herons. Keep her fighters off them.'); const w2 = wave(4, 'heron2', 'g', had.pos.clone().add(new V3(700, ALT, -8000)), 'in'); M.ward(live(herons).concat(w2), 'Herons'); });
+          M.after(cp >= 2 ? 15 : 40, () => { if (!had.alive) return; M.say('Resolute', 'Second wave is eight kilometres out: four more Herons. Keep her fighters off them.'); const w2 = wave(4, 'heron2', 'g', had.pos.clone().add(new V3(700, ALT, -8000)), 'in', SECOND); M.ward(live(herons).concat(w2), 'Herons'); });
         });
         M.when(() => !had.alive, () => {
           M.done('hadrun'); M.alert = null;

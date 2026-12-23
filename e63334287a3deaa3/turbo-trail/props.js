@@ -1,5 +1,6 @@
 /*
- * Turbo Trail's scenery: what stands in the sea round a course in each of the five worlds, made in code with ../modelkit.js
+ * Smooth scenery for five worlds. Tumble Trials puts it on its islands; Turbo Trail itself went back to simple shapes (owner
+ * decision, December 2026), so its page no longer loads this. It is made in code with ../modelkit.js
  * and ../scenery.js (load both first). Every shape is made once, the first time a world needs it, and kept: a level only
  * places copies of them, so going from one level to the next stays quick.
  *

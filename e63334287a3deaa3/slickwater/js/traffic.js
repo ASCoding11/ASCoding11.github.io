@@ -33,7 +33,12 @@
     passMin: 24, passHurry: 3, passPerson: 9, passCreep: 1.6, passSide: 0.45,   // m of empty road a driver settles for in the end; m given up per s of waiting; s before going round a person; m/s pulling out; m/s sideways at least
     claimAfter: 1.5, claimHold: 0.5, kick: 0.45, // s waiting for a crossroads before an approach claims the next turn; s a claim lasts unrenewed; share of the closing speed a hard hit gives the car
     hitStop: 1.2, hitStopVar: 1.4, hardHit: 6, stun: 1, fleeTime: 15, fleeMul: 1.75,       // s, s, m/s closing speed, s, s, times cruise
-    sirenR: 34, sirenLat: 1.5, sirenSlow: 0.35,  // m behind, m to the right, share of speed
+    /* Giving way. A car ahead of a patrol car with its siren on (within sirenR m, and sirenW m to each side of its way,
+       when it is doing more than sirenV m/s) moves sirenLat m to the right and slows to a share sirenSlow, until
+       sirenHold s after it has gone by; in a queue it moves up at sirenCreep m/s to get aside. With a siren about, a
+       car within sirenClear m of the player does not stay: bumped, it stops for sirenHalt s and flees; blocked for
+       sirenBack s, it backs up. */
+    sirenR: 70, sirenW: 16, sirenV: 3, sirenLat: 1.5, sirenSlow: 0.35, sirenHold: 2.5, sirenCreep: 1.6, sirenClear: 16, sirenHalt: 0.6, sirenBack: 1.5,
     stuckOff: 20, stuckOn: 12, reverse: 1.6, reverseSpeed: 1.8,   // s still out of view before removal; s still in view before trying something; s; m/s
     blendK: 0.15, yawK: 10, maxBlend: 14         // 1/m: how fast a shoved car eases back to its lane; 1/s; m: farther off the road than this and the driver walks
   };
@@ -56,7 +61,8 @@
   function rec() {
     return { veh: null, parked: false, abandoned: false, key: -1, e: null, n: null, s: 0, turn: false, u: 0, kind: 0, R: 0, L: 16, sg: 1, cx: 0, cz: 0, vt: 99,
       lat: 0, v: 0, pace: 1, st: DRIVE, t: 0, fleeT: 0, fleeAfter: false, hold: -1, offT: 0, stillT: 0, blockT: 0, honkT: 0, pass: false, passT: 0, passCool: 0,
-      ox: 0, oz: 0, hitCool: 0, nodeT: 0, holdE: -1, holdX: false, rev: 0, wait: W_NONE, hl: 2.1, hw: 0.9, oi: -1 };
+      route: null, held: false, arrived: false, stopAt: 0,      // a scripted car (TR.scripted)
+      ox: 0, oz: 0, hitCool: 0, nodeT: 0, giveT: 0, behind: false, holdE: -1, holdX: false, rev: 0, wait: W_NONE, hl: 2.1, hw: 0.9, oi: -1 };
   }
 
   // ---- the camera's view and the point traffic is centred on
@@ -139,6 +145,12 @@
   }
   function pickNext(c, avoid) {
     const e = c.e, o = C.nodes[e.b].out; let n = 0, pick = null;
+    if (c.route) {                                       // a scripted car takes the next road on its list, or heads for the end of it
+      const r = c.route, k = r.indexOf(e.b), goal = C.nodes[r[r.length - 1]]; let best = 1e12;
+      if (k >= 0 && k < r.length - 1) pick = C.edge(e.b, r[k + 1]);
+      else for (let q = 0; q < o.length; q++) { const x = C.edges[o[q]], to = C.nodes[x.b], d = SW.dist2(to.x, to.z, goal.x, goal.z); if (x.b !== e.a && d < best) { best = d; pick = x; } }
+      if (pick) { setNext(c, pick); return; }
+    }
     for (let k = 0; k < o.length; k++) { const x = C.edges[o[k]]; if (x.b === e.a || x === avoid) continue; n++; if (rnd() * n < 1) pick = x; }
     if (!pick) { for (let k = 0; k < o.length; k++) { const x = C.edges[o[k]]; if (x.b !== e.a) pick = x; } }
     setNext(c, pick || C.edge(e.b, e.a));
@@ -234,15 +246,17 @@
     const n = C.nodes[e.b]; let p = (SW.time + n.phase) % 24; if (e.dz === 0) p = (p + 12) % 24;
     return 11 - p;
   }
-  function yieldTo(c) {                                  // a siren close behind, going my way
-    if (c.oi < 0) return false;
-    const v = c.veh, fx = obFx[c.oi], fz = obFz[c.oi];
+  /* A siren coming this way, along this road or across it: anything ahead of it gives way, whichever way it is going,
+     so a car being chased meets traffic at the kerb and not across both lanes. 0 none, 1 from behind, 2 any other way. */
+  function yieldTo(c) {
+    if (c.oi < 0) return 0;
+    const x = obX[c.oi], z = obZ[c.oi]; let r = 0;
     for (let i = 0; i < sirenN; i++) {
-      const k = sirens[i]; if (obRef[k] === v) continue;
-      const dx = obX[k] - v.pos.x, dz = obZ[k] - v.pos.z, df = dx * fx + dz * fz, dl = dx * fz - dz * fx;
-      if (df < 4 && df > -A.sirenR && dl > -7 && dl < 7 && obFx[k] * fx + obFz[k] * fz > 0.2 && obSp[k] > 3) return true;
+      const k = sirens[i]; if (k === c.oi || obSp[k] < A.sirenV) continue;
+      const dx = x - obX[k], dz = z - obZ[k], f = dx * obFx[k] + dz * obFz[k], l = dx * obFz[k] - dz * obFx[k];
+      if (f > -4 && f < A.sirenR && l > -A.sirenW && l < A.sirenW) { if (obFx[k] * obFx[c.oi] + obFz[k] * obFz[c.oi] > 0.7) return 1; r = 2; }
     }
-    return false;
+    return r;
   }
   function clearBehind(c) {
     const v = c.veh, fx = obFx[c.oi], fz = obFz[c.oi], bx = v.pos.x - fx * (c.hl + 2.2), bz = v.pos.z - fz * (c.hl + 2.2);
@@ -270,17 +284,31 @@
     const flee = c.fleeT > 0;
     if (flee) { c.fleeT -= dt; vmax *= A.fleeMul; }
     if (c.st === HALT) { c.t -= dt; vmax = 0; if (c.t <= 0) { c.st = DRIVE; if (c.fleeAfter) { c.fleeAfter = false; c.fleeT = A.fleeTime; } } }
-    if (sirenN && !flee && yieldTo(c)) { latT = A.sirenLat; vmax *= A.sirenSlow; }
+    const hurry = sirenN > 0 && !c.route && !!SW.player && SW.dist2(v.pos.x, v.pos.z, SW.player.pos.x, SW.player.pos.z) < A.sirenClear * A.sirenClear;
+    if (hurry && c.st === HALT && c.t > A.sirenHalt) { c.t = A.sirenHalt; c.fleeAfter = true; }
+    if (c.giveT > 0) c.giveT -= dt;
+    if (sirenN) { const y = yieldTo(c); if (y) { c.giveT = A.sirenHold; c.behind = y === 1; } }
+    const give = c.giveT > 0 && !flee && !c.route;
+    if (give && !c.turn) { latT = A.sirenLat; c.pass = false; vmax *= c.lat > A.sirenLat * 0.6 ? A.sirenSlow : 0.7; }      // aside first, then slow: braking in the lane would only block it
 
+    if (c.route) {
+      const r = c.route;
+      if (c.held) vmax = 0;
+      if (!c.turn && e.a === r[r.length - 2] && e.b === r[r.length - 1]) {       // on its last road: pull over and stop at the place
+        const left = c.stopAt - c.s; vmax = left < 0.2 ? 0 : Math.min(vmax, Math.sqrt(2 * 2.2 * left)); if (left < 24) latT = 1.6;
+        if (left < 0.6 && c.v < 0.3) c.arrived = true;
+      }
+    }
     const end = e.len - HB, stopS = e.len - A.stopLine - c.hl;
     if (!c.turn) {
       const dStop = stopS - c.s;
       if (c.kind !== 0) vmax = Math.min(vmax, Math.sqrt(c.vt * c.vt + 2 * A.decel * Math.max(0, end - c.s)));
-      const light = flee ? 'green' : C.light(e, SW.time);
+      const light = flee || (give && c.behind) ? 'green' : C.light(e, SW.time);
       const late = light === 'amber' && dStop > c.v * (amberLeft(e) - 0.15);      // will not reach the line before the red
       if (c.hold >= 0 && ((light === 'red' && dStop > 0 && dStop > c.v * c.v / (2 * A.brakeMax)) || (light === 'amber' && (dStop > Math.max(0.3, c.v * c.v / (2 * A.decel) - 1) || (late && dStop > c.v * c.v / (2 * A.brakeMax)))))) release(c);   // the light changed and there is room to stop
       if (c.hold < 0 && dStop < 16 + c.v) {
-        if (!(light === 'green' || (light === 'amber' && !late && dStop < c.v * c.v / (2 * A.decel) - 1))) wait = W_LIGHT;
+        if (give && !c.behind) wait = W_LIGHT;            // nobody sets out across a siren's way; with one behind them they clear the crossroads as soon as it is free
+        else if (!(light === 'green' || (light === 'amber' && !late && dStop < c.v * c.v / (2 * A.decel) - 1))) wait = W_LIGHT;
         else if (!exitClear(c)) wait = W_EXIT;
         else if (!grant(c)) {
           wait = W_NODE; c.nodeT += dt;
@@ -289,7 +317,7 @@
         }
       }
       if (c.hold < 0) vmax = Math.min(vmax, dStop <= 0.1 ? 0 : Math.sqrt(2 * A.decel * dStop));
-      if (c.s > e.len - 30) { c.pass = false; if (latT > 0) latT = 0; }
+      if (c.s > e.len - 30) { c.pass = false; if (latT > 0 && !give) latT = 0; }
     } else if (c.kind !== 0) vmax = Math.min(vmax, c.vt);
 
     // reversing out of a jam
@@ -308,6 +336,7 @@
     if (g < range) {
       const want = A.minGap + (TT.gap - A.minGap) * SW.sat(c.v / TT.cruise);
       vmax = Math.min(vmax, Math.max(0, lead + (g - want) * 0.9), Math.sqrt(lead * lead + 2 * A.decel * Math.max(0, g - A.minGap * 0.6)));
+      if (give && c.lat < A.sirenLat - 0.1 && g > 1.2) vmax = Math.max(vmax, Math.min(A.sirenCreep, e.speed));
     }
     if (g < 5 && c.v < 0.4 && lead < 0.4 && c.st === DRIVE) {
       const q = ref && ref._tr;
@@ -327,6 +356,7 @@
       if (c.passT > 1.5 && scanPath(c, 0, 10, c.hl * 2 + 3) >= 10) { c.pass = false; c.passCool = 4; c.blockT = 0; }
       else if (c.passT > 6 && c.v < 0.3) { c.pass = false; c.passCool = 6; c.rev = A.reverse; }     // met someone coming the other way: back off
     }
+    if (hurry && wait === W_BLOCK && !c.turn && c.stillT > A.sirenBack && clearBehind(c)) c.rev = A.reverse;
     if (c.stillT > A.stuckOn && c.st === DRIVE) {        // in view and going nowhere: try something
       if (wait === W_EXIT || wait === W_NODE) { if (c.hold < 0) pickNext(c, c.n); c.stillT = A.stuckOn - 5; }
       else if (wait === W_BLOCK && !c.turn) { c.rev = A.reverse; c.stillT = A.stuckOn - 5; }
@@ -335,7 +365,7 @@
 
     // sideways, speed, distance
     if (!c.turn && latT !== c.lat) {
-      const out = c.pass || c.lat < -0.05, lr = (out ? Math.max(A.passSide, Math.min(A.latRate, 0.9 * c.v)) : Math.min(A.latRate, 0.4 * c.v)) * dt, to = c.lat + SW.clamp(latT - c.lat, -lr, lr);
+      const out = c.pass || c.lat < -0.05, lr = (out || give ? Math.max(A.passSide, Math.min(A.latRate, 0.9 * c.v)) : Math.min(A.latRate, 0.4 * c.v)) * dt, to = c.lat + SW.clamp(latT - c.lat, -lr, lr);
       if (!out || scanPath(c, to, 3, c.hl + 2.5) > 0.5) c.lat = to;       // out of its lane a car only moves across into room that is empty alongside
     }
     if (c.v < 0) c.v = 0;
@@ -345,7 +375,7 @@
     if (!c.turn) {
       c.s += ds;
       if (c.hold < 0 && c.s > stopS && c.s - ds <= stopS) { c.s = stopS; c.v = 0; }
-      if (c.s >= end) { if (c.hold < 0) { c.s = end; c.v = 0; } else { c.turn = true; c.u = c.s - end; c.lat = 0; } }
+      if (c.s >= end) { if (c.hold < 0) { c.s = end; c.v = 0; } else { c.turn = true; c.u = c.s - end; c.ox += e.rx * c.lat; c.oz += e.rz * c.lat; c.lat = 0; } }
     } else c.u += ds;
     if (c.turn && c.u >= c.L) {
       const over = c.u - c.L; c.e = c.n; c.s = HB + over; c.turn = false; c.u = 0; pickNext(c, null);
@@ -434,7 +464,7 @@
     take(c.parked ? parked : cars, c);
     v._tr = null; c.veh = null;
     if (!gone && why !== 'taken') SW.vehicles.remove(v);
-    pool.push(c);
+    if (c.route) c.route = null; else pool.push(c);      // whoever scripted a car may still be holding its record: never hand that one out again
   }
   function pickType(mix, r) {
     const TY = SW.vehicles.TYPES || {}; let sum = 0;
@@ -514,7 +544,7 @@
     for (let i = arr.length - 1; i >= 0; i--) {
       const c = arr[i], v = c.veh, dx = v.pos.x - view.x, dz = v.pos.z - view.z, d2 = dx * dx + dz * dz, seen = inView(v.pos.x, v.pos.z);
       if (seen) c.offT = 0; else c.offT += dt;
-      if (v === mine) continue;
+      if (v === mine || c.route) continue;
       if (seen) { if (d2 > TT.despawnSeen * TT.despawnSeen && inView(v.pos.x, v.pos.z, true)) drop(c, 'far'); continue; }
       if (c.offT < TT.grace) continue;
       const far = c.abandoned ? A.abandonedFar : TT.despawnUnseen;
@@ -532,8 +562,27 @@
   TR.clearNear = (x, z, r) => {
     if (!SW.vehicles) return;
     const mine = SW.player && SW.player.vehicle;
-    for (let a = 0; a < 2; a++) { const arr = a ? parked : cars; for (let i = arr.length - 1; i >= 0; i--) { const v = arr[i].veh; if (v !== mine && SW.dist2(v.pos.x, v.pos.z, x, z) < r * r) drop(arr[i], 'clear'); } }
+    for (let a = 0; a < 2; a++) { const arr = a ? parked : cars; for (let i = arr.length - 1; i >= 0; i--) { const v = arr[i].veh; if (v !== mine && !arr[i].route && SW.dist2(v.pos.x, v.pos.z, x, z) < r * r) drop(arr[i], 'clear'); } }
     TR.count = cars.length; TR.parked = parked.length;
+  };
+
+  /* A car a job needs: it drives by every rule above (lights, gaps, reactions) but along a list of crossroads, is never
+     cleared away, and pulls over at the end. nodes: node numbers, the first two are the road it starts on.
+     o { s: m along that road, stopAt: m along the last one, pace, held: true to wait until rec.held = false }.
+     Returns its record { veh, held, arrived }; veh is null once the car is gone. unscript(rec) makes it ordinary again. */
+  TR.scripted = (type, colour, nodes, o) => {
+    if (!SW.vehicles || !pool.length || nodes.length < 2) return null;
+    const e = C.edge(nodes[0], nodes[1]); if (!e) return null;
+    C.lanePos(e, o.s, tmp); const x = tmp.x, z = tmp.z; TR.clearNear(x, z, 12);
+    const c = make(type, x, z, e.yaw, 0, 'rail', 'ai'); if (!c) return null; pool.push(rec());      // this record leaves the pool for good
+    c.veh.colour = colour; if (c.veh.mesh) c.veh.mesh.userData.paint.material = SW.R.paint(colour);
+    c.route = nodes.slice(); c.held = !!o.held; c.arrived = false; c.stopAt = o.stopAt; c.e = e; c.s = o.s; c.pace = o.pace || 1; c.v = 0; c.lat = o.held ? 1.6 : 0; c.veh.owner = 'mission';
+    pickNext(c, null); cars.push(c); C.lanePos(e, o.s, tmp); return c;
+  };
+  TR.unscript = (c) => {
+    if (!c || !c.veh || !c.route) return; const v = c.veh; c.held = false; v.owner = 'traffic';
+    if (c.arrived) { release(c); v.driver = null; v.sim = 'parked'; v.speed = 0; if (v.vel) { v.vel.x = 0; v.vel.z = 0; } take(cars, c); c.parked = true; c.abandoned = true; c.key = -1; c.offT = 0; parked.push(c); }
+    c.route = null;
   };
 
   SW.on('veh:crash', (a, b, sp) => {

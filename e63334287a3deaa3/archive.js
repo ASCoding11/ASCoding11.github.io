@@ -27,7 +27,7 @@
 
   // The game types, in the bar's order (the Back Room page's sections), and the heading of each group.
   var TYPES = [['cars', 'Cars'], ['shooters', 'Shooters'], ['parkour', 'Parkour'], ['partygames', 'Party games'],
-    ['puzzles', 'Puzzles'], ['arcade', 'Arcade'], ['horror', 'Horror'], ['other', 'Other']];
+    ['puzzles', 'Puzzles'], ['sports', 'Sports'], ['fighting', 'Fighting'], ['arcade', 'Arcade'], ['horror', 'Horror'], ['other', 'Other']];
   // Every game ever archived whose folder is still here, by folder: [type, one line]. Lines are the ones the game had on
   // the phone page or the Daily Puzzles page when it was taken off. Leave a row here when a game comes back (it's only
   // shown while the game is in ARCHIVED), so archiving it again needs nothing new.
@@ -53,7 +53,7 @@
     'unfurl': ['puzzles', 'Name the country from its flag, uncovered tile by tile.'],
     'warmer': ['puzzles', 'Find the secret word by getting warmer.'],
     'flickerwood': ['arcade', 'A maze chase by moonlight: gather pollen, outfly four night critters.'],
-    'hail-mary': ['arcade', 'Pixel football for two. Call a play and throw it deep.'],
+    'hail-mary': ['sports', 'Pixel football for two. Call a play and throw it deep.'],
     'halfsky': ['arcade', 'Two runners, two thumbs: the sun below, the moon upside down above.'],
     'patchwork-tower': ['arcade', 'Fix the windows while a gargoyle kicks bricks at you.'],
     'quarry': ['arcade', 'Dig, craft and build in an endless block world.'],

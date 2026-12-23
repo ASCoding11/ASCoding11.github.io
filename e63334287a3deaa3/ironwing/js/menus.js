@@ -7,13 +7,15 @@
   const $ = IW.$, UI = IW.menus = { cur: null, back: 'title' };
   const SCREENS = ['gate', 'loading', 'title', 'campaign', 'briefing', 'story', 'pause', 'settings', 'controls', 'results', 'failed'];
   const rec = d => IW.save.missions[d.id] || {}, allDone = () => IW.missions.list.every(d => rec(d).done);
-  const label = d => (d.num ? 'Mission ' + d.num : 'Training') + ' · ' + d.title;
+  const T = (s, v) => IW.t(s, v), label = d => (d.num ? T('Mission {n}', { n: d.num }) : T('Training')) + ' · ' + T(d.title);      // (a sentence shown whole needs no T: lang.js sees to it)
   UI.hideAll = function () { SCREENS.forEach(s => { $(s).hidden = true; }); UI.cur = null; document.body.classList.toggle('playing', IW.playing && IW.playing()); };
+  UI.screens = SCREENS;      // (js/locker.js adds its own)
   UI.show = function (s) {
     if (s === 'settings' || s === 'controls') { if (UI.cur !== 'settings' && UI.cur !== 'controls') UI.back = UI.cur || 'title'; }
     SCREENS.forEach(x => { $(x).hidden = x !== s; }); UI.cur = s;
     document.body.classList.remove('playing');
     if (s === 'title') title(); if (s === 'campaign') campaign(); if (s === 'story') story(); if (s === 'settings') settingsFill();
+    IW.emit('screen', s);
   };
   UI.needsGate = () => { try { return localStorage.getItem('ironwing:terms') !== '1'; } catch (e) { return true; } };
   $('gateOk').onclick = () => { try { localStorage.setItem('ironwing:terms', '1'); } catch (e) {} UI.show('title'); };
@@ -26,12 +28,12 @@
   // the title: the mission you are on (the one with a checkpoint, else the next one to fly), a pip for each of the
   // ten, and one loud button that takes you to it
   function title() {
-    const L = IW.missions.list, cp = IW.save.cp, cpd = cp && IW.missions.byId[cp.mission], all = allDone(), d = cpd || IW.missions.pick();
-    $('tNowK').textContent = all && !cpd ? 'Campaign complete' : (d.num ? 'Mission ' + d.num + ' of ' + (L.length - 1) + ' · ' : '') + d.kind;
+    const L = IW.missions.list, cp = IW.missions.cp(), cpd = cp && IW.missions.byId[cp.mission], all = allDone(), d = cpd || IW.missions.pick();
+    $('tNowK').textContent = all && !cpd ? 'Campaign complete' : (d.num ? T('Mission {n} of {m}', { n: d.num, m: L.length - 1 }) + ' · ' : '') + T(d.kind);
     $('tNowT').textContent = all && !cpd ? 'The Kalder Sea is open' : d.title;
-    $('tNowL').textContent = all && !cpd ? 'Fly any mission again for a better medal.' : cpd ? 'Checkpoint ' + cp.idx + ' is saved.' : d.line;
+    $('tNowL').textContent = all && !cpd ? 'Fly any mission again for a better medal.' : cpd ? T('Checkpoint {n} is saved.', { n: Math.ceil(cp.idx) }) : d.line;
     $('mContinueLb').textContent = cpd ? 'Continue' : all ? 'Flight plan' : 'Deploy';
-    $('mContinueTx').textContent = cpd ? 'from checkpoint ' + cp.idx : '';
+    $('mContinueTx').textContent = cpd ? T('from checkpoint {n}', { n: Math.ceil(cp.idx) }) : '';
     const P = $('tPips'); P.innerHTML = '';
     for (const m of L) { const i = document.createElement('i'), r = rec(m); i.className = (r.done ? 'done ' + (r.medal || '') : '') + (m === d && !(all && !cpd) ? ' cur' : ''); P.appendChild(i); }
   }
@@ -46,7 +48,7 @@
       const right = ok ? `<span class="st-tx"></span><span class="medal ${r.medal || ''}" title="${r.medal || 'no medal yet'}"></span>` : '<span class="st-tx"></span><svg class="lock" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>';
       b.innerHTML = `<span class="n">${d.num || '·'}</span><span><span class="t"></span><span class="kind"></span><br><span class="l"></span></span><span class="st">${right}</span>`;
       b.querySelector('.t').textContent = d.title; b.querySelector('.kind').textContent = d.kind; b.querySelector('.l').textContent = ok ? d.line : 'Finish the mission before this one to unlock it.';
-      b.querySelector('.st-tx').textContent = !ok ? 'Locked' : r.done ? 'Done' : isCur ? 'Next' : 'Ready';
+      b.querySelector('.st-tx').textContent = !ok ? 'Locked' : r.done ? 'Flown' : isCur ? 'Next' : 'Ready';
       b.onclick = () => { IW.audio.click(); UI.briefing(d); };
       L.appendChild(b);
     }
@@ -57,9 +59,9 @@
   UI.campaign = () => UI.show('campaign');
   UI.briefing = function (d) {
     UI.show('briefing'); UI.brief = d;
-    $('bTitle').textContent = d.title; $('bLine').textContent = (d.num ? 'Mission ' + d.num + ' · ' : '') + d.kind + ' · ' + IW.DIFF_NAMES[IW.save.diff | 0];
+    $('bTitle').textContent = d.title; $('bLine').textContent = (d.num ? T('Mission {n}', { n: d.num }) + ' · ' : '') + T(d.kind) + ' · ' + T(IW.DIFF_NAMES[IW.save.diff | 0]);
     $('bText').innerHTML = '<span class="stamp">Orders</span>' + d.briefing.map(p => '<p></p>').join('');
-    [...$('bText').querySelectorAll('p')].forEach((p, i) => p.textContent = d.briefing[i]);
+    [...$('bText').querySelectorAll('p')].forEach((p, i) => p.textContent = IW.words(d.briefing[i]));
     $('bCrit').innerHTML = ''; d.medals.forEach(m => { const li = document.createElement('li'); li.innerHTML = '<i></i><span></span>'; li.lastChild.textContent = m.text; $('bCrit').appendChild(li); });
     const cp = IW.save.cp; $('bCp').hidden = !(cp && cp.mission === d.id);
     $('bFilm').hidden = !(IW.films && IW.films[d.id] && IW.save.seen && IW.save.seen[d.id]);      // (a film not yet seen plays by itself on Launch)
@@ -77,8 +79,8 @@
   $('rNext').onclick = () => { const L = IW.missions.list, i = L.indexOf(IW.mission.def); const n = L[i + 1]; if (n) UI.briefing(n); else UI.show('story'); };
   UI.results = function (r) {
     UI.show('results');
-    $('rTitle').textContent = IW.mission.def.title + ': complete';
-    $('rMedal').className = 'm ' + r.medal; $('rMedalTx').textContent = r.medal ? r.medal + ' medal' : 'No medal'; $('rDiff').textContent = IW.DIFF_NAMES[IW.mission.diff];
+    $('rTitle').textContent = T('{mission}: complete', { mission: T(IW.mission.def.title) });
+    $('rMedal').className = 'm ' + r.medal; $('rMedalTx').textContent = r.medal ? { gold: 'Gold medal', silver: 'Silver medal', bronze: 'Bronze medal' }[r.medal] : 'No medal'; $('rDiff').textContent = IW.DIFF_NAMES[IW.mission.diff];
     // what happened next: the story's paragraph for this mission
     const ch = IW.story && IW.story.chapters[IW.mission.def.id], rs = $('rStory'); rs.hidden = !ch;
     if (ch) { rs.innerHTML = '<span class="stamp">After action</span><p></p>'; rs.lastChild.textContent = ch.after; }
@@ -91,8 +93,8 @@
   // ---------------------------------------------------------------- the story so far
   // the prologue, then each mission you have flown (what led to it, and what came of it), then what leads to the next
   function story() {
-    const L = IW.missions.list, St = IW.story, T = $('stText'), all = allDone(), cur = all ? null : IW.missions.pick(); T.innerHTML = '';
-    const h = t => { const e = document.createElement('h3'); e.textContent = t; T.appendChild(e); }, p = (t, c) => { const e = document.createElement('p'); if (c) e.className = c; e.textContent = t; T.appendChild(e); };
+    const L = IW.missions.list, St = IW.story, box = $('stText'), all = allDone(), cur = all ? null : IW.missions.pick(); box.innerHTML = '';
+    const h = t => { const e = document.createElement('h3'); e.textContent = t; box.appendChild(e); }, p = (t, c) => { const e = document.createElement('p'); if (c) e.className = c; e.textContent = t; box.appendChild(e); };
     h(St.prologue.title); St.prologue.text.forEach(t => p(t));
     let n = 0;
     for (const d of L) {
@@ -100,8 +102,8 @@
       if (done) { h(label(d)); p(ch.before); p(ch.after, 'then'); }
       else if (d === cur) { h(label(d)); p(ch.before); }
     }
-    const e = document.createElement('div'); e.className = 'here'; e.textContent = all ? 'The end. Every mission is open in the flight plan.' : 'Next: ' + label(cur); T.appendChild(e);
-    $('stSub').textContent = n + ' of ' + L.length + ' missions flown.';
+    const e = document.createElement('div'); e.className = 'here'; e.textContent = all ? 'The end. Every mission is open in the flight plan.' : T('Next: {mission}', { mission: label(cur) }); box.appendChild(e);
+    $('stSub').textContent = T('{n} of {m} missions flown.', { n, m: L.length });
     disarm(); $('stReset').disabled = !n && !IW.save.cp && !Object.keys(IW.save.seen || {}).length;
   }
   /* Reset the story: two presses. The first lights the button for four seconds ("Press again to erase all progress");
@@ -117,15 +119,20 @@
 
   // ---------------------------------------------------------------- settings
   const S = IW.S;
-  function settingsFill() { $('sQ').value = S.quality; $('sCtl').value = S.control; $('sSens').value = S.sens; $('sInv').checked = S.invert; $('sAssist').value = S.assist; $('sBright').value = S.bright; $('sVol').value = S.vol; $('sMotion').checked = S.motion; $('sMute').checked = S.mute; }
-  $('sQ').onchange = e => { IW.world.setQuality(+e.target.value); IW.hud.toast('Shadows and detail change on the next mission'); };
+  function settingsFill() { $('sQ').value = S.quality; $('sCtl').value = S.control; $('sSens').value = S.sens; $('sInv').checked = S.invert; $('sAssist').value = S.assist; $('sBright').value = S.bright; $('sVol').value = S.vol; $('sMusic').value = S.music; $('sMotion').checked = S.motion; $('sMute').checked = S.mute; later(); }
+  // the sharpness of the picture changes at once; shadows, clouds and models are set up when the page loads, and the line under Graphics says so
+  const later = () => { $('sQNote').hidden = IW.world.QUALITY[S.quality] === IW.world.Q; };
+  $('sQ').onchange = e => { IW.world.setQuality(+e.target.value); later(); };
   $('sCtl').onchange = e => { S.control = e.target.value; IW.persist(); };
   $('sSens').oninput = e => { S.sens = +e.target.value; IW.persist(); };
   $('sInv').onchange = e => { S.invert = e.target.checked; IW.persist(); };
   $('sAssist').oninput = e => { S.assist = +e.target.value; IW.persist(); };
   $('sBright').oninput = e => { S.bright = +e.target.value; IW.world.setBrightness(S.bright); IW.persist(); };
   $('sVol').oninput = e => { S.vol = +e.target.value; IW.audio.setVolume(S.vol); IW.persist(); };
+  $('sMusic').oninput = e => { S.music = +e.target.value; IW.persist(); };
   $('sMotion').onchange = e => { S.motion = e.target.checked; IW.persist(); };
   $('sMute').onchange = e => { S.mute = e.target.checked; IW.audio.setMute(S.mute); IW.persist(); };
+  // EN | ES in Settings: whole sentences are turned over by lang.js; what is put together here is filled in again
+  document.addEventListener('backroom:lang', () => { IW.applyName(); if (IW.mission.def) { IW.hud.objectives(); IW.hud.retell(); } });
   UI.applySettings = function () { IW.audio.setMute(S.mute); };
 })();

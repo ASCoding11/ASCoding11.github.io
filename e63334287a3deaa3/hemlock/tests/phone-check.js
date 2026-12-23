@@ -1,0 +1,267 @@
+/*
+ * Hunger Trials' touch buttons and pause screen, checked in a real browser:
+ * `node e63334287a3deaa3/hemlock/tests/phone-check.js` from the repo root (it serves the folder itself; needs
+ * Playwright). Its parts; name one to run it alone:
+ *   labels  in English and Spanish, on a phone upright, sideways and a small one sideways: every word is inside its round
+ *           button (its corners too), no two buttons touch, and the buttons are the size they always were. The page's
+ *           fonts are blocked, so the words are as wide as they get.
+ *   start   the words under the countdown, in both languages at the same sizes, touch no button and stay on the screen,
+ *           and are at most two lines on a phone held sideways
+ *   pause   the words across the middle (the countdown, a banner) are not seen on the pause screen, and carry on from
+ *           where they were afterwards
+ *   belt    a tap on each belt slot of a phone, both ways up, holds what is in it; the Map, the Pack and the Log are never
+ *           open over each other
+ *   tips    a new player's first tips on a phone lie over no button, stick or countdown
+ *   book    on a computer every page of the logbook can be read to its end with the wheel and with the arrow keys, it says
+ *           which keys, and the names of the four bars stay clear of the bars, in both languages
+ *   climb   up a tree with forward held to the top and after: still in the branches; let go and pressed again, you walk off
+ *   stone   with your back to the tall stone in the middle, the Spire or a broken pillar, you still see yourself, and nothing solid is
+ *           drawn over you; a step away and it is as solid as ever
+ *   new     a newcomer starts on Easy and anyone with saved settings keeps theirs; the logbook says the deadly foods change;
+ *           bandages go on the belt; matches, wins and best place are kept, shown on the menu and the end screen, and fit
+ *   music   it plays in a match and not on the menu, tightens as the fog comes, stays well under the sounds, can be turned off, and a
+ *           win has its own tune (what comes out is measured, not heard)
+ *   night   the winner at night is lit: their picture is brighter than without it, and by day nothing changes
+ *   food    the Eat key takes what is always safe first, and wild food only on a second press
+ *   boar    sword, axe, spear and knife all hit a boar at your feet while you look about where a player looks
+ *   goals   each personal goal (js/goals.js) is reached by doing it and by nothing less, its title can be worn, and the list fits
+ *   survive safe wild food and sleep mend you, and an empty stomach weakens you without killing
+ *   titles  online the others see your title in the room and on the end screen; only its goal's id is sent, and an unknown one is ignored
+ *   won     nothing to pick up and no fog to flee once the match is over
+ * SHOTS=<folder> keeps pictures of the screen.
+ */
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '../../..'), G = '/e63334287a3deaa3/hemlock/', TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+let bad = 0, good = 0, base = '';
+const ok = (c, what, extra) => { if (c) good++; else { bad++; console.log('FAIL', what, extra === undefined ? '' : JSON.stringify(extra)); } };
+const server = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT)) { r.writeHead(403); return r.end(); } if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
+const shot = (p, name) => process.env.SHOTS ? p.screenshot({ path: path.join(process.env.SHOTS, name + '.png') }) : null;
+async function page(b, w, h, touch) {
+  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }), p = await c.newPage();
+  p.on('pageerror', e => ok(false, 'page error', e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) ok(false, 'console error', m.text().slice(0, 400)); });
+  await p.route(u => !u.href.startsWith(base), r => r.abort());
+  await p.goto(base + G + '?test&solo&seed=3'); await p.waitForFunction('window.__HK__ && HK.Match.phase !== "menu" && !LoadScreen.up', null, { timeout: 120000 }); return p;
+}
+const SIZES = { tRun: 52, tCr: 52, tAtk: 84, tBlk: 68, tJmp: 60, tUse: 60, tMenu: 46, tPack: 46, tLog: 46, tMap: 46, tEat: 46, tSleep: 46, tThrow: 46 };
+const buttons = p => p.evaluate(() => [...document.querySelectorAll('#touch .tb')].map(e => {
+  const r = e.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+  return { id: e.id, w: r.width, h: r.height, x: cx, y: cy, word: e.textContent, px: parseFloat(getComputedStyle(e).fontSize), far: Math.max(...[t.left, t.right].flatMap(x => [t.top, t.bottom].map(y => Math.hypot(x - cx, y - cy)))), on: r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight };
+}));
+const wait = (p, ms) => p.waitForTimeout(ms), playing = async p => { await p.evaluate(() => { HK.Match.t0 = HK.now() - 1; }); await p.waitForFunction('HK.Match.phase === "play"', null, { timeout: 60000 }); await p.evaluate(() => { for (const c of HK.Match.chars) if (!c.isLocal) c.step = () => {}; HK.Match.me.hurt = () => {}; }); };
+const PARTS = {
+  async food(b) {      // the Eat key: safe food first, and wild food only on a second press
+    const p = await page(b, 960, 540, false); await playing(p);
+    const r = await p.evaluate(async () => { const K = __HK__, me = HK.Match.me, out = {}, n = t => [...me.belt, ...(me.pack || [])].filter(s => s && s.type === t).reduce((a, s) => a + s.n, 0), go = k => { for (let i = 0; i < k; i++) { me.hp = 100; K.step(1); } }, clear = () => { me.belt.forEach((s, i) => { me.belt[i] = null; }); me.poison = null; };
+      K.manual(true); HK.Match.chars.slice(1).forEach(q => q.pos.set(200, q.pos.y, 200)); clear(); HK.Match.toxic.redcap = 2; me.hunger = 20; me.give('redcap', 3); me.give('ration', 2); K.press('eat'); go(110); out.safe = [n('redcap'), n('ration'), !!me.poison];
+      clear(); me.give('redcap', 3); K.press('eat'); go(110); out.asked = [n('redcap'), !!me.poison, document.getElementById('msgs').textContent]; K.press('eat'); go(110); out.again = [n('redcap'), !!me.poison]; return out; });
+    ok(r.safe[0] === 3 && r.safe[1] === 1 && !r.safe[2], 'Eat takes the ration, not the deadly mushroom before it', r); ok(r.asked[0] === 3 && !r.asked[1] && /logbook/.test(r.asked[2]), 'with wild food alone it asks first', r); ok(r.again[0] === 2 && r.again[1], 'and a second press eats it', r); await p.context().close();
+  },
+  async boar(b) {      // swinging at a boar at your feet, looking about where a player looks: every weapon has to be able to hit it
+    const p = await page(b, 320, 200, false); await playing(p);
+    for (const [w, pit] of [['sword', -0.12], ['sword', -0.4], ['axe', -0.12], ['axe', -0.4], ['spear', -0.12], ['knife', -0.12]]) { const r = await p.evaluate(([w, pit]) => { const M = HK.Match, K = __HK__, me = M.me; K.manual(true); K.nodraw(true); let sw = 0, hit = 0, won = 0;
+        for (let f = 0; f < 2; f++) { M.chars.slice(1).forEach((q, i) => { q.pos.set(200 + i * 5, q.pos.y, 200); }); M.animals.forEach(a => { a.pos.x = -220; }); me.belt.forEach((s, i) => { me.belt[i] = null; }); me.sel = 0; me.give(w, 1); me.hp = 100; me.stamina = 100; me.pos.set(20, HK.World.h(20, 0), 0); const a = HK.AI.makeAnimal('t' + w + f + pit, 'boar', 26, 0, true); M.animals.push(a); const h0 = M.mine.hits;
+          for (let i = 0; i < 1500 && a.alive && me.hp > 0; i++) { me.hp = Math.max(me.hp, 40); K.look(Math.atan2(a.pos.x - me.pos.x, a.pos.z - me.pos.z), pit); if (i % 8 === 0) K.draw(); if (Math.hypot(a.pos.x - me.pos.x, a.pos.z - me.pos.z) < 2.3 && me.act.type === 'idle' && me.stamina > 15) { K.press('attack'); sw++; } K.step(1); } hit += M.mine.hits - h0; if (!a.alive) won++; a.alive = false; a.pos.x = -230; } return { sw, hit, won }; }, [w, pit]);
+      console.log('  boar, ' + w + ', looking ' + Math.round(-pit * 57) + ' degrees down: ' + r.hit + ' of ' + r.sw + ' swings hit, ' + r.won + ' of 2 killed'); ok(r.won === 2 && r.hit >= r.sw * 0.45, w + ' can hit a boar', r); }
+    await p.context().close();
+  },
+  async belt(b) {
+    for (const [w, h] of [[390, 844], [844, 390], [667, 320]]) {
+      const p = await page(b, w, h, true), say = w + 'x' + h; await playing(p);
+      for (const i of [2, 1, 3, 0]) { const q = await p.evaluate(i => { const r = document.querySelectorAll('#belt .slot')[i].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, i); await p.touchscreen.tap(q[0], q[1]); await wait(p, 150); const s = await p.evaluate(() => HK.Match.me.sel); ok(s === i, say + ': a tap on slot ' + (i + 1) + ' holds it', s); }
+      const open = () => p.evaluate(() => ['map', 'pack'].filter(i => !document.getElementById(i).hidden).concat(HK.UI.logOpen ? 'log' : []).join());
+      for (const [id, want] of [['toggleMap', 'map'], ['togglePack', 'pack'], ['toggleLog', 'log'], ['toggleMap', 'map'], ['toggleLog', 'log'], ['togglePack', 'pack'], ['toggleMap', 'map']]) { await p.evaluate(id => HK.UI[id](true), id); ok(await open() === want, say + ': ' + want + ' opens by itself', await open()); }
+      await p.context().close();
+    }
+  },
+  async tips(b) {
+    for (const [w, h] of [[390, 844], [844, 390], [667, 320]]) for (const lang of ['en', 'es']) {
+      const p = await page(b, w, h, true), say = lang + ' ' + w + 'x' + h; await p.evaluate(l => BackRoomLang.set(l), lang);
+      const T = ['Map shows the fog wall. Stay inside it.', 'Hit swings. Block raises your guard: raise it just as a swing comes in and you parry.', 'Use picks things up and climbs trees. Log is the logbook: check it before you eat anything.'];
+      await p.evaluate(T => { HK.Match.t0 = HK.now() + 20000; document.getElementById('msgs').textContent = ''; T.forEach(t => HK.UI.msg(HK.t(t), '', 60)); }, T); await wait(p, 900); await shot(p, 'tips-' + w + 'x' + h + '-' + lang);
+      const hit = await p.evaluate(() => { const R = e => e.getBoundingClientRect(), M = [...document.querySelectorAll('#msgs div')].filter(e => e.offsetWidth), out = [], big = document.getElementById('big'), g = document.createRange(); g.selectNodeContents(big);
+        for (const e of [...document.querySelectorAll('#touch .tb, #stick, #belt, #vitals, #top')].map(e => [e.id, R(e)]).concat([['big', g.getBoundingClientRect()]])) for (const m of M) { const a = R(m), q = e[1]; if (q.width && a.left < q.right - 1 && a.right > q.left + 1 && a.top < q.bottom - 1 && a.bottom > q.top + 1) out.push(e[0]); } return { out, n: M.length, big: big.textContent }; });
+      ok(!hit.out.length && hit.n === (h < 350 ? 1 : 2) && /^\d+$/.test(hit.big), say + ': the first tips lie over nothing', hit);
+      await p.evaluate(() => { document.getElementById('msgs').textContent = ''; }); await wait(p, 600); ok(/[a-z]/i.test(await p.evaluate(() => document.getElementById('big').textContent)), say + ': then the line under the countdown comes'); await p.context().close();
+    }
+  },
+  async book(b) {
+    const p = await page(b, 1366, 768, false); await playing(p);
+    for (const lang of ['en', 'es']) {
+      await p.evaluate(l => BackRoomLang.set(l), lang); await p.evaluate(() => { HK.UI.logPage = 0; HK.UI.toggleLog(true); }); const pg = () => p.evaluate(() => { const e = document.querySelector('#logbook .pg'); return [HK.UI.logPage, Math.ceil(e.scrollTop + e.clientHeight) >= e.scrollHeight - 2, Math.round(e.scrollTop), e.scrollHeight]; });
+      for (let i = 0; i < 5; i++) {
+        await p.mouse.move(600, 380); const sel = await p.evaluate(() => HK.Match.me.sel); for (let k = 0; k < 4; k++) await p.mouse.wheel(0, 500); await wait(p, 200); const q = await pg(); ok(q[0] === i && q[1], lang + ': page ' + (i + 1) + ' reads to its end with the wheel', q); ok(await p.evaluate(() => HK.Match.me.sel) === sel, lang + ': and the belt stays as it was');
+        if (i === 4) { await shot(p, 'book-' + lang); for (let k = 0; k < 20; k++) await p.keyboard.press('ArrowUp'); const u = await pg(); for (let k = 0; k < 20; k++) await p.keyboard.press('ArrowDown'); const d = await pg(); ok(u[2] === 0 && d[1] && d[2] > 100, lang + ': and with the arrow keys', [u, d]); }
+        await p.keyboard.press('ArrowRight'); }
+      ok(/L: c/.test(await p.evaluate(() => document.querySelector('#logbook .how').textContent)), lang + ': the book says which keys'); await p.keyboard.press('KeyL'); ok(!await p.evaluate(() => HK.UI.logOpen), lang + ': L closes it');
+      const bars = await p.evaluate(() => [...document.querySelectorAll('#vitals .bar')].map(e => { const g = document.createRange(); g.selectNodeContents(e.querySelector('label span')); return Math.round(e.querySelector('u').getBoundingClientRect().left - g.getBoundingClientRect().right); })); ok(bars.every(x => x >= 4), lang + ': the names stay clear of the bars', bars); await shot(p, 'bars-' + lang);
+    }
+    await p.context().close();
+  },
+  async climb(b) {
+    const p = await page(b, 960, 600, false); await playing(p);
+    const r = await p.evaluate(() => { const me = HK.Match.me, W = HK.World, T = (W.trees || []).filter(t => t.perchY).slice(0, 400), out = []; for (const t of [T[3], T[40], T[90], T[150]].filter(Boolean)) {
+      const inp = Object.assign({}, me.inp, { mx: 0, mz: 1, yaw: 0, pitch: 0 }), go = (n, mz) => { for (let i = 0; i < n; i++) { inp.mz = mz; Object.assign(me.inp, inp); me.stamina = 100; me.step(1 / 60); } }; me.pos.set(t.x + t.r + 0.4, t.y, t.z); me.startClimb(t); let n = 0; while (me.climb && n++ < 60) go(10, 1); const up = me.onPlat; go(180, 1); const stay = me.onPlat && Math.abs(me.pos.y - t.perchY) < 0.4; go(5, 0); go(150, 1); out.push([up, stay, me.pos.y < t.perchY - 1]); me.climb = null; } return out; });
+    ok(r.length >= 3 && r.every(q => q[0] && q[1] && q[2]), 'forward held to the top leaves you in the branches; pressed again, you walk off', r); await p.context().close();
+  },
+  async stone(b) {
+    const p = await page(b, 960, 540, false); await playing(p);
+    const put = (x, z, r, a) => p.evaluate(([x, z, r, a]) => { const me = HK.Match.me, R = r + 0.45, X = x + Math.sin(a) * R, Z = z + Math.cos(a) * R; me.pos.set(X, HK.World.h(X, Z) + (Math.hypot(X, Z) < 6.2 ? 0.6 : 0.05), Z); me.ppos.copy(me.pos); me.vel.set(0, 0, 0); __HK__.look(a, -0.12); }, [x, z, r, a]);
+    const spots = await p.evaluate(() => { const s = HK.World.landmarks.find(q => q.kind === 'spire'); return [['the middle stone', 0, 0, 1.05]].concat(s ? [['the Spire', s.x, s.z, 2.3]] : [], [1, 2, 4].map(i => ['pillar ' + (i + 1), HK.World.pillars[i].x, HK.World.pillars[i].z, 0.52])); });
+    for (const [n, x, z, r] of spots) { const bad = []; for (let i = 0; i < (r > 1 ? 8 : 3); i++) { await put(x, z, r, i / (r > 1 ? 8 : 3) * Math.PI * 2); await wait(p, 300); await p.waitForFunction(() => HK.World.seeing() > 0.9 && __HK__.cam().dist > 1.5, null, { timeout: 6000 }).catch(() => {}); const q = await p.evaluate(() => [__HK__.cam().dist, !!HK.Match.me.hidden, HK.World.seeing()]); if (q[0] < 1.5 || q[1] || q[2] < 0.9) bad.push([i].concat(q)); if (i === 1) await shot(p, 'stone-' + n.slice(-5)); } ok(!bad.length, 'your back to ' + n + ', all round it: you see yourself', bad); }
+    await put(0, 0, 9, 1); ok(await p.waitForFunction(() => HK.World.seeing() === 0, null, { timeout: 8000 }).then(() => true, () => false), 'away from it, it is solid'); await p.context().close();
+  },
+  async new(b) {
+    const p = await page(b, 1366, 768, false), J = f => p.evaluate(f); ok(await J(() => HK.settings.bots) === 'easy', 'a newcomer starts on Easy');
+    const was = await J(() => { const keep = localStorage.getItem('hemlock:settings'), out = []; for (const s of [{ v: 1, name: 'A' }, { v: 1, bots: 'normal' }, { v: 1, bots: 'hard' }]) { localStorage.setItem('hemlock:settings', JSON.stringify(s)); HK.loadSettings(); out.push(HK.settings.bots); } localStorage.setItem('hemlock:settings', keep); HK.loadSettings(); HK.settings.bots = 'easy'; return out.join(); });
+    ok(was === 'normal,normal,hard', 'saved settings are kept as they were', was); await playing(p);
+    const belt = await J(() => { const me = HK.Match.me, out = [], see = () => me.belt.map(s => s ? s.type[0] + s.n : '-').join('') + '/' + (me.pack || []).filter(Boolean).map(s => s.type[0] + s.n).join(''); const put = (belt, sel) => { me.belt = belt; me.sel = sel; me.pack = [null, null, null, null, null, null]; me.hasPack = true; };
+      put([{ type: 'sword', n: 1 }, null, null, null], 0); me.give('bandage', 1); me.give('bandage', 1); out.push(see()); put([null, null, null, null], 0); me.give('bandage', 1); me.give('axe', 1); out.push(see()); put([{ type: 'sword', n: 1 }, { type: 'axe', n: 1 }, { type: 'bow', n: 1 }, null], 0); me.give('bandage', 1); out.push(see()); return out.join(' '); });
+    ok(belt === 's1--b2/ a1--b1/ s1a1b1-/b1', 'bandages go to the far end of the belt, and leave a place for a weapon', belt);
+    for (const lang of ['en', 'es']) { await p.evaluate(l => BackRoomLang.set(l), lang); await J(() => { HK.UI.logPage = 0; HK.UI.toggleLog(true); }); ok((lang === 'en' ? /changes every match/ : /cambia en cada partida/).test(await J(() => document.querySelector('#logbook .new').textContent)), lang + ': the logbook says so'); await shot(p, 'log-' + lang); await J(() => HK.UI.toggleLog(false)); }
+    const rec = await J(() => { const K = 'hemlock:record', R = () => { const o = HK.record(); return [o.m, o.w, o.b].join(); }, out = []; localStorage.removeItem(K); out.push(R(), HK.recordPlace(5, 12), R(), HK.recordPlace(8, 12), HK.recordPlace(2, 12), R(), HK.recordPlace(1, 3), R(), HK.recordPlace(1, 12), R()); for (const s of ['{', '7', 'null', '{"m":"x","w":-3,"b":99}']) { localStorage.setItem(K, s); out.push(R()); } localStorage.removeItem(K); return out.join(' '); });
+    ok(rec === '0,0,0 false 1,0,5 false true 3,0,2 false 3,0,2 true 4,1,1 0,0,0 0,0,0 0,0,0 0,0,12', 'the record counts, keeps the best place, and opens a damaged one', rec); await p.context().close();
+    for (const [w, h] of [[1366, 768], [390, 844], [844, 390], [667, 320]]) { const q = await page(b, w, h, w < 1000), say = w + 'x' + h; await playing(q); await q.evaluate(() => { localStorage.setItem('hemlock:record', '{"v":1,"m":128,"w":17,"b":4}'); BackRoomLang.set('es'); const M = HK.Match; M.placed = null; M.finish(M.me.id); M.finish(M.me.id); HK.UI.end('Fin', 'x', false); }); await wait(q, 400);
+      const e = await q.evaluate(() => { const r = document.querySelector('#endSum .rec:not(.goal)'), c = document.querySelector('#end .card'), a = document.getElementById('btnAgain').getBoundingClientRect(), t = r.textContent; return { t, fits: r.scrollWidth <= r.clientWidth + 1 && c.scrollWidth <= c.clientWidth + 1, again: a.bottom <= innerHeight || c.scrollHeight > c.clientHeight || document.getElementById('end').scrollHeight > innerHeight }; });
+      ok(/129.*18.*: 1$/.test(e.t) && /mejor puesto hasta ahora/.test(e.t) && e.fits && e.again, say + ': the end screen shows it, once a match', e); await shot(q, 'end-' + say); await q.evaluate(() => HK.UI.show('menu')); await wait(q, 300); const m = await q.evaluate(() => { const r = document.getElementById('rec'); return [r.hidden, r.textContent, r.scrollWidth <= r.clientWidth + 1]; }); ok(!m[0] && /129/.test(m[1]) && m[2], say + ': and so does the menu', m); await shot(q, 'menu-' + say); await q.context().close(); }
+  },
+  async survive(b) {      // safe wild food and sleep mend you, bad food never does, and an empty stomach weakens and does not kill
+    const p = await page(b, 960, 540, false); await playing(p);
+    const r = await p.evaluate(() => { const K = __HK__, M = HK.Match, me = M.me, T = HK.TUNING, out = {}; K.manual(true); K.nodraw(true); M.chars.slice(1).forEach(q => q.pos.set(200, q.pos.y, 200)); M.zones = []; delete me.hurt;
+      const good = HK.FORAGE.find(t => !M.toxic[t]), ill = HK.FORAGE.find(t => M.toxic[t] === 1), eat = t => { me.belt.fill(null); me.sel = 0; me.give(t, 1); me.hp = 50; me.poison = null; me.sickT = 0; me.hunger = 50; me.consume('food', t); K.step(110); return Math.round(me.hp); };
+      out.good = eat(good); out.ill = eat(ill); me.sickT = 0; me.hp = 50; me.rest = 100; me.hunger = 50; me.sleep(); const slept = me.sleeping; K.step(600); out.sleep = [slept, me.sleeping, Math.round(me.hp)]; me.hunger = 0; me.hp = 50; K.step(300); out.empty = me.hp < 50; me.wake(); me.hp = 100; for (let i = 0; i < 20; i++) { me.hunger = 0; me.hp = Math.min(me.hp, 20); K.step(600); } out.starved = [me.alive, Math.round(me.hp)]; return out; });
+    ok(r.good === 62 && r.ill === 50, 'safe wild food mends, bad food does not', r); ok(r.sleep[0] && r.sleep[1] && r.sleep[2] >= 58 && r.sleep[2] <= 61, 'ten seconds of sleep mend about ten, though not tired', r); ok(r.empty, 'but not on an empty stomach', r); ok(r.starved[0] && r.starved[1] >= 14 && r.starved[1] <= 16, 'and an empty stomach never kills by itself', r); await p.context().close();
+  },
+  async titles(b) {      // online, on a stand-in database: the others see your title, a page from before titles still sees you, and nobody can send words of their own
+    const DB = require('../../ironveil/tests/fakedb.js')(), open = async (uid, name, goal, w, h, lang) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500 }), p = await c.newPage(); p.on('pageerror', e => ok(false, 'page error', String(e.stack).slice(0, 300))); await DB.attach(p);
+      await p.addInitScript(([uid, name, goal, db, lang]) => { sessionStorage.setItem('hemlock:preview', '1'); localStorage.setItem('lang:v1', lang); localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name, quality: 'low' })); if (goal) localStorage.setItem('hemlock:goals', JSON.stringify({ v: 1, n: { [goal]: 10 }, t: goal })); const auth = { currentUser: { uid }, onAuthStateChanged: f => { setTimeout(f, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp() {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, name, goal, DB.script, lang]);
+      await p.route('**/netrelay-config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(u => !u.href.startsWith(base), r => r.abort()); await p.goto(base + G + '?test'); await p.waitForFunction('window.__HK__ && document.getElementById("loading").hidden', null, { timeout: 120000 });
+      await p.evaluate(() => { document.getElementById('room').value = 'ttl1'; document.getElementById('btnJoin').click(); }); await p.waitForFunction('HK.UI.screen === "lobby"', null, { timeout: 60000 }); return p; };
+    const a = await open('ua', 'Alder', 'quiet', 960, 540, 'en'), p = await open('ub', 'Birch', '', 390, 844, 'es'), list = q => q.evaluate(() => [...document.querySelectorAll('#plist li')].map(e => e.textContent).join(' | ')); await wait(p, 1500);
+    const room = Object.values(DB.tree.rooms).find(r => r.players && r.players.ua).players, lk = room.ua.lk; ok(/,,quiet$/.test(lk) && lk.split(',').length === 14 && room.ub.lk.split(',').length === 12, 'only the goal\'s id goes online', [lk, room.ub.lk]);
+    ok(/Alder.*the Unseen/.test(await list(a)) && /Alder.*sombra del bosque/.test(await list(p)), 'both see it in the room, each in their own language', [await list(a), await list(p)]); await shot(p, 'titles-room');
+    const same = await p.evaluate(() => { const o = HK.lookOf('5,1,1,1,1,1,1,1,1,0,0,1'), t = s => { const l = HK.lookOf('5,1,1,1,1,1,1,1,1,0,0,1' + s); return [l.title || '', l.gear || '', HK.lookStr(Object.assign({}, l, { gear: '' })) === HK.lookStr(o)].join(':'); }; return [t(',,quiet'), t(',o11p5,night'), t(',,<b>hi</b>'), t(',,king'), t(',,toString'), t(',o11p5')].join(' '); }); ok(same === 'quiet::true night:o11p5:true ::true ::true ::true :o11p5:true', 'an unknown one is ignored', same);
+    await a.evaluate(() => document.getElementById('btnStart').click()); await p.waitForFunction('HK.Match.phase === "count" || HK.Match.phase === "play"', null, { timeout: 90000 }); await wait(p, 1500);
+    const e = await p.evaluate(() => { const M = HK.Match; M.phase = 'play'; HK.Game.endInfo = null; const c = M.byId('ua'); M.log.push({ id: 'ua', name: c.name, color: c.color, place: 3, t: 60, say: () => 'Alder x' }); HK.UI.end('Fin', 'x', false); const li = [...document.querySelectorAll('#endSum li')].filter(x => /sombra/.test(x.textContent)), card = document.querySelector('#end .card'); return [li.length, li.map(x => x.textContent).join(), card.scrollWidth <= card.clientWidth + 1]; }); ok(e[0] >= 1 && /Alder/.test(e[1]) && e[2], 'and on the end screen', e); await shot(p, 'titles-end'); await a.context().close(); await p.context().close();
+  },
+  async goals(b) {      // each goal is reached by doing it and by nothing less; titles are worn and kept; the list and the end screen fit
+    const p = await page(b, 960, 540, false); await playing(p);
+    const r = await p.evaluate(() => { const K = __HK__, M = HK.Match, G = HK.Goals, me = M.me, T = HK.TUNING, KEY = 'hemlock:goals', out = {}, n = id => { const g = G.state().find(q => q.id === id); return g.n + '/' + g.of + (g.done ? '!' : ''); }, all = () => G.state().map(g => g.n).join('');
+      K.manual(true); K.nodraw(true); const fresh = () => { M.phase = 'play'; M.placed = null; me.alive = true; me.hp = 100; me.kills = 0; me.belt.fill(null); me.sel = 0; me.item = null; me.pos.set(80, me.pos.y, 0); G.start(); }, wipe = () => localStorage.removeItem(KEY); wipe();
+      out.none = all(); fresh(); for (let i = 0; i < 9; i++) HK.emit('combat', 'parry'); HK.emit('combat', 'block'); out.p9 = n('parry'); HK.emit('combat', 'parry'); out.p10 = n('parry') + G.title();
+      const good = HK.FORAGE.filter(t => !M.toxic[t]), badf = HK.FORAGE.find(t => M.toxic[t]); HK.emit('ate', 'ration', 0, false); HK.emit('ate', badf, 2, true); HK.emit('ate', good[0], 0, true); HK.emit('ate', good[0], 0, true); HK.emit('ate', good[1], 0, true); out.w2 = n('wild'); fresh(); HK.emit('ate', good[2], 0, true); out.wnew = n('wild'); HK.emit('ate', good[0], 0, true); HK.emit('ate', good[1], 0, true); out.w3 = n('wild');
+      const bite = t => { me.belt.fill(null); me.give(t, 1); me.sel = 0; me.hp = 100; me.poison = null; C0(); me.consume('food', t); __HK__.step(110); }, C0 = () => HK.Combat.idle(me); wipe(); fresh(); M.chars.slice(1).forEach(q => q.pos.set(200, q.pos.y, 200)); M.mine.ate = 0; bite('ration'); bite(badf); out.real0 = n('wild') + M.mine.ate; good.slice(0, 3).forEach(bite); out.real = n('wild') + M.mine.ate; me.poison = null;
+      const run = (from, to) => { for (let t = from; t <= to; t += 1) G.step(me, t); }; fresh(); run(T.DAY_ONE + 60, T.DAY_ONE + T.NIGHT_LEN + 5); out.late = n('night'); fresh(); run(2, T.DAY_ONE + T.NIGHT_LEN - 5); out.dark = n('night'); run(T.DAY_ONE + T.NIGHT_LEN - 5, T.DAY_ONE + T.NIGHT_LEN + 5); out.dawn = n('night');
+      fresh(); const real = HK.Arena.gift; let at = 300; HK.Arena.gift = () => ({ x: 82, z: 0, ts: at }); G.step(me, 290); out.c0 = n('crate'); G.step(me, 301); G.step(me, 302); out.c1 = n('crate'); at = 400; G.step(me, 401); at = 500; G.step(me, 501); out.c3 = n('crate'); HK.Arena.gift = real;
+      fresh(); G.step(me, 5); me.kills = 1; G.over(5); out.q0 = n('quiet') + n('edge'); fresh(); me.pos.set(3, me.pos.y, 3); G.step(me, 5); G.over(6); out.six = n('quiet'); fresh(); me.pos.set(3, me.pos.y, 3); G.step(me, 5); G.over(4); out.q1 = n('quiet'); wipe(); fresh(); me.pos.set(3, me.pos.y, 3); G.step(me, 5); G.over(2); out.mid = n('edge');
+      fresh(); me.give('bow', 1); G.step(me, 5); HK.settings.bots = 'easy'; M.finish(me.id); out.bow = n('nobow') + n('levels'); fresh(); G.step(me, 5); M.finish(me.id); M.finish(me.id); out.win = n('nobow') + n('levels'); for (const l of ['easy', 'hard', 'normal']) { HK.settings.bots = l; fresh(); G.step(me, 5); G.over(1); out[l] = n('levels'); }
+      out.mark = (() => { const m = HK.World.marks[0]; return Math.hypot(m.x, m.z); })(); const few = M.chars.splice(4); fresh(); wipe(); G.over(1); out.few = all(); M.chars.push(...few);
+      localStorage.setItem(KEY, '{"v":1,"n":{"parry":10,"quiet":1,"levels":99,"wild":-4},"t":"crate"}'); out.odd = all() + G.title(); G.wear('crate'); out.unearned = G.title(); G.wear('quiet'); out.worn = G.title(); G.wear('quiet'); out.off = G.title(); for (const v of ['{', '7', 'null', '{"n":3}']) { localStorage.setItem(KEY, v); out.odd += all(); } return out; });
+    const want = { none: '00000000', p9: '9/10', p10: '10/10!the Steady', w2: '2/3', wnew: '2/3', w3: '3/3!', real0: '0/32', real: '3/3!5', late: '0/1', dark: '0/1', dawn: '1/1!', c0: '0/3', c1: '1/3', c3: '3/3!', q0: '0/11/1!', six: '0/1', q1: '1/1!', mid: '0/1', bow: '0/11/3', win: '1/1!1/3', easy: '1/3', hard: '2/3', normal: '3/3!', few: '00000000', unearned: '', worn: 'the Unseen', off: '' };
+    for (const k in want) ok(r[k] === want[k], 'goals, ' + k, [r[k], want[k]]); ok(r.mark > 22, 'the start stones are outside the middle', r.mark); ok(/^10000100[0-3]0{32}$/.test(r.odd), 'odd saved goals open', r.odd); await p.context().close();
+    for (const [w, h, lang] of [[1366, 768, 'en'], [390, 844, 'es'], [844, 390, 'es'], [667, 320, 'es']]) { const q = await page(b, w, h, w < 1000), say = w + 'x' + h; await q.evaluate(l => BackRoomLang.set(l), lang); await playing(q);
+      await q.evaluate(() => { HK.settings.name = 'Alder'; localStorage.setItem('hemlock:goals', '{"v":1,"n":{"parry":10,"crate":2,"levels":3},"t":"parry"}'); const M = HK.Match; M.placed = null; M.me.kills = 0; HK.Goals.start(); M.finish(M.me.id); HK.UI.end('Fin', 'x', false); }); await wait(q, 400); await shot(q, 'goals-end-' + say);
+      const e = await q.evaluate(() => { const c = document.querySelector('#end .card'); return [document.querySelectorAll('#endSum .goal').length, c.scrollWidth <= c.clientWidth + 1]; }); ok(e[0] === 3 && e[1], say + ': the end screen says what you reached', e);
+      await q.evaluate(() => { HK.UI.show('menu'); document.getElementById('goalBox').open = true; document.getElementById('goalBox').scrollIntoView(); }); await wait(q, 400); await shot(q, 'goals-menu-' + say);
+      const m = await q.evaluate(() => { const l = [...document.querySelectorAll('#goals li')], c = document.querySelector('#menu .card'); return { n: l.length, fits: l.every(x => x.scrollWidth <= x.clientWidth + 1 && [...x.children].every(k => k.scrollWidth <= k.clientWidth + 2)) && c.scrollWidth <= c.clientWidth + 1, btn: Math.min(...[...document.querySelectorAll('#goals .btn')].map(x => x.getBoundingClientRect().height)), who: document.getElementById('rec').textContent, sum: document.getElementById('goalSum').textContent, en: lang => 0 }; });
+      ok(m.n === 8 && m.fits && m.btn >= (w < 1000 ? 40 : 30) && /4 (of|de) 8/.test(m.sum) && /^Alder, /.test(m.who), say + ': the menu lists them, with your title', m);
+      const first = await q.evaluate(() => document.getElementById('rec').textContent); await q.click('#goals [data-goal=quiet]'); ok(await q.evaluate(f => document.getElementById('rec').textContent !== f && document.querySelector('[data-goal=quiet]').getAttribute('aria-pressed') === 'true', first), say + ': and another title can be worn'); await q.context().close(); }
+  },
+  async music(b) {
+    const p = await page(b, 960, 540, false); await p.evaluate(() => { const real = AudioNode.prototype.connect; AudioNode.prototype.connect = function (d) { if (d instanceof AudioDestinationNode && !window.__tap) { window.__tap = this.context.createAnalyser(); __tap.fftSize = 2048; real.call(this, __tap); } return real.apply(this, arguments); }; }); await p.mouse.click(480, 260); await p.evaluate(() => HK.Sfx.unlock()); await playing(p); await wait(p, 500);
+    ok(await p.evaluate(() => HK.Sfx.state()) === 'running', 'sound is running');
+    // S.score is driven here by hand, and the loudness is read off a tap on what reaches the speakers
+    const r = await p.evaluate(async () => { const S = HK.Sfx, wait = ms => new Promise(r => setTimeout(r, ms)), out = {}, real = S.score; S.score = () => {}; __HK__.nodraw(true); S.tick = () => {};  const run = async (k, ms) => { let peak = 0, sum = 0, n = 0; const t = performance.now(), buf = new Float32Array(2048); while (performance.now() - t < ms) { real(k); __tap.getFloatTimeDomainData(buf); for (const v of buf) { peak = Math.max(peak, Math.abs(v)); sum += v * v; n++; } await wait(40); } return [+peak.toFixed(3), +Math.sqrt(sum / n).toFixed(4)]; };
+      out.none = await run(-1, 1500); out.calm = await run(0, 7000); const a = S.musicAt(); out.calmStep = a.step; out.tense0 = a.tense; out.close = await run(1, 9000); out.tense1 = S.musicAt().tense; const s0 = S.musicAt().step; HK.settings.music = 0; S.setMusic(); await wait(400); out.off = await run(1, 2500); out.stopped = S.musicAt().step === s0; HK.settings.music = 0.5; S.setMusic(); real(-1); await wait(800); S.play('win'); out.win = await run(-1, 3500); await wait(300); for (let i = 0; i < 4; i++) { S.play('hit'); await wait(60); } out.hit = await run(-1, 40); { const t = setInterval(() => S.play('hit'), 180); out.hit = await run(-1, 1500); clearInterval(t); } S.score = real; return out; });
+    console.log('  ' + JSON.stringify(r)); ok(r.calm[1] > r.none[1] * 1.15 && r.calmStep > 8, 'music in the calm', r); ok(r.tense0 < 0.05 && r.tense1 > 0.7 && r.close[1] > r.calm[1], 'it tightens and grows as the fog comes', r); ok(r.close[0] < r.hit[0] * 0.6 && r.calm[0] < r.hit[0] * 0.4, 'and stays under the sounds of the game', r); ok(r.stopped, 'turned to nothing, it stops', r); ok(r.win[1] > r.none[1] * 1.5 && r.win[0] < 0.95, 'a win has its tune', r);
+    await p.evaluate(() => { HK.Game.toMenu(); }); await wait(p, 900); ok(await p.evaluate(() => HK.Sfx.musicAt().step) === 0, 'none on the menu'); await p.context().close();
+  },
+  async night(b) {
+    const p = await page(b, 960, 540, false); await playing(p);
+    // the same instant drawn with and without it, looking four ways, so that nothing else can differ
+    const both = () => p.evaluate(() => { const S = HK.Sky, real = S.winner, look = on => { S.winner = on ? real : () => 0; __HK__.draw(); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 96; c.height = 54; g.drawImage(HK.Game.renderer.domElement, 0, 0, 96, 54); const d = g.getImageData(42, 13, 12, 32).data; let l = 0; for (let i = 0; i < d.length; i += 4) l += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; return Math.round(l / d.length * 4); }; const r = [look(false), look(true)]; S.winner = real; return r; });
+    for (const n of ['day', 'night']) { const q = []; let night = 0;
+      for (let y = 0; y < 4; y++) { await p.evaluate(([n, y]) => { __HK__.manual(false); const M = HK.Match, S = HK.Sky; M.phase = 'play'; M.winner = null; M.zones = []; M.me.winT = 0; M.me.yaw = y * Math.PI / 2; let at = 40; if (n === 'night') { const c = new S.sunDir.constructor(); let best = -1; for (let q = 0; q < 900; q += 10) { S.update(q, c); if (S.night > best + 0.01) { best = S.night; at = q; } } at += 15; } M.t0 = HK.now() - at * 1000; M.finish(M.me.id); }, [n, y]); await wait(p, 5500); await p.evaluate(() => __HK__.manual(true)); await wait(p, 200);
+        q.push(await both()); night = await p.evaluate(() => HK.Sky.night); await shot(p, n + '-lit-' + y); if (process.env.SHOTS) { await p.evaluate(() => { HK.Sky._w = HK.Sky.winner; HK.Sky.winner = () => 0; __HK__.draw(); }); await shot(p, n + '-old-' + y); await p.evaluate(() => { HK.Sky.winner = HK.Sky._w; }); } }
+      const was = Math.min(...q.map(x => x[0])), is = Math.min(...q.map(x => x[1])); console.log('  ' + n + ' (without, with) ' + JSON.stringify(q));
+      if (n === 'day') { const sun = await p.evaluate(() => { const S = HK.Sky, at = () => [S.sun.intensity, S.sun.color.getHex(), ...S.sun.position.toArray()].join(), a = at(), k = S.winner(1, HK.Match.me.pos, 1, 0); return [k, a === at()]; }); ok(night < 0.1 && sun[0] === 0 && sun[1] && q.every(x => Math.abs(x[0] - x[1]) <= 6), 'by day the light stays as it is', [q, sun]); }
+      else ok(night > 0.7 && is >= was * 1.25 && q.every(x => x[1] >= x[0] * 0.9), 'at night they can be seen whichever way they face, and it never makes them darker', q); }
+    await p.context().close();
+  },
+  async won(b) {
+    const p = await page(b, 1366, 768, false); await playing(p); await p.evaluate(() => { HK.Match.zone.nextIn = 30; HK.UI.prompt('Pick up sword', 'E'); }); const at = () => p.evaluate(() => [document.getElementById('prompt').hidden, document.getElementById('zoneLine').textContent]); await wait(p, 300); const a = await at();
+    await p.evaluate(() => { const M = HK.Match; M.phase = 'end'; M.winner = M.me.id; M.endT = HK.now(); M.endAt = M.time(); HK.UI.prompt('Pick up sword', 'E'); }); await wait(p, 900); const c = await at(); ok(a[1] !== '' && c[0] && c[1] === '', 'the match won: no prompt and no fog line over it', [a, c]); await p.context().close();
+  },
+  async labels(b) {
+    for (const [w, h] of [[390, 844], [844, 390], [667, 320]]) {
+      const p = await page(b, w, h, true), at = {};
+      for (const lang of ['en', 'es']) {
+        await p.evaluate(l => BackRoomLang.set(l), lang);
+        const B = await buttons(p), say = lang + ' ' + w + 'x' + h;
+        ok(B.length === 13, say + ': every button is there', B.length); at[lang] = B;
+        for (const q of B) {
+          ok(q.far < q.w / 2, say + ': ' + q.word + ' is inside its circle', [q.far, q.w / 2]);
+          ok(q.w === SIZES[q.id] && q.h === SIZES[q.id] && q.on, say + ': ' + q.word + ' is its usual size and on the screen', q);
+          ok(q.px >= 7, say + ': ' + q.word + ' can still be read', q.px);
+        }
+        const touching = [];
+        B.forEach((q, i) => B.slice(i + 1).forEach(o => { if (Math.hypot(q.x - o.x, q.y - o.y) < q.w / 2 + o.w / 2 + 2) touching.push(q.word + ' and ' + o.word); }));
+        ok(!touching.length, say + ': no two buttons touch', touching);
+        await shot(p, 'labels-' + w + 'x' + h + '-' + lang);
+      }
+      ok(at.en.every((q, i) => q.x === at.es[i].x && q.y === at.es[i].y), w + 'x' + h + ': the buttons are in the same places in both languages');
+      ok(at.en.find(q => q.id === 'tPack').word === 'Pack' && at.es.every((q, i) => q.id === 'tMenu' || q.word !== at.en[i].word), w + 'x' + h + ': the words are in the language chosen');
+      await p.context().close();
+    }
+  },
+  async start(b) {
+    for (const [w, h] of [[667, 320], [844, 390], [390, 844]]) {
+      const p = await page(b, w, h, true);
+      for (const lang of ['en', 'es']) {
+        await p.evaluate(l => BackRoomLang.set(l), lang); const say = lang + ' ' + w + 'x' + h;
+        await p.evaluate(() => { HK.Match.t0 = HK.now() + 6500; }); await p.waitForFunction(s => { const e = document.querySelector('#big small'); return e && e.textContent === HK.t(s); }, 'You start with nothing. Pick what you will run for.');
+        const m = await p.evaluate(() => {
+          const s = document.querySelector('#big small'), g = document.createRange(); g.selectNodeContents(s); const L = [...g.getClientRects()].filter(q => q.width), n = document.getElementById('big'), d = document.createRange(); d.selectNodeContents(n.firstChild);
+          const N = d.getBoundingClientRect(), all = [{ left: N.left, right: N.right, top: N.top + N.height * 0.12, bottom: N.bottom - N.height * 0.12 }, ...L], hit = [];
+          for (const e of document.querySelectorAll('#touch .tb')) { const q = e.getBoundingClientRect(), cx = q.x + q.width / 2, cy = q.y + q.height / 2; for (const l of all) { const dx = Math.max(l.left - cx, 0, cx - l.right), dy = Math.max(l.top - cy, 0, cy - l.bottom); if (Math.hypot(dx, dy) < q.width / 2 + 2) { hit.push(e.textContent); break; } } }
+          return { text: s.textContent, lines: new Set(L.map(l => Math.round(l.top))).size, hit, on: all.every(l => l.left >= 0 && l.right <= innerWidth && l.top >= 0 && l.bottom <= innerHeight) };
+        });
+        ok(!m.hit.length, say + ': the start message touches no button', m); ok(m.on, say + ': the start message is on the screen', m); if (w > h) ok(m.lines <= 2, say + ': the start message is at most two lines', m);
+        await shot(p, 'start-' + w + 'x' + h + '-' + lang);
+      }
+      await p.context().close();
+    }
+  },
+  async pause(b) {
+    for (const touch of [true, false]) {
+      const p = touch ? await page(b, 390, 844, true) : await page(b, 960, 600, false), say = touch ? 'phone: ' : 'computer: ';
+      const big = () => p.evaluate(() => { const e = document.getElementById('big'); return { text: e.textContent, seen: !!e.textContent && getComputedStyle(e).visibility === 'visible' && e.getClientRects().length > 0, screen: HK.UI.screen, phase: HK.Match.phase, t: HK.Match.time() }; });
+      const pause = () => touch ? p.tap('#tMenu') : p.evaluate(() => HK.Game.pause(true)), back = () => touch ? p.tap('#btnResume') : p.click('#btnResume');
+      // (the match's own clock is held while things are set up and looked at, so a slow machine can't run out of countdown; it runs free while
+      // the pause is judged, or a pause that didn't stop it would pass)
+      p.setDefaultTimeout(120000); const hold = on => p.evaluate(on => __HK__.manual(on), on);
+      await hold(true); await p.evaluate(() => { HK.Match.phase = 'count'; HK.Match.t0 = HK.now() + 5500; }); await p.waitForFunction(() => /^[1-6]/.test(document.getElementById('big').textContent));
+      ok((await big()).seen, say + 'the countdown shows'); await shot(p, 'pause-before-' + (touch ? 'phone' : 'computer'));
+      await pause(); await p.waitForFunction('HK.UI.screen === "pause"'); const a = await big(); await hold(false); await shot(p, 'pause-during-' + (touch ? 'phone' : 'computer'));
+      ok(!a.seen, say + 'no countdown on the pause screen', a); await p.waitForTimeout(1600); const c = await big();
+      ok(!c.seen && c.t === a.t && c.phase === 'count', say + 'it waits, still out of sight', [a, c]);
+      await hold(true); await back(); await p.waitForFunction('!HK.UI.screen'); await p.waitForTimeout(300); const d = await big();
+      ok(d.seen && parseInt(d.text) <= parseInt(a.text) && parseInt(d.text) >= parseInt(a.text) - 1, say + 'it comes back where it was', [a.text, d.text]); await shot(p, 'pause-after-' + (touch ? 'phone' : 'computer')); await hold(false);
+      const n = parseInt(d.text); await p.waitForFunction(n => parseInt(document.getElementById('big').textContent) < n || HK.Match.phase === 'play', n); ok(true, say + 'and goes on counting');
+      // a banner with time left on it: kept for afterwards, then gone as usual
+      await p.evaluate(() => { for (let i = 0; i < 90 && HK.Match.phase === 'count'; i++) __HK__.step(6); }); await p.waitForFunction('HK.Match.phase === "play"');
+      await p.evaluate(() => { HK.UI.big('<small>Test banner</small>', 1); HK.Game.pause(true); }); await p.waitForTimeout(1800);
+      let e = await big(); ok(!e.seen && e.text === 'Test banner', say + 'a banner waits behind the pause screen', e);
+      e = await p.evaluate(() => { HK.Game.pause(false); const e = document.getElementById('big'); return { text: e.textContent, seen: getComputedStyle(e).visibility === 'visible' && e.getClientRects().length > 0 }; }); ok(e.seen && e.text === 'Test banner', say + 'and is there afterwards', e);
+      await p.waitForFunction(() => document.getElementById('big').textContent !== 'Test banner'); ok(true, say + 'then goes');
+      // left from the pause screen: the next match's countdown shows
+      await pause(); const press = id => touch ? p.tap(id) : p.click(id); await press('#btnQuit'); await p.waitForFunction('HK.UI.screen === "menu"'); ok(!(await big()).seen, say + 'no banner on the menu'); await press('#btnSolo'); await p.waitForFunction(() => /^\d/.test(document.getElementById('big').textContent)); ok((await big()).seen, say + 'the next match counts down in sight');
+      await p.context().close();
+    }
+  }
+};
+(async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r)); base = 'http://127.0.0.1:' + server.address().port;
+  const names = process.argv[2] ? [process.argv[2]] : Object.keys(PARTS), t0 = Date.now(), b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  for (const n of names) { try { await PARTS[n](b); } catch (e) { ok(false, n + ' stopped', String(e.stack || e).slice(0, 700)); } console.log(n + ' done, ' + Math.round((Date.now() - t0) / 1000) + ' s'); }
+  await b.close(); server.close(); console.log(`${good} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
+})();

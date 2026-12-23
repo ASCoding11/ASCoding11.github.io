@@ -24,10 +24,27 @@
  * PRESTIGE. prestige(value, unit) = floor(10 * sqrt(value / unit)), unit 1e6 by default ($1M = 10, $100M = 100).
  *
  * SAVING. store(key, version, migrate) gives { load(), save(obj), wipe(), exportText(obj), importText(text) }.
- * save() writes the object (with v = version and savedAt) to localStorage[key], after moving the last good save to
+ * save() writes the object (with v and savedAt) to localStorage[key], after moving the last good save to
  * key + ':bak'; load() reads key, falls back to the backup if the main one is missing or broken, runs migrate(obj, v)
  * for older versions, and returns null when there is nothing (or storage is blocked: the game then just plays without
  * saving). exportText / importText are a copy-paste code (base64 JSON) for moving a save between browsers.
+ * v is the store's version, or the object's own v where that is higher: a game that numbers its saves itself (Idle Mine
+ * Tycoon's are v 3 in a version 1 store) gets its own number back. Until December 2026 the store wrote its version over it,
+ * so a save with v 1 can still be one of those newer ones: tell its age from the fields it has.
+ *
+ * ONE TAB AT A TIME. Two tabs of the same game each hold their own copy of the save, so the older one would write over
+ * the newer one's progress (and over cash the player paid for). One line, straight after the game has loaded its save:
+ *
+ *   var store = T.store('mygame:v2', 1, migrate), saved = store.load();
+ *   T.oneTab(store, function () { AU.quiet(true); });      // the function is optional: stop the sound (and the clock)
+ *
+ * The tab opened last owns the save. From then on store.save() in any older tab writes nothing and returns false, that
+ * tab shows "You carried on in another tab" over the game, with a button that reloads the newest save and takes over,
+ * and the function runs once, so the game can go quiet. T.stale is true from that moment; a game loop can check it to stop
+ * stepping. T.tabOk() looks again right now and says whether this tab still owns the save: tycoon-shop.js asks it before
+ * paying anything in, and leaves a purchase on the server for the tab that is really playing.
+ * Who owns the save is in localStorage[key + ':tab'], beside the save and not in it, so saves keep their format. Leave
+ * store.wipe() and everything else as it is. Where storage is blocked it does nothing.
  *
  * OFFLINE. away(lastSeen, now, capSeconds) = how many seconds to pay for, 0 to cap (24 h by default), never negative
  * (a clock set back gives 0). A game pays offline earnings once: it adds the reward, sets its own lastSeen to now and
@@ -40,6 +57,8 @@
   'use strict';
   var T = {};
   T.sci = false;
+  T.stale = false;   // true once a newer tab has taken over this game's save (oneTab)
+  T.tabOk = function () { return true; };
 
   var SUF = ['', 'K', 'M', 'B', 'T'];
   function letters(i) {           // 0 -> aa, 1 -> ab, ... 25 -> az, 26 -> ba
@@ -136,8 +155,10 @@
   function ls() { try { return root.localStorage || null; } catch (e) { return null; } }
   function parse(s) { if (!s) return null; try { var o = JSON.parse(s); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
   T.store = function (key, version, migrate) {
+    function verOf(o) { return typeof o.v === 'number' && isFinite(o.v) && o.v > version ? o.v : version; }
     var api = {
       ok: true,
+      key: key,
       load: function () {
         var st = ls(); if (!st) { api.ok = false; return null; }
         var raw, bak;
@@ -145,12 +166,12 @@
         var o = parse(raw) || parse(bak);
         if (!o) return null;
         if (migrate && (o.v || 0) < version) { try { o = migrate(o, o.v || 0) || o; } catch (e) {} }
-        o.v = version;
+        o.v = verOf(o);
         return o;
       },
       save: function (obj) {
         var st = ls(); if (!st) { api.ok = false; return false; }
-        obj.v = version; obj.savedAt = Date.now();
+        obj.v = verOf(obj); obj.savedAt = Date.now();
         var s;
         try { s = JSON.stringify(obj); } catch (e) { return false; }
         try {
@@ -163,7 +184,7 @@
       wipe: function () { var st = ls(); if (!st) return; try { st.removeItem(key); st.removeItem(key + ':bak'); } catch (e) {} },
       exportText: function (obj) {
         var copy = {}; for (var k in obj) copy[k] = obj[k];
-        copy.v = version;
+        copy.v = verOf(copy);
         var s = JSON.stringify(copy);
         try { return (root.btoa ? root.btoa(unescape(encodeURIComponent(s))) : Buffer.from(s, 'utf8').toString('base64')); } catch (e) { return ''; }
       },
@@ -178,6 +199,49 @@
     };
     return api;
   };
+
+  // ---- one tab at a time (see the top)
+  T.oneTab = function (store, onStale) {
+    var tabKey = store.key + ':tab', me = Date.now().toString(36) + Math.random().toString(36).slice(2, 10), st = ls(), write = store.save, stale = false;
+    try { st.setItem(tabKey, me); if (st.getItem(tabKey) !== me) return false; } catch (e) { return false; }   // blocked or full: nothing to guard
+    function lost() { try { var o = st.getItem(tabKey); return !!o && o !== me; } catch (e) { return false; } }
+    function stop() {
+      if (stale) return;
+      stale = true; T.stale = true;
+      try { if (onStale) onStale(); } catch (e) {}
+      cover();
+    }
+    T.tabOk = function () { if (!stale && lost()) stop(); return !stale; };
+    store.save = function (obj) {
+      if (!stale && lost()) stop();
+      return stale ? false : write(obj);
+    };
+    if (root.addEventListener && root.document) {
+      root.addEventListener('storage', function (e) { if (e.key === tabKey && lost()) stop(); });
+      root.addEventListener('pageshow', function () { if (lost()) stop(); });                    // back from the browser's Back button
+      root.document.addEventListener('visibilitychange', function () { if (lost()) stop(); });
+    }
+    return true;
+  };
+  // The card over an older tab. It covers the game and takes the keyboard, so nothing under it can be played or bought.
+  function cover() {
+    var doc = root.document; if (!doc || !doc.body) return;
+    var L = root.BackRoomLang;
+    if (L && L.add) L.add({ 'You carried on in another tab': 'Seguiste en otra pestaña', 'Your newest progress is safe. Play here to load it in this tab.': 'Tu progreso más nuevo está a salvo. Juega aquí para cargarlo en esta pestaña.', 'Play here': 'Jugar aquí' });
+    function t(s) { try { return L ? L.t(s) : s; } catch (e) { return s; } }
+    var o = doc.createElement('div');
+    o.id = 'tycoon-tab'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('data-no-ad-refresh', ''); o.setAttribute('data-noi18n', '');
+    o.style.cssText = 'position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(10,14,30,.72);font:600 16px/1.4 Nunito,system-ui,sans-serif;color:#1d2340';
+    o.innerHTML = '<div style="background:#fff;border-radius:20px;max-width:360px;width:100%;box-sizing:border-box;padding:22px 20px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.4)"><h2 style="margin:0 0 8px;font-size:21px;line-height:1.2;color:#1d2340"></h2><p style="margin:0 0 16px;color:#4a5274"></p><button type="button" style="font:800 17px Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:13px 26px;min-height:48px;cursor:pointer;color:#fff;background:#1f9e55"></button></div>';
+    o.querySelector('h2').textContent = t('You carried on in another tab');
+    o.querySelector('p').textContent = t('Your newest progress is safe. Play here to load it in this tab.');
+    var b = o.querySelector('button'); b.textContent = t('Play here');
+    b.addEventListener('click', function () { root.location.reload(); });
+    ['pointerdown', 'mousedown', 'touchstart', 'touchmove', 'wheel', 'contextmenu'].forEach(function (k) { o.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); });
+    root.addEventListener('keydown', function (e) { if (e.target !== b) { e.preventDefault(); } e.stopImmediatePropagation(); }, true);
+    doc.body.appendChild(o);
+    try { b.focus(); } catch (e) {}
+  }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = T;
   else root.Tycoon = T;

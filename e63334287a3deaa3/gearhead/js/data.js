@@ -62,7 +62,8 @@
 
   /* Purchase pads, in the order they appear. stage: which of the six looks it belongs to; need: pads built first;
      lvl: reputation level needed; cost; what it does (effects read by core.js); big: asks to confirm before buying.
-     district: where it stands (home = Maple Street, coast = Harbor Row). */
+     district: where it stands (home = Maple Street, coast = Harbor Row). old, oldNeed: the price and order a company
+     from before the longer game (December 2026) keeps until it founds the next one; the levels are not asked of it. */
   D.PADS = [
     // Stage 1: the run-down garage
     { id: 'tools', name: 'Tool rack', stage: 1, cost: 15, need: [], desc: 'Work 25% faster. Opens repair jobs.' },
@@ -76,7 +77,7 @@
     { id: 'parking', name: 'Customer parking', stage: 1, cost: 1000, need: ['wait'], desc: 'Room for more cars: 30% more customers.' },
     // Stage 2: professional repair shop
     { id: 'expand', name: 'Garage expansion', stage: 2, cost: 2200, need: ['parking'], desc: 'Rebuild the garage with a third bay. Opens bodywork and paint.', big: true },
-    { id: 'staff', name: 'Staff room', stage: 2, cost: 3800, need: ['expand'], desc: 'Hire more staff in the Business panel.' },
+    { id: 'staff', name: 'Staff room', stage: 2, cost: 3800, need: ['expand'], desc: 'Hire more staff in the Staff panel.' },
     { id: 'valet', name: 'Hire a valet', stage: 2, cost: 4800, need: ['staff'], hire: 'valet', desc: 'Parks the next car the moment a bay is free, and takes finished cars away.' },
     { id: 'bay4', name: 'Fourth bay', stage: 2, cost: 6500, need: ['staff'], desc: 'One more bay.' },
     { id: 'breakroom', name: 'Break room', stage: 2, cost: 8500, need: ['bay4'], desc: 'Coffee and a bench: helpers slack off far less, and only take short breaks.' },
@@ -96,46 +97,53 @@
     { id: 'fountain', name: 'Fountain plaza', stage: 4, cost: 2800000, need: ['gallery'], desc: 'Landscaping and a fountain: 15% more buyers.' },
     { id: 'coast', name: 'Open Harbor Row', stage: 4, cost: 4500000, need: ['gallery'], lvl: 6, desc: 'Unlock the coast district: richer customers and a new lot.', big: true },
     // Stage 5: automotive corporation
-    { id: 'track', name: 'Ridge Circuit grandstand', stage: 5, cost: 12000000, need: ['coast'], desc: 'Opens the Ridge Circuit race. Race prizes x2.', big: true },
+    { id: 'track', name: 'Ridge Circuit grandstand', stage: 5, cost: 12000000, need: ['coast'], desc: 'Opens the Ridge Circuit race. Town Sprint prizes x2.', big: true },
     { id: 'parts', name: 'Parts works', stage: 5, cost: 25000000, need: ['coast'], desc: 'A factory that makes performance kits and sells them.', big: true },
     { id: 'hq', name: 'Corporate headquarters', stage: 5, cost: 60000000, need: ['parts'], desc: 'All staff 25% faster. All sales 10% higher.', big: true },
     // Stage 6: hypercar empire (Harbor Row)
     { id: 'hypershow', name: 'Hypercar pavilion', stage: 6, cost: 220000000, need: ['coast'], lvl: 8, district: 'coast', desc: 'Four display spots for the most expensive cars. Hypercar buyers.', big: true },
-    { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 1200000000, need: ['hypershow'], district: 'coast', desc: 'Six more gallery spots in a glass tower.', big: true },
-    { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 6000000000, need: ['tower'], district: 'coast', desc: 'Your own house above the sea.', big: true },
-    { id: 'marina', name: 'Private marina', stage: 6, cost: 25000000000, need: ['estate'], district: 'coast', desc: 'A marina and a yacht. Charter guests pay by the hour.', big: true },
+    { id: 'tower', name: 'Car elevator tower', stage: 6, cost: 5e9, old: 1200000000, need: ['hypershow'], lvl: 8, district: 'coast', desc: 'Six more gallery spots in a glass tower.', big: true },
+    { id: 'estate', name: 'Cliffside estate', stage: 6, cost: 40e9, old: 6000000000, need: ['tower'], lvl: 8, district: 'coast', desc: 'Your own house above the sea.', big: true },
+    { id: 'marina', name: 'Private marina', stage: 6, cost: 300e9, old: 25000000000, need: ['estate'], lvl: 9, district: 'coast', desc: 'A marina and a yacht. Charter guests pay by the hour.', big: true },
     // Stage 7: Motor Valley (the long climb: every building here is a division that out-earns everything before it)
-    { id: 'valley', name: 'Open Motor Valley', stage: 7, cost: 80e9, need: ['marina'], district: 'valley', desc: 'A new district south of the main road. Its toll road pays from day one.', big: true },
-    { id: 'studio', name: 'Design studio', stage: 7, cost: 320e9, need: ['valley'], district: 'valley', desc: 'Sells car designs to other makers.', big: true },
-    { id: 'plant', name: 'Engine plant', stage: 7, cost: 1.5e12, need: ['studio'], district: 'valley', desc: 'Builds engines for half the country.', big: true },
-    { id: 'tunnel', name: 'Wind tunnel', stage: 7, cost: 8e12, need: ['plant'], district: 'valley', desc: 'Race teams rent it by the minute.', big: true },
-    { id: 'museum', name: 'Motor museum', stage: 7, cost: 60e12, need: ['tunnel'], district: 'valley', desc: 'A museum with your name over the door.', big: true },
-    { id: 'arena', name: 'Grand arena', stage: 7, cost: 900e12, need: ['museum'], district: 'valley', desc: 'Motor shows every night of the year.', big: true },
-    { id: 'giga', name: 'Gigaplant', stage: 7, cost: 15e15, need: ['arena'], district: 'valley', desc: 'A car factory the size of a town.', big: true }
+    { id: 'valley', name: 'Open Motor Valley', stage: 7, cost: 2e12, old: 80e9, need: ['marina'], lvl: 9, district: 'valley', desc: 'A new district south of the main road. Its toll road pays from day one.', big: true },
+    { id: 'studio', name: 'Design studio', stage: 7, cost: 20e12, old: 320e9, need: ['valley'], lvl: 9, district: 'valley', desc: 'Sells car designs to other makers.', big: true },
+    { id: 'plant', name: 'Engine plant', stage: 7, cost: 200e12, old: 1.5e12, need: ['studio'], lvl: 10, district: 'valley', desc: 'Builds engines for half the country.', big: true },
+    { id: 'tunnel', name: 'Wind tunnel', stage: 7, cost: 2e15, old: 8e12, need: ['plant'], lvl: 10, district: 'valley', desc: 'Race teams rent it by the minute.', big: true },
+    { id: 'museum', name: 'Motor museum', stage: 7, cost: 40e15, old: 60e12, need: ['tunnel'], lvl: 10, district: 'valley', desc: 'A museum with your name over the door.', big: true },
+    { id: 'giga', name: 'Gigaplant', stage: 7, cost: 4e18, old: 15e15, need: ['museum'], lvl: 10, oldNeed: ['arena'], district: 'valley', desc: 'A car factory the size of a town.', big: true },
+    { id: 'arena', name: 'Grand Arena', stage: 7, cost: 200e18, old: 900e12, need: ['giga'], lvl: 10, oldNeed: ['museum'], district: 'valley', desc: 'The last building, and the biggest show on earth. Opens the Grand Cups.', big: true }
   ];
 
+  /* The Grand Cups: the goal that never runs out. Once the Grand Arena stands, its pad hosts a cup: per more on every job, sale
+     and division for good, kept when you found a new company. Each costs g times the last. The arena shows them (world.js). */
+  D.CUP = { id: 'cup', name: 'Grand Cup', stage: 7, need: ['arena'], cost: 400e18, g: 1.4, per: 0.1, big: true, district: 'valley', desc: 'All income +10% for good, even after you found a new company.' };
+
   /* Divisions: big buildings that pay by themselves, all day, into the register. A division pays its pad's list price
-     every `pay` seconds (so a pad that costs five times more earns about five times more: each new division makes
-     the ones before it small change), times Brand licensing, Founder Points and boosts. core.js divisionIncome. */
+     every `pay` seconds (from the tower on each is 7 to 100 times dearer than the last and pays back in about twice the time, so it
+     earns several times the one before and makes it small change; old: the pay before the longer game), times Brand licensing, Founder Points and boosts. core.js divisionIncome. */
   D.DIVISIONS = [
     { id: 'track', name: 'Ridge Circuit tickets', pay: 300 },
     { id: 'hq', name: 'Licensing', pay: 100 },
-    { id: 'tower', name: 'Tower tours', pay: 200 },
-    { id: 'estate', name: 'Estate events', pay: 300 },
-    { id: 'marina', name: 'Yacht charters', pay: 400 },
-    { id: 'valley', name: 'Valley toll road', pay: 500 },
-    { id: 'studio', name: 'Design studio', pay: 600 },
-    { id: 'plant', name: 'Engine plant', pay: 700 },
-    { id: 'tunnel', name: 'Wind tunnel', pay: 800 },
-    { id: 'museum', name: 'Motor museum', pay: 1000 },
-    { id: 'arena', name: 'Grand arena', pay: 1200 },
-    { id: 'giga', name: 'Gigaplant', pay: 1500 }
+    { id: 'tower', name: 'Tower tours', pay: 2500, old: 200 },
+    { id: 'estate', name: 'Estate events', pay: 4000, old: 300 },
+    { id: 'marina', name: 'Yacht charters', pay: 6000, old: 400 },
+    { id: 'valley', name: 'Valley toll road', pay: 10000, old: 500 },
+    { id: 'studio', name: 'Design studio', pay: 20000, old: 600 },
+    { id: 'plant', name: 'Engine plant', pay: 40000, old: 700 },
+    { id: 'tunnel', name: 'Wind tunnel', pay: 80000, old: 800 },
+    { id: 'museum', name: 'Motor museum', pay: 150000, old: 1000 },
+    { id: 'giga', name: 'Gigaplant', pay: 280000, old: 1500 },
+    { id: 'arena', name: 'Grand Arena', pay: 500000, old: 1200 }
   ];
   D.KIT_PRICE = 2000000;        // what the parts works gets for one performance kit (before bonuses)
   D.GALLERY_RATE = 0.003;       // a gallery car earns this share of its list price every second
   // Founder Points: every point ever earned adds this much to all income for good, spent or not
   D.LEGACY = 0.02;
-  D.FOUND_POW = 0.25;           // Founder Points = 10 x (company earnings / $1M) ^ this
+  D.FOUND_POW = 0.2;            // Founder Points in all = 10 x (everything ever earned / $1M) ^ this
+  D.FOUND_OLD = 0.25;           // the same, for one company's earnings, before the longer game (core.js sanitize)
+  D.BAL = 2;                    // the save's balance version: 2 = the longer game of December 2026
+  D.FLOW = 240;                 // seconds the steady income of core.steadyRate is averaged over
   D.FOUND_MIN = 10;             // fewest Founder Points a founding can give ($1M earned)
 
   /* Helpers. Every one is bought: the first of most is a pad on the lot (hire: in D.PADS), the rest are hired in the
@@ -175,7 +183,14 @@
   // Away pay: only bought staff and machines earn, at 50% (Founder bonuses add), for at most `cap` seconds; the Idle Pro
   // pass makes it 100% for at most `perkCap`.
   D.OFFLINE = { cap: 3 * 3600, perkCap: 6 * 3600 };
-  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5] };
+  // The passes that do something other than double: each also adds a flat part to every job and sale, because faster work or
+  // more hands stop mattering once the divisions earn most of the money (measured in shop/PRICING.md). hands: each Extra Hands.
+  // auto: Auto-Collect; with 1.5 or more, every pass together mostly finishes the game in under 1.7 days.
+  D.PERK = { auto: 1.4, speed: 1.4, vip: 1.2, hands: 1.35 };
+  // The foreman buys the cheapest upgrade or training every `every` seconds, for at most a share of your cash (budgets). While you
+  // are away he spends at most `away` of what comes in and never touches what you left, and once you are back you have `first` seconds
+  // to spend before he goes on. (Nothing at all while you are away opened the Estate 57% and Motor Valley 44% sooner.)
+  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5], first: 60, away: 0.8 };
 
   /* Upgrades with levels (bought with x1, x10, x25, x100, next milestone or max). Each level multiplies by
      (1 + per); every milestone doubles it. */
@@ -217,13 +232,20 @@
   };
 
   /* Races: real checkpoint courses in world.js (RACES there has the points). medals in seconds, prize in dollars
-     (scaled by reputation level), rep points, gift: the car a gold medal wins (once). */
+     (scaled by reputation level) and never less than secs seconds of what the business makes now, the way gift boxes are sized,
+     so a race still pays when cash comes in by the billion; rep points, gift: the car a gold medal wins (once). */
   D.RACES = [
-    { id: 'sprint', name: 'Town Sprint', laps: 1, gold: 36, silver: 44, bronze: 55, prize: 400, rep: 15, gift: 'brawler' },
-    { id: 'ridge', name: 'Ridge Circuit', laps: 2, gold: 54, silver: 62, bronze: 75, prize: 60000, rep: 120, gift: 'halcyon', need: 'track' }
+    { id: 'sprint', name: 'Town Sprint', laps: 1, gold: 36, silver: 44, bronze: 55, prize: 400, secs: 6, rep: 15, gift: 'brawler' },
+    { id: 'ridge', name: 'Ridge Circuit', laps: 2, gold: 54, silver: 62, bronze: 75, prize: 60000, secs: 12, rep: 120, gift: 'halcyon', need: 'track' }
   ];
 
-  // Contracts: three are offered at a time, picked from these by progress. goal is counted from when accepted.
+  // Contracts: up to three at a time, one of each group (CON_GROUP): the garage, the dealership, and racing or the collection. So two
+  // of them get done while you run the business, whatever you do about the third. Picked by progress; the goal counts from when
+  // accepted. CON_PAY: the share of `mins` minutes of service income one is worth (half for the garage's own, which now always has one on
+  // the way). CON_REST: seconds until new offers come in after one is done; without it the first hour ran up to 29% faster.
+  D.CON_GROUP = { serve: 'garage', restore: 'trade', sell: 'trade', custom: 'trade', race: 'side', raceTime: 'side', own: 'side', display: 'side' };
+  D.CON_PAY = { garage: 0.15, trade: 0.3, side: 0.3 };
+  D.CON_REST = 300;
   D.CONTRACTS = [
     { id: 'serve5', kind: 'serve', goal: 5, text: 'Service {n} customer cars', mins: 2, rep: 8, lvl: 1 },
     { id: 'serve20', kind: 'serve', goal: 20, text: 'Service {n} customer cars', mins: 5, rep: 25, lvl: 2 },
@@ -256,7 +278,8 @@
   ];
 
   /* Objectives: a checklist, one at a time (the HUD shows it with the next two). Checked by core.js (OBJ there);
-     cash is the reward, paid the moment it is ticked. The early ones come every few seconds on purpose. */
+     cash is the reward, paid the moment it is ticked. The early ones come every few seconds on purpose. The save holds
+     the place in this list (S.obj), so moving one needs a step in core.js sanitize (S.objV says which order it counts in). */
   D.OBJECTIVES = [
     { id: 'serve1', text: 'Fix your first car (hold E at the bay)', touch: 'Fix your first car (hold USE at the bay)', cash: 10 },
     { id: 'tools', text: 'Buy the tool rack (step on its pad)', cash: 15 },
@@ -265,8 +288,8 @@
     { id: 'collect', text: 'Collect the coins in the cash register', cash: 30 },
     { id: 'serve10', text: 'Fix 10 cars', cash: 60 },
     { id: 'lift', text: 'Install the vehicle lift', cash: 60 },
-    { id: 'combo', text: 'Fix cars back to back for a x1.5 combo', cash: 80 },
-    { id: 'sign', text: 'Give the garage fresh paint and a sign', cash: 100 },
+    { id: 'combo', text: 'Fix 3 cars in a row yourself', cash: 40 },
+    { id: 'sign', text: 'Give the garage fresh paint and a sign', cash: 140 },
     { id: 'cashier', text: 'Hire a cashier to empty the register', cash: 120 },
     { id: 'mech2', text: 'Hire a second mechanic', cash: 160 },
     { id: 'drive', text: 'Drive your old Kettle (press E next to it)', touch: 'Drive your old Kettle (tap USE next to it)', cash: 100 },
@@ -275,7 +298,6 @@
     { id: 'gift', text: 'Grab a gift box on the lot', cash: 150 },
     { id: 'sprint', text: 'Finish the Town Sprint (drive to the start arch)', cash: 300 },
     { id: 'expand', text: 'Build the garage expansion', cash: 400 },
-    { id: 'staff', text: 'Hire a third mechanic', cash: 500 },
     { id: 'valet', text: 'Hire a valet', cash: 700 },
     { id: 'train', text: 'Train a helper (Staff panel)', cash: 600 },
     { id: 'breakroom', text: 'Build the break room', cash: 1000 },
@@ -288,23 +310,33 @@
     { id: 'sell1', text: 'Sell a car from the showroom', cash: 4000 },
     { id: 'foreman', text: 'Hire a foreman', cash: 5000 },
     { id: 'custom', text: 'Customize a car', cash: 6000 },
+    { id: 'cars3', cars: 3, text: 'Own 3 different cars: win the {c}' },
+    { id: 'staff', text: 'Hire a third mechanic (Staff panel)', cash: 500 },
     { id: 'rep5', text: 'Reach reputation level 5', cash: 12000 },
+    { id: 'prestige', text: 'Start a new company when the gold button shows: everything earns more, for good', cash: 0 },
     { id: 'glass', text: 'Build the glass luxury showroom', cash: 40000 },
+    { id: 'cars6', cars: 6, text: 'Own 6 different cars: win the {c}' },
     { id: 'coast', text: 'Open Harbor Row', cash: 100000 },
     { id: 'ridge', text: 'Finish the Ridge Circuit', cash: 150000 },
+    { id: 'cars9', cars: 9, text: 'Own 9 different cars: win the {c}' },
     { id: 'hypershow', text: 'Build the hypercar pavilion', cash: 1000000 },
-    { id: 'prestige', text: 'Found a new company (Founder Points)', cash: 0 },
     { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 }
   ];
 
+  /* Your collection pays in cars: 3, 6 and 9 different ones each win another (12 wins the Aurora Zero, core.js stepGoals). The prize
+     is the car named here, or the next dearer one you don't have; it counts as one more of your own and can't be sold. */
+  D.CAR_STEPS = [{ n: 3, car: 'vela' }, { n: 6, car: 'sovereign' }, { n: 9, car: 'vortexa' }];
+
   /* The rush: what makes quick play pay more. COMBO: each car you finish yourself within COMBO.gap seconds of the
-     last adds a step (up to max); pay x (1 + per x steps). LUCKY: a golden customer every min..max seconds pays
+     last adds a step (up to max); pay x (1 + per x steps). The objective asks for something easier: row cars of your
+     own, each within rowGap seconds (with one bay of your own the next car needs 13 to 16 s, longer than the combo's gap). LUCKY: a golden customer every min..max seconds pays
      mult x the job and a tip worth tip seconds of income. GIFT: a gift box drops on the lot every min..max seconds,
      stays life seconds, and holds secs seconds of income (at least least). */
-  D.COMBO = { gap: 9, per: 0.1, max: 10 };
+  D.COMBO = { gap: 9, per: 0.1, max: 10, row: 3, rowGap: 25 };
   D.LUCKY = { min: 70, max: 130, mult: 4, tip: 20 };
-  D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8 };
+  D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8, goal: 3, near: 2 };   // goal: seconds until one turns up when the next step asks for it, on one of the first `near` spots, in front of the bays
 
+  D.ACH_FP = 1;   // Founder Points to spend for each award, from the second company on
   D.ACHIEVEMENTS = [
     { id: 'first', name: 'First dollar', text: 'Get paid for a job' },
     { id: 'hire', name: 'Boss', text: 'Hire your first employee' },

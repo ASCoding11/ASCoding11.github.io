@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   const HK = window.HK, W = HK.World, clamp = HK.clamp, lerp = HK.lerp, smooth = HK.smooth, col = HK.col, hash = HK.hash;
-  const A = HK.Arena = { events: [], dark: 0, flash: 0 };
+  const A = HK.Arena = { events: [], dark: 0, flash: 0, eye: new THREE.Vector3() };      // (eye: where the camera is, A.draw)
   const events = A.events, KIND = {}, TAU = Math.PI * 2;
   const TAIL = 30;                // seconds an event lingers after it ends (smoke, embers, birds leaving)
   const BAND = 7.5;               // metres of ground alight behind the front of a wildfire
@@ -30,9 +30,9 @@
   const DEF = A.DEF = {
     storm: { name: 'Stormfront', warn: 14, dur: 46, r: 52, map: '#7fa8e6', said: 'A stormfront is gathering', tip: 'Lightning is coming. Keep away from trees and out of the water.' },
     vents: { name: 'Scalding vents', warn: 12, dur: 48, r: 44, map: '#f0f3f4', said: 'The ground is splitting open', tip: 'Vents hiss before they blow. Do not stand on one.' },
-    fire: { name: 'Wildfire', warn: 12, dur: 40, r: 52, map: '#ff8a3c', said: 'A wildfire has been lit', tip: 'Outrun the flames, or get into water.' },
+    fire: { name: 'Wildfire', warn: 12, dur: 40, r: 52, map: '#ff8a3c', said: 'A wildfire has broken out', tip: 'Outrun the flames, or get into water.' },
     flock: { name: 'Carrion flock', warn: 12, dur: 40, r: 48, map: '#c7b6e6', said: 'Crows are massing', tip: 'Crows mob anyone out in the open. Get under a tree.' },
-    pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' },
+    pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack is on the move', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' },
     gale: { name: 'Gale', warn: 12, dur: 44, r: 50, map: '#c3dc86', said: 'A gale is rising', tip: 'Trees are coming down. Get out from under them, into the open.' },
     herd: { name: 'Stampede', warn: 12, dur: 44, r: 50, map: '#d9a066', said: 'The ground is shaking', tip: 'A herd is stampeding through. Get out of its lane, up a tree, or right behind a big rock.' },
     flood: { name: 'Flash flood', warn: 14, dur: 52, r: 46, map: '#46b4d8', said: 'A pond is overflowing', tip: 'The water is rising and a whirlpool is opening. Get to high ground, or up a tree, and stay out of the water.' },
@@ -46,7 +46,7 @@
   function whereText(x, z) {
     if (Math.hypot(x, z) < 50) return HK.t('around the Stone Ring');
     for (const l of (W.landmarks || [])) if (Math.hypot(l.x - x, l.z - z) < 62) return HK.t('by the ' + l.name.replace(/^The /, ''));
-    return HK.t('in the {dir} of the arena', { dir: HK.t(A.dirName(Math.atan2(x, z))) });
+    return HK.t('in the {dir} of the forest', { dir: HK.t(A.dirName(Math.atan2(x, z))) });
   }
 
   // ------------------------------------------------------------------ the schedule
@@ -856,7 +856,7 @@
         c.mobT = 0.8;
         const a = Math.random() * TAU;
         c.hurt(3 * m, { kind: 'flock', w: 'crows', ax: c.pos.x + Math.sin(a) * 2, az: c.pos.z + Math.cos(a) * 2 });
-        HK.emit('fx', 'blood', c.pos.x, c.pos.y + 1.5, c.pos.z, 0, 0.3, 0);
+        HK.emit('fx', 'hit', c.pos.x, c.pos.y + 1.5, c.pos.z, 0, 0.3, 0);
         HK.emit('sfx', 'flutter', c.pos.x, c.pos.y + 1.6, c.pos.z);
         if (c.isLocal && !e.told) { e.told = true; HK.emit('msg', HK.t('The crows are on you. Get under a tree!'), 'bad'); }
       }
@@ -870,6 +870,10 @@
       for (let j = 0; j < n && nB < NB; j++) {
         bird(e, j, t, _b0);
         if (_b0.s < 0.03) continue;
+        // (one flying past the camera would be a black triangle over the whole picture: they shrink away from 2.6 m, gone at 1.3)
+        const cd = Math.hypot(_b0.x - A.eye.x, _b0.y - A.eye.y, _b0.z - A.eye.z);
+        if (cd < 1.3) continue;
+        const near = Math.min(1, (cd - 1.3) / 1.3);
         bird(e, j, t + 0.06, _b1);
         _f.set(_b1.x - _b0.x, _b1.y - _b0.y, _b1.z - _b0.z);
         if (_f.lengthSq() < 1e-8) _f.set(0, 0, 1);
@@ -878,7 +882,7 @@
         if (_r.lengthSq() < 1e-6) _r.set(1, 0, 0);
         _r.normalize(); _u.crossVectors(_f, _r);
         // wings: the tips sit above the body in the model, so squashing it up and down is a wing beat (with glides)
-        const hq = hash(j, 5, 1), gl = ((t * 0.4 + hq) % 1) < 0.22 ? 0.22 : 1, flap = Math.sin(t * (17 + 8 * hq) + j) * gl, sc = _b0.s * (1.25 + 0.6 * hq);
+        const hq = hash(j, 5, 1), gl = ((t * 0.4 + hq) % 1) < 0.22 ? 0.22 : 1, flap = Math.sin(t * (17 + 8 * hq) + j) * gl, sc = _b0.s * (1.25 + 0.6 * hq) * near;
         _m.makeBasis(_r.multiplyScalar(sc), _u.multiplyScalar(sc * flap), _f.multiplyScalar(sc)).setPosition(_b0.x, _b0.y, _b0.z);
         birdIM.setMatrixAt(nB++, _m);
       }
@@ -2275,6 +2279,7 @@
   // every frame, straight after the sky is set (it changes the light, the fog and how far you can see)
   let drawDt = 0.016;
   A.draw = function (cam, dt) {
+    A.eye.copy(cam);
     if (!puffMesh) return;
     const M = HK.Match, live = M.phase !== 'menu' && events.length > 0, t = M.time();
     nP = 0; nD = 0; nB = 0; A.dark = 0; A.rainFar = 0; A.floodNear = 0; A.gale = 0; A.herd = 0; herdDraw.n = 0; W.galeU.uGale.value.w = 0; drawDt = dt > 0 ? dt : 0.016;

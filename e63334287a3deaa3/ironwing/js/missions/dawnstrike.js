@@ -8,7 +8,7 @@
   let G = null;
   const flotAt = t => FLOT.clone().add(new V3(Math.sin(FH), 0, Math.cos(FH)).multiplyScalar(FS * t));
   IW.missions.register({
-    id: 'dawnstrike', num: 1, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
+    id: 'dawnstrike', num: 1, strike: true, aa: 0.75, regular: IW.GENTLE, title: 'Dawn Strike', kind: 'Carrier strike', mood: 'dawn',
     line: 'Two destroyers and a cruiser, steaming east. Sink the destroyers.',
     briefing: [
       'A scout found an enemy flotilla at first light, about twelve kilometres north of us and heading east to shell our landing beaches. Two destroyers screen a cruiser.',
@@ -20,7 +20,7 @@
     medals: [
       { text: 'Sink the cruiser too', ok: (s, M) => M.isDone('cruiser') },
       { text: 'Bring both wingmen home', ok: s => s.wingLost === 0 },
-      { text: 'Finish in under 15 minutes', ok: s => s.time < 900 }
+      { text: 'Finish in under 11 minutes', ok: s => s.time < 660 }
     ],
     build(M, data) {
       const t = data.time || 0;

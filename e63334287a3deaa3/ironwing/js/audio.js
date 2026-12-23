@@ -31,7 +31,7 @@
     // warning tone (stall horn)
     const wo = ctx.createOscillator(); wo.type = 'square'; wo.frequency.value = 560; const wgn = ctx.createGain(); wgn.gain.value = 0; wo.connect(wgn); wgn.connect(comp); wo.start();
     warn = { g: wgn };
-    A.ok = true;
+    A.ok = true; A.ctx = ctx; A.master = master;      // (the music plays into the master as well: music.js)
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach(k => addEventListener(k, () => { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, { capture: true }));
   A.setVolume = v => { if (master && !muted) master.gain.value = v; };

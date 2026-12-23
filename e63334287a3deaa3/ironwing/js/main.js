@@ -9,8 +9,8 @@
   let state = 'boot';
   IW.playing = () => state === 'play';
   IW.state = () => state;
-  function progress(k, txt) { $('loadBar').style.width = Math.round(k * 100) + '%'; if (txt != null) $('loadTx').textContent = IW.t(txt); }
-  const frameWait = () => new Promise(r => setTimeout(r, 30));
+  // the loading screen (../loadscreen.js, opened in index.html): the next stage, once its line is really on screen
+  const L = window.LoadScreen, stage = txt => { L.step(txt); return L.painted(); };
 
   // ---------------------------------------------------------------- the title backdrop: the Resolute at sea, her fighters circling
   let orbit = 0;
@@ -33,37 +33,36 @@
 
   async function boot() {
     IW.applyName();
-    progress(0.1, 'Fuelling the aircraft…');
     W.init($('view'));
-    progress(0.15, 'Rolling the aircraft out…');
-    await IW.art.load(k => progress(0.15 + k * 0.3, 'Rolling the aircraft out…'));
+    await IW.art.load();
     IW.fx.init(); IW.hud.init(); P.create(); UI.applySettings();
-    progress(0.4, 'Putting the fleet to sea…'); await frameWait();
+    await stage('Putting the fleet to sea…');
     backdrop();
-    progress(0.8, 'Warming the engines…'); await frameWait();
+    await stage('Warming the engines…');
     backdropCam(0); W.frame(0, W.camera.position); IW.fx.warm(); W.warmShaders();
-    progress(1, '');
     state = 'menu';
     if (UI.needsGate()) UI.show('gate'); else UI.title();
-    requestAnimationFrame(frame);
+    IW.booted = true; IW.art.loadRest().then(() => IW.lockerSync());
+    requestAnimationFrame(frame); L.done();
   }
 
   // ---------------------------------------------------------------- app control
-  const app = IW.app = {};
+  const app = IW.app = { orbit: backdropCam };
   app.start = async function (id, cp, fromSave, o) {
     const def = IW.missions.byId[id]; if (!def) return;
     if (!IW.unlocked(id)) { UI.campaign(); return; }
-    state = 'loading'; UI.show('loading'); IW.hud.show(false); progress(0.1, 'Briefing the squadron…'); await frameWait();
-    let data = null;
+    state = 'loading'; UI.show('loading'); IW.hud.show(false);
+    await L.again({ line: def.title, say: IW.art.all ? 'Laying out the sea…' : 'Rolling the aircraft out…', steps: IW.art.all ? 2 : 3 });
+    if (!IW.art.all) { await IW.art.loadRest(); await stage('Laying out the sea…'); }
+    let data = null; ending = null;
     if (cp && fromSave && IW.save.cp && IW.save.cp.mission === id) { data = IW.save.cp.data; M.setDiff(IW.save.cp.diff); }
     else if (cp && M.cpData && M.def === def) { data = M.cpData; }
     else { M.setDiff(IW.save.diff | 0); cp = 0; }
     if (!cp) { const c = IW.save.cp; if (c && c.mission === id) { IW.save.cp = null; IW.persist(); } }
-    progress(0.4, 'Laying out the sea…'); await frameWait();
     M.load(def, cp || 0, data);
-    progress(0.85, 'Starting engines…'); await frameWait();
+    await stage('Starting engines…');
     IW.camera.frame(1 / 60); W.frame(0, P.render); IW.fx.warm(); W.warmShaders();
-    progress(1);
+    await L.done();
     IW.save.last = id; IW.persist();
     // the opening film: the first time a mission is started from its beginning, or when asked for (Watch the film)
     const film = !cp && IW.cine.wanted(def, o && o.film);
@@ -71,8 +70,8 @@
     else play();
   };
   app.continueGame = function () {
-    const cp = IW.save.cp;
-    if (cp && IW.missions.byId[cp.mission]) { app.start(cp.mission, cp.idx, true); return; }
+    const cp = IW.missions.cp();
+    if (cp) { app.start(cp.mission, cp.idx, true); return; }
     // no checkpoint: the briefing of the mission you are on (core.js picks it), or the flight plan once all are flown
     if (IW.missions.list.every(d => (IW.save.missions[d.id] || {}).done)) UI.campaign(); else UI.briefing(IW.missions.pick());
   };
@@ -91,8 +90,9 @@
     $('pauseObj').textContent = a ? a.text : ''; $('pCp').hidden = !M.cp;
     UI.show('pause');
   };
-  app.resume = function () { if (state !== 'paused') return; UI.hideAll(); state = 'play'; document.body.classList.add('playing'); acc = 0; if (!IW.touch) IW.input.requestLock(); };
-  app.quit = function () { state = 'menu'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); backdrop(); UI.campaign(); };
+  app.resume = function () { if (state !== 'paused') return; UI.hideAll(); state = 'play'; document.body.classList.add('playing'); acc = 0; if (ending && ending.due) { finish(); return; } if (!IW.touch) IW.input.requestLock(); };
+  app.toMenu = function () { state = 'menu'; ending = null; $('fade').style.opacity = 0; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); backdrop(); };
+  app.quit = function () { app.toMenu(); UI.campaign(); };
   IW.on('escape', () => {
     if (state === 'film') { IW.cine.key(); return; }
     if (state === 'play') app.pause();
@@ -101,9 +101,19 @@
     else if (UI.cur === 'briefing') UI.show('campaign');
     else if (UI.cur === 'campaign' || UI.cur === 'story') UI.show('title');
   });
+  IW.on('pausekey', () => { if (state === 'paused' && UI.cur === 'pause') app.resume(); });      // (P again: it resumes, as Esc does)
+  // the graphics card was reset: the game waits in the pause menu, and carries on once the picture is back (world.js)
+  IW.on('gfxlost', () => app.pause());
   IW.on('lostlock', () => { if (state === 'play' && !IW.touch && !IW.test) app.pause(); });
-  IW.on('missionComplete', r => { setTimeout(() => { if (!M.finished || state !== 'play') return; state = 'results'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); UI.results(r); }, 1500); });
-  IW.on('missionFailed', why => { setTimeout(() => { if (!M.failed || state !== 'play') return; state = 'results'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); UI.failed(why); }, 2200); });
+  // the results or the failed screen, a moment after the mission ends. Paused in that moment, it waits and comes on Resume
+  let ending = null;
+  function finish() {
+    const e = ending; if (!e || !e.due || state !== 'play') return; ending = null; if (e.def !== M.def || !(M.finished || M.failed)) return;
+    state = 'results'; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); e.show();
+  }
+  const end = (ms, show) => { const e = ending = { def: M.def, show, due: false }; setTimeout(() => { e.due = true; finish(); }, ms); };
+  IW.on('missionComplete', r => end(1500, () => UI.results(r)));
+  IW.on('missionFailed', why => end(2200, () => UI.failed(why)));
   document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !IW.test) app.pause(); if (document.hidden && state === 'film') IW.audio.silence(); });
 
   // ---------------------------------------------------------------- the loop
@@ -127,6 +137,7 @@
     IW.camera.frame(dt);
     IW.combat.frame();
     IW.fx.frame(dt);
+    if (IW.locker) IW.locker.frame(dt);
     W.frame(dt, P.render);
     IW.hud.frame(dt);
     IW.touchUI.frame();
@@ -139,12 +150,14 @@
     P.frame(alpha, dt); U.frame(alpha, dt);
     IW.cine.update(dt);
     if (state !== 'film' || !IW.cine.world()) return;      // the film ended in that call (play has begun: the next frame is the game's), or the chart covers the picture
+    if (IW.locker) IW.locker.frame(dt);
     IW.combat.frame(); IW.fx.frame(dt); W.frame(dt, W.camera.position); W.draw(dt);
   }
   function frame(now) {
     requestAnimationFrame(frame);
     if (loopPaused) return;
     const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
+    IW.music.frame();
     if (state === 'play') {
       acc += IW.touchUI.blocked ? 0 : dt; let n = 0;
       while (acc >= STEP && n < 6) { simulate(STEP); acc -= STEP; n++; if (state !== 'play') break; }
@@ -161,7 +174,7 @@
     } else if (state === 'menu' || state === 'results' || state === 'paused') {
       if (state !== 'paused') { IW.time += dt; U.step(Math.min(dt, 0.05)); IW.combat.step(Math.min(dt, 0.05)); }
       U.frame(1, dt);
-      if (state === 'menu') backdropCam(dt);
+      if (state === 'menu' && !(IW.locker && IW.locker.stage(dt))) backdropCam(dt);
       IW.combat.frame(); IW.fx.frame(state === 'paused' ? 0 : dt); W.frame(state === 'paused' ? 0 : dt, W.camera.position);
       W.draw(dt);
     }
@@ -193,5 +206,5 @@
     const dmg0 = P.damage; P.damage = function (a, f) { if (P._god) return; return dmg0.call(P, a, f); };
   }
   addEventListener('error', e => { if (IW.test) IW.err('Error: ' + e.message + ' ' + (e.filename || '').split('/').pop() + ':' + e.lineno); });
-  boot().catch(e => { IW.err(IW.GAME_NAME + ' could not start: ' + e.message); console.error(e); });
+  boot().catch(e => { IW.err(IW.GAME_NAME + ' could not start: ' + e.message); console.error(e); L.fail(); });
 })();

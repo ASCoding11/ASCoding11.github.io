@@ -17,8 +17,14 @@
   IT.clear = function () { IT.list.forEach(function (it) { if (it.g.parent) it.g.parent.remove(it.g); if (it.hl && it.hl.parent) it.hl.parent.remove(it.hl); }); IT.list = []; (IT.debrisList || []).forEach(function (d) { d.g.parent && d.g.parent.remove(d.g); }); IT.debrisList = []; };
 
   function ring(col) {
-    var m = new T.Mesh(new T.RingGeometry(0.36, 0.42, 28), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(1.6), transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false }));
+    var m = new T.Mesh(new T.RingGeometry(0.36, 0.42, 28), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(1.6), transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false, forceSinglePass: true }));   // (flat: one pass draws both sides)
     m.rotation.x = -Math.PI / 2; m.position.y = 0.015; m.renderOrder = 4; return m;
+  }
+  // a pickup's parts as one mesh, their colours in its vertices; one material a kind, as rough and as metal as the parts were
+  var MATS = {}, FEEL = { health: [0.5, 0], armour: [0.84, 0], ammo: [0.54, 0.32], mod: [0.58, 0.14] };
+  function oneMesh(g, kind) {
+    var m = RP.farMesh(g), f = FEEL[kind]; m.name = ''; m.visible = true; m.castShadow = true; m.material = MATS[kind] || (MATS[kind] = new T.MeshStandardMaterial({ vertexColors: true, roughness: f[0], metalness: f[1] }));
+    while (g.children.length) g.remove(g.children[0]); g.add(m);
   }
   function add(it) { RP.R.scene.add(it.g); IT.list.push(it); return it; }
 
@@ -45,8 +51,7 @@
       var mk = kind.slice(4), band = { suppressor: '#9aa0a6', extmag: '#c9a34a', scope: '#6aa7e8', grip: '#7fcf8a' }[mk] || '#ffffff';
       var cs = new T.Mesh(new T.BoxGeometry(0.3, 0.09, 0.2), std('#1b1c1e', 0.6, 0.2)); cs.position.y = 0.045; g.add(cs);
       var bd = new T.Mesh(new T.BoxGeometry(0.305, 0.03, 0.06), std(band, 0.5)); bd.position.y = 0.07; g.add(bd);
-      g.traverse(function (o) { if (o.isMesh) o.castShadow = true; });
-      g.add(ring(band)); g.position.set(x, y, z); g.rotation.y = Math.random() * 6.28;
+      oneMesh(g, 'mod'); g.add(ring(band)); g.position.set(x, y, z); g.rotation.y = Math.random() * 6.28;
       return add({ kind: 'mod', mod: mk, g: g, rest: true, t: 0 });
     }
     if (kind === 'health') {
@@ -62,8 +67,7 @@
       var l = new T.Mesh(new T.BoxGeometry(0.31, 0.03, 0.15), std('#3c4334', 0.5, 0.4)); l.position.y = 0.19; g.add(l);
       var hd = new T.Mesh(new T.BoxGeometry(0.1, 0.025, 0.03), std('#202020', 0.5, 0.3)); hd.position.y = 0.215; g.add(hd);
     }
-    g.traverse(function (o) { if (o.isMesh) o.castShadow = true; });
-    if (RP.Vehicles && RP.Vehicles.mergeChildren) RP.Vehicles.mergeChildren(g);
+    oneMesh(g, /health|armour/.test(kind) ? kind : 'ammo');
     g.add(ring({ health: '#d64b3c', armour: '#3c7bd6', ammo: '#c9a34a' }[kind]));
     g.position.set(x, y, z); g.rotation.y = Math.random() * 6.28;
     return add({ kind: kind, g: g, rest: true, t: 0 });
@@ -87,7 +91,7 @@
     var d = WP.DEFS[it.id], e = p.inv[it.id];
     if (d.cat === 'throw') { e.reserve = Math.min(d.reserve * 2, e.reserve + Math.max(1, rounds(it))); }
     else e.reserve = Math.min((d.reserve || 0) * 2, e.reserve + rounds(it));
-    RP.emit('toast', '+ ' + d.name + (d.cat === 'throw' ? '' : ' ammo')); RP.Audio.mech('magIn', p.pos);
+    RP.emit('toast', RP.t(d.cat === 'throw' ? '+ {w}' : '+ {w} ammo', { w: RP.t(d.name) })); RP.Audio.mech('magIn', p.pos);
     remove(it);
   }
   function takeWeapon(p, it) {
@@ -95,7 +99,7 @@
     var e = p.inv[it.id] = { mag: d.cat === 'throw' ? 0 : Math.min(d.mag || 0, it.ammo.mag || 0), reserve: d.cat === 'throw' ? Math.max(1, rounds(it)) : (it.ammo.reserve || 0) };
     if (d.cat !== 'throw' && e.mag === 0 && e.reserve > 0) { var k = Math.min(d.mag, e.reserve); e.mag = k; e.reserve -= k; }
     if (it.mods) e.mods = it.mods;
-    RP.emit('toast', 'Picked up ' + d.name); RP.Audio.mech('holster', p.pos);
+    RP.emit('toast', RP.t('Picked up {w}', { w: RP.t(d.name) })); RP.Audio.mech('holster', p.pos);
     remove(it);
     // grab it from the ground
     if (p.actor && p.state === 'move') { p.actor.move('pickup'); p.pickT = 0.55; }
@@ -115,7 +119,7 @@
     if (p.cur === id) { RP.Player.equip(p, 'fists', true); }
     if (p.throwId === id) p.throwId = Object.keys(p.inv).filter(function (k) { return WP.DEFS[k].cat === 'throw'; })[0] || null;
     p.actor.move('dropW');
-    RP.emit('toast', 'Dropped ' + d.name); RP.emit('inventory', p);
+    RP.emit('toast', RP.t('Dropped {w}', { w: RP.t(d.name) })); RP.emit('inventory', p);
     return true;
   };
   function remove(it) { it.gone = true; if (it.g.parent) it.g.parent.remove(it.g); if (it.hl && it.hl.parent) it.hl.parent.remove(it.hl); }
@@ -172,7 +176,7 @@
     }
     IT.list = IT.list.filter(function (it) { return !it.gone; });
     IT.near = best;
-    if (best) { var a = IT.action(p, best); RP.HUD.interact = a.what === 'swap' ? 'Swap ' + WP.DEFS[a.old].name + ' for ' + WP.DEFS[best.id].name : 'Pick up ' + WP.DEFS[best.id].name; }
+    if (best) { var a = IT.action(p, best); RP.HUD.interact = a.what === 'swap' ? RP.t('Swap {a} for {b}', { a: RP.t(WP.DEFS[a.old].name), b: RP.t(WP.DEFS[best.id].name) }) : RP.t('Pick up {w}', { w: RP.t(WP.DEFS[best.id].name) }); }
     // keep the scene light: at most 24 weapons lying around (oldest go first)
     var ws = IT.list.filter(function (it) { return it.kind === 'weapon'; });
     if (ws.length > 24) remove(ws[0]);
@@ -194,11 +198,11 @@
     if (it.kind === 'mod') {
       var md = WP.MODS[it.mod], e = p.inv[p.cur];
       if (!WP.canFit(p.cur, it.mod) || (e.mods && e.mods[it.mod])) {
-        if ((it.sayT || 0) < RP.G.time) { it.sayT = RP.G.time + 4; RP.emit('toast', md.name + ': hold a weapon it fits'); }
+        if ((it.sayT || 0) < RP.G.time) { it.sayT = RP.G.time + 4; RP.emit('callout', 'Hold a gun it fits first'); }
         return;
       }
       e.mods = Object.assign({}, e.mods); e.mods[it.mod] = true;
-      RP.Player.refit(p); RP.emit('toast', md.name + ' fitted to ' + WP.DEFS[p.cur].name); RP.Audio.mech('slide', p.pos); RP.emit('inventory', p);
+      RP.Player.refit(p); RP.emit('toast', RP.t('{m} fitted to {w}', { m: RP.t(md.name), w: RP.t(WP.DEFS[p.cur].name) })); RP.Audio.mech('slide', p.pos); RP.emit('inventory', p);
       remove(it); return;
     }
     if (it.kind === 'health') { if (p.hp >= TU.maxHealth) return; p.hp = Math.min(TU.maxHealth, p.hp + 50); RP.emit('toast', '+ Health'); }

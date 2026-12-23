@@ -18,15 +18,6 @@
   var ROSES = [[-27, -26, -16, -7], [-20, -19, -16, -7], [-27, -26, -3, 5], [-20, -19, -3, 5], [-24, -22.5, -12, -11], [-24, -22.5, 1, 2]];
   var ARCHES = [[-23.25, -14], [-23.25, -5], [-23.25, 3.5]];
 
-  function stoneTex(kit) {
-    return kit.canvas(256, function (g, n) {
-      var r = kit.rng(9); g.fillStyle = '#7f7a70'; g.fillRect(0, 0, n, n);
-      for (var row = 0; row < 6; row++) { var y = row * 43, x = -(r() * 40 | 0);
-        while (x < n) { var w = 40 + (r() * 50 | 0), v = 120 + (r() * 40 | 0); g.fillStyle = 'rgb(' + v + ',' + (v - 4) + ',' + (v - 12) + ')'; g.fillRect(x + 2, y + 2, w - 4, 39); x += w; } }
-      kit.speckle(g, n, 1400, ['rgba(40,40,36,.22)', 'rgba(230,226,214,.14)', 'rgba(90,110,70,.15)'], 1, 3, r);
-    });
-  }
-
   WR.PLANS.castle = WR.storyKit.plan({
     name: 'Ashcombe Castle',
     premise: 'The gardens inside an old castle\'s walls: thick leaves, a knot garden with no chutes, and the keep. The hardest of the new stories.',
@@ -58,8 +49,8 @@
       ['z', -4, 8, 18], ['z', 4, 8, 18], ['x', 18, -4.25, 4.25],
       ['z', 16, -24, 8, [1]], ['z', -16, -24, 8, [1]], ['x', -6, -16, 16, [0]]
     ],
-    wallStyle: { tex: stoneTex, scale: 0.36, cap: '#a59f93' },
-    hedgeStyle: { h: 0.9, scale: 0.7 },
+    wallStyle: { surf: 'rubble', color: '#938c7f', cap: '#a59f93', piers: 'gates' },
+    hedgeStyle: { h: 0.9, color: '#456f38' },
     hedges: KNOT.concat(ROSES),
     bins: [{ area: 0, x: 3.05, z: 8.95 }, { area: 1, x: 15.05, z: 7.05 }, { area: 1, x: -15.05, z: -5.05 }, { area: 2, x: 29.05, z: 7.05 }, { area: 2, x: 29.05, z: -19.05 },
       { area: 3, x: -29.05, z: 7.05 }, { area: 3, x: -17.05, z: -19.05 }, { area: 4, x: 15.05, z: -23.05 }, { area: 4, x: -15.05, z: -23.05 }, { area: 4, x: -15.05, z: -6.95 }],
@@ -94,41 +85,42 @@
       g.fillStyle = '#8a6a46'; g.fillRect(X(CART[0]), Z(CART[2]), (CART[1] - CART[0]) * s, (CART[3] - CART[2]) * s);
     },
     draw: function (ctx) {
-      var B = ctx.B, glow = ctx.glow, r = ctx.rng(41), k, stone = '#8f897e', dark = '#6e6a62';
-      // the keep: a square tower with corner turrets and battlements, a door and narrow lit windows
-      var kx = (KEEP[0] + KEEP[1]) / 2, kz = (KEEP[2] + KEEP[3]) / 2, kw = KEEP[1] - KEEP[0], kd = KEEP[3] - KEEP[2], H = 13;
-      B.box(kx, H / 2, kz, kw, H, kd, stone); B.box(kx, 0.4, kz, kw + 0.3, 0.8, kd + 0.3, dark);
-      for (k = 0; k < 10; k++) { var t = k / 9; B.box(KEEP[0] + 0.25 + t * (kw - 0.5), H + 0.45, KEEP[3] - 0.2, 0.5, 0.9, 0.4, stone); B.box(KEEP[0] + 0.25 + t * (kw - 0.5), H + 0.45, KEEP[2] + 0.2, 0.5, 0.9, 0.4, stone); }
-      for (k = 0; k < 8; k++) { var u = k / 7; B.box(KEEP[0] + 0.2, H + 0.45, KEEP[2] + 0.25 + u * (kd - 0.5), 0.4, 0.9, 0.5, stone); B.box(KEEP[1] - 0.2, H + 0.45, KEEP[2] + 0.25 + u * (kd - 0.5), 0.4, 0.9, 0.5, stone); }
-      [[KEEP[0], KEEP[2]], [KEEP[1], KEEP[2]], [KEEP[0], KEEP[3]], [KEEP[1], KEEP[3]]].forEach(function (c) { B.cyl(c[0], H / 2 + 1, c[1], 1, 1.1, H + 2, stone, 14); B.cyl(c[0], H + 2.6, c[1], 0.05, 1.3, 2, '#4a4642', 14); });
-      B.box(kx, 1.6, KEEP[3] + 0.05, 2, 3.2, 0.12, '#4a3626'); B.box(kx, 3.4, KEEP[3] + 0.06, 2.4, 0.4, 0.14, dark);
-      for (k = 0; k < 3; k++) { glow.box(kx - 3 + k * 3, 7.5, KEEP[3] + 0.05, 0.4, 1.4, 0.06, '#ffc979'); glow.box(kx - 3 + k * 3, 10.5, KEEP[3] + 0.05, 0.4, 1.2, 0.06, '#ffc979'); }
-      // the gatehouse behind the start: two drum towers and the shut portcullis
-      [-4, 4].forEach(function (x) { B.cyl(x, 4, 18.6, 1.7, 1.8, 8, stone, 18); B.cyl(x, 8.5, 18.6, 0.05, 2, 2.4, '#4a4642', 18); });
-      B.box(0, 5.4, 18.5, 6.6, 2.4, 1.2, stone);
-      for (k = 0; k < 7; k++) B.box(-1.5 + k * 0.5, 2.1, 18.05, 0.08, 4.2, 0.08, '#2d2b2a'); for (k = 0; k < 6; k++) B.box(0, 0.4 + k * 0.7, 18.05, 3.4, 0.08, 0.08, '#2d2b2a');
-      // battlements along the curtain walls (every other merlon, to keep the batch small)
-      var tops = [[-30, -20, 'z', -20, 8], [30, -20, 'z', -20, 8], [-24, 0, 'x', -16, 16], [8, 0, 'x', -30, 30]];
-      tops.forEach(function (w) { var a0 = w[3], a1 = w[4], n = Math.round((a1 - a0) / 1.6);
-        for (k = 0; k <= n; k++) { var a = a0 + (a1 - a0) * k / n; if (w[2] === 'x' && w[0] === 8 && Math.abs(a) < 2) continue; if (w[2] === 'z') B.box(w[0], 3.65, a, 0.5, 0.5, 0.6, stone); else B.box(a, 3.65, w[0], 0.6, 0.5, 0.5, stone); } });
-      // the well and the cart in the bailey
-      B.cyl(WELL.x, 0.45, WELL.z, WELL.r, WELL.r + 0.05, 0.9, stone, 18); B.cyl(WELL.x, 0.92, WELL.z, WELL.r + 0.06, WELL.r + 0.06, 0.08, dark, 18);
-      B.box(WELL.x - 0.9, 1.4, WELL.z, 0.12, 1.9, 0.12, '#5a4532'); B.box(WELL.x + 0.9, 1.4, WELL.z, 0.12, 1.9, 0.12, '#5a4532'); B.box(WELL.x, 2.3, WELL.z, 2.2, 0.12, 0.12, '#5a4532');
-      var wh = new THREE.BoxGeometry(2.6, 0.1, 1.6); wh.rotateZ(0.35); B.add(wh, '#4a3a2c', WELL.x - 0.6, 2.6, WELL.z); var wh2 = new THREE.BoxGeometry(2.6, 0.1, 1.6); wh2.rotateZ(-0.35); B.add(wh2, '#3e3026', WELL.x + 0.6, 2.6, WELL.z);
-      var cx = (CART[0] + CART[1]) / 2, cz = (CART[2] + CART[3]) / 2;
-      B.box(cx, 0.85, cz, CART[1] - CART[0], 0.5, CART[3] - CART[2], '#8a6a46'); [-1, 1].forEach(function (sd) { var wg = new THREE.CylinderGeometry(0.55, 0.55, 0.12, 14); wg.rotateX(Math.PI / 2); B.add(wg, '#4a3626', cx, 0.55, cz + sd * 0.78); });
-      B.ball(cx - 0.4, 1.25, cz, 0.35, 0.3, 0.35, '#d9772a', 10); B.ball(cx + 0.5, 1.2, cz, 0.3, 0.26, 0.3, '#e69a3a', 10);
-      // the knot garden's centre: a stone urn; rose bushes along the beds with late roses; three iron arches over the path
-      B.cyl(23, 0.4, -6.5, 0.5, 0.6, 0.8, stone, 14); B.cyl(23, 1.1, -6.5, 0.55, 0.3, 0.6, stone, 14); B.ball(23, 1.5, -6.5, 0.5, 0.4, 0.5, '#4d7d3a', 9);
-      ROSES.forEach(function (h) { var along = (h[3] - h[2]) > (h[1] - h[0]), len = along ? h[3] - h[2] : h[1] - h[0];
-        for (k = 0; k < len; k += 1.2) { var x = along ? (h[0] + h[1]) / 2 : h[0] + 0.6 + k, z = along ? h[2] + 0.6 + k : (h[2] + h[3]) / 2; if (r() < 0.6) B.ball(x + (r() - 0.5) * 0.3, 0.98, z, 0.12, 0.1, 0.12, r() < 0.5 ? '#c0283a' : '#e8a0b0', 6); } });
+      var B = ctx.B, glow = ctx.glow, r = ctx.rng(41), tone = ctx.tone, k, stone = '#969084', dark = '#6e6a62', trim = '#aaa396', iron = '#2d2b2a';
+      // the keep: a square tower with round corner turrets, a corbelled parapet, a great door and narrow lit windows
+      var x0 = KEEP[0], x1 = KEEP[1], z0 = KEEP[2], z1 = KEEP[3], w = x1 - x0, m = w / 2, H = 13, F = ctx.faces(B, x0, x1, z0, z1), f = F[2], holes = [[m - 1.05, 0, m + 1.05, 3.3]];
+      for (k = 0; k < 3; k++) holes.push([m - 3.24 + k * 3, 6.8, m - 2.76 + k * 3, 8.2], [m - 3.24 + k * 3, 9.9, m - 2.76 + k * 3, 11.1]);
+      B.as('ashlar'); f.wall(0, 0, w, H, holes, 0.34, stone); [0, 1, 3].forEach(function (i) { F[i].quad(0, 0, F[i].len, H, 0, stone); }); B.as();
+      holes.slice(1).forEach(function (h, i) { f.lancet(h[0], h[1], h[2] - h[0], h[3] - h[1], { color: stone, trim: trim, lit: 1, kind: 0.5, deep: 0.30, seed: i * 0.21 + 0.1 }); }); [0, 1, 3].forEach(function (i) { [0.3, 0.5, 0.7].forEach(function (t) { ctx.loop(B, F[i], F[i].len * t, 7, 1.2); ctx.loop(B, F[i], F[i].len * t, 10.2, 1.0); }); });
+      F.forEach(function (g, i) { B.as('ashlar'); if (i === 2) { g.box(-0.18, 0, m - 1.25, 0.8, -0.1, 0.18, dark, 0); g.box(m + 1.25, 0, w + 0.18, 0.8, -0.1, 0.18, dark, 0); } else g.box(-0.18, 0, g.len + 0.18, 0.8, -0.1, 0.18, dark, 0); B.as('stone'); [5.6, 9.1].forEach(function (y) { g.box(0, y, g.len, y + 0.14, -0.05, 0.07, trim); }); for (k = 0; k < g.len / 0.55; k++) g.box(0.12 + k * 0.55, H - 0.55, 0.34 + k * 0.55, H - 0.18, 0, 0.22, trim); g.box(0, H - 0.2, g.len, H, -0.1, 0.26, trim); B.as(); });
+      B.as('stone').bar(x0, H - 0.05, z0, x1, H + 0.02, z1, dark, 0).as(); [[x0, z0 - 0.02, x1, z0 - 0.02], [x0, z1 + 0.02, x1, z1 + 0.02], [x0 - 0.02, z0, x0 - 0.02, z1], [x1 + 0.02, z0, x1 + 0.02, z1]].forEach(function (e) { B.as('ashlar').bar(e[0] - 0.18, H, e[1] - 0.18, e[2] + 0.18, H + 0.45, e[3] + 0.18, stone, 0).as(); ctx.battlements(B, e[0], e[1], e[2], e[3], H + 0.45, 0.62, 0.36, 0.62, 1.15, stone); });
+      [[x0, z0], [x1, z0], [x0, z1], [x1, z1]].forEach(function (c) { ctx.tower(B, c[0], c[1], 1.0, H + 2, tone(stone, 0.98), 2.6); });
+      // its door: a pointed arch round heavy planks, iron straps and two steps
+      f.lancetFill(m - 1.05, 0, 2.1, 3.3, 0.34, stone, trim); B.as('timber'); for (k = 0; k < 9; k++) f.box(m - 1.03 + k * 0.229, 0.1, m - 1.03 + (k + 1) * 0.229 - 0.008, 3.2, -0.3, -0.24, tone('#5e432c', 0.78 + 0.42 * ((k * 5) % 7) / 7)); B.as('metal'); [0.6, 1.4, 2.1].forEach(function (y) { f.box(m - 1.0, y, m + 1.0, y + 0.09, -0.245, -0.215, iron); for (k = 0; k < 8; k++) { var p = f.at(m - 0.9 + k * 0.257, y + 0.045, -0.21); B.ball(p[0], p[1], p[2], 0.024, 0.024, 0.015, '#4a4845', 6); } }); B.turn([[0.09, 0], [0.115, 0], [0.115, 0.02], [0.09, 0.02]], 0, 0, 0, iron, 16, new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition((x0 + x1) / 2 + 0.55, 1.15, z1 - 0.2)); B.as();
+      // the gatehouse behind the start: two drum towers and the shut portcullis under an arch
+      [-4, 4].forEach(function (x) { ctx.tower(B, x, 18.6, 1.62, 8, stone, 3.0); [0.7, Math.PI - 0.7].forEach(function (a) { [3.4, 5.8].forEach(function (y) { var px = x + Math.cos(-a) * 1.63, pz = 18.6 + Math.sin(-a) * 1.63, g = new THREE.BoxGeometry(0.09, 0.9, 0.05); B.as('paint').geo(g, new THREE.Matrix4().makeRotationY(a - Math.PI / 2 + Math.PI).setPosition(px, y, pz), '#0d0c0b').as(); }); }); });
+      B.as('ashlar').bar(-3.3, 4.2, 17.85, 3.3, 6.6, 19.1, stone, 0).as('stone').bar(-3.3, 6.5, 17.78, 3.3, 6.66, 19.15, trim).as(); ctx.battlements(B, -2.6, 17.95, 2.6, 17.95, 6.66, 0.6, 0.36, 0.6, 1.1, stone); ctx.arch(B, -1.95, 18.1, 1.95, 18.1, 2.9, 4.5, 0.5, 0.2, stone); B.as('ashlar').bar(-2.4, 0, 17.85, -1.75, 4.3, 18.4, stone, 0).bar(1.75, 0, 17.85, 2.4, 4.3, 18.4, stone, 0);
+      B.as('metal'); for (k = 0; k < 9; k++) { var px = -1.6 + k * 0.4; B.bar(px - 0.035, 0.16, 18.02, px + 0.035, 4.3, 18.09, iron).turn([[0, 0], [0.05, 0.14], [0.03, 0.2]], px, 0.0, 18.055, iron, 4); } for (k = 0; k < 9; k++) B.bar(-1.75, 0.42 + k * 0.46, 18.0, 1.75, 0.48 + k * 0.46, 18.03, iron); B.as();
+      for (k = 0; k < 3; k++) { var lx = -1.3 + k * 1.3; B.as('paint').bar(lx - 0.05, 5.0, 17.82, lx + 0.05, 5.9, 17.86, '#0d0c0b', 0).as(); }
+      [-2.35, 2.35].forEach(function (x) { B.as('cloth'); var n = 6, P = []; for (k = 0; k <= n; k++) P.push(17.74 - 0.03 * Math.sin(k * 1.3)); for (k = 0; k < n; k++) { var y1 = 6.35 - k * 0.4, y2 = y1 - 0.4; [1, -1].forEach(function (s) { B.face([x - 0.34, y2, P[k + 1]], [x + 0.34, y2, P[k + 1]], [x + 0.34, y1, P[k]], [x - 0.34, y1, P[k]], 0, 0, s, k === 2 || k === 3 ? '#d8b24a' : '#7e2430'); }); } B.tri([x - 0.34, 3.95, P[n]], [x + 0.34, 3.95, P[n]], [x, 3.6, P[n]], 0, 0, -1, '#7e2430').as('metal').rod(x - 0.42, 6.38, 17.74, x + 0.42, 6.38, 17.74, 0.02, 0.02, iron, 6).as(); });
+      // battlements along the curtain walls
+      function clear(x, z) { return z === 8 && Math.abs(x) < 2; } [[-30, -20, -30, 8], [30, -20, 30, 8], [-16, -24, 16, -24], [-30, 8, 30, 8]].forEach(function (e) { ctx.battlements(B, e[0], e[1], e[2], e[3], 3.5, 0.52, 0.5, 0.72, 1.6, stone, 'rubble', clear); });
+      // the well: a stone ring, a winding post with its rope and bucket, and a small slate roof
+      var wx = WELL.x, wz = WELL.z, R = WELL.r; B.as('rubble').turn([[R + 0.03, 0], [R, 0.80], [R - 0.26, 0.80], [R - 0.26, 0.2], [0, 0.2]], wx, 0, wz, stone, 28).as('stone').turn([[R + 0.06, 0], [R + 0.08, 0.03], [R + 0.08, 0.10], [R + 0.03, 0.14], [R - 0.28, 0.14], [R - 0.32, 0.10], [R - 0.32, 0], [R + 0.06, 0]], wx, 0.80, wz, trim, 28).as(); ctx.pool(ctx.scene, wx, 0.34, wz, R - 0.27);
+      B.as('timber'); [-1, 1].forEach(function (s) { B.box(wx + s * 0.92, 1.42, wz, 0.13, 2.1, 0.13, '#5a4532').rod(wx + s * 0.92, 2.0, wz, wx + s * 0.92, 2.4, wz - 0.42, 0.035, 0.035, '#5a4532', 4).rod(wx + s * 0.92, 2.0, wz, wx + s * 0.92, 2.4, wz + 0.42, 0.035, 0.035, '#5a4532', 4); }); B.rod(wx - 0.95, 1.62, wz, wx + 1.12, 1.62, wz, 0.085, 0.085, '#7b5d40', 12).as('metal').pipe([[wx + 1.1, 1.62, wz], [wx + 1.2, 1.62, wz], [wx + 1.2, 1.32, wz + 0.05], [wx + 1.34, 1.3, wz + 0.05]], 0.016, iron, 6).as('cloth'); for (k = 0; k < 7; k++) B.turn([[0.088, -0.014], [0.104, 0], [0.088, 0.014]], 0, 0, 0, '#b9a67e', 10, new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(wx - 0.1 + k * 0.03, 1.62, wz)); B.rod(wx, 1.6, wz + 0.09, wx, 1.2, wz + 0.09, 0.011, 0.011, '#b9a67e', 5).as();
+      ctx.pail(B, wx, 0.86, wz + 0.09, 0.15, 0.25); ctx.roof(B, wx - 1.25, wz - 0.75, wx + 1.25, wz + 0.75, 2.42, 0.62, 'x', { color: '#5b5f66', board: '#5a4532', ridge: '#6b665d', t: 0.05, gable: { color: '#6b5440', surf: 'board', x0: wx - 1.0, x1: wx + 1.0, z0: wz - 0.62, z1: wz + 0.62 } });
+      ctx.cart(B, CART);
+      // the knot garden's centre: a stone urn full of flowers
+      B.as('stone').box(23, 0.09, -6.5, 1.16, 0.18, 1.16, trim).box(23, 0.42, -6.5, 0.84, 0.5, 0.84, stone).box(23, 0.71, -6.5, 1.0, 0.09, 1.0, trim).turn([[0.24, 0], [0.24, 0.04], [0.12, 0.09], [0.10, 0.16], [0.20, 0.22], [0.36, 0.36], [0.42, 0.52], [0.40, 0.60], [0.50, 0.66], [0.50, 0.70], [0.42, 0.70], [0.36, 0.62], [0, 0.62]], 23, 0.755, -6.5, stone, 28).as(); ctx.flowers(B, 23, 1.6, -6.5, 0.48, 0.38, 0.48, ['#c0283a', '#e8a0b0', '#f0dcc0'], 34); if (B.leaf) for (k = 0; k < 18; k++) { var ua = k / 18 * 6.28; B.leaf.card(23 + Math.cos(ua) * 0.5, 1.3 - r() * 0.18, -6.5 + Math.sin(ua) * 0.5, Math.cos(ua), 0.2, Math.sin(ua), 0.26, tone('#4c7a38', 0.7 + 0.6 * r()), 'ivy', r, false, 0.5); }
+      // late roses all along their beds
+      ROSES.forEach(function (h) { var n = Math.round((h[1] - h[0]) * (h[3] - h[2]) * (WR.fine ? 7 : 3)), pal = ['#c0283a', '#e8a0b0', '#a81f30', '#f0d8c8']; for (k = 0; k < n; k++) { var x = h[0] + 0.06 + r() * (h[1] - h[0] - 0.12), z = h[2] + 0.06 + r() * (h[3] - h[2] - 0.12), sd = r(); if (sd < 0.35) x = r() < 0.5 ? h[0] - 0.03 : h[1] + 0.03; ctx.bloom(B, x, sd < 0.35 ? 0.3 + r() * 0.55 : 0.93 + r() * 0.05, z, 0.055 + r() * 0.03, pal[(r() * 4) | 0], r); } });
+      // three iron arches over the walk, with roses grown up them
       ARCHES.forEach(function (a) {
-        B.cyl(a[0] - 1.05, 1.2, a[1], 0.04, 0.04, 2.4, '#2d2b2a', 5); B.cyl(a[0] + 1.05, 1.2, a[1], 0.04, 0.04, 2.4, '#2d2b2a', 5);
-        var tg = new THREE.TorusGeometry(1.05, 0.035, 5, 14, Math.PI); B.add(tg, '#2d2b2a', a[0], 2.4, a[1]);
-        for (k = 0; k < 7; k++) { var an = k / 6 * Math.PI; B.ball(a[0] + Math.cos(an) * 1.05, 2.4 + Math.sin(an) * 1.05, a[1], 0.11, 0.11, 0.11, k % 2 ? '#4d7d3a' : '#c0283a', 6); }
+        [-0.16, 0.16].forEach(function (d) { var P = [[a[0] - 1.05, 0, a[1] + d], [a[0] - 1.05, 1.2, a[1] + d]]; for (k = 0; k <= 8; k++) { var t = Math.PI - k / 8 * Math.PI; P.push([a[0] + Math.cos(t) * 1.05, 2.4 + Math.sin(t) * 1.05, a[1] + d]); } P.push([a[0] + 1.05, 1.2, a[1] + d], [a[0] + 1.05, 0, a[1] + d]); B.as('metal').pipe(P, 0.02, iron, 6); });
+        for (k = 0; k < 15; k++) { var u = k / 14 * 8.1, s = u < 2.4 ? [-1.05, u] : u > 5.7 ? [1.05, 8.1 - u] : [Math.cos(Math.PI - (u - 2.4) / 3.3 * Math.PI) * 1.05, 2.4 + Math.sin((u - 2.4) / 3.3 * Math.PI) * 1.05]; B.rod(a[0] + s[0], s[1] + 0.05, a[1] - 0.16, a[0] + s[0], s[1] + 0.05, a[1] + 0.16, 0.012, 0.012, iron, 5); } B.as();
+        if (!B.leaf) return; var n = WR.fine ? 230 : 60; for (k = 0; k < n; k++) { var v = Math.pow(r(), 0.8) * 4.05, sd2 = r() < 0.5 ? -1 : 1, q = v < 2.4 ? [sd2 * 1.05, v] : [sd2 * Math.cos((v - 2.4) / 1.65 * Math.PI / 2) * 1.05, 2.4 + Math.sin((v - 2.4) / 1.65 * Math.PI / 2) * 1.05], nx = sd2 * (v < 2.4 ? 1 : 0.6), out = 0.02 + r() * 0.13; if (r() > 1.15 - v * 0.12) continue; B.leaf.card(a[0] + q[0] + nx * out, q[1] + (v > 2.4 ? out : 0), a[1] + (r() - 0.5) * 0.44, nx, v > 2.4 ? 0.8 : 0.2, (r() - 0.5) * 1.4, (WR.fine ? 0.21 : 0.4) * (0.8 + 0.4 * r()), tone(r() < 0.8 ? '#4c7a38' : '#86903c', 0.6 + 0.6 * r()), 'ivy', r, false, 0.7); if (k % 7 === 0) ctx.bloom(B, a[0] + q[0] + nx * (out + 0.05), q[1] + 0.03, a[1] + (r() - 0.5) * 0.5, 0.05 + r() * 0.03, r() < 0.65 ? '#c0283a' : '#e8a0b0', r); }
       });
-      // torches by the gates
-      [[-2.2, 8.6], [2.2, 8.6], [-2.2, -5.4], [2.2, -5.4]].forEach(function (l) { B.box(l[0], 2, l[1], 0.1, 0.5, 0.1, '#2d2b2a'); glow.ball(l[0], 2.35, l[1], 0.12, 0.2, 0.12, '#ffb45a', 7); });
+      // torches by the gates: an iron bracket and basket with a flame in it
+      [[-2.2, 8.34], [2.2, 8.34], [-2.2, -5.66], [2.2, -5.66]].forEach(function (l) { var tz2 = l[1] + 0.18; B.as('metal').bar(l[0] - 0.05, 1.75, l[1] - 0.1, l[0] + 0.05, 2.1, l[1], iron).rod(l[0], 1.85, l[1], l[0], 2.12, tz2, 0.018, 0.018, iron, 6).turn([[0.03, 0], [0.09, 0.05], [0.12, 0.2], [0.10, 0.2], [0.07, 0.06], [0, 0.04]], l[0], 2.08, tz2, iron, 10); for (k = 0; k < 6; k++) { var a2 = k / 6 * 6.28; B.rod(l[0] + Math.cos(a2) * 0.11, 2.26, tz2 + Math.sin(a2) * 0.11, l[0] + Math.cos(a2) * 0.13, 2.38, tz2 + Math.sin(a2) * 0.13, 0.009, 0.006, iron, 4); } B.as(); glow.ball(l[0], 2.32, tz2, 0.085, 0.11, 0.085, '#ff9a3c', 9).ball(l[0] + 0.01, 2.42, tz2, 0.05, 0.14, 0.05, '#ffc05a', 8).ball(l[0], 2.31, tz2, 0.055, 0.07, 0.055, '#fff0b8', 7); });
     }
   });
 

@@ -1,6 +1,6 @@
 /*
  * Idle Woodshop Tycoon sound, all made in code with Web Audio (no files). Starts on the first click or key (browsers need one).
- * Two volumes: sound effects and music. The music is a bouncy loop: a soft pad and a plucked tune on a major pentatonic
+ * Two volumes, sound effects and music, and one mute over both. The music is a bouncy loop: a soft pad and a plucked tune on a major pentatonic
  * scale, a new phrase picked each time so it never repeats exactly. Birds and wind play under it.
  * The little pops: pop(n) when something lands on your stack (higher as it grows), drop() when it goes into a machine,
  * jingle(n) for each coin of a payout (climbing), whoosh() for things flying, tick(k) while cash runs into a pad, till()
@@ -9,13 +9,13 @@
 (function () {
   'use strict';
   var HW = window.HW = window.HW || {};
-  var ctx = null, sfx = null, mus = null, amb = null, noiseBuf = null, sfxV = 0.8, musV = 0.45, sawNode = null, started = false;
+  var ctx = null, sfx = null, mus = null, amb = null, noiseBuf = null, sfxV = 0.8, musV = 0.45, sawNode = null, started = false, out = null, muted = false;
   function now() { return ctx.currentTime; }
   function init() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { ctx = new AC(); } catch (e) { return; }
-    var master = ctx.createDynamicsCompressor(); master.connect(ctx.destination);
+    var master = ctx.createDynamicsCompressor(); out = ctx.createGain(); out.gain.value = muted ? 0 : 1; master.connect(out); out.connect(ctx.destination);
     sfx = ctx.createGain(); sfx.gain.value = sfxV; sfx.connect(master);
     mus = ctx.createGain(); mus.gain.value = musV * 0.5; mus.connect(master);
     amb = ctx.createGain(); amb.gain.value = sfxV * 0.35; amb.connect(master);
@@ -40,6 +40,7 @@
     ready: function () { return !!ctx; },
     setSfx: function (v) { sfxV = v; if (sfx) { sfx.gain.value = v; amb.gain.value = v * 0.35; } },
     setMusic: function (v) { musV = v; if (mus) mus.gain.setTargetAtTime(v * 0.5, now(), 0.3); },
+    setMute: function (m) { muted = !!m; if (out) out.gain.setTargetAtTime(muted ? 0 : 1, now(), 0.02); },
     // an axe in wood: a dull knock and a woody crack; a distance (0 = here) makes far chops quieter
     chop: function (far) {
       if (!ctx) return; var t = now(), v = 1 / (1 + (far || 0) * 0.15);
@@ -62,6 +63,7 @@
       }
     },
     sawBite: function () { if (sawNode) { sawNode.o.frequency.setTargetAtTime(70, now(), 0.02); sawNode.o.frequency.setTargetAtTime(92, now() + 0.12, 0.05); } },
+    knock: function () { if (!ctx) return; var t = now(); tone(sfx, t, 420 + Math.random() * 40, 0.06, 'triangle', 0.3, 0.002, 210); noise(sfx, t, 0.04, 'bandpass', 2600, 3, 0.2); },   // a hammer on a nail
     creak: function () {
       if (!ctx) return; var t = now();
       var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(80, t); o.frequency.linearRampToValueAtTime(55, t + 0.9);

@@ -37,7 +37,7 @@ def contacts(tg, P, fps, side, vmax=None):
 def strikes(c): return [i for i in range(1, len(c)) if c[i] and not c[i - 1]]
 def rest_up(tg):
     """vertical axis in the root bone's local frame (pelvis positions/rotations live there)"""
-    R = tg.armW @ qmat(tg.Q[tg.idx['root']]); return R.T @ UP
+    return tg.R0.T @ UP
 def cycle_cost(tg, Ql, Ppel, P, psi, a, b, fps, want_dir, want_speed):
     T = (b - a) / fps; d = P[b, tg.idx['pelvis']] - P[a, tg.idx['pelvis']]; d[1] = 0
     h = (psi[a] + psi[b]) / 2; fwd = np.array([np.sin(h), 0, np.cos(h)]); left = np.cross(UP, fwd)
@@ -77,7 +77,9 @@ def make_loop(tg, Ql, Ppel, P, psi, a, b, fps, fps_out=30, close=True, start=0):
     # heading in the root frame: world heading psi (armature==world here)
     lin = psi[a] + (psi[b] - psi[a]) * u
     rq = qaxis(up, -lin)                        # (n+1,4)
-    Q[:, pel] = qmul(rq, Q[:, pel]); pos = qrot(rq, pos)
+    Q[:, pel] = qmul(rq, Q[:, pel])
+    # the ground covered, step by step in the body's own frame (so a cycle walked on a curve comes out straight)
+    h = pos @ up; dp = qrot(qnorm(rq[:-1] + rq[1:]), np.diff(pos, axis=0)); pos = qrot(rq[:1], pos[:1]) + np.concatenate([np.zeros((1, 3)), np.cumsum(dp, 0)])
     stride = pos[-1] - pos[0]; vert = (stride @ up) * up; stride = stride - vert
     trend = pos[0] + np.outer(u, stride + vert)
     pos = pos - trend + pos[0]
@@ -104,10 +106,6 @@ def mirror_clip(tg, Q, pos):
         Wm[:, j] = M @ Wf[:, k] @ M @ C
     Qm = np.zeros_like(Q)
     for k in tg.order:
-        p = tg.parents[k]; Wp = tg.armW[None] if p < 0 else Wm[:, p]
-        Qm[:, k] = matq(np.einsum('fji,fjk->fik', Wp, Wm[:, k]))
-    # pelvis position: mirror in armature space, back to root-local
-    root = tg.idx['root']; R = tg.armW @ qmat(tg.Q[root]); rootP = tg.armP + tg.armW @ tg.T[root]
-    pw = np.einsum('ij,fj->fi', R, pos) + rootP; pw[:, 0] = -pw[:, 0] + 2 * rootP[0]
-    posm = np.einsum('ij,fj->fi', R.T, pw - rootP)
-    return qcont(Qm), posm
+        p = tg.parents[k]; Qm[:, k] = matq(Wm[:, k] if p < 0 else np.einsum('fji,fjk->fik', Wm[:, p], Wm[:, k]))
+    pw = np.einsum('ij,fj->fi', tg.R0, pos); pw[:, 0] *= -1                     # the hips' place, mirrored in the world
+    return qcont(Qm), tg.pel(pw)

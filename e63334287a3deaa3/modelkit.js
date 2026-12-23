@@ -12,6 +12,8 @@
  * Shapes (each returns an indexed BufferGeometry with normals, ready for paint):
  *   MK.loft(rings, opts)      a smooth skin over cross-sections: bodies, limbs, car shells, shoes, bottles
  *   MK.box(w, h, d, r, s)     a box with rounded edges of radius r (s = steps in the bevel, 1 or 2)
+ *   MK.cube(w, h, d, b)       the same in 44 triangles, for small, distant or very many boxes (b: how wide the edges are).
+ *                             scenery.js has MK.block, which also carries picture coordinates
  *   MK.turn(profile, seg)     a shape spun round the y axis from [[radius, y], ...], with crisp edges where it turns sharply
  *   MK.tube(points, r, seg)   a pipe along a path: bars, cables, braids, handles
  *   MK.ball(rx, ry, rz, seg)  an ellipsoid            MK.blob(nu, nv, fn)  a ball pushed into any shape by fn(direction)
@@ -193,6 +195,22 @@
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const a = base + i * (n + 1) + j, b = a + n + 1; if (sg > 0) idx.push(a, b, b + 1, a, b + 1, a + 1); else idx.push(a, b + 1, b, a, a + 1, b + 1); }
     }
     const g = geo(pos, idx); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(nor), 3)); return g;
+  };
+  // A box with soft edges in 44 triangles: each corner has a point for each of its three faces, and the faces' own directions
+  // run into each other across the narrow edges, so light rolls round them. b is how wide the edges are; 0 makes a plain box. For small pieces, things seen from a distance and
+  // whatever a scene has thousands of (MK.box is rounder, and has 108 at least).
+  MK.cube = function (w, h, d, b) {
+    if (!(b > 0)) { const g = new T.BoxGeometry(w, h, d); g.deleteAttribute('uv'); return g; }
+    b = Math.min(b, w / 2, h / 2, d / 2); const H = [w / 2, h / 2, d / 2], pos = [], nor = [], idx = [], at = (sx, sy, sz, ax) => ((sx > 0 ? 4 : 0) + (sy > 0 ? 2 : 0) + (sz > 0 ? 1 : 0)) * 3 + ax;
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) for (let ax = 0; ax < 3; ax++) { const s = [sx, sy, sz]; for (let i = 0; i < 3; i++) { pos.push(s[i] * (H[i] - (i === ax ? 0 : b))); nor.push(i === ax ? s[i] : 0); } }
+    const tri = (a, c, e) => { const p = (i, k) => pos[i * 3 + k], u = [0, 1, 2].map((k) => p(c, k) - p(a, k)), v = [0, 1, 2].map((k) => p(e, k) - p(a, k)), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; if (n[0] * p(a, 0) + n[1] * p(a, 1) + n[2] * p(a, 2) + n[0] * p(c, 0) + n[1] * p(c, 1) + n[2] * p(c, 2) > 0) idx.push(a, c, e); else idx.push(a, e, c); };
+    const sg = (ax, s, u, v) => { const q = [0, 0, 0]; q[ax] = s; q[(ax + 1) % 3] = u; q[(ax + 2) % 3] = v; return q; };
+    for (let ax = 0; ax < 3; ax++) for (const s of [-1, 1]) {
+      const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => at(...sg(ax, s, u, v), ax)); tri(c[0], c[1], c[2]); tri(c[0], c[2], c[3]);
+      const o = (ax + 1) % 3; for (const s2 of [-1, 1]) { const e = [-1, 1].map((v) => { const q = [0, 0, 0]; q[ax] = s; q[o] = s2; q[(ax + 2) % 3] = v; return q; }), A = at(...e[0], ax), B1 = at(...e[1], ax), D = at(...e[0], o), E = at(...e[1], o); tri(A, B1, E); tri(A, E, D); }
+    }
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) tri(at(sx, sy, sz, 0), at(sx, sy, sz, 1), at(sx, sy, sz, 2));
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(nor), 3)); g.setIndex(idx); return g;
   };
   MK.turn = function (prof, seg, o) {
     o = o || {}; seg = seg || 20;

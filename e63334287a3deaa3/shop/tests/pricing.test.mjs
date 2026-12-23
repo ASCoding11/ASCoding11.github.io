@@ -76,7 +76,7 @@ async function sameAsServer(page, O, label) {
     for (const id of Object.keys(CATALOG.TYCOON.PASSES[g])) assert.equal(usdToMangos(got.ty['ty:' + g + ':' + id]), tycoonItem(g, id, O).price, label + ': ' + g + ':' + id);
     for (const id of Object.keys(CATALOG.TYCOON.PRODUCTS)) assert.equal(usdToMangos(got.ty['ty:' + id]), tycoonItem(g, id, O).price, label + ': ' + id);
   }
-  for (const id of Object.keys(got.packs)) assert.equal(got.packs[id], svPack(id, O).price, label + ': pack ' + id);
+  for (const id of Object.keys(got.drops)) assert.equal(got.drops[id], svPack(id === 'draw' ? 'draw-1' : id, O).price, label + ': drop ' + id);
   return n;
 }
 async function sign(page, o) {
@@ -105,7 +105,7 @@ await test('loads every price from the shop\'s own code, touching nothing but it
   assert.equal(c.products, Object.values(CATALOG.PRODUCTS).reduce((t, g) => t + Object.keys(g).length, 0));
   assert.equal(c.ty, Object.values(CATALOG.TYCOON.PASSES).reduce((t, g) => t + Object.keys(g).length, 0) + Object.keys(CATALOG.TYCOON.PRODUCTS).length);
   assert.equal(c.rows, CATALOG.PRICING.ROWS.length);
-  assert.equal(c.packs, Object.values(CATALOG.PACKS).filter(p => !p.contents.draws).length);
+  assert.equal(c.drops, Object.keys(CATALOG.DROPS).length);
   // The sandbox looked up nothing of the real page but these (each file checks for the others before they exist).
   const miss = await P(page, () => window.__pricing.miss);
   assert.deepEqual(miss.filter(k => ['BACKROOM_CATALOG', 'BackRoomCaptains', 'BackRoomCosmetics', 'BackRoomWallet', 'TycoonShop'].indexOf(k) < 0), [], miss.join(', '));
@@ -118,7 +118,9 @@ await test('loads every price from the shop\'s own code, touching nothing but it
 
 await test('with no changes, and with a change, every price shown is what the server charges', async () => {
   const n = await sameAsServer(page, null, 'code');
-  assert.ok(n > 6000);
+  // every item anybody can pay for (the floor is there so an emptied catalogue can't pass: 5,991 of 6,046 in December 2026,
+  // after the tycoons and Grand Burglary cut their lists to what the games draw)
+  assert.equal(n, (await P(page, () => window.__pricing.counts.items)) - Object.values(CATALOG.ITEMS).filter(i => i[3]).length); assert.ok(n > 5900, 'checked ' + n);
   const O = normalize({ k: 'prices', v: 1, t: 1765000000000, scale: 1.25, bench: { robux: [400, 3.99], vbucks: [1000, 7.99], golfgems: [100, 0.99] },
     rows: { 'locker:skin': [200, 400, 650, 900, 1500], [ROW]: [150, 250, 400, 900, 2500], 'fairwild:ball': [40, 90, 180, 360, 700] },
     usd: { ['item:' + ITEM]: 2.99, [PR]: 5.99, [TY]: 1.49, 'ty:cash5': 0.29 } }, true);
@@ -144,7 +146,7 @@ await test('editing: rows, currencies, the scale, an item, a product and a tycoo
   // The row's items follow it: a common decal now costs what 150 credits come to.
   const dec = Object.keys(CATALOG.ITEMS).find(id => CATALOG.ITEMS[id][6] === CATALOG.PRICING.ROWS.findIndex(r => r[0] + ':' + r[1] === ROW) && CATALOG.ITEMS[id][0] === 'common');
   const it = await P(page, (id) => window.__pricing.item(id), dec);
-  assert.equal(it.draft, 1.49); assert.equal(it.code, 0.99);   // 150 credits at 500 for $4.99 is $1.50: the store price $1.49
+  assert.equal(it.draft, 0.99); assert.equal(it.code, 0.59);   // 150 credits at 500 for $4.99 is $1.50, $0.90 at the 0.6 scale: the store price $0.99
   // A currency: Robux at 400 for $3.99.
   const rb = page.locator('[data-bench="robux"] input');
   await rb.nth(1).fill('3.99');
@@ -174,8 +176,8 @@ await test('editing: rows, currencies, the scale, an item, a product and a tycoo
   const d = await P(page, () => window.__pricing.draft);
   assert.deepEqual(d.usd, { ['item:' + ITEM]: 7.99, [PR]: 6.99, [TY]: 2.49 });
   assert.equal(await page.textContent('#pzCount'), '6 unsaved changes');
-  // The scale moves the XP packs priced by their amount too (8,000 XP stays at the top price, $49.99).
-  assert.match(await page.textContent('.pz-fx'), /^Saving changes the price of [\d,]+ items, \d+ packs, 2 products, 1 tycoon price\.$/);
+  // The scale moves the XP packs priced by their amount too (8,000 XP from $29.99 to the top price, $49.99).
+  assert.match(await page.textContent('.pz-fx'), /^Saving changes the price of [\d,]+ items, \d+ drops, 3 products, 1 tycoon price\.$/);
   await shot(page, 'desktop-editing');
 });
 

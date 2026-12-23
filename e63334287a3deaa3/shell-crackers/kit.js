@@ -59,9 +59,11 @@ function wireOf(k){if(!k)return '';const w=SLOTS.map(s=>((k[s]|0)>=1&&(k[s]|0)<=
 // ---------------- what this player wears ----------------
 const cat=()=>{const C=window.BackRoomCosmetics;return C&&C.gameItems?C:null};
 const FREE=()=>{const C=cat();return !(C&&C.on&&C.on())};
+const can=(slot,no)=>!window.GameShop||GameShop.has(slot,no);   // while the shop is open, only what this player has won (../gameshop.js)
+const ownOf=k=>{for(const s of SLOTS)if(k[s]&&!can(s,k[s]))k[s]=0;return k};
 function mine(){
   if(!X.on)return parse('');
-  if(FREE())return parse(String(store.get('kit','')));
+  if(FREE())return ownOf(parse(String(store.get('kit',''))));
   const e=cat().gameEquipped(GAME)||{},k=parse('');
   for(const s of SLOTS)if(e[s]&&e[s].no>=1&&e[s].no<=N[s])k[s]=e[s].no;
   return k;
@@ -69,7 +71,7 @@ function mine(){
 let myKit=parse(''),myWire='';
 function refreshMine(){const k=mine(),w=wireOf(k);const gun=myKit.gun!==k.gun;myKit=k;myWire=w;if(gun)X.vmRefresh()}
 function wear(slot,no){
-  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot])return false;
+  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot]||!can(slot,no))return false;
   if(FREE()){const k=parse(String(store.get('kit','')));k[slot]=no;store.set('kit',wireOf(k)||'')}
   else{const C=cat(),it=no?C.gameItems(GAME,slot).find(i=>i.no===no):null;
     if(it){if(C.owned().items.indexOf(it.id)<0)return false;C.equip(it.id)}else C.unequip(GAME+':'+slot)}
@@ -334,19 +336,11 @@ function suit(g,o){const top=x=>146+8*Math.cos((x-256)/TW*Math.PI*2);
 function pirateParts(L){const K=0x2e2e34;P(L,'sph',K,.13,.2,-.445,.108,.096,.046);P(L,'sph',0x45454e,.11,.225,-.475,.03,.022,.012)}
 function bowTieParts(L){const K=0x34343e,S=0x4a4a56;for(const s of [-1,1]){P(L,'cone',K,s*.06,-.1,-.45,.055,.1,.03,0,0,s*Math.PI/2);P(L,'sph',S,s*.07,-.09,-.465,.02,.02,.01)}P(L,'sph',K,0,-.1,-.455,.026,.03,.022)}
 function keyParts(L){const M=0xc9a040,D=0xa8822e;P(L,'cyl',M,0,.05,.44,.025,.12,.025,Math.PI/2);for(const s of [-1,1]){P(L,'tor',M,s*.08,.05,.51,.07,.07,.12);P(L,'cyl',D,s*.08,.05,.51,.05,.02,.05,Math.PI/2)}P(L,'sph',D,0,.05,.51,.035,.035,.035)}
-// The same cracks as a plain egg's (index.html's eggTex), drawn over the type's picture as it is hurt.
-function crackOver(g,r,stage){
-  const crack=(x,y,len)=>{g.beginPath();g.moveTo(x,y);let a=r()*Math.PI*2;for(let k=0;k<len;k++){a+=r()*1.4-.7;x+=Math.cos(a)*18;y+=Math.sin(a)*12;g.lineTo(x,y)}g.stroke()};
-  const n=stage===1?4:stage===2?10:0;
-  for(let i=0;i<n;i++){const x=r()*TW,y=20+r()*140,len=4+Math.floor(r()*6);g.lineJoin='round';g.strokeStyle='rgba(43,26,16,.85)';g.lineWidth=6;crack(x,y,len)}
-  if(stage===2)for(let i=0;i<3;i++){const x=40+r()*(TW-80),y=36+r()*100;g.fillStyle='#ffc93c';g.strokeStyle='#2b1a10';g.lineWidth=6;g.beginPath();
-    for(let k=0;k<7;k++){const a=k/7*Math.PI*2,q=14+r()*14;g.lineTo(x+Math.cos(a)*q*1.4,y+Math.sin(a)*q)}g.closePath();g.fill();g.stroke()}
-}
 const texCache=new Map();
 function eggTexture(n,stage){
   const key=n+':'+stage;if(texCache.has(key))return texCache.get(key);
   const E=EGGS[n];
-  const t=X.canvasTex(TW,TH,(g)=>{PR=X.mulberry(4242+n*17);E.paint(g,X.mulberry(9001+n*31));PR=Math.random;crackOver(g,X.mulberry(n*7+stage*131),stage)},true);
+  const t=X.canvasTex(TW,TH,(g)=>{PR=X.mulberry(4242+n*17);E.paint(g,X.mulberry(9001+n*31));PR=Math.random;X.drawCracks(g,TW,TH,X.mulberry(n*7+stage*131),stage)},true);
   t.wrapT=THREE.ClampToEdgeWrapping;if(E.pixel){t.magFilter=THREE.NearestFilter}
   texCache.set(key,t);return t;
 }
@@ -360,7 +354,7 @@ function P(L,geo,c,x,y,z,sx,sy,sz,rx,ry,rz){L.push({g:G[geo]||geo,c,m:X.partM(x,
 
 // =====================================================================
 //  Hats: in the face's own space (its origin is the middle of the egg, y up, the face looking down -z; the top of the
-//  egg is at y 0.72, where it is about 0.22 wide). They are merged into the face's dark mesh, so a hat costs no draw call.
+//  egg is at y 0.72, where it is about 0.22 wide). They are merged into the face, so a hat costs no draw call.
 //  None of them comes down over the eyes (y 0.2) or the brows (y 0.33).
 // =====================================================================
 const HATS=[null,
@@ -457,7 +451,7 @@ function flies(){if(fliesGeo)return fliesGeo;const L=[];
   return fliesGeo=X.mergeParts(L)}
 const faceCache=new Map();
 function faceGeo(hat,egg){const key=hat+':'+egg;if(faceCache.has(key))return faceCache.get(key);
-  const L=[{g:X.faceGeos.ink,c:0x2b1a10,m:new THREE.Matrix4()}];if(hat)HATS[hat](L);if(egg===7)stinkParts(L);else if(egg&&EGGS[egg].parts)EGGS[egg].parts(L);
+  const L=[{g:X.faceGeo,m:new THREE.Matrix4()}];if(hat)HATS[hat](L);if(egg===7)stinkParts(L);else if(egg&&EGGS[egg].parts)EGGS[egg].parts(L);
   const geo=X.mergeParts(L);faceCache.set(key,geo);return geo}
 
 // =====================================================================
@@ -467,13 +461,13 @@ function dress(m,k,anyMode){
   k=k&&wireOf(k)?k:null;m.kit=k;const ctf=!anyMode&&!!X.ctf;m._ctf=!!X.ctf;
   const egg=k&&!ctf?k.egg:0,E=EGGS[egg],kind=E&&E.mat==='shiny'?'shiny':'lam';
   if((m.matKind||'lam')!==kind){const old=m.mat;
-    const nm=kind==='shiny'?new THREE.MeshPhongMaterial({map:old.map,specular:E.spec,shininess:E.shin}):new THREE.MeshLambertMaterial({map:old.map});
+    const nm=kind==='shiny'?new THREE.MeshPhongMaterial({map:old.map,specular:E.spec,shininess:E.shin}):X.shellMat(old.map);
     m.shell.material=nm;m.mat=nm;old.dispose();m.matKind=kind}
   else if(kind==='shiny'){m.mat.specular.setHex(E.spec);m.mat.shininess=E.shin}
   m.emi=E&&E.emi?new THREE.Color(E.emi):null;if(!m.emi)m.mat.emissive.setRGB(0,0,0);
   m.stage=-1;   // index.html's updateModel puts the right picture on at the next frame
-  const hat=k?k.hat:0,rot=egg===7,ep=rot||!!(E&&E.parts),ink=m.face.children[1];
-  if(hat||ep){ink.geometry=faceGeo(hat,ep?egg:0);ink.material=X.gunMat}else{ink.geometry=X.faceGeos.ink;ink.material=X.inkMat}
+  const hat=k?k.hat:0,rot=egg===7,ep=rot||!!(E&&E.parts),fm=m.face.children[0];
+  fm.geometry=hat||ep?faceGeo(hat,ep?egg:0):X.faceGeo;
   if(m.fest)m.fest.geometry=X.turkeyKit(!!hat);   // Turkey Week: a Locker hat in place of the pilgrim hat
   if(rot&&!m.flies){m.flies=new THREE.Mesh(flies(),X.gunMat);m.body.add(m.flies)}else if(!rot&&m.flies){m.body.remove(m.flies);m.flies=null}
   const skin=k?k.gun:0;if((m.gunSkin|0)!==skin){m.gunSkin=skin;m.gunKey=null}   // updateModel builds the gun again
@@ -614,15 +608,15 @@ function join(a,b){const n=a.attributes.position.count,m=b.attributes.position.c
   const ia=a.index.array,ib=b.index.array,I=(n+m)>65535?new Uint32Array(ia.length+ib.length):new Uint16Array(ia.length+ib.length);I.set(ia);for(let i=0;i<ib.length;i++)I[ia.length+i]=ib[i]+n;
   out.setIndex(new THREE.BufferAttribute(I,1));out.computeBoundingSphere();return out}
 const skinCache=new Map();
-function gunGeo(key,n){
-  n=n|0;if(!(n>=1&&n<=N.gun)||!X.gunGeos[key])return null;const id=key+':'+n;if(skinCache.has(id))return skinCache.get(id);
+function gunGeo(key,n,full){   // full: all the detail (the gun in your own hands on Pretty)
+  n=n|0;if(!(n>=1&&n<=N.gun)||!X.WEAPONS[key])return null;const id=key+':'+n+(full?'+':'');if(skinCache.has(id))return skinCache.get(id);
   const S=SKINS[n],a=GUNA[key]||GUNA.beater,A=X.WEAPONS[key].color,roles={},add=(r,h)=>{if(!(h in roles))roles[h]=r};
   add('A',A);add('AL',X.hue(A,1.3));add('AD',X.hue(A,.7));add('D',0x2f2b33);add('K',0x211e25);add('M',0x56525e);add('L',0x938f9e);add('WD',0x9a6a3a);add('WK',0x7a4f28);
   add('CR',0xfff3d6);add('YK',0xffc93c);add('RED',0xef5338);add('LENS',0xcfeeff);
-  const g=X.gunGeos[key].geo.clone(),col=g.attributes.color,pos=g.attributes.position,c=new THREE.Color();
-  for(let i=0;i<col.count;i++){c.setRGB(col.getX(i),col.getY(i),col.getZ(i));const r=roles[c.getHex()];let o=r?S.pal[r]:null;
+  const B=X.gunShape(key,full),g=B.geo.clone(),col=g.attributes.color,pos=g.attributes.position,c=new THREE.Color();
+  for(let i=0;i<col.count;i++){const r=roles[B.hex[i]];let o=r?S.pal[r]:null;
     if(S.at){const v=S.at(key,r,pos.getX(i),pos.getY(i),pos.getZ(i),a);if(v!=null)o=v}
-    if(o!=null){c.setHex(o);col.setXYZ(i,c.r,c.g,c.b)}}
+    if(o!=null){c.setHex(o);const q=B.sh[i];col.setXYZ(i,c.r*q,c.g*q,c.b*q)}}
   let geo=g;if(S.extra){const L=[];S.extra(L,a,key);if(L.length){geo=join(g,X.mergeParts(L));g.dispose()}}
   const out={geo,mat:skinMat(S.mat)};skinCache.set(id,out);return out;
 }
@@ -741,11 +735,11 @@ function cracked(t,k,p){
 // =====================================================================
 let pv=null;
 function eggModel(){
-  const g=new THREE.Group(),mat=new THREE.MeshLambertMaterial({map:X.eggTex('#fbf6ea',0)}),body=new THREE.Group();g.add(body);
+  const g=new THREE.Group(),mat=X.shellMat(X.eggTex('#fbf6ea',0)),body=new THREE.Group();g.add(body);
   const shell=new THREE.Mesh(X.eggGeo,mat);shell.position.y=.72;body.add(shell);
-  const face=new THREE.Group();face.position.y=.72;body.add(face);face.add(new THREE.Mesh(X.faceGeos.eyes,X.eyeMat),new THREE.Mesh(X.faceGeos.ink,X.inkMat));
-  const gp=new THREE.Group();gp.position.set(.36,.66,-.18);body.add(gp);
-  return {g,body,shell,mat,face,gp,gun:null,gunKey:null,stage:0,flash:null,fest:null};
+  const face=new THREE.Group();face.position.y=.72;body.add(face);face.add(new THREE.Mesh(X.faceGeo,X.gunMat));const feet=new THREE.Mesh(X.bootGeo,X.gunMat);g.add(feet);
+  const gp=new THREE.Group();gp.position.set(.47,.66,-.2);body.add(gp);
+  return {g,body,feet,shell,mat,face,gp,gun:null,gunKey:null,stage:0,flash:null,fest:null};
 }
 function pvInit(){
   if(pv)return pv;const scene=new THREE.Scene();
@@ -878,14 +872,14 @@ function css(){
 function build(){
   if(ui)return ui;css();
   const row=document.createElement('div');row.id='kitRow';
-  row.innerHTML='<button class="btn alt" id="kitOpen" type="button">Locker</button><small>Egg types, hats, gun skins and crack effects. Captains only for now.</small>';
+  row.innerHTML='<button class="btn alt" id="kitOpen" type="button">Locker</button><small class="gs-cap">Egg types, hats, gun skins and crack effects. Captains only for now.</small>';
   const sw=$('swatches');sw.insertAdjacentElement('afterend',row);
   const sec=document.createElement('section');sec.id='kitLocker';sec.className='overlay center';sec.hidden=true;sec.setAttribute('role','dialog');sec.setAttribute('aria-label','Locker');
   sec.innerHTML='<div class="card kit-card"><div class="kit-head"><h2>Locker</h2><div class="seg" id="kitTabs" role="group" aria-label="Locker section">'+
     TABS.map(t=>'<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><button class="btn alt kit-x" id="kitClose" type="button">Done</button></div>'+
     '<div class="kit-body"><div class="kit-pv"><div class="kit-stage"><canvas id="kitCv" width="300" height="300" aria-hidden="true"></canvas></div><p class="kit-info" id="kitInfo"></p></div>'+
     '<div class="kit-grid" id="kitGrid" role="group" aria-label="Items"></div></div>'+
-    '<p class="kit-note">Everything is free to wear while the Locker is captains only. Looks only: every egg is the same size with the same hit box, and in capture the flag eggs keep their team colour.</p></div>';
+    '<p class="kit-note gs-cap">Everything is free to wear while the Locker is captains only. Looks only: every egg is the same size with the same hit box, and in capture the flag eggs keep their team colour.</p></div>';
   $('menu').insertAdjacentElement('afterend',sec);
   $('kitOpen').addEventListener('click',open);$('kitClose').addEventListener('click',close);
   sec.addEventListener('click',e=>{if(e.target===sec)close()});
@@ -898,7 +892,7 @@ function info(slot,no){const it=no?items(slot).find(i=>i.no===no):null;const el=
 function draw(){
   if(!ui)return;for(const b of $('kitTabs').children)b.setAttribute('aria-pressed',String(b.dataset.t===tab));
   const grid=$('kitGrid');grid.textContent='';const worn=myKit[tab]|0;
-  const list=[{no:0,name:'Plain',rarity:''}].concat(items(tab));
+  const list=[{no:0,name:'Plain',rarity:''}].concat(items(tab).filter(i=>can(tab,i.no)));
   for(const it of list){const b=document.createElement('button');b.type='button';b.className='kit-tile';b.setAttribute('aria-pressed',String(it.no===worn));b.title=it.desc||'';
     const img=document.createElement('img');img.alt='';img.src=thumb(tab,it.no);const n=document.createElement('span');n.textContent=it.name;b.append(img,n);
     if(it.rarity){const r=document.createElement('i');r.style.setProperty('--rc',RAR[it.rarity]||'#7d8ea3');r.textContent=it.rarity;b.append(r)}

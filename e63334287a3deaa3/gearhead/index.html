@@ -10,6 +10,7 @@
 <meta name="description" content="A 3D garage tycoon: fix cars, build your shop up pad by pad into a hypercar dealership, collect and drive 15 cars, and race the clock.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- captains may try the tycoon shop while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="gearhead" data-name="Idle Garage Tycoon"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#2f8cff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +32,7 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #view.drag{cursor:grabbing}
 body.mlook #view{cursor:none}
-#mHint{position:absolute;left:50%;bottom:calc(120px + var(--sb));transform:translateX(-50%);background:rgba(20,22,40,.72);color:#fff;font:600 13px/1 var(--f-b, system-ui);padding:8px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;z-index:5}
+#mHint{position:absolute;left:50%;bottom:calc(156px + var(--sb));transform:translateX(-50%);background:rgba(20,22,40,.72);color:#fff;font:600 13px/1 var(--f-b, system-ui);padding:8px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;z-index:5}
 #mHint kbd{background:#fff;color:#14162a;border-radius:5px;padding:1px 6px;font:700 12px/1.2 inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -61,11 +62,23 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 #boosts{display:flex;flex-wrap:wrap;gap:5px}
 .boost{background:linear-gradient(90deg,#fff6dc,#fff);border-color:rgba(216,176,74,.6);font-size:12.5px;padding:3px 10px}
 .boost b{color:var(--gold-2)}
-#hObj{position:absolute;left:50%;transform:translateX(-50%);top:calc(10px + var(--st));display:flex;flex-direction:column;align-items:center;gap:6px;max-width:min(460px,52vw)}
-#obj{flex-direction:column;gap:1px;align-items:flex-start;padding:7px 14px 8px;border-radius:16px}
-#obj .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);display:flex;gap:8px;width:100%;justify-content:space-between}
-#obj .x{font-size:15px;line-height:1.25}
-#guide{font-size:13px;padding:3px 10px;gap:6px}
+/* the box up top: the goal, and under it one more line (goalBox in game.js); --boxb is its bottom, --boxt how far its top is from the bottom of the screen */
+#hObj{position:absolute;left:50%;transform:translateX(-50%);top:calc(10px + var(--st));display:flex;flex-direction:column;align-items:center;max-width:min(460px,52vw)}
+#obj{flex-direction:column;gap:6px;align-items:stretch;padding:8px 12px 9px;border-radius:16px;min-width:270px;background:rgba(255,255,255,.95)}
+#objRow,#gRow,#jRow{display:flex;align-items:center;gap:8px}
+#objRow{justify-content:center}
+#objList{flex:1;min-width:0}
+#goal,#jRow{border-top:1px solid var(--line);padding-top:6px}
+#objRow[hidden]~#goal,#objRow[hidden]~#goal[hidden]~#jRow{border-top:0;padding-top:0}
+#gRow{font-size:13.5px;line-height:1.2;font-weight:900}
+#gRow span{flex:1;min-width:0}
+#gRow b{flex:none;color:#2f8cff}
+#goal .bar{height:7px;margin-top:4px;background:#dfeaf5}
+#goal .bar i{background:linear-gradient(90deg,#3cc8ff,#2f8cff 60%,#9a4dff)}
+#goal.full .bar i{background:linear-gradient(90deg,#3ce07a,#ffd21f);animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.25)}}
+#jobLn{flex:1;min-width:0;background:none;padding:0;min-height:24px;border-radius:8px}
+#guide{flex:none;display:flex;align-items:center;gap:5px;background:#fff27a;border-radius:99px;padding:2px 7px 2px 10px;font-size:13px;line-height:1.5;font-weight:900;white-space:nowrap}
 #guide svg{width:18px;height:18px;transition:transform .1s}
 #hTR{position:absolute;right:calc(10px + var(--sr));top:calc(10px + var(--st));display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:44vw}
 .mb{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(20,30,50,.16);font-size:13.5px}
@@ -85,11 +98,11 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 #speedo{position:absolute;right:calc(16px + var(--sr));bottom:calc(18px + var(--sb));display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
 #speedo b{font:900 44px/1 var(--f-d)}
 #speedo span{font-size:13px;letter-spacing:.06em}
-#raceHud{position:absolute;left:50%;top:calc(86px + var(--st));transform:translateX(-50%);display:flex;gap:8px}
+#raceHud{position:absolute;left:50%;top:calc(var(--boxb,90px) + 8px);transform:translateX(-50%);display:flex;gap:8px}
 #raceHud .chip{font:900 20px var(--f-d);padding:6px 14px}
 #raceHud small{font:700 12px var(--f-b);color:var(--ink-2)}
 #count{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 120px var(--f-d);color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.4);pointer-events:none}
-#toasts{position:absolute;left:50%;top:calc(150px + var(--st));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(420px,90vw)}
+#toasts{position:absolute;left:50%;top:calc(var(--boxb,100px) + 10px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(420px,90vw)}
 .toast{background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:tin .25s ease-out;text-align:center}
 .toast.gold{background:linear-gradient(90deg,#b8901f,#d8b04a);color:#fff}
 .toast.green{background:var(--green)}
@@ -97,6 +110,9 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 .float{position:absolute;font:900 18px var(--f-d);color:var(--green);text-shadow:0 1px 0 #fff,0 0 8px rgba(255,255,255,.9);pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%)}
 .float.gold{color:var(--gold-2)}
 #vipTag{display:none}
+
+/* today's jobs (../tycoon-jobs.js): a line in the box, and the Jobs tab */
+#hud,#panel{--tj-ink:var(--ink);--tj-dim:var(--ink-2);--tj-row:var(--card-2);--tj-font:var(--f-b)}
 
 /* panels */
 .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,22,38,.42);padding:max(12px,var(--st)) max(12px,var(--sr)) max(12px,var(--sb)) max(12px,var(--sl));touch-action:pan-y;z-index:5}
@@ -108,12 +124,15 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 #tabs button svg{width:17px;height:17px}
 #tabs button.on{background:var(--card-2);color:var(--ink)}
 #tabs button[disabled]{opacity:.35;cursor:default}
-#pClose{margin-left:auto;position:sticky;right:0;background:#fff!important;box-shadow:-10px 0 10px #fff;border-radius:12px 12px 0 0!important}
-@media (min-width:701px) and (min-height:501px){#tabs{flex-wrap:wrap;overflow:visible;row-gap:0}#tabs button{padding:9px 10px}}
+#tabs button.alert::after{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red)}
+#pClose{margin-left:auto;position:sticky;right:0;background:#fff!important;box-shadow:-10px 0 10px #fff,12px 0 0 #fff;border-radius:12px 12px 0 0!important}
+/* on a computer the menu window is as tall on every tab, so the tabs stay under the pointer */
+@media (min-width:701px) and (min-height:501px){#panel:not(.look) .card{height:min(660px,100%);width:min(960px,100%)}#tabs{flex-wrap:wrap;overflow:visible;row-gap:0}#tabs button{padding:9px 9px}}
 #tabs button.ico{padding:9px 9px}#tabs button.ico svg{width:19px;height:19px}
 #pBody{padding:14px 16px 18px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--card-2);flex:1}
 .sec{margin:0 0 14px}
 .sec>h3{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sec>h3{flex-wrap:wrap}
 .sec>h3 small{font:700 12.5px var(--f-b);color:var(--ink-2)}
 .row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 11px;margin-bottom:6px}
 .row .grow{flex:1;min-width:0}
@@ -153,6 +172,12 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 textarea{width:100%;min-height:70px;border-radius:12px;border:1px solid var(--line);padding:8px;font:12px monospace}
 input[type=range]{width:160px;accent-color:var(--ink)}
 #title .card{width:min(480px,100%)}
+/* Customize: the panel moves aside so the car stays in view */
+#panel.look{background:none;justify-content:flex-end;align-items:stretch}
+#panel.look .card{width:min(430px,48vw)}
+body.studio :is(#till,#found,#boosts,#hObj,#guide,#prompt,#mAd,#mBoost,#touch,#mHint){visibility:hidden}
+#panel.look #tabs{flex-wrap:nowrap;overflow-x:auto}
+@media (max-width:700px) and (orientation:portrait){#panel.look{align-items:flex-end}#panel.look .card{width:100%;max-height:56%}}
 #title .hero{background:linear-gradient(135deg,#1d2b44,#2d4a76 60%,#d8b04a);color:#fff;padding:22px 20px 18px}
 #title .hero h1{font-size:46px;line-height:1}
 #title .hero p{margin:6px 0 0;color:#dfe8f5}
@@ -200,29 +225,17 @@ body.touch #speedo b{font-size:32px}
 @keyframes cpop{0%{transform:scale(.7)}60%{transform:scale(1.15)}}
 #till{background:linear-gradient(180deg,#fff6c4,#ffe27a);border-color:#fff;animation:tillp 1.2s ease-in-out infinite}
 @keyframes tillp{50%{transform:scale(1.05)}}
-#goal{flex-direction:column;align-items:stretch;gap:3px;padding:6px 12px 6px;min-width:250px;border-radius:16px;background:linear-gradient(180deg,#ffffff,#eef9ff)}
-#goal .gt{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:900}
-#goal .gt b{color:#2f8cff}
-#goal .bar{height:10px;background:#dfeaf5}
-#goal .bar i{background:linear-gradient(90deg,#3cc8ff,#2f8cff 60%,#9a4dff);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
-#goal.full .bar i{background:linear-gradient(90deg,#3ce07a,#ffd21f);animation:glow 1s ease-in-out infinite}
-@keyframes glow{50%{filter:brightness(1.25)}}
-#obj{gap:3px;min-width:250px}
-#objList .o.cur{font-size:15px}
-#obj .k{color:#9a4dff}
-#objList{display:flex;flex-direction:column;gap:3px;width:100%}
-#objList .o{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25}
+#objList .o{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.2}
 #objList .o i{flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid #c9d2e0;background:#fff;display:inline-flex;align-items:center;justify-content:center;font:900 12px/1 var(--f-b);font-style:normal;color:#fff}
 #objList .o span{flex:1;min-width:0}
 #objList .o b{flex:none;color:#17a84f;font-size:13px}
-#objList .o.up{opacity:.55;font-size:12.5px}
+#objList .o b.pr{color:#2f8cff}
 #objList .o.done i{background:#17a84f;border-color:#17a84f;animation:tick .45s cubic-bezier(.3,1.8,.5,1)}
 #objList .o.done{color:#17a84f}
 #objList .o.done span{text-decoration:line-through}
 @keyframes tick{0%{transform:scale(.2)}60%{transform:scale(1.4)}}
 #obj.flash{animation:oflash .7s}
 @keyframes oflash{20%{background:#d9ffe2;transform:scale(1.05)}}
-#guide{background:#fff27a}
 .mb.boost2{background:linear-gradient(180deg,#ffb31f,#ff7a1a);border:2px solid #fff;color:#fff;font:900 15px var(--f-d);animation:bglow 1.6s ease-in-out infinite}
 .mb.boost2 b{font-size:17px}
 .mb.boost2 span{font:800 12px var(--f-b)}
@@ -288,12 +301,16 @@ body.touch #speedo b{font-size:32px}
 .row.staff .doing{color:#2f8cff;font-weight:800}
 .row.staff .acts{flex-direction:column;align-items:stretch}
 b.red,.ds b.red{color:#e8455b}
+.row.staff .cnt.free{color:#0b7a45;background:#d7f8e6;white-space:nowrap;display:inline-block}
 .row.staff .cnt{font:900 12.5px var(--f-b);color:var(--ink-2);background:var(--card-2);border-radius:99px;padding:1px 8px;margin-left:2px}
 .row.focus{border-color:#2fd384;box-shadow:0 0 0 2px rgba(47,211,132,.35)}
 .btn.dim{opacity:.55}
 .btn.buynow{background:linear-gradient(180deg,#3cf0a0,#14b870);min-height:32px;font-size:12.5px;padding:5px 10px}
 .row.staff.extra{background:linear-gradient(90deg,#eafff3,#fff);border-color:rgba(47,211,132,.45)}
 .btn.crew{background:#fff;color:#14935a;border:2px dashed #2fd384;min-height:32px;font-size:12.5px;padding:4px 10px}
+.row.staff .ds+.ds{margin-top:1px}
+/* a narrow screen: a helper's words get the whole width, their buttons sit in a row under them */
+@media (max-width:700px){.row.staff{flex-wrap:wrap}.row.staff .grow{flex:1 1 60%}.row.staff .acts.col{flex:1 1 100%;flex-direction:row;justify-content:flex-end;align-items:center}}
 .maxed{font:900 12px var(--f-b);color:#9a4dff;text-transform:uppercase;letter-spacing:.06em;text-align:center}
 .acts.col{display:flex;flex-direction:column;align-items:stretch;gap:5px;flex:none}
 .mb.adb{gap:5px;background:linear-gradient(180deg,#7a5cff,#d13fb5);border:2px solid #fff;color:#fff;font:900 13px var(--f-b)}
@@ -306,30 +323,29 @@ b.red,.ds b.red{color:#e8455b}
 .btn.adw{background:linear-gradient(180deg,#7a5cff,#d13fb5);color:#fff}
 @media (max-width:1000px){.mb.adb .left{display:none}}
 @media (max-width:700px),(max-height:500px){.mb.adb b{font-size:12px}.mb.adb{padding:0 7px;gap:3px}}
+@media (max-height:500px){.mb.adb .tv{display:none}}
 @media (max-width:1000px){.mb .l{display:none}.mb{padding:0 9px}}
+@media (max-width:1240px){#obj{min-width:0}#gRow{font-size:12.5px}}
 @media (max-width:700px){
   #hTR .mb[data-tab=biz]{display:none}
-  #objList .o.up{display:none}
-  #goal,#obj{min-width:0}
+  #obj{min-width:0}
   #banner .b1{font-size:40px}
   #hObj{top:calc(54px + var(--st));max-width:calc(100vw - 24px - var(--sl) - var(--sr))}
   #hTL{max-width:62vw}
   #cash{font-size:22px;min-width:132px}
-  #toasts{top:calc(190px + var(--st))}
-  #raceHud{top:calc(130px + var(--st))}
   .keep{grid-template-columns:1fr}
 }
 /* phone upright: objective below the money; phone sideways: everything small */
 @media (orientation:portrait) and (max-width:700px){
   #hTR{flex-direction:column;align-items:flex-end;max-width:none}
   #mAll{order:-2}#hTR .mb[data-tab=staff]{order:-1}
+  #mAd{margin-top:30px}   /* below the cash card, which grows with the numbers and the longer Spanish level names */
   #hObj{top:auto;bottom:calc(160px + var(--sb));width:calc(100vw - 24px - var(--sl) - var(--sr));max-width:420px}
-  #hObj #goal,#hObj #obj{width:100%}
-  #guide{display:none!important}
+  #obj{width:100%;padding:7px 11px 8px}
   body:not(.touch) #hObj{bottom:calc(84px + var(--sb))}
   body.touch.drive #hObj{bottom:calc(192px + var(--sb))}
-  body.touch #prompt{bottom:calc(300px + var(--sb))}
-  body:not(.touch) #prompt{bottom:calc(224px + var(--sb))}
+  body.touch.drive.canact #hObj{left:calc(12px + var(--sl));transform:none;width:calc(100vw - 112px - var(--sl) - var(--sr))}   /* beside the Use button at a race's start */
+  body #prompt,body.touch #prompt{bottom:calc(var(--boxt,240px) + 10px)}   /* over the box, however tall it is */
   #toasts{top:36%}
   #raceHud{top:calc(172px + var(--st))}
   body.touch #speedo{top:calc(186px + var(--st))}
@@ -340,24 +356,25 @@ b.red,.ds b.red{color:#e8455b}
   #cash{min-width:118px}
   #repName,#repB{display:none}
   #hTR .mb[data-tab=biz]{display:none}
-  #hObj{max-width:40vw;gap:4px}
-  #obj{padding:4px 10px 5px}
-  #obj .k{display:none}
+  #hObj{max-width:40vw}
+  #hTR{max-width:62vw}
+  #obj{padding:4px 9px 5px;gap:3px}
+  #goal,#jRow{padding-top:3px}
   #objList .o{font-size:12.5px}
-  #objList .o.up{display:none}
-  #goal{padding:3px 10px;min-width:0}
-  #goal .gt{font-size:12px}
-  #goal .bar{height:7px}
-  #guide{display:none!important}
+  #gRow{font-size:12px}
+  #goal .bar{height:5px;margin-top:2px}
+  #guide{font-size:12px;padding:0 5px 0 8px}
+  #jobLn{font-size:12px;min-height:22px}
   #combo b{font-size:16px}
-  #toasts{top:calc(118px + var(--st))}
   #banner .b1{font-size:34px}
   #banner .b2{font-size:14px}
-  #title .hero h1{font-size:38px}
+  #title .hero h1{font-size:34px}
+  #title .hero{padding:12px 20px 10px}
+  #title .mini p{margin:0;font-size:13.5px;line-height:1.35}
   .mb{height:32px}
   #tStick{width:104px;height:104px;bottom:calc(12px + var(--sb))}
   #tAct{width:72px;height:72px;bottom:calc(14px + var(--sb))}
-  #tJump{right:calc(100px + var(--sr));bottom:calc(10px + var(--sb));width:52px;height:52px}
+  #tJump{right:calc(100px + var(--sr));bottom:calc(10px + var(--sb));width:52px;height:52px;font-size:10px}
   #tGas{width:70px;height:70px;bottom:calc(14px + var(--sb))}
   #tBrake{right:calc(98px + var(--sr));bottom:calc(10px + var(--sb));width:56px;height:56px}
   #tExit{bottom:calc(96px + var(--sb));width:46px;height:46px}
@@ -366,17 +383,21 @@ b.red,.ds b.red{color:#e8455b}
   body.drive.canact #tAct{bottom:calc(150px + var(--sb));width:54px;height:54px}
   body.touch #prompt{bottom:calc(84px + var(--sb))}
   body.touch #speedo{top:calc(56px + var(--st))}
-  #raceHud{top:calc(56px + var(--st))}
   #raceHud .chip{font-size:16px}
   #count{font-size:80px}
 }
+/* a small phone sideways: the buttons fill the top row, so the goal goes under it, wide enough for two lines */
+@media (max-height:500px) and (max-width:780px){#hObj{top:calc(54px + var(--st));max-width:min(340px,calc(100vw - 340px))}}
 @media (prefers-reduced-motion:reduce){.toast,#cash.pop,#till,.mb.boost2,.mb.gem::after,#banner.in,#combo,#play,#title .hero .burst{animation:none}}
 /* ---- the Founder chip, income shares, the Founder card and the founding ceremony */
 #found{pointer-events:auto;cursor:pointer;border:2px solid #fff;background:linear-gradient(180deg,#ffd84a,#ff9a1f);color:#5a2a00;font:900 13.5px var(--f-b);gap:6px;padding:5px 12px;animation:fpulse 1.6s ease-in-out infinite}
 #found i{font-style:normal;font-size:15px;color:#fff;text-shadow:0 1px 0 rgba(150,70,0,.6)}
 #found.hot{background:linear-gradient(180deg,#ff8ae0,#9a4dff);color:#fff}
 @keyframes fpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-body.bn #toasts{top:58%}
+body.racing #hObj #obj{width:auto;min-width:0;padding:5px 8px}
+body.racing #toasts{top:calc(var(--boxb,90px) + 56px)}   /* under the race clock */
+@media (orientation:portrait) and (max-width:700px){body #toasts,body.racing #toasts{top:36%}}
+body.bn #toasts,body.bn.racing #toasts{top:58%}
 .inc{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid var(--line,#e6e9f2);border-radius:14px;padding:10px 12px}
 .inc .ir{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr auto 46px;gap:10px;align-items:center;font-size:13.5px}
 .inc .ir .n{font-weight:800;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -431,12 +452,14 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
       <div id="boosts" data-noi18n></div>
     </div>
     <div id="hObj">
-      <div class="chip" id="obj"><div class="k"><span>Next step</span><span id="objN" data-noi18n></span></div><div id="objList" data-noi18n></div></div>
-      <div class="chip" id="goal" hidden data-noi18n><div class="gt"><span id="goalX"></span><b id="goalP">0%</b></div><div class="bar"><i id="goalBar"></i></div></div>
-      <div class="chip" id="guide" hidden data-noi18n><svg viewBox="0 0 24 24" id="gArr"><path d="M12 2l7 18-7-4-7 4z" fill="#1d2b44"/></svg><span id="gTxt"></span></div>
+      <div class="chip" id="obj" data-noi18n>
+        <div id="objRow"><div id="objList"></div><div id="guide" hidden><span id="gTxt"></span><svg viewBox="0 0 24 24" id="gArr"><path d="M12 2l7 18-7-4-7 4z" fill="#1d2b44"/></svg></div></div>
+        <div id="goal" hidden><div id="gRow"><span id="goalX"></span><b id="goalP">0%</b></div><div class="bar"><i id="goalBar"></i></div></div>
+        <div id="jRow" hidden><button id="jobLn" class="tj-line" type="button" title="Today's jobs (J)" data-no-ad-refresh hidden></button></div>
+      </div>
     </div>
     <div id="hTR">
-      <button class="mb adb" id="mAd" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 1 hour" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><b>2x for 1 h</b><span class="ad-tag">AD</span><span class="left" data-ad-left data-noi18n></span></button>
+      <button class="mb adb" id="mAd" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 3 minutes" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><b>2x for 3 min</b><span class="ad-tag">AD</span><span class="left" data-ad-left data-noi18n></span></button>
       <button class="mb boost2" id="mBoost" data-tycoon-shop="boost" hidden type="button" title="Double your income"><b>2x</b><span id="mBoostT" data-noi18n></span></button>
       <button class="mb gem" id="mShop" data-tycoon-shop hidden type="button" title="Shop"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linejoin="round"/></svg><span class="l">Shop</span></button>
       <button class="mb" data-tab="biz" type="button" title="Business (B)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="#1d2b44" stroke-width="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2" fill="none" stroke="#1d2b44" stroke-width="2"/></svg><span class="l">Business</span><span class="dot"></span></button>
@@ -475,6 +498,7 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
         <button data-tab="deal" type="button">Dealer</button>
         <button data-tab="resto" type="button">Restore</button>
         <button data-tab="cust" type="button">Customize</button>
+        <button data-tab="jobs" type="button">Jobs</button>
         <button data-tab="con" type="button">Contracts</button>
         <button data-tab="found" type="button">Founder</button>
         <button id="tShop" data-tycoon-shop hidden type="button">Shop</button>
@@ -490,7 +514,7 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
 
   <div class="overlay" id="title">
     <div class="card">
-      <div class="hero"><div class="burst"></div><h1>Idle Garage Tycoon</h1><p>Start with a rusty two-bay garage and one old hatchback. Build it into a hypercar empire.</p></div>
+      <div class="hero"><div class="burst"></div><h1>Idle Garage Tycoon</h1><p>Start with a rusty one-bay garage and one old hatchback. Build it into a hypercar empire.</p></div>
       <div class="mini">
         <div class="keys kbonly"><kbd>W A S D</kbd> walk or drive · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump / drift · <kbd>E</kbd> use, hold to work · <kbd>F</kbd> leave a car · <kbd>R</kbd> reset car · move the mouse to look · <kbd>Tab</kbd> hold for the cursor · <kbd>B</kbd> business · <kbd>C</kbd> cars</div>
         <p>Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.</p>
@@ -509,6 +533,8 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
 <script src="../tycoon-shop.js"></script>
 <script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
+<script src="../tycoon-jobs.js"></script>
+<script src="js/jobs.js"></script>
 <script src="js/core.js"></script>
 <script src="js/models.js"></script>
 <script src="js/world.js"></script>

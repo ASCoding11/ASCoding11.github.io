@@ -24,7 +24,8 @@ const { THREE, store, emit, FXS, FXG, hiQ, glowBurst } = X;
 const BF = window.BlockFits(THREE);
 const cos = () => window.BackRoomCosmetics || null;   // the names: fetched only for a player who may open the Wardrobe
 const GAME = 'spire', TAU = Math.PI * 2;
-const items = slot => cos() ? cos().gameItems(GAME, slot) : [];
+const items = slot => cos() ? (window.GameShop ? GameShop.mine(cos().gameItems(GAME, slot)) : cos().gameItems(GAME, slot)) : [];   // while the shop is open, only what this player has won (../gameshop.js)
+const can = (slot, no) => !window.GameShop || GameShop.has(slot, no);
 const CHEERS = 4;
 const okO = n => Number.isInteger(n) && n > 0 && BF.has(n), okC = n => Number.isInteger(n) && n > 0 && n <= CHEERS;
 
@@ -50,7 +51,7 @@ function dress(av, kit, color) {
     av.__wrWrapped = true;
     const sc = av.setColor, sh = av.setHat;
     av.setColor = function (c) { sc.call(av, c); if (av.__wr && av.__wr.o) BF.dress(av, av.__wr.o, c); };
-    av.setHat = function (id, f) { sh.call(av, id, f); if (av.__wr && av.__wr.o) BF.dress(av, av.__wr.o, av.color, { layer: av.layer }); hatVis(av); };
+    av.setHat = function (id, f) { sh.call(av, id, f); hatVis(av); };
   }
   BF.dress(av, o, color || av.color, { layer: av.layer });
   hatVis(av);
@@ -90,7 +91,7 @@ function openPanel() {
       { id: 'o', name: TX('Outfits'), items: items('outfit'), back: true, drawNone: true, noneName: TX('Your climber'), noneDesc: TX('Your own colour and hat.'), draw: (no, cv, back) => BF.icon(no, X.color, back, 96, cv) },
       { id: 'c', name: TX('Celebrations'), items: items('cheer'), drawNone: true, noneName: TX('Usual confetti'), noneDesc: TX('The confetti everyone gets.'), draw: (no, cv) => window.BlockFits.cheerIcon(no, cv, X.color) }
     ],
-    worn: slot => look[slot],
+    worn: slot => can(slot === 'o' ? 'outfit' : 'cheer', look[slot]) ? look[slot] : 0,
     pick(slot, no) {
       look[slot] = no; save(); X.changed();
       if (slot === 'c' && no) { const m = X.me; if (m) cheer(look, m.x, m.y + 1.5, m.z, 70, X.color); }
@@ -105,7 +106,7 @@ function menu(on) {
   if (!on) { if (b) b.parentNode.remove(); if (panel) panel.close(); return; }
   if (b) return;
   const row = document.createElement('div'); row.className = 'wrrow';
-  row.innerHTML = '<button class="btn sm alt" id="wrBtn" type="button"></button><span class="wrcap"></span>';
+  row.innerHTML = '<button class="btn sm alt" id="wrBtn" type="button"></button><span class="wrcap gs-cap"></span>';
   row.querySelector('#wrBtn').textContent = TX('Wardrobe'); row.querySelector('.wrcap').textContent = TX('Captains only');
   const st = document.createElement('style'); st.textContent = '.wrrow{display:flex;align-items:center;gap:8px;margin-top:10px}.wrrow .wrcap{font-size:11px;font-weight:900;background:#ffcf3d;border:2px solid var(--ink,#18163a);border-radius:999px;padding:1px 7px}';
   row.appendChild(st);
@@ -113,6 +114,6 @@ function menu(on) {
   at.parentNode.insertBefore(row, at.nextSibling);
   row.querySelector('#wrBtn').onclick = openPanel;
 }
-return { kitOf, kitStr, mine: () => (look.o || look.c ? { o: look.o, c: look.c } : null), dress, cheer, menu, open: openPanel, get look() { return look; }, BF };
+return { kitOf, kitStr, mine: () => { const o = can('outfit', look.o) ? look.o : 0, c = can('cheer', look.c) ? look.c : 0; return o || c ? { o, c } : null; }, dress, cheer, menu, open: openPanel, get look() { return look; }, BF };
 };
 })();

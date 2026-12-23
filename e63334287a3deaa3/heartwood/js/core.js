@@ -34,13 +34,21 @@
  * number of seeds. Seeds buy the Legacy upgrades (data.js D.LUP), which also last for good.
  *
  * SHOP HOOKS (tycoon-shop.js):
- *   setPerks({x2, auto, speed, storage, offline, tool, mega, crew1..3})  not saved; set on each load. x2: sales x2. auto: the counter
- *       banks itself and output piles fly to you from further away. speed: helpers, machines and your axe 1.5x, your
- *       boots 1.2x. storage: your stack, helpers' loads and every pile x2. offline: away pay at 100% for up to 6 h (else 50% for up to 3 h).
- *       tool: the Golden Axe, hits x2. mega: Mega Profits, sales x2 again (x4 with x2). crew1-3: Extra Hands, each +1 to
- *       every hire's max (padMax; lumberjacks per grove, carriers, forklift drivers, the foreman). Other keys are ignored.
+ *   setPerks({x2, auto, speed, storage, offline, tool, mega, crew1..3})  not saved; set on each load; the numbers are
+ *       D.PERK. x2: sales x2. auto: the counter banks itself, output piles fly to you from further away, customers tip.
+ *       speed: helpers, machines and your axe 1.5x, your boots 1.2x, trees grow back 1.5x as fast. storage: your stack,
+ *       helpers' loads and every pile x2, sales +20%. offline: away pay at 100% for up to 6 h (else 50%
+ *       for up to 3 h). tool: Golden Axes for the whole camp: hits x2, and every 4th tree gives logs worth double. mega:
+ *       Mega Profits, sales x2 again (x4 with x2). crew1-3: Extra Hands, each a free extra helper of every kind already
+ *       hired (extraOf; lumberjacks per grove, carriers, forklift drivers, the foreman; the extra lumberjacks keep to the best wood) and sales +20%. Other keys are ignored.
+ *       Trees are what limits a grown camp, so more hands or bigger loads alone soon add nothing: every pass has a part
+ *       that counts at every stage (measured: README, Tycoon perks).
  *   addBoost(id, mult, seconds)   a timed sales boost (saved, ticks in real time and while away; same id extends).
- *   cashFor(seconds)              seconds x max(real income/s, 0.5 + lifetime earnings / 3000).
+ *   cashFor(seconds)              seconds x this camp's average income over its last five minutes of play (S.inc, saved, so
+ *                                 the figure on a cash pack barely moves while it is read); never under 0.5 a second. A new
+ *                                 camp starts it from nothing.
+ *   settled()                     past the first minutes (the forest is open, or this isn't the first camp): ads and Buy
+ *                                 now are not offered before.
  *   grant(cash, why)              adds cash only (not to this run's earnings, so it never inflates Legacy).
  *   skipTime(seconds)             the away calculation at 100%, paid now, returns the summary.
  *   redeem(id, fn)                runs fn once per receipt id, ever (the last 200 ids are kept in the save).
@@ -49,6 +57,8 @@
   'use strict';
   var T = root.Tycoon || (typeof require === 'function' ? require('../../tycoon.js') : null);
   var D = (root.HW && root.HW.DATA) || (typeof require === 'function' ? require('./data.js') : null);
+  var Daily = root.TycoonJobs || (typeof require === 'function' ? require('../../tycoon-jobs.js') : null), Jobs = root.HWJobs || (typeof require === 'function' ? require('./jobs.js') : null);
+  var House = root.HWHouse || (typeof require === 'function' ? require('./house.js') : null);
   var DT = 0.1, KIND_ORDER = ['log', 'plank', 'furn'];
   var EXTRA_KIND = { jack: 1, carry: 1, fork: 1, boss: 1 };   // hires an Extra Hands pass adds one more of
 
@@ -64,6 +74,8 @@
     var S, H = [], ev = [], perks = { x2: false, auto: false, speed: false, storage: false, offline: false, tool: false, mega: false, crew1: false, crew2: false, crew3: false };
     var offlineMode = false, offTally = 0, offBase = 0, revBuckets = [], revAcc = 0, revT = 0, autoT = 0, woodRev = {};
     core.ev = ev;
+    // the jobs of the day hear every event the moment it happens (js/jobs.js)
+    Object.defineProperty(ev, 'push', { value: function (e) { if (core.jobs) core.jobs.hear(e); return Array.prototype.push.call(ev, e); } });
     core.spOf = spOf;
     core.H = H;
 
@@ -75,10 +87,14 @@
         p: { x: D.PLAYER.start[0], z: D.PLAYER.start[1], vx: 0, vz: 0, fx: 0, fz: 1, stack: [], sw: 0, xt: 0, pad: '', padT: 0, chop: -1 },
         trees: D.TREES.map(function (t) { return { st: 0, hp: D.SPECIES[t.sp].hp, left: 0, t: 0 }; }),
         pads: {}, sts: {}, boosts: {},
-        stats: { sold: 0, felled: 0, logs: 0, pads: 0, banked: 0, woken: 0, served: 0 },
+        stats: { sold: 0, felled: 0, logs: 0, pads: 0, banked: 0, woken: 0, served: 0, orders: 0 },
         tut: 0, lastSeen: 0, redeemed: [], playTime: 0, tips: 0,
         mk: { stock: [], n: 0, line: D.SHOP.start, t: 0, sv: 0 },
-        set: { q: '', sfx: 0.8, mus: 0.45, sci: false }
+        ord: null,   // the big order (D.ORDER): { w: whose, n: pieces, got, t: seconds of play it has taken, pay }
+        bal: D.BAL, lg0: 0, inc: 0, incT: 0,   // which price list this save was made with (see oldPrices), Legacy already earned under the old one, average income and the seconds behind it
+        jobs: null,   // today's three jobs (../tycoon-jobs.js); null = new today
+        th: null,     // the treehouse (house.js); null = not begun
+        set: { q: '', sfx: 0.8, mus: 0.45, mute: false, sci: false }
       };
       for (var k in D.STATIONS) s.sts[k] = { inq: [], out: [], t: 0 };
       return s;
@@ -86,7 +102,8 @@
     core.reset = function (keepLegacy) {
       var old = S;
       S = fresh();
-      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips'].forEach(function (k) { S[k] = old[k]; });
+      if (keepLegacy && old) ['life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'lastT', 'set', 'redeemed', 'boosts', 'playTime', 'tut', 'tips', 'jobs', 'th'].forEach(function (k) { S[k] = old[k]; });
+      if (keepLegacy && old && old.pads.lodge) S.pads.lodge = { lv: old.pads.lodge.lv, paid: 0 };   // the Great Lodge stands for good
       core.S = S; woodRev = {};
       H.length = 0; syncHelpers(true); lineUp();
       return S;
@@ -105,14 +122,16 @@
     core.load = function (o) {
       var f = fresh();
       if (!o || typeof o !== 'object') { core.reset(false); return false; }
-      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'tut', 'lastSeen', 'playTime', 'tips', 'runT', 'lastT'].forEach(function (k) { f[k] = num(o[k], f[k]); });
+      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'tut', 'lastSeen', 'playTime', 'tips', 'runT', 'lastT', 'lg0', 'inc', 'incT'].forEach(function (k) { f[k] = num(o[k], f[k]); });
       f.legacy = Math.floor(f.legacy); f.tut = Math.floor(f.tut); f.tips = Math.floor(f.tips) & 255;
       // seeds came after Legacy: a save from before them gets one for every point it has earned
       f.seeds = Math.floor(typeof o.seeds === 'number' ? num(o.seeds, 0) : f.legacy);
       if (o.lup && typeof o.lup === 'object') D.LUP.forEach(function (u) { var lv = Math.min(u.max, Math.floor(num(o.lup[u.id], 0))); if (lv > 0) f.lup[u.id] = lv; });
       if (o.stats && typeof o.stats === 'object') for (var j in f.stats) f.stats[j] = num(o.stats[j], 0);
-      if (o.set && typeof o.set === 'object') { f.set.q = /^(low|medium|high)$/.test(o.set.q) ? o.set.q : ''; f.set.sfx = Math.min(1, num(o.set.sfx, 0.8)); f.set.mus = Math.min(1, num(o.set.mus, 0.45)); f.set.sci = !!o.set.sci; }
+      if (o.set && typeof o.set === 'object') { f.set.q = /^(low|medium|high)$/.test(o.set.q) ? o.set.q : ''; f.set.sfx = Math.min(1, num(o.set.sfx, 0.8)); f.set.mus = Math.min(1, num(o.set.mus, 0.45)); f.set.mute = o.set.mute === true; f.set.sci = !!o.set.sci; }
       if (o.boosts && typeof o.boosts === 'object') for (var b in o.boosts) { var x = o.boosts[b]; if (x && num(x.t, 0) > 0 && num(x.mult, 0) > 0) f.boosts[b] = { mult: x.mult, t: x.t }; }
+      if (o.ord && typeof o.ord === 'object' && num(o.ord.n, 0) >= 1) f.ord = { w: Math.floor(num(o.ord.w, 0)) % D.ORDER.who.length, n: Math.min(D.ORDER.max, Math.floor(o.ord.n)), got: Math.floor(num(o.ord.got, 0)), t: num(o.ord.t, 0), pay: num(o.ord.pay, 0) };
+      f.jobs = Daily.clean(o.jobs); f.th = House.clean(o.th);
       if (Array.isArray(o.redeemed)) f.redeemed = o.redeemed.filter(function (s) { return typeof s === 'string'; }).slice(-200);
       if (o.pads && typeof o.pads === 'object') D.PADS.forEach(function (p) {
         var v = o.pads[p.id]; if (!Array.isArray(v)) return;
@@ -120,41 +139,62 @@
         var lv = Math.min((p.max || 1) + (EXTRA_KIND[p.kind] ? D.EXTRA : 0), Math.floor(num(v[0], 0))), paid = num(v[1], 0);
         if (lv > 0 || paid > 0) f.pads[p.id] = { lv: lv, paid: Math.min(paid, padCostAt(p, lv)) };
       });
-      S = f; core.S = S;
+      S = f; core.S = S; revBuckets.length = 0; revAcc = 0;
+      if (!(o.bal >= 2)) oldPrices();
+      // Bigger Yards may not be on yet when a save loads (signed out, a new browser): keep what its double piles held
+      var full = 2 / storeMult();
       if (o.p && typeof o.p === 'object') {
         var px = o.p.x, pz = o.p.z;
         if (typeof px === 'number' && typeof pz === 'number' && isFinite(px) && isFinite(pz) && walkable(px, pz)) { f.p.x = px; f.p.z = pz; }
-        f.p.stack = items(o.p.stack, stackCap());
+        f.p.stack = items(o.p.stack, stackCap() * full);
       }
       if (Array.isArray(o.trees)) o.trees.forEach(function (t, i) {
         if (!f.trees[i] || !Array.isArray(t)) return;
         var sp = D.SPECIES[D.TREES[i].sp], st = Math.floor(num(t[0], 0));
         if (!(st >= 0 && st <= 2)) st = 0;
-        f.trees[i] = { st: st, hp: Math.max(0, Math.min(sp.hp, num(t[1], sp.hp))), left: Math.min(sp.logs, Math.floor(num(t[2], 0))), t: Math.min(sp.regrow, num(t[3], 0)) };
+        f.trees[i] = { st: st, hp: Math.max(0, Math.min(sp.hp, num(t[1], sp.hp))), left: Math.min(sp.logs, Math.floor(num(t[2], 0))), t: Math.min(sp.regrow, num(t[3], 0)), g: t[4] === 1 ? 1 : 0 };
         if (st === 0 && !f.trees[i].hp) f.trees[i].hp = sp.hp;
         if (st === 1 && !f.trees[i].left) { f.trees[i].st = 2; f.trees[i].t = sp.regrow; }
       });
       if (o.sts && typeof o.sts === 'object') for (var k in D.STATIONS) {
         var so = o.sts[k]; if (!so || typeof so !== 'object') continue;
         var sd = D.STATIONS[k];
-        f.sts[k] = { inq: items((so.inq || []).map(function (v) { return [sd.from, v]; }), stCap(k)).map(function (it) { return it[1]; }).sort(byNum),
-                     out: items((so.out || []).map(function (v) { return [sd.to, v]; }), stOutCap(k)).map(function (it) { return it[1]; }).sort(byNum), t: 0 };
+        f.sts[k] = { inq: items((so.inq || []).map(function (v) { return [sd.from, v]; }), stCap(k) * full).map(function (it) { return it[1]; }).sort(byNum),
+                     out: items((so.out || []).map(function (v) { return [sd.to, v]; }), stOutCap(k) * full).map(function (it) { return it[1]; }).sort(byNum), t: 0 };
       }
       if (o.mk && typeof o.mk === 'object') {
         f.mk.n = Math.max(0, Math.floor(num(o.mk.n, 0))); f.mk.line = Math.max(0, Math.min(D.SHOP.lineMax, Math.floor(num(o.mk.line, D.SHOP.start))));
         f.mk.sv = Math.max(0, Math.min(0.99, num(o.mk.sv, 0))); f.mk.stock = items(o.mk.stock, D.SHOP.stock * 2).sort(byWorth);
       }
       H.length = 0; syncHelpers(true); lineUp();
+      // what each helper was carrying (hl: [role, grove, number, load])
+      if (Array.isArray(o.hl)) o.hl.forEach(function (v) {
+        if (!Array.isArray(v)) return;
+        H.forEach(function (h) { if (h.role === v[0] && h.grove === v[1] && h.n === v[2] && LOADS[h.role]) h.carry = items(v[3], helperCap() * full * (h.role === 'fork' ? D.HELPER.forkCap : 1)); });
+      });
       return true;
     };
+    var LOADS = { jack: 1, carry: 1, fork: 1 };
+    // A save from before the December 2026 price list (D.OLDC): every pad it can already see keeps yesterday's price (the
+    // difference counts as paid in), and Legacy already earned in this camp is still there to take. Built pads stay built.
+    function oldPrices() {
+      D.PADS.forEach(function (p) {
+        var c = D.OLDC[p.id]; if (!c || !padVisible(p)) return;
+        var lv = padLv(p.id), now = padCostAt(p, lv), was = Math.ceil(c * Math.pow(p.g || 1, lv)), rec = S.pads[p.id] || (S.pads[p.id] = { lv: 0, paid: 0 });
+        if (now > was) rec.paid = Math.max(rec.paid, now - Math.max(0, was - rec.paid));
+      });
+      S.lg0 = S.run >= D.LEGACY.unit ? T.prestige(S.run, D.LEGACY.unit) : 0;
+      S.bal = D.BAL;
+    }
     core.save = function () {
       var o = {};
-      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed'].forEach(function (k) { o[k] = S[k]; });
+      ['cash', 'counter', 'run', 'life', 'legacy', 'legacyEver', 'prestiges', 'seeds', 'lup', 'runT', 'lastT', 'tut', 'lastSeen', 'playTime', 'tips', 'stats', 'set', 'boosts', 'redeemed', 'bal', 'lg0', 'inc', 'incT', 'ord', 'jobs', 'th'].forEach(function (k) { o[k] = S[k]; });
       o.p = { x: +S.p.x.toFixed(2), z: +S.p.z.toFixed(2), stack: S.p.stack.map(function (it) { return [it[0], it[1]]; }) };
-      o.trees = S.trees.map(function (t) { return [t.st, +t.hp.toFixed(2), t.left, +t.t.toFixed(1)]; });
+      o.trees = S.trees.map(function (t) { var a = [t.st, +t.hp.toFixed(2), t.left, +t.t.toFixed(1)]; if (t.g) a.push(1); return a; });
       o.pads = {}; D.PADS.forEach(function (p) { var v = S.pads[p.id]; if (v) o.pads[p.id] = [v.lv, v.paid]; });
       o.sts = {}; for (var k in S.sts) o.sts[k] = { inq: S.sts[k].inq.slice(), out: S.sts[k].out.slice() };
       o.mk = { stock: S.mk.stock.map(function (it) { return [it[0], it[1]]; }), n: S.mk.n, line: C.length, sv: +S.mk.sv.toFixed(2) };
+      o.hl = H.filter(function (h) { return h.carry.length; }).map(function (h) { return [h.role, h.grove, h.n, h.carry]; });
       return JSON.parse(JSON.stringify(o));
     };
 
@@ -172,10 +212,13 @@
       ev.push({ e: 'lup', id: id, lv: S.lup[id] });
       return true;
     };
-    // HELPER CAPS. Each hire (lumberjacks per grove, carriers, forklift drivers, the foreman) has a normal max; every
-    // Extra Hands pass from the shop (crew1-3) adds one more of each. Single posts (cashier, sawyer, carpenter) stay one.
+    // EXTRA HANDS (crew1-3): each pass is one more of every helper already hired on a pad (lumberjacks per grove, carriers,
+    // forklift drivers, the foreman), free and at once. Single posts (cashier, sawyer, carpenter) stay one. Until December
+    // 2026 a pass was only room for one more, paid in game cash: a camp that hired past the max that way keeps them all.
     function crewExtra() { return (perks.crew1 ? 1 : 0) + (perks.crew2 ? 1 : 0) + (perks.crew3 ? 1 : 0); }
-    function padMax(p) { return (p.max || 1) + (EXTRA_KIND[p.kind] ? crewExtra() : 0); }
+    function padMax(p) { return p.max || 1; }
+    function extraOf(id) { var p = PAD[id], lv = padLv(id); return EXTRA_KIND[p.kind] && lv ? Math.max(0, padMax(p) + crewExtra() - Math.max(lv, padMax(p))) : 0; }
+    core.extraOf = extraOf;
     core.padMax = function (id) { return PAD[id] ? padMax(PAD[id]) : 0; };
     core.baseMax = function (id) { return PAD[id] ? PAD[id].max || 1 : 0; };
     core.crewExtra = crewExtra;
@@ -202,7 +245,7 @@
     function crewLv() { return padLv('crew'); }
     function crewMult() { return (1 + D.HELPER.crewSpeed * crewLv()) * lupMult('crew'); }   // how fast helpers walk, chop and serve
     function helperSpeed() { return D.HELPER.speed * crewMult() * spdPerk(); }
-    function regrow(sp) { return sp.regrow / lupMult('roots'); }
+    function regrow(sp) { return sp.regrow / lupMult('roots') / (1 + D.UPG.nursery * padLv('nursery')) / (perks.speed ? D.PERK.grow : 1); }
     function helperCap() { return (D.HELPER.cap + crewLv() + D.HELPER.bagsPer * padLv('bags')) * storeMult(); }
     // a helper who is slacking right now (never while away: away pay counts everyone as working)
     function slacking(h) { return !offlineMode && h.slack > 0; }
@@ -211,8 +254,12 @@
     core.opWorking = opWorking; core.slacking = slacking;
     function legacyMult() { return 1 + D.LEGACY.per * S.legacy; }
     function paidMult() { var m = 1; for (var k in S.boosts) m *= S.boosts[k].mult; return m; }
-    function priceMult() { return (1 + D.UPG.price * padLv('price')) * legacyMult() * lupMult('fortune') * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1); }
-    function saleValue(it) { return it[1] * D.KINDS[it[0]].mult * priceMult() * paidMult(); }
+    function priceMult() { return (1 + D.UPG.price * padLv('price')) * (1 + D.UPG.kiln * padLv('kiln')) * legacyMult() * lupMult('fortune') * lodgeMult() * core.house.mult() * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.tip : 1) * (perks.storage ? D.PERK.yards : 1) * Math.pow(D.PERK.hands, crewExtra()); }
+    // THE GREAT LODGE: the building that is never finished. A floor at a time, each one +D.LODGE.per on every sale, and it
+    // stays up when a new camp starts.
+    function lodgeMult() { return 1 + D.LODGE.per * padLv('lodge'); }
+    core.lodgeMult = lodgeMult;
+    function saleValue(it) { return it[1] * D.KINDS[it[0]].mult * (it[0] === 'furn' ? 1 + D.UPG.carve * padLv('carve') : 1) * priceMult() * paidMult(); }
     function autoBank() { return perks.auto || padDone('cashier'); }
     core.padLv = padLv; core.padDone = padDone; core.areaOpen = areaOpen; core.stOpen = stOpen; core.treeOn = treeOn; core.padVisible = padVisible;
     core.padCost = function (id) { var p = PAD[id]; return padLv(id) >= padMax(p) ? Infinity : padCostAt(p, padLv(id)); };
@@ -248,6 +295,8 @@
       var out = [];
       for (var k in D.STATIONS) if (stOpen(k)) out.push(D.STATIONS[k].body);
       out.push(D.MARKET.body);
+      for (k in D.SHEDS) if (padLv(k) > 0) out.push(D.SHEDS[k]);
+      if (areaOpen('hills')) out.push(D.HOUSE.body);
       return out;
     }
     core.solids = solids;
@@ -311,16 +360,13 @@
       return moveToward(h, x, z, sp, dt);
     }
     // where helpers stand to hand things over, so they line up next to a spot instead of piling onto it:
-    // an arc round a machine's drop or pick-up spot (side: the angle of its middle), and a row beside the market shelf
+    // an arc round a machine's drop or pick-up spot (side: the angle of its middle), and a place of their own behind the truck
     function arcSpot(pt, k, n, side, fork) {
-      var a = fork ? side - (0.75 + 0.75 * k) : side + ((k % n) - (n - 1) / 2) * (2.4 / n), r = fork ? 2.3 : 1.3 + 0.55 * (Math.floor(k / n) % 2);
+      var a = fork ? side - (0.75 + 0.75 * k) : side + ((k % n) - (n - 1) / 2) * (2.4 / n), r = fork ? 2.3 : 1.3 + 0.55 * (Math.floor(k / n) % 3);   // (three rows: a full valley has 18 lumberjacks)
       return [pt[0] + Math.cos(a) * r, pt[1] + Math.sin(a) * r];
     }
-    function shelfSpot(h) {
-      if (h.role === 'fork') return [5.3 - 1.5 * Math.floor(h.n / 2), 5.9 + 1.7 * (h.n % 2)];
-      return [7.3 - 0.62 * (h.n % 5), 4.75 + 0.6 * (Math.floor(h.n / 5) % 2)];
-    }
-    core.shelfSpot = shelfSpot;
+    function shelfSpot(h) { var a = h.role === 'fork' ? D.SPOTS.dock : D.SPOTS.shelf; return a[h.n % a.length]; }
+    core.shelfSpot = shelfSpot; core.arcSpot = arcSpot;
 
     // ------------------------------------------------------------------ helpers (hired on pads)
     function spawnAt(w) {
@@ -346,13 +392,16 @@
     function nextSlack(h, first) { var r = first ? D.SLACK.first : D.SLACK.every; return (r[0] + (r[1] - r[0]) * hrand(h, 'every')) * slackEvery(); }
     function syncHelpers(quiet) {
       var want = [];
-      D.PADS.forEach(function (p) { if (p.kind === 'jack') for (var i = 0; i < padLv(p.id); i++) want.push({ role: 'jack', grove: p.grove, n: i }); });
+      D.PADS.forEach(function (p) { if (p.kind === 'jack') for (var i = 0; i < padLv(p.id) + extraOf(p.id); i++) want.push({ role: 'jack', grove: p.grove, n: i }); });
       if (padDone('sawyer')) want.push({ role: 'op', st: 'saw', n: 0, pad: 'sawyer' });
       if (padDone('crafter')) want.push({ role: 'op', st: 'shop', n: 0, pad: 'crafter' });
-      for (var c = 0; c < padLv('carry'); c++) want.push({ role: 'carry', n: c });
-      for (c = 0; c < padLv('fork'); c++) want.push({ role: 'fork', n: c, pad: 'fork' });
+      for (var c = 0; c < padLv('carry') + extraOf('carry'); c++) want.push({ role: 'carry', n: c });
+      for (c = 0; c < padLv('fork') + extraOf('fork'); c++) want.push({ role: 'fork', n: c, pad: 'fork' });
       if (padDone('cashier')) want.push({ role: 'cashier', n: 0 });
-      for (c = 0; c < padLv('foreman'); c++) want.push({ role: 'boss', n: c, pad: 'foreman' });
+      for (c = 0; c < padLv('foreman') + extraOf('foreman'); c++) want.push({ role: 'boss', n: c, pad: 'foreman' });
+      // helpers no longer wanted go (an Extra Hands pass switched off: a captain trying the game without passes)
+      var ids = {}; want.forEach(function (w) { ids[w.role + '|' + (w.grove || '') + '|' + (w.st || '') + '|' + w.n] = 1; });
+      for (var hi = H.length - 1; hi >= 0; hi--) if (!ids[H[hi].role + '|' + H[hi].grove + '|' + H[hi].st0 + '|' + H[hi].n]) H.splice(hi, 1);
       want.forEach(function (w) {
         for (var i = 0; i < H.length; i++) if (H[i].role === w.role && H[i].grove === (w.grove || '') && H[i].st0 === (w.st || '') && H[i].n === w.n) return;
         var at = spawnAt(w);
@@ -367,12 +416,13 @@
     // ------------------------------------------------------------------ trees
     function fell(i, by) {
       var tr = S.trees[i], sp = D.SPECIES[D.TREES[i].sp];
-      tr.st = 1; tr.hp = 0; tr.left = sp.logs; tr.t = 0.85;   // the logs can be picked up once it has fallen, bounced and popped
       S.stats.felled++;
-      ev.push({ e: 'fell', tree: i, by: by });
+      tr.st = 1; tr.hp = 0; tr.left = sp.logs; tr.t = 0.85;   // the logs can be picked up once it has fallen, bounced and popped
+      tr.g = perks.tool && S.stats.felled % D.PERK.goldEvery === 0 ? 1 : 0;                      // a golden one: logs worth double
+      ev.push({ e: 'fell', tree: i, by: by, gold: tr.g });
     }
     function takeLog(i) {
-      var tr = S.trees[i], v = D.SPECIES[D.TREES[i].sp].v;
+      var tr = S.trees[i], v = D.SPECIES[D.TREES[i].sp].v * (tr.g ? D.PERK.gold : 1);
       tr.left--;
       if (tr.left <= 0) { tr.st = 2; tr.t = regrow(D.SPECIES[D.TREES[i].sp]); }
       return ['log', v];
@@ -387,7 +437,7 @@
             // don't grow out of someone standing on the spot
             var t = D.TREES[i], P = S.p;
             if (!offlineMode && dist(P.x, P.z, t.x, t.z) < D.SPECIES[t.sp].r + 0.5) { tr.t = 0.5; continue; }
-            tr.st = 0; tr.hp = D.SPECIES[t.sp].hp; tr.t = 0;
+            tr.st = 0; tr.hp = D.SPECIES[t.sp].hp; tr.t = 0; tr.g = 0;
             ev.push({ e: 'grow', tree: i });
           }
         }
@@ -425,10 +475,24 @@
       if (offlineMode) { offTally += v; offBase += v / paidMult(); }
       else S.counter += v;
       S.run += v; S.life += v; S.stats.sold++;
+      if (!offlineMode && S.ord) S.ord.got++;
       revAcc += v;
       var wsp = spOf(it[1]); woodRev[wsp] = (woodRev[wsp] || 0) + v;
       if (!offlineMode) { var e = { e: 'sell', v: v, k: it[0], who: who }; e.sp = spOf(it[1]); if (info) { e.c = info.c; e.from = info.from; e.n = info.n; } ev.push(e); }
       return v;
+    }
+    // the next big order: what the last one's pace sells in D.ORDER.secs, never more than 3 times or less than a third of it
+    function newOrder(last) {
+      var O = D.ORDER, n = last ? last.n / Math.max(1, last.t) * O.secs : O.first;
+      if (last) n = Math.max(last.n / 3, Math.min(last.n * 3, n));
+      n = Math.max(O.min, Math.min(O.max, Math.round(n / 5) * 5));
+      return { w: last ? (last.w + 1) % O.who.length : 0, n: n, got: 0, t: 0, pay: Math.ceil(core.cashFor(O.pay)) };
+    }
+    function stepOrder(dt) {
+      if (!S.ord) { if (padDone('workshop')) S.ord = newOrder(null); return; }
+      S.ord.t += dt; if (S.ord.got < S.ord.n) return;
+      var o = S.ord; S.stats.orders++; S.ord = newOrder(o);
+      core.grant(o.pay, 'order'); ev.push({ e: 'order', w: o.w, n: o.n, pay: o.pay });
     }
     function bank(by) {
       if (offlineMode || !(S.counter > 0)) return 0;
@@ -449,6 +513,7 @@
     function serveTime(who) {
       var t = Math.pow(D.SHOP.tillPer, padLv('till')) / spdPerk();
       if (who < 0) return D.SHOP.serve * t;
+      if (who === CREW) return D.SHOP.cashServe * t / crewMult() / D.SHOP.crewServe;
       return D.SHOP.cashServe * t / crewMult() / hurry(H[who]);
     }
     function crand(id, salt) { var a = 2166136261, str = 'c' + id + salt; for (var i = 0; i < str.length; i++) { a ^= str.charCodeAt(i); a = Math.imul(a, 16777619); } a ^= a >>> 13; a = Math.imul(a, 0x5bd1e995); a ^= a >>> 15; return (a >>> 0) / 4294967296; }
@@ -463,8 +528,8 @@
     function customer(id, slot) {
       var furn = stOpen('shop') && crand(id, 'k') < D.SHOP.furnShare, r = furn ? D.SHOP.furn : D.SHOP.plank;
       var q = Math.max(1, Math.round((r[0] + (r[1] - r[0]) * crand(id, 'q')) * orderMult()));
-      var at = slot == null ? D.SHOP.spawn : D.SHOP.slots[slot];
-      return { id: id, k: furn ? 'furn' : 'plank', sp: pickWood(id), any: false, q: q, x: at[0] + (slot == null ? (crand(id, 'x') - 0.5) * 1.2 : 0), z: at[1], ok: slot != null, wait: 0, look: Math.floor(crand(id, 'l') * 1e6) };
+      var at = slot == null ? [D.SHOP.spawn[0] + D.SHOP.lanes[0], D.SHOP.spawn[1]] : D.SHOP.slots[slot];
+      return { id: id, k: furn ? 'furn' : 'plank', sp: pickWood(id), any: false, q: q, x: at[0] + (slot == null ? (crand(id, 'x') - 0.5) * 0.4 : 0), z: at[1], ok: slot != null, wait: 0, look: Math.floor(crand(id, 'l') * 1e6) };
     }
     // (re)build the line from the save: the last S.mk.line customers, standing in their places
     function lineUp() {
@@ -480,14 +545,18 @@
     // what the server can hand over of kind k (of wood sp, or any wood): your stack (when you serve) and the stock shelf
     function haveFor(k, who, sp) { return (who < 0 ? countKind(S.p.stack, k, sp) : 0) + countKind(S.mk.stock, k, sp); }
     function wantSp(f) { return f.any ? null : f.sp; }
-    // who serves right now: you on the Sell spot, else a cashier at their post (not slacking); -2 = nobody
+    // who serves right now: you on the Sell spot, else a cashier at their post (not slacking); -2 = nobody.
+    // Away, before a cashier is hired, the crew minds the counter (CREW) once there is a lumberjack to cut and a carrier
+    // to stock the shelf, at D.SHOP.crewServe of a cashier's pace: so helpers earn from the start, and a cashier still helps.
+    var CREW = 1e6;
     function server() {
       if (!offlineMode && inZone(S.p, D.MARKET.sell)) return -1;
       for (var i = 0; i < H.length; i++) { var h = H[i]; if (h.role === 'cashier' && h.at && !slacking(h)) return i; }
+      if (offlineMode && !padDone('cashier') && padDone('jack1') && padDone('carry')) return CREW;
       return -2;
     }
     function stepShop(dt) {
-      var mk = S.mk, sp = D.SHOP.walk;
+      var mk = S.mk, sp = D.SHOP.walk, road = [D.SHOP.road[0] + D.SHOP.lanes[0], D.SHOP.road[1]];
       // arrivals
       if (C.length < lineMax()) {
         mk.t += dt;
@@ -496,9 +565,9 @@
       // everyone walks up to their place in line
       for (var i = 0; i < C.length; i++) {
         var c = C[i], to = D.SHOP.slots[i];
-        if (c.z > D.SHOP.road[1] + 0.05) to = D.SHOP.road;   // still on the road up from the bridge
+        if (c.z > road[1] + 0.05) to = road;   // still on the road up from the bridge
         var dx = to[0] - c.x, dz = to[1] - c.z, d = Math.sqrt(dx * dx + dz * dz);
-        if (d <= sp * dt) { c.x = to[0]; c.z = to[1]; c.ok = to !== D.SHOP.road; } else { c.x += dx / d * sp * dt; c.z += dz / d * sp * dt; if (i === 0) c.ok = false; }
+        if (d <= sp * dt) { c.x = to[0]; c.z = to[1]; c.ok = to !== road; } else { c.x += dx / d * sp * dt; c.z += dz / d * sp * dt; if (i === 0) c.ok = false; }
       }
       var f = C[0], who = server();
       if (!f || !f.ok || who === -2) return;
@@ -551,6 +620,7 @@
       }
       if (inZone(P, D.MARKET.sell)) return { kind: 'sell' };
       if (inZone(P, D.MARKET.cash)) return { kind: 'cash' };
+      if (core.house.wants() && inZone(P, D.HOUSE.drop)) return { kind: 'house' };
       return null;
     }
     core.zoneAt = function () { return zoneAt(S.p); };
@@ -570,6 +640,7 @@
     }
     function stepPlayer(dt, inp) {
       var P = S.p, cap = stackCap();
+      if (core.house.step(dt)) return;   // on the zip line
       // move: ease towards the wanted velocity, then slide along walls
       var mx = (inp && inp.mx) || 0, mz = (inp && inp.mz) || 0, m = Math.sqrt(mx * mx + mz * mz);
       if (m > 1) { mx /= m; mz /= m; m = 1; }
@@ -630,6 +701,10 @@
         } else if (z.kind === 'cash' && S.counter > 0) {
           busy = true; bank('you');
           if (S.tut === 4) S.tut = 5;
+        } else if (z.kind === 'house') {
+          var li = topIndex(P.stack, ['log']);
+          if (li >= 0) busy = true;
+          while (P.xt >= xfer && li >= 0 && core.house.wants()) { P.xt -= xfer; core.house.take(P.stack.splice(li, 1)[0]); li = topIndex(P.stack, ['log']); }
         }
       }
       // Auto-Collect: output piles fly to you from further away
@@ -688,13 +763,18 @@
     }
 
     // ------------------------------------------------------------------ helpers' work
+    // An Extra Hands lumberjack only cuts the best wood there is, and rests when all of it is busy: more cheap logs would fill
+    // the shelf with old wood, and a customer who finds an older wood there pays less than one who settles for the best.
+    function extraJack(h) { return h.n >= padLv(jackPad(h).id); }
+    function jackPad(h) { return D.PADS.filter(function (p) { return p.kind === 'jack' && p.grove === h.grove; })[0]; }
+    function bestWood() { var ws = woodsOn(); return D.SPECIES[ws[ws.length - 1]].v; }
     function stepJack(h, dt, i) {
       var sp = helperSpeed() * hurry(h), cap = helperCap(), tr, t;
       h.moving = false; h.t -= dt;
       if (h.st === 'find') {
         // the dearest wood with a tree nobody else is on (whichever grove it is in); of those, a stump with logs left
         // first, then the nearest. So the crew moves on to each new wood, and spills back to older groves when it is busy.
-        var best = -1, bd = 1e9, bv = -1;
+        var best = -1, bd = 1e9, bv = extraJack(h) ? bestWood() : -1;
         for (var j = 0; j < D.TREES.length; j++) {
           t = D.TREES[j]; tr = S.trees[j];
           if (!treeOn(j)) continue;
@@ -726,7 +806,7 @@
       if (h.st === 'chop') {
         tr = S.trees[h.tgt];
         if (tr.st !== 0) { h.st = tr.st === 1 && tr.left > 0 ? 'take' : 'find'; return; }
-        var rate = spdPerk() * crewMult() * hurry(h);
+        var rate = spdPerk() * crewMult() * hurry(h) * (perks.tool ? 2 : 1);
         h.sw += dt * rate; h.ct -= dt * rate;
         if (h.sw >= 0.5) { h.sw -= 0.5; if (!offlineMode) ev.push({ e: 'hit', tree: h.tgt, who: i, soft: true }); }
         if (h.ct <= 0) { fell(h.tgt, i); h.st = 'take'; h.t = 0.45; }
@@ -774,7 +854,7 @@
         else {
           var j = carrierJob();
           if (j) { h.job = j; h.st = 'go'; }
-          else { var idle = fork ? D.SPOTS.forkIdle : D.SPOTS.carrierIdle; walkTo(h, idle[0] + (h.n % 4) * (fork ? 1.3 : 0.9), idle[1] - Math.floor(h.n / 4) * 1.0, sp, dt); h.st = 'wait'; return; }
+          else { var idle = shelfSpot(h); walkTo(h, idle[0], idle[1], sp, dt); h.st = 'wait'; return; }
         }
       }
       if (h.st === 'go') {
@@ -923,7 +1003,7 @@
     }
     core.step = function (dt, inp) {
       dt = dt || DT;
-      if (!offlineMode) { stepPlayer(dt, inp); S.playTime += dt; }
+      if (!offlineMode) { stepPlayer(dt, inp); S.playTime += dt; stepOrder(dt); core.jobs.tick(dt); }
       stepHelpers(dt);
       stepTrees(dt);
       stepStations(dt);
@@ -932,7 +1012,7 @@
       tickTimers(dt);
       // income: money from sales in one-second buckets, the last 60 kept
       revT += dt;
-      if (revT >= 1) { revBuckets.push(revAcc); if (revBuckets.length > 60) revBuckets.shift(); revAcc = 0; revT -= 1; for (var w in woodRev) woodRev[w] *= 0.975; }
+      if (revT >= 1) { if (!offlineMode) { if (S.incT < D.INC) S.incT++; S.inc += (revAcc - S.inc) / S.incT; } revBuckets.push(revAcc); if (revBuckets.length > 60) revBuckets.shift(); revAcc = 0; revT -= 1; for (var w in woodRev) woodRev[w] *= 0.975; }
       if (!offlineMode) S.runT += dt;
     };
     // how much of the last minute or so's sales each wood made: [{ sp, share }], dearest wood first (not saved)
@@ -943,7 +1023,13 @@
       return out;
     };
     core.woodsOn = woodsOn;
-    core.income = function () { if (!revBuckets.length) return 0; var s = 0; for (var i = 0; i < revBuckets.length; i++) s += revBuckets[i]; return s / revBuckets.length; };
+    // the last minute's sales, a second. Just after a save loads that minute isn't there yet, so the saved average (S.inc)
+    // stands in for the seconds that are missing: a camp that was earning doesn't come back at $0/s
+    core.income = function () {
+      var n = revBuckets.length, s = 0; for (var i = 0; i < n; i++) s += revBuckets[i];
+      if (n < 60 && S.incT > n) return (s + S.inc * (60 - n)) / 60;
+      return n ? s / n : 0;
+    };
 
     // ------------------------------------------------------------------ where to go next (the arrow on the ground, and the test bot)
     function deliverDest(stack) {
@@ -951,7 +1037,7 @@
       stack.forEach(function (it) { kinds[it[0]] = 1; });
       if (kinds.furn) return { kind: 'sell', x: D.MARKET.sell[0], z: D.MARKET.sell[1] };
       if (kinds.plank) {
-        if (stOpen('shop') && S.sts.shop.inq.length < stCap('shop') - 2) return { kind: 'in', st: 'shop', x: D.STATIONS.shop.in[0], z: D.STATIONS.shop.in[1] };
+        if (stOpen('shop') && S.sts.shop.inq.length < stCap('shop') - (inFull === 'shop' ? 8 : 2)) return { kind: 'in', st: 'shop', x: D.STATIONS.shop.in[0], z: D.STATIONS.shop.in[1] };
         return { kind: 'sell', x: D.MARKET.sell[0], z: D.MARKET.sell[1] };
       }
       if (kinds.log && S.sts.saw.inq.length < stCap('saw')) return { kind: 'in', st: 'saw', x: D.STATIONS.saw.in[0], z: D.STATIONS.saw.in[1] };
@@ -974,13 +1060,21 @@
       }
       return best;
     }
-    core.goal = function () {
+    var inFull = '';
+    function plan() {
       var P = S.p, cap = stackCap(), n = P.stack.length, free = cap - n, z = zoneAt(P), g;
       // keep doing what you're doing where you stand
       if (z) {
-        if (z.kind === 'in' && topIndex(P.stack, [D.STATIONS[z.st].from]) >= 0 && S.sts[z.st].inq.length < stCap(z.st)) return { kind: 'in', st: z.st, x: P.x, z: P.z, here: true };
+        if (z.kind === 'in' && topIndex(P.stack, [D.STATIONS[z.st].from]) >= 0) {
+          // (a full machine frees a place every second or so: that is no reason to turn round for one more item, so once
+          // it has filled up the arrow only comes back when there is room for a few)
+          var room = stCap(z.st) - S.sts[z.st].inq.length; if (room <= 0) inFull = z.st; else if (inFull === z.st && room >= 8) inFull = '';
+          if (room > 0 && inFull !== z.st) return { kind: 'in', st: z.st, x: P.x, z: P.z, here: true };
+        }
         if (z.kind === 'out' && free > 0 && (S.sts[z.st].out.length || (S.sts[z.st].inq.length && n < cap))) return { kind: 'out', st: z.st, x: P.x, z: P.z, here: true };
-        if (z.kind === 'sell' && C.length && (haveFor(C[0].k, -1, null) || (!C[0].ok && (topIndex(P.stack, D.MARKET.take) >= 0 || S.mk.stock.length)))) return { kind: 'sell', x: P.x, z: P.z, here: true };
+        // (with nothing of your own left to sell and a pad you can finish, the arrow moves on: with carriers filling the
+        // shelf it would otherwise keep you at the counter for good)
+        if (z.kind === 'sell' && C.length && (topIndex(P.stack, D.MARKET.take) >= 0 || !core.nextPad(true)) && (haveFor(C[0].k, -1, null) || S.mk.stock.length >= 5 || (!C[0].ok && (topIndex(P.stack, D.MARKET.take) >= 0 || S.mk.stock.length)))) return { kind: 'sell', x: P.x, z: P.z, here: true };
       }
       var here = padAt(P);
       if (here && S.cash > 0 && P.padLock !== here.id && P.paying > 0) return { kind: 'pad', id: here.id, x: here.x, z: here.z, here: true };
@@ -990,6 +1084,9 @@
       var sl = core.slackers(), sb = null, sd = 1e9;
       sl.forEach(function (i) { var h = H[i], on = false; H.forEach(function (o) { if (o.role === 'boss' && o.tgt === i) on = true; }); if (on) return; var d = dist(P.x, P.z, h.x, h.z); if (d < sd) { sd = d; sb = { kind: 'wake', h: i, x: h.x, z: h.z }; } });
       if (sb) return sb;
+      // the first trip goes one step at a time, in the order the goal pill says it: wait for the planks, then sell them
+      if (S.tut === 2 && free > 0 && S.sts.saw.out.length + S.sts.saw.inq.length > 0) return { kind: 'out', st: 'saw', x: D.STATIONS.saw.out[0], z: D.STATIONS.saw.out[1] };
+      if (S.tut === 3 && topIndex(P.stack, D.MARKET.take) >= 0) return { kind: 'sell', x: D.MARKET.sell[0], z: D.MARKET.sell[1] };
       // a pad you can finish now (the cheapest)
       // (builds, helpers and new areas first; an upgrade only while it is cheap next to the next of those)
       var best = core.nextPad(true);
@@ -1014,15 +1111,37 @@
       }
       if (dest) return dest;
       return { kind: 'wait', x: D.STATIONS.saw.out[0], z: D.STATIONS.saw.out[1] + 1.5 };
+    }
+    // The arrow keeps its word: piles grow and trees fall all the time, and the best place to go would change under a
+    // player who is half way there. So it stays with what it said until you get there, it is no use any more, or
+    // something that matters more comes up (a pad you can finish, money to collect, a helper to wake).
+    var held = null, heldT = 0, FIRST = { pad: 1, cash: 1, wake: 1 };
+    function sameGoal(a, b) { return a.kind === b.kind && a.st === b.st && a.tree === b.tree && a.id === b.id; }
+    function stillGood(g) {
+      var n = S.p.stack.length, st = S.sts[g.st], tr = S.trees[g.tree];
+      if (S.playTime - heldT > 12 || S.playTime < heldT) return false;
+      if (g.kind === 'out') return n < stackCap() && st.out.length > 0;
+      if (g.kind === 'in') return topIndex(S.p.stack, [D.STATIONS[g.st].from]) >= 0 && st.inq.length < stCap(g.st);
+      if (g.kind === 'tree') return n < stackCap() && (tr.st === 0 || tr.st === 1 && tr.left > 0) && !H.some(function (h) { return h.tgt === g.tree; });
+      return g.kind === 'sell' && C.length > 0 && haveFor(C[0].k, -1, null) > 0;
+    }
+    core.goal = function () {
+      var g = plan();
+      if (held && !g.here && !FIRST[g.kind] && S.tut !== 2 && S.tut !== 3 && !sameGoal(g, held) && dist(S.p.x, S.p.z, held.x, held.z) > 1.2 && stillGood(held)) return held;
+      if (g.here || g.kind === 'wait') held = null; else if (!held || !sameGoal(g, held)) { held = g; heldT = S.playTime; }
+      return g;
     };
 
     // key pads build something new (a level-0 helper, a machine, an area); the rest are upgrades
     var HIRE = { jack: 1, carry: 1, fork: 1, boss: 1, op: 1, cashier: 1, coffee: 1 };
-    function isKey(p) { return !p.max || p.max === 1 || HIRE[p.kind] && padLv(p.id) === 0; }
+    function isKey(p) { return !p.max || p.max === 1 || p.kind === 'lodge' || HIRE[p.kind] && padLv(p.id) === 0; }
     core.HIRE = HIRE;
     core.isKey = isKey;
-    // the pad to point at: with afford, one you can pay off now (else null); without, the next key pad to save for
-    core.nextPad = function (afford) {
+    // THE NEXT PAD, one answer for the goal pill and for the arrow, so the words and the arrow never name two different
+    // things: a build, helper or area you can pay for now; else an upgrade that is cheap next to the next of those, or
+    // that is all there is within a few minutes' saving (once a new camp would double your sales that is the better thing
+    // to do, and dear upgrades only put the next big one off); else the next build, helper or area to save for.
+    function cheapest() {
       var key = null, up = null;
       D.PADS.forEach(function (p) {
         if (!padVisible(p)) return;
@@ -1030,23 +1149,67 @@
         if (isKey(p)) { if (!key || left < key.left) key = { p: p, left: left }; }
         else if (!up || left < up.left) up = { p: p, left: left };
       });
-      if (!afford) return key ? key.p : up ? up.p : null;
+      return { key: key, up: up };
+    }
+    // more than about four minutes' income away
+    core.farOff = function (left) { return left - S.cash > Math.max(80, core.income() * 240); };
+    core.aim = function () {
+      var c = cheapest(), key = c.key, up = c.up;
       if (key && key.left <= S.cash) return key.p;
-      if (up && up.left <= S.cash && (!key || up.left <= key.left * 0.3)) return up.p;
-      return null;
+      if (up && (!key || up.left <= key.left * 0.3 || up.left < key.left && core.farOff(key.left) && core.legacyBoost() < 1)) return up.p;
+      return key ? key.p : null;
+    };
+    // with afford: the next pad if you can pay it off now, else null (what the arrow leads to); without: the next build,
+    // helper or area to save for, whatever upgrades come before it
+    core.nextPad = function (afford) {
+      if (afford) { var a = core.aim(); return a && core.padLeft(a.id) <= S.cash ? a : null; }
+      var c = cheapest(); return c.key ? c.key.p : c.up ? c.up.p : null;
     };
 
-    // the visible pad with the least left to pay (the goal pill falls back to it when the next big thing is far off)
+    // WHAT THE NEXT LEVEL OF A PAD ADDS, worked out from the real numbers (the same rule before and after the level), for
+    // the words by the pad and in the Crew panel (game.js padDesc): n in percent, or in pieces for the loads
+    core.adds = function (id) {
+      var p = PAD[id], lv = padLv(id), was = S.pads[id];
+      function more(f) { var a = f(); S.pads[id] = { lv: lv + 1, paid: 0 }; var b = f(); if (was) S.pads[id] = was; else delete S.pads[id]; return [a, b]; }
+      function pc(f) { var r = more(f); return Math.round((r[1] / r[0] - 1) * 100); }
+      function plus(f) { var r = more(f); return r[1] - r[0]; }
+      function rate(f) { return pc(function () { return 1 / f(); }); }
+      switch (p.kind) {
+        case 'pack': return { n: plus(stackCap) };
+        case 'axe': return { n: pc(dmg) };
+        case 'boots': return { n: pc(moveSpeed) };
+        case 'spd': return { n: pc(function () { return stRate(p.st); }) };
+        case 'till': return { n: rate(function () { return serveTime(-1); }) };
+        case 'sign': case 'ads': return { n: rate(arriveEvery) };
+        case 'price': case 'kiln': case 'lodge': return { n: pc(priceMult) };
+        case 'carve': return { n: pc(function () { return saleValue(['furn', 1]); }) };
+        case 'nursery': return { n: rate(function () { return regrow(D.SPECIES.pine); }) };
+        case 'crew': return { n: pc(crewMult), m: plus(helperCap) };
+        case 'bags': return { n: plus(helperCap) };
+        case 'trees': return { n: D.TREES.filter(function (t) { return t.req === id; }).length };
+        case 'op': return { n: Math.round((D.OP.speed - 1) * 100), m: Math.round((D.OP.value - 1) * 100) };
+        case 'fork': return { n: D.HELPER.forkCap };
+        case 'build': return { n: D.KINDS.furn.mult / D.KINDS.plank.mult };
+      }
+      return {};
+    };
+
+    // the visible pad with the least left to pay
     core.cheapPad = function () { var best = null, bl = Infinity; D.PADS.forEach(function (p) { if (!padVisible(p)) return; var l = core.padLeft(p.id); if (l < bl) { bl = l; best = p; } }); return best; };
 
     // ------------------------------------------------------------------ Legacy (prestige)
-    core.legacyGain = function () { return S.run >= D.LEGACY.unit ? T.prestige(S.run, D.LEGACY.unit) : 0; };   // 10 points at $1M
+    // 10 points at $1M, then growing slower than the camp does (D.LEGACY.pow), so a new camp is a help, not a skip
+    core.legacyGain = function () { return S.run >= D.LEGACY.unit ? Math.max(Math.floor(10 * Math.pow(S.run / D.LEGACY.unit, D.LEGACY.pow) + 1e-9), S.lg0) : 0; };
     // how much bigger sales get with a new camp now: 1 = twice what they are (0 if there is nothing to gain yet)
+    // time for a new camp: it would at least double your sales, and the next big thing is minutes away. tellCamp says it
+    // once, in the very first camp (S.tips bit 2), for the banner
+    core.campTime = function () { if (core.legacyBoost() < 1) return false; var b = core.nextPad(false); return !b || core.farOff(core.padLeft(b.id)); };
+    core.tellCamp = function () { if (S.prestiges > 0 || S.tips & 2 || !core.campTime()) return false; S.tips |= 2; return true; };
     core.legacyBoost = function () { var g = core.legacyGain(); return g < 1 ? 0 : D.LEGACY.per * g / legacyMult(); };
     core.doLegacy = function () {
       var g = core.legacyGain(); if (g < 1) return false;
       var keep = { legacy: S.legacy + g, legacyEver: S.legacyEver + g, prestiges: S.prestiges + 1, seeds: S.seeds + g, lastT: S.runT };
-      core.reset(true);
+      core.reset(true); revBuckets.length = 0; revAcc = 0;   // the last camp's income is not this one's
       S.legacy = keep.legacy; S.legacyEver = keep.legacyEver; S.prestiges = keep.prestiges; S.seeds = keep.seeds; S.lastT = keep.lastT; S.tut = 6;
       S.stats.sold = 1;   // you know the ropes: the first pads are there from the start, without a first sale
       startKit();
@@ -1118,7 +1281,7 @@
     core.touch = function (now) { S.lastSeen = now; };
 
     // ------------------------------------------------------------------ shop hooks
-    core.setPerks = function (p) { p = p || {}; for (var k in perks) perks[k] = !!p[k]; return perks; };
+    core.setPerks = function (p) { var n = crewExtra(); p = p || {}; for (var k in perks) perks[k] = !!p[k]; if (crewExtra() !== n) syncHelpers(true); return perks; };
     core.addBoost = function (id, mult, seconds) {
       id = String(id); mult = +mult; seconds = +seconds;
       if (!(mult > 0) || !(seconds > 0) || !isFinite(mult) || !isFinite(seconds)) return false;
@@ -1126,7 +1289,8 @@
       if (b) { b.t += seconds; b.mult = mult; } else S.boosts[id] = { mult: mult, t: seconds };
       ev.push({ e: 'boost', id: id }); return true;
     };
-    core.cashFor = function (seconds) { return T.safe(seconds) * Math.max(core.income(), 0.5 + S.life / 3000); };
+    core.cashFor = function (seconds) { return T.safe(seconds) * Math.max(S.incT < 60 ? core.income() : 0, S.inc, 0.5); };
+    core.settled = function () { return S.prestiges > 0 || padDone('forest'); };
     core.grant = function (cash, why) { cash = T.safe(cash); S.cash += cash; ev.push({ e: 'grant', cash: cash, why: why || '' }); return cash; };
     core.skipTime = function (seconds) { var r = away(T.safe(seconds), 1); ev.push({ e: 'skip', r: r }); return r; };
     core.redeem = function (id, fn) {
@@ -1137,7 +1301,9 @@
       return true;
     };
     core.dev = function (cash) { S.cash += T.safe(cash); };
+    core.house = House(core, Daily);   // the treehouse (js/house.js)
     core.reset(false);
+    core.jobs = Jobs(core, Daily);   // the three jobs a day (js/jobs.js)
     return core;
   }
 

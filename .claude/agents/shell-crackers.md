@@ -11,7 +11,7 @@ Shell Crackers (Back Room), a first-person egg shooter with a free-for-all and a
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/shell-crackers/`: `es.js`, `index.html`, `kit.js`, `preview.jpg`
+- Folder: `e63334287a3deaa3/shell-crackers/`: `es.js`, `index.html`, `kit.js`, `models.js` (guns, faces), `props.js` (map dressing), `preview.jpg`
 - Docs: the bullet for `e63334287a3deaa3/shell-crackers/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/shell-crackers/"` with `data-invite="sc"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/shell-crackers.jpg`.

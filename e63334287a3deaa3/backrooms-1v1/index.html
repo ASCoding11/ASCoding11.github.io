@@ -6,6 +6,7 @@
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="backrooms-1v1" data-name="Backrooms 1v1–4v4" data-items="br-outfit br-wrap br-build br-elim br-celebrate" data-locker="#lkOpen" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Backrooms 1v1–4v4</title>
 <meta name="robots" content="index,follow">
@@ -448,8 +449,6 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../autores.js"></script>
-<script src="suit.js"></script>
-<script src="room.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
@@ -534,14 +533,7 @@ function mulberry(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;le
 const randSeed=()=>Math.floor(Math.random()*2e9);
 
 /* ---------- renderer ---------- */
-// Colours are written the usual way (0xe2672a) and turned into linear light as they're read; the renderer turns the light back
-// into screen colours at the end. getHex gives back what was written.
-{const C=THREE.Color.prototype,sh=C.setHex,ss=C.setStyle,q=v=>{v=v<0?0:v>1?1:v;return Math.round((v<.0031308?v*12.92:1.055*Math.pow(v,.41666)-.055)*255)};let named=false;
-  C.setHex=function(h){named=true;return sh.call(this,h).convertSRGBToLinear()};
-  C.setStyle=function(c){named=false;ss.call(this,c);return named?this:this.convertSRGBToLinear()};
-  C.getHex=function(){return q(this.r)<<16^q(this.g)<<8^q(this.b)}}
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
 renderer.domElement.id='view';renderer.domElement.tabIndex=-1;
 $('app').prepend(renderer.domElement);
@@ -549,8 +541,6 @@ const scene=new THREE.Scene();
 const FOG=0x8a7d4c;
 scene.background=new THREE.Color(FOG);
 scene.fog=new THREE.Fog(FOG,9,60);
-// (three.js r128 mixes the fog in after turning light back into screen colours, so this one colour is left as it is on the screen)
-scene.fog.color.setRGB((FOG>>16)/255,(FOG>>8&255)/255,(FOG&255)/255);
 const camera=new THREE.PerspectiveCamera(72,1,0.05,200);
 // Light (the picture only, nothing here is sent to anyone): a soft overall fill, plus a warm light from one side and a
 // weak cool one from the other, so walls that face different ways, and the two sides of a character, come out in
@@ -559,35 +549,103 @@ const AMB=0.40;
 const amb=new THREE.AmbientLight(0xfff0c4,AMB);scene.add(amb);
 scene.add(new THREE.HemisphereLight(0xfff6d6,0x75643a,0.62));
 const sun=new THREE.DirectionalLight(0xfff0c8,0.38);sun.position.set(0.7,0.6,0.35);scene.add(sun);
-const fill=new THREE.DirectionalLight(0xd8d2c2,0.14);fill.position.set(-0.3,0.25,-0.9);scene.add(fill);
+const fill=new THREE.DirectionalLight(0xc4d2c4,0.14);fill.position.set(-0.3,0.25,-0.9);scene.add(fill);
 let VW=innerWidth,VH=innerHeight;
 function resize(){const a=document.getElementById('app'),w=VW=a.clientWidth||innerWidth,h=VH=a.clientHeight||innerHeight;renderer.setSize(w,h,false);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 
 /* ---------- textures ---------- */
-const HI=!matchMedia('(pointer: coarse)').matches;   // phones and tablets get lighter models and smaller pictures
 const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-const srgb=t=>{t.encoding=THREE.sRGBEncoding;return t};
-function canvasTex(w,h,draw,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=maxAniso;return srgb(t)}
-function noise(g,w,h,a){const d=g.getImageData(0,0,g.canvas.width,g.canvas.height),p=d.data;for(let i=0;i<p.length;i+=4){const n=(Math.random()-.5)*a;p[i]+=n;p[i+1]+=n;p[i+2]+=n*.8}g.putImageData(d,0,0)}
+function canvasTex(w,h,draw,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=maxAniso;return t}
+function noise(g,w,h,a){const d=g.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){const n=(Math.random()-.5)*a;p[i]+=n;p[i+1]+=n;p[i+2]+=n*.8}g.putImageData(d,0,0)}
+function blot(g,w,h,n,col){for(let i=0;i<n;i++){const x=Math.random()*w,y=Math.random()*h,r=10+Math.random()*w*.18;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)}}
+const wallTex=canvasTex(256,256,(g,w,h)=>{
+  g.fillStyle='#cfb95f';g.fillRect(0,0,w,h);
+  for(let x=0;x<w;x+=32){g.fillStyle='rgba(255,244,190,.16)';g.fillRect(x+9,0,14,h);g.fillStyle='rgba(110,85,25,.13)';g.fillRect(x+8,0,1,h);g.fillRect(x+23,0,1,h)}
+  g.strokeStyle='rgba(120,92,28,.3)';g.lineWidth=1.4;
+  for(let x=0;x<w;x+=32)for(let y=0;y<h;y+=32){const cx=x+16,cy=y+((x/32)%2?16:0);g.beginPath();g.moveTo(cx,cy-5);g.lineTo(cx+4,cy);g.lineTo(cx,cy+5);g.lineTo(cx-4,cy);g.closePath();g.stroke()}
+  noise(g,w,h,14);blot(g,w,h,3,'rgba(95,70,20,.06)');
+},2,6);
+const carpetTex=canvasTex(512,512,(g,w,h)=>{
+  g.fillStyle='#75673f';g.fillRect(0,0,w,h);noise(g,w,h,26);
+  for(let i=0;i<9000;i++){g.fillStyle=Math.random()<.5?'rgba(170,152,98,.22)':'rgba(40,32,12,.25)';g.fillRect(Math.random()*w,Math.random()*h,1,2+Math.random()*2)}
+  blot(g,w,h,5,'rgba(48,36,12,.15)');
+  // one repeat of this texture is one 4 m cell, so this is the pool of light under the cell's ceiling panel, fading
+  // towards the walls (which also grounds the walls: the carpet is darkest where it meets them)
+  const pl=g.createRadialGradient(w/2,h/2,w*.08,w/2,h/2,w*.74);pl.addColorStop(0,'#fff');pl.addColorStop(.5,'#dad3bf');pl.addColorStop(1,'#978e79');
+  g.globalCompositeOperation='multiply';g.fillStyle=pl;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';
+},N,N);
+const ceilTex=canvasTex(256,256,(g,w,h)=>{
+  g.fillStyle='#d8d1ae';g.fillRect(0,0,w,h);
+  for(let i=0;i<1100;i++){g.fillStyle='rgba(110,100,70,.35)';g.fillRect(Math.random()*w,Math.random()*h,1.4,1.4)}
+  g.fillStyle='#958c69';g.fillRect(0,0,w,3);g.fillRect(0,128,w,3);g.fillRect(0,0,3,h);g.fillRect(128,0,3,h);
+  noise(g,w,h,8);blot(g,w,h,2,'rgba(140,110,50,.14)');
+},N,N);
+const plyTex=canvasTex(128,128,(g,w,h)=>{
+  g.fillStyle='#caa979';g.fillRect(0,0,w,h);
+  g.strokeStyle='rgba(120,85,45,.2)';g.lineWidth=1;
+  for(let y=0;y<h;y+=3){g.beginPath();const ph=Math.random()*6;for(let x=0;x<=w;x+=4)g.lineTo(x,y+Math.sin(x*.07+ph)*1.6);g.stroke()}
+  g.strokeStyle='#7c5c36';g.lineWidth=8;g.strokeRect(4,4,120,120);
+  g.strokeStyle='rgba(124,92,54,.65)';g.lineWidth=5;g.beginPath();g.moveTo(8,120);g.lineTo(120,8);g.stroke();
+  noise(g,w,h,10);
+},1,1);
+
+// office partitions: grey-blue felt with a darker trim along the top
+const fabricTex=canvasTex(128,64,(g,w,h)=>{
+  g.fillStyle='#8c93a0';g.fillRect(0,0,w,h);noise(g,w,h,26);
+  for(let i=0;i<500;i++){g.fillStyle=Math.random()<.5?'rgba(170,176,186,.35)':'rgba(60,64,72,.3)';g.fillRect(Math.random()*w,Math.random()*h,1,1)}
+  g.fillStyle='#5d5a50';g.fillRect(0,0,w,5);g.fillRect(0,0,3,h);g.fillRect(w-3,0,3,h);
+  blot(g,w,h,2,'rgba(90,75,40,.18)');
+},3,1);
+
 /* ---------- materials & shared geometry ---------- */
-// What the rooms and builds are made of is in room.js: this file says where each wall, post, light and build goes.
-const ROOM=BRRoom({THREE,hi:HI,CEIL,canvasTex,noise}),RG=ROOM.geo,plyTex=ROOM.plyTex;
-const plyMat=new THREE.MeshLambertMaterial({map:plyTex,vertexColors:true});
-const GHOST_GEO={wall:new THREE.BoxGeometry(4,4,.25),floor:new THREE.BoxGeometry(4,.25,4),ramp:new THREE.BoxGeometry(4,.25,Math.SQRT2*4)};   // the outline of a build before it's placed
-const PIECE_GEO={wall:ROOM.board('wall',[[-2,-2,2,2]]),floor:ROOM.board('floor',[[-2,-2,2,2]]),ramp:ROOM.board('ramp',[[-2,-2,2,2]])};
-const LIT_ON=0xfffbea,LIT_OFF=0x6a6248,panelOn=ROOM.mat.lens(LIT_ON),panelDead=ROOM.mat.lens(LIT_OFF);
+function gradBox(w,h,d){const geo=new THREE.BoxGeometry(w,h,d);const p=geo.attributes.position;const c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const k=.64+.36*((p.getY(i)+h/2)/h);c[i*3]=k;c[i*3+1]=k;c[i*3+2]=k*.97}geo.setAttribute('color',new THREE.BufferAttribute(c,3));return geo}
+// Joins box geometries into one (position, normal, uv, colour), so a wall and its skirting board, or all the parts of a
+// gun, are still a single draw call.
+function joinGeos(list){
+  const out=new THREE.BufferGeometry(),idx=[];let n=0;
+  for(const k of ['position','normal','uv','color']){
+    if(!list[0].attributes[k])continue;
+    const size=k==='uv'?2:3,a=new Float32Array(list.reduce((t,g)=>t+g.attributes[k].array.length,0));let o=0;
+    for(const g of list){a.set(g.attributes[k].array,o);o+=g.attributes[k].array.length}
+    out.setAttribute(k,new THREE.BufferAttribute(a,size));
+  }
+  for(const g of list){const ix=g.index.array;for(let i=0;i<ix.length;i++)idx.push(ix[i]+n);n+=g.attributes.position.count}
+  out.setIndex(idx);return out;
+}
+function flatBox(w,h,d,col){const g=new THREE.BoxGeometry(w,h,d),c=new Float32Array(g.attributes.position.count*3);for(let i=0;i<c.length;i+=3){c[i]=col[0];c[i+1]=col[1];c[i+2]=col[2]}g.setAttribute('color',new THREE.BufferAttribute(c,3));return g}
+// boxes [w,h,d, x,y,z, turn about y, colour] joined into one geometry
+function parts(list){return joinGeos(list.map(([w,h,d,x,y,z,ry,col])=>{const g=flatBox(w,h,d,col||[1,1,1]);if(ry)g.rotateY(ry);g.translate(x,y,z);return g}))}
+// a dark skirting board round the foot of a wall, post or pillar (drawn only: the collision boxes are the same as before)
+const SKIRT=[.34,.26,.19];
+const wallMat=new THREE.MeshLambertMaterial({map:wallTex,vertexColors:true});
+const pillarTex=wallTex.clone();pillarTex.needsUpdate=true;pillarTex.repeat.set(.5,6);
+const pillarMat=new THREE.MeshLambertMaterial({map:pillarTex,vertexColors:true});
+const skirtW=(w,d)=>{const b=flatBox(w+(w<3?.1:0),w<3&&d<3?.176:.17,d+(d<3?.1:0),SKIRT);b.translate(0,-CEIL/2+.085,0);return joinGeos([gradBox(w,CEIL,d),b])};
+const geoWallH=skirtW(4,.3),geoWallV=skirtW(.3,4),geoPost=skirtW(.36,.36),geoPillar=skirtW(.9,.9),geoBigPillar=skirtW(1.5,1.5);
+const lowMat=new THREE.MeshLambertMaterial({map:fabricTex,vertexColors:true});
+const geoLowH=gradBox(4,1.25,.12),geoLowV=gradBox(.12,1.25,4);
+const plyMat=new THREE.MeshLambertMaterial({map:plyTex});
+const geoPWall=new THREE.BoxGeometry(4,4,.25),geoPFloor=new THREE.BoxGeometry(4,.25,4),geoPRamp=new THREE.BoxGeometry(4,.25,Math.SQRT2*4);
+const panelGeo=new THREE.BoxGeometry(1.1,.06,2.2);
+const panelOn=new THREE.MeshBasicMaterial({color:0xfffae6});
+const panelDead=new THREE.MeshBasicMaterial({color:0x6e6851});
 // a soft glow on the ceiling round every working panel (one instanced mesh for the whole map)
 const haloTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,4,32,32,31);
-  r.addColorStop(0,'rgba(255,250,228,.85)');r.addColorStop(.4,'rgba(255,244,200,.38)');r.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return srgb(new THREE.CanvasTexture(c))})();
-const haloGeo=new THREE.PlaneGeometry(3.1,4.3);haloGeo.rotateX(Math.PI/2);
+  r.addColorStop(0,'rgba(255,250,228,.85)');r.addColorStop(.4,'rgba(255,244,200,.38)');r.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const haloGeo=new THREE.PlaneGeometry(3.3,4.6);haloGeo.rotateX(Math.PI/2);
 const haloMat=new THREE.MeshBasicMaterial({map:haloTex,transparent:true,depthWrite:false});
-const SHARED=new Set([...Object.values(ROOM.mat),panelOn,panelDead,haloMat]);
+const SHARED=new Set([wallMat,pillarMat,lowMat,panelOn,panelDead,haloMat]);
 
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),ROOM.mat.floor);floor.rotation.x=-Math.PI/2;floor.renderOrder=1;scene.add(floor);   // (after the walls that hide most of it)
-const ceil=new THREE.Mesh(floor.geometry,ROOM.mat.ceil);ceil.rotation.x=Math.PI/2;ceil.renderOrder=2;scene.add(ceil);
+// floor and ceiling have a corner on every cell corner, coloured by the light of the cells around it (applyLight)
+function cellPlane(n){const g=new THREE.PlaneGeometry(1,1,n,n);g.setAttribute('color',new THREE.BufferAttribute(new Float32Array((n+1)*(n+1)*3).fill(1),3));return g}
+const floor=new THREE.Mesh(cellPlane(12),new THREE.MeshLambertMaterial({map:carpetTex,vertexColors:true}));
+floor.rotation.x=-Math.PI/2;scene.add(floor);
+const ceil=new THREE.Mesh(cellPlane(12),new THREE.MeshLambertMaterial({map:ceilTex,vertexColors:true}));
+ceil.rotation.x=Math.PI/2;scene.add(ceil);
 function setMapSize(n){
-  N=n;W=N*CELL;
+  N=n;W=N*CELL;carpetTex.repeat.set(N,N);ceilTex.repeat.set(N,N);
+  if(floor.geometry.attributes.color.count!==(N+1)*(N+1)){floor.geometry.dispose();ceil.geometry.dispose();floor.geometry=cellPlane(N);ceil.geometry=cellPlane(N)}
   floor.scale.set(W,W,1);floor.position.set(W/2,0,W/2);ceil.scale.set(W,W,1);ceil.position.set(W/2,CEIL,W/2);
 }
 setMapSize(12);
@@ -606,7 +664,7 @@ setMapSize(12);
 //    copy of the page, which only knows this one, so everyone in a room always builds the same walls.
 // Online, a match uses the newest layout every player in the room can build (round.mv: 3, 2, or none for v1).
 const MAP_V=3,LOW_H=1.25;
-let hWall=[],vWall=[],lowH=[],lowV=[],voidC=[],mapSolids=[],solids=[],ramps=[],flickers=[],mapInfo=null;
+let hWall=[],vWall=[],lowH=[],lowV=[],voidC=[],mapSolids=[],solids=[],ramps=[],flickers=[],mapInfo=null,litList=[];
 const mapGroup=new THREE.Group();scene.add(mapGroup);
 const grid=(w,h,v)=>Array.from({length:w},()=>Array(h).fill(v));
 // A v2 map's size: a little random, and bigger for more players (1v1 11-13 cells across, up to 15-16 for 4v4).
@@ -980,76 +1038,58 @@ function doorsV3(L,cells){
   L.jambs=J;return L;
 }
 
-/* building the meshes: every kind of piece is one instanced mesh (one draw call). How bright each spot is, so that dim and
-   dark areas darken their walls, floor and ceiling too, comes from room.js (ROOM.shade once a map, ROOM.light as lights change) */
+/* building the meshes: every kind of piece is one instanced mesh (one draw call), coloured per piece by the light
+   of the cells beside it, so dim and dark areas darken their walls, floor and ceiling too */
 const flickOn=[];
-let mapBits=null,nearList=[],nearAt='';
-// Walls are drawn nearest first, so the graphics card can skip the ones hidden behind them (put in order again each time the
-// camera has moved about 2 m; only the order they're drawn in changes)
-function nearFirst(){
-  const x=camera.position.x,z=camera.position.z,k=(x>>1)+','+(z>>1);if(k===nearAt)return;nearAt=k;
-  for(const {im,all,d,idx} of nearList){
-    for(let i=0;i<d.length;i++){const a=all[i*16+12]-x,b=all[i*16+14]-z;d[i]=a*a+b*b}
-    idx.sort((p,q)=>d[p]-d[q]);const to=im.instanceMatrix.array;for(let i=0;i<idx.length;i++)to.set(all.subarray(idx[i]*16,idx[i]*16+16),i*16);
-    im.instanceMatrix.needsUpdate=true;
-  }
-}
+// a doorway jamb: a short piece of wall, with the wallpaper scaled to match the walls beside it
+const geoJamb=(()=>{const g=gradBox(JAMB,CEIL,.3),uv=g.attributes.uv;for(let i=0;i<uv.count;i++){const f=Math.floor(i/4);uv.setX(i,uv.getX(i)*(f<2?.3/4:f>=4?JAMB/4:1))}
+  const b=flatBox(JAMB,.17,.4,SKIRT);b.translate(0,-CEIL/2+.085,0);return joinGeos([g,b])})();
 function buildMap(L){
-  mapInfo=L;mapSolids=[];flickers=[];nearList=[];nearAt='';
+  mapInfo=L;mapSolids=[];litList=[];flickers=[];
   const m=new THREE.Matrix4();
-  function inst(geo,mat,list,place,box){
+  function inst(geo,mat,list,place,box,near){
     if(!list.length)return;
     const im=new THREE.InstancedMesh(geo,mat,list.length);
     list.forEach((it,i)=>{place(m,it);im.setMatrixAt(i,m);mapSolids.push(box(it))});
-    nearList.push({im,all:im.instanceMatrix.array.slice(),d:new Float32Array(list.length),idx:list.map((_,i)=>i)});
+    litList.push({im,cells:list.map(near)});   // always coloured (white on a v1 map): three.js r128 keeps a material's first shader
     mapGroup.add(im);
   }
   const hList=[],vList=[],lhList=[],lvList=[];
   for(let z=0;z<=N;z++)for(let x=0;x<N;x++){if(hWall[z][x])hList.push([x,z]);else if(lowH[z][x])lhList.push([x,z])}
   for(let x=0;x<=N;x++)for(let z=0;z<N;z++){if(vWall[x][z])vList.push([x,z]);else if(lowV[x][z])lvList.push([x,z])}
-  inst(RG.wallH,ROOM.mat.wall,hList,(m,[x,z])=>m.makeTranslation(x*4+2,CEIL/2,z*4),([x,z])=>({min:[x*4,0,z*4-.15],max:[x*4+4,CEIL,z*4+.15]}));
-  inst(RG.wallV,ROOM.mat.wall,vList,(m,[x,z])=>m.makeTranslation(x*4,CEIL/2,z*4+2),([x,z])=>({min:[x*4-.15,0,z*4],max:[x*4+.15,CEIL,z*4+4]}));
+  inst(geoWallH,wallMat,hList,(m,[x,z])=>m.makeTranslation(x*4+2,CEIL/2,z*4),([x,z])=>({min:[x*4,0,z*4-.15],max:[x*4+4,CEIL,z*4+.15]}),([x,z])=>[[x,z-1],[x,z]]);
+  inst(geoWallV,wallMat,vList,(m,[x,z])=>m.makeTranslation(x*4,CEIL/2,z*4+2),([x,z])=>({min:[x*4-.15,0,z*4],max:[x*4+.15,CEIL,z*4+4]}),([x,z])=>[[x-1,z],[x,z]]);
   // v3 doorway jambs (one instanced mesh for both directions)
-  if(L.jambs)inst(RG.jamb,ROOM.mat.wall,L.jambs,(m,[o,x,z,e])=>{const t=e?4-JAMB/2:JAMB/2;if(o==='H')m.makeTranslation(x*4+t,CEIL/2,z*4);else m.makeRotationY(Math.PI/2).setPosition(x*4,CEIL/2,z*4+t)},
-    ([o,x,z,e])=>{const a=e?4-JAMB:0;return o==='H'?{min:[x*4+a,0,z*4-.15],max:[x*4+a+JAMB,CEIL,z*4+.15]}:{min:[x*4-.15,0,z*4+a],max:[x*4+.15,CEIL,z*4+a+JAMB]}});
-  inst(RG.lowH,ROOM.mat.low,lhList,(m,[x,z])=>m.makeTranslation(x*4+2,LOW_H/2,z*4),([x,z])=>({min:[x*4,0,z*4-.06],max:[x*4+4,LOW_H,z*4+.06]}));
-  inst(RG.lowV,ROOM.mat.low,lvList,(m,[x,z])=>m.makeTranslation(x*4,LOW_H/2,z*4+2),([x,z])=>({min:[x*4-.06,0,z*4],max:[x*4+.06,LOW_H,z*4+4]}));
+  if(L.jambs)inst(geoJamb,wallMat,L.jambs,(m,[o,x,z,e])=>{const t=e?4-JAMB/2:JAMB/2;if(o==='H')m.makeTranslation(x*4+t,CEIL/2,z*4);else m.makeRotationY(Math.PI/2).setPosition(x*4,CEIL/2,z*4+t)},
+    ([o,x,z,e])=>{const a=e?4-JAMB:0;return o==='H'?{min:[x*4+a,0,z*4-.15],max:[x*4+a+JAMB,CEIL,z*4+.15]}:{min:[x*4-.15,0,z*4+a],max:[x*4+.15,CEIL,z*4+a+JAMB]}},
+    ([o,x,z])=>o==='H'?[[x,z-1],[x,z]]:[[x-1,z],[x,z]]);
+  inst(geoLowH,lowMat,lhList,(m,[x,z])=>m.makeTranslation(x*4+2,LOW_H/2,z*4),([x,z])=>({min:[x*4,0,z*4-.06],max:[x*4+4,LOW_H,z*4+.06]}),([x,z])=>[[x,z-1],[x,z]]);
+  inst(geoLowV,lowMat,lvList,(m,[x,z])=>m.makeTranslation(x*4,LOW_H/2,z*4+2),([x,z])=>({min:[x*4-.06,0,z*4],max:[x*4+.06,LOW_H,z*4+4]}),([x,z])=>[[x-1,z],[x,z]]);
   const posts=[],pillars=[],bigs=[];
   for(let x=0;x<=N;x++)for(let z=0;z<=N;z++){
     if(hasPost(x,z))posts.push([x,z]);
     else{const s=L.pillars.get(x*64+z);if(s)(s>1?bigs:pillars).push([x,z])}
   }
-  inst(RG.post,ROOM.mat.wall,posts,(m,[x,z])=>m.makeTranslation(x*4,CEIL/2,z*4),([x,z])=>({min:[x*4-.18,0,z*4-.18],max:[x*4+.18,CEIL,z*4+.18]}));
-  inst(RG.pillar,ROOM.mat.wall,pillars,(m,[x,z])=>m.makeTranslation(x*4,CEIL/2,z*4),([x,z])=>({min:[x*4-.45,0,z*4-.45],max:[x*4+.45,CEIL,z*4+.45]}));
-  inst(RG.bigPillar,ROOM.mat.wall,bigs,(m,[x,z])=>m.makeTranslation(x*4,CEIL/2,z*4),([x,z])=>({min:[x*4-.75,0,z*4-.75],max:[x*4+.75,CEIL,z*4+.75]}));
+  const vc=([x,z])=>[[x-1,z-1],[x,z-1],[x-1,z],[x,z]];
+  inst(geoPost,wallMat,posts,(m,[x,z])=>m.makeTranslation(x*4,CEIL/2,z*4),([x,z])=>({min:[x*4-.18,0,z*4-.18],max:[x*4+.18,CEIL,z*4+.18]}),vc);
+  inst(geoPillar,pillarMat,pillars,(m,[x,z])=>m.makeTranslation(x*4,CEIL/2,z*4),([x,z])=>({min:[x*4-.45,0,z*4-.45],max:[x*4+.45,CEIL,z*4+.45]}),vc);
+  inst(geoBigPillar,pillarMat,bigs,(m,[x,z])=>m.makeTranslation(x*4,CEIL/2,z*4),([x,z])=>({min:[x*4-.75,0,z*4-.75],max:[x*4+.75,CEIL,z*4+.75]}),vc);
   // ceiling panels: working ones, dead ones, banks that flicker together (one material each) and a few lone flickers
   const on=[],dead=[],banks=[];
   for(let x=0;x<N;x++)for(let z=0;z<N;z++){const p=L.panel[x][z];
     if(p===1)on.push([x,z]);else if(p===2)dead.push([x,z]);
-    else if(p===3){const mat=ROOM.mat.lens(LIT_ON);const mesh=new THREE.Mesh(RG.panel,mat);mesh.position.set(x*4+2,CEIL-.03,z*4+2);mapGroup.add(mesh);flickers.push({mat,pos:mesh.position,next:L.next[x][z],until:0,tick:0,g:-1})}
+    else if(p===3){const mat=new THREE.MeshBasicMaterial({color:0xfffae6});const mesh=new THREE.Mesh(panelGeo,mat);mesh.position.set(x*4+2,CEIL-.03,z*4+2);mapGroup.add(mesh);flickers.push({mat,pos:mesh.position,next:L.next[x][z],until:0,tick:0,g:-1})}
     else if(p>=4)(banks[p-4]=banks[p-4]||[]).push([x,z]);
   }
-  const panels=(list,mat)=>{if(!list.length)return;const im=new THREE.InstancedMesh(RG.panel,mat,list.length);list.forEach(([x,z],i)=>{m.makeTranslation(x*4+2,CEIL-.03,z*4+2);im.setMatrixAt(i,m)});mapGroup.add(im)};
+  const panels=(list,mat)=>{if(!list.length)return;const im=new THREE.InstancedMesh(panelGeo,mat,list.length);list.forEach(([x,z],i)=>{m.makeTranslation(x*4+2,CEIL-.03,z*4+2);im.setMatrixAt(i,m)});mapGroup.add(im)};
   panels(on,panelOn);panels(dead,panelDead);
-  const all=[];for(let x=0;x<N;x++)for(let z=0;z<N;z++)if(L.panel[x][z])all.push([x,z]);
-  if(all.length){const im=new THREE.InstancedMesh(RG.frame,ROOM.mat.trimLight,all.length);all.forEach(([x,z],i)=>{m.makeTranslation(x*4+2,CEIL-.03,z*4+2);im.setMatrixAt(i,m)});mapGroup.add(im)}
   if(on.length){const im=new THREE.InstancedMesh(haloGeo,haloMat,on.length);on.forEach(([x,z],i)=>{m.makeTranslation(x*4+2,CEIL-.07,z*4+2);im.setMatrixAt(i,m)});mapGroup.add(im)}
   flickOn.length=0;
-  banks.forEach((list,g)=>{flickOn[g]=1;if(!list)return;const mat=ROOM.mat.lens(LIT_ON);panels(list,mat);
+  banks.forEach((list,g)=>{flickOn[g]=1;if(!list)return;const mat=new THREE.MeshBasicMaterial({color:0xfffae6});panels(list,mat);
     const pos=new V3();for(const [x,z] of list)pos.x+=x*4+2,pos.z+=z*4+2;pos.divideScalar(list.length);pos.y=CEIL-.03;
     flickers.push({mat,pos,next:1+(g*1.7)%6,until:0,tick:0,g})});
   if(L.v===3)mapSolids=solidsV3(L,posts,pillars);
   solids=mapSolids.slice();
-  // the look: baked shade, the light in each cell, and what hangs on the walls that can be seen (room.js)
-  const jb=(L.jambs||[]).map(([o,x,z,e])=>{const a=e?4-JAMB:0;return o==='H'?[x*4+a,z*4-.15,x*4+a+JAMB,z*4+.15]:[x*4-.15,z*4+a,x*4+.15,z*4+a+JAMB]});
-  ROOM.shade({N,cell:CELL,walls:[...hList.map(([x,z])=>[x*4,z*4-.15,x*4+4,z*4+.15]),...vList.map(([x,z])=>[x*4-.15,z*4,x*4+.15,z*4+4]),...jb],
-    low:[...lhList.map(([x,z])=>[x*4,z*4-.06,x*4+4,z*4+.06]),...lvList.map(([x,z])=>[x*4-.06,z*4,x*4+.06,z*4+4])],posts:[...posts.map(p=>[p[0]*4,p[1]*4,.18]),...pillars.map(p=>[p[0]*4,p[1]*4,.45]),...bigs.map(p=>[p[0]*4,p[1]*4,.75])]});
-  const inside=(x,z)=>x>=0&&z>=0&&x<N&&z<N&&!voidC[x][z],faces=[],cells=[];
-  for(const [x,z] of hList){if(inside(x,z-1))faces.push([x*4+2,z*4-.15,0,-1]);if(inside(x,z))faces.push([x*4+2,z*4+.15,0,1])}
-  for(const [x,z] of vList){if(inside(x-1,z))faces.push([x*4-.15,z*4+2,-1,0]);if(inside(x,z))faces.push([x*4+.15,z*4+2,1,0])}
-  for(let x=0;x<N;x++)for(let z=0;z<N;z++)if(inside(x,z))cells.push([x*4+2,z*4+2]);
-  if(mapBits){scene.remove(mapBits);mapBits.geometry.dispose()}
-  mapBits=ROOM.dress(faces,cells);if(mapBits)scene.add(mapBits);
   applyLight();
 }
 // v3 maps have more walls, so their collision boxes are joined up: the walls and doorway jambs along each line that touch
@@ -1071,14 +1111,20 @@ function solidsV3(L,posts,pillars){
   for(const [x,z] of pillars)out.push({min:[x*4-.45,0,z*4-.45],max:[x*4+.45,CEIL,z*4+.45]});
   return out;
 }
-// the light in each cell, times the colour of its walls and ceiling (tint) or of its carpet (ftint). Written for the screen,
-// so it is turned into linear light here.
-const linear=v=>Math.pow(v,2.2);
+// colours of the floor and ceiling corners and of every wall, post and pillar from the light of the cells around them
 function applyLight(){
-  const L=mapInfo;
-  ROOM.light(N,(x,z,flr)=>{if(!L.lit)return[1,1,1];
-    if(voidC[x][z])return[1,1,1];
-    const l=L.light[x][z]*(L.group[x][z]>=0?flickOn[L.group[x][z]]:1),t=L[flr?'ftint':'tint'][x][z];return t?[linear(l*t[0]),linear(l*t[1]),linear(l*t[2])]:[linear(l),linear(l),linear(l)]});
+  const L=mapInfo,fc=floor.geometry.attributes.color,cc=ceil.geometry.attributes.color;
+  const lc=(x,z)=>L.light[x][z]*(L.group[x][z]>=0?flickOn[L.group[x][z]]:1);
+  const mix=(list,tk,out)=>{if(!L.lit){out[0]=out[1]=out[2]=1;return out}let r=0,g=0,b=0,k=0;for(const [x,z] of list){if(x<0||z<0||x>=N||z>=N||voidC[x][z])continue;const l=lc(x,z),t=L[tk][x][z];r+=l*(t?t[0]:1);g+=l*(t?t[1]:1);b+=l*(t?t[2]:1);k++}
+    if(k){out[0]=r/k;out[1]=g/k;out[2]=b/k}else out[0]=out[1]=out[2]=1;return out};
+  const c=[0,0,0],col=new THREE.Color();
+  for(let iy=0;iy<=N;iy++)for(let ix=0;ix<=N;ix++){
+    const i=iy*(N+1)+ix;
+    mix([[ix-1,iy-1],[ix,iy-1],[ix-1,iy],[ix,iy]],'ftint',c);fc.setXYZ(i,c[0],c[1],c[2]);
+    const z=N-iy;mix([[ix-1,z-1],[ix,z-1],[ix-1,z],[ix,z]],'tint',c);cc.setXYZ(i,c[0],c[1],c[2]);
+  }
+  fc.needsUpdate=cc.needsUpdate=true;
+  for(const {im,cells} of litList){cells.forEach((cs,i)=>{mix(cs,'tint',c);im.setColorAt(i,col.setRGB(c[0],c[1],c[2]))});im.instanceColor.needsUpdate=true}
 }
 
 /* ---------- builds ---------- */
@@ -1146,19 +1192,22 @@ function pieceShape(s,mask){
   }
   return{boxes,rps};
 }
-// The picture of an edited piece (room.js), in the frame its whole mesh uses (see placeObj): each rectangle that is left is a
-// framed board of its own, with the plywood picture laid over the piece as a whole so a cut board still reads as one board.
+// One geometry for an edited piece, in the frame its whole mesh uses (see placeObj), with the plywood texture laid
+// over the piece as a whole so a cut board still reads as one board.
 function pieceGeo(s,mask){
-  const n=ED_N[s.kind],k=4/n,R=[];
+  const n=ED_N[s.kind],list=[];
   for(const [u0,v0,u1,v1] of edRects(n,mask)){
-    let a=u0*k-2,b=u1*k-2,c=v0*k-2,d=v1*k-2;
-    if(s.kind==='wall'&&s.o==='V')[a,b]=[-b,-a];
-    if(s.kind==='ramp'&&(s.dir===0||s.dir===3))[c,d]=[-d,-c];
-    R.push([a,c,b,d]);
+    const w=(u1-u0)*4/n,h=(v1-v0)*4/n,cu=(u0+u1)*2/n-2,cv=(v0+v1)*2/n-2;let g;
+    if(s.kind==='wall'){g=new THREE.BoxGeometry(w,h,.25);g.translate(s.o==='V'?-cu:cu,cv,0)}
+    else if(s.kind==='floor'){g=new THREE.BoxGeometry(w,.25,h);g.translate(cu,0,cv)}
+    else{g=new THREE.BoxGeometry(h,.25,w*Math.SQRT2);g.translate(s.dir===0||s.dir===3?-cv:cv,0,cu*Math.SQRT2)}
+    list.push(g);
   }
-  return ROOM.board(s.kind,R);
+  const geo=joinGeos(list),p=geo.attributes.position,uv=geo.attributes.uv;
+  for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+2)/4,s.kind==='wall'?(p.getY(i)+2)/4:s.kind==='floor'?(p.getZ(i)+2)/4:p.getZ(i)/(4*Math.SQRT2)+.5);
+  return geo;
 }
-const wholeGeo=k=>PIECE_GEO[k];
+const wholeGeo=k=>k==='wall'?geoPWall:k==='floor'?geoPFloor:geoPRamp;
 function dropShape(pc){
   for(const b of pc.boxes){const i=solids.indexOf(b);if(i>=0)solids.splice(i,1)}
   for(const r of pc.rps){const i=ramps.indexOf(r);if(i>=0)ramps.splice(i,1)}
@@ -1178,9 +1227,9 @@ function shapePiece(pc,ed){
 // team: whose build it is, which decides who may edit it. Online 'r' or 'b'; in practice 'me' or 'bot'.
 function makePiece(s,team){
   const mat=plyMat.clone();let obj,mesh;
-  if(s.kind==='wall')obj=mesh=new THREE.Mesh(PIECE_GEO.wall,mat);
-  else if(s.kind==='floor')obj=mesh=new THREE.Mesh(PIECE_GEO.floor,mat);
-  else{obj=new THREE.Group();mesh=new THREE.Mesh(PIECE_GEO.ramp,mat);mesh.rotation.x=-Math.PI/4;obj.add(mesh)}
+  if(s.kind==='wall')obj=mesh=new THREE.Mesh(geoPWall,mat);
+  else if(s.kind==='floor')obj=mesh=new THREE.Mesh(geoPFloor,mat);
+  else{obj=new THREE.Group();mesh=new THREE.Mesh(geoPRamp,mat);mesh.rotation.x=-Math.PI/4;obj.add(mesh)}
   placeObj(obj,s);
   const pc={key:pieceKey(s),spec:s,hp:PHP[s.kind],max:PHP[s.kind],obj,mesh,mat,solid:null,ramp:null,boxes:[],rps:[],ed:0,team:team||null,pop:0};
   shapePiece(pc,0);
@@ -1231,14 +1280,14 @@ function damagePiece(pc,amt){
   if(!pc||!pieces.has(pc.key))return;
   pc.hp-=amt;
   if(pc.hp<=0){removePiece(pc,true);return}
-  const f=pc.hp/pc.max;pc.mat.color.setRGB(linear(.45+.55*f),linear(.4+.6*f),linear(.38+.62*f));
+  const f=pc.hp/pc.max;pc.mat.color.setRGB(.45+.55*f,.4+.6*f,.38+.62*f);
 }
 
 const ghostMat=new THREE.MeshBasicMaterial({color:0x8fe8ff,transparent:true,opacity:.28,depthWrite:false});
 const ghostEdge=new THREE.LineBasicMaterial({color:0xbff3ff,transparent:true,opacity:.9});
 function ghostMesh(geo){const m=new THREE.Mesh(geo,ghostMat);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),ghostEdge));return m}
-const ghosts={wall:ghostMesh(GHOST_GEO.wall),floor:ghostMesh(GHOST_GEO.floor),ramp:new THREE.Group()};
-{const gi=ghostMesh(GHOST_GEO.ramp);gi.rotation.x=-Math.PI/4;ghosts.ramp.add(gi)}
+const ghosts={wall:ghostMesh(geoPWall),floor:ghostMesh(geoPFloor),ramp:new THREE.Group()};
+{const gi=ghostMesh(geoPRamp);gi.rotation.x=-Math.PI/4;ghosts.ramp.add(gi)}
 for(const k in ghosts){ghosts[k].visible=false;scene.add(ghosts[k])}
 function hideGhosts(){for(const k in ghosts)ghosts[k].visible=false}
 
@@ -1409,48 +1458,51 @@ function tkHat(parent,scale,y,z,ry){
   m.scale.setScalar(scale);m.position.set(0,y,z||0);if(ry)m.rotation.y=ry;parent.add(m);return m;
 }
 let LK=null;   // the Locker (locker.js), once it is loaded: see BR_PUBLIC
-// What a player looks like (suit.js): one mesh per moving part (two legs, body, head, arms) plus one for whatever glows on
-// it. Every figure in the same suit shares its geometry, which is made the first time the suit is seen.
-// Each has a second, lighter copy (BF) that phones always use, and computers use for anyone more than about 13 m away.
-const SUIT=BRSuit({THREE,hi:HI}),SUIT_FAR=HI?BRSuit({THREE,hi:false}):null;
-const bakeSuit=(o,P)=>{const B=SUIT.bake(o,P);if(SUIT_FAR)B.far=SUIT_FAR.bake(o,P);return B};
-const suitMat=new THREE.MeshPhongMaterial({vertexColors:true,specular:0x2c2a26,shininess:22}),suitGlow=new THREE.MeshBasicMaterial({vertexColors:true});
-const legMat=suitMat.clone(),legGlow=suitGlow.clone();legMat.morphTargets=legMat.morphNormals=legGlow.morphTargets=true;   // a leg can bend at the knee
-const suitGeo={};
-const suitOf=key=>suitGeo[key]||(suitGeo[key]=bakeSuit(key==='entity'?SUIT.ENTITY:SUIT.PLAIN,SUIT.colours(SUITS[key]||SUITS.me)));
-// put a baked figure's meshes on a model; m: the materials for its body, what glows on it, and the same two for its legs
-function hang(model,B,m){
-  const u=model.userData,M=[],F=B.far;
-  for(const [to,n,leg] of [[u.legs[0],'legL',2],[u.legs[1],'legR',2],[model,'torso',0],[u.head,'head',0],[u.arms,'arms',0]])for(const k of ['lit','glow'])if(B[n][k]){
-    const x=new THREE.Mesh(B[n][k],m[leg+(k==='glow'?1:0)]);if(F){x.userData.near=B[n][k];x.userData.far=F[n][k]||B[n][k]}to.add(x);M.push(x)}
-  u.isFar=false;return M;
-}
-// near or far copy, by how big it looks on the screen (so a scope brings the near one back)
-function suitDetail(model){
-  const u=model.userData,d=model.position.distanceTo(camera.position)*Math.tan(camera.fov*Math.PI/360)/.727,far=d>(u.isFar?12:14);
-  if(!SUIT_FAR||far===u.isFar)return;u.isFar=far;for(const l of [u.base,u._lkM])if(l)for(const m of l)if(m.userData.far)m.geometry=far?m.userData.far:m.userData.near;
-}
-function makeSuit(key){
-  const g=new THREE.Group(),joint=(x,y,to)=>{const j=new THREE.Group();j.position.set(x,y,0);(to||g).add(j);return j};
-  const legs=[joint(-.17,.86),joint(.17,.86)],head=joint(0,1.78),arms=joint(0,1.44),gun=joint(.16,-.04,arms);gun.position.z=-.62;
+// A suit is a few meshes, each several boxes joined up (see parts), so the extra detail costs no extra draw calls.
+function makeSuit(suit,trim,visor){
+  const g=new THREE.Group();
+  const ms=new THREE.MeshLambertMaterial({color:suit}),mt=new THREE.MeshLambertMaterial({color:trim}),mv=new THREE.MeshBasicMaterial({color:visor});
+  const P=(l,m)=>new THREE.Mesh(parts(l),m);
+  // legs: the leg, then the boot and a knee pad
+  const legs=[-.17,.17].map(x=>{const lg=new THREE.Group();lg.position.set(x,.86,0);lg.add(P([[.28,.86,.3,0,-.43,0]],ms),P([[.31,.16,.38,0,-.78,-.03],[.3,.14,.05,0,-.4,-.16]],mt));g.add(lg);return lg});
+  const torso=P([[.74,.72,.44,0,1.22,0]],ms);
+  const gear=P([[.77,.1,.47,0,.9,0],[.42,.52,.2,0,1.26,.31],[.09,.56,.03,-.2,1.28,-.225],[.09,.56,.03,.2,1.28,-.225],[.31,.07,.03,0,1.36,-.225],[.44,.06,.22,0,1.5,.3]],mt);   // belt, air tank, chest straps
+  const lamp=P([[.14,.07,.02,0,1.4,.412],[.05,.05,.02,0,1.16,.412]],mv);                                          // lamps on the tank, in the visor colour: what you see of yourself
+  const head=new THREE.Group();head.position.y=1.78;
+  const hood=box(.54,.54,.54,ms);const vis=box(.42,.22,.04,mv);vis.position.set(0,.03,-.275);const filt=P([[.17,.14,.12,0,-.17,-.3],[.46,.05,.05,0,.17,-.27]],mt);head.add(hood,vis,filt);const tk=tkHat(head,.92,.27);
+  const arms=new THREE.Group();arms.position.set(0,1.44,0);
+  const sleeves=P([[.17,.17,.62,-.26,-.05,-.26,-.35],[.17,.17,.62,.3,-.05,-.22]],ms);
+  const gloves=P([[.18,.18,.14,-.176,-.05,-.49,-.35],[.18,.18,.14,.3,-.05,-.465]],mt);
+  const gun=new THREE.Group();gun.position.set(.16,-.04,-.62);arms.add(sleeves,gloves,gun);
+  g.add(torso,gear,lamp,head,arms);
   // base: the plain suit's meshes and tk its pilgrim hat (an outfit from the Locker hides them and puts its own in: locker.js)
-  g.userData={legs,arms,gun,head,gunId:-1,key:'',tk:tkHat(head,.92,.27),base:[]};
-  setSuit(g,key);return g;
+  g.userData={legs,arms,gun,head,gunId:-1,ms,mt,mv,tk,base:[...legs.flatMap(l=>l.children),torso,gear,lamp,hood,vis,filt,sleeves,gloves]};
+  return g;
 }
 // Suit colours: your practice suit, the Entity, and the two online teams.
 const SUITS={me:[0xe8e9e4,0x34536e,0x7fd3ff],entity:[0x1d1c19,0x3c3a33,0xff3b2e],r:[0xc8402f,0x5e1c14,0xffd2b8],b:[0x2f6ad6,0x15305f,0xbfe8ff]};
-function setSuit(model,key){
-  const u=model.userData;if(!SUITS[key])key='me';if(u.key===key)return;u.key=key;
-  for(const m of u.base)m.parent.remove(m);u.base=hang(model,suitOf(key),[suitMat,suitGlow,legMat,legGlow]);
-  if(u._lkM)for(const m of u.base)m.visible=false;if(LK)LK.suit(model);
-}
-// knees: how far each leg is bent (0 to 1), as it swings forward
-function bendKnees(u,l,r){for(const m of u.legs[0].children)if(m.morphTargetInfluences)m.morphTargetInfluences[0]=l;for(const m of u.legs[1].children)if(m.morphTargetInfluences)m.morphTargetInfluences[0]=r}
-// The three guns (suit.js), each one geometry coloured per corner, shared by every character. z is along the barrel,
-// pointing away from the holder. GUN_TIP is how far the muzzle is from the hands. Each gun is exactly as long as it has always
-// been (rifle 0.78 m, shotgun 0.86 m, sniper 1.18 m), so a character holding it takes up the same space.
-const gunVMat=new THREE.MeshPhongMaterial({vertexColors:true,specular:0x5a5a5e,shininess:46});
-const GUN_GEO=[0,1,2].map(i=>SUIT.gun(i));
+function setSuit(model,key){const c=SUITS[key]||SUITS.me,u=model.userData;u.ms.color.setHex(c[0]);u.mt.color.setHex(c[1]);u.mv.color.setHex(c[2]);u.key=key;if(LK)LK.suit(model)}
+// The three guns: each is one mesh made of boxes coloured per corner (one draw call), shared by every character.
+// z is along the barrel, pointing away from the holder. GUN_TIP is how far the muzzle is from the hands.
+// gunFit squeezes a gun along its barrel so it runs from z0 to z1: each gun is exactly as long as the plain one it
+// replaced (rifle 0.78 m, shotgun 0.86 m, sniper 1.18 m), so a character holding it takes up the same space as before.
+const gunVMat=new THREE.MeshLambertMaterial({vertexColors:true});
+const GC={steel:[.2,.2,.22],dark:[.09,.09,.1],grey:[.4,.41,.4],wood:[.52,.32,.16],tan:[.56,.48,.31],amber:[.96,.63,.16],red:[.82,.2,.15],lens:[.3,.82,.95]};
+const gunFit=(l,z0,z1)=>{let a=1e9,b=-1e9;for(const p of l){a=Math.min(a,p[5]-p[2]/2);b=Math.max(b,p[5]+p[2]/2)}const k=(z1-z0)/(b-a);
+  return parts(l.map(p=>{const q=p.slice();q[2]=p[2]*k;q[5]=z0+(p[5]-p[2]/2-a)*k+q[2]/2;return q}))};
+const GUN_SRC=[
+  [[[.1,.15,.4,0,0,.04,0,GC.steel],[.085,.11,.3,0,.005,-.3,0,GC.grey],[.04,.04,.2,0,.02,-.54,0,GC.dark],[.06,.06,.07,0,.02,-.63,0,GC.dark],
+    [.07,.11,.16,0,-.025,.3,0,GC.grey],[.085,.16,.04,0,-.04,.385,0,GC.dark],[.065,.15,.1,0,-.14,-.04,0,GC.dark],[.065,.06,.1,0,-.22,-.065,0,GC.dark],
+    [.055,.13,.07,0,-.13,.15,0,GC.dark],[.045,.025,.34,0,.088,-.06,0,GC.dark],[.05,.05,.03,0,.12,.12,0,GC.dark],[.03,.06,.03,0,.105,-.42,0,GC.dark],[.105,.035,.1,0,.03,.1,0,GC.amber]],-.39,.39],
+  [[[.11,.15,.32,0,0,.08,0,GC.steel],[.055,.055,.56,0,.035,-.36,0,GC.dark],[.05,.05,.46,0,-.03,-.31,0,GC.dark],[.12,.1,.22,0,-.04,-.27,0,GC.wood],
+    [.09,.13,.2,0,-.03,.3,0,GC.wood],[.095,.16,.04,0,-.045,.4,0,GC.dark],[.06,.1,.07,0,-.11,.2,0,GC.wood],[.02,.03,.02,0,.075,-.62,0,GC.amber],
+    [.02,.06,.045,.062,0,.02,0,GC.red],[.02,.06,.045,.062,0,.08,0,GC.red],[.02,.06,.045,.062,0,.14,0,GC.red]],-.43,.43],
+  [[[.085,.13,.38,0,0,.08,0,GC.steel],[.04,.04,.74,0,.015,-.48,0,GC.dark],[.065,.065,.1,0,.015,-.88,0,GC.dark],[.075,.08,.3,0,-.03,-.24,0,GC.tan],
+    [.075,.14,.2,0,-.03,.3,0,GC.tan],[.06,.04,.14,0,.06,.28,0,GC.dark],[.085,.17,.04,0,-.04,.4,0,GC.dark],[.06,.06,.34,0,.135,0,0,GC.dark],
+    [.085,.085,.08,0,.135,-.2,0,GC.dark],[.075,.075,.06,0,.135,.19,0,GC.dark],[.065,.065,.012,0,.135,-.245,0,GC.lens],[.03,.05,.04,0,.085,-.08,0,GC.steel],
+    [.03,.05,.04,0,.085,.1,0,GC.steel],[.06,.09,.1,0,-.1,.02,0,GC.dark],[.02,.02,.26,-.035,-.04,-.52,0,GC.grey],[.02,.02,.26,.035,-.04,-.52,0,GC.grey],[.05,.025,.025,.065,.03,.14,0,GC.grey]],-.75,.43]
+];
+const GUN_GEO=GUN_SRC.map(a=>gunFit(...a));
 const GUN_TIP=[.39,.43,.75];
 function setGun(model,wi){
   const u=model.userData;if(u.gunId===wi)return;u.gunId=wi;
@@ -1460,13 +1512,13 @@ function setGun(model,wi){
 // the soft round shadow that sits on the ground under a character: 1 m across, about the width of the figure, so it
 // grounds the feet without making the character read as bigger than it is
 const shadowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,3,32,32,31);
-  r.addColorStop(0,'rgba(20,14,2,.62)');r.addColorStop(.55,'rgba(20,14,2,.36)');r.addColorStop(1,'rgba(20,14,2,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return srgb(new THREE.CanvasTexture(c))})();
+  r.addColorStop(0,'rgba(20,14,2,.62)');r.addColorStop(.55,'rgba(20,14,2,.36)');r.addColorStop(1,'rgba(20,14,2,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
 const shadowGeo=new THREE.PlaneGeometry(1,1);
 const shadowMat=new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 function makeShadow(){const m=new THREE.Mesh(shadowGeo,shadowMat);m.rotation.order='YXZ';m.visible=false;scene.add(m);return m}
 function newEnt(model){return{shadow:makeShadow(),kick:0,pos:new V3(),vel:new V3(),onGround:false,hp:100,shield:50,alive:true,present:true,yaw:0,pitch:0,model,walk:0,wi:0,ammo:WEAPONS.map(w=>w.mag),cd:0,reloadT:0,switchT:0,dieT:0}}
-const player=newEnt(makeSuit('me'));
-const opp=newEnt(makeSuit('entity'));   // the practice bot
+const player=newEnt(makeSuit(...SUITS.me));
+const opp=newEnt(makeSuit(...SUITS.entity));   // the practice bot
 // ents: everything shots can hit. Practice: you and the Entity. Online: you and every remote player (remotes, by uid).
 let ents=[player,opp];
 const remotes=new Map();
@@ -1502,7 +1554,7 @@ const flashTex=(()=>{const c=document.createElement('canvas');c.width=c.height=6
   r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.22,'rgba(255,238,170,.9)');r.addColorStop(.55,'rgba(255,170,60,.3)');r.addColorStop(1,'rgba(255,140,40,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
   g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,236,180,.85)';g.translate(32,32);g.rotate(.4);
   for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(0,-3.5);g.lineTo(31,0);g.lineTo(0,3.5);g.closePath();g.fill()}
-  return srgb(new THREE.CanvasTexture(c))})();
+  return new THREE.CanvasTexture(c)})();
 const glowSprite=()=>new THREE.Sprite(new THREE.SpriteMaterial({map:flashTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
 const nextFlash=pool(8,glowSprite),nextPuff=pool(14,glowSprite);
 // the flash at the end of the shooter's barrel, and the gun's kick (not shown with reduced motion, or when your own
@@ -2168,7 +2220,7 @@ function allCells(ro,n){const kr=[...ro.values()].filter(t=>t==='r').length;retu
 /* remote players: one entity each, interpolated ~110 ms behind their published positions */
 function rebuildEnts(){ents=[player,opp,...remotes.values()]}
 function makeRemote(uid){
-  const e=newEnt(makeSuit('r'));
+  const e=newEnt(makeSuit(...SUITS.r));
   Object.assign(e,{uid,name:nameOf(uid),team:'r',snaps:[],lag:NetSmooth.lag(),lastRecv:0,present:false,alive:false});
   setGun(e.model,0);e.model.visible=false;scene.add(e.model);remotes.set(uid,e);rebuildEnts();return e;
 }
@@ -2741,11 +2793,10 @@ function animModel(e,dt){
   if(!e.present){m.visible=false;return}
   if(!e.alive){e.dieT+=dt;m.rotation.set(0,e.yaw,Math.min(1.5,e.dieT*5));m.position.set(e.pos.x,e.pos.y+Math.min(.25,e.dieT),e.pos.z);if(e.dieT>2.2)m.visible=false;return}
   if(e!==player)m.visible=true;
-  m.position.copy(e.pos);m.rotation.set(0,e.yaw,0);suitDetail(m);
+  m.position.copy(e.pos);m.rotation.set(0,e.yaw,0);
   const sp=Math.hypot(e.vel.x,e.vel.z);
   e.walk+=dt*sp*1.7;const sw=e.onGround?Math.sin(e.walk)*Math.min(1,sp/4)*.65:.35;
   u.legs[0].rotation.x=sw;u.legs[1].rotation.x=-sw;
-  if(e.onGround){const k=Math.min(1,sp/4),c=Math.cos(e.walk);bendKnees(u,k*(.12+.75*Math.max(0,c)),k*(.12+.75*Math.max(0,-c)))}else bendKnees(u,.75,.45);
   u.arms.rotation.x=e.pitch*.9;u.head.rotation.x=e.pitch*.5;
   u.arms.position.y=1.44+(e.reloadT>0?-.12:0);
   // the gun jumps back a little on each shot and settles again
@@ -2904,7 +2955,7 @@ function updateLights(dt){
     if(f.next<=0){f.until=.25+Math.random()*.6;f.next=3+Math.random()*9;const fd=camera.position.distanceTo(f.pos);if(fd<(f.g>=0?22:16))sfxCrackle(1-fd/(f.g>=0?22:16))}
     let lit=true;
     if(f.until>0){f.until-=dt;f.tick-=dt;if(f.tick<=0){f.tick=.04+Math.random()*.07;f.off=Math.random()<.5}lit=!f.off}
-    f.mat.color.setHex(lit?LIT_ON:LIT_OFF);
+    f.mat.color.setHex(lit?0xfffae6:0x5c5644);
     // a bank of panels that flickers also dims the floor, ceiling and walls of its area
     if(f.g>=0&&flickOn[f.g]!==(lit?1:.5)){flickOn[f.g]=lit?1:.5;dirty=true}
   }
@@ -2976,7 +3027,7 @@ function frame(now){
   updateDnums(running?dt:0);
   if(bannerTimer>0){bannerTimer-=dt;if(bannerTimer<=0)hud.banner.hidden=true}
   clockT+=dt;if(clockT>.25){clockT=0;hud.clock.textContent=fmtClock(state==='menu'?now/1000:matchTime)}
-  nearFirst();renderer.render(scene,camera);
+  renderer.render(scene,camera);
   requestAnimationFrame(frame);
 }
 
@@ -3156,8 +3207,8 @@ let lkAsked=false;
 function lkLoad(){
   if(lkAsked)return;lkAsked=true;
   loadScript('locker.js').then(()=>{
-    LK=window.BackroomsLocker({THREE,scene,renderer,camera,store,$,TX,esc,SUIT,bakeSuit,hang,suitMat,makeSuit,setSuit,setGun,SUITS,GUN_TIP,gunVMat,
-      plyTex,PIECE_GEO,canvasTex,noise,player,opp,remotes,WEAPONS,RM,Net,
+    LK=window.BackroomsLocker({THREE,scene,renderer,camera,store,$,TX,esc,flatBox,joinGeos,makeSuit,setSuit,setGun,SUITS,GUN_SRC,GUN_GEO,GUN_TIP,gunFit,GC,gunVMat,
+      plyTex,canvasTex,noise,player,opp,remotes,WEAPONS,RM,Net,
       get on(){return lockerOn()},get state(){return state},get online(){return online},get phase(){return phase},get RD(){return RD},
       get roster(){return roster},get touch(){return touchUI},get ents(){return ents},
       teamOf:e=>online?(e===player?roster.get(Net.uid):e.team)||null:e===player?'me':null,
@@ -3175,7 +3226,7 @@ lkSync();if(CAPTAINS)CAPTAINS.onChange(lkSync);
 // Test hook for automated browser tests only (navigator.webdriver is set by Playwright and similar tools).
 if(navigator.webdriver)window.__br={get state(){return state},get online(){return online},get phase(){return phase},get R(){return RD},get roster(){return roster},get curMatch(){return curMatch},get curRound(){return curRound},
   get lobbyShown(){return lobbyShown},get myTeamPref(){return myTeamPref},get myKills(){return myKills},get specUid(){return specUid},get N(){return N},get W(){return W},get ents(){return ents},get score(){return score},get mode(){return mode},
-  get LK(){return LK},lockerOn,lkLoad,makeSuit,SUITS,GUN_GEO,animModel,suitDetail,nearFirst,set phase(v){phase=v},
+  get LK(){return LK},lockerOn,lkLoad,makeSuit,SUITS,GUN_GEO,set phase(v){phase=v},
   Net,player,opp,remotes,names,kills,setMyTeam,hostStart,hostRandomize,hostSetTarget,hostToLobby,cellFor,camTarget,cycleSpectate,isSpectating,handleEvent,damageEntity,raycast,startPractice,toMenu,joinPrivate,liveHumans,
   hitboxes,solids:()=>solids,ramps:()=>ramps,pieces,walls:()=>({h:hWall,v:vWall}),keys,renderer,scene,camera,
   // collision audit: the real movement, building and interpolation code, driven step by step

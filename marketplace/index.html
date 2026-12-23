@@ -130,10 +130,11 @@ textarea.mk-in{min-height:120px;resize:vertical}
     <summary>Rules and fees</summary>
     <p id="feeLine">Listing is free and the marketplace takes no cut of your sale. Stripe's card processing fee (2.9% + 30¢) comes out of the seller's payout.</p>
     <p>Sell only things that are yours and legal for anyone to buy. No weapons, alcohol, vapes, drugs or medicine, no tickets, accounts, schoolwork or answers, and nothing stolen or counterfeit. Listings that get reported are hidden and can be removed.</p>
+    <p><b>Nothing explicit.</b> No sexual or adult items, services, pictures or language, in listings or in offers. Explicit listings are refused, and any that are already up are taken down. If you see one, press “Report this listing”.</p>
     <p>Keep phone numbers, emails, links and usernames out of listings and offers: you get each other's details when the item is paid for. Meet in a public place, bring someone with you, and check the item before you leave. If you're under 18, ask a parent or guardian before buying or selling, and have them set up payouts with you. Sales are between the buyer and the seller; if an item never turns up, use the report button so the listing can be looked at.</p>
   </details>
 
-  <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+  <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../outreach/">Outreach</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 </div>
 <div id="toast" role="status" hidden></div>
 <script src="/analytics/tracker.js" data-site="marketplace" defer></script>
@@ -192,7 +193,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
   function statusChip(s, l) {
     var m = { open: ['Haggling', 'go'], accepted: ['Deal agreed', 'go'], paid: ['Paid', 'go'], declined: ['Turned down', 'no'], withdrawn: ['Withdrawn', ''], closed: ['Closed', ''],
-      active: ['For sale', 'go'], pending: ['Sale pending', ''], sold: ['Sold', 'go'], hidden: ['Hidden after reports', 'no'] }[s] || [s, ''];
+      active: ['For sale', 'go'], pending: ['Sale pending', ''], sold: ['Sold', 'go'], hidden: ['Hidden after reports', 'no'], banned: ['Taken down', 'no'] }[s] || [s, ''];
     return '<span class="chip ' + m[1] + '">' + esc(l || m[0]) + '</span>';
   }
 
@@ -287,6 +288,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
       h += payoutBox(item.seller);
       h += '<div class="box"><h3>Your listing</h3><p class="meta">Buyers see none of this until they’ve paid: ' + esc(l.contact) + '</p>' +
         (l.status === 'hidden' ? '<p>This listing was reported several times and is hidden while it’s looked at.</p>' : '') +
+        (l.status === 'banned' ? '<p>This was taken down because nothing explicit can be sold here. Nobody else can see it. If that’s a mistake, post it again in different words.</p>' : '') +
         (l.status !== 'sold' ? '<div class="row">' + (l.status === 'active' ? '<a class="btn small" href="#edit/' + l.id + '">Edit</a>' : '') + '<button class="btn small danger" type="button" data-act="remove">Take it down</button></div>' : '') + '</div>';
       var live = item.offers.filter(function (x) { return x.status === 'open' || x.status === 'accepted' || x.status === 'paid'; });
       var done = item.offers.length - live.length;
@@ -365,8 +367,8 @@ textarea.mk-in{min-height:120px;resize:vertical}
       '<label>Roughly where<input class="mk-in" name="area" maxlength="60" required value="' + esc(v.area) + '" placeholder="A town or school, not your address"></label>' +
       '<label>Category<select class="mk-in" name="cat">' + opts(CATS, v.cat) + '</select></label>' +
       '<label>Condition<select class="mk-in" name="cond">' + opts(CONDS, v.cond) + '</select></label>' +
-      '<label class="wide">Description<textarea class="mk-in" name="desc" maxlength="1500" placeholder="What’s included, any marks or faults, why you’re selling.">' + esc(v.desc) + '</textarea><small>Leave out phone numbers, emails, links and usernames.</small></label>' +
-      '<label class="wide">Photos (up to ' + cfg.maxPhotos + ')<input class="mk-in" type="file" name="photos" accept="image/*" multiple><small>' + (l && l.photos ? 'Choosing new photos replaces the ones below.' : 'The first one is the cover.') + '</small><span class="picks" id="picks">' + old + '</span></label>' +
+      '<label class="wide">Description<textarea class="mk-in" name="desc" maxlength="1500" placeholder="What’s included, any marks or faults, why you’re selling.">' + esc(v.desc) + '</textarea><small>Leave out phone numbers, emails, links and usernames. Nothing explicit.</small></label>' +
+      '<label class="wide">Photos (up to ' + cfg.maxPhotos + ')<input class="mk-in" type="file" name="photos" accept="image/*" multiple><small>' + (l && l.photos ? 'Choosing new photos replaces the ones below.' : 'The first one is the cover. No explicit photos.') + '</small><span class="picks" id="picks">' + old + '</span></label>' +
       '<label class="wide">How the buyer reaches you<input class="mk-in" name="contact" maxlength="200" required minlength="3" value="' + esc(v.contact) + '" placeholder="e.g. Text 555-0100, or an email"><small>Private. Only shown to the buyer after they’ve paid, along with your name.</small></label>' +
       '<div class="wide row"><button class="btn primary" type="submit">' + (l ? 'Save changes' : 'Post it') + '</button><span class="meta">By posting you agree to the rules at the bottom of this page.</span></div></form>';
     netLine();

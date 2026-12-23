@@ -8,8 +8,9 @@
      ground is (how far a leaf slides on it), `inlet` marks the cells of a mulch chute or net, `areaOf` says which
      garden a cell belongs to, and `flow`/`curX`/`curZ` mark moving water and its current.
    - Things that stand still (ground, walls, hedges, trees, benches, bins, chutes, gates) are built from the plan's
-     lists; the plan's own scenery comes from its draw(ctx). All shapes and textures are made here in code; nothing is
-     downloaded. STORIES.md (the story notes) describes every plan field. */
+     lists; the plan's own scenery comes from its draw(ctx). The shapes come from parts.js, plants.js and places.js and
+     their surfaces from surfaces.js, all made in code; nothing is downloaded. STORIES.md (the story notes) describes
+     every plan field. */
 (function () {
   'use strict';
   var WR = window.WR = window.WR || {};
@@ -25,12 +26,18 @@
   var STORY = WR.STORY = WR.pickStory(), plan = WR.PLAN = PLANS[STORY];
   if (!plan) throw new Error('Leaf Sweep: no plan for the story "' + STORY + '"');
   plan.id = STORY;
+  /* Fine shapes, or plain ones for phones and the Low setting. Decided once, when the page opens, because the garden is
+     built then: a change of graphics shows its shapes the next time the game is opened. */
+  WR.fine = (function () {
+    var q = null; ['main', STORY].forEach(function (id) { try { q = (JSON.parse(localStorage.getItem(WR.saveKey(id)) || '{}').set || {}).q || q; } catch (e) {} });
+    return q ? q !== 'low' : !(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+  })();
 
   /* ---------- defaults, so a plan only says what is its own ---------- */
   var CANOPY0 = ['#d98a2b', '#c8502a', '#e2b53c', '#b83e25', '#d9a13a', '#a9ad3d', '#cf6f2a'];
   var GROUNDS0 = [
-    { id: 'lawn', tex: 'lawn', scale: 0.5, friction: 7.5, map: '#86a85c' }, { id: 'pave', tex: 'pave', scale: 0.5, friction: 3.2, map: '#c9c2b0' },
-    { id: 'deck', tex: 'deck', scale: 0.8, friction: 4.2, map: '#c79a62', step: 'wood' }, { id: 'gravel', tex: 'gravel', scale: 0.6, friction: 6.0, map: '#d6c8a4' }];
+    { id: 'lawn', friction: 7.5, map: '#86a85c' }, { id: 'pave', friction: 3.2, map: '#c9c2b0' },
+    { id: 'deck', friction: 4.2, map: '#c79a62', step: 'wood' }, { id: 'gravel', friction: 6.0, map: '#d6c8a4' }];
   var LOOK0 = { exposure: 1.0, sun: { pos: [-36, 30, 42], at: [-1.6, 0, 2], color: '#ffe2b4', intensity: 1.0, shadow: 40 }, hemi: { sky: '#bcd6f2', ground: '#9a8563', intensity: 0.62 }, ambient: 0.05,
     fog: { color: '#f1d9b0', near: 50, far: 230 }, far: '#74904a', sky: { stops: [[0, '#3a74bd'], [0.3, '#6fa6dc'], [0.43, '#a9cbe8'], [0.485, '#dfe6e4'], [0.5, '#f6dfb6'], [1, '#f1d3a2']], clouds: 11 } };
   function merge(base, over) { var o = {}, k; for (k in base) o[k] = base[k]; for (k in over || {}) o[k] = over[k] && typeof over[k] === 'object' && !Array.isArray(over[k]) && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) ? merge(base[k], over[k]) : over[k]; return o; }
@@ -46,8 +53,8 @@
     if (P.gateGround == null) P.gateGround = Math.min(3, P.grounds.length - 1);
     if (!P.spawn) { var a0 = P.areas[P.first]; P.spawn = { x: (a0.x0 + a0.x1) / 2, z: (a0.z0 + a0.z1) / 2, yaw: 0 }; }
     P.look = merge(LOOK0, P.look); P.canopy = P.canopy || CANOPY0;
-    P.wallStyle = merge({ tex: 'brick', scale: 0.42, cap: '#d6cdbb', piers: true }, P.wallStyle);
-    P.hedgeStyle = merge({ tex: 'hedge', h: 1.9, scale: 0.5 }, P.hedgeStyle);
+    P.wallStyle = merge({ surf: 'brick', color: '#a86c54', cap: '#d6cdbb', piers: true }, P.wallStyle);
+    P.hedgeStyle = merge({ h: 1.9, color: '#4a7a38' }, P.hedgeStyle);
     if (!P.titleCam) { var sp = P.spawn, fx = -Math.sin(sp.yaw), fz = -Math.cos(sp.yaw); P.titleCam = { x: sp.x - fx * 6, y: 4.2, z: sp.z - fz * 6, sx: 1.6, sz: 0.8, at: [sp.x + fx * 4, 1.0, sp.z + fz * 4], speed: 0.00004 }; }
     return P;
   };
@@ -219,158 +226,17 @@
   }
   WR.collide = function (p, r) { return collideOn(pblock, p, r); };
 
-  /* ---------- small helpers for making things ---------- */
-  function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  WR.rng = rng;
-  function canvas(n, fn) { var c = document.createElement('canvas'); c.width = c.height = n; fn(c.getContext('2d'), n); return c; }
-  function tex(c, rep) { var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.encoding = THREE.sRGBEncoding; if (rep) t.repeat.set(rep, rep); return t; }
-  WR.tex = tex;
-  function speckle(g, n, count, cols, min, max, r) { for (var i = 0; i < count; i++) { g.fillStyle = cols[(r() * cols.length) | 0]; var s = min + r() * (max - min); g.fillRect(r() * n, r() * n, s, s); } }
-  function texLawn() { var r = rng(11); return canvas(512, function (g, n) {
-    g.fillStyle = '#5c8c3a'; g.fillRect(0, 0, n, n);
-    for (var i = 0; i < 900; i++) { g.fillStyle = ['rgba(70,115,45,.35)', 'rgba(110,160,70,.3)', 'rgba(60,100,40,.3)'][(r() * 3) | 0]; g.beginPath(); g.ellipse(r() * n, r() * n, 10 + r() * 26, 8 + r() * 18, r() * 3, 0, 6.3); g.fill(); }
-    g.lineWidth = 1.3; g.lineCap = 'round'; for (i = 0; i < 9000; i++) { var x = r() * n, y = r() * n; g.strokeStyle = ['rgba(140,185,85,.6)', 'rgba(48,88,34,.55)', 'rgba(96,146,60,.6)', 'rgba(170,200,100,.4)'][(r() * 4) | 0]; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - .5) * 5, y - 3 - r() * 7); g.stroke(); }
-  }); }
-  function texPave() { var r = rng(12); return canvas(512, function (g, n) {
-    g.fillStyle = '#6f6a60'; g.fillRect(0, 0, n, n);
-    for (var y = 0; y < 4; y++) for (var x = -1; x < 3; x++) { var ox = (y % 2) * 128 + x * 256, sh = 158 + (r() * 30 | 0), oy = y * 128;
-      [ox, ox - n].forEach(function (px) { g.fillStyle = 'rgb(' + (sh + 10) + ',' + (sh + 3) + ',' + (sh - 12) + ')'; g.fillRect(px + 4, oy + 4, 248, 120);
-        g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(px + 4, oy + 4, 248, 3); g.fillRect(px + 4, oy + 4, 3, 120); g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(px + 4, oy + 121, 248, 3); g.fillRect(px + 249, oy + 4, 3, 120); }); }
-    speckle(g, n, 5200, ['rgba(0,0,0,.05)', 'rgba(255,255,255,.06)', 'rgba(90,70,40,.07)'], 1, 5, r);
-  }); }
-  function texDeck() { var r = rng(13); return canvas(256, function (g, n) {
-    for (var p = 0; p < 4; p++) { var sh = r(); g.fillStyle = 'rgb(' + (150 + sh * 26 | 0) + ',' + (104 + sh * 20 | 0) + ',' + (62 + sh * 14 | 0) + ')'; g.fillRect(0, p * 64, n, 64);
-      g.strokeStyle = 'rgba(80,48,22,.22)'; g.lineWidth = 1; for (var k = 0; k < 9; k++) { var y = p * 64 + 5 + r() * 54; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(80, y + r() * 6 - 3, 170, y + r() * 6 - 3, n, y); g.stroke(); }
-      g.fillStyle = '#4c311a'; g.fillRect(0, p * 64, n, 3); var jx = r() * n; g.fillRect(jx, p * 64, 2, 64); g.fillStyle = '#3a2513'; g.fillRect(jx + 6, p * 64 + 14, 3, 3); g.fillRect(jx + 6, p * 64 + 46, 3, 3); }
-  }); }
-  function texGravel() { var r = rng(14); return canvas(256, function (g, n) { g.fillStyle = '#b9a987'; g.fillRect(0, 0, n, n); speckle(g, n, 5200, ['#a59373', '#cbbd9c', '#948264', '#d8ccae', '#857456'], 2, 5, r); }); }
-  function texBrick() { var r = rng(15); return canvas(512, function (g, n) {
-    g.fillStyle = '#c9bda8'; g.fillRect(0, 0, n, n);
-    for (var y = 0; y < 16; y++) for (var x = -1; x < 8; x++) { var ox = x * 64 + (y % 2) * 32, t = r(), dk = r() < .12 ? -34 : 0;
-      g.fillStyle = 'rgb(' + (158 + t * 36 + dk | 0) + ',' + (88 + t * 24 + dk * .6 | 0) + ',' + (64 + t * 18 + dk * .5 | 0) + ')'; g.fillRect(ox + 2, y * 32 + 2, 60, 28);
-      g.fillStyle = 'rgba(255,230,200,.13)'; g.fillRect(ox + 2, y * 32 + 2, 60, 3); g.fillStyle = 'rgba(40,10,0,.16)'; g.fillRect(ox + 2, y * 32 + 27, 60, 3); }
-    speckle(g, n, 3600, ['rgba(0,0,0,.06)', 'rgba(255,240,220,.07)'], 1, 4, r);
-  }); }
-  function texHedge() { var r = rng(16); return canvas(256, function (g, n) {
-    g.fillStyle = '#2f5a2c'; g.fillRect(0, 0, n, n);
-    for (var i = 0; i < 2600; i++) { g.fillStyle = ['#356a31', '#28502a', '#417a38', '#234724', '#4d8a3e'][(r() * 5) | 0]; g.beginPath(); g.ellipse(r() * n, r() * n, 2 + r() * 4, 1.5 + r() * 2.5, r() * 3.14, 0, 6.3); g.fill(); }
-  }); }
-  var TEXTURES = { lawn: texLawn, pave: texPave, deck: texDeck, gravel: texGravel, brick: texBrick, hedge: texHedge };
-  // a texture by name, or a plan's own function(kit) that returns a canvas
-  function texCanvas(t) { return typeof t === 'function' ? t(WR.kit) : TEXTURES[t](); }
-
-  // colours are written as ordinary screen colours and turned into linear light here (the renderer shows sRGB)
-  function lin(c) { return new THREE.Color(c).convertSRGBToLinear(); }
-  WR.lin = lin;
-  // a pile of boxes, cylinders and blobs with a colour each, drawn as one mesh
-  function Builder() { this.p = []; this.n = []; this.c = []; }
-  Builder.prototype.add = function (geo, color, x, y, z, ry, jitter) {
-    var g = geo.index ? geo.toNonIndexed() : geo, m = new THREE.Matrix4().makeRotationY(ry || 0); m.setPosition(x, y, z); g.applyMatrix4(m);
-    var P = g.attributes.position.array, N = g.attributes.normal.array, col = lin(color), j = jitter || 0;
-    for (var i = 0; i < P.length; i += 9) { var k = 1 + (Math.sin(i * 12.9898 + x * 7.1) * 43758.5453 % 1) * j;
-      for (var v = 0; v < 9; v += 3) { this.p.push(P[i + v], P[i + v + 1], P[i + v + 2]); this.n.push(N[i + v], N[i + v + 1], N[i + v + 2]); this.c.push(col.r * k, col.g * k, col.b * k); } }
-    g.dispose(); return this;
-  };
-  Builder.prototype.box = function (x, y, z, w, h, d, color, ry) { return this.add(new THREE.BoxGeometry(w, h, d), color, x, y, z, ry); };
-  Builder.prototype.cyl = function (x, y, z, rt, rb, h, color, seg) { return this.add(new THREE.CylinderGeometry(rt, rb, h, seg || 10), color, x, y, z); };
-  Builder.prototype.blob = function (x, y, z, r, color, sy, seed) {
-    var g = new THREE.IcosahedronGeometry(r, 1), P = g.attributes.position.array, rr = rng((seed || 1) * 977 + 5), cache = {};
-    for (var i = 0; i < P.length; i += 3) { var key = P[i].toFixed(2) + P[i + 1].toFixed(2) + P[i + 2].toFixed(2), k = cache[key] || (cache[key] = 0.82 + rr() * 0.36); P[i] *= k; P[i + 1] *= k * (sy || 1); P[i + 2] *= k; }
-    g.computeVertexNormals(); return this.add(g, color, x, y, z, 0, 0.16);
-  };
-  // a smooth ball, stretched to (rx,ry,rz)
-  Builder.prototype.ball = function (x, y, z, rx, ry, rz, color, seg) { var g = new THREE.SphereGeometry(1, seg || 10, Math.max(6, (seg || 10) - 2)); g.scale(rx, ry, rz); g.computeVertexNormals(); return this.add(g, color, x, y, z); };
-  // ready-made triangles: positions, normals, colours (already linear)
-  Builder.prototype.raw = function (P, N, C) { for (var i = 0; i < P.length; i++) { this.p.push(P[i]); this.n.push(N[i]); this.c.push(C[i]); } return this; };
-  Builder.prototype.mesh = function (mat) {
-    var g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
-    return new THREE.Mesh(g, mat || new THREE.MeshLambertMaterial({ vertexColors: true }));
-  };
-  WR.Builder = Builder;
-  // boxes sharing one repeating texture, with texture coordinates taken from where each face is in the world
-  function texBoxes(list, h0, y0, scale) {
-    var p = [], n = [], uv = [];
-    list.forEach(function (b) {
-      var h = h0 || b[4], g = new THREE.BoxGeometry(b[1] - b[0], h, b[3] - b[2]).toNonIndexed(); g.translate((b[0] + b[1]) / 2, y0 + h / 2, (b[2] + b[3]) / 2);
-      var P = g.attributes.position.array, N = g.attributes.normal.array;
-      for (var i = 0; i < P.length; i += 3) { p.push(P[i], P[i + 1], P[i + 2]); n.push(N[i], N[i + 1], N[i + 2]);
-        if (Math.abs(N[i + 1]) > .5) uv.push(P[i] * scale, P[i + 2] * scale); else if (Math.abs(N[i]) > .5) uv.push(P[i + 2] * scale, P[i + 1] * scale); else uv.push(P[i] * scale, P[i + 1] * scale); }
-    });
-    var G2 = new THREE.BufferGeometry(); G2.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); G2.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); G2.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return G2;
-  }
-  function groundGeo(list, y, scale) {
-    var p = [], n = [], uv = [];
-    list.forEach(function (b) { [[0, 2], [0, 3], [1, 2], [1, 2], [0, 3], [1, 3]].forEach(function (v) { p.push(b[v[0]], y, b[v[1]]); n.push(0, 1, 0); uv.push(b[v[0]] * scale, b[v[1]] * scale); }); });
-    var G2 = new THREE.BufferGeometry(); G2.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); G2.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); G2.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return G2;
-  }
+  /* ---------- the garden, from the plan's lists ---------- */
+  var kit = WR.kit, S = WR.surf, Builder = WR.Builder, lin = WR.lin, rng = WR.rng;
+  // a gate's board: its garden's name, and what it costs while it is locked
   function signTexture(lines) {
-    var t = new THREE.CanvasTexture(canvas(256, function (g) {
-      g.fillStyle = '#6b4526'; g.fillRect(0, 64, 256, 128); g.fillStyle = '#f3e3bd'; g.fillRect(6, 70, 244, 116);
-      g.fillStyle = '#3b2613'; g.textAlign = 'center'; g.font = '700 30px Fraunces, Georgia, serif'; g.fillText(lines[0], 128, 116, 232);
-      g.font = '600 24px Nunito, system-ui, sans-serif'; g.fillStyle = '#7a4a1e'; g.fillText(lines[1] || '', 128, 160, 232);
-    })); t.encoding = THREE.sRGBEncoding; return t;
-  }
-
-
-  /* ---------- the things that stand in a garden ---------- */
-  // a tree: a tapered trunk with two limbs and a crown of rounded, lumpy masses, lighter on top and darker beneath.
-  // `crown` (optional) is the Builder the crown goes into, so a story can give trees crowns it can change or hide.
-  function tree(B, x, z, s, n, fine, crown) {
-    var H = 3.1 * s, bark = '#5b4332', g, k, CB = crown || B, CANOPY = plan.canopy;
-    B.cyl(x, H / 2, z, 0.17 * s, 0.33 * s, H, bark, 9); B.cyl(x, 0.12, z, 0.34 * s, 0.5 * s, 0.24, bark, 9);
-    [[0.62, 0.9, 1.5], [-0.55, 2.6, 1.3], [0.4, 4.4, 1.1]].forEach(function (b) {
-      g = new THREE.CylinderGeometry(0.06 * s, 0.12 * s, b[2] * s, 6); g.translate(0, b[2] * s / 2, 0); g.rotateZ(b[0]); g.rotateY(b[1] + n); B.add(g, bark, x, H * 0.72, z); });
-    var c1 = lin(CANOPY[n % CANOPY.length]), c2 = lin(CANOPY[(n + 3) % CANOPY.length]), col = new THREE.Color();
-    [[0, 1.15, 0, 2.05], [1.25, 0.45, 0.45, 1.4], [-1.15, 0.6, -0.7, 1.5], [0.25, 0.4, -1.25, 1.25], [-0.4, 1.95, 0.35, 1.2], [0.3, 0.5, 1.2, 1.15]].forEach(function (L, li) {
-      var r = L[3] * s, geo = new THREE.IcosahedronGeometry(1, fine ? 2 : 1), P = geo.attributes.position.array, pp = [], nn = [], cc = [], sd = n * 1.7 + li * 2.3;
-      for (k = 0; k < P.length; k += 3) {
-        var nx = P[k], ny = P[k + 1], nz = P[k + 2], d = 1 + 0.15 * Math.sin(3.1 * nx + sd) * Math.sin(2.7 * ny + sd * 1.3) + 0.11 * Math.sin(4.7 * nz + sd * 2.1) + 0.06 * Math.sin(9 * nx + 7 * nz + sd);
-        pp.push(x + L[0] * s + nx * r * d, H + L[1] * s + ny * r * d * 0.8, z + L[2] * s + nz * r * d); nn.push(nx, ny, nz);
-        var mix = 0.5 + 0.5 * Math.sin(5.3 * nx + 4.1 * nz + sd * 3), shade = 0.58 + 0.5 * Math.max(0, ny * 0.5 + 0.5) + 0.12 * Math.sin(11 * nx + 13 * ny + 9 * nz + sd);
-        col.copy(c1).lerp(c2, mix * 0.35); cc.push(col.r * shade, col.g * shade, col.b * shade);
-      }
-      CB.raw(pp, nn, cc); geo.dispose();
-    });
-  }
-  function bench(B, x, z, turned) {
-    var ry = turned ? Math.PI / 2 : 0, wood = '#9a6638', wood2 = '#8a5a30', iron = '#2d2b2a', q;
-    function at(lx, y, lz, w, h, d, c) { var X = turned ? lz : lx, Zz = turned ? lx : lz; B.box(x + X, y, z + Zz, w, h, d, c, ry); }
-    for (q = 0; q < 3; q++) at(0, 0.44, -0.16 + q * 0.16, 1.8, 0.04, 0.13, q % 2 ? wood2 : wood);
-    for (q = 0; q < 2; q++) at(0, 0.66 + q * 0.17, 0.25, 1.8, 0.12, 0.04, q % 2 ? wood2 : wood);
-    [-0.82, 0.82].forEach(function (e) { at(e, 0.22, -0.2, 0.06, 0.44, 0.06, iron); at(e, 0.44, 0.24, 0.06, 0.88, 0.06, iron); at(e, 0.6, 0, 0.07, 0.05, 0.5, iron); at(e, 0.4, 0, 0.05, 0.05, 0.46, iron); });
-  }
-  /* a garden house facing -z: door, lit windows with shutters, roof, chimney, a step and pots. Hs = { x0, x1, z0, z1 }
-     (its footprint; mark it solid in the plan's solids()), pots = [[x, z], ...]. `o` may change the colours: wall, trim,
-     roof, roof2, door (the defaults are the Walled Gardens' house). */
-  function house(B, glow, Hs, pots, o) {
-    o = o || {};
-    var cx = (Hs.x0 + Hs.x1) / 2, z0 = Hs.z0, z1 = Hs.z1, zc = (z0 + z1) / 2, w = Hs.x1 - Hs.x0, d = z1 - z0, wall = o.wall || '#eadfc4', trim = o.trim || '#f6f1e4', roof = o.roof || '#a4543a', green = o.door || '#35604a', q;
-    B.box(cx, 1.55, zc, w, 3.1, d, wall); B.box(cx, 0.3, zc, w + 0.12, 0.6, d + 0.12, '#9a5b42');
-    // roof: two slopes, a ridge, gable ends, a chimney
-    var half = d / 2 + 0.35, rise = 1.9, len = Math.hypot(half, rise), ang = Math.atan2(rise, half), g1 = new THREE.BoxGeometry(w + 0.8, 0.16, len); g1.rotateX(-ang); B.add(g1, roof, cx, 3.1 + rise / 2, zc - half / 2);
-    var g2 = new THREE.BoxGeometry(w + 0.8, 0.16, len); g2.rotateX(ang); B.add(g2, o.roof2 || '#93482f', cx, 3.1 + rise / 2, zc + half / 2);
-    B.box(cx, 3.1 + rise + 0.04, zc, w + 0.9, 0.14, 0.24, '#7d3d28');
-    var wc = lin(wall), gp = [], gn = [], gcc = [];
-    [-1, 1].forEach(function (sd) { var X = cx + sd * w / 2, pts = sd < 0 ? [[z0, 3.1], [z1, 3.1], [zc, 3.1 + rise]] : [[z1, 3.1], [z0, 3.1], [zc, 3.1 + rise]]; pts.forEach(function (p2) { gp.push(X, p2[1], p2[0]); gn.push(sd, 0, 0); gcc.push(wc.r, wc.g, wc.b); }); });
-    B.raw(gp, gn, gcc);
-    B.box(cx + 3.1, 4.9, zc + 0.9, 0.75, 1.7, 0.75, '#9a5b42'); B.box(cx + 3.1, 5.8, zc + 0.9, 0.9, 0.12, 0.9, '#d8d0c0');
-    // the door, its step and a small canopy
-    var zf = z0 - 0.02;
-    B.box(cx, 1.2, zf, 1.36, 2.4, 0.1, trim); B.box(cx, 1.14, zf - 0.04, 1.06, 2.16, 0.08, green);
-    [[-0.26, 1.62], [0.26, 1.62], [-0.26, 0.66], [0.26, 0.66]].forEach(function (pn) { B.box(cx + pn[0], pn[1], zf - 0.085, 0.36, pn[1] > 1 ? 0.72 : 0.8, 0.02, '#2b4f3d'); });
-    B.ball(cx + 0.4, 1.12, zf - 0.11, 0.045, 0.045, 0.045, '#e0b53a'); B.box(cx, 2.56, zf - 0.34, 1.9, 0.1, 0.8, roof);
-    B.box(cx, 0.09, z0 - 0.42, 2.0, 0.18, 0.84, '#c9c2b2'); B.box(cx, 0.045, z0 - 0.98, 2.3, 0.09, 0.34, '#bdb5a4'); B.box(cx, 0.105, z0 - 0.5, 0.95, 0.03, 0.5, '#7b5536');
-    // windows with shutters; the glass is its own bright mesh so it glows a little
-    [-3.05, 3.05].forEach(function (wx0) {
-      var wx = cx + wx0;
-      B.box(wx, 1.75, zf, 1.56, 1.46, 0.1, trim); glow.box(wx, 1.75, zf - 0.03, 1.36, 1.26, 0.06, '#ffd88c');
-      B.box(wx, 1.75, zf - 0.07, 0.05, 1.26, 0.03, trim); B.box(wx, 1.75, zf - 0.07, 1.36, 0.05, 0.03, trim); B.box(wx, 1.0, zf - 0.07, 1.7, 0.07, 0.2, trim);
-      [-1, 1].forEach(function (sd) { B.box(wx + sd * 0.98, 1.75, zf - 0.03, 0.38, 1.46, 0.05, green); });
-      B.box(wx, 0.86, zf - 0.2, 1.5, 0.2, 0.26, '#7b5536'); for (q = 0; q < 6; q++) B.ball(wx - 0.62 + q * 0.25, 1.02, zf - 0.2, 0.15, 0.13, 0.13, ['#c8452a', '#e08a32', '#d9a23a'][q % 3], 7);
-    });
-    glow.ball(cx + 0.95, 2.05, zf - 0.12, 0.09, 0.12, 0.09, '#fff2c8'); B.box(cx + 0.95, 2.22, zf - 0.08, 0.05, 0.2, 0.14, '#2d2b2a');
-    (pots || []).forEach(function (pt, i) { B.cyl(pt[0], 0.22, pt[1], 0.26, 0.19, 0.44, '#b0623f', 12); B.ball(pt[0], 0.62, pt[1], 0.3, 0.3, 0.3, i ? '#4d8a3e' : '#3f7d3a', 9); });
+    var c = document.createElement('canvas'), g = c.getContext('2d'), k; c.width = c.height = 512;
+    g.fillStyle = '#6b4526'; g.fillRect(0, 136, 512, 240); g.fillStyle = '#7d5330'; g.fillRect(6, 142, 500, 228); g.fillStyle = '#f0e1bc'; g.fillRect(18, 154, 476, 204);
+    var r = rng(lines[0].length * 31 + 7); for (k = 0; k < 60; k++) { g.fillStyle = 'rgba(150,110,60,' + (0.03 + r() * 0.05).toFixed(3) + ')'; g.fillRect(18, 154 + r() * 202, 476, 1 + r() * 2); }
+    g.strokeStyle = '#a9824c'; g.lineWidth = 3; g.strokeRect(28, 164, 456, 184); g.fillStyle = '#8a6238'; [[34, 170], [478, 170], [34, 342], [478, 342]].forEach(function (q) { g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fill(); });
+    g.fillStyle = '#3b2613'; g.textAlign = 'center'; g.font = '700 60px Fraunces, Georgia, serif'; g.fillText(lines[0], 256, lines[1] ? 244 : 276, 430);
+    g.font = '600 46px Nunito, system-ui, sans-serif'; g.fillStyle = '#7a4a1e'; g.fillText(lines[1] || '', 256, 316, 430);
+    var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
   }
   /* the sky, painted on a canvas: a vertical gradient (`stops`), a glow round the sun at azimuth `az` (0..1 round the
      horizon) and soft clouds. o: { stops: [[0..1, colour], ...], glow: [[0..1, rgba], ...], glowR, sunY (0..1 down the
@@ -387,9 +253,10 @@
     if (o.paint) o.paint(g, 1024, 512, r);   // a plan's own touches (stars, a moon, a sea haze)
     var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
   }
-  // everything a plan's draw(ctx) and its other hooks can use to make things (also WR.kit)
-  WR.kit = { rng: rng, lin: lin, Builder: Builder, tex: tex, canvas: canvas, speckle: speckle, textures: TEXTURES, texCanvas: texCanvas, texBoxes: texBoxes, groundGeo: groundGeo,
-    signTexture: signTexture, skyTexture: skyTexture, tree: tree, bench: bench, house: house, gateBox: gateBox };
+  // everything a plan's draw(ctx) and its other hooks can use to make things is WR.kit; these two are the engine's own
+  kit.signTexture = signTexture; kit.skyTexture = skyTexture; kit.gateBox = gateBox;
+  // one flat sheet for each rectangle [x0, x1, z0, z1]
+  function flat(list, y) { var p = [], n = []; list.forEach(function (b) { [[0, 2], [0, 3], [1, 2], [1, 2], [0, 3], [1, 3]].forEach(function (v) { p.push(b[v[0]], y, b[v[1]]); n.push(0, 1, 0); }); }); var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); return g; }
 
   WR.buildWorld = function (scene) {
     var T = WR.T || function (s) { return s; };
@@ -400,83 +267,58 @@
     var dir = new THREE.DirectionalLight(lin(L.sun.color), L.sun.intensity); dir.position.copy(sunPos); dir.target.position.copy(sunAt); scene.add(dir); scene.add(dir.target);
     var sh = L.sun.shadow || 40, cam = dir.shadow.camera; cam.left = -sh; cam.right = sh; cam.top = sh; cam.bottom = -sh; cam.near = L.sun.near || 5; cam.far = L.sun.far || 150; dir.shadow.mapSize.set(2048, 2048); dir.shadow.bias = -0.0008; dir.shadow.normalBias = 0.03;
     out.sun = dir; out.sunDir = sd; out.hemi = hemi; out.amb = amb;
+    S.look(L, sd, lin); function bare(o) { return merge(o, { clouds: 0 }); }   // the sky's own material draws the clouds
     var az = Math.atan2(sd.z, -sd.x) / (Math.PI * 2); if (az < 0) az += 1;
-    var sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.MeshBasicMaterial({ map: skyTexture(az, L.sky), side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false })); sky.renderOrder = -10; scene.add(sky);
+    var sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), S.sky(new THREE.MeshBasicMaterial({ map: skyTexture(az, bare(L.sky)), side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false }))); sky.renderOrder = -10; scene.add(sky);
     out.sky = sky;
     scene.fog = new THREE.Fog(lin(L.fog.color), L.fog.near, L.fog.far);
-    if (L.far) { var far = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshLambertMaterial({ color: lin(L.far) })); far.rotation.x = -Math.PI / 2; far.position.y = -0.03; scene.add(far); out.far = far; }
+    if (L.far) { var far = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), S.ground({ far: true })); far.material.color.copy(lin(L.far)); far.rotation.x = -Math.PI / 2; far.position.y = -0.03; far.receiveShadow = true; scene.add(far); out.far = far; }
 
-    // ground, one mesh per surface
-    var GR = plan.grounds, mats = GR.map(function (g) { return texCanvas(g.tex); }).map(function (c) { return new THREE.MeshLambertMaterial({ map: tex(c) }); });
-    var lists = GR.map(function () { return []; });
-    WR.AREAS.forEach(function (a) { lists[a.ground].push([a.x0, a.x1, a.z0, a.z1]); });
-    lists.forEach(function (l, i) { if (!l.length) return; var m = new THREE.Mesh(groundGeo(l, 0, GR[i].scale), mats[i]); m.receiveShadow = true; scene.add(m); });
-    plan.overlays.forEach(function (o) { var rects = o.gates ? o.rects.concat(WR.GATES.map(gateBox)) : o.rects; if (!rects.length) return; var m = new THREE.Mesh(groundGeo(rects, o.y != null ? o.y : 0.012, GR[o.ground].scale), mats[o.ground]); m.receiveShadow = true; scene.add(m); });
-    out.groundMats = mats;
-    // walls with piers and caps; hedges
-    var piers = [], B = new Builder(), glowB = new Builder(), k, WS = plan.wallStyle, capC = WS.cap;
-    WALLS.forEach(function (w) {
-      var alongX = (w[1] - w[0]) > (w[3] - w[2]), a0 = alongX ? w[0] : w[2], a1 = alongX ? w[1] : w[3], n = Math.max(1, Math.round((a1 - a0) / 4.2)), h = w[4];
-      if (capC) B.box((w[0] + w[1]) / 2, h + 0.06, (w[2] + w[3]) / 2, w[1] - w[0] + 0.14, 0.12, w[3] - w[2] + 0.14, capC);
-      if (WS.piers) for (var q = 0; q <= n; q++) { var t = a0 + (a1 - a0) * q / n, px = alongX ? t : (w[0] + w[1]) / 2, pz = alongX ? (w[2] + w[3]) / 2 : t;
-        piers.push([px - 0.34, px + 0.34, pz - 0.34, pz + 0.34, h + 0.22]); B.box(px, h + 0.29, pz, 0.84, 0.14, 0.84, capC); B.box(px, h + 0.41, pz, 0.5, 0.1, 0.5, capC); }
-    });
-    if (WALLS.length) { var brick = new THREE.MeshLambertMaterial({ map: tex(texCanvas(WS.tex)) });
-      var wall = new THREE.Mesh(texBoxes(WALLS.concat(piers), 0, 0, WS.scale), brick); wall.castShadow = wall.receiveShadow = true; scene.add(wall); out.walls = wall; }
-    if (HEDGES.length) { var HS = plan.hedgeStyle, hedge = new THREE.Mesh(texBoxes(HEDGES, HS.h, 0, HS.scale), new THREE.MeshLambertMaterial({ map: tex(texCanvas(HS.tex)) })); hedge.castShadow = hedge.receiveShadow = true; scene.add(hedge); out.hedges = hedge; }
+    // the ground is one sheet: its material reads what is where from the grid
+    S.grounds(plan.grounds, lin); S.gridMap(); var gm = S.ground(), sheets = WR.AREAS.map(function (a) { return [a.x0, a.x1, a.z0, a.z1]; }).concat(WR.GATES.map(gateBox));
+    plan.overlays.forEach(function (o) { sheets = sheets.concat(o.rects); });
+    var ground = new THREE.Mesh(flat(sheets, 0), gm); ground.receiveShadow = true; scene.add(ground); out.ground = ground; out.groundMats = plan.grounds.map(function () { return gm; });
 
-    // props, all one mesh: trees, benches, then the plan's own scenery
-    TREES.forEach(function (t, n) { tree(B, t[0], t[1], t[2], n + 1, !!t[3]); });
-    BENCHES.forEach(function (b) { bench(B, b[0], b[1], b[2]); });
+    /* Three batches: B for everything solid, B.leaf for leaves and flowers, B.panes for windows. Walls, hedges and trees
+       come first, then the benches and the plan's own scenery. */
+    var B = new Builder(), glowB = new Builder(), k; B.leaf = new Builder(); B.panes = new Builder();
+    kit.walls(B, WALLS, plan.wallStyle); HEDGES.forEach(function (h) { kit.hedge(B, h[0], h[1], h[2], h[3], plan.hedgeStyle.h, plan.hedgeStyle); });
+    if (plan.dress !== false) kit.dress(B);
+    TREES.forEach(function (t, n) { kit.tree(B, t[0], t[1], t[2], n + 1); });
+    BENCHES.forEach(function (b) { kit.bench(B, b[0], b[1], b[2]); });
     var ctx = { plan: plan, scene: scene, B: B, glow: glowB, out: out, T: T, cellOf: WR.cellOf };
     for (k in WR.kit) ctx[k] = WR.kit[k];
     if (plan.draw) plan.draw(ctx);
-    // chutes: a dark grate with a painted border. Nets: two posts, a frame and a mesh, with a heap that grows.
+    // chutes: an iron grate in a painted kerb. Nets: two posts, a frame and a mesh, with a heap that grows.
     WR.CHUTES.forEach(function (c, n) {
       var hh = c.half || WR.CHUTE_HALF, rec = { def: c, heap: null };
       if (c.kind === 'net') {
         if (c.draw !== false) {
-          var nb = new Builder(), along = c.axis === 'z';
-          [-1, 1].forEach(function (s) { nb.cyl(c.x + (along ? 0 : s * (hh + .06)), .55, c.z + (along ? s * (hh + .06) : 0), .05, .06, 1.1, '#6f4a2a', 6); });
-          nb.box(c.x, 1.08, c.z, along ? .06 : hh * 2 + .2, .06, along ? hh * 2 + .2 : .06, '#5a3c22');
-          B.raw(nb.p, nb.n, nb.c);
-          var mesh = new THREE.Mesh(new THREE.PlaneGeometry(hh * 2, 1), new THREE.MeshLambertMaterial({ color: lin('#d8d0b8'), transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false }));
-          mesh.position.set(c.x, .55, c.z); if (!along) mesh.rotation.y = 0; else mesh.rotation.y = Math.PI / 2; scene.add(mesh); rec.panel = mesh;
-          var hb = new Builder(); hb.ball(0, 0, 0, .55, .4, .55, '#a8672b', 10); hb.ball(.2, .1, -.15, .3, .26, .3, '#c8822c', 8);
-          var heap = hb.mesh(); heap.position.set(c.x, .1, c.z); heap.scale.set(hh * 1.2, .05, hh * 1.2); heap.visible = false; scene.add(heap); rec.heap = heap;
+          var N2 = kit.net(B, scene, c.x, c.z, hh, c.axis === 'z'); N2.heap.scale.set(hh * 1.2, .05, hh * 1.2); rec.panel = N2.panel; rec.heap = N2.heap;
         }
       } else {
-        B.box(c.x, .006, c.z, hh * 2, .012, hh * 2, '#17130f');
-        for (var q = -3; q <= 3; q++) B.box(c.x + q * .21, .024, c.z, .05, .024, hh * 2, '#4c4a46');
-        [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(function (s) { B.box(c.x + s[0] * (hh + .07), .016, c.z + s[1] * (hh + .07), s[0] ? .14 : hh * 2 + .28, .03, s[0] ? hh * 2 + .28 : .14, '#e0b53a'); });
+        kit.chute(B, c.x, c.z, hh);
       }
       out.collectors[n] = rec;
     });
-    // bins: a slatted compost crate with a flag; the leaf heap inside is its own mesh so it can grow
-    WR.BINS.forEach(function (b, n) {
-      [[-.66, 0, .08, 1.4], [.66, 0, .08, 1.4], [0, -.66, 1.4, .08], [0, .66, 1.4, .08]].forEach(function (s) { for (var q = 0; q < 3; q++) B.box(b.x + s[0], .2 + q * .34, b.z + s[1], s[2], .26, s[3], q % 2 ? '#a9743f' : '#96653a'); });
-      [[-.66, -.66], [.66, -.66], [-.66, .66], [.66, .66]].forEach(function (s) { B.box(b.x + s[0], .6, b.z + s[1], .13, 1.2, .13, '#6f4a2a'); B.box(b.x + s[0], 1.22, b.z + s[1], .17, .05, .17, '#5a3c22'); });
-      B.cyl(b.x + .66, 1.95, b.z + .66, .03, .03, 1.5, '#6f4a2a', 5); B.box(b.x + .66 + .19, 2.5, b.z + .66 - .19, .54, .32, .03, '#e2572f', Math.PI / 4);
-      var hb = new Builder(); hb.ball(0, 0, 0, .6, .5, .6, '#a8672b', 10); hb.ball(.2, .1, -.15, .35, .3, .35, '#c8822c', 8); hb.ball(-.22, .08, .18, .32, .28, .32, '#b8552a', 8);
-      var heap = hb.mesh(); heap.position.set(b.x, .2, b.z); heap.scale.y = .3; scene.add(heap);
-      out.bins.push({ def: b, heap: heap });
-    });
-    var props = B.mesh(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })); props.castShadow = props.receiveShadow = true; scene.add(props);
-    var glowM = glowB.mesh(new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })); scene.add(glowM);
-    out.props = props; out.glow = glowM;
+    // bins: a slatted compost crate with a flag; the leaf heap inside is its own thing so it can grow
+    WR.BINS.forEach(function (b) { var heap = kit.bin(B, b.x, b.z); heap.position.set(b.x, .2, b.z); heap.scale.y = .3; scene.add(heap); out.bins.push({ def: b, heap: heap }); });
+    var props = B.mesh(null, true); props.castShadow = props.receiveShadow = true; scene.add(props); out.props = props;
+    if (B.leaf.p.length) { var green = B.leaf.mesh(S.leaves()); green.castShadow = green.receiveShadow = true; scene.add(green); out.leafage = green; }
+    if (B.panes.p.length) { var panes = B.panes.mesh(S.pane()); scene.add(panes); out.panes = panes; }
+    var glowM = glowB.mesh(new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })); scene.add(glowM); out.glow = glowM;
     // soft dark patches under the trees, for the setting without real shadows
     var bc = document.createElement('canvas'); bc.width = bc.height = 64; var bg2 = bc.getContext('2d'), bgr = bg2.createRadialGradient(32, 32, 4, 32, 32, 32); bgr.addColorStop(0, 'rgba(20,16,8,.5)'); bgr.addColorStop(1, 'rgba(20,16,8,0)'); bg2.fillStyle = bgr; bg2.fillRect(0, 0, 64, 64);
     var blobG = new THREE.PlaneGeometry(2, 2), blobM = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bc), transparent: true, depthWrite: false });
     out.blobs = new THREE.Group(); TREES.forEach(function (t) { var m = new THREE.Mesh(blobG, blobM); m.rotation.x = -Math.PI / 2; m.position.set(t[0] + 1.1 * t[2], .021, t[1] - .9 * t[2]); m.scale.set(3.4 * t[2], 2.8 * t[2], 1); out.blobs.add(m); }); scene.add(out.blobs);
-    // gates: two slatted leaves that swing open, and a sign over each
+    // gates: two leaves of upright pales that swing open, an iron arch from pier to pier and a board hanging from it
     WR.GATES.forEach(function (g) {
-      var grp = new THREE.Group(), leaves = [];
-      [-1, 1].forEach(function (side) {
-        var gb = new Builder(); for (var q = 0; q < 5; q++) gb.box(side * -(0.16 + q * .29), 0.92 + q * 0.035, 0, .2, 1.7 + q * 0.07, .06, q % 2 ? '#3f6b52' : '#386049'); gb.box(side * -.72, .45, .05, 1.4, .1, .05, '#2c4a3a'); gb.box(side * -.72, 1.45, .05, 1.4, .1, .05, '#2c4a3a');
-        var m = gb.mesh(); m.castShadow = true; var piv = new THREE.Group(); piv.position.x = side * 1.5; piv.add(m); grp.add(piv); leaves.push({ piv: piv, side: side });
-      });
-      var sign = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshBasicMaterial({ transparent: true })); sign.position.set(0, 2.75, .02); grp.add(sign);
-      var back = new THREE.Mesh(sign.geometry, sign.material); back.position.set(0, 2.75, -.02); back.rotation.y = Math.PI; grp.add(back);   // readable from both sides
+      var grp = new THREE.Group(), leaves = [], top = 0; WALLS.forEach(function (w) { if (g.x > w[0] - 1.8 && g.x < w[1] + 1.8 && g.z > w[2] - 1.8 && g.z < w[3] + 1.8) top = Math.max(top, w[4]); });
+      [-1, 1].forEach(function (side) { var m = kit.gateLeaf(side, g.color, plan.wallStyle.piers && top ? 0.33 : 0).mesh(); m.castShadow = m.receiveShadow = true; var piv = new THREE.Group(); piv.position.x = side * 1.5; piv.add(m); grp.add(piv); leaves.push({ piv: piv, side: side }); });
+      if (g.from >= 0 && plan.arches !== false) { var arch = kit.overthrow(Math.max(2.6, top), top || 0).mesh(); arch.castShadow = true; grp.add(arch); }
+      var sign = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshLambertMaterial({ transparent: true, alphaTest: 0.5 })); sign.position.set(0, 2.75, .034); sign.receiveShadow = true; grp.add(sign);
+      var back = new THREE.Mesh(sign.geometry, sign.material); back.position.set(0, 2.75, -.034); back.rotation.y = Math.PI; back.receiveShadow = true; grp.add(back);   // readable from both sides
+      var board = new Builder().as('timber').box(0, 0, -.034, 2.22, 1.05, .06, '#6b4526').mesh(); board.castShadow = true; sign.add(board);
       grp.position.set(g.x, 0, g.z); if (g.axis === 'z') grp.rotation.y = Math.PI / 2; scene.add(grp);
       out.gates.push({ def: g, leaves: leaves, sign: sign, back: back, open: 0, target: 0, group: grp });
     });
@@ -489,17 +331,19 @@
     };
     /* Change the light during play (a dusk): any of sun { pos, at, color, intensity }, hemi { sky, ground, intensity },
        ambient, fog { color, near, far }, sky { tint } (multiplies the painted sky) or sky { stops, ... } (paints it
-       again: slow, do it rarely), far (colour). Colours are screen colours. The shadow map is drawn again when the sun
+       again: slow, do it rarely; `map` hands it a picture painted already), far (colour). Colours are screen colours. The shadow map is drawn again when the sun
        has moved more than about half a degree. Exposure is the renderer's: game.js handles `exposure`. */
-    var shadowDir = sd.clone(), tmpC = new THREE.Color();
+    var shadowDir = sd.clone(), tmpC = new THREE.Color(), now = L;
     out.setLook = function (o) {
+      var pic = o.sky && o.sky.map; if (pic) { o = Object.assign({}, o, { sky: Object.assign({}, o.sky) }); delete o.sky.map; }   // (a picture is not part of a look)
       if (o.sun) { var S2 = o.sun; if (S2.pos) dir.position.fromArray(S2.pos); if (S2.at) dir.target.position.fromArray(S2.at); if (S2.color) dir.color.copy(lin(S2.color)); if (S2.intensity != null) dir.intensity = S2.intensity;
         if (S2.pos || S2.at) { out.sunDir.copy(dir.position).sub(dir.target.position).normalize(); dir.target.updateMatrixWorld(); if (out.sunDir.dot(shadowDir) < 0.99996) { shadowDir.copy(out.sunDir); dir.shadow.needsUpdate = true; } } }
       if (o.hemi) { if (o.hemi.sky) hemi.color.copy(lin(o.hemi.sky)); if (o.hemi.ground) hemi.groundColor.copy(lin(o.hemi.ground)); if (o.hemi.intensity != null) hemi.intensity = o.hemi.intensity; }
       if (o.ambient != null) amb.intensity = o.ambient;
       if (o.fog) { if (o.fog.color) scene.fog.color.copy(lin(o.fog.color)); if (o.fog.near != null) scene.fog.near = o.fog.near; if (o.fog.far != null) scene.fog.far = o.fog.far; }
-      if (o.sky) { if (o.sky.tint) sky.material.color.copy(tmpC.set(o.sky.tint)); if (o.sky.stops || o.sky.paint) { var a2 = Math.atan2(out.sunDir.z, -out.sunDir.x) / (Math.PI * 2); if (a2 < 0) a2 += 1; var old = sky.material.map; sky.material.map = skyTexture(a2, merge(L.sky, o.sky)); sky.material.needsUpdate = true; if (old) old.dispose(); } }
+      if (o.sky) { if (o.sky.tint) sky.material.color.copy(tmpC.set(o.sky.tint)); if (o.sky.stops || o.sky.paint) { var a2 = Math.atan2(out.sunDir.z, -out.sunDir.x) / (Math.PI * 2); if (a2 < 0) a2 += 1; var old = sky.material.map; now = merge(now, { sky: o.sky }); sky.material.map = pic || skyTexture(a2, bare(now.sky)); sky.material.needsUpdate = true; if (old) old.dispose(); } }
       if (o.far && out.far) out.far.material.color.copy(lin(o.far));
+      now = merge(now, { sun: o.sun, sky: o.sky }); S.look(now, out.sunDir, lin);   // what glass, water and clouds show
     };
     if (plan.afterBuild) plan.afterBuild(ctx);
     out.ctx = ctx;

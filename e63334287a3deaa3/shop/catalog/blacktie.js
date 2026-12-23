@@ -1,30 +1,27 @@
-// Agent 00X: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
-// Priced like Hitman: World of Assassination; the price rows are in dollars.
+// Agent 00X: priced looks, not on sale yet. The game loads this file and draws every one (blacktie/locker.js); `live`
+// below is the one switch (see lockerkit.js). The looks earned by playing are in blacktie/locker.js, never here.
+// The price rows are in dollars (which game they follow is in ../PRICING.md).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'blacktie', name: 'Agent 00X', prefix: 'bt', like: 'Hitman: World of Assassination', bench: 'usd',
+  game: 'blacktie', name: 'Agent 00X', prefix: 'bt', bench: 'usd',
   prices: {
     suit: [0.99, 1.49, 1.99, 2.99, 4.99],
-    briefcase: [0.49, 0.99, 1.49, 1.99, 2.99],
-    gadget: [0.49, 0.99, 1.49, 1.99, 2.99],
-    pistol: [0.99, 1.49, 1.99, 2.99, 4.99],
+    finish: [0.99, 1.49, 1.99, 2.99, 4.99],
+    shades: [0.49, 0.99, 1.49, 1.99, 2.99],
     car: [1.99, 2.99, 3.99, 4.99, 7.99]
   },
   slots: [
     ['suit', 'Suits',
-      'c: Charcoal Two-Piece, Riviera Linen, Navy Pinstripe, Cream Dinner Jacket, Black Tie' +
-      ' | u: Tweed Traveller, Houndstooth Suit, Midnight Velvet, Sunset Terrace Suit | r: Harbour Grey Flannel, Emerald Evening Suit, Silver Gala Tuxedo' +
-      ' | e: Opera Night Tails, Starlit Tuxedo | l: Golden Gala Suit #FFC93C #5A3A10'],
-    ['briefcase', 'Briefcases',
-      'c: Plain Leather Case, Tan Satchel | u: Brass Latch Case, Silver Travel Case | r: Crocodile Print Case, Midnight Blue Case | e: Cufflink Camera Case' +
-      ' | l: Golden Vault Case #FFC93C #5A3A10'],
-    ['gadget', 'Gadget skins',
-      'c: Matte Black Watch, Brass Pen, Silver Card Case | u: Pearl Compact, Cufflink Camera, Tie Pin Mic | r: Mirror Compact, Velvet Gadget Sleeve' +
-      ' | e: Holo Signet Ring #3DE0D0 #1B2A5A | l: Golden Monocle'],
-    ['pistol', 'Pistol finishes',
-      'c: Matte Black Finish, Walnut Grip | u: Brushed Silver, Navy Blue Coat | r: Engraved Scrollwork, Pearl Inlay | e: Midnight Chrome' +
-      ' | l: Golden Filigree #FFC93C #5A3A10'],
-    ['car', 'Cars',
-      'c: Cream Roadster, Harbour Blue Coupe | u: Cherry Red Cabriolet | r: Racing Green Tourer | e: Midnight Silver Saloon' +
-      ' | l: Golden Riviera Cruiser #FFC93C #5A3A10']
+      'c: Slate Two-Piece #5E6B7C #C9D1DB, Riviera Linen #D8C7A3 #7FA6B8, Navy Pinstripe #1C2E5A #C9D6F0' +
+      ' | u: Tweed Traveller #7A6242 #C9A86B, Windowpane Grey #8C939C #E8EDF2, Midnight Velvet #2B2A5C #0E0F1C' +
+      ' | r: Cream Dinner Jacket #F1E7CF #17181C, Emerald Evening Suit #0F6B4A #0B2A20 | e: Starlit Tuxedo #141A3A #DCE6FF | l: Golden Gala Suit #FFC93C #5A3A10'],
+    ['finish', 'Gun finishes',
+      'c: Brushed Silver #B9BEC4 #1B1C1E, Navy Blue Coat #24406E #14203A | u: Walnut Grip #7A4A2A #24272B | r: Engraved Scrollwork #C9CDD2 #4A4E54, Pearl Inlay #F2ECE4 #2E3136' +
+      ' | e: Midnight Chrome #2B3F7A #9FC4FF | l: Golden Filigree #FFC93C #5A3A10'],
+    ['shades', 'Sunglasses',
+      'c: Classic Black #141416 #3A3D42, Tortoiseshell #7A4A22 #2E1A0C | u: Silver Aviators #C9D1DB #4A5058, Round Wire #C9A24A #3E5A48 | r: Sky Mirror #4FB4FF #DDE4EC' +
+      ' | e: Sunset Mirror #FF7A45 #B0308E | l: Golden Rims #FFC93C #3A2410'],
+    ['car', 'Spider paints',
+      'c: Cream Roadster #EFE3C4 #7A4A2A, Harbour Blue #2F6FA8 #E9E2CF | u: Racing Green #14502F #EFE3C4 | r: Two-Tone Regatta #1C2E5A #EFE7D6' +
+      ' | e: Midnight Silver #C9D1DB #1B2450 | l: Golden Riviera Cruiser #FFC93C #FFF6E0']
   ]
 });

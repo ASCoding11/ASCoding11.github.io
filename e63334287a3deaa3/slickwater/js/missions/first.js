@@ -9,13 +9,14 @@
   if (!SW.missions) return;
   const C = SW.city, CH = C.CH, RD = SW.TUNING.world.road;
   const T = SW.TUNING.missions = {
-    yardMin: 30, yardMax: 260, carR: 4, tipDist: 10, tipTime: 4, abandonR: 45, abandonTime: 30, garageR: 7,
-    dropR: 7, dropSpeed: 4, legSpeed: 7.5, legSpare: 25, bonus: 150, crashMin: 3
+    yardMin: 30, yardMax: 260, carR: 4, tipDist: 10, tipTime: 4, easyUnits: 1, abandonR: 45, abandonTime: 30, garageR: 7,
+    dropR: 7, dropSpeed: 4, legSpeed: 7.5, legSpare: 70, coldPay: 0.5, bonus: 150, crashMin: 3
   };
   // yardMin..yardMax m from the pier to the coupe; carR m to "reach" it; the tip-off comes tipDist m out of the spot or
-  // tipTime s after getting in; abandonR m away for abandonTime s fails; garageR m delivery radius;
-  // dropR m and under dropSpeed m/s to hand over a lunch; leg time = road distance / legSpeed m/s + legSpare s;
-  // bonus $ for no crashes; crashes slower than crashMin m/s closing speed do not count.
+  // tipTime s after getting in; until the job has been done once the heat stays at level 1 with easyUnits patrol cars; abandonR m away for abandonTime s fails; garageR m delivery radius;
+  // dropR m and under dropSpeed m/s to hand over a lunch; each lunch has its own clock, road distance / legSpeed m/s + legSpare s,
+  // and nothing carries over: later than that it is cold, and its third of the pay is only coldPay of a third;
+  // bonus $ for all three hot and no crashes; crashes slower than crashMin m/s closing speed do not count.
 
   const heatLevel = () => (SW.heat ? SW.heat.level | 0 : 0);
   // A kerbside point on the east-west road south of lot (i, j), eastbound lane: the same rule city.js uses for places.
@@ -38,14 +39,14 @@
     return { x: pier.x + 30, z: pier.z + 30, yaw: 0 };   // no yard nearby (should not happen with this map)
   }
   SW.missions.register({
-    id: 'borrowed-time', title: 'Borrowed Time', giver: 'Odell', start: 'pier', requires: null, reward: 400,
-    brief: 'A rival crew left my coupe in a dock yard. Bring it home. The coupe itself, mind.',
+    id: 'borrowed-time', no: 1, title: 'Borrowed Time', giver: 'Odell', start: 'pier', requires: null, reward: 400, medals: [115, 140, 260], hot: true,
+    brief: 'A rival crew left my coupe in a dock yard. Bring it home to my garage. That one, not another.',
     setup(ctx) {
+      if (SW.heat && !SW.save.missions['borrowed-time']) SW.heat.easy = T.easyUnits;      // everybody's first chase
       const s = ctx.state, spot = yardSpot();
       s.spot = spot; s.inT = 0; s.away = 0; s.warned = false; s.nagHeat = false; s.nagCar = false; s.tipped = false;
       s.coupe = ctx.spawnCar('coupe', spot.x, spot.z, spot.yaw, { colour: 'carE' });
       if (!s.coupe) { ctx.fail(SW.T('The coupe never showed')); return; }
-      ctx.say('Odell', SW.T('My coupe is in a dock yard. Fetch it.'));
       ctx.phase('walk');
       ctx.objective(SW.T('Find the coupe in the dock yard'), spot.x, spot.z, T.carR);
     },
@@ -97,7 +98,7 @@
         if (!s.nagCar) { s.nagCar = true; ctx.say('Odell', SW.T("That's not my coupe. Go get it.")); }
       } else if (!ctx.at(g.x, g.z, T.garageR * 2)) s.nagCar = false;
     },
-    cleanup(ctx) { ctx.suppress(false); }
+    cleanup(ctx) { ctx.suppress(false); if (SW.heat) SW.heat.easy = 0; }
   });
 
   // ---- 2. Lunch Rush
@@ -123,29 +124,29 @@
   function aim(ctx) {
     const s = ctx.state, d = s.drops[s.n];
     ctx.phase('drop' + (s.n + 1));
-    ctx.objective(SW.T('Deliver lunch {n} of 3 in {d}', { n: s.n + 1, d: SW.DISTRICTS[d.district].name }), d.x, d.z, T.dropR);
+    const o = { n: s.n + 1, d: SW.T(SW.DISTRICTS[d.district].name) };
+    ctx.objective(s.late ? SW.T('Cold: half pay. Take lunch {n} of 3 to {d}', o) : SW.T('Deliver lunch {n} of 3 in {d}', o), d.x, d.z, T.dropR);
   }
   SW.missions.register({
-    id: 'lunch-rush', title: 'Lunch Rush', giver: 'Nell', start: 'diner', requires: 'borrowed-time', reward: 250,
-    brief: 'Three lunches, three addresses. Any wheels, any route. Keep them hot.',
+    id: 'lunch-rush', no: 2, title: 'Lunch Rush', giver: 'Nell', start: 'diner', requires: 'borrowed-time', reward: 250, medals: [205, 255, 420],
+    brief: 'Three lunches, a clock for each. Hot pays full, cold pays half. There is soup.',
     setup(ctx) {
-      const s = ctx.state; s.drops = drops(); s.n = 0; s.crashes = 0;
+      const s = ctx.state; s.drops = drops(); s.n = s.crashes = s.cold = 0; s.late = false;
       if (s.drops.length < 3) { ctx.fail(SW.T('No orders today')); return; }
       s.timer = ctx.timer(legTime(C.places.diner, s.drops[0]));
-      ctx.say('Nell', SW.T('Three lunches. Drive careful, there is soup.'));
       aim(ctx);
     },
     step(dt, ctx) {
       const s = ctx.state, d = s.drops[s.n];
-      if (s.timer.done) { ctx.fail(SW.T('The lunches went cold')); return; }
+      if (s.timer.done && !s.late) { s.late = true; s.cold++; aim(ctx); ctx.say('Nell', SW.T('That one is cold. Half pay. Take it anyway.')); }
       if (ctx.at(d.x, d.z, T.dropR) && ctx.speed() < T.dropSpeed) {
         s.n++;
         if (s.n >= s.drops.length) {
-          const bonus = s.crashes === 0 ? T.bonus : 0;
-          ctx.say('Nell', bonus ? SW.T('All hot, not a drop spilled. Bonus!') : SW.T('All delivered. Bit of soup on the seats.'));
-          ctx.done(bonus); return;
+          const bonus = s.crashes || s.cold ? 0 : T.bonus, n = s.drops.length;
+          ctx.say('Nell', bonus ? SW.T('All hot, not a drop spilled. Bonus!') : s.cold ? SW.T('All delivered. Cold ones pay half.') : SW.T('All hot. Bit of soup on the seats, so no bonus.'));
+          ctx.done({ share: (n - s.cold * (1 - T.coldPay)) / n, bonus: bonus, note: s.cold ? SW.T('Cold lunches: {n} of 3, half pay each.', { n: s.cold }) : '' }); return;
         }
-        s.timer.add(legTime(d, s.drops[s.n]));
+        s.late = false; s.timer.set(legTime(d, s.drops[s.n]));
         ctx.say('Nell', s.n === 1 ? SW.T('One down. Next one, quick.') : SW.T('Last one. Go!'));
         aim(ctx);
       }

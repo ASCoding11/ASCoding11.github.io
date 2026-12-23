@@ -7,15 +7,22 @@
   const GATES = [[0, 230, 1700], [520, 320, 2800], [1350, 420, 3500], [1950, 330, 4500], [1500, 260, 5650]];
   const DRONES = { c: new V3(1100, 0, 7300), ring: 650, alt: 620 };
   const RAFT = new V3(-700, 0, 6900);
+  const HOME = IW.byTouch('On target. Bring her home, gear and hook down. Hold L if you want the landing officer to bring you in.', 'On target. Bring her home, gear and hook down. Hold Land if you want the landing officer to bring you in.');
+  // (which mark, and which button: the briefing is long gone by now)
+  const SHOOT = IW.byTouch('Good. Target drones to the north. Put the small cross on the orange circle, then hold the left button or Space. Short bursts.', 'Good. Target drones to the north. Put the small cross on the orange circle, then hold Fire. Short bursts.');
+  const DROP = IW.byTouch('Clean shooting. Now the raft to the east of you: fly level, and drop a bomb (B) when the ring is on it.', 'Clean shooting. Now the raft to the east of you: fly level, and tap Bomb when the ring is on it.');
   let G = null;
   IW.missions.register({
-    id: 'school', num: 0, title: 'Flight School', kind: 'Training', mood: 'morning',
+    id: 'school', num: 0, regular: IW.GENTLE, title: 'Flight School', kind: 'Training', mood: 'morning',
     line: 'Launch from the Resolute, fly the rings, hit the targets, land.',
     briefing: [
       'You are the newest pilot of the Resolute\'s fighter squadron. Before the squadron sails into the islands, the flight deck officer wants to see you launch, shoot, bomb and come back aboard in one piece.',
-      'On deck: full throttle and keep straight. The Kestrel lifts off past about 140 km/h. Gear up once you are climbing (G).',
-      'With a mouse, point where you want to go: the aircraft follows the camera. The small cross is where your guns hit. Practice bombs drop with B or right click: the ring on the water shows where they will land.',
-      'To land, lower the gear (G), slow down and come in from behind the carrier, or hold L and the landing officer will talk you down.'
+      IW.byTouch('On deck: hold W for full throttle and keep straight. The Kestrel lifts off past about 140 km/h. Gear up once you are climbing (G).',
+        'On deck: push the throttle bar all the way up and keep straight. The Kestrel lifts off past about 140 km/h. Once you are climbing, tap Gear to bring the wheels up.'),
+      IW.byTouch('With a mouse, point where you want to go: the aircraft follows the camera. The small cross is where your guns hit: fire with the left button or Space. Practice bombs drop with B or right click: the ring on the water shows where they will land.',
+        'The stick on the left flies the aircraft: pull it down to climb. The small cross is where your guns hit: hold Fire. Tap Bomb to drop a practice bomb: the ring on the water shows where it will land.'),
+      IW.byTouch('To land, lower the gear (G), slow down and come in from behind the carrier, or hold L and the landing officer will land her for you.',
+        'To land, tap Gear, slow down and come in from behind the carrier, or hold Land and the landing officer will land her for you.')
     ],
     loadout: { bombs: 2, rockets: 4 },
     medals: [
@@ -46,11 +53,11 @@
       const startDrones = () => {
         for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; U.spawnPlane({ kind: 'raider', team: 'red', role: 'drone', pos: DRONES.c.clone().add(new V3(Math.cos(a) * DRONES.ring, DRONES.alt + i * 30, Math.sin(a) * DRONES.ring)), dir: new V3(-Math.sin(a), 0, Math.cos(a)), home: DRONES.c, ring: DRONES.ring, alt: DRONES.alt + i * 30, droneSpeed: 70 + i * 6, tag: 'drone' }); }
         M.obj('drones', 'Shoot down the target drones', { count: () => (4 - U.alive('drone')) + '/4', marker: () => U.byTag('drone').filter(d => d.alive) });
-        M.when(() => U.alive('drone') === 0, () => { M.done('drones'); M.say('Instructor', 'Clean shooting. Now the raft to the east of you: one bomb, dropped level.'); M.checkpoint(2); raft(); });
+        M.when(() => U.alive('drone') === 0, () => { M.done('drones'); M.say('Instructor', DROP); M.checkpoint(2); raft(); });
       };
       const raft = () => {
         M.obj('raft', 'Bomb the practice raft', { marker: () => RAFT });
-        M.when(() => U.alive('raft') === 0, () => { M.done('raft'); M.say('Instructor', 'On target. Bring her home, gear and hook down. Hold L if you want the landing officer to bring you in.'); land(); });
+        M.when(() => U.alive('raft') === 0, () => { M.done('raft'); M.say('Instructor', HOME); land(); });
         M.when(() => P.bombs === 0 && U.alive('raft') > 0 && IW.combat.bombs.length === 0 && !P.grounded, () => { M.say('Deck', 'Out of bombs? Land on the Resolute to rearm, then try again.'); });
       };
       const land = () => {
@@ -79,7 +86,7 @@
         const pass = () => {
           M.when(() => { const g = gates[next], d = P.pos.distanceTo(g.p); return d < 34 || (d < 60 && Math.abs(P.pos.clone().sub(g.p).dot(g.n)) < 6 && P.pos.distanceTo(g.p) < 38); }, () => {
             gates[next].passed = true; IW.audio.click(); next++; lit(next); IW.hud.toast(next + ' / ' + gates.length);
-            if (next >= gates.length) { M.done('rings'); M.say('Instructor', 'Good. Drones are up to the north. Guns only, short bursts.'); M.checkpoint(1); startDrones(); }
+            if (next >= gates.length) { M.done('rings'); M.say('Instructor', SHOOT); M.checkpoint(1); startDrones(); }
             else pass();
           });
         };

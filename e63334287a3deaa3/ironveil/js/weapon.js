@@ -100,7 +100,7 @@
   /* gun i's model, built the first time a mission hands it out */
   function build(i) {
     if (ST[i].M) return; let m; try { m = MO.gunModel ? MAKE[i]() : fallback(); } catch (e) { MO.errors.push('gun ' + e.message); m = fallback(); }
-    ST[i].M = m; m.root.visible = false; MO.R.camera.add(m.root); ST[i].lBase = m.lhand.position.clone(); ST[i].rBase = m.rhand.position.clone(); ST[i].magBase = m.mag.position.clone();
+    ST[i].M = m; m.root.visible = false; MO.R.camera.add(m.root); ST[i].lBase = m.lhand.position.clone(); ST[i].rBase = m.rhand.position.clone(); ST[i].magBase = m.mag.position.clone(); m.id = i; if (MO.looks) MO.looks.dress();
   }
   /* the two guns this mission gives (indices into GUNS, the first in the hands) */
   function loadout(lo) {
@@ -108,6 +108,7 @@
     lo = (lo || [0, 1]).filter((i, k, a) => GUNS[i] && a.indexOf(i) === k).slice(0, 2); if (!lo.length) lo = [0, 1];
     LO = lo; LO.forEach(build);
   }
+  W.models = () => ST.map((s) => s.M).filter(Boolean);      // (the Locker: js/looks.js)
   const missionGuns = () => MO.missions && MO.missions.current && MO.missions.current.guns;
   W.init = () => {
     loadout(missionGuns());
@@ -196,7 +197,7 @@
     const eh = MO.enemies.rayHit(ox, oy, oz, v1.x, v1.y, v1.z, d);
     root.updateWorldMatrix(true, false); v2.copy(M.muzzle).applyMatrix4(root.matrixWorld);       // the muzzle in the world, for the tracer and the light
     const ex = eh ? ox + v1.x * eh.t : ox + v1.x * d, ey = eh ? oy + v1.y * eh.t : oy + v1.y * d, ez = eh ? oz + v1.z * eh.t : oz + v1.z * d;
-    MO.fx.tracer(v2.x, v2.y, v2.z, ex, ey, ez, true);
+    MO.fx.tracer(v2.x, v2.y, v2.z, ex, ey, ez, true, MO.looks && MO.looks.tracer);
     W.shotN = (W.shotN || 0) + 1; W.shotX = ex; W.shotY = ey; W.shotZ = ez;      // (Versus, mp.js: the others are told where each round went, to draw it)
     // a man struck: wounds.js applies the hit (a headshot always kills; the part struck, where it went in and came out, for
     // his reaction and his fall), the blood and the marks, and takes a rifle round on through him into a man behind; through:

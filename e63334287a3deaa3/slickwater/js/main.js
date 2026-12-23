@@ -11,6 +11,14 @@
   G.start = () => { SW.time = 0; acc = 0; each('reset'); SW.input.clear(); setState('play'); SW.emit('game:start'); };
   G.pause = () => { if (SW.state === 'play') { setState('pause'); if (document.exitPointerLock) document.exitPointerLock(); } };
   G.resume = () => { if (SW.state === 'pause') { SW.input.clear(); setState('play'); } };
+  /* The mouse was let go during play. Chrome takes the first Esc for itself to do that, so no key ever arrives: treat
+     it as the Esc it was (close the map if it is open, else pause). */
+  let letGoAt = -1e9;
+  SW.on('pointerlock', (on) => {
+    if (on || SW.state !== 'play') return;
+    letGoAt = performance.now();
+    if (SW.hud && SW.hud.mapOpen && SW.hud.mapOpen()) SW.hud.toggleMap(); else G.pause();
+  });
   G.quit = () => { setState('title'); };
   /* The player was caught or knocked out: heat.js and player.js call this. After the screen (hud.js) the player
      presses a button that calls G.respawn(), which puts them back on foot at the patrol depot or the pier. */
@@ -20,15 +28,20 @@
   function frame(now, forced) {
     if (!forced) requestAnimationFrame(frame);
     let dt = forced ? STEP : Math.min(0.1, (now - last) / 1000); last = now;
-    if (SW.state === 'play') {
+    /* Read before the steps below: each step ends by clearing the presses, so a check after them only ever saw a
+       press on a frame that ran no step (never at 60 Hz). Also paused while the "turn your phone" card covers the view. */
+    if (SW.state === 'play' && (SW.input.pressed('pause') || (SW.hud && SW.hud.covered && SW.hud.covered()))) { SW.input.endStep(); G.pause(); }
+    else if (SW.state === 'pause' && SW.input.pressed('pause')) { SW.input.endStep(); if (performance.now() - letGoAt > 300) G.resume(); }      // not the same Esc that let the mouse go
+    if (SW.state === 'play' && !(SW.hud && SW.hud.mapOpen && SW.hud.mapOpen())) {        // the big map holds the game still: nobody is caught while reading it
       acc += dt; let n = 0;
       while (acc >= STEP && n < 6) { tick(STEP); acc -= STEP; n++; }
       if (n === 6) acc = 0;
-      if (SW.input.pressed('pause')) { SW.input.endStep(); G.pause(); }
-    } else { if (SW.state === 'pause' && SW.input.pressed('pause')) G.resume(); SW.input.endStep(); acc = 0; }
+    } else { SW.input.endStep(); acc = 0; }
     each('frame', dt, SW.state === 'play' ? acc / STEP : 0);
     SW.R.draw();
   }
+  // the loading screen (../loadscreen.js) says the town is going up, and is really showing that, before the page is held by it
+  function start() { const L = window.LoadScreen; L.step('Building the town'); L.painted().then(boot).then(L.done); }
   function boot() {
     const canvas = document.getElementById('view');
     document.title = SW.GAME_NAME;
@@ -46,5 +59,5 @@
     if (SW.params.has('autostart')) G.start();
     if (!SW.test || !SW.params.has('manual')) { last = performance.now(); requestAnimationFrame(frame); }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

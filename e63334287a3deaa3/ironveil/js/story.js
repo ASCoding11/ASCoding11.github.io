@@ -73,6 +73,9 @@
     let gl = null, tug = null, rope = null, others = [];
     const gz = (t) => 300 - t * 46;        // the glider's place along its run north, t seconds into the flight
     const setRope = () => { const p = rope.geometry.attributes.position; p.setXYZ(0, gl.position.x, gl.position.y + 0.2, gl.position.z + 6.5); p.setXYZ(1, tug.position.x, tug.position.y - 0.4, tug.position.z - 9); p.needsUpdate = true; };
+    /* the one shot from high up: the ground is a 700 m square, whose corner showed against black, so it is four times as wide while the shot
+       lasts; and the searchlights are out, or the foot of each beam hangs in the air */
+    const high = (on) => { const g = MO.ground.mesh, k = on ? 4 : 1; if (g.matrix.elements[0] !== k) { g.matrix.elements[0] = g.matrix.elements[10] = k; g.matrixWorldNeedsUpdate = true; } for (const q of L.beams || []) q.visible = !on; };
     return { music: 0.55, shots: [
       { t: 7.5, map: { sheet: 'channel', from: 'airfield', via: ['coast'], to: 'nightdrop', show: ['dz'], mark: ['coast', 0.7, 'Tow rope cut'], kicker: '5 June 1944, 23:10', title: 'Operation Midnight' }, fadeIn: 0.8, fadeOut: 0.5,
         cap: [[0.7, 'They gave us one night to break the guns behind the beaches. Twelve men and one glider.'], [4.4, 'We never reached the landing zone.']] },
@@ -109,10 +112,11 @@
         tick: (S, k, dt, t) => {
           const e = k * 0.8 + k * k * 0.2, x0 = sp.x + 62, z0 = sp.z + 150, x1 = sp.x - 3, z1 = sp.z - 8, dl = Math.hypot(x1 - x0, z1 - z0), dx = (x1 - x0) / dl, dz = (z1 - z0) / dl;
           const x = lerp(x0, x1, e), y = lerp(58, 2.4, Math.pow(e, 0.85)), z = lerp(z0, z1, e), wob = Math.sin(t * 2.6) * 0.08 * (1 - e * 0.5);
+          high(true);
           fly(gl, x, y, z, Math.atan2(dx, dz), 0.14 - e * 0.1, wob);
           const cam = MO.R.camera; cam.position.set(x - dx * 25 + dz * 3, y + 6.5 - e * 2.5, z - dz * 25 - dx * 3); cam.lookAt(x + dx * 16, y - 3, z + dz * 16); cam.rotateZ(wob * 0.6); MO.player.pos.set(cam.position.x, 0, cam.position.z); F().shake = Math.max(F().shake, 0.15 + k * k * 0.75);
           every(S, 'ft', dt, 0.3, () => { const g = guns[Math.floor(R() * guns.length)]; flakAt(S, g[0], g[1], rr(80), 150 + rr(30), rr(80), 40); }); bursts(S, dt);
-        }, off: (S) => { gl.visible = false; } },
+        }, off: (S) => { gl.visible = false; high(false); } },
       { t: 2.6, black: true, slug: L.def.stamp, on: (S) => { S.sfx('melee_wall', { vol: 1 }); S.sfx('hit_wood', { vol: 1 }); S.sfx('explosion', { vol: 0.5, pitch: 0.7 }); F().shake = 1; }, tick: (S, k, dt, t) => { if (t > 0.35 && !S.v.c2) { S.v.c2 = true; S.sfx('hit_wood', { vol: 0.8, pitch: 0.8 }); S.sfx('melee_wall', { vol: 0.7, pitch: 0.7 }); } } },
       { t: 6.5, ease: true, toPlayer: true, fadeIn: 2.4, cam: [sp.x + 0.5, 0.24, sp.z + 0.6], look: [-36, 1.6, 55], fov: 58, roll: [1.15, 0], capHold: true,
         cap: [[1.2, 'I came to in wet grass with the glider burning beside me. Somewhere close, the guns we had come to kill were still firing.']],
@@ -166,7 +170,7 @@
   C.film('bridge', (L) => { const V = L.def.views; return { shots: [
     mapShot({ sheet: 'normandy', from: 'nightdrop', to: 'bridge', done: ['nightdrop'], show: ['beach'], kicker: '6 June 1944, 03:50', title: 'Four miles of hedgerow' },
       [[0.7, 'The guns were quiet. Now the landings needed a road inland, and the road needed a bridge.']]),
-    walkShot(L, { f0: -19, f1: -7, slug: 'Normandy. 6 June 1944, 05:40', cap: [[0.8, 'Three of us left out of twelve: Hale, Marsh and me. We walked until the sky went grey.']] }),
+    walkShot(L, { f0: -19, f1: -7, slug: 'Normandy. 6 June 1944, 05:40', cap: [[0.8, 'The others stayed to hold the guns. Hale, Marsh and I walked until the sky went grey.']] }),
     viewShot(V[1], { t: 8, d: 5, cap: [[0.6, 'One low stone bridge, the only one for ten miles that would carry a tank.'], [4.3, 'They had it wired to blow, and a machine gun looking straight down it.']] }),
     arrive(L, { cap: [[0.8, 'We would go in along the river bank.']] })
   ] }; });
@@ -236,5 +240,17 @@
     viewShot(V[0], { t: 8, d: 5, cap: [[0.6, 'A mast, a bunker, a searchlight.'], [3.6, 'The same men, the same kind of night. One more thing to break.']],
       tick: (S, k, dt) => { every(S, 'af', dt, 2.4, () => { const x = rr(90), z = -200 - R() * 60; F().add.add({ x: x, y: 20 + R() * 20, z: z, life: 0.35, size: 60, grow: 120, r: 2.2, g: 2, b: 1.8 }); S.sfx('explosion_far', { x: x, y: 10, z: z, vol: 0.6, delay: 0.7 }); }); } }),
     arrive(L, { squad: false, cap: [[0.8, 'I went in alone.']] })
+  ] }; });
+
+  // ------------------------------------------------------------------------------------------ the end of it
+  /* The film that closes the campaign, after mission 8 (main.js plays it before the grade; the Story screen has it again).
+     The count is kept with the rest of the story: twelve landed; four were lost where the glider came down, Finn and Cole at
+     Les Quatre-Chemins (Abbott and Reyes were 'down to two' there), Abbott in the autumn; five are left. */
+  C.film('end', (L) => { const V = L.def.views; return { music: 0.15, shots: [
+    viewShot(V[0], { t: 9, d: 4, fadeIn: 1.4, squad: false, slug: MO.T('The Ardennes. 22 December 1944, before dawn'), cap: [[1.2, 'Their guns were blind until dawn.'], [4.8, 'By dawn the line had held.']] }),
+    walkShot(L, { t: 9, f0: -18, f1: -6, n: 4, speed: 1.15, cap: [[0.8, 'We walked back the way we had come. Dunning switched the set off, and for once nobody had anything to say.']] }),
+    mapShot({ sheet: 'normandy', from: 'crossroads', to: 'chateau', done: ['nightdrop', 'bridge', 'railyard', 'clocktower', 'battery', 'crossroads'], kicker: 'June to December 1944', title: 'The twelve' },
+      [[0.8, 'Four of us never left the field where the glider came down.'], [4.6, 'Finn and Cole are at Les Quatre-Chemins. Abbott got as far as the autumn.'], [9, 'Rowan, Dunning, Hale, Marsh and Reyes. Five, out of twelve.']], 13),
+    { t: 11, black: true, slug: '', cap: [[1, 'Midnight was a small job, done in the dark, and it will not be in the histories.'], [6, 'But the ships came in, and the bridge is still standing.']] }
   ] }; });
 })();

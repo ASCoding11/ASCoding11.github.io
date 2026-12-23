@@ -8,6 +8,7 @@
  *   W.handle(e)            an event from core.ev
  *   W.toScreen(x, y, z)    a point in the world on the page, for the HUD's labels ({ x, y, on })
  *   W.setQuality('low' | 'medium' | 'high'), W.resize(w, h), W.shake(amount), W.setGold(on), W.goal = core.goal()
+ *   W.setLooks({ worker, pet, theme })   the shop's looks (looks.js): an outfit for M.person, a pet for M.pet, colours for the buildings
  */
 (function () {
   'use strict';
@@ -87,7 +88,14 @@
     var stream = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.4), M.basic('#4fc3ff')); stream.rotation.x = -Math.PI / 2; stream.position.set(0, 0.01, 14.6); scene.add(stream);
     var bankA = new THREE.Mesh(new THREE.PlaneGeometry(120, 0.5), M.basic('#e9d38f')); bankA.rotation.x = -Math.PI / 2; bankA.position.set(0, 0.012, 12.75); scene.add(bankA);
     var bankB = bankA.clone(); bankB.position.z = 16.45; scene.add(bankB);
-    var streamTex = (function () { var cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; var x = cv.getContext('2d'); x.fillStyle = 'rgba(255,255,255,0)'; x.fillRect(0, 0, 64, 64); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 3; for (var i = 0; i < 4; i++) { x.beginPath(); x.moveTo(i * 16, 20 + (i % 2) * 22); x.lineTo(i * 16 + 10, 20 + (i % 2) * 22); x.stroke(); } var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 1); return t; })();
+    // the stream: little curved ripples here and there (straight dashes in two rows looked like a road)
+    var streamTex = (function () {
+      var cv = document.createElement('canvas'); cv.width = 512; cv.height = 128; var x = cv.getContext('2d'); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 5; x.lineCap = 'round';
+      [[30, 26, 34], [118, 88, 46], [176, 40, 26], [246, 104, 32], [292, 22, 44], [350, 66, 30], [420, 100, 40], [452, 34, 28], [72, 58, 22]].forEach(function (r) {
+        x.beginPath(); x.moveTo(r[0], r[1]); x.quadraticCurveTo(r[0] + r[2] * 0.25, r[1] - 9, r[0] + r[2] * 0.5, r[1]); x.quadraticCurveTo(r[0] + r[2] * 0.75, r[1] + 9, r[0] + r[2], r[1]); x.stroke();
+      });
+      var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 1); t.anisotropy = 4; return t;
+    })();
     var ripple = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.4), new THREE.MeshBasicMaterial({ map: streamTex, transparent: true, depthWrite: false })); ripple.rotation.x = -Math.PI / 2; ripple.position.set(0, 0.02, 14.6); scene.add(ripple);
     // sandy paths between the places you walk most
     // (each has a darker rim under it, so its edge reads against the grass)
@@ -110,7 +118,9 @@
     D.PADS.forEach(function (p) { keep.push([p.x, p.z, 1.8]); });
     for (var sk in D.STATIONS) { var sd = D.STATIONS[sk]; keep.push([sd.in[0], sd.in[1], 2], [sd.out[0], sd.out[1], 2]); var bb = sd.body; keep.push([(bb[0] + bb[1]) / 2, (bb[2] + bb[3]) / 2, 3.4]); }
     keep.push([D.MARKET.sell[0], D.MARKET.sell[1], 2], [D.MARKET.cash[0], D.MARKET.cash[1], 2], [10.6, 4.9, 3.8], [D.LEGACY.stone[0], D.LEGACY.stone[1], 2], [D.LEGACY.zone[0], D.LEGACY.zone[1], 2], [D.PLAYER.start[0], D.PLAYER.start[1], 2], [D.SPOTS.stand[0], D.SPOTS.stand[1], 2], [D.SHOP.counter[0], D.SHOP.counter[1], 2], [D.SHOP.stockAt[0], D.SHOP.stockAt[1], 1.4], [D.SPOTS.bench[0] + 0.9, D.SPOTS.bench[1] + 0.6, 2.4]);
-    D.SHOP.slots.forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
+    for (var shk in D.SHEDS) { var sb = D.SHEDS[shk]; keep.push([(sb[0] + sb[1]) / 2, (sb[2] + sb[3]) / 2, Math.max(sb[1] - sb[0], sb[3] - sb[2]) * 0.72]); }
+    keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6]);
+    D.SHOP.slots.concat(D.SPOTS.shelf, D.SPOTS.dock, D.HOUSE.spots).forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
     for (var rz = 4; rz < 13; rz += 1.5) keep.push([D.SHOP.road[0], rz, 1.1]);
     for (var px = -27; px <= 27; px += 1.4) keep.push([px, -20, 1.25]);   // the road through the far lands
     for (var pz = -19; pz <= -6; pz += 1.4) keep.push([-1.5, pz, 1.3]);
@@ -132,15 +142,32 @@
       m.count = k; m.castShadow = false; m.receiveShadow = true; scene.add(m); return m;
     }
     var deco = [];
-    deco.push(scatter(new THREE.IcosahedronGeometry(0.16, 0), M.mat('#ffffff'), 360, 11, ['#ff5d8f', '#ffd23f', '#ffffff', '#b28dff', '#ff9f1c', '#4fc3ff'], 0.7, 1.3, 0.6, [-60, 60, -60, 40]));
-    deco.push(scatter(new THREE.IcosahedronGeometry(0.6, 1), M.mat('#ffffff'), 90, 12, ['#3fcf5a', '#5be36f', '#2fb64c', '#7ee36a'], 0.6, 1.3, 0.45, [-60, 60, -60, 40], bushTint));
-    deco.push(scatter(new THREE.DodecahedronGeometry(0.45, 0), M.mat('#ffffff'), 50, 13, ['#c9d1e0', '#aab4c8', '#e0e6f0'], 0.5, 1.2, 0.3, [-60, 60, -60, 40]));
+    var W0 = M.wild, vcol = HW.Craft.material('toon'), all = [-60, 60, -60, 40];
+    // flowers: the petals take the colour of the spot, the stems (a second mesh on the same spots) stay green
+    var fl = W0.flower(); deco.push(scatter(fl[1], vcol, 360, 11, ['#ff5d8f', '#ffd23f', '#ffffff', '#b28dff', '#ff9f1c', '#4fc3ff'], 1.1, 1.9, 0, all));
+    var stems = new THREE.InstancedMesh(fl[0], vcol, 360); stems.instanceMatrix = deco[0].instanceMatrix; stems.count = deco[0].count; stems.receiveShadow = true; deco[0].add(stems);
+    deco.push(scatter(W0.bush(), vcol, 90, 12, ['#3fcf5a', '#5be36f', '#2fb64c', '#7ee36a'], 0.6, 1.3, 0.45, all, bushTint));
+    deco.push(scatter(W0.rock(5, 0.45), vcol, 50, 13, ['#c9d1e0', '#aab4c8', '#e0e6f0'], 0.5, 1.2, 0.3, all));
     // the far lands get their own scenery: ice shards on the ridge, dark rock and glowing crystals in the canyon
-    deco.push(scatter(new THREE.ConeGeometry(0.28, 0.9, 5), M.mat('#ffffff', { emissive: '#0a2a3d' }), 34, 14, ['#9fd6ef', '#c9ecfb', '#7cc4e6'], 0.7, 1.6, 0.45, core.AREA.frost.rect));
-    deco.push(scatter(new THREE.DodecahedronGeometry(0.55, 0), M.mat('#ffffff'), 36, 15, ['#5a3a30', '#6b443a', '#472e27'], 0.6, 1.6, 0.3, core.AREA.ember.rect));
-    deco.push(scatter(new THREE.OctahedronGeometry(0.3, 0), M.mat('#ffffff', { emissive: '#7a2400' }), 30, 16, ['#ffb13b', '#ff7a3d', '#ffd23f'], 0.6, 1.3, 0.34, core.AREA.ember.rect));
+    deco.push(scatter(W0.shards(4, 1.1, 0.17, 3), HW.Craft.material('toon', '#0a2a3d'), 34, 14, ['#9fd6ef', '#c9ecfb', '#7cc4e6'], 0.7, 1.6, 0.36, core.AREA.frost.rect));
+    deco.push(scatter(W0.rock(9, 0.55), vcol, 36, 15, ['#5a3a30', '#6b443a', '#472e27'], 0.6, 1.6, 0.3, core.AREA.ember.rect));
+    deco.push(scatter(W0.shards(5, 0.72, 0.1, 7), HW.Craft.material('toon', '#7a2400'), 30, 16, ['#ffb13b', '#ff7a3d', '#ffd23f'], 0.6, 1.3, 0.24, core.AREA.ember.rect));
+    // tufts of longer grass
+    deco.push(scatter(W0.tuft(), vcol, 420, 17, ['#5fc94a', '#7edb58', '#4fb84a'], 0.8, 1.5, 0, all, function (x, z) { return inA('frost', x, z) ? ['#eaf7ff', '#b9dff2'] : inA('ember', x, z) ? ['#b5653a', '#8a4a2c'] : inA('hills', x, z) ? ['#e0a93a', '#c98f2c', '#f0c052'] : inA('redwoods', x, z) ? ['#2f9e6c', '#3cb87e'] : null; }));
+    // along the stream: reeds and stones on the banks, lily pads on the water, and the bridge customers come over
     (function () {
-      var r = rng(77), coneG = new THREE.ConeGeometry(1.4, 3.6, 7), ballG = new THREE.IcosahedronGeometry(1.5, 1), trunkG = new THREE.CylinderGeometry(0.25, 0.3, 1.4, 6);
+      var bx = D.SHOP.spawn[0], b = M.bridge(2.3, 4.5), r = rng(31); b.position.set(bx, 0, 14.6); scene.add(b);
+      function along(geo, n, cols, at, sMin, sMax) {
+        var m = new THREE.InstancedMesh(geo, vcol, n), o = new THREE.Object3D(), c = new THREE.Color(), k = 0;
+        for (var i = 0; i < n * 3 && k < n; i++) { var x = -44 + r() * 88, q = at(r), s1 = sMin + r() * (sMax - sMin); if (Math.abs(x - bx) < 2) continue; o.position.set(x, q[1] * s1, q[0]); o.rotation.set(0, r() * 6.28, 0); o.scale.setScalar(s1); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k, c.copy(lin(cols[Math.floor(r() * cols.length)]))); k++; }
+        m.count = k; m.receiveShadow = true; scene.add(m); return m;
+      }
+      deco.push(along(W0.reeds(), 46, ['#ffffff', '#e2f0d2', '#fff3d0'], function (r) { return [r() < 0.4 ? 13.1 + r() * 0.3 : 16.0 + r() * 0.4, 0]; }, 0.8, 1.3));
+      along(W0.rock(12, 0.4), 60, ['#c9d1e0', '#aab4c8', '#e0d3b0'], function (r) { return [r() < 0.5 ? 12.85 + r() * 0.35 : 16.1 + r() * 0.35, 0.14]; }, 0.4, 0.95);
+      deco.push(along(W0.lily(), 30, ['#4fc46a', '#3fae5c', '#6cd67c'], function (r) { return [13.6 + r() * 1.9, 0.035]; }, 0.8, 1.3));
+    })();
+    (function () {
+      var r = rng(77), coneG = W0.farFir(), ballG = W0.farRound(), trunkG = W0.farTrunk();
       var cones = [], balls = [];
       for (var i = 0; i < 900 && cones.length + balls.length < 420; i++) {
         var x = -70 + r() * 140, z = -70 + r() * 110;
@@ -148,10 +175,15 @@
         if (inside || (z > 12 && z < 19 && Math.abs(x) < 70)) continue;
         (r() < 0.55 ? cones : balls).push([x, z, 0.8 + r() * 0.8, r()]);
       }
-      function inst(geo, list, cols, y) {
-        var m = new THREE.InstancedMesh(geo, M.mat('#ffffff'), list.length), o = new THREE.Object3D(), c = new THREE.Color();
-        list.forEach(function (q, i) { o.position.set(q[0], y * q[2], q[1]); o.scale.setScalar(q[2]); o.rotation.set(0, q[3] * 6, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); c.copy(lin(cols[Math.floor(q[3] * cols.length)])); m.setColorAt(i, c); });
-        m.castShadow = false; m.receiveShadow = false; scene.add(m);
+      // (in blocks: five across, by behind, beside and in front of the camp, so only those in view are drawn)
+      function blockOf(q) { return Math.min(4, Math.floor((q[0] + 70) / 28)) + (q[1] < -40 ? 0 : q[1] < 12.5 ? 5 : 10); }
+      function inst(geo, whole, cols, y) {
+        for (var blk = 0; blk < 15; blk++) (function () {
+          var list = whole.filter(function (q) { return blockOf(q) === blk; }); if (!list.length) return;
+          var m = new THREE.InstancedMesh(geo, vcol, list.length), o = new THREE.Object3D(), c = new THREE.Color();
+          list.forEach(function (q, i) { o.position.set(q[0], y * q[2], q[1]); o.scale.setScalar(q[2]); o.rotation.set(0, q[3] * 6, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); c.copy(lin(cols[Math.floor(q[3] * cols.length)])); m.setColorAt(i, c); });
+          m.castShadow = false; m.receiveShadow = false; scene.add(m);
+        })();
       }
       inst(coneG, cones, ['#2fb64c', '#3fcf5a', '#27a046'], 2.9);
       inst(ballG, balls, ['#6cc22c', '#86d93a', '#ff7a45', '#ffb13b', '#ff5d8f'], 2.6);
@@ -159,18 +191,78 @@
     })();
 
     // ---------------------------------------------------------------- buildings and zones
-    var ST = {};
+    // YOU, BEHIND SOMETHING TALL: a building or tree between you and the camera is drawn first (tall), then a flat blue copy
+    // of you only where something drawn so far is in front of you (ghost), then everything else as usual. So the way from
+    // the planks to the counter, under the stall's awning, never loses you.
+    var GHOST = new THREE.MeshBasicMaterial({ color: 0x1657e0, depthFunc: THREE.GreaterDepth, depthWrite: false });
+    function tall(g) { g.traverse(function (o) { if (o.isMesh && !o.material.transparent) o.renderOrder = -2; }); return g; }
+    function ghost(p) {
+      var ms = []; p.traverse(function (o) { if (o.isMesh && !o.material.transparent) ms.push(o); });
+      ms.forEach(function (o) { var c = new THREE.Mesh(o.geometry, GHOST); c.renderOrder = -1; o.add(c); }); return p;
+    }
+    var ST = {}, theme = null;
+    function stationG(k) { var sd = D.STATIONS[k], g = k === 'saw' ? M.sawmill(sd, theme) : M.workshop(sd, theme); scene.add(tall(g)); return g; }
     function buildStation(k) {
-      var sd = D.STATIONS[k], g = k === 'saw' ? M.sawmill(sd) : M.workshop(sd);
-      scene.add(g);
+      var sd = D.STATIONS[k], g = stationG(k);
       var zin = M.zone('down', '#3f8cff'), zout = M.zone('up', '#2ec46b');
       zin.position.set(sd.in[0], 0, sd.in[1]); zout.position.set(sd.out[0], 0, sd.out[1]); scene.add(zin); scene.add(zout);
-      var pallet = M.rbox(1.5, 0.16, 1.2, '#c98b4b', sd.out[0], 0.08, sd.out[1] - 1.1); scene.add(pallet);
+      var pallet = M.pallet(1.5, 1.2, 0.16); pallet.position.set(sd.out[0], 0, sd.out[1] - 1.1); scene.add(pallet);
       ST[k] = { g: g, zin: zin, zout: zout, pallet: pallet, inItems: [], outItems: [], shown: false, pop: 1, run: 0, belt: 0 };
     }
     for (var k0 in D.STATIONS) buildStation(k0);
-    var market = M.market(D.MARKET); scene.add(market);
-    var zSell = M.zone('$', '#ff9f1c'); zSell.position.set(D.MARKET.sell[0], 0, D.MARKET.sell[1]); scene.add(zSell);
+    // the later ladders' small buildings and the Great Lodge (data.js D.SHEDS), up once their pad is level 1
+    var SHED = {}, lodgeN = 0;
+    Object.keys(D.SHEDS).forEach(function (k) {
+      if (k === 'lodge') return;
+      var b = D.SHEDS[k], g = { nursery: M.greenhouse, kiln: M.kiln, carve: M.carving }[k](b[1] - b[0], b[3] - b[2]);
+      g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); g.visible = false; scene.add(tall(g)); SHED[k] = { g: g, pop: 1, smoke: 0 };
+    });
+    function drawSheds(dt, t) {
+      for (var k in SHED) {
+        var sd = SHED[k], on = core.padLv(k) > 0;
+        if (on && !sd.g.visible) sd.pop = started ? 0 : 1;
+        sd.g.visible = on; if (!on) continue;
+        if (sd.pop < 1) { sd.pop = Math.min(1, sd.pop + dt * 1.8); sd.g.scale.set(1, Math.max(0.01, back(sd.pop)), 1); }
+        if (k === 'kiln' && !lowQ && (sd.smoke -= dt) <= 0) { sd.smoke = 0.35; var tp = sd.g.userData.top; burst(sd.g.position.x + tp[0], tp[1], sd.g.position.z + tp[2], 1, ['#ffffff', '#dfe6ef'], { speed: 0.3, up: 1.1, life: 1.8, size: 0.24, g: -0.5 }); }
+      }
+      // the Great Lodge is built again with each new floor, dropping in on top of the last
+      var n = core.padLv('lodge'), L = SHED.lodge;
+      if (n !== lodgeN) {
+        if (L) { scene.remove(L.g); M.drop(L.g); }
+        var b = D.SHEDS.lodge, grew = n > lodgeN && started; lodgeN = n; delete SHED.lodge;
+        if (n) { L = SHED.lodge = { g: tall(M.lodge(b[1] - b[0], b[3] - b[2], n)), pop: grew ? 0 : 1 }; L.g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); scene.add(L.g); if (grew) { confetti(L.g.position.x, L.g.position.z + 2, lowQ ? 30 : 80); ring(L.g.position.x, L.g.position.z, '#ffd23f', 6, 0.8, 0); } }
+      }
+      if (SHED.lodge) SHED.lodge.g.userData.flag.rotation.y = Math.sin(t * 2.2) * 0.35;
+      started = true;
+    }
+    var started = false;
+    // THE TREEHOUSE (house.js the rules, treehouse.js the pieces): the old maple, the pieces so far in one shape and the newest
+    // on its own so it can drop in; the logs brought for the next one in a heap, and the nail to hammer in now
+    var HO = D.HOUSE, maple = tall(M.oldMaple()); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple);
+    var hs = { n: -1, key: '', old: null, top: null, pop: 1 }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨');
+    zLogs.position.set(HO.drop[0], 0, HO.drop[1]); scene.add(zLogs); scene.add(zNail);
+    function drawHouse(dt, t) {
+      var th = S().th, n = core.house.built(), key = n ? th.w.join() : '', now = core.house.now(), i;
+      if (n !== hs.n || key !== hs.key) {
+        ['old', 'top'].forEach(function (k) { if (hs[k]) { scene.remove(hs[k].g); M.drop(hs[k].g); hs[k] = null; } });
+        if (n > 1) hs.old = M.house(th.w, 0, n - 1); if (n) hs.top = M.house(th.w, n - 1, n);
+        ['old', 'top'].forEach(function (k) { if (hs[k]) { hs[k].g.position.set(HO.at[0], 0, HO.at[1]); scene.add(tall(hs[k].g)); } });
+        hs.pop = hs.n >= 0 && n === hs.n + 1 ? 0 : 1; hs.n = n; hs.key = key;
+      }
+      if (hs.old) hs.old.move(t); if (hs.top) hs.top.move(t);
+      if (hs.top && hs.pop <= 1) { hs.pop += dt * 1.6; var k = Math.min(1, hs.pop), b = back(k); hs.top.g.scale.set(0.6 + 0.4 * b, b, 0.6 + 0.4 * b); if (k >= 1) hs.top.g.scale.setScalar(1); }
+      zLogs.visible = !!now && now.nail < 0; zNail.visible = !!now && now.nail >= 0;
+      if (zLogs.visible) zLogs.userData.fill.material.opacity = 0.3 + (S().p.stack.some(function (x) { return x[0] === 'log'; }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
+      if (zNail.visible) { var q = core.house.spot(); zNail.position.set(q[0], 0, q[1]); zNail.scale.setScalar(1 + 0.12 * Math.sin(t * 6)); }
+      // the heap: a fifth of a log's height a layer, never more than eighteen, in the woods that were brought
+      if (now && now.got) {
+        var list = []; D.WOODS.forEach(function (w) { for (var j = 0; j < Math.ceil(18 * (th.m[w] || 0) / Math.max(18, now.got)); j++) list.push(w); });
+        for (i = 0; i < Math.min(18, list.length); i++) { var it = take('log', list[i]), row = Math.floor(i / 6); it.position.set(HO.drop[0] + 1.9 + (row % 2 ? 0.12 : 0), 0.02 + row * 0.27, HO.drop[1] - 0.75 + (i % 6) * 0.3); it.rotation.set(0, 0, 0); }
+      }
+    }
+    function heap() { return new THREE.Vector3(HO.drop[0] + 1.9, 0.5, HO.drop[1]); }
+    var market = tall(M.market(D.MARKET)); scene.add(market);
+    var zSell = M.zone('serve', '#ff9f1c'); zSell.position.set(D.MARKET.sell[0], 0, D.MARKET.sell[1]); scene.add(zSell);
     var zCash = M.zone('$', '#2ec46b'); zCash.position.set(D.MARKET.cash[0], 0, D.MARKET.cash[1]); scene.add(zCash);
     var stone = M.stone(); stone.position.set(D.LEGACY.stone[0], 0, D.LEGACY.stone[1]); stone.scale.setScalar(0.82); scene.add(stone);
     var zStone = M.zone('star', '#9b7bff'); zStone.position.set(D.LEGACY.zone[0], 0, D.LEGACY.zone[1]); zStone.visible = false; scene.add(zStone);
@@ -185,7 +277,7 @@
 
     // ---------------------------------------------------------------- trees
     var TR = D.TREES.map(function (t, i) {
-      var m = M.tree(t.sp, i * 131 + 7); m.position.set(t.x, 0, t.z); scene.add(m);
+      var m = tall(M.tree(t.sp, i * 131 + 7)); m.position.set(t.x, 0, t.z); scene.add(m);
       var logs = [];
       for (var j = 0; j < D.SPECIES[t.sp].logs; j++) { var l = M.item('log', t.sp); var a = j * 2.1 + i; l.position.set(t.x + Math.cos(a) * (0.9 + 0.15 * (j % 2)), 0, t.z + Math.sin(a) * (0.9 + 0.15 * (j % 2))); l.rotation.y = a + 1.2; l.visible = false; scene.add(l); logs.push(l); }
       return { m: m, logs: logs, st: -1, fall: 0, fallDir: 0, shake: 0, pop: 1, sap: 0, wa: 0, wv: 0, wdir: 0, squash: 0, dmg: 0 };
@@ -198,7 +290,9 @@
     function tr(en) { try { return window.BackRoomLang ? BackRoomLang.t(en) : en; } catch (e) { return en; } }
     function wordTex(txt) {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; var x = cv.getContext('2d');
-      x.font = '700 64px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+      x.font = '700 64px Fredoka, Nunito, sans-serif';
+      var fit = Math.min(1, 490 / Math.max(1, x.measureText(txt).width)); if (fit < 1) x.font = '700 ' + Math.floor(64 * fit) + 'px Fredoka, Nunito, sans-serif';   // a long translation shrinks to fit
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
       x.lineWidth = 10; x.strokeStyle = 'rgba(255,255,255,.85)'; x.strokeText(txt, 256, 50); x.fillStyle = 'rgba(31,42,68,.78)'; x.fillText(txt, 256, 50);   // ink on a white edge: reads on the plaza and on the grass
       var t = new THREE.CanvasTexture(cv); if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding; return t;
     }
@@ -225,8 +319,11 @@
     });
     document.addEventListener('backroom:lang', function () { Object.keys(GRP).forEach(function (k) { var m = GRP[k].word.material; if (m.map) m.map.dispose(); m.map = wordTex(tr(GRP_NAME[k])); m.needsUpdate = true; }); });
     var PD = {};
+    // the picture painted on each pad, so you can tell them apart from across the camp: 👷 is somebody to hire
+    var PICT = { trees: '🌲', pack: '🎒', axe: '🪓', boots: '🥾', till: '🔔', sign: '👋', price: '💲', ads: '📣', crew: '💪', bags: '📦', coffee: '☕', jack: '👷', carry: '👷', cashier: '👷', op: '👷', boss: '👷', fork: '👷',
+      'spd saw': '🪚', 'spd shop': '🔨', build: '🔨', nursery: '🌱', kiln: '♨️', carve: '🪑', lodge: '🏠', forest: '🌳', hills: '🍁', redwoods: '🌲', frost: '❄️', ember: '🔥', cherry: '🌸', golden: '🌟', star: '⭐' };
     D.PADS.forEach(function (p) {
-      var g = M.padMesh(D.PADR); g.position.set(p.x, 0, p.z); g.visible = false; scene.add(g);
+      var g = M.padMesh(D.PADR, PICT[p.kind + ' ' + p.st] || PICT[p.kind] || PICT[p.area || p.id]); g.position.set(p.x, 0, p.z); g.visible = false; scene.add(g);
       PD[p.id] = { g: g, vis: false, pop: 0, fill: 0, punch: 0, out: 0 };
     });
 
@@ -240,8 +337,10 @@
       fork: { shirt: '#ffd23f', stripe: '#d9a90a', pants: '#2b2d42', hat: '#3f8cff', hatKind: 'cap', beard: '#5a3a1e', skin: '#d79a6b', axe: false },
       boss: { shirt: '#ffffff', plaid: false, pants: '#3c4b6b', hat: '#e8453c', hatKind: 'hard', beard: '#8a8a8a', skin: '#efb88a', axe: false, clip: true }
     };
-    var player = M.person(LOOK.player); scene.add(player); // same size as helpers and customers
+    var player = ghost(M.person(LOOK.player)); scene.add(player); // same size as helpers and customers
     var people = [];   // helpers, by index in core.H
+    // someone leaves for good: off the scene, and their shape goes to the next one built like them (folk.js)
+    function gone(m, driver) { scene.remove(m); M.refold(m); if (driver) M.refold(driver); }
     function helperMesh(i) {
       if (people[i]) return people[i];
       var h = core.H[i], m, driver = null;
@@ -255,9 +354,35 @@
     }
     var pv = { x: S().p.x, z: S().p.z, yaw: 0, stack: [] };
     var gold = false, goldSpark = 0;
+    // THE SHOP'S LOOKS (looks.js): what you wear, a pet at your heels, and the colours of the camp's buildings.
+    var petG = null, petP = { x: 0, z: 0, yaw: 0, far: 0 };
+    function setLooks(w) {
+      w = w || {};
+      scene.remove(player); M.refold(player); player = ghost(M.person(w.worker || LOOK.player)); scene.add(player); W.player = player; setGold(gold);
+      if (petG) { scene.remove(petG); M.drop(petG); petG = null; }
+      if (w.pet) { petG = M.pet(w.pet); petP.x = pv.x - 1.1; petP.z = pv.z + 0.7; petP.yaw = 0; scene.add(petG); }
+      if (theme !== (w.theme || null)) {
+        theme = w.theme || null;
+        for (var k in ST) { var old = ST[k].g; ST[k].g = stationG(k); ST[k].g.visible = old.visible; scene.remove(old); M.drop(old); }
+        scene.remove(market); M.drop(market); market = tall(M.market(D.MARKET, theme)); scene.add(market);
+        scene.remove(counterG); M.drop(counterG); counterG = tall(M.counter(theme)); placeCounter();
+      }
+    }
+    // it trots after you, a step behind and to the side, and sits down when you stop
+    function stepPet(dt, t) {
+      if (!petG) return;
+      var dx = pv.x - Math.sin(pv.yaw) * 1.25 + Math.cos(pv.yaw) * 0.55 - petP.x, dz = pv.z - Math.cos(pv.yaw) * 1.25 - Math.sin(pv.yaw) * 0.55 - petP.z, d = Math.hypot(dx, dz);
+      if (d > 14) { petP.x = pv.x; petP.z = pv.z + 1; d = 0; }
+      if (d > 1.5) petP.go = true; else if (d < 0.35) petP.go = false;
+      var v = petP.go ? Math.min(9, 2.2 + d * 3) : 0, st = Math.min(d, v * dt);
+      if (d > 1e-3 && v) { petP.x += dx / d * st; petP.z += dz / d * st; var wy = Math.atan2(dx, dz), dy = ((wy - petP.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; petP.yaw += dy * Math.min(1, dt * 10); }
+      petG.position.set(petP.x, 0, petP.z); petG.rotation.y = petP.yaw;
+      M.animPet(petG, dt, v ? Math.min(1, v / 7) : 0, t);
+    }
     function setGold(on) {
       gold = !!on;
-      player.userData.blade.material = M.mat(gold ? '#ffd23f' : '#cfd8e3', gold ? { emissive: '#7a5200' } : null);
+      var bl = player.userData.blade; bl.userData.own = bl.userData.own || bl.material;
+      bl.material = gold ? M.mat('#ffd23f', { emissive: '#7a5200' }) : bl.userData.own;
     }
 
     // ---------------------------------------------------------------- items: stacks and things in the air
@@ -364,7 +489,7 @@
       deco[0].visible = q !== 'low'; lowQ = q === 'low';
       scene.traverse(function (o) { if (o.material) o.material.needsUpdate = true; });
     };
-    W.setGold = setGold;
+    W.setGold = setGold; W.setLooks = setLooks;
     var camW = 1, camH = 1, portrait = false, zoomK = 1;
     W.setZoom = function (k) { zoomK = Math.max(0.15, Math.min(2, +k || 1)); };   // dev tools and close-up pictures
     W.resize = function (w, h) { camW = w; camH = h; portrait = h > w * 1.05; camera.aspect = w / h; camera.fov = portrait ? 46 : 38; camera.updateProjectionMatrix(); };
@@ -410,6 +535,7 @@
         case 'fell':
           t = D.TREES[e.tree]; var tr = TR[e.tree];
           var hx = e.by < 0 ? pv.x : core.H[e.by] ? core.H[e.by].x : t.x, hz = e.by < 0 ? pv.z : core.H[e.by] ? core.H[e.by].z : t.z;
+          if (e.gold) burst(t.x, 1.8 * tr.m.userData.size, t.z, lowQ ? 10 : 26, ['#fff3a0', '#ffd23f', '#ffb21f'], { speed: 2.6, up: 3.4, life: 1.1, size: 0.13, g: 3 });   // Golden Axe: this one's logs sell for double
           tr.fall = 0.0001; tr.fallDir = Math.atan2(t.x - hx, t.z - hz); tr.by = e.by; tr.wa = 0; tr.wv = 0; tr.landed = false; tr.popped = false;
           // the logs will lie along where the trunk falls
           tr.logs.forEach(function (l, j) { var d = 0.9 + j * 0.62 * tr.m.userData.size, side = (j % 2 ? 0.22 : -0.22); l.position.set(t.x + Math.sin(tr.fallDir) * d + Math.cos(tr.fallDir) * side, 0, t.z + Math.cos(tr.fallDir) * d - Math.sin(tr.fallDir) * side); l.rotation.y = tr.fallDir + Math.PI / 2 + (j % 2 ? 0.25 : -0.2); });
@@ -437,7 +563,7 @@
           if (A && e.who === -1 && (e.n || 0) < 6) setTimeout(function () { A.drop(); }, (e.n || 0) * 70);
           break;
         case 'stock':
-          fly(e.k, backTop(e.who), function () { return stockTop(); }, 0.3, null, { arc: 1.2, sp: e.sp });
+          fly(e.k, backTop(e.who), function () { return stockTop(); }, 0.42, null, { arc: 2.6, sp: e.sp });   // over the truck
           break;
         case 'served':
           var sm = custMesh(e.c);
@@ -490,15 +616,39 @@
         case 'grow':
           TR[e.tree].pop = 0;
           break;
+        case 'plank':   // a log for the treehouse, off your back onto the heap
+          fly('log', backTop(-1), heap, 0.3, null, { arc: 1.3, sp: e.sp }); if (A) A.drop();
+          break;
+        case 'nails':
+          ring(HO.at[0], HO.at[1] + 1.5, '#ffd23f', 4, 0.6); if (A) A.buy();
+          break;
+        case 'tap':
+          burst(e.x + (HO.at[0] - e.x) * 0.25, 1.1, e.z + (HO.at[1] - e.z) * 0.25, lowQ ? 3 : 7, ['#f5cf8e', '#fff1cc', '#ffd23f'], { speed: 2.2, up: 2.2, life: 0.4, size: 0.08 }); W.shake(0.03); if (A) A.knock();
+          break;
+        case 'nail':
+          ring(e.x, e.z, '#7dffa6', 1.8, 0.4); if (A) A.pop(e.n * 4);
+          break;
+        case 'house':
+          celebrate(e.all ? 3 : 2, HO.at[0], HO.at[1] + 2); if (A) { if (e.all) A.fanfare(); else A.tada(); }
+          break;
+        case 'zip':
+          if (A) A.whoosh(); if (A) after(0.5, A.whoosh);
+          break;
+        case 'zipEnd':
+          burst(pv.x, 0.4, pv.z, lowQ ? 10 : 26, ['#ff7a45', '#ffb13b', '#ff5d8f', '#ffd23f'], { speed: 3, up: 3.4, life: 1.2, size: 0.17, g: 4, flat: true, drag: 1 }); W.shake(0.06); if (A) A.thud(3);
+          break;
         case 'legacy':
-          people.forEach(function (pp) { if (pp) scene.remove(pp.m); }); people.length = 0;
+          people.forEach(function (pp) { if (pp) gone(pp.m, pp.driver); }); people.length = 0;
           celebrate(3, S().p.x, S().p.z);
           break;
       }
     };
     var truckBounce = 0, regBump = 0, payT = 0;
     // ---------------------------------------------------------------- the counter and its customers
-    var counterG = M.counter(); counterG.position.set(D.SHOP.counter[0], 0, D.SHOP.counter[1]); scene.add(counterG);
+    var counterG = tall(M.counter());
+    function placeCounter() { counterG.position.set(D.SHOP.counter[0], 0, D.SHOP.counter[1]); scene.add(counterG); }
+    placeCounter();
+    var stockP = M.pallet(1.35, 1.6, 0.12); stockP.position.set(D.SHOP.stockAt[0], 0, D.SHOP.stockAt[1]); scene.add(stockP);   // what carriers bring waits here
     var CUST_SHIRT = ['#ff5d8f', '#3f8cff', '#2ec46b', '#ff9f1c', '#b28dff', '#ffd23f', '#00c2c7', '#ff6b4a'];
     var CUST_PANTS = ['#2b2d42', '#3c6fd8', '#6a4a2c', '#8a8fa3', '#1f9e55'];
     var CUST_SKIN = ['#f6c9a0', '#e0a679', '#c98d62', '#8d5a3b', '#f2bb8c'];
@@ -510,7 +660,7 @@
       if (!c) return null;
       var L = c.look, pick = function (a, k) { return a[Math.floor(L / k) % a.length]; };
       var hat = L % 3 === 0;
-      var m = M.person({ shirt: pick(CUST_SHIRT, 1), plaid: false, pants: pick(CUST_PANTS, 7), skin: pick(CUST_SKIN, 31), hair: pick(CUST_HAIR, 101), hat: pick(CUST_SHIRT, 13), hatKind: hat ? 'cap' : 'none', bun: L % 5 === 1, beard: L % 7 === 2 ? '#4a2f1a' : '', axe: false, noPack: true });
+      var m = M.person({ shirt: pick(CUST_SHIRT, 1), plaid: false, pants: pick(CUST_PANTS, 7), skin: pick(CUST_SKIN, 31), hair: pick(CUST_HAIR, 101), hat: pick(CUST_SHIRT, 13), hatKind: hat ? 'cap' : 'none', bun: L % 5 === 1, style: Math.floor(L / 3) % 3, hairKind: ['short', 'curly', 'long', 'swept'][Math.floor(L / 11) % 4], beard: L % 7 === 2 ? '#4a2f1a' : '', axe: false, noPack: true });
       m.position.set(c.x, 0, c.z); scene.add(m);
       return (custs[id] = { m: m, x: c.x, z: c.z, yaw: Math.PI / 2, got: [], inbound: 0, leaving: false, t: 0, happy: 0, pop: 0 });
     }
@@ -525,10 +675,10 @@
         if (cm.leaving) {
           // walk back to the road with what they bought, then go
           // back to the road first, then down it to the bridge
-          cm.t += dt; if (cm.z < D.SHOP.road[1] - 0.2 && !cm.onRoad) { var rdx = D.SHOP.road[0] + 0.6 - cm.x, rdz = D.SHOP.road[1] - cm.z; if (Math.hypot(rdx, rdz) < 0.3) cm.onRoad = true; }
-          var to = cm.onRoad || cm.z >= D.SHOP.road[1] - 0.2 ? [D.SHOP.spawn[0] + 0.6, D.SHOP.spawn[1]] : [D.SHOP.road[0] + 0.6, D.SHOP.road[1]], dx = to[0] - cm.x, dz = to[1] - cm.z, d = Math.hypot(dx, dz);
+          cm.t += dt; if (cm.z < D.SHOP.road[1] - 0.2 && !cm.onRoad) { var out = D.SHOP.road[0] + D.SHOP.lanes[1], rdx = out - cm.x, rdz = D.SHOP.road[1] - cm.z; if (Math.hypot(rdx, rdz) < 0.3) cm.onRoad = true; }
+          var to = cm.onRoad || cm.z >= D.SHOP.road[1] - 0.2 ? [D.SHOP.spawn[0] + D.SHOP.lanes[1], D.SHOP.spawn[1]] : [D.SHOP.road[0] + D.SHOP.lanes[1], D.SHOP.road[1]], dx = to[0] - cm.x, dz = to[1] - cm.z, d = Math.hypot(dx, dz);
           if (cm.t > 0.35 && d > 0.2) { var sp = Math.min(d, 2.8 * dt); cm.x += dx / d * sp; cm.z += dz / d * sp; cm.walk = true; cm.wantYaw = Math.atan2(dx, dz); } else cm.walk = cm.t <= 0.35 ? false : cm.walk;
-          if ((d < 0.3 && cm.z > 10) || cm.t > 14) { scene.remove(cm.m); delete custs[id]; continue; }
+          if ((d < 0.3 && cm.z > 10) || cm.t > 14) { gone(cm.m); delete custs[id]; continue; }
         } else {
           var ddx = cm.tx - cm.x, ddz = cm.tz - cm.z; cm.x = cm.tx; cm.z = cm.tz;
           cm.wantYaw = Math.hypot(ddx, ddz) > 1e-4 ? Math.atan2(ddx, ddz) : Math.PI / 2;   // in line they face the counter (+x)
@@ -572,12 +722,13 @@
       pv.x += (P.x - pv.x) * k; pv.z += (P.z - pv.z) * k;
       var wantYaw = Math.atan2(P.fx, P.fz);
       if (P.chop >= 0) { var ct = D.TREES[P.chop]; wantYaw = Math.atan2(ct.x - P.x, ct.z - P.z); }
+      else if (P.ham >= 0) wantYaw = Math.atan2(HO.at[0] - P.x, HO.at[1] - P.z);
       var dy = ((wantYaw - pv.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; pv.yaw += dy * Math.min(1, dt * 14);
-      player.position.set(pv.x, 0, pv.z); player.rotation.y = pv.yaw;
+      player.position.set(pv.x, P.y || 0, pv.z); player.rotation.y = pv.yaw;
       // a little squash each time something lands on your back
       pv.squash = (pv.squash || 0) * Math.exp(-dt * 14); player.scale.set(1 + 0.05 * pv.squash, 1 - 0.07 * pv.squash, 1 + 0.05 * pv.squash);
       var spd = Math.hypot(P.vx, P.vz), mv = Math.min(1, spd / 6);
-      M.animPerson(player, dt, mv, P.chop >= 0 ? P.sw / core.swingTime() : -1, s.p.stack.length > 0);
+      M.animPerson(player, dt, mv, P.chop >= 0 ? P.sw / core.swingTime() : P.ham >= 0 ? P.ham : -1, s.p.stack.length > 0 || P.ride > 0);
       player.updateMatrixWorld(true);
       stackLayout(player, P.stack, inbound.p, mv * 6, pv.yaw, 2.5, 2);
       if (gold) { goldSpark -= dt; if (goldSpark <= 0) { goldSpark = 0.12; var bw = new THREE.Vector3(); player.userData.blade.getWorldPosition(bw); burst(bw.x, bw.y, bw.z, 1, ['#fff3a0', '#ffd23f'], { speed: 0.4, up: 0.6, life: 0.6, size: 0.06, g: -0.5 }); } }
@@ -667,7 +818,10 @@
         if (ts.st === 1 && tr.fall === 0) nLogs = ts.left;   // fallen before this page drew it
         if (tr.logPop != null && tr.logPop < 1) tr.logPop = Math.min(1, tr.logPop + dt * 2.5);
         for (var lp = 0; lp < tr.logs.length; lp++) { var lk = tr.logPop == null ? 1 : Math.max(0, Math.min(1, tr.logPop * 2.2 - lp * 0.3)); tr.logs[lp].scale.setScalar(lk < 1 ? Math.max(0.01, back(lk)) : 1); }
-        for (var li = 0; li < tr.logs.length; li++) tr.logs[li].visible = li < nLogs;
+        for (var li = 0; li < tr.logs.length; li++) {
+          tr.logs[li].visible = li < nLogs && !ts.g;
+          if (li < nLogs && ts.g) { var gl0 = take('log', 'golden'); gl0.position.copy(tr.logs[li].position); gl0.rotation.set(0, tr.logs[li].rotation.y, 0); }
+        }
       }
 
       // stations
@@ -703,6 +857,7 @@
       }
       zSell.userData.fill.material.opacity = 0.3 + (W.goal && W.goal.kind === 'sell' ? 0.35 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
       zCash.userData.fill.material.opacity = 0.3 + (s.counter > 0 ? 0.35 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
+      drawSheds(dt, t); drawHouse(dt, t); stepPet(dt, t);
       // the truck bounces when it takes something; money stacks on the register
       truckBounce = Math.max(0, truckBounce - dt * 4);
       market.userData.truck.position.y = Math.sin(truckBounce * Math.PI) * 0.12;
@@ -756,7 +911,7 @@
         pd.g.userData.fill.scale.z = Math.max(0.001, pd.fill); pd.g.userData.fill.visible = pd.fill > 0.002;
         var onIt = s.p.pad === p.id;
         pd.g.userData.dash.material.opacity = onIt ? 1 : 0.8 + 0.2 * Math.sin(t * 4);
-        pd.g.userData.base.material.opacity = onIt ? 0.45 : 0.28;
+        pd.g.userData.base.material.opacity = onIt ? 0.55 : 0.42;
       });
       // areas opening: the shade lifts, and the fences between it and open land drop away
       D.AREAS.forEach(function (a) {
@@ -830,7 +985,7 @@
       camera.lookAt(lookX, 0, lookZ);
       // the sun's shadow box follows you
       sun.position.set(lookX + 14, 30, lookZ + 10); sun.target.position.set(lookX, 0, lookZ); sun.target.updateMatrixWorld();
-      streamTex.offset.x += dt * 0.05;
+      streamTex.offset.x += dt * 0.015;
     };
     var bills = [];
     function billsPool(i) { if (!bills[i]) { bills[i] = M.bills(); scene.add(bills[i]); } return bills[i]; }
@@ -843,7 +998,7 @@
       people.forEach(function (pp, i) { if (pp && core.H[i]) { pp.x = core.H[i].x; pp.z = core.H[i].z; } });
     };
     W.render = function () { renderer.render(scene, camera); };
-    W.resetPeople = function () { people.forEach(function (pp) { if (pp) scene.remove(pp.m); }); people.length = 0; for (var id in custs) scene.remove(custs[id].m); custs = {}; };
+    W.resetPeople = function () { people.forEach(function (pp) { if (pp) gone(pp.m, pp.driver); }); people.length = 0; for (var id in custs) gone(custs[id].m); custs = {}; };
     void tAll;
     return W;
   };

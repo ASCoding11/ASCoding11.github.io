@@ -32,7 +32,7 @@
   addEventListener('keydown', e => {
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.code === 'Escape') { if (!e.repeat) IW.emit('escape'); e.preventDefault(); return; }     // (held down, it acts once)
-    if (!IW.playing || !IW.playing()) return;
+    if (!IW.playing || !IW.playing()) { if (MAP.pause.includes(e.code) && !e.repeat && !swallowed.has(e.code)) IW.emit('pausekey'); return; }
     if (swallowed.has(e.code)) { e.preventDefault(); return; }
     if (press(e.code, true)) e.preventDefault();
   });

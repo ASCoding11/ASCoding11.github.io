@@ -41,7 +41,7 @@
         groups.forEach((g, gi) => { const p = at(g.a, 12500, g.alt); U.raid({ pos: p, dir: cv.pos.clone().sub(p).setY(0).normalize(), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: cv, tag, escort: gi === 0 ? esc : 1, escortTag: tag, wave }); });
         M.say('Resolute', call);
         const left = () => U.byTag(tag).filter(b => b.alive && b.role !== 'fighter' && b.st !== 'egress').length;
-        M.obj('wave' + wave, 'Stop attack ' + (wave + 1) + ' of 3', { count: () => left() + ' bombers', marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
+        M.obj('wave' + wave, 'Stop attack ' + (wave + 1) + ' of 3', { count: () => !left() && IW.combat.torps.length ? 'torpedoes running' : left() + (left() === 1 ? ' bomber' : ' bombers'), marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
         M.when(() => left() === 0 && IW.combat.torps.length === 0, () => {
           M.done('wave' + wave); wave++;
           if (wave >= 3) { M.say('Resolute', 'That\'s the last of them. All aircraft, come aboard.'); M.obj('land', 'Land on the Resolute', { marker: () => cv.toWorld(0, cv.deckY + 20, -60) }); M.when(() => P.state === 'rearm', () => { M.done('land'); M.after(2, () => M.complete()); }); return; }

@@ -270,9 +270,10 @@
     const SZ0 = OP.z0 - 1.6, SZ1 = OP.z0, R = 0.25, TR = 0.36;
     for (let i = 0; i < 18; i++) { const xa = OP.x1 + 0.4 - (i + 1) * TR, xb = OP.x1 + 0.4 - i * TR, top = (i + 1) * R;
       b.box('concrete', xb - xa + 0.02, 0.2, SZ1 - SZ0, (xa + xb) / 2, top - 0.1, (SZ0 + SZ1) / 2, { ch: 0.02, col: 0.85 });
-      b.col((xa + xb) / 2, top / 2, (SZ0 + SZ1) / 2, xb - xa, top, SZ1 - SZ0, 'stone'); }
+      b.col((xa + xb) / 2, top / 2, (SZ0 - 0.3 + SZ1) / 2, xb - xa, top, SZ1 - SZ0 + 0.3, 'stone'); }      // (out to the wall face below: until December 2026 rounds and sight went through its 30 cm)
     b.add(MO.extrude([[0, 0], [OP.x1 + 0.4 - OP.x0, 0], [OP.x1 + 0.4 - OP.x0 - 18 * TR, 18 * R], [0, 18 * R]], 0.3), 'concrete', MO.xf(OP.x0, 0, SZ0 - 0.15, 0, 0, 0), 0.8);      // the stair's outer wall face
     slab(b, 'concrete', OP.x0, OP.x1 + 0.4 - 18 * TR, 0, T, SZ0, SZ1, 'stone', 0.85);      // the landing
+    { const xl = OP.x1 + 0.4 - 18 * TR; b.col((OP.x0 + xl) / 2, T / 2, SZ0 - 0.15, xl - OP.x0, T, 0.3, 'stone'); }      // and its wall face
     for (let i = 0; i <= 6; i++) { const x = OP.x0 + 0.2 + i * 1.3, y = MO.clamp((OP.x1 + 0.4 - x) / TR, 0, 18) * R; b.box('steel_dark', 0.05, 1.0, 0.05, x, Math.max(y, T * (x < OP.x1 + 0.4 - 18 * TR ? 1 : 0)) + 0.5, SZ0 - 0.15, { ch: 0 }); }
     b.add(MO.tube([[OP.x0 + 0.2, T + 1.0, SZ0 - 0.15], [OP.x1 + 0.4 - 18 * TR, T + 1.0, SZ0 - 0.15], [OP.x1 + 0.4, 1.25, SZ0 - 0.15]], 0.025, 5), 'steel_dark');
     edge(b, OP.x0, SZ0 - 0.15, OP.x1 + 0.4, SZ0 - 0.15, T + 1.2); edge(b, OP.x0 - 0.15, SZ0, OP.x0 - 0.15, SZ1, T + 1.2);
@@ -433,7 +434,7 @@
       L.exit = { x: BOAT.x, z: BOAT.z };
       // ammunition: a stack in the crew room, another on the post's roof (see SUP)
       for (const s of SUP) for (let k = 0; k < 2; k++) b.box('paint_olive', 0.5, 0.26, 0.3, s.x + k * 0.06, s.y + 0.13 + k * 0.26, s.z, { ch: 0.02, ry: k * 0.2 });
-      L.targets = CX.map((c, i) => ({ id: 'G' + (i + 1), label: 'Gun ' + (i + 1), kind: 'coastGun', x: c, z: GUN_Z, reach: 2.6, fuse: 14, big: 1.6, cp: { x: c, z: G0 + 1.5, yaw: -PI / 2 } }));
+      L.targets = CX.map((c, i) => ({ id: 'G' + (i + 1), label: 'Gun ' + (i + 1), kind: 'coastGun', later: (M) => phase(M.state_()) < 2, x: c, z: GUN_Z, reach: 2.6, fuse: 14, big: 1.6, cp: { x: c, z: G0 + 1.5, yaw: -PI / 2 } }));
       // the flare pistol on the post's roof: there to be fired once the four guns are done (counted with them, see objective)
       L.targets.push({ id: 'F', label: 'Flare', kind: 'flareBox', x: 71.2, z: 23.0, y0: OP.top, my: OP.top + 1.3, ry: PI, instant: true, reach: 2.2, verb: 'Hold to fire the flare', foot: { x: 75.5, z: 21.5 },      // (foot: where its stair starts)
        

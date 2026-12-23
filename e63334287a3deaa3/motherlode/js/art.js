@@ -18,12 +18,19 @@
  * MLArt.ore(ctx, i, x, y, size)                       an ore icon centred at (x, y)
  * MLArt.rockTile(pal)                                 a 256 px canvas of a mine's rock, for createPattern
  * plus the buildings, lift, crate, truck, clouds and UI shapes used by game.js.
+ *
+ * MLArt.look = { worker, cart, theme, pet }: what the player is wearing (looks.js sets it; null is the game's own look).
+ *   worker  { shirt, pants, boots, hat, pick, hand: { shirt, hat }, behind(c, o, t), over(c, o, t), hatFn(c, hand, t) }
+ *   cart    { wagon, rim, boiler, cab, side(c, x, top, w, y, i, t), engine(c, ex, y, t) }
+ *   theme   { steel, wheel, cage, roof, wall, door, beam, head(c, cx, top, t), house(c, x, y, w, h, t), post(c, bx, y0, t) }
+ *   pet     fn(c, t, walking), drawn standing at (0, 0) facing right; the functions run in the part's own coordinates.
  */
 (function () {
   'use strict';
   var A = {};
   var INK = '#2a1840';
   A.INK = INK;
+  A.look = { worker: null, cart: null, theme: null, pet: null };
 
   // ---------------------------------------------------------------- optional images
   // IMAGES: the files that are really in img/ (without .png). Add a name here when its image is added, so the game
@@ -109,7 +116,7 @@
     [[-5, leg], [5, -leg]].forEach(function (L) {
       c.strokeStyle = INK; c.lineWidth = 10; c.beginPath(); c.moveTo(L[0], -16); c.lineTo(L[0] + L[1] * 0.6, -5); c.stroke();
       c.strokeStyle = col.pants; c.lineWidth = 6; c.beginPath(); c.moveTo(L[0], -16); c.lineTo(L[0] + L[1] * 0.6, -5); c.stroke();
-      rr(c, L[0] + L[1] * 0.6 - 5, -7, 12, 7, 3.5); fs(c, BOOT, 2.5);
+      rr(c, L[0] + L[1] * 0.6 - 5, -7, 12, 7, 3.5); fs(c, col.boots || BOOT, 2.5);
     });
     c.translate(0, -bob);
     // shirt, then the overall bib with a pocket and two straps
@@ -132,12 +139,12 @@
     rr(c, -17, -63, 37, 5, 2.5); fs(c, shade(base, -0.12), 2.5);
     if (lamp) { circ(c, 13, -67, 4.2); fs(c, '#fffbe0', 2.5); c.fillStyle = 'rgba(255,250,200,.35)'; c.beginPath(); c.moveTo(16, -70); c.lineTo(34, -76); c.lineTo(34, -58); c.lineTo(16, -64); c.closePath(); c.fill(); }
   }
-  function pickaxe(c, ang, len) {
+  function pickaxe(c, ang, len, steel) {
     c.save(); c.rotate(ang);
     c.strokeStyle = INK; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -len); c.stroke();
     c.strokeStyle = '#c47a3a'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -len); c.stroke();
     c.beginPath(); c.moveTo(-15, -len + 7); c.quadraticCurveTo(0, -len - 8, 17, -len + 4); c.lineTo(15, -len + 9); c.quadraticCurveTo(0, -len - 1, -13, -len + 11); c.closePath();
-    fs(c, '#d9e4f2', 2.5);
+    fs(c, steel || '#d9e4f2', 2.5);
     c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.moveTo(-9, -len + 4); c.quadraticCurveTo(0, -len - 3, 8, -len + 2); c.lineTo(8, -len + 3.5); c.quadraticCurveTo(0, -len - 1.2, -9, -len + 5.5); c.closePath(); c.fill();
     c.restore();
   }
@@ -151,24 +158,26 @@
     var s = o.s || 1, t = o.t || 0, k = o.k || 0;
     c.save(); c.translate(x, y); c.scale(s * (o.dir || 1), s);
     if (IMG.miner) { sprite(c, IMG.miner, 84, o); if (o.mode === 'carry' && o.ore) oreLump(c, -2, -50, o.ore); c.restore(); return; }
-    var U = o.hand ? HAND : MINER;
-    var col = { shirt: U.shirt, pants: U.pants, skin: SKINS[k % SKINS.length], hair: HAIRS[(k * 7) % HAIRS.length] };
+    var K = A.look.worker, U = K ? (o.hand ? K.hand : K) : o.hand ? HAND : MINER;
+    var col = { shirt: U.shirt, pants: U.pants || (K && K.pants), boots: K && K.boots, skin: SKINS[k % SKINS.length], hair: HAIRS[(k * 7) % HAIRS.length] };
     var dig = o.mode === 'dig';
     var sw = dig ? ease(o.swing) : 0;
+    if (K && K.behind) K.behind(c, o, t);
     body(c, o, col, t);
+    if (K && K.over) K.over(c, o, t);
     if (dig) {
       // swing: raised back (-2.1 rad) down to striking forward (0.6 rad), the arm follows the handle
       var ang = -2.1 + sw * 2.7;
-      c.save(); c.translate(2, -32); pickaxe(c, ang, 40); c.restore();
+      c.save(); c.translate(2, -32); pickaxe(c, ang, 40, K && K.pick); c.restore();
       arm(c, -3, -35, 2 + Math.sin(ang) * 14, -32 - Math.cos(ang) * 14, col.shirt);
     } else if (o.mode === 'carry') {
       arm(c, -6, -35, -12, -70, col.shirt);
     } else {
       var sway = o.mode === 'walk' ? Math.sin(t * 12) * 0.5 : 0;
-      c.save(); c.translate(-6, -34); c.rotate(-2.6 + sway * 0.3); pickaxe(c, 0, 34); c.restore();
+      c.save(); c.translate(-6, -34); c.rotate(-2.6 + sway * 0.3); pickaxe(c, 0, 34, K && K.pick); c.restore();
       arm(c, 0, -35, 6 + sway * 6, -23, col.shirt);
     }
-    helmet(c, o.hand ? HAND.hat : '#ffd21f', true, o.gold);
+    if (K && K.hatFn) K.hatFn(c, o.hand, t); else helmet(c, K ? U.hat : o.hand ? HAND.hat : '#ffd21f', true, o.gold);
     if (o.mode === 'carry' && o.ore) oreLump(c, -10, -84 + (o.oreBob || 0), o.ore);
     c.restore();
   };
@@ -198,16 +207,19 @@
     var s = o.s || 1;
     c.save(); c.translate(x, y); c.scale(s, s);
     if (IMG.operator) { sprite(c, IMG.operator, 80, o); c.restore(); return; }
-    var col = { shirt: '#3fb6ff', pants: '#2a4a9a', skin: '#ffd2a8', hair: '#5a3a20' };
-    body(c, { mode: 'idle' }, col, o.t || 0);
+    var K = A.look.worker, col = { shirt: K ? K.shirt : '#3fb6ff', pants: K ? K.pants : '#2a4a9a', boots: K && K.boots, skin: '#ffd2a8', hair: '#5a3a20' }, id = { mode: 'idle' };
+    if (K && K.behind) K.behind(c, id, o.t || 0);
+    body(c, id, col, o.t || 0);
+    if (K && K.over) K.over(c, id, o.t || 0);
     arm(c, 4, -34, 14, -45, col.shirt);
-    helmet(c, '#ff8a1f', false, o.gold);
+    if (K && K.hatFn) K.hatFn(c, false, o.t || 0); else helmet(c, K ? K.hat : '#ff8a1f', false, o.gold);
     c.restore();
   };
   // Someone sitting down on the job, feet at (x, y), facing right. o: { s, t, sk: 0 nap | 1 phone | 2 coffee, hat, shirt, k }.
   A.slacker = function (c, x, y, o) {
     var s = o.s || 1, t = o.t || 0, k = o.k || 0, sk = o.sk || 0;
-    var col = { shirt: o.shirt || SHIRTS[k % SHIRTS.length], pants: o.pants || '#2f6bff', skin: SKINS[k % SKINS.length] };
+    var col = { shirt: o.shirt || SHIRTS[k % SHIRTS.length], pants: o.pants || '#2f6bff', skin: SKINS[k % SKINS.length] }, K = A.look.worker, hat = o.hat || '#ffd21f';
+    if (K) { var KU = o.hat === HAND.hat ? K.hand : K; col.shirt = KU.shirt; col.pants = K.pants; hat = KU.hat; }
     var br = sk === 0 ? Math.sin(t * 2.2) * 1.2 : 0;
     c.save(); c.translate(x, y); c.scale(s, s);
     c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(4, 0, 22, 4.5, 0, 0, Math.PI * 2); c.fill();
@@ -246,8 +258,8 @@
       c.beginPath(); c.moveTo(16, -40 - ph * 10); c.quadraticCurveTo(12, -45 - ph * 10, 16, -50 - ph * 10); c.stroke(); c.globalAlpha = 1;
     } else arm(14, -10);
     // hat
-    c.beginPath(); c.arc(hx, hy - 4, 15, Math.PI, 0); c.closePath(); fs(c, o.hat || '#ffd21f', 3);
-    rr(c, hx - 17, hy - 6, 36, 5, 2.5); fs(c, shade(o.hat || '#ffd21f', -0.15), 2.5);
+    c.beginPath(); c.arc(hx, hy - 4, 15, Math.PI, 0); c.closePath(); fs(c, hat, 3);
+    rr(c, hx - 17, hy - 6, 36, 5, 2.5); fs(c, shade(hat, -0.15), 2.5);
     c.restore();
   };
   // The thought bubble over a slacker at (x, y) (its tail tip). sk: 0 Zzz, 1 phone, 2 coffee.
@@ -294,28 +306,30 @@
   // The minecart train, left end at x, rail top at y, engine at the right. o: { wagons, ww (wagon length), fill 0..1,
   // ore, t, run (wheels turn and the chimney puffs), driver (true: someone drives), sk (slacking driver), gold }.
   A.minecart = function (c, x, y, o) {
-    var n = o.wagons || 1, ww = o.ww || A.WAGON, t = o.t || 0, spin = o.run ? t * 14 : 0;
+    var P = A.look.cart, n = o.wagons || 1, ww = o.ww || A.WAGON, t = o.t || 0, spin = o.run ? t * 14 : 0;
     function wheel(wx) { circ(c, wx, y - 5, 6.5); fs(c, '#3a2a4a', 2); c.save(); c.translate(wx, y - 5); c.rotate(spin); c.strokeStyle = '#d9e4f2'; c.lineWidth = 2; c.beginPath(); c.moveTo(-4, 0); c.lineTo(4, 0); c.stroke(); c.restore(); }
     for (var i = 0; i < n; i++) {
       var wx = x + i * (ww + 4), top = y - 34;
       if (i) { c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(wx - 5, y - 14); c.lineTo(wx + 1, y - 14); c.stroke(); }
       if (o.fill > 0.02 && o.ore) { var hh = 6 + Math.min(1, o.fill) * 16; c.beginPath(); c.moveTo(wx + 4, top + 3); c.quadraticCurveTo(wx + ww / 2, top + 3 - hh * 2, wx + ww - 4, top + 3); c.closePath(); c.fillStyle = o.ore.col; c.fill(); c.lineWidth = 2.5; c.strokeStyle = INK; c.stroke(); c.fillStyle = o.ore.hi; circ(c, wx + ww * 0.42, top - hh * 0.4, 2.6); c.fill(); }
-      c.beginPath(); c.moveTo(wx, top); c.lineTo(wx + ww, top); c.lineTo(wx + ww - 5, y - 8); c.lineTo(wx + 5, y - 8); c.closePath(); fs(c, o.gold ? '#ffd21f' : '#9aa6c0', 3);
-      rr(c, wx - 2, top - 3, ww + 4, 6, 3); fs(c, o.gold ? '#ffb21f' : '#6c7894', 2.5);
-      c.fillStyle = 'rgba(42,24,64,.25)'; c.fillRect(wx + 8, top + 8, ww - 16, 3);
+      c.beginPath(); c.moveTo(wx, top); c.lineTo(wx + ww, top); c.lineTo(wx + ww - 5, y - 8); c.lineTo(wx + 5, y - 8); c.closePath(); fs(c, P ? P.wagon : o.gold ? '#ffd21f' : '#9aa6c0', 3);
+      if (P && P.side) { c.save(); c.clip(); P.side(c, wx, top, ww, y, i, t); c.restore(); c.beginPath(); c.moveTo(wx, top); c.lineTo(wx + ww, top); c.lineTo(wx + ww - 5, y - 8); c.lineTo(wx + 5, y - 8); c.closePath(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); }
+      rr(c, wx - 2, top - 3, ww + 4, 6, 3); fs(c, P ? P.rim : o.gold ? '#ffb21f' : '#6c7894', 2.5);
+      if (!P || !P.side) { c.fillStyle = 'rgba(42,24,64,.25)'; c.fillRect(wx + 8, top + 8, ww - 16, 3); }
       wheel(wx + 10); wheel(wx + ww - 10);
     }
     var ex = x + n * (ww + 4), et = y - 40;
     c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.moveTo(ex - 5, y - 14); c.lineTo(ex + 1, y - 14); c.stroke();
-    rr(c, ex, y - 30, 44, 22, 6); fs(c, '#ff4f5e', 3);                           // boiler
-    rr(c, ex + 2, et - 8, 20, 22, 4); fs(c, '#ffd21f', 3);                        // cab
+    rr(c, ex, y - 30, 44, 22, 6); fs(c, P ? P.boiler : '#ff4f5e', 3);                           // boiler
+    rr(c, ex + 2, et - 8, 20, 22, 4); fs(c, P ? P.cab : '#ffd21f', 3);                        // cab
     rr(c, ex + 5, et - 4, 14, 9, 3); fs(c, '#8fe0ff', 2);
     rr(c, ex + 32, y - 44, 8, 15, 2); fs(c, '#3a2a4a', 2.5);                     // chimney
     if (o.run) for (var p = 0; p < 3; p++) { var ph = (t * 1.6 + p / 3) % 1; c.globalAlpha = 0.8 * (1 - ph); circ(c, ex + 36 - ph * 18, y - 50 - ph * 22, 4 + ph * 6); fs(c, '#fff', 0); }
     c.globalAlpha = 1;
+    if (P && P.engine) P.engine(c, ex, y, t);
     wheel(ex + 10); wheel(ex + 34);
     if (o.sk != null && o.sk >= 0) { /* the driver is sitting by the track (drawn by the caller) */ }
-    else if (o.driver) { circ(c, ex + 12, et - 13, 8); fs(c, '#ffd2a8', 2.5); c.beginPath(); c.arc(ex + 12, et - 16, 9, Math.PI, 0); c.closePath(); fs(c, '#22c55e', 2.5); c.fillStyle = INK; circ(c, ex + 15, et - 13, 1.6); c.fill(); }
+    else if (o.driver) { circ(c, ex + 12, et - 13, 8); fs(c, '#ffd2a8', 2.5); c.beginPath(); c.arc(ex + 12, et - 16, 9, Math.PI, 0); c.closePath(); fs(c, A.look.worker ? A.look.worker.hat : '#22c55e', 2.5); c.fillStyle = INK; circ(c, ex + 15, et - 13, 1.6); c.fill(); }
   };
 
   // A manager's portrait in a circle of radius r centred at (x, y). kind: 'shaft' | 'lift' | 'yard'.
@@ -424,8 +438,8 @@
   };
   // The headframe over the lift: a steel A-frame with a spinning wheel. x: left of the shaft column, w its width.
   A.headframe = function (c, x, w, top, ang, col, gold) {
-    var cx = x + w / 2, base = 0;
-    var steel = gold ? '#ffd21f' : col;
+    var cx = x + w / 2, base = 0, H = A.look.theme;
+    var steel = H ? H.steel : gold ? '#ffd21f' : col;
     c.lineCap = 'round';
     function beam(x1, y1, x2, y2, lw) {
       c.strokeStyle = INK; c.lineWidth = lw + 5; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
@@ -434,16 +448,36 @@
     beam(x + 6, base, cx - 8, top + 20, 9); beam(x + w - 6, base, cx + 8, top + 20, 9);
     for (var k = 1; k < 4; k++) { var yy = base + (top + 20 - base) * k / 4, ww = (w / 2 - 6) * (1 - k / 4) + 8; beam(cx - ww, yy, cx + ww, yy, 5); }
     // wheel
-    circ(c, cx, top + 14, 24); fs(c, shade(steel, 0.3), 4);
+    circ(c, cx, top + 14, 24); fs(c, H ? H.wheel : shade(steel, 0.3), 4);
     c.save(); c.translate(cx, top + 14); c.rotate(ang);
     c.strokeStyle = INK; c.lineWidth = 3;
     for (var s = 0; s < 4; s++) { c.rotate(Math.PI / 4); c.beginPath(); c.moveTo(-20, 0); c.lineTo(20, 0); c.stroke(); }
     c.restore();
     circ(c, cx, top + 14, 6); fs(c, INK, 0);
+    if (H && H.head) H.head(c, cx, top, A.clock || 0);
   };
-  // The lift cage: box with the operator inside and the load as a heap. (x, y) top-left; w, h size.
+  // The Golden Headframe, standing on the ground at (cx, y): its floors (up to six drawn, each narrower than the last), a wheel on
+  // top, and a flag that says how many floors there are.
+  A.tower = function (c, cx, y, floors, t) {
+    if (!(floors > 0)) return;
+    var n = Math.min(6, floors), fh = 21, i, k;
+    rr(c, cx - 43, y - 8, 86, 9, 3); fs(c, '#8a5cff', 3);
+    for (i = 0; i < n; i++) {
+      var w = 72 - i * 8, b = y - 8 - i * fh, wn = w > 50 ? 3 : 2;
+      rr(c, cx - w / 2 + 3, b - fh + 3, w - 6, fh - 2, 3); fs(c, i % 2 ? '#ffb21f' : '#ffc93c', 3);
+      for (k = 0; k < wn; k++) { rr(c, cx + (k - (wn - 1) / 2) * 16 - 4, b - 15, 8, 9, 2); fs(c, '#fff8d8', 1.8); }
+      rr(c, cx - w / 2, b - fh, w, 6, 3); fs(c, '#ffe27a', 2.5);
+    }
+    var ty = y - 8 - n * fh, wv = Math.sin((t || 0) * 4) * 2;
+    c.strokeStyle = INK; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx, ty - 14); c.lineTo(cx, ty - 50); c.stroke();
+    c.beginPath(); c.moveTo(cx + 1, ty - 51); c.quadraticCurveTo(cx + 16, ty - 55 + wv, cx + 34, ty - 50); c.lineTo(cx + 34, ty - 33); c.quadraticCurveTo(cx + 16, ty - 38 + wv, cx + 1, ty - 33); c.closePath(); fs(c, '#ff4f8b', 2.5);
+    c.fillStyle = '#fff'; c.font = '700 14px Fredoka,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(floors), cx + 18, ty - 42 + wv * 0.5);
+    circ(c, cx, ty - 13, 12); fs(c, '#ffe27a', 3);
+    c.save(); c.translate(cx, ty - 13); c.rotate((t || 0) * 0.8); c.strokeStyle = INK; c.lineWidth = 2; for (k = 0; k < 3; k++) { c.rotate(Math.PI / 3); c.beginPath(); c.moveTo(-9, 0); c.lineTo(9, 0); c.stroke(); } c.restore();
+    A.star4(c, cx + 34 * Math.sin((t || 0) * 0.9), y - 16 - (n * fh - 8) * Math.abs(Math.cos((t || 0) * 0.7)), 6, '#fff');
+  };
   A.cage = function (c, x, y, w, h, o) {
-    var frame = o.gold ? '#ffd21f' : o.col || '#ff8a1f';
+    var frame = A.look.theme ? A.look.theme.cage : o.gold ? '#ffd21f' : o.col || '#ff8a1f';
     rr(c, x, y, w, h, 10); fs(c, 'rgba(255,255,255,.25)', 3.5);
     if (o.fill > 0) {
       var hh = 6 + o.fill * (h * 0.38);
@@ -475,7 +509,8 @@
     rr(c, x, y, w, h, 6); fs(c, '#e8a050', 3.5);
     c.strokeStyle = '#a8602a'; c.lineWidth = 3;
     c.beginPath(); c.moveTo(x + 4, y + h / 2); c.lineTo(x + w - 4, y + h / 2); c.moveTo(x + 6, y + 5); c.lineTo(x + w - 6, y + h - 5); c.stroke();
-    if (full) { rr(c, x + w / 2 - 22, y - 46, 44, 20, 8); fs(c, '#ff4f5e', 3); c.fillStyle = '#fff'; c.font = '700 13px Fredoka,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(A.L('FULL'), x + w / 2, y - 36); }
+    // (the FULL tag goes on the crate's front: above it is the manager's round picture, which would cover it)
+    if (full) { rr(c, x + w / 2 - 23, y + h / 2 - 11, 46, 21, 8); fs(c, '#ff4f5e', 3); c.fillStyle = '#fff'; c.font = '700 13px Fredoka,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(A.L('FULL'), x + w / 2, y + h / 2); }
   };
   A.pile = function (c, x, y, w, fill, ore) {
     var hh = 8 + Math.min(1, fill) * 46;
@@ -490,17 +525,18 @@
   };
   // The warehouse building (x, y = ground), w wide.
   A.warehouse = function (c, x, y, w, pal) {
-    var h = 92;
-    rr(c, x, y - h, w, h, 6); fs(c, '#fff4e0', 3.5);
+    var h = 92, H = A.look.theme;
+    rr(c, x, y - h, w, h, 6); fs(c, H ? H.wall : '#fff4e0', 3.5);
     c.fillStyle = 'rgba(42,24,64,.08)'; for (var i = 1; i < 6; i++) c.fillRect(x + i * w / 6 - 1, y - h + 4, 2, h - 8);
     // roof
-    c.beginPath(); c.moveTo(x - 14, y - h + 4); c.lineTo(x + w / 2, y - h - 46); c.lineTo(x + w + 14, y - h + 4); c.closePath(); fs(c, pal.accent, 3.5);
+    c.beginPath(); c.moveTo(x - 14, y - h + 4); c.lineTo(x + w / 2, y - h - 46); c.lineTo(x + w + 14, y - h + 4); c.closePath(); fs(c, H ? H.roof : pal.accent, 3.5);
     c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 3; c.beginPath(); c.moveTo(x + 4, y - h - 4); c.lineTo(x + w / 2, y - h - 36); c.stroke();
     // big door
-    rr(c, x + w / 2 - 30, y - 62, 60, 62, 8); fs(c, '#ffb21f', 3.5);
-    c.strokeStyle = '#c47a00'; c.lineWidth = 3; c.beginPath(); c.moveTo(x + w / 2 - 26, y - 56); c.lineTo(x + w / 2 + 26, y - 4); c.moveTo(x + w / 2 + 26, y - 56); c.lineTo(x + w / 2 - 26, y - 4); c.stroke();
+    rr(c, x + w / 2 - 30, y - 62, 60, 62, 8); fs(c, H ? H.door : '#ffb21f', 3.5);
+    c.strokeStyle = H ? shade(H.door, -0.3) : '#c47a00'; c.lineWidth = 3; c.beginPath(); c.moveTo(x + w / 2 - 26, y - 56); c.lineTo(x + w / 2 + 26, y - 4); c.moveTo(x + w / 2 + 26, y - 56); c.lineTo(x + w / 2 - 26, y - 4); c.stroke();
     // window
     circ(c, x + w / 2, y - h - 14, 10); fs(c, '#8fe0ff', 3);
+    if (H && H.house) H.house(c, x, y, w, h, A.clock || 0);
   };
   // The break room sign on the warehouse (level 1-3), with a steaming cup.
   A.breakSign = function (c, x, y, level, t) {
@@ -592,6 +628,14 @@
     c.font = (weight || 700) + ' ' + size + 'px Fredoka,ui-rounded,system-ui,sans-serif';
     c.textAlign = align || 'center'; c.textBaseline = 'middle'; c.fillStyle = fill || INK; c.fillText(s, x, y);
   };
+  // "HIRE" in the round slot of a manager still to be hired (x, y: the word's centre). A word too long for the circle, like
+  // the Spanish one, gets a white label of its own, so its ends aren't lost on the dark tunnel around it.
+  A.hireWord = function (c, s, x, y) {
+    c.font = '700 11px Fredoka,ui-rounded,system-ui,sans-serif';
+    var w = c.measureText(s).width, big = w > 44;
+    if (big) { rr(c, x - w / 2 - 6, y - 8, w + 12, 17, 7); fs(c, '#fff', 2.5); }
+    A.plainText(c, s, x, y + (big ? 1 : 0), 11, INK);
+  };
   A.coin = function (c, x, y, r, spin) {
     var sx = Math.max(0.15, Math.abs(Math.cos(spin || 0)));
     c.save(); c.translate(x, y); c.scale(sx, 1);
@@ -614,6 +658,7 @@
     rr(c, -14, 50, 30, 10, 4); fs(c, '#ff4f8b', 3);
     c.restore();
   };
+  A.fs = fs; A.helmet = helmet;   // for looks.js
   A.L = function (s, v) {
     try { if (window.BackRoomLang) return BackRoomLang.t(s, v); } catch (e) {}
     return v ? String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : s;

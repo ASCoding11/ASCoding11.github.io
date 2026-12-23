@@ -27,22 +27,30 @@
   M.alarm = (t) => { const P = MO.player; MO.enemies.shout(t.x, t.z, 200, P.pos.x, P.pos.z); MO.audio.play('alarm', { x: t.x + 20, y: 4, z: t.z - 20, vol: 0.8 }); MO.hud.wave(T('Reinforcements')); MO.audio.play('objective', { vol: 0.7, delay: 1.2 }); };
   M.fail = (line) => { if (M.state !== 'play' && M.state !== 'intro') return; failLine = line; MO.player.god = false; MO.player.damage(9999, MO.player.pos.x, MO.player.pos.z); };
   /* (a mark reads its target's place as it draws, so it follows a target that moves: mission 7's tanks) */
+  const LATER = 24;      // m: a target whose turn has not come (t.later, its mission's say) has no marker until you are this near; it is on the map all along, and can be done early as ever
   function setObjective() {
     const o = D().objective(M), tg = MO.level.targets;
     MO.hud.objective(T('Objective'), T(exitOn ? (D().exitTitle || o.title) : o.title), o.done || 0, o.total || 0, o.count ? T(o.count) : '');
-    MO.hud.setMarks(tg.map((t) => ({ get x() { return t.x; }, get z() { return t.z; }, y: t.my, label: T(t.label), opt: t.optional, get hide() { return t.planted || (t.hidden && t.hidden(M)); } }))
+    MO.hud.setMarks(tg.map((t) => ({ get x() { return t.x; }, get z() { return t.z; }, y: t.my, label: T(t.label), opt: t.optional, get hide() { return t.planted || (t.hidden && t.hidden(M)) || (t.later && t.later(M) && Math.hypot(t.x - MO.player.pos.x, t.z - MO.player.pos.z) > LATER); } }))
       .concat([{ x: MO.level.exit.x, z: MO.level.exit.z, y: 1.8, label: T(D().exitLabel || 'Exit'), exit: true, get hide() { return !exitOn; } }])
       .concat(D().marks ? D().marks(M) : []));       // a mission's own markers (a supply point)
   }
   M.objective = setObjective;
+  /* men down, rounds fired and rounds that hit, over the whole mission: this life's and every one before it (until December 2026 the last
+     screen and the grade counted only the last life, so dying wiped out bad shooting) */
+  let before = [0, 0, 0], resumed = null;
+  M.tally = () => ({ k: before[0] + MO.enemies.kills, s: before[1] + MO.player.shots, h: before[2] + MO.player.hits });
   /* (re)start: from the top, or from the last checkpoint */
   M.begin = (fromCp) => {
     const L = MO.level, P = MO.player, def = D(); if (MO.save.last !== def.id) { MO.save.last = def.id; MO.store(); }      // (Play again after a finish: come back to this one)
+    if (fromCp && !MO.mp) { const g = M.tally(); before = [g.k, g.s, g.h]; } else before = [0, 0, 0];      // (what you did before you fell counts at the end, as the time does)
+    if (resumed && fromCp) before = resumed; resumed = null;
     MO.enemies.clear(); MO.squad.clear(); fuses.length = 0; prog = 0; active = null; exitOn = false; M.done = 0; M.opt = 0; failLine = ''; cpT = 0;
     if (!fromCp) cp = null;
     for (const t of L.targets) { const was = !!(cp && cp.ids.indexOf(t.id) >= 0); t.planted = was;
       if (was) { if (t.optional) M.opt++; else M.done++; if (!t.destroyed) { t.k.blow(true); t.destroyed = true; } } else if (t.destroyed) { t.k.mend(); t.destroyed = false; } }
     st = cp ? Object.assign({}, cp.st) : {};
+    if (!fromCp) M.vet = true; if (MO.settings.diff !== 'veteran') M.vet = false;      // (Veteran from the first minute to the last: the record's `vet`, for the Locker's looks; core.js's applyDiff clears it too)
     if (!fromCp) { M.time = 0; M.retries = 0; P.reset(L.spawn); } else { P.reset(cp ? cp.pos : L.spawn); M.retries++; }
     MO.weapon.reset(); MO.actions.reset(); MO.hud.clock(''); MO.hud.escort('');
     for (const p of L.posts) { if (def.skipPost && def.skipPost(p, st)) continue; if (cp && L.targets.some((t) => t.planted && Math.hypot(t.x - p.x, t.z - p.z) < 16)) continue; if (Math.hypot(p.x - P.pos.x, (p.perch || 0) - P.pos.y, p.z - P.pos.z) < 14) continue; MO.enemies.spawn(p.k, p.x, p.z, p); }      // (skipPost: a mission leaves out the posts of parts already behind you)
@@ -50,20 +58,28 @@
     if (def.exitWhen ? def.exitWhen(M) : M.done >= L.targets.filter((t) => !t.optional).length) exitOn = true;
     setObjective(); MO.level.relight();
     MO.input.reset(); MO.R.hideWeapon = false; P.shots = P.hits = 0;
+    if (fromCp) keep();      // (the retry and the time spent are kept too)
   };
   M.intro = () => { const def = D(); M.state = 'intro'; introT = 4.2; document.getElementById('i-a').textContent = T(def.title); document.getElementById('i-b').textContent = T(def.stamp);
     const s = document.getElementById('intro'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); MO.audio.play('mission_start', { vol: 0.8 }); MO.audio.setRain(1); MO.audio.setMusic(true);
     if (def.intro) def.intro(M); };
 
   /* a checkpoint: what is done so far, where to come back in, and the mission's own state */
-  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; };      // (a moment later the HUD says so)
+  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; if (!MO.mp) MO.player.mend(); keep(); };      // (a moment later the HUD says so)
+  /* the last checkpoint is also kept in the save (`cp`), so a reload, a closed lid or Quit does not lose the mission: the
+     title then offers Continue. One is kept, whichever mission it is from; the next one made replaces it, and finishing
+     that mission or resetting the story clears it. saved(): it, if it is for this mission and in one piece; resume():
+     take it up again (main.js then begins from it). A mission's own state `st` must stay plain numbers, words and flags */
+  function keep() { if (MO.mp || !cp) return; MO.save.cp = { id: D().id, ids: cp.ids, pos: cp.pos, st: cp.st, time: Math.round(M.time * 10) / 10, retries: M.retries, vet: M.vet ? 1 : 0, tl: Object.values(M.tally()) }; MO.store(); }
+  M.saved = () => { const c = MO.save.cp, n = Number.isFinite, p = c && c.pos; return !MO.mp && c && c.id === D().id && Array.isArray(c.ids) && p && n(p.x) && n(p.z) && n(p.yaw) && (p.y === undefined || n(p.y)) && c.st && typeof c.st === 'object' ? c : null; };
+  M.resume = () => { const c = M.saved(); if (!c) return false; cp = { ids: c.ids.slice(), pos: Object.assign({}, c.pos), st: Object.assign({}, c.st) }; M.time = Math.max(0, +c.time || 0); M.retries = Math.max(0, +c.retries || 0) - 1; M.vet = !!c.vet; resumed = [0, 1, 2].map((i) => Math.max(0, Math.floor(+(Array.isArray(c.tl) ? c.tl[i] : 0)) || 0)); return true; };      // (one less: begin counts coming back in as a retry, and this is not one)
   /* a target is dealt with: count it, make a checkpoint, tell the mission */
   function finish(t) {
     const def = D(); t.k.blow(false); t.destroyed = true;
     if (t.optional) M.opt++; else M.done++;
     M.checkpoint(t.cp || { x: t.x + (t.x > 0 ? -9 : 9), z: t.z + 1, yaw: 0 });
     if (def.onBlow) def.onBlow(M, t, st);
-    if (cp) cp.st = Object.assign({}, st);
+    if (cp) { cp.st = Object.assign({}, st); keep(); }
     setObjective();
   }
   function blow(t) {
@@ -103,18 +119,21 @@
     if (P.alive && P.hp < 40) { heartT -= dt; if (heartT <= 0) { heartT = 0.75; A.play('heartbeat', { vol: 0.8 }); } }
   };
   M.complete = () => {
-    if (M.state === 'done') return; M.state = 'done'; const P = MO.player, def = D(), acc = P.shots ? P.hits / P.shots : 0, par = def.par || [300, 450];
+    if (M.state === 'done') return; M.state = 'done'; const def = D(), tl = M.tally(), acc = tl.s ? tl.h / tl.s : 0, par = def.par || [300, 450];
     const pts = (M.time < par[0] ? 2 : M.time < par[1] ? 1 : 0) + (acc >= 0.45 ? 2 : acc >= 0.28 ? 1 : 0) + (M.retries === 0 ? 1 : 0);
     const grade = ['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][pts];
-    const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; delete MO.save.last; MO.store();      // (finished: next time, open on the next one not yet beaten)
+    const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); if (M.vet) sv.vet = 1; sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; delete MO.save.last; if (MO.save.cp && MO.save.cp.id === def.id) delete MO.save.cp; MO.store();      // (finished: next time, open on the next one not yet beaten)
     const $ = (id) => document.getElementById(id), mm = Math.floor(M.time / 60), ss = Math.floor(M.time % 60);
-    $('g-line').textContent = T(def.doneLine); $('g-grade').textContent = T(grade); $('g-l1').textContent = T('Time'); $('g-time').textContent = mm + ':' + (ss < 10 ? '0' : '') + ss; $('g-l2').textContent = T('Accuracy'); $('g-acc').textContent = Math.round(acc * 100) + '%';
-    $('g-l3').textContent = T('Enemies down'); $('g-kills').textContent = MO.enemies.kills; $('g-l4').textContent = T('Retries'); $('g-tries').textContent = M.retries;
+    $('g-line').textContent = T(def.doneLine); $('g-grade').textContent = T(grade);
+    $('g-of').textContent = T('Grade {n} of 6', { n: pts + 1 }) + (pts < 5 ? '. ' + T('For the top grade: under {t}, {a}% accuracy or better, and no retries.', { t: Math.floor(par[0] / 60) + ':' + String(par[0] % 60).padStart(2, '0'), a: 45 }) : '');
+     $('g-l1').textContent = T('Time'); $('g-time').textContent = mm + ':' + (ss < 10 ? '0' : '') + ss; $('g-l2').textContent = T('Accuracy'); $('g-acc').textContent = Math.round(acc * 100) + '%';
+    $('g-l3').textContent = T('Enemies down'); $('g-kills').textContent = tl.k; $('g-l4').textContent = T('Retries'); $('g-tries').textContent = M.retries;
     const next = MO.missions.list.find((d) => d.num === def.num + 1); $('b-next').hidden = !next; if (next) $('b-next').textContent = T('Next: {t}', { t: T(next.title) });
     MO.audio.play('mission_done', { vol: 0.9 }); MO.audio.setIntensity(0); MO.emit('state', 'done');
   };
   MO.on('dead', () => { if (MO.mp || (M.state !== 'play' && M.state !== 'intro')) return;      // (Versus has its own: you come back in a few seconds, mp.js)
     M.state = 'dead'; MO.audio.play('mission_fail', { vol: 0.8 }); MO.audio.setIntensity(0);
+    document.getElementById('d-head').textContent = T(failLine ? 'Mission failed' : 'Killed in action');      // (Marcel shot, or the clock run out: nobody killed you)
     const def = D(); document.getElementById('d-line').textContent = failLine ? T(failLine) + ' ' : '';
     document.getElementById('d-line').textContent += cp ? T(def.cpLine) : T(def.startLine); setTimeout(() => { if (M.state === 'dead') MO.emit('state', 'dead'); }, 1500); });      // (only if you are still down: never put the death screen over a mission that has started again)
   M.hasCp = () => !!cp;

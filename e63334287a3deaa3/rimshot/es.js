@@ -126,6 +126,46 @@
     'Power: his next shot is a fireball that can’t be blocked': 'Poder: su próximo tiro es una bola de fuego que no se puede tapar',
     'Power: 5 s force field: no steals, no ankle-breakers, a bigger block': 'Poder: 5 s de campo de fuerza: sin robos, sin rompetobillos y tapones más grandes',
     'Heroes': 'Los héroes',
-    "have a power in place of the Heat move: when Heat is full, Heat sets it off. Voltrex runs faster, Skyburst jumps higher and dunks from far out, Lodestar's shots and loose balls are pulled in, Glacier freezes the other player, Cinder's next shot is an unblockable fireball, and Bulwark's force field stops steals.": 'tienen un poder en lugar de la jugada de Fuego: cuando el Fuego está lleno, el botón de Fuego lo activa. Voltrex corre más rápido, Skyburst salta más alto y hace mates desde lejos, a Lodestar el aro le atrae los tiros y las pelotas sueltas, Glacier congela al otro jugador, el próximo tiro de Cinder es una bola de fuego imposible de tapar y el campo de fuerza de Bulwark frena los robos.'
+    "have a power in place of the Heat move: when Heat is full, Heat sets it off. Voltrex runs faster, Skyburst jumps higher and dunks from far out, Lodestar's shots and loose balls are pulled in, Glacier freezes the other player, Cinder's next shot is an unblockable fireball, and Bulwark's force field stops steals.": 'tienen un poder en lugar de la jugada de Fuego: cuando el Fuego está lleno, el botón de Fuego lo activa. Voltrex corre más rápido, Skyburst salta más alto y hace mates desde lejos, a Lodestar el aro le atrae los tiros y las pelotas sueltas, Glacier congela al otro jugador, el próximo tiro de Cinder es una bola de fuego imposible de tapar y el campo de fuerza de Bulwark frena los robos.',
+    // games to a score, the house rules, step-backs, fouls, tips and the Street Tour (December 2026)
+    'One hoop, one-on-one streetball: beat the clock, or play to 11, 15 or 21.': 'Un aro, básquet callejero uno contra uno: contra el reloj, o a 11, 15 o 21.',
+    'To 11': 'A 11', 'To 15': 'A 15', 'To 21': 'A 21', 'To {n}': 'A {n}',
+    'Fouls': 'Faltas', '1s and 2s': 'De 1 y de 2', 'Make it, take it': 'El que anota, saca', 'Tips': 'Consejos',
+    'After a steal or a rebound, carry the ball behind the arc before you score': 'Después de un robo o un rebote, lleva la pelota detrás del arco antes de anotar',
+    'Reaching in on a shooter gives him a free throw': 'Manotear a un tirador le da un tiro libre',
+    'Streetball scoring: 1 inside the arc, 2 behind it': 'Puntos de calle: 1 dentro del arco, 2 detrás',
+    'Score and you keep the ball': 'Si anotas, sigues con la pelota', 'Halfway through, one basket counts double': 'A mitad del partido, una canasta vale doble',
+    'First to {n}, win by 2': 'El primero en llegar a {n}, por 2 de ventaja', '{s} shoot, {t} steal': '{s} tirar, {t} robar',
+    'Free throw': 'Tiro libre', 'Game point': 'Punto final', 'Win by 2': 'Por 2', 'GAME POINT': 'PUNTO DE PARTIDO',
+    'STEP-BACK': 'PASO ATRÁS', 'STEP-BACK!': '¡PASO ATRÁS!', 'HESITATION': 'AMAGUE', 'OUT!': '¡FUERA!', '{p} ball': 'Saca {p}', 'FOUL!': '¡FALTA!',
+    'Reached in on the shooter': 'Le manoteó el tiro', 'FREE THROW': 'TIRO LIBRE', '{p} shoots for 1 point': '{p} tira por 1 punto', 'AND ONE!': '¡Y FALTA!',
+    'VERY EARLY': 'MUY ANTES', 'VERY LATE': 'MUY TARDE', 'a touch early': 'un poco antes', 'a touch late': 'un poco tarde', 'hold it longer': 'mantén un poco más', 'let go sooner': 'suelta antes',
+    'smothered': 'muy tapado', 'contested': 'con marca', 'wide open': 'solo',
+    // the tips under the court ({s}, {t}, {h} and {l} are keys)
+    'Hold {s}, let go at the top of the jump': 'Mantén {s} y suelta en lo más alto del salto', 'Run at the rim and press {s}: layup or dunk': 'Corre hacia el aro y pulsa {s}: bandeja o volcada',
+    'Take it back behind the arc first: {l}': 'Primero llévala detrás del arco: {l}', '{s}: jump to block it': '{s}: salta para taparlo',
+    '{t} when the ball is by the floor: steal': '{t} cuando la pelota está cerca del piso: robo', 'Loose ball! {s} to jump for it': '¡Pelota suelta! {s} para saltar por ella',
+    'Heat is full: {h} to use it': 'Fuego lleno: {h} para usarlo', 'He is up on you: double-tap {l} to step back, then {s}': 'Lo tienes encima: toca {l} dos veces para el paso atrás y luego {s}',
+    '{t} on the move: hesitate, then burst past': '{t} en carrera: amaga y luego acelera', 'Free throw: hold {s}, let go at the top': 'Tiro libre: mantén {s} y suelta arriba de todo',
+    'Stay between him and the rim': 'Quédate entre él y el aro',
+    'That was a foul: no {k} once he has gone up to shoot': 'Eso fue falta: nada de {k} cuando ya saltó para tirar', 'That was a foul: no STEAL once he has gone up to shoot': 'Eso fue falta: nada de ROBAR cuando ya saltó para tirar',
+    // results
+    'From deep': 'De lejos', 'Free throws': 'Tiros libres', 'Turnovers': 'Pérdidas', 'Biggest lead': 'Mayor ventaja', '{n} off.': '{n} of.',
+    // the Street Tour
+    'Street Tour': 'Gira callejera', 'Twelve stops, six courts, a tougher baller at every one.': 'Doce paradas, seis canchas y un rival más duro en cada una.',
+    '{a} of {b} stops won': '{a} de {b} paradas ganadas', 'Lap {n}': 'Vuelta {n}', 'Stop {n}': 'Parada {n}', 'Bonus star': 'Estrella extra', 'Change baller': 'Cambiar jugador',
+    'Play': 'Jugar', 'Play again': 'Jugar de nuevo', 'New lap, harder': 'Otra vuelta, más difícil', 'Next stop': 'Siguiente parada', 'Try again': 'Intentar otra vez',
+    'Stop {n} won': 'Parada {n} ganada', 'Stop {n}: win it to move on': 'Parada {n}: gánala para seguir', 'Tour champion!': '¡Campeón de la gira!',
+    '{n} green releases': '{n} tiros en verde', 'win by {n} or more': 'gana por {n} o más', '{n} rebounds': '{n} rebotes', '{n} dunks': '{n} volcadas', 'block a shot': 'tapa un tiro',
+    '{n} baskets from behind the arc': '{n} canastas desde detrás del arco', '{n} steals': '{n} robos',
+    'Fouls on': 'Faltas: sí', 'Fouls off': 'Faltas: no',
+    // how to play: the new lines
+    'Or pick a game': 'O elige un partido', 'to 11, 15 or 21': 'a 11, 15 o 21', ': no clock, and you have to win by two.': ': sin reloj, y hay que ganar por dos.',
+    'is streetball scoring, and with': 'son los puntos de calle, y con', 'the scorer keeps the ball.': 'sigue sacando el que anota.',
+    'With a defender up on you, dash away from the rim for a': 'Con un defensor encima, haz un sprint alejándote del aro para un', 'step-back': 'paso atrás',
+    ', then shoot. On the move, the pump fake key is a': ', y luego tira. En carrera, la tecla de la finta es un', 'hesitation': 'amague',
+    ': you nearly stop, then burst past.': ': casi te frenas y luego aceleras.',
+    ": swipe at a player who has gone up to shoot and he gets a free throw, worth 1. If his shot drops, it counts as well.": ': si manoteas a un jugador que ya saltó para tirar, tiene un tiro libre que vale 1. Si su tiro entra, también cuenta.',
+    "behind the arc before you can score. 12-second shot clock, and only the rim resets it. A ball that bounces past the baseline goes to the player who didn't touch it last. Halfway through comes the": 'del arco antes de poder anotar. Reloj de tiro de 12 segundos, y solo el aro lo reinicia. Si la pelota pica detrás de la línea de fondo, es del jugador que no la tocó último. A mitad del partido llega la'
   });
 })();

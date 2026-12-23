@@ -47,7 +47,7 @@
     M.winner = null; M.spec = null; M.stop = 0; M.endT = 0;
     // for the end screen: who went out when and how (from the deaths every browser hears about, so it reads the same
     // online), and the local player's own tally
-    M.log = []; M.endAt = 0; M.mine = { hits: 0, blocks: 0, parries: 0, dist: 0, ate: 0 };
+    M.log = []; M.endAt = 0; M.mine = { hits: 0, blocks: 0, parries: 0, dist: 0, ate: 0 }; M.placed = null; HK.Goals.start();
     // which three forage foods are bad this time: two deadly, one that makes you sick
     const r = HK.rng(o.seed + 17), f = HK.FORAGE.slice();
     for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = f[i]; f[i] = f[j]; f[j] = t; }
@@ -64,10 +64,12 @@
     HK.Fauna.clear(HK.Game.scene);
     o.roster.forEach((p, i) => {
       const c = new HK.Char(p.id, { name: p.name, color: p.color, bot: p.bot, owned: p.owned, local: p.local, look: p.look });
+      if (HK.Locker) HK.Locker.dress(c, p);          // (locker.js: only how they look)
       const m = W.marks[order[i % order.length]];
       c.reset(m.x, m.y, m.z, m.yaw);
       c.frozen = true; c.inp.yaw = m.yaw; c.slot = i;
       if (p.bot && p.owned) HK.AI.initBot(c, p.skill);
+      c.title = p.look && p.look.title || '';
       if (p.local) M.me = c;
       M.chars.push(c);
     });
@@ -152,18 +154,21 @@
 
   // ------------------------------------------------------------------ deaths and the winner
   // how each death reads in the feed: whole sentences, so a translation (js/es.js) can put the words in its own order
-  const HOW = { poison: '{name} ate something poisonous', hunger: '{name} starved', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} drowned',
-    bolt: '{name} was struck by lightning', vent: '{name} was scalded by a vent', fire: '{name} burned in the wildfire', flock: '{name} was picked apart by crows',
-    tree: '{name} was crushed by a falling tree', crate: '{name} was flattened by a supply crate', herd: '{name} was trampled by the herd',
-    whirl: '{name} was pulled under by the whirlpool' };
+  const HOW = { poison: '{name} ate something poisonous', hunger: '{name} ran out of food', fog: '{name} was lost to the fog', fall: '{name} fell from a height', drown: '{name} swam too far',
+    bolt: '{name} was struck by lightning', vent: '{name} stood on a steam vent', fire: '{name} was caught by the wildfire', flock: '{name} was chased down by crows',
+    tree: '{name} was caught by a falling tree', crate: '{name} stood under a supply crate', herd: '{name} was run down by the herd',
+    whirl: '{name} was swept away by the whirlpool' };
   const BY = { knife: 1, sword: 1, axe: 1, spear: 1, bow: 1, fist: 1 };
   const ARENA = { bolt: 1, vent: 1, fire: 1, flock: 1, tree: 1, crate: 1, herd: 1, whirl: 1 };
   M.onDeath = function (c, by, w, kind) {
     M.announceDeath(c.id, by, w, kind);
     if (M.net) M.net.event(['die', c.id, by, w, kind]);
   };
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   M.announceDeath = function (id, by, w, kind) {
     const c = M.byId(id), k = by != null ? M.byId(by) : null;
+    if (!own(HOW, kind)) kind = '';
+    if (!own(BY, w)) w = '';
     if (!c) return;
     if (!c.owned && c.alive) { c.alive = false; c.deadT = 0; c.lieSide = 1; C.setAct(c, 'dead', {}); }
     let text;
@@ -180,7 +185,7 @@
     if (!M.log.some(e => e.id === c.id)) M.log.push({ id: c.id, name: c.name, color: c.color, place: left + 1, t: Math.max(0, M.time()), say });
     HK.emit('feed', text, left);
     HK.emit('bell', left);
-    if (c.isLocal) { M.spec = k && k.isChar && k.alive ? k.id : null; HK.emit('died', text, left + 1, say); }
+    if (c.isLocal) { M.place(left + 1); M.spec = k && k.isChar && k.alive ? k.id : null; HK.emit('died', text, left + 1, say); }
     if (k && k.isLocal && k !== c) HK.emit('kill', c.name);
     M.checkWin();
   };
@@ -194,10 +199,13 @@
     const alive = M.chars.filter(c => c.alive && c.present);
     if (alive.length <= 1 && M.chars.length > 1) M.finish(alive[0] ? alive[0].id : null);
   };
+  // the local player is out of it, or has won it: into their record (core.js), once a match
+  M.place = p => { if (!M.placed) { M.placed = { p, best: HK.recordPlace(p, M.chars.length) }; HK.Goals.over(p); } };
   M.finish = function (winnerId) {
     if (M.phase === 'end') return;
     M.phase = 'end'; M.winner = winnerId; M.endT = HK.now(); M.endAt = Math.max(0, M.time());
     const w = M.byId(winnerId);
+    if (w && w.isLocal) M.place(1);
     HK.emit('matchEnd', w, w && w.isLocal);
     if (M.net && M.isHost) M.net.matchState();
   };
@@ -284,6 +292,7 @@
       if (M.isHost && M.phase === 'play') M.checkWin();
       // how far the local player has walked (a jump of more than a step's worth is a teleport, not a walk)
       const me = M.me;
+      if (me && me.alive && M.phase === 'play') HK.Goals.step(me, t);
       if (me && me.alive && M.phase === 'play' && M.mine) { const dd = Math.hypot(me.pos.x - me.ppos.x, me.pos.z - me.ppos.z); if (dd < 1.5) M.mine.dist += dd; }
     }
     void _n;

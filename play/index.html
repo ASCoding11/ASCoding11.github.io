@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Free Browser Games by ASCoding</title>
-<meta name="description" content="40 free browser games made by ASCoding: shooters, racing, obbies, sports, party, puzzle, word and horror games. Play solo or online with friends, on a computer or a phone, with nothing to install.">
+<meta name="description" content="41 free browser games made by ASCoding: shooters, racing, obbies, sports, party, puzzle, word and horror games. Play solo or online with friends, on a computer or a phone, with nothing to install.">
 <link rel="canonical" href="https://ascoding11.github.io/play/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
 <meta property="og:title" content="Free Browser Games by ASCoding">
-<meta property="og:description" content="40 free browser games made by ASCoding: shooters, racing, obbies, sports, party, puzzle, word and horror games. Play solo or online with friends, on a computer or a phone, with nothing to install.">
+<meta property="og:description" content="41 free browser games made by ASCoding: shooters, racing, obbies, sports, party, puzzle, word and horror games. Play solo or online with friends, on a computer or a phone, with nothing to install.">
 <meta property="og:url" content="https://ascoding11.github.io/play/">
 <meta property="og:image" content="https://ascoding11.github.io/play/img/shell-crackers.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,6 +39,24 @@
 .pg-body li{margin:6px 0}
 .pg-meta{font:500 13px/1.4 var(--mono);color:var(--ink-2);letter-spacing:.04em;margin:14px 0 0}
 .pg-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.pg-find{margin:34px 0 0}
+.pg-box{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 8px 0 15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .15s,box-shadow .15s}
+.pg-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.pg-box svg{flex:none;color:var(--ink-2)}
+.pg-box input{flex:1;min-width:0;padding:13px 0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:17px}
+.pg-box input::placeholder{color:var(--ink-2)}
+.pg-box input::-webkit-search-cancel-button{display:none}
+.pg-x{flex:none;width:38px;height:38px;border:0;border-radius:10px;background:none;color:var(--ink-2);font-size:22px;line-height:1;cursor:pointer}
+.pg-x:hover{color:var(--ink)}
+.pg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pg-tab{flex:none;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink-2);font:600 15px/1 var(--body,inherit);white-space:nowrap;cursor:pointer}
+.pg-tab:hover{color:var(--ink);border-color:var(--ink-3)}
+.pg-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.pg-tab small{margin-left:7px;font:500 12px/1 var(--mono);opacity:.75}
+.pg-msg{margin:18px 0 0;color:var(--ink-2);font-size:16px}
+.pg-find :focus-visible:not(input){outline:2px solid var(--accent);outline-offset:2px}
+.pg-find [hidden],.pg-off{display:none!important}
+@media (max-width:640px){.pg-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}.pg-tabs::-webkit-scrollbar{display:none}}
 </style>
 </head>
 <body>
@@ -58,81 +76,79 @@
     Many games have online rooms you can share with a code, leaderboards, and a rating for every game with a winner.
     Pick a game below to read how it plays, see its controls and tips, and start playing.</p>
   </section>
-  <h2 class="pg-cat" id="action">Action games</h2>
+  <div class="pg-find" id="find"></div>
+  <h2 class="pg-cat" id="shooter">Shooter games</h2>
   <div class="pg-grid">
-    <a class="pg-card" href="/play/shell-crackers/"><img src="/play/img/shell-crackers.jpg" alt="Shell Crackers screenshot" width="560" height="350" loading="lazy"><div><h3>Shell Crackers</h3><p>A first-person egg shooter with free-for-all and capture the flag.</p></div></a>
-    <a class="pg-card" href="/play/sky-duel/"><img src="/play/img/sky-duel.jpg" alt="Sky Duel screenshot" width="560" height="350" loading="lazy"><div><h3>Sky Duel</h3><p>Arcade dogfights over hills, lakes and red-rock canyons.</p></div></a>
-    <a class="pg-card" href="/play/driftfall/"><img src="/play/img/driftfall.jpg" alt="Driftfall screenshot" width="560" height="350" loading="lazy"><div><h3>Driftfall</h3><p>A third-person battle royale on Gullrock Isle: drop, loot, build, win.</p></div></a>
-    <a class="pg-card" href="/play/bunkfall/"><img src="/play/img/bunkfall.jpg" alt="Bunkfall screenshot" width="560" height="350" loading="lazy"><div><h3>Bunkfall</h3><p>Defend your team&#x27;s bed on floating sky islands and break everyone else&#x27;s.</p></div></a>
-    <a class="pg-card" href="/play/kerfuffle/"><img src="/play/img/kerfuffle.jpg" alt="Kerfuffle screenshot" width="560" height="350" loading="lazy"><div><h3>Kerfuffle</h3><p>A platform fighter: every hit raises your damage, until you fly off the screen.</p></div></a>
-    <a class="pg-card" href="/play/tread-duel/"><img src="/play/img/tread-duel.jpg" alt="Tread Duel screenshot" width="560" height="350" loading="lazy"><div><h3>Tread Duel</h3><p>A top-down tank duel on six hand-made arenas.</p></div></a>
-    <a class="pg-card" href="/play/lokop/"><img src="/play/img/lokop.jpg" alt="Lokop screenshot" width="560" height="350" loading="lazy"><div><h3>Lokop</h3><p>An 8-bit sword tug-of-war: one touch of a blade wins.</p></div></a>
+    <a class="pg-card" data-also="" data-words="eggs fps guns first person shooting online multiplayer" href="/play/shell-crackers/"><img src="/play/img/shell-crackers.jpg" alt="Shell Crackers screenshot" width="560" height="350" loading="lazy"><div><h3>Shell Crackers</h3><p>A first-person egg shooter with free-for-all and capture the flag.</p></div></a>
+    <a class="pg-card" data-also="" data-words="planes airplanes jets flying dogfight air missiles 1v1 online multiplayer" href="/play/sky-duel/"><img src="/play/img/sky-duel.jpg" alt="Sky Duel screenshot" width="560" height="350" loading="lazy"><div><h3>Sky Duel</h3><p>Arcade dogfights over hills, lakes and red-rock canyons.</p></div></a>
+    <a class="pg-card" data-also="" data-words="sniper snipe sniping hunting hunt animals deer rifle scope wildlife shooting guns solo" href="/play/long-hunt/"><img src="/play/img/long-hunt.jpg" alt="Long Hunt screenshot" width="560" height="350" loading="lazy"><div><h3>Long Hunt</h3><p>A long-range hunting game: read the wind, hold your breath and make the shot.</p></div></a>
+    <a class="pg-card" data-also="Driftfall" data-words="battle royale br last one standing building loot storm fps guns online multiplayer" href="/play/driftfall/"><img src="/play/img/driftfall.jpg" alt="Battle Royale screenshot" width="560" height="350" loading="lazy"><div><h3>Battle Royale</h3><p>A third-person battle royale on Gullrock Isle: drop, loot, build, win.</p></div></a>
   </div>
   <h2 class="pg-cat" id="racing">Racing games</h2>
   <div class="pg-grid">
-    <a class="pg-card" href="/play/slipstream/"><img src="/play/img/slipstream.jpg" alt="Slipstream screenshot" width="560" height="350" loading="lazy"><div><h3>Slipstream</h3><p>Open-wheel racing on a full 22-car grid.</p></div></a>
-    <a class="pg-card" href="/play/rampline/"><img src="/play/img/rampline.jpg" alt="Rampline screenshot" width="560" height="350" loading="lazy"><div><h3>Rampline</h3><p>A stunt time-trial racer with loops, ramps and a track builder.</p></div></a>
+    <a class="pg-card" data-also="" data-words="racing formula open wheel grand prix track circuit f1 driving sports online multiplayer" href="/play/slipstream/"><img src="/play/img/slipstream.jpg" alt="Slipstream screenshot" width="560" height="350" loading="lazy"><div><h3>Slipstream</h3><p>Open-wheel racing on a full 22-car grid.</p></div></a>
+    <a class="pg-card" data-also="" data-words="stunt jumps ramps racing track builder editor time trial driving solo" href="/play/rampline/"><img src="/play/img/rampline.jpg" alt="Rampline screenshot" width="560" height="350" loading="lazy"><div><h3>Rampline</h3><p>A stunt time-trial racer with loops, ramps and a track builder.</p></div></a>
+    <a class="pg-card" data-also="Flipline|Chromeline" data-words="bike motorbike motorcycle flip tricks stunts one button solo" href="/play/chromeline/"><img src="/play/img/chromeline.jpg" alt="Flip Rider screenshot" width="560" height="350" loading="lazy"><div><h3>Flip Rider</h3><p>A one-button stunt bike game in a neon city.</p></div></a>
   </div>
   <h2 class="pg-cat" id="obby">Obby games</h2>
   <div class="pg-grid">
-    <a class="pg-card" href="/play/spire/"><img src="/play/img/spire.jpg" alt="Spire screenshot" width="560" height="350" loading="lazy"><div><h3>Spire</h3><p>Race up a tower of random obby sections.</p></div></a>
-    <a class="pg-card" href="/play/turbo-trail/"><img src="/play/img/turbo-trail.jpg" alt="Turbo Trail screenshot" width="560" height="350" loading="lazy"><div><h3>Turbo Trail</h3><p>A speedrun obby: 25 short levels across five worlds.</p></div></a>
-    <a class="pg-card" href="/play/escapade/"><img src="/play/img/escapade.jpg" alt="Escapade screenshot" width="560" height="350" loading="lazy"><div><h3>Escapade</h3><p>A 3D escape-room obby: 48 levels, each with one way out.</p></div></a>
-    <a class="pg-card" href="/play/updraft/"><img src="/play/img/updraft.jpg" alt="Updraft screenshot" width="560" height="350" loading="lazy"><div><h3>Updraft</h3><p>Climb from a city street to 6,000 m with one checkpoint.</p></div></a>
-  </div>
-  <h2 class="pg-cat" id="sports">Sports games</h2>
-  <div class="pg-grid">
-    <a class="pg-card" href="/play/rimshot/"><img src="/play/img/rimshot.jpg" alt="Rimshot screenshot" width="560" height="350" loading="lazy"><div><h3>Rimshot</h3><p>One-on-one arcade basketball at a single hoop.</p></div></a>
-    <a class="pg-card" href="/play/putterby/"><img src="/play/img/putterby.jpg" alt="Putterby screenshot" width="560" height="350" loading="lazy"><div><h3>Putterby</h3><p>Online mini golf in a toy-town garden.</p></div></a>
-    <a class="pg-card" href="/play/fairwild/"><img src="/play/img/fairwild.jpg" alt="Fairwild screenshot" width="560" height="350" loading="lazy"><div><h3>Fairwild</h3><p>Full-length golf on three original 18-hole courses.</p></div></a>
-    <a class="pg-card" href="/play/blitzline/"><img src="/play/img/blitzline.jpg" alt="Blitzline screenshot" width="560" height="350" loading="lazy"><div><h3>Blitzline</h3><p>Arcade eight-on-eight American football under stadium lights.</p></div></a>
-    <a class="pg-card" href="/play/fastbreak/"><img src="/play/img/fastbreak.jpg" alt="Fastbreak screenshot" width="560" height="350" loading="lazy"><div><h3>Fastbreak</h3><p>Three-on-three, full-court arcade basketball.</p></div></a>
-    <a class="pg-card" href="/play/glidepuck/"><img src="/play/img/glidepuck.jpg" alt="Glidepuck screenshot" width="560" height="350" loading="lazy"><div><h3>Glidepuck</h3><p>Air hockey seen from above.</p></div></a>
-    <a class="pg-card" href="/play/ringout/"><img src="/play/img/ringout.jpg" alt="Ringout screenshot" width="560" height="350" loading="lazy"><div><h3>Ringout</h3><p>A push-out wrestling duel: shove the other wrestler out of the ring.</p></div></a>
-    <a class="pg-card" href="/play/sandspike/"><img src="/play/img/sandspike.jpg" alt="Sandspike screenshot" width="560" height="350" loading="lazy"><div><h3>Sandspike</h3><p>One-on-one beach volleyball in side view.</p></div></a>
+    <a class="pg-card" data-also="Rollaway|Overdrop" data-words="ball rolling downhill endless runner neon solo" href="/play/overdrop/"><img src="/play/img/overdrop.jpg" alt="Sloped screenshot" width="560" height="350" loading="lazy"><div><h3>Sloped</h3><p>An endless downhill runner: steer a chrome ball down a skyway at night.</p></div></a>
+    <a class="pg-card" data-also="" data-words="obby tower climb race parkour platformer jump online multiplayer solo" href="/play/spire/"><img src="/play/img/spire.jpg" alt="Spire screenshot" width="560" height="350" loading="lazy"><div><h3>Spire</h3><p>Race up a tower of random obby sections.</p></div></a>
+    <a class="pg-card" data-also="" data-words="obby speedrun levels timer platformer parkour jump online multiplayer solo" href="/play/turbo-trail/"><img src="/play/img/turbo-trail.jpg" alt="Turbo Trail screenshot" width="560" height="350" loading="lazy"><div><h3>Turbo Trail</h3><p>A speedrun obby: 25 short levels across five worlds.</p></div></a>
+    <a class="pg-card" data-also="" data-words="escape room obby keys rooms puzzle online multiplayer solo" href="/play/escapade/"><img src="/play/img/escapade.jpg" alt="Escapade screenshot" width="560" height="350" loading="lazy"><div><h3>Escapade</h3><p>A 3D escape-room obby: 48 levels, each with one way out.</p></div></a>
+    <a class="pg-card" data-also="" data-words="obby climb climbing tower jump platformer parkour online multiplayer solo" href="/play/updraft/"><img src="/play/img/updraft.jpg" alt="Updraft screenshot" width="560" height="350" loading="lazy"><div><h3>Updraft</h3><p>Climb from a city street to 6,000 m with one checkpoint.</p></div></a>
+    <a class="pg-card" data-also="" data-words="knockout obstacle course beans party falling online multiplayer" href="/play/tumble-trials/"><img src="/play/img/tumble-trials.jpg" alt="Tumble Trials screenshot" width="560" height="350" loading="lazy"><div><h3>Tumble Trials</h3><p>A knockout party show: races, survival rounds and a final for the crown.</p></div></a>
+    <a class="pg-card" data-also="" data-words="space runner endless tunnel gravity running solo" href="/play/asteroid-run/"><img src="/play/img/asteroid-run.jpg" alt="Asteroid Run screenshot" width="560" height="350" loading="lazy"><div><h3>Asteroid Run</h3><p>Run through tile tunnels in space, and run up the walls.</p></div></a>
   </div>
   <h2 class="pg-cat" id="party">Party games</h2>
   <div class="pg-grid">
-    <a class="pg-card" href="/play/chromaflage/"><img src="/play/img/chromaflage.jpg" alt="Chromaflage screenshot" width="560" height="350" loading="lazy"><div><h3>Chromaflage</h3><p>Paint your own body to blend in, then hide in plain sight.</p></div></a>
-    <a class="pg-card" href="/play/odd-one-out/"><img src="/play/img/odd-one-out.jpg" alt="Odd One Out screenshot" width="560" height="350" loading="lazy"><div><h3>Odd One Out</h3><p>Props vs Hunters: turn into a cup or a sofa and hope nobody notices.</p></div></a>
-    <a class="pg-card" href="/play/tumble-trials/"><img src="/play/img/tumble-trials.jpg" alt="Tumble Trials screenshot" width="560" height="350" loading="lazy"><div><h3>Tumble Trials</h3><p>A knockout party show: races, survival rounds and a final for the crown.</p></div></a>
-    <a class="pg-card" href="/play/sketchy/"><img src="/play/img/sketchy.jpg" alt="Sketchy screenshot" width="560" height="350" loading="lazy"><div><h3>Sketchy</h3><p>Draw a word, and guess everyone else&#x27;s drawings.</p></div></a>
-  </div>
-  <h2 class="pg-cat" id="strategy">Strategy games</h2>
-  <div class="pg-grid">
-    <a class="pg-card" href="/play/lanternhold/"><img src="/play/img/lanternhold.jpg" alt="Lanternhold screenshot" width="560" height="350" loading="lazy"><div><h3>Lanternhold</h3><p>Co-op tower defense: keep the Gloom away from the lantern.</p></div></a>
+    <a class="pg-card" data-also="" data-words="hide seek hiding camouflage paint colour color online multiplayer" href="/play/chromaflage/"><img src="/play/img/chromaflage.jpg" alt="Chromaflage screenshot" width="560" height="350" loading="lazy"><div><h3>Chromaflage</h3><p>Paint your own body to blend in, then hide in plain sight.</p></div></a>
+    <a class="pg-card" data-also="Odd One Out" data-words="prop hunt hide seek hiding disguise hunters online multiplayer" href="/play/odd-one-out/"><img src="/play/img/odd-one-out.jpg" alt="Props vs Hunters screenshot" width="560" height="350" loading="lazy"><div><h3>Props vs Hunters</h3><p>Props vs Hunters: turn into a cup or a sofa and hope nobody notices.</p></div></a>
+    <a class="pg-card" data-also="" data-words="words category party pufferfish online multiplayer" href="/play/puffer-party/"><img src="/play/img/puffer-party.jpg" alt="Puffer Party screenshot" width="560" height="350" loading="lazy"><div><h3>Puffer Party</h3><p>Hot-potato word game: answer before the pufferfish pops.</p></div></a>
+    <a class="pg-card" data-also="Sketchy" data-words="draw drawing guess pictures art online multiplayer" href="/play/sketchy/"><img src="/play/img/sketchy.jpg" alt="Scribble Live screenshot" width="560" height="350" loading="lazy"><div><h3>Scribble Live</h3><p>Draw a word, and guess everyone else&#x27;s drawings.</p></div></a>
   </div>
   <h2 class="pg-cat" id="puzzle">Puzzle games</h2>
   <div class="pg-grid">
-    <a class="pg-card" href="/play/gridpop/"><img src="/play/img/gridpop.jpg" alt="Gridpop screenshot" width="560" height="350" loading="lazy"><div><h3>Gridpop</h3><p>A block-placement puzzle on an 8 by 8 board.</p></div></a>
-    <a class="pg-card" href="/play/stackfall/"><img src="/play/img/stackfall.jpg" alt="Stackfall screenshot" width="560" height="350" loading="lazy"><div><h3>Stackfall</h3><p>Falling blocks, two ways: Classic and Sand.</p></div></a>
+    <a class="pg-card" data-also="" data-words="blocks grid lines block puzzle solo" href="/play/gridpop/"><img src="/play/img/gridpop.jpg" alt="Gridpop screenshot" width="560" height="350" loading="lazy"><div><h3>Gridpop</h3><p>A block-placement puzzle on an 8 by 8 board.</p></div></a>
+    <a class="pg-card" data-also="" data-words="falling blocks tetromino lines sand solo" href="/play/stackfall/"><img src="/play/img/stackfall.jpg" alt="Stackfall screenshot" width="560" height="350" loading="lazy"><div><h3>Stackfall</h3><p>Falling blocks, two ways: Classic and Sand.</p></div></a>
+    <a class="pg-card" data-also="" data-words="trivia rare answers obscure daily online multiplayer daily puzzle" href="/play/deepword/"><img src="/play/img/deepword.jpg" alt="Deepword screenshot" width="560" height="350" loading="lazy"><div><h3>Deepword</h3><p>A daily word game where the rarest right answer wins.</p></div></a>
+    <a class="pg-card" data-also="" data-words="trivia quiz questions knowledge daily online multiplayer daily puzzle" href="/play/trivium/"><img src="/play/img/trivium.jpg" alt="Trivium screenshot" width="560" height="350" loading="lazy"><div><h3>Trivium</h3><p>A trivia game: a daily ten, categories, Survival and a 60-second Blitz.</p></div></a>
   </div>
-  <h2 class="pg-cat" id="word">Word games</h2>
+  <h2 class="pg-cat" id="sports">Sports games</h2>
   <div class="pg-grid">
-    <a class="pg-card" href="/play/deepword/"><img src="/play/img/deepword.jpg" alt="Deepword screenshot" width="560" height="350" loading="lazy"><div><h3>Deepword</h3><p>A daily word game where the rarest right answer wins.</p></div></a>
-    <a class="pg-card" href="/play/puffer-party/"><img src="/play/img/puffer-party.jpg" alt="Puffer Party screenshot" width="560" height="350" loading="lazy"><div><h3>Puffer Party</h3><p>Hot-potato word game: answer before the pufferfish pops.</p></div></a>
-    <a class="pg-card" href="/play/trivium/"><img src="/play/img/trivium.jpg" alt="Trivium screenshot" width="560" height="350" loading="lazy"><div><h3>Trivium</h3><p>A trivia game: a daily ten, categories, Survival and a 60-second Blitz.</p></div></a>
+    <a class="pg-card" data-also="" data-words="basketball hoops streetball dunk sports 1v1 online multiplayer 2p local" href="/play/rimshot/"><img src="/play/img/rimshot.jpg" alt="Rimshot screenshot" width="560" height="350" loading="lazy"><div><h3>Rimshot</h3><p>One-on-one arcade basketball at a single hoop.</p></div></a>
+    <a class="pg-card" data-also="Putterby" data-words="mini golf minigolf putt putting sports online multiplayer" href="/play/putterby/"><img src="/play/img/putterby.jpg" alt="Putt Putt screenshot" width="560" height="350" loading="lazy"><div><h3>Putt Putt</h3><p>Online mini golf in a toy-town garden.</p></div></a>
+    <a class="pg-card" data-also="Fairwild" data-words="golf golfing sports clubs courses online multiplayer" href="/play/fairwild/"><img src="/play/img/fairwild.jpg" alt="Golf Tour screenshot" width="560" height="350" loading="lazy"><div><h3>Golf Tour</h3><p>Full-length golf on five original 18-hole courses, with tournaments and match play.</p></div></a>
+    <a class="pg-card" data-also="" data-words="american football gridiron quarterback touchdown sports solo" href="/play/blitzline/"><img src="/play/img/blitzline.jpg" alt="Blitzline screenshot" width="560" height="350" loading="lazy"><div><h3>Blitzline</h3><p>Eleven-on-eleven American football under stadium lights.</p></div></a>
+    <a class="pg-card" data-also="" data-words="basketball hoops 3v3 sports solo" href="/play/fastbreak/"><img src="/play/img/fastbreak.jpg" alt="Fastbreak screenshot" width="560" height="350" loading="lazy"><div><h3>Fastbreak</h3><p>Five-on-five, full-court basketball with real rules.</p></div></a>
+    <a class="pg-card" data-also="" data-words="air hockey hockey puck table sports 1v1 online multiplayer 2p local" href="/play/glidepuck/"><img src="/play/img/glidepuck.jpg" alt="Glidepuck screenshot" width="560" height="350" loading="lazy"><div><h3>Glidepuck</h3><p>Air hockey seen from above.</p></div></a>
+    <a class="pg-card" data-also="" data-words="volleyball beach volley sports 1v1 online multiplayer 2p local" href="/play/sandspike/"><img src="/play/img/sandspike.jpg" alt="Sandspike screenshot" width="560" height="350" loading="lazy"><div><h3>Sandspike</h3><p>Beach volleyball in side view, two a side or one-on-one.</p></div></a>
+  </div>
+  <h2 class="pg-cat" id="fighting">Fighting games</h2>
+  <div class="pg-grid">
+    <a class="pg-card" data-also="Bunkfall" data-words="bed wars beds bridge islands pvp teams online multiplayer" href="/play/bunkfall/"><img src="/play/img/bunkfall.jpg" alt="Bed Battles screenshot" width="560" height="350" loading="lazy"><div><h3>Bed Battles</h3><p>Defend your team&#x27;s bed on floating sky islands and break everyone else&#x27;s.</p></div></a>
+    <a class="pg-card" data-also="Kerfuffle" data-words="fighting fighter platform fighter brawl brawler knockback online multiplayer 2p local" href="/play/kerfuffle/"><img src="/play/img/kerfuffle.jpg" alt="Smash Dudes screenshot" width="560" height="350" loading="lazy"><div><h3>Smash Dudes</h3><p>A platform fighter: every hit raises your damage, until you fly off the screen.</p></div></a>
+    <a class="pg-card" data-also="Tread Duel" data-words="tanks tank shooting bounce top down 1v1 online multiplayer 2p local" href="/play/tread-duel/"><img src="/play/img/tread-duel.jpg" alt="Tank Duel screenshot" width="560" height="350" loading="lazy"><div><h3>Tank Duel</h3><p>A top-down tank duel on six hand-made arenas.</p></div></a>
+    <a class="pg-card" data-also="Ringout" data-words="sumo wrestling push shove pushing 1v1 online multiplayer 2p local" href="/play/ringout/"><img src="/play/img/ringout.jpg" alt="Sumo Duel screenshot" width="560" height="350" loading="lazy"><div><h3>Sumo Duel</h3><p>A sumo wrestling duel: push them out of the ring or put them on the floor.</p></div></a>
+    <a class="pg-card" data-also="Lunge Line" data-words="sword swords fencing duel pixel fighting 1v1 online multiplayer 2p local" href="/play/lokop/"><img src="/play/img/lokop.jpg" alt="Lokop screenshot" width="560" height="350" loading="lazy"><div><h3>Lokop</h3><p>An 8-bit sword tug-of-war: one touch of a blade wins.</p></div></a>
   </div>
   <h2 class="pg-cat" id="arcade">Arcade games</h2>
   <div class="pg-grid">
-    <a class="pg-card" href="/play/overdrop/"><img src="/play/img/overdrop.jpg" alt="Overdrop screenshot" width="560" height="350" loading="lazy"><div><h3>Overdrop</h3><p>An endless downhill runner: steer a chrome ball down a skyway at night.</p></div></a>
-    <a class="pg-card" href="/play/chromeline/"><img src="/play/img/chromeline.jpg" alt="Chromeline screenshot" width="560" height="350" loading="lazy"><div><h3>Chromeline</h3><p>A one-button stunt bike game in a neon city.</p></div></a>
-    <a class="pg-card" href="/play/coil/"><img src="/play/img/coil.jpg" alt="Coil screenshot" width="560" height="350" loading="lazy"><div><h3>Coil</h3><p>A snake arena: eat, grow and cut off the others.</p></div></a>
-    <a class="pg-card" href="/play/asteroid-run/"><img src="/play/img/asteroid-run.jpg" alt="Asteroid Run screenshot" width="560" height="350" loading="lazy"><div><h3>Asteroid Run</h3><p>Run through tile tunnels in space, and run up the walls.</p></div></a>
-    <a class="pg-card" href="/play/pulsebox/"><img src="/play/img/pulsebox.jpg" alt="Pulsebox screenshot" width="560" height="350" loading="lazy"><div><h3>Pulsebox</h3><p>A one-button rhythm runner on a neon disco stage.</p></div></a>
+    <a class="pg-card" data-also="Lanternhold" data-words="tower defense td towers waves strategy coop online multiplayer solo coop" href="/play/lanternhold/"><img src="/play/img/lanternhold.jpg" alt="Tower Defense screenshot" width="560" height="350" loading="lazy"><div><h3>Tower Defense</h3><p>Co-op tower defense: keep the Gloom away from the lantern.</p></div></a>
+    <a class="pg-card" data-also="Windrow" data-words="leaves leaf rake blower relaxing cleaning chill solo" href="/play/leaf-sweep/"><img src="/play/img/leaf-sweep.jpg" alt="Leaf Sweep screenshot" width="560" height="350" loading="lazy"><div><h3>Leaf Sweep</h3><p>A calm game about clearing autumn leaves from walled gardens.</p></div></a>
+    <a class="pg-card" data-also="Ebbwork" data-words="flood water pumps plumbing fixing solo" href="/play/flood-crew/"><img src="/play/img/flood-crew.jpg" alt="Flood Crew screenshot" width="560" height="350" loading="lazy"><div><h3>Flood Crew</h3><p>Work out why each place flooded, and get it dry.</p></div></a>
+    <a class="pg-card" data-also="Coil" data-words="snake worm slither grow io online multiplayer" href="/play/coil/"><img src="/play/img/coil.jpg" alt="Slither Snake screenshot" width="560" height="350" loading="lazy"><div><h3>Slither Snake</h3><p>A snake arena: eat, grow and cut off the others.</p></div></a>
+    <a class="pg-card" data-also="Beatvault|Pulsebox" data-words="rhythm music beat jump one button geometry cube solo" href="/play/pulsebox/"><img src="/play/img/pulsebox.jpg" alt="Geometry Run screenshot" width="560" height="350" loading="lazy"><div><h3>Geometry Run</h3><p>A one-button rhythm runner on a neon disco stage.</p></div></a>
   </div>
   <h2 class="pg-cat" id="horror">Horror games</h2>
   <div class="pg-grid">
-    <a class="pg-card" href="/play/stringwatch/"><img src="/play/img/stringwatch.jpg" alt="Stringwatch screenshot" width="560" height="350" loading="lazy"><div><h3>Stringwatch</h3><p>Survive five night shifts in a closed puppet theatre.</p></div></a>
-    <a class="pg-card" href="/play/blackwade/"><img src="/play/img/blackwade.jpg" alt="Blackwade screenshot" width="560" height="350" loading="lazy"><div><h3>Blackwade</h3><p>A co-op horror obby in flooded, abandoned pool halls.</p></div></a>
+    <a class="pg-card" data-also="" data-words="horror scary creepy puppets night survive solo" href="/play/stringwatch/"><img src="/play/img/stringwatch.jpg" alt="Stringwatch screenshot" width="560" height="350" loading="lazy"><div><h3>Stringwatch</h3><p>Survive five night shifts in a closed puppet theatre.</p></div></a>
+    <a class="pg-card" data-also="Hush Pools|Blackwade" data-words="horror scary creepy pools liminal stealth quiet online multiplayer solo coop" href="/play/blackwade/"><img src="/play/img/blackwade.jpg" alt="Dark Splash screenshot" width="560" height="350" loading="lazy"><div><h3>Dark Splash</h3><p>A co-op horror obby in flooded, abandoned pool halls.</p></div></a>
   </div>
-  <h2 class="pg-cat" id="chill">Chill games</h2>
-  <div class="pg-grid">
-    <a class="pg-card" href="/play/leaf-sweep/"><img src="/play/img/leaf-sweep.jpg" alt="Leaf Sweep screenshot" width="560" height="350" loading="lazy"><div><h3>Leaf Sweep</h3><p>A calm game about clearing autumn leaves from walled gardens.</p></div></a>
-    <a class="pg-card" href="/play/flood-crew/"><img src="/play/img/flood-crew.jpg" alt="Flood Crew screenshot" width="560" height="350" loading="lazy"><div><h3>Flood Crew</h3><p>Work out why each place flooded, and get it dry.</p></div></a>
-  </div>
-  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
+  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
 </div>
+<script src="/gamefind.js?v=20261223b" defer></script>
+<script src="/play/find.js?v=20261223a" defer></script>
 <script src="/analytics/tracker.js" data-site="play" defer></script>
 <script src="/account/account.js" defer></script>
 </body>

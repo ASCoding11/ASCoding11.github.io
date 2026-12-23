@@ -164,6 +164,7 @@
       '{n} already holds {c} badges ({l}), the most one player can hold, so this one doesn’t count for them and nobody else gets it.': '{n} ya tiene {c} insignias ({l}), el máximo para un jugador, así que esta no le cuenta y nadie más la recibe.',
       'This is one of the {c} that count for you: {l}.': 'Esta es una de las {c} que te cuentan: {l}.',
       'You can still pick its badge to show by your name in place of another: open You at the top of the Online panel.': 'Igual puedes elegir que su insignia se vea junto a tu nombre en lugar de otra: abre Tú, arriba del panel En línea.',
+      'Best Open Season score': 'Mejor puntaje en Temporada abierta', 'Open Season': 'Temporada abierta', 'Stars (of 60)': 'Estrellas (de 60)', 'Longest clean shot': 'Tiro limpio más largo', 'Longest shot': 'Tiro más largo', 'Animals taken (all time)': 'Animales cazados (histórico)', 'Animals': 'Animales', 'Hunts finished (all time)': 'Cacerías terminadas (histórico)', 'Hunts': 'Cacerías',
       'Par days': 'Días en par', 'Par days (no hints)': 'Días en par (sin pistas)', 'Perfect routes': 'Rutas perfectas', 'Most entries found': 'Más respuestas encontradas'
     });
   })(0);
@@ -411,7 +412,7 @@
       { k: 'streak', l: 'Most wins in a row against bots', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
       { k: 'kills', l: 'Spike winners against bots (all time)', chip: 'Spike winners', f: 'n', u: 'spike winner', rate: 0.25 },
       { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
-    // Blitzline counts only games against the computer. The shortest game (3 drives a side) takes well over three minutes,
+    // Blitzline counts only games against the computer. The shortest game (3-minute quarters) takes well over three minutes,
     // hence a win per 180 s played at most; a touchdown takes at least a few seconds of play, and beat is the hardest level beaten.
     { d: 'blitzline', n: 'Blitzline', st: [
       { k: 'wins', l: 'Wins against the computer', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 180 },
@@ -435,6 +436,14 @@
     { d: 'stringwatch', n: 'Stringwatch', st: [
       { k: 'night', l: 'Furthest night survived', chip: 'Furthest night', f: 'n', u: 'night', lo: 1, hi: 6 },
       { k: 'nights', l: 'Nights survived (all time)', chip: 'Nights survived', f: 'n', u: 'night', rate: 1 / 270 }] },
+    // Long Hunt: open is the best Open Season score (always three minutes long), far the longest heart, head or bird shot; the land
+    // ends at 600 m. A bolt takes at least 0.7 s, and the quickest hunt about ten seconds with its walk to the hide.
+    { d: 'longhunt', n: 'Long Hunt', st: [
+      { k: 'open', l: 'Best Open Season score', chip: 'Open Season', f: 'n', hi: 60000 },
+      { k: 'stars', l: 'Stars (of 60)', chip: 'Stars', f: 'n', u: 'star', hi: 60 },
+      { k: 'far', l: 'Longest clean shot', chip: 'Longest shot', f: 'm', hi: 620 },
+      { k: 'taken', l: 'Animals taken (all time)', chip: 'Animals', f: 'n', u: 'animal', rate: 1 / 2 },
+      { k: 'hunts', l: 'Hunts finished (all time)', chip: 'Hunts', f: 'n', u: 'hunt', rate: 1 / 10 }] },
     // Golf Tour: birdies counts holes finished under par (with skips the quickest hole takes about 30 seconds); rounds counts
     // finished rounds of any length, and the shortest (Quick 3) takes at least a minute and a half.
     { d: 'fairwild', n: 'Golf Tour', st: [
@@ -1111,7 +1120,7 @@
     'deadline-day', 'journeyman', 'scout-report', 'crossbar', 'teamsheet', 'back-four', 'top-bins'].forEach(function (d) { TOP_PICK[d] = 'streak'; });
   var ELO_START = 1000;
   var TOP_MIN = { blockstorm: 5, coil: 300, trivium: 3000, showdown: 1000, escapade: 10, 'asteroid-run': 500, rollaway: 200,
-    rampline: 5, flipline: 200, tidewick: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
+    rampline: 5, flipline: 200, tidewick: 1000, longhunt: 1000, beatvault: 3, halfsky: 300, gridpop: 1000, '2048': 2000, stackfall: 1000, 'stackfall:sand': 1000,
     'melon-merge': 1000, 'patchwork-tower': 1000, flickerwood: 1000, lanternhold: 5, 'stat-duel': 3, rimshot: 10, 'tread-duel': 3, ringout: 3, glidepuck: 3, sandspike: 3 };
   // Lowest first: the fastest tower must be under 10 minutes (where its miles start); a Putt Putt card at most 36 strokes,
   // par (27) plus one a hole.
