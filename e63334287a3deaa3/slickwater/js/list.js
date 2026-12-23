@@ -29,7 +29,7 @@
 
     life: 'traffic',
 
-    rooms: 'rooms rooms/garage rooms/diner',
+    rooms: 'rooms rooms/rob rooms/garage rooms/diner rooms/deli es/rooms',
 
     yards: 'sets/kit sets/models sets sets/pound',
 
