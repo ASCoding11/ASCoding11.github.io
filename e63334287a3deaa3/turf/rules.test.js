@@ -38,10 +38,14 @@ T('safe for the first seconds: no snip then, a snip after',()=>{
     a.out=true;a.tr=[-120,-200,-120,-150,-120,-100,-120,-50,-120,0,-120,50];a.tb=[-120,-200,-120,50];a.x=-120;a.y=60;a.h=a.want=Math.PI/2;b.x=-100;b.y=-100;b.h=b.want=Math.PI;b.out=false;b.tr=[];
     for(let i=0;i<12;i++)P.step(S);assert.equal(a.alive,wait===60)}
 });
+T('a late start gets a bigger patch when someone is far ahead',()=>{
+  const size=(lift,lead)=>{const S=mk({lift}),a=P.addBody(S,{id:'a'}),b=P.addBody(S,{id:'b'});P.spawn(S,a,{x:-250,y:0});for(let i=0,n=S.total*lead;i<S.grid.length&&n>0;i++)if(S.grid[i]===0&&i%S.grid.length<S.grid.length/2){S.grid[i]=a.land;S.count[a.land]++;n--}P.spawn(S,b);return S.count[b.land]};
+  const plain=size(false,.3);assert.ok(size(true,0)<plain*1.15);assert.ok(size(true,.3)>plain*1.8)
+});
 T('same seed, same match',()=>{const h=()=>{const S=mk({seed:9});for(let i=0;i<8;i++){const b=P.addBody(S,{id:'b'+i,bot:true});P.spawn(S,b)}for(let i=0;i<4000;i++)P.step(S);let q=0;for(const o of S.grid)q=(q*31+o)|0;return q+':'+S.bodies.map(b=>b.x).join()};assert.equal(h(),h())});
 // fuzz
 const N=+process.argv[2]||9;let ko={},len=0,steps=0,worst=0,tot=0,maxS=[],evs=0;const t0=Date.now();
-for(let m=0;m<N;m++){const mode=['endless','match','team'][m%3],S=P.newMatch({seed:100+m+(+process.argv[3]||0),shape:['round','square','ring'][(m/3|0)%3],mode,time:180,level:[.1,.4,.8][m%3]});
+for(let m=0;m<N;m++){const mode=['endless','match','team'][m%3],S=P.newMatch({seed:100+m+(+process.argv[3]||0),shape:['round','square','ring'][(m/3|0)%3],mode,time:180,level:[.1,.4,.8][m%3],lift:m%2>0});
  for(let i=0;i<10;i++){const b=P.addBody(S,{id:'b'+i,bot:true});P.spawn(S,b)}
  for(let i=0;i<60*180&&!S.over;i++){const a=process.hrtime.bigint();P.step(S);const d=Number(process.hrtime.bigint()-a)/1e6;tot+=d;steps++;if(d>worst)worst=d;for(const e of S.ev){if(e.k==='ko')ko[mode+' '+e.why]=(ko[mode+' '+e.why]||0)+1;if(e.k==='claim')evs++}S.ev.length=0;if(i%600===599)check(S)}
  maxS.push((P.rank(S)[0].n/S.total*100).toFixed(0))}
