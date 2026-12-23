@@ -22,7 +22,7 @@
   function say(o, text, sec) { if (o.clerk && (!o.quietT || o.said !== text)) { o.said = text; o.quietT = 3; RP.emit('sub', RP.t('Clerk') + ': ' + RP.t(text), sec || 3); if (o.clerk.actor.say) o.clerk.actor.say(sec || 2); } }
   // nothing solid between two places
   function clear(ax, ay, az, bx, by, bz) { _d.set(bx - ax, by - ay, bz - az); var L = _d.length(); if (L < 0.3) return true; _d.multiplyScalar(1 / L); var h = RP.W.ray(ax, ay, az, _d.x, _d.y, _d.z, L - 0.2, SEE); return !h; }
-  var SEE = { skip: function (b) { return b.see || b.off; } };
+  var SEE = { skip: function (b) { return b.see || b.off; }, res: {} };
   function armed(p) { return RP.Weapons && RP.Weapons.DEFS[p.cur] && !RP.Weapons.DEFS[p.cur].melee; }
 
   // ------------------------------------------------------------------ a room with something to take
@@ -72,7 +72,8 @@
     RP.Audio.glass(new T.Vector3(p.x, p.y, p.z)); RP.emit('broke', { kind: 'glass', pos: p, by: RP.G.player }); crime('damage', o, 20); caught(o, 'You are paying for that!');
   }
   function blind(o, c) { if (c.dead) return; c.dead = true; c.p.tilt(0.7); RP.FX.sparks(c.x, c.y, c.z, 0, -1, 0, 14); RP.Audio.impact('metal', new T.Vector3(c.x, c.y, c.z), 0.8); }
-  function power(o, on) { o.power = on; o.r.light(on ? 1 : 0, on ? 0 : 0.0, 0.12); RP.Audio.mech('open', at3(o.r.points[o.c.fuse], 1.4)); if (!on) { if (o.alarm) { o.alarm = 0; RP.Audio.alarm(false); } if (!o.fear) say(o, 'Not again. Hello? Anybody touch the fuses?'); } }
+  function power(o, on) { o.power = on; o.r.light(on ? 1 : 0.16, 0, 0.12);   // (what the street and the battery lamp over the door leave)
+     RP.Audio.mech('open', at3(o.r.points[o.c.fuse], 1.4)); if (!on) { if (o.alarm) { o.alarm = 0; RP.Audio.alarm(false); } if (!o.fear) say(o, 'Not again. Hello? Anybody touch the fuses?'); } }
   function at3(p, y) { return new T.Vector3(p.x, p.y + (y || 0), p.z); }
   // who sees you now: the clerk ('clerk'), a camera ('camera') or nobody (null)
   function eye(o) {
@@ -111,8 +112,8 @@
   function dial(o) {
     var h = hash(o.r.id + RP.Clock.day), p = RP.G.player; X.on = { o: o, v: 0, s: 0, n: 0, T: [8 + h % 34, 5 + (h >>> 8) % 40, 6 + (h >>> 16) % 38], hold: 0, t: 0, glow: 0, last: 0, was: p.locked, done: 0 }; for (var i = 1; i < 3; i++) if (Math.abs(X.on.T[i] - X.on.T[i - 1]) < 7) X.on.T[i] = (X.on.T[i] + 17) % 50;
     p.locked = true; p.vel && p.vel.set && p.vel.set(0, 0, 0);
-    if (!el) { el = document.createElement('div'); el.id = 'robDial'; el.style.cssText = 'position:fixed;left:50%;bottom:max(12vh,24px);transform:translateX(-50%);z-index:20;pointer-events:none;text-align:center;font:600 15px/1.35 system-ui,sans-serif;color:#f6f1e7;text-shadow:0 1px 3px #000'; el.innerHTML = '<canvas width="600" height="600" style="width:min(300px,46vh);height:min(300px,46vh);display:block;margin:0 auto 6px"></canvas><div></div>'; document.body.appendChild(el); g = el.firstChild.getContext('2d'); }
-    el.style.display = ''; el.lastChild.textContent = RP.t(RP.touch ? 'Turn it with the stick. Stop where it clicks. Use: leave' : 'Turn it with A and D. Stop where it clicks. E: leave'); draw();
+    if (!el) { el = document.createElement('div'); el.id = 'robDial'; el.style.cssText = 'position:fixed;left:50%;bottom:max(27vh,112px);transform:translateX(-50%);z-index:20;pointer-events:none;text-align:center;white-space:nowrap;font:600 15px/1.35 system-ui,sans-serif;color:#f6f1e7;text-shadow:0 1px 3px #000'; el.innerHTML = '<canvas width="600" height="600" style="width:min(280px,44vh);height:min(280px,44vh);display:block;margin:0 auto 6px"></canvas><div></div>'; document.body.appendChild(el); g = el.firstChild.getContext('2d'); }
+    el.style.display = ''; el.lastChild.textContent = RP.t(RP.touch ? 'Turn it with the stick. Stop where it clicks. Jump: leave' : 'Turn it with A and D. Stop where it clicks. E: leave'); draw();
   }
   function close(won) {
     var q = X.on, p = RP.G.player; if (!q) return; X.on = null; if (p) p.locked = q.was || false; if (el) el.style.display = 'none'; q.o.wait = 0.6;

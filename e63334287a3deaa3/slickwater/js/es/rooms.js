@@ -9,7 +9,7 @@
     'Enjoy it. The pickle is on the house.': 'Que aproveche. El pepinillo es cortesía de la casa.', 'Take it! It is only the float!': '¡Llévatelo! ¡Es solo el cambio!', 'There is nothing left to take!': '¡Ya no queda nada que llevarse!',
     'Hey! That is my till!': '¡Oye! ¡Esa es mi caja!', 'The safe! They are in the safe!': '¡La caja fuerte! ¡Están en la caja fuerte!', 'You are paying for that!': '¡Eso lo pagas tú!', 'Not again. Hello? Anybody touch the fuses?': 'Otra vez no. ¿Hola? ¿Alguien tocó los fusibles?',
     'The bell is dead! Help!': '¡La alarma no suena! ¡Ayuda!', 'Hey! Staff only back there!': '¡Oye! ¡Ahí solo entra el personal!',
-    'Turn it with the stick. Stop where it clicks. Use: leave': 'Gírala con la palanca. Para donde haga clic. Usar: salir', 'Turn it with A and D. Stop where it clicks. E: leave': 'Gírala con A y D. Para donde haga clic. E: salir',
+    'Turn it with the stick. Stop where it clicks. Jump: leave': 'Gírala con la palanca. Para donde haga clic. Saltar: salir', 'Turn it with A and D. Stop where it clicks. E: leave': 'Gírala con A y D. Para donde haga clic. E: salir',
     'Raise the roller door': 'Subir la persiana', 'Lower the roller door': 'Bajar la persiana', 'Lights on': 'Encender las luces', 'Lights off': 'Apagar las luces'
   });
 })();

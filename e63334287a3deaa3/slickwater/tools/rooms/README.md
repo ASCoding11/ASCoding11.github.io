@@ -21,3 +21,12 @@ The room's own frame: the origin is on the floor in the middle of its street fro
 To find a front for a room: the wall must be at least as wide as the hole and stand on the ground, and the building behind it deep enough. The hole's top is the building's ground floor height (`gh`, less 0.15), its sides best on the shop bays (n = floor(L / 6.2 + .5) of them).
 
 Look at it: `PAGE=rooms.html node tests/shot.js "room=garage&q=medium&reach=60" /tmp/a_ "in:0,1.6,1,0,-5"` (the room's own metres and degrees; `a`, `b`: the lamps, `open=street,roll0`). Check it: `node tests/rooms-check.js garage`.
+
+**Two streets.** `R.side(x, z, yaw, w, h)` opens a second front (the corner shop's side street); `yaw` as the way you'd walk in there. Everything after `R.shell` can use both.
+**Things to sell** (`goods.py`): `row` fills a shelf, `gondola` a double shelf with its ends, `cooler` lit glass doors, `fruitbox` a heaped crate; brands are made up in its table `P`.
+
+## Robbing one
+
+`rob: {...}` in the room's `RP.Rooms.add` and names in its script do it all (`js/rooms/rob.js`, its first lines have the fields): points `counter`, `clerk`, `till`, `safe`, `fuse`; parts `safe` (kind `door`, `auto=False, lock=True`), `dial`, `cash`; kind `camera`; kind `break` with a `R.solid(..., 'glass', see=True)` in it. Every room gets **two ways in, one of them out of the clerk's sight**, and a way to win without the bell.
+
+`node tests/play.js tests/rooms-rob.js` robs the corner shop quietly, with a gun, and shoots out its glass and a camera. `node tests/rooms-cost.js` prints what a room costs a frame while it comes in and stands.
