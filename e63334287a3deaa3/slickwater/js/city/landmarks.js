@@ -46,7 +46,8 @@
   var D = { bay: 3, fh: 3.6, w: 1.4, h: 1.8, sill: 0.8, n: 1, mw: 0.12, dep: 0.2, px: 1, py: 2, fr: 0.06, kind: 1, span: 0, tex: 'stone', rough: 0.8, metal: 0, jw: 0, jh: 0, bl: 0.4, f0: 0.08, lit: 0.8, bn: 0, bh: 0.3, e: 0.8, grit: 0.85,
     wall: '#c4baa7', sp: '#6d6c69', mu: '#8b8c8c', gl: '#ffffff', glow: 1, tiny: 0 };
   var names = [];
-  L.style = function (name, o, from) { var s = {}, b = from ? L.S[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k]; if (!L.S[name]) { s.i = names.length; names.push(name); } else s.i = L.S[name].i; L.S[name] = s; return name; };
+  L.twice = [];   // style names that two files use: the later one would repaint the earlier one's buildings, so tests/landmarks-each.js fails
+  L.style = function (name, o, from) { if (L.S[name]) { L.twice.push(name); console.warn('landmarks: two styles are called ' + name); } var s = {}, b = from ? L.S[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k]; if (!L.S[name]) { s.i = names.length; names.push(name); } else s.i = L.S[name].i; L.S[name] = s; return name; };
   var tS = { value: null }, uNear = { value: new Float32Array(MAXN) }, uFar = { value: 4000 };
   function table() {
     var W = 16, H = Math.max(256, names.length), A = new Float32Array(W * H * 4), S = RP.Scans;

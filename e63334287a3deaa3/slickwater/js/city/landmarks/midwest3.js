@@ -193,4 +193,28 @@
   L.add('west42_620', { x: -1156, z: 280, near: 180, high: 60, cut: [[-1151.2, 278.4, 3]], shell: function (k) {
     [[-1177.8, 252.5, -1118.2, 279], [-1194.5, 281, -1141.4, 307.8]].forEach(function (t) { var A = rect(t[0], t[1], t[2], t[3]); k.prism(A, 0, 7, 'mwLobby', { t: 0.4 }); k.prism(A, 7, 198, 'silv'); k.prism(L.grow(A, -0.8), 198, 205, 'mwLouvre', { top: 'gravel' }); k.cap(A, 198, 'gravel'); }); k.prism(rect(-1177, 279, -1142, 281), 0, 18, 'silv', { top: 'gravel' }); ground(k, [-1177.8, 252.5, -1118.2, 279], 60); k.solid(-1168, 294.4, 26.5, 13.4, 0, 60); },
     detail: function (k) { entry(k, -1148, 252.5, PI, 9, 5, 'mwSteel'); entry(k, -1168, 307.8, 0, 9, 5, 'mwSteel'); } });
+
+  // the great music hall, Sixth and 50th (1932), with the office tower over it: a marquee that runs round the corner in bands of neon, and tall upright signs. The name on them is ours
+  S('mush', { kind: 1, bay: 2.75, fh: 3.62, w: 1.35, h: 1.95, sill: 0.8, n: 1, dep: 0.3, px: 1, py: 2, span: 1, tex: 'stone', wall: '#c6baa3', sp: '#7d7a74', mu: '#55585a', bl: 0.45, e: 0.9, jh: 0.75, rough: 0.8 }); S('mushP', { kind: 0 }, 'mush');
+  S('neonR', { kind: 4, sp: '#b8402f', tex: 'stucco', wall: '#ff3a24', glow: 4, grit: 0 }); S('neonB', { kind: 4, sp: '#4f7fb0', tex: 'stucco', wall: '#3f8cff', glow: 3.6, grit: 0 }); S('neonY', { kind: 4, sp: '#d9b45a', tex: 'stucco', wall: '#ffc85a', glow: 3.2, grit: 0 }); S('mushD', { kind: 0, tex: 'stucco', wall: '#23272d', rough: 0.35, metal: 0.4, grit: 0.3 });
+  L.add('musicHall', {
+    x: 318, z: -430, near: 210, high: 50, local: true, cut: [[304.7, -443.8, 2], [360.3, -450.8, 2]],
+    shell: function (k) {
+      var X = 287.7, Z = -413.4; stack(k, [[rect(X, -474.3, 325.6, Z), 0, 24.1], [[X, -462.6, X, -425.7, 296.5, -425.7, 296.5, -419.4, 319.8, -419.4, 319.8, -468.7, 296.5, -468.7, 296.5, -462.6], 24.1, 110.3], [rect(291.2, -462.6, 319.8, -425.7), 110.3, 114.7], [rect(296.5, -457.4, 313.5, -430.7), 114.7, 122]], 'mush', 'mushP', { b: 8.6 });
+      k.prism(rect(325.6, -474.4, 396.2, Z), 0, 27, 'mushP', { plain: true, top: 'gravel' }); k.prism(rect(325.6, -468.6, 396.2, -419.6), 27, 34.3, 'mushP', { plain: true, top: 'gravel' }); k.prism(rect(376.4, -469.1, 396.1, -460.5), 34.3, 45, 'mushP', { plain: true, top: 'gravel' });
+      // the marquee: along the avenue and round into 50th Street, its corner rounded
+      var M1 = [X, -452, X, Z, 332, Z, 332, Z + 3.6, X + 1, Z + 3.6, X - 2.2, Z + 2.6, X - 3.6, Z - 0.6, X - 3.6, -452]; k.prism(M1, 4.9, 8.1, 'mushD', { plain: true }); k.cap(M1, 8.1, 'mushD'); k.cap(M1, 4.9, 'neonY', { down: true });
+      [[5.0, 0.22, 'neonB'], [5.45, 0.3, 'neonR'], [7.25, 0.3, 'neonR'], [7.75, 0.22, 'neonB']].forEach(function (b) { k.cornice(M1, b[0], [[0, 0], [0.12, 0], [0.12, b[1]], [0, b[1]]], b[2]); });
+      // the upright signs, one on each street
+      [[X - 1.9, -447.5, 0], [329, Z + 1.9, PI / 2]].forEach(function (p) { k.at(p[0], p[1], p[2]); k.box(0, 0, 3.2, 0.7, 9.5, 35.5, 'mushD', { plain: true, under: true }); [0.36, -0.36].forEach(function (d) { [-1.5, 1.5].forEach(function (u) { k.quad([d > 0 ? u - 0.08 : u + 0.08, 9.8, d], [d > 0 ? u + 0.08 : u - 0.08, 9.8, d], [d > 0 ? u + 0.08 : u - 0.08, 35.2, d], [d > 0 ? u - 0.08 : u + 0.08, 35.2, d], 'neonB'); }); }); });
+      [[X - 1.9, -447.5, 0], [329, Z + 1.9, PI / 2]].forEach(function (p) { [0, PI].forEach(function (t) { var a = p[2] + t; k.at(p[0] + Math.sin(a) * 0.38, p[1] + Math.cos(a) * 0.38, a); ['M', 'U', 'S', 'I', 'C', '', 'H', 'A', 'L', 'L'].forEach(function (c, i) { letters(k, c, 33 - i * 2.42, 1.75, 'neonR', 1.15); }); }); });
+      k.at(); ground(k, rect(X, -474.3, 396.2, Z), 27);
+    },
+    detail: function (k) {
+      // bronze doors under the marquee, the three round plaques high on the 50th Street wall (plain discs: the real ones are an artist's), the bill in lights
+      k.at(287.7, -432, -PI / 2); many(8, 4.4).forEach(function (u) { k.quad([u - 1.9, 0.05, 0.12], [u + 1.9, 0.05, 0.12], [u + 1.9, 3.6, 0.12], [u - 1.9, 3.6, 0.12], 'door'); k.box(u + 2.2, 0.2, 0.5, 0.4, 0, 4.9, 'bronze', { plain: true }); }); k.at(287.7 - 3.72, -432, -PI / 2); letters(k, 'ON STAGE TONIGHT', 5.95, 1.05, 'neonY', 0.8);
+      k.at(309.6, -413.4 + 3.72, 0); letters(k, 'THE NEW YEAR SHOW', 5.95, 1.05, 'neonY', 0.8); k.at(309, -413.4, 0); many(6, 4.4).forEach(function (u) { k.quad([u - 1.9, 0.05, 0.12], [u + 1.9, 0.05, 0.12], [u + 1.9, 3.6, 0.12], [u - 1.9, 3.6, 0.12], 'door'); });
+      k.at(362, -413.4, 0); [-16, 0, 16].forEach(function (u) { var P = [], i; for (i = 0; i < 24; i++) P.push([u + Math.sin(i * PI / 12) * 2.8, 18 + Math.cos(i * PI / 12) * 2.8, 0.3]); k.poly(P, 'bronze', { n: [0, 0, 1] }); k.tube(P.concat([P[0]]), 0.16, 5, 'gold'); }); k.at();
+    }
+  });
 })();
