@@ -40,6 +40,7 @@ AV = re.compile(r'(^| )Av( |$)|Bowery|Houston|14 St|Marks|Astor|Cooper' + ('|Bro
 old = set()
 if os.path.exists(OUT): old = {(float(a), float(b)) for a, b in re.findall(r'\["[^"]*",(-?[\d.]+),(-?[\d.]+),\[', open(OUT).read())}
 C = [c for c in json.load(open(sys.argv[1])) if (round(c[0], 1), round(c[1], 1)) not in old]; A = np.array([c[:3] for c in C], float)
+SEEN = json.load(open(os.path.join(H, 'aircolours.json')))   # aircolours.py: red in the aerial photos
 AS = {(1457.8, 2872.1): 'new law'}   # a kind given by hand: the corner of the diner on Second Avenue, with a shop of its own in villagesknown.js
 rows, blocks, lofts, why, kinds = [], [], [], collections.Counter(), collections.Counter()
 for i, q in enumerate(B):
@@ -69,7 +70,7 @@ for i, q in enumerate(B):
     if not F or max(f[3] for f in F) < 3.6 or len(P) > 30: why['no front or shape'] += 1; continue
     if F[0][3] < 3.6: F.sort(key=lambda f: -f[3])
     w, st, av = F[0][3], F[0][4], bool(AV.search(F[0][4])); h = hsh('%.0f %.0f' % (x, z)); name = '%s %d' % (st, round(z if av and '14 St' not in st and 'Houston' not in st else x)); fl = int(I[6]); key = (int(q[7][0]), int(q[7][1]), st, int(x // 64), int(z // 64)); head = [name, round(x, 1), round(z, 1), flat(P)]
-    pretty = colour(mat)
+    pretty = SEEN.get('%s,%s' % (round(x, 1), round(z, 1)), colour(mat))
     if form in ROW and not re.search('glass|metal', mat) and 6.2 < hm < 27 and (w < 24 or (round(x, 1), round(z, 1)) in AS) and len(P) <= 24 and not (form in ('industrial', 'limestone', 'hotel') and w > 13):
         t = ROW[form].split(); t = t[h % len(t)]; ten = form in ('tenement', 'new law', 'arched', 'bay fronts')
         if t in ('fed', 'greek') and hm > 15.5: t = 'ten'

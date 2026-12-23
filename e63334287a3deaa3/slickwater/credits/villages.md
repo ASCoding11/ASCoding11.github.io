@@ -23,3 +23,5 @@ The churches, schools, clubs, banks and shops of `villagesleftdata.js`: which bu
 - `villageplain.js`, `villageplainwest.js` (the ordinary houses of the East Village, the West Village, Hudson Square and NoHo): outline, height, kind, material and number of floors from the City's building records and 3D model already in our tiles. Cornices, stoops, windows and fire stairs are ours, after the kind of house, not after photographs of each one.
 
 - `villagesknown.js` (the curry houses of First Avenue and 6th Street, the corner newsstand, the diner, the candy counter, the pastry shop, the butcher, the painted walls): the places from general knowledge, without photographs; names, signs and both wall paintings are our own designs.
+
+- Colours of 35 of those houses, brick red instead of the pale colour the records gave: compared with aerial photos of the National Agriculture Imagery Program (USDA, public domain, 2022 and 2023) by `aircolours.py`; how well that works was tried on houses whose brick the Landmarks Preservation Commission's open data names. No picture is in the game.
