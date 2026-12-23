@@ -361,7 +361,7 @@
     const d = HK.ITEMS[s.type];
     this.takeFromSlot(g, a.slot, 1);
     if (d.kind === 'food') {
-      if (this.isLocal) HK.emit('ate');
+      if (this.isLocal) HK.emit('ate', s.type, tox, !!d.forage);
       const tox = d.forage ? (HK.Match.toxic[s.type] || 0) : 0;
       this.hunger = Math.min(100, this.hunger + d.hunger);
       if (d.heal) this.hp = Math.min(T.HP, this.hp + d.heal);
