@@ -117,6 +117,31 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.172', title: 'Sumo Duel: all six wrestlers redrawn', kind: 'feature',
+     cover: 'Redrawn wrestlers', tags: ['Sumo Duel'], items: [
+      'Both feet on the floor, real arms, and belts that wrap all the way round.',
+      'Heads no longer flick behind the body when a wrestler makes a small turn.',
+      'Everyone fits in their card on the pick screen. Weights, power and speed are the same.']},
+    {date: '2026-12-23', version: '2.171.1', title: 'Better scenery in Rampline, Pitchside, Spire, Shell Crackers and Props vs Hunters', kind: 'fix',
+     tags: ['Rampline', 'Pitchside', 'Spire', 'Props vs Hunters'], items: [
+      'Rampline: patchy grass, gritty tarmac, and a START sign you can read.',
+      'Pitchside: a town and parkland outside the stadium instead of plain white.',
+      'Spire has deeper green grass, and Eggsburg\'s pavement and the mall floor are no longer blinding white.',
+      'Props vs Hunters and Pitchside: the hard line down the sky is gone.']},
+    {date: '2026-12-23', version: '2.171', title: 'Halfsky: a redrawn sky, hills and blocks', kind: 'feature',
+     cover: 'A brand new look', tags: ['Halfsky'], items: [
+      'The sun glows on the horizon and the moon is a real crescent.',
+      'Two rows of hills with mist between them in each half, so the world has depth.',
+      'Blocks and ground are shaded with a lit edge, and both runners cast light. Jumps, speed and levels are the same.']},
+    {date: '2026-12-23', version: '2.170.5', title: 'Online games: a clear message when your network blocks them', kind: 'fix',
+     tags: ['Online play'], items: [
+      'If a school or work network blocks online play, the games now say so and tell you what to try, instead of showing an error code.']},
+    {date: '2026-12-23', version: '2.170.4', title: 'Phones: menus and labels stop overlapping in Sky Duel, Showdown, Spire and more', kind: 'fix',
+     tags: ['Sky Duel', 'Spire', 'Showdown', 'Shell Crackers'], items: [
+      'Sky Duel, held upright: your hull, boost and speed sit at the top, so they no longer cover your own plane.',
+      'Every game\'s menu: the floating Leaderboard button is a small trophy on phones, and never shows twice.',
+      'Spire shows the whole tower name, Showdown keeps bets clear of the cards, and Melon Merge no longer overlaps Score and Best.',
+      'Easier to read: Shell Crackers and Props vs Hunters scores, Pitchside, Blitzline and Fastbreak titles, and a wrong answer in Trivium is now red.']},
     {date: '2026-12-23', version: '2.170.3', title: 'Rimshot: fairer matches between all 15 ballers', kind: 'fix',
      tags: ['Rimshot'], items: [
       'Voltrex and Pip lost far too often and Otis won too often. Now all fifteen ballers and heroes win between 42 and 59 of every 100 bot matches at every level, in one-minute games and in games to 11, 15 or 21.',
