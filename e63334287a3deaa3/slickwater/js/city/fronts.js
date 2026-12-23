@@ -183,6 +183,8 @@
     var o = {}, A = permits[t.x0 / 256 + '_' + t.z0 / 256], i, j; if (!A || !t.wallBuf || !t.wallBuf.byteLength) return o; var I = new Int16Array(t.wallBuf), U = new Uint16Array(t.wallBuf), b = new Uint8Array(t.wallBuf), n = b.length / 32, L = [];
     for (i = 0; i < n; i++) if (b[i * 32 + 23] & 128 && U[i * 16 + 4] < 64) L.push(i);
     for (j = 0; j < A.length; j += 2) { var x = (A[j] - t.x0 - 128) * 64, z = (A[j + 1] - t.z0 - 128) * 64, bd = 16 * 64, best = -1; for (var k = 0; k < L.length; k++) { i = L[k] * 16; var dx = I[i + 2] - I[i], dz = I[i + 3] - I[i + 1], s = Math.max(0, Math.min(1, ((x - I[i]) * dx + (z - I[i + 1]) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(I[i] + dx * s - x, I[i + 1] + dz * s - z); if (d < bd) { bd = d; best = L[k]; } } if (best >= 0) o[b[best * 32 + 30] * 256 + b[best * 32 + 18]] = 1; }
+    // (never before a place you can walk into: its sign, its door and its shutter stay clear)
+    if (RP.Rooms && RP.Rooms.front) for (k = 0; k < L.length; k++) { i = L[k] * 16; j = b[L[k] * 32 + 30] * 256 + b[L[k] * 32 + 18]; if (!o[j]) continue; dx = (I[i + 2] - I[i]) / 64; dz = (I[i + 3] - I[i + 1]) / 64; bd = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 2)); for (s = 0; s <= bd; s++) if (RP.Rooms.front(t.x0 + 128 + I[i] / 64 + dx * s / bd, t.z0 + 128 + I[i + 1] / 64 + dz * s / bd)) { o[j] = 0; break; } }
     return o;
   }
   B.shed = function (t, b, sd) { return !!(t.frSheds || (t.frSheds = sheds(t)))[b * 256 + sd]; };

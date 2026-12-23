@@ -65,6 +65,7 @@
   S('hedge', { kind: 0, tex: 'lawn', wall: '#3a5226', rough: 0.95 }); S('soil', { kind: 0, tex: 'dirt', wall: '#5b4a3a', rough: 1 });
   S('blooms', { kind: 0, tex: 'meadow', wall: '#c8475a', rough: 0.9 }); S('bloomsY', { wall: '#e0b63e' }, 'blooms');
   S('pool', { kind: 0, tex: 'stucco', wall: '#2c4648', rough: 0.06, grit: 0.12 });
+  S('granP', { kind: 0, tex: 'stone', wall: '#b39f94', jw: 2.4, jh: 1.6, rough: 0.75 });
   S('pave', { kind: 0, tex: 'stone', wall: '#a8a49c', jw: 1.4, jh: 1.4, rough: 0.8 });
   E.doors = function (k, x, w, h, s, z) { z = z == null ? 0.07 : z; k.quad([x - w / 2, 0.03, z], [x + w / 2, 0.03, z], [x + w / 2, h, z], [x - w / 2, h, z], s || 'door'); return k; };
   // a department store's show window, w wide, standing 0.5 m out from the wall: a coloured backdrop that glows at night, figures in our own clothes, boxes; seed picks which
@@ -80,6 +81,24 @@
       k.lathe(u, 0.28, [[0.17, f + 0.86], [0.13, f + 1.1], [0.2, f + 1.42], [0.08, f + 1.52], [0.05, f + 1.6]], 8, e, { sq: 0.6 }); k.lathe(u, 0.28, [[0.03, f + 1.56], [0.09, f + 1.66], [0.09, f + 1.76], [0, f + 1.84]], 7, 'clothW');
       [-1, 1].forEach(function (o) { k.tube([[u + o * 0.19, f + 1.4, 0.28], [u + o * 0.27, f + 1.12, 0.3], [u + o * (0.16 + M() * 0.12), f + 0.9, 0.38]], [0.055, 0.045, 0.03], 5, e); }); }
     for (i = 0; i < 3; i++) { var bx = x + (M() - 0.5) * (w - 0.8), bh = 0.2 + M() * 0.35; k.box(bx, 0.3, 0.3 + M() * 0.25, 0.28, y0, y0 + bh, C[Math.floor(M() * 6)], { plain: true }); }
+  };
+  // Real shops in a front of ours. E.shopRow(id, rows, colour) says where, as the file is read; E.shopDraw(k, id, pier style) builds what is round them, in the detail. A row:
+  // [side 'n' 's' 'e' 'w', the wall's x, z of its middle (for n and s: x of its middle, the wall's z), length, the lobby's middle from the left end (-1: none), its width, [from, to] a gap
+  // for an entrance of one's own, metres from the middle, + to the right]. w: { g: the height of it all (5), slim: thin metal between the panes, for lobbies, n: [bays of each row] }. Place and length must be those of the front in shops.bin (within 3 m), which knows what shops it has.
+  var P0 = { plain: true }, PAINTS = { cream: 'c9bfa9', white: 'cbc9c1', grey: '9c9d9b', blue: 'a3a9ac', tan: 'a89a80', dark: '4a4d4e', black: '2c2d2e', olive: '63675a', red: '5f3329' }, OUT = 0.13, BYID = {}; E.ROWS = [];
+  Object.keys(PAINTS).forEach(function (n) { S('tsF' + n, { kind: 0, px: 2, py: 1, tex: 'stucco', wall: '#' + PAINTS[n], metal: 0.3, rough: 0.45, grit: 0.35 }); });
+  E.nearest = function (c) { var b = 'grey', m = 1e9, v = parseInt(c.slice(1), 16); Object.keys(PAINTS).forEach(function (n) { var u = parseInt(PAINTS[n], 16), d = Math.abs((u >> 16) - (v >> 16)) + Math.abs((u >> 8 & 255) - (v >> 8 & 255)) + Math.abs((u & 255) - (v & 255)); if (d < m) { m = d; b = n; } }); return b; };
+  E.shopRow = function (id, rows, c, w) {
+    BYID[id] = rows.map(function (q, i) { var f = q[0], ew = f === 'e' || f === 'w', h = q[3] / 2 * (f === 'w' || f === 's' ? 1 : -1), X = q[1] + (f === 'w' ? -OUT : f === 'e' ? OUT : 0), Z = q[2] + (f === 'n' ? -OUT : f === 's' ? OUT : 0), o = { a: ew ? [X, Z - h] : [X - h, Z], b: ew ? [X, Z + h] : [X + h, Z], H: 9, n: w && w.n ? w.n[i] : Math.max(2, Math.round(q[3] / (ew ? 3.2 : 4.6))), d: i + id.length, c: c, g: w && w.g || 5, slim: w && w.slim, e: 0.4, q: q }; E.ROWS.push(o); return o; });
+  };
+  E.shopDraw = function (k, id, plain, glass) {
+    BYID[id].forEach(function (o) {
+      var q = o.q, L = q[3], n = o.n, bw = (L - 0.8) / n, fr = 'tsF' + o.c, gap = q[6], G = o.g, y1 = G * 0.836, j, inGap = function (x, m) { return gap && x > gap[0] - m && x < gap[1] + m; }; E.front(k, q[0], q[1], q[2]);
+      for (j = 0; j <= n; j++) { var x = -L / 2 + 0.4 + j * bw, wd = o.slim ? bw * 0.16 : j === 0 || j === n ? 0.7 : Math.min(0.62, bw * 0.17); if (!inGap(x, 0)) k.box(x + (j === 0 ? -0.05 : j === n ? 0.05 : 0), o.slim ? 0.09 : 0.17, wd, o.slim ? 0.18 : 0.34, 0, y1, o.slim ? fr : plain, P0); }
+      k.box(0, 0.07, L, 0.14, y1, G, fr, { plain: true, under: true }); k.box(0, 0.24, L, 0.48, G, G + 0.22, plain, { plain: true, under: true }); k.box(0, 0.09, L, 0.18, 0, G * 0.1, fr, P0);
+      for (j = 0; j < n; j++) if ((j + o.d) % 3 === 1 && (n < 14 || (j + o.d) % 2 || q[0] === 'e' || q[0] === 'w') || n < 3 && j === n - 1) { var u = -L / 2 + 0.4 + (j + 0.5) * bw; if (inGap(u, 0.7) || q[4] >= 0 && Math.abs(u + L / 2 - q[4]) < q[5] / 2 + 0.6) continue; E.doors(k, u, 1.15, 2.75, 'glassDoor', 0.2); k.box(u, 0.12, 1.5, 0.24, 2.75, 2.9, fr, { plain: true, under: true }); }
+      if (q[4] >= 0) { var m = q[4] - L / 2, w = Math.min(3.6, q[5] - 0.6); E.pane(k, m - q[5] / 2 + 0.1, m + q[5] / 2 - 0.1, 0.05, G - 0.1, 0.22, o.slim ? 'lobby' : plain, P0); E.doors(k, m, w, 3.1, glass ? 'glassDoor' : 'door', 0.25); E.canopy(k, m, w + (o.slim ? 2.4 : 1), o.slim ? 3.2 : 2.2, 3.5, 'chrome', { t: 0.35 }); }
+    }); k.at();
   };
   // steps you can walk up (k.steps only draws them): the same numbers, from the face f of a wall at x, z; call it in a shell
   E.stair = function (k, f, x, z, z0, w, y, n, run) { for (var i = 0; i < n; i++) { var o = z0 + (run || 0.34) * (i + 0.5), h = y * (n - i) / n, r = (run || 0.34) / 2; if (f === 's' || f === 'n') k.solid(x, z + (f === 's' ? o : -o), w / 2, r, 0, h); else k.solid(x + (f === 'e' ? o : -o), z, r, w / 2, 0, h); } };
@@ -182,9 +201,9 @@
       // Park Avenue: three tall openings behind bronze, the marquee, flags; shop windows left and right
       k.box(0, 0.35, 19, 0.7, 0, 23.4, 'walP', { plain: true }); k.box(0, 0.5, 20.4, 1.2, 23.4, 24.4, 'walP', { plain: true, under: true }); [-5.6, 0, 5.6].forEach(function (x) { E.pane(k, x - 1.9, x + 1.9, 6.6, 21.6, 0.76, 'walGr'); E.doors(k, x, 3.8, 3.6, 'door', 0.76); k.box(x - 2.15, 0.85, 0.3, 0.4, 0, 21.8, 'brass', { plain: true }); k.box(x + 2.15, 0.85, 0.3, 0.4, 0, 21.8, 'brass', { plain: true }); });
       E.canopy(k, 0, 17, 3.6, 5, 'chrome', { t: 0.9 }); k.lathe(0, 1.6, [[1.1, 5.9], [0.7, 6.5], [0.5, 7.6], [0.9, 8.4], [0.2, 9.6], [0, 9.7]], 10, 'chrome'); [-1, 1].forEach(function (q) { k.leaf([[q * 0.5, 7.4, 1.6], [q * 2.2, 10.4, 1.3], [q * 1.5, 7.8, 1.5]], 'chrome'); });
-      k.flood = null; E.flag(k, -11.5, 13, 0.5, 6.5, 'us'); E.flag(k, 11.5, 13, 0.5, 6.5, 'us'); [-1, 1].forEach(function (q) { for (var i = 0; i < 4; i++) { var x = q * (12.8 + i * 4.6); E.pane(k, x - 1.8, x + 1.8, 0.7, 5, 0.06, 'shop'); k.box(x, 0.12, 4, 0.24, 0, 0.6, 'walG', { plain: true }); if (i > 1) E.awning(k, x, 3.8, 3.4, 1.2, 'clothK'); } });
+      k.flood = null; E.flag(k, -11.5, 13, 0.5, 6.5, 'us'); E.flag(k, 11.5, 13, 0.5, 6.5, 'us'); [-1, 1].forEach(function (q) { for (var i = 0; i < 4; i++) { var x = q * (12.8 + i * 4.6); E.display(k, x, 3.6, 0.7, 4.8, 70 + i + q * 7, 'walP'); k.box(x, 0.3, 4, 0.6, 0, 0.6, 'walG', { plain: true }); if (i > 1) E.awning(k, x, 3.8, 3.4, 1.2, 'clothK'); } });
     }, function (k) {
-      [['s', 977, -334.4], ['n', 977, -395], ['e', 1038.8, -364.7]].forEach(function (f, j) { E.front(k, f[0], f[1], f[2]); var a = j < 2 ? 58 : 27, x; for (x = -a; x < a; x += 5.2) E.pane(k, x + 0.5, x + 4.5, 0.5, 5.2, 0.05, 'shop'); if (j < 2) { E.canopy(k, 0, 14, 3, 4.8, 'chrome', { t: 0.7 }); E.pane(k, -8, 8, 0.05, 5.6, 0.09, 'lobbyBz'); } else E.canopy(k, 0, 9, 3, 4.8, 'chrome', { t: 0.7 }); });
+      [['s', 977, -334.4], ['n', 977, -395], ['e', 1038.8, -364.7]].forEach(function (f, j) { E.front(k, f[0], f[1], f[2]); var a = j < 2 ? 58 : 27, x; for (x = -a; x < a; x += 5.2) if (j < 2 || Math.abs(x + 2.5) > 4.6) { if (j < 2) E.pane(k, x + 0.5, x + 4.5, 0.5, 5.2, 0.05, 'shop'); else E.display(k, x + 2.5, 3.8, 0.6, 4.6, 90 + Math.round(x + a), 'walP'); } if (j < 2) { E.canopy(k, 0, 14, 3, 4.8, 'chrome', { t: 0.7 }); E.pane(k, -8, 8, 0.05, 5.6, 0.09, 'lobbyBz'); } else { E.canopy(k, 0, 9, 3, 4.8, 'chrome', { t: 0.7 }); E.pane(k, -4.2, 4.2, 0.05, 4.8, 0.08, 'lobbyBz'); E.doors(k, 0, 5.6, 3.2, 'door', 0.12); } });
     }]
   });
   S('walLan', { kind: 5, bay: 2.4, fh: 7.6, w: 1.5, h: 6.2, sill: 0.5, n: 1, dep: 0.5, px: 1, py: 3, tex: 'stone', wall: '#b5ac9b', mu: '#5a6a60', bl: 0, e: 0.2, lit: 20 }); S('walGr', { kind: 1, bay: 1.27, fh: 2.5, w: 1.1, h: 2.35, sill: 0.07, n: 1, dep: 0.1, px: 2, py: 3, fr: 0.07, tex: 'stucco', wall: '#8d7340', mu: '#9a7e48', metal: 0.7, rough: 0.4, bl: 0, e: 0, lit: 10 });
@@ -246,21 +265,23 @@
   // ------------------------------------------------------------------ Seagram Building (1958)
   S('sea', { kind: 1, bay: 1.41, fh: 3.62, w: 1.29, h: 2.75, sill: 0.8, n: 1, span: 1, dep: 0.16, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#5c4632', sp: '#33281f', mu: '#5c4632', metal: 0.55, rough: 0.5, gl: '#c99a62', f0: 0.12, bl: 0.12, e: 0, grit: 0.5, lit: 0.8 }); S('seaP', { kind: 0, wall: '#4c3a2a' }, 'sea'); S('seaL', { kind: 2, bay: 1.41, fh: 0.9, h: 0.5, mw: 0.14, sp: '#1d1713' }, 'sea');
   S('greenMarble', { kind: 0, tex: 'stucco', wall: '#3f5a4a', rough: 0.3, grit: 0.7 }); S('travert', { kind: 0, tex: 'stone', wall: '#c2b290', rough: 0.6, jw: 1.4, jh: 2.6 });
+  if (RP.Park) [-629, -577.4].forEach(function (z, j) { [950, 957.5, 965].forEach(function (x, i) { RP.Park.PLANT.push(['ginkgo', x, z, 8.5 + (i * 3 + j * 2) % 4 * 0.7, 0.7]); }); });
   L.add('seagram', {
     x: 960, z: -603, near: 220, high: 50, cut: [[963.8, -607.7, 3]],
     shell: function (k) {
       var T = D.seagram, A = E.R(944.5, -624.4, 971.1, -581.9); k.prism(T[1][2], 22.5, 43.5, 'sea', { sides: null }); k.prism(E.R(971.1, -633.3, 1004.9, -572.9), 0, 22.5, 'sea', { b: 4.5 }); k.cap(E.R(971.1, -633.3, 1004.9, -572.9), 22.5, 'gravel'); k.cap(L.wound(T[1][2]), 43.5, 'gravel');
       k.prism(A, 7.6, 158.6, 'sea', { t: 9.4, fl: 38 }); k.prism(L.grow(A, 0.03), 149.2, 157, 'seaL'); k.prism(E.R(971.1, -616.6, 979.5, -589.9), 43.5, 158.6, 'sea', { t: 9.4, fl: 29 }); k.cap(T[2][2].slice(), 158.6, 'tar'); k.cornice(L.wound(A), 157, [[0, 0], [0.16, 0], [0.16, 1.8], [-0.5, 1.8]], 'seaP'); k.cap(A, 7.6, 'travert', { down: true });
       k.prism(E.R(953, -616, 971.1, -590.3), 0, 7.6, 'lobbyBz', { fl: 1 }); for (var i = 0; i < 6; i++) { var z = -623.7 + i * 8.22; k.box(945.3, z, 0.95, 0.95, 0, 7.6, 'seaP', { plain: true }); if (i === 0 || i === 5) [953.8, 962.3].forEach(function (x) { k.box(x, z, 0.95, 0.95, 0, 7.6, 'seaP', { plain: true }); }); }
+      [-629, -577.4].forEach(function (z) { k.box(957.5, z, 22, 5.6, 0, 0.7, 'granP', { plain: true }); k.box(957.5, z, 21.2, 4.8, 0.7, 0.95, 'hedge', { plain: true }); k.solid(957.5, z, 11, 2.8, 0, 0.8); });   // ivy, and ginkgos in it (PLANT below)
       // the plaza, its two pools
-      k.box(930.6, -603.2, 27.8, 60.2, 0, 0.6, 'pave', { plain: true }); k.solid(930.6, -603.2, 13.9, 30.1, 0, 0.6); E.stair(k, 'w', 916.7, -603.2, 0, 30, 0.6, 3, 0.4); [-621.5, -584.9].forEach(function (z) { k.box(928.5, z, 15.4, 17.4, 0.6, 0.78, 'pave', { plain: true }); k.box(928.5, z, 14.6, 16.6, 0.6, 0.8, 'pool', { plain: true }); });
+      k.box(930.6, -603.2, 27.8, 60.2, 0, 0.6, 'granP', { plain: true }); k.solid(930.6, -603.2, 13.9, 30.1, 0, 0.6); E.stair(k, 'w', 916.7, -603.2, 0, 30, 0.6, 3, 0.4); [-621.5, -584.9].forEach(function (z) { k.box(928.5, z, 15.4, 17.4, 0.6, 0.78, 'pave', { plain: true }); k.box(928.5, z, 14.6, 16.6, 0.6, 0.8, 'pool', { plain: true }); });
       [-633, -573.4].forEach(function (z) { k.box(930, z, 24, 0.9, 0.6, 1.4, 'greenMarble', { plain: true }); k.solid(930, z, 12, 0.45, 0, 1.4); });
       k.solid(962, -603.2, 9.1, 12.9, 0, 7.6); k.solid(957.8, -603.2, 13.3, 21.3, 7.6, 158.6); k.solid(988, -603.1, 16.9, 30.2, 0, 22.5); k.solid(988, -603.2, 16.9, 13.4, 22.5, 43.5); k.solid(975.3, -603.2, 4.2, 13.4, 43.5, 158.6); [-623.7, -582.6].forEach(function (z) { [953.8, 962.3].forEach(function (x) { k.solid(x, z, 0.5, 0.5, 0, 7.6); }); }); for (i = 0; i < 6; i++) k.solid(945.3, -623.7 + i * 8.22, 0.5, 0.5, 0, 7.6);
     },
     detail: function (k) {
       E.front(k, 'w', 953, -603.2); E.canopy(k, 0, 12, 9, 4.1, 'seaP', { t: 0.35 }); for (var i = -1; i < 2; i++) k.lathe(i * 4, 0.2, [[1.25, 0.6], [1.25, 3.6]], 14, 'lobbyBz'); k.at(930.6, -603.2, 0);
       // thin jets in the pools; three broad steps from the avenue
-      [-18.3, 18.3].forEach(function (z) { for (var q = 0; q < 9; q++) { var x = -5 + (q % 3) * 3, u = z - 3 + Math.floor(q / 3) * 3; k.lathe(x, u, [[0.12, 0.8], [0.07, 1.5], [0.09, 2.2], [0.02, 2.4]], 5, 'spray'); } }); E.front(k, 'w', 916.7, -603.2); k.steps(0, 0, 30, 0.6, 3, 'pave', 0.4);
+      [-18.3, 18.3].forEach(function (z) { for (var q = 0; q < 9; q++) { var x = -2.1 - 1.3 + (q % 3) * 1.3, u = z - 1.3 + Math.floor(q / 3) * 1.3; k.lathe(x, u, [[0.12, 0.8], [0.07, 1.5], [0.09, 2.2], [0.02, 2.4]], 5, 'spray'); } }); E.front(k, 'w', 916.7, -603.2); k.steps(0, 0, 30, 0.6, 3, 'granP', 0.4); k.at(); k.tube([[934, 0.6, -592], [934, 15, -592]], [0.11, 0.05], 8, 'seaP'); k.lathe(934, -592, [[0.24, 0.6], [0.24, 0.8], [0.11, 0.85]], 10, 'seaP');
       k.at(); k.prism(L.grow(E.R(944.5, -624.4, 971.1, -581.9), 0.14), 7.5, 8.1, 'seaP');
     }
   });

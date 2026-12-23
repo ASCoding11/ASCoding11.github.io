@@ -32,6 +32,7 @@ for x in sorted(D, key=lambda x: (x.get('ours', 0), -shapely.union_all(geo(x)).a
     if i in own or i in seen: why['taken'] += 1; continue
     if not .6 < g.area / U[i].area < 1.6: why['several in one'] += 1; continue
     P = np.array(sg.polygon.orient(big(U[i]).simplify(.5), 1).exterior.coords)[:-1]; h = float(B[i][6][0]); low = min((float(y) for y, p in B[i][4] if len(p) > 2 and sg.Polygon(p).area > .25 * U[i].area), default=h); h = low if low > 14 else h
+    if x['des_addres'].startswith('507-509 West 25'): h = 7.3   # (stands under the High Line: the City measured the walkway above it)
     if h < (3.4 if x.get('ours') else 12) or len(P) > (48 if x.get('ours') else 30): print('shape:', x['des_addres'][:50], h, len(P)); why['height or shape'] += 1; continue
     F = []
     for j in range(len(P)):

@@ -314,7 +314,7 @@
   function idle(c) {   // now and then a driver has something to do here
     if (c.task || c.p.kind === 1 || c.p.rank !== c.p.of - 1 || c.p.e.kind !== 'street' || c.fear > 0 || c.holds.length || c.give > 0) return; var s = c.s + 25 + c.sp * 3; if (s > c.p.stop - 16) return; var wide = c.p.of > 1 || edge(c, 1) + edge(c, -1) > 2.2; if (!wide) return;
     for (var i = 0; i < cars.length; i++) if (cars[i].task && Math.hypot(cars[i].x - c.x, cars[i].z - c.z) < 60) return;
-    if (c.cab && Math.random() < 0.05) pullover(c, s, rnd(6, 13), null, false); else if (c.van && Math.random() < 0.06) pullover(c, s, rnd(20, 45), null, true);
+    if (c.cab && Math.random() < 0.05) pullover(c, s, rnd(6, 13), null, false); else if (c.van && Math.random() < (c.p.of > 1 ? 0.12 : 0.05)) pullover(c, s, c.p.of > 1 ? rnd(35, 80) : rnd(15, 35), null, true);   // (double-parked, hazards on; not for long where nobody gets past)
   }
 
   // ------------------------------------------------------------------ moving, 60 times a second
@@ -395,11 +395,11 @@
   var has = {}; function kind(k) { if (has[k] !== undefined) return has[k]; var V = RP.Vehicles, l = KIND[k]; for (var i = 0; i < l.length; i++) if (V.type ? V.type(l[i]) : V.TYPES[l[i]]) return (has[k] = l[i]); return (has[k] = null); }
   var N96 = -4120;   // 96th Street
   X.MIX = {
-    midtown: { patrol: 1.6, cab: 24, cabSuv: 10, sedan: 14, suv: 14, black: 12, big: 6, van: 7, truck: 5, hatch: 3, bus: 3, minivan: 2, pickup: 1, sport: 1, moto: 1, tour: 1.5, ice: 0.6, tagged: 1.5, school: 0.6, scooter: 1 },
-    uptown: { patrol: 1.6, cab: 15, cabSuv: 7, sedan: 20, suv: 20, black: 14, big: 9, van: 4, truck: 3, hatch: 4, bus: 3, minivan: 4, sport: 2, school: 1.5, ice: 0.6 },
-    village: { patrol: 1.6, cab: 9, cabSuv: 4, sedan: 24, suv: 18, black: 6, big: 5, van: 8, truck: 5, hatch: 12, minivan: 4, pickup: 3, sport: 2, moto: 3, tagged: 3, ice: 0.6, school: 0.6, scooter: 3 },
-    finance: { patrol: 1.6, cab: 14, cabSuv: 7, sedan: 16, suv: 13, black: 22, big: 8, van: 8, truck: 6, hatch: 3, bus: 2, tour: 1.5, tagged: 1 },
-    china: { patrol: 1.6, cab: 7, cabSuv: 3, sedan: 20, suv: 15, black: 4, big: 4, van: 18, truck: 10, hatch: 8, minivan: 7, pickup: 3, moto: 3, tagged: 6, scooter: 3 },
+    midtown: { patrol: 1.6, cab: 28, cabSuv: 12, sedan: 10, suv: 10, black: 16, big: 6, van: 8, truck: 6, hatch: 2, bus: 4, minivan: 2, pickup: 1, sport: 1, moto: 1, tour: 1.5, ice: 0.6, tagged: 1.5, school: 0.6, scooter: 1 },
+    uptown: { patrol: 1.6, cab: 18, cabSuv: 8, sedan: 20, suv: 20, black: 18, big: 9, van: 4, truck: 3, hatch: 4, bus: 3, minivan: 4, sport: 2, school: 1.5, ice: 0.6 },
+    village: { patrol: 1.6, cab: 9, cabSuv: 4, sedan: 24, suv: 18, black: 6, big: 5, van: 9, truck: 5, hatch: 12, minivan: 4, pickup: 3, sport: 2, moto: 4, tagged: 3, ice: 0.6, school: 0.6, scooter: 3 },
+    finance: { patrol: 1.6, cab: 14, cabSuv: 7, sedan: 16, suv: 13, black: 24, big: 8, van: 9, truck: 7, hatch: 3, bus: 2, tour: 1.5, tagged: 1 },
+    china: { patrol: 1.6, cab: 7, cabSuv: 3, sedan: 20, suv: 15, black: 4, big: 4, van: 20, truck: 10, hatch: 8, minivan: 7, pickup: 3, moto: 3, tagged: 6, scooter: 3 },
     brooklyn: { patrol: 1.6, cab: 3, cabSuv: 1, sedan: 26, suv: 22, black: 5, big: 6, van: 8, truck: 6, hatch: 13, bus: 2, minivan: 5, pickup: 5, muscle: 2, moto: 2, tagged: 3, school: 1.5, ice: 0.6, scooter: 2 },
     fast: { patrol: 1.6, cab: 7, cabSuv: 3, sedan: 30, suv: 26, black: 8, big: 10, van: 7, hatch: 6, minivan: 5, pickup: 4, sport: 3 }
   };
@@ -422,7 +422,7 @@
   X.want = function () { var f = G.focus, h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), n = A.many[RP.R && RP.R.qname || 'medium'] || 36; if (RP.touch) n = Math.min(n, 18); var a = X.district(f.x, f.z), r = X.rest(); if (r) d *= h > 5 && h < 10 ? 0.6 : r === 2 ? 0.85 : 0.95; if (r && a === 'finance') d *= 0.55; return Math.round(n * d * AREA[a] * X.density / 1.1); };
   function choose(p) {
     var a = X.district(p.X[0], p.Z[0]), m = X.MIX[p.e.kind === 'highway' || p.e.kind === 'deck' ? 'fast' : a], t = 0, k, h = hour(), r = X.rest(); var w = {};
-    for (k in m) if (kind(k)) { w[k] = m[k]; if ((k === 'bus' || k === 'tour') && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
+    for (k in m) if (kind(k) && !(RP.Cars && RP.Cars.has && !RP.Cars.has(kind(k)))) { w[k] = m[k]; if ((k === 'bus' || k === 'tour') && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
   }
   // is the spot on the screen? 0 not, 1 it is. Buildings hide what is behind them
   var cam = { x: 0, y: 1.7, z: 0, fx: 0, fz: -1, tan: 1.2, flat: false };
