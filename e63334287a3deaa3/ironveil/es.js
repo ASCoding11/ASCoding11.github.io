@@ -108,7 +108,7 @@
     'They know you are in the yard. Keep the wagons between you and them.': 'Saben que estás en la estación. Mantén los vagones entre ellos y tú.',
     'Machine gun at the engine end, right down that lane! Use the sleeper piles and the gaps.': '¡Ametralladora junto a la locomotora, justo en ese pasillo! Usa las pilas de traviesas y los huecos.',
     'All three are set. Now get clear of it: up on the coal stage by the north gate, all of you. Go!': 'Las tres están puestas. Ahora aléjense: todos arriba, a la carbonera junto a la puerta norte. ¡Vamos!',
-    'Heads down and look south. Any second now.': 'Agáchense y miren al sur. En cualquier momento.', 'The floodlights are out': 'Los focos se han apagado',
+    'Heads down and look south. Any second now.': 'Agáchense y miren al sur. En cualquier momento.', 'The floodlights are out': 'Reflectores apagados',
     'They are all running to the fire, and it is dark. Stay low along the north wall and walk out past them. The truck is behind the engine shed.': 'Todos corren hacia el fuego, y está oscuro. Ve agachado junto al muro norte y pasa sin que te vean. El camión está detrás del depósito de locomotoras.',
     'They have seen you! More of them at the south wall. Get to that truck!': '¡Te han visto! Vienen más por el muro sur. ¡Llega a ese camión!',
     'Climb the coal stage by the north gate': 'Sube a la carbonera junto a la puerta norte', 'Coal stage': 'Carbonera',
