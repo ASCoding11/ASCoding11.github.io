@@ -6,9 +6,10 @@
 (function () {
   'use strict';
   var T = THREE, M = SR.M, R = SR.R, Rig = SR.Rig, S = SR.Suit = {}, M4 = T.Matrix4;
-  S.LIVERY = [ // earned by finishing chapters: shell, trim, under-plates
-    { name: 'Gannet Ivory' }, { name: 'Lifeboat', shell: 0xe0561c, trim: 0xf1ead9, under: 0x141c2c }, { name: 'Deep Water', shell: 0x23474f, trim: 0xe9a93a, under: 0x0d1417 }, { name: 'Night Boat', shell: 0x22252b, trim: 0x7fd4e0, under: 0x0c0d10 }, { name: 'Salvage', shell: 0x9a6b3c, trim: 0xd9d2c0, under: 0x2b2019 }
+  S.LIVERY = [ // shell, trim, under-plates; ch: the chapter to finish for it, lamps: how many to keep on patrol. Pictures: assets/ui/paint<n>.webp
+    { name: 'Gannet Ivory' }, { name: 'Lifeboat', ch: 4, shell: 0xe0561c, trim: 0xf1ead9, under: 0x141c2c }, { name: 'Deep Water', ch: 5, shell: 0x23474f, trim: 0xe9a93a, under: 0x0d1417 }, { name: 'Night Boat', lamps: 6, shell: 0x22252b, trim: 0x7fd4e0, under: 0x0c0d10 }, { name: 'Salvage', lamps: 15, shell: 0x9a6b3c, trim: 0xd9d2c0, under: 0x2b2019 }
   ];
+  S.lamps = function () { var p = SR.save.best.patrol; return p && p.lamps || 0; }; S.open = function (i) { var l = S.LIVERY[i]; return !!l && (!l.ch || !!SR.save.done[l.ch]) && (!l.lamps || S.lamps() >= l.lamps); };
   // black iron, brass, leather; the wreck's sea green and one red patch are the only paint
   var KET = { 9: { c: 0x363b41, p: 4 }, 10: { c: 0x64291f, p: 4 }, 11: { c: 0x46301f, u: 0x23170f }, 12: { c: 0x84492e }, 0: { c: 0x33594f, r: .55, k: .15, u: 0x4a4744, w: 1, p: 4 }, 15: { c: 0xc9bfa4, r: .7, k: 0, w: 1 }, 6: { c: 0x0a0806, r: .08, m: .1 }, 7: { c: 0x3a1a08 } };
   S.material = function (name, opts) {

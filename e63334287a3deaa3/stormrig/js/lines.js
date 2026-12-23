@@ -8,6 +8,11 @@
   window.SR = window.SR || {};
   SR.LINES = {
     // ================================================================ 1 Wheal Sorrow
+    c1_f1: ['tern', 'Kit. That is a wall made of weather.'],
+    c1_f2: ['kit', 'I can see that.'],
+    c1_f3: ['tern', 'I only mention it because we are speeding up.'],
+    c1_f4: ['tern', 'Two gunboats underneath us. You do have a very large lamp, Kit.'],
+    c1_f5: ['tern', 'Lightning. Left, Kit. Kit, left!'],
     c1_01: ['fore', 'Up you get, lifeboat. Three days is plenty of lying down.'],
     c1_02: ['fore', 'That coil runs the Storm Engine, and it has stopped. You mend boats. So mend it.'],
     c1_03: ['kit', 'And then I go home?'],
@@ -276,4 +281,6 @@
     x_bko1: ['wr', 'That was Barry!'], x_bko2: ['wr', "It's just thrown Colin!"], x_bko3: ['wr', 'I want to go home!'], x_bko4: ['wr', 'Fall back!'],
     x_bsky1: ['wr', 'Up there! In the sky!'], x_bsky2: ['wr', 'Shoot it down!'], x_bsky3: ['wr', "It's behind us! How is it behind us?"]
   };
+  // the Spanish for the subtitles: js/es.js has it by id
+  if (window.SR_ES && window.BackRoomLang) { var es = {}; for (var id in SR.LINES) if (window.SR_ES[id]) es[SR.LINES[id][1]] = window.SR_ES[id]; window.BackRoomLang.add(es); }
 })();

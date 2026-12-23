@@ -20,10 +20,7 @@
     rocks: { name: 'The outer rocks', par: 60, from: [-288, 14, 8], p: [[150, 60, -380], [268, 34, -500], [384, 26, -566], [494, 22, -640], [462, 22, -756], [410, 26, -856], [330, 34, -990], [262, 30, -1140], [150, 34, -1218], [40, 30, -1140], [-16, 24, -990], [6, 36, -850], [-96, 28, -700], [-196, 22, -545], [-270, 24, -412], [-420, 19, -330], [-548, 26, -214], [-400, 36, -118], [-322, 40, -6]] }
   };
   function gatesOf(p) { return p.map(function (q, i) { var a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)]; return [q[0], q[1], q[2], Math.atan2(b[0] - a[0], b[2] - a[2])]; }); }
-  // paint, and the lamps it costs. The first is what the rig came in; the rest of the list is in js/suit.js
-  K.PAINT = [0, 4, 10, 18, 28];
   var best = function () { var b = SR.save.best = SR.save.best || {}; return b.patrol = b.patrol || { nights: 0, lamps: 0, most: 0, runs: {} }; };
-  K.lamps = function () { return best().lamps; };
 
   Lv.patrol = function () {
     var B = best(), num = B.nights, big = !!SR.save.done[5] && num % 3 === 2, night = plan(num), P, st = null, tr = null, now = -1, lamp = null, kept = [], list = [], gates = null, boats = [], ferry = null, mines = [], tower = [], strikes = K.strikes(), b = null, sky = 0, call = 0, safe = null, stat = { ko: 0, down: 0, runs: [] }, spot = null, calm = true, lampK = 0;
@@ -161,9 +158,9 @@
       now = night.length; R.weather('dawn', 14); L.storm = false; music('home', 3); yield 2.2; say('x_p15'); var c = vec(-332, 59, 130), p = P.pos, d = Math.hypot(p.x - c.x, p.z - c.z), n = d < 320 ? 0 : M.clamp(Math.round(d / 150), 2, 9), l = [], i, a; lamp = null;
       for (i = 1; i <= n; i++) { var k = i / (n + 1), y = M.lerp(Math.max(26, p.y * .6), 40, k); P0.set(M.lerp(p.x, c.x, k), y, M.lerp(p.z, c.z, k)); var g = W.floor(P0.x, 300, P0.z, {}); if (g && g.y > y - 14) P0.y = g.y + 18; l.push([P0.x, P0.y, P0.z]); } if (n) { a = Math.atan2(l[n - 1][0] - c.x, l[n - 1][2] - c.z); l.push([c.x + Math.sin(a) * 34, 58, c.z + Math.cos(a) * 34]); gates = K.gates(L, gatesOf(l), {}); goal('Follow the lights home', gates.at); yield function () { return near(c, 60) || gates.done; }; gates.off = true; }
       goal('Come in on the gallery', vec(c.x, 58.4, c.z), { near: 5 }); say('x_p16', { soft: 1 }); yield function () { return near(vec(c.x, 58.4, c.z), 9.5); }; goal(null); SR.Hud.extra = null;
-      var won = kept.filter(function (x) { return x > 0; }).length, was = B.lamps; B.nights++; B.lamps += won; B.most = Math.max(B.most, won); SR.writeSave(); var paint = K.PAINT.filter(function (x) { return x > was && x <= B.lamps; }).length ? K.PAINT.filter(function (x) { return x <= B.lamps; }).length - 1 : 0;
+      var won = kept.filter(function (x) { return x > 0; }).length; B.nights++; B.lamps += won; B.most = Math.max(B.most, won); SR.writeSave();
       yield* scene(function* () { P.god = true; SR.fade(1, .35); yield .4; put(DECK.x, DECK.y, DECK.z - .75, PI); P.frozen = true; P.face = PI; if (gates) { gates.end(); gates = null; } P.visor = 1; P.pose = 'stand'; follow(loc(3.6, 1.3, 5.4), loc(-1.4, 1.75, 5.9), function () { return P1.copy(P.cpos).setY(P.cpos.y + .45); }, 9, 38); SR.fade(0, .8); yield 1.6; yield say('x_p3'); yield 1.4; SR.fade(1, 1); yield 1.1; });
-      SR.fade(1, .02); P.frozen = true; P.god = true; yield .3; var rows = [['Lamps kept', won + ' / ' + night.length], ['Out cold, sunk or in pieces', stat.ko]]; stat.runs.forEach(function (r) { rows.push([r[0], r[1].toFixed(1) + ' s']); }); rows.push(['Times down', stat.down], ['Nights on patrol', B.nights], ['Lamps, all nights', B.lamps]); if (paint) rows.push(['New paint', SR.T(SR.Suit.LIVERY[paint].name)]); SR.Menu.done(rows);
+      SR.fade(1, .02); P.frozen = true; P.god = true; yield .3; var rows = [['Lamps kept', won + ' / ' + night.length], ['Out cold, sunk or in pieces', stat.ko]]; stat.runs.forEach(function (r) { rows.push([r[0], r[1].toFixed(1) + ' s']); }); rows.push(['Times down', stat.down], ['Nights on patrol', B.nights], ['Lamps, all nights', B.lamps]); SR.Menu.done(rows);
     }
 
     // down, and straight back up

@@ -25,12 +25,13 @@ window.SR_PREVIEW = true;
 <meta name="theme-color" content="#0a1013">
 <script>if (!window.SR_LOCKED) document.write('<script src="js/es.js"><\/script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap"><link rel="stylesheet" href="game.css">');</script>
 </head>
-<body>
+<body class="home boot">
 <div id="app" data-noi18n>
   <canvas id="view" tabindex="0" aria-label="Stormrig"></canvas>
   <div id="fade"></div>
   <div id="hud"></div>
   <div id="touch"></div>
+  <div id="home"></div>
   <div id="screens"></div>
   <div id="load" class="on"><small></small><b>Stormrig</b><u><i></i></u></div>
 </div>
@@ -42,7 +43,7 @@ if (window.SR_LOCKED) { document.getElementById('app').remove(); document.getEle
 else {
   /* Load order matters: three.js, the shared slow-computer helper, then one file per system (see DESIGN.md), the levels, and boot.js. */
   ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', '../autores.js'].concat(
-    ['core', 'render', 'world', 'mat', 'input', 'anim', 'rag', 'poses', 'chars', 'rig', 'suit', 'fx', 'water', 'cam', 'combat', 'props', 'foes', 'machine', 'use', 'foot', 'kettle', 'guard', 'bird', 'audio', 'hud', 'lines', 'story', 'main', 'menu', 'touch', 'build', 'suitup', 'hermit', 'breakwater', 'levels/mine', 'levels/boil', 'levels/coast', 'levels/harbour', 'levels/eye', 'levels/crown', 'levels/patrol', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
+    ['core', 'render', 'world', 'mat', 'input', 'anim', 'rag', 'poses', 'chars', 'rig', 'suit', 'fx', 'water', 'cam', 'combat', 'props', 'foes', 'machine', 'use', 'foot', 'kettle', 'guard', 'bird', 'audio', 'hud', 'lines', 'story', 'main', 'menu', 'touch', 'build', 'suitup', 'hermit', 'breakwater', 'levels/mine', 'levels/boil', 'levels/coast', 'levels/harbour', 'levels/eye', 'levels/crown', 'levels/patrol', 'levels/opening', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
   ).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
 }
 </script>
