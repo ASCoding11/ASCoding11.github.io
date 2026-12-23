@@ -169,6 +169,7 @@
       city/landmarks/eastsidedata
       city/landmarks/eastside
       city/landmarks/eastsidetowers
+      city/landmarks/eastside-own
       city/landmarks/mideast-corners
       city/landmarks/walls`,
 
