@@ -46,6 +46,18 @@
     var a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (i = 0; i < n; i++) { var s = W[i * 2] * u + W[i * 2 + 1] * v, t = -W[i * 2] * v + W[i * 2 + 1] * u; a = Math.min(a, s); b = Math.max(b, s); c = Math.min(c, t); d = Math.max(d, t); }
     if (Math.abs(A) / 2 > 0.95 * (b - a) * (d - c)) { var x = (a + b) / 2, z = (c + d) / 2; k.solids.push({ x: x * u - z * v, z: x * v + z * u, hx: (b - a) / 2, hz: (d - c) / 2, y0: y0, y1: y1, yaw: Math.atan2(-v, u), mat: 'stone', kind: 'building' }); return; }
     for (i = 0; i < n; i++) { j = (i + 1) % n; dx = W[j * 2] - W[i * 2]; dz = W[j * 2 + 1] - W[i * 2 + 1]; l = Math.hypot(dx, dz); if (l < 0.1) continue; var nx = dz / l, nz = -dx / l; if (V.inside(W, W[i * 2] + dx / 2 + nx * 0.05, W[i * 2 + 1] + dz / 2 + nz * 0.05)) { nx = -nx; nz = -nz; } k.solids.push({ x: W[i * 2] + dx / 2 - nx * 0.15, z: W[i * 2 + 1] + dz / 2 - nz * 0.15, hx: l / 2, hz: 0.15, y0: y0, y1: y1, yaw: Math.atan2(-nx, -nz), mat: 'stone', kind: 'building', face: true }); }
+    V.lid(k, W, u, v, y1);
+  };
+  // the roof of an outline that is no rectangle: flat boxes side by side, cut across at every corner (a slanting side in steps of half a metre, hidden by the walls)
+  V.lid = function (k, W, u, v, y1) {
+    var n = W.length / 2, S = [], T = [], i, j, e, out = []; for (i = 0; i < n; i++) { S.push(W[i * 2] * u + W[i * 2 + 1] * v); T.push(-W[i * 2] * v + W[i * 2 + 1] * u); }
+    function cross(t) { var r = []; for (i = 0; i < n; i++) { j = (i + 1) % n; if (T[i] > t !== T[j] > t) r.push(S[i] + (S[j] - S[i]) * (t - T[i]) / (T[j] - T[i])); } return r.sort(function (a, b) { return a - b; }); }
+    var C = T.slice().sort(function (a, b) { return a - b; }).filter(function (t, i, l) { return !i || t - l[i - 1] > 0.02; });
+    for (e = 0; e + 1 < C.length; e++) {
+      var t0 = C[e], t1 = C[e + 1], A = cross(t0 + 0.005), B = cross(t1 - 0.005), m = 0, q; for (i = 0; i < A.length && i < B.length; i++) m = Math.max(m, Math.abs(A[i] - B[i])); m = Math.max(1, Math.min(40, Math.ceil(m / 0.5)));
+      for (q = 0; q < m; q++) { var a = t0 + (t1 - t0) * q / m, b = t0 + (t1 - t0) * (q + 1) / m, X = cross((a + b) / 2), h; for (h = 0; h + 1 < X.length; h += 2) { var o = out.filter(function (o) { return Math.abs(o[3] - a) < 0.03 && Math.abs(o[0] - X[h]) < 0.12 && Math.abs(o[1] - X[h + 1]) < 0.12; })[0]; if (o) o[3] = b; else out.push([X[h], X[h + 1], a, b]); } }
+    }
+    out.forEach(function (o) { if (o[1] - o[0] < 0.3) return; var s = (o[0] + o[1]) / 2, t = (o[2] + o[3]) / 2; k.solids.push({ x: s * u - t * v, z: s * v + t * u, hx: (o[1] - o[0]) / 2, hz: (o[3] - o[2]) / 2, y0: y1 - 0.35, y1: y1, yaw: Math.atan2(-v, u), mat: 'stone', kind: 'building' }); });
   };
   V.inside = function (P, x, z) { var r = false, n = P.length / 2, i, j; for (i = 0, j = n - 1; i < n; j = i++) { var a = P[i * 2 + 1], b = P[j * 2 + 1]; if (a > z !== b > z && x < (P[j * 2] - P[i * 2]) * (z - a) / (b - a) + P[i * 2]) r = !r; } return r; };
   V.first = L.list.length; V.mine = function (o) { return !!o.hard; };
@@ -104,15 +116,25 @@
   V.rails = function (k, x0, x1, z, y, h, o) { o = o || {}; var s = o.s || 'vIron', n = Math.max(1, Math.round((x1 - x0) / (o.gap || 0.24))), i; k.quad([x0, y + h - 0.05, z], [x1, y + h - 0.05, z], [x1, y + h, z], [x0, y + h, z], s); k.quad([x1, y + h - 0.05, z], [x0, y + h - 0.05, z], [x0, y + h, z], [x1, y + h, z], s); for (i = 0; i <= n; i++) k.tube([[x0 + (x1 - x0) * i / n, y, z], [x0 + (x1 - x0) * i / n, y + h + (o.spike ? 0.12 : 0), z]], 0.014, 3, s); return k; };
   // a fence from one point of the frame to another
   V.fence = function (k, x0, z0, x1, z1, y, h, o) { o = o || {}; var s = o.s || 'vIron', l = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(l / (o.gap || 0.22))), i, r = o.r || 0.013; [y + 0.12, y + h * 0.9].forEach(function (Y) { k.tube([[x0, Y, z0], [x1, Y, z1]], 0.018, 3, s); }); for (i = 0; i <= n; i++) { var t = i / n, big = i % (o.post || 1e9) === 0; k.tube([[x0 + (x1 - x0) * t, y, z0 + (z1 - z0) * t], [x0 + (x1 - x0) * t, y + h + (big ? 0.15 : 0), z0 + (z1 - z0) * t]], big ? 0.04 : r, 3, s); } return k; };
+  // the shape js/escape.js climbs (RP.Escape.put; J.escape in fronts.js at the scale w / 3.9): every flight rises to the right, a hole over it, the drop ladder at the left, the ladder to the roof at the right.
+  // The drop ladder ends 2.4 m over the walk: in reach of a jump, over everybody's head.
+  // ys: the landings from the bottom up · o.s its paint · o.bars from bar to bar · o.cor where a cornice begins that the roof ladder must go round · o.ladder false: only to look at
   V.escape = function (k, x, w, ys, o) {
-    o = o || {}; var s = o.s || 'vIron', d = o.d || 1.0, x0 = x - w / 2, x1 = x + w / 2, i, j, p = { plain: true };
+    o = o || {}; var s = o.s || 'vIron', drop = Math.max(1, ys[0] - 2.55), q = w / 3.9, d = 1.05 * q, z0 = 0.62 * q, x0 = x - w / 2, x1 = x + w / 2, a = x0 + 0.45 * q, b = x1 - 0.55 * q, n = ys.length, i, j, p = { plain: true }, m = k.m;
+    function floor(u0, u1, v0, v1, y) { if (u1 - u0 < 0.05) return; k.quad([u0, y, v1], [u1, y, v1], [u1, y, v0], [u0, y, v0], 'vGrate', p); k.quad([u0, y - 0.04, v0], [u1, y - 0.04, v0], [u1, y - 0.04, v1], [u0, y - 0.04, v1], 'vGrate', p); }
+    function ladder(X, z, y0, y1, hook) { [-0.2, 0.2].forEach(function (e) { var t = [[X + e, y0, z], [X + e, y1, z]]; if (hook) t.push([X + e, y1 + 0.3, z - 0.1], [X + e, y1 + 0.35, z - 0.45]); k.tube(t, 0.018, 3, s); }); for (var r = y0 + 0.31; r < y1 - 0.05; r += 0.31) k.tube([[X - 0.2, r, z], [X + 0.2, r, z]], 0.012, 3, s); }
     ys.forEach(function (y, i) {
-      k.quad([x0, y, d], [x1, y, d], [x1, y, 0.05], [x0, y, 0.05], 'vGrate', p); k.quad([x0, y - 0.04, 0.05], [x1, y - 0.04, 0.05], [x1, y - 0.04, d], [x0, y - 0.04, d], 'vGrate', p); V.slab(k, x0, x1, y - 0.08, y, d, s, { top: false, z0: d - 0.04 });
-      [y + 0.45, y + 0.92].forEach(function (Y) { k.tube([[x0, Y, 0], [x0, Y, d], [x1, Y, d], [x1, Y, 0]], 0.02, 3, s); }); var n = Math.round(w / (o.bars || 0.3)); for (j = 0; j <= n; j++) k.tube([[x0 + w * j / n, y, d], [x0 + w * j / n, y + 0.92, d]], 0.012, 3, s);
-      [x0 + 0.2, x1 - 0.2].forEach(function (q) { k.tube([[q, y - 0.05, d - 0.1], [q, y - 0.7, 0.02]], 0.022, 3, s); });
-      if (i + 1 < ys.length) { var h = ys[i + 1] - y, f = i % 2 ? 1 : -1, a = x - f * (w / 2 - 0.6), b = a + f * Math.min(w - 1.2, h * 0.8); [0.16, 0.62].forEach(function (z) { k.quad([Math.min(a, b), f > 0 ? y : y + h, z], [Math.max(a, b), f > 0 ? y + h : y, z], [Math.max(a, b), (f > 0 ? y + h : y) + 0.2, z], [Math.min(a, b), (f > 0 ? y : y + h) + 0.2, z], s, { n: [0, 0, 1], plain: true }); }); for (j = 1; j < 11; j++) { var q = j / 11, X = a + (b - a) * q; k.quad([X - 0.1, y + h * q + 0.1, 0.62], [X + 0.1, y + h * q + 0.1, 0.62], [X + 0.1, y + h * q + 0.1, 0.16], [X - 0.1, y + h * q + 0.1, 0.16], s, p); } k.tube([[a, y + 0.95, 0.64], [b, y + h + 0.95, 0.64]], 0.016, 3, s); }
+      if (i) { var u = y - ys[i - 1], h0 = Math.min(x1 - 2.1 * q, a + (b - a) * Math.max(0, u - 1.85) / u - 0.25); floor(x0, x1, z0, d, y); floor(x0, h0, 0.05, z0, y); floor(b, x1, 0.05, z0, y); } else floor(x0, x1, 0.05, d, y);
+      V.slab(k, x0, x1, y - 0.08, y, d, s, { top: false, z0: d - 0.04 });
+      [y + 0.45, y + 0.92].forEach(function (Y) { k.tube([[x0, Y, 0], [x0, Y, d], [x1, Y, d], [x1, Y, 0]], 0.02, 3, s); }); var c = Math.round(w / (o.bars || 0.3)); for (j = 0; j <= c; j++) k.tube([[x0 + w * j / c, y, d], [x0 + w * j / c, y + 0.92, d]], 0.012, 3, s);
+      [x0 + 0.35 * q, x1 - 0.35 * q].forEach(function (e) { k.tube([[e, y - 0.05, d - 0.1], [e, y - 0.7, 0.02]], 0.022, 3, s); });
+      if (i + 1 < n) { var h = ys[i + 1] - y; [0.14 * q, 0.6 * q].forEach(function (z) { [1, -1].forEach(function (f) { var A = [a, y - 0.03, z], B = [b, y + h - 0.13, z], C = [b, y + h + 0.03, z], E = [a, y + 0.13, z]; k.poly(f > 0 ? [A, B, C, E] : [E, C, B, A], s, { n: [0, 0, f], plain: true }); }); });
+        for (j = 1; j < 11; j++) { var t = j / 11, X = a + (b - a) * t, Y = y + h * t; [1, -1].forEach(function (f) { var P = [[X - 0.1, Y, 0.6 * q], [X + 0.1, Y, 0.6 * q], [X + 0.1, Y, 0.14 * q], [X - 0.1, Y, 0.14 * q]]; if (f > 0) k.quad(P[0], P[1], P[2], P[3], s, p); else if (j % 2) k.quad(P[3], P[2], P[1], P[0], s, p); }); }
+        k.tube([[a, y + 0.88, z0], [b - 0.75 * q, y + h + 0.05, z0]], 0.016, 3, s); }
     });
-    if (o.ladder !== false) { var y = ys[0], X = x1 - 0.5; [-0.2, 0.2].forEach(function (q) { k.tube([[X + q, y - 1.9, d + 0.04], [X + q, y + 1.1, d + 0.04]], 0.018, 3, s); }); for (j = 0; j < 9; j++) k.tube([[X - 0.2, y - 1.8 + j * 0.32, d + 0.04], [X + 0.2, y - 1.8 + j * 0.32, d + 0.04]], 0.012, 3, s); } return k;
+    if (o.ladder === false) return k; ladder(x0 + 0.42 * q, d + 0.06, ys[0] - drop, ys[0] + 0.95); ladder(b, 0.16 * q, ys[n - 1], ys[n - 1] + 3.9, true);
+    if (n > 1 && RP.Escape && RP.Escape.put && m) RP.Escape.put({ x: m[0] + x * m[2], z: m[1] - x * m[3], yaw: Math.atan2(m[3], m[2]), w: w, drop: drop, cor: o.cor, Y: ys.map(function (y) { return y + (m[4] || 0); }), c: { vRed: 1053241, icreamP: 5921370 }[s] });
+    return k;
   };
   S('vGrate', { kind: 2, bay: 0, fh: 0.12, h: 0.05, mw: 0, wall: '#3a3c3b', sp: '#17191a', tex: 'stucco', grit: 0.2, e: 0 });
   // steps up to a door h above the walk. o.s: stone, o.run: one tread, o.rail: style of the railing (false: none), o.land: the landing's depth

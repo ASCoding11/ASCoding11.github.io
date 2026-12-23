@@ -392,5 +392,8 @@
 {"area": "downtown", "name": "90 West Street", "at": [395, 2, 5850, 65, 26]},
 {"area": "downtown", "name": "The green roof of 90 West Street", "at": [370, 75, 5880, 55, 2]},
 {"area": "tribeca", "name": "32 Sixth Avenue", "at": [585, 2, 4478, 55, 18]},
+{"area": "villages", "name": "The poets' cafe, East 3rd Street", "at": [2236, 1.7, 3310, 180, 10]},
+{"area": "villages", "name": "The squat museum, Avenue C", "at": [2312, 1.7, 2836, -58, 10]},
+{"area": "villages", "name": "The corner bar, 7th Street and Avenue B", "at": [2095, 1.7, 3006, -138, 10]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
