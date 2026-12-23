@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.177', title: 'Explore: walk around the University of Chicago in 3D', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Walk around UChicago', href: '/explore/chicago/'}, items: [
+      'The second real place to explore: about 800 buildings and 4,700 trees, each where it really stands.',
+      '21 sights to find, from the gargoyles of Cobb Gate to Robie House and the spot of the first nuclear chain reaction.',
+      'Princeton looks better too: tree trunks and statues catch the light properly, and picking a sight on the map always shows its own story.']},
+    {date: '2026-12-23', version: '2.176', title: 'Deepword: a year of new questions', kind: 'feature',
+     cover: 'A year of questions', tags: ['Deepword'], items: [
+      '2,052 new questions, so no Daily Dive question comes back in all of 2027.',
+      'Most open questions take hundreds of right answers, and 746 of the new ones take 1,000 or more.',
+      'Special dates get up to three questions that fit the day. The rest are for everyone.']},
     {date: '2026-12-23', version: '2.175.3', title: 'Intro film: a bigger, heavier tiger', kind: 'fix',
      items: [
       'The tiger in the intro film is rebuilt: a broad head, thick neck, deep chest and heavy paws.',
