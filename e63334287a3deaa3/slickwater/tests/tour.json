@@ -446,5 +446,6 @@
 {"area": "downtown", "name": "Church Street at Vesey Street", "at": [640, 1.7, 5475, 35, 28]},
 {"area": "downtown", "name": "Lawns on the roofs of Barclay Street", "at": [560, 110, 5400, 310, -30]},
 {"area": "downtown", "name": "Stone Street under its strings of lights", "at": [1041, 1.7, 6239, 22, 8]},
+{"area": "downtown", "name": "One York Street, glass between two old lofts", "at": [530, 1.7, 4350, 245, 22]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
