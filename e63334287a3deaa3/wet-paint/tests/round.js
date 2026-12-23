@@ -48,7 +48,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     }
     return out;
   });
-  ok(c.looks.length >= 4 && c.looks.every(l => l[2] && l[3]), 'witnesses know what every visitor wears (LOOKS in js/heist.js against js/cast.js)', c.looks); ok(c.seen.length >= 6 && !c.bad.length, c.seen.length + ' clues, each about a thief who was there', c); ok(c.told === c.seen.length, 'and told when you walk up', c);
+  ok(c.looks.length === 3 && c.looks.every(l => l[2] && l[3]), 'three sorts of visitor, and witnesses know what each wears (LOOKS in js/heist.js against js/cast.js)', c.looks); ok(c.seen.length >= 6 && !c.bad.length, c.seen.length + ' clues, each about a thief who was there', c); ok(c.told === c.seen.length, 'and told when you walk up', c);
   ok(r.fit >= 36 && !r.cant.length, r.fit + ' paintings on offer, every one can be sketched', r.cant); ok(r.chase.run[0] === 'chase', 'running past a guard gets you chased', r.chase); ok(r.chase.staff[0] === 'chase', 'so does being in a staff room', r.chase); ok(r.chase.walk[0] !== 'chase', 'a stroll does not', r.chase);
   ok(r.waits.length === 5 && r.waits.every(w => w[1] < 5), 'whoever stands at your painting moves on: ' + r.waits.map(w => w[1] + ' s').join(', '), r.waits);
   ok(r.caught[0] === r.caught[1] - 1 && r.caught[2], 'caught: one arrest fewer, and locked in', r.caught); ok(r.free, 'the lock can be picked', r); ok(r.swapped.every(s => s === 3), 'all three can be swapped', r.swapped); ok(r.end === 'away', 'and carried out', r.end); ok(!errors.length, 'no errors', errors);

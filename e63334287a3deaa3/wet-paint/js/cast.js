@@ -1,8 +1,8 @@
 /*
- * Wet Paint: the cast (WP.CAST). Four visitors and two guards, all boys, everyone in the museum. Each one is the base body
- * (basebody.js) with its own colours, face, hair, clothes and walk. The visitors wear plain clothes: a tee, a hoodie, a jumper. The four visitors are a fixed set: every museum, every
- * day, is full of a dozen exact doubles of each, and a thief is one more copy: only what they do gives them away.
- * Don't add a fifth lightly: the fewer looks there are, the better everybody hides. (Six spares are in sparecast.js.)
+ * Wet Paint: the cast (WP.CAST). Three visitors and two guards, all boys, everyone in the museum. Each one is the base body
+ * (basebody.js) with its own colours, face, hair, clothes and walk. The visitors wear plain clothes: a blue tee, a red hoodie, a white tee. The three visitors are a fixed set: every museum, every
+ * day, is full of exact doubles of each, about nineteen, and a thief is one more copy: only what they do gives them away.
+ * Never more than three (owner decision): the fewer looks there are, the better everybody hides. (Six spares are in sparecast.js.)
  *
  *   WP.CAST                       the list, in line-up order: { id, name, role: 'visitor' | 'guard', tag, bio, walk, look, es, make() }
  *   WP.castMember(id, wear)       a full description for WP.Figure.create(), on the body shape saved on basebody.html.
@@ -38,7 +38,7 @@
     yellow: '#f6c52e', yellowDark: '#d9a51c', navy: '#2d3f6b', pink: '#f3a6b4', pinkPale: '#fbdfe0', flour: '#fffdf6', grey: '#8b8d97', greyDark: '#6d6f7a',
     tartan: '#b5303c', lilac: '#b7a0dc', lilacDark: '#967cc2', rose: '#e86a86', silver: '#d3d6dd', rubber: '#26282e', brown: '#4d3222', shirt: '#c6dae8', night: '#333947', nightDark: '#22262f', moss: '#6d7a45', mossDark: '#4b5631', earth: '#7d6547', sand: '#bfae80', jade: '#1e8a6e', jadeDark: '#14604c', chestnut: '#8a4a28', ginger: '#c96a2c', raven: '#231f29', copper: '#a8432a',
     royal: '#2f6bd3', royalDark: '#2558b3', cape: '#d8342f', capeDark: '#a82427', sun: '#f4bf32',
-    sky: '#58a9e8', jeans: '#3f5f94', jeansDark: '#324d7a', tomato: '#dc4f4a', tomatoDark: '#b93d3c', charcoal: '#474b57', leaf: '#4fa56b', leafDark: '#3d8755', chino: '#cdb68d', chinoDark: '#b39b71', chalk: '#f5f5f2', marl: '#c9ced6', harbour: '#34466f', trainer: '#fbfaf6', sole: '#e3e1da', hazel: '#8a5a35', soot: '#2a2528', carrot: '#c8642f'
+    sky: '#58a9e8', jeans: '#3f5f94', jeansDark: '#324d7a', tomato: '#dc4f4a', tomatoDark: '#b93d3c', charcoal: '#474b57', chalk: '#f5f5f2', marl: '#c9ced6', harbour: '#34466f', trainer: '#fbfaf6', sole: '#e3e1da', hazel: '#8a5a35', soot: '#2a2528'
   };
   WP.CASTPAL = C;
 
@@ -157,7 +157,7 @@
   var CAST = WP.CAST = [];
   function add(id, name, role, words, es, make) { CAST.push({ id: id, name: name, role: role, tag: words[0], bio: words[1], walk: words[2], look: words[3], es: { tag: es[0], bio: es[1], walk: es[2], look: es[3] }, make: make }); }
 
-  // ---- four visitors in plain clothes
+  // ---- three visitors in plain clothes
   add('milo', 'Milo', 'visitor',
     ['Blue tee, jeans', 'Came in to get out of the rain. It stopped an hour ago and he is still here.', 'An easy stroll.', 'A hand to his chin, head on one side.'],
     ['Camiseta azul, vaqueros', 'Entró para escapar de la lluvia. Paró hace una hora y ahí sigue.', 'Un paseo tranquilo.', 'La mano en la barbilla, la cabeza ladeada.'],
@@ -193,24 +193,6 @@
           curls(X, { front: 0.105, side: 0.03, back: -0.07, pad: 0.014, lump: 0.03 }, C.soot);
         },
         gait: { cadence: 1.55, stride: 0.52, sway: 0.03, twist: 0.16, armSwing: 0.55, admire: 'heels', smile: 0.5, toe: 0.2 }
-      };
-    });
-
-  add('theo', 'Theo', 'visitor',
-    ['Green jumper, glasses', 'Reads every label from start to finish, then reads the fire notice.', 'Small, tidy steps.', 'Leans in close to see the brushwork.'],
-    ['Jersey verde, gafas', 'Lee cada cartela de principio a fin y luego lee el aviso de incendios.', 'Pasos cortos y ordenados.', 'Se acerca mucho para ver las pinceladas.'],
-    function () {
-      return {
-        shape: { height: -0.015 }, skin: '#f7d3b8', hair: C.carrot, colors: { top: C.leaf, bottom: C.chino, sleeve: C.leaf, leg: C.chino },
-        build: { trouser: 1, trouserR: 0.006, cloth: 0.014, arm: { sleeve: 0.98, cuff: 0.01 }, shoe: { color: C.leather, sole: C.brown } },
-        face: { eyeR: 1.8, eyeX: 0.071, brow: [0.046, 0.008, -0.006], arch: 0.008, grin: 0.02, browY: 0.079, nose: { kind: 'ball', r: 0.02 }, noseY: -0.044, mouthY: -0.084, mouthW: 0.066, blush: '#f5b098', ear: 1 },
-        paint: { torso: wearTrousers(C.chino), arm: function (P) { P.band(P.s(0.98), P.s(0.89), C.leafDark); }, leg: function (P) { P.band(0, 0.08, C.chinoDark); } },
-        extras: function (X) {
-          tee(X, { color: C.leaf, y0: 0.355, pad: 0.015, loose: 0.007, rib: C.leafDark }); collar(X, 0.017, C.leafDark);
-          crop(X, { front: 0.12, part: -0.012, side: 0.02, back: -0.075, pad: 0.018, swell: [[0.1, 0.155, 0.7, 0.05, 0.04]], lock: 0.004, locks: 7 }, C.carrot);
-          specs(X, { rx: 0.047, ry: 0.045, r: 0.0058, color: '#3a3440', pad: 0.016 });
-        },
-        gait: { cadence: 1.85, stride: 0.46, sway: 0.018, admire: 'lean', smile: 0.45, toe: 0.12 }
       };
     });
 
