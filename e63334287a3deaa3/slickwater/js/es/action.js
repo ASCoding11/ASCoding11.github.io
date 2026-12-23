@@ -136,6 +136,7 @@
     'Radio': 'Radio',
     'Guard': 'Guardia',
     'Response': 'Respuesta',
+    'Hold your breath: the scope stays still': 'Aguanta la respiración: la mira no se mueve',
     'Marksman': 'Tirador',
     'Robber': 'Ladrón',
     'Big Robber': 'Ladrón grande'

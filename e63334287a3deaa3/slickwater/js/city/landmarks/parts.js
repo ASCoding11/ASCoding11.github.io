@@ -26,7 +26,7 @@
   };
   // a pediment on the front plane z: w wide, h high, standing out by d
   K.pediment = function (x, y, z, w, h, d, s, back) {
-    var a = w / 2, t = 0.28 * Math.sqrt(h), self = this; this.poly([[x - a, y, z], [x + a, y, z], [x, y + h, z]], back || s);
+    var a = w / 2, t = 0.28 * Math.sqrt(h), self = this; this.poly([[x - a - d, y, z], [x + a + d, y, z], [x, y + h + d * h / a, z]], back || s);   // (as wide as the slopes in front of it, or the sky shows between)
     var rake = function (q) { var n = [q * h, a], l = Math.hypot(n[0], n[1]), ux = q * n[0] / l * 1, uy = n[1] / l; ux = q * h / l; var p = [[x + q * (a + d), y], [x, y + h + d * h / a]], P = p.map(function (c) { return [c[0] + ux * t, c[1] + uy * t]; }); var f = z + d;
       var A = q > 0 ? [p[0], P[0], P[1], p[1]] : [p[1], P[1], P[0], p[0]]; self.poly(A.map(function (c) { return [c[0], c[1], f]; }), s, { n: [0, 0, 1] });
       self.poly([[P[0][0], P[0][1], f], [P[1][0], P[1][1], f], [P[1][0], P[1][1], z - 0.6], [P[0][0], P[0][1], z - 0.6]], s, { n: [ux, uy, 0] }); self.poly([[p[0][0], p[0][1], f], [p[1][0], p[1][1], f], [p[1][0], p[1][1], z], [p[0][0], p[0][1], z]], s, { n: [-ux, -uy, 0] }); };

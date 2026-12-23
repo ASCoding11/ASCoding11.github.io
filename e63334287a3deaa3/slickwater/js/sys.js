@@ -8,7 +8,7 @@
 
   // ------------------------------------------------------------------ systems
   // RP.sys.add('props', { order, load, init, start, clear, step, frame }); every function is optional.
-  //   load()             before the title: a Promise for what must be there (files)
+  //   load()             before the title: a Promise for what must be there (files). What can wait goes to RP.sys.later (below)
   //   init()             once, when everything is loaded and the renderer runs
   //   start(how)         a game begins or goes on: RP.G.player exists. how: 'new' | 'load' | 'retry' | 'mission'
   //   clear()            take away everything you put in for the game that ends
@@ -35,9 +35,24 @@
   S.cost = function (reset) { var s = L.filter(function (o) { return o.ms > 0.02 || o.max > 1; }).map(function (o) { return o.name + ' ' + (o.ms || 0).toFixed(1) + '/' + (o.max || 0).toFixed(1); }).join('  '); if (reset) L.forEach(function (o) { o.max = 0; }); return s; };
   // (S.boot(): what took long before the title: 'city load 900, streets init 120 …', ms)
   S.boot = function () { var l = []; L.forEach(function (o) { if (o.loadMs > 40) l.push([o.loadMs, o.name + ' load']); if (o.initMs > 15) l.push([o.initMs, o.name + ' init']); }); return l.sort(function (a, b) { return b[0] - a[0]; }).map(function (q) { return q[1] + ' ' + Math.round(q[0]); }).join(', '); };
-  S.load = function (tell) {
-    var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; var t = performance.now(); return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { o.loadMs = performance.now() - t; k++; if (tell) tell(k / n); }); }));
+  // (tell(share) as it goes on; wait: false leaves what is for later to S.rest(), which only the game itself does)
+  S.load = function (tell, wait) {
+    var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; var t = performance.now(); return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { o.loadMs = performance.now() - t; k++; if (tell) tell(k / n); }); })).then(function () { return wait === false ? null : S.rest(); });
   };
+
+  // What nobody misses in the first minute comes after the title: S.later('buses', fn, rank) in your load(). fn() gives a Promise; they run one after the
+  // other, lowest rank first (50), so they never take the line away from the streets. Until yours is through, do with what you have. It gives a Promise that
+  // is through when yours is; S.need('buses') moves it to the front (a mission that cannot begin without). Tests and test pages get everything before they start.
+  var Q = [], busy = false, open = false, idle = [];
+  S.later = function (name, fn, rank) { var j = { name: name, fn: fn, rank: rank == null ? 50 : rank }; j.p = new Promise(function (ok) { j.ok = ok; }); Q.push(j); S.late[name] = j; if (open) next(); return j.p; };
+  S.late = {};
+  S.need = function (name) { var j = S.late[name]; if (!j) return Promise.resolve(); j.rank = -1; return j.p; };
+  S.rest = function () { open = true; return new Promise(function (ok) { idle.push(ok); next(); }); };
+  function next() {
+    if (busy) return; if (!Q.length) { idle.splice(0).forEach(function (f) { f(); }); return; }
+    Q.sort(function (a, b) { return a.rank - b.rank; }); var j = Q.shift(), t = performance.now(); busy = true;
+    Promise.resolve().then(j.fn).catch(function (e) { console.error('[later: ' + j.name + ']', e); }).then(function () { j.ms = performance.now() - t; j.done = true; busy = false; j.ok(); next(); });
+  }
 
   // ------------------------------------------------------------------ saves
   // RP.part('garage', { owned: [] }): your own corner of the save (RP.save.garage), filled in with what is missing. Write it with
