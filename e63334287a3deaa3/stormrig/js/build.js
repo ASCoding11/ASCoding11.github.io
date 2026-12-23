@@ -20,7 +20,7 @@
   function midOf(d) { return d.midV || (d.midV = Array.isArray(d.mid) ? new V3().fromArray(d.mid) : d.mid.clone()); }
   B.statue = function (name, x, y, z, yaw, o) {
     o = o || {}; var a = SR.Chars.spawn('kitsuit', {}), s = SR.Suit.wear(a, name, { livery: SR.save.livery }), st = { actor: a, suit: s, by: s.rig.by, fx: [], pos: new V3(x, y, z) }; a.noHabits = true; a.noFootIK = true; SR.R.scene.add(a.root); a.root.position.set(x, y, z); a.root.rotation.y = yaw || 0; a.isPlayer = true; s.want.visor = 0;
-    a.root.traverse(function (m) { if (m.isMesh && !s.rig.meshes.includes(m)) { m.userData.body = 1; m.visible = !!o.body && !!m.userData.lods[0]; } }); st.bodyOn = !!o.body; st.body = function (on) { st.bodyOn = on; a.root.traverse(function (m) { if (m.userData.body) m.visible = on && !!m.userData.lods[0]; }); };
+    a.root.traverse(function (m) { if (m.isMesh && !s.rig.meshes.includes(m)) { m.userData.body = 1; } }); st.body = function (on) { st.bodyOn = on; a.root.traverse(function (m) { if (m.userData.body) { m.userData.off = !on; m.visible = on && !!m.userData.lods[0]; } }); }; st.body(!!o.body);
     // Kit's own feet, until both boots are on and home
     var boots = ['boot_l', 'boot_r', 'toe_l', 'toe_r'].map(function (n) { return s.rig.by[n]; }).filter(Boolean); function shod() { return boots.every(function (p) { return p.on && p.scale > .99 && p.pos.lengthSq() < 1e-5; }); }
     a.layer('stand', { pose: SR.Poses.P.stand || SR.Poses.P.bench, rate: 9 }).to = o.pose === false ? 0 : 1;

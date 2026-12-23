@@ -37,16 +37,17 @@
 
     var In;
     P.step = function (dt) {
-      In = SR.In; var ctl = !P.frozen && !P.dead && S.stun <= 0 && !G.cine, mx = ctl ? In.move.x : 0, my = ctl ? In.move.y : 0, on = function (a) { return ctl && In.down(a); }, hit = function (a) { return ctl && In.pressed(a); }; if (P.auto) { mx = P.auto.x || 0; my = P.auto.y || 0; on = function (a) { return !!P.auto[a]; }; }
+      In = SR.In; var ctl = !P.frozen && !P.dead && S.stun <= 0 && !G.cine, mx = ctl ? In.move.x : 0, my = ctl ? In.move.y : 0, on = function (a) { return ctl && In.down(a); }, hit = function (a) { return ctl && In.pressed(a); }, ask = function (a) { if (!ctl || !In.want(a)) return false; In.spend(a); return true; }; if (P.frozen || P.dead || G.cine) { In.forget(); S.next = 0; } if (P.auto) { mx = P.auto.x || 0; my = P.auto.y || 0; on = function (a) { return !!P.auto[a]; }; }
       P.pp.copy(P.pos); S.bob += dt; S.stun -= dt; P.safe -= dt; S.hookCool -= dt; S.comboT -= dt; S.kick += dt; S.landT += dt; P.hurtT += dt; if (!P.dead) { gain(TK.steamRegen / 100 * dt * (S.chg > 0 ? 0 : 1)); if (P.hurtT > 4) P.hp = Math.min(P.hpMax, P.hp + 18 * dt); } P.heat = Math.max(0, P.heat - dt * (S.jam > 0 ? .55 : .34)); if (S.jam > 0 && P.heat <= 0) S.jam = 0;
       if (SR.Use && ctl) SR.Use.step(dt, P); C.sight(P); var cy = Cam.yaw, sn = Math.sin(cy), cs = Math.cos(cy); v0.set(sn * my - cs * mx, 0, cs * my + sn * mx); if (P.auto && P.auto.to) { v0.set(P.auto.to.x - P.pos.x, 0, P.auto.to.z - P.pos.z); if (v0.length() < .3) v0.set(0, 0, 0); else v0.normalize(); } var wx = v0.x, wz = v0.z, wl = Math.min(1, v0.length()), busy = S.boil > 0 || S.slam > 0;
-      // ---- the ram
-      if (S.pun) stepPunch(dt); else if (on('fire') && P.can.punch && !busy && S.chg <= 0 && !(S.hook && S.hook.m === 'pull')) punch();
+      // ---- the ram: held, one blow after another; clicked, one for every click, up to two waiting their turn
+      if (hit('fire')) { S.next = Math.min(2, (S.next || 0) + 1); S.nextT = 1.15; } if ((S.nextT = (S.nextT || 0) - dt) <= 0) S.next = 0;
+      if (S.pun) stepPunch(dt); else if ((on('fire') || S.next > 0) && P.can.punch && !busy && S.chg <= 0 && !(S.hook && S.hook.m === 'pull')) { S.next = Math.max(0, S.next - 1); punch(); }
       // ---- rivets, from the left fist
-      var riv = on('aim') && P.can.rivet && !busy && S.chg <= 0 && !S.pun && !S.hook; S.armW = M.approach(S.armW, riv || S.hook ? 1 : 0, riv || S.hook ? 7 : 4, dt); S.rivT -= dt; if (riv && S.armW > .7 && S.rivT <= 0 && S.jam <= 0) rivet();
-      if (hit('sprat') && P.can.hook && S.hookCool <= 0 && !S.hook && !busy) throwHook(); if (S.hook) stepHook(dt);
-      if (hit('beam') && P.can.boil && !busy) { if (spend(TK.boil / 100)) { S.boil = .001; S.boiled = false; S.chg = 0; A().play('boilUp'); } } if (S.boil > 0) { S.boil += dt; if (!S.boiled && S.boil > .42) { S.boiled = true; boilOver(); } if (S.boil > 1.0) S.boil = 0; }
-      if (hit('melee') && P.can.slam && !busy) { S.slam = .001; S.slamDone = false; S.chg = 0; if (S.air) { P.vel.y = -16; S.fall = -16; } A().play('whoosh', { rate: .7 }); } if (S.slam > 0) { S.slam += dt; if (!S.slamDone && (S.air ? false : S.slam > .36)) { S.slamDone = true; slam(1); } if (S.slam > .95 && !S.air) S.slam = 0; }
+      if (hit('aim')) S.tap = .4; S.tap = Math.max(0, (S.tap || 0) - dt); var riv = (on('aim') || S.tap > 0) && P.can.rivet && !busy && S.chg <= 0 && !S.pun && !S.hook; S.armW = M.approach(S.armW, riv || S.hook ? 1 : 0, riv || S.hook ? 7 : 4, dt); S.rivT -= dt; if (riv && S.armW > .7 && S.rivT <= 0 && S.jam <= 0) { S.tap = 0; rivet(); }
+      if (P.can.hook && S.hookCool <= 0 && !S.hook && !busy && ask('sprat')) throwHook(); if (S.hook) stepHook(dt);
+      if (P.can.boil && !busy && ask('beam')) { if (spend(TK.boil / 100)) { S.boil = .001; S.boiled = false; S.chg = 0; A().play('boilUp'); } } if (S.boil > 0) { S.boil += dt; if (!S.boiled && S.boil > .42) { S.boiled = true; boilOver(); } if (S.boil > 1.0) S.boil = 0; }
+      if (P.can.slam && !busy && ask('melee')) { S.slam = .001; S.slamDone = false; S.chg = 0; if (S.air) { P.vel.y = -16; S.fall = -16; } A().play('whoosh', { rate: .7 }); } if (S.slam > 0) { S.slam += dt; if (!S.slamDone && (S.air ? false : S.slam > .36)) { S.slamDone = true; slam(1); } if (S.slam > .95 && !S.air) S.slam = 0; }
       // ---- the charge: shoulder down, and through whatever is there
       if (S.chg <= 0 && on('sprint') && my > .3 && P.can.charge && !busy && !S.pun && !S.air && !S.hook && !S.chgHold && !S.wall) { if (P.steam > .08) { S.chg = .001; S.chgHold = true; P.yaw = Cam.yaw; A().play('whistle'); steamOut(P.cpos.x, P.cpos.y + .7, P.cpos.z, 0, 5, 0, 8, 1); } } if (!on('sprint')) { S.chgHold = false; if (S.chg > .25) S.chg = 0; } if (S.wall && !(P.auto ? P.auto.sprint : In.down('sprint'))) S.wall = false;
       if (S.chg > 0) { S.chg += dt; P.steam -= TK.chargeCost / 100 * dt; if (P.steam <= 0) { P.steam = 0; S.chg = 0; } }

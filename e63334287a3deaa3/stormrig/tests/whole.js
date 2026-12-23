@@ -4,9 +4,10 @@
 //   PHONE=1 plays on a phone's screen held sideways (PHONE=390x844: upright), with the touch buttons up
 //   KILL=1 knocks the player out three seconds after every new goal: does every one of them bring the player back?
 //   HOOK=file.js loads a script of your own into the page first (to count or to log something)
+//   OPEN=1 with the flight that opens a new game, before chapter 1
 //   DIFF=easy|hard, FLASH=0 (no flashes) and, with 'patrol' for the chapters, NIGHT=3 (every third night the Breakwater is out again)
 // 1 to 5 takes two or three minutes for about half an hour of play. It prints a line whenever the goal or the save point changes, STUCK
-// (and stops) when nothing has changed for a few minutes of play, and at each end card its text and what is held in memory: the texture
+// (and stops) when nothing has changed for a few minutes of play, SHOWS when something that is meant to be hidden can be seen, and at each end card its text and what is held in memory: the texture
 // count should not climb from chapter to chapter.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [, , A = 1, Z = 5, Q = 'low', SKIP = 1, OUT = require('os').tmpdir()] = process.argv, ORIGIN = 'http://127.0.0.1:' + (process.env.PORT || 8000), t0 = Date.now();
@@ -20,7 +21,8 @@ const clock = () => {
   window.__play = t => {
     let i, n = t * 60 | 0; R.draw = quiet;
     for (i = 0; i < n && !SR.Menu.at && SR.G.running; i++) { if (window.__bot) __bot(1 / 60); if (window.__kill) __kill(1 / 60); SR.In.update(1 / 60); SR.Main.tick(1 / 60); }
-    R.draw = draw; return i / 60;
+    R.draw = draw; const out = new Set(); R.scene.traverseVisible(o => { if (o.isMesh && o.userData.off) out.add(o.name || o.type); }); if (out.size) console.warn('SHOWS, and should be hidden: ' + [...out].slice(0, 6).join(', '));
+    return i / 60;
   };
   window.__look = () => { R.draw = draw; SR.Main.tick(1 / 600); };
 };
@@ -28,7 +30,7 @@ const clock = () => {
 const player = () => {
   window.__bot = dt => {
     const P = SR.G.player, id = SR.Menu.id, as = k => { window.Pil = __p[k]; return __b[k](dt); };
-    if (id === 'patrol') return as('patrol'); if (id >= 4) return as('ch' + id); if (id === 3 && !SR.Build.cur && P && P.kind === 'bird') return as('ch3');
+    if (id === 'patrol' || id === 1 && P && P.kind === 'bird') return as('patrol'); if (id >= 4) return as('ch' + id); if (id === 3 && !SR.Build.cur && P && P.kind === 'bird') return as('ch3');
     Bot.pilot = id === 2 ? 0 : 1; Bot.war = Bot.march = id === 2; return __b.foot(dt);
   };
 };
@@ -51,7 +53,7 @@ const state = () => {
 
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--mute-audio', '--enable-precise-memory-info', '--js-flags=--expose-gc'] });
-  const save = { v: 1, ch: +A || 5, done: {}, best: { open: 1 }, livery: 0, cpc: 0, cp: 0 }; for (let i = 1; i < (+A || 6); i++) save.done[i] = { t: 600 };   // best.open: without the opening
+  const save = { v: 1, ch: +A || 5, done: {}, best: process.env.OPEN ? {} : { open: 1 }, livery: 0, cpc: 0, cp: 0 }; for (let i = 1; i < (+A || 6); i++) save.done[i] = { t: 600 };   // best.open: without the opening
   if (process.env.NIGHT) save.best.patrol = { nights: process.env.NIGHT - 1, lamps: 0, most: 0, runs: {} }; const set = { difficulty: process.env.DIFF || 'normal', flashes: process.env.FLASH !== '0' };
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: !!PHONE, isMobile: !!PHONE, storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: 'stormrig:save', value: JSON.stringify(save) }, { name: 'stormrig:settings', value: JSON.stringify(set) }] }] } }), page = await ctx.newPage(); let said = 0;
   page.on('console', m => { if (m.type() !== 'log' && !/GL Driver Message|experimental SIMD|Failed to load resource/.test(m.text()) && said++ < (process.env.HOOK ? 900 : 60)) say('  ', m.text().slice(0, 500)); });

@@ -10,6 +10,7 @@
   document.addEventListener('visibilitychange', function () { if (SR.Audio.ok) SR.Audio.hold(document.hidden || SR.G.paused && SR.Menu.at === 'pause'); });
   window.addEventListener('error', function (e) { __sr.err = (e.error && e.error.stack) || e.message; });
   new Promise(function (ok, no) { new T3.TextureLoader().load('assets/fx/atlas.webp?v=' + SR.ASSET_V, ok, undefined, no); }).then(function (t) {
-    SR.FX.init(t); var ch = q.get('ch'); __sr.ready = true; if (ch && (SR.Levels[ch] || SR.Levels[+ch])) return SR.Menu.play(+ch || ch, +q.get('cp') || 0); SR.Menu.title();
+    SR.FX.init(t); var ch = q.get('ch'); __sr.ready = true; SR.Main.go();   // (the title needs the loop too: Esc, and a pad)
+    if (ch && (SR.Levels[ch] || SR.Levels[+ch])) return SR.Menu.play(+ch || ch, +q.get('cp') || 0); SR.Menu.title();
   }).catch(fail);
 })();

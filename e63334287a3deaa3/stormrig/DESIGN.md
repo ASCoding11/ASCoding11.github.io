@@ -113,6 +113,11 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Voices come first.** While somebody speaks, effects, music and weather go down (`A.frame` in audio.js) and `dip` takes a wide bite out of them round
   1.9 kHz, where words are made out. Measured on recordings of whole chapters, every line is to be 3 dB or more above everything else together.
 * Everything a scene sets inside `scene(...)` must also hold when the player skips it: set the final state again after it.
+* **A press is never lost.** The fighting code does not ask "was this pressed in this step" but `SR.In.want(action)`: pressed within the last .3 s and not
+  used yet (`spend` when it is used, `forget` when somebody is knocked out or a scene begins). A click shorter than the arm's rise still fires one bolt,
+  and the Kettle remembers two blows on top of the one it is in the middle of, so three quick clicks are the whole combination.
+* **Esc is answered in one place** (`pauseKey` in menu.js), as are P and the pad's Start: play → pause → play, and one page back everywhere else. After an
+  Esc a browser only gives the mouse back to a click, so going on from the pause that way asks for one ("Click to go on").
 
 ## Rules the game plays by
 
@@ -141,18 +146,23 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   and not at its boiler (`lift` in cam.js). Eight feelers round the way back tell it that a corner is coming, so it draws in before the view is cut off,
   and goes out again gently. It never goes through a wall. In whole runs of chapter 2 it was close up 7% of the time (28% before) and jumped about half
   as often. `tests/camera.js` measures it; run it after touching cam.js.
+* **What stands in front of you gives way.** Posts, loose boards and beams do not stop the camera, so they can end up before the lens. Whatever is between the
+  eye and the hero opens in a fine pattern of dots, as wide as the hero, never the floor (`R.giveWay` in render.js, in the mine's materials and in
+  those of the machines in `GIVES`, machine.js). In whole runs of chapters 1 and 2 at least half of the hero could be seen at every moment.
 * **The Kettle goes through things.** A charge starts where the camera looks. Whatever takes away nearly half of its speed is a crash (kettle.js), at any
   angle: dust and stone, the suit thrown back on its heels, and Shift has to be let go before the next one. Timber does not stop it.
 * **Wood breaks into its own boards.** Every wooden box in the mine the size of a crate can be smashed by a charge, a ram, a slam, a blast or the Hermit
   ("things that break" in boil.js). There is no second set of models: the corners of the crate's own triangles say which board each one belongs to, up to
   fifteen of those become loose things (`SR.Foes.toss`), and the rest is taken out of the cell's mesh. Where a crate stood, the baked light has a hole:
   `unlit` fills it from its neighbours at the start. Whatever lay on top falls (`SR.Foes.wake`).
+* **A red mark belongs to the one it is over** (`K.marks` in levels/coast.js: by the enemy's own tag, not its place in the list), and goes when they do.
 * **The iron door takes blows from the first moment**, also while somebody is still talking about it.
 * **The Breakwater has a blind side.** It turns nearly as fast as anybody can fly round it, so whoever gets past its shoulder it loses for about
   five seconds (its masts are on its back); then it groans and swings round hard (`aimYaw`, `lost` and `swing` in breakwater.js).
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it
   (`rag.js`, `splat` in foes.js). Men out cold are cleared away once nobody is looking. They change to simpler or finer bodies with distance like
   everybody else.
+* **The flight that opens a new game** can be flown again: Chapters, "Before the storm" (`SR.Menu.fresh`); "Start again" begins with it.
 * **Paint** (`S.LIVERY` in suit.js, the Paint page in menu.js): Lifeboat for finishing chapter 4, Deep Water for chapter 5, Night Boat for 6
   patrol lamps, Salvage for 15.
 * **Light is what gives you away** on foot (`P.lit`, 0 to 1). In the darkest corners a faint cold light shows Kit to the player only.

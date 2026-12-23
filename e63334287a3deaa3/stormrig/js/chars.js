@@ -635,7 +635,7 @@
       var lvl = d < L[0] || this.isPlayer ? 0 : d < L[1] ? 1 : 2;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
-        this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
+        this.meshes.forEach(function (m) { m.visible = !m.userData.off && !!m.userData.lods[lvl]; });   // (off: taken away on purpose, as under a rig on its stand)
         if (this.onLod) this.onLod(lvl);
       }
     }

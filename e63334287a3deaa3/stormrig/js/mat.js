@@ -39,6 +39,7 @@
   // ---------------------------------------------------------------- buildings and props
   Mt.world = function (o) {
     o = o || {}; return wire(std(o.mat), 'world' + (o.coast ? 'c' : '') + (o.two ? 2 : 1), function (sh) {
+      if (!o.coast) R.giveWay(sh);
       sh.vertexShader = 'uniform float uLit; attribute vec4 _mat; attribute vec4 _tint; varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat * 255.0; vTint = _tint; vTile = uv * 32.0; vNw = normalize( mat3( modelMatrix ) * normal );\n' + [
         // a house from the kit wears its own limewash, its own door, and has its own windows lit (house.py marks them in _mat.w)
         '#ifdef USE_BATCHING_COLOR', 'if ( vMat.w > 0.5 ) { vec4 own = getBatchingColor( getIndirectIndex( gl_DrawID ) );', ' if ( vMat.w > 254.5 ) vTint.rgb = min( vTint.rgb * own.rgb * 2.0, 1.0 );', ' else if ( vMat.w > 253.5 ) { float k = floor( own.a * 7.0 ); vTint.rgb *= k < 1.0 ? vec3( 1.0 ) : k < 2.0 ? vec3( 0.45, 0.80, 1.25 ) : k < 3.0 ? vec3( 0.50, 1.00, 0.85 ) : k < 4.0 ? vec3( 1.15, 1.30, 0.70 ) : k < 5.0 ? vec3( 0.60, 0.75, 0.80 ) : k < 6.0 ? vec3( 0.95, 1.40, 1.70 ) : vec3( 1.25, 1.20, 0.90 ); }',

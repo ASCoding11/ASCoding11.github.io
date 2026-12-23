@@ -60,12 +60,12 @@
     }
 
     P.step = function (dt) {
-      var In = SR.In, ctl = !P.frozen && !P.dead && S.stun <= 0, mx = ctl ? In.move.x : 0, my = ctl ? In.move.y : 0, on = function (a) { return ctl && In.down(a); }, hit = function (a) { return ctl && In.pressed(a); }; if (P.auto) { mx = P.auto.x || 0; my = P.auto.y || 0; var AU = P.auto; on = function (a) { return !!AU[a]; }; hit = function () { return false; }; }
+      var In = SR.In, ctl = !P.frozen && !P.dead && S.stun <= 0, mx = ctl ? In.move.x : 0, my = ctl ? In.move.y : 0, on = function (a) { return ctl && In.down(a); }, hit = function (a) { return ctl && In.pressed(a); }, ask = function (a) { if (!ctl || P.auto || !In.want(a)) return false; In.spend(a); return true; }; if (P.frozen || P.dead) In.forget(); if (P.auto) { mx = P.auto.x || 0; my = P.auto.y || 0; var AU = P.auto; on = function (a) { return !!AU[a]; }; hit = function () { return false; }; }
       P.pp.copy(P.pos); var cy = Cam.yaw, sn = Math.sin(cy), cs = Math.cos(cy), wl; wish.set(sn * my - cs * mx, 0, cs * my + sn * mx); wl = wish.length();
       if (SR.Use && ctl && !P.auto && SR.Use.list.length) SR.Use.step(dt, P); P.dashCool -= dt; P.spratT -= dt; P.stormT -= dt; P.hurtT += dt; S.softT += dt; S.punchT += dt; S.stun -= dt; P.safe -= dt; S.bobT += dt; S.kick.l += dt; S.kick.r += dt; if (S.hardT > 0) S.hardT -= dt; P.charge = Math.min(P.chargeMax, P.charge + TF.chargeRegen * dt * (P.sky || 1)); if (P.hurtT > TF.regenDelay && !P.dead) P.hp = Math.min(P.hpMax, P.hp + TF.regen * dt);
       if (P.dead) { P.vel.y -= 16 * dt; P.vel.x *= 1 - dt; P.vel.z *= 1 - dt; var dh = solidMove(dt); if (dh && dh.into > 4 && !S.fell) { S.fell = true; F.sparks(P.pos.x, P.pos.y + .3, P.pos.z, 0, 1, 0, 24); F.puff(P.pos.x, P.pos.y, P.pos.z, 8, { s1: 3 }); Cam.shake(.6); A().play('landH'); } setAir(dt); return; }
       if (P.adrift) { P.vel.y = Math.max(-52, P.vel.y - 15 * dt); solidMove(dt); setAir(dt); return; }
-      weapons(dt, on, hit); if (P.push) { stepPush(dt); return; } if (P.weak) sputter(dt);
+      weapons(dt, on, hit, ask); if (P.push) { stepPush(dt); return; } if (P.weak) sputter(dt);
       var firing = S.armW > .3 || S.beam > 0, busy = S.beam > 0 || S.storm > 0;
       // ---- a burst to the side: tap Shift with A, S or D
       if (hit('sprint') && P.can.dash && P.dashCool <= 0 && !busy && S.hardT < .3 && (Math.abs(mx) > .5 && my < .5 || my < -.4)) { S.dashT = TF.dashT; P.dashCool = TF.dashCool; S.dashD.copy(wish).normalize(); S.dashS = Math.abs(mx) > Math.abs(my) ? Math.sign(mx) : 0; S.dashB = my < -.4; P.safe = TF.dashT * .85; S.lunge = null; if (P.mode === 'fly') setMode('air'); if (grounded()) P.pos.y += .05; burst(S.dashD); if (C.shake(P)) SR.emit('shaken'); A().play('dash'); SR.haptic('fire', 1.4); Cam.punch(4); }
@@ -148,20 +148,22 @@
     // ---------------------------------------------------------------- weapons
     var o1 = new V3(), d1 = new V3();
     function muzzle(s, out) { return out.copy(suit.fist[s]); }
-    function weapons(dt, on, hit) {
+    function weapons(dt, on, hit, ask) {
+      // a press is remembered until the body is free for it (ask: In.want), a click shorter than the arm takes to come up fires all the same
+      if (hit('fire')) S.tap = .4; S.tap = Math.max(0, (S.tap || 0) - dt);
       var aim = C.sight(P), can = P.can, busy = S.beam > 0 || S.storm > 0 || S.lunge || P.mode === 'dive' || S.dashT > 0 || S.hardT > .25;
       // sparkcasters: left, right, left, right
-      var fire = on('fire') && can.fire && !busy && S.coil < 0; S.fireT -= dt; S.want = fire ? 1 : Math.max(0, (S.want || 0) - dt * 2.2); if (fire && S.armW > .55 && S.fireT <= 0) { S.fireT = 1 / TF.boltRate; S.hand ^= 1; bolt(S.hand ? 'r' : 'l', false); }
+      var fire = (on('fire') || S.tap > 0) && can.fire && !busy && S.coil < 0; S.fireT -= dt; S.want = fire ? 1 : Math.max(0, (S.want || 0) - dt * 2.2); if (fire && S.armW > .55 && S.fireT <= 0) { S.fireT = 1 / TF.boltRate; S.tap = 0; S.hand ^= 1; bolt(S.hand ? 'r' : 'l', false); }
       // held in both hands, then let go
-      if (on('aim') && can.fire && !busy) { if (S.coil < 0) { S.coil = 0; A().play('coil'); } S.coil = Math.min(TF.heavyT * 1.6, S.coil + dt); S.want = 1; } else if (S.coil >= 0) { if (S.coil > .22 && !busy) { bolt('l', true, M.sat(S.coil / TF.heavyT)); bolt('r', true, M.sat(S.coil / TF.heavyT)); v0.copy(Cam.fwd).multiplyScalar(-7 * S.coil / TF.heavyT); if (!grounded()) P.vel.add(v0); Cam.kick(.05, 0, 0); Cam.punch(6); Cam.shake(.24); SR.haptic('boom', .5); } S.coil = -1; S.want = .55; }
+      if ((on('aim') || S.coil >= 0 && S.coil < .24) && can.fire && !busy) { if (S.coil < 0) { S.coil = 0; A().play('coil'); } S.coil = Math.min(TF.heavyT * 1.6, S.coil + dt); S.want = 1; } else if (S.coil >= 0) { if (S.coil > .22 && !busy) { bolt('l', true, M.sat(S.coil / TF.heavyT)); bolt('r', true, M.sat(S.coil / TF.heavyT)); v0.copy(Cam.fwd).multiplyScalar(-7 * S.coil / TF.heavyT); if (!grounded()) P.vel.add(v0); Cam.kick(.05, 0, 0); Cam.punch(6); Cam.shake(.24); SR.haptic('boom', .5); } S.coil = -1; S.want = .55; }
       S.armW = M.approach(S.armW, S.want > 0 ? 1 : 0, S.want > 0 ? 8 : 3.2, dt);
       // sprats: hold to paint, let go to send
       if (can.sprat && P.spratT <= 0 && !busy && on('sprat')) { if (!S.painting) { S.painting = true; S.paintT = 0; P.locks.length = 0; A().play('paintOn'); } S.paintT -= dt; if (S.paintT <= 0) paint(); } else if (S.painting) { S.painting = false; if (!busy) volley(); else P.locks.length = 0; }
       if (S.volley.length) { S.volleyT -= dt; if (S.volleyT <= 0) { S.volleyT = .055; var m = S.volley.shift(); sprat(m); } } P.locks = P.locks.filter(function (f) { return f.alive; });
-      if (hit('melee') && can.melee && !busy) melee();
-      if (hit('beam') && can.beam && !busy) { if (P.charge >= 1) { S.beam = .001; S.beamT = 0; S.beamOn = false; P.charge -= 1; A().play('beamWind'); SR.emit('beamStart'); } else { A().play('empty'); SR.emit('noCharge'); } }
+      if (can.melee && !busy && ask('melee')) melee();
+      if (can.beam && !busy && ask('beam')) { if (P.charge >= 1) { S.beam = .001; S.beamT = 0; S.beamOn = false; P.charge -= 1; A().play('beamWind'); SR.emit('beamStart'); } else { A().play('empty'); SR.emit('noCharge'); } }
       if (S.beam > 0) stepBeam(dt);
-      if (S.storm > 0) stepStorm(dt, on); else if (hit('storm') && can.storm && P.stormT <= 0 && !busy && G.level && G.level.storm && !(SR.Use && SR.Use.near)) { S.storm = .001; S.stormT = 0; A().play('stormCall'); }
+      if (S.storm > 0) stepStorm(dt, on); else if (can.storm && P.stormT <= 0 && !busy && G.level && G.level.storm && !(SR.Use && SR.Use.near) && ask('storm')) { S.storm = .001; S.stormT = 0; A().play('stormCall'); }
     }
     function bolt(s, heavy, k) {
       muzzle(s, o1); if (W.ray(P.cpos.x, P.cpos.y + .4, P.cpos.z, v0.subVectors(o1, P.cpos).normalize().x, v0.y, v0.z, o1.distanceTo(P.cpos), { noWater: true })) o1.copy(P.cpos).setY(P.cpos.y + .4); C.lead(o1, TF.boltSpeed, v1); d1.subVectors(v1, o1).normalize(); if (d1.dot(Cam.fwd) < .3) d1.copy(Cam.fwd); if (heavy) { d1.x += M.rnd(-.004, .004); d1.y += M.rnd(-.004, .004); d1.normalize(); }

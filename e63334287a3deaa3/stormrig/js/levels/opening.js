@@ -1,7 +1,8 @@
 /*
  * How the game opens, once, for somebody who has never finished chapter 1 (SR.Levels._opening, used by SR.Levels[1]): about a minute from
  * the end of the story, in the rig that chapter 3 builds, with everything it can do. Past the lighthouse, storm lanterns, two gunboats, the
- * storm wall; then a stroke of lightning, black, "Eleven days earlier", and the mine (SR.Menu.swap). Seen or not: SR.save.best.open.
+ * storm wall; then a stroke of lightning, black, "Eleven days earlier", and the mine (SR.Menu.swap). Seen or not: SR.save.best.open. It can be
+ * flown again from the list of chapters (SR.Menu.fresh).
  */
 (function () {
   'use strict';
@@ -40,8 +41,8 @@
 
     // the stroke. Everything stops, and it is eleven days ago
     function* end() {
-      if (over) return; over = true; SR.save.best.open = 1; SR.writeSave(); G.noPause = true; SR.stopScripts('story'); SR.run(function* () {
-        goal(null); SR.Hud.tip(null); K.unmark(); P.god = true; sky = 0; SR.slow(.3, .9); P2.copy(P.cpos); P0.set(P2.x + (WC.x - P2.x) * .4, 190, P2.z + (WC.z - P2.z) * .4); for (var i = 0; i < 3; i++) F.bolt(P0, P2, { w: .5 - i * .12, life: .34, fork: 3, k: 5, col: [3, 4, 6] }); F.light(P2, 14, .4, [.7, .85, 1], 60); if (SR.settings.flashes) R.flash.set(.5, .6, .75); snd('lightningBig'); snd('thunder'); Cam.shake(1); SR.haptic('heavy'); P.adrift = true; P.charge = 0; P.dark = 1; yield .16; SR.fade(1, .10); if (SR.Audio) SR.Audio.music(null, .3); heat(0); yield .35; SR.Hud.bars && SR.Hud.bars(false); yield 1.5; P.frozen = true; SR.Hud.card('', 'Eleven days earlier', 3); yield 2.7;
+      if (over) return; var only = SR.Menu.fresh === 'only'; over = true; SR.Menu.fresh = false; SR.save.best.open = 1; SR.writeSave(); G.noPause = true; SR.stopScripts('story'); SR.run(function* () {
+        goal(null); SR.Hud.tip(null); K.unmark(); P.god = true; sky = 0; SR.slow(.3, .9); P2.copy(P.cpos); P0.set(P2.x + (WC.x - P2.x) * .4, 190, P2.z + (WC.z - P2.z) * .4); for (var i = 0; i < 3; i++) F.bolt(P0, P2, { w: .5 - i * .12, life: .34, fork: 3, k: 5, col: [3, 4, 6] }); F.light(P2, 14, .4, [.7, .85, 1], 60); if (SR.settings.flashes) R.flash.set(.5, .6, .75); snd('lightningBig'); snd('thunder'); Cam.shake(1); SR.haptic('heavy'); P.adrift = true; P.charge = 0; P.dark = 1; yield .16; SR.fade(1, .10); if (SR.Audio) SR.Audio.music(null, .3); heat(0); yield .35; SR.Hud.bars && SR.Hud.bars(false); yield 1.5; P.frozen = true; if (only) { G.noPause = false; setTimeout(SR.Menu.title, 0); return; } SR.Hud.card('', 'Eleven days earlier', 3); yield 2.7;
         G.noPause = false; SR.Menu.swap(0, true);
       }, 'end');
     }
@@ -50,5 +51,5 @@
     }
     L.peek = function () { return { list: list, wall: wall, over: over }; }; return L;
   };
-  var one = Lv[1]; Lv[1] = function () { return !SR.save.best.open && !SR.save.done[1] && !SR.Menu.cp ? Lv._opening() : one(); };
+  var one = Lv[1]; Lv[1] = function () { return !SR.Menu.cp && (SR.Menu.fresh || !SR.save.best.open && !SR.save.done[1]) ? Lv._opening() : one(); };
 })();

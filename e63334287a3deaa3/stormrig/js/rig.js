@@ -72,10 +72,10 @@
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\n material.clearcoat = rgCoat;\n#endif')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += rgGlow' + (opts.facet ? ' * ( .10 + 1.7 * pow( 1. - saturate( dot( normal, normalize( vViewPosition ) ) ), 1.5 ) + .5 * smoothstep( .012, .0, length( vRo.xy ) ) )' : '') + ' + vec3( .6, .8, 1. ) * uFlash;')
         .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float a = vRg.y; float am = mix( a, 1., .1 ); reflectedLight.indirectDiffuse *= am; reflectedLight.indirectSpecular *= mix( a * a, 1., .08 ); reflectedLight.directDiffuse *= mix( a, 1., .55 ); reflectedLight.directSpecular *= mix( a, 1., .4 ); float hv = saturate( dot( normal, normalize( vViewPosition ) ) ); reflectedLight.indirectSpecular += uHero * ( pow( 1. - hv, 2.6 ) * smoothstep( 0., .25, hv ) * ( .3 + .7 * a ) + .05 * a * diffuseColor.rgb );\n#ifdef USE_CLEARCOAT\n clearcoatSpecularIndirect *= mix( a * a, 1., .08 ); clearcoatSpecularDirect *= mix( a, 1., .4 );\n#endif\n }');
-      Rig.oneBone(s); SR.R.light(s);
+      Rig.oneBone(s); SR.R.light(s); if (opts.see) SR.R.giveWay(s);   // (see: a machine that gives way when it stands between the eye and the hero)
       if (opts.patch) opts.patch(s);
     };
-    m.customProgramCacheKey = function () { return 'sr-rig-' + (coat ? 'c' : 's') + (opts.key || '') + (opts.facet ? 'f' : ''); };
+    m.customProgramCacheKey = function () { return 'sr-rig-' + (coat ? 'c' : 's') + (opts.key || '') + (opts.facet ? 'f' : '') + (opts.see ? 'w' : ''); };
     return m;
   };
   // something small made here rather than in Blender, in the same paint: parts = [[geometry, zone, x, y, z, turn x, turn y, turn z, edge wear 0..1], ...]

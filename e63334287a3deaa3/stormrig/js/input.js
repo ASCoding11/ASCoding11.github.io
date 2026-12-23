@@ -5,6 +5,7 @@
  *   SR.In.move {x right, y forward}, length <= 1 · SR.In.look {x, y} radians this frame
  *   SR.In.down(a) held now · pressed(a) / released(a) since the last simulation step · take(a) once per press, for menus
  *   SR.In.held(a) seconds an action has been down
+ *   SR.In.want(a) the last press, for a third of a second, or until SR.In.spend(a): nobody waits for a blow to end before asking for the next one
  *
  * Keyboard and mouse: W A S D move · Shift run, charge, cruise (with A, D or S in the air: dash) · Space jump, take off, rise
  *   C crouch, come down · left mouse fire (punch in the Kettle, throw on foot) · right mouse charged blast (rivets in the Kettle)
@@ -17,19 +18,22 @@
  */
 (function () {
   'use strict';
-  var I = SR.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, mouseDX: 0, mouseDY: 0, locked: false, pad: false, dev: 'kbm' };
+  var I = SR.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, mouseDX: 0, mouseDY: 0, locked: false, pad: false, dev: 'kbm', clock: 0, hitAt: -9 };   // clock: seconds since the page opened; hitAt: when anything was last pressed
   var KEYS = {
     KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
     ShiftLeft: 'sprint', ShiftRight: 'sprint', Space: 'jump', KeyC: 'crouch', KeyX: 'crouch', KeyQ: 'sprat', KeyF: 'beam', KeyV: 'melee', KeyR: 'storm', KeyE: 'use', Tab: 'objective', Escape: 'pause', KeyP: 'pause', Enter: 'ok'
   };
   var PAD = { 0: 'jump', 1: 'crouch', 2: 'melee', 3: 'use', 4: 'sprat', 5: 'beam', 6: 'aim', 7: 'fire', 9: 'pause', 13: 'objective' };
-  var keys = {}, now = {}, prev = {}, edgeP = {}, edgeR = {}, since = {}, tapped = {}, padRun = false;
+  var asked = {}, clock = 0, keys = {}, now = {}, prev = {}, edgeP = {}, edgeR = {}, since = {}, tapped = {}, padRun = false;
 
   I.down = function (a) { return !!now[a]; };
   I.pressed = function (a) { return !!edgeP[a]; };
   I.released = function (a) { return !!edgeR[a]; };
   I.held = function (a) { return now[a] ? since[a] || 0 : 0; };
   I.take = function (a) { if (edgeP[a]) { edgeP[a] = false; return true; } return false; };
+  I.want = function (a, s) { return clock - (asked[a] == null ? -9 : asked[a]) < (s || .3); };
+  I.spend = function (a) { asked[a] = -9; };
+  I.forget = function () { asked = {}; };
   I.clearEdges = function () { edgeP = {}; edgeR = {}; };
   I.assist = function () { return SR.settings.assist || I.dev !== 'kbm'; };
   I.lock = function () { var c = I.canvas; if (!SR.touch && !SR.test && !I.locked && c && c.requestPointerLock) { try { var p = c.requestPointerLock(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
@@ -39,7 +43,7 @@
   I.init = function (canvas) {
     I.canvas = canvas;
     window.addEventListener('keydown', function (e) {
-      var a = KEYS[e.code]; if (!a || e.ctrlKey || e.metaKey || e.altKey) return; var t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+      var a = KEYS[e.code]; if (!a || e.ctrlKey || e.metaKey || e.altKey) return; var t = e.target && e.target.tagName; if (e.code !== 'Escape' && (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA')) return; I.lastKey = e.code;
       if (!SR.G.paused && (e.code === 'Tab' || e.code === 'Space' || /Arrow/.test(e.code))) e.preventDefault(); I.dev = 'kbm'; if (SR.G.paused && a !== 'pause' && a !== 'ok') return; if (e.repeat) return; press(a);
     });
     window.addEventListener('keyup', function (e) { var a = KEYS[e.code]; if (a) keys[a] = false; });
@@ -86,13 +90,13 @@
     }
     tl.addEventListener('touchend', end); tl.addEventListener('touchcancel', end); document.addEventListener('visibilitychange', function () { if (document.hidden) dropTouches(); });
   }
-  I.reset = function () { keys = {}; tapped = {}; now = I.now = {}; prev = {}; since = {}; padRun = false; dropTouches(); I.clearEdges(); I.mouseDX = I.mouseDY = 0; };
+  I.reset = function () { keys = {}; tapped = {}; now = I.now = {}; prev = {}; since = {}; padRun = false; dropTouches(); I.clearEdges(); I.forget(); I.mouseDX = I.mouseDY = 0; };
 
   // ------------------------------------------------------------------ once a frame (I.fake: a test's own hands on the controls)
   var _sx = 0, _sy = 0; I.fake = null;
   function dead(x, y) { var m = Math.hypot(x, y); if (m < 0.15) { _sx = _sy = 0; return 0; } var k = Math.min(1, (m - 0.15) / 0.85); _sx = x / m * k; _sy = y / m * k; return k; }
   I.update = function (dt) {
-    prev = now; now = I.now = {}; var k;
+    prev = now; now = I.now = {}; clock += dt; var k;
     for (k in keys) if (keys[k]) now[k] = true; for (k in tapped) now[k] = true; tapped = {};      // a tap shorter than a frame still counts
     for (k in touch.held) now[touch.held[k].act] = true; for (k in touch.latch) if (touch.latch[k]) now[k] = true;
     if (I.fake) for (k in I.fake) if (I.fake[k]) now[k] = true;
@@ -108,7 +112,7 @@
     }
     I.pad = !!gp; I.move.x = mx; I.move.y = my; I.look.x = lx; I.look.y = ly;
     if (I.fake && I.fake.look) { I.look.x += I.fake.look[0]; I.look.y += I.fake.look[1]; } if (I.fake && I.fake.stick) { I.move.x = I.fake.stick[0]; I.move.y = I.fake.stick[1]; }
-    for (k in now) { since[k] = prev[k] ? (since[k] || 0) + dt : 0; if (!prev[k]) edgeP[k] = true; } for (k in prev) if (!now[k]) edgeR[k] = true;
+    for (k in now) { since[k] = prev[k] ? (since[k] || 0) + dt : 0; if (!prev[k]) { edgeP[k] = true; asked[k] = clock; I.hitAt = clock; } } I.clock = clock; for (k in prev) if (!now[k]) edgeR[k] = true;
   };
   // what to call a key on screen, for the device in the player's hands
   var NAMES = { kbm: { use: 'E', jump: 'Space', crouch: 'C', sprint: 'Shift', fire: 'Left mouse', aim: 'Right mouse', sprat: 'Q', beam: 'F', melee: 'V', storm: 'R', objective: 'Tab', move: 'W A S D' }, pad: { use: 'Y', jump: 'A', crouch: 'B', sprint: 'L3', fire: 'RT', aim: 'LT', sprat: 'LB', beam: 'RB', melee: 'X', storm: 'Y', objective: 'D-pad down', move: 'Left stick' } };

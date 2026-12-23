@@ -147,6 +147,20 @@
         '#if defined( RE_IndirectSpecular )\n vec3 vrd = inverseTransformDirection( reflect( - geometryViewDir, normal ), viewMatrix ); vec3 vrl = texture( tVolA, ( vWp + vrd * 2.2 - uVolO.xyz ) * uVolS ).rgb; vrl *= vrl * 1.5 * uVolK; radiance += vrl;\n#ifdef USE_CLEARCOAT\n clearcoatRadiance += vrl;\n#endif\n#endif\n }'].join('\n'));
   };
 
+  // What stands between the eye and whoever is being played gives way: a hole in a fine pattern of dots, as wide as the hero, wider right in front of
+  // the lens, never in the floor. (Posts, loose boards and beams overhead do not stop the camera: js/cam.js.) For a material's onBeforeCompile.
+  // R.wayU: the hero's middle seen from the eye, w: how near to it this ends (0: nothing gives way)
+  R.wayU = { value: new T.Vector4() }; var wayAt = new T.Vector3();
+  R.giveWay = function (sh) {
+    sh.uniforms.uWay = R.wayU; sh.fragmentShader = 'uniform vec4 uWay;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', ['#include <clipping_planes_fragment>',
+      'if ( uWay.w > 0.0 ) { vec3 sp = - vViewPosition; float sl = length( uWay.xyz ), st = dot( sp, uWay.xyz ) / sl, sf = sl - uWay.w - st; if ( sf > 0.0 && dot( sp - uWay.xyz, viewMatrix[ 1 ].xyz ) > - 0.7 ) {',
+      ' float sr = length( sp - uWay.xyz * ( st / sl ) ), sw = max( 0.55, st / sl ); if ( ( 1.0 - smoothstep( sw * 0.6, sw, sr ) ) * min( 1.0, sf * 6.0 ) > fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) ) discard; } }'].join('\n'));
+  };
+  SR.on('drawn', function () {
+    var P = SR.G.player, c = R.camera, u = R.wayU.value, l; if (!P || !P.cpos || P.kind === 'bird' || SR.G.cine || SR.Cam.cine || P.actor && !P.actor.root.visible) { u.w = 0; return; }
+    c.updateMatrixWorld(); wayAt.copy(P.cpos).applyMatrix4(c.matrixWorldInverse); l = wayAt.length(); u.set(wayAt.x, wayAt.y, wayAt.z, Math.max(.2, Math.min(.5, l * .3)));
+  });
+
   // ------------------------------------------------------------------ the sky: a gradient, a break of light at the horizon, a ceiling of cloud
   R.SKY_GLSL = ['uniform vec3 uSunDir; uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSunCol; uniform vec3 uGround; uniform float uHaze; uniform vec4 uBolt;',
     'vec3 skyBase(vec3 d){', '  float h = pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0);', '  vec3 c = mix(uZenith, uHorizon, h);', '  float sd = max(dot(d, uSunDir), 0.0);',

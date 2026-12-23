@@ -11,8 +11,8 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
 * `whole.js` plays whole chapters one after another, from the title to the end cards, and says where it got stuck:
   `PORT=8080 node tests/whole.js 1 5 low` (first chapter, last chapter, quality; then `1` to skip scenes, and a folder for
   pictures). `KILL=1` knocks the player out at every goal, `PHONE=1` plays on a phone held sideways, `PHONE=390x844` upright.
-  `DIFF=hard` sets the difficulty, `FLASH=0` turns flashes off, `NIGHT=3 … patrol patrol` plays that night of Patrol, `HOOK=file.js` loads a script
-  of your own into the page (to count or log something for a whole chapter). Run it before every change that touches the game itself.
+  `DIFF=hard` sets the difficulty, `FLASH=0` turns flashes off, `NIGHT=3 … patrol patrol` plays that night of Patrol, `OPEN=1 … 1 1` begins with the flight that
+  opens a new game, `HOOK=file.js` loads a script of your own into the page (to count or log something for a whole chapter). Run it before every change that touches the game itself.
 * `camera.js` counts how often the camera jumps or sticks to the player's back, goal by goal: `HOOK=tests/camera.js PORT=8080 node tests/whole.js 2 2 low`.
 * `hitch.js` finds what makes the picture stop for a moment: shaders built and big things sent to the card while playing, and slow steps.
   `HOOK=tests/hitch.js PORT=8080 node tests/whole.js 1 5 medium` should print no `PROGRAM` lines. Run it after adding a model, a material or a scene.

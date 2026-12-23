@@ -114,8 +114,11 @@
     f.float = function (dt) { if (!f.alive) return; f.t += dt; var y = SR.Water.height(x, z); g.position.set(x, y, z); SR.Water.slope(x, z, P3); g.rotation.set((P3.z || 0) * -.6 + Math.sin(f.t) * .05, 0, (P3.x || 0) * .6); p.y = y + 1.7; };
     f.hurt = function (d, h) { f.hp -= d; if (f.hp > 0) return; f.alive = false; F.boom(p, 2.8, { noMark: true }); F.splash(x, 0, z, 2.4); at('boomS', p, { k: 3 }); SR.Foes.toss(g, vec(M.rnd(-5, 5), M.rnd(13, 19), M.rnd(-5, 5)).addScaledVector(h.dir || P0.set(0, 0, 0), 7), 6, { r: .6 }); f.team = 'gone'; SR.emit('ko', f, h); SR.emit('target', f); }; f.float(0); return f;
   };
-  // marks over everybody still standing. K.marks(tag): called each frame; forgets those that fell
-  K.marks = function (list, far) { var n = 0, P = G.player; list.forEach(function (f, i) { var id = 'f' + i; if (f.alive) { n++; if (far && P && P.cpos.distanceTo(f.aim || f.c) > far) { if (SR.Hud.marks[id]) SR.Hud.unmark(id); return; } if (!SR.Hud.marks[id]) SR.Hud.mark(id, function () { return f.aim || f.c; }, { kind: 'foe' }); } else if (SR.Hud.marks[id]) SR.Hud.unmark(id); }); return n; };
+  // marks over everybody still standing, and over nobody else. K.marks(list): called each frame. A mark belongs to the one it is over, not to a place in the list
+  var tags = 0; K.marks = function (list, far) {
+    var n = 0, P = G.player, A = SR.Hud.marks, seen = {}; list.forEach(function (f) { if (!f.alive) return; n++; if (far && P && P.cpos.distanceTo(f.aim || f.c) > far) return; var id = 'f' + (f.tag || (f.tag = ++tags)); seen[id] = 1; if (!A[id]) SR.Hud.mark(id, function () { return f.aim || f.c; }, { kind: 'foe' }); });
+    for (var k in A) if (!seen[k] && /^f\d+$/.test(k)) SR.Hud.unmark(k); return n;
+  };
   K.unmark = function () { Object.keys(SR.Hud.marks).forEach(function (k) { if (/^f\d+$/.test(k)) SR.Hud.unmark(k); }); };
   // Kit in the air somewhere, for a scene
   K.pose = function (P, x, y, z, yaw) { P.place(x, y, z, yaw); Cam.snap(yaw, 0); P.vel.set(0, 0, 0); };

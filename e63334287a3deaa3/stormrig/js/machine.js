@@ -10,15 +10,16 @@
   var T = THREE, M = SR.M, G = SR.G, W = SR.W, F = SR.FX, C = SR.Combat, Rig = SR.Rig, V3 = T.Vector3, Q4 = T.Quaternion, M4 = T.Matrix4, I4 = new M4();
   var a0 = new V3(), a1 = new V3(), a2 = new V3(), a3 = new V3(), a4 = new V3(), a5 = new V3(), q0 = new Q4(), q1 = new Q4(), m0 = new M4(), m1 = new M4(), snd = function (n, p, o) { if (SR.Audio) SR.Audio.at(n, p, o); };
 
-  function paint(o) { var m = Rig.material({ coat: false, dirt: o.dirt == null ? .55 : o.dirt, zones: o.zones, key: 'm', patch: SR.R.light, env: .8 }); m.userData.u.uWet = SR.R.wet; return m; }
+  var GIVES = { hermit: 1 };   // these give way when they stand between the eye and the hero (R.giveWay)
+  function paint(o, name) { var m = Rig.material({ coat: false, dirt: o.dirt == null ? .55 : o.dirt, zones: o.zones, key: 'm', patch: SR.R.light, env: .8, see: !!GIVES[name] }); m.userData.u.uWet = SR.R.wet; return m; }
   function Machine(name, o) {
-    o = o || {}; var P = this.proto = Rig.protos[name]; this.name = name; this.scale = o.scale || 1; this.mat = paint(o); this.rig = Rig.make(P, this.mat); this.by = this.rig.by; this.group = this.rig.group; this.group.scale.setScalar(this.scale); SR.R.scene.add(this.group);
+    o = o || {}; var P = this.proto = Rig.protos[name]; this.name = name; this.scale = o.scale || 1; this.mat = paint(o, name); this.rig = Rig.make(P, this.mat); this.by = this.rig.by; this.group = this.rig.group; this.group.scale.setScalar(this.scale); SR.R.scene.add(this.group);
     this.pos = new V3(); this.pp = new V3(); this.vel = new V3(); this.c = new V3(); this.aim = new V3(); this.yaw = 0; this.pyaw = 0; this.tilt = new Q4(); this.lift = 0; this.alive = true; this.parts = {}; this.solids = []; this.t = Math.random() * 9; this.flash = 0; this.rock = new V3(); var by = this.by, me = this; this.jf = function (j) { var p = by[j]; return p ? p.m : I4; }; this.rig.meshes.forEach(function (m) { m.frustumCulled = true; }); this.lodD = o.lod || 40;
     G.actors.push(this); if (!o.scenery) G.foes.push(this);
   }
   SR.Machine = Machine; var MP = Machine.prototype;
   // one of each, and one of its plates by itself, for the shaders (SR.R.warm)
-  SR.R.later.push(function (L, add) { (L.rigs || []).forEach(function (n) { if (n === 'kettle' || n === 'kittiwake' || n === 'props') return; var P = Rig.protos[n], m = paint({}), r = Rig.make(P, m); add(r.group, function () { r.dispose(); m.dispose(); }); add(new T.Mesh(P.lods[P.lods.length - 1], m)); }); });
+  SR.R.later.push(function (L, add) { (L.rigs || []).forEach(function (n) { if (n === 'kettle' || n === 'kittiwake' || n === 'props') return; var P = Rig.protos[n], m = paint({}, n), r = Rig.make(P, m); add(r.group, function () { r.dispose(); m.dispose(); }); add(new T.Mesh(P.lods[P.lods.length - 1], m)); }); });
   // a plate that can be hit, and what it does: { hp, weak: damage multiplier, armour: least damage that counts, on: called when it breaks }
   MP.part = function (plate, o) { var p = this.by[plate], d = p.def; o = Object.assign({ name: plate, plate: p, k: 1, hp: 1e9, alive: true, mid: new V3().fromArray(d.mid), half: new V3().fromArray(d.size).multiplyScalar(.5), c: new V3() }, o); o.max = o.hp; if (o.box) { o.mid.fromArray(o.box, 0); o.half.fromArray(o.box, 3); } this.parts[o.name] = o; this.solids.push(o); return o; };
   MP.place = function (al) { // where it is drawn (and hit): between the last two steps
