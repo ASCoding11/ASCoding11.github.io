@@ -1,4 +1,4 @@
-"""Who is in the cast, and what is changed on them (people.py). Texture sizes are the atlas's; ops run on the 2048 px originals."""
+"""Whose head and hands each person has, and what is changed on them (people.py); their clothes, hair and beards are in wardrobe.py. Texture sizes are the atlas's; ops run on the 2048 px originals."""
 import numpy as np
 from scipy import ndimage
 
@@ -75,30 +75,33 @@ SHOES_KIT = both(either(box(.23, .60, .445, .925, 2), box(.57, .60, .785, .925, 
 HANDS_KIT = [(0, .83, .25, 1), (.76, .83, 1, 1)]
 TEE = box(.29, 0, .68, .115, 1)
 
-# Nobody may carry a real name, badge, flag or brand, or read as police or a fire service.
+# Only the head, the neck and the bare hands of these are ever seen: everything else is under clothes made by dress.py.
+def grey(k=.9, mid=(150, 148, 142)): return lambda a: _put(a, a[..., :3] * (1 - k) + _l(a)[..., None] / 128 * np.array(mid, np.float32) * k)
+def _put(a, c): a[..., :3] = np.clip(c, 0, 255); return a
+def frost(skin, k=.8, vein=(70, 92, 110)):
+    """giants' skin: slate, with paler rime where the light catches and darker lines"""
+    def f(a):
+        L = _l(a)[..., None] / 170.; c = np.array(skin, np.float32) * np.clip(L, 0, 1.5) ** 1.15; hi = np.clip(L - .95, 0, .5) * 2; c = c + hi * np.array((60, 74, 80), np.float32); lo = np.clip(.55 - L, 0, .5) * 2; c = c * (1 - lo * .5) + np.array(vein, np.float32) * lo * .35
+        return _put(a, a[..., :3] * (1 - k) + c * k)
+    return f
+SZ = {'body': 512, 'head': 768}
+def who(src, head=(), body=(), hair=(), scale=1.0, **k): return dict({'src': src, 'size': dict(SZ, opacity=512), 'bare': True, 'scale': scale, 'ops': {'head': list(head), 'body': list(body), 'opacity': list(hair)}}, **k)
+WEATHER = grime(.16, 21, (120, 62, 44))
 CAST = {
-    # you: a lifeboat mechanic. The denim taken to a dark sea-navy work jacket, an orange crew shirt, brown boots
-    'kit':      {'src': 'Adults/Male_Adult_12', 'size': {'body': 1536, 'head': 768}, 'q': 82, 'ops': {'body': [
-                 tint((205, 88, 30), 1, TEE, .7), tint((92, 62, 40), 1, SHOES_KIT, .8),
-                 tint((33, 46, 60), 1, both(both(box(.30, .11, .70, .84, 2), notbox(*HANDS_KIT)), lambda a: 1 - SHOES_KIT(a)), .8), tint((34, 47, 61), 1, either(box(0, .43, .30, .83, 2), box(.70, .43, 1, .83, 2)), .8),
-                 tint((62, 58, 53), 1, either(box(0, 0, .30, .43, 2), box(.70, 0, 1, .43, 2)), .75), grime(.5, 4, where=notbox(*HANDS_KIT)), grime(.22, 9)]}},
-    # the engineer on the speaking pipes: the reflective waistcoat in lifeboat orange over grey-green overalls
-    'morwenna': {'src': 'Professions/Construction_Female_01', 'ops': {'body': [tint((214, 92, 28), 1, hue(40, 70, .35), .9), tint((54, 72, 74), 1, hue(190, 250, .3), .9), grime(.35, 2)], 'helmet': [grime(.4, 6)]}},
-    # the Harbourmaster: her own claret tweed and spectacles
-    'vane':     {'src': 'Professions/Business_Female_02', 'ops': {'body': [mul((.92, .84, 1.02), hue(330, 30, .3))]}},
-    # the Wreckers: tarred oilskins, a docker, a masked stoker, and the foreman who does the rounds
-    'lampman':  {'src': 'Professions/Fire_Male_02', 'skip': ['opacity'], 'ops': {
-                 'body': [heal(.435, .215, .555, .262), heal(.085, .565, .185, .66), heal(.81, .565, .915, .66), tint((58, 52, 40), 1, hue(28, 70, .4), .85), tint((128, 112, 82), 1, both(white, box(0, .1, 1, .88)), .9), grime(.55, 3)],
-                 'helmet': [heal(.40, .86, .49, .985), tint((52, 47, 38), 1, hue(28, 75, .4), .8), grime(.5, 5)]}},
-    'stoker':   {'src': 'Professions/Fire_Male_07', 'skip': ['opacity'], 'ops': {
-                 'body': [heal(.10, .565, .205, .66), heal(.80, .565, .905, .66), tint((112, 58, 34), 1, hue(28, 75, .4), .9), tint((120, 104, 76), 1, both(white, box(0, .1, 1, .88)), .85), mul((.92, .86, .78)), grime(.5, 7)],
-                 'helmet': [tint((86, 50, 34), 1, hue(28, 75, .4), .85), grime(.5, 8)], 'mask': [tint((74, 60, 44), 1, hue(350, 40, .4), .9), grime(.3, 2)]}},
-    'hand':     {'src': 'Professions/Delivery_Male_01', 'ops': {'body': [tint((70, 74, 58), 1, hue(335, 20, .45), 1.05), grime(.55, 11, where=notbox((0, .82, .26, 1), (.74, .82, 1, 1)))], 'head': [grime(.18, 3)]}},
-    'foreman':  {'src': 'Adults/Male_Adult_05', 'ops': {'body': [mul((.55, .47, .40), notskin2), grime(.4, 12)]}},
-    # the prisoners
-    'denzil':   {'src': 'Professions/Gardener_Male_01', 'ops': {'body': [grime(.45, 13)]}},
-    'jago':     {'src': 'Professions/Construction_Male_03', 'skip': ['tools'], 'ops': {'body': [tint((104, 70, 46), 1, hue(190, 250, .3), .9), grime(.5, 14)], 'helmet': [grime(.5, 15)]}},
-    'tamsin':   {'src': 'Adults/Female_Adult_07', 'ops': {'body': [grime(.5, 16, where=notskin2)]}},
-    # not a person in the game: the bare athletic body the rigs' plates are measured on and their under-suit is made from
-    'under':    {'src': 'Professions/Sports_Male_01', 'bare': True, 'size': {'body': 256, 'head': 128}},
+    'magni':   who('Professions/Sports_Male_01', [WEATHER], [WEATHER], skip=['opacity'], scale=1.05),
+    'modi':    who('Adults/Male_Adult_01', [], [], [tint((44, 33, 27), 1)], scale=1.0),
+    'ragna':   who('Adults/Female_Adult_02', [mul((1.0, .95, .93)), grime(.3, 5, (112, 66, 52))], [], [grey(1.0, (186, 184, 178))]),
+    'bersi':   who('Professions/Business_Male_07', [mul((1.02, .93, .88)), grime(.4, 6, (60, 40, 30))], [grime(.4, 7, (60, 40, 30))], scale=1.03),
+    'tove':    who('Children/Female_Child_01', [WEATHER], [], []),
+    'lad':     who('Children/Male_Child_01', [WEATHER], [], []),
+    'fisher':  who('Adults/Male_Adult_13', [WEATHER], [], []),
+    'netter':  who('Adults/Female_Adult_09', [WEATHER], [], []),
+    'weaver':  who('Adults/Female_Adult_17', [], [], []),
+    'drengr':  who('Adults/Male_Adult_16', [WEATHER], [], []),
+    'thrym':   who('Adults/Male_Adult_05', [frost((132, 150, 160))], [frost((120, 138, 150))], [grey(1, (196, 206, 212))]),
+    'busla':   who('Adults/Female_Adult_12', [frost((138, 148, 162))], [frost((126, 138, 152))], [grey(1, (120, 132, 150))]),
+    'jotun':   who('Adults/Male_Adult_15', [frost((98, 116, 128), .9)], [frost((92, 108, 120), .95)], skip=['opacity'], scale=1.0),
+    'jotunb':  who('Professions/Sports_Male_02', [frost((112, 122, 126), .9)], [frost((104, 114, 120), .95)], skip=['opacity'], scale=1.0),
+    'draug':   who('Adults/Male_Adult_14', [frost((104, 122, 104), .85, (30, 44, 38)), grime(.6, 9, (26, 34, 26))], [frost((98, 116, 100), .9, (30, 44, 38)), grime(.6, 8, (26, 34, 26))], skip=['opacity']),
+    'draugb':  who('Adults/Male_Adult_20', [frost((116, 126, 116), .85, (30, 44, 40)), grime(.6, 3, (24, 30, 26))], [frost((104, 116, 106), .9, (30, 44, 40)), grime(.6, 4, (24, 30, 26))], skip=['opacity']),
 }

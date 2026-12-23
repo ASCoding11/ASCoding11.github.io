@@ -14,7 +14,7 @@ that every clip in the motion library (tools/anims) plays on them, plus the hair
 
     python -I people.py <kind> <Rocketbox Avatars folder> <out folder>        then: node pack.mjs <out folder>/<kind>
 """
-import io, json, os, sys
+import io, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -36,7 +36,7 @@ def unit(v): return v / np.linalg.norm(v)
 def unit_rows(v): return v / np.maximum(1e-9, np.linalg.norm(v, axis=1, keepdims=True))
 def frame(y, x):
     y = unit(y); x = unit(x - y * np.dot(x, y)); return np.stack([x, y, np.cross(x, y)], 1)
-def bare(b): return b.replace('Bip01', '').strip()
+def bare(b): return re.sub(r'^Bip\d+', '', b).strip()                                    # (the children's bones are called Bip02)
 def game_name(b):
     n = bare(b)
     return TO_GAME.get(n) or ('pelvis' if n in ('', 'Footsteps', 'Root') else 'Head')   # the face's bones ride on the head
@@ -51,7 +51,7 @@ def bind(sc, me):
         return memo[i]
     for i in sc.models():
         n = sc.name(i)
-        if n.startswith('Bip01') and bare(n) not in link: link[bare(n)] = U @ world(i)
+        if re.match(r'Bip\d', n) and bare(n) not in link: link[bare(n)] = U @ world(i)
     V = (U @ M @ np.c_[me['V'], np.ones(len(me['V']))].T).T[:, :3]; NM = np.linalg.inv((U @ M)[:3, :3]).T
     lo = V[:, 1].min(); V[:, 1] -= lo
     rot = lambda b: link[b][:3, :3] / np.linalg.norm(link[b][:3, :3], axis=0)
