@@ -96,7 +96,8 @@ def places(J):
     for p, b in zip(P, R):
         if b and (L[b]['a'] not in at or at[L[b]['a']].area < p.area): at[L[b]['a']] = p
     hand = json.load(open(os.path.join(HERE, 'hand.json'))); M = json.load(open(os.path.join(OUT, 'map.json')))['places']; KN = {q['id']: q for q in json.load(open(os.path.join(HERE, '..', 'landmarks', 'known.json')))}
-    A = lambda a: arch.setdefault(a, len(arch)); A(''); S = lambda s: style.setdefault(s, len(style)); S('')
+    # (architects without English words between them: the names stand in both languages)
+    A = lambda a: (lambda a: arch.setdefault(a, len(arch)))(re.sub(r',? (?:and|with) | / ?|/', ' & ', re.sub(r' of Dennison & Hirons|,? (?:and|later many) others$|, later many others$', '', a))); A(''); S = lambda s: style.setdefault(s, len(style)); S('')
     for l in open(os.path.join(HERE, 'more.txt'), encoding='utf-8'):
         q = [v.strip() for v in l.rstrip('\n').split('|')] + [''] * 4
         if l[0] == '#' or len(q) < 10: continue
