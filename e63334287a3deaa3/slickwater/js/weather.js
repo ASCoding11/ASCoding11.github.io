@@ -90,7 +90,7 @@
   // before the sky looks at it (order 4); the camera has its place of the frame before, which is near enough
   W.frame = function (dt) {
     time += dt; if (at < 1) { at = Math.min(1, at + dt / Math.max(0.01, over)); var k = at * at * (3 - 2 * at), b = K[W.name], i; for (i = 0; i < KEYS.length; i++) now[KEYS[i]] = from[KEYS[i]] + (b[KEYS[i]] - from[KEYS[i]]) * k; put(); }
-    if (now.rain > 0.02) W.wet = Math.min(1, W.wet + dt * (0.012 + 0.030 * now.rain)); else W.wet = Math.max(0, W.wet - dt / 240);
+    if (now.rain > 0.02) W.wet = Math.min(1, W.wet + dt * (0.012 + 0.030 * now.rain)); else W.wet = Math.max(0, W.wet - dt / 240); RP.Night.U.uNK.value[2] = W.wet;
     if (W.name === 'storm' && at > 0.7) { if (next < time - 60) next = time + 4; if (time > next) strike(); } W.flash = flash();
     var u = RP.Facade.U.uRain; if (u) u.value = now.rain; if (!rain) return;
     var c = R.camera, on = now.rain > 0.02; rain.visible = splash.visible = on; drip.visible = on || W.wet > 0.75;

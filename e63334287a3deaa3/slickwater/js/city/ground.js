@@ -94,8 +94,8 @@
         'if (cl == 18) { c *= 0.75; c = mix(c, vec3(0.045, 0.055, 0.035), smoothstep(-1.2, -2.0, P.y + n2 * 0.5)); }',
         'if (up) gN = normalize(vec3(nn.x * vG.y - nn.y * -vG.z, 1.0, nn.x * vG.z + nn.y * -vG.y)); else gN = normalize(gN + vec3(-gN.z, 0.0, gN.x) * nn.x + vec3(0.0, nn.y, 0.0));',
         'if (A.w == 4.0) { vec2 s = P.xz; float t0 = uTime; vec2 d = vec2(vn(s * 1.7 + t0 * 0.35) - vn(s * 1.7 + 9.0 - t0 * 0.3), vn(s * 1.9 + 21.0 + t0 * 0.33) - vn(s * 1.5 + 4.0 - t0 * 0.28)) * 0.07 * exp(-w * 1.5); gN = normalize(vec3(d.x, 1.0, d.y)); c = C.rgb * 0.7; float Fr = 0.02 + 0.98 * pow(1.0 - max(dot(V, gN), 0.0), 5.0); gRough = 0.6; gEmi = cityMirror(P, reflect(-V, gN), 0.0) * Fr; c *= 1.0 - Fr; }',
-        'else if (up) { float ro = gRough; wetDown(c, gRough, gN, hgt, P, cl == 4 || cl == 11 ? 0.25 : A.w == 5.0 ? 0.45 : 1.0);',
-        '#if MIRROR_N > 0', '  if (uWet > 0.02) { float Fr = (0.03 + 0.97 * pow(1.0 - max(dot(V, gN), 0.0), 5.0)) * mix(0.55 * smoothstep(0.75, 0.30, gRough), 1.0, smoothstep(0.28, 0.05, gRough)) * uWet; vec3 rr = reflect(-V, gN); rr.y = max(abs(rr.y), 0.01); gEmi = cityMirror(P, normalize(rr), 1.0 + 5.0 * gRough) * Fr; c *= 1.0 - Fr; }', '#endif', '}',
+        'else if (up) { float ro = gRough; wetDown(c, gRough, gN, hgt, P, cl == 4 || cl == 11 ? 0.25 : cl == 1 || cl == 2 ? 0.30 : A.w == 5.0 ? 0.45 : 1.0);',
+        '#if MIRROR_N > 0', '  if (uWet > 0.02) { float Fr = (0.03 + 0.97 * pow(1.0 - max(dot(V, gN), 0.0), 5.0)) * mix((cl == 0 ? 0.55 : 0.30) * smoothstep(0.75, 0.30, gRough), 1.0, smoothstep(0.28, 0.05, gRough)) * uWet; vec3 rr = reflect(-V, gN); rr.y = max(abs(rr.y), 0.01); gEmi = cityMirror(P, normalize(rr), 1.0 + 5.0 * gRough) * Fr; c *= 1.0 - Fr; }', '#endif', '}',
         'diffuseColor.rgb = c;'].join('\n'), { side: T.DoubleSide });
     // ---- paint, manhole covers, patches
     G.markMat = build('marks', 'attribute vec4 aP; attribute vec4 aK; attribute vec2 aL; varying vec2 vL; flat varying vec4 vK; flat varying float vLen;',
