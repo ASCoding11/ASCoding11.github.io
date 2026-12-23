@@ -17,9 +17,9 @@
   Object.assign(K.SIZES, S.SIZES);
   EX.landmarks = EX.landmarks || {};
 
-  const STONE = { gothic: 1, limegothic: 1, brickgothic: 1, firestone: 1, brownstone: 1, romanesque: 1, victorian: 1 };
+  const STONE = { gothic: 1, limegothic: 1, brickgothic: 1, firestone: 1, brownstone: 1, romanesque: 1, victorian: 1, chicago: 1 };
   const HOUSE = { house: 1, tudor: 1, colonial: 1 };
-  const MODERN = { brickmodern: 1, limemodern: 1, concrete: 1, granite: 1, glass: 1, steel: 1, aggregate: 1 };
+  const MODERN = { brickmodern: 1, limemodern: 1, concrete: 1, granite: 1, glass: 1, steel: 1, aggregate: 1, regenstein: 1, shaft: 1, fins: 1, palevsky: 1 };
   // the paints and bricks of ordinary streets
   const PAINT = [[1, 1, 0.98], [0.96, 0.94, 0.86], [0.78, 0.82, 0.84], [0.86, 0.83, 0.72], [0.70, 0.74, 0.70], [0.98, 0.97, 0.94], [0.62, 0.68, 0.74], [0.90, 0.86, 0.78], [0.80, 0.76, 0.70], [0.55, 0.58, 0.60]];
   const BRICKS = [[1, 1, 1], [0.94, 0.88, 0.84], [1.05, 0.96, 0.88], [0.86, 0.84, 0.84], [1.0, 0.9, 0.84]];
@@ -31,7 +31,7 @@
     const o = this.p.length / 3;
     for (let k = 0; k < pts.length; k++) {
       this.p.push(pts[k][0], pts[k][1], pts[k][2]); this.n.push(Math.round(n[0] * 127), Math.round(n[1] * 127), Math.round(n[2] * 127), 0);
-      this.f.push(fs[k][0], fs[k][1], fs[k][2], fs[k][3]); this.s.push(st, seed);
+      this.f.push(fs[k][0], fs[k][1], fs[k][2], fs[k][3]); this.s.push(st, Math.floor(seed * 1023) / 1024);
       this.c.push(Math.min(255, tint[0] * 200), Math.min(255, tint[1] * 200), Math.min(255, tint[2] * 200), 255);
     }
     for (let k = 2; k < pts.length; k++) this.i.push(o, o + k - 1, o + k);

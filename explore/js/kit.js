@@ -262,7 +262,7 @@
       var d = ux * t[0] + uy * t[1] + uz * t[2]; var vx = ux - d * t[0], vy = uy - d * t[1], vz = uz - d * t[2], vl = Math.hypot(vx, vy, vz);
       if (vl < 1e-4) { vx = 1 - t[0] * t[0]; vy = -t[0] * t[1]; vz = -t[0] * t[2]; vl = Math.hypot(vx, vy, vz) || 1; }
       vx /= vl; vy /= vl; vz /= vl; ux = vx; uy = vy; uz = vz;
-      var wx = t[1] * vz - t[2] * vy, wy = t[2] * vx - t[0] * vz, wz = t[0] * vy - t[1] * vx;
+      var wx = vy * t[2] - vz * t[1], wy = vz * t[0] - vx * t[2], wz = vx * t[1] - vy * t[0];   // this way round, so that the skin faces outwards
       var rx = typeof R.r === 'number' ? R.r : R.r[0], ry = typeof R.r === 'number' ? R.r : R.r[1];
       var ring = [];
       for (j = 0; j <= seg; j++) {

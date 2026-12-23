@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Explore real places in 3D – ASCoding</title>
-<meta name="description" content="Walk or fly around real places in your browser, built in 3D from public maps and laser surveys. Start with Princeton University’s campus. Free, no download or account needed.">
+<meta name="description" content="Walk or fly around real places in your browser, built in 3D from public maps and laser surveys. Princeton and the University of Chicago are open. Free, no download or account needed.">
 <link rel="canonical" href="https://ascoding11.github.io/explore/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -28,6 +28,7 @@
  "description": "Walk or fly around real places in your browser, built in 3D from public maps and laser surveys.",
  "isPartOf": { "@type": "WebSite", "name": "ASCoding", "url": "https://ascoding11.github.io/" },
  "hasPart": [
+  { "@type": "WebApplication", "name": "University of Chicago in 3D", "url": "https://ascoding11.github.io/explore/chicago/" },
   { "@type": "WebApplication", "name": "Princeton University in 3D", "url": "https://ascoding11.github.io/explore/princeton/" }
  ]
 }
@@ -72,8 +73,26 @@
   <section aria-label="Places">
     <div class="stack">
     <article class="project">
+      <a class="shot" href="chicago/" aria-label="Open the University of Chicago in 3D">
+        <img src="chicago/preview.jpg" srcset="chicago/preview-640.webp 640w, chicago/preview-1280.webp 1280w, chicago/preview.jpg 1920w" sizes="(max-width:900px) calc(100vw - 40px), 1120px" alt="Harper Memorial Library in afternoon light: a long limestone front with tall pointed windows between two battlemented towers, a bronze statue on a granite pedestal before it, and trees in autumn colour." width="1920" height="1200">
+      </a>
+      <div class="body">
+        <h3>University of Chicago</h3>
+        <p>Limestone towers and red tile roofs in Hyde Park, from the Mansueto Library’s glass dome to the Law School’s pool. Go in under the gargoyles of Cobb Gate, cross the bridge over Botany Pond, or stand back on the Midway to see the two towers of Harper Library.</p>
+        <ul class="feats">
+          <li>About 800 buildings and 4,700 trees, placed from public surveys</li>
+          <li>21 sights to find, from Robie House to the spot of the first nuclear chain reaction</li>
+          <li>Any hour from dawn to night, in autumn, summer or spring</li>
+          <li>Keyboard and mouse, a game controller, or two thumbs on a phone</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="chicago/">Walk around UChicago</a>
+        </div>
+      </div>
+    </article>
+    <article class="project">
       <a class="shot" href="princeton/" aria-label="Open Princeton University in 3D">
-        <img src="princeton/preview.jpg" srcset="princeton/preview-640.webp 640w, princeton/preview-1280.webp 1280w, princeton/preview.jpg 1920w" sizes="(max-width:900px) calc(100vw - 40px), 1120px" alt="Blair Arch at Princeton in late afternoon light: a stone tower over a pointed arch, a broad flight of steps, and trees in autumn colour." width="1920" height="1200">
+        <img src="princeton/preview.jpg" srcset="princeton/preview-640.webp 640w, princeton/preview-1280.webp 1280w, princeton/preview.jpg 1920w" sizes="(max-width:900px) calc(100vw - 40px), 1120px" alt="Blair Arch at Princeton in late afternoon light: a stone tower over a pointed arch, a broad flight of steps, and trees in autumn colour." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
         <h3>Princeton University</h3>
@@ -98,7 +117,7 @@
       <li><b>On a phone</b><span>Your left thumb walks and your right thumb looks. Turn the phone sideways for a wider view.</span></li>
       <li><b>If it feels slow</b><span>Open Settings and pick a lower detail. The page also eases off by itself on slower computers.</span></li>
     </ul>
-    <p class="made">The University of Chicago is next, then monuments around the world. These are our own models, made from maps by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and the <a href="https://overturemaps.org">Overture Maps Foundation</a> and laser surveys by the US Geological Survey. They aren’t made or endorsed by the places shown.</p>
+    <p class="made">Monuments around the world are next. These are our own models, made from maps by <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and the <a href="https://overturemaps.org">Overture Maps Foundation</a> and laser surveys by the US Geological Survey. They aren’t made or endorsed by the places shown.</p>
   </section>
 
   <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../outreach/">Outreach</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>

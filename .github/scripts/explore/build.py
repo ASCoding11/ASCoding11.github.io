@@ -46,12 +46,27 @@ for b in B:
             q=b['g'].difference(Polygon(quad(ox,oy,deg,(-hw,hw),(-hw,hw)))); parts=sorted([z for z in getattr(q,'geoms',[q]) if z.area>25],key=lambda z:-z.area); b=dict(b,g=parts[0]); B2+=[dict(b,g=z) for z in parts[1:]]
     B2.append(b)
 B=B2
+# a building of many heights, drawn on the map as one, is split into the parts its table gives: a rectangle in a frame, or a
+# box cut out of its own outline, each with its own style, height and roof; None stands for whatever is left over
+B2=[]
+for b in B:
+    ps=getattr(T,'PARTS',{}).get(b['n'])
+    if not ps: B2.append(b); continue
+    left=b['g']
+    for i,(q,o) in enumerate(ps):
+        if q is None: g=left.buffer(-0.4).buffer(0.4,join_style=2)
+        elif len(q)==4 and not hasattr(q[0],'__len__'): g=b['g'].intersection(box(q[0],q[2],q[1],q[3]))
+        else: g=Polygon(quad(*q[0],q[1],q[2],q[3]))
+        left=left.difference(g.buffer(0.05))
+        for z in getattr(g,'geoms',[g]):
+            if z.geom_type=='Polygon' and z.area>12: B2.append(dict(b,g=z,n=b['n'] if o.get('named') else '',over=dict({'notower':True} if 'h' in o else {},**o)))
+B=B2
 # ramps: ground under steps modelled by hand
 for ox,oy,deg,hw,prof in getattr(T,'RAMP',[]):
     s_,c_=math.sin(math.radians(deg)),math.cos(math.radians(deg)); jj,ii=np.meshgrid(np.arange(dem.shape[1]),np.arange(dem.shape[0])); X_=bx0+jj+.5-ox; Y_=by1-ii-.5-oy; u=X_*s_+Y_*c_; v=np.abs(-X_*c_+Y_*s_)
     k=np.clip(1-(v-hw)/1.0,0,1)*((u>=prof[0][0])&(u<=prof[-1][0])); dem=dem*(1-k)+k*(np.interp(u,[a for a,_ in prof],[z for _,z in prof])+Z0)
 for bi,b in enumerate(B):
-    g=b['g']; name=b['n']; ov=dict(T.default(b)); ov.update(T.TABLE.get(name,{})) 
+    g=b['g']; name=b['n']; ov=dict(T.default(b)); ov.update(T.TABLE.get(name,{})); ov.update(b.get('over',{}))
     for (nx,ny),o in T.AT:
         if g.contains(Point(nx,ny)): ov.update(o)
     if ov.get('drop'): continue
@@ -171,7 +186,7 @@ for typ in('land_use','infrastructure','land','water'):
         for q in getattr(g,'geoms',[g]):
             if q.geom_type!='Polygon' or q.area<4: continue
             q=q.simplify(0.25); areas.append(['grass' if k=='bed' and q.area>260 else k,[ [[R1(x),R1(y)] for x,y in rr.coords[:-1]] for rr in [q.exterior,*q.interiors]]])
-areas+=T.AREAS
+areas=[a for i,a in enumerate(areas) if a not in areas[:i]]+T.AREAS   # some ponds are listed twice
 pts=[]
 for s in load(pl,'infrastructure'):
     if s['g'].geom_type=='Point' and Wb.contains(s['g']) and s['class'] in('artwork','bench','fountain','bicycle_parking','fire_hydrant','post_box','bus_stop','flagpole','traffic_signals'): pts.append([s['class'],R1(s['g'].x),R1(s['g'].y)]+([nm(s)] if nm(s) else []))
