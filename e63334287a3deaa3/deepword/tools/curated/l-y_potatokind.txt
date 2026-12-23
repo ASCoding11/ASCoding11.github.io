@@ -1,0 +1,46 @@
+list: y_potatokind
+# Name a kind of potato
+
+[said]
+sweet potato
+russet
+red
+--- 3
+yukon gold
+baked
+mashed
+idaho
+golden
+fried
+purple
+--- 10
+fingerling
+white
+baby
+new
+roasted
+hash browns
+boiled
+scalloped
+brown
+yam
+loaded
+twice baked
+small
+tater tots
+au gratin
+chips
+hot potato
+couch potato
+mr potato head
+steamed
+--- 30
+
+[gem]
+king edward
+maris piper
+kennebec
+japanese sweet potato
+adirondack blue
+red bliss
+duchess

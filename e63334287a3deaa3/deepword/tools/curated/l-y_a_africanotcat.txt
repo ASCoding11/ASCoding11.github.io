@@ -1,0 +1,44 @@
+list: y_a_africanotcat
+# Name an animal that lives in Africa but is not a big cat
+
+[said]
+Elephant
+Giraffe
+Zebra
+--- 3
+Hippo
+Rhino
+Gorilla
+Hyena
+Monkey
+Crocodile
+Ostrich
+--- 10
+Gazelle
+Antelope
+Meerkat
+Chimpanzee
+Wildebeest
+Buffalo
+Warthog
+Snake
+Baboon
+Flamingo
+Lemur
+Camel
+Impala
+Vulture
+Black mamba
+Parrot
+Wild dog
+Bird
+
+[gem]
+Okapi
+Aardvark
+Pangolin
+Shoebill
+Bongo
+Honey badger
+Gerenuk
+Fennec fox

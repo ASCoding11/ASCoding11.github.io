@@ -1,0 +1,47 @@
+list: y_sc_helpplanet
+# Name a way to help the planet (save energy, save water, make less trash)
+
+[said]
+recycle
+turn off the lights
+plant trees
+--- 3
+ride a bike
+walk
+pick up trash
+carpool
+reuse
+use less water
+reusable water bottle
+--- 10
+electric car
+take shorter showers
+solar panels
+compost
+turn off the water
+reusable bags
+don't litter
+use less plastic
+take the bus
+reduce
+wind power
+paper straws
+beach cleanup
+use less electricity
+donate clothes
+eat less meat
+plant a garden
+unplug chargers
+save the bees
+LED light bulbs
+--- 30
+
+[gem]
+rain barrel
+hang clothes to dry
+buy used clothes
+fix something instead of throwing it away
+wash clothes in cold water
+meatless Monday
+low-flow toilet
+Earth Hour

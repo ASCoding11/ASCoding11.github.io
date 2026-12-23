@@ -1,0 +1,47 @@
+list: y_workingdogs
+# Name a dog that hunts, herds, guards or pulls a sled
+
+[said]
+German shepherd
+Husky
+Beagle
+--- 3
+Border collie
+Hound
+Labrador
+Golden retriever
+Australian shepherd
+Rottweiler
+Greyhound
+--- 10
+Alaskan malamute
+Doberman
+Pit bull
+Corgi
+Great Pyrenees
+Belgian Malinois
+Collie
+Pointer
+Sheepdog
+Blue heeler
+Foxhound
+Coonhound
+Mastiff
+Retriever
+Cane Corso
+Great Dane
+Bernese mountain dog
+Terrier
+Dachshund
+Samoyed
+--- 30
+
+[gem]
+Catahoula leopard dog
+Karelian bear dog
+Komondor
+Treeing Walker coonhound
+Puli
+Norwegian elkhound
+Rhodesian ridgeback
+Kelpie

@@ -52,10 +52,10 @@
     if (d.kind === 'ammo') { const take = Math.min(n, 40 - this.arrowsN); this.arrowsN += take; this.changed(); return n - take; }
     if (d.kind === 'pack') { if (this.hasPack) return n; this.hasPack = true; this.pack = [null, null, null, null, null, null]; this.changed(); return n - 1; }
     const max = d.stack || 1;
-    const groups = d.kind === 'weapon' ? [this.belt, this.pack] : [this.pack, this.belt];
+    const groups = d.kind === 'weapon' ? [this.belt, this.pack] : [this.pack, this.belt], quick = /heal|food|cure/.test(d.kind);
     if (max > 1) for (const g of [this.belt, this.pack]) if (g) for (const s of g) if (s && s.type === type && s.n < max && n > 0) { const k = Math.min(max - s.n, n); s.n += k; n -= k; }
-    // a player's bandages: on the belt, at the far end from the hands, while that leaves a place there for a weapon
-    if (d.kind === 'heal' && !this.isBot && this.pack) for (let i = this.belt.length - 1; i >= 0 && n > 0; i--) if (!this.belt[i] && i !== this.sel && this.belt.filter(s => !s).length > 1) { const k = Math.min(max, n); this.belt[i] = { type, n: k }; n -= k; }
+    // a player's bandages, food and cures: on the belt, at the far end from the hands, while that leaves a place there for a weapon
+    if (quick && !this.isBot && this.pack) for (let i = this.belt.length - 1; i >= 0 && n > 0; i--) if (!this.belt[i] && i !== this.sel && this.belt.filter(s => !s).length > 1) { const k = Math.min(max, n); this.belt[i] = { type, n: k }; n -= k; }
     for (const g of groups) {
       if (!g) continue;
       // a weapon goes to the slot in your hands first if that is empty
@@ -117,7 +117,11 @@
       if (inp.throwIt) C.tryThrow(this);
       if (inp.drop && this.act.type === 'idle') this.dropHeld();
       if (inp.eat) this.eatKey();
-    } else if (this.act.type === 'guard' || this.act.type === 'draw') C.idle(this);
+    } else {
+      if (this.act.type === 'guard' || this.act.type === 'draw') C.idle(this);
+      // (hands full: say why nothing happens)
+      if (this.isLocal && (inp.sleep || inp.eat) && (this.climb || this.swimming)) HK.emit('msg', HK.t(this.climb ? 'Your hands are full while you climb. Get up into the branches first.' : 'Not while you are swimming.'));
+    }
     C.tick(this, dt);
     // ---- movement ----
     // forward, still held from climbing a tree, does nothing up on the branches until it is let go: it used to walk you off the far side
@@ -177,7 +181,7 @@
         if (this.stamina <= 0) { if (this.tiredS !== 2) { this.tiredS = 2; HK.emit('msg', HK.t('You are too tired to stay up. Get out of the water!'), 'bad'); } }
         else if (this.stamina < 25 && !this.tiredS) { this.tiredS = 1; HK.emit('msg', HK.t('You are tiring. Swim for the shore.'), 'bad'); }
       }
-      if (this.stamina <= 0) this.hurt(5 * dt, { kind: 'drown', w: 'water' }, true);
+      if (this.stamina <= 0) this.hurt(5 * dt, { kind: W.flood ? 'flooded' : 'drown', w: 'water' }, true);
       const ty = lvl - 1.33;
       this.pos.y = damp(this.pos.y, ty, 6, dt); this.vel.y = 0; this.grounded = false;
       this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
@@ -273,7 +277,7 @@
   };
   P.startClimb = function (t) {
     const onPerch = Math.abs(this.pos.y - t.perchY) < 0.2;
-    this.climb = { tree: t, ang: Math.atan2(this.pos.z - t.z, this.pos.x - t.x), h: onPerch ? t.perchY - t.y - 0.9 : Math.max(0.05, this.pos.y - t.y) };
+    this.climb = { tree: t, ang: Math.atan2(this.pos.z - t.z, this.pos.x - t.x), h: onPerch ? t.perchY - t.y - 0.9 : Math.max(0.05, this.pos.y - t.y), down: onPerch, held: true };
     this.vel.set(0, 0, 0); this.grounded = false; this.crouch = false; this.sprinting = false;
     if (this.act.type !== 'idle') HK.Combat.idle(this);
     if (this.isLocal) HK.emit('sfx', 'climb');
@@ -281,7 +285,10 @@
   P.climbStep = function (dt, inp) {
     const c = this.climb, t = c.tree, top = t.perchY - t.y;
     let dh = 0;
-    if (inp.mz > 0.3 && this.stamina > 0) { dh = T.CLIMB_UP; this.stamina = Math.max(0, this.stamina - T.STAM_CLIMB * dt); this.stamT = T.STAM_DELAY; }
+    // "Climb down" goes down by itself: forward still held from walking to the trunk doesn't turn you round, a fresh press does
+    if (inp.mz <= 0.3) c.held = false; else if (!c.held) c.down = false;
+    if (c.down) dh = -T.CLIMB_UP * 1.5;
+    else if (inp.mz > 0.3 && this.stamina > 0) { dh = T.CLIMB_UP; this.stamina = Math.max(0, this.stamina - T.STAM_CLIMB * dt); this.stamT = T.STAM_DELAY; }
     else if (inp.mz < -0.3) dh = -T.CLIMB_UP * 1.5;
     else if (this.stamina <= 0) dh = -1;
     c.h += dh * dt;
@@ -347,12 +354,15 @@
   // your own choice, as before.)
   P.eatKey = function () {
     if (this.act.type !== 'idle') return false;
+    // (wild food the logbook has been opened at this match is no mystery any more: what it calls safe is as good as a ration)
+    const read = this.isLocal && HK.Match.mine && HK.Match.mine.read, tox = HK.Match.toxic;
     let safe = null, wild = null;
-    for (const g of [this.belt, this.pack]) if (g) for (const s of g) if (s && HK.ITEMS[s.type].kind === 'food') { if (HK.ITEMS[s.type].forage) wild = wild || s; else safe = safe || s; }
+    for (const g of [this.belt, this.pack]) if (g) for (const s of g) if (s && HK.ITEMS[s.type].kind === 'food') { if (!HK.ITEMS[s.type].forage) safe = safe || s; else if (!wild || (read && tox[wild.type] && !tox[s.type])) wild = s; }
+    if (read && !safe && wild && !tox[wild.type]) safe = wild;
     if (safe || !wild) return this.consume('food', safe && safe.type);
     if (this.eatAsk === wild.type && HK.now() - this.eatAskT < 8000) { this.eatAsk = null; return this.consume('food', wild.type); }
     this.eatAsk = wild.type; this.eatAskT = HK.now();
-    if (this.isLocal) HK.emit('msg', HK.t('{food}: check the logbook first, some wild food is deadly. Eat again to eat it.', { food: HK.t(HK.ITEMS[wild.type].name) }), 'bad');
+    if (this.isLocal) HK.emit('msg', HK.t(!read ? '{food}: check the logbook first, some wild food is deadly. Eat again to eat it.' : tox[wild.type] === 2 ? '{food}: the logbook says it is DEADLY. Eat again only if you mean it.' : '{food}: the logbook says it makes you sick. Eat again to eat it.', { food: HK.t(HK.ITEMS[wild.type].name) }), 'bad');
     return false;
   };
   P.finishConsume = function (a) {
@@ -390,7 +400,7 @@
     if (this.sleeping) {
       const k = HK.Sky.night > 0.5 ? T.REST_SLEEP_NIGHT : T.REST_SLEEP_DAY;
       this.rest = Math.min(100, this.rest + k * dt);
-      if (this.hunger > 0) this.hp = Math.min(T.HP, this.hp + T.SLEEP_HEAL * dt);
+      if (this.hunger > 0) this.hp = Math.min(T.HP, this.hp + T.SLEEP_HEAL * clamp(1 - ((this.aloneT || 0) - 45) / 90, 0.2, 1) * dt);      // (less the longer nobody has seen you: match.js)
       if (this.rest >= 100 && this.isBot) this.wake();
       if (this.rest >= 100 && this.isLocal && !this.fullMsg) { this.fullMsg = true; HK.emit('msg', HK.t(HK.isTouch ? 'Fully rested. Move to get up.' : 'Fully rested. Press any move key to get up.'), 'good'); }
     } else { this.rest = Math.max(0, this.rest - 100 / T.REST_TIME * dt); this.fullMsg = false; }
@@ -540,7 +550,7 @@
     this.pos.set(x, y, z); this.ppos.set(x, y, z); this.vel.set(0, 0, 0); this.yaw = yaw; this.pitch = 0;
     this.alive = true; this.hp = T.HP; this.stamina = T.STAMINA; this.hunger = 100; this.rest = 100; this.poison = null; this.sickT = 0;
     this.belt = [null, null, null, null]; this.pack = null; this.sel = 0; this.arrowsN = 0; this.hasPack = false; this.item = null;
-    this.climb = null; this.sleeping = false; this.swimming = false; this.crouch = false; this.grounded = true; this.kills = 0; this.deadT = 0;
+    this.aloneT = 0; this.climb = null; this.sleeping = false; this.swimming = false; this.crouch = false; this.grounded = true; this.kills = 0; this.deadT = 0;
     this.lieK = 0; this.diedSat = false; this.pf = null; this.dead0 = null; this.deathSeen = false; this.lastHitBy = null; this.hidden = false; this.concealed = false; this.showT = 0; this.wp.fresh = false;
     this.act = { type: 'idle', t: 0, seq: ++this.actSeq, t0: HK.now() };
     this.changed();

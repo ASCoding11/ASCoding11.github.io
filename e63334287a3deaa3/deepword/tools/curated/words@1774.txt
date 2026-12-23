@@ -1,0 +1,8 @@
+prompt: 1774 | Name a word with exactly six letters that ends in -ing (like FLYING)
+
+[gem]
+boding
+eyeing
+gating
+offing
+mowing

@@ -1,0 +1,48 @@
+list: y_lf_summerpack
+# Name something you'd pack for a summer vacation
+
+[said]
+Swimsuit
+Sunscreen
+Clothes
+--- 3
+Towel
+Flip-flops
+Sunglasses
+Shorts
+Toothbrush
+Hat
+Phone
+--- 10
+Shoes
+Shirts
+Sandals
+Underwear
+Money
+Snacks
+Camera
+Book
+Charger
+Socks
+Water bottle
+Toothpaste
+Tank top
+Passport
+Dress
+Beach ball
+Goggles
+Pajamas
+
+[lure]
+Floatie
+Beach umbrella
+Headphones
+Sand toys
+Deodorant
+
+[gem]
+Snorkel
+Bug spray
+Aloe vera
+Boogie board
+Cooler

@@ -1,0 +1,45 @@
+list: y_p_french
+# Name someone famous who is French, or something French from a book, movie or song
+
+[said]
+Napoleon
+Marie Antoinette
+Joan of Arc
+--- 3
+Kylian Mbappé
+Claude Monet
+Ratatouille
+Miraculous Ladybug
+Les Misérables
+Belle
+Madeline
+--- 10
+Beauty and the Beast
+Victor Wembanyama
+Timothée Chalamet
+The Hunchback of Notre Dame
+Emmanuel Macron
+Louis XIV
+Coco Chanel
+Tony Parker
+Marie Curie
+Asterix
+Gustave Eiffel
+The Little Prince
+Zinedine Zidane
+Louis Vuitton
+Daft Punk
+Edith Piaf
+Pepé Le Pew
+Thierry Henry
+The Phantom of the Opera
+Claude Debussy
+--- 30
+
+[gem]
+Louis Braille
+Marcel Marceau
+Jacques Cousteau
+Jules Verne
+Alouette
+Barbapapa

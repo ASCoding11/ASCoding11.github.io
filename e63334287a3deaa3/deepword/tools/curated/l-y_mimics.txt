@@ -1,0 +1,38 @@
+list: y_mimics
+# Name an animal that can copy sounds or talk
+
+[said]
+Parrot
+Human
+African grey parrot
+--- 3
+Mockingbird
+Parakeet
+Cockatoo
+Macaw
+Raven
+Crow
+Mynah
+--- 10
+Lyrebird
+Cockatiel
+Starling
+Dolphin
+Orca
+Gorilla
+Dog
+Cat
+Elephant
+Blue jay
+Catbird
+Seal
+Monkey
+
+[gem]
+Beluga whale
+Racket-tailed drongo
+Orangutan
+Hill myna
+Harbor seal
+Superb lyrebird
+Margay

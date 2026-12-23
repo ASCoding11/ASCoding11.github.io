@@ -1,0 +1,39 @@
+list: y_withcoconut
+# Name a food or drink with coconut in it
+
+[said]
+coconut water
+pina colada
+coconut milk
+--- 3
+coconut cake
+almond joy
+coconut shrimp
+mounds
+coconut macaroons
+coconut ice cream
+coconut oil
+--- 10
+samoas
+coconut cream pie
+thai curry
+bounty
+coconut cookies
+german chocolate cake
+coconut rice
+coconut chips
+coconut yogurt
+trail mix
+granola
+coconut lacroix
+smoothie
+coconut candy
+coconut donut
+acai bowl
+
+[gem]
+haupia
+lamingtons
+tom kha gai
+tembleque
+ambrosia

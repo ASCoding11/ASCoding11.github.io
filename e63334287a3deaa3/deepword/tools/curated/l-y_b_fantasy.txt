@@ -1,0 +1,43 @@
+list: y_b_fantasy
+# Name a fantasy book or series, with magic, dragons or other worlds
+
+[said]
+Harry Potter
+The Lord of the Rings
+Percy Jackson & the Olympians
+--- 3
+The Hobbit
+The Chronicles of Narnia
+The Lion, the Witch and the Wardrobe
+Wings of Fire
+Eragon
+Keeper of the Lost Cities
+Alice's Adventures in Wonderland
+--- 10
+Peter Pan
+The Land of Stories
+The Wizard of Oz
+Fablehaven
+Warriors
+Charlie and the Chocolate Factory
+Inkheart
+The Heroes of Olympus
+Amari and the Night Brothers
+Artemis Fowl
+Harry Potter and the Chamber of Secrets
+The School for Good and Evil
+How to Train Your Dragon
+The Spiderwick Chronicles
+Tuck Everlasting
+Magic Tree House
+Harry Potter and the Goblet of Fire
+The Phantom Tollbooth
+The Golden Compass
+
+[gem]
+The Neverending Story
+A Wrinkle in Time
+Howl's Moving Castle
+Ella Enchanted
+Redwall
+The Princess Bride

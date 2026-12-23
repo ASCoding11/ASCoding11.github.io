@@ -1,0 +1,6 @@
+prompt: 1798 | Name a three-letter word with U in the middle (like RUN)
+
+[gem]
+pug
+tux
+auk

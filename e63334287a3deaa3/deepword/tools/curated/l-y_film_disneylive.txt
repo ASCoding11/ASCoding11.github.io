@@ -1,0 +1,45 @@
+list: y_film_disneylive
+# Name a live-action Disney movie (not a cartoon)
+
+[said]
+Pirates of the Caribbean: The Curse of the Black Pearl
+The Little Mermaid
+Cinderella
+--- 3
+High School Musical
+Beauty and the Beast
+The Lion King
+Aladdin
+Mary Poppins
+Freaky Friday
+Lilo & Stitch
+--- 10
+Maleficent
+The Parent Trap
+Hocus Pocus
+Descendants
+Enchanted
+The Princess Diaries
+Mulan
+Jungle Cruise
+Cruella
+Camp Rock
+The Jungle Book
+Honey, I Shrunk the Kids
+Snow White
+Alice in Wonderland
+Dumbo
+National Treasure
+Teen Beach Movie
+Zombies
+Haunted Mansion
+Pete's Dragon
+--- 30
+
+[gem]
+Tuck Everlasting
+The Love Bug
+Tron
+Darby O'Gill and the Little People
+Return to Oz
+Old Yeller

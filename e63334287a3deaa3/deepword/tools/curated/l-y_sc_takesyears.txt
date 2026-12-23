@@ -1,0 +1,47 @@
+list: y_sc_takesyears
+# Name something that takes years to grow, form or finish
+
+[said]
+tree
+diamond
+school
+--- 3
+child
+building
+house
+mountain
+book
+human
+redwood
+--- 10
+canyon
+hair
+cave
+oak tree
+coal
+glacier
+bridge
+pyramid
+career
+stalactite
+movie
+castle
+fossil
+oil
+island
+planet
+coral reef
+relationship
+learning an instrument
+becoming a doctor
+--- 30
+
+[gem]
+Sagrada Familia
+bonsai tree
+Great Wall of China
+pearl
+Mount Rushmore
+PhD
+cactus
+petrified wood

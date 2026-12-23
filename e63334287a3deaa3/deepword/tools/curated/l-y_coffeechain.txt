@@ -1,0 +1,47 @@
+list: y_coffeechain
+# Name a coffee, donut, bakery or bagel chain
+
+[said]
+starbucks
+dunkin'
+krispy kreme
+--- 3
+dutch bros
+panera
+tim hortons
+einstein bros
+caribou
+peet's
+crumbl
+--- 10
+cinnabon
+shipley
+bruegger's
+voodoo
+black rifle
+scooter's
+insomnia
+7 brew
+auntie anne's
+mccafe
+duck donuts
+biggby
+nothing bundt cakes
+coffee bean
+corner bakery
+paris baguette
+mochinut
+manhattan bagel
+bagel shop
+sprinkles
+--- 30
+
+[gem]
+philz
+blue bottle
+tous les jours
+human bean
+pj's
+stan's
+honey dew
+yum yum

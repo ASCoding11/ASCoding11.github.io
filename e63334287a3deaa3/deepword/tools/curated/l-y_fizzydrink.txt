@@ -1,0 +1,45 @@
+list: y_fizzydrink
+# Name a fizzy drink
+
+[said]
+coke
+sprite
+pepsi
+--- 3
+dr pepper
+root beer
+mountain dew
+fanta
+ginger ale
+soda
+sparkling water
+--- 10
+diet coke
+7up
+grape soda
+cream soda
+sparkling cider
+red bull
+monster
+la croix
+starry
+coke zero
+bubly
+cherry coke
+poppi
+sparkling grape juice
+tonic water
+club soda
+perrier
+a&w
+crush
+olipop
+--- 30
+
+[gem]
+moxie
+kombucha
+ramune
+irn-bru
+cheerwine
+egg cream

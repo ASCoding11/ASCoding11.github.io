@@ -1,0 +1,47 @@
+list: y_sp_stadium
+# Name something you would see at a big sports stadium
+
+[said]
+seats
+fans
+field
+--- 3
+scoreboard
+players
+hot dogs
+popcorn
+lights
+mascot
+flags
+--- 10
+food
+ball
+referee
+cheerleaders
+bathrooms
+signs
+tv cameras
+goal
+foam finger
+tickets
+parking lot
+jerseys
+security guards
+coaches
+concession stand
+soda
+ice cream
+beach ball
+nachos
+bleachers
+--- 30
+
+[gem]
+turnstile
+blimp
+box seats
+ushers
+press box
+dugout
+retractable roof
+t-shirt cannon

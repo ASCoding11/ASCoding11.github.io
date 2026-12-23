@@ -1,0 +1,43 @@
+list: y_a_youtuber
+# Name a YouTuber, streamer or YouTube channel
+
+[said]
+MrBeast
+Dude Perfect
+Markiplier
+--- 3
+Blippi
+Ryan's World
+Ms. Rachel
+Mark Rober
+DanTDM
+Unspeakable
+Ninja
+--- 10
+CoComelon
+Smosh
+Jacksepticeye
+Preston
+Dream
+Aphmau
+Zach King
+Good Mythical Morning
+Vsauce
+Sidemen
+Stampy
+Kids Diana Show
+Vlad and Niki
+Rosanna Pansino
+LankyBox
+Emma Chamberlain
+Like Nastya
+Collins Key
+TommyInnit
+
+[gem]
+Bad Lip Reading
+Epic Rap Battles of History
+Kurzgesagt
+Bob Ross
+The Slow Mo Guys
+Primitive Technology

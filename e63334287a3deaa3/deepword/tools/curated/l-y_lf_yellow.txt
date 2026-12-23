@@ -1,0 +1,57 @@
+list: y_lf_yellow
+# Name something yellow or gold
+
+[said]
+Sun
+Banana
+Lemon
+--- 3
+School bus
+SpongeBob
+Bee
+Corn
+Sunflower
+Pikachu
+Taxi
+--- 10
+Duck
+Minions
+Cheese
+Winnie the Pooh
+Daffodil
+Pineapple
+Mustard
+Pencil
+Medal
+Ring
+Star
+Crown
+Trophy
+Jewelry
+Daisy
+Crayon
+Butter
+Coin
+Big Bird
+Chick
+--- 30
+
+[lure]
+Highlighter
+Canary
+Egg yolk
+Honey
+Lion
+Giraffe
+Homer Simpson
+Goldfish
+
+[gem]
+Oscar statue
+Pac-Man
+Fool's gold
+C-3PO
+Pot of gold
+King Midas
+Post-it note
+Hard hat

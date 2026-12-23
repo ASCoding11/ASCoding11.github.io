@@ -1,0 +1,45 @@
+list: y_a_canada
+# Name an animal that lives in Canada
+
+[said]
+Moose
+Beaver
+Bear
+--- 3
+Polar bear
+Goose
+Wolf
+Deer
+Caribou
+Elk
+Grizzly bear
+--- 10
+Fox
+Squirrel
+Raccoon
+Rabbit
+Lynx
+Bald eagle
+Otter
+Bison
+Loon
+Coyote
+Skunk
+Owl
+Arctic fox
+Cougar
+Seal
+Porcupine
+Wolverine
+Whale
+Duck
+
+[gem]
+Musk ox
+Narwhal
+Beluga whale
+Atlantic puffin
+Whooping crane
+Pine marten
+Hoary marmot
+Spirit bear

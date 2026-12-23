@@ -1,0 +1,47 @@
+list: y_summeranimals
+# Name a bug or an animal you see a lot in the summer
+
+[said]
+Mosquito
+Bee
+Fly
+--- 3
+Butterfly
+Firefly
+Ant
+Bird
+Dragonfly
+Ladybug
+Wasp
+--- 10
+Spider
+Grasshopper
+Cricket
+Snake
+Frog
+Squirrel
+Cicada
+Moth
+Beetle
+Turtle
+Lizard
+Seagull
+Crab
+Hummingbird
+Jellyfish
+Duck
+Rabbit
+Shark
+Dog
+Worm
+--- 30
+
+[gem]
+June bug
+Horsefly
+Mayfly
+Japanese beetle
+Katydid
+Water strider
+Daddy longlegs
+Osprey

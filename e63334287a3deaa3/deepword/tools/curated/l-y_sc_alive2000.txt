@@ -1,0 +1,41 @@
+list: y_sc_alive2000
+# Name a scientist who was still alive in the year 2000
+
+[said]
+Stephen Hawking
+Neil deGrasse Tyson
+Jane Goodall
+--- 3
+Bill Nye
+Katherine Johnson
+James Watson
+Sally Ride
+Mae Jemison
+Steve Jobs
+Anthony Fauci
+--- 10
+Jennifer Doudna
+Brian Cox
+Michio Kaku
+Francis Crick
+Richard Dawkins
+Temple Grandin
+Tim Berners-Lee
+Bill Gates
+Elon Musk
+Edward O. Wilson
+Noam Chomsky
+Buzz Aldrin
+Robert Ballard
+Mayim Bialik
+David Attenborough
+
+[gem]
+Peter Higgs
+Ruth Handler
+Tu Youyou
+Jocelyn Bell Burnell
+Norman Borlaug
+Dorothy Vaughan
+Edward Teller
+Jack Horner

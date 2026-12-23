@@ -1,6 +1,7 @@
 /*
  * The admin page's Pricing tab: every price in the shop, and changes to them that the server charges straight away.
- *   index.html (this folder) mounts it: BackRoomPricing.admin(panel, { sign: async (text) => base64 signature })
+ *   index.html (this folder) mounts it: BackRoomPricing.admin(panel, { sign: async (text) => base64 signature,
+ *   token: async () => a captain's Google ID token, asking them to sign in if they aren't })
  *
  * WHERE THE PRICES COME FROM. The code the shop itself runs, fetched and run here in a sandbox (a stand-in window like
  * shop/tools/server-data.js's, so nothing on this page or in this browser's storage is touched): cosmetics.js (the price
@@ -12,7 +13,8 @@
  *
  * WHAT A SAVE DOES. All the changes in force are one JSON text (the format is in functions/_prices.js), signed here with
  * the admin key (index.html's sign: only this page, unlocked with the two codes, holds it) and sent to POST /api/prices.
- * The server checks the signature and every value, keeps it in Firestore (prices/live, and prices_log for the History
+ * The save also carries a captain's Google sign-in (token), so the codes alone can't change a price.
+ * The server checks the sign-in, the signature and every value, keeps it in Firestore (prices/live, and prices_log for the History
  * card) and charges it at once. It also sends it with every wallet state, so open shop pages switch to it the next time
  * they read the wallet, and a purchase at a price that has gone up since the page showed it is refused, not charged.
  * A save names the change it started from (base), so one owner's save never quietly undoes the other's.
@@ -656,11 +658,13 @@
       if (!diff(D, S.d).length || Object.keys(bad).length) return;
       busy = true; drawBar(); say('Signing and saving…');
       try {
+        var tok = await api.token();   // first: a sign-in window may only open straight from the click
         var t = Math.max(Math.round(serverNow()), S.t + 1), O = toO(D, t), r = JSON.stringify(O);
         if (r.length > R_MAX) throw new Error('That’s too many changes for one save.');
         var sig = await api.sign(r);
-        var res = await fetch(API + 'prices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ r: r, sig: sig, base: S.t }) });
+        var res = await fetch(API + 'prices', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ r: r, sig: sig, base: S.t }) });
         var d = await res.json().catch(function () { return {}; });
+        if (d.reason === 'captain' && api.forget) await api.forget();   // the wrong Google account: ask again next time
         if (!res.ok) throw new Error(d.error || 'The server answered ' + res.status + '.');
         S.live = d.prices; S.t = d.t;
         S.log.unshift({ t: d.t, prices: d.prices }); S.log = S.log.slice(0, LOG_SHOW);

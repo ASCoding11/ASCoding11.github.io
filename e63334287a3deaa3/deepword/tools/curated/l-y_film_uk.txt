@@ -1,0 +1,43 @@
+list: y_film_uk
+# Name a movie set in London or somewhere else in Britain
+
+[said]
+Harry Potter and the Sorcerer's Stone
+Paddington
+Mary Poppins
+--- 3
+Peter Pan
+The Parent Trap
+Sherlock Holmes
+101 Dalmatians
+Cruella
+Peter Rabbit
+Brave
+--- 10
+Matilda
+Notting Hill
+Nanny McPhee
+Paddington 2
+Chicken Run
+Oliver!
+Enola Holmes
+Spider-Man: Far From Home
+Robin Hood
+Mary Poppins Returns
+Wallace & Gromit: The Curse of the Were-Rabbit
+The Sword in the Stone
+What a Girl Wants
+The Great Mouse Detective
+Wonka
+Pride & Prejudice
+Skyfall
+The King's Speech
+Christopher Robin
+
+[gem]
+Bend It Like Beckham
+Bedknobs and Broomsticks
+My Fair Lady
+Millions
+The Railway Children
+Gregory's Girl

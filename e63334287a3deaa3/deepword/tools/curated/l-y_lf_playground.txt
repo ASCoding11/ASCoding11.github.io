@@ -1,0 +1,53 @@
+list: y_lf_playground
+# Name something kids play on or do at a playground
+
+[said]
+Swings
+Slide
+Monkey bars
+--- 3
+Tag
+Seesaw
+Basketball
+Climbing wall
+Hide and seek
+Jungle gym
+Merry-go-round
+--- 10
+Sandbox
+Soccer
+Hopscotch
+Run
+Jump rope
+Four square
+Kickball
+Climb
+Zip line
+Tire swing
+Football
+Bikes
+Tunnel
+Balance beam
+Fire pole
+Trampoline
+Red light green light
+Splash pad
+Catch
+Dodgeball
+--- 30
+
+[lure]
+Spinner
+Climbing net
+Duck duck goose
+Freeze tag
+Baseball
+Skate
+
+[gem]
+Sundial
+Spring rider
+Hot lava
+Tic-tac-toe wall
+Red Rover
+Mother May I

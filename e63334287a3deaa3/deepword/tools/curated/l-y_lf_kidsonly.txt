@@ -1,0 +1,57 @@
+list: y_lf_kidsonly
+# Name something kids do that most adults don't
+
+[said]
+Play with toys
+Go to school
+Cry
+--- 3
+Play tag
+Play on the playground
+Play outside
+Watch cartoons
+Color
+Trick or treat
+Throw tantrums
+--- 10
+Suck their thumb
+Jump on the bed
+Play hide and seek
+Play with dolls
+Recess
+Do homework
+Play with Legos
+Pick their nose
+Climb trees
+Wet the bed
+Run around
+Build forts
+Believe in Santa
+Slide
+Swing
+Play dress up
+Play pretend
+Eat boogers
+Draw on walls
+Take naps
+--- 30
+
+[lure]
+Jump in puddles
+Wear diapers
+Play house
+Play in the sandbox
+Write to Santa
+Hopscotch
+Get an allowance
+Make fart jokes
+
+[gem]
+Lose teeth
+Have a lemonade stand
+Ask why over and over
+Have imaginary friends
+Eat glue
+Tattle
+Skip
+Make mud pies

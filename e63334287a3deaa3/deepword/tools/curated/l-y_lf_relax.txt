@@ -1,0 +1,57 @@
+list: y_lf_relax
+# Name something people do to relax
+
+[said]
+Sleep
+Read
+Take a bath
+--- 3
+Watch TV
+Listen to music
+Massage
+Yoga
+Meditate
+Watch a movie
+Go to the beach
+--- 10
+Walk
+Play video games
+Breathe
+Draw
+Lie down
+Eat
+Exercise
+Swim
+Color
+Stretch
+Hot tub
+Pray
+Go to the spa
+Drink tea
+Take a shower
+Paint
+Sit
+Go on vacation
+Knit
+Fish
+--- 30
+
+[lure]
+Garden
+Cook
+Bake
+Do a puzzle
+Light a candle
+Sunbathe
+Cuddle a pet
+Scroll on their phone
+
+[gem]
+Play with slime
+Count to ten
+Listen to whale sounds
+Cucumbers on their eyes
+Float in a pool
+Pop bubble wrap
+Swing in a hammock
+Sensory deprivation tank

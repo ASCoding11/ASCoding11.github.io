@@ -1,0 +1,47 @@
+list: y_menuword
+# Name a word or thing you would see on a menu
+
+[said]
+appetizers
+dessert
+drinks
+--- 3
+burger
+price
+salad
+sides
+pizza
+kids menu
+chicken
+--- 10
+steak
+soup
+entree
+lunch
+dinner
+pasta
+breakfast
+sandwiches
+french fries
+specials
+combo
+seafood
+coke
+vegan
+spicy
+gluten free
+calories
+cheese
+vegetarian
+fish
+--- 30
+
+[gem]
+a la carte
+prix fixe
+market price
+du jour
+hors d'oeuvres
+al fresco
+happy hour
+chef's choice

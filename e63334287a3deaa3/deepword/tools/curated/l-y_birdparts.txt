@@ -1,0 +1,47 @@
+list: y_birdparts
+# Name a part of a bird, or something a bird does
+
+[said]
+Wing
+Beak
+Feathers
+--- 3
+Fly
+Tail
+Lay eggs
+Sing
+Chirp
+Feet
+Eyes
+--- 10
+Claws
+Build a nest
+Eat worms
+Legs
+Head
+Peck
+Poop
+Flap its wings
+Eat
+Migrate
+Heart
+Tongue
+Glide
+Swoop
+Belly
+Perch
+Soar
+Hunt
+Sit on its eggs
+Neck
+--- 30
+
+[gem]
+Gizzard
+Wishbone
+Preen
+Crop
+Syrinx
+Wattle
+Pinfeather
+Molt

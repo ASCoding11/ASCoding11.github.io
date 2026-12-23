@@ -1,0 +1,42 @@
+list: y_sc_pumps
+# Name something with a pump or a filter
+
+[said]
+fish tank
+swimming pool
+gas station
+--- 3
+bike
+coffee maker
+soap dispenser
+heart
+hot tub
+car
+water fountain
+--- 10
+well
+lotion bottle
+air mattress
+vacuum
+dishwasher
+washing machine
+air conditioner
+water bottle
+fire truck
+refrigerator
+Instagram
+Snapchat
+dryer
+shoes
+Super Soaker
+furnace
+
+[gem]
+insulin pump
+oil rig
+blood pressure cuff
+dialysis machine
+submarine
+lungs
+pond
+windmill

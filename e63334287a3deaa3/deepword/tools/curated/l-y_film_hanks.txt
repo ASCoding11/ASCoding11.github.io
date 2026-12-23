@@ -1,0 +1,45 @@
+list: y_film_hanks
+# Name a movie with Tom Hanks or Tom Cruise in it
+
+[said]
+Toy Story
+Forrest Gump
+Cast Away
+--- 3
+The Polar Express
+Big
+Toy Story 2
+Toy Story 3
+Toy Story 4
+Apollo 13
+Sully
+--- 10
+Captain Phillips
+A League of Their Own
+You've Got Mail
+Saving Mr. Banks
+Pinocchio
+Catch Me If You Can
+The Da Vinci Code
+The Terminal
+Sleepless in Seattle
+Splash
+Elvis
+Turner & Hooch
+A Beautiful Day in the Neighborhood
+Bridge of Spies
+A Man Called Otto
+Finch
+News of the World
+Greyhound
+That Thing You Do!
+The Post
+--- 30
+
+[gem]
+Joe Versus the Volcano
+The Money Pit
+The 'Burbs
+Larry Crowne
+Dragnet
+Extremely Loud & Incredibly Close

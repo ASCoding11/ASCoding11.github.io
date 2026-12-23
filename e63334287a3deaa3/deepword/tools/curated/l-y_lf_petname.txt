@@ -1,0 +1,57 @@
+list: y_lf_petname
+# Name a sweet nickname for someone you love
+
+[said]
+Honey
+Baby
+Sweetie
+--- 3
+Darling
+Sweetheart
+Love
+Dear
+Cutie
+Boo
+Pumpkin
+--- 10
+Sugar
+Angel
+Bestie
+Princess
+Buddy
+Prince
+Honey bun
+Bubba
+Handsome
+Beautiful
+Muffin
+Bunny
+Sunshine
+Munchkin
+Sugar plum
+Peanut
+King
+Queen
+Teddy bear
+Honey bear
+--- 30
+
+[lure]
+Buttercup
+Cupcake
+Doll
+Mon amour
+Mi amor
+Shorty
+Pudding
+Big guy
+
+[gem]
+Snookums
+Schmoopy
+Apple of my eye
+Light of my life
+Cuddle bug
+My better half
+Shnookums
+Pookie

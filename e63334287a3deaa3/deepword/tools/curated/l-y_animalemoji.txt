@@ -1,0 +1,47 @@
+list: y_animalemoji
+# Name an animal that has its own emoji
+
+[said]
+Dog
+Cat
+Monkey
+--- 3
+Pig
+Cow
+Unicorn
+Bird
+Panda
+Lion
+Tiger
+--- 10
+Horse
+Bear
+Snake
+Frog
+Fox
+Chicken
+Rabbit
+Penguin
+Elephant
+Turtle
+Fish
+Bee
+Whale
+Mouse
+Koala
+Octopus
+Dolphin
+Butterfly
+Shark
+Owl
+--- 30
+
+[gem]
+Badger
+Dodo
+Blowfish
+Mammoth
+Otter
+Sloth
+Skunk
+Kangaroo

@@ -1,0 +1,45 @@
+list: y_sc_grasses
+# Name a kind of grass, grain, moss or fern
+
+[said]
+wheat
+corn
+rice
+--- 3
+bamboo
+oats
+barley
+crabgrass
+rye
+Bermuda grass
+Kentucky bluegrass
+--- 10
+hay
+pampas grass
+lemongrass
+St. Augustine grass
+Boston fern
+sugar cane
+fescue
+seagrass
+peat moss
+millet
+sorghum
+quinoa
+zoysia
+tall grass
+cattail
+maidenhair fern
+ryegrass
+wheatgrass
+sawgrass
+
+[gem]
+staghorn fern
+buffalo grass
+fiddlehead fern
+sweetgrass
+ostrich fern
+bird's nest fern
+spelt
+elephant grass

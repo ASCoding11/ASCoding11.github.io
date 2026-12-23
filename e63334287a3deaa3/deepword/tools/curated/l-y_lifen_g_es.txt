@@ -1,0 +1,52 @@
+list: y_lifen_g_es
+# Name a Spanish first name (like Carlos)
+
+[said]
+Juan
+Maria
+Jose
+--- 3
+Carlos
+Miguel
+Diego
+Luis
+Sofia
+Alejandro
+Pedro
+--- 10
+Isabella
+Pablo
+Camila
+Antonio
+Jorge
+Jesus
+Javier
+Daniela
+Juanita
+Valentina
+Francisco
+Gabriela
+Rosa
+Fernando
+Angel
+Ricardo
+Manuel
+Guadalupe
+Eduardo
+Lucia
+--- 30
+
+[lure]
+Santiago
+Mateo
+Mercedes
+Rodrigo
+
+[gem]
+Guillermo
+Ximena
+Dulce
+Leocadia
+Esperanza
+Wilfredo
+Consuelo

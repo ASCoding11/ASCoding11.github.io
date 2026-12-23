@@ -1,0 +1,47 @@
+list: y_describeanimal
+# Name a word that describes an animal (like furry or fierce)
+
+[said]
+Furry
+Cute
+Fluffy
+--- 3
+Big
+Fast
+Small
+Wild
+Scary
+Fierce
+Hairy
+--- 10
+Soft
+Dangerous
+Slimy
+Friendly
+Tiny
+Strong
+Smart
+Smelly
+Loud
+Cuddly
+Hungry
+Mean
+Playful
+Slow
+Lazy
+Spotted
+Tall
+Scaly
+Striped
+Colorful
+--- 30
+
+[gem]
+Nocturnal
+Venomous
+Ferocious
+Feral
+Carnivorous
+Ravenous
+Skittish
+Amphibious

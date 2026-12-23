@@ -1,0 +1,35 @@
+list: y_viet
+# Name a Vietnamese food or dish
+
+[said]
+pho
+banh mi
+spring rolls
+--- 3
+egg rolls
+rice noodles
+vietnamese coffee
+rice
+beef pho
+chicken pho
+rice paper
+--- 10
+bun cha
+fish sauce
+bun bo hue
+broken rice
+lemongrass chicken
+fried rice
+banh xeo
+bubble tea
+vermicelli bowl
+egg coffee
+shaking beef
+grilled pork
+
+[gem]
+cao lau
+banh cuon
+che ba mau
+bun rieu
+banh bot loc

@@ -1,0 +1,47 @@
+list: y_w_money
+# Name a word that means MONEY
+
+[said]
+Cash
+Dollars
+Coins
+--- 3
+Dough
+Bucks
+Currency
+Change
+Bills
+Bread
+Cheddar
+--- 10
+Moolah
+Cents
+Wealth
+Pennies
+Pay
+Paper
+Check
+Funds
+Quarters
+Credit
+Stacks
+Income
+Green
+Bank
+Fortune
+Gold
+Payment
+Racks
+Benjamins
+Guap
+--- 30
+
+[gem]
+Dead presidents
+Clams
+Simoleons
+Wampum
+Lucre
+Legal tender
+Smackers
+Greenbacks

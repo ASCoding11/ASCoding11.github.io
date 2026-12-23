@@ -1,0 +1,47 @@
+list: y_sp_oly24
+# Name an athlete who competed at the 2024 Olympics in Paris
+
+[said]
+Simone Biles
+Katie Ledecky
+LeBron James
+--- 3
+Stephen Curry
+Noah Lyles
+Sha'Carri Richardson
+Suni Lee
+Jordan Chiles
+Stephen Nedoroscik
+Léon Marchand
+--- 10
+Kevin Durant
+Coco Gauff
+Ilona Maher
+Caeleb Dressel
+Gabby Thomas
+Rafael Nadal
+Novak Djokovic
+Sydney McLaughlin-Levrone
+Raygun
+Armand Duplantis
+Cole Hocker
+Letsile Tebogo
+Rebeca Andrade
+Trinity Rodman
+Sophia Smith
+Tom Daley
+Summer McIntosh
+A'ja Wilson
+Nyjah Huston
+Victor Wembanyama
+--- 30
+
+[gem]
+Yusuf Dikeç
+Lee Kiefer
+Zheng Haohao
+Julien Alfred
+Andy Macdonald
+Carissa Moore
+Arshad Nadeem
+Kim Ye-ji

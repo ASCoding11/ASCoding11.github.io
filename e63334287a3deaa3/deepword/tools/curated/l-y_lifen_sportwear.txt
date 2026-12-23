@@ -1,0 +1,54 @@
+list: y_lifen_sportwear
+# Name something athletes wear to play a sport (like a helmet)
+
+[said]
+Helmet
+Jersey
+Cleats
+--- 3
+Shorts
+Shin guards
+Sneakers
+Uniform
+Headband
+Shoulder pads
+Knee pads
+--- 10
+Gloves
+Socks
+Swimsuit
+Mouthguard
+Basketball shoes
+Goggles
+Hat
+Swim cap
+Leggings
+Baseball glove
+Football pads
+Football helmet
+Sweatband
+Leotard
+Tights
+T-shirt
+Wristband
+Ice skates
+Running shoes
+Baseball pants
+--- 30
+
+[lure]
+Visor
+Pinnie
+Jockey silks
+Black belt
+Boxing gloves
+
+[gem]
+Singlet
+Wetsuit
+Karate gi
+Fencing mask
+Batting helmet
+Eye black
+Chaps
+Shooting sleeve

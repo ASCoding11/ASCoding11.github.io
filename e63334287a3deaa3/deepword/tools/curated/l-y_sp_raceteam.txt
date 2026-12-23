@@ -1,0 +1,47 @@
+list: y_sp_raceteam
+# Name a motor racing team, or a car maker that goes racing
+
+[said]
+Ferrari
+Mercedes
+Red Bull
+--- 3
+McLaren
+Ford
+Aston Martin
+Hendrick Motorsports
+Williams
+Haas
+Alpine
+--- 10
+Joe Gibbs Racing
+Porsche
+Lotus
+Renault
+Alfa Romeo
+Toyota
+Team Penske
+Honda
+Audi
+Chevrolet
+RB
+AlphaTauri
+Racing Point
+23XI Racing
+Cadillac
+Kick Sauber
+Force India
+Andretti
+BMW
+Richard Childress Racing
+--- 30
+
+[gem]
+Brawn GP
+Tyrrell
+Minardi
+Benetton
+Chip Ganassi Racing
+Trackhouse Racing
+Jaguar
+March

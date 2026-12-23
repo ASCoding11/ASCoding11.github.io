@@ -1,0 +1,47 @@
+list: y_fishtank
+# Name something you would see in a fish tank
+
+[said]
+Fish
+Water
+Rocks
+--- 3
+Plants
+Castle
+Treasure chest
+Gravel
+Snail
+Sand
+Bubbles
+--- 10
+Coral
+Filter
+Clownfish
+Betta fish
+Shark
+Seaweed
+Shrimp
+Light
+Crab
+Turtle
+Algae
+Fish food
+Starfish
+Pirate ship
+Angelfish
+Guppy
+Plecostomus
+Shells
+Eel
+Tetra
+--- 30
+
+[gem]
+Bubbler
+Driftwood
+Scuba diver figurine
+Hermit crab
+Cherry shrimp
+Java moss
+Kuhli loach
+Sea anemone

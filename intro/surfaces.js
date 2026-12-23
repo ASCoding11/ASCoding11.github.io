@@ -18,13 +18,17 @@
  */
 (function () {
   'use strict';
-  var THREE, R, Q, S = {}, texSize = 1024;
+  var THREE, R, Q, S = {}, texSize = 1024, blank = null;
   var U = S.U = {
     uTime: { value: 0 }, uNoise: { value: null },
     uSunDir: { value: null }, uSunCol: { value: null },
     uFog: { value: null },          // x density at the base height, y how fast it thins with height, z the base height, w how far the sun reaches into it
     uFogCol: { value: null }, uFogSun: { value: null },
-    uGround: { value: 0 }, uWind: { value: 1 }, uLit: { value: null }, uWet: { value: 0 }
+    uGround: { value: 0 }, uWind: { value: 1 }, uLit: { value: null }, uWet: { value: 0 },
+    // the running tiger's own small shadow (creatures.js draws it each frame; the sets' big shadow map is drawn once a shot)
+    uCrSh: { value: null }, uCrMat: { value: null }, uCrOn: { value: 0 },
+    // the closing shot's pool of light: how far it has moved from the logo, and a second pool (x, y, z, how wide) under the phoenix
+    uPool: { value: null }, uPool2: { value: null }
   };
 
   /* ---------- the painting programs ---------- */
@@ -391,7 +395,16 @@
     '  float amt = uFog.x * exp(-uFog.y * (cameraPosition.y - uFog.z)) * k;',
     '  float f = 1.0 - exp(-max(amt, 0.0));',
     '  float s = max(dot(d, uSunDir), 0.0); vec3 fc = mix(uFogCol, uFogSun, pow(s, 6.0) * uFog.w + pow(s, 2.0) * 0.18 * uFog.w);',
-    '  return mix(col, fc, clamp(f, 0.0, 1.0)); }'
+    '  return mix(col, fc, clamp(f, 0.0, 1.0)); }',
+    // how much sun reaches this point past the animal: its depth as the sun sees it, looked up five times for a soft edge
+    'uniform sampler2D uCrSh; uniform mat4 uCrMat; uniform float uCrOn; uniform vec3 uPool; uniform vec4 uPool2;',
+    'float asCrShade(){',
+    '  if (uCrOn <= 0.0) return 1.0;',
+    '  vec4 cp = uCrMat * vec4(vWPos, 1.0);',
+    '  if (cp.x <= 0.004 || cp.x >= 0.996 || cp.y <= 0.004 || cp.y >= 0.996 || cp.z <= 0.0 || cp.z >= 1.0) return 1.0;',
+    '  float b = cp.z - 0.004, e = 1.5 / 512.0;',
+    '  float s = 2.0 * step(b, texture2D(uCrSh, cp.xy).r) + step(b, texture2D(uCrSh, cp.xy + vec2(e, e)).r) + step(b, texture2D(uCrSh, cp.xy + vec2(-e, e)).r) + step(b, texture2D(uCrSh, cp.xy + vec2(e, -e)).r) + step(b, texture2D(uCrSh, cp.xy - vec2(e, e)).r);',
+    '  return mix(1.0, s / 6.0, uCrOn); }'
   ].join('\n');
   function patch(mat, o) {
     o = o || {};
@@ -459,6 +472,8 @@
       if (o.ground) f = rep(f, '#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directSpecular *= 0.3;');
       else if (o.spec !== undefined) f = rep(f, '#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directSpecular *= ' + o.spec.toFixed(3) + ';');
       if (after) f = rep(f, '#include <color_fragment>', '#include <color_fragment>\n' + after);
+      // the tiger's shadow falls on everything but the animals themselves
+      if (!o.noCr) f = rep(f, '#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n{ float crs = asCrShade(); reflectedLight.directDiffuse *= crs; reflectedLight.directSpecular *= crs; }');
       if (o.glass) {
         // lamps on behind some windows: the tint\'s fourth number says how bright (0 = dark)
         f = rep(f, '#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR_ALPHA\n { float room = texture2D(uNoise, vWPos.xy * 0.23 + vWPos.z * 0.17).a; totalEmissiveRadiance += uLit * vColor.a * (0.35 + 1.1 * room) * smoothstep(0.2, 0.6, metalnessFactor); }\n#endif');
@@ -473,7 +488,8 @@
         trans = '{ vec3 vd = normalize(vWPos - cameraPosition); float bk = pow(max(dot(vd, uSunDir), 0.0), 3.0); outgoingLight += diffuseColor.rgb * uSunCol * bk * ' + (o.grass ? '0.5' : '0.85') + ' * (0.35 + 0.65 * vColor.g / max(0.05, max(vColor.r, max(vColor.g, vColor.b)))); }\n';
       }
       // the closing shot's studio: a pool of light that falls away to black, and a reflection that fades with depth
-      if (o.pool) trans += '{ float pl = 1.0 - smoothstep(' + o.pool[3].toFixed(2) + ', ' + o.pool[4].toFixed(2) + ', distance(vWPos, vec3(' + o.pool[0].toFixed(3) + ', ' + o.pool[1].toFixed(3) + ', ' + o.pool[2].toFixed(3) + '))); outgoingLight *= pl * pl; }\n';
+      if (o.pool) trans += '{ float pl = 1.0 - smoothstep(' + o.pool[3].toFixed(2) + ', ' + o.pool[4].toFixed(2) + ', distance(vWPos, vec3(' + o.pool[0].toFixed(3) + ' + uPool.x, ' + o.pool[1].toFixed(3) + ', ' + o.pool[2].toFixed(3) + (o.poolZ ? ' + uPool.z' : '') + '))); pl *= pl;' +
+        ' if (uPool2.w > 0.0) pl = max(pl, 1.0 - smoothstep(uPool2.w * 0.2, uPool2.w, distance(vWPos, uPool2.xyz))); outgoingLight *= pl; }\n';
       if (o.under) trans += '{ float ud = clamp((vWPos.y - ' + (o.under[0] - o.under[1]).toFixed(3) + ') / ' + o.under[1].toFixed(3) + ', 0.0, 1.0); diffuseColor.a *= ud * ud * ' + (o.under[2] || 1).toFixed(3) + '; }\n';
       f = rep(f, '#include <opaque_fragment>', trans + '#include <opaque_fragment>');
       f = rep(f, '#include <fog_fragment>', 'gl_FragColor.rgb = asHaze(gl_FragColor.rgb);');
@@ -545,6 +561,9 @@
     U.uSunDir.value = new THREE.Vector3(0.4, 0.4, 0.6).normalize(); U.uSunCol.value = new THREE.Color(1, 0.9, 0.8);
     U.uFog.value = new THREE.Vector4(0.002, 0.03, 0, 1); U.uFogCol.value = new THREE.Color(0.6, 0.7, 0.8); U.uFogSun.value = new THREE.Color(1, 0.8, 0.6);
     U.uLit.value = new THREE.Color(1.6, 0.95, 0.42);
+    blank = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blank.needsUpdate = true;
+    U.uCrSh.value = blank; U.uCrMat.value = new THREE.Matrix4(); U.uCrOn.value = 0;
+    U.uPool.value = new THREE.Vector3(); U.uPool2.value = new THREE.Vector4();
   };
   S.dispose = function () {
     var k;
@@ -553,7 +572,8 @@
     for (k in sheets) sheets[k].dispose();
     if (U.uNoise.value) U.uNoise.value.dispose();
     if (bakeMesh) bakeMesh.geometry.dispose();
-    mats = {}; baked = {}; sheets = {}; U.uNoise.value = null;
+    if (blank) blank.dispose();
+    mats = {}; baked = {}; sheets = {}; U.uNoise.value = null; U.uCrSh.value = null; blank = null;
   };
   window.ASSurf = S;
 })();

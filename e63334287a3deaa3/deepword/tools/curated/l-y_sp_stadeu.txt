@@ -1,0 +1,41 @@
+list: y_sp_stadeu
+# Name a stadium in Europe outside the United Kingdom
+
+[said]
+Camp Nou
+Santiago Bernabéu
+Allianz Arena
+--- 3
+San Siro
+Parc des Princes
+Signal Iduna Park
+Stade de France
+Juventus Stadium
+Stadio Olimpico
+Olympiastadion
+--- 10
+Johan Cruyff Arena
+Metropolitano
+Estádio da Luz
+Mestalla
+Stade Vélodrome
+Aviva Stadium
+Estádio do Dragão
+Diego Maradona Stadium
+Croke Park
+Luzhniki Stadium
+De Kuip
+Puskás Aréna
+Estadio Olímpico de la Cartuja
+Volksparkstadion
+Atatürk Olympic Stadium
+
+[gem]
+Panathenaic Stadium
+Estádio José Alvalade
+Philips Stadion
+Bislett Stadium
+Friends Arena
+Ullevi
+Ernst-Happel-Stadion
+Stadion Galgenwaard

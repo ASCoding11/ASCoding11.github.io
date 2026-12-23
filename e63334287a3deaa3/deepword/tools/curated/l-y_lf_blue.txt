@@ -1,0 +1,57 @@
+list: y_lf_blue
+# Name something blue
+
+[said]
+Sky
+Ocean
+Water
+--- 3
+Blueberry
+Jeans
+Whale
+Bluebird
+Eyes
+Crayon
+Pen
+--- 10
+Smurf
+Cookie Monster
+Sonic
+Car
+Lake
+Pool
+Butterfly
+Shirt
+Dolphin
+Paint
+Stitch
+Blue raspberry
+Mailbox
+Dory
+Sapphire
+Facebook
+Marker
+Shoes
+Bluey
+Earth
+--- 30
+
+[lure]
+Police uniform
+Uranus
+Hydrangea
+Blue's Clues
+Captain America
+Thomas the Tank Engine
+Peacock
+Denim jacket
+
+[gem]
+Smurfette
+Poison dart frog
+Robin's egg
+Neptune
+Veins
+Genie
+Avatar people
+Blue Man Group

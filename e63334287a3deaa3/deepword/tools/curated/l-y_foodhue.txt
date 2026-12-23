@@ -1,0 +1,47 @@
+list: y_foodhue
+# Name a color that is also a food, drink or spice
+
+[said]
+orange
+peach
+chocolate
+--- 3
+lime
+olive
+salmon
+lavender
+mint
+cream
+lemon
+--- 10
+plum
+cherry
+apricot
+mustard
+strawberry
+avocado
+caramel
+coffee
+tangerine
+watermelon
+blueberry
+grape
+eggplant
+raspberry
+cinnamon
+butter
+sage
+vanilla
+pumpkin
+mocha
+--- 30
+
+[gem]
+saffron
+paprika
+aubergine
+pistachio
+persimmon
+mulberry
+chestnut
+cayenne

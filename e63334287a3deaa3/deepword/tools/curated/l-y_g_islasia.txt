@@ -1,0 +1,45 @@
+list: y_g_islasia
+# Name an island in Asia
+
+[said]
+Bali
+Japan
+Taiwan
+--- 3
+Sri Lanka
+Singapore
+Borneo
+Java
+Sumatra
+Honshu
+Phuket
+--- 10
+Hong Kong
+Okinawa
+Hokkaido
+Maldives
+Philippines
+Jeju
+Luzon
+Boracay
+Hainan
+Kyushu
+Lombok
+Cyprus
+Komodo
+Palawan
+Bahrain
+Shikoku
+Koh Samui
+Timor
+Macau
+Langkawi
+--- 30
+
+[gem]
+Socotra
+Phu Quoc
+Koh Phi Phi
+Flores
+Penang
+Sakhalin

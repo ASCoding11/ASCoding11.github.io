@@ -1,0 +1,47 @@
+list: y_sp_chess
+# Name a famous chess player
+
+[said]
+Magnus Carlsen
+Bobby Fischer
+Garry Kasparov
+--- 3
+Hikaru Nakamura
+Levy Rozman
+Judit Polgár
+Anatoly Karpov
+Viswanathan Anand
+Fabiano Caruana
+Gukesh Dommaraju
+--- 10
+Ding Liren
+Paul Morphy
+Alexandra Botez
+Mikhail Tal
+José Raúl Capablanca
+Ian Nepomniachtchi
+Wesley So
+Praggnanandhaa
+Vladimir Kramnik
+Andrea Botez
+Alireza Firouzja
+Anna Cramling
+Hou Yifan
+Levon Aronian
+Boris Spassky
+Wilhelm Steinitz
+Susan Polgar
+Emanuel Lasker
+Alexander Alekhine
+Anish Giri
+--- 30
+
+[gem]
+Marcel Duchamp
+Vera Menchik
+Ruy López
+Philidor
+Phiona Mutesi
+Aron Nimzowitsch
+Nona Gaprindashvili
+Tigran Petrosian

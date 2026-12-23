@@ -1,0 +1,45 @@
+list: y_a_lego
+# Name a LEGO theme, set or thing people build with LEGO bricks
+
+[said]
+Star Wars
+LEGO City
+Ninjago
+--- 3
+Harry Potter
+LEGO Friends
+Millennium Falcon
+house
+castle
+car
+Hogwarts Castle
+--- 10
+Technic
+Minecraft
+Death Star
+spaceship
+robot
+Batman
+Marvel
+Titanic
+Super Mario
+flowers
+airplane
+Eiffel Tower
+tower
+Duplo
+train
+Jurassic World
+Bionicle
+fire truck
+police station
+Creator
+--- 30
+
+[gem]
+Hero Factory
+Mindstorms
+Legends of Chima
+Statue of Liberty
+Monkie Kid
+typewriter

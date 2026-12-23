@@ -1,0 +1,47 @@
+list: y_slicefood
+# Name a food you buy or eat by the slice
+
+[said]
+pizza
+cake
+pie
+--- 3
+bread
+cheese
+watermelon
+apple
+ham
+cheesecake
+banana bread
+--- 10
+bacon
+turkey
+orange
+tomato
+lemon
+bologna
+salami
+pepperoni
+cucumber
+toast
+apple pie
+pumpkin pie
+birthday cake
+ice cream cake
+garlic bread
+meatloaf
+roast beef
+quiche
+cornbread
+pineapple
+--- 30
+
+[gem]
+pound cake
+babka
+prosciutto
+brisket
+stromboli
+pastrami
+king cake
+quiche lorraine

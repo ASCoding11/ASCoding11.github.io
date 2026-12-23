@@ -1,0 +1,41 @@
+list: y_sc_fasterthancar
+# Name something faster than a car
+
+[said]
+airplane
+jet
+rocket
+--- 3
+light
+cheetah
+train
+lightning
+sound
+helicopter
+Flash
+--- 10
+Superman
+peregrine falcon
+Sonic
+motorcycle
+race car
+space shuttle
+meteor
+asteroid
+laser
+roller coaster
+Concorde
+spaceship
+tornado
+internet
+Quicksilver
+
+[gem]
+electricity
+comet
+International Space Station
+SR-71 Blackbird
+Bloodhound LSR
+radio wave
+Millennium Falcon
+solar wind

@@ -1,0 +1,46 @@
+list: y_sp_fan
+# Name something a fan would bring to or wear at a game
+
+[said]
+jersey
+foam finger
+sign
+--- 3
+hat
+face paint
+money
+food
+ticket
+water
+flag
+--- 10
+drinks
+friends
+popcorn
+phone
+team shirt
+camera
+scarf
+sunglasses
+horn
+jacket
+blanket
+pom poms
+binoculars
+sunscreen
+baseball glove
+hot dog
+noisemaker
+family
+banner
+sweatshirt
+--- 30
+
+[gem]
+cowbell
+vuvuzela
+seat cushion
+rally towel
+clear bag
+cheesehead
+face mask with team logo

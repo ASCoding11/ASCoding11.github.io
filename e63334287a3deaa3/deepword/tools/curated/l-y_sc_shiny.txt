@@ -1,0 +1,47 @@
+list: y_sc_shiny
+# Name something shiny
+
+[said]
+diamond
+gold
+silver
+--- 3
+mirror
+jewelry
+sun
+star
+glitter
+metal
+coin
+--- 10
+ring
+car
+glass
+crystal
+necklace
+water
+bald head
+foil
+crown
+disco ball
+trophy
+knife
+shoes
+spoon
+teeth
+phone screen
+floor
+watch
+ornament
+armor
+--- 30
+
+[gem]
+beetle
+Tamatoa
+tinsel
+lip gloss
+chandelier
+patent leather shoes
+soap bubble
+The Bean

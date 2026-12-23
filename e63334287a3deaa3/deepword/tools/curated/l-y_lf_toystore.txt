@@ -1,0 +1,52 @@
+list: y_lf_toystore
+# Name something you'd find at a toy store
+
+[said]
+Toys
+Dolls
+Legos
+--- 3
+Stuffed animals
+Toy cars
+Balls
+Video games
+Board games
+Action figures
+Nerf guns
+--- 10
+Puzzles
+Bikes
+Play-Doh
+Kids
+Robots
+Trains
+Slime
+Blocks
+Dinosaurs
+Dollhouse
+Crayons
+Trucks
+Cash register
+Candy
+Squishmallows
+Scooters
+Monopoly
+Remote control cars
+Pokemon cards
+Balloons
+--- 30
+
+[lure]
+Yo-yo
+Kites
+Rubik's cube
+Costumes
+Mr. Potato Head
+
+[gem]
+Rocking horse
+Jack-in-the-box
+Lite-Brite
+Lincoln Logs
+Pogo stick
+Etch A Sketch

@@ -1,0 +1,46 @@
+list: y_g_france_p
+# Name a place in France (a city, region, river, mountain or landmark)
+
+[said]
+Paris
+Eiffel Tower
+Nice
+--- 3
+Marseille
+Lyon
+Louvre
+Cannes
+Normandy
+Bordeaux
+Notre Dame
+--- 10
+French Riviera
+Versailles
+Disneyland Paris
+Arc de Triomphe
+Provence
+Seine
+Champs-Elysees
+Mont Blanc
+Brittany
+Corsica
+Strasbourg
+French Alps
+Toulouse
+Omaha Beach
+Mont Saint-Michel
+Calais
+Champagne
+Burgundy
+Lille
+Dijon
+--- 30
+
+[gem]
+Lascaux
+Pont du Gard
+Carcassonne
+Chamonix
+Etretat
+Rocamadour
+Colmar

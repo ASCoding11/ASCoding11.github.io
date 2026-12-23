@@ -1,0 +1,41 @@
+prompt: 1395 | Name an animal whose name ends in N
+
+[said]
+Dolphin
+Lion
+Penguin
+--- 3
+Chicken
+Robin
+Raccoon
+Pelican
+Salmon
+Falcon
+Baboon
+--- 10
+Scorpion
+Swan
+Mountain lion
+Sea lion
+Heron
+Raven
+Hen
+Python
+Puffin
+Chameleon
+Pigeon
+Orangutan
+Peregrine falcon
+Wren
+Emperor penguin
+Human
+Great blue heron
+Pangolin
+Toucan
+Marlin
+--- 30
+
+[gem]
+Pine marten
+Sculpin
+Merlin

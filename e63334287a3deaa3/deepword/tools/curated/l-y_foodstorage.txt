@@ -1,0 +1,47 @@
+list: y_foodstorage
+# Name something you use to store, wrap or carry food
+
+[said]
+tupperware
+ziploc bag
+aluminum foil
+--- 3
+refrigerator
+lunch box
+box
+saran wrap
+jar
+freezer
+bowl
+--- 10
+paper bag
+pantry
+cabinet
+plate
+cooler
+basket
+can
+to-go box
+thermos
+grocery bag
+wax paper
+bottle
+bento box
+cookie jar
+backpack
+tray
+cup
+bread box
+pizza box
+mason jar
+--- 30
+
+[gem]
+root cellar
+beeswax wrap
+canister
+vacuum sealer
+tiffin
+crisper drawer
+doggy bag
+silo

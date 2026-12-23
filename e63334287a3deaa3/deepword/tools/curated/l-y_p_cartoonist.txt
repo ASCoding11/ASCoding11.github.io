@@ -1,0 +1,43 @@
+list: y_p_cartoonist
+# Name a cartoonist, comic book maker or animator
+
+[said]
+Walt Disney
+Charles M. Schulz
+Stan Lee
+--- 3
+Dav Pilkey
+Jim Davis
+Matt Groening
+Bill Watterson
+Raina Telgemeier
+Stephen Hillenburg
+Hayao Miyazaki
+--- 10
+Jeff Kinney
+Jack Kirby
+Dr. Seuss
+Seth MacFarlane
+Gary Larson
+Chuck Jones
+Joe Barbera
+William Hanna
+Akira Toriyama
+Eiichiro Oda
+Hergé
+Tex Avery
+Steve Ditko
+Lincoln Peirce
+Bob Kane
+Masashi Kishimoto
+Alex Hirsch
+Max Fleischer
+Osamu Tezuka
+
+[gem]
+Ub Iwerks
+Winsor McCay
+Morrie Turner
+Rube Goldberg
+Lynn Johnston
+Al Hirschfeld

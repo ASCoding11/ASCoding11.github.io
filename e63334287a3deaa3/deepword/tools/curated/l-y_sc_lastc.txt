@@ -1,0 +1,45 @@
+list: y_sc_lastc
+# Name a scientist or inventor whose last name starts with C
+
+[said]
+Marie Curie
+George Washington Carver
+Pierre Curie
+--- 3
+Nicolaus Copernicus
+Rachel Carson
+Francis Crick
+Jacques Cousteau
+Anders Celsius
+Henry Cavendish
+Tim Cook
+--- 10
+Samuel Colt
+Charles Coulomb
+James Chadwick
+Willis Carrier
+Annie Jump Cannon
+Rebecca Lee Crumpler
+Irène Joliot-Curie
+Giovanni Cassini
+Glenn Curtiss
+Chester Carlson
+Martin Cooper
+Josephine Cochrane
+Vint Cerf
+Brian Cox
+Subrahmanyan Chandrasekhar
+William Coolidge
+Arthur Compton
+Emmett Chappelle
+Jewel Plummer Cobb
+
+[gem]
+John Conway
+Georges Cuvier
+Emmanuelle Charpentier
+Steve Chen
+George Cayley
+Kizzmekia Corbett
+Gerty Cori
+Ole Kirk Christiansen

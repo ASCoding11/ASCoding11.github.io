@@ -1,0 +1,35 @@
+list: y_g_vietnam
+# Name a city or town in Vietnam
+
+[said]
+Hanoi
+Ho Chi Minh City
+Da Nang
+--- 3
+Hue
+Hoi An
+Nha Trang
+Ha Long
+Haiphong
+Da Lat
+Can Tho
+--- 10
+Sapa
+Vung Tau
+Dien Bien Phu
+Mui Ne
+Phan Thiet
+Quy Nhon
+Vinh
+Ninh Binh
+My Tho
+Bien Hoa
+Pleiku
+Chau Doc
+
+[gem]
+Phan Rang
+Buon Ma Thuot
+Dong Hoi
+Kon Tum
+Lang Son

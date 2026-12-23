@@ -1,0 +1,43 @@
+list: y_song_60s
+# Name a hit song from the 1960s
+
+[said]
+Hey Jude
+Twist and Shout
+I Want to Hold Your Hand
+--- 3
+Yellow Submarine
+Here Comes the Sun
+My Girl
+Respect
+Sweet Caroline
+Let It Be
+Stand by Me
+--- 10
+I Want You Back
+Surfin' U.S.A.
+Yesterday
+What a Wonderful World
+Can't Help Falling in Love
+Brown Eyed Girl
+Build Me Up Buttercup
+Ain't No Mountain High Enough
+Good Vibrations
+The Twist
+Oh, Pretty Woman
+Sugar, Sugar
+I'm a Believer
+All You Need Is Love
+Fortunate Son
+California Dreamin'
+Space Oddity
+I Heard It Through the Grapevine
+These Boots Are Made for Walkin'
+
+[gem]
+Mony Mony
+Happy Together
+Runaround Sue
+The Locomotion
+Be My Baby
+Wipe Out

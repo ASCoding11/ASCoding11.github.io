@@ -1,0 +1,52 @@
+list: y_lf_emoji
+# Name something that has its own emoji
+
+[said]
+Smiley face
+Heart
+Poop
+--- 3
+Fire
+Crying face
+Dog
+Cat
+Laughing face
+Skull
+Pizza
+--- 10
+Thumbs up
+Star
+Sun
+Moon
+Apple
+Ghost
+Flower
+Tree
+Angry face
+Clown
+Car
+Eyes
+Football
+Basketball
+Soccer ball
+Unicorn
+Taco
+Rainbow
+Monkey
+Banana
+--- 30
+
+[lure]
+Eggplant
+Peach
+One hundred
+Alien
+Robot
+
+[gem]
+Abacus
+Yo-yo
+Diya lamp
+Moai
+Matryoshka dolls
+Oden

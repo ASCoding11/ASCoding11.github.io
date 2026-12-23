@@ -1,0 +1,47 @@
+list: y_g_cruise
+# Name a place where a cruise ship might stop
+
+[said]
+Bahamas
+Jamaica
+Alaska
+--- 3
+Cozumel
+Hawaii
+Miami
+Nassau
+Cancun
+Bermuda
+Mexico
+--- 10
+Puerto Rico
+Aruba
+Saint Thomas
+Key West
+Grand Cayman
+Barbados
+Saint Martin
+Dominican Republic
+Italy
+Greece
+Haiti
+Juneau
+Saint Lucia
+Venice
+Barcelona
+Turks and Caicos
+Belize
+Cuba
+CocoCay
+Santorini
+--- 30
+
+[gem]
+Castaway Cay
+Skagway
+Ushuaia
+Dubrovnik
+Half Moon Cay
+Civitavecchia
+Kotor
+Roatan

@@ -1,0 +1,57 @@
+list: y_lifen_m_suv
+# Name a model of SUV or minivan (like the Jeep Wrangler)
+
+[said]
+Jeep Wrangler
+Chevy Tahoe
+Honda CR-V
+--- 3
+Toyota RAV4
+Ford Explorer
+Chevy Suburban
+Honda Odyssey
+Toyota Sienna
+Toyota Highlander
+Honda Pilot
+--- 10
+Jeep Grand Cherokee
+Ford Expedition
+Cadillac Escalade
+Range Rover
+Ford Bronco
+Tesla Model Y
+Kia Telluride
+Ford Escape
+Toyota 4Runner
+Dodge Caravan
+GMC Yukon
+Chrysler Pacifica
+Tesla Model X
+Nissan Rogue
+Subaru Forester
+Subaru Outback
+Hyundai Santa Fe
+Hyundai Palisade
+Kia Carnival
+Kia Sorento
+--- 30
+
+[lure]
+Acura MDX
+Volkswagen Atlas
+BMW X5
+Honda HR-V
+Kia Soul
+Volkswagen Bus
+Mazda CX-5
+Lexus RX
+
+[gem]
+Chrysler Town & Country
+Porsche Cayenne
+Mercedes G-Wagon
+Lamborghini Urus
+Hummer H2
+Jeep Renegade
+Toyota Land Cruiser
+Pontiac Aztek

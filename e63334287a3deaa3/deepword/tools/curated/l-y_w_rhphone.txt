@@ -1,0 +1,46 @@
+list: y_w_rhphone
+# Name a word that rhymes with PHONE
+
+[said]
+Bone
+Stone
+Cone
+--- 3
+Alone
+Own
+Grown
+Known
+Zone
+Tone
+Loan
+--- 10
+Moan
+Throne
+Drone
+Clone
+Ice cream cone
+Blown
+Shown
+Flown
+Unknown
+Trombone
+Microphone
+Scone
+Cologne
+Chaperone
+Megaphone
+Telephone
+Pinecone
+Ozone
+Hone
+Prone
+--- 30
+
+[gem]
+Saxophone
+Gemstone
+Sousaphone
+Rosetta Stone
+Provolone
+Gramophone
+Baritone

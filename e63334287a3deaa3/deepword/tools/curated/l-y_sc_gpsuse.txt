@@ -1,0 +1,47 @@
+list: y_sc_gpsuse
+# Name something that uses GPS or helps you find your way
+
+[said]
+phone
+car
+Google Maps
+--- 3
+map
+compass
+Waze
+airplane
+Uber
+ship
+Apple Maps
+--- 10
+Garmin
+Find My iPhone
+Life360
+truck
+drone
+Pokémon Go
+signs
+watch
+satellite
+North Star
+delivery driver
+Siri
+stars
+bus
+pilot
+police car
+AirTag
+Lyft
+sun
+taxi
+--- 30
+
+[gem]
+ankle monitor
+dog collar
+self-driving car
+Dora's Map
+geocaching
+tractor
+golf rangefinder
+lighthouse

@@ -1,0 +1,47 @@
+list: y_sp_skiresort
+# Name something you would see at a ski resort
+
+[said]
+snow
+skis
+ski lift
+--- 3
+snowboards
+mountain
+poles
+lodge
+hot chocolate
+helmets
+goggles
+--- 10
+ski boots
+skiers
+bunny hill
+gloves
+trees
+cabins
+jackets
+slopes
+fireplace
+ski instructor
+gondola
+hotel
+snowboarders
+ice
+ski patrol
+hats
+hot tub
+people falling
+restaurant
+snowman
+--- 30
+
+[gem]
+magic carpet
+snowcat
+snow cannon
+trail map
+black diamond
+avalanche warning
+t-bar
+terrain park

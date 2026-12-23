@@ -1,0 +1,6 @@
+prompt: 1801 | Name a word with a double B or a double C (like RABBIT or SOCCER)
+
+[gem]
+cobbler
+hobbit
+buccaneer

@@ -1,0 +1,47 @@
+list: y_g_hoodlon
+# Name an area or neighborhood of London
+
+[said]
+Westminster
+Camden
+Soho
+--- 3
+Notting Hill
+Chelsea
+Kensington
+Shoreditch
+Greenwich
+Mayfair
+Brixton
+--- 10
+Covent Garden
+Hackney
+Wimbledon
+Piccadilly
+Knightsbridge
+Tottenham
+Wembley
+Paddington
+Hampstead
+Islington
+Fulham
+Croydon
+Bloomsbury
+South Kensington
+Canary Wharf
+Richmond
+Stratford
+Clapham
+Peckham
+East End
+--- 30
+
+[gem]
+Tooting
+Bermondsey
+Rotherhithe
+Isle of Dogs
+Muswell Hill
+Shepherd's Bush
+Crouch End
+Pimlico

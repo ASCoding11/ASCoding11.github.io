@@ -1,0 +1,41 @@
+prompt: 1406 | Name an animal with exactly eight letters in its name
+
+[said]
+Elephant
+Kangaroo
+Antelope
+--- 3
+Squirrel
+Tortoise
+Hedgehog
+Dinosaur
+Anteater
+Chipmunk
+Flamingo
+--- 10
+Reindeer
+Starfish
+Mongoose
+Platypus
+Goldfish
+Scorpion
+Mosquito
+Porpoise
+Seahorse
+Aardvark
+Stingray
+Bluebird
+Pheasant
+Anaconda
+Cockatoo
+Cardinal
+Lionfish
+Monkfish
+Barnacle
+
+[gem]
+Escargot
+Tamandua
+bateleur
+chochito
+crevalle

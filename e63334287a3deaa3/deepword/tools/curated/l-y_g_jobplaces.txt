@@ -1,0 +1,42 @@
+list: y_g_jobplaces
+# Name a place with a person's title or job in its name (like Bishop, Baker or Hunter)
+
+[said]
+Fishers
+Bishop
+Chandler
+--- 3
+Tyler
+Taylor
+Marshall
+Baker
+Hunter
+Parker
+Mason
+--- 10
+Bakersfield
+Porter
+Butler
+Cooper City
+Draper
+Carter Lake
+Miller Place
+Baker City
+Cook
+Wheeler
+Harpers Ferry
+Fishersville
+Page
+Cardinal
+Hunters Creek
+Archer City
+Parkersburg
+
+[gem]
+Archer
+Bowman
+Bishop's Stortford
+Captain Cook
+Sawyer
+Weaverville
+Slaterville

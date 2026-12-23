@@ -1,0 +1,54 @@
+list: y_lifen_coats
+# Name a kind of jacket or coat (like a raincoat)
+
+[said]
+Raincoat
+Leather jacket
+Winter coat
+--- 3
+Puffer
+Jean jacket
+Hoodie
+Trench coat
+Windbreaker
+Fur coat
+Parka
+--- 10
+Letterman jacket
+Bomber jacket
+Snow jacket
+Blazer
+Suit jacket
+Zip-up
+Fleece
+Lab coat
+Peacoat
+Ski jacket
+Vest
+Poncho
+Long coat
+Overcoat
+Track jacket
+Motorcycle jacket
+Sports coat
+Cardigan
+Down jacket
+Cape
+--- 30
+
+[lure]
+North Face
+Starter jacket
+Shearling coat
+Straitjacket
+Life jacket
+
+[gem]
+Anorak
+Duster
+Tuxedo jacket
+Duffle coat
+Flight jacket
+Tailcoat
+Houndstooth coat
+Bolero

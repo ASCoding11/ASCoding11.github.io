@@ -1,0 +1,56 @@
+list: y_lifen_b_soap
+# Name a brand of soap, shampoo, toothpaste or deodorant (like Dove)
+
+[said]
+Dove
+Colgate
+Crest
+--- 3
+Old Spice
+Head & Shoulders
+Pantene
+Irish Spring
+Axe
+Dial
+Degree
+--- 10
+Sensodyne
+Suave
+Native
+Secret
+Softsoap
+Ivory
+Herbal Essences
+Speed Stick
+TRESemmé
+Garnier
+Johnson's
+Bath & Body Works
+Aquafresh
+Arm & Hammer
+Olay
+Zest
+Dr. Squatch
+Tom's
+Gillette
+Oral-B
+--- 30
+
+[lure]
+Listerine
+Aussie
+Selsun Blue
+OGX
+Purell
+Dollar Shave Club
+Lush
+
+[gem]
+Dr. Bronner's
+Mrs. Meyer's
+Right Guard
+Dawn
+Lever 2000
+Mitchum
+Method
+Pert

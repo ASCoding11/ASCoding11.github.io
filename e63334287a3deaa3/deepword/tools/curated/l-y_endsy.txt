@@ -1,0 +1,43 @@
+list: y_endsy
+# Name a food whose name ends in Y
+
+[said]
+strawberry
+blueberry
+cherry
+--- 3
+candy
+turkey
+honey
+jelly
+raspberry
+gravy
+blackberry
+--- 10
+celery
+berry
+cranberry
+curry
+pastry
+beef jerky
+taffy
+milky way
+slushy
+rosemary
+parsley
+gummy
+barley
+poppy
+turkey jerky
+soy
+whey
+
+[gem]
+chutney
+bok choy
+huckleberry
+boysenberry
+elderberry
+mulberry
+anchovy
+savory

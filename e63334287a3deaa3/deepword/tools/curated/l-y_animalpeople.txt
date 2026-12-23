@@ -1,0 +1,45 @@
+list: y_animalpeople
+# Name a famous person who works (or worked) with animals, or who loved them
+
+[said]
+Steve Irwin
+Jane Goodall
+Robert Irwin
+--- 3
+Bindi Irwin
+Betty White
+Charles Darwin
+Cesar Millan
+Jack Hanna
+Joe Exotic
+Noah
+--- 10
+Dr. Dolittle
+Terri Irwin
+David Attenborough
+Dian Fossey
+Carole Baskin
+Coyote Peterson
+Jeff Corwin
+Snow White
+Dr. Pol
+Temple Grandin
+John James Audubon
+Beatrix Potter
+Saint Francis
+Bob Barker
+Ash Ketchum
+Newt Scamander
+Chris Kratt
+Diego
+Old MacDonald
+
+[gem]
+Biruté Galdikas
+Konrad Lorenz
+Gerald Durrell
+Rachel Carson
+James Herriot
+Jacques Cousteau
+Sylvia Earle
+Joan Embery

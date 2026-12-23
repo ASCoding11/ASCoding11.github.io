@@ -1,0 +1,6 @@
+prompt: 1810 | Name a word that starts with MID (like MIDNIGHT)
+
+[gem]
+midriff
+midge
+midsection

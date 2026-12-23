@@ -1,0 +1,43 @@
+list: y_sc_hot
+# Name something hot
+
+[said]
+sun
+fire
+oven
+--- 3
+lava
+stove
+coffee
+summer
+desert
+pepper
+soup
+--- 10
+tea
+hot sauce
+hot chocolate
+volcano
+pizza
+sauna
+iron
+boiling water
+hot tub
+heater
+Florida
+candle
+water
+shower
+curling iron
+metal slide
+sand
+
+[gem]
+Earth's core
+lightning
+Venus
+Death Valley
+Carolina Reaper
+geyser
+welding torch
+Mercury

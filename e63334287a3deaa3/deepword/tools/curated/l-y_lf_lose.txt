@@ -1,0 +1,54 @@
+list: y_lf_lose
+# Name something people often lose
+
+[said]
+Keys
+Phone
+Money
+--- 3
+Wallet
+Socks
+TV remote
+Glasses
+Pencil
+Homework
+Teeth
+--- 10
+Hair
+Jewelry
+Shoes
+Toys
+Game
+Weight
+AirPods
+Hair ties
+Pets
+Books
+Pen
+Purse
+Umbrella
+Time
+Hat
+Friends
+Charger
+Water bottle
+Jacket
+Earrings
+--- 30
+
+[lure]
+Chapstick
+Memory
+Sunglasses
+Passport
+Temper
+
+[gem]
+Baby teeth
+Library card
+Bobby pins
+Tupperware lids
+Their balance
+Voice
+Luggage
+Way

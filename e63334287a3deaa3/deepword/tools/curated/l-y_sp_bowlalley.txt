@@ -1,0 +1,47 @@
+list: y_sp_bowlalley
+# Name something you would see at a bowling alley
+
+[said]
+bowling balls
+pins
+bowling shoes
+--- 3
+lanes
+arcade games
+bumpers
+pizza
+people
+snack bar
+french fries
+--- 10
+score screen
+soda
+seats
+gutters
+birthday party
+ramp
+music
+lights
+hot dogs
+nachos
+tables
+claw machine
+socks
+pool table
+kids
+strike
+ball return
+disco ball
+vending machine
+counter
+--- 30
+
+[gem]
+shoe spray
+hand dryer
+lane oil
+turkey
+black lights
+arrows
+trophies
+giant pin

@@ -1,0 +1,47 @@
+list: y_petcare
+# Name something you have to do, buy or clean up when you have a pet
+
+[said]
+Feed it
+Walk it
+Clean the litter box
+--- 3
+Pick up poop
+Give it a bath
+Take it to the vet
+Give it water
+Brush it
+Play with it
+Pet it
+--- 10
+Toys
+Leash
+Clean its cage
+Train it
+Collar
+Bed
+Treats
+Shots
+Pee
+Fur
+Love it
+Litter
+Bowl
+Name it
+Cut its nails
+Let it out
+Flea medicine
+Groom it
+Shampoo
+Clean the fish tank
+--- 30
+
+[gem]
+Microchip it
+Poop bags
+Hairball
+Lint roller
+Heartworm medicine
+Scoop
+Pet sitter
+Brush its teeth

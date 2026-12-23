@@ -1,0 +1,43 @@
+list: y_tv_s
+# Name a TV show that starts with the letter S (not counting The)
+
+[said]
+SpongeBob SquarePants
+Stranger Things
+Survivor
+--- 3
+Sesame Street
+Seinfeld
+Saturday Night Live
+Scooby-Doo, Where Are You!
+Shark Tank
+Suits
+Supernatural
+--- 10
+Sherlock
+Supergirl
+Superstore
+Steven Universe
+Star Trek
+Sam & Cat
+Star Wars: The Clone Wars
+Smallville
+Sailor Moon
+Shake It Up
+Sofia the First
+Spidey and His Amazing Friends
+Sabrina the Teenage Witch
+Station 19
+Scrubs
+Samurai Jack
+SportsCenter
+Severance
+Super Why!
+
+[gem]
+Sister, Sister
+Shaun the Sheep
+Sliders
+So Weird
+Soul Train
+Storage Wars

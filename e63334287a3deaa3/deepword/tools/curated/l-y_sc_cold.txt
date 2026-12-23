@@ -1,0 +1,44 @@
+list: y_sc_cold
+# Name something cold
+
+[said]
+ice
+snow
+ice cream
+--- 3
+freezer
+winter
+Antarctica
+refrigerator
+water
+Alaska
+popsicle
+--- 10
+soda
+air conditioner
+milk
+snowman
+North Pole
+igloo
+penguin
+Canada
+ice cube
+ocean
+slushie
+metal
+milkshake
+December
+snowball
+Arctic
+feet
+polar bear
+
+[gem]
+liquid nitrogen
+dry ice
+Pluto
+Siberia
+outer space
+Neptune
+dog's nose
+absolute zero

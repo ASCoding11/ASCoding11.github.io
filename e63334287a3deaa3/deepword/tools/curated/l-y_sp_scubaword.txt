@@ -1,0 +1,47 @@
+list: y_sp_scubaword
+# Name a scuba diving or snorkeling word
+
+[said]
+fish
+mask
+fins
+--- 3
+tank
+snorkel
+wetsuit
+coral
+water
+ocean
+oxygen
+--- 10
+shark
+boat
+bubbles
+deep
+breathe
+dive
+diver
+reef
+shipwreck
+buoy
+light
+current
+jellyfish
+turtle
+depth
+weights
+underwater camera
+treasure
+regulator
+island
+--- 30
+
+[gem]
+the bends
+buoyancy
+divemaster
+giant stride
+nitrox
+buddy check
+mouthpiece
+safety stop

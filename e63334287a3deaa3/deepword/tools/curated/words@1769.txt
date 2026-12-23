@@ -1,0 +1,8 @@
+prompt: 1769 | Name a word with a boy's name hiding inside it (SAM, TOM, BEN, DAN, TIM, KEN, RON, NED or MAX), like cusTOMer
+
+[gem]
+flotsam
+balsam
+photometer
+ascendant
+slackened

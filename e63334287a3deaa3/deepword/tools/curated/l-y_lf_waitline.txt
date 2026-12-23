@@ -1,0 +1,57 @@
+list: y_lf_waitline
+# Name something people wait in line for
+
+[said]
+Food
+Roller coaster
+Ride
+--- 3
+Concert
+Bathroom
+Movies
+Amusement park
+Grocery store
+Tickets
+Disney World
+--- 10
+New iPhone
+Checkout
+DMV
+Black Friday
+Starbucks
+Lunch
+Ice cream
+Bank
+Restaurant
+Airport security
+Airplane
+Gas
+Fast food
+Bus
+Santa
+Free stuff
+Shoes
+Clubs
+Doctor
+Post office
+--- 30
+
+[lure]
+Drive-thru
+Car wash
+Chick-fil-A
+The slide
+Elevator
+Stamps
+Fitting room
+Pizza
+
+[gem]
+Splash Mountain
+Passport
+Voting
+An autograph
+The water fountain
+The diving board
+Communion
+A haunted house

@@ -1,0 +1,47 @@
+list: y_meatkind
+# Name a kind of meat
+
+[said]
+chicken
+beef
+pork
+--- 3
+turkey
+ham
+bacon
+fish
+lamb
+sausage
+pepperoni
+--- 10
+salami
+venison
+duck
+hot dog
+bologna
+ribs
+salmon
+veal
+brisket
+ground beef
+bison
+roast beef
+goat
+rabbit
+beef jerky
+shrimp
+prosciutto
+pastrami
+elk
+meatballs
+--- 30
+
+[gem]
+ostrich
+alligator
+quail
+mutton
+pheasant
+kangaroo
+frog legs
+capicola

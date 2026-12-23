@@ -1,0 +1,43 @@
+list: y_film_name
+# Name a movie with a person's name as its title or in its title
+
+[said]
+Harry Potter and the Sorcerer's Stone
+Mary Poppins
+Annie
+--- 3
+Forrest Gump
+Matilda
+Aladdin
+Barbie
+Moana
+Percy Jackson & the Olympians: The Lightning Thief
+Peter Pan
+--- 10
+Coraline
+Mulan
+Cinderella
+Charlie and the Chocolate Factory
+Ferris Bueller's Day Off
+Tarzan
+Napoleon Dynamite
+Elvis
+Peter Rabbit
+Cruella
+Alice in Wonderland
+Mrs. Doubtfire
+Pinocchio
+Pocahontas
+Happy Gilmore
+Willy Wonka & the Chocolate Factory
+Billy Madison
+Enola Holmes
+Romeo and Juliet
+Luca
+--- 30
+
+[gem]
+Gregory's Girl
+Pollyanna
+Kiki's Delivery Service
+What's Eating Gilbert Grape

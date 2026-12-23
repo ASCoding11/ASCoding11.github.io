@@ -1,0 +1,43 @@
+list: y_g_tunnel
+# Name a tunnel people can drive, ride or walk through
+
+[said]
+Channel Tunnel
+Lincoln Tunnel
+Holland Tunnel
+--- 3
+Ted Williams Tunnel
+Queens-Midtown Tunnel
+Big Dig
+Brooklyn-Battery Tunnel
+Eisenhower Tunnel
+Baltimore Harbor Tunnel
+Detroit-Windsor Tunnel
+--- 10
+Hampton Roads Bridge-Tunnel
+Chesapeake Bay Bridge-Tunnel
+Fort McHenry Tunnel
+Sumner Tunnel
+Callahan Tunnel
+Mont Blanc Tunnel
+Gotthard Base Tunnel
+Fort Pitt Tunnel
+Liberty Tunnel
+Squirrel Hill Tunnel
+Seikan Tunnel
+Thames Tunnel
+Zion-Mount Carmel Tunnel
+Hoosac Tunnel
+Caldecott Tunnel
+PortMiami Tunnel
+Mersey Tunnel
+Blackwall Tunnel
+
+[gem]
+Laerdal Tunnel
+Anton Anderson Memorial Tunnel
+Greenwich Foot Tunnel
+Guoliang Tunnel
+Moffat Tunnel
+Cumberland Gap Tunnel
+SMART Tunnel

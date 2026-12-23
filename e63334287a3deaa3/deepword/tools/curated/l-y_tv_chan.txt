@@ -1,0 +1,43 @@
+list: y_tv_chan
+# Name a TV channel or network
+
+[said]
+Disney Channel
+ESPN
+Nickelodeon
+--- 3
+Cartoon Network
+Fox
+CNN
+NBC
+ABC
+CBS
+HBO
+--- 10
+Fox News
+PBS
+MTV
+TNT
+Food Network
+History
+Discovery Channel
+TLC
+Animal Planet
+TBS
+Hallmark Channel
+HGTV
+Disney XD
+The Weather Channel
+National Geographic
+USA Network
+AMC
+BET
+Disney Junior
+
+[gem]
+C-SPAN
+Boomerang
+Telemundo
+Turner Classic Movies
+Syfy
+Travel Channel

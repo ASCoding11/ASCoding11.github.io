@@ -1,0 +1,40 @@
+list: y_g_england
+# Name a city, town or village in England
+
+[said]
+London
+Manchester
+Liverpool
+--- 3
+Birmingham
+Oxford
+Cambridge
+Leeds
+York
+Bristol
+Newcastle
+--- 10
+Bath
+Brighton
+Nottingham
+Sheffield
+Plymouth
+Southampton
+Canterbury
+Dover
+Portsmouth
+Leicester
+Stratford-upon-Avon
+Windsor
+Blackpool
+Norwich
+Coventry
+Derby
+Exeter
+
+[gem]
+Whitby
+Matlock Bath
+Great Snoring
+Clovelly
+Nether Wallop

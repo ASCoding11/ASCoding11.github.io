@@ -1,0 +1,39 @@
+list: y_p_young
+# Name a young star (born in 1998 or later)
+
+[said]
+Olivia Rodrigo
+Billie Eilish
+Sabrina Carpenter
+--- 3
+Jenna Ortega
+Millie Bobby Brown
+Finn Wolfhard
+Benson Boone
+Shawn Mendes
+Addison Rae
+Charli D'Amelio
+--- 10
+Walker Scobell
+Rachel Zegler
+Sadie Sink
+Noah Schnapp
+Gaten Matarazzo
+Caleb McLaughlin
+Maddie Ziegler
+JoJo Siwa
+Jaden Smith
+Willow Smith
+Lil Nas X
+Xochitl Gomez
+Jacob Tremblay
+McKenna Grace
+Conan Gray
+Ice Spice
+
+[gem]
+Auliʻi Cravalho
+Iain Armitage
+Bella Ramsey
+Quvenzhané Wallis
+Angourie Rice

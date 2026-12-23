@@ -1,0 +1,38 @@
+list: y_song_dance
+# Name a song with "dance", "party" or "music" in its title
+
+[said]
+Party in the U.S.A.
+Just Dance
+I Wanna Dance with Somebody (Who Loves Me)
+--- 3
+Shut Up and Dance
+Party Rock Anthem
+We Will Rock You
+Dancing Queen
+Don't Stop the Music
+Jingle Bells
+Dance Monkey
+--- 10
+Shake It Off
+Dance the Night
+Permission to Dance
+Dancing in the Dark
+Beat It
+Twist and Shout
+Piano Man
+Rockin' Around the Christmas Tree
+Jingle Bell Rock
+Love Song
+Safety Dance
+I Love Rock 'n' Roll
+Dance, Dance
+Your Song
+Dancing with a Stranger
+Video Killed the Radio Star
+Tiny Dancer
+
+[gem]
+Crocodile Rock
+Blame It on the Boogie
+Boogie Woogie Bugle Boy

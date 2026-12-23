@@ -1,0 +1,41 @@
+list: y_sc_before1776
+# Name a scientist or inventor who was born before the United States existed (before 1776)
+
+[said]
+Isaac Newton
+Galileo
+Leonardo da Vinci
+--- 3
+Benjamin Franklin
+Aristotle
+Archimedes
+Nicolaus Copernicus
+Johannes Kepler
+Johannes Gutenberg
+Pythagoras
+--- 10
+Hippocrates
+Eli Whitney
+James Watt
+Edward Jenner
+Euclid
+Plato
+Robert Hooke
+Edmond Halley
+Ptolemy
+Carl Linnaeus
+Antoine Lavoisier
+Alessandro Volta
+Socrates
+Rene Descartes
+Galen
+
+[gem]
+Hypatia
+Tycho Brahe
+Ibn al-Haytham
+Zhang Heng
+Antonie van Leeuwenhoek
+Imhotep
+Al-Khwarizmi
+Eratosthenes

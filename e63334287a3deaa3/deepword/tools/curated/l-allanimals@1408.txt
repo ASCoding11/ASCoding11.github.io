@@ -1,0 +1,45 @@
+prompt: 1408 | Name an animal whose name is one long word (ten or more letters)
+
+[said]
+Hippopotamus
+Rhinoceros
+Chimpanzee
+--- 3
+Caterpillar
+Salamander
+Grasshopper
+Rattlesnake
+Woodpecker
+Hummingbird
+Roadrunner
+--- 10
+Stegosaurus
+Tyrannosaurus
+Triceratops
+Copperhead
+Pterodactyl
+Chinchilla
+Velociraptor
+Kookaburra
+Wildebeest
+Brontosaurus
+Cottonmouth
+Brachiosaurus
+Hammerhead
+Mockingbird
+Rottweiler
+Jackrabbit
+Cuttlefish
+Bloodhound
+Weimaraner
+Budgerigar
+--- 30
+
+[gem]
+Oystercatcher
+Chuckwalla
+Whippoorwill
+Pachycephalosaurus
+Archaeopteryx
+Lammergeier
+Coelacanth

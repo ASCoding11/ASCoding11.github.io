@@ -1,0 +1,43 @@
+list: y_sc_medtech
+# Name something doctors use to see or fix the inside of your body
+
+[said]
+X-ray
+MRI
+surgery
+--- 3
+CT scan
+ultrasound
+scalpel
+stethoscope
+microscope
+camera
+stitches
+--- 10
+medicine
+endoscopy
+laser
+robot
+scissors
+blood test
+pacemaker
+transplant
+scope
+tweezers
+anesthesia
+IV
+cast
+screws
+tube
+light
+heart monitor
+
+[gem]
+knee replacement
+defibrillator
+stent
+dialysis
+PET scan
+appendectomy
+barium swallow
+pill camera

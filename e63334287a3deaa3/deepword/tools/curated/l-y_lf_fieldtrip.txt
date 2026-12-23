@@ -1,0 +1,57 @@
+list: y_lf_fieldtrip
+# Name somewhere a school might go on a field trip
+
+[said]
+Zoo
+Museum
+Farm
+--- 3
+Aquarium
+Park
+Pumpkin patch
+Beach
+Library
+Theme park
+Science center
+--- 10
+Movie theater
+Washington, D.C.
+Art museum
+Theater
+Six Flags
+Botanical garden
+Planetarium
+Fire station
+Disney World
+Water park
+White House
+Camp
+History museum
+Circus
+Bowling alley
+State capitol
+Nature center
+New York City
+Police station
+Space center
+--- 30
+
+[lure]
+Butterfly house
+Bakery
+Dairy farm
+Historical village
+Trampoline park
+National park
+Baseball game
+Observatory
+
+[gem]
+Apple orchard
+Chocolate factory
+Potato chip factory
+Colonial Williamsburg
+Caverns
+Newspaper office
+Symphony
+Recycling center

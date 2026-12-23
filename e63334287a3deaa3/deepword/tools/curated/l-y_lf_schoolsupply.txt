@@ -1,0 +1,52 @@
+list: y_lf_schoolsupply
+# Name a school supply
+
+[said]
+Pencil
+Pen
+Eraser
+--- 3
+Paper
+Notebook
+Backpack
+Ruler
+Markers
+Glue
+Scissors
+--- 10
+Binder
+Folder
+Crayons
+Calculator
+Highlighter
+Book
+Colored pencils
+Pencil sharpener
+Lunchbox
+Pencil case
+Laptop
+Stapler
+Sticky notes
+Tape
+Tissues
+Water bottle
+Index cards
+Whiteboard
+Planner
+Staples
+--- 30
+
+[lure]
+Mechanical pencil
+Paper clips
+Clorox wipes
+Construction paper
+Paper towels
+
+[gem]
+Protractor
+Hole punch
+Composition notebook
+Hand sanitizer
+Graph paper
+Dividers

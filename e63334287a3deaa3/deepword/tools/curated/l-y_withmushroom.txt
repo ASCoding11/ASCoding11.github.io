@@ -1,0 +1,38 @@
+list: y_withmushroom
+# Name a dish or food with mushrooms in it
+
+[said]
+pizza
+mushroom soup
+stuffed mushrooms
+--- 3
+pasta
+mushroom burger
+beef stroganoff
+stir fry
+mushroom risotto
+steak and mushrooms
+green bean casserole
+--- 10
+portobello burger
+fried mushrooms
+omelette
+ramen
+salad
+sauteed mushrooms
+gravy
+chicken marsala
+hot pot
+spaghetti
+kebabs
+miso soup
+mushroom sauce
+quiche
+philly cheesesteak
+
+[gem]
+beef wellington
+hot and sour soup
+mushroom vol-au-vent
+coq au vin
+huitlacoche quesadilla

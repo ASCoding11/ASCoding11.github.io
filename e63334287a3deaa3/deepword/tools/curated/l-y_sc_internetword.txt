@@ -1,0 +1,47 @@
+list: y_sc_internetword
+# Name a word to do with the internet
+
+[said]
+Google
+Wi-Fi
+website
+--- 3
+search
+YouTube
+computer
+online
+download
+email
+www
+--- 10
+link
+.com
+router
+social media
+browser
+Facebook
+chat
+password
+video
+web
+game
+ads
+surf
+app
+phone
+upload
+virus
+stream
+click
+hacker
+--- 30
+
+[gem]
+cookies
+firewall
+URL
+meme
+dial-up
+troll
+phishing
+the cloud

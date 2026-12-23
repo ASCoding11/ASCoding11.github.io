@@ -1,0 +1,44 @@
+list: y_g_us100k
+# Name a US city with more than 100,000 people
+
+[said]
+New York City
+Los Angeles
+Chicago
+--- 3
+Houston
+Dallas
+San Francisco
+Miami
+Philadelphia
+Boston
+Phoenix
+--- 10
+Seattle
+Atlanta
+San Diego
+Las Vegas
+Denver
+Austin
+Detroit
+Washington, D.C.
+San Antonio
+Orlando
+Nashville
+New Orleans
+Portland
+Charlotte
+Tampa
+Cleveland
+Baltimore
+Minneapolis
+Pittsburgh
+St. Louis
+--- 30
+
+[gem]
+Chula Vista
+Murfreesboro
+Broken Arrow
+Rancho Cucamonga
+Cape Coral

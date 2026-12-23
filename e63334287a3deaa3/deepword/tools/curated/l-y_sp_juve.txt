@@ -1,0 +1,47 @@
+list: y_sp_juve
+# Name a player who has played for Juventus
+
+[said]
+Cristiano Ronaldo
+Gianluigi Buffon
+Paulo Dybala
+--- 3
+Paul Pogba
+Weston McKennie
+Andrea Pirlo
+Zinedine Zidane
+Alessandro Del Piero
+Giorgio Chiellini
+Dušan Vlahović
+--- 10
+Timothy Weah
+Gonzalo Higuaín
+Federico Chiesa
+Leonardo Bonucci
+Matthijs de Ligt
+Álvaro Morata
+Ángel Di María
+Adrien Rabiot
+Moise Kean
+Mario Mandžukić
+Wojciech Szczęsny
+Thierry Henry
+Zlatan Ibrahimović
+Juan Cuadrado
+Arturo Vidal
+Kenan Yıldız
+Aaron Ramsey
+Khéphren Thuram
+Carlos Tevez
+Pavel Nedvěd
+--- 30
+
+[gem]
+Michel Platini
+Roberto Baggio
+Dino Zoff
+Omar Sívori
+John Charles
+Edgar Davids
+David Trezeguet
+Gianluca Vialli

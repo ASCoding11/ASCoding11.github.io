@@ -1,0 +1,43 @@
+list: y_a_style
+# Name a style or movement of art or design
+
+[said]
+Pop art
+Impressionism
+Cubism
+--- 3
+Surrealism
+Abstract art
+Realism
+Renaissance
+Modern art
+Graffiti
+Baroque
+--- 10
+Anime
+Minimalism
+Expressionism
+Pointillism
+Art Deco
+Art Nouveau
+Gothic art
+Digital art
+Cartoon
+Romanticism
+Abstract Expressionism
+Portrait
+Landscape
+Still life
+Contemporary art
+Folk art
+Collage
+Pixel art
+Calligraphy
+
+[gem]
+Ukiyo-e
+Fauvism
+Dada
+Op art
+Bauhaus
+Photorealism

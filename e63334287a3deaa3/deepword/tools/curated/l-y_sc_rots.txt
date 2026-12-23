@@ -1,0 +1,47 @@
+list: y_sc_rots
+# Name a food that can go bad, rot or get moldy
+
+[said]
+milk
+banana
+bread
+--- 3
+eggs
+meat
+apple
+cheese
+chicken
+fruit
+strawberries
+--- 10
+fish
+avocado
+tomato
+vegetables
+lettuce
+yogurt
+orange
+hamburger
+pumpkin
+potato
+grapes
+steak
+leftovers
+sour cream
+mayonnaise
+blueberries
+salad
+bacon
+ham
+lunch meat
+--- 30
+
+[gem]
+guacamole
+hummus
+shrimp
+salsa
+coleslaw
+tofu
+sushi
+cream cheese
