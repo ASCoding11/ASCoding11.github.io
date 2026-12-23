@@ -6,7 +6,7 @@
  *               clothes change when it is here: wear() gives back a Promise. RP.Chars.fetchOutfit(who, outfit) fetches it early
  *     mask      'ski' (a balaclava: only the eyes show), 'scarf' (over nose and mouth). It is the person's own face mesh a few
  *               millimetres out, so it fits everybody and moves when they talk
- *     hat       'beanie', 'cap', 'patrol' (City Patrol's cap), 'door' (a doorman's), 'hard' (a builder's)
+ *     hat       'beanie', 'cap', 'patrol' (City Patrol's cap), 'door' (a doorman's), 'hard' (a builder's), 'bike' (a cyclist's helmet)
  *     glasses   'clear' or 'dark'
  *     color     '#hex' of the mask and the beanie or cap (dark grey if left out)
  *   actor.worn  what they have on now
@@ -59,13 +59,19 @@
     } else if (kind === 'hard') {   // a hard hat: a dome that stands off the head, a brim all round and longer in front
       g = new T.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2); p = g.attributes.position; for (i = 0; i < p.count; i++) { x = p.getX(i); y = p.getY(i); z = p.getZ(i); p.setXYZ(i, x * (w + 0.016), Math.pow(y, 0.9) * (h + 0.018), z * (l + 0.018)); } g.computeVertexNormals(); g.translate(0, f.line + 0.004, cz); list.push(paint(g, 1));
       g = new T.RingGeometry(0.96, 1.2, 32, 1); g.rotateX(-Math.PI / 2); p = g.attributes.position; for (i = 0; i < p.count; i++) { x = p.getX(i); z = p.getZ(i); var o = Math.hypot(x, z) > 1.1, e2 = o ? 0.35 + 0.65 * Math.max(0, z) * Math.max(0, z) : 0; if (o) { x /= 1.2; z /= 1.2; } p.setXYZ(i, x * (w + 0.016 + e2 * 0.03), -0.005 * e2, z * (l + 0.018 + e2 * 0.042)); } g.computeVertexNormals(); g.translate(0, f.line + 0.005, cz); list.push(paint(g, 0.92));
+    } else if (kind === 'bike') {   // a cyclist's: longer than the head, higher in front than behind, three dark slots each side of a ridge
+      // (rows run from the back to the front, at the very edges of the slots, so that those are cut clean)
+      var U = [-1, -0.94, -0.82, -0.68, -0.52, -0.33, -0.17, 0, 0.17, 0.33, 0.52, 0.68, 0.82, 0.94, 1], n = 24, V = [], K = [], at = function (u, t) { var c = Math.sqrt(Math.max(0, 1 - u * u)), zz = -Math.cos(t), yy = Math.sin(t); return [u * (w + 0.022), f.line + 0.004 + Math.pow(c * yy, 0.85) * (h + 0.026) + (1 - c * yy) * c * zz * (zz > 0 ? 0.012 : 0.018), cz + c * zz * (l + 0.026) - 0.004]; };
+      for (i = 0; i < U.length - 1; i++) for (var q = 0; q < n; q++) { var um = Math.abs(U[i] + U[i + 1]) / 2, a0 = q / n * Math.PI, a1 = (q + 1) / n * Math.PI, dark = (um > 0.17 && um < 0.33 || um > 0.52 && um < 0.68) && (q > 3 && q < 11 || q > 12 && q < 20) || q === 0 || q === n - 1, A = at(U[i], a0), B = at(U[i + 1], a0), D = at(U[i], a1), E = at(U[i + 1], a1); V.push.apply(V, [].concat(A, D, B, B, D, E)); for (var m = 0; m < 6; m++) K.push(dark ? 0.06 : 1, dark ? 0.06 : 1, dark ? 0.06 : 1); }
+      g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(V, 3)); var nn = new Float32Array(V.length); for (i = 0; i < V.length; i += 3) { x = V[i] / Math.pow(w + 0.022, 2); y = Math.max(0, V[i + 1] - f.line - 0.004) / Math.pow(h + 0.026, 2); z = (V[i + 2] - cz) / Math.pow(l + 0.026, 2); var r1 = Math.hypot(x, y, z) || 1; nn[i] = x / r1; nn[i + 1] = y / r1; nn[i + 2] = z / r1; } g.setAttribute('normal', new T.BufferAttribute(nn, 3)); g.setAttribute('color', new T.Float32BufferAttribute(K, 3));
+      list.push(g); [-1, 1].forEach(function (sd) { g = new T.BoxGeometry(0.003, 0.15, 0.012); g.rotateZ(sd * -0.13); g.rotateX(-0.1); g.translate(sd * (w - 0.004), f.line - 0.07, cz + 0.018); list.push(paint(g, 0.1)); });
     } else {
       var cap = kind === 'cap'; g = new T.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2); p = g.attributes.position;
       for (i = 0; i < p.count; i++) { x = p.getX(i); y = p.getY(i); z = p.getZ(i); var r = Math.hypot(x, z), q = r > 1e-4 ? Math.pow(r, cap ? 0.82 : 0.74) / r : 1; p.setXYZ(i, x * q * (w + (cap ? 0.002 : 0.008)), y * (h + (cap ? 0.004 : 0.044)), z * q * (l + (cap ? 0.002 : 0.008)) - (cap ? 0 : y * 0.018)); }
       g.computeVertexNormals(); g.translate(0, f.line - (cap ? 0.004 : 0.020), cz); list.push(paint(g, 1));
       if (!cap) { g = new T.CylinderGeometry(1, 1, 1, 28, 1, true); g.scale(w + 0.0105, 0.05, l + 0.0105); g.translate(0, f.line - 0.004, cz); list.push(paint(g, 1)); g = new T.TorusGeometry(1, 0.04, 6, 28); g.rotateX(Math.PI / 2); g.scale(w + 0.0085, 0.08, l + 0.0085); g.translate(0, f.line + 0.021, cz); list.push(paint(g, 0.9)); }
     }
-    if (kind !== 'beanie' && kind !== 'hard') {   // the visor: a bent leaf, a few millimetres thick
+    if (kind !== 'beanie' && kind !== 'hard' && kind !== 'bike') {   // the visor: a bent leaf, a few millimetres thick
       var long = kind === 'cap' ? 0.072 : 0.045, sh = new T.PlaneGeometry(2, 1, 16, 4); p = sh.attributes.position; var a, s;
       for (i = 0; i < p.count; i++) { a = p.getX(i) * 1.12; s = p.getY(i) + 0.5; var e = Math.sqrt(Math.max(0, 1 - Math.pow(p.getX(i), 2))); p.setXYZ(i, Math.sin(a) * (w + 0.002) * (1 - 0.06 * s), (-s * (kind === 'cap' ? 0.010 : 0.022) - 0.020 * a * a * (0.3 + s) * 0.8) * e, Math.cos(a) * (l + 0.002) + s * long * e); }
       sh.computeVertexNormals(); sh.translate(0, f.line + 0.004, cz); list.push(paint(sh, kind === 'cap' ? 0.85 : 0.25)); 
@@ -104,7 +110,7 @@
   function put(a) {
     off(a); var w = a.worn, L = [], hex = w.color || '#26282c', f; if (!C.template(a.body) || !C.template(a.body).userData.eyes) return; f = fit(a.body);
     if (w.mask && CUT[w.mask]) L = L.concat(mask(a, w.mask, hex));
-    if (w.hat) { var hm = HATM[w.hat + hex] = HATM[w.hat + hex] || new T.MeshStandardMaterial({ color: RP.col(HATC[w.hat] || (w.hat === 'hard' && !w.color ? '#e9e6dc' : hex)), vertexColors: true, roughness: HATC[w.hat] ? 0.7 : w.hat === 'hard' ? 0.38 : 0.95, side: T.DoubleSide }); L.push(onHead(a, new T.Mesh(hatGeo(a.body, w.hat), hm), [1, 1, 1])); }
+    if (w.hat) { var hm = HATM[w.hat + hex] = HATM[w.hat + hex] || new T.MeshStandardMaterial({ color: RP.col(HATC[w.hat] || (w.hat === 'hard' && !w.color ? '#e9e6dc' : hex)), vertexColors: true, roughness: HATC[w.hat] ? 0.7 : w.hat === 'hard' || w.hat === 'bike' ? 0.38 : 0.95, side: T.DoubleSide }); L.push(onHead(a, new T.Mesh(hatGeo(a.body, w.hat), hm), [1, 1, 1])); }
     if (w.glasses === 'clear') L = L.concat(glasses(a)); else if (w.glasses) L.push(C.darkGlasses(a));
     if (w.mask === 'ski' || w.hat) a.meshes.forEach(function (m) { if (/^Hair/.test(m.name)) { m._hair = m.material; m.material = hairOf(m.material, f, w.mask === 'ski' ? 'ski' : 'hat'); } });
     a._worn = L; L.forEach(function (m) { if (a.meshes.indexOf(m) < 0) a.meshes.push(m); m.visible = !!m.userData.lods[a.lodLevel]; });

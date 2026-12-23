@@ -34,9 +34,12 @@ Street benches, café tables, stoops, bus shelters, chess tables and walls have 
 the red steps and the famous places are `js/spots.js`'s (Street life); where both know a seat, ours gets up. `tests/idlers-check.js` goes to four districts and
 takes pictures. Not good yet:
 - They sit down out of sight and never come or go by themselves: nobody walks up to a bench, no bus picks anybody up.
-- Chess: `RP.Idlers.sets()` holds who belongs together. Only the nearest table (Low) or three have pieces, and only with two opposite each other; one opening is
-  played by heart, then set up again. Pieces are one turned shape at six heights, so a knight looks like a tall pawn. Street life's people play too.
+- Chess: `RP.Idlers.sets()` holds who belongs together. Only the nearest table (Low) or three have pieces, and only with two opposite each other; one of six openings is
+  played by heart (castling too, no en passant), then the next is set up. Every piece has its own shape (one BatchedMesh). Street life's people play too.
 - Friends on a stoop, a bench or at a café table talk by turns (`actor.speak`), without a sound. Nobody lifts a cup from a café table. From far away all who sit share one pose.
+- A dog walker (`RP.Dogs.pack(m, 5)`): at most one at a time, by day, not on Low. The leads all end in one hand and do not wind round anybody.
+- `js/saddle.js`: the two nearest delivery riders (four on High, none on Low) are real bodies with a helmet; farther off the simple figure of js/cars.js.
+  Robbed of the bike, somebody else than the rider stands there (js/couriers.js picks them). Check: `tests/saddle-check.js`.
 - One dog shape in eight sizes and coats, all with hanging ears. They never sniff, sit or bark, and they follow their person through whatever the
   person walks through (fenced tree beds: that is the path in `js/peds.js`).
 - Somebody frightened further than 40 m away may get up in other clothes.
@@ -48,7 +51,7 @@ takes pictures. Not good yet:
 
 - The front edge of a bob is a hard line, like a cap's; a few strands stray across the face at an angle. nyf02 and nyf12 have moles from their photographs. nyf06 has a streaky patch at the side of
   the neck. The neck is a little darker than the face. New faces: look at every side view first, a coloured light in one of them stays on the nose.
-- Kinds still missing: riders with a box on their back, somebody walking five dogs, street cleaners, cooks on a break, people dressed for the cold, students with
+- Kinds still missing: street cleaners, cooks on a break, people dressed for the cold, students with
   backpacks, Hasidic and Muslim New Yorkers in their own dress (with care, not as a costume), wheelchairs and canes. All are adults of one or two builds.
 - `people-check`: "a walker from the crowd handed to the AI" failed in 2 of about 17 runs, cause unknown; it now prints who was near.
 

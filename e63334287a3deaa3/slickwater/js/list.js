@@ -219,7 +219,8 @@
       board
       crowd
       idlers
-      dogs`,
+      dogs
+      saddle`,
 
     cars: `
       cars
