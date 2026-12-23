@@ -5,7 +5,7 @@ await ev(() => __RP__.sim(120)); let a = await say(); log(JSON.stringify(a)); ok
 await ev(() => { for (let i = 0; i < 6; i++) __RP__.sim(300); }); a = await say(); log('30 s on ' + JSON.stringify(a)); await shot('t2');
 // stand in front of one
 let r = await ev(() => {
-  const G = RP.G, p = G.player; let best = null; for (const c of RP.Traffic.cars) if (c.p.kind === 0 && c.sp > 5 && c.p.stop - c.s > 45 && !c.task && c.v.ty.len < 6) if (!best || c.near < best.near) best = c; if (!best) return 'none';
+  const G = RP.G, p = G.player; let best = null; for (let t = 0; t < 40 && !best; t++) { for (const c of RP.Traffic.cars) if (c.p.kind === 0 && c.sp > 5 && c.p.stop - c.s > 45 && !c.task && c.v.ty.len < 6) if (!best || c.near < best.near) best = c; if (!best) __RP__.sim(30); } if (!best) return 'none';   // (there may be none at this very moment)
   const v = best.v, x = v.pos.x + Math.sin(v.yaw) * 22, z = v.pos.z + Math.cos(v.yaw) * 22; p.pos.set(x, v.pos.y, z); const hp = p.hp; for (let i = 0; i < 36 && best.sp > 0.2; i++) __RP__.sim(10); window.__c = best; return { hp: p.hp - hp, sp: best.sp, d: Math.hypot(v.pos.x - p.pos.x, v.pos.z - p.pos.z), why: best.why, block: best.block };
 }); log(JSON.stringify(r)); ok('one stops for somebody on the road', r !== 'none' && r.hp === 0 && r.d > 2 && r.sp < 2); await shot('t3stop');
 // take it
