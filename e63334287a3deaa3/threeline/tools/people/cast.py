@@ -55,6 +55,7 @@ def hue(lo, hi, smin=.25, vmin=.12, r=1.5):
         return soft(ok & (d / (mx + 1e-6) > smin) & (mx > vmin), r)
     return f
 def white(a): mx, mn = a[..., :3].max(2), a[..., :3].min(2); return soft((mx > 105) & (mx - mn < 34), 1.5)
+def notpale(a): return 1 - soft((a[..., 0] > a[..., 2] + 18) & (_l(a) > 128), 2.5)
 def notskin2(a): r, g, b = a[..., 0], a[..., 1], a[..., 2]; return 1 - soft((r > g + 10) & (g > b) & (r - b > 26) & (r > 60), 3)
 def grime(k=.35, seed=1, rgb=(38, 30, 22), where=None):
     """coal, oil and salt: broad smears darkened toward one dirty colour, with finer spatter in them"""
@@ -95,7 +96,7 @@ CAST = {
                  tint((92, 112, 128), 1, either(box(0, .50, .32, .775, 2), box(.68, .50, 1, .775, 2)), .7), tint((226, 226, 220), 1, either(box(0, .765, .34, 1, 2), box(.66, .765, 1, 1, 2)), .35), tint((240, 236, 226), 1.0, both(either(box(.15, 0, .34, .235, 2), box(.66, 0, .85, .235, 2)), lambda a: 1 - hue(5, 40, .25, .35)(a)), .35)]}},
     'ada':    {'src': 'Adults/Female_Adult_14', 'gear': 'ada', 'size': {'body': 1024, 'head': 768}, 'q': 84, 'ops': {'body': [tint((66, 72, 112), 1, both(notbox(*HANDS_F), both(notskin2, lambda a: 1 - either(box(0, .54, .30, 1), box(.70, .54, 1, 1))(a))), .9)],
                  'head': [tint((168, 164, 160), 1, both(both(box(0, 0, 1, 1), hue(5, 45, .12, .02)), lambda a: 1 - soft(_l(a) > 92, 5)), .5)], 'opacity': [tint((176, 172, 170), 1.05, None, .55)]}},
-    'nell':   {'src': 'Adults/Female_Adult_09', 'ops': {'body': [tint((96, 112, 84), 1, both(notskin2, inv(white)), .9)]}},
+    'nell':   {'src': 'Adults/Female_Adult_09', 'ops': {'body': [tint((96, 112, 84), 1, both(notpale, inv(white)), .9)]}},
     # those who are against you
     'clipper': {'src': 'Professions/Wood_Male_01', 'gear': 'clipper', 'ops': {'body': [tint((84, 58, 48), 1, both(notskin2, box(0, 0, 1, 1)), .8), grime(.5, 3, where=notskin2)]}},
     'clipper2': {'src': 'Professions/Construction_Male_04', 'skip': ['tools', 'helmet'], 'gear': 'clipper', 'ops': {'body': [tint((86, 78, 60), 1, hue(190, 250, .3), .9), tint((126, 92, 70), 1, both(white, box(.2, 0, .8, 1)), .8), grime(.5, 6)]}},

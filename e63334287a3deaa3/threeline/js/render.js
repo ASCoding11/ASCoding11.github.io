@@ -183,7 +183,7 @@
       cloud: { cov: 0.5, soft: 0.24, scale: 1.1, k: 0.9, lit: [1.65, 1.02, 0.66], dark: [0.32, 0.28, 0.33] }, ceil: [560, 0.9], rain: 0, wet: 0.12, env: 1,
       look: { exp: 1.04, lift: 1.3, sat: 1.1, cool: [-0.006, 0.004, 0.022], warm: [1.04, 1.0, 0.92], con: 1.08, vig: 0.28, bloom: 0.10, glow: 1.0 } },
     // the neon city: always raining, always two in the morning. All its light comes from below
-    neon: { beams: .7, sun: [0.3, 0.72, -0.4], sunCol: '#8fa4e6', sunI: 0.85, zenith: '#0a1220', horizon: '#33304a', ground: '#1e1c28', hemiSky: '#6c80a4', hemiGround: '#8a5a62', hemiI: 1.25, fog: '#2b2c44', fogD: 0.0030, fogH: 95, haze: 0.4, lit: 1, snow: 0,
+    neon: {rim: 2.6,  beams: .7, sun: [0.3, 0.72, -0.4], sunCol: '#8fa4e6', sunI: 0.85, zenith: '#0a1220', horizon: '#33304a', ground: '#1e1c28', hemiSky: '#6c80a4', hemiGround: '#8a5a62', hemiI: 1.25, fog: '#2b2c44', fogD: 0.0030, fogH: 95, haze: 0.4, lit: 1, snow: 0,
       cloud: { cov: 0.3, soft: 0.4, scale: 1.3, k: 1, lit: [0.19, 0.16, 0.22], dark: [0.03, 0.035, 0.06] }, ceil: [300, 0.9], rain: 0.75, wet: 1, env: 1.25,
       look: { exp: 1.5, lift: 1.35, sat: 1.16, cool: [-0.010, 0.004, 0.026], warm: [1.05, 0.99, 0.97], con: 1.1, vig: 0.36, bloom: 0.20, glow: 0.8 } },
     // the glass city: a hard blue winter morning after snow, everything pale and long shadows
@@ -207,7 +207,7 @@
     var u = R.skyU; u.uSunDir.value.copy(R.sunDir); u.uZenith.value.copy(TL.col(a.zenith)); u.uHorizon.value.copy(TL.col(a.horizon)); u.uSunCol.value.copy(TL.col(a.sunCol)); if (a.inside) u.uSunCol.value.setScalar(0); u.uGround.value.copy(TL.col(a.ground)); u.uHaze.value = a.haze;
     var cu = R.cloudU, cl = a.cloud; cu.uCloud.value.set(cl.cov, cl.soft, cl.scale, cl.k); cu.uCloudLit.value.fromArray(cl.lit); cu.uCloudDark.value.fromArray(cl.dark); cu.uCeil.value.set(a.ceil[0], a.ceil[1], 0, 0);
     R.sun.color.copy(TL.col(a.sunCol)); R.sun.intensity = R.sunI = a.sunI; R.sun.visible = a.sunI > 0; R.hemi.color.copy(TL.col(a.hemiSky)); R.hemi.groundColor.copy(TL.col(a.hemiGround)); R.hemi.intensity = R.hemiI = a.hemiI;
-    R.fog.color.copy(TL.col(a.fog)); R.fog.density = a.fogD; R.rimU.value.copy(R.hemi.color).multiplyScalar(a.hemiI * 0.34); R.wet.value = a.wet; if (TL.Geo) { TL.Geo.u.uLit.value = a.lit; TL.Geo.u.uSnow.value = a.snow; }
+    R.fog.color.copy(TL.col(a.fog)); R.fog.density = a.fogD; R.rimU.value.copy(R.hemi.color).multiplyScalar(a.hemiI * 0.34 * (a.rim || 1)); R.wet.value = a.wet; if (TL.Geo) { TL.Geo.u.uLit.value = a.lit; TL.Geo.u.uSnow.value = a.snow; }
     var f = R.fogU.value, z = u.uZenith.value, hz = u.uHorizon.value, sc = u.uSunCol.value;
     f[0] = z.r; f[1] = z.g; f[2] = z.b; f[3] = hz.r; f[4] = hz.g; f[5] = hz.b; f[6] = sc.r * a.haze; f[7] = sc.g * a.haze; f[8] = sc.b * a.haze; f[9] = R.sunDir.x; f[10] = R.sunDir.y; f[11] = R.sunDir.z; f[12] = 0; f[13] = 1 / a.fogH; f[14] = 0;
     R.renderer.toneMappingExposure = a.look.exp * 0.86; if (R.post) R.post.look(a.look); R.sky.visible = !a.inside;
