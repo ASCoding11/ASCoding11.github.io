@@ -18,7 +18,7 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=8').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=9').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
   A.of = function (e) { return sec[e.i]; };
 
@@ -29,7 +29,7 @@
       var c = function (v) { return v / 100; }, o = sec[e.i] = { pl: q[5] / 100, pr: q[6] / 100, B: q[7].map(function (b) { return [b[0], b[1] / 100, b[2] / 100, b[3]]; }), was: e.park };
       e.f = q[3].map(c); e.r = q[4].map(c); e.park = (o.pl ? 1 : 0) | (o.pr ? 2 : 0); var all = e.f.concat(e.r); e.wl = Math.max(e.wl, 1.4 - Math.min.apply(null, all)); e.wr = Math.max(e.wr, 1.4 + Math.max.apply(null, all)); e.w = e.wl + e.wr; e.kl = e.kr = 0.3; A.n++;   // (a street whose lanes were moved to where its roadway is)
       if (o.pl) e.kl = e.wl + o.pl + 1.18; if (o.pr) e.kr = e.wr - o.pr + 1.18;
-      o.B.forEach(function (b) { if (b[0] < 20 || b[0] === 27) return; if (b[1] - b[2] / 2 < -e.wl + 3.3) e.kl = Math.max(e.kl, e.wl + b[1] + b[2] / 2); if (b[1] + b[2] / 2 > e.wr - 3.3) e.kr = Math.max(e.kr, e.wr - b[1] + b[2] / 2); });
+      o.B.forEach(function (b) { if (b[0] < 20 || b[0] === 27 || b[0] === 35) return; if (b[1] - b[2] / 2 < -e.wl + 3.3) e.kl = Math.max(e.kl, e.wl + b[1] + b[2] / 2); if (b[1] + b[2] / 2 > e.wr - 3.3) e.kr = Math.max(e.kr, e.wr - b[1] + b[2] / 2); });
     });
     R.E.forEach(function (e) {
       if (e.kind !== 'street' && !sec[e.i]) return; var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, i; for (i = 0; i < e.P.length; i += 2) { x0 = Math.min(x0, e.P[i]); x1 = Math.max(x1, e.P[i]); z0 = Math.min(z0, e.P[i + 1]); z1 = Math.max(z1, e.P[i + 1]); }
@@ -55,6 +55,9 @@
       M.onBeforeCompile.call(mat, s, r); s.uniforms.uPaintT = tex; if (s.fragmentShader.indexOf(from) < 0) { console.warn('Paint: the ground\'s shader has changed'); return; }
       s.fragmentShader = s.fragmentShader.replace('flat varying float vLen;', 'flat varying float vLen; uniform sampler2D uPaintT;').replace(from, [
         'if (k == 29) { float e = min(min(l, L - l), hw - abs(x)); a = 0.96 * smoothstep(0.0, 0.03, e); c = vec3(0.205, 0.198, 0.182) * (0.72 + 0.22 * s.r / 0.0441 + 0.16 * vn(P.xz * 2.1)); c *= 1.0 - 0.5 * smoothstep(0.05, 0.015, e); wear = 0.0; gRough = 0.9; }',   // a square of concrete round a cover
+        'else if (k == 34) { float e = min(min(l, L - l), hw - abs(x)); a = 1.0; float p = grid(l + x, 0.06, 0.012, w.x) * 0.3 + grid(l - x, 0.06, 0.012, w.x) * 0.3; c = mix(vec3(0.060, 0.056, 0.052), vec3(0.082, 0.062, 0.046), smoothstep(0.40, 0.90, vn(P.xz * 2.7 + 11.0) * 0.6 + vn(P.xz * 11.0) * 0.4) * 0.6) * (0.85 + 0.5 * p); c = mix(vec3(0.020), c, smoothstep(0.0, 0.07, e)); wear = 0.0; gRough = 0.5; gMetal = 0.5; }',   // a steel plate over a hole, asphalt smeared along its edge
+        'else if (k == 35) { float d = hw - abs(x), ln = max(cov(d, 0.0, 0.11, w.y), cov(d, 0.24, 0.35, w.y)); a = cov(x, -hw, hw, w.y) * 0.96; c = vec3(0.335, 0.262, 0.180) * (0.66 + 0.34 * s.r / 0.0441) * (0.88 + 0.24 * vn(P.xz * 0.5 + 3.0)); c = mix(c, c * 0.55, smoothstep(0.62, 0.85, vn(P.xz * 1.3 + 77.0)) * 0.5); c = mix(c, vec3(0.66, 0.66, 0.63), ln); wear *= 0.45; gRough = 0.85; }',   // walking space painted on the road: beige gravel paint inside a double white line
+        'else if (k == 19) c *= mix(0.62, 1.75, fract(vK.w * 0.137));',   // some patches are fresh and black, others grey with age
         'else if (k >= 20 && k < 30) { float d = abs(x), g = (s.r / 0.0441); bool field = k == 20 || k == 21 || k == 24 || k == 28; float ln = 0.0;',
         '  if (field) { a = cov(x, -hw, hw, w.y) * (k == 20 ? 0.93 : 0.90); if (k == 28) a *= mix(cov(mod(l, 1.5), 0.0, 0.75, w.x), 0.5, smoothstep(0.7, 2.0, w.x));',
         '    c = (k == 20 ? vec3(0.250, 0.052, 0.038) : mix(vec3(0.072, 0.176, 0.082), vec3(0.060, 0.180, 0.128), smoothstep(0.42, 0.58, vn(P.xz * 0.0023 + 9.0)))) * clamp(0.62 + 0.38 * g, 0.5, 1.4) * (0.86 + 0.28 * vn(P.xz * 0.33 + 7.0)); float tr = k == 20 ? smoothstep(0.55, 0.0, abs(d - 0.92)) : 0.0; c *= 1.0 - 0.30 * tr * vn(vec2(l * 0.12, 3.0)); wear *= k == 20 ? 0.40 + 0.35 * tr : 0.40; gRough = 0.72;',
@@ -62,7 +65,7 @@
         '  else { float p = k == 22 ? 2.4 : 1.5, u = l + (k == 22 ? x * 1.1 : x), ww = length(vec2(dFdx(u), dFdy(u))) + 1e-4; a = max(cov(d, hw - 0.12, hw, w.y), cov(d, -1.0, hw, w.y) * mix(cov(mod(u, p), 0.0, k == 22 ? 0.26 : 0.42, ww), (k == 22 ? 0.26 : 0.42) / p, smoothstep(p * 0.4, p, ww))); if (k == 26) a = max(a, max(cov(l, 0.0, 0.12, w.x), cov(l, L - 0.12, L, w.x))); } }',
         'else if (k >= 30) { vec2 q = clamp(vec2(x / hw * 0.5 + 0.5, l / L), 0.004, 0.996), sc = vec2(0.25, 1.0); vec2 gx = vec2(dFdx(x), dFdx(l)) / vec2(2.0 * hw, L) * sc, gy = vec2(dFdy(x), dFdy(l)) / vec2(2.0 * hw, L) * sc; a = textureGrad(uPaintT, vec2((float(k - 30) + q.x) * 0.25, q.y), gx, gy).r; a = mix(smoothstep(0.35, 0.65, a), a, smoothstep(0.02, 0.06, w.y)); wear *= 0.8; }',
         // white and yellow paint is a hard skin: it cracks into plates a hand wide, and plates break out, most where the paint is old. From afar only what is left of it counts
-        'if (k < 16 || k == 22 || k == 23 || k >= 25 && k != 28 && k != 29) { float age = smoothstep(0.30, 0.72, vn(P.xz * 0.013 + 40.0) * 0.52 + vn(P.xz * 0.11 + 5.0) * 0.22 + vK.w / 255.0 * 0.26 + (k == 9 || k == 10 ? 0.16 : k == 4 || k == 5 || k == 14 ? 0.06 : 0.0)), fw = max(w.x, w.y), near = smoothstep(0.030, 0.008, fw); float gone = mix(0.03, 0.30, age), chip = gone;',
+        'if (k < 16 || k == 22 || k == 23 || k >= 25 && k != 28 && k != 29 && k < 34) { float age = smoothstep(0.30, 0.72, vn(P.xz * 0.013 + 40.0) * 0.52 + vn(P.xz * 0.11 + 5.0) * 0.22 + vK.w / 255.0 * 0.26 + (k == 9 || k == 10 ? 0.42 : k == 8 ? 0.20 : k == 4 || k == 5 || k == 14 ? 0.06 : 0.0)), fw = max(w.x, w.y), near = smoothstep(0.030, 0.008, fw); float gone = mix(0.03, 0.30, age), chip = gone;',
         '  if (near > 0.0) { vec2 q = P.xz * 11.0 + vec2(vn(P.xz * 9.0), vn(P.xz * 9.0 + 31.0)) * 1.3 + vec2(vn(P.xz * 38.0), vn(P.xz * 38.0 + 7.0)) * 0.22, i = floor(q), f = q - i; float d1 = 9.0, d2 = 9.0, id = 0.0; for (int y = -1; y < 2; y++) for (int z = -1; z < 2; z++) { vec2 o = vec2(float(y), float(z)), h = i + o; float a1 = h21(h), a2 = h21(h + 17.3); vec2 e = o + 0.1 + 0.8 * vec2(a1, a2) - f; float d = dot(e, e); if (d < d1) { d2 = d1; d1 = d; id = h21(h + 5.1); } else if (d < d2) d2 = d; }',
         '    float ed = sqrt(d2) - sqrt(d1), cr = smoothstep((0.015 + 0.085 * age) * (0.3 + 1.4 * vn(P.xz * 5.0 + 3.0)) + fw * 6.0, 0.0, ed) * smoothstep(0.25, 0.6, age * 0.7 + 0.45 * vn(P.xz * 1.1 + 50.0)); chip = mix(gone, max(cr * 0.85, smoothstep(0.03, -0.03, id * 0.75 + 0.25 * vn(P.xz * 2.3) * 2.0 - gone * 1.15)), near); }',
         '  wear = 1.0 - (1.0 - wear * (0.45 + 0.75 * age)) * (1.0 - chip); c *= mix(1.0, 0.80, age); }',
@@ -120,7 +123,7 @@
     L.forEach(function (e) {
       var o = sec[e.i], s0 = (e.sa || e.da) + 1.8, s1 = e.L - (e.sb || e.db) - 1.8, long = s1 - s0; if (long < 9) return;
       if (o) o.B.forEach(function (b) {
-        var k = b[0], way = b[3] || 1, s; if (k === 20 || k === 21 || k === 24) strip(low, k, e, s0, s1, b[1], b[2], way); else if (k === 22 || k < 20) strip(k === 17 ? low : top, k, e, s0, s1, b[1], b[2], way);
+        var k = b[0], way = b[3] || 1, s; if (k === 20 || k === 21 || k === 24 || k === 35) strip(low, k, e, s0, s1, b[1], b[2], way); else if (k === 22 || k < 20) strip(k === 17 ? low : top, k, e, s0, s1, b[1], b[2], way);
         if (k === 20 || k === 25) for (s = 7; s < long - 9; s += 48) { sign(30, e, way, -s, b[1], 2.3, 2.6); sign(31, e, way, -s - 3.9, b[1], 2.3, 2.6); }
         if (k === 21 || k === 23) for (s = 3; s < long - 4; s += 42) sign(32, e, way, -s, b[1], 1.05, 2.7);
         if (k === 24) for (s = 3; s < long - 4; s += 42) { sign(32, e, way, -s, b[1] + way * b[2] / 4, 0.95, 2.5); sign(32, e, -way, -s, b[1] - way * b[2] / 4, 0.95, 2.5); }
@@ -141,6 +144,16 @@
       k = U[i * 64 + 8]; if (k !== 16 && k !== 18) return true; var a = i * 32, x = 0, z = 0; for (var j = 0; j < 4; j++) { x += I[a + j * 8] / 256; z += I[a + j * 8 + 1] / 256; } x += ox; z += oz; var h = Math.abs(Math.sin(x * 12.99 + z * 78.23) * 43758.5) % 1, d = [x - 0.6, z - 0.6, x + 0.6, z - 0.6, x + 0.6, z + 0.6, x - 0.6, z + 0.6]; if (RP.City.kind(x, z) !== 0 || h > 0.3 && !laid.some(function (o) { return over(d, o.p) > 0.1; })) return true;
       var ux = I[a + 8] - I[a], uz = I[a + 9] - I[a + 1], l = Math.hypot(ux, uz) || 1, r = l / 128, q = r + 0.22 + 0.5 * (h * 37 % 1), e = h * 91 % 1 < 0.45 ? 29 : 19; ux /= l; uz /= l;
       open.push(e, x - ux * q, z - uz * q, x + ux * q, z + uz * q, 2 * (r + 0.22 + 0.35 * (h * 53 % 1)), 0, i, k, x - ux * r, z - uz * r, x + ux * r, z + uz * r, U[i * 64 + 9] / 32, 0, i); return false; });
+    // what is under an avenue has been dug up again and again: long trenches along a lane, short ones across, square holes, now and then a steel plate, and covers in a line along the main
+    L.forEach(function (e) {
+      var wide = e.f.length + e.r.length, s0 = (e.sa || e.da) + 5, s1 = e.L - (e.sb || e.db) - 5; if (e.kind !== 'street' && e.kind !== 'highway' || s1 - s0 < 15) return; var M = R.at(e, e.L / 2, 0, _a), g = hash(M.x, M.z), l = e.f.concat(e.r), main = l[Math.floor(g * 97) % l.length] + (g - 0.5) * 0.8, s, j = 0;
+      if (l.length) for (s = s0 + g * 14; s < s1; s += 17 + 21 * hash(M.x + s, M.z), j++) {
+        var a = hash(M.x + j, M.z + 1), b = hash(M.x + j, M.z + 7), o = l[Math.floor(b * 61) % l.length] + (a - 0.5) * 1.1, n = Math.round(M.x + M.z) + j * 7;
+        if (a < 0.34) strip(low, 19, e, s, Math.min(s1, s + 7 + 24 * b), o, 0.7 + 0.8 * hash(M.x, M.z + j), 1); else if (a < 0.52) quad(low, 19, e, s, s + 0.8 + 0.7 * b, (e.wr - e.wl) / 2, (e.wl + e.wr) * (0.45 + 0.5 * b), 1); else if (a < 0.86) quad(low, 19, e, s, s + 1.4 + 2.6 * b, o, 1.3 + 1.2 * a, 1);
+        else if (a > 0.955 && wide > 2) quad(top, 34, e, s, s + 2.4, o, 1.5, 1);
+      }
+      if (wide > 2 && l.length) for (s = s0 + 8 + g * 20; s < s1; s += 31) { var q = R.at(e, s, main, _a), h = hash(q.x, q.z); if (h < 0.5) quad(low, h < 0.2 ? 29 : 19, e, s - 0.7, s + 0.7, main, 1.5, 1); quad(top, h * 7 % 1 < 0.6 ? 16 : 18, e, s - 0.36, s + 0.36, main, 0.72, 1); }
+    });
     // the big junctions have more covers than the City's list, on and beside the crossings
     laid.forEach(function (o, i) {
       var c = o.p, h = hash(c[0], c[1]), n = h < 0.35 ? 0 : h < 0.8 ? 1 : 2; for (var j = 0; j < n; j++) { var u = 0.15 + 0.7 * hash(c[0] + j, c[1]), v = -0.6 + 2.2 * hash(c[0], c[1] + j + 3), x = (c[0] * (1 - u) + c[2] * u) * (1 - v) + (c[6] * (1 - u) + c[4] * u) * v, z = (c[1] * (1 - u) + c[3] * u) * (1 - v) + (c[7] * (1 - u) + c[5] * u) * v; if (x < t.x0 + 1 || z < t.z0 + 1 || x > t.x0 + 255 || z > t.z0 + 255 || RP.City.kind(x, z) !== 0 || RP.City.kind(x + 1, z) !== 0 || RP.City.kind(x - 1, z) !== 0 || RP.City.kind(x, z + 1) !== 0 || RP.City.kind(x, z - 1) !== 0) continue;
@@ -181,6 +194,8 @@
     }
     if (cars.length) { var C = t.props[3] || [], N = new Float32Array(C.length + cars.length); N.set(C); N.set(cars, C.length); t.props[3] = N; } return out;
   }
+  // a flexible post every 3 m along the traffic's side of the painted walking space of a tile: fn(x, z)
+  A.posts = function (t, fn) { (lots.get(t.tx + '_' + t.tz) || []).forEach(function (e) { var o = sec[e.i]; if (o) o.B.forEach(function (b) { if (b[0] !== 35) return; for (var s = (e.sa || e.da) + 3; s < e.L - (e.sb || e.db) - 2; s += 3) { var p = RP.Roads.at(e, s, b[1] - (b[1] > 0 ? 1 : -1) * (b[2] / 2 - 0.5), _a); if (p.x >= t.x0 && p.z >= t.z0 && p.x < t.x0 + TILE && p.z < t.z0 + TILE && RP.City.kind(p.x, p.z) === 0) fn(p.x, p.z); } }); }); };
   // parked cars that stand clear of the curb, with the bike lane behind them
   function float(o, p) { return o.B.some(function (b) { return (b[0] === 21 || b[0] === 24) && b[1] * p > 0 && Math.abs(b[1]) > Math.abs(p); }); }
   // is a place in a bike lane that lies outside the curbs, behind an island

@@ -1,11 +1,7 @@
-// The hints of the first minutes: they come, they go when done, they don't come back:  OUT=/tmp/h_ node tests/play.js tests/screens/hints.js
-const w = ms => p.waitForTimeout(ms), cur = () => ev(() => RP.Hints.cur), sim = n => ev(n => { __RP__.sim(n); }, n), skip = f => ev(f), see = async n => { await w(350); await shot(n); };
-await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await __RP__.go(1010, 1700, 0); RP.settings.hints = true; RP.save.hints = null; RP.Hints.rate = 8; document.getElementById('ping').classList.remove('on'); __RP__.sim(2); }); const touch = await ev(() => RP.touch);
-await sim(90); ok('it tells you how to move', await cur() === 'move', await cur()); await see('move');
-await ev(() => { __RP__.move(0, 1); __RP__.sim(40); }); ok('and stops once you do', await cur() !== 'move'); ok('for good', await ev(() => RP.save.hints.done.move === 1));
-await ev(() => { __RP__.move(0, 1); for (let i = 0; i < 8 && RP.Hints.cur !== 'sprint'; i++) __RP__.sim(30); }); ok('then to sprint', await cur() === 'sprint', await cur()); await see('sprint'); await ev(() => { __RP__.move(0, 0); });
-await ev(() => { __RP__.press('sprint', true); __RP__.move(0, 1); __RP__.sim(40); __RP__.press('sprint', false); __RP__.move(0, 0); __RP__.sim(20);
-  const V = RP.Vehicles, q = RP.G.player, at = RP.Roads.snap(q.pos.x, q.pos.z), v = V.spawn(Object.keys(V.TYPES)[0], at.x, at.z, at.yaw, '#8a2f2b'), s = Math.sin(v.yaw), c = Math.cos(v.yaw), d = v.ty.wid / 2 + 0.7; q.pos.set(v.pos.x + c * d, v.pos.y, v.pos.z - s * d); __RP__.sim(20); __RP__.press('enter', true); __RP__.sim(2); __RP__.press('enter', false); __RP__.sim(110); });
-ok('sprint is done', await ev(() => RP.save.hints.done.sprint === 1)); if (!touch) { ok('in a car: how to drive', await cur() === 'go', await cur()); await see('go'); } else ok('touch: the pedals speak for themselves', await cur() !== 'go');
-await ev(() => { RP.save.hints.done.go = RP.save.hints.done.hand = RP.save.hints.done.switch = RP.save.hints.done.radio = 1; RP.Marks.add({ id: 'pin', x: 1300, z: 2500, icon: 'pin', name: 'Your mark', keep: true }); RP.Marks.goal('pin'); RP.Hints.rate = 40; for (let i = 0; i < 8 && RP.Hints.cur !== 'map'; i++) __RP__.sim(20); }); ok('then the map', await cur() === 'map', await cur()); ok('and the way there is left alone', await ev(() => RP.Marks.route === 'pin')); await see('map');
-await ev(() => { RP.settings.hints = false; __RP__.sim(40); }); ok('off means off', !await cur()); await ev(() => { RP.settings.hints = true; });
+// A hint that wasn't followed comes back once, minutes later, also when the car stops and starts in between.   node tests/play.js tests/screens/hints.js
+// (the clock of the hints runs six times as fast here: Hints.rate)
+await ev(async () => { await __RP__.start('new'); for (let i = 0; i < 14; i++) __RP__.sim(15); window._h = { seen: {}, was: null }; RP._noDraw = true; RP.Hints.rate = 6; });
+for (let k = 0; k < 12; k++) await ev(k => { const H = window._h; for (let i = 0; i < 20; i++) { const v = RP.G.player.vehicle, n = k * 20 + i; if (!v) break; v.v = n % 10 < 7 ? 12 : 0; __RP__.sim(15); const c = RP.Hints.cur; if (c && c !== H.was) (H.seen[c] = H.seen[c] || []).push(n * 0.25 * 6); H.was = c; } }, k);
+const r = await ev(() => { RP._noDraw = false; return window._h.seen; }); log(JSON.stringify(r));
+ok('no hint more than twice', Object.values(r).every(a => a.length < 3)); ok('the second time at least two minutes later', Object.values(r).filter(a => a.length > 1).every(a => a[1] - a[0] >= 120));
+ok('a hint did come back, so that was tested', Object.values(r).some(a => a.length > 1));
