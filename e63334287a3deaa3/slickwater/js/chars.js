@@ -256,7 +256,7 @@
   var TINTED = {};
   function tinted(name, m, hex) {
     var k = name + hex; if (TINTED[k]) return TINTED[k];
-    var c = m.clone(); c.userData = { tint: { value: RP.col(hex) } }; shade(c); return (TINTED[k] = c);
+    var c = m.clone(); c.userData = { tint: { value: RP.col(hex) } }; if (BODIES[name].own) shadeOwn(c, false, TEMPLATES[name].userData); else shade(c); return (TINTED[k] = c);
   }
 
   // ------------------------------------------------------------------ bone helpers
@@ -512,7 +512,7 @@
     model.traverse(function (o) {
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;
-      if (tint && o.name !== 'Hair') o.material = tinted(name, o.material, tint);
+      if (tint && tint !== 'none' && !/^Hair|^Face/.test(o.name)) o.material = tinted(name, o.material, tint);
       meshes.push(o); o.visible = !!o.userData.lods[0];
     });
     this.lodLevel = 0;
@@ -1683,8 +1683,9 @@
   C.spawn = function (kind, opts) {
     opts = opts || {}; if (!KINDS[kind]) kind = 'sentry';
     var a = new Actor(kind, opts);
-    if (Math.random() < (a.def.shades || (a.def.civ ? 0.08 : 0))) addShades(a);
+    if (!opts.plain && Math.random() < (a.def.shades || (a.def.civ ? 0.08 : 0))) addShades(a);
     return a;
   };
-  C.KINDS = KINDS; C.BODIES = BODIES;
+  C.KINDS = KINDS; C.BODIES = BODIES; C.template = function (n) { return TEMPLATES[n] || null; };
+  C.CLOTH = ['#c4d2e6', '#e8d3b8', '#a9a6a2', '#9db0a4', '#c9a9a4', '#8f98ad', '#b09a82'];       // washes for the clothes, for people of whom there are two (js/crowd.js)
 })();
