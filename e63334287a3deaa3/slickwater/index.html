@@ -143,7 +143,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div>
   <div class="menu">
     <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pLeave">Leave the job</button>
-    <button class="btn" id="pMap">Map</button><button class="btn" id="pClothes" hidden>Clothes</button>
+    <button class="btn" id="pMap">Map</button><button class="btn" id="pClothes" hidden>Clothes</button><button class="btn" id="pShop" hidden>Shop</button>
     <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
   </div>
 </div></div>
@@ -246,5 +246,6 @@ if (!window.SW_LOCKED) LoadScreen.open({
   });
 })();
 </script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="slickwater" data-name="Grand Burglary" data-items="sl-outfit sl-mask sl-paint sl-livery sl-horn" data-after="#btnControls" data-locker="#pClothes" defer></script> <!-- the shop, in the title's menu; Pause opens it too (js/locker.js) -->
 </body>
 </html>

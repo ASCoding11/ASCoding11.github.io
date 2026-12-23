@@ -35,6 +35,7 @@
   function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #missionsBack, #setBack, #ctlBack, #mapBack, #pResume, #noteOk'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false };
   function menuPad(dt) {
+    if (window.GameShop && window.GameShop.isOpen()) { var sp = RP.In.firstPad(); if (sp && sp.buttons[1] && sp.buttons[1].pressed) { mp.b = true; window.GameShop.close(); } return; }   // (the shop lies over everything: B closes it)
     if (!curScreen() || !navigator.getGamepads) return; var pads = navigator.getGamepads(), gp = null, i; for (i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; } if (!gp) return;
     var B = function (n) { return !!(gp.buttons[n] && gp.buttons[n].pressed); }, ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, dir = B(12) || ay < -0.6 ? 'u' : B(13) || ay > 0.6 ? 'd' : B(14) || ax < -0.6 ? 'l' : B(15) || ax > 0.6 ? 'r' : '', go = false;
     if (dir !== mp.dir) { mp.dir = dir; mp.t = 0.38; go = !!dir; } else if (dir) { mp.t -= dt; if (mp.t <= 0) { mp.t = 0.13; go = true; } }
@@ -50,7 +51,7 @@
   // the full map: the game waits behind it, and Close goes back to where it was opened from
   var mapFrom = null;
   function openMap(from) { if (!G.running || G.over || G.loading) return; mapFrom = from; G.paused = true; Game().sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false); showScreen('map'); Game().unlock(); RP.Map.open(); }
-  function pauseText() { var o = RP.HUD.obj || {}, m = RP.Run.cur; $('pObj').textContent = o.text ? RP.again(o.text) : RP.Gps.corner(G.focus.x, G.focus.z); $('pHint').textContent = RP.again(o.sub || ''); $('pClothes').hidden = !(RP.Locker && RP.Locker.may()); $('pRestart').hidden = $('pLeave').hidden = !m; }
+  function pauseText() { var o = RP.HUD.obj || {}, m = RP.Run.cur; $('pObj').textContent = o.text ? RP.again(o.text) : RP.Gps.corner(G.focus.x, G.focus.z); $('pHint').textContent = RP.again(o.sub || ''); $('pClothes').hidden = !(RP.Locker && RP.Locker.may()); $('pShop').hidden = !(RP.Locker && RP.Locker.shop()); $('pRestart').hidden = $('pLeave').hidden = !m; }
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
   document.addEventListener('backroom:lang', function () { offer(); listJobs(); if (G.running) pauseText(); });
   function offer() { var on = Game().saved(); $('btnGoOn').hidden = !on; $('btnPlay').classList.toggle('primary', !on); $('btnPlay').textContent = RP.t('New game'); sure = false; }

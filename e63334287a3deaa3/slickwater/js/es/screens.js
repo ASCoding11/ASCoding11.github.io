@@ -96,6 +96,7 @@
     'You are there': 'Ya llegaste',
     'No road goes there.': 'Ningún camino llega hasta ahí.',
     'The bridges are shut tonight.': 'Los puentes están cerrados esta noche.',
+    'Knotted Bandana': 'Pañuelo anudado',
     'Clear lenses': 'Transparentes', 'Dark lenses': 'Oscuras',
     'Color of hat and mask': 'Color del sombrero y la máscara',
     'Black': 'Negro',
