@@ -9,8 +9,8 @@
   let state = 'boot';
   IW.playing = () => state === 'play';
   IW.state = () => state;
-  function progress(k, txt) { $('loadBar').style.width = Math.round(k * 100) + '%'; if (txt != null) $('loadTx').textContent = IW.t(txt); }
-  const frameWait = () => new Promise(r => setTimeout(r, 30));
+  // the loading screen (../loadscreen.js, opened in index.html): the next stage, once its line is really on screen
+  const L = window.LoadScreen, stage = txt => { L.step(txt); return L.painted(); };
 
   // ---------------------------------------------------------------- the title backdrop: the Resolute at sea, her fighters circling
   let orbit = 0;
@@ -33,20 +33,17 @@
 
   async function boot() {
     IW.applyName();
-    progress(0.1, 'Fuelling the aircraft…');
     W.init($('view'));
-    progress(0.15, 'Rolling the aircraft out…');
-    await IW.art.load(k => progress(0.15 + k * 0.3, 'Rolling the aircraft out…'));
+    await IW.art.load();
     IW.fx.init(); IW.hud.init(); P.create(); UI.applySettings();
-    progress(0.4, 'Putting the fleet to sea…'); await frameWait();
+    await stage('Putting the fleet to sea…');
     backdrop();
-    progress(0.8, 'Warming the engines…'); await frameWait();
+    await stage('Warming the engines…');
     backdropCam(0); W.frame(0, W.camera.position); IW.fx.warm(); W.warmShaders();
-    progress(1, '');
     state = 'menu';
     if (UI.needsGate()) UI.show('gate'); else UI.title();
     IW.booted = true; IW.art.loadRest().then(() => IW.lockerSync());
-    requestAnimationFrame(frame);
+    requestAnimationFrame(frame); L.done();
   }
 
   // ---------------------------------------------------------------- app control
@@ -54,18 +51,18 @@
   app.start = async function (id, cp, fromSave, o) {
     const def = IW.missions.byId[id]; if (!def) return;
     if (!IW.unlocked(id)) { UI.campaign(); return; }
-    state = 'loading'; UI.show('loading'); IW.hud.show(false); progress(0.1, 'Briefing the squadron…'); await frameWait();
-    if (!IW.art.all) { progress(0.2, 'Rolling the aircraft out…'); await IW.art.loadRest(); }
+    state = 'loading'; UI.show('loading'); IW.hud.show(false);
+    await L.again({ line: def.title, say: IW.art.all ? 'Laying out the sea…' : 'Rolling the aircraft out…', steps: IW.art.all ? 2 : 3 });
+    if (!IW.art.all) { await IW.art.loadRest(); await stage('Laying out the sea…'); }
     let data = null; ending = null;
     if (cp && fromSave && IW.save.cp && IW.save.cp.mission === id) { data = IW.save.cp.data; M.setDiff(IW.save.cp.diff); }
     else if (cp && M.cpData && M.def === def) { data = M.cpData; }
     else { M.setDiff(IW.save.diff | 0); cp = 0; }
     if (!cp) { const c = IW.save.cp; if (c && c.mission === id) { IW.save.cp = null; IW.persist(); } }
-    progress(0.4, 'Laying out the sea…'); await frameWait();
     M.load(def, cp || 0, data);
-    progress(0.85, 'Starting engines…'); await frameWait();
+    await stage('Starting engines…');
     IW.camera.frame(1 / 60); W.frame(0, P.render); IW.fx.warm(); W.warmShaders();
-    progress(1);
+    await L.done();
     IW.save.last = id; IW.persist();
     // the opening film: the first time a mission is started from its beginning, or when asked for (Watch the film)
     const film = !cp && IW.cine.wanted(def, o && o.film);
@@ -209,5 +206,5 @@
     const dmg0 = P.damage; P.damage = function (a, f) { if (P._god) return; return dmg0.call(P, a, f); };
   }
   addEventListener('error', e => { if (IW.test) IW.err('Error: ' + e.message + ' ' + (e.filename || '').split('/').pop() + ':' + e.lineno); });
-  boot().catch(e => { IW.err(IW.GAME_NAME + ' could not start: ' + e.message); console.error(e); });
+  boot().catch(e => { IW.err(IW.GAME_NAME + ' could not start: ' + e.message); console.error(e); L.fail(); });
 })();
