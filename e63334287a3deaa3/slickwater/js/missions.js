@@ -45,7 +45,9 @@
     var mm = R.cur = G.mission = { id: id, def: d, step: from, from: from, t0: G.time, spent: from && R.cp && R.cp.id === id ? R.cp.spent : 0 }; G.over = false; if (!from) R.cp = null; shown = '-'; offer();
     if (d.setup) d.setup(mm); S.cur = { id: id, step: from }; RP.writeSave();
     RP.emit('mission', id, 'start'); if (!from) RP.HUD.card(d.kind === 'heist' ? 'Heist' : d.kind === 'side' ? 'Side job' : RP.t('Mission {n}', { n: d.num }), d.title, '', 4.5);
-    enter(mm); return true;
+    var p = G.player, v = p && p.vehicle, x = p && p.pos.x, z = p && p.pos.z; enter(mm);
+    if (p && (p.vehicle !== v || Math.hypot(p.pos.x - x, p.pos.z - z) > 5)) { if (p.vehicle) p.yaw = p.vehicle.yaw; RP.Cam.reset(p); }   // put into a car or somewhere else: look that way
+    return true;
   };
   function enter(mm) {
     var s = mm.def.steps[mm.step], p = G.player; if (!s) return;

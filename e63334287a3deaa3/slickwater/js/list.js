@@ -11,13 +11,13 @@
   var LIST = {
     base: 'core sys places',
 
-    light: 'render city/light sky scans clock city/facade city/ground',
+    light: 'render city/light sky scans weather clock city/facade city/ground',
 
     city: 'world city/city city/roads city/collide city/water',
 
     streets: 'city/pool city/shapes city/trees city/furniture city/props city/streets',
 
-    landmarks: '',
+    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown',
 
     sound: 'audio music',
 
@@ -31,7 +31,7 @@
 
     rooms: '',
 
-    story: '',
+    story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/kit story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08',
 
     screens: 'input hud map',
 
