@@ -3,6 +3,9 @@ js/city/shopfront.js into the city: a wall of the tile again, with glass, doors,
 
   python3 -B tools/shops/floors.py WORK/undrawn.json ...     (undrawn.py, undrawn.js)
 
+WING are office blocks that keep their own doors and canopy: shops only in the flat glass to either side (the last number in their line: from, to in metres from
+the left end, where no shop comes; shopfront.js leaves out the ones that would stand there).
+
 Only where the building's skin is flat along the City's line (so it has no columns, arcade or steps there), and never on a building that people know by its
 street floor: ANY are the rows and lofts built by the hundred, ONE the single buildings chosen by hand, both by their name in RP.Landmarks."""
 import sys, os, json, re, statistics
@@ -15,10 +18,33 @@ ONE = set('''restaurantRow mima west42 penn1 americas1221 s1177 sixth1230 e59_20
  seventhS156 seventhS179 seventhS82 threeTimes haleMeridian gilsey harvard fifth70 fifth401 fifth111 leonard56 broadway901 lincolnBuilding bway831 bway827 rooseveltBuilding lex541 pj mott25 bowery130 commodore bowery58 copper'''.split())
 NOT = {'vblock36', 'lofts331'}   # a garage's sign over the shop; a wall across it
 out = []; seen = set()
+# buildings that keep their own doors and get shops only in the flat glass to either side (chosen by eye, from pictures)
+WING = set('''s1177 americas1335 s1120 bofa mall33 broadway280 s1166 s1155 s1133 s1345 americas32 west57_217 broadway770 houston250 parkSouth200 collegeHotel madisonRoosevelt mima west34_50'''.split())
+def wings(f, any=False):   # the places along the front, in metres from its left end, where something of the building's own stands out; None if there is too little left
+    o = f['o']; n = len(o[0]); g = sorted(x for r in o[1:4] for x in r if x is not None)
+    if len(g) < 0.6 * 3 * n: return None
+    m = statistics.median(g); bad = [sum(r[i] is None for r in o) > 2 or max([r[i] for r in o if r[i] is not None] or [9]) > m + 0.22 for i in range(n)]
+    if (f['x1'] - f['x0']) * f['n'][1] - (f['z1'] - f['z0']) * f['n'][0] < 0: bad.reverse()   # (measured from the other end)
+    if re.match(r'(s1\d{3}|americas1335)$', f['lm']) and 30 < f['L'] < 100:   # (Sixth Avenue's towers have a canopy over the doors in the middle, higher up than is measured)
+        c = n / 2; bad = [b or abs(i + 0.5 - c) < (22 if f['lm'][0] == 'a' else 15) for i, b in enumerate(bad)]
+    G = []
+    for i, b in enumerate(bad):
+        if not b: continue
+        if G and i * 0.5 - G[-1][1] < 9: G[-1][1] = i * 0.5 + 0.5
+        else: G.append([i * 0.5, i * 0.5 + 0.5])
+    if sum(p[2] for p in f['shops'] if p[0] != 'none') < 0.7 * f['L'] or sum(b - a for a, b in G) > 0.55 * f['L'] or len(G) > 3 or abs(m) > 1.2: return None
+    return m, [[round(max(0, a - 0.5), 1), round(b + 0.5, 1)] for a, b in G]
 for a in sys.argv[1:]:
     for f in json.load(open(a)):
-        if 'o' not in f or not f['known'] or f['L'] < 3.5 or f['i'] in seen or not f['lm'] or not (ANY.match(f['lm']) or f['lm'] in ONE): continue
+        if 'o' not in f or not f['known'] or f['L'] < 3.5 or f['i'] in seen or not f['lm'] or not (ANY.match(f['lm']) or f['lm'] in ONE or f['lm'] in WING): continue
         if f['lm'] in NOT or re.match(r'(rows|oldRows)', f['lm']) and not re.search(r'Av|Broadway', f['st']): continue   # (row houses on side streets have stoops)
+        if f['lm'] in WING:
+            w = wings(f)
+            if w:
+                seen.add(f['i']); nx, nz = f['n']; o = w[0] + 0.24; L, R = (f['x0'], f['z0']), (f['x1'], f['z1'])
+                if (R[0] - L[0]) * nz - (R[1] - L[1]) * nx < 0: L, R = R, L
+                out.append([round(L[0] + nx * o, 2), round(L[1] + nz * o, 2), round(R[0] + nx * o, 2), round(R[1] + nz * o, 2), round(min(4.6, max(3.6, f['gh'])), 1), round(f['H'])] + ([w[1]] if w[1] else []))
+            continue
         if sum(p[2] for p in f['shops'] if p[0] != 'none') < 0.7 * f['L']: continue   # mostly plain wall: the building's own glass is better
         v = [x for r in f['o'][1:4] for x in r]; g = sorted(x for x in v if x is not None)
         if len(g) < 0.88 * len(v): continue
