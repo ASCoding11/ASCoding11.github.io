@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, G = RP.G;
-  function look(id, body) { if (RP.Chars && RP.Chars.KINDS) RP.Chars.KINDS[id] = [body]; }
+  function look(id, body) { K.BODY[id] = body; }
   function bounty(b) {
     var who = b.who; look(who, b.body);
     function home() { return K.curb('diner'); }
@@ -60,7 +60,7 @@
     steps.push({ id: 'end', sights: false, text: '', at: null,
       enter: function (mm) { delete T.as[who]; K.lock(true); var c = K.curb('diner'), n = K.spot('street', 'diner', 2, 6.2), h = K.spot('street2', 'diner', 3.9, 5); K.person(mm, who, h); K.meet(mm, 'nell', n, 2.4, c.yaw, -0.7); K.face(mm.men[who], n); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
       check: function (mm) { if (!mm.over) return false; K.lock(false); return true; } });
-    K.mission({ id: b.id, num: 0, title: b.title, kind: 'side', giver: 'nell', at: b.at, needs: b.needs, pay: b.pay, blurb: b.blurb, steps: steps, clear: function (mm) { delete T.as[who]; }, medals: b.medals || [] });
+    K.mission({ id: b.id, num: 0, title: b.title, kind: 'side', people: ['nell', b.body], giver: 'nell', at: b.at, needs: b.needs, pay: b.pay, blurb: b.blurb, steps: steps, clear: function (mm) { delete T.as[who]; }, medals: b.medals || [] });
   }
   function chairs(L) { L.paint('patch', -5.9, 0, 2.2, 6.4, 0, { c: '#7d2b2f', y: 0.02 }); for (var i = 0; i < 11; i++) L.add('foldchair', -5.4 - (i % 2) * 0.95, -2.7 + Math.floor(i / 2) * 1.05, Math.PI / 2 + (i * 7 % 5 - 2) * 0.05, { solid: false }); }
   // on foot to somewhere, round what's in the way
@@ -73,6 +73,6 @@
     blurb: 'Eleven folding chairs from your father’s funeral never went back to the church. Somebody is selling them as antiques.' });
   bounty({ id: 'bounty-umbrellas', title: 'Rain or Shine', who: 'skip', body: 'nym11', kind: 'drive', at: 'unionSquare', run: 'soho', needs: ['shopping-list'], pay: 700, find: 'Find the umbrella man', lost: 'He has gone home by bus. With an umbrella',
     blurb: 'A man takes the umbrellas from Nell’s stand on Mondays, and sells them to the same people when it rains.' });
-  bounty({ id: 'bounty-tenor', title: 'One Note', who: 'enzo', body: 'nym06', kind: 'care', at: 'littleItaly', needs: ['evidence'], pay: 800, find: 'Find Enzo', lost: 'Enzo is on his way home, singing',
+  bounty({ id: 'bounty-tenor', title: 'One Note', who: 'enzo', body: 'nym09', kind: 'care', at: 'littleItaly', needs: ['evidence'], pay: 800, find: 'Find Enzo', lost: 'Enzo is on his way home, singing',
     blurb: 'Enzo sings at three in the morning. The whole block would like him to stop. He would like that, too.', medals: [{ id: 'note', text: 'The note: he found it', test: function () { return T.flag('note'); } }] });
 })();

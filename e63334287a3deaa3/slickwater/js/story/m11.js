@@ -27,7 +27,8 @@
 
   K.mission({
     id: 'last-stop', num: 11, title: 'Last Stop', kind: 'story', who: 'mara', giver: 'fenn', at: 'cityHall', needs: ['dust-to-dust'], pay: 6000,
-    blurb: "Fenn went to read Hale's meter in the oldest closed station in the city. Bastion went too. Fenn is in a cupboard.",
+    people: ['fenn', 'nym15', 'nym20', 'sentry'],
+    blurb: "Fenn went to read Hale's meter in the oldest closed station in the city. Bastion went too. Fenn is in a closet.",
     setup: function (mm) { K.be('mara'); mm.seen = false; mm.try = 1; if (RP.Clock) RP.Clock.set(22.5); },
     clear: function () { K.dark(0); },
     steps: [

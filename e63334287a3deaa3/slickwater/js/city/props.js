@@ -23,7 +23,7 @@
 
   // ------------------------------------------------------------------ the models: name, builder, argument, where levels change (m), radius, middle, shadow
   B.jobs = function () {
-    var q = RP.R.qname, k = q === 'high' ? 1.5 : q === 'low' ? 0.55 : 1, J = F.make, L = [
+    var q = RP.R.qname, k = q === 'high' ? 1.5 : q === 'low' ? 0.55 : 1, J = F.make, L = (RP.Dining ? RP.Dining.models : []).concat([
       ['hydrant', 'hydrant', 0, [8, 24, 85], 0.6, 0.45, 1], ['guardpipe', 'guardpipe', 0, [14, 70], 0.5, 0.45, 1], ['lamp', 'lamp', 0, [22, 75, 330], 5.2, 4.6, 1], ['lampTop', 'lampTop', 0, [22, 75, 330], 5.2, 5, 1], ['crook', 'crook', 0, [20, 65, 300], 4.4, 4, 1],
       ['basket', 'basket', 0, [9, 28, 95], 0.6, 0.45, 1], ['mailbox', 'mailbox', 0, [12, 36, 130], 0.8, 0.65, 1], ['bag1', 'bag1', 0, [9, 32, 110], 0.5, 0.3, 1], ['bags0', 'bags', 0, [9, 32, 110], 1.1, 0.4, 1], ['bags1', 'bags', 1, [9, 32, 110], 1.4, 0.5, 1], ['bags2', 'bags', 2, [9, 32, 110], 1.4, 0.4, 1],
       ['news0', 'news', 0, [10, 34, 120], 0.8, 0.6, 1], ['news1', 'news', 1, [10, 34, 120], 1, 0.6, 1], ['news2', 'news', 2, [10, 34, 120], 1.3, 0.6, 1], ['meter', 'meter', 0, [16, 90], 1, 0.8, 1], ['rack', 'rack', 0, [12, 70], 0.7, 0.5, 1], ['bike', 'bike', 0, [8, 22, 75], 1, 0.5, 1],
@@ -33,14 +33,19 @@
       ['sigpost0', 'sigpost', 0, [22, 70, 300], 6.5, 3.5, 1], ['sigpost1', 'sigpost', 1, [22, 70, 300], 5.4, 3.5, 1], ['shortpost', 'shortpost', 0, [18, 110], 1.8, 1.6, 1], ['sighead', 'sighead', 0, [18, 60, 330], 0.8, 0, 1], ['pedhead', 'pedhead', 0, [16, 110], 0.4, 0.2, -1], ['blade', 'blade', 0, [30, 130], 1.1, 0.1, -1], ['oneway0', 'oneway', 0, [30, 110], 0.6, 0.2, -1], ['oneway1', 'oneway', 1, [30, 110], 0.6, 0.2, -1],
       ['bistro0', 'bistro', 0, [9, 26, 90], 1, 0.4, 1], ['bistro1', 'bistro', 1, [9, 26, 90], 1, 0.4, 1], ['bistro2', 'bistro', 2, [11, 34, 140], 1.5, 1.2, 1], ['bistro3', 'bistro', 3, [11, 34, 140], 1.5, 1.2, 1], ['granite', 'granite', 0, [14, 110], 0.7, 0.25, 1], ['dock', 'dock', 0, [12, 80], 0.6, 0.4, 1], ['dockpost', 'dockpost', 0, [16, 130], 1.2, 1, 1],
       ['cart0', 'cart', 0, [14, 45, 170], 1.8, 1.2, 1], ['cart1', 'cart', 1, [14, 45, 200], 2.2, 1.3, 1], ['steamstack', 'steamstack', 0, [14, 45, 260], 1.7, 1.4, 1], ['cone', 'cone', 0, [12, 70], 0.4, 0.35, 1], ['shed', 'shed', 0, [22, 70, 280], 2.9, 2, 1],
-      ['tank', 'tank', 0, [45, 120, 700], 4.2, 3.7, 1], ['cool', 'cool', 0, [30, 90, 420], 0.95, 0.5, 1], ['vent', 'vent', 0, [35, 200], 0.6, 0.5, -1], ['pipe', 'pipe', 0, [35, 160], 0.7, 0.6, -1], ['stack', 'stack', 0, [45, 320], 1.3, 1.1, 1], ['dish', 'dish', 0, [30, 170], 0.8, 0.8, -1], ['hvac', 'hvac', 0, [35, 320], 1.4, 0.7, 1]]);
+      ['tank', 'tank', 0, [45, 120, 700], 4.2, 3.7, 1], ['cool', 'cool', 0, [30, 90, 420], 0.95, 0.5, 1], ['vent', 'vent', 0, [35, 200], 0.6, 0.5, -1], ['pipe', 'pipe', 0, [35, 160], 0.7, 0.6, -1], ['stack', 'stack', 0, [45, 320], 1.3, 1.1, 1], ['dish', 'dish', 0, [30, 170], 0.8, 0.8, -1], ['hvac', 'hvac', 0, [35, 320], 1.4, 0.7, 1]]));
     return [F.prints].concat(L.map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: d[4], cy: d[5], cast: q === 'low' ? -1 : d[6] }); }; }), function () { fxMake(); });
   };
 
   // ------------------------------------------------------------------ which part of town: old districts have old lamps and brown street signs
-  // [x, z, radius] round the Village, SoHo, Tribeca, Brooklyn Heights, the Upper East and West Side's side streets, Gramercy, Dumbo
-  var OLD = [[-150, 3150, 620], [180, 4000, 480], [330, 4650, 330], [2350, 6250, 560], [900, -2500, 480], [-650, -2700, 420], [1000, 2100, 260], [2650, 5450, 300], [-780, 3050, 320]];
-  B.old = function (x, z) { for (var i = 0; i < OLD.length; i++) { var o = OLD[i], dx = x - o[0], dz = z - o[1]; if (dx * dx + dz * dz < o[2] * o[2]) return true; } return false; };
+  // (the City's historic districts, tools/streets/districts.py; [x, z, radius]: two across the river, which that file leaves out)
+  var OLD = [[2350, 6250, 560], [2650, 5450, 300]], DIST = [];
+  B.load = function () { return fetch('assets/streets/old.json?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { DIST = d.P.map(function (p) { var b = [1e9, 1e9, -1e9, -1e9], i; for (i = 0; i < p.length; i += 2) { b[0] = Math.min(b[0], p[i]); b[1] = Math.min(b[1], p[i + 1]); b[2] = Math.max(b[2], p[i]); b[3] = Math.max(b[3], p[i + 1]); } return { p: p, b: b }; }); }).catch(function (e) { console.warn('Streets: no historic districts (' + e.message + '), all signs green'); }); };
+  B.old = function (x, z) {
+    var i, j, o; for (i = 0; i < OLD.length; i++) { o = OLD[i]; if (Math.hypot(x - o[0], z - o[1]) < o[2]) return true; }
+    for (i = 0; i < DIST.length; i++) { var b = DIST[i].b, p = DIST[i].p, n = p.length, inn = false; if (x < b[0] || z < b[1] || x > b[2] || z > b[3]) continue; for (j = 0, o = n - 2; j < n; o = j, j += 2) if ((p[j + 1] > z) !== (p[o + 1] > z) && x < (p[o] - p[j]) * (z - p[j + 1]) / (p[o + 1] - p[j + 1]) + p[j]) inn = !inn; if (inn) return true; }
+    return false;
+  };
 
   // ------------------------------------------------------------------ corners
   var _c = {};
@@ -64,7 +69,7 @@
 
   // ------------------------------------------------------------------ a tile's things
   var TX = [''], txId = {}; function word(s) { if (txId[s] == null) { txId[s] = TX.length; TX.push(s); } return txId[s]; }
-  var SOLID = { bistro0: [0.33, 0.33, 0.74, 'metal'], bistro1: [0.33, 0.33, 0.74, 'metal'], bistro2: [0.33, 0.33, 0.74, 'metal'], bistro3: [0.33, 0.33, 0.74, 'metal'], granite: [0.6, 0.3, 0.5, 'stone'], dock: [0.4, 0.2, 0.75, 'metal'], dockpost: [0.4, 0.22, 2.1, 'metal'], hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
+  var SOLID = { deckrail: [1.5, 0.16, 0.95, 'wood'], deckend: [0.16, 1.27, 0.95, 'wood'], bistro0: [0.33, 0.33, 0.74, 'metal'], bistro1: [0.33, 0.33, 0.74, 'metal'], bistro2: [0.33, 0.33, 0.74, 'metal'], bistro3: [0.33, 0.33, 0.74, 'metal'], granite: [0.6, 0.3, 0.5, 'stone'], dock: [0.4, 0.2, 0.75, 'metal'], dockpost: [0.4, 0.22, 2.1, 'metal'], hydrant: [0.17, 0.17, 0.9, 'metal'], lamp: [0.13, 0.13, 8.5, 'metal'], crook: [0.18, 0.18, 6, 'metal'], basket: [0.3, 0.3, 0.86, 'metal'], mailbox: [0.31, 0.31, 1.27, 'metal'], meter: [0.15, 0.12, 1.55, 'metal'], news0: [0.45, 0.2, 1.14, 'metal'], news1: [0.7, 0.2, 1.14, 'metal'], news2: [0.93, 0.2, 1.14, 'metal'],
     bench: [1.05, 0.26, 0.46, 'metal'], parkbench: [1.15, 0.28, 0.46, 'wood'], planter0: [0.45, 0.45, 0.6, 'stone'], planter1: [0.55, 0.25, 0.63, 'metal'], planter2: [0.45, 0.45, 0.6, 'stone'], link: [0.14, 0.43, 2.9, 'metal'], newsstand: [1.85, 0.9, 2.7, 'metal'], sigpost0: [0.17, 0.17, 5.8, 'metal'], sigpost1: [0.17, 0.17, 5.8, 'metal'], shortpost: [0.1, 0.1, 3.2, 'metal'], cart0: [0.95, 0.43, 1, 'metal'], cart1: [1.5, 0.8, 2.6, 'metal'], steamstack: [0.35, 0.35, 2.9, 'metal'], tank: [1.75, 1.75, 6, 'wood'], hvac: [1.05, 0.65, 1.3, 'metal'], stack: [0.48, 0.3, 1.8, 'stone'], cool: [0.5, 0.5, 0.9, 'metal'] };
   function tile(t) {
     var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); t.stLamps = []; var lamps = [], busy = [];
@@ -96,7 +101,7 @@
     each(19, function (x, y, z, yaw) { add(hh(x, z, 1) < 0.5 ? 'vent' : 'pipe', x, y, z, yaw, 0.8 + hh(x, z, 2) * 0.6); });
     each(21, function (x, y, z, yaw) { add('stack', x, y, z, yaw, 0.85 + hh(x, z, 2) * 0.3); });
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
-    extras(t, near, add, R); t.gr = []; plazas(t, add); near.forEach(function (n) { docks(n, t, S, add); });
+    extras(t, near, add, R); t.gr = []; plazas(t, add); if (RP.Dining) RP.Dining.put(t, add); near.forEach(function (n) { docks(n, t, S, add); });
     P.put('prop ' + t.k, S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(t.stLamps); nameAt = 0;
   }
   function bike(S, x, y, z, yaw, c, lean) { return S.add('bike', x, y, z, yaw, 1, 1, P.tint(c[0], c[1], c[2]), 2000 + lean, yaw); }
@@ -176,6 +181,7 @@
     if (t.stBoxes || !S) return; var L = t.stBoxes = [], a = S.a, i, w;
     function box(s, i, x, y, z, hx, hz, h, yaw, mat, o) { var b = RP.W.addBox(Object.assign({ x: x, z: z, y0: y, y1: y + h, hx: hx, hz: hz, yaw: yaw, mat: mat, kind: 'street' }, o || {})); b.st = s; b.sti = i; b.shot = shot; L.push(b); return b; }
     for (i = 0; i < S.n; i++) { w = i * N; var m = P.models[a[w + 7]].name, q = SOLID[m], s = a[w + 4]; if (a[w + 4] <= 0) continue; if (q) box(S, i, a[w], a[w + 1], a[w + 2], q[0] * s, q[1] * s, q[2] * a[w + 5], a[w + 3], q[3], { cover: q[2] > 1 && q[0] > 0.3, see: q[2] < 1 });
+      else if (/^deck\d/.test(m)) { c = Math.cos(a[w + 3]); n = Math.sin(a[w + 3]); box(S, i, a[w] + n * 1.15, 0, a[w + 2] + c * 1.15, 1.5, 1.15, 0.15, a[w + 3], 'wood', { see: true }); [-0.75, 0.75].forEach(function (o) { box(S, i, a[w] + n * 0.95 + c * o, 0.15, a[w + 2] + c * 0.95 - n * o, 0.31, 0.35, 0.75, a[w + 3], 'wood', { see: true }); }); }
       else if (m === 'shelter') { var c = Math.cos(a[w + 3]), n = Math.sin(a[w + 3]); box(S, i, a[w] - n * 0.7, a[w + 1], a[w + 2] - c * 0.7, 2.15, 0.05, 2.5, a[w + 3], 'glass', { see: true }); box(S, i, a[w] + c * 2.15 - n * 0.15, a[w + 1], a[w + 2] - n * 2.15 - c * 0.15, 0.07, 0.6, 2.4, a[w + 3], 'metal'); }
       else if ((q = RP.Subway.solid(m))) box(S, i, a[w] + Math.sin(a[w + 3]) * q[3], a[w + 1], a[w + 2] + Math.cos(a[w + 3]) * q[3], q[0], q[1], q[2], a[w + 3], 'metal', { see: q[2] < 2 }); }
     if (trees) for (i = 0; i < trees.n; i++) { w = i * N; m = P.models[trees.a[w + 7]]; if (m.far < 0) continue; var r = Math.max(0.09, m.r * trees.a[w + 4]); box(trees, i, trees.a[w], trees.a[w + 1], trees.a[w + 2], r, r, 5, 0, 'wood'); }

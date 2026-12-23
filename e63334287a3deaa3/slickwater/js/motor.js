@@ -23,7 +23,7 @@
   };
   KIND.ebike = Object.assign({}, KIND.bike, { g: 0.035, as: 'bike' });      // (an electric one: the motorcycle's hum, a long way down)
   M.kind = function (v) { var t = v.ty || {}, n = (v.type || t.kind || ''); if (/ebike/.test(n + (t.kind || ''))) return 'ebike'; n = (v.type || '') + ' ' + (t.name || ''); return KIND[t.engine] ? t.engine : t.water ? 'boat' : /truck|bus|van|lorry|fire|garbage/i.test(n) ? 'diesel' : /bike|moto|scoot/i.test(n) ? 'bike' : /spider|sport|super/i.test(n) ? 'sport' : /polic|cruiser|muscle|suv|pick/i.test(n) ? 'v8' : t.top > 42 ? 'sport' : 'four'; };
-  function pack() { if (A.has('eng.four.1')) return true; if (!loading) { loading = true; A.load(['cars']).then(function () { loading = false; }); } return false; }
+  function pack() { if (A.has('eng.four.1')) return true; if (!loading) { loading = true; A.load(['cars'], 1).then(function () { loading = false; }); } return false; }
 
   // ------------------------------------------------------------------ yours
   function start(v) {
