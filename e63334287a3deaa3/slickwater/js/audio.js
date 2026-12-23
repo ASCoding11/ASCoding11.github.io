@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   var A = RP.Audio = { ok: false, indoor: 0, place: 'street', missing: {}, dropped: 0 };
-  var ctx, master, world, music, buses = {}, noiseBuf, L = { x: 0, y: 0, z: 0 }, live = [], packs = {}, index = null, clips = {}, last = {}, spaces = {}, space = null, roomKind = null, small = false;
+  var ctx, master, world, music, under, under2, talking = false, buses = {}, noiseBuf, L = { x: 0, y: 0, z: 0 }, live = [], packs = {}, index = null, clips = {}, last = {}, spaces = {}, space = null, roomKind = null, small = false;
   var MIX = { guns: 1.9, fx: 0.9, steps: 1, cars: 0.8, amb: 0.7, voice: 1, ui: 0.7 };
   var MAX = 44;                                          // sounds at once; the least important, quietest one gives way
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -41,8 +41,8 @@
     comp.threshold.value = -9; comp.knee.value = 4; comp.ratio.value = 20; comp.attack.value = 0.002; comp.release.value = 0.16; back.gain.value = 0.62;
     for (var i = 0; i < n; i++) { var x = (i / (n - 1) * 2 - 1), a = Math.abs(x); cv[i] = (a < 0.7 ? a : 0.7 + 0.27 * Math.tanh((a - 0.7) / 0.27)) * (x < 0 ? -1 : 1); }
     clip.curve = cv; master.connect(comp); comp.connect(back); back.connect(clip); clip.connect(ctx.destination);
-    A.master = master; world = ctx.createGain(); world.connect(master); music = A.music = ctx.createGain(); music.connect(master);      // js/music.js and js/radio.js play into A.music
-    for (var k in MIX) { buses[k] = ctx.createGain(); buses[k].gain.value = MIX[k]; buses[k].connect(k === 'voice' || k === 'ui' ? master : world); }
+    A.master = master; world = ctx.createGain(); world.connect(master); music = A.music = ctx.createGain(); under = ctx.createGain(); music.connect(under); under.connect(master); under2 = ctx.createGain(); under2.connect(world); talking = false;      // js/music.js and js/radio.js play into A.music
+    for (var k in MIX) { buses[k] = ctx.createGain(); buses[k].gain.value = MIX[k]; buses[k].connect(k === 'voice' || k === 'ui' ? master : k === 'amb' || k === 'cars' ? under2 : world); }
     A.bus = buses; A.sfxBus = ctx.createGain(); A.sfxBus.connect(buses.cars);        // (sfxBus: the old engine's way in; js/motor.js turns it down)
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); var d = noiseBuf.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     A.ok = true; A.t0 = -9; A._tail = null; go(A.place);
@@ -51,6 +51,10 @@
   A.dip = function (k, s) {                              // what is loud pushes the rest down for a moment, as an ear does
     if (!A.ok) return; var t = ctx.currentTime; [buses.amb, music].forEach(function (g) { var v = g === music ? 1 : MIX.amb; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v * k, t, 0.015); g.gain.setTargetAtTime(v, t + (s || 0.25), 0.45); });
   };
+
+  // while somebody in the story speaks (js/talk.js says so), music, traffic and the city step back; they come back over about a second
+  A.duck = function (on) { on = !!on; if (!A.ok || on === talking) return; talking = on; var t = ctx.currentTime; under.gain.setTargetAtTime(on ? 0.3 : 1, t, on ? 0.06 : 0.4); under2.gain.setTargetAtTime(on ? 0.6 : 1, t, on ? 0.08 : 0.4); };
+  A.duck.gain = function () { return under.gain.value; }; if (RP.on) RP.on('speech', A.duck);
 
   // ------------------------------------------------------------------ packs
   // one at a time, the ones needed first; index.json says where each clip starts. A click at 0.05 s in each file shows how much

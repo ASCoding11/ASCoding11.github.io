@@ -73,7 +73,7 @@
     if (id === 'off') { add('span', t('Radio off')); return; } add('b', S[id].at); add('span', S[id].name); var n = R.now(); add('i', n && n.title ? n.title + ' · ' + n.by : t(S[id].what));
   }
   function show(s) { make(); if (box) { shown = T + s; box.classList.add('on'); } }
-  window.addEventListener('keydown', function (e) { if (e.code !== 'KeyN' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !mineCar || !RP.G.running || RP.G.paused || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return; if (RP.G.player && RP.G.player.vehicle) R.next(e.shiftKey ? -1 : 1); });
+  window.addEventListener('keydown', function (e) { if (e.code !== 'KeyN' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !mineCar || !RP.G.running || RP.G.paused || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return; if (RP.G.player && (RP.G.player.vehicle || RP.G.player.car)) R.next(e.shiftKey ? -1 : 1); });
 
   // ------------------------------------------------------------------ every frame
   R.step = function (dt, car, pos) {                     // car: the one you sit in, or null; pos: where you are
@@ -85,5 +85,5 @@
     wire(); var t = A.ctx.currentTime, v = RP.Music.vol(); gain.gain.setTargetAtTime(want * v * 0.8, t, 0.12); lp.frequency.setTargetAtTime(car ? (car.ty && car.ty.open ? 13000 : 16000) : 700, t, 0.15); if (!v) { hush(); return; } sound(catchUp(R.station));
   };
   if (RP.on) RP.on('heat', function (l) { if (l > 1) hot = T; });
-  RP.sys.add('radio', { order: 93, clear: function () { hush(); mineCar = null; if (gain) gain.gain.value = 0; }, frame: function (dt, sdt, on) { if (!on || !sdt) return; var p = RP.G.player; R.step(sdt, p && p.vehicle || null, p && p.pos); } });
+  RP.sys.add('radio', { order: 93, clear: function () { hush(); mineCar = null; if (gain) gain.gain.value = 0; }, frame: function (dt, sdt, on) { if (!on || !sdt) return; var p = RP.G.player; R.step(sdt, p && (p.vehicle || p.car) || null, p && p.pos); } });
 })();
