@@ -1,0 +1,163 @@
+# who drew the places of places.txt and when they were done: id | year | architect. What the City's register knows by itself is taken from there (more.py); a line here wins. A year alone may be left empty.
+tweed|1881|John Kellum and Leopold Eidlitz
+supremeCourt|1927|Guy Lowell
+usCourthouse|1936|Cass Gilbert
+criminalCourts|1941|Harvey Wiley Corbett
+federalPlaza|1969|
+pearlCourt|1994|Kohn Pedersen Fox
+policePlaza|1973|Gruzen & Partners
+spruce8|2011|Frank Gehry
+liberty28|1961|Skidmore, Owings & Merrill
+broadway140|1967|Skidmore, Owings & Merrill
+state17|1988|Emery Roth & Sons
+plaza1ny|1969|
+water55|1972|Emery Roth & Sons
+wall120|1930|Ely Jacques Kahn
+fultonMarket|1983|Benjamin Thompson
+pier17|2018|SHoP
+wtc3|2018|Richard Rogers
+wtc4|2013|Fumihiko Maki
+wtc7|2006|Skidmore, Owings & Merrill
+perelman|2023|REX
+stNicholas|2022|Santiago Calatrava
+brookfield1|1986|Cesar Pelli
+brookfield2|1987|Cesar Pelli
+brookfield3|1986|Cesar Pelli
+brookfield4|1986|Cesar Pelli
+winterGarden|1988|Cesar Pelli
+goldman|2009|Henry N. Cobb
+park30|2016|Robert A. M. Stern
+jewishMuseum|1997|Kevin Roche
+leonard56|2017|Herzog & de Meuron
+thomas33|1974|John Carl Warnecke
+confucius|1976|
+pearl375|1975|
+william130|2023|David Adjaye
+newMuseum|2007|SANAA
+cooper41|2009|Thom Mayne
+astor51|2013|Fumihiko Maki
+lafayette445|2005|Gwathmey Siegel
+norfolk105|2007|Bernard Tschumi
+bobst|1972|Philip Johnson and Richard Foster
+silver|1967|I. M. Pei
+fifth63|2014|Skidmore, Owings & Merrill
+perry173|2002|Richard Meier
+chupi|2008|Julian Schnabel
+whitney|2015|Renzo Piano
+standard|2009|Polshek Partnership
+saltShed|2015|Dattner Architects
+zeckendorf|1987|Davis, Brody
+copper|2017|SHoP
+kipsBay|1963|I. M. Pei
+waterside|1974|Davis, Brody
+iac|2007|Frank Gehry
+eleventh100|2010|Jean Nouvel
+zaha|2017|Zaha Hadid
+westbeth||
+west18_515|2021|Thomas Heatherwick
+xi|2024|Bjarke Ingels
+west23_515|2011|Neil Denari
+penn1|1972|Kahn & Jacobs
+madisonOne|2013|CetraRuddy
+seminary||
+knickerbocker|1906|Marvin & Davis
+madison11|1950|Corbett & Waid
+stMarksChurch|1799|
+littleChurch|1850|
+vanderbilt1|2020|Kohn Pedersen Fox
+ford|1967|Kevin Roche
+dailyNews|1930|Raymond Hood
+un1|1975|Kevin Roche
+socony|1956|Harrison & Abramovitz
+park270|2025|Foster + Partners
+madison383|2001|Skidmore, Owings & Merrill
+olympic|1975|Skidmore, Owings & Merrill
+seagram|1958|Mies van der Rohe
+lever|1952|Gordon Bunshaft
+park345|1969|Emery Roth & Sons
+park425|2022|Foster + Partners
+citigroup|1977|Hugh Stubbins
+lipstick|1986|Philip Johnson and John Burgee
+lex731|2005|Cesar Pelli
+madison550|1984|Philip Johnson and John Burgee
+madison590|1983|Edward Larrabee Barnes
+fifth725|1983|Der Scutt
+gm|1968|Edward Durell Stone
+fourTimes|1999|Fox & Fowle
+threeTimes|2001|Fox & Fowle
+fiveTimes|2002|Kohn Pedersen Fox
+broadway1515|1972|Der Scutt
+marquis|1985|John Portman
+timesTower|2007|Renzo Piano
+westin|2002|Arquitectonica
+elevenTimes|2011|FXFOWLE
+worldwide|1989|Skidmore, Owings & Merrill
+bofa|2009|Cook + Fox
+graceBuilding|1974|Gordon Bunshaft
+west57_9|1974|Gordon Bunshaft
+americas1271|1959|Harrison & Abramovitz
+americas1251|1971|Harrison & Abramovitz
+americas1221|1972|Harrison & Abramovitz
+americas1211|1973|Harrison & Abramovitz
+carnegieTower|1990|Cesar Pelli
+one57|2014|Christian de Portzamparc
+west57_111|2021|SHoP
+west57_217|2020|Adrian Smith
+cps220|2019|Robert A. M. Stern
+west53_53|2019|Jean Nouvel
+columbus10|2003|Skidmore, Owings & Merrill
+hearst|2006|Foster + Partners
+javits|1986|James Ingo Freed
+hudson30|2019|Kohn Pedersen Fox
+hudson10|2016|Kohn Pedersen Fox
+hudson15|2019|Diller Scofidio + Renfro
+hudson35|2019|Skidmore, Owings & Merrill
+shed|2019|Diller Scofidio + Renfro
+spiral|2022|Bjarke Ingels
+west34_50|2022|Foster + Partners
+via57|2016|Bjarke Ingels
+park432|2015|Rafael Viñoly
+powerhouse|1904|McKim, Mead & White
+chrysler|1930|William Van Alen
+empireState|1931|Shreve, Lamb & Harmon
+worldTrade|2014|Skidmore, Owings & Merrill
+woolworth|1913|Cass Gilbert
+flatiron|1902|Daniel Burnham
+metLife|1963|Emery Roth & Sons
+grandCentral|1913|Reed & Stem, Warren & Wetmore
+garden|1968|Charles Luckman
+guggenheim|1959|Frank Lloyd Wright
+library|1911|Carrère & Hastings
+met|1880|Calvert Vaux, later many others
+naturalHistory|1877|Calvert Vaux, later many others
+oculus|2016|Santiago Calatrava
+cityHall|1812|Joseph Mangin and John McComb
+federalHall|1842|Town & Davis
+stockExchange|1903|George B. Post
+stPatricks|1878|James Renwick
+unitedNations|1952|Wallace Harrison and others
+washingtonArch|1895|Stanford White
+rockefeller|1933|Raymond Hood
+lincolnCenter|1966|Harrison, Abramovitz and Johnson
+hudsonYards|2019|
+liberty|1886|Frédéric Auguste Bartholdi
+belvedere|1872|Calvert Vaux
+musicHall|1932|Edward Durell Stone and Donald Deskey
+moma|1939|Philip Goodwin and Edward Durell Stone
+trinity|1846|Richard Upjohn
+grace|1846|James Renwick
+stGeorge||
+seaport||
+schermerhorn||
+wall23||
+stJames||
+musicBox||
+bowery335||
+ferry|2005|
+bedford75|1873|
+limelight|1846|Richard Upjohn
+stBart|1918|Bertram Goodhue
+tudorCity|1928|H. Douglas Ives
+seventh36|1964|Albert C. Ledner
+canal54|1912|Rouse & Goldstone
+littleItaly||

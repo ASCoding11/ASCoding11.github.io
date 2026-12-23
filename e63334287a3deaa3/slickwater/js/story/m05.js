@@ -6,7 +6,7 @@
   'use strict';
   var K = RP.Story, T = RP.Talk, A = 'auction', VAN = '#e4e6e8';
   var PICS = [['lift', 'Service elevator', 0, 5], ['sky', 'Skylight', 6, 7], ['desk', "Guards' desk", -5, 5], ['list', 'Sale list', -9, 5], ['gull', 'Lot 47', 10, 6]];
-  var ERRAND = { loud: { x: 1560, z: -1950 }, clever: { x: 1240, z: -1720 }, quiet: { x: 1420, z: -2300 } };
+  var ERRAND = { loud: { x: 1560, z: -1950 }, clever: { x: 1257, z: -1706 }, quiet: { x: 1420, z: -2300 } };
   var CLOCK = 90, SWAP = 48, QUICK = 28, WALK = 2.7, CREEP = 2.2, NERVE = 3, CLEAR = 900;       // s before Patrol; s for the swap, and if Hale smells it; m/s that looks like walking; that keeps the floor quiet; how much of Hale's nerve must go; m away
   var DAY = { loud: 13, clever: 15, quiet: 1 };
   function mem() { return RP.part('story', { flags: {} }).gull || (RP.part('story', { flags: {} }).gull = { plan: null, pics: {} }); }
@@ -123,10 +123,15 @@
         },
         fail: function (mm) { return mm.cars.van.dead && !K.car0() ? 'The gull went down with the van' : null; } },
 
-      { id: 'end', text: '',
+      { id: 'tram', text: 'Meet Odell at the tramway', sub: 'Second Avenue. Leave the van.', at: function () { return K.curb('roosevelt'); }, checkpoint: true,
+        enter: function (mm) { var v = K.car0() || van(mm); if (mm.retry) { K.put(v, park()); K.be('jonah'); K.sit(v); } T.as.mara = v; v.car = v; K.say(mm, 'totram'); },
+        check: function (mm, dt) { if (mm.said.totram) K.fill(mm, dt, mm.said.chat6 ? 22 : 7, mm.said.chat6 ? 'chat7' : 'chat6'); return K.near(K.curb('roosevelt'), 16) && K.speed() < 2 && K.heat() === 0 && !T.busy(1); } },
+
+      // over the river, 220 feet up, in the one place nobody can follow them to (js/story/tram.js)
+      { id: 'end', sights: false, text: '',
         enter: function (mm) {
-          if (mm.bear) T.set('bear'); K.room('garage', function () { if (mm.cars.van) K.halt(mm.cars.van); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); if (RP.Clock) RP.Clock.set(19); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); });
-          K.say(mm, 'end', { then: function () { mm.over = true; T.save('key219'); if (mm.bear) T.save('bearhome'); } });
+          if (mm.bear) T.set('bear'); K.tram.on(1575); K.fade(function () { if (K.now !== mm) return; if (RP.Clock) RP.Clock.set(19.4); var v = K.car0(); if (v) { K.halt(v); RP.Vehicles.exit(RP.G.player); } delete T.as.mara; K.be('jonah', K.tram.at('me')); ['mara', 'odell', 'nell'].forEach(function (n) { K.person(mm, n, K.tram.at(n)); }); mm.up = true; });
+          K.say(mm, 'end', { then: function () { mm.told = true; T.save('key219'); if (mm.bear) T.save('bearhome'); K.fade(function () { if (K.now !== mm) return; K.tram.off(); ['mara', 'odell', 'nell'].forEach(function (n) { K.gone(mm, n); }); K.be('jonah', K.spot('', 'roosevelt', 2, 4.4)); mm.over = true; }); } });
         },
         check: function (mm) { return mm.over; } }
     ],
