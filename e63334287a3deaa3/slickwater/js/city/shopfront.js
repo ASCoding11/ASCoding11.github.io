@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 17;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 18;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -245,7 +245,7 @@
   function houses(t, D, A, W, I, U, B) {
     var V = RP.Villages, w = 0, n = B.length / 32, has = {}; t.fronts.forEach(function (f) { has[f.id] = 1; });
     (V && V.realShops ? V.realShops() : []).concat(floors()).forEach(function (h) {
-      if (h.t !== t.k || has[h.f.id]) return; while (w < n && (I[w * 16] || I[w * 16 + 1] || I[w * 16 + 2] || I[w * 16 + 3] || U[w * 16 + 13])) w++; if (w >= n) { console.warn('shops: no wall left for ' + h.r[0]); return; }
+      if (h.t !== t.k || has[h.f.id]) return; has[h.f.id] = 1; while (w < n && (I[w * 16] || I[w * 16 + 1] || I[w * 16 + 2] || I[w * 16 + 3] || U[w * 16 + 13])) w++; if (w >= n) { console.warn('shops: no wall left for ' + h.r[0]); return; }
       var ox = t.x0 + 128, oz = t.z0 + 128, f = h.f, L = Math.hypot(h.b[0] - h.a[0], h.b[1] - h.a[1]), dx = (h.b[0] - h.a[0]) / L, dz = (h.b[1] - h.a[1]) / L, a = w * 16, e = w * 32, G = h.g || V.G, g = Math.round(G * 64), sd = Math.floor(rnd(f.id, 91) * 255);
       I[a] = Math.round((h.b[0] - ox) * 64); I[a + 1] = Math.round((h.b[1] - oz) * 64); I[a + 2] = Math.round((h.a[0] - ox) * 64); I[a + 3] = Math.round((h.a[1] - oz) * 64); U[a + 5] = U[a + 6] = U[a + 7] = g; U[a + 13] = Math.round(L * 64);
       B[e + 17] = BRICK[h.r[5]] || 0; B[e + 18] = sd; B[e + 19] = 128; B[e + 20] = 60; B[e + 21] = Math.round(G * 10); B[e + 22] = 1; B[e + 23] = 1 | 128; B[e + 29] = 3; B[e + 31] = sd ^ 85;   // (128 in 19: no scaffold)
