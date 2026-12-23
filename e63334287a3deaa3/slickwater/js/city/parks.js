@@ -167,8 +167,8 @@
   K.SEG = SEG;
   // a line of railing between two points
   K.run = function (p, S, kind, x0, z0, x1, z1, y, hh) {
-    var F = p.own.follow && p.own.h, s = SEG[kind], L = Math.hypot(x1 - x0, z1 - z0); if (L < 0.35) return;   // (own.follow: railings and kerbs go up and down with own.h)
-    var n = Math.max(1, Math.round(L / s[1])), l = L / n, yaw = Math.atan2(-(z1 - z0), x1 - x0); for (var i = 0; i < n; i++) { var t = (i + 0.5) / n, ax = x0 + (x1 - x0) * t, az = z0 + (z1 - z0) * t; S.add(s[0], ax, y + (F ? F(ax, az) : 0), az, yaw, l / s[1], (hh || s[2]) / s[2]); }
+    var F = p.own.follow && p.own.h, s = SEG[kind], L = Math.hypot(x1 - x0, z1 - z0); if (L < 0.35) return;   // (own.clear: [x, z, r] where no railing stands; own.follow: railings and kerbs go up and down with own.h)
+    var n = Math.max(1, Math.round(L / s[1])), l = L / n, yaw = Math.atan2(-(z1 - z0), x1 - x0); for (var i = 0; i < n; i++) { var t = (i + 0.5) / n, ax = x0 + (x1 - x0) * t, az = z0 + (z1 - z0) * t; if (p.own.clear && p.own.clear.some(function (c) { return Math.hypot(ax - c[0], az - c[1]) < c[2]; })) continue; S.add(s[0], ax, y + (F ? F(ax, az) : 0), az, yaw, l / s[1], (hh || s[2]) / s[2]); }
     if ((hh || s[2]) > 0.3) K.solid(p, { x: (x0 + x1) / 2, z: (z0 + z1) / 2, hx: L / 2, hz: kind === 'bal' ? 0.17 : 0.04, y0: y - 0.4, y1: y + (hh || s[2]) + (F ? Math.max(F(x0, z0), F(x1, z1)) : 0), yaw: yaw, mat: kind === 'bal' ? 'stone' : 'metal', see: kind !== 'bal' });
   };
   K.solid = function (p, b) { b.kind = b.kind || 'street'; p.boxes.push(b); return b; };
