@@ -25,8 +25,8 @@
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
   var BODIES = {
-    kit: {}, kitsuit: {}, morwenna: { fem: true }, vane: { fem: true }, tamsin: { fem: true }, denzil: {}, jago: {},
-    hand: { foe: true }, lampman: { foe: true }, stoker: { foe: true }, foreman: { foe: true }
+    magni: {}, modi: {}, ragna: { fem: true }, bersi: {}, tove: { fem: true }, lad: {}, fisher: {}, netter: { fem: true }, weaver: { fem: true }, drengr: {},
+    thrym: { foe: true }, busla: { fem: true, foe: true }, jotun: { foe: true }, jotunb: { foe: true }, draug: { foe: true }, draugb: { foe: true }
   };
   var KINDS = {}; Object.keys(BODIES).forEach(function (k) { KINDS[k] = [k]; });
 
@@ -56,9 +56,9 @@
       .then(function () { return A.load('assets/anim/', ANIM_VERSION, function (a, b) { prog('anim', a, b); }); }).then(setupLib); }
     names = (names || []).filter(function (n) { return BODIES[n]; }); names.forEach(function (n) { if (!TEMPLATES[n]) totals[n] = 2.6e5; });
     jobs = libs.then(function () { return Promise.all(names.map(function (n) { return waits[n] || (waits[n] = loadGLB(n, prog).then(function (g) { return template(n, g); })); })); });
-    return jobs.then(function () { C.info.loaded = true; if (TW.Poses && !TW.Poses.ready && TEMPLATES.kitsuit) TW.Poses.bake(TEMPLATES.kitsuit); return C; });
+    return jobs.then(function () { C.info.loaded = true; if (TW.Poses && !TW.Poses.ready && TEMPLATES.magni) TW.Poses.bake(TEMPLATES.magni); return C; });
   };
-  C.template = function (n) { return TEMPLATES[n]; };
+  C.template = function (n) { return TEMPLATES[n]; }; C.fem = function (n) { return !!(BODIES[n] && BODIES[n].fem); };
 
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
@@ -88,7 +88,7 @@
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
   // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
   function shade(m) {
-    m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
+    m.metalness = 0; m.roughness = 1; m.side = T.DoubleSide; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uRim = TW.R.rimU; sh.uniforms.uTint = m.userData.tint; TW.R.light(sh);
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
@@ -1109,7 +1109,7 @@
           }
         }
       }
-      if (d.two) this._twoW = Math.max(this._twoW, w);
+      if (d.two && !(this.held && this.held.userData.single)) this._twoW = Math.max(this._twoW, w);
     }
   };
   // The butt of a long gun swung across from the right (gunButt): where the grip is (from the right shoulder, character

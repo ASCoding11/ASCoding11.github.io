@@ -55,8 +55,8 @@
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
   H.start = function (L, opts, prog) {
     prog = prog || function () {}; G.paused = true; H.clear(); G.level = L; L.opts = opts || {}; L.root = new T.Group(); R.scene.add(L.root); var a = 0, b = 0, c = 0, say = function () { prog(.05 + .4 * a + .2 * b + .25 * c); };
-    return Promise.all([TW.Chars.load(['kitsuit'].concat(L.people || []), function (x) { a = x; say(); }), TW.Suit.load(L.rigs || [], function (x) { b = x; say(); }), L.assets ? L.assets(function (x) { c = x; say(); }) : null]).then(function () { a = b = c = 1; say(); return pause(); })
-      .then(function () { R.setAtmos(L.atmos || 'home'); TW.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { if (L.water) TW.Water.build(L.water); if (L.begin) L.begin(L); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; TW.In.reset(); draw(1, 1 / 60, 1 / 60); R.warm(); prog(1); return pause(); })
+    return Promise.all([TW.Chars.load(['magni'].concat(L.people || []), function (x) { a = x; say(); }), TW.Props.load(function (x) { b = x; say(); }), L.assets ? L.assets(function (x) { c = x; say(); }) : null]).then(function () { a = b = c = 1; say(); return pause(); })
+      .then(function () { R.setAtmos(L.atmos || 'yard'); TW.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { if (L.water) TW.Water.build(L.water); if (L.begin) L.begin(L); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; TW.In.reset(); draw(1, 1 / 60, 1 / 60); R.warm(); prog(1); return pause(); })
       .then(function () { G.running = true; G.paused = false; H.go(); TW.emit('begin', L); return L; });
   };
   function pause() { return new Promise(function (ok) { setTimeout(ok, 30); }); }

@@ -4,7 +4,7 @@ Metres, +Y up, +Z forward (yaw 0), yaw turns toward +X. Every corner carries: su
 import json, math, os
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); INFO = json.load(open(HERE + '/layers.json')); TILE = [i['m'] for i in INFO]; L = {i['name']: k for k, i in enumerate(INFO)}; globals().update(L)
-GRAIN = {L['PLANKS'], L['TIMBER'], L['PAINTWOOD'], L['CORRUG']}; rng = np.random.default_rng(11)
+GRAIN = {L['PLANKS'], L['TIMBER'], L['BARK'], L['THATCH'], L['FUR'], L['CARVE']}; rng = np.random.default_rng(11)
 
 
 def V(*a): return np.array(a if len(a) > 1 else a[0], float)
@@ -87,12 +87,12 @@ def look(d, up=(0, 1, 0)):
     y = unit(V(d)); u = V(up); u = V(0, 0, 1) if abs(y @ u) > .98 else u; x = unit(np.cross(u, y)); z = np.cross(x, y); return np.column_stack([x, y, z])
 def beam(a, b, w, h=None, lay=TIMBER, tint=(.5, .5, .5), up=(0, 1, 0), bev=.015, faces=63):
     a, b = V(a), V(b); return box(w, np.linalg.norm(b - a), h or w, lay, tint, bev=bev, faces=faces).rot(look(b - a, up)).at(*((a + b) / 2))
-def cyl(r0, h, r1=None, seg=16, lay=PLATE, tint=(.5, .5, .5), caps=3, bev=.0, wet=0, glow=0, y0=0.):
+def cyl(r0, h, r1=None, seg=16, lay=IRON, tint=(.5, .5, .5), caps=3, bev=.0, wet=0, glow=0, y0=0.):
     """A turned barrel standing on y0. caps: 1 bottom, 2 top."""
     r1 = r0 if r1 is None else r1; b = min(bev, h * .3, r0 * .3)
     pro = [(r0, 0), (r1, h)] if b <= 0 else [(r0 - b, 0), (r0, b), (r1, h - b), (r1 - b, h)]
     return lathe(([(0, 0)] if caps & 1 else []) + pro + ([(0, h)] if caps & 2 else []), seg, lay, tint, wet=wet, glow=glow).at(0, y0, 0)
-def lathe(pro, seg=16, lay=PLATE, tint=(.5, .5, .5), sharp=35, wet=0, glow=0, arc=2 * math.pi, uvs=1.):
+def lathe(pro, seg=16, lay=IRON, tint=(.5, .5, .5), sharp=35, wet=0, glow=0, arc=2 * math.pi, uvs=1.):
     """Turn a profile [(radius, y), ...] (upward or outward order: outside is on the right going up) round the Y axis. Corners sharper than `sharp` stay sharp."""
     pro = [V(*p) for p in pro]; m = TILE[lay]; a = np.linspace(0, arc, seg + 1); ca, sa = np.cos(a), np.sin(a); P, N, UV, T = [], [], [], []; k = len(pro); segn = []
     for i in range(k - 1): d = pro[i + 1] - pro[i]; segn.append(unit(V(d[1], -d[0])))
@@ -116,7 +116,7 @@ def smooth(pts, n=6):
         a, b, c, d = P[max(0, i - 1)], P[i], P[i + 1], P[min(k - 1, i + 2)]
         for u in np.arange(n) / n: out.append(.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3))
     return np.array(out + [P[-1]])
-def tube(path, r, seg=8, lay=RUST, tint=(.5, .5, .5), caps=True, wet=0, glow=0):
+def tube(path, r, seg=8, lay=IRON, tint=(.5, .5, .5), caps=True, wet=0, glow=0):
     P = np.asarray(path, float); k = len(P); d = unit(np.gradient(P, axis=0)); up = V(0, 1, 0) if abs(d[0][1]) < .9 else V(1, 0, 0); x = unit(np.cross(up, d[0])); a = np.linspace(0, 2 * math.pi, seg + 1); vs, ns, uv, T = [], [], [], []; s = 0; m = TILE[lay]; r = np.broadcast_to(np.asarray(r, float), k)
     for i in range(k):
         x = unit(x - d[i] * (x @ d[i])); y = np.cross(d[i], x); n = np.outer(np.cos(a), x) + np.outer(np.sin(a), y); s += np.linalg.norm(P[i] - P[i - 1]) if i else 0; vs.append(P[i] + n * r[i]); ns.append(n); uv.append(np.column_stack([a / (2 * math.pi) * max(1, round(2 * math.pi * r.max() / m)), np.full(seg + 1, s / m)]))
@@ -126,7 +126,7 @@ def tube(path, r, seg=8, lay=RUST, tint=(.5, .5, .5), caps=True, wet=0, glow=0):
     M = Mesh(np.concatenate(vs), np.concatenate(ns), np.concatenate(uv), T, lay, tint, wet, glow)
     if caps: M = join([M] + [Mesh(np.vstack([P[e], vs[e]]), np.tile(d[e] * sg, (seg + 2, 1)), np.zeros((seg + 2, 2)), [(0, 1 + j, 2 + j) if sg > 0 else (0, 2 + j, 1 + j) for j in range(seg)], lay, tint, wet, glow) for e, sg in ((0, -1), (-1, 1))])
     return M
-def pipe(pts, r, seg=8, lay=RUST, tint=(.5, .5, .5), flange=0, **k):
+def pipe(pts, r, seg=8, lay=IRON, tint=(.5, .5, .5), flange=0, **k):
     """A pipe through square-ish bends, with flanges every so often."""
     P = [V(p) for p in pts]; Q = [P[0]]
     for i in range(1, len(P) - 1):

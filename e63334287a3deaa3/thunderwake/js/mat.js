@@ -1,6 +1,6 @@
 /*
- * What the world is made of (TW.Mat). Twenty scanned surfaces in one texture array (assets/world/world.alb/nr.webp, made by
- * tools/world/textures.py), so a whole mine or town is one material: every corner of a mesh says which surface it is.
+ * What the world is made of (TW.Mat). Twenty-four surfaces, scanned and drawn, in one texture array (assets/world/world.alb/nr.webp, made by
+ * tools/world/textures.py), so a whole hall or village is one material: every corner of a mesh says which surface it is.
  *
  *   TW.Mat.load(prog) -> Promise                 the textures, half size on the low setting
  *   TW.Mat.world()  buildings and props: attributes uv (in tiles), color (tint x .5, openness), _mat (surface, wet, glow, 0)
@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var T = THREE, M = TW.M, Mt = TW.Mat = {}, R = TW.R, COLS = 4, S = 512;
-  Mt.N = ['ROCK', 'CLIFF', 'MUD', 'GRAVEL', 'GRASS', 'TURF', 'PLANKS', 'TIMBER', 'PAINTWOOD', 'BRICK', 'STONE', 'ASHLAR', 'PLASTER', 'SLATE', 'COBBLES', 'CONCRETE', 'RUST', 'PLATE', 'CORRUG', 'PAINT']; Mt.L = {}; Mt.N.forEach(function (n, i) { Mt.L[n] = i; });
+  Mt.N = ['ROCK', 'CLIFF', 'MUD', 'PEBBLE', 'GRASS', 'TURF', 'PLANKS', 'TIMBER', 'BARK', 'BIRCH', 'STONE', 'THATCH', 'DAUB', 'SHAKE', 'SNOW', 'ICE', 'IRON', 'PLATE', 'WOOL', 'PAINT', 'LEATHER', 'FUR', 'SAND', 'CARVE']; Mt.L = {}; Mt.N.forEach(function (n, i) { Mt.L[n] = i; });
   var U = Mt.u = { tAlb: { value: null }, tNR: { value: null }, uGlowK: { value: 1 }, uTime: { value: 0 } }, url = 'assets/world/', got = null;
   function bitmap(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }); }
   Mt.pixels = function (u, w, h) { return bitmap(u).then(function (im) { var c = document.createElement('canvas'); c.width = w || im.width; c.height = h || im.height; var g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); g.drawImage(im, 0, 0, c.width, c.height); if (im.close) im.close(); return g.getImageData(0, 0, c.width, c.height); }); };
@@ -25,21 +25,21 @@
     // bump a normal by a tile\'s slope, from how position and tile move across the screen
     'vec3 bumped(vec3 N, vec3 p, vec2 uv, vec2 b){ vec3 dpx = dFdx(p), dpy = dFdy(p); vec2 dx = dFdx(uv), dy = dFdy(uv); vec3 a = cross(dpy, N), c = cross(N, dpx); vec3 Tn = a * dx.x + c * dy.x, Bn = a * dx.y + c * dy.y; float k = inversesqrt(max(max(dot(Tn, Tn), dot(Bn, Bn)), 1e-12)); return normalize(N + (Tn * b.x + Bn * b.y) * k); }'].join('\n');
   function std(o) { var m = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 }); m.envMapIntensity = .6; for (var k in o || {}) m[k] = o[k]; return m; }
-  function wire(m, key, fn) { m.onBeforeCompile = function (sh) { for (var k in U) sh.uniforms[k] = U[k]; sh.uniforms.tNoise = { value: R.noise }; sh.uniforms.uWetW = R.wet; R.light(sh); fn(sh); }; m.customProgramCacheKey = function () { return 'srw-' + key; }; return m; }
+  function wire(m, key, fn) { m.onBeforeCompile = function (sh) { for (var k in U) sh.uniforms[k] = U[k]; sh.uniforms.tNoise = { value: R.noise }; sh.uniforms.uWetW = R.wet; R.light(sh); fn(sh); }; m.customProgramCacheKey = function () { return 'tww-' + key; }; return m; }
   var DIRT = ['float gw = 0.0;'].join('\n');
 
   // ---------------------------------------------------------------- buildings and props
   Mt.world = function (o) {
-    o = o || {}; return wire(std(o.mat), 'world' + (o.two ? 2 : 1), function (sh) {
+    o = o || {}; return wire(std(o.mat), 'world' + (o.held ? 2 : 1), function (sh) { if (o.glow) sh.uniforms.uGlowK = o.glow;   // (o.glow: a glow of its own; o.held: it moves, so its dirt goes by its own tiles, not by where it is)
       sh.vertexShader = 'attribute vec4 _mat; attribute vec4 _tint; varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat * 255.0; vTint = _tint; vTile = uv * 32.0; vNw = normalize( mat3( modelMatrix ) * normal );');
       sh.fragmentShader = 'varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + HEAD + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', ['float lay = floor( vMat.x + 0.5 ), wAO = vTint.a; vec3 tx = lin( texture( tAlb, vec3( vTile, lay ) ).rgb ); vec3 nr = texture( tNR, vec3( vTile, lay ) ).rgb;',
-          ' vec4 nz = texture2D( tNoise, vWp.xz * 0.045 + vWp.y * 0.031 ); vec4 nz2 = texture2D( tNoise, vWp.zy * 0.13 + vWp.x * 0.09 );',
+          ' ' + (o.held ? 'vec4 nz = texture2D( tNoise, vTile * 0.21 ); vec4 nz2 = texture2D( tNoise, vTile * 0.47 + 0.3 );' : 'vec4 nz = texture2D( tNoise, vWp.xz * 0.045 + vWp.y * 0.031 ); vec4 nz2 = texture2D( tNoise, vWp.zy * 0.13 + vWp.x * 0.09 );'),
           ' vec3 tn = vTint.rgb * vTint.rgb * 4.0; tx *= tn; float grime = clamp( ( 1.0 - wAO ) * 1.1 + ( nz.r - 0.5 ) * 0.7, 0.0, 1.0 ); tx *= mix( vec3( 1.0 ), vec3( 0.50, 0.45, 0.40 ), grime * 0.75 ); tx *= 0.82 + 0.36 * nz2.g;',
           ' float wet = clamp( max( vMat.y / 255.0, uWetW * smoothstep( -0.4, 0.6, vNw.y ) ), 0.0, 1.0 ), pud = wet * smoothstep( 0.55, 0.75, nz.g + 0.14 * wet ) * smoothstep( 0.9, 0.99, vNw.y ); tx *= mix( 1.0, 0.52, wet * ( 0.6 + 0.4 * nz2.r ) );',
           ' diffuseColor.rgb = tx;'].join('\n'))
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( nr.b * mix( 1.0, 0.45, wet ), 0.06, 1.0 ); roughnessFactor = mix( roughnessFactor, 0.07, pud );')
-        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = lay > 15.5 && lay < 18.5 ? 0.35 * ( 1.0 - grime ) : 0.0;')
+        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = lay > 15.5 && lay < 17.5 ? 0.42 * ( 1.0 - grime ) : 0.0;')
         .replace('#include <normal_fragment_maps>', 'normal = bumped( normal, - vViewPosition, vTile, ( nr.rg * 2.0 - 1.0 ) * ( 1.0 - pud ) * 1.1 );')
         .replace('#include <emissivemap_fragment>', 'float gl = vMat.z / 255.0; totalEmissiveRadiance += tn * gl * gl * 9.0 * uGlowK;')
         .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= wAO; reflectedLight.indirectSpecular *= wAO; reflectedLight.directDiffuse *= 0.35 + 0.65 * wAO; reflectedLight.directSpecular *= wAO;');

@@ -100,7 +100,7 @@ CAST = {
     'drengr':  who('Adults/Male_Adult_16', [WEATHER], [], []),
     'thrym':   who('Adults/Male_Adult_05', [frost((132, 150, 160))], [frost((120, 138, 150))], [grey(1, (196, 206, 212))]),
     'busla':   who('Adults/Female_Adult_12', [frost((138, 148, 162))], [frost((126, 138, 152))], [grey(1, (120, 132, 150))]),
-    'jotun':   who('Adults/Male_Adult_15', [frost((98, 116, 128), .9)], [frost((92, 108, 120), .95)], skip=['opacity'], scale=1.0),
+    'jotun':   who('Adults/Male_Adult_15', [frost((190, 206, 214), .95)], [frost((180, 198, 208), .97)], skip=['opacity'], scale=1.0),
     'jotunb':  who('Professions/Sports_Male_02', [frost((112, 122, 126), .9)], [frost((104, 114, 120), .95)], skip=['opacity'], scale=1.0),
     'draug':   who('Adults/Male_Adult_14', [frost((104, 122, 104), .85, (30, 44, 38)), grime(.6, 9, (26, 34, 26))], [frost((98, 116, 100), .9, (30, 44, 38)), grime(.6, 8, (26, 34, 26))], skip=['opacity']),
     'draugb':  who('Adults/Male_Adult_20', [frost((116, 126, 116), .85, (30, 44, 40)), grime(.6, 3, (24, 30, 26))], [frost((104, 116, 106), .9, (30, 44, 40)), grime(.6, 4, (24, 30, 26))], skip=['opacity']),
