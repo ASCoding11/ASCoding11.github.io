@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 8;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 9;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -195,6 +195,27 @@
     });
   }
 
+  // the front of the list that runs from a to b (its left and right end, seen from outside): { f, t: its tile's key }, or null
+  S.near = function (a, b) {
+    if (!tiles) return null; var x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]), i = Math.floor(x / 256), j = Math.floor(z / 256), best = 2.5, r = null, p, q, k;
+    for (p = -1; p < 2; p++) for (q = -1; q < 2; q++) { k = (i + p) + '_' + (j + q); if (!tiles[k]) continue; var mx = x - (i + p) * 256 - 128, mz = z - (j + q) * 256 - 128; if (Math.abs(mx) > 150 || Math.abs(mz) > 150) continue; for (var F = tiles[k].f, m = 0; m < F.length; m++) { var f = F[m], ax = f.x - mx, az = f.z - mz; if (ax > 2.5 || ax < -2.5 || az > 2.5 || az < -2.5) continue; var d = Math.sqrt(ax * ax + az * az) + Math.abs(f.L - L) * 0.5; if (d < best) { best = d; r = { f: f, t: k }; } } }
+    return r;
+  };
+  // The same for the old houses (V.ROWS, villagehouse.js): they leave their street floor open, and it is put back here as a wall of the tile, V.G metres high, in one of
+  // the places that the buildings taken out have left in the list of walls (all noughts). So it is a shopfront like any other: glass, goods, gate, lights, bullet holes.
+  var BRICK = { red: 0, orange: 1, deep: 2, pink: 3, buff: 4, tan: 4, brown: 6, lime: 7, white: 7, cream: 7, grey: 5, dark: 2 };
+  function houses(t, D, A, W, I, U, B) {
+    var V = RP.Villages; if (!V || !V.realShops) return; var w = 0, n = B.length / 32, has = {}; t.fronts.forEach(function (f) { has[f.id] = 1; });
+    V.realShops().forEach(function (h) {
+      if (h.t !== t.k || has[h.f.id]) return; while (w < n && (I[w * 16] || I[w * 16 + 1] || I[w * 16 + 2] || I[w * 16 + 3] || U[w * 16 + 13])) w++; if (w >= n) { console.warn('shops: no wall left for ' + h.r[0]); return; }
+      var ox = t.x0 + 128, oz = t.z0 + 128, f = h.f, L = Math.hypot(h.b[0] - h.a[0], h.b[1] - h.a[1]), dx = (h.b[0] - h.a[0]) / L, dz = (h.b[1] - h.a[1]) / L, a = w * 16, e = w * 32, g = Math.round(V.G * 64), sd = Math.floor(rnd(f.id, 91) * 255);
+      I[a] = Math.round((h.b[0] - ox) * 64); I[a + 1] = Math.round((h.b[1] - oz) * 64); I[a + 2] = Math.round((h.a[0] - ox) * 64); I[a + 3] = Math.round((h.a[1] - oz) * 64); U[a + 5] = U[a + 6] = U[a + 7] = g; U[a + 13] = Math.round(L * 64);
+      B[e + 17] = BRICK[h.r[5]] || 0; B[e + 18] = sd; B[e + 19] = 128; B[e + 20] = 60; B[e + 21] = Math.round(V.G * 10); B[e + 22] = 1; B[e + 23] = 1 | 128; B[e + 29] = 3; B[e + 31] = sd ^ 85;   // (128 in 19: no scaffold)
+      A[w * 2] = f.base; A[w * 2 + 1] = f.nc; W[w] = t.fronts.length;
+      t.fronts.push({ x: h.a[0] - ox, z: h.a[1] - oz, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: V.G, H: h.r[4], b: 0, si: 0, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: f.ups, id: f.id, wall: w, n: 1, house: true }); w++;
+    });
+  }
+
   // ------------------------------------------------------------------ a tile's walls and their fronts
   S.tile = function (t) {
     if (!t.walls) return; var g = t.walls.geometry, B = t.wallBuf, n = B.byteLength / 32, A = new Float32Array(n * 2), I = new Int16Array(B), U16 = new Uint16Array(B), U8 = new Uint8Array(B), D = tiles && tiles[t.k], i, j; t.shopWall = null; t.fronts = [];
@@ -207,7 +228,7 @@
         for (k = i; k < j; k++) { A[k * 2] = f.base; A[k * 2 + 1] = U8[k * 32 + 23] & 128 ? f.nc : 0; W[k] = t.fronts.length; } t.fronts.push(o);
       }
     }
-    if (D) hand(t, D);
+    if (D) { hand(t, D); houses(t, D, A, t.shopWall, I, U16, U8); }
     g.setAttribute('aShop', new T.InstancedBufferAttribute(A, 2));
   };
   S.init = function () { RP.City.on('tile', S.tile); };   // (before anything else that listens for tiles)
