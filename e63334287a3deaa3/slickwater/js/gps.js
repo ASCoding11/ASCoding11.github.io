@@ -81,7 +81,7 @@
     if (!g) { if (S.way) drop(); S.left = 0; forId = null; return; }
     var far = Math.hypot(g.x - at.x, g.z - at.z), id = g.mark ? g.mark.id : 'obj', w = S.way;
     if (forId !== id) { forId = id; askT = 0; drop(); w = null; }
-    if (far < (car ? 24 : 34)) { drop(); S.left = far; return; }
+    if (far < (car ? 24 : 34) || car && p.vehicle.ty.water) { drop(); S.left = far; return; }
     var off = w ? follow(w, at.x, at.z) : 0; offT = w && off > (car ? 26 : 45) ? offT + dt : 0;
     var moved = w && Math.hypot(w.to.x - g.x, w.to.z - g.z) > 14;
     if (askT <= 0 && (!w || moved || offT > 0.5 || (car !== wasCar && w.foot === car))) { askT = moved ? 1.6 : 2.2; offT = 0; idx = 0; drawn = -1; S.way = w = S.find(at.x, at.z, g.x, g.z, !car); if (w) follow(w, at.x, at.z); }
@@ -130,7 +130,7 @@
   // ------------------------------------------------------------------ where you are
   var hereT = 0;
   function where(dt) {
-    if ((hereT -= dt) > 0) return; hereT = 0.4; var p = G.player.pos, a = clean(RP.Roads.name(p.x, p.z)), b = S.zone(p.x, p.z), wet = RP.City.kind(p.x, p.z) === 255; if (wet && !RP.Roads.deck(p.x, p.z, p.y + 1)) a = '';
+    if ((hereT -= dt) > 0) return; hereT = 0.4; var p = G.player.pos, a = S.nice(clean(RP.Roads.name(p.x, p.z))), b = S.zone(p.x, p.z), wet = RP.City.kind(p.x, p.z) === 255; if (wet && !RP.Roads.deck(p.x, p.z, p.y + 1)) a = '';
     if (a !== S.street) { S.street = a; RP.emit('street', a); } if (b !== S.district) { S.district = b; RP.emit('district', b); }
   }
   RP.sys.add('gps', { order: 89, init: build, start: function () { drop(); forId = null; hereT = askT = 0; }, clear: function () { drop(); S.goal = null; S.street = S.district = ''; if (chev) chev.visible = spot.visible = false; },

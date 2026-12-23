@@ -320,6 +320,8 @@
   };
 
   // ------------------------------------------------------------------ phone buttons
+  // could you change over to the other of the two right now? (RP.Switch says no by itself; this is only for what is offered)
+  H.maySwap = function () { var S = RP.Switch, p = RP.G.player, w; if (!S || !S.ask || !p || !p.alive || S.busy || RP.Alert.level > 0) return false; w = p.who === 'mara' ? 'jonah' : 'mara'; return !RP.Run.cur || !!(S.may && (S.mate && S.mate.who === w || RP.Talk.as && RP.Talk.as[w])); };
   H.buildTouch = function () {
     document.querySelectorAll('#touch [data-ic]').forEach(function (b) { b.innerHTML = H.icon(b.getAttribute('data-ic')) + (b.getAttribute('data-word') ? '<i>' + b.getAttribute('data-word') + '</i>' : ''); });
     var e = H.el, w = $('tWheel'); w.appendChild(e.wIcon); w.appendChild(e.wAmmo); w.appendChild(e.wLoad); $('tThrow').appendChild(e.wThrowN);
@@ -329,7 +331,7 @@
       var t = ev.changedTouches[0], r = e.objective.getBoundingClientRect();
       if (t.clientX > r.left && t.clientX < r.right && t.clientY > r.top - 8 && t.clientY < r.bottom + 8) { H.obj.hintT = 6; cls(e.objective, 'calm', false); }
     }, { passive: true });
-    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire', 'tWheel'].forEach(function (id) { H.tb[id] = $(id); });
+    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire', 'tWheel', 'tSwitch'].forEach(function (id) { H.tb[id] = $(id); });
   };
   // the one contextual button: what it would do is written on it
   function useButton(act, text) {
@@ -379,7 +381,7 @@
     // ---- prompts
     if (RP.touch) {
       if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');
-      cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover');
+      cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover'); cls(H.tb.tSwitch, 'hide', !H.maySwap());
     } else {
       var pr = '';
       if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
@@ -433,7 +435,7 @@
   }
   // beside the map: the next turn and how far, else the street you came into
   function beside(p, dt) {
-    var S = RP.Gps, n = p.vehicle && S.way && S.next, w = H.el.way, dir, far; if (H.hereT > 0) H.hereT -= dt; if (H.cashT > 0) H.cashT -= dt; if (H.cashT0 > 0) H.cashT0 -= dt; cls(H.el.purse, 'on', H.cashT > 0); cls(H.el.purse.children[1], 'on', H.cashT0 > 0);
+    var S = RP.Gps, n = p.vehicle && !p.vehicle.ty.water && S.way && S.next, w = H.el.way, dir, far; if (H.hereT > 0) H.hereT -= dt; if (H.cashT > 0) H.cashT -= dt; if (H.cashT0 > 0) H.cashT0 -= dt; cls(H.el.purse, 'on', H.cashT > 0); cls(H.el.purse.children[1], 'on', H.cashT0 > 0);
     var end = p.vehicle && S.way && !n; if (n || end) { dir = n ? n.d > 900 ? 'straight' : n.dir : 'goal'; far = H.dist(n ? n.d : S.left); var key = dir + far + (n && n.name); if (H._way !== key) { H._way = key; if (w._d !== dir) { w._d = dir; w.children[0].innerHTML = RP.Icons.svg(dir); } txt(w.children[1], far); txt(w.children[2], n ? n.name || '' : ''); } cls(w, 'near', n && n.d < 60); }
     cls(w, 'on', n || end); cls(H.el.here, 'on', H.hereT > 0 && p.alive);
   }

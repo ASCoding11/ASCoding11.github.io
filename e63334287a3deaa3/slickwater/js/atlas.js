@@ -19,7 +19,7 @@
   A.CLAY = CLAY;
   // the colours of the lines, and whether the letter on them is dark
   var LINE = [['#d8433a'], ['#1f9a50'], ['#a95abf'], ['#3a78dc'], ['#ee7d2b', 1], ['#f0c33a', 1], ['#a06f3e'], ['#a6adb1', 1], ['#767f84'], ['#79bb48', 1]], OF = { 1: 0, 2: 0, 3: 0, 4: 1, 5: 1, 6: 1, 7: 2, A: 3, C: 3, E: 3, B: 4, D: 4, F: 4, M: 4, N: 5, Q: 5, R: 5, W: 5, J: 6, Z: 6, L: 7, S: 8, G: 9 };
-  var SORT = { t: ['tower', 'Tower'], c: ['church', 'Place of worship'], m: ['museum', 'Museum'], e: ['stage', 'Stage and show'], s: ['shop', 'Shop'], f: ['food', 'Food and drink'], g: ['bank', 'Public building'], h: ['home', 'Homes'], k: ['book', 'Library or school'], r: ['subway', 'Station'], l: ['bed', 'Hotel'], o: ['bank', 'Old building'], p: ['tree', 'Park or square'], w: ['tower', 'Offices'], x: ['pin', 'Place'], n: ['pin', 'Neighborhood'], a: ['way', 'Street'], b: ['way', 'Corner'], u: ['subway', 'Subway stop'], y: ['shut', 'Shut'] };
+  var SORT = { t: ['tower', 'Tower'], c: ['church', 'Place of worship'], m: ['museum', 'Museum'], e: ['stage', 'Stage and show'], s: ['shop', 'Shop'], f: ['food', 'Food and drink'], g: ['bank', 'Public building'], h: ['home', 'Homes'], k: ['book', 'Library or school'], r: ['subway', 'Station'], l: ['bed', 'Hotel'], o: ['bank', 'Old building'], p: ['tree', 'Park or square'], w: ['tower', 'Offices'], x: ['pin', 'Place'], n: ['pin', 'Neighborhood'], a: ['way', 'Street'], b: ['way', 'Corner'], u: ['subway', 'Subway stop'], y: ['shut', 'Shut'], z: ['boat', 'Boat'] };
   A.icon = function (q) { return (SORT[q.sort] || SORT.x)[0]; }; A.what = function (q) { return t((SORT[q.sort] || SORT.x)[1]); };
 
   // ------------------------------------------------------------------ reading it
@@ -33,6 +33,7 @@
       D.sub = d.sub.map(function (q) { var p = new Path2D(); q[1].forEach(function (a) { ring(p, a); }); return [LINE[q[0]][0], p]; });
       var have = {}; d.places.forEach(function (q) { have[q[0]] = 1; A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6] }); });
       for (var id in RP.PLACES) if (!have[id]) A.add({ key: id, sort: 'x', name: RP.PLACES[id].name, x: RP.PLACES[id].x, z: RP.PLACES[id].z, tier: 1 });
+      if (RP.Boats) (RP.Boats.AT || []).forEach(function (b, i) { A.add({ key: 'boat' + i, sort: 'z', name: 'Speedboat', line: 'Tied up with a knot anybody could undo.', x: b[0], z: b[1], tier: 1 }); });
       A.places.sort(function (a, b) { return a.tier - b.tier; }); chains(); A.ready = true; if (RP.Map && RP.Map.redraw) RP.Map.redraw(); return A;
     }).catch(function (e) { job = null; throw e; }));
   };
