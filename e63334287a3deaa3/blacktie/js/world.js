@@ -281,7 +281,7 @@
       if (yy < hh) { hitT = tt0; break; }
       prevT = tt0; tt0 += Math.max(0.4, (yy - hh) * 0.6);
     }
-    var res = _res;
+    var res = _res[_ri = (_ri + 1) & 63];
     if (hitT >= 0) {
       var a = prevT, c = hitT;
       for (var it = 0; it < 8; it++) { var m = (a + c) / 2; if (oy + dy * m < W.terrainH(ox + dx * m, oz + dz * m)) c = m; else a = m; }
@@ -304,7 +304,9 @@
     res.x = ox + dx * res.t; res.y = oy + dy * res.t; res.z = oz + dz * res.t;
     return res;
   };
-  var _res = {};
+  // (64 results in turn: whoever holds one may cast more rays before they are done with it. With a single one, a round that struck
+  // a car was forgotten whenever its own dust or sound looked for the sun or a wall in between)
+  var _res = [], _ri = 0; for (var _r = 0; _r < 64; _r++) _res.push({});
   // clear line between two points (sight lines)
   W.los = function (ax, ay, az, bx, by, bz) {
     var dx = bx - ax, dy = by - ay, dz = bz - az, L = Math.sqrt(dx * dx + dy * dy + dz * dz);

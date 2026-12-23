@@ -34,7 +34,7 @@
     go: [5, 8], rest: { easy: [5, 8], normal: [2.4, 4.4], hard: [1, 2.6] },
     again: { easy: [14, 20], normal: [8, 13], hard: [5, 9] },        // after one is lost, the next
     start: 5.5,                                                      // from your setting off: no shots and no blows for that long
-    gun: { to: 44, best: 15, at: 2, burst: [4, 6], pause: [0.7, 1.25], pace: { easy: 1.35, normal: 1, hard: 0.85 }, out: [2.6, 4.6], rest: [0.8, 1.7], heat: 0.42, hit: 0.62, head: 0.28, dmg: { easy: 0.35, normal: 0.5, hard: 0.62 } },
+    gun: { to: 44, best: 15, at: 2, burst: [4, 6], pause: [0.7, 1.25], pace: { easy: 1.35, normal: 1, hard: 0.85 }, out: [2.6, 4.6], rest: [0.8, 1.7], heat: 0.42, hit: 0.32, head: 0.28, dmg: { easy: 0.26, normal: 0.34, hard: 0.48 } },
     lost: { far: 125, out: 70, t: 3.5 }                              // left so far behind, or so far and unseen for so long: put back nearer
   };
   function level() { var d = RP.settings.difficulty; return d === 'hard' || d === 'easy' ? d : 'normal'; }

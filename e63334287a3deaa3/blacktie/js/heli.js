@@ -3,8 +3,10 @@
  *   orbit  while you are on foot: it circles about 34 m out, its open left door towards you
  *   pace   while you drive the coast road: it keeps level with the car, out over the sea; through a tunnel it goes
  *          round and waits at the far end
- *   run    a gun run, every ten seconds or so on the open road: it gets ahead, turns, and walks its nose gun down the
- *          road at you. The line of dust shows where: be in the other lane when it reaches you
+ *   meet   the chase's first sight of it: over the road beyond a tunnel, nose to its mouth, and it opens up as you come out
+ *   run    a gun run, the first as soon as it is with you, then every six to nine seconds of open road: it gets ahead, turns,
+ *          and walks its nose gun down the road at you. The line of dust follows you until it is about 14 m off, then keeps
+ *          its course: swerve then, and it goes past
  *   out    the alert has fallen below 3; down: shot down
  * It flies by thrust: it can only speed up, slow down or turn by leaning, so its tilt always fits what it does.
  * Its door gunner is a man you can shoot out of the door (it keeps coming, with the nose gun only). Shot to pieces it
@@ -15,13 +17,15 @@
   var T = THREE, M = RP.M, W = RP.W, H = RP.Heli = { h: null, wait: 0 }, UP = new T.Vector3(0, 1, 0);
   var TN = H.TUNE = {
     hp: 520, gunner: 95, after: 7, again: 45,   // its health and its gunner's; seconds at alert 4 until it comes, and after a loss
-    pace: { ahead: [29, 47], out: [18, 25], up: [2.5, 6.5], time: [8, 12] },   // metres ahead of the car, out from the road, above it; seconds between gun runs
-    run: { from: 48, fast: 19, slow: 8.5, follow: 1.2, gap: 0.075 },   // where the line of fire starts, how fast it comes and (near you) goes past, how fast it moves across after you (m/s), seconds between rounds
+    pace: { ahead: [29, 47], out: [18, 25], up: [2.5, 6.5], time: [5.5, 8.5] },   // metres ahead of the car, out from the road, above it; seconds between gun runs
+    run: { from: 48, fast: 19, slow: 8.5, follow: 1.5, hold: 14, gap: 0.075, room: 7.5 },   // where the line of fire starts, how fast it comes and (near you) goes past, how fast it moves across after you (m/s) and from where on it no longer does; seconds between rounds; seconds of open road it wants ahead
+    meet: 76,   // metres beyond the tunnel's mouth
     orbit: { r: 34, up: 24, turn: 0.24 }
   };
-  var GUN = { name: 'Door gun', dmg: 9, range: [90, 220], minFrac: 0.6, snd: 'mg', cat: 'rifle' }, NOSE = { name: 'Nose gun', dmg: 10, range: [120, 260], minFrac: 0.7, snd: 'mg', cat: 'rifle' };
+  var GUN = { name: 'Door gun', dmg: 9, range: [90, 220], minFrac: 0.6, snd: 'mg', cat: 'rifle' }, NOSE = { name: 'Nose gun', dmg: 8, range: [120, 260], minFrac: 0.7, snd: 'mg', cat: 'rifle' };
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function hard() { return { easy: 1.5, normal: 1, hard: 0.75 }[RP.settings.difficulty] || 1; }
+  function rest() { var P = TN.pace.time; return rnd(P[0], P[1]) * ({ easy: 1.4, hard: 0.8 }[RP.settings.difficulty] || 1); }
 
   // ==================================================================================== the machine
   // A shell drawn through cross-sections from the nose to the tail: [z, middle height, half width, height above and below
@@ -130,17 +134,23 @@
   function road(p) { var c = p.vehicle; if (!c || c.ty.water || !RP.Pursuit.road()) return null; var u = RP.Pursuit.you(); return u.off < 11 ? u : null; }
   var TUNNELS = [[292, 350], [1144, 1196]];
   function under(s) { for (var i = 0; i < 2; i++) if (s > TUNNELS[i][0] && s < TUNNELS[i][1]) return TUNNELS[i]; return null; }
-  function spawn(p) {
+  function spawn(p, at) {
     var g = build(), K = kit(), u = road(p), o = {}, pos;
-    if (u) { RP.Pursuit.road().at(u.s + u.dir * 170, 200, o); pos = new T.Vector3(o.x, o.y + 26, o.z); } else pos = new T.Vector3(p.pos.x + 40, p.pos.y + 60, p.pos.z + 220);   // from over the sea
+    if (at != null) { RP.Pursuit.road().at(at, 34, o); pos = new T.Vector3(o.x, o.y + 6, o.z); } else if (u) { RP.Pursuit.road().at(u.s + u.dir * 170, 200, o); pos = new T.Vector3(o.x, o.y + 26, o.z); } else pos = new T.Vector3(p.pos.x + 40, p.pos.y + 60, p.pos.z + 220);   // from over the sea
     var h = H.h = { g: g, cone: new T.Mesh(K.cone, K.M.cone), pos: pos, vel: new T.Vector3(p.pos.x - pos.x, 0, p.pos.z - pos.z).setLength(30), ac: new T.Vector3(), up: new T.Vector3(0, 1, 0), yaw: 0, yr: 0, q: new T.Quaternion(), pq: new T.Quaternion(), ppos: pos.clone(), ang: Math.random() * 6.28, dirn: Math.random() < 0.5 ? 1 : -1,
-      hp: TN.hp, maxHp: TN.hp, state: 'in', t: 0, T: rnd(0, 9), fireT: 3.4, burst: 0, tell: 0, flipT: 6, runT: rnd.apply(null, TN.pace.time), rot: 0, rev: 42, kick: 0 };
+      hp: TN.hp, maxHp: TN.hp, state: 'in', t: 0, T: rnd(0, 9), fireT: 3.4, burst: 0, tell: 0, flipT: 6, runT: 0.3, rot: 0, rev: 42, kick: 0 };
     h.yaw = Math.atan2(h.vel.x, h.vel.z); attitude(h); h.pq.copy(h.q); g.position.copy(pos); g.quaternion.copy(h.q); RP.R.scene.add(g); RP.R.scene.add(h.cone); h.cone.visible = false;
     h.pilot = RP.Chars.spawn('marksman'); h.man = RP.Chars.spawn('elite'); h.gun = RP.Weapons.model('mauler'); h.man.hold(h.gun); h.manHp = TN.gunner * RP.diff().hp;
     [h.pilot, h.man].forEach(function (a) { RP.R.scene.add(a.root); a.root.rotation.order = 'YXZ'; a.playFull('sitIdle', { fade: 0, loop: true, hold: true }); a.airborne = true; });
     h.ent = { heli: true, pos: pos, team: 'guard', alive: true, radius: 3, actor: null, hitMat: 'metal', hitSphere: { c: pos, r: 2.4 }, takeDamage: function (amt, info) { hurt(h, amt, info || {}); } };
-    RP.G.ents.push(h.ent); RP.emit('sub', 'Radio: Air unit inbound. Keep them pinned.', 3);
+    RP.G.ents.push(h.ent); if (at == null) RP.emit('sub', 'Radio: Air unit inbound. Keep them pinned.', 3); return h;
   }
+  // it is there already when you come out of the tunnel you are driving into (the chase's first one)
+  H.meet = function () {
+    var p = RP.G.player, u = p && road(p), t = u && under(u.s + u.dir * 20); if (H.h || !t || H.wait < 0) return;
+    var out = u.dir > 0 ? t[1] : t[0], h = spawn(p, out + u.dir * TN.meet); h.state = 'meet'; h.mouth = out; h.at = out + u.dir * TN.meet; h.vel.setLength(6);
+    RP.emit('sub', 'Radio: Air unit in position. They are in the tunnel now.', 3);
+  };
   var _a = new T.Vector3(), _b = new T.Vector3(), _c = new T.Vector3(), _q1 = new T.Quaternion();
   function hurt(h, amt, info) {
     if (!h.ent.alive) return;
@@ -184,25 +194,30 @@
     var R = RP.Pursuit.road(), P = TN.pace, s = u.s + u.dir * wave(h, P.ahead, 0.31, 0), t = under(u.s), v = u.v; if (t) { s = u.dir > 0 ? t[1] + 26 : t[0] - 26; v = 0; }
     s = M.clamp(s, R.s0 + 5, R.s1 - 5); R.at(s, wave(h, P.out, 0.43, 1.7), _o); _to.set(_o.x, _o.y + wave(h, P.up, 0.57, 4), _o.z); _tv.set(Math.sin(_o.h) * v, 0, Math.cos(_o.h) * v); fly(h, dt, 0.8, 9, 8);
     var on = Math.atan2(h.vel.x, h.vel.z), want = toYou(h, p) - Math.PI / 2, sp = Math.hypot(h.vel.x, h.vel.z); turn(h, sp > 9 ? on + M.clamp(M.wrap(want - on), -0.7, 0.7) : want, dt);   // (its door towards you, as far as it can fly crabwise)
-    if (!t && h.state === 'pace') h.runT -= dt; if (h.runT <= 0 && clearRoad(u)) { h.state = 'run'; h.t = 0; h.run = { ph: 0, t: 0, d: TN.run.from, n: 0, shot: 0 }; h.burst = h.tell = 0; RP.emit('sub', 'Radio: Air unit, lining up on the road. Stand clear!', 3); }
+    if (!t && h.state === 'pace') h.runT -= dt; if (h.runT <= 0 && clearRoad(u)) { attack(h, u, 0); RP.emit('sub', 'Radio: Air unit, lining up on the road. Stand clear!', 3); }
+  }
+  function attack(h, u, ph) { h.state = 'run'; h.t = 0; h.run = { ph: ph, t: 0, d: TN.run.from, n: u.n, shot: 0 }; h.burst = h.tell = 0; }
+  function meet(h, p, u, dt) {
+    var R = RP.Pursuit.road(); R.at(h.at, 3.5, _o); _to.set(_o.x, _o.y + 10 + Math.sin(h.T * 0.9) * 0.4, _o.z); _tv.set(0, 0, 0); fly(h, dt, 0.9, 8, 8); R.at(h.mouth, 0, _o); turn(h, Math.atan2(_o.x - h.pos.x, _o.z - h.pos.z), dt);
+    if (!u || h.t > 14) h.state = 'pace'; else if (u.dir * (h.mouth - u.s) < 6) attack(h, u, 1);   // (or you are not coming)
   }
   // is there open road enough ahead of you for a gun run: no tunnel, no hairpins, not the end of it?
   function clearRoad(u) {
-    var R = RP.Pursuit.road(), h0 = null; if (Math.abs(u.v) < 9 || RP.RoadBlock.ahead() < 230) return false;
-    for (var d = 0; d <= 200; d += 20) { var s = u.s + u.dir * d; if (s < R.s0 + 10 || s > Math.min(R.s1, 1440) || under(s)) return false; R.at(s, 0, _o); if (h0 == null) h0 = _o.h; else if (Math.abs(M.wrap(_o.h - h0)) > 1.25) return false; }
+    var R = RP.Pursuit.road(), h0 = null, need = Math.max(110, Math.abs(u.v) * TN.run.room); if (Math.abs(u.v) < 9 || RP.RoadBlock.ahead() < need) return false;
+    for (var d = 0; d <= need; d += 20) { var s = u.s + u.dir * d; if (s < R.s0 + 10 || s > Math.min(R.s1, 1440) || under(s)) return false; R.at(s, 0, _o); if (h0 == null) h0 = _o.h; else if (Math.abs(M.wrap(_o.h - h0)) > 1.25) return false; }
     return true;
   }
   var _mz = new T.Vector3(), _d = new T.Vector3(), _w = {};
   function run(h, p, u, dt) {
     var R = RP.Pursuit.road(), r = h.run, Q = TN.run; r.t += dt;
-    if (r.ph === 2 || under(u.s + u.dir * 20)) {   // breaking off, out over the sea
+    if (r.ph === 2 || under(u.s + u.dir * 20) && !under(u.s) || RP.RoadBlock.ahead() < 55) {   // breaking off, out over the sea
       if (r.ph < 2) { r.ph = 2; r.t = 0; } R.at(M.clamp(u.s + u.dir * 20, R.s0 + 5, R.s1 - 5), 46, _o); _to.set(_o.x, _o.y + 19, _o.z); _tv.set(Math.sin(_o.h) * u.v, 0, Math.cos(_o.h) * u.v); fly(h, dt, 0.8, 9, 10); turn(h, Math.atan2(h.vel.x, h.vel.z), dt);
-      if (r.t > 2.2) { h.state = 'pace'; h.runT = rnd.apply(null, TN.pace.time); h.fireT = 1.6; } return;
+      if (r.t > 2.2) { h.state = 'pace'; h.runT = rest(); h.fireT = 1.6; } return;
     }
     // ahead of you and round to face you, then in over the road while its fire comes down it
     var far = r.ph ? Math.max(12, 62 - r.t * 13) : 70, n = r.ph ? 5 : 14, up = r.ph ? 11.5 : 13; R.at(M.clamp(u.s + u.dir * far, R.s0 + 5, R.s1 - 5), n, _o); _to.set(_o.x, _o.y + up, _o.z); _tv.set(Math.sin(_o.h) * u.v, 0, Math.cos(_o.h) * u.v); fly(h, dt, r.ph ? 1 : 0.85, 11, 9); turn(h, toYou(h, p), dt);
     if (!r.ph) { var ahead = u.dir * (RP.Pursuit.road().where(h.pos, null, _w).s - u.s); var gain = u.dir * (h.vel.x * Math.sin(u.h) + h.vel.z * Math.cos(u.h) - u.v); if (ahead > 48 && gain < 7 && Math.abs(M.wrap(toYou(h, p) - h.yaw)) < 0.5) { r.ph = 1; r.t = 0; r.n = u.n; r.d = Q.from; } else if (r.t > 7) { r.ph = 2; r.t = 0; } return; }
-    r.d -= (r.d > 11 ? Q.fast : Q.slow) * dt; if (r.d > 2) r.n = M.approach(r.n, u.n, Q.follow, dt); if (r.d < -5) { r.ph = 2; r.t = 0; return; }
+    r.d -= (r.d > 11 ? Q.fast : Q.slow) * dt; if (r.d > Q.hold) r.n = M.approach(r.n, u.n, Q.follow, dt); if (r.d < -5 || u.dir * (R.where(h.pos, null, _w).s - u.s) < 9) { r.ph = 2; r.t = 0; return; }   // (done, or it is over your head)
     r.shot -= dt; while (r.shot <= 0) {
       r.shot += Q.gap; R.at(u.s + u.dir * (r.d + rnd(-1.2, 1.2)), r.n + rnd(-0.45, 0.45), _o); _mz.set(-0.66, -0.92, 2.05).applyQuaternion(h.q).add(h.pos); _d.set(_o.x, _o.y + 0.05, _o.z).sub(_mz).normalize();
       RP.Combat.fire(h.ent, _mz.clone(), _d.clone(), NOSE, { spread: 0.25 * hard(), muzzle: _mz.clone() }); RP.FX.muzzle(_mz, _d, 2); RP.FX.strafe(_o.x, _o.y, _o.z); if (!(h.sndT > RP.G.time)) { h.sndT = RP.G.time + 0.07; RP.Audio.shot('mg', _mz.clone(), { by: h }); }
@@ -224,7 +239,8 @@
     var u = road(p);
     // while it flies beside the road it has its eyes on you, and tells the others
     if (u && (h.eyeT = (h.eyeT || 0) - dt) <= 0) { h.eyeT = 0.4; if (!under(u.s) && h.pos.distanceToSquared(p.pos) < 19600 && W.los(h.pos.x, h.pos.y - 1.5, h.pos.z, p.pos.x, p.pos.y + 1.4, p.pos.z)) RP.Alert.seen(p.pos); }
-    if (h.state === 'run' && u) run(h, p, u, dt);
+    if (h.state === 'meet') meet(h, p, u, dt);
+    else if (h.state === 'run' && u) run(h, p, u, dt);
     else {
       if (u) pace(h, p, u, dt); else orbit(h, p, dt);
       if (h.state === 'in' ? h.pos.distanceTo(_to) < 25 : h.state !== 'run') h.state = u ? 'pace' : 'orbit';

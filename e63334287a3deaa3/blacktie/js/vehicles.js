@@ -73,11 +73,11 @@
     v.box._cells = cellsOf(v.box); v.box.veh = v;
     // bullets on the bodywork: sparks, damage; a finished car smokes and its engine dies
     v.box.onHit = function (hit, dir, def, who, k) {
-      if (v.dead) return; var dm = (def && def.dmg || 10) * (k || 1); harm(v, dm * (v.ai && !v.driver ? 0.42 : 0.22), who || (v.driver ? null : RP.G.player));
+      if (v.dead) return; var dm = (def && def.dmg || 10) * (k || 1); harm(v, dm * (v.ai && !v.driver ? 0.42 : v.driver ? 0.11 : 0.22), who || (v.driver ? null : RP.G.player));
       if (v.traffic && RP.Traffic) RP.Traffic.hit(v, v.pos.clone().addScaledVector(dir || _a.set(0, 0, 1), -10));
       // through the glass (or over the side of an open car or the launch): the driver is hit too
       if (v.driver && v.driver.alive && hit && hit.y > v.pos.y + V.belt(v) && v.driver.takeDamage) {
-        v.driver.takeDamage(dm * 0.6, { from: who, dir: dir, bullet: true, region: 'torso', weapon: def, point: new T.Vector3(hit.x, hit.y, hit.z) });
+        v.driver.takeDamage(dm * 0.36, { from: who, dir: dir, bullet: true, region: 'torso', weapon: def, point: new T.Vector3(hit.x, hit.y, hit.z) });
       }
     };
     v.full = v.hp; V.list.push(v); return v;
