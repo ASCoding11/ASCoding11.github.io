@@ -1,0 +1,16 @@
+{
+  "kind": "fix",
+  "title": "Blitzline: more points, fewer interceptions",
+  "tags": ["Blitzline"],
+  "items": [
+    "More drives end in points: short games now average about 13 points, up from 10, and fewer go to overtime.",
+    "The computer intercepts about half as many of your throws, and its runners gain real yards now, so watch the run.",
+    "Kickoff touchbacks come out to the 35, like in the pros, and both teams start hurrying earlier before halftime."
+  ],
+  "es": {
+    "Blitzline: more points, fewer interceptions": "Blitzline: más puntos, menos intercepciones",
+    "More drives end in points: short games now average about 13 points, up from 10, and fewer go to overtime.": "Más ataques terminan en puntos: los partidos cortos ahora promedian unos 13 puntos, antes 10, y menos van a tiempo extra.",
+    "The computer intercepts about half as many of your throws, and its runners gain real yards now, so watch the run.": "La computadora intercepta más o menos la mitad de tus pases que antes, y sus corredores ahora sí ganan yardas, así que cuidado con la carrera.",
+    "Kickoff touchbacks come out to the 35, like in the pros, and both teams start hurrying earlier before halftime.": "Tras un touchback en la patada inicial, el balón sale en la yarda 35, como en la liga profesional, y los dos equipos se apuran antes del descanso."
+  }
+}
