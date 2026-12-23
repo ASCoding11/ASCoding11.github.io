@@ -84,6 +84,8 @@
       city/landmarks/midwest3
       city/landmarks/midwest4
       city/landmarks/midwest5
+      city/landmarks/plaza
+      city/landmarks/roofs
       city/screens-map
       city/landmarks/timessquare
       city/screens

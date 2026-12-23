@@ -178,10 +178,9 @@
       k.solid(368, -364, 82, 28.6, 0, 40); k.solid(406, -285, 47, 30.3, 0, 23); k.solid(424.6, -444, 28.6, 30.4, 0, 40); k.solid(485.4, -282.5, 13.3, 27.5, 0, 60); k.solid(537, -344.7, 29.7, 10.3, 0, 24); k.solid(537, -384.7, 29.7, 10.3, 0, 24);
     },
     detail: function (k) {
-      // 30 Rock's door on the plaza, the gilded figure over its fountain, the flags round the rink
+      // the tower's door on the plaza
       k.at(449.9, -364.3, PI / 2); k.face(-10, 0, 10, 0, 0, [0, 0, 20, 0, 20, 13, 0, 13], [[1.6, 0.1, 6, 0.1, 6, 9, 1.6, 9], [7.4, 0.1, 12.6, 0.1, 12.6, 9, 7.4, 9], [14, 0.1, 18.4, 0.1, 18.4, 9, 14, 9]], 'rockP', { off: 0.8, deep: -0.1, noFoot: true, fill: 'winBig' }); k.box(0, 0.9, 5.4, 0.3, 9.4, 12.2, 'gold');
-      k.box(0, 14, 20, 1.2, 0, 3.2, 'granite'); k.box(0, 15.6, 11, 2.2, 0, 0.7, 'granite'); k.flood = ['#ffe6b0', 1, 1, 0, 8]; k.lathe(0, 15.6, [[1.2, 0.7], [0.8, 1.6], [0, 1.7]], 8, 'granite'); k.tube([[-1.1, 2.0, 15.8], [-0.2, 2.6, 15.8], [0.9, 2.9, 15.8]], [0.3, 0.42, 0.36], 8, 'gold'); k.tube([[0.9, 2.9, 15.8], [1.3, 3.4, 15.9], [1.5, 3.8, 15.9]], [0.2, 0.26, 0.12], 7, 'gold'); k.tube([[0.9, 3, 15.8], [1.6, 3.6, 16], [2.2, 4.1, 16.2]], 0.1, 5, 'gold'); k.tube([[-1.1, 2, 15.8], [-2, 2.3, 16], [-2.7, 1.8, 16]], [0.22, 0.17, 0.09], 6, 'gold'); k.flood = null;
-      [[-19, 12, 38], [19, 12, 38]].forEach(function (r) { for (var z = r[1]; z <= r[2]; z += 3.2) { k.flagpole(r[0], 0.15, z, 9); flag(k, r[0], 7.4, z, (z * 7 + r[0]) | 0); } }); for (var x = -16; x < 17; x += 3.2) { k.flagpole(x, 0.15, 40, 9); flag(k, x, 7.4, 40, (x * 3) | 0); }
+      // (the rink, its flags and the gold figure are plaza.js)
     }
   });
   ['#8a1f27', '#1d3c78', '#b88d2c', '#1c5a3c', '#cbc7bc', '#a8521f'].forEach(function (c, i) { S('flag' + i, { kind: 0, tex: 'stucco', wall: c, rough: 0.8, grit: 0.2 }); });
