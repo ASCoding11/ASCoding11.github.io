@@ -137,6 +137,7 @@
     function after() { var f = S.last; if (!(P.can.chase && f && f.alive && S.lastT < 2.6 && f.flungT > 0 && f.c.distanceTo(P.cpos) > 6 && S.chain < 4)) return false; S.atk = null; S.buf = 0; chase(f); return true; }
     function fight(dt, on, hit) {
       if (P.held) { holding(dt, on, hit); return; } if (P.carry) { return; }
+      if (S.clapB > 0) S.clapB -= dt; if (S.atk && P.can.clap && hit('clap')) S.clapB = .5;   // asked for while a blow is still finishing: it comes next
       if (S.atk && !S.atk.go) { var a = S.atk; a.t += dt; if (!a.done && a.t >= a.hit) { a.done = true; strike(a); } if (a.t >= a.dur) S.atk = null; else if (hit('fire')) S.buf = .3; if (S.buf > 0) { S.buf -= dt; if (a.done && a.t > a.hit + .06) { if (after()) return; if (a.kind !== 'hay' && a.kind !== 'clap') { S.buf = 0; S.atk = null; punch(); } } } return; }
       if (S.chase || S.hard > .2) return;
       if (P.can.punch) {
@@ -145,7 +146,7 @@
         if (S.hay >= 0) { S.hay = Math.min(H.hayT * 1.3, S.hay + dt); if (S.hay > H.hayT * .9) { if (Math.random() < dt * 30) F.puff(P.cpos.x, P.cpos.y, P.cpos.z, 1, { s0: .3, s1: 1.3, col: [1, .95, .9], a: .4, life: .3 }); Cam.shake(dt * .5); } }
       }
       if (hit('aim') && P.can.grab) { var c = B.nearCar(P.cpos, 6.5), e = C.pick(P, 4.5, 1.2, function (f) { return f.stagT > 0 || f.light; }); if (e) grabFoe(e); else if (c) grabCar(c); else { GB.emit('noGrab'); } }
-      if (hit('clap') && P.can.clap && P.clapT <= 0) { P.clapT = H.clapCool; S.atk = { kind: 'clap', t: 0, hit: .24, dur: .5 }; blow('clapOpen', 'clapShut', .20, .05, .28); A().play('whoosh', { vol: .8, rate: .7 }); if (P.mode === 'fly') setMode('air'); }
+      if ((hit('clap') || S.clapB > 0) && P.can.clap && P.clapT <= 0) { S.clapB = 0; P.clapT = H.clapCool; S.atk = { kind: 'clap', t: 0, hit: .24, dur: .5 }; blow('clapOpen', 'clapShut', .20, .05, .28); A().play('whoosh', { vol: .8, rate: .7 }); if (P.mode === 'fly') setMode('air'); }
     }
     var KEY = ['airWindR', 'airHitR', 'airWindL', 'airHitL'];
     function punch() {

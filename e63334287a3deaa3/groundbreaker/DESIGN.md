@@ -23,9 +23,9 @@ Full daylight and clear colour; damage is a shock. Weight comes from distance, s
 | Who | What they do | How they look |
 | --- | --- | --- |
 | **Ines Castellan**, 17 | Jumps, then flies, then hits. Stubborn, quick, late for everything | Tomato-red hooded windbreaker with one cream band, plum trousers, mustard gloves, cream boots. The jacket tears through the story; there is always a dark long-sleeved shirt under it |
-| **Marisol Castellan, "Mainstay"**, 68 | The strongest person alive. Never hurries, never raises her voice | Bottle-green long coat, ivory front, brass trim, silver braid |
-| **Olu Adeyemi-Grant, "Stopgap"** | Drives the 14 bus. Can hold a bubble the size of a bus for nine seconds | Shirt, tie, yellow armband |
-| **Dot, "Doorstop"** | School cook. Once she stands still, nothing can move her | Apron, yellow armband |
+| **Marisol Castellan, "Mainstay"**, 68 | The strongest person alive. Never hurries, never raises her voice | Bottle-green jacket over ivory, brass belt, silver braid |
+| **Olu Adeyemi-Grant, "Stopgap"** | Drives the 14 bus. Can hold a bubble the size of a bus for nine seconds | Blue driver's overalls, yellow armband |
+| **Dot, "Doorstop"** | School cook. Once she stands still, nothing can move her | Rust hooded top, yellow armband |
 | **Wen, "Hush"** | Piano tuner. Takes the sound out of a place | Cardigan, yellow armband |
 | **Captain Ruth Adeyemi** | Fire service. Olu's aunt. Runs the scene, not the heroes | Turnout coat |
 | **The Tally** | Come to collect | Black, polite, faceless, the running total chalked on them |
