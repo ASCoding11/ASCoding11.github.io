@@ -37,3 +37,5 @@ After `paint.py` comes `python3 -B tools/city/lanes.py <ground cache> write` (ne
 - Covers on crossings get a patch (kind 19) or a square of concrete (kind 29) under them, and big junctions get a few covers more: our own, by chance from the place.
 - `lot()`: ground of the class "parking" gets bays and cars in two of three, in line with the nearest street, none in a mission's set (`RP.Sets.has`). The class is the City's, the arrangement ours.
 - Crossings on West St, 12 Av and 11 Av come from the same step as the others (`WIDE` in paint.py); a fifth number in `X` means a stop line. They are put where the lights and curbs are, not taken from a record of crossings.
+- Avenues (three lanes and more, and every street with bus or bike lanes) get trenches, square patches, now and then a steel plate (kind 34) and covers in a line: ours, by chance from the place.
+- `walks.py`: three pieces where the bike lane was moved behind its islands, with beige walking space (kind 35) and flexible posts beside it. Run it after `lanes.py`; it only changes those three. If paint.json is made anew it must run again.

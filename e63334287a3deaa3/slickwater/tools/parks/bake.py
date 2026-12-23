@@ -181,6 +181,8 @@ def main():
             H += [(m, 0, q) for q in polys(p) if q.area > 0.1]
         if c.get('grid'):                      # a hilly one: its ground in small pieces, so that it can follow
             e = c['grid']; C2 = [sg.box(x, z, x + e, z + e) for x in np.arange(x0, x1, e) for z in np.arange(z0, z1, e)]; H = [(m, y, r) for m, y, q in H for b in C2 if q.intersects(b) for r in polys(q.intersection(b)) if r.area > 0.03]
+        for x, z, r in c.get('rings', []):     # ... and cut along circles, where steps begin and end
+            D2 = sg.Point(x, z).buffer(r, 48); H = [(m, y, k) for m, y, q in H for h in ((q.intersection(D2), q.difference(D2)) if q.intersects(D2.exterior) else (q,)) for k in polys(h) if k.area > 0.03]
         def yat(x, z):
             pt = sg.Point(x, z)
             for g, y in reversed(lv):
