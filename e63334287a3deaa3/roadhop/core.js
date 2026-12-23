@@ -27,7 +27,11 @@
   function hash(s) { var h = 2166136261, i; s = String(s); for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function mod(a, n) { return a - Math.floor(a / n) * n; }
-  function diff(r) { return r <= 0 ? 0 : r / (r + 120); }        // 0 at the start, a half at row 120, never quite 1
+  // How hard row r is, 0 to never quite 1. Under the first rules it is a half at row 120. The second rules are the same
+  // up to row 10, then climb faster for the next 50 or so (a half at row 63) and level off sooner. Anything that doesn't ask for RULES gets the first ones: they
+  // are kept so that an online room with an older copy of the page in it, and a daily run made before, still agree.
+  var RULES = 2, LIFT = 90, TIGHT = 1.2;       // TIGHT: tiles off the spare room between vehicles, all of it by row 30
+  function diff(r, rules) { if (rules > 1 && r > 10) r += LIFT * (r - 10) / (r + 20); return r <= 0 ? 0 : r / (r + 120); }
 
   // ---------------- The course ----------------
   // What each world is made of: [kind, weight]. `own` is the idea only that world has (town: traffic lights, snow: ice
@@ -68,7 +72,7 @@
     o = o || {};
     this.seed = seed >>> 0; this.o = o;
     this.first = clamp(o.world | 0, 0, 4); this.one = !!o.one;     // one: stay in the first world all the way
-    this.finish = o.finish | 0;
+    this.finish = o.finish | 0; this.rules = o.rules > 1 ? RULES : 1;
     this.rnd = rng(seed); this.L = []; this.todo = []; this.reach = full();
     this.wi = 0; this.wr = 0; this.seg = 0; this.last = ''; this.ld = 1; this.sinceRail = 9;
   }
@@ -77,7 +81,7 @@
   Course.prototype.pick = function (a) { return a[Math.floor(this.rnd() * a.length)]; };
 
   Course.prototype.plan = function () {
-    var r = this.L.length, d = diff(r), rnd = this.rnd, T = this.todo, i, n, k, m;
+    var r = this.L.length, d = diff(r, this.rules), rnd = this.rnd, T = this.todo, i, n, k, m;
     if (r === 0) { T.push({ k: 'grass', clear: 1 }, { k: 'grass', clear: 1 }, { k: 'grass', dens: 0.1 }, { k: 'road', easy: 1 }, { k: 'grass' }); return; }
     if (this.finish && r >= this.finish) { T.push({ k: 'grass', clear: 1, fin: r === this.finish ? 1 : 0 }); return; }
     if (r - this.wr >= WLEN && !this.one) { this.wi++; this.wr = r; this.seg = 0; this.last = ''; T.push({ k: 'grass', gate: 1 }, { k: 'grass' }); return; }
@@ -116,7 +120,7 @@
   Course.prototype.gen = function () {
     if (this.finish && this.L.length === this.finish) this.todo.length = 0;     // the finish line is always on clear, dry ground
     if (!this.todo.length) this.plan();
-    var s = this.todo.shift(), r = this.L.length, d = diff(r), rnd = this.rnd, i, c, n, v, x, g, a, tries;
+    var s = this.todo.shift(), r = this.L.length, d = diff(r, this.rules), rnd = this.rnd, i, c, n, v, x, g, a, tries;
     var l = { k: s.k, r: r, w: this.world(this.wi), coins: [], sd: Math.floor(rnd() * 1e9) };
     if (s.gate) l.gate = 1; if (s.fin) l.fin = 1;
     if (this.finish && r > this.finish + 14) { l.k = 'grass'; l.b = none(); this.L.push(l); return; }
@@ -148,7 +152,7 @@
       var pl = r ? this.L[r - 1] : null, long = rnd() < 0.18 + d * 0.22 && !(pl && pl.long), gap = 1.9 + v * (long ? 0.95 : 0.62);
       if (long) l.long = 1;
       l.cars = []; x = 0;
-      var spread = 5.2 - 3.6 * d;
+      var spread = 5.2 - 3.6 * d - (this.rules > 1 ? TIGHT * clamp((r - 10) / 20, 0, 1) : 0);
       while (x < 50) {
         i = long ? (rnd() < 0.45 + d * 0.2 ? 3 : 2) : rnd() < 0.5 ? 0 : rnd() < 0.72 ? 1 : 2;
         l.cars.push({ x: x + LEN[i] / 2, n: LEN[i], s: i, m: Math.floor(rnd() * 4), t: Math.floor(rnd() * 8) });
@@ -393,13 +397,13 @@
   // Alone, it keeps its own pace, faster further on, and is never more than LAG rows behind your best. In Last one
   // standing it goes by the clock alone, so every player has it in the same place.
   var LAG = 9;
-  function PACE(b) { return 0.5 + 0.9 * diff(b); }
+  function PACE(b, rules) { return 0.5 + 0.9 * diff(b, rules); }
   function sweepClock(t) { var u = t - 5; if (u <= 0) return -7; var a = Math.min(u, 120), v = 0.55 + 0.028 * a; return -7 + 0.55 * a + 0.014 * a * a + (u > 120 ? (u - 120) * v : 0); }
 
   // ---------------- A run ----------------
   // mode: 'endless', 'race' (to C.finish, you come back when knocked out) or 'stand' (one life each)
   function newRun(o) {
-    var C = new Course(o.seed, { world: o.world, finish: o.finish, one: o.one }), n = o.n || 1, i, ps = [];
+    var C = new Course(o.seed, { world: o.world, finish: o.finish, one: o.one, rules: o.rules }), n = o.n || 1, i, ps = [];
     for (i = 0; i < n; i++) ps.push(newP({ id: i, x: n === 1 ? 0 : [0, 2, -2, 4, -4, 6, -6, 1][i] }));
     return { C: C, mode: o.mode || 'endless', i: 0, t: 0, ps: ps, sweep: -7, go: 0, log: [], shoves: !!o.shoves, li: 0 };
   }
@@ -418,7 +422,7 @@
       if (p.best > b) b = p.best;
       if (Rn.mode === 'race' && !p.alive && Rn.t > p.dt + 1.3 && !p.fin) respawn(Rn.C, p, Rn.t);
     }
-    if (Rn.mode === 'endless') { if (Rn.go) Rn.sweep = Math.max(Rn.sweep + PACE(b) * STEP, b - LAG); }
+    if (Rn.mode === 'endless') { if (Rn.go) Rn.sweep = Math.max(Rn.sweep + PACE(b, Rn.C.rules) * STEP, b - LAG); }
     else if (Rn.mode === 'stand') Rn.sweep = Rn.tow ? Math.max(sweepClock(Rn.t), b - 9.5) : sweepClock(Rn.t);   // tow: two on one screen, where nobody may fall out of the picture
     if (Rn.mode !== 'race') for (i = 0; i < Rn.ps.length; i++) { p = Rn.ps[i]; if (!p.remote && p.alive && posZ(p) < Rn.sweep - 0.1) die(p, 'sweep', Rn.t); }
   }
@@ -510,7 +514,7 @@
     b.next = Rn.t + HOP + pause + extra; if (extra > 0) b.mv.length = 0;
   }
 
-  root.RHCore = { W: W, COLS: COLS, STEP: STEP, HOP: HOP, GLIDE: GLIDE, FLY: FLY, WLEN: WLEN, WORLDS: WORLDS, LEN: LEN, DX: DX, DR: DR, LAG: LAG, PACE: PACE, rng: rng, hash: hash, mod: mod, clamp: clamp, diff: diff,
+  root.RHCore = { W: W, COLS: COLS, STEP: STEP, HOP: HOP, GLIDE: GLIDE, FLY: FLY, WLEN: WLEN, WORLDS: WORLDS, LEN: LEN, DX: DX, DR: DR, LAG: LAG, PACE: PACE, RULES: RULES, rng: rng, hash: hash, mod: mod, clamp: clamp, diff: diff,
     Course: Course, run: run, carX: carX, lightAt: lightAt, trainAt: trainAt, floatAt: floatAt, posX: posX, posZ: posZ, newP: newP, stepP: stepP, start: start, press: press, shove: shove, respawn: respawn,
     sweepClock: sweepClock, newRun: newRun, pressRun: pressRun, stepRun: stepRun, pack: pack, unpack: unpack, player: player, verify: verify, plan: plan, newBot: newBot, stepBot: stepBot };
 })(typeof window !== 'undefined' ? window : globalThis);
