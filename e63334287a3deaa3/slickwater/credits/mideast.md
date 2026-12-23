@@ -115,6 +115,5 @@ Fifth round, same photographs: the forty largest ordinary buildings left on the 
 
 - Seen: colour, steps, stripes or bands, the green roof on 109 East 56th. Ours: windows, floor heights, street floors.
 - 135 East 47th was still being built in the photographs; its dark glass and piers are partly a guess.
-- 450 Park is dark in the photographs; ours has not been judged from close by.
 - Missing: the rounded glass bays on 222 East 44th, all balconies, all ornament.
 - 499 Park Avenue is still ordinary: only its roof can be seen.
