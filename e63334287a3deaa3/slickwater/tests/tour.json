@@ -556,5 +556,7 @@
 {"area": "midtown east", "name": "The bridge to the East River walk, 54th Street", "at": [1990, 22, -640, -55, -16]},
 {"area": "midtown west", "name": "The Hudson greenway, 47th Street", "at": [-1329, 1.7, -329, 180, -14]},
 {"area": "central park", "name": "Belvedere Castle from the transverse road", "at": [60, 1.8, -2728, 8, 8]},
+{"area": "lower east side", "name": "The old police headquarters from above", "at": [1165, 45, 4255, -40, -18]},
+{"area": "lower east side", "name": "Eldridge Street, up from Grand", "at": [1685, 1.7, 4249, -10, 10]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
