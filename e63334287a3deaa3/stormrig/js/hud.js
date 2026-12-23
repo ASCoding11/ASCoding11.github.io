@@ -33,6 +33,7 @@
   H.sub = function (who, text, col) { var e = el.subs; if (!e) return; if (!who && !text) { e.classList.remove('on'); return; } if (!SR.settings.subtitles) return; e.children[0].textContent = who || ''; e.children[0].style.color = col || GOLD; e.children[1].textContent = text; e.classList.add('on'); };
   H.boss = function (f, name) { boss = f; bossHp = 1; el.bossn.textContent = f ? SR.T(name || '') : ''; };
   H.boot = function (sec) { H.bootT = 0; H.bootD = sec || 2.6; };
+  H.job = function (on) { if (root) root.classList.toggle('job', !!on); };
   H.bars = function (on) { if (root) root.classList.toggle('cine', !!on); };
 
   // ---------------------------------------------------------------- drawing
@@ -48,7 +49,7 @@
 
   H.frame = function (real, dt) {
     if (!g) return; size(); t += real; hitT += real; killT += real; catchT += real; H.bootT += real; if (tipT > 0) { tipT -= real; if (tipT <= 0 || H.tipDone && H.tipDone()) H.tip(null); } if (cardT > 0) { cardT -= real; if (cardT <= 0) el.card.classList.remove('on'); } gust = Math.max(0, gust - real * 3);
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); var P = G.player; prompt(); if (H.over && P && H.on) { g.setTransform(S, 0, 0, S, 0, 0); H.over(g, W, HH, U); g.globalAlpha = 1; return; } if (!H.on || !P || G.cine) { H.k = 0; return; } H.k = M.approach(H.k, 1, 3, real); g.setTransform(S, 0, 0, S, 0, 0); g.lineCap = 'butt'; g.lineJoin = 'miter';
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); if (H.count != null || el._c) { var c0 = H.count == null ? '' : String(Math.max(0, Math.ceil(H.count))); el._c = H.count != null; el.goal.querySelector('span').textContent = c0; el.goal.classList.toggle('hurry', H.count != null && H.count < 11); } var P = G.player; prompt(); if (H.over && P && H.on) { g.setTransform(S, 0, 0, S, 0, 0); H.over(g, W, HH, U); g.globalAlpha = 1; return; } if (!H.on || !P || G.cine) { H.k = 0; return; } H.k = M.approach(H.k, 1, 3, real); g.setTransform(S, 0, 0, S, 0, 0); g.lineCap = 'butt'; g.lineJoin = 'miter';
     // the glass lags a little behind the head
     sway.a = M.damp(sway.a, M.clamp(-SR.In.look.x * 260, -26, 26), 7, real); sway.b = M.damp(sway.b, M.clamp(SR.In.look.y * 260, -20, 20) + (P.v ? M.clamp(P.v.y * .25, -9, 9) : 0), 7, real); if (!SR.settings.shake) sway.a = sway.b = 0;
     hpShow = M.damp(hpShow, P.hp / P.hpMax, 6, real); marks(P); if (P.kind === 'bird') bird(P, real); else if (P.kind === 'kettle') kettle(P, real); else foot(P, real); hurts(P, real); if (boss) bossbar(real); g.globalAlpha = 1;

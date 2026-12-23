@@ -36,7 +36,10 @@
       else {
         var top = (P.crouch ? TF.sneak : run ? TF.run : TF.walk) * (P.carrying ? P.crouch ? .85 : run ? .62 : .75 : 1) * (S.aim > .3 ? .55 : 1) * (P.auto && P.auto.speed || 1); v0.multiplyScalar(wl > 0 ? top * (P.auto ? 1 : 1) : 0); v1.set(v0.x - P.vel.x, 0, v0.z - P.vel.z); var ac = (wl > .05 ? TF.accel : TF.decel) * dt, dl = v1.length(); if (dl > ac) v1.multiplyScalar(ac / dl); P.vel.x += v1.x; P.vel.z += v1.z;
       }
-      if (Math.abs(P.vel.x) + Math.abs(P.vel.z) > .001) W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .28, P.crouch ? 1.1 : 1.72);
+      if (Math.abs(P.vel.x) + Math.abs(P.vel.z) > .001) { // nobody walks off an edge, or into black water: slide along it instead
+        var x0 = P.pos.x, z0 = P.pos.z, drop = function () { return !S.fall && W.ground(P.pos.x, P.pos.z, P.pos.y, .5).y < P.pos.y - .5; }; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .28, P.crouch ? 1.1 : 1.72);
+        if (drop()) { var x1 = P.pos.x, z1 = P.pos.z; P.pos.z = z0; if (drop()) { P.pos.x = x0; P.pos.z = z1; if (drop()) { P.pos.z = z0; P.vel.multiplyScalar(.2); } } }
+      }
       var g = W.ground(P.pos.x, P.pos.z, P.pos.y, .5); if (P.pos.y > g.y + .5 || S.fall) { S.fall -= 22 * dt; P.pos.y += S.fall * dt; if (P.pos.y <= g.y) { P.pos.y = g.y; if (S.fall < -5) { actor.move(S.fall < -9 ? 'hardLand' : 'land'); P.noiseAt(8); snd('landS'); } S.fall = 0; } } else P.pos.y = P.pos.y < g.y ? M.damp(P.pos.y, g.y, 18, dt) : Math.max(g.y, P.pos.y - 5 * dt);
       P.v.copy(P.pos).sub(P.pp).divideScalar(dt); P.spd = Math.hypot(P.v.x, P.v.z);
       var sp = Math.hypot(P.vel.x, P.vel.z); if (S.rollT <= 0) { if (S.aim > .2 || P.face != null) P.yaw = M.dampAngle(P.yaw, P.face != null ? P.face : Cam.yaw, 11, dt); else if (sp > .25) P.yaw = M.approachAngle(P.yaw, M.dampAngle(P.yaw, Math.atan2(P.vel.x, P.vel.z), TF.turn, dt), 9, dt); }
