@@ -20,6 +20,11 @@
   Hi.add('cover', { on: 'foot', keys: ['cover'], pad: ['cover'], t: 'Take cover', wait: 0.5, when: function (p) { return foe < 45 && p.state === 'move'; }, done: function (p) { return p.state === 'cover'; } });
   Hi.add('aim', { on: 'foot', keys: ['aim'], pad: ['aim'], t: 'Aim', wait: 0.5, when: function (p) { return foe < 60 && p.cur !== 'fists'; }, done: function (p) { return p.aiming; } });
   Hi.add('sneak', { on: 'foot', keys: ['stealth'], pad: ['stealth'], t: 'Sneak. Behind a guard who hasn\'t seen you: take them down', wait: 0.5, when: function (p) { return calm < 28 && foe > 60 && !p.stealth && !!RP.Run.cur; }, done: function (p) { return p.stealth; } });
+  var whistled = false; RP.on('whistle', function () { whistled = true; });
+  Hi.add('whistle', { on: 'foot', keys: ['melee'], pad: ['melee'], t: 'Whistle: they come to look', touch: 'Hit: whistle, and they come to look', wait: 4, when: function (p) { return !!RP.Switch && p.stealth && calm < 17 && calm > 4 && foe > 60; }, done: function () { return whistled; } });
+  Hi.add('radio', { on: 'car', keys: ['radio'], pad: [13], t: 'Radio: next station', wait: 25, when: function (p, v) { return !v.ty.water && speed(v) > 5 && !RP.Run.cur; }, done: function () { return RP.In.down('radio'); } });
+  Hi.add('switch', { keys: ['switch'], pad: ['switch'], t: 'Change over: Mara or Jonah', wait: 30, when: function () { return RP.HUD.maySwap(); }, done: function () { return swapped; } });
+  var swapped = false; RP.on('switched', function () { swapped = true; });
   Hi.add('move', { on: 'foot', keys: ['up', 'left', 'down', 'right'], pad: ['Left stick'], t: 'Move', touch: 'Left thumb: move. Right thumb: look', wait: 5, when: function () { return moved < 1; }, done: function () { return moved >= 1; } });
   Hi.add('sprint', { on: 'foot', keys: ['up', 'up'], pad: ['sprint'], t: 'Twice, holding the second time: sprint', tp: 'Sprint', touch: 'Push past the ring to sprint', wait: 6, when: function (p) { return moved > 12; }, done: function (p) { return p.sprinting; } });
   Hi.add('go', { on: 'car', keys: ['up', 'down'], pad: [7, 6], t: 'Go and brake', wait: 1.5, when: function (p, v) { return speed(v) < 3; }, done: function (p, v) { return speed(v) > 7; } });

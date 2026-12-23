@@ -239,6 +239,7 @@
   var slow = 0;
   function frame(dt, sdt, on) {
     if (!on) { if (P.up) P.close(); return; } var p = G.player, I = RP.In, v = p.vehicle; if (I.take('phone') && !G.paused) P.toggle();
+    if (I.take('radio') && !G.paused && v && RP.Radio && !v.ty.water && !v.ty.two) RP.Radio.next(I.shift && I.lastDevice === 'kbm' ? -1 : 1);
     if (I.take('horn') && !G.paused && v && !v.ty.water && !RP.Vehicles.horn) { RP.Audio.horn(v.pos, 0.45); RP.emit('horn', v); }   // (until js/vehicles.js has its own)
     if (pingT > 0 && (pingT -= dt) <= 0) $('ping').classList.remove('on');
     if (!P.up) return; if (G.paused || G.over || G.loading || !p.alive || p.locked) return P.close();

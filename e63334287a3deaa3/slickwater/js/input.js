@@ -9,7 +9,7 @@
  *   RP.In.take(a) true once per press, for things handled once a frame rather than in a step (pause, camera)
  *
  * Actions: up down left right sprint walk aim fire jump stealth cover reload melee throw wheel interact enter drop
- *          prev camera pause map phone horn
+ *          prev camera pause map phone horn radio (the next station) switch (Mara or Jonah)
  *   RP.In.tap(a)  as if it had been pressed · RP.In.screen = true while the phone is up: then firing, aiming and the pad's d-pad, A and B
  *                 are not the game's; those presses come as RP.In.nav = ['u','d','l','r','a','b'] · RP.In.lookK slows the view (zoomed in)
  *
@@ -17,11 +17,11 @@
  *   W A S D move · double-tap W to sprint (it lasts while W is held) · Alt walk
  *   Shift or the right mouse button aim (the right button also latches on a quick tap, so a trackpad can aim and click)
  *   Left mouse fire · Space jump/vault/roll · C or Ctrl stealth · Q cover · R reload · Z melee · G throw · Tab wheel
- *   E use/swap · F vehicle · B drop · X previous weapon · V camera · M map · T phone · H horn · Esc or P pause
+ *   E use/swap · F vehicle · B drop · X previous weapon · V camera · M map · T phone · H horn · N radio · Y Mara or Jonah · Esc or P pause
  *   Every key and button can be changed in Controls: I.bind, I.unbind, I.binds, and I.label(action, pad) for what to print in a prompt.
  * Gamepad (standard layout), before any change: left stick move, click it to sprint; right stick look, click it for stealth; LT aim,
- *   RT fire, A jump, B melee, X reload, Y use, LB wheel (a quick tap: the weapon before), RB cover, d-pad up phone / down throw / left drop /
- *   right camera, View map, Start pause. In a car: RT go, LT brake, RB handbrake, LB aim and fire, B weapons, left stick click horn.
+ *   RT fire, A jump, B melee, X reload, Y use, LB wheel (a quick tap: the weapon before), RB cover, d-pad up phone / down throw / left Mara or Jonah /
+ *   right camera, View map, Start pause. In a car: RT go, LT brake, RB handbrake, LB aim and fire, B weapons, left stick click horn, d-pad down radio. Drop is on nothing until you give it a button.
  * Touch: a move stick on the left (push past its ring to sprint), drag on the right to look, and buttons; in a car the
  *   stick steers and Go and Brake are buttons (actions go and stop).
  */
@@ -32,8 +32,8 @@
   // what each action is on, before anyone changes it (Controls, js/menu.js, writes the changes to RP.settings.keys and .pad)
   var BASE = {
     keys: { up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], sprint: [], walk: ['AltLeft'], jump: ['Space'], stealth: ['KeyC', 'ControlLeft'], cover: ['KeyQ'], interact: ['KeyE'],
-      aim: ['Mouse2', 'ShiftLeft'], fire: ['Mouse0'], reload: ['KeyR'], melee: ['KeyZ'], throw: ['KeyG'], wheel: ['Tab'], prev: ['KeyX'], drop: ['KeyB'], enter: ['KeyF'], horn: ['KeyH'], phone: ['KeyT'], map: ['KeyM'], camera: ['KeyV', 'Mouse1'], pause: ['KeyP'] },
-    pad: { jump: [0], melee: [1], reload: [2], interact: [3], wheel: [4], cover: [5], aim: [6], fire: [7], map: [8], sprint: [10], stealth: [11], phone: [12], throw: [13], drop: [14], camera: [15] }
+      aim: ['Mouse2', 'ShiftLeft'], fire: ['Mouse0'], reload: ['KeyR'], melee: ['KeyZ'], throw: ['KeyG'], wheel: ['Tab'], prev: ['KeyX'], drop: ['KeyB'], enter: ['KeyF'], horn: ['KeyH'], phone: ['KeyT'], map: ['KeyM'], camera: ['KeyV', 'Mouse1'], pause: ['KeyP'], switch: ['KeyY'], radio: ['KeyN'] },
+    pad: { jump: [0], melee: [1], reload: [2], interact: [3], wheel: [4], cover: [5], aim: [6], fire: [7], map: [8], sprint: [10], stealth: [11], phone: [12], throw: [13], switch: [14], camera: [15], drop: [] }
   };
   var KEYS = {}, PAD = {}, binds = { keys: {}, pad: {} };   // code -> action, button -> action, action -> [codes]
   function twin(c) { return String(c).replace(/^(Shift|Control|Alt)Right$/, '$1Left'); }   // left and right of a pair are one key
@@ -92,7 +92,7 @@
   I.pressed = function (a) { return !!edgeP[a]; };
   I.released = function (a) { return !!edgeR[a]; };
   // read once a picture, not in a step: they wait for that, whatever the simulation has done with the rest
-  var ONCE = { phone: false, horn: false };
+  var ONCE = { phone: false, horn: false, radio: false };
   I.take = function (a) { if (ONCE[a]) { ONCE[a] = edgeP[a] = false; return true; } if (a in ONCE) return false; if (edgeP[a]) { edgeP[a] = false; return true; } return false; };
   // edges wait until a simulation step has read them, so a quick tap on a frame that runs no step isn't lost
   I.clearEdges = function () { edgeP = {}; edgeR = {}; };
@@ -113,7 +113,7 @@
     window.addEventListener('keydown', function (e) {
       var code = twin(e.code), a = KEYS[code]; if (!a || I.capture) return;
       if (/^(Tab|Space|Alt|Arrow|Control|Quote|Slash|Backspace)/.test(code) && !(RP.G.paused && /^(Tab|Space|Backspace)/.test(code)) || e.ctrlKey && RP.G.running && !RP.G.paused) e.preventDefault();
-      I.lastDevice = 'kbm';
+      I.lastDevice = 'kbm'; I.shift = e.shiftKey;
       if (RP.G.paused && a !== 'pause' && a !== 'map') return;
       if (e.repeat) return;
       if (a === 'up' && !keys.up) wDown();
@@ -197,7 +197,7 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) dropTouches(); });
   }
   // a mission starts: nothing is still held from the last one
-  I.reset = function () { keys = {}; heldC = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); ONCE.phone = ONCE.horn = false; };
+  I.reset = function () { keys = {}; heldC = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); ONCE.phone = ONCE.horn = ONCE.radio = false; };
 
   // the pad as a menu sees it, while a screen of the game's own (the phone) is up: held directions repeat
   var pn = { d: '', t: 0, a: true, b: true };
@@ -216,8 +216,8 @@
   function firstPad() { var L = navigator.getGamepads ? navigator.getGamepads() : [], i; for (i = 0; i < L.length; i++) if (L[i] && L[i].connected) return L[i]; return null; }
   I.firstPad = firstPad;
   function val(gp, n) { var b = gp.buttons[n]; return b ? b.pressed ? Math.max(b.value || 0, 0.5) : b.value || 0 : 0; }
-  // in a car these are the same for everyone: LB aims and fires, RB the handbrake, B the weapons, a click of the left stick the horn; the triggers drive
-  var CAR = { 1: ['wheel'], 4: ['aim', 'fire'], 5: ['jump'], 6: [], 7: [], 10: ['horn'] };
+  // in a car these are the same for everyone: LB aims and fires, RB the handbrake, B the weapons, a click of the left stick the horn, d-pad down the next station; the triggers drive
+  var CAR = { 1: ['wheel'], 4: ['aim', 'fire'], 5: ['jump'], 6: [], 7: [], 10: ['horn'], 13: ['radio'] };
   I.update = function (dt) {
     prev = now; now = I.now = {}; if (I.capture) { I.mouseDX = I.mouseDY = wheelAcc = 0; I.move.x = I.move.y = I.look.x = I.look.y = I.wheel = 0; return; }
     var k;

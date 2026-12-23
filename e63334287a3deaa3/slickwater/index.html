@@ -39,7 +39,7 @@ window.SW_PREVIEW = true;
   <div id="nades"></div>
   <div id="aware"><b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG" x1="0" y1="1" x2="0" y2="0"><stop id="awS1" offset="0" stop-color="#ffd9ae"/><stop id="awS2" offset="0" stop-color="rgba(16,21,27,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG)" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg></div>
   <div id="objMark"><b></b><i></i><span></span></div>
-  <div id="card" class="shade"><small></small><b></b><span></span></div>
+  <div id="card" class="shade"><small></small><b></b><span></span><div id="cardMedals" data-noi18n></div></div>
   <div id="bl"><canvas id="minimap" width="208" height="208"></canvas><div id="by"><div id="way"><i></i><b></b><span></span></div><div id="here"><b></b><span></span></div><div id="stealthTag">Sneaking</div></div></div>
   <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div><div id="meters"></div></div>
   <div id="tr" class="shade"><div id="patrol"><div id="clues"></div><svg viewBox="0 0 84 46" width="84" height="46"><g></g></svg><b></b><small></small></div><div id="alert"><span></span><div class="pips"><i></i><i></i><i></i><i></i><i></i></div><div class="cool"><i></i></div></div><div id="purse"><b></b><small></small></div></div>
@@ -72,6 +72,7 @@ window.SW_PREVIEW = true;
   <button id="tUse" data-noi18n data-act="interact" data-no-ad-refresh></button>
   <button id="tMap" data-tap aria-label="Map" data-no-ad-refresh><i data-ic="map"></i></button>
   <button class="tb" id="tTel" data-tap data-ic="phone" data-bare aria-label="Phone" data-no-ad-refresh></button>
+  <button class="tb hide" id="tSwitch" data-act="switch" data-ic="swap" data-bare aria-label="Change over: Mara or Jonah" data-no-ad-refresh></button>
   <button class="tb" id="tPause" data-tap data-ic="pause" data-bare aria-label="Pause" data-no-ad-refresh></button>
 </div>
 <div id="fps" hidden></div>
@@ -103,7 +104,9 @@ window.SW_PREVIEW = true;
   </div>
 </div></div>
 
-<div class="screen" id="missions" hidden><div class="wrap"><div class="shead"><button class="btn" id="missionsBack">Back</button><h2>Jobs</h2></div><div id="missionList"></div></div></div>
+<div class="screen" id="missions" hidden><div class="wrap"><div class="shead"><button class="btn" id="missionsBack">Back</button><h2>Jobs</h2><p id="jobTally" data-noi18n></p></div>
+  <div class="jobs"><div id="missionList" data-noi18n></div>
+  <div id="jobPick" data-noi18n hidden><p id="jobKind"></p><h3 id="jobName"></h3><p id="jobWhat"></p><ul id="jobMedals"></ul><div class="row"><button class="btn primary" id="jobPlay"></button><span id="jobBest"></span></div></div></div></div></div>
 
 <div class="screen" id="map" hidden><canvas id="mapView"></canvas>
   <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><input id="mapFind" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-noi18n><button class="btn" id="mapBack">Close</button></div>
@@ -116,9 +119,14 @@ window.SW_PREVIEW = true;
   <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div>
   <div class="menu">
     <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pLeave">Leave the job</button>
-    <button class="btn" id="pMap">Map</button>
+    <button class="btn" id="pMap">Map</button><button class="btn" id="pClothes" hidden>Clothes</button>
     <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
   </div>
+</div></div>
+
+<div class="screen" id="wardrobe" hidden><div class="sheet">
+  <p id="wearWho" data-noi18n></p><h2>Clothes</h2><div id="wearRows" data-noi18n></div>
+  <div class="row"><button class="btn primary" id="wearDone">Done</button></div>
 </div></div>
 
 <div class="screen" id="results" hidden><div class="sheet">
@@ -192,6 +200,7 @@ window.SW_PREVIEW = true;
     <span data-ic="reload"></span><span>Reload</span>
     <span data-ic="map"></span><span>Tap the small map for the whole one</span>
     <kbd>The gun</kbd><span>Tap it to see everything you carry</span>
+    <span data-ic="swap"></span><span>Change over: Mara or Jonah</span>
     <kbd>In a car</kbd><span>The left thumb steers; Go, Brake and Slide are on the right</span>
   </div>
   </div>
