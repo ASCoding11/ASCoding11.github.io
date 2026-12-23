@@ -238,6 +238,16 @@ function heights(t, D) {
 }
 
 // ------------------------------------------------------------------ what the ground is: 512 x 512, half a metre a step, the class at each (254: under a building, 255: water)
+// ground the City's map has wrong: the piece that holds a point becomes another kind [x, z, was, is]
+var RELAY = [[-845, -2137.5, 4, 1]];   // the island round 72nd Street's subway house: paved, no lawn
+function relay(t, m) {
+  var ox = m.tx * 256 + 128, oz = m.tz * 256 + 128; RELAY.forEach(function (f) {
+    var x = (f[0] - ox) * 64, z = (f[1] - oz) * 64, r, j, rv = 0, ri = 0; if (Math.abs(x) > 8192 || Math.abs(z) > 8192) return;
+    for (r = 0; r < t.n_gC; r++) { var n = t.gC[r * 2], c = t.gC[r * 2 + 1]; if (t.gK[r * 2] === f[2]) for (j = 0; j < c; j += 3) {
+      var a = (rv + t.gI[ri + j]) * 2, b = (rv + t.gI[ri + j + 1]) * 2, d = (rv + t.gI[ri + j + 2]) * 2, s = function (p, q) { return (t.gX[q] - t.gX[p]) * (z - t.gX[p + 1]) - (t.gX[q + 1] - t.gX[p + 1]) * (x - t.gX[p]) >= 0; }, u = s(a, b); if (u === s(b, d) && u === s(d, a)) { t.gK[r * 2] = f[3]; break; } }
+      rv += n; ri += c; }
+  });
+}
 function kinds(t) {
   var K = new Uint8Array(262144).fill(255), rv = 0, ri = 0, r, j, x, z, S = Q * 2;
   for (r = 0; r < t.n_gC; r++) {
@@ -308,7 +318,7 @@ self.onmessage = function (ev) {
   var m = ev.data; if (m.far) { far(m); return; }
   if (m.file) { fetch(m.file).then(function (r) { if (!r.ok) throw 0; return gunzip(r); }).then(function (b) { self.postMessage({ id: m.id, buf: b }, [b]); }, function () { self.postMessage({ id: m.id, buf: null }); }); return; }
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
-    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; repaint(t, m.seen);
+    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; relay(t, m); repaint(t, m.seen);
     m.skip = skipped(t, m); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(kinds(t), H.h, H.cut); G = ground(t, K);
     var bld = new Uint8Array(t.bI), msg = { id: m.id, tops: tops(t, m, ox, oz), walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
     var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, H.own.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer);
