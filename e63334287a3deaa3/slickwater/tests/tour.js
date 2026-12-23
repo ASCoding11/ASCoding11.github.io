@@ -6,7 +6,7 @@
  */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), E = process.env;
 const out = process.argv[2] || '/tmp/tour.jpg', want = process.argv.slice(3).map(s => s.toLowerCase()), W = +(E.W || 480), H = +(E.H || 270), COLS = +(E.COLS || 4), N = +(E.N || 3);
-const all = JSON.parse(fs.readFileSync(path.join(__dirname, 'tour.json'), 'utf8')), list = want.length ? all.filter(v => want.some(w => (v.area + ' ' + v.name).toLowerCase().includes(w))) : all;
+const all = JSON.parse(fs.readFileSync(path.join(__dirname, 'tour.json'), 'utf8')).filter(v => v.at), list = want.length ? all.filter(v => want.some(w => (v.area + ' ' + v.name).toLowerCase().includes(w))) : all;
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), files = [], base = out.replace(/\.jpg$/, ''); let next = 0, bad = 0;
   await Promise.all(Array.from({ length: Math.min(N, list.length) }, async () => {

@@ -88,6 +88,19 @@ for x in D:
     for f in F[1:3]:
         if f[2] < 26: sd += [f[1], max(1, round((f[2] - .5) / 3.0))]
     out.append(dict(i=i, cut=cut, k=(int(B[i][7][0]), int(B[i][7][1])), s=sk, blk=x['block'], c=(float(p.centroid.x), float(p.centroid.y)), r=[addr.replace(' Street', '').replace(' Avenue', ' Av'), round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for q in P for v in q], round(hm, 1), c, t, n, s, bh, di, shop * 1 + dorm // 2 * 2 + esc * 4 + vine * 8 + shut * 16 + mans * 32, [F[0][1], *sd]]))
+# The Bowery from Houston to Grand Street: lamp shops and kitchen suppliers in low old houses, which the commission never listed. Every house of ours
+# up to eight floors with its front on it that nobody has made yet; age and brick are by height and chance.
+for i in range(len(B)):
+    c = U[i].centroid if not U[i].is_empty else None
+    if c is None or i in own or i in seen or i in SPLIT or not (1200 < c.x < 1500 and 3500 < c.y < 4225): continue
+    full = big(U[i]); p = full.simplify(.5); P = ring(p); hm = float(B[i][6][0])
+    if not 8 < hm < 25 or len(P) > 24: continue
+    F = fronts(P, 'bowery')
+    if not F or F[0][0] or not 3.5 < F[0][2] < 24 or any(d.intersection(full).area > 4 for d in done): continue
+    seen.add(i); h = hsh('bowery%d' % round(c.y)); w = F[0][2]; t = ('fed', 'greek', 'ital')[h % 3] if hm < 14 else ('ital', 'ten', 'neo')[h % 3] if hm < 19 else ('ten', 'queen', 'ren')[h % 3]; hc = {'fed': .4, 'greek': .75, 'ital': 1, 'neo': 1, 'queen': 1.1, 'ren': 1.35, 'ten': 1.1}[t]; n = min(14, max(2, round((w - .5) / 2.1))); s = max(2, round((hm - hc - 3.7) / 3.2) + 1); sd = []
+    for f in F[1:3]:
+        if f[2] < 30: sd += [f[1], max(1, round((f[2] - .5) / 3.0))]
+    out.append(dict(i=i, cut=False, k=(int(B[i][7][0]), int(B[i][7][1])), s='bowery', blk=str(int(c.y // 80)), c=(float(c.x), float(c.y)), r=['Bowery %s%d' % ('lamps ' if c.y > 3985 else 'kitchens ', round(c.y)), round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for q in P for v in q], round(hm, 1), ['red', 'cream', 'deep', 'white', 'grey', 'orange', 'buff'][h // 7 % 7], t, n, s, 0, n // 2, 1 + (4 if hm > 14 and h % 5 else 0), [F[0][1], *sd]]))
 # (a building that is cut up is left out of the tiles whole: every house of it must be there, or none)
 got = collections.Counter(o['i'] for o in out if o['cut']); bad = {i for i in got if got[i] < len(SHARE[i])}; why['part of a cut-up one'] = sum(got[i] for i in bad); print(len(got) - len(bad), 'outlines cut up into', sum(got.values()) - why['part of a cut-up one'], 'houses'); out = [o for o in out if not (o['cut'] and o['i'] in bad)]
 G = collections.defaultdict(list)

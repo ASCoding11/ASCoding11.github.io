@@ -89,7 +89,7 @@
     'Get to Fenn before Bastion do': 'Llega con Fenn antes que Bastion',
     'The corner of Bayard Street': 'La esquina de Bayard Street',
     'Get Fenn off the roof': 'Baja a Fenn de la azotea',
-    'Four guards on the stairs. The fuse box is by the trash cans, and so is the fire escape.': 'Cuatro guardias en la escalera. La caja de fusibles está junto a los botes, y la escalera de incendios también.',
+    'Two guards on the stairs, two further up. The fuse box is by the trash cans.': 'Dos guardias en la escalera y dos más arriba. La caja de fusibles está junto a la basura.',
     'Take Bastion\'s big radio van': 'Llévate la camioneta de radio de Bastion',
     'Pier 36. Ram the gate, climb it, or call them up and be Pete.': 'Muelle 36. Embiste el portón, trépalo, o llámales y hazte pasar por Pete.',
     'Get the van away from there': 'Saca la camioneta de ahí',
@@ -516,6 +516,7 @@
     'Try the lock': 'Probar la cerradura',
     'A box of Walter’s': 'Una caja de Walter',
     'Your dad hid twelve little safes around town, in the gray boxes on the sidewalk that say OUT OF ORDER. He said you’d both hate it.': 'Su papá escondió doce cajitas fuertes por la ciudad, en esas cajas grises de la banqueta que dicen NO FUNCIONA. Dijo que los dos lo iban a odiar.',
+    'A man with four bags': 'Un señor con cuatro bolsas',
     // races (js/story/races.js)
     'Get in. Any car will do': 'Súbete. Sirve cualquier auto', 'There is one at the line for you, if you came without.': 'Si llegaste sin auto, hay uno para ti en la salida.', 'Be there first': 'Llega primero', 'Any way you like.': 'Por donde quieras.', 'Go!': '¡Ya!',
     'Two clear blocks in front at the end': 'Dos cuadras de ventaja al final', 'Hardly a scratch on yours': 'El tuyo casi sin un rayón', 'In front': 'Adelante', 'Behind': 'Atrás',

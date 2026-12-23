@@ -109,7 +109,7 @@
   AP.wear = function (w) {
     var a = this, now = a.worn = a.worn || {}, k; w = w || {}; for (k in w) if (k !== 'outfit') now[k] = w[k];
     if (w.outfit !== undefined) {
-      var want = a._outfit = w.outfit || 'own', who = whose(a.body); return C.fetchOutfit(who, want).then(function (n) { if (a._outfit !== want || a.gone) return a; now.outfit = want; if (a.body !== n) { off(a); a.dress(n); } put(a); return a; });
+      var want = a._outfit = w.outfit || 'own', who = whose(a._awaits || a.body); return C.fetchOutfit(who, want).then(function (n) { if (a._outfit !== want || a.gone) return a; if (a._awaits) { a._awaits = n; a._come(n); } now.outfit = want; if (a.body !== n) { off(a); a.dress(n); } put(a); return a; });
     }
     put(a); return Promise.resolve(a);
   };

@@ -308,6 +308,402 @@
 ]
 },
 {
+"area": "chelsea",
+"name": "Chelsea Piers, the river road",
+"at": [
+-1035,
+1.7,
+2060,
+260,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "Chelsea Piers, the corner at 23rd Street",
+"at": [
+-1150,
+1.7,
+1805,
+195,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "The golf nets on Pier 59",
+"at": [
+-1140,
+30,
+2260,
+300,
+4
+]
+},
+{
+"area": "chelsea",
+"name": "Pier 57",
+"at": [
+-915,
+1.7,
+2385,
+285,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "Penn South",
+"at": [
+-275,
+1.7,
+1620,
+270,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "Holy Apostles, Ninth Avenue",
+"at": [
+-566,
+1.7,
+1410,
+45,
+20
+]
+},
+{
+"area": "chelsea",
+"name": "The vertical campus, Lexington Avenue",
+"at": [
+1040,
+1.7,
+1672,
+55,
+20
+]
+},
+{
+"area": "chelsea",
+"name": "The Asser Levy baths",
+"at": [
+1869,
+1.7,
+1715,
+95,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "St Francis Xavier, 16th Street",
+"at": [
+376,
+1.7,
+2284,
+225,
+28
+]
+},
+{
+"area": "chelsea",
+"name": "Cushman Row, West 20th Street",
+"at": [
+-590,
+1.7,
+1989,
+235,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "West 20th Street's old houses",
+"at": [
+-400,
+1.7,
+1996,
+315,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Gramercy Park West, the iron porches",
+"at": [
+978,
+1.7,
+1946,
+265,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "East 19th Street",
+"at": [
+1165,
+1.7,
+2066,
+300,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Rutherford Place",
+"at": [
+1350,
+1.7,
+2250,
+310,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "The Fashion Institute, 27th Street",
+"at": [
+-170,
+1.7,
+1440,
+70,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "The bridge over 27th Street",
+"at": [
+-70,
+1.7,
+1431,
+100,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Calvary Church, Park Avenue South",
+"at": [
+880,
+1.7,
+1915,
+60,
+12
+]
+},
+{
+"area": "chelsea",
+"name": "Union Square's south side",
+"at": [
+800,
+1.7,
+2446,
+165,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "Fifth Avenue lofts from 16th Street",
+"at": [
+587,
+1.7,
+2300,
+340,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "West 18th Street lofts",
+"at": [
+420,
+1.7,
+2137,
+60,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Sixth Avenue, Ladies' Mile",
+"at": [
+273,
+1.7,
+1990,
+180,
+12
+]
+},
+{
+"area": "chelsea",
+"name": "The gallery street, West 26th",
+"at": [
+-930,
+1.7,
+1510,
+270,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "The savings bank, 14th Street and Eighth",
+"at": [
+-268,
+1.7,
+2463,
+300,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "Guardian Angel, Tenth Avenue",
+"at": [
+-818,
+1.7,
+1925,
+315,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "The Players and the arts club",
+"at": [
+1012,
+1.7,
+1989,
+190,
+18
+]
+},
+{
+"area": "chelsea",
+"name": "The meeting house, Gramercy Park South",
+"at": [
+1118,
+1.7,
+1995,
+140,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "Taxi garage, West 27th Street",
+"at": [
+-990,
+1.7,
+1520,
+330,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "The hospital on First Avenue",
+"at": [
+1640,
+1.7,
+900,
+120,
+18
+]
+},
+{
+"area": "chelsea",
+"name": "The cinema on 23rd Street",
+"at": [
+-262,
+1.7,
+1747,
+150,
+12
+]
+},
+{
+"area": "chelsea",
+"name": "14th and Sixth, the white cubes",
+"at": [
+290,
+1.7,
+2470,
+320,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "14th and Sixth, the red corner",
+"at": [
+285,
+1.7,
+2445,
+230,
+16
+]
+},
+{
+"area": "chelsea",
+"name": "14th and Sixth, the grey steps",
+"at": [
+262,
+1.7,
+2466,
+45,
+16
+]
+},
+{
+"area": "chelsea",
+"name": "The church with the finned tower",
+"at": [
+1421,
+1.7,
+1833,
+228,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "The flower district, 28th Street",
+"at": [
+195,
+1.7,
+1356,
+290,
+5
+]
+},
+{
+"area": "chelsea",
+"name": "Curry Hill, Lexington Avenue",
+"at": [
+1053,
+1.7,
+1390,
+30,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "Broadway's wholesalers",
+"at": [
+460,
+1.7,
+1400,
+330,
+10
+]
+},
+{
 "area": "midtown west",
 "name": "The Garden and Penn Station",
 "at": [
@@ -1696,369 +2092,6 @@
 ]
 },
 {
-"area": "chelsea",
-"name": "Chelsea Piers, the river road",
-"at": [
--1035,
-1.7,
-2060,
-260,
-8
-]
-},
-{
-"area": "chelsea",
-"name": "Chelsea Piers, the corner at 23rd Street",
-"at": [
--1150,
-1.7,
-1805,
-195,
-14
-]
-},
-{
-"area": "chelsea",
-"name": "The golf nets on Pier 59",
-"at": [
--1140,
-30,
-2260,
-300,
-4
-]
-},
-{
-"area": "chelsea",
-"name": "Pier 57",
-"at": [
--915,
-1.7,
-2385,
-285,
-8
-]
-},
-{
-"area": "chelsea",
-"name": "Penn South",
-"at": [
--275,
-1.7,
-1620,
-270,
-14
-]
-},
-{
-"area": "chelsea",
-"name": "Holy Apostles, Ninth Avenue",
-"at": [
--566,
-1.7,
-1410,
-45,
-20
-]
-},
-{
-"area": "chelsea",
-"name": "The vertical campus, Lexington Avenue",
-"at": [
-1040,
-1.7,
-1672,
-55,
-20
-]
-},
-{
-"area": "chelsea",
-"name": "The Asser Levy baths",
-"at": [
-1869,
-1.7,
-1715,
-95,
-8
-]
-},
-{
-"area": "chelsea",
-"name": "St Francis Xavier, 16th Street",
-"at": [
-376,
-1.7,
-2284,
-225,
-28
-]
-},
-{
-"area": "chelsea",
-"name": "Cushman Row, West 20th Street",
-"at": [
--590,
-1.7,
-1989,
-235,
-8
-]
-},
-{
-"area": "chelsea",
-"name": "West 20th Street's old houses",
-"at": [
--400,
-1.7,
-1996,
-315,
-10
-]
-},
-{
-"area": "chelsea",
-"name": "Gramercy Park West, the iron porches",
-"at": [
-978,
-1.7,
-1946,
-265,
-10
-]
-},
-{
-"area": "chelsea",
-"name": "East 19th Street",
-"at": [
-1165,
-1.7,
-2066,
-300,
-10
-]
-},
-{
-"area": "chelsea",
-"name": "Rutherford Place",
-"at": [
-1350,
-1.7,
-2250,
-310,
-10
-]
-},
-{
-"area": "chelsea",
-"name": "The Fashion Institute, 27th Street",
-"at": [
--170,
-1.7,
-1440,
-70,
-14
-]
-},
-{
-"area": "chelsea",
-"name": "The bridge over 27th Street",
-"at": [
--70,
-1.7,
-1431,
-100,
-10
-]
-},
-{
-"area": "chelsea",
-"name": "Calvary Church, Park Avenue South",
-"at": [
-880,
-1.7,
-1915,
-60,
-12
-]
-},
-{
-"area": "chelsea",
-"name": "Union Square's south side",
-"at": [
-800,
-1.7,
-2446,
-165,
-14
-]
-},
-{
-"area": "chelsea",
-"name": "Fifth Avenue lofts from 16th Street",
-"at": [
-587,
-1.7,
-2300,
-340,
-14
-]
-},
-{
-"area": "chelsea",
-"name": "West 18th Street lofts",
-"at": [
-420,
-1.7,
-2137,
-60,
-10
-]
-},
-{
-"area": "chelsea",
-"name": "Sixth Avenue, Ladies' Mile",
-"at": [
-273,
-1.7,
-1990,
-180,
-12
-]
-},
-{
-"area": "chelsea",
-"name": "The gallery street, West 26th",
-"at": [
--930,
-1.7,
-1510,
-270,
-10
-]
-},
-{
-"area": "chelsea",
-"name": "The savings bank, 14th Street and Eighth",
-"at": [
--268,
-1.7,
-2463,
-300,
-14
-]
-},
-{
-"area": "chelsea",
-"name": "Guardian Angel, Tenth Avenue",
-"at": [
--818,
-1.7,
-1925,
-315,
-14
-]
-},
-{
-"area": "chelsea",
-"name": "The Players and the arts club",
-"at": [
-1012,
-1.7,
-1989,
-190,
-18
-]
-},
-{
-"area": "chelsea",
-"name": "The meeting house, Gramercy Park South",
-"at": [
-1118,
-1.7,
-1995,
-140,
-14
-]
-},
-{
-"area": "chelsea",
-"name": "Taxi garage, West 27th Street",
-"at": [
--990,
-1.7,
-1520,
-330,
-8
-]
-},
-{
-"area": "chelsea",
-"name": "The hospital on First Avenue",
-"at": [
-1640,
-1.7,
-900,
-120,
-18
-]
-},
-{
-"area": "chelsea",
-"name": "The cinema on 23rd Street",
-"at": [
--262,
-1.7,
-1747,
-150,
-12
-]
-},
-{
-"area": "chelsea",
-"name": "14th and Sixth, the white cubes",
-"at": [
-290,
-1.7,
-2470,
-320,
-14
-]
-},
-{
-"area": "chelsea",
-"name": "14th and Sixth, the red corner",
-"at": [
-285,
-1.7,
-2445,
-230,
-16
-]
-},
-{
-"area": "chelsea",
-"name": "14th and Sixth, the grey steps",
-"at": [
-262,
-1.7,
-2466,
-45,
-16
-]
-},
-{
-"area": "chelsea",
-"name": "The church with the finned tower",
-"at": [
-1421,
-1.7,
-1833,
-228,
-14
-]
-},
-{
 "area": "villages",
 "name": "Washington Square North and the arch",
 "at": [
@@ -2434,6 +2467,39 @@
 },
 {
 "area": "villages",
+"name": "Bleecker and MacDougal, the cafes",
+"at": [
+367,
+1.7,
+3430,
+75,
+10
+]
+},
+{
+"area": "villages",
+"name": "Bowery, the lamp shops",
+"at": [
+1424,
+1.7,
+4060,
+20,
+6
+]
+},
+{
+"area": "villages",
+"name": "7 Hudson Square",
+"at": [
+248.8,
+1.7,
+3975.6,
+339,
+20
+]
+},
+{
+"area": "villages",
 "name": "St Marks Place",
 "at": [
 1345,
@@ -2651,5 +2717,85 @@
 185,
 10
 ]
+},
+{
+"area": "midtown east",
+"name": "Lexington's hotels from 48th",
+"at": [
+1046,
+1.7,
+-206,
+60,
+20
+]
+},
+{
+"area": "midtown east",
+"name": "Park Avenue's glass, from 46th",
+"at": [
+900,
+1.7,
+-100,
+0,
+10
+]
+},
+{
+"area": "midtown east",
+"name": "Third Avenue, uptown from 44th",
+"at": [
+1205,
+1.7,
+100,
+0,
+10
+]
+},
+{
+"area": "midtown east",
+"name": "The copper pyramid on 40th",
+"at": [
+600,
+210,
+380,
+130,
+-8
+]
+},
+{
+"area": "midtown east",
+"name": "The mansion on Madison at 37th",
+"at": [
+745,
+1.7,
+652,
+38,
+22
+]
+},
+{
+"area": "midtown east",
+"name": "The public baths on 54th",
+"at": [
+1590,
+1.7,
+-728,
+200,
+14
+]
+},
+{
+"area": "midtown east",
+"name": "The Dutch-gabled stable on 38th",
+"at": [
+1143,
+1.7,
+562,
+355,
+10
+]
+},
+{
+"end": "add your views above this line, one a line, each with a comma"
 }
 ]

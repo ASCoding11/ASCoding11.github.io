@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 1;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 3;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -149,7 +149,7 @@
   }
   function pack(A, o, s) {
     var F = s.F, p = F.p, k = S.K, put = function (i, a, b, c, d) { A[o + i * 4] = a; A[o + i * 4 + 1] = b; A[o + i * 4 + 2] = c; A[o + i * 4 + 3] = d; }, by = function (v) { return Math.max(0, Math.min(255, Math.round(v))); };
-    put(0, s.k, p[6] | (s.k === k.empty ? 128 : 0), s.room, s.K.disp); put(1, s.s + 1 & 255, s.s + 1 >> 8 | s.mode << 3 | (s.small ? 64 : 0), s.style, by(s.r * 255)); put(2, s.ground[0], s.ground[1], s.ground[2], by(s.hours[1] * 8)); put(3, s.ink[0], s.ink[1], s.ink[2], by(s.hours[0] * 8));
+    put(0, s.k, p[6] | (s.k === k.empty ? 128 : 0), s.room, s.posh && s.K.disp === 23 ? 24 : s.K.disp); put(1, s.s + 1 & 255, s.s + 1 >> 8 | s.mode << 3 | (s.small ? 64 : 0), s.style, by(s.r * 255)); put(2, s.ground[0], s.ground[1], s.ground[2], by(s.hours[1] * 8)); put(3, s.ink[0], s.ink[1], s.ink[2], by(s.hours[0] * 8));
     put(4, s.second[0], s.second[1], s.second[2], by(s.signH * 100)); var f = s.front || [0, 0, 0]; put(5, f[0], f[1], f[2], by(p[0] * 100) + (s.front ? 0 : 100)); put(6, s.frame[0], s.frame[1], s.frame[2], by(p[2] * 100)); put(7, by(p[3] * 25), by(p[4] * 50), by(s.door * 255), (s.K.icon & 63) | s.gate << 6);
     A[o + 1 * 4 + 1] = s.s + 1 >> 8 & 7 | s.mode << 3 | (s.small ? 64 : 0); A[o + 7 * 4 + 3] = (s.K.icon === 255 ? 63 : s.K.icon) | s.gate << 6;
   }
