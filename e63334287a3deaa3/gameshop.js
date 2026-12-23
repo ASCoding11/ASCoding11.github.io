@@ -52,7 +52,7 @@
 (function () {
   'use strict';
   if (window.GameShop) return;
-  var OPEN = false, LIVE = ['backrooms-escape', 'beatvault', 'blitzline', 'bunkfall', 'ebbwork', 'fairwild', 'fastbreak', 'flipline', 'forkful', 'glidepuck', 'halfsky', 'hotspot', 'hunch', 'hush-pools', 'kerfuffle', 'longhunt', 'lunge-line', 'mainstream', 'nearword', 'pitchside', 'poopdle', 'putterby', 'rimshot', 'ringout', 'rollaway', 'sandspike', 'sketchy', 'stringwatch', 'thereabouts', 'tread-duel', 'windrow', 'yardstick'];   // written by shop/tools/server-data.js from wallet.js PAYMENTS and shop/catalog/: don't edit by hand
+  var OPEN = false, LIVE = ['backrooms-escape', 'beatvault', 'blitzline', 'bunkfall', 'ebbwork', 'fairwild', 'fastbreak', 'flipline', 'forkful', 'glidepuck', 'halfsky', 'hotspot', 'hunch', 'hush-pools', 'kerfuffle', 'longhunt', 'lunge-line', 'mainstream', 'nearword', 'ninefold', 'pitchside', 'poopdle', 'putterby', 'rimshot', 'ringout', 'rollaway', 'sandspike', 'sketchy', 'stringwatch', 'thereabouts', 'tread-duel', 'windrow', 'yardstick'];   // written by shop/tools/server-data.js from wallet.js PAYMENTS and shop/catalog/: don't edit by hand
   var me = document.currentScript, D = (me && me.dataset) || {}, GAME = D.game || '';
   var BASE = '/e63334287a3deaa3/', CACHE = 'gameshop:v1';
   var API = /(^|\.)ascoding11\.com$/.test(location.hostname) ? '/api/' : 'https://ascoding11.com/api/';

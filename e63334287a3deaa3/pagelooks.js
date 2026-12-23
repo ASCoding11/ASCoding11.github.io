@@ -8,6 +8,7 @@
  *     themes  [null, theme, ...]   by number: { g: ground colour, ink, p: panel, p2: pop-ups, p3: cards, acc, accInk, sun, light: 1 for a
  *             light page, bg(p): paint the backdrop, live(p, t): what moves on it, css: more CSS for this theme }. p is a pen, below.
  *     themeCss(theme)   the game's own extra CSS for any theme;   lightCss   for the light ones only
+ *     sheet(theme, v)   all of a theme's CSS instead of the shared sheet, for a game with its own colour names (Sudoku, Trivium)
  *     wins    [null, effect, ...]  by number: a function (e) that returns { dur, tick(t, dt), under(x, t), over(x, t), at (seconds in, for its picture) }
  *     winAt() the part of the page a win effect is centred on: { left, top, width, height }
  *     css     { slot: function (no) -> CSS }  for looks that are only CSS;   also(worn)  anything else to do when what is worn changes
@@ -189,7 +190,7 @@
         cur = t; clearTimeout(mv); mv = 0; seen = ''; [back1, back2].forEach(function (c) { if (c) c.remove(); }); back1 = back2 = null;
         if (t) { back1 = canvas('plkBack', -2); if (t.live) back2 = canvas('plkLive', -1); paint(); if (t.live && !CALM) tick(); }
       }
-      if (t) css += sheet(t, cfg.themeCss, cfg.lightCss);
+      if (t) css += cfg.sheet ? cfg.sheet(t, vars(t)) : sheet(t, cfg.themeCss, cfg.lightCss);
       for (s in cfg.css || {}) if (w[s]) css += cfg.css[s](w[s], t ? vars(t) : null);
       if (css) { H.setAttribute('data-plk', w.theme || 0); style.textContent = css; if (!style.parentNode) document.head.appendChild(style); } else { H.removeAttribute('data-plk'); style.remove(); }
       if (cfg.also) cfg.also(worn);
