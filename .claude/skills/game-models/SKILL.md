@@ -10,6 +10,12 @@ licence to track, and it draws the same on three r187 (`/lib/three/r187/`) and r
 Read Fastbreak (`kitTex`, `animatePlayers`, the arena) and Blitzline (pads and helmets, the far crowd, a swept stadium) as
 examples.
 
+## Games that stay blocky
+
+Owner decision, December 2026: Backrooms 1v1–4v4 (the build-fight shooter) and the Roblox-style obstacle games (Spire,
+Turbo Trail, Escapade) keep their box people and plain scenery. Smooth models were tried in all four and taken out again.
+Anything added to them is built from plain boxes to match; don't use `human` there.
+
 ## The order that works
 
 1. Take before pictures of real play, and note the draw calls and triangles (`renderer.info.render`).
