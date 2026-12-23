@@ -141,7 +141,7 @@
     // one side: m 1 south, -1 north; put(s) gives the place along the wall, its left end being the west in the south and the east in the north
     function side(k, m) { var a = W.p(W.at(m > 0 ? FROM : TO), m * OFF), b = W.p(W.at(m > 0 ? TO : FROM), m * OFF); V.front(k, [a[0], a[2]], [b[0], b[2]]); return function (s) { return m > 0 ? s - FROM : TO - s; }; }
     function lintel(k, x, y, w, rise, t, d, n) { V.ring(k, x, y, w, t, d, 'qmRing', { n: n, inner: false, rise: rise }); }
-    L.add('bridgeMarket', { x: c.x, z: c.z, near: 200, high: 40, group: 'qb', cut: [[1702, -1151, 2]],
+    L.add('bridgeMarket', { x: c.x, z: c.z, near: 200, high: 40, local: true, cut: [[1702, -1151, 2]],
       shell: function (k) {
         var L0 = TO - FROM, s, i;
         [1, -1].forEach(function (m) {
