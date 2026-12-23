@@ -188,7 +188,10 @@
   var irons = null;
   function hand(t, D) {
     var V = RP.Villages; if (!V || !V.IRON) return;
-    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42 }); }); }
+    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42 }); });
+      // two lists may have the same house (landmarks.js keeps the first of them): the same front counts once
+      var seen = {}; irons = irons.filter(function (h) { var x = (h.x + h.x1) / 2, z = (h.z + h.z1) / 2, i, j, q; for (i = -1; i < 2; i++) for (j = -1; j < 2; j++) if ((q = seen[(Math.round(x) + i) + ',' + (Math.round(z) + j)]) && Math.hypot(q[0] - x, q[1] - z) < 1) return false; seen[Math.round(x) + ',' + Math.round(z)] = [x, z]; return true; });
+    }
     irons.forEach(function (h) {
       var mx = (h.x + h.x1) / 2 - t.x0 - 128, mz = (h.z + h.z1) / 2 - t.z0 - 128, L = Math.hypot(h.x1 - h.x, h.z1 - h.z), f = null, best = 3; if (Math.abs(mx) > 200 || Math.abs(mz) > 200) return;
       D.f.forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } }); if (!f) return;
