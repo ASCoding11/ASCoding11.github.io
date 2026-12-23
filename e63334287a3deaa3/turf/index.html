@@ -1186,7 +1186,7 @@ function prop(g,p){
 function paintTile(t){
   const g=t.g,W=V.W,x0=V.org+t.i*TU,y0=V.org+t.j*TU,cx=x0+TU/2,cy=y0+TU/2,s=PACore.SHAPES[V.shape];
   g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
-  const e=PACore.edge(V.shape,cx,cy),K=TS;
+  const e=PACore.edge(V.shape,cx,cy),K=t.px/TU;
   g.setTransform(K,0,0,K,-x0*K,-y0*K);
   if(e>-TU){g.fillStyle=TABLE;g.fillRect(x0,y0,TU+1,TU+1);
     for(const p of propsOf(V.shape))if(Math.abs(p.x-cx)<TU/2+p.z*1.6&&Math.abs(p.y-cy)<TU/2+p.z*1.6)prop(g,p);
@@ -1216,22 +1216,31 @@ function paintTile(t){
   }
   t.dirty=false;
 }
-function drawTiles(g,x0,y0,x1,y1,budget,ex){          // ex: where the arena's middle is on screen, when tiles fit the pixels exactly
+/* ex: where the arena's top left corner is on screen, in whole pixels, when tiles fit the pixels exactly.
+   Repainting is spread out so no frame does much of it: bare or changed ground first (a few milliseconds a frame), then, only
+   in frames with nothing else to paint, tiles that are the wrong size since the zoom moved and tiles just off screen. */
+let tileMs=2,nextIdle=0;const PAINT=4;
+function drawTiles(g,x0,y0,x1,y1,ex){
   const a=Math.floor((x0-V.org)/TU),b=Math.floor((x1-V.org)/TU),c=Math.floor((y0-V.org)/TU),d=Math.floor((y1-V.org)/TU),R=PACore.SHAPES[V.shape].half+330;
-  tileTick++;const px=Math.ceil(TU*TS-.001),o=ex&&Math.round(V.org*ex[2]);if(ex){g.save();g.setTransform(1,0,0,1,ex[0]+o,ex[1]+o)}let done=0;const t0=performance.now();
-  // One tile past each edge is painted ahead of time, when a frame has nothing else to paint, so moving never uncovers many at once.
-  const cold=!tiles.size,late=()=>performance.now()-t0;let ahead=0;       // cold: the first look at an arena, painted whole
-  for(let pass=0;pass<2;pass++)for(let j=c-pass;j<=d+pass;j++)for(let i=a-pass;i<=b+pass;i++){
-    const off=i<a||i>b||j<c||j>d;if(pass&&(!off||done||ahead))continue;
-    const wx=V.org+i*TU,wy=V.org+j*TU;if(wx>R||wy>R||wx+TU<-R||wy+TU<-R)continue;
+  tileTick++;const px=Math.round(TU*TS),cold=!tiles.size,jobs=[],show=[],mi=(a+b)/2,mj=(c+d)/2;     // cold: the first look at an arena, painted whole
+  for(let j=c-1;j<=d+1;j++)for(let i=a-1;i<=b+1;i++){
+    const off=i<a||i>b||j<c||j>d,wx=V.org+i*TU,wy=V.org+j*TU;if(wx>R||wy>R||wx+TU<-R||wy+TU<-R)continue;
     const key=i+','+j;let t=tiles.get(key);
-    if(pass){if(t){t.used=tileTick;continue}ahead=1}
-    if(!t){t={i,j,c:document.createElement('canvas'),dirty:true,fresh:true,px};t.c.width=t.c.height=px;t.g=t.c.getContext('2d',{alpha:false});tiles.set(key,t)}
-    t.used=tileTick;
-    if(t.dirty&&(done<2||late()<budget||t.fresh&&(cold&&!pass||late()<budget*3))){if(t.px!==px){t.px=px;t.c.width=t.c.height=px}paintTile(t);t.fresh=false;done++}
-    if(pass)continue;
-    if(t.fresh){g.fillStyle=PACore.edge(V.shape,wx+TU/2,wy+TU/2)>0?TABLE:CLOTH;if(ex)g.fillRect(i*px,j*px,px,px);else g.fillRect(wx,wy,TU+.6,TU+.6);continue}
-    if(!ex)g.drawImage(t.c,wx,wy,TU+.6,TU+.6);else if(t.px===px)g.drawImage(t.c,i*px,j*px);else g.drawImage(t.c,i*px,j*px,px,px);
+    if(!t){if(off&&(cold||jobs.some(q=>q.p===3)))continue;t={i,j,c:document.createElement('canvas'),dirty:true,fresh:true,px};t.c.width=t.c.height=px;t.g=t.c.getContext('2d',{alpha:false});tiles.set(key,t)}
+    t.used=tileTick;if(!off)show.push(t);
+    const p=off?t.fresh||t.dirty?3:t.px!==px?4:-1:t.fresh?0:t.dirty?1:t.px!==px?2:-1;if(p>=0)jobs.push({t,p,d:Math.abs(i-mi)+Math.abs(j-mj)});
+  }
+  jobs.sort((p,q)=>p.p-q.p||p.d-q.d);let done=0,ms=0;
+  for(const {t,p} of jobs){
+    if(p>=2){if(done||tileTick<nextIdle)break}else if(done&&!cold&&ms+tileMs>(p?PAINT:PAINT*2))break;
+    const t0=performance.now();if(t.px!==px){t.px=px;t.c.width=t.c.height=px}paintTile(t);t.fresh=false;done++;const u=performance.now()-t0;ms+=u;tileMs+=(Math.min(u,40)-tileMs)*.1;
+    if(p>=2){nextIdle=tileTick+Math.ceil(tileMs/2.5)+(perf.raw>.022?8:0);break}                // a slower computer leaves more frames between these
+  }
+  if(ex){g.save();g.setTransform(1,0,0,1,ex[0],ex[1])}
+  for(const t of show){
+    const wx=V.org+t.i*TU,wy=V.org+t.j*TU;
+    if(t.fresh){g.fillStyle=PACore.edge(V.shape,wx+TU/2,wy+TU/2)>0?TABLE:CLOTH;if(ex)g.fillRect(t.i*px,t.j*px,px,px);else g.fillRect(wx,wy,TU+.6,TU+.6);continue}
+    if(!ex)g.drawImage(t.c,wx,wy,TU+.6,TU+.6);else if(t.px===px)g.drawImage(t.c,t.i*px,t.j*px);else g.drawImage(t.c,t.i*px,t.j*px,px,px);
   }
   if(ex)g.restore();
   if(tiles.size>110)for(const [k,t] of tiles)if(t.used<tileTick-240){tiles.delete(k);t.c.width=0}
@@ -1319,7 +1328,7 @@ function decLook(s){const m=/^(\d{1,2})\.(\d)\.(\d{1,2})$/.exec(String(s||''));r
    up to date by the match runner's events plus the loop you have just closed yourself (see Net). Everything that happens
    arrives through onEvent(), offline and online alike, so effects, sounds and scores have one path. */
 let V=null,S=null,mode='menu',state='menu',paused=false,online=false;
-let me=null,run=null,cam={x:0,y:0,z:1,vx:0,vy:0,k:0,who:null},clock=0,setup={mode:store.get('mode','endless'),shape:store.get('shape','round'),level:store.get('level',1)};
+let me=null,run=null,cam={x:0,y:0,z:1,zv:0,ox:0,oy:0,vx:0,vy:0,k:0,kv:0,who:null},clock=0,setup={mode:store.get('mode','endless'),shape:store.get('shape','round'),level:store.get('level',1)};
 if(!P.SHAPES[setup.shape])setup.shape='round';if(!['endless','match','team'].includes(setup.mode))setup.mode='endless';
 const LEVELS=[.08,.36,.72],BOTS=9;
 const BOT_NAMES=['Button','Bobbin','Tilly','Mr Thimble','Velcro','Patches','Fuzz','Needles','Corduroy','Denim','Pom Pom','Tweed','Zipper','Yarnold','Scraps','Flannel','Muffin','Tassel','Quilty','Lint','Sir Snips','Doily','Gingham','Hemma','Loopy','Tangle','Muslin','Biscuit','Pocket','Wooly'];
@@ -1337,7 +1346,7 @@ function view(b){                          // what the screen keeps about one cr
 }
 function addView(b){const v=view(b);V.bodies.set(b.id,v);if(V.mode!=='team')landCol[b.land]=decLook(b.look).col;return v}
 function freeCol(want){const used=new Set();for(const b of V?V.bodies.values():[])used.add(landCol[b.land]);if(want!=null&&!used.has(want))return want;const f=[...Array(12).keys()].filter(c=>!used.has(c));return f.length?f[Math.floor(Math.random()*f.length)]:Math.floor(Math.random()*12)}
-function resetFx(){sparks.length=0;floats.length=0;waves.length=0;ghosts.length=0;cam.k=0;$('feed').textContent='';$('toast').classList.remove('on');dropTiles();miniDirty=true}
+function resetFx(){sparks.length=0;floats.length=0;waves.length=0;ghosts.length=0;cam.k=cam.kv=0;$('feed').textContent='';$('toast').classList.remove('on');dropTiles();miniDirty=true}
 
 function mkView(s){return{shape:s.shape,mode:s.mode,W:s.W,org:s.org,total:s.total,grid:s.grid,lock:s.lock,count:s.count,box:s.box,calm:s.calm,mark:s.mark,stack:s.stack,comp:s.comp,bodies:new Map(),left:s.left}}
 const botName=()=>{const used=new Set([...(V?V.bodies.values():[])].map(b=>b.name));const f=BOT_NAMES.filter(n=>!used.has(n));return f[Math.floor(Math.random()*f.length)]||'Scrap'};
@@ -1352,7 +1361,7 @@ function startLocal(m,attract){
   for(let i=0,n=m==='team'?7:BOTS;i<n;i++){const b=P.addBody(S,{id:'b'+i,bot:true,name:botName(),look:botLook()});addView(b);P.spawn(S,b)}
   drainLocal();state=attract?'menu':'play';mode=attract?'menu':m;
   if(!attract)newRun();
-  const f=me||[...V.bodies.values()][0];cam.who=f;cam.x=f.x;cam.y=f.y;cam.z=wantZoom();
+  const f=me||[...V.bodies.values()][0];camAt(f);cam.z=wantZoom();cam.px=0;
   aim.a=me?me.h:0;
 }
 function drainLocal(){for(const e of S.ev)onEvent(e);S.ev.length=0}
@@ -1392,7 +1401,7 @@ function onEvent(e){
       if(on||state==='menu'){const w=wave(e.cells,e,0);w.mine=mine;waves.push(w);if(waves.length>10)waves.shift()}
       if(mine){
         run.claimed+=e.cells.length;ST.cells+=e.cells.length;if(p>run.big)run.big=p;if(p>ST.big){if(ST.big>1&&p>=2)cheer(LT('Your biggest loop yet!'),'big');ST.big=p}
-        sfx('claim',p);cam.k=Math.min(1,cam.k+.12+p*.05);b.sq=.45;shake(p>4?.35:p>1.5?.18:0);
+        sfx('claim',p);punch(.12+p*.05);b.sq=.45;shake(p>4?.35:p>1.5?.18:0);
         if(p>=1.2)threads(e.cells,p);popMine(p);
         if(p>=.15)if(mine)hush=clock+1.5;floats.push({x:e.x,y:e.y-64,s:'+'+fmt(p),t:0,b:clamp(p/6,0,1)});
         if(pct(e.cut)>=1)toast(LT('Cut off {p} more!',{p:fmt(pct(e.cut))}));
@@ -1406,7 +1415,7 @@ function onEvent(e){
       const by=e.by!=null?V.bodies.get(e.by):null,mine=b===me,byMe=by&&by===me&&by!==b;
       scraps(e.x,e.y,b,e.tr||b.tr);
       if(!online||!b.rm){b.alive=false;b.out=false}
-      if(byMe){run.kills++;ST.kos++;stat('add','kos',1);if(e.why==='cover')ST.cover++;run.marks.push({t:run.t,k:'ko',cr:b.cr,col:colOf(b.land),n:b.name});run.who.push({cr:b.cr,col:colOf(b.land),n:b.name});sfx('snip');shake(.45);cam.k=Math.min(1,cam.k+.35);
+      if(byMe){run.kills++;ST.kos++;stat('add','kos',1);if(e.why==='cover')ST.cover++;run.marks.push({t:run.t,k:'ko',cr:b.cr,col:colOf(b.land),n:b.name});run.who.push({cr:b.cr,col:colOf(b.land),n:b.name});sfx('snip');shake(.45);punch(.35);
         toast(LT(e.why==='cover'?'You covered {n}!':'You snipped {n}!',{n:b.name}));tipDone(2)}
       else if(mine){sfx('dead');shake(.8);onMyKo(b,by,e.why)}
       else if(near(e.x,e.y))sfx('snipFar');
@@ -1498,25 +1507,37 @@ let W=1,H=1,DPR=1,qual=1;
 let touchUI=matchMedia('(pointer:coarse)').matches;
 function resize(){
   W=Math.max(1,cv.clientWidth);H=Math.max(1,cv.clientHeight);DPR=Math.min(window.devicePixelRatio||1,2);
-  DPR=Math.min(DPR,Math.sqrt(2.9e6/(W*H)))*qual;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  const k=clamp(Math.round(zoomBase()*DPR*10)/10,.7,1.7);cam.px=0;if(k!==TS){TS=k;dirtyAll()}                 // old tiles stay up, a little soft, until each is repainted
+  DPR=Math.min(DPR,Math.sqrt(4.4e6/(W*H)))*qual;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  cam.px=0;                                 // old tiles stay up, a little soft, until each is repainted at the new size
 }
 const zoomBase=()=>Math.sqrt(W*H)/(Math.min(W,H)<520?660:790);
 function wantZoom(){const w=cam.who,n=w&&V&&V.mode!=='team'?V.count[w.land]:V&&V.mode==='team'?1400:0;const s=Math.sqrt(n*64/Math.PI);return zoomBase()*790/(790+Math.min(s,900)*.42)}
+/* The camera hangs on the creature by a spring: what eases is the offset between them, not the camera's own place, so on a
+   straight line the creature stays on exactly the same pixel whatever the frame rate, and the view only swings when it turns. */
+const LEAD=46;
+// One step of a critically damped spring from x (speed v) toward `to`, exact for any dt. Returns [x, v].
+const spring=(x,v,to,w,dt)=>{const d=x-to,q=(v+w*d)*dt,e=Math.exp(-w*dt);return[to+(d+q)*e,(v-w*q)*e]};
+const punch=a=>{cam.kv=Math.min(cam.kv+a*16,16)};           // the view pulls back a touch, peaking at about a, and settles
+function camAt(f,at){const p=at||f;cam.who=f;cam.wx=p.x;cam.wy=p.y;cam.ox=cam.oy=cam.vx=cam.vy=0;cam.x=p.x;cam.y=p.y}
+// Keep v within l either side, slowing down over the last stretch instead of stopping dead at the arena's edge.
+const soft=(v,l)=>{if(l<=0)return 0;const k=Math.min(110,l),a=Math.abs(v),b=l-k;return a<=b?v:Math.sign(v)*(b+k*(1-Math.exp((b-a)/k)))};
 function camTo(dt){
   let w=cam.who;if(state==='menu'&&(!w||!w.alive||clock>cam.next)){cam.next=clock+14;const a=[...V.bodies.values()].filter(b=>b.alive).sort((p,q)=>V.count[q.land]-V.count[p.land]);if(a[0])w=cam.who=a[Math.floor(Math.random()*Math.min(3,a.length))]}
   if(me)w=cam.who=me;if(!w)return;
-  // The zoom moves in small steps and stops exactly on one where a land tile is a whole number of screen pixels, so tiles
-  // are copied straight to the screen instead of being rescaled every frame (much quicker without a graphics chip, and sharper).
-  const u=TU*DPR,wp=wantZoom()*u;if(!cam.px||Math.abs(wp-cam.px)>Math.max(9,cam.px*.045))cam.px=Math.round(wp/4)*4;
-  const zs=cam.px/u,z=zs*(1-cam.k*.07);cam.k*=Math.exp(-dt*3.2);cam.z+=(z-cam.z)*(1-Math.exp(-dt*2.6));
-  cam.exact=cam.px<=1.75*TU&&Math.abs(cam.z/zs-1)<.004&&cam.k<.05;
-  if(cam.exact){cam.z=zs;const k=cam.px/TU;if(k!==TS){TS=k;dirtyAll()}}
-  const h=P.SHAPES[V.shape].half+150,hw=W/2/cam.z,hh=H/2/cam.z;
-  let tx=w.x+Math.cos(w.h)*46,ty=w.y+Math.sin(w.h)*46;
-  if(state==='menu'&&W>760)tx-=W*.17/cam.z;
-  else{const lx=Math.max(0,h-hw),ly=Math.max(0,h-hh);tx=clamp(tx,-lx,lx);ty=clamp(ty,-ly,ly)}
-  const k=1-Math.exp(-dt*(state==='menu'?1.6:7));cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;
+  // The zoom moves in steps and stops exactly on one where a land tile is a whole number of screen pixels, so tiles are
+  // copied straight to the screen instead of being rescaled every frame (much quicker without a graphics chip, and sharper).
+  const u=TU*DPR,wp=wantZoom()*u,first=!cam.px;if(first||Math.abs(wp-cam.px)>Math.max(12,cam.px*.07)){cam.px=Math.round(wp/4)*4;TS=Math.min(cam.px/TU,2.4)}
+  const zs=cam.px/u;if(first&&cam.z>0&&Math.abs(cam.z/zs-1)<.03){cam.z=zs;cam.zv=0}
+  [cam.k,cam.kv]=spring(cam.k,cam.kv,0,6,dt);if(Math.abs(cam.k)<.004&&Math.abs(cam.kv)<.03)cam.k=cam.kv=0;
+  const z0=cam.zb||cam.z;if(first)cam.zb=cam.z;else[cam.zb,cam.zv]=spring(z0,cam.zv,zs,4,dt);
+  if(Math.abs(cam.zb/zs-1)<.0006&&Math.abs(cam.zv)<zs*.004){cam.zb=zs;cam.zv=0}
+  cam.z=cam.zb*(1-cam.k*.07);cam.exact=cam.px<=2.4*TU&&cam.zb===zs&&!cam.k;
+  // Whoever is followed jumped (a new start, or someone else to watch): stay where we are and glide over.
+  const jx=w.x-cam.wx,jy=w.y-cam.wy;if(!(jx*jx+jy*jy<3600)){cam.ox-=jx||0;cam.oy-=jy||0}cam.wx=w.x;cam.wy=w.y;
+  const menu=state==='menu',f=menu?2.2:6.5;let lx=Math.cos(w.h)*LEAD,ly=Math.sin(w.h)*LEAD;if(menu&&W>760)lx-=W*.17/cam.z;
+  [cam.ox,cam.vx]=spring(cam.ox,cam.vx,lx,f,dt);[cam.oy,cam.vy]=spring(cam.oy,cam.vy,ly,f,dt);
+  cam.x=w.x+cam.ox;cam.y=w.y+cam.oy;
+  if(!(menu&&W>760)){const h=P.SHAPES[V.shape].half+150;cam.x=soft(cam.x,h-W/2/cam.z);cam.y=soft(cam.y,h-H/2/cam.z)}
 }
 const trPath=(t,x,y)=>{const p=new Path2D();const n=t.length;p.moveTo(t[0],t[1]);let i=2;for(;i+3<n;i+=2)p.quadraticCurveTo(t[i],t[i+1],(t[i]+t[i+2])/2,(t[i+1]+t[i+3])/2);p.lineTo(x,y);return p};
 function boxOut(t,x0,y0,x1,y1){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<t.length;i+=2){const x=t[i],y=t[i+1];if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}return c<x0||a>x1||d<y0||b>y1}
@@ -1525,9 +1546,10 @@ function render(dt){
   const g=ctx,K=DPR*cam.z;let ox=0,oy=0;
   if(trauma>0){const q=trauma*trauma*13;ox=Math.sin(clock*61)*q;oy=Math.sin(clock*83+1)*q;trauma=Math.max(0,trauma-dt*1.9)}
   g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle=TABLE;g.fillRect(0,0,cv.width,cv.height);
-  g.setTransform(K,0,0,K,Math.round(cv.width/2-(cam.x+ox)*K),Math.round(cv.height/2-(cam.y+oy)*K));
+  // Only the ground is lined up with whole pixels (it stays sharp); everything that moves is drawn exactly where it is.
+  const ex=cv.width/2-(cam.x+ox)*K,ey=cv.height/2-(cam.y+oy)*K;g.setTransform(K,0,0,K,ex,ey);
   const x0=cam.x-W/2/cam.z-20,y0=cam.y-H/2/cam.z-20,x1=cam.x+W/2/cam.z+20,y1=cam.y+H/2/cam.z+20;
-  perf.tiles+=drawTiles(g,x0,y0,x1,y1,4.5,cam.exact?[Math.round(cv.width/2-(cam.x+ox)*K),Math.round(cv.height/2-(cam.y+oy)*K),K]:null);
+  perf.tiles+=drawTiles(g,x0,y0,x1,y1,cam.exact?[Math.round(ex+V.org*K),Math.round(ey+V.org*K)]:null);
   for(let i=ghosts.length-1;i>=0;i--){const q=ghosts[i];q.t+=dt;if(q.t>.55){ghosts.splice(i,1);continue}g.globalAlpha=1-q.t/.55;g.fillStyle=COLS[q.col].c;g.translate(0,-q.t*26);g.fill(q.p);g.translate(0,q.t*26);g.globalAlpha=1}
   for(let i=waves.length-1;i>=0;i--){                     // claimed land sweeps in from where the loop closed
     const w=waves[i];w.t+=dt;const u=w.t/w.T;if(u>=1.5){waves.splice(i,1);continue}
@@ -1792,7 +1814,8 @@ function paintMenu(){
      s  the round: { r round id, h arena, m mode, f bots on, o over, b [[id, slot, land, name, look, bot], ...] }
      b  12 times a second: "T,left;slot,flags,x,y,h,t0,spawn,kills,wait;..." at match time T
      e/<n>  numbered events: land changes (as runs of cells), claims, snips, spawns, the end
-     m  the whole map every 5 s: { r, q (last event in it), d (runs) }, for people who join late, come back, or missed one
+     m  the whole map every 5 s: { r, q (last event in it), d (runs) }, for people who join late, come back, or missed one.
+        A long one goes as { r, q, n } with its runs in mp/0 … mp/<n-1>, each { r, q, d }: the relay takes 4 KB at a time
      t  every 1.5 s, the full line of every ribbon that is out, for the same people
    A browser applies events in order and falls back to the next map if one is missing. Your own loop is filled in on your
    screen at once and corrected if the runner disagrees. If the runner leaves, the next longest-there person carries on
@@ -1811,6 +1834,8 @@ function unpackMap(s,g,base){let p=0;const it=nums(String(s||''));for(;;){const 
 const packLine=t=>{const o=[];let x=0,y=0;const z=n=>n<0?-n*2-1:n*2;for(let i=0;i<t.length;i+=(i+4<t.length?4:2)){const a=Math.round(t[i]),b=Math.round(t[i+1]);vPut(o,z(a-x));vPut(o,z(b-y));x=a;y=b}return o.join('')};
 const unpackLine=s=>{const o=[],u=n=>n&1?-(n+1)/2:n/2;let x=0,y=0,k=0;for(const n of nums(String(s||''))){if(k++%2){y+=u(n);o.push(x,y)}else x+=u(n);if(o.length>4000)break}return o};
 const SEND=80,FILL=8,MAXP=8,SEND_PTS=12;
+const MAXMSG=2900;                         // characters in one update; the relay's limit is 4,096 bytes with its own wrapping
+const linesOf=t=>{const o=[''];for(const l of t.split(';')){const a=o[o.length-1];if(a&&a.length+l.length>MAXMSG-200)o.push(l);else o[o.length-1]=a?a+';'+l:l}return o};
 const NEXT=12;                             // seconds between rounds online
 const cleanRoom=s=>String(s||'').toLowerCase().replace(/^pa-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17);
 const Net={
@@ -1860,13 +1885,13 @@ const Net={
     if(b===this.uid)this.takeOver(was);
     else{if(this.host)this.dropHost();this.fresh=true;const o=this.others.get(b);if(o&&o.v)this.fromHost(o.v)}
   },
-  dropHost(){this.host=false;this.H=null;if(this.ref)this.ref.update({s:null,b:null,e:null,m:null,t:null}).catch(()=>{})},
+  dropHost(){this.host=false;this.H=null;if(this.ref)this.ref.update({s:null,b:null,e:null,m:null,mp:null,t:null}).catch(()=>{})},
 
   // ---------- following the runner ----------
   fromHost(v){
     let s;if(v.s!==this.sTxt||this.fresh){try{s=JSON.parse(v.s)}catch(e){return}this.sTxt=v.s;this.sObj=s}else s=this.sObj;
     if(!s||!P.SHAPES[s.h]||!['endless','match','team'].includes(s.m)||!Array.isArray(s.b))return;
-    const m=v.m;
+    const m=this.mapOf(v);
     if(s.r!==this.rid||this.fresh){
       if(!m||m.r!==s.r)return;
       if(s.r!==this.rid)this.newRound(s);this.fresh=false;this.loadMap(m);
@@ -1914,7 +1939,7 @@ const Net={
     else if(q.k==='s'&&b){
       b.sp=q.n;b.snaps.length=0;b.hist=[];b.pre=null;b.tr=[];b.out=false;b.h=q.h;
       if(b===me){this.sp=q.n;this.rq=0;this.L={x:q.x,y:q.y,h:q.h,want:q.h};this.path=[];this.simT=0;me.out=false;
-        if(!run||run.done||V.mode==='endless'){newRun();if(run)run.t=0}state='play';goHud();cam.x=q.x;cam.y=q.y}
+        if(!run||run.done||V.mode==='endless'){newRun();if(run)run.t=0}state='play';goHud();camAt(me,q)}
       onEvent({k:'spawn',id,x:q.x,y:q.y,h:q.h});
     }
     else if(q.k==='o')onEvent({k:'over'});else if(q.k==='a')onEvent({k:'all',id});
@@ -1945,11 +1970,13 @@ const Net={
   // ---------- every frame ----------
   frame(dt,hidden){
     if(!this.ref)return;const now=this.now();
+    // Moving things follow a clock that ticks with the screen: the real one only counts whole milliseconds, which shows as shaking.
+    this.fc=hidden||!this.fc||Math.abs(now-this.fc)>120?now:this.fc+dt*1000;this.fc+=(now-this.fc)*.03;const fc=this.fc;
     if(now>this.elT){this.elT=now+500;this.elect()}
     if(this.host)this.run(now);
-    if(this.L&&!hidden&&!(over))this.mine(now);
+    if(this.L&&!hidden&&!(over))this.mine(fc);
     for(const b of V.bodies.values()){
-      if(b===me||!b.lag||!b.alive)continue;if(b.snaps.length){const rt=b.lag.time(now);NetSmooth.sample(b.snaps,rt,b,['x','y'],['h'],220);b.shown=rt;const q=b.hist,l=q[q.length-1];
+      if(b===me||!b.lag||!b.alive)continue;if(b.snaps.length){const rt=b.lag.time(fc);if(NetSmooth.sample(b.snaps,rt,b,['x','y'],['h'],220)==='lerp')this.curve(b,rt);b.shown=rt;const q=b.hist,l=q[q.length-1];
         if(!l||Math.hypot(l[1]-b.x,l[2]-b.y)>6){q.push([rt,b.x,b.y]);if(q.length>900)q.splice(0,200);if(b.out&&rt>=b.t0-30)b.tr.push(b.x,b.y)}}
     }
     if(V.left!==Infinity&&!over)V.left=Math.max(0,V.left-dt);
@@ -1957,15 +1984,23 @@ const Net={
     if(this.hold&&now>this.hold){this.hold=null;setMsg('')}
     if(now-this.sendT>=SEND||hidden&&now-this.sendT>=SEND){this.sendT=now;this.send()}
   },
+  // Between two updates people go round a curve, not along a straight line: the headings at both ends say which.
+  curve(b,t){
+    const s=b.snaps;let i=s.length-2;while(i>0&&s[i].t>t)i--;const p=s[i],q=s[i+1],T=q.t-p.t,d=Math.hypot(q.x-p.x,q.y-p.y);
+    if(!(T>0)||T>260||d<1||Math.abs(wrap(q.h-p.h))>2.4)return;
+    const u=clamp((t-p.t)/T,0,1),v=1-u,A=v*v*(1+2*u),B=u*u*(3-2*u),C=u*v*v*d,D=-u*u*v*d;
+    b.x=A*p.x+B*q.x+C*Math.cos(p.h)+D*Math.cos(q.h);b.y=A*p.y+B*q.y+C*Math.sin(p.h)+D*Math.sin(q.h);
+  },
   mine(now){
     const L=this.L,ms=P.TICK*1000;if(!this.simT||Math.abs(now-this.simT)>400)this.simT=now-ms;
     L.want=aim.a;let n=0;
-    while(this.simT+ms<=now&&n<24){this.simT+=ms;n++;P.advance(V,L,P.TICK);const t=Math.round(this.simT);this.k=(this.k||0)+1;
+    while(this.simT+ms<=now&&n<24){this.simT+=ms;n++;L.px=L.x;L.py=L.y;L.ph=L.h;P.advance(V,L,P.TICK);const t=Math.round(this.simT);this.k=(this.k||0)+1;
       if(this.k%2===0||!this.path.length){this.path.push([t,L.x,L.y,L.h]);if(this.path.length>1800)this.path.splice(0,300)}
       const own=P.ownerAt(V,L.x,L.y)===me.land;
       if(!me.out&&!own){me.out=true;me.t0=t;me.tr=[L.x,L.y];onEvent({k:'out',id:me.id})}
       else if(me.out){const r=me.tr,z=r.length;if(z<2||Math.hypot(L.x-r[z-2],L.y-r[z-1])>=7)r.push(L.x,L.y);if(own)this.guess(t)}}
-    me.x=L.x;me.y=L.y;me.h=L.h;
+    // Shown between the last two steps, as offline, so any screen speed moves evenly.
+    if(L.px==null){L.px=L.x;L.py=L.y;L.ph=L.h}const k=clamp((now-this.simT)/ms,0,1);me.x=lerp(L.px,L.x,k);me.y=lerp(L.py,L.y,k);me.h=L.ph+wrap(L.h-L.ph)*k;
   },
   // Our loop just closed on this screen: fill it in now, and let the runner confirm it.
   guess(t){
@@ -1977,8 +2012,12 @@ const Net={
     const u=this.base(),now=u.ts;if(document.hidden&&!this.host&&this.last&&now-this.last<900)return;this.last=now;
     // Only what has changed; everything again every 3 s, in case the server dropped our node while the Wi-Fi was away.
     if(now>this.fullT)this.fullT=now+3000;else for(const k in u)if(k!=='ts'&&k!=='p'&&this.sent[k]===u[k])delete u[k];
-    Object.assign(this.sent,u);if(this.host&&this.H){const H=this.H;Object.assign(u,H.out);H.out={}}
-    this.ref.update(u).catch(()=>this.resend());
+    Object.assign(this.sent,u);const L=[u];if(this.host&&this.H){const H=this.H,at=k=>k==='s'?0:k[1]==='/'?1:k[0]==='m'?k==='m'?3:2:k==='b'?4:5;
+      L.push(Object.fromEntries(Object.entries(H.out).sort((p,q)=>at(p[0])-at(q[0]))));H.out={}}   // the round, its events, the map, then where everyone is
+    // The relay hangs up on anyone who sends more than 4 KB at once, so a big update goes as several, in order.
+    let o={},n=0;const go=()=>{if(n){this.ref.update(o).catch(()=>this.resend());o={};n=0}};
+    for(const q of L)for(const k in q)for(const v of k==='t'&&q[k]?linesOf(q[k]):[q[k]]){const z=k.length+8+(JSON.stringify(v===undefined?null:v)||'').length;if(n&&(n+z>MAXMSG||k in o))go();o[k]=v===undefined?null:v;n+=z}
+    go();
   },
 
   // Our node went missing or a write failed: say everything again, the match too if we run it.
@@ -2042,11 +2081,19 @@ const Net={
     if(H.minePt&&this.path.length>1500){}
     O.b=R(H.t0)+','+(S1.left===Infinity?-1:R(S1.left*10))+S1.bodies.map(b=>';'+[b.slot,(b.alive?1:0)|(b.out?2:0),R(b.x*4),R(b.y*4),R(b.h*100),b.out?R((b.t0-S1.t)*P.TICK*1000):0,b.spawn,b.kills,b.alive?0:Math.max(0,R((b.wait-S1.t)/6))].join(',')).join('');
     const s=JSON.stringify({r:this.rid,h:S1.shape,m:S1.mode,f:this.cfg.f,o:S1.over?1:0,b:S1.bodies.map(b=>[b.id,b.slot,b.land,b.name,b.look,b.bot?1:0])});if(s!==H.roster){H.roster=O.s=s;this.sObj=JSON.parse(s);this.roster(this.sObj)}
-    if(now>H.mapT){H.mapT=now+5000;O.m={r:this.rid,q:H.seq,d:packMap(S1.grid)};while(H.evs.length&&H.evs[0][1]<now-7000){O['e/'+H.evs[0][0]]=null;H.evs.shift()}if(H.first){H.first=false}}
+    if(now>H.mapT){H.mapT=now+5000;this.sendMap(O,packMap(S1.grid));while(H.evs.length&&H.evs[0][1]<now-7000){O['e/'+H.evs[0][0]]=null;H.evs.shift()}if(H.first){H.first=false}}
     if(now>H.trT){H.trT=now+1500;O.t=S1.bodies.filter(b=>b.alive&&b.out).map(b=>b.slot+':'+packLine(b.tr)).join(';')||null}
     if(H.loc.length){const l=H.loc;H.loc=[];for(const [n,q] of l){this.seq=n;this.event(q)}}
     this.rows(O.b);
     if(S1.over){if(!H.over)H.over=now+NEXT*1000;else if(now>H.over){this.newMatch();H.mapT=0}}
+  },
+  // A map too long for one update goes ahead in numbered parts, each marked with the map's q, and m says how many (n).
+  sendMap(O,d){
+    const q=this.H.seq,m={r:this.rid,q};if(d.length<MAXMSG-300)m.d=d;else{let n=0;for(let i=0;i<d.length;i+=MAXMSG-300)O['mp/'+n++]={r:this.rid,q,d:d.slice(i,i+MAXMSG-300)};m.n=n}
+    delete O.m;O.m=m;
+  },
+  mapOf(v){
+    const m=v.m;if(!m||!(m.n>0))return m;let d='';for(let i=0;i<m.n;i++){const p=v.mp&&v.mp[i];if(!p||p.r!==m.r||p.q!==m.q)return null;d+=p.d}return{r:m.r,q:m.q,d};
   },
   // Turn what the core did into numbered events for the room, and for this screen (the runner's own view takes the same road).
   emit(){
@@ -2095,10 +2142,10 @@ function showAd(id){
 // =====================================================================
 //  Main loop
 // =====================================================================
-const perf={n:0,sum:0,tiles:0,slow:0,js:0,max:0};let last=performance.now(),lastFrame=last;
+const perf={raw:0,n:0,sum:0,tiles:0,slow:0,js:0,max:0};let last=performance.now(),lastFrame=last;
 function frame(t){
   requestAnimationFrame(frame);
-  const p0=performance.now(),raw=Math.max(0,(t-last)/1000);last=t;lastFrame=p0;const dt=Math.min(.1,raw);
+  const p0=performance.now(),raw=perf.raw=Math.max(0,(t-last)/1000);last=t;lastFrame=p0;const dt=Math.min(.1,raw);
   try{
     if(!paused){clock+=dt;if(state==='play')steer();if(online)Net.frame(dt);else stepLocal(dt);if(run&&state==='play')run.t+=dt}
     camTo(Math.min(dt,.05));render(paused?0:Math.min(dt,.05));if(state!=='menu')hud(dt);if(online&&over&&!$('end').hidden)nextIn();drawWho(t/1000);drawTip(t/1000);
