@@ -100,9 +100,11 @@
       // ---- the driver's feet and hands ----
       this.thr += clamp(c.gas - this.thr, -9 * DT, 7 * DT); this.brk += clamp(c.brake - this.brk, -9 * DT, (s.c.race ? 9 : 6.5) * DT);
       const spd = Math.hypot(this.u, this.v), U = Math.max(this.u, 0.5), bf = this.u > 2 ? Math.atan2(this.v + this.r * s.a, U) : 0, pk = Math.atan(s.sa); let tar;
-      const low = s.lock * Math.exp(-Math.max(0, this.u) / 7.5);
+      const low = s.lock * Math.exp(-Math.max(0, this.u) / 7.5); let sw = c.steer;
+      // a person with the steering help on asks for a rate of turn, not a wheel angle: let go and the car runs straight, hold it and the car turns as hard as its tyres can
+      if (H.steer && H.hum) { const x = sw, k = smooth(5, 11, this.u), rw = x * (this.gmax || 9) / U; sw = lerp(x, clamp(x * 0.62 + x * x * x * 0.30 + (rw - this.r) * 0.55 * clamp(14 / U, 0.25, 1), -1, 1), k); }
       if (H.steer) { // hold the front tyres at the angle where they grip most, never past it; hands off lets the car run straight
-        const sc = smooth(3, 9, this.u); tar = c.steer * Math.max(low, pk * (1.02 + 0.16 * smooth(18, 6, this.u))) + bf * 0.94 * sc; const over = smooth(0.09, 0.30, Math.abs(Math.atan2(this.v, U))) * sc; if (this.u > 6) tar += clamp(-this.r * 0.07, -0.08, 0.08) * over;
+        const sc = smooth(3, 9, this.u); tar = sw * Math.max(low, pk * (1.02 + 0.16 * smooth(18, 6, this.u))) + bf * 0.94 * sc; const over = smooth(0.09, 0.30, Math.abs(Math.atan2(this.v, U))) * sc; if (this.u > 6) tar += clamp(-this.r * 0.07, -0.08, 0.08) * over;
       } else tar = c.steer * (low + (s.lock - low) * 0.18 + pk * 1.3 / (1 + this.u * 0.004)) + bf * 0.45 * smooth(4, 12, this.u);
       tar = clamp(tar, -s.lock, s.lock); const rate = (H.steer ? 3.4 : 4.6) * DT; this.st += clamp(tar - this.st, -rate, rate);
       // ---- gears ----
@@ -144,11 +146,11 @@
           const mu = s.mu * gr * (k > 2 ? sg * lerp(1, 1.0 / s.mu, 0.6) : sg) * (1 - s.ls * (Fz / F0 - 1) * (Fz > F0 ? 1 / (1 + 0.12 * (Fz / F0 - 1)) : 1)), sxp = s.sx * (k > 2 ? 1.8 : 1), sap = s.sa * (k > 2 ? 1.7 : 1), sx = (this.w[q] * s.r - wu) / au, ta = wv / au, a = sx / sxp, b = ta / sap, sig = Math.sqrt(a * a + b * b), B = Math.tan(PI / (2 * s.C)), D = Math.max(0, mu * Fz), Fm = D * Math.sin(s.C * Math.atan(B * sig)), k1 = sig > 1e-4 ? Fm / sig : D * s.C * B, fx = k1 * a, fy = -k1 * b;
           // drive: shared between the wheels, and a limited slip differential passes some from the faster wheel to the slower
           let T = Td * dv[q]; if (fr2) T += s.aw > 0 ? (q ? 1 : -1) * clamp(dF * lk * 0.25, -Math.abs(Td) * 0.3 * s.lsd - 40, Math.abs(Td) * 0.3 * s.lsd + 40) : 0; else T += s.aw < 1 ? (q === 3 ? 1 : -1) * clamp(dR * lk * 0.25, -Math.abs(Td) * 0.45 * s.lsd - 60, Math.abs(Td) * 0.45 * s.lsd + 60) : 0;
-          let bt = Fb * (fr2 ? s.bias : 1 - s.bias) / 2 * s.r; if (H.abs) { if (sx < -sxp * 1.05 && this.u > 3) this.bk[q] = Math.max(0.12, this.bk[q] - 26 * h2); else this.bk[q] = Math.min(1, this.bk[q] + 9 * h2); bt *= this.bk[q]; } if (c.hb && !fr2) bt += s.m * G * 0.55 * s.r;
+          let bt = Fb * (fr2 ? s.bias : 1 - s.bias) / 2 * s.r; if (H.abs) { if ((sx < -sxp * 1.05 || (H.hum && fr2 && sig > 1.02 && Math.abs(ta) > sap * 0.55)) && this.u > 3) this.bk[q] = Math.max(0.12, this.bk[q] - 26 * h2); else this.bk[q] = Math.min(1, this.bk[q] + 9 * h2); bt *= this.bk[q]; } if (c.hb && !fr2) bt += s.m * G * 0.55 * s.r;
           const Id = s.Iw + (dv[q] && this.shiftT <= 0 ? s.Ie * ga * ga * dv[q] : 0), slope2 = D * s.C * B / (sxp * au) * s.r * s.r * (sig > 1 ? 0.35 : 1); let dw = (T - fx * s.r) * h2 / (Id + slope2 * h2); this.w[q] += dw; const bb = bt * h2 / (Id + slope2 * h2 * 0.0); if (this.w[q] > 0) this.w[q] = Math.max(wu > 0 ? 0 : Math.min(0, this.w[q]), this.w[q] - bb); else this.w[q] = Math.min(0, this.w[q] + bb);
           const maxW = s.red * 1.03 / Math.abs(ga) * TAU / 60; if (dv[q] && this.gear > 0 && this.w[q] > maxW && this.shiftT <= 0) this.w[q] = Math.max(maxW, this.w[q] - 60 * h2 * 10);
           const fX = fr2 ? fx * cs - fy * sn : fx, fY = fr2 ? fx * sn + fy * cs : fy; X += fX; Y += fY; M += fY * fo - fX * le;
-          this.skid[q] = sig > 1.05 ? (sig - 1.05) * Math.max(Math.abs(wv), Math.abs(this.w[q] * s.r - wu)) : 0; this.sl[q] = sig; if (dv[q] && sx > sxp * 1.05) tcs = Math.max(tcs, sx / sxp - 1.05);
+          this.skid[q] = sig > 1.05 ? (sig - 1.05) * Math.max(Math.abs(wv), Math.abs(this.w[q] * s.r - wu)) : 0; this.sl[q] = sig; if (dv[q] && sx > sxp * 1.05) tcs = Math.max(tcs, sx / sxp - 1.05); if (H.hum && dv[q] && sx > sxp * 0.2 && sig > 1.0) tcs = Math.max(tcs, (sig - 1.0) * 0.7);
         }
         const air = s.cd * tow * u * Math.abs(u), roll = (0.012 + drag) * N * clamp(u, -1, 1); X -= air + roll; Y -= drag * N * clamp(v, -1, 1);
         const ax = X / s.m, ay = Y / s.m; sumX += ax; sumY += ay; this.r += (M + (z ? 0 : 0) + dMz) / s.I * h2; const s1 = Math.sin(this.h), c1 = Math.cos(this.h), an = N / s.m; // world acceleration: the tyres, and the road's own slope
@@ -156,7 +158,8 @@
       }
       this.x += this.vx * DT; this.z += this.vz * DT; const f = 1 - Math.exp(-DT / (s.c.race ? 0.05 : 0.085)); this.ax += (sumX / SUB - this.ax) * f; this.ay += (sumY / SUB - this.ay) * f;
       if (spd < 0.4 && c.gas < 0.05 && !(rev && c.brake > 0.05)) { this.vx *= 0.9; this.vz *= 0.9; this.r *= 0.9; }
-      if (H.tc) this.tcf = tcs > 0 ? Math.max(0.05, this.tcf - (6 + tcs * 14) * DT) : Math.min(1, this.tcf + 3.2 * DT); else this.tcf = Math.min(1, this.tcf + 4 * DT);
+      if (H.hum && H.esc && this.u > 8 && Math.abs(sw) > 0.8 && Math.max(this.sl[0], this.sl[1]) > 0.97 && this.off < 3) tcs = Math.max(tcs, this.tcf > 0.30 ? 0.12 : 0); // pushing wide: ease the gas until it bites again
+      if (H.tc || (H.hum && H.esc && tcs === 0.12)) this.tcf = tcs > 0 ? Math.max(0.05, this.tcf - (6 + tcs * 14) * DT) : Math.min(1, this.tcf + 3.2 * DT); else this.tcf = Math.min(1, this.tcf + 4 * DT);
       const stiff = s.c.race ? 0.35 : [1, 0.75, 0.55][s.t.susp] * (s.c.c === 'exotic' ? 0.6 : 1); this.pitch = -this.ax * 0.0042 * stiff; this.roll = this.ay * 0.0062 * stiff; // for drawing: nose down when braking, leaning out of the bend
       this.wall(t, hw); this.tow = 0; this.wrong = rel < -0.3 && this.u > 3 ? this.wrong + DT : 0;
     }
