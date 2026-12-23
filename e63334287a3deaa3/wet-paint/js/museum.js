@@ -141,7 +141,7 @@
   }
   // boom(): how far behind the head the camera can be, looking the way it looks now. A wall, floor or ceiling between it and
   // the player stops it; tall furniture only matters where the camera itself would stand (the player's outline shows through the rest)
-  var GAP = 0.2;
+  var GAP = 0.2, MIDDLE = 0.86;                                       // MIDDLE: halfway between belly and head, the part of the player that should always show
   function solid(x, z) { var c = MAP.cj(z) * MAP.W + MAP.ci(x); return MAP.kind[c] === 1 && !MAP.screen[c]; }                       // the free-standing screens fade out instead (behind, below)
   // behind(x, y, z): which screen is between the player and a camera there, or -1
   function behind(x, y, z) {
@@ -158,8 +158,9 @@
     for (d = wallD; d > 0.24 && tall(cam.x + dx * d, HEAD + dy * d, cam.z + dz * d); d -= 0.08);
     return { wall: wallD, want: Math.max(0, d) };
   }
+  var clear = WP.Figure.clear;                                        // what stands between the camera and the player is cut away round them (js/figure.js, clear)
   function aim(dt) {
-    if (free) { world.lift(-1);                                       // tests and screenshots: from anywhere to anywhere, or straight down on a stretch of floor
+    if (free) { world.lift(-1); clear.w = 0;                                       // tests and screenshots: from anywhere to anywhere, or straight down on a stretch of floor
       if (free.from) { camera.position.set(free.from[0], free.from[1], free.from[2]); tgt.set(free.to[0], free.to[1], free.to[2]); camera.lookAt(tgt); camera.updateMatrixWorld(); world.see(free.all ? null : camera, here); }
       else { var d = free.span / (2 * Math.tan(camera.fov * PI / 360)), p = (free.pitch === undefined ? 52 : free.pitch) * PI / 180; camera.position.set(free.x, Math.sin(p) * d, free.z + Math.cos(p) * d); tgt.set(free.x, 0, free.z); camera.lookAt(tgt); world.see(null); }
       me.root.visible = !free.hide; crowd.draw(dt || 0, camera, !free.from); return;
@@ -171,7 +172,7 @@
     var px = cam.x + dx * far, pz = cam.z + dz * far, squeeze = clamp((1.9 - far) / 1.4, 0, 1), up = Math.min(squeeze * 0.55, Math.max(0, world.ceiling(px, pz) - 0.16 - HEAD - dy * far));
     camera.position.set(px, HEAD + dy * far + up, pz); tgt.set(cam.x - dx * 2.2, HEAD - dy * 2.2 + up - squeeze * 0.85, cam.z - dz * 2.2); camera.lookAt(tgt); camera.updateMatrixWorld();
     var a = clamp((far + up * 0.5 - 0.42) / 0.3, 0, 1); me.root.visible = a > 0.02; me.mesh.material.opacity = a; if (me.ink) me.ink.material.opacity = a; ghost.visible = a > 0.9;
-    world.lift(behind(px, camera.position.y, pz), dt); world.see(camera, here); crowd.draw(dt || 0, camera);
+    world.lift(behind(px, camera.position.y, pz), dt); world.see(camera, here); clear.set(cam.x, MIDDLE, cam.z, 1); crowd.draw(dt || 0, camera, false, cam, dt === undefined);
   }
 
   // ------------------------------------------------------------------ what the screen says
