@@ -142,6 +142,7 @@
       audio
       citysound
       placesound
+      passers
       motor
       music
       radio
