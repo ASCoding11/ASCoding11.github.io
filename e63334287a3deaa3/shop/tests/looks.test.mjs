@@ -1,7 +1,7 @@
 // The tycoon games' looks (tycoon-looks.js and each game's js/looks.js) in a real browser, with the real wallet functions
 // over the fake Firestore of fakes.mjs, like shop.test.mjs. Payments and a game's looks are switched on inside the test only.
 //   python3 -m http.server 8962   (from the repo root, in another terminal; PORT=... for another port)
-//   node e63334287a3deaa3/shop/tests/looks.test.mjs [game]
+//   node e63334287a3deaa3/shop/tests/looks.test.mjs [game] [words of a test's name]
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { makeKeys, fakeFirestore, fakeStripe, fakeFetch } from './fakes.mjs';
@@ -17,7 +17,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const BASE = 'http://localhost:' + (process.env.PORT || 8962), HUB = BASE + '/e63334287a3deaa3/';
 const GAMES = { heartwood: 'Heartwood', motherlode: 'Motherlode', gearhead: 'Gearhead' };
-const only = process.argv[2];
+const only = process.argv[2], part = process.argv[3];   // [game] [words of a test's name]
 const ALICE = 'aliceAAAAAAAAAAAAAAAAAAAAAA1', CAP = OWNERS[0];
 const keys = await makeKeys(), env = { FIREBASE_SERVICE_ACCOUNT: keys.serviceAccount, ALLOWED_ORIGINS: BASE };
 let fs = fakeFirestore();
@@ -148,6 +148,27 @@ const BEGIN = {   // from a new game to play: some way in, so every button is ou
 };
 for (const game of Object.keys(GAMES)) {
   if (only && only !== game) continue;
+  test(game + ': "Get emeralds" opens the shop over the game, never another tab, and closing it comes back to where the player was', async () => {
+    fs = fakeFirestore(); CATALOG.PUBLIC = true; resetPricesCache(); seed(ALICE, { balance: 3 });
+    const { ctx, page, errors } = await open(game, { uid: ALICE, pay: true, live: true, vp: { width: 390, height: 780 }, touch: true });
+    await page.waitForFunction(() => TycoonShop.available() && TycoonShop.state().ready);
+    const inGame = async what => {
+      assert.match(await page.getAttribute('#gameShop iframe', 'src'), new RegExp('/shop/\\?in=' + game + '.*#emeralds$'), what); assert.equal(ctx.pages().length, 1, what + ': no new tab');
+      assert.equal(await page.evaluate(() => TycoonShop.isOpen()), false, what + ': this shop steps aside');
+    };
+    await page.evaluate(() => TycoonShop.open()); await page.click('a.ts-bal'); await inGame('the balance'); await page.evaluate(() => GameShop.close()); assert.equal(await page.evaluate(() => TycoonShop.isOpen()), true, 'back');
+    await page.waitForTimeout(700);   // the wallet, read again, has redrawn it
+    const at = await page.evaluate(() => { const c = document.querySelector('.ts-card'); c.scrollTop = c.scrollHeight; return c.scrollTop; }); assert.ok(at > 100);
+    await page.click('.ts-ft a'); await inGame('the note'); await page.evaluate(() => GameShop.close()); await page.waitForTimeout(700);
+    assert.ok(Math.abs(await page.evaluate(() => document.querySelector('.ts-card').scrollTop) - at) < 40, 'back where it was scrolled to'); await page.evaluate(() => TycoonShop.close());
+    // Buy now with too few mangos: back to the same card, unless there is enough cash by then
+    const quick = () => page.evaluate(g => (window[g].core.settled = () => true) && TycoonShop.quickBuy(window[g].core.cashFor(60) + 5, 'A test'), GAMES[game]);
+    assert.equal(await quick(), true); await page.click('.ts-q a.ts-b'); await inGame('Buy now'); await page.evaluate(() => GameShop.close()); assert.ok(await page.isVisible('.ts-q a.ts-b'), 'the same card');
+    await page.click('.ts-q a.ts-b'); await page.evaluate(g => window[g].core.grant(window[g].core.cashFor(6000) + 1e4, 'test'), GAMES[game]); await page.evaluate(() => GameShop.close());
+    assert.equal(await page.evaluate(() => TycoonShop.isOpen()), false, 'paid for already: no card'); await page.evaluate(() => GameShop.open()); await page.evaluate(() => GameShop.close()); assert.equal(await page.evaluate(() => TycoonShop.isOpen()), false, 'only after Get emeralds');
+    CATALOG.PUBLIC = false; assert.deepEqual(errors, []); await ctx.close();
+  });
+
   test(game + ': on a phone the "Trying on" bar covers no control and no words, upright and sideways, in English and Spanish', async () => {
     fs = fakeFirestore(); CATALOG.PUBLIC = true; resetPricesCache(); seed(ALICE, { balance: 5000 });
     Object.keys(CATALOG.ITEMS).filter(id => new RegExp('^' + { heartwood: 'hw', motherlode: 'ml', gearhead: 'gh' }[game] + '-').test(id)).forEach(id => { CATALOG.ITEMS[id][5] = 0; });
@@ -206,6 +227,7 @@ test('a wallet answer that a purchase overtook never takes back what was just bo
   CATALOG.PUBLIC = false; assert.deepEqual(errors, []); await ctx.close();
 });
 
+if (part) tests.splice(0, tests.length, ...tests.filter(t => t[0].includes(part)));
 for (const [n, f] of tests) { try { await f(); passed++; console.log('ok   ' + n); } catch (e) { console.log('FAIL ' + n + '\n     ' + (e.stack || e).split('\n').slice(0, 6).join('\n     ')); } }
 await browser.close();
 console.log(passed + ' of ' + tests.length + ' passed'); process.exit(passed === tests.length ? 0 : 1);

@@ -29,7 +29,7 @@
    While the game starts:
      LoadScreen.part(0.4)              how much of the stage on screen is done, where the game knows (a file's own progress)
      LoadScreen.step('Growing trees')  the stage before is finished, this one begins
-     LoadScreen.done()                 ready. It waits for the game to draw smoothly behind (under half a second), then lifts.
+     LoadScreen.done()                 ready. It waits for the game's first frames behind it (about a fifth of a second), then lifts.
                                        Returns a promise that ends when the player has the game.
      LoadScreen.fail('Why')            stops and says so, with Try again
    The second wait (a mission, a map):
@@ -78,6 +78,7 @@
     // a card of its own, for a game whose menus are cards
     '#ls.ls-card .ls-in{inset:auto auto 0 0;top:0;width:min(470px,46vw);background:var(--ls-card);color:var(--ls-card-ink,var(--ls-ink));grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-content:start;align-items:start}#ls.ls-card .ls-id{grid-row:1;align-self:start}#ls.ls-card .ls-ctl{grid-column:1;grid-row:2;align-self:center}#ls.ls-card .ls-foot{grid-row:3}#ls.ls-card .ls-ctl span{text-shadow:none}#ls.ls-card .ls-shade{background:none}' +
     '@media (max-width:760px) and (orientation:portrait){#ls,#ls.ls-card{--ls-size:clamp(40px,13vw,64px)}#ls .ls-art,#ls.ls-card .ls-art{height:56%}#ls .ls-shade{background:linear-gradient(0deg,var(--ls-bg) 45%,transparent 72%)}#ls .ls-in,#ls.ls-card .ls-in{inset:0;width:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:20px}#ls .ls-id,#ls.ls-card .ls-id{grid-row:1;align-self:end}#ls .ls-ctl,#ls.ls-card .ls-ctl{grid-column:1;grid-row:2;align-self:end}#ls .ls-foot,#ls.ls-card .ls-foot{grid-row:3}#ls.ls-card .ls-in{top:38%;height:auto}#ls.ls-card .ls-art{height:44%}#ls .ls-ctl p{max-width:44vw}#ls .ls-tip{margin-bottom:14px}}' +
+    '@media (min-width:761px) and (max-height:700px){#ls .ls-ctl div{gap:6px 14px;font-size:15px}#ls.ls-card{--ls-size:clamp(38px,8vh,58px)}#ls.ls-card .ls-in{gap:2vh;padding-top:3vh;padding-bottom:3vh}#ls .ls-tip{margin-bottom:12px}}' +
     '@media (max-height:480px){#ls,#ls.ls-card{--ls-size:clamp(30px,5.6vw,48px)}#ls .ls-line{margin-top:6px;font-size:15px}#ls .ls-ctl div{gap:5px 12px;font-size:14px}#ls kbd{padding:.36em .55em}#ls .ls-tip{margin-bottom:10px;font-size:14px}#ls .ls-in{gap:12px 4vw;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}#ls.ls-card .ls-in{width:min(560px,66vw)}#ls.ls-card .ls-tip{display:none}#ls .ls-act{margin-top:10px}#ls button{padding:12px 24px;min-height:44px}}' +
     '@media (prefers-reduced-motion:reduce){#ls,#ls .ls-art img,#ls .ls-bar i:before{transition:none}#ls .ls-bar i.ls-go:after{animation:none;width:100%;opacity:.4}}';
 
@@ -159,10 +160,11 @@
   function bad() { return !!el && el.classList.contains('ls-bad'); }      // (it has said the start failed: only done() takes that back)
   function step(t) { if (!up || bad()) return; at++; frac = 0; if (t) C.now = t; broke = ''; moved(); draw(); }
   function lift() { if (!up) return; up = false; waiting = null; clearInterval(timer); var e = el; el = null; e.classList.add('ls-off'); setTimeout(function () { e.remove(); }, 320); }
-  // the game is drawing behind the screen: wait for three frames in a row that come quickly, or four tenths of a second
+  // the game is drawing behind the screen: its first frame is often a slow one, so wait for a frame that comes quickly after
+  // it, or a fifth of a second (on a computer where every frame is slow, more waiting shows nothing better)
   function smooth(then) {
-    if (document.hidden) return then(); var t0 = performance.now(), last = 0, ok = 0, over = false, end = function () { if (!over) { over = true; then(); } };
-    (function f() { requestAnimationFrame(function () { if (over) return; var t = performance.now(); if (last) ok = t - last < 90 ? ok + 1 : 0; last = t; if (ok >= 2 || t - t0 > 400) end(); else f(); }); })();
+    if (document.hidden) return then(); var t0 = performance.now(), last = 0, over = false, end = function () { if (!over) { over = true; then(); } };
+    (function f() { requestAnimationFrame(function () { if (over) return; var t = performance.now(), quick = last && t - last < 90; last = t; if (quick || t - t0 > 200) end(); else f(); }); })();
     setTimeout(end, 1500);
   }
 
@@ -181,6 +183,7 @@
         });
       });
     },
-    get up() { return up; }
+    get up() { return up; },
+    es: ES      // (for a game's own check that every word has its Spanish)
   };
 })();

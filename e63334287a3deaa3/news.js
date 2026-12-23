@@ -117,6 +117,26 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.168.8', title: 'Pitchside is lighter to draw', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'The match draws about half as many shapes on computers and a third fewer on phones, which helps slow laptops.',
+      'Players far from the camera and shadows use simpler shapes, and stands you can\'t see are skipped.',
+      'The rules, the difficulty and the players up close are the same as before.']},
+    {date: '2026-12-23', version: '2.168.7', title: 'A new picture when you share ASCoding', kind: 'fix',
+     items: [
+      'Send a friend the link and the preview now shows real gameplay, the Docket study planner and the ASCoding logo.']},
+    {date: '2026-12-23', version: '2.168.6', title: 'Blitzline: quicker games with less waiting', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'A Standard game takes about half as long: less waiting between plays, and quarters of 2:30.',
+      'Press Space (or A on a gamepad), or tap the field, to skip ahead after a play, on field goals and between quarters.',
+      'Want the full match? Long still has six-minute quarters.']},
+    {date: '2026-12-23', version: '2.168.5', title: 'Hunch: the leaderboard is back in reach', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Hunch\'s Leaderboard button was hidden behind the puzzle. It\'s now in your Statistics, which also open when you finish.']},
+    {date: '2026-12-23', version: '2.168.4', title: 'Blockstorm\'s loading screen now shows real progress', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'While Blockstorm loads you see the controls, a tip and how much has really arrived.',
+      'If part of the game does not arrive, it says so and gives you a Try again button.']},
     {date: '2026-12-23', version: '2.168.3', title: 'Tidier menus on phones, and a fixed Engineering page', kind: 'fix',
      items: [
       'The menu at the top takes two lines on a phone instead of three, so every page starts sooner.',

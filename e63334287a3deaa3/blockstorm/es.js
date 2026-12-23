@@ -6,7 +6,7 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // ---- loading, top bar, play box ----
-    'BUILDING THE CITY…': 'CONSTRUYENDO LA CIUDAD…', 'SKY TOWER BRAWL': 'PELEA EN LAS TORRES',
+    'SKY TOWER BRAWL': 'PELEA EN LAS TORRES',
     'Loadouts': 'Equipos', 'Shop': 'Tienda', 'NEW': 'NUEVO',
     'Solo vs bots': 'Solo contra bots', 'room code': 'código de sala', 'Play in room': 'Jugar en sala',
     'Make a private room with a random code': 'Crear una sala privada con un código al azar',

@@ -1,0 +1,8 @@
+# Tools
+
+How the files in `assets/` were made. Nothing here is loaded by the game, and none of it runs when the site is published. The inputs are not in the repo.
+
+- `people/`: the people. `sh all.sh <Rocketbox Avatars folder> <work folder> [kinds]`, then copy `<work folder>/glb/*.glb` to `assets/people/`. `PY` is a Python with numpy, scipy and Pillow; `MESHOPT_DIR` is a folder with the `meshoptimizer` npm package. `cast.py` says who is who and what is repainted; `merge.py` puts one head on another body (Ines).
+- `audio/sfx.py <cache>`: every sound effect. `audio/music.py`: the music, a calm and a hot mix of each fighting track. `audio/voices.py`: every line of `js/lines.js` (needs `kokoro_onnx` and its two model files; the folder is `TTS` at the top). It keeps what it has already said, so after changing a line only that line is said again. `audio/pack.py` puts them in the `.bin` banks that `audio.json` lists.
+- `fx/atlas.py <out.webp>`: the particle sheet.
+- The animation set is Agent 00X's (`../blacktie/tools/anims/`).
