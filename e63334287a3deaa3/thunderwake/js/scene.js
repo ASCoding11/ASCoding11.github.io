@@ -89,7 +89,7 @@
   // sounds of a place, all the time: K.amb({ amSea: .5, amWind: .3 })
   var amb = {}; K.amb = function (o) { for (var n in amb) if (!o[n]) { amb[n].stop(); delete amb[n]; } for (n in o) { if (!amb[n]) amb[n] = TW.Audio.loop(n); if (amb[n]) amb[n].set(o[n], 1); } };
   // the hint is up until it has been done, and not longer than a while
-  K.learn = function (text, ev, sec) { var got = false, off = TW.on(ev, function () { got = true; }); TW.Hud.tip(text, sec || 14, function () { if (got) off(); return got; }); return function () { return got; }; };
+  K.learn = function (text, ev, sec) { var got = false, off = TW.on(ev, function () { got = true; }); TW.Hud.tip(text, sec || 14, function () { if (got) off(); return got; }); var end = G.time + (sec || 14); return function () { return got || G.time > end; }; };   /* (a lesson never holds the story up: it is let go when its tip is) */
   K.fallow = function (dist) { return function () { return !G.foes.some(function (f) { return f.alive && f.c.distanceTo(G.player.cpos) < dist; }); }; };
   var r0 = K.reset; K.reset = function () { r0(); chains.slice().forEach(K.unchain); tides.slice().forEach(function (t) { t.dispose(); }); for (var n in amb) amb[n].stop(); amb = {}; K.safe = K.safe2 = K.kept = null; G.skipping = false; };
 })();

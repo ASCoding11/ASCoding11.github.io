@@ -17,3 +17,5 @@ Serve the repo first: `python3 -m http.server 8000` from its root.
 A picture that is one flat colour, exactly the page's background, was taken before the canvas was shown: a fault of the
 test under load, not of the game. Take it again. A new part of a chapter that the bot cannot do needs a line in `bot.js`
 (`L.rally`, `L.maw`, `L.wants`, `L.still` are how a level tells it what is going on).
+
+`falls.js` runs the real-time loop, falls at the save points you name (`node falls.js 1.0 2.3 4.4`) and says BLACK if the picture does not come back afterwards. Two at a time is as much as a machine without a graphics card manages.

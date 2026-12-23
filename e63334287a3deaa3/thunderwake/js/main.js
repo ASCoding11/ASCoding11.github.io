@@ -50,6 +50,7 @@
   // ------------------------------------------------------------------ levels
   H.clear = function () {
     var L = G.level; G.running = false; TW.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); L.root.traverse(function (o) { if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }); }
+    TW.noFade();   // (a fall, or leaving in the middle of a scene, must never leave the next start in the dark)
     G.level = null; TW.Combat.clear(); if (TW.Storm) TW.Storm.clear(); if (TW.Kit) TW.Kit.reset(); if (TW.Foes) TW.Foes.clearLoose(); TW.FX.clear(); if (TW.Water) TW.Water.clear(); R.setVolume(null); TW.Cam.cine = null; TW.Cam.camMode = null; TW.Cam.trauma = 0; TW.Cam.sideK = null; TW.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (TW.Audio) TW.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0; if (TW.Use) TW.Use.clear();
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
@@ -61,7 +62,8 @@
   };
   function pause() { return new Promise(function (ok) { setTimeout(ok, 30); }); }
   H.pause = function (on) { G.paused = on; if (!on) { TW.In.reset(); TW.In.lock(); } TW.emit('pause', on); };
-  // the picture to black and back (0..1 over seconds of real time)
-  TW.fade = function (to, dur) { var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) H._fade(); H._fade = TW.on('drawn', function (real) { t += real; var k = Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
+  // the picture to black and back (0..1 over seconds of real time). A fade another one takes over from counts as done: whoever waits on it goes on
+  TW.noFade = function () { var el = document.getElementById('fade'); if (H._fade) { H._fade(); H._fade = null; H.fadeH.done = true; } H.fadeV = 0; if (el) el.style.opacity = 0; };
+  TW.fade = function (to, dur) { var u = R.post && R.post.fin.uniforms.uFade, el = document.getElementById('fade'), f = { done: false }, from = H.fadeV || 0, t = 0; if (H._fade) { H._fade(); H.fadeH.done = true; } H.fadeH = f; H._fade = TW.on('drawn', function (real) { t += real; var k = Math.min(1, t / (dur || .5)); H.fadeV = from + (to - from) * k; if (el) el.style.opacity = H.fadeV; if (k >= 1) { f.done = true; if (H._fade) { H._fade(); H._fade = null; } } }); return f; };
   var d0 = R.draw; R.draw = function (dt) { TW.emit('drawn', dt); d0(dt); };
 })();

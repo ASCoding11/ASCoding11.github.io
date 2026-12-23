@@ -40,7 +40,8 @@ class Land(World):
     def house(s, x, z, yaw, l=12., w=5.4, wall=1.9, ridge=4.6, doors=((0, 1),), th=.12, lid=True, y=None, floor=True, solidroof=True, **k):
         """A long house with its walls solid. lid: the roof is part of the building; otherwise it is a moving piece 'roofN' the game can take away."""
         y = s.H(x, z) if y is None else y; o, rf = longhouse(l, w, wall, ridge, doors=list(doors), **k); s.put(o, x, z, yaw, y); housewalls(s, x, z, yaw, l, w, wall, doors, th=th if k.get('walls') != 'turf' else .7, y=y)
-        if lid: s.put(rf, x, z, yaw, y)
+        if lid is True: s.extra.setdefault('roofs', []).append([round(float(q), 3) for q in (x, z, yaw, l, w, y + wall, y + ridge, k.get('over', .55), k.get('k', .18))])   # for the camera (js/cam.js)
+        if lid is True or lid == 1: s.put(rf, x, z, yaw, y)
         else: s.moving(lid if isinstance(lid, str) else 'roof%d' % len(s.dyn), (x, y, z), rf, yaw=yaw)
         if floor: ts = np.linspace(-1, 1, 11); s.put(poly([(-bow(l, w, t) , t * l / 2) for t in ts] + [(bow(l, w, t), t * l / 2) for t in ts[::-1]], .03, MUD if floor is True else floor, tone(.7) if floor is True else OAK), x, z, yaw, y)
         if solidroof: s.solid(x, z, y + wall + .2, y + ridge - .2, w / 2 * .55, l / 2, yaw, mat='wood', kind='roof', nocol=1)

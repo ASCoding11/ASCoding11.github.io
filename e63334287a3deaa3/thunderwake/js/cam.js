@@ -26,6 +26,12 @@
   var want = new V3(), at = new V3(), tmp = new V3(), q = new T.Quaternion(), camQ = new T.Quaternion(), m4 = new T.Matrix4(), UP = new V3(0, 1, 0), cinK = 0, cinP = new V3(), cinQ = new T.Quaternion(), pivS = new V3(), pv = new V3(), velS = new V3();
   // the camera never ends up inside a big machine either (f.bulk: tells which of its parts are in the way)
   function clear(o, d, t) { for (var i = 0, L = TW.G.foes; i < L.length; i++) { var f = L[i]; if (!f.bulk) continue; var h = f.trace(o, d, t, .35, f.bulk); if (h && h.t < t) t = h.t; } return t; }
+  // roofs are pictures, not boxes: C.roofs has each as [x, z, yaw, length, width, eaves, ridge, overhang, how far the walls curve in] (the maps' own)
+  function roofed(x, y, z) {
+    if (C.lid && y > C.lid(x, z) - .25) return true; var L = C.roofs; if (!L) return false;
+    for (var i = 0; i < L.length; i++) { var r = L[i], dx = x - r[0], dz = z - r[1], c = Math.cos(r[2]), s = Math.sin(r[2]), b = dx * s + dz * c, l2 = r[3] / 2; if (Math.abs(b) > l2 + r[7] * 1.15 + .3) continue; var a = Math.abs(dx * c - dz * s), t = Math.min(1, Math.abs(b) / l2), hw = r[4] / 2 * (1 - r[8] * t * t) + .1 + r[7]; if (a > hw + .3) continue; var ea = r[5] - .10 - r[7] * .3, under = ea + (r[6] + r[3] * .03 * t * t - ea) * (1 - Math.min(1, a / hw)); if (y > under - .28 && y < under + .75) return true; }
+    return false;
+  }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
     var cam = R.camera, mo = MODE[C.mode] || MODE.hero, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'aim' ? 11 : 4.6)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; C.dirs();
@@ -37,7 +43,7 @@
     tmp.set(M.clamp(lag.x.x, -2.4, 2.4), M.clamp(lag.y.x, -1.8, 1.8), M.clamp(lag.z.x, -2.4, 2.4)); at.copy(C.piv); var ll = tmp.length(); if (ll > .02) { tmp.divideScalar(ll); var hl = TW.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, ll + .3); if (hl) ll = Math.max(0, hl.t - .3); at.addScaledVector(tmp, ll); }
     // out to the shoulder first, then back: neither goes through a wall
     var side = cur.side * (C.sideK == null ? 1 : C.sideK); want.copy(at).addScaledVector(C.right, side).addScaledVector(UP, cur.up); tmp.subVectors(want, at); var sl = tmp.length(); if (sl > .01) { tmp.divideScalar(sl); var h0 = TW.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, sl + .25); if (h0) sl = Math.max(0, h0.t - .25); var s1 = clear(at, tmp, sl); if (h0 || s1 < sl) want.copy(at).addScaledVector(tmp, Math.max(0, s1)); }
-    var back = cur.back * (C.distK || 1), d = back; tmp.copy(C.fwd).negate(); var h1 = TW.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .3), nearest = M.lerp(1.3, .4, M.sat(want.distanceTo(at) / .7)); if (h1) d = h1.t - .36; d = clear(want, tmp, Math.min(d, back)); if (C.lid) { for (var lk = 0; lk <= 10; lk++) { var lt = d * lk / 10; if (want.y + tmp.y * lt > C.lid(want.x + tmp.x * lt, want.z + tmp.z * lt) - .25) { d = Math.min(d, Math.max(.6, lt - d / 10)); dNow = Math.min(dNow, d + .1); h1 = h1 || { t: d + .36 }; break; } } }
+    var back = cur.back * (C.distK || 1), d = back; tmp.copy(C.fwd).negate(); var h1 = TW.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .3), nearest = M.lerp(1.3, .4, M.sat(want.distanceTo(at) / .7)); if (h1) d = h1.t - .36; d = clear(want, tmp, Math.min(d, back)); if (C.lid || C.roofs) { for (var lk = 0; lk <= 12; lk++) { var lt = d * lk / 12; if (roofed(want.x + tmp.x * lt, want.y + tmp.y * lt, want.z + tmp.z * lt)) { d = Math.min(d, Math.max(.6, lt - d / 12)); dNow = Math.min(dNow, d + .1); h1 = h1 || { t: d + .36 }; break; } } }
     if (d < nearest) d = h1 ? Math.min(nearest, Math.max(d, h1.t - .2)) : nearest;
     dNow = hold ? d : d < dNow ? M.damp(dNow, d, 28, dt) : M.damp(dNow, d, 5, dt); if (h1) dNow = Math.min(dNow, Math.max(.1, h1.t - .22)); C.dist = dNow;   // it eases in, but never through a wall
     C.pos.copy(want).addScaledVector(tmp, dNow);

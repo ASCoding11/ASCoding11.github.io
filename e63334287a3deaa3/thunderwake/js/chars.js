@@ -633,17 +633,18 @@
   };
   // ------------------------------------------------------------------ per frame
   AP.update = function (dt) {
-    if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
     // ---- LOD by camera distance
     var cam = TW.R && TW.R.camera;
     if (cam) {
       var d = cam.position.distanceTo(this.root.position), L = TW.R.q ? TW.R.q.lod : C.lod;
-      var lvl = d < L[0] || this.isPlayer ? 0 : d < L[1] ? 1 : 2;
+      var lvl = d < L[0] * (TW.G.cine ? 1 : .62) || this.isPlayer ? 0 :   // (scenes come closer and hold longer)
+        d < L[1] ? 1 : 2;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
         this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
         if (this.onLod) this.onLod(lvl);
       }
+      if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
       // far actors update every other frame
