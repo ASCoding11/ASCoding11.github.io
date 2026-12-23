@@ -23,11 +23,11 @@
   var T = THREE, R = RP.R, L = RP.CityLight, N = RP.Night = { k: 0, on: 0 };
   N.HEAD = [{ reach: 2.2, h: 7.6 }, { reach: 3.0, h: 9.4 }];   // side street · avenue
   // uHr: hours since noon, how strongly electric light shows, share of homes lit, share of offices lit
-  // uNW, uND: the two parts' windows (corner x, z, 1 / size, on) · uNT: where they lie in the picture (width of the left part, of the right, 1 texel) · uNK: the lamps' strength, the moving lights'
-  var U = N.U = { tNight: { value: null }, uHr: { value: new Float32Array([3.5, 0, 0, 0]) }, uNW: { value: new Float32Array(4) }, uND: { value: new Float32Array(4) }, uNT: { value: new Float32Array(4) }, uNK: { value: new Float32Array(2) } };
+  // uNW, uND: the two parts' windows (corner x, z, 1 / size, on) · uNT: where they lie in the picture (width of the left part, of the right, 1 texel) · uNK: the lamps' strength, the moving lights', how wet everything is (weather.js)
+  var U = N.U = { tNight: { value: null }, uHr: { value: new Float32Array([3.5, 0, 0, 0]) }, uNW: { value: new Float32Array(4) }, uND: { value: new Float32Array(4) }, uNT: { value: new Float32Array(4) }, uNK: { value: new Float32Array(3) } };
   Object.assign(L.U, U);
   L.GLSL += '\n' + [
-    'uniform sampler2D tNight; uniform vec4 uHr; uniform vec4 uNW; uniform vec4 uND; uniform vec4 uNT; uniform vec2 uNK;',
+    'uniform sampler2D tNight; uniform vec4 uHr; uniform vec4 uNW; uniform vec4 uND; uniform vec4 uNT; uniform vec3 uNK;',
     'vec3 cityLamps(vec3 p, vec3 n){',
     '  vec3 c = vec3(0.0); vec2 q = p.xz + n.xz * 1.5;',
     '  if (uNK.x > 0.0) {',
