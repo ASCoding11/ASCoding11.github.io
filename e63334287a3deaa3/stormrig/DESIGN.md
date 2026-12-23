@@ -90,7 +90,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 
 * **Going down is never the end.** On foot you are marched back to the bench. The Kettle goes cold and the chapter carries on from its last
   save point. In the bird the picture goes black for a second and you are back near the fight (`K.downs` in levels/coast.js). If nothing
-  has brought the player back after nine seconds, menu.js does.
+  has brought the player back after nine seconds (of the game's own clock: it must not overtake the story on a slow computer), menu.js does.
 * **The Breakwater has a blind side.** It turns nearly as fast as anybody can fly round it, so whoever gets past its shoulder it loses for about
   five seconds (its masts are on its back); then it groans and swings round hard (`aimYaw`, `lost` and `swing` in breakwater.js).
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it

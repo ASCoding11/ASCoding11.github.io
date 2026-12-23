@@ -11,7 +11,7 @@
 
   // ---------------------------------------------------------------- what both chapters share
   function mine(o) {
-    var L = Object.assign({ atmos: 'mine', water: null, storm: false, bounds: { x0: -30, z0: -36, x1: 48, z1: 82 }, solid: {}, fires: [], drips: 0,
+    var L = Object.assign({ place: 'mine', atmos: 'mine', water: null, storm: false, bounds: { x0: -30, z0: -36, x1: 48, z1: 82 }, solid: {}, fires: [], drips: 0,
       assets: function (p) { return SR.Mat.level('mine', p).then(function (l) { L.lv = l; L.spots = l.data.spots; L.dyn = l.dyn; }); },
       build: function () { SR.Mat.use(L.lv); if (SR.Audio) SR.Audio.space('cave');
         // things that move or break have boxes of their own

@@ -40,9 +40,9 @@
 
     // the stroke. Everything stops, and it is eleven days ago
     function* end() {
-      if (over) return; over = true; G.noPause = true; SR.stopScripts('story'); SR.run(function* () {
+      if (over) return; over = true; SR.save.best.open = 1; SR.writeSave(); G.noPause = true; SR.stopScripts('story'); SR.run(function* () {
         goal(null); SR.Hud.tip(null); K.unmark(); P.god = true; sky = 0; SR.slow(.3, .9); P2.copy(P.cpos); P0.set(P2.x + (WC.x - P2.x) * .4, 190, P2.z + (WC.z - P2.z) * .4); for (var i = 0; i < 3; i++) F.bolt(P0, P2, { w: .5 - i * .12, life: .34, fork: 3, k: 5, col: [3, 4, 6] }); F.light(P2, 14, .4, [.7, .85, 1], 60); if (SR.settings.flashes) R.flash.set(.5, .6, .75); snd('lightningBig'); snd('thunder'); Cam.shake(1); SR.haptic('heavy'); P.adrift = true; P.charge = 0; P.dark = 1; yield .16; SR.fade(1, .10); if (SR.Audio) SR.Audio.music(null, .3); heat(0); yield .35; SR.Hud.bars && SR.Hud.bars(false); yield 1.5; P.frozen = true; SR.Hud.card('', 'Eleven days earlier', 3); yield 2.7;
-        SR.save.best.open = 1; SR.writeSave(); G.noPause = false; SR.Menu.swap(0, true);
+        G.noPause = false; SR.Menu.swap(0, true);
       }, 'end');
     }
     function step(L_, dt) {

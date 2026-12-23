@@ -12,6 +12,9 @@ triangles, and what it looks like. What they cannot: frame rate on a real laptop
   `PORT=8080 node tests/whole.js 1 5 low` (first chapter, last chapter, quality; then `1` to skip scenes, and a folder for
   pictures). `KILL=1` knocks the player out at every goal, `PHONE=1` plays on a phone held sideways, `PHONE=390x844` upright.
   Run it before every change that touches the game itself.
+* `page.js` the real page with its own clock and a real mouse: a new save and its opening, the end card, a knock-out, "Continue", and a
+  download that breaks. `PORT=8080 node tests/page.js` (about four minutes). It found what `whole.js` can't: timers that overtake the
+  game on a slow computer, and a button nobody could click because the game still held the mouse. Run it after touching `menu.js` or `wait.js`.
 * `pilots/` the test players `whole.js` uses for the flying chapters. `ace.js` fights in the air; the others follow a chapter.
 * `sheet.py <prefix> <columns> <width> <names…>` puts pictures side by side on one sheet (`<prefix>-sheet.png`).
 

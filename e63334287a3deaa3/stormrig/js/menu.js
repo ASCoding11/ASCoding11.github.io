@@ -17,6 +17,7 @@
     root = host; load = document.getElementById('load');
     SR.on('pauseKey', function () { if (N.at === 'pause') N.resume(); else if (N.at === 'set' && G.running) N.pause(); else if (!N.at && G.running && !G.noPause) N.pause(); }); SR.on('wantPause', function () { if (!N.at && G.running && !G.noPause) N.pause(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden && G.running && !N.at && !SR.test) N.pause(); });
+    document.addEventListener('pointerlockchange', function () { if (N.at || SR.Wait.asks()) SR.In.unlock(); });   // the browser can hand the mouse over a moment after the chapter that wanted it has failed
     root.addEventListener('keydown', function (e) { var l = Array.prototype.slice.call(root.querySelectorAll('button,input,select')), i = l.indexOf(document.activeElement), side = i >= 0 && l[i].classList.contains('tile'); if (e.code === 'ArrowDown' || e.code === 'ArrowUp' || side && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { if (document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName) && document.activeElement.type !== 'checkbox' && e.code === '') return; e.preventDefault(); l = l.filter(function (x) { return !x.disabled; }); i = l.indexOf(document.activeElement); i = (i + (/Down|Right/.test(e.code) ? 1 : -1) + l.length) % l.length; l[i].focus(); } else if (e.code === 'Escape') { if (N.at === 'pause') { e.stopPropagation(); } else if (N.back) { e.preventDefault(); N.back(); } } });
   };
   // a pad can work the menus too
@@ -32,7 +33,7 @@
     home(true); busy = true; SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.unlock(); G.paused = false; if (!document.body.classList.contains('boot')) curtain(1); var go = function () { busy = false; curtain(0); draw(); setTimeout(function () { document.body.classList.remove('boot'); }, 700); };
     if (SR.Levels.title) SR.Main.start(SR.Levels.title(), {}, bar).then(function () { G.cine = true; go(); }).catch(oops); else { SR.Main.clear(); go(); }
     function draw() {
-      var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = SR.save, any = s.done[1] || s.ch > 1 || s.cp; N.back = null; if (any) l.appendChild(btn('Continue', function () { N.play(Math.min(5, s.ch), s.cpc === s.ch ? s.cp : 0); }, 'go', N.CH[Math.min(5, s.ch)][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); if (s.done[3] && SR.Levels.patrol) l.appendChild(btn('Patrol', function () { N.play('patrol'); }, '', 'Fly the coast')); if (s.done[3]) l.appendChild(btn('Paint', N.paint)); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
+      var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = SR.save, any = s.done[1] || s.ch > 1 || s.cp, on = N.CH[s.cpc] ? s.cpc : Math.min(5, s.ch); N.back = null; if (any) l.appendChild(btn('Continue', function () { N.play(on, s.cpc === on ? s.cp : 0); }, 'go', N.CH[on][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); if (s.done[3] && SR.Levels.patrol) l.appendChild(btn('Patrol', function () { N.play('patrol'); }, '', 'Fly the coast')); if (s.done[3]) l.appendChild(btn('Paint', N.paint)); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
       b.appendChild(l); b.appendChild(h('p', 'foot', '<a href="/e63334287a3deaa3/">' + txt('Back Room') + '</a>' + (window.SR_PREVIEW ? '<span>' + txt('Preview build') + '</span>' : ''))); if (window.SR_PREVIEW && s.ch < 5) { var o = btn('Open every chapter (preview)', function () { s.ch = 5; [1, 2, 3, 4].forEach(function (c) { s.done[c] = s.done[c] || { t: 0 }; }); SR.writeSave(); draw(); }, 'tiny'); b.appendChild(o); } show('title', b); N.title2 = draw;
     }
   };
@@ -51,23 +52,25 @@
     return enter(id, lv, cp || 0);
   };
   // the way into a chapter. The first time there is a lot to fetch: the loading screen (js/wait.js). After that most of it is in memory, so it stays black and
-  // that screen only comes if it takes long after all
-  var seen = {}; function enter(id, lv, cp) {
-    var first = !seen[id] && !SR.test, cover = function () { return SR.Wait.show(id, lv.quiet); }, late = first ? 0 : setTimeout(function () { if (busy) cover(); }, 1500);
+  // that screen only comes if it takes long after all. Building a place holds the whole page, so on a computer that needs long for it the screen has to be up
+  // before: took = how long each place took the last time. inside = a move to another place in the middle of a chapter: black too, if the computer is quick
+  var took = {}, slow = 0, LONG = 2500; function enter(id, lv, cp, inside) {
+    var key = id + (lv.place || ''), was = took[key], t = 0, first = !SR.test && (was === undefined ? !inside || slow > LONG : was > LONG), cover = function () { return SR.Wait.show(id, lv.quiet); }, late = first ? 0 : setTimeout(function () { if (busy) cover(); }, 1500);
     bar(0); curtain(1, typeof id === 'number' && !lv.quiet && SR.test ? id : '', SR.test ? lv.quiet ? SR.GAME_NAME : id === 'patrol' ? 'Patrol' : N.CH[id][0] : '');
-    return (first ? cover() : Promise.resolve()).then(function () { return SR.Main.start(lv, { cp: cp }, bar); }).then(function () { clearTimeout(late); seen[id] = 1; busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(function (e) { clearTimeout(late); oops(e); });
+    return (first ? cover() : Promise.resolve()).then(function () { t = performance.now(); return SR.Main.start(lv, { cp: cp }, bar); }).then(function () { clearTimeout(late); t = performance.now() - t; if (was === undefined) { slow = t; took[key] = 0; } else took[key] = t; busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(function (e) { clearTimeout(late); oops(e); });
   }
   N.checkpoint = function (i) { if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = i; SR.writeSave(); } N.cp = i; if (SR.Hud && i) SR.Hud.toast('Saved', 1); };
   // somewhere else in the same chapter, behind a picture that is already black. fresh: the clock starts again
   N.swap = function (cp, fresh) {
     if (busy) return; busy = true; N.time = fresh ? 0 : (N.time || 0) + G.time; N.cp = cp; if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = cp; SR.writeSave(); } SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); }
-    setTimeout(function () { enter(N.id, SR.Levels[N.id](), cp); }, 0);   // not from inside a step: the world it is standing in goes away
+    setTimeout(function () { enter(N.id, SR.Levels[N.id](), cp, true); }, 0);   // not from inside a step: the world it is standing in goes away
   };
   SR.on('ko', function (f) { if (f.D && !f.friend) N.kos = (N.kos || 0) + 1; });   // everyone laid out since the chapter began, falls included
-  // nobody picks the player up (a chapter that did not think of it): back to the last save point after a while
-  SR.on('playerDown', function () { var L = G.level; setTimeout(function () { if (G.level === L && G.player && G.player.dead && !N.failing && !busy) N.fail('The rig is down'); }, 9000); });
+  // nobody picks the player up (a chapter that did not think of it): back to the last save point after nine seconds. By the game's own clock: by the wall's, a
+  // slow computer got here before the story did
+  var fell = 0; SR.on('playerDown', function () { var L = G.level, iv = setInterval(function () { if (G.level !== L || !G.player || !G.player.dead || N.failing || busy) return clearInterval(iv); if (G.time - fell > 9) { clearInterval(iv); console.warn('stormrig: nobody came for the player'); N.fail('The rig is down'); } }, 400); fell = G.time; });
   N.retry = function () { N.play(N.id, N.cp || 0); };
-  function oops(e) { console.error(e && e.stack || e); busy = false; if (SR.Wait.up()) return SR.Wait.fail('That did not load. Check the connection and try again.'); curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
+  function oops(e) { console.error(e && e.stack || e); busy = false; SR.In.unlock(); if (SR.Wait.up()) return SR.Wait.fail('That did not load. Check the connection and try again.'); curtain(0); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt('That did not load'))); b.appendChild(h('p', '', txt('Check the connection and try again.'))); b.appendChild(btn('Try again', function () { location.reload(); }, 'go')); show('oops', b); }
   function curtain(on, n, name) { if (!on) SR.Wait.done(); load.classList.toggle('on', !!on); if (on) { load.querySelector('small').textContent = n ? SR.T('Chapter {n}', { n: n }) : ''; load.querySelector('b').textContent = name ? SR.T(name) : ''; } }
   function bar(k) { SR.Wait.part(k); load.querySelector('i').style.transform = 'scaleX(' + Math.max(.02, Math.min(1, k)) + ')'; } N.bar = bar; N.curtain = curtain;
 

@@ -11,7 +11,7 @@
 
   // ================================================================== the coast itself
   Lv._coast = function (o) {
-    var L = Object.assign({ atmos: 'home', water: { swell: 1 }, storm: false, bounds: { x0: -1500, z0: -1650, x1: 1500, z1: 1350 }, doorK: 0, penny: true,
+    var L = Object.assign({ place: 'coast', atmos: 'home', water: { swell: 1 }, storm: false, bounds: { x0: -1500, z0: -1650, x1: 1500, z1: 1350 }, doorK: 0, penny: true,
       assets: function (p) { return SR.Mat.level('coast', p).then(function (l) { L.lv = l; L.spots = l.data.spots; L.dyn = l.dyn; L.X = l.data.extra; }); },
       build: function () {
         L.lv.nav = o.nav; SR.Mat.use(L.lv); if (SR.Audio) SR.Audio.space('sea');
