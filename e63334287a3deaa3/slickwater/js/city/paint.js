@@ -73,6 +73,13 @@
     for (j = 0; j < C.length; j += 6) { var x = C[j], z = C[j + 2], g = RP.City.kind(x, z), no = g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8; for (i = 0; i < H.length && !no; i += 6) no = Math.hypot(H[i] - x, H[i + 2] - z) < 4.6; for (i = 0; i < W.length && !no; i += 6) no = rel(W, i, x, z, 15); if (!no) for (i = 0; i < 6; i++) out.push(C[j + i]); }
     if (out.length < C.length) t.props[3] = new Float32Array(out);
   };
+  // how much of the four-cornered a lies in b (0 to 1)
+  A.over = over;
+  function over(a, b) {
+    if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 70) return 0; var n = 0, m = 0; for (var u = 0.04; u < 1; u += 0.08) for (var v = 0.1; v < 1; v += 0.2) {
+      var x = (a[0] * (1 - u) + a[2] * u) * (1 - v) + (a[6] * (1 - u) + a[4] * u) * v, z = (a[1] * (1 - u) + a[3] * u) * (1 - v) + (a[7] * (1 - u) + a[5] * u) * v, s = 0; m++;
+      for (var i = 0; i < 4; i++) { var j = (i + 1) % 4; s += (b[j * 2] - b[i * 2]) * (z - b[i * 2 + 1]) - (b[j * 2 + 1] - b[i * 2 + 1]) * (x - b[i * 2]) > 0 ? 1 : -1; } if (s === 4 || s === -4) n++; } return n / m;
+  }
   // a park has come in after its tile, and what was road is a plaza now: whoever stood there is gone
   A.late = function () {
     for (var k in RP.City.tiles) { var t = RP.City.tiles[k], C = t.props && t.props[3], out = [], j, i; if (!C) continue;
@@ -82,8 +89,11 @@
   A.tile = function (t) {
     var L = lots.get(t.tx + '_' + t.tz), more = cross.get(t.tx + '_' + t.tz); if (!L && more) L = []; if (!L || !t.marks || !mat) return; var t0 = performance.now(), R = RP.Roads, G = t.marks.geometry, I = G.attributes.aP.data.array, U = G.attributes.aK.data.array, n = U.length / 64, ox = t.x0 + TILE / 2, oz = t.z0 + TILE / 2, low = [], top = [], keep = [], i, k, e;
     var S = L.filter(function (e) { return sec[e.i]; });
+    // two crossings painted over each other (at slanting corners): the striped one stays before the plain one, the shorter before the longer
+    var Z = [], dead = {}; for (i = 0; i < n; i++) { k = U[i * 64 + 8]; if (k !== 4 && k !== 14) continue; var c4 = []; for (var c = 0; c < 4; c++) c4.push(I[i * 32 + c * 8] / 64 + ox, I[i * 32 + c * 8 + 1] / 64 + oz); Z.push({ i: i, k: k, p: c4, l: Math.max(Math.hypot(c4[2] - c4[0], c4[3] - c4[1]), Math.hypot(c4[6] - c4[0], c4[7] - c4[1])) }); }
+    Z.sort(function (a, b) { return a.k - b.k || a.l - b.l; }); var laid = []; Z.forEach(function (q) { if (laid.some(function (o) { return over(q.p, o.p) > 0.12 || over(o.p, q.p) > 0.12; })) dead[q.i] = true; else laid.push(q); });
     for (i = 0; i < n; i++) {
-      k = U[i * 64 + 8]; if (k >= 8 && k <= 10) continue; if (k < 3 || k === 17) { var a = i * 32, x = (I[a] + I[a + 8] + I[a + 16] + I[a + 24]) / 256 + ox, z = (I[a + 1] + I[a + 9] + I[a + 17] + I[a + 25]) / 256 + oz, gone = false; for (var j = 0; j < S.length && !gone; j++) gone = inside(S[j], x, z, 1); if (gone) continue; }
+      k = U[i * 64 + 8]; if (dead[i] || k >= 8 && k <= 10) continue; if (k < 3 || k === 17) { var a = i * 32, x = (I[a] + I[a + 8] + I[a + 16] + I[a + 24]) / 256 + ox, z = (I[a + 1] + I[a + 9] + I[a + 17] + I[a + 25]) / 256 + oz, gone = false; for (var j = 0; j < S.length && !gone; j++) gone = inside(S[j], x, z, 1); if (gone) continue; }
       keep.push(i);
     }
     // a strip along e from s0 to s1, off to the right of its middle, read by those going `way`: pieces of 60 m at most, each in the tile its middle lies in
@@ -113,7 +123,7 @@
         if (l.length < 3 || long < 45) return; var first = !T; T = T || turns(e, way); by.forEach(function (c, j) { sign(j === 0 && T.l && first ? 9 : j === by.length - 1 && T.r ? 10 : 8, e, way, 11, c, 1.5, 3); });
       });
     });
-    if (more) more.forEach(function (q, i) { top.push(4, q[0] / 10, q[1] / 10, q[2] / 10, q[3] / 10, 3.4, 0, i); });
+    if (more) more.forEach(function (q, i) { var hx = (q[2] - q[0]) / 10, hz = (q[3] - q[1]) / 10, hl = Math.hypot(hx, hz) || 1, wx = -hz / hl * 1.7, wz = hx / hl * 1.7, a = q[0] / 10, b = q[1] / 10, m = [a + wx, b + wz, a + hx + wx, b + hz + wz, a + hx - wx, b + hz - wz, a - wx, b - wz]; if (laid.some(function (o) { return over(m, o.p) > 0.12 || over(o.p, m) > 0.12; })) return; laid.push({ p: m }); top.push(4, q[0] / 10, q[1] / 10, q[2] / 10, q[3] / 10, 3.4, 0, i); });
     var N = low.length / 8 + keep.length + top.length / 8, buf = new ArrayBuffer(N * 64), V = new Int16Array(buf), B = new Uint8Array(buf), X = new Uint16Array(N * 6), at = 0;
     function put(l) {
       for (var i = 0; i < l.length; i += 8, at++) {
