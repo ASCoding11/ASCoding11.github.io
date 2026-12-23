@@ -15,7 +15,7 @@ const WAYS = {
   castle: [44, -2769.5, 1.57, 200, r => r.d < 5 && r.max < 0.5], vista: [63.5, -2786, 0.35, 420, r => r.max > 1.2 && r.d > 8],
   // the High Line's seats over Tenth Avenue: down the steps to the window, which must stop you
   // the Spur: from the High Line into the passage; between the woods to the boat; along the bridge of trees; through the timber; down the stairs
-  finger: [-190, 4180, -1.9, 1600, r => r.d > 60 && r.end > 0.1, 1.5],
+  mouth: [-195, 4172.5, -1.45, 900, r => r.d > 35 && r.end > 0.1, 1.5], finger: [-268, 4187.6, -1.194, 1700, r => r.d > 100 && r.end > 0.1, 1.5],
   vaults: [440.9, 6440.3, -0.753, 900, r => r.d > 28, 1.9], wagroof: [455.8, 6476.1, -2.324, 1200, r => r.end > 7.6 && r.d > 30, 1.2],
   spur1: [-944, 1188.5, 2.2, 900, r => r.d > 5 && r.end > 8.5, 9], spur2: [-930, 1179, 1.57, 1200, r => r.d > 50 && r.end > 8.5, 9], spur3: [-812, 1189, 1.614, 1500, r => r.d > 85 && r.end > 8.5, 9], spur4: [-718.4, 1186, Math.PI, 2100, r => r.max > 8.8 && r.d > 95 && r.end < 0.6, 9],
   window10: [-815.6, 2236.8, Math.PI, 260, r => r.d > 8 && r.d < 14 && r.end > 6.5 && r.end < 7.4, 9],
