@@ -1,0 +1,232 @@
+/* 1. Borrowed Time. Jonah brings his father's car to his father's funeral. How to write: the top of js/talk.js. */
+RP.Talk.write('borrowed-time', `
+# --- 0:00. Black; then Jonah under the dashboard
+== open story
+odell phone: Where are you?
+  > ¿Dónde estás?
+jonah: Traffic.
+  > Tráfico.
+[do show]
+odell phone: It's your father's funeral, Jonah.
+  > Es el funeral de tu padre, Jonah.
+jonah: I know. I'm bringing his car.
+  > Ya sé. Estoy llevando su auto.
+odell phone: His car's impounded.
+  > Su auto está en el depósito.
+jonah: It's a bit impounded.
+  > Está un poquito en el depósito.
+[do start]
+jonah: Come on, old lady. Come on, come on—
+  > Vamos, viejita. Vamos, vamos—
+[do catch]
+pete: Hey. HEY! That's evidence! I think!
+  > Oye. ¡OYE! ¡Eso es evidencia! ¡Creo!
+[do go]
+
+== open~2 story
+jonah: Come on, old lady. Once more.
+  > Vamos, viejita. Una vez más.
+[do show]
+[do start]
+[wait 0.6]
+[do catch]
+pete: Hey! Not again!
+  > ¡Oye! ¡Otra vez no!
+[do go]
+
+== gate bark once
+jonah: Gate, gate, gate. Or the fence. The fence is thinner.
+  > El portón, el portón. O la cerca. La cerca es más delgada.
+
+== fence bark once
+jonah: Sorry about the fence! Send it to Odell!
+  > ¡Perdón por la cerca! ¡Mándensela a Odell!
+
+# --- the Bastion truck
+== truck chat
+pete loud: Attention, green— grey— attention, car! This is a verbal warning!
+  > ¡Atención, auto verde... gris... atención, auto! ¡Esto es una advertencia verbal!
+jonah: Who gives them the microphone?
+  > ¿Quién les da el micrófono?
+odell phone: Why can I hear shouting?
+  > ¿Por qué oigo gritos?
+jonah: Mourners.
+  > Dolientes.
+
+== ram bark any cool=9
+pete loud: I am now going to turn left!
+  > ¡Ahora voy a doblar a la izquierda!
+== ram~2
+pete loud: Please maintain a safe distance from my truck!
+  > ¡Por favor mantenga una distancia segura de mi camión!
+== ram~3
+pete loud: That's form two! You are on form two!
+  > ¡Ese es el formulario dos! ¡Ya va por el formulario dos!
+== ram~4
+pete loud: You're making me spill things!
+  > ¡Me está haciendo derramar cosas!
+
+== truckdone chat
+pete loud: Okay. I've hit a— I'm going to stay here. Form four.
+  > Bueno. Le di a un... Yo me quedo aquí. Formulario cuatro.
+jonah: Take care of yourself, buddy.
+  > Cuídate, amigo.
+
+# --- City Patrol
+== patrol story
+scanner radio: All cars, stolen vehicle on South Street. An old coupe. Grey.
+  > A todas las unidades, vehículo robado en South Street. Un cupé viejo. Gris.
+jonah: Grey?
+  > ¿Gris?
+odell phone: She's not grey. That's a month of dust.
+  > No es gris. Es un mes de polvo.
+odell phone: Get out of their sight and stay out. Or give her a wash.
+  > Sal de su vista y quédate fuera. O dale una lavada.
+[do hint]
+
+== patrol~2 chat
+scanner radio: Old grey coupe, last seen on the East Side.
+  > Cupé gris viejo, visto por última vez en el lado este.
+jonah: Still grey. Good.
+  > Sigue gris. Qué bien.
+
+== seen bark any cool=16
+scanner radio: That's it! That's the grey coupe!
+  > ¡Ese es! ¡Ese es el cupé gris!
+== seen~2
+scanner radio: I have eyes on the old car. It's moving very well for its age.
+  > Tengo el auto viejo a la vista. Se mueve muy bien para su edad.
+
+== nag bark any cool=35
+odell phone: You can't outrun a radio. Turn a corner. Turn two.
+  > No puedes ganarle a una radio. Dobla en una esquina. Mejor en dos.
+== nag~2
+odell phone: The wash on Allen Street's still open. She'd like that.
+  > El lavadero de Allen Street sigue abierto. Le gustaría.
+
+== wash story
+jonah: Windows up. Dad, close your eyes.
+  > Ventanas arriba. Papá, cierra los ojos.
+[do wash]
+[wait 2.2]
+jonah: Oh, there you are. I forgot you were green.
+  > Ah, ahí estás. Se me había olvidado que eras verde.
+scanner radio: Any car: have you seen a grey coupe?
+  > A cualquier unidad: ¿han visto un cupé gris?
+scanner radio: Negative. Only a green one. Nice green one.
+  > Negativo. Solo uno verde. Bonito, el verde.
+
+== lost story
+scanner radio: We've lost the coupe. It'll turn up. They always do.
+  > Perdimos el cupé. Ya aparecerá. Siempre aparecen.
+jonah: Odell? I'm through. I'm coming over the bridge.
+  > ¿Odell? Ya pasé. Voy por el puente.
+
+== streets story
+jonah: Who's there already?
+  > ¿Quiénes llegaron ya?
+odell phone: Everybody he owed money. It's a good turnout.
+  > Todos a los que les debía dinero. Vino mucha gente.
+jonah: Is there food?
+  > ¿Hay comida?
+odell phone: Nell's done sandwiches. She's cut the crusts off. She only does that when she's upset.
+  > Nell hizo sándwiches. Les quitó los bordes. Solo lo hace cuando está triste.
+
+# --- the bridge: the drive that has to be worth driving
+== bridge story
+odell phone: How does she sound?
+  > ¿Cómo suena?
+jonah: Like him. She coughs, then she blames you.
+  > Como él. Tose y después te echa la culpa.
+odell phone: That's the choke.
+  > Es el ahogador.
+jonah: What does the clock say? It says ten past four. It's always ten past four.
+  > ¿Qué dice el reloj? Las cuatro y diez. Siempre son las cuatro y diez.
+odell phone: Eleven times I've had that clock out. Eleven. It's right twice a day, he'd say.
+  > Once veces saqué ese reloj. Once. Acierta dos veces al día, decía él.
+[wait 1.2]
+jonah: Why'd they take the car, Odell?
+  > ¿Por qué se llevaron el auto, Odell?
+odell phone: Walter borrowed against the garage. He missed a payment. Somebody bought the loan.
+  > Walter hipotecó el taller. Se atrasó en un pago. Alguien compró la deuda.
+jonah: Bought it? Who buys a loan?
+  > ¿La compró? ¿Quién compra una deuda?
+odell phone: Somebody who wants a garage. We've got till the end of the month.
+  > Alguien que quiere un taller. Tenemos hasta fin de mes.
+jonah: To do what?
+  > ¿Para qué?
+odell phone: To be somebody else's car park.
+  > Para ser el estacionamiento de otro.
+[wait 1.6]
+jonah: Is she coming?
+  > ¿Ella va a ir?
+[wait 1.4]
+odell phone: She's here. Since eight. She brought her own chair.
+  > Está aquí. Desde las ocho. Trajo su propia silla.
+jonah: Did she ask—
+  > ¿Preguntó...?
+odell phone: No.
+  > No.
+[wait 0.8]
+odell phone: Drive nicely, son. People are looking at the road.
+  > Maneja con cuidado, hijo. La gente está mirando la calle.
+
+== dumbo story
+jonah: What do I say to her?
+  > ¿Qué le digo?
+odell phone: Say you're sorry you're late.
+  > Dile que perdón por la demora.
+jonah: That's it?
+  > ¿Nada más?
+odell phone: Start with today. The rest's a longer list.
+  > Empieza por hoy. Lo demás es una lista más larga.
+
+== wreck story
+odell phone: Tell me that noise wasn't her.
+  > Dime que ese ruido no fue ella.
+jonah: Dad's going to need another car.
+  > Papá va a necesitar otro auto.
+
+== away bark cool=25
+odell phone: Where are you going? She's not a bicycle, you don't leave her on a corner.
+  > ¿Adónde vas? No es una bicicleta, no se deja en una esquina.
+
+== heat bark cool=20
+odell phone: Not with a siren behind you. This is a funeral.
+  > No con una sirena detrás. Esto es un funeral.
+
+# --- the garage
+== arrive story
+[do people]
+odell: You brought her back in one piece.
+  > La trajiste en una pieza.
+{?dented} odell: Two pieces. We'll say one.
+  > Dos piezas. Digamos que una.
+jonah: She did the work.
+  > Ella hizo todo.
+[do mara]
+mara: You're late.
+  > Llegas tarde.
+jonah: There was a—
+  > Es que había un...
+mara: Six years.
+  > Seis años.
+[wait 1.8]
+jonah: What's that?
+  > ¿Qué es eso?
+mara: Dad.
+  > Papá.
+jonah: That's a coffee tin.
+  > Es una lata de café.
+nell: Nobody could agree on an urn. It's a good tin.
+  > Nadie se puso de acuerdo en la urna. Es una buena lata.
+mara: He wanted one last ride. In his own car.
+  > Quería un último paseo. En su propio auto.
+[do tin]
+[wait 1.4]
+jonah: Did you just put his seat belt on?
+  > ¿Le acabas de poner el cinturón?
+mara: I've seen you drive.
+  > Ya te he visto manejar.
+[do end]
+`);

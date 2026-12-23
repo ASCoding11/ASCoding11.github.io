@@ -5,7 +5,8 @@ Grand Burglary (folder `slickwater/`, kept so links and saves go on working) is 
 The owner's words: "make the map like a map of NYC, basically a 3D model of NYC, very clean and working", "avatars realistic and like humans", "graphics have to be top notch", "missions are thorough and guns work well", "super high level". And always: be honest about how good something really is.
 
 - `research/README.md` is the research on what makes this kind of game good, with numbers; `research/gta5.md`, `gta6.md` and `craft.md` have the detail. Use the numbers. Don't research it again.
-- `old/` is the first version of the game. It is what the preview link still opens until the new one can be played. Don't add to it.
+- **The new game can be played** (`index.html`, `js/main.js`): walk, run, climb, shoot, get into a car and drive through the real streets, small map, saves, missions. Run it, don't only look at pictures of your part.
+- `old/` is the first version of the game, still there to play from the title until the new one has its own missions. Don't add to it.
 - The engine comes from Agent 00X (`../blacktie/`, namespace `RP`). `js/` has our own copies of its files: change ours, never theirs.
 
 ## 1. What it is
@@ -42,8 +43,8 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 ## 3. The world
 
 - **Metres, seconds, radians.** +X is crosstown east, +Z is downtown, −Z is uptown, +Y is up. The avenues run exactly along Z and the numbered streets along X. The middle of Times Square is (0, 0). `yaw` 0 faces +Z, and grows toward +X; forward is `(sin yaw, 0, cos yaw)`.
-- **What is there:** Manhattan from the Battery (z ≈ 6,700) to 110th Street (z ≈ −5,300), Central Park (z −5,278 to −1,155), and the Brooklyn and Queens waterfront as far as x ≈ 4,600. The land is flat: road at 0, sidewalks and lots 0.15, lakes −0.35, the rivers and harbour about −2.5. Tunnels are closed. The rest of the city is scenery.
-- **Named places:** see `js/places.js` (`RP.PLACES.<id>` = `{x, z, yaw, name}`). Add places there (one line each, keep it sorted), and use them instead of bare numbers.
+- **What is there:** Manhattan from the Battery (z ≈ 6,700) to 110th Street (z ≈ −5,300), Central Park (z −5,278 to −1,155), and the Brooklyn and Queens waterfront as far as x ≈ 4,600. The land is flat: road at 0, sidewalks and lots 0.15, lakes drawn at −0.35 (you wade: the floor is −0.85), pools drawn at 0.05, the rivers and harbour at `RP.City.SEA` (−1.9; `js/city/water.js`), sea walls down to −3. Tunnels are closed. The rest of the city is scenery. The data covers x −1,792 to 4,864 and z −5,376 to 7,168: to the west it ends in open river, to the north, east and south in land that is cut off.
+- **Named places:** see `js/places.js` (`RP.PLACES.<id>` = `{ x, z, door: [x, z, yaw], name }`; `door` is where you stand in the street in front of it). Add places there (one line each, keep it sorted), run `node tools/city/doors.js`, which finds the `door` of new ones, and use them instead of bare numbers.
 - **A day** lasts 48 minutes (2 minutes an hour); one block between streets is about 80 m, between avenues 150 to 280 m.
 
 ### The city (`RP.City`, lead)
@@ -54,26 +55,34 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 |---|---|
 | `RP.City.at(x, z)` | the tile there, or null if it isn't in yet |
 | `RP.City.on('tile', fn)`, `on('drop', fn)` | told when a tile comes in or goes: `t` has `x0, z0` (its corner), `props`, `txt`, `h`, buildings `bI` (8 bytes each), `bH`, `nb` |
-| `RP.City.height(x, z)` | the roof's height there (0 on open ground) |
+| `RP.City.on('near', fn)`, `on('far', fn)` | a tile is within 230 m and its walls are in, or no longer: the moment to add and drop the boxes of your own solid things |
+| `RP.City.height(x, z)` | the roof's height there (0 on open ground) · `RP.City.building(x, z)` the one that stands there: `{ k, t, b, style, top }` |
 | `RP.City.floor(x, z)` | the height of the ground people walk on |
-| `RP.City.kind(x, z)` | what the ground is: 0 road, 1 sidewalk, 2 curb, 3 lot, 4 grass, 5 path, 6 plaza, 7 parking, 8 median, 9 pier, 10 court, 11 dirt, 12 turf, 13 playground, 14 pool, 15 lake, 16 track, 17 boardwalk |
-| `RP.City.cut(id, x, z, r)` | leaves out the generic building that stands there (for a hand-made one); `RP.City.cutAt` takes a building number |
+| `RP.City.kind(x, z)` | what the ground is: 0 road, 1 sidewalk, 2 curb, 3 lot, 4 grass, 5 path, 6 plaza, 7 parking, 8 median, 9 pier, 10 court, 11 dirt, 12 turf, 13 playground, 14 pool, 15 lake, 16 track, 17 boardwalk, 254 under a building, 255 water |
+| `RP.City.cutAt(id, x, z)`, `cut(id, x, z, r)`, `uncut(id)` | leaves out the generic building that stands there (or all with their middle within r), drawn and solid, for a hand-made one; `uncut` puts it back. Its neighbours have no side walls of their own where they touched it: bring yours |
+| `RP.City.nearMissing` | how many tiles round you are still on their way (0: all in); `RP.Collide.ready(x, z)`: the walls there are in |
 
 `t.props[k]` is a `Float32Array` of `x, y, z, yaw, v1, v2` for each thing of kind `k`: 0 tree (v1 kind of tree 0–5, v2 trunk width ×5 cm), 1 hydrant, 2 lamp, 3 parked car, 4 litter basket, 5 newsstand, 6 bus shelter, 7 subway entrance (v1: its sign in `t.txt`, "routes|stop name"), 8 mailbox, 9 rubbish bags, 10 newspaper boxes, 11 parking meter, 12 bike rack, 13 bench, 14 planter, 15 wifi kiosk, 16 sign, 17 rooftop water tank, 18 cooling tower (v1, v2 size ×10), 19 vent, 20 air conditioner, 21 chimney stack, 22 dish, 23 traffic signal, 24 stop sign.
 
 ### Roads (`RP.Roads`, lead)
 
-The real street network with its directions: `at(edge, s, out)`, `snap(x, z)` (nearest lane), `route(x0, z0, x1, z1)` (the way there by car), `signal(node, t)` (which way is green), street names. See the top of `js/city/roads.js`.
+The real street network, 10,800 pieces between 6,900 junctions, with directions, lanes, lights, names and the bridges' decks: `snap(x, z, yaw)` (nearest lane), `at(e, s, off, out)`, `lane`, `next`, `route(x0, z0, x1, z1)` (the way there by car), `signal(n, e, t)` and `walk` (the lights), `ends`, `name(x, z)`, `corner(x, z)`. The top of `js/city/roads.js` has them all.
 
 ### What you bump into (`RP.W`, lead)
 
-Boxes, ground, rays: see the top of `js/world.js`. Building walls come from the tiles by themselves. For your own solid things: `var b = RP.W.addBox({ x, z, y0, y1, hx, hz, yaw, mat, cover })`, and `RP.W.drop(b)` when they go. `mat` decides sounds and sparks: stone, plaster, metal, wood, glass, dirt, water, car, cloth. `RP.W.ground(x, z, yFrom, step)` is where feet stand (roofs and bridges too), `move` pushes a body round walls, `ray` is for bullets, `los` for sight.
+Boxes, ground, rays: see the top of `js/world.js`. Building walls come from the tiles by themselves (within 230 m). For your own solid things: `var b = RP.W.addBox({ x, z, y0, y1, hx, hz, yaw, mat, cover })` (`cover`: true, or 'ends'), `RP.W.shift(b, x, z, yaw, y0, y1)` when one moves (a door, a parked car), `RP.W.drop(b)` when it goes, and `RP.W.navStale = true` when people should find new ways round it. `mat` decides sounds and sparks: stone, plaster, metal, wood, glass, dirt, water, car, cloth. `RP.W.ground(x, z, yFrom, step)` is where feet stand (roofs and bridges too), `move` pushes a body round walls, `ray` is for bullets, `los` for sight.
+
+### Water (`RP.Sea`, `js/city/water.js`)
+
+The rivers and the harbour, with a low swell and the skyline in them. `RP.Sea.height(x, z, t)`, `ride` (how a hull lies), `wake(v)`, `land(x, z)`. Lakes and pools belong to the ground.
 
 ## 4. The shared pieces (`js/sys.js`; read its comments)
 
-- **Systems.** Every part is one or more systems: `RP.sys.add('name', { order, load, init, start, clear, step, frame })`. The main loop knows nothing else about you. Order: 10 city · 20 player and people · 30 vehicles · 40 traffic and crowd · 50 police · 60 fights · 70 rooms and props · 80 missions · 90 screens and sound.
+- **Systems.** Every part is one or more systems: `RP.sys.add('name', { order, load, init, start, clear, step, frame })`. The main loop knows nothing else about you. Order: 10 city · 11 walls · 12 water · 20 player · 21 people · 30 cars · 40 traffic · 41 crowd · 50 police · 60 fights · 70 rooms and props · 75 use · 80 missions · 81 story · 90 hud and map · 91 sound. `step(dt)` is the 60 Hz simulation, `frame(dt, sdt, on)` once a picture (`on`: in the game, not on the title; `sdt` 0 while paused), `start(how)` and `clear()` when a new game, a load or a retry begins, and `clear` must leave nothing of yours behind.
+- **Taking over from the copied files.** At the bottom of `js/main.js` the files that came from Agent 00X are wrapped as the systems `player, people, cars, fights, use, hud, map, sound`, and `js/stand.js` has stand-ins called `traffic` (a few parked cars), `crowd` (a few walkers) and `map0`. Each steps aside as soon as your file has registered a system of the same name: copy what the wrapper does, then make it better.
+- **The game** (`RP.Game`): `go(place, { car, fresh, then })` takes the player somewhere else behind a dark picture while the streets come in; `keep()` saves; `lost(why, def)`. `RP.after(seconds, fn)`: later, on the game's own clock. **Missions** (`RP.Run`): `cur, start(id), fail(why), retry(), quit(), done(id), offers()`.
 - **Never do much in one frame.** Nothing may take more than 4 ms at once while playing: spread building over frames, or do it in a Worker. Make no garbage per frame (reuse vectors and arrays).
-- **Save:** `RP.part('yourpart', { defaults })`, then `RP.writeSave()`. Keep the old fields (`missions`, `cash`, `garage`, `gold`, …): players' first-version saves must still load.
+- **Save:** `RP.part('yourpart', { defaults })`, then `RP.writeSave()`. The first version's fields (`missions`, `garage`, `gold`, `hints`, …) stay as they are, untouched: its saves must still load. New progress is in `RP.save.story` and `RP.save.you` (where you are, health, guns, the hour).
 - **Prompts** (press E): `RP.Use.add({ id, at, r, label, hold, when, fn })`. **Marks** on the maps and the way there: `RP.Marks.add({ id, x, z, icon, name, goal })`. **Money:** `RP.Cash.add/pay`.
 - **State:** `RP.G.focus` (`{x, y, z, vx, vz}`: where the city is built round: the player, or a test page's camera; use it for what to stream and which detail to draw), `RP.G.player` (`pos, yaw, vel, hp, armour, state, car, room, who: 'mara'|'jonah', mask`), `RP.G.ents` (everyone alive or down near you: `{ actor, pos, yaw, team: 'player'|'crew'|'guard'|'crook'|'police'|'civ', alive, hp, radius, takeDamage(amount, info) }`), `RP.G.time`, `RP.Vehicles.list`.
 - **Events** (`RP.on(name, fn)`, `RP.emit(name, …)`). Send the ones that happen in your part; listen to anyone's:
@@ -85,12 +94,26 @@ Boxes, ground, rays: see the top of `js/world.js`. Building walls come from the 
 | `crash` | `{ v, with, dv, pos }` | a vehicle hit something at dv m/s |
 | `broke` | `{ kind, pos, by }` | a street thing or window broke |
 | `enter`, `leave` | `vehicle` | the player got in or out |
+| `switched` | `'mara'` or `'jonah'` | you play the other one now |
 | `room` | `id` or null | the player went indoors or out |
 | `cash` | `n, why` | money came or went |
 | `mission` | `id, state` | `start`, `step`, `fail`, `done`, `quit` |
 | `hour`, `weather` | `h` · `name` | the clock struck; the weather changed |
 | `busted`, `wasted` | | arrested; knocked out |
 | `toast`, `callout` | `text` | a line in the corner; a line under the crosshair |
+| `line` | `{ who, name, text, via, mood, dur }` or null | somebody says something (`js/talk.js`); `choice` `{ opts, left, time }`, `speech` true/false, `scene` |
+
+**What the parts ask of each other.** Build these as they stand here; whoever needs them has a stand-in until then.
+
+| From | Calls |
+|---|---|
+| Street life | `RP.Police.report({ level, x, z, car: { kind, color }, clothes, easy })`, `.forget('car' or 'clothes' or 'face' or 'all')`, `.clear()`, `.level`, `.seen` (an officer sees you now). `RP.Traffic.hit(v, from)`, `.eject(v, pos)`, `.reseat(v)` (vehicles.js calls them when you ram or take a car with a driver). Cars and people with `keep` or `mission` set are never taken away, by anybody |
+| Action | `RP.Switch.to(who, { x, z, yaw })`, `.allow(on)`, event `switched`; `G.player.locked` (no moving), `.load` (kilos carried: slower, no climbing over about 10); `RP.AI.spawnGuard(type, place, o)`, `spawnCiv(place, o)`; `RP.FX.light` |
+| Screens | `RP.HUD.meter(name, 0..1, warn)`, `.fade(fn)`, `.line` and `.choice` set to true once it shows talk itself, `.card(kicker, title, sub, seconds)`, `.objective(text, sub)` |
+| Cars | `v.ctl = { throttle, steer, brake, hand }` on a car nobody of ours drives, `RP.Vehicles.paint(v, '#hex')`, `spawn(type, x, z, yaw, color, y)`, `remove`, types for every car in the story (`duchess`, `bastionVan`, `bastionTruck`, `coupe`, …: `js/story/kit.js`) |
+| Rooms | `RP.Rooms.spot('loan.desk')` → `{ x, y, z, yaw }` or null, `RP.Rooms.at(x, y, z)` the room you're in |
+| People | `actor.say(seconds)`, `actor.look(point)`, `actor.mood(name)`, `actor.wear({...})`, `RP.Crowd` |
+| Sound | the calls `js/audio.js` has now (`shot, mech, impact, step, punch, glass, horn, bark, ui, listen, ambient` …) and what it adds; need a sound that isn't there? ask for it by name through the lead |
 
 ## 5. Drawing
 
@@ -99,7 +122,8 @@ Boxes, ground, rays: see the top of `js/world.js`. Building walls come from the 
 - **Sun, sky and haze are done for you.** Any lit material with fog on gets the whole city's sun shadows, the dimmer sky light at the bottom of a street and the haze (`js/city/light.js`, `js/sky.js` patch three's own shader chunks). Don't add lights: there is one sun, one sky, and a small fixed pool of point lights in `RP.FX.light`. Things that glow use emissive colour times `RP.night` (0 by day, 1 at night; a shared uniform `RP.nightU`).
 - `RP.windU` (a clock for wind; every plant, flag and awning uses it), `RP.wetU` (0 dry to 1 soaked; scripts read `RP.Weather.wet`), `RP.R.qname` (`low`, `medium`, `high`), `RP.R.q` (its numbers).
 - **Many of a thing is one draw call:** `InstancedMesh`, merged geometry, texture arrays. Three or four levels of detail, swapped by distance with a little overlap so nothing flickers on the line, and nothing pops into view closer than 60 m.
-- Shadows close to the player come from a 34 m map (`castShadow`, or a light stand-in on layer 2); everything further away is lit by the city's own shadow picture, which only knows buildings.
+- Shadows close to the player come from a 34 m map (`castShadow`, or a light stand-in on layer 2); everything further away is lit by the city's own shadow picture (`js/city/light.js`, on every quality), which only knows buildings. The sun moves, in steps of a tenth of a degree, and both follow it: never bake a shadow or a time of day into anything. `RP.R.sunDir` is the sun, or the moon at night.
+- The sky is computed, clouds included (`js/sky.js`); there is no reflection map. `skyAt(dir, lod)` and `skyLight(normal)` give what it mirrors and how it lights, and every standard material already uses both. Brightness follows an eye that gets used to the dark (`RP.Sky.X`), so judge your colours at several hours, not one.
 
 **What each part may cost** on Medium in a busy street (draw calls / thousand triangles / MB to download). Low is a third of it, High up to double.
 
@@ -107,6 +131,7 @@ Boxes, ground, rays: see the top of `js/world.js`. Building walls come from the 
 |---|---|---|---|
 | City shell and ground | 90 | 150 k | streamed, 1 to 3 MB a minute |
 | Streets (trees, street things, near fronts) | 50 | 300 k | 8 MB |
+| Yards, piers, courts, sets | 25 | 100 k | 5 MB |
 | Landmarks, bridges, skyline, screens | 25 | 80 k | 15 MB |
 | People near / crowd | 90 / 6 | 250 k / 60 k | 45 MB |
 | Cars (yours, traffic, parked) | 45 | 250 k | 10 MB |
@@ -129,28 +154,30 @@ W=1120 H=630 node e63334287a3deaa3/slickwater/tests/shot.js "q=medium&reach=300"
 
 - `tests/shot.js` takes pictures anywhere in the city through `tests/fly.html` (its comments list the options: quality, hour, weather, which parts to load). It runs every system's `load`, `init` and `frame`, so what you registered with `RP.sys.add` shows there, and it prints draw calls and triangles; without `test=1` it also shows each system's milliseconds (`RP.sys.cost()`). Its yaw is the camera's own, in degrees: 0 looks uptown, 90 east. Good street spots, as `x, z, yaw`: Village −549, 3164, −129 · SoHo 58, 4088, −21 · FiDi 500, 5908, −90 · Brooklyn Heights 2367, 6340, 171 · Upper West Side −900, −2997, −90 · East Village 1400, 3314, 90 · Lower East Side 1542, 4295, −7 · Dumbo 2531, 5451, 151 · West 54th Street 300, −723, −90 · Chelsea −700, 1916, −90 · Times Square 0, 20, 0. From the air: `240,330,1290,0,-60` and, with `reach=900`, `300,420,1500,-10,-22`.
 - Make your own page `tests/<part>.html` for the thing you're building (a person on a turntable, a car on a skid pad, a room), with `window.__ready` and `window.__go`, so `PAGE=<part>.html node tests/shot.js …` can photograph it. Then look at it in the city as well.
-- The game itself: `index.html?test` gives scripts `window.__RP__` (start, step, press, move, look, state). Write a check for each thing that must keep working: `tests/<part>-check.js`, under a minute, says what it checked and exits with 1 when something is wrong.
+- **The game itself: `node tests/play.js tests/smoke.js`** starts it, walks, runs, shoots, takes a car, drives, saves and goes on, in 40 seconds, and prints anything that broke. Run it before every push. `tests/play.js` runs any script of yours the same way (its comments say how: size, touch, quality, Spanish, pictures); in the page `window.__RP__` starts, steps, presses, moves, looks and tells the state.
+- `tests/bump-check.js` (walls, roofs, bridges), `tests/roads-check.js` (streets and ways). Write one for each thing of yours that must keep working: `tests/<part>-check.js`, under a minute, says what it checked and exits with 1 when something is wrong.
 - Run things side by side when they don't depend on each other, but no more than four at once.
 
 ## 7. The files
 
-`index.html` is the page: the menus' markup and styles. `js/list.js` is the list of scripts, one line for each part: add your files to your own line. (`index.html` still opens the first version until the lead's first playable build is in.)
+`index.html` is the page and its markup, `game.css` its styles. `js/list.js` is the list of scripts, one line for each part: add your files to your own line.
 
 ```
 js/list.js                                        everyone: your own line
-js/core.js sys.js main.js world.js places.js      lead: names, numbers, saves · systems · loop · collisions · places
+js/core.js sys.js main.js missions.js world.js places.js stand.js   lead: names, numbers, saves · systems · loop · running missions · collisions · places · stand-ins
 js/city/city.js worker.js collide.js roads.js     lead: streaming · unpacking · walls to bump into · the street network
-js/city/light.js facade.js ground.js              light: sun and shade over the city · building fronts · roads and paving
+js/city/light.js facade.js ground.js water.js     light: sun and shade over the city · building fronts · roads and paving · the rivers
 js/city/trees.js props.js fronts.js park.js       streets
 js/city/landmarks.js landmarks/ bridges.js far.js screens.js   landmarks
 js/render.js sky.js scans.js clock.js weather.js night.js      light
 js/chars.js anim.js crowd.js ragdoll.js faces.js  people
 js/cars.js vehicles.js parked.js                  cars
-js/player.js camera.js weapons.js gunmodels.js combat.js ai.js items.js fx.js   action
+js/player.js camera.js weapons.js gunmodels.js combat.js ai.js items.js fx.js tex.js switch.js   action
 js/traffic.js peds.js police.js                   street life
 js/rooms.js rooms/                                rooms
+js/city/yards.js sets.js sets/                    yards
 js/story/ talk.js                                 story
-js/hud.js map.js phone.js input.js gps.js menu.js screens
+index.html game.css js/hud.js map.js phone.js input.js gps.js menu.js   screens
 js/audio.js music.js radio.js                     sound
 js/es/<part>.js · credits/<part>.md · tools/<part>/ · tests/<part>…   each part its own
 assets/city assets/tex                            lead and light · assets/<part>/ each part its own
@@ -183,14 +210,14 @@ Streaming, collisions, roads, the main loop, the mission runner, saves, places, 
 **Owns:** `js/city/{landmarks,bridges,far,screens}.js`, `js/city/landmarks/`, `assets/landmarks/`, `tools/landmarks/`. **Skills:** web-3d-building-map, game-3d-buildings-and-lighting, photoreal-materials-and-pipeline, game-models.
 
 ### 3. Light (graphics as a whole)
-**Now:** one good afternoon (photographed sky, sun shadows from a city-wide height picture, contact shading, bloom, film curve); a facade shader with recessed windows, blinds, rooms behind the glass and 27 building styles; scanned brick, stone, asphalt and paving. Known weak spots: shade is a little blue, plain curtain walls are nearly blank, plaza paving is blotchy, glass towers look the same as each other.
+**Now:** a running day with a computed sky and clouds, sun shadows from a city-wide height picture that follow the sun, contact shading, bloom, film curve); a facade shader with recessed windows, blinds, rooms behind the glass and 27 building styles; scanned brick, stone, asphalt and paving. Known weak spots: night is nearly black, plain curtain walls are nearly blank, plaza paving is blotchy, glass towers look the same as each other.
 **Do, in order:**
-1. `clock.js` and the sky: a day that runs (48 minutes), with the sun where it really is over Manhattan on 21 June, through dawn, noon, golden hour, dusk and night, without a jump; `RP.night`, `RP.Clock.h`.
+1. `clock.js` and the sky: a day that runs (48 minutes), with the sun where it really is over Manhattan in the second week of July (when it sets at the end of the numbered streets), through dawn, noon, golden hour, dusk and night, without a jump; `RP.night`, `RP.Clock.h`.
 2. Night: lit windows that go on and off building by building, street lamps that light the ground, walls, cars and people (painted into a light picture round the player, not real lights), shop windows spilling on the sidewalk, headlights, glow in the haze, a dark sky with the city's own glow. Night has to be beautiful **and** readable.
 3. `weather.js`: clear, cloudy, fog, rain (streaks, splashes, wet and mirrored streets, puddles in the gutters, drips under ledges), a thunderstorm. `RP.Weather.set(name, seconds)`.
 4. Fronts and ground: go through all 27 styles and make each look like the real thing from 2 m and from 200 m; glass that mirrors the street; less repetition; signs, dirt, stains.
 5. The picture as a whole: exposure, grading, reflections on cars and wet streets, smooth edges, no shimmer; and the speed of all of it on built-in graphics. Low must still look like New York.
-**Owns:** `js/{render,sky,scans,clock,weather,night}.js`, `js/city/{light,facade,ground}.js`, `assets/{sky,tex}/`, `tools/{tex,signs}/`. **Skills:** cinematic-lighting-and-grading, weather-sky-and-atmosphere, rain-and-night-missions, photoreal-materials-and-pipeline, game-render-performance.
+**Owns:** `js/{render,sky,scans,clock,weather,night}.js`, `js/city/{light,facade,ground,water}.js`, `assets/{sky,tex}/`, `tools/{tex,signs}/`. **Skills:** cinematic-lighting-and-grading, weather-sky-and-atmosphere, rain-and-night-missions, photoreal-materials-and-pipeline, game-render-performance.
 
 ### 4. People (avatars and how they move)
 **Now:** Agent 00X's seventeen people (Microsoft Rocketbox, MIT) with an 80-clip motion library, a layered animation system (legs, upper body, aim, feet that stay put, hands that hold), ragdolls. Good bodies and motion; faces, hair, skin and cloth are ten years old, and there are far too few of them for a city.
@@ -236,29 +263,59 @@ Streaming, collisions, roads, the main loop, the mission runner, saves, places, 
 ### 8. Story (missions, side work, talk)
 **Now:** the first version's eight small jobs (`old/js/missions/`), and Agent 00X's mission format.
 **Do, in order:**
-1. `story/BIBLE.md`: the story from start to finish in our own words, the people in section 1, about sixteen story missions of which four are proper heists (scout, choose loud, clever or quiet, prepare, do it, get out), the side work, and what each mission teaches or changes. The first eight carry on the first version's jobs (`borrowed-time, lunch-rush, wedding-cake, slow-tail, golden-gull, shopping-list, keep-it-running, evidence`) with the same ids, so old saves count.
+1. `story/BIBLE.md`: the story from start to finish in our own words, the people in section 1, about sixteen story missions of which four are proper heists (scout, choose loud, clever or quiet, prepare, do it, get out), the side work, and what each mission teaches or changes. The first eight carry on the first version's jobs (`borrowed-time, lunch-rush, wedding-cake, slow-tail, golden-gull, shopping-list, keep-it-running, evidence`) with the same ids and names. (Progress starts afresh, in `RP.save.story`; the first version's stays where it is.)
 2. `talk.js`: people talking in the car, in the street and in close shots: lines with a speaker, a mood and timing, interruptions, choices, subtitles, and a voice if there is one.
 3. The missions as code in the format of section 9, with a check for every step that a script can play from start to finish. In a car and in trouble within two minutes of the first start. Eight to twelve minutes each, a checkpoint after every drive and every step, no following slowly, no instant failure for being seen, more than one way to do the big ones, medals for doing them well.
 4. Side work that never runs out: hold up a corner shop, car orders for Odell, cab fares, deliveries, races, burglaries of real homes by night, bounty jobs for Nell, collectables that show off the city.
 5. Phone calls, messages and news that react to what you've done.
 **Owns:** `js/story/`, `js/talk.js`, `assets/story/`. **Skills:** missions-and-scripted-moments, dialogue-systems, level-design, game-docs.
 
-### 9. Action (moving, guns, fights)  — starts when the first playable build is in
-**Now:** Agent 00X's player (walk, sprint, sneak, cover, vault, climb, roll, takedowns, fists), its weapons, aim help, guards who take cover and flank, ragdolls and effects, made for a small town.
-**Do, in order:** movement and camera with the research numbers (weight, quick answers, no fighting the camera in a doorway or an alley); guns that feel different from each other and hit where you aim (kick, sound, flash, casings, reload you can see, hit marks, shots that just miss counted kindly); cover from the real city's walls, cars and street things; parkour up fire escapes and over fences and roofs; guards and robbers who talk, flank, give up and run; melee; disarming; non-lethal ways to do it all; glass, dust and holes that stay. WWII: Frontline (`../ironveil/`) has the site's best gun feel: study it.
-**Owns:** `js/{player,camera,weapons,gunmodels,combat,ai,items,fx}.js`. **Skills:** gunplay-and-ballistics, shooter-enemy-ai, camera-systems, game-feel, destruction-and-bullet-damage, explosions-smoke-and-fire.
+### 9. Action (moving, guns, fights)
+**Now:** Agent 00X's player, camera, weapons, guards, items and effects run in the real city: walk 3.9 m/s, sprint 6.6, cover, vault, climb, roll, takedowns, fists; aim and fire work. They were made for a small sunny town and one man in a suit. Nobody has tuned them for New York's streets, alleys, stairs, crowds and cars, and nobody has switched people yet.
+**Do, in order:**
+1. **Moving and the camera** with the research numbers: weight in starts, stops and turns; answers at once; nothing to fight in a doorway, an alley, a stairwell or beside a wall; shoulder swap; the camera never inside a wall, a car or a person. Stairs, curbs, railings, car bonnets, swimming and climbing out of the river (the quay is about 2 m above the water).
+2. **Guns** (`weapons, gunmodels, combat, fx`): study WWII: Frontline (`../ironveil/`), the site's best gun feel, and Agent 00X's newest aim assist, and take the best of both. A pistol, a silenced pistol, a revolver, a pump and a sawn-off shotgun, a compact and a full machine pistol, a rifle, a long rifle, plus flash, smoke and a brick to throw, and a taser and a bat; all invented makes. Each has its own kick, spread, sound, flash, casings, reload you can see, and a real model at arm's length. They hit where you aim; hit marks, near misses, aim help on pad and touch.
+3. **Fights:** guards and robbers who see, hear, warn, talk to each other, take cover behind the real city's cars, stoops and corners, flank, throw, fall back, give up and run. Three kinds of guard and two of robber. They miss first, then get better, and never shoot you in the back without a word. Hits from different sides look different.
+4. **Without shooting:** melee with weight, grabs, disarms, takedowns from behind, hands up when you point a gun at somebody, tying, whistles and thrown coins, carrying a loot bag (`player.load`).
+5. **Two people** (`switch.js`, `RP.Switch`): play Mara or Jonah, change in the street in under two seconds (the picture pulls up and comes down on the other one), each with their own health, guns and one thing the other can't do (Mara: quieter, climbs faster, picks locks quicker; Jonah: hits harder, carries more, a moment of slow time at the wheel). The other one helps in a fight when they're there.
+6. **What stays:** bullet holes by material, broken glass that falls, dust, sparks, smoke, casings on the ground, tyres that burst; cheap on Low.
+**Owns:** `js/{player,camera,weapons,gunmodels,combat,ai,items,fx,tex,switch}.js`, `assets/action/`, `tools/action/`. **Skills:** gunplay-and-ballistics, shooter-enemy-ai, tactical-fps-movement, camera-systems, game-3d-movement-and-camera, game-feel, realistic-weapons-and-aircraft, destruction-and-bullet-damage, explosions-smoke-and-fire, war-game-series.
 
-### 10. Street life (traffic, crowds, City Patrol)  — starts when the roads and the first playable build are in
-**Do, in order:** traffic that knows lanes, lights, gaps and each other, with horns, double parking, cabs that stop for people, buses; a crowd that walks to places, waits at crossings, talks, sits, films, reacts (0.1 to 0.6 s late, look, then act) and gets out of the way; City Patrol that works on clues (a face, clothes, a car, a weapon, footage), hears about a crime when somebody reports it, searches where you were last seen and can be shaken by changing what they know about you; chases that are close and always leave a way out; arrests. Numbers: `research/craft.md` and `research/README.md`.
-**Owns:** `js/{traffic,peds,police}.js`. **Skills:** traffic-and-crowds, game-ai, ai-behavior-trees-utility-ai.
+### 10. Street life (traffic, crowds, City Patrol)
+**Now:** `js/stand.js` puts up to twelve parked cars and nine walkers near you. `RP.Roads` knows every lane, junction, light and one-way street. The first version's traffic, people and Harbor Patrol are in `old/js/` (`traffic.js, peds.js, police.js`); the People chat builds the instanced crowd (`RP.Crowd`), the Cars chat the fleet and `v.ctl`.
+**Do, in order:**
+1. **`traffic.js`:** 25 to 45 moving cars round you on Medium (12 on Low), a third of them yellow cabs in midtown and few in the back streets; they keep lanes, gaps and speed, stop at lights and stop signs, give way when turning, let people cross, change lanes round a double-parked van, use the bridges, never stand locked for ever. Horns, cabs that pull over, buses on the avenues, sirens that make cars pull aside. They react to you: brake, swerve, honk, get out and shout, drive off in fright. They appear and go where you can't see it, never closer than about 90 m in view. Cheap: no physics beyond 80 m.
+2. **`peds.js`:** 70 or more in view in a busy place (dense in midtown by day, thin in back streets by night: a number for each district and hour), who walk to places, wait at crossings and use the `walk` signal, stop at windows, talk in pairs, sit, wait for the bus, hail cabs, walk dogs, film. They look, then act, 0.1 to 0.6 s late: dive out of the way, cower, run, call it in, film from behind a car. Never killed: knocked down, they get up and give you a piece of their mind.
+3. **`police.js`, City Patrol on clues:** a crime counts when somebody saw or heard it and has had time to call it in (stop the caller and nobody knows). What they know is a list: a face, clothes, a car (kind and colour, then its plate), a weapon, last seen where. Five levels of force. They search where you were last seen, in a widening area shown on the small map; what they see again is confirmed; change clothes, car or colour out of sight and that clue is dead. Chases with patterns of their own (follow, box in, block a junction ahead, spike strip, later a helicopter with a light), close, and always with a way out. Arrest when you stop or are down: you lose the loot and some money, never your guns for good. Officers can be shaken off, knocked out and fought off, never executed. Fair and readable first.
+4. **Districts with a feel:** what walks and drives past in the Village, Midtown, Chinatown, Wall Street, the Upper East Side, Brooklyn; morning and evening rush, Sunday, 3 a.m.
+5. **Small things that happen:** a robbery you can stop or join, a street musician, a broken-down cab, an argument, a chase that isn't about you, film crew, a purse snatcher. At least twelve, never the same twice in ten minutes.
+**Owns:** `js/{traffic,peds,police,events}.js`, `assets/life/`. **Skills:** traffic-and-crowds, game-ai, ai-behavior-trees-utility-ai, shooter-enemy-ai, open-world-game.
 
-### 11. Screens (HUD, map, phone, menus, controls)  — starts when the first playable build is in
-**Do, in order:** a HUD that is quiet until it matters; the small map with real streets and the way to the goal (and marks in the street itself); the big map with places and street names; the phone (contacts, jobs, messages, camera, map, news, settings); title, pause, map, settings, wardrobe and shop screens in one look of our own; first-minute hints; gamepad and touch, sideways and upright; Spanish that fits.
-**Owns:** `js/{hud,map,phone,input,gps,menu}.js` and the markup and styles in `index.html`. **Skills:** shooter-hud-and-menus, game-hud-and-feel, game-ui-graphic-design, game-ui-ux, input-systems.
+### 11. Screens (HUD, map, phone, menus, controls)
+**Now:** Agent 00X's HUD, menus and controls with new colours (`index.html`, `game.css`), and a small map painted from `assets/city/map.png` and the real streets (`js/stand.js`: `map0`), with no way to the goal on it. It works; it looks like somebody else's game.
+**Do, in order:**
+1. **One look of our own** for title, HUD, map, phone and menus: New York at dusk, confident, quiet, readable; a wordmark for GRAND BURGLARY. Write it down in `assets/screens/STYLE.md`, then use it everywhere.
+2. **The HUD** says little until it matters: health and armour round the small map, weapon and rounds, what City Patrol knows about you (level, and the clues that are still alive as small pictures), prompts, the objective, talk with the speaker's name, choices, meters. Everything can be made larger, and off.
+3. **The way there:** the small map with real streets, names and the route from `RP.Roads.route` (it turns with you, zooms out with speed), marks at its edge, and marks and arrows in the street itself; the big map with street names, districts, places, jobs, shops, a mark of your own and the way to it; mouse, pad and fingers.
+4. **The phone** (up on `T` or the d-pad): contacts, messages, jobs, map, camera with pictures you can keep, news, music, the bank, settings. It comes up from the corner in the player's hand and the city goes on.
+5. **Menus:** title, pause, settings (every one that matters, for each kind of control), saves, jobs done with medals, wardrobe, shop and garage screens, the weapon wheel, the switch wheel (Mara and Jonah).
+6. **Controls:** keyboard and mouse, gamepad with aim help and vibration, touch sideways and upright with nothing overlapping, all of them changeable; hints in the first ten minutes that go away once you've done it.
+7. **Spanish** for every word on the screens, and that it fits; readable colours, big text, subtitles with a background, no flashing.
+**Owns:** `index.html`, `game.css`, `js/{hud,map,phone,input,gps,menu}.js`, `assets/screens/`; the menus' code in `js/main.js` moves to `menu.js` (agree with the lead when). **Skills:** shooter-hud-and-menus, game-hud-and-feel, game-ui-graphic-design, game-ui-ux, input-systems, ascoding-art-direction.
+
+### 12. Yards (piers, lots, courts, building sites, mission sets, the edges of the map)
+**Now:** the ground says what every bit of land is (lot, parking, pier, court, playground, pool, dirt), but nothing stands on it: piers and lots are bare concrete, car parks have no lines or booths, courts no nets. The first mission starts in a car pound on Pier 36 that is an empty slab. And the map simply stops at its north, east and south edges.
+**Do, in order:**
+1. **The pound on Pier 36**, because it's the first thing anybody sees (`js/story/BIBLE.md`, section 4, and `js/story/m01.js`): a chain-link fence that a car goes through, a gate that closes, a booth, rows of towed cars, tyres, floodlights, a tow truck, a sign. Working parts: `RP.Sets.get('pound')`, events `broke`.
+2. **`yards.js`:** fills lots, car parks, piers and building sites near you, each kind by its own rules and never the same twice, from the tiles' ground classes, the buildings round it and a seed: fences and gates, painted bays and booths, dumpsters, pallets, containers, vans, generators, weeds, murals of our own, water-front railings, bollards, cranes, scaffolds, hoardings with peepholes. Things to drive through, jump on and hide behind, with their boxes (`near`, `far`).
+3. **Play:** basketball courts with hoops, handball walls, playgrounds, pools, running tracks, ball fields, dog runs, chess tables.
+4. **The edges:** where the land is cut off, a reason to turn round that a New Yorker would believe (a closed bridge ramp, road works, a police line, a tunnel mouth with a barrier) at every street that leaves the map, something behind it that looks like more city (agree with Landmarks), and in the river a current that brings you back.
+5. **Sets for the other missions** as the Story chat asks for them (each named in `js/story/*.js` by `K.spot` or by place): the yard on Pier 36 in Slow Tail, the Navy Yard, the car wash on Allen Street, the wedding under Washington Arch, the street outside the auction house, roofs with a way across.
+**Owns:** `js/city/yards.js`, `js/sets.js`, `js/sets/`, `assets/yards/`, `tools/yards/`. **Skills:** shooter-level-design, interiors-props-and-clutter, game-models, dusty-weathered-surfaces, destruction-and-bullet-damage.
 
 ## 9. Missions as data
 
-`RP.missions.register({...})`, run by `js/main.js` in the living city (it is never reset for a mission; put your people and things in with `setup`, take them out in `clear`):
+`RP.missions.register({...})`, run by `js/missions.js` in the living city (it is never reset for a mission; put your people and things in with `setup`, take them out in `clear`):
 
 ```js
 RP.missions.register({
@@ -279,3 +336,5 @@ RP.missions.register({
   medals: [{ id: 'clean', text: 'No scratches', test: function (mm) { return true; } }]
 });
 ```
+
+`mm.step` is the number of the step, `RP.Run.time()` the seconds so far. `reward(mm)` instead of `pay` when it depends on how it went. A step with `plan: 'loud'` belongs to `mm.plan === 'loud'` only and is skipped by the others. **A retry begins with a blank `mm`**: `setup`, then `enter` of the checkpoint's step, with the health and guns you had there; what must be remembered across it (which plan was chosen) you keep in your own part of the save. The next open mission is marked on the maps, and E at its place starts it. `tests/play.js` can start any of them: `RP.Run.start('golden-gull', 3)`.

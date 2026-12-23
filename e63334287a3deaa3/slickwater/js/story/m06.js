@@ -1,0 +1,78 @@
+/*
+ * 6. Shopping List (BIBLE.md): Walter's list for the job he never did. A taxi with Gus in it, the rubbish truck, the armoured van. And milk, which nobody reminds you of twice.
+ * Two hide in the lock-up under the viaduct, the van in the garage; then nobody has to drive back.
+ */
+(function () {
+  'use strict';
+  var K = RP.Story, T = RP.Talk;
+  var LOCKUP = { x: 2190, z: 4860 }, CREW = { x: 1640, z: 4180 }, SHOP = { x: 2140, z: 4770 }, YARD = 'navyYard', YELLOW = '#e8b420', GREEN = '#4f7a4a', GREY = '#6f7680';
+  function lock() { return K.curb(LOCKUP); }
+  function route(i) { var R = [{ x: 1640, z: 4180 }, { x: 1640, z: 4330 }, { x: 1520, z: 4230 }]; return R[i % 3]; }
+  function milk(mm) { if (mm.milk) return; K.use(mm, 'milk', K.spot('deli.counter', SHOP, 2, 5.5), 'Buy milk', 0, function () { mm.milk = true; T.set('milk'); RP.Cash.add(-2, 'milk'); K.bark('milk'); }); }
+  function hurt(mm, v) { if (v) mm.worst = Math.min(mm.worst, v.hp == null ? 100 : v.hp / (v.maxHp || 100) * 100); }
+  function hide(mm, id) { var v = mm.cars[id]; if (v) { K.halt(v); hurt(mm, v); if (K.in(v)) RP.Vehicles.exit(RP.G.player); RP.Vehicles.remove(v); delete mm.cars[id]; } }
+  function stash(id, text, o) {
+    return { id: 'hide-' + id, text: text, sub: o.sub, checkpoint: true, at: function () { var c = o.to(); return { x: c.x, z: c.z, r: 8 }; }, enter: o.enter,
+      check: function (mm, dt) { var v = mm.cars[id]; if (o.on) o.on(mm, dt); if (!(K.in(v) && K.near(o.to(), 9) && K.speed() < 3 && K.heat() === 0)) return false; if (o.done && !o.done(mm)) return false; K.fade(function () { hide(mm, id); }); return true; },
+      fail: function (mm) { return mm.cars[id] && mm.cars[id].dead ? o.lost : null; } };
+  }
+
+  K.mission({
+    id: 'shopping-list', num: 6, title: 'Shopping List', kind: 'story', who: 'jonah', giver: 'nell', at: 'diner', needs: ['golden-gull'], pay: 1500,
+    blurb: 'Walter left a list. A taxi, something armoured, a rubbish truck, and milk. It is either a robbery or a very odd Tuesday.',
+    setup: function (mm) { K.be('jonah'); mm.worst = 100; mm.force = false; },
+    steps: [
+      { id: 'taxi', text: 'Borrow the taxi outside', at: function () { var v = K.now.cars.taxi; return v ? { x: v.pos.x, z: v.pos.z, r: 4 } : null; },
+        enter: function (mm) { K.person(mm, 'nell', K.spot('diner.counter', 'diner', 2, 4.5)); K.person(mm, 'mara', K.spot('diner.booth', 'diner', 0, 5)); var c = K.curb('diner'); K.car(mm, 'taxi', 'taxi', { x: c.x + Math.sin(c.yaw) * 14, z: c.z + Math.cos(c.yaw) * 14, yaw: c.yaw }, YELLOW); K.say(mm, 'open'); },
+        check: function (mm) { return K.in(mm.cars.taxi); } },
+      stash('taxi', "Hide it in Odell's lock-up", { sub: 'South Street, under the viaduct.', to: lock, lost: 'That was somebody\'s taxi. And somebody\'s passenger',
+        enter: function (mm) {
+          var v = K.car(mm, 'taxi', 'taxi', K.curb('diner'), YELLOW); if (mm.retry) K.sit(v); K.gone(mm, 'mara'); T.as.gus = v; v.car = v; T.hush(); K.say(mm, 'gus', { then: function () { mm.stage = mm.t; } }); mm.fare = true; milk(mm);
+        },
+        on: function (mm) { if (mm.stage && mm.t > mm.stage + 6 && mm.fare) K.once(mm, 'gus2', { do: { out: function () { mm.fare = false; delete T.as.gus; } } }); },
+        done: function (mm) { if (!mm.fare) return true; if (T.busy(1) && !mm.said.gus2 && !mm.begun.gusend) T.hush(); K.halt(mm.cars.taxi); K.once(mm, 'gusend', { then: function () { mm.fare = false; } }); return !mm.fare; } }),
+
+      { id: 'crew', text: 'Get the rubbish truck', sub: 'It is working its round, a few streets from the diner.', at: function () { var v = K.now.cars.truck; return v ? { x: v.pos.x, z: v.pos.z, r: 7 } : { x: CREW.x, z: CREW.z, r: 7 }; }, checkpoint: true,
+        enter: function (mm) {
+          mm.leg = 0; mm.met = mm.mine = false; if (!K.car0()) K.sit(K.car(mm, 'mine', 'hatch', lock(), '#3d6b8f')); milk(mm); var t = K.car(mm, 'truck', 'rubbishTruck', K.curb(CREW), GREEN); round(mm, t);
+        },
+        check: function (mm, dt) {
+          if (!mm.met && K.speed() > 3) K.fill(mm, dt, 7, 'between'); var t = mm.cars.truck; if (!mm.met && t.driven && t.driven.dist < 9) { mm.leg++; round(mm, t); }
+          if (!mm.met && K.off(t) < 11 && K.speed() < 4) {
+            mm.met = true; K.halt(t); var c = { x: t.pos.x - Math.cos(t.yaw) * -2.6, z: t.pos.z + Math.sin(t.yaw) * -2.6 }; for (var i = 0; i < 3; i++) K.person(mm, i ? 'crew' + i : 'crew', { x: c.x + i * 1.2, z: c.z + i * 0.8 }, 'worker'); K.face(mm.men.crew);
+            K.say(mm, 'crew', { do: { given: function () { mm.mine = true; }, taken: function () { mm.mine = true; mm.force = true; K.wanted({ level: 1, car: { kind: 'truck', color: GREEN } }); } } });
+          }
+          if (K.in(t) && !mm.mine && mm.met) { mm.mine = mm.force = true; T.hush(); T.save('crewrobbed'); K.wanted({ level: 1, car: { kind: 'truck', color: GREEN } }); }
+          return mm.mine && K.in(t);
+        },
+        fail: function (mm) { return mm.cars.truck.dead ? 'The truck is rubbish now' : null; } },
+      stash('truck', 'Hide it in the lock-up', { to: lock, lost: 'The truck is rubbish now',
+        enter: function (mm) { var v = K.car(mm, 'truck', 'rubbishTruck', K.curb(CREW), GREEN); if (mm.retry) K.sit(v); ['crew', 'crew1', 'crew2'].forEach(function (n) { if (mm.force) return; K.gone(mm, n); }); milk(mm); },
+        on: function (mm, dt) { if (K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 9, 'truckride'); } }),
+
+      { id: 'yard', text: "Get Bastion's armoured van", sub: 'Navy Yard. Fenn has an idea. So does Jonah.', at: function () { var v = K.now.cars.armour; return v ? { x: v.pos.x, z: v.pos.z, r: 4 } : YARD; }, checkpoint: true,
+        enter: function (mm) {
+          K.unuse(mm, 'milk'); T.hush(); ['crew', 'crew1', 'crew2', 'nell'].forEach(function (n) { K.gone(mm, n); });
+          K.fade(function () {
+            var y = K.at(YARD), c = K.curb(YARD); K.be('mara', { x: c.x + Math.sin(c.yaw) * -34, z: c.z + Math.cos(c.yaw) * -34, yaw: c.yaw }); K.car(mm, 'armour', 'armouredVan', c, GREY); for (var i = 0; i < 6; i++) K.guard(mm, 'yard' + i, { x: y.x - 8 + (i % 3) * 8, z: y.z - 6 + (i > 2 ? 12 : 0) }, { calm: true });
+            K.say(mm, 'yard', { do: { ordered: function () { mm.ordered = true; for (var k in mm.men) mm.men[k].passive = true; K.drive(mm, mm.cars.armour, { to: function () { return RP.G.player; }, near: 9, speed: 6, wild: 0 }); }, loudly: function () { mm.force = true; for (var k in mm.men) if (RP.AI.alertGuard) RP.AI.alertGuard(mm.men[k], RP.G.player.pos, false); } } });
+          });
+        },
+        check: function (mm) { for (var k in mm.men) if (/^yard/.test(k) && !mm.men[k].alive) mm.force = true; return K.in(mm.cars.armour); },
+        fail: function (mm) { return mm.cars.armour && mm.cars.armour.dead ? 'Armoured, but not enough' : null; } },
+      stash('armour', "Take it to Odell's garage", { to: function () { return K.curb('garage'); }, lost: 'Armoured, but not enough',
+        enter: function (mm) { var v = K.car(mm, 'armour', 'armouredVan', K.curb(YARD), GREY); if (mm.retry) { K.be('mara'); K.sit(v); } K.halt(v); T.hush(); K.say(mm, 'got'); if (!mm.ordered && !mm.retry) K.wanted({ level: 1, car: { kind: 'van', color: GREY } }); },
+        on: function (mm, dt) { if (K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 16, mm.said.home1 ? 'home2' : 'home1'); } }),
+
+      { id: 'end', text: '',
+        enter: function (mm) { K.fade(function () { K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
+        check: function (mm) { return mm.over; } }
+    ],
+    medals: [
+      { id: 'milk', text: 'Milk', test: function (mm) { return !!mm.milk; } },
+      { id: 'whole', text: 'Whole list: nothing worse than a scratch', test: function (mm) { return mm.worst >= 85; } },
+      { id: 'gave', text: 'They gave it to me: no force used', test: function (mm) { return !mm.force; } }
+    ]
+  });
+  function round(mm, t) { K.drive(mm, t, { to: K.curb(route(mm.leg + 1)), near: 7, speed: 4.5, wild: 0 }); }
+})();

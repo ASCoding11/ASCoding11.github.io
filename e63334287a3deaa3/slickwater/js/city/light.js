@@ -4,8 +4,11 @@
  * tile by tile as the city streams in, and everything that depends on what stands round a spot reads it:
  *
  *   the sun      tCityS: how high the shadow reaches above every spot, and how far off its caster is (so the edge gets softer
- *                with distance, as it does in life). A point is in the sun when it is higher than that. Worked out by the
- *                graphics card in ten passes that each look twice as far toward the sun; only when tiles or the sun change
+ *                with distance, as it does in life). A point is in the sun when it is higher than that. The graphics
+ *                card walks from every spot toward the sun, a strip of the picture a frame, whenever tiles or the sun have changed
+ *                (about a second and a half for a whole one). The picture holds
+ *                the last two answers and fades from one to the next, so shadows creep across the street with the sun
+ *                and never tick
  *   the shade    citySky(): how much sky a spot sees, from how high the roofs round it are on average: dark at the
  *                bottom of a canyon of towers, open in a square
  *   mirrors      cityMirror(): a few steps along the reflected ray through the same picture tell a window whether it
@@ -21,17 +24,23 @@
   var SPAN = 2048, TILE = 256, NT = SPAN / TILE;
   L.span = SPAN;
   // uCity: the window's corner (x, z), 1 / its size, 1 when there is a city · uCity2: metres a step, softness of the
-  // sun's edge, how strongly the canyons darken, how dark it is (night, 0 to 1)
-  L.U = { tCityH: { value: null }, tCityS: { value: null }, uCity: { value: new Float32Array([0, 0, 1 / SPAN, 0]) }, uCity2: { value: new Float32Array([1, 0.006, 1, 0]) }, uSunDir: { value: new Float32Array([0, 1, 0]) },
+  // sun's edge, how strongly the canyons darken, how far the fade from the last shadow picture to this one has got
+  L.U = { tCityH: { value: null }, tCityS: { value: null }, uCity: { value: new Float32Array([0, 0, 1 / SPAN, 0]) }, uCity2: { value: new Float32Array([1, 0.006, 1, 0]) }, uCityS: { value: 1024 }, uSunDir: { value: new Float32Array([0, 1, 0]) },
     uSunC: { value: new Float32Array([1, 1, 1]) }, uSkyC: { value: new Float32Array([1, 1, 1]) } };
   L.GLSL = [
-    'uniform sampler2D tCityH; uniform sampler2D tCityS; uniform vec4 uCity; uniform vec4 uCity2; uniform vec3 uSunDir; uniform vec3 uSunC; uniform vec3 uSkyC;',
+    'uniform sampler2D tCityH; uniform sampler2D tCityS; uniform vec4 uCity; uniform vec4 uCity2; uniform float uCityS; uniform vec3 uSunDir; uniform vec3 uSunC; uniform vec3 uSkyC;',
     'float cityH(vec2 xz, float lod){ return textureLod(tCityH, xz * uCity.z, lod).r; }',
     'float citySun(vec3 p, vec3 n){',
     '  if (uCity.w < 0.5) return 1.0;',
     '  p += uSunDir * (uCity2.x * 1.5 / max(length(uSunDir.xz), 0.05)); vec2 uv = (p.xz + n.xz * uCity2.x * 1.5 - uCity.xy) * uCity.z, e = abs(uv - 0.5); float edge = max(e.x, e.y); if (edge > 0.5) return 1.0;',
-    '  vec2 s = textureLod(tCityS, uv, 0.0).rg; float w = 0.22 + s.g * uCity2.y;',
-    '  return smoothstep(-w, w, p.y + 0.35 - s.r);',
+    '  #ifdef CITY_SOFT',   // (Low: one look; the others compare the four nearest spots first and mix the answers, or every shadow would grow by a step)
+    '  vec4 s = textureLod(tCityS, uv, 0.0); vec2 w = 0.22 + s.ga * uCity2.y, k = smoothstep(-w, w, p.y + 0.2 - s.rb);',
+    '  #else',
+    '  vec2 q = uv * uCityS - 0.5, i = floor(q), f = q - i; ivec2 c = ivec2(i); vec4 a = texelFetch(tCityS, c, 0), b = texelFetch(tCityS, c + ivec2(1, 0), 0), d = texelFetch(tCityS, c + ivec2(0, 1), 0), g = texelFetch(tCityS, c + 1, 0);',
+    '  vec4 H = p.y + 0.2 - vec4(a.r, b.r, d.r, g.r), W = 0.22 + vec4(a.g, b.g, d.g, g.g) * uCity2.y, O = p.y + 0.2 - vec4(a.b, b.b, d.b, g.b), V = 0.22 + vec4(a.a, b.a, d.a, g.a) * uCity2.y;',
+    '  H = smoothstep(-W, W, H); O = smoothstep(-V, V, O); vec4 m = vec4((1.0 - f.x) * (1.0 - f.y), f.x * (1.0 - f.y), (1.0 - f.x) * f.y, f.x * f.y); vec2 k = vec2(dot(H, m), dot(O, m));',
+    '  #endif',
+    '  return mix(k.y, k.x, uCity2.w);',
     '}',
     'float citySky(vec3 p, vec3 n){',
     '  if (uCity.w < 0.5) return 1.0;',
@@ -60,36 +69,39 @@
     '}'
   ].join('\n');
 
-  var own = [], dirty = true, step = -1, cx = 1e9, cz = 1e9, N = 2048, M = 1, HT, A, B, front, quad, scene, cam, first, sweep, copy;
+  var own = [], dirty = true, step = -1, cx = 1e9, cz = 1e9, N = 2048, M = 1, NS = 1536, ROWS = 40, HT, A, B, front, quad, scene, cam, march, copy, keep, dir = new T.Vector3(), fade = 1, tall = 60;
   L.on = false;
   L.init = function () {
-    var q = R.qname; if (q === 'low') { L.on = false; return; }
-    N = q === 'high' ? 2048 : 1024; M = SPAN / N; L.U.uCity2.value[0] = M;
+    var q = R.qname; N = q === 'low' ? 1024 : 2048; NS = q === 'high' ? 2048 : q === 'low' ? 768 : 1536; L.U.uCityS.value = NS; if (q === 'low') L.GLSL = '#define CITY_SOFT\n' + L.GLSL; M = SPAN / N; L.U.uCity2.value[0] = M;
     HT = L.U.tCityH.value = new T.DataTexture(null, N, N, T.RedFormat, T.HalfFloatType);
     HT.wrapS = HT.wrapT = T.RepeatWrapping; HT.magFilter = T.LinearFilter; HT.minFilter = T.LinearMipmapLinearFilter; HT.generateMipmaps = true;
     HT.isTexture = false;   // so that three hands the same picture to every material instead of a copy of it
     HT.source.dataReady = false; HT.needsUpdate = true; R.renderer.initTexture(HT);   // (allocate only)
     var o = { type: T.HalfFloatType, format: T.RGFormat, depthBuffer: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false };
-    A = new T.WebGLRenderTarget(N, N, o); B = new T.WebGLRenderTarget(N, N, o);
-    front = new T.WebGLRenderTarget(N, N, Object.assign({}, o, { minFilter: T.LinearFilter, magFilter: T.LinearFilter })); R.renderer.initRenderTarget(front);
+    A = new T.WebGLRenderTarget(NS, NS, o); B = new T.WebGLRenderTarget(NS, NS, o);
+    front = new T.WebGLRenderTarget(NS, NS, Object.assign({}, o, { format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter })); R.renderer.initRenderTarget(front);
     front.texture.isTexture = false; L.U.tCityS.value = front.texture;
     var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
     var VS = 'varying vec2 v; void main(){ v = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }';
     function mat(fs, u) { return new T.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: 'precision highp float; varying vec2 v;\n' + fs, depthTest: false, depthWrite: false, toneMapped: false }); }
-    first = mat('uniform sampler2D tH; uniform vec2 uO; void main(){ float h = textureLod(tH, v + uO, 0.0).r; gl_FragColor = vec4(h > 0.5 ? h : -40.0, 0.0, 0.0, 1.0); }', { tH: { value: null }, uO: { value: new T.Vector2() } });
-    sweep = mat('uniform sampler2D tS; uniform vec4 uD; vec2 at(vec2 u){ vec2 f = u * uD.w - 0.5, i = floor(f); f -= i; ivec2 a = ivec2(i), m = ivec2(int(uD.w) - 1); vec2 p = texelFetch(tS, clamp(a, ivec2(0), m), 0).rg, q = texelFetch(tS, clamp(a + ivec2(1, 0), ivec2(0), m), 0).rg, r = texelFetch(tS, clamp(a + ivec2(0, 1), ivec2(0), m), 0).rg, s = texelFetch(tS, clamp(a + 1, ivec2(0), m), 0).rg; float h = mix(mix(p.r, q.r, f.x), mix(r.r, s.r, f.x), f.y); return vec2(h, max(max(p.g, q.g), max(r.g, s.g))); }\n' +
-      'uniform float uL; void main(){ vec2 a = texelFetch(tS, ivec2(gl_FragCoord.xy), 0).rg, u = v + uD.xy; if (all(greaterThan(u, vec2(0.0))) && all(lessThan(u, vec2(1.0)))) { vec2 b = at(u); b = vec2(b.r - uD.z, b.g + uL); if (b.r > a.r) a = b; } gl_FragColor = vec4(a, 0.0, 1.0); }', { tS: { value: null }, uD: { value: new T.Vector4() }, uL: { value: 1 } });
-    copy = mat('uniform sampler2D tS; void main(){ gl_FragColor = vec4(texelFetch(tS, ivec2(gl_FragCoord.xy), 0).rg, 0.0, 1.0); }', { tS: { value: null } });
-    quad = new T.Mesh(g, first); quad.frustumCulled = false; scene = new T.Scene(); scene.add(quad); cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    // (a wall is met between two steps: three halvings find where, or every shadow would come out short)
+    march = mat('uniform sampler2D tH; uniform vec2 uO; uniform vec4 uD; uniform float uTop; float at(vec2 q){ ivec2 m = textureSize(tH, 0); return texelFetch(tH, ivec2(floor((uO + q / uD.w) * vec2(m))) & (m - 1), 0).r; }\n' +
+      'void main(){ float s = -40.0, g = 0.0, t = 0.0, dt = 0.0; vec2 o = v * uD.w; for (int i = 0; i < 420; i++) { vec2 q = o + uD.xy * t; if (any(lessThan(q, vec2(0.0))) || any(greaterThan(q, vec2(uD.w)))) break; float h = at(q);' +
+      ' if (h > 0.5 && h - t * uD.z > s) { float a = t - dt, b = t; if (h - a * uD.z > s) for (int k = 0; k < 3; k++) { float c = (a + b) * 0.5; if (at(o + uD.xy * c) > h - 0.5) b = c; else a = c; } s = h - b * uD.z; g = b; } dt = max(0.9, t * 0.010); t += dt; if (t * uD.z > uTop - max(s, 0.0)) break; } gl_FragColor = vec4(s, g, 0.0, 1.0); }', { tH: { value: null }, uO: { value: new T.Vector2() }, uD: { value: new T.Vector4() }, uTop: { value: 60 } });
+    copy = mat('uniform sampler2D tS; uniform sampler2D tO; void main(){ gl_FragColor = vec4(texelFetch(tS, ivec2(gl_FragCoord.xy), 0).rg, texelFetch(tO, ivec2(gl_FragCoord.xy), 0).rg); }', { tS: { value: null }, tO: { value: null } });
+    keep = mat('uniform sampler2D tF; uniform vec2 uO; uniform float uK; void main(){ ivec2 p = ivec2(gl_FragCoord.xy) + ivec2(uO), m = textureSize(tF, 0); if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, m))) { gl_FragColor = vec4(-40.0, 0.0, 0.0, 1.0); return; } vec4 s = texelFetch(tF, p, 0); gl_FragColor = vec4(uK > 0.5 ? s.rg : s.ba, 0.0, 1.0); }', { tF: { value: null }, uO: { value: new T.Vector2() }, uK: { value: 1 } });
+    quad = new T.Mesh(g, march); quad.frustumCulled = false; scene = new T.Scene(); scene.add(quad); cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     for (var i = 0; i < NT * NT; i++) own.push(null);
     L.on = true; L.U.uCity.value[3] = 1;
   };
+
   function mod(a, n) { return ((a % n) + n) % n; }
   function put(tx, tz, data) {   // one tile of the height picture; null: nothing there
+    if (data) { var hi = 0, e; for (e = 0; e < data.length; e += 3) if (data[e] > hi) hi = data[e]; hi = T.DataUtils.fromHalfFloat(hi); if (hi > tall) tall = hi; }
     var n = N / NT, px = data || new Uint16Array(n * n), r = R.renderer, gl = r.getContext(), i, j;
-    if (data && M > 1) {   // coarser: the higher of the four
-      px = new Uint16Array(n * n);
-      for (j = 0; j < n; j++) for (i = 0; i < n; i++) { var o = j * 512 + i * 2; px[j * n + i] = Math.max(data[o], data[o + 1], data[o + 256], data[o + 257]); }
+    if (data && M > 1) {   // coarser: the highest of them
+      px = new Uint16Array(n * n); var a, b, v, o;
+      for (j = 0; j < n; j++) for (i = 0; i < n; i++) { o = j * M * 256 + i * M; v = 0; for (b = 0; b < M; b++) for (a = 0; a < M; a++) if (data[o + b * 256 + a] > v) v = data[o + b * 256 + a]; px[j * n + i] = v; }
     }
     r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D, r.properties.get(HT).__webglTexture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 2);
@@ -101,8 +113,10 @@
   }
   L.sun = function () { dirty = true; };   // the sun has moved
   // every frame, with the player's position and the tiles that are in: get(tx, tz) gives a tile's half floats, or null
-  L.update = function (p, get) {
+  L.update = function (p, get, dt) {
     if (!L.on) return;
+    if (fade < 1) fade = L.now ? 1 : Math.min(1, fade + (dt || 0.016) / 1.8); L.U.uCity2.value[3] = fade * fade * (3 - 2 * fade);
+    if (step < 0 && fade >= 1 && dir.dot(R.sunDir) < 0.999991) dirty = true;
     var x = Math.round(p.x / TILE) - NT / 2, z = Math.round(p.z / TILE) - NT / 2, i, j, any = false, n = 0;
     if (Math.abs(p.x - (cx + NT / 2) * TILE) > TILE * 0.75 || Math.abs(p.z - (cz + NT / 2) * TILE) > TILE * 0.75) { cx = x; cz = z; dirty = true; }
     for (j = cz; j < cz + NT; j++) for (i = cx; i < cx + NT; i++) {
@@ -110,25 +124,26 @@
       if (own[s] !== want && n < 12) { put(i, j, d); own[s] = want; any = true; n++; }
     }
     if (any) { mips(); dirty = true; }
-    if (dirty && step < 0) { step = 0; dirty = false; }
-    if (step >= 0) run(L.now ? 99 : 4);
+    if (dirty && step < 0 && !((L.now ? RP.City.missing : !L.passes && RP.City.nearMissing))) { step = 0; dirty = false; }   // (the first one waits until the streets round you are in)
+    if (step >= 0) run(L.now || !L.passes ? 999 : 1);
   };
   var sx = 0, sz = 0;
-  function run(k) {   // k passes a frame, so a new shadow picture never costs a hitch; the old one stays up until it is ready
-    var r = R.renderer, D = R.sunDir, h = Math.hypot(D.x, D.z) || 1e-3, tan = D.y / h, last = N === 2048 ? 10 : 9, old = r.getRenderTarget(), ac = r.autoClear; r.autoClear = false;
-    for (; k > 0 && step >= 0; k--) {
-      if (step === 0) { sx = cx; sz = cz; first.uniforms.tH.value = HT; first.uniforms.uO.value.set(mod(cx, NT) / NT, mod(cz, NT) / NT); quad.material = first; r.setRenderTarget(A); r.render(scene, cam); step = 1; continue; }
-      if (step <= last) {
-        var m = Math.pow(2, step - 1) * M; sweep.uniforms.tS.value = A.texture; sweep.uniforms.uD.value.set(D.x / h * m / SPAN, D.z / h * m / SPAN, m * tan, N); sweep.uniforms.uL.value = m;
-        quad.material = sweep; r.setRenderTarget(B); r.render(scene, cam); var t = A; A = B; B = t; step++; continue;
-      }
-      copy.uniforms.tS.value = A.texture; quad.material = copy; r.setRenderTarget(front); r.render(scene, cam);
-      var U = L.U.uCity.value; U[0] = sx * TILE; U[1] = sz * TILE; step = -1; L.passes = (L.passes || 0) + 1;
+  function run(k) {   // k strips a frame, so a new shadow picture never costs a hitch; the old one stays up until it is ready
+    var r = R.renderer, D = step ? dir : dir.copy(R.sunDir), h = Math.hypot(D.x, D.z) || 1e-3, old = r.getRenderTarget(), ac = r.autoClear, n = NS / ROWS, u = march.uniforms; r.autoClear = false;
+    if (step === 0) { sx = cx; sz = cz; u.tH.value = HT; u.uO.value.set(mod(cx, NT) / NT, mod(cz, NT) / NT); u.uD.value.set(D.x / h, D.z / h, D.y / h, SPAN); u.uTop.value = tall + 5; }
+    if (step < ROWS) {
+      var to = Math.min(ROWS, step + k); quad.material = march; A.scissorTest = true; A.scissor.set(0, Math.floor(step * n), NS, Math.ceil((to - step) * n) + 1); r.setRenderTarget(A); r.render(scene, cam); step = to;
+    }
+    if (step === ROWS) {
+      var U = L.U.uCity.value, f = NS / SPAN; keep.uniforms.tF.value = front.texture; keep.uniforms.uO.value.set((sx * TILE - U[0]) * f, (sz * TILE - U[1]) * f); keep.uniforms.uK.value = fade; quad.material = keep; r.setRenderTarget(B); r.render(scene, cam);
+      copy.uniforms.tS.value = A.texture; copy.uniforms.tO.value = B.texture; quad.material = copy; r.setRenderTarget(front); r.render(scene, cam); fade = L.now || !L.passes ? 1 : 0; L.U.uCity2.value[3] = fade;
+      U[0] = sx * TILE; U[1] = sz * TILE; step = -1; L.passes = (L.passes || 0) + 1;
     }
     r.setRenderTarget(old); r.autoClear = ac;
   }
-  L.atmos = function (a) {   // called by R.setAtmos: the colours the mirrored street is lit with
-    var D = R.sunDir, c = R.sun.color, k = R.sun.intensity; L.U.uSunDir.value.set([D.x, D.y, D.z]); L.U.uSunC.value.set([c.r * k, c.g * k, c.b * k]);
-    var h = R.hemi.color; L.U.uSkyC.value.set([h.r * (a.amb || 1), h.g * (a.amb || 1), h.b * (a.amb || 1)]); dirty = true;
+  // the light of the moment, for what the shaders work out themselves (mirrored streets, rooms): called by RP.Sky.update
+  L.light = function (sun, up) {
+    var D = R.sunDir, c = sun.color, k = sun.intensity, U = L.U, d = U.uSunDir.value, s = U.uSunC.value, u = U.uSkyC.value;
+    d[0] = D.x; d[1] = D.y; d[2] = D.z; s[0] = c.r * k; s[1] = c.g * k; s[2] = c.b * k; u[0] = up[0] * 1.25; u[1] = up[1] * 1.25; u[2] = up[2] * 1.25;
   };
 })();
