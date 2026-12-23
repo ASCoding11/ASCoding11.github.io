@@ -149,7 +149,7 @@
   Lot.prototype.add = function (m, x, z, yaw, o) {
     o = o || {}; if (P.id[m] == null) { console.warn('yard: no model', m); return null; } var w = this.at(x, z, yaw || 0), fy = this.floor(w), y = fy + (o.y || 0), s = o.s || 1, i = this.set.add(m, w.x, y, w.z, w.yaw, s, o.sy || s, o.tint ? Y.tint(o.tint) : null, o.slot), S = Y.SOLID[m], h = { i: i, m: m, x: w.x, y: y, z: w.z, yaw: w.yaw, floor: fy, net: [], also: [] };
     this.H.push(h); if (S && o.solid !== false) h.b = this.box({ x: w.x + (S.cx || 0) * s * Math.cos(w.yaw) + (S.cz || 0) * s * Math.sin(w.yaw), z: w.z + (S.cz || 0) * s * Math.cos(w.yaw) - (S.cx || 0) * s * Math.sin(w.yaw), hx: S.hx * s, hz: S.hz * s, y0: y + (S.y0 || 0) - (S.y0 ? 0 : 0.1), y1: y + S.h * (o.sy || s), yaw: w.yaw, mat: S.mat || 'metal', cover: S.cover, see: S.see, ramp: S.ramp ? [y + S.ramp[0], y + S.ramp[1]] : null }, h, o.brk === false ? null : o.brk || S.brk);
-    if (m === 'mast') this.lamp(x, z, yaw, 5, 9, 26, 1.5); else if (m === 'walllamp') this.lamp(x, z, yaw, 1.6, 5, 11, 0.8);
+    if (m === 'mast') this.lamp(x, z, yaw, o.wide ? o.wide * 0.3 : 9, 9, o.wide || 32, o.power || 1.4); else if (m === 'walllamp') this.lamp(x, z, yaw, 1.6, 5, 11, 0.8);
     if (S && S.under && this.G) this.paint('under', x, z, S.hx * 2 * s + 0.7, S.hz * 2 * s + 0.6, yaw, { y: 0.004 }); return h;
   };
   Lot.prototype.box = function (b, h, brk) { if (!b.ramp) delete b.ramp; b.kind = b.kind || 'yard'; if (brk && h) { b.brk = brk; b.h = h; h.lot = this; } this.B.push(b); return b; };
@@ -159,9 +159,12 @@
   // the ground itself: slab('asphalt', x, z, w, l, yaw, { c: '#8a8985' })
   Lot.prototype.slab = function (scan, x, z, w, l, yaw, o) { o = Object.assign({ y: 0.006, wear: 0.0 }, o); o.p = RP.Scans.id[scan]; this.paint('slab', x, z, w, l, yaw || 0, o); };
   Lot.prototype.line = function (x0, z0, x1, z1, w, o) { this.paint('line', (x0 + x1) / 2, (z0 + z1) / 2, w || 0.1, Math.hypot(x1 - x0, z1 - z0), Math.atan2(x1 - x0, z1 - z0), o); };
-  // electric light: for the night's picture (night.js reads t.lamps of each tile: x z dx dz reach height radius y r g b seed)
-  Y.LAMPS = [];
-  Lot.prototype.lamp = function (x, z, yaw, reach, h, radius, power) { var w = this.at(x, z, yaw || 0), t = RP.City.at(w.x, w.z), k = power || 1, r = [w.x, w.z, Math.sin(w.yaw), Math.cos(w.yaw), reach || 0, h, radius || 20, this.floor(w), 1.0 * k, 0.84 * k, 0.58 * k, this.rnd() * 0.9]; if (!this.passing) Y.LAMPS.push(r); if (t) { t.lamps = (t.lamps || []).concat(r); t.night = null; } };
+  // electric light: a pool on the ground reach m ahead of the lamp's foot, and the glow of its head h m up (night.js paints both, frame by frame, near you)
+  Lot.prototype.lamp = function (x, z, yaw, reach, h, radius, power) { var w = this.at(x, z, yaw || 0), k = power || 1; (this.lit = this.lit || []).push([w.x, this.floor(w), w.z, Math.sin(w.yaw), Math.cos(w.yaw), reach || 0, h, radius || 20, k]); };
+  Y.shine = function () {
+    var G = RP.Night, n = 0; Y.shining = 0; if (!G || !G.spot || !(G.k > 0.03)) return; var c = RP.R.camera.position, k, L, i, l, d, f; for (k in Y.lots) { L = Y.lots[k]; if (!L.lit || L.mx == null || Math.hypot(L.mx - c.x, L.mz - c.z) > L.r + 380) continue; for (i = 0; i < L.lit.length; i++) {
+      l = L.lit[i]; d = Math.hypot(l[0] - c.x, l[2] - c.z); if (d > 380) continue; G.glow(l[0] + l[3] * 0.4, l[1] + l[6], l[2] + l[4] * 0.4, l[8] * 1.1, 1.0, 0.93, 0.78); f = Math.min(1, (125 - d) / 35) * l[8]; if (f <= 0 || n >= 28) continue; n++; G.spot(l[0] + l[3] * l[5], l[1] + l[6] * 0.7, l[2] + l[4] * l[5], l[7], 1.0 * f, 0.90 * f, 0.72 * f); } } Y.shining = n;
+  };
   // a picture that hangs on a thing goes when the thing does
   Lot.prototype.hang = function (h) { if (h) (h.pics = h.pics || []).push(this.G.length - F); };
   // a picture: on a wall or a board (h high, standing on y), or on the ground (flat: true, l long)
@@ -206,7 +209,6 @@
   Lot.prototype.drop = function () { this.near(false); var key = 'yard ' + this.key; P.drop(key); nets.drop(key); paints.drop(key); slabs.drop(key); delete Y.lots[this.key]; for (var i = moving.length - 1; i >= 0; i--) if (moving[i].h.lot === this) moving.splice(i, 1); };
   Y.dirty = function () { P.dirty(); nets.stale = paints.stale = true; };
 
-  RP.City.on('tile', function (t) { Y.LAMPS.forEach(function (r) { if (r[0] >= t.x0 && r[0] < t.x0 + 256 && r[1] >= t.z0 && r[1] < t.z0 + 256) t.lamps = (t.lamps || []).concat(r); }); });
 
   // ------------------------------------------------------------------ giving way
   var moving = [], buf = [], _l = {}, _v = null;
@@ -251,6 +253,6 @@
     load: function () { var i = 0, t0 = performance.now(); return (function next() { var t = performance.now(); while (i < Y.jobs.length && performance.now() - t < 12) Y.jobs[i++](); if (i < Y.jobs.length) return new Promise(function (ok) { setTimeout(ok, 0); }).then(next); Y.buildMs = performance.now() - t0; })(); },
     init: function () { Y.sheetU.value = sheet(); var pm = paintMat(); nets.make(netMat(), 4, 3).renderOrder = 4; slabs.make(pm, 1, 1).renderOrder = 1; paints.make(pm, 1, 1).renderOrder = 2; },
     step: function (dt) { Y.step(dt); },
-    frame: function () { var f = RP.R.camera.position; nets.frame(f.x, f.z); slabs.frame(f.x, f.z); paints.frame(f.x, f.z); }
+    frame: function () { var f = RP.R.camera.position; Y.shine(); nets.frame(f.x, f.z); slabs.frame(f.x, f.z); paints.frame(f.x, f.z); }
   });
 })();

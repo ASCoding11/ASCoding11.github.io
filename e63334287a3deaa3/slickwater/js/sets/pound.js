@@ -87,7 +87,7 @@
       for (i = 0; i < 4; i++) L.car(L.pick(KINDS), 56.6, 9.4 + i * 2.75, -PI / 2 + (L.rnd() - 0.5) * 0.1, L.pick(CARS)); for (i = 0; i < 4; i++) L.car(L.pick(KINDS), 56.7, 28.4 + i * 2.75, -PI / 2 + (L.rnd() - 0.5) * 0.1, L.pick(CARS));
       L.add('skip', 40.5, 50.6, 0.03, { tint: '#9a5a22' }); [[34.6, 51.4, 0.05], [31.4, 51.5, -0.02], [28.2, 51.4, 0.04]].forEach(function (p) { L.add('jersey', p[0], p[1], p[2]); }); [[21, 51.2], [22, 51.6], [22.9, 51.1]].forEach(function (p, i) { L.add('tyres', p[0], p[1], i); }); L.add('crate', 25.6, 51.3, 0.2); L.add('crate', 25.4, 51.2, 0.1, { y: 0.98, s: 0.8 }); L.add('block', 36.6, 48.2, 0.7); L.add('block', 37.6, 44.8, 1.5); L.add('block', 20.0, 44.6, 0.1); L.add('pallets', 46.8, 44.4, 0.4);
       // light
-      [[22.0, 34.8, PI], [36.9, 35.0, PI * 0.9], [61.2, 12, -PI / 2], [61.2, 40, -PI / 2], [1.0, 1.0, PI / 2], [8.2, 52.4, PI]].forEach(function (p) { L.add('mast', p[0], p[1], p[2]); });
+      [[22.0, 34.8, PI], [36.9, 35.0, PI * 0.9], [61.2, 12, -PI / 2], [61.2, 40, -PI / 2], [1.0, 1.0, PI / 2], [8.2, 52.4, PI]].forEach(function (p) { L.add('mast', p[0], p[1], p[2], { wide: 21, power: 0.6 }); });
       S.set = function (k) { if (S.off) { S.gate = k; return; } var d = (k - S.gate) * 8.25; if (d) { L.slide(S.leaf, d, 0); S.gate = k; } }; S.gate = 0; S.to = 1; S.speed = 0.09; S.shut = function (secs) { S.to = 0; S.speed = 1 / (secs || 11); }; S.open = function (secs) { S.to = 1; S.speed = 1 / (secs || 5); };
     },
     start: function (S) { S.off = false; S.gate = 0; S.to = 1; S.set(1); S.beep = 0; },
