@@ -5,7 +5,7 @@
   function fail(e) { console.error(e && e.stack || e); $('load').querySelector('b').textContent = SR.t('This game needs WebGL 2'); $('load').querySelector('small').textContent = SR.t('Try another browser, or turn on hardware acceleration.'); }
   if (SR.test) SR.Main.go = function () {};
   try { SR.R.init(cv); } catch (e) { fail(e); return; }
-  document.body.classList.toggle('touch', SR.touch); SR.In.init(cv); SR.Hud.init($('hud')); SR.Menu.init($('screens')); if (SR.Touch) SR.Touch.init($('touch'));
+  document.body.classList.toggle('touch', SR.touch); SR.Touch.init($('touch')); SR.In.init(cv); SR.Hud.init($('hud')); SR.Menu.init($('screens'));
   function sound() { SR.Audio.init(); } ['pointerdown', 'keydown', 'touchend'].forEach(function (e) { window.addEventListener(e, sound, { passive: true }); });
   document.addEventListener('visibilitychange', function () { if (SR.Audio.ok) SR.Audio.hold(document.hidden || SR.G.paused && SR.Menu.at === 'pause'); });
   window.addEventListener('error', function (e) { __sr.err = (e.error && e.error.stack) || e.message; });

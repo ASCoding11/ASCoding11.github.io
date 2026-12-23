@@ -53,7 +53,7 @@
     // (some mice and browsers now and then report one enormous jump: ignore it rather than spin the player round)
     window.addEventListener('mousemove', function (e) { if (I.locked || (SR.test && !SR.G.paused)) { var x = e.movementX || 0, y = e.movementY || 0; if (Math.abs(x) > 600 || Math.abs(y) > 600) return; I.mouseDX += x; I.mouseDY += y; } });
     document.addEventListener('pointerlockchange', function () { I.locked = document.pointerLockElement === canvas; if (!I.locked) { keys = {}; if (!SR.G.paused && SR.G.running && !SR.test) SR.emit('wantPause'); } });
-    if (SR.touch) initTouch();
+    if (SR.touch) { I.dev = 'touch'; initTouch(); }
   };
 
   // ------------------------------------------------------------------ touch: every finger followed by its own id

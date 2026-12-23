@@ -59,7 +59,7 @@
     } else {
       if (cinK > 0 && C.cut) cinK = 0; if (cinK > 0) { cinK = Math.max(0, cinK - dt / .7); var u2 = M.smooth(cinK); cam.position.lerpVectors(C.pos, cinP, u2); cam.quaternion.slerpQuaternions(camQ, C._cq, u2); fov = M.lerp(fov, C._cf, u2); } else { cam.position.copy(C.pos); cam.quaternion.copy(camQ); }
     }
-    var asp = cam.aspect; if (asp < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.45, 1.05 / asp)) * 180 / Math.PI);   // an upright phone sees taller, not narrower
+    var asp = cam.aspect; if (asp < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.45 + .6 * M.smooth(cinK), 1.05 / asp)) * 180 / Math.PI);   // an upright phone sees taller, not narrower; scenes and jobs, framed for a wide screen, wider still
     if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); hold = 0;
     if (R.post) { var u3 = R.post.fin.uniforms.uSpeed.value; tmp.copy(P.v); if (tmp.lengthSq() > 100 && !C.cine) { tmp.normalize().multiplyScalar(100).add(cam.position).project(cam); if (tmp.z < 1) { u3.x = M.damp(u3.x, M.clamp(tmp.x * .5 + .5, .25, .75), 6, dt); u3.y = M.damp(u3.y, M.clamp(tmp.y * .5 + .5, .25, .75), 6, dt); } } }
   };
