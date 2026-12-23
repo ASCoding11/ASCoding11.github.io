@@ -476,5 +476,7 @@
 {"area": "midtown east", "name": "Lexington at 56th, limestone corner", "at": [1044, 1.8, -880, 50, 18]},
 {"area": "midtown east", "name": "Madison at 52nd, red brick on a stone foot", "at": [745, 1.8, -560, 310, 22]},
 {"area": "midtown east", "name": "Madison at 55th, tan corner", "at": [745, 1.8, -790, 45, 30]},
+{"area": "villages", "name": "Varick Street, the printing lofts", "at": [173.5, 1.7, 3818.6, 158, 6]},
+{"area": "villages", "name": "Hudson Street at King", "at": [8.6, 1.7, 3797.3, 158, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
