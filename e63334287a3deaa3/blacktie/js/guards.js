@@ -32,6 +32,7 @@
     see: { gain: 2.4, pow: 1.8, edge: 0.5, part: 0.6, night: 0.8, hotRange: 1.4, hotFov: 1.5, feel: 2.2, feelSneak: 1, gun: 1.4, wary: 1.5, fade: 0.14, wonder: 0.35, check: 0.7 },
     hear: { wall: 0.55, floor: 0.6, step: 0.3, near: 8, err: 4 },
     body: { range: 18, kneel: 1.9 },
+    hunt: { easy: 7, normal: 5, hard: 3.2 },   // how long you can stay out of sight before one comes to look
     call: 1.7, shout: 30, shoutIn: [0.35, 0.8], lose: 8, wary: 60,
     fire: {
       tokens: { easy: 2, normal: 3, hard: 4 }, close: 8, hold: 3.5, rest: [0.8, 1.5], dmg: 0.62,
@@ -336,8 +337,8 @@
     var hard = level() === 'hard', pushers = 0, flankers = 0;
     men.forEach(function (o) { if (o.act === 'push') pushers++; if (o.role === 'flank') flankers++; });
     // one comes at you: now and then, sooner while you reload or are badly hurt, and to see when you have been out of sight a while
-    var weak = any && (p.reload || p.hp < TU.maxHealth * 0.35), hunt = gone > 3.2;
-    if (pushers < (hard || hunt && men.length > 3 ? 2 : 1) && (now > SQ.pushT || hunt || (weak && now > SQ.pushT - 9))) {
+    var weak = any && (p.reload || p.hp < TU.maxHealth * 0.35), hunt = gone > TN.hunt[level()];
+    if (pushers < (hard || hunt && men.length > 3 ? 2 : 1) && (now > SQ.pushT || hunt || (weak && now > SQ.pushT - (hard ? 9 : 5)))) {
       var best = null, bs = 0; men.forEach(function (o) {
         var dd = flat(o.pos, SQ.pos); if (o.ty.stay || o.type === 'gunner' || o.react > 0 || o.stagger > 0 || o.hp < o.maxHp * 0.4 || o.act === 'push' || o.role === 'flank' || dd < 6 || dd > 26 || (!hunt && o.ty.aggr < 0.3)) return;
         var s = o.ty.aggr * 1.4 + (26 - dd) * 0.04 + Math.random() * 0.4 + (o.type === 'shotgunner' ? 0.6 : 0); if (s > bs) { bs = s; best = o; }
@@ -838,13 +839,15 @@
   function wayIn(spot, p) {
     var N = W.nav, cam = RP.R.camera.position, now = RP.G.time, y0 = spot.y != null ? spot.y : W.terrainH(spot.x, spot.z), list = [], c, y, i, k; if (!N) return null;
     SQ.ways = SQ.ways.filter(function (w) { return now - w.t < 6 && now >= w.t; });
+    // never from behind you: they come from the side their place is on
+    var far = Math.hypot(spot.x - p.pos.x, spot.z - p.pos.z), a0 = Math.atan2(spot.x - p.pos.x, spot.z - p.pos.z);
     var ey = p.pos.y + 1.6, seen = function (x, z, y) { return W.los(p.pos.x, ey, p.pos.z, x, y + 1.7, z) || W.los(p.pos.x, ey, p.pos.z, x, y + 0.8, z) || W.los(cam.x, cam.y, cam.z, x, y + 1.7, z) || W.los(cam.x, cam.y, cam.z, x, y + 0.8, z); };
     for (var r = 5; r <= 34; r += 4) for (k = 0; k < 12; k++) {
       var a = k * 0.5236 + r, x = spot.x + Math.cos(a) * r, z = spot.z + Math.sin(a) * r; c = W.navCell(x, z); if (c < 0 || !N.ok[c]) continue;
       y = N.h[c]; if (Math.abs(y - y0) > 5.5) continue;
-      var d = Math.hypot(x - p.pos.x, z - p.pos.z); if (d < 14) continue;
+      var d = Math.hypot(x - p.pos.x, z - p.pos.z); if (d < 14 || (far > 8 && d < 40 && Math.abs(M.wrap(Math.atan2(x - p.pos.x, z - p.pos.z) - a0)) > 1.2)) continue;
       if (SQ.ways.some(function (w) { return Math.hypot(w.x - x, w.z - z) < 1.6; })) continue;
-      list.push({ x: x, z: z, y: y, s: r + (d < 20 ? (20 - d) * 0.6 : 0) + Math.random() * 5 });
+      list.push({ x: x, z: z, y: y, s: r + (d < 24 ? (24 - d) * 0.8 : 0) + Math.random() * 5 });
     }
     list.sort(function (a, b) { return a.s - b.s; });
     for (i = 0, k = 0; i < list.length && k < 4; i++) {

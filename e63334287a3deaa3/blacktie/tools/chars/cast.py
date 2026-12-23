@@ -56,6 +56,8 @@ def waistcoat(a):                                                               
     return soft((y < .705) & (u < np.minimum(arm, .176)) & (u >= neck), 1)
 def bowtie(a): u, y = _uv(a); return soft((u < .029) & (np.abs(y - .428) < .003 + u * .36), .8)
 def light(lo): return lambda a: soft(_l(a) > lo, 1.5)
+def hair(a):                                                                            # painted on the head: the dark at the top, the sides and the back of it, not the brows, eyes or nostrils
+    u, y = _uv(a); return np.clip((96 - _l(a)) / 42, 0, 1) * soft((y < .16) | ((u > .15) & (y < .45)), 6)
 def badge(cx, cy, r, rgb=(206, 104, 34)):
     """Halcyon Group's badge over whatever was sewn on there: an orange disc with a pale edge and a pale diamond"""
     def f(a):
@@ -70,9 +72,11 @@ BOOTS = either(box(.02, .375, .26, .465, 3), box(.74, .375, .98, .465, 3), box(.
 HANDS = [(0, .86, .205, 1), (.795, .86, 1, 1)]
 
 CAST = {
-    # the agent: a charcoal two-button suit taken to near-black, a white shirt, the striped tie made black silk
-    'agent':    {'src': 'Professions/Business_Male_03', 'size': {'body': 2048, 'head': 1024, 'opacity': 512}, 'q': 82,
-                 'ops': {'body': [tint((21, 21, 24), 1, box(.355, .855, .605, 1), .45), mul((.80, .82, .98), both(notbox((.355, .855, .605, 1), *HANDS), dark))]}},
+    # the agent: a charcoal two-button suit taken to near-black, a white shirt, the striped tie made black silk; dark brown
+    # hair (near-black, it looked like a knitted cap from behind, where the game's camera always is)
+    'agent':    {'src': 'Professions/Business_Male_03', 'size': {'body': 2048, 'head': 1024, 'opacity': 512}, 'q': 82, 'hair': hair, 'sleeves': (.064, .040, .035, .022, HANDS, [(.30, .14, .354, .30), (.646, .14, .70, .30)]),
+                 'ops': {'body': [tint((21, 21, 24), 1, box(.355, .855, .605, 1), .45), mul((.80, .82, .98), both(notbox((.355, .855, .605, 1), *HANDS), dark))],
+                         'head': [tint((57, 43, 33), 1, hair, 1.05)], 'opacity': [tint((57, 43, 33), 1, None, 1.05, 34)]}},
     # Halcyon Group's guards: two site officers, the tactical team, a bodyguard, a marksman
     'sentry':   {'src': 'Professions/Security_Male_01', 'ops': {
                  'body': [heal(.531, .448, .587, .4725), tint(PETROL, 1, both(both(light(50), notskin), either(box(.32, 0, .67, .885), box(0, .42, .27, .84), box(.73, .42, 1, .84))), .9, 100), badge(.1535, .5215, .029), badge(.858, .5215, .029)],

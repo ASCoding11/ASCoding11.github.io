@@ -327,11 +327,23 @@
     // a second café under the cathedral steps
     for (i = 0; i < 3; i++) { K.cafeTable(8.2, -4.5 - i * 2.4, y, { chairs: 2, cloth: '#e9dfc6', chair: '#5a4a3a' }); }
     [[-16, -6], [9, -36], [9, -6], [-16, -36], [4, -14]].forEach(function (p) {
-      B.box('stone', p[0], y, p[1], 1.4, 0.75, 1.4, 0, { col: C('#cfc5b4'), collide: 'stone', cover: true, kind: 'planter', cls: 'shell', uvs: 1.5 });
-      B.box('stone', p[0], y + 0.75, p[1], 1.5, 0.08, 1.5, 0, { col: C('#e4dccb'), cls: 'detail', ao: 0, uvs: 1.5 });
+      B.box('stone', p[0], y, p[1], 1.4, 0.93, 1.4, 0, { col: C('#cfc5b4'), collide: 'stone', cover: true, kind: 'planter', cls: 'shell', uvs: 1.5 });   // (tall enough to duck behind)
+      B.box('stone', p[0], y + 0.93, p[1], 1.5, 0.08, 1.5, 0, { col: C('#e4dccb'), cls: 'detail', ao: 0, uvs: 1.5 });
       K.tree('lemon', p[0], p[1], y + 0.4);
     });
     [[-17, -18], [10, -28], [10, -12], [-17, -30]].forEach(function (p) { K.lamp(p[0], p[1], y); });
+    // the first fight starts at the gate, so there is something to hide behind there: a stone trough of flowers to either
+    // side of the way in, and further on a delivery of crates and lemon boxes for the café
+    K.keepDraws(0, function () {
+      [[-5.7, -7.4, 0.04], [4.9, -7.2, -0.05]].forEach(function (p) {
+        var c = Math.cos(p[2]), s = Math.sin(p[2]);
+        B.box('stone', p[0], y, p[1], 2.5, 0.92, 0.78, p[2], { col: C('#cfc5b4'), collide: 'stone', cover: true, kind: 'planter', cls: 'shell', uvs: 1.5 });
+        B.box('stone', p[0], y + 0.92, p[1], 2.62, 0.07, 0.9, p[2], { col: C('#e4dccb'), cls: 'detail', ao: 0, uvs: 1.5 });
+        for (var k = -2; k <= 2; k++) RP.Flora.plant(k % 2 ? 'gerPink' : k ? 'gerRed' : 'potIvy', p[0] + c * k * 0.48, y + 0.94, p[1] - s * k * 0.48, k * 1.7, 0.6 + 0.06 * (k & 1), 1);
+        K.occMark(p[0], p[1], 2.5, 0.8, p[2], 0.35);
+      });
+      K.crate(-7.4, -14.6, 0.12, 1.05, null, y); K.crate(-6.2, -14.9, -0.3, 0.95, '#8f7253', y); K.box(-7.35, -14.6, y + 1.05, 0.3, '#e9c93a', 1); K.box(-6.1, -13.7, y, 1.2, '#e9c93a', 2);
+    }, 0.17);
     K.car(6, -32, 0.2, '#e8e2cf', 'van', y);
     K.crate(-8, -36.5, 0.1, 1.05, null, y); K.crate(-6.8, -36.6, 0.5, 1.05, null, y); K.crate(-7.5, -35.4, 0.3, 0.9, '#8f7253', y);
     // the market stall (boxes of lemons and tomatoes under an awning) on the north side

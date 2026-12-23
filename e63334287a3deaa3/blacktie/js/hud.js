@@ -128,7 +128,7 @@
   }
   // canvas size for the map, and the corners the objective marker steps round
   function measure() {
-    H._rects = null;
+    H._rects = H._subRect = null;
     var cv = H.el.minimap, c = parseFloat(getComputedStyle(cv).width) || 160, k = (RP.uiScale || 1) * Math.min(2, window.devicePixelRatio || 1), S = Math.round(c * k);
     if (cv.width !== S) cv.width = cv.height = S;
     H.mmK = S / c;

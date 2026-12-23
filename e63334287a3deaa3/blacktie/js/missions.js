@@ -78,10 +78,11 @@
       for (var i = 0; i < 9; i++) RP.AI.spawnCiv({ x: -13 + (i % 2) * 2.5, z: -32 + i * 3 }, { talk: true, wander: 0 });
       for (i = 0; i < 4; i++) RP.AI.spawnCiv({ x: -2 + i * 2, z: -10 }, { wander: 6 });
       m.wave = 0; m.waves = [
-        [['sentry', -3, -27], ['sentry', 6, -29], ['enforcer', 2, -34], ['sentry', -10, -36], ['enforcer', 8, -14], ['sentry', -15, -16]],
+        [['sentry', -3, -27], ['sentry', 6, -29], ['enforcer', 2, -34], ['sentry', -10, -36], ['enforcer', 7, -33], ['sentry', -15, -26]],
         [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 30, -27, 13]],
         [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 31.2, -20, 13], ['elite', 20, -12, 9.5]]
       ];
+      m.waves[0].late = 3;   // (the first fight builds up: the second half of them comes once the first has been met)
       // with you up at the porch already, they come for it across the square instead
       m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]];
       pickup('armour', -14, 12, 2.6); pickup('mod:grip', 3.2, 12.5, 2.6); pickup('mod:extmag', -2.4, 12.5, 2.6); pickup('ammo', -16, -10, 5); pickup('health', 9, -40, 5); pickup('ammo', 12, -6, 5);
@@ -91,13 +92,13 @@
         check: function (m) { return RP.G.player.pos.z < 1; } },
       { text: 'Clear the piazza', sub: 'Wave 1 of 3', at: null, checkpoint: true,
         enter: function (m) { spawnWave(m, 0); },
-        check: function (m) { return waveDone(m, 0); } },
+        check: function (m, dt) { return waveDone(m, 0, dt); } },
       { text: 'More of them from the main street', sub: 'Wave 2 of 3 · watch the cathedral porch', at: null, checkpoint: true,
         enter: function (m) { spawnWave(m, 1); RP.AI.say(m.waveGuards[1][0], 'push'); },
-        check: function (m) { return waveDone(m, 1); } },
+        check: function (m, dt) { return waveDone(m, 1, dt); } },
       { text: 'The elite squad holds the steps', sub: 'Wave 3 of 3', at: V(19, -20, 9), checkpoint: true,
         enter: function (m) { spawnWave(m, 2); },
-        check: function (m) { return waveDone(m, 2); } },
+        check: function (m, dt) { return waveDone(m, 2, dt); } },
       { text: 'Reach your contact in the cathedral porch', at: V(30, -20, 13),
         enter: function (m) { m.contact = RP.AI.spawnCiv({ x: 31.2, z: -20, y: 13, yaw: -Math.PI / 2 }, { wander: 0 }); m.contact.scare = function () {}; },
         check: function (m, dt) {
@@ -110,18 +111,18 @@
   function spawnWave(m, i) {
     var P = RP.G.player.pos, L = m.waves[i]; m.waveGuards = m.waveGuards || [];
     if (L.alt && L.some(function (w) { return Math.hypot(w[1] - P.x, w[2] - P.z) < 16 && Math.abs((w[3] || P.y) - P.y) < 5; })) L = L.alt;
-    m.waveGuards[i] = L.map(function (w) {
-      // they run in from somewhere you can't see; the marksman is on his roof already
-      return RP.AI.arrive(w[0], { x: w[1], z: w[2], y: w[3] }, { post: w[0] === 'marksman' });
-    });
+    var n = L.length - (L.late || 0); m.waveGuards[i] = L.slice(0, n).map(comes); m.late = L.late ? { t: 11, men: L.slice(n) } : null;
     RP.Alert.set(Math.max(RP.Alert.level, 2 + i));
   }
+  // they run in from somewhere you can't see; the marksman is on his roof already
+  function comes(w) { return RP.AI.arrive(w[0], { x: w[1], z: w[2], y: w[3] }, { post: w[0] === 'marksman' }); }
   // done when they are all down; how many are left stands under the objective, and the marker leads to the last two
-  function waveDone(m, i) {
+  function waveDone(m, i, dt) {
     var L = m.waveGuards && m.waveGuards[i]; if (!L) return false;
-    var up = L.filter(function (g) { return g.alive; }), k = i + ':' + up.length; if (!up.length) return true;
-    if (m.left !== k) { m.left = k; if (up.length < L.length) RP.HUD.objective(m.def.steps[m.step].text, RP.t('Wave {n} of 3 · {k} left', { n: i + 1, k: up.length })); }
-    if (up.length <= 2) { var P = RP.G.player.pos, g = up.sort(function (a, b) { return a.pos.distanceTo(P) - b.pos.distanceTo(P); })[0]; RP.G.objPos = (RP.G.objPos || new T.Vector3()).set(g.pos.x, g.pos.y + 0.5, g.pos.z); }
+    var up = L.filter(function (g) { return g.alive; }), late = m.late; if (late && ((late.t -= dt || 0) <= 0 || up.length < 2)) { m.late = null; late.men.map(comes).forEach(function (g) { L.push(g); up.push(g); }); RP.AI.say(up[up.length - 1], 'push'); }
+    var left = up.length + (m.late ? m.late.men.length : 0), k = i + ':' + left; if (!left) return true;
+    if (m.left !== k) { m.left = k; if (left < m.waves[i].length) RP.HUD.objective(m.def.steps[m.step].text, RP.t('Wave {n} of 3 · {k} left', { n: i + 1, k: left })); }
+    if (left <= 2) { var P = RP.G.player.pos, g = up.sort(function (a, b) { return a.pos.distanceTo(P) - b.pos.distanceTo(P); })[0]; RP.G.objPos = (RP.G.objPos || new T.Vector3()).set(g.pos.x, g.pos.y + 0.5, g.pos.z); }
     return false;
   }
 

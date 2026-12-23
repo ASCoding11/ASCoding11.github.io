@@ -57,7 +57,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var ASSETS = 'assets/', VERSION = '3', ANIM_VERSION = '2';
+  var ASSETS = 'assets/', VERSION = '4', ANIM_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -473,7 +473,8 @@
     if (this.bones.Head) {
       this.root.updateMatrixWorld(true);
       var hq0 = this.bones.Head.getWorldQuaternion(new T.Quaternion()), rq0 = this.root.getWorldQuaternion(new T.Quaternion());
-      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
+      this._headUp = new T.Vector3(0, 1, 0).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
+      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0).normalize();
     }
     this._snap = true; this.update(0); this._snap = false;
     this._lk = null;                    // (made at the origin: the feet take their ground where the actor is put)
@@ -1013,12 +1014,12 @@
     // the hips turned toward the way of travel (and into a strike)
     var psi = this._warp * mW * free + (this._hipYaw || 0);
     if (Math.abs(psi) > 1e-3 && lod < 2) rotWorld(b.pelvis, _q.setFromAxisAngle(UP, psi));
-    // the chest held on the aim while the hips and legs go their own way: square to it with a pistol, turned a little
-    // away from it behind a rifle (the left shoulder leading), swung through it with a rifle's butt
+    // the chest held on the aim while the hips and legs go their own way: turned a little away from it, the left
+    // shoulder leading, swung through it with a rifle's butt
     var cs = Math.min(1, Math.max(aimNow, gd, 0.5 * (we.low + we.pLow), this._sw * mW, we.butt)) * free * (1 - this._strikeW);
     if (cs > 0.01 && lod < 2) {
       b.upperarm_l.getWorldPosition(_hv); b.upperarm_r.getWorldPosition(_wv); _hv.sub(_wv);
-      var cy = Math.atan2(-_hv.z, _hv.x), blade = (-24 * we.shoulder - 7 * we.pAim - 10 * we.low) * D + this._buttTurn() * we.butt;
+      var cy = Math.atan2(-_hv.z, _hv.x), blade = (-24 * we.shoulder - 24 * we.pAim - 10 * we.low) * D + this._buttTurn() * we.butt;
       var dy = M.clamp(M.wrap(this.root.rotation.y + blade - cy), -1.4, 1.4) * cs;
       if (Math.abs(dy) > 1e-3) { rotWorld(b.spine_01, _q.setFromAxisAngle(UP, dy * 0.3)); rotWorld(b.spine_02, _q.setFromAxisAngle(UP, dy * 0.35)); rotWorld(b.spine_03, _q.setFromAxisAngle(UP, dy * 0.35)); }
     }
@@ -1055,13 +1056,17 @@
     // about is left alone.
     var hw = free * Math.max(aimNow, gd, we.blind) * (1 - this._strikeW * 0.5);
     if (lod < 2 && b.Head && this._headFwd && hw > 0.01) {
-      if (we.shoulder > 0.01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.26 * we.shoulder));
+      if (we.shoulder > 0.01) { rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.36 * we.shoulder)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXF, 0.18 * we.shoulder)); }
       var ya = this.root.rotation.y + this.aimY, wp = this.aimP - 0.04;
       b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _wv.set(Math.sin(ya) * Math.cos(wp), Math.sin(wp), Math.cos(ya) * Math.cos(wp));
       _q.setFromUnitVectors(_hv, _wv); var ang = 2 * Math.acos(M.clamp(Math.abs(_q.w), 0, 1)), lk = hw * (ang > 1.1 ? 1.1 / ang : 1);
       _rq.identity().slerp(_q, lk * 0.35); rotWorld(b.neck_01, _rq);
       b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _q.setFromUnitVectors(_hv, _wv); _rq.identity().slerp(_q, lk); rotWorld(b.Head, _rq);
-      if (lod === 0 && we.shoulder > 0.01) { _wv.y = 0; rotWorld(b.Head, _q.setFromAxisAngle(_wv.normalize(), 0.17 * we.shoulder)); }
+      // held level, whatever the chest is doing; behind a rifle tipped a little onto the stock
+      if (lod === 0) {
+        b.Head.getWorldQuaternion(_pq); _hv.copy(this._headUp).applyQuaternion(_pq); _v2.crossVectors(_wv, UP).normalize(); _v.crossVectors(_v2, _wv);
+        rotWorld(b.Head, _q.setFromAxisAngle(_wv, (0.15 * we.shoulder - Math.atan2(_hv.dot(_v2), _hv.dot(_v))) * lk));
+      }
     }
     // every shot rocks the shoulders back
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
@@ -1279,9 +1284,9 @@
     var hs = this.hs, rq = this.root.quaternion, S = _Sr, f = _af, wr = _ar, wu = _au, kk = this._kick, pistol = this._pistol;
     switch (k) {
       case 'shoulder':   // the butt in the pocket of the shoulder, the elbow down and out
-        _mp.copy(S).addScaledVector(f, buttOf(this.held) + (0.05 - 0.035 * kk) * hs).addScaledVector(wu, (0.025 + 0.012 * kk) * hs).addScaledVector(wr, -0.05 * hs);
+        _mp.copy(S).addScaledVector(f, buttOf(this.held) + (0.05 - 0.035 * kk) * hs).addScaledVector(wu, (0.06 + 0.012 * kk) * hs).addScaledVector(wr, -0.075 * hs);
         gunQ(_mq, _v.copy(f).addScaledVector(wu, 0.1 * kk), wu);
-        _me.copy(S).addScaledVector(wr, 0.4).addScaledVector(UP, -0.6).addScaledVector(f, 0.05);
+        _me.copy(S).addScaledVector(wr, 0.3).addScaledVector(UP, -0.7).addScaledVector(f, 0.05);
         break;
       case 'low':        // low ready: the butt still near the shoulder, the muzzle down and to the left
         _mp.copy(S).add(rv(rq, 0.05 * hs, -0.28 * hs, 0.18 * hs, _v));
@@ -1294,10 +1299,15 @@
         gunQ(_mq, rv(rq, 0.55, 0.5, 0.45, _v), rv(rq, 0, 0, 1, _v2));
         _me.copy(S).add(rv(rq, -0.35, -0.8, -0.2, _v));
         break;
-      case 'pAim':       // both arms out, the sights just under the eyes, a hand's breadth right of the face
-        _mp.copy(S).addScaledVector(f, (0.43 - 0.05 * kk) * hs).addScaledVector(wu, (0.12 + 0.02 * kk) * hs).addScaledVector(wr, -0.09 * hs);
+      case 'pAim':       // the right arm out straight from its shoulder, the left bent across to it (the chest turned for it):
+        // the gun clear of the head and the wrist as the player's camera sees them. As far out as the shorter of the two
+        // reaches, each to its own side of the grip, leaves the elbows soft.
+        this.bones.upperarm_l.getWorldPosition(_v).sub(S);
+        var pu = 0.03 * hs, ps = 0.01 * hs, pr = 0.982 * this._armW(), pw = -_v.dot(wr) + ps - 0.05 * hs;
+        var pf = Math.min(Math.sqrt(Math.max(0.01, pr * pr - pu * pu - ps * ps)) + 0.072 * hs, Math.sqrt(Math.max(0.01, pr * pr - pu * pu - pw * pw)) + 0.062 * hs + _v.dot(f));
+        _mp.copy(S).addScaledVector(f, pf - 0.045 * kk * hs).addScaledVector(wu, pu + 0.02 * kk * hs).addScaledVector(wr, ps);
         gunQ(_mq, _v.copy(f).addScaledVector(wu, 0.16 * kk), wu);
-        _me.copy(S).addScaledVector(wr, 0.35).addScaledVector(UP, -0.7);
+        _me.copy(S).addScaledVector(wr, 0.5).addScaledVector(UP, -0.5);
         break;
       case 'pLow':       // both hands in front of the belt, muzzle down
         _mp.copy(S).add(rv(rq, 0.12 * hs, -0.27 * hs, 0.3 * hs, _v));
@@ -1432,6 +1442,10 @@
       var ang = 2 * Math.acos(M.clamp(Math.abs(_wq.w), 0, 1));
       _wq2.identity().slerp(_wq, m.env * u * (ang > 1.9 ? 1.9 / ang : 1)); rotWorld(h, _wq2);
     }
+  };
+  AP._armW = function () {   // an arm's length from the shoulder to the wrist, in the world
+    if (!this._armM) { var b = this.bones; b.upperarm_r.getWorldPosition(_wa); b.lowerarm_r.getWorldPosition(_wb); this._armM = _wa.distanceTo(_wb); b.hand_r.getWorldPosition(_wa); this._armM += _wa.distanceTo(_wb); }
+    return this._armM;
   };
   AP._armLen = function () { return this._armL || (this._armL = (this.bones.lowerarm_l.position.length() + this.bones.hand_l.position.length())); };
   // far away: the weapon simply in the hand
