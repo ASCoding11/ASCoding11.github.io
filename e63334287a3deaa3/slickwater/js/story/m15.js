@@ -6,7 +6,7 @@
   'use strict';
   var K = RP.Story, T = RP.Talk, H = 'haleMeridian', AWAY = 13, NEED = 4, DARK = '#1d1f24';
   // id, the spot, stand-in f and r, the prompt
-  var THINGS = [['lift', 6, 6, 'Look at the lifts'], ['guards', 13, 8.5, 'Read the guards\' rota'], ['desk', 19, 6, 'Look at the desk'], ['power', 25, 9, 'Feel the cable'], ['stairs', 31, 6, 'Look at the service stairs'], ['next', 36, 9, 'Look in the cupboard'], ['cradle', 42, 6, 'Look at the cradle']];
+  var THINGS = [['lift', 6, 6, 'Look at the elevators'], ['guards', 13, 8.5, 'Read the guards\' rota'], ['desk', 19, 6, 'Look at the desk'], ['power', 25, 9, 'Feel the cable'], ['stairs', 31, 6, 'Look at the service stairs'], ['next', 36, 9, 'Look in the cupboard'], ['cradle', 42, 6, 'Look at the cradle']];
   function sp(n, f, r) { return K.spot('tower.' + n, H, f, r); }
   function mem() { var s = RP.part('story', { flags: {} }); return s.tower || (s.tower = { found: {} }); }
   function n(mm) { return Object.keys(mm.found).length; }
@@ -21,17 +21,17 @@
 
   K.mission({
     id: 'the-viewing', num: 15, title: 'The Viewing', kind: 'story', who: 'jonah', giver: 'mara', at: 'columbusCircle', needs: ['closing-time'], pay: 0,
-    blurb: 'Mara Quill has nine dollars. Madame Ottoline Lift, of Zurich, has rather more, and would like to see the top floor.',
+    blurb: 'Mara Quill has nine dollars. Madame Ottoline Elevata, of Zurich, has rather more, and would like to see the top floor.',
     setup: function (mm) { K.be('jonah'); mm.found = {}; mm.belief = 0.5; mm.caught = 0; mm.away = 0; mm.busy = false; mm.rough = 0; if (RP.Clock) RP.Clock.set(17); T.set('smooth', false); T.set('said', false); T.set('seven', false); },
     clear: function () { K.tower.clear(); },
     steps: [
-      { id: 'arrive', text: 'Drive Madame Lift to the tower', sub: 'Gently. Rich people never brake.', at: function () { return K.curb(H); },
+      { id: 'arrive', text: 'Drive Madame Elevata to the tower', sub: 'Gently. Rich people never brake.', at: function () { return K.curb(H); },
         enter: function (mm) { var v = K.car(mm, 'black', 'blackcar', K.curb('columbusCircle'), DARK); K.sit(v); T.as.mara = v; T.as.dov = v; v.car = v; K.say(mm, 'open'); mm.sp = 0; },
         check: function (mm, dt) {
           var s = K.speed(), v = mm.cars.black, d = Math.abs(s - mm.sp) / Math.max(dt, 0.01); mm.sp = s; if (d > 7.5) mm.rough += dt; if (v.hp < (mm.hp || 100) - 2) mm.rough += 0.6; mm.hp = v.hp; K.meter('Smooth', Math.max(0, 1 - mm.rough / 2.5), mm.rough > 1.6);
           if (mm.said.open) K.once(mm, 'drivewell'); if (!K.near(K.curb(H), 12) || s > 1.5 || !mm.said.open) return false; mm.smooth = mm.rough < 1.6; T.set('smooth', mm.smooth); if (mm.smooth) mm.belief += 0.15; K.meter(null); return true;
         },
-        fail: function (mm) { return mm.cars.black.dead ? 'Madame Lift will not be taking the bus' : null; } },
+        fail: function (mm) { return mm.cars.black.dead ? 'Madame Elevata will not be taking the bus' : null; } },
 
       { id: 'round', text: 'Find out how the tower works', sub: 'Seven things. Four are enough. Not while he is looking.', at: null, checkpoint: true,
         enter: function (mm) {

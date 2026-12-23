@@ -13,7 +13,7 @@
   var K = RP.Story, T = RP.Talk, G = RP.G, X = K.errands = { now: null }, idle = 0, hail = null, away = 0, shy = 0;
   var F = [['duck', 'fast'], ['soup', 'soft'], ['nap', 'soft'], ['late', 'fast'], ['lost', null], ['cello', 'soft'], ['spy', 'fast'], ['plant', 'soft'], ['exam', 'fast'], ['eggs', 'soft'], ['hiccup', 'fast'], ['hale', 'soft']];
   var D = [['soup', 'fast'], ['lobster', 'soft'], ['cake', 'fast'], ['glass', 'soft'], ['teeth', 'fast'], ['wasps', 'soft'], ['note', 'fast'], ['ice', 'fast']];
-  var TO = ['bryantPark', 'chelseaMarket', 'chinatown', 'christopher', 'chrysler', 'columbusCircle', 'empireState', 'federalHall', 'flatiron', 'garden', 'grandCentral', 'guggenheim', 'highLine', 'koreatown', 'library', 'lincolnCenter', 'littleItaly', 'madisonPark', 'meatpacking', 'naturalHistory', 'rockefeller', 'seaport', 'soho', 'stMarks', 'tompkins', 'unionSquare', 'unitedNations', 'washingtonArch', 'woolworth', 'dumbo', 'domino'];
+  var TO = ['bryantPark', 'chelseaMarket', 'chinatown', 'christopher', 'chrysler', 'columbusCircle', 'empireState', 'federalHall', 'flatiron', 'garden', 'grandCentral', 'guggenheim', 'highLine', 'koreatown', 'library', 'lincolnCenter', 'littleItaly', 'madisonPark', 'meatpacking', 'naturalHistory', 'rockefeller', 'seaport', 'soho', 'stMarks', 'tompkins', 'unionSquare', 'unitedNations', 'washingtonArch', 'woolworth', 'eastRiverPark', 'chelseaPiers', 'battery', 'intrepid'];
 
   function S() { var s = RP.part('story', { flags: {} }); return s.errands || (s.errands = { f: 0, d: 0, fi: 0, di: 0 }); }
   function cab() { var v = K.car0(), k = v && (v.ty && v.ty.kind || v.type); return v && /^(cab|cabsuv|taxi)$/.test(k) ? v : null; }
