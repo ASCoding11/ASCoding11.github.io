@@ -11,6 +11,7 @@ RP.PLACES = {
   bowBridge: { x: 60, z: -2311, name: 'Bow Bridge' },
   brooklynBridge: { x: 1037, z: 5238, name: 'Brooklyn Bridge, Manhattan end' },
   bryantPark: { x: 359, z: 347, name: 'Bryant Park' },
+  carWash: { x: 1746, z: 4110, name: 'Car wash, Allen Street' },
   chelseaMarket: { x: -675, z: 2342, name: 'Chelsea Market' },
   chelseaPiers: { x: -1117, z: 2067, name: 'Chelsea Piers' },
   chinatown: { x: 1353, z: 4659, name: 'Chinatown, Mott and Bayard' },
