@@ -556,5 +556,13 @@
 {"area": "midtown east", "name": "The bridge to the East River walk, 54th Street", "at": [1990, 22, -640, -55, -16]},
 {"area": "midtown west", "name": "The Hudson greenway, 47th Street", "at": [-1329, 1.7, -329, 180, -14]},
 {"area": "central park", "name": "Belvedere Castle from the transverse road", "at": [60, 1.8, -2728, 8, 8]},
+{"area": "downtown", "name": "60 Centre Street's hexagon", "at": [1080, 2, 4915, 75, 12]},
+{"area": "downtown", "name": "The Maritime Building and its slips", "at": [1240, 20, 6660, 310, 0]},
+{"area": "downtown", "name": "56 Leonard over Tribeca", "at": [560, 150, 4860, 40, 0]},
+{"area": "downtown", "name": "Staten Island Ferry terminal", "at": [985, 2, 6560, 155, 10]},
+{"area": "downtown", "name": "55 Wall Street's two rows of columns", "at": [1035, 2, 5975, 180, 22]},
+{"area": "downtown", "name": "The Winter Garden from the water", "at": [120, 2, 5571, 90, 14]},
+{"area": "downtown", "name": "John Street church between the towers", "at": [962, 2, 5630, 180, 14]},
+{"area": "downtown", "name": "49 Chambers Street and its light wells", "at": [960, 110, 5010, 215, -35]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
