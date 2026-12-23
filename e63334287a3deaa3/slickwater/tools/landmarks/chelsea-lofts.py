@@ -19,8 +19,9 @@ def street(m, n, near=3):   # near: what stands closer than this is a step or a 
         if near <= d < 15 and any(U[i].contains(p) for i in T.query(p)): return False
         if any(L[i].distance(p) < 2.2 for i in RT.query(p.buffer(2.2))): return True
 own = set()
-for x, z in json.loads(subprocess.check_output(['node', os.path.join(H, 'chelsea-cuts.js')])):
+for x, z in json.loads(subprocess.check_output(['node', os.path.join(H, 'chelsea-cuts.js')])) + [o[1:3] for o in json.load(open(os.path.join(H, 'chelsea-others.json')))]:   # and what other parts made by hand (tests/chelsea-doubles.js)
     c = [i for i in T.query(sg.Point(x, z)) if U[i].buffer(.1).contains(sg.Point(x, z))]
+    own |= {i for i in range(len(B)) if abs(B[i][1][0] - x) < .06 and abs(B[i][1][1] - z) < .06}   # the middle of a bent building can lie outside it
     if c: own.add(min(c, key=lambda i: np.hypot(B[i][1][0] - x, B[i][1][1] - z)))
 rows = {tuple(map(float, m)) for m in re.findall(r'\["[^"]+",([-\d.]+),([-\d.]+),\[', open(os.path.join(G0, 'js', 'city', 'landmarks', 'chelsearows.js')).read())}
 own |= {i for i in range(len(B)) if (round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1)) in rows}
