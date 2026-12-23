@@ -219,6 +219,8 @@
       rooms/records
       rooms/law
       rooms/tailor
+      rooms/bodyshop
+      rooms/hardware
       es/rooms`,
 
     yards: `
