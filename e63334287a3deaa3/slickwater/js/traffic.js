@@ -188,10 +188,11 @@
     var f = M.clamp(s / p.h, 0, p.m - 1.0001), i = f | 0, t = f - i; out.x = p.X[i] + (p.X[i + 1] - p.X[i]) * t; out.z = p.Z[i] + (p.Z[i + 1] - p.Z[i]) * t; out.yaw = p.H[i] + (p.H[i + 1] - p.H[i]) * t; out.y = p.Y ? p.Y[i] + (p.Y[i + 1] - p.Y[i]) * t : 0; out.slope = p.Y ? (p.Y[i + 1] - p.Y[i]) / p.h : 0; return out;
   }
   // do two ways through a junction meet? the last metre of b that is in a's way, or -1
-  function meet(a, b) {
-    if (a.from === b.from) return -1; var r = a.hits.get(b.id); if (r !== undefined) return r; r = a.to === b.to ? b.L + 6 : -1;
-    if (r < 0) for (var j = b.m - 1; j >= 0 && r < 0; j--) for (var i = 0; i < a.m; i++) { var dx = a.X[i] - b.X[j], dz = a.Z[i] - b.Z[j]; if (dx * dx + dz * dz < 5.8) { r = (j + 1) * b.h; break; } }
-    a.hits.set(b.id, r); return r;
+  // (long: one of the two is a bus or a truck in a bend, whose tail cuts the corner: they need more room side by side)
+  function meet(a, b, long) {
+    if (a.from === b.from) return -1; long = long && Math.abs(a.turn) + Math.abs(b.turn) > 0.3 ? 1 : 0; var id = b.id * 2 + long, near = long ? 11 : 5.8, r = a.hits.get(id); if (r !== undefined) return r; r = a.to === b.to ? b.L + 6 : -1;
+    if (r < 0) for (var j = b.m - 1; j >= 0 && r < 0; j--) for (var i = 0; i < a.m; i++) { var dx = a.X[i] - b.X[j], dz = a.Z[i] - b.Z[j]; if (dx * dx + dz * dz < near) { r = (j + 1) * b.h; break; } }
+    a.hits.set(id, r); return r;
   }
 
   // ------------------------------------------------------------------ things to stop for: every vehicle, the player on foot, people
@@ -252,10 +253,10 @@
   function rank(c, p, k) { if (p.tight && (c.p === p || c.p.kind === 1 && c.p.to === p)) return 1e6; var w = c.wait + (c.owed || 0); return w > 10 ? 4 + w : (p.ctl === 'stop' ? 0 : k.turn < -0.45 ? 1 : k.turn > 0.45 ? 2 : 3); }
   // is somebody in there across our way, or coming who goes first?
   function clear(c, p, k, dist) {
-    var l = inside.get(k.node.i), i, r, o, d; if (l) for (i = 0; i < l.length; i++) { o = l[i]; if (o.c === c || o.c.before && o.c.before.car === c && o.c.sp < 0.5) continue; r = meet(k, o.k); if (r < 0) continue; if (o.c.p === o.k && o.c.s - o.c.hl > r + 0.5) continue; if (o.k.to === k.to && o.c.p === o.k.to && o.c.s > o.c.hl + 3) continue; c.vs = o.c; return false; }
+    var l = inside.get(k.node.i), i, r, o, d; if (l) for (i = 0; i < l.length; i++) { o = l[i]; if (o.c === c || o.c.before && o.c.before.car === c && o.c.sp < 0.5) continue; r = meet(k, o.k, c.hl > 3.5 || o.c.hl > 3.5); if (r < 0) { if (o.k.from !== k.from || !(Math.abs(o.c.lat - c.lat) > 0.8) || c.p.kind === 1) continue; r = o.k.L; }   /* (side by side in one lane, a bus coming out of its stop, say: one after the other) */ if (o.c.p === o.k && o.c.s - o.c.hl > r + 0.5) continue; if (o.k.to === k.to && o.c.p === o.k.to && o.c.s > o.c.hl + 3) continue; c.vs = o.c; return false; }
     var mine = rank(c, p, k), need = 2.2 + (dist + k.L * 0.75) / Math.max(5, c.sp);
     for (i = 0; i < cars.length; i++) {
-      o = cars[i]; if (o === c || o.st) continue; var op = o.p, ow = o.q[1], od = -o.s; if (op.kind === 1) { if (!op.to.tight) continue; od += op.L; op = op.to; ow = o.q[2]; } if (!ow || op.node !== k.node || op === p || holds(o, ow)) continue; if (meet(k, ow) < 0) continue; r = rank(o, op, ow); if (r < mine || r === mine && (o.lineT < c.lineT || o.lineT === c.lineT && o.id < c.id)) continue;
+      o = cars[i]; if (o === c || o.st) continue; var op = o.p, ow = o.q[1], od = -o.s; if (op.kind === 1) { if (!op.to.tight) continue; od += op.L; op = op.to; ow = o.q[2]; } if (!ow || op.node !== k.node || op === p || holds(o, ow)) continue; if (meet(k, ow, c.hl > 3.5 || o.hl > 3.5) < 0) continue; r = rank(o, op, ow); if (r < mine || r === mine && (o.lineT < c.lineT || o.lineT === c.lineT && o.id < c.id)) continue;
       d = op.stop + od - o.hl; if (op.ctl === 'lights' && r < 1e6 && R().signal(k.node, op.e, G.time) === 'stop') continue; if (o.sp < 0.4 && (o.why === 'exit' || o.why === 'block' || o.wait > 6 && r < 4) || d / Math.max(o.sp, 1.5) > Math.max(1.2, need - c.wait * 0.12)) continue; c.vs = o; return false;
     }
     return true;
@@ -309,7 +310,8 @@
     c.at = why; if (c.go > 0) { c.go -= dt; if (q[1] && c.p.kind !== 1 && !c.p.plain) { enter(c, q[1]); why = ''; a = Math.max(a, 1); } }
     // what is in the way
     var range = 9 + v * 2.6, to = c.lt; scan(c, to, range, null); var hg = hit.g, hv = hit.v, ho = hit.o; c.gap = hg; c.lead = hv; c.before = ho;
-    if (ho) { var b = idm(c, hg, hv, ho.man ? 1.7 : hv < 0.3 && (ho.car ? ho.car.dead && c.p.of > 1 : ho.ref && !ho.ref.driver) && c.p.kind !== 1 && c.p.stop - c.s > 14 ? 6.5 : A.gap); if (b < a) { a = b; if (v < 2) why = ho.car && ho.car.st === 0 && !ho.car.task ? 'queue' : 'block'; } }
+    // (from a wreck, or somebody who just stands in the road, far enough off to swing out round them)
+    if (ho) { var b = idm(c, hg, hv, ho.man ? hv < 0.3 && c.p.of > 1 && c.p.kind !== 1 && c.p.stop - c.s > 14 ? 6.5 : 1.7 : hv < 0.3 && (ho.car ? ho.car.dead && c.p.of > 1 : ho.ref && !ho.ref.driver) && c.p.kind !== 1 && c.p.stop - c.s > 14 ? 6.5 : A.gap); if (b < a) { a = b; if (v < 2) why = ho.car && ho.car.st === 0 && !ho.car.task ? 'queue' : 'block'; } }
     // something that stands there and isn't waiting for anything: round it. (dead: how many cars back from it this one stands; the ones behind see that lane isn't moving and go round too, the nearest first)
     var dead = !ho || hv >= 0.6 || hg >= 22 ? 0 : !ho.car ? (ho.man ? 0 : 1) : ho.car.task || ho.car.st ? 1 : ho.car.dead ? ho.car.dead + 1 : 0; c.dead = dead > 7 ? 0 : dead;
     if (ho && hv < 0.6 && hg < 22 && (!ho.car || ho.car.task || ho.car.st || ho.car.why === 'block' || dead > 1 && c.wait > 2 + dead) && !(why === 'light')) {

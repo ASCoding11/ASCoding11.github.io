@@ -44,10 +44,16 @@
   var K5 = { c: 5, t: 6, n: 7, st: 8, hd: 13, cn: 14, fx: 15, tr: 16, y: 17 };
 
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; return h; }
+  // the Bowery between Rivington and Grand Street, where the city's list has no shop: steel shelves and stools above Delancey, windows full of lit lamps below it
+  function wares(r, h) {
+    var lamp = r[2] > 3935, e = V.side(r[3], r[12][0]), n = Math.max(1, Math.round(Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]) / 6.5)), A = lamp ? V.LAMPS : V.KITCHENS, at = Math.round(r[2] / 7), Q = [], i;
+    for (i = 0; i < n; i++) Q.push({ c: ['yellow', 'red', 'white', 'blue', 'black', 'white', 'green'][(at + i * 3) % 7], name: A[(at + i * 2) % A.length], aw: (h + i) % 4 === 0 ? ['Red', 'Yellow', 'Navy', 'Green'][at % 4] : null, blade: (at + i) % 3 === 0 ? lamp ? 'LAMPS' : 'STOOLS' : null, lamps: lamp, pots: !lamp }); return Q;
+  }
   function pick(a, h) { return a[h % a.length]; }
   function facts(r) {
     if (r._f) return r._f; var X = r[19] || {}, F = E.FIX[r[0]], k; if (F) for (k in F) if (K5[k] != null) r[K5[k]] = F[k]; else X[k] = F[k];
     var h = hash(r[0] + Math.round(r[1])), t = r[6], cn = r[14], fx = r[15], H = r[4], real = r.real || {}, R = V.realShops() && r.real || {}, st = r[8];
+    if (!R[r[12][0]] && !X.shops && / Bowery$/.test(r[0]) && r[2] > 3800 && r[2] < 4215 && H > 7) X.shops = wares(r, h);
     var hc = { gone: 0.55, simp: 0.7, dent: 0.75, brac: 1.05, trip: 1.5, deep: 1.25, corb: 0.95, step: 0.5, peak: 0.5, arch: 1.15, ped: 1.15, sun: 1.3 }[cn] || 0.8; if (H < 9.5) hc = Math.min(hc, 0.8);
     var tin = X.tin || pick(t === 'law' ? ['green', 'cream', 'verdi', 'grey', 'brown', 'white'] : ['brown', 'green', 'black', 'cream', 'red', 'grey', 'green', 'white', 'brown', 'blue'], h >> 2), c = 'le_' + r[5];
     var o = { X: X, h: h, t: t, c: c, P: c + 'P', H: H, hc: hc, top: H - hc, cn: cn, hd: r[13], fx: fx, has: function (q) { return fx.indexOf(q) >= 0; }, tr: TRIM[r[16]] || (/white|cream|grey|pink|blue|green|yellow|barn|dark/.test(r[5]) ? c + 'P' : 'leStone'), tin: 'leTin' + tin, st: st, y: r[17],
@@ -177,14 +183,27 @@
     var t = k.tube; k.tube = function (p, r, n, s) { if (p.length !== 2 || r > 0.015) return t.apply(this, arguments); var a = p[0], b = p[1], q = r * 1.25; if (Math.abs(a[0] - b[0]) < 1e-4) return this.quad([a[0] - q, a[1], a[2]], [a[0] + q, a[1], a[2]], [b[0] + q, b[1], b[2]], [b[0] - q, b[1], b[2]], s, P0); return this.quad([a[0], a[1] - q, a[2]], [b[0], b[1] - q, b[2]], [b[0], b[1] + q, b[2]], [a[0], a[1] + q, a[2]], s, { plain: true, n: [0, 0, 1] }); };
     try { fn(); } finally { delete k.tube; if (k.tube !== t) k.tube = t; }
   }
+  function wings(k, o) {   // the lower parts at the back and what stands on the roof, as the laser scan measured them: [from, to, outline, sides one can see]
+    (o.X.b || []).forEach(function (b) {
+      var P = L.wound(b[2]), same = P[0] === b[2][0] && P[1] === b[2][1] && P[2] === b[2][2], n = P.length / 2, i; V.hard(k, P, b[0] ? b[0] - 0.3 : 0, b[1]);
+      for (i = 0; i < n; i++) { if (same && b[3].indexOf(i) < 0) continue; var j = (i + 1) % n, big = !b[0] && b[1] > 5; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], b[0] ? b[0] - 0.1 : 0, b[1], big ? o.t === 'loft' ? 'vRear' : o.c + 'R' : 'vParty', big ? { b: 4 } : null); }
+      k.cap(P, b[1], 'vTar');
+    });
+  }
   E.shell = function (k, r) { var o = facts(r); o.F.forEach(function (f) { shell(k, r, o, f); }); };
   E.detail = function (k, r) { var o = facts(r); o.F.forEach(function (f) { detail(k, r, o, f); }); };
 
+  // houses of the older rows (V.rows) that stood too high or too low for the laser scan: ours are in the list instead, so they come out there
+  (function () {
+    var hit = [], drop = function (o) { L.list.splice(L.list.indexOf(o), 1); delete L.by[o.id]; };
+    (E.TAKE || []).forEach(function (q) { L.list.some(function (o) { if (!/^rows\d/.test(o.id) || !o.rows) return false; for (var i = 0; i < o.rows.length; i++) if (Math.hypot(o.rows[i][1] - q[0], o.rows[i][2] - q[1]) < 1) { o.rows.splice(i, 1); if (hit.indexOf(o) < 0) hit.push(o); return true; } return false; }); });
+    hit.forEach(drop); V.rows(hit.map(function (o) { return o.rows; }).filter(function (G) { return G.length; }), 'rowsb');      // (the rest of each row, made anew)
+  })();
   // ------------------------------------------------------------------ the rows. They go into the Villages' list too, after V.rows() has made its own: so V.realShops finds the city's shops for them
   E.ROWS.forEach(function (G, gi) {
     G = G.filter(function (r) { return !(E.OUT && E.OUT[r[0]]); }); if (!G.length) return; V.ROWS.push(G); var c = G[0], hi = 0; G.forEach(function (r) { hi = Math.max(hi, r[4]); });
     L.add('le' + gi, { local: true, rows: G, x: c[1], z: c[2], near: 40, high: Math.min(hi, 14), cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
-      shell: function (k) { G.forEach(function (r, i) { k.at(); var o = facts(r), P = r[3], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, P, o.H, { fronts: sides, rear: r[18], rearS: o.t === 'loft' ? null : o.c + 'R', par: 0, s: o.h % 3 || /white|cream|lime|pink/.test(r[5]) ? 'vParty' : o.P }); E.shell(k, r); if (!o.has('d') && !o.has('m')) V.roofBits(k, r, { a: o.F[0].a, b: o.F[0].b, H: o.H, st: r[8] }, c[1] + i); }); },
+      shell: function (k) { G.forEach(function (r, i) { k.at(); var o = facts(r), P = r[3], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, P, o.H, { fronts: sides, rear: r[18], rearS: o.t === 'loft' ? null : o.c + 'R', par: 0, s: o.h % 3 || /white|cream|lime|pink/.test(r[5]) ? 'vParty' : o.P }); wings(k, o); k.at(); E.shell(k, r); if (!o.has('d') && !o.has('m') && !(o.X.b || []).some(function (b) { return b[0]; })) V.roofBits(k, r, { a: o.F[0].a, b: o.F[0].b, H: o.H, st: r[8] }, c[1] + i); }); },
       detail: G.map(function (r) { return function (k) { E.detail(k, r); var o = facts(r); if (!o.has('d') && !o.has('m')) { k.at(); k.parapet(L.wound(r[3]), o.H, 0.35, 'vParty', 0.3); } }; }) });
   });
 })();
