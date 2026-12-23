@@ -125,6 +125,7 @@
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
+      city/landmarks/villagesmarks
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
