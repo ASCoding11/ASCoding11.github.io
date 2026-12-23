@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.165', title: 'Rimshot: play to 11, step-backs, fouls and a Street Tour', kind: 'feature',
+     cover: 'New Street Tour mode', tags: ['Rimshot'], items: [
+      'Play to 11, 15 or 21 instead of the clock, and win by two. 1s and 2s and Make it, take it are there if you want them.',
+      'The Street Tour: twelve stops, six courts, a tougher baller at every one, and a bonus star to earn at each.',
+      'Two new moves on the keys you already use: dash away from a close defender for a step-back, or fake on the move for a hesitation.',
+      'Swipe at a shooter and he gets a free throw on the shot meter. Don\'t like it? Turn Fouls off.',
+      'Every jump shot now tells you what to fix: hold it longer, or let go sooner. Tips name the key you need while you learn.',
+      'Fairer calls: only the rim resets the shot clock, a ball past the baseline is out, and an airball is no longer goaltending.']},
     {date: '2026-12-22', version: '2.164', title: 'Putt Putt: a back nine makes it eighteen', kind: 'feature',
      cover: 'Nine new holes!', tags: ['Putt Putt'], items: [
       'Nine new holes: putt through a windmill, ride the pipes, cross the Toll Bridge and bank round corners off slanted rails.',

@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: play to 11, step-backs, fouls and a Street Tour": "Rimshot: juega a 11, pasos atrás, faltas y una Gira callejera",
+    "New Street Tour mode": "Nueva Gira callejera",
+    "Rimshot": "Rimshot",
+    "Play to 11, 15 or 21 instead of the clock, and win by two. 1s and 2s and Make it, take it are there if you want them.": "Juega a 11, 15 o 21 en vez de contra el reloj, y gana por dos. También están los puntos de 1 y de 2 y El que anota, saca.",
+    "The Street Tour: twelve stops, six courts, a tougher baller at every one, and a bonus star to earn at each.": "La Gira callejera: doce paradas, seis canchas, un rival más duro en cada una y una estrella extra por ganar en todas.",
+    "Two new moves on the keys you already use: dash away from a close defender for a step-back, or fake on the move for a hesitation.": "Dos jugadas nuevas con las teclas de siempre: sprint para alejarte de un defensor cercano y es un paso atrás; finta en carrera y es un amague.",
+    "Swipe at a shooter and he gets a free throw on the shot meter. Don't like it? Turn Fouls off.": "Si le manoteas el tiro a alguien, tiene un tiro libre con el medidor de tiro. ¿No te gusta? Apaga Faltas.",
+    "Every jump shot now tells you what to fix: hold it longer, or let go sooner. Tips name the key you need while you learn.": "Cada tiro en salto te dice qué corregir: mantén un poco más o suelta antes. Los consejos te dicen qué tecla usar mientras aprendes.",
+    "Fairer calls: only the rim resets the shot clock, a ball past the baseline is out, and an airball is no longer goaltending.": "Reglas más justas: solo el aro reinicia el reloj de tiro, una pelota que pasa la línea de fondo es fuera, y un tiro que no llega ya no cuenta como tapón ilegal.",
     "Putt Putt: a back nine makes it eighteen": "Putt Putt: nueve hoyos más, y ya son dieciocho",
     "Nine new holes!": "¡Nueve hoyos nuevos!",
     "Putt Putt": "Putt Putt",
