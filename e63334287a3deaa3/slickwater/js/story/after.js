@@ -16,11 +16,11 @@
     'borrowed-time': [['Hearse leaves tow pound without paying', 'Bastion says the car was “released”. The gate says otherwise.'], 'Tea, three. Sandwich, one. Petrol, some. That’s ${n} so far.', 31],
     'lunch-rush': [['Lawyer praises soup', 'Prentiss Cole’s office reports a missing invitation and an excellent lunch.'], 'Soup, three. Jacket, one. Bicycle, bent. That’s ${n} so far.', 74],
     'wedding-cake': [['Wedding ends at the cake', 'Guests at Washington Square stayed for two more hours. The groom did not.'], 'Cake, one, four tiers. Van, one. That’s ${n} so far.', 410],
-    'slow-tail': [['Traffic jam blamed on one polite van', 'A grey van crossed Chinatown at nine miles an hour. Drivers behind it have started a club.'], 'Noodles for Fenn, two. Noodles for Pete, one. That’s ${n} so far.', 38],
+    'slow-tail': [['Traffic jam blamed on one polite van', 'A gray van crossed Chinatown at nine miles an hour. Drivers behind it have started a club.'], 'Noodles for Fenn, two. Noodles for Pete, one. That’s ${n} so far.', 38],
     'golden-gull': [{
       loud: ['Van enters auction by the wrong door', 'It bid nothing and left with Lot 47. The shutter is being replaced.'], clever: ['Auction house sells gull, loses gull', 'Somebody bid for Lot 47, somebody won it, and nobody has paid for it.'], quiet: ['Auction house loses gull, finds rope', 'Nobody heard a thing. The guard, who may be called Tony, has been asked again.']
     }, 'Supper, five. Bear, feeding of. That’s ${n} so far.', 96],
-    'shopping-list': [['Rubbish not collected on the Lower East Side', 'The truck is missing. So is an armoured van, a taxi, and, one shop says, some milk.'], 'Milk, returned. Breakfast, all day. That’s ${n} so far.', 52],
+    'shopping-list': [['Garbage not collected on the Lower East Side', 'The truck is missing. So is an armored van, a taxi, and, one shop says, some milk.'], 'Milk, returned. Breakfast, all day. That’s ${n} so far.', 52],
     'keep-it-running': [['Accountant resigns, loudly', 'Hale’s bank has confirmed that a man left at noon. It will not discuss the chair.'], 'Dov, bed and board. Fish, one, not eaten. That’s ${n} so far.', 120],
     'evidence': [['Officer Ed “sure it was here a minute ago”', 'City Patrol has lost a notebook, a uniform and a sandwich. Only the sandwich is urgent.'], 'Soup, sent to the cells. Spoon, not returned. That’s ${n} so far.', 27],
     'forty-seven': [{

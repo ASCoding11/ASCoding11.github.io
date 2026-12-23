@@ -9,7 +9,7 @@ dov: Don't say my name. I'm in Portugal.
   > No digas mi nombre. Estoy en Portugal.
 mara: You're on Wall Street, Dov.
   > Estás en Wall Street, Dov.
-dov: This is a moustache.
+dov: This is a mustache.
   > Esto es un bigote.
 mara: I can see that.
   > Ya lo veo.
@@ -112,7 +112,7 @@ odell: Forgot it.
 [do friend nell]
 nell: I'll open an account. For my cat. I'll have questions.
   > Voy a abrir una cuenta. Para mi gato. Con muchas preguntas.
-jonah: You haven't got a cat.
+jonah: You don't have a cat.
   > No tienes gato.
 nell: That'll be one of the questions.
   > Esa va a ser una de las preguntas.
@@ -129,7 +129,7 @@ mara: Nobody look at the ducks. Look at the floor. It's a nice floor.
   > Nadie mire a los patos. Miren el piso. Es un piso muy bonito.
 
 == cleverin story
-clerk: Box two hundred and twenty, madam. And what will you be keeping with us?
+clerk: Box two hundred and twenty, ma'am. And what will you be keeping with us?
   > Caja doscientos veinte, señora. ¿Y qué va a guardar con nosotros?
 ? 12
 - Something my father left me -> father
@@ -149,7 +149,7 @@ clerk: ... Take as long as you need, dear.
 mara: Thank you.
   > Gracias.
 == private
-clerk: It always is, madam.
+clerk: It always is, ma'am.
   > Siempre lo es, señora.
 == sandwich
 [do time -10]
@@ -278,6 +278,25 @@ mara radio: You've got the key. Go. Go, Jonah. That's—
 jonah: Mara?
   > ¿Mara?
 
+== easy1 chat
+jonah: Clear road.
+  > Camino libre.
+[wait 1.5]
+jonah: Good. That's good.
+  > Bien. Qué bien.
+== easy2 chat
+stroud radio: All units, stand down. We have one of them.
+  > A todas las unidades, retírense. Tenemos a uno de los dos.
+[wait 1]
+stroud radio: One is enough.
+  > Con uno basta.
+== easy3 chat
+jonah: She said go.
+  > Dijo que me fuera.
+[wait 1.6]
+jonah: She said it twice.
+  > Lo dijo dos veces.
+
 == turned story
 jonah: Sorry! Sorry! Wrong way! I know! Sorry!
   > ¡Perdón! ¡Perdón! ¡Voy al revés! ¡Ya sé! ¡Perdón!
@@ -304,7 +323,7 @@ jonah: If you can't hear this, I'm still coming back.
 == ret2 chat
 odell phone: You're on the scanner. It says you're going the wrong way.
   > Estás en el escáner. Dice que vas en sentido contrario.
-jonah: I was. I turned round.
+jonah: I was. I turned around.
   > Iba. Ya di la vuelta.
 [wait 0.8]
 odell phone: ... Good boy.
@@ -374,6 +393,16 @@ jonah: What?
   > ¿Qué?
 mara: That's how long I'd have waited. I'd decided on eleven.
   > Eso iba a esperar. Había decidido que once.
+== off5 chat
+jonah: They were already there. Before the alarm.
+  > Ya estaban ahí. Antes de la alarma.
+mara: Drive now. Think later.
+  > Ahora maneja. Luego piensas.
+[wait 1.4]
+jonah: I can do both.
+  > Puedo hacer las dos cosas.
+mara: You can't. You drift.
+  > No puedes. Te vas de lado.
 
 == end story
 mara: You had the key and an empty road.

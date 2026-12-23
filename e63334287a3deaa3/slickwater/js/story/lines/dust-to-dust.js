@@ -65,12 +65,12 @@ crew: We'll slow down! We can't stop, we've got a barge!
 == crewrobbed story
 crew: YOU! You're not having it twice!
   > ¡TÚ! ¡Dos veces no!
-jonah: I don't want the truck! I want the rubbish!
+jonah: I don't want the truck! I want the garbage!
   > ¡No quiero el camión! ¡Quiero la basura!
 crew: That's what's IN the truck!
   > ¡Eso es lo que TRAE el camión!
 == crewplain story
-crew: You're robbing us? Of RUBBISH?
+crew: You're robbing us? Of GARBAGE?
   > ¿Nos están robando? ¿La BASURA?
 mara: Just one tin!
   > ¡Solo una lata!
@@ -132,7 +132,7 @@ mara: Sardines.
   > Sardinas.
 == wrongtin2
 [do wrong]
-mara: Paint. Oh, it's not even a good colour.
+mara: Paint. Oh, it's not even a good color.
   > Pintura. Ay, y ni siquiera es un color bonito.
 == wrongtin3
 [do wrong]

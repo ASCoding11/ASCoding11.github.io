@@ -17,13 +17,13 @@ odell phone: Also there's half a sandwich under the seat. I'm not saying it's ev
   > Además hay medio sándwich debajo del asiento. No digo que sea una pista. Digo que es de queso.
 
 == after-lunch-rush story
-nell phone: The lawyer's office rang. They'd like the soup again on Thursday.
+nell phone: The lawyer's office called. They'd like the soup again on Thursday.
   > Llamaron de la oficina del abogado. Quieren la misma sopa el jueves.
 {?!j} mara: I robbed them, Nell.
   > Los robé, Nell.
 {?j} jonah: We robbed them, Nell.
   > Los robamos, Nell.
-nell phone: I know, love. They said the soup was very good.
+nell phone: I know, hon. They said the soup was very good.
   > Ya sé, mi vida. Dijeron que la sopa estaba muy buena.
 
 == after-wedding-cake story
@@ -57,17 +57,17 @@ fenn phone: I've played it nine times. Your dad's tape.
   > ¿Hay algo?
 fenn phone: At the end he says goodnight to someone called Duchess. Then a car door. Then he comes back for his hat.
   > Al final le da las buenas noches a una tal Duquesa. Luego una puerta de carro. Luego regresa por su sombrero.
-{?quiet} fenn phone: And Tony rang. The guard. He's worried he's not Tony.
+{?quiet} fenn phone: And Tony called. The guard. He's worried he's not Tony.
   > Y llamó Tony. El guardia. Le preocupa no ser Tony.
 
 == after-shopping-list story
-odell phone: Who parked the rubbish truck?
+odell phone: Who parked the garbage truck?
   > ¿Quién estacionó el camión de basura?
 {?j} jonah: Why?
   > ¿Por qué?
 {?!j} mara: Jonah. Why?
   > Jonah. ¿Por qué?
-odell phone: No reason. It's a lovely job. It's just it's Tuesday, and people keep bringing it their bins.
+odell phone: No reason. It's a lovely job. It's just it's Tuesday, and people keep bringing it their garbage.
   > Por nada. Quedó precioso. Es que es martes, y la gente le sigue trayendo sus botes.
 
 == after-keep-it-running story
@@ -110,7 +110,7 @@ nell phone: He's gone shy. He says sorry for throwing away your dad.
   > Dile que papá se habría reído.
 {?!j} mara: Tell him Dad would've laughed.
   > Dile que papá se habría reído.
-nell phone: I'll tell him next year. He's cleaning the bins.
+nell phone: I'll tell him next year. He's scrubbing the trash cans.
   > Se lo digo el año que entra. Está lavando los botes.
 
 == after-last-stop story
@@ -164,7 +164,7 @@ nell phone: I know. I've put it on the bill. Under "Zurich".
   > Ya sé. Lo puse en la cuenta. En «Zúrich».
 
 == after-the-quiet-room story
-{?!few} nell phone: There's a queue outside. They've all got envelopes. They want to know who to thank.
+{?!few} nell phone: There's a line outside. They've all got envelopes. They want to know who to thank.
   > Hay fila afuera. Todos traen un sobre. Quieren saber a quién darle las gracias.
 {?!few !j} mara: What did you tell them?
   > ¿Qué les dijiste?
