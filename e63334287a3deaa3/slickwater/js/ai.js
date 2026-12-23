@@ -168,6 +168,7 @@
   AI.disarm = disarm;
   // does he stay? k: how bad it is (1 as brave as he ever is, less is worse). True when he has had enough
   function nerve(g, k) { if (g.brave || g.out || g.down || !g.alive || Math.random() < g.ty.nerve * k + (g.ty.nerve > 0.9 ? 0.2 : 0)) return false; quit(g); return true; }
+  AI.nerve = nerve;
   function quit(g, how) {
     var p = RP.G.player; if (g.out || !g.alive || g.ko) return;
     how = how || (g.pos.distanceTo(p.pos) < 13 && g.sees ? 'yield' : 'run');
@@ -411,6 +412,7 @@
       var no = RP.Combat.noises[n]; if (no.src === g || no.heard && no.heard[g.uid]) continue; (no.heard = no.heard || {})[g.uid] = 1;
       if (no.src && no.src.team === 'guard' && no.src.ty.side !== g.ty.side) continue;
       if (no.p.distanceTo(g.pos) > no.r * RP.diff().aware * k) continue; g.asleep = false;
+      if (no.kind === 'lure' && no.who !== g) { if (g.state !== 'combat') g.aware = Math.max(g.aware, 0.2); continue; }
       if (no.kind === 'shot' || no.kind === 'explosion') { if (g.state !== 'combat') { alertGuard(g, no.src && no.src.team === 'player' ? no.p : g.lastSeen || no.p, false); if (say(g, no.src === p ? 'spot' : 'hear')) RP.Alert.spotted(g); } }
       else if (g.state === 'idle' || g.state === 'patrol' || g.state === 'suspicious') { g.aware = Math.min(0.95, g.aware + 0.3); g.state = 'suspicious'; g.investigate = no.p.clone(); g.searchT = 7; if (Math.random() < 0.6) say(g, 'hear'); }
     }

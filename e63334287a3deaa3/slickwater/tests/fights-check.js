@@ -35,6 +35,11 @@ if (has('fists')) {
   const r = await ev(() => { const G = RP.G, p = G.player, out = {}; Z.clear(); RP.Player.equip(p, 'fists', true); const men = [Z.at('crook', 7, 1, { fists: true }), Z.at('crook', 8, -1, { weapon: 'bat' }), Z.at('crook', 9, 0, { fists: true }), Z.at('bruiser', 10, 2, { weapon: 'bat' })]; let hits = 0, hot = 0, dmg = 0, first = null, gap = []; const td = p.takeDamage; p.takeDamage = a => { hits++; dmg += a; if (first == null) first = G.time; }; men.forEach(g => { g.brave = true; RP.AI.alertGuard(g, p.pos, false); }); const t0 = G.time; Z.run(900, () => { hot = Math.max(hot, men.filter(g => g.windup > 0).length); }); p.takeDamage = td; out.first = first && +(first - t0).toFixed(1); out.hits = hits; out.dmg = Math.round(dmg); out.together = hot; out.guns = men.map(g => g.model ? g.weapon : '-').join(); return out; });
   log(JSON.stringify(r)); ok('they come at you by hand, two at a time', r.hits > 2 && r.together <= 2);
 }
+// what a dozen cost
+if (has('many')) {
+  const r = await ev(() => { Z.clear(); const p = RP.G.player, td = p.takeDamage; p.takeDamage = () => {}; for (let i = 0; i < 12; i++) { const g = Z.at(['sentry', 'enforcer', 'elite'][i % 3], 14 + i * 2.2, (i % 4) * 2 - 3); g.brave = true; RP.AI.alertGuard(g, p.pos, false); } const st = RP.AI.step, fr = RP.AI.frame, t = []; let f = 0, fn = 0; RP.AI.step = dt => { const a = performance.now(); st(dt); t.push(performance.now() - a); }; Z.run(600); for (let i = 0; i < 60; i++) { const a = performance.now(); fr(1 / 60); f += performance.now() - a; fn++; } RP.AI.step = st; p.takeDamage = td; t.sort((a, b) => a - b); return { step: +(t.reduce((a, b) => a + b, 0) / t.length).toFixed(2), p99: +t[t.length * 0.99 | 0].toFixed(1), worst: +t[t.length - 1].toFixed(1), bodies: +(f / fn).toFixed(2), n: RP.G.guards.length }; });
+  log(JSON.stringify(r)); ok('twelve at once think in under 1.5 ms', r.step < 1.5 && r.p99 < 6);
+}
 // can it be won? A plain bot (turns to the nearest one it sees, fires bursts, stands still or moves aside) against line-ups; TEAMS=a+b/c+d
 if (has('bot')) {
   const T = (process.env.TEAMS || 'sentry+sentry/sentry+sentry+enforcer/enforcer+enforcer+elite/crook+crook+bruiser').split('/');

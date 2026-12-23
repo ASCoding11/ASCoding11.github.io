@@ -168,7 +168,7 @@
           if (eh) {
             p.p.copy(eh.point).addScaledVector(d, -0.05);
             if (p.kind === 'sticky') { p.stuck = true; p.stuckEnt = eh.ent; p.off = eh.point.clone().sub(eh.ent.pos); }
-            else { if (hard > 5 && !p.struck) { p.struck = true; var br = p.kind === 'brick'; eh.ent.takeDamage((br ? p.def.dmg : 4) * (eh.region === 'head' ? 1.8 : 1) * Math.min(1, hard / 14), { from: p.owner, dir: d.clone(), point: eh.point, region: eh.region, weapon: p.def, melee: br, thrown: true, force: br ? 2.2 : 0.6 }); RP.Audio.punch(p.p, 0.8); if (p.owner === RP.G.player) RP.emit('hitmark', eh.ent.alive ? 'hit' : 'kill'); } p.v.multiplyScalar(-0.12); }
+            else { if (p.kind === 'coin') { if (!p.rang) { p.rang = true; RP.Player.lure(p.owner, p.p, 14); } } else if (hard > 5 && !p.struck) { p.struck = true; var br = p.kind === 'brick'; eh.ent.takeDamage((br ? p.def.dmg : 4) * (eh.region === 'head' ? 1.8 : 1) * Math.min(1, hard / 14), { from: p.owner, dir: d.clone(), point: eh.point, region: eh.region, weapon: p.def, melee: br, thrown: true, force: br ? 2.2 : 0.6 }); RP.Audio.punch(p.p, 0.8); if (p.owner === RP.G.player) RP.emit('hitmark', eh.ent.alive ? 'hit' : 'kill'); } p.v.multiplyScalar(-0.12); }
           } else if (h) {
             p.p.set(h.x + h.nx * 0.04, h.y + h.ny * 0.04, h.z + h.nz * 0.04);
             if (h.box && h.box.onHit && hard > 6 && !p.broke) { p.broke = true; h.box.onHit(h, d, p.def); }
@@ -176,7 +176,8 @@
             else {
               var vn = p.v.x * h.nx + p.v.y * h.ny + p.v.z * h.nz, br2 = p.kind === 'brick';
               p.v.x -= h.nx * vn * (br2 ? 1.18 : 1.45); p.v.y -= h.ny * vn * (br2 ? 1.18 : 1.45); p.v.z -= h.nz * vn * (br2 ? 1.18 : 1.45); p.v.multiplyScalar(0.55);
-              if (p.bounces++ < 4 && Math.abs(vn) > 1.5) { RP.Audio.impact(h.mat === 'water' ? 'water' : br2 ? 'stone' : 'metal', p.p, 0.4); if (br2) { RP.FX.dust(p.p.x, p.p.y, p.p.z, h.nx, h.ny, h.nz, '#a5654c', 4, 0.12, 1.4); C.noise(p.p, 16, 'knock', p.owner); } }
+              if (p.kind === 'coin') { if (p.bounces++ < 3) RP.Audio.play('coins', { pos: p.p, gain: 0.5 / p.bounces, len: 0.35 }); if (!p.rang) { p.rang = true; RP.Player.lure(p.owner, p.p, 14); } }
+              else if (p.bounces++ < 4 && Math.abs(vn) > 1.5) { RP.Audio.impact(h.mat === 'water' ? 'water' : br2 ? 'stone' : 'metal', p.p, 0.4); if (br2) { RP.FX.dust(p.p.x, p.p.y, p.p.z, h.nx, h.ny, h.nz, '#a5654c', 4, 0.12, 1.4); C.noise(p.p, 16, 'knock', p.owner); } }
               if (h.water) { p.v.multiplyScalar(0.2); if (!p.wet) { p.wet = true; RP.FX.splash(p.p.x, p.p.y, p.p.z, 0.8); } }
             }
           } else p.p.addScaledVector(p.v, dt);
@@ -186,7 +187,8 @@
       if (!p.stuck) { var spn = Math.min(1, p.v.length() / 4) * dt; p.m.rotation.x += spn * 9; p.m.rotation.z += spn * 5; }
       if (p.fuse && p.t >= p.fuse) p.boom = true;
       if (p.kind === 'brick' && p.t > 0.4 && p.v.lengthSq() < 0.35) p.boom = true;
-      if (p.boom || p.t > 30) {
+      if (p.boom || p.t > (p.kind === 'coin' ? 8 : 30)) {
+        if (p.kind === 'coin') { RP.R.scene.remove(p.m); C.projs.splice(i, 1); continue; }
         if (p.kind === 'smoke') { RP.FX.smokeCloud(p.p, p.def.radius, 20); RP.Audio.impact('dirt', p.p, 1); C.noise(p.p, 14, 'smoke', p.owner); }
         else if (p.kind === 'flash') C.flash(p.p, p.def.radius, p.owner);
         else if (p.kind === 'brick') { if (RP.Items.dropWeapon) { var bi = RP.Items.dropWeapon('brick', p.p, null, { mag: 0, reserve: 1 }, p.m.rotation.y); if (bi) bi.noAuto = true; } }

@@ -128,6 +128,8 @@
     'Two more on their way.': 'Van dos más en camino.',
     'Response team is on your street.': 'El equipo de respuesta está en tu calle.',
     'this street': 'esta calle',
+    'Coin': 'Moneda', 'Tie them up': 'Átalo', 'Take the gun': 'Quítale el arma', 'Throw them down': 'Derríbalo', 'Too strong': 'Es demasiado fuerte',
+    'Hands up. Slowly.': 'Manos arriba. Despacio.', 'Drop it. Hands where I can see them.': 'Suéltala. Las manos donde pueda verlas.', 'Don\'t. Just don\'t.': 'No. Ni se te ocurra.', 'You': 'Tú',
     'Radio': 'Radio',
     'Guard': 'Guardia',
     'Response': 'Respuesta',

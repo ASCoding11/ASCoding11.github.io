@@ -17,3 +17,9 @@ round and before any round from outside the picture; the first rounds miss, then
 from the city itself (`W.coverNear`), one goes round while another keeps you busy; nerve falls with friends down, wounds and no way out, and then they
 give up (`g.out = 'yield'`) or run (`'run'`). Checked by `tests/fights-check.js` (`PART=front,back,nerve,quiet,fists,bot,look`).
 What a plain bot with a rifle did there (three goes each): two guards 3/3, two guards and a Response 3/3, two Response and a Heavy 3/3, five at once 1/3 (one of the other two ran out of the minute, one was lost).
+
+## Without shooting (js/player.js, `tests/hands-check.js`)
+Own code; the bag and the coin are made in js/gunmodels.js. On the Use button: tie somebody who gave up, take a gun from somebody within arm's reach (a Heavy
+won't let go), throw down somebody off balance or after a dodge. A gun held on somebody for half a second from behind, or when they are hurt or unarmed, and
+they may give up (their own nerve decides). Melee button while keeping low with nobody near: a whistle. Coins are thrown like a brick. Either brings only the
+nearest one. `player.load` from 4 kg shows a bag on the back.

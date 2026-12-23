@@ -35,14 +35,14 @@
       actor: a, team: 'player', alive: true, radius: TU.radius, height: 1.8,
       pos: new T.Vector3(spot.x, spot.y, spot.z), vel: new T.Vector3(), yaw: spot.yaw || 0, onGround: true, gy: spot.y, gmat: 'stone',
       state: 'move', st: 0, stealth: false, sprinting: false, stamina: 1, speed: 0, turnRate: 0, accel: 0, lastSpeed: 0,
-      hp: TU.maxHealth, armour: 0, lastHit: -99, inv: {}, cur: 'fists', prevW: 'fists', throwId: 'frag',
+      hp: TU.maxHealth, armour: 0, lastHit: -99, inv: {}, cur: 'fists', prevW: 'fists', throwId: 'coin',
       aiming: false, aimW: 0, fireCd: 0, recoilP: 0, recoilY: 0, bloom: 0, hipT: 0, reload: null, swap: null,
       melee: null, combo: 0, comboT: 0, guardT: 0, dodgeCd: 0, rollCd: 0, counterT: 0,
       cover: null, fallStart: spot.y, noise: 0, vis: 1, lock: null, takedown: null, kills: 0, shots: 0, hits: 0, wheelOpen: false
     };
     // loadout: {id: rounds in reserve} (mag fills first)
     Object.keys(loadout || {}).forEach(function (id) { giveWeapon(p, id, loadout[id]); });
-    giveWeapon(p, 'fists', 0);
+    giveWeapon(p, 'fists', 0); if (!p.inv.coin) giveWeapon(p, 'coin', 6);
     p.takeDamage = function (amt, info) { takeDamage(p, amt, info); };
     p.suppress = function (k) { p.suppressT = Math.max(p.suppressT || 0, k); };
     a.root.position.copy(p.pos); a.root.rotation.y = p.yaw;
@@ -181,6 +181,7 @@
     var upperFree = p.state === 'move' || p.state === 'cover' || (p.state === 'air' && !d.melee) || (p.state === 'drive' && !d.melee);
     if (upperFree && !p.wheelOpen) { stepWeapon(p, dt); stepThrow(p, dt); }
     if (p.melee) stepMelee(p, dt);
+    stepHands(p, dt);
     // ---- health regen, stamina, noise, visibility
     if (RP.G.time - p.lastHit > TU.regenDelay && p.hp < TU.maxHealth * TU.regenTo) p.hp = Math.min(TU.maxHealth * TU.regenTo, p.hp + TU.regenRate * dt);
     p.recoilP = M.approach(p.recoilP, 0, (d.recover || 15) * D2R * (p.fireHeld ? 0.25 : 1), dt);
@@ -640,11 +641,89 @@
     if (p.st > 1.95) { setState(p, 'move'); p.actor.stopFull(0.3); p.takedown = null; }
   }
 
+  // ---- without shooting: a gun pointed at somebody, tying, taking a gun, throwing somebody down, a whistle
+  // a body moves with the blow (never through a wall)
+  function shove(e, yaw, d) { if (e.pos && e.radius) W.move(e.pos, Math.sin(yaw) * d, Math.cos(yaw) * d, e.radius, 1.7); }
+  // the nearest of theirs within r who can hear it goes to look; the others only prick up their ears (ai.js, ears)
+  P.lure = function (p, pos, r) {
+    var b = null, bd = r; RP.G.guards.forEach(function (g) { if (!g.alive || g.ko || g.asleep || g.passive || g.state === 'combat') return; var d = g.pos.distanceTo(pos); if (d < bd) { bd = d; b = g; } });
+    RP.Combat.noise(pos, r, 'lure', p); var N = RP.Combat.noises; if (N.length) N[N.length - 1].who = b; return b;
+  };
+  function whistle(p) {
+    if (RP.G.time < (p.whistleT || 0)) return; p.whistleT = RP.G.time + 1.6; P.lure(p, p.pos, 17); RP.emit('whistle', p);
+    var A = RP.Audio, c = A.ctx; if (!A.ok || !c) return;   // two notes, breath and a wobble
+    var t = c.currentTime + 0.02, o = c.createOscillator(), v = c.createOscillator(), vg = c.createGain(), g = c.createGain();
+    o.type = 'sine'; v.frequency.value = 27; vg.gain.value = 22; v.connect(vg); vg.connect(o.frequency); o.connect(g); g.connect(A.bus.fx || A.master);
+    o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(2150, t + 0.16); o.frequency.setValueAtTime(2150, t + 0.24); o.frequency.exponentialRampToValueAtTime(1420, t + 0.5);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.1, t + 0.04); g.gain.setValueAtTime(0.1, t + 0.17); g.gain.linearRampToValueAtTime(0.02, t + 0.21); g.gain.linearRampToValueAtTime(0.09, t + 0.26); g.gain.linearRampToValueAtTime(0, t + 0.52);
+    o.start(t); v.start(t); o.stop(t + 0.55); v.stop(t + 0.55); o.onended = function () { g.disconnect(); };
+  }
+  // what the hands can do to somebody close by: one thing at a time, on the Use button
+  var hands = { g: null, act: null }, useHands = {
+    id: 'hands', r: 2, rank: 1, label: 'Tie them up', hold: 0, at: function () { return hands.g && hands.g.pos; }, when: function () { return !!hands.g; }, fn: function (p) { var g = hands.g, a = hands.act; hands.g = null; if (g && g.alive) ACT[a](p, g); }
+  };
+  var LABEL = { tie: 'Tie them up', gun: 'Take the gun', fling: 'Throw them down' };
+  var ACT = {
+    tie: function (p, g) { g.tied = true; g.outT = 0; g.yaw = p.yaw; RP.Audio.play('cloth', { pos: g.pos, gain: 0.5 }); RP.Audio.mech('holster', g.pos); RP.emit('guardTied', g); },
+    gun: function (p, g) {
+      g.alerted = true; p.yaw = Math.atan2(g.pos.x - p.pos.x, g.pos.z - p.pos.z); p.guardT = 3;
+      if (g.type === 'elite') { p.actor.playFull('stagger', { fade: 0.08, speed: 1.4 }); p.speed = 0; shove(p, g.yaw, 0.5); RP.Audio.punch(p.pos, 1); RP.Cam.shake(0.3); g.noGrab = true; RP.emit('callout', RP.t('Too strong')); return; }   // the Heavy only shrugs
+      // a step in, and the gun goes when the hand gets there
+      p.actor.move('cross', { side: 1 }); p.lunge = Math.min(1, Math.max(0, (g.pos.distanceTo(p.pos) - 0.8) * 2)); g.stagger = Math.max(g.stagger || 0, 0.4); g.noGrab = true; RP.after(0.15, function () { g.noGrab = false; if (p.alive && g.alive && g.model && !g.down) wrench(p, g); });
+    },
+    fling: null
+  };
+  function wrench(p, g) {
+      var id = g.weapon, mag = g.mag || 0; g.actor.hold(null); g.model = null; g.weapon = 'fists'; g.def = WP.DEFS.fists; g.mag = 0; g.reloadT = 0; g.actor.reloadU = -1; g.windup = 0;
+      RP.Audio.punch(g.pos, 0.8); RP.G.hitstop = 0.06; RP.Cam.shake(0.18); g.stagger = 1.1; g.actor.playFull('stagger', { fade: 0.05, speed: 1.1 }); shove(g, p.yaw, 0.45); RP.Combat.noise(p.pos, 8, 'fight', p); crime(p, 'assault', g, 8);
+      var had = p.inv[id]; giveWeapon(p, id, had ? mag : 0); if (!had && p.inv[id]) p.inv[id].mag = mag; p.reload = null; RP.after(0.25, function () { if (p.alive && p.inv[id]) equip(p, id); }); RP.emit('disarm', g, id);
+      RP.AI.alertGuard(g, p.pos, false); if (RP.AI.nerve) RP.AI.nerve(g, 0.55);
+  }
+  ACT.fling = function (p, g) {
+      p.yaw = Math.atan2(g.pos.x - p.pos.x, g.pos.z - p.pos.z); p.actor.move('hook', { side: 1 }); p.guardT = 3; p.countered = false; var a = p.yaw + 1.9;   // round the hip and down beside you
+      g.takeDamage(20 * (p.strong || 1), { from: p, dir: new T.Vector3(Math.sin(a), 0, Math.cos(a)), point: g.actor.chest(new T.Vector3()), region: 'torso', melee: true, force: 3.4, weapon: WP.DEFS.fists });
+      RP.Audio.punch(g.pos, 1); RP.G.hitstop = 0.08; RP.Cam.shake(0.3); RP.Combat.noise(p.pos, 11, 'fight', p); crime(p, 'assault', g, 11);
+  };
+  function handsFor(p, g) {
+    if (!g.alive || g.down || g.actor.rag || g.passive || g.asleep) return null;
+    if (g.out === 'yield') return g.tied || g.outT < 0.6 ? null : 'tie';
+    if (g.ko || g.noGrab || g.pos.distanceTo(p.pos) > 1.55) return null;
+    if (g.model && !g.def.melee && g.state === 'combat') return 'gun';
+    return (g.stagger > 0 || p.countered && p.counterT > 0) && g.type !== 'elite' ? 'fling' : null;
+  }
+  function stepHands(p, dt) {
+    var L = RP.G.guards, b = null, act = null, bd = 1.9, i, g, d, f = _f1.set(Math.sin(p.yaw), 0, Math.cos(p.yaw));
+    if (p.state === 'move' && !p.swap) for (i = 0; i < L.length; i++) {
+      g = L[i]; if (!g.alive) continue; d = g.pos.distanceTo(p.pos); if (d >= bd || (g.pos.x - p.pos.x) * f.x + (g.pos.z - p.pos.z) * f.z < d * 0.2) continue;
+      var a = handsFor(p, g); if (a) { b = g; act = a; bd = d; }
+    }
+    if (hands.g !== b || hands.act !== act) { if (RP.Use.best === useHands) RP.Use.held = 0; hands.g = b; hands.act = act; if (act) { useHands.label = LABEL[act]; useHands.hold = act === 'tie' ? 1.1 : 0; } }
+    if (b && !RP.Use.all.hands) RP.Use.add(useHands);
+    if (p.lunge > 0 && !p.melee && p.state === 'move') { W.move(p.pos, f.x * p.lunge * 4 * dt, f.z * p.lunge * 4 * dt, p.radius, 1.7); p.lunge = Math.max(0, p.lunge - dt * 4); }
+    holdUp(p, dt);
+  }
+  // A gun held on somebody for a moment, close enough to mean it: from behind, or on somebody already in trouble. They may think better of it
+  var held = null, heldT = 0;
+  function holdUp(p, dt) {
+    var g = null, bd = 0.1, d = def(p), c = RP.R.camera, L = RP.G.guards;
+    if (p.aiming && !d.melee && !d.taser && p.state === 'move' && !p.stealth && !p.fireHeld) for (var i = 0; i < L.length; i++) {
+      var o = L[i]; if (!o.alive || o.ko || o.down || o.passive || o.asleep || o.heldUp) continue; var far = o.pos.distanceTo(p.pos), calm = o.state !== 'combat';
+      if (far > (calm ? 7 : 11) || calm && o.sees || !calm && o.model && !(o.stagger > 0) && o.hp > o.maxHp * 0.4) continue;
+      _td.set(o.pos.x, o.pos.y + 1.25, o.pos.z).sub(c.position).normalize(); var off = c.getWorldDirection(_f1).angleTo(_td); if (off < bd && W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, o.pos.x, o.pos.y + 1.25, o.pos.z)) { bd = off; g = o; }
+    }
+    if (g !== held) { held = g; heldT = 0; } if (!g) return; heldT += dt;
+    if (heldT < 0.55) return; g.heldUp = true; held = null; crime(p, 'brandish', g, 6);
+    RP.emit('sub', (RP.Talk && RP.Talk.NAMES && RP.Talk.NAMES[p.who] || RP.t('You')) + ': ' + RP.t(['Hands up. Slowly.', 'Drop it. Hands where I can see them.', 'Don\'t. Just don\'t.'][Math.floor(Math.random() * 3)]), 2);
+    RP.after(0.5, function () { if (!g.alive || g.ko || g.down || !p.alive) return; if (!(RP.AI.nerve(g, g.state === 'combat' ? 0.5 : 0.75))) { if (g.state !== 'combat') { RP.AI.alertGuard(g, p.pos, false); g.react = Math.max(g.react || 0, 0.9); } } });
+  }
+  var _f1 = new T.Vector3();
+
   // ---- weapons
   function stepWeapon(p, dt) {
     var I = In(), d = def(p), inv = p.inv[p.cur];
     p.fireHeld = I.down('fire');
     if (p.swap) return;
+    if (I.pressed('melee') && (p.stealth || p.state === 'cover') && !nearestEnemy(p, 3, 360)) { whistle(p); return; }   // nobody in reach and keeping low: a whistle
     // takedown takes over the attack button when one is available
     var td = P.takedownTarget(p);
     p.tdTarget = td;
@@ -831,7 +910,7 @@
     if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
       var bonus = p.counterT > 0 && p.countered ? 2 : 1;
       var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus, { knock: m.knock * bonus, blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
-      if (e) { m.hit = true; crime(p, 'assault', e, 10); RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = 0.05; RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
+      if (e) { m.hit = true; crime(p, 'assault', e, 10); RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = e.alive ? 0.02 + 0.03 * Math.min(2.4, m.knock) : 0.1; RP.haptic('hurt', 0.3 * m.knock); if (e.alive && !e.down) shove(e, p.yaw, 0.1 + 0.16 * m.knock); RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
     }
     if (m.t >= m.def.dur) {
       var q = m.queued; p.melee = null; p.actor.strikeAt = null;
@@ -854,9 +933,9 @@
       if (!p.alive) return;
       var aim = RP.Cam.aimRay(), hand = p.actor.bones.hand_l.getWorldPosition(new T.Vector3());
       var dir = aim.dir.clone(); dir.y += 0.28; dir.normalize();
-      var v = dir.multiplyScalar(id === 'sticky' ? 13 : id === 'brick' ? 17 : 15).add(p.vel.clone().multiplyScalar(0.5));
+      var v = dir.multiplyScalar(id === 'sticky' ? 13 : id === 'brick' ? 17 : id === 'coin' ? 12 : 15).add(p.vel.clone().multiplyScalar(0.5));
       RP.Combat.throwProj(id, p, hand, v, d);
-      if (id !== 'brick' && id !== 'sticky') RP.Audio.mech('pin', p.pos);
+      if (id === 'coin') RP.Audio.play('coins', { pos: p.pos, gain: 0.12, len: 0.12 }); else if (id !== 'brick' && id !== 'sticky') RP.Audio.mech('pin', p.pos);
     });
   }
 
@@ -930,7 +1009,7 @@
   }
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
-    a.setBack(backGun(p));
+    a.setBack((p.load || 0) >= 4 ? 'lootbag' : backGun(p));
     if (p.model && p.model.userData.w) {   // the slide, the pump, the bolt; and a hot barrel smokes
       var gs = p._gs || (p._gs = {}), e = p.inv[p.cur], gw = p.model.userData.w; gs.empty = !!(e && d.mag && e.mag === 0 && !d.taser); gs.reload = p.reload ? (p.reload.type === 'shell' ? -1 : p.reload.t / p.reload.dur) : -1; gs.wasEmpty = !!(p.reload && p.reload.empty); gs.trig = p.fireHeld && !d.melee; RP.GunModels.work(p.model, dt, gs);
       if (gw.heat > 0.45 && gw.t > 0.14 && gw.t < 1.6) { p._smk = (p._smk || 0) - dt; if (p._smk <= 0) { p._smk = 0.07; RP.FX.wisp(p.model.userData.muzzle.getWorldPosition(_o), gw.heat * (1 - gw.t / 1.6)); } }
