@@ -211,6 +211,17 @@
   };
   // wallpaper: a metre square that repeats, white with a faint figure in it; the wall's own colour is laid over it.
   // Drawn past its edges on purpose, so its margin carries the pattern on.
+  // the figure on it: a tulip, two leaves and a stem, s tall. One path, so nothing in it overlaps and shows darker
+  function sprig(g, x, y, s, col) {
+    g.fillStyle = col; g.beginPath();
+    function at(a, b) { return [x + a * s, y + b * s]; } function go(a, b) { var p = at(a, b); g.moveTo(p[0], p[1]); } function to(a, b, c, d, e, f) { var p = at(a, b), q = at(c, d), k = at(e, f); g.bezierCurveTo(p[0], p[1], q[0], q[1], k[0], k[1]); }
+    go(0, -0.5); to(0.1, -0.38, 0.1, -0.24, 0, -0.1); to(-0.1, -0.24, -0.1, -0.38, 0, -0.5);
+    [-1, 1].forEach(function (k) {
+      go(k * 0.21, -0.4); to(k * 0.27, -0.2, k * 0.17, -0.03, k * 0.015, -0.02); to(k * 0.1, -0.12, k * 0.15, -0.24, k * 0.21, -0.4);
+      go(k * 0.02, 0.4); to(k * 0.04, 0.2, k * 0.16, 0.08, k * 0.34, 0.06); to(k * 0.32, 0.24, k * 0.2, 0.36, k * 0.02, 0.4);
+    });
+    go(-0.014, 0.02); g.lineTo(x + 0.014 * s, y + 0.02 * s); g.lineTo(x + 0.014 * s, y + 0.5 * s); g.lineTo(x - 0.014 * s, y + 0.5 * s); g.fill();
+  }
   PAINT.paper = function (g, w, h, r, o) {
     var i, j, x, y, dk = 'rgba(60,40,50,' + (o.a || 0.09) + ')', lt = 'rgba(255,255,255,.5)', n = o.n || 4, q = w / n;
     g.fillStyle = '#f4f2ee'; g.fillRect(-PAD, -PAD, w + 2 * PAD, h + 2 * PAD);
@@ -222,8 +233,8 @@
     for (j = -1; j <= n; j++) for (i = -1; i <= n; i++) {
       x = (i + (j & 1 ? 0.5 : 0)) * q; y = j * q;
       if (o.kind === 'diamond') { poly(g, [[x, y - q * 0.16], [x + q * 0.16, y], [x, y + q * 0.16], [x - q * 0.16, y]], dk); ell(g, x, y, q * 0.04, q * 0.04, lt); continue; }
-      ell(g, x, y + q * 0.1, q * 0.2, q * 0.19, dk); ell(g, x, y - q * 0.14, q * 0.12, q * 0.11, dk);                 // the museum's figure: a big circle, a small one, and two leaves
-      ell(g, x - q * 0.3, y + q * 0.02, q * 0.05, q * 0.15, dk, 0.5); ell(g, x + q * 0.3, y + q * 0.02, q * 0.05, q * 0.15, dk, -0.5); ell(g, x, y - q * 0.34, q * 0.025, q * 0.06, dk);
+      sprig(g, x, y, q * (o.net ? 0.62 : 0.86), dk);
+      if (o.net) { g.strokeStyle = dk; g.lineWidth = q * 0.035; [-1, 1].forEach(function (s) { g.beginPath(); g.moveTo(x, y - q); g.bezierCurveTo(x, y - q * 0.5, x + s * q / 2, y - q * 0.5, x + s * q / 2, y); g.stroke(); }); }      // the net: the top half of a pointed oval round each figure; the row below draws the rest
     }
   };
   PAINT.exit = function (g, w, h, r, o) {
@@ -295,8 +306,8 @@
     view2: { k: 'view', o: {}, s: 302, w: 1.4, h: 1.8, frame: 'none' },
     pane: { k: 'pane', o: {}, s: 303, w: 0.7, h: 0.9, frame: 'none' },
     skylight: { k: 'skylight', o: {}, s: 304, w: 1.0, h: 1.0, frame: 'none' },
-    damask: { k: 'paper', o: { n: 4 }, s: 305, w: 1, h: 1, frame: 'none', tile: 1 },
-    ogee: { k: 'paper', o: { n: 2, a: 0.1 }, s: 306, w: 1, h: 1, frame: 'none', tile: 1 },
+    damask: { k: 'paper', o: { n: 4, a: 0.12 }, s: 305, w: 1, h: 1, frame: 'none', tile: 1 },
+    ogee: { k: 'paper', o: { n: 2, a: 0.12, net: 1 }, s: 306, w: 1, h: 1, frame: 'none', tile: 1 },
     stripe: { k: 'paper', o: { kind: 'stripe', n: 5, a: 0.07 }, s: 307, w: 1, h: 1, frame: 'none', tile: 1 },
     diamond2: { k: 'paper', o: { kind: 'diamond', n: 6, a: 0.13 }, s: 308, w: 1, h: 1, frame: 'none', tile: 1 },
     walltile: { k: 'paper', o: { kind: 'tile', n: 5 }, s: 309, w: 1, h: 1, frame: 'none', tile: 1 },
@@ -351,6 +362,7 @@
     while ((h = lay(w)) > w * 1.25 && w < 2048) w *= 2;
     this.w = w; this.h = Math.ceil(h / 4) * 4;
     var c = this.canvas = document.createElement('canvas'); c.width = this.w; c.height = this.h; var g = c.getContext('2d'); g.fillStyle = '#c9bda6'; g.fillRect(0, 0, c.width, c.height);      // bare linen until it is painted
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, 16, 16);                          // whiteAt(): every plain wall, ceiling and frame in the room takes its colour through this patch, so it must be white
     var t = this.texture = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter;
     return this;
   };
