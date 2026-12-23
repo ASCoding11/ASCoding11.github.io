@@ -198,6 +198,12 @@
   };
 
   function setState(p, s) { p.state = s; p.st = 0; }
+  // what the street hears of it (traffic, people, patrol): at most twice a second for each kind
+  var crimeT = {};
+  function crime(p, kind, victim, loud) {
+    var t = RP.G.time; if (t >= (crimeT[kind] || 0) - 0.5 && t < (crimeT[kind] || 0)) return; crimeT[kind] = t + 0.5;
+    RP.emit('crime', { kind: kind, pos: p.pos.clone(), by: p, victim: victim || null, loud: loud });
+  }
   P.setState = setState;
 
   // ---- ground
@@ -735,7 +741,7 @@
     if (d.pump) { RP.after(0.2, function () { RP.Audio.mech('pump', p.pos); if (p.cur === d.id) casing(p, d, p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
     if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); RP.after(0.55, function () { if (p.cur === d.id) casing(p, d, p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
     if (inv.mag === 0 && inv.reserve > 0) RP.after(d.pellets ? 0.45 : 0.25, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
-    RP.emit('shot', p);
+    RP.emit('shot', p); crime(p, 'shot', res && res.ent, d.taser ? 9 : d.suppressed ? 18 : 80);
   }
   // an empty case out of the port, to the right and up
   var _ej = new T.Vector3(), _er = new T.Vector3();
@@ -808,7 +814,7 @@
   function nearestEnemy(p, r, cone) {
     var best = null, bd = r, f = fwdOf(p.yaw);
     RP.G.guards.forEach(function (g) {
-      if (!g.alive) return; var to = g.pos.clone().sub(p.pos); to.y = 0; var d = to.length(); if (d > bd) return;
+      if (!g.alive || g.out) return; var to = g.pos.clone().sub(p.pos); to.y = 0; var d = to.length(); if (d > bd) return;
       if (Math.acos(M.clamp(to.normalize().dot(f), -1, 1)) > cone * D2R / 2) return;
       bd = d; best = g;
     });
@@ -825,7 +831,7 @@
     if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
       var bonus = p.counterT > 0 && p.countered ? 2 : 1;
       var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus, { knock: m.knock * bonus, blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
-      if (e) { m.hit = true; RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = 0.05; RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
+      if (e) { m.hit = true; crime(p, 'assault', e, 10); RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = 0.05; RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
     }
     if (m.t >= m.def.dur) {
       var q = m.queued; p.melee = null; p.actor.strikeAt = null;
