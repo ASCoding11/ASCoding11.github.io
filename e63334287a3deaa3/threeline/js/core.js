@@ -14,21 +14,7 @@
   TL.TUNING = {
     gravity: 22, stepUp: 0.45, radius: 0.32, sens: 0.0023,
     camFov: 62,
-    foot: { sneak: 1.7, walk: 2.6, run: 4.9, accel: 11, decel: 14, turn: 10, jump: 5.4 },
-    // the Kettle: a tonne and a half of boiler. Slow to start, slower to stop, and nothing on two legs stops it
-    kettle: { walk: 2.4, run: 4.4, charge: 11.5, accel: 5.5, decel: 8, turn: 5.2, hp: 300, radius: 0.62, jump: 7.5,
-      punch: 60, slam: 80, slamR: 6.5, rivet: 14, rivetRate: 9, steamRegen: 7, boil: 45, boilR: 8, chargeCost: 14, hookLen: 26 },
-    // Kittiwake: flies
-    fly: { run: 6.6, sprint: 9.5, accel: 26, hover: 15, hoverAim: 9, rise: 11, sink: 13, hoverK: 3.4,
-      cruise: 46, boost: 88, dive: 118, ramp: 1.7,       // m/s, and the seconds from cruise to full boost
-      turn: 2.5, turnFast: 1.65,                         // rad/s the flight path can turn, slow and at full speed
-      strafe: 16, roll: 0.95, brake: 2.6,
-      dash: 34, dashT: 0.42, dashCool: 0.75, radius: 0.5, hp: 240, regenDelay: 4.5, regen: 22,
-      bolt: 13, boltSpeed: 210, boltRate: 6.6, heavy: 46, heavyT: 0.75,
-      sprat: 34, spratMax: 12, spratCool: 5.5, spratRange: 260,
-      beamDps: 190, beamT: 2.6, beamWind: 0.75, beamCost: 1, beamLen: 420,
-      punch: 55, lunge: 17, slam: 90, slamR: 9, charge: 3, chargeRegen: 0.045, stormT: 12 },
-    noise: { sneak: 1.4, walk: 5, run: 12 }
+    foot: { walk: 2.6, run: 4.9 }
   };
 
   // ------------------------------------------------------------------ settings (this browser only)
@@ -40,9 +26,9 @@
   TL.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   TL.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, livery, cpc + cp: the chapter in hand and its last save point }
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, cpc + cp: the chapter in hand and its last save point }
   var GKEY = 'threeline:save';
-  TL.save = { v: 1, ch: 1, done: {}, best: {}, livery: 0, cpc: 0, cp: 0 };
+  TL.save = { v: 1, ch: 1, done: {}, best: {}, cpc: 0, cp: 0 };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in TL.save) if (g[k] != null && typeof g[k] === typeof TL.save[k]) TL.save[k] = g[k]; } } catch (e) {}
   TL.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(TL.save)); } catch (e) {} };
 

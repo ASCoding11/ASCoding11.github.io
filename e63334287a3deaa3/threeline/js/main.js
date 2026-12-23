@@ -37,11 +37,11 @@
   }
   function step(dt) {
     var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
-    if (TL.Combat) TL.Combat.step(dt); if (TL.Foes) TL.Foes.stepLoose(dt); if (TL.Rag) { TL.Rag.keep(); TL.Rag.update(dt); } stepScripts(dt); if (L.step) L.step(dt);
+    if (TL.Kit) TL.Kit.step(dt); if (TL.Foes) TL.Foes.stepLoose(dt); if (TL.Rag) { TL.Rag.keep(); TL.Rag.update(dt); } stepScripts(dt); if (L.step) L.step(dt);
   }
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
-    var L = G.level, P = G.player, l = G.actors, i; if (TL.Rag) TL.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real);
+    var L = G.level, P = G.player, l = G.actors, i; if (TL.Rag) TL.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (TL.Kit) TL.Kit.frame(dt); if (L.draw) L.draw(dt, real);
     if (P) { TL.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 9 ? 84 : 40); } if (TL.Water) TL.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); TL.FX.update(dt, real); if (TL.storyFrame) TL.storyFrame(G.paused ? 0 : real); if (TL.Audio) TL.Audio.frame(real); if (TL.Hud) TL.Hud.frame(real, dt); R.draw(real);
   }
   H.step = step; H.tick = tick; H.advance = function (s) { for (var t = 0; t < s - 1e-6; t += 1 / 60) { TL.In.update(1 / 60); tick(1 / 60); } };
@@ -50,12 +50,12 @@
   // ------------------------------------------------------------------ levels
   H.clear = function () {
     var L = G.level; G.running = false; TL.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); L.root.traverse(function (o) { if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }); }
-    G.level = null; if (TL.Combat) TL.Combat.clear(); if (TL.Foes) TL.Foes.clearLoose(); TL.FX.clear(); if (TL.Water) TL.Water.clear(); R.setVolume(null); TL.Cam.cine = null; TL.Cam.camMode = null; TL.Cam.trauma = 0; TL.Cam.sideK = null; TL.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (TL.Audio) TL.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0; if (TL.Use) TL.Use.clear();
+    G.level = null; if (TL.Foes) TL.Foes.clearLoose(); if (TL.Kit) TL.Kit.clear(); if (TL.Street) TL.Street.clear(); TL.City.clear(); TL.FX.clear(); if (TL.Water) TL.Water.clear(); R.setVolume(null); TL.Cam.cine = null; TL.Cam.camMode = null; TL.Cam.trauma = 0; TL.Cam.sideK = null; TL.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (TL.Audio) TL.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0;
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
   H.start = function (L, opts, prog) {
     prog = prog || function () {}; G.paused = true; H.clear(); G.level = L; L.opts = opts || {}; L.root = new T.Group(); R.scene.add(L.root); var a = 0, b = 0, c = 0, say = function () { prog(.05 + .4 * a + .2 * b + .25 * c); };
-    return Promise.all([TL.Chars.load(L.people || [], function (x) { a = x; say(); }), TL.Props && TL.Props.load ? TL.Props.load(L.props || [], function (x) { b = x; say(); }) : null, L.assets ? L.assets(function (x) { c = x; say(); }) : null]).then(function () { a = b = c = 1; say(); return pause(); })
+    return Promise.all([TL.Chars.load(L.people || [], function (x) { a = x; say(); }), null, L.assets ? L.assets(function (x) { c = x; say(); }) : null]).then(function () { a = b = c = 1; say(); return pause(); })
       .then(function () { R.setAtmos(L.atmos || 'home'); TL.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { if (L.water) TL.Water.build(L.water); if (L.begin) L.begin(L); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; TL.In.reset(); draw(1, 1 / 60, 1 / 60); R.warm(); prog(1); return pause(); })
       .then(function () { G.running = true; G.paused = false; H.go(); TL.emit('begin', L); return L; });
   };

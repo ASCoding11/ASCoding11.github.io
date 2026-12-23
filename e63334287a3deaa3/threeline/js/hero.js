@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var T = THREE, M = TL.M, G = TL.G, W = TL.W, Cam = TL.Cam, V3 = T.Vector3, Q4 = T.Quaternion, UP = new V3(0, 1, 0), v0 = new V3(), v1 = new V3(), v2 = new V3(), v3 = new V3(), q0 = new Q4(), q1 = new Q4(), q2 = new Q4(), m4 = new T.Matrix4(), HPI = Math.PI / 2;
-  var LAY = ['down', 'low', 'up', 'downM', 'upM', 'rise', 'fall', 'fall2', 'dive', 'tuck', 'layout', 'twist', 'zip', 'crawlA', 'crawlB', 'perch', 'crouch', 'kite'];
+  var LAY = ['down', 'low', 'up', 'downM', 'upM', 'rise', 'fall', 'fall2', 'dive', 'tuck', 'layout', 'twist', 'zip', 'crawlA', 'crawlB', 'perch', 'crouch', 'kite', 'swingKick', 'pull', 'cast', 'hold', 'slam', 'slamUp', 'sat'];
   // how each of them carries it: which shapes, how they spin on a good kick, how hard they lean
   var WAY = { marlow: { down: 'downM', low: 'downM', up: 'upM', spins: ['none', 'none', 'half'], lean: .35, stiff: 5, fall: 'fall' }, dez: { down: 'down', low: 'low', up: 'up', spins: ['back', 'twist', 'front', 'layout'], lean: .62, stiff: 9, fall: 'fall2' }, pip: { down: 'down', low: 'low', up: 'up', spins: ['front', 'none', 'twist'], lean: .5, stiff: 7, fall: 'fall' } };
   function basis(out, fwd, up) { v3.crossVectors(up, fwd); if (v3.lengthSq() < 1e-6) v3.set(1, 0, 0); v3.normalize(); v2.crossVectors(fwd, v3).normalize(); return out.setFromRotationMatrix(m4.makeBasis(v3, v2, v2.clone().crossVectors(v3, v2).normalize())); }
@@ -33,7 +33,7 @@
     // ---------------------------------------------------------------- hands on the controls
     function controls() {
       var In = TL.In, c = b.ctl, ok = !H.frozen && !H.dead && !G.cine, mx = ok ? In.move.x : 0, my = ok ? In.move.y : 0, s = Math.sin(Cam.yaw), q = Math.cos(Cam.yaw); if (H.auto) { H.auto(c); return; } c.x = s * my - q * mx; c.z = q * my + s * mx; c.look.copy(Cam.fwd); c.line = ok && In.down('sprint'); c.dive = ok && In.down('crouch') && b.mode !== 'wall'; if (b.mode === 'wall') { if (ok && In.pressed('crouch')) { b.v.set(b.n.x * 3, 0, b.n.z * 3); b.mode = 'air'; b.wait = .25; } }
-      if (ok && In.pressed('jump')) c.jump = true; if (ok && In.pressed('zip')) c.zip = true; if (ok && In.pressed('trick')) H.trickNow(); if (H.fight && ok) H.fight(In);
+      if (ok && In.pressed('jump')) c.jump = true; if (ok && In.pressed('zip')) c.zip = true; if (ok && In.pressed('trick')) H.trickNow(); b.kite = who === 'pip' && ok && In.down('jump') && b.mode === 'air' && b.airT > .22 && b.v.y < 3 && !b.diving && !b.act; if (H.fight && ok) H.fight(In);
     }
     H.step = function (dt) { if (H.player) { if (!TL.In) return; controls(); } else if (H.brain) H.brain(dt); lastLand += dt; H.modeT = (H.modeT || 0) + dt; if (H.stepFight) H.stepFight(dt); b.step(dt); if (b.mode !== 'air') b.ctl.jump = false; H.flow = Math.max(0, H.flow - dt * .025); if (H.player) { H.height = b.c.y - (W.hf ? W.terrainH(b.c.x, b.c.z) : 0); if (TL.In.pressed('jump') && b.mode === 'air' && !b.ctl.jump) b.ctl.jump = false; } };
 
@@ -72,6 +72,6 @@
       if (H.player) { var turn = md === 'swing' || md === 'air' ? M.clamp(M.wrap(Math.atan2(b.v.x, b.v.z) - (H._yv == null ? yaw : H._yv)) / Math.max(dt, .001) * .06, -.12, .12) : 0; H._yv = Math.atan2(b.v.x, b.v.z); H.bank = md === 'wall' && b.run ? M.clamp((b.n.x * Cam.right.x + b.n.z * Cam.right.z) * -.14, -.14, .14) : turn; if (!H.camMode) Cam.mode = md === 'ground' ? H.inFight ? 'fight' : 'ground' : md === 'swing' ? 'swing' : md === 'zip' ? 'zip' : md === 'wall' ? b.run ? 'wall' : 'crawl' : b.diving ? 'dive' : H.inFight ? 'fight' : 'air'; else Cam.mode = H.camMode; TL.R.speed = M.damp(TL.R.speed, M.sat((sp - 22) / 26) * (TL.settings.shake ? 1 : .3), 4, dt); }
     };
     actor.onStep = function (s, at, sp) { if (b.mode !== 'ground' && b.mode !== 'wall' || G.cine && !H.player) return; snd('step', .08 + Math.min(.22, sp * .03), M.rnd(.9, 1.1)); };
-    H.dispose = function () { lineM.dispose(); lineZ.dispose(); actor.dispose(); }; return H;
+    if (TL.Fight) TL.Fight(H); H.dispose = function () { if (H.endFight) H.endFight(); lineM.dispose(); lineZ.dispose(); actor.dispose(); }; return H;
   };
 })();

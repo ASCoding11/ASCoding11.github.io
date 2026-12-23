@@ -64,12 +64,18 @@
     }
     // -------------------------------------------------------------------- one step
     b.step = function (dt) {
-      var c = b.ctl, m = Math.hypot(c.x, c.z), sp, s; b.pc.copy(b.c); b.t += dt; b.wait -= dt; b.stun = Math.max(0, (b.stun || 0) - dt); if (b.mode !== 'ground') b.airT += dt; else b.airT = 0; if (b.held) return after(dt);
+      var c = b.ctl, m = Math.hypot(c.x, c.z), sp, s; b.pc.copy(b.c); b.t += dt; b.wait -= dt; b.stun = Math.max(0, (b.stun || 0) - dt); if (b.mode !== 'ground') b.airT += dt; else b.airT = 0; if (b.held) return after(dt); if (b.act) { b.act(dt); actMove(dt); return after(dt); }
       if (c.zip && b.mode !== 'zip') { c.zip = false; var z = TL.Lines.zipAt(b.c, c.look, K.reach * 1.05); if (z) { b.drop(); b.zipTo = z; b.zipV = Math.max(18, b.v.length()); set('zip'); b.ev('zip', z); } else b.ev('miss'); }
       if (b.mode === 'ground') ground(dt, c, m); else if (b.mode === 'air') air(dt, c, m); else if (b.mode === 'swing') swing(dt, c, m); else if (b.mode === 'zip') zip(dt, c); else wall(dt, c, m);
       after(dt);
     };
     function after(dt) { b.p.set(b.c.x, b.c.y - HALF, b.c.z); var s = hspeed(); if (b.mode === 'wall') b.yaw = b.run ? M.dampAngle(b.yaw, Math.atan2(b.v.x, b.v.z), 14, dt) : M.dampAngle(b.yaw, Math.atan2(-b.n.x, -b.n.z), 14, dt); else if (b.face != null) b.yaw = M.dampAngle(b.yaw, b.face, 14, dt); else if (s > .6) b.yaw = M.dampAngle(b.yaw, Math.atan2(b.v.x, b.v.z), b.mode === 'ground' ? 13 : 7, dt); }
+    // a blow, a dodge, being knocked about: something else says how fast (b.act = function (dt) that sets b.v), this only keeps it out of the walls
+    function actMove(dt) {
+      if (b.mode === 'swing' || b.mode === 'zip' || b.mode === 'wall') { b.drop(); b.zipTo = null; set('air'); }
+      if (b.mode === 'ground' && b.v.y <= .5) { b.p.set(b.c.x, b.c.y - HALF, b.c.z); var y0 = b.p.y; W.move(b.p, b.v.x * dt, b.v.z * dt, .34, 1.7, .5); b.c.x = b.p.x; b.c.z = b.p.z; var g = W.ground(b.c.x, b.c.z, y0, .55); if (g.y < y0 - .55) { b.v.y = 0; set('air'); } else { b.floor = g.y; b.gbox = g.box; b.c.y = g.y + HALF; b.v.y = 0; } return; }
+      if (b.mode === 'ground') { set('air'); b.coyote = 0; } var n = Math.max(1, Math.ceil(b.v.length() * dt / .4)), i; for (i = 0; i < n; i++) { var y1 = b.c.y - HALF; b.c.addScaledVector(b.v, dt / n); W.touch(b.c, R, hit); if (hit.n) { var vn = b.v.x * hit.x + b.v.y * hit.y + b.v.z * hit.z; if (vn < 0 && hit.y < .6) { b.v.x -= hit.x * vn; b.v.y -= hit.y * vn; b.v.z -= hit.z * vn; } } if (b.v.y <= 0) { g = W.floor(b.c.x, y1 + .3, b.c.z, fl); if (b.c.y - HALF <= g.y && y1 >= g.y - .5) { b.floor = g.y; b.gbox = g.box; b.fallV = -b.v.y; b.c.y = g.y + HALF; b.v.y = 0; set('ground'); b.ev('land', 3, false); return; } } }
+    }
     function ground(dt, c, m) {
       var top = (c.line ? K.sprint : K.run) * (b.slow || 1); if (b.stun > 0) top = 0; var s = hspeed(), k = s > top ? 7 : m > .1 ? K.accel : 34; if (b.rollT > 0) { b.rollT -= dt; k = 3; } var dx = c.x * top - b.v.x, dz = c.z * top - b.v.z, d = Math.hypot(dx, dz), a = Math.min(d, k * dt); if (d > 1e-5) { b.v.x += dx / d * a; b.v.z += dz / d * a; }
       b.p.set(b.c.x, b.c.y - HALF, b.c.z); var y0 = b.p.y; W.move(b.p, b.v.x * dt, b.v.z * dt, .34, 1.7, .5); var blk = W.lastHit.box, nx = W.lastHit.nx, nz = W.lastHit.nz; b.c.x = b.p.x; b.c.z = b.p.z;

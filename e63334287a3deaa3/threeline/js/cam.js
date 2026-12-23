@@ -15,6 +15,8 @@
   C.snap = function (yaw, pitch) { if (yaw != null) C.yaw = yaw; if (pitch != null) C.pitch = pitch; hold = 1; roll = 0; C.dirs(); };
   C.dirs = function () { var c = Math.cos(C.pitch); C.fwd.set(Math.sin(C.yaw) * c, Math.sin(C.pitch), Math.cos(C.yaw) * c); C.right.set(-Math.cos(C.yaw), 0, Math.sin(C.yaw)); C.up.crossVectors(C.right, C.fwd); };
   C.turn = function (l) { if (!C.free) return; if (Math.abs(l.x) + Math.abs(l.y) > .0006) C.idle = 0; C.yaw = M.wrap(C.yaw - l.x * C.look); C.pitch = M.clamp(C.pitch - l.y * C.look, -1.4, 1.3); C.dirs(); };
+  // from one person to another: the picture glides instead of jumping
+  var gT = 0, gP = new V3(), gQ = new T.Quaternion(); C.glide = function () { gT = .45; gP.copy(R.camera.position); gQ.copy(R.camera.quaternion); };
   C.frame = function (dt, P) {
     var cam = R.camera, mo = MODE[C.mode] || MODE.ground, k = hold ? 1 : 1 - Math.exp(-dt * 3.4), n; for (n in cur) cur[n] += (mo[n] - cur[n]) * k; C.idle += dt; vel.lerp(P.v, hold ? 1 : 1 - Math.exp(-dt * 5)); var sp = vel.length(), hs = Math.hypot(vel.x, vel.z), fast = M.sat((sp - 9) / 34), inAir = C.mode === 'swing' || C.mode === 'air' || C.mode === 'dive' || C.mode === 'zip' || C.mode === 'wall';
     // left alone it comes round behind the flight and tips with it: down the hill of a dive, up toward the top of an arc
@@ -28,6 +30,7 @@
     eul.set(C.pitch + kp.x + nx * (.11 * s + .004 * fast * sh()), C.yaw + Math.PI + ky.x + ny * (.11 * s + .004 * fast * sh()), roll); camQ.setFromEuler(eul); var fov = cur.fov + fast * 13 * (TL.settings.shake ? 1 : .4) + kf.x;
     if (C.cine) { var c = C.cine, cp = typeof c.pos === 'function' ? c.pos(c) : c.pos, ca = typeof c.at === 'function' ? c.at(c) : c.at; m4.lookAt(cp, ca, UP); q.setFromRotationMatrix(m4); if (c.roll) q.multiply(q2.setFromAxisAngle(tmp.set(0, 0, 1), c.roll)); cinK = c.cut || hold ? 1 : Math.min(1, cinK + dt / (c.ease || .8)); var u = M.smooth(cinK); cam.position.lerpVectors(C.pos, cp, u); cam.quaternion.slerpQuaternions(camQ, q, u); fov = M.lerp(fov, c.fov || 45, u); cinP.copy(cp); cinQ.copy(q); cinF = c.fov || 45; C.cutOut = c.cutOut; }
     else if (cinK > 0 && !C.cutOut) { cinK = Math.max(0, cinK - dt / .7); u = M.smooth(cinK); cam.position.lerpVectors(C.pos, cinP, u); cam.quaternion.slerpQuaternions(camQ, cinQ, u); fov = M.lerp(fov, cinF, u); } else { cinK = 0; cam.position.copy(C.pos); cam.quaternion.copy(camQ); }
+    if (gT > 0) { gT -= dt; var gu = M.smooth(Math.max(0, gT) / .45); cam.position.lerp(gP, gu); cam.quaternion.slerp(gQ, gu); }
     var a = cam.aspect; if (a < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.4, 1.05 / a)) * 180 / Math.PI); if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); hold = 0;
   };
   C.dirs();
