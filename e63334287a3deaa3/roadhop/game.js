@@ -38,7 +38,17 @@
     var tries = 0; while (sv.mis.length < 3 && tries++ < 40) { var best = null, bt = 99; ORDER.forEach(function (k, i) { var t = sv.done[k] || 0; if (t >= MIS[k][1].length || sv.mis.some(function (m) { return m.k === k; })) return; if (t + i / 100 < bt) { bt = t + i / 100; best = k; } }); if (!best) break; sv.mis.push({ k: best, t: sv.done[best] || 0, p: 0 }); }
   }
   var sv = load(); if (sv.set.gfx === null) sv.set.gfx = TOUCH ? 0 : 1; fillMis();
-  function save() { try { localStorage.setItem('roadhop:save', JSON.stringify(sv)); } catch (e) {} }
+  // "Unlock everything", for the owners' tests, only while the game is a preview: every character, and a choice of world.
+  // While it is on nothing is saved or put on the ranking, so turning it off gives back the real save untouched.
+  // roadhop:tester holds { w: world or -1, ch }.
+  var TR = null; if (window.RH_PREVIEW) try { TR = JSON.parse(localStorage.getItem('roadhop:tester')); } catch (e) {}
+  function unlockAll() { sv.own = LIST.map(function (c) { return c.id; }); if (sv.own.indexOf(TR.ch) >= 0) sv.ch = TR.ch; if (!(TR.w >= 0 && TR.w < 5)) TR.w = -1; }
+  function keepTR() { try { if (TR) localStorage.setItem('roadhop:tester', JSON.stringify({ w: TR.w, ch: sv.ch })); else localStorage.removeItem('roadhop:tester'); } catch (e) {} }
+  function setTR(on) { TR = on ? { w: -1, ch: sv.ch } : null; if (on) unlockAll(); else { var o = load(); for (var k in o) sv[k] = o[k]; if (sv.set.gfx === null) sv.set.gfx = TOUCH ? 0 : 1; fillMis(); } keepTR(); }
+  function home() { return TR && TR.w >= 0 ? TR.w : CAST.by(sv.ch).start || 0; }
+  function anyWorld() { return TR && TR.w >= 0 ? TR.w : Math.floor(Math.random() * 5); }
+  if (TR) unlockAll();
+  function save() { if (TR) { keepTR(); return; } try { localStorage.setItem('roadhop:save', JSON.stringify(sv)); } catch (e) {} }
 
   // ---------------- State ----------------
   var V = new window.RHView($('cv')), G = { mode: 'menu', Rn: null, me: null, acts: [], bots: [], ghost: null, paused: false, over: 0, acc: 0, menu: 1, day: 0, duo: null, res: false, lvl: 1, spec: null };
@@ -61,14 +71,14 @@
   }
   function mine(p, ch) { p.ev = []; var a = actFor(p, ch == null ? chIdx() : ch); a.me = 1; return a; }
   function startMenu() {
-    G.mode = 'menu'; document.body.classList.add('menu'); document.body.classList.remove('playing'); fresh({ seed: (Math.random() * 4294967296) >>> 0, world: CAST.by(sv.ch).start || 0 }); G.me = G.Rn.ps[0]; mine(G.me); G.me.dir = 2; G.acts[0].rot = Math.PI; G.menu = 1; G.snap = 1; markBest(); drawMenu(); G.Rn.i = Math.floor(Math.random() * 3000);
+    G.mode = 'menu'; document.body.classList.add('menu'); document.body.classList.remove('playing'); fresh({ seed: (Math.random() * 4294967296) >>> 0, world: home() }); G.me = G.Rn.ps[0]; mine(G.me); G.me.dir = 2; G.acts[0].rot = Math.PI; G.menu = 1; G.snap = 1; markBest(); drawMenu(); G.Rn.i = Math.floor(Math.random() * 3000);
   }
   function markBest() { if (sv.best > 5) V.setMarkers([{ row: sv.best, label: T('Your best {n}', { n: sv.best }), color: '#0d6b52' }]); }
   function play() {
     document.body.classList.remove('menu'); document.body.classList.add('playing'); S.boot(); S.music(G.Rn.C.lane(0).w); hud(true); G.misCur = {};
     if (sv.runs < 3 && (G.mode === 'endless' || G.mode === 'daily')) hint(TOUCH ? T('Tap to hop. Swipe to go another way.') : T('Hop with the arrow keys or WASD'));
   }
-  function startEndless() { if (G.mode === 'menu' && G.Rn && !G.over && G.me.hops === 0) { G.mode = 'endless'; G.me.dir = 0; } else { fresh({ seed: (Math.random() * 4294967296) >>> 0, world: CAST.by(sv.ch).start || 0 }); G.mode = 'endless'; G.me = G.Rn.ps[0]; mine(G.me); markBest(); G.snap = 1; G.menu = 0; } play(); }
+  function startEndless() { if (G.mode === 'menu' && G.Rn && !G.over && G.me.hops === 0) { G.mode = 'endless'; G.me.dir = 0; } else { fresh({ seed: (Math.random() * 4294967296) >>> 0, world: home() }); G.mode = 'endless'; G.me = G.Rn.ps[0]; mine(G.me); markBest(); G.snap = 1; G.menu = 0; } play(); }
   function dayOpts(d) { var n = Math.floor(Date.UTC(Math.floor(d / 10000), Math.floor(d / 100) % 100 - 1, d % 100) / 864e5); return { seed: R.hash('road-rascals-' + d), world: n % 5 }; }
   // The ranking is read again when it is over half a minute old, so the next go chases today's best as it is now.
   function startDaily() {
@@ -84,13 +94,13 @@
   var BOTN = ['Biscuit', 'Mop', 'Snap', 'Gus', 'Zest', 'Bernard', 'Quill', 'Truffle', 'Tofu', 'Dame Dot', 'Crumb', 'Clementine'];
   function botList(n, seed, not) { var r = R.rng(seed), a = [], out = []; BOTN.forEach(function (b) { if (b !== not) a.push(b); }); while (out.length < n) { var b = a.splice(Math.floor(r() * a.length), 1)[0], i = 0; LIST.forEach(function (c, k) { if (c.n === b) i = k; }); out.push(['b' + out.length, b, i]); } return out; }
   function startRound(mode, lvl) {       // you and five bots
-    sv.mode = mode; sv.lvl = lvl; G.lvl = lvl; save(); var seed = (Math.random() * 4294967296) >>> 0, w = Math.floor(Math.random() * 5);
+    sv.mode = mode; sv.lvl = lvl; G.lvl = lvl; save(); var seed = (Math.random() * 4294967296) >>> 0, w = anyWorld();
     fresh({ seed: seed, world: w, mode: mode, n: 6, finish: mode === 'race' ? 60 : 0, one: mode === 'race', shoves: mode === 'stand' }); G.mode = mode; G.me = G.Rn.ps[0]; mine(G.me); G.me.nm = T('You');
     botList(5, seed, CAST.by(sv.ch).n).forEach(function (b, i) { var p = G.Rn.ps[i + 1]; p.nm = b[1]; p.ch = b[2]; p.ev = []; actFor(p, b[2]); var bt = R.newBot(seed + i, R.clamp([0.12, 0.45, 0.82][lvl] + (i - 2) * 0.07, 0, 1)); bt.next = 3 + Math.random() * 0.3; G.bots.push([p, bt]); });
     G.count = 3; G.go = 3; G.snap = 1; G.menu = 0; play();
   }
   function startDuo(again) {
-    if (!again) G.duo = [0, 0]; var seed = (Math.random() * 4294967296) >>> 0; fresh({ seed: seed, world: Math.floor(Math.random() * 5), mode: 'stand', n: 2, shoves: true }); G.Rn.tow = 1; G.mode = 'duo'; G.me = G.Rn.ps[0]; var c2 = chIdx() === 1 ? 2 : 1;
+    if (!again) G.duo = [0, 0]; var seed = (Math.random() * 4294967296) >>> 0; fresh({ seed: seed, world: anyWorld(), mode: 'stand', n: 2, shoves: true }); G.Rn.tow = 1; G.mode = 'duo'; G.me = G.Rn.ps[0]; var c2 = chIdx() === 1 ? 2 : 1;
     [chIdx(), c2].forEach(function (c, i) { var p = G.Rn.ps[i]; p.nm = T('Player {n}', { n: i + 1 }); p.ch = c; p.x = i ? 1 : -1; mine(p, c); }); G.count = 3; G.go = 3; G.snap = 1; G.menu = 0; play();
   }
 
@@ -270,9 +280,15 @@
   }
   function drawRank() { var r = G.rank, e = $('dayRank'); if (!r || r.day !== N.day()) { e.innerHTML = '<li class="e">' + (G.rankErr ? 'Can’t reach the ranking right now.' : 'Loading…') + '</li>'; return; } e.innerHTML = r.list.length ? r.list.slice(0, 6).map(function (q, i) { return '<li' + (q.me ? ' class="me"' : '') + '><b>' + (i + 1) + '</b><img alt="" src="' + V.face(q.ch) + '"><span data-noi18n>' + esc(q.n) + '</span><b>' + q.s + '</b></li>'; }).join('') : '<li class="e">Nobody has played today’s course yet. Be first.</li>'; }
   function loadRank() { var d = N.day(); if (TEST && !window.__rhNet) return Promise.resolve(); return N.listDay(d, function (rp) { return R.verify(dayOpts(d), rp); }).then(function (r) { r.day = d; r.at = Date.now(); G.rank = r; G.rankErr = 0; drawRank(); }, function () { G.rankErr = 1; drawRank(); }); }
-  function postDay() { if ((TEST && !window.__rhNet) || !sv.day || sv.day.s < 1 || sv.day.rp.length > 19000) return; var d = sv.day; N.postDay(d.d, { n: myName(), s: d.s, ch: chIdx(), rp: d.rp }).then(function () { d.sent = 1; save(); return loadRank(); }).then(function () { if (!G.res || G.mode !== 'daily' || !G.rank) return; var at = -1; G.rank.list.forEach(function (e, i) { if (e.me) at = i; }); if (at >= 0) $('resBits').insertAdjacentHTML('beforeend', '<div class="good">' + esc(T('{p} of {n} on today’s ranking', { p: ord(at + 1), n: G.rank.all })) + '</div>'); }).catch(function () {}); }
+  function postDay() { if (TR || (TEST && !window.__rhNet) || !sv.day || sv.day.s < 1 || sv.day.rp.length > 19000) return; var d = sv.day; N.postDay(d.d, { n: myName(), s: d.s, ch: chIdx(), rp: d.rp }).then(function () { d.sent = 1; save(); return loadRank(); }).then(function () { if (!G.res || G.mode !== 'daily' || !G.rank) return; var at = -1; G.rank.list.forEach(function (e, i) { if (e.me) at = i; }); if (at >= 0) $('resBits').insertAdjacentHTML('beforeend', '<div class="good">' + esc(T('{p} of {n} on today’s ranking', { p: ord(at + 1), n: G.rank.all })) + '</div>'); }).catch(function () {}); }
   var look = 'basil';
+  function testBar() {
+    if (!window.RH_PREVIEW) return; var e = $('testBar'); if (!e) { e = document.createElement('div'); e.id = 'testBar'; $('castPick').parentNode.insertBefore(e, $('castPick'));
+      e.onclick = function (ev) { var q = ev.target.closest('button'); if (!q) return; S.boot(); S.ui(); if (q.dataset.on) setTR(!TR); else { TR.w = +q.dataset.w; keepTR(); } look = sv.ch; hud(true); segs(); S.set(!!sv.set.fx, !!sv.set.mu); document.body.classList.toggle('muted', !sv.set.fx && !sv.set.mu); if (G.mode === 'menu' && !N.on) startMenu(); drawCast(); }; }
+    e.innerHTML = '<div><b>Unlock everything (testing)</b><button data-on="1" aria-pressed="' + !!TR + '">' + (TR ? 'On' : 'Off') + '</button></div>' + (TR ? '<div class="wd">' + ['Any'].concat(M.WORLDS.map(function (w) { return w.n; })).map(function (n, k) { return '<button data-w="' + (k - 1) + '"' + (TR.w === k - 1 ? ' class="sel"' : '') + '>' + n + '</button>'; }).join('') + '</div><small>Nothing is saved or ranked while this is on.</small>' : '');
+  }
   function drawCast() {
+    testBar();
     var c = CAST.by(look), own = sv.own.indexOf(look) >= 0, i = CAST.idx(look), DEED = { w5: 'Reach all five worlds in solo runs', win10: 'Win 10 rounds', row250: 'Reach row 250 in one run' }, FX = { night: 'Every world at night', rain: 'Rain everywhere', snow: 'Snow everywhere', mono: 'Black and white', disco: 'Disco lights', bloom: 'Leaves flowers', snack: 'Food for traffic', bath: 'Bath toys for traffic', float: 'Floaty hops', spooky: 'Spooky skies', sparkle: 'Gold sparkles', honk: 'Honks', wobble: 'Extra wobble' };
     $('castPick').innerHTML = '<img alt="" src="' + V.face(i) + '"><div><b data-noi18n>' + esc(c.n) + '</b><p>' + esc(T(c.what)) + (c.fx ? ' · ' + esc(T(FX[c.fx])) : c.start ? ' · ' + esc(T('Starts in {w}', { w: M.WORLDS[c.start].n })) : '') + '</p><p>' + esc(T(c.say)) + '</p></div>' + (own ? '<button class="sign yellow btn" id="useCh">Play as this one</button>' : c.deed ? '<button class="sign btn" disabled>' + esc(T(DEED[c.deed])) + '</button>' : '<button class="sign yellow btn" id="buyCh"' + (sv.coins < c.cost ? ' disabled' : '') + '><span class="coin"></span>' + esc(sv.coins < c.cost ? T('{n} more coins', { n: num(c.cost - sv.coins) }) : T('Unlock for {n}', { n: c.cost })) + '</button>');
     if ($('useCh')) $('useCh').onclick = function () { sv.ch = look; save(); S.boot(); S.hop(c.voice, 0); show('ovCast', false); if (G.mode === 'menu' || G.res) { if (N.on) lobby(); else startMenu(); } };

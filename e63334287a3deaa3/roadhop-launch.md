@@ -4,7 +4,7 @@ Road Rascals (`roadhop/`) is an admin-only preview while the owners test it (`wi
 `index.html`). Everything it needs to go public is written here, ready to paste. Nothing in this file is live. Opening it
 is the owners' decision.
 
-1. `roadhop/index.html`: set `window.RH_PREVIEW` to `false` (that also turns on stats.js, the rating and party chat, and
+1. `roadhop/index.html`: set `window.RH_PREVIEW` to `false` (that also removes the "Unlock everything" testing switch, and turns on stats.js, the rating and party chat, and
    makes "Copy invite link" use the home page's `#cr-<code>` address) and swap the robots line for:
 
 ```html
