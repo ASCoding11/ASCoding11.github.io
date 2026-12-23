@@ -1053,6 +1053,19 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
+    // down behind low cover until the top of the head is under its edge (duckTo: the edge, above the feet): the hips sink
+    // first (_legs), then the back bends, the eyes still up
+    var dk = this.duckTo || 0; if (dk) this._dkH = dk;
+    this._dkW = this._snap ? dk ? 1 : 0 : M.approach(this._dkW || 0, dk ? 1 : 0, 5, dt); this._dkP = 0;
+    if (this._dkW > 0.001 && lod < 2 && b.Head && b.spine_01) {
+      b.Head.getWorldPosition(_v); b.spine_01.getWorldPosition(_v2);
+      var over = Math.min(0.42, _v.y + 0.2 * this.hs - this.root.position.y - this._dkH + 0.03) * M.smooth(this._dkW);
+      if (over > 0) {
+        this._dkP = Math.min(0.15, over * 0.6); over -= this._dkP;
+        var dkF = (_v.x - _v2.x) * AXF.x + (_v.z - _v2.z) * AXF.z, dkU = _v.y - _v2.y, dkA = M.clamp(Math.acos(M.clamp((dkU - over) / Math.max(0.1, Math.hypot(dkF, dkU)), -1, 1)) - Math.atan2(dkF, dkU), 0, 0.8);
+        rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, dkA * 0.6)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, dkA * 0.5)); rotWorld(b.Head, _q.setFromAxisAngle(AXL, -dkA * 0.75));
+      }
+    }
     if (lod === 0 || (lod === 1 && RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free);
     this._strikes(dt);
     if (lod < 2) this._hands(dt); else this._handsFar();
@@ -1139,7 +1152,7 @@
     if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
-    drop *= free;
+    drop = (drop - (this._dkP || 0)) * free;
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (!changed) return;
     for (i = 0; i < 2; i++) {
@@ -1291,6 +1304,7 @@
         break;
       case 'blind':
         _mp.copy(S).add(rv(rq, -0.05 * hs, 0.35 * hs, 0.3 * hs, _v));
+        if (this.duckTo) _mp.y = M.clamp(this.root.position.y + this.duckTo + 0.1, _mp.y, S.y + 0.56 * hs);   // over the edge
         gunQ(_mq, rv(rq, 0, 0.05, 1, _v), rv(rq, 0, 1, 0, _v2));
         _me.copy(S).add(rv(rq, -0.3, -0.2, -0.3, _v));
         break;

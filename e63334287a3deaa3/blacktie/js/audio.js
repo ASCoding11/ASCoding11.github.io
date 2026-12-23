@@ -146,6 +146,7 @@
   };
   A.whiz = function (pos) { if (!A.ok) return; var t = ctx.currentTime, d = out(pos, 0.35); noise(d, t, 0.12, 'bandpass', 2600, 4, 0.8, 0.03); };
   A.punch = function (pos, k) { if (!A.ok) return; var t = ctx.currentTime, d = out(pos, 0.9 * (k || 1), 0.1); noise(d, t, 0.06, 'lowpass', 900, 1, 1.2); tone(d, t, 0.09, 140, 60, 'sine', 0.9); noise(d, t, 0.02, 'highpass', 2500, 1, 0.4); };
+  A.glint = function (pos) { if (!A.ok) return; var t = ctx.currentTime, d = out(pos, 0.5, 0.2); tone(d, t, 0.75, 620, 2300, 'sine', 0.1); tone(d, t + 0.1, 0.65, 930, 3450, 'sine', 0.05); };   // a marksman settling on you
   A.thud = function (pos, k) { if (!A.ok) return; var t = ctx.currentTime, d = out(pos, 0.7 * (k || 1), 0.1); tone(d, t, 0.15, 90, 40, 'sine', 1); noise(d, t, 0.12, 'lowpass', 400, 0.7, 0.8); };
   A.step = function (mat, pos, loud) {
     if (!A.ok || !pos || pos.distanceTo(listenerPos) > 40) return;

@@ -89,7 +89,7 @@
   // ------------------------------------------------------------------ set-up
   H.init = function () {
     var e = H.el = {};
-    ['hud', 'cross', 'hitmark', 'dmgDir', 'aware', 'awS1', 'awS2', 'nades', 'tl', 'objective', 'objMark', 'alert', 'card', 'bl', 'minimap', 'stealthTag', 'feed', 'br', 'wName', 'wIcon', 'wAmmo', 'wMag', 'wRes', 'wThrow', 'wThrowI', 'wThrowN', 'wLoad', 'speed', 'prompt', 'subs', 'callout', 'wheel', 'hurt', 'tUse'].forEach(function (id) { e[id] = $(id); });
+    ['hud', 'cross', 'hitmark', 'dmgDir', 'aware', 'heads', 'nades', 'tl', 'objective', 'objMark', 'alert', 'card', 'bl', 'minimap', 'stealthTag', 'feed', 'br', 'wName', 'wIcon', 'wAmmo', 'wMag', 'wRes', 'wThrow', 'wThrowI', 'wThrowN', 'wLoad', 'speed', 'prompt', 'subs', 'callout', 'wheel', 'hurt', 'tUse'].forEach(function (id) { e[id] = $(id); });
     H.mm = e.minimap.getContext('2d');
     window.addEventListener('resize', measure); measure();
     // the hit marker pops (scales in, then fades): white for a hit, gold for a head shot, red for the last one
@@ -353,6 +353,7 @@
       var pr = '';
       if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) pr = keyCap('interact') + esc(H.interact);
+      else if (d.melee && RP.AI.squad.brawl) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');
       else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
       else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + t('Reload');
       if (pr && H._pr !== pr) { H._pr = pr; e.prompt.innerHTML = pr; }
@@ -369,7 +370,7 @@
     var ch = false;
     for (i = H.subs.length - 1; i >= 0; i--) { H.subs[i].t -= dt; if (H.subs[i].t <= 0) { H.subs.splice(i, 1); ch = true; } }
     if (ch) renderSubs();
-    alertRow(A, dt); marker(p); awareness(p, A); grenades(p);
+    alertRow(A, dt); marker(p); awareness(p); heads(p); grenades(p);
     // ---- what is under the crosshair (for the red one)
     H._xt = (H._xt || 0) + dt;
     if (showX && H._xt > 0.1) {
@@ -425,16 +426,42 @@
     }
     cls(om, 'on', on);
   }
-  // the guard nearest to noticing you: an eye on a ring round the middle, on the side they are on, filling as they grow sure
-  function awareness(p, A) {
-    var aw = 0, ag = null, e = H.el; RP.G.guards.forEach(function (g) { if (g.alive && g.state !== 'combat' && g.aware > aw) { aw = g.aware; ag = g; } });
-    var on = aw > 0.05 && A.level === 0 && ag;
-    css(e.aware, 'opacity', on ? Math.min(1, 0.35 + aw * 1.2).toFixed(2) : '0');
-    if (!on) return;
-    var k = Math.min(1, aw).toFixed(3), aa = Math.atan2(ag.pos.x - p.pos.x, ag.pos.z - p.pos.z) - RP.Cam.yaw;
-    css(e.aware, '--a', (-aa * DEG).toFixed(1) + 'deg');
-    if (H._awk !== k) { H._awk = k; e.awS1.setAttribute('offset', k); e.awS2.setAttribute('offset', k); }
-    cls(e.aware, 'hot', aw > 0.75);
+  // those nearest to noticing you, three at most: an eye on a ring round the middle, on the side each is on, filling as he grows
+  // sure. (Somebody already out looking for you starts from sure enough: his eye fills from there.)
+  var _aw = [];
+  function awareness(p) {
+    var box = H.el.aware, n = 0; _aw.length = 0;
+    if (p.alive && !RP.G.over) RP.G.guards.forEach(function (g) { if (!g.alive || g.down || g.ghost || g.state === 'combat') return; g._k = g.state === 'search' ? (g.aware - 0.3) / 0.7 : g.aware; if (g._k > 0.05) _aw.push(g); });
+    if (_aw.length > 1) _aw.sort(function (a, b) { return b._k - a._k; });
+    for (; n < 3 && n < _aw.length; n++) {
+      var g = _aw[n], d = box.children[n], k = Math.min(1, g._k).toFixed(2);
+      if (!d) {
+        d = document.createElement('div'); box.appendChild(d);
+        d.innerHTML = '<b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG' + n + '" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8c547"/><stop offset="0" stop-color="rgba(16,22,36,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG' + n + ')" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg>';
+        d._s = d.getElementsByTagName('stop');
+      }
+      css(d, 'opacity', (Math.min(1, 0.35 + g._k * 1.2) * (n ? 0.8 : 1)).toFixed(2)); css(d, '--a', (-(Math.atan2(g.pos.x - p.pos.x, g.pos.z - p.pos.z) - RP.Cam.yaw) * DEG).toFixed(1) + 'deg');
+      if (d._k !== k) { d._k = k; d._s[0].setAttribute('offset', k); d._s[1].setAttribute('offset', k); }
+      cls(d, 'hot', g._k > 0.75);
+    }
+    for (; n < box.children.length; n++) css(box.children[n], 'opacity', '0');
+  }
+  // over the head of a guard in view: what he is about to do that you can still do something about
+  function heads(p) {
+    var box = H.el.heads, n = 0, cam = RP.R.camera, ui = RP.uiScale || 1, L = RP.G.guards;
+    if (p.alive && !RP.G.over && !RP.Cam.scoped) for (var i = 0; i < L.length && n < 5; i++) {
+      var g = L[i]; if (!g.alive || g.down || g.ghost) continue;
+      var blow = g.blow && !g.blow.done ? M.clamp(g.blow.t / g.blow.h, 0, 1) : -1, call = g.callT > 0, ask = g.state === 'suspicious';
+      if ((blow < 0 && !call && !ask) || g.pos.distanceTo(p.pos) > 45) continue;
+      g.actor.head(_om); _om.y += blow < 0 ? 0.3 : 0.05; _om.applyMatrix4(cam.matrixWorldInverse); if (_om.z > -0.3) continue;
+      _om.applyMatrix4(cam.projectionMatrix); if (Math.abs(_om.x) > 1 || Math.abs(_om.y) > 0.96) continue;
+      var d = box.children[n]; if (!d) { d = document.createElement('div'); d.innerHTML = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18"/></svg><b></b>'; box.appendChild(d); }
+      n++; css(d, 'transform', 'translate(' + ((_om.x * 0.5 + 0.5) * window.innerWidth / ui).toFixed(1) + 'px,' + ((0.5 - _om.y * 0.5) * window.innerHeight / ui).toFixed(1) + 'px)');
+      cls(d, 'blow', blow >= 0); cls(d, 'call', blow < 0 && call); css(d, 'opacity', '1');
+      if (blow >= 0) css(d.firstChild, 'transform', 'scale(' + (1.7 - blow * 0.95).toFixed(2) + ')');
+      else { css(d.firstChild, 'transform', 'rotate(-90deg)'); txt(d.lastChild, call ? '!' : '?'); if (call) css(d.firstChild.lastChild, 'stroke-dashoffset', (113.1 * (1 - M.clamp(g.callT / (g.callT0 || 1.6), 0, 1))).toFixed(1)); }
+    }
+    for (; n < box.children.length; n++) css(box.children[n], 'opacity', '0');
   }
   // a live grenade near enough to hurt: an icon the way it lies, blinking faster as its fuse runs down
   function grenades(p) {

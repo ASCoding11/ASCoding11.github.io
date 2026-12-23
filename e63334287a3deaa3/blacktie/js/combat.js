@@ -42,7 +42,7 @@
   C.hitEnts = function (o, d, maxT, ignore) {
     var best = null, bt = maxT, ents = RP.G.ents;
     for (var i = 0; i < ents.length; i++) {
-      var e = ents[i]; if (e === ignore || e.ghost) continue;
+      var e = ents[i]; if (e === ignore || e.ghost || (ignore && ignore.team === 'guard' && e.team === 'guard' && e.actor)) continue;   // (guards' rounds pass their own men)
       if (e.hitSphere) {   // big simple targets (the helicopter)
         if (!e.alive) continue;
         var ts = raySphere(o, d, e.hitSphere.c, e.hitSphere.r); if (ts > 0 && ts < bt) { bt = ts; best = { ent: e, t: ts, region: 'body', mult: 1 }; }
@@ -87,7 +87,7 @@
       if (eh) {
         end = eh.point;
         var dist = eh.t, fall = def.range ? M.clamp((dist - def.range[0]) / Math.max(1, def.range[1] - def.range[0]), 0, 1) : 0;
-        var dmg = def.dmg * (1 - fall * (1 - (def.minFrac || 0.5))) * eh.mult * (opts.dmgMul || 1);
+        var dmg = def.dmg * (1 - fall * (1 - (def.minFrac || 0.5))) * (eh.region === 'head' ? eh.ent.headMult || eh.mult : eh.mult) * (opts.dmgMul || 1);
         eh.ent.takeDamage(dmg, { from: shooter, dir: d, point: end, region: eh.region, weapon: def, bullet: true, force: (def.pellets ? 1.4 : def.dmg > 80 ? 4 : 1.8) });
         RP.FX.impact({ x: end.x, y: end.y, z: end.z, nx: -d.x, ny: -d.y, nz: -d.z, mat: eh.ent.hitMat || 'flesh' }, d.x, d.y, d.z);
         last = { point: end, ent: eh.ent, region: eh.region };
@@ -101,8 +101,9 @@
         last = { point: end };
       }
       if (p === 0 || Math.random() < 0.3) RP.FX.tracer(origin, end);
-      // near-miss: a crack past the player's head
       var pl = RP.G.player;
+      if (p === 0 && shooter === pl && RP.AI.nearMiss) RP.AI.nearMiss(origin, d, end.distanceTo(origin));   // (a guard it goes past, or lands by, ducks or wakes up)
+      // near-miss: a crack past the player's head
       if (pl && shooter !== pl && pl.alive && !(eh && eh.ent === pl)) {
         var hp = pl.pos.clone(); hp.y += 1.6;
         var tt = hp.clone().sub(origin).dot(d);
@@ -138,8 +139,10 @@
     if (best) {
       var dir = best.pos.clone().sub(attacker.pos).setY(0).normalize();
       var p = best.pos.clone(); p.y += 1.3;
-      best.takeDamage(dmg, { from: attacker, dir: dir, point: p, region: 'torso', melee: true, force: opts.knock || 1, weapon: opts.weapon });
-      RP.Audio.punch(p, opts.blade ? 0.7 : 1);
+      var info = { from: attacker, dir: dir, point: p, region: 'torso', melee: true, force: opts.knock || 1, weapon: opts.weapon };
+      best.takeDamage(dmg, info); C.stopped = info.stopped || null;   // ('block' or 'dodge': it did not get through)
+      if (C.stopped === 'dodge') return best;
+      RP.Audio.punch(p, C.stopped ? 0.45 : opts.blade ? 0.7 : 1);
       RP.FX.dust(p.x, p.y, p.z, dir.x, 0.2, dir.z, '#d9d1c2', 3, 0.1, 1);
       C.noise(attacker.pos, opts.quiet ? 4 : 10, 'fight', attacker);
     }

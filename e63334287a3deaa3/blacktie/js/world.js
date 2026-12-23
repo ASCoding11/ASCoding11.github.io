@@ -320,7 +320,9 @@
           if (Math.abs(_l.x) > b.hx + 0.3 || Math.abs(_l.z) > b.hz + 0.3) continue;
           var inside = Math.abs(_l.x) <= b.hx && Math.abs(_l.z) <= b.hz;
           var top = topAt(b, M.clamp(_l.z, -b.hz, b.hz));
-          if (inside && top > g && (top <= g + 0.45 || b.deck)) { g = top; ramp[j * nx + i] = b.ramp ? b.id + 1 : 0; }
+          // a paved floor laid over a hollow is stood on too, when there is no room for a person under it (the inner end of the
+          // Porta della Marina read as a wall, so nobody could be sent through the gate)
+          if (inside && top > g && (top <= g + 0.45 || b.deck || b.kind === 'floor' && b.y0 < g + 1.7)) { g = top; ramp[j * nx + i] = b.ramp ? b.id + 1 : 0; }
         }
       }
       for (k = 0; k < ln; k++) {

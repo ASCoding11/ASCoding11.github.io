@@ -32,7 +32,7 @@
     G.ents = []; G.guards = []; G.civilians = []; G.player = null;
     Run.interact = null; R.hurt = R.low = 0; RP.Items.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Heli.clear();
     RP.Combat.projs.forEach(function (p) { R.scene.remove(p.m); }); RP.Combat.projs = []; RP.Combat.noises = [];
-    RP.Rag.list = []; RP.FX.smokes = [];
+    RP.Rag.list = []; RP.FX.smokes = []; RP.AI.forget();
   }
   Run.start = function (id, fromStep) {
     var m = RP.missions.list[id]; if (!m) return;
