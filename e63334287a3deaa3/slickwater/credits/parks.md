@@ -19,6 +19,8 @@ our own shape on the old shed's place, not the artwork that stands there; so is 
 
 The Reservoir's shore is the city map's own; its railing, stone edge and track are laid along it by our own script.
 
+Union Square's steps stand where the map has them; how high they rise is our guess.
+
 The zoo's pool and colonnade stand on their true outlines; posts, trellis, rocks and sea lions are ours.
 
 Belvedere Castle stands on its true outline, but its walls, tower and roofs are our own simple drawing of it. The signs on the obelisk are marks of ours, not its writing.

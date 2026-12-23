@@ -15,6 +15,8 @@ const WAYS = {
   castle: [44, -2769.5, 1.57, 200, r => r.d < 5 && r.max < 0.5], vista: [63.5, -2786, 0.35, 420, r => r.max > 1.2 && r.d > 8],
   // the High Line's seats over Tenth Avenue: down the steps to the window, which must stop you
   window10: [-815.6, 2236.8, Math.PI, 260, r => r.d > 8 && r.d < 14 && r.end > 6.5 && r.end < 7.4, 9],
+  // Union Square: from 14th Street up both flights to the general; and down among the lawns to the north without a step
+  unionsteps: [826, 2444, Math.PI, 420, r => r.d > 20 && r.max > 1 && r.max < 1.4], unionpath: [818.5, 2406, -2.9, 400, r => r.d > 15 && r.end > 0.2 && r.max < 1.4],
   // the zoo: along under the vines; from the court up the steps to the sea lions' pool, which stops you
   zoo: [496, -1575.4, -1.57, 460, r => r.d > 25 && r.max < 0.5], sealions: [483.5, -1510, Math.PI, 300, r => r.d > 3 && r.d < 9 && r.max < 0.8],
   // the Reservoir's railing stops you before the water
