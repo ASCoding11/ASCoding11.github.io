@@ -87,6 +87,11 @@
     detail: function (k, d) { O.front(k, d.s[0]); var w = d.s[0][3] / 2; V.stoop(k, x, 1.7, 1.25, { s: 'esBrown' }); V.slab(k, x - 0.62, x + 0.62, 1.25, 3.5, 0.14, 'door', { noEnds: true }); V.slab(k, x - 0.62, x + 0.62, 3.55, 4, 0.12, 'glassDoor', { noEnds: true }); [-0.8, 0.8].forEach(function (q) { V.slab(k, x + q - 0.16, x + q + 0.16, 1.25, 4.05, 0.24, 'esStone'); }); V.slab(k, x - 1.1, x + 1.1, 4.05, 4.45, 0.4, 'esStone', { under: true }); V.lantern(k, x + (i ? 1.25 : -1.25), 2.9, 0.3, 0.55);
       if (i) V.rails(k, x + 1.1, w - 0.1, 1.2, 0.15, 0.95, {}); else V.rails(k, -w + 0.1, x - 1.1, 1.2, 0.15, 0.95, {}); } }; });
 
+  // the garage on its pier at the end of 23rd, where the seaplanes tie up: open decks, two ways in from the service road, a stair tower with the name on it
+  function parking(k, x, w) { V.slab(k, x - w / 2, x + w / 2, 0.05, 2.9, 0.08, 'esDark', { noEnds: true }); [-1, 1].forEach(function (s) { V.slab(k, x + s * (w / 2 + 0.2) - 0.2, x + s * (w / 2 + 0.2) + 0.2, 0, 3.1, 0.3, 'esStripe'); }); V.slab(k, x - w / 2 - 0.4, x + w / 2 + 0.4, 2.9, 3.2, 0.35, 'esStripe', { under: true }); }
+  M.esMarginal = { door: 1, shell: function (k) { k.at(2024.7, 1716.2, -PI / 2); V.slab(k, -4.2, 4.2, 0, 13.6, 0.25, 'esSlab', { z0: -5 }); k.at(2060, 1735.8, 0); parking(k, -10, 6); parking(k, 14, 6); }, detail: function (k) { k.at(2024.7, 1716.2, -PI / 2); V.sign(k, -3.6, 3.6, 8.6, 10.2, 0.34, 'esDark', 'PARKING', 'vWhite', { h: 0.95 }); V.text(k, 'SEAPLANES  MARINA', 0, 7.5, 0.5, 0.3, 'esDark', { w: 0.9 }); E.doors(k, 0, 2.2, 2.6, 'glassDoor', 0.3); } };
+  M.es37e417 = { door: 1, shell: function (k, d) { O.front(k, d.s[0]); parking(k, -d.s[0][3] * 0.2, 6); }, detail: function (k, d) { O.front(k, d.s[0]); V.sign(k, -d.s[0][3] * 0.2 - 2.4, -d.s[0][3] * 0.2 + 2.4, 3.4, 4.3, 0.3, 'esDark', 'PARKING', 'vWhite', { h: 0.55 }); } };
+
   // ------------------------------------------------------------------ the mouth of the Queens-Midtown Tunnel: the approach from Second Avenue goes down between 36th and 37th. Here the street stays level and the lawn over the tubes is a terrace
   L.add('esTunnel', { x: 1600, z: 676, near: 140, high: 8, local: true, shell: function (k) {
     var X = 1577, H = 6.4, B = L.wound([1577, 668, 1577, 699, 1633, 699, 1633, 648, 1604, 648, 1590, 656]), n = B.length / 2, side = [], i;

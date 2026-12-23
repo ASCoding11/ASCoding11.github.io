@@ -436,5 +436,13 @@
 {"area": "downtown", "name": "The school square on West Street", "at": [128, 1.7, 5055, 338, -2]},
 {"area": "downtown", "name": "Painted sheds at the Trade Center", "at": [500, 1.7, 5530, 70, 6]},
 {"area": "downtown", "name": "The painted wall on Chambers Street", "at": [250, 1.7, 5068, 290, 2]},
+{"area": "eastside", "name": "The mouth of the Midtown Tunnel", "at": [1500, 1.7, 680, 90, 8]},
+{"area": "eastside", "name": "The ferry landing and the heliport, 34th", "at": [1900, 30, 800, 170, -10]},
+{"area": "eastside", "name": "Curry Hill, Lexington and 28th", "at": [1050, 1.7, 1345, 90, 12]},
+{"area": "eastside", "name": "Third and 16th, 1891", "at": [1213, 1.7, 2292, 40, 18]},
+{"area": "eastside", "name": "The inn on Irving Place", "at": [1050, 1.7, 2198, 75, 10]},
+{"area": "eastside", "name": "The garage at the end of 23rd", "at": [2005, 1.7, 1722, 90, 10]},
+{"area": "eastside", "name": "Engine 16, Ladder 7", "at": [1366, 1.7, 1270, 180, 8]},
+{"area": "eastside", "name": "St Illuminator's, 27th", "at": [1300, 1.7, 1438, 10, 15]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

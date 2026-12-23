@@ -13,7 +13,7 @@ from shapely.ops import unary_union
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, '..')]
 from tiers import snapper, clean
 from sect import rings
-SKIP = {'es41e325'}   # somebody else's under another name (essex41)
+SKIP = {'es41e325', 'es23e143', 'esGramercypark45', 'esGramercypark44', 'esLexington1', 'es23e135'}   # somebody else's under another name (essex41, steppedHotel, parkNorth45, parkNorth44, lexFirst, collegeHotel)
 ORD = {'1': 'First', '2': 'Second', '3': 'Third'}
 def name(a):
     a = a.lower().replace('avenue', 'av').replace('street', 'st'); m = re.match(r'([\d-]+)\s+(east|west|e)\s+(\d+)', a)
