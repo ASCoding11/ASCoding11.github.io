@@ -5,9 +5,9 @@
  *   jv.draw(dt, now)  jv.down(e) jv.move(e) jv.up()  jv.key(name) -> true if it was for a job  jv.event(e)  jv.reset()
  *
  * CLEANING. Hold and rub: the brush follows. Tap a lump. Keys: the arrows move the brush, Space knocks the nearest lump.
- * FITTING. The bone is drawn once and cut into seven pieces of about the same weight, so every bone makes its own puzzle. A tap
- * turns a piece, a drag carries it; dropped anywhere else it goes back to its place on the bench. After two wrong tries its home
- * lights up. Keys: left and right choose a piece, up and down turn it, Enter or Space puts it in.
+ * FITTING. The bone is drawn once and cut into seven pieces (dig.js, cuts), the same ones on every screen. The outline shows the
+ * cracks, so a piece can be matched to its place by eye. A tap turns a piece, a drag carries it; dropped anywhere else it goes
+ * back to its place on the bench. After two wrong tries its home lights up. Keys: left and right choose a piece, up and down turn it, Enter or Space puts it in.
  */
 (function () {
   'use strict';
@@ -17,10 +17,10 @@
     function rnd(s) { return function () { s = (s * 16807 + 11) % 2147483647; return s / 2147483647; }; }
     function bench() { var r = R.rock, p = h.pal().pal; g.fillStyle = g.createPattern(A.rockTile(p, h.pal().id), 'repeat'); g.fillRect(r.x, r.y, r.w, r.h); g.fillStyle = 'rgba(20,10,34,.55)'; g.fillRect(r.x, r.y, r.w, r.h); }
     // bone (k, i) on a canvas of its own that fits w x h; tall: its long side stands up, else it lies down
-    function picture(k, i, w, ht, tall, id) {
-      var bx = B.box(k, i), turn = tall ? bx.w > bx.h : bx.h > bx.w, bw = turn ? bx.h : bx.w, bh = turn ? bx.w : bx.h, s = Math.min(w / bw, ht / bh), q = Math.min(2, window.devicePixelRatio || 1);
+    function picture(k, i, w, ht, tall, id, sharp) {
+      var bx = B.box(k, i), turn = tall ? bx.w > bx.h : bx.h > bx.w, bw = turn ? bx.h : bx.w, bh = turn ? bx.w : bx.h, s = Math.min(w / bw, ht / bh), q = sharp || Math.min(2, window.devicePixelRatio || 1);
       var c = document.createElement('canvas'), x; c.width = Math.ceil(w * q); c.height = Math.ceil(ht * q); x = c.getContext('2d', { willReadFrequently: true }); x.scale(q, q); x.translate(w / 2, ht / 2); if (turn) x.rotate(-Math.PI / 2);
-      B.part(x, k, i, s * Math.max(bx.w, bx.h, 40) * 0.96); return { id: id, c: c, w: w, h: ht, q: q, bw: bw * s, bh: bh * s };
+      B.part(x, k, i, s * Math.max(bx.w, bx.h, 40) * 0.96); return { id: id, c: c, w: w, h: ht, q: q, s: s };
     }
 
     // ---------------------------------------------------------------- cleaning
@@ -58,22 +58,16 @@
     }
 
     // ---------------------------------------------------------------- fitting
-    // the seven pieces: the heaviest one is halved, across its long side and a little askew, until there are seven
+    // the seven pieces: the cuts are found on a small picture of the bone, then made in this one
     function pieces(now, w, ht, id) {
-      var p = picture(now.c, now.part, w, ht, false, id), cw = p.c.width, ch = p.c.height, im = p.c.getContext('2d').getImageData(0, 0, cw, ch), lab = new Int8Array(cw * ch).fill(-1), i, k, r = rnd(now.n * 97 + 5), P = [];
-      function box(k) { var o = { x0: 1e9, x1: 0, y0: 1e9, y1: 0, m: 0 }; for (var i = 0; i < lab.length; i++) if (lab[i] === k) { var x = i % cw, y = (i / cw) | 0; o.m++; if (x < o.x0) o.x0 = x; if (x > o.x1) o.x1 = x; if (y < o.y0) o.y0 = y; if (y > o.y1) o.y1 = y; } return o; }
-      for (i = 0; i < lab.length; i++) if (im.data[i * 4 + 3] > 60) lab[i] = 0;
-      P.push(box(0));
-      while (P.length < N) {
-        for (k = 0, i = 1; i < P.length; i++) if (P[i].m > P[k].m) k = i;
-        var o = P[k], wide = o.x1 - o.x0 >= o.y1 - o.y0, tilt = (r() - 0.5) * 0.5, tooth = 5 * p.q, cx = (o.x0 + o.x1) / 2, cy = (o.y0 + o.y1) / 2, hist = [], off = 4096, sum = 0, at = 0;
-        var side = function (x, y) { var a = wide ? x - cx : y - cy, b = wide ? y - cy : x - cx; return a + b * tilt + Math.abs(((b / tooth) % 4 + 4) % 4 - 2) * tooth * 0.6; };
-        for (i = 0; i < lab.length; i++) if (lab[i] === k) { var v = Math.round(side(i % cw, (i / cw) | 0)) + off; hist[v] = (hist[v] || 0) + 1; }
-        for (i = 0; i < hist.length; i++) { sum += hist[i] || 0; if (sum >= o.m / 2) { at = i - off; break; } }
-        for (i = 0; i < lab.length; i++) if (lab[i] === k && side(i % cw, (i / cw) | 0) > at) lab[i] = P.length;
-        P[k] = box(k); P.push(box(P.length));
-      }
-      return { id: id, whole: p, now: now.n, miss: {}, p: P.map(function (o, k) {
+      var o = picture(now.c, now.part, G.sheet.w, G.sheet.h, false, '', 1), od = o.c.getContext('2d').getImageData(0, 0, o.w, o.h).data, cuts = Dig.cuts(now.n, function (i) { return od[i * 4 + 3] > 60; });
+      var p = picture(now.c, now.part, w, ht, false, id), cw = p.c.width, ch = p.c.height, im = p.c.getContext('2d').getImageData(0, 0, cw, ch), lab = new Int8Array(cw * ch).fill(-1), i, k, P = [], z = o.s / p.s / p.q;
+      for (k = 0; k < N; k++) P.push({ x0: 1e9, x1: 0, y0: 1e9, y1: 0 });
+      for (i = 0; i < lab.length; i++) if (im.data[i * 4 + 3] > 60) { var X = i % cw, Y = (i / cw) | 0, b = P[lab[i] = Dig.pieceAt(cuts, (X + 0.5 - w * p.q / 2) * z, (Y + 0.5 - ht * p.q / 2) * z)]; if (X < b.x0) b.x0 = X; if (X > b.x1) b.x1 = X; if (Y < b.y0) b.y0 = Y; if (Y > b.y1) b.y1 = Y; }
+      // the cracks: a light line wherever two pieces meet
+      var cr = document.createElement('canvas'), cx = cr.getContext('2d'), e = Math.round(p.q); cr.width = cw; cr.height = ch; cx.fillStyle = '#fff4d9';
+      for (i = 0; i < lab.length; i++) if (lab[i] >= 0) { if (lab[i + 1] >= 0 && lab[i + 1] !== lab[i] || lab[i + cw] >= 0 && lab[i + cw] !== lab[i]) cx.fillRect(i % cw - e + 1, ((i / cw) | 0) - e + 1, 2 * e, 2 * e); }
+      return { id: id, q: p.q, crack: cr, miss: {}, p: P.map(function (o, k) {
         var e = Math.ceil(3 * p.q), pw = o.x1 - o.x0 + 1 + 2 * e, ph = o.y1 - o.y0 + 1 + 2 * e, c = document.createElement('canvas'), c2 = document.createElement('canvas'); c.width = c2.width = pw; c.height = c2.height = ph;
         var x = c.getContext('2d'), d = x.createImageData(pw, ph), X, Y; for (Y = o.y0; Y <= o.y1; Y++) for (X = o.x0; X <= o.x1; X++) if (lab[Y * cw + X] === k) { var a = (Y * cw + X) * 4, b = ((Y - o.y0 + e) * pw + X - o.x0 + e) * 4; for (i = 0; i < 4; i++) d.data[b + i] = im.data[a + i]; }
         x.putImageData(d, 0, 0); var y = c2.getContext('2d'); for (i = 0; i < 12; i++) y.drawImage(c, Math.cos(i * Math.PI / 6) * 2.4 * p.q, Math.sin(i * Math.PI / 6) * 2.4 * p.q); y.globalCompositeOperation = 'source-in'; y.fillStyle = A.INK; y.fillRect(0, 0, pw, ph); y.globalCompositeOperation = 'source-over'; y.drawImage(c, 0, 0);
@@ -89,9 +83,8 @@
       var d = h.dig(), T = d.pieces(), o = plan(), r = R.rock, id = 'f' + now.n + '|' + Math.round(o.w) + '|' + Math.round(o.h), i, k, big = 0, t = h.time();
       if (!F || F.id !== id) { F = pieces(now, o.w, o.h, id); drag = null; F.p.forEach(function (p, k) { big = Math.max(big, p.w / o.sw, p.h / o.sh, p.w / o.sh, p.h / o.sw); p.spin = T[k]; }); F.small = Math.min(1, 1 / big); F.order = []; for (i = 0; i < N; i++) F.order.push(i); var q = rnd(now.n * 31 + 9); for (i = N - 1; i > 0; i--) { k = Math.floor(q() * (i + 1)); var a = F.order[i]; F.order[i] = F.order[k]; F.order[k] = a; } }
       bench(); A.rr(g, r.x + 6, r.y + 6, r.w - 12, o.h + 8, 14); g.fillStyle = 'rgba(255,244,217,.1)'; g.fill();
-      // the outline; the first two creatures show the cracks in it too
-      if (now.c < 2) F.p.forEach(function (p, k) { if (d.found(k)) return; g.globalAlpha = 0.3; g.drawImage(p.c, o.x + p.hx - p.w / 2, o.y + p.hy - p.h / 2, p.w, p.h); });
-      else { g.globalAlpha = 0.24; g.drawImage(F.whole.c, o.x - o.w / 2, o.y - o.h / 2, o.w, o.h); } g.globalAlpha = 1;
+      // the outline, with the cracks in it: what shape a place wants
+      F.p.forEach(function (p, k) { if (d.found(k)) return; g.globalAlpha = 0.3; g.drawImage(p.c, o.x + p.hx - p.w / 2, o.y + p.hy - p.h / 2, p.w, p.h); }); g.globalAlpha = 0.6; g.drawImage(F.crack, o.x - o.w / 2, o.y - o.h / 2, F.crack.width / F.q, F.crack.height / F.q); g.globalAlpha = 1;
       var ease = Math.min(1, dt * 14), held = drag && drag.moved ? drag.k : -1;
       function one(k) {
         var p = F.p[k], home = d.found(k), sl = o.slot(F.order.indexOf(k)), x = home ? o.x + p.hx : k === held ? drag.x : sl.x, y = home ? o.y + p.hy : k === held ? drag.y : sl.y, s = home || k === held ? 1 : F.small;
