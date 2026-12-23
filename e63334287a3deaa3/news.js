@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.168.8', title: 'Pitchside is lighter to draw', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'The match draws about half as many shapes on computers and a third fewer on phones, which helps slow laptops.',
+      'Players far from the camera and shadows use simpler shapes, and stands you can\'t see are skipped.',
+      'The rules, the difficulty and the players up close are the same as before.']},
     {date: '2026-12-23', version: '2.168.7', title: 'A new picture when you share ASCoding', kind: 'fix',
      items: [
       'Send a friend the link and the preview now shows real gameplay, the Docket study planner and the ASCoding logo.']},

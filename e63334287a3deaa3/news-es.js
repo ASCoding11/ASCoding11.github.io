@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pitchside is lighter to draw": "Pitchside es más ligero de dibujar",
+    "Pitchside": "Pitchside",
+    "The match draws about half as many shapes on computers and a third fewer on phones, which helps slow laptops.": "El partido dibuja más o menos la mitad de formas en ordenadores y un tercio menos en móviles, lo que ayuda a los portátiles lentos.",
+    "Players far from the camera and shadows use simpler shapes, and stands you can't see are skipped.": "Los jugadores lejos de la cámara y las sombras usan formas más sencillas, y las gradas que no se ven no se dibujan.",
+    "The rules, the difficulty and the players up close are the same as before.": "Las reglas, la dificultad y los jugadores vistos de cerca son los mismos de antes.",
     "A new picture when you share ASCoding": "Una imagen nueva al compartir ASCoding",
     "Send a friend the link and the preview now shows real gameplay, the Docket study planner and the ASCoding logo.": "Envía el enlace a un amigo y la vista previa ahora muestra partidas reales, el planificador de estudio Docket y el logo de ASCoding.",
     "Blitzline: quicker games with less waiting": "Blitzline: partidos más rápidos y con menos esperas",
