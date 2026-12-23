@@ -8,7 +8,7 @@
    same bots in the same places and can hurt them; when the page that runs them closes, the other carries on with the same score; nobody takes a
    bot for a player (host, judge, the room's list, the looks' counts); and with bots off everything is as it was. */
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
-const BASE = process.env.BASE || 'http://localhost:8765', URL = BASE + '/e63334287a3deaa3/warzone/', DB = require('./fakedb.js')();
+const BASE = process.env.BASE || 'http://localhost:8765', URL = BASE + '/e63334287a3deaa3/warzone/', DB = require('./fakedb.js')(), MAP = process.env.MAP || 'hamlet';      // (MAP=crossroads runs it on the day map)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  FAIL ') + what); if (!ok) failed++; };
 (async () => {
@@ -19,7 +19,7 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
       const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() };
       window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script]);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
-    await p.goto(URL + (hash || '')); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate(() => { MO.R.render = () => {}; MO.mp._.TV.afk = 1e9; });
+    await p.goto(URL + '?map=' + MAP + (hash || '')); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate(() => { MO.R.render = () => {}; MO.mp._.TV.afk = 1e9; });
     await p.fill('#mp-name', name); return p; };
   const into = async (p) => { await p.click('#mp-go'); await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 60000 }); };
   const play = (p) => p.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 60000 });
@@ -61,14 +61,14 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
 
   // --- a friend comes in
   const c = await seat('ub', 'Birch', await a.evaluate(() => location.hash)); await into(c); await sleep(1500);
-  check(await c.evaluate(() => MO.mp.me.tm === 1 && document.getElementById('mp-bt').hidden && [...document.querySelectorAll('.mp-r')].filter((e) => e.closest('#mp-lobby') && !e.classList.contains('open')).length === 2), 'the friend is put on the other side; the room lists two players, and the bots button is the host\'s');
+  check(await c.evaluate(() => MO.mp.me.tm === 0 && document.getElementById('mp-bt').hidden && [...document.querySelectorAll('.mp-r')].filter((e) => e.closest('#mp-lobby') && !e.classList.contains('open')).length === 2), 'against bots the friend starts on the host\'s side; the room lists two players, and the bots button is the host\'s');
   await c.click('#mp-fight'); await play(c); await sleep(4000);
   const n2 = await a.evaluate(() => MO.mp.bots.list.map((b) => b.tm).sort().join('')), n3 = await c.evaluate(() => [MO.mp.bots.list.length, MO.mp._.bots.size, MO.mp.net.judge(), MO.mp.net.hostId()]);
-  check(n2 === '000111' && n3[0] === 0 && n3[1] === 6 && !n3[2] && n3[3] === 'ua', 'he takes a bot\'s place (three on each side), and only the first player\'s page runs them');
+  check(n2 === '001111' && n3[0] === 0 && n3[1] === 6 && !n3[2] && n3[3] === 'ua', 'he takes a bot\'s place (two beside the two of them, four against), and only the first player\'s page runs them');
   await still(a); await a.evaluate(() => { MO.mp.bots.list.sort((p, q) => p.i - q.i).forEach((b, i) => { b.up = true; b.hp = 100; b.life++; b.y = 0; b.x = -5 + i * 2; b.z = 60; b.path = [{ x: b.x, z: b.z }]; }); }); await sleep(1800);
-  const want = await a.evaluate(() => MO.mp.bots.list.map((b) => [b.uid, Math.round(b.x), Math.round(b.z), b.tm !== 1])), seen = await c.evaluate((w) => w.map((q) => { const o = MO.mp._.bots.get(q[0]); return o && o.pup ? [q[0], Math.round(o.pup.x), Math.round(o.pup.z), o.pup.foe] : 0; }), want);
+  const want = await a.evaluate(() => MO.mp.bots.list.map((b) => [b.uid, Math.round(b.x), Math.round(b.z), b.tm !== 0])), seen = await c.evaluate((w) => w.map((q) => { const o = MO.mp._.bots.get(q[0]); return o && o.pup ? [q[0], Math.round(o.pup.x), Math.round(o.pup.z), o.pup.foe] : 0; }), want);
   check(JSON.stringify(seen) === JSON.stringify(want), 'he sees them where they are, on the right sides' + (JSON.stringify(seen) === JSON.stringify(want) ? '' : ' ' + JSON.stringify([want, seen])));
-  const near = await c.evaluate(async () => { const P = MO.player, o = MO.mp._.bots.get('b0'); window.__h = setInterval(() => { P.pos.x = o.pup ? o.pup.x : -5; P.pos.z = 66; P.vel.set(0, 0, 0); P.hp = 100; }, 20); await new Promise((r) => setTimeout(r, 1200)); const k0 = MO.mp.me.k; for (let i = 0; i < 4; i++) { if (o.pup) o.pup.hit(26, false, 0, -1, false, { kind: 'shot', gun: 'smg', zone: 'chest' }); await new Promise((r) => setTimeout(r, 120)); } await new Promise((r) => setTimeout(r, 1500)); return MO.mp.me.k - k0; });
+  const near = await c.evaluate(async () => { const P = MO.player, o = [...MO.mp._.bots.values()].find((q) => q.tm !== MO.mp.me.tm); window.__h = setInterval(() => { P.pos.x = o.pup ? o.pup.x : -5; P.pos.z = 66; P.vel.set(0, 0, 0); P.hp = 100; }, 20); await new Promise((r) => setTimeout(r, 1200)); const k0 = MO.mp.me.k; for (let i = 0; i < 4; i++) { if (o.pup) o.pup.hit(26, false, 0, -1, false, { kind: 'shot', gun: 'smg', zone: 'chest' }); await new Promise((r) => setTimeout(r, 120)); } await new Promise((r) => setTimeout(r, 1500)); return MO.mp.me.k - k0; });
   const sa = await a.evaluate(() => MO.mp._.sc().join('-')), sb = await c.evaluate(() => MO.mp._.sc().join('-')); check(near === 1 && sa === sb, 'his rounds bring one down, asked of the page that runs them, and both have the same score: ' + sa + ', ' + sb);
   const own = await c.evaluate(async () => { const o = [...MO.mp._.bots.values()].find((q) => q.tm === MO.mp.me.tm); MO.mp.net.ev({ k: 'h', r: MO.mp._.round().id, to: o.uid, d: 26, hd: 1, gn: 'rifle', kd: '' }); await new Promise((r) => setTimeout(r, 900)); return o.hp; }); check(own === 100, 'a hit on his own side is refused');
   await c.evaluate(() => { MO.mp.net.ev({ k: 'k', r: MO.mp._.round().id, v: 'b1', l: 999, by: 'ub', how: 'head' }); }); await sleep(900); check(await a.evaluate(() => MO.mp._.sc().join('-')) === sa, 'and so is a bot\'s fall told by anyone but that page');

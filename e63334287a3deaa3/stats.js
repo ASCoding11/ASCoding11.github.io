@@ -821,8 +821,12 @@
   }
   // closing: the page is going away or out of sight: only if already connected (the batch is saved here either way, and
   // goes with the next publish of any game in this browser if this one doesn't finish).
+  // An automated browser (navigator.webdriver: a test script, here or on a developer's computer) counts play time in its own
+  // browser only and never writes it to the live Leaderboards, unless the test asks to (__lbs.publish or __lbs.setPub, below).
+  var testPub = false;
   function publish(closing, force) {
     flush();
+    if (navigator.webdriver && !testPub) return Promise.resolve(false);
     change(readGame);
     var o = load();
     if (!has(o.un) && !o.out && !has(o.b) && !has(o.bu) && !o.v1 && !has(o.lk)) return Promise.resolve(false);
@@ -1171,9 +1175,9 @@
   if (navigator.webdriver) window[LIB ? '__lbsLib' : '__lbs'] = {
     get pending() { return pending; }, get held() { return held; }, get lastInput() { return lastInput; }, get merged() { return merged; },
     get uid() { return conn && conn.uid(); }, get dev() { return DEV; },
-    load: load, flush: flush, publish: function () { return publish(false); }, engaged: function () { return engaged(Date.now()); },
+    load: load, flush: flush, publish: function () { testPub = true; return publish(false); }, engaged: function () { return engaged(Date.now()); },
     local: function (gk) { flush(); var t = load().tc; return gk ? t[gk] || 0 : t; }, apply: apply, cleanDays: cleanDays,
-    setIdle: function (ms) { IDLE = ms; }, setGrace: function (ms) { GRACE = ms; }, setPub: function (ms) { PUB_MS = ms; }, setSave: function (ms) { SAVE_MS = ms; },
+    setIdle: function (ms) { IDLE = ms; }, setGrace: function (ms) { GRACE = ms; }, setPub: function (ms) { testPub = true; PUB_MS = ms; }, setSave: function (ms) { SAVE_MS = ms; },
     link: link, anyTarget: function () { anyTarget = true; }, localAv: localAv, localNt: localNt, localBp: localBp, seasonKey: seasonKey, retired: retired, PATH: PATH, sealGe: sealGe, okGe: okGe, cleanSx: cleanSx
   };
 })();

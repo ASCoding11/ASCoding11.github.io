@@ -3,7 +3,7 @@
  *   const F = BBSleepers({ THREE, MK, PK, TEAMS })
  *   F.avatar(team, id)    -> a group facing -z with feet on y = 0; userData has the parts drawEnt() in index.html moves:
  *                            body (turns at the hips; head and arms ride on it), head, arms [left, right], legs [left, right],
- *                            hand (holds the item), blob, held, armor(tier), hurt(on)
+ *                            hand (holds the item), blob, held, armor(tier), hurt(on), free() when it's gone for good
  *   F.fist(team, id)      -> geometry of the first-person arm (use PK.mat)
  *   F.pat(team, u, v)     -> the team's pajama pattern, one colour per pixel (the bed, the stall and the banner use it too)
  *   F.patch(team, u, v)   -> the team's icon as a 7 x 7 pixel patch, or null outside it
@@ -97,7 +97,7 @@
       m.bind(new THREE.Skeleton([bd, hd, ...arms, ...legs], Array.from({ length: 6 }, () => new THREE.Matrix4())), new THREE.Matrix4());
       const blob = new THREE.Mesh(blobGeo, blobMat); blob.rotation.x = -Math.PI / 2; blob.position.y = 0.02; g.add(blob);
       let worn = 0;
-      g.userData = { body: bd, head: hd, arms, legs, hand, blob, held: '', armor(n) { if (n !== worn) { worn = n; m.geometry = whole(team, L, n); } }, hurt(on) { m.material = on ? PK.hurt : PK.mat; } };
+      g.userData = { body: bd, head: hd, arms, legs, hand, blob, held: '', armor(n) { if (n !== worn) { worn = n; m.geometry = whole(team, L, n); } }, hurt(on) { m.material = on ? PK.hurt : PK.mat; }, free() { m.skeleton.dispose(); } };
       return g;
     }
     // your own arm: the same sleeve, long enough to run out of the picture; the hand is at the origin and the arm runs back and down

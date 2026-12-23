@@ -4,6 +4,8 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // page and HUD
+    // One word for one thing: upgrade = mejora, boost = potenciador, goal = meta, helper (the Foreman and friends) = ayudante,
+    // hired hand (an extra miner) = peón, and the passes are named as in ../tycoon-shop.js.
     'A bright idle mining tycoon: tap your miners, run the lift and the minecart, hire managers, wake up the slackers and dig ever deeper.': 'Un magnate minero colorido: toca a tus mineros, maneja el ascensor y la vagoneta, contrata gerentes, despierta a los vagos y cava cada vez más hondo.',
     'The mine, drawn side-on: tap a miner to dig, tap a level button to upgrade': 'La mina vista de costado: toca a un minero para cavar y un botón de nivel para mejorar',
     'Get cash': 'Conseguir dinero', 'Settings': 'Ajustes', 'Stars': 'Estrellas', 'Mines': 'Minas', 'Trophies': 'Trofeos', 'Shop': 'Tienda', 'Close': 'Cerrar',
@@ -26,6 +28,7 @@
     'Slacker!': '¡Un vago!', 'Someone sat down on the job. Tap them to get them back to work!': 'Alguien se sentó en pleno trabajo. ¡Tócalo para que vuelva a trabajar!',
     'Back to work!': '¡A trabajar!',
     'The Foreman': 'El capataz', 'The Supervisor': 'La supervisora', 'The Power Planner': 'El planificador de poderes', 'Break room': 'Sala de descanso',
+    'Buys an upgrade for the slowest part every {s} s.': 'Compra una mejora para la parte más lenta cada {s} s.',
     'Buys an upgrade for the slowest part every {s} s (up to {n} levels at a time).': 'Compra una mejora para la parte más lenta cada {s} s (hasta {n} niveles a la vez).',
     'Wakes anyone slacking after {s} s.': 'Despierta a quien esté holgazaneando después de {s} s.',
     'Managers use their powers by themselves when they’re ready.': 'Los gerentes usan sus poderes solos cuando están listos.',
@@ -34,14 +37,14 @@
     'Crew': 'Equipo', '{n}: your crew': '{n}: tu equipo', 'Helpers': 'Ayudantes',
     'On the phone! Tap to wake': '¡Con el celular! Toca para despertarlo', 'Coffee break! Tap to wake': '¡Pausa para el café! Toca para despertarlo', 'Napping! Tap to wake': '¡Echando una siesta! Toca para despertarlo',
     'Waits for your taps': 'Espera a que toques', 'Power on': 'Poder activo', 'Working': 'Trabajando',
-    'Crate full: the lift can’t keep up': 'Cajón lleno: el ascensor no da abasto', 'Pile full: the minecart can’t keep up': 'Montón lleno: la vagoneta no da abasto',
+    'Crate full: the lift can’t keep up': 'Cajón lleno: el ascensor no da abasto', 'Crate full: the minecart can’t keep up': 'Cajón lleno: la vagoneta no da abasto', 'Too slow: ore is piling up. Upgrade it!': 'Muy lento: el mineral se acumula. ¡Mejóralo!', 'Pile full: the minecart can’t keep up': 'Montón lleno: la vagoneta no da abasto',
     'Wake!': '¡Despierta!', 'Manager': 'Gerente', 'No manager': 'Sin gerente', 'Operator': 'Operador', 'No operator': 'Sin operador', 'Driver': 'Conductor', 'No driver': 'Sin conductor',
     'Buys upgrades for you, starting with the slowest part.': 'Compra mejoras por ti, empezando por la parte más lenta.',
     'Wakes up slackers for you.': 'Despierta a los vagos por ti.', 'Managers use their powers by themselves.': 'Los gerentes usan sus poderes solos.',
     'A place to rest: workers in this mine slack far less.': 'Un lugar para descansar: los trabajadores de esta mina holgazanean mucho menos.',
-    'Level up': 'Subir nivel', 'Build': 'Construir', 'Level {n} of {m}': 'Nivel {n} de {m}', 'Not hired': 'Sin contratar', 'On': 'Sí', 'Off': 'No',
+    'Level up': 'Subir nivel', 'Build': 'Construir', 'Level {n} of {m}': 'Nivel {n} de {m}', 'Not hired': 'Sin contratar', 'Not built': 'Sin construir', 'On': 'Sí', 'Off': 'No',
     'Spend half': 'Gastar la mitad', 'Spend all': 'Gastar todo', 'Save for next shaft': 'Ahorrar para el próximo pozo',
-    'Auto-Run is on: every part runs by itself and nobody slacks.': 'Auto-Run está activo: todo funciona solo y nadie holgazanea.',
+    'Auto-Run is on: every part runs by itself and nobody slacks.': 'La Marcha automática está activa: todo funciona solo y nadie holgazanea.',
     'Every part needs its own manager to run by itself (and to earn while you’re away). Managed workers sometimes slack off: tap them, or hire a Supervisor.': 'Cada parte necesita su propio gerente para funcionar sola (y para ganar mientras no estás). A veces los trabajadores con gerente holgazanean: tócalos o contrata una supervisora.',
     // rewarded ads
     '2x for 3 min': '2x por 3 min', 'Free cash': 'Dinero gratis', 'Watch an ad: 2x income for 3 minutes': 'Mira un anuncio: ingresos x2 por 3 minutos', 'Watch an ad for free cash': 'Mira un anuncio para ganar dinero gratis',
@@ -67,7 +70,7 @@
     'This is the slowest part of the mine: upgrade it first!': 'Esto es lo más lento de la mina: ¡mejóralo primero!',
     // mines
     'You are here': 'Estás aquí', 'Go there': 'Ir allí', 'Open for {c}': 'Abrir por {c}', 'Open {n} first': 'Primero abre {n}',
-    '{n} of {t} shafts · {r}': '{n} de {t} pozos · {r}', 'Ore worth {x} times more': 'Mineral que vale {x} veces más',
+    '{n} of {t} shafts · {r}': '{n} de {t} pozos · {r}',
     'Every open mine keeps digging while you look at another one. Cash is shared.': 'Cada mina abierta sigue cavando mientras miras otra. El dinero es compartido.',
     '{n} is open!': '¡{n} está abierta!', 'A whole new mine. Ore here is worth far more.': 'Una mina nueva. Aquí el mineral vale mucho más.',
     'Sunny Hollow': 'Hondonada Soleada', 'Ruby Ridge': 'Cresta Rubí', 'Frostfang Peak': 'Pico Colmillo Helado',
@@ -107,7 +110,7 @@
     'That code didn’t work': 'Ese código no funcionó', 'Check you copied all of it.': 'Revisa que lo copiaste entero.', 'Save loaded': 'Partida cargada', 'A fresh start': 'Un comienzo nuevo',
     // welcome back
     'Welcome back': 'Bienvenido de nuevo',
-    'Idle Pro: away earnings at 100%, up to {h} hours.': 'Idle Pro: ganancias en ausencia al 100%, hasta {h} horas.',
+    'Idle Pro: away earnings at 100%, up to {h} hours.': 'Inactivo pro: ganancias en ausencia al 100%, hasta {h} horas.',
     'Away earnings are 50% of what your managed mine makes, up to 3 hours. Only parts with a manager earn.': 'Las ganancias en ausencia son el 50% de lo que hace tu mina con gerentes, hasta 3 horas. Solo ganan las partes con gerente.',
     'Welcome back! Your managers kept the mine going:': '¡Bienvenido de nuevo! Tus gerentes mantuvieron la mina en marcha:',
     'Counted: {t} ({h} h max).': 'Contado: {t} ({h} h como máximo).',
@@ -122,11 +125,11 @@
     'Back to the Back Room': 'Volver al Back Room', 'Your mine is saved': 'Tu mina está guardada', 'More games': 'Más juegos',
     'Your {a} in cash goes too: the new run starts with {b}.': 'También se va tu dinero ({a}): la nueva vuelta empieza con {b}.',
     'Your boost ran for {t} of that time.': 'Tu potenciador funcionó {t} de ese tiempo.',
-    '{n}: manager': '{n}: gerente', '{n}: hired hand': '{n}: ayudante',
+    '{n}: manager': '{n}: gerente', '{n}: hired hand': '{n}: peón',
     'Buy now': 'Comprar ya', '{n}: level {l}': '{n}: nivel {l}', '+1 free': '+1 gratis',
-    'Hired hands {n}/{m}': 'Ayudantes {n}/{m}', 'Extra miners: +{p}% output each.': 'Mineros extra: +{p}% de producción cada uno.', 'Now +{p}%.': 'Ahora +{p}%.',
+    'Hired hands {n}/{m}': 'Peones {n}/{m}', 'Extra miners: +{p}% output each.': 'Mineros extra: +{p}% de producción cada uno.', 'Now +{p}%.': 'Ahora +{p}%.',
     // the big moments, and who earns what
-    'New shaft': 'Pozo nuevo', '{o}: digs {x} times what the shaft above does': '{o}: saca {x} veces lo que el pozo de arriba',
+    'New shaft': 'Pozo nuevo', '{o}: each level digs {x} times as much as in the shaft above': '{o}: cada nivel saca {x} veces lo que uno del pozo de arriba',
     'New mine': 'Mina nueva', 'Ore here is worth {x} times more than in {n}': 'Aquí el mineral vale {x} veces más que en {n}',
     'All income, for good. Now do it again, faster!': 'Todos tus ingresos, para siempre. ¡Ahora otra vez, más rápido!',
     'Share of this mine': 'Parte de esta mina', '{p} of your income': '{p} de tus ingresos',
@@ -139,7 +142,7 @@
     'Earn {c} more to bank your first Stars': 'Gana {c} más para guardar tus primeras Estrellas', 'Earn {c} more to bank more Stars': 'Gana {c} más para guardar más Estrellas',
     'In every mine the lift operator, the minecart driver and the first shaft manager work for free.': 'En cada mina, el operador del ascensor, el conductor de la vagoneta y el gerente del primer pozo trabajan gratis.', 'Next Star: earn {c} more': 'Siguiente Estrella: gana {c} más',
     'Cash in: +{n} ⭐': 'Canjear: +{n} ⭐', 'Not yet': 'Todavía no', 'All income': 'Todos los ingresos',
-    'Cashing in starts every mine again from Shaft 1. You keep your Stars, Star Powers, Foreman, Supervisor and Planner, trophies, goals and boosts, so the next run goes much faster.': 'Canjear reinicia todas las minas desde el pozo 1. Conservas tus Estrellas, Poderes Estelares, Capataz, Supervisor y Planificador, trofeos, objetivos y mejoras, así que la siguiente vuelta va mucho más rápido.',
+    'Cashing in starts every mine again from Shaft 1. You keep your Stars, Star Powers, Foreman, Supervisor and Planner, trophies, goals and boosts, so the next run goes much faster.': 'Canjear reinicia todas las minas desde el pozo 1. Conservas tus Estrellas, tus Poderes Estelares, el capataz, la supervisora, el planificador, los trofeos, las metas y los potenciadores, así que la siguiente vuelta va mucho más rápido.',
     'Every Star is +{p}% income, for good. Stars come from everything your mines have ever earned, so each run has to go further than the last.': 'Cada Estrella es +{p}% de ingresos, para siempre. Las Estrellas salen de todo lo que tus minas han ganado en total, así que cada vuelta tiene que llegar más lejos que la anterior.',
     'Star Powers': 'Poderes Estelares', '⭐ {n} to spend': '⭐ {n} para gastar',
     'Powers are kept for good. Spending Stars on them never lowers your income.': 'Los poderes son para siempre. Gastar Estrellas en ellos nunca baja tus ingresos.',
@@ -155,7 +158,7 @@
     'Cinder Gorge': 'Garganta Ceniza', 'Comet Crater': 'Cráter del Cometa', 'Prism Deep': 'Abismo Prisma',
     'Obsidian': 'Obsidiana', 'Sunstone': 'Piedra de sol', 'Meteorite': 'Meteorito', 'Amethyst': 'Amatista', 'Opal': 'Ópalo',
     // the long road: goals and trophies
-    'Buy a Star Power': 'Compra un Poder Estelar', 'Hire a hired hand': 'Contrata a un ayudante', 'Build Shaft 6': 'Construye el pozo 6',
+    'Buy a Star Power': 'Compra un Poder Estelar', 'Hire a hired hand': 'Contrata a un peón', 'Build Shaft 6': 'Construye el pozo 6',
     'Cash in for Stars again': 'Canjea por Estrellas otra vez',
     'Build all 10 shafts in a mine': 'Construye los 10 pozos de una mina', 'Own 5 Star Power levels': 'Ten 5 niveles de Poderes Estelares', 'Open Cinder Gorge': 'Abre Garganta Ceniza',
     'Any shaft to level 200': 'Cualquier pozo al nivel 200', 'Cash in for Stars 5 times': 'Canjea por Estrellas 5 veces', 'Open Comet Crater': 'Abre Cráter del Cometa',
@@ -163,7 +166,7 @@
     'Hot rocks': 'Rocas calientes', 'Crater maker': 'Hacecráteres', 'All that glitters': 'Todo lo que brilla', 'Double century': 'Doble centena', 'Bedrock': 'Roca madre',
     'Any shaft to level 400': 'Cualquier pozo al nivel 400', 'Old pro': 'Gran veterano', 'Cash in for Stars 3 times': 'Canjea por Estrellas 3 veces',
     'Serial starter': 'Siempre de nuevo', 'Cash in for Stars 10 times': 'Canjea por Estrellas 10 veces', 'Star power': 'Poder estelar', 'Constellation': 'Constelación',
-    'Many hands': 'Muchas manos', 'Hire 10 hired hands': 'Contrata a 10 ayudantes', 'Stargazer': 'Mirando las estrellas', 'Earn 1,000 Stars': 'Gana 1.000 Estrellas',
+    'Many hands': 'Muchas manos', 'Hire 10 hired hands': 'Contrata a 10 peones', 'Stargazer': 'Mirando las estrellas', 'Earn 1,000 Stars': 'Gana 1.000 Estrellas',
     'Off the charts': 'Fuera de escala', 'Earn $1aa': 'Gana $1aa',
     // what is special about each mine
     'Soft rock: every tap chips off 3 times as much.': 'Roca blanda: cada toque arranca 3 veces más.', 'Icy rails: the minecart runs 40% faster.': 'Rieles helados: la vagoneta va un 40% más rápido.',

@@ -24,6 +24,7 @@
      width allows). Since 22 December 2026 nothing shows until three tenths of your health is gone, it comes in later and never
      further than LENS.max (LENS.dead when you fall), and render.js keeps the middle clear: before, at 30 health it lay
      over more than half the picture and a fifth of the middle, and you could not see who was shooting at you. */
+  const BODY = 0.75;      // m: how near a living enemy you can stand
   const LENS = { from: 0.3, pow: 1, max: 0.8, dead: 0.85 };
   const SPL = [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0.2, 0)); let blood = 0, wet = 0, spI = 0;
   function splash(n, fx, fz) {
@@ -32,6 +33,7 @@
     s.set(dx / m, dy / m, (0.13 + Math.min(n, 80) / 80 * 0.24) * Math.min(1, A * 1.4), 1); wet = 1; }
   P.reset = (s) => { P.pos.set(s.x, s.y || 0, s.z); P.vel.set(0, 0, 0); P.yaw = s.yaw || 0; P.pitch = 0; P.hp = 100; P.alive = true; P.crouchK = 0; P.proneK = 0; P.slideT = 0; P.aimK = 0; P.fovT = P.fovK = 0; P.kickP = P.kickY = P.kickR = kp = ky = kr = 0; P.lungeT = 0; P.shots = P.hits = 0; lastHurt = -99; guardUntil = 0; saved = false; hurtK = 0; land = 0; lag = 0; MO.input.crouch = false; MO.input.prone = false;
     P.cap = P.hp = TP.hp; wound = healing = false; blood = wet = 0; SPL.forEach((q) => { q.w = 0; }); };
+  P.mend = () => { if (!P.alive) return; P.cap = P.hp = TP.hp; wound = healing = saved = false; };      // a checkpoint: whole again, the worn-down cap too, as coming back in at it would be (mission.js)
   P.damage = (n, fx, fz) => {
     if (!P.alive || P.god) return; const heavy = n >= TP.heavy;
     if (!heavy && MO.time < guardUntil) return;      // just hit: for a moment (Difficulty) the next bullet does not count, so a burst from two men is not a death in a blink
@@ -149,7 +151,12 @@
     else {
     P.vel.y -= 15 * dt;
     const h = MO.lerp(MO.lerp(1.78, 1.15, P.crouchK), 0.62, P.proneK);
-    MO.phys.move(tmp, P.pos.x + P.vel.x * dt, P.pos.y, P.pos.z + P.vel.z * dt, RAD, h);
+    /* you can't walk through a man (one of theirs; your own squad lets you by, or one of them in a doorway would shut you in). Eased out over
+       a moment if you do end up inside one, never thrown. Warzone's players are placed by their own pages, so not there. */
+    let gx = P.pos.x + P.vel.x * dt, gz = P.pos.z + P.vel.z * dt;
+    if (!MO.mp) for (const s of MO.enemies.list) { if (!s.alive || Math.abs(s.y - P.pos.y) > 1.4) continue; const ex = gx - s.x, ez = gz - s.z, ed = Math.hypot(ex, ez);
+      if (ed < BODY && ed > 1e-3) { const k = Math.min(BODY - ed, Math.max(Math.hypot(P.vel.x, P.vel.z), 2.5) * 1.5 * dt) / ed; gx += ex * k; gz += ez * k; } }
+    MO.phys.move(tmp, gx, P.pos.y, gz, RAD, h);
     const mvx = tmp.x - P.pos.x, mvz = tmp.z - P.pos.z; P.pos.x = tmp.x; P.pos.z = tmp.z;
     P.speed = Math.hypot(mvx, mvz) / Math.max(dt, 1e-4);
     const y0 = P.pos.y, g0 = P.grounded;

@@ -1,4 +1,4 @@
-/* Leaf Sweep: what you see of yourself. Leather gloves on olive sleeves (hands.js): an open hand and the sack for
+/* Leaf Sweep: what you see of yourself. Padded garden gloves on olive sleeves (hands.js): an open hand and the sack for
    gathering, a hand on the blower's handle, and two hands on the rake. The gloves, sack and blower are drawn in a small
    scene of their own on top of the garden (so they never poke through a wall); the rake, the two hands on it and their
    forearms are real objects in the garden, because the rake's head is out on the ground where the leaves are. Upgrades
