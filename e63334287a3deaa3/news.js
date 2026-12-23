@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.182.1', title: 'Home page: the trailer waits for you', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The trailer no longer plays by itself when you open the home page.',
+      'Find it near the bottom, under Games, and press it to watch with sound.']},
     {date: '2026-12-23', version: '2.182', title: 'Explore: walk into the Great Pyramid', kind: 'feature',
      tags: ['Explore'], link: {text: 'Go to the pyramids', href: '/explore/giza/'}, items: [
       'Walk the plateau of Giza, with nine pyramids laid block by block and more than 600 tombs in their rows.',

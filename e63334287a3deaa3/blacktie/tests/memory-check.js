@@ -23,5 +23,5 @@ const starts = (q, ids, worn) => async b => {
     const own = c.map(x => x[0] - x[2]), a = Math.max(own[1], own[2]), g = Math.max(c[1][1], c[2][1]);
     ok(own[5] - a <= 3 && c[5][1] - g <= 12, id + ' (' + q + (worn ? ', ' + worn : '') + '): starting it again leaves nothing behind', c); }
 };
-run({ low: starts('low'), high: starts('high', ['villa', 'chase', 'free', 'job-high', 'job-cases']),
+run({ low: starts('low'), high: starts('high', ['villa', 'chase', 'tail', 'free', 'job-high', 'job-cases']),
   worn: starts('high', ['villa', 'chase'], 's63f63g63c63'), worn2: starts('low', ['villa', 'chase'], 's64f63g63c64') });

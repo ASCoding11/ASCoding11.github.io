@@ -119,7 +119,8 @@
     for (var sk in D.STATIONS) { var sd = D.STATIONS[sk]; keep.push([sd.in[0], sd.in[1], 2], [sd.out[0], sd.out[1], 2]); var bb = sd.body; keep.push([(bb[0] + bb[1]) / 2, (bb[2] + bb[3]) / 2, 3.4]); }
     keep.push([D.MARKET.sell[0], D.MARKET.sell[1], 2], [D.MARKET.cash[0], D.MARKET.cash[1], 2], [10.6, 4.9, 3.8], [D.LEGACY.stone[0], D.LEGACY.stone[1], 2], [D.LEGACY.zone[0], D.LEGACY.zone[1], 2], [D.PLAYER.start[0], D.PLAYER.start[1], 2], [D.SPOTS.stand[0], D.SPOTS.stand[1], 2], [D.SHOP.counter[0], D.SHOP.counter[1], 2], [D.SHOP.stockAt[0], D.SHOP.stockAt[1], 1.4], [D.SPOTS.bench[0] + 0.9, D.SPOTS.bench[1] + 0.6, 2.4]);
     for (var shk in D.SHEDS) { var sb = D.SHEDS[shk]; keep.push([(sb[0] + sb[1]) / 2, (sb[2] + sb[3]) / 2, Math.max(sb[1] - sb[0], sb[3] - sb[2]) * 0.72]); }
-    keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6], [D.HALL.door[0], D.HALL.door[1], 2], [35.2, 3.3, 1.8]);
+    keep.push([D.HOUSE.at[0], D.HOUSE.at[1], 4], [D.HOUSE.at[0] - 4, D.HOUSE.at[1] + 2.5, 2.2], [D.HOUSE.at[0] + 5, D.HOUSE.at[1] - 0.6, 1.5], [D.HOUSE.drop[0], D.HOUSE.drop[1], 2], [D.HOUSE.land[0], D.HOUSE.land[2], 1.6], [D.HALL.door[0], D.HALL.door[1], 2], [35.2, 3.3, 1.8], [D.BOAT.drop[0], D.BOAT.drop[1], 2]);
+    var WIDE = { band: 2.3, cake: 1.9, sheet: 1.6, seesaw: 1.8, sheep: 1.8, hens: 1.7, hop: 1.7, engine: 1.6 }; D.BOAT.gifts.forEach(function (q) { keep.push([q[2][0], q[2][1], WIDE[q[0]] || 1.4]); });
     D.SHOP.slots.concat(D.SPOTS.shelf, D.SPOTS.dock, D.HOUSE.spots).forEach(function (q) { keep.push([q[0], q[1], 0.9]); });
     for (var rz = 4; rz < 13; rz += 1.5) keep.push([D.SHOP.road[0], rz, 1.1]);
     for (var px = -27; px <= 27; px += 1.4) keep.push([px, -20, 1.25]);   // the road through the far lands
@@ -159,7 +160,8 @@
       var bx = D.SHOP.spawn[0], b = M.bridge(2.3, 4.5), r = rng(31); b.position.set(bx, 0, 14.6); scene.add(b);
       function along(geo, n, cols, at, sMin, sMax) {
         var m = new THREE.InstancedMesh(geo, vcol, n), o = new THREE.Object3D(), c = new THREE.Color(), k = 0;
-        for (var i = 0; i < n * 3 && k < n; i++) { var x = -44 + r() * 88, q = at(r), s1 = sMin + r() * (sMax - sMin); if (Math.abs(x - bx) < 2) continue; o.position.set(x, q[1] * s1, q[0]); o.rotation.set(0, r() * 6.28, 0); o.scale.setScalar(s1); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k, c.copy(lin(cols[Math.floor(r() * cols.length)]))); k++; }
+        for (var i = 0; i < n * 3 && k < n; i++) { var x = -44 + r() * 88, q = at(r), s1 = sMin + r() * (sMax - sMin); if (Math.abs(x - bx) < 2 || Math.abs(x - D.BOAT.at[0]) < 2.5) continue;   // (clear of the bridge and of the boat's landing)
+          o.position.set(x, q[1] * s1, q[0]); o.rotation.set(0, r() * 6.28, 0); o.scale.setScalar(s1); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k, c.copy(lin(cols[Math.floor(r() * cols.length)]))); k++; }
         m.count = k; m.receiveShadow = true; scene.add(m); return m;
       }
       deco.push(along(W0.reeds(), 46, ['#ffffff', '#e2f0d2', '#fff3d0'], function (r) { return [r() < 0.4 ? 13.1 + r() * 0.3 : 16.0 + r() * 0.4, 0]; }, 0.8, 1.3));
@@ -233,7 +235,7 @@
         if (n) { L = SHED.lodge = { g: tall(M.lodge(b[1] - b[0], b[3] - b[2], n)), pop: grew ? 0 : 1 }; L.g.position.set((b[0] + b[1]) / 2, 0, (b[2] + b[3]) / 2); scene.add(L.g); if (grew) { confetti(L.g.position.x, L.g.position.z + 2, lowQ ? 30 : 80); ring(L.g.position.x, L.g.position.z, '#ffd23f', 6, 0.8, 0); } }
       }
       if (SHED.lodge) SHED.lodge.g.userData.flag.rotation.y = Math.sin(t * 2.2) * 0.35;
-      drawMakers(dt, t);
+      drawMakers(dt, t); drawBoat(dt, t);
       started = true;
     }
     var started = false;
@@ -294,6 +296,48 @@
       }
     }
     function heap() { return new THREE.Vector3(HO.drop[0] + 1.9, 0.5, HO.drop[1]); }
+    // THE RIVER BOAT AND ITS PRESENTS (boat.js the rules, gifts.js the shapes): the boat lies at the landing while there is
+    // something to load or a present to hand over, and comes from and goes to the west, down the river. A present pops up
+    // the first time its place is on the screen, and moves and makes its sound when you walk up to it.
+    var BO = D.BOAT, jet = M.jetty(), ship = M.riverBoat(), parcel = M.present(), zBoat = M.zone('down', '#ff9f1c'), giftG = {}, fresh = null;
+    var sail = { x: -34, v: 0, snap: true, hit: 0 }, bounce = 0;
+    jet.position.set(BO.drop[0], 0, 12.8); scene.add(jet); zBoat.position.set(BO.drop[0], 0, BO.drop[1]); scene.add(zBoat); scene.add(tall(ship.g)); ship.g.add(parcel.g); parcel.g.position.set(-1.35, 0.45, 0);
+    function shipX() { return BO.at[0] + sail.x; }
+    function hold(i, j) { return new THREE.Vector3(shipX() + (i ? 1.35 : -1.35), 0.9 + 0.1 * (j || 0), BO.at[1]); }
+    function drawBoat(dt, t) {
+      var s = S().boat, dock = !!s && (s.w.length > 0 || s.g > 0), i, j;
+      if (sail.snap) { sail.snap = false; sail.x = dock ? 0 : -34; sail.v = 0; }
+      if (dock) { sail.v = 0; sail.x += (0 - sail.x) * Math.min(1, dt * 1.1); if (sail.x > -0.01) sail.x = 0; } else if (sail.x > -34) { sail.v = Math.min(6.5, sail.v + dt * 1.6); sail.x = Math.max(-34, sail.x - sail.v * dt); }
+      sail.hit = Math.max(0, sail.hit - dt * 0.6); ship.g.visible = sail.x > -34; parcel.g.visible = !!s && s.g > 0;
+      if (ship.g.visible) { ship.g.position.set(shipX(), -0.05 + Math.sin(t * 1.5) * 0.04, BO.at[1]); ship.g.rotation.set(Math.sin(t * 1.1) * 0.03, 0, Math.sin(t * 1.5 + 1) * 0.012 + sail.v * 0.004); ship.move(t, Math.max(sail.hit, sail.v > 0 ? 0.8 : 0)); if (parcel.g.visible) parcel.move(t, 0); }
+      // what is on board, never more than nine of a kind: each kind on its own deck. (Off down the river it is under way with both decks full)
+      var W2 = core.boat.wish(); zBoat.visible = core.boat.wants();
+      if (zBoat.visible) zBoat.userData.fill.material.opacity = 0.3 + (parcel.g.visible || S().p.stack.some(function (x) { return W2.some(function (w) { return w.got < w.of && x[0] === w.k && (!w.sp || spOf(x[1]) === w.sp); }); }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
+      if (dock && s.w.length) sail.load = s.w.map(function (w) { return [w[0], w[1], Math.min(w[0] === 'furn' ? 4 : 9, Math.ceil((w[0] === 'furn' ? 4 : 9) * w[3] / w[2]))]; }); else if (s && s.g) sail.load = null;
+      if (ship.g.visible && sail.load) sail.load.forEach(function (w, i) {
+        for (j = 0; j < w[2]; j++) {
+          var it = take(w[0], w[1] || 'oak'), q = hold(i), row = Math.floor(j / 3), at = j % 3;
+          if (w[0] === 'furn') it.position.set(q.x - 0.3 + (j % 2) * 0.6, 0.42, q.z - 0.3 + (j >> 1) * 0.55); else it.position.set(q.x, 0.44 + row * (w[0] === 'plank' ? 0.12 : 0.27), q.z - 0.36 + at * 0.36);
+          it.rotation.set(0, 0, 0);
+        }
+      });
+      // the presents
+      var n = core.boat.got(), up = 0;
+      for (i = 0; i < n; i++) {
+        var gd = BO.gifts[i], id = gd[0], x = gd[2][0], z = gd[2][1], G = giftG[id];
+        if (!G) { G = giftG[id] = M.gift(id); G.hit = 0; G.pop = started ? 0 : 1; G.r = gd[3] || 1.7; G.g.position.set(x, 0, z); scene.add(tall(G.g)); G.g.visible = false; }
+        var d = nearP(x, z), sc = W.toScreen(x, 0.5, z);
+        if (G.pop < 1) { if (!(G.pop > 0) && !(d < 24 && sc.x > 20 && sc.x < camW - 20 && sc.y > 60 && sc.y < camH - 20)) continue; if (!G.pop) { celebrate(2, x, z); if (HW.Audio) HW.Audio.toy(id); G.hit = 1; } G.pop = Math.min(1, G.pop + dt * 1.6); G.g.scale.set(back(G.pop), back(G.pop), back(G.pop)); }
+        G.g.visible = d < 44; if (!G.g.visible) continue;
+        if (d < G.r && !G.near) { G.near = true; if (!G.hit) { G.hit = 1; if (HW.Audio) HW.Audio.toy(id); if (G.r < 2) burst(x, 0.9, z, lowQ ? 5 : 12, CONF, { speed: 2.2, up: 3.6, life: 0.7, size: 0.1 }); } if (fresh && fresh.id === id) fresh = W.fresh = null; } else if (d > G.r + 0.8) G.near = false;
+        G.hit = Math.max(0, G.hit - dt / 1.4);
+        // the jumping sheet throws you up for as long as you stay on it
+        if (id === 'sheet' && d < 1.15 && !(S().p.ride > 0)) { bounce += dt * 3.4; up = Math.abs(Math.sin(bounce)) * 1.5; G.hit = Math.max(0, 1 - up / 0.5); }
+        if (id === 'hop') G.g.position.y = 0.12 * G.hit * Math.abs(Math.sin(G.hit * 9));
+        G.move(t, G.hit);
+      }
+      if (!up) bounce = 0; pv.up = up;
+    }
     var market = tall(M.market(D.MARKET)); scene.add(market);
     var zSell = M.zone('serve', '#ff9f1c'); zSell.position.set(D.MARKET.sell[0], 0, D.MARKET.sell[1]); scene.add(zSell);
     var zCash = M.zone('$', '#2ec46b'); zCash.position.set(D.MARKET.cash[0], 0, D.MARKET.cash[1]); scene.add(zCash);
@@ -650,6 +694,15 @@
         case 'plank':   // something for the treehouse, off your back onto the heap
           fly(e.k, backTop(-1), heap, 0.3, null, { arc: 1.3, sp: e.sp }); if (A) A.drop();
           break;
+        case 'load':   // something for the river boat, off your back onto its deck
+          fly(e.k, backTop(-1), (function (i) { return function () { return hold(i); }; })(e.i), 0.34, null, { arc: 1.6, sp: e.sp }); if (A) A.drop();
+          break;
+        case 'boatOff': case 'boatIn': case 'boatNew':
+          sail.hit = 1; if (A) A.horn();
+          break;
+        case 'gift':
+          celebrate(e.all ? 3 : 2, BO.drop[0], BO.drop[1] + 1); if (A) { if (e.all) A.fanfare(); else A.tada(); } fresh = W.fresh = { id: e.id, x: BO.gifts[e.n - 1][2][0], z: BO.gifts[e.n - 1][2][1] };
+          break;
         case 'dip':   // a paint chosen: it splashes out of its pot
           burst(e.x, 0.9, e.z, lowQ ? 10 : 24, [D.SPECIES[e.sp].plank, D.SPECIES[e.sp].plank, '#ffffff'], { speed: 2.4, up: 4, life: 0.8, size: 0.14 }); ring(e.x, e.z, D.SPECIES[e.sp].plank, 2.4, 0.5); if (A) A.buy();
           break;
@@ -760,7 +813,7 @@
       if (P.chop >= 0) { var ct = D.TREES[P.chop]; wantYaw = Math.atan2(ct.x - P.x, ct.z - P.z); }
       else if (P.ham >= 0) wantYaw = Math.atan2(HO.at[0] - P.x, HO.at[1] - P.z);
       var dy = ((wantYaw - pv.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; pv.yaw += dy * Math.min(1, dt * 14);
-      player.position.set(pv.x, P.y || 0, pv.z); player.rotation.y = pv.yaw;
+      player.position.set(pv.x, (P.y || 0) + (pv.up || 0), pv.z); player.rotation.y = pv.yaw;
       // a little squash each time something lands on your back
       pv.squash = (pv.squash || 0) * Math.exp(-dt * 14); player.scale.set(1 + 0.05 * pv.squash, 1 - 0.07 * pv.squash, 1 + 0.05 * pv.squash);
       var spd = Math.hypot(P.vx, P.vz), mv = Math.min(1, spd / 6);
@@ -1027,7 +1080,7 @@
     function billsPool(i) { if (!bills[i]) { bills[i] = M.bills(); scene.add(bills[i]); } return bills[i]; }
     W.snap = function () {
       // jump the camera and everyone to where they are (after loading or a Legacy restart)
-      pv.x = S().p.x; pv.z = S().p.z; flights.length = 0; inbound = {};
+      pv.x = S().p.x; pv.z = S().p.z; flights.length = 0; inbound = {}; sail.snap = true;
       for (var id in PD) { PD[id].out = 0; PD[id].punch = 0; }
       for (var aid in areaFx) areaFx[aid].opening = 0;
       camera.position.set(pv.x, 19, pv.z + 15);

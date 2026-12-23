@@ -123,6 +123,7 @@
     var pace = p.vehicle ? 1.2 : p.speed > 5 ? 1.5 : p.speed > 2.5 ? 1.25 : p.speed > 0.5 ? (p.stealth ? 0.8 : 1) : p.stealth ? 0.5 : 0.8;
     return Math.pow(1 - d / range, S.pow) * (g.seesHead && g.seesChest ? 1 : S.part) * p.vis * (ang < 35 ? 1 : S.edge) * pace * (p.aiming || p.fireHeld ? S.gun : 1) * RP.diff().aware + 1e-4;
   }
+  AI.sight = sight;
   function look(g, p, per) {
     var S = TN.see, k = sight(g, p);
     g.sees = k > 0;
@@ -893,6 +894,7 @@
       }
       g.think -= dt; g.fireCd -= dt; g.meleeCd -= dt; g.stagger = Math.max(0, g.stagger - dt); g.dodgeT = Math.max(0, g.dodgeT - dt); g.blockT = Math.max(0, g.blockT - dt); g.openT = Math.max(0, g.openT - dt); g.limpT = Math.max(0, g.limpT - dt); g.supp = Math.max(0, g.supp - TN.supp.fall * dt);
       var dP = g.pos.distanceTo(p.pos); g.close = g.sees && dP < TN.fire.close;   // (right in front of you nobody waits for a turn)
+      if (g.brain) { if (!(g.stagger > 0)) g.brain(g, dt); continue; }   // (one with orders of his own, tail.js: he watches, and never fights)
       if (g.think <= 0) {
         var per = dP > 70 && g.state !== 'combat' ? TN.thinkFar : TN.think; g.think += per; if (g.think < -per) g.think = 0;
         look(g, p, per); hear(g, p); danger(g, p);
@@ -927,7 +929,7 @@
       if (g.blockT > 0 && !fist) up = 'sprintRifle';                       // the gun held across to take a blow
       // a pistol is carried ready in one hand until there is trouble
       if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? 'readyPistol' : 'holdPistol';
-      a.setUpper(fist ? null : up, 0.22);
+      a.setUpper(fist || g.brain ? null : up, 0.22);
       if (fist && !a.moveOf('guard')) a.move('guard', { stack: true, w: 1 }); else if (!fist && a.moveOf('guard')) a.endMove('guard');
       if (blind && !a.moveOf('blindFire')) a.move('blindFire', { stack: true }); else if (!blind && a.moveOf('blindFire')) a.endMove('blindFire');
       var faced = (hot && !g.running) || (g.state !== 'idle' && g.state !== 'patrol' && up === 'aimIdle'); aim = !fist && /^aim/.test(up);

@@ -8,7 +8,8 @@
  *   three. A job that can't be done yet is passed over for the next one in that day's order, and the three come from different
  *   groups (chopping, carrying, ...) where they can. They begin after WAIT seconds of play, so never over a tutorial.
  *   How much a job asks for is fixed when the day is picked. If the player starts over (a cash-in, a new camp) it can shrink to
- *   what they have now, never grow, and a job that can no longer be done is swapped for the next one.
+ *   what they have now, never grow, and a job that can no longer be done is swapped for the next one. What was done so far
+ *   shrinks with it (half done stays half done), so a start-over never finishes a job by itself.
  *   PRIZES. Each job: one BOOST-second x2 boost, kept until the player starts it. At most KEEP are kept; with the shelf full
  *   the prize starts at once, so it is never lost. All three: SHARE of what the next cash-in would give, at least 1.
  *   No streak and no countdown, and a missed day takes nothing away. Turning the clock forward gets prizes early; a day can't
@@ -131,7 +132,10 @@
       var over = run() !== s.r; s.r = run();
       s.j.forEach(function (j) {
         if (j.d) return;
-        var d = by[j.i]; if (over) j.g = Math.min(j.g, size(d, j.a));
+        var d = by[j.i], was = j.g; if (over && j.n < was) {
+          j.g = Math.min(was, d.key ? Math.max(size(d, j.a), j.n + 1) : size(d, j.a));   // (different ones can't be halved: at least one more to do)
+          if (!d.key && j.g < was) j.n = Math.min(j.g - 1, Math.floor(j.n * j.g / was));
+        }
         if (d.gap && j.n && j.n < j.g && !(s.t - last[j.i] <= d.gap)) j.n = 0;   // the row is broken
         if (j.n >= j.g) finish(s, j);
       });
