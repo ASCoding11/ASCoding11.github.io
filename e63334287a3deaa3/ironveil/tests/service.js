@@ -1,0 +1,45 @@
+/* WWII: Frontline: the campaign's service record and the day's challenges (js/service.js). SHOTS=<folder> also takes pictures.
+     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/service.js */
+const { chromium } = require('playwright');
+const URL = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/ironveil/?q=low&nocine';
+let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), errs = [];
+  const open = async (ctx, lang, rec) => { const c = await browser.newContext(ctx), p = await c.newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300)));
+    await p.addInitScript(([lang, rec]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('lang:v1', lang); if (rec && !localStorage.getItem('ironveil:service')) localStorage.setItem('ironveil:service', rec); }, [lang, rec || '']);
+    await p.route((u) => u.hostname !== 'localhost', (r) => r.abort()); await p.goto(URL); await p.waitForFunction(() => window.__ready && MO.mission.state === 'title', null, { timeout: 300000 }); return p; };
+  const rec = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('ironveil:service') || 'null')), txt = (p, id) => p.evaluate((id) => document.getElementById(id).innerText, id);
+  const deploy = async (p, cp) => { await p.evaluate((cp) => __mo.deploy(cp), !!cp); await p.waitForFunction(() => MO.mission.state === 'intro' || MO.mission.state === 'play', null, { timeout: 80000 }); await p.evaluate(() => { MO.player.god = true; for (let i = 0; i < 40 && MO.mission.state !== 'play'; i++) __mo.step(5); }); };
+  // pick the day's three: a day on which row r has challenge k
+  const day = (p, r, k) => p.evaluate(([r, k]) => { const R = MO.service; for (let i = 0; i < 90; i++) { R.now = Date.UTC(2027, 0, 1 + i, 12); if (R.tasks(R.day())[r] === R.POOL[r][k]) return R.day(); } return ''; }, [r, k]);
+  const p = await open({ viewport: { width: 1366, height: 768 } }, 'en');
+  const all = await p.evaluate(() => { const R = MO.service, seen = new Set(); let same = 0, was = ''; for (let i = 0; i < 90; i++) { R.now = Date.UTC(2027, 0, 1 + i, 12); const l = R.tasks(R.day()); l.forEach((t) => seen.add(t[0])); l.forEach((t, k) => { if (was && was[k] === t[0]) same++; }); was = l.map((t) => t[0]); } delete R.now; return [seen.size, R.POOL.flat().length, same]; });
+  check(all[0] === all[1] && !all[2], 'over ninety days every challenge comes up, and none two days running', all);
+  await p.evaluate(() => document.getElementById('b-missions').click()); let t = await txt(p, 'rc-camp'); check(/New Arrival/i.test(t) && /300 points to Steady Hand/.test(t) && /Finish a mission to start/.test(t) && await rec(p) === null, 'a new player sees the first name, what the next takes and the day\'s three; nothing is saved yet', t);
+  if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/sv-new.png' });
+  // --- a mission without the Thompson or a grenade, with a silent kill, one with the rifle, and one of the squad's
+  await day(p, 1, 1); await p.evaluate(() => { const R = MO.service, d = R.day(); const l = R.tasks(d); window.__l = l.map((x) => x[0]); }); await deploy(p);
+  const kills = await p.evaluate(() => { const P = MO.player, E = MO.enemies; E.clear(); const f = [-Math.sin(P.yaw), -Math.cos(P.yaw)], out = [];
+    let s = E.spawn('r', P.pos.x + f[0] * 1.6, P.pos.z + f[1] * 1.6, { face: P.yaw + Math.PI }); P.pitch = 0; __mo.step(1); MO.input.meleeP = true; MO.weapon.update(0.033); MO.input.meleeP = false; for (let i = 0; i < 30 && s.alive; i++) __mo.step(1); out.push(s.alive, MO.service.read().q, MO.service.read().k);
+    s = E.spawn('r', P.pos.x + f[0] * 12, P.pos.z + f[1] * 12, {}); s.hit(999, false, 0, 1, true, { kind: 'shot', gun: 'rifle' }); out.push(MO.service.read().k);      // (as the squad does it: no 'hit' for you)
+    s = E.spawn('r', P.pos.x + f[0] * 12, P.pos.z + f[1] * 12, {}); MO.emit('hit', true, s.hit(999, true, 0, 1, true, { kind: 'shot', gun: 'rifle' })); out.push(MO.service.read().k); return out; });
+  check(!kills[0] && kills[1] === 1 && kills[2] === 1, 'the rifle butt from behind counts as one taken silently', kills); check(kills[3] === 1 && kills[4] === 2, 'a man the squad brings down is not yours; one you shoot is', kills);
+  await p.evaluate(() => { MO.player.shots = 10; MO.player.hits = 5; MO.mission.complete(); }); await p.waitForTimeout(300); let o = await rec(p); const got = await p.evaluate(() => { const R = MO.service, o = R.read(); return R.tasks(o.day).filter((q, i) => o.c[i] >= q[1]).map((q) => q[0]); });
+  const grade = await p.evaluate(() => MO.save.missions.nightdrop.best);
+  check(got.indexOf('Finish a mission without firing the Thompson') >= 0, 'finished without the Thompson: that challenge is done', got); check(o.m === 1 && o.w === 1 && o.p === 100 + 20 * grade + 150 * got.length, 'the mission: 100, 20 a grade step (' + grade + '), 150 a challenge (' + got.length + '): ' + o.p, o);
+  t = await txt(p, 'rc-done'); check(t.indexOf('+' + o.p + ' points') >= 0 && /Challenge done: Finish a mission without firing the Thompson/.test(t), 'the last screen says what it was worth', t); if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/sv-done.png' });
+  // --- with it fired: not done; a grenade: not done; a retry: not clean
+  await day(p, 2, 1); await deploy(p); await p.evaluate(() => { const P = MO.player; for (let i = 0; i < 90; i++) __mo.step(1); MO.input.fire = true; for (let i = 0; i < 6; i++) MO.weapon.update(0.033); MO.input.fire = false; MO.actions.throwNade(); for (let i = 0; i < 40; i++) __mo.step(1); });
+  const e = await p.evaluate(() => { const R = MO.service, seen = []; const m = R.mark; R.mark = (o, e) => { seen.push(e); m(o, e); }; MO.mission.retries = 1; MO.mission.complete(); R.mark = m; return seen[0]; }); o = await rec(p); check(e.smg > 0 && e.nade === 1 && !e.clean && o.m === 2 && o.w === 1, 'the Thompson fired, a grenade thrown and a retry are all noticed', [e, o]);
+  // --- a second finish adds nothing by itself; kept over a reload; an odd save reads as nought
+  const twice = await p.evaluate(() => { const a = localStorage.getItem('ironveil:service'); MO.service.finish(5, 1); return a === localStorage.getItem('ironveil:service'); }); check(twice, 'the same mission is not counted twice');
+  const odd = await p.evaluate(() => { const K = 'ironveil:service', keep = localStorage.getItem(K), out = []; for (const b of ['[]', '{"p":-4,"m":"x","c":7}', 'nope', 'null']) { localStorage.setItem(K, b); const r = MO.service.read(); out.push(r.p + r.m + r.c.join('')); } localStorage.setItem(K, keep); return out; }); check(odd.every((x) => x === '0000'), 'an odd save reads as nought', odd);
+  await p.reload(); await p.waitForFunction(() => window.__ready && MO.mission.state === 'title', null, { timeout: 300000 }); await p.evaluate(() => document.getElementById('b-missions').click()); check(/Missions finished: 2\. Without a retry: 1\. Taken silently: 1\./.test(await txt(p, 'rc-camp')), 'opened again, it is still there', await txt(p, 'rc-camp')); await p.context().close();
+  // --- phones, in Spanish: it fits, both ways, on both screens
+  for (const [name, w, h] of [['up', 390, 844], ['side', 844, 390]]) { const q = await open({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }, 'es', JSON.stringify({ v: 1, m: 5, w: 3, k: 60, q: 7, p: 280 }));
+    await q.evaluate(() => document.getElementById('b-missions').click()); await q.waitForTimeout(300); if (process.env.SHOTS) await q.screenshot({ path: process.env.SHOTS + '/sv-list-' + name + '.png' }); const a = await txt(q, 'rc-camp'); await q.evaluate(() => document.getElementById('b-mclose').click());
+    await deploy(q); await q.evaluate(() => MO.mission.complete()); await q.waitForTimeout(400); if (process.env.SHOTS) await q.screenshot({ path: process.env.SHOTS + '/sv-done-' + name + '.png' });
+    const f = await q.evaluate(() => { const c = document.querySelector('#done .card'), b = document.getElementById('b-again').getBoundingClientRect(); return [c.scrollWidth <= c.clientWidth + 1, Math.round(b.bottom), innerHeight, document.getElementById('rc-done').innerText]; });
+    check(f[0] && f[1] <= f[2] && /Pulso firme/i.test(f[3]) && /Recién llegado/i.test(a) && !/[Ff]inish|[Pp]oints/.test(a + f[3]), name + ': in Spanish, a promotion, and the buttons still on the screen', [f, a]); await q.context().close(); }
+  check(!errs.length, 'no page errors', errs); await browser.close(); console.log(failed ? failed + ' FAILED' : 'all passed'); process.exit(failed ? 1 : 0);
+})().catch((e) => { console.log('FAIL ' + (e.stack || e)); process.exit(1); });
