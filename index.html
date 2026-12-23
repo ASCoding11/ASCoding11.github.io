@@ -50,24 +50,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<script>/* The intro film (intro/, see README): plays over this page the first time a browser opens it, on a computer that
-   can draw it well, and never when the address carries a # (an invite code, a game, #new). The cover goes up here,
-   before the page is drawn (html.intro-on, styled below); intro/film.js does the rest, and `intro:end` on window says
-   the film is fading out, which is when the wind tunnel and the hero's entrance start. ?intro plays it again, and so
-   does "Replay intro" in the hero (anything marked data-intro-replay), on any computer that can draw it at all. */
+<script>/* The intro film (intro/, see README): a short video that plays over this page the first time a browser opens
+   it, and never when the address carries a # (an invite code, a game, #new). The cover goes up here, before the page
+   is drawn (html.intro-on, styled below); intro/player.js does the rest, and `intro:end` on window says the film is
+   fading out, which is when the wind tunnel and the hero's entrance start. ?intro plays it again, and so does
+   "Replay intro" in the hero (anything marked data-intro-replay). It starts silent when it plays by itself, because
+   a browser won't let a page make noise unasked; started by the Replay tap, it plays with its sound. */
 (function(){
-  var d=document,r=d.documentElement,w=window,n=navigator,V='2',forced=/[?&]intro\b/.test(location.search);
-  // the film's own file, asked for once; no() if it never comes
+  var d=document,r=d.documentElement,w=window,n=navigator,V='3',forced=/[?&]intro\b/.test(location.search);
+  // the player's own file, asked for once; no() if it never comes
+  var asking=null;
   function film(ok,no){
     if(w.ASIntro){ok();return}
-    var s=d.createElement('script'),dead=false,t=setTimeout(function(){dead=true;no()},8000);
-    s.src='/intro/film.js?v='+V;s.async=true;
-    s.onload=function(){if(dead)return;clearTimeout(t);if(w.ASIntro)ok();else no()};
-    s.onerror=function(){if(dead)return;clearTimeout(t);no()};
+    if(asking){asking.push([ok,no]);return}
+    asking=[[ok,no]];
+    function tell(i){var q=asking;asking=null;q.forEach(function(f){f[i]()})}
+    var s=d.createElement('script'),dead=false,t=setTimeout(function(){dead=true;tell(1)},8000);
+    s.src='/intro/player.js?v='+V;s.async=true;
+    s.onload=function(){if(dead)return;clearTimeout(t);tell(w.ASIntro?0:1)};
+    s.onerror=function(){if(dead)return;clearTimeout(t);tell(1)};
     d.head.appendChild(s);
   }
-  // "Replay intro": the film again, in place. The wind tunnel underneath rests while it plays (__introOn), and a
-  // computer that can't play it says so beside the button. With no scripts the link opens the film's own page.
+  // "Replay intro": the film again, in place, with its sound. The wind tunnel underneath rests while it plays
+  // (__introOn). With no scripts the link opens the film's own page.
   var busy=false;
   d.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('[data-intro-replay]'):null;
@@ -76,17 +81,17 @@
     if(busy||w.__introOn)return;
     busy=true;
     var note=d.getElementById('intro-note');if(note)note.textContent='';
-    // someone who turned the narrator on last time: an iPhone only lets a page speak if it first speaks inside a tap,
-    // and the film itself is still loading when this one ends, so a word at no volume is said here and now
-    try{if(localStorage.getItem('as:intro:sound')==='1'&&w.speechSynthesis&&w.SpeechSynthesisUtterance){var u=new w.SpeechSynthesisUtterance(' ');u.volume=0;w.speechSynthesis.speak(u)}}catch(x){}
     function wind(){if(!w.__introOn)return;w.__introOn=false;try{w.dispatchEvent(new Event('intro:end'))}catch(x){}}
     function done(why){
       wind();busy=false;
       if(note&&why==='fail')note.textContent="The intro can't play on this device.";
-      if(note&&why==='slow')note.textContent='The intro is too heavy for this device, so it stopped early.';
+      if(note&&why==='slow')note.textContent="The intro didn't load, so it stopped. Check the connection and try again.";
     }
-    film(function(){w.__introOn=true;w.ASIntro.play({force:true,patience:90,onEnding:wind,onDone:done})},function(){done('fail')});
+    // The player is already here (fetched just after the page loaded, below), so the video starts inside this very
+    // tap: an iPhone only lets a video be heard if it is started that way.
+    film(function(){w.__introOn=true;w.ASIntro.play({sound:true,patience:30,onEnding:wind,onDone:done})},function(){done('fail')});
   });
+  w.addEventListener('load',function(){setTimeout(function(){if(!w.ASIntro&&d.querySelector('[data-intro-replay]'))film(function(){},function(){})},1200)});
   function wanted(){
     try{
       if(forced)return true;
@@ -94,12 +99,8 @@
       if(n.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(n.userAgent))return false;
       if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(display-mode: standalone)').matches)return false;
       var c=n.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return false;
-      if(/CrOS/.test(n.userAgent)||n.deviceMemory<=2||n.hardwareConcurrency<=2)return false;
-      // the graphics card: with none, or a small one, the page just opens (pickQuality in film.js asks the same question)
-      var gl=d.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});if(!gl)return false;
-      var x=gl.getExtension('WEBGL_debug_renderer_info'),g=x?String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)):'',l=gl.getExtension('WEBGL_lose_context');
-      if(l)l.loseContext();
-      return !/swiftshader|llvmpipe|software|basic render|Mali-[4T]|Adreno \(TM\) [1-5]\d\d|PowerVR|Intel.*(HD Graphics [2-5]\d\d\d?\b|HD Graphics\)|GMA)/i.test(g);
+      // it is a video now, so any computer or phone that plays video can show it (the film drawn live needed a good graphics card)
+      return !!d.createElement('video').canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"');
     }catch(e){return false}
   }
   if(!wanted())return;
@@ -109,8 +110,8 @@
   function start(){
     // marked as seen before anything loads, so a browser that can't cope with it is never asked twice
     try{localStorage.setItem('as:intro',V)}catch(e){if(!forced){end();return}}
-    // (if the film's own file never comes, the page opens instead)
-    film(function(){if(over)return;w.ASIntro.play({patience:forced?90:12,force:forced,onEnding:end,onDone:end})},end);
+    // (if the player's own file never comes, the page opens instead)
+    film(function(){if(over)return;w.ASIntro.play({patience:forced?30:10,onEnding:end,onDone:end})},end);
   }
   // opened in a background tab: the film waits under its cover until the tab is looked at
   if(d.hidden)d.addEventListener('visibilitychange',function f(){if(!d.hidden){d.removeEventListener('visibilitychange',f);start()}});else start();
