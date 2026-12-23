@@ -49,13 +49,14 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     const hue = { Blue: (r, g, b) => b > r && b > g, Red: (r, g, b) => r > 1.6 * g && r > 1.6 * b, Green: (r, g, b) => g > r && g > b, White: (r, g, b) => Math.min(r, g, b) > 205 };
     WP.CAST.filter(q => q.role === 'visitor').forEach(q => { const l = J.LOOKS[q.id], h = hue[(l || '').split(' ')[0]], v = parseInt(q.make().colors.top.slice(1), 16); out.looks.push([q.id, l, !!l && q.tag.indexOf(l) === 0, !!h && h(v >> 16, v >> 8 & 255, v & 255)]); });
     for (let n = 0; n < 4 && out.seen.length < 6; n++) {
-      J.list(); document.getElementById('sideGuard').click(); J.start(); M.put(22.5, 34);
+      J.list(); document.getElementById('sideGuard').click(); J.start(); M.put(22.5, 34); const met = new Map();      // who really was near a thief, with nothing in between, and when
       for (let i = 0; i < 4000 && J.state === 'on' && out.seen.length < 6; i++) {
         M.step(1 / 20);
+        if (i % 4 === 0) J.rogues().list.forEach(t => M.crowd.people.forEach(p => { if (!p.guard && Math.hypot(p.x - t.p.x, p.z - t.p.z) < 9.1 && J.line(p.x, p.z, t.p.x, t.p.z)) { if (!met.has(p)) met.set(p, new Map()); met.get(p).set(t, J.time); } }));
         J.clues.slice().forEach(q => {
-          if (q.__seen) return; q.__seen = true; const t = J.rogues().list.find(t => !t.caught && t.p.id === q.id && Math.hypot(t.p.x - q.p.x, t.p.z - q.p.z) < 9.6 && (WP.MAP.at(t.p.x, t.p.z) || {}).id === q.at);
-          out.seen.push(q.what + ' ' + q.id + ' ' + q.at); if (!t) out.bad.push(q.what + ' ' + q.id + ' ' + q.at);
-          M.put(q.p.x, q.p.z); M.step(1 / 20); if (q.heard && J.heard && J.known.indexOf(q.id) >= 0) out.told++; M.put(22.5, 34);
+          if (q.__seen) return; q.__seen = true; const t = q.file.t, at = met.get(q.p) && met.get(q.p).get(t), n = J.book.next(q.file);
+          out.seen.push(n + ' ' + q.id); if (!t || t.p.id !== q.id || at === undefined || J.time - at > 41) out.bad.push(n + ' ' + q.id + ' ' + (J.time - at));
+          M.put(q.p.x, q.p.z); M.step(1 / 20); if (J.known.indexOf(q.id) >= 0 && (n === 'look' ? q.file.look : q.file[n] && !q.file[n].gone)) out.told++; M.put(22.5, 34);
         });
       }
     }

@@ -40,5 +40,7 @@
     g.g.visible = true; follow(f);
   }
   function follow(f) { var n, g; for (n in f.gear) { g = f.gear[n]; if (g.chest && g.g.visible) { g.g.matrix.multiplyMatrices(f.bones.chest.matrixWorld, g.at); g.g.matrixWorldNeedsUpdate = true; } } }
-  WP.gear = { put: put, follow: follow };
+  // the head turned round, for somebody who looks over their shoulder. After f.update(), which sets it afresh every time
+  function look(f, a) { f.bones.head.quaternion.multiply(Q.setFromEuler(E.set(0, a, 0))); f.bones.head.updateMatrixWorld(true); }
+  WP.gear = { put: put, follow: follow, look: look };
 })();

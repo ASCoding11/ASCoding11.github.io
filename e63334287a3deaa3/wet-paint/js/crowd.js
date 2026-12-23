@@ -29,6 +29,8 @@
  *   c.gawp({ x, z } or null)      something is going on there: whoever stands nearby turns to look
  *   c.panic(x, z, far, but)       everybody on their feet within `far` metres runs for it, except `but`; c.wild: seconds until it is over
  *   c.gone(p, on)                 not in the museum (or back in it): a guard whose place the player takes
+ *   c.rule                        null, or (p) => (place) => may this visitor go there next?, with .way(walk). Only in a round alone as the guard (js/clues.js)
+ *   p.peek                        how far their head is turned over their shoulder (radians)
  *   p.tube, p.pad, p.easel        what they have on them (js/gear.js). A few visitors have been to the shop and carry a tube
  *
  * FOR AN ONLINE ROUND (js/online.js), where the same people have to be in the same places in every browser:
@@ -200,9 +202,9 @@
     // how much more a room draws people than its few places would by themselves: without this the cafe and the halls stand empty
     var DRAW = { cafe: 2.6, reading: 4, hall: 1.9, cloak: 3, shop: 1.7, jewel: 1.5, antiq: 1.15, portrait: 1.15, grand: 0.8, court: 0.85 };
     function choose(p) {
-      var list = p.guard ? floor.posts : floor.places, t = taken[p.kind], w = [], sum = 0, i, q, d, k, dx, dz, r, club = o.party && !p.guard && p.n < o.party.n;
+      var list = p.guard ? floor.posts : floor.places, t = taken[p.kind], w = [], sum = 0, i, q, d, k, dx, dz, r, club = o.party && !p.guard && p.n < o.party.n, rule = !p.guard && c.rule && c.rule(p);
       for (i = 0; i < list.length; i++) {
-        q = list[i]; w[i] = 0; if (t[i] || q.shut || (o.shut && q.room === o.shut && !p.guard) || q === p.place || p.lately.indexOf(q.n) >= 0) continue;
+        q = list[i]; w[i] = 0; if (t[i] || q.shut || (o.shut && q.room === o.shut && !p.guard) || q === p.place || p.lately.indexOf(q.n) >= 0 || (rule && !rule(q))) continue;
         dx = q.x - p.place.x; dz = q.z - p.place.z; d = dx * dx + dz * dz;
         // mostly somewhere near, now and then right across the museum. (Only + - * /: exp and the like differ between browsers.)
         k = p.guard ? 1 / (1 + (d - 80) * (d - 80) / 9000) : 1 / (1 + d / 60) + 0.05;
@@ -217,7 +219,7 @@
     function until(p) { return p.legs[p.legs.length - 1].t2; }
     function soonest() { var b = 0, i; for (i = 1; i < people.length; i++) if (until(people[i]) < until(people[b])) b = i; return people[b]; }
     function next(p) {                                 // their stop is over: free the place, pick another and work out the walk
-      var from = p.place, t0 = until(p), to, w, n; hold(p, from, -1); for (n = 0; n < 6; n++) { to = choose(p); w = to === from ? null : floor.way(p.kind, from.c, to); if (!o.shut || p.guard || !w || !through(w, o.shut)) break; w = null; to = from; } if (!w || w.pts.length < 2) { w = null; to = from; }
+      var from = p.place, t0 = until(p), to, w, n, rule = !p.guard && c.rule && c.rule(p); hold(p, from, -1); for (n = 0; n < 6; n++) { to = choose(p); w = to === from ? null : floor.way(p.kind, from.c, to); if (p.guard || !w || ((!o.shut || !through(w, o.shut)) && (!rule || rule.way(w)))) break; w = null; to = from; } if (!w || w.pts.length < 2) { w = null; to = from; }
       hold(p, to, 1); p.lately.push(from.n); if (p.lately.length > (p.guard ? 5 : 4)) p.lately.shift(); p.place = to;
       var t1 = t0 + (w ? TURN + w.len / WP.PACE : 0); p.legs.push({ t0: t0, t1: t1, t2: t1 + stay(p, to), path: w && w.pts, len: w ? w.len : 0, place: to, k: 0 });
     }
@@ -422,7 +424,7 @@
         d = c.distanceTo(ball.center); if (!p.shown) { p.shown = true; scene.add(f.root); p.clock = Math.max(p.clock, 0.02); gap = 0; } else gap = d < NEAR ? 0 : d < NEAR * 2.2 ? 1 : 2;
         stats.shown++; f.root.position.set(p.x, 0, p.z); f.root.rotation.y = p.yaw;
         far = d > NEAR * (p.isFar ? 0.9 : 1); if (far !== p.isFar) { p.isFar = far; f.far(far); } if (far) stats.far++;
-        if (dt > 0 && gap && (tick + i) % (gap + 1)) { /* not this frame */ } else { act(p, f); f.update(Math.min(0.1, p.clock)); p.clock = 0; stats.posed++; carry(p, f, 'tube'); carry(p, f, 'pad'); carry(p, f, 'easel'); if (f.gear) WP.gear.follow(f); }
+        if (dt > 0 && gap && (tick + i) % (gap + 1)) { /* not this frame */ } else { act(p, f); f.update(Math.min(0.1, p.clock)); p.clock = 0; stats.posed++; carry(p, f, 'tube'); carry(p, f, 'pad'); carry(p, f, 'easel'); if (p.peek) WP.gear.look(f, p.peek); if (f.gear) WP.gear.follow(f); }
         // someone between the camera and the player turns see-through before the camera is inside them
         near = veil(p, c, me, clamp(c.y, 0.3, f.height - 0.25)); p.veil = p.veil === undefined || now || !dt ? near : p.veil + (near - p.veil) * (1 - Math.exp(-dt * 11)); if (p.veil > 0.985) p.veil = 1; fade(p, f, p.veil);
         if (blobs && n < CAP) { s = p.fig.def.build.round.belly; M.makeRotationX(-PI / 2); M.scale(spot.set(s * 3.1, s * 2.7, 1)); M.setPosition(p.x, 0.041, p.z); blobs.setMatrixAt(n++, M); }
