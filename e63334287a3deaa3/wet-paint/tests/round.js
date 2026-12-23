@@ -54,6 +54,11 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     const M = WP.museum, J = M.job, out = []; J.list(); document.getElementById('sideThief').click(); J.start(); M.put(22.5, 33, Math.PI);
     [[0, 0, 0], [1, 0, 0], [1, 1, 1], [2, 0, 0], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 0, 0], [3, 2, 2], [3, 1, 1], [4, 0, 0], [4, 1, 0], [4, 2, 0], [3, 3, 3], [4, 4, 3]].forEach(s => { J.wanted.forEach((w, i) => { w.step = s[i]; }); J.hud(); M.frame(0.001); out.push(s.join('') + (document.querySelector('.goal').textContent.match(/Step (\d) of 4/) || [])[1]); }); J.list(); return out; });
   ok(goal.join(' ') === '0001 1001 1112 2003 2112 2212 2223 3004 3223 3114 4001 4101 4203 3334 4434', 'the card says what to do next, also for somebody who does them one by one', goal);
+  // the thief's levels: more guards on duty each time, and fakes that run sooner; neither on the other side
+  const ramp = await p.evaluate(() => {
+    const M = WP.museum, J = M.job, was = localStorage.getItem('wetpaint:levels'), out = [], go = (s, n) => { J.list(); document.getElementById(s).click(); const b = document.querySelectorAll('#levels button')[n]; b.disabled = false; b.click(); J.start(); out.push(J.guards.filter(g => !g.p.gone).length + '/' + Math.round(J.lasting(100))); };
+    [0, 1, 2, 3].forEach(n => go('sideThief', n)); [0, 3].forEach(n => go('sideGuard', n)); J.list(); document.querySelectorAll('#levels button')[0].click(); document.getElementById('sideThief').click(); document.querySelectorAll('#levels button')[0].click(); if (was) localStorage.setItem('wetpaint:levels', was); else localStorage.removeItem('wetpaint:levels'); return out.join(' '); });
+  ok(ramp === '3/100 4/80 6/60 7/50 2/100 2/100', 'more guards and quicker paint on each of the thief\'s levels, not on the guard\'s side', ramp);
   // the last level for guards: a thief who has carried a picture out comes back as somebody else, but not while the player looks, and the card forgets the old look
   const mask = await p.evaluate(() => {
     const M = WP.museum, J = M.job, out = {}, was = localStorage.getItem('wetpaint:levels'), go = n => { J.list(); document.getElementById('sideGuard').click(); const b = document.querySelectorAll('#levels button')[n]; b.disabled = false; b.click(); J.start(); };

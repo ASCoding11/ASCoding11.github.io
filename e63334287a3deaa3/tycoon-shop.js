@@ -106,7 +106,7 @@
     motherlode: 'A free extra miner in every shaft you have and every one you open, +25% output each. Every sale pays 15% more too.',
     gearhead: 'A free extra helper of every kind you have unlocked, at once. Every job, sale and building pays 35% more too.'
   };
-  var crewHead = { heartwood: 'More helpers, free and at once', motherlode: 'More miners, free and at once', gearhead: 'More helpers, free and at once' };
+  var crewHead = { heartwood: 'More helpers, right away', motherlode: 'More miners, free and at once', gearhead: 'More helpers, free and at once' };
   // Each game gets its own copy of the shared passes, so a live price change for one game's pass (reprice, below) stays in
   // that game.
   Object.keys(PASSES).forEach(function (g) { PASSES[g] = PASSES[g].concat(SHARED.map(function (x) { var c = {}; for (var k in x) c[k] = x[k]; if (!c.desc) c.desc = crewDesc[g]; return c; })); });
@@ -330,24 +330,26 @@
   }
   function looksHost() {
     return { core: G.core, L: L, esc: esc, svg: svg, on: looksOn, all: function () { return allPasses(G.game); }, has: function (id) { return SV.owned.indexOf(id) >= 0; },
-      sure: sureStr, words: function (m) { return m % MPE ? mgStr(m) : emStr(m / MPE); }, chip: function (m) { return m % MPE ? MANGO + ' ' + m : GEM + ' ' + m / MPE; },
-      say: say, render: render, close: close, open: function (s) { api.open(s); }, buy: buyLook };
+      say: say, render: render, close: close, open: function (s) { api.open(s); }, drops: openDrops };
   }
-  function buyLook(id, price) {
-    if (busy || !G || !(price > 0)) return;
-    if (SV.signedIn === false) return signIn('look:' + id);
-    busy = true; render(); msg(L('Buying…'));
-    call('wallet/buy', { what: 'item:' + id, req: rid(), expect: price }).then(function (d) {
-      busy = false; if (d.state) adopt(d.state);
-      TycoonLooks.bought(id); render(); msg(L('Done. Thanks for supporting the site!'));
-    }, function (e) {
-      busy = false;
-      if (e.reason === 'price' && e.data && Object.prototype.hasOwnProperty.call(e.data, 'prices')) { LIVE = e.data.prices; reprice(LIVE); lookPrices(); }
-      if (e.reason === 'signin') SV.signedIn = false;
-      render();
-      msg(e.reason === 'funds' ? L('You need {n} more. Tap + for emeralds.', { n: balStr((e.data && e.data.need) || 0) }) : e.message, true);
-    });
+  // The looks' drops: the site's shop on this game's own tab, over the game (gameshop.js). What was won there is read back.
+  function openDrops(tab) { if (window.GameShop && GameShop.on()) { close(); GameShop.open(typeof tab === 'string' ? tab : 'game'); } }
+  // "Get emeralds": the same shop on its emerald packs, over the game. Closing it comes back to this panel where it was
+  // left, or to the Buy now card if that is still short of cash. (Without gameshop.js the link opens the shop in another tab.)
+  var again = null;
+  function emeralds() {
+    if (!window.GameShop || !GameShop.on()) return false;
+    var a = { q: qb, top: ov && ov.firstChild ? ov.firstChild.scrollTop : 0 };
+    openDrops('emeralds'); again = a; return true;
   }
+  document.addEventListener('gameshop', function (e) {
+    if (!e.detail || e.detail.open || !G) return;
+    var a = again; again = null;
+    if (!a || api.isOpen()) { refresh(); return; }
+    if (a.q) { var m = missing(a.q); if (!(m > 0)) { refresh(); return; } quote(a.q, m); }
+    qb = a.q; open(''); if (!qb && ov.firstChild) ov.firstChild.scrollTop = a.top;
+  });
+  document.addEventListener('gameshop:wear', function (e) { var t = window.TycoonLooks, id = e.detail && e.detail.id; if (!t || !G) return; e.preventDefault(); refresh().then(function () { t.wear(id); }); });
 
   // ---------------------------------------------------------------- the panel
   var ICONS = {
@@ -475,9 +477,9 @@
     shown = {};
     var goods = SV.ready && !qb && !SV.closed && !(SV.error && SV.signedIn !== false && !SV.balance && !SV.owned.length);
     h += '<div class="ts-card' + (game === 'gearhead' ? ' flat' : '') + (qb ? ' ts-small' : '') + '" style="' + (LOOK[game] || LOOK.heartwood).map(function (c, i) { return '--ts' + (i + 1) + ':' + c; }).join(';') + '"><div class="ts-top' + (goods ? ' ts-t2' : '') + '"><div class="ts-hd"><h2>' + esc(qb ? L('Buy now') : L('{g} Shop', { g: GAMES[game] })) + '</h2>';
-    // the balance is the way to more emeralds, too (another tab; coming back to this one looks again)
+    // the balance is the way to more emeralds, too (emeralds(), above)
     if (SV.signedIn && !SV.closed) h += SV.captain || qb ? '<span class="ts-bal">' + svg('gem') + esc(balStr(SV.balance)) + '</span>'
-      : '<a class="ts-bal" href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener" title="' + esc(L('Get emeralds')) + '">' + svg('gem') + esc(balStr(SV.balance)) + '<i>+</i></a>';
+      : '<a class="ts-bal" data-em href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener" title="' + esc(L('Get emeralds')) + '">' + svg('gem') + esc(balStr(SV.balance)) + '<i>+</i></a>';
     if (SV.test) h += '<span class="ts-tag">' + esc(L('Test mode')) + '</span>';
     h += '<button type="button" class="ts-x" data-a="close" aria-label="' + esc(L('Close')) + '">&times;</button></div>';
     var looks = goods && looksOn() && window.TycoonLooks ? TycoonLooks.html(busy) : '';
@@ -518,7 +520,7 @@
           '<button type="button" class="ts-b' + (sure === k ? ' sure' : '') + '" data-a="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + esc(sure === k ? sureStr(priceWords(p)) : priceChip(p)) + '</button></div></div>';
       });
       h += '</div>';
-      h += '<div class="ts-ft">' + esc(L('Prices are in emeralds (7 for $0.99) and mangos (17 make an emerald). Tap a price, then tap again to confirm.')) + ' <a href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a></div>';
+      h += '<div class="ts-ft">' + esc(L('Prices are in emeralds (7 for $0.99) and mangos (17 make an emerald). Tap a price, then tap again to confirm.')) + ' <a data-em href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a></div>';
     }
     h += '</div>';
     var top = ov.firstChild && !qb ? ov.firstChild.scrollTop : 0;
@@ -540,6 +542,8 @@
   }, 1000);
   function msg(t, bad) { var m = ov && ov.querySelector('#ts-msg'); if (!m) return; m.textContent = t || ''; m.className = 'ts-msg' + (bad ? ' bad' : ''); clearTimeout(msgT); if (t) msgT = setTimeout(function () { if (m) m.textContent = ''; }, 6000); }
   function onClick(e) {
+    var em = e.target.closest && e.target.closest('a[data-em]');
+    if (em) { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && emeralds()) e.preventDefault(); return; }
     var b = e.target.closest && e.target.closest('[data-a]'); if (!b) return;
     var a = b.getAttribute('data-a');
     if (a === 'close') return close();
@@ -626,9 +630,9 @@
     var o = qb.offer || (qb.offer = quickOffer(qb.short)), p = o && prodOf(o.id);   // one offer for as long as the card is open
     if (!o) return '<div class="ts-q"><p>' + esc(L('That costs more than our biggest cash pack right now.')) + '</p><div class="ts-row"><button type="button" class="ts-b alt" data-a="full">' + esc(L('See the shop')) + '</button></div></div>';
     shown['prod:' + o.id] = { price: mangosOf(p), cash: o.cash };
-    // Not enough emeralds: the button goes to where they are sold (another tab; coming back to this one looks again).
+    // Not enough emeralds: the button goes to where they are sold (emeralds(), above).
     var out = SV.signedIn === false, broke = !out && !SV.captain && SV.balance < mangosOf(p), buyB = out ? '<button type="button" class="ts-b" data-a="signin">' + esc(L('Sign in to buy')) + '</button>' : broke
-      ? '<a class="ts-b" href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a>'
+      ? '<a class="ts-b" data-em href="/e63334287a3deaa3/shop/" target="_blank" rel="noopener">' + esc(L('Get emeralds')) + '</a>'
       : '<button type="button" class="ts-b" data-a="qbuy"' + (busy ? ' disabled' : '') + '>' + esc(L('Buy for {p}', { p: priceWords(p) })) + '</button>';
     return '<div class="ts-q"><p><b>' + esc(qb.label) + '</b><br>' + esc(L('You need {n} more.', { n: money(qb.short) })) + '</p>' +
       '<div class="ts-it">' + tile(p.ico) + '<div><b>' + esc(L(p.name)) + ': +' + esc(money(o.cash)) + '</b><small>' + esc(L('Pays for it right away. Any cash left over is yours.')) + '</small></div></div>' +
@@ -679,7 +683,7 @@
     try { if (window.BackRoomCaptains && BackRoomCaptains.onPerks) BackRoomCaptains.onPerks(function (g) { if (G && g === G.game) { applyPerks(); render(); } }); } catch (e) {}
     if (document.readyState === 'complete') setTimeout(go, 400); else addEventListener('load', function () { setTimeout(go, 400); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && SV.signedIn) refresh(); });
-    // Coming back from buying emeralds on the shop page in another tab.
+    // Coming back from another tab, where emeralds may have been bought.
     addEventListener('focus', function () { if (SV.signedIn && api.isOpen()) refresh(); });
   };
   api.state = function () { return SV; };
@@ -707,7 +711,7 @@
     '2x Boost: 30 minutes': 'Potenciador x2: 30 minutos', '2x Boost: 2 hours': 'Potenciador x2: 2 horas',
     'Every sale pays double, for good.': 'Cada venta paga el doble, para siempre.', 'Every ore sale pays double, for good.': 'Cada venta de mineral paga el doble, para siempre.',
     'Every job and every sale pays double, for good.': 'Cada trabajo y cada venta pagan el doble, para siempre.',
-    'Money banks itself, finished planks fly to you from a few steps away, and every customer tips 60%.': 'El dinero se guarda solo, las tablas terminadas vuelan hacia ti desde unos pasos y cada cliente deja un 60% de propina.',
+    'Money banks itself, finished planks fly to you from a few steps away, and every customer tips 60%.': 'El dinero se guarda solo, los tablones terminados vuelan hacia ti desde unos pasos y cada cliente deja un 60% de propina.',
     'Every shaft, the lift and the minecart run themselves, no managers needed. Nobody slacks off or stops for coffee, and every sale pays 60% more.': 'Cada pozo, el ascensor y la vagoneta funcionan solos, sin gerentes. Nadie holgazanea ni para a tomar café, y cada venta paga un 60% más.',
     'Pay goes straight into your cash, with no register to empty, and every job, sale and building pays 40% more.': 'La paga va directo a tu dinero, sin caja que vaciar, y cada trabajo, venta y edificio paga un 40% más.',
     'Every helper and machine works 50% faster, and trees grow back 50% faster.': 'Cada ayudante y máquina trabaja un 50% más rápido, y los árboles vuelven a crecer un 50% más rápido.',
@@ -730,7 +734,7 @@
     'More miners, free and at once': 'Más mineros, gratis y al instante', 'Extra Hands I': 'Manos extra I', 'Extra Hands II': 'Manos extra II', 'Extra Hands III': 'Manos extra III',
     'Mega Profits': 'Megaganancias',
     'A free extra lumberjack in every area, carrier, forklift driver and foreman, as soon as you have your first. Everything sells for 20% more too.': 'Un leñador más en cada zona, un cargador, un montacarguista y un capataz más, gratis en cuanto tengas el primero. Todo se vende además un 20% más caro.',
-    'More helpers, free and at once': 'Más ayudantes, gratis y al instante', 'Passes': 'Pases', 'Looks': 'Estilos', 'Cash': 'Dinero', 'Boosts': 'Potenciadores',
+    'More helpers, free and at once': 'Más ayudantes, gratis y al instante', 'More helpers, right away': 'Más ayudantes, al instante', 'Passes': 'Pases', 'Looks': 'Estilos', 'Cash': 'Dinero', 'Boosts': 'Potenciadores',
     'A free extra miner in every shaft you have and every one you open, +25% output each. Every sale pays 15% more too.': 'Un minero más, gratis, en cada pozo que tengas y en cada uno que abras, +25% de producción cada uno. Además, cada venta paga un 15% más.',
     'A free extra helper of every kind you have unlocked, at once. Every job, sale and building pays 35% more too.': 'Un ayudante extra gratis de cada tipo que tengas desbloqueado, al instante. Además, cada trabajo, venta y edificio paga un 35% más.',
     'It keeps counting down while you are away.': 'Sigue corriendo mientras no estás.', 'A price just changed. Check it before you tap.': 'Un precio acaba de cambiar. Míralo antes de tocar.', 'Your cash changed. Check the pack before you tap.': 'Tu dinero cambió. Mira el paquete antes de tocar.',

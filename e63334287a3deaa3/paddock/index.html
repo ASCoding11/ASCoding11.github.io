@@ -19,6 +19,7 @@ window.PADDOCK_PREVIEW = true;
 })();
 </script>
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="paddock" data-name="Full Paddock" data-after="#menu .foot a" data-at="before" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -39,7 +40,7 @@ window.PADDOCK_PREVIEW = true;
   Files: js/cars.js and js/tracks.js the data; js/core.js physics and rivals (no drawing); js/body.js and js/shapes.js the
   cars; js/world.js the circuits; js/view.js cars on screen, racing line, cameras, studio; js/fx.js smoke and marks;
   js/audio.js sound; js/career.js rivals' names and fields, events and licences; js/game.js driving and the HUD;
-  js/menus.js and js/career-ui.js every screen. tests/ runs the core in node.
+  js/menus.js and js/career-ui.js every screen; js/net.js rooms and js/online.js racing other people. tests/ runs the core in node.
 -->
 <link rel="stylesheet" href="style.css">
 </head>
@@ -91,6 +92,9 @@ window.PADDOCK_PREVIEW = true;
 <script src="js/game.js"></script>
 <script src="js/menus.js"></script>
 <script src="js/career-ui.js"></script>
+<script src="js/net.js"></script>
+<script src="js/online.js"></script>
+<script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <script src="/analytics/tracker.js" data-site="paddock" defer></script>
 </body>
 </html>

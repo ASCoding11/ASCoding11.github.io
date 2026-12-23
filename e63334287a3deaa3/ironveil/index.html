@@ -31,7 +31,7 @@ window.IV_MP = window.IV_WZ === true;
 })();
 </script>
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
-<script>if (!window.IV_LOCKED) document.write('<script src="es.js"><\/script><script src="/e63334287a3deaa3/captains.js"><\/script>');</script>
+<script>if (!window.IV_LOCKED) document.write('<script src="es.js"><\/script><script src="/e63334287a3deaa3/captains.js"><\/script><script src="/e63334287a3deaa3/gameshop.js" data-game="' + (window.IV_MP ? 'warzone" data-name="WWII Frontline: Warzone" data-after="#mp-set1' : 'ironveil" data-name="WWII: Frontline" data-after="#b-settings') + '" data-at="before"><\/script>');   /* (the last one: the shop in this game) */</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>WWII: Frontline</title>
 <script>if (window.IV_MP) document.title = 'WWII Frontline: Warzone';</script>
@@ -522,7 +522,7 @@ else {
   if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'WWII Frontline: Warzone';
     document.getElementById('n-say').textContent = 'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.'; }
   // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
-  if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/record.js', 'js/bots.js');
+  if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/record.js', 'js/bots.js', 'js/hold.js');
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
   // the Locker's files, once the game has started, for a player who may see it (captains.js can also say so later, or take it back)

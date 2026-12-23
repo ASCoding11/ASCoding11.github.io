@@ -45,7 +45,7 @@
     { id: 'muscle', lic: 1, n: 'Big Bore Double', about: 'Two rounds for the loud ones: an oval, then somewhere with corners.', who: { c: ['muscle'] }, cap: 580, rate: 492, level: 1, prize: 21000, rounds: [['copperhead', 5], ['larkfield', 4]] },
     { id: 'old', lic: 2, n: 'Golden Age', about: 'Built before 1970, on tyres to match.', who: { old: 1970 }, cap: 640, rate: 470, level: 1, prize: 19000, rounds: [['aldermoor', 3, 'evening']] },
     { id: 'exotic', lic: 2, n: 'Riviera Grand Tour', about: 'Exotics in the streets of Porto Selvo, then flat out along the cape.', who: { c: ['exotic'] }, cap: 650, rate: 560, level: 1, prize: 48000, rounds: [['selvo', 4], ['tern', 3, 'evening']] },
-    { id: 'tour', lic: 2, n: 'Touring Series', about: 'Identical K4 Tourings, three rounds, a lot of borrowed paint.', who: { ids: ['tour'] }, cap: 640, rate: 592, level: 1, prize: 62000, rounds: [['larkfield', 5], ['aldermoor', 3], ['momiji', 4]] },
+    { id: 'tour', lic: 2, n: 'Touring Series', about: 'Identical racing saloons, three rounds, a lot of borrowed paint.', who: { ids: ['tour'] }, cap: 640, rate: 592, level: 1, prize: 62000, rounds: [['larkfield', 5], ['aldermoor', 3], ['momiji', 4]] },
     { id: 'jun', lic: 2, n: 'Junior Formula', about: 'The bottom rung of the single-seater ladder. Everybody here wants the top one.', who: { ids: ['junior'] }, cap: 700, rate: 638, level: 1, prize: 56000, rounds: [['tern', 3], ['selvo', 5], ['aldermoor', 3]] },
     { id: 'oval', lic: 2, n: 'Copperhead 25', about: 'Stock cars, twelve laps, inches apart. Use the tow.', who: { ids: ['stock'] }, cap: 660, rate: 609, level: 1, prize: 52000, rounds: [['copperhead', 12, 'evening']] },
     { id: 'gt', lic: 3, n: 'GT World Tour', about: 'Slicks, wings and four very different circuits.', who: { ids: ['gt'] }, cap: 720, rate: 650, level: 2, prize: 150000, rounds: [['aldermoor', 3], ['quay', 4, 'night'], ['momiji', 4, '', 1], ['tern', 4]] },
@@ -82,7 +82,7 @@
     { id: 'i4', lic: 3, kind: 'run', n: 'Trust the wing', car: 'gt', track: 'aldermoor', s0: 1900, s1: 3120, v0: 45, say: 'The faster you go, the harder the air presses you down. Lift where a road car would brake.' },
     { id: 'i5', lic: 3, kind: 'run', n: 'The top step', car: 'gp', track: 'tern', s0: -80, s1: 3343, v0: 60, say: 'A full lap in the Grand Prix car. It is only frightening when you slow down.' }
   ];
-  const TT = { c1: [18.7, 16.3, 15.2], c2: [23.8, 20.8, 19.4], c3: [18.1, 15.8, 14.8], c4: [29.7, 26, 24.2], c5: [86.9, 76, 70.9], n1: [17.4, 15.2, 14.2], n2: [19.5, 17.1, 16], n3: [38, 33.2, 31], n4: [36.5, 31.9, 29.8], n5: [24.2, 21.2, 19.8], i1: [34.9, 30.6, 28.5], i2: [33.7, 29.5, 27.6], i3: [79.1, 69.2, 64.6], i4: [33.5, 29.3, 27.3], i5: [73.1, 64, 59.7] };
+  const TT = { c1: [18.4, 16.1, 15.1], c2: [23.5, 20.6, 19.2], c3: [18.2, 15.9, 14.8], c4: [29.7, 26, 24.2], c5: [87.1, 76.2, 71.1], n1: [16.6, 14.5, 13.5], n2: [18.4, 16.1, 15], n3: [38.5, 33.7, 31.4], n4: [36, 31.5, 29.4], n5: [24.2, 21.2, 19.8], i1: [34.8, 30.4, 28.4], i2: [33.6, 29.4, 27.4], i3: [78.4, 68.6, 64], i4: [33.5, 29.3, 27.3], i5: [72.9, 63.8, 59.5] };
   for (const t of TESTS) t.t = TT[t.id] || [99, 90, 80]; const XBY = {}; for (const t of TESTS) XBY[t.id] = t;
   // watches one attempt. step() after every step of the race: null while it runs, then { ok, t, why }
   class Test {
