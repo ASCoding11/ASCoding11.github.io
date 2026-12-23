@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  People on a turntable: people.html?who=agent,civf1&q=high&light=day
+    who: bodies or kinds, side by side (gap metres apart) · light: day | shade | lamp (a street lamp at night) · fov (30)
+    street=vill|fifth|les: the same people standing in the real city · kind=1: `who` names kinds, not bodies · mood, say=1 (js/faces.js)
+  Drag to turn them, wheel to come nearer, keys 1 to 9: what they do.
+  For tests/shot.js (PAGE=people.html) the five numbers of a place are: distance, camera height, which one of the row the camera stands
+  before (0.5: between the first two), the person's turn in degrees, and what they do (the number in DO): "face:1.0,1.68,0,20,0"
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><title>People</title><base href="../">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#111}canvas{width:100%;height:100%;display:block}#i{position:fixed;left:8px;top:6px;font:12px monospace;color:#fff;text-shadow:0 1px 2px #000;white-space:pre}</style></head>
+<body><canvas id="view"></canvas><div id="i"></div>
+<script src="/lib/three/r187/three.min.js"></script><script src="/lib/three/r187/three-addons.min.js"></script>
+<script>
+(function () {
+  var P = new URLSearchParams(location.search), n = function (k, d) { return P.get(k) == null || P.get(k) === '' ? d : +P.get(k); }, T = THREE;
+  var STREET = { vill: [-549, 3164, -129], fifth: [300, -723, -90], les: [1542, 4295, -7], soho: [58, 4088, -21] }[P.get('street')];
+  // what they do: idle, walk, talk, jog, a weapon up, on the phone, sit, crouch, run
+  var DO = ['idle', 'walk', 'chat', 'jog', 'phone', 'text', 'sit', 'crouch', 'sprint'];
+  var cam = { x: n('x', 3), y: n('y', 1.2), z: n('z', 0), yaw: n('yaw', 0), pitch: n('pitch', 0) }, still = 0, ppl = [];
+  window.__ready = false; window.__go = function (o) { for (var k in o) cam[k] = o[k]; still = 0; window.__ready = false; act(); };
+  function act() {
+    ppl.forEach(function (a) {
+      var d = DO[cam.pitch] || 'idle'; a.drive({ speed: d === 'walk' ? 1.35 : d === 'jog' ? 3 : d === 'sprint' ? 6 : 0, sprint: d === 'sprint' ? 1 : 0, stealth: d === 'crouch' ? 1 : 0 });
+      a.setIdle(d === 'chat' ? (a.sex === 'f' ? 'talkF' : 'talk') : d === 'phone' ? 'phone' : d === 'text' ? (a.sex === 'f' ? 'textF' : 'text') : d === 'sit' ? 'sit' : null, 0);
+      if (a.setMood && P.get('mood')) a.setMood(P.get('mood')); if (a.say && (d === 'chat' || P.get('say'))) a.say(30);
+    });
+  }
+  var s = document.createElement('script'); s.src = 'js/list.js'; s.setAttribute('data-with', STREET ? 'base light city streets landmarks people' : 'base light city people');
+  s.onload = function () { SCRIPTS.then(go).catch(function (e) { console.error(e && e.stack || e); }); }; document.head.appendChild(s);
+  function go() {
+    var R = RP.R; R.init(document.getElementById('view')); R.renderer.debug.checkShaderErrors = true;
+    var at = STREET ? { x: STREET[0], z: STREET[1], yaw: Math.PI - STREET[2] * Math.PI / 180 } : { x: 0, z: 0, yaw: 0 };
+    RP.G.focus = { x: at.x, y: 0, z: at.z, vx: 0, vz: 0 };
+    if (!STREET) ['city', 'roads', 'collide'].forEach(function (k) { var o = RP.sys.get(k); if (o) o.off = true, o.load = null; });
+    return Promise.all([RP.sys.load(), RP.Chars.load()]).then(function () {
+      if (RP.Chars.loadLate) return RP.Chars.loadLate();
+    }).then(function () {
+      RP.sys.run('init'); RP.CityLight.now = true; if (P.get('reach')) RP.City.reach = [+P.get('reach'), 320];
+      var S = R.scene, light = P.get('light') || 'day', c = Math.cos(at.yaw), sn = Math.sin(at.yaw), row = new T.Group(); row.position.set(at.x, 0, at.z); row.rotation.y = at.yaw; S.add(row);
+      if (!STREET) {
+        // a strip of sidewalk and a plain wall behind; for shade a slab stands between them and the sun
+        var g = new T.Mesh(new T.PlaneGeometry(60, 60), new T.MeshStandardMaterial({ color: RP.col('#8d8a85'), roughness: 0.95 })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; S.add(g);
+        var w = new T.Mesh(new T.BoxGeometry(60, 9, 0.3), new T.MeshStandardMaterial({ color: RP.col('#8f7d70'), roughness: 0.9 })); w.position.set(0, 4.5, -4.5); w.receiveShadow = true; S.add(w);
+        if (light === 'shade') { var b = new T.Mesh(new T.BoxGeometry(80, 24, 1), new T.MeshStandardMaterial()); b.position.copy(R.sunDir).multiplyScalar(14); b.position.y = 12; b.lookAt(0, 12, 0); b.castShadow = true; b.material.colorWrite = false; b.material.depthWrite = false; S.add(b); }
+      }
+      if (light === 'lamp') {
+        RP.night = 1; if (RP.Clock.set) RP.Clock.set(23); R.sun.intensity *= 0.03; S.environmentIntensity = 0.1; R.hemi.intensity *= 0.1; if (RP.Sky.dome) RP.Sky.dome.visible = false; S.background = new T.Color(0.004, 0.006, 0.012);
+        var l = new T.SpotLight(RP.col('#ffc98a'), 5, 30, 1.1, 0.7, 2); l.position.set(at.x + 1.6 * c + 1.4 * sn, 6, at.z - 1.6 * sn + 1.4 * c); l.target.position.set(at.x, 0, at.z); S.add(l); S.add(l.target);
+      }
+      var who = (P.get('who') || 'agent').split(','), gap = n('gap', 0.8);
+      who.forEach(function (k, i) { var a = RP.Chars.spawn(P.get('kind') ? k : (RP.Chars.BODIES[k] && RP.Chars.BODIES[k].civ && !RP.Chars.BODIES[k].own ? 'guest' : k), P.get('kind') ? { seed: i } : { body: k, tint: null }); a.root.position.set(at.x + i * gap * c, 0, at.z - i * gap * sn); S.add(a.root); ppl.push(a); });
+      if (P.get('pose')) RP.Faces.pose = Object.fromEntries(P.get('pose').split(',').map(function (s) { s = s.split(':'); return [s[0], +s[1]]; }));
+      if (P.get('look')) ppl.forEach(function (a) { a.lookAt(R.camera.position); });
+      R.camera.far = STREET ? 4000 : 200; R.camera.near = 0.08; R.camera.fov = n('fov', 30); R.camera.updateProjectionMatrix(); act();
+      var info = document.getElementById('i'), look = new T.Vector3(), last = performance.now(), test = !!P.get('test');
+      (function frame() {
+        requestAnimationFrame(frame); var now = performance.now(), dt = test ? 1 / 30 : Math.min(0.1, (now - last) / 1000); last = now;
+        var base = STREET ? RP.City.floor(at.x, at.z) || 0 : 0; row.position.y = base;
+        look.set(cam.z * gap, cam.y, 0).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw).add(row.position);
+        R.camera.position.set(cam.z * gap, cam.y, cam.x).applyAxisAngle(new T.Vector3(0, 1, 0), at.yaw).add(row.position); R.camera.lookAt(look); R.camera.updateMatrixWorld();
+        for (var k = 0, t0 = performance.now(); k < (test && !still ? 24 : 1); k++) ppl.forEach(function (a) { a.root.rotation.y = at.yaw + cam.yaw * Math.PI / 180; a.root.position.y = base; a.update(dt); }); t0 = performance.now() - t0;
+        RP.sys.run('frame', dt, dt, false); if (STREET && test && RP.City.missing) { window.__miss = RP.City.missing; return; }
+        RP.Sky.dome.position.copy(R.camera.position); RP.Sky.dome.scale.setScalar(R.camera.far * 0.9); R.followSun(R.camera.position); R.draw(dt);
+        info.textContent = (P.get('who') || 'agent') + ' | ' + (DO[cam.pitch] || '') + ' | calls ' + R.stats.calls + ' tris ' + (R.stats.tris / 1000 | 0) + 'k people ' + t0.toFixed(1) + ' ms';
+        if (++still > 3) window.__ready = true;
+      })();
+    });
+  }
+  addEventListener('keydown', function (e) { var i = '123456789'.indexOf(e.key); if (i >= 0) { cam.pitch = i; act(); } });
+  var d = null; addEventListener('pointerdown', function (e) { d = [e.clientX, e.clientY]; }); addEventListener('pointerup', function () { d = null; });
+  addEventListener('pointermove', function (e) { if (!d) return; cam.yaw += (e.clientX - d[0]) * 0.5; cam.y = Math.max(0.1, cam.y + (e.clientY - d[1]) * 0.003); d = [e.clientX, e.clientY]; });
+  addEventListener('wheel', function (e) { cam.x = Math.max(0.35, cam.x * Math.exp(e.deltaY * 0.001)); });
+})();
+</script></body></html>
