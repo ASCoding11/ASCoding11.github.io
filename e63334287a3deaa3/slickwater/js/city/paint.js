@@ -32,7 +32,7 @@
     });
     R.E.forEach(function (e) {
       if (e.kind !== 'street') return; var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, i; for (i = 0; i < e.P.length; i += 2) { x0 = Math.min(x0, e.P[i]); x1 = Math.max(x1, e.P[i]); z0 = Math.min(z0, e.P[i + 1]); z1 = Math.max(z1, e.P[i + 1]); }
-      if (!sec[e.i] && Math.max(e.f.length, e.r.length) < 3) return;
+      e.box = [x0 - 20, z0 - 20, x1 + 20, z1 + 20]; if (!sec[e.i] && Math.max(e.f.length, e.r.length) < 3) return;
       for (var x = Math.floor((x0 - 16) / TILE); x <= Math.floor((x1 + 16) / TILE); x++) for (var z = Math.floor((z0 - 16) / TILE); z <= Math.floor((z1 + 16) / TILE); z++) { var k = x + '_' + z, l = lots.get(k); if (!l) lots.set(k, l = []); l.push(e); }
     });
     if (tex.value && RP.Ground.markMat) material();
@@ -61,8 +61,8 @@
     var best = 1e9, P = e.P; for (var j = 0; j < e.S.length - 1; j++) { var x0 = P[j * 2], z0 = P[j * 2 + 1], l = e.S[j + 1] - e.S[j]; if (l < 1e-3) continue; var u = (P[j * 2 + 2] - x0) / l, v = (P[j * 2 + 3] - z0) / l, s = (x - x0) * u + (z - z0) * v, c = Math.max(0, Math.min(l, s)), dx = x - x0 - u * c, dz = z - z0 - v * c, d = dx * dx + dz * dz; if (d < best) { best = d; _p.s = e.S[j] + s; _p.o = (z - z0) * u - (x - x0) * v; } }
     return best < 1e9;
   }
-  function inside(e, x, z, pad) { on(e, x, z); return _p.s > e.sa - pad && _p.s < e.L - e.sb + pad && _p.o > -e.wl - 0.4 && _p.o < e.wr + 0.4; }
-  function turns(e, way) { var o = { l: false, r: false, s: null }, w = 1; RP.Roads.next(e, way).forEach(function (q) { if (q.back || !q.e.ok && q.e.kind === 'street') return; if (q.turn < -0.5) o.l = true; else if (q.turn > 0.5) o.r = true; else if (Math.abs(q.turn) < w) { w = Math.abs(q.turn); o.s = q; } }); return o; }
+  function inside(e, x, z, pad) { var b = e.box; if (x < b[0] || z < b[1] || x > b[2] || z > b[3]) return false; on(e, x, z); return _p.s > e.sa - pad && _p.s < e.L - e.sb + pad && _p.o > -e.wl - 0.4 && _p.o < e.wr + 0.4; }
+  var known = new Map(); function turns(e, way) { var key = e.i * 2 + (way > 0 ? 1 : 0), was = known.get(key); if (was) return was; var o = { l: false, r: false, s: null }, w = 1; RP.Roads.next(e, way).forEach(function (q) { if (q.back || !q.e.ok && q.e.kind === 'street') return; if (q.turn < -0.5) o.l = true; else if (q.turn > 0.5) o.r = true; else if (Math.abs(q.turn) < w) { w = Math.abs(q.turn); o.s = q; } }); known.set(key, o); return o; }
 
   A.tile = function (t) {
     var L = lots.get(t.tx + '_' + t.tz); if (!L || !t.marks || !mat) return; var t0 = performance.now(), R = RP.Roads, G = t.marks.geometry, I = G.attributes.aP.data.array, U = G.attributes.aK.data.array, n = U.length / 64, ox = t.x0 + TILE / 2, oz = t.z0 + TILE / 2, low = [], top = [], keep = [], i, k, e;
