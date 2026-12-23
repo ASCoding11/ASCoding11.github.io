@@ -53,7 +53,7 @@
   var LEVELS = {
     thief: [{ name: 'Quiet morning', what: 'One guard is off sick.', short: 4 }, { name: 'Busy afternoon', what: 'More guards on duty, and paint runs sooner.', short: 3, dry: 0.8 },
       { name: 'Early closing', what: 'Paintings far apart, runny paint, 8 minutes.', far: true, shuts: 480, short: 1, dry: 0.6 }, { name: 'Sharp eyes', what: 'Guards everywhere, runny paint, 7 minutes.', far: true, shuts: 420, sight: 10, dry: 0.5 }],
-    guard: [{ name: 'Quiet morning', what: 'The radio tells you where to look.', tip: 35, slips: 0.35 }, { name: 'Busy afternoon', what: 'Fewer radio calls, and quicker thieves.', tip: 75, quick: 0.8 },
+    guard: [{ name: 'Quiet morning', what: 'The radio tells you where to look.', tip: 35, slips: 0.35 }, { name: 'Busy afternoon', what: 'Fewer radio calls, and quicker thieves.', tip: 50, quick: 0.9 },
       { name: 'Radio silence', what: 'No radio, and visitors forget sooner.', tip: 1e9, quick: 0.7, recall: 35 }, { name: 'Old hands', what: 'No radio, and a new disguise after every picture.', tip: 1e9, quick: 0.5, recall: 35, disguise: true }]
   };
   var $ = function (id) { return document.getElementById(id); };

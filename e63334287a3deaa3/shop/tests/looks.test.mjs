@@ -5,12 +5,13 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { makeKeys, fakeFirestore, fakeStripe, fakeFetch } from './fakes.mjs';
-import { CATALOG, encFields, pack as svPack } from '../../../functions/_wallet.js';
+import { CATALOG, encFields } from '../../../functions/_wallet.js';
 import { OWNERS } from '../../../functions/_captains.js';
 import * as wallet from '../../../functions/api/wallet/index.js';
 import * as buy from '../../../functions/api/wallet/buy.js';
 import * as tycoon from '../../../functions/api/wallet/tycoon.js';
 import * as prices from '../../../functions/api/prices.js';
+import * as owned from '../../../functions/api/owned.js';
 import { resetPricesCache } from '../../../functions/_prices.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
@@ -21,7 +22,7 @@ const ALICE = 'aliceAAAAAAAAAAAAAAAAAAAAAA1', CAP = OWNERS[0];
 const keys = await makeKeys(), env = { FIREBASE_SERVICE_ACCOUNT: keys.serviceAccount, ALLOWED_ORIGINS: BASE };
 let fs = fakeFirestore();
 globalThis.fetch = (u, o) => fakeFetch(keys, fs, fakeStripe({}))(u, o);
-const ROUTES = { 'wallet': wallet, 'wallet/buy': buy, 'wallet/tycoon': tycoon, 'prices': prices };
+const ROUTES = { 'wallet': wallet, 'wallet/buy': buy, 'wallet/tycoon': tycoon, 'prices': prices, 'owned': owned };
 const seed = (uid, w) => fs.docs.set('wallets/' + uid, { fields: encFields(Object.assign({ balance: 0, owned: {}, recent: [], notices: [], reqs: {}, created: 1, updated: 1 }, w)), v: 1 });
 const bal = uid => Number(fs.docs.get('wallets/' + uid).fields.balance.integerValue);
 
@@ -30,6 +31,7 @@ async function open(game, o) {
   const ctx = await browser.newContext({ viewport: o.vp || { width: 900, height: 600 }, hasTouch: !!o.touch, isMobile: !!o.touch }), errors = [], got = [];
   await ctx.route(/firebaseio\.com|gstatic\.com|googleapis\.com|googlesyndication|analytics\/tracker|fonts\.g/, r => r.abort());
   await ctx.route('**/account/account.js', r => r.fulfill({ contentType: 'text/javascript', body: '' }));
+  if (o.pay) await ctx.addInitScript(() => { window.__gameshopOpen = true; });
   if (o.pay) await ctx.route('**/e63334287a3deaa3/wallet.js', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace('enabled: false,', 'enabled: true,') }); });
   if (o.live) await ctx.route('**/shop/catalog/' + game + '.js', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("game: '" + game + "',", "game: '" + game + "', live: true,") }); });
   await ctx.route('https://ascoding11.com/api/**', async r => {
@@ -62,16 +64,16 @@ let passed = 0; const tests = [], test = (n, f) => tests.push([n, f]);
 
 for (const game of Object.keys(GAMES)) {
   if (only && only !== game) continue;
-  test(game + ': the catalogue is exactly what the game draws, at the server\'s prices; a quarter or so is earned; all in Spanish', async () => {
+  test(game + ': the catalogue is exactly what the game draws; a quarter or so is earned; all in Spanish', async () => {
     fs = fakeFirestore(); CATALOG.PUBLIC = false; resetPricesCache(); seed(CAP, {});
     const { ctx, page, errors, looks } = await open(game, { uid: CAP }); await looks();
-    await page.evaluate(() => TycoonShop.open('looks')); await page.waitForFunction(() => TycoonLooks.looks().filter(l => !l.earn).every(l => TycoonLooks.price(l.id) > 0));
-    const L = await page.evaluate(() => { BackRoomLang.set && 0; return TycoonLooks.looks().map(l => ({ id: l.id, name: l.name, slot: l.slot, earn: l.earn ? l.earn.txt : '', desc: l.desc, price: TycoonLooks.price(l.id), c: l.c })); });
+    await page.evaluate(() => TycoonShop.open('looks')); await page.waitForFunction(() => window.BackRoomCosmetics);
+    const L = await page.evaluate(() => { BackRoomLang.set && 0; return TycoonLooks.looks().map(l => ({ id: l.id, name: l.name, slot: l.slot, earn: l.earn ? l.earn.txt : '', desc: l.desc, odds: TycoonLooks.odds(l.id), c: l.c })); });
     const px = Object.values(L)[0].id.split('-')[0], mine = L.filter(l => !l.earn), cat = Object.keys(CATALOG.ITEMS).filter(id => id.startsWith(px + '-'));
     assert.deepEqual(mine.map(l => l.id).sort(), cat.sort(), 'the same items');
     for (const l of mine) {
       const it = CATALOG.ITEMS[l.id], slug = l.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); assert.ok(it[5], l.id + ' is not on sale yet');
-      assert.equal(l.id, px + '-' + l.slot + '-' + slug, 'the name the catalogue gives it'); it[5] = 0; assert.equal(l.price, svPack('item:' + l.id).price, l.id); it[5] = 1;
+      assert.equal(l.id, px + '-' + l.slot + '-' + slug, 'the name the catalogue gives it'); assert.equal(l.odds, null, 'in no drop while it is not on sale');
     }
     const earned = L.length - mine.length; assert.ok(L.length >= 10 && L.length <= 16, 'how many: ' + L.length); assert.ok(earned / L.length >= 0.2 && earned / L.length <= 0.4, 'earned: ' + earned + ' of ' + L.length);
     const words = L.flatMap(l => [l.name, l.desc, l.earn]).filter(Boolean);
@@ -89,12 +91,12 @@ for (const game of Object.keys(GAMES)) {
     }
   });
 
-  test(game + ': signed out, on sale: everything is there at its price, a price asks for a sign-in, and signing in buys nothing', async () => {
+  test(game + ': signed out, on sale: everything is there, passes at their price and looks at their chance, a price asks for a sign-in, and signing in buys nothing', async () => {
     fs = fakeFirestore(); CATALOG.PUBLIC = true; resetPricesCache(); seed(ALICE, { balance: 5000 });
     const { ctx, page, errors, got } = await open(game, { later: ALICE, pay: true, live: true, vp: { width: 390, height: 780 }, touch: true });
     await page.waitForFunction(() => TycoonShop.available()); await page.evaluate(() => TycoonShop.open()); await page.waitForSelector('.ts-it'); await page.waitForSelector('.tl-it'); await page.waitForTimeout(600);
     const seen = await page.evaluate(g => { const C = TycoonShop.CATALOG, t = q => (document.querySelector(q) || {}).textContent || ''; return {
-      want: C.PASSES[g].map(p => ['pass:' + p.id, TycoonShop.price(p.id)]).concat(C.PRODUCTS.map(p => ['prod:' + p.id, TycoonShop.price(p.id)])).filter(x => t('.ts-b[data-a="buy"][data-k="' + x[0] + '"]').trim() !== x[1]), sign: t('.ts-sign'), looks: document.querySelectorAll('.tl-it [data-v="buy"]').length, msg: t('#ts-msg'), wide: document.documentElement.scrollWidth - innerWidth, bal: !!document.querySelector('.ts-bal') }; }, game);
+      want: C.PASSES[g].map(p => ['pass:' + p.id, TycoonShop.price(p.id)]).concat(C.PRODUCTS.map(p => ['prod:' + p.id, TycoonShop.price(p.id)])).filter(x => t('.ts-b[data-a="buy"][data-k="' + x[0] + '"]').trim() !== x[1]), sign: t('.ts-sign'), looks: document.querySelectorAll('.tl-it [data-v="drop"]').length, msg: t('#ts-msg'), wide: document.documentElement.scrollWidth - innerWidth, bal: !!document.querySelector('.ts-bal') }; }, game);
     assert.deepEqual(seen.want, [], 'each at its price'); assert.match(seen.sign, /Sign in with Google/); assert.ok(seen.looks >= 7, 'looks: ' + seen.looks); assert.equal(seen.msg, '', 'no warning on opening'); assert.ok(seen.wide <= 0); assert.equal(seen.bal, false, 'no balance to show');
     const b = '.ts-b[data-a="buy"][data-k="pass:mega"]'; await page.click(b); assert.equal((await page.textContent(b)).trim(), 'Sign in to buy'); assert.equal(await page.evaluate(() => window.asked || 0), 0, 'one tap only says so');
     await page.click(b); await page.waitForSelector('.ts-bal'); assert.equal(await page.evaluate(() => window.asked), 1); await page.waitForTimeout(400);
@@ -104,36 +106,37 @@ for (const game of Object.keys(GAMES)) {
     CATALOG.PUBLIC = false; assert.deepEqual(errors, []); await ctx.close();
   });
 
-  test(game + ': on sale: try on, change your mind, buy with two taps, wear, take off, still there after a reload, gone when signed out', async () => {
+  test(game + ': on sale: try on, change your mind, its button opens the drops and never sells it alone, wear what was won, take off, still there after a reload', async () => {
     fs = fakeFirestore(); CATALOG.PUBLIC = true; resetPricesCache(); seed(ALICE, { balance: 5000 });
-    const px = Object.keys(CATALOG.ITEMS).filter(id => new RegExp('^' + { heartwood: 'hw', motherlode: 'ml', gearhead: 'gh' }[game] + '-').test(id)); px.forEach(id => { CATALOG.ITEMS[id][5] = 0; });
-    const { ctx, page, errors, load, looks } = await open(game, { uid: ALICE, pay: true, live: true }); await looks();
+    const { ctx, page, errors, got, load, looks } = await open(game, { uid: ALICE, pay: true, live: true }); await looks();
     const [a, b2] = await page.evaluate(() => { const L = TycoonLooks.looks().filter(l => !l.earn); return [L[0].id, L.find(l => l.slot !== L[0].slot).id]; });
     const worn = () => page.evaluate(() => Object.values(TycoonLooks.worn()).filter(Boolean).map(l => l.id).sort());
     await page.evaluate(() => TycoonShop.open('looks')); await page.click('[data-v="try"][data-k="' + a + '"]');
     assert.equal(await page.evaluate(() => TycoonShop.isOpen()), false, 'the shop steps aside'); assert.deepEqual(await worn(), [a]); assert.ok(await page.isVisible('.tl-bar'));
-    await page.click('.tl-bar [data-t="x"]'); assert.deepEqual(await worn(), []); assert.equal(bal(ALICE), 5000, 'trying on costs nothing');
-    // the second tap; Confirm goes back to the price after 4 s, so on a slow computer ask again (that never charges)
-    const confirm = async sel => { for (let n = 0; n < 8; n++) { const y = await page.evaluate(s => { const b = document.querySelector(s); if (!b || !/Confirm/.test(b.textContent)) { b && b.click(); return false; } b.click(); return true; }, sel); if (y) return; await page.waitForTimeout(200); } assert.fail('no Confirm on ' + sel); };
-    // from the try-on bar: one tap only asks
-    await page.evaluate(() => TycoonShop.open('looks')); await page.waitForSelector('[data-v="buy"][data-k="' + a + '"]'); const price = await page.evaluate(id => TycoonLooks.price(id), a);
-    await page.click('[data-v="try"][data-k="' + a + '"]'); await page.click('.tl-bar [data-t="buy"]'); await page.waitForTimeout(500); assert.equal(bal(ALICE), 5000, 'one tap buys nothing');
-    assert.match(await page.textContent('.tl-bar [data-t="buy"]'), /Confirm|\d/); await confirm('.tl-bar [data-t="buy"]');
-    await page.waitForFunction(id => TycoonLooks.owns(id), a); assert.equal(bal(ALICE), 5000 - price); assert.deepEqual(await worn(), [a], 'on straight away');
-    // from the panel, a second slot
-    await page.click('[data-v="buy"][data-k="' + b2 + '"]'); assert.equal(bal(ALICE), 5000 - price); await confirm('[data-v="buy"][data-k="' + b2 + '"]'); await page.waitForFunction(id => TycoonLooks.owns(id), b2);
+    await page.click('.tl-bar [data-t="x"]'); assert.deepEqual(await worn(), []);
+    assert.equal(await page.evaluate(id => TycoonLooks.wear(id), a), false, 'not yours yet');
+    // the chance it says is the shop's own, and its button opens this game's drops over the game
+    await page.evaluate(() => TycoonShop.open('looks')); const o = await page.evaluate(id => TycoonLooks.odds(id), a); assert.ok(+o.pct > 0 && +o.pct < 100 && o.price > 0);
+    assert.equal((await page.textContent('[data-v="drop"][data-k="' + a + '"]')).trim(), o.pct + '% in drops');
+    await page.click('[data-v="try"][data-k="' + a + '"]'); await page.click('.tl-bar [data-t="drop"]'); assert.deepEqual(await worn(), [], 'no longer on');
+    assert.match(await page.getAttribute('#gameShop iframe', 'src'), new RegExp('/shop/\\?in=' + game)); await page.evaluate(() => GameShop.close());
+    await page.evaluate(() => TycoonShop.open('looks')); await page.click('[data-v="drop"][data-k="' + b2 + '"]'); assert.equal(await page.evaluate(() => TycoonShop.isOpen()), false); assert.ok(await page.isVisible('#gameShop'));
+    assert.equal(bal(ALICE), 5000); assert.ok(!got.some(u => /wallet\/buy/.test(u)), 'nothing was bought here');
+    // both were won in the shop: closing it reads the wallet again, and "Wear it" puts the look on
+    seed(ALICE, { balance: 4000, owned: { [a]: 1, [b2]: 1 } }); await page.evaluate(() => GameShop.close()); await page.waitForFunction(id => TycoonLooks.owns(id), a);
+    await page.evaluate(ids => ids.forEach(id => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id }, cancelable: true }))), [a, b2]); await page.waitForFunction(() => Object.values(TycoonLooks.worn()).filter(Boolean).length === 2);
     assert.deepEqual(await worn(), [a, b2].sort());
     await load(); await looks(); await page.waitForFunction(() => Object.values(TycoonLooks.worn()).filter(Boolean).length === 2);
     await page.evaluate(() => TycoonShop.open('looks')); await page.click('[data-v="off"][data-k="' + b2 + '"]'); assert.deepEqual(await worn(), [a]);
     // an earned one is never for sale and can't be put on until it is earned
-    const e = await page.evaluate(() => TycoonLooks.looks().find(l => l.earn).id); assert.equal(await page.locator('[data-v="buy"][data-k="' + e + '"]').count(), 0); assert.equal(await page.evaluate(id => TycoonLooks.wear(id), e), false);
-    px.forEach(id => { CATALOG.ITEMS[id][5] = 1; }); CATALOG.PUBLIC = false;
+    const e = await page.evaluate(() => TycoonLooks.looks().find(l => l.earn).id); assert.equal(await page.locator('[data-v="drop"][data-k="' + e + '"]').count(), 0); assert.equal(await page.evaluate(id => TycoonLooks.wear(id), e), false);
+    CATALOG.PUBLIC = false;
     assert.deepEqual(errors, []); await ctx.close();
   });
 }
 
 // The "Trying on" bar on phones: a player has to be able to walk about in what they try on. Every control on the screen, the bar
-// and the words, as rectangles, upright and sideways, in English and Spanish, with one tap on Buy too (its longest words).
+// and the words, as rectangles, upright and sideways, in English and Spanish.
 const PHONES = [[844, 390], [667, 375], [390, 844], [360, 740]];
 const CONTROLS = {
   gearhead: '#tStick,.tb,#hTL>*,#hTR>*,#pCash,#pAdW,#obj,#goal,#guide', heartwood: '#hTL>*,#hTR>*,#hAds>*,#getCash,#buyNow,#goal,#keys', motherlode: '#money,#topR>*,#goal,#ads>*,#dock>*'
@@ -153,11 +156,11 @@ for (const game of Object.keys(GAMES)) {
       await page.evaluate(l => localStorage.setItem('lang:v1', l), lang); await load(); await looks(); await page.evaluate(BEGIN[game]);
       await page.evaluate(() => { document.body.classList.add('touch'); }); await page.waitForTimeout(900);
       const ids = await page.evaluate(() => { const L = TycoonLooks.looks(), long = a => a.sort((p, q) => BackRoomLang.t(q.name).length - BackRoomLang.t(p.name).length)[0].id; return [long(L.filter(l => !l.earn)), long(L.filter(l => l.earn))]; });
-      await page.evaluate(() => TycoonShop.open('looks')); await page.waitForFunction(() => TycoonLooks.looks().filter(l => !l.earn).every(l => TycoonLooks.price(l.id) > 0));
+      await page.evaluate(() => TycoonShop.open('looks')); await page.waitForFunction(() => TycoonLooks.looks().filter(l => !l.earn).every(l => TycoonLooks.odds(l.id)));
       for (const [w, h] of PHONES) {
         await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(600);
-        for (const [id, sure] of [[ids[0], 0], [ids[0], 1], [ids[1], 0]]) {
-          await page.evaluate(i => TycoonLooks.tryOn(i), id); if (sure) await page.evaluate(() => document.querySelector('.tl-bar [data-t="buy"]').click());
+        for (const id of ids) {
+          await page.evaluate(i => TycoonLooks.tryOn(i), id);
           await page.waitForTimeout(800);
           const r = await page.evaluate(sel => {
             const box = e => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom].map(Math.round); }, bar = document.querySelector('.tl-bar'), B = box(bar), hits = [];
@@ -165,8 +168,8 @@ for (const game of Object.keys(GAMES)) {
             seen.forEach(e => { const b = box(e); if (B[0] < b[2] && B[2] > b[0] && B[1] < b[3] && B[3] > b[1]) hits.push((e.id || e.className) + ' ' + b); });
             return { B, hits, n: seen.length, shown: getComputedStyle(bar).visibility !== 'hidden', cut: [...bar.querySelectorAll('button,b')].some(e => { const b = box(e); return b[0] < B[0] || b[2] > B[2] || b[1] < B[1] || b[3] > B[3] || e.scrollWidth > e.clientWidth + 1 && e.tagName === 'BUTTON' || [...bar.querySelectorAll('button,b')].some(f => { const c = box(f); return f !== e && b[0] < c[2] - 1 && b[2] > c[0] + 1 && b[1] < c[3] - 1 && b[3] > c[1] + 1; }); }) };
           }, CONTROLS[game]);
-          const at = [lang, w + 'x' + h, id, sure ? 'confirm' : ''].join(' ') + ' bar ' + r.B + ' beside ' + r.n; seen.push(at + (r.hits.length ? ' HITS ' + r.hits.join('; ') : '') + (r.cut ? ' CUT' : '') + (r.shown ? '' : ' HIDDEN'));
-          if (process.env.SHOTS && !sure && id === ids[0]) await page.screenshot({ path: process.env.SHOTS + '/bar-' + game + '-' + lang + '-' + w + '.png' });
+          const at = [lang, w + 'x' + h, id].join(' ') + ' bar ' + r.B + ' beside ' + r.n; seen.push(at + (r.hits.length ? ' HITS ' + r.hits.join('; ') : '') + (r.cut ? ' CUT' : '') + (r.shown ? '' : ' HIDDEN'));
+          if (process.env.SHOTS && id === ids[0]) await page.screenshot({ path: process.env.SHOTS + '/bar-' + game + '-' + lang + '-' + w + '.png' });
           if (process.env.SHOTS) { console.log(seen.pop()); continue; }
           assert.ok(r.shown && r.n >= 4, at + ' shown'); assert.deepEqual(r.hits, [], at); assert.ok(!r.cut, at + ' all its words and buttons fit');
           assert.ok(r.B[0] >= 0 && r.B[1] >= 0 && r.B[2] <= w && r.B[3] <= h, at + ' is on the screen');

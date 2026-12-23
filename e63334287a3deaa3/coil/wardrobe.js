@@ -702,10 +702,10 @@ function build() {
   if (ui) return ui;
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const root = document.createElement('section'); root.id = 'wardrobe'; root.className = 'overlay center'; root.hidden = true;
-  root.innerHTML = '<div class="inner" role="dialog" aria-modal="true" aria-labelledby="wrTitle"><div class="kicker"><span><b>✦</b> <span id="wrTitle">Wardrobe</span></span><span>Captains only for now</span></div>' +
+  root.innerHTML = '<div class="inner" role="dialog" aria-modal="true" aria-labelledby="wrTitle"><div class="kicker"><span><b>✦</b> <span id="wrTitle">Wardrobe</span></span><span class="gs-cap">Captains only for now</span></div>' +
     '<canvas id="wrPrev" width="600" height="128" aria-hidden="true"></canvas><div class="seg" id="wrTabs" role="tablist"></div><div id="wrList"></div>' +
     '<div class="row" style="margin-top:12px"><button class="cta" id="wrDone" type="button">Done</button><button class="ghost" id="wrClear" type="button">Take it all off</button></div>' +
-    '<p class="msg">Everything is free to wear. Everyone in your room sees it. It only changes how your snake looks, never its size, speed or hit area.</p></div>';
+    '<p class="msg gs-cap">Everything is free to wear. Everyone in your room sees it. It only changes how your snake looks, never its size, speed or hit area.</p></div>';
   (document.getElementById('app') || document.body).appendChild(root);
   const tabs = root.querySelector('#wrTabs');
   for (const [id, label] of TABS) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.t = id; b.textContent = label; tabs.appendChild(b); }
@@ -739,10 +739,12 @@ function item(l, no, nm, kind) {
   const s = document.createElement('span'); s.textContent = nm; b.appendChild(s); b.title = nm; return b;
 }
 function group(title, l, slot, kind, none) {
+  const can = no => !window.GameShop || GameShop.has(slot, no), all = Array.from({ length: COUNT[l] }, (_, i) => i + 1).filter(can);   // while the shop is open, only what this player has won
+  if (!all.length && !none) return;
   const h = document.createElement('h5'); h.textContent = title; ui.listEl.appendChild(h);
   const grid = document.createElement('div'); grid.className = 'wrgrid'; const N = names(slot);
   if (none) grid.appendChild(item(l, 0, none, kind));
-  for (let no = 1; no <= COUNT[l]; no++) grid.appendChild(item(l, no, N[no] ? N[no].name : 'No. ' + no, kind));
+  for (const no of all) grid.appendChild(item(l, no, N[no] ? N[no].name : 'No. ' + no, kind));
   ui.listEl.appendChild(grid);
 }
 function list() {
