@@ -462,6 +462,12 @@ function tidy(s){
     const x = {id: uid(), c: s.schools.length % 8, name: 'Essays without a school', plan: 'Other', deadline: '', url: '', notes: '', done: false, created: Date.now()};
     s.schools.push(x); s.essays.forEach(e => { if (!ids.has(e.schoolId)) e.schoolId = x.id; });
   }
+  // a school added from the list while the list had its deadline wrong (schools.js, fixes)
+  const fixes = (window.PR_LIB || {}).fixes || {};
+  s.schools.forEach(x => {
+    const right = (fixes[x.lib] || {})[x.deadline]; if (!right) return;
+    x.deadline = right; if (!x.done && !fixed.includes(x)) fixed.push(x);
+  });
   s.essays.forEach(e => {
     e.prompt = String(e.prompt || ''); e.text = String(e.text || ''); e.limit = Math.max(0, +e.limit || 0);
     if (!TYPE[e.type]) e.type = 'other'; if (!STATUS[e.status]) e.status = 'todo'; if (e.unit !== 'chars') e.unit = 'words';
@@ -469,6 +475,7 @@ function tidy(s){
   });
   return s;
 }
+let fixed = [];   // schools whose saved deadline was just corrected, to say so once
 let S = load();
 let saveWarned = false;
 function save(){
@@ -1031,7 +1038,7 @@ $('#importFile').addEventListener('change', async ev => {
   try {
     const d = tidy(JSON.parse(await f.text())); if (!d) throw new Error('shape');
     if (S.schools.length && !confirm(`Replace what's here with the backup (${d.schools.length} schools, ${d.essays.length} prompts)?`)) return;
-    S = d; save(); render(); dataMsg(`Restored ${d.schools.length} schools and ${d.essays.length} prompts.`);
+    S = d; save(); render(); dataMsg(`Restored ${d.schools.length} schools and ${d.essays.length} prompts.`); sayFixed();
   } catch (e) { dataMsg("That file isn't a Prompted backup."); }
 });
 function download(name, content, type){
@@ -1209,6 +1216,16 @@ function toast(msg, actLabel, fn){
   clearTimeout(toastT); toastT = setTimeout(() => d.remove(), actLabel ? 8000 : 4500);
 }
 
+/* A deadline this page had wrong was corrected in someone's saved schools: say so, in a note that stays until it's closed. */
+function sayFixed(){
+  if (!fixed.length) return;
+  const l = fixed.filter(x => daysLeft(x.deadline) >= 0); fixed = [];
+  save();
+  if (!l.length) return;
+  toast(`Deadline corrected: ${l.map(x => `${x.name} (${x.plan}) is due ${fmtDate(x.deadline)}`).join('; ')}. We had it wrong, so check your own calendar too.`, 'Got it', () => {});
+  clearTimeout(toastT);
+}
+
 /* Open in two tabs: take what the other one saved, keeping the essay that's open here as it is on this screen. */
 window.addEventListener('storage', ev => {
   if (ev.key !== KEY && ev.key !== null) return;
@@ -1221,6 +1238,7 @@ window.addEventListener('storage', ev => {
   render(); if ($('#dlgLib').open) renderLib();
 });
 render();
+sayFixed();
 // A shared …/prompted/#sample link opens the example, but only for someone with no schools of their own yet.
 if (location.hash === '#sample') {
   history.replaceState(null, '', location.pathname + location.search);
