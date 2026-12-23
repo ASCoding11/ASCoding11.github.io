@@ -123,10 +123,15 @@
         },
         fail: function (mm) { return mm.cars.van.dead && !K.car0() ? 'The gull went down with the van' : null; } },
 
-      { id: 'end', text: '',
+      { id: 'tram', text: 'Meet Odell at the tramway', sub: 'Second Avenue. Leave the van.', at: function () { return K.curb('roosevelt'); }, checkpoint: true,
+        enter: function (mm) { var v = K.car0() || van(mm); if (mm.retry) { K.put(v, park()); K.be('jonah'); K.sit(v); } T.as.mara = v; v.car = v; K.say(mm, 'totram'); },
+        check: function (mm, dt) { if (mm.said.totram) K.fill(mm, dt, mm.said.chat6 ? 22 : 7, mm.said.chat6 ? 'chat7' : 'chat6'); return K.near(K.curb('roosevelt'), 16) && K.speed() < 2 && K.heat() === 0 && !T.busy(1); } },
+
+      // over the river, 220 feet up, in the one place nobody can follow them to (js/story/tram.js)
+      { id: 'end', sights: false, text: '',
         enter: function (mm) {
-          if (mm.bear) T.set('bear'); K.room('garage', function () { if (mm.cars.van) K.halt(mm.cars.van); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); if (RP.Clock) RP.Clock.set(19); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); });
-          K.say(mm, 'end', { then: function () { mm.over = true; T.save('key219'); if (mm.bear) T.save('bearhome'); } });
+          if (mm.bear) T.set('bear'); K.tram.on(1575); K.fade(function () { if (K.now !== mm) return; if (RP.Clock) RP.Clock.set(19.4); var v = K.car0(); if (v) { K.halt(v); RP.Vehicles.exit(RP.G.player); } delete T.as.mara; K.be('jonah', K.tram.at('me')); ['mara', 'odell', 'nell'].forEach(function (n) { K.person(mm, n, K.tram.at(n)); }); mm.up = true; });
+          K.say(mm, 'end', { then: function () { mm.told = true; T.save('key219'); if (mm.bear) T.save('bearhome'); K.fade(function () { if (K.now !== mm) return; K.tram.off(); ['mara', 'odell', 'nell'].forEach(function (n) { K.gone(mm, n); }); K.be('jonah', K.spot('', 'roosevelt', 2, 4.4)); mm.over = true; }); } });
         },
         check: function (mm) { return mm.over; } }
     ],

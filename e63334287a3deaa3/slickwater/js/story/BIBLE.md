@@ -560,6 +560,28 @@ If something here can't be built, the mission has to change, not wait: say so ea
 
 Everything playable is on Manhattan, so the story has a reason, and it's Hale's. Every bridge has been shut "since Monday, for inspection". There is one inspector, Gus, and he was retired on the Friday before. A street beside a shut bridge costs half as much, and Hale is shopping. Gus says it in 6, Odell in 1 (on the way home, under one of them), Hale more or less admits it on his terrace in 15. After the end Gus gets his job back, and will open them as soon as he has looked at every rivet, so they stay shut.
 
+## A place everybody knows, from where nobody has seen it
+
+Every main mission should have one such moment. Honest state:
+
+| Mission | The moment | State |
+|---|---|---|
+| 1 Borrowed Time | The first drive, down the avenue to the river | A drive; nothing unusual yet |
+| 2 Lunch Rush | The lunch bike through Chinatown; the law office upstairs | No |
+| 3 The Wedding Cake | The bridge with the cake in the back | Halfway |
+| 4 Slow Tail | A noodle shop's roof at night | A roof, but nobody knows it. Proposal: the High Line at night, looking down on the van |
+| 5 The Golden Gull | The crew unscrews the gull in the tram over the East River | **Built** (`tram.js`) |
+| 6 Shopping List | None. Proposal: one item on the list hangs behind a clock face of Grand Central, and you fetch it from inside | Needs a room |
+| 7 Keep It Running | Hidden among the benches at the Seaport | Halfway |
+| 8 Evidence | In through the roof of the precinct | Built |
+| 9 Forty-Seven | Bryant Park, across from the library. Proposal: Dov does his check in the stacks underneath | Needs a room |
+| 10 Dust to Dust | The tape while driving | A moment, no place |
+| 11 Last Stop | The closed station | Waits for the room |
+| 12 Safe Deposit | A bank on Wall Street, and the river road | Built |
+| 13 Three Stories | Three streets through a camera | Built (`cctv.js`), small |
+| 14 Closing Time | The garage | On purpose: it is home |
+| 15, 16 The tower | The cradle outside at 1,250 feet | Built |
+
 ## 11. Real distances
 
 Measured along the City's own streets with `RP.Roads.route`, at 14 m/s (what a hurried, fairly careful player averages). Check here before giving a mission a drive.

@@ -31,6 +31,11 @@
   var K = RP.Story = {}, T = RP.Talk, M = RP.M, G = RP.G;
   K.list = [];
   // a mission: K.mission({...}) is RP.missions.register with the tidying done for you (setup, clear and the voices)
+  // Mercy. Whoever is caught or wrecks the car comes back to a chase that gives them a bit more room every time: City Patrol starts looking later,
+  // from the third go with one unit fewer, and the car shrugs off more. K.tries(): how many times this step has been lost in a row.
+  var lost = { id: '', step: -1, n: 0 };
+  function count(mm, i) { if (mm.on) { lost.n = 0; return; } if (mm.retry && lost.id === mm.id && lost.step === i) lost.n = Math.min(4, lost.n + 1); else lost = { id: mm.id, step: i, n: mm.retry ? 1 : 0 }; }
+  K.tries = function () { return lost.n; };
   K.mission = function (o) {
     var set = o.setup, clr = o.clear;
     o.setup = function (mm) { mm.said = {}; mm.cars = {}; mm.men = {}; mm.uses = []; mm.marks = []; mm.t = 0; K.now = mm; T.ready(o.id); if (!mm.step && G.player && G.player.cur && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); if (set) set(mm); };   // (nobody delivers soup with a pistol out)
@@ -38,7 +43,7 @@
     // mm.retry: this step is the first of its run and not the mission's first, so the player comes from a checkpoint
     o.steps.forEach(function (s, i) {
       var f = s.enter, c0 = s.check, c, at = s.at, bad = s.fail, on = function (mm) { return !s.plan || mm && mm.plan === s.plan; };
-      s.enter = function (mm) { if (!on(mm)) return; mm.retry = i > 0 && !mm.on; mm.on = true; mm.stepT = mm.t; if (f) f(mm); };
+      s.enter = function (mm) { if (!on(mm)) return; mm.retry = i > 0 && !mm.on; count(mm, i); mm.on = true; mm.stepT = mm.t; if (f) f(mm); };
       s.check = function (mm, dt) { return into && into.mm === mm ? false : c0(mm, dt); }; c = s.check;   // (not while the room they start in is still coming)
       if (!s.plan) return;                                                     // plan: 'loud' = a step of that way of doing it only; the others walk straight through it
       s.check = function (mm, dt) { return !on(mm) || c(mm, dt); }; if (at) s.at = function () { return on(K.now) ? typeof at === 'function' ? at() : at : null; }; if (bad) s.fail = function (mm) { return on(mm) ? bad(mm) : null; };
@@ -109,7 +114,7 @@
   };
   // a story's car takes only part of every knock (v.tough: the share it shrugs off), so a mission is lost by wrecking it, not by city traffic.
   // tough 1: battered, never beaten
-  function spare(mm) { for (var k in mm.cars) { var v = mm.cars[k], t = v.tough == null ? 0.6 : v.tough; if (v.dead) continue; if (v.hpWas != null && v.hp < v.hpWas) v.hp += (v.hpWas - v.hp) * t; if (t >= 1 && v.hp < 100) v.hp = Math.max(v.hp, 100); v.hpWas = v.hp; } }
+  function spare(mm) { for (var k in mm.cars) { var v = mm.cars[k], t = Math.max(v.tough == null ? 0.6 : v.tough, lost.n ? Math.min(0.92, 0.68 + lost.n * 0.08) : 0); if (v.dead) continue; if (v.hpWas != null && v.hp < v.hpWas) v.hp += (v.hpWas - v.hp) * t; if (t >= 1 && v.hp < 100) v.hp = Math.max(v.hp, 100); v.hpWas = v.hp; } }
   // parked cars nobody has touched make room for one of ours: otherwise it stands bumper to bumper and can't leave
   function room(at) { (RP.Vehicles.list || []).slice().forEach(function (u) { if (!u.keep && !u.mission && !u.used && !u.driver && !u.driven && !(u.traffic && Math.abs(u.v) > 1) && Math.hypot(u.pos.x - at.x, u.pos.z - at.z) < 11) RP.Vehicles.remove(u); }); }
   K.put = function (v, at) { at = K.at(at); room(at); var dk = at.y == null && RP.Roads && RP.Roads.deck && RP.Roads.deck(at.x, at.z, (v.pos.y || 0) + 3); if (dk != null && dk !== false) at = { x: at.x, y: dk, z: at.z, yaw: at.yaw }; v.pos.x = at.x; v.pos.z = at.z; if (at.y != null) v.pos.y = at.y; v.yaw = at.yaw || 0; v.v = 0; if (v.vel && v.vel.x != null) v.vel.x = v.vel.z = 0; if (v.g) { v.g.position.set(v.pos.x, v.pos.y, v.pos.z); v.g.rotation.y = v.yaw; } };
@@ -209,7 +214,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   // ------------------------------------------------------------------ people
   // who has which body (js/chars.js; tools/people/who.py lists them): the cast have their own; everybody else with a name keeps the same New Yorker's all through the game
   var BODY = K.BODY = { stroud: 'nym15', pete: 'nym22', cole: 'nym14', philippa: 'nyf07', bestman: 'nym18', clerk: 'nyf16', teller: 'nyf13', desk: 'nyf14', gus: 'nym07', pike: 'nym19', auctioneer: 'nym17', seller: 'nym10', someone: 'nym20',
-    finch: 'nym23', cyril: 'nym16', buyer: 'nyf06' };
+    finch: 'nym23', cyril: 'nym16', buyer: 'nyf06', bernard: 'nym12', milton: 'nym03', alma: 'nyf10', lou: 'nym01', stan: 'nym25', theo: 'nym07', ruth: 'nyf17' };
   var KIND = { officer: 'patrol', boyle: 'patrolf', bastion: 'sentry', guard: 'sentry', captain: 'enforcer', crew: 'nym21' };
   function face(id, look) { var n = String(id).replace(/\d+$/, ''); if (BODY[n]) return { kind: 'guest', body: BODY[n] }; n = KIND[n] || KIND[look] || look || n; return /^(ny|patrolf)/.test(n) ? { kind: n === 'patrolf' ? 'patrol' : 'guest', body: n } : { kind: n }; }
   K.person = function (mm, id, at, look, o) {
@@ -293,12 +298,15 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   var W = K.stand = { on: false, x: 0, z: 0, t: 0 };
   K.heat = function () { return RP.Police ? RP.Police.level | 0 : W.on ? 1 : 0; };
   K.seen = function () { return RP.Police ? !!RP.Police.seen : false; };
-  K.wanted = function (o) { var h = here(); o.x = o.x == null ? h.x : o.x; o.z = o.z == null ? h.z : o.z; if (RP.Police) return RP.Police.report(o); W.on = true; W.x = o.x; W.z = o.z; W.t = 0; W.r = o.easy ? 220 : 320; W.car = !!o.car; };
+  K.wanted = function (o, now) { var mm = K.now, h; if (!now && mm && lost.n) { if (lost.n > 1 && o.level > 1) o.level--; mm.grace = 6 + lost.n * 5; mm.report = o; K.quietly(false); return; } h = here(); o.x = o.x == null ? h.x : o.x; o.z = o.z == null ? h.z : o.z; if (RP.Police) return RP.Police.report(o); W.on = true; W.x = o.x; W.z = o.z; W.t = 0; W.r = o.easy ? 220 : 320; W.car = !!o.car; };
   K.forget = function (what) { if (RP.Police) return RP.Police.forget(what); if (what === 'car' && W.car || what === 'all') W.on = false; };
-  K.patrol = function (on) { if (RP.Police) RP.Police.off = !on; };                                    // a scene that a dented fender shouldn't end (K.clear brings them back)
+  K.quietly = function (on) { if (RP.Police) RP.Police.off = !on; };
+  K.patrol = function (on) { if (K.now) { K.now.grace = 0; K.now.report = null; } K.quietly(on); };                                    // a scene that a dented fender shouldn't end (K.clear brings them back)
   K.wantedOff = function () { if (RP.Police) { if (RP.Police.clear) RP.Police.clear(); } else W.on = false; };
   // ------------------------------------------------------------------ the two of them
   K.who = function () { return G.player && G.player.who || 'jonah'; };
+  // are we in a scene: a step with nothing to do but listen? (tips wait until it is over)
+  K.scene = function () { var mm = K.now, st = mm && mm.def && mm.def.steps[mm.step]; return !!(st && st.text === ''); };
   K.be = function (who, at) { if (at) at = K.at(at); if (at) await_(at); if (K.who() === who && !at) return; if (RP.Switch) { bare = K.now; RP.Switch.to(who, at); } else { var p = G.player; if (at) trip(at); p.who = who; wear(who); RP.emit('switched', who); } delete T.as[who]; };
   // until RP.Switch is there: the player's body is the one of whoever you are
   function wear(who) {
@@ -310,7 +318,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   var bare = null; RP.on('switched', function (w) { delete T.as[w]; if (bare && bare === K.now && !(RP.Alert && RP.Alert.level > 0) && G.player && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); bare = null; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
-    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();

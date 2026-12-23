@@ -30,11 +30,11 @@
         enter: function (mm) {
           var v = car(mm); if (mm.retry) { K.put(v, K.curb(B)); K.sit(v); } mm.sat = 0; K.gone(mm, 'officer'); mm.t0 = mm.t; mm.chair = false; T.set('chair', false);
           K.use(mm, 'chair', K.spot('bank.chair', B, 4, 6), 'Save the chair', 0.8, function () { mm.chair = true; T.set('chair'); RP.emit('thing', 'chair', null); });
-          K.wanted({ level: 2, car: { kind: 'hatch', color: BLUE }, clothes: 'suit' });
+          K.patrol(false); mm.start = 7 + 8 * K.tries();   // (the officer has to get back to his car first)
           [0, 1].forEach(function (i) { var c = K.curb({ x: K.at(B).x - 90 - i * 40, z: K.at(B).z - 60 }); K.drive(mm, K.car(mm, 'bastion' + i, 'bastionTruck', c, '#8d9094'), { to: function () { return RP.G.player; }, near: 6, speed: 14 + i, wild: 0.5 }); });
         },
         check: function (mm, dt) {
-          var v = mm.cars.first, u = K.car0(); mm.hp = Math.min(mm.hp, v.hp == null ? 100 : v.hp / (v.maxHp || 100) * 100); if (!u) return false;
+          if (mm.start > 0 && (mm.start -= dt) <= 0) { K.patrol(true); K.wanted({ level: K.tries() > 1 ? 1 : 2, car: { kind: 'hatch', color: BLUE }, clothes: 'suit' }, true); } var v = mm.cars.first, u = K.car0(); mm.hp = Math.min(mm.hp, v.hp == null ? 100 : v.hp / (v.maxHp || 100) * 100); if (!u) return false;
           if (!mm.said.intheback) { dov(mm, u); K.once(mm, 'intheback'); } else { T.as.dov = u; K.once(mm, 'crimes'); if (mm.said.crimes && K.speed() > 3) K.fill(mm, dt, 10, mm.said.crimes2 ? 'crimes3' : 'crimes2'); }
           if (K.to(K.curb(UNDER, DOWN)) > 14) return false; var far = 999; ['bastion0', 'bastion1'].forEach(function (k) { var b = mm.cars[k]; if (b && !b.dead) far = Math.min(far, K.off(b)); });
           if (K.speed() > 3) { mm.hid = 0; return false; } if (!K.seen() && far > LEAD) return true;
