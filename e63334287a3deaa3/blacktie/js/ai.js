@@ -326,9 +326,10 @@
     AL.searchR = 18 + AL.level * 10;
     // cool down: out of sight, and out of the search circle
     var outside = !AL.searchCentre || p.pos.distanceTo(AL.searchCentre) > AL.searchR;
-    var anySees = RP.G.guards.some(function (g) { return g.alive && g.sees; });
-    if (anySees) AL.coolT = 0;
-    else AL.coolT += dt * (outside ? 1.6 : 0.6);
+    // (the clock starts when they stop shooting at shadows and go looking: a hunt takes its time, wherever you got to)
+    var hot = (AI.squad && AI.squad.on) || RP.G.guards.some(function (g) { return g.alive && g.sees; });
+    if (hot) AL.coolT = 0;
+    else AL.coolT += dt * (!outside ? 0.6 : AL.level > 1 ? 1.6 : 1);
     if (AL.coolT > TU.alertCool[AL.level] && AL.level > AL.floor) { AL.coolT = 0; AL.prog = Math.min(AL.prog, NEED[Math.max(0, AL.level - 2)] || 0); set(AL.level - 1); }
     // reinforcements by tier
     AL.reinfT -= dt;
