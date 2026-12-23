@@ -461,7 +461,7 @@
   var boxT = 0, KEEP = ['objective', 'meters', 'way', 'here', 'place', 'minimap', 'speed', 'br', 'feed', 'alert', 'patrol', 'purse', 'hint', 'subs', 'prompt', 'radioTag', 'radioBtn', 'tUse', 'tMap', 'tTel', 'tSwitch', 'tWheel', 'tPause', 'tel'], keepB = [];
   function boxes(sw, sh) {
     var B = keepB, n = 0; for (var i = 0; i < KEEP.length; i++) {
-      var e = $(KEEP[i]); if (!e || !e.offsetWidth || KEEP[i] === 'subs' && !e.firstElementChild || KEEP[i] === 'prompt' && !e.textContent) continue; var st = getComputedStyle(e); if (st.visibility === 'hidden' || +st.opacity < 0.1) continue;
+      var e = $(KEEP[i]); if (!e || !e.offsetWidth || KEEP[i] === 'subs' && !e.firstElementChild || KEEP[i] === 'prompt' && !e.textContent) continue; var st = getComputedStyle(e); if (st.visibility === 'hidden' || +st.opacity < 0.1 && !e.classList.contains('on')) continue;   // (what fades in counts from the start)
       if (KEEP[i] === 'subs') { var a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (var j = 0; j < e.children.length; j++) { var q = e.children[j].getBoundingClientRect(); a = Math.min(a, q.left); b = Math.min(b, q.top); c = Math.max(c, q.right); d = Math.max(d, q.bottom); } B[n++] = a; B[n++] = b; B[n++] = c; B[n++] = sh; continue; }   // (never under them)
       var r = e.getBoundingClientRect(); if (!r.height) continue; B[n++] = r.left; B[n++] = r.top; B[n++] = r.right; B[n++] = r.bottom;
     }
