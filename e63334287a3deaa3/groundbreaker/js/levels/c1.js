@@ -49,7 +49,9 @@
   }
   // ------------------------------------------------------------------ 2: the roofs
   function route() { // from Gran's roof, roof to roof, towards the glass
-    var p = GB.Map.terrace.clone(), out = [], goal = V(140, 0, 40), used = [GB.Map.house]; for (var k = 0; k < 6; k++) { var best = null, bs = 1e9; C.list.forEach(function (b) { if (used.indexOf(b) >= 0 || b.nx < 3 || b.nz < 4 || b.sign) return; var t = S.top(b), d = Math.hypot(t.x - p.x, t.z - p.z), up = t.y - p.y; if (d < 34 + k * 5 || d > 62 + k * 8 || up > 16 || up < -9) return; var s = Math.hypot(goal.x - t.x, goal.z - t.z) + Math.abs(up - 4) * 2.5; if (s < bs) { bs = s; best = b; } }); if (!best) break; used.push(best); p = S.top(best); out.push(p); } return out;
+    var p = GB.Map.terrace.clone(), out = [], goal = V(140, 0, 40), used = [GB.Map.house]; for (var k = 0; k < 6; k++) { var best = null, bs = 1e9; C.list.forEach(function (b) { if (used.indexOf(b) >= 0 || b.nx < 3 || b.nz < 4 || b.sign) return; var t = S.top(b), d = Math.hypot(t.x - p.x, t.z - p.z), up = t.y - p.y; if (d < 34 + k * 5 || d > 62 + k * 8 || up > 16 || up < -9) return; var s = Math.hypot(goal.x - t.x, goal.z - t.z) + Math.abs(up - 4) * 2.5; if (s < bs) { bs = s; best = b; } }); if (!best) break; used.push(best); p = S.top(best); out.push(p); }
+    used.forEach(function (b) { b.tough = 9; }); return out;   // they hold: once she has gone through the roof she is meant to reach, there is no way on
+   
   }
   function* roofs(P, l) {
     var g = S.person('marisol', { x: GB.Map.terrace.x + 4, y: GB.Map.terrace.y, z: GB.Map.terrace.z - 5, who: 'mari' }); g.float = true; g.face(P, 1); l.gran = g; yield* S.jump({ at: [GB.Map.terrace.x + .6, GB.Map.terrace.y, GB.Map.terrace.z - 5, Math.PI / 2], atmos: 'gold' }); yield* S.talk(['c1_mari6', 'c1_ines14'], { mari: g, ines: P }); A().music('city'); var r = route();

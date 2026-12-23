@@ -28,7 +28,7 @@
   function clear(o, d, t) { for (var i = 0, L = GB.G.foes; i < L.length; i++) { var f = L[i]; if (!f.big) continue; var h = f.trace(o, d, t, .35, f.big); if (h && h.t < t) t = h.t; } return t; }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
-    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'chase' || C.mode === 'slam' ? 8 : 4.2)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; C.dirs();
+    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'chase' || C.mode === 'slam' ? 8 : 4.2)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; if (C.mode === 'down') C.pitch = M.damp(C.pitch, M.clamp(C.pitch, -.34, -.12), 3, dt); C.dirs();
     // the pivot trails the body by what the body's speed asks: ahead when it surges, close when it stops
     tmp.copy(P.v); if (hold) velS.copy(tmp); pv.subVectors(tmp, velS); velS.lerp(tmp, 1 - Math.exp(-dt * 3.2)); var L = P.lagK == null ? .022 : P.lagK;
     if (dt > 0) { M.spring(lag.x, -pv.x * L * 2.2, 9, .9, dt); M.spring(lag.y, -pv.y * L * 1.7, 9, .9, dt); M.spring(lag.z, -pv.z * L * 2.2, 9, .9, dt); M.spring(kp, 0, 15, .55, dt); M.spring(ky, 0, 15, .55, dt); M.spring(kf, 0, 8, .8, dt); M.spring(kz, 0, 11, .5, dt); }
@@ -36,7 +36,7 @@
     C.piv.copy(pivS); C.piv.y += cur.h - (P.mid || .95);   // cpos is the body's middle, h is measured from the feet
     tmp.set(M.clamp(lag.x.x, -2.4, 2.4), M.clamp(lag.y.x, -1.8, 1.8), M.clamp(lag.z.x, -2.4, 2.4)); at.copy(C.piv); var ll = tmp.length(); if (ll > .02) { tmp.divideScalar(ll); var hl = GB.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, ll + .3); if (hl) ll = Math.max(0, hl.t - .3); at.addScaledVector(tmp, ll); }
     // out to the shoulder first, then back: neither goes through a wall
-    var side = cur.side * (C.sideK == null ? 1 : C.sideK); want.copy(at).addScaledVector(C.right, side).addScaledVector(UP, cur.up); tmp.subVectors(want, at); var sl = tmp.length(); if (sl > .01) { tmp.divideScalar(sl); var h0 = GB.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, sl + .25); if (h0) sl = Math.max(0, h0.t - .25); var s1 = clear(at, tmp, sl); if (h0 || s1 < sl) want.copy(at).addScaledVector(tmp, Math.max(0, s1)); }
+    var side = cur.side * (C.sideK == null ? 1 : C.sideK) * (cam.aspect < 1 ? .4 : 1); want.copy(at).addScaledVector(C.right, side).addScaledVector(UP, cur.up); tmp.subVectors(want, at); var sl = tmp.length(); if (sl > .01) { tmp.divideScalar(sl); var h0 = GB.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, sl + .25); if (h0) sl = Math.max(0, h0.t - .25); var s1 = clear(at, tmp, sl); if (h0 || s1 < sl) want.copy(at).addScaledVector(tmp, Math.max(0, s1)); }
     var back = cur.back * (C.distK || 1), d = back; tmp.copy(C.fwd).negate(); var h1 = GB.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .3), nearest = M.lerp(1.3, .4, M.sat(want.distanceTo(at) / .7)); if (h1) d = h1.t - .36; d = clear(want, tmp, Math.min(d, back)); if (d < nearest) d = h1 ? Math.min(nearest, Math.max(d, h1.t - .2)) : nearest;
     dNow = hold ? d : d < dNow ? M.damp(dNow, d, 28, dt) : M.damp(dNow, d, 5, dt); if (h1) dNow = Math.min(dNow, Math.max(.1, h1.t - .22)); C.dist = dNow;   // it eases in, but never through a wall
     C.pos.copy(want).addScaledVector(tmp, dNow);
