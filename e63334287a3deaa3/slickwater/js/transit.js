@@ -79,10 +79,12 @@
     [-4.4, 0, 4.4].forEach(function (d) { [-1, 1].forEach(function (m) { var x = m * (w + 0.02); [-0.68, 0.68].forEach(function (c) { s.poly([[x, 1.9, d + c - 0.6], [x, 2.85, d + c - 0.6], [x, 2.85, d + c + 0.6], [x, 1.9, d + c + 0.6]], COLD, [0, 2, d]); }); }); }); [-8.3, 8.3].forEach(function (d) { [-1, 1].forEach(function (m) { var x = m * (w + 0.02); s.poly([[x, 1.9, d - 0.35], [x, 2.85, d - 0.35], [x, 2.85, d + 0.35], [x, 1.9, d + 0.35]], COLD, [0, 2, d]); }); });
     s.only(2); [-1, 1].forEach(function (m) { var x = m * (w + 0.02); s.poly([[x, 1.95, -8.6], [x, 2.8, -8.6], [x, 2.8, 8.6], [x, 1.95, 8.6]], ['#59615f', 0.2, 0, 0, -0.55], [0, 2, 0]); });
     s.only(3); [-1, 1].forEach(function (m) { var x = m * (w + 0.018); s.poly([[x, 3.12, -8.95], [x, 3.27, -8.95], [x, 3.27, 8.95], [x, 3.12, 8.95]], BLUE, [0, 2, 0]); });
-    // its ends: a black mask, two windows and the door between them, headlamps in front and red ones behind
-    [-1, 1].forEach(function (e) { var f = function (x0, x1, y0, y1, c, d) { s.poly([[x0, y0, e * (9 + d)], [x1, y0, e * (9 + d)], [x1, y1, e * (9 + d)], [x0, y1, e * (9 + d)]], c, [0, 2, 0]); }; f(-1.38, 1.38, 1.75, 3.3, DARK, 0.02); s.only(1); f(-1.25, -0.5, 1.95, 2.95, GLASS, 0.03); f(0.5, 1.25, 1.95, 2.95, GLASS, 0.03); f(-0.36, 0.36, 1.05, 3.1, RIB, 0.04); f(-0.24, 0.24, 2.0, 2.9, COLD, 0.05); s.only(3); [-1.1, 1.1].forEach(function (x) { f(x - 0.2, x + 0.2, 1.3, 1.52, e > 0 ? HEAD : TAIL, 0.03); }); });
+    // its ends: a black mask, two windows and the door between them (the lamps are lamps(): only the first and the last car show them)
+    [-1, 1].forEach(function (e) { var f = function (x0, x1, y0, y1, c, d) { s.poly([[x0, y0, e * (9 + d)], [x1, y0, e * (9 + d)], [x1, y1, e * (9 + d)], [x0, y1, e * (9 + d)]], c, [0, 2, 0]); }; f(-1.38, 1.38, 1.75, 3.3, DARK, 0.02); s.only(1); f(-1.25, -0.5, 1.95, 2.95, GLASS, 0.03); f(0.5, 1.25, 1.95, 2.95, GLASS, 0.03); f(-0.36, 0.36, 1.05, 3.1, RIB, 0.04); f(-0.24, 0.24, 2.0, 2.9, COLD, 0.05); s.only(3); });
     s.box(0, 0, 2.5, 6.5, 0.45, 1.0, DARK); [-6.3, 6.3].forEach(function (d) { s.box(0, d, 2.3, 3.4, 0.35, 0.85, DARK); s.only(1); [-1.05, 1.05].forEach(function (q) { [-0.8, 0.8].forEach(function (x) { var P = [], k; for (k = 0; k < 8; k++) P.push([x, 0.43 + Math.sin(k * PI / 4) * 0.43, d + q + Math.cos(k * PI / 4) * 0.43]); s.poly(P, RIB, [0, 0.4, d + q]); }); }); s.only(3); }); s.only(1); [-1, 1].forEach(function (e) { s.box(0, e * 9.12, 1.4, 0.3, 1.0, 3.0, DARK); }); return s.done();
   }
+
+  function lamps(e) { var s = new Shape(); [-1.1, 1.1].forEach(function (x) { s.poly([[x - 0.2, 1.3, e * 9.05], [x + 0.2, 1.3, e * 9.05], [x + 0.2, 1.52, e * 9.05], [x - 0.2, 1.52, e * 9.05]], e > 0 ? HEAD : TAIL, [0, 2, 0]); }); return s.done().near; }
 
   // ------------------------------------------------------------------ the bridges: where the rails hang, and when a train comes
   // off: the tracks, metres right of the deck's middle; dir: 1 away from Manhattan; from, to: metres along it between the two dark mouths; at: when its first one comes
@@ -111,17 +113,17 @@
   // the trains on a line's tracks now. A car shows while its middle is between the mouths; behind them there is stone
   function trains(l, f) { l.tracks.forEach(function (t, j) { var half = l.cars * CAR / 2, len = l.to - l.from, take = (len + half * 2) / l.v, u = X.t - t.at; if (u < 0) return; u %= t.every; if (u > take) return; var s = -half + u * l.v; f(t, t.dir > 0 ? l.from + s : l.to - s, half, j); }); }
   X.next = function (id) { var l = LINES.filter(function (l) { return l.id === id; })[0], b = 1e9; if (l) l.tracks.forEach(function (t) { var u = X.t - t.at; b = Math.min(b, u < 0 ? -u : t.every - u % t.every); }); return b; };
-  var cars = null, shapeCar = null, MOST = 64, _m = new T.Matrix4(), _q = { x: 0, y: 0, z: 0, yaw: 0 }, _e = new T.Euler(0, 0, 0, 'YXZ'), _qt = new T.Quaternion(), _v = new T.Vector3(), _1 = new T.Vector3(1, 1, 1);
+  var cars = null, heads = null, tails = null, shapeCar = null, MOST = 64, _m = new T.Matrix4(), _q = { x: 0, y: 0, z: 0, yaw: 0 }, _e = new T.Euler(0, 0, 0, 'YXZ'), _qt = new T.Quaternion(), _v = new T.Vector3(), _1 = new T.Vector3(1, 1, 1);
   function run(draw) {
-    var A = X.trains, n = 0, k = 0, near = 1e9, f = RP.G.focus; LINES.forEach(function (l) {
+    var A = X.trains, n = 0, k = 0, near = 1e9, f = RP.G.focus; if (draw) heads.count = tails.count = 0; LINES.forEach(function (l) {
       if (!l.way) return; var e = l.way.e; trains(l, function (t, s, half) {
         var o = A[n] || (A[n] = {}); n++; o.id = l.id; o.e = e; o.s = s; o.v = l.v * t.dir; RP.Roads.at(e, M.clamp(s, 0, e.L), 0, _q); o.x = _q.x - Math.cos(_q.yaw) * t.off; o.y = _q.y + LOW + 0.1; o.z = _q.z + Math.sin(_q.yaw) * t.off; if (!draw) return;
         for (var i = 0; i < l.cars; i++) {
           var c = s + (i - (l.cars - 1) / 2) * CAR * t.dir; if (c < l.from || c > l.to || k >= MOST) continue; RP.Roads.at(e, c - 7, 0, _q); var x0 = _q.x - Math.cos(_q.yaw) * t.off, y0 = _q.y, z0 = _q.z + Math.sin(_q.yaw) * t.off; RP.Roads.at(e, c + 7, 0, _q); var x1 = _q.x - Math.cos(_q.yaw) * t.off, y1 = _q.y, z1 = _q.z + Math.sin(_q.yaw) * t.off, sg = t.dir;
-          _e.set(-Math.atan2((y1 - y0) * sg, 14), Math.atan2((x1 - x0) * sg, (z1 - z0) * sg), 0); _qt.setFromEuler(_e); _v.set((x0 + x1) / 2, (y0 + y1) / 2 + LOW + 0.1, (z0 + z1) / 2); _m.compose(_v, _qt, _1); cars.setMatrixAt(k++, _m); if (f) near = Math.min(near, Math.hypot(_v.x - f.x, _v.z - f.z)); 
+          _e.set(-Math.atan2((y1 - y0) * sg, 14), Math.atan2((x1 - x0) * sg, (z1 - z0) * sg), 0); _qt.setFromEuler(_e); _v.set((x0 + x1) / 2, (y0 + y1) / 2 + LOW + 0.1, (z0 + z1) / 2); _m.compose(_v, _qt, _1); cars.setMatrixAt(k++, _m); if (i === l.cars - 1 && heads.count < 8) heads.setMatrixAt(heads.count++, _m); if (!i && tails.count < 8) tails.setMatrixAt(tails.count++, _m); if (f) near = Math.min(near, Math.hypot(_v.x - f.x, _v.z - f.z)); 
         }
       });
-    }); A.length = n; if (!draw) return; if (cars.count || k) cars.instanceMatrix.needsUpdate = true; cars.count = k; cars.visible = k > 0 && near < 4000; cars.geometry = near < 260 ? shapeCar.near : shapeCar.far;
+    }); A.length = n; if (!draw) return; if (cars.count || k) cars.instanceMatrix.needsUpdate = true; cars.count = k; cars.visible = heads.visible = tails.visible = k > 0 && near < 4000; heads.instanceMatrix.needsUpdate = tails.instanceMatrix.needsUpdate = true; cars.geometry = near < 260 ? shapeCar.near : shapeCar.far;
   }
 
   // ------------------------------------------------------------------ the tramway: the tower moved out of the bridge's lane, a second one on the island, and cabins that go
@@ -245,6 +247,7 @@
   function put(o, far) { var c = RP.R.camera.position, d = Math.hypot(o.x - c.x, o.z - c.z), m = o.m; m.visible = d < 6500; m.geometry = d < far ? o.g.near : o.g.far; m.position.set(o.x, o.y, o.z); return d; }
   function init() {
     root = X.root = new T.Group(); root.name = 'transit'; RP.R.scene.add(root); material(); shapeCar = car(); cars = new T.InstancedMesh(shapeCar.near, mat, MOST); cars.name = 'subway'; cars.count = 0; cars.frustumCulled = false; cars.receiveShadow = true; cars.instanceMatrix.setUsage(T.DynamicDrawUsage); root.add(cars);
+    heads = new T.InstancedMesh(lamps(1), mat, 8); tails = new T.InstancedMesh(lamps(-1), mat, 8); [heads, tails].forEach(function (m) { m.count = 0; m.frustumCulled = false; root.add(m); });
     var g = cabin(); [-1, 1].forEach(function (m, i) { var c = { name: 'tram', m: m, g: g, x: i ? A1 : A0, y: 0, z: 0, yaw: PI / 2, v: 0, was: 0, sway: 0, dir: i ? -1 : 1, wait: 20, box: null }, h = new T.Mesh(g.near, mat); h.rotation.order = 'YXZ'; h.name = 'tram'; root.add(h); X.cabins.push(c); c.mesh = h; hang(c, 1 / 60); });
     fleet(); X.t = 200;
   }
