@@ -23,7 +23,7 @@
 
     people: 'anim chars faces ragdoll wear motion crowd',
 
-    cars: 'cars vehicles parked boats',
+    cars: 'cars vehicles parked boats es/cars',
 
     action: 'gunmodels weapons items fx scars combat player camera ai switch es/action',
 
