@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Motion Lab</title>
+<meta name="description" content="Tune how a character moves, one slider at a time.">
+<meta name="theme-color" content="#f3f5f8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<div id="app" data-mode="tune" data-tab="feel">
+  <header id="top">
+    <div class="brand"><svg viewBox="0 0 74 20" aria-hidden="true"><rect x="1" y="6" width="19" height="8" rx="2"/><circle cx="37" cy="10" r="6.5"/><rect x="54" y="6" width="19" height="8" rx="2"/></svg><h1>Motion Lab</h1></div>
+    <nav id="modes" aria-label="Mode"><button data-go="tune">Tune</button><button data-go="play">Play</button><button data-go="lineup">Line-up</button><button data-go="games">100 games</button></nav>
+    <div id="tools"><button id="undo" title="Undo (Ctrl Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button id="redo" title="Redo (Ctrl Shift Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button id="sound" title="Sound (M)" aria-pressed="true">Sound</button><button id="surprise" title="Random sliders. Locked ones stay (R)">Surprise me</button><button id="share" class="main">Share</button></div>
+  </header>
+  <aside id="left" aria-label="Moves"><div class="find"><input id="find" type="search" placeholder="Find a move" autocomplete="off" spellcheck="false"></div><div id="list"></div></aside>
+  <main id="stage"><canvas id="cv" aria-label="The stage"></canvas>
+    <div id="numbers" aria-live="off"></div>
+    <div id="views"><button data-view="three">3/4</button><button data-view="side">Side</button><button data-view="front">Front</button><button data-view="back">Back</button><button data-view="top">Top</button><button data-view="face">Face</button><button data-view="feet">Feet</button></div>
+    <div id="note"></div><div id="hud"></div><div id="touch"></div><div id="wait"><div><b>Motion Lab</b><p id="waitline">Fetching the motion</p><i></i></div></div>
+  </main>
+  <aside id="right" aria-label="Settings"><div id="tabs" role="tablist"><button data-tab="feel" role="tab">Feel</button><button data-tab="joints" role="tab">Joints</button><button data-tab="body" role="tab">Body</button><button data-tab="kit" role="tab">Character</button></div><div id="panel"></div></aside>
+  <footer id="dock">
+    <div id="bar">
+      <div class="set"><button id="play" class="big" title="Play or pause (Space)" aria-label="Play or pause"></button><button id="back1" title="One frame back (,)" aria-label="One frame back"><svg viewBox="0 0 24 24"><path d="M8 5v14M19 5 11 12l8 7z"/></svg></button><button id="fwd1" title="One frame on (.)" aria-label="One frame on"><svg viewBox="0 0 24 24"><path d="M16 5v14M5 5l8 7-8 7z"/></svg></button></div>
+      <div class="set seg" id="rate" role="group" aria-label="Playback speed"><button data-rate="1">1×</button><button data-rate=".5">½</button><button data-rate=".25">¼</button><button data-rate=".1">⅒</button></div>
+      <div class="set seg" id="shows" role="group" aria-label="Show"><button data-show="bones" title="Skeleton (B)">Bones</button><button data-show="ghosts" title="Poses before and after (G)">Ghosts</button><button data-show="arcs" title="Paths of the hands, feet and head (A)">Arcs</button><button data-show="feet" title="Marks a planted foot (F)">Feet</button><button data-show="target" title="Target and ball (T)">Target</button><button data-show="compare" title="The same move with nothing changed, beside it (C)">Compare</button></div>
+      <span id="clock"></span>
+    </div>
+    <canvas id="line" height="64" aria-label="Timeline: drag to scrub"></canvas>
+    <form id="say"><label for="recipe">Recipe</label><input id="recipe" autocomplete="off" spellcheck="false" aria-describedby="sayhelp"><button type="button" id="copy">Copy</button><span id="sayhelp">Type it your way: high jump, leg push 36, arm swing 25</span></form>
+  </footer>
+</div>
+<div id="toast" role="status"></div>
+<dialog id="box"></dialog>
+<script src="/lib/three/r187/three.min.js"></script><script src="/lib/three/r187/three-addons.min.js"></script><script src="../autores.js"></script><script src="../motionkit/meshopt_decoder.js"></script>
+<script src="../motionkit/motionkit.js"></script><script src="../motionkit/figure.js"></script><script src="../motionkit/actor.js"></script>
+<script src="stage.js"></script><script src="sound.js"></script><script src="play.js"></script><script src="lab.js"></script>
+</body>
+</html>

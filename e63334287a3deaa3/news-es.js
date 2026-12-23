@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: fairer matches between all 15 ballers": "Rimshot: partidos más justos entre los 15 jugadores",
+    "Voltrex and Pip lost far too often and Otis won too often. Now all fifteen ballers and heroes win between 42 and 59 of every 100 bot matches at every level, in one-minute games and in games to 11, 15 or 21.": "Voltrex y Pip perdían demasiado y Otis ganaba demasiado. Ahora los quince jugadores y héroes ganan entre 42 y 59 de cada 100 partidos entre bots en todos los niveles, en partidos de un minuto y a 11, 15 o 21.",
+    "Pip and Voltrex are sharper shooters, Otis and Bo are quicker, Nav moves faster, Cinder jumps higher and some heights changed. Everyone still has 20 skill points.": "Pip y Voltrex tiran mejor, Otis y Bo son más rápidos, Nav se mueve más deprisa, Cinder salta más y algunas estaturas cambiaron. Todos siguen teniendo 20 puntos de habilidad.",
+    "Bulwark's Force Field lasts 7 seconds, up from 5.": "El campo de fuerza de Bulwark dura 7 segundos, antes 5.",
+    "Boostball: bots go up for high balls": "Boostball: los bots suben por las pelotas altas",
+    "Boostball": "Boostball",
+    "Bots now read a high ball dropping into their goal: they get back, line up, and jump or double-jump to knock it clear. Before, lobs almost always went in.": "Ahora los bots leen una pelota alta que cae en su arco: vuelven, se acomodan y saltan, una o dos veces, para despejarla. Antes, los globos casi siempre entraban.",
+    "How well depends on the level: Rookies still let most lobs in, All-Stars stop most of them.": "Qué tan bien depende del nivel: los novatos todavía dejan entrar la mayoría de los globos y los Estrella paran la mayoría.",
+    "Your bot teammates do it for you too, in practice, in the season and online.": "Tus compañeros bots también lo hacen por ti, en la práctica, en la temporada y en línea.",
+    "Fastbreak: a fair fight on every level": "Fastbreak: una pelea justa en todos los niveles",
+    "Fastbreak": "Fastbreak",
+    "The computer's shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.": "Los tiros del ordenador ya no tienen ninguna ventaja oculta, y los dos equipos corren, saltan, tiran y roban con las mismas reglas. Los niveles difíciles simplemente juegan mejor: defensa más pegada, ayudas más rápidas y mejores tiros.",
+    "A hand in your face now really shrinks the green window on your shot meter, so work for the open look.": "Una mano en la cara ahora sí reduce la zona verde de tu medidor de tiro, así que busca el tiro abierto.",
+    "Grabbing a rebound in the air no longer carries you out of bounds, and the game is lighter to draw.": "Atrapar un rebote en el aire ya no te saca de la pista, y el juego es más ligero de dibujar.",
     "New intro film on the home page": "Nueva película de introducción en la página de inicio",
     "Home page": "Página de inicio",
     "The home page now opens with a half-minute film of two campuses, Chicago's Hyde Park and Princeton, drawn live in your browser.": "La página de inicio ahora abre con una película de medio minuto de dos campus, Hyde Park en Chicago y Princeton, dibujada en directo en tu navegador.",
