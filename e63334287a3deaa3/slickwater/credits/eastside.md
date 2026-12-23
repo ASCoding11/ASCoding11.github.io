@@ -13,3 +13,8 @@
 - **A fair guess from age, use and height (white, red or beige brick for the houses of 1950 to 1975, brown for the seventies, stone and brick for the twenties):** all the others in `eastsidetowers.js`.
   Which fronts have balconies, and where along them, is mostly judged and not measured.
 - **Newest houses (538 Third, 729 Second, 34 E 35, 201 E 23, 34th at Second):** finished after anything I know; a plain modern front stands there.
+- **The 150 middling houses and the ten small ones at the end of the table:** a fair guess, one and all, except the inn at 56 Irving Place (two plain fronts of 1834, steps, no sign) and 167 Third (the City's
+  landmarks report gives 1890-91, late Romanesque, brick; the front here is simpler than that).
+- **Made by hand in `eastside-own.js`, from memory:** the tunnel's mouth at 36th/37th with its sign bridge, the ventilation building's louvres, the ferry landing, the heliport (its two pads stand where the river deck is on the
+  City's map; the little house is a guess), Church of Our Saviour, the post office on 23rd, the 13th Precinct and old Police Academy, the old Lying-In Hospital's temple on the roof, the sawtooth balconies at 200 E 32.
+- **Small churches, libraries and firehouses:** place, size and name are real, the faces are one simple design each (gable, window, door), NOT portraits. Whoever finds an openly licensed picture should start here.

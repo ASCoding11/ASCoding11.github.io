@@ -125,6 +125,9 @@
     es21e329: 'k buff P | Grey 5 | blank office', es21e311: 'k red WSW | Grey 4.4 |', es21e207: 'k brown SDS | Lime 5 | crown=.7 belt=1', esThird247: 'k buff D | Lime 5.6 | crown belt=1', esSecond345: 'k grey N | Glass 5 | office',
     es20e304: 'k white WSW | Gran 4.4 |', es20e332: 'k red P | Grey 3 | bare', es19e216: 'b #a9a89f #6e7678 | Black 5 |', es18e157: 'k red WSW | Black 4.4 |', es18e232: 'k buff DS | Rust 5 | crown=.7 belt=1',
     es18e350: 'k grey N | Glass 5 |', es17e143: 'k red P | Grey 3 | bare', es17e135: 'k red WS | Gran 4.4 |', esThird179: 'k white WSW | Black 4.4 |', es17e140: 'k red S | Rust 5 | crown=.7 belt=1',
-    esThird147: 'k red WSW | Black 4.4 |', es15e207: 'k buff SDS | Rust 5 | crown=.7 belt=1', es15e338: 'k buff DSD | Rust 5 | crown=.7 belt=1', es15e244: 'k buff P | Lime 3 | blank', es14e235: 'k red NW | Gran 4.4 | bal=nswe:.5'
+    esThird147: 'k red WSW | Black 4.4 |', es15e207: 'k buff SDS | Rust 5 | crown=.7 belt=1', es15e338: 'k buff DSD | Rust 5 | crown=.7 belt=1', es15e244: 'k buff P | Lime 3 | blank', es14e235: 'k red NW | Gran 4.4 | bal=nswe:.5',
+    // small houses one at a time: the 1891 Romanesque corner at Third and 16th, the inn in two houses of 1834 on Irving Place, side-street oddments
+    esThird167: 'k red DS | Rust 5 | crown=1 belt=1,-1', esIrving56: 'k salmon S | Rust 1.2 | old bare noshops', esIrving56b: 'k salmon S | Rust 1.2 | old bare', es40e134: 'k beige WSW | Gran 4 |', es39e142: 'k red S | Lime 4 | crown=.6 old', es39e144: 'k maroon S | Lime 3.9 | crown=.6 old',
+    es32e207: 'k tan D | Rust 4.6 | crown=.7 belt=1', es31e215: 'k red S | Rust 3.6 | crown=.6 old', es31e221: 'k brown S | Rust 3.8 | crown=.6 old', es29e203: 'k buff S | Lime 3.6 | crown=.6 old',
   });
 })();

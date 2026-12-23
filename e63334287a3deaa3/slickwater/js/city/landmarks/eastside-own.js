@@ -81,6 +81,12 @@
   M.es23e209 = { detail: function (k) { k.at(1276.8, 1737.95, 0); V.text(k, 'VISUAL ARTS', -6.2, 5.6, 0.6, 0.12, 'vWhite', { w: 1 }); [-9.4, -5.6, 5.6, 9.4].forEach(function (x) { k.tube([[x, 15.6, 0], [x, 15.6, 1.5]], 0.05, 5, 'steel'); k.quad([x, 9.6, 0.25], [x, 9.6, 1.35], [x, 15.5, 1.35], [x, 15.5, 0.25], 'esRed', { plain: true }); k.quad([x, 9.6, 1.35], [x, 9.6, 0.25], [x, 15.5, 0.25], [x, 15.5, 1.35], 'esRed', { plain: true }); }); } };
   M.esPark56 = { detail: function (k, d) { O.front(k, d.s[0]); [['us', -2.6], [['clothB', 'clothW', 'clothB'], 2.6]].forEach(function (f) { E.flag(k, f[1], 6.4, 0.3, 4.4, f[0]); }); } };
 
+  // the inn in two houses of 1834 on Irving Place: it has no sign outside, only steps, a dark door with a light over it, tall parlour windows and a plain cornice
+  ['esIrving56', 'esIrving56b'].forEach(function (id, i) { var x = i ? -2.4 : 2.4; M[id] = { door: 1,
+    shell: function (k, d) { O.front(k, d.s[0]); var w = d.s[0][3] / 2; V.slab(k, -w, w, 13.1, 13.6, 0.4, 'esBrown', { under: true }); V.slab(k, -w, w, 0, 1.3, 0.12, 'esBrown'); V.stoopSolid(k, x, 1.7, 1.25); },
+    detail: function (k, d) { O.front(k, d.s[0]); var w = d.s[0][3] / 2; V.stoop(k, x, 1.7, 1.25, { s: 'esBrown' }); V.slab(k, x - 0.62, x + 0.62, 1.25, 3.5, 0.14, 'door', { noEnds: true }); V.slab(k, x - 0.62, x + 0.62, 3.55, 4, 0.12, 'glassDoor', { noEnds: true }); [-0.8, 0.8].forEach(function (q) { V.slab(k, x + q - 0.16, x + q + 0.16, 1.25, 4.05, 0.24, 'esStone'); }); V.slab(k, x - 1.1, x + 1.1, 4.05, 4.45, 0.4, 'esStone', { under: true }); V.lantern(k, x + (i ? 1.25 : -1.25), 2.9, 0.3, 0.55);
+      if (i) V.rails(k, x + 1.1, w - 0.1, 1.2, 0.15, 0.95, {}); else V.rails(k, -w + 0.1, x - 1.1, 1.2, 0.15, 0.95, {}); } }; });
+
   // ------------------------------------------------------------------ the mouth of the Queens-Midtown Tunnel: the approach from Second Avenue goes down between 36th and 37th. Here the street stays level and the lawn over the tubes is a terrace
   L.add('esTunnel', { x: 1600, z: 676, near: 140, high: 8, local: true, shell: function (k) {
     var X = 1577, H = 6.4, B = L.wound([1577, 668, 1577, 699, 1633, 699, 1633, 648, 1604, 648, 1590, 656]), n = B.length / 2, side = [], i;
