@@ -9,20 +9,22 @@
  */
 (function () {
   'use strict';
-  var M = SR.M, T3 = THREE, A = SR.Audio = { ok: false, ready: false }, url = 'assets/audio/', V = '?v=' + SR.ASSET_V, ctx, master, comp, bus = {}, rev = {}, idx = null, banks = {}, bufs = {}, loops = [], lp = new T3.Vector3(), lr = new T3.Vector3(), held = false, live = 0, last = {}, duck = 1, mus = null, heat = 0, want = null, sp = 'cave';
+  var M = SR.M, T3 = THREE, A = SR.Audio = { ok: false, ready: false }, url = 'assets/audio/', V = '?v=' + SR.ASSET_V, ctx, master, comp, dip, bus = {}, rev = {}, idx = null, banks = {}, bufs = {}, loops = [], lp = new T3.Vector3(), lr = new T3.Vector3(), held = false, live = 0, last = {}, duck = 1, mus = null, heat = 0, want = null, sp = 'cave', MUS = 1.1;
   A.init = function () {
     if (ctx) { if (ctx.state === 'suspended' && !held) ctx.resume(); return; } var C = window.AudioContext || window.webkitAudioContext; if (!C) return; try { ctx = new C({ latencyHint: 'interactive' }); } catch (e) { return; }
-    comp = ctx.createDynamicsCompressor(); comp.threshold.value = -15; comp.knee.value = 14; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .2; master = ctx.createGain(); master.connect(comp);
+    comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 10; comp.ratio.value = 3.5; comp.attack.value = .004; comp.release.value = .2; master = ctx.createGain(); master.connect(comp);
     // the last thing before the speakers: nothing changes below .8, and what would have gone over the top (several explosions at once) is rounded off instead of cut
     var half = ctx.createGain(), top = ctx.createWaveShaper(), cv = new Float32Array(4097); for (var q = 0; q < 4097; q++) { var u = q / 1024 - 2, a = Math.abs(u); cv[q] = a <= .8 ? u : (u < 0 ? -1 : 1) * (.8 + .19 * Math.tanh((a - .8) / .19)); } half.gain.value = .5; top.curve = cv; comp.connect(half); half.connect(top); top.connect(ctx.destination);
-    ['sfx', 'voice', 'music', 'amb'].forEach(function (b) { bus[b] = ctx.createGain(); bus[b].connect(master); });
+    // while somebody speaks everything else gives way, most of all where speech is made out (dip)
+    dip = ctx.createBiquadFilter(); dip.type = 'peaking'; dip.frequency.value = 1900; dip.Q.value = .6; dip.gain.value = 0; dip.connect(master);
+    ['sfx', 'voice', 'music', 'amb'].forEach(function (b) { bus[b] = ctx.createGain(); bus[b].connect(b === 'voice' ? master : dip); });
     // the places: a mine full of water, a harbour under open sky, a room
     [['cave', 2.6, 2.1, .012, 2600], ['sea', 1.7, 3.4, .11, 1700], ['room', .55, 3, .004, 4200]].forEach(function (r) { var c = ctx.createConvolver(), g = ctx.createGain(); c.buffer = impulse(r[1], r[2], r[3], r[4]); g.gain.value = 0; g.connect(c); c.connect(master); rev[r[0]] = g; }); A.send = ctx.createGain(); for (var k in rev) A.send.connect(rev[k]); A.space(sp); A.setVolume(); A.ok = true; if (held) ctx.suspend();
     fetch(url + 'audio.json' + V).then(function (r) { return r.json(); }).then(function (j) { idx = j; if (want) { var w = want; want = null; A.music(w[0], w[1]); } return A.bank('sfx'); }).then(function () { A.ready = true; }).catch(function (e) { console.warn('sound', e); });
   };
   function impulse(len, pw, pre, lpf) { var n = Math.floor(ctx.sampleRate * len), b = ctx.createBuffer(2, n, ctx.sampleRate); for (var c = 0; c < 2; c++) { var d = b.getChannelData(c), y = 0, p = Math.floor(pre * ctx.sampleRate); for (var i = p; i < n; i++) { var u = (i - p) / (n - p), f = lpf * (1 - .75 * u) + 200, k = 1 - Math.exp(-6.283 * f / ctx.sampleRate); y += ((Math.random() * 2 - 1) - y) * k; d[i] = y * Math.pow(1 - u, pw) * 1.6; } } return b; }
   A.space = function (s) { sp = s; if (!ctx) return; for (var k in rev) rev[k].gain.setTargetAtTime(k === s ? { cave: .5, sea: .34, room: .3 }[k] : 0, ctx.currentTime, .3); };
-  A.setVolume = function () { if (!ctx) return; var s = SR.settings, t = ctx.currentTime, q = function (n, v) { n.gain.setTargetAtTime(v * v, t, .03); }; q(master, s.volume * 1.02); q(bus.music, s.music * .92); q(bus.voice, s.voice * 1.15); };
+  A.setVolume = function () { if (!ctx) return; var s = SR.settings, t = ctx.currentTime, q = function (n, v) { n.gain.setTargetAtTime(v * v, t, .03); }; q(master, s.volume * 1.02); q(bus.music, s.music * MUS); q(bus.voice, s.voice * 1.15); };
   A.hold = function (on) { held = !!on; if (!ctx) return; if (held) ctx.suspend(); else ctx.resume(); };
 
   // ---------------------------------------------------------------- banks: one fetch, many sounds, each unpacked when first wanted
@@ -60,7 +62,7 @@
   var how = {}; A.through = function (who, w) { how[who] = w; }; SR.on('levelClear', function () { how = {}; });
   A.voice = function (id, who) {
     var bank = 'vo' + (/^c(\d)/.test(id) ? RegExp.$1 : 'x'), e = idx && idx[bank] && idx[bank][id]; if (!e || !A.ok || held) return null; var h = { dur: e[2], src: null, dead: false, stop: function () { h.dead = true; if (h.src) { try { h.src.stop(); } catch (x) {} } } };
-    A.bank(bank).then(function () { return decode(bank, id); }).then(function (b) { delete bufs[bank + '/' + id]; if (!b || h.dead) return; var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; h.src = s; g.gain.value = 1; var w = how[who] || (who === 'tern' ? 'helm' : who === 'horn' ? 'pipe' : 'room'); chain(w, s, g); g.connect(bus.voice); var sd = ctx.createGain(); sd.gain.value = w === 'horn' ? .7 : w === 'pipe' ? .3 : w === 'helm' ? .02 : .22; g.connect(sd); sd.connect(A.send); s.start(); s.onended = function () { g.disconnect(); sd.disconnect(); }; }).catch(function () {}); return h;
+    A.bank(bank).then(function () { return decode(bank, id); }).then(function (b) { delete bufs[bank + '/' + id]; if (!b || h.dead) return; var s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; h.src = s; var w = how[who] || (who === 'tern' ? 'helm' : who === 'horn' ? 'pipe' : 'room'); g.gain.value = w === 'helm' ? 1.3 : 1; chain(w, s, g); g.connect(bus.voice); var sd = ctx.createGain(); sd.gain.value = w === 'horn' ? .7 : w === 'pipe' ? .3 : w === 'helm' ? .02 : .22; g.connect(sd); sd.connect(A.send); s.start(); s.onended = function () { g.disconnect(); sd.disconnect(); }; }).catch(function () {}); return h;
   };
   function chain(w, s, g) { var l = []; function f(t, fr, q, db) { var x = ctx.createBiquadFilter(); x.type = t; x.frequency.value = fr; if (q) x.Q.value = q; if (db) x.gain.value = db; l.push(x); } if (w === 'pipe') { f('highpass', 330, .8); f('peaking', 760, 3, 8); f('peaking', 1900, 2.5, 6); f('lowpass', 2700, .9); } else if (w === 'helm') { f('highpass', 190, .7); f('peaking', 2600, 1, 3.5); f('lowpass', 7200, .7); } else if (w === 'horn') { f('highpass', 240, .8); f('peaking', 820, 1.6, 9); f('peaking', 2100, 2, 5); f('lowpass', 3600, .8); var hc = ctx.createWaveShaper(), hk = new Float32Array(257); for (var hi = 0; hi < 257; hi++) hk[hi] = Math.tanh((hi / 128 - 1) * 2.4) * .9; hc.curve = hk; l.push(hc); } else if (w === 'radio') { f('highpass', 420, .8); f('peaking', 1500, 1.2, 6); f('lowpass', 3300, .9); var c = ctx.createWaveShaper(), k = new Float32Array(257); for (var i = 0; i < 257; i++) { var x = i / 128 - 1; k[i] = Math.tanh(x * 3.2) * .8; } c.curve = k; l.push(c); } else f('peaking', 3000, .8, 1.5); var n = s; l.forEach(function (x) { n.connect(x); n = x; }); n.connect(g); }
 
@@ -74,7 +76,7 @@
 
   // ---------------------------------------------------------------- every frame
   A.frame = function (real) {
-    if (!A.ok) return; var c = SR.R.camera; lp.copy(c.position); lr.set(1, 0, 0).applyQuaternion(c.quaternion); duck = M.damp(duck, SR.talking ? .52 : 1, 5, real); var slow = SR.G.scale < .8 && !SR.G.paused ? .55 : 1; to(bus.music.gain, Math.pow(SR.settings.music * .92, 2) * duck, .05); to(bus.sfx.gain, (SR.talking ? .8 : 1) * slow, .06); to(bus.amb.gain, SR.talking ? .7 : 1, .08); if (mus) to(mus.hot.gain, heat, .5); if (A.ready) stepLoops(real);
+    if (!A.ok) return; var c = SR.R.camera; lp.copy(c.position); lr.set(1, 0, 0).applyQuaternion(c.quaternion); duck = M.damp(duck, SR.talking ? .45 : 1, 6, real); var slow = SR.G.scale < .8 && !SR.G.paused ? .55 : 1; to(bus.music.gain, Math.pow(SR.settings.music * MUS, 2) * duck, .05); to(bus.sfx.gain, (SR.talking ? .58 : .92) * slow, .06); to(bus.amb.gain, SR.talking ? .6 : 1, .08); to(dip.gain, SR.talking ? -7 : 0, .06); if (mus) to(mus.hot.gain, heat, .5); if (A.ready) stepLoops(real);
   };
   A.clear = function () { loops.forEach(function (l) { l.dead = true; if (l.src) { try { l.src.stop(); } catch (e) {} l.src = null; } }); loops.length = 0; how = {}; heat = 0; };
   A.info = function () { return { ok: A.ok, ready: A.ready, state: ctx && ctx.state, live: live, loops: loops.map(function (l) { return l.n + ' ' + l.v.toFixed(2); }), music: mus && mus.n, missed: Object.keys(missed) }; };

@@ -110,6 +110,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   triangles against seven or eight thousand) and suits for their far one (rig.js). Close up the two cannot be told apart.
 * **The mine's rock has grain close up**: within about six metres the stone's own texture is laid over it once more, much finer (`gk` in mat.js), or the
   wall beside the camera is a blur.
+* **Voices come first.** While somebody speaks, effects, music and weather go down (`A.frame` in audio.js) and `dip` takes a wide bite out of them round
+  1.9 kHz, where words are made out. Measured on recordings of whole chapters, every line is to be 3 dB or more above everything else together.
 * Everything a scene sets inside `scene(...)` must also hold when the player skips it: set the final state again after it.
 
 ## Rules the game plays by
