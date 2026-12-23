@@ -62,14 +62,14 @@
       const pt = i => new V3(FJ[i][0], 0, FJ[i][1]);
       if (cp >= 2) M.airStart(head.clone().add(new V3(-300, 260, -1500)), new V3(-0.2, 0, -1).normalize(), 190);
       else if (cp === 1) M.airStart(pt(2).setY(150), pt(3).sub(pt(2)).normalize(), 180);
-      else M.airStart(new V3(-400, 160, -1800), new V3(0, 0, 1), 190);
+      else M.airStart(new V3(-400, 160, 700), new V3(0, 0, 1), 190);      // (twenty-four seconds from the mouth)
       M.wingmen(1);
       const left = tag => U.alive(tag);
       const out = () => {
         M.flags.blind = 1; M.alert = null;
         M.obj('out', 'Get clear to the south', { marker: () => new V3(0, 300, 3000) });
         if (!M.flags.jets) { M.flags.jets = 1; M.after(M.flags.seen ? 2 : 9, () => { M.say('Hale', 'Wraiths, coming down the fjord behind us! Go, go!'); wraiths(M.flags.seen ? 2 : 3); }); }
-        M.after(12, () => M.when(() => P.pos.z < 3600 || (U.byTag('wraith').length && left('wraith') === 0), () => {
+        M.after(12, () => M.when(() => P.hands < 1e8 && P.pos.z < 3600 || (U.byTag('wraith').length && left('wraith') === 0), () => {
           M.done('out'); M.say('Resolute', left('wraith') ? 'You are clear, Whistler. Skarn is dark. Come home.' : 'Skarn is dark and their jets are in the sea. Come home, Whistler.'); M.after(4, () => M.complete());
         }));
       };

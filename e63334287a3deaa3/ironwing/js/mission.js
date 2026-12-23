@@ -3,7 +3,7 @@
    par (seconds the time still earns points for, debrief.js; none: no points for time), medals: [{ text, ok(stats, M) }] x3 }). `build` lays out the world (islands, airfields, ships, targets); `setup`
    places the player for a checkpoint and starts the script. The script uses M.obj(id, text, { optional, marker,
    count }), M.done(id), M.lose(id), M.when(cond, fn), M.after(sec, fn), M.say(who, text), M.checkpoint(n, data),
-   M.fail(reason) and M.complete(). Three medal goals: all for gold, two silver, one bronze. Copy a file in missions/
+   M.fail(reason) and M.complete(). again(): where a flight begins that follows a failure without a checkpoint; verdict(): what the results say beside the medal, { held: nothing was stopped, say, vars }. Three medal goals: all for gold, two silver, one bronze. Copy a file in missions/
    to add one (and add its <script> line to index.html). An `endless` mission (missions/scramble.js) is not part of the story:
    it has no checkpoint, no medals and no win, opens by its own open(), and its score is taken by M.bank when it ends. */
 (function () {
@@ -20,7 +20,7 @@
     const W = IW.world, U = IW.units;
     U.remove(); IW.combat.clear(); IW.fx.clear(); W.reset();
     M.def = def; M.objs = []; timers = []; conds = []; M.flags = Object.assign({}, data && data.flags || {}); M.time = data && data.time || 0;
-    M.finished = M.failed = false; M.markers = []; M.wards = []; M.alert = null; M.far = false; farT = 0; M.cp = cp || 0; M.cpData = data || null;
+    M.finished = M.failed = false; M.markers = []; M.wards = []; M.site = null; M.alert = null; M.far = false; farT = 0; M.cp = cp || 0; M.cpData = data || null;
     M.stats = Object.assign(freshStats(), data && data.stats || {});
     M.killed = new Set(data && data.dead || []);
     M.opening = M.score = M.row = null; M.flew = false; M.loading = true;  // a radio line said while the mission is being set up waits for play to begin (main.js says it)
@@ -29,6 +29,8 @@
     IW.player.loadout = Object.assign({ bombs: 0, rockets: 0 }, def.loadout || {});
     def.build(M, data || {}); IW.terrain.worn(IW.units.structures);
     def.setup(M, cp || 0, data || {});
+    // after a failure (data.air, main.js): not the deck again but the air, near the fight you lost. def.again(): { pos, dir, t: the seconds the way there took, which count }
+    if (data && data.air && !cp && def.again) { const a = def.again(); M.time += a.t; M.airStart(a.pos, a.dir, a.speed); M.gather(); M.opening = ['Hale', 'Same fight again, lead, and this time we know what is coming. On your wing.']; }
     M.loading = false;
     IW.hud.objectives();
   };
@@ -57,6 +59,8 @@
   M.isDone = id => { const o = M.objs.find(x => x.id === id); return !!o && o.state === 'done'; };
   M.when = function (cond, fn) { conds.push({ cond, fn }); };
   M.after = function (sec, fn) { timers.push({ t: M.time + sec, fn }); };
+  // the pause between two attacks: `rest` seconds, time to land and get back up; only `fit` when you are flying with a sound aircraft and rounds to spare, so nobody waits for nothing
+  M.lull = function (fit, rest, fn) { const t0 = M.time, P = IW.player; M.when(() => M.time >= t0 + rest || M.time >= t0 + fit && P.state === 'fly' && P.hp > 60 && P.ammo > 600, fn); };
   M.say = function (who, text, dur) { if (M.loading) { M.opening = [who, text, dur]; return; } IW.hud.say(who, text, dur); };
   M.checkpoint = function (n, data) {
     if (n <= M.cp) return;   // never step back to an earlier checkpoint
@@ -81,16 +85,18 @@
     const s = M.stats, shut = !IW.unlocked('scramble'); s.time = M.time;
     const crit = M.def.medals.map(m => ({ text: m.text, ok: !!m.ok(s, M) })), n = crit.filter(c => c.ok).length;
     const medal = n === 3 ? 'gold' : n === 2 ? 'silver' : n === 1 ? 'bronze' : '';
+    if (M.def.daily) { const score = M.score = IW.debrief.score(M.def, s, n), was = IW.daily.keep(score.total, medal); IW.persist(); IW.emit('missionComplete', { crit, medal, stats: s, score, was, verdict: null, opened: false }); return; }      // (kept by day, js/missions/daily.js)
     const rec = IW.save.missions[M.def.id] = IW.save.missions[M.def.id] || {};
     const rank = { '': 0, bronze: 1, silver: 2, gold: 3 };
     rec.done = true; if ((rank[medal] || 0) >= (rank[rec.medal || ''] || 0)) rec.medal = medal; rec.best = rec.best ? Math.min(rec.best, s.time) : s.time; rec.diff = Math.max(rec.diff || 0, M.diff);
     if (IW.save.cp && IW.save.cp.mission === M.def.id) IW.save.cp = null;
     const score = M.score = IW.debrief.score(M.def, s, n), was = IW.debrief.keep(M.def.id, score.total);
     IW.persist();
-    IW.emit('missionComplete', { crit, medal, stats: s, score, was, opened: shut && IW.unlocked('scramble') });
+    IW.emit('missionComplete', { crit, medal, stats: s, score, was, verdict: M.def.verdict ? M.def.verdict() : null, opened: shut && IW.unlocked('scramble') });
   };
   // markers for the HUD: objective points and entities
   // the aircraft this mission asks you to keep alive: the HUD lists each with its state (M.wards = [] clears it)
+  // M.site: { title, short (on a phone), left(): 0..1, floor: what is lost under, parts: its buildings }: a base you are holding; the HUD shows how it stands
   M.ward = function (list, title) { M.wards = list || []; M.wardTitle = title || 'Escort'; };
   M.mark = function (id, target, label) { M.markers = M.markers.filter(m => m.id !== id); if (target) M.markers.push({ id, target, label }); };
 
@@ -161,12 +167,12 @@
   };
   // ---------------------------------------------------------------- shared events
   const NAMES = { raider: 'fighter', bomber: 'bomber', torpedo: 'torpedo bomber', dive: 'dive bomber', fighter: 'fighter', ejet: 'Wraith jet', jet: 'jet', heron: 'Heron', destroyer: 'destroyer', cruiser: 'cruiser', carrier: 'carrier', tanker: 'tanker',
-    aa: 'light gun', flak: 'flak gun', fuel: 'fuel tank', radar: 'radar mast', depot: 'store', barracks: 'barracks', tower: 'control tower', hangar: 'hangar', bunker: 'bunker', raft: 'practice raft', drone: 'target drone' };
+    aa: 'light gun', flak: 'flak gun', fuel: 'fuel tank', radar: 'radar mast', depot: 'store', barracks: 'barracks', tower: 'control tower', hangar: 'hangar', bunker: 'bunker', raft: 'practice raft', drone: 'target drone', scout: 'scout' };
   M.nameOf = e => NAMES[e.kind] || '';
   IW.on('kill', (v, k) => {
     if (!M.def) return;
     if (v.uid) M.killed.add(v.uid);
-    const what = IW.t(NAMES[v.role === 'drone' ? 'drone' : v.kind] || (v.isPlane ? 'aircraft' : v.kind)), say = (s, ally, who) => IW.hud.feed(IW.t(s, { what, who: IW.t(who || '') }), ally);
+    const what = IW.t(NAMES[NAMES[v.role] && v.role !== 'fighter' ? v.role : v.kind] || (v.isPlane ? 'aircraft' : v.kind)), say = (s, ally, who) => IW.hud.feed(IW.t(s, { what, who: IW.t(who || '') }), ally);
     if (v.team === 'blue') {
       if (v.tag === 'wing') { M.stats.wingLost++; say('{who} is down', true, v.name); M.say(v.name, 'I\'m hit, I\'m going in!'); }
       else if (v.isShip) say('We lost a {what}', true);
@@ -187,8 +193,10 @@
   // only yours to finish when you are flying and near enough to try; otherwise you are just told who hit it
   IW.on('lame', (v, by) => {
     if (!M.def) return; const P = IW.player, you = P.alive && !P.safe && !P.grounded && v.pos && v.pos.distanceTo(P.pos) < 6000;
-    IW.hud.feed(IW.t(!you ? '{who} hit a {what}' : by.tag === 'wing' ? '{who} hit a {what}: finish it' : 'Hit a {what}: finish it', { who: IW.t(whoIs(by)), what: IW.t(NAMES[v.kind] || 'aircraft') }), true);
+    IW.hud.feed(IW.t(!you ? '{who} hit a {what}' : by.tag === 'wing' ? '{who} hit a {what}: finish it' : 'Hit a {what}: finish it', { who: IW.t(whoIs(by)), what: IW.t(NAMES[v.role === 'scout' ? v.role : v.kind] || 'aircraft') }), true);
   });
+  // a bomber that gives up before it has dropped, because of you or because its leader did
+  IW.on('turnedBack', v => { if (M.def) IW.hud.feed(IW.t('A {what} turned back', { what: IW.t(NAMES[v.kind] || 'aircraft') }), true); });
   IW.on('touchdown', e => { if (e.byHand) M.stats.landedByHand++; else M.stats.autolands++; });
   IW.on('playerDown', why => { M.fail(why || 'Shot down.'); });
 })();
