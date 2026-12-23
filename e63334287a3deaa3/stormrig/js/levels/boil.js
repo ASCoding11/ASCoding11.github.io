@@ -14,7 +14,7 @@
 
   Lv[2] = function () {
     if (SR.Menu.cp >= 7) return Lv._crown();
-    var P, h = null, kos = 0, men = [], den, jago, tam, mor, riders = [], cage = null, bottles = [], sea = null, tide = null, shaft = null, lampK = .28, L = Lv._mine({ begin: begin, step: step, draw: draw, end: end, level: { people: ['hand', 'lampman', 'stoker', 'foreman', 'morwenna', 'denzil', 'jago', 'tamsin'], rigs: ['kettle', 'props', 'hermit'], makes: ['lit'] } });
+    var P, h = null, kos = 0, men = [], den, jago, tam, mor, riders = [], cage = null, bottles = [], sea = null, tide = null, gap = null, box = null, shaft = null, lampK = .28, L = Lv._mine({ begin: begin, step: step, draw: draw, end: end, level: { people: ['hand', 'lampman', 'stoker', 'foreman', 'morwenna', 'denzil', 'jago', 'tamsin'], rigs: ['kettle', 'props', 'hermit'], makes: ['lit'] } });
 
     // ---------------------------------------------------------------- things that break
     // a moving part comes loose: from here on it turns about its middle, and it is not good to be in front of it
@@ -26,7 +26,7 @@
     function sturdy(box, need, o) {
       var got = 0, last = -9, h2 = { done: false }; box.smash = function (who, kind, p) {
         if (box.off || G.time - last < .3) return; last = G.time; var k = (o.k && o.k[kind] != null) ? o.k[kind] : { ram: 1, charge: 2, slam: .7, boil: .5 }[kind] || .5; if (!k) { if (o.no) o.no(kind, p); return; } got += k; P0.set(Math.sin(P.yaw), 0, Math.cos(P.yaw)); F.sparks(p.x, p.y, p.z, -P0.x, .4, -P0.z, 26, { speed: 11 }); F.puff(box.x, box.y1 - .1, box.z, 8, { s0: .3, s1: 1.8, speed: 2, area: 1.4, col: [.42, .39, .35] }); Cam.shake(.35);
-        if (got < need) { at('doorDent', p); if (o.dent) o.dent(got / need, P0.clone(), kind); return; } box.off = true; h2.done = true; at('doorBurst', p); SR.hitstop(.13); SR.slow(.3, .55); Cam.shake(.7); Cam.punch(7); F.ring(p.x, p.y, p.z, .4, 4.5, .3, [2.2, 1.7, 1.1], { n: P0, a: .7 }); F.puff(p.x, p.y, p.z, 20, { s0: .6, s1: 3.2, speed: 6, area: 1, col: [.42, .39, .35] }); F.chips(p.x, p.y, p.z, P0.x, .4, P0.z, 24, [.2, .19, .17], { speed: 10 }); o.go(P0.clone(), kind);
+        if (got < need) { at('doorDent', p); if (o.dent) o.dent(got / need, P0.clone(), kind); return; } box.off = true; h2.done = true; at('doorBurst', p); SR.hitstop(.13); SR.slow(.3, .55); Cam.shake(.7); Cam.punch(7); F.ring(p.x, p.y, p.z, .4, 4.5, .4, [.5, .46, .4], { n: P0, a: .6, look: 1 }); F.puff(p.x, p.y, p.z, 20, { s0: .6, s1: 3.2, speed: 6, area: 1, col: [.42, .39, .35] }); F.chips(p.x, p.y, p.z, P0.x, .4, P0.z, 24, [.2, .19, .17], { speed: 10 }); o.go(P0.clone(), kind);
       }; return h2;
     }
     // The crates are part of the mine's mesh. Each finds its own triangles in it when the chapter starts, and which of them make up one board. Hit hard
@@ -128,11 +128,13 @@
       P = G.player = SR.Kettle({}); var cp = L.opts.cp || 0, S = [[-7.4, 3.0, HPI], [3.4, 2, HPI], [26.4, -22.4, HPI], [10, 27, 0], [10, 40.6, 0], [10, 46, 0], [8, 50, 0]][cp] || [-7.4, 3, HPI]; P.place(S[0], null, S[1], S[2]); Cam.snap(S[2], -.06); P.actor.root.visible = true; SR.R.casts(P.actor.root, false); P.steam = .7; P.can.charge = cp > 0; P.can.rivet = P.can.hook = cp > 1; P.can.boil = cp > 2; W.buildCover(); crates();
       var sl = SR.R.lampShadow(new T.SpotLight(SR.col(0xffdfb4), 0, 30, .46, .85, .62)); L.root.add(sl); L.root.add(sl.target); L.sl = sl; if (!SR.R.q.small) P.lamp = F.spot = sl;
       L.on('playerDown', function () { SR.Menu.fail('The Kettle has gone cold', 2.4); }); L.on('ko', function (m) { if (m.D) kos++; }); L.dyn.boards.visible = L.dyn.boardsN.visible = L.dyn.boardsE.visible = true; ['plateA', 'winchA', 'helmetA'].forEach(function (n) { L.dyn[n].visible = false; });
-      if (cp >= 1) gone('gate', 'gate'); if (cp >= 2) gone('cell', 'cell'); if (cp >= 4) gone('irondoor', 'iron'); [[11.7, 13.2], [8.4, -9.5], [11.8, -16.8], [18.2, -23.8], [8.5, 24], [11.6, 29.6], [2.2, 52.6], [18.8, 55.2], [-2.6, 60.2], [22.6, 59.4], [5.6, 71.6], [16.4, 69.2]].forEach(function (b) { bottle(b[0], b[1]); }); L.dyn.bottleA.visible = false; tide = water();
+      if (cp >= 1) gone('gate', 'gate'); if (cp >= 2) gone('cell', 'cell'); if (cp >= 4) gone('irondoor', 'iron'); [[11.7, 13.2], [8.4, -9.5], [11.8, -16.8], [18.2, -23.8], [8.5, 24], [11.6, 29.6], [2.2, 52.6], [18.8, 55.2], [-2.6, 60.2], [22.6, 59.4], [5.6, 71.6], [16.4, 69.2]].forEach(function (b) { bottle(b[0], b[1]); }); L.dyn.bottleA.visible = false; tide = water(); gap = SR.breach(GAP, GDIR); L.root.add(gap.group); if (cp >= 5) L.dyn.cage.visible = false; if (cp >= 6) wreck();
       if (SR.Audio) { SR.Audio.through('mor', cp >= 4 ? 'room' : 'pipe'); } SR.run(story(cp), 'story');
       var sh = L.spots.shaftTop; L.day = F.cone({ pos: vec(sh[0], 46, sh[2]), dir: vec(0, -1, 0), len: 50, spread: .046, col: [.5, .72, 1], k: .10 });
     }
     function gone(d, s) { L.dyn[d].visible = false; L.solid[s].off = true; }
+
+    var GAP = vec(24.25, 3.9, 46.5), GDIR = vec(-.778, 0, .628), REST = vec(20.4, 1.85, 57.6), QREST = new T.Quaternion().setFromEuler(new T.Euler(.05, 2.0, 1.49, 'YXZ'));
 
     // ================================================================ the chapter
     function story(cp) { return function* () {
@@ -205,10 +207,44 @@
       }); away(f); h.hush = false; h.go('stalk'); h.cool = 1.4; h.stepTo(); P.place(9.0, null, 52.0, .3); Cam.snap(.3, .02); P.hp = P.hpMax; P.steam = Math.max(.6, P.steam); SR.Hud.boss(h, 'The Hermit'); if (SR.Audio) SR.Audio.heat(1); say('c2_33'); goal('Break its legs'); legs(true);
       var told = 0, rocks = 0; L.on('hermitDown', function () { legs(false); SR.Hud.goal('Hit the fire behind it'); SR.Hud.mark('goal', h.aim, { kind: 'foe' }); if (!told++) say('c2_34'); }); L.on('hermitUp', function () { if (!h.alive) return; SR.Hud.unmark('goal'); SR.Hud.goal(h.live.length ? 'Break its legs' : 'Wait for the doors'); legs(true); }); L.on('hermitRock', function () { if (rocks++ < 2) SR.Hud.tip('Ram it back: {fire}', 3); }); L.on('hermitLeg', function (q, n) { if (n === 1) SR.Hud.toast('One down. One more and it falls'); if (!h.live.length) SR.Hud.goal('Wait for the doors'); });
       var ph = 0; L.on('hermitPhase', function (q, n) { ph = n; if (n === 1) wave([['hand', 0], ['hand', 1], ['lampman', 1]]); if (n === 2) wave([['hand', 2], ['hand', 0], ['stoker', 1], ['lampman', 0]]); }); yield function () { return L.dead; }; SR.Hud.boss(null); SR.Hud.unmark('goal'); SR.Hud.goal(null); legs(false); men.forEach(function (m) { if (m.alive) { m.o.hush = true; m.stop(); m.go(P.pos.x > 10 ? -7 : 27, 50, 4.6, 1); } });
-      yield 1.1; var c = h.c, wall = vec(28.6, 4.2, 57.0); yield* scene(function* () {
-        P.god = true; var dx = P.pos.x - c.x, dz = P.pos.z - c.z, d = Math.hypot(dx, dz) || 1; if (d < 8) P.place(M.clamp(c.x + dx / d * 9, -4, 24), null, M.clamp(c.z + dz / d * 9, 46, 70), Math.atan2(-dx, -dz)); shot(function () { return P0.copy(P.pos).add(P1.set(dx / d * 3.4 + dz / d * 1.6, 1.0, dz / d * 3.4 - dx / d * 1.6)); }, function () { return P2.copy(h.c).setY(h.c.y + .6); }, 50); for (var i = 0; i < 4; i++) { P1.set(M.rnd(-2, 2), M.rnd(0, 2.4), M.rnd(-2, 2)).add(c); F.boom(P1, 2, { noMark: true }); at('boomS', P1); Cam.shake(.25); yield .38; } h.burst(); if (SR.Audio) { SR.Audio.heat(0); } yield 1.5;
-        shot(vec(15.5, 2.2, 52.0), wall, 48); yield .3; at('floodBurst', wall); Cam.shake(1); F.chips(wall.x, wall.y, wall.z, -1, .3, 0, 60, [.2, .19, .17], { speed: 15, size: 3 }); F.puff(wall.x, wall.y, wall.z, 26, { s0: 1, s1: 5, speed: 9, area: 2 }); flood(wall); yield 1.0; say('c2_35'); yield 2.3;
-      }); SR.Menu.checkpoint(6); P.god = false;
+      yield 1.1; var c = h.c; take(); yield* scene(function* () {
+        P.god = true; var dx = P.pos.x - c.x, dz = P.pos.z - c.z, d = Math.hypot(dx, dz) || 1; if (d < 8) P.place(M.clamp(c.x + dx / d * 9, -4, 24), null, M.clamp(c.z + dz / d * 9, 46, 70), Math.atan2(-dx, -dz)); shot(function () { return P0.copy(P.pos).add(P1.set(dx / d * 3.4 + dz / d * 1.6, 1.0, dz / d * 3.4 - dx / d * 1.6)); }, function () { return P2.copy(h.c).setY(h.c.y + .6); }, 50); for (var i = 0; i < 4; i++) { P1.set(M.rnd(-2, 2), M.rnd(0, 2.4), M.rnd(-2, 2)).add(c); F.boom(P1, 2, { noMark: true }); at('boomS', P1); Cam.shake(.25); yield .38; } var flown = h.burst(GAP); blow(dx / d, dz / d, 5); if (SR.Audio) { SR.Audio.heat(0); } yield .85;
+        if (flown) flown.m.visible = false; P.place(17.2, null, 47.4, Math.atan2(GAP.x - 17.2, GAP.z - 47.4)); drift(vec(13.2, 1.5, 50.2), vec(13.8, 1.45, 50.0), vec(22.4, 3.3, 48.0), vec(22.4, 3.0, 48.2), 5, 54); yield* through(); yield .55; say('c2_35'); yield 2.7;
+      }); if (!sea) flood(true); lie(); P.place(13.4, null, 54.6, -.36); Cam.snap(-.36, -.02); SR.Menu.checkpoint(6); P.god = false;
+    }
+
+    // ---- What the Hermit lived in goes into the wall like a nail. For a second it holds. Then it comes back out, with the sea behind it.
+    // GAP: the middle of the hole, on the face of the rock. GDIR: into the stope. box: the container, as a thing of its own. REST: where it ends up
+    function blow(x, z, v) { P.S.jolt = .5; P.vel.set(x * v, 0, z * v); }
+    function take() { box = h.piece('shell'); box.visible = false; L.root.add(box); }
+    function lie() { if (!box || box.lain) return; box.lain = true; box.visible = true; box.position.copy(REST); box.quaternion.copy(QREST); W.addBox({ x: REST.x, z: REST.z, hx: 2.0, hz: 3.2, y0: 0, y1: 3.7, yaw: 2.0, mat: 'metal' }); }
+    // (come back to after a failure, or from the menu: it all lies where it fell)
+    function wreck() { h = SR.Hermit(16.6, 70.2, { yaw: 2.3, hush: true }); h.alive = false; h.go('dead'); h.liftTo = -.74; take(); h.strip(); lie(); }
+    // water under all that weight, out of the cracks round it: straight as rods, more of them every tenth of a second
+    var leak = 0, _rod = new Float32Array(21); function leaks() {
+      for (var j = 0; j < 9; j++) {
+        var s = leak - .08 - j * .12; if (s <= 0) continue; var b = j * 2.4 + .4, c = Math.cos(b), n = Math.sin(b), v = 9 + 5 * M.sat(s) + M.rnd(-.4, .4), w = (.05 + .13 * M.sat(s * 1.4)) * (j % 3 ? .7 : 1.2), T1 = Math.min(.5, s * 4), i;
+        for (i = 0; i < 7; i++) { var q = i / 6 * T1; _rod[i * 3] = GAP.x - GDIR.z * c * (2.9 + 3 * q) + GDIR.x * v * q; _rod[i * 3 + 1] = GAP.y + n * (2.6 + 2.4 * q) + .8 * q - 4.9 * q * q; _rod[i * 3 + 2] = GAP.z + GDIR.x * c * (2.9 + 3 * q) + GDIR.z * v * q; }
+        for (var e = 0; e < 3; e++) { for (i = 1; i < 7; i++) for (var x = 0; x < 3; x++) _rod[i * 3 + x] += M.rnd(-.02, .02) * i; F.strip(_rod, 7, function (k) { return w * (.35 + .16 * k); }, [.20, .225, .235], function (k) { return .95 - .13 * k; }, 0); } if (Math.random() < .5) gap.fleck(_rod[18], _rod[19], _rod[20], GDIR.x * v * .4, 1, GDIR.z * v * .4, .45); if (Math.random() < .2) gap.fleck(_rod[0], _rod[1], _rod[2], GDIR.x * 3, 1, GDIR.z * 3, .4);
+      }
+    }
+    function* through() {
+      var A = vec(15.8, 6.4, 56.4), B = GAP.clone().addScaledVector(GDIR, 1.45), qa = new T.Quaternion().setFromEuler(new T.Euler(1.3, .6, .9, 'YXZ')), qb = new T.Quaternion().setFromEuler(new T.Euler(.16, 2.25 + .13, .30, 'YXZ')), t = 0, i; box.visible = true; snd('whoosh', { rate: .55 });
+      yield function (dt) { t = Math.min(1, t + dt / .4); box.position.lerpVectors(A, B, t); box.position.y += .7 * Math.sin(t * Math.PI); box.quaternion.slerpQuaternions(qa, qb, t); P0.copy(box.position); F.puff(P0.x, P0.y, P0.z, 2, { s0: .8, s1: 2.6, speed: 2, area: 1.2, col: [.10, .09, .09], a: .6 }); F.light(P0, 6, .06, [1, .5, .2], 12); return t >= 1; };
+      at('ramWall', B, { rate: .55 }); at('doorBurst', B, { rate: .8 }); Cam.shake(.9); Cam.punch(-5); SR.hitstop(.08); lamps(.6, .5); F.chips(GAP.x, GAP.y, GAP.z, GDIR.x, .2, GDIR.z, 60, [.2, .17, .14], { speed: 12, size: 2.6 }); F.sparks(B.x, B.y, B.z, GDIR.x, .4, GDIR.z, 40, { speed: 13 }); for (i = 0; i < 14; i++) { var a = i / 14 * 6.283; P0.set(GAP.x - GDIR.z * Math.cos(a) * 2.2, GAP.y + Math.sin(a) * 2.2, GAP.z + GDIR.x * Math.cos(a) * 2.2); F.puff(P0.x, P0.y, P0.z, 1, { s0: .7, s1: 3, speed: 3, col: [.40, .35, .29], dir: GDIR }); }
+      // it holds. Water in every crack, stones, and iron that groans
+      t = 0; var next = .25, n = 0; yield function (dt) {
+        t += dt; var k = M.sat(t / 1.25); box.position.set(B.x + M.rnd(-.05, .05) * k, B.y + M.rnd(-.05, .05) * k, B.z + M.rnd(-.05, .05) * k); if (t > next) { next = t + .22 - .1 * k; n++; at(n % 3 === 1 ? 'hermitScreech' : 'woodCreak', B, { rate: .45 + .1 * n, vol: .35 + .5 * k }); Cam.shake(.10 + .14 * k); F.chips(GAP.x + M.rnd(-1.6, 1.6), GAP.y + M.rnd(-1, 2.4), GAP.z + M.rnd(-1.6, 1.6), GDIR.x, .1, GDIR.z, 5, [.2, .17, .14], { speed: 4, size: 2 }); }
+        leak = t; return t > 1.25;
+      }; leak = 0;
+      // and lets go
+      flood(false); blow(GDIR.x, GDIR.z, 3.2); at('floodBurst', GAP); at('boom', GAP, { rate: .7 }); Cam.shake(1); Cam.punch(7); SR.hitstop(.07); lamps(.5, 1.2); F.chips(GAP.x, GAP.y, GAP.z, GDIR.x, .3, GDIR.z, 70, [.2, .17, .14], { speed: 15, size: 3 });
+      for (i = 0; i < 7; i++) { var s = SR.boulder(), z = M.rnd(.16, .40); s.scale.setScalar(z); s.position.copy(GAP).addScaledVector(GDIR, .8); s.position.y += M.rnd(-1.2, 1.2); L.root.add(s); SR.Foes.toss(s, P1.set(-.45, 0, .89).multiplyScalar(M.rnd(6, 13)).add(P2.set(M.rnd(-3, 3), M.rnd(1, 5), M.rnd(-3, 3))), 90, { r: z * .75, ws: M.rnd(2, 6) }); }
+      for (i = 0; i < 44; i++) gap.fleck(GAP.x + M.rnd(-.6, .6), GAP.y + M.rnd(-1.2, 1.2), GAP.z + M.rnd(-.6, .6), GDIR.x * M.rnd(4, 15) + M.rnd(-4, 4), M.rnd(-1, 6), GDIR.z * M.rnd(4, 15) + M.rnd(-4, 4), M.rnd(.8, 1.8)); W.near(20, 47.4, 4.5, []).forEach(function (b) { if (b.crate && !b.off) b.smash(null, 'blast', GAP); });
+      // over and over, out of the picture and down on its side
+      var u = 0, QA = box.quaternion.clone(), turn = new T.Quaternion(), ax = new V3(.62, .1, .78).normalize(), hit = false; SR.run(function* () { yield function (dt) {
+        if (box.lain) return true; u = Math.min(1, u + dt / 1.05); box.position.lerpVectors(B, REST, u); box.position.y += 2.1 * Math.sin(Math.min(1, u * 1.25) * Math.PI) * (u < .8 ? 1 : 0); box.quaternion.copy(QA).slerp(QREST, M.smooth(u)).premultiply(turn.setFromAxisAngle(ax, (1 - M.smooth(u)) * u * 5)); if (u > .8 && !hit) { hit = true; at('gateBang', REST, { rate: .6 }); at('clank', REST, { rate: .5 }); Cam.quake(REST, 9); F.puff(REST.x, .3, REST.z, 14, { s0: .8, s1: 3, speed: 5, area: 2.4 }); } if (u >= 1) { lie(); return true; } };
+      }, 'box');
     }
     // small marks on the legs that are left
     function legs(on) { if (!h) return; h.legs.forEach(function (l) { var id = 'leg' + l.n; if (on && l.alive) SR.Hud.mark(id, l.lo.c, { kind: 'foe', near: 26 }); else SR.Hud.unmark(id); }); }
@@ -218,11 +254,12 @@
       var n = 128, d = new Uint8Array(n * n * 4), i, x, y, hh = new Float32Array(n * n), r = M.rng(5), wv = []; for (i = 0; i < 26; i++) { var a = r() * 6.283, f = 1 + Math.floor(r() * 9); wv.push([Math.round(Math.sin(a) * f), Math.round(Math.cos(a) * f), r() * 6.28, 1 / (1 + f * .5)]); } for (y = 0; y < n; y++) for (x = 0; x < n; x++) { var s = 0; wv.forEach(function (w) { s += w[3] * Math.sin((w[0] * x + w[1] * y) / n * 6.2832 + w[2]); }); hh[y * n + x] = s; } for (y = 0; y < n; y++) for (x = 0; x < n; x++) { i = (y * n + x) * 4; d[i] = 128 + M.clamp((hh[y * n + (x + n - 1) % n] - hh[y * n + (x + 1) % n]) * 60, -110, 110); d[i + 1] = 128 + M.clamp((hh[((y + n - 1) % n) * n + x] - hh[((y + 1) % n) * n + x]) * 60, -110, 110); d[i + 2] = 235; d[i + 3] = 255; }
       var t = new T.DataTexture(d, n, n, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.repeat.set(16, 16); t.needsUpdate = true; var m = new T.MeshPhysicalMaterial({ color: SR.col(0x0d1f20), roughness: .08, metalness: 0, normalMap: t, normalScale: new T.Vector2(.5, .5), clearcoat: 1, clearcoatRoughness: .05 }); SR.Build.lit(m); var g = new T.Mesh(new T.PlaneGeometry(90, 90, 1, 1).rotateX(-HPI), m); g.position.set(10, -.3, 58); g.visible = false; L.root.add(g); return { m: g, t: t };
     }
-    function flood(wall) {
-      tide.m.visible = true; sea = { m: tide.m, t: tide.t, y: -.3, to: 1.15, wall: wall, k: 1 }; if (SR.Audio) sea.loop = SR.Audio.loopAt('flood', wall, 1);
+    // long: it has been coming in for a while
+    function flood(long) {
+      tide.m.visible = true; sea = { m: tide.m, t: tide.t, y: long ? .1 : -.3, to: 1.15, k: 1 }; gap.open(long); if (SR.Audio) sea.loop = SR.Audio.loopAt('flood', gap.land.clone().setY(1.5), 1);
     }
     function* up() {
-      if (!sea) { flood(vec(28.6, 4.2, 57.0)); sea.y = .3; lamps(.8); } if (SR.Audio) { SR.Audio.through('mor', 'horn'); SR.Audio.heat(.7); } say('c2_36'); say('c2_37'); goal('Get under the shaft', vec(10, 1.6, 63.5)); yield near(10, 63.5, 1.25); goal(null); P.frozen = true; P.god = true; for (var n in P.can) P.can[n] = false; P.place(10, null, 63.5, P.yaw); say('c2_38'); SR.Hud.tip('Hold {jump} to fill the boiler', 20); var k = 0, tk = 0; P.steam = 0;
+      if (!sea) { flood(true); sea.y = .3; lamps(.5); } if (SR.Audio) { SR.Audio.through('mor', 'horn'); SR.Audio.heat(.7); } say('c2_36'); say('c2_37'); goal('Get under the shaft', vec(10, 1.6, 63.5)); yield near(10, 63.5, 1.25); goal(null); P.frozen = true; P.god = true; for (var n in P.can) P.can[n] = false; P.place(10, null, 63.5, P.yaw); say('c2_38'); SR.Hud.tip('Hold {jump} to fill the boiler', 20); var k = 0, tk = 0; P.steam = 0;
       yield function (dt) { var on = SR.In.down('jump') || SR.In.down('use') || SR.In.down('fire'); k = M.sat(k + (on ? dt / 3 : -dt * .25)); P.steam = k; Cam.shake(on ? .035 * k * 2 : 0); if (on && Math.random() < .5 + k) { P0.set(M.rnd(-1, 1), .3, M.rnd(-1, 1)).add(P.pos); F.steam(P0.x, P0.y, P0.z, P1.set(M.rnd(-2, 2), 3 + 5 * k, M.rnd(-2, 2)), 1, 1); } tk -= dt; if (on && tk <= 0) { tk = .5 - .3 * k; snd('jobTick', { rate: .7 + .7 * k }); } return k >= 1; };
       SR.Hud.tip(null); snd('whistle', { rate: 1.2 }); snd('shaftGo'); Cam.shake(.9); SR.hitstop(.08); for (var i = 0; i < 40; i++) { var a = Math.random() * 6.28; F.steam(P.pos.x, P.pos.y + .3, P.pos.z, P1.set(Math.cos(a) * 12, M.rnd(0, 3), Math.sin(a) * 12), 1.7, 1); } F.boom(P.pos, 4, { noMark: true }); shaft = { t: 0, v: 5, y: P.pos.y, x: 0, z: 0, hit: 0, rocks: [], next: .8 }; if (SR.Audio) shaft.loop = SR.Audio.loop('shaftLoop'); SR.Hud.tip('{move} to steer. Mind the falling timber', 4); yield function () { return shaft.y > 42; }; snd('whistle', { rate: 1.3 }); yield SR.fade(1, .3);  SR.Menu.swap(7);
     }
@@ -241,7 +278,7 @@
     }
     function draw(L_, dt, real) {
       if (dt <= 0) return; if (L.day) L.day.k = .09 + (Math.random() < dt * .22 ? (L.fl = .8, .8) : 0) + (L.fl = Math.max(0, (L.fl || 0) - dt * 3)) * .5; if (L.fl > .75) at('thunder', P0.set(10, 40, 63.5), { vol: .5 });
-      if (h && h.alive) legs2(); if (sea) { sea.m.position.y = sea.y + .02 * Math.sin(G.time * 1.3); sea.t.offset.x = (sea.t.offset.x + dt * .05) % 1; sea.t.offset.y = (sea.t.offset.y + dt * .032) % 1; var w = sea.wall; for (var i = 0; i < 3; i++) { F.spray(w.x + M.rnd(-1, .2), w.y + M.rnd(-1.2, 1.2), w.z + M.rnd(-1.2, 1.2), -11, 1, M.rnd(-1.5, 1.5), 2.2, 1); if (Math.random() < .5) F.puff(w.x - 7 + M.rnd(-3, 3), sea.y + .3, w.z + M.rnd(-3, 3), 1, { s0: 1, s1: 4, speed: 4, col: [.72, .8, .82], a: .5 }); } if (Math.random() < dt * 24) F.foam(P.pos.x + M.rnd(-16, 16), sea.y + .02, P.pos.z + M.rnd(-14, 14), M.rnd(1, 2.4), 2.4); if (P.spd > .5 && P.pos.y < sea.y && Math.random() < dt * 26) { F.spray(P.pos.x, sea.y, P.pos.z, P.v.x * .5, 2.4, P.v.z * .5, .8, 2); F.foam(P.pos.x, sea.y + .02, P.pos.z, 1.6, 1.6); } }
+      if (h && h.alive) legs2(); if (leak > 0) leaks(); if (sea) { sea.m.position.y = sea.y + .02 * Math.sin(G.time * 1.3); sea.t.offset.x = (sea.t.offset.x + dt * .05) % 1; sea.t.offset.y = (sea.t.offset.y + dt * .032) % 1; gap.draw(dt, Math.max(.03, sea.y)); if (L.day) L.day.k += .10 * M.sat(sea.y + .4); if (Math.random() < dt * 24) F.foam(P.pos.x + M.rnd(-16, 16), sea.y + .02, P.pos.z + M.rnd(-14, 14), M.rnd(1, 2.4), 2.4); if (P.spd > .5 && P.pos.y < sea.y && Math.random() < dt * 26) { F.spray(P.pos.x, sea.y, P.pos.z, P.v.x * .5, 2.4, P.v.z * .5, .8, 2); F.foam(P.pos.x, sea.y + .02, P.pos.z, 1.6, 1.6); } }
       if (shaft && !L.shot) { L.shot = 1; Cam.cine = { pos: function () { return ST.set(10 - Math.sin(Cam.yaw) * 1.5, P.actor.root.position.y - 2.2, 63.5 - Math.cos(Cam.yaw) * 1.5); }, at: function () { return SA.set(10 + shaft.x * .6, P.actor.root.position.y + 5, 63.5 + shaft.z * .6); }, fov: 82, ease: .5 }; }
     }
     function legs2() { if (h.mode === 'down') return; }

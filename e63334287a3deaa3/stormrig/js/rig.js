@@ -35,7 +35,7 @@
     var A = [], B = [], C = [], n = Z.length;
     Z.forEach(function (z) { var c = lin(z.c), u = lin(z.u); A.push(new T.Vector4(c[0], c[1], c[2], z.r)); B.push(new T.Vector4(u[0], u[1], u[2], z.w)); C.push(new T.Vector4(z.m, z.k, z.p || 0, z.e === undefined ? -1 : z.e)); });
     var U = m.userData.u = { zA: { value: A }, zB: { value: B }, zC: { value: C }, tWear: { value: opts.wear || Rig.wear || null }, uGlow: { value: [new T.Vector4(1, .62, .22, 1), new T.Vector4(.45, .75, 1, 0), new T.Vector4(1, .66, .26, 1), new T.Vector4(.5, .85, 1, .5)] },
-      uDirt: { value: opts.dirt === undefined ? .35 : opts.dirt }, uWet: { value: 0 }, uCharge: { value: 1 }, uFlash: { value: 0 }, uHero: { value: new T.Color(opts.hero || 0) }, uCut: { value: opts.cut || null } };
+      uDirt: { value: opts.dirt === undefined ? .35 : opts.dirt }, uWet: { value: 0 }, uCharge: { value: 1 }, uFlash: { value: 0 }, uHit: { value: new T.Vector4(0, 0, -99, 0) }, uHitR: { value: 1 }, uHero: { value: new T.Color(opts.hero || 0) }, uCut: { value: opts.cut || null } };
     m.envMapIntensity = opts.env === undefined ? 1 : opts.env; m.metalness = 1; m.roughness = 1;
     m.onBeforeCompile = function (s) {
       Object.keys(U).forEach(function (k) { if (U[k].value !== null) s.uniforms[k] = U[k]; });
@@ -45,7 +45,7 @@
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n vRz = _mat.x; vRp = _mat.w; vRg = vec3( _mat.y / 255., _mat.z / 255., 0. ); vRu = uv * 16.; vRo = position;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', [
         '#include <common>', 'varying vec3 vRg; varying vec2 vRu; varying vec3 vRo; flat varying float vRz; flat varying float vRp;',
-        'uniform vec4 zA[' + n + ']; uniform vec4 zB[' + n + ']; uniform vec4 zC[' + n + ']; uniform sampler2D tWear; uniform vec4 uGlow[4]; uniform float uDirt; uniform float uWet; uniform float uCharge; uniform float uFlash; uniform vec3 uHero;',
+        'uniform vec4 zA[' + n + ']; uniform vec4 zB[' + n + ']; uniform vec4 zC[' + n + ']; uniform sampler2D tWear; uniform vec4 uGlow[4]; uniform float uDirt; uniform float uWet; uniform float uCharge; uniform float uFlash; uniform vec4 uHit; uniform float uHitR; uniform vec3 uHero;',
         'vec4 rgA, rgB, rgC, rgW; float rgRough, rgMetal, rgCoat; vec3 rgGlow;',
         'float rgH( float n ) { return fract( sin( n * 12.9898 ) * 43758.5453 ); }'].join('\n'))
         .replace('#include <color_fragment>', [
@@ -70,7 +70,9 @@
           ' if ( rgC.z == 1. || rgC.z == 4. ) hh += wB.g * .0011 + rgW.g * .0008 + rgW.b * .00012;',
           ' if ( fd > 0. ) { vec3 r1 = cross( dpy, normal ), r2 = cross( normal, dpx ); float dt = dot( dpx, r1 ); vec3 gr = sign( dt ) * ( dFdx( hh ) * r1 + dFdy( hh ) * r2 ); normal = normalize( mix( normal, normalize( abs( dt ) * normal + gr ), fd ) ); } }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\n material.clearcoat = rgCoat;\n#endif')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += rgGlow' + (opts.facet ? ' * ( .10 + 1.7 * pow( 1. - saturate( dot( normal, normalize( vViewPosition ) ) ), 1.5 ) + .5 * smoothstep( .012, .0, length( vRo.xy ) ) )' : '') + ' + vec3( .6, .8, 1. ) * uFlash;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += rgGlow' + (opts.facet ? ' * ( .10 + 1.7 * pow( 1. - saturate( dot( normal, normalize( vViewPosition ) ) ), 1.5 ) + .5 * smoothstep( .012, .0, length( vRo.xy ) ) )' : '') + ' + vec3( .6, .8, 1. ) * uFlash;\n'
+          // a blow: the iron lights up round the place that was struck, along its edges, and is dark again before you have seen it (uHit: where, as the eye sees it, and how hard)
+          + ' if ( uHit.w > .003 ) { vec3 hq = ( vViewPosition + uHit.xyz ) / uHitR; totalEmissiveRadiance += vec3( 1., .60, .26 ) * uHit.w * exp( - dot( hq, hq ) * 1.6 ) * ( .035 + 1.7 * vRg.x * vRg.x + 1.1 * pow( 1. - saturate( dot( normal, normalize( vViewPosition ) ) ), 2. ) ); }')
         .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float a = vRg.y; float am = mix( a, 1., .1 ); reflectedLight.indirectDiffuse *= am; reflectedLight.indirectSpecular *= mix( a * a, 1., .08 ); reflectedLight.directDiffuse *= mix( a, 1., .55 ); reflectedLight.directSpecular *= mix( a, 1., .4 ); float hv = saturate( dot( normal, normalize( vViewPosition ) ) ); reflectedLight.indirectSpecular += uHero * ( pow( 1. - hv, 2.6 ) * smoothstep( 0., .25, hv ) * ( .3 + .7 * a ) + .05 * a * diffuseColor.rgb );\n#ifdef USE_CLEARCOAT\n clearcoatSpecularIndirect *= mix( a * a, 1., .08 ); clearcoatSpecularDirect *= mix( a, 1., .4 );\n#endif\n }');
       Rig.oneBone(s); SR.R.light(s); if (opts.see) SR.R.giveWay(s);   // (see: a machine that gives way when it stands between the eye and the hero)
       if (opts.patch) opts.patch(s);

@@ -22,14 +22,16 @@
   // what it is: 0 light, 1 lit smoke or dust or spray, 2 fire that cools to smoke, 3 solid chip
   F.TILE = { GLOW: GLOW, FLASH: FLASH, SMOKE: SMOKE, CHIP: CHIP, RING: RING, SHOCK: SHOCK, SPLASH: SPLASH, BILLOW: BILLOW, STREAK: STREAK, ARC: ARC, SCORCH: SCORCH, FOAM: FOAM, RIPPLE: RIPPLE, EMBER: EMBER };
 
-  var HAZE = ['uniform vec3 uSkyFog[5]; uniform float uFogD;', 'float hazeF(vec3 d){ float fy = d.y * uSkyFog[4].y; float k = abs(fy) > 0.002 ? (1.0 - exp(-fy)) / fy : 1.0; return 1.0 - exp(-uFogD * length(d) * min(1.6, exp((uSkyFog[4].z - cameraPosition.y) * uSkyFog[4].y)) * k); }',
-    'vec3 hazeC(vec3 dv){ vec3 d = normalize(dv); vec3 c = mix(uSkyFog[0], uSkyFog[1], pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0)); return c + uSkyFog[2] * (pow(max(dot(d, uSkyFog[3]), 0.0), 6.0) * 0.28) + vec3(0.55, 0.62, 0.8) * uSkyFog[4].x; }'].join('\n');
+  var HAZE = ['uniform vec3 uSkyFog[6]; uniform float uFogD;', 'float hazeF(vec3 d){ float fy = d.y * uSkyFog[4].y; float k = abs(fy) > 0.002 ? (1.0 - exp(-fy)) / fy : 1.0; return 1.0 - exp(-uFogD * length(d) * min(1.6, exp((uSkyFog[4].z - cameraPosition.y) * uSkyFog[4].y)) * k); }',
+    'vec3 hazeC(vec3 dv){ vec3 d = normalize(dv); vec3 c = mix(uSkyFog[0], uSkyFog[1], pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0)); return c + uSkyFog[2] * (pow(max(dot(d, uSkyFog[3]), 0.0), 6.0) * 0.28) + vec3( 0.55, 0.62, 0.8 ) * uSkyFog[4].x * ( 0.14 + 1.5 * pow( max( dot( d, uSkyFog[5] ), 0.0 ), 7.0 ) ); }'].join('\n');
   F.HAZE = HAZE;
   // The last step of every see-through effect. With the picture kept in real light (Medium and up) there is nothing to do. On Low they
   // go straight onto the screen, where light no longer adds up as light: what is added is worked out over a typical background (uBg),
   // or a soft glow would turn into a hard white ball and thin smoke into chalk. And the brighter a layer is, the more it covers
   var OUT = ['', '#if defined( TONE_MAPPING )', '{ float qa = 1.0 - gl_FragColor.a; vec3 q0 = linearToOutputTexel( vec4( toneMapping( vec3( uBg ) ), 1.0 ) ).rgb, q1 = linearToOutputTexel( vec4( toneMapping( vec3( uBg * qa ) + gl_FragColor.rgb ), 1.0 ) ).rgb; vec3 qd = q1 - q0 * qa; qa *= 1.0 - 0.8 * clamp( max( qd.r, max( qd.g, qd.b ) ), 0.0, 1.0 ); gl_FragColor = vec4( max( vec3( 0.0 ), q1 - q0 * qa ), 1.0 - qa ); }',
-    '#else', '#include <colorspace_fragment>', '#endif', ''].join('\n'), BG = { value: .05 };
+    // (in real light it is one line: the brighter a layer is, the more it covers. Ten glows on top of one another are then as bright as one good fire, and keep its
+    // colour, where plain adding burnt them, and whoever stood in them, to white)
+    '#else', 'gl_FragColor.a = max( gl_FragColor.a, min( 0.9, 0.42 * max( gl_FragColor.r, max( gl_FragColor.g, gl_FragColor.b ) ) ) );', '#include <colorspace_fragment>', '#endif', ''].join('\n'), BG = { value: .05 };
   SR.on('atmos', function () { var c = R.fog.color; BG.value = M.clamp((c.r * .3 + c.g * .59 + c.b * .11) * .8, .008, .25); });
   function uni(o) { return Object.assign({ uSkyFog: R.fogU, uFogD: F.fogD, tNoise: { value: R.noise } }, R.see, o); }
   // solid(): how far off, straight ahead, the nearest solid thing is behind this very pixel (far off on Low, which does not know). R.see in render.js
@@ -44,6 +46,7 @@
     ' if (uHL.w > 0.0) { vec3 d = p - uHL.xyz; float r2 = dot(d, d) + 1e-4, c = dot(d, uHD.xyz) / sqrt(r2); l += vec3(1.0, 0.86, 0.62) * uHL.w * smoothstep(uHD.w, uHD.w + 0.06, c) / (1.0 + r2 * 0.25); } return min(l, vec3(1.5)); }'].join('\n');
   // eyes used to the dark are blinded by less: how bright fire burns in this air (an atmosphere's fireK)
   var FK = { value: 1 }; SR.on('atmos', function (a) { FK.value = (a.fireK || 1) * (R.post ? 1 : .4); });   // without the glow of the better settings, fire that hot is only white
+  var ME = { value: new T.Vector4() }, _me = V();   // the hero as the eye sees them (w 0: nobody to keep clear)
   // the headlamp in use: a SpotLight, or null
   F.spot = null;
 
@@ -55,26 +58,36 @@
     PB = new T.InstancedInterleavedBuffer(PD, S); PB.setUsage(T.DynamicDrawUsage); PB.onUpload(function () { pLo = 1e9; pHi = -1; pWrap = false; });   // kept until the card has them: a frame may be worked out and never drawn
    
     for (i = 0; i < 6; i++) g.setAttribute('a' + i, new T.InterleavedBufferAttribute(PB, 4, i * 4)); g.instanceCount = PN;
-    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ tMap: { value: F.sheet }, uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() }, uSunV: { value: V(0, 1, 0) }, uWind: { value: V() }, tVolA: R.vol.tVolA, uVolO: R.vol.uVolO, uVolS: R.vol.uVolS, uVolK: R.vol.uVolK, uPL: PL, uPC: PC, uHL: HL, uHD: HD, uFire: FK }),
-      vertexShader: ['attribute vec4 a0; attribute vec4 a1; attribute vec4 a2; attribute vec4 a3; attribute vec4 a4; attribute vec4 a5;', 'uniform float uT; uniform vec3 uWind; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL;', ROOM,
+    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ tMap: { value: F.sheet }, uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() }, uSunV: { value: V(0, 1, 0) }, uWind: { value: V() }, tVolA: R.vol.tVolA, uVolO: R.vol.uVolO, uVolS: R.vol.uVolS, uVolK: R.vol.uVolK, uPL: PL, uPC: PC, uHL: HL, uHD: HD, uFire: FK, uMe: ME }),
+      vertexShader: ['attribute vec4 a0; attribute vec4 a1; attribute vec4 a2; attribute vec4 a3; attribute vec4 a4; attribute vec4 a5;', 'uniform float uT; uniform vec3 uWind; uniform vec4 uMe; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL; varying vec2 vN;', ROOM,
         'void main(){ float t = uT - a0.w, u = t / a1.w; if (t < 0.0 || u >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }',
         ' float tile = mod(a4.w, 16.0), mode = mod(floor(a4.w / 16.0), 4.0), look = floor(a4.w / 64.0);',
         ' float k = max(a4.x, 0.05), e = exp(-k * t); vec3 g = vec3(0.0, -a4.y, 0.0) + uWind * k * a5.z; vec3 v0 = mode > 2.5 ? vec3(0.0) : a1.xyz; vec3 p = a0.xyz + g * t / k + (v0 - g / k) * (1.0 - e) / k; vec3 v = g / k + (v0 - g / k) * e;',
         ' if (a5.y > -900.0 && p.y < a5.y) { p.y = a5.y + abs(p.y - a5.y) * 0.18 * (1.0 - u); }',
-        ' vL = look > 0.5 ? room(p) : vec3(0.0); float s = mix(a3.x, a3.y, look > 0.5 ? u * (2.0 - u) : u); vec4 mv; vec2 q = position.xy; float ro = a3.z + a3.w * t; float c = cos(ro), sn = sin(ro);',
+        ' vL = look > 0.5 ? room(p) : vec3(0.0); float s = mix(a3.x, a3.y, look > 4.5 ? u : look > 3.5 ? 1.0 - (1.0 - u) * (1.0 - u) : look > 1.5 ? 1.0 - pow(1.0 - u, 3.5) : look > 0.5 ? u * (2.0 - u) : u); vec4 mv; vec2 q = position.xy; float ro = a3.z + a3.w * t; float c = cos(ro), sn = sin(ro);',
         ' if (mode < 0.5) { mv = viewMatrix * vec4(p, 1.0); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv.xy += r * s; }',
         ' else if (mode < 1.5) { mv = viewMatrix * vec4(p, 1.0); vec4 tl = viewMatrix * vec4(p - v * a4.z, 1.0); vec2 d = mv.xy - tl.xy; float L = length(d); vec2 dn = L > 1e-4 ? d / L : vec2(0.0, 1.0); vec2 n = vec2(-dn.y, dn.x); vec4 a = mix(tl, mv, q.y + 0.5); a.xy += n * q.x * s + dn * q.y * s; mv = a; c = 1.0; sn = 0.0; }',
         ' else if (mode < 2.5) { vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + vec3(r.x, 0.0, r.y) * s, 1.0); }',
         ' else { vec3 n = normalize(a1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + (b * r.x + w * r.y) * s, 1.0); }',
-        ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z);',
-        ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * pow(1.0 - u, look > 0.5 ? 1.15 : 1.5); vC = vec4(a2.rgb, al * (look > 0.5 || s > 1.2 ? nearK : 1.0)); vK = vec4(look, u, a5.w, mode < 0.5 && (look > 0.5 || s > 0.6) ? min(1.2, s * 0.35) : 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
-      fragmentShader: ['uniform sampler2D tMap; uniform float uFire; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL;', HAZE, SEE,
-        'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; tx.r = max(0.0, tx.r * 1.024 - 0.024); float d = tx.r * vC.a; if (d < 0.002) discard; if (vK.w > 0.0) d *= clamp((solid() - 1.0 / gl_FragCoord.w) / vK.w, 0.0, 1.0); float f = hazeF(vD); vec3 rgb; float a;',
-        ' if (vK.x < 0.5) { rgb = vC.rgb * d * (1.0 - f); a = 0.0; }',
+        ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z); vN = q * clamp(0.40 + s * 0.05, 0.42, 0.9) + vec2(fract(a0.w * 0.731 + a3.z * 0.159), fract(a0.w * 1.370 + a3.z * 0.613 - t * 0.05));',
+        // whatever hangs between the eye and the hero goes thin: a fight is only fun while you can see yourself in it
+        ' if (mode < 0.5 && uMe.w > 0.0 && s > 0.5) { vec4 c4 = viewMatrix * vec4(p, 1.0); float nearer = smoothstep(-0.3, 1.2, c4.z - uMe.z), at = uMe.z / min(-0.2, c4.z); nearK *= 1.0 - 0.75 * uMe.w * nearer * smoothstep(1.6, 0.2, length(c4.xy * at - uMe.xy) - s * 0.28 * at); }',
+        ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * (look > 4.5 ? (0.4 + 0.6 * u) * min(1.0, (1.0 - u) * 14.0) : pow(1.0 - u, look > 3.5 ? 1.0 : look > 0.5 ? 0.8 : 1.5)); vC = vec4(a2.rgb, al * (look > 0.5 || s > 1.2 ? nearK : 1.0)); vK = vec4(look, u, look > 4.5 ? a5.w * 2.0 / max(s, 0.1) : a5.w, look > 4.5 ? 0.0 : look > 3.5 ? min(2.5, s * 0.05) : mode < 0.5 && (look > 0.5 || s > 0.6) ? min(1.2, s * 0.35) : 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
+      fragmentShader: ['uniform sampler2D tMap; uniform float uFire; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL; varying vec2 vN; uniform sampler2D tNoise;', HAZE, SEE,
+        'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; tx.r = max(0.0, tx.r * 1.024 - 0.024); float d = tx.r * vC.a, body = tx.r; if (vK.x < 3.5 && d < 0.002) discard;',
+        // no two puffs alike, and none of them fades out like a slide: smoke, spray and fire are eaten away from their thin places
+        ' vec4 ns = vec4(0.5); if (vK.x > 0.5 && (vK.x < 2.5 || vK.x > 3.5)) ns = texture2D(tNoise, vN); if (vK.x > 0.5 && vK.x < 2.5) { body = tx.r * (0.50 + 0.72 * ns.r + 0.30 * ns.g); float gone = vK.y * vK.y * 0.72; d = clamp((body - gone) / (1.0 - gone * 0.8), 0.0, 1.0) * vC.a; if (d < 0.002) discard; }',
+        // a shock front: a thin bright edge with a little behind it, stronger here than there, thinner the further it has run, and gone where it meets the ground
+        ' if (vK.x > 3.5) { vec2 l = (fract(vUv * 4.0) - 0.5) * 2.062; float r = length(l), n = texture2D(tNoise, l / max(r, 0.05) * 0.21 + vN * 0.02).r;',
+        // a sign: a line as thick here as there, that does not fade but grows stronger until it is time
+        '  if (vK.x > 4.5) { float px = fwidth(r), w = max(vK.z, px * 1.1), e = (r - 0.90) / w; d = (exp(-e * e) + 0.22 * exp(-abs(e) * 0.35)) * min(1.0, vK.z / (px * 1.1) + 0.35) * (0.62 + 0.76 * n) * smoothstep(0.99, 0.95, r) * vC.a; }',
+        '  else { float th = mix(0.17, 0.045, sqrt(vK.y)) * (0.4 + n); d = smoothstep(0.985, 0.968, r) * pow(smoothstep(0.968 - th, 0.968, r), 2.4) * (0.10 + 1.15 * smoothstep(0.30, 0.78, n)) * vC.a; } if (d < 0.003) discard; }',
+        ' if (vK.w > 0.0) d *= clamp((solid() - 1.0 / gl_FragCoord.w) / vK.w, 0.0, 1.0); float f = hazeF(vD); vec3 rgb; float a;',
+        ' if (vK.x < 0.5 || vK.x > 3.5) { rgb = vC.rgb * d * (1.0 - f); a = 0.0; }',
         ' else { vec2 n2 = tx.gb * 2.0 - 1.0; n2 = vec2(vR.x * n2.x - vR.y * n2.y, vR.y * n2.x + vR.x * n2.y); float nz = sqrt(max(0.0, 1.0 - dot(n2, n2))); float li = clamp(dot(vec3(n2, nz), uSunV) * 0.6 + 0.4, 0.0, 1.0); vec3 lit = uAmb + uSun * li + vL * (0.5 + 0.5 * nz);',
         '  if (vK.x < 1.5) { rgb = vC.rgb * lit; a = d; }',
-        // fire: hot where it is thick and young, then red, then only its smoke
-        '  else if (vK.x < 2.5) { float h = clamp(tx.r * 1.25 * (1.0 - vK.y * vK.z) - vK.y * 0.35 + (n2.y * 0.12), 0.0, 1.0); vec3 fire = (vec3(7.0, 2.1, 0.42) * h * h + vec3(5.0, 4.2, 2.6) * h * h * h * h) * uFire; float sm = 1.0 - smoothstep(0.02, 0.5, h); rgb = fire * (1.0 - f) + vC.rgb * lit * sm; a = mix(0.35, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
+        // fire: orange where it is thick, red where it thins, dark crust between; white only in its first moment; then only its smoke
+        '  else if (vK.x < 2.5) { float h = clamp(body * 1.18 - vK.y * vK.z * 0.92 + n2.y * 0.10, 0.0, 1.0); vec3 fire = (vec3(1.5, 0.22, 0.02) * smoothstep(0.03, 0.40, h) + vec3(2.7, 0.98, 0.10) * smoothstep(0.32, 0.86, h) + vec3(3.4, 2.7, 1.5) * smoothstep(0.55, 0.95, h) * smoothstep(0.15, 0.0, vK.y)) * uFire; float sm = 1.0 - smoothstep(0.03, 0.45, h); rgb = fire * (1.0 - f) + vC.rgb * lit * sm; a = mix(0.6, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
         '  else { rgb = vC.rgb * (lit + uSun * li * 0.3); a = smoothstep(0.3, 0.6, tx.r) * step(0.01, vC.a); } rgb = mix(rgb, hazeC(vD), f) * a; }',
         ' gl_FragColor = vec4(rgb, a);', OUT, '}'].join('\n') }));
     PM = new T.Mesh(g, m); PM.frustumCulled = false; PM.renderOrder = 20; R.scene.add(PM);
@@ -96,7 +109,7 @@
     RX = new Uint16Array(RV * 3); RG.setIndex(new T.BufferAttribute(RX, 1)); RG.index.setUsage(T.DynamicDrawUsage);
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() } }),
       vertexShader: ['attribute vec3 aDir; attribute vec4 aCol; attribute vec4 aSd; varying vec4 vC; varying vec4 vS; varying vec3 vD;', 'void main(){ vec4 mv = viewMatrix * vec4(position, 1.0); vec3 d = mat3(viewMatrix) * aDir; vec3 sd = cross(d, mv.xyz); float l = length(sd); sd = l > 1e-5 ? sd / l : vec3(1.0, 0.0, 0.0);',
-        ' float w = max(aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vS = aSd; if (aSd.w > 3.5) vS.x *= sd.y < 0.0 ? -1.0 : 1.0; else vC.a *= aSd.y / w * smoothstep(aSd.y * 1.2, aSd.y * 4.0 + 0.25, -mv.z); vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
+        ' float w = max(aSd.w > 2.5 && aSd.w < 3.5 ? min(aSd.y, 0.012 - mv.z * 0.013) : aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vS = aSd; if (aSd.w > 3.5) vS.x *= sd.y < 0.0 ? -1.0 : 1.0; else vC.a *= aSd.y / w * smoothstep(aSd.y * 1.2, aSd.y * 4.0 + 0.25, -mv.z); vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
       fragmentShader: ['uniform float uT; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uAmb; varying vec4 vC; varying vec4 vS; varying vec3 vD;', HAZE,
         'void main(){ float u = abs(vS.x), f = hazeF(vD), a = 0.0; vec3 c;',
         ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * vC.a * (1.0 - f); }',
@@ -175,7 +188,7 @@
         'void main(){ vec3 d = normalize(vP), n = normalize(vA); if (dot(d, vN) > 0.0) discard; float K = 1.0 + vS.x * vS.x, dn = dot(d, n), on = dot(vO, n), A = 1.0 - K * dn * dn, B = dot(vO, d) - K * on * dn;',   // everything in lengths of the beam
         ' float s = A > 1e-4 ? max(0.0, -2.0 * B / A) : 9.0; if (dn > 1e-3) s = min(s, (1.0 - on) / dn); s = min(s, 2.0); s = min(s, max(0.0, solid() / max(-(viewMatrix * vec4(d, 0.0)).z, 0.05) - length(vP)) / vS.y); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5), sum = 0.0;',
         ' for (int i = 0; i < 8; i++) { vec3 q = vO + d * s * (float(i) + 0.15 + 0.7 * j) / 8.0; float a = clamp(dot(q, n), 0.001, 1.0), r2 = max(0.0, dot(q, q) - a * a) / (vS.x * vS.x * a * a); float e = max(0.0, 1.0 - r2); sum += e * sqrt(e) * (1.0 - a) * (1.0 - a) / (a * a + 0.05 * a + 0.004); }',
-        ' float wd = smoothstep(0.10, 0.24, vS.x), k = sum / 8.0 * s / vS.x * 0.17 * (1.0 - (dn > 0.0 ? mix(0.93, 0.80, wd) * smoothstep(0.60, 0.98, dn) : 0.60 * (1.0 - wd) * smoothstep(0.70, 0.99, -dn))); k = k / (1.0 + k * 0.95); float w = texture2D(tNoise, vW.xz * 0.021 + vec2(uT * 0.013, vW.y * 0.03)).r; gl_FragColor = vec4(vC * k * (0.55 + 0.9 * w) * (1.0 - hazeF(vP) * 0.5), 0.0);', OUT, '}'].join('\n') }));
+        ' float wd = smoothstep(0.10, 0.24, vS.x), k = sum / 8.0 * s / vS.x * 0.17 * (1.0 - (dn > 0.0 ? mix(0.93, 0.80, wd) * smoothstep(0.60, 0.98, dn) : 0.60 * (1.0 - wd) * smoothstep(0.70, 0.99, -dn))); k = k / (1.0 + k * 0.95); float w = texture2D(tNoise, vW.xz * 0.021 + vec2(uT * 0.013, vW.y * 0.03)).r; vec3 c = vC * k * (0.55 + 0.9 * w) * (1.0 - hazeF(vP) * 0.5); float m = max(c.r, max(c.g, c.b)); if (m > 0.34) c *= (0.34 + (m - 0.34) / (1.0 + (m - 0.34) * 3.6)) / m; gl_FragColor = vec4(c, 0.0);', OUT, '}'].join('\n') }));   // (however strong the lamp, you can see through its light: past a third it grows slowly, and never to white)
     CMX = new T.Mesh(g, m); CMX.frustumCulled = false; CMX.renderOrder = 19; R.scene.add(CMX);
   }
   // c = F.cone({ pos, dir (Vector3s, kept by reference), len, spread (radius per metre), col [r,g,b], k }); c.k = 0 hides it; F.drop(c)
@@ -227,13 +240,15 @@
   F.light = function (pos, k, dur, col, range) { k = roomFor(pos, k); flashes.push({ pos: pos.clone(), k: k * F.lightK, t: 0, dur: dur, col: col || [1, 0.7, 0.4], r: range || 22 }); if (flashes.length > 14) flashes.shift(); };
   // a light that stays: { pos (by reference), k, col, r }. It gets a real lamp when it matters more than the others
   F.hold = function (o) { holds.push(o); return o; };
-  var _lc = [];
+  var _lc = [], FULL = 2.6;
   function driveLights(dt) {
     var c = R.camera.position, i; _lc.length = 0;
     for (i = flashes.length - 1; i >= 0; i--) { var f = flashes[i]; f.t += dt; if (f.t >= f.dur) { flashes.splice(i, 1); continue; } var u = 1 - f.t / f.dur; f.now = f.k * u * u; f.w = f.now * f.r / (8 + c.distanceTo(f.pos)); _lc.push(f); }
     for (i = 0; i < holds.length; i++) { var h = holds[i]; if (!(h.k > 0.01)) continue; h.now = h.k; h.w = h.k * h.r / (8 + c.distanceTo(h.pos)) * (h.first ? 6 : 1); _lc.push(h); }
     _lc.sort(function (a, b) { return b.w - a.w; });
-    for (i = 0; i < lamps.length; i++) { var l = lamps[i], q = _lc[i]; if (!q) { l.intensity = 0; continue; } l.position.copy(q.pos); l.color.setRGB(q.col[0], q.col[1], q.col[2]); l.intensity = q.now * Math.PI * 0.5; l.distance = q.r; }
+    // all of them together, where the hero is: more than so much, and every flash gives way a little (a lamp that stays does not)
+    var P = SR.G && SR.G.player, me = P && P.cpos || c, sum = 0, cut; for (i = 0; i < Math.min(lamps.length, _lc.length); i++) { q = _lc[i]; if (q.dur) sum += q.now / (9 + me.distanceToSquared(q.pos)); } cut = sum > FULL ? FULL / sum : 1;
+    for (i = 0; i < lamps.length; i++) { var l = lamps[i], q = _lc[i]; if (!q) { l.intensity = 0; continue; } l.position.copy(q.pos); l.color.setRGB(q.col[0], q.col[1], q.col[2]); l.intensity = q.now * (q.dur ? cut : 1) * Math.PI * 0.5; l.distance = q.r; }
     for (i = 0; i < NL; i++) { q = _lc[i]; if (!q) { PC.value[i].set(0, 0, 0); continue; } PL.value[i].set(q.pos.x, q.pos.y, q.pos.z, q.r); PC.value[i].set(q.col[0], q.col[1], q.col[2]).multiplyScalar(q.now * .5 / Math.max(.3, F.lightK)); }
     var sp = F.spot; if (sp && sp.visible && sp.intensity > .01) { HL.value.set(sp.position.x, sp.position.y, sp.position.z, sp.intensity * .10); _bp.subVectors(sp.target.position, sp.position).normalize(); HD.value.set(_bp.x, _bp.y, _bp.z, Math.cos(sp.angle)); } else HL.value.w = 0;
   }
@@ -244,7 +259,7 @@
     var n = R.q.rain, g = new T.InstancedBufferGeometry(), sd = new Float32Array(n * 3), rr = M.rng(3), i; for (i = 0; i < n * 3; i++) sd[i] = rr(); g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('sd', new T.InstancedBufferAttribute(sd, 3)); g.instanceCount = n;
     rainU = { uT: F.time, uCam: { value: V() }, uOff: { value: V() }, uVel: { value: V(0, -20, 0) }, uK: { value: 0 }, uAmb: { value: new T.Color() }, uSkyFog: R.fogU };
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: rainU, vertexShader: ['attribute vec3 sd; uniform vec3 uCam; uniform vec3 uOff; uniform vec3 uVel; uniform float uK; varying float vA; varying float vX;', 'void main(){ vec3 box = vec3(46.0, 34.0, 46.0); vec3 p = mod(sd * box + uOff, box) - box * 0.5; float r = length(p); vec3 w = uCam + p; vec3 a = w - uVel * (0.012 + 0.010 * sd.x); vec4 h = viewMatrix * vec4(w, 1.0), t = viewMatrix * vec4(a, 1.0); vec2 d = h.xy / max(0.1, -h.z) - t.xy / max(0.1, -t.z); vec2 q = normalize(vec2(-d.y, d.x) + 1e-6); vec4 mv = mix(t, h, position.y); mv.xy += q * position.x * (0.0035 + 0.00075 * -mv.z); vA = uK * step(sd.y, uK * 1.2) * smoothstep(23.0, 12.0, r) * smoothstep(0.7, 3.0, r) * (position.y * 0.8 + 0.2); vX = position.x; gl_Position = (h.z > -0.3 || t.z > -0.3) ? vec4(2.0) : projectionMatrix * mv; }'].join('\n'),
-      fragmentShader: ['uniform vec3 uAmb; uniform vec3 uSkyFog[5]; varying float vA; varying float vX;', 'void main(){ float a = vA * (1.0 - vX * vX); gl_FragColor = vec4((uAmb * 0.9 + vec3(0.5, 0.56, 0.7) * uSkyFog[4].x) * a * 0.5, a * 0.16);', OUT, '}'].join('\n') }));
+      fragmentShader: ['uniform vec3 uAmb; uniform vec3 uSkyFog[6]; varying float vA; varying float vX;', 'void main(){ float a = vA * (1.0 - vX * vX); gl_FragColor = vec4((uAmb * 0.9 + vec3(0.5, 0.56, 0.7) * uSkyFog[4].x * 0.6) * a * 0.5, a * 0.16);', OUT, '}'].join('\n') }));
     RNM = new T.Mesh(g, m); RNM.frustumCulled = false; RNM.renderOrder = 22; RNM.visible = false; R.scene.add(RNM);
   }
   F.rain = 0; F.roof = 0; F.wind = V(6, 0, 3);     // F.rain 0..1, set by the level; F.roof 1 when the camera is indoors
@@ -271,7 +286,20 @@
   };
   F.steam = function (x, y, z, d, n, k) { k = k || 1; n = amt(n || 5); for (i = 0; i < n; i++) p({ x: x, y: y, z: z, vx: d.x * rnd(0.6, 1.2) + rnd(-0.6, 0.6) * k, vy: d.y * rnd(0.6, 1.2) + rnd(-0.3, 0.8) * k, vz: d.z * rnd(0.6, 1.2) + rnd(-0.6, 0.6) * k, life: rnd(0.5, 1.2), s0: 0.14 * k, s1: rnd(1.2, 2.4) * k, r: 0.86, g: 0.88, b: 0.9, a: 0.42, drag: 2.6, grav: -1.4, tile: SMOKE + (i & 1), look: 1, spin: rnd(-1, 1), fade: 0.03, wind: 0.7 }); };
   F.chips = function (x, y, z, nx, ny, nz, n, col, o) { o = o || {}; n = amt(n); var fl = SR.W && SR.W.bounds ? SR.W.floor(x, y + 0.5, z).y : -999, sp = o.speed || 6; for (i = 0; i < n; i++) p({ x: x, y: y, z: z, vx: nx * sp * rnd(0.3, 1) + rnd(-1, 1) * sp * 0.45, vy: ny * sp * rnd(0.3, 1) + rnd(0, 1) * sp * 0.5, vz: nz * sp * rnd(0.3, 1) + rnd(-1, 1) * sp * 0.45, life: rnd(0.6, 1.5), s0: rnd(0.05, 0.16) * (o.size || 1), s1: rnd(0.04, 0.12) * (o.size || 1), r: col[0], g: col[1], b: col[2], drag: 0.35, grav: 14, tile: CHIP, look: 3, spin: rnd(-14, 14), floor: fl }); };
-  F.ring = function (x, y, z, r0, r1, life, col, o) { o = o || {}; p({ x: x, y: y, z: z, vx: o.n ? o.n.x : 0, vy: o.n ? o.n.y : 0, vz: o.n ? o.n.z : 0, life: life, s0: r0 * 2, s1: r1 * 2, r: col[0], g: col[1], b: col[2], a: o.a == null ? 1 : o.a, tile: o.tile == null ? SHOCK : o.tile, mode: o.n ? 3 : o.face ? 0 : 2, look: o.look || 0, delay: o.delay || 0 }); };
+  // a shock front. Lit ones are thin and quick. Dust (look: 1) lying on the ground is not a ring at all but a skirt of dust driven outward, and facing the eye a cloud thrown every way
+  F.ring = function (x, y, z, r0, r1, life, col, o) {
+    o = o || {}; if (o.look && o.tile == null) { cloud(x, y, z, r0, r1, life, col, o); return; } if (!o.look && o.tile == null) o = Object.assign({}, o, { look: 4 }); p({ x: x, y: y, z: z, vx: o.n ? o.n.x : 0, vy: o.n ? o.n.y : 0, vz: o.n ? o.n.z : 0, life: life, s0: r0 * 2, s1: r1 * 2, r: col[0], g: col[1], b: col[2], a: o.a == null ? 1 : o.a, tile: o.tile == null ? SHOCK : o.tile, mode: o.n ? 3 : o.face ? 0 : 2, look: o.look || 0, delay: o.delay || 0 }); };
+  // the same thrown out round a line instead of over the ground (o.n: along it): what a dash or a door bursting does to the air
+  var ab = V(), aw = V(); function around(x, y, z, r0, r1, life, col, o) {
+    var n = Math.max(7, amt(M.clamp(8 + r1 * 1.6, 10, 26))), L = life * 1.4 + 0.2, dr = 4, v = (r1 - r0) * dr / (1 - Math.exp(-dr * L)), s = Math.min(2.4, r1 * 0.22), j, a, w, c, q; ab.set(0, 1, 0); if (Math.abs(o.n.y) > 0.9) ab.set(1, 0, 0); ab.cross(o.n).normalize(); aw.crossVectors(o.n, ab).normalize();
+    for (j = 0; j < n; j++) { a = (j + rnd(0, 0.9)) / n * 6.283; c = Math.cos(a); q = Math.sin(a); w = v * rnd(0.6, 1.1); var dx = ab.x * c + aw.x * q, dy = ab.y * c + aw.y * q, dz = ab.z * c + aw.z * q; p({ x: x + dx * r0, y: y + dy * r0, z: z + dz * r0, vx: dx * w, vy: dy * w, vz: dz * w, life: L * rnd(0.7, 1.2), delay: o.delay || 0, s0: s * rnd(0.3, 0.6), s1: s * rnd(1.5, 2.5), r: col[0], g: col[1], b: col[2], a: (o.a == null ? 0.5 : o.a) * rnd(0.7, 1.1), drag: dr, grav: -0.3, tile: SMOKE + (j & 1), look: 1, spin: rnd(-1.2, 1.2), fade: 0.02, wind: 0.5 }); }
+  }
+  // something the player must read: a line on the ground w metres thick that goes from r0 to r1 at one steady pace (what it stands for does too), stronger toward the end
+  F.sign = function (x, y, z, r0, r1, life, col, o) { o = o || {}; p({ x: x, y: y, z: z, vx: o.n ? o.n.x : 0, vy: o.n ? o.n.y : 0, vz: o.n ? o.n.z : 0, life: life, s0: r0 * 2.29, s1: r1 * 2.29, r: col[0], g: col[1], b: col[2], a: o.a == null ? 1 : o.a, mode: o.n ? 3 : o.face ? 0 : 2, look: 5, delay: o.delay || 0, cool: o.w || .3, spin: o.spin || 0 }); };
+  function cloud(x, y, z, r0, r1, life, col, o) {
+    if (o.n) { around(x, y, z, r0, r1, life, col, o); return; } var n = amt(M.clamp(7 + r1 * 1.5, 9, 30)), L = life * 1.5 + 0.35, dr = 3.2, v = (r1 * 0.86 - r0) * dr / (1 - Math.exp(-dr * L)), s = Math.min(3.4, r1 * 0.20), a, e, h, j; if (n < 5) n = 5;
+    for (j = 0; j < n; j++) { a = (j + rnd(0, 0.9)) / n * 6.283; e = o.face ? Math.asin(rnd(-0.9, 1)) : 0; h = Math.cos(e); var w = v * rnd(0.78, 1.06); p({ x: x + Math.cos(a) * r0 * h, y: y + (o.face ? Math.sin(e) * r0 : s * 0.12), z: z + Math.sin(a) * r0 * h, vx: Math.cos(a) * w * h, vy: o.face ? Math.sin(e) * w : rnd(0.2, 1.1) * Math.sqrt(r1) * 0.5, vz: Math.sin(a) * w * h, life: L * rnd(0.75, 1.25), delay: o.delay || 0, s0: s * rnd(0.45, 0.8), s1: s * rnd(1.7, 2.6), r: col[0], g: col[1], b: col[2], a: Math.min(0.9, (o.a == null ? 0.6 : o.a) * 1.05), drag: dr, grav: o.face ? -0.6 : 0.3, tile: SMOKE + (j & 1), look: 1, spin: rnd(-0.9, 0.9), fade: 0.03, wind: 0.5, floor: o.face ? null : y }); }
+  }
   F.splash = function (x, y, z, k, dx, dz) { // into the sea: a crown, a column, a white patch left behind
     k = k || 1; dx = dx || 0; dz = dz || 0; var n = amt(9 * Math.min(k, 3)); for (i = 0; i < n; i++) { var a = rnd(0, 6.28), s = rnd(1.4, 4) * Math.sqrt(k); p({ x: x + Math.cos(a) * 0.3 * k, y: y, z: z + Math.sin(a) * 0.3 * k, vx: Math.cos(a) * s + dx, vy: rnd(3, 8) * Math.sqrt(k), vz: Math.sin(a) * s + dz, life: rnd(0.5, 1), s0: 0.35 * k, s1: rnd(1, 2) * k, r: 0.8, g: 0.86, b: 0.88, a: 0.75, drag: 0.9, grav: 11, tile: i % 3 ? SPLASH : SMOKE, look: 1, wind: 0.2 }); }
     p({ x: x, y: y + 0.08, z: z, life: 2.4, s0: 1.2 * k, s1: 5 * k, r: 0.75, g: 0.82, b: 0.84, a: 0.55, tile: FOAM, mode: 2, look: 1, spin: rnd(-0.1, 0.1) }); F.ring(x, y + 0.06, z, 0.4 * k, 4.5 * k, 0.9, [0.6, 0.68, 0.7], { tile: RIPPLE, look: 1, a: 0.35 });
@@ -294,15 +322,18 @@
   // an explosion of radius r. kind 'spark': blue and electric instead of fire
   var crowd = 0, crowdT = 0;
   F.boom = function (pos, r, o) {
-    o = o || {}; var x = pos.x, y = pos.y, z = pos.z, k = r / 5, g = SR.W && SR.W.bounds ? SR.W.floor(x, y + 1, z) : { y: y, water: false }, low = y - g.y < r * 0.8, n, a, s;
+    o = o || {}; var x = pos.x, y = pos.y, z = pos.z, k = r / 5, g = SR.W && SR.W.bounds ? SR.W.floor(x, y + 1, z) : { y: y, water: false }, low = y - g.y < r * 0.8, n, a, s, e, h;
     var nk = (0.25 + 0.75 * M.sat((R.camera.position.distanceTo(pos) - r * 0.3) / (r * 1.1))) * Math.sqrt(FK.value); crowd = crowd * Math.exp(-(time - crowdT) * 5); crowdT = time; nk /= 1 + crowd * 0.8; crowd += M.sat(1 - R.camera.position.distanceTo(pos) / (r * 9)); // going off in your face, or one on top of another, they must not blank the picture
-    p({ x: x, y: y, z: z, life: 0.11, s0: r * 1.3, s1: r * 2.3, r: 9 * nk, g: 6.4 * nk, b: 3.4 * nk, tile: FLASH }); p({ x: x, y: y, z: z, life: 0.3, s0: r * 3, s1: r * 3.8, r: 2.4 * nk, g: 1.2 * nk, b: 0.45 * nk, tile: GLOW });
-    n = amt(13 + 7 * Math.min(2, k)); for (i = 0; i < n; i++) { a = rnd(0, 6.28); s = rnd(2, 9) * k; p({ x: x + rnd(-0.4, 0.4) * k, y: y + rnd(-0.2, 0.6) * k, z: z + rnd(-0.4, 0.4) * k, vx: Math.cos(a) * s, vy: rnd(-0.1, 1.2) * 6 * k, vz: Math.sin(a) * s, life: rnd(0.7, 1.7) * (0.8 + 0.3 * k), s0: rnd(1.1, 2.1) * k, s1: rnd(3.4, 5.8) * k, r: 0.10, g: 0.095, b: 0.09, a: 0.95, drag: 3.4, grav: -2.2, tile: BILLOW + (i & 1), look: 2, spin: rnd(-1.1, 1.1), cool: rnd(1.5, 2.6), wind: 0.5 }); }
-    n = amt(7 * Math.min(2, k)); for (i = 0; i < n; i++) p({ x: x + rnd(-1, 1) * k, y: y + rnd(0, 1.4) * k, z: z + rnd(-1, 1) * k, vx: rnd(-1.6, 1.6) * k, vy: rnd(1.4, 4) * k, vz: rnd(-1.6, 1.6) * k, life: rnd(2, 4.4), delay: 0.12, s0: rnd(1.4, 2.4) * k, s1: rnd(5, 9) * k, r: 0.13, g: 0.125, b: 0.12, a: 0.62, drag: 1.4, grav: -0.9, tile: SMOKE + (i & 1), look: 1, fade: 0.35, spin: rnd(-0.4, 0.4), wind: 1 });
-    F.sparks(x, y, z, 0, 0.5, 0, 26 * Math.min(1.6, k), { speed: 21 * Math.sqrt(k), spread: 1, life: 1.5, size: 1.3 });
-    F.ring(x, y, z, r * 0.25, r * 1.9, 0.26, [2.6 * nk, 1.9 * nk, 1.2 * nk], { face: true, a: 0.45 });
+    // white for the blink of an eye, and then never again: what you see is fire, and soon only its smoke
+    p({ x: x, y: y, z: z, life: 0.07, s0: r * 0.9, s1: r * 1.5, r: 8 * nk, g: 5.6 * nk, b: 2.9 * nk, tile: FLASH }); p({ x: x, y: y, z: z, life: 0.2, s0: r * 1.6, s1: r * 2.1, r: 1.5 * nk, g: 0.62 * nk, b: 0.16 * nk, tile: GLOW });
+    // the ball: thrown out hard, stopped at once by the air, then rolling up
+    n = amt(9 + 6 * Math.min(2, k)); for (i = 0; i < n; i++) { a = rnd(0, 6.28); s = rnd(0.2, 1); e = rnd(-0.35, 1); h = Math.sqrt(1 - e * e * 0.8); p({ x: x, y: y, z: z, vx: Math.cos(a) * s * h * 17 * k, vy: e * s * 15 * k + 2 * k, vz: Math.sin(a) * s * h * 17 * k, life: rnd(0.75, 1.7) * (0.75 + 0.3 * k), s0: rnd(1.1, 1.9) * k, s1: rnd(4.2, 7) * k * (1.15 - 0.45 * s), r: 0.075, g: 0.069, b: 0.064, a: 1, drag: 6, grav: -2.8, tile: BILLOW + (i & 1), look: 2, spin: rnd(-0.9, 0.9), cool: rnd(1.5, 3.1), wind: 0.5 }); }
+    // fingers: a few burning pieces fly on and leave their own fire and smoke behind them
+    if (r > 2.6 && !o.plain) { n = Math.round((3 + 2 * Math.min(2, k)) * Math.min(1, R.q.fx + 0.2)); for (i = 0; i < n; i++) { a = (i + rnd(0, 0.8)) / n * 6.283; e = rnd(0.1, 0.95); h = Math.sqrt(1 - e * e); s = rnd(13, 22) * Math.sqrt(k); for (var j = 1; j < 7; j++) { var tj = j * 0.055, g_ = (1 - Math.exp(-1.6 * tj)) / 1.6 * s, m = 1 - j / 8.5; p({ x: x + Math.cos(a) * h * g_, y: y + e * g_ - 5 * tj * tj, z: z + Math.sin(a) * h * g_, vx: Math.cos(a) * h * s * 0.07, vy: e * s * 0.07, vz: Math.sin(a) * h * s * 0.07, delay: tj, life: rnd(0.7, 1.3) * (0.5 + m), s0: 0.8 * k * m, s1: 2.6 * k * m, r: 0.09, g: 0.083, b: 0.077, a: 0.9, drag: 2, grav: 0.6, tile: BILLOW + (j & 1), look: 2, spin: rnd(-1, 1), cool: 1.9 + j * 0.22, wind: 0.6 }); } } }
+    n = amt(7 * Math.min(2, k)); for (i = 0; i < n; i++) p({ x: x + rnd(-1, 1) * k, y: y + rnd(0.2, 1.6) * k, z: z + rnd(-1, 1) * k, vx: rnd(-1.6, 1.6) * k, vy: rnd(1.4, 4) * k, vz: rnd(-1.6, 1.6) * k, life: rnd(2.4, 5), delay: rnd(0.12, 0.35), s0: rnd(2, 3.2) * k, s1: rnd(6, 10) * k, r: 0.085, g: 0.081, b: 0.078, a: 0.95, drag: 1.4, grav: -0.9, tile: SMOKE + (i & 1), look: 1, fade: 0.3, spin: rnd(-0.4, 0.4), wind: 1 });
+    F.sparks(x, y, z, 0, 0.5, 0, 24 * Math.min(1.6, k), { speed: 21 * Math.sqrt(k), spread: 1, life: 1.3, size: 1.2 });
     if (low) { if (g.water) { F.splash(x, g.y, z, 1.8 * k); } else { F.ring(x, g.y + 0.12, z, r * 0.3, r * 2.1, 0.55, [0.42, 0.38, 0.33], { look: 1, a: 0.5 }); F.chips(x, g.y + 0.2, z, 0, 1, 0, 12 * Math.min(1.6, k), [0.16, 0.14, 0.12], { speed: 10 * Math.sqrt(k), size: 1.3 }); if (!o.noMark) F.mark(x, g.y, z, 0, 1, 0, r * 1.7, 1); } }
-    F.light(pos, 60 * k * nk * Math.sqrt(FK.value), 0.5, [1, 0.6, 0.27], 16 + r * 6); var dc = R.camera.position.distanceTo(pos); if (SR.settings.flashes && R.flash.x < 0.16) R.flash.add(_bp.set(0.17, 0.095, 0.04).multiplyScalar(Math.max(0, 1 - dc / (r * 5)) * FK.value * nk)); if (SR.Cam) SR.Cam.quake(pos, r); if (SR.Audio) SR.Audio.at('boom', pos, { k: k });
+    F.light(pos, 60 * k * nk * Math.sqrt(FK.value), 0.4, [1, 0.56, 0.22], 16 + r * 6); if (SR.Cam) SR.Cam.quake(pos, r); if (SR.Audio) SR.Audio.at('boom', pos, { k: k });
   };
 
   // ================================================================== the frame
@@ -311,13 +342,15 @@
     F.sheet = sheet; sheet.minFilter = T.LinearMipmapLinearFilter; sheet.generateMipmaps = true; sheet.needsUpdate = true;
     buildParticles(); buildRibbons(); buildCones(); buildHalos(); buildMarks(); buildBlobs(); buildLights(); buildRain(); pLo = 1e9; pHi = -1; F.on = true;
   };
-  F.clear = function () { for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = flashes.length = holds.length = 0; F.spot = null; F.rain = 0; F.roof = 0; };
+  F.clear = function () { rN = rI = 0; for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = flashes.length = holds.length = 0; F.spot = null; F.rain = 0; F.roof = 0; };
   F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, holds: holds.length }; };
   // dt: the game's own seconds since the last frame (0 when held) · real: the player's
   F.update = function (dt, real) {
     time += dt; F.time.value = time; F.fogD.value = R.fog.density;
-    rN = 0; rI = 0; SR.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; }
+    SR.emit('ribbons', dt);   // (what was laid down since the last frame, by a level or a hero being drawn, is in there already)
+    drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; } rN = rI = 0;
     drawCones(); drawHalos(); drawBlobs(); driveLights(dt); driveRain(dt, real == null ? dt : real);
+    var P = SR.G && SR.G.player, on = P && P.cpos && !P.dead && !SR.G.cine && !SR.Cam.cine; if (on) { R.camera.updateMatrixWorld(); _me.copy(P.cpos).applyMatrix4(R.camera.matrixWorldInverse); ME.value.set(_me.x, _me.y, _me.z, _me.z < -1 ? 1 : 0); } else ME.value.w = 0;
     if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; }
     var u = PM.material.uniforms, a = R.atmos; if (a) {
       u.uSun.value.copy(R.sun.color).multiplyScalar(a.sunI * 0.42); u.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * 0.5); u.uAmb.value.r += R.hemi.groundColor.r * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.g += R.hemi.groundColor.g * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.b += R.hemi.groundColor.b * R.hemi.intensity * 0.12 + 0.01;

@@ -88,16 +88,18 @@
   }
 
   // ------------------------------------------------------------------ haze that takes the colour of the sky behind it (all built-in materials)
-  // R.fogU: [0] zenith, [1] horizon, [2] sun colour x haze, [3] direction to the sun, [4] (lightning, 1 / scale height, base height)
+  // R.fogU: [0] zenith, [1] horizon, [2] sun colour x haze, [3] direction to the sun, [4] (lightning, 1 / scale height, base height), [5] where it struck
   function patchFog() {
-    var SC = T.ShaderChunk; R.fogU = { value: new Float32Array(15) };
+    var SC = T.ShaderChunk; R.fogU = { value: new Float32Array(18) };
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
-    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n\tuniform vec3 uSkyFog[5];\n\tuniform float fogDensity;\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n\tuniform vec3 uSkyFog[6];\n\tuniform float fogDensity;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_fragment = ['#ifdef USE_FOG', '\tvec3 fDir = normalize( vFogDir );', '\tfloat fDy = vFogDir.y * uSkyFog[4].y;', '\tfloat fK = abs( fDy ) > 0.002 ? ( 1.0 - exp( - fDy ) ) / fDy : 1.0;',
       '\tfloat fTau = fogDensity * length( vFogDir ) * min( 1.6, exp( ( uSkyFog[4].z - cameraPosition.y ) * uSkyFog[4].y ) ) * fK;', '\tfloat fogFactor = 1.0 - exp( - fTau );',
-      '\tvec3 fCol = mix( uSkyFog[0], uSkyFog[1], pow( 1.0 - clamp( fDir.y, 0.0, 1.0 ), 4.0 ) );', '\tfCol += uSkyFog[2] * ( pow( max( dot( fDir, uSkyFog[3] ), 0.0 ), 6.0 ) * 0.28 ) + vec3( 0.55, 0.62, 0.8 ) * uSkyFog[4].x;',
+      '\tvec3 fCol = mix( uSkyFog[0], uSkyFog[1], pow( 1.0 - clamp( fDir.y, 0.0, 1.0 ), 4.0 ) );', '\tfCol += uSkyFog[2] * ( pow( max( dot( fDir, uSkyFog[3] ), 0.0 ), 6.0 ) * 0.28 ) + vec3( 0.55, 0.62, 0.8 ) * uSkyFog[4].x * ( 0.14 + 1.5 * pow( max( dot( fDir, uSkyFog[5] ), 0.0 ), 7.0 ) );',
       '\t#if defined( TONE_MAPPING )', '\t\tfCol = toneMapping( fCol );', '\t#endif', '\tfCol = linearToOutputTexel( vec4( fCol, 1.0 ) ).rgb;', '\tgl_FragColor.rgb = mix( gl_FragColor.rgb, fCol, fogFactor );', '#endif'].join('\n');
+    // a fire is not a point: from inside its own size on, coming closer no longer makes it brighter (as a point it burnt a white hole into whatever stood next to it)
+    SC.lights_pars_begin = SC.lights_pars_begin.replace('getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay )', '( pow2( saturate( 1.0 - pow4( lightDistance / max( pointLight.distance, 0.01 ) ) ) ) / ( lightDistance * lightDistance + 0.004 * pointLight.distance * pointLight.distance + 0.01 ) )');
     for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) T.ShaderLib[k].uniforms.uSkyFog = R.fogU;
     T.UniformsLib.fog.uSkyFog = R.fogU;
   }
@@ -165,7 +167,7 @@
   // ------------------------------------------------------------------ the sky: a gradient, a break of light at the horizon, a ceiling of cloud
   R.SKY_GLSL = ['uniform vec3 uSunDir; uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSunCol; uniform vec3 uGround; uniform float uHaze; uniform vec4 uBolt;',
     'vec3 skyBase(vec3 d){', '  float h = pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0);', '  vec3 c = mix(uZenith, uHorizon, h);', '  float sd = max(dot(d, uSunDir), 0.0);',
-    '  c += uSunCol * (pow(sd, 6.0) * 0.28 * uHaze + pow(sd, 64.0) * 0.6);', '  c += vec3(0.55, 0.62, 0.8) * uBolt.w * (0.12 + 0.5 * pow(max(dot(d, uBolt.xyz), 0.0), 8.0));', '  return c;', '}',
+    '  c += uSunCol * (pow(sd, 6.0) * 0.28 * uHaze + pow(sd, 64.0) * 0.6);', '  c += vec3(0.55, 0.62, 0.8) * uBolt.w * (0.10 + 0.34 * pow(max(dot(d, uBolt.xyz), 0.0), 9.0));', '  return c;', '}',
     'vec3 skyDisc(vec3 d){ return uSunCol * smoothstep(0.9993, 0.99965, max(dot(d, uSunDir), 0.0)) * 14.0; }',
     'vec3 skyCol(vec3 d){ return mix(skyBase(d) + skyDisc(d), uGround, smoothstep(-0.02, -0.3, d.y)); }'].join('\n');
   // the ceiling hangs at a real height (uCeil.x), so it slides past overhead when you fly under it, and swirls round the Eye
@@ -179,7 +181,7 @@
     '  float shade = clamp((n1.r * 0.62 + n2.r * 0.30 - s1) * 3.6 + 0.42 + (n3.g - 0.5) * 0.24, 0.0, 1.0); float sd = max(dot(d, uSunDir), 0.0), thick = smoothstep(0.2, 0.95, base);',
     '  vec3 cc = mix(uCloudDark, uCloudLit, shade * (0.35 + 0.65 * (1.0 - thick * 0.7))); cc += uSunCol * pow(sd, 10.0) * 0.8 * (1.0 - thick * 0.7);',
     // lightning lights the cloud from inside: brightest near the strike, showing the folds
-    '  float lb = pow(max(dot(d, uBolt.xyz), 0.0), 14.0); cc += vec3(0.62, 0.72, 1.0) * uBolt.w * (0.10 + 2.6 * lb) * (0.35 + 1.3 * n2.r * n1.r);',
+    '  float lb = pow(max(dot(d, uBolt.xyz), 0.0), 14.0); cc += vec3(0.62, 0.72, 1.0) * uBolt.w * (0.10 + 1.7 * lb) * (0.35 + 1.3 * n2.r * n1.r);',
     '  float hz = pow(1.0 - clamp(d.y, 0.0, 1.0), 9.0); return vec4(cc, m * uCloud.w * (1.0 - hz * uCeil.y)); }'].join('\n');
   function buildSky() {
     R.skyU = { uSunDir: { value: R.sunDir.clone() }, uZenith: { value: new T.Color() }, uHorizon: { value: new T.Color() }, uSunCol: { value: new T.Color() }, uGround: { value: new T.Color() }, uHaze: { value: 1 }, uBolt: { value: new T.Vector4(0, 1, 0, 0) } };
@@ -267,7 +269,7 @@
   function lightning(dt) {
     var b = R.skyU.uBolt.value, w = 0;
     for (var i = R.bolts.length - 1; i >= 0; i--) { var l = R.bolts[i]; l.t += dt; var v = 0; for (var j = 0; j < 4; j++) { var q = l.t - l.s[j]; if (q >= 0) v += l.a[j] * Math.exp(-q * (SR.settings.flashes ? 13 : 5)); } v *= l.k; if (v > w) { w = v; b.x = l.d.x; b.y = l.d.y; b.z = l.d.z; } if (l.t > 0.9) R.bolts.splice(i, 1); }
-    b.w = w; R.fogU.value[12] = w * 0.55; if (R.atmos) { R.hemi.intensity = R.hemiI + w * 1.5; }
+    b.w = w; var f = R.fogU.value; f[12] = w * 0.55; f[15] = b.x; f[16] = b.y; f[17] = b.z; if (R.atmos) { R.hemi.intensity = R.hemiI + w * 0.8; }
     R.boltK = w;
   }
 
@@ -307,7 +309,7 @@
       if (!tried) { tried = gl.getError() ? -1 : 1; if (tried < 0) return; } u.set(cam.near, cam.far, 1 / P.w, 1 / P.h);   // (a machine that will not do it goes without)
     };
     P.bl = []; for (i = 0; i < LEVELS; i++) P.bl.push(new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }));
-    P.pre = pass(['uniform sampler2D tA; uniform vec2 uPx; uniform float uGlow;', 'vec3 s(vec2 o){ return min(max(vec3(0.0), texture2D(tA, vUv + o * uPx).rgb), vec3(60.0)); }', 'float kw(vec3 c){ return 1.0 / (1.0 + max(c.r, max(c.g, c.b))); }',
+    P.pre = pass(['uniform sampler2D tA; uniform vec2 uPx; uniform float uGlow;', 'vec3 s(vec2 o){ return min(max(vec3(0.0), texture2D(tA, vUv + o * uPx).rgb), vec3(16.0)); }', 'float kw(vec3 c){ return 1.0 / (1.0 + max(c.r, max(c.g, c.b))); }',
       'void main(){ vec3 a = s(vec2(-1.0, -1.0)), b = s(vec2(1.0, -1.0)), c = s(vec2(-1.0, 1.0)), d = s(vec2(1.0, 1.0));', '  float wa = kw(a), wb = kw(b), wc = kw(c), wd = kw(d); vec3 col = (a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd);',
       '  float l = max(col.r, max(col.g, col.b)); gl_FragColor = vec4(col * smoothstep(uGlow * 0.55, uGlow * 1.6, l), 1.0); }'].join('\n'), { tA: { value: null }, uPx: { value: new T.Vector2() }, uGlow: { value: 1.5 } });
     P.down = pass(['uniform sampler2D tA; uniform vec2 uPx;', 'void main(){ vec3 c = texture2D(tA, vUv).rgb * 4.0;', '  c += texture2D(tA, vUv + vec2(-1.0, -1.0) * uPx).rgb + texture2D(tA, vUv + vec2(1.0, -1.0) * uPx).rgb + texture2D(tA, vUv + vec2(-1.0, 1.0) * uPx).rgb + texture2D(tA, vUv + vec2(1.0, 1.0) * uPx).rgb;', '  gl_FragColor = vec4(c / 8.0, 1.0); }'].join('\n'), { tA: { value: null }, uPx: { value: new T.Vector2() } });

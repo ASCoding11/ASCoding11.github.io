@@ -46,10 +46,13 @@
       // a bolt out of the pocket: hold to see where it will land, let go to throw
       if (P.canThrow && !P.carrying && S.bench < .1 && S.cool <= 0) { if (on('fire')) { S.aim = Math.min(1, S.aim + dt * 5); } else if (S.aim > .25) { toss(); S.aim = 0; } else S.aim = Math.max(0, S.aim - dt * 6); } else if (!on('fire')) S.aim = Math.max(0, S.aim - dt * 6); if (S.throwT > 0) S.throwT -= dt;
     };
-    function arc(out) { out.copy(Cam.fwd).multiplyScalar(13.5); out.y += 3.6; return out; }
+    // It goes where the eye points. point: that spot (as far as an arm can throw, about 14 m; past that, as far as it goes that way). lob: the throw
+    // from one place to another, low enough for a tunnel
+    var to = new V3(); function point(out) { var c = SR.R.camera.position, f = Cam.fwd, s = c.distanceTo(P.cpos) * .9, h = W.ray(c.x + f.x * s, c.y + f.y * s, c.z + f.z * s, f.x, f.y, f.z, 24); return out.copy(c).addScaledVector(f, s + (h ? h.t : 24)); }
+    function lob(out, a, b) { out.subVectors(b, a); var L = Math.hypot(out.x, out.z), k = Math.min(1, 14 / (L || 1)), t = M.clamp(.10 + L * k / 28, .16, .62); return out.set(out.x * k / t, M.clamp(out.y * k, -4, 4) / t + 10 * t, out.z * k / t); }
     function toss() {
-      S.cool = 1.0; S.throwT = .34; actor.playUpper('throw', { cocked: true }); snd('whooshS', { vol: .3 }); var v = arc(new V3()), c0 = P.cpos.clone(); SR.after(.15, function () {
-        actor.bones.hand_l.getWorldPosition(v0); if (v0.distanceTo(c0) > 2) v0.copy(P.cpos).setY(P.cpos.y + .6); var m = SR.Props.make('bolt'); m.position.copy(v0); SR.R.scene.add(m); var hitN = 0; SR.Foes.toss(m, v, 12, { r: .03, ws: 14, bounce: true, land: function (d, im) { SR.Foes.at('boltDrop', d.m.position, { vol: Math.min(1, im * .14), rate: M.rnd(.9, 1.15) }); if (!hitN++) P.noiseAt(13, d.m.position.clone()); F.sparks(d.m.position.x, d.m.position.y, d.m.position.z, 0, 1, 0, 3, { speed: 3 }); } });
+      S.cool = 1.0; S.throwT = .34; actor.playUpper('throw', { cocked: true }); snd('whooshS', { vol: .3 }); var goal = point(new V3()), c0 = P.cpos.clone(); SR.after(.15, function () {
+        actor.bones.hand_l.getWorldPosition(v0); if (v0.distanceTo(c0) > 2) v0.copy(P.cpos).setY(P.cpos.y + .6); var m = SR.Props.make('bolt'); m.position.copy(v0); SR.R.scene.add(m); var hitN = 0; SR.Foes.toss(m, lob(new V3(), v0, goal), 12, { r: .03, ws: 14, bounce: true, land: function (d, im) { SR.Foes.at('boltDrop', d.m.position, { vol: Math.min(1, im * .14), rate: M.rnd(.9, 1.15) }); if (!hitN++) P.noiseAt(13, d.m.position.clone()); F.sparks(d.m.position.x, d.m.position.y, d.m.position.z, 0, 1, 0, 3, { speed: 3 }); } });
       });
     }
     P.hurt = function (dmg, h) { if (P.dead || P.god) return; P.hp -= dmg; SR.R.hurt = Math.min(1, SR.R.hurt + dmg / 40); Cam.shake(.3); actor.flinch(h.dir.x, h.dir.z, .8); snd('hurt', { vol: .6 }); SR.emit('hurt', dmg, h); if (P.hp <= 0) { P.dead = true; SR.emit('playerDown'); } };
@@ -77,14 +80,14 @@
 
     // in deep shadow a breath of cold light falls on Kit from behind, so the player never loses them. No guard sees by it
     var dim = F.hold({ pos: new V3(), k: 0, col: [.42, .62, 1], r: 3.4, first: true });
-    var gv = new V3(), dots = 16;
+    var gv = new V3(), gn = new V3(), dots = 16;
     P.draw = function (al, dt) {
       var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); S.crK = M.damp(S.crK, P.crouch ? 1 : 0, 9, dt); P.cpos.set(pos.x, pos.y + .95 - .3 * S.crK, pos.z); P.mid = .95 - .3 * S.crK; var before = bodyYaw; bodyYaw = M.dampAngle(bodyYaw, P.yaw, 22, dt); actor.root.rotation.y = bodyYaw; var tr = dt > 0 ? M.wrap(bodyYaw - before) / dt : 0;
       var sp = P.spd, mv = sp > .2 ? Math.atan2(P.v.x, P.v.z) : bodyYaw, aiming = S.aim > .2; actor.drive({ speed: sp, dir: M.wrap(mv - bodyYaw), strafe: aiming ? 1 : 0, ready: 0, stealth: S.crK, sprint: sp > 4.2 ? 1 : 0, turnRate: tr, accel: 0 }); actor.noHabits = S.bench > .05 || slumpL.w > .05 || !!P.carrying || G.cine || P.still;
       S.bench = M.approach(S.bench, S.benchTo || 0, 2.4, dt); benchL.to = S.bench > .5 ? 1 : 0; var rel = M.wrap(Cam.yaw - bodyYaw); if (P.look) { actor.setAim(P.look[0], P.look[1]); } else actor.setAim(S.bench > .3 ? 0 : M.clamp(Cam.pitch * .5, -.6, .5), S.bench > .3 ? 0 : M.clamp(rel, -1.2, 1.2) * (Math.abs(rel) > 2.2 ? 0 : .7));
       actor.update(dt); carryPose(dt); F.blob(pos.x, P.pos.y, pos.z, 1); dim.k = M.damp(dim.k, G.cine || S.bench > .3 ? 0 : .32 * (1 - M.smooth(M.inv(.02, .42, P.lit || 0))), 4, dt); var cs = Math.sin(Cam.yaw), cc = Math.cos(Cam.yaw); dim.pos.set(pos.x - cs * .95 - cc, pos.y + 2.15 - .5 * S.crK, pos.z - cc * .95 + cs);
       // the throw's way through the air
-      if (aiming) { actor.bones.hand_l.getWorldPosition(v1); arc(gv).multiplyScalar(1); v2.copy(v1); var st = .055, done = false; for (var i = 0; i < 26 && !done; i++) { v0.copy(v2); gv.y -= 20 * st; v2.addScaledVector(gv, st); var d = v0.distanceTo(v2), h = W.ray(v0.x, v0.y, v0.z, (v2.x - v0.x) / d, (v2.y - v0.y) / d, (v2.z - v0.z) / d, d); if (h) { v2.set(h.x, h.y, h.z); done = true; F.ring(h.x + h.nx * .03, h.y + h.ny * .03, h.z + h.nz * .03, .26, .27, .04, [1.2, 1.0, .5], { a: .8 * S.aim }); } if (i & 1) continue; F.line(v0, v2, .012, [1.4, 1.15, .6], .5 * S.aim * (1 - i / 34), 0); } }
+      if (aiming) { actor.bones.hand_l.getWorldPosition(v1); lob(gv, v1, point(to)); v2.copy(v1); var st = .055, done = false; for (var i = 0; i < 26 && !done; i++) { v0.copy(v2); gv.y -= 20 * st; v2.addScaledVector(gv, st); var d = v0.distanceTo(v2), h = W.ray(v0.x, v0.y, v0.z, (v2.x - v0.x) / d, (v2.y - v0.y) / d, (v2.z - v0.z) / d, d); if (h) { v2.set(h.x, h.y, h.z); done = true; gn.set(h.nx, h.ny, h.nz); F.sign(h.x + h.nx * .09, h.y + h.ny * .09, h.z + h.nz * .09, .26, .26, .04, [1.2, 1.0, .5], { a: .8 * S.aim, w: .02, n: gn }); } if (i & 1) continue; F.line(v0, v2, .012, [1.4, 1.15, .6], .5 * S.aim * (1 - i / 34), 0); } }
       if (!P.camMode) Cam.mode = S.bench > .5 ? 'bench' : aiming ? 'throw' : P.crouch ? 'sneak' : 'foot'; Cam.look = aiming ? .7 : 1; SR.R.speed = M.damp(SR.R.speed, 0, 6, dt);
     };
     actor.onStep = function (s, at, sp) { if (P.spd < .3) return; var r = P.crouch ? NZ.sneak : P.spd > 3.2 ? NZ.run : NZ.walk; if (P.carrying) r *= P.crouch ? 1.1 : 1.35; P.noiseAt(r, P.pos); if (SR.Audio) { var fl = W.floor(at.x, at.y + .4, at.z); SR.Audio.play('step' + (S.surface ? S.surface(at, fl) : 'Stone'), { vol: P.crouch ? .10 : P.spd > 3.2 ? .5 : .27, rate: M.rnd(.92, 1.08) }); } };

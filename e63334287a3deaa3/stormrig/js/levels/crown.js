@@ -94,7 +94,7 @@
     function splash() {
       if (sunk) return; sunk = true; var x = FALL.x, z = FALL.z; fl = { m: 'under' }; P.actor.root.visible = false; F.surge(x, sea(x, z), z, 2.6, 9); F.splash(x, 0, z, 5); snd('splashL'); snd('boomL', { vol: .5, rate: .7 }); Cam.shake(.7); for (var i = 0; i < 4; i++) F.ring(x, .2, z, 1 + i, 14 + i * 5, 1.6 + i * .3, [.5, .58, .62], { tile: F.TILE.RIPPLE, look: 1, a: .45, delay: i * .12 }); boil = 1; zapT = 0;
       if (load > .04) { // what is left goes into the water, and so do they
-        snd('lightningBig', { rate: .9 }); if (SR.settings.flashes) R.flash.set(.5, .6, .9); F.light(P0.set(x, 3, z), 240, .5, [.6, .8, 1], 120); for (i = 0; i < 16; i++) { var a = i / 16 * 6.28, r = M.rnd(40, 90); F.bolt(P0.set(x, .5, z), P1.set(x + Math.cos(a) * r, .4, z + Math.sin(a) * r), { w: .9, life: .6, fork: 5, k: 1.5, jag: .16 }); } } load = 0;
+        snd('lightningBig', { rate: .9 }); if (SR.settings.flashes) R.flash.set(.13, .16, .24); F.light(P0.set(x, 3, z), 240, .5, [.6, .8, 1], 120); for (i = 0; i < 16; i++) { var a = i / 16 * 6.28, r = M.rnd(40, 90); F.bolt(P0.set(x, .5, z), P1.set(x + Math.cos(a) * r, .4, z + Math.sin(a) * r), { w: .55, life: .6, fork: 5, k: 1.2, jag: .16 }); } } load = 0;
       guns.forEach(function (g, i) { if (g.alive) SR.after(.35 + i * .3, function () { if (g.alive) g.hurt(1e5, { kind: 'arc', from: FALL.clone(), dir: vec(0, 1, 0), at: g.c.clone(), force: 9 }); }); });
     }
     function* down() {

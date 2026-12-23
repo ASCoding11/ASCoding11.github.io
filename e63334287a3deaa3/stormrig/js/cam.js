@@ -18,7 +18,7 @@
     push:   { side: -1.7, up: 1.0, back: 6.4, fov: 66, h: 1.25 }, lame: { side: .62, up: .28, back: 2.6, fov: 54, h: 1.4 }
   };
   for (var mk in MODE) MODE[mk].lift = MODE[mk].lift || 0;
-  C.mode = 'foot'; var rise = 0, still = 0, sh = 1, room = { x: 1, v: 0 }, FEEL = [[.13, 0], [-.13, 0], [.34, 0], [-.34, 0], [0, .12], [0, .3], [0, -.12], [0, -.3]], fd = new V3(), wall = null, cur = Object.assign({}, MODE.foot), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;
+  C.mode = 'foot'; var big = 0, rise = 0, still = 0, sh = 1, room = { x: 1, v: 0 }, FEEL = [[.13, 0], [-.13, 0], [.34, 0], [-.34, 0], [0, .12], [0, .3], [0, -.12], [0, -.3]], fd = new V3(), wall = null, cur = Object.assign({}, MODE.foot), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;
   C.kick = function (p, y, z) { var k = SR.settings.shake ? 1 : .35; kp.v += p * k * 14; ky.v += (y || 0) * k * 14; kz.v += (z || 0) * k * 10; };
   C.punch = function (deg) { kf.v += deg * (SR.settings.shake ? 11 : 5); };                          // the lens jumps wider (or narrower), and settles
   C.shake = function (k) { C.trauma = Math.min(1, C.trauma + k); };
@@ -35,8 +35,9 @@
   function round(p) {
     if (SR.W.cave) { var W = SR.W, d = W.caveD(p.x, p.z); if (d < .2) { var gx = W.caveD(p.x + .1, p.z) - W.caveD(p.x - .1, p.z), gz = W.caveD(p.x, p.z + .1) - W.caveD(p.x, p.z - .1), gl = Math.hypot(gx, gz); if (gl > .01) { p.x += gx / gl * (.2 - d); p.z += gz / gl * (.2 - d); } } }
     _nr.length = 0; SR.W.near(p.x, p.z, .6, _nr); for (var i = 0; i < _nr.length; i++) { var b = _nr[i]; if (b.off || !thin(b) || p.y > b.y1 + .12 || p.y < b.y0 - .12) continue; var c = Math.cos(b.yaw || 0), s = Math.sin(b.yaw || 0), dx = p.x - b.x, dz = p.z - b.z, lx = dx * c - dz * s, lz = dx * s + dz * c, ex = b.hx + .16 - Math.abs(lx), ez = b.hz + .16 - Math.abs(lz); if (ex <= 0 || ez <= 0) continue; if (ex < ez) lx += ex * (lx < 0 ? -1 : 1); else lz += ez * (lz < 0 ? -1 : 1); p.x = b.x + lx * c + lz * s; p.z = b.z - lx * s + lz * c; } }
-  // (whoever stands right against one starts out inside the margin round it: then only what is really in the way counts)
-  function clear(o, d, t) { for (var i = 0, L = SR.G.foes; i < L.length; i++) { var f = L[i]; if (!f.big) continue; var h = f.trace(o, d, t, .35, f.big, 1); if (h && h.t < .02 && (h = f.trace(o, d, t, .1, f.big, 1))) h.t = Math.max(0, h.t - .12); if (h && h.t < t) t = h.t; } return t; }
+  // (whoever stands right against one starts out inside the margin round it: then only what is really in the way counts.) One that turns
+  // see-through between the eye and the hero (f.gives) is no reason to come any nearer: fled from, it cost the fight its hero, again and again
+  function clear(o, d, t) { for (var i = 0, L = SR.G.foes; i < L.length; i++) { var f = L[i]; if (!f.big || f.gives) continue; var h = f.trace(o, d, t, .35, f.big, 1); if (h && h.t < .02 && (h = f.trace(o, d, t, .1, f.big, 1))) h.t = Math.max(0, h.t - .12); if (h && h.t < t) t = h.t; } return t; }
   // out to the shoulder first (want), then back: neither goes through a wall. Returns how far back it may go, and leaves the way in tmp and what it meets in wall. dt: this is the one that counts, so the shoulder eases
   function boom(side, up, back, dt) {
     want.copy(at).addScaledVector(C.right, side).addScaledVector(UP, up); tmp.subVectors(want, at); var full = tmp.length(); if (full > .01) { tmp.divideScalar(full); var h0 = SR.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, full + .25, THIN), sl = Math.max(0, clear(at, tmp, h0 ? Math.max(0, h0.t - .25) : full)), sk = sl / full; if (dt != null) { sh = hold ? sk : M.damp(sh, sk, sk < sh ? 22 : 4, dt); sl = Math.min(sh * full, h0 ? Math.max(0, h0.t - .1) : full); } want.copy(at).addScaledVector(tmp, sl); }
@@ -57,7 +58,9 @@
     if (hold) pivS.copy(P.cpos); var fy = P.floorY; pivS.x = P.cpos.x; pivS.z = P.cpos.z; pivS.y = hold ? P.cpos.y : M.damp(pivS.y, P.cpos.y, fy ? 14 : 40, dt); if (Math.abs(pivS.y - P.cpos.y) > .5) pivS.y = P.cpos.y - Math.sign(P.cpos.y - pivS.y) * .5;
     C.piv.copy(pivS); C.piv.y += cur.h - (P.mid || .95);   // cpos is the body's middle, h is measured from the feet
     tmp.set(M.clamp(lag.x.x, -2.4, 2.4), M.clamp(lag.y.x, -1.8, 1.8), M.clamp(lag.z.x, -2.4, 2.4)); at.copy(C.piv); var ll = tmp.length(); if (ll > .02) { tmp.divideScalar(ll); var hl = SR.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, ll + .3, THIN); if (hl) ll = Math.max(0, hl.t - .3); at.addScaledVector(tmp, ll); }
-    var side = cur.side * (C.sideK == null ? 1 : C.sideK), up = cur.up, back = cur.back * (C.distK || 1);
+    // a giant close by: a step further off, so that both are in the picture
+    var gd = 99; for (var gi = 0, GL = SR.G.foes; gi < GL.length; gi++) { var gf = GL[gi]; if (gf.big && gf.gives && gf.alive && !gf.hush) gd = Math.min(gd, gf.c.distanceTo(P.cpos)); } big = hold ? (gd < 12 ? 1 : 0) : M.damp(big, 1 - M.smooth(M.inv(9, 14, gd)), 1.6, dt);
+    var side = cur.side * (C.sideK == null ? 1 : C.sideK), up = cur.up + .25 * big, back = cur.back * (C.distK || 1) * (1 + .42 * big);
     // no room behind: it climbs and slides in behind the head, and looks over whoever it follows instead of at the rivets on their back
     if (cur.lift > .01 && back > 0) { var r = M.smooth(M.sat((back * .75 - feel(boom(side, up, back), back)) / 1.5)); if (hold || r >= rise) { rise = hold ? r : M.damp(rise, r, 7, dt); still = .5; } else if ((still -= dt) <= 0) rise = M.damp(rise, r, 1.8, dt); side *= 1 - .6 * rise; up += cur.lift * rise; } else rise = 0;
     // it draws in as a corner comes, and goes out again gently; and never through a wall
