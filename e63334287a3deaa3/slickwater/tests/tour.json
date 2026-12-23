@@ -54,30 +54,270 @@
 10
 ]
 },
-{ "area": "chelsea", "name": "Madison Square, the clock tower", "at": [640, 1.7, 1600, 125, 20] },
-{ "area": "chelsea", "name": "Union Square, the old political hall", "at": [885, 1.7, 2262, 55, 14] },
-{ "area": "chelsea", "name": "The biggest store, 34th Street", "at": [268, 1.7, 975, 325, 16] },
-{ "area": "chelsea", "name": "Penn Station, the train hall steps", "at": [-268, 1.7, 1105, 300, 10] },
-{ "area": "chelsea", "name": "Little Church Around the Corner", "at": [648, 1.7, 1272, 10, 4] },
-{ "area": "chelsea", "name": "Ladies' Mile, Sixth Avenue", "at": [275, 1.7, 1995, 325, 18] },
-{ "area": "chelsea", "name": "The hotel with the iron balconies", "at": [-118, 1.7, 1748, 155, 20] },
-{ "area": "chelsea", "name": "London Terrace", "at": [-548, 1.7, 1758, 290, 14] },
-{ "area": "chelsea", "name": "Chelsea market, Ninth Avenue", "at": [-542, 1.7, 2378, 310, 16] },
-{ "area": "chelsea", "name": "Portholes on Ninth Avenue", "at": [-548, 1.7, 2292, 35, 22] },
-{ "area": "chelsea", "name": "The glass sails and 100 Eleventh", "at": [-1022, 1.7, 2140, 50, 16] },
-{ "area": "chelsea", "name": "On the High Line at 18th", "at": [-868, 10.6, 2155, 340, 18] },
-{ "area": "chelsea", "name": "On the High Line at 23rd", "at": [-876, 10.6, 1775, 350, 20] },
-{ "area": "chelsea", "name": "Starrett-Lehigh", "at": [-1096, 1.7, 1524, 300, 22] },
-{ "area": "chelsea", "name": "Terminal Warehouse", "at": [-1092, 1.7, 1440, 300, 12] },
-{ "area": "chelsea", "name": "The diner on Tenth", "at": [-828, 1.7, 1814, 55, 8] },
-{ "area": "chelsea", "name": "Gramercy Park, the two knights", "at": [1121, 1.7, 1950, 90, 4] },
-{ "area": "chelsea", "name": "The tavern on Irving Place", "at": [1052, 1.7, 2140, 52, 10] },
-{ "area": "chelsea", "name": "St George's", "at": [1356, 1.7, 2286, 300, 18] },
-{ "area": "chelsea", "name": "Stuyvesant Town, the oval", "at": [1980, 1.7, 2222, 0, 4] },
-{ "area": "chelsea", "name": "The power station", "at": [2700, 90, 2520, 300, -8] },
-{ "area": "chelsea", "name": "Bellevue, First Avenue", "at": [1650, 1.7, 1480, 45, 18] },
-{ "area": "chelsea", "name": "The copper towers", "at": [1640, 1.7, 800, 50, 40] },
-{ "area": "chelsea", "name": "Waterside from the river", "at": [2130, 12, 1470, 270, 14] },
+{
+"area": "chelsea",
+"name": "Madison Square, the clock tower",
+"at": [
+640,
+1.7,
+1600,
+125,
+20
+]
+},
+{
+"area": "chelsea",
+"name": "Union Square, the old political hall",
+"at": [
+885,
+1.7,
+2262,
+55,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "The biggest store, 34th Street",
+"at": [
+268,
+1.7,
+975,
+325,
+16
+]
+},
+{
+"area": "chelsea",
+"name": "Penn Station, the train hall steps",
+"at": [
+-268,
+1.7,
+1105,
+300,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Little Church Around the Corner",
+"at": [
+648,
+1.7,
+1272,
+10,
+4
+]
+},
+{
+"area": "chelsea",
+"name": "Ladies' Mile, Sixth Avenue",
+"at": [
+275,
+1.7,
+1995,
+325,
+18
+]
+},
+{
+"area": "chelsea",
+"name": "The hotel with the iron balconies",
+"at": [
+-118,
+1.7,
+1748,
+155,
+20
+]
+},
+{
+"area": "chelsea",
+"name": "London Terrace",
+"at": [
+-548,
+1.7,
+1758,
+290,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "Chelsea market, Ninth Avenue",
+"at": [
+-542,
+1.7,
+2378,
+310,
+16
+]
+},
+{
+"area": "chelsea",
+"name": "Portholes on Ninth Avenue",
+"at": [
+-548,
+1.7,
+2292,
+35,
+22
+]
+},
+{
+"area": "chelsea",
+"name": "The glass sails and 100 Eleventh",
+"at": [
+-1022,
+1.7,
+2140,
+50,
+16
+]
+},
+{
+"area": "chelsea",
+"name": "On the High Line at 18th",
+"at": [
+-868,
+10.6,
+2155,
+340,
+18
+]
+},
+{
+"area": "chelsea",
+"name": "On the High Line at 23rd",
+"at": [
+-876,
+10.6,
+1775,
+350,
+20
+]
+},
+{
+"area": "chelsea",
+"name": "Starrett-Lehigh",
+"at": [
+-1096,
+1.7,
+1524,
+300,
+22
+]
+},
+{
+"area": "chelsea",
+"name": "Terminal Warehouse",
+"at": [
+-1092,
+1.7,
+1440,
+300,
+12
+]
+},
+{
+"area": "chelsea",
+"name": "The diner on Tenth",
+"at": [
+-828,
+1.7,
+1814,
+55,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "Gramercy Park, the two knights",
+"at": [
+1121,
+1.7,
+1950,
+90,
+4
+]
+},
+{
+"area": "chelsea",
+"name": "The tavern on Irving Place",
+"at": [
+1052,
+1.7,
+2140,
+52,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "St George's",
+"at": [
+1356,
+1.7,
+2286,
+300,
+18
+]
+},
+{
+"area": "chelsea",
+"name": "Stuyvesant Town, the oval",
+"at": [
+1980,
+1.7,
+2222,
+0,
+4
+]
+},
+{
+"area": "chelsea",
+"name": "The power station",
+"at": [
+2700,
+90,
+2520,
+300,
+-8
+]
+},
+{
+"area": "chelsea",
+"name": "Bellevue, First Avenue",
+"at": [
+1650,
+1.7,
+1480,
+45,
+18
+]
+},
+{
+"area": "chelsea",
+"name": "The copper towers",
+"at": [
+1640,
+1.7,
+800,
+50,
+40
+]
+},
+{
+"area": "chelsea",
+"name": "Waterside from the river",
+"at": [
+2130,
+12,
+1470,
+270,
+14
+]
+},
 {
 "area": "midtown west",
 "name": "The Garden and Penn Station",
@@ -1165,6 +1405,303 @@
 -385,
 48,
 14
+]
+},
+{
+"area": "downtown",
+"name": "Memorial, north pool",
+"at": [
+380,
+2,
+5545,
+135,
+-5
+]
+},
+{
+"area": "downtown",
+"name": "Memorial, looking down into the pool",
+"at": [
+425,
+8,
+5538,
+180,
+-22
+]
+},
+{
+"area": "downtown",
+"name": "Courthouse steps, Foley Square",
+"at": [
+1070,
+3,
+4925,
+64,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Surrogate's from City Hall Park",
+"at": [
+1000,
+2,
+5150,
+0,
+16
+]
+},
+{
+"area": "downtown",
+"name": "Little firehouse, North Moore Street",
+"at": [
+497,
+2,
+4555,
+155,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Pagoda bank, Canal and Centre",
+"at": [
+1092,
+3,
+4335,
+212,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Domed bank, Canal and Bowery",
+"at": [
+1482,
+3,
+4470,
+232,
+12
+]
+},
+{
+"area": "downtown",
+"name": "Temple by the bridge",
+"at": [
+1500,
+2,
+4490,
+30,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Harrison Street houses",
+"at": [
+236,
+2,
+4822,
+125,
+6
+]
+},
+{
+"area": "downtown",
+"name": "Marble Palace clocks, Broadway and Chambers",
+"at": [
+812,
+3,
+5110,
+45,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Steamship house, 1 Broadway",
+"at": [
+735,
+2,
+6372,
+350,
+24
+]
+},
+{
+"area": "downtown",
+"name": "Shrine with the curved porch, State Street",
+"at": [
+898,
+2,
+6562,
+0,
+12
+]
+},
+{
+"area": "downtown",
+"name": "Morgan corner, Broad and Wall",
+"at": [
+895,
+2,
+5955,
+165,
+14
+]
+},
+{
+"area": "downtown",
+"name": "Ferry terminal at the Battery",
+"at": [
+1010,
+3,
+6540,
+178,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Hanover Square",
+"at": [
+1100,
+2,
+6140,
+206,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Pier 17 from the river",
+"at": [
+1700,
+22,
+5640,
+220,
+-6
+]
+},
+{
+"area": "downtown",
+"name": "Staple Street bridge",
+"at": [
+384,
+2,
+4866,
+340,
+14
+]
+},
+{
+"area": "downtown",
+"name": "Mott Street lanterns",
+"at": [
+1322,
+2,
+4655,
+356,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Doyers Street, the bend",
+"at": [
+1400,
+2,
+4702,
+164,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Pell Street",
+"at": [
+1468,
+2,
+4677,
+257,
+10
+]
+},
+{
+"area": "downtown",
+"name": "55 Wall Street, two tiers of columns",
+"at": [
+1022,
+2,
+5984,
+125,
+12
+]
+},
+{
+"area": "downtown",
+"name": "195 Broadway, the columned corner",
+"at": [
+792,
+2,
+5590,
+320,
+16
+]
+},
+{
+"area": "downtown",
+"name": "Fulton Street station",
+"at": [
+785,
+2,
+5540,
+115,
+14
+]
+},
+{
+"area": "downtown",
+"name": "Custom House steps",
+"at": [
+772,
+2,
+6304,
+152,
+12
+]
+},
+{
+"area": "downtown",
+"name": "Chambers Street to the Municipal Building",
+"at": [
+822,
+2,
+5096,
+93,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Canal Street, the domed bank",
+"at": [
+1383,
+2,
+4484,
+86,
+8
+]
+},
+{
+"area": "downtown",
+"name": "East Broadway",
+"at": [
+1546,
+2,
+4782,
+55,
+8
 ]
 }
 ]
