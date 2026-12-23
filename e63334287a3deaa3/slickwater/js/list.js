@@ -180,6 +180,7 @@
       cans
       transit
       stops
+      couriers
       es/cars`,
 
     action: `
