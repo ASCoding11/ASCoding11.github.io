@@ -123,7 +123,7 @@
    *   cap:  mangos a day from this game, all stats together
    * Stat names are matched without their suffix: 'lap:monza' is lap, 'total-w3' is total, 'fast-easy' is fast.
    * A game that isn't listed uses '*'. (These numbers were set when 13 mangos made an emerald; today 17 do and a chest
-   * costs 7 emeralds, 119 mangos. Recheck them before turning PLAY_PAYS back on.)
+   * costs 71 mangos. Recheck them before turning PLAY_PAYS back on.)
    */
   var EARN = {
     '*':              { add: { wins: 13, escapes: 13, perfect: 6, levels: 2 }, best: {}, cap: 130 },

@@ -7,7 +7,7 @@
  * A change is one JSON text, r, signed with the admin key (adminkey.js: only the admin page, unlocked with the two codes,
  * holds its private half; the server checks with the public half in _adminkey.js). It lists every change in force:
  *   { k: 'prices', v: 1, t: when it was signed (ms),
- *     scale  every price x this before it is rounded to a store price (PRICE_SCALE in the code; 1 = real-game prices)
+ *     scale  every price x this before it is rounded to a store price (PRICE_SCALE in the code, 0.6; 1 = real-game prices)
  *     bench  { currency: [n, dollars] }   a real game's smallest pack (BENCH), when that game changes it
  *     rows   { 'game:slot': [five amounts] }   a price-book row in its currency: 'locker:skin', 'boostball:decal',
  *            'tidewick:*' (CATALOG.PRICING.ROWS lists them)

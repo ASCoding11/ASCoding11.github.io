@@ -117,6 +117,80 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.167.4', title: 'Slipstream: a tidier screen on sideways phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The big qualifying and jump start messages no longer sit behind the panels, and the dash no longer covers the timing tower on smaller phones.']},
+    {date: '2026-12-22', version: '2.167.3', title: 'Putt Putt: a clearer menu on sideways phones', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Play, Daily hole, Pass and play and Quick match all fit on the first screen, and the Ranked switch no longer sits on top of Play.']},
+    {date: '2026-12-22', version: '2.167.2', title: 'Golf Tour: a tied online match is a tie', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Finish level at the top of an online match and it now says you tied for first, not that everybody won.',
+      'Players tied for first split the win bonus, and the standings show shared places as T1.']},
+    {date: '2026-12-22', version: '2.167.1', title: 'Game tabs: all of them now fit on smaller laptops', kind: 'fix',
+     items: [
+      'All the game tabs show without scrolling on smaller laptop screens.',
+      'The public Games page uses each game\'s current name.',
+      'The Back Room fits the smallest phones without sliding sideways.',
+      'Favorites has its star back in Edit layout, and the puzzle count is right.']},
+    {date: '2026-12-22', version: '2.167', title: 'Slipstream: Grand Prix weekends, a championship and pit stops', kind: 'feature',
+     cover: 'Championship mode added!', tags: ['Slipstream'], items: [
+      'Grand Prix weekend: two qualifying laps on an empty track set your place on the grid, then you race for the win.',
+      'Championship: 5, 10 or all 26 circuits, points for the top ten, driver and team tables, and a champion at the end. It saves after every race.',
+      'Races of 10 laps or more bring soft, medium and hard tyres that wear out, and one pit stop in a real pit lane. Bots have their own plans.',
+      'Move before the lights go out and it costs you 5 seconds. Blue and yellow flags warn you about faster and slower cars.',
+      'New driving help: a racing line that turns red where to brake, brake help and steering help. Find the switches in the menu and on the pause screen.']},
+    {date: '2026-12-22', version: '2.166', title: 'Boostball: training, a season and a tutorial', kind: 'feature',
+     cover: 'Training and seasons!', tags: ['Boostball'], items: [
+      'Training: 60 shots across striker, goalkeeper, aerial and wall drills, on three levels. Every try is fired the same way, reset is instant and your best score is kept.',
+      'Season: take your own club through a six-club league, then semi-finals and a final. The bots get better every round, and there are three leagues to win.',
+      'New to it? The tutorial teaches driving, boosting, flips, ball cam and your first aerial in seven quick steps, using your own controls.',
+      'Matches against bots now last five minutes (or pick two or three), and a tie waits for the ball to land before overtime kicks off.',
+      'Playing with a controller: it now works the menus, unpauses with Start, sends quick chats with the D-pad, and the scoreboard no longer gets stuck.',
+      'Runs lighter: cars and boost pads take far less work to draw, with the same look.']},
+    {date: '2026-12-22', version: '2.165', title: 'Rimshot: play to 11, step-backs, fouls and a Street Tour', kind: 'feature',
+     cover: 'New Street Tour mode', tags: ['Rimshot'], items: [
+      'Play to 11, 15 or 21 instead of the clock, and win by two. 1s and 2s and Make it, take it are there if you want them.',
+      'The Street Tour: twelve stops, six courts, a tougher baller at every one, and a bonus star to earn at each.',
+      'Two new moves on the keys you already use: dash away from a close defender for a step-back, or fake on the move for a hesitation.',
+      'Swipe at a shooter and he gets a free throw on the shot meter. Don\'t like it? Turn Fouls off.',
+      'Every jump shot now tells you what to fix: hold it longer, or let go sooner. Tips name the key you need while you learn.',
+      'Fairer calls: only the rim resets the shot clock, a ball past the baseline is out, and an airball is no longer goaltending.']},
+    {date: '2026-12-22', version: '2.164', title: 'Putt Putt: a back nine makes it eighteen', kind: 'feature',
+     cover: 'Nine new holes!', tags: ['Putt Putt'], items: [
+      'Nine new holes: putt through a windmill, ride the pipes, cross the Toll Bridge and bank round corners off slanted rails.',
+      'Play the front nine, the back nine or all eighteen, each with its own best card. Your old best is still there.',
+      'A new aim line shows where your putt goes until its first bounce, and a flag on the power bar marks the pace that reaches the cup. Turn it off any time.',
+      'Pass and play: 2 to 4 players on one device, one shared card.',
+      'Water costs a stroke, but now your ball drops where it went in. Playing solo or on one device, six putts is the limit, then you score 7.',
+      'Hole in one? You get a proper celebration. Your best on every hole is on the scorecard now too.',
+      'Hold Space to putt from the keyboard, or plug in a controller.',
+      'Fixed: a ball that crept into a loop could hang there for good.']},
+    {date: '2026-12-22', version: '2.163', title: 'Blitzline: eleven a side, four quarters and a full playbook', kind: 'feature',
+     cover: 'Full football rules!', tags: ['Blitzline'], items: [
+      'Eleven players a side and four quarters on a real clock, with timeouts, a two-minute warning, halftime and overtime.',
+      'Win the coin toss, then run back kickoffs and punts, or wave for a fair catch.',
+      '21 plays from five formations and eight defenses. Not sure? One key takes the coach\'s pick.',
+      'Tap for a lob, hold for a bullet, or throw it away. Then spin, stiff-arm, truck or dive for the line.',
+      'Kick the extra point or go for two, chase down fumbles, and watch for flags (you can turn penalties off).',
+      'Plays with a gamepad too.']},
+    {date: '2026-12-22', version: '2.162', title: 'Pitchside: offside, cards, set pieces and squads', kind: 'feature',
+     cover: 'Offside, cards, penalties', tags: ['Pitchside'], items: [
+      'Offside with a flag and a line on the grass, fouls, advantage, yellow and red cards, and stoppage time.',
+      'Bend free kicks over the wall, take penalties, and dive to save theirs.',
+      'Cup matches go to extra time and a penalty shoot-out.',
+      'Pick from five formations, set your approach, and make five changes from a bench of rated players.',
+      'New moves: curled and chipped shots, driven passes, one-twos, first-time shots, step-overs and jockeying.',
+      'Goal replays, match statistics and controller support. Offside, fouls and replays can be switched off.']},
+    {date: '2026-12-22', version: '2.161', title: 'Fastbreak: five on five, with real rules', kind: 'feature',
+     cover: 'Five on five is here', tags: ['Fastbreak'], items: [
+      'Play five on five with a point guard, wings and big men, or keep it loose in three on three.',
+      'Every team has eight players with their own strengths, and the bench comes in when legs get tired.',
+      'Tip-offs, fouls, free throws, the bonus, timeouts and pro-size lines. Rather just play? Turn fouls off.',
+      'A new shot meter: let go in the green and it drops unless it gets blocked. Guarded, far out or tired, the green gets smaller.',
+      'Crossovers, spins, step-backs, euro steps, floaters, post-ups and alley-oops, all from one move button and one lob button.',
+      'Call a teammate over for a screen, tap a teammate to pass to him, and switch your defense to a zone or a full-court press.',
+      'A full box score at the end, and controllers work.']},
     {date: '2026-12-22', version: '2.160', title: 'Sandspike: play doubles with a partner', kind: 'feature',
      cover: '2v2 doubles added!', tags: ['Sandspike'], items: [
       'Doubles: you and a computer partner against two bots. They set for you, call the ball and cover the job you leave.',

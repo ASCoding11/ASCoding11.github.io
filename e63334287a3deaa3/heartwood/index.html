@@ -254,6 +254,12 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 #woodKey span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 #woodKey i{display:inline-block;width:12px;height:12px;border-radius:4px;border:2px solid var(--ink)}
 
+/* today's jobs (../tycoon-jobs.js): the last line of the goal pill, and the card */
+#hud,#jobs{--tj-ink:var(--ink);--tj-dim:var(--ink-2);--tj-hi:var(--leaf-2);--tj-line:#cfdaea;--tj-row:#f3f7fd;--tj-font:var(--f-b)}
+#jobLn{width:100%;margin-top:2px;padding:3px 2px 1px;border-top:2px dashed #cfdaea;border-radius:0;background:none;touch-action:none}
+#jobs .tj-go{font-family:var(--f-d);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+@media (min-width:721px) and (min-height:521px){body.jobln #toasts{top:calc(176px + var(--st))}}
+
 /* phones */
 @media (max-width:720px),(max-height:520px){
   #goal{width:max-content;max-width:min(400px,calc(100vw - 20px));min-width:0;top:auto;bottom:calc(12px + var(--sb));padding:5px 12px 6px}
@@ -317,7 +323,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
       <button class="lgChip" id="lgChip" type="button" hidden title="Legacy" aria-label="Legacy" data-no-ad-refresh data-noi18n><span aria-hidden="true">💜</span><span id="lgChipT"></span></button>
       <div id="boosts" data-noi18n></div>
     </div>
-    <div class="chunk" id="goal" data-noi18n><div id="gTop"><span id="gIco"></span><span id="gTxt"></span></div><div id="gBar"><i></i></div><small id="gSub"></small><small id="gThen" hidden></small><small id="gOrd" hidden></small></div>
+    <div class="chunk" id="goal" data-noi18n><div id="gTop"><span id="gIco"></span><span id="gTxt"></span></div><div id="gBar"><i></i></div><small id="gSub"></small><small id="gThen" hidden></small><small id="gOrd" hidden></small><button id="jobLn" class="tj-line" type="button" title="Today's jobs (J)" data-no-ad-refresh hidden></button></div>
     <div id="hTR">
       <button class="rb gem" id="bShop" data-tycoon-shop hidden type="button" title="Shop" aria-label="Shop" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/></svg></button>
       <button class="rb crewb" id="bCrew" type="button" hidden title="Crew (C)" aria-label="Crew" data-no-ad-refresh><span aria-hidden="true">👷</span><small id="crewN" hidden data-noi18n></small></button>
@@ -369,6 +375,13 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
     </div>
   </div>
 
+  <div class="overlay" id="jobs" hidden>
+    <div class="card">
+      <div class="head"><h2>Today's jobs</h2><button class="btn" id="jbClose" type="button">Close</button></div>
+      <div id="jbBody" data-noi18n></div>
+    </div>
+  </div>
+
   <div class="overlay" id="legacy" hidden>
     <div class="card">
       <div class="head"><h2>Legacy</h2><button class="btn" id="lgClose" type="button">Close</button></div>
@@ -382,6 +395,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
   <div class="overlay" id="settings" hidden>
     <div class="card">
       <div class="head"><h2>Settings</h2><button class="btn" id="sClose" type="button">Done</button></div>
+      <div class="set" id="sJobRow" hidden><span>Today's jobs</span><button class="btn" id="sJobs" type="button">Open</button></div>
       <div class="set"><span>Graphics</span><div class="seg" id="sQ"><button type="button" data-q="low">Low</button><button type="button" data-q="medium">Medium</button><button type="button" data-q="high">High</button></div></div>
       <div class="set"><span>Sound</span><div class="seg" id="sSnd"><button type="button" data-s="1">On</button><button type="button" data-s="0">Off</button></div></div>
       <label class="set"><span>Sound effects</span><input id="sSfx" type="range" min="0" max="1" step="0.05"></label>
@@ -406,6 +420,8 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 <script src="../tycoon-shop.js"></script>
 <script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
+<script src="../tycoon-jobs.js"></script>
+<script src="js/jobs.js"></script>
 <script src="js/core.js"></script>
 <script src="js/craft.js"></script>
 <script src="js/models.js"></script>

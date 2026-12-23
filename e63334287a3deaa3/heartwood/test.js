@@ -6,6 +6,7 @@ const assert = require('assert');
 const T = require('../tycoon.js');
 const make = require('./js/core.js');
 const D = require('./js/data.js');
+require('../tycoon-jobs.js').now = () => new Date(2026, 11, 20, 12).getTime();   // today's jobs change with the date; a test must not
 
 let passed = 0, failed = 0;
 function test(name, fn) {
@@ -56,6 +57,36 @@ function bot(c, secs, onEv) {
     c.ev.length = 0;
   }
 }
+
+// the test player's hands for today's jobs: one step (where to walk) towards job j, on the same feet as the bot
+function hands(c, j) {
+  const P = c.S.p, d = c.jobs.def(j.i), cap = c.stackCap(), n = k => P.stack.filter(x => x[0] === k).length, h = c._h = c._h || {};
+  const go = (x, z, stop) => { const w = steer(c, P.x, P.z, x, z), far = w[0] !== x || w[1] !== z, dx = w[0] - P.x, dz = w[1] - P.z, m = Math.hypot(dx, dz); if (!far && m <= (stop || 0.5)) return { mx: 0, mz: 0 }; const k = !far && m < 1 ? 1 : 1 / (m || 1); return { mx: dx * k, mz: dz * k }; };
+  const at = p => go(p[0], p[1]), saw = D.STATIONS.saw, shop = D.STATIONS.shop, sell = D.MARKET.sell, need = k => !(j.s && j.s[k] >= (d.per || 1));
+  if (h.job !== j.i) { h.job = j.i; h.to = ''; }
+  if (j.i === 'race') {   // round the ring of areas, one tree in each
+    const ring = ['meadow', 'hills', 'ember', 'redwoods', 'frost', 'forest'].filter(a => D.TREES.some((t, i) => t.a === a && c.treeOn(i) && Math.ceil(D.SPECIES[t.sp].hp / c.dmg()) * c.swingTime() <= 6)); if (h.k == null || !h.ring) { h.k = 0; h.ring = 1; }
+    if (n('log') > cap - 7 || h.drop) { h.drop = n('log') > 0; h.k = 0; h.at = null; return at(saw.in); }
+    if (h.at != null && c.S.trees[h.at].st !== 0) { if (h.mine === h.at) h.k = (h.k + 1) % ring.length; h.at = null; }
+    if (h.at == null) { let bd = 1e9; D.TREES.forEach((t, i) => { if (t.a !== ring[h.k] || !c.treeOn(i) || c.S.trees[i].st !== 0) return; const m = Math.hypot(t.x - P.x, t.z - P.z) / c.moveSpeed() + Math.ceil(D.SPECIES[t.sp].hp / c.dmg()) * c.swingTime(); if (m < bd) { bd = m; h.at = i; } }); if (h.at == null) return { mx: 0, mz: 0 }; }
+    const t = D.TREES[h.at], dx = P.x - t.x, dz = P.z - t.z, m = Math.hypot(dx, dz) || 1, r = D.SPECIES[t.sp].r + 0.7; return go(t.x + dx / m * r, t.z + dz / m * r, 0.3);
+  }
+  if (/plank|own|serve/.test(d.on)) {   // fetch, then carry; whatever else is in the arms goes where it belongs first
+    const kind = j.i === 'furn' || (j.i !== 'planks' && c.stOpen('shop')) ? 'furn' : 'plank', from = kind === 'furn' ? shop : saw, to = d.on === 'plank' ? shop.in : sell;
+    if (h.to === 'to' && !n(kind)) h.to = ''; if (n('log')) return at(saw.in); if (n('plank') && kind === 'furn') return at(shop.in); if (n('furn') && d.on === 'plank') return at(sell);
+    if (n(kind) >= Math.min(cap, 24)) h.to = 'to'; else if (n(kind) && !c.S.sts[from === shop ? 'shop' : 'saw'].out.length) { h.w = (h.w || 0) + 0.1; if (h.w > 6) { h.w = 0; h.to = 'to'; } }
+    return at(h.to ? to : from.out);
+  }
+  if (n('plank')) return c.stOpen('shop') ? at(shop.in) : at(sell); if (n('furn')) return at(sell);
+  if (h.to && !n('log')) h.to = ''; if (P.stack.length >= cap || (/^logs/.test(j.i) && n('log') >= j.g - j.n)) h.to = 'saw'; if (h.to) return at(saw.in);
+  let best = null, bd = 1e9; const free = sp => Math.ceil(D.SPECIES[sp].hp / c.dmg()) * c.swingTime();
+  D.TREES.forEach((t, i) => { const tr = c.S.trees[i]; if (!c.treeOn(i) || free(t.sp) > 12) return; if (j.a && t.sp !== j.a) return; if (j.i === 'kinds' && !need(t.sp)) return; if (j.i === 'tour' && !need(t.a)) return;
+    const logs = tr.st === 1 && tr.left > 0 && tr.t <= 0; if (tr.st !== 0 && !logs) return; const m = Math.hypot(t.x - P.x, t.z - P.z) / c.moveSpeed() + (d.g === 'haul' ? (logs ? 0 : free(t.sp)) : logs ? 3 : 0); if (m < bd) { bd = m; best = t; } });
+  if (!best) return { mx: 0, mz: 0 };
+  const dx = P.x - best.x, dz = P.z - best.z, m = Math.hypot(dx, dz) || 1, r = D.SPECIES[best.sp].r + 0.7; return go(best.x + dx / m * r, best.z + dz / m * r, 0.3);
+}
+
+function doJob(c, j, secs) { let t = 0; while (t < secs && !j.d) { c.step(0.1, hands(c, j)); c.ev.forEach(e => { if (e.e === 'fell' && e.by === -1) c._h.mine = e.tree; }); c.ev.length = 0; t += 0.1; } return t; }
 
 // ---------------------------------------------------------------- the map
 test('the map: pads, zones and trees sit where they can be reached and do not overlap', () => {
@@ -964,6 +995,42 @@ test('helpers find their way round the buildings and never stand inside one', ()
   assert.ok(inside / steps < 0.01, 'helper-steps spent inside a building: ' + inside + ' of ' + steps);
   assert.ok(c.S.stats.served > 10 && c.S.cash + c.S.counter > 0, 'and the camp still sells: ' + c.S.stats.served);
 });
+
+// ---------------------------------------------------------------- today's jobs (js/jobs.js, ../tycoon-jobs.js)
+{
+  const Daily = require('../tycoon-jobs.js'), ES = {}; new Function('window', 'BackRoomLang', require('fs').readFileSync(__dirname + '/es.js', 'utf8'))({ BackRoomLang: 1 }, { add: o => Object.assign(ES, o) });
+  const ok = (c, name) => test(name, () => assert.ok(c, name)), copy = o => JSON.parse(JSON.stringify(o)), load = o => { const c = fresh(); if (o) { c.load(copy(o)); c.ev.length = 0; } return c; };
+  const day = o => { o.jobs = { t: Daily.WAIT, d: 0, j: [], p: [], b: 0 }; return copy(o); }, NOON = new Date(2026, 11, 20, 12).getTime(), today = (o, ids) => { const c = load(o); c.jobs.now = () => NOON; c.jobs.only(ids); return c; };
+  // twenty minutes into a first camp, played by the bot; and a camp with everything in it but the last areas' best axe
+  const a = fresh(); bot(a, 1200); a.S.p.stack = []; put(a, 3, 1); const e0 = day(a.save());
+  const b = fresh(); b.S.stats.sold = 1; D.PADS.forEach(p => { b.S.pads[p.id] = { lv: Math.min(p.max || 1, 10), paid: 0 }; }); b.S.pads.axe.lv = 14; b.S.tut = 6; b.S.run = b.S.life = 1e12; b.S.seeds = 40; b.S.legacy = 40; b.S.playTime = 9e4; b.load(b.save()); run(b, 60); const l0 = day(b.save());
+  const took = require('../tycoon-jobs-test.js')({
+    ok, make: load, early: () => e0, late: () => l0, es: ES, step: (c, s) => run(c, s),
+    away: (c, s) => { c.touch(1.7e12); c.offline(1.7e12 + s * 1000); c.ev.length = 0; },
+    hands: (c, id) => { const j = c.jobs.today().find(x => x.i === id); return doJob(c, j, 900); },
+    coin: c => c.S.seeds, gain: c => c.legacyGain(), on: c => !!c.S.boosts.job && c.S.boosts.job.mult === 2 && c.S.boosts.job.t > c.jobs.mins * 50 });
+  console.log('jobs done by hand, seconds: ' + Object.keys(took).map(i => i + ' ' + Math.round(took[i])).join(', '));
+
+  test('jobs: the helpers fell, carry and serve while the same jobs are on, and none of it counts', () => {
+    const c = today(l0, ['fell', 'logs', 'serve']), n = {}; put(c, 3, 1);
+    for (let i = 0; i < 2400; i++) { c.step(0.1, null); c.ev.forEach(e => { const w = e.e === 'fell' ? e.by : e.e === 'drop' ? e.who : e.e === 'served' ? e.by : null; if (w !== null) n[e.e] = (n[e.e] || 0) + 1; }); c.ev.length = 0; }
+    assert.ok(n.fell > 20 && n.drop > 50 && n.served > 5, JSON.stringify(n)); assert.ok(c.jobs.today().every(j => j.n === 0), JSON.stringify(c.S.jobs.j));
+  });
+  test('jobs: standing at the counter while the shelf sells is not a hands-on sale; the same customers out of your arms are', () => {
+    const c = today(l0, ['serve', 'own', 'furn']); put(c, D.MARKET.sell[0], D.MARKET.sell[1]); c.S.p.stack = []; const n0 = c.S.stats.served; run(c, 60);
+    assert.ok(c.S.stats.served > n0 + 1, 'customers were served'); assert.ok(c.jobs.today().every(j => j.n === 0), JSON.stringify(c.S.jobs.j));
+    for (let i = 0; i < 1500; i++) { while (c.S.p.stack.length < 20) c.S.p.stack.push(['furn', 500]); put(c, D.MARKET.sell[0], D.MARKET.sell[1]); c.step(0.1, null); c.ev.length = 0; }
+    assert.ok(c.S.jobs.j.every(j => j.d || j.n > 0), JSON.stringify(c.S.jobs.j));
+  });
+  test('jobs: a new camp keeps today, what is done and the boosts, and asks for no more than before', () => {
+    const c = today(l0, ['planks', 'logsof', 'fell']), was = c.S.jobs.j.map(j => j.g); c.S.jobs.j[2].n = 1e9; c.jobs.look(); assert.ok(c.doLegacy()); run(c, 3);
+    const now = c.jobs.today(); assert.strictEqual(c.jobs.kept(), 1); assert.ok(now.length === 3 && now.some(j => j.i === 'fell' && j.d) && !now.some(j => j.i === 'planks'), JSON.stringify(now)); assert.ok(now.every(j => { const k = ['planks', 'logsof', 'fell'].indexOf(j.i); return k < 0 || j.g <= was[k]; }));
+  });
+  test('jobs: the page loads them before core.js, and has the line, the card and a way in from Settings', () => {
+    const h = require('fs').readFileSync(__dirname + '/index.html', 'utf8');
+    assert.ok(/<script src="\.\.\/tycoon-jobs\.js"><\/script>\s*<script src="js\/jobs\.js"><\/script>\s*<script src="js\/core\.js">/.test(h)); ['jobLn', 'jobs', 'jbBody', 'jbClose', 'sJobs'].forEach(i => assert.ok(h.includes('id="' + i + '"'), i));
+  });
+}
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

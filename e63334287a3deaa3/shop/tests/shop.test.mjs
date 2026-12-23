@@ -7,6 +7,7 @@
 import assert from 'node:assert/strict';
 import { CATALOG, DROPS, webhook, stripeSig, execFileSync, SHOP, HUB, FAKE_WH, env, fs, st, world, livePrice, apiCalls, ALICE, BOB, CAP, seed, bal, owns, open, openShop, shot, noOverlap, twoTap, run } from './harness.mjs';
 
+const CHEST = CATALOG.CHEST_PRICE;   // whole mangos
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 const SIZES = [['laptop', { width: 1366, height: 768 }], ['phone', { width: 390, height: 844 }]];
@@ -84,13 +85,13 @@ for (const [sz, vp] of SIZES) {
     // one tap only asks; the second opens it, and the server says what came out
     await page.click(OPEN1('draw')); await page.waitForTimeout(300); assert.equal(bal(ALICE), 2000, 'one tap opens nothing');
     await page.click(OPEN1('draw')); await page.waitForSelector('#reveal .card', { timeout: 8000 });
-    assert.equal(bal(ALICE), 2000 - 119); assert.equal(owns(ALICE).length, 1);
+    assert.equal(bal(ALICE), 2000 - CHEST); assert.equal(owns(ALICE).length, 1);
     assert.equal(await page.textContent('#reveal .cn'), await page.evaluate(id => window.BackRoomCosmetics.item(id).name, owns(ALICE)[0]));
     await shot(page, sz + '-reveal');
     await page.click('#reveal .done:not(.go):not([data-reroll])');
     // an accessory drop, a gift at the same price, rolled for Bob
     await twoTap(page, OPEN1('drop:acc')); await page.waitForSelector('#reveal .card', { timeout: 8000 }); await page.click('#reveal .done:not(.go):not([data-reroll])');
-    const after = bal(ALICE); assert.equal(after, 2000 - 119 - DROPS['drop:acc'].base);
+    const after = bal(ALICE); assert.equal(after, 2000 - CHEST - DROPS['drop:acc'].base);
     await giftTo(page, 'drop:acc'); await page.click('#gyes'); await page.waitForSelector('#giftdlg', { state: 'detached', timeout: 8000 });
     const HAT = DROPS['drop:acc'].base;
     assert.equal(bal(ALICE), after - HAT); assert.equal(owns(BOB).length, 1); assert.equal(owns(ALICE).length, 2);
@@ -137,7 +138,7 @@ for (const [sz, vp] of SIZES) {
     await openShop(page, {});
     const price = () => page.evaluate(d => window.BackRoomCosmetics.drop(d).price, D), M1 = await price();
     assert.ok(M1 > M0, 'the page shows the live price: ' + M1);
-    assert.equal(await page.evaluate(() => window.BackRoomCosmetics.drop('draw').price), 119);
+    assert.equal(await page.evaluate(() => window.BackRoomCosmetics.drop('draw').price), CHEST);
     // Raised again while the page is open: opening at the price the page showed is refused, and nothing is charged.
     await livePrice({ scale: 3 }, Date.now() - 1000);
     await twoTap(page, OPEN1(D));

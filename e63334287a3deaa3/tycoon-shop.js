@@ -5,8 +5,8 @@
  *             storage, better offline earnings, and one special per game.
  *   PRODUCTS  bought as often as wanted (a Roblox "developer product"): cash worth some minutes of the player's current
  *             income, and timed 2x boosts.
- * Prices are what Roblox tycoons charge for the same thing: each item's `rbx` is that price in Robux, turned into US
- * dollars (`usd`) at 400 Robux for $4.99 (Roblox's smallest regular pack in the app) times SCALE, and then into whole
+ * Prices are 40% below what Roblox tycoons charge for the same thing: each item's `rbx` is that price in Robux, turned into
+ * US dollars (`usd`) at 400 Robux for $4.99 (Roblox's smallest regular pack in the app) times SCALE (0.6), and then into whole
  * emeralds (`em`, from $0.99 up) or whole mangos (`mg`, below), at 7 emeralds (119 mangos) for $0.99, the smallest emerald
  * pack (wallet.js EMERALD_PACKS). Bigger cash products are better value on purpose. See shop/PRICING.md.
  * Every game also sells the same four SHARED passes: Extra Hands I, II and III (crew1-3: each adds one more helper of every
@@ -60,9 +60,9 @@
   if (window.TycoonShop) return;
 
   var MPE = 17;
-  // Robux to dollars: 400 Robux for $4.99. SCALE 1 is Roblox's own prices (the owners' rule since 17 Dec 2026; it was
-  // about 0.5 before), the same rule as PRICE_SCALE in cosmetics.js.
-  var ROBUX_USD = 4.99 / 400, SCALE = 1;
+  // Robux to dollars: 400 Robux for $4.99. SCALE 0.6 is 40% below Roblox's own prices (the owners' rule since 23 Dec
+  // 2026; it was 1 from 17 Dec), the same number as PRICE_SCALE in cosmetics.js.
+  var ROBUX_USD = 4.99 / 400, SCALE = 0.6;
   var GAMES = { heartwood: 'Idle Woodshop Tycoon', motherlode: 'Idle Mine Tycoon', gearhead: 'Idle Garage Tycoon' };
   // id: the perk name the game's core.setPerks() reads. ico: a key into ICONS below.
   var PASSES = {

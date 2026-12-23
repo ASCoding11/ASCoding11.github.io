@@ -38,7 +38,7 @@
  *                it charges for the same kind of thing, by slot and rarity, in that game's own currency (V-Bucks, Robux,
  *                Rocket League credits...) turned into dollars at its smallest pack, rounded to a store price and then
  *                to emeralds and mangos (itemPrice; 17 mangos = 1 emerald). The Back Room's own skins and accessories
- *                use the Roblox Avatar Shop. PRICE_SCALE (1) scales everything at once. Nothing is sold on its own: an item's
+ *                use the Roblox Avatar Shop. PRICE_SCALE (0.6: 40% off) scales everything at once. Nothing is sold on its own: an item's
  *                price is its list price, which sets what the drop it comes from costs (see Drops).
  *   Back end     shop/catalog/<game>.js: one file per game with items that are priced and on the server's list but not
  *                on sale yet (SOON_ITEMS), because no game draws them yet. No page loads those files yet; see addCatalog.
@@ -104,22 +104,23 @@
     return Math.max(1, Math.round(usd * 119 / 0.99));
   }
   // ---------------- Prices: the price book (17 Dec 2026) ----------------
-  // Every item is priced like the real game that inspired its game (the owners' rule since 17 Dec 2026: prices "similar to
-  // real games"; until then everything was about half of that, set by rarity alone). PRICEBOOK has one entry per game: the
+  // Every item is priced from the real game that inspired its game, then 40% cheaper (the owners' rule since 23 Dec 2026:
+  // this is a small site, not a big game; from 17 Dec it was the real game's own price). PRICEBOOK has one entry per game: the
   // real game it is compared with (like), the premium currency that game sells (bench, a key of BENCH) and, for each of its
   // slots, what that game charges for that kind of thing at our five rarities [common, uncommon, rare, epic, legendary], in
   // its own currency. A slot's list may end with another BENCH key, for that slot alone. 'locker' is the Back Room's own
   // skins (slot 'skin') and accessories (their slots); a game's '*' row is for any slot it doesn't list.
   //   real price  = amount × the currency's dollar rate at its smallest regular pack (BENCH: e.g. 800 V-Bucks for $8.99)
-  //   our price   = the nearest LADDER price to (real price × PRICE_SCALE), never below $0.49
+  //   our price   = the nearest LADDER price to (real price × PRICE_SCALE), never below $0.29
   //   in the shop = usdToMangos(our price): whole emeralds from $0.99 up, whole mangos below
-  // PRICE_SCALE 1 is real-game prices; 0.5 brings back the old half-price rule; every item follows it. The cheapest price
-  // is $0.49 (59 mangos) on purpose: a drop is priced from these too (see Drops), and a price of 0 would make it free.
+  // PRICE_SCALE 0.6 is 40% below real-game prices; 1 is their own prices; every item follows it (tycoon-shop.js's SCALE and
+  // CHEST_USD below are set to match). The cheapest price is $0.29 (35 mangos) on purpose: a drop is priced from these too
+  // (see Drops), and a price of 0 would make it free.
   // After changing anything here, run node e63334287a3deaa3/shop/tools/server-data.js and commit functions/_catalog.js
   // (the server only charges what that file lists). shop/PRICING.md has every table beside its benchmark. Games whose
   // items are still only on the back end bring their own rows in their catalogue file (shop/catalog/<game>.js, `prices`),
   // added here when the file is read.
-  var PRICE_SCALE = 1;
+  var PRICE_SCALE = 0.6;
   // Each real game's premium currency: n of it for usd dollars, its smallest regular pack (the list price; bigger packs
   // give more per dollar, as our own emerald packs do). Checked December 2026 (shop/PRICING.md has the sources).
   var BENCH = {
@@ -142,8 +143,9 @@
     mammoth: { name: 'Mammoth Coins (Brawlhalla)', n: 140, usd: 5.99 },
     golfgems: { name: 'Gems (Golf Clash)', n: 80, usd: 0.99 }
   };
-  // The prices we use, in dollars: the store prices real games use.
-  var LADDER = [0.49, 0.99, 1.49, 1.99, 2.49, 2.99, 3.49, 3.99, 4.49, 4.99, 5.99, 6.99, 7.99, 8.99, 9.99, 11.99, 12.99, 14.99,
+  // The prices we use, in dollars: the store prices real games use, and three below $0.99 that aren't $0.49, so the
+  // cheapest items come down with the rest.
+  var LADDER = [0.29, 0.39, 0.49, 0.59, 0.99, 1.49, 1.99, 2.49, 2.99, 3.49, 3.99, 4.49, 4.99, 5.99, 6.99, 7.99, 8.99, 9.99, 11.99, 12.99, 14.99,
     17.99, 19.99, 24.99, 29.99, 34.99, 39.99, 49.99];
   function snapUsd(usd) {
     var best = LADDER[0];
@@ -287,9 +289,9 @@
   // table show; game items and accessories have their own rows above).
   var PRICE_USD = {}, PRICE = {};
   Object.keys(RARITY_IX).forEach(function (r) { PRICE_USD[r] = priceUsd({ rarity: r }); PRICE[r] = usdToMangos(PRICE_USD[r]); });
-  var CHEST_USD = 0.99;
-  var CHEST_PRICE = usdToMangos(CHEST_USD);   // 119 mangos (7 emeralds) for one chest
-  var DUP_REFUND = Math.round(CHEST_PRICE * 40 / 100);   // 48 mangos: 40% of a chest, back for a skin already owned (other drops: their own refund, see Drops)
+  var CHEST_USD = 0.59;                       // 40% below the $0.99 it was until 23 Dec 2026, like everything else
+  var CHEST_PRICE = usdToMangos(CHEST_USD);   // 71 mangos (4 emeralds 3 mangos) for one chest
+  var DUP_REFUND = Math.round(CHEST_PRICE * 40 / 100);   // 28 mangos: 40% of a chest, back for a skin already owned (other drops: their own refund, see Drops)
   var SLOTS = ['hat', 'glasses', 'cape', 'trail', 'aura', 'pet'];
   var SLOT_NAMES = { hat: 'Hat', glasses: 'Glasses', cape: 'Cape', trail: 'Trail', aura: 'Aura', pet: 'Pet' };
   var SLOT_LETTER = { skin: 's', hat: 'h', glasses: 'g', cape: 'c', trail: 't', aura: 'a', pet: 'p' };

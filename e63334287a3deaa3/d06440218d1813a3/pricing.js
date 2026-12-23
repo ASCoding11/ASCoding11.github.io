@@ -317,7 +317,7 @@
     // Scale
     var scaleIn, scaleOut, scaleReset;
     function drawScale() {
-      var c = card('Scale', 'Every price worked out from the price book is multiplied by this, then rounded to the nearest store price ($0.49 to $49.99). '
+      var c = card('Scale', 'Every price worked out from the price book is multiplied by this, then rounded to the nearest store price ($0.29 to $49.99). '
         + '1 is the real games’ prices. Items and products with a price of their own, and the tycoon prices, don’t follow it.');
       var f = el('div', 'filters'), lab = el('label', null, 'Scale');
       scaleIn = box('Scale', String(D.scale != null ? D.scale : M.C.PRICE_SCALE), 'pz-scale'); scaleIn.id = 'pzScale';

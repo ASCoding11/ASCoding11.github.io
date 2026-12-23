@@ -65,8 +65,6 @@
 
   var CSS =
     '.br-games .gs-new{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}' +
-    // nine tabs: a little less room around each name on mid-size screens, so the bar still fits without scrolling
-    '@media (min-width:561px) and (max-width:960px){.br-games .gs-nav:has(.gs-new) .gs-nb{padding:0 7px;gap:5px}}' +
     '.gs-new .new-empty{margin:0;padding:22px 18px;border:1px dashed var(--ink-3);border-radius:18px;color:var(--ink-2);font-size:15px;line-height:1.45;text-align:center}' +
     '.gs-new .new-empty[hidden]{display:none}' +
     // the search looks through the game types themselves, so the copies here stay out of it
