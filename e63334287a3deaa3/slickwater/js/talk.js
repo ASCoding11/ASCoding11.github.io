@@ -203,9 +203,9 @@
 
   // ------------------------------------------------------------------ voices
   function lang() { return window.BackRoomLang && BackRoomLang.get && BackRoomLang.get() === 'es' ? 'es' : 'en'; }
-  // A mission's lines are one mp3 of frames that are all alike (voice.py: 32 kbit/s, 24 kHz: 96 bytes for 24 ms, and no header), kept as it came, 1 to 2 MB. Each line is
+  // A mission's lines are one mp3 of frames that are all alike (voice.py: 24 kbit/s, 24 kHz: 72 bytes for 24 ms, and no header), kept as it came, 1 to 2 MB. Each line is
   // cut out and unpacked when it is said: unpacked whole, a mission would be 90 MB.
-  var FB = 96, FT = 0.024, LATE = 1105 / 24000;
+  var FB = 72, FT = 0.024, LATE = 1105 / 24000;
   T.ready = function (mission) {
     var g = lang(), id = g + '/' + mission; if (T.bufs[id]) return T.bufs[id].p;
     var rec = T.bufs[id] = { b: null }, base = 'assets/story/voice/', list = T.voices[g] || (T.voices[g] = fetch(base + g + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }));

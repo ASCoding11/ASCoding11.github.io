@@ -229,9 +229,9 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   };
   // somebody on a chair: `at` is where the feet are, facing away from the seat (js/motion.js, 'sit')
   K.sitting = function (mm, id, at, look) {
-    at = K.at(at); var e = K.person(mm, id, at, look); if (!e) return null; e.seat = { x: at.x, z: at.z, yaw: at.yaw || 0 }; keep(e); if (e.actor && e.actor.act) e.actor.act('sit', { fade: 0 }); return e;
+    at = K.at(at); var e = K.person(mm, id, at, look); if (!e) return null; e.seat = { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }; keep(e); if (e.actor && e.actor.act) e.actor.act('sit', { fade: 0 }); return e;
   };
-  function keep(e) { var s = e.seat; if (s && e.state !== 'flee') { e.pos.x = s.x; e.pos.z = s.z; e.yaw = s.yaw; } }   // (js/ai.js turns people who have nothing to do, and pushes them off what is solid)
+  function keep(e) { var s = e.seat; if (s && e.state !== 'flee') { e.pos.x = s.x; e.pos.z = s.z; e.yaw = s.yaw; if (s.y != null && Math.abs(e.pos.y - s.y) < 0.3) e.pos.y = s.y; } }   // (js/ai.js turns people who have nothing to do, and pushes them off what is solid)
   function seats(mm) { for (var k in mm.men) if (mm.men[k].seat) keep(mm.men[k]); }
   K.guard = function (mm, id, at, o) {
     var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z, yaw: at.yaw || 0 }; if (at.room) e.inAt = at; } return e;
@@ -243,10 +243,15 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   function strayed(m) { var q = m.post, h = here(); return !!q && Math.hypot(m.pos.x - q.x, m.pos.z - q.z) > 40 && Math.hypot(m.pos.x - h.x, m.pos.z - h.z) > 35; }   // (run off after somebody: nobody has to go and look for them)
   K.up = function (mm, pre, by, r) { var n = 0, m; by = by && (by.pos || by); for (var k in mm.men) if (k.indexOf(pre) === 0 && (m = mm.men[k]) && m.alive && !m.ko && !strayed(m) && (!by || Math.hypot(m.pos.x - by.x, m.pos.z - by.z) < r)) n++; return n; };
   K.gone = function (mm, id) { var e = mm.men[id]; if (!e) return; delete mm.men[id]; if (T.as[id] === e) delete T.as[id]; e.alive = false; ['ents', 'guards', 'civilians'].forEach(function (k) { var L = G[k]; if (L) { var i = L.indexOf(e); if (i >= 0) L.splice(i, 1); } }); if (e.actor && e.actor.dispose) e.actor.dispose(); };
+  // a free place near somebody, behind them if there is one: never on the other side of a wall
+  function back(p, W) {
+    for (var d = 3; d > 0.9; d -= 1) for (var i = 0; i < 7; i++) { var a = p.yaw + Math.PI + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.9, x = p.pos.x + Math.sin(a) * d, z = p.pos.z + Math.cos(a) * d; if (!W || !W.blocked || !W.blocked(x, p.pos.y, z, 0.35, 1.7) && W.los(p.pos.x, p.pos.y + 1.2, p.pos.z, x, p.pos.y + 1.2, z)) return { x: x, z: z }; }
+    return { x: p.pos.x, z: p.pos.z };
+  }
   // somebody who comes along on foot, `gap` metres behind: walks, or runs when you do; left far behind, turns up again behind your back
   K.along = function (mm, id, dt, gap) {
     var m = mm.men[id], p = G.player, W = RP.W; if (!m || car() || K.going) return; gap = gap || 2.4; var dx = p.pos.x - m.pos.x, dz = p.pos.z - m.pos.z, r = Math.hypot(dx, dz);
-    if (r > 32) { m.pos.x = p.pos.x - Math.sin(p.yaw) * 3; m.pos.z = p.pos.z - Math.cos(p.yaw) * 3; if (W && W.ground) m.pos.y = W.ground(m.pos.x, m.pos.z, p.pos.y + 1).y; m.path = null; return; }
+    if (r > 32) { var b = back(p, W); m.pos.x = b.x; m.pos.z = b.z; if (W && W.ground) m.pos.y = W.ground(m.pos.x, m.pos.z, p.pos.y + 1).y; m.path = null; return; }
     if (!RP.AI.stepCivs || !W || !W.path) { if (r > gap) { var s = Math.min(6, r - gap + 1) * dt; m.pos.x += dx / r * s; m.pos.z += dz / r * s; } return; }
     m.lagT = (m.lagT || 0) - dt; m.wait = 9; m.pace = r > 7 ? 5.6 : r > gap + 1.4 ? 3.6 : 1.7; if (r < gap) { m.path = null; if (r > 0.3) m.yaw += wrap(Math.atan2(dx, dz) - m.yaw) * Math.min(1, dt * 4); return; }
     if (m.lagT <= 0) { m.lagT = 0.35; var P = p.pos.y > 90 ? null : W.path(m.pos.x, m.pos.z, p.pos.x, p.pos.z, 2500, m.pos.y); m.path = P && P.length > 1 ? P : [{ x: p.pos.x, z: p.pos.z }]; m.pathI = P && P.length > 1 && !P.snapped ? 1 : 0; m.stuckT = 0; }

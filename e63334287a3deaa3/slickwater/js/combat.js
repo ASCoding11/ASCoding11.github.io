@@ -58,13 +58,16 @@
   var _wh = {};     // (W.ray gives back the same object every time, and the dust asks it whether the sun gets there: keep our own copy)
   var _on = new T.Vector3();
   function now2(g) { var t = RP.G.time, n = t - (g._trT == null ? -9 : g._trT) > 0.3 ? 0 : g._trN + 1; g._trT = t; g._trN = n; return n; }   // which round of the burst this is
+  // what a round meets. Where a room's window has been shot out it goes on through the frame
+  var _past = [], PASS = { skip: function (b) { return b.thru || _past.indexOf(b) >= 0; } };
+  function flight(o, d, maxT) { var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT, W.SHOT); if (!h || !h.box || !h.box.room || !RP.Scars) return h; _past.length = 0; while (h && h.box && h.box.room && _past.length < 6 && RP.Scars.open(h, d)) { _past.push(h.box); h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT, PASS); } return h; }
   C.fire = function (shooter, origin, dir, def, opts) {
     opts = opts || {};
     var pellets = def.pellets || 1, last = null, tan = Math.tan((opts.spread || 0) * D2R), maxT = def.reach || (def.range ? def.range[1] * 2.2 : 300), fall = 0, ents = RP.G.ents;
     _u.crossVectors(dir, Math.abs(dir.y) < 0.95 ? UPY : UPX).normalize(); _v.crossVectors(_u, dir);
     for (var p = 0; p < pellets; p++) {
       _bd.copy(dir); if (tan > 0) { var a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * tan; _bd.addScaledVector(_u, Math.cos(a) * r).addScaledVector(_v, Math.sin(a) * r).normalize(); }
-      var wh = W.ray(origin.x, origin.y, origin.z, _bd.x, _bd.y, _bd.z, maxT, W.SHOT), eh = C.hitEnts(origin, _bd, wh ? wh.t : maxT, shooter);
+      var wh = flight(origin, _bd, maxT), eh = C.hitEnts(origin, _bd, wh ? wh.t : maxT, shooter);
       if (eh) {
         var on = shooter.team === 'player' && !def.taser && (def.cat === 'rifle' || def.cat === 'sniper'); if (on) wh = wh ? Object.assign(_wh, wh) : null;   // (hurting somebody may cast a ray of its own)
         _end.copy(eh.point); fall = def.range ? M.clamp((eh.t - def.range[0]) / Math.max(1, def.range[1] - def.range[0]), 0, 1) : 0; var d = _bd.clone();   // (kept by whoever is hit)
