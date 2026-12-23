@@ -384,20 +384,21 @@
  {
   "slug": "fairwild",
   "folder": "fairwild",
-  "name": "Fairwild",
+  "name": "Golf Tour",
   "cat": "Sports",
   "players": "1",
-  "tag": "Full-length golf on three original 18-hole courses.",
-  "about": "Fairwild is a full-length golf game, not mini golf. You carry a 14-club bag and play real par 3, 4 and 5 holes on three original 18-hole courses, all par 72: Saltmere Links on the windy coast, Pinecrown in the mountains where the ball flies further, and Redrock Canyon in the desert. Doglegs, water, creeks and bunkers make every hole a decision.",
+  "tag": "Full-length golf on five original 18-hole courses, with tournaments and match play.",
+  "about": "Golf Tour is a full-length golf game, not mini golf. You carry a 14-club bag and play real par 3, 4 and 5 holes on five original 18-hole courses, all par 72: Saltmere Links on the windy coast, Pinecrown in the mountains where the ball flies further, Redrock Canyon in the desert, Gullcrest Bluffs on the sea cliffs and Peachwood Glen among tall pines. Play stroke play, Stableford or match play, or enter a tournament against 39 computer golfers with a live leaderboard, a cut and sudden death. Doglegs, water, creeks and bunkers make every hole a decision.",
   "how": [
-   "Pick a club for the distance, aim, and time your swing.",
+   "Pick a club for the distance, aim, and time your swing. Your caddie suggests all three.",
    "Allow for wind on the links and the thin air in the mountains.",
    "Get on the green and putt out in as few strokes as you can."
   ],
-  "controls": "Mouse or touch to aim and swing; keys to change clubs, shown in the game.",
+  "controls": "Mouse, touch, keyboard or a controller; the keys are shown in the game.",
   "tips": [
    "Playing to the fat part of the fairway beats going for every pin.",
-   "Check the mini-map before a tee shot on a dogleg."
+   "Check the mini-map before a tee shot on a dogleg.",
+    "Hit a few balls on the practice ground to learn how far each club really carries."
   ]
  },
  {
