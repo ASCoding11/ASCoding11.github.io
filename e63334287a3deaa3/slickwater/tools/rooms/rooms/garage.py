@@ -48,11 +48,11 @@ def make():
     U = lambda x: 5.95 - x
     R.wall((5.95, .3), (-5.95, .3), 'paintbrick', CREAM, dado=dado, th=.3, holes=[(U(f0[1]), U(f0[0]), 0, 3.3), (U(f1[1]), U(f1[0]), 0, 2.2), (U(win[1]), U(win[0]), win[2], win[3], 'win')], back=('out:brickwall', '#86604f'), jamb=('brickwall', '#86604f'))
     R.wall((-W, .3), (-W, ZP), 'paintbrick', CREAM, dado=dado); R.wall((W, ZP), (W, .3), 'paintbrick', CREAM, dado=dado)
-    R.wall((-W, ZP + .15), (-W, ZB), 'plaster', '#c3c3b2', skirt=(.12, '#6d6455')); R.wall((-W, ZB), (XM - .06, ZB), 'plaster', '#c3c3b2', skirt=(.12, '#6d6455')); R.wall((XM + .06, ZB), (W, ZB), 'oldbrick', OLD, skirt=(.12, '#3b332c')); R.wall((W, ZB), (W, ZP + .15), 'oldbrick', OLD, skirt=(.12, '#3b332c'))
+    R.wall((-W, ZP + .15), (-W, ZB), 'paint', '#d3d2c4', skirt=(.12, '#6d6455')); R.wall((-W, ZB), (XM - .06, ZB), 'paint', '#d3d2c4', skirt=(.12, '#6d6455')); R.wall((XM + .06, ZB), (W, ZB), 'oldbrick', OLD, skirt=(.12, '#3b332c')); R.wall((W, ZB), (W, ZP + .15), 'oldbrick', OLD, skirt=(.12, '#3b332c'))
     od, bd = (1.75, 2.75), (-1.35, -.4); gl = [(3.05, 5.75), (5.85, 8.55)]; J = lambda x: x + W   # the partition, seen from the workshop: from -x to +x
     R.wall((-W, ZP), (W, ZP), 'paintbrick', CREAM, dado=dado, holes=[(J(bd[0]), J(bd[1]), 0, 2.12), (J(od[0]), J(od[1]), 0, 2.12)] + [(J(a), J(b), 1.0, 2.9, 'win') for a, b in gl], jamb=('paint', '#39443f'))
-    R.wall((W, ZP + .15), (XM + .06, ZP + .15), 'plaster', '#c6bda6', th=.004, solid=None, skirt=(.12, '#3b332c'), holes=[(W - b, W - a, 1.0, 2.9, 'nojamb') for a, b in gl] + [(W - od[1], W - od[0], 0, 2.12, 'nojamb')]); R.wall((XM - .06, ZP + .15), (-W, ZP + .15), 'plaster', '#c3c3b2', th=.004, solid=None, skirt=(.12, '#6d6455'), holes=[(XM - .06 - bd[1], XM - .06 - bd[0], 0, 2.12, 'nojamb')])
-    dm = (14.6, 15.55); R.wall((XM - .06, ZB), (XM - .06, ZP + .15), 'plaster', '#c3c3b2', th=.12, skirt=(.12, '#6d6455'), holes=[(ZB - dm[1], ZB - dm[0], 0, 2.12)], back=('plaster', '#c6bda6'), jamb=('paint', '#5a4a3a'))
+    R.wall((W, ZP + .15), (XM + .06, ZP + .15), 'plaster', '#c6bda6', th=.004, solid=None, skirt=(.12, '#3b332c'), holes=[(W - b, W - a, 1.0, 2.9, 'nojamb') for a, b in gl] + [(W - od[1], W - od[0], 0, 2.12, 'nojamb')]); R.wall((XM - .06, ZP + .15), (-W, ZP + .15), 'paint', '#d3d2c4', th=.004, solid=None, skirt=(.12, '#6d6455'), holes=[(XM - .06 - bd[1], XM - .06 - bd[0], 0, 2.12, 'nojamb')])
+    dm = (14.6, 15.55); R.wall((XM - .06, ZB), (XM - .06, ZP + .15), 'paint', '#d3d2c4', th=.12, skirt=(.12, '#6d6455'), holes=[(ZB - dm[1], ZB - dm[0], 0, 2.12)], back=('plaster', '#c6bda6'), jamb=('paint', '#5a4a3a'))
     R.poly([(-W, 0), (W, 0), (W, ZP + .07), (-W, ZP + .07)], 0, 'garagefloor', '#8d8a82'); R.poly([(XM, ZP + .07), (W, ZP + .07), (W, ZB), (XM, ZB)], 0, 'planks', '#7a5a3e'); R.poly([(-W, ZP + .07), (XM, ZP + .07), (XM, ZB), (-W, ZB)], 0, 'planks', '#86684c')
     R.poly([(-W, 0), (W, 0), (W, ZB), (-W, ZB)], H, 'plaster', '#cfcabc', up=False)
     R.box(3.45, -.02, .15, f0[1] - f0[0], .026, .3, 'steel', '#6b6b68', bevel=.004)
@@ -62,6 +62,7 @@ def make():
     sg = sign(1500, 130, '#22332d', [('PRICE & QUILL AUTO', 'AlfaSlabOne', '#e9c877', .52, .78)], seed=5); f = R.decal(sg, (3.4, 3.46, -.102), (-3.4, 3.46, -.102), (-3.4, 3.98, -.102), (3.4, 3.98, -.102), key='sign'); f.out = True
     for s, t in ((4.65, 'REPAIRS'), (-4.65, 'TYRES · BRAKES')): f = R.decal(sign(420, 100, '#22332d', [(t, 'Oswald', '#e8e0cc', .5, .6)], seed=6), (s + .95, 3.47, -.102), (s - .95, 3.47, -.102), (s - .95, 3.97, -.102), (s + .95, 3.97, -.102)); f.out = True
     R.box((win[0] + win[1]) / 2, 1.06, -.03, win[1] - win[0] + .16, .09, .16, 'out:concrete', '#9b958a', bevel=.01)
+    for x in (4.6, 2.6, .9, -.9, -2.6, -4.6): signlamp(R, x, 4.12, .6, -.1)
     # the steel window: five panes by three
     a, b, y0, y1 = win; n, m = 5, 3
     for i in range(n + 1): x = a + (b - a) * i / n; R.box(x, y0, .15, .05 if i in (0, n) else .03, y1 - y0, .05, 'paint', '#2a332f', bevel=.003); R.box(x, y0, .122, .05 if i in (0, n) else .03, y1 - y0, .006, 'out:paint', '#2a332f', bevel=0)
@@ -246,5 +247,5 @@ def make():
     for a_, b_ in (((-W, ZP + .15), (-W, ZB)), ((-W, ZB), (XM - .1, ZB)), ((XM + .06, ZB), (W, ZB)), ((W, ZB), (W, ZP + .15))): footdirt(R, a_, b_, .22)
     # ---- the places the game uses
     R.point('plan', cx, 0, cz - 1.05, 0, kind='plan'); R.point('bench', W - 1.15, 0, 5.2, PI / 2, kind='bench'); R.point('roller', 1.1, 1.25, .3, 0, kind='button'); R.point('light', .7, 1.3, .3, 0, kind='switch'); switch(R, .72, 1.3, .3, 0); switch(R, 3.0 - .08, 1.3, ZP + .16, 0); R.box(1.1, 1.16, .33, .1, .18, .06, 'paint', '#d9b33c', bevel=.008); R.cyl(1.1, 0, 0, .001, .001, 'paint') if False else [R.tube([(1.1, y, .355), (1.1, y, .372)], .02, 'plastic', c, n=12) for y, c in ((1.29, '#2f8a4a'), (1.21, '#b3261e'))]
-    for n_, x, z, q in (('odell', 7.6, 6.0, PI / 2), ('nell', 4.2, 12.6, 0), ('crew0', -3.4, 13.4, -2.6), ('crew1', -1.0, 12.9, 1.2), ('in', 0, 1.6, 0)): R.point(n_, x, 0, z, q, kind='stand')
+    for n_, x, z, q in (('odell', 7.6, 6.0, PI / 2), ('nell', 4.2, 12.6, 0), ('mara', 5.9, 7.6, -PI / 2), ('crew0', -3.4, 13.4, -2.6), ('crew1', -1.0, 12.9, 1.2), ('in', 0, 1.6, 0)): R.point(n_, x, 0, z, q, kind='stand')
     return R

@@ -1,8 +1,11 @@
 /*
  * Camera (RP.Cam): orbits freely round the player without turning them; pulls into a closer right-shoulder view when
  * aiming, widens with a little motion when sprinting, shifts to the open side in cover, goes to a scope view with the
- * sniper rifle, and V switches to first person. It never passes through walls (casts from the player's axis pull it
- * in and it keeps a margin from every wall); when that leaves it on top of the player, the player isn't drawn.
+ * sniper rifle, and V switches to first person (while aiming, V changes shoulder instead: C.swap). It never passes
+ * through walls: casts from the player's axis pull it in at once, feelers to both sides bring it in gently before a
+ * corner does, and it goes back out eased. With a wall at that shoulder it looks over the other one by itself. Backed
+ * against a wall it rises over the head; when that still leaves it on top of the player, the player isn't drawn.
+ * C.bump(k): a dip when landing. With a pad or by touch the view comes round behind you as you run.
  * Aim assist lives here too: Assisted Full (snap and follow), Assisted Partial (snap on aim, then free), Free Aim
  * Assisted (slows over targets), Free Aim (none). Flick the look input while locked to switch targets. Every assisted
  * mode also helps without aiming: while firing from the hip the view slows over a target and drifts onto it, and a
@@ -11,11 +14,12 @@
 (function () {
   'use strict';
   var T = THREE, M = RP.M, W = RP.W, TU = RP.TUNING;
-  var C = RP.Cam = { yaw: 0, pitch: -0.12, dist: TU.camDist, fov: TU.camFov, side: 1, shoulder: TU.camShoulder, h: TU.camHeight, fp: false, scoped: false, lock: null, kickP: 0, kickY: 0, shakeK: 0 };
+  var C = RP.Cam = { yaw: 0, pitch: -0.12, dist: TU.camDist, fov: TU.camFov, side: 1, shoulder: TU.camShoulder, h: TU.camHeight, scoped: false, lock: null, kickP: 0, kickY: 0, shakeK: 0, pref: 1, auto: 1, dip: 0 };
   var pivot = new T.Vector3(), want = new T.Vector3(), cur = new T.Vector3(), first = true;
   // what the camera stays clear of, and by how much: not see-through things (railings, glass), low things or thin
-  // posts (lamp posts and palm trunks pass through the view instead of throwing it forward)
-  var CAM_R = 0.22, CAST = { noWater: true, skip: function (b) { return b.see || b.y1 - b.y0 < 0.6 || Math.min(b.hx, b.hz) < 0.2; } };
+  // posts (lamp posts and tree trunks pass through the view instead of throwing it forward), nor the car you are in.
+  // (A house's wall is a box 24 cm thick and many metres long: only what is thin BOTH ways is a post)
+  var own = null, CAM_R = 0.22, CAST = { noWater: true, skip: function (b) { return b.see || b === own || b.y1 - b.y0 < 0.6 || Math.max(b.hx, b.hz) < 0.3; } };
   var _from = new T.Vector3(), _to = new T.Vector3(), _nb = [], _pl = { x: 0, z: 0 }, _pw = { x: 0, z: 0 };
   // move a point out of any box it is inside or within r of, by the shortest way (a side, the top, or down from under a ceiling)
   function pushOut(pos, r) {
@@ -27,7 +31,8 @@
         var ex = b.hx + r - Math.abs(_pl.x), ez = b.hz + r - Math.abs(_pl.z); if (ex <= 0 || ez <= 0) continue;
         var ey = W.topAt(b, M.clamp(_pl.z, -b.hz, b.hz)) + r - pos.y, eb = pos.y - (b.y0 - r); if (ey <= 0 || eb <= 0) continue;
         var m = Math.min(ex, ez, ey, eb); moved = true;
-        if (m === ey) pos.y += ey;
+        if (b.face && m === ez) { W.toWorldDir(b, 0, -(_pl.z + b.hz + r), _pw); pos.x += _pw.x; pos.z += _pw.z; }   // (a house front: always out to the street)
+        else if (m === ey) pos.y += ey;
         else if (m === eb) pos.y -= eb;
         else { if (m === ex) W.toWorldDir(b, (_pl.x < 0 ? -1 : 1) * ex, 0, _pw); else W.toWorldDir(b, 0, (_pl.z < 0 ? -1 : 1) * ez, _pw); pos.x += _pw.x; pos.z += _pw.z; }
       }
@@ -35,13 +40,18 @@
     }
   }
 
-  C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.lock = null; C.recP = C.recY = 0; C.kickP = C.kickY = 0; };
+  C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.auto = C.pref; C.side = C.pref; C.dip = 0; C.lock = null; C.recP = C.recY = 0; C.kickP = C.kickY = 0; };
   // recoil: the view climbs with each shot; 65 % of the climb is given back a moment after the last shot (so a burst
   // settles back near where it started), 35 % stays for the player to pull down
-  C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; C.recP = (C.recP || 0) + dp * 0.65; C.recY = (C.recY || 0) + dy * 0.65; C.recHold = 0.09; };
+  C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; C.recP = (C.recP || 0) + dp * 0.7; C.recY = (C.recY || 0) + dy * 0.7; C.recHold = 0.1; };
   C.shake = function (k) { if (RP.settings.camShake) C.shakeK = Math.min(1.5, C.shakeK + k); };
   // a shot pushes the view back a touch (degrees of field of view, gone in a tenth of a second): weight, not shake
   C.punch = function (deg) { C.fovK = Math.min(5, (C.fovK || 0) + deg); };
+
+  C.bump = function (k) { C.dip = Math.min(0.22, C.dip + k); };
+  C.swap = function () { C.pref = C.auto = -C.auto; };
+  // (V arrives here from main.js as "first person on or off"; with the sights up it means the other shoulder)
+  var fp = false; Object.defineProperty(C, 'fp', { get: function () { return fp; }, set: function (v) { var p = RP.G.player; if (p && p.aiming && !p.vehicle && !fp && v) C.swap(); else fp = !!v; } });
 
   C.aimRay = function () {
     var cam = RP.R.camera, dir = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion);
@@ -115,11 +125,14 @@
       else if (best && mode === 'freeAssist') C.snapT = { c: best.c, t: 0.12 };
     }
     C._wasAim = p.aiming;
+    C.flickT = Math.max(0, (C.flickT || 0) - dt);
+    // somebody has just gone down: a quick look to one side goes on to the nearest one there
+    if (C.flickT > 0 && !C.lock && p.aiming && mode !== 'freeAssist') { var fl = I.look.x / Math.max(dt, 1e-3); if (Math.abs(fl) > 5) { var fb = null, fd = 1.2; list.forEach(function (t) { if (Math.sign(t.sx) === Math.sign(fl) && Math.abs(t.sx) > 0.06 && Math.abs(t.sx) < fd) { fd = Math.abs(t.sx); fb = t; } }); if (fb) { C.lock = { g: fb.g, t: 0 }; C.flickT = 0; } } }
     if (C.snapT) { aimAt(C.snapT.c, 22, dt); C.snapT.t -= dt; if (C.snapT.t <= 0) C.snapT = null; }
     if (C.lock) {
       var g = C.lock.g, ok = g.alive && list.some(function (t) { return t.g === g; });
       if (!ok) { C.lock = null; return; }
-      C.lock.t += dt;
+      C.lock.t += dt; if (C.lock.t > 2.25) { C.lock = null; return; }   // it lets go by itself: aim again (or flick) for a new one
       // flick to switch: a quick look movement picks the next target on that side
       var flick = I.look.x / Math.max(dt, 1e-3);
       if (Math.abs(flick) > 6 && C.lock.t > 0.2) {
@@ -178,6 +191,13 @@
     return Math.min(f * 1.33, 2 * Math.atan(Math.tan(f * Math.PI / 360) * (4 / 3) / asp) * 180 / Math.PI);
   }
   C.narrowFov = narrowFov;
+  var FEEL = [0.3, -0.3, 0.6, -0.6];
+  // a wall close to this shoulder and room at the other: look over that one; back to the chosen one when there is room again
+  function room(sd) { var h = W.ray(cur.x, cur.y, cur.z, -Math.cos(C.yaw) * sd, 0, Math.sin(C.yaw) * sd, 1.5, CAST); return h ? h.t : 1.5; }
+  function shoulder(dt) {
+    var a = room(C.auto), want = C.auto; if (a < 0.7) { if (room(-C.auto) > a + 0.35) want = -C.auto; } else if (C.auto !== C.pref && room(C.pref) > 1.3) want = C.pref;
+    C._sideT = want === C.auto ? 0 : (C._sideT || 0) + dt; if (C._sideT > (want === C.pref ? 0.7 : 0.2)) { C.auto = want; C._sideT = 0; }
+  }
   C.update = function (dt, p) {
     var I = RP.In, d = RP.Player.def(p);
     // look
@@ -190,10 +210,15 @@
     if (!p.wheelOpen) { C.yaw -= I.look.x * aimSlow * fr; C.pitch -= I.look.y * aimSlow * fr; }
     // pulling down against the climb uses up what would have been given back
     if (C.recP > 0 && I.look.y > 0) C.recP = Math.max(0, C.recP - I.look.y * aimSlow * fr);
+    // a pad or a thumb is busy with moving: the view comes round behind you by itself, faster the faster you go (not
+    // when you run toward it), as soon as you leave the look alone for a moment
+    if (I.lastDevice !== 'kbm' && !p.aiming && !p.vehicle && p.hipT <= 0 && p.state === 'move' && p.speed > 1) {
+      C._still = Math.abs(I.look.x) + Math.abs(I.look.y) > 1e-4 ? 0 : (C._still || 0) + dt;
+      var off = M.wrap(p.yaw - C.yaw); if (C._still > 0.35 && Math.abs(off) < 2.3) { C.yaw += off * Math.min(1, dt * p.speed * 0.22); C.pitch = M.damp(C.pitch, -0.12, 0.5, dt); }
+    } else C._still = 0;
     assist(p, dt);
     // recoil kicks the view up; it recovers
-    C.pitch += C.kickP * Math.min(1, dt * 30); C.yaw += C.kickY * Math.min(1, dt * 30);
-    C.kickP *= Math.exp(-dt * 30); C.kickY *= Math.exp(-dt * 30);
+    var kk = 1 - Math.exp(-dt * 30), kp = C.kickP * kk, ky = C.kickY * kk; C.pitch += kp; C.yaw += ky; C.kickP -= kp; C.kickY -= ky;   // (adds up to the kick itself at any frame rate)
     if (C.recHold > 0) C.recHold -= dt;
     else if (C.recP || C.recY) { var rk = 1 - Math.exp(-dt * 6.5), rp = (C.recP || 0) * rk, ry = (C.recY || 0) * rk; C.pitch -= rp; C.yaw -= ry; C.recP -= rp; C.recY -= ry; if (Math.abs(C.recP) < 1e-5) C.recP = 0; if (Math.abs(C.recY) < 1e-5) C.recY = 0; }
     C.pitch = M.clamp(C.pitch, -1.35, 1.2);
@@ -210,12 +235,13 @@
     if (p.vehicle) {
       // chase view: further back and higher, wider with speed; swings in behind the car when the look is left alone
       var vs = Math.abs(p.vehicle.v) / p.vehicle.ty.top;
-      dist = (p.vehicle.ty.water ? 9 : 6.2) + vs * 1.6 - aim * 2.2; h = 1.55 + (p.vehicle.ty.water ? 0.9 : 0.35); sh = aim * 0.5; fov += vs * 9;
+      var vt = p.vehicle.ty; dist = (vt.water ? 9 : 3.3 + vt.len * 0.84) + vs * 1.6 - aim * 2.2; h = vt.water ? 2.45 : Math.max(1.75, vt.h + 0.46); sh = aim * 0.5; fov += vs * 9;
       C._idleLook = Math.abs(I.look.x) + Math.abs(I.look.y) > 1e-4 || p.aiming ? 0 : (C._idleLook || 0) + dt;
       if (C._idleLook > 1.1 && Math.abs(p.vehicle.v) > 2) { C.yaw = M.dampAngle(C.yaw, p.vehicle.yaw + (p.vehicle.v < -1 ? Math.PI : 0), 2.2, dt); C.pitch = M.damp(C.pitch, -0.16, 1.5, dt); }
     }
-    // shoulder side: in cover, the side the player faces; otherwise right
-    var side = cover ? (p.cover.side > 0 ? -1 : 1) : 1;
+    // shoulder side: in cover, the side the player faces; otherwise the one you chose, or the free one beside a wall
+    if (p.state !== 'dead' && !p.vehicle && !cover && !p.aiming) shoulder(dt);
+    var side = cover ? (p.cover.side > 0 ? -1 : 1) : C.auto;
     C.side = M.damp(C.side, side, 6, dt);
     // a narrow screen (a phone held upright) brings the shoulder in, so the player isn't at the edge of the view; less
     // when aiming, so the body stays clear of the crosshair
@@ -227,9 +253,15 @@
     var right = new T.Vector3(-Math.cos(C.yaw), 0, Math.sin(C.yaw));
     var tgtPos = p.state === 'ragdoll' || p.state === 'dead' ? p.actor.pelvis(new T.Vector3()) : (p.rpos || p.pos);   // where the player is drawn this frame
     pivot.set(tgtPos.x, (p.state === 'ragdoll' || p.state === 'dead' ? tgtPos.y - 0.6 : tgtPos.y) + C.h, tgtPos.z);
-    if (first) { cur.copy(pivot); first = false; C.shCut = 0; C.dCut = 0; C.tooClose = false; }
+    // hanging on a ledge he is right against it: look from a little further out, or the view starts inside the stone
+    if (p.state === 'climb' && p.trav) { var tk = 0.55 * M.clamp((p.trav.to.y - p.pos.y) / 0.8, 0, 1); pivot.x -= p.trav.n.x * tk; pivot.z -= p.trav.n.z * tk; }
+    if (first || cur.distanceToSquared(pivot) > 9) { cur.copy(pivot); first = false; C.shCut = 0; C.dCut = 0; C.tooClose = false; }
     // the pivot follows smoothly vertically (stairs), tightly horizontally
-    cur.x = pivot.x; cur.z = pivot.z; cur.y = M.damp(cur.y, pivot.y, 14, dt);
+    // and trails a hand's breadth or two behind a runner, which is what gives him weight; with the sights up it is exact
+    var lx = cur.x - pivot.x, lz = cur.z - pivot.z, lk = Math.exp(-dt * M.lerp(20, 60, aim)), ll = Math.hypot(lx, lz) * lk, lm = p.vehicle ? 0.9 : 0.4; if (ll > lm) lk *= lm / ll;
+    if (C.fp) lk = 0; lx *= lk; lz *= lk; ll = Math.hypot(lx, lz); if (ll > 0.02) { var lh = W.ray(pivot.x, cur.y, pivot.z, lx / ll, 0, lz / ll, ll + 0.15, CAST); if (lh) { lk = Math.max(0, lh.t - 0.15) / ll; lx *= lk; lz *= lk; } }   // (never round a corner from him)
+    cur.x = pivot.x + lx; cur.z = pivot.z + lz; cur.y = M.damp(cur.y, pivot.y, 14, dt);
+    C.dip *= Math.exp(-dt * 7); own = p.vehicle ? p.vehicle.box : null;
     if (C.fp || C.scoped) {
       // first person / scope: at the eyes
       var eye = p.actor.head(new T.Vector3()); eye.y += 0.08; eye.addScaledVector(new T.Vector3(Math.sin(C.yaw), 0, Math.cos(C.yaw)), 0.14);
@@ -258,9 +290,21 @@
       _to.subVectors(want, _from); var L = _to.length(); _to.divideScalar(L || 1);
       var hit = W.ray(_from.x, _from.y, _from.z, _to.x, _to.y, _to.z, L + CAM_R, CAST);
       cut = hit ? L - Math.max(0.05, hit.t - CAM_R) : 0;
-      C.dCut = cut > C.dCut ? cut : M.damp(C.dCut, cut, 7, dt);
+      // feelers 17 and 34 degrees to each side: what they meet brings the camera part of the way in before it has to be
+      var soft = 0; if (!p.aiming) for (var fi = 0; fi < 4; fi++) {
+        var fa = FEEL[fi], fc = Math.cos(fa), fs = Math.sin(fa), fh = W.ray(_from.x, _from.y, _from.z, _to.x * fc + _to.z * fs, _to.y, _to.z * fc - _to.x * fs, L, CAST);
+        if (fh) soft = Math.max(soft, (L - Math.max(0.6, fh.t - CAM_R)) * (fi < 2 ? 0.6 : 0.3));
+      }
+      if (soft > cut) cut = Math.max(cut, M.damp(Math.max(C.dCut, cut), soft, soft > C.dCut ? 5 : 3, dt));
+      C.dCut = cut > C.dCut ? cut : M.damp(C.dCut, cut, 5, dt);
       want.copy(_from).addScaledVector(_to, Math.max(0.05, L - C.dCut));
+      if (!p.vehicle && L - C.dCut < 1.3) want.y += (1.3 - L + C.dCut) * 0.3;   // close behind him: over the shoulder from above, so he isn't all there is to see
+      want.y -= C.dip;
       pushOut(want, CAM_R * 0.9);
+      // round a corner the way out over the shoulder and back can be clear while the straight line to his head isn't:
+      // nothing solid may ever stand between the two
+      _to.subVectors(want, cur); L = _to.length();
+      if (L > 0.3 && !p.vehicle) { _to.divideScalar(L); hit = W.ray(cur.x, cur.y, cur.z, _to.x, _to.y, _to.z, L, CAST); if (hit) { cut = Math.max(0.05, hit.t - CAM_R); C.dCut = Math.max(C.dCut, C.dist - cut); want.copy(cur).addScaledVector(_to, cut); } }
       // with the camera almost on top of him (backed against a wall), the player's own head would fill the view
       var hd = want.distanceTo(cur);
       C.tooClose = !p.vehicle && p.state !== 'dead' && p.state !== 'ragdoll' && hd < (C.tooClose ? 0.8 : 0.62);
@@ -268,7 +312,7 @@
       var gy = W.terrainH(want.x, want.z) + 0.25; if (want.y < gy) want.y = gy;
       // over water the view stays above the surface (looking up while swimming used to dip it under, where there is no
       // water to see, only the dry sea bed)
-      if (gy < 0.25 && want.y < 0.5) want.y = 0.5;
+      if (gy < W.water + 0.4 && want.y < W.water + 0.4) want.y = W.water + 0.4;
       cam.position.copy(want);
       C.fovK = (C.fovK || 0) * Math.exp(-dt * 16);
       cam.fov = narrowFov(C.fov + C.fovK, cam.aspect);

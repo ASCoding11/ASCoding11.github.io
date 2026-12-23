@@ -1,0 +1,23 @@
+# How the people are made
+
+`python -I build.py <kind> <Rocketbox Assets/Avatars folder> <out>` and then `node pack.mjs <out>/<kind> ../../assets/people/<kind>.glb`. Who is who (body, face, hair, colours) is in `who.py`.
+
+1. `fit.py` bends the MakeHuman head until it has the shape of an invented face photograph (landmarks: `marks.py`).
+2. `skin.py` puts the photograph on it as skin, with its light taken out, and paints what the photograph does not show.
+3. `head.py` adds eyeballs, teeth, lashes and the 21 shapes the face moves with (`MORPHS`; `js/faces.js` plays them).
+4. `groom.py` grows the hair as cards (`STYLES`), all cut from one picture, `assets/people/strands.webp` (`python groom.py strands.webp`).
+5. `build.py` takes the head off a Rocketbox body at the collar, joins the new neck to it, brings the hands and chest to the face's colour, and writes one atlas and far versions. It uses Agent 00X's `tools/chars` as they are.
+
+Needs Python with numpy, scipy, Pillow, OpenCV and MediaPipe, plus the MakeHuman data and the packs named in `credits/people.md`.
+
+## Why this way
+
+Looked at side by side: Rocketbox as it comes has good bodies and cloth but faceted, waxy heads with strips for hair; ready MakeHuman hair looks like a wig. Rocketbox bodies with fitted photographic heads came out clearly ahead at 1.5 m, for about 0.8 MB a person. Whole MakeHuman bodies were not tried on the turntable.
+
+## The crowd
+
+`who.py` has three lists: the cast, `NY` (44 New Yorkers) and `FORCE` (City Patrol, the Bastion's guards, robbers). The last two are
+`lite`: a 512 px face, about 40% of the head's triangles, fewer hair cards. Faces are chosen for even light; what light from one side is left is
+taken out in `skin.py`. `plate()` paints out lettering on uniforms and puts the game's own invented names there: look for new lettering
+whenever a uniform is added. In the game `js/crowd.js` draws everyone who isn't near from the `LOD1` and `LOD2` meshes of the same files,
+so nothing more has to be made for it. See them: `tests/people.html?street=les&crowd=100` and `?who=nym02,nyf07&pairs=1`.

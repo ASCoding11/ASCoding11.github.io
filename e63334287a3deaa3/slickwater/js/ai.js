@@ -25,7 +25,7 @@
     enforcer: { kind: 'enforcer', hp: 120, armour: 40, acc: 0.55, react: 0.65, aggr: 0.7, coord: 0.6, weapon: 'tern', sight: 40, fov: 120, name: 'Enforcer' },
     shotgunner: { kind: 'enforcer', hp: 130, armour: 40, acc: 0.6, react: 0.6, aggr: 0.9, coord: 0.5, weapon: 'breaker', sight: 30, fov: 120, name: 'Enforcer' },
     elite:    { kind: 'elite', hp: 150, armour: 70, acc: 0.68, react: 0.45, aggr: 0.8, coord: 0.9, weapon: 'gale', sight: 46, fov: 130, name: 'Elite', grenades: 2 },
-    gunner:   { kind: 'elite', hp: 170, armour: 80, acc: 0.5, react: 0.55, aggr: 0.6, coord: 0.7, weapon: 'mauler', sight: 46, fov: 120, name: 'Elite' },
+    gunner:   { kind: 'elite', hp: 170, armour: 80, acc: 0.5, react: 0.55, aggr: 0.6, coord: 0.7, weapon: 'gale', sight: 46, fov: 120, name: 'Elite' },
     marksman: { kind: 'marksman', hp: 90, armour: 0, acc: 0.8, react: 0.8, aggr: 0.2, coord: 0.4, weapon: 'longreach', sight: 90, fov: 80, name: 'Marksman', stay: true }
   };
   AI.TYPES = TYPES;
@@ -49,7 +49,7 @@
     return RP.t(s, { p: RP.t(placeName(g ? g.pos : RP.G.player.pos)), c: RP.t('wall') });
   };
   function placeName(p) {
-    var S = RP.map && RP.map.spots, best = 'town', bd = 1e9;
+    var S = RP.map && RP.map.spots || {}, best = 'town', bd = 1e9;
     var names = { piazza: 'piazza', steps: 'cathedral steps', marina: 'waterfront', harbour: 'harbour', villaTerrace: 'villa terrace', villaGate: 'villa gate', lemons: 'lemon terraces', mainStreet: 'main street', tower: 'watchtower', villaStudy: 'villa',
       tunnel1: 'first tunnel', belvedere: 'belvedere', terraces: 'lemon farm', coveBridge: 'viaduct', cove: 'cove', busStop: 'bus stop', tunnel2: 'second tunnel', bowlTop: 'top road', piazzetta: 'piazzetta', churchSquare: 'church square', bowlBeach: 'beach' };
     for (var k in names) { var s = S[k]; if (!s) continue; var d = Math.hypot(p.x - s.x, p.z - s.z); if (d < bd) { bd = d; best = names[k]; } }
@@ -86,6 +86,9 @@
     var d = WP.DEFS[g.weapon]; g.mag = d.mag; g.def = d; g.uid = ++AI._uid;
     var m = WP.model(g.weapon); a.hold(m); g.model = m;
     g.takeDamage = function (amt, info) { damage(g, amt, info); };
+    // two darts and a few seconds on the ground; a flash in the eyes
+    g.zap = function (sec, info) { if (!g.alive || g.ko) return; g.takeDamage(info.weapon.dmg, info); if (!g.alive) return; g.callT = 0; if (!g.down) { g.actor._vel = new T.Vector3(); RP.Rag.start(g.actor, new T.Vector3(info.dir.x * 0.4, 0.2, info.dir.z * 0.4), info.point); } g.down = true; g.downT = g.zapT = sec; g.cover = null; g.path = null; };
+    g.dazzle = function (sec) { if (!g.alive || g.down) return; g.blindT = Math.max(g.blindT || 0, sec); g.token = false; g.sees = false; g.path = null; };
     a.root.position.copy(g.pos); a.root.rotation.y = g.yaw;
     RP.G.guards.push(g); RP.G.ents.push(g);
     return g;
@@ -294,8 +297,13 @@
     for (var i = 0; i < RP.G.guards.length; i++) {
       var g = RP.G.guards[i];
       if (!g.alive) continue;
+      if (g.zapT > 0) { g.zapT -= dt; g._tw = (g._tw || 0) - dt; if (g._tw <= 0 && g.actor.rag && g.zapT > 1.5) { g._tw = 0.09; RP.Rag.push(g.actor, _m.set(Math.random() - 0.5, Math.random() * 0.4, Math.random() - 0.5).multiplyScalar(0.9)); } }
       if (g.down) { g.downT -= dt; if (g.downT <= 0 && RP.Rag.settled(g.actor)) { var r = RP.Rag.release(g.actor); g.pos.set(r.x, W.ground(r.x, r.z, g.pos.y + 1).y, r.z); g.yaw = r.yaw; g.actor.move('getUp'); g.down = false; g.stagger = 1.0; } else { if (g.actor.rag) g.pos.set(g.actor.rag.p.pelvis.x, g.pos.y, g.actor.rag.p.pelvis.z); continue; } }
       var dP = g.pos.distanceTo(p.pos);
+      if (g.blindT > 0) {   // cannot see: stumbles about with a hand up
+        g.blindT -= dt; g.sees = false; g.speed = M.approach(g.speed, 0.7, 4, dt); g.yaw += Math.sin(RP.G.time * 2.3 + i * 2) * 1.6 * dt; if (!g._bz || RP.G.time > g._bz) { g._bz = RP.G.time + 1.1; g.actor.playFull('stagger', { fade: 0.15, speed: 0.8 }); }
+        moveBody(g, Math.sin(g.yaw + 2.6), Math.cos(g.yaw + 2.6), 0.6, dt, false); continue;
+      }
       // far and calm: think rarely
       g.think -= dt;
       var thinkNow = g.think <= 0;
@@ -489,10 +497,10 @@
     }
     var dir = tgt.sub(mz).normalize();
     RP.Combat.fire(g, mz.clone(), dir, d, { spread: 0.4, dmgMul: 0.5 });
-    RP.FX.muzzle(mz, dir, d.dmg > 50 || d.pellets);
+    RP.GunModels.shot(g.model); RP.FX.muzzle(mz, dir, d.dmg > 50 || d.pellets ? 'big' : d.shell === 1 ? 'long' : 'small');
     RP.Audio.shot(d.snd, mz.clone(), { gain: 0.9 });
     g.actor.playUpper(d.oneHand ? 'firePistol' : 'fire', { fade: 0.03, speed: 1.3 });
-    if (Math.random() < 0.15) RP.FX.shell(mz, dir, new T.Vector3(-dir.z, 0, dir.x));
+    if (!d.pellets && dP < 25) RP.FX.shell(g.model ? g.model.userData.eject.getWorldPosition(_m) : mz, _t.set(-dir.z, 0, dir.x), d.shell || 0);
   }
 
   // ------------------------------------------------------------------ civilians
@@ -553,6 +561,7 @@
 
   // ------------------------------------------------------------------ animation (per rendered frame)
   var _cc = new T.Vector3();
+  var GSW = { empty: false, reload: -1 };
   AI.frame = function (dt) {
     RP.G.guards.forEach(function (g) {
       var a = g.actor;
@@ -570,7 +579,7 @@
         var e = g.actor.chest(new T.Vector3()), t = RP.G.player.actor.chest(new T.Vector3()), dy = t.y - e.y, dh = Math.hypot(t.x - e.x, t.z - e.z);
         a.setAim(Math.atan2(dy, dh), 0); a.weaponAim = g.actor._up === 'aimIdle' || g.actor._up === 'aimPistol' ? 1 : 0; a.weaponPitch = Math.atan2(dy, dh);
       } else { a.setAim(0, 0); a.weaponAim = 0; a.weaponPitch = 0; }
-      a.update(dt);
+      a.update(dt); if (g.model && g.model.userData.w && a.lodLevel === 0) { GSW.empty = g.mag === 0; RP.GunModels.work(g.model, dt, GSW); }
     });
     RP.G.civilians.forEach(function (c) {
       var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;

@@ -1,0 +1,66 @@
+/*
+ * Plays the missions in the real game, with the bot from story-bot.js at the controls: it finds doors in walls, spots inside buildings, cars that
+ * get stuck on real corners, lines nobody hears. A web server on the repo's root first (tests/play.js).
+ *   node tests/story-play.js borrowed-time            from the start     node tests/story-play.js borrowed-time 3   from step 3
+ *   node tests/story-play.js borrowed-time all        each checkpoint, `MAX` s of the game each (default 60), four pages at once
+ *   OUT=/tmp/shots/ (pictures, one a step), MAX=600 s of the game, V=1 prints what is said, PICK=1,0 the answers to give, PLAN=quiet the way chosen before, TRACE=tail how that car is driving, every 5 s
+ */
+const { chromium } = require('playwright'), path = require('path'), E = process.env, [id, from] = process.argv.slice(2), OUT = E.OUT || '/tmp/story_';
+async function run(b, at, max) {
+  const out = [], errs = [], c = await b.newContext({ viewport: { width: 960, height: 540 } }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.stack.slice(0, 500))); p.on('console', m => { if (m.type() === 'error' && !/en\.json|404/.test(m.text())) errs.push(m.text().slice(0, 400)); });
+  await p.goto(`http://localhost:${E.PORT || 8971}/e63334287a3deaa3/slickwater/?test&q=low`); await p.waitForFunction('window.__ready', null, { timeout: 150000 }); await p.addScriptTag({ path: path.join(__dirname, 'story-bot.js') });
+  await p.evaluate(async ([id, at, pick, plan]) => {
+    const R = __RP__, G = RP.G, K = RP.Story, T = RP.Talk; document.getElementById('fade').style.transition = 'none'; await R.start('new'); if (RP.Run.cur) RP.Run.quit(); const L = window.LOG = []; window.SAID = []; RP.on('line', l => { if (l) SAID.push([Math.round(G.time - W.t0), l.name, l.text]); });
+    RP.In.keys = {}; const key = (n, on) => { R.press(n, on); }, W = window.WATCH = { x: 0, z: 0, t: 0, t0: 0, jumps: 0 };
+    const real = () => {
+      const stop = () => { R.move(0, 0); key('sprint', false); };
+      const walk = (to, most) => {
+        to = K.at(to.pos || to); const p = G.player; if (p.vehicle) { R.move(0, p.vehicle.v > 0.5 ? -1 : 0); if (Math.abs(p.vehicle.v) < 0.8) RP.Vehicles.exit(p); return true; } const dx = to.x - p.pos.x, dz = to.z - p.pos.z, d = Math.hypot(dx, dz); if (d < 0.9) { stop(); return false; }
+        // round the walls by the game's own path finder; W.b: the nearest we have been to this goal, and when
+        const k = Math.round(to.x) + ',' + Math.round(to.z); if (W.goal !== k) { W.goal = k; W.b = d; W.t = G.time; W.P = null; W.pt = 0; } if (d < W.b - 1) { W.b = d; W.t = G.time; }
+        if (G.time > W.pt) { W.pt = G.time + 2.5; let gx = to.x, gz = to.z; if (d > 60) { const r = RP.Roads.route(p.pos.x, p.pos.z, to.x, to.z), Q = r && r.P; if (Q) { let l = 0, i = 2; for (; i < Q.length - 2 && l < 45; i += 2) l += Math.hypot(Q[i] - Q[i - 2], Q[i + 1] - Q[i - 1]); gx = Q[i]; gz = Q[i + 1]; } }
+          const P = d > 1.6 && RP.W.path(p.pos.x, p.pos.z, gx, gz, 20000, p.pos.y); W.P = P && P.length ? P : null; W.pi = 0; W.lastPi = -1; if (!P && d > 1.6) W.no = k; }
+        let ax = to.x, az = to.z; if (W.P) { while (W.pi < W.P.length - 1 && Math.hypot(W.P[W.pi].x - p.pos.x, W.P[W.pi].z - p.pos.z) < 0.8) W.pi++; const q = W.P[W.pi]; if (q && !(W.pi === W.P.length - 1 && Math.hypot(q.x - p.pos.x, q.z - p.pos.z) < 0.8)) { ax = q.x; az = q.z; } }
+        RP.Cam.yaw = Math.atan2(ax - p.pos.x, az - p.pos.z); R.move(0, most ? 0.45 : 1); key('sprint', !most && d > 12);
+        if (G.time - W.t > (W.no === k ? 9 : 25)) { L.push((W.no === k ? 'NO WAY' : 'WALL') + ' walking to ' + k + ' from ' + Math.round(p.pos.x) + ',' + Math.round(p.pos.z) + ' (' + d.toFixed(0) + ' m)'); p.pos.set(to.x, RP.W.ground(to.x, to.z, (to.y || p.pos.y) + 1.6).y, to.z); W.goal = ''; W.no = ''; }
+        return true;
+      };
+      const drive = (to, speed, near) => {
+        const p = G.player; if (!p.vehicle) { const v = Object.values(K.now.cars).filter(v => !v.driven && !v.dead).sort((a, b) => K.off(a) - K.off(b))[0]; if (!v) return walk(to); if (K.off(v) > 3.2) return walk(v.pos); K.sit(v); return; }
+        const v = p.vehicle, k = String(to.x || to) + speed; if (!v.driven || v.driven.key !== k) K.drive(K.now, v, { to, speed: speed || 14, wild: 0.8, near: near == null ? 4 : near }).key = k;
+        if (Math.hypot(v.pos.x - W.x, v.pos.z - W.z) > 3) { W.x = v.pos.x; W.z = v.pos.z; W.t = G.time; } else if (G.time - W.t > 14 && v.driven && v.driven.dist > 12) { L.push('STUCK driving at ' + Math.round(v.pos.x) + ',' + Math.round(v.pos.z)); W.jumps++; W.t = G.time; const P = v.driven.P, i = Math.min(P.length - 2, v.driven.i + 2); K.put(v, { x: P[i], z: P[i + 1], yaw: v.yaw }); } return true;
+      };
+      const use = (id, most) => { const o = RP.Use.all[K.now.id + '.' + id]; if (!o) return false; if (G.player.vehicle && Math.hypot(K.to(typeof o.at === 'function' ? o.at() : o.at)) < 1.5) { key('interact', o.hold ? true : (W.n = (W.n || 0) + 1) % 8 < 4); return false; } if (o.when && !o.when(G.player) && Math.hypot(K.to(typeof o.at === 'function' ? o.at() : o.at)) < 1.5) { stop(); return true; } const a = typeof o.at === 'function' ? o.at() : o.at, d = Math.hypot(a.x - G.player.pos.x, a.z - G.player.pos.z); if (d > 1.4) { key('interact', false); walk(a, typeof most === 'number' ? most : 0); } else { stop(); key('interact', o.hold ? true : (W.n = (W.n || 0) + 1) % 8 < 4); } return true; };
+      return { drive, walk, use };
+    };
+    const B = window.BOTS = STORYBOT({ G, K, T, RP, DT: 1 / 60, real }), picks = pick ? pick.split(',').map(Number) : (B.PICK[id] || []).slice(); window.TICK = n => {
+      for (let i = 0; i < n; i++) {
+        const mm = RP.Run.cur; if (!mm || G.over) return false; if (G.loading) return true; const s = mm.def.steps[mm.step], p = G.player;
+        if (T.choice && T.choice.time - T.choice.left > 1.5 || T.choice && !T.choice.time) T.pick(picks.length ? picks.shift() : T.choice.def); if (!K.locked && !K.going && B.BOT[id][s.id]) { key('interact', false); B.BOT[id][s.id](mm); } else { R.move(p.vehicle ? 0 : 0, 0); key('interact', false); }
+        if (RP.In.keys && RP.In.keys.interact) { key('interact', true); RP.In.keys.interact = false; } if (p.vehicle) { const v = p.vehicle, u = v.ctl || { brake: 1 }; R.move(-(u.steer || 0), u.brake > 0 ? v.v > 0.3 ? -Math.max(0.3, u.brake) : 0 : u.throttle || 0); } p.hp = Math.max(p.hp, 60); RP._noDraw = true; R.tick(); RP._noDraw = false;
+        if (RP.Run.cur && RP.Run.cur.step !== mm.shownStep) { mm.shownStep = RP.Run.cur.step; return 'step'; }
+      } return true;
+    };
+    const a = RP.PLACES[RP.missions.list[id].at] || RP.missions.list[id].at, s0 = RP.Roads.snap(a.x, a.z); await R.go(s0 ? s0.x : a.x, s0 ? s0.z : a.z, 0); R.sim(5); const pl = plan || (RP.missions.list[id].steps[at] || {}).plan, mem = { 'golden-gull': 'gull', 'forty-seven': 'stones' }[id]; if (pl && mem) { const q = RP.part('story'); q[mem] = Object.assign({ pics: { lift: true, sky: true, list: true, gull: true } }, q[mem], { plan: pl }); } W.t0 = G.time; W.t = G.time; RP.Run.start(id, at);
+  }, [id, at, E.PICK || '', E.PLAN || '']);
+  let step = '', t = 0, last = 0, said = 0, how = 'time up'; const t0 = Date.now();
+  while (t < max) {
+    const s = await p.evaluate(() => { const a = performance.now(); let r = true; while (r === true && performance.now() - a < 400) r = TICK(20); const mm = RP.Run.cur, G = RP.G; return { r, step: mm && mm.def.steps[mm.step] && mm.def.steps[mm.step].id, t: G.time - WATCH.t0, over: G.over, why: RP.Run.why, L: LOG.splice(0), S: SAID.splice(0), pos: G.player && [G.player.pos.x | 0, +G.player.pos.y.toFixed(1), G.player.pos.z | 0], car: G.player && G.player.vehicle && G.player.vehicle.type, e: RP.sys.errors.splice(0) }; });
+    if (E.TRACE && Math.floor(s.t / 3) !== Math.floor(t / 3)) out.push('   ' + Math.round(s.t) + ' ' + await p.evaluate(n => { const v = RP.Run.cur && RP.Run.cur.cars[n], p = RP.G.player, d = v && v.driven, c = v && v.ctl || {}; return v ? `${n} ${v.pos.x.toFixed(0)},${v.pos.z.toFixed(0)} v${v.v.toFixed(1)} yaw ${v.yaw.toFixed(2)} thr ${(c.throttle || 0).toFixed(1)} br ${(c.brake || 0).toFixed(1)} st ${(c.steer || 0).toFixed(1)} me ${p.pos.x.toFixed(0)},${p.pos.z.toFixed(0)} ${d ? 'i' + d.i + '/' + (d.P || []).length + ' to ' + (d.P || []).slice(d.i, d.i + 4).map(Math.round) + ' end ' + (d.P || []).slice(-2).map(Math.round) + ' stuck ' + d.stuck.toFixed(1) + ' back ' + d.back.toFixed(1) + ' pause ' + (d.o.pause || 0).toFixed(1) : 'halted'}` : 'none'; }, E.TRACE));
+    s.L.forEach(l => out.push('   ' + l)); s.e.forEach(l => errs.push(String(l).slice(0, 500))); if (E.V) s.S.forEach(l => out.push('   ' + l.join('  '))); t = s.t;
+    if (s.step !== step) { if (step) out.push(`${step} ${Math.round(t - last)} s, at ${s.pos} ${s.car || ''}`); step = s.step; last = t; if (step) { await p.evaluate(() => { for (let i = 0; i < 40; i++) { TICK(1); } __RP__.step(1); }); await p.screenshot({ path: `${OUT}${id}-${at}-${step}.jpg`, type: 'jpeg', quality: 80, timeout: 90000 }); } }
+    if (s.over) { how = 'LOST in ' + step + ': ' + s.why; break; } if (!s.step) { how = 'finished'; break; }
+    if (Date.now() - t0 > (E.REAL || 100) * 1000) { how = 'real time up in ' + step + ' at ' + s.pos; break; } if (!s.L.length && s.r === true && t === s.t0) await p.waitForTimeout(50);
+  }
+  if (how !== 'finished') out.push('   ' + await p.evaluate(() => {
+    const K = RP.Story, G = RP.G, T = RP.Talk, mm = RP.Run.cur, p = G.player; if (!mm) return 'no mission'; const o = {}; for (const k in mm) if (Array.isArray(mm[k]) && typeof mm[k][0] === 'number') o[k] = mm[k].map(n => +n.toFixed(1)); else if (['number', 'boolean', 'string'].includes(typeof mm[k])) o[k] = typeof mm[k] === 'number' ? +mm[k].toFixed(1) : mm[k];
+    const d = q => { q = K.at(typeof q === 'function' ? q() : q); return q ? Math.round(q.x) + ',' + Math.round(q.z) + ' ' + Math.hypot(q.x - p.pos.x, q.z - p.pos.z).toFixed(1) + ' m' : '?'; };
+    return JSON.stringify({ mm: o, said: Object.keys(mm.said).join(' '), uses: mm.uses.map(u => u + ' ' + (RP.Use.all[u] ? d(RP.Use.all[u].at) + (RP.Use.all[u].when && !RP.Use.all[u].when(p) ? ' (not now)' : '') : 'gone')), prompt: RP.HUD.interact, going: !!K.going, locked: !!K.locked, busy: T.busy(), choice: !!T.choice, player: [p.state, p.cur, Math.round(p.hp)], cars: Object.keys(mm.cars).map(k => k + ' ' + d(mm.cars[k].pos) + ' v' + (mm.cars[k].v || 0).toFixed(1) + (mm.cars[k].dead ? ' DEAD' : '')), men: Object.keys(mm.men).slice(0, 8).map(k => k + ' ' + d(mm.men[k].pos) + (mm.men[k].alive === false ? ' down' : '')) });
+  }).catch(e => 'no state: ' + e.message));
+  out.push(`== ${id} from ${at}: ${how}, ${Math.round(t)} s of the game in ${Math.round((Date.now() - t0) / 1000)} s`); errs.length && out.push(...[...new Set(errs)].slice(0, 6).map(e => 'ERROR ' + e)); await c.close(); return out.join('\n');
+}
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  if (from === 'all') { let n = +(E.STEPS || 9), at = [...Array(n).keys()].slice(+(E.SKIP || 0)); await Promise.all([0, 1, 2].map(async () => { while (at.length) console.log(await run(b, at.shift(), +(E.MAX || 60)).catch(e => 'BROKE ' + e.message)); })); } else console.log(await run(b, +(from || 0), +(E.MAX || 900)));
+  await b.close();
+})();

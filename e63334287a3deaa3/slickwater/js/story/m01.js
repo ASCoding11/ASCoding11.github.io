@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, DUST = '#77756f', GREEN = '#1f3d2e';
-  var CAR = { x: 2690, z: 4600, yaw: Math.PI }, GATE = { x: 2652, z: 4622, r: 8 }, PETE = { x: 2682, z: 4612, yaw: 0.6 }, WASH = 'carWash';
+  var CAR = { x: 2693.7, z: 4605.7, yaw: -2.509 }, GATE = { x: 2664.2, z: 4565.4, yaw: -2.509, r: 8 }, PETE = { x: 2688.5, z: 4604, yaw: 1.23 }, WASH = 'carWash';
   function lady(mm) { return K.car(mm, 'duchess', 'duchess', CAR, mm.washed ? GREEN : DUST); }
   function wreck(mm) { var d = mm.cars.duchess; return d && d.dead ? "You wrecked your father's hearse" : mm.left > 40 ? 'You left the Duchess behind' : null; }
   // away from her for long: she's not a bicycle
@@ -17,7 +17,7 @@
     blurb: "It is Walter's funeral, and he wanted one last ride in his own car. His car is in the tow pound.",
     setup: function (mm) { mm.dirt = 0; mm.touched = false; lady(mm); K.person(mm, 'pete', PETE, 'guard', { calm: false }); },
     steps: [
-      { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'W to go. The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
+      { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'Go! The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
         enter: function (mm) {
           K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; K.lock(false); K.bark('gate'); }; mm.go = go;
           K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
@@ -26,7 +26,7 @@
 
       { id: 'truck', text: 'Lose the Bastion truck', sub: 'It is heavy and slow. Any sharp corner beats it.', checkpoint: true,
         enter: function (mm) {
-          back(mm, GATE); mm.truckT = 0; var t = K.car(mm, 'truck', 'bastionTruck', { x: 2662, z: 4632, yaw: -2.4 }, '#8d9094'); K.drive(mm, t, { to: function () { return RP.G.player; }, near: 9, speed: 17, wild: 0.35 }); K.say(mm, 'truck');
+          back(mm, GATE); mm.truckT = 0; var t = K.car(mm, 'truck', 'bastionTruck', { x: 2685.6, z: 4591.8, yaw: -2.509 }, '#8d9094'); K.drive(mm, t, { to: function () { return RP.G.player; }, near: 9, speed: 17, wild: 0.35 }); K.say(mm, 'truck');
         },
         check: function (mm, dt) {
           var t = mm.cars.truck; mind(mm, dt); mm.truckT += dt; if (mm.truckT > 12) K.bark('ram'); mm.farT = K.off(t) > 110 ? (mm.farT || 0) + dt : 0;

@@ -38,6 +38,8 @@ class Bake:
             if f.part: s *= 1.3
             f.lm = (max(2, min(1000, int(math.ceil(w / s)) + 1)) if w > .16 or w > 4 * h else 2, max(2, min(1000, int(math.ceil(h / s)) + 1)) if h > .16 or h > 4 * w else 2)
             if min(w, h) < .03: f.lm = (min(f.lm[0], max(2, int(w / .3) + 2)), min(f.lm[1], max(2, int(h / .3) + 2)))
+            r, c = f.P.shape[:2]
+            if r > 2 and c > 2 and max(w, h) > .05: f.lm = (max(f.lm[0], 5 if w > .1 else 2), max(f.lm[1], min(r, 6)))   # a turned thing: a sample at each turn of its outline, not only at its two ends
             L.append(f)
         tot = sum(f.lm[0] * f.lm[1] for f in L); W = 512 if tot < 230000 else 1024
         L.sort(key=lambda f: (-f.lm[1], -f.lm[0])); x = y = row = 0
@@ -51,7 +53,7 @@ class Bake:
             w, h = f.lm; r, c = f.P.shape[:2]; s, t = np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h)); si, ti = s.copy(), t.copy()
             gs, gt = si * (c - 1), ti * (r - 1); i, j = np.minimum(gs.astype(int), c - 2), np.minimum(gt.astype(int), r - 2); u, v = (gs - i)[..., None], (gt - j)[..., None]
             q = lambda A: (A[j, i] * (1 - u) + A[j, i + 1] * u) * (1 - v) + (A[j + 1, i] * (1 - u) + A[j + 1, i + 1] * u) * v
-            p, no = q(f.P), q(f.N); no = no / np.maximum(np.linalg.norm(no, axis=-1, keepdims=True), 1e-9); mid = p.mean((0, 1)); d = mid - p; l = np.linalg.norm(d, axis=-1, keepdims=True); p = p + d / np.maximum(l, 1e-6) * np.minimum(.02, l * .2)
+            p, no = q(f.P), q(f.N); no = no / np.maximum(np.linalg.norm(no, axis=-1, keepdims=True), 1e-9); mid = p.mean((0, 1)); d = mid - p; l = np.linalg.norm(d, axis=-1, keepdims=True); p = p + d / np.maximum(l, 1e-6) * np.minimum(.02, l * .2) * (r == 2 and c == 2)
             tx = f.P[0, -1] - f.P[0, 0]; tx = np.broadcast_to(tx / max(1e-6, np.linalg.norm(tx)), no.shape)
             P.append(p.reshape(-1, 3)); N.append(no.reshape(-1, 3)); T.append(tx.reshape(-1, 3)); f.print = f.print; idx.append(n); n += w * h
         B.nL = n; B.start = {id(f): k for f, k in zip(B.LF, idx)}
@@ -97,9 +99,10 @@ class Bake:
             D[I] += (w * cos)[:, None] * d
         for l in B.R.lights:
             g = 0 if l['g'] == 'A' else 3
-            for _ in range(k):
-                if 'q' in l: a, b, c = l['q']; r = B.rng.random((n, 2)); q = a + (b - a) * r[:, :1] + (c - a) * r[:, 1:]; nn = l['n']
-                else: r = B.rng.normal(size=(n, 3)); q = l['p'] + r / np.linalg.norm(r, axis=1, keepdims=True) * l['r']; nn = l['d']
+            for i_ in range(k):   # (every point asks the same spots of the lamp, a little shaken: an edge of shade comes out smooth instead of ragged)
+                h2 = np.array([(.5 + i_ * .7548777) % 1, (.5 + i_ * .5698403) % 1])
+                if 'q' in l: a, b, c = l['q']; r = (h2 + (B.rng.random((n, 2)) - .5) * .3).clip(0, 1); q = a + (b - a) * r[:, :1] + (c - a) * r[:, 1:]; nn = l['n']
+                else: z_ = 1 - 2 * h2[0]; f_ = 6.28318 * h2[1]; r = np.array([math.sqrt(1 - z_ * z_) * math.cos(f_), z_, math.sqrt(1 - z_ * z_) * math.sin(f_)]) + B.rng.normal(size=(n, 3)) * .12; q = l['p'] + r / np.linalg.norm(r, axis=1, keepdims=True) * l['r']; nn = l['d']
                 v = q - P; dist = np.linalg.norm(v, axis=1); d = v / np.maximum(dist, 1e-6)[:, None]; cs = (d * N).sum(1) if SHv is None else np.ones(n); cl = -(d @ nn)
                 if 'q' in l: w = cs * cl * l['A'] / np.maximum(dist ** 2, .01) / np.pi; col = l['E']
                 else: w = cs / np.maximum(dist ** 2, .02) * np.clip((cl - l['c']) / max(1e-3, (1 - l['c']) * l['s']), 0, 1); col = l['I']
@@ -123,7 +126,7 @@ class Bake:
             if sh: z = 1 - 2 * r1; r = np.sqrt(np.maximum(0, 1 - z * z)); d = np.stack([r * np.cos(6.28318 * r2), z, r * np.sin(6.28318 * r2)], 1)
             else: d = cosdir(N, r1, r2)
             pr, u, v, t = B.hit(P, d); I = np.nonzero(pr >= 0)[0]; q = pr[I]; back = (B.gn[q] * d[I]).sum(1) > 0; bad[I[back & (t[I] < .6)]] += 1 / k; I = I[~back]; q = q[~back]
-            rad = np.minimum(B.look(q, u[I], v[I], L) * alb[q], 12); rad[:, :3] += B.em[q]; rad[:, 3:6] += B.em[q] * .35; E[I] += rad / k; lum = rad.sum(1) / k; D[I] += lum[:, None] * d[I]
+            rad = np.minimum(B.look(q, u[I], v[I], L) * alb[q], 2.5); rad[:, :3] += B.em[q]; rad[:, 3:6] += B.em[q] * .35; E[I] += rad / k; lum = rad.sum(1) / k; D[I] += lum[:, None] * d[I]
             if sh: SHv[I] += rad[:, :, None] / k * d[I][:, None, :]
         return (E, D, bad) if not sh else (E, SHv, bad)
     def pieces(B, fn, n, size=20000):   # (on every processor; each piece has its own dice, so the result is the same every time)
@@ -138,11 +141,11 @@ class Bake:
             w, h = f.lm
             if w < 5 or h < 5: continue
             s = B.start[id(f)]; A = L[s:s + w * h].reshape(h, w, -1); 
-            for _ in range(times):
-                p = np.pad(A, ((1, 1), (1, 1), (0, 0)), 'edge'); lu = p.sum(-1, keepdims=True); acc, ws = 0, 0
+            for st in ([1] * times + ([2, 1] if times > 1 and min(w, h) > 12 else [])):
+                p = np.pad(A, ((st, st), (st, st), (0, 0)), 'edge'); lu = p.sum(-1, keepdims=True); acc, ws = 0, 0
                 for dy in (-1, 0, 1):
                     for dx in (-1, 0, 1):
-                        c = p[1 + dy:h + 1 + dy, 1 + dx:w + 1 + dx]; l = lu[1 + dy:h + 1 + dy, 1 + dx:w + 1 + dx]; l0 = lu[1:-1, 1:-1]; g = (1, .6, .36)[abs(dx) + abs(dy)] * np.exp(-((l - l0) / (.12 * (l + l0) + .003)) ** 2); acc = acc + c * g; ws = ws + g
+                        c = p[st + dy * st:h + st + dy * st, st + dx * st:w + st + dx * st]; l = lu[st + dy * st:h + st + dy * st, st + dx * st:w + st + dx * st]; l0 = lu[st:-st, st:-st]; g = (1, .6, .36)[abs(dx) + abs(dy)] * np.exp(-((l - l0) / (.12 * (l + l0) + .003)) ** 2); acc = acc + c * g; ws = ws + g
                 A = acc / ws
             L[s:s + w * h] = A.reshape(w * h, -1)
         return L
@@ -195,7 +198,7 @@ def f_outside(f):
 def rgbe(c):
     m = np.maximum(c.max(-1), 1e-6); e = np.ceil(np.log2(m)).clip(-12, 8); return np.concatenate([(c / 2 ** e[..., None] * 255).round().clip(0, 255), (e + 128)[..., None]], -1).astype(np.uint8)
 def pack(B):
-    R = B.R; surf = sorted({f.surf for f in R.F if f.print is None}); arr = {}; head = dict(v=1, id=R.id, name=R.name, at=list(map(float, R.at)), surf=[[n] + SURF[n] for n in surf], solids=R.solids, points=R.points, parts=[], lm=[B.W, B.H], hole=R.hole, info=R.info)
+    R = B.R; surf = sorted({f.surf for f in R.F if f.print is None}); arr = {}; head = dict(v=1, id=R.id, name=R.name, at=list(map(float, R.at)), surf=[[n] + SURF[n] for n in surf], solids=R.solids, points=R.points, parts=[], lm=[B.W, B.H], hole=R.hole, info=R.info, signs=R.signs); head.update(fronts=[dict(x=0, z=0, yaw=0, **R.hole)] + R.sides) if R.hole else None
     sheets = []
     for p in R.props:
         for l in np.unique(p['L']):
@@ -234,12 +237,14 @@ def pack(B):
     arr['V'] = np.concatenate(VV) if VV else np.zeros(0, 'u1'); arr['Vi'] = np.concatenate(II) if II else np.zeros(0, np.uint32)
     head['glass'] = []
     for g in R.G: k = g['part']; head['glass'].append(dict(p=[round(float(x), 3) for x in ((g['P'] - piv[k]) @ pr[k]).ravel()], k=g['kind'], t=[round(float(x), 3) for x in g['tint']], part=k))
-    # the light map: A, B, daylight, and which way it comes (in the face's own plane), one above the other; square roots, 8: as bright as it goes
+    # the light map: A, B, daylight, and which way it comes (in the face's own plane), one above the other; lamps as cube roots of a share of head.lmk, so that dim walls get fine steps too, daylight as a square root
     m = np.zeros((4, B.H, B.W, 3)); m[3] = .5
     for f in B.LF:
         w, h = f.lm; s = B.start[id(f)]; x, y = f.at; sl = (slice(y, y + h), slice(x, x + w)); l = B.L[s:s + w * h].reshape(h, w, 7); m[0][sl] = l[..., :3]; m[1][sl] = l[..., 3:6]; m[2][sl] = l[..., 6:]; d = B.D[s:s + w * h]; tx, no = B.ST[s:s + w * h], B.SN[s:s + w * h]; tx = tx - no * (tx * no).sum(1, keepdims=True); tx /= np.maximum(np.linalg.norm(tx, axis=1, keepdims=True), 1e-9); ty = np.cross(no, tx); m[3][sl] = np.stack([(d * tx).sum(1), (d * ty).sum(1), 0 * d[:, 0]], 1).reshape(h, w, 3) * .5 + .5
-    m[:2] = np.sqrt(m[:2].clip(0, 8) / 8); m[2] = np.sqrt(m[2].clip(0, 1)); r = np.random.default_rng(1).random(m.shape) - .5; im = (m * 255 + r * .8).round().clip(0, 255).astype(np.uint8)
-    b = io.BytesIO(); Image.fromarray(im.reshape(-1, B.W, 3)).save(b, 'WEBP', quality=90, method=5); lmw = b.getvalue()
+    head['lmk'] = []
+    for i in (0, 1): v = m[i][m[i] > .002]; k = float(np.clip(np.percentile(v, 99.8) if len(v) else 1, .3, 8)); head['lmk'].append(round(k, 3)); m[i] = np.cbrt(m[i].clip(0, k) / k)
+    m[2] = np.sqrt(m[2].clip(0, 1)); r = np.random.default_rng(1).random(m.shape) - .5; im = (m * 255 + r * .8).round().clip(0, 255).astype(np.uint8)
+    b = io.BytesIO(); Image.fromarray(im.reshape(-1, B.W, 3)).save(b, 'WEBP', quality=95, method=5, use_sharp_yuv=True); lmw = b.getvalue()
     b = io.BytesIO(); R.sheet.save(b, 'WEBP', quality=86, method=5); shw = b.getvalue(); head['print'] = list(R.sheet.size)
     vol = B.vol; head['vol'] = dict(lo=[round(float(x), 3) for x in B.vlo], hi=[round(float(x), 3) for x in B.vhi], n=[int(x) for x in B.vdim]); mx = float(np.abs(vol).max()); head['vol']['m'] = mx
     VA = np.sign(vol) * np.sqrt(np.abs(vol) / mx); arr['vol'] = np.round(VA.transpose(3, 4, 2, 1, 0) * 127).astype(np.int8)   # [7 channels][c, vx, vy, vz][z][y][x]
@@ -248,6 +253,16 @@ def pack(B):
     for i, p in enumerate(R.parts): head['parts'].append(dict(p or {}, **{k: rng[k][i] for k in 'SOPKVD' if rng[k][i][1]}))
     head['box'] = [[round(float(x), 2) for x in lo], [round(float(x), 2) for x in hi]]
     head['wins'] = [dict(q=[[round(float(c), 3) for c in v] for v in w['q']], bars=w['bars']) for w in R.wins]
+    # a roof that only casts a shadow: a little wider than the ceilings, but not over the street fronts. Without it sun leaks in where a ceiling meets its wall
+    from shapely.geometry import Polygon, box as sbox; from shapely.ops import unary_union
+    ce = [];
+    for f in R.F:
+        if f.poly and not f.poly[2] and f.poly[0].area > 3:
+            pg, (x0, z0, x1, z1), _ = f.poly; a, u, v = f.P[0, 0], f.P[0, 1] - f.P[0, 0], f.P[1, 0] - f.P[0, 0]; q = np.array(pg.exterior.coords); g = a + u * ((q[:, :1] - x0) / (x1 - x0)) + v * ((q[:, 1:] - z0) / (z1 - z0)); ce.append((float(a[1]), Polygon(g[:, [0, 2]])))
+    if ce:
+        U = unary_union([c[1].buffer(.3, join_style=2) for c in ce])
+        for h in head.get('fronts') or []: c_, s_ = math.cos(h['yaw']), math.sin(h['yaw']); K = lambda x, z: (h['x'] + x * c_ + z * s_, h['z'] - x * s_ + z * c_); U = U.intersection(Polygon([K(-60, .02), K(60, .02), K(60, 90), K(-60, 90)]))
+        head['roof'] = dict(y=round(max(c[0] for c in ce) + .3, 3), p=[[[round(x, 2), round(z, 2)] for x, z in list(g.exterior.coords)[:-1]] for g in (U.geoms if hasattr(U, 'geoms') else [U])])
     head['a'] = []; body = b''
     for k, a in arr.items():
         d = a.tobytes(); head['a'].append([k, len(body), len(d)]); body += d + b'\0' * (-len(d) % 4)
