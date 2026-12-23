@@ -1,0 +1,9 @@
+[
+ {"name":"Canal and Lafayette St, north-east corner (was drawn as a church without windows)","at":[1044.2,4428.8],"form":"loft","mat":"buff","floors":5,"ground":4.4,"trim":0,"dark":1,"shop":"as"},
+ {"name":"Av A and E 5 St, the corner with a blind street floor","at":[1848.5,3142.7],"form":"tenement","mat":"red","floors":4,"ground":3.8,"trim":1,"dark":1,"shop":"as"},
+ {"name":"Av A, the low garage at E 5 St","at":[1882.8,3123.4],"form":"industrial","mat":"greybrick","floors":2,"ground":4.6,"trim":1,"dark":0,"shop":"as"},
+ {"name":"Av A and E 3 St, the tall corner house: shops all along","at":[1836.9,3289.0],"shop":"as"},
+ {"name":"Av A and E 13 St, the corner","at":[1903.5,2528.1],"form":"new law","mat":"lightbrown","floors":4,"ground":4,"trim":0,"dark":1,"shop":"as"},
+ {"name":"Canal and Mercer St, the corner loft","at":[808.3,4351.6],"form":"loft","mat":"irongrey","floors":5,"ground":4.8,"trim":0,"dark":1,"shop":"as"},
+ {"name":"Canal and Eldridge St, the corner","at":[1723.6,4439.6],"form":"new law","mat":"buff","floors":6,"ground":4.2,"trim":0,"dark":1,"shop":"as"}
+]

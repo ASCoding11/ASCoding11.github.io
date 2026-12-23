@@ -23,7 +23,7 @@
   'use strict';
   var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 160, near: 0, drawn: 0 }, W = 256, NB = 67;
   //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
-  var Q = { low: [5, 13, 16, 90], medium: [14, 21, 30, 150], high: [22, 30, 42, 200] };
+  var Q = { low: [5, 13, 13, 90], medium: [14, 21, 20, 150], high: [22, 30, 42, 200] };
   var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 };
   var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0;
 
@@ -188,6 +188,7 @@
     info.needsUpdate = true; C.near = n; C.drawn = drawn;
   };
   C.Q = Q;
-  C.ready = function () { return mesh ? Object.keys(SHAPE).length : 0; };
+  // how many bodies there are to choose from. (js/peds.js waits for six: the four that come before the title count as those)
+  C.ready = function () { var n = mesh ? Object.keys(SHAPE).length : 0; return n >= 4 ? n + 2 : n; };
   RP.sys.add('crowdview', { order: 42, init: build, clear: C.clear, frame: function (dt, sdt) { C.update(sdt == null ? dt : sdt); } });
 })();
