@@ -27,6 +27,12 @@
   }
   E.man = function (kind, x, y, z, o) { if (y == null) y = W.ground(x, z, 1e3, 0).y; return new Man(kind, x, y, z, o); };
   E.Man = Man; var MP = Man.prototype;
+  // somebody on our side (or somebody who is only talking): the same body, no weapon, out of the fight. m.say: whose lines move this mouth
+  E.cast = {}; E.friend = function (name, x, y, z, o) {
+    KINDS[name] = KINDS[name] || { hp: 1e6, w: null, walk: 1.35, run: 4.3, acc: 0, range: 1, dmg: 0, mass: 1 }; var m = E.man(name, x, y, z, Object.assign({ brain: E.IDLE }, o)); G.foes.splice(G.foes.indexOf(m), 1); G.allies.push(m); m.team = 'ours'; m.friend = true; if (m.cone && !(o && o.lamp)) { F.drop(m.cone); F.drop(m.halo); m.cone = null; } E.cast[(o && o.say) || name] = m; return m;
+  };
+  E.IDLE = function (m, dt) { if (m.script && m.script(m, dt)) return; if (m.watch) { var p = typeof m.watch === 'function' ? m.watch() : m.watch; if (!m.path) m.turnTo(p.x, p.z); m.aimYaw = M.clamp(M.wrap(Math.atan2(p.x - m.pos.x, p.z - m.pos.z) - m.yaw), -.9, .9); } };
+  SR.on('line', function (id, who) { for (var k in E.cast) { var m = E.cast[k]; if (m.gone || !m.alive || m.rag) continue; var on = k === who; if (on !== !!m.talking) { m.talking = on; m.a.setIdle(on ? (/^(morwenna|vane|tamsin)$/.test(m.kind) ? 'talkF' : Math.random() < .5 ? 'talk' : 'talk2') : m.idle || null, .3); } } }); SR.on('begin', function () { }); 
 
   // ------------------------------------------------------------------ walking
   MP.go = function (x, z, speed, near) { // a new way there (or the same one again, cheaply)
@@ -102,7 +108,7 @@
   E.stepLoose = function (dt) {
     for (var i = loose.length - 1; i >= 0; i--) { var d = loose[i], p = d.m.position; d.t += dt; if (d.t > d.life && (!inView(p) || d.t > d.life + 8)) { kill(d); loose.splice(i, 1); continue; } if (d.still) continue; d.v.y -= 20 * dt; p.addScaledVector(d.v, dt); d.m.quaternion.premultiply(qs.setFromAxisAngle(d.w, d.ws * dt)); if (d.each) d.each(d, dt); W.floor(p.x, p.y + .4, p.z, fl); if (p.y < fl.y + d.r) { if (fl.water) { F.splash(p.x, fl.y, p.z, Math.min(3, .5 + d.r * 1.2)); kill(d); loose.splice(i, 1); continue; } p.y = fl.y + d.r; var im = -d.v.y; d.v.y *= -.32; d.v.x *= .62; d.v.z *= .62; d.ws *= .55; if (im > 2.5) { if (d.land) d.land(d, im); else snd('clank', p, { vol: Math.min(.7, im * .06) }); if (d.r > .5) F.puff(p.x, p.y - d.r, p.z, 4, { s1: 2.5 * d.r }); } if (im < 1.2) { d.still = true; } } }
   };
-  E.clearLoose = function () { loose.forEach(kill); loose.length = 0; bodies.length = 0; tokens.length = 0; };
+  E.clearLoose = function () { E.cast = {}; loose.forEach(kill); loose.length = 0; bodies.length = 0; tokens.length = 0; };
 
   // ================================================================== the head: a fight
   var _cv = [], MAXSHOOT = { easy: 2, normal: 3, hard: 5 };

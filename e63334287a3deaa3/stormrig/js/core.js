@@ -40,9 +40,9 @@
   SR.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   SR.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {time, ...} }, best: {}, livery }
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, livery, cpc + cp: the chapter in hand and its last save point }
   var GKEY = 'stormrig:save';
-  SR.save = { v: 1, ch: 1, done: {}, best: {}, livery: 0 };
+  SR.save = { v: 1, ch: 1, done: {}, best: {}, livery: 0, cpc: 0, cp: 0 };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in SR.save) if (g[k] != null && typeof g[k] === typeof SR.save[k]) SR.save[k] = g[k]; } } catch (e) {}
   SR.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(SR.save)); } catch (e) {} };
 

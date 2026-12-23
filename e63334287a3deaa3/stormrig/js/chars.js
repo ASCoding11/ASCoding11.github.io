@@ -90,7 +90,7 @@
   function shade(m) {
     m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uRim = SR.R.rimU; sh.uniforms.uTint = m.userData.tint;
+      sh.uniforms.uRim = SR.R.rimU; sh.uniforms.uTint = m.userData.tint; SR.R.light(sh);
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
       sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
         .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
@@ -114,7 +114,7 @@
   function shadeHair(m) {
     m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(SR.R.q && SR.R.q.msaa);
     m.onBeforeCompile = function (sh) {
-      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
+      SR.R.light(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
     m.customProgramCacheKey = function () { return 'sr-hair'; };

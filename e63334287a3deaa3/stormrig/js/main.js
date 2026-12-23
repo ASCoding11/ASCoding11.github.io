@@ -42,7 +42,7 @@
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
     var L = G.level, P = G.player, l = G.actors, i; if (SR.Rag) SR.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real);
-    if (P) { SR.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (SR.Water) SR.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); SR.FX.update(dt, real); if (SR.Audio) SR.Audio.frame(real); if (SR.Hud) SR.Hud.frame(real, dt); R.draw(real);
+    if (P) { SR.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (SR.Water) SR.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); SR.FX.update(dt, real); if (SR.storyFrame) SR.storyFrame(G.paused ? 0 : real); if (SR.Audio) SR.Audio.frame(real); if (SR.Hud) SR.Hud.frame(real, dt); R.draw(real);
   }
   H.step = step; H.tick = tick; H.advance = function (s) { for (var t = 0; t < s - 1e-6; t += 1 / 60) { SR.In.update(1 / 60); tick(1 / 60); } };
   H.go = function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }; H.halt = function () { cancelAnimationFrame(raf); raf = 0; };

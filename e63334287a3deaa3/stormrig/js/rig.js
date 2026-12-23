@@ -72,7 +72,7 @@
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\n material.clearcoat = rgCoat;\n#endif')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += rgGlow + vec3( .6, .8, 1. ) * uFlash;')
         .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float a = vRg.y; float am = mix( a, 1., .1 ); reflectedLight.indirectDiffuse *= am; reflectedLight.indirectSpecular *= mix( a * a, 1., .08 ); reflectedLight.directDiffuse *= mix( a, 1., .55 ); reflectedLight.directSpecular *= mix( a, 1., .4 );\n#ifdef USE_CLEARCOAT\n clearcoatSpecularIndirect *= mix( a * a, 1., .08 ); clearcoatSpecularDirect *= mix( a, 1., .4 );\n#endif\n }');
-      Rig.oneBone(s);
+      Rig.oneBone(s); SR.R.light(s);
       if (opts.patch) opts.patch(s);
     };
     m.customProgramCacheKey = function () { return 'sr-rig-' + (coat ? 'c' : 's') + (opts.key || ''); };

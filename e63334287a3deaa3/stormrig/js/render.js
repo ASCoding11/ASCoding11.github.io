@@ -128,6 +128,7 @@
   };
   // wire a standard material's shader (inside onBeforeCompile) into the light volume and the wet of the rain
   R.light = function (sh) {
+    if (sh.fragmentShader.indexOf('tVolA') >= 0) return;
     for (var k in R.vol) sh.uniforms[k] = R.vol[k];
     if (sh.vertexShader.indexOf('varying vec3 vWp;') < 0) sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n { vec4 wpq = vec4( transformed, 1.0 );\n #ifdef USE_INSTANCING\n wpq = instanceMatrix * wpq;\n #endif\n vWp = ( modelMatrix * wpq ).xyz; }');
     if (sh.fragmentShader.indexOf('varying vec3 vWp;') < 0) sh.fragmentShader = 'varying vec3 vWp;\n' + sh.fragmentShader;
@@ -137,7 +138,9 @@
         ' vec3 vlc = texture( tVolA, vlp ).rgb; vlc *= vlc * 4.0 * uVolK; vec3 vld = texture( tVolB, vlp ).xyz * 2.0 - 1.0; float vlk = clamp( length( vld ), 0.0, 1.0 );',
         ' IncidentLight vll; vll.visible = true; vll.color = vlc * vlk * 2.2; vll.direction = normalize( ( viewMatrix * vec4( vld + vec3( 0.0, 1e-4, 0.0 ), 0.0 ) ).xyz );',
         ' RE_Direct( vll, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );',
-        ' irradiance += vlc * ( 1.0 - 0.55 * vlk ) * ( 0.8 + 0.2 * vwn.y ) * 1.6; }'].join('\n'));
+        ' irradiance += vlc * ( 1.0 - 0.55 * vlk ) * ( 0.8 + 0.2 * vwn.y ) * 1.6;',
+        // bare metal needs something to reflect: the light a couple of metres off, the way the reflection points
+        '#if defined( RE_IndirectSpecular )\n vec3 vrd = inverseTransformDirection( reflect( - geometryViewDir, normal ), viewMatrix ); vec3 vrl = texture( tVolA, ( vWp + vrd * 2.2 - uVolO.xyz ) * uVolS ).rgb; vrl *= vrl * 1.5 * uVolK; radiance += vrl;\n#ifdef USE_CLEARCOAT\n clearcoatRadiance += vrl;\n#endif\n#endif\n }'].join('\n'));
   };
 
   // ------------------------------------------------------------------ the sky: a gradient, a break of light at the horizon, a ceiling of cloud
