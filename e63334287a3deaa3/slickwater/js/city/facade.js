@@ -8,6 +8,9 @@
  * mirrors the sky and the buildings across the street (light.js). Every edge is worked out as the share of the pixel it
  * covers, so far-off facades turn into their true average instead of shimmering.
  *
+ * On old walls: soot, brick laid again, graffiti, posters, an intercom and a house number by the door, all from the last layer of
+ * the scans (marks, scans.js). tests/light-styles.js draws one wall of every style.
+ *
  * The styles are the table F.STYLES: change a look there. Colours are eight a style; the tile's tint picks one.
  */
 (function () {
@@ -194,7 +197,7 @@
     '      if (home && h3 > 0.62 && h3 < 0.70) { lc = vec3(0.35, 0.55, 1.0); lamp *= 0.35 + 0.35 * h11(floor(uHr.x * 420.0) * 0.13 + h1); }',
     '#ifdef ROOMS',
     '      if (w.x < 0.14 && P1.y != 7.0) { float rw = P1.y >= 4.0 && P1.y < 6.0 ? bw * 3.0 : bw, ox = P1.y >= 4.0 && P1.y < 6.0 ? (mod(bi, 3.0) + 0.5) * bw + q.x : q.x + bw * 0.5; float rid = P1.y >= 4.0 && P1.y < 6.0 ? floor(bi / 3.0) : bi; vec2 en = vec2(clamp(ox, 0.01, rw - 0.01), clamp(q.y, 0.01, fh - 0.01));',
-    '        if (home) { float more = max(0.0, 3.4 - rw); ins = photo(vec2(en.x + more * 0.5, en.y), vec3(-v.x, -v.y, v.z), vec3(rw + more, fh, 4.5), 20.0 + floor(h11(rid * 3.1 + fl * 17.0 + seed) * 11.99), h2 < 0.5 ? 1.0 : -1.0, lc * lamp * 1.75); } else ins = room(en, vec3(-v.x, -v.y, v.z), vec3(rw, fh, 6.0), rid * 3.1 + fl * 17.0 + seed, lamp); } else',
+    '        if (home) { float more = max(0.0, 3.4 - rw); ins = photo(vec2(en.x + more * 0.5, en.y), vec3(-v.x, -v.y, v.z), vec3(rw + more, fh, 4.5), 20.0 + floor(h11(rid * 3.1 + fl * 17.0 + seed) * 11.99), h2 < 0.5 ? 1.0 : -1.0, lc * lamp * 1.45); } else ins = room(en, vec3(-v.x, -v.y, v.z), vec3(rw, fh, 6.0), rid * 3.1 + fl * 17.0 + seed, lamp); } else',
     '#endif',
     '      ins += lc * lamp * mix(0.34, 0.75, far);',
     // blinds, shades and curtains
@@ -283,7 +286,7 @@
     '          else if (door) { float half2 = ow > 1.6 ? 1.0 : 0.0; f = max(1.0 - cov(g2.x, 0.12, ow - 0.12, w.x), 1.0 - cov(g2.y, 0.35, oh - 0.12, w.y)); f = max(f, line(g2.y, 2.2, 0.1, w.y)); if (half2 > 0.5) f = max(f, line(g2.x, ow * 0.5, 0.16, w.x)); cF = base == 1.0 ? mix(vec3(0.10, 0.035, 0.025), mix(vec3(0.03, 0.05, 0.045), vec3(0.16, 0.08, 0.035), h11(seed + 4.0)), h11(seed + 5.0)) : cD; if (base == 1.0) f = max(f, 1.0 - cov(g2.x, 0.3, ow - 0.3, w.x) * max(cov(g2.y, 1.1, 2.0, w.y), cov(g2.y, 2.3, oh - 0.14, w.y))); }',
     '          else { vec2 pn = base == 3.0 ? vec2(2.0, 1.0) : base == 2.0 ? vec2(3.0, 3.0) : vec2(1.0, 2.0); f = max(1.0 - cov(g2.x, 0.06, ow - 0.06, w.x), 1.0 - cov(g2.y, 0.06, oh - 0.06, w.y)); f = max(f, max(grid(g2.x, ow / pn.x, 0.05, w.x) * step(1.5, pn.x), grid(g2.y, oh / pn.y, 0.05, w.y) * step(1.5, pn.y))); if (base == 1.0) f = max(f, grid(q.x, 0.13, 0.016, w.x) * 0.9); }',
     '          gz = (1.0 - f) * inP; wall = mix(wall, mix(cB * 0.7, cF, inP), inO); wGlass = gz * inO; fRough = mix(fRough, 0.45, inO); nt *= 1.0 - inO; fOcc *= mix(1.0, 0.6, inO); fSun = mix(fSun, sk > 0.0 ? cov(q.y + sn.y * sk * dp, os, os + oh, w.y + 0.02) * cov(q.x + sn.x * sk * dp, -ow * 0.5, ow * 0.5, w.x + 0.02) : 0.0, inO);',
-    '          float wide = base == 3.0 ? sw * 3.0 : 4.0; vec3 li = vec3(1.0, 0.86, 0.66) * uHr.y * (base == 1.0 ? step(rk, uHr.z) * 0.9 : base == 4.0 ? 0.25 : 0.75); wide = max(wide, sw); float rx = base == 3.0 ? mod(u - ed, wide) : base == 2.0 ? mod(k, 2.0) * sw + q.x + sw * 0.5 : clamp(q.x + 2.0, 0.05, 3.95); if (base == 2.0) wide = sw * 2.0; cGlass = photo(vec2(clamp(rx, 0.02, wide - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), vec3(wide, g, base == 1.0 ? 4.5 : 8.0), base == 1.0 ? 20.0 + floor(h11(seed + 2.2) * 11.99) : 32.0 + floor(h11(seed + 3.1) * 3.99), 1.0, li); f0 = 0.07; }',
+    '          float wide = base == 3.0 ? sw * 3.0 : 4.0; vec3 li = vec3(1.0, 0.86, 0.66) * uHr.y * (base == 1.0 ? step(rk, uHr.z) * 0.9 : base == 4.0 ? 0.25 : 0.5); wide = max(wide, sw); float rx = base == 3.0 ? mod(u - ed, wide) : base == 2.0 ? mod(k, 2.0) * sw + q.x + sw * 0.5 : clamp(q.x + 2.0, 0.05, 3.95); if (base == 2.0) wide = sw * 2.0; cGlass = photo(vec2(clamp(rx, 0.02, wide - 0.02), clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), vec3(wide, g, base == 1.0 ? 4.5 : 8.0), base == 1.0 ? 20.0 + floor(h11(seed + 2.2) * 11.99) : 32.0 + floor(h11(seed + 3.1) * 3.99), 1.0, li); f0 = 0.07; }',
     '        if (door && near > 0.0 && base != 4.0) { float nd = 2.0 + floor(h11(seed + 60.0) * 1.7), m = floor(100.0 + 899.0 * h11(seed + 61.0)), dx = sx / 0.17 + nd * 0.5, d = floor(dx); if (d >= 0.0 && d < nd) { float dg = mod(floor(m / pow(10.0, nd - 1.0 - d) + 0.01), 10.0); if (d < 0.5) dg = max(dg, 1.0); vec2 p = vec2(fract(dx), (y - os - oh + 0.44) / 0.24), c = vec2(mod(dg, 4.0) * 0.25, floor(dg / 4.0) * 0.33); if (p.y > 0.0 && p.y < 1.0) { vec2 kk = vec2(0.25 / 0.17, 0.33 / 0.24); vec4 mk = mark(vec2(c.x + p.x * 0.25, 1.0 - c.y - 0.33 * (1.0 - p.y)), vec2(3.0), 1.0, dX * kk, dY * kk) * near; wall = over(wall, mk, 1.0); wGlass *= 1.0 - mk.a; } } }',
     '      } }'
   ];
