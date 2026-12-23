@@ -10,3 +10,10 @@ No outside models, pictures or sounds: every gun, tool and mark is made in code 
 
 **Taken here:** 00X's aiming, whole. Frontline's recoil path, wander, give-back and barrel smoke. **Better than both:** the action moves (slide, pump, bolt, cylinder, tipping barrels), ammunition counts from the moment the magazine is in, empty guns lock open, the lock lets go after 2.25 s and flicks on after somebody falls.
 **Still worse than Frontline:** hands. They reach for the magazine, but the fingers do not work the bolt or the shells.
+
+## Fights (js/ai.js)
+Own code, no outside material. How they think: one squad a side with a shared last-seen place; at most two or three may fire; a shout before the first
+round and before any round from outside the picture; the first rounds miss, then the aim closes in while you stay in sight; cover and peeking spots come
+from the city itself (`W.coverNear`), one goes round while another keeps you busy; nerve falls with friends down, wounds and no way out, and then they
+give up (`g.out = 'yield'`) or run (`'run'`). Checked by `tests/fights-check.js` (`PART=front,back,nerve,quiet,fists,bot,look`).
+What a plain bot with a rifle did there (three goes each): two guards 3/3, two guards and a Response 3/3, two Response and a Heavy 3/3, five at once 1/3 (one of the other two ran out of the minute, one was lost).

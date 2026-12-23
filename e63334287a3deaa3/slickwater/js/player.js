@@ -741,7 +741,7 @@
     if (d.pump) { RP.after(0.2, function () { RP.Audio.mech('pump', p.pos); if (p.cur === d.id) casing(p, d, p.pos); }); p.fireCd = Math.max(p.fireCd, d.pump); }
     if (d.bolt) { RP.after(0.3, function () { RP.Audio.mech('bolt', p.pos); }); RP.after(0.55, function () { if (p.cur === d.id) casing(p, d, p.pos); }); p.actor.playUpper('boltCycle', { fade: 0.1, speed: 1.2 }); }
     if (inv.mag === 0 && inv.reserve > 0) RP.after(d.pellets ? 0.45 : 0.25, function () { if (p.cur === d.id && !p.reload && p.alive) startReload(p); });
-    RP.emit('shot', p); crime(p, 'shot', res && res.ent, d.taser ? 9 : d.suppressed ? 18 : 80);
+    RP.emit('shot', p); crime(p, d.taser || d.suppressed ? 'muffled' : 'shot', res && res.ent, d.taser ? 9 : d.suppressed ? 18 : 80);
   }
   // an empty case out of the port, to the right and up
   var _ej = new T.Vector3(), _er = new T.Vector3();
