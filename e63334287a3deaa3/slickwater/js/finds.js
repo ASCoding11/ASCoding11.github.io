@@ -186,8 +186,8 @@
   function umbrella(B, low) {
     B.col('curb', 1.05, 'paving').box(-3.4, 0, -3.4, 3.4, 1.4, 3.4); B.col('curb', 1.2, 'paving').box(-2.5, 1.4, -2.5, 2.5, 2.2, 2.5);
     B.col('brick', 0.8, 'plaster'); bar(B, [0, 2, 0], [0, 10, 0], 2.6); B.col('carE', 1); bar(B, [0, 10, 0], [0, 11.2, 0], 3); B.col('ink', 1.7, 'plaster'); bar(B, [0, 11.2, 0], [0, 56, 0], 1.5);
-    const plum = (k) => (k & 1 ? B.col('wallF', 1, 'plaster') : B.col('pntPlum', 1.35, 'plaster')), n = 8; turn(B, 0, 0, [[16.5, 43.4], [14.2, 49.6], [8.6, 54.4], [0, 57]], n, plum, 0);
-    for (let k = 0; k < n; k++) { const a = k * PI * 2 / n, b = (k + 1) * PI * 2 / n, P = (r, y, t) => [Math.sin(t) * r, y, Math.cos(t) * r]; if (k & 1) B.col('wallF', 0.62); else B.col('pntPlum', 0.8); B.face([P(16.5, 43.4, a), P(16.5, 43.4, b), P(0.7, 52, b), P(0.7, 52, a)], [0, 60, 0]); }      // from below, where most people see it
+    const plum = (k) => (k % 4 === 1 ? B.col('wallF', 1, 'plaster') : B.col('pntPlum', k & 1 ? 2.5 : 1.9, 'plaster')), n = 8; turn(B, 0, 0, [[16.5, 43.4], [14.2, 49.6], [8.6, 54.4], [0, 57]], n, plum, 0);
+    for (let k = 0; k < n; k++) { const a = k * PI * 2 / n, b = (k + 1) * PI * 2 / n, P = (r, y, t) => [Math.sin(t) * r, y, Math.cos(t) * r]; if (k % 4 === 1) B.col('wallF', 0.62); else B.col('pntPlum', k & 1 ? 1.5 : 1.15); B.face([P(16.5, 43.4, a), P(16.5, 43.4, b), P(0.7, 52, b), P(0.7, 52, a)], [0, 60, 0]); }      // from below, where most people see it
     B.col('carE', 1.1); bar(B, [0, 56.7, 0], [0, 62, 0], 0.9);
     if (low) return;
     B.col('ink', 1.7); for (let k = 0; k < n; k++) { const a = k * PI * 2 / n; bar(B, [Math.sin(a) * 0.7, 37.5, Math.cos(a) * 0.7], [Math.sin(a) * 11.6, 45.9, Math.cos(a) * 11.6], 0.3, 3); B.col('carE', 1); const x = Math.sin(a) * 16.5, z = Math.cos(a) * 16.5; B.box(x - 0.25, 42.9, z - 0.25, x + 0.25, 43.5, z + 0.25, ''); B.col('ink', 1.7); }

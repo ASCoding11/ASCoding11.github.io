@@ -522,8 +522,8 @@ What is on the bare ground, in `js/blocks.js` and nowhere else. Built for the Ol
 - **`GROUND`**: a pattern on every lot of a district (chequered paving with brick bands; concrete with tarred joints, stains and a yellow line; bands of
   granite), 6 cm up: over the lot's own ground, under the bays, the paving round buildings and the named places. Every layer
   of ground is at least 5 mm from the next (`blocks-check.js`), which at the grazing angles of a street is metres along the ray, so nothing flickers.
-- **`BLOCKS`**: one idea a lot, in rectangles worked out from the lot: 3 m from walls, off bays, trees, jobs, hidden things and the way to and from
-  every ramp, 4 m from one another. An idea belongs to one district: laundry, market, orange garden, cafe, boules and fountain; boats on trestles, buoys,
+- **`BLOCKS`**: one idea a lot, in rectangles worked out from the lot: off bays, trees, jobs, hidden things and the way to and from
+  every ramp, 4 m from one another, 4.6 m from walls (at 3 m a car got wedged between) and off the lane in front of a yard's bays, 12 m wide, out to the street. An idea belongs to one district: laundry, market, orange garden, cafe, boules and fountain; boats on trestles, buoys,
   ropes and chain, pallets, a sail being mended and berths; planters, desks outdoors, court, pool, giant chess and giant stationery.
 - An idea is one function, run at load for what is solid and where people may be, and again when the lot is drawn. What is solid does not depend on Low.
 - **Solid**: `box.low` (under 1.1 m) stops feet and wheels but not `C.sees`, cameras or guards; `C.raycast(..., true)` counts it, which is
