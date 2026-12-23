@@ -356,5 +356,11 @@
 {"area": "seaport", "name": "Fulton Street in the Seaport", "at": [1395, 1.7, 5690, 122, 8]},
 {"area": "seaport", "name": "Schermerhorn Row from the river", "at": [1476, 1.7, 5740, 297, 8]},
 {"area": "seaport", "name": "Front Street, Seaport", "at": [1450, 1.7, 5642, 207, 6]},
+{"area": "midtown east", "name": "Tudor City's front on First Avenue", "at": [1660, 2, 330, 240, 14]},
+{"area": "midtown east", "name": "Tudor City, the blank river walls", "at": [1690, 3, 290, 280, 30]},
+{"area": "midtown east", "name": "Tudor City Place, the three towers", "at": [1572, 20, 300, 110, 25]},
+{"area": "midtown east", "name": "Amster Yard, the garden", "at": [1280, 1.8, -360, 60, 10]},
+{"area": "midtown east", "name": "125 East 38th, at Lexington", "at": [1048, 1.8, 562, 310, 16]},
+{"area": "midtown east", "name": "Fifth and 57th, west side", "at": [588, 1.8, -930, 290, 12]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
