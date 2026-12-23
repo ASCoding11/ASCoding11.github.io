@@ -9,6 +9,6 @@ Fifth Avenue's east side to the river, 34th to 60th Street: `js/city/landmarks/m
 
 ## Not true to life
 
-- The glass cube is drawn as its seams: the panes themselves cannot be seen.
+- The glass cube shows its far panes as pale glass and leaves out the near ones; you cannot see the street through it, or go in.
 - The tram's cabins hang still.
 - Interiors are not built, apart from what can be seen through a window or a court.
