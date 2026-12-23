@@ -309,5 +309,10 @@
 {"area": "downtown", "name": "The synagogue in Pike Street", "at": [1874, 1.7, 4600, 40, 18]},
 {"area": "downtown", "name": "Church of Sea and Land, Market and Henry", "at": [1762, 1.7, 4690, 215, 16]},
 {"area": "downtown", "name": "Chatham Square library", "at": [1579, 1.7, 4755, 144, 28]},
+{"area": "villages", "name": "Engine 33, Great Jones Street", "at": [1148, 1.7, 3320, 8, 16]},
+{"area": "villages", "name": "Fleming Smith, Washington at Watts", "at": [-6, 1.7, 4274, 115, 24]},
+{"area": "villages", "name": "The Meader building, 14th and Seventh", "at": [-2, 1.7, 2456, 130, 24]},
+{"area": "villages", "name": "The Manhattan Savings Bank, Bleecker Street", "at": [926, 1.7, 3476, 42, 20]},
+{"area": "villages", "name": "The Roosevelt Building, 13th and Broadway", "at": [896, 1.7, 2546, -70, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
