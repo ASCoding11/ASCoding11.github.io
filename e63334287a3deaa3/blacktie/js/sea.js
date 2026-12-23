@@ -10,6 +10,8 @@
  *   body      sunlight that went in and came back: pale turquoise over a shallow bottom, deep blue offshore, by the
  *             depth from the land's heights
  *   foam      where the swell meets the shore and the rocks
+ *   wake      behind a moving boat: its way is drawn as a band into a small picture of the water seen from above (foam,
+ *             and how high its waves stand), which the shader lays on the water (S.wake, called by vehicles.js)
  *
  * RP.Sea.update runs every frame, so it also drives the map's chunk streaming (RP.B.stream, RP.Flora.stream).
  */
@@ -58,6 +60,54 @@
     return rt.texture;
   }
 
+  // ------------------------------------------------------------------ wakes
+  // A boat leaves two lines of points, where its bow and its stern have been. From the bow two waves run along the hull
+  // and then spread out behind it, breaking white; behind the stern lies the water its screw has churned.
+  var TR = [], WK = null, WSIZE = 104, WN = 70, WTR = 2, WROWS = WTR * 2 * (WN + 3);
+  function follow(o, x, z, k) {
+    var L = o.P, l = L[L.length - 1], d = l ? Math.hypot(x - l.x, z - l.z) : 0;
+    if (!l || d > 1.1 && k) { if (d > 6) L.length = 0; L.push({ x: x, z: z, t: S.t, k: k, s: l ? l.s + d : 0 }); if (L.length > WN) L.shift(); d = 0; l = L[L.length - 1]; }
+    o.x = x; o.z = z; o.k = k; o.s = l.s + d;
+  }
+  S.wake = function (v) {   // every simulation step, for a boat under way
+    var tr = v.trail, k = M.clamp((Math.abs(v.v) - 1.5) / 8, 0, 1), s = Math.sin(v.yaw), c = Math.cos(v.yaw), hl = v.ty.len / 2;
+    if (!tr) { if (!k || TR.length >= WTR) return; tr = v.trail = { v: v, len: v.ty.len, hw: v.ty.wid / 2, lines: [{ P: [] }, { P: [], stern: true }] }; TR.push(tr); }
+    follow(tr.lines[0], v.pos.x + s * hl * 0.8, v.pos.z + c * hl * 0.8, k); follow(tr.lines[1], v.pos.x - s * hl * 0.96, v.pos.z - c * hl * 0.96, k);
+  };
+  S.calm = function () { TR.forEach(function (tr) { tr.v.trail = null; }); TR.length = 0; };
+  function wakes() {
+    var U = S.mat.uniforms, i, j;
+    for (i = TR.length - 1; i >= 0; i--) { var tr = TR[i]; tr.lines.forEach(function (o) { while (o.P.length && !(S.t - o.P[0].t >= 0 && S.t - o.P[0].t < 6.5)) o.P.shift(); }); if (!tr.lines[0].P.length || !tr.lines[1].P.length) { tr.v.trail = null; TR.splice(i, 1); } }
+    if (!TR.length) { U.uWake.value.w = 0; return; }
+    if (!WK) {
+      var g = new T.BufferGeometry(), ix = []; g.setAttribute('position', new T.BufferAttribute(new Float32Array(WROWS * 6), 3).setUsage(T.DynamicDrawUsage)); g.setAttribute('aQ', new T.BufferAttribute(new Float32Array(WROWS * 8), 4).setUsage(T.DynamicDrawUsage));
+      for (i = 0; i < WROWS - 1; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); g.setIndex(ix);
+      var m = new T.ShaderMaterial({ uniforms: { uW: { value: new T.Vector3() }, uB: { value: new T.Vector2() } }, side: T.DoubleSide, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, blending: T.CustomBlending, blendEquation: T.MaxEquation, blendSrc: T.OneFactor, blendDst: T.OneFactor,
+        vertexShader: 'attribute vec4 aQ; uniform vec3 uW; varying vec4 vQ; void main(){ vQ = aQ; gl_Position = vec4((position.xz - uW.xy) / uW.z * 2.0, 0.0, 1.0); }',
+        fragmentShader: [   // vQ: metres off the middle, metres behind the bow (below 0: behind the stern), seconds old, how fast it was going (0 to 1); uB: the boat's length and half its width
+          'varying vec4 vQ; uniform vec2 uB;', 'void main(){ float x = abs(vQ.x), s = vQ.y, a = vQ.z, foam, high;',
+          '  if (s >= 0.0) { float w = 0.12 + min(uB.y * 1.06, s * 0.52) + max(0.0, s - uB.x * 0.55) * 0.17, e = (x - w) / (0.17 + 0.026 * s), arm = exp(-e * e); foam = arm * smoothstep(0.0, 1.2, s) * exp(-a / 1.25); high = arm * exp(-a / 2.4); }',
+          '  else { float mid = smoothstep(0.0, 0.5, -s) * (1.0 - smoothstep(0.35, 1.0, x / (uB.y * 0.74 - 0.075 * s))); foam = mid * exp(-a / 2.6); high = mid * 0.3 * exp(-a / 1.5); }',
+          '  gl_FragColor = vec4(vec2(foam, high) * vQ.w, 0.0, 1.0); }'].join('\n') });
+      var b = new T.Mesh(g, m), sc = new T.Scene(); b.frustumCulled = false; sc.add(b);
+      WK = { g: g, m: m, sc: sc, cam: new T.Camera(), rt: new T.WebGLRenderTarget(512, 512, { depthBuffer: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }) }; U.tWake.value = WK.rt.texture;
+    }
+    var P = WK.g.attributes.position.array, Q = WK.g.attributes.aQ.array, n = 0, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    function row(x, z, nx, nz, s, t, k) { var B = 2.2 + Math.abs(s) * 0.24; for (var e = -1; e < 2; e += 2) { P[n * 3] = x + nx * B * e; P[n * 3 + 2] = z + nz * B * e; Q[n * 4] = B * e; Q[n * 4 + 1] = s; Q[n * 4 + 2] = t; Q[n * 4 + 3] = k; n++; } }
+    TR.forEach(function (tr) { tr.lines.forEach(function (h) {
+      var L = h.P, sg = h.stern ? -1 : 1, nx = 0, nz = 0;
+      for (j = L.length; j >= 0; j--) {   // from the boat back; the ends fade to nothing, so one line's band may follow another's in the same strip
+        var a = j === L.length ? h : L[j], q = j ? L[j - 1] : a, o = j < L.length ? (j + 1 === L.length ? h : L[j + 1]) : a, dx = o.x - q.x, dz = o.z - q.z, l = Math.hypot(dx, dz), age = a === h ? 0 : S.t - a.t; if (l > 0.05) { nx = -dz / l; nz = dx / l; }
+        if (a === h) row(a.x, a.z, nx, nz, sg * 0.001, 0, 0); row(a.x, a.z, nx, nz, sg * (h.s - a.s + 0.001), age, a.k); if (!j) row(a.x, a.z, nx, nz, sg * (h.s - a.s + 0.001), age, 0);
+        x0 = Math.min(x0, a.x); x1 = Math.max(x1, a.x); z0 = Math.min(z0, a.z); z1 = Math.max(z1, a.z);
+      }
+    }); });
+    var tx = WSIZE / 512, U3 = WK.m.uniforms, was = R.renderer.getRenderTarget(); U3.uW.value.set(Math.round((x0 + x1) / 2 / tx) * tx, Math.round((z0 + z1) / 2 / tx) * tx, WSIZE); U3.uB.value.set(TR[0].len, TR[0].hw);
+    WK.g.attributes.position.needsUpdate = WK.g.attributes.aQ.needsUpdate = true; WK.g.setDrawRange(0, (n / 2 - 1) * 6);
+    R.renderer.setRenderTarget(WK.rt); R.renderer.render(WK.sc, WK.cam); R.renderer.setRenderTarget(was);
+    U.uWake.value.set(U3.uW.value.x, U3.uW.value.y, WSIZE, 1);
+  }
+
   // hf: the land's heights; reef: rocks standing in the water, [x, z, half size, top] four numbers each
   S.build = function (hf, reef) {
     var q = R.q.sea, seg = q === 2 ? 220 : q === 1 ? 150 : 12;   // (Low: no swell, so hardly any corners)
@@ -79,7 +129,7 @@
     tex.magFilter = tex.minFilter = T.LinearFilter; tex.needsUpdate = true;
     var u = Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog), {
       uTime: { value: 0 }, tLand: { value: tex }, uHF: { value: new T.Vector4(hf.x0 - hf.cell / 2, hf.z0 - hf.cell / 2, hf.nx * hf.cell, hf.nz * hf.cell) },
-      tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, uSunDir: { value: R.sunDir }, uSun: { value: new T.Color() }, uFill: { value: new T.Color() }
+      tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, uSunDir: { value: R.sunDir }, uSun: { value: new T.Color() }, uFill: { value: new T.Color() }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) }
     });
     u.uHazeRing = RP.Sky.fogU; for (var k in RP.Sky.U) u[k] = RP.Sky.U[k];
     var wv = WAVES.map(function (w) { return 'vec4(' + w.map(function (n) { return n.toFixed(3); }).join(',') + ')'; });
@@ -101,9 +151,11 @@
       ].join('\n'),
       fragmentShader: [
         RP.Sky.GLSL,
-        'uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform vec4 uHF; uniform vec3 uSunDir; uniform vec3 uSun; uniform vec3 uFill; varying vec3 vW; varying float vH;',
+        'uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform vec4 uHF; uniform vec3 uSunDir; uniform vec3 uSun; uniform vec3 uFill; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;',
         '#include <fog_pars_fragment>',
         'float land(vec2 p){ vec2 uv = (p - uHF.xy) / uHF.zw; vec2 o = step(vec2(0.0), uv) * step(uv, vec2(1.0)); return mix(-40.0, texture2D(tLand, uv).r, o.x * o.y); }',
+        // foam: how far from the lines between cells scattered at random (0 on them)
+        'float net(vec2 p){ vec2 i = floor(p), f = p - i; float a = 8.0, b = 8.0; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(float(x), float(y)), c = mod(i + g, 289.0), d = g + fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - f; float l = dot(d, d); if (l < a) { b = a; a = l; } else b = min(b, l); } return sqrt(b) - sqrt(a); }',
         'void main(){',
         '  vec3 V = cameraPosition - vW; float dist = length(V); V /= dist;',
         // the waves: slope, and the spread of the slopes this pixel is too large to show
@@ -115,6 +167,8 @@
         '  #else',
         '  spread += 0.0072;',
         '  #endif',
+        // a boat's wake: its waves tilt the water, its foam lies on it (further down)
+        '  float wk = 0.0; if (uWake.w > 0.0) { vec2 q = (p - uWake.xy) / uWake.z + 0.5; if (q.x > 0.002 && q.x < 0.996 && q.y > 0.002 && q.y < 0.996) { vec4 c = texture2D(tWake, q); wk = c.r; sl += (vec2(texture2D(tWake, q + vec2(0.002, 0.0)).g, texture2D(tWake, q + vec2(0.0, 0.002)).g) - c.g) * 1.3; } }',
         '  vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
         '  float depth = max(0.0, vH - land(p));',
         // the mirror: seen from low down the wave sides turned toward us are what shows, so the ray goes up by the spread
@@ -140,6 +194,10 @@
         '  if (depth < 2.2) { float f1 = texture2D(tWave, p * 0.31 + uTime * 0.02).a, f2 = texture2D(tWave, p.yx * 0.83 - uTime * 0.03).a, lace = smoothstep(0.36, 0.62, f1 * 0.55 + f2 * 0.45);',
         '    float foam = (1.0 - smoothstep(0.0, reach, depth)) * (0.35 + 0.65 * lace) + (1.0 - smoothstep(0.0, 0.22, abs(depth - reach - 0.75))) * lace * 0.55;',
         '    col = mix(col, lit * 0.62, clamp(foam, 0.0, 0.92)); }',
+        // fresh it is nearly solid, then the holes in it grow until only a net of thin lines is left; the water under it is
+        // full of air, and paler
+        '  if (wk > 0.01) { vec2 o = p + texture2D(tWave, p * 0.11).xy * 0.16; float n = min(net(o * 1.15), 0.06 + net(o * 2.9) * 0.8), open = wk * 0.62; n = (1.0 - smoothstep(open * 0.45, open + 0.07, n)) * smoothstep(0.01, 0.22, wk);',
+        '    col = mix(col, lit * vec3(0.07, 0.20, 0.23), smoothstep(0.0, 0.8, wk) * 0.6); col = mix(col, lit * (0.42 + 0.20 * smoothstep(0.0, 0.55, net(o * 0.62 + 7.3)) + 0.10 * smoothstep(0.0, 0.5, net(o * 2.3 + 3.1))), n * 0.92); }',
         '  float alpha = mix(0.35, 1.0, smoothstep(0.0, 1.8, depth)); alpha = max(alpha, fres);',
         '  gl_FragColor = vec4(col, alpha);',
         '  #include <tonemapping_fragment>',
@@ -215,6 +273,7 @@
     RP.Flora.stream(cam);                        // and so do the plants (flora.js)
     if (!S.mesh) return;
     S.mat.uniforms.uTime.value = S.t = t;
+    if (!RP._noDraw) wakes();
     var st = S.step;
     S.mesh.position.set(Math.round(cam.position.x / st) * st, 0, Math.round(cam.position.z / st) * st);
   };

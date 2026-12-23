@@ -223,9 +223,13 @@
     for (var i = 0; i < n; i++) emit(F.alpha, { x: x, y: y, z: z, vx: nx * rnd(1, 4) + rnd(-1.5, 1.5), vy: ny * rnd(1, 3) + rnd(0.5, 3), vz: nz * rnd(1, 4) + rnd(-1.5, 1.5),
       max: rnd(0.5, 1), size0: rnd(0.035, 0.075), size1: 0.03, r: c.r, g: c.g, b: c.b, a0: 1, a1: 1, grav: 9.8, drag: 0.5, spin: rnd(-10, 10), floor: RP.W.terrainH(x, z), tile: 3 });
   };
-  // white water: a soft patch that spreads and fades where it lies (a boat's bow and wake)
-  F.foam = function (x, y, z, vx, vz, size, life) {
-    emit(F.alpha, { x: x, y: y, z: z, vx: vx + rnd(-0.3, 0.3), vy: rnd(0, 0.3), vz: vz + rnd(-0.3, 0.3), max: life * rnd(0.8, 1.2), size0: size * 0.6, size1: size * 2.2, r: 0.93, g: 0.97, b: 1, a0: 0.6, a1: 0, drag: 1.5, grav: 0, tile: 2, spin: rnd(-0.5, 0.5) });
+  // the drops a boat's bow throws out to both sides (its wake is part of the water: sea.js)
+  F.spray = function (v, k) {
+    var s = Math.sin(v.yaw), c = Math.cos(v.yaw), hl = v.ty.len / 2, y = v.g.position.y + 0.12;
+    for (var sd = -1; sd < 2; sd += 2) for (var i = 0; i < 2; i++) {
+      var f = hl * rnd(0.42, 0.72), w = v.ty.wid * 0.5 * (1 - (f / hl - 0.4) * 1.1) + 0.08, o = rnd(1.2, 3.4) * k, d = v.v * rnd(0.45, 0.8);
+      emit(F.alpha, { x: v.pos.x + s * f + c * sd * w, y: y, z: v.pos.z + c * f - s * sd * w, vx: s * d + c * sd * o, vy: rnd(0.7, 2.3) * k, vz: c * d - s * sd * o, max: rnd(0.3, 0.6), size0: rnd(0.05, 0.12), size1: rnd(0.16, 0.42), r: 0.88, g: 0.93, b: 0.96, a0: 0.75, a1: 0, grav: 9.8, drag: 0.8, tile: 0 });
+    }
   };
   F.splash = function (x, y, z, k) {
     k = k || 1;

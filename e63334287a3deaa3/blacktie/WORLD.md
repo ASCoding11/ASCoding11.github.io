@@ -19,7 +19,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/cars.js`, `js/craft.js` | the shapes of cars, the launch, small boats, scooters, van, coach, nets |
 | `js/mapkit.js` | the builders the map is written with (`RP.Kit`): land, stairs, lamps, tables, trees, planters |
 | `js/houses.js`, `js/landmarks.js`, `js/rooms.js`, `js/roads.js` | houses; cathedral, church, tower, fountains; the villa inside and out; roads, walls, terraces, tunnels, the bridge |
-| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), pools |
+| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), pools |
 | `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
 | `js/fx.js` | smoke, dust, fire and explosions, lit by the sun and the sky like everything else; bullet marks; the dark patch under a car |

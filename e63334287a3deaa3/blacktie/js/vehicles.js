@@ -150,7 +150,7 @@
   };
   V.clear = function () {
     V.list.forEach(function (v) { if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true; });
-    V.list = []; stopEngine();
+    V.list = []; stopEngine(); RP.Sea.calm();
   };
   function cellsOf(b) {
     var out = [], gx0 = Math.floor((b.x - b.r) / CELL), gx1 = Math.floor((b.x + b.r) / CELL), gz0 = Math.floor((b.z - b.r) / CELL), gz1 = Math.floor((b.z + b.r) / CELL);
@@ -265,12 +265,9 @@
       var gf = W.ground(_f.x, _f.z, W.water + 0.3).y, gr = W.ground(_r.x, _r.z, W.water + 0.3).y;
       if (gf > W.water - 0.45 || gr > W.water - 0.45) { _f.set(fx - dx, 0, fz - dz); _r.set(rx - dx, 0, rz - dz); _w.x = _w.z = 0; v.v *= -0.25; v.hit = Math.abs(v.v); }
       else if (bump) { var bk = M.clamp((Math.hypot(_f.x - fx, _f.z - fz) + Math.hypot(_r.x - rx, _r.z - rz)) / Math.max(1e-3, sp * dt), 0, 1); if (bk > 0.35 && sp * bk > 3) v.hit = sp * bk * 0.7; v.v *= 1 - 0.6 * bk * bk; }
-      // foam from the bow and a wake behind
-      v.wakeT = (v.wakeT || 0) - dt; if (sp > 3 && v.wakeT <= 0 && RP.G.player && RP.G.player.pos.distanceTo(v.pos) < 60) { v.wakeT = 0.035; var ws = Math.sin(v.yaw), wc = Math.cos(v.yaw), hl2 = ty.len / 2, wk = M.clamp(sp / 14, 0.3, 1);
-        [-1, 1].forEach(function (sd) {
-          RP.FX.foam(v.pos.x + ws * hl2 * 0.5 + wc * sd * ty.wid * 0.45, W.water + 0.3, v.pos.z + wc * hl2 * 0.5 - ws * sd * ty.wid * 0.45, wc * sd * 2.2 * wk, -ws * sd * 2.2 * wk, 0.8 * wk, 0.8);
-          RP.FX.foam(v.pos.x - ws * hl2 + wc * sd * ty.wid * 0.3, W.water + 0.3, v.pos.z - wc * hl2 - ws * sd * ty.wid * 0.3, wc * sd * 0.8, -ws * sd * 0.8, 1.7 * wk, 2.2);
-        }); }
+      // the wake (sea.js), and drops thrown up at the bow
+      RP.Sea.wake(v); v.wakeT = (v.wakeT || 0) - dt;
+      if (sp > 5 && v.wakeT <= 0 && RP.G.player && RP.G.player.pos.distanceTo(v.pos) < 60) { v.wakeT = 0.03; RP.FX.spray(v, M.clamp(sp / 16, 0.3, 1)); }
     } else {
       var fy0 = W.ground(_f.x, _f.z, v.pos.y + 0.7, 0.5).y, ry0 = W.ground(_r.x, _r.z, v.pos.y + 0.7, 0.5).y;
       var ox0 = _f.x, oz0 = _f.z, ox1 = _r.x, oz1 = _r.z;
