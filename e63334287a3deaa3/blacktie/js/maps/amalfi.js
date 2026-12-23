@@ -335,13 +335,7 @@
     // the first fight starts at the gate, so there is something to hide behind there: a stone trough of flowers to either
     // side of the way in, and further on a delivery of crates and lemon boxes for the café
     K.keepDraws(0, function () {
-      [[-5.7, -7.4, 0.04], [4.9, -7.2, -0.05]].forEach(function (p) {
-        var c = Math.cos(p[2]), s = Math.sin(p[2]);
-        B.box('stone', p[0], y, p[1], 2.5, 0.92, 0.78, p[2], { col: C('#cfc5b4'), collide: 'stone', cover: true, kind: 'planter', cls: 'shell', uvs: 1.5 });
-        B.box('stone', p[0], y + 0.92, p[1], 2.62, 0.07, 0.9, p[2], { col: C('#e4dccb'), cls: 'detail', ao: 0, uvs: 1.5 });
-        for (var k = -2; k <= 2; k++) RP.Flora.plant(k % 2 ? 'gerPink' : k ? 'gerRed' : 'potIvy', p[0] + c * k * 0.48, y + 0.94, p[1] - s * k * 0.48, k * 1.7, 0.6 + 0.06 * (k & 1), 1);
-        K.occMark(p[0], p[1], 2.5, 0.8, p[2], 0.35);
-      });
+      [[-5.7, -7.4, 0.04], [4.9, -7.2, -0.05]].forEach(function (p) { K.flowerBox(p[0], p[1], y, p[2], 2.5, ['gerRed', 'gerPink', 'potIvy', 'gerPink', 'gerRed']); });
       K.crate(-7.4, -14.6, 0.12, 1.05, null, y); K.crate(-6.2, -14.9, -0.3, 0.95, '#8f7253', y); K.box(-7.35, -14.6, y + 1.05, 0.3, '#e9c93a', 1); K.box(-6.1, -13.7, y, 1.2, '#e9c93a', 2);
     }, 0.17);
     K.car(6, -32, 0.2, '#e8e2cf', 'van', y);
@@ -709,6 +703,19 @@
       K.hedge(hx2, hb, 12, 4.4, 1.25, 1.0, 0); K.skip(i ? 2 : 6);   // (6: the first of the old hedges also made its shape)
     }
     K.keepDraws(0, function () { K.villaGarden(y); }, 0.29);
+    // things to hide behind where the grounds are open. On the terrace: flowers in stone troughs between the doors and at
+    // the head of the cliff steps, a lemon tree in a stone bed where two of the inlaid bands cross. On the lawns: more of
+    // the clipped hedge. By the service gate, inside and out: the caterers' delivery, still in its crates
+    K.keepDraws(0, function () {
+      var F = ['gerRed', 'gerPink', 'potIvy', 'gerPink'];
+      [[-173, 40.2, 0, 2.6], [-167, 40.2, 0, 2.6], [-173.4, 60.4, 0, 2.6], [-183.4, 50, Math.PI / 2, 2.4]].forEach(function (t) { K.flowerBox(t[0], t[1], y, t[2], t[3], F); });
+      B.box('stone', -168.5, y, 50, 1.5, 0.93, 1.5, 0, { col: C('#cfc5b4'), collide: 'stone', cover: true, kind: 'planter', cls: 'shell', uvs: 1.5 }); B.box('stone', -168.5, y + 0.93, 50, 1.62, 0.08, 1.62, 0, { col: C('#e4dccb'), cls: 'detail', ao: 0, uvs: 1.5 });
+      K.tree('lemon', -168.5, 50, y + 0.4); K.occMark(-168.5, 50, 1.5, 1.5, 0, 0.35);
+      [[-186.4, 21.4, 3.2], [-187.2, 28.6, 3.2], [-144.7, 41.2, 3.4]].forEach(function (h) { K.hedge(h[0], Math.min(W.terrainH(h[0] - h[2] / 2, h[1]), W.terrainH(h[0] + h[2] / 2, h[1])) - 0.2, h[1], h[2], 1.25, 0.9, 0); });
+      var g = function (x, z) { return Math.min(W.terrainH(x - 0.5, z - 0.5), W.terrainH(x + 0.5, z + 0.5), W.terrainH(x - 0.5, z + 0.5), W.terrainH(x + 0.5, z - 0.5)); };
+      K.crate(-166.9, 2.5, 0.1, 1.1, null, g(-166.9, 2.5)); K.crate(-165.7, 2.2, -0.24, 1.0, '#8f7253', g(-165.7, 2.2)); K.box(-166.85, 2.45, g(-166.9, 2.5) + 1.1, 0.35, '#e9c93a', 1);
+      K.crate(-175.2, 8.4, -0.08, 1.05, '#8f7253', g(-175.2, 8.4)); K.crate(-176.4, 8.2, 0.2, 1.1, null, g(-176.4, 8.2)); K.box(-174.2, 8.5, g(-174.2, 8.5), 1.3, '#e9c93a', 2);
+    }, 0.47);
     [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-141, 14.5]].forEach(function (t) { K.tree('lemon', t[0], t[1], y); });   // round the pool, not in it
     // lemon terraces below the villa (stealth route): dry-stone retaining walls and pergolas
     // the upper terrace (20 m): a grove of nine lemons under a pergola of chestnut poles, west of the stair path's last
