@@ -12,6 +12,7 @@ const WAYS = {
   // over a knoll in Central Park
   knoll: [346, -1238, Math.PI, 700, r => r.max > 1.8 && r.d > 30],
   // up Belvedere Castle's stairs onto its terrace, and over the rock under it
+  ewalk: [1956, -1160, 0.02, 700, r => r.d > 45 && r.end < 0.6], elow: [1969, -930, 0, 700, r => r.d > 45 && r.max < 0.4, 0.4], eover: [1914.5, -700.8, -1.705, 360, r => r.end > 5 && r.d > 22, 5.5], ecurl: [1915.9, -659.5, 3.0, 160, r => r.d > 8 && r.end > 1.5, 1.9], ebridge: [1881.8, -722, 0, 420, r => r.max > 5],
   castle: [60.5, -2746, Math.PI, 500, r => r.max > 5.2 && r.end > 5.2 && r.d > 18], vista: [37, -2790, 1.57, 420, r => r.max > 1.2 && r.d > 8],
   // the High Line's seats over Tenth Avenue: down the steps to the window, which must stop you
   // the Spur: from the High Line into the passage; between the woods to the boat; along the bridge of trees; through the timber; down the stairs
@@ -56,7 +57,7 @@ for (const n of only) {
   if (!WAYS[n]) continue;
   const [x, z, yaw, steps, good, y0] = WAYS[n];   // (y0: from this height, where a deck hangs over a street)
   const r = await ev(async ([x, z, yaw, steps, y0]) => {
-    if (y0) await RP.Game.go({ x, y: y0, z, yaw }); else await __RP__.go(x, z, yaw); for (let i = 0; i < 90 && (RP.Parks.busy || i < 12); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); } if (y0) { RP.G.player.pos.set(x, y0, z); __RP__.sim(6); }
+    if (y0) await RP.Game.go({ x, y: y0, z, yaw }); else await __RP__.go(x, z, yaw); for (let i = 0; i < 90 && (RP.Parks.busy || i < 12); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); } if (y0) { for (let i = 0; i < 3; i++) { await new Promise(f => setTimeout(f, 220)); __RP__.sim(2); } RP.G.player.pos.set(x, y0, z); RP.G.player.state = 'move'; __RP__.sim(6); }
     const p = RP.G.player, a = [p.pos.x, p.pos.z]; let max = -9; __RP__.move(0, 1); for (let i = 0; i < steps; i += 10) { __RP__.sim(10); max = Math.max(max, p.pos.y); } __RP__.move(0, 0);
     return { max: +max.toFixed(2), end: +p.pos.y.toFixed(2), d: +Math.hypot(p.pos.x - a[0], p.pos.z - a[1]).toFixed(1), at: [p.pos.x.toFixed(1), p.pos.z.toFixed(1)], state: p.state };
   }, [x, z, yaw, steps, y0 || 0]);

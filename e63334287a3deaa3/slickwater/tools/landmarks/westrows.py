@@ -7,10 +7,10 @@ Two sources in a folder outside the repo, joined to our own outlines and heights
 Kind, year and floors are the City's (its 1900, 1901, 1910 and 1920 are guesses for old houses: there the style is chance too); colour is our tile's (tools/city); trim, fire stairs and shops are chance from the address, inside what is usual for that kind and year.
 RUN IT AGAIN WHENEVER THE TILES CHANGE.   python3 -B westrows.py <folder> [avenues]     avenues: only what has a front on an avenue or a wide street"""
 import json, re, sys, os, collections, hashlib, numpy as np, shapely, shapely.geometry as sg
-H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'city')]; from tile import bld; from common import wll
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'city')]; import tile; from tile import bld; from common import wll
 G0 = os.path.join(H, '..', '..'); OUT = os.path.join(G0, 'js', 'city', 'landmarks'); J = lambda n: json.load(open(os.path.join(sys.argv[1], n))); ONLY = 'avenues' in sys.argv[2:]
 R = json.load(open(os.path.join(G0, 'assets', 'city', 'roads.json'))); N = np.array(R['N']).reshape(-1, 4) / 10
-hsh = lambda s: int.from_bytes(hashlib.md5(s.encode()).digest()[:4], 'big'); X0, X1, Z0, Z1 = -1330, -5, -1115, 875; WIDE = re.compile(r'\bAv|Broadway|W (?:34|42|57) St')
+hsh = lambda s: int.from_bytes(hashlib.md5(s.encode()).digest()[:4], 'big'); X0, X1, Z0, Z1 = -1330, 115, -1115, 875; WIDE = re.compile(r'\bAv|Broadway|W (?:34|42|57) St')
 L, LK = [], []
 for q in R['E']:
     a, b = N[q[0]], N[q[1]]
@@ -37,7 +37,7 @@ def tone(i):   # the colour our tile has for it, as one of the row systems' own
     t = int(B[i][5][1]) - 8; return TONE.get(MATS[t], 'grey') if 0 <= t < len(MATS) else None
 own = set(); why = collections.Counter(); kinds = collections.Counter(); rows, blocks, lofts = [], [], []; left = []
 for x, z, r, _ in J('cuts.json'): own |= {int(i) for i in BT.query(sg.Point(x, z).buffer(r)) if np.hypot(*(B[i][1] - [x, z])) < r}
-TAKEN = [(-305, 18)]   # inside a building made by hand whose own point is another one (tests/landmarks-twice.js finds them)
+TAKEN = [(-305, 18), (-1130, 190), (-412, 530), (-345.4, -705.4)]   # inside a building made by hand whose own point is another one (tests/landmarks-twice.js finds them)
 for x, z in TAKEN: own |= {int(i) for i in T.query(sg.Point(x, z), predicate='intersects')}
 short = lambda a: re.sub(r'(?<=\d)(St|Nd|Rd|Th)\b', lambda m: m.group(1).lower(), a.title()).replace(' Street', '').replace(' Avenue', ' Av')
 seen = set(); P0 = sorted((x for x in J('pluto.json') if 'longitude' in x), key=lambda x: (x['block'], int(x['lot'])))
@@ -50,14 +50,20 @@ near.sort(); done = set(); pair = {}
 for d, n, i in near:   # the nearest lot to a building gets it
     if n in done or i in pair: continue
     done.add(n); pair[i] = n
-for i, n in sorted(pair.items(), key=lambda t: t[1]):
-    x = P0[n]
+QT = shapely.STRtree(Q); more = set()   # a second and third house on one lot: what the nearest lot says, if it is a house
+for i in range(len(B)):
+    if i in pair or i in own or not 8 < float(B[i][6][0]) < 40: continue
+    c = [(U[i].distance(Q[int(n)]), int(n)) for n in QT.query(U[i].buffer(32))]
+    if c and P0[min(c)[1]].get('bldgclass', '?')[0] in 'CSABDKR': pair[i] = min(c)[1]; more.add(i)
+for i, n in sorted(pair.items(), key=lambda t: (t[1], t[0])):
+    x = P0[n] if i not in more else {**P0[n], 'numfloors': 0, 'bldgclass': 'C7' if P0[n]['bldgclass'][0] in 'DKR' else P0[n]['bldgclass'], 'lot': '%s%d' % (P0[n]['lot'], i % 97)}
     if i in own: why['by hand'] += 1; continue
     cl = x.get('bldgclass', '?'); y = int(float(x.get('yearbuilt') or 0)) or 1905; a = short(x.get('address', '')); h = hsh(a + str(x['lot'])); hm = float(B[i][6][0]); g = big(U[i])
     if a in ('509 West 38',): why['inside its neighbour'] += 1; continue
     if g.area < .85 * U[i].area: why['in several pieces'] += 1; continue
     P = ring(g.simplify(.5)); P = ring(g.simplify(1.2)) if len(P) > 24 else P; F = fronts(P, 2.6)
     if not F or max(f[1] for f in F) < 3.5 or hm < 3.4 or g.area < 28 or len(P) > 34: why['no front, or its shape'] += 1; continue
+    if B[i][1][0] > -5 and not any(P[f[0]][0] < 14 for f in F): why['east of Seventh'] += 1; continue   # (only what looks onto Seventh Avenue)
     wide = [f for f in F if WIDE.search(f[2])]; av = bool(wide)
     if ONLY and not av: why['side street'] += 1; continue
     low = min((float(yy) for yy, p in B[i][4] if len(p) > 2 and sg.Polygon(p).area > .28 * U[i].area), default=hm); low = low if low > 9 else hm
@@ -90,6 +96,11 @@ for i, n in sorted(pair.items(), key=lambda t: t[1]):
     st = {'gar': max(1, round((low - .8) / 3.8)), 'shop': max(1, round((low - 1.2) / 3.8))}.get(k) or max(2, 1 + round((low - (1.2 if k == 'flat' else .9) - (4.1 if low > 18 else 3.6)) / (3.25 if k == 'flat' else 3.0)))
     fl = (1 if cl[0] in 'SK' or cl == 'C7' or av and k != 'gar' and float(x.get('comarea') or 0) > 0 or k == 'flat' and av else 0) | (2 if k == 'flat' and low > 11 and h % 3 else 0) | (4 if 1925 < y < 1946 else 0)
     blocks.append((cell, c0, head + [c, k, st, s, up, y, fl])); kinds[k] += 1
+# whole or tall ones the lots don't lead to (their point lies in another building, or they fill a whole lot in pieces): who they are, from the lots and the scan's count of floors
+EXTRA = [(27.7, -995.6, '171 West 57', 'D4', 1922), (-31.5, -1025.7, '200 West 58', 'D4', 1912), (-38.6, -1087.5, '200 Central Park South', 'D4', 1963), (26.2, -817.3, '871 7 Av', 'H3', 1929), (-865, -845.1, '841 10 Av', 'D8', 2002), (-1050.8, -756.5, '778 11 Av', 'D6', 1974), (-1055, -127.6, '636 11 Av', 'O3', 1917), (-495.3, -1090, '345 West 58', 'D4', 1957), (-44.9, -528.1, '1652 Broadway', 'H3', 1963)]
+left = [l for l in left if l[1] not in {e[2] for e in EXTRA}]
+for x, z, a, cl, y in EXTRA:
+    b = tile.bld(x, z, 60); q = min(b, key=lambda q: np.hypot(q[1][0] - x, q[1][1] - z)); assert np.hypot(q[1][0] - x, q[1][1] - z) < 1, a; left.append((30, a, cl, y, round(float(q[6][0])), [float(q[1][0]), float(q[1][1])]))
 def group(S, n):   # houses side by side in one landmark: at most n, from one street of one block
     G = collections.defaultdict(list); out = []
     for cell, c, r in S: G[cell].append((c, r))

@@ -19,6 +19,7 @@ RP.PLACES = {
   christopher: { x: 28, z: 3070, door: [24, 3066.5, 0.79], name: 'Christopher Street' },
   chrysler: { x: 1081, z: 197, door: [1060.5, 197, 1.44], name: 'Chrysler Building' },
   cityHall: { x: 916, z: 5222, door: [911.5, 5234.5, 2.75], name: 'City Hall' },
+  clock: { x: 894, z: 204.5, door: [894, 204.5, 0], name: 'Grand Central, the door to the clock' },
   columbusCircle: { x: -278, z: -1138, door: [-278, -1138, 0], name: 'Columbus Circle' },
   diner: { x: 1968, z: 4407, door: [1968.5, 4407.5, 2.09], name: "Nell's Diner" },
   domino: { x: 3630, z: 3485, door: [3630, 3485, 0], name: 'Domino Park' },
