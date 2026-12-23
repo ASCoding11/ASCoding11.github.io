@@ -1,0 +1,23 @@
+{
+  "kind": "fix",
+  "title": "Prompted: smarter prompt pasting and safer drafts",
+  "tags": [
+    "Prompted"
+  ],
+  "items": [
+    "Paste a messy supplement page and get clean prompts: headings are skipped and \"answer each in 50 words\" fills in every limit.",
+    "Your last words are saved even if you close the tab mid-sentence, and two open tabs no longer overwrite each other.",
+    "Fold away schools you're done with, clear the example in one tap, and see which early deadlines have passed."
+  ],
+  "link": {
+    "text": "Open Prompted",
+    "href": "/prompted/"
+  },
+  "es": {
+    "Prompted: smarter prompt pasting and safer drafts": "Prompted: pegar enunciados mejor y borradores más seguros",
+    "Paste a messy supplement page and get clean prompts: headings are skipped and \"answer each in 50 words\" fills in every limit.": "Pega una página de suplementos desordenada y obtén enunciados limpios: los títulos se saltan y \"responde cada una en 50 palabras\" llena cada límite.",
+    "Your last words are saved even if you close the tab mid-sentence, and two open tabs no longer overwrite each other.": "Tus últimas palabras se guardan aunque cierres la pestaña a media frase, y dos pestañas abiertas ya no se sobrescriben.",
+    "Fold away schools you're done with, clear the example in one tap, and see which early deadlines have passed.": "Pliega las universidades que ya terminaste, borra el ejemplo con un toque y mira qué fechas anticipadas ya pasaron.",
+    "Open Prompted": "Abrir Prompted"
+  }
+}
