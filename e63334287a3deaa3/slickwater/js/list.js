@@ -399,6 +399,7 @@
       menu
       locker
       mycars
+      photo
       roofads
       credits
       here
