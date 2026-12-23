@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Explore: climb the Eiffel Tower, girder by girder": "Explore: sube a la Torre Eiffel, viga a viga",
+    "Explore": "Explore",
+    "Climb the tower": "Subir a la torre",
+    "Take the stairs up the south leg on foot, or ride the lift to all three floors and look down through the glass one.": "Sube a pie por las escaleras de la pata sur, o toma el ascensor a las tres plantas y mira hacia abajo por el suelo de cristal.",
+    "Find Gustave Eiffel’s own room at the very top, with him and Thomas Edison still sitting in it.": "Encuentra la habitación de Gustave Eiffel en lo más alto, con él y Thomas Edison todavía sentados dentro.",
+    "See the rooftops of Paris out to the horizon, and pick out Notre-Dame, the Arc de Triomphe and Sacré-Cœur.": "Mira los tejados de París hasta el horizonte y busca Notre-Dame, el Arco de Triunfo y el Sacré-Cœur.",
+    "Cross the Seine to the Trocadéro, where twenty water cannons fire at the tower. Then come back at sunset.": "Cruza el Sena hasta el Trocadéro, donde veinte cañones de agua disparan hacia la torre. Y vuelve al atardecer.",
     "Explore: stand on the Statue of Liberty’s torch": "Explore: sube a la antorcha de la Estatua de la Libertad",
     "Explore": "Explore",
     "Climb the statue": "Subir a la estatua",
