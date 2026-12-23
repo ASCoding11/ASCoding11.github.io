@@ -97,6 +97,8 @@
   // ------------------------------------------------------------------ the Public Library on Fifth Avenue (1911)
   S('lib', { kind: 5, bay: 5.6, fh: 11.5, w: 2.9, h: 7.4, sill: 2.4, n: 1, dep: 0.7, px: 2, py: 4, tex: 'stucco', wall: '#bdb7a9', mu: '#3b3a34', jw: 1.8, jh: 0.72, rough: 0.6, grit: 0.75, bl: 0.2, e: 1.8 }); S('libW', { kind: 1, bay: 5.6, fh: 4.6, w: 1.6, h: 2.3, sill: 1.1, py: 2 }, 'lib');
   S('libStack', { kind: 1, bay: 3.2, fh: 22, w: 1.3, h: 19.5, sill: 1.2, n: 1, dep: 0.4, px: 1, py: 9 }, 'lib');
+  // (its steps and lions stay in view: the terrace's locusts stand in two rows on either side, not where the park's trees would)
+  if (RP.Park) { RP.Park.OFF.push([457, 256, 574, 386]); [-1, 1].forEach(function (s) { [25, 33.6, 42.2, 50.8].forEach(function (d, i) { RP.Park.PLANT.push(['locust', 552.5, 320.9 + s * d, 9.6 + (i * 7 + s) % 3 * 0.9], ['locust', 562, 320.9 + s * (d + 1.5), 10.4 + (i * 5 + s) % 3 * 0.8]); }); }); }
   L.add('library', {
     x: 501, z: 321, near: 240, cut: [[504, 322.1, 3], [448.1, 301, 2]],
     shell: function (k) {

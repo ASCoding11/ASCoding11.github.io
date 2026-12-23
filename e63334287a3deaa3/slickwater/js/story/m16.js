@@ -32,7 +32,7 @@
     setup: function (mm) { mm.m = mem(); mm.plan = mm.from >= 9 ? 'dn' + mm.m.down : 'up' + mm.m.up; mm.slips = 0; mm.letgo = 0; mm.loads = 0; mm.deeds = 0; mm.cash = 0; if (mm.from >= 9) { mm.deeds = mm.m.deeds || 40; mm.cash = mm.m.cash || 0; mm.letgo = mm.m.letgo || 0; } flags(mm); },
     clear: function () { A.clear(); K.dark(0); RP.emit('music', 'on'); },
     steps: [
-      { id: 'plan', text: '', at: null,
+      { id: 'plan', sights: false, text: '', at: null,
         enter: function (mm) { mm.m.kit = {}; K.room('diner', function () { if (RP.Clock) RP.Clock.set(1); K.be('mara', K.spot('diner.booth', 'diner', 0, 5)); K.lock(true); ['jonah', 'nell', 'odell', 'dov', 'fenn'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('diner.' + (n === 'fenn' ? 'back' : n === 'dov' ? 'in' : n), 'diner', 1.4 + i, 6 + i % 2))); }); K.say(mm, 'plan', { do: DO, then: function () { mm.set = true; } }); }); },
         check: function (mm) { if (!mm.set || !mm.said.plan || T.busy(1)) return false; K.lock(false); mm.plan = 'up' + mm.m.up; flags(mm); RP.writeSave(); return true; } },
 
@@ -141,15 +141,15 @@
         check: function (mm, dt) { if (!mm.in) return false; K.along(mm, K.who() === 'jonah' ? 'mara' : 'jonah', dt, 3); if (!mm.said.lobby1 || K.up(mm, 'g') > 1 || !K.near(K.curb(H), 14)) return false; K.both(mm, false); return true; } },
 
       // ---------------------------------------------------------------- after
-      { id: 'street', text: '', at: null, checkpoint: true,
+      { id: 'street', sights: false, text: '', at: null, checkpoint: true,
         enter: function (mm) {
           out(mm); mm.in = false; K.meter(null); K.fade(function () { A.clear(); K.load(0); if (RP.Clock) RP.Clock.set(6); var v = wheels(mm); K.put(v, K.curb(H)); K.be('jonah', { x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }); K.sit(v); K.lock(true); T.as.mara = v; v.car = v; K.face(K.person(mm, 'marlow', street(4, 3.4))); K.say(mm, 'street', { then: function () { mm.gone = true; } }); });
         },
         check: function (mm) { if (!mm.gone) return false; K.lock(false); return true; } },
-      { id: 'dawn', text: 'Home', sub: 'Down the river.', at: function () { return K.curb(FOOT, -0.45); }, checkpoint: true,
+      { id: 'dawn', sights: false, text: 'Home', sub: 'Down the river.', at: function () { return K.curb(FOOT, -0.45); }, checkpoint: true,
         enter: function (mm) { out(mm); mm.in = false; K.fade(function () { if (RP.Clock) RP.Clock.set(6.6); RP.emit('music', 'on'); var c = K.curb(PARK, 0), v = wheels(mm, c); K.put(v, c); K.be('jonah', { x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }); K.sit(v); T.as.mara = v; v.car = v; mm.in = true; mm.off = 0; }); },
         check: function (mm, dt) { if (!mm.in) return false; if (K.speed() > 5) mm.off += dt; if (mm.off > 14) K.once(mm, 'dawn'); var s = along(); return !!mm.said.dawn && (s >= 0 && s < 900 || K.near(K.curb(FOOT, -0.45), 45) || mm.off > 100); } },
-      { id: 'tin', text: '', at: null, checkpoint: true,
+      { id: 'tin', sights: false, text: '', at: null, checkpoint: true,
         enter: function (mm) {
           T.set('all', mm.deeds >= 212); T.set('most', mm.deeds < 212 && mm.deeds > 110); T.set('few', mm.deeds <= 110); K.halt(K.car0()); K.room('diner', function () { if (RP.Clock) RP.Clock.set(12); K.be('mara', K.spot('diner.booth', 'diner', 0, 5)); K.lock(true); [['jonah', 'booth2'], ['nell', 'counter'], ['marlow', 'till'], ['odell', 'back']].forEach(function (q, i) { K.face(K.person(mm, q[0], K.spot('diner.' + q[1], 'diner', 1.5 + i, 6))); }); K.say(mm, 'tin', { then: function () { mm.over = true; } }); });
         },
