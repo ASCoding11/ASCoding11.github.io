@@ -1,0 +1,36 @@
+/* WWII Frontline: Warzone: how hard the computer's soldiers fight (js/bots.js TB.level) and the table's button by touch, on a stand-in
+   database (fakedb.js). SHOTS=<folder> also takes pictures.
+     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/versus-level.js */
+const { chromium } = require('playwright');
+const URL = (process.env.BASE || 'http://localhost:8765') + '/e63334287a3deaa3/warzone/?map=hamlet', DB = require('./fakedb.js')(), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok ? '  ok   ' : '  FAIL ') + s + (ok || x === undefined ? '' : ': ' + JSON.stringify(x))); };
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] }), errs = [];
+  const open = async (uid, name, points, size, lang, touch) => { const p = await (await browser.newContext({ viewport: size, hasTouch: !!touch, isMobile: !!touch })).newPage(); p.on('pageerror', (e) => errs.push(String(e.stack || e).slice(0, 300))); await DB.attach(p);
+    await p.addInitScript(([uid, db, points, lang]) => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); if (lang) localStorage.setItem('lang:v1', lang); if (!localStorage.getItem('ironveil:mprecord')) localStorage.setItem('ironveil:mprecord', JSON.stringify({ v: 1, m: 3, p: points }));
+      localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {} }));
+      const auth = { currentUser: { uid: uid }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script, points, lang]);
+    await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await p.goto(URL); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 }); await p.evaluate((n) => { document.getElementById('mp-name').value = n; document.getElementById('mp-code').value = '7301'; document.getElementById('mp-go').click(); }, name); await p.waitForFunction(() => MO.mp.state === 'lobby', null, { timeout: 90000 }); return p; };
+  const until = async (p, f, ms) => { try { await p.waitForFunction(f, null, { timeout: ms || 30000 }); return true; } catch (e) { return false; } }, shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/lv-' + n + '.png', timeout: 90000 }); };
+  const bt = (p) => p.evaluate(() => document.getElementById('mp-bt').textContent), hit = (p) => p.evaluate(() => document.getElementById('mp-bt').click());
+  console.log('WWII Frontline: Warzone, how hard the computer fights, and the table by touch');
+  const a = await open('ua', 'Alder', 0, { width: 844, height: 390 }, '', true);
+  const seen = []; for (let i = 0; i < 5; i++) { seen.push(await bt(a)); await hit(a); await sleep(500); } check(seen.join() === 'Bots: on,Bots: off,Bots: easy,Bots: hard,Bots: on', 'alone, the button goes on, off, easy, hard and round again', seen);
+  await hit(a); await sleep(300); await hit(a); await sleep(500); check(await bt(a) === 'Bots: hard', 'hard is chosen', await bt(a)); await shot(a, 'room');
+  await a.evaluate(() => document.getElementById('mp-start').click()); await a.waitForFunction(() => MO.mp.state === 'match' && MO.mission.state === 'play', null, { timeout: 120000 }); await sleep(3000);
+  check(await a.evaluate(() => MO.mp._.round().lv) === 2, 'the match carries it');
+  const share = (p, lv) => p.evaluate((lv) => { const B = MO.mp.bots, r = MO.mp._.round(), was = r.lv, mine = MO.mp.me.tm; r.lv = lv; const out = [0, 0]; for (const side of [0, 1]) out[side] = B.shot(B.list.find((b) => (b.tm === mine) === !side), 10); r.lv = was; return out; }, lv);
+  const e = await share(a, 0), n = await share(a, 1), h = await share(a, 2); check(e[1] < n[1] * 0.7 && h[1] > n[1] * 1.15 && e[0] === n[0] && h[0] === n[0], 'easy and hard change the other side\'s aim, and your own side\'s stays as it is', [e, n, h]);
+  check(await a.evaluate(() => { const r = document.getElementById('t-board').getBoundingClientRect(); return r.width > 30 && r.right <= innerWidth; }), 'the table has a button by touch'); { const b = await a.$('#t-board'), r = await b.boundingBox(); await a.touchscreen.tap(r.x + 20, r.y + 20); } check(await until(a, () => document.getElementById('mp-board').classList.contains('on'), 5000), 'a tap shows it');
+  /* the second tap, both sent inside the page with nothing between them but frames: it also goes away by itself after 4 s, and on a slow machine that could happen before a tap from out here arrived */
+  await until(a, () => !document.getElementById('mp-board').classList.contains('on'), 60000);
+  const tb = await a.evaluate(async () => { const el = document.getElementById('t-board'), B = document.getElementById('mp-board'), tap = () => el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })), upTo = async (f) => { const t = performance.now(); while (!f() && performance.now() - t < 30000) await new Promise((r) => setTimeout(r, 5)); return f(); };
+    tap(); const on = await upTo(() => B.classList.contains('on')), t0 = MO.time; tap(); const off = await upTo(() => !B.classList.contains('on')); return { on, off, secs: MO.time - t0 }; });
+  check(tb.on && tb.off && tb.secs < 2, 'a second tap puts it away', tb); if (process.env.SHOTS) { await a.evaluate(() => { MO.input.status = true; }); await sleep(500); await shot(a, 'table'); await a.evaluate(() => { MO.input.status = false; }); }
+  for (const [w, hh] of [[844, 390], [390, 844], [1366, 768]]) { await a.setViewportSize({ width: w, height: hh }); await a.evaluate(() => { const P = MO.player, n = MO.actions.nades[0]; P.god = true; MO.mp._.protect(99); n.on = true; n.foe = true; n.t = 60; n.v.set(0, 0, 0); n.p.set(P.pos.x + 4, P.pos.y + 0.1, P.pos.z); }); check(await until(a, () => { const e = document.getElementById('h-nade'); return e.classList.contains('on') && e.lastChild.textContent === 'Grenade! Get away'; }, 8000), w + ' x ' + hh + ': a grenade 4 m off is called out'); await sleep(700); await shot(a, 'nade-' + w); await a.evaluate(() => { MO.actions.nades[0].on = false; }); }
+  const b = await open('ub', 'Birch', 0, { width: 390, height: 844 }, 'es', true); await sleep(1500);
+  await b.waitForFunction(() => MO.mp.state === 'lobby' || MO.mp.state === 'match', null, { timeout: 30000 }); await shot(b, 'room-phone');
+  await a.evaluate(() => MO.mp.leaveMatch()); await sleep(800); await b.evaluate(() => { if (MO.mp.state === 'match') MO.mp.leaveMatch(); }); await sleep(800);
+  check(!errs.length, 'no errors on either page', errs); await browser.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
+})().catch((e) => { console.log(e); process.exit(1); });
