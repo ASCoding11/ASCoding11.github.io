@@ -369,7 +369,7 @@
     var dir = fwdOf(p.yaw, _v2), ox = p.pos.x, oz = p.pos.z;
     W.move(p.pos, dir.x * p.speed * dt, dir.z * p.speed * dt, p.radius, 1.2, 0.1);
     p.vel.set((p.pos.x - ox) / dt, 0, (p.pos.z - oz) / dt);
-    p.pos.y = M.damp(p.pos.y, W.water - SWIM_Y + M.clamp(p.speed / 1.7, 0, 1) * 0.3 + Math.sin(RP.G.time * 2.2) * 0.04, 6, dt);   // a swimmer moving forward rides higher
+    p.pos.y = M.damp(p.pos.y, W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t) - SWIM_Y + M.clamp(p.speed / 1.7, 0, 1) * 0.3 + Math.sin(RP.G.time * 2.2) * 0.04, 6, dt);   // a swimmer moving forward rides higher
     p.noise = p.speed > 2 ? 8 : 3; p.vis = 0.75;
     // splashes now and then while swimming
     p._swT = (p._swT || 0) - dt; if (p.speed > 0.6 && p._swT <= 0) { p._swT = 0.55; RP.FX.splash(p.pos.x + dir.x * 0.6, W.water, p.pos.z + dir.z * 0.6, 0.4); }
@@ -908,7 +908,7 @@
       var sw = M.clamp(p.speed / 1.7, 0, 1);
       a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true;
       if (!a.moveOf('swim')) a.move('swim', { stack: true });
-      var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = M.smooth(sw); a.waterY = W.water;
+      var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = M.smooth(sw); a.waterY = W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t);
       a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
       a.setAim(0, 0); a.update(dt);
       return;
