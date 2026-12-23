@@ -1,7 +1,9 @@
-// what the ground is, every half a metre, as the game itself reads it: node kinds.js <folder> -> kinds.bin (512 x 512 bytes a tile) and kinds.json (which tile where). For paint.py.
+// what the ground is, every half a metre, as the game itself reads it: node kinds.js <folder> -> kinds.bin (512 x 512 bytes a tile) and kinds.json (which tile where), and cross.json, the middle of every crossing [x, z, how long, how deep]. For paint.py.
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), G = path.join(__dirname, '..', '..'), out = process.argv[2];
 const box = { self: {}, TextDecoder, DataView, Uint8Array, Int8Array, Uint16Array, Int16Array, Uint32Array, Int32Array, Float32Array, ArrayBuffer, Math, JSON, console }; vm.createContext(box);
-vm.runInContext(fs.readFileSync(path.join(G, 'js/city/worker.js'), 'utf8') + '\nself.read = function (b) { return kinds(unpack(b)); };', box);
-const dir = path.join(G, 'assets/city/t'), at = {}, f = fs.openSync(path.join(out, 'kinds.bin'), 'w'); let n = 0;
-for (const name of fs.readdirSync(dir).sort()) { if (!name.endsWith('.bin')) continue; const b = zlib.gunzipSync(fs.readFileSync(path.join(dir, name))), k = box.self.read(new Uint8Array(b).buffer); fs.writeSync(f, Buffer.from(k.buffer, k.byteOffset, k.byteLength)); at[name.replace('.bin', '')] = n++; }
-fs.closeSync(f); fs.writeFileSync(path.join(out, 'kinds.json'), JSON.stringify(at)); console.log(n, 'tiles');
+vm.runInContext(fs.readFileSync(path.join(G, 'js/city/worker.js'), 'utf8') + '\nself.read = function (b) { var t = unpack(b); self.m = marks(t); return kinds(t); };', box);
+const dir = path.join(G, 'assets/city/t'), at = {}, f = fs.openSync(path.join(out, 'kinds.bin'), 'w'); let n = 0; const X = [];
+for (const name of fs.readdirSync(dir).sort()) { if (!name.endsWith('.bin')) continue; const b = zlib.gunzipSync(fs.readFileSync(path.join(dir, name))), k = box.self.read(new Uint8Array(b).buffer); fs.writeSync(f, Buffer.from(k.buffer, k.byteOffset, k.byteLength)); at[name.replace('.bin', '')] = n++;
+  const m = box.self.m, v = m && m.v, [tx, tz] = name.replace('.bin', '').split('_').map(Number); if (!v) continue; const I = new Int16Array(v), U = new Uint8Array(v);
+  for (let q = 0; q < U.length / 64; q++) { if (U[q * 64 + 8] !== 4 && U[q * 64 + 8] !== 14) continue; let x = 0, z = 0; for (let c = 0; c < 4; c++) { x += I[(q * 4 + c) * 8] / 256; z += I[(q * 4 + c) * 8 + 1] / 256; } X.push([+(x + tx * 256 + 128).toFixed(1), +(z + tz * 256 + 128).toFixed(1), +(I[q * 32 + 6] / 64).toFixed(1), +(U[q * 64 + 9] / 32).toFixed(1)]); } }
+fs.closeSync(f); fs.writeFileSync(path.join(out, 'kinds.json'), JSON.stringify(at)); fs.writeFileSync(path.join(out, 'cross.json'), JSON.stringify(X)); console.log(n, 'tiles', X.length, 'crossings');
