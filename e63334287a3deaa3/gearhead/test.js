@@ -852,11 +852,12 @@ test('next step: the arrow only leads to the goal\'s own pad or one on the way t
     way.push(a.pad); c.S.cash = c.padCost(a.pad); assert.ok(c.buy(a.pad).ok);
   }
   assert.strictEqual(way[0], 'tools'); assert.ok(!way.includes('valet') && !way.includes('gallery'), way.join(' '));
-  // goals you do in a building lead to the building first; goals with no pad lead to one you can pay for, or nowhere
+  // goals you do in a building lead to the building first; with a goal that has no pad the next build is named all the same, with its price,
+  // and only one you can pay for has the arrow (ready). It used to be null until you could, and the box had nothing to save up for
   c = mk(); buildAll(c, 'staff'); c.S.obj = at('ridge'); assert.strictEqual(c.aim().why, 'first');
-  c.S.obj = at('train'); c.S.cash = 0; assert.strictEqual(c.aim(), null); c.S.cash = 1e5; assert.strictEqual(c.aim().why, 'next');
+  c.S.obj = at('train'); c.S.cash = 0; let a0 = c.aim(); assert.ok(a0.why === 'next' && a0.ready === false && a0.pad === 'valet', JSON.stringify(a0)); c.S.cash = 1e5; a0 = c.aim(); assert.ok(a0.why === 'next' && a0.ready === true);
   c.S.obj = at('aurora'); c.S.cash = 1e9; assert.strictEqual(c.aim().pad, c.nextGoal().id, 'the pad the bar names');
-  ['Costs {m}: step on its pad', 'Costs {m}, {l} to go', 'First: {p}, {m}', 'Meanwhile: {p}, {m}', 'Needs reputation level {n}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
+  ['Costs {m}: step on its pad', 'Costs {m}, ready in {t}', 'Costs {m}, {l} to go', 'First: {p}, {m}', 'First: {p}, {m}, ready in {t}', 'Next: {p}, {m}', 'Next: {p}, {m}, ready in {t}', 'Next: {p}, {m}, {l} to go', 'Next: {p}, {m}, at reputation level {n}', 'Next: Grand Cup {n}, {m}, ready in {t}', 'Needs reputation level {n}, then {m}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
 });
 
 test('phones: the arrow to the next step shows there too', () => {
@@ -915,15 +916,17 @@ test('phones: at the wheel the arrow, the race clock and the goal card keep clea
   for (const m of css.matchAll(/<button class="tb"[^>]*>([^<]+)</g)) assert.ok((spanish[m[1]] || m[1]).length <= 6, m[1] + ': ' + spanish[m[1]]);
 });
 
-test('the box up top: one card, never more than two lines, and everything that floats keeps clear of it', () => {
-  const css = src('index.html'), js = src('js/game.js'), box = css.slice(css.indexOf('<div id="hObj">'), css.indexOf('<div id="hTR">')); ['objList', 'guide', 'goalX', 'jobLn'].forEach(id => assert.ok(box.includes('id="' + id + '"'), id)); assert.strictEqual((box.match(/class="chip"/g) || []).length, 1, 'one card');
+test('the box up top: one card, two lines and at most the next build small between them, and everything that floats keeps clear of it', () => {
+  const css = src('index.html'), js = src('js/game.js'), box = css.slice(css.indexOf('<div id="hObj">'), css.indexOf('<div id="hTR">')); ['objList', 'guide', 'goalX', 'gNext', 'jobLn'].forEach(id => assert.ok(box.includes('id="' + id + '"'), id)); assert.ok(js.includes("var nx = !race.run && !objBusy && aim && (bn || !pad) ? nextWords().tx : ''"), 'the next build is always in the box, once'); assert.strictEqual((box.match(/class="chip"/g) || []).length, 1, 'one card');
   ['#toasts', '#raceHud'].forEach(q => assert.ok(new RegExp('\\n' + q + '\\{[^}]*top:calc\\(var\\(--boxb').test(css), q)); assert.ok(/body\.touch #prompt\{bottom:calc\(var\(--boxt/.test(css)); assert.ok(/setProperty\('--boxb'/.test(js) && /setProperty\('--boxt'/.test(js));
   // which line comes second
-  const f = js.slice(js.indexOf('function secondLine() {'), js.indexOf('function goalBox(')), say = o => new Function('o', 'D', `var race = { run: o.race }, objBusy = false, jobSeen = 'x', jobAt = o.at == null ? -1e9 : o.at, performance = { now: function () { return 1e6; } }, P = { mode: o.mode || 'walk' }, aim = o.aim, S = { cash: o.cash || 0, obj: o.obj || 0 }, barnMute = o.mute || 0, core = { barn: { crates: function () { return o.crates || 0; } }, jobs: { today: function () { return [{ i: 'x', n: '' }]; }, line: function () { return o.job; }, drop: function () { return o.drop; } }, padCost: function () { return 100; }, income: function () { return 1; } }; ${f} return secondLine();`)(o, D);
+  const f = js.slice(js.indexOf('function secondLine() {'), js.indexOf('function goalBox(')), say = o => new Function('o', 'D', `var race = { run: o.race }, objBusy = false, jobSeen = 'x', jobAt = o.at == null ? -1e9 : o.at, performance = { now: function () { return 1e6; } }, P = { mode: o.mode || 'walk' }, aim = o.aim, S = { cash: o.cash || 0, obj: o.obj || 0 }, barnMute = o.mute || 0, core = { barn: { crates: function () { return o.crates || 0; }, now: function () { return { nth: 0, job: o.fresh ? 0 : 1, m: 0 }; } }, jobs: { today: function () { return [{ i: 'x', n: '' }]; }, line: function () { return o.job; }, drop: function () { return o.drop; } }, padCost: function () { return 100; }, income: function () { return 1; } }; ${f} return secondLine();`)(o, D);
   const pad = { pad: 'lift', why: 'goal' }; assert.strictEqual(say({ aim: pad, job: 0 }), 'pad'); assert.strictEqual(say({ aim: pad, job: 1, cash: 30 }), 'job', 'too dear for now: a job meanwhile'); assert.strictEqual(say({ aim: pad, job: 1, cash: 60 }), 'pad', 'you can pay for it within a minute');
   assert.strictEqual(say({ aim: pad, job: 1, cash: 500, at: 1e6 - 30000 }), 'job', 'a job you are in the middle of'); assert.strictEqual(say({ aim: pad, job: 1, cash: 500, mode: 'drive', drop: {} }), 'job', 'parts on board'); assert.strictEqual(say({ aim: pad, job: 1, cash: 500, race: {} }), '', 'a race'); assert.strictEqual(say({ aim: null, job: 0 }), '');
   // crates in the old barn: ahead of a job for a minute and a half, never over a pad you can pay for or a job you are in the middle of
   assert.strictEqual(say({ aim: pad, job: 1, cash: 30, crates: 2 }), 'barn'); assert.strictEqual(say({ aim: pad, job: 1, cash: 30, crates: 2, mute: 91 }), 'job'); assert.strictEqual(say({ aim: pad, job: 0, cash: 30, crates: 2, mute: 999 }), 'barn'); assert.strictEqual(say({ aim: pad, job: 1, cash: 60, crates: 2 }), 'pad'); assert.strictEqual(say({ aim: pad, job: 1, crates: 2, at: 1e6 - 30000 }), 'job'); assert.strictEqual(say({ aim: null, job: 0, crates: 1, race: {} }), '');
+  // the barn has just opened and you have not been in it: that first, even over a pad you can pay for, for a minute and a half
+  assert.strictEqual(say({ aim: pad, job: 1, cash: 500, crates: 3, fresh: 1 }), 'barn'); assert.strictEqual(say({ aim: pad, job: 1, cash: 500, crates: 3, fresh: 1, mute: 91 }), 'pad');
 });
 test('offline: the page shows what went into your cash, and the foreman\'s minute starts when you are in', () => {
   const js = src('js/game.js'); assert.ok(js.includes('wbTotal = Math.max(0, away.total - away.spent)') && /if \(!\$\('title'\)\.hidden \|\| \(wbHold[^\n]*core\.youFirst\(\);/.test(js));
@@ -1185,6 +1188,182 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     assert.ok(/anyOverlay\(\) \{[^\n]*barnV\.isOpen\(\)/.test(g) && /barnV\.isOpen\(\)\) barnV\.close\(\)/.test(g) && /barnV\.frame\(dt\)[^\n]*return;/.test(g)); assert.ok(/crates\(\) > 0[^\n]*return 'barn'/.test(g) && /kind: 'barn'/.test(g));
   });
 }
+
+/* ---------- the goal line: always the next build, never stuck on a race, the first upgrade early */
+{
+  const at = id => D.OBJECTIVES.findIndex(o => o.id === id);
+  test('goals: the first upgrade is goal 8, right after the lift, and a saved place in the list moves with it, once', () => {
+    assert.strictEqual(at('upgrade'), 7); assert.strictEqual(D.OBJECTIVES[6].id, 'lift'); assert.ok(/Shop tools/.test(D.OBJECTIVES[7].text));
+    const was = D.OBJECTIVES.map(o => o.id).filter(id => id !== 'upgrade');   // the list as version 4 had it
+    was.forEach((id, i) => { const S = sanitize({ objV: 4, obj: i }); if (i !== 7) assert.strictEqual(D.OBJECTIVES[S.obj].id, id, id); else assert.strictEqual(D.OBJECTIVES[S.obj].id, 'upgrade'); assert.strictEqual(sanitize(JSON.parse(JSON.stringify(S))).obj, S.obj, 'once'); });
+    const c = mk(); buildAll(c, 'lift'); c.S.stats.serve = 12; c.S.stats.collect = 1; c.S.cash = 500; run(c, 1.2); assert.strictEqual(c.objective().id, 'upgrade');
+    { const u = c.upgrade('gear', 1); assert.ok(u.ok, JSON.stringify([u, c.S.cash])); } run(c, 1.2); assert.ok(c.S.obj > 7);
+    const old = mk(sanitize({ objV: 4, obj: 7, built: { tools: 1, bay2: 1, mech1: 1, lift: 1 }, up: { gear: 3 } })); run(old, 1.2); assert.notStrictEqual(old.objective().id, 'upgrade', 'bought before: done already');
+  });
+  test('goals: a race is only a suggestion: the list goes on without it, and it still pays if you do race', () => {
+    assert.deepStrictEqual(D.OBJECTIVES.filter(o => o.opt).map(o => o.id), ['sprint', 'ridge']);
+    [['sprint', 'expand'], ['ridge', 'cars9']].forEach(([a, b]) => assert.strictEqual(at(b), at(a) + 1));
+    const c = mk(); buildAll(c, 'parking'); c.S.obj = at('sprint'); c.S.stats.serve = 40; run(c, 1); assert.strictEqual(c.objective().id, 'sprint', 'first it is offered');
+    let paid = c.ev.length; c.S.cash = 1e5; assert.ok(c.buy('expand').ok); run(c, 1.2); assert.ok(c.S.obj > at('expand')); assert.ok(!c.ev.slice(paid).some(e => e.t === 'obj' && e.id === 'sprint'), 'skipped, not paid'); assert.ok(c.ev.slice(paid).some(e => e.t === 'obj' && e.id === 'expand'));
+    const d = mk(); buildAll(d, 'parking'); d.S.obj = at('sprint'); d.S.races.sprint = { best: 60 }; run(d, 1.2); assert.ok(d.ev.some(e => e.t === 'obj' && e.id === 'sprint' && e.cash === 300)); assert.strictEqual(d.objective().id, 'expand');
+  });
+  test('goals: from the first minute to the last building there is always a next build with its price and a time', () => {
+    const c = mk(); let n = 0; c.S.stats.serve = 5; run(c, 1);
+    for (const p of D.PADS) {
+      c.S.cash = 0; const g = c.nextBuild(); assert.ok(g && g.name && c.padCost(g.id) >= 0, p.id); n++;
+      if (g.open) { const cost = c.padCost(g.id); assert.ok(D.PADS.every(q => c.padState(q.id) !== 'open' || c.padCost(q.id) >= cost), 'the cheapest one'); const t = c.timeTo(cost); assert.ok(t >= 0 && (t < Infinity || c.income() === 0)); if (c.income() > 0) assert.ok(Math.abs(t - cost / c.income()) < 1e-6 * t + 1e-9); }
+      else assert.ok(g.lvl > c.repLevel(), 'only waiting for a level');
+      const a = c.objective() && c.aim(); if (a && a.why === 'next') assert.strictEqual(a.id, g.id);
+      c.S.cash = c.padCost(p.id) * 2; if (p.lvl) c.S.rep = Math.max(c.S.rep, D.REP_LEVELS[p.lvl - 1]); assert.ok(c.buy(p.id).ok, p.id);
+    }
+    assert.strictEqual(n, D.PADS.length); const cup = c.nextBuild(); assert.ok(cup && cup.id === D.CUP.id, 'then the Grand Cups');
+    const g = mk(); buildAll(g, 'lift'); g.S.cash = 50; assert.strictEqual(g.timeTo(50), 0); assert.ok(g.timeTo(1e9) > 1e6);
+  });
+  test('jobs: the restorers leave a wreck you bought yourself for today\'s job to you, for three minutes', () => {
+    const mkr = me => { const c = mk(); buildAll(c, 'gallery'); c.S.staff.restorer = 2; c.S.rep = D.REP_LEVELS[4]; c.S.auto.resto = false; const w = c.jobs.wants; c.jobs.wants = id => id === 'stage' || w(id); c.S.cash = 1e7; c.S.resto = null; assert.ok(c.buyWreck(c.wrecks()[0].id, me).ok); c.S.resto.paid = true; return c; };
+    const mine = mkr(true); run(mine, D.WRECK_HOLD - 10); assert.ok(mine.S.resto && mine.S.resto.stage === 0 && mine.S.resto.work === 0, 'left alone'); run(mine, 40); assert.ok(!mine.S.resto || mine.S.resto.stage > 0 || mine.S.resto.work > 0, 'then they go on');
+    const theirs = mkr(false); run(theirs, 30); assert.ok(!theirs.S.resto || theirs.S.resto.stage > 0 || theirs.S.resto.work > 0);
+  });
+  test('jobs: the line of a job says which job it is, so the arrow knows where it is done', () => { const c = mk(); buildAll(c, 'staff'); run(c, 1); const l = c.jobs.line(); assert.ok(l && l.i && c.jobs.def(l.i), JSON.stringify(l)); });
+}
+
+/* ---------- THE TOWN ITSELF: the real js/world.js (three.js and all, only the canvases draw nothing), so what stops you here is what
+   stops you in the game. The garage is built pad by pad in the game's own order, and at every step everything you could be sent to
+   has to be a place you can walk (or drive) to from where the game starts. The Cliffside estate's pad once stood inside its rock. */
+(() => {
+  const fs = require('fs'), path = require('path'), vm = require('vm'), read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+  function town(quality) {
+    const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : /^create\w+Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 10 }) : () => {}, set: (t, k, v) => { t[k] = v; return true; } });
+    const el = () => ({ style: {}, width: 1, height: 1, getContext: () => ctx, addEventListener() {} });
+    const w = { console, performance: { now: () => 0 }, navigator: { userAgent: '' }, document: { createElementNS: el, createElement: el, addEventListener() {} }, addEventListener() {} };
+    w.window = w.self = w; vm.createContext(w);
+    ['../../lib/three/r187/three.min.js', '../modelkit.js', '../carkit.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
+    w.GH = { DATA: D, money: n => '$' + n };
+    ['js/wrecks.js', 'js/models.js', 'js/world.js', 'js/way.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
+    const world = w.GH.World(new w.THREE.Scene(), quality || 'medium');
+    return { W: world, L: world.L, GH: w.GH };
+  }
+  // a new business with the pads up to (not including) `id` built, the town drawn for it
+  const next = (c, id) => { const p = D.PADS.concat(D.CUP).find(q => q.id === id); c.S.cash = c.padCost(id) * 2; if (p.lvl) c.S.rep = Math.max(c.S.rep, D.REP_LEVELS[p.lvl - 1]); return c.buy(id); };
+  // everything the arrow, a job, a helper or a gift can bring you to right now: { id, x, z, r how near is near enough, car }
+  function places(c, t) {
+    const { W, L } = t, out = [], put = (id, x, z, r, car) => out.push({ id, x, z, r, car: !!car }), S = c.S;
+    for (const id in W.pads) if (W.pads[id].g.visible) put('pad ' + id, W.pads[id].x, W.pads[id].z, 1.2);
+    put('register', L.REGPAD.x, L.REGPAD.z, 1.2); put('your car', L.HOMECAR.x, L.HOMECAR.z, 3); put('barn door', W.barnDoor.x, W.barnDoor.z, 2);
+    for (let i = 0; i < c.bays(); i++) put('bay ' + (i + 1), L.BAYS[i].x, L.BAYS[i].z + 4, 2);
+    L.GIFTS.forEach((g, i) => put('gift ' + i, g.x, g.z, 1.5));
+    if (c.has('resto')) put('wreck on the stand', L.RESTO.x, L.RESTO.z + 2, 3);
+    if (c.has('custom')) put('studio', L.STUDIO.x, L.STUDIO.z + 3, 3);
+    if (c.has('show')) { put('dealer desk', L.DESK.x, L.DESK.z + 1.5, 2); for (let i = 0; i < c.displays(); i++) put('buyer ' + i, L.DISP[i].x - 2.4, L.DISP[i].z + 2.2, 2); }
+    // helpers to wake (2.4 m is enough): where cars.js puts them
+    if (S.staff.cashier) put('cashier', L.REG.x - 0.8, L.REG.z - 1.3, 2.2);
+    if (S.staff.valet) put('valet', -4, -15.5, 2); if (S.staff.detailer) put('detailer', -22, -15.5, 2);
+    if (c.has('breakroom')) put('break bench', L.BREAK.x, L.BREAK.z, 2.2);
+    if (c.has('parts')) for (let i = 0; i < 3; i++) put('factory hand ' + i, -162 + i * 4, 2.5, 2);
+    for (const id in L.RACES) if (id !== 'ridge' || c.has('track')) put('start ' + id, L.RACES[id].start.x, L.RACES[id].start.z, 4, true);
+    JOBS_DROPS.forEach((d, i) => put('parts drop ' + i, d[0], d[1], 5, true));
+    return out;
+  }
+  const JOBS_DROPS = require('./js/jobs.js').DROPS;
+  /* Walk there: from `at`, half a metre at a time, over every spot world.collide leaves you alone at (r: how wide you are), the ones
+     nearest the place first, until one is near enough or there is nowhere left to step. */
+  const GX = 1200, GZ = 960;
+  function flood(W, r) {
+    const ok = new Uint8Array(GX * GZ), X = i => (i % GX) / 2 - 285, Z = i => Math.floor(i / GX) / 2 - 315, at = (x, z) => Math.round((z + 315) * 2) * GX + Math.round((x + 285) * 2);
+    const free = i => (ok[i] || (ok[i] = W.collide(X(i), Z(i), r).hit ? 1 : 2)) === 2;
+    let mark = 0; const seen = new Uint32Array(GX * GZ);
+    return (from, to) => {
+      mark++; const s = at(from.x, from.z), q = [[], []], heap = []; let n = 0; assert.ok(free(s), 'the start itself is blocked');
+      const push = i => { const k = Math.hypot(X(i) - to.x, Z(i) - to.z); let c = heap.length; heap.push([k, i]); while (c) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; } };
+      const pull = () => { const o = heap[0], l = heap.pop(); if (heap.length) { heap[0] = l; let c = 0; for (;;) { let k = c * 2 + 1; if (k >= heap.length) break; if (k + 1 < heap.length && heap[k + 1][0] < heap[k][0]) k++; if (heap[k][0] >= heap[c][0]) break; [heap[k], heap[c]] = [heap[c], heap[k]]; c = k; } } return o; };
+      seen[s] = mark; push(s); void q; let best = 1e9;
+      while (heap.length) {
+        const [d, i] = pull(); n++; if (d < best) best = d; if (d <= to.r) return { ok: true, n };
+        for (const j of [i + 1, i - 1, i + GX, i - GX]) if (seen[j] !== mark && j > GX && j < GX * (GZ - 1)) { seen[j] = mark; if (free(j)) push(j); }
+      }
+      return { ok: false, n, best };
+    };
+  }
+  let T0 = null; test('town: the real world.js builds with no page', () => { T0 = town(); assert.ok(T0.W.pads && T0.L.PADPOS); });
+  if (!T0) return;
+  test('town: you can walk to every pad, helper, wreck, gift and job from the first minute to the last building, as each one opens (and drive to every start and drop)', () => {
+    const t = town(), { W, L } = t, c = mk(), R = L.BODY || 0.45, bad = []; let looked = 0; W.sync(c);
+    const order = D.PADS.map(p => p.id).concat(D.CUP.id);
+    for (const id of order) {
+      W.setBarn(c.barn.open(), c.barn.open() ? 6 : 0); W.rebuildColliders();   // with a full stack of crates by its door
+      const foot = flood(W, R), wheels = flood(W, 1.1), all = places(c, t); if (!all.some(p => p.id === 'pad ' + id)) bad.push(id + ' has no pad when its turn comes');
+      for (const p of all) { looked++; const r = (p.car ? wheels : foot)(p.car ? { x: L.HOMECAR.x, z: L.HOMECAR.z } : L.SPAWN, p); if (!r.ok) bad.push(p.id + ' (next to build: ' + id + '), stopped ' + r.best.toFixed(1) + ' m short'); }
+      assert.ok(next(c, id).ok, id); W.sync(c); if (id === 'marina') c.step(1.1);
+    }
+    assert.ok(c.barn.open(), 'the barn has opened on the way'); assert.ok(looked > 1500, looked + ' looked at');
+    assert.ok(!bad.length, [...new Set(bad)].slice(0, 12).join(' | '));
+  });
+  test('town: no hill lies over ground you can reach, and no pad is under a building', () => {
+    const { W, L } = T0; W.hills.forEach(h => { const x = Math.max(-280, Math.min(h[0], 310)), z = Math.max(-310, Math.min(h[1], 160)); assert.ok(((x - h[0]) / h[2]) ** 2 + ((z - h[1]) / (h[2] * 0.8)) ** 2 > 1, 'hill ' + h); });
+    const t = town(), c = mk(); D.PADS.forEach(p => next(c, p.id)); t.W.sync(c); assert.strictEqual(c.builtCount(), D.PADS.length);
+    // the estate: its pad stands clear of the rock, on the road that ends there, with the lift's doors in front of it
+    const e = L.PADPOS.estate, k = L.CLIFF; assert.ok(Math.hypot(e[0] - k.x, e[1] - k.z) > k.r + 4); assert.ok(t.W.isRoad(e[0], e[1])); assert.ok(!t.W.collide(e[0], e[1], 2).hit);
+  });
+
+  // ---------- the arrow
+  // walk as the game does it (js/game.js walk: 5.5 m/s, pushed out of what you touch), always towards the corner the arrow names
+  function follow(t, way, from, to, near) {
+    const P = { x: from.x, z: from.z }, dt = 1 / 30; let s = 0, first = null, went = 0;
+    for (; s < 200; s += dt) {
+      const g = way.go(P.x, P.z, to, false, dt); if (g.done && !first) first = g;
+      if (Math.hypot(to.x - P.x, to.z - P.z) <= near) return { s, went, len: first ? first.len : 0 };
+      const dx = g.next.x - P.x, dz = g.next.z - P.z, d = Math.hypot(dx, dz) || 1, x = P.x, z = P.z, st = Math.min(d, 5.5 * dt);
+      const c = t.W.collide(P.x + dx / d * st, P.z + dz / d * st, t.L.BODY); P.x = c.x; P.z = c.z; went += Math.hypot(P.x - x, P.z - z);
+    }
+    return { s: -1, x: P.x, z: P.z };
+  }
+  test('arrow: following it on foot brings you to every new pad from the one before it, and to all the rest, round the walls and fences', () => {
+    const t = town(), { W, L } = t, c = mk(), way = t.GH.Way(W), bad = []; let at = L.SPAWN, n = 0; W.sync(c);
+    const go = (id, from, to, near) => { const r = follow(t, way, from, to, near); n++; if (r.s < 0) bad.push(id + ': stuck at ' + r.x.toFixed(1) + ', ' + r.z.toFixed(1)); else if (r.went > r.len * 1.25 + 8) bad.push(id + ': ' + r.went.toFixed(0) + ' m walked, ' + r.len.toFixed(0) + ' m promised'); };
+    for (const id of D.PADS.map(p => p.id).concat(D.CUP.id)) { const p = W.pads[id]; go('pad ' + id, at, p, 1.2); at = { x: p.x, z: p.z }; const f = W.collide(at.x, at.z, L.BODY); at = { x: f.x, z: f.z }; next(c, id); W.sync(c); const g = W.collide(at.x, at.z, L.BODY); at = { x: g.x, z: g.z }; }
+    places(c, t).filter(p => !p.car).forEach(p => { go(p.id + ' from the lot', L.SPAWN, p, p.r); go(p.id + ' from Harbor Row', { x: 200, z: 30 }, p, p.r); });
+    assert.ok(!bad.length, bad.slice(0, 12).join(' | ')); assert.ok(n > 100, n + ' walks');
+  });
+  test('arrow: behind the wheel every line of it is clear for a car, and it keeps to the road in both races', () => {
+    const t = town(), { W, L } = t, c = mk(); D.PADS.forEach(p => next(c, p.id)); W.sync(c); const way = t.GH.Way(W); way.steps = 1e9;
+    const legs = []; for (const id in L.RACES) { const r = L.RACES[id]; let a = r.start; r.cps.forEach(p => { legs.push([id, a, p]); a = p; }); }
+    places(c, t).filter(p => p.car).forEach(p => legs.push([p.id, L.HOMECAR, p]));
+    legs.forEach(([id, a, b]) => {
+      const g = way.go(a.x, a.z, b, true, 9); assert.ok(g.done, id);
+      for (let i = 1; i < g.pts.length; i++) { const p = g.pts[i - 1], q = g.pts[i], d = Math.hypot(q.x - p.x, q.z - p.z); let off = 0; for (let s = 1.5; s < d - 1.5; s++) { const x = p.x + (q.x - p.x) * s / d, z = p.z + (q.z - p.z) * s / d; assert.ok(!W.collide(x, z, 1.1).hit, id + ': something in the way at ' + x.toFixed(0) + ', ' + z.toFixed(0)); if (!W.isRoad(x, z) && !W.onLot(x, z)) off++; } if (L.RACES[id]) assert.ok(off <= d * 0.12 + 3, id + ' leaves the road for ' + off + ' of ' + d.toFixed(0) + ' m'); }
+    });
+    // the first race: along the main road, then left at the junction, not through the lot and the houses
+    const f = way.go(40, 48, L.RACES.sprint.cps[0], true, 9); assert.ok(f.next.x > 98 && f.next.z > 38, JSON.stringify(f.next));
+  });
+  test('arrow: it is worked out a little at a time, and a town with nothing in the way costs nothing', () => {
+    const t = town(), { W, L } = t, way = t.GH.Way(W); W.sync(mk());
+    let g = way.go(-29, -17.5, { x: -35, z: -5 }, false, 1); assert.ok(g.done && g.pts.length === 2);
+    way.steps = 200; way.slow = true; g = way.go(L.SPAWN.x, L.SPAWN.z, { x: -10, z: -54 }, false, 1); assert.ok(!g.done, 'not in one go'); let n = 1; while (!g.done && n++ < 200) g = way.go(L.SPAWN.x, L.SPAWN.z, { x: -10, z: -54 }, false, 1 / 60); assert.ok(g.done && n > 2 && g.pts.length > 2, n + ' frames');
+    assert.ok(/STEPS = 2500/.test(read('js/way.js')));
+  });
+
+  // ---------- the camera
+  test('camera: wherever you can stand and whichever way you look, it is outside everything solid, never closer than it has to be, and sees you', () => {
+    const t = town(), { W, L } = t, c = mk(); D.PADS.forEach(p => next(c, p.id)); W.sync(c); W.setBarn(true, 6); W.update(0.1, c, null);
+    let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, spots = [[232, -34], [236, -30], [231, -52], [44, 0.9], [44, -11.2], [-60, -37], [-60, -31], [-54, -28], [58, -37], [58, -30], [-10, -46.9], [-10, -48.9], [-87, -29.5], [-78, -22], [48, 9.6], [-54, 20], [225, -7], [-18, -61], [8, -40.2]];
+    for (let i = 0; i < 700; i++) spots.push(rnd() < 0.6 ? [-110 + rnd() * 220, -80 + rnd() * 160] : [-250 + rnd() * 540, -150 + rnd() * 290]);
+    let n = 0; const close = [];
+    spots.forEach(([x, z]) => {
+      for (let k = 0; k < 4; k++) { const f = W.collide(x, z, L.BODY); x = f.x; z = f.z; } if (W.collide(x, z, L.BODY - 0.02).hit || (x > 140 && z > 80)) return;
+      [0.05, 0.42, 1].forEach(pitch => [6, 10, 14.5].forEach(d => { for (let k = 0; k < 8; k++) {
+        const yaw = k * Math.PI / 4, q = W.camPlace(x, 1.7, z, yaw, pitch, d), at = s => [x + Math.sin(yaw) * Math.cos(q.pitch) * q.d * s, 1.7 + Math.sin(q.pitch) * q.d * s, z + Math.cos(yaw) * Math.cos(q.pitch) * q.d * s], say = [x.toFixed(1), z.toFixed(1), k, pitch, d].join(' ') + ' -> ' + JSON.stringify(q); n++;
+        assert.ok(q.pitch >= pitch - 1e-9 && q.d <= d + 1e-9, say); for (let s = 0.1; s <= 1.0001; s += 0.05) assert.ok(!W.camIn(x, z, ...at(s)), 'something between, at ' + s.toFixed(2) + ': ' + say); if (q.d < 2.1) close.push(say);
+      } }));
+    });
+    assert.ok(n > 30000, n + ' looks'); assert.ok(close.length < n * 0.002, close.length + ' of ' + n + ' too close: ' + close.slice(0, 5).join(' | '));
+  });
+  test('low walls: a jump takes you over the fence and the hedges, and over nothing else', () => {
+    const { W, L } = T0, low = W.solids().boxes.filter(b => b.low); assert.strictEqual(low.length, 4); low.forEach(b => { assert.ok(b.h <= 0.9); const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; assert.ok(W.collide(x, z, L.BODY).hit && !W.collide(x, z, L.BODY, null, true).hit); });
+    W.solids().boxes.filter(b => !b.low).forEach(b => assert.ok(!(b.h < 0.9) || b.h > 0.6)); const g = read('js/game.js'); assert.ok(/world\.collide\(P\.x, P\.z, L\.BODY, [^\n]*P\.y > 0\.5\)/.test(g));
+    // up for long enough: 6.2 m/s against 18 m/s2 keeps you over 0.5 m for half a second, a stride of nearly 3 m; the hedge is 1.4 m deep and you are 0.45 m round
+    const T = 2 * Math.sqrt(6.2 * 6.2 - 2 * 18 * 0.5) / 18; assert.ok(T * 5.5 > 1.4 + 0.9, T.toFixed(2) + ' s');
+  });
+})();
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
