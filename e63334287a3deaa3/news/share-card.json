@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "A new picture when you share ASCoding",
+  "items": [
+    "Send a friend the link and the preview now shows real gameplay, the Docket study planner and the ASCoding logo."
+  ],
+  "es": {
+    "A new picture when you share ASCoding": "Una imagen nueva al compartir ASCoding",
+    "Send a friend the link and the preview now shows real gameplay, the Docket study planner and the ASCoding logo.": "Envía el enlace a un amigo y la vista previa ahora muestra partidas reales, el planificador de estudio Docket y el logo de ASCoding."
+  }
+}
