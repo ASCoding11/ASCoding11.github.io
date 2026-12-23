@@ -143,10 +143,12 @@
     function kill() { S.dead = true; var i = streams.indexOf(S); if (i >= 0) streams.splice(i, 1); }
     function stop(t) { if (S.dead) return; kill(); on.slice().forEach(function (x) { x.s.stop(t || 0); }); }
     S.fill = function () {
-      if (S.dead || busy || next > ctx.currentTime + PIECE * 0.9 / r) return; if (pos >= end - 0.01) { if (!o.loop) return; pos -= c.loop || c.d - 0.24; if (pos < 0) pos = 0; } var len = Math.min(PIECE, end - pos), from = pos; busy = true; if (end - pos - len < 0.5) len = end - pos;
+      var now = ctx.currentTime; if (S.dead || busy || next > now + PIECE * 0.9 / r) return;
+      if (begun && next < now) { mem.gaps++; var gap = now + 0.06 - next, L = c.loop || c.d - 0.24; next += gap; pos += gap * r; if (o.loop) while (pos >= end - 0.01) pos -= L; }      // (the page stood still for longer than a piece: on at once from where it would be by now)
+      if (pos >= end - 0.01) { if (!o.loop) return; pos -= c.loop || c.d - 0.24; if (pos < 0) pos = 0; } var len = Math.min(PIECE, end - pos), from = pos; busy = true; if (end - pos - len < 0.5) len = end - pos;
       RP.Unpack.cut(c.p, c.t + from, Math.min(len + JOIN, c.d - from), c.hz, { in: first ? 0 : JOIN, out: o.loop || from + len < end - 0.01 ? JOIN : 0 }).then(function (b) {
         busy = false; if (S.dead) return; var s = ctx.createBufferSource(), t = ctx.currentTime + 0.005, x = { s: s, mb: size(b) }, skip = 0; s.buffer = b; s.playbackRate.value = r; s.connect(dest);
-        if (t > next) { if (begun) mem.gaps++; if (o.exact || begun && o.loop) skip = (t - next) * r; else next = t; } first = false; begun = true;
+        if (t > next) { if (o.exact || begun && o.loop) skip = (t - next) * r; else next = t; } first = false; begun = true;
         if (skip < len) { s.start(next + skip / r, skip); on.push(x); mem.pieces += x.mb; s.onended = function () { gone(x); }; } next += len / r; pos = from + len; tidy(); S.fill();
       }, function (e) { busy = false; kill(); console.warn('sound: a piece of ' + c.n, e); });
     };

@@ -25,6 +25,8 @@ Room left: next to none, 34.95 MB of 35 is used. Something has to shrink before 
 - Packs stay packed: `js/unpack.js` cuts a piece out of an mp3, `js/audio.js` ("packs") unpacks a clip when it is first played and lets the one unheard for longest go at `CAP` (36 MB on Low and phones, 48, 56). Over 7 s long (`LONG`): heard in pieces of four seconds, `A.stream`.
 - `A.track(name, into, { at, from, loop, exact })` for anything that used to take `A.clips[name][0].b` itself: that buffer may not be there. `A.warm(/^own\\./)` unpacks ahead. `A.whole` is the old way: tests on an OfflineAudioContext, and browsers whose decoder can't be tuned.
 - New files need frames of a steady length (constant bit rate), as `cut.py` makes them.
+- Pieces reach 3.3 seconds ahead at the least. If the page freezes for longer, the backgrounds and the score go silent until it moves again, then go on from where they would have been. (Whole buffers played on through that.) On the test machine, which draws without a graphics card, jumps across town freeze the page for 2 to 5 seconds, once 12, with or without sound.
+- What is let go is only free once the browser cleans up: for a while the page can hold more than `CAP` (70 to 98 MB was seen just after a clean-up, 28 to 41 a second or two later).
 - `tests/sound-pieces.js`: the pieces against the recording. `tests/sound-memory.js`: megabytes, late sounds, gaps.
 
 ## 2. By name, for other parts
