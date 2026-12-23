@@ -1,9 +1,10 @@
 // The fire escapes that hand-made houses draw (V.escape): node tests/play.js tests/villages-escape.js climbs some with the real controls, with the very steps of escape-check.js, and goes through all of them by numbers
-//   PER=8 how many to climb · ONLY=marks which houses (the start of their name) · ALL=150 how many to go through by numbers, spread evenly (0: none, all: every one, about half an hour) · PICS=1 pictures · BOX=x0,z0,x1,z1
+//   PER=8 how many to climb · ONLY=marks which houses (the start of their name) · ALL=150 how many to go through by numbers, spread evenly (0: none, all: every one, about half an hour) · WIDE=3-3.5 only stairs of that width · PICS=1 pictures · BOX=x0,z0,x1,z1
 const env = process.env, fs = await import('fs'), src = fs.readFileSync('tests/escape-check.js', 'utf8'), box = (env.BOX || '-900,2450,2800,4500').split(',').map(Number);
 const puts = await ev(([only, box]) => { const E = RP.Escape, put = E.put, l = []; let id = ''; E.put = o => { l.push([o.x, o.z, o.yaw, o.Y[0], o.Y.length, id, o.w]); put(o); }; RP.Landmarks.list.forEach(o => { if (o.x < box[0] || o.x > box[2] || o.z < box[1] || o.z > box[3] || only && !o.id.startsWith(only) || !o.detail) return; id = o.id; RP.Landmarks.weigh(o); }); E.put = put; return l; }, [env.ONLY || '', box]);
 log(puts.length, 'fire escapes on hand-made houses;', puts.filter(p => p[3] > 5.1).length, 'with a drop ladder longer than the city\'s own');
-const pick = [], n = +(env.PER || 8), low = puts; for (let i = 0; i < n && i < low.length; i++) pick.push(low[Math.floor((i + 0.5) * low.length / Math.min(n, low.length))]);
+const hist = {}; puts.forEach(p => { const w = (Math.floor(p[6] * 5) / 5).toFixed(1); hist[w] = (hist[w] || 0) + 1; }); log('widths', Object.keys(hist).sort().map(w => w + ': ' + hist[w]).join(', '));
+const pick = [], n = +(env.PER || 8), low = env.WIDE ? puts.filter(p => p[6] >= +env.WIDE.split('-')[0] && p[6] <= +env.WIDE.split('-')[1]) : puts; for (let i = 0; i < n && i < low.length; i++) pick.push(low[Math.floor((i + 0.5) * low.length / Math.min(n, low.length))]);
 log('climbing', pick.map(p => p[5]).join(' '));
 // the same climb, only the places come from here
 let code = src.replace(/const keys = [^\n]*\n/, () => 'const keys = [PICK.find(p => p[0] === x && p[1] === z).slice(0, 3)];\n').replace(/const AT = [^\n]*, PER =/, () => 'const AT = PICK.map(p => [p[0], p[1]]), PER =');

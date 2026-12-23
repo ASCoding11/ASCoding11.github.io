@@ -5,7 +5,10 @@
 1. `fit.py` bends the MakeHuman head until it has the shape of an invented face photograph (landmarks: `marks.py`).
 2. `skin.py` puts the photograph on it as skin, with its light taken out, and paints what the photograph does not show.
 3. `head.py` adds eyeballs, teeth, lashes and the 21 shapes the face moves with (`MORPHS`; `js/faces.js` plays them).
-4. `groom.py` grows the hair as cards (`STYLES`), all cut from one picture, `assets/people/strands.webp` (`python groom.py strands.webp`).
+4. `groom.py` grows the hair. Short, tied and curly hair is fur (`FUR`, mesh `Hair`): 5 to 13 thin layers of the scalp; which hairs of which layer show is worked out in `furOf` (`js/chars.js`),
+   and closes to a solid mass where a hair is thinner than a pixel. Bobs, long and wavy hair are cards (`STYLES`, mesh `HairT`, cut from `assets/people/strands.webp`, `python groom.py strands.webp`)
+   over a low fur (`under`), or the scalp shows at the parting. Tails and buns are cards too. Bodies whose own long hair stood in for a neck or a collar's back need `slim=1` (the neck stays inside
+   the clothes) and, with a bare back, `yoke=1` (skin from the shirt's edge up to the neck). **Look at every body from behind: that is where the player's camera is.**
 5. `build.py` takes the head off a Rocketbox body at the collar, joins the new neck to it, brings the hands and chest to the face's colour, and writes one atlas and far versions. It uses Agent 00X's `tools/chars` as they are.
 
 Needs Python with numpy, scipy, Pillow, OpenCV and MediaPipe, plus the MakeHuman data and the packs named in `credits/people.md`.

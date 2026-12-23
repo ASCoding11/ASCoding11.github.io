@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var P = RP.Pool, U = RP.Subway = { data: null }, by = null, TILE = 256;
-  U.load = function () { return fetch('assets/streets/subway.json?v=1').then(function (r) { if (!r.ok) throw new Error('subway.json ' + r.status); return r.json(); }).then(function (d) { U.data = d; }, function (e) { console.warn('Subway: ' + e.message + ', the map\'s own entrances stay'); }); };
+  U.load = function () { return fetch('assets/streets/subway.json?v=2').then(function (r) { if (!r.ok) throw new Error('subway.json ' + r.status); return r.json(); }).then(function (d) { U.data = d; }, function (e) { console.warn('Subway: ' + e.message + ', the map\'s own entrances stay'); }); };
   function sort() {
     by = {}; var d = U.data; function lot(x, z) { var k = Math.floor(x / 20 / TILE) + '_' + Math.floor(z / 20 / TILE); return by[k] || (by[k] = { e: [], g: [], h: [] }); }
     for (var i = 0; i < d.e.length; i += 7) lot(d.e[i], d.e[i + 1]).e.push(i); ['g', 'h'].forEach(function (n) { for (i = 0; i < d[n].length; i += 5) lot(d[n][i], d[n][i + 1])[n].push(i); });
@@ -28,10 +28,12 @@
     // the whole door on one straight wall, with room to walk up to it
     for (a = -1.4; a <= 1.4; a += 0.7) if (!(high(t, X + c * a - s * 0.6, Z - s * a - c * 0.6) > 2.9) || high(t, X + c * a + s * 0.7, Z - s * a + c * 0.7) !== 0) return null; return [X, Z, y];
   }
+  var HOUSES = [[-843, -2150, 13], [-863, -2202, 19], [758, 6411, 11]];   // (they have doors of their own: landmarks/stations.js)
   U.tile = function (t) {
     var L = lotOf(t); if (!L) return; var d = U.data, A = []; if (!t.txt) t.txt = [];
     L.e.forEach(function (i) {
       var x = d.e[i] / 20, z = d.e[i + 1] / 20, yaw = d.e[i + 2] * Math.PI / 180, l = d.e[i + 3] / 10, w = d.e[i + 4] / 10, k = d.e[i + 5] & 7, only = d.e[i + 5] & 8, h = high(t, x, z), g, q;
+      if (k === 2 && HOUSES.some(function (q) { return Math.hypot(x - q[0], z - q[1]) < q[2]; })) return;
       if (k === 2 || h > 0 || k === 0 && high(t, x + Math.sin(yaw) * 1.5, z + Math.cos(yaw) * 1.5) > 0) { q = wall(t, x, z); if (!q) return; x = q[0]; z = q[1]; yaw = q[2]; k = 2; for (var j = 0; j < A.length; j += 6) if (A[j + 5] === 20 && Math.hypot(A[j] - x, A[j + 2] - z) < 4) return; }
       g = RP.City.kind(x, z); if (g === 255) return; if (k !== 2 && (g === 0 || g === 2)) return;   // (the survey and the map disagree: better none than one in the road)
       if (k === 1) { q = RP.Flora.curb(x, z); if (q) yaw = q.yaw; }   // a lift's back is to the road

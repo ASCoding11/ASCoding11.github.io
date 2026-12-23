@@ -82,7 +82,7 @@
   function hairOf(m, f, mode) {
     var k = m.uuid + f.at.y.toFixed(3) + mode; if (HAIRS[k]) return HAIRS[k]; var c = m.clone(), was = m.onBeforeCompile, cut = { value: f.at.y + (mode === 'ski' ? -9 : f.line - 0.006) }; c.defines = Object.assign({}, m.defines);
     c.onBeforeCompile = function (sh, r) { was.call(this, sh, r); sh.uniforms.uCut = cut; sh.vertexShader = 'varying float vHy;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHy = position.y;'); sh.fragmentShader = 'varying float vHy; uniform float uCut;\n' + sh.fragmentShader.replace('void main() {', 'void main() { if (vHy > uCut) discard;'); };
-    c.customProgramCacheKey = function () { return 'gb-strands-hat'; }; return (HAIRS[k] = c);
+    c.customProgramCacheKey = function () { return m.customProgramCacheKey() + '-hat'; }; return (HAIRS[k] = c);
   }
 
   // ------------------------------------------------------------------ glasses you can see through

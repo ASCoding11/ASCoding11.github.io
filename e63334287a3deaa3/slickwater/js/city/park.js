@@ -48,7 +48,8 @@
   K.trees = function (t, S) {
     var i, j, k, D = doors(t), c = 8; TT = t; rocks(t);
     for (j = 0; j < 32; j++) for (i = 0; i < 32; i++) {
-      var X = t.x0 + i * c, Z = t.z0 + j * c, x = X + 0.6 + hh(X, Z, 81) * 6.8, z = Z + 0.6 + hh(X, Z, 82) * 6.8; if (!grass(x, z)) continue; var w = K.wood(x, z); if (onRock(t, x, z, 0.5)) continue; if (hh(X, Z, 83) > w * 0.92 || !round(x, z, 1.7, 6)) continue;
+      var X = t.x0 + i * c, Z = t.z0 + j * c, x = X + 0.6 + hh(X, Z, 81) * 6.8, z = Z + 0.6 + hh(X, Z, 82) * 6.8; if (t.real && z > -1132 || !grass(x, z)) continue;   // (where the real trees are known nobody else plants)
+      var w = K.wood(x, z); if (onRock(t, x, z, 0.5)) continue; if (hh(X, Z, 83) > w * 0.92 || !round(x, z, 1.7, 6)) continue;
       // ball fields stay clear
       var ball = false; for (k = 0; k < 8 && !ball; k++) { var q = kd(x + Math.sin(k * 0.785) * 24, z + Math.cos(k * 0.785) * 24); if (q === 11 || q === 10) ball = true; } if (ball) continue;
       for (k = 0; k < D.length; k++) if (Math.hypot(D[k][0] - x, D[k][1] - z) < 5) { ball = true; break; } if (ball) continue;

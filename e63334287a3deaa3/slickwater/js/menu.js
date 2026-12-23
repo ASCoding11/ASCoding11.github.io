@@ -55,8 +55,11 @@
   function pauseText() { var o = RP.HUD.obj || {}, m = RP.Run.cur; $('pObj').textContent = o.text ? RP.again(o.text) : RP.Gps.corner(G.focus.x, G.focus.z); $('pHint').textContent = RP.again(o.sub || ''); $('pClothes').hidden = !(RP.Locker && RP.Locker.may()); $('pCars').hidden = !(RP.MyCars && RP.MyCars.may()); $('pShop').hidden = !(RP.Locker && RP.Locker.shop()); $('pRestart').hidden = $('pLeave').hidden = !m; }
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
   document.addEventListener('backroom:lang', function () { offer(); listJobs(); if (G.running) pauseText(); });
-  function offer() { var on = Game().saved(); $('btnGoOn').hidden = !on; $('btnPlay').classList.toggle('primary', !on); $('btnPlay').textContent = RP.t('New game'); sure = false; var w = $('goOnWhere'); $('btnGoOn').after(w); $('btnPlay').classList.remove('sure'); w.textContent = on ? where() : ''; w.hidden = !on; }
+  function offer() { var on = Game().saved(); $('btnGoOn').hidden = !on; $('btnPlay').classList.toggle('primary', !on); $('btnPlay').textContent = RP.t('New game'); sure = false; var w = $('goOnWhere'); $('btnGoOn').after(w); $('btnPlay').classList.remove('sure'); w.textContent = on ? why() || where() : ''; w.classList.toggle('why', on && !!why()); w.hidden = !on; }
   // under Continue: who, where or in which job, how many jobs are done, the money
+  // back after the graphics card gave up (js/main.js): said once, until you play
+  var WHY = { stop: 'The graphics card stopped for a moment. Your place is saved.', low: 'The graphics card ran out of room, so the picture is simpler now. Your place is saved.' };
+  function why() { var k = null; try { k = sessionStorage.getItem('slickwater:why'); } catch (e) {} return k && WHY[k] ? RP.t(WHY[k]) : ''; }
   function where() {
     var y = RP.save.you || {}, S = RP.save.story || {}, job = S.cur && RP.missions.list[S.cur.id], n = 0, all = RP.missions.order.length, z = RP.Gps.zone(y.x, y.z); for (var k in S.done || {}) if (RP.missions.list[k]) n++;
     return [y.who === 'mara' ? 'Mara' : 'Jonah', job ? RP.t(job.title) : z && RP.t(z), RP.t('{n} of {m} jobs', { n: n, m: all }), '$' + RP.Cash.n.toLocaleString('en-US')].filter(Boolean).join(' · ');

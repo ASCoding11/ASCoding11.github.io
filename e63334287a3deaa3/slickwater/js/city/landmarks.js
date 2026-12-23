@@ -455,9 +455,12 @@
     // (one list may split a building of the City's into several houses, so inside a list only the same outline counts as the same house)
     function met(M, c, r, kind, P) { for (var a = -8; a <= 8; a += 8) for (var b = -8; b <= 8; b += 8) { var l = M[q(c[0] + a, c[1] + b)] || [], i; for (i = 0; i < l.length; i++) if (Math.hypot(l[i][0] - c[0], l[i][1] - c[1]) <= (r || l[i][2] || 2) && (!kind || l[i][3] !== kind || P && l[i][4] && Math.hypot(l[i][4][0] - P[0], l[i][4][1] - P[1]) < 0.6)) return true; } return false; }
     L.list.forEach(function (o) { if (!o.rows) (o.cut || []).forEach(function (c) { if ((c[2] || 2) <= 5) put(H, c); }); }); L.spared = [];
+    // and none builds over a room you can go into: a room opens the City's own wall (js/rooms.js), or that of the landmark it names (def.landmark)
+    var RO = (RP.Rooms && RP.Rooms.list || []).filter(function (r) { return r.def.at && !r.def.landmark && !r.noWall; }).map(function (r) { var a = r.def.at; return [a.x + Math.sin(a.yaw) * 1.5, a.z + Math.cos(a.yaw) * 1.5]; });
+    function room(P) { return P && RO.some(function (p) { for (var i = 0, j = P.length - 2, y = false; i < P.length; j = i, i += 2) if ((P[i + 1] > p[1]) !== (P[j + 1] > p[1]) && p[0] < (P[j] - P[i]) * (p[1] - P[i + 1]) / (P[j + 1] - P[i + 1]) + P[i]) y = !y; return y; }); }
     L.list.forEach(function (o) {
       if (!o.rows) return; var kind = o.id.replace(/\d+$/, '');
-      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
+      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || room(out(o.rows[i])) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
       o.cut.forEach(function (c, i) { put(W, [c[0], c[1], 1, kind, out(o.rows[i])]); });
     });
     L.list = L.list.filter(function (o) { return !o.rows || o.rows.length; });
