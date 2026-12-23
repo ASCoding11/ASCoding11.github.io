@@ -255,8 +255,8 @@
     }, 0.37);
     K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
     K.holdSteps(); K.clearRoads();
-    // (the head of the stair lane down to the church, where the chase goes on on foot: as wide as the gap in the square's wall)
-    K.keepDraws(0, function () { K.landing(1452.4, -49.8, 20.06, Math.atan2(7.4, -7.8), 5.2, 2.7); K.landings(); }, 0.41);
+    // (the head of the stair lane down to the church, where the chase goes on on foot; then every other head that needs one)
+    K.keepDraws(0, function () { K.apron(1458, -56, 6.3, 9.04, 1.72, 3.02, 20.06, [1452.4, -49.8, -0.688, 0.7257]); K.landings(); }, 0.41);
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
     RP.Far.plan({ bounds: BOUNDS, base: baseH, coast: coastZ });   // (the coast past either end and the mountains behind: far.js)
@@ -953,7 +953,7 @@
     // retaining wall between the square and the promenade, the steps down, a balustrade on top
     K.wall(1376, -15.6, 1396.8, -15.6, yB, yS - yB, 0.8, '#d9cfbd', { mat: 'rubble', cmat: 'stone', uvs: 2.4, noCover: true, cap: true });
     K.wall(1403.2, -15.6, 1432, -15.6, yB, yS - yB, 0.8, '#d9cfbd', { mat: 'rubble', cmat: 'stone', uvs: 2.4, noCover: true, cap: true });
-    K.stair(1400, -15.9, yS, 1400, -9.2, yB, 6, { base: yB - 1, sideMat: 'rubble' });
+    K.stair(1400, -16.02, yS, 1400, -9.2, yB, 6, { base: yB - 1, sideMat: 'rubble' });
     K.balustrade(1376.4, -16.2, 1396.9, -16.2, yS); K.balustrade(1403.1, -16.2, 1431.6, -16.2, yS);
     // the storerooms of the fishing boats under the square, their yard paved up to the promenade
     var sF = K.faceFrame(1404, -15.2, 1, 0, 0, 0, 0, 1), sW = C('#d9cfbd').clone(), door = ['#5f7f8c', '#7a8f7c', '#8a6a4a', '#5f7f8c', '#a3b1ad'];

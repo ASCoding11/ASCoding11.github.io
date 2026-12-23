@@ -181,18 +181,29 @@
   function goTo(g, x, z, dt) {
     var off = g.goal ? Math.hypot(g.goal.x - x, g.goal.z - z) : 0;
     if (!g.path || g.repath <= 0 || !g.goal || (off > 1.5 && RP.G.time - g.pathT > 0.5)) {   // (a goal that moves: a new way at most twice a second)
-      g.goal = { x: x, z: z }; g.path = W.path(g.pos.x, g.pos.z, x, z, 6000, g.pos.y); g.pathI = g.path && g.path.snapped ? 0 : 1; g.repath = 2 + Math.random(); g.pathT = RP.G.time;
-      if (!g.path) { g.path = [{ x: g.pos.x, z: g.pos.z }, { x: x, z: z }]; g.pathI = 1; }
+      var way = W.path(g.pos.x, g.pos.z, x, z, 6000, g.pos.y); g.repath = 2 + Math.random(); g.pathT = RP.G.time;
+      if (way || !g.path || !g.goal || off > 1.5) { g.path = way || [{ x: g.pos.x, z: g.pos.z }, { x: x, z: z }]; g.pathI = way && way.snapped ? 0 : 1; }   // (none found this time: on along the one there is)
+      g.goal = { x: x, z: z };
     }
     g.repath -= dt;
     // the path ends at the middle of the goal's 1 m cell: the last leg goes to the goal itself (a guard used to stop
     // at the cell's middle, half a metre short of his cover spot, and run on the spot there for good)
     var tgt = g.pathI >= g.path.length - 1 ? (_goal.x = x, _goal.z = z, _goal) : g.path[g.pathI];
     var dx = tgt.x - g.pos.x, dz = tgt.z - g.pos.z, d = Math.hypot(dx, dz);
-    if ((d < 0.6 || (d < 1.6 && g.stuckT > 0.5)) && g.pathI < g.path.length - 1) { g.pathI++; return goTo(g, x, z, 0); }   // (someone standing on a waypoint can't be walked onto: go on to the next one)
+    if (g.pathI < g.path.length - 1 && W.passed(g.pos, g.path, g.pathI, g.stuckT > 0.5 ? 1.6 : 0.6)) { g.pathI++; return goTo(g, x, z, 0); }   // (someone standing on a waypoint can't be walked onto: go on to the next one)
+    // stuck below the way they are on (in the gap beside a flight of steps, at the foot of a kerb): up onto it, by the hands if need be
+    if (g.stuckT > 0.9 && tgt.y != null && d < 2.6 && tgt.y - g.pos.y > 0.3 && tgt.y - g.pos.y < 2.1 && !g.lift) {
+      var up = tgt.y - g.pos.y; g.lift = { t: 0, dur: 0.45 + up * 0.35, x: g.pos.x, y: g.pos.y, z: g.pos.z, tx: tgt.x, ty: tgt.y, tz: tgt.z };
+      if (g.actor && g.actor.move) g.actor.move(up > 1 ? 'climb' : 'mantle', { speed: (up > 1 ? 0.95 : 0.6) / g.lift.dur });
+    }
     return { dx: d > 1e-3 ? dx / d : 0, dz: d > 1e-3 ? dz / d : 0, d: Math.hypot(x - g.pos.x, z - g.pos.z) };
   }
   function moveBody(e, dx, dz, speed, dt, faceMove) {
+    var up = e.lift; if (up) {
+      up.t = Math.min(1, up.t + dt / up.dur); var ku = M.smooth(M.clamp(up.t / 0.65, 0, 1)), kx = M.smooth(M.clamp((up.t - 0.35) / 0.65, 0, 1));
+      e.pos.set(M.lerp(up.x, up.tx, kx), M.lerp(up.y, up.ty, ku), M.lerp(up.z, up.tz, kx)); e.yaw = M.approachAngle(e.yaw, Math.atan2(up.tx - up.x, up.tz - up.z), 9, dt); e.speed = 0; e.stuckT = 0;
+      if (up.t >= 1) { e.lift = null; e._stk = null; } return;
+    }
     e.speed = M.approach(e.speed, speed, speed > e.speed ? 7 : 10, dt);
     // separation from others nearby, firm once they touch; and someone standing in the way is walked round (passing
     // them on the side they are not on, so two people meeting head-on step the same way and pass) instead of into
@@ -223,7 +234,7 @@
     k.t += dt;
     if (k.t >= 0.5) { k.n = e.speed > 0.5 && Math.hypot(e.pos.x - k.x, e.pos.z - k.z) < e.speed * k.t * 0.15 ? k.n + k.t : 0; k.x = e.pos.x; k.z = e.pos.z; k.t = 0; }
     e.stuckT = k.last = Math.max(k.s, k.n);
-    var gr = W.ground(e.pos.x, e.pos.z, e.pos.y + 0.5, 0.5);
+    var gr = W.tread(e.pos.x, e.pos.z, e.pos.y, 0.5, 0.5);
     e.pos.y = M.damp(e.pos.y, gr.y, 18, dt);
     if (faceMove && e.speed > 0.2) e.yaw = M.approachAngle(e.yaw, Math.atan2(dx, dz), 7, dt);
     e.moveYaw = Math.atan2(dx, dz);
@@ -251,7 +262,7 @@
     RP.G.civilians.forEach(function (c) {
       c.think -= dt;
       if (c.hopT > 0) {   // (jumping out of a car's way)
-        c.hopT -= dt; W.move(c.pos, c.hopX * dt, c.hopZ * dt, c.radius, 1.7); c.pos.y = M.damp(c.pos.y, W.ground(c.pos.x, c.pos.z, c.pos.y + 0.5, 0.5).y, 18, dt); return;
+        c.hopT -= dt; W.move(c.pos, c.hopX * dt, c.hopZ * dt, c.radius, 1.7); c.pos.y = M.damp(c.pos.y, W.tread(c.pos.x, c.pos.z, c.pos.y, 0.5, 0.5).y, 18, dt); return;
       }
       if ((c.eyeT = (c.eyeT || 0) - dt) <= 0) { c.eyeT = 0.09; if (hop(c)) return; }
       if (c.think <= 0) {
@@ -279,7 +290,7 @@
         }
         c.fleeT -= dt;
         var wp = c.path[Math.min(c.pathI, c.path.length - 1)], dx = wp.x - c.pos.x, dz = wp.z - c.pos.z, dd = Math.hypot(dx, dz);
-        if ((dd < 0.7 || (dd < 1.6 && c.stuckT > 0.5)) && c.pathI < c.path.length - 1) c.pathI++;
+        if (c.pathI < c.path.length - 1 && W.passed(c.pos, c.path, c.pathI, c.stuckT > 0.5 ? 1.6 : 0.7)) c.pathI++;
         if (c.stuckT > 1.5) { var ra = Math.random() * 6.28; c.path = null; c.stuckT = 0; c.from = c.pos.clone().add(new T.Vector3(Math.cos(ra), 0, Math.sin(ra))); }   // blocked: run another way
         else if ((dd < 0.7 && c.pathI >= c.path.length - 1) || c.fleeT <= 0) { c.state = 'cower'; c.cowerT = 8 + Math.random() * 6; c.speed = 0; }
         else moveBody(c, dd ? dx / dd : 0, dd ? dz / dd : 0, 4.6, dt, true);
@@ -299,7 +310,7 @@
         if (c.path && c.stuckT > 2.5) { c.path = null; c.stuckT = 0; c.wait = 1 + Math.random() * 3; }   // can't get there: stop and choose again
         if (c.path) {
           var w2 = c.path[Math.min(c.pathI, c.path.length - 1)], ex = w2.x - c.pos.x, ez = w2.z - c.pos.z, ed = Math.hypot(ex, ez);
-          if (ed < 0.5) { if (c.pathI < c.path.length - 1) c.pathI++; else c.path = null; }
+          if (c.pathI < c.path.length - 1 ? W.passed(c.pos, c.path, c.pathI, 0.5) : ed < 0.5) { if (c.pathI < c.path.length - 1) c.pathI++; else c.path = null; }
           moveBody(c, ed ? ex / ed : 0, ed ? ez / ed : 0, TU.walk * 0.85, dt, true);
         } else c.speed = M.approach(c.speed, 0, 6, dt);
       }

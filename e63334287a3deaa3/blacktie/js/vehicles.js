@@ -372,9 +372,9 @@
     if (ty.water) {
       float(v, dt, sp, v.steer * sp * 0.035);
     } else {
-      var hf = W.ground(_f.x, _f.z, v.pos.y + 0.7, 0.5, _g).y, hr = W.ground(_r.x, _r.z, v.pos.y + 0.7, 0.5, _g).y;
+      var hf = W.tread(_f.x, _f.z, v.pos.y, 0.7, 0.5, _g).y, hr = W.tread(_r.x, _r.z, v.pos.y, 0.7, 0.5, _g).y;
       var c = Math.cos(v.yaw), s = Math.sin(v.yaw), tw = ty.track / 2;
-      var hl = W.ground(v.pos.x + c * tw, v.pos.z - s * tw, v.pos.y + 0.7, 0.5, _g).y, hrr = W.ground(v.pos.x - c * tw, v.pos.z + s * tw, v.pos.y + 0.7, 0.5, _g).y;
+      var hl = W.tread(v.pos.x + c * tw, v.pos.z - s * tw, v.pos.y, 0.7, 0.5, _g).y, hrr = W.tread(v.pos.x - c * tw, v.pos.z + s * tw, v.pos.y, 0.7, 0.5, _g).y;
       var gy = (hf + hr) / 2;
       // a wheel hangs only so far: past that the car rests on the others (one over an edge or up a bank had laid it on its side, sunk in the road)
       if (Math.abs(hf - hr) > ty.wb * 0.9) { gy = Math.max(hf, hr) - ty.wb * 0.45; if (hf > hr) hr = hf - ty.wb * 0.9; else hf = hr - ty.wb * 0.9; }

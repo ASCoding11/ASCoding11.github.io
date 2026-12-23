@@ -873,6 +873,7 @@
       return;
     }
     if (g.throwT > 0) { g.throwT -= dt; halt(g, dt); faceTo(g, SQ.pos, dt, 8); g.actor._up = 'holdRifle'; return; }
+    if (g.lift) { moveBody(g, 0, 0, 0, dt, false); return; }   // (climbing out of a gap)
     if (g.backT > 0) { g.backT -= dt; moveBody(g, -Math.sin(g.yaw), -Math.cos(g.yaw), 2.6, dt, false); return; }
     if (fists(g, p, dt, dP)) return;
     if (g.ty.stay) return snipe(g, p, dt, dP);

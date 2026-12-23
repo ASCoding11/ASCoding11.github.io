@@ -208,7 +208,7 @@
     }
   }
   function groundSnap(p, dt) {
-    var g = W.ground(p.pos.x, p.pos.z, p.pos.y + 0.05, TU.stepUp + 0.05, _g);
+    var g = W.tread(p.pos.x, p.pos.z, p.pos.y, 0.05, TU.stepUp + 0.05, _g);
     p.gmat = g.mat;
     // out of your depth: swim
     if (g.y < W.water - SWIM_DEPTH && p.pos.y < W.water + 0.6 && (p.state === 'move' || p.state === 'cover')) { startSwim(p); return false; }
@@ -432,7 +432,7 @@
       var ob = probeAhead(p, fwdOf(p.yaw), 0.6);
       if (ob && ob.top > 0.4 && ob.top < 1.9) { var n = new T.Vector3(-ob.nx, 0, -ob.nz), to = p.pos.clone().addScaledVector(n, ob.dist + 0.45); if (!W.blocked(to.x, p.pos.y + ob.top, to.z, 0.28, 1.6)) { p.actor.endMove(/^jump/); startTraverse(p, 'climb', n, to, p.pos.y + ob.top, 0.8, null, ob.dist); return; } }
     }
-    var g = W.ground(p.pos.x, p.pos.z, p.pos.y + 0.3, 0.3, _g);
+    var g = W.tread(p.pos.x, p.pos.z, p.pos.y, 0.3, 0.3, _g);
     if (g.y < W.water - SWIM_DEPTH && p.pos.y <= W.water - SWIM_Y && p.vel.y <= 0) { RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.5); RP.Audio.splash(p.pos); startSwim(p); return; }
     if (p.pos.y <= g.y && p.vel.y <= 0) {
       p.pos.y = g.y; var h = p.fallStart - g.y;
