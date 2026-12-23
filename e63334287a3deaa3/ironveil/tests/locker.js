@@ -12,7 +12,7 @@
    campaign  every look changes what is drawn and taking it off gives back the very materials the gun was built with; bad
              saves are the plain look; no look touches the gun's numbers, the player or the sights; the screen works by
              mouse and keys and leaves the stage as it found it; earned looks follow the save; and, with the shop pretended
-             open, nothing is worn or bought without owning it and two steps.
+             open, nothing is worn without having won it, and nothing is sold here.
    warzone   the wire (what is sent, and rubbish read back as the plain look), and that no outfit is darker than the plain soldier. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), vm = require('vm');
 const BASE = process.env.BASE || 'http://localhost:8765', DIR = path.join(__dirname, '..'), want = process.argv[2]; let bad = 0, n = 0;
@@ -22,6 +22,7 @@ function catalog(game) { const w = { BACKROOM_CATALOG: [] }; w.window = w; vm.ru
   d.slots.forEach((s) => { let no = s[3] || 1; s[2].split('|').forEach((run) => { const m = /^\s*([curel]):(.*)$/.exec(run); m[2].split(',').forEach((x) => out.push([s[0], no++, x.replace(/\s*#[0-9A-Fa-f]{6}/g, '').trim(), R[m[1]]].join('|'))); }); }); return { live: !!d.live, items: out, slots: d.slots.map((s) => s[0]).sort(), prices: Object.keys(d.prices).sort() }; }
 
 async function open(b, o) { const c = await b.newContext({ viewport: o.vp || { width: 640, height: 360 } }); await c.addInitScript((ls) => { try { sessionStorage.setItem('ironveil:preview', '1'); for (const k in ls) if (!sessionStorage.getItem('t:' + k)) { sessionStorage.setItem('t:' + k, 1); localStorage.setItem(k, ls[k]); } } catch (e) {} }, Object.assign({ 'ironveil:terms': '1' }, o.ls));
+  if (o.shop) await c.addInitScript(() => { window.__gameshopOpen = true; });      // as if payments were open (../../gameshop.js)
   const p = await c.newPage(); p.errs = []; p.asked = []; p.on('pageerror', (e) => p.errs.push(String(e))); p.on('request', (r) => p.asked.push(r.url())); await p.route(/fonts\.(googleapis|gstatic)|gstatic\.com|firebase/, (r) => r.abort());
   for (const [re, fn] of o.routes || []) await p.route(re, fn);
   await p.goto(BASE + '/e63334287a3deaa3/' + (o.dir || 'ironveil') + '/?q=low&nocine=1' + (o.locker === false ? '' : '&locker=1') + (o.extra || '')); await p.waitForFunction('window.__ready === true', null, { timeout: 200000 }); if (o.locker !== false) await p.waitForFunction('window.MO.locker', null, { timeout: 60000 }); return p; }
@@ -66,20 +67,20 @@ const PARTS = {
     ok(!p.errs.length, 'no page errors', p.errs); await p.context().close(); },
 
   async shop(b) {      // the shop pretended open: the switch on, the catalogue live and the site's cosmetics on, in this browser only
-    const p = await open(b, { locker: false, ls: { 'ironveil:locker': '{"v":1,"wear":{"camo":"iv-camo-sunburst-gold","charm":"iv-charm-silver-dove"}}' }, routes: [
+    const p = await open(b, { locker: false, shop: true, ls: { 'ironveil:locker': '{"v":1,"wear":{"camo":"iv-camo-sunburst-gold","charm":"iv-charm-silver-dove"}}' }, routes: [
       [/ironveil\/\?/, async (r) => { const q = await r.fetch(); r.fulfill({ response: q, body: (await q.text()).replace('window.IV_LOCKER = [false', 'window.IV_LOCKER = [true') }); }],
+      [/\/shop\/\?in=/, (r) => r.fulfill({ contentType: 'text/html', body: '<title>shop</title>' })],      // (the shop's own page has its own tests)
       [/catalog\/ironveil\.js/, async (r) => { const q = await r.fetch(); r.fulfill({ response: q, body: (await q.text()).replace("game: 'ironveil',", "game: 'ironveil', live: true,") }); }],
       [/\/(cosmetics|wallet)\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: /wallet/.test(r.request().url()) ? 'window.BackRoomWallet={b:20*17,balance(){return this.b},format(m){return Math.floor((m===undefined?this.b:m)/17)+" emeralds"}};'
-        : 'window.BackRoomCosmetics={o:[],asked:[],on(){return true},owned(){return{items:this.o}},BACKEND:{},GAME_ITEMS_BY_ID:{},SOON_BY_ID:{},itemPrice(i){return i.p},buy(k){this.asked.push(k);const i=this.SOON_BY_ID[k.slice(5)];return new Promise(ok=>setTimeout(()=>{BackRoomWallet.b-=i.p;this.o.push(i.id);ok({ok:true})},150))}};window.BACKROOM_CATALOG={push(d){BackRoomCosmetics.BACKEND[d.game]={live:!!d.live};MO.looks.ITEMS.forEach(i=>{if(!i.earn)BackRoomCosmetics.SOON_BY_ID[i.id]={id:i.id,p:(i.rarity==="legendary"?56:7)*17}})}};' })] ] });
+        : 'window.BackRoomCosmetics={o:[],asked:[],on(){return true},owned(){return{items:this.o}},BACKEND:{},GAME_ITEMS_BY_ID:{},SOON_BY_ID:{},itemPrice(i){return i.p},odds(){return{pct:12,name:"Camo drop",price:20*17}}};window.BACKROOM_CATALOG={push(d){BackRoomCosmetics.BACKEND[d.game]={live:!!d.live};MO.looks.ITEMS.forEach(i=>{if(!i.earn)BackRoomCosmetics.SOON_BY_ID[i.id]={id:i.id,p:(i.rarity==="legendary"?56:7)*17}})}};' })] ] });
     await p.waitForFunction('window.MO.locker && window.BackRoomCosmetics && BackRoomCosmetics.BACKEND.ironveil', null, { timeout: 60000 }); await p.waitForTimeout(200);
     ok(await p.evaluate(() => !MO.looks.worn.camo && !MO.looks.worn.charm), 'a look worn but not owned, or not earned, is not drawn');
-    const txt = () => p.evaluate(() => [...document.querySelectorAll('.lk-go button')].map((x) => x.textContent)), asked = () => p.evaluate(() => BackRoomCosmetics.asked.length); await p.click('#b-locker');
-    await p.click('[data-k="iv-camo-olive-drab"]'); ok(JSON.stringify(await txt()) === '["Buy \u00b7 7 emeralds"]', 'a sold look offers one button, with its price', await txt());
-    await p.click('.lk-go button'); ok(await asked() === 0 && /Olive Drab for 7 emeralds\. ?You have 20 emeralds/.test((await p.textContent('.lk-txt')).replace(/\n/g, ' ')), 'the first tap buys nothing: it names the look, the price and what you have', await p.textContent('.lk-txt'));
-    ok(await p.evaluate(() => { const b = document.querySelectorAll('.lk-go button'), s = [...b].map((x) => getComputedStyle(x)); return b.length === 2 && b[1].textContent === 'Cancel' && s[0].backgroundColor === s[1].backgroundColor && s[0].fontSize === s[1].fontSize; }), 'Buy and Cancel look the same'); await p.click('.lk-go button:nth-child(2)'); ok(await asked() === 0, 'Cancel buys nothing');
-    await p.click('.lk-go button'); await p.click('.lk-go button'); await p.waitForTimeout(500); ok(await p.evaluate(() => BackRoomCosmetics.asked.join() === 'item:iv-camo-olive-drab' && MO.looks.worn.camo.name === 'Olive Drab'), 'the second tap buys it once, and it is worn');
-    await p.click('[data-k="iv-camo-sunburst-gold"]'); await p.click('.lk-go button'); ok(JSON.stringify(await txt()) === '["Open the shop","Cancel"]', 'too few emeralds: no Buy button', await txt());
-    await p.click('[data-k="iv-camo-long-march"]'); ok((await txt()).length === 0 && /0 \/ 8/.test(await p.textContent('.lk-txt')), 'an earned look is never for sale: it says how far you are', await txt()); ok(!p.errs.length, 'no page errors', p.errs); await p.context().close(); },
+    const txt = () => p.evaluate(() => [...document.querySelectorAll('.lk-go button')].map((x) => x.textContent)); await p.click('#b-locker');
+    let opened; const say = async () => (await p.textContent('.lk-txt')).replace(/\s+/g, ' ');
+    await p.click('[data-k="iv-camo-olive-drab"]'); ok(/12% chance in Camo drop, 20 emeralds to open/.test(await say()) && JSON.stringify(await txt()) === '["Open the shop"]', 'a look not won says its chance, its drop and what a drop costs, with one button', [await say(), await txt()]);
+    await p.click('.lk-go button'); await p.waitForSelector('#gameShop iframe'); ok(await p.evaluate(() => { const f = document.querySelector('#gameShop iframe').src; GameShop.close(); return [/shop\/\?in=ironveil/.test(f), JSON.parse(localStorage.getItem('ironveil:locker')).wear.camo !== 'iv-camo-olive-drab', f]; }).then((r) => { opened = r; return r[0] && r[1]; }), 'it opens this game’s shop, and nothing is sold here', opened);
+    await p.evaluate(() => { BackRoomCosmetics.o.push('iv-camo-olive-drab'); document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id: 'iv-camo-olive-drab' }, cancelable: true })); }); await p.waitForTimeout(300); ok(await p.evaluate(() => JSON.parse(localStorage.getItem('ironveil:locker')).wear.camo === 'iv-camo-olive-drab' && MO.looks.worn.camo.name === 'Olive Drab'), 'a look just won is put on from the shop');
+    await p.click('[data-k="iv-camo-long-march"]'); ok((await txt()).length === 0 && /0 \/ 8/.test(await p.textContent('.lk-txt')), 'an earned look is in no drop: it says how far you are', await txt()); ok(!p.errs.length, 'no page errors', p.errs); await p.context().close(); },
 
   /* two people in one room (the database is ./fakedb.js): Ash may see the Locker, Bly may not and was only sent the link */
   async warzone(b) { const DB = require('./fakedb.js')(), seat = async (uid, locker, ls) => { const c = await b.newContext({ viewport: { width: 640, height: 360 } }), p = await c.newPage(); p.errs = []; p.asked = []; p.on('pageerror', (e) => p.errs.push(String(e))); p.on('request', (r) => p.asked.push(r.url())); await DB.attach(p);

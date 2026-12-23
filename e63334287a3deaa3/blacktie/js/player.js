@@ -931,9 +931,9 @@
     if (d.melee) up = null;
     else if (aimingPose) up = long ? (p.stealth || (cv && p.cover.low && p.cover.peek < 0.5) ? 'crouchAim' : 'aimIdle') : 'aimPistol';
     else if (p.sprinting) up = long ? 'sprintRifle' : null;
-    // a pistol is carried down at the side in one hand, the arms swinging as they would with nothing in them; it comes
-    // up into both hands only when it matters: sneaking, and in cover
-    else up = long ? 'holdRifle' : pistol && (p.stealth || cv) ? 'holdPistol' : null;
+    // a pistol is carried ready in the right hand, the elbow bent, the left arm free; it comes into both hands when it
+    // matters: sneaking, and in cover
+    else up = long ? 'holdRifle' : pistol ? (p.stealth || cv ? 'holdPistol' : 'readyPistol') : null;
     if (p.swap && !p.swap.drawn) up = null;
     a.setUpper(up, 0.18);
     // fist fight guard stance

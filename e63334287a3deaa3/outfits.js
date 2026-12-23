@@ -647,7 +647,7 @@ function panel(opts) {
   let root = document.getElementById('bfWr');
   if (root) root.remove();
   root = document.createElement('div'); root.id = 'bfWr'; root.hidden = true; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', TX('Wardrobe'));
-  root.innerHTML = '<div class="bf-card"><div class="bf-head"><h2></h2><span class="bf-cap"></span><button type="button" class="bf-x"></button></div><div class="bf-tabs" role="tablist"></div>' +
+  root.innerHTML = '<div class="bf-card"><div class="bf-head"><h2></h2><span class="bf-cap gs-cap"></span><button type="button" class="bf-x"></button></div><div class="bf-tabs" role="tablist"></div>' +
     '<div class="bf-body"><div class="bf-prev"><div class="bf-pics"><canvas width="96" height="120"></canvas><canvas width="96" height="120"></canvas></div><div class="bf-info"><div class="bf-name"></div><div class="bf-rar"></div><div class="bf-desc"></div></div></div><div class="bf-grid"></div></div></div>';
   (opts.mount || document.body).appendChild(root);
   const q = s => root.querySelector(s);

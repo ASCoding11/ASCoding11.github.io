@@ -37,6 +37,24 @@ body{font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialias
 </style>
 </head>
 <body>
+<script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
+<script>
+if (!window.SW_LOCKED) LoadScreen.open({
+  game: 'slickwater', name: document.title, line: 'A sunlit harbor town and a ring of borrowed keys.',
+  art: 'load.webp', spot: '75% 60%', spotUp: '66% 70%',
+  tiny: 'data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoYAA8APxFysVCsJqSisAgBgCIJbACdIExBKrlz1fHznJcKdQAA1KHb/4p9W4iaazXyAMZM52s48nVZhufqSwoaKWBA0KCbAu7gYjPOb8F7mtLwInPyf02/fRHxEkt5aYPbNoTskithcKjHEJkRgS1MiQAAAA==',
+  kb: 640, say: 'Fetching the harbor', steps: 1,
+  keys: [['W A S D', 'Walk, or drive and steer'], ['Mouse', 'Look around'], ['Shift', 'Run'], ['E', 'Get in or out of a car'], ['Space', 'Handbrake'], ['M', 'City map']],
+  touch: [['Left thumb', 'Walk, or steer'], ['Right thumb', 'Look around'], ['Drive', 'Get in a car'], ['Handbrake', 'Slide the back round a corner']],
+  tips: ['The Harbor Patrol gives up in the end. Break their line of sight and keep moving.', 'Pull the handbrake just before a tight corner, not in the middle of it.'],
+  css: '#ls{--ls-bg:#14202a;--ls-ink:#f6f1e4;--ls-dim:rgba(246,241,228,.88);--ls-hot:#ff7a59;--ls-track:rgba(246,241,228,.24);--ls-big:"Archivo Black","Arial Black",Impact,sans-serif;--ls-text:Archivo,"Segoe UI",system-ui,sans-serif;--ls-size:clamp(46px,7.4vw,112px);--ls-r:0px;--ls-key:#2f4757;--ls-key-line:transparent;' +
+    '--ls-shade:linear-gradient(90deg,rgba(20,32,42,.92),rgba(20,32,42,.7) 26%,rgba(20,32,42,0) 46%),linear-gradient(0deg,rgba(20,32,42,.9),rgba(20,32,42,.4) 36%,rgba(20,32,42,0) 60%),radial-gradient(80% 90% at 100% 100%,rgba(20,32,42,.72),rgba(20,32,42,0) 70%)}#ls .ls-name{text-transform:uppercase;letter-spacing:-.01em;max-width:7em;color:#ff7a59}#ls .ls-name::first-line{color:#f6f1e4}#ls kbd,#ls button{clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}' +
+    '@media (orientation:landscape){#ls .ls-id{align-self:start;max-width:none}#ls .ls-line{max-width:26ch}}',
+  es: { 'A sunlit harbor town and a ring of borrowed keys.': 'Un puerto soleado y un llavero de llaves prestadas.', 'Fetching the harbor': 'Trayendo el puerto', 'Building the town': 'Levantando la ciudad', 'Look around': 'Mirar alrededor', 'City map': 'Mapa de la ciudad',
+    'Walk, or steer': 'Caminar o girar', 'Get in a car': 'Subir a un auto', 'Slide the back round a corner': 'Derrapar en una curva',
+    'The Harbor Patrol gives up in the end. Break their line of sight and keep moving.': 'La Patrulla del Puerto acaba por rendirse. Que te pierdan de vista y no pares.', 'Pull the handbrake just before a tight corner, not in the middle of it.': 'Tira del freno de mano justo antes de la curva cerrada, no en medio.' }
+});
+</script>
 <div id="app" data-noi18n>
   <canvas id="view" tabindex="0"></canvas>
   <div id="hud"></div>
@@ -55,8 +73,9 @@ else {
   var sys = ['stream', 'player', 'vehicle', 'traffic', 'peds', 'actors', 'heat', 'mission', 'missions/first', 'missions/road', 'missions/burglary', 'orders', 'garage', 'finds', 'audio', 'music', 'hints', 'hud'];
   var only = new URLSearchParams(location.search).get('only');
   if (only !== null) { only = only.split(','); sys = sys.filter(function (s) { return only.indexOf(s) >= 0 || only.indexOf(s.split('/')[0]) >= 0; }); }
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../carkit.js', '../scenery.js', 'js/core.js', 'js/city.js', 'js/sites.js', 'js/render.js', 'js/people.js', 'js/shapes.js', 'js/crowd.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['../captains.js', '../shop/catalog/slickwater.js', '../lockerkit.js', 'locker.js', 'js/main.js']);
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../carkit.js', '../scenery.js', 'js/core.js', 'js/city.js', 'js/sites.js', 'js/render.js', 'js/people.js', 'js/shapes.js', 'js/crowd.js', 'js/input.js'].concat(sys.map(function (s) { return 'js/' + s + '.js'; }), ['../captains.js', '../gameshop.js', '../shop/catalog/slickwater.js', '../lockerkit.js', 'locker.js', 'js/main.js']);
+  var shop = ' data-game="slickwater" data-name="Grand Burglary" data-after=".scr-title [data-act=settings]|[data-act=settings]" data-at="before" data-inner="face"';      // the shop in this game (gameshop.js)
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"' + (/gameshop/.test(files[i]) ? shop : '') + '><\/script>');
 }
 </script>
 </body>

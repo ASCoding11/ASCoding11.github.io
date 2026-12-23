@@ -101,9 +101,11 @@
     // ---------------- settings ----------------
     'Language': 'Idioma', 'Graphics': 'Gráficos', 'Low (Chromebooks, phones)': 'Bajos (Chromebook, móvil)', 'Medium': 'Medios', 'High': 'Altos', 'The new graphics setting is applied when you press Done: the page reloads.': 'Los gráficos nuevos se aplican al pulsar Listo: la página se recarga.',
     'Difficulty': 'Dificultad', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil',
-    'Aim assist': 'Ayuda al apuntar', 'Full: locks on and follows': 'Completa: fija y sigue', 'Partial: snaps on, then lets go': 'Parcial: fija y suelta', 'Light: slows over a target': 'Ligera: frena sobre el blanco', 'Off': 'Apagada',
-    'All but Off also help when you fire without aiming: shots near a guard go to them and the view drifts onto them. Flick the view while locked on to switch target.':
-      'Todas menos Apagada ayudan también al disparar sin apuntar: los tiros cerca de un guardia van hacia él y la vista se le acerca sola. Con el blanco fijado, mueve rápido la vista para cambiar a otro.',
+    'Aim assist': 'Ayuda al apuntar', 'Full': 'Completa', 'Partial': 'Parcial', 'Light': 'Ligera', 'Off': 'Apagada',
+    'Aiming at a guard locks on and follows them. Look away to let go; flick to switch to the next one.': 'Al apuntar a un guardia, la mira se fija en él y lo sigue. Mira a otro lado para soltarlo; un giro rápido cambia al siguiente.',
+    'Aiming at a guard brings the crosshair onto them, then the view is all yours.': 'Al apuntar a un guardia, la mira va hacia él; después la vista es toda tuya.',
+    'Never moves your view to a guard when you aim. It only steadies the last bit of the way onto them.': 'Al apuntar nunca te mueve la vista hacia un guardia. Solo estabiliza el último tramo hasta él.',
+    'No help at all: every shot goes exactly where you point.': 'Sin ninguna ayuda: cada tiro va exactamente a donde apuntas.',
     'Look speed': 'Velocidad de la vista', 'Look speed while aiming': 'Velocidad al apuntar', 'Invert look up and down': 'Invertir la vista vertical', 'Field of view': 'Campo de visión', 'Volume': 'Volumen', 'Music': 'Música', 'Subtitles': 'Subtítulos', 'Camera shake': 'Sacudida de cámara', 'Vibration': 'Vibración', 'Blood effects': 'Efectos de sangre',
 
     // ---------------- controls ----------------
