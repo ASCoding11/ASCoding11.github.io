@@ -566,5 +566,9 @@
 {"area": "midtown east", "name": "St Patrick's from behind", "at": [745, 45, -470, 250, -5]},
 {"area": "midtown east", "name": "the United Nations from First Avenue, high up", "at": [1650, 60, -60, 120, -14]},
 {"area": "midtown east", "name": "909 Third and the oval tower, high up", "at": [1180, 170, -690, 130, -25]},
+{"area": "midtown east", "name": "445 Park, bands of pale stone", "at": [884, 1.7, -880, 60, 25]},
+{"area": "midtown east", "name": "499 Park, dark glass", "at": [884, 1.7, -1075, 50, 30]},
+{"area": "midtown east", "name": "600 Lexington, stepped", "at": [1048, 1.7, -555, 325, 35]},
+{"area": "midtown east", "name": "Beekman Place, town houses", "at": [1776, 1.7, -420, 60, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
