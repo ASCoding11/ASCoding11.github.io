@@ -109,7 +109,7 @@
     'Ease off near the rocks, the piers and the other boats.': 'Afloja cerca de las rocas, los muelles y los otros barcos.',
     'Yes': 'Sí', 'No': 'No',
     'Play again': 'Jugar otra vez', 'Retry': 'Reintentar', 'Retry from checkpoint': 'Reintentar desde el punto de control', 'Next mission': 'Siguiente misión', 'Title': 'Inicio',
-    'Back on your feet': 'De nuevo en pie', 'Back on dry land': 'De vuelta en tierra', 'The guards you took down stay down.': 'Los guardias que derrotaste siguen fuera de combate.',
+    'Back on your feet': 'De nuevo en pie', 'Back on dry land': 'De vuelta en tierra', 'The current turns you back': 'La corriente te devuelve', 'Nothing for you out that way': 'Por ahí no hay nada para ti', 'The guards you took down stay down.': 'Los guardias que derrotaste siguen fuera de combate.',
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart from checkpoint': 'Volver al punto de control', 'Quit to title': 'Salir al inicio', 'Restart mission': 'Reiniciar misión', 'Go back': 'Volver',
     'Quit to the title? Your progress in this mission will be lost.': '¿Salir al inicio? Perderás tu progreso en esta misión.', 'Start again from the beginning? Your progress in this mission will be lost.': '¿Empezar otra vez desde el principio? Perderás tu progreso en esta misión.', 'Checkpoint': 'Punto de control',
 

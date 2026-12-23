@@ -220,7 +220,7 @@
   };
 
   // ------------------------------------------------------------------ driving
-  var _w = { x: 0, z: 0 }, _g = {}, _f = new T.Vector3(), _r = new T.Vector3();
+  var _w = { x: 0, z: 0 }, _g = {}, _edge = {}, _f = new T.Vector3(), _r = new T.Vector3();
   // Ground rising steeper than about 35 degrees is a wall to a car, and like any wall it is slid along: `at` (an axle that
   // was at x0, z0) keeps only the part of its step that runs across the slope. Returns how squarely it was met, 0 to 1.
   function hillside(at, x0, z0, y0, yRef) {
@@ -254,8 +254,16 @@
     if (Math.abs(v.slip) > 0.05) v.v -= Math.sign(v.v) * Math.abs(v.slip) * 9 * dt;
     v.yaw += yawRate * dt;
     v.screech = Math.abs(v.slip) > 0.14 && sp > 6 && !ty.water;
+    // the sea has no wall round it: out at the map's edge a current turns the bow for home and carries the boat back
+    var ed = ty.water ? W.edge(v.pos.x, v.pos.z, 30, _edge) : null, ek = ed ? ed.k : 0;
+    if (ek > 0) {
+      var outw = -(Math.sin(v.yaw) * ed.x + Math.cos(v.yaw) * ed.z), hm = M.wrap(Math.atan2(ed.x, ed.z) - v.yaw);
+      if (outw > -0.6) v.yaw += (hm < 0 ? -1 : 1) * Math.min(Math.abs(hm), Math.min(1, ek * 2.2) * 1.3 * dt);
+      if (outw > 0) v.v -= v.v * outw * ek * 2.2 * dt;
+      if (v.driver && v.driver === RP.G.player && outw > 0) RP.Player.edge(v.driver, 'The current turns you back');
+    }
     // move as two circles (front and rear axle) so walls and kerbs turn the body
-    var head = v.yaw - v.slip, dx = Math.sin(head) * v.v * dt, dz = Math.cos(head) * v.v * dt, half = (ty.wb || ty.len * 0.6) / 2, rad = ty.wid / 2 + 0.05;
+    var head = v.yaw - v.slip, dx = (Math.sin(head) * v.v + (ek ? ed.x * ek * 6 : 0)) * dt, dz = (Math.cos(head) * v.v + (ek ? ed.z * ek * 6 : 0)) * dt, half = (ty.wb || ty.len * 0.6) / 2, rad = ty.wid / 2 + 0.05;
     _f.set(v.pos.x + Math.sin(v.yaw) * half, v.pos.y, v.pos.z + Math.cos(v.yaw) * half); _r.set(v.pos.x - Math.sin(v.yaw) * half, v.pos.y, v.pos.z - Math.cos(v.yaw) * half);
     var fx = _f.x + dx, fz = _f.z + dz, rx = _r.x + dx, rz = _r.z + dz;
     v.box.off = true; _w.x = _w.z = 0;

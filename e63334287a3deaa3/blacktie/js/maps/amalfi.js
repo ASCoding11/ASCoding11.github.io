@@ -434,8 +434,8 @@
     B.box('concrete', 26, 1.0, 28, 36, 0.6, 12, 0, { col: C('#d4cdbf'), ao: 0.2, uvs: 3, collide: 'stone', kind: 'floor', cls: 'shell', topMat: 'paving' });     // quay
     W.addBox({ x: 26, z: 34.2, y0: -3, y1: 1.6, hx: 18, hz: 0.3, mat: 'stone' });   // quay edge (nothing to stand on beyond)
     B.box('concrete', 26, -3, 34.3, 36.4, 4.5, 0.6, 0, { col: C('#bdb5a6'), uvs: 3, cls: 'shell', ao: 0.4 });
-    // a low sea wall with gaps (steps down to the sand) between the square and the beach
-    [[-30, -17], [-13, -4], [4, 8]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, 2.0, 22.3, s[1] - s[0], 1.3, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
+    // a low sea wall with gaps (steps down to the sand) between the square and the beach (.95 m: high enough to take cover behind)
+    [[-30, -17], [-13, -4], [4, 8]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, 2.0, 22.3, s[1] - s[0], 1.55, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
     [-15, -2].forEach(function (sx) { K.stair(sx, 22.2, 2.6, sx, 25.4, W.terrainH(sx, 26) + 0.05, 2.0, { base: 0.2 }); });
     // beach umbrellas and loungers in rows (Marina Grande), a lifeguard chair, boats pulled up on the sand
     for (var r = 0; r < 3; r++) for (i = 0; i < 9; i++) {
@@ -976,7 +976,7 @@
     for (i = 0; i < 6; i++) { K.cafeTable(1437 + i * 3.2, -7.4, yB, { chairs: 2 }); if (i % 2 === 0) K.umbrella(1438.5 + i * 3.2, -7.2, yB, 1, { r: 2.6 }); }
     K.scooter(1470.5, -8.4, 1.5, '#c7d9d2', yB); K.scooter(1472, -8.5, 1.6, '#e8d9a8', yB); K.car(1368.5, -3, 0.05, '#e8e2cf', 'van', yB);
     // low wall between promenade and sand, three gaps with steps
-    [[1364, 1388], [1392, 1418], [1422, 1448], [1452, 1478]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, yB - 1.2, 3.3, s[1] - s[0], 1.9, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
+    [[1364, 1388], [1392, 1418], [1422, 1448], [1452, 1478]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, yB - 1.2, 3.3, s[1] - s[0], 2.15, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
     [1390, 1420, 1450].forEach(function (sx) { K.stair(sx, 3.1, yB, sx, 6.2, W.terrainH(sx, 6.8) + 0.05, 3.6, { base: 0.3 }); });
     // the beach: rows of umbrellas in two colours (two lidos), loungers, boats hauled out in the middle, a rescue chair
     for (var r = 0; r < 4; r++) for (i = 0; i < 24; i++) {

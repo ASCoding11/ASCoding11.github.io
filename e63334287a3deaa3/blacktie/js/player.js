@@ -80,7 +80,7 @@
   // ------------------------------------------------------------------ helpers
   function camYaw() { return RP.Cam.yaw; }
   function fwdOf(y, out) { return (out || new T.Vector3()).set(Math.sin(y), 0, Math.cos(y)); }
-  var _v = new T.Vector3(), _v2 = new T.Vector3(), _g = {};
+  var _v = new T.Vector3(), _v2 = new T.Vector3(), _g = {}, _edge = {};
   function wishDir(out) {
     var I = RP.In, cy = camYaw(), fx = Math.sin(cy), fz = Math.cos(cy), rx = -Math.cos(cy), rz = Math.sin(cy);
     out.set(fx * I.move.y + rx * I.move.x, 0, fz * I.move.y + rz * I.move.x);
@@ -266,6 +266,7 @@
     p.moveDir = Math.atan2(dir.x, dir.z) - p.yaw;
     var ox = p.pos.x, oz = p.pos.z;
     W.move(p.pos, dir.x * p.speed * dt, dir.z * p.speed * dt, p.radius, 1.7);
+    if (p.speed > 1 && W.edge(p.pos.x, p.pos.z, 2.5, _edge).k > 0.19 && dir.x * _edge.x + dir.z * _edge.z < -0.3) P.edge(p, 'Nothing for you out that way');
     bodyBlock(p);
     // walking into a wall: slow down (no running on the spot)
     var moved = Math.hypot(p.pos.x - ox, p.pos.z - oz) / dt;
@@ -376,14 +377,17 @@
     RP.FX.splash(p.pos.x, W.water, p.pos.z, 1.2); RP.Audio.splash(p.pos, 0.7);
   }
   P.startSwim = startSwim;
+  // the end of the map, on land (an invisible line) or at sea (a current): said in a few words, not over and over
+  P.edge = function (p, text) { if (RP.G.time < (p.edgeT || 0)) return; p.edgeT = RP.G.time + 15; RP.emit('callout', text); };
   function stepSwim(p, dt) {
     var I = RP.In, wish = wishDir(_v), mag = Math.min(1, wish.length());
     if (mag > 0.01) wish.divideScalar(Math.max(mag, 1e-3));
     var target = (I.down('sprint') ? 2.7 : 1.7) * mag;
     p.speed = M.approach(p.speed, target, 2.2, dt);
     if (mag > 0.05) p.yaw = M.approachAngle(p.yaw, Math.atan2(wish.x, wish.z), 3.5, dt);
-    var dir = fwdOf(p.yaw, _v2), ox = p.pos.x, oz = p.pos.z;
-    W.move(p.pos, dir.x * p.speed * dt, dir.z * p.speed * dt, p.radius, 1.2, 0.1);
+    var dir = fwdOf(p.yaw, _v2), ox = p.pos.x, oz = p.pos.z, ed = W.edge(ox, oz, 26, _edge), ek = ed.k * 3;   // (far out a current carries a swimmer back)
+    W.move(p.pos, (dir.x * p.speed + ed.x * ek) * dt, (dir.z * p.speed + ed.z * ek) * dt, p.radius, 1.2, 0.1);
+    if (ek > 0.2 && mag > 0.2 && dir.x * ed.x + dir.z * ed.z < 0) P.edge(p, 'The current turns you back');
     p.vel.set((p.pos.x - ox) / dt, 0, (p.pos.z - oz) / dt);
     p.pos.y = M.damp(p.pos.y, W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t) - SWIM_Y + M.clamp(p.speed / 1.7, 0, 1) * 0.3 + Math.sin(RP.G.time * 2.2) * 0.04, 6, dt);   // a swimmer moving forward rides higher
     p.noise = p.speed > 2 ? 8 : 3; p.vis = 0.75;
