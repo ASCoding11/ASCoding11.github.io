@@ -33,7 +33,7 @@ def street(s):
         if m: o.append(nth(int(m[1])))
         elif a in SHORT and not (i == 0 and a in ('ST', 'COURT', 'NORTH', 'SOUTH', 'EAST', 'WEST') and not (a in ('EAST', 'WEST') and len(w) > 1 and w[1][:1].isdigit())) and not (a in ('NORTH', 'SOUTH', 'EAST', 'WEST') and i == len(w) - 1 and 'PARK' in w): o.append(SHORT[a])
         else: o.append('-'.join(p.capitalize() for p in a.split('-')))
-    return ' '.join(o).replace('Mac dougal', 'MacDougal').replace('Macdougal', 'MacDougal').replace('Laguardia', 'LaGuardia').replace('Avenue Of The Americas', '6th Ave').replace('Ave Of The Americas', '6th Ave').replace('Adam C Powell', 'Adam Clayton Powell')
+    return ' '.join(o).replace('St Marks Pl', "St Mark's Pl").replace('Saint Mark', 'St Mark').replace('St Marks', "St Mark's").replace('Mac dougal', 'MacDougal').replace('Macdougal', 'MacDougal').replace('Laguardia', 'LaGuardia').replace('Avenue Of The Americas', '6th Ave').replace('Ave Of The Americas', '6th Ave').replace('Adam C Powell', 'Adam Clayton Powell')
 
 # ---- what a house is: the first letters of the City's building class -> a line of USE (js/atlas.js has the words, in this order)
 USE = ['', 'One-family house', 'Two-family house', 'Walk-up apartments', 'Apartment house', 'Warehouse', 'Factory', 'Garage', 'Hotel', 'Health', 'Theater', 'Store', 'Lofts', 'Place of worship', 'Home for care', 'Offices', 'Culture and clubs', 'Park or playground', 'Homes over shops', 'Transport', 'City service', 'School', 'Government', 'Firehouse', 'Police', 'Library', 'Museum', 'Condominiums', 'Gas station']
