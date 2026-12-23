@@ -396,13 +396,13 @@
     function act(p, f) {
       var st = p.trip && time < p.trip.held ? 'caught' : p.ctl && p.ctl.anim ? p.ctl.anim : (p.ctl || p.trip) && p.go > 2.2 ? 'run' : p.sit > 0.45 ? 'sit' : p.go > 0.28 ? 'walk' : p.walk || p.sit > 0 ? 'idle' : null, k = p.leg.place.kind, since = time - p.leg.t1;
       if (!st) st = (k === 'art' || k === 'look') && since > 0.5 && (time + p.seed * 40) % 17 < 12 ? 'admire' : 'idle';
-      p.state = st; f.play(st, st === 'sit' ? 0.45 : st === 'walk' ? 0.22 : 0.4); f.rate = st === 'walk' ? clamp(p.go / f.walkSpeed, 0.5, 2.6) : st === 'run' ? clamp(p.go / f.runSpeed, 0.7, 2) : 1;
+      p.state = st; f.play(st, st === 'sit' ? 0.45 : st === 'walk' ? 0.22 : 0.4); f.rate = st === 'walk' ? clamp(p.go / f.walkSpeed, 0.2, 2.6) : st === 'run' ? clamp(p.go / f.runSpeed, 0.6, 2) : 1;
     }
     // veil(p, c, me): how much of p to draw. Whoever stands between the camera and the player, or right at the camera, turns see-through; a guard less so
     function veil(p, c, me, y) {
       var s = Math.sqrt((c.x - p.x) * (c.x - p.x) + (c.y - y) * (c.y - y) + (c.z - p.z) * (c.z - p.z)), a = clamp((s - 0.6) / 1, 0, 1), dx, dz, L, t, side, k; if (!me) return clamp((s - 0.5) / 0.45, 0, 1);
       dx = me.x - c.x; dz = me.z - c.z; L = Math.sqrt(dx * dx + dz * dz); if (L < 0.6) return a; dx /= L; dz /= L; t = (p.x - c.x) * dx + (p.z - c.z) * dz; if (t < 0.1 || t > L - 0.3) return a;
-      if (c.y + (0.86 - c.y) * t / L > 1.55) return a;                                                         // the camera looks over their head
+      if (c.y + (1.0 - c.y) * t / L > 1.75) return a;                                                         // the camera looks over their head
       side = Math.abs((p.x - c.x) * dz - (p.z - c.z) * dx); k = clamp((0.4 + 0.42 * t / L - side) / 0.28, 0, 1); return Math.min(a, 1 - k * (p.guard ? 0.5 : 0.78));
     }
     function draw(dt, camera, everyone, me, now) {
@@ -410,7 +410,7 @@
       pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse.copy(camera.matrixWorld).invert()); frustum.setFromProjectionMatrix(pv);
       for (i = 0; i < people.length; i++) {
         p = people[i]; if (p.gone) continue; p.clock += dt; see = everyone || inView(p.x, p.z) || inView(p.x + 0.4, p.z) || inView(p.x - 0.4, p.z) || inView(p.x, p.z + 0.4) || inView(p.x, p.z - 0.4);
-        if (see) { ball.center.set(p.x, 0.65, p.z); ball.radius = 1.1; see = frustum.intersectsSphere(ball); }
+        if (see) { ball.center.set(p.x, 0.75, p.z); ball.radius = 1.2; see = frustum.intersectsSphere(ball); }
         f = p.fig;
         if (see && !f) {                               // someone not made yet: at once if their kind has been, or if they are close; else their kind is next
           k = kindOf(p); if (kinds[k] || everyone || c.distanceTo(ball.center) < 9) f = make(p); else if (wantKinds[0] !== k) { s = wantKinds.indexOf(k); if (s > 0) { wantKinds.splice(s, 1); wantKinds.unshift(k); } }
