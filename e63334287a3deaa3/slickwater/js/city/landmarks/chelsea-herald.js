@@ -9,7 +9,7 @@
   S('bs', { kind: 1, bay: 5.6, fh: 4.6, w: 4.0, h: 3.5, sill: 0.6, n: 3, mw: 0.16, dep: 0.35, px: 1, py: 2, span: 1, sp: '#3f4a44', tex: 'brick', wall: '#6d4237', mu: '#48534c', bl: 0.3, e: 1.6 }); S('bsS', { kind: 1, bay: 5.6, fh: 4.7, w: 3.6, h: 3.2, sill: 0.7, n: 2, mw: 0.3, dep: 0.35, px: 1, py: 2, tex: 'stucco', wall: '#b3aa98', mu: '#3f4a44', jh: 0.7, bl: 0.2, e: 1.6 }); S('bsP', { kind: 0, jh: 0 }, 'bsS'); S('bsA', { kind: 5, bay: 5.6, fh: 8.8, w: 3.8, h: 7.4, sill: 0.6, n: 1, px: 3, py: 4, dep: 0.5 }, 'bsS');
   S('bsShop', { kind: 1, bay: 5.6, fh: 5.6, w: 4.7, h: 4.5, sill: 0.5, n: 1, dep: 0.5, px: 1, py: 1, fr: 0.08, bl: 0, lit: 6, mu: '#7a5a2c' }, 'bsS'); S('bsW', { kind: 1, bay: 4.4, fh: 4.1, w: 2.8, h: 2.4, sill: 0.8, n: 2, mw: 0.24, dep: 0.3, px: 1, py: 2, tex: 'brick', wall: '#78503f', mu: '#565a54', bn: 5, bh: 0.7, sp: '#b3aa98', bl: 0.35, e: 1.4 }); S('bsRed', { kind: 0, tex: 'stucco', wall: '#b3161f', rough: 0.55, grit: 0.25 }); S('bsWh', { kind: 4, tex: 'stucco', wall: '#fff4e6', sp: '#e7e3da', glow: 1.2, grit: 0.1 }); S('bsRedN', { kind: 4, tex: 'stucco', wall: '#ff2a2a', sp: '#c0121c', glow: 1.6, grit: 0.1 });
   L.add('bigStore', {
-    x: 122, z: 833, near: 260, high: 50, cut: [[94.8, 830.5, 4], [234.2, 857.9, 2]],
+    x: 122, z: 833, local: true, near: 260, high: 50, cut: [[94.8, 830.5, 4], [234.2, 857.9, 2]],
     shell: function (k) {
       var E = [110, 802.4, 206.9, 802.4, 212.5, 803.2, 231, 852, 231, 862.6, 110, 862.6], W = [14, 809, 31.5, 809, 31.5, 802.5, 110, 802.5, 110, 862.5, 14, 862.5], ES = { sides: [0, 1, 2, 3, 4] };
       k.prism(E, 0, 5.8, 'bsShop', { fl: 1, sides: ES.sides }); k.prism(E, 5.8, 10.8, 'bsS', { fl: 1, sides: ES.sides }); k.prism(E, 10.8, 33.6, 'bs', { fl: 5, sides: ES.sides }); k.prism(E, 33.6, 42.4, 'bsA', { fl: 1, sides: ES.sides }); k.prism(E, 42.4, 47, 'bsS', { fl: 1, sides: ES.sides });
@@ -119,7 +119,7 @@
   // ------------------------------------------------------------------ Herald Towers, the old Hotel McAlpin (1912), once the biggest hotel in the world
   S('ht', { kind: 1, bay: 3.05, fh: 3.35, w: 1.25, h: 1.85, sill: 0.75, n: 1, dep: 0.2, px: 1, py: 2, tex: 'brick', wall: '#73493c', mu: '#c9c4b8', bl: 0.5, e: 1.0 }); S('htS', { tex: 'stucco', wall: '#b9b2a2', mu: '#6e6b63', jh: 0.7 }, 'ht'); S('htP', { kind: 0, jh: 0 }, 'htS'); S('htA', { kind: 5, bay: 4.6, fh: 5.6, w: 2.6, h: 4.6, sill: 0.4, px: 2, py: 3, bl: 0.1 }, 'htS'); S('htShop', { kind: 1, bay: 5, fh: 5.6, w: 4.4, h: 4.6, sill: 0.3, n: 1, dep: 0.4, px: 2, py: 1, bl: 0, lit: 6, wall: '#4a4640' }, 'htS');
   L.add('herald', {
-    x: 320, z: 922, near: 220, high: 60, cut: [[324.1, 922.4, 3]],
+    x: 320, z: 922, local: true, near: 220, high: 60, cut: [[324.1, 922.4, 3]],
     shell: function (k) {
       var B = [287.8, 893, 348.8, 893, 348.8, 952.8, 303.3, 952.9, 288.7, 915.1], P = [287.8, 893, 348.8, 893, 348.8, 907.4, 340.4, 907.4, 340.4, 923.2, 348.8, 923.2, 348.8, 952.8, 303.3, 952.9, 297.1, 937.1, 325.1, 937.1, 325.1, 930.9, 294.9, 930.9, 288.7, 915.1, 325.1, 915.1, 325.1, 909.3, 287.9, 909.3];
       k.prism(B, 0, 5.8, 'htShop', { fl: 1 }); k.prism(B, 5.8, 11, 'htA', { fl: 1 }); k.prism(B, 11, 21.3, 'htS', { fl: 3 }); k.cap(B, 21.3, 'gravel'); D.band(k, B, 5.4, 'htP', 0.4); D.band(k, B, 10.8, 'htP', 0.35); D.band(k, B, 20.8, 'htP', 0.4);

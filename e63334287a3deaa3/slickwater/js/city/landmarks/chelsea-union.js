@@ -36,7 +36,7 @@
   S('zk', { kind: 1, bay: 3.6, fh: 2.95, w: 2.2, h: 1.75, sill: 0.75, n: 2, mw: 0.08, dep: 0.15, px: 1, py: 1, tex: 'brick', wall: '#7c5042', mu: '#bfbdb5', bn: 0, bl: 0.5, e: 1.2, rough: 0.85 }); S('zkP', { kind: 0 }, 'zk'); S('zkS', { kind: 0, tex: 'stucco', wall: '#b9ae9c' }, 'zk'); S('zkB', { kind: 1, bay: 7.2, fh: 4.4, w: 5.4, h: 2.9, sill: 0.8, n: 4, py: 2 }, 'zk'); S('zkArch', { kind: 5, bay: 7.2, fh: 6.4, w: 5.2, h: 5.6, sill: 0.4, n: 1, px: 4, py: 3 }, 'zk');
   S('zkPyr', { kind: 1, bay: 1.9, fh: 1.9, w: 1.7, h: 1.7, sill: 0.1, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#c9ccc8', mu: '#d8dad6', gl: '#e4e6da', f0: 0.12, e: 0, bl: 0, lit: 0, grit: 0.2 });
   L.add('zeckendorf', {
-    x: 983, z: 2409, near: 220, high: 80, cut: [[992.1, 2408.3, 4]],
+    x: 983, z: 2409, local: true, near: 220, high: 80, cut: [[992.1, 2408.3, 4]],
     shell: function (k) {
       var B = [910.8, 2378.3, 1039.8, 2378.3, 1039.8, 2441.2, 948, 2441.2, 910.8, 2385.5]; k.prism(B, 0, 6.2, 'zkShop', { fl: 1 }); k.prism(B, 6.2, 16.6, 'zkB', { fl: 2 }); k.prism(B, 16.6, 23.4, 'zkArch', { fl: 1 }); D.band(k, B, 6, 'zkS', 0.3); D.band(k, B, 16.2, 'zkS', 0.3); k.cap(B, 23.4, 'gravel'); k.parapet(B, 23.4, 1.2, 'zkS');
       [[947.9, 2378.3, 1], [1016.9, 2378.3, -1], [947.9, 2421.8, 1], [1016.9, 2421.8, -1]].forEach(function (t) {
@@ -53,7 +53,7 @@
   // ------------------------------------------------------------------ One Union Square South (1999): the wall with the numbers. The real one is an artwork; clock and brick relief here are our own
   S('us1', { kind: 1, bay: 3.6, fh: 2.95, w: 2.9, h: 1.9, sill: 0.7, n: 2, mw: 0.08, dep: 0.12, px: 1, py: 1, tex: 'brick', wall: '#7d4d49', mu: '#a7aaa8', gl: '#cfe0ec', f0: 0.14, bl: 0.35, e: 0.8 }); S('us1P', { kind: 0 }, 'us1'); S('us1G', { kind: 1, bay: 2.1, fh: 2.9, w: 2.02, h: 2.82, sill: 0.04, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.035, tex: 'stucco', wall: '#6d7168', mu: '#5d625b', gl: '#dfe6cf', f0: 0.18, bl: 1, e: 0, lit: 0.5, grit: 0.2 }); S('us1Shop', { kind: 1, bay: 3.4, fh: 7, w: 3.3, h: 6.8, sill: 0.1, n: 2, mw: 0.07, dep: 0.1, px: 1, py: 2, fr: 0.04, tex: 'stucco', wall: '#2f3335', mu: '#55595a', bl: 0, lit: 5, e: 0, grit: 0.2 }); S('us1D', { kind: 4, tex: 'stucco', wall: '#ff7a2a', sp: '#d8571c', glow: 2.4, grit: 0 }); S('us1Gold', { kind: 0, tex: 'stucco', wall: '#d9a83c', metal: 0.7, rough: 0.35, grit: 0.2 }); S('us1Br', { kind: 2, bay: 0, fh: 0.62, h: 0.12, w: 1, mw: 0, tex: 'brick', wall: '#6f3f3b', sp: '#4e2c2a', e: 0 });
   L.add('unionSouth1', {
-    x: 920, z: 2490, near: 220, high: 50, cut: [[928.5, 2492.9, 4]],
+    x: 920, z: 2490, local: true, near: 220, high: 50, cut: [[928.5, 2492.9, 4]],
     shell: function (k) {
       var B = [878.7, 2471.8, 941.3, 2471.8, 957.7, 2496.5, 976.9, 2534.2, 901, 2534.2]; k.prism(B, 0, 7.4, 'us1Shop', { fl: 1 }); k.prism(B, 7.4, 25.9, 'us1P', { each: function (i) { return i === 0 ? { s: 'us1G' } : null; } }); k.cap(B, 25.9, 'gravel'); k.parapet(B, 25.9, 1, 'us1P'); D.band(k, B, 7, 'steel', 0.3);
       k.prism([938.6, 2471.2, 941.9, 2471.2, 944.6, 2475.6, 941, 2477.6], 7.4, 25.9, 'us1G', { sides: [1] });
@@ -134,7 +134,7 @@
   });
   S('grd', { kind: 1, bay: 4.0, fh: 3.65, w: 2.5, h: 2.2, sill: 0.75, n: 2, mw: 0.5, dep: 0.3, px: 1, py: 2, tex: 'stucco', wall: '#bdb5a3', mu: '#3c3d38', jh: 0.72, bl: 0.45, e: 1.2 }); S('grdP', { kind: 0, jh: 0 }, 'grd'); S('grdShop', { kind: 5, bay: 5.6, fh: 7.2, w: 3.6, h: 6, sill: 0.3, n: 1, px: 2, py: 3, bl: 0, lit: 4, dep: 0.6 }, 'grd'); S('grdRoof', { kind: 2, bay: 0, fh: 0.5, h: 0.05, w: 1, mw: 0, tex: 'brickold', wall: '#7c4636', sp: '#4c2c24', e: 0 });
   L.add('parkSouth201', {
-    x: 928, z: 2192, near: 200, high: 60, cut: [[927.4, 2187.4, 3]],
+    x: 928, z: 2192, local: true, near: 200, high: 60, cut: [[927.4, 2187.4, 3]],
     shell: function (k) {
       var B = [910.8, 2179.8, 946, 2179.8, 946, 2204.7, 910.8, 2204.7]; k.prism(B, 0, 8.2, 'grdShop', { fl: 1 }); k.prism(B, 8.2, 60.4, 'grd', { fl: 14 }); k.prism(B, 60.4, 68, 'grd', { fl: 2 }); [7.8, 15.4, 60].forEach(function (y) { D.band(k, B, y, 'grdP', 0.45); }); D.crown(k, B, 67.2, 'grdP', 1.3); k.cap(B, 68.9, 'grdP');
       D.mansard(k, L.grow(B, -0.7), 69, 85.4, [[0, 0], [0.8, 0.3], [2.2, 0.72], [4.2, 1]], 'grdRoof'); var T = L.grow(B, -4.9); k.cap(T, 85.4, 'gravel'); D.band(k, T, 85, 'copper', 0.4); D.dormers(k, L.grow(B, -0.8), 70, { step: 4.1, w: 2, h: 2.6, s: 'grdP', e: 1.6 }); D.dormers(k, L.grow(B, -1.5), 74.4, { step: 4.1, w: 1.7, h: 2.2, s: 'grdP', e: 1.6, peak: 0 }); D.dormers(k, L.grow(B, -2.6), 78.6, { step: 4.1, w: 1.5, h: 1.8, s: 'copper', e: 2.4, round: true });

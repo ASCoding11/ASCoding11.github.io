@@ -191,7 +191,7 @@
   // ------------------------------------------------------------------ 1 Madison Avenue: the insurance company's plain white home office of 1955, and the glass tower set on it in 2023
   S('om1', { kind: 1, bay: 3.1, fh: 3.9, w: 1.7, h: 2.0, sill: 0.9, n: 1, dep: 0.25, px: 1, py: 2, tex: 'stucco', wall: '#b7b1a4', mu: '#70706a', jh: 0.8, jw: 1.6, bl: 0.4, e: 1.4, span: 1, sp: '#a9a498', rough: 0.72, grit: 0.7 }); S('om1P', { kind: 0 }, 'om1'); S('om1Shop', { bay: 6.2, fh: 6.4, w: 5, h: 4.6, sill: 0.4, n: 2, mw: 0.12, span: 0, bl: 0, lit: 4, py: 1 }, 'om1'); S('om1Glass', { kind: 1, bay: 1.5, fh: 4.2, w: 1.44, h: 3.3, sill: 0.8, n: 1, dep: 0.05, px: 1, py: 1, fr: 0.03, span: 1, tex: 'stucco', wall: '#3f464c', sp: '#4c5a64', mu: '#2f353a', gl: '#c4d8e6', f0: 0.26, bl: 0.15, e: 0.1, metal: 0.3, rough: 0.3, grit: 0.2 });
   L.add('madison1', {
-    x: 815, z: 1707, near: 220, high: 70, cut: [[815.4, 1701.8, 4]],
+    x: 815, z: 1707, local: true, near: 220, high: 70, cut: [[815.4, 1701.8, 4]],
     shell: function (k) {
       var B = [776.4, 1677.5, 879.4, 1677.5, 879.4, 1737.3, 850, 1737.3, 850, 1732.4, 779.8, 1732.4, 779.8, 1737.3, 750.3, 1737.3, 750.3, 1699.5, 776.4, 1699.5], T = [778.5, 1684, 850.7, 1684, 850.7, 1717.6, 778.5, 1717.6];
       k.prism(B, 0, 6.6, 'om1Shop', { fl: 1 }); k.prism(B, 6.6, 38, 'om1', { fl: 8 }); D.band(k, B, 6.2, 'om1P', 0.25); k.cap(B, 38, 'gravel'); k.parapet(B, 38, 1.1, 'om1P');
@@ -204,7 +204,7 @@
   S('fa', { kind: 1, bay: 4.6, fh: 4.0, w: 3.3, h: 2.3, sill: 0.8, n: 2, mw: 0.3, dep: 0.3, px: 1, py: 2, span: 0, tex: 'brickbuff', wall: '#c2b79f', mu: '#3f4440', sp: '#8f8874', bl: 0.45, e: 1.2 }); S('faL', { tex: 'stone', wall: '#cbc1ad', jh: 0.7, jw: 1.5 }, 'fa'); S('faP', { kind: 0, tex: 'stone', wall: '#cbc1ad' }, 'fa'); S('faTop', { kind: 5, bay: 4.6, fh: 8.2, w: 3.2, h: 6.8, sill: 0.5, n: 1, px: 3, py: 4, dep: 0.5 }, 'faL');
   S('faShop', { bay: 9.2, fh: 6, w: 7.4, h: 4.9, sill: 0.4, n: 3, mw: 0.14, bl: 0, lit: 4, py: 1, dep: 0.4, mu: '#2f3630' }, 'faL');
   L.add('fifth200', {
-    x: 528, z: 1707, near: 220, cut: [[518.4, 1706.3, 4]],
+    x: 528, z: 1707, local: true, near: 220, cut: [[518.4, 1706.3, 4]],
     shell: function (k) {
       var P = [480.3, 1678, 484.4, 1677.5, 561.5, 1677.3, 568.7, 1696.6, 568.8, 1738, 496, 1738, 496, 1719.3, 502.6, 1719.3, 502.7, 1715.6, 535.2, 1715.6, 535.2, 1699.6, 496.7, 1699.6, 496.6, 1705.7, 486, 1705.7, 486, 1707.7, 480.4, 1707.7];
       k.prism(P, 0, 6.4, 'faShop', { fl: 1 }); k.prism(P, 6.4, 14.8, 'faL', { fl: 2 }); k.prism(P, 14.8, 47, 'fa', { fl: 8 }); k.prism(P, 47, 56, 'faTop', { fl: 1 }); D.band(k, P, 6, 'faP', 0.3); D.band(k, P, 14.2, 'faP', 0.45); D.band(k, P, 46.6, 'faP', 0.45); D.crown(k, P, 55.2, 'faP', 1.5); k.cap(P, 56.8, 'gravel');
