@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 14;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 15;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -35,7 +35,7 @@
     'pizza ad 10-26,11-24,11-23 axapf 2 0 4',
     'cafe af 7-19,7-20,6.5-21 pmaif 3 1 2',
     'diner bcd 0-24,6-25,7-23 aapx 3 28 1',
-    'bakery al 7-20,7-19,8-21 apax 4 25 4',
+    'bakery af 7-20,7-19,8-21 apax 4 25 4',
     'bar bd 12-28,16-28,15-26 ppfmrf 5 7 3',
     'rest cdab 11-24,12-23,17-24 rfpmiaf 5 8 2',
     'chinese cia 10-23,11-24,10-22 axxa 6 23 4',
@@ -46,10 +46,10 @@
     'produce m 7-20,7-21,0-24 oox 8 - 9',
     'fish m 8-19,8-18 oxo 9 12 9',
     'butcher mi 8-19,7-18 axo 10 - 7',
-    'sweets faj 11-23,12-24,11-22 aapm 11 11 3',
-    'juice fj 8-20,8-21 aamf 8 - 3',
+    'sweets fa 11-23,12-24,11-22 aapm 11 11 3',
+    'juice fa 8-20,8-21 aamf 8 - 3',
     'super m 7-24,0-24,7-23 aaxa 12 28 3',
-    'gourmet mlj 9-20,8-21 ppia 13 - 3',
+    'gourmet mi 9-20,8-21 ppia 13 - 3',
     'pharmacy kj 0-24,8-22,8-21 aaaa 14 21 2',
     'bank Gk 9-18,9-17 bbag 0 29 0',
     'nails nt 10-20,10-19.5 aaxa 15 - 5',
@@ -138,7 +138,7 @@
   function dress(f, s, j) {   // what a shop looks like: everything the shader and shops.js need, from its kind, its street and its dice
     var K = S.KINDS[s.k], sd = f.id * 31 + j * 7, r = function (i) { return rnd(sd, i); }, a = f.a.map(function (i) { return i ? head.areas[i - 1] : ''; }), posh = POSH.indexOf(a[0]) >= 0 || POSH.indexOf(a[1]) >= 0, q = posh && r(1) < 0.75 && FINE[K.name] || K.fronts, ch = q[Math.floor(r(2) * q.length)], F = S.FRONTS[ch], p = F.p, sg = s.s >= 0 ? head.signs[s.s] : null, pick = function (l, i) { return l[Math.floor(r(i) * l.length)]; };
     s.r = r(3); s.K = K; s.ch = ch; s.F = F; s.hours = pick(K.hours, 4); s.posh = posh; s.room = posh && SALON[K.name] ? pick([35, 31, 34, 35, 34], 5) : pick(K.rooms, 5); s.gate = r(6) < K.gate * (posh ? 0.35 : 1.15) ? (r(7) < 0.72 && !posh ? 1 : 2) : 0;
-    if (!posh && K.gate >= 0.3 && K.hours[0][1] - K.hours[0][0] < 24 && !(p[6] & 13) && r(21) < (LOUD.test(a[0]) ? 0.075 : 0.04)) { s.gate = 1; s.hours = [0, 0]; }   // shut today: its painted gate stays down by day (and nothing stands outside)
+    if (!posh && K.gate >= 0.3 && K.hours[0][1] - K.hours[0][0] < 24 && !(p[6] & 13) && s.c * f.L / f.nc < 9 && r(21) < (LOUD.test(a[0]) ? 0.075 : 0.04)) { s.gate = 1; s.hours = [0, 0]; }   // shut today: its painted gate stays down by day (and nothing stands outside)
     var own = pick(F.own, 8); s.front = own === '-' ? null : hex(own); var fr = pick(F.frame, 9); s.frame = hex(fr === 'own' ? (own === '-' ? 'dark' : own) : fr); s.style = 0; s.ground = s.front || [120, 116, 108]; s.ink = hex('black'); s.second = s.ink; s.small = 0; s.mode = p[5];
     if (sg) {
       var c = sg[2], cv = null; s.style = S.STYLE[sg[1]]; s.small = sg[4]; s.wide = sg[3];
@@ -195,6 +195,11 @@
   // same. Each becomes a front of its tile again, without walls (wall: -1) and with `iron`: { n bays, e: the width of the end piers, d: which bays have doors, c: its paint,
   // gap: [[from, to], …] in metres from a: a real entrance, where no pane, sign, awning or table comes }.
   var irons = null;
+  // one vacant shop is not to stand twice, once in its own house and once in the neighbour's that borrows its shops: a shop of the same tile and quarter moves in there
+  function let_(D, f, s) {
+    var L = []; D.f.forEach(function (q) { if (q.a[0] === f.a[0]) q.shops.forEach(function (e) { if (/^(boutique|clothes|shoes|furniture|gallery|cafe|cosmetics)$/.test(e.K.name)) L.push(e); }); }); if (!L.length) return s;
+    return Object.assign({}, L[Math.floor(rnd(f.id, s.at + 7) * L.length)], { c: s.c });
+  }
   function hand(t, D) {
     var V = RP.Villages; if (!V || !V.IRON) return;
     if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { if (o.G && o.G.indexOf(o.r) < 0) return; irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42, loft: o.loft, top: o.top, meat: o.meat, gap: o.gap }); });   // (o.G: the list its house is in, which landmarks.js takes it out of when another part has made it)
@@ -206,10 +211,10 @@
       D.f.forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } });
       if (!f && Math.abs(mx) <= 128 && Math.abs(mz) <= 128 && !S.near([h.x, h.z], [h.x1, h.z1])) {   // the City's outline is cut up otherwise than the commission's: the shops of the nearest front on the same line, back to front, so two neighbours don't get the same one first
         best = 1e9; D.f.forEach(function (q) { var u = ((q.x - mx) * (h.x1 - h.x) + (q.z - mz) * (h.z1 - h.z)) / L, v = ((q.x - mx) * (h.z1 - h.z) - (q.z - mz) * (h.x1 - h.x)) / L; u = Math.abs(u); if (Math.abs(v) < 2.5 && u < (L + q.L) / 2 + 2 && u < best) { best = u; f = q; } });
-        if (f) f = Object.assign({}, f, { id: f.id + 7777, shops: f.shops.slice().reverse().map(function (s) { return Object.assign({}, s, { at: f.nc - s.at - s.c }); }) });
+        if (f) f = Object.assign({}, f, { id: f.id + 7777, shops: f.shops.slice().reverse().map(function (s) { var at = f.nc - s.at - s.c; if (s.K.name === 'empty') s = let_(D, f, s); return Object.assign({}, s, { at: at, c: s.c }); }) });
         else { D.f.some(function (q) { return q.shops.some(function (s) { return s.K.name === 'lobby' && (f = Object.assign({}, q, { id: Math.abs(Math.round(h.x * 7 + h.z * 13)) + 90000, nc: 1, ups: [], shops: [Object.assign({}, s, { at: 0, c: 1 })] })); }); }); }   // a back street, with no shops in the City's register: the lofts' own lobby and workroom behind the glass
       }
-      if (!f) return;
+      if (!f) return; if (f.shops.some(function (s) { return s.K.name === 'empty'; })) f = Object.assign({}, f, { shops: f.shops.map(function (s) { return s.K.name === 'empty' && rnd(f.id, s.at + 3) < 0.6 ? Object.assign({}, let_(D, f, s), { at: s.at }) : s; }) });   // (the register counts a shop as vacant for years: by now more than half are let)
       var dx = (h.x1 - h.x) / L, dz = (h.z1 - h.z) / L; t.fronts.push({ x: h.x - t.x0 - 128, z: h.z - t.z0 - 128, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: h.g, H: h.H, b: -1, si: 2, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: [], id: f.id, wall: -1, n: 0, iron: { n: h.n, e: h.e, d: h.d, c: h.c, loft: h.loft, top: h.top, meat: h.meat, gap: h.gap } });
     });
   }
