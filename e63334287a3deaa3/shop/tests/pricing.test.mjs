@@ -146,7 +146,7 @@ await test('editing: rows, currencies, the scale, an item, a product and a tycoo
   // The row's items follow it: a common decal now costs what 150 credits come to.
   const dec = Object.keys(CATALOG.ITEMS).find(id => CATALOG.ITEMS[id][6] === CATALOG.PRICING.ROWS.findIndex(r => r[0] + ':' + r[1] === ROW) && CATALOG.ITEMS[id][0] === 'common');
   const it = await P(page, (id) => window.__pricing.item(id), dec);
-  assert.equal(it.draft, 1.49); assert.equal(it.code, 0.99);   // 150 credits at 500 for $4.99 is $1.50: the store price $1.49
+  assert.equal(it.draft, 0.99); assert.equal(it.code, 0.59);   // 150 credits at 500 for $4.99 is $1.50, $0.90 at the 0.6 scale: the store price $0.99
   // A currency: Robux at 400 for $3.99.
   const rb = page.locator('[data-bench="robux"] input');
   await rb.nth(1).fill('3.99');
@@ -176,8 +176,8 @@ await test('editing: rows, currencies, the scale, an item, a product and a tycoo
   const d = await P(page, () => window.__pricing.draft);
   assert.deepEqual(d.usd, { ['item:' + ITEM]: 7.99, [PR]: 6.99, [TY]: 2.49 });
   assert.equal(await page.textContent('#pzCount'), '6 unsaved changes');
-  // The scale moves the XP packs priced by their amount too (8,000 XP stays at the top price, $49.99).
-  assert.match(await page.textContent('.pz-fx'), /^Saving changes the price of [\d,]+ items, \d+ packs, 2 products, 1 tycoon price\.$/);
+  // The scale moves the XP packs priced by their amount too (8,000 XP from $29.99 to the top price, $49.99).
+  assert.match(await page.textContent('.pz-fx'), /^Saving changes the price of [\d,]+ items, \d+ packs, 3 products, 1 tycoon price\.$/);
   await shot(page, 'desktop-editing');
 });
 
