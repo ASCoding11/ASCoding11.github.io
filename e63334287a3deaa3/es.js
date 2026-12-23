@@ -94,7 +94,7 @@
   L.add(
   {
     "ou found it": "a lo encontraste",
-    "Forty-nine games and eleven daily puzzles that aren't on the main site.": "Cuarenta y nueve juegos y once puzles diarios que no están en el sitio principal.",
+    "Every ASCoding game in one place, plus daily puzzles that change at midnight.": "Todos los juegos de ASCoding en un solo lugar, más puzles diarios que cambian a medianoche.",
     "On a phone? Open the phone version →": "¿En el celular? Abre la versión para celular →",
     "Every game, made for touch, and you can add it to your home screen.": "Todos los juegos, hechos para pantallas táctiles, y puedes agregarla a tu pantalla de inicio.",
     "🎬 My replays →": "🎬 Mis repeticiones →",
