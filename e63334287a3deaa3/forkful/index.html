@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="forkful" data-board-in="#lbSlot" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="forkful" data-name="Forkful" defer></script> <!-- the shop in this game (gameshop.js) -->
 <link rel="stylesheet" href="/e63334287a3deaa3/wordplay/kit.css">
 <style>
 /* Forkful: a chess puzzle a day plus practice. The board is 64 squares in a CSS grid with the pieces on a layer above
@@ -107,8 +108,8 @@
 /* the Leaderboard button and Ranked switch (stats.js), toned down to sit quietly at the foot of the panel */
 #lbSlot{display:flex;justify-content:flex-start}
 #lbSlot>div{margin:0!important;width:auto!important;justify-content:flex-start!important}
-#lbSlot #brlb-open,#lbSlot #brlb-ranked{background:rgba(255,255,255,.06)!important;color:var(--ink-2)!important;border:1px solid var(--line)!important;box-shadow:none!important;min-height:34px!important;font-family:var(--f-u)!important;font-weight:700!important;font-size:13px!important}
-#lbSlot #brlb-open{padding:7px 13px 7px 11px!important}
+#lbSlot #brlb-open,#lbSlot #gameShopBtn,#lbSlot #brlb-ranked{background:rgba(255,255,255,.06)!important;color:var(--ink-2)!important;border:1px solid var(--line)!important;box-shadow:none!important;min-height:34px!important;font-family:var(--f-u)!important;font-weight:700!important;font-size:13px!important}
+#lbSlot #brlb-open,#lbSlot #gameShopBtn{padding:7px 13px 7px 11px!important}
 #lbSlot #brlb-ranked button{min-height:26px!important;padding:5px 10px!important;font:700 13px/1 var(--f-u)!important;color:var(--ink-3)!important}
 #lbSlot #brlb-ranked button[aria-checked="true"]{background:rgba(255,255,255,.14)!important;color:var(--ink)!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

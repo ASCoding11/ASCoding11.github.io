@@ -2215,6 +2215,7 @@ function clearGoal(){if(mainStage)mainStage.stop()}
 // With the cosmetics switch on, you wear what your locker there owns and the choice is saved in that locker.
 // With only the garage switch on (as it is for a captain), every item is free and the choice is saved here as
 // boostball-kit ({slot: item id}).
+const TR=(s,v)=>window.BackRoomLang?BackRoomLang.t(s,v):s.replace(/\{(\w+)\}/g,(m,k)=>v&&v[k]!=null?v[k]:m);
 const CAT=()=>window.BackRoomCosmetics&&window.BackRoomCosmetics.gameItems?window.BackRoomCosmetics:null;
 const LISTS=[DECALS,TRAILS,GOALS,TOPPERS,HATS,WHEELS,ENGINES],TABS=['Decal','Boost trail','Goal explosion','Topper','Hat','Wheels','Engine'];
 // an exclusive gift (GOALS[22] Carbon Star, GOALS[44] Cloudburst, GOALS[45] Event Horizon, GOALS[46] Herman, GOALS[47]
@@ -2266,9 +2267,10 @@ function menu(){
   box.addEventListener('click',e=>{
     const t=e.target.closest('[data-tab]');if(t){tab=+t.dataset.tab;note='';paintMenu();G.sfx('click');return}
     if(e.target.closest('#kitPreview')){preview(cur[2]);return}
+    if(e.target.closest('#kitShop')){if(window.GameShop)GameShop.open('game');return}
     const b=e.target.closest('[data-no]');if(!b)return;
     const no=+b.dataset.no,it=no?items(tab).find(x=>x.no===no):null;
-    if(it&&!owns(it)){note='<b>'+esc(it.name)+'</b> is not in your locker yet. <a href="/e63334287a3deaa3/shop/'+(/[?&]cosmetics=1/.test(location.search)?'?cosmetics=1':'')+'" style="color:var(--blue-2)">Shop</a>';paintMenu();return}
+    if(it&&!owns(it)){const od=CAT().odds(it.id);note='<b>'+esc(it.name)+'</b> is not in your locker yet. '+(od?esc(TR('{p}% chance in {drop}.',{p:od.pct,drop:od.name}))+' ':'')+'<button type="button" id="kitShop" style="color:var(--blue-2);background:none;border:0;padding:6px 4px;font:inherit;text-decoration:underline;cursor:pointer">'+esc(TR('Open the shop'))+'</button>';paintMenu();return}
     note='';wear(tab,it);G.sfx('click');if(tab===2&&it)preview(it.no);
   });
   document.addEventListener('backroom:cosmetics',()=>{G.setKit(mine());paintMenu()});

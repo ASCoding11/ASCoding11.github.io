@@ -77,7 +77,8 @@
  *   log()                a copy of the log
  *   on()                 whether the wallet is switched on
  *   unlimited()          true for a captain while the cosmetics are on: format() shows '∞' and spend() takes nothing
- *   gift(what, to, toName, note)   send a pack, chest or 'item:<id>' as a gift (see "Rewards and gifts"); a promise
+ *   gift(what, to, toName, note)   send a drop (a cosmetics.js pack id) as a gift (see "Rewards and gifts"); a promise
+ *   rolls()              the drops this player opened that the server remembers (see _reroll below), newest first
  *   giftPeople()         a promise for the people a gift can go to; scan(force) the read that claims gifts and rewards
  *   MANGOS_PER_EMERALD, usdToMangos(usd), EMERALD_PACKS, EARN, PAYMENTS
  * Fires 'backroom:wallet' on document ({ detail: { balance, change, why } }) whenever the balance changes, here or in
@@ -110,7 +111,7 @@
   // Rewards and gifts (see that section below). Kept tiny: w must stay well under leaderboard.js's 8,000 characters per
   // node together with what stats.js writes (it prunes to 7,000), so w is held to W_MAX characters.
   var TITLE_PAY = 10, AISLE_POT = 100, GS_MAX = 3, GC_MAX = 8, NOTE_MAX = 60, W_MAX = 950, SCAN_MS = 10 * 60000;
-  var WEEK_RE = /^20\d{6}$/, GID_RE = /^[a-z0-9]{8}$/, GX_RE = /^[a-z0-9][a-z0-9:-]{0,59}$/;
+  var WEEK_RE = /^20\d{6}$/, GID_RE = /^[a-z0-9]{8}$/, GX_RE = /^[a-z0-9][a-z0-9:*-]{0,59}$/;
   var DB_URL = 'https://rumblekarts-default-rtdb.firebaseio.com';
   var API_KEY = 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM';   // only to recognise the site's own Firebase app (as stats.js does)
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
@@ -484,10 +485,10 @@
     return out;
   }
   function packGc(gc) { var o = {}; Object.keys(gc).forEach(function (u) { o[u] = gc[u].toString(36); }); return o; }
-  // gs: { gift id: { to, k: 'i' one item | 'p' a pack or chests, x: item or pack id, t: time ms, f: sender's name, n: note } },
+  // gs: { gift id: { to, k: 'p' (a pack), x: its pack id, t: time ms, f: sender's name, n: note } },
   // at most GS_MAX unopened. In the node each is one string 'to|k|x|t36|f|n'.
   function cleanGift(g) {
-    if (!obj(g) || !okUid(g.to) || (g.k !== 'i' && g.k !== 'p') || typeof g.x !== 'string' || !GX_RE.test(g.x) || !int(g.t) || g.t <= 0) return null;
+    if (!obj(g) || !okUid(g.to) || g.k !== 'p' || typeof g.x !== 'string' || !GX_RE.test(g.x) || !int(g.t) || g.t <= 0) return null;
     return { to: g.to, k: g.k, x: g.x, t: g.t, f: cleanText(g.f, 14) || 'A player', n: cleanText(g.n, NOTE_MAX) };
   }
   function cleanGs(v, packed) {
@@ -534,8 +535,8 @@
    *   'title' { week, games: [game folder] }   10 mangos for each game whose main board this player topped that week
    *                                             (claimTitles hands over at most 3 games: the weekly cap)
    *   'aisle' { week, K, each }                 this player's share of the weekly Aisle pot
-   *   'gift'  { from, id, gift }                a gift addressed to this player (the item into the locker, a chest
-   *                                             opened, anything already owned paid back as the duplicate refund)
+   *   'gift'  { from, id, gift }                a gift addressed to this player (rolled into the locker here, a
+   *                                             duplicate paid back as that drop's refund)
    * Each pays once: the claimed week (tw, aw) or the sender's newest claimed gift (gc) is saved before the mangos are added.
    * Returns { mangos, ... } or false.
    */
@@ -555,7 +556,7 @@
       var g = cleanGift(d.gift), C = window.BackRoomCosmetics;
       if (!g || !okUid(d.from) || !GID_RE.test(d.id) || !C || !C._receive || (w.gc[d.from] || 0) >= g.t) return false;
       w.gc[d.from] = g.t; w.gc = cleanGc(w.gc); save(w); soon();
-      var f = C._receive(g.k === 'i' ? 'item:' + g.x : g.x);
+      var f = C._receive(g.x);
       if (!f) return false;
       if (f.refund) change(f.refund, 'Gift from ' + g.f + ': already had ' + (f.dups === 1 ? 'it' : f.dups));
       addLog(0, bal(load()), why('Gift from ' + g.f + ': ' + f.pack.name));
@@ -632,17 +633,12 @@
     if (changed) { save(w); soon(); }
     return got;
   }
-  // What the recipient's account says it owns (skins and accessories only; game items aren't mirrored), or null.
   var lastVal = null, lastValAt = 0;
-  function knownLocker(u) {
-    var r = lastVal && obj(lastVal[u]) ? cleanW(lastVal[u].w) : null, C = window.BackRoomCosmetics;
-    return r && C && C._owns ? C._owns(r) : null;
-  }
 
-  // Send a gift: what (a pack id, 'item:<id>' or a chest pack), to (uid), toName, note. Charged like buying it (captains:
+  // Send a gift: what (a pack id of cosmetics.js, always a drop), to (uid), toName, note. Charged like buying it (captains:
   // free). Refused: off, signin (the sender must be signed in with Google, so the gift can be published), self, unknown,
-  // money (emeralds and mangos can't be gifted), recipient (not signed in with Google), owned (their locker is known to
-  // hold that one item), busy (GS_MAX gifts still unopened), funds.
+  // money (emeralds and mangos can't be gifted), chance (one item on its own: nothing is sold that way), recipient (not
+  // signed in with Google), busy (GS_MAX gifts still unopened), funds.
   function gift(what, to, toName, note) {
     var C = window.BackRoomCosmetics;
     if (!on() || !C || !C.pack) return Promise.resolve({ ok: false, reason: 'off' });
@@ -651,13 +647,9 @@
       if (!googleOk(u) || !okUid(u.uid)) return { ok: false, reason: 'signin' };
       if (!okUid(to) || to === u.uid) return { ok: false, reason: 'self' };
       var p = C.pack(what);
-      if (!p) return { ok: false, reason: /^emeralds-/.test(String(what)) ? 'money' : 'unknown' };
+      if (!p) return { ok: false, reason: /^emeralds-/.test(String(what)) ? 'money' : /^item:/.test(String(what)) ? 'chance' : 'unknown' };
       var rn = lastVal && obj(lastVal[to]) ? lastVal[to] : null;
       if (rn && rn.ga !== 1) return { ok: false, reason: 'recipient' };
-      if (p.kind === 'one' && (p.contents.skins || p.contents.acc)) {
-        var have = knownLocker(to), id = (p.contents.skins || p.contents.acc)[0];
-        if (have && have.indexOf(id) >= 0) return { ok: false, reason: 'owned' };
-      }
       var w = load();
       if (Object.keys(w.gs).length >= GS_MAX) return { ok: false, reason: 'busy' };
       var name = cleanText(toName, 14) || 'a player';
@@ -668,7 +660,7 @@
       // Each gift from one sender has a later time than the last (the recipient claims by time, sender by sender).
       var t = Date.now(); Object.keys(w.gs).forEach(function (k) { if (w.gs[k].t >= t) t = w.gs[k].t + 1; });
       if (lastT >= t) t = lastT + 1; lastT = t;
-      var g = cleanGift({ to: to, k: p.kind === 'one' ? 'i' : 'p', x: p.kind === 'one' ? what.slice(5) : p.id, t: t, f: myName(), n: note }); w.gs[gid] = g; save(w);
+      var g = cleanGift({ to: to, k: 'p', x: p.id, t: t, f: myName(), n: note }); w.gs[gid] = g; save(w);
       sync();
       return { ok: true, id: gid, spent: unlimited() ? 0 : p.price, gift: g, balance: balance() };
     });
@@ -744,7 +736,7 @@
   // which returns the same state); nothing of it is saved in this browser. Requests carry the Google sign-in's ID token
   // (store.js's Store.user(): the page's account.js sign-in), the same as the item shop.
   var API = /(^|\.)ascoding11\.com$/.test(location.hostname) ? '/api/' : 'https://ascoding11.com/api/';
-  var SV = { ready: false, signedIn: null, closed: false, error: '', balance: 0, owned: [], recent: [], notices: [], captain: false, test: false };
+  var SV = { ready: false, signedIn: null, closed: false, error: '', balance: 0, owned: [], recent: [], notices: [], rolls: [], reroll: { left: 0, next: 0 }, captain: false, test: false };
   function server() { try { var C = window.BackRoomCosmetics; return !!(C && C.server && C.server()); } catch (e) { return false; } }
   function hubOnly() { try { var C = window.BackRoomCosmetics; return !!(C && C.hubPreview && C.hubPreview()); } catch (e) { return false; } }
   var storeP = null;
@@ -780,6 +772,8 @@
     SV.owned = Array.isArray(st.owned) ? st.owned.filter(function (x) { return typeof x === 'string'; }) : [];
     SV.recent = Array.isArray(st.recent) ? st.recent.filter(function (e) { return Array.isArray(e) && int(e[0]) && int(e[1]) && int(e[2]); }) : [];
     SV.notices = Array.isArray(st.notices) ? st.notices.filter(obj) : [];
+    SV.rolls = Array.isArray(st.rolls) ? st.rolls.filter(function (r) { return Array.isArray(r) && typeof r[0] === 'string' && int(r[1]) && typeof r[2] === 'string' && typeof r[3] === 'string'; }) : [];
+    SV.reroll = obj(st.reroll) ? { left: st.reroll.left ? 1 : 0, next: int(st.reroll.next) ? st.reroll.next : 0 } : { left: 0, next: 0 };
     fire(SV.balance, SV.balance - before, 'server');
     showNotices();
   }
@@ -790,7 +784,7 @@
     if (!server()) return Promise.resolve(null);
     if (refreshing) return refreshing;
     refreshing = apiCall('wallet').then(function (d) { adoptState(d); return SV; }, function (e) {
-      if (e.reason === 'signin') { SV.signedIn = false; SV.balance = 0; SV.owned = []; SV.recent = []; SV.notices = []; SV.captain = false; }
+      if (e.reason === 'signin') { SV.signedIn = false; SV.balance = 0; SV.owned = []; SV.recent = []; SV.notices = []; SV.rolls = []; SV.reroll = { left: 0, next: 0 }; SV.captain = false; }
       else if (e.reason === 'closed') { SV.signedIn = true; SV.closed = true; }
       else SV.error = e.message;
       SV.ready = true; fire(SV.balance, 0, 'server');
@@ -813,7 +807,11 @@
   // The price this page shows for what (whole mangos), sent as expect: the server never charges more than that.
   function shown(what) { try { var C = window.BackRoomCosmetics, p = C && C.pack && C.pack(what); return p && int(p.price) ? p.price : undefined; } catch (e) { return undefined; } }
   function svBuy(what) { return svPost('wallet/buy', { what: String(what), expect: shown(String(what)) }); }
-  function svChest(n) { return svPost('wallet/chest', { n: n, expect: shown('draw-' + n) }); }
+  // The monthly reroll: id is a roll's id (rolls() below, or a purchase's got.draws[].roll). functions/_wallet.js walletReroll.
+  function svReroll(id) { return svPost('wallet/reroll', { id: String(id) }); }
+  // The drops this player opened for themselves, newest first: { id, t, drop (its id), item, dup, refund, can: whether it can
+  // still be rerolled }. rerollLeft(): 1 when this month's reroll is unused, else 0; rerollNext(): when the next one comes (ms).
+  function rolls() { return server() ? SV.rolls.map(function (r) { return { id: r[0], t: r[1], drop: r[2], item: r[3], dup: !!r[4], refund: r[5] || 0, can: !!r[6] }; }).reverse() : []; }
   function svGift(what, to, toName, note) {
     if (!okUid(to)) return Promise.resolve({ ok: false, reason: 'self' });
     return svPost('wallet/gift', { what: String(what), to: to, toName: cleanText(toName, 14), fromName: myName(), note: cleanText(note, NOTE_MAX), expect: shown(String(what)) });
@@ -832,12 +830,14 @@
   }
   // Buy an emerald pack (wallet's EMERALD_PACKS id): Stripe Checkout through store.js, which signs the player in with
   // Google first if needed and then sends the tab to Stripe; Stripe brings it back with ?purchase=success&sku=…&session=….
-  function buyEmeralds(packId) {
+  // opts (the shop inside a game, so the game isn't left): { tab: a window opened by the click, which goes to Stripe instead,
+  // back: the page Stripe returns it to }.
+  function buyEmeralds(packId, opts) {
     var p = EMERALD_PACKS.filter(function (e) { return e.id === packId; })[0];
     if (!p) return Promise.resolve({ ok: false, reason: 'unknown' });
     return store().then(function (St) {
       if (!St) throw new Error('Couldn’t reach the shop. Try again in a minute.');
-      return St.buy(p.id.replace(/-/g, '_'));
+      return St.buy(p.id.replace(/-/g, '_'), opts);
     }).then(function (d) { return { ok: true, url: d.url }; }, function (e) {
       return { ok: false, reason: e.status === 401 || /sign in/i.test(e.message || '') ? 'signin' : e.status === 403 ? 'closed' : 'server', message: e.message };
     });
@@ -849,7 +849,8 @@
     log: function () { return server() ? SV.recent.map(function (e) { return [e[0], e[1], e[2], String(e[3] || '')]; }) : readLog(); }, on: on, sync: sync,
     // The server wallet (see above): whether it is in use, read it again, its state, and buying through it.
     server: server, refresh: refresh, signedIn: function () { return SV.signedIn; }, testMode: function () { return server() && SV.test; },
-    state: function () { return SV; }, buyEmeralds: buyEmeralds, _owned: function () { return SV.owned.slice(); }, _buy: svBuy, _chest: svChest,
+    state: function () { return SV; }, buyEmeralds: buyEmeralds, _owned: function () { return SV.owned.slice(); }, _buy: svBuy, _reroll: svReroll,
+    rolls: rolls, rerollLeft: function () { return server() ? SV.reroll.left : 0; }, rerollNext: function () { return SV.reroll.next; },
     unlimited: unlimited, gift: gift, giftPeople: giftPeople, scan: scan, NOTE_MAX: NOTE_MAX, GIFT_MAX: GS_MAX,
     // The welcome gift (once per browser), given by the shop page the first time it opens.
     welcome: function () { if (!on() || server() || !(WELCOME > 0)) return false; var w = load(); if (w.gift) return false; w.gift = 1; save(w); return change(WELCOME, 'Welcome gift'); },
