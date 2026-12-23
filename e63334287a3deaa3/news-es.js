@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Spire, Turbo Trail and Escapade: blocky again": "Spire, Turbo Trail y Escapade: otra vez en bloques",
+    "Spire": "Spire",
+    "Turbo Trail": "Turbo Trail",
+    "Escapade": "Escapade",
+    "The box people are back in all three games, with square heads, arms and legs.": "Vuelven los personajes de bloques en los tres juegos, con cabeza, brazos y piernas cuadrados.",
+    "Blocks, towers, desks and scenery are plain and chunky again too.": "Los bloques, las torres, los pupitres y el paisaje también vuelven a ser sencillos y macizos.",
+    "Your levels, times, hats and stars are just as you left them.": "Tus niveles, tiempos, gorros y estrellas siguen como los dejaste.",
     "Backrooms 1v1–4v4: blocky again": "Backrooms 1v1–4v4: otra vez en bloques",
     "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
     "The box people are back: square hazmat suits, chunky guns and a square-headed Entity.": "Vuelven los personajes de bloques: trajes cuadrados, armas toscas y una Entidad de cabeza cuadrada.",
