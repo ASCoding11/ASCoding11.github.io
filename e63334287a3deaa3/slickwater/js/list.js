@@ -128,6 +128,8 @@
       city/landmarks/midwest-blocks
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
+      city/landmarks/midwest-cakes
+      city/landmarks/midwest8
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
