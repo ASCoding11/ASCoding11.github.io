@@ -30,7 +30,7 @@
     tips: ['Tip: guards are much slower to notice you when you sneak, and quicker when you aim a gun.', 'Tip: the first guard to see you needs a moment to call it in. Stop him in time and nobody else will know.', 'Tip: guards can\'t see through leaves or smoke. Neither can you, so check the small map.'],
     atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, out: { x: -178, z: 84 }, alert: true, armour: 75, shooters: 2,
     reinforce: [['sentry', 'sentry'], ['sentry', 'enforcer']],
-    loadout: { knife: 0, corsa: 45, vespa: 96, smoke: 2, frag: 1, _start: 'corsa' },
+    loadout: { knife: 0, corsa: 45, vespa: 96, smoke: 2, frag: 1, _start: 'corsa', _throw: 'smoke' },
     spawns: [{ x: -128, z: 31 }, { x: -150, z: -10 }, { x: -92, z: 35 }, { x: -176, z: 2 }],
     setup: function (m) {
       if (RP.settings.difficulty !== 'hard') m.reinforce = m.reinforce.slice(0, 1);   // (the second group only comes on Hard)
@@ -67,7 +67,7 @@
       { text: 'Get out by the cliff steps', sub: 'The steps go down from the west end of the terrace to the landing.', at: V(-178, 84, 3), checkpoint: true, enter: function (m) { RP.Run.interact = null; ledger(m); m.book.visible = false; },
         check: function (m) { var p = RP.G.player; return p.pos.z > 74 && Math.abs(p.pos.x + 178) < 5; } }
     ],
-    rate: function (m) { return [['Ghost (never seen)', m.unseen], ['Takedowns', RP.Run.stats.takedowns], ['Time', RP.Run.time()]]; }
+    rate: function (m) { return [['Ghost (never seen)', m.unseen], ['Guards down', RP.G.player.kills], ['Time', RP.Run.time()]]; }
   });
 
   // ------------------------------------------------------------------ 2. Piazza Duomo: the firefight
@@ -168,6 +168,7 @@
     id: 'chase', num: 3, title: 'Coast Road', where: 'Amalfi to the far town · early evening',
     blurb: 'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.',
     tips: ['Tip: ease off before the bends. A scrape along the wall costs less than a crash.', 'Tip: you can shoot from the car. Aim for the driver.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
+    footTips: ['Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
     atmos: 'golden', start: { x: 23, z: 18.4, y: 2.6, yaw: 1.7 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true,
     loadout: { corsa: 90, vespa: 192, frag: 2, _start: 'corsa' },
     setup: function (m) {

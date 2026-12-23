@@ -51,6 +51,15 @@ run({
     ok(JSON.stringify(r.kept) === '[100,3,10,4,2,false]', 'a retry keeps time, kills, shots, hits, takedowns and seen', r.kept);
     ok(r.over && r.rec && r.rec.best >= 100 && !r.rec.ghost, 'no false best time or Ghost after a retry', [r.over, r.rec]); ok(JSON.stringify(r.again) === '[0,0,true,0]', 'a fresh start is fresh', r.again);
   },
+  async told(b) {
+    // the radio's smoke is what the throw key throws; a tip that fits how you fell; the goal's marker keeps off the title
+    const p = await page(b, { w: 844, h: 390, touch: true }), r = await p.evaluate(() => {
+      const t = window.__RP__, o = {}, G = RP.G, mark = () => document.getElementById('objMark').classList.contains('on'); t.start('villa'); t.step(20); o.card = [document.getElementById('card').classList.contains('on'), mark()]; t.sim(400); o.after = [document.getElementById('card').classList.contains('on'), mark()];
+      const n = k => G.player.inv[k].reserve; o.was = [n('smoke'), n('frag')]; window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyG', bubbles: true })); t.step(5); window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyG', bubbles: true })); t.step(40); o.now = [n('smoke'), n('frag')];
+      o.tips = []; for (let i = 0; i < 4; i++) { t.start('chase'); t.step(5); G.player.godT = 0; G.player.graceT = 0; G.player.takeDamage(1e5, {}); t.step(200); o.tips.push(document.getElementById('resRows').innerText); } return o;
+    });
+    ok(r.card[0] && !r.card[1] && !r.after[0] && r.after[1], 'the marker waits for the title to go', r); ok(r.was[0] - r.now[0] === 1 && r.was[1] === r.now[1], 'smoke first in Lemon Light', r); ok(r.tips.every(s => s && !/bends|from the car/.test(s)), 'fell on foot: no driving tip', r.tips);
+  },
   async road(b) {
     const p = await page(b), r = await p.evaluate(() => {
       const t = window.__RP__, W = RP.W, o = { hills: [] }; t.start('chase');
