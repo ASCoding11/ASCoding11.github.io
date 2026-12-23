@@ -206,7 +206,7 @@ body.touch #touch.on{display:block}
 #t-stick{position:absolute;width:128px;height:128px;margin:-64px 0 0 -64px;border:1.5px solid var(--faint);border-radius:50%;opacity:0;pointer-events:none;left:110px;top:70%}
 #t-stick.on{opacity:1}#t-nub{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(228,220,198,.28);transform:translate(-50%,-50%)}
 .tb{position:absolute;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(228,220,198,.4);background:rgba(9,11,13,.38);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);touch-action:none}
-html[lang=es] .tb:not(#t-fire){font-size:10px;letter-spacing:.02em}html[lang=es] #t-fire{font-size:12px;letter-spacing:.04em}      /* (Apuntar and Agachar are wider than Aim and Duck) */
+html[lang=es] .tb:not(#t-fire):not(#t-swap){font-size:10px;letter-spacing:.02em}html[lang=es] #t-fire{font-size:12px;letter-spacing:.04em}      /* (Apuntar and Agachar are wider than Aim and Duck) */
 .tb.on{background:rgba(217,173,78,.4)}.tb.held{border-color:var(--brass);color:var(--brass)}
 #t-fire{width:84px;height:84px;right:calc(var(--gr) + 14px);bottom:calc(var(--gb) + 86px);font-size:14px}
 #t-aim{right:calc(var(--gr) + 110px);bottom:calc(var(--gb) + 70px)}
@@ -221,6 +221,7 @@ html[lang=es] .tb:not(#t-fire){font-size:10px;letter-spacing:.02em}html[lang=es]
 /* the map is open: the buttons that would lie over it and its legend step aside */
 #touch.map #t-use,#touch.map #t-crouch,#touch.map #t-nade,#touch.map #t-hit,#touch.map #t-reload{display:none}
 #t-pause{right:var(--gr);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:16px}
+.lng{--panel:transparent;--accent:var(--brass);--accent-ink:#14110a}
 #t-swap{right:var(--gr);top:calc(var(--gt) + 50px);width:104px;height:48px;border-radius:6px;border-color:transparent;background:none;font-size:0}
 #t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
 #t-steady{left:calc(var(--gl) + 18px);bottom:calc(var(--gb) + 168px);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
@@ -442,8 +443,8 @@ body.touch .t-keys{display:none}
     <div class="smoke t-haze" aria-hidden="true"></div>
     <div class="t-col">
       <h2 class="t-logo n-head grit">Before you play</h2>
-      <p class="t-line" id="n-say">WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off here, or later in Settings.</p>
-      <label class="n-opt"><input type="checkbox" id="n-blood" checked><span>Show blood</span></label>
+      <p class="t-line" id="n-say">WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.</p>
+      <label class="n-opt"><input type="checkbox" id="n-blood"><span>Show blood</span></label>
       <nav class="t-menu" id="n-menu"><button class="btn sel" id="b-accept">I understand, continue</button><a class="btn" href="/e63334287a3deaa3/">Back</a></nav>
     </div>
   </div>
@@ -518,7 +519,7 @@ else {
   if (!(window.IV_MP ? window.WZ_PREVIEW : window.IV_PREVIEW)) { var gm = window.IV_MP ? 'warzone' : 'ironveil'; document.write('<script src="/e63334287a3deaa3/stats.js" data-game="' + gm + '"' + (window.IV_MP ? ' data-board="off"' : ' data-board-in="#title .t-col"') + ' defer><\/script><script src="/analytics/tracker.js" data-site="' + gm + '" defer><\/script>'); }      // (Warzone has no rating, so no Ranked switch)
   var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/vehicles.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/glove.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/body.js', 'js/gear.js', 'js/arms.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/cine.js', 'js/story.js', 'js/mission.js', 'js/main.js'];
   if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'WWII Frontline: Warzone';
-    document.getElementById('n-say').textContent = 'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off here, or later in Settings.'; }
+    document.getElementById('n-say').textContent = 'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.'; }
   // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
   if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/bots.js');
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads

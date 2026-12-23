@@ -450,6 +450,7 @@
       this.speed = MO.damp(this.speed, sp, 8, dt);
       if (this.speed > 0.05) { const wd = Math.hypot(tx - this.x, tz - this.z) || 1; let nx = this.x + (tx - this.x) / wd * this.speed * dt, nz = this.z + (tz - this.z) / wd * this.speed * dt;
         for (const o of EN.list) { if (o === this || !o.alive) continue; const ox = nx - o.x, oz = nz - o.z, od = Math.hypot(ox, oz); if (od < 0.7 && od > 1e-3) { nx += ox / od * (0.7 - od) * 0.5; nz += oz / od * (0.7 - od) * 0.5; } }
+        if (P.alive && Math.abs(P.pos.y - this.y) < 1.4) { const ex = nx - P.pos.x, ez = nz - P.pos.z, ed = Math.hypot(ex, ez); if (ed < 1.15 && ed > 1e-3) { const k = Math.min(1.15 - ed, this.speed * 1.2 * dt) / ed; nx += ex * k; nz += ez * k; } }      // (nor through you: he stops at arm's length)
         MO.phys.move(tmp, nx, 0, nz, 0.3, 1.7); this.x = tmp.x; this.z = tmp.z; this.ph += this.speed * dt * (run ? 2.3 : 3.0);
         this.y = MO.damp(this.y, MO.phys.floor(this.x, 0, this.z, 0.2), 14, dt); }
       // --- a hit's shove: a quick step or two the way it pushed him (not a man on a gun, on a perch or on the ground)
@@ -640,7 +641,17 @@
      whoever owns them. drive: walk toward tx,tz at sp metres a second (0 stands), turn to face, raise the weapon, kneel. */
   EN.extra = [];      // actors a mission owns (mission 5's courier): taken away with the enemy at every start, retry and quit
   EN.dress = (kind, ki) => rig(kind, ki);      // make a kit's figure ahead of time (Warzone's lobby, so nobody waits for it in the match)
-  EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, {}); if (temp) EN.extra.push(s); return s; };
+  /* TELLING YOUR OWN MEN FROM THEIRS without the name tags: in the campaign every one of yours wears a pale blue band of cloth round each upper arm, the colour your side wears in Warzone (the
+     other side wears nothing there). Its own plain colour, not lit, or at night on Low it would be as dark as the sleeve; how bright goes by
+     the mood's light, so it is cloth and not a lamp. Past 15 m it grows with the distance, as Warzone's do (mp.js, which has its own). */
+  let bandGeo = null; const BAND = { night: 0.6, day: 0.8, near: 0.14 };      // near: how much of that within 4 m (in full from 20 m)
+  EN.band = (s) => { if (!bandGeo) bandGeo = new THREE.CylinderGeometry(0.084, 0.079, 0.13, 12, 1, true);
+    const mat = new THREE.MeshBasicMaterial();
+    s.bands = ['lUp', 'rUp'].map((k) => { const m = new THREE.Mesh(bandGeo, mat); m.position.set(0, -0.15, 0); m.castShadow = false; m.name = 'band'; s.b[k].add(m); return m; }); EN.bandSize(s); };
+  EN.bandSize = (s) => { if (!s.bands) return; const c = MO.R.camera.position, d = Math.hypot(s.x - c.x, s.z - c.z), k = MO.clamp(d / 15, 1, 2.2), h = (MO.mood && MO.mood.hor) || [0, 0, 0];
+    for (const m of s.bands) m.scale.set(1 + (k - 1) * 0.5, k, 1 + (k - 1) * 0.5);
+    s.bands[0].material.color.setRGB(0.3, 0.66, 1).multiplyScalar(MO.lerp(BAND.night, BAND.day, MO.sat((h[1] - 0.07) / 0.08)) * MO.lerp(BAND.near, 1, MO.sat((d - 4) / 16))); };      // (the sky at the horizon: about 0.05 at night, 0.15 to 0.18 at dawn and dusk)
+  EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, {}); if (kind === 'f' && !MO.mp && !window.IV_MP) EN.band(s); if (temp) EN.extra.push(s); return s; };
   EN.drive = (s, dt, tx, tz, sp, face, aim, crouch, pitch) => {
     s.state = sp > 2 ? 'combat' : 'idle'; s.speed = MO.damp(s.speed, sp, 8, dt);
     if (s.speed > 0.05) { const wd = Math.hypot(tx - s.x, tz - s.z) || 1; MO.phys.move(tmp, s.x + (tx - s.x) / wd * s.speed * dt, 0, s.z + (tz - s.z) / wd * s.speed * dt, 0.3, 1.7); s.x = tmp.x; s.z = tmp.z;
