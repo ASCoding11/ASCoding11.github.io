@@ -38,7 +38,7 @@
     shell: function (k) {
       LOW.forEach(function (q) { var P = R(q[0], q[1], q[2], q[3]), tall = q[4] > 19; V.hard(k, P, 0, q[4]); block(k, P, 0, q[4], { belt: tall ? 5.2 : 0 }); if (tall) k.box((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, 5.5, 3.2, q[4], q[4] + 2.6, 'whBP', { plain: true, top: 'whDeck' }); });
       // the wing on Ninth: ends at 20 m, shoulders at 24, the middle with its pyramid at 37
-      var E = R(-535.6, -394.8, -520, -333.9), M = R(-533.9, -387.5, -520, -341.2), H = R(-532.9, -372, -518.6, -356.5); V.hard(k, E, 0, 24); block(k, E, 0, 20.4, { shop: true }); block(k, M, 20.4, 24.2); block(k, H, 24.2, 29.2); block(k, R(-531, -370.4, -520.3, -358.3), 29.2, 32); pyramid(k, -525.6, -364.4, 5.8, 6.4, 32, 38.6);
+      var E = R(-535.6, -394.8, -520, -333.9), M = R(-533.9, -387.5, -520, -341.2), H = R(-532.9, -372, -518.6, -356.5); V.hard(k, E, 0, 20.4); V.hard(k, M, 20.4, 24.2); V.hard(k, H, 24.2, 29.2); V.hard(k, R(-531, -370.4, -520.3, -358.3), 29.2, 32); block(k, E, 0, 20.4, { shop: true }); block(k, M, 20.4, 24.2); block(k, H, 24.2, 29.2); block(k, R(-531, -370.4, -520.3, -358.3), 29.2, 32); pyramid(k, -525.6, -364.4, 5.8, 6.4, 32, 38.6);
       // the garden's floor over the garage
       k.cap(R(-514.7, -375.1, -458.5, -352.9), 5.9, 'whDeck'); k.prism(R(-514.7, -375.1, -458.5, -352.9), 0, 5.9, 'whBP', { fl: 1 });
       V.hard(k, T0, 0, 98); k.prism(T0, 0, 5.4, 'whShop', { fl: 1, e: 0 }); k.prism(T0, 5.4, 98.4, 'whB', { fl: 31 }); k.cap(T0, 98.4, 'whDeck'); piers(k, T0, 5.4, 99.4, 5.8, 1.15); k.parapet(T0, 98.4, 1, 'whC', 0.3);
