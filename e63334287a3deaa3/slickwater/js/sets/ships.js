@@ -59,7 +59,7 @@
   });
 
   // her name on both sides
-  RP.Yard.pic('duchess', 1024, 96, function (c, w, h) { c.clearRect(0, 0, w, h); c.font = '700 70px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#12323c'; c.fillText('DUCHESS OF HOBOKEN', w / 2, h / 2 + 3, 990); });
+  RP.Yard.pic('duchess', 768, 72, function (c, w, h) { c.scale(0.75, 0.75); w = 1024; h = 96; c.clearRect(0, 0, w, h); c.font = '700 70px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#12323c'; c.fillText('DUCHESS OF HOBOKEN', w / 2, h / 2 + 3, 990); });
   RP.Sets.define('liner', { x: CX + 33, z: CZ, yaw: 0, y: 0, r: 60, area: [[0, 0], [0, 0.01], [0.01, 0]], spots: { quay: [125, 26, -PI / 2] },
     build: function (L) { L.sign('duchess', 0, 11.35, HW + 0.02, 30, 0, 0); L.sign('duchess', 0, 11.35, -HW - 0.02, 30, 0, PI); } });
 })();
