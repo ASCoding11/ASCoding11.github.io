@@ -252,11 +252,15 @@
     shell: function (k) {
       var P = [1762.8, 113.3, 1783.7, 113.3, 1783.7, 199.7, 1762.8, 199.7], g = { each: function (i, x0, z0, x1, z1) { return Math.abs(z1 - z0) < 1 ? { s: 'marble', plain: true } : null; } };
       [[0, 22, 'unGlass'], [22, 26, 'unGrid'], [26, 60, 'unGlass'], [60, 64, 'unGrid'], [64, 104, 'unGlass'], [104, 108, 'unGrid'], [108, 148, 'unGlass'], [148, 155.6, 'unGrid']].forEach(function (s) { k.prism(P, s[0], s[1], s[2], g); }); k.cap(P, 150, 'gravel'); k.parapet(P, 155.6, 0.3, 'marbleP');
-      // the General Assembly: long concave sides, a saddle of a roof, the low dome
-      var n = 12, i, E = [], W = [], y = function (t) { return 14 + 9 * Math.pow(Math.abs(t - 0.45) / 0.55, 1.7); }; for (i = 0; i <= n; i++) { var t = i / n, z = -62.8 + 142 * t, b = Math.sin(t * PI) * 7.5; W.push([1688 + 12 * t + b, y(t), z]); E.push([1784 - 12 * t - b * 0.9 + 6 * t, y(t), z]); }
+      // the General Assembly, by the laser scan: broad to the north, a waist two thirds down, a sagging roof with a low dome, over a wider foot
+      var n = 12, i, E = [], W = [], y = function (t) { return 17.2 + 6 * Math.pow(Math.max(0, 0.72 - t) / 0.72, 1.6) + Math.max(0, t - 0.72) * 3; }, side = function (t) { return Math.pow(Math.min(1, t / 0.72), 0.8); };
+      for (i = 0; i <= n; i++) { var t = i / n, z = -28.8 + 116.8 * t; W.push([1705.3 + 9 * side(t), y(t), z]); E.push([1772.3 - 8.6 * side(t), y(t), z]); }
       for (i = 0; i < n; i++) { var a = W[i], c = W[i + 1], d = E[i], e = E[i + 1], f = function (p) { return [p[0], 0, p[2]]; }; k.quad(f(a), f(c), c, a, 'marble', { plain: true }); k.quad(f(e), f(d), d, e, 'marble', { plain: true }); k.poly([a, c, e, d], 'gravel', { n: [0, 1, 0] }); }
-      k.wall(1688, -62.8, 1784, -62.8, 0, 22, 'unGrand'); k.wall(1778, 79.2, 1700, 79.2, 0, y(1), 'unGrand'); k.dome(1737, 8, 13, y(0.5) - 0.5, 6, 24, 'copper');
-      k.prism([1783.7, 23.5, 1840, 23.5, 1834, 165.5, 1783.7, 164], 0, 14, 'unGlass', { top: 'gravel' }); k.solid(1773, 156, 10.6, 43.3, 0, 155); k.solid(1737, 8, 43, 70, 0, 14); k.solid(1810, 94, 26, 71, 0, 14);
+      k.wall(1705.3, -28.8, 1772.3, -28.8, 0, y(0), 'unGrand'); k.wall(1763.7, 88, 1714.3, 88, 0, y(1), 'unGrand'); k.dome(1739.5, 29, 16, y(0.5) - 0.6, 9, 24, 'copper');
+      [[1701.5, -18], [1770, -18]].forEach(function (q) { k.box(q[0] + 3.7, q[1] + 34, 7.4, 68, 0, 5, 'marble', { plain: true, top: 'gravel' }); k.solid(q[0] + 3.7, q[1] + 34, 3.7, 34, 0, 5); });
+      // the conference building over the riverside drive, its terrace, and the hall that joins the two
+      k.prism([1783.7, 41, 1829.5, 41, 1826, 165.2, 1783.7, 164], 0, 18.6, 'unGlass', { top: 'gravel' }); k.prism([1829.5, 41, 1837, 41, 1833, 165.4, 1826, 165.2], 0, 14.2, 'unGlass', { top: 'gravel' }); k.box(1810, 34, 58, 14, 0, 5, 'marble', { plain: true, top: 'gravel' }); k.box(1773.5, 66, 20.4, 23, 0, 14, 'unGlass', { top: 'gravel' });
+      k.solid(1773, 156, 10.6, 43.3, 0, 155); k.solid(1738.8, 0, 31.5, 28.8, 0, 17); k.solid(1739, 58.4, 25, 29.6, 0, 17); k.solid(1809, 103, 25, 62, 0, 18.6); k.solid(1810, 34, 29, 7, 0, 5); k.solid(1773.5, 66, 10.2, 11.5, 0, 14);
     },
     detail: function (k) { k.at(1690, 128, -PI / 2); for (var i = -26; i < 27; i++) { k.flagpole(i * 5.4, 0.15, 4, 12); flag(k, i * 5.4, 10.4, 4, i * 5 + 3); } }
   });
