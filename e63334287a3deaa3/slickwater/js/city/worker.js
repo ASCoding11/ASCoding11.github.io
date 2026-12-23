@@ -95,11 +95,11 @@ function roofs(t, D) {
   var nv = 0, ni = 0, i, j, b;
   for (i = 0; i < t.n_rC; i++) { nv += t.rC[i * 2]; ni += t.rC[i * 2 + 1]; }
   for (i = 0; i < t.n_sC; i++) { nv += t.sC[i * 2]; ni += t.sC[i * 2 + 1]; }
-  var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), B = new Uint8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0, r = 0;
+  var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), B = new Uint8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0, r = 0, gone = [];   // gone: roofs of buildings taken out, as triangles
   for (b = 0; b < t.n_bI; b++) for (var k = 0; k < t.bC[b * 2 + 1]; k++, r++) {
     var n = t.rC[r * 2], m = t.rC[r * 2 + 1], y = Math.min(32767, t.rY[r] >> 1);   // heights here in 1/32 m
     var a0 = t.rI[ri], a1 = t.rI[ri + 1], a2 = t.rI[ri + 2], cr = area(t.rX, rv, a0, a1, a2);
-    if (D.skip && D.skip[b]) m = 0;   // (its corners stay, unused)
+    if (D.skip && D.skip[b]) { if (t.n_sC) for (j = 0; j < m; j += 3) gone.push(rv + t.rI[ri + j], rv + t.rI[ri + j + 1], rv + t.rI[ri + j + 2]); m = 0; }   // (its corners stay, unused)
     for (j = 0; j < m; j += 3) { X[x++] = v + t.rI[ri + j]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 1 : 2)]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 2 : 1)]; }
     m = t.rC[r * 2 + 1];
     for (j = 0; j < n; j++, v++) { I[v * 6] = t.rX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.rX[(rv + j) * 2 + 1]; B[v * 12 + 8] = t.rK[r * 4 + 1]; B[v * 12 + 9] = t.rK[r * 4 + 2]; B[v * 12 + 10] = t.rK[r * 4 + 3]; B[v * 12 + 11] = (D.far ? 3 : 1) + 4 * t.rK[r * 4]; }
@@ -108,11 +108,18 @@ function roofs(t, D) {
   rv = ri = 0;
   for (i = 0; i < t.n_sC; i++) {
     n = t.sC[i * 2]; m = t.sC[i * 2 + 1]; y = t.sY[i] >> 1; cr = area(t.sX, rv, t.sI[ri], t.sI[ri + 1], t.sI[ri + 2]);
-    for (j = 0; j < m; j += 3) { X[x++] = v + t.sI[ri + j]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 2 : 1)]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 1 : 2)]; }
+    if (!under(t, rv, ri, m, gone)) for (j = 0; j < m; j += 3) { X[x++] = v + t.sI[ri + j]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 2 : 1)]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 1 : 2)]; }
     for (j = 0; j < n; j++, v++) { I[v * 6] = t.sX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.sX[(rv + j) * 2 + 1]; B[v * 12 + 8] = 177; B[v * 12 + 9] = 175; B[v * 12 + 10] = 171; B[v * 12 + 11] = 0; }
     rv += n; ri += m;
   }
   return { v: buf, i: x < X.length ? X.slice(0, x) : X, n: nv };
+}
+// is this underside one of a building taken out? (the middle of its largest triangle lies under one of that building's roofs)
+function under(t, o, ri, m, gone) {
+  if (!gone.length) return false; var S = t.sX, R = t.rX, j, k, a, best = -1, x = 0, z = 0;
+  for (j = 0; j < m; j += 3) { var p = o + t.sI[ri + j], q = o + t.sI[ri + j + 1], s = o + t.sI[ri + j + 2]; a = Math.abs(area(S, 0, p, q, s)); if (a > best) { best = a; x = (S[p * 2] + S[q * 2] + S[s * 2]) / 3; z = (S[p * 2 + 1] + S[q * 2 + 1] + S[s * 2 + 1]) / 3; } }
+  for (j = 0; j < gone.length; j += 3) { var pos = 0, neg = 0; for (k = 0; k < 3; k++) { var g = gone[j + k] * 2, h = gone[j + (k + 1) % 3] * 2, d = (R[h] - R[g]) * (z - R[g + 1]) - (R[h + 1] - R[g + 1]) * (x - R[g]); if (d > 0) pos++; else if (d < 0) neg++; } if (!pos || !neg) return true; }
+  return false;
 }
 function area(X, o, a, b, c) { var ax = X[(o + a) * 2], az = X[(o + a) * 2 + 1]; return (X[(o + b) * 2] - ax) * (X[(o + c) * 2 + 1] - az) - (X[(o + b) * 2 + 1] - az) * (X[(o + c) * 2] - ax); }
 
