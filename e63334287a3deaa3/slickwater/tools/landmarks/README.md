@@ -74,4 +74,4 @@ The small landmarks between them (mansions, stables, clubs, modern houses) are i
 
 More tools: `wallgaps.py` finds roof edges in the tiles with no wall under them (see its first lines). `mideastrows.py` makes `js/city/landmarks/mideast-rows.js`, the East Side's town houses, from three downloads; run it again when the tiles change, like `villages/rows.py`.
 
-
+**Chelsea's rows and lofts from the register:** `chelsea-register.py <folder>` turns `register.json` into `lpc_z.json` (houses) and `big_z.json` (stores, lofts, markets) there; then `chelsea-rows.py <folder>` and `chelsea-lofts.py <folder>/big.json <folder>/big_z.json`, in that order. Whatever a hand-made Chelsea landmark cuts is left out by itself. Covers 14th to 34th Street and the meatpacking district (`Gansevoort Market`), whose buildings get the iron awning.
