@@ -70,4 +70,17 @@ Outlines and heights: the City's 3D model; years and floors: PLUTO. Looks, from 
 - **750 Lexington:** granite base with blue-green glass and metal, bowed shop windows two floors high on the avenue ([Newyorkitecture](https://www.newyorkitecture.com/international-plaza/)); the round tower is the City's outline. The top's details are ours.
 - **541 Lexington:** only outline, year and floors are known; brick over stone is a guess from its neighbours of the same years.
 - **979 Third:** white brick, L-shaped, stepping back, 17 floors, 1966 ([Newyorkitecture](https://www.newyorkitecture.com/tag/979-third-avenue/)); the windows' width is ours.
-- Looked up and left as they are, because nothing free says how their fronts look: 600 and 641 Lexington; 685, 711, 733, 757, 845 and 850 Third.
+- Looked up and left as it is, because nothing free says how its front looks: 600 Lexington.
+
+## Third, Second, First and Madison Avenue: towers and corners (`mideast-towers.js`, `mideast-corners.js`)
+
+Outlines: the City's 3D model. Looks: descriptions found by web search, no photographs. Window sizes, exact shades and street floors are ours.
+
+- **711 Third** (Lescaze, 1955/56): six floors of white glazed brick with bands of windows, a tower of grey brick set back on it. Sources differ on the tower's shade (grey, charcoal, blue glaze); ours is grey.
+- **733 Third** (1961): tinted glass, dark panels, thin silver mullions. **757 Third** (1964): grey-brown steel and glass over white stone. **641 Lexington** (1964): dark glass, black and silver aluminium.
+- **845 Third** (1963): light grey curtain wall ([Emporis](https://www.emporis.com/buildings/116363/845-third-avenue-new-york-city-ny-usa)). **850 Third**: the lighter front it is getting in 2026 ([Commercial Observer](https://commercialobserver.com/2025/10/850-third-avenue-office/)); the shade is ours.
+- **685 Third**: brick on the lower floors, glass above ([Bone/Levine](https://bonelevine.net/685-third-ave/)); the brick's colour is a guess.
+- **343 Madison**: steel frame and three cranes as reported in December 2026 ([New York YIMBY](https://newyorkyimby.com/2026/12/343-madison-avenues-steel-superstructure-rises-in-midtown-east-manhattan.html)); how high it stands, nine floors here, is a guess.
+- **340, 510, 545 Madison**: glass fronts of 2003, 2010 and 2007 ([MdeAS](https://www.mdeas.com/545-madison-avenue), [SLCE](https://www.slcearch.com/project/510-madison-avenue/)).
+- **351 East 51st**: school of 1892, tower of wine-coloured brick, stepping back ([Newyorkitecture](https://www.newyorkitecture.com/beekman-regent/), [CityRealty](https://www.cityrealty.com/nyc/midtown-east/the-beekman-regent-351-east-51st-street/review/14861)); gables, arches and stone colour are ours.
+- **1011 First**: aluminium front ([Propmodo](https://propmodo.com/playbook/vanbarton-to-turn-former-archdiocese-hq-into-420-unit-midtown-residential-tower/)). **240 East 47th**, **255 East 49th**, **300 East 56th**, **303 East 57th**: [CityRealty](https://www.cityrealty.com/)'s reviews.
