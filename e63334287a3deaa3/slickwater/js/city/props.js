@@ -12,7 +12,7 @@
  *                     and emits 'broke' { kind, pos, by, mat }. y: a bullet at that height; by: who did it.
  *                     Every step the cars in RP.Vehicles.list are tried by themselves (v.v, v.yaw, v.pos, v.ty; a car with v.props = true
  *                     does it on its own). A box of ours in RP.W has box.shot(x, y, z, dx, dz, by), to be called when a bullet strikes it
- *   RP.Props.lamps(t)  the street lamps of a tile: Float32Array of x, y, z, kind (0 cobra head, 1 crook) — y is the light itself
+ *   RP.Props.lamps(t)  the street lamps of a tile: Float32Array of x, y, z, kind (0 cobra head, 1 crook, 2 a park's, 3 cobra head on an avenue) — y is the light itself
  *   RP.Props.corners(n)  the corners of junction n (a number): [{ x, z, i, j: its two streets (index in n.e), dx, dz: outward }]
  *   RP.Props.fx.puff(...)  steam, water, dust (see below)
  */
@@ -73,8 +73,8 @@
     var near = RP.Roads.N.length ? junctions(t) : [], posts = [];
     near.forEach(function (n) { posts = posts.concat(corner(n, add)); });
     each(2, function (x, y, z, yaw, v) {
-      for (var i = 0; i < posts.length; i++) { var p = posts[i], d = Math.hypot(p.x - x, p.z - z); if (d < 7) { if (p.big && !p.lamp) { p.lamp = true; add('lampTop', p.x, 0.15, p.z, yaw); t.stLamps.push(p.x + Math.sin(yaw) * 2.28, 9.2, p.z + Math.cos(yaw) * 2.28, 0); } if (d < 4.5 || p.big) return; } }
-      var old = !v && B.old(x, z); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : 0); busy.push([x, z]);
+      for (var i = 0; i < posts.length; i++) { var p = posts[i], d = Math.hypot(p.x - x, p.z - z); if (d < 7) { if (p.big && !p.lamp) { p.lamp = true; add('lampTop', p.x, 0.15, p.z, yaw); t.stLamps.push(p.x + Math.sin(yaw) * 2.28, 9.2, p.z + Math.cos(yaw) * 2.28, v > 0.5 ? 3 : 0); } if (d < 4.5 || p.big) return; } }
+      var old = !v && B.old(x, z); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : v > 0.5 ? 3 : 0); busy.push([x, z]);
     });
     each(1, function (x, y, z, yaw) { add('hydrant', x, y, z, yaw); if (hh(x, z, 3) < 0.45) { var s = Math.sin(yaw), c = Math.cos(yaw); [-0.75, 0.75].forEach(function (o) { add('guardpipe', x + c * o + s * 0.1, y, z - s * o + c * 0.1, 0); }); } });
     each(4, function (x, y, z, yaw) { add('basket', x, y, z, yaw + hh(x, z, 1) * 6, 1, 1, P.tint.apply(null, hh(x, z, 2) < 0.7 ? [1, 1, 1] : [0.8, 0.85, 0.9])); });
