@@ -28,7 +28,7 @@ RP.PLACES = {
   federalHall: { x: 903, z: 5929, door: [883.5, 5928.5, 1.44], name: 'Federal Hall' },
   flatiron: { x: 601, z: 1805, door: [596.5, 1805, 1.44], name: 'Flatiron Building' },
   gallery: { x: -916, z: 1663, door: [-916, 1663, 1.31], name: '24th Street galleries' },
-  garage: { x: 2686, z: 5354, door: [2682.5, 5356, 1.05], name: "Odell's Garage" },
+  garage: { x: 1884.9, z: 4760.6, door: [1884.0, 4759.4, 0.614], name: "Odell's Garage" },
   garden: { x: -183, z: 1041, door: [-183, 1022.5, 0.13], name: 'Madison Square Garden' },
   grandArmyPlaza: { x: 575, z: -1140, door: [572, -1146.5, 0.39], name: 'Grand Army Plaza' },
   grandCentral: { x: 897, z: 236, door: [897, 228.5, 0.52], name: 'Grand Central Terminal' },
