@@ -21,3 +21,5 @@ The Bowery from Houston to Grand Street isn't in the commission's data: `rows.py
 Everything of the City's register that is no row house (flats, apartment houses, stables, garages, shops, stores and lofts): `Q=low OUT=<file> node tests/play.js tools/landmarks/villages/missing.js`
 lists what nobody makes, `python3 -B blocks.py <file>` writes `js/city/landmarks/villageblocksdata.js`. `V.BLOCKS` is drawn by `villageblocks.js`; `V.BLOFTS` joins the lofts of `chelsea-lofts.js`, so it must load
 between `chelsealofts` and `chelsea-lofts`. `byhand.json`: the points it leaves for buildings of their own. A record of an old house on a tower's outline (before 1880, over 24 m) is taken as a post-war block.
+
+`left.json` and `left.py`: what the City's register still had plain in the area after the houses, flats and lofts (121 churches, schools, clubs, banks, shops). `python3 -B tools/landmarks/villages/left.py` writes their outlines, street fronts and higher and lower parts to `js/city/landmarks/villagesleftdata.js`; `villagesleft.js` draws them.

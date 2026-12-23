@@ -328,4 +328,6 @@
   iron('bowery97', [1480.6, 4327.8], [1471.7, 4332.6, 1470.7, 4324.9, 1501.5, 4321, 1502.5, 4328.7], 22, 4.6, [[1455, 4331], [1485, 4306]], ['LIGHTING', 'TEA & HERBS', 'NOODLES'], ['cream', 'red']);
   // the parish house behind St Augustine's
   own('allSaintsHouse', [2571.5, 4187.7], [2578.8, 4193.6, 2572.1, 4198.1, 2564.5, 4187, 2571.3, 4182.4], { H: 9.5, near: 70, w: 'oSchistP', f: [[2585, 4180]], b: [[0, 9.5, 'oSchistP']], m: [[9, 0.4, 0.3, 'vWhite']], d: [function (k, len) { bays(len, 3, function (x, a) { gothic(k, true, x, 7, 1.1, 2, 'vWhite'); if (a === 1) door(k, x, 0.3, 1.3, 2.4, 'vRed', 'vWhite'); else gothic(k, true, x, 2.8, 1.1, 1.6, 'vWhite'); }); }] });
+
+  V.own = { own: own, store: store, piers: piers, rings: rings, blocks: blocks, bays: bays, door: door, gothic: gothic, gable: gable, peak: peak, rake: rake, steps: steps, look: look };
 })();

@@ -118,6 +118,8 @@
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
       city/landmarks/villagesown
+      city/landmarks/villagesleftdata
+      city/landmarks/villagesleft
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
