@@ -50,14 +50,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
-<script>/* The intro film (intro/, see README): a short video that plays over this page the first time a browser opens
-   it, and never when the address carries a # (an invite code, a game, #new). The cover goes up here, before the page
-   is drawn (html.intro-on, styled below); intro/player.js does the rest, and `intro:end` on window says the film is
-   fading out, which is when the wind tunnel and the hero's entrance start. ?intro plays it again, and so does
-   "Replay intro" in the hero (anything marked data-intro-replay). It starts silent when it plays by itself, because
-   a browser won't let a page make noise unasked; started by the Replay tap, it plays with its sound. */
+<script>/* The trailer (the intro film, intro/, see README). It never plays by itself (owner request, December 2026): it plays
+   over this page, with its sound, when someone presses the small band near the bottom of the page (anything marked
+   data-intro-replay). intro/player.js does the rest, and the video isn't asked for until then. `intro:end` on window
+   says the film is fading out, so the wind tunnel can carry on. */
 (function(){
-  var d=document,r=d.documentElement,w=window,n=navigator,V='3',forced=/[?&]intro\b/.test(location.search);
+  var d=document,w=window,V='3';
   // the player's own file, asked for once; no() if it never comes
   var asking=null;
   function film(ok,no){
@@ -71,7 +69,7 @@
     s.onerror=function(){if(dead)return;clearTimeout(t);tell(1)};
     d.head.appendChild(s);
   }
-  // "Replay intro": the film again, in place, with its sound. The wind tunnel underneath rests while it plays
+  // Pressed: the film, in place, with its sound. The wind tunnel at the top of the page rests while it plays
   // (__introOn). With no scripts the link opens the film's own page.
   var busy=false;
   d.addEventListener('click',function(e){
@@ -84,37 +82,14 @@
     function wind(){if(!w.__introOn)return;w.__introOn=false;try{w.dispatchEvent(new Event('intro:end'))}catch(x){}}
     function done(why){
       wind();busy=false;
-      if(note&&why==='fail')note.textContent="The intro can't play on this device.";
-      if(note&&why==='slow')note.textContent="The intro didn't load, so it stopped. Check the connection and try again.";
+      if(note&&why==='fail')note.textContent="The trailer can't play on this device.";
+      if(note&&why==='slow')note.textContent="The trailer didn't load, so it stopped. Check the connection and try again.";
     }
     // The player is already here (fetched just after the page loaded, below), so the video starts inside this very
     // tap: an iPhone only lets a video be heard if it is started that way.
     film(function(){w.__introOn=true;w.ASIntro.play({sound:true,patience:30,onEnding:wind,onDone:done})},function(){done('fail')});
   });
   w.addEventListener('load',function(){setTimeout(function(){if(!w.ASIntro&&d.querySelector('[data-intro-replay]'))film(function(){},function(){})},1200)});
-  function wanted(){
-    try{
-      if(forced)return true;
-      if(location.hash||w.top!==w||localStorage.getItem('as:intro')===V)return false;
-      if(n.webdriver||/bot|crawl|spider|lighthouse|headless|preview/i.test(n.userAgent))return false;
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(display-mode: standalone)').matches)return false;
-      var c=n.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return false;
-      // it is a video now, so any computer or phone that plays video can show it (the film drawn live needed a good graphics card)
-      return !!d.createElement('video').canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"');
-    }catch(e){return false}
-  }
-  if(!wanted())return;
-  w.__introOn=true;r.classList.add('intro-on');
-  var over=false;
-  function end(){if(over)return;over=true;w.__introOn=false;r.classList.remove('intro-on');try{w.dispatchEvent(new Event('intro:end'))}catch(e){}}
-  function start(){
-    // marked as seen before anything loads, so a browser that can't cope with it is never asked twice
-    try{localStorage.setItem('as:intro',V)}catch(e){if(!forced){end();return}}
-    // (if the player's own file never comes, the page opens instead)
-    film(function(){if(over)return;w.ASIntro.play({patience:forced?30:10,onEnding:end,onDone:end})},end);
-  }
-  // opened in a background tab: the film waits under its cover until the tab is looked at
-  if(d.hidden)d.addEventListener('visibilitychange',function f(){if(!d.hidden){d.removeEventListener('visibilitychange',f);start()}});else start();
 })();</script>
 <link rel="stylesheet" href="site.css">
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
@@ -210,9 +185,6 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 @media (display-mode:standalone){#getapp,.hero-app .in-browser{display:none}.hero-app .in-app{display:inline}}
 .hero-app.is-app #getapp,.hero-app.is-app .in-browser{display:none}.hero-app.is-app .in-app{display:inline}
 .hero-app.got #getapp{display:none}   /* installed from this page (install.js) */
-.hero-intro{display:flex;align-items:center;gap:14px;margin-top:14px;pointer-events:auto;width:fit-content;max-width:100%}
-.hero-intro span{font-size:13.5px;line-height:1.4;color:var(--ink-2);max-width:32ch}
-.hero-intro span:empty{display:none}
 /* how to install, for browsers that have no install prompt (install.js fills it in) */
 .app-tip{position:absolute;z-index:6;left:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);box-shadow:0 18px 44px rgba(0,0,0,.45);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 .app-tip b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
@@ -441,6 +413,21 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 @media (min-width:861px){.hm-give .hm-link{margin-left:auto}}
 body:not(:has(.hero)) .hm-give{display:none}
 
+/* ---------- the trailer: a small band with a still from it; it plays only when pressed. Gone once the Back Room opens here. ---------- */
+.hm-film{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:18px;padding:14px clamp(14px,4.4vw,56px) 14px 14px;border-radius:24px;border:1px solid var(--line);background:var(--panel)}
+.hm-film a{display:flex;align-items:center;gap:clamp(14px,2vw,22px);min-width:0;color:var(--ink);text-decoration:none;border-radius:14px}
+.hm-film a:focus-visible{outline:2px solid var(--orange-hi);outline-offset:4px}
+.hm-film .pic{position:relative;flex:none;width:clamp(128px,17vw,184px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#16191D}
+.hm-film .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.hm-film .pic i{position:absolute;inset:0;margin:auto;width:40px;height:40px;border-radius:50%;background:rgba(8,9,11,.72);color:#F1F2F4;display:grid;place-items:center;transition:background-color .16s}
+.hm-film a:hover .pic i{background:rgba(8,9,11,.92)}
+.hm-film .pic svg{width:16px;height:16px}
+.hm-film b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.hm-film .sub{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+#intro-note{font-size:14px;line-height:1.4;color:var(--ink-2)}
+#intro-note:empty{display:none}
+body:not(:has(.hero)) .hm-film{display:none}
+
 /* scroll-in (only when scripts run and motion is allowed) */
 .js-in .rise{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s var(--ease)}
 .js-in .rise.on{opacity:1;transform:none}
@@ -449,11 +436,6 @@ body:not(:has(.hero)) .hm-give{display:none}
   .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.sites-list a,.sites-list .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
   .js-in .rise{opacity:1;transform:none;transition:none}
 }
-/* The intro film's cover (the script in the <head> puts intro-on on <html> before the page is drawn, and takes it
-   off as the film fades out): the page waits underneath, its entrance held until then. */
-html.intro-on{overflow:hidden}
-html.intro-on::before{content:"";position:fixed;inset:0;z-index:2147483000;background:#08090B}
-html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -472,12 +454,6 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
       <div class="hero-app">
         <button type="button" class="hm-btn go" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
-      </div>
-      <!-- Plays the intro film again, right here (the script in the <head> listens for data-intro-replay). If the
-           film can't play, #intro-note says so; with no scripts the link opens the film's own page. -->
-      <div class="hero-intro">
-        <a class="hm-btn" href="intro/" data-intro-replay><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.9v10.2a.7.7 0 0 0 1.07.6l8.1-5.1a.7.7 0 0 0 0-1.2l-8.1-5.1a.7.7 0 0 0-1.07.6z"/></svg>Replay intro</a>
-        <span id="intro-note" role="status"></span>
       </div>
     </div>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
@@ -620,6 +596,17 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
     <button type="button" class="hm-btn go" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
   </div>
 
+  <!-- The trailer (the intro film), small on purpose. Pressing it plays the film right here (the script in the <head>
+       listens for data-intro-replay); it never starts by itself. If it can't play, #intro-note says so; with no scripts
+       the link opens the film's own page. -->
+  <div class="hm-film rise">
+    <a href="intro/" data-intro-replay>
+      <span class="pic"><img src="intro/poster.webp" alt="" width="560" height="316" loading="lazy" decoding="async"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.9v10.2a.7.7 0 0 0 1.07.6l8.1-5.1a.7.7 0 0 0 0-1.2l-8.1-5.1a.7.7 0 0 0-1.07.6z"/></svg></i></span>
+      <span><b>Watch the trailer</b><span class="sub">37 seconds, with sound</span></span>
+    </a>
+    <span id="intro-note" role="status"></span>
+  </div>
+
   <!-- Outreach: the promise in one line, linking to outreach/. Keep the wording in step with that page. -->
   <div class="hm-give rise">
     <span class="n" aria-hidden="true">10%</span>
@@ -627,7 +614,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
     <a class="hm-link" href="outreach/">ASCoding Outreach <span aria-hidden="true">→</span></a>
   </div>
 
-  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the intro</a></footer>
+  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the trailer</a></footer>
 </div>
 <script>
 // ---------- Home page: small things ----------
@@ -1047,7 +1034,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
     advect(k);
   }
   function wanted(now){
-    if(!ready||gone||!vis||document.hidden||window.__introOn)return false;   // (__introOn: the intro film is being replayed over the page)
+    if(!ready||gone||!vis||document.hidden||window.__introOn)return false;   // (__introOn: the trailer is playing over the page)
     if(paused)return silent||burst>now;
     if(now-lastInput>IDLE)return burst>now;
     return true;
@@ -1192,7 +1179,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
     window.addEventListener('resize',resized);
     if('IntersectionObserver' in window){io=new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;play()});io.observe(root)}
     document.addEventListener('visibilitychange',play);
-    window.addEventListener('intro:end',play);   // the film has been replayed: carry on
+    window.addEventListener('intro:end',play);   // the trailer is over: carry on
     ['pointermove','pointerdown','keydown','wheel','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,wake,{passive:true})});
     window.addEventListener('site-theme',function(){setTimeout(function(){if(gone)return;colours();if(ready&&!running&&!silent)draw()},0)});
     window.addEventListener('home:gone',stop);
@@ -1201,7 +1188,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
   // showing (if a font comes later and moves the text, the resize watcher above lays the tunnel out again). Not the
   // whole page: the pictures further down can take a while on a slow connection, and the wind doesn't wait for them.
   // The wait starts after the first frame is drawn, which is when the browser asks for the fonts.
-  // While the intro film is covering the page (the script in the <head>), the wind waits for it too.
+  // If the trailer is already covering the page (the script in the <head>), the wind waits for it.
   var go=function(){if(window.__introOn){window.addEventListener('intro:end',go,{once:true});return}requestAnimationFrame(begin)};
   var fonts=function(){if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go,go);setTimeout(go,1500)}else go()};
   requestAnimationFrame(function(){setTimeout(fonts,0)});
