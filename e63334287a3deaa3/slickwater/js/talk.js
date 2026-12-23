@@ -136,13 +136,13 @@
     var p = RP.G.player, w = l.via ? null : where(l.who); if (!w || !p || p.who === l.who) return true; if (p.car && T.as[l.who].car === p.car) return true;
     var dx = w.x - p.pos.x, dz = w.z - p.pos.z; return dx * dx + dz * dz < FAR * FAR;
   }
-  // (cut: the line in the air stops. Afterwards it goes on where it was, never from its start again; when half of it or more was heard, it's left at that)
+  // (cut: the line in the air stops. Afterwards it goes on where it was, never from its start again (unless not even a word of it was out); when half of it or more was heard, it's left at that)
   function rest(text, h) {                // where to go on in a text of which the share h was heard: the next sentence if it begins soon, or else the word it was at. -> [the share, the words]
     var at = h * text.length, m, re = /[.!?…,:;—]["”»]?\s+/g, i = -1; while ((m = re.exec(text))) { var e = m.index + m[0].length; if (e >= at - 2 && e < at + text.length * 0.2 && e < text.length - 3) { i = e; break; } }
-    if (i < 0) i = text.lastIndexOf(' ', at) + 1; return i > 0 ? [i / text.length, '… ' + text.slice(i)] : [0, text];
+    if (i < 0) i = (text.lastIndexOf(' ', at) + 1) || text.indexOf(' ') + 1; return i > 0 ? [i / text.length, '… ' + text.slice(i)] : [0, text];
   }
   function cut() {
-    var n = T.now, c = T.choice; if (c) { c.run.i--; ask(null); } if (!n) return; if (n.src) try { n.src.stop(); } catch (e) {} var h = n.skip + (1 - n.skip) * Math.min(1, n.t / n.dur); if (T.run && n.of === T.run && h < 0.5) { T.run.i = n.i; T.run.heard = h; } T.now = null; RP.emit('line', null); RP.emit('speech', false);
+    var n = T.now, c = T.choice; if (c) { c.run.i--; ask(null); } if (!n) return; if (n.src) try { n.src.stop(); } catch (e) {} var h = n.skip + (1 - n.skip) * Math.min(1, n.t / n.dur); if (T.run && n.of === T.run && h < 0.5) { T.run.i = n.i; T.run.heard = n.t < 0.4 ? n.skip : h; } T.now = null; RP.emit('line', null); RP.emit('speech', false);
   }
   function say(r, l) {
     var text = RP.t(l.en), v = voice(r.sc.of, l), q = r.heard ? rest(text, r.heard) : [0, text]; r.heard = 0; text = q[1]; if (v && q[0]) { v.from += v.dur * q[0]; v.dur *= 1 - q[0]; } var dur = v ? v.dur : Math.max(LEAST, text.length / READ + 0.55), tail = /—$/.test(l.en) ? -0.12 : 0.28;
@@ -231,7 +231,7 @@
   RP.on('crash', function (e) {
     var p = RP.G.player; if (!p || !e || !p.car || e.v !== p.car || !(e.dv > 5)) return; var r = T.run;
     if (!(r && r.prio && T.now)) { T.bark('crash'); return; }
-    T.run = null; var b = T.bark('crash'), w = T.run; T.run = r; if (!b) return; cut(); T.run = w; T.wait.unshift(r); T.hold = 0.35;      // (nobody is interrupted unless there is something to say)
+    T.run = null; T.bark('crash'); var w = T.run; T.run = r; if (!w) return; cut(); T.run = w; T.wait.unshift(r); T.hold = 0.35;      // (nobody is interrupted unless there is something to say)
   });
   RP.sys.add('talk', { order: 85, start: function () { RP.after(8, function () { ['any', 'calls', 'errands', 'sights', 'orders', 'boxes'].forEach(T.ready); }); }, clear: function () { T.hush(); T.as = {}; T.flags = {}; }, step: T.step, frame: function () { pad(); var c = T.choice; if (c && c.time && el && el.style.display === 'block') el.firstChild.firstChild.style.width = Math.max(0, c.left / c.time * 100) + '%'; } });
 })();
