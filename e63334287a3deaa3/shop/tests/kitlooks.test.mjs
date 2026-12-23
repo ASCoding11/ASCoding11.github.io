@@ -16,6 +16,7 @@ const GAMES = fs.readdirSync(BR).filter(d => { try { return / data-looks="/.test
 const HOOK = {
   beatvault: { ready: () => !!window.__bv, title: () => __bv.menu('lv'),   // the bot's own presses through the real loop, drawn as it goes
     same: () => { const L = BV.compile(BV.LEVELS[0]), s = BV.solve(L, { cap: 400 }), r = __bv.runFake(0, s.inputs, 59, 14.01); __bv.render(performance.now(), 0.016); return JSON.stringify(r); } },
+  glidepuck: { ready: () => !!window.__gp, title: () => __gp.menu(), same: () => __gp.run(20261223, 40, 20) },   // two bots, one seed, drawn as they play
   halfsky: { ready: () => !!window.__hs, title: () => __hs.menu(),   // the same presses on the first level, drawn as it goes, through a few attempts
     same: () => { const q = []; for (let i = 0; i < 40; i++) q.push([0.4 + i * 0.83, i % 2, 1], [0.5 + i * 0.83, i % 2, 0]); return __hs.run(0, q, 9, 30); } },
   putterby: { ready: () => !!window.__qg, title: () => __qg.toMenu(),   // three putts on the first hole, which has nothing moving on it, drawn as they roll

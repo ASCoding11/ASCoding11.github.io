@@ -1,12 +1,13 @@
 /*
- * Parts for drawing looks in the games that draw on a flat canvas (Geometry Run, Halfsky): used by a game's locker.js
+ * Parts for drawing looks in the games that draw on a flat canvas (Geometry Run, Halfsky, Glidepuck): used by a game's locker.js
  * (../lockerkit.js) and fetched only with it (gameshop.js data-looks). lookfx.js is the same for the three.js games.
  *
  *   Look2d.three()          what a lockerkit THREE() returns when there is no three.js: its WebGLRenderer draws nothing, but
  *                           keeps { ctx, w, h } (device pixels) for the stage to draw on, cleared before each picture by .clear()
  *   Look2d.parts(max)       things in the air, in the game's own units, y up:
  *      .add({ x,y, vx,vy, g, drag, life, s0,s1 (size at birth and end), c ('#rrggbb'), a, k (kind), r, spin, light (added to
- *             the picture), sway, twinkle })   .step(dt)   .draw(ctx, X, Y, U)  X and Y turn units into pixels, U pixels a unit
+ *             the picture), sway, twinkle })   .step(dt)   .draw(ctx, X, Y, U, all)  X and Y turn units into pixels, U pixels a unit
+ *             (all: X isn't a place on the canvas, so leave nothing out for being off its sides)
  *      kinds: puff dot square ring bubble glint star tri petal feather line tile
  *   Look2d.path(length)     where something has been: .push(x, y), .pts [[x, y] newest first, evenly spaced], .clear()
  *   Look2d.band(ctx, P, a, b, stops, light)   a band along P (pixels, [x,y] from head to tail) between the offsets a(q) and
@@ -47,11 +48,11 @@
         for (var i = 0; i < L.length; i++) { var p = L[i]; p.t += dt; if (p.t >= p.life) continue; L[n++] = p; var d = p.drag ? Math.exp(-p.drag * dt) : 1; p.vx = (p.vx || 0) * d; p.vy = (p.vy || 0) * d - (p.g || 0) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += (p.spin || 0) * dt; }
         L.length = n;
       },
-      draw: function (x, X, Y, U) {
+      draw: function (x, X, Y, U, all) {
         x.save(); var mode = 'source-over';
         for (var i = 0; i < L.length; i++) {
           var p = L[i]; if (p.t < 0) continue; var q = p.t / p.life, e = 1 - (1 - q) * (1 - q), s = (p.s0 + ((p.s1 == null ? p.s0 : p.s1) - p.s0) * e) * U, a = (p.a == null ? 1 : p.a) * (1 - q * q) * (p.twinkle ? 0.5 + 0.5 * Math.sin(p.t * 40 + p.r * 5) : 1), m = p.light ? 'lighter' : 'source-over';
-          var px = X(p.x + (p.sway ? Math.sin(p.t * 6 + p.r) * p.sway * q : 0)), py = Y(p.y); if (px < -s || px > x.canvas.width + s || a <= 0.01) continue;
+          var px = X(p.x + (p.sway ? Math.sin(p.t * 6 + p.r) * p.sway * q : 0)), py = Y(p.y); if ((!all && (px < -s || px > x.canvas.width + s)) || a <= 0.01) continue;
           if (m !== mode) x.globalCompositeOperation = mode = m; x.globalAlpha = Math.min(1, a);
           var k = p.k || 'dot', img = k === 'puff' ? soft(p.c) : k === 'glint' ? glint(p.c) : k === 'bubble' ? bubble(p.c) : null;
           if (img) { x.drawImage(img, px - s / 2, py - s / 2, s, s); continue; }
