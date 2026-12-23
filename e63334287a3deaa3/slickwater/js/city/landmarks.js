@@ -291,6 +291,7 @@
   // ------------------------------------------------------------------ all of them
   L.add = function (id, o) { o.id = id; o.i = L.list.length; o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
   function mesh(k, cast) { var m = new T.Mesh(k.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
+  L.uFar = uFar;
   L.init = function () {
     table(); material(); L.root = new T.Group(); L.root.name = 'landmarks'; L.root.matrixAutoUpdate = false; R.scene.add(L.root);
     var only = /[?&]lm=([^&]+)/.exec(location.search), k = new Kit(null, 0); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });

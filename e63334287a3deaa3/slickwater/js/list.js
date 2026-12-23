@@ -17,7 +17,7 @@
 
     streets: 'city/trees',
 
-    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges',
+    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/screens es/landmarks',
 
     sound: 'audio music',
 
