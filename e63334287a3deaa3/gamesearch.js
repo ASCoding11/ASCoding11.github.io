@@ -100,6 +100,7 @@
     '2048': 'numbers tiles slide merge math',
     'gridpop': 'blocks grid lines block puzzle',
     'coil': 'snake worm slither grow io',
+    'turf': 'land grab territory claim area io loop ribbon felt sewing teams',
     'lunge-line': 'sword swords fencing duel pixel fighting 1v1',
     'kerfuffle': 'fighting fighter platform fighter brawl brawler knockback',
     'beatvault': 'rhythm music beat jump one button geometry cube',
@@ -117,6 +118,7 @@
     'pitchside': 'soccer football futbol sports goals',
     'fastbreak': 'basketball hoops 3v3 sports',
     'fairwild': 'golf golfing sports clubs courses',
+    'skate': 'skateboarding skateboard skater skatepark tricks combo kickflip sports',
     'hush-pools': 'horror scary creepy pools liminal stealth quiet',
     'stringwatch': 'horror scary creepy puppets night survive',
     'backrooms-escape': 'horror scary creepy backrooms liminal tapes escape',
@@ -171,9 +173,9 @@
     'deepword': 'od', 'trivium': 'od', 'nearword': 'sd', 'hotspot': 'sd', 'ninefold': 'sd', 'hunch': 'sd', 'poopdle': 'sd',
     'forkful': 'sd', 'mainstream': 'sd', 'thereabouts': 'sd', 'yardstick': 'sd',
     'stackfall': 's', 'melon-merge': 's', '2048': 's', 'gridpop': 's',
-    'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o',
+    'rimshot': 'o2', 'glidepuck': 'o2', 'sandspike': 'o2', 'blitzline': 's', 'pitchside': 's', 'fastbreak': 's', 'fairwild': 'o', 'skate': 'os',
     'lunge-line': 'o2', 'kerfuffle': 'o2', 'bunkfall': 'o', 'tread-duel': 'o2', 'ringout': 'o2',
-    'coil': 'o', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
+    'coil': 'o', 'turf': 'os', 'beatvault': 's', 'halfsky': 's', 'lanternhold': 'osc', 'windrow': 's', 'ebbwork': 's',
     'hush-pools': 'osc', 'stringwatch': 's', 'backrooms-escape': 's',
     'hype-cycle-exchange': 's', 'boxed': 'sd'
   };
@@ -201,10 +203,10 @@
       'How do you want to play?': '¿Cómo quieres jugar?', 'Every game': 'Todos', 'Online with friends': 'En línea con amigos', 'Solo': 'Solo',
       'Two on one computer': 'Dos en una computadora', 'Co-op': 'Cooperativo', 'Daily': 'Diarios', '{n} games': '{n} juegos',
       'Party games': 'Juegos de fiesta', 'Sports': 'Deportes', 'Fighting': 'Peleas',
-      'Basketball, soccer, football, volleyball, air hockey and golf, big and mini.': 'Básquet, fútbol, fútbol americano, vóley, hockey de aire y golf, grande y mini.',
+      'Basketball, soccer, football, volleyball, skateboarding, air hockey and golf, big and mini.': 'Básquet, fútbol, fútbol americano, vóley, skate, hockey de aire y golf, grande y mini.',
       'Swords, sumo, tanks, platform brawls and team bed battles.': 'Espadas, sumo, tanques, peleas en plataformas y batallas de camas por equipos.',
-      'Quick games with a joystick feel: a snake arena, two one-button runners, tower defense, a garden to sweep and a flood to clear.':
-        'Juegos rápidos con sensación de joystick: una arena de serpientes, dos juegos de correr con un botón, defensa de torres, un jardín que barrer y una inundación que despejar.',
+      'Quick games with a joystick feel: a snake arena, a land grab, two one-button runners, tower defense, a garden to sweep and a flood to clear.':
+        'Juegos rápidos con sensación de joystick: una arena de serpientes, una pelea por la tierra, dos juegos de correr con un botón, defensa de torres, un jardín que barrer y una inundación que despejar.',
       'Snakes, runners, tower defense and more.': 'Serpientes, carreras, defensa de torres y más.',
       'On the court, the field and the green': 'En la cancha, el campo y el green', 'Duels, brawls and battles': 'Duelos, peleas y batallas', 'Snakes, runners and more': 'Serpientes, carreras y más',
       'A stock market game: trade the rumors, beat the index.': 'Un juego de bolsa: opera con los rumores y supera al índice.',

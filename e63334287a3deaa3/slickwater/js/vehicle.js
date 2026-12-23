@@ -177,10 +177,19 @@
   // =====================================================================================================
   // set-up
   // =====================================================================================================
-  /* Smoke from a damaged car: one InstancedMesh of little grey lumps, reused in turn. */
+  /* Smoke from a damaged car: one InstancedMesh of soft round puffs that face the camera (two triangles each), reused in turn;
+     the instance colour's red channel carries how solid a puff still is. */
   const PUFFS = 36, puff = { mesh: null, next: 0, live: 0, x: new Float32Array(PUFFS), y: new Float32Array(PUFFS), z: new Float32Array(PUFFS), age: new Float32Array(PUFFS).fill(9), s: new Float32Array(PUFFS) };
   function smokeInit() {
-    const m = puff.mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), SW.R.mat('steel', { transparent: true, opacity: 0.42, depthWrite: false }), PUFFS);
+    const N = 32, px = new Uint8Array(N * N * 4);                       // white, solid in the middle and gone at the rim, a little ragged so it does not read as a disc
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const u = (i + 0.5) / N * 2 - 1, v = (j + 0.5) / N * 2 - 1, a = Math.atan2(v, u), d = Math.sqrt(u * u + v * v) * (1.08 + 0.09 * Math.sin(a * 3 + 1) + 0.07 * Math.sin(a * 5)), e = SW.sat(1 - d), o = (j * N + i) * 4;
+      px[o] = px[o + 1] = px[o + 2] = 255; px[o + 3] = Math.round(255 * e * e * (3 - 2 * e));
+    }
+    const tex = new THREE.DataTexture(px, N, N, THREE.RGBAFormat); tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, color: SW.lin(SW.PAL.steel, 0.55), transparent: true, opacity: 0.85, depthWrite: false });
+    mat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.a *= vColor.r;'); };
+    const m = puff.mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), mat, PUFFS); m.setColorAt(0, WHITE);
     m.frustumCulled = false; m.castShadow = false; m.receiveShadow = false; m.renderOrder = 3; m.visible = false;
     for (let i = 0; i < PUFFS; i++) m.setMatrixAt(i, ZERO);
     SW.R.scene.add(m);
@@ -191,17 +200,17 @@
       const v = list[i]; if (v.health >= TV.smokeAt || !v.mesh) continue;
       v.smokeT = (v.smokeT || 0) + dt * TV.smokeRate * (0.35 + 0.65 * (1 - v.health / TV.smokeAt)); if (v.smokeT < 1) continue; v.smokeT = 0;
       const k = p.next; p.next = (k + 1) % PUFFS; const f = v.length * 0.36, w = (k % 5 - 2) * 0.12;
-      p.x[k] = v.ix + Math.sin(v.iyaw) * f + Math.cos(v.iyaw) * w; p.z[k] = v.iz + Math.cos(v.iyaw) * f - Math.sin(v.iyaw) * w; p.y[k] = 1.05; p.age[k] = 0; p.s[k] = 0.22 + (k % 3) * 0.06;
+      p.x[k] = v.ix + Math.sin(v.iyaw) * f + Math.cos(v.iyaw) * w; p.z[k] = v.iz + Math.cos(v.iyaw) * f - Math.sin(v.iyaw) * w; p.y[k] = 1.05 + v.iup; p.age[k] = 0; p.s[k] = 0.22 + (k % 3) * 0.06;
     }
-    q1.identity();
+    q1.copy(SW.R.camera.quaternion); const c = p.mesh.instanceColor;
     for (let k = 0; k < PUFFS; k++) {
       if (p.age[k] >= TV.smokeLife) continue;
       p.age[k] += dt; const t = p.age[k] / TV.smokeLife; live++;
       if (t >= 1) { p.age[k] = 9; p.mesh.setMatrixAt(k, ZERO); continue; }
-      p.y[k] += dt * 1.5; const s = p.s[k] * (0.5 + 2.4 * t) * (t > 0.7 ? (1 - t) / 0.3 : 1);
+      p.y[k] += dt * 1.5; const s = p.s[k] * (1 + 3.2 * t); c.array[k * 3] = Math.min(1, t * 8) * (1 - t);
       v3a.set(p.x[k], p.y[k], p.z[k]); v3b.set(s, s, s); m4.compose(v3a, q1, v3b); p.mesh.setMatrixAt(k, m4);
     }
-    if (live || p.live) p.mesh.instanceMatrix.needsUpdate = true;
+    if (live || p.live) p.mesh.instanceMatrix.needsUpdate = c.needsUpdate = true;
     p.live = live; p.mesh.visible = live > 0;
   }
 

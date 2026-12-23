@@ -7,7 +7,8 @@
      cases      four of Barnaby Quill's suitcases: { x, z, yaw, in } (what is in it). Picked up on foot, by walking up to one.
                 Never renumber or take one out: the save remembers them by number, from 1
      prize      cash for the fourth, once
-     jumps      ramps: { id, name, x, z (the middle of the foot of the ramp), yaw (a quarter turn), len, w, h }. Never change an id
+     jumps      ramps: { id, name, x, z (the middle of the foot of the ramp), yaw (a quarter turn), len, w, h,
+                sign: { x, z } (the arrow board, at the street its run-up starts from) }. Never change an id
 
    SW.finds = { list, got(id), total(), count, marks(g, X, Y, dp) (hud.js: icons on both maps) }
    SW.jumps = { ramps, best(id), open(v), fly(v, dt), ground(v, dt) }    (vehicle.js: see "The jump" below)
@@ -46,8 +47,8 @@
         { x: 243.6, z: 841.2, yaw: 3.05, in: 'A smaller suitcase, holding a smaller suitcase.' }
       ],
       jumps: [
-        { id: 'old-1', name: 'Kipper Hop', x: 42, z: 564.5, yaw: 0, len: 9.5, w: 5, h: 2 },
-        { id: 'old-2', name: 'Chimney Hop', x: 42, z: 660.5, yaw: 0, len: 9.5, w: 5, h: 2 }
+        { id: 'old-1', name: 'Kipper Hop', x: 42, z: 564.5, yaw: 0, len: 9.5, w: 5, h: 2, sign: { x: 36.6, z: 498.4 } },
+        { id: 'old-2', name: 'Chimney Hop', x: 42, z: 660.5, yaw: 0, len: 9.5, w: 5, h: 2, sign: { x: 47.4, z: 594.4 } }
       ] }
   ];
 
@@ -148,6 +149,19 @@
     for (let k = 0; k < 6; k++) { B.col(k & 1 ? 'wallF' : 'carA', 0.95); const a = -w + k * j.w / 6, b = a + j.w / 6; B.face([[a, 0, L], [b, 0, L], [b, H, L], [a, H, L]], [0, 1, 0]); }
   }
 
+  /* The board that shows a jump to somebody driving past the end of its run-up: a fat arrow on a post, side on to the street,
+     pointing the way to go (local +z), with a car leaving a ramp on it. The same from both sides. */
+  function sign(B) {
+    B.col('wallF', 1).box(-0.13, 0, -0.13, 0.13, 3.3, 0.13, 'du'); B.col('carA', 1).box(-0.15, 0.9, -0.15, 0.15, 1.5, 0.15, 'du').box(-0.15, 2.1, -0.15, 0.15, 2.7, 0.15, 'du');
+    const arrow = (g, x, o) => { const a = -2.5 - g, b = 1.2, l = 3.2 - g, h = 5.4 + g, m = 4.3, t = 3.1 + g * 1.9; B.face([[x, l, a], [x, l, b], [x, h, b], [x, h, a]], o).face([[x, m - 1.75 - g, b], [x, m, t], [x, m + 1.75 + g, b]], o); };
+    for (const e of [-1, 1]) {
+      const o = [-e * 9, 4.3, 0], f = (d, pts) => B.face(pts.map((q) => [e * d, q[0], q[1]]), o);
+      B.col('ink', 1.3); arrow(0.22, e * 0.05, o); B.col('carE', 1.1); arrow(0, e * 0.09, o); B.col('ink', 1.3); f(0.13, [[3.4, -2.3], [3.4, -0.3], [4.15, -0.3]]);      // the ramp
+      B.col('carA', 0.95); f(0.13, [[4.3, -0.1], [4.62, 1.75], [4.98, 1.69], [4.66, -0.16]]); f(0.13, [[4.72, 0.2], [4.88, 1.15], [5.24, 0.9], [5.13, 0.27]]);      // the car
+      B.col('ink', 1.3); f(0.15, [[4.13, 0.1], [4.19, 0.46], [4.5, 0.41], [4.44, 0.05]]); f(0.15, [[4.32, 1.15], [4.38, 1.51], [4.69, 1.46], [4.63, 1.1]]);
+    }
+  }
+
   // =====================================================================================================
   // the save, and the ground everything stands on (at load, before anything is drawn)
   // =====================================================================================================
@@ -163,7 +177,8 @@
       const fx = Math.round(Math.sin(j.yaw)), fz = Math.round(Math.cos(j.yaw)), r = Object.assign({ fx: fx, fz: fz, lx: j.x + fx * j.len, lz: j.z + fz * j.len, slope: j.h / j.len, district: d }, j);
       const ax = j.x + fx * 1.5, az = j.z + fz * 1.5, w = j.w / 2, px = Math.abs(fz) * w, pz = Math.abs(fx) * w;      // solid from where it is 30 cm high
       r.box = solid(Math.min(ax, r.lx) - px, Math.min(az, r.lz) - pz, Math.max(ax, r.lx) + px, Math.max(az, r.lz) + pz, j.h, { open: false }); ramps.push(r);
-      const p = { type: 'stamp', x: j.x, z: j.z, yaw: j.yaw, stamp: null }; C.chunkAt(j.x, j.z).props.push(p); stamps.push([p, r]);
+      const p = { type: 'stamp', x: j.x, z: j.z, yaw: j.yaw, stamp: null }; C.chunkAt(j.x, j.z).props.push(p); stamps.push([p, r, ramp]);
+      if (j.sign) { const q = { type: 'stamp', x: j.sign.x, z: j.sign.z, yaw: j.yaw, stamp: null }, c = C.chunkAt(q.x, q.z); c.circles.push({ x: q.x, z: q.z, r: 0.2, post: true }); c.props.push(q); stamps.push([q, r, sign]); }
     });
   });
 
@@ -207,7 +222,7 @@
       const a = v.air, m = a.r ? Math.sqrt(SW.dist2(v.pos.x, v.pos.z, a.r.lx, a.r.lz)) : 0, fell = -v.vy; v.air = null; v.up = h; v.vy = 0;
       for (let i = 0; i < ramps.length; i++) { const q = ramps[i], k = along(q, v.pos.x, v.pos.z); if (!r && near(q, v) && k >= q.len && k < q.len + v.length / 2 + 0.2 && Math.abs(across(q, v.pos.x, v.pos.z)) < q.w / 2) v.off = q; }      // came down with its tail still over the ramp
       if (fell > 2) SW.emit('veh:land', v, fell);
-      if (v.driver === 'player' && m >= T.minJump) landed(a.r, m);
+      if (v === SW.player.vehicle && m >= T.minJump) landed(a.r, m);
       return;
     }
     if (r) {
@@ -287,7 +302,7 @@
     m.customProgramCacheKey = () => 'sw-landmark-1'; return m;
   }
   function init() {
-    stamps.forEach((q) => { const B = Builder(); ramp(B, q[1]); q[0].stamp = B; });
+    stamps.forEach((q) => { const B = Builder(); q[2](B, q[1]); q[0].stamp = B; });
     m4 = new THREE.Matrix4(); qt = new THREE.Quaternion(); eu = new THREE.Euler(0, 0, 0, 'YXZ'); v3 = new THREE.Vector3(); sc = new THREE.Vector3(T.size, T.size, T.size); view = new THREE.Frustum(); viewM = new THREE.Matrix4(); ball = new THREE.Sphere();
     // every landmark in one mesh, one after the other; the stretch of them that is in view is what is drawn
     const B = Builder(); marks = [];

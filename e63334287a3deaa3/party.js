@@ -149,6 +149,7 @@
       var b = doc.querySelector('#sizeSeg [data-s="' + Math.min(3, Math.max(1, Math.ceil(n / 2))) + '"]'); if (b) b.click();
     } },
     { k: 'cl', n: 'Slither Snake', d: 'coil', max: 8, nk: 'coil:name' },
+    { k: 'pa', n: 'Patch Attack', d: 'turf', max: 8, nk: 'turf:name' },
     { k: 'sd', n: 'Showdown', d: 'showdown', max: 8, nk: 'sd:name' },
     { k: 'br', n: 'Backrooms 1v1–4v4', d: 'backrooms-1v1', max: 8, nk: 'br1v1-name' },
     { k: 'cf', n: 'Chromaflage', d: 'chromaflage', max: 8, nk: 'chroma-name' },
@@ -176,6 +177,7 @@
     { k: 'rs', n: 'Rimshot', d: 'rimshot', max: 2, nk: 'rimshot:name' },
     { k: 'sk', n: 'Scribble Live', d: 'sketchy', max: 12, nk: 'sketchy:name' },
     { k: 'gt', n: 'Golf Tour', d: 'fairwild', max: 8, nk: 'fairwild:name', ids: { name: 'name', room: 'room', join: 'onGo' } },
+    { k: 'gr', n: 'Curb Club', d: 'skate', max: 8, nk: 'skate:name', ids: { name: 'name', room: 'room', join: 'onGo' } },
     // Games whose rooms get their code from the host's screen: everyone opens the game, one of you hosts and shares
     // the code (Party chat). host: 1, so the panel says so.
     { k: 'qz', n: 'Quizstream', d: 'quizstream', solo: 1, host: 1 },
