@@ -17,6 +17,7 @@ ring = lambda r: np.array(sg.polygon.orient(sg.Polygon(r), 1).exterior.coords)[:
 for x in sorted((x for x in json.load(open(os.path.join(sys.argv[1], 'pluto.json'))) if 'longitude' in x), key=lambda x: x.get('address', '')):
     cl, a = x.get('bldgclass', ' '), re.sub(' STREET| AVENUE', '', x.get('address', '')); X, Z = wll(float(x['longitude']), float(x['latitude']))
     if cl[0] not in 'IJMNPWY' or not (-1330 < X < -285 and -1100 < Z < 880) or a in KIND and KIND[a] is None or a.startswith(('786 JOE', '800 JOE')): continue
+    X, Z = {'306 WEST 54': (-345.4, -705.4)}.get(a, (X, Z))   # (three houses in one: the street front's)
     n = plans.near(X, Z, 30)
     if not n: continue
     q = n[0][2]; c = np.array(q['c'])

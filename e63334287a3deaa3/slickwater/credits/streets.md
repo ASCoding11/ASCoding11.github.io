@@ -22,6 +22,8 @@ The words, bicycles and arrows (`assets/streets/paint.png`) are our own drawing 
 
 Where the trees stand and how thick their trunks are comes from the City's street tree census: see `credits/city.md`.
 
+Where the kiosks with screens, the bus shelters and the newsstands stand (`assets/streets/records.json`, made by `tools/streets/records.py`): **NYC Open Data**, https://data.cityofnewyork.us : "LinkNYC Kiosk Locations" (s4kf-3yrf), "Bus Stop Shelters" (t4f2-8md7), "NewsStands" (w9zq-xm8b), read on 23 December 2026. Only the places are used; what stands there is ours.
+
 Which corners have brown street signs and old lamps (`assets/streets/old.json`, made by `tools/streets/districts.py`): **NYC Open Data**, https://data.cityofnewyork.us/d/skyk-mpzq : "Historic Districts" (Landmarks Preservation Commission).
 
 Where restaurants have tables in the parking lane or on the sidewalk (`assets/streets/dining.json`, made by `tools/streets/dining.py`): **NYC Open Data**, https://data.cityofnewyork.us/d/fpeh-f7ci : "Dining Out NYC Locations". Only the places are used, no restaurant's name; what they look like is our own.
@@ -33,3 +35,5 @@ Which streets are granite block (`tools/tex/setts.json`, made by `tools/streets/
 **Looked at, not used:** street photos on [Panoramax](https://panoramax.xyz) by motocultrice, iragersh1 and cquest (CC BY-SA 4.0 or the French open licence): how road paint cracks and chips, the greens of the bike lanes, the squares of concrete round manhole covers. Nothing in the game is made from the photos themselves.
 
 - Subway house at 72nd Street (`js/city/landmarks/stations.js`): described in the Landmarks Preservation Commission's designation report LP-1021 (City of New York, 1979). Its size and roof, those of the glass house across the street, and the stair at Eighth Avenue and 40th Street: "2017 NYC Topobathy Lidar" (NOAA, public domain), measured. The painted corner at Ninth Avenue and 40th Street: looked at in pictures of the National Agriculture Imagery Program (USDA, public domain). No picture is in the game.
+
+Bus lanes of 42nd Street and Madison Avenue, how deep crossings are painted and Herald Square's crossing: measured on aerial photos of the National Agriculture Imagery Program (USDA, public domain, 2023). No picture is in the game.

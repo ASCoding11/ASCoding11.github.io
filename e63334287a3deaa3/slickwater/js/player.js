@@ -343,6 +343,7 @@
     var up = Math.max(wall, far, 0.2) + 0.3, v, vy, D = land + 0.5; for (; up < 2.1; up += 0.1) { vy = Math.sqrt(2 * LG * up); v = D / (vy / LG + Math.sqrt(2 * (up - far) / LG)); if (v > 8.3) continue; var t = Math.max(0, near - 0.3) / v; if (!near || vy * t - LG * t * t / 2 > wall - 0.55) break; } if (up >= 2.1) return false;
     v = Math.max(v, 3.5); setState(p, 'air'); p.fallStart = y - 0.6; p.leap = true; p.vel.set(dir.x * v, vy, dir.z * v); p.yaw = Math.atan2(dir.x, dir.z); p.actor.move('jump'); RP.Audio.step(p.gmat, p.pos, 1.8); return true;
   }
+  function deep(q, n, y) { for (var k = -1; k < 2; k++) if (W.ground(q.x - n.z * k * 0.22, q.z + n.x * k * 0.22, y + 4.6, 0.1).y < y) return true; return false; }
   // vault over or climb onto what is in front, if it is in reach and there's room: true if it started
   function tryTraverse(p, dir, reach, maxTop) {
     var ob = probeAhead(p, dir, reach);
@@ -357,7 +358,8 @@
       var gOver = W.ground(over.x, over.z, topY + 0.1, 0.1);
       var onTop = p.pos.clone().addScaledVector(n, ob.dist + 0.45);
       // nothing below on the far side (the edge of a roof): onto it, not over it
-      if (gOver.y < topY - 4.5 && p.pos.y > 4 && !p.esc) { onTop.addScaledVector(n, -0.33); if (W.ground(onTop.x, onTop.z, topY + 0.1, 0).y < topY - 0.2) return false; }
+      // (or right behind it or beside where he would stand, with another wall further on: a narrow shaft)
+      if ((gOver.y < topY - 4.5 || deep(onTop, n, topY - 4.5)) && p.pos.y > 4 && !p.esc) { onTop.addScaledVector(n, -0.33); if (W.ground(onTop.x, onTop.z, topY + 0.1, 0).y < topY - 0.2) return false; }
       else if (ob.top <= TU.vaultMax && gOver.y < topY - 0.3 && !W.blocked(over.x, gOver.y, over.z, 0.3, 1.6)) {
         startTraverse(p, 'vault', n, over, gOver.y, 1 + Math.max(0, dep - 1.4) * 0.2, topY, ob.dist); return true;
       }

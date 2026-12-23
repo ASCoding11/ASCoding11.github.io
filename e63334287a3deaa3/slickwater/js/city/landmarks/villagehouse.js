@@ -226,11 +226,11 @@
   };
   // the steel doors to a shop's cellar, let into the pavement
   V.cellar = function (k, f) { var l = V.front(k, f.a, f.b); if (l < 5) return; V.slab(k, 0.5, 2.0, 0.15, 0.2, 1.75, 'vIron', { z0: 0.3 }); V.slab(k, 1.235, 1.265, 0.16, 0.22, 1.75, 'vSteel', { z0: 0.3 }); [1.05, 1.45].forEach(function (x) { V.slab(k, x - 0.02, x + 0.02, 0.2, 0.25, 1.15, 'vSteel', { z0: 0.95 }); }); };
-  V.rows = function () {
-    V.split(V.ROWS, 'rows');
-    V.ROWS.forEach(function (G, gi) {
+  V.rows = function (list, pre) {   // list, pre: only these, under another name (lowereast.js)
+    if (!list) V.split(V.ROWS, 'rows');
+    (list || V.ROWS).forEach(function (G, gi) {
       var c = G[0], all = null, fronts = function () { return all || (all = G.map(V.rowFront)); };
-      L.add('rows' + gi, { local: true, rows: G, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
+      L.add((pre || 'rows') + gi, { local: true, rows: G, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
         shell: function (k) { G.forEach(function (r, i) { k.at(); var F = fronts()[i], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, r[3], F[0].H, { fronts: sides, par: F[0].dorm || F[0].mans ? 0 : 0.35, s: r[5] === 'brown' || i % 3 || F[0].H > 16 ? 'vParty' : 'h' + r[5] + 'P' }); F.forEach(function (f) { V.house(k, f, false); V.houseSolid(k, f); }); if (!F[0].dorm && !F[0].mans && !(r.up && r.up.length)) V.roofBits(k, r, F[0], c[1] + i); if (V.GHOSTS[r[0]]) V.ghost(k, r); }); },
         detail: G.map(function (r, i) { return function (k) { fronts()[i].forEach(function (f) { V.house(k, f, true); }); if (r[11] & 1 && r[1] * 10 % 3 < 1.6) V.cellar(k, fronts()[i][0]); if (V.EXTRA[r[0]]) V.EXTRA[r[0]](k, fronts()[i]); }; }) });
     });

@@ -585,7 +585,7 @@ Every main mission should have one such moment. Honest state:
 | 3 The Wedding Cake | A speech at a stranger's wedding under the Washington Arch, while Mara opens the case behind the guests | Built |
 | 4 Slow Tail | A noodle shop's roof at night | A roof, but nobody knows it. The High Line would be the place, but it is 4.5 km away: five minutes of empty driving for one view. Not done, on purpose |
 | 5 The Golden Gull | The crew unscrews the gull in the tram over the East River | **Built** (`tram.js`) |
-| 6 Shopping List | None. Proposal: one item on the list hangs behind a clock face of Grand Central, and you fetch it from inside | Needs a room |
+| 6 Shopping List | "And a minute": the loft behind the clock of Grand Central, where Ida has kept the spare minute hand for Walter since he asked for it; you open the VI and look down Park Avenue | Built |
 | 7 Keep It Running | Hidden among the benches at the Seaport | Halfway |
 | 8 Evidence | In through the roof of the precinct | Built |
 | 9 Forty-Seven | Lunch on the Public Library's steps, beside the stone lion, with the loot in a sandwich bag: you tell the glass from the diamonds, and the officer from mission 8 asks what is in the bag | Built |

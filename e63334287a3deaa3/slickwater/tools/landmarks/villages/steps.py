@@ -4,7 +4,7 @@ import sys, os, json, contextlib, io
 H0 = os.path.dirname(os.path.abspath(__file__)); f = os.path.join(H0, 'shapes.py'); g = {'__file__': f, '__name__': 'shapes'}; sys.argv = ['shapes', '--dry']
 exec(compile(open(f).read().split('for f in FILES:\n')[0], f, 'exec'), g)   # (its reading of the tiles, without its work on the lists)
 import shapely, shapely.geometry as sg
-AT = {'westbeth': (-590.8, 3038.6), 'kimmel': (601.3, 3233.3), 'bowery335': (1280.0, 3339.2), 'rivington107': (1866.1, 3805.3), 'hollandPlaza': (286.6, 4211.0)}
+AT = {'westbeth': (-590.8, 3038.6), 'kimmel': (601.3, 3233.3), 'hollandPlaza': (286.6, 4211.0)}
 def parts(q, step=1.6, least=20):
     L = sorted(g['levels'](q), key=lambda a: -a[0]); C = []
     for y, p in L:
