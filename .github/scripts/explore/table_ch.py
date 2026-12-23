@@ -44,7 +44,7 @@ def walk(s,g):
     c=g.centroid
     if -128<c.x<130 and -95<c.y<310 and s['subclass'] not in('sidewalk','crosswalk'): return 0    # the quadrangles are laid with flagstones
     return 1
-def trees(t): return [q for q in t if q[2]<28 and not(-338<q[0]<-311 and -352<q[1]<-313)]   # the Logan Center's roofs read as treetops
+def trees(t): return [q for q in t if q[2]<28 and not(-338<q[0]<-311 and -352<q[1]<-313) and not(210<q[0]<232 and -53<q[1]<-46)]   # the Logan Center's roofs and Rockefeller Chapel's pinnacles read as treetops
 TABLE['Ratner Athletic Center'].update(hand='ratner')
 
 # buildings the map draws as one outline but the survey shows as many: see PARTS in build.py

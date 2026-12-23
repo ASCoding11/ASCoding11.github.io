@@ -5,7 +5,7 @@
  *   below what the difficulty allows; not on Hard), spawns, setup(m) (place guards, guests, pickups), steps: [{ text, sub, at (objective
  *   position), check(m, dt) -> true when done, enter(m) }], checkpoints (step indexes to restart from), rate(m).
  * The mission runner (RP.Run) handles objectives, checkpoints, failure and the results screen.
- * Free roam is registered here too (free: true): its one step counts the guards placed at the start.
+ * Free roam is registered here too (free: true, safe: where you may get up after a fall, map spots or points): its one step counts the guards placed at the start.
  */
 (function () {
   'use strict';
@@ -201,6 +201,7 @@
     blurb: 'The whole town and every weapon. Halcyon\'s guards hold the villa, the harbour, the piazza and the coast road: take them all down, any way you like (a marker leads to the nearest). Start trouble and the alert level climbs; break line of sight and stay out of the search circle to shake them off.',
     atmos: 'afternoon', start: { x: -4, z: 16, y: 2.6, yaw: Math.PI }, alert: true, armour: 100, traffic: true,
     loadout: { knife: 0, bat: 0, crowbar: 0, hammer: 0, club: 0, machete: 0, corsa: 90, bastion: 36, vespa: 192, tern: 180, gale: 150, breaker: 42, twinbore: 30, longreach: 30, mauler: 200, thumper: 8, hornet: 4, frag: 4, sticky: 3, smoke: 3, _start: 'corsa' },
+    safe: ['marina', 'mainStreet', { x: -150, z: -22, y: 16.5 }, { x: -62, z: 26, y: 4.8 }, { x: 26, z: -78, y: 14.1 }, { x: 58, z: -46, y: 13 }, { x: 210, z: 26, y: 21.4 }, 'belvedere', 'coveBridge', 'busStop', 'piazzetta', 'bowlBeach'],
     setup: function (m) {
       guard('sentry', 8, -30, -2.4); guard('sentry', -12, -8, 2.6, { patrol: [V(-12, -8), V(6, -8), V(6, -34), V(-12, -34)] });
       guard('sentry', 28.5, 27.2, Math.PI); guard('enforcer', 18, 30, 2.8, { patrol: [V(18, 30), V(34, 30), V(35, 70), V(18, 30)] });
@@ -215,7 +216,7 @@
     },
     // the bounty: every guard placed at the start; the marker follows the nearest one still standing
     steps: [{ text: 'Clear Halcyon out of Amalfi', sub: 'The marker leads to the nearest of them', at: null,
-      enter: function (m) { m.bounty = RP.G.guards.filter(function (g) { return g.alive; }); m.bLeft = -1; m.bT = 0; },
+      enter: function (m) { m.bounty = RP.G.guards.filter(function (g) { return g.no != null; }); m.bLeft = -1; m.bT = 0; },
       check: function (m, dt) {
         m.bT -= dt; if (m.bT > 0) return false; m.bT = 0.4;
         var p = RP.G.player, left = 0, nearest = null, nd = 1e9;

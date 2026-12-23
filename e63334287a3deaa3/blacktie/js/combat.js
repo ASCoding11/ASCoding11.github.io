@@ -67,11 +67,18 @@
     return best;
   };
 
+  // Bullets go through balustrades and railings, as you can see through them, both ways; only the one the player has taken cover
+  // behind still keeps other people's out. (Feet, thrown and launched things and the camera meet them as before.) For W.ray's skip
+  C.through = function (b, shooter) {
+    var p = RP.G.player; return (b.kind === 'balustrade' || b.kind === 'railing') && !(p && p.cover && p.cover.box === b && shooter !== p);
+  };
+  C.theirs = { noWater: true, skip: function (b) { return C.through(b, null); } }; C.yours = { noWater: true, skip: function (b) { return C.through(b, RP.G.player); } };
+
   // ------------------------------------------------------------------ bullets
   // C.fire(shooter, origin, dir (unit), def, opts) -> {point, ent?} ; opts.muzzle: where the tracer starts, when not at origin
   C.fire = function (shooter, origin, dir, def, opts) {
     opts = opts || {};
-    var pellets = def.pellets || 1, last = null;
+    var pellets = def.pellets || 1, last = null, gaps = { skip: function (b) { return C.through(b, shooter); } };
     for (var p = 0; p < pellets; p++) {
       var d = dir.clone();
       if (pellets > 1 || opts.spread) {
@@ -81,7 +88,7 @@
         d.addScaledVector(u, Math.cos(a) * r).addScaledVector(v, Math.sin(a) * r).normalize();
       }
       var maxT = def.range ? def.range[1] * 2.2 : 300;
-      var wh = W.ray(origin.x, origin.y, origin.z, d.x, d.y, d.z, maxT);
+      var wh = W.ray(origin.x, origin.y, origin.z, d.x, d.y, d.z, maxT, gaps);
       var eh = C.hitEnts(origin, d, wh ? wh.t : maxT, shooter);
       var end;
       if (eh) {
@@ -142,7 +149,7 @@
       var info = { from: attacker, dir: dir, point: p, region: 'torso', melee: true, force: opts.knock || 1, weapon: opts.weapon };
       best.takeDamage(dmg, info); C.stopped = info.stopped || null;   // ('block' or 'dodge': it did not get through)
       if (C.stopped === 'dodge') return best;
-      RP.Audio.punch(p, C.stopped ? 0.45 : opts.blade ? 0.7 : 1);
+      RP.Audio.punch(p, C.stopped ? 'block' : opts.blade ? 'slash' : dmg >= 20 ? 'punch.hard' : 'punch');
       RP.FX.dust(p.x, p.y, p.z, dir.x, 0.2, dir.z, '#d9d1c2', 3, 0.1, 1);
       C.noise(attacker.pos, opts.quiet ? 4 : 10, 'fight', attacker);
     }
@@ -212,7 +219,7 @@
               var n = new T.Vector3(h.nx, h.ny, h.nz), vn = p.v.dot(n);
               p.v.addScaledVector(n, -1.45 * vn).multiplyScalar(0.55);
               p.p.addScaledVector(n, 0.04);
-              if (p.bounces++ < 4 && Math.abs(vn) > 1.5) RP.Audio.impact(h.mat === 'water' ? 'water' : 'metal', p.p.clone(), 0.4);
+              if (p.bounces++ < 4 && Math.abs(vn) > 1.5) { if (h.mat === 'water') RP.Audio.impact('water', p.p, 0.8); else RP.Audio.mech('clink', p.p); }
               if (h.water) { p.v.multiplyScalar(0.2); }
             }
           } else p.p.add(step);
@@ -228,7 +235,7 @@
       else if (!p.stuck) { p.m.rotation.x += dt * 8; p.m.rotation.z += dt * 5; }
       if (p.fuse && p.t >= p.fuse) p.boom = true;
       if (p.boom || p.t > 30) {
-        if (p.kind === 'smoke') { RP.FX.smokeCloud(p.p, p.def.radius, 20); RP.Audio.impact('dirt', p.p, 1); C.noise(p.p, 14, 'smoke', p.owner); }
+        if (p.kind === 'smoke') { RP.FX.smokeCloud(p.p, p.def.radius, 20); RP.Audio.puff(p.p); C.noise(p.p, 14, 'smoke', p.owner); }
         else C.explode(p.p.clone().add(new T.Vector3(0, 0.15, 0)), p.def.radius || 5, p.def.dmg || 100, p.owner);
         RP.R.scene.remove(p.m); C.projs.splice(i, 1);
       }

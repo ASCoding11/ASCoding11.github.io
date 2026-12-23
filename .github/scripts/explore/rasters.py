@@ -1,12 +1,13 @@
 # rasters.py PLACE x0 x1 y0 y1 : step 3. PLACE_lidar.npz -> PLACE_ras.npz: bare ground in 1 m cells, and the height of whatever
-# stands on it in 0.5 m cells (row 0 is north). The box is in metres from the place's centre.
+# stands on it in 0.5 m cells (row 0 is north). The box is in metres from the place's centre. Add the word water at the end where the
+# survey marks open water (kind 9), so that a shore meets the sea at the right height.
 import numpy as np,sys
 from scipy import ndimage as nd
 name,x0,x1,y0,y1=sys.argv[1],*[float(v) for v in sys.argv[2:6]]
 d=np.load(f'{name}_lidar.npz'); p=d['p']; c=d['c']; rn=d['rn']; nr=d['nr']; I=d['i']
 cs=0.5; W=int((x1-x0)/cs); H=int((y1-y0)/cs)
 def cell(P): return ((y1-P[:,1])/cs).astype(int).clip(0,H-1),((P[:,0]-x0)/cs).astype(int).clip(0,W-1)
-g=p[c==2]; g=g[(g[:,2]>-20)&(g[:,2]<400)]
+g=p[(c==2)|((c==9)&('water' in sys.argv[6:]))]; g=g[(g[:,2]>-20)&(g[:,2]<400)]
 # ground: mean per 1 m cell then fill
 W2,H2=W//2,H//2; gi=((y1-g[:,1])/1).astype(int).clip(0,H2-1); gj=((g[:,0]-x0)/1).astype(int).clip(0,W2-1)
 s=np.bincount(gi*W2+gj,g[:,2],W2*H2).reshape(H2,W2); n=np.bincount(gi*W2+gj,minlength=W2*H2).reshape(H2,W2)
