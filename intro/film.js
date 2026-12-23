@@ -311,13 +311,18 @@
       vs.sort(function (a, b) { return score(b) - score(a); });
       return vs[0] || null;
     }
-    function speak(text) {
+    // quiet: said at no volume. An iPhone (and Safari anywhere) only lets a page speak once it has spoken from inside a
+    // tap or a key press, so the Sound button always says something as it is pressed, if only this: after that every
+    // line can be said as its moment comes.
+    function speak(text, quiet) {
       if (!sound || !canSpeak || !text) return;
       try {
         voice = voice || pickVoice();
         var u = new W.SpeechSynthesisUtterance(text);
         if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-US';
-        u.rate = 0.96; u.pitch = 0.92; u.volume = 1;
+        u.rate = 0.96; u.pitch = 0.92; u.volume = quiet ? 0 : 1;
+        // a browser that refuses says so: show the sound as off, so that the next press of the button starts it properly
+        u.onerror = function (e) { if (e && e.error === 'not-allowed' && sound) setSound(false, false); };
         synth.speak(u);
       } catch (e) {}
     }
@@ -329,7 +334,7 @@
       snd.setAttribute('aria-label', sound ? 'Sound is on: the narrator speaks. Turn it off.' : 'Sound is off. Turn on the narrator\'s voice.');
       snd.title = sound ? 'Turn the narrator\'s voice off (M)' : 'Turn the narrator\'s voice on (M)';
       if (asked) { try { localStorage.setItem('as:intro:sound', sound ? '1' : '0'); } catch (e) {} }
-      if (!sound) hush(); else if (asked && st.sayNow) st.sayNow();
+      if (!sound) hush(); else if (asked && !(st.sayNow && st.sayNow())) speak(' ', true);
     }
     if (!canSpeak) snd.hidden = true;
     else {
@@ -338,6 +343,7 @@
       var wanted = false, touched = false;
       try { wanted = localStorage.getItem('as:intro:sound') === '1'; touched = !!(navigator.userActivation && navigator.userActivation.hasBeenActive); } catch (e) {}
       setSound(wanted && touched, false);
+      if (sound) speak(' ', true);   // (asks leave to speak while the press that started the film still counts; see speak)
       snd.addEventListener('click', function () { setSound(!sound, true); });
       try { synth.addEventListener('voiceschanged', newVoices); } catch (e) {}
     }
@@ -692,10 +698,11 @@
       var rz = 0;
       function onResize() { clearTimeout(rz); rz = setTimeout(function () { if (!st.stopped) { layout(); if (clock.paused) draw(); } }, 120); }
       function onVis() { clock.last = 0; if (D.hidden) hush(); }
-      // the sound has just been turned on: say the line that has only just begun
+      // the sound has just been turned on: say the line that has only just begun (and say whether one was said)
       st.sayNow = function () {
-        if (!self.started || clock.paused) return;
-        for (var i = LINES.length - 1; i >= 0; i--) if (LINES[i].T <= clock.t) { if (clock.t - LINES[i].T < 1.4) speak(LINES[i].l.say || LINES[i].l.text); break; }
+        if (!self.started || clock.paused) return false;
+        for (var i = LINES.length - 1; i >= 0; i--) if (LINES[i].T <= clock.t) { if (clock.t - LINES[i].T < 2) { speak(LINES[i].l.say || LINES[i].l.text); return true; } break; }
+        return false;
       };
 
       /* --- a shot comes on --- */
