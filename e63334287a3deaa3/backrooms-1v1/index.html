@@ -6,6 +6,7 @@
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="backrooms-1v1" data-name="Backrooms 1v1–4v4" data-items="br-outfit br-wrap br-build br-elim br-celebrate" data-locker="#lkOpen" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Backrooms 1v1–4v4</title>
 <meta name="robots" content="index,follow">
@@ -2636,7 +2637,7 @@ const Net={
     }
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     try{await (a=>new Promise(r=>{const s=a.onAuthStateChanged(()=>{s();r()})}).then(()=>a.currentUser||a.signInAnonymously()))(firebase.auth())}
-    catch(err){const c=err&&err.code||'';throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':'Sign-in failed: '+(err.message||c))}
+    catch(err){const c=err&&err.code||'';throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':/network-request-failed/.test(c)?"Couldn't reach the game server. A school or work network may be blocking it; try another network, or play the bot.":'Sign-in failed: '+(err.message||c))}
     this.uid=firebase.auth().currentUser.uid;this.db=(window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());
     await new Promise(res=>this.db.ref('.info/serverTimeOffset').once('value',s=>{this.offset=s.val()||0;res()}));
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});

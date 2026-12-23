@@ -57,6 +57,7 @@
     concept: { L: 4.9, W: 2.0, clr: 0.22, nose: 1.1, noseH: 0.3, hood: 0.55, belt: 0.6, deck: 0.7, tail: 0.6, tailH: 0.55, roof: 1.05, cab: [1.1, 0.3, -0.7, -1.95], wr: 0.36, wb: [1.6, -1.5], glow: true, covers: true },
     founder: { L: 4.8, W: 2.04, clr: 0.22, nose: 0.85, noseH: 0.38, hood: 0.7, belt: 0.74, deck: 0.88, tail: 0.2, tailH: 0.66, roof: 1.18, cab: [0.6, -0.1, -0.85, -1.9], wr: 0.36, wb: [1.55, -1.45], wing: true }
   };
+  if (GH.Wrecks) for (var wk in GH.Wrecks.CARS) B[wk] = GH.Wrecks.CARS[wk].size;   // the barn finds (wrecks.js) bring their own
   M.BODIES = B;
 
   function box(w, h, d) { var k = 'b' + w + ',' + h + ',' + d; return geoC[k] || (geoC[k] = new THREE.BoxGeometry(w, h, d)); }
@@ -141,7 +142,8 @@
     var lip = []; for (i = -6; i <= 6; i++) { var x = i / 6 * c.hw * 0.78, f = c.front(x, 0.2, -0.045); lip.push([x, 0.205, f.z]); } put(MK.tube(lip, 0.024, 6, { straight: true }), G, GM);
   }
   function carShape(car, b, looks, col, detail) {
-    var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, detail].join('|'); if (carGeo[k]) return carGeo[k];
+    var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, looks.seat || 0, detail].join('|'); if (carGeo[k]) return carGeo[k];
+    if (car.barn) return (carGeo[k] = GH.Wrecks.shape(car.id, { paint: col, seat: D.BARN.seats[looks.seat || 0], detail: detail, shine: SHINE[looks.finish || 0], glass: TINT[looks.tint || 0] }));
     var light = looks.paint === 7 || col === '#f3efe6' || col === '#fff4e0' || col === '#f0f6ff', sc = car.id === 'founder' ? '#111318' : light ? '#2b2f3a' : '#f3efe6';
     var o = Object.assign({ L: b.L, W: b.W, wb: b.wb, wr: b.wr, detail: detail, paint: col, glass: TINT[looks.tint || 0], shine: SHINE[looks.finish || 0] }, SHAPE[car.body] || SHAPE.sedan);
     if (looks.stripe === 1) o.stripe = { c: sc, x: [-0.21, 0.21], w: 0.28 };
@@ -157,6 +159,7 @@
     return (carGeo[k] = MK.car(o));
   }
   function wheelShape(b, car, style, col, detail) {
+    if (car.barn && !style) return wheelC[car.id + detail] || (wheelC[car.id + detail] = GH.Wrecks.wheel(car.id, detail));   // the wheels it came with
     var knob = car.body === 'offroad', k = [b.wr, style, style === 5 ? col : '', car.id === 'founder', knob, detail].join('|');
     return wheelC[k] || (wheelC[k] = MK.wheel({ r: b.wr, w: car.tier >= 5 ? 0.3 : 0.26, rim: RIM[style] || 'five', c: style === 5 ? col : car.id === 'founder' ? '#ffc828' : style === 0 ? '#aeb8c4' : '#e3e9f2', knob: knob, detail: detail, sides: 1 }));
   }
@@ -164,7 +167,7 @@
   // Far off, a car is one shape (body, lights and wheels folded together, the plainest version of each) instead of seven.
   var cars = [], farC = {}, farP = new THREE.Vector3();
   function farShape(car, b, looks, col, style) {
-    var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, style].join('|'); if (farC[k]) return farC[k];
+    var k = [car.id, col, looks.finish || 0, looks.tint || 0, looks.stripe || 0, looks.spoiler || 0, looks.seat || 0, style].join('|'); if (farC[k]) return farC[k];
     var S = carShape(car, b, looks, col, 0), wg = wheelShape(b, car, style, col, 0), list = [S.geo, S.tail];
     [[b.wb[0], 1], [b.wb[0], -1], [b.wb[1], 1], [b.wb[1], -1]].forEach(function (p) { list.push(MK.at(wg.clone(), p[1] * (b.W / 2 - 0.15), b.wr, p[0], 0, p[1] < 0 ? Math.PI : 0)); });
     return (farC[k] = MK.join(list));
@@ -197,7 +200,7 @@
     var bm = mesh(S.geo, main, 0, 0, 0, !ghostM); bm.receiveShadow = !ghostM; body.add(bm);
     if (!ghostM) { var tail = M.tailMat(); root.userData.tail = tail; body.add(mesh(S.tail, tail, 0, 0, 0, false)); }
     // wheels: [fl, fr, rl, rr]; front ones sit in a steering pivot
-    var wheels = [], wstyle = looks.wheels || (b.covers ? 5 : car.tier >= 5 ? 3 : car.tier >= 3 ? 1 : 0), wg = wheelShape(b, car, wstyle, col, detail);
+    var wheels = [], wstyle = looks.wheels || (car.barn ? 0 : b.covers ? 5 : car.tier >= 5 ? 3 : car.tier >= 3 ? 1 : 0), wg = wheelShape(b, car, wstyle, col, detail);
     [[b.wb[0], 1], [b.wb[0], -1], [b.wb[1], 1], [b.wb[1], -1]].forEach(function (p, i) {
       var piv = new THREE.Group(), spin = new THREE.Group(); piv.position.set(p[1] * (b.W / 2 - 0.15), b.wr, p[0]);
       var wm = mesh(wg, main, 0, 0, 0, !ghostM && detail > 0); if (p[1] < 0) wm.rotation.y = Math.PI; spin.add(wm); piv.add(spin); root.add(piv); wheels.push({ piv: piv, spin: spin, front: i < 2 });

@@ -6,6 +6,7 @@
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Showdown's Spanish words -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the hidden Wardrobe (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="showdown" data-name="Showdown" data-items="sd-seat sd-back sd-felt sd-win" data-locker="#wdOpen" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Showdown</title>
 <meta name="robots" content="index,follow">
@@ -301,7 +302,7 @@ details.how[open] summary::before{content:'– '}
 #toast{position:absolute;left:50%;top:0;transform:translateX(-50%);font:800 14px var(--f-u);letter-spacing:.06em;color:#2a1b02;background:var(--gold-2);padding:6px 14px;border-radius:999px;z-index:25;pointer-events:none;transition:opacity .3s;box-shadow:0 6px 20px rgba(0,0,0,.4);white-space:nowrap}
 
 @media (max-width:760px){
-  .menu{background:rgba(4,9,6,.9)}
+  .menu{background:rgba(4,9,6,.985)}
   .inner{margin:0 auto}
   #bar .brand{font-size:19px}
   .tb .lbl{display:none}
@@ -311,6 +312,10 @@ details.how[open] summary::before{content:'– '}
   .tag{font-size:10px}
   .meta i{display:none}
 }
+/* A phone on its side: the menu is wide enough to reach the seats behind it, so it hides them. */
+@media (max-height:480px){.menu{background:linear-gradient(90deg,rgba(4,9,6,.985) 0%,rgba(4,9,6,.97) 48%,rgba(4,9,6,.25) 80%,rgba(4,9,6,.1) 100%)}}
+/* An upright phone: the room name needs the space more than the logo does. */
+@media (max-width:480px){#bar .brand{display:none}#bar .room{font-size:11px;letter-spacing:.05em}}
 
 /* People who ask their device for less motion: nothing slides, flips, pops or pulses. Cards and chips just
    appear, and the turn halo and winning cards hold still in their end state. */
@@ -407,7 +412,7 @@ details.how[open] summary::before{content:'– '}
       <div class="field">
         <label class="label" for="name">Your name</label>
         <div class="namerow">
-          <input class="text" id="name" maxlength="14" autocomplete="off" spellcheck="false">
+          <input class="text" id="name" maxlength="14" placeholder="Your name" autocomplete="off" spellcheck="false">
           <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour"></div>
         </div>
       </div>
@@ -1086,7 +1091,7 @@ const Net={
     // one is showing, and put that message back once signed in), and only give up after 25 s.
     const m0=$('netMsg').textContent,slow=setTimeout(()=>{const m=$('netMsg');if(m.textContent&&!m.classList.contains('err'))setMsg('Still signing in…')},8000);
     try{await withTimeout((a=>new Promise(r=>{const s=a.onAuthStateChanged(()=>{s();r()})}).then(()=>a.currentUser||a.signInAnonymously()))(firebase.auth()),25000,'Signing in to the game server timed out. Check your connection, or play Practice.')}
-    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':'Sign-in failed: '+(err.message||c))}
+    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':/network-request-failed/.test(c)?NET_BLOCKED:'Sign-in failed: '+(err.message||c))}
     finally{clearTimeout(slow);if($('netMsg').textContent==='Still signing in…')setMsg(m0)}
     this.uid=firebase.auth().currentUser.uid;this.db=firebase.database();
     await new Promise(res=>{setTimeout(res,3000);this.db.ref('.info/serverTimeOffset').once('value',s=>{this.offset=s.val()||0;res()})});
@@ -1427,7 +1432,8 @@ function positions(){
     if(N===2)a=Math.PI/2+k*Math.PI;
     const ca=Math.cos(a),sa=Math.sin(a);
     L.pos[i]=[cx+rx*ca,cy+ry*sa,sa];
-    const bf=k===0?.56:.6;L.bet[i]=[cx+(rx*ca)*bf,cy+(ry*sa)*bf];
+    const bf=k===0?.56:.6,bx2=!L.land&&Math.abs(ca)>.3?.5:bf;   // an upright phone's narrow table: side bets sit further in, clear of the cards
+    L.bet[i]=[cx+(rx*ca)*bx2,cy+(ry*sa)*bf];
     const bx=cx+rx*ca,by=cy+ry*sa,tx=-sa,ty=ca,off=pw*.5+16;
     L.btn[i]=[bx+(cx-bx)*.2+tx*off,by+(cy-by)*.2+ty*off];
   }

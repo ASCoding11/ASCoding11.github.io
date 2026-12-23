@@ -18,8 +18,9 @@ const INIT = () => {
 };
 const HELP = SAME => {
   const t = window.__RP__, $ = id => document.getElementById(id), rx = s => new RegExp('^' + s.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '.+?') + '$'), norm = s => s.replace(/\s+/g, ' ').trim();
-  const vague = k => k.replace(/\{\w+\}/g, '').replace(/[^A-Za-z]/g, '').length < 3, D = __dict, keys = Object.keys(D);        // ('{a} of {b}' would pass for anything)
-  const pat = l => l.filter(k => /\{/.test(k) && !vague(k)).map(rx), EN = pat(keys), ES = pat(Object.values(D)), es = new Set(Object.values(D).map(norm));
+  const vague = k => k.replace(/\{\w+\}/g, '').replace(/[^A-Za-z]/g, '').length < 3, LS = LoadScreen.es, D = Object.assign({}, LS, __dict), keys = Object.keys(D);   // (LS: the loading screen keeps its Spanish to itself)
+         // ('{a} of {b}' would pass for anything)
+  const pat = l => l.filter(k => /\{/.test(k) && !vague(k)).map(rx), EN = pat(keys), ES = pat(Object.values(D)), es = new Set(Object.values(D).concat(Object.values(LS)).map(norm));
   const plain = s => !/[A-Za-zÁ-ú]{2}/.test(s) || SAME.includes(s) || /^(\d+|x\d+)?\s?(m|km\/h)$/.test(s) || /^\d+ de \d+$/.test(s);
   const spanish = s => { s = norm(s); return plain(s) || es.has(s) || ES.some(r => r.test(s)) || (/ · |: /.test(s) && s.split(/ · |: /).every(q => plain(q) || es.has(q) || ES.some(r => r.test(q)))) || /^(Oro|Plata|Bronce) [\d:.]+$/.test(s); };
   const seen = e => { if (e.closest('#fps')) return false; for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; };
@@ -109,7 +110,7 @@ run({
     // ---- the code: what is given to RP.t, to the HUD and to the page, and every other string that reads like a sentence
     const found = new Map(), lit = "'(?:[^'\\\\\\n]|\\\\.)*'", say = s => (0, eval)(s);
     const NOT = /^(Escape|Space|Enter|Tab|Barlow|Arrow|Key[A-Z]|Digit|Shift(Left|Right)|Control|Alt|Bracket|Minus|Equal|Mouse\d|Spine|Head$|Hair$|Upper|Lower|Not|Bad|BUTTON|SELECT|A$|M\d|THREE|Chest$|(Door|Car) gun$)/;   // (keys, bones, and two guns nobody is told the name of)
-    ['main', 'hud', 'map', 'jobs', 'missions', 'ai', 'guards', 'items', 'vehicles', 'heli', 'player', 'combat', 'weapons'].forEach(f => {
+    ['main', 'hud', 'map', 'jobs', 'goals', 'missions', 'ai', 'guards', 'items', 'vehicles', 'heli', 'player', 'combat', 'weapons'].forEach(f => {
       const t = fs.readFileSync(path.join(JS, f + '.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/.*$/gm, '$1'); let m;
       const put = s => { s = s.replace(/^Radio:\s*/, '').trim(); if (/[A-Za-z]{2}/.test(s)) found.set(s, f); };
       for (const re of [new RegExp('\\b(?:RP\\.)?t\\((?:[\\w.!= ()|]+\\? )?(' + lit + ')(?: : (' + lit + '))?', 'g'), new RegExp("emit\\('(?:sub|toast|callout)', (" + lit + ')', 'g'), new RegExp('textContent = (' + lit + ')', 'g'), new RegExp('interactable\\((' + lit + ')', 'g')]) while ((m = re.exec(t))) [m[1], m[2]].forEach(s => { if (s) put(say(s)); });
@@ -121,6 +122,7 @@ run({
       code.forEach(c => put(c[0], c[1] + '.js'));
       E.texts(document.body).forEach(x => put(x.data, 'the page')); document.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(e => ['aria-label', 'title', 'placeholder', 'alt'].forEach(a => put(e.getAttribute(a), a)));
       Object.values(M).forEach(d => { [d.title, d.where, d.blurb, d.kind, d.lost].forEach(s => put(s, d.id)); d.steps.forEach(s => { put(s.text, d.id); (typeof s.sub === 'string' ? [s.sub] : Object.values(s.sub || {})).forEach(q => put(q, d.id)); }); });
+      Object.values(RP.Goals.list).forEach(l => l.forEach(g => put(g.text, 'goals')));
       Object.values(W.DEFS).forEach(d => { put(d.name, 'weapons'); if (d.cat === 'throw') put('No ' + d.name.toLowerCase() + 's left', 'throwables'); }); Object.values(W.MODS).forEach(d => put(d.name, 'mods')); Object.values(W.CAT_NAMES).forEach(s => put(s, 'kinds'));
       Object.values(RP.Vehicles.TYPES).forEach(d => put(d.name, 'cars')); Object.values(RP.AI.TYPES).forEach(d => put(d.name, 'guards'));
       const K = RP.Locker.kit; Object.values(K.items).forEach(l => l.forEach(i => [i.name, i.desc, i.how].forEach(s => put(s, 'locker')))); K.cfg.slots.forEach(s => [s.label, s.plain, s.plainDesc].forEach(q => put(q, 'locker')));

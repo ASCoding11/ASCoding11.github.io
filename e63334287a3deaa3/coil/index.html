@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the Wardrobe while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="coil" data-name="Slither Snake" data-items="cl-color cl-animal cl-design cl-object cl-head cl-trail cl-burst" data-locker="#wardrobeBtn" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- Slither Snake's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -139,7 +140,7 @@ details.how[open] summary::before{content:'– '}
 .kb-panel .kb-label{font-weight:700}
 .kb-panel .cta,.kb-panel .ghost{font-size:16px}
 @media (max-width:760px){
-  .menu{background:rgba(6,9,18,.86)}
+  .menu{background:rgba(6,9,18,.95)}
   .inner{margin:0 auto}
   #lb{width:160px;padding:8px 10px 6px}
   #lb ol{font-size:12px}
@@ -202,7 +203,7 @@ details.how[open] summary::before{content:'– '}
       <p class="lede">Steer a glowing snake around the arena. Eat to grow longer, boost to cut in front of bigger snakes, and eat what's left when they crash into you.</p>
       <div class="field">
         <label class="label" for="name">Your name</label>
-        <input class="text" id="name" maxlength="14" autocomplete="off" spellcheck="false" style="max-width:300px">
+        <input class="text" id="name" maxlength="14" placeholder="Your name" autocomplete="off" spellcheck="false" style="max-width:300px">
       </div>
       <div class="field">
         <span class="label" id="skinLbl">Skin</span>
@@ -1121,7 +1122,7 @@ const Net={
     // one is showing, and put that message back once signed in), and only give up after 25 s.
     const m0=$('netMsg').textContent,slow=setTimeout(()=>{const m=$('netMsg');if(m.textContent&&!m.classList.contains('err'))setMsg('Still signing in…')},8000);
     try{await withTimeout((a=>new Promise(r=>{const s=a.onAuthStateChanged(()=>{s();r()})}).then(()=>a.currentUser||a.signInAnonymously()))(firebase.auth()),25000,'Signing in to the game server timed out. Check your connection, or play Practice.')}
-    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':'Sign-in failed: '+(err.message||c))}
+    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':/network-request-failed/.test(c)?NET_BLOCKED:'Sign-in failed: '+(err.message||c))}
     finally{clearTimeout(slow);if($('netMsg').textContent==='Still signing in…')setMsg(m0)}
     this.uid=firebase.auth().currentUser.uid;// Rooms (rooms/cl-…) go through the game relay when netrelay-config.js has an address and lists cl; everything else stays on Firebase.
     this.db=window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database();
@@ -1518,9 +1519,12 @@ function wrLoad(){
     wrSync();
   }).catch(e=>{wrAsked=false;console.error(e)});
 }
+// my own look, without what I haven't won while the shop is open (../gameshop.js); other players' looks come as they are
+const WR_SLOT={c:'color',a:'animal',d:'design',o:'object',h:'head',t:'trail',b:'burst'};
+function wrOwn(v){return typeof v==='string'&&window.GameShop?v.split('.').filter(t=>GameShop.has(WR_SLOT[t[0]],+t.slice(1))).join('.'):v}
 function wrSync(){
   const on=wardrobeOn();
-  myLook=on?lookOf(store.get('look','')):null;
+  myLook=on?lookOf(wrOwn(store.get('look',''))):null;
   if(on&&!WR)wrLoad();
   if(player&&player.local)player.look=myLook;
   if(WR)WR.access(on);

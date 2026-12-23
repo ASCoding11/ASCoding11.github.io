@@ -760,8 +760,9 @@ function splash(e){const s=item(e.bean.kit,9);if(!s)return;const L=G.G.L;_s.copy
 //  This player's kit (saved as tumble-kit: '3.0.5.0.12.0.0.2.1.0')
 // =====================================================================
 let saved=G.kitOf(G.store.get('kit',''));
-const mine=()=>saved;
-function setMine(i,no){const k=(saved||Array(G.KIT_LEN).fill(0)).slice();k[i]=no;saved=G.kitOf(k);G.store.set('kit',G.kitStr(saved));G.kitChanged();if(man)dress(man,saved)}
+const can=(i,no)=>!window.GameShop||GameShop.has(SLOTS[i],no);   // while the shop is open, only what this player has won (../gameshop.js)
+const mine=()=>saved?G.kitOf(saved.map((n,i)=>can(i,n)?n:0)):null;
+function setMine(i,no){const k=(saved||Array(G.KIT_LEN).fill(0)).slice();k[i]=no;saved=G.kitOf(k);G.store.set('kit',G.kitStr(saved));G.kitChanged();if(man)dress(man,mine())}
 
 // =====================================================================
 //  The Closet: a panel beside (or, upright, below) the bean, which stands in the yard and turns
@@ -804,10 +805,10 @@ function build(){
   if(built)return;built=true;
   const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   const sec=document.createElement('section');sec.id='closet';sec.className='overlay';sec.hidden=true;sec.setAttribute('aria-label','Closet');
-  sec.innerHTML='<div class="card"><div class="cl-head"><h2>Closet</h2><span class="cl-cap">Captains only</span><button class="btn sm" id="clDone" type="button">Done</button></div>'+
+  sec.innerHTML='<div class="card"><div class="cl-head"><h2>Closet</h2><span class="cl-cap gs-cap">Captains only</span><button class="btn sm" id="clDone" type="button">Done</button></div>'+
     '<div class="cl-tabs" role="tablist" id="clTabs">'+TABS.map((t,i)=>'<button type="button" role="tab" data-t="'+i+'">'+t+'</button>').join('')+'</div>'+
     '<p class="note" id="clNote"></p><div class="cl-grid" id="clGrid" role="group"></div>'+
-    '<div class="cl-foot"><p class="note">Drag the bean to turn it. Everything here is free for captains; it changes looks only.</p><button class="btn sm alt" id="clOff" type="button">Take it all off</button></div></div>';
+    '<div class="cl-foot"><p class="note">Drag the bean to turn it. <span class="gs-cap">Everything here is free for captains; it changes looks only.</span></p><button class="btn sm alt" id="clOff" type="button">Take it all off</button></div></div>';
   ($('app')||document.body).appendChild(sec);
   $('clTabs').onclick=ev=>{const b=ev.target.closest('button');if(b){tab=+b.dataset.t;render();G.sfx('ui')}};
   $('clGrid').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const no=+b.dataset.no;choose(tab,no);G.sfx('ui')};
@@ -828,9 +829,9 @@ function render(){
   if(!built)return;
   for(const b of $('clTabs').children)b.setAttribute('aria-selected',String(+b.dataset.t===tab));
   $('clNote').textContent=NOTES[tab];
-  const cur=saved?saved[tab]:0,list=LISTS[tab];
+  const k=mine(),cur=k?k[tab]:0,list=LISTS[tab];
   $('clGrid').innerHTML='<button type="button" class="cl-it" data-no="0" aria-pressed="'+(cur===0)+'"><i style="background:#fff"></i><span>None</span></button>'+
-    list.map((it,i)=>'<button type="button" class="cl-it" data-no="'+(i+1)+'" aria-pressed="'+(cur===i+1)+'"><i style="background:'+swatch(it,tab)+'"></i><span>'+G.esc(it[0])+'</span></button>').join('');
+    list.map((it,i)=>!can(tab,i+1)?'':'<button type="button" class="cl-it" data-no="'+(i+1)+'" aria-pressed="'+(cur===i+1)+'"><i style="background:'+swatch(it,tab)+'"></i><span>'+G.esc(it[0])+'</span></button>').join('');
 }
 function choose(i,no){
   setMine(i,no);render();
@@ -850,7 +851,7 @@ function openCloset(){
   spot=findSpot();
   if(!man){man=new G.Bean(G.myLook,'',false);manB=G.newBody()}
   else man.setLook(G.myLook);
-  dress(man,saved);man.visible=true;manB.pos.set(spot[0],spot[1],spot[2]);manB.onGround=true;manB.st='move';manYaw=0;
+  dress(man,mine());man.visible=true;manB.pos.set(spot[0],spot[1],spot[2]);manB.onGround=true;manB.st='move';manYaw=0;
 }
 function close(){
   if(!open)return;open=false;drag=null;$('closet').hidden=true;
@@ -864,7 +865,7 @@ function menu(on){
   if(row)return;
   const after=document.querySelector('#menu .custrow');if(!after)return;
   row=document.createElement('div');row.id='closetRow';
-  row.innerHTML='<button class="btn sm pink" id="closetBtn" type="button">Closet</button><span class="note">Hats, costumes, dances and more. Captains only for now.</span>';
+  row.innerHTML='<button class="btn sm pink" id="closetBtn" type="button">Closet</button><span class="note gs-cap">Hats, costumes, dances and more. Captains only for now.</span>';
   after.insertAdjacentElement('afterend',row);$('closetBtn').onclick=openCloset;
 }
 // every frame: the bean in the Closet

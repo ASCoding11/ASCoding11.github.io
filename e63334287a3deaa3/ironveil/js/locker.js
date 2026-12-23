@@ -3,25 +3,26 @@
    the Locker (the end of index.html: IV_LOCKER); nobody else gets a button, a file or a storage key.
 
    SAVED: localStorage 'ironveil:locker' = {v: 1, wear: {<slot>: <item id>}}, shared by both games. An id that no longer
-   exists, or anything malformed, is the plain look. A bought item is owned in the site's own locker (../cosmetics.js),
+   exists, or anything malformed, is the plain look. An item won in the shop is owned in the site's own locker (../cosmetics.js),
    so it is worn in both games; what is earned is worked out from the save each time and never stored.
 
    MONEY. While the game's shop is shut (IV_LOCKER false: captains only) everything can be worn free and each sold item
-   shows its price with "Not on sale yet". Once it is open: what you own you wear; the rest can be tried on here only,
-   and buying takes two steps, the second naming the item, its price and your emeralds. No timers, no random boxes, no
-   pop-ups: outside this screen there is one quiet line on a won mission's results, and the menu's own button. */
+   says "Not on sale yet". Once it is open: what you own you wear; the rest can be tried on here only, and comes out of
+   the game's drops: the card says the chance and what a drop costs, and its button opens the shop over the game
+   (../gameshop.js). Nothing is sold on this screen. No timers and no pop-ups: outside it there is one quiet line on a won
+   mission's results, and the menu's own button. */
 (function () {
   'use strict';
   const MO = window.MO, L = MO.looks, T = MO.T, $ = (id) => document.getElementById(id); if (!L || !L.ITEMS || !MO.menu || MO.locker) return;
   const KEY = 'ironveil:locker', K = MO.locker = {}, PUBLIC = !!window.IV_LOCKER, GAME = MO.mp ? 'warzone' : 'ironveil';
-  let may = false, tab = L.SLOTS[0][0], sel = null, confirm = null, from = 'title', seen = false, busy = false, msg = '';
+  let may = false, tab = L.SLOTS[0][0], sel = null, from = 'title', seen = false;
 
   /* ---------------------------------------------------------------- what is worn */
   const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return s && s.v === 1 && s.wear && typeof s.wear === 'object' ? s.wear : {}; } catch (e) { return {}; } };
   const wear = load(), save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, wear: wear })); } catch (e) {} };
   const Cos = () => window.BackRoomCosmetics || null, Wal = () => window.BackRoomWallet || null;
   const selling = (it) => { const C = Cos(); return !!(PUBLIC && C && C.on() && C.BACKEND[it.game] && C.BACKEND[it.game].live); };
-  const owned = (it) => { const C = Cos(); return !!(C && C.on() && C.owned().items.indexOf(it.id) >= 0); };
+  const owned = (it) => { const C = Cos(); return !!(C && C.on() && (window.GameShop && GameShop.OPEN && GameShop.can(it.id) || C.owned().items.indexOf(it.id) >= 0)); };   // (GameShop.can: just won in the shop, while the wallet here is still catching up)
   const mine = (it) => !PUBLIC || (it.earn ? L.earned(it) : owned(it));      // (shut: a captain tries anything)
   const worn = (slot) => { const it = L.byId[wear[slot]]; return it && it.slot === slot ? it : null; };
   /* what is drawn: what is worn and yours, with whatever is being looked at on this screen over it */
@@ -35,8 +36,9 @@
   let shopP = null; const js = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   function shop() { return shopP || (shopP = (Cos() ? Promise.resolve() : js('../cosmetics.js')).then(() => (Wal() ? 0 : js('../wallet.js'))).then(() => js('../shop/catalog/ironveil.js')).then(() => (MO.mp ? js('../shop/catalog/warzone.js') : 0)).then(() => { K.apply(); draw(); K.onWear(); }, () => { shopP = null; })); }
   const inShop = (it) => { const C = Cos(); return C && (C.GAME_ITEMS_BY_ID[it.id] || C.SOON_BY_ID[it.id]) || null; };
-  const price = (it) => { const C = Cos(), W = Wal(), q = C && inShop(it); return q && W ? W.format(C.itemPrice(q)) : ''; };
-  ['backroom:cosmetics', 'backroom:wallet', 'backroom:prices'].forEach((e) => document.addEventListener(e, () => { if (busy) return; K.apply(); draw(); }));
+  const odds = (it) => { const C = Cos(); return C && inShop(it) ? C.odds(it.id) : null; };
+  ['backroom:cosmetics', 'backroom:wallet', 'backroom:prices'].forEach((e) => document.addEventListener(e, () => { K.apply(); draw(); }));
+  document.addEventListener('gameshop:wear', (e) => { const it = e.detail && L.byId[e.detail.id]; if (!it) return; e.preventDefault(); wear[it.slot] = it.id; save(); K.apply(); draw(); K.onWear(); });
 
   /* ---------------------------------------------------------------- the screen */
   const css = document.createElement('style'); css.textContent = `
@@ -74,16 +76,16 @@
   const backB = btn('btn', T('Back'), () => close()); backB.id = 'lk-back'; Q('.lk-side').appendChild(backB);
   MO.menu.screens.push('locker'); MO.menu.MAIN.locker = 'lk-back';
 
-  function open(where, it) { if (!may) return; from = where; confirm = null; msg = ''; if (it) { tab = it.slot; sel = it; } else sel = worn(tab) || L.of(tab)[0]; seen = true; stage.enter(); MO.menu.show('locker'); K.apply(); draw(); shop(); }
-  function close() { sel = null; confirm = null; stage.leave(); K.apply(); MO.menu.show(from); if (K.onClose) K.onClose(); }
+  function open(where, it) { if (!may) return; from = where; if (it) { tab = it.slot; sel = it; } else sel = worn(tab) || L.of(tab)[0]; seen = true; stage.enter(); MO.menu.show('locker'); K.apply(); draw(); shop(); }
+  function close() { sel = null; stage.leave(); K.apply(); MO.menu.show(from); if (K.onClose) K.onClose(); }
   K.open = open; K.close = close;
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && MO.screen === 'locker') { e.preventDefault(); e.stopPropagation(); if (confirm) { confirm = null; draw(); } else close(); } }, true);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && MO.screen === 'locker') { e.preventDefault(); e.stopPropagation(); close(); } }, true);
 
   const swatch = {}; const pic = (it) => { const c = swatch[it.id] || (swatch[it.id] = L.swatch(it)); return c; };
   function draw() { if (MO.screen !== 'locker') return; const act = document.activeElement, keep = act && act.dataset && act.dataset.k;
-    const tabs = Q('.lk-tabs'); tabs.textContent = ''; L.SLOTS.forEach((s) => { const b = btn('', T(s[1]), () => { tab = s[0]; sel = worn(tab) || L.of(tab)[0]; confirm = null; msg = ''; stage.look(); K.apply(); draw(); Q('.lk-list').scrollTop = 0; }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(tab === s[0])); b.dataset.k = 't' + s[0]; tabs.appendChild(b); });
+    const tabs = Q('.lk-tabs'); tabs.textContent = ''; L.SLOTS.forEach((s) => { const b = btn('', T(s[1]), () => { tab = s[0]; sel = worn(tab) || L.of(tab)[0]; stage.look(); K.apply(); draw(); Q('.lk-list').scrollTop = 0; }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(tab === s[0])); b.dataset.k = 't' + s[0]; tabs.appendChild(b); });
     const list = Q('.lk-list'), top = list.scrollTop; list.textContent = '';
-    L.of(tab).forEach((it) => { const b = btn('lk-it lk-t-' + it.slot + (sel === it ? ' sel' : '') + (worn(tab) === it && mine(it) ? ' on' : '') + (it.earn && !L.earned(it) ? ' lock' : ''), undefined, () => { sel = it; confirm = null; msg = ''; stage.look(); K.apply(); draw(); });
+    L.of(tab).forEach((it) => { const b = btn('lk-it lk-t-' + it.slot + (sel === it ? ' sel' : '') + (worn(tab) === it && mine(it) ? ' on' : '') + (it.earn && !L.earned(it) ? ' lock' : ''), undefined, () => { sel = it; stage.look(); K.apply(); draw(); });
       b.style.setProperty('--rc', RC[it.rarity]); b.dataset.k = it.id; b.appendChild(pic(it)); b.appendChild(el('b', '', T(it.name))); b.setAttribute('aria-pressed', String(sel === it)); list.appendChild(b); }); list.scrollTop = top;
     const guns = Q('.lk-guns'), G = MO.weapon.models(); guns.textContent = ''; if (G.length > 1 && (tab === 'camo' || tab === 'charm')) G.forEach((m, i) => { const b = btn('', MO.TUNE.guns[m.id].name, () => { stage.gun = i; draw(); }); b.setAttribute('aria-pressed', String(stage.gun === i)); b.dataset.k = 'g' + i; guns.appendChild(b); });
     if (tab === 'outfit') ['Your side', 'Their side'].forEach((n, i) => { const b = btn('', T(n), () => { stage.side = i; draw(); }); b.setAttribute('aria-pressed', String((stage.side || 0) === i)); b.dataset.k = 'g' + i; guns.appendChild(b); });
@@ -92,23 +94,14 @@
   function card() { const box = Q('.lk-card'), it = sel; box.textContent = ''; if (!it) return; box.style.setProperty('--rc', RC[it.rarity]);
     const tx = el('div', 'lk-txt'), go = el('div', 'lk-go'), p = (cls, s) => tx.appendChild(el('p', cls, s)), sell = !it.earn && selling(it), on = worn(it.slot) === it && mine(it);
     p('r', T(RN[it.rarity])); tx.appendChild(el('h3', '', T(it.name)));
-    if (confirm === it) {      // the second step: what, how much, what you have
-      const W = Wal(), cost = Cos().itemPrice(inShop(it)), can = (W.unlimited && W.unlimited()) || W.balance() >= cost;
-      p('m', T('{n} for {p}.', { n: T(it.name), p: price(it) })); p('', T('You have {b}.', { b: W.format() }) + (can ? '' : ' ' + T('That is not enough yet.')));
-      if (can) go.appendChild(btn('btn', busy ? T('Buying') : T('Buy'), () => buy(it))); else go.appendChild(btn('btn', T('Open the shop'), () => { location.href = '/e63334287a3deaa3/shop/'; }));
-      go.appendChild(btn('btn', T('Cancel'), () => { confirm = null; draw(); })); if (busy) go.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-    } else {
-      p('', T(it.desc)); const pr = it.earn ? L.progress(it) : null;
+      p('', T(it.desc)); const pr = it.earn ? L.progress(it) : null, od = sell ? odds(it) : null;
       if (it.earn) p('m', T(it.how) + ' ' + (L.earned(it) ? T('Done.') : pr[0] + ' / ' + pr[1]));
-      else if (!owned(it) && price(it)) p('m', price(it) + (sell ? '' : '. ' + T('Not on sale yet.')));
-      if (MO.mp && it.game === 'ironveil') p('', T('Only you see this one.')); if (msg) p('m', msg);
+      else if (!owned(it) && (od || !sell)) p('m', od ? T('{p}% chance in {drop}, {n} to open.', { p: od.pct, drop: od.name, n: Wal() ? Wal().format(od.price) : '' }) : T('Not on sale yet.'));
+      if (MO.mp && it.game === 'ironveil') p('', T('Only you see this one.'));
       if (on) go.appendChild(btn('btn', T('Take off'), () => { delete wear[it.slot]; save(); K.apply(); draw(); if (K.onWear) K.onWear(); }));
       else if (mine(it)) go.appendChild(btn('btn go', T('Wear'), () => { wear[it.slot] = it.id; save(); K.apply(); draw(); if (K.onWear) K.onWear(); }));
-      else if (sell) go.appendChild(btn('btn', T('Buy') + ' \u00b7 ' + price(it), () => { confirm = it; msg = ''; draw(); }));
-    }
+      else if (sell && window.GameShop && GameShop.on()) go.appendChild(btn('btn', T('Open the shop'), () => GameShop.open('game', it.game)));
     box.appendChild(tx); if (go.firstChild) box.appendChild(go); go.querySelectorAll('button').forEach((b, i) => { b.dataset.k = 'a' + i; }); }
-  function buy(it) { if (busy) return; busy = true; card(); const done = (r) => { busy = false; confirm = null; if (r && r.ok) { wear[it.slot] = it.id; save(); msg = T('It is yours, and you are wearing it.'); } else msg = T(r && r.reason === 'funds' ? 'You do not have enough emeralds.' : 'That did not go through. Nothing was taken.'); K.apply(); draw(); if (K.onWear) K.onWear(); };
-    let r; try { r = Cos().buy('item:' + it.id); } catch (e) { r = null; } if (r && r.then) r.then(done, () => done(null)); else done(r); }
 
   /* ---------------------------------------------------------------- the stage: the real gun and hands (or, in Warzone, the real soldier), drawn by
      the gun's own camera with the world left out, under lights that do not depend on the mission outside */

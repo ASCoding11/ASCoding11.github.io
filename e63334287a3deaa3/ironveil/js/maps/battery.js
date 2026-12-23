@@ -351,7 +351,7 @@
   MO.missions.register({
     id: 'battery', num: 5, seed: 9634, title: 'The Battery', place: 'Normandy, 9 June 1944', stamp: 'Normandy, France. 9 June 1944, 03:10',
     line: 'Four big guns in the dunes are still shelling the beach. A charge on each breech, then the flare from the post on the point so the ships know.',
-    mood: 'clear', edge: 92, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
+    mood: 'sea', edge: 92, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
     views: [[-30, 1.7, -2, 20, 3, 18], [40, 1.6, 18.5, -20, 1.6, 18.5], [80, 6, 14, 40, 2, 40]],
     paint: paint, flow: [0.05, -0.12], sea: SEA + 2, backdropSkip: (x, z) => z > 40, exitLabel: 'Boat', exitTitle: 'Get down to the boat on the beach', exitHold: true, par: [600, 900],
     via: [[SAP.x, -12], [SAP.x, 1.5], [-66.5, 5.5], [-66, 15], [0, 18.5], [62, 19], [66, 12]],
@@ -434,7 +434,7 @@
       L.exit = { x: BOAT.x, z: BOAT.z };
       // ammunition: a stack in the crew room, another on the post's roof (see SUP)
       for (const s of SUP) for (let k = 0; k < 2; k++) b.box('paint_olive', 0.5, 0.26, 0.3, s.x + k * 0.06, s.y + 0.13 + k * 0.26, s.z, { ch: 0.02, ry: k * 0.2 });
-      L.targets = CX.map((c, i) => ({ id: 'G' + (i + 1), label: 'Gun ' + (i + 1), kind: 'coastGun', x: c, z: GUN_Z, reach: 2.6, fuse: 14, big: 1.6, cp: { x: c, z: G0 + 1.5, yaw: -PI / 2 } }));
+      L.targets = CX.map((c, i) => ({ id: 'G' + (i + 1), label: 'Gun ' + (i + 1), kind: 'coastGun', later: (M) => phase(M.state_()) < 2, x: c, z: GUN_Z, reach: 2.6, fuse: 14, big: 1.6, cp: { x: c, z: G0 + 1.5, yaw: -PI / 2 } }));
       // the flare pistol on the post's roof: there to be fired once the four guns are done (counted with them, see objective)
       L.targets.push({ id: 'F', label: 'Flare', kind: 'flareBox', x: 71.2, z: 23.0, y0: OP.top, my: OP.top + 1.3, ry: PI, instant: true, reach: 2.2, verb: 'Hold to fire the flare', foot: { x: 75.5, z: 21.5 },      // (foot: where its stair starts)
        
@@ -536,8 +536,8 @@
       if (ph <= 1 && p.x > GX0 + 1 && p.x < GX1 && p.z > G0 && p.z < G1) { st.phase = 'gal'; standDown(['out'], 25, true); spawnPart(st, 'cas'); const w = p.x < 0; M.checkpoint({ x: w ? GX0 + 2 : GX1 - 4, z: 18.5, yaw: w ? -PI / 2 : PI / 2 }); M.objective();
         M.say(WHO, 'The gallery runs under the whole battery, with a branch to the back of each gun. One charge on every breech.', 5.5); }
       // --- seen before the guns go: the alarm, and everyone near comes
-      if (!st.alarm && ph <= 2 && EN.onYou > 0) { st.alarm = true; A.play('alarm', { x: -20, y: 6, z: 12, vol: 0.8 }); MO.hud.wave(MO.T('Reinforcements')); EN.shout(p.x, p.z, 70, p.x, p.z);
-        EN.wave(2, 1, ph <= 1 ? [G_ROAD, G_ROAD2, G_WEST] : [G_GW, G_GE]); M.say(WHO, 'They have seen us. The whole battery is awake now: keep moving.', 4); }
+      if (!st.alarm && ph <= 2 && EN.onYou > 0) { st.alarm = true; A.play('alarm', { x: -20, y: 6, z: 12, vol: 0.8 }); EN.shout(p.x, p.z, 70, p.x, p.z);
+        { const g = ph <= 1 ? [G_ROAD, G_ROAD2, G_WEST] : [G_GW, G_GE]; EN.fetch(g, () => EN.wave(2, 1, g)); } M.say(WHO, 'They have seen us. The whole battery is awake now: keep moving.', 4); }
       // --- ammunition (the crew room, the post's roof)
       for (const s of SUP) if (ph >= s.ph[0] && ph <= s.ph[1] && Math.hypot(s.x - p.x, s.z - p.z) < 1.7 && Math.abs(p.y - s.y) < 1 && MO.weapon.restock()) { MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
       // --- the hold: three counter-attacks while the ships find the range, then down to the boat

@@ -5,6 +5,7 @@
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/melon-merge/es.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open Styles while they are not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="melon-merge" data-name="Melon Merge" data-items="mm-fruit mm-wall mm-pop" data-locker="#stylesStart" data-gate="styles"></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Melon Merge</title>
@@ -1409,7 +1410,7 @@ function drawHud(t){
     label('SCORE',14,y0+hh*.2,11,'rgba(255,246,234,.5)','left');
     big(scoreStr,14,y0+hh*.58,fs,'#fff6ea','left');
     // (Spanish: the SCORE label is wider than a short score, so BEST moves over to clear it; English is unchanged)
-    const sw=Math.max(ctx.measureText(scoreStr).width,T('SCORE')==='SCORE'?0:(ctx.font=fontU(11),ctx.measureText(T('SCORE')).width));
+    const sw=Math.max(ctx.measureText(scoreStr).width,(ctx.font=fontU(11),ctx.measureText(T('SCORE')).width)); // the wider of the number and its label, so a one-digit score doesn't put BEST over SCORE
     label('BEST',sw+28,y0+hh*.2,11,'rgba(255,246,234,.45)','left');
     big(bestStr,sw+28,y0+hh*.6,Math.round(fs*.6),'#ffd166','left');
     const nr=HG.nr,nx=HG.nx,ny=HG.ny;

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While GB_PREVIEW is true the game is a private preview: it runs only in a browser that holds the preview
+   flag (sessionStorage or localStorage 'groundbreaker:preview' = '1', set by the Groundbreaker card on the admin page), or on
+   localhost. Without the flag the page says "Not available yet" and loads none of the game's scripts. Set it to false to
+   open the game to everyone. This is page-only gating, like the site's other hidden features: anyone who reads the source
+   can set the flag. It is not security. */
+window.GB_PREVIEW = true;
+(function () {
+  if (!window.GB_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('groundbreaker:preview') === '1' || localStorage.getItem('groundbreaker:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('groundbreaker:preview', '1'); } catch (e) {} return; }
+  window.GB_LOCKED = true;
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
+<title>Groundbreaker</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1b1426">
+<script>if (!window.GB_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Hepta+Slab:wght@500;700;800&display=swap"><link rel="stylesheet" href="game.css">');</script>
+</head>
+<body>
+<div id="app" data-noi18n>
+  <canvas id="view" tabindex="0" aria-label="Groundbreaker"></canvas>
+  <div id="fade"></div>
+  <div id="hud"></div>
+  <div id="touch"></div>
+  <div id="screens"></div>
+  <div id="load" class="on"><small></small><b>Groundbreaker</b><u><i></i></u></div>
+</div>
+<div id="locked" style="display:none;position:fixed;inset:0;z-index:99;background:#1b1426;color:#fff4dc;font:17px/1.5 system-ui,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px">
+  <div><p style="font-size:26px;font-weight:700;margin:0 0 10px">Not available yet</p><p style="margin:0 0 18px;opacity:.75">This game is still being made.</p><a href="/e63334287a3deaa3/" style="color:#ffb52e">Back to the Back Room</a></div>
+</div>
+<script>
+if (window.GB_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
+else {
+  /* Load order matters: three.js, the shared slow-computer helper, then one file per system (see DESIGN.md), the levels, and boot.js. */
+  ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', '../autores.js'].concat(
+    ['core', 'ink', 'render', 'world', 'input', 'anim', 'rag', 'poses', 'chars', 'fx', 'cam', 'combat', 'bits', 'city', 'town', 'hero', 'foe', 'water', 'map', 'use', 'audio', 'hud', 'lines', 'story', 'stage', 'abacus', 'chapter', 'main', 'menu', 'es', 'touch', 'levels/yard', 'levels/c1', 'levels/c2', 'levels/c3', 'levels/c4', 'levels/c5', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
+  ).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
+}
+</script>
+</body>
+</html>

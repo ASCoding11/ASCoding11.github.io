@@ -779,7 +779,7 @@
     g.lately = (now - (g.latelyT || -9) < 1 ? g.lately : 0) + amt; g.latelyT = now;
     if (info.explosion || info.car || (info.melee && info.force > 2)) {
       g.blow = null; g.actor.strikeAt = null; release(g); g.actor._vel = new T.Vector3();
-      RP.Rag.start(g.actor, info.dir ? info.dir.clone().multiplyScalar(info.force || 3).setY(info.explosion ? 3.5 : 1.2) : new T.Vector3(0, 1, 0), info.point); g.down = true; g.downT = 2 + Math.random() * 0.9; g.act = null; g.path = null; g.crouch = 0;
+      RP.Rag.start(g.actor, info.dir ? info.dir.clone().multiplyScalar(info.force || 3).setY(info.explosion ? 3.5 : 1.2) : new T.Vector3(0, 1, 0), info.point); g.down = true; g.downT = 2 + Math.random() * 0.9; g.act = null; g.path = null; g.crouch = 0; RP.emit('guardFloored', g, info);
     } else if (info.melee) {
       var mv = his && p.melee ? p.melee.move : '', long = { jab: 0.3, cross: 0.38 }[mv] || 0.62;
       g.blow = null; g.actor.strikeAt = null; g.stagger = Math.max(g.stagger, long * (g.openT > 0 ? 1.4 : 1)); g.actor.playFull(long > 0.5 ? 'stagger' : mv === 'jab' ? 'hitHead' : 'hit', { fade: 0.05, speed: long > 0.5 ? 1.35 : 1.25 });

@@ -130,7 +130,7 @@
   MO.missions.register({
     id: 'crossroads', num: 6, seed: 7311, title: 'The Crossroads', place: 'Normandy, 11 June 1944', stamp: 'Les Quatre-Chemins, Normandy. 11 June 1944, 05:40',
     line: 'Hold the village where four roads meet until the relief column comes. Their armour will come too: a charge on the engine deck stops a tank.',
-    mood: 'dawn', far: 0, edge: 74, guns: [0, 1],
+    mood: 'grey', far: 0, edge: 74, guns: [0, 1],
     views: [[-1, 2.0, 5, 1, 1.6, 40], [-15, 2.4, -25, -34, 1.2, -30], [12, 1.9, 22, 34, 1.6, 36]],
     paint: paint, par: [540, 780],
     exitLabel: 'Relief column', exitTitle: 'Meet the relief column on the north road',

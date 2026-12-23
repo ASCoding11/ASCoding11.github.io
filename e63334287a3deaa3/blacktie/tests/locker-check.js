@@ -17,6 +17,7 @@ async function page(b, query, o = {}) {
   p.on('pageerror', e => ok(false, 'page error', e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) ok(false, 'console error', m.text().slice(0, 400)); }); p.on('request', q => p.asked.push(q.url()));
   await p.route(u => !u.href.startsWith(base), r => r.abort());
   if (o.save) await c.addInitScript(s => { if (!localStorage.getItem('blacktie:locker')) localStorage.setItem('blacktie:locker', s); }, o.save);
+  if (o.open) await c.addInitScript(() => { window.__gameshopOpen = true; });
   if (o.live) await p.route('**/shop/catalog/blacktie.js', async r => { const a = await r.fetch(), t = await a.text(); r.fulfill({ response: a, body: t.replace("bench: 'usd',", "bench: 'usd', live: true,") }); });
   await p.goto(base + G + '?test' + query); await p.waitForFunction('window.__ready', null, { timeout: 90000 }); await p.waitForTimeout(500); return p;
 }
@@ -90,30 +91,36 @@ const PARTS = {
     }
   },
   async shop(b) {
-    const p = await page(b, '&cosmetics=1', { w: 1000, h: 640, live: true });
-    await p.waitForFunction(() => document.getElementById('btnLocker'), null, { timeout: 20000 });
+    const p = await page(b, '&cosmetics=1', { w: 1000, h: 640, live: true, open: true }), info = () => p.evaluate(() => document.querySelector('.lk-info').innerText.replace(/\s+/g, ' '));
+    await p.waitForFunction(() => document.getElementById('btnLocker'), null, { timeout: 90000 });
     ok(await p.evaluate(() => { RP.Locker.kit.wear('suit', 3); return RP.Locker.kit.wire() === '' && !RP.Locker.kit.owns(RP.Locker.kit.items.suit[2]); }), 'a look that isn’t owned can’t be worn');
     await p.evaluate(() => { document.getElementById('btnLocker').click(); RP.Locker.kit.pick('suit', 3); });
-    ok(/emerald/.test(await p.evaluate(() => document.querySelector('.lk-info').innerText)), 'the price is in emeralds');
-    const start = await p.evaluate(() => { const W = BackRoomWallet; return { bal: W.balance(), buy: !!document.getElementById('lockerBuy'), keys: Object.keys(W) }; });
-    if (!start.buy) { ok(/You need/.test(await p.evaluate(() => document.querySelector('.lk-info').innerText)), 'too few emeralds: says how many more'); await p.evaluate(() => { localStorage.setItem('wallet:v1', JSON.stringify({ v: 1, base: 2000, pend: 0 })); }); await p.reload(); await p.waitForFunction(() => window.__ready && document.getElementById('btnLocker'), null, { timeout: 90000 }); await p.evaluate(() => document.getElementById('btnLocker').click()); await p.evaluate(() => RP.Locker.kit.pick('suit', 3)); }
-    const bal = await p.evaluate(() => BackRoomWallet.balance());
-    await p.click('#lockerBuy'); ok(await p.evaluate(() => document.getElementById('lockerYes').disabled), 'the yes is off at first, so a double tap can’t buy'); ok(await p.evaluate(() => BackRoomWallet.balance()) === bal, 'one tap spends nothing');
-    await p.click('#lockerNo'); ok(await p.evaluate(() => !!document.getElementById('lockerBuy')) && await p.evaluate(() => BackRoomWallet.balance()) === bal, '“Not now” spends nothing');
-    await p.click('#lockerBuy'); await p.waitForTimeout(700); await p.click('#lockerYes'); await p.waitForTimeout(700);
-    const a = await p.evaluate(() => ({ bal: BackRoomWallet.balance(), wire: RP.Locker.kit.wire(), txt: document.querySelector('.lk-info').innerText }));
-    ok(a.wire === 's3' && a.bal < bal, 'buying takes the price and puts it on', a);
-    // the price can be pressed on short windows too, upright and sideways (nothing lies over it)
+    ok(/\d% chance in .+ emeralds? .*to open/.test(await info()), 'a look not won says its chance, its drop and what a drop costs', await info());
+    ok(await p.evaluate(() => { document.getElementById('lockerShop').click(); const o = GameShop.isOpen(), f = document.querySelector('#gameShop iframe').src; GameShop.close(); return o && /shop\/\?in=blacktie/.test(f) && RP.Locker.kit.wire() === ''; }), 'its button opens this game’s shop, and nothing is sold here');
+    // won: the shop's "Wear it" puts it on
+    const id = await p.evaluate(() => RP.Locker.kit.items.suit[2].id);
+    await p.route('https://ascoding11.com/api/owned*', r => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ players: { winner1: [id] } }) }));
+    await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(id => GameShop.can(id), id, { timeout: 10000 });
+    await p.evaluate(id => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id }, cancelable: true })), id);
+    ok(await p.evaluate(() => RP.Locker.kit.wire()) === 's3', 'a look just won is put on from the shop', await p.evaluate(() => RP.Locker.kit.wire()));
+    // the button can be pressed on short windows too, upright and sideways (nothing lies over it)
     for (const [w, h] of [[640, 360], [568, 320], [640, 420], [390, 640], [360, 470]]) {
       await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => RP.Locker.kit.pick('suit', 9)); await p.waitForTimeout(150);
-      const hit = () => p.evaluate(() => { const b = document.getElementById('lockerBuy') || document.getElementById('lockerYes'); b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); });
-      ok(await hit(), `${w}x${h}: the price can be pressed`); await p.evaluate(() => document.getElementById('lockerBuy').click()); await p.waitForTimeout(550); ok(await hit(), `${w}x${h}: and so can the yes`); await p.evaluate(() => document.getElementById('lockerNo').click());
+      ok(await p.evaluate(() => { const b = document.getElementById('lockerShop'); b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), `${w}x${h}: the way to the shop can be pressed`);
     }
     await p.setViewportSize({ width: 1000, height: 640 });
-    await p.evaluate(() => RP.Locker.kit.pick('car', 61)); ok(/To earn it/.test(await p.evaluate(() => document.querySelector('.lk-info').innerText)) && !(await p.$('#lockerBuy')), 'an earned look has no price');
+    await p.evaluate(() => RP.Locker.kit.pick('car', 61)); ok(/To earn it/.test(await p.evaluate(() => document.querySelector('.lk-info').innerText)) && !(await p.$('#lockerShop')), 'an earned look is in no drop');
     ok(await p.evaluate(() => { RP.Locker.kit.wear('car', 61); return RP.Locker.kit.wire() === 's3'; }), 'an unearned look can’t be worn');
-    await p.reload(); await p.waitForFunction('window.__ready', null, { timeout: 90000 }); await p.waitForFunction(() => RP.Locker.kit.wire() === 's3', null, { timeout: 15000 }).catch(() => {});
+    await p.reload(); await p.waitForFunction('window.__ready && window.__captains', null, { timeout: 90000 }); await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(() => RP.Locker.kit.wire() === 's3', null, { timeout: 15000 }).catch(() => {});
     ok(await p.evaluate(() => RP.Locker.kit.wire()) === 's3', 'still worn after a reload');
+    // the six for extra goals and medals: in no drop, told how, given when earned, kept and worn after a reload
+    const SIX = [['suit', 63], ['suit', 64], ['finish', 63], ['shades', 63], ['car', 63], ['car', 64]], six = () => p.evaluate(l => { const K = RP.Locker.kit; if (!K.isOpen()) document.getElementById('btnLocker').click(); return l.map(([s, n]) => { K.pick(s, n); const it = K.items[s].find(i => i && i.no === n), C = window.BackRoomCosmetics; return { owns: K.owns(it), told: document.querySelector('.lk-info').innerText.includes('To earn it: ' + it.how), shop: !!document.getElementById('lockerShop'), odds: !!(C && C.odds && C.odds(it.id)), name: it.name }; }); }, SIX);
+    const LISTS = ['e63334287a3deaa3/shop/catalog/blacktie.js', 'functions/_catalog.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join();
+    let q = await six(); ok(q.every(x => !x.owns && x.told && !x.shop && !x.odds && !LISTS.includes(x.name)), 'the six: how to earn them, and no way to win them', q);
+    await p.evaluate(() => localStorage.setItem('blacktie:save', JSON.stringify({ v: 1, done: { 'job-sprint': { done: true, best: 30 }, 'job-high': { done: true, best: 50 }, 'job-launch': { done: true, best: 55 } }, goals: Object.fromEntries(Object.entries(RP.Goals.list).map(([k, l]) => [k, l.map(g => g.id)])) })));
+    const back = async () => { await p.reload({ timeout: 120000 }); await p.waitForFunction('window.__ready && window.__captains', null, { timeout: 90000 }); await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction(() => document.getElementById('btnLocker'), null, { timeout: 90000 }); };
+    await back(); q = await six(); ok(q.every(x => x.owns), 'the six are given once earned', q);
+    for (const w of ['s63f63g63c63', 's64f63g63c64']) { await p.evaluate(w => { const K = RP.Locker.kit, o = K.parse(w); Object.keys(o).forEach(s => K.wear(s, o[s])); }, w); ok(await p.evaluate(() => RP.Locker.kit.wire()) === w, w + ' can be worn'); await back(); await p.waitForFunction(w => RP.Locker.kit.wire() === w, w, { timeout: 15000 }).catch(() => {}); ok(await p.evaluate(() => RP.Locker.kit.wire()) === w, w + ' still worn after a reload'); }
   }
 };
 (async () => {

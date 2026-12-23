@@ -121,7 +121,8 @@ const LISTS=[BANNERS,LANTERNS,FLAMES,BURSTS],SLOTS=['banner','lantern','flame','
 const norm=k=>LISTS.map((L,i)=>{const n=+k[i]|0;return n>0&&n<=L.length?n:0});
 let kit=norm(String(A.store.get('wardrobe','')||'').split('.'));
 function save(){A.store.set('wardrobe',kit.join('.'))}
-function mine(){return A.wardOn()?kit:null}
+const can=(i,n)=>!window.GameShop||GameShop.has(SLOTS[i],n),worn=()=>kit.map((n,i)=>can(i,n)?n:0);   // while the shop is open, only what this player has won (../gameshop.js)
+function mine(){return A.wardOn()?worn():null}
 function wire(){const k=mine();return k&&(k[0]||k[3])?k[0]+'.'+k[3]:''}
 function parse(raw){if(typeof raw!=='string'||!/^\d{1,3}\.\d{1,3}$/.test(raw))return null;const p=raw.split('.').map(Number);const w=[p[0]<=BANNERS.length?p[0]:0,0,0,p[1]<=BURSTS.length?p[1]:0];return w[0]||w[3]?w:null}
 
@@ -207,7 +208,7 @@ function build_(){
   if(built)return;built=true;
   const sec=document.createElement('div');sec.id='wd';sec.className='ov dim';sec.hidden=true;
   sec.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-labelledby="wdTitle"><div class="wd-head"><h2 id="wdTitle">Wardrobe</h2><button class="big" id="wdDone" type="button" style="height:42px">Done</button></div>'+
-    '<p class="wd-sub">Captains only for now. Everything is free to wear, and only changes how things look.</p>'+
+    '<p class="wd-sub gs-cap">Captains only for now. Everything is free to wear, and only changes how things look.</p>'+
     '<div class="seg wd-tabs" id="wdTabs" role="group" aria-label="Wardrobe sections">'+TABS.map((t,i)=>'<button type="button" data-t="'+i+'">'+t[0]+'</button>').join('')+'</div>'+
     '<p class="wd-note" id="wdNote"></p><div class="wd-grid" id="wdGrid"></div></div>';
   document.body.appendChild(sec);
@@ -219,7 +220,7 @@ function fill(){
   for(const b of $('wdTabs').children)b.classList.toggle('on',+b.dataset.t===tab);
   $('wdNote').textContent=TABS[tab][1];
   const L=LISTS[tab],g=$('wdGrid');g.innerHTML='';
-  for(let n=0;n<=L.length;n++){const b=document.createElement('button');b.type='button';b.dataset.n=n;if(kit[tab]===n)b.className='on';b.setAttribute('aria-pressed',String(kit[tab]===n));b.appendChild(tile(tab,n));
+  for(let n=0;n<=L.length;n++){if(!can(tab,n))continue;const b=document.createElement('button');b.type='button';b.dataset.n=n;const on=worn()[tab]===n;if(on)b.className='on';b.setAttribute('aria-pressed',String(on));b.appendChild(tile(tab,n));
     const sp=document.createElement('span');sp.textContent=n?L[n-1][0]:NONE[tab];b.appendChild(sp);
     if(n){const em=document.createElement('em');em.className='r-'+L[n-1][1];em.textContent=L[n-1][1][0].toUpperCase()+L[n-1][1].slice(1);b.appendChild(em)}
     b.onclick=()=>{kit[tab]=n;save();fill();A.changed()};g.appendChild(b)}

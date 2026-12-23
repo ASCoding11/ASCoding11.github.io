@@ -6,7 +6,7 @@
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8123', LV = +process.argv[2] || 3, N = +process.argv[3] || 12;
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1280, height: 800 } }); p.on('pageerror', e => console.log('ERR', e.message));
-  await p.addInitScript(() => { delete Element.prototype.requestPointerLock; window.requestAnimationFrame = () => 0; }); await p.goto(BASE + '/e63334287a3deaa3/wet-paint/'); await p.waitForFunction(() => window.WP && WP.museum, null, { timeout: 45000 });
+  await p.addInitScript(() => { delete Element.prototype.requestPointerLock; window.requestAnimationFrame = () => 0; }); await p.goto(BASE + '/e63334287a3deaa3/wet-paint/'); await p.waitForFunction(() => window.WP && WP.museum, null, { polling: 100, timeout: 45000 });
   const r = await p.evaluate(async ({ LV, N }) => {
     AutoRes.off(); const J = WP.museum.job, E = WP.easel, ids = J.fit.map(q => q.id).filter((q, i, a) => i % Math.max(1, Math.floor(a.length / N)) === 0).slice(0, N), out = {}, el = document.getElementById('ePaint'), pots = E.pots ? E.pots(LV - 1) : 6; let sd = 1;
     const rnd = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, bell = () => (rnd() + rnd() + rnd() - 1.5) * 1.2;

@@ -5,7 +5,7 @@
   BackRoomLang.add({
     // menu
     "Rocket-powered car soccer. Drive, jump, flip and fly to knock a giant ball into the other team's net.": 'Fútbol con autos a cohete. Maneja, salta, haz piruetas y vuela para meter una pelota gigante en el arco rival.',
-    'Quick match': 'Partida rápida', 'Play in room': 'Jugar en la sala', 'room code': 'código de sala', 'Practice vs bots': 'Práctica contra bots',
+    'Quick match': 'Partida rápida', 'Play in room': 'Jugar en la sala', 'room code': 'código de sala', 'code': 'código', 'Practice vs bots': 'Práctica contra bots',
     'Teams': 'Equipos', 'Bots fill in': 'Completar con bots', 'No bots': 'Sin bots', 'No bots in party games': 'Sin bots en partidas de grupo', 'Free play': 'Juego libre', 'Rookie': 'Novato', 'Pro': 'Pro', 'All-Star': 'Estrella',
     'Your car': 'Tu auto', 'Car body': 'Carrocería', 'Team colours': 'Colores del equipo', 'Accent colour': 'Color de detalle', 'Blue · Orange': 'Azul · Naranja',
     "Your car takes your team's colour in a match. Every body has the same hitbox.": 'En un partido tu auto lleva el color de tu equipo. Todas las carrocerías tienen la misma hitbox.',
@@ -55,7 +55,7 @@
     'Little Chef Hat': 'Gorrito de chef', 'Royal Crown': 'Corona real', 'American Football': 'Balón de fútbol americano', 'Bowling Pin': 'Bolo', 'Satellite Dish': 'Antena parabólica',
     'No decal: plain team paint.': 'Sin calcomanía: el color del equipo, liso.', 'No trail: the usual boost flame.': 'Sin estela: la llama de turbo de siempre.',
     'No goal explosion: the usual fireball.': 'Sin explosión de gol: la bola de fuego de siempre.', 'No topper.': 'Sin adorno.', 'No hat.': 'Sin sombrero.',
-    'The usual wheels.': 'Las ruedas de siempre.', 'The usual engine sound.': 'El sonido de motor de siempre.', 'is not in your locker yet.': 'todavía no está en tu casillero.', 'Shop': 'Tienda',
+    'The usual wheels.': 'Las ruedas de siempre.', 'The usual engine sound.': 'El sonido de motor de siempre.', 'is not in your locker yet.': 'todavía no está en tu casillero.', '{p}% chance in {drop}.': '{p} % de probabilidad en {drop}.', 'Open the shop': 'Abrir la tienda',
     // match
     'OVERTIME': 'TIEMPO EXTRA', 'Time!': '¡Tiempo!', 'The match ends when the ball lands': 'El partido termina cuando la pelota toca el suelo',
     'At the buzzer': 'Sobre la bocina', 'assist {n}': 'asistencia de {n}', '{n} scored for {t}': '{n} anotó para {t}', 'Own goal for {t}': 'Gol en contra para {t}',

@@ -6,6 +6,7 @@
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the Wardrobe while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="turbo-trail" data-name="Turbo Trail" data-items="tr-outfit tr-cheer" data-locker="#wrBtn" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Turbo Trail</title>
 <meta name="robots" content="index,follow">
@@ -1588,7 +1589,9 @@ function signTex(text,bg,fg,accent){
   const c=cvs(512,112,(g,w,h)=>{g.fillStyle=bg;g.beginPath();g.roundRect?g.roundRect(4,4,w-8,h-8,24):g.rect(4,4,w-8,h-8);g.fill();
     if(accent){g.save();g.clip();g.fillStyle=accent;g.fillRect(0,0,30,h);g.restore()}
     g.lineWidth=6;g.strokeStyle='#141331';g.stroke();
-    g.fillStyle=fg;g.font='46px Bungee, "Arial Black", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2+(accent?10:0),h/2+3)});
+    g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+    let fs=46;const F=()=>{g.font=fs+'px Bungee, "Arial Black", sans-serif'};F();while(fs>20&&g.measureText(text).width>w-(accent?82:52)){fs-=2;F()}   // a long level name fits inside the frame
+    g.fillText(text,w/2+(accent?12:0),h/2+3)});
   const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;
 }
 const isDyn=p=>!!(p.move||p.timed||p.crumble);
@@ -2190,7 +2193,7 @@ const Net={
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     const m0=$('netMsg').textContent,slow=setTimeout(()=>{const m=$('netMsg');if(m.textContent&&!m.classList.contains('err'))setMsg('Still signing in…')},8000);
     try{await withTimeout((a=>new Promise(r=>{const s=a.onAuthStateChanged(()=>{s();r()})}).then(()=>a.currentUser||a.signInAnonymously()))(firebase.auth()),25000,'Signing in to the game server timed out. Check your connection, or play on your own.')}
-    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':'Sign-in failed: '+(err.message||c))}
+    catch(err){const c=err&&err.code||'';if(/timed out/.test(err&&err.message||''))throw err;throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':/network-request-failed/.test(c)?NET_BLOCKED:'Sign-in failed: '+(err.message||c))}
     finally{clearTimeout(slow);if($('netMsg').textContent==='Still signing in…')setMsg(m0)}
     this.uid=firebase.auth().currentUser.uid;this.db=(window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());
     await new Promise(res=>{setTimeout(res,3000);this.db.ref('.info/serverTimeOffset').once('value',s=>{this.offset=s.val()||0;res()})});

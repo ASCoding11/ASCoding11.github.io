@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="hush-pools" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hush-pools" data-name="Dark Splash" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/elo.js" data-game="hush-pools" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
@@ -2305,7 +2306,7 @@ const Net = {
     if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     const slow = setTimeout(() => setMsg('Still signing in…'), 8000);
     try { await withTimeout((a => new Promise(r => { const s = a.onAuthStateChanged(() => { s(); r(); }); }).then(() => a.currentUser || a.signInAnonymously()))(firebase.auth()), 25000, 'Signing in to the game server timed out. Check your connection, or play solo.'); }
-    catch (err) { const c = err && err.code || ''; if (/timed out/.test(err && err.message || '')) throw err; throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c) ? 'Anonymous sign-in is off for this project.' : 'Sign-in failed: ' + (err.message || c)); }
+    catch (err) { const c = err && err.code || ''; if (/timed out/.test(err && err.message || '')) throw err; throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c) ? 'Anonymous sign-in is off for this project.' : /network-request-failed/.test(c) ? NET_BLOCKED : 'Sign-in failed: ' + (err.message || c)); }
     finally { clearTimeout(slow); }
     this.uid = firebase.auth().currentUser.uid; this.db = (window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());
     await new Promise(res => { setTimeout(res, 3000); this.db.ref('.info/serverTimeOffset').once('value', s => { this.offset = s.val() || 0; res(); }); });
@@ -2468,7 +2469,7 @@ function onlineTick() {
 function setMsg(t) { $('msg').textContent = t || ''; }
 function enterPlay(online) {
   G.mode = 'play'; G.online = online; G.ready = false; G.panel = '';
-  $('menu').hidden = true; $('hud').hidden = false; document.body.classList.toggle('touch', TOUCH); $('touch').hidden = !TOUCH;
+  $('menu').hidden = true; $('hud').hidden = false; document.body.classList.toggle('touch', TOUCH); $('touch').hidden = !TOUCH; if (TOUCH) $('menuBtn').textContent = 'Menu';
   audioInit();
   ensureWorld(1, 0);
   const sp = G.W.lobby.spawn; G.body = newBody(sp.x + (Math.random() * 3 - 1.5), sp.y, sp.z); G.yaw = Math.PI; G.pitch = -0.12;
@@ -2898,7 +2899,7 @@ function renderNoiseHelp() {
 }
 function objective() {
   const V = G.V, R = roomAt(G.W, G.body.z);
-  if (V.ph === 'lobby' || V.ph === 'count') return ['Lobby', V.ph === 'count' ? 'Starting in ' + Math.ceil(V.count) + '…' : 'Stalls for gear and upgrades. Press E in the glowing ring to start a run.'];
+  if (V.ph === 'lobby' || V.ph === 'count') return ['Lobby', V.ph === 'count' ? 'Starting in ' + Math.ceil(V.count) + '…' : TOUCH ? 'Stalls for gear and upgrades. Tap E in the glowing ring to start a run.' : 'Stalls for gear and upgrades. Press E in the glowing ring to start a run.'];
   if (V.ph === 'wipe') return [R.name, 'Everyone is down. Back to the checkpoint…'];
   if (V.ph === 'won') return ['Out', 'You escaped.'];
   const last = R.i === G.W.rooms.length - 1, n = V.valves.filter(v => v >= 1).length;
