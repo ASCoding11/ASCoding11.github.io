@@ -472,9 +472,13 @@
   }
   var SHOWS = ['chowder', 'moose', 'baritone', 'duchess', 'automat', 'knock', 'gold'], SHOW = { chowder: 'CHOWDER!', moose: 'MOOSE', baritone: 'THE MASKED BARITONE', duchess: 'DUCHESS OF DELANCEY', automat: 'MIDNIGHT AT THE AUTOMAT', knock: 'KNOCK KNOCK', gold: 'HAMLET, BUT SHORTER' }, thN = 0;
   // one landmark for each street, so that a street costs one thing to draw
+  // one landmark for each square of the city (256 m) they stand in: they come and go with it, over the roofs from further off nobody sees them
   function theatres(id, x, z, T, more) {
-    var cut = []; T.forEach(function (t) { t.i = thN++; if (!t.show) t.show = SHOW[t.ad]; if (t.P && !t.keep) cut.push(t.at.concat([3])); });
-    L.add(id, { x: x, z: z, near: 220, high: 30, cut: cut, shell: function (k) { T.forEach(function (t) { theatre(k, t); }); if (more) more(k); } });
+    var G = {}, at = []; T.forEach(function (t) { t.i = thN++; if (!t.show) t.show = SHOW[t.ad]; var q = Math.floor(t.at[0] / 256) + '_' + Math.floor(t.at[1] / 256); if (!G[q]) { G[q] = []; at.push(q); } G[q].push(t); });
+    at.forEach(function (q, n) {
+      var T = G[q], cut = [], sx = 0, sz = 0; T.forEach(function (t) { if (t.P && !t.keep) cut.push(t.at.concat([3])); sx += t.at[0] / T.length; sz += t.at[1] / T.length; });
+      L.add(n ? id + '_' + n : id, { local: true, x: sx, z: sz, near: 220, high: 30, cut: cut, shell: function (k) { T.forEach(function (t) { theatre(k, t); }); if (more && !n) more(k); } });
+    });
   }
   theatres('theatres44', -172, 74, [
     { s: 'HUBBARD', bl: 'HUBBARD', ad: 'duchess', at: [-143.4, 46.8], P: [-155.6, 30.2, -155.6, 60.8, -151.5, 60.9, -151.5, 63, -121.8, 62.2, -121.2, 30.2], f: 1, x0: -151.5, x1: -121.5, z: 62.8, h: 22.4, w: 'Terra', trim: 'White', o: 'pil', n: 5, m: [0.5, 14], bu: 0.12, c: '#6a0f14', b: 21.8, up: [-134, 30.26, -128, 37, 25.7, -125, 33, -122, 41, 24.6, -141, 41, -137, 45, 25.2] },
@@ -798,7 +802,7 @@
 
   // ------------------------------------------------------------------ Restaurant Row: 46th Street, Eighth to Ninth Avenue; every house a kitchen under its own awning
   var ROWS = ['thRed', 'thLime', 'thTan', 'thBuff'], AWN = ['awnG', 'sardRed', 'awnB', 'sardRed', 'awnG', 'tsRoof']; S('awnG', { kind: 0, tex: 'stucco', wall: '#1c3a28', rough: 0.8 }); S('awnB', { kind: 0, tex: 'stucco', wall: '#14224a', rough: 0.8 });
-L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113, 1.5], [-504, -112, 1.5], [-497, -115, 1.5], [-492, -105, 1.5], [-487, -105, 1.5], [-482, -105, 1.5], [-477, -105, 1.5], [-473, -109, 1.5], [-465, -114, 1.5], [-456, -115, 1.5], [-448, -115, 1.5], [-442, -115, 1.5], [-436, -104, 1.5], [-429, -107, 1.5], [-387, -97, 1.5], [-379, -97, 1.5], [-373, -97, 1.5], [-366, -97, 1.5], [-360, -97, 1.5], [-357, -111, 1.5], [-351, -117, 1.5], [-509, -69, 1.5], [-503, -66, 1.5], [-496, -59, 1.5], [-491, -61, 1.5], [-486, -64, 1.5], [-482, -58, 1.5], [-477, -63, 1.5], [-449, -62, 1.5], [-446, -69, 1.5], [-439, -68, 1.5], [-432, -61, 1.5], [-397, -68, 1.5], [-409, -68, 1.5], [-404, -65, 1.5], [-413, -65, 1.5], [-391, -65, 1.5], [-419, -64, 1.5], [-368, -62, 1.5], [-385, -62, 1.5], [-426, -61, 1.5], [-373, -59, 1.5], [-379, -59, 1.5]],
+L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113, 1.5], [-504, -112, 1.5], [-497, -115, 1.5], [-492, -105, 1.5], [-487, -105, 1.5], [-482, -105, 1.5], [-477, -105, 1.5], [-473, -109, 1.5], [-465, -114, 1.5], [-456, -115, 1.5], [-448, -115, 1.5], [-442, -115, 1.5], [-436, -104, 1.5], [-429, -107, 1.5], [-387, -97, 1.5], [-379, -97, 1.5], [-373, -97, 1.5], [-366, -97, 1.5], [-360, -97, 1.5], [-357, -111, 1.5], [-351, -117, 1.5], [-509, -69, 1.5], [-503, -66, 1.5], [-496, -59, 1.5], [-491, -61, 1.5], [-486, -64, 1.5], [-482, -58, 1.5], [-477, -63, 1.5], [-449, -62, 1.5], [-446, -69, 1.5], [-439, -68, 1.5], [-432, -61, 1.5], [-397, -68, 1.5], [-409, -68, 1.5], [-404, -65, 1.5], [-413, -65, 1.5], [-391, -65, 1.5], [-419, -64, 1.5], [-368, -62, 1.5], [-385, -62, 1.5], [-426, -61, 1.5], [-373, -59, 1.5], [-379, -59, 1.5]],
     shell: function (k) {
       var N = ['CHEZ GARLIC', "THE OTHER JOE'S", 'BISTRO 8½', 'SUSHI, BASICALLY', 'CURTAIN CALL', 'LA SEGUNDA ROSA', 'OYSTERS & DEBT', 'PASTA LA VISTA', 'KNISHFUL THINKING', 'LE PARKING', 'WOK ON BY', 'TAPAS OF THE MORNING', 'THE STAGE DOOR', "GRANDMA'S REVENGE", 'CLAMS, MOSTLY', 'THE LAST CANNOLI'], c = 0;
       // [west, east, front, back, f: 1 the front looks downtown]; the gap on the north side is a car park in the real street as well
