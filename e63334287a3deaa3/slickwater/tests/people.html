@@ -81,6 +81,8 @@
       ['act', 'carry', 'gait'].forEach(function (k) { if (P.get(k)) { var l = P.get(k).split(','); ppl.forEach(function (a, i) { var v = l[i % l.length]; if (v) a[k](v, k === 'act' ? { fade: 0 } : undefined); }); } });
       // wear=mask:ski,hat:cap;glasses:clear: one list for each of `who`, split by ;  (js/wear.js)
       if (P.get('wear')) { var wl = P.get('wear').split(';'); ppl.forEach(function (a, i) { a.wear(Object.fromEntries(wl[i % wl.length].split(',').filter(Boolean).map(function (s) { return s.split(':'); }))); }); }
+      // pack=2b3a55,none: a backpack in that colour
+      if (P.get('pack')) { var pk = P.get('pack').split(','); ppl.forEach(function (a, i) { var x = pk[i % pk.length]; a.backpack(x === 'none' ? null : '#' + x); }); }
       if (P.get('look')) ppl.forEach(function (a) { a.lookAt(R.camera.position); });
       R.camera.far = STREET ? 4000 : 200; R.camera.near = 0.08; R.camera.fov = n('fov', 30); R.camera.updateProjectionMatrix(); act();
       // crowd=100: that many people walking up and down behind (js/crowd.js) · pairs=1: each of `who` again beside them, as the crowd draws them
