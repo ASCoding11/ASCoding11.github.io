@@ -183,6 +183,7 @@
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
       city/landmarks/eastsidedata
+      city/landmarks/eastsidebays
       city/landmarks/eastside
       city/landmarks/eastsidetowers
       city/landmarks/eastside-own
