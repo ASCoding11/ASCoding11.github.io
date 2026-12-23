@@ -93,7 +93,20 @@
   J.steel = function () { return lv(3, function (g, l) { var K = [0.16, 0.15, 0.14], i, d = 2.6; box(g, 0, 0, d / 2, 3, 0.06, d, K, 'galv', {}); [[0, d, 3, 0.05], [0, 0.03, 3, 0.05]].forEach(function (q) { box(g, q[0], -0.16, q[1], q[2], 0.24, q[3], K, 'dull'); }); if (l > 1) return; for (i = 0; i < 4; i++) box(g, -1.5 + (i + 0.5) * 0.75, -0.1, d / 2, 0.06, 0.1, d, K, 'dull', { skip: 't' }); G.tube(g, [[0, 0.05, d - 0.15], [0, 1.5, 0]], 0.018, l ? 3 : 5, INK, 'steel'); }); };   // the meat market's canopy, 3 m of it
   J.ice = function () { return lv(2, function (g, l) { box(g, 0, 0.06, 0.38, 1.15, 1.6, 0.66, [0.72, 0.75, 0.77], 'paint', { skip: 'b' }); box(g, 0, 0, 0.38, 1.0, 0.06, 0.5, INK, 'dull', { skip: 'b' }); flat(g, 0, 1.2, 0.716, 1.05, 0.42, 0, U(256, 460, 128, 50), LP, 'sign'); if (l) return; box(g, 0, 0.2, 0.716, 0.98, 0.92, 0.02, [0.6, 0.64, 0.67], 'paint'); box(g, 0.4, 0.55, 0.74, 0.03, 0.22, 0.04, STEEL, 'steel'); }); };
   J.bag = function () { return lv(2, function (g) { box(g, -0.42, 0.72, 0, 0.44, 0.42, 0.42, W, 'dull'); box(g, -0.42, 1.14, 0, 0.45, 0.02, 0.43, [0.6, 0.6, 0.6], 'dull'); }); };
-  J.plants = function () { return lv(3, function (g, l) { var r = rng(17), i, q; for (i = 0; i < 5; i++) { var x = (i - 2) * 0.36, z = 0.3 + (i % 2) * 0.22, h = 0.5 + r() * 0.7, n = l > 1 ? 1 : l ? 4 : 12; G.lathe(g, x, z, [[0.09, 0], [0.13, 0.22], [0.11, 0.22]], l ? 5 : 9, i % 2 ? [0.42, 0.14, 0.06] : [0.55, 0.54, 0.5], 'dull'); G.tube(g, [[x, 0.2, z], [x, h * 0.8, z]], 0.012, 3, [0.10, 0.07, 0.03], 'dull'); for (q = 0; q < n; q++) { var a = q * 2.4, m = 0.7 + r() * 0.8, e = n < 2 ? 0 : 0.05 + 0.1 * r(); G.ball(g, x + Math.cos(a) * e, h * 0.55 + r() * h * 0.5, z + Math.sin(a) * e, n < 2 ? 0.2 : l ? 0.12 : 0.075, 5, 3, [0.08 * m, 0.22 * m, 0.05 * m], 'dull'); } } }); };
+  // five pots: palms with long arching leaves, and broad-leaved ones
+  J.plants = function () {
+    return lv(3, function (g, l) {
+      var r = rng(17), i, q, j; function leaf(x, y, z, a, len, up, wd, c) {   // a leaf of three pieces, bent down at the tip, seen from both sides
+        var n = l ? 2 : 3, L = null, sx = Math.cos(a), sz = Math.sin(a); for (j = 0; j <= n; j++) { var t = j / n, d = len * t, h = y + up * Math.sin(t * 2.3), w = wd * Math.sin(0.35 + t * 2.7) + 0.003, A = [x + sx * d - sz * w, h, z + sz * d + sx * w], B = [x + sx * d + sz * w, h, z + sz * d - sx * w], k = c.map(function (v) { return v * (0.8 + 0.35 * t); }); if (L) { G.panel(g, L[0], A, B, L[1], k, 'dull'); G.panel(g, L[1], B, A, L[0], k, 'dull'); } L = [A, B]; }
+      }
+      for (i = 0; i < 5; i++) {
+        var x = (i - 2) * 0.36, z = 0.3 + (i % 2) * 0.22, tall = 0.45 + r() * 0.75, palm = i % 2 === 0, m = 0.8 + r() * 0.5, c = palm ? [0.075 * m, 0.19 * m, 0.04 * m] : [0.045 * m, 0.15 * m, 0.045 * m];
+        G.lathe(g, x, z, [[0.09, 0], [0.13, 0.22], [0.11, 0.22]], l ? 5 : 9, i % 2 ? [0.42, 0.14, 0.06] : [0.55, 0.54, 0.5], 'dull'); if (l > 1) { G.ball(g, x, 0.25 + tall * 0.6, z, 0.24, 5, 3, c, 'dull'); continue; }
+        if (palm) for (q = 0; q < (l ? 7 : 15); q++) leaf(x, 0.2, z, q * 2.4, 0.22 + 0.16 * r(), tall * (0.75 + 0.5 * r()), l ? 0.045 : 0.026, c);
+        else { G.tube(g, [[x, 0.2, z], [x, 0.2 + tall * 0.75, z]], 0.012, 3, [0.10, 0.07, 0.03], 'dull'); for (q = 0; q < (l ? 8 : 20); q++) leaf(x, 0.28 + tall * 0.75 * (q / (l ? 8 : 20)), z, q * 2.4, 0.15 + 0.1 * r(), 0.05 + 0.08 * r(), l ? 0.075 : 0.05, c); }
+      }
+    });
+  };
   // the prints: three menus in chalk, a rack of cards, a barber's stripes, price tags
   function U(x, y, w, h) { return F.geo.U(x, y, w, h); }
   var LP = P.LAYER.print2;
@@ -222,7 +235,7 @@
         else if (s.K.icon < 28) sign(edge, 0.2 + 0.36, y0, 0.68, 0.68, 0.09, 1, [(s.K.icon % 16) * 0.0625, 0.875 + Math.floor(s.K.icon / 16) * 0.0625, 5, (q(11) < 0.35 ? 4 : s.style === 1 ? 1 : 0) + 24, 0.52, 0.52], cols, s.hours, PI / 2);
       }
       if (K === 'chinese' && china && q(12) < 0.45 && !awn) [0.18, 0.82].forEach(function (e) { var p = at(u0 + sw * e, 0); out.th.push({ m: 'slantern', x: p[0], y: sy0 + 0.1, z: p[1] }); });
-      if (area === 'meat' && !s.posh && q(13) < 0.8) { var c0 = Math.max(1, Math.floor(sw / 3)); for (i = 0; i < c0; i++) { var e = mid + (i - (c0 - 1) / 2) * 3; if (clear(e, 2.6, 1.3)) { var pp = at(e, 0); out.th.push({ m: 'ssteel', x: pp[0], y: f.gh - 0.15, z: pp[1], s: 1 }); } } }
+      if (area === 'meat' && !awn && f.H < 26 && q(13) < 0.75) { var c0 = Math.max(1, Math.floor(sw / 3)); for (i = 0; i < c0; i++) { var e = mid + (i - (c0 - 1) / 2) * 3; if (clear(e, 2.6, 1.3)) { var pp = at(e, 0); out.th.push({ m: 'ssteel', x: pp[0], y: Math.max(2.75, sy0 - 0.04), z: pp[1], s: 1 }); } } }
       // ---- what is put out in front, between the door and the shop's ends
       var door = u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1), zones = [[u0 + pier + 0.05, door - 0.65], [door + 0.65, u0 + sw - pier - 0.05]].sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]); });
       (area === 'can' && STALLS[K] ? w[2].concat(CANAL) : w[2]).forEach(function (g, gi) {
@@ -241,6 +254,13 @@
         });
       });
     });
+    // ---- the flower block: plants for sale along the fronts and again along the curb, with a path between, till five
+    if (area === 'flo' && f.shops.some(function (s) { return s.k > 2; })) for (i = 0; i < Math.floor(f.L / 2.1); i++) {
+      var fu = (i + 0.5) * f.L / Math.floor(f.L / 2.1), cd = 1, cp; for (; cd < 7; cd += 0.25) { cp = at(fu, cd); if (C.kind(cp[0], cp[1]) !== 1 && C.kind(cp[0], cp[1]) !== 3) break; }
+      if (cd > 3.6 && cd < 7 && r(100 + i) < 0.7 && clear(fu, cd - 0.5, 0.9)) { cp = at(fu, cd - 0.45); out.th.push({ m: r(130 + i) < 0.7 ? 'splants' : 'sflow' + (i % 2), x: cp[0], y: WALK, z: cp[1], h: [5, 17], a: PI, b: [0.85, 0.32, 1, -0.38] }); }
+      var on = f.shops.filter(function (s) { return fu >= s.at * f.cw && fu < (s.at + s.c) * f.cw; })[0], dr = on ? on.at * f.cw + 0.55 + on.door * Math.max(0, on.c * f.cw - 1.1) : fu;
+      if (on && !/^(door|lobby|hotel|garage)$/.test(on.K.name) && Math.abs(dr - fu) > 1.5 && r(160 + i) < 0.75 && !held.some(function (e) { return Math.abs(e[0] - fu) < (e[1] + 1.9) / 2; }) && clear(fu, 1.6, 0.9)) { cp = at(fu, 0.05); held.push([fu, 1.9]); out.th.push({ m: r(190 + i) < 0.6 ? 'splants' : 'sflow' + (i % 2), x: cp[0], y: WALK, z: cp[1], h: [5, 17], b: [0.85, 0.32, 1, 0.38] }); }
+    }
     if (shed) return;
     // ---- the floors above: trades one flight up, and in Koreatown and Chinatown signs up the whole front
     var fl = Math.max(0, Math.floor((f.H - f.gh - 0.6) / fh)), list = f.ups.map(function (k) { return S.head().kinds[k]; }), m; if (kt) for (i = list.length; i < Math.min(fl, 4); i++) if (r(40 + i) < 0.85) list.push(['korean', 'hair', 'karaoke', 'spa', 'korean', 'clinic'][Math.floor(r(50 + i) * 6)]);
