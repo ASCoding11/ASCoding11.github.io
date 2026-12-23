@@ -1,5 +1,5 @@
 /*
- * 6. Shopping List: a taxi with a man in it, a rubbish truck with a crew, an armoured van with a fence, and milk. How to write: the top of js/talk.js.
+ * 6. Shopping List: a taxi with a man in it, a rubbish truck with a crew, an armored van with a fence, and milk. How to write: the top of js/talk.js.
  * Saved for later: gusbridge (he told you about the raised road; mission 12), crewfed / crewrobbed (mission 10).
  */
 RP.Talk.write('shopping-list', `

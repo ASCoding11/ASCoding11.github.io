@@ -45,7 +45,7 @@
     }); k.at(); if (q.t === 'iron') return up(k, r, q, w);
     runs(r).forEach(function (u) {
       var o = { open: u.open }; if (q.t === 'beaux') { D.crown(k, u.P, q.H - q.hc + 0.2, tr + 'P', Math.min(1.5, 0.7 + q.H * 0.014), o); D.band(k, u.P, q.y1 - 0.3, tr + 'P', 0.34, o); if (q.nt) D.band(k, u.P, q.y2 - 0.3, tr + 'P', 0.3, o); }
-      else if (q.t === 'round') { D.crown(k, u.P, q.H - q.hc + 0.1, w + 'P', 0.8, o); D.band(k, u.P, q.y1 - 0.3, tr + 'P', 0.3, o); } else D.band(k, u.P, q.H - 0.5, tr + 'P', 0.18, o); D.band(k, u.P, q.g - 0.35, tr + 'P', 0.24, o);
+      else if (q.t === 'round') { D.crown(k, u.P, q.H - q.hc + 0.1, w + 'P', 0.8, o); D.band(k, u.P, q.y1 - 0.3, tr + 'P', 0.3, o); } else D.band(k, u.P, q.H - 0.5, tr + 'P', 0.18, o);
     }); up(k, r, q, w);
   }
   // the meatpackers' awning: a flat iron roof over the whole sidewalk, hung on rods from the wall, with a deep ribbed edge and the rail the meat went along under it
@@ -57,7 +57,7 @@
   S('mpTop', { kind: 2, bay: 0, fh: 0.6, h: 0.04, mw: 0, wall: '#54524c', sp: '#3d3b37', tex: 'stucco', grit: 1, e: 0 }); S('mpUnder', { kind: 0, tex: 'stucco', wall: '#4b4e4c', grit: 0.9 }); S('mpEdge', { kind: 2, bay: 0.22, fh: 50, h: 0, w: 0, mw: 0.09, wall: '#6a6d69', sp: '#6a6d69', mu: '#4a4d4a', tex: 'stucco', grit: 0.9, e: 0 });
   function up(k, r, q, w) {   // what stands on the roof, and a tank where there is none
     var P = r[3], x = 0, z = 0, n = P.length / 2, i; r[9].forEach(function (u) { k.prism(u[1], q.H, u[0], L.area(u[1]) > 120 ? w : w + 'P', { fl: Math.max(1, Math.round((u[0] - q.H) / 4)) }); k.cap(u[1], u[0], 'vTar'); });
-    r[9].some(function (u) { var c = L.area(u[1]); if (c < 30 || c > 160 || q.h % 2) return false; D.tank(k, (u[1][0] + u[1][4]) / 2, (u[1][1] + u[1][5]) / 2, u[0], 1.6); return true; }); if (r[9].length || q.h % 3 === 0 || q.H < 20) return; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } if (inside(P, x, z)) D.tank(k, x, z, q.H + 0.1, 1.7);
+    r[9].some(function (u) { var c = L.area(u[1]); if (c < 30 || c > 160 || q.h % 2) return false; D.tank(k, (u[1][0] + u[1][4]) / 2, (u[1][1] + u[1][5]) / 2, u[0], 1.6); return true; }); if (r[9].length || q.h % 3 || q.H < 20) return; for (i = 0; i < n; i++) { x += P[i * 2] / n; z += P[i * 2 + 1] / n; } if (inside(P, x, z)) D.tank(k, x, z, q.H + 0.1, 1.7);
   }
   function inside(P, x, z) { var c = false, n = P.length / 2, i, j; for (i = 0, j = n - 1; i < n; j = i++) if ((P[i * 2 + 1] > z) !== (P[j * 2 + 1] > z) && x < (P[j * 2] - P[i * 2]) * (z - P[i * 2 + 1]) / (P[j * 2 + 1] - P[i * 2 + 1]) + P[i * 2]) c = !c; return c; }
   function detail(k, r) {
@@ -66,7 +66,7 @@
         var ni = Math.max(2, Math.round(len / 2.6)), ic = 'i' + ['cream', 'white', 'grey', 'tan'][q.h % 4] + 'P', b, wi = (len - 0.84) / ni; for (b = 0; b <= ni; b++) { x = 0.42 + b * wi; V.slab(k, x - 0.22, x + 0.22, 0.1, q.g - 0.7, 0.24, ic, { top: false }); if (len * q.st < 250 || b % 2 === 0) V.slab(k, x - 0.15, x + 0.15, q.g, q.H - 1.4, 0.18, ic, { top: false }); } return;
       }
       if (q.t === 'iron') { V.iron(k, { a: s[0], b: s[1], H: q.H, st: q.st, g: q.g, n: Math.max(2, Math.round(len / 2.6)), c: ['cream', 'white', 'grey', 'tan'][q.h % 4], t: ['c', 'p', 'v'][q.h % 3], k: 4, h: 1.4 }, true); return; }
-      if (len < 4) return; if (q.meat) awning(k, len, q, true); var m = Math.max(1, Math.round((len - 1.4) / 5.4)), bw = (len - 1.4) / m, a, base = q.nb ? tr : w, X = function (a) { return 0.7 + a * bw; };
+      if (len < 4) return; if (q.meat) awning(k, len, q, true); V.run(k, 0, len, q.g - 0.35, V.belt(0.42, 0.26), tr + 'P'); var m = Math.max(1, Math.round((len - 1.4) / 5.4)), bw = (len - 1.4) / m, a, base = q.nb ? tr : w, X = function (a) { return 0.7 + a * bw; };
       for (a = 0; a <= m; a++) {
         x = Math.max(0.42, Math.min(len - 0.42, X(a))); V.slab(k, x - 0.42, x + 0.42, 0.1, q.g - 0.4, 0.2, base + 'P'); V.slab(k, x - 0.5, x + 0.5, 0.1, 0.8, 0.28, base + 'P');
         if (q.nb) V.slab(k, x - 0.38, x + 0.38, q.g + 0.1, q.y1 - 0.4, 0.16, base + 'P');
@@ -83,6 +83,7 @@
     }); k.at();
   }
   S('lfGate', { kind: 2, bay: 0, fh: 0.12, h: 0.03, mw: 0, wall: '#6d706e', sp: '#4b4e4d', tex: 'stucco', grit: 0.8, e: 0 });
+  V.loft = { shell: shell, detail: detail };   // (SoHo's tall lofts too: chelsea-soho.js)
   V.GRAND = V.GRAND || []; V.CHLOFTS.forEach(function (G) { G.forEach(function (r) { var q = parts(r); if (q.t === 'iron') r[8].forEach(function (i) {   // (what is between their columns: shopfront.js)
     var s = V.side(r[3], i), l = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]); if (l > 2.6) V.GRAND.push({ a: s[0], b: s[1], H: q.H, g: q.g, n: Math.max(2, Math.round(l / 2.6)), c: ['cream', 'white', 'grey', 'tan'][q.h % 4] }); }); }); });
   V.CHLOFTS.forEach(function (G, gi) {

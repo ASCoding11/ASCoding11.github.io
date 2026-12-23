@@ -3,4 +3,4 @@ const all = await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP
 const bad = all.filter(o => o.error), sum = (l, k) => Math.round(l.reduce((a, o) => a + o[k], 0)), loc = all.filter(o => o.local), top = (k, n) => all.slice().sort((a, b) => b[k] - a[k]).slice(0, n).map(o => o.id + ' ' + Math.round(o[k])).join(', ');
 log(all.length, 'landmarks,', loc.length, 'local; shells always there', sum(all.filter(o => !o.local), 'shell'), 'triangles, local', sum(loc, 'shell')); log('heaviest shells:', top('shell', 14)); log('heaviest details:', top('detail', 10)); log('slowest piece (ms):', top('ms', 8));
 bad.forEach(o => log(o.id, o.error)); ok('every landmark builds', !bad.length); ok('no detail over 14,000 (the High Line: 15,000 for each 100 m of it)', !all.some(o => o.detail > (/^highLine/.test(o.id) ? 15000 : 14000)));
-const twice = await ev(() => RP.Landmarks.twice); log('used twice:', twice.join(' ') || 'none'); ok('no two styles share a name', !twice.length);
+const twice = await ev(() => RP.Landmarks.same); log('used twice:', twice.join(' ') || 'none'); ok('no two styles share a name', !twice.length);

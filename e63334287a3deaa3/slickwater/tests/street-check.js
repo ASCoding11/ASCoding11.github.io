@@ -1,6 +1,6 @@
 // The real street on foot (node tests/play.js tests/street-check.js; SEED=1 SPOTS=8 V=1): at random corners jump at everything between knee and arm's reach, and say what gets in the way and why
 let seed = +(process.env.SEED || 1); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const HOODS = { village: [-620, 2300], les: [650, 2650], soho: [-380, 2900], hells: [-1000, 300], eastv: [500, 2250], harlem: [-300, -4600], chelsea: [-900, 1400], little: [100, 2950], uws: [-900, -1700], ues: [900, -1500] };
+const HOODS = { village: [-620, 2300], les: [650, 2650], soho: [-380, 2900], hells: [-650, 420], eastv: [500, 2250], harlem: [-300, -4600], chelsea: [-900, 1400], little: [100, 2950], uws: [-900, -1700], ues: [900, -1500] };
 const names = (process.env.IN || Object.keys(HOODS).join()).split(','), N = +(process.env.SPOTS || names.length);
 await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.sys.list.filter(s => /^(people|traffic|crowd|crowdview|citysound|sound|gps|night)$/.test(s.name)).forEach(s => { s.off = true; }); RP._noDraw = true; });
 const sum = {}, bad = [];
