@@ -240,6 +240,7 @@
       story/lines/races
       story/lines/sights
       story/lines/bounties
+      story/lines/favours
       story/kit
       story/tower
       story/m01
@@ -265,6 +266,7 @@
       story/races
       story/sights
       story/bounties
+      story/favours
       es/story`,
 
     screens: `

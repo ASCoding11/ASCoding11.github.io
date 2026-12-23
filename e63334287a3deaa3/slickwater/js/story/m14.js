@@ -49,7 +49,7 @@
         enter: function (mm) {
           K.meter(null); K.dark(0); K.both(mm, false); mm.dim = false; var v = K.car(mm, 'duchess', 'coupe', street(30, 0), DARK); K.put(v, Object.assign(street(30, 0), { yaw: K.curb(H).yaw })); var t = K.car(mm, 'tow', 'bastionTruck', street(38, 0), '#8d9094'); K.put(t, Object.assign(street(38, 0), { yaw: K.curb(H).yaw }));
           K.be('jonah', mm.retry ? street(0, 5) : undefined); K.gone(mm, 'jonah'); K.person(mm, 'odell', street(27, 3)); K.say(mm, 'truck'); [0, 1, 2].forEach(function (i) { K.guard(mm, 'x' + i, street(29 + i * 2.5, 3.5 + (i % 2) * 2), { type: i === 1 ? 'enforcer' : 'sentry' }); });
-          K.use(mm, 'arm', function () { return mm.men.odell ? mm.men.odell.pos : street(27, 3); }, 'Take his arm', 0.8, function () { mm.arm = true; K.lock(true); if (mm.men.odell) K.face(mm.men.odell); K.say(mm, 'fetch', { then: function () { K.lock(false); } }); }, function () { return K.up(mm, 'x') === 0; });
+          K.use(mm, 'arm', function () { return mm.men.odell ? mm.men.odell.pos : street(27, 3); }, 'Take his arm', 0.8, function () { mm.arm = true; K.lock(true); if (mm.men.odell) K.face(mm.men.odell); K.say(mm, 'fetch', { then: function () { K.lock(false); } }); }, function () { return K.up(mm, 'x', mm.men.odell || street(27, 3), 15) === 0; });   // (one who has run off after somebody else doesn't count)
         },
         check: function (mm) { if (K.up(mm, 'x') && K.near(street(26, 4.5), 25) && !T.busy()) K.bark('holding'); return !!mm.said.fetch; } },
 
