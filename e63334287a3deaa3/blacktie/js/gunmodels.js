@@ -348,6 +348,14 @@
   B.sticky = function () { return make({ yellow: [prof([[-0.03, 0.025], [0.06, 0.025], [0.06, -0.025], [-0.03, -0.025]], 0.06, 0.005)], poly: [box(0.03, 0.012, 0.03, 0, 0.03, 0.02)], red: [box(0.006, 0.006, 0.006, 0.01, 0.038, 0.02)] }, { muzzle: [0, 0, 0.06], oneHand: true, len: 0.1 }); };
   B.smoke = function () { return make({ alu: [tube(0.03, 0.12, -0.02, 0, 14)], steel: [box(0.01, 0.035, 0.012, 0, 0.035, 0.0)] }, { muzzle: [0, 0, 0.1], oneHand: true, len: 0.13 }); };
 
-  GM.build = function (id) { var f = B[id]; if (!f) return null; var g = f(); g.userData.id = id; g.userData.long = !g.userData.oneHand; return g; };
+  // every gun of a kind shares the shapes of the first one made (never dispose them): shapes of its own for each would
+  // stay on the graphics card after the mission that made it. The build is the same every time, so they match in order
+  var GEO = {};
+  GM.build = function (id) {
+    var f = B[id]; if (!f) return null;
+    var g = f(), L = GEO[id], i = 0, first = !L; if (first) L = GEO[id] = [];
+    g.traverse(function (o) { if (!o.isMesh) return; if (first) L.push(o.geometry); else o.geometry = L[i++]; });
+    g.userData.id = id; g.userData.long = !g.userData.oneHand; return g;
+  };
   GM.ids = Object.keys(B);
 })();

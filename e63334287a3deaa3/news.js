@@ -117,6 +117,21 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.170.3', title: 'Rimshot: fairer matches between all 15 ballers', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Voltrex and Pip lost far too often and Otis won too often. Now all fifteen ballers and heroes win between 42 and 59 of every 100 bot matches at every level, in one-minute games and in games to 11, 15 or 21.',
+      'Pip and Voltrex are sharper shooters, Otis and Bo are quicker, Nav moves faster, Cinder jumps higher and some heights changed. Everyone still has 20 skill points.',
+      'Bulwark\'s Force Field lasts 7 seconds, up from 5.']},
+    {date: '2026-12-23', version: '2.170.2', title: 'Boostball: bots go up for high balls', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Bots now read a high ball dropping into their goal: they get back, line up, and jump or double-jump to knock it clear. Before, lobs almost always went in.',
+      'How well depends on the level: Rookies still let most lobs in, All-Stars stop most of them.',
+      'Your bot teammates do it for you too, in practice, in the season and online.']},
+    {date: '2026-12-23', version: '2.170.1', title: 'Fastbreak: a fair fight on every level', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The computer\'s shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.',
+      'A hand in your face now really shrinks the green window on your shot meter, so work for the open look.',
+      'Grabbing a rebound in the air no longer carries you out of bounds, and the game is lighter to draw.']},
     {date: '2026-12-23', version: '2.170', title: 'New intro film on the home page', kind: 'feature',
      tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
       'The home page now opens with a half-minute film of two campuses, Chicago\'s Hyde Park and Princeton, drawn live in your browser.',

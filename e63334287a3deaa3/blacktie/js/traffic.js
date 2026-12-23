@@ -89,7 +89,7 @@
   }
   function despawn(v) {
     var t = v.traffic;
-    if (t && t.a && t.a.root.parent) t.a.root.parent.remove(t.a.root);
+    if (t && t.a) t.a.dispose();
     RP.Vehicles.remove(v);
     var i = TR.list.indexOf(v); if (i >= 0) TR.list.splice(i, 1);
   }

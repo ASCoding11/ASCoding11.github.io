@@ -51,7 +51,7 @@
     'The thieves win!': '¡Ganan los ladrones!', 'The guards win!': '¡Ganan los guardias!', 'All three paintings are out of the building.': 'Los tres cuadros están fuera del edificio.', 'The guards arrested three visitors.': 'Los guardias arrestaron a tres visitantes.', 'There are no guards left.': 'No quedan guardias.', 'There are no thieves left.': 'No quedan ladrones.',
     'Two out when the museum shuts is enough to win.': 'Con dos fuera cuando cierre el museo, ganas.', 'If two are gone when the museum shuts, the thieves win.': 'Si faltan dos cuando cierre el museo, ganan los ladrones.', 'Two paintings were out when the museum shut.': 'Había dos cuadros fuera cuando cerró el museo.',
     'They made {n} catches.': 'Atraparon a los ladrones {n} veces.', 'The museum shut before the thieves were done.': 'El museo cerró antes de que los ladrones acabaran.', 'Back to the room': 'Volver a la sala', 'out with {n}': 'sacó {n}', 'caught {n} times': 'atrapado {n} veces', 'caught once': 'atrapado una vez', 'never caught': 'nunca atrapado',
-    'You got {name}!': '¡Atrapaste a {name}!', '{guard} caught {name}!': '¡{guard} atrapó a {name}!', '{name} was caught.': 'Atraparon a {name}.', '{name} has a painting. Cover for them!': '{name} tiene un cuadro. ¡Cúbrelo!', '{name} left the round.': '{name} dejó la ronda.', 'You are out, in other clothes: {look}.': 'Estás fuera, con otra ropa: {look}.',
+    'You got {name}!': '¡Atrapaste a {name}!', '{guard} caught {name}!': '¡{guard} atrapó a {name}!', '{name} was caught.': 'Atraparon a {name}.', '{name} has a painting. Cover for them!': '{name} tiene un cuadro. ¡Cúbrelo!', '{name} left the round.': '{name} dejó la ronda.', '{name} lost the connection.': '{name} perdió la conexión.', '{name} is back.': '{name} volvió.', 'You are out, in other clothes: {look}.': 'Estás fuera, con otra ropa: {look}.',
     'That was a visitor!': '¡Era un visitante!', 'They arrested the wrong person!': '¡Arrestaron a la persona equivocada!', 'You lost the connection. Trying again…': 'Se cortó la conexión. Reintentando…', 'Sides swapped for the next round.': 'Los equipos cambian en la próxima ronda.', 'Type the four numbers of the code.': 'Escribe los cuatro números del código.',
     'Could not reach the game server. A school or work network may be blocking it.': 'No se pudo conectar con el servidor. Puede que la red de la escuela o del trabajo lo bloquee.', 'That room is full. Try another code.': 'Esa sala está llena. Prueba otro código.', 'You are already in this room in another tab.': 'Ya estás en esta sala en otra pestaña.'
   });
@@ -94,7 +94,7 @@
 
   function begin(r) {
     var me = N.uid, side = r.sides[me], at, i; if (R) stop(); view = 'brief';
-    R = { r: r, id: r.id, side: side, log: [], keys: {}, st: tally(r, []), bodies: {}, names: {}, art: {}, done: false, sentAt: 0, sent: '', changed: 0, tick: 0, paint: 0, n: 0, missing: {}, card: 0 };
+    R = { r: r, id: r.id, side: side, log: [], keys: {}, st: tally(r, []), bodies: {}, names: {}, art: {}, done: false, sentAt: 0, sent: '', changed: 0, tick: 0, paint: 0, n: 0, missing: {}, off: {}, card: 0 };
     N.here().forEach(function (p) { R.names[p.uid] = p.n; }); i = uids(r, side).indexOf(me);
     at = side === 'g' ? [[22.5, 30.6, PI], [21.1, 31.4, PI], [23.9, 31.4, PI], [22.5, 32.4, PI], [20.2, 30.4, PI], [24.8, 30.4, PI], [21.4, 28.8, PI]][i % 7] : quiet(hash(r.id + me), []);
     job.join({ side: side === 'g' ? 'guard' : 'thief', look: firstLook(r, me), ids: r.ids, tw: r.tw || '', shuts: r.close, at: at, rogues: null, crowd: { visitors: VISITORS, guards: 0, seed: r.seed | 0, time: Math.max(0, secs(N.now())), clock: function () { return R ? secs(N.now()) : START; } },
@@ -216,7 +216,12 @@
   }
   // once a second, by whoever has been here longest: who has gone, and is it over?
   function look() {
-    var here = N.here(), first = here.filter(function (p) { return p.rid === R.id && !p.aw; })[0], id; if (!first || !first.me) { R.missing = {}; return; }
+    var here = N.here(), first = here.filter(function (p) { return p.rid === R.id && !p.aw; })[0], id, on;
+    for (id in R.r.sides) {                             // everybody is told at once; the round itself waits a little, in case they come back
+      if (id === N.uid || R.st.gone[id]) { delete R.off[id]; continue; } on = here.some(function (p) { return p.uid === id && p.rid === R.id; });
+      if (on) { if (R.off[id] > 1) job.toast(fill('{name} is back.', { name: nameOf(id) })); delete R.off[id]; } else if ((R.off[id] = (R.off[id] || 0) + 1) === 2) job.toast(fill('{name} lost the connection.', { name: nameOf(id) }), true);
+    }
+    if (!first || !first.me) { R.missing = {}; return; }
     for (id in R.r.sides) { if (id === N.uid || R.st.gone[id]) continue; if (here.some(function (p) { return p.uid === id && p.rid === R.id; })) { R.missing[id] = 0; continue; } if ((R.missing[id] = (R.missing[id] || 0) + 1) > 12) { R.missing[id] = 0; say({ k: 'gn', p: id }); } }
   }
   function finish() {
