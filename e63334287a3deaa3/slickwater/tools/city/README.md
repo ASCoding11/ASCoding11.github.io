@@ -17,6 +17,6 @@ Run these inside an **empty working folder** (they read and write the current fo
 | `work3.py all` | each cell's ground (road, sidewalk, curb, park, lot, water) and its paint: lanes, crossings, stop bars |
 | `style.py` | what each building looks like, from its age, use, size and district |
 | `export.py` | writes `out/t/<x>_<z>.bin` and `out/tiles.json`: copy both into `assets/city/` |
-| `graph.py`, `far.py` | the traffic graph and the far skyline (see `js/city/README.md`) |
+| `graph.py` | `out/roads.json`: the drivable streets with names, lanes, lights and bridge decks (read by `js/city/roads.js`): copy it into `assets/city/` |
 
 `drawt.py` draws the finished tiles as a flat map, which is the quickest way to see a mistake.
