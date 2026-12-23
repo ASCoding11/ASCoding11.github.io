@@ -23,12 +23,12 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 3;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 8;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
     'door a 0-24 d 0 - 0',
-    'lobby GHIJ 0-24 l 0 - 0',
+    'lobby GJ 0-24 l 0 - 0',
     'garage m 0-24 c 0 - 0',
     'empty o 0-0 aap 0 - 1',
     'deli mj 0-24,6-24,6-25,7-23 aaxxo 1 28 3',
@@ -36,7 +36,7 @@
     'cafe af 7-19,7-20,6.5-21 pmai 3 1 2',
     'diner bcd 0-24,6-25,7-23 aapx 3 28 1',
     'bakery al 7-20,7-19,8-21 apax 4 25 4',
-    'bar bdgh 12-28,16-28,15-26 pppmr 5 7 3',
+    'bar bd 12-28,16-28,15-26 pppmr 5 7 3',
     'rest cdab 11-24,12-23,17-24 rrpmia 5 8 2',
     'chinese cia 10-23,11-24,10-22 axxa 6 23 4',
     'korean cif 11-27,11-24,0-24 axma 6 23 2',
@@ -51,11 +51,11 @@
     'super m 7-24,0-24,7-23 aaxa 12 28 3',
     'gourmet mlj 9-20,8-21 ppia 13 - 3',
     'pharmacy kj 0-24,8-22,8-21 aaaa 14 21 2',
-    'bank gGk 9-18,9-17 bbag 0 29 0',
-    'nails nr 10-20,10-19.5 aaxa 15 - 5',
-    'hair nrl 10-20,9-19 apax 15 2 5',
+    'bank Gk 9-18,9-17 bbag 0 29 0',
+    'nails no 10-20,10-19.5 aaxa 15 - 5',
+    'hair no 10-20,9-19 apax 15 2 5',
     'barber dn 9-20,9-19 papa 15 2 5',
-    'spa or 10-22,10-21 apx 0 - 4',
+    'spa tD 10-22,10-21 apx 0 - 4',
     'laundry mk 7-22,6-23,0-24 axa 16 - 4',
     'cleaner mj 7-19,7.5-18.5 axax 17 - 5',
     'tailor jp 9-18.5,10-19 pxap 18 18 7',
@@ -64,30 +64,30 @@
     'liquor mk 10-23,11-24,9-22 axpa 21 8 6',
     'phone k 10-20,10-21 aaxx 22 - 7',
     'clothes nj 10-20,10-21,11-19 aaxi 23 31 6',
-    'boutique nor 11-19,10-19,11-20 igmg 24 - 2',
+    'boutique no 11-19,10-19,11-20 igmg 24 - 2',
     'shoes nk 10-20,11-19 aipa 25 4 5',
-    'jewelry kn 10-18,9.5-17.5,10-19 axsa 26 19 8',
-    'optician kn 10-19,10-20 apma 27 6 4',
-    'gym os 6-23,5.5-22,0-24 agma 28 - 1',
+    'jewelry k 10-18,9.5-17.5,10-19 axsa 26 19 8',
+    'optician k 10-19,10-20 apma 27 6 4',
+    'gym ot 6-23,5.5-22,0-24 agma 28 - 1',
     'books jl 10-21,11-20,10-19 ppip 29 14 4',
     'toys jn 10-20,11-19 apx 30 - 4',
     'souvenir j 9-24,9-23,8-25 xoxa 31 30 5',
     'electronics k 10-20,9-21 aaxx 22 - 7',
-    'furniture lnh 10-19,11-19 iaga 32 - 3',
+    'furniture lvC 10-19,11-19 iaga 32 - 3',
     'gallery qo 10-18,11-18 ggig 33 - 1',
-    'hotel HIE 0-24 slsm 0 - 0',
-    'office kGo 9-18,9-19,8-20 aaga 34 - 3',
-    'school or 8-17,8-18 ahha 34 - 1',
+    'hotel HIJ 0-24 slsm 0 - 0',
+    'office Go 9-18,9-19,8-20 aaga 34 - 3',
+    'school oG 8-17,8-18 ahha 34 - 1',
     'clinic Go 9-18,8-19 aaga 34 5 2',
-    'church Hr 0-0,9-13 hh 0 - 0',
+    'church HJ 0-0,9-13 hh 0 - 0',
     'fabric jm 9-18,9-17.5 xaxp 35 18 8',
     'wholesale jm 9-18,9-17 xxax 31 - 9',
     'lighting l 10-18,9.5-18 xaxa 36 - 7',
     'supply mp 9-17,8.5-17.5 xoxa 37 - 8',
-    'tattoo gf 12-24,12-22 pmap 0 - 5',
+    'tattoo f 12-24,12-22 pmap 0 - 5',
     'smoke km 10-26,9-24 aax 38 - 5',
     'pets jm 9-20,10-19 apa 30 17 4',
-    'theatre Id 12-23.5,18-23 ttm 0 - 0',
+    'theatre IH 12-23.5,18-23 ttm 0 - 0',
     'cosmetics ko 10-21,10-20 agim 39 - 3',
     'leather j 10-19,10-18.5 xoxa 40 - 8',
     'music jd 11-21,12-20 ppxa 41 15 5',
@@ -178,6 +178,19 @@
   S.data = function () { return bytes('assets/city/shops.bin?v=' + VERSION).then(read).catch(function (e) { console.warn('shops', e); }); };   // which shops there are: before the first tile
   S.load = function () { return sheets().catch(function (e) { console.warn('signs', e); }).then(goods).catch(function (e) { console.warn('windows', e); }); };   // the lettering: can come after the title (plain boards until then)
 
+  // SoHo's iron fronts are built by hand (V.IRON, villages.js) and their plain buildings left out of the tiles, but which shops they have is in shops.bin all the
+  // same. Each becomes a front of its tile again, without walls (wall: -1) and with `iron`: { n bays, e: the width of the end piers, d: which bays have doors, c: its paint }.
+  var irons = null;
+  function hand(t, D) {
+    var V = RP.Villages; if (!V || !V.IRON) return;
+    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g, e: o.e }); }); }
+    irons.forEach(function (h) {
+      var mx = (h.x + h.x1) / 2 - t.x0 - 128, mz = (h.z + h.z1) / 2 - t.z0 - 128, L = Math.hypot(h.x1 - h.x, h.z1 - h.z), f = null, best = 3; if (Math.abs(mx) > 150 || Math.abs(mz) > 150) return;
+      D.f.forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } }); if (!f) return;
+      var dx = (h.x1 - h.x) / L, dz = (h.z1 - h.z) / L; t.fronts.push({ x: h.x - t.x0 - 128, z: h.z - t.z0 - 128, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: h.g, H: h.H, b: -1, si: 2, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: [], id: f.id, wall: -1, n: 0, iron: { n: h.n, e: h.e, d: h.d, c: h.c } });
+    });
+  }
+
   // ------------------------------------------------------------------ a tile's walls and their fronts
   S.tile = function (t) {
     if (!t.walls) return; var g = t.walls.geometry, B = t.wallBuf, n = B.byteLength / 32, A = new Float32Array(n * 2), I = new Int16Array(B), U16 = new Uint16Array(B), U8 = new Uint8Array(B), D = tiles && tiles[t.k], i, j; t.shopWall = null; t.fronts = [];
@@ -190,6 +203,7 @@
         for (k = i; k < j; k++) { A[k * 2] = f.base; A[k * 2 + 1] = U8[k * 32 + 23] & 128 ? f.nc : 0; W[k] = t.fronts.length; } t.fronts.push(o);
       }
     }
+    if (D) hand(t, D);
     g.setAttribute('aShop', new T.InstancedBufferAttribute(A, 2));
   };
   S.init = function () { RP.City.on('tile', S.tile); };   // (before anything else that listens for tiles)
@@ -291,15 +305,17 @@
     '        fSun *= mix(1.0, sk > 0.0 ? cov(y, 0.0, sy0 - sn.y * sk * dg, w.y + 0.02) : 1.0, inS * step(y, sy0));',
     '        if (openF) { wGlass = 0.0; front *= 1.0 - glz; fEmi += cGlass * glz * inS; } if (hd * near > 0.01) roughF = mix(roughF, 0.3, hd);',
     '        wall = mix(wall, front, inS * cov(y, -1.0, sy1 + 0.10, w.y)); { float m = inS * cov(y, -1.0, sy1 + 0.10, w.y); fRough = mix(fRough, roughF, m); fMetal = mix(fMetal, metalF, m); if (ownC || y < sy0) nt *= 1.0 - m * 0.9; } fOcc *= mix(1.0, 0.8, inS * step(y, sy0)); }',
-    '    } else {',
+    // cast iron without a shop of ours: nearly all glass between slim round columns, over a low iron panel, a lit showroom behind it
+    '    } else { bool iron = si == 2 && base == 2.0 && L > 2.4; if (iron) base = 3.0;',
     // a house with a stoop: its door and the tall windows of the parlour floor stand `rise` metres up, under them the basement's barred windows in rough stone
     '      float rise = (bf & 128) != 0 && base == 1.0 && (wf & 12) != 0 ? (si == 1 ? 1.55 : si == 22 ? 0.95 : 0.36) : 0.0, yS = y; bool under = rise > 0.0 && y < rise, parlour = rise > 0.8 && !under; if (under) g = rise; else { y -= rise; g -= rise; }',
-    '      vec3 cB = base == 2.0 ? cT * 0.92 : parlour ? cW * 0.95 : base == 1.0 && si != 1 ? mix(cW, cT, step(0.5, h11(seed + 8.0))) : base == 3.0 ? mix(cT, vec3(0.16, 0.16, 0.17), 0.6) : cW * 0.95;',
-    '      float rg = base == 2.0 || (base == 1.0 && si != 1 && P3.x >= 4.0) ? max(grid(y, 0.56, 0.035, w.y), grid(u + fract(floor(y / 0.56) * 0.5) * 1.3, 1.3, 0.03, w.x) * (base == 2.0 ? 1.0 : 0.0)) : 0.0; if (under && rise > 0.8) rg = max(grid(y, 0.31, 0.03, w.y), grid(u + fract(floor(y / 0.31) * 0.5) * 0.9, 0.9, 0.025, w.x));',
-    '      if (!parlour) wall = mix(wall, cB * (0.55 + 0.45 * tex) * (0.8 + 0.2 * big) * mix(1.0, 0.72 + 0.28 * smoothstep(0.0, 1.2, yS), age) * (1.0 - 0.38 * rg), base == 0.0 ? 0.0 : 1.0);',
+    '      vec3 cB = base == 2.0 ? cT * 0.92 : parlour ? cW * 0.95 : base == 1.0 && si != 1 ? mix(cW, cT, step(0.5, h11(seed + 8.0))) : iron ? cT * 0.95 : base == 3.0 ? mix(cT, vec3(0.16, 0.16, 0.17), 0.6) : cW * 0.95;',
+    '      float rg = base == 2.0 || (base == 1.0 && si != 1 && P3.x >= 4.0) ? max(grid(y, 0.56, 0.02, w.y), grid(u + fract(floor(y / 0.56) * 0.5) * 1.3, 1.3, 0.018, w.x) * (base == 2.0 ? 1.0 : 0.0)) : 0.0; if (under && rise > 0.8) rg = max(grid(y, 0.31, 0.03, w.y), grid(u + fract(floor(y / 0.31) * 0.5) * 0.9, 0.9, 0.025, w.x));',
+    '      if (!parlour) wall = mix(wall, cB * (0.55 + 0.45 * tex) * (0.8 + 0.2 * big) * mix(1.0, 0.72 + 0.28 * smoothstep(0.0, 1.2, yS), age) * (1.0 - 0.55 * rg), base == 0.0 ? 0.0 : 1.0);',
+    '      if (rg > 0.0 || !under && w.y < 0.06 && (base == 2.0 || (base == 1.0 && si != 1 && P3.x >= 4.0))) { float dj = (fract(y / 0.56 + 0.5) - 0.5) * 0.56; if (!under) nt.y += (cov(dj, -0.035, 0.0, w.y) - cov(dj, 0.0, 0.035, w.y)) * 0.8 * smoothstep(0.06, 0.03, w.y); }',   // the joint is a groove: its upper edge in shade, its lower lip in the light
     '      if (base == 5.0) { cB = cT * 0.95; }',
-    '      float gb = base == 5.0 ? L : base == 3.0 ? 3.1 : base == 4.0 ? 4.6 : base == 2.0 ? 3.3 : bw, ed = base == 1.0 ? edge : 0.4, n = max(1.0, floor((L - 2.0 * ed) / gb + 0.5)), sw = (L - 2.0 * ed) / n, k = clamp(floor((u - ed) / sw), 0.0, n - 1.0), sx = u - ed - (k + 0.5) * sw, rk = h11(k * 7.0 + seed); bool main = (wf & 12) != 0 || base != 1.0 && face == 1, ends = si == 1 || si == 22 || h11(seed + 9.0) < 0.35; float dk = main ? floor(n * (base == 1.0 && ends ? (h11(seed + 1.0) < 0.5 ? 0.02 : 0.98) : 0.5)) : -9.0; bool door = abs(k - dk) < 0.5 && L > 3.5, none = under && (door || rise < 0.8); if (under) door = false;',
-    '      float ow = base == 3.0 ? sw - 0.3 : base == 4.0 ? min(3.4, sw - 0.8) : base == 2.0 ? min(2.1, sw - 0.9) : min(1.05, sw - 0.6), oh = base == 3.0 ? g - 0.55 : base == 4.0 ? min(3.4, g - 0.6) : base == 2.0 ? min(3.0, g - 0.75) : parlour ? min(2.3, g - 0.8) : under ? rise - 0.5 : 1.75, os = base == 3.0 ? 0.12 : base == 4.0 ? (rk < 0.5 ? 0.0 : 1.2) : base == 2.0 ? 0.55 : parlour ? 0.5 : under ? 0.22 : max(0.9, g - oh - 0.7), dp = base == 3.0 ? 0.35 : 0.22;',
+    '      float gb = base == 5.0 ? L : iron ? bw : base == 3.0 ? 3.1 : base == 4.0 ? 4.6 : base == 2.0 ? 3.3 : bw, ed = base == 1.0 || iron ? edge : 0.4, n = max(1.0, floor((L - 2.0 * ed) / gb + 0.5)), sw = (L - 2.0 * ed) / n, k = clamp(floor((u - ed) / sw), 0.0, n - 1.0), sx = u - ed - (k + 0.5) * sw, rk = h11(k * 7.0 + seed); bool main = (wf & 12) != 0 || base != 1.0 && face == 1, ends = si == 1 || si == 22 || h11(seed + 9.0) < 0.35; float dk = main ? floor(n * (base == 1.0 && ends ? (h11(seed + 1.0) < 0.5 ? 0.02 : 0.98) : 0.5)) : -9.0; bool door = abs(k - dk) < 0.5 && L > 3.5, none = under && (door || rise < 0.8); if (under) door = false;',
+    '      float ow = iron ? sw - 0.36 : base == 3.0 ? sw - 0.3 : base == 4.0 ? min(3.4, sw - 0.8) : base == 2.0 ? min(2.1, sw - 0.9) : min(1.05, sw - 0.6), oh = iron ? g - 1.0 : base == 3.0 ? g - 0.55 : base == 4.0 ? min(3.4, g - 0.6) : base == 2.0 ? min(3.0, g - 0.75) : parlour ? min(2.3, g - 0.8) : under ? rise - 0.5 : 1.75, os = iron ? 0.45 : base == 3.0 ? 0.12 : base == 4.0 ? (rk < 0.5 ? 0.0 : 1.2) : base == 2.0 ? 0.55 : parlour ? 0.5 : under ? 0.22 : max(0.9, g - oh - 0.7), dp = base == 3.0 ? 0.35 : 0.22;',
     '      if (base == 5.0) { door = false; ow = min(3.8, sw - 1.6); oh = min(3.9, g - 0.5); os = 0.0; dp = 0.35; }',
     '      if (door) { os = 0.0; ow = base == 1.0 ? 1.25 : base == 4.0 ? ow : min(2.4, sw - 0.5); oh = min(base == 1.0 ? 2.75 : 2.9, g - os - 0.35); dp = 0.4; }',
     // what is fixed to the wall between the openings, and what is painted and pasted on it
@@ -317,9 +333,10 @@
     '          else if (door) { float half2 = ow > 1.6 ? 1.0 : 0.0; f = max(1.0 - cov(g2.x, 0.12, ow - 0.12, w.x), 1.0 - cov(g2.y, 0.35, oh - 0.12, w.y)); f = max(f, line(g2.y, 2.2, 0.1, w.y)); if (half2 > 0.5) f = max(f, line(g2.x, ow * 0.5, 0.16, w.x)); cF = base == 1.0 ? mix(vec3(0.10, 0.035, 0.025), mix(vec3(0.03, 0.05, 0.045), vec3(0.16, 0.08, 0.035), h11(seed + 4.0)), h11(seed + 5.0)) : cD; if (base == 1.0) f = max(f, 1.0 - cov(g2.x, 0.3, ow - 0.3, w.x) * max(cov(g2.y, 1.1, 2.0, w.y), cov(g2.y, 2.3, oh - 0.14, w.y))); }',
     '          else { vec2 pn = base == 3.0 ? vec2(2.0, 1.0) : base == 2.0 ? vec2(3.0, 3.0) : vec2(1.0, 2.0); f = max(1.0 - cov(g2.x, 0.06, ow - 0.06, w.x), 1.0 - cov(g2.y, 0.06, oh - 0.06, w.y)); f = max(f, max(grid(g2.x, ow / pn.x, 0.05, w.x) * step(1.5, pn.x), grid(g2.y, oh / pn.y, 0.05, w.y) * step(1.5, pn.y))); if (base == 1.0 && !parlour) f = max(f, grid(q.x, 0.13, 0.016, w.x) * 0.9); }',
     '          gz = (1.0 - f) * inP; wall = mix(wall, mix(cB * 0.7, cF, inP), inO); wGlass = gz * inO; fRough = mix(fRough, 0.45, inO); nt *= 1.0 - inO; fOcc *= mix(1.0, 0.6, inO); fSun = mix(fSun, sk > 0.0 ? cov(q.y + sn.y * sk * dp, os, os + oh, w.y + 0.02) * cov(q.x + sn.x * sk * dp, -ow * 0.5, ow * 0.5, w.x + 0.02) : 0.0, inO);',
-    '          float wide = base == 3.0 ? sw * 3.0 : 4.0; vec3 li = vec3(1.0, 0.86, 0.66) * uHr.y * (base == 1.0 ? step(rk, uHr.z) * 0.9 : base == 4.0 ? 0.25 : 0.5); wide = max(wide, sw); float rx = base == 3.0 ? mod(u - ed, wide) : base == 2.0 ? mod(k, 2.0) * sw + q.x + sw * 0.5 : clamp(q.x + 2.0, 0.05, 3.95); if (base == 2.0) wide = sw * 2.0; cGlass = photo(vec2(clamp(rx, 0.02, wide - 0.02), under ? clamp(q.y + 0.8, 0.02, 2.5) : clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), vec3(wide, under ? 2.6 : g, base == 1.0 ? 4.5 : 8.0), base == 1.0 ? 20.0 + floor(h11(seed + 2.2) * 11.99) : 32.0 + floor(h11(seed + 3.1) * 3.99), 1.0, li); f0 = 0.07; }',
+    '          float wide = base == 3.0 ? sw * 3.0 : 4.0; vec3 li = vec3(1.0, 0.86, 0.66) * uHr.y * (base == 1.0 ? step(rk, uHr.z) * 0.9 : base == 4.0 ? 0.25 : 0.5) + (base == 2.0 || base == 3.0 ? vec3(1.0, 0.88, 0.70) * (iron ? 0.30 : 0.20) : vec3(0.0)); wide = max(wide, sw); float rx = base == 3.0 ? mod(u - ed, wide) : base == 2.0 ? mod(k, 2.0) * sw + q.x + sw * 0.5 : clamp(q.x + 2.0, 0.05, 3.95); if (base == 2.0) wide = sw * 2.0; cGlass = photo(vec2(clamp(rx, 0.02, wide - 0.02), under ? clamp(q.y + 0.8, 0.02, 2.5) : clamp(q.y, 0.02, g - 0.02)), vec3(-v.x, -v.y, v.z), vec3(wide, under ? 2.6 : g, base == 1.0 ? 4.5 : 8.0), base == 1.0 ? 20.0 + floor(h11(seed + 2.2) * 11.99) : iron ? (h11(seed + 3.1) < 0.4 ? 16.0 : h11(seed + 3.1) < 0.7 ? 11.0 : 13.0) : 32.0 + floor(h11(seed + 3.1) * 3.99), 1.0, li); f0 = 0.07; }',
     '        if (door && near > 0.0 && base != 4.0) { float nd = 2.0 + floor(h11(seed + 60.0) * 1.7), m = floor(100.0 + 899.0 * h11(seed + 61.0)), dx = sx / 0.17 + nd * 0.5, d = floor(dx); if (d >= 0.0 && d < nd) { float dg = mod(floor(m / pow(10.0, nd - 1.0 - d) + 0.01), 10.0); if (d < 0.5) dg = max(dg, 1.0); vec2 p = vec2(fract(dx), (y - os - oh + 0.44) / 0.24), c = vec2(mod(dg, 4.0) * 0.25, floor(dg / 4.0) * 0.33); if (p.y > 0.0 && p.y < 1.0) { vec2 kk = vec2(0.25 / 0.17, 0.33 / 0.24); vec4 mk = mark(vec2(c.x + p.x * 0.25, 1.0 - c.y - 0.33 * (1.0 - p.y)), vec2(3.0), 1.0, dX * kk, dY * kk) * near; wall = over(wall, mk, 1.0); wGlass *= 1.0 - mk.a; } } }',
     '      }',
+    '      if (iron && w.x < 0.16) { float px = sx - sign(sx) * sw * 0.5, ye = os + oh, cp = max(cov(y, ye - 0.22, ye, w.y), cov(y, 0.0, os, w.y)), ra = 0.13 * (1.0 + 0.3 * cp), on = cov(px, -ra, ra, w.x) * cov(y, 0.0, ye, w.y), t = clamp(px / 0.13, -1.0, 1.0); wall = mix(wall, cT * tS, on); wall *= 1.0 - on * 0.45 * max(line(y, os, 0.04, w.y), line(y, ye - 0.22, 0.03, w.y)); wGlass *= 1.0 - on; nt.x = mix(nt.x, smoothstep(0.16, 0.05, w.x) * t / sqrt(max(1.0 - t * t, 0.10)), on * (1.0 - cp)); }',
     '      y = yS; if (rise > 0.0) { float b = cov(y, rise - 0.02, rise + 0.14, w.y); wall = mix(wall, cT * tS, b); nt.y += b * (cov(y, rise + 0.08, rise + 0.14, w.y) - cov(y, rise - 0.02, rise + 0.04, w.y)); wGlass *= 1.0 - b; fSun *= 1.0 - cov(y, rise - 0.02 - 0.08 * sn.y * sk, rise - 0.02, w.y) * 0.7 * step(0.02, sn.z); }',   // the line between basement and house
     '    }'
   ].join('\n');

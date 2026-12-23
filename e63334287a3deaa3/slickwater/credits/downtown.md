@@ -22,3 +22,14 @@ Everything else (windows, columns, crowns, the falling water, lettering, night l
 - Many inside details, back walls and rooftop machines are left out or guessed.
 - The open arcade under the south end of the Municipal Building is closed in the game.
 - Independence Plaza, the federal building and 375 Pearl Street are plain masses with the right outline, height and rhythm of windows.
+
+## The protected landmarks of `downtownmarks.js`
+
+Which buildings are protected, their dates and architects: NYC Landmarks Preservation Commission, *Individual Landmark Sites* (`buis-pvji`) and
+*Individual Landmarks and Historic District Building Database* (`gpmc-yuvp`), NYC Open Data. Outlines and heights: the city's building footprints, as everywhere in the game.
+The fronts were drawn after the descriptions in the commission's designation reports LP-1243 (Liberty Tower), 2056 (Whitehall), 1999 (21 West Street), 2038 (American Tract
+Society), 1937 (Bennett), 1753 (Broadway-Chambers), 2191 (Morse), 2031 (Times, 41 Park Row), 1751 (Home Life and Postal Telegraph), 1927 (Bowling Green Offices), 1942 (Beaver),
+2431 (Mutual Reserve), 1951 (56-58 Pine), 0077 (Evening Post), 1955 (American Bank Note), 2515 (Curb Exchange), 1943 (Seligman), 1759 (Ahrens), 2178 (Keuffel & Esser), 2432
+(Rogers, Peet), 0962 (Excelsior), 1950 (Down Town Association), 1224 (Cary), 0076 (Lawyers' Association), 0087 (Engine 31), 1719 (Engine 7), 0829 (Battery Park Control House),
+0078 (St Peter's), 0092 (St James), 0055 (John Street Methodist) and 2167 (St George's Syrian). Only the facts were used; exact measures, window counts and shades are estimates.
+Drawn from the database alone, without a report: Mariners' Temple, the First Precinct, the Dickey house and 94 Greenwich Street.
