@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: a tied online match is a tie": "Golf Tour: un empate en línea es un empate",
+    "Golf Tour": "Golf Tour",
+    "Finish level at the top of an online match and it now says you tied for first, not that everybody won.": "Si terminas igualado en cabeza en una partida en línea, ahora dice que empataste en el primer puesto, no que ganaron todos.",
+    "Players tied for first split the win bonus, and the standings show shared places as T1.": "Quienes empatan en el primer puesto se reparten el bono de victoria, y la clasificación muestra los puestos compartidos como T1.",
     "Game tabs: all of them now fit on smaller laptops": "Pestañas de juegos: ahora caben todas en portátiles pequeños",
     "All the game tabs show without scrolling on smaller laptop screens.": "Todas las pestañas de juegos se ven sin desplazarse en portátiles pequeños.",
     "The public Games page uses each game's current name.": "La página pública de juegos usa el nombre actual de cada juego.",
