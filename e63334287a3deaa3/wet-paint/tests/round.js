@@ -64,6 +64,10 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
   });
   ok(!view.hid.length, 'columns and counters are cut away in front of the player', view.hid);
   ok(view.veil[0][1] < 0.45 && view.veil[1][1] <= 0.6 && view.veil[1][1] > view.veil[0][1] && view.veil.every(v => v[2] === 1), 'who stands in the way turns see-through, a guard less so, and solid again after', view.veil);
+  // two witnesses the same way: one mark; apart: two
+  const marks = await p.evaluate(() => { const M = WP.museum, J = M.job, out = []; J.list(); document.getElementById('sideGuard').click(); J.start(); const on = () => [...document.querySelectorAll('.badge.ask.on')].filter(e => getComputedStyle(e).visibility === 'visible').length;
+    [[[22.5, 40], [22.8, 40.5]], [[21, 18], [24.5, 18]]].forEach(w => { M.put(22.5, 26, Math.PI); J.clues = w.map(q => ({ p: { x: q[0], z: q[1] }, id: 'sam', what: 'sketch', room: 'x', at: 'grand', t: J.time })); M.frame(0.001); out.push(on()); }); J.list(); document.getElementById('sideThief').click(); return out; });
+  ok(marks[0] === 1 && marks[1] === 2, 'two witnesses the same way share a mark, two apart have one each', marks);
   const brown = await p.evaluate(() => { const R = WP.museum.world.rooms; WP.museum.world.ready(Object.keys(R)); return Object.keys(R).filter(k => { const d = R[k].sheet.canvas.getContext('2d').getImageData(0, 0, 16, 16).data; return d.some(v => v !== 255); }); });
   ok(!brown.length, 'plain walls, ceilings and frames get the colour chosen for them (the white corner of every sheet, whiteAt in js/art.js, is white)', brown);
   ok(!cam.near.length && !cam.left.length && cam.faded && cam.back, 'the camera has room at every painting: a screen in its way fades out, and comes back', cam);
