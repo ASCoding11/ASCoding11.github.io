@@ -139,6 +139,36 @@
     return ASKED[n] || (ASKED[n] = C.load().then(function () { return TEMPLATES[n] || bring(n); }).then(function () { ASKED[n] = null; return n; }, function (e) { ASKED[n] = null; throw e; }));     // (at once, beside whatever else is on its way)
   };
   C.need = function () { var L = []; [].concat.apply([], arguments).forEach(function (k) { L = L.concat(KINDS[k] && k !== 'guest' && k !== 'party' && k !== 'waiter' ? KINDS[k] : BODIES[k] ? [k] : []); }); return Promise.all(L.map(C.fetch)); };
+  // The shapes of a face (a blink, a smile: 19 of them) come with a number for every vertex, though a blink moves only the lids: two thirds of all the memory
+  // the people took. Kept here is only what moves, as finely as it is in the file (16384ths of a metre). three.js reads it when a face is first drawn and
+  // makes a picture for the card from it, four bytes a number, and would keep a copy of that too: halfway() gives the card two bytes and keeps nothing.
+  var SHAPES = {};
+  function sparse(g) {
+    var P = g.morphAttributes.position, Q = g.morphAttributes.normal, N = g.attributes.position.count, most = 0;
+    function read(at, a, n, k) { var i = 0; return { itemSize: 3, normalized: false, isBufferAttribute: true, name: at.name, count: n ? a.ix[n - 1] + 1 : 0, sparse: a,
+      seek: function (v) { var ix = a.ix; if (i >= n || ix[i] > v) i = 0; if (ix[i] < v && ix[i + 1] < v) { var lo = i, hi = n; while (lo < hi) { var m = lo + hi >> 1; if (ix[m] < v) lo = m + 1; else hi = m; } i = lo; } else if (ix[i] < v) i++; return i < n && ix[i] === v ? i * 3 : -1; },
+      getX: function (v) { var j = this.seek(v); return j < 0 ? 0 : k[j] * this.unit; }, getY: function (v) { var j = this.seek(v); return j < 0 ? 0 : k[j + 1] * this.unit; }, getZ: function (v) { var j = this.seek(v); return j < 0 ? 0 : k[j + 2] * this.unit; }, getW: function () { return 0; } }; }
+    var A = [], B = [];
+    P.forEach(function (p, s) {
+      var q = Q && Q[s], list = [], i, c; for (i = 0; i < N; i++) if (Math.abs(p.getX(i)) + Math.abs(p.getY(i)) + Math.abs(p.getZ(i)) > 1e-5 || q && Math.abs(q.getX(i)) + Math.abs(q.getY(i)) + Math.abs(q.getZ(i)) > 0.012) list.push(i);
+      var n = list.length, a = { ix: new Uint16Array(list), p: new Int16Array(n * 3), n: new Int8Array(n * 3) }; most += n;
+      for (i = 0; i < n; i++) { var v = list[i], u = [p.getX(v), p.getY(v), p.getZ(v)], w = q ? [q.getX(v), q.getY(v), q.getZ(v)] : [0, 0, 0]; for (c = 0; c < 3; c++) { a.p[i * 3 + c] = Math.round(u[c] * 16384); a.n[i * 3 + c] = Math.round(w[c] * 127); } }
+      var x = read(p, a, n, a.p); x.unit = 1 / 16384; A.push(x); if (q) { x = read(q, a, n, a.n); x.unit = 1 / 127; B.push(x); }
+    });
+    g.morphAttributes.position = A; if (Q) g.morphAttributes.normal = B; var most3 = RP.R.renderer.capabilities.maxTextureSize, w = N * (Q ? 2 : 1), h = 1; if (w > most3) { h = Math.ceil(w / most3); w = most3; }
+    SHAPES[w + ' ' + h + ' ' + A.length] = 1; halfway();
+  }
+  function halfway() {
+    var D = T.DataArrayTexture.prototype; if (halfway.on || !T.DataUtils) return; halfway.on = true; var old = Object.getOwnPropertyDescriptor(T.Texture.prototype, 'needsUpdate');
+    Object.defineProperty(D, 'needsUpdate', { configurable: true, set: function (v) {
+      var im = this.image, t = this; if (v && im && im.data instanceof Float32Array && this.type === T.FloatType && SHAPES[im.width + ' ' + im.height + ' ' + im.depth]) {
+        var full = im.data, half = null; t.type = T.HalfFloatType;
+        t.image = { width: im.width, height: im.height, depth: im.depth, get data() { if (!half && full) { half = new Uint16Array(full.length); for (var i = 0; i < full.length; i++) if (full[i]) half[i] = T.DataUtils.toHalfFloat(full[i]); full = null; } return half || new Uint16Array(this.width * this.height * this.depth * 4); } };     // (asked again only if the card lost everything: then a face stays still)
+        t.onUpdate = function () { t.onUpdate = null; half = full = null; };
+      }
+      old.set.call(this, v);
+    } });
+  }
   C.has = function (kind) { return (KINDS[kind] || [kind]).every(function (n) { return !!TEMPLATES[n]; }); };
   function lateOnes() {
     var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late && n !== C.first(); }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x, P = [];
@@ -166,6 +196,7 @@
       // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: a roll
       // then showed a bald head. One sphere that holds any pose does for every mesh.
       o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone();
+      if (o.geometry.morphAttributes.position) sparse(o.geometry);
       if (o.name === 'Face') o.material = o.material.clone(); if (hair && BODIES[name].own) { o.material = strandsOf(o.userData.hair || rootHair(root)); return; }
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
       if (low) { m.normalMap = null; if (!m.map.userData.packed && jobs.indexOf(m.map) < 0) jobs.push(m.map); }
