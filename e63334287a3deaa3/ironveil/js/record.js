@@ -2,7 +2,7 @@
    mp.js loads before this and calls it: down, fell, start, finish, draw, results).
    FOR LOOKING AT ONLY. Nothing here makes a soldier stronger, opens anything or is sold, and nobody else is sent it. Nothing is lost by staying away:
    no streak of days, no countdown, and a challenge not done is just replaced.
-   SAVED on this browser: localStorage 'ironveil:mprecord' = {v: 1, m matches, w wins, k men down, d falls, r best run (men down in one life), p points,
+   SAVED on this browser: localStorage 'ironveil:mprecord' = {v: 1, m matches, w wins, k men down, d falls, r best run (men down in one life), p points, h places taken in Strongpoints,
    day: 'YYYY-M-D' (the player's own date), c: [how far each of today's three is]}. Anything missing or odd reads as nought. (The Locker's own count,
    'ironveil:mptally', is separate: it counts only matches against people.)
    WHAT COUNTS: a match that ends while you are in it and in which you got someone or fell. Walking out early, or practice alone, adds no match; what
@@ -20,7 +20,7 @@
     [['Bring down 3 in one life', 1, down((e) => e.run === 3)], ['Bring down 3 with a shot to the head', 3, down((e) => e.head)], ['Bring one down with a grenade', 1, down((e) => e.gun === 'grenade')]]];
   const num = (v) => (Number.isFinite(+v) ? Math.min(1e7, Math.max(0, Math.floor(+v))) : 0), day = REC.day = () => { const d = REC.now ? new Date(REC.now) : new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   const tasks = REC.tasks = (dy) => { const p = dy.split('-'), n = Math.round(Date.UTC(+p[0], p[1] - 1, +p[2]) / 864e5); return POOL.map((l, i) => l[(n + (i ? Math.floor(n / (i * 4)) : 0)) % l.length]); };
-  function read() { let j = null; try { j = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} if (!j || typeof j !== 'object' || Array.isArray(j)) j = {}; const o = { v: 1 }; for (const k of ['m', 'w', 'k', 'd', 'r', 'p']) o[k] = num(j[k]);
+  function read() { let j = null; try { j = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} if (!j || typeof j !== 'object' || Array.isArray(j)) j = {}; const o = { v: 1 }; for (const k of ['m', 'w', 'k', 'd', 'r', 'p', 'h']) o[k] = num(j[k]);
     o.day = day(); o.c = [0, 1, 2].map((i) => (j.day === o.day && Array.isArray(j.c) ? num(j.c[i]) : 0)); return o; }
   const write = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
   const rank = REC.rank = (p) => { let i = 0; while (i + 1 < RANKS.length && p >= RANKS[i + 1][0]) i++; return i; };
@@ -31,7 +31,7 @@
   REC.fell = () => { run = 0; };
   REC.down = (how) => { run++; const o = read(); o.k++; o.r = Math.max(o.r, run); mark(o, { t: 'down', head: how === 'head', gun: how === 'grenade' || how === 'melee' ? how : MO.weapon.name.indexOf('THOMPSON') >= 0 ? 'smg' : 'rifle', run: run }); write(o); };
   /* the match is over (mp.js over()): q = {k, d, won, map, real: it was a match and not practice} */
-  REC.finish = (q) => { last = null; if (was === null) return; const from = was; was = null; const o = read(); if (q.real && q.k + q.d > 0) { o.m++; o.d += q.d; if (q.won) o.w++; o.p += PTS.match + (q.won ? PTS.win : 0) + Math.min(PTS.most, q.k) * PTS.down; mark(o, { t: 'match', won: q.won, map: q.map }); write(o); }
+  REC.finish = (q) => { last = null; if (was === null) return; const from = was; was = null; const o = read(); if (q.real && q.k + q.d > 0) { o.m++; o.d += q.d; if (q.won) o.w++; o.p += PTS.match + (q.won ? PTS.win : 0) + Math.min(PTS.most, q.k + (q.took || 0)) * PTS.down; o.h += q.took || 0; mark(o, { t: 'match', won: q.won, map: q.map }); write(o); }
     if (o.p > from) last = { from: from, to: o.p, got: got.slice() }; };
 
   /* ---- drawing it: the start screen and the last screen */

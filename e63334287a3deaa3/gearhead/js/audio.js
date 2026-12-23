@@ -1,6 +1,7 @@
 /* Idle Garage Tycoon sound, all made in code with Web Audio (no sound files). Nothing plays until the first key, click or
    touch (browsers require that). GH.Audio.start() on first input; engine(on, rpm, load) every frame while driving;
-   sfx(name) for one-off sounds; music runs a short upbeat loop (bass, chords, hats) generated from note lists. */
+   sfx(name) for one-off sounds; the music is three short loops (bass, chords, tune, drums) written out as note lists: two take turns in
+   the garage, the third plays while you drive (A.drive). */
 (function () {
   'use strict';
   var GH = window.GH, A = GH.Audio = { ok: false, sfxVol: 0.8, musicVol: 0.45 };
@@ -84,24 +85,48 @@
     if (A._sk) A._sk.g.gain.setTargetAtTime(Math.min(0.2, amt * 0.05), ctx.currentTime, 0.05);
   };
 
-  // ---------- music: four bars of a bright loop at 116 bpm, scheduled a little ahead
-  var BPM = 116, beat = 60 / BPM, nextT = 0, step = 0, timer = null;
-  var CH = [[57, 61, 64, 68], [54, 57, 61, 64], [50, 54, 57, 61], [52, 56, 59, 64]];   // A maj7, F#m7, D maj7, E
-  var BASS = [45, 45, 57, 45, 42, 42, 54, 42, 38, 38, 50, 38, 40, 40, 52, 47];
-  var LEAD = [76, 0, 73, 76, 78, 0, 76, 73, 71, 0, 69, 71, 73, 0, 0, 0, 76, 0, 73, 76, 80, 0, 78, 76, 74, 0, 73, 71, 69, 0, 71, 0];
+  /* ---------- music, scheduled a little ahead. A loop: bpm; ch: a chord a bar; bass: a note a beat; lead: a note every half beat (0: rest);
+     at: the half beats its chords fall on; kick, snare: theirs; turns: how many times round before the other one. MIDI note numbers. */
+  var LOOPS = [
+    { name: 'open for business', bpm: 116, turns: 4, at: [0, 3, 6], kick: [0, 4], snare: [4],   // A maj7, F#m7, D maj7, E
+      ch: [[57, 61, 64, 68], [54, 57, 61, 64], [50, 54, 57, 61], [52, 56, 59, 64]],
+      bass: [45, 45, 57, 45, 42, 42, 54, 42, 38, 38, 50, 38, 40, 40, 52, 47],
+      lead: [76, 0, 73, 76, 78, 0, 76, 73, 71, 0, 69, 71, 73, 0, 0, 0, 76, 0, 73, 76, 80, 0, 78, 76, 74, 0, 73, 71, 69, 0, 71, 0] },
+    { name: 'coffee break', bpm: 98, turns: 2, at: [0, 5], kick: [0, 3], snare: [4],   // D maj7, B m7, G maj7, A, F#m7, B m7, G maj7, A7: slower, with room in it
+      ch: [[50, 54, 57, 61], [47, 50, 54, 57], [55, 59, 62, 66], [57, 61, 64], [54, 57, 61, 64], [47, 50, 54, 57], [55, 59, 62, 66], [57, 61, 64, 67]],
+      bass: [38, 0, 45, 38, 35, 0, 42, 35, 43, 0, 38, 43, 45, 0, 40, 45, 42, 0, 49, 42, 35, 0, 42, 35, 43, 0, 38, 43, 45, 43, 40, 37],
+      lead: [0, 0, 69, 0, 74, 0, 73, 69, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 71, 0, 74, 0, 78, 74, 76, 0, 0, 73, 0, 0, 0, 0,
+        0, 0, 69, 0, 73, 0, 76, 73, 74, 0, 71, 0, 66, 0, 0, 0, 0, 0, 67, 71, 74, 0, 71, 0, 73, 0, 0, 76, 0, 0, 0, 0] },
+    { name: 'open road', bpm: 132, turns: 1, at: [0, 2, 3, 5, 6], kick: [0, 2, 4, 6], snare: [2, 6],   // E m, C, G, D, then E m, C, D, D: quicker, a beat under every step
+      ch: [[52, 55, 59], [48, 52, 55], [55, 59, 62], [50, 54, 57], [52, 55, 59], [48, 52, 55], [50, 54, 57], [50, 54, 57]],
+      bass: [40, 40, 52, 40, 36, 36, 48, 36, 43, 43, 55, 43, 38, 38, 50, 38, 40, 40, 52, 40, 36, 36, 48, 36, 38, 38, 50, 38, 38, 50, 42, 38],
+      lead: [76, 0, 79, 76, 0, 74, 71, 0, 72, 0, 76, 72, 0, 71, 67, 0, 74, 0, 79, 74, 0, 71, 74, 0, 78, 0, 74, 69, 0, 0, 0, 0,
+        83, 0, 79, 76, 0, 79, 83, 0, 84, 0, 79, 76, 0, 72, 76, 0, 78, 0, 81, 78, 0, 74, 78, 0, 81, 0, 0, 78, 74, 0, 0, 0] }
+  ];
+  var DRIVING = 2, nextT = 0, timer = null, on = 0, step = 0, turn = 0, home = 0, road = false;
+  A.LOOPS = LOOPS;
+  A.drive = function (d) { road = !!d; };
+  // which loop the next half beat belongs to. They change over on a bar line, never in the middle of one
+  A.nextStep = function () {
+    if (step % 8 === 0) {
+      if (step >= LOOPS[on].lead.length) { step = 0; if (++turn >= LOOPS[on].turns && on !== DRIVING) { turn = 0; home = 1 - home; } }
+      var want = road ? DRIVING : home; if (want !== on) { on = want; step = turn = 0; }
+    }
+    return { m: LOOPS[on], loop: on, s: step++ };
+  };
   function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
   function startMusic() { nextT = ctx.currentTime + 0.2; timer = setInterval(schedule, 60); }
   function schedule() {
     if (!ctx || A.musicVol <= 0.001 || document.hidden) { nextT = ctx.currentTime + 0.1; return; }
     while (nextT < ctx.currentTime + 0.25) {
-      var s8 = step % 32, bar = Math.floor(s8 / 8), t = nextT;
-      if (s8 % 2 === 0) tone(hz(BASS[(s8 / 2) % 16]), 'triangle', t, 0.01, 0.35, beat * 0.9, musicBus);
-      if (s8 % 8 === 0 || s8 % 8 === 3 || s8 % 8 === 6) CH[bar].forEach(function (n) { tone(hz(n), 'sawtooth', t, 0.02, 0.035, beat * 0.8, musicBus); });
-      if (LEAD[s8]) tone(hz(LEAD[s8]), 'square', t, 0.01, 0.05, beat * 0.4, musicBus);
+      var q = A.nextStep(), m = q.m, s8 = q.s, h = s8 % 8, bar = Math.floor(s8 / 8), beat = 60 / m.bpm, t = nextT, b = m.bass[s8 / 2];
+      if (s8 % 2 === 0 && b) tone(hz(b), 'triangle', t, 0.01, 0.35, beat * 0.9, musicBus);
+      if (m.at.indexOf(h) >= 0) m.ch[bar].forEach(function (n) { tone(hz(n), 'sawtooth', t, 0.02, 0.035, beat * 0.8, musicBus); });
+      if (m.lead[s8]) tone(hz(m.lead[s8]), 'square', t, 0.01, 0.05, beat * 0.4, musicBus);
       noise(t, 0.04, s8 % 2 ? 0.06 : 0.1, 8000, 0.8, musicBus, 'highpass');
-      if (s8 % 4 === 0) tone(60, 'sine', t, 0.005, 0.5, 0.18, musicBus, 40);
-      if (s8 % 8 === 4) noise(t, 0.12, 0.18, 1800, 0.8, musicBus);
-      nextT += beat / 2; step++;
+      if (m.kick.indexOf(h) >= 0) tone(60, 'sine', t, 0.005, 0.5, 0.18, musicBus, 40);
+      if (m.snare.indexOf(h) >= 0) noise(t, 0.12, 0.18, 1800, 0.8, musicBus);
+      nextT += beat / 2;
     }
   }
 })();
