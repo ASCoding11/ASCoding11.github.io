@@ -1,7 +1,7 @@
 // Times Square (node tests/play.js tests/timessquare-check.js; Q=low|medium|high, LANG=es, TOUCH=1, SPOTS=square,42 for some of the places):
 // stands in its places by day and by night; the sheets of the adverts load, every screen has something to show, the headlines follow the story,
 // the shapes and the draw calls stay within what MANHATTAN.md allows, the script of the screens stays cheap, you can walk there
-const Q = process.env.Q || 'medium', SPOTS = { square: [-20, -88, 0], south: [4, 75, 180], '44': [-140, 73, 90], '42': [-60, 236, 90], eighth: [-268, 236, 150], carnegie: [-3, -845, 0], b53: [-90, -640, 180] }, want = (process.env.SPOTS || 'square,south,44,42,eighth').split(',');
+const Q = process.env.Q || 'medium', SPOTS = { square: [-20, -88, 0], south: [4, 75, 180], '44': [-140, 73, 90], '42': [-60, 236, 90], eighth: [-268, 236, 150], carnegie: [-3, -845, 0], b53: [-90, -640, 180], sixth: [270, -900, 0] }, want = (process.env.SPOTS || 'square,south,44,42,eighth').split(',');
 await ev(() => __RP__.start('new')); await ev(() => { if (RP.Run.cur) RP.Run.quit(); });
 const a = await ev(() => { const S = RP.Screens, M = RP.ScreenMap, L = RP.Landmarks, bad = []; S.list.forEach(s => { if (s.kind === 2 && !s.at) bad.push(s.o.s); if ((s.kind === 0 || s.kind === 7) && !(s.ads && s.ads.length)) bad.push('no adverts'); if (!(s.w > 0 && s.h > 0)) bad.push('flat ' + s.kind); });
   const ids = new Set(Object.keys(RP.missions.list)), unknown = ids.size ? S.NEWS.filter(n => n[0] && !ids.has(n[0])).map(n => n[0]) : ['no list of missions'], es = document.documentElement.lang === 'es' || localStorage.getItem('backroom:lang') === 'es' ? S.NEWS.filter(n => RP.t(n[1]) === n[1]).length : 0;
