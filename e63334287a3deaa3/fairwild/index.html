@@ -6639,13 +6639,16 @@ $('copyInvite').onclick = () => { const t = $('inviteLink').textContent; try { n
 // the end of a match: standings, and the win bonus once everyone still in the room has finished
 function renderMatchEnd() {
   const r = GS.round, ps = matchPlayers(), all = ps.every((p) => p.done);
-  const rows = ps.map((p, i) => `<tr${p.me ? ' class="tot"' : ''}><td>${i + 1}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.c};margin-right:6px"></span>${esc(p.n)}</td><td>${p.done ? p.tot : '…'}</td><td>${toParStr(p.tp)}</td><td>${p.done ? 'Finished' : 'Thru ' + p.hi}</td></tr>`).join('');
+  // level scores share a place, as on any golf leaderboard: T1, T1, 3
+  const place = (p) => { const n = ps.filter((q) => q.tp < p.tp).length + 1; return (ps.filter((q) => q.tp === p.tp).length > 1 ? 'T' : '') + n; };
+  const rows = ps.map((p) => `<tr${p.me ? ' class="tot"' : ''}><td>${place(p)}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.c};margin-right:6px"></span>${esc(p.n)}</td><td>${p.done ? p.tot : '…'}</td><td>${toParStr(p.tp)}</td><td>${p.done ? 'Finished' : 'Thru ' + p.hi}</td></tr>`).join('');
   let bonus = '';
   if (all && ps.length > 1 && !MP.paid) {
     MP.paid = 1;
-    const me = ps.find((p) => p.me), beat = ps.filter((p) => !p.me && p.tot > me.tot).length, won = ps.every((p) => p.me || p.tot >= me.tot);
-    const x = addXp(beat * XP_BEAT + (won ? XP_WIN : 0));
-    MP.bonus = x ? `${won ? 'You won! ' : ''}+${x} XP for beating ${beat} ${beat === 1 ? 'player' : 'players'}.` : 'No bonus this time.';
+    const me = ps.find((p) => p.me), beat = ps.filter((p) => !p.me && p.tot > me.tot).length, first = ps.every((p) => p.tot >= me.tot), n = ps.filter((p) => p.tot === me.tot).length;
+    // a tie for first is nobody's win: the players level at the top split the win bonus
+    const x = addXp(beat * XP_BEAT + (first ? XP_WIN / n : 0)), forBeat = beat ? ` for beating ${beat} ${beat === 1 ? 'player' : 'players'}` : '';
+    MP.bonus = first && n > 1 ? `You tied for first! +${x} XP${forBeat ? forBeat + ' and' : ' for'} your share of the win bonus.` : x ? `${first ? 'You won! ' : ''}+${x} XP${forBeat}.` : 'No bonus this time.';
   }
   if (MP.bonus && MP.paid) bonus = ' ' + MP.bonus;
   $('endMatch').innerHTML = `<p>${all ? (ps.length > 1 ? 'Final standings.' : 'Nobody else finished this match.') : 'Waiting for the others to finish. Stay here to collect the win bonus.'}${bonus}</p><table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>To par</th><th></th></tr>${rows}</table>`;
