@@ -177,6 +177,7 @@ def lay(f, i):
     if not nr and not f.flag and not always(f, ar, LAT[i]) and not [q for q in got if q[0] > 1.05]: return None
     most = max(1, int(room / 3.0)); n = nr if nr else min(len(got), max(1, round(f.L / 6.5))) or 1
     if nr and len(got) > n: n = min(len(got), n + 1 if f.L / (n + 1) > 4.5 else n)   # (the register misses some)
+    while n < len(got) and (got[n][4] == 'r' and f.L / (n + 1) > 4.4 or got[n][0] > 1.2 and f.L / (n + 1) > 5.4): n += 1   # (nor does it stop a place that is known for certain, where the house is wide enough: an avenue's shops are 4 to 6 m wide)
     if {'ct', 'can', 'j47', 'curryhill', 'whole'} & set(ar): n = max(n, min(int(room / 5.0), len(got)))
     if street(f) in BIG and always(f, ar, LAT[i]) and not f.flag: n = max(n, round(room / 8))   # (the big crosstown streets: more shops than the lists of restaurants know of)
     n = min(n, most); live = got[:n]
@@ -241,9 +242,10 @@ def main():
             while w > 250: rec.append((lk, 250, sg)); w -= 250
             rec.append((lk, w, sg))
         # signs that stand out or hang upstairs: the tall ones of the trades here, and trades one flight up
-        res[i] = (rec, q[1])
+        res[i] = (rec[::-1], q[1])   # (here everything is measured from x0, which is a front's RIGHT end as you stand before it; the game lays the shops out from the left)
     for i in sorted(res): OUT[(FR[i].tx, FR[i].tz)].append((FR[i],) + res[i])
     J = dict(looks=LOOKS, areas=AREAS, cell=CELL, signs=[[s['words'], s['style'], s['col'], s['w'], 1 if s['small'] else 0, s.get('sq', -1)] for s in SF], tall=[[s['kinds'], s['areas'], s['style'], s['col'], s['w']] for s in ST], kinds=list(K), ups={k: [i for i in BYKIND[k] if '*' in SF[i]['areas']] for k in K if K[k][3]}, own={a: {k: l for k in K if K[k][3] for l in [[i for i in BYKIND[k] if a in SF[i]['areas']]] if l} for a in ('kt', 'ct', 'li', 'stm', 'curry', 'j47')})
+    J['floors'] = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/floors.json'))   # (floors.py: hand-made buildings that get a street floor)
     b = bytearray(); head = json.dumps(J, separators=(',', ':'), ensure_ascii=False).encode(); b += struct.pack('<I', len(head)) + head; b += b'\0' * (-len(b) % 4); keys = list(K)
     b += struct.pack('<I', len(OUT)); nf = 0
     # a tile: i8 x, i8 z, u16 fronts; a front: i16 x2 the middle (1/8 m from the tile's), u16 length (1/8 m), u8 x2 its areas, u8 shops, u8 trades upstairs; a shop: u8 look, u8 cells, u16 sign (0 none)
@@ -259,4 +261,4 @@ def main():
         for i in sorted(res, key=lambda i: FR[i].x + FR[i].z):
             f = FR[i]
             if sys.argv[2] in f.name and inside(LAT[i], LON[i], [(40.76, -74.03), (40.76, -73.93), (40.70, -73.93), (40.70, -74.03)]): print(f.raw, round(f.x), round(f.z), f.L, f.ar, [(LOOKS[r[0]], r[1], SF[r[2] - 1]['words'] if r[2] else '') for r in res[i][0]], res[i][1])
-main()
+if __name__ == '__main__': main()
