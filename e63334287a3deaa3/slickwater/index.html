@@ -35,10 +35,8 @@ if (!window.SW_LOCKED) LoadScreen.open({
   game: 'slickwater', name: 'Grand Burglary', line: 'Two thieves, one debt, and all of Manhattan to take it from.',
   art: 'load.webp', spot: '80% 60%', spotUp: '98% 50%',   // the river from Brooklyn at 20:28, High; made by Light with tests/fly.html (x 2000, y 5, z 5650, yaw -83, pitch 11, fov 54)
   tiny: 'data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASoYAA8APrVInkmnJCKhMAgA4BaJYwCsACDgtByAWFpX8DE4AP6xZlpu7wgvHLaSDeCeaYkclmbtkhuR8C8kLxkJ387XNc83IlozXuYQPRV49MVquiciQo+EZqD1C0woVH4pBZxX+YB1oE1S8nmSv68WC9WgyumCEQu5Mfb3FgVTqSgphsokdYCUABTz2gzVEZW3AAAA',
-  kb: (function () {   // what is fetched before the streets are laid, by quality (measured with tools/screens/load.js; as js/render.js picks it)
-    var KB = { low: 10500, medium: 12800, high: 19900 }, q = null; try { q = (JSON.parse(localStorage.getItem('slickwater:settings')) || {}).quality; } catch (e) {}
-    return KB[q] || (matchMedia('(pointer:coarse)').matches ? KB.low : KB.medium);
-  })(), say: 'Fetching the city', steps: 2,
+  kb: 11200,   // what is fetched before the streets are laid, the same for every quality (measured with tools/screens/load.js)
+  say: 'Fetching the city', steps: 2,
   keys: (function () {   // the player's own keys (Controls keeps the changed ones in slickwater:settings)
     var own = {}; try { own = (JSON.parse(localStorage.getItem('slickwater:settings')) || {}).keys || {}; } catch (e) {}
     var N = { Mouse0: 'Left_click', Mouse1: 'Middle_click', Mouse2: 'Right_click', ShiftLeft: 'Shift', ControlLeft: 'Ctrl', AltLeft: 'Alt' };

@@ -614,6 +614,40 @@
     }
   });
 
+  // ------------------------------------------------------------------ 41st Street under the bus terminal: a hundred metres of cream tile and lamps, the doors to the buses, the cab stand.
+  // No sun gets in: every face here looks at the ground as far as the light is concerned (n), and has a little light of its own
+  S('ptTile', { kind: 0, tex: 'stucco', wall: '#cbc3aa', jw: 0.42, jh: 0.21, rough: 0.9, glow: 0.16, grit: 0.7 }); S('ptBlue', { kind: 0, tex: 'stucco', wall: '#2f5f8f', jw: 0.42, jh: 0.21, rough: 0.9, glow: 0.2, grit: 0.4 }); S('ptConc', { kind: 0, tex: 'concrete', wall: '#8b867c', glow: 0.1, grit: 0.9 }); S('ptGran', { kind: 0, tex: 'stucco', wall: '#4f4542', rough: 0.95, jw: 1.5, jh: 1.1, glow: 0.06 }); S('ptGate', { kind: 0, tex: 'stucco', wall: '#6d757a', jw: 8, jh: 0.12, rough: 0.9, glow: 0.08 }); S('ptTube', { kind: 0, tex: 'stucco', wall: '#f2f6ee', glow: 2.2, grit: 0 });
+  S('ptDoor', { kind: 1, bay: 1.3, fh: 2.9, w: 1.2, h: 2.74, sill: 0.08, n: 1, dep: 0.06, px: 1, py: 1, fr: 0.07, tex: 'stucco', wall: '#8f979b', mu: '#8f979b', metal: 0.5, rough: 0.4, bl: 0, e: 0, lit: 14, gl: '#e6f0ea' });
+  L.add('passage41', { x: -345, z: 323, near: 170, high: 7, cut: [],
+    shell: function (k) {
+      var X0 = -396.8, B = 103.6 / 14, D = [0, -1, 0], i, x, q = function (f, a, b, y0, y1, d, st) { var z = f > 0 ? 315 + d : 331.4 - d, l = f > 0 ? a : b, r = f > 0 ? b : a; k.quad([l, y0, z], [r, y0, z], [r, y1, z], [l, y1, z], st, { plain: true, n: D }); };
+      var sg = function (f, a, b, y0, y1, d, o) { var z = f > 0 ? 315 + d : 331.4 - d; scr(f > 0 ? [a, z, b, z] : [b, z, a, z], y0, y1, o); };
+      k.flood = ['#fff0d4', 0.55, 0.5, 0, 7, 1]; // (the city's own data hangs a dark slab over the road here, 5.4 m up, from x -406.6 to -291.8: this ceiling goes just under it, with an edge at each end)
+      [[X0, X0 + 103.6, 315, 331.4], [-406.8, X0, 316.6, 328.2], [X0 + 103.6, -291.6, 316.6, 328.2]].forEach(function (c) { k.quad([c[0], 5.36, c[2]], [c[1], 5.36, c[2]], [c[1], 5.36, c[3]], [c[0], 5.36, c[3]], 'ptConc', { plain: true, n: D }); });
+      k.quad([-291.6, 5.36, 331.4], [-291.6, 5.36, 315], [-291.6, 6.7, 315], [-291.6, 6.7, 331.4], 'ptConc', { plain: true }); k.quad([-406.8, 5.36, 316.6], [-406.8, 5.36, 328.2], [-406.8, 5.8, 328.2], [-406.8, 5.8, 316.6], 'ptConc', { plain: true });
+      [1, -1].forEach(function (f) { q(f, X0, X0 + 103.6, 0, 1.1, 0.16, 'ptGran'); q(f, X0, X0 + 103.6, 1.1, 4.25, 0.1, 'ptTile'); q(f, X0, X0 + 103.6, 4.25, 4.6, 0.12, 'ptBlue'); q(f, X0, X0 + 103.6, 4.6, 5.36, 0.1, 'ptTile'); });
+      for (i = 0; i <= 14; i++) { x = Math.max(X0 + 0.45, Math.min(X0 + 103.15, X0 + B * i));
+        // a beam from wall to wall on its two piers
+        [[-0.4, -1], [0.4, 1]].forEach(function (e) { var u = x + e[0], a = e[1] > 0 ? 331 : 315.4, b = e[1] > 0 ? 315.4 : 331; k.quad([u, 4.86, a], [u, 4.86, b], [u, 5.36, b], [u, 5.36, a], 'ptConc', { plain: true, n: D }); }); k.quad([x - 0.4, 4.86, 315], [x + 0.4, 4.86, 315], [x + 0.4, 4.86, 331.4], [x - 0.4, 4.86, 331.4], 'ptConc', { plain: true, n: D });
+        [1, -1].forEach(function (f) { var w = f > 0 ? 315 : 331.4; q(f, x - 0.4, x + 0.4, 0, 4.9, 0.5, 'ptConc'); [[-0.4, -1], [0.4, 1]].forEach(function (e) { var u = x + e[0], a = w, b = w + f * 0.5, lo = Math.min(a, b), hi = Math.max(a, b); k.quad([u, 0, e[1] > 0 ? hi : lo], [u, 0, e[1] > 0 ? lo : hi], [u, 4.9, e[1] > 0 ? lo : hi], [u, 4.9, e[1] > 0 ? hi : lo], 'ptConc', { plain: true, n: D }); }); }); }
+      k.flood = null;
+      var N = 'TDDPLTDDPRTLDP', Z = 'LPDDTRTPDDLTPR';
+      for (i = 0; i < 14; i++) { x = X0 + B * (i + 0.5); [319.2, 327.2].forEach(function (z) { [-1.7, 1.7].forEach(function (e) { k.box(x + e, z, 2.4, 0.3, 5.18, 5.3, 'ptTube', { under: true, plain: true }); }); });
+        [[1, N[i]], [-1, Z[i]]].forEach(function (e) { var f = e[0], t = e[1], z = f > 0 ? 315 : 331.4;
+          if (t === 'D') { var c = z + f * 0.2; if (f > 0) k.wall(x + 2.6, c, x - 2.6, c, 0.06, 2.96, 'ptDoor'); else k.wall(x - 2.6, c, x + 2.6, c, 0.06, 2.96, 'ptDoor'); k.box(x, z + f * 0.7, 5.8, 1.4, 3.05, 3.3, 'ptConc', { under: true }); k.box(x, z + f * 0.75, 4.6, 0.25, 2.99, 3.05, 'ptTube', { under: true, plain: true }); sg(f, x - 2.6, x + 2.6, 3.45, 4.1, 0.14, { kind: 'sign', s: i % 2 ? 'BUS TERMINAL' : 'BUSES · TICKETS · GATES', off: 0.1, rim: 0.05, k: 1.1 }); }
+          else if (t === 'P') [-1.95, 0, 1.95].forEach(function (u, j) { sg(f, x + u - 0.72, x + u + 0.72, 1.35, 3.5, 0.14, { kind: 'poster', ads: [SHOWS[(i + j * 2) % SHOWS.length]], off: 0.08, rim: 0.08, k: 0.9 }); });
+          else if (t === 'L') q(f, x - 2.4, x + 2.4, 2, 3.9, 0.13, 'ptGate'); else if (t === 'R') { q(f, x - 2.7, x + 2.7, 0.05, 3.8, 0.19, 'ptGate'); k.box(x, z + f * 0.25, 5.8, 0.4, 3.75, 4.1, 'paDoor', { plain: true, under: true }); } }); }
+      // the cab stand on the south side
+      scr([-344.9, 328.75, -347.9, 328.75], 2.75, 3.13, { kind: 'sign', s: 'TAXI STAND', off: 0.03, rim: 0, k: 1.1 }); scr([-347.9, 328.95, -344.9, 328.95], 2.75, 3.13, { kind: 'sign', s: 'TAXI STAND', off: 0.03, rim: 0, k: 1.1 }); k.box(-346.4, 328.85, 3.1, 0.18, 2.7, 3.18, 'tsDark', { plain: true, under: true });
+      [-347.6, -345.2].forEach(function (u) { k.box(u, 328.85, 0.09, 0.09, 0.1, 2.75, 'tsSteel', { plain: true }); }); k.solid(-346.4, 328.85, 1.3, 0.1, 0, 3);
+    },
+    // rails for the queue, the dispatcher's box
+    detail: function (k) {
+      [328.85, 330.05].forEach(function (z) { k.tube([[-359, 1.02, z], [-348, 1.02, z]], 0.035, 5, 'tsSteel'); k.tube([[-359, 0.6, z], [-348, 0.6, z]], 0.025, 5, 'tsSteel'); for (var x = -359; x < -347.9; x += 2.2) k.tube([[x, 0.1, z], [x, 1.02, z]], 0.035, 5, 'tsSteel'); k.solid(-353.5, z, 5.5, 0.06, 0, 1.05); });
+      k.box(-343.3, 330.2, 1.3, 1.3, 0.1, 1.1, 'paSteel', { plain: true }); [-0.6, 0.6].forEach(function (a) { [-0.6, 0.6].forEach(function (b) { k.box(-343.3 + a, 330.2 + b, 0.08, 0.08, 1.1, 2.3, 'paSteel', { plain: true }); }); }); k.box(-343.3, 330.2, 1.6, 1.6, 2.3, 2.42, 'paSteel', { under: true }); k.box(-343.3, 330.2, 0.9, 0.16, 2.24, 2.3, 'ptTube', { under: true, plain: true }); k.solid(-343.3, 330.2, 0.65, 0.65, 0, 2.4);
+    }
+  });
+
   // ------------------------------------------------------------------ The New York Minute: a cross of glass behind screens of pale ceramic rods that rise past its roof
   S('nyGl', { kind: 1, bay: 3.05, fh: 4.19, w: 2.9, h: 3.3, sill: 0.5, n: 1, dep: 0.08, px: 1, py: 1, fr: 0.04, tex: 'stucco', wall: '#adb2b4', mu: '#d5d8d8', gl: '#f2f4f4', f0: 0.3, bl: 0.45, e: 0, lit: 1.3, metal: 0.4, rough: 0.35, grit: 0.2 });
   S('nyRod', { kind: 1, bay: 1.525, fh: 4.19, w: 1.45, h: 1.15, sill: 1.35, n: 1, dep: 0.32, px: 1, py: 1, fr: 0.02, tex: 'stucco', wall: '#c3c6c6', mu: '#d5d8d8', gl: '#c4ccd0', f0: 0.08, bl: 0.2, e: 0, lit: 1.3, bn: 1, bh: 0.12, jh: 0.2, rough: 0.6, grit: 0.15 }); S('nySteel', { kind: 0, tex: 'stucco', wall: '#b9bcbd', metal: 0.3, rough: 0.5, grit: 0.2 });
