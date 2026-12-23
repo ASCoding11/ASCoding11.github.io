@@ -106,6 +106,7 @@
     view.x -= side / 2 / view.s; limits(); ask();
   };
   function zoom(f, x, y) { if (x == null) { x = w / 2; y = h / 2; } var X = view.x + (x - w / 2) / view.s, Z = view.z + (y - h / 2) / view.s; view.s *= f; limits(); view.x = X - (x - w / 2) / view.s; view.z = Z - (y - h / 2) / view.s; limits(); ask(); }
+  Mp.PICS = 'battery belvedere bethesda bowBridge bryantPark chrysler cityHall eastRiverPark empireState federalHall flatiron garden grandCentral greatLawn guggenheim highLine hudsonYards intrepid jewelStreet koreatown library littleItaly madisonPark meatpacking memorial met metLife oculus reservoir rockefeller seaport sheepMeadow soho stMarks stPatricks stockExchange tompkins unitedNations washingtonArch woolworth worldTrade'.split(' ');   // (the famous places that have a small picture: tools/map/shots.py fills this in)
   Mp.zoom = zoom; Mp.view = view; Mp.picked = function () { return pick; };
   Mp.go = function (x, z, s) { view.x = x - (w > 760 ? 165 * ui() : 0) / (s || view.s); view.z = z; if (s) view.s = s; limits(); ask(); };
   Mp.open = function (id) {
@@ -128,21 +129,34 @@
     });
     box.hidden = !L.length;
   }
+  // the way there in words: the first turns, when this is where you are going
+  function steps(a) {
+    var L = $('mpTurns'), p = you(), g = G.player, car = g && g.vehicle, w = null, many = window.innerHeight < 520 ? 0 : window.innerWidth < 760 ? 3 : window.innerHeight < 800 ? 4 : 6; L.textContent = ''; if (a && many && !(car && (car.ty.water || car.ty.air))) w = RP.Gps.find(p.x, p.z, a.x, a.z, !car); L.hidden = !w; if (!w) return;
+    var T = w.turns.slice(0, many), at = 0; T.forEach(function (q) { var i = document.createElement('li'); i.innerHTML = RP.Icons.svg(q.dir) + '<b></b><span></span>'; i.children[1].textContent = q.name || t(q.dir === 'left' ? 'Left' : q.dir === 'right' ? 'Right' : 'Turn back'); i.children[2].textContent = RP.HUD.dist(q.s - at); at = q.s; L.appendChild(i); });
+    var e = document.createElement('li'), n = w.turns.length - T.length; e.innerHTML = RP.Icons.svg('goal') + '<b></b><span></span>'; e.children[1].textContent = n > 0 ? t(n === 1 ? '1 more turn, then there' : '{n} more turns, then there', { n: n }) : t('You are there'); e.children[2].textContent = RP.HUD.dist(w.L - at); L.appendChild(e);
+  }
   function say() {
-    var p = you(), g = RP.HUD.obj && RP.HUD.obj.text, b = $('mapPick'); $('mapGoal').textContent = g ? RP.again(g) : [RP.Gps.corner(p.x, p.z), RP.Gps.district && t(RP.Gps.district)].filter(Boolean).join(', ');
-    b.hidden = !pick; if (!pick) return; var o = pick, mk = o.mark, a = mk ? K.where(o.mark) || o.mark : o, words = mk ? [RP.again(o.mark.name || ''), ''] : At.words(o), pin = K.all.pin, far = RP.HUD.dist(Math.hypot(a.x - p.x, a.z - p.z)), cor = o.sort === 'b' || o.sort === 'a' ? '' : RP.Gps.corner(a.x, a.z), off = !At.island(a.x, a.z);
+    var p = you(), g = RP.HUD.obj && RP.HUD.obj.text, b = $('mapPick'); $('mapGoal').textContent = g ? RP.again(g) : [RP.Gps.corner(p.x, p.z), t(RP.Gps.zone(p.x, p.z))].filter(Boolean).join(', ');
+    b.hidden = !pick; if (!pick) return; var o = pick, mk = o.mark, a = mk ? K.where(o.mark) || o.mark : o, words = mk ? [RP.again(o.mark.name || ''), ''] : At.words(o), pin = K.all.pin, far = RP.HUD.dist(Math.hypot(a.x - p.x, a.z - p.z)), cor = o.sort === 'b' || o.sort === 'a' ? '' : RP.Gps.corner(a.x, a.z), off = !At.reach(a.x, a.z);
     var what = mk ? '' : At.what(o), zone = o.sort === 'n' ? '' : RP.Gps.zone(a.x, a.z); $('mpName').textContent = words[0]; $('mpMeta').textContent = [what, cor || (zone && t(zone)), far].filter(Boolean).join(' · ');
     var line = $('mpLine'); line.textContent = words[1] || ''; line.hidden = !words[1]; var bl = $('mpStops'); bl.textContent = ''; bl.hidden = !o.lines; (o.lines || '').split('').forEach(function (l) { var i = document.createElement('i'), q = At.lineColor(l); i.textContent = l; i.style.background = q[0]; i.style.color = q[1]; bl.appendChild(i); });
+    var pic = $('mpPic'), src = !mk && o.tier === 0 && Mp.PICS.indexOf(o.key) >= 0 ? 'assets/map/shots/' + o.key + '.webp' : ''; if (pic.getAttribute('src') !== src) { if (src) pic.src = src; else pic.removeAttribute('src'); } pic.hidden = !src;
+    steps(mk ? K.route === mk.id && a : pin && pin.of === o.key && K.route === 'pin' && a);
     var mine = mk && mk.id === 'pin' || !mk && pin && pin.of === o.key, on = mk && K.route === mk.id, go = $('mapWay'); go.hidden = o.sort === 'y' || o.key === 'memorial' || !mk && off; go.textContent = t(mine ? 'Take it off' : on ? 'On the way there' : 'Take me there'); go.disabled = !!on && !mine; go.className = 'btn' + (mine ? '' : ' primary');
-    go.onclick = function () { if (mine) { Mp.pin(null); if (mk) pick = null; } else if (mk) around(mk.id); else { var f = At.foot(o); Mp.pin(f[0], f[1], o.en ? o.en[0] : o.name, o.key); } RP.Audio.ui('tick'); list(); say(); ask(); };
-    if (off && !mk && !words[1]) { line.hidden = false; line.textContent = t('Across the water. The bridges are shut tonight.'); }
+    go.onclick = function () { if (mine) { Mp.pin(null); if (mk) pick = null; } else if (mk) around(mk.id); else { var f = At.foot(o); Mp.pin(f[0], f[1], o.en ? o.en[0] : o.name, o.key); } RP.Audio.ui('tick'); list(); say(); beside(pick && (pick.mark ? K.where(pick.mark) : pick)); ask(); };
+    if (off && !mk && o.sort !== 'y') { line.hidden = false; line.textContent = [words[1], t(!At.beyond(o.x, o.z) ? 'No road goes there.' : words[1] ? 'The bridges are shut tonight.' : 'Across the water. The bridges are shut tonight.')].filter(Boolean).join(' '); }
   }
-  function choose(o, go, s) { if (!o.key && o.id) o = { mark: o, key: 'm' + o.id }; pick = o; if (go) { var a = o.mark ? K.where(o.mark) : o; Mp.go(a.x, a.z, s || Math.max(view.s, 0.8)); } RP.Audio.ui('tick'); list(); say(); ask(); }
+  // the card stands on the right of a wide map, at the foot of a tall one: the place it is about moves out from under it
+  function beside(a) {
+    if (!a || !h) return; if (w <= 760) { var top = $('mapPick').getBoundingClientRect().top, y = h / 2 + (a.z - view.z) * view.s; if (h > 480 && y > top - 40) { view.z += (y - ($('mapTop').offsetHeight + top) / 2) / view.s; limits(); } return; }
+    if (h <= 480) return; var u = ui(), left = w - 500 * u, x = w / 2 + (a.x - view.x) * view.s; if (x > left - 40) { view.x += (x - (330 * u + left) / 2) / view.s; limits(); }
+  }
+  function choose(o, go, s) { if (!o.key && o.id) o = { mark: o, key: 'm' + o.id }; pick = o; if (go) { var a = o.mark ? K.where(o.mark) : o; Mp.go(a.x, a.z, s || Math.max(view.s, 0.8)); } RP.Audio.ui('tick'); list(); say(); beside(o.mark ? K.where(o.mark) : o); ask(); }
   Mp.choose = choose;
   function hit(x, y) {
     var b = null, bd = 24, X = view.x + (x - w / 2) / view.s, Z = view.z + (y - h / 2) / view.s; marks().forEach(function (o) { var a = K.where(o), d = Math.hypot(w / 2 + (a.x - view.x) * view.s - x, h / 2 + (a.z - view.z) * view.s - y); if (d < bd) { bd = d; b = o; } });
     if (b) return choose(b); bd = 1e9; At.signs.forEach(function (q) { var d = Math.hypot(q.x - x, q.y - y); if (d < (q.r || 20) && d < bd) { bd = d; b = q.o; } }); if (b) return choose(b);
-    if (X < P.X0 || X > P.X1 || Z < P.Z0 || Z > P.Z1) return; if (!At.island(X, Z)) { pick = null; list(); say(); ask(); return; } Mp.pin(X, Z); choose(K.all.pin);
+    if (X < P.X0 || X > P.X1 || Z < P.Z0 || Z > P.Z1) return; if (!At.island(X, Z) || At.beyond(X, Z)) { pick = null; list(); say(); ask(); return; } Mp.pin(X, Z); choose(K.all.pin);
   }
 
   // ---- looking something up
@@ -179,7 +193,7 @@
     if (Mp.aim) { var mx = w / 2 + (wide ? 165 * ui() : 0), my = h / 2; c.lineWidth = 2; c.strokeStyle = '#eef0ec'; c.beginPath(); c.arc(mx, my, 11, 0, 6.2832); c.moveTo(mx - 20, my); c.lineTo(mx - 6, my); c.moveTo(mx + 6, my); c.lineTo(mx + 20, my); c.moveTo(mx, my - 20); c.lineTo(mx, my - 6); c.moveTo(mx, my + 6); c.lineTo(mx, my + 20); c.stroke(); }
     // how long is that? a bar of a round length
     var unit = RP.HUD.miles && RP.HUD.miles() ? [100, 250, 500, 1000, 2640, 5280].map(function (f) { return [f * 0.3048, f < 2000 ? f + ' ft' : f === 2640 ? '½ mi' : '1 mi']; }) : [[50, '50 m'], [100, '100 m'], [250, '250 m'], [500, '500 m'], [1000, '1 km'], [2000, '2 km']], pickU = unit[0]; unit.forEach(function (q) { if (q[0] * s < 150) pickU = q; });
-    var bx = w - 24, by = h - 24; if (wide) { c.lineWidth = 2; c.strokeStyle = '#eef0ec'; c.beginPath(); c.moveTo(bx - pickU[0] * s, by - 5); c.lineTo(bx - pickU[0] * s, by); c.lineTo(bx, by); c.lineTo(bx, by - 5); c.stroke(); c.textAlign = 'right'; c.font = '500 ' + 13 * U + 'px "Hanken Grotesk", sans-serif'; c.fillStyle = '#eef0ec'; c.fillText(pickU[1], bx, by - 14); }
+    var bx = pick ? w - 500 * U : w - 24, by = h - 24; if (wide) { c.lineWidth = 2; c.strokeStyle = '#eef0ec'; c.beginPath(); c.moveTo(bx - pickU[0] * s, by - 5); c.lineTo(bx - pickU[0] * s, by); c.lineTo(bx, by); c.lineTo(bx, by - 5); c.stroke(); c.textAlign = 'right'; c.font = '500 ' + 13 * U + 'px "Hanken Grotesk", sans-serif'; c.fillStyle = '#eef0ec'; c.fillText(pickU[1], bx, by - 14); }
     Mp.at = { you: [px, py], s: s };
   }
 

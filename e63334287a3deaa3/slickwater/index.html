@@ -64,6 +64,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
   <div id="aware"><b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG" x1="0" y1="1" x2="0" y2="0"><stop id="awS1" offset="0" stop-color="#ffd9ae"/><stop id="awS2" offset="0" stop-color="rgba(16,21,27,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG)" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg></div>
   <div id="objMark"><b></b><i></i><span></span></div>
   <div id="card" class="shade"><small></small><b></b><span></span><div id="cardMedals" data-noi18n></div></div>
+  <div id="place" class="shade"><b></b><span></span></div>
   <div id="bl"><canvas id="minimap" width="208" height="208"></canvas><div id="by"><div id="way"><i></i><b></b><span></span></div><div id="here"><b></b><span></span></div><div id="stealthTag">Sneaking</div></div></div>
   <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div><div id="meters"></div></div>
   <div id="tr" class="shade"><div id="patrol"><div id="clues"></div><svg viewBox="0 0 84 46" width="84" height="46"><g></g></svg><b></b><small></small></div><div id="alert"><span></span><div class="pips"><i></i><i></i><i></i><i></i><i></i></div><div class="cool"><i></i></div></div><div id="purse"><b></b><small></small></div></div>
@@ -134,7 +135,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
 <div class="screen" id="map" hidden><canvas id="mapView"></canvas>
   <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><input id="mapFind" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-noi18n><button class="btn" id="mapBack">Close</button></div>
   <div id="mapSide"><div id="mapFound" data-noi18n></div><div id="mapList" data-noi18n></div></div>
-  <div id="mapPick" data-noi18n hidden><b id="mpName"></b><div id="mpStops"></div><span id="mpMeta"></span><p id="mpLine"></p><button class="btn primary" id="mapWay"></button></div>
+  <div id="mapPick" data-noi18n hidden><img id="mpPic" alt="" hidden><b id="mpName"></b><div id="mpStops"></div><span id="mpMeta"></span><p id="mpLine"></p><ol id="mpTurns" hidden></ol><button class="btn primary" id="mapWay"></button></div>
   <div id="mapZoom"><button class="btn" id="mapIn" aria-label="Zoom in">+</button><button class="btn" id="mapLess" aria-label="Zoom out">&minus;</button><button class="btn" id="mapYou" aria-label="Back to you"><svg viewBox="0 0 24 24"><path d="M12 4l7 16-7-4-7 4z"/></svg></button></div>
 </div>
 
@@ -181,6 +182,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
     <label for="sHd">On the screen</label><select id="sHd" name="hud"><option value="full">Everything</option><option value="quiet">Only what matters</option><option value="off">Nothing</option></select>
     <label class="kb" for="sHs">Size of words and signs</label><input class="kb" id="sHs" type="range" name="hudScale" min="0.8" max="1.5" step="0.05">
     <label for="sHi">Hints for new players</label><input id="sHi" type="checkbox" name="hints">
+    <label for="sNa">Names of places as you come to them</label><input id="sNa" type="checkbox" name="names">
     <label for="sMt">The small map turns with you</label><input id="sMt" type="checkbox" name="mapTurn">
     <label for="sWm">Arrows on the road</label><select id="sWm" name="wayMarks"><option value="turns">At turns</option><option value="all">All the way</option><option value="off">Off</option></select>
     <label for="sUn">Distances</label><select id="sUn" name="units"><option value="auto">Automatic</option><option value="mi">Miles</option><option value="km">Kilometres</option></select>
