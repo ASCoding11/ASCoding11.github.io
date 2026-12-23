@@ -109,4 +109,18 @@
     build: [function (k) { k.prism(RP.Landmarks.wound([-1430, 1513.2, -1486, 1514.8, -1486, 1512.6, -1520.8, 1513.7, -1528.6, 1517, -1528.2, 1527.8, -1489.6, 1526.8, -1430, 1524.5]), -2.8, 0.38, 'pkRust'); for (var i = 0; i < 7; i++) [1511, 1525.5].forEach(function (z) { k.tube([[-1378 - i * 8, -4, z], [-1378 - i * 8, 0.2, z]], 0.22, 7, 'pkSleeper'); }); }],
     things: function (S, p) { var q = [-1377.5, 1509.6, -1430, 1513.6, -1486, 1515.2, -1486, 1513, -1520.8, 1514.1, -1528.2, 1517.2, -1527.8, 1527.4, -1489.6, 1526.4, -1430, 1524.1, -1431, 1524.1, -1396.4, 1527.4, -1377.5, 1526.6], i; for (i = 0; i + 3 < q.length; i += 2) if (q[i] - q[i + 2] !== 1) K.run(p, S, 'rail', q[i], q[i + 1], q[i + 2], q[i + 3], i > 1 && i < 16 ? 0.39 : 0.27, 1.1);
       K.scatter(p, S, ['pkset2', 'pkset1', 'pkset2'], -1522, 1516, -1436, 1524, 3.6, 0.6, ['wood']); K.umb(p, S, [[-1515, 1521], [-1505, 1519], [-1494, 1522], [-1482, 1519], [-1470, 1521], [-1458, 1518], [-1447, 1521]], [0.55, 0.2, 0.16]); } });
+  // ------------------------------------------------------------------ Pier 34: the tower that breathes for the tunnel under the river: tan brick, piers
+  // from the foot to the top, tall louvres between them, no windows to live behind (the City's plain box there goes)
+  RP.City.cuts['pk-vent34'] = { k: '-2_16', b: 0 };
+  put('vent34', [-506, 4224, -459, 4273], { near: 320, build: [function (k) {
+    var a = 0.3575, X = -482.6, Z = 4248.7, W = 15.2, L = 32.8, i, y; k.at(X, Z, a, 0.15);
+    k.box(0, 0, W + 0.5, L + 0.5, 0, 1.4, 'pkGranite', { plain: true }); k.box(0, 0, W, L, 1.4, 27, 'pkTile', { plain: true, top: 'pkSlate' }); k.box(0, 0, W - 2.6, L - 4, 27, 34, 'pkTile', { plain: true, top: 'pkSlate' }); k.box(0, 0, W - 5.6, L - 11, 34, 39.2, 'pkTile', { plain: true, top: 'pkSlate' });
+    [[W, L, 27], [W - 2.6, L - 4, 34], [W - 5.6, L - 11, 39.2]].forEach(function (q) { k.box(0, 0, q[0] + 0.35, q[1] + 0.35, q[2] - 0.7, q[2] + 0.25, 'limeP', { plain: true, under: true, top: 'pkSlate' }); }); k.box(0, 0, W + 0.24, L + 0.24, 8.4, 9, 'limeP', { plain: true, under: true });
+    // bays: louvres above, small slits below; the piers between them stand out and end in a cap of stone
+    function side(n, len, half, turn) { [-1, 1].forEach(function (e) { var s = len / n, put = function (c, w, o, d, y0, y1, st) { if (turn) k.box(c, e * (half + o), w, d, y0, y1, st, { plain: true, under: true }); else k.box(e * (half + o), c, d, w, y0, y1, st, { plain: true, under: true }); };
+      for (i = 0; i <= n; i++) { put(-len / 2 + i * s + (i ? i === n ? -0.5 : 0 : 0.5), 1.0, 0.12, 0.6, 1.4, 25.6, 'pkTile'); put(-len / 2 + i * s + (i ? i === n ? -0.5 : 0 : 0.5), 1.15, 0.14, 0.7, 25.6, 26.2, 'limeP'); }
+      for (i = 0; i < n; i++) { var c = -len / 2 + (i + 0.5) * s; put(c, s - 1.5, 0.02, 0.1, 10.6, 24.4, 'pkSlate'); for (y = 11; y < 24.3; y += 0.75) put(c, s - 1.5, 0.08, 0.16, y, y + 0.16, 'pkIron'); if (i !== n >> 1 || !turn || e < 0) put(c, 0.7, 0.02, 0.08, 3.6, 6.8, 'pkSlate'); else { put(c, 2.6, 0.06, 0.2, 0, 3.4, 'limeP'); put(c, 1.9, 0.1, 0.24, 0, 2.8, 'pkIron'); } } }); }
+    side(6, L, W / 2, false); side(3, W, L / 2, true); [-1, 1].forEach(function (e) { for (i = -2; i < 3; i++) { k.box(e * (W / 2 - 1.28), i * 5.2, 0.1, 3.6, 28.2, 32.4, 'pkSlate', { plain: true }); } });
+    k.at(); k.solid(X, Z, W / 2 + 0.3, L / 2 + 0.3, 0, 27.2, a); k.solid(X, Z, W / 2 - 1.3, L / 2 - 2, 27, 39.3, a);
+  }] });
 })();

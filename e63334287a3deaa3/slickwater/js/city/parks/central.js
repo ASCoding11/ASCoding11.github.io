@@ -26,6 +26,7 @@
     for (i = 0; i < n; i++) { var c = a0 + (i + 0.5) * w, r = (w - pier) / 2; for (j = 0; j < m; j++) { var t0 = Math.PI * j / m, t1 = Math.PI * (j + 1) / m, xa = c - Math.cos(t0) * r, xb = c - Math.cos(t1) * r, ya = ys + Math.sin(t0) * r, yb = ys + Math.sin(t1) * r; [-1, 1].forEach(function (e) { K.face(k, [[xa, ya, z + e * d / 2], [xb, yb, z + e * d / 2], [xb, y1, z + e * d / 2], [xa, y1, z + e * d / 2]], s, [0, 0, e]); }); K.face(k, [[xa, ya, z - d / 2], [xb, yb, z - d / 2], [xb, yb, z + d / 2], [xa, ya, z + d / 2]], s, [c - (xa + xb) / 2, -1, 0]); } }
     for (i = 0; i <= n; i++) { px = a0 + i * w; [-1, 1].forEach(function (e) { K.face(k, [[px - pier / 2, ys, z + e * d / 2], [px + pier / 2, ys, z + e * d / 2], [px + pier / 2, y1, z + e * d / 2], [px - pier / 2, y1, z + e * d / 2]], s, [0, 0, e]); }); }
   }
+  K.arches = arches;
   // ------------------------------------------------------------------ Bethesda Terrace. The fountain's middle is the frame's
   var FX = 203.4, FZ = -2197, B = fr(FX, FZ), HT = 4.9, st = 'pkSand';
   put('bethesda', [150, -2235, 262, -2105], { near: 240, cut: [[214.5, -2145.5, 5], [223, -2107, 5]], stone: st,
