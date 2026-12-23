@@ -26,13 +26,14 @@ def fronts(P, i):
             if h: S.append((l, *[float(round(v, 1)) for v in m + n * 1.2], L[h[0]][0])); break
     return S
 O = []
-for k, (x, z) in W.items():
+for k, (x, z, *own) in W.items():   # (two more numbers: a point before its front, where the road data has no street, as in the bend of Commerce Street)
     i = min(range(len(B)), key=lambda j: abs(B[j][1][0] - x) + abs(B[j][1][1] - z)); Q = [(float(y), sg.Polygon(p).buffer(0)) for y, p in B[i][4] if len(p) > 2]
     lv = {}
     for y, p in Q: lv[round(y)] = lv.get(round(y), 0) + p.area
     H = max(lv, key=lv.get); hi = [q for q in Q if q[0] >= H - 2.5]; P = ring(join(hi)); A = ring(join(Q)); f, g = fronts(P, i), fronts(A, i); low = [q for q in Q if q[0] < H - 2.5 and q[1].area > 25]
     # a lower part that stands in front of the higher one on a street: then the whole outline is the building, or that part would hide the front
     if any(t[0] > 4 and not any(math.dist(t[1:3], s[1:3]) < 3 for s in f) for t in g): P, f, low = A, g, []
+    if own: f = [(9, own[0], own[1], 'by hand')]
     f.sort(key=lambda s: -s[0]); up = [[round(y, 1), ring(p)] for y, p in Q if y > H + 2.5 and p.area > 25]
     O.append([k, [x, z, P, [[s[1], s[2]] for s in f], H, up, [[round(y, 1), ring(p)] for y, p in low]]]); print(k, H, ' '.join(f'{s[3]} {s[0]:.0f}' for s in f), 'up', [u[0] for u in up], 'low', [round(q[0]) for q in low])
 open('js/city/landmarks/villagesleftdata.js', 'w').write("// made by tools/landmarks/villages/left.py from left.json and the City's building outlines: name: [x, z, outline, a point before each front, height, higher parts, lower parts]\n(function () {\n  'use strict';\n  RP.Villages.LEFT = {\n" + ',\n'.join('    ' + k + ': ' + json.dumps(v, separators=(',', ':')) for k, v in O) + '\n  };\n})();\n')
