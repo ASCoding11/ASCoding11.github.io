@@ -12,7 +12,9 @@
  *   actor.startle()            a flinch, on the move or not, and a frightened face for a while
  *   actor.carry(what, color)   (or null) 'umbrella', 'coffee' (with a sip now and then), 'bag' (paper), 'case', 'duffel' (loot); null: nothing. Stays while
  *                              they walk, run and sit. The umbrella is in the left hand and the coffee in the right, the bags in the left
- *   actor.gait(style)          'own' (men's or women's plain walk), 'cool', 'brisk', 'stroll', 'slow' (old, tired), 'hurt', 'flee' (runs for dear
+ *   actor.role                 'mara', 'jonah', 'guard', 'patrol', 'robber', 'office', 'tourist', 'old', 'young' or null: their own way of standing, walking,
+ *                              running, jumping and hitting, worked out from who they are (K.roleOf). Written down in tools/people/roles.txt
+ *   actor.gait(style)          'own' (their role's, or men's or women's plain walk), any role that has a walk, 'cool', 'brisk', 'stroll', 'slow' (old, tired), 'hurt', 'flee' (runs for dear
  *                              life). Everyone in the crowd gets one of the first four
  * The clips are assets/people/moves.* (tools/people/moves.py), which arrive after the start: until then an act does nothing.
  */
@@ -52,11 +54,34 @@
   }
   AP.startle = function () { this._startle = 1; this._fear = 6; if (this.mood) this.mood('afraid'); };
 
+  // ------------------------------------------------------------------ who moves how (tools/people/roles.txt -> assets/people/roles.*)
+  // a role has its own <role>.idle, .walk, .run, .sprint, .leap and .punch to .punch3, as many of them as roles.txt gives it
+  var ROLE = { mara: 'mara', jonah: 'jonah', agent: 'mara', sentry: 'guard', sentry2: 'guard', enforcer: 'guard', elite: 'guard', marksman: 'guard', patrol: 'patrol', marlow: 'patrol', robber: 'robber', fenn: 'young', odell: 'old' };
+  // passers-by by what they look like; the rest are any of the four but old
+  var LOOK = { nym07: 'old', nym15: 'old', nym19: 'old', nyf10: 'old', nyf17: 'old', nym14: 'office', nym16: 'office', nym17: 'office', nym18: 'office', nyf13: 'office', nyf14: 'office', nyf15: 'office', nyf16: 'office', nym23: 'office', nyf18: 'office', nym02: 'young', nym04: 'young', nym05: 'young', nym25: 'young', nyf08: 'young', nyf19: 'young' }, ANY = ['own', 'own', 'office', 'tourist', 'young', 'cool'];
+  K.roleOf = function (kind, body) { return ROLE[kind] || ROLE[body.split('_')[0]] || (/^patrol/.test(body) ? 'patrol' : /^rob\d/.test(body) ? 'robber' : LOOK[body] || null); };
+  // how somebody of the crowd walks (js/crowd.js)
+  K.styleOf = function (body) { return LOOK[body] || ANY[Math.floor(Math.random() * ANY.length)]; };
+  function roleClip(a, n) { var r = a.role + '.' + n; return a.sex === 'f' && A.clips[r + 'F'] ? r + 'F' : A.clips[r] ? r : null; }
+  K.take = function (a) { var i = roleClip(a, 'idle'); if (i) a._idleN = i; a.gait('own'); };
+  // a blow or a jump of their own instead of the library's: the part of the clip used is moved along with its moment of contact, so the game's own timing stays
+  var OWNS = { jab: 'punch', cross: 'punch1', hook: 'punch2', uppercut: 'punch3', jump: 'leap' }, DEFS = {};
+  K.own = function (a, m) {
+    var n = OWNS[m.name] && roleClip(a, OWNS[m.name]), c = n && A.clips[n], o = m.c, d = m.def; if (!c) return; m.c = c; if (c.hit == null || o.hit == null) return;
+    var k = n + '/' + m.name; if (!DEFS[k]) { var c1 = d.c1 != null ? Math.min(d.c1, o.dur) : o.dur; DEFS[k] = Object.assign({}, d, { c0: c.hit * (d.c0 || 0) / o.hit, c1: c.hit + (c1 - o.hit) * (c.dur - c.hit) / (o.dur - o.hit), hand: c.hand || d.hand }); } m.def = DEFS[k];
+  };
+
   // ------------------------------------------------------------------ ways of walking
   var STYLE = { m: { own: ['walk', 'jog', 'sprint'], cool: ['cool', 'brisk', 'jog', 'sprint'], brisk: ['brisk', 'jog', 'sprint'], stroll: ['stroll', 'walk', 'jog', 'sprint'], slow: ['slow', 'walk', 'jog'], hurt: ['hurt', 'hurtRun'], flee: ['walk', 'jog', 'flee'] },
     f: { own: ['walkF', 'runF', 'sprint'], cool: ['coolF', 'briskF', 'runF', 'sprint'], brisk: ['briskF', 'runF', 'sprint'], stroll: ['strollF', 'walkF', 'runF', 'sprint'], slow: ['slowF', 'walkF', 'runF'], hurt: ['hurtF', 'hurtRun'], flee: ['walkF', 'runF', 'fleeF'] } };
+  // the walk of a role, and then its own run and sprint or everybody's
+  var LISTS = {};
+  function listOf(sex, role) {
+    var k = role + sex; if (LISTS[k]) return LISTS[k]; var a = { sex: sex, role: role }, w = roleClip(a, 'walk'), r = roleClip(a, 'run'), s = roleClip(a, 'sprint'); if (!w) return null;
+    return LISTS[k] = [w, r || (sex === 'f' ? 'runF' : 'jog'), s || 'sprint'];
+  }
   AP.gait = function (style) {
-    this._style = style || 'own'; var L = STYLE[this.sex][this._style] || STYLE[this.sex].own; if (!L.every(function (n) { return A.clips[n]; })) { this._wantGait = this._style; return; }
+    this._style = style || 'own'; var L = listOf(this.sex, this._style === 'own' && this.role ? this.role : this._style) || STYLE[this.sex][this._style] || STYLE[this.sex].own; if (!L.every(function (n) { return A.clips[n]; })) { this._wantGait = this._style; return; }
     if (this._gait[0].F === L) return; if (this._mW > 0.2) { this._from = A.copy(this._from || A.pose(), this.P); this._fromW = 1; }      // (changed in the middle of a step: out of the pose they are in)
     this._wantGait = null; this._gait = [Object.assign({}, this._gait[0], { F: L })].concat(this._gait.slice(1));
   };

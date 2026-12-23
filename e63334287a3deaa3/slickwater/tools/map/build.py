@@ -105,6 +105,7 @@ def places():   # places.txt: id | sort | English name | Spanish name | English 
         if len(q) < 6 or l[0] == '#': continue
         i = q[0]; k = K.get(i)
         if not k and i in G: m = G[i]; k = {'name': m[3] or m[4], 'x': float(m[1]), 'z': float(m[2]), 'tier': 'G'}
+        if not k and len(q) > 7: k = {'name': q[2], 'x': float(q[6]), 'z': float(q[7]), 'tier': 'A'}
         if not k: print('no such place:', i); continue
         x, z = k['x'], k['z']; tier = {'G': 0, 'A': 1}.get(k['tier'], 2)
         if i in seen: print('twice:', i)

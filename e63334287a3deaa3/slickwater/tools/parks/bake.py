@@ -92,6 +92,11 @@ def main():
             elif q in rel: o += [poly(m) for m in so.polygonize([sg.LineString(m) for m in rel[q][0]])] if not all(np.allclose(m[0], m[-1]) for m in rel[q][0]) else [poly(m) for m in rel[q][0]]
         for q in c.get('box', []): o.append(sg.box(*q))
         for q in c.get('poly', []): o.append(poly(np.array(q, float).reshape(-1, 2)))
+        TW = None
+        if c.get('blocks'):                    # an estate: its blocks and towers as the City has them (blocks.py)
+            BJ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blocks.json')))[c['blocks']]
+            ring = lambda b: sg.Polygon(np.array(b[0]).reshape(-1, 2), [np.array(h).reshape(-1, 2) for h in b[1:]]).buffer(0)
+            o += [ring(b) for b in BJ['blocks']]; TW = so.unary_union([ring(b) for b in BJ['towers']]).buffer(1.3, join_style='mitre')
         O = so.unary_union(o)
         if c.get('clip'): O = O.intersection(sg.box(*c['clip']))
         for q in c.get('minus', []): O = O.difference(sg.box(*q))
@@ -143,6 +148,8 @@ def main():
             for w, t in walks:
                 k = float(t.get('width', '0').split(' ')[0].replace("'", '') or 0) if t.get('width', '0').replace('.', '').isdigit() else 0
                 L.append((8, 0, SURF.get(t.get('surface', ''), None) if t.get('surface') not in (None, 'paving_stones') else c.get('pave', 'hexa'), w.buffer((k or c['paths']) / 2).intersection(O)))
+        if TW is not None:                    # nothing of ours under a tower or against its wall
+            O = so.unary_union(polys(O.difference(TW))); L = [(a, b, m, q.intersection(O)) for a, b, m, q in L]; L = [e for e in L if not e[3].is_empty]
         L = [(a, b, c.get('mats', {}).get(m, m) or c.get('pave', 'hexa'), shapely.simplify(q, 0.05)) for a, b, m, q in L]; L.sort(key=lambda e: (e[0], e[1]))
         if c.get('over'): L = []              # (what the city has there stays; only rocks, walls and fences come on top)
         if c.get('base'): L.insert(0, (-1, 0, c['base'], O))

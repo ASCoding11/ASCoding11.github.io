@@ -1,0 +1,107 @@
+# ---- to wear
+clothes|*|Uni-Clothes|EVERYDAY WEAR|c|c|red/white/white
+clothes|*|Uni-Clothes|EVERYDAY WEAR|c|c|white/red/red
+clothes|*|Aitch & Emily|FASHION|l|c|white/red/red
+clothes|*|Zarafina|WOMAN · MAN · KIDS|z|c|white/black/black
+clothes|*|Forever 29|AGAIN THIS YEAR|m|c|yellow/black/black
+clothes|*|The Mind Gap|JEANS|z|c|navy/white/white
+clothes|*|Old Gravy|FAMILY FASHION|b|c|navy/white/white
+clothes|*|Rainbow Connection Fashions|$9.99 & UP|p|c|white/magenta/purple
+clothes|*|SALE SALE SALE|LAST DAYS (SINCE 1994)|a|p|yellow/red/red
+clothes|can les|Jean Machine Denim|JEANS · JACKETS|a|b|navy/yellow/white
+clothes|*|Sportsmanlike|JERSEYS · CAPS|c|c|black/white/red
+clothes|tsq mid|I ♥ GOTHAM SHIRTS|3 FOR $20|a|p|white/red/black
+boutique|*|Maison Trop Cher|PARIS · NEW YORK|q|h|white/black/black
+boutique|soho|Acre Studio 7|READY-TO-WEAR|i|c|white/black/black
+boutique|soho|Nørd & Sønn|COPENHAGEN|j|c|grey/black/black
+boutique|soho|Comme Ci Comme Ça|MERCER STREET|i|h|black/white/white
+boutique|soho|Kiko Marusawa|TOKYO|j|c|white/red/red
+boutique|soho|Object Permanence|CLOTHING|i|c|white/black/black
+boutique|soho nolita|Dry Goods & Sundry|OUTFITTERS|y|g|darkgreen/gold/gold
+boutique|soho nolita vil|Petite Folie|DRESSES|t|p|pink/black/black
+boutique|soho vil|Linen & Lore|WOMENSWEAR|i|p|cream/black/black
+boutique|soho|Plume Atelier|NEW YORK|q|h|black/white/white
+boutique|fifth mad|Vandermeer|SINCE 1897|q|g|black/gold/gold
+boutique|fifth mad|Contessa Bruni|MILANO|i|h|cream/brown/brown
+boutique|fifth mad|Hawthorne & Pell|LONDON · NEW YORK|q|g|darkgreen/gold/gold
+boutique|fifth mad|Atelier Rousseline|PARIS|i|h|white/black/black
+boutique|fifth mad|Orsolya|COUTURE|q|h|black/white/white
+boutique|fifth mad|Lord Ashcombe|GENTLEMEN'S CLOTHIER|q|g|navy/gold/gold
+boutique|fifth mad|Fontanelli|FIRENZE|z|h|brown/cream/cream
+boutique|fifth mad|Celestine Roy|PARIS|i|h|orange/brown/brown
+boutique|meat|Hook & Hide|APPAREL|b|h|black/white/white
+boutique|meat chelsea|Raw Denim Dept.|SELVEDGE|o|h|navy/white/white
+menswear|*|Murray's Better Menswear|SUITS $199|z|p|cream/brown/brown
+menswear|*|Brooks Cousins|SHIRTS · TIES · ADVICE|q|g|navy/gold/gold
+menswear|*|Tux Deluxe|TUXEDO RENTAL|y|n|black/white/red
+menswear|les garment|Orchard Suit Exchange|WE MAKE A DEAL|a|p|yellow/navy/red
+vintage|*|Dead People's Clothes|VINTAGE|k|p|black/yellow/red
+vintage|eastv les stm vil|Second Hand Rosie|VINTAGE|l|p|purple/yellow/pink
+vintage|eastv les stm|Mothball Alley|USED CLOTHING|k|p|maroon/cream/cream
+vintage|*|Previously On Broadway|THRIFT|b|b|blue/white/yellow
+shoes|*|Heel The World|SHOES|t|c|white/black/black
+shoes|*|If The Shoe Fits|SHOES · BOOTS|b|c|red/white/white
+shoes|*|Foot Hocker|SNEAKERS|c|c|white/red/black
+shoes|*|Sneaker Pimpernel|KICKS|c|c|black/lime/white
+shoes|*|Quickstep Shoe Co.|MEN · WOMEN|z|c|black/white/white
+shoes|vil les|Boot Camp Leather|BOOTS · BELTS|b|p|brown/yellow/yellow
+sneakers shoes|soho|Sole Proprietor|SNEAKERS|c|h|black/white/white
+leather|les|Orchard Street Leather Bros.|JACKETS · COATS · DEALS|a|p|yellow/red/black
+leather|les|Lenny's Leather Land|YOU TOUCH YOU BUY|s|p|red/white/yellow
+leather|les|Moe Cohn & Daughter|LEATHER · SHEARLING · FUR|b|p|black/yellow/yellow
+leather|les|Ludlow Hide & Seek|LEATHER GOODS|k|p|brown/cream/cream
+leather|*|Bag Lady|HANDBAGS|t|c|white/black/black
+luggage|*|Discount Baggage Claim|LUGGAGE · BAGS · SCARVES|a|b|orange/white/yellow
+luggage|*|Emotional Baggage|LUGGAGE|c|c|red/white/white
+underwear|*|Victoria's Other Secret|LINGERIE|i|c|pink/white/white
+underwear|les|Orchard Corset Closet|FITTINGS|l|p|pink/maroon/maroon
+hats|*|Mad As A Hatter|HATS · CAPS|y|p|black/gold/gold
+hats|garment|Millinery Row Supply|FELTS · FEATHERS · FORMS|f|p|cream/maroon/maroon
+kids|*|Small Fry Outfitters|CHILDREN'S WEAR|r|c|yellow/blue/red
+kids|*|Tantrum & Co.|KIDS|r|c|white/orange/blue
+bridal|*|Second Time's The Charm|BRIDAL|t|h|white/grey/grey
+bridal|garment|Something Borrowed Bridal|GOWNS TO THE TRADE|t|p|pink/maroon/maroon
+fabric|garment|Mood Swings Fabrics|SILK · WOOL · LACE|f|p|black/white/yellow
+fabric|garment|B & Jay Textiles|TO THE TRADE & PUBLIC|o|p|navy/white/yellow
+fabric|garment|Spandex House Of Cards|STRETCH · SEQUINS|c|b|magenta/white/yellow
+fabric|garment|Parisian Woolens (Of 38th St)|IMPORTED CLOTH|y|p|darkgreen/cream/cream
+fabric|garment|Elliott's Remnants|$5 A YARD|a|p|yellow/red/red
+fabric|les|Delancey Fabrics & Foam|WHOLESALE · RETAIL|f|p|maroon/cream/yellow
+trims|garment|Buttons & Bygones|BUTTONS|f|p|pink/maroon/maroon
+trims|garment|Zipper Stop Go|ZIPPERS · THREAD|a|b|red/white/yellow
+trims|garment|Trim Reaper|RIBBON · LACE · BRAID|b|p|black/pink/pink
+trims|garment|Beads Me|BEADS · RHINESTONES · FEATHERS|l|p|purple/yellow/white
+trims|garment|Sixth Avenue Notions|PINS · NEEDLES · SCISSORS|o|p|white/red/navy
+trims|garment|Botani-Trim|FROGS · FRINGE · TASSELS|f|p|green/cream/cream
+wholesale|garment flo mid|IMPORTERS OF NOVELTIES|WHOLESALE ONLY|a|b|white/red/blue
+wholesale|garment flo mid chelsea|Broadway Costume Jewels|WHOLESALE ONLY|a|b|yellow/red/black
+wholesale|garment flo mid chelsea|Perfume World Order|WHOLESALE & RETAIL|a|b|white/blue/red
+wholesale|garment flo mid chelsea|Hair Plus Ultra|WIGS · EXTENSIONS|l|b|purple/white/yellow
+wholesale|*|Kwik Import Export|SCARVES · HATS · UMBRELLAS|a|b|blue/yellow/white
+costume|garment vil tsq|Halloween All Year Costumes|MASKS · WIGS|k|p|black/orange/purple
+uniform|garment les bow|Gotham Uniform Co.|CHEFS · NURSES · DOORMEN|o|p|navy/white/white
+wigs|*|House Of Wigs & Wonders|HUMAN HAIR|f|b|purple/pink/white
+cosmetics|*|Sephorable|MAKEUP|i|c|black/white/white
+cosmetics|*|Lather Rinse Repeat|SOAP · CREAM|j|p|white/black/black
+cosmetics|soho vil nolita|Apothecarium|SINCE LAST YEAR|y|g|black/gold/gold
+cosmetics|*|Beauty & The Bleach|BEAUTY SUPPLY|a|b|magenta/white/yellow
+perfume|*|Scents & Sensibility|FRAGRANCE|q|h|black/gold/gold
+# ---- jewels
+jewelry|j47|Diamond Dynasty Exchange|100 BOOTHS · 1 PRICE|a|n|blue/white/yellow
+jewelry|j47|WE BUY GOLD|DIAMONDS · WATCHES · ESTATES|a|n|yellow/red/black
+jewelry|j47|Mazel & Sons|DIAMONDS|z|g|black/gold/gold
+jewelry|j47|Rock Bottom Diamonds|WHOLESALE TO THE PUBLIC|c|c|white/blue/blue
+jewelry|j47|Four C's Jewelry Center|ENGAGEMENT RINGS|y|c|maroon/gold/gold
+jewelry|j47|International Gem Arcade|FLOORS 1 · 2 · 3|o|c|navy/gold/white
+jewelry|j47|Carat & Schtick|SETTINGS WHILE YOU WAIT|y|g|black/gold/gold
+jewelry|j47|Ice Is Nice|CHAINS · GRILLZ · WATCHES|c|n|black/white/blue
+jewelry|j47|Uncle Morty's Estate Jewels|HONEST SCALES|b|p|darkgreen/gold/gold
+jewelry|j47|The Ring Leader|WEDDING BANDS|l|c|red/white/yellow
+jewelry|*|Say Yes Already Jewelers|RINGS|y|h|black/gold/gold
+jewelry|fifth mad|Van Der Glint|JEWELLERS|q|g|navy/gold/gold
+jewelry|fifth mad|Harrow & Windermere|DIAMONDS · FIFTH AVENUE|q|g|black/gold/gold
+jewelry|fifth mad|Bellacqua|ROMA|i|h|cream/gold/gold
+jewelry|vil soho nolita|Little Shiny Things|FINE JEWELRY|t|p|white/black/black
+watches|*|Tick Tock Exchange|WATCHES BOUGHT & SOLD|z|c|darkgreen/gold/gold
+watches|*|Watch Your Watch|REPAIRS · BATTERIES|b|b|white/red/red
+watches|fifth mad|Geneva & Late|HOROLOGY|q|g|darkgreen/gold/gold

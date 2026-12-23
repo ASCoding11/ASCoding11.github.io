@@ -18,3 +18,7 @@ The cells of the leaf sheet, in order: plane, locust, pear, oak, ginkgo, cherry,
 Where the woods of Central Park are, and how thick, is `RP.Park.wood(x, z)` in `js/city/park.js` (`LAWN` and `THICK` list the open lawns and the thickets).
 
 `python3 subway.py <folder>` (needs numpy, shapely and pyproj) downloads the State's and the City's records and writes `assets/streets/subway.json`; what the numbers mean stands at its top. Raise `?v=` in `js/city/subway.js` when it changes.
+
+What is painted on the road: `node kinds.js <folder>` (reads the ground out of the tiles, 288 MB, not kept in the repo), then `python3 paint.py <folder>` (numpy, shapely, pyproj)
+writes `assets/streets/paint.json`; `python3 paintsym.py` (pillow) draws `paint.png`. **Run both again whenever `assets/city/roads.json` or the tiles are made anew**: the records name pieces
+of street by number. `js/city/paint.js` drops a record that no longer fits and `tests/streets-check.js` says how many. Raise `?v=` in `paint.js` when a file changes.
