@@ -1,28 +1,177 @@
 /*
- * The street network (RP.Roads): every piece of street between two junctions, from the City's own centre lines, with its name,
- * direction, lanes and lights. (The numbers come in the lead's next step; until then everything here answers null or nothing.)
+ * The street network (RP.Roads): 10,800 pieces of street between 6,900 junctions, from the City's own centre lines, with their names,
+ * directions, lanes, lights and the bridges' decks. Made by tools/city/graph.py (assets/city/roads.json).
  *
- *   RP.Roads.E[i]   a piece of street: { i, a, b: its junctions, P: [x, z, x, z ...] its middle from a to b, L: metres, name,
- *                   w: metres from curb to curb, f, r: lanes from a to b and from b to a (0: one-way), park: 1 cars parked on the
- *                   left of a to b, 2 on the right, 3 both, v: speed limit in m/s, y0, y1: height at a and b (bridges),
- *                   kind: 'street' | 'highway' | 'ramp' | 'bridge' }
+ *   RP.Roads.E[i]   a piece of street: { i, a, b: its junctions, P: [x, z, x, z ...] its middle from a to b, Y: [y ...] (decks only),
+ *                   S: [metres along it at each point], L: metres, name, wl, wr, w: metres from the middle to the left and right curb
+ *                   and between them, f, r: how far to the right of the middle each lane runs, those from a to b and those from b to a
+ *                   (nearest the middle first; empty: one-way), park: 1 cars parked on the left of a to b, 2 on the right, 3 both,
+ *                   v: speed limit in m/s, da, db: metres at each end that belong to the junction, sa, sb: metres at each end up to
+ *                   the far side of the crossing (stop lines are 1.3 m further), ok: true where traffic may go, cut: true when no street leads there,
+ *                   kind: 'street' | 'highway' | 'ramp' | 'deck' (bridges, viaducts) | 'park' (Central Park's drives) }
  *   RP.Roads.N[i]   a junction: { i, x, z, y, e: [numbers of its pieces of street], sig: true when it has lights }
+ *   RP.Roads.decks  the bridges and viaducts: { name, style, rail, hw: half their width, e: its piece of street }
  *
  *   near(x, z, r)          the pieces of street within r metres, nearest first: [{ e, s: metres along it, d: metres from its middle }]
  *   at(e, s, off, out)     s metres along e and off metres to the right of its middle, facing from a to b: { x, y, z, yaw }
  *   lane(e, dir, n)        how far to the right of the middle lane n runs (0: the one nearest the middle), dir 1: a to b, -1: b to a
- *   snap(x, z, yaw)        the lane nearest a place that goes most nearly that way: { e, s, dir, n, x, y, z, yaw }
+ *   next(e, dir)           where you can go on at the end of e: [{ e, dir, turn: -1 left … 0 straight on … 1 right (sine) , back }]
+ *   snap(x, z, yaw)        the lane nearest a place that goes most nearly that way (yaw may be left out): { e, s, dir, n, off, x, y, z, yaw }
  *   route(x0, z0, x1, z1)  the way there by car, keeping to one-way streets: { P: [x, z ...], L: metres, E: [[e, dir] ...] } or null
  *   name(x, z)             the street you're in: 'Broadway'. corner(x, z): 'Broadway & W 45 St'
- *   signal(n, e, t)        what the lights of junction n show to traffic that comes along e at game time t: 'go' | 'amber' | 'stop',
+ *   ends(e, dir)           what waits at the end of e going dir: 'lights' | 'stop' | '' (nothing: go on, or give way when turning)
+ *   signal(n, e, t)        what the lights of junction n show to traffic that comes along e at time t (RP.G.time): 'go' | 'amber' | 'stop',
  *                          or null without lights. walk(n, e, t): may people cross e at n: 'walk' | 'flash' | 'wait'
+ *   deck(x, z, y)          the height of the deck there that is at or below y (+ 0.6 m), or null
  */
 (function () {
   'use strict';
-  var N = RP.Roads = { E: [], N: [] };
-  N.near = function () { return []; };
-  N.at = N.snap = N.route = N.signal = function () { return null; };
-  N.lane = function () { return 0; };
-  N.name = N.corner = function () { return ''; };
-  N.walk = function () { return 'walk'; };
+  var M = RP.M, R = RP.Roads = { E: [], N: [], decks: [] }, CELL = 64, cells = new Map(), deckCells = new Set();
+  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 1;   // the straight bits: piece, start, direction, metres along, length
+  R.load = function () { return fetch('assets/city/roads.json?v=' + VERSION).then(function (r) { return r.json(); }).then(read); };
+  function read(D) {
+    var i, j, k, n = D.N.length / 4, seg = 0; R.names = D.names; R.decks = D.decks;
+    for (i = 0; i < n; i++) R.N.push({ i: i, x: D.N[i * 4] / 10, z: D.N[i * 4 + 1] / 10, y: D.N[i * 4 + 2] / 10, e: [], sig: D.N[i * 4 + 3] > 0, off: (D.N[i * 4 + 3] - 1) / 10 });
+    for (i = 0; i < D.E.length; i++) {
+      var q = D.E[i], a = R.N[q[0]], b = R.N[q[1]], dk = q[3] === 3, st = dk ? 3 : 2, inner = q[18], m = inner.length / st + 2, P = new Float32Array(m * 2), Y = dk ? new Float32Array(m) : null, S = new Float32Array(m), x = Math.round(a.x * 10), z = Math.round(a.z * 10), y = Math.round(a.y * 10);
+      P[0] = a.x; P[1] = a.z; if (dk) Y[0] = a.y;
+      for (j = 1; j < m - 1; j++) { k = (j - 1) * st; x += inner[k]; z += inner[k + 1]; P[j * 2] = x / 10; P[j * 2 + 1] = z / 10; if (dk) { y += inner[k + 2]; Y[j] = y / 10; } }
+      P[m * 2 - 2] = b.x; P[m * 2 - 1] = b.z; if (dk) Y[m - 1] = b.y;
+      for (j = 1; j < m; j++) S[j] = S[j - 1] + Math.hypot(P[j * 2] - P[j * 2 - 2], P[j * 2 + 1] - P[j * 2 - 1]);
+      var e = { i: i, a: q[0], b: q[1], name: D.names[q[2]], kind: KIND[q[3]], ok: q[4] === 1, cut: q[4] < 0, wl: q[5] / 100, wr: q[6] / 100, w: (q[5] + q[6]) / 100, park: q[7], v: q[8] * 0.447, ca: q[9], cb: q[10], da: q[11] / 100, db: q[12] / 100, sa: q[13] / 100, sb: q[14] / 100, f: q[16].map(function (v) { return v / 100; }), r: q[17].map(function (v) { return v / 100; }), P: P, Y: Y, S: S, L: S[m - 1] };
+      if (dk) { e.deck = D.decks[q[15]]; e.deck.e = i; }
+      R.E.push(e); a.e.push(i); if (b !== a) b.e.push(i); seg += m - 1;
+    }
+    sE = new Int32Array(seg); sX = new Float32Array(seg); sZ = new Float32Array(seg); sU = new Float32Array(seg); sV = new Float32Array(seg); sS = new Float32Array(seg); sL = new Float32Array(seg); seg = 0;
+    R.E.forEach(function (e) {
+      for (var j = 0; j < e.S.length - 1; j++, seg++) {
+        var x0 = e.P[j * 2], z0 = e.P[j * 2 + 1], dx = e.P[j * 2 + 2] - x0, dz = e.P[j * 2 + 3] - z0, l = Math.hypot(dx, dz) || 1e-6;
+        sE[seg] = e.i; sX[seg] = x0; sZ[seg] = z0; sU[seg] = dx / l; sV[seg] = dz / l; sS[seg] = e.S[j]; sL[seg] = l;
+        var pad = e.deck ? e.deck.hw + 1 : 0, gx0 = Math.floor((Math.min(x0, x0 + dx) - pad) / CELL), gx1 = Math.floor((Math.max(x0, x0 + dx) + pad) / CELL), gz0 = Math.floor((Math.min(z0, z0 + dz) - pad) / CELL), gz1 = Math.floor((Math.max(z0, z0 + dz) + pad) / CELL);
+        for (var gx = gx0; gx <= gx1; gx++) for (var gz = gz0; gz <= gz1; gz++) {
+          if (!pad && l > CELL) { var cx = (gx + 0.5) * CELL - x0, cz = (gz + 0.5) * CELL - z0; if (Math.abs(cx * dz - cz * dx) / l > CELL * 0.75) continue; }   // (a long slanting bit: only the cells it runs through)
+          var key = gx * 65536 + gz, L = cells.get(key); if (!L) cells.set(key, L = []); L.push(seg); if (pad) deckCells.add(key);
+        }
+      }
+    });
+  }
+
+  // the nearest point of each piece within r: _hit collects them, one for each piece
+  var _best = new Map();
+  R.near = function (x, z, r) {
+    _best.clear(); r = r || 30; var gx0 = Math.floor((x - r) / CELL), gx1 = Math.floor((x + r) / CELL), gz0 = Math.floor((z - r) / CELL), gz1 = Math.floor((z + r) / CELL), r2 = r * r;
+    for (var gx = gx0; gx <= gx1; gx++) for (var gz = gz0; gz <= gz1; gz++) {
+      var L = cells.get(gx * 65536 + gz); if (!L) continue;
+      for (var i = 0; i < L.length; i++) {
+        var k = L[i], dx = x - sX[k], dz = z - sZ[k], t = dx * sU[k] + dz * sV[k]; t = t < 0 ? 0 : t > sL[k] ? sL[k] : t; var ex = dx - sU[k] * t, ez = dz - sV[k] * t, d2 = ex * ex + ez * ez; if (d2 > r2) continue;
+        var h = _best.get(sE[k]); if (!h) _best.set(sE[k], h = { e: R.E[sE[k]], s: 0, d2: 1e9, side: 0, k: 0 }); if (d2 < h.d2) { h.d2 = d2; h.s = sS[k] + t; h.k = k; h.side = -dx * sV[k] + dz * sU[k]; }   // (side: right of a to b is positive)
+      }
+    }
+    var out = Array.from(_best.values()); out.forEach(function (h) { h.d = Math.sqrt(h.d2); }); return out.sort(function (a, b) { return a.d2 - b.d2; });
+  };
+  R.at = function (e, s, off, out) {
+    out = out || { x: 0, y: 0, z: 0, yaw: 0 }; var S = e.S, a = 0, b = S.length - 2, P = e.P; s = s < 0 ? 0 : s > e.L ? e.L : s;
+    while (a < b) { var m = (a + b + 1) >> 1; if (S[m] <= s) a = m; else b = m - 1; }
+    var l = S[a + 1] - S[a] || 1e-6, t = (s - S[a]) / l, dx = (P[a * 2 + 2] - P[a * 2]) / l, dz = (P[a * 2 + 3] - P[a * 2 + 1]) / l; off = off || 0;
+    out.x = P[a * 2] + dx * l * t - dz * off; out.z = P[a * 2 + 1] + dz * l * t + dx * off; out.y = e.Y ? e.Y[a] + (e.Y[a + 1] - e.Y[a]) * t : 0; out.yaw = Math.atan2(dx, dz); return out;
+  };
+  R.lane = function (e, dir, n) { var l = dir > 0 ? e.f : e.r; return l.length ? l[Math.max(0, Math.min(l.length - 1, n || 0))] : 0; };
+  R.next = function (e, dir) {
+    var n = R.N[dir > 0 ? e.b : e.a], p = R.at(e, dir > 0 ? e.L : 0, 0), yaw = dir > 0 ? p.yaw : p.yaw + Math.PI, l = [], i, o, q, w;
+    for (i = 0; i < n.e.length; i++) {
+      o = R.E[n.e[i]];
+      if (o.a === n.i && o.f.length && !(o === e && dir < 0)) { q = R.at(o, Math.min(6, o.L / 2), 0).yaw; w = M.wrap(q - yaw); l.push({ e: o, dir: 1, turn: -Math.sin(w), back: o === e || Math.cos(w) < -0.8 }); }
+      if (o.b === n.i && o.r.length && !(o === e && dir > 0)) { q = R.at(o, Math.max(o.L - 6, o.L / 2), 0).yaw + Math.PI; w = M.wrap(q - yaw); l.push({ e: o, dir: -1, turn: -Math.sin(w), back: o === e || Math.cos(w) < -0.8 }); }
+    }
+    if (!l.some(function (q) { return q.e.ok; }) && (dir > 0 ? e.r : e.f).length) l.push({ e: e, dir: -dir, turn: 0, back: true });   // (a dead end: turn round)
+    return l;
+  };
+  function linked(h) { return !h.e.cut; }
+  R.snap = function (x, z, yaw, r) {
+    var L = R.near(x, z, r || 45).filter(linked), b = null, bs = 1e9; if (!L.length && !r) L = R.near(x, z, 160).filter(linked); if (!L.length && !r) L = R.near(x, z, 500).filter(linked);
+    for (var i = 0; i < L.length; i++) {
+      var h = L[i], e = h.e, y = Math.atan2(sU[h.k], sV[h.k]); if (h.d > bs) break;
+      [1, -1].forEach(function (dir) {
+        var l = dir > 0 ? e.f : e.r, c = yaw == null ? 1 : Math.cos(yaw - (dir > 0 ? y : y + Math.PI));
+        for (var n = 0; n < l.length; n++) { var d = Math.abs(h.side - l[n]) + Math.max(0, h.d - Math.abs(h.side)) + (1 - c) * 9 + (e.kind === 'park' ? 6 : 0); if (d < bs) { bs = d; b = { e: e, s: h.s, dir: dir, n: n, off: l[n] }; } }
+      });
+    }
+    if (!b) return null; R.at(b.e, b.s, b.off, b); if (b.dir < 0) b.yaw += Math.PI; return b;
+  };
+  function named(h) { return h.e.name && h.e.name !== 'Alley' && h.e.name !== 'Unnamed St'; }
+  R.name = function (x, z) { var L = R.near(x, z, 45), i, b = null, bs = 1e9; for (i = 0; i < L.length; i++) { var s = L[i].d - L[i].e.w * 0.5; if (named(L[i]) && s < bs) { bs = s; b = L[i]; } } return b ? b.e.name : ''; };
+  R.corner = function (x, z) {
+    var a = R.name(x, z), L = R.near(x, z, 160), i, j, b = '', bs = 1e9; if (!a) return '';
+    for (i = 0; i < L.length; i++) if (L[i].e.name === a) [L[i].e.a, L[i].e.b].forEach(function (n) { n = R.N[n]; var d = Math.hypot(n.x - x, n.z - z); if (d >= bs) return; for (j = 0; j < n.e.length; j++) { var o = R.E[n.e[j]]; if (o.name && o.name !== a && o.kind !== 'ramp' && named({ e: o })) { bs = d; b = o.name; } } });
+    return b ? a + ' & ' + b : a;
+  };
+
+  // ------------------------------------------------------------------ the way there: A* over junctions, in seconds of driving
+  // Going the wrong way up a one-way street is allowed but costs as much as a kilometre's detour, so there always is a way.
+  var g, from, stamp, mark = 0, heap = [], hk = [];
+  function push(n, f) { var i = heap.length; heap.push(n); hk.push(f); while (i) { var p = (i - 1) >> 1; if (hk[p] <= f) break; heap[i] = heap[p]; hk[i] = hk[p]; i = p; } heap[i] = n; hk[i] = f; }
+  function pop() { var n = heap[0], m = heap.pop(), f = hk.pop(), i = 0, l = heap.length; if (l) { for (;;) { var c = i * 2 + 1; if (c >= l) break; if (c + 1 < l && hk[c + 1] < hk[c]) c++; if (hk[c] >= f) break; heap[i] = heap[c]; hk[i] = hk[c]; i = c; } heap[i] = m; hk[i] = f; } return n; }
+  function cost(e, dir, part) { var ok = dir > 0 ? e.f.length : e.r.length, v = e.kind === 'highway' || e.kind === 'deck' ? 22 : e.w > 14 ? 14 : 10.5; return (part == null ? 1 : part) * (ok ? e.L / v : e.L / 3) * (e.kind === 'park' ? 4 : 1) + (ok ? 1.5 : 75); }
+  R.route = function (x0, z0, x1, z1) {
+    var A = R.snap(x0, z0), B = R.snap(x1, z1), n = R.N.length, i; if (!A || !B) return null;
+    if (!g) { g = new Float32Array(n); from = new Int32Array(n); stamp = new Int32Array(n); }
+    if (A.e === B.e && ((B.s >= A.s && A.e.f.length) || (B.s <= A.s && A.e.r.length))) return line([[A.e, B.s >= A.s ? 1 : -1]], A, B);
+    mark++; heap.length = hk.length = 0; var T = R.N, bx = B.x, bz = B.z, h = function (k) { return Math.hypot(T[k].x - bx, T[k].z - bz) / 22; };
+    var seed = function (k, c, code) { if (stamp[k] !== mark || c < g[k]) { stamp[k] = mark; g[k] = c; from[k] = code; push(k, c + h(k)); } };
+    seed(A.e.b, cost(A.e, 1, 1 - A.s / A.e.L), -2 - A.e.i * 2); seed(A.e.a, cost(A.e, -1, A.s / A.e.L), -3 - A.e.i * 2);
+    var endB = cost(B.e, 1, B.s / B.e.L), endA = cost(B.e, -1, 1 - B.s / B.e.L), best = 1e9, bn = -1, bd = 1, guard = 0;
+    while (heap.length && guard++ < 60000) {
+      var f0 = hk[0], k = pop(); if (f0 >= best) break; if (f0 > g[k] + h(k) + 1e-3) continue;
+      if (k === B.e.a && g[k] + endB < best) { best = g[k] + endB; bn = k; bd = 1; } if (k === B.e.b && g[k] + endA < best) { best = g[k] + endA; bn = k; bd = -1; }
+      var nd = T[k];
+      for (i = 0; i < nd.e.length; i++) {
+        var e = R.E[nd.e[i]], dir = e.a === k ? 1 : -1, to = dir > 0 ? e.b : e.a, c = g[k] + cost(e, dir); if (stamp[to] === mark && c >= g[to] - 1e-4) continue;
+        stamp[to] = mark; g[to] = c; from[to] = e.i * 2 + (dir > 0 ? 0 : 1); push(to, c + h(to));
+      }
+    }
+    if (bn < 0) return null; var W = [[B.e, bd]], q = bn; guard = 0;
+    while (guard++ < 5000) { var w = from[q]; if (w < 0) { w = -w - 2; W.unshift([R.E[w >> 1], w & 1 ? -1 : 1]); break; } e = R.E[w >> 1]; dir = w & 1 ? -1 : 1; W.unshift([e, dir]); q = dir > 0 ? e.a : e.b; }
+    return line(W, A, B);
+  };
+  // the line to follow: the middle of the lanes that go your way, cut short at each junction so corners are clean
+  function line(W, A, B) {
+    var P = [], L = 0, p = { x: 0, y: 0, z: 0, yaw: 0 }, i, j;
+    var put = function (e, s, o) { R.at(e, s, o, p); var n = P.length; if (n) { var d = Math.hypot(p.x - P[n - 2], p.z - P[n - 1]); if (d < 0.5) return; L += d; } P.push(p.x, p.z); };
+    for (i = 0; i < W.length; i++) {
+      var e = W[i][0], dir = W[i][1], l = dir > 0 ? e.f : e.r, o = 0, s0 = dir > 0 ? Math.min(e.da, e.L / 2) : Math.max(e.L - e.db, e.L / 2), s1 = dir > 0 ? Math.max(e.L - e.db, e.L / 2) : Math.min(e.da, e.L / 2); for (j = 0; j < l.length; j++) o += l[j] / l.length;
+      if (i === 0) s0 = A.s; if (i === W.length - 1) s1 = B.s; put(e, s0, o);
+      if (dir > 0) { for (j = 0; j < e.S.length; j++) if (e.S[j] > s0 && e.S[j] < s1) put(e, e.S[j], o); } else for (j = e.S.length - 1; j >= 0; j--) if (e.S[j] < s0 && e.S[j] > s1) put(e, e.S[j], o);
+      put(e, s1, o);
+    }
+    return { P: P, L: L, E: W };
+  }
+
+  // ------------------------------------------------------------------ lights
+  // A round of 90 s: the main street has 45 s green, 3 amber, 2 all red; the cross street 35, 3, 2. Along a one-way avenue each
+  // corner turns green as somebody at 25 miles an hour gets there. ca, cb: 1 on the main street, 2 on the cross street, 3 a stop sign.
+  var ROUND = 90;
+  function tau(n, t) { t = (t - n.off) % ROUND; return t < 0 ? t + ROUND : t; }
+  function ctl(n, e) { return e.b === n.i ? e.cb : e.ca; }
+  R.ends = function (e, dir) { var c = dir > 0 ? e.cb : e.ca; return c === 1 || c === 2 ? 'lights' : c === 3 ? 'stop' : ''; };
+  R.signal = function (n, e, t) {
+    if (typeof n === 'number') n = R.N[n]; var c = ctl(n, e); if (!n.sig || (c !== 1 && c !== 2)) return null; var k = tau(n, t);
+    return c === 1 ? (k < 45 ? 'go' : k < 48 ? 'amber' : 'stop') : k >= 50 && k < 85 ? 'go' : k >= 85 && k < 88 ? 'amber' : 'stop';
+  };
+  R.walk = function (n, e, t) {
+    if (typeof n === 'number') n = R.N[n]; var c = ctl(n, e); if (!n.sig || (c !== 1 && c !== 2)) return 'walk'; var k = tau(n, t);
+    return c === 2 ? (k < 27 ? 'walk' : k < 45 ? 'flash' : 'wait') : k >= 50 && k < 62 ? 'walk' : k >= 62 && k < 85 ? 'flash' : 'wait';   // (people cross e while the other street has green)
+  };
+
+  // ------------------------------------------------------------------ decks to stand and drive on
+  R.deck = function (x, z, y) {
+    var key = Math.floor(x / CELL) * 65536 + Math.floor(z / CELL); if (!deckCells.has(key)) return null;
+    var L = cells.get(key), b = null; y += 0.6;
+    for (var i = 0; i < L.length; i++) {
+      var k = L[i], e = R.E[sE[k]]; if (!e.deck) continue; var dx = x - sX[k], dz = z - sZ[k], t = dx * sU[k] + dz * sV[k]; t = t < 0 ? 0 : t > sL[k] ? sL[k] : t; var ex = dx - sU[k] * t, ez = dz - sV[k] * t; if (ex * ex + ez * ez > e.deck.hw * e.deck.hw) continue;
+      var h = R.at(e, sS[k] + t, 0, _d).y; if (h <= y && (b == null || h > b)) { b = h; R.deckE = e; }
+    }
+    return b;
+  };
+  var _d = { x: 0, y: 0, z: 0, yaw: 0 };
+  RP.sys.add('roads', { order: 9, load: R.load });
 })();
