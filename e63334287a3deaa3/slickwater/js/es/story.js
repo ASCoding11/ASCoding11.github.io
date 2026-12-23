@@ -503,6 +503,24 @@
     'Listen again': 'Oír otra vez',
     'Try the lock': 'Probar la cerradura',
     'A box of Walter’s': 'Una caja de Walter',
-    'Your dad hid twelve little safes round town, in the grey boxes on the pavement that say OUT OF ORDER. He said you’d both hate it.': 'Su papá escondió doce cajitas fuertes por la ciudad, en esas cajas grises de la banqueta que dicen NO FUNCIONA. Dijo que los dos lo iban a odiar.'
+    'Your dad hid twelve little safes round town, in the grey boxes on the pavement that say OUT OF ORDER. He said you’d both hate it.': 'Su papá escondió doce cajitas fuertes por la ciudad, en esas cajas grises de la banqueta que dicen NO FUNCIONA. Dijo que los dos lo iban a odiar.',
+    // fares and deliveries (js/story/errands.js)
+    'Passenger for: {p}': 'Pasajero para: {p}',
+    'Delivery for: {p}': 'Reparto para: {p}',
+    'As fast as you like. Faster.': 'Tan rápido como quieras. Más.',
+    'Gently: no knocks, no hard braking.': 'Con suavidad: sin golpes ni frenazos.',
+    'Any way you like.': 'Como quieras.',
+    'Cab fare': 'Viaje en taxi',
+    'Nell’s delivery': 'Reparto de Nell',
+    '${n}, and ${t} of that is a tip': '${n}, y ${t} son de propina',
+    'Somebody wants a cab': 'Alguien quiere un taxi',
+    'Take a delivery for Nell': 'Hacer un reparto para Nell',
+    'In one piece': 'En una pieza',
+    'Comfort': 'Comodidad',
+    'Time': 'Tiempo',
+    'Passenger': 'Pasajero',
+    'Customer': 'Cliente',
+    'There’s always something wants taking somewhere. Come to the door. Wear a jacket.': 'Siempre hay algo que llevar a algún lado. Ven a la puerta. Ponte chaqueta.',
+    'If you ever borrow a cab, people will get in it. That’s just what happens.': 'Si algún día tomas prestado un taxi, la gente se va a subir. Así son las cosas.'
   });
 })();
