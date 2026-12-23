@@ -170,7 +170,7 @@
     '    if (uHas < 0.5) c = vec4(0.35, 0.2, 0.05, 1.0); float dots = mix(1.0, 1.6 * smoothstep(0.52, 0.30, length(f)), near); scE = c.rgb * dots * k * lamp * 1.25 + vec3(0.02, 0.012, 0.004) * dots * lamp; scD = vec3(0.015);',
     '  } else if (kind < 2.5) {',
     '    vec4 c = uHas > 0.5 ? sheet(vE.xyz, vF, q, g) : vec4(0.4, 0.3, 0.2, 1.0); if (vC.w > 0.5) { if (c.a < 0.5) discard; } c.rgb /= max(c.a, 0.02); if (vF.y > 200.0 && vC.w < 0.5) c.rgb = mix(vC.rgb, c.rgb, c.a); scD = c.rgb * 0.75; scR = 0.35; scE = c.rgb * k * (0.10 + 0.75 * uNightK);',
-    '    if (vE.x > ' + (TICK - 0.5).toFixed(1) + ') { scE = c.rgb * k * lamp * 1.2; scD = vec3(0.015); }',
+    '    if (vE.x > ' + (TICK - 0.5).toFixed(1) + ' && vE.z < 1660.0) { scE = c.rgb * k * lamp * 1.2; scD = vec3(0.015); }',
     '  } else if (kind < 3.5) {',
     '    float b = vB.w, w = px / b; vec2 f = fract(m / b) - 0.5, id = floor(m / b); float ph = fract((id.x + id.y) / 3.0 - floor(uT * 5.0) / 3.0), on = 0.45 + 0.55 * step(ph, 0.4), l = length(f), bulb = mix(smoothstep(0.30, 0.16, l), 0.22, smoothstep(0.35, 0.9, w)), halo = mix(exp(-l * l * 9.0), 0.3, smoothstep(0.35, 0.9, w)); on = mix(on, 0.67, smoothstep(0.5, 1.2, w));',
     '    scD = mix(vC.rgb, vec3(0.75, 0.70, 0.6), bulb); scR = 0.35; scE = (vec3(1.0, 0.78, 0.42) * bulb * 2.6 + vC.rgb * vec3(1.0, 0.75, 0.42) * halo * 1.1) * on * k * mix(0.25, 1.0, uNightK);',
@@ -213,12 +213,14 @@
   function withTex(fn) { var r = R.renderer, gl = r.getContext(); r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(tex).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); fn(gl); r.state.unbindTexture(); }
   function load() {
     state = 1; SIZE = R.qname === 'high' ? 2048 : R.qname === 'low' ? 1024 : 1536; tex = new T.DataArrayTexture(null, SIZE, SIZE, TICK + 1); tex.format = T.RGBAFormat; tex.type = T.UnsignedByteType; tex.wrapS = tex.wrapT = T.ClampToEdgeWrapping; tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = R.aniso || 4; tex.encoding = T.sRGBEncoding; tex.source.dataReady = false; tex.needsUpdate = true; R.renderer.initTexture(tex);
-    var mine = tex, B = 8, h = SIZE / B, opt = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, left = TICK, base = 'assets/screens/';
+    var mine = tex, B = 8, h = SIZE / B, opt = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, left = TICK + (M.more ? 1 : 0), base = 'assets/screens/', done = function () { if (--left) return; queue.push(function () { if (tex !== mine) return; words(true); withTex(function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); Un.tSc.value = tex; Un.uHas.value = 1; state = 2; }); }, lost = function (e) { console.warn('screens', e); if (tex === mine) drop(); state = -1; };
     for (var l = 0; l < TICK; l++) (function (l) {
-      fetch(base + l + '.webp?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE, resizeQuality: 'high' }, opt)); }).then(function (im) {
-        for (var i = 0; i < B; i++) (function (i) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); band(gl, im, l, i * h, h); }); if (i === B - 1 && !--left) queue.push(function () { if (tex !== mine) return; words(true); withTex(function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); Un.tSc.value = tex; Un.uHas.value = 1; state = 2; }); }); })(i);
-      }).catch(function (e) { console.warn('screens ' + l, e); if (tex === mine) drop(); state = -1; });
+      fetch(base + l + '.webp?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE, resizeQuality: 'high' }, opt)); }).then(function (im) {
+        for (var i = 0; i < B; i++) (function (i) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); band(gl, im, l, i * h, h); }); if (i === B - 1) done(); }); })(i);
+      }).catch(lost);
     })(l);
+    // (more signs, in the foot of the words' layer)
+    if (M.more) fetch(base + 'more.webp?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE * 384 / 2048, resizeQuality: 'high' }, opt)); }).then(function (im) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, SIZE * 1664 / 2048, TICK, SIZE, SIZE * 384 / 2048, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); }); done(); }); }).catch(lost);
   }
   function band(gl, im, l, y, h) { gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, y, l, SIZE, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); }
   function drop() { queue.length = 0; if (tex) tex.dispose(); tex = null; Un.tSc.value = blank; Un.uHas.value = 0; state = 0; }
