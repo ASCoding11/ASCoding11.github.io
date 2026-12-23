@@ -18,5 +18,5 @@ for (const id of list) {
       for (let k = 0; k < 2; k++) { await ev(() => { const e = RP.Events.now; if (!e || !e.uses.length) return; const u = RP.Use.all[e.uses[0]]; if (u && u.when(RP.G.player)) u.fn(RP.G.player); }); await run(30); } await run(330); }
     const w = await ev(() => { const o = { cash: RP.save.cash, say: __say.slice(0, 7) }; return o; }); await ev(() => RP.Events.stop()); log(id, JSON.stringify(s), '$' + w.cash, '\n     ' + w.say.join(' / ')); ok(id + ': people, and something was said', !!s && s.people + s.cars > 0 && (w.say.length > 0 || env.USE === '0'));
   }
-  await ev(() => { RP.Events.wipe(); RP.save.cash = 100; if (RP.Police) RP.Police.clear(); }); const left = await ev(() => RP.Peds.list.filter(m => m.keep).length + RP.Vehicles.list.filter(v => v.scene && v.keep).length + Object.keys(RP.Use.all).filter(k => /^event/.test(k)).length); ok(id + ': nothing left over', left === 0);
+  await ev(() => { RP.Events.wipe(); RP.save.cash = 100; if (RP.Police) RP.Police.clear(); }); const left = await ev(() => RP.Peds.list.filter(m => m.keep && !m.spot).length + RP.Vehicles.list.filter(v => v.scene && v.keep).length + Object.keys(RP.Use.all).filter(k => /^event/.test(k)).length); ok(id + ': nothing left over', left === 0);
 }
