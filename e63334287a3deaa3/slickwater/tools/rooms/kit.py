@@ -34,7 +34,7 @@ class Face:   # a grid of n x m points: P, N, uv; how it is lit is a little pict
 
 class Room:
     def __init__(R, id, at=(0, 0, 0), props=(), h=3.2, name=''):
-        R.id, R.at, R.h, R.name = id, at, h, name; R.F = []; R.props = []; R.solids = []; R.lights = []; R.wins = []; R.points = []; R.parts = [None]; R.cur = 0; R.G = []; R.pages = list(props); R.M = [np.eye(4)]; R.prints = {}; R.info = {}; R.rng = np.random.default_rng(sum(map(ord, id))); R.probe = None; R.zones = []; R.hole = None; R._lib = {}
+        R.id, R.at, R.h, R.name = id, at, h, name; R.F = []; R.props = []; R.solids = []; R.signs = []; R.lights = []; R.wins = []; R.points = []; R.parts = [None]; R.cur = 0; R.G = []; R.pages = list(props); R.M = [np.eye(4)]; R.prints = {}; R.info = {}; R.rng = np.random.default_rng(sum(map(ord, id))); R.probe = None; R.zones = []; R.hole = None; R._lib = {}
     # ---------------------------------------------------------------- frames: with R.frame(x, y, z, yaw): everything inside is in that frame
     @contextlib.contextmanager
     def frame(R, x=0, y=0, z=0, yaw=0):
