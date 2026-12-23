@@ -115,7 +115,9 @@
   };
   T.bark = function (name) { var m = RP.G.mission && RP.G.mission.id, k = m && T.S[m + '/' + name] ? m + '/' + name : 'any/' + name; if (!T.S[k]) return null; return T.play(k, { prio: 0 }); };
   T.busy = function (min) { return !!(T.run && T.run.prio >= (min || 0)); };
-  T.hush = function () { cut(); if (T.run) close(T.run); T.wait.forEach(close); T.wait = []; T.run = null; ask(null); T.hold = 0; };
+  // the old HUD keeps up to two subtitles: take ours down when the next line comes, or when the talk stops
+  function unsub() { var L = RP.HUD && !RP.HUD.line && RP.HUD.subs; if (L && T.shown) L.forEach(function (s) { if (s.text === T.shown) s.t = 0; }); T.shown = ''; }
+  T.hush = function () { unsub(); cut(); if (T.run) close(T.run); T.wait.forEach(close); T.wait = []; T.run = null; ask(null); T.hold = 0; };
   function close(r) { r.done = true; r.dead = true; }
   function end(r, stopped) {
     if (r.done) return; r.done = true; if (T.run === r) { cut(); ask(null); T.run = T.wait.shift() || null; if (T.run) T.hold = Math.max(T.hold, 0.5); } else T.wait = T.wait.filter(function (x) { return x !== r; });
@@ -137,7 +139,7 @@
     var n = T.now = { of: r, l: l, i: r.i - 1, t: 0, dur: dur, len: dur + tail, src: v ? sound(v, l) : null }, a = T.as[l.who];
     if (a) { var ac = a.actor || a; if (ac.say) try { ac.say(dur, l.mood); } catch (e) { console.error(e); } }
     var o = { who: l.who, name: RP.t(T.NAMES[l.who] || l.who), text: text, via: l.via, mood: l.mood, dur: dur }; RP.emit('line', o); RP.emit('speech', true);
-    if (!(RP.HUD && RP.HUD.line)) RP.emit('sub', o.name + ': ' + text, dur + 0.3); T.said = (T.said || 0) + 1; return n;
+    if (!(RP.HUD && RP.HUD.line)) { unsub(); T.shown = o.name + ': ' + text; RP.emit('sub', T.shown, dur + 0.3); } T.said = (T.said || 0) + 1; return n;
   }
   function act(r, l) {
     var a = l.arg.split(/\s+/);
