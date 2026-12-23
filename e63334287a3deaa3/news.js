@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.158', title: 'Sumo Duel: sumo rules, throws and a tournament', kind: 'feature',
+     cover: 'Throws and a tournament', tags: ['Sumo Duel'], items: [
+      'Touch the floor with anything but your feet and you lose, the same as stepping out',
+      'Walk in to take a grip, then drive them out, throw them, dig in or break free',
+      'Time your charge at the start of every bout',
+      'Fight a 15-bout tournament: win 8 and you move up a rank',
+      'Collect 15 winning techniques, each with its Japanese name',
+      'Tips name the key to press while you play']},
     {date: '2026-12-22', version: '2.157', title: 'Glidepuck: a bot ladder, longer matches and practice', kind: 'feature',
      cover: 'Climb the bot ladder', tags: ['Glidepuck'], items: [
       'Eight new rivals to beat in order: blockers, bank-shot players, hard hitters and one who does it all.',

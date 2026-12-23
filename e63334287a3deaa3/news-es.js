@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sumo Duel: sumo rules, throws and a tournament": "Sumo Duel: reglas de sumo, proyecciones y un torneo",
+    "Throws and a tournament": "Proyecciones y un torneo",
+    "Sumo Duel": "Sumo Duel",
+    "Touch the floor with anything but your feet and you lose, the same as stepping out": "Si tocas el suelo con algo que no sean los pies pierdes, igual que si sales del círculo",
+    "Walk in to take a grip, then drive them out, throw them, dig in or break free": "Camina contra el otro para agarrarlo, y luego sácalo, proyéctalo, aguanta o suéltate",
+    "Time your charge at the start of every bout": "Mide tu embestida al empezar cada asalto",
+    "Fight a 15-bout tournament: win 8 and you move up a rank": "Pelea un torneo de 15 asaltos: gana 8 y subes de rango",
+    "Collect 15 winning techniques, each with its Japanese name": "Colecciona 15 técnicas ganadoras, cada una con su nombre japonés",
+    "Tips name the key to press while you play": "Los consejos te dicen qué tecla pulsar mientras juegas",
     "Glidepuck: a bot ladder, longer matches and practice": "Glidepuck: una escalera de bots, partidos más largos y práctica",
     "Climb the bot ladder": "Sube la escalera de bots",
     "Glidepuck": "Glidepuck",
