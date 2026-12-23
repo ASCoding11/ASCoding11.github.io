@@ -45,7 +45,7 @@
   var _o = { x: 0, y: 0, z: 0, yaw: 0 };
   function find(wide, lo, hi) {
     var R = RP.Roads, D = RP.Peds, c = me(), p = G.player, yaw = p.vehicle ? p.vehicle.yaw : p.yaw, L = R.near(c.x, c.z, hi), b = null, bs = -1e9; for (var k = 0; k < 46 && L.length; k++) {
-      var h = one(L), e = h.e, sd = Math.random() < 0.5 ? 1 : -1; if (e.kind !== 'street' || !e.ok || e.deck || e.L < 45) continue; var w = D.side(e, sd); if (!D.good(w)) continue; var s = rnd(14, e.L - 14); D.at(w, s, 0.6, _o); var x = _o.x, z = _o.z, d = Math.hypot(x - c.x, z - c.z); if (d < lo || d > hi) continue;
+      var h = one(L), e = h.e, sd = Math.random() < 0.5 ? 1 : -1; if (e.kind !== 'street' || !e.ok || e.deck || e.L < 45) continue; var w = D.side(e, sd); if (!D.good(w)) continue; var s = rnd(14, e.L - 14); D.at(w, s, 0.6, _o); var x = _o.x, z = _o.z, d = Math.hypot(x - c.x, z - c.z); if (d < lo || d > hi || D.quiet(x, z)) continue;
       R.at(e, s, 0, _o); var ry = _o.yaw, n = 0, i; for (i = 0; i < 4; i++) { D.at(w, s + (i - 1.5) * 2, i % 2 ? 0.25 : 0.9, _o); if (!RP.W.blocked(_o.x, _o.y + 0.5, _o.z, 0.3, 1.2) && RP.City.kind(_o.x, _o.z) !== 0) n++; } D.at(w, s, 0, _o); var ax = _o.x, az = _o.z; D.at(w, s, 1, _o); if (n < 4 || Math.hypot(ax - _o.x, az - _o.z) < wide - 1.9 || !RP.Collide.ready(x, z)) continue;
       var see = sees(x, 1.4, z); if (see && d < 58) continue; var sc = Math.cos(Math.atan2(x - c.x, z - c.z) - yaw) * 2 + (see ? 0 : 1) - Math.abs(d - 48) / 30 + Math.random(); if (sc > bs) { bs = sc; b = { e: e, w: w, s: s, sd: sd, yaw: ry, x: x, z: z }; }
     } return b;
@@ -183,7 +183,7 @@
   }, step: function (e) { if (e.st) return; if (e.man.near < 12 && !e.told) { e.told = true; e.talk([[e.man, 'Two minutes! I was in there two minutes!'], [e.cop, 'The sign says no minutes.'], [e.man, 'What sign?'], [e.cop, 'The one you parked on.']], 3); } if (e.v.driver || !e.fine(e.man) || !e.fine(e.cop) || e.t > 240 && e.man.near > 50) e.done(); } });
 
   // ------------------------------------------------------------------ when, and which
-  function free() { var p = G.player; return p && p.alive && !G.over && !X.off && !RP.Run.cur && !(RP.Police && RP.Police.level > 0) && !(RP.Alert && RP.Alert.level > 0) && !RP.W.indoor(p.pos.x, p.pos.y + 1, p.pos.z); }
+  function free() { var p = G.player; return p && p.alive && !G.over && !X.off && !RP.Peds.quiet(me().x, me().z) && !RP.Run.cur && !(RP.Police && RP.Police.level > 0) && !(RP.Alert && RP.Alert.level > 0) && !RP.W.indoor(p.pos.x, p.pos.y + 1, p.pos.z); }
   X.start = function (id) {
     var d = X.list.filter(function (o) { return o.id === id; })[0]; if (!d || X.now && !X.now.over) return false; if (X.now) left.push(X.now); X.now = null; var at = d.far ? { x: me().x, z: me().z } : find(d.wide || 2, 30, 82); if (!at) return false;
     if (!d.far) RP.Peds.near(at.x, at.z, 9, function (m) { if (!m.keep && !m.actor && !sees(m.pos.x, 1.4, m.pos.z)) RP.Peds.remove(m); });   // (room for it: whoever stood just there, unseen, is somewhere else)
