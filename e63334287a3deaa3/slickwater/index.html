@@ -33,8 +33,8 @@ window.SW_PREVIEW = true;
 <script>
 if (!window.SW_LOCKED) LoadScreen.open({
   game: 'slickwater', name: 'Grand Burglary', line: 'Two thieves, one debt, and all of Manhattan to take it from.',
-  art: 'load.webp', spot: '62% 50%', spotUp: '64% 50%',
-  tiny: '',
+  art: 'load.webp', spot: '80% 60%', spotUp: '98% 50%',   // the river from Brooklyn at 20:28, High; made by Light with tests/fly.html (x 2000, y 5, z 5650, yaw -83, pitch 11, fov 54)
+  tiny: 'data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASoYAA8APrVInkmnJCKhMAgA4BaJYwCsACDgtByAWFpX8DE4AP6xZlpu7wgvHLaSDeCeaYkclmbtkhuR8C8kLxkJ387XNc83IlozXuYQPRV49MVquiciQo+EZqD1C0woVH4pBZxX+YB1oE1S8nmSv68WC9WgyumCEQu5Mfb3FgVTqSgphsokdYCUABTz2gzVEZW3AAAA',
   kb: 9800, say: 'Fetching the city', steps: 2,
   keys: (function () {   // the player's own keys (Controls keeps the changed ones in slickwater:settings)
     var own = {}; try { own = (JSON.parse(localStorage.getItem('slickwater:settings')) || {}).keys || {}; } catch (e) {}
