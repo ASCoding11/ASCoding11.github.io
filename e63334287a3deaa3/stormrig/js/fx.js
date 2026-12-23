@@ -89,7 +89,7 @@
     RX = new Uint16Array(RV * 3); RG.setIndex(new T.BufferAttribute(RX, 1)); RG.index.setUsage(T.DynamicDrawUsage);
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() } }),
       vertexShader: ['attribute vec3 aDir; attribute vec4 aCol; attribute vec4 aSd; varying vec4 vC; varying vec4 vS; varying vec3 vD;', 'void main(){ vec4 mv = viewMatrix * vec4(position, 1.0); vec3 d = mat3(viewMatrix) * aDir; vec3 sd = cross(d, mv.xyz); float l = length(sd); sd = l > 1e-5 ? sd / l : vec3(1.0, 0.0, 0.0);',
-        ' float w = max(aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vC.a *= aSd.y / w; vS = aSd; vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
+        ' float w = max(aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vC.a *= aSd.y / w * smoothstep(aSd.y * 1.2, aSd.y * 4.0 + 0.25, -mv.z); vS = aSd; vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
       fragmentShader: ['uniform float uT; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uAmb; varying vec4 vC; varying vec4 vS; varying vec3 vD;', HAZE,
         'void main(){ float u = abs(vS.x), f = hazeF(vD), a = 0.0; vec3 c;',
         ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * vC.a * (1.0 - f); }',
@@ -136,12 +136,12 @@
     var n = (1 << lev) + 1, P = new Float32Array(n * 3), i, st; P[0] = a.x; P[1] = a.y; P[2] = a.z; P[(n - 1) * 3] = b.x; P[(n - 1) * 3 + 1] = b.y; P[(n - 1) * 3 + 2] = b.z; var L = a.distanceTo(b) * jag;
     for (st = n - 1; st > 1; st >>= 1, L *= 0.52) for (i = 0; i + st < n; i += st) { var m = i + (st >> 1), p0 = i * 3, p1 = (i + st) * 3; P[m * 3] = (P[p0] + P[p1]) / 2 + rnd(-L, L); P[m * 3 + 1] = (P[p0 + 1] + P[p1 + 1]) / 2 + rnd(-L, L); P[m * 3 + 2] = (P[p0 + 2] + P[p1 + 2]) / 2 + rnd(-L, L); } return P;
   }
-  F.bolt = function (a, b, o) { o = o || {}; if (bolts.length > 40) bolts.shift(); var B = { a: a.clone(), b: b.clone(), w: o.w || 0.16, life: o.life || 0.16, col: o.col || [1.1, 2.0, 4.2], jag: o.jag || 0.16, fork: o.fork || 0, flick: o.flick || 0.045, lev: o.lev || (a.distanceTo(b) > 60 ? 6 : 4), t: 0, nt: 0, S: [], k: o.k || 1 }; bolts.push(B); return B; };
+  F.bolt = function (a, b, o) { o = o || {}; if (bolts.length > 40) bolts.shift(); var B = { a: a.clone(), b: b.clone(), w: o.w || 0.16, life: o.life || 0.16, col: o.col || [1.1, 2.0, 4.2], jag: o.jag || 0.16, fork: o.fork || 0, flick: o.flick || 0.045, lev: o.lev || (a.distanceTo(b) > 60 ? 6 : 4), t: 0, nt: 0, S: [], k: o.k || 1, thin: o.thin }; bolts.push(B); return B; };   // thin: how fine it is at the b end (a bolt held in a fist next to the eye)
   function drawBolts(dt) {
     for (var i = bolts.length - 1; i >= 0; i--) {
       var B = bolts[i]; B.t += dt; if (B.t > B.life) { bolts.splice(i, 1); continue; }
       if (B.t >= B.nt) { B.nt = B.t + B.flick; B.S = [{ P: jagged(B.a, B.b, B.jag, B.lev), w: 1 }]; var P = B.S[0].P, n = P.length / 3; for (var f = 0; f < B.fork; f++) { var j = 1 + Math.floor(Math.random() * (n - 2)); _bp.set(P[j * 3], P[j * 3 + 1], P[j * 3 + 2]); _bq.subVectors(B.b, B.a); var L = _bq.length(); _bq.normalize().add(_br.set(rnd(-1, 1), rnd(-0.7, 0.5), rnd(-1, 1))).normalize().multiplyScalar(L * rnd(0.12, 0.34)).add(_bp); B.S.push({ P: jagged(_bp, _bq, B.jag * 1.2, Math.max(2, B.lev - 2)), w: 0.45 }); } }
-      var al = B.k * (1 - B.t / B.life) * rnd(0.75, 1.1); for (var s = 0; s < B.S.length; s++) { var q = B.S[s], m = q.P.length / 3, fk = s > 0; strip(q.P, m, fk ? function (j) { return B.w * 0.5 * (1 - j / m * 0.8); } : B.w, B.col, fk ? function (j) { return al * 0.7 * (1 - j / m); } : al, 3); }
+      var al = B.k * (1 - B.t / B.life) * rnd(0.75, 1.1); for (var s = 0; s < B.S.length; s++) { var q = B.S[s], m = q.P.length / 3, fk = s > 0; strip(q.P, m, fk ? function (j) { return B.w * 0.5 * (1 - j / m * 0.8); } : B.thin ? function (j) { var u = 1 - j / (m - 1); return B.w * (B.thin + (1 - B.thin) * Math.min(1, u * u * 5)); } : B.w, B.col, fk ? function (j) { return al * 0.7 * (1 - j / m); } : B.thin ? function (j) { return al * (.4 + .6 * Math.min(1, (1 - j / (m - 1)) * 4)); } : al, 3); }
     }
   }
   // ---- tracers: short bright darts that really cross the air
@@ -259,17 +259,31 @@
   };
   F.spray = function (x, y, z, vx, vy, vz, k, n) { n = amt(n || 2); for (i = 0; i < n; i++) p({ x: x + rnd(-0.5, 0.5) * k, y: y, z: z + rnd(-0.5, 0.5) * k, vx: vx + rnd(-2, 2), vy: vy * rnd(0.5, 1.2), vz: vz + rnd(-2, 2), life: rnd(0.4, 0.95), s0: 0.4 * k, s1: rnd(1.6, 3) * k, r: 0.8, g: 0.87, b: 0.9, a: 0.42, drag: 1.5, grav: 8, tile: Math.random() < 0.5 ? SMOKE : SPLASH, look: 1, wind: 0.4 }); };
   F.foam = function (x, y, z, s, life) { p({ x: x, y: y + 0.07, z: z, life: life || 2.2, s0: s * 0.5, s1: s * 1.7, r: 0.75, g: 0.82, b: 0.84, a: 0.4, tile: FOAM, mode: 2, look: 1 }); };
+  // the sea thrown up by something the size of a house: a crown R metres across and H high, a column in it, mist after, and white water left behind
+  F.surge = function (x, y, z, R0, H) {
+    var up = Math.sqrt(2 * 13 * H), n = amt(24), a, s; for (i = 0; i < n; i++) { a = (i + rnd(0, 1)) / n * 6.283; s = rnd(0.7, 1.25) * R0 * 0.75; p({ x: x + Math.cos(a) * R0 * 0.45, y: y + rnd(-0.4, 0.8), z: z + Math.sin(a) * R0 * 0.45, vx: Math.cos(a) * s, vy: up * rnd(0.55, 1), vz: Math.sin(a) * s, life: rnd(0.9, 1.6), s0: R0 * rnd(0.16, 0.3), s1: R0 * rnd(0.5, 0.95), r: 0.88, g: 0.94, b: 0.96, a: 0.85, drag: 0.35, grav: 13, tile: i % 4 ? SPLASH : SMOKE, look: 1, spin: rnd(-0.5, 0.5), wind: 0.15 }); }
+    n = amt(9); for (i = 0; i < n; i++) p({ x: x + rnd(-1, 1) * R0 * 0.25, y: y, z: z + rnd(-1, 1) * R0 * 0.25, vx: rnd(-1, 1) * 1.6, vy: up * rnd(0.8, 1.3), vz: rnd(-1, 1) * 1.6, life: rnd(1, 1.8), s0: R0 * 0.25, s1: R0 * rnd(0.6, 1), r: 0.9, g: 0.95, b: 0.97, a: 0.8, drag: 0.3, grav: 13, tile: SPLASH, look: 1, spin: rnd(-0.4, 0.4), wind: 0.15 });
+    n = amt(7); for (i = 0; i < n; i++) p({ x: x + rnd(-1, 1) * R0 * 0.7, y: y + rnd(0, 0.35) * H, z: z + rnd(-1, 1) * R0 * 0.7, vx: rnd(-2, 2), vy: rnd(1, 4), vz: rnd(-2, 2), life: rnd(1.6, 3), delay: rnd(0.1, 0.4), s0: R0 * 0.5, s1: R0 * rnd(1.2, 1.9), r: 0.8, g: 0.85, b: 0.87, a: 0.34, drag: 1, grav: 0.8, tile: SMOKE + (i & 1), look: 1, fade: 0.2, wind: 1 });
+    F.foam(x, y + 0.3, z, R0 * 1.1, 4.5); F.foam(x + rnd(-1, 1) * R0 * 0.5, y + 0.6, z + rnd(-1, 1) * R0 * 0.5, R0 * 0.8, 3.6); F.ring(x, y + 0.5, z, R0 * 0.5, R0 * 2.4, 1.3, [0.75, 0.82, 0.84], { tile: RIPPLE, look: 1, a: 0.5 });
+  };
+  // a bucket of molten slag bursting: a small hot heart and a lot of drops that fall and go dark
+  F.slag = function (pos, k) {
+    var x = pos.x, y = pos.y, z = pos.z, n, a, s, nk = 0.3 + 0.7 * M.sat((R.camera.position.distanceTo(pos) - 3) / 14); p({ x: x, y: y, z: z, life: 0.16, s0: 2.2 * k, s1: 4.4 * k, r: 5 * nk, g: 2.1 * nk, b: 0.5 * nk, tile: GLOW });
+    n = amt(22); for (i = 0; i < n; i++) { a = rnd(0, 6.28); s = rnd(4, 15) * k; p({ x: x, y: y, z: z, vx: Math.cos(a) * s, vy: rnd(-3, 13) * k, vz: Math.sin(a) * s, life: rnd(0.5, 1.15), s0: rnd(0.09, 0.2) * k, s1: 0.03, r: 8, g: 2.9, b: 0.5, drag: 0.6, grav: 17, tile: STREAK, mode: 1, stretch: 0.05 }); }
+    n = amt(4); for (i = 0; i < n; i++) p({ x: x, y: y, z: z, vx: rnd(-3, 3) * k, vy: rnd(-1, 3) * k, vz: rnd(-3, 3) * k, life: rnd(0.5, 0.9), s0: 0.7 * k, s1: rnd(1.8, 2.8) * k, r: 0.12, g: 0.11, b: 0.1, a: 0.8, drag: 3, grav: -1.5, tile: BILLOW + (i & 1), look: 2, spin: rnd(-1, 1), cool: rnd(2.6, 3.6), wind: 0.5 }); F.light(pos, 26 * k * nk, 0.3, [1, 0.5, 0.18], 26);
+  };
   // an explosion of radius r. kind 'spark': blue and electric instead of fire
+  var crowd = 0, crowdT = 0;
   F.boom = function (pos, r, o) {
     o = o || {}; var x = pos.x, y = pos.y, z = pos.z, k = r / 5, g = SR.W && SR.W.bounds ? SR.W.floor(x, y + 1, z) : { y: y, water: false }, low = y - g.y < r * 0.8, n, a, s;
-    var nk = (0.25 + 0.75 * M.sat((R.camera.position.distanceTo(pos) - r * 0.3) / (r * 1.1))) * Math.sqrt(FK.value);   // going off in your face it must not blank the picture
+    var nk = (0.25 + 0.75 * M.sat((R.camera.position.distanceTo(pos) - r * 0.3) / (r * 1.1))) * Math.sqrt(FK.value); crowd = crowd * Math.exp(-(time - crowdT) * 5); crowdT = time; nk /= 1 + crowd * 0.8; crowd += M.sat(1 - R.camera.position.distanceTo(pos) / (r * 9)); // going off in your face, or one on top of another, they must not blank the picture
     p({ x: x, y: y, z: z, life: 0.11, s0: r * 1.3, s1: r * 2.3, r: 9 * nk, g: 6.4 * nk, b: 3.4 * nk, tile: FLASH }); p({ x: x, y: y, z: z, life: 0.3, s0: r * 3, s1: r * 3.8, r: 2.4 * nk, g: 1.2 * nk, b: 0.45 * nk, tile: GLOW });
     n = amt(13 + 7 * Math.min(2, k)); for (i = 0; i < n; i++) { a = rnd(0, 6.28); s = rnd(2, 9) * k; p({ x: x + rnd(-0.4, 0.4) * k, y: y + rnd(-0.2, 0.6) * k, z: z + rnd(-0.4, 0.4) * k, vx: Math.cos(a) * s, vy: rnd(-0.1, 1.2) * 6 * k, vz: Math.sin(a) * s, life: rnd(0.7, 1.7) * (0.8 + 0.3 * k), s0: rnd(1.1, 2.1) * k, s1: rnd(3.4, 5.8) * k, r: 0.10, g: 0.095, b: 0.09, a: 0.95, drag: 3.4, grav: -2.2, tile: BILLOW + (i & 1), look: 2, spin: rnd(-1.1, 1.1), cool: rnd(1.5, 2.6), wind: 0.5 }); }
     n = amt(7 * Math.min(2, k)); for (i = 0; i < n; i++) p({ x: x + rnd(-1, 1) * k, y: y + rnd(0, 1.4) * k, z: z + rnd(-1, 1) * k, vx: rnd(-1.6, 1.6) * k, vy: rnd(1.4, 4) * k, vz: rnd(-1.6, 1.6) * k, life: rnd(2, 4.4), delay: 0.12, s0: rnd(1.4, 2.4) * k, s1: rnd(5, 9) * k, r: 0.13, g: 0.125, b: 0.12, a: 0.62, drag: 1.4, grav: -0.9, tile: SMOKE + (i & 1), look: 1, fade: 0.35, spin: rnd(-0.4, 0.4), wind: 1 });
     F.sparks(x, y, z, 0, 0.5, 0, 26 * Math.min(1.6, k), { speed: 21 * Math.sqrt(k), spread: 1, life: 1.5, size: 1.3 });
-    F.ring(x, y, z, r * 0.25, r * 1.9, 0.26, [2.6, 1.9, 1.2], { face: true, a: 0.55 });
+    F.ring(x, y, z, r * 0.25, r * 1.9, 0.26, [2.6 * nk, 1.9 * nk, 1.2 * nk], { face: true, a: 0.45 });
     if (low) { if (g.water) { F.splash(x, g.y, z, 1.8 * k); } else { F.ring(x, g.y + 0.12, z, r * 0.3, r * 2.1, 0.55, [0.42, 0.38, 0.33], { look: 1, a: 0.5 }); F.chips(x, g.y + 0.2, z, 0, 1, 0, 12 * Math.min(1.6, k), [0.16, 0.14, 0.12], { speed: 10 * Math.sqrt(k), size: 1.3 }); if (!o.noMark) F.mark(x, g.y, z, 0, 1, 0, r * 1.7, 1); } }
-    F.light(pos, 60 * k * nk * Math.sqrt(FK.value), 0.5, [1, 0.6, 0.27], 16 + r * 6); var dc = R.camera.position.distanceTo(pos); if (SR.settings.flashes && R.flash.x < 0.3) R.flash.add(_bp.set(0.34, 0.2, 0.09).multiplyScalar(Math.max(0, 1 - dc / (r * 5)) * FK.value)); if (SR.Cam) SR.Cam.quake(pos, r); if (SR.Audio) SR.Audio.at('boom', pos, { k: k });
+    F.light(pos, 60 * k * nk * Math.sqrt(FK.value), 0.5, [1, 0.6, 0.27], 16 + r * 6); var dc = R.camera.position.distanceTo(pos); if (SR.settings.flashes && R.flash.x < 0.16) R.flash.add(_bp.set(0.17, 0.095, 0.04).multiplyScalar(Math.max(0, 1 - dc / (r * 5)) * FK.value * nk)); if (SR.Cam) SR.Cam.quake(pos, r); if (SR.Audio) SR.Audio.at('boom', pos, { k: k });
   };
 
   // ================================================================== the frame

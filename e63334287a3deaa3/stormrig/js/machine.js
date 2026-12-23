@@ -21,6 +21,9 @@
   MP.place = function (al) { // where it is drawn (and hit): between the last two steps
     var g = this.group; g.position.lerpVectors(this.pp, this.pos, al == null ? 1 : al); g.position.y += this.lift; g.quaternion.setFromAxisAngle(a0.set(0, 1, 0), this.pyaw + M.wrap(this.yaw - this.pyaw) * (al == null ? 1 : al)).multiply(this.tilt); g.updateMatrixWorld(true); this.inv = (this.inv || new M4()).copy(g.matrixWorld).invert();
   };
+  // from the machine's own space (metres at scale 1) to the world, without its rocking about
+  MP.toWorld = function (v) { var s = this.scale, c = Math.cos(this.yaw), n = Math.sin(this.yaw), x = v.x * s, z = v.z * s; return v.set(this.pos.x + x * c + z * n, this.pos.y + v.y * s, this.pos.z - x * n + z * c); };
+  MP.toLocal = function (v, out) { var s = this.scale, c = Math.cos(this.yaw), n = Math.sin(this.yaw), x = v.x - this.pos.x, z = v.z - this.pos.z; return out.set((x * c - z * n) / s, (v.y - this.pos.y) / s, (x * n + z * c) / s); };
   MP.pt = function (plate, p, out) { return out.copy(p).applyMatrix4(this.by[plate].m).applyMatrix4(this.group.matrixWorld); };
   MP.dir = function (plate, v, out) { return out.copy(v).transformDirection(this.by[plate].m).transformDirection(this.group.matrixWorld); };
   // two plates reach for a world point. def.pivot = the root, def.tip of the first = the joint, of the second = the end

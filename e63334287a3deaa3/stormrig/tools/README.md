@@ -16,7 +16,8 @@ apt-get install -y ffmpeg                            # if it is not there: for t
 | **Suits, machines, props** (`assets/rigs/*.glb`) | `rigs/hs.py` is the kit (lofts, panels, rivets, tubes, lathes, text, ambient shade); `kettle.py`, `kittiwake.py`, `machines.py`, `props.py` use it; `rigpack.mjs` packs | Drawn in code. `PEOPLE_RAW` is the people's work folder: the suits are cut to fit Kit's body. One skinned mesh a machine, its "bones" the rigid plates, two levels of detail |
 | **Places** (`assets/world/`) | `world/geo.py` and `bits.py` are the kit; `mine.py` is a level: its rooms, props, lamps, solids and named spots; `textures.py` makes the shared texture array; `pack.mjs` packs | Rock is cut from a distance field; light and openness are worked out once and read by every material; scans from Poly Haven and ambientCG (CC0) |
 | **Voices** (`assets/audio/vo*.bin`) | `audio/voices.py <folder with kokoro.onnx and voices.bin> <cache>` reads `js/lines.js` | Kokoro (Apache-2.0), the v1.0 files from github.com/thewh1teagle/kokoro-onnx/releases. Only lines that changed are said again |
-| **Sounds** (`assets/audio/sfx.bin`) | `audio/sfx.py <cache> [names]` | Worked out from numbers |
+| **Sounds** (`assets/audio/sfx.bin`) | `audio/sfx.py <cache> [names]` | Worked out from numbers; the five grunts start from the speech model, so the first build needs `TTS=<folder with kokoro.onnx and voices.bin>` |
+| **Music** (`assets/audio/mu_*.mp3`) | `audio/music.py <cache> [names]` | Written and played in the script; loop points go into `audio.json`. `mine` and `eye` have a second, harder layer for `SR.Audio.heat(k)` |
 
 Lessons worth keeping:
 

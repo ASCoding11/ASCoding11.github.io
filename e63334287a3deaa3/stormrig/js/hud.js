@@ -21,7 +21,7 @@
   H.init = function (host) {
     root = host; host.innerHTML = '<canvas id="hcv" aria-hidden="true"></canvas><div id="hbarT" class="hbar"></div><div id="hbarB" class="hbar"></div><div id="goal"><i></i><b></b><span></span></div><div id="prompt" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"></circle><circle class="a" cx="22" cy="22" r="19"></circle></svg><kbd></kbd><span></span></div><div id="tip"></div><div id="toasts"></div><div id="card"><small></small><b></b><i></i></div><div id="subs" aria-live="polite"><b></b><span></span></div><div id="bossn"></div>';
     cv = host.querySelector('#hcv'); g = cv.getContext('2d'); ['goal', 'prompt', 'tip', 'toasts', 'card', 'subs', 'bossn'].forEach(function (k) { el[k] = host.querySelector('#' + k); });
-    SR.on('hit', function (k, dead) { hitT = 0; hitK = k || 1; if (dead) killT = 0; }); SR.on('ko', function (f) { if (f && !f.byWreck) killT = 0; }); SR.on('hurt', function (d, h) { if (h && h.dir) dmg.push({ x: h.dir.x, z: h.dir.z, t: 0, k: Math.min(1, .35 + d / 40) }); gust = 1; }); SR.on('stormCatch', function () { catchT = 0; }); SR.on('begin', function () { dmg.length = 0; hpShow = 1; });
+    SR.on('hit', function (f, d, h) { hitT = h && h.tick && hitT < .1 ? hitT : 0; hitK = h && h.blocked ? .3 : M.clamp(.7 + (d || 0) / 50, .7, 1.8); }); SR.on('ko', function (f) { if (f && !f.byWreck) killT = 0; }); SR.on('hurt', function (d, h) { if (h && h.dir) dmg.push({ x: h.dir.x, z: h.dir.z, t: 0, k: Math.min(1, .35 + d / 40) }); gust = 1; }); SR.on('stormCatch', function () { catchT = 0; }); SR.on('begin', function () { dmg.length = 0; hpShow = 1; });
   };
   H.show = function (on) { H.on = on; if (root) root.classList.toggle('on', on); };
   H.clear = function () { H.marks = {}; boss = null; el.bossn.textContent = ''; H.goal(null); H.tip(null); el.toasts.innerHTML = ''; el.card.classList.remove('on'); H.bars(false); H.sub(null); H.warn = 0; };
@@ -49,7 +49,7 @@
 
   H.frame = function (real, dt) {
     if (!g) return; size(); t += real; hitT += real; killT += real; catchT += real; H.bootT += real; if (tipT > 0) { tipT -= real; if (tipT <= 0 || H.tipDone && H.tipDone()) H.tip(null); } if (cardT > 0) { cardT -= real; if (cardT <= 0) el.card.classList.remove('on'); } gust = Math.max(0, gust - real * 3);
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); if (H.count != null || el._c) { var c0 = H.count == null ? '' : String(Math.max(0, Math.ceil(H.count))); el._c = H.count != null; el.goal.querySelector('span').textContent = c0; el.goal.classList.toggle('hurry', H.count != null && H.count < 11); } var P = G.player; prompt(); if (H.over && P && H.on) { g.setTransform(S, 0, 0, S, 0, 0); H.over(g, W, HH, U); g.globalAlpha = 1; return; } if (!H.on || !P || G.cine) { H.k = 0; return; } H.k = M.approach(H.k, 1, 3, real); g.setTransform(S, 0, 0, S, 0, 0); g.lineCap = 'butt'; g.lineJoin = 'miter';
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); if (H.count != null || el._c) { var c0 = H.count == null ? '' : String(Math.max(0, Math.ceil(H.count))); el._c = H.count != null; el.goal.querySelector('span').textContent = c0; el.goal.classList.toggle('hurry', H.count != null && H.count < 11); } var P = G.player; prompt(); if (H.over && P && H.on) { g.setTransform(S, 0, 0, S, 0, 0); H.over(g, W, HH, U); g.globalAlpha = 1; return; } if (!H.on || !P || G.cine) { H.k = 0; return; } H.k = M.approach(H.k, P.tether ? .35 : 1, 3, real); g.setTransform(S, 0, 0, S, 0, 0); g.lineCap = 'butt'; g.lineJoin = 'miter';
     // the glass lags a little behind the head
     sway.a = M.damp(sway.a, M.clamp(-SR.In.look.x * 260, -26, 26), 7, real); sway.b = M.damp(sway.b, M.clamp(SR.In.look.y * 260, -20, 20) + (P.v ? M.clamp(P.v.y * .25, -9, 9) : 0), 7, real); if (!SR.settings.shake) sway.a = sway.b = 0;
     hpShow = M.damp(hpShow, P.hp / P.hpMax, 6, real); marks(P); if (P.kind === 'bird') bird(P, real); else if (P.kind === 'kettle') kettle(P, real); else foot(P, real); hurts(P, real); if (boss) bossbar(real); g.globalAlpha = 1;
@@ -89,7 +89,7 @@
     // sprats: the shoal, as little fish
     var sn = SR.TUNING.fly.spratMax, rdy = P.spratT <= 0 ? 1 : 1 - Math.min(1, P.spratT / SR.TUNING.fly.spratCool); if (P.can && P.can.sprat !== false) for (i = 0; i < sn; i++) { var x = cx + (i - (sn - 1) / 2) * 11 * U, up = rdy * sn > i; col(up ? (rdy >= 1 ? GOLD : ICE) : IV, (up ? .9 : .22) * b3); poly([x - 3 * U, by, x, by - 5 * U, x + 3 * U, by, x + 1 * U, by + 5 * U, x + 3 * U, by + 8 * U, x - 3 * U, by + 8 * U, x - 1 * U, by + 5 * U], true); }
     if (SR.In.dev !== 'touch' && W > 900) keys([['fire', 'Blast', 1, P.can.fire !== false], ['aim', 'Heavy blast', 1, P.can.fire !== false], ['sprat', 'Sprats', rdy, P.can.sprat !== false], ['beam', 'Big Light', P.charge >= 1 ? 1 : P.charge, P.can.beam !== false], ['melee', P.height > 6 ? 'Dive strike' : 'Punch', 1, P.can.melee !== false], ['storm', 'Catch the storm', P.stormT <= 0 ? 1 : 1 - Math.min(1, P.stormT / SR.TUNING.fly.stormT), P.can.storm !== false && G.level && G.level.storm]], b3);
-    foes(P, k); reticle(P, cx - sway.a * .75 - j, cy - sway.b * .75, real, k);
+    foes(P, k); rockets(P, k, real); reticle(P, cx - sway.a * .75 - j, cy - sway.b * .75, real, k);
     if (P.fast > .4) { col(ICE, .13 * P.fast * k); for (i = 0; i < 3; i++) arc(cx, cy, R * (1.18 + i * .13) + ((t * 60 + i * 20) % 20) * U, .2, Math.PI - .2, 1); }
   }
   function compass(P, cx, y, a) {
@@ -105,7 +105,19 @@
     var hv = S_.coil > .08 ? S_.coil / SR.TUNING.fly.heavyT : 0; if (hv > 0) { col(hv >= 1 ? GOLD : ICE, k); arc(x, y, 24 * U, -Math.PI / 2, -Math.PI / 2 + TAU * M.sat(hv), 3 * U); } if (h > .55) { col(h > .85 ? RED : ORG, k * .8); arc(x, y, 24 * U, Math.PI * .5 - h * 1.1, Math.PI * .5 + h * 1.1, 2.4 * U); }
     var L = P.locks; if (L && L.length) L.forEach(function (l, i) { var f = l.foe || l, p = f.aim || f.c; if (!p || f.alive === false) return; proj(p, v2); if (v2.z < 0) return; var q = 11 * U; col(GOLD, k); g.save(); g.translate(v2.x, v2.y); g.rotate(t * 1.6 + i); poly([0, -q, q, 0, 0, q, -q, 0], false, 1.8 * U); g.restore(); });
     if (L && L.length) { col(GOLD, k); text(L.length + ' / ' + SR.TUNING.fly.spratMax, x, y + 40 * U, 17 * U, F1, 'center', 700); }
+    if (boss && boss.tied > 0) { col(GOLD, 1); arc(x, y, 40 * U, -Math.PI / 2, -Math.PI / 2 + TAU * M.sat(boss.tied), 5 * U); }
     if (P.charge < 1 && P.stormT <= 0 && !(S_.storm > 0) && P.can.storm !== false && G.level && G.level.storm) { col(GOLD, k * (.7 + .3 * Math.sin(t * 8))); text(H.key('storm') + '  ' + SR.T('Raise a fist: catch it'), x, y + 62 * U, 17 * U, F2, 'center', 700); } hitmark(x, y, r);
+  }
+  // rockets on their way: a red chevron round the sight that closes in as they do, a diamond on the ones in view. A dash shakes them off, a bolt bursts them
+  var pipT = 0; function rockets(P, k, real) {
+    var L = SR.Combat.missiles, cx = W / 2, cy = HH / 2, near = 1e9, n = 0; pipT -= real;
+    for (var i = 0; i < L.length; i++) {
+      var m = L[i]; if (m.mine || m.foe !== P || m.t < .35) continue; var d = m.p.distanceTo(P.cpos); if (d > 220) continue; n++; near = Math.min(near, d); proj(m.p, v2); var in_ = v2.z > 0 && v2.x > 0 && v2.x < W && v2.y > 0 && v2.y < HH, u = M.sat(d / 110), a = Math.atan2(v2.y - cy, v2.x - cx), q = (74 + 80 * u) * U; col(RED, k * (.62 + .38 * Math.sin(t * (12 + 24 * (1 - u)) + i)));
+      if (in_) { var s = M.clamp(260 * U / Math.max(4, v2.z), 5 * U, 13 * U); poly([v2.x, v2.y - s, v2.x + s, v2.y, v2.x, v2.y + s, v2.x - s, v2.y], false, 2 * U); }
+      g.save(); g.translate(cx + Math.cos(a) * q, cy + Math.sin(a) * q); g.rotate(a); g.lineWidth = 3 * U; g.beginPath(); g.moveTo(-3 * U, -9 * U); g.lineTo(5 * U, 0); g.lineTo(-3 * U, 9 * U); g.stroke(); g.restore();
+    }
+    if (!n) return; if (near < 130 && pipT <= 0) { pipT = M.clamp(near / 260, .09, .4); if (SR.Audio) SR.Audio.play('lock', { rate: .62, vol: .5 }); }
+    if (near < 95) { g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 5 * S; col('#ffb09a', k * (P.dashCool <= 0 ? 1 : .5)); text(SR.T('Rockets: dash to shake them'), cx, cy - 168 * U, 18 * U, F2, 'center', 700); g.shadowBlur = 0; }
   }
   // brackets on whoever matters, arrows to whoever is behind you
   function foes(P, k) {
