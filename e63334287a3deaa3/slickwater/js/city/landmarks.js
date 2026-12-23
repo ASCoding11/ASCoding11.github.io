@@ -371,7 +371,7 @@
     '  float grime = mix(1.0, (0.76 + 0.24 * big) * (0.82 + 0.18 * streak), A5.z); vec3 wall = cW * tex * grime; fRough = A3.z; vec2 nt = vec2(0.0);',
     '#ifdef RELIEF', '  { vec4 nb = texture(uSB, vec3(uv, A3.x)); nt = (nb.rg * 2.0 - 1.0) * A5.z * 0.9; fRough = mix(A3.z, clamp(A3.z * nb.b * A6.w, 0.05, 1.0), A5.z); }', '#endif',
     '  if (A5.y > 0.0) { float row = floor(y / A5.y), ux = u + (A5.x > 0.0 ? fract(row * 0.5) * A5.x : 0.0), j = grid(y, A5.y, 0.016, w.y); if (A5.x > 0.0) j = max(j, grid(ux, A5.x, 0.016, w.x)); wall *= (1.0 - 0.42 * j) * mix(1.0, 0.93 + 0.14 * h21(vec2(A5.x > 0.0 ? floor(ux / A5.x) : 0.0, row) + seed), smoothstep(0.6, 0.15, w.y)); }',
-    '  bool open = (fg & 1) == 0 && gl_FrontFacing; float wGlass = 0.0; vec3 cGlass = vec3(0.0), cBl = vec3(0.0), nG = N, gT = vec3(1.0); fN = N;',
+    '  bool open = (fg & 1) == 0 && gl_FrontFacing; float wGlass = 0.0; vec3 cGlass = vec3(0.0), cBl = vec3(0.0), nG = N, gT = vec3(1.0), gLean = vec3(0.0); fN = N;',
     '  if (kind == 6.0) { float a = u * 6.2832, k = smoothstep(0.6, 0.2, w.x); nt.x += cos(a) * 0.55 * k; wall *= 1.0 - 0.28 * (0.5 - 0.5 * sin(a)) * k - 0.14 * (1.0 - k); }',
     '  if (kind == 2.0 && open) { float g = grid(y, A0.y, A0.w, w.y); wall = mix(wall, cS * tex, g); nt.y += (cov(mod(y, A0.y), 0.0, A0.w * 0.5, w.y) - 0.3) * 0.5; if (A0.x > 0.0) wall = mix(wall, cM, grid(u, A0.x, A4.w, w.x)); }',
     '  if (kind == 4.0) { fEmi += cW * A5.w * uNight; wall = cS; }',
@@ -391,15 +391,17 @@
     '      vec3 back = strip ? mix(cS * (0.8 + 0.2 * tex) * grime, cM * grime, mu) : cM; float win = strip ? inH * (1.0 - mu) : 1.0; vec2 g = vec2(ox + ow * 0.5, oy - y0), gs = vec2(ow, max(y1 - y0, 0.05));',
     '      float fr = A2.z, f = max(1.0 - cov(g.x, fr, gs.x - fr, w.x), 1.0 - cov(g.y, fr, gs.y - fr, w.y)); if (A2.x > 1.5) f = max(f, grid(g.x, ow / A2.x, fr * 0.8, w.x)); if (A2.y > 1.5) f = max(f, grid(g.y, wh / A2.y, fr * 0.8, w.y));',
     '      f = mix(f, min(0.5, 2.0 * fr / ow + 2.0 * fr / wh), far); float gl = (1.0 - f) * win * inP;',
-    '      vec3 ins = vec3(0.012, 0.013, 0.014) * uSkyC * 2.0; float occ = step(pk, uLitWin * A4.z);',
+    // (an office floor is often one firm's: its lamps go on and off together, or three bays at a time; windows too small to tell apart share the average)
+    '      bool home = A4.y >= 0.4 && ow * wh < 6.5; vec2 ro = vec2(floor(id.x / 3.0), fl); float lit = uLitWin * A4.z, wee = smoothstep(0.55, 1.4, max(w.x / cw, w.y / fh));',
+    '      vec3 ins = vec3(0.012, 0.013, 0.014) * uSkyC * 2.0; float occ = home ? step(pk, lit) : step(h21(vec2(fl * 1.9, seed + 11.0)) < 0.55 ? h21(vec2(fl, seed + 19.0)) : h21(ro * 1.7 + seed + 31.0), lit) * step(pk, 0.95); occ = mix(occ, min(lit, 1.0), wee);',
     '#ifdef ROOMS',
-    '      if (w.x < 0.14 && far < 0.5) { float rw = max(bay, 3.0); ins = room(vec2(clamp(q.x + rw * 0.5, 0.01, rw - 0.01), clamp(oy, 0.01, fh - 0.01)), vec3(-v.x, -v.y, v.z), vec3(rw, fh, 4.5), bi * 3.1 + fl * 17.0 + seed, step(h21(vec2(bi, fl) * 1.3 + seed + 4.0), uLitWin * A4.z)); } else',
+    '      if (w.x < 0.14 && far < 0.5) { float rw = max(bay, 3.0); ins = room(vec2(clamp(q.x + rw * 0.5, 0.01, rw - 0.01), clamp(oy, 0.01, fh - 0.01)), vec3(-v.x, -v.y, v.z), vec3(rw, fh, 4.5), bi * 3.1 + fl * 17.0 + seed, home ? step(h21(vec2(bi, fl) * 1.3 + seed + 4.0), lit) : occ); } else',
     '#endif',
-    '      ins += mix(vec3(1.0, 0.70, 0.40), vec3(0.85, 0.92, 1.0), step(0.75, h21(id + 7.7))) * occ * 0.30;',
+    '      ins += mix(vec3(1.0, 0.70, 0.40), vec3(0.85, 0.92, 1.0), step(0.75, h21((home ? id : ro) + 7.7))) * occ * 0.30;',
     // blinds and shades (facade.js): people's homes have more of them, white, cream or dark; offices one kind for the whole house
-    '      bool home = A4.y >= 0.4 && ow * wh < 6.5; vec2 ro = vec2(floor(id.x / 3.0), fl), of = home ? vec2(ph, pk) : vec2(h21(ro * 1.9 + seed + 41.0), h21(ro * 2.9 + seed + 43.0)); float drop = of.y < (home ? min(A4.y * 1.3, 0.82) : A4.y) ? 0.12 + 0.88 * (home ? of.x : of.x * of.x) : 0.0, thr = max(0.3, 1.0 - 2.2 * A4.x), bl = mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
+    '      vec2 of = home ? vec2(ph, pk) : vec2(h21(ro * 1.9 + seed + 41.0), h21(ro * 2.9 + seed + 43.0)); float drop = of.y < (home ? min(A4.y * 1.3, 0.82) : A4.y) ? 0.12 + 0.88 * (home ? of.x : of.x * of.x) : 0.0, thr = max(0.3, 1.0 - 2.2 * A4.x), bl = mix(cov(gs.y - g.y, 0.0, gs.y * drop, w.y), drop, far), cz = h21(id + 2.0);',
     '      vec3 cB = home ? (cz < 0.62 ? vec3(0.74, 0.73, 0.69) : cz < 0.86 ? vec3(0.64, 0.58, 0.46) : vec3(0.36, 0.36, 0.35)) : mix(vec3(0.66, 0.66, 0.63), vec3(0.58, 0.53, 0.44), step(0.5, h11(seed + 23.0))) * (0.84 + 0.16 * cz); ins = mix(ins, cB * vec3(1.0, 0.75, 0.48) * occ * 0.55, bl); cBl = cB * bl * thr * thr;',
-    '      vec2 pn = max(A2.xy, vec2(1.0)), pane = floor(g / (gs / pn)) + id * 5.0; vec2 tip = (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * 0.035; nG = normalize(N + Tn * (tip.x + 0.008 * sin(g.x * 2.4 + ph * 6.0)) + Bn * (tip.y + 0.008 * sin(g.y * 1.9 + pk * 6.0)));',
+    '      vec2 pn = max(A2.xy, vec2(1.0)), pane = floor(g / (gs / pn)) + id * 5.0; vec2 tip = (vec2(h21(pane + seed), h21(pane.yx + seed + 9.0)) - 0.5) * 0.035; gLean = vec3((vec2(h21(pane + seed + 5.0), h21(pane.yx + seed + 14.0)) - 0.5) * 0.034, wee); nG = normalize(N + Tn * (tip.x + 0.008 * sin(g.x * 2.4 + ph * 6.0)) + Bn * (tip.y + 0.008 * sin(g.y * 1.9 + pk * 6.0)));',
     '      vec3 rev = wall * 0.85, inside = mix(rev, mix(back, cM * 0.9, win * f), inP); float sl = 0.0; if (sk > 0.0) { vec2 s = vec2(strip ? q.x : ox, oy) + sn.xy * sk * dep; sl = strip ? cov(s.x, -ww * 0.5, ww * 0.5, w.x + 0.01) : cov(s.x, -ow * 0.5, ow * 0.5, w.x + 0.01) * cov(s.y, y0, y1, w.y + 0.01); } sl = mix(sl, 0.8, far);',
     '      wall = mix(wall, inside, op); fRough = mix(fRough, 0.5, op); fMetal = mix(fMetal, 0.0, op); nt *= 1.0 - op; wGlass = gl * op; cGlass = ins; gT = cG;',
     '      fSun = mix(1.0, mix(0.4, sl, inP), op); fOcc = mix(1.0, mix(0.66, 0.88, inP), op * (1.0 - far)); vec3 rn = strip || abs(ox) > ow * 0.5 ? (q.x < x ? Tn : -Tn) : vec3(0.0, oy < y0 ? 1.0 : -1.0, 0.0); fN = normalize(mix(N, mix(rn, N, inP), op * (1.0 - far)));',
@@ -408,7 +410,10 @@
     '  if (kind == 7.0) { float hg; wall = roofTop(floor(vL.rgb * 255.0 + 0.5) / 255.0, int(vL.a * 63.75 + 0.5), P.xz, true, fRough, hg); wall *= mix(1.0, 0.68, uWet); fRough = mix(fRough, 0.30, uWet * 0.6); nt = vec2(0.0); }',   // (a flat roof, like the City's: ground.js)
     '  fN = normalize(fN + (Tn * nt.x + Bn * nt.y)); fCol = wall * (1.0 - wGlass);',
     '  if (kind != 7.0) fEmi += fCol * vL.rgb * vL.a * uNight * 0.5;',
-    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = A4.x + (1.0 - A4.x) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gT, 0.5); vec3 m = cityMirror(P, reflect(-V, nG), 0.0); fEmi += wGlass * (Fr * m * gT + (1.0 - Fr) * cGlass * mix(vec3(1.0), gT, 0.5)); }',
+    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = A4.x + (1.0 - A4.x) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gT, 0.5); vec3 m = cityMirror(P, reflect(-V, nG), 0.0); fEmi += wGlass * (Fr * m * gT + (1.0 - Fr) * cGlass * mix(vec3(1.0), gT, 0.5));',
+    // the low sun in single panes (facade.js)
+    '    if (uSunDir.y > 0.0 && uSunDir.y < 0.36) { vec3 r2 = reflect(-V, normalize(N + Tn * gLean.x + Bn * gLean.y)); float s1 = smoothstep(5.0e-4, 1.2e-4, 1.0 - dot(r2, uSunDir)), s2 = 0.12 * exp((dot(reflect(-V, N), uSunDir) - 1.0) * 900.0), s = mix(s1, s2, gLean.z) * smoothstep(0.36, 0.20, uSunDir.y);',
+    '      if (s > 0.002) fEmi += wGlass * (Fr + 0.08) * uSunC * s * 70.0 * citySun(P, N); } }',
     '  diffuseColor.rgb = fCol;',
     '}'].join('\n');
   function material() {
