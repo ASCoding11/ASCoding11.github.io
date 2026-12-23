@@ -9,6 +9,7 @@
  *   otherwise     earned the moment it is done, with G.earn(id), and kept even if the mission then goes wrong.
  * `st` is what this run has done so far; keep() is what a checkpoint remembers of it. A checkpoint that remembers nothing
  * (an old or damaged one) counts every `end` goal as broken. Reach for the game's own events rather than new ones.
+ * The pause screen shows how each one stands: done, still possible, or lost for this run (state).
  * During play only one quiet line when a goal not yet kept is earned or lost.
  */
 (function () {
@@ -30,7 +31,7 @@
       { id: 'kinds', text: 'Take down guards with six kinds of weapon.' },
       { id: 'villa', text: 'Clear the villa of guards without an alarm.' }],
     'job-high': [{ id: 'dent', text: 'Finish without a dent in the car.', end: true }],
-    'job-hold': [{ id: 'bare', text: 'Hold four waves without first aid or armour.' }],
+    'job-hold': [{ id: 'bare', text: 'Hold three waves without first aid or armour.' }],
     'job-cases': [{ id: 'quiet', text: 'Get all three cases without an alarm.' }]
   };
   var st = null, fresh = [], G = RP.Goals = { list: LIST };
@@ -66,21 +67,39 @@
     // two seconds within arm's reach of a guest out on the terrace
     if (m.id === 'villa' && m.step === 1 && !m.hasLedger) { st.among = m.unseen && x < -146 && z > 42 && z < 64 && p.pos.y > 23 && RP.G.civilians.some(function (c) { return c.state === 'idle' && c.pos.distanceTo(p.pos) < 2.5; }) ? st.among + dt : 0; if (st.among >= 2) earn('guests'); }
     if (m.id === 'chase' && p.vehicle && p.vehicle.type === 'berlina' && Math.hypot(x - 1458, z + 56) < 16) earn('saloon');
-    if (m.id === 'job-high' && m.t0 != null && p.vehicle && p.vehicle.hp < 100) lose('dent');
-    if (m.id === 'job-hold' && m.held >= 4) earn('bare');
+    var car = p.vehicle || m.ride; if (m.id === 'job-high' && car && car.hp < 100) lose('dent');   // (m.ride: the car the run is driven in, jobs.js; a wreck counts, from inside or out)
+    if (m.id === 'job-hold' && m.held >= 3) earn('bare');
     if (m.id === 'job-cases' && m.got === 3) earn('quiet');
   };
-  function rows(id, end) {
-    return LIST[id].map(function (g) { var on = own(id, g.id); return '<span class="goal' + (on ? ' on' : '') + '"><i>' + (on ? '✓' : '') + '</i><span>' + g.text + '</span>' + (end && fresh.indexOf(g.id) >= 0 ? '<b>New</b>' : '') + '</span>'; }).join('');
+  // out of reach for the rest of this run without having been broken: seen before the party, past the town, too few men left
+  function gone(id) {
+    var m = st.m, step = m.step;
+    if (id === 'guests') return !m.unseen || !!m.hasLedger || step > 1;
+    if (id === 'saloon') return step > 3;
+    if (id !== 'nade' && id !== 'close') return false;
+    var left = RP.G.guards.filter(function (g) { return g.alive; }).length; (m.waves || []).slice((m.waveGuards || []).length).forEach(function (w) { left += w.length; });
+    return left < (id === 'nade' ? 2 : 3 - st.close);
   }
-  G.card = function (id) { return LIST[id] ? '<span class="goals"><span class="ghead">' + (LIST[id].length > 1 ? 'Extra goals' : 'Extra goal') + '</span>' + rows(id) + '</span>' : ''; };
+  function state(m, id) { return own(m, id) ? 'on' : st && st.m.id === m && (lost(id) || gone(id)) ? 'off' : ''; }
+  // where: '' the card (kept or not), 'pause' how each stands now, 'end' the results. A tick, a cross or an empty ring, and
+  // on the last two a word as well
+  function rows(id, where) {
+    return LIST[id].map(function (g) {
+      var s = where ? state(id, g.id) : own(id, g.id) ? 'on' : '', w = where === 'end' ? (fresh.indexOf(g.id) >= 0 ? 'New' : s === 'off' ? 'Lost' : '') : where ? (s === 'on' ? 'Achieved' : s ? 'Lost' : 'Possible') : '';
+      return '<span class="goal ' + s + '"><i>' + (s === 'on' ? '✓' : s ? '✕' : '') + '</i><span>' + g.text + '</span>' + (w ? '<b>' + w + '</b>' : '') + '</span>';
+    }).join('');
+  }
+  function head(id) { return LIST[id].length > 1 ? 'Extra goals' : 'Extra goal'; }
+  function fill(el, id, where) { el.hidden = !LIST[id]; el.innerHTML = LIST[id] ? '<div class="ghead">' + head(id) + '</div>' + rows(id, where) : ''; }
+  G.card = function (id) { return LIST[id] ? '<span class="goals"><span class="ghead">' + head(id) + '</span>' + rows(id) + '</span>' : ''; };
+  G.paused = function () { fill(document.getElementById('pGoals'), RP.G.mission.id, 'pause'); };
   G.finished = function (won) {
     var m = RP.G.mission, box = document.getElementById('resGoals');
     if (won && st && st.m === m) {
       if (st.alarm && RP.Alert.level === 0 && LIST[m.id].some(function (g) { return g.id === 'lose'; })) put(m.id, 'lose');
       (LIST[m.id] || []).forEach(function (g) { if (g.end && !lost(g.id)) put(m.id, g.id); });
     }
-    box.hidden = !LIST[m.id]; box.innerHTML = LIST[m.id] ? '<div class="ghead">' + (LIST[m.id].length > 1 ? 'Extra goals' : 'Extra goal') + '</div>' + rows(m.id, true) : '';
+    fill(box, m.id, 'end');
   };
 
   // ------------------------------------------------------------------ what happens in play

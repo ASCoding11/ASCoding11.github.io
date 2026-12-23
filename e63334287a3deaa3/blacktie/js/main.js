@@ -113,8 +113,8 @@
   document.addEventListener('visibilitychange', sound);
   function stepMission(dt) {
     var mm = G.mission; if (!mm || G.over) return;
-    var s = mm.def.steps[mm.step];
-    if (s && s.check(mm, dt)) {
+    var s = mm.def.steps[mm.step]; adrift(mm, dt);
+    if (s && !mm.losing && s.check(mm, dt)) {
       mm.step++;
       if (mm.step >= mm.def.steps.length) { finish(true); return; }
       enterStep(mm);
@@ -136,7 +136,19 @@
   });
   RP.on('guardDown', function (g, info) { if (info && info.takedown) Run.stats.takedowns++; });
   RP.on('playerDead', function () { RP.after(2.6, function () { finish(false); }); });
-  function finish(won) {
+  // the end of a try for another reason than a fall: a moment to see it happen, then the results with what went wrong
+  Run.lose = function (title, why) {
+    var mm = G.mission; if (G.over || !mm || mm.losing) return;
+    mm.losing = true; RP.after(1.8, function () { finish(false, title, why); });
+  };
+  // a launch finished out at sea has nowhere to let you off, whatever the mission; and a step that needs a launch
+  // (`boat: true`) can't be done once the one waiting there is a wreck
+  function adrift(mm, dt) {
+    var p = G.player, v = p && p.alive && p.vehicle; mm.adrift = v && v.dead && v.ty.water ? (mm.adrift || 0) + dt : 0;
+    var s = mm.def.steps[mm.step], none = s && s.boat && s.at && p && p.alive && !p.vehicle && !RP.Vehicles.list.some(function (b) { return b.ty.water && !b.dead && Math.hypot(b.pos.x - s.at.x, b.pos.z - s.at.z) < 60; });
+    if (mm.adrift > 2 || none) Run.lose('Launch wrecked', none ? 'The launch is your way out. Keep the shooting away from it.' : 'Ease off near the rocks, the piers and the other boats.');
+  }
+  function finish(won, title, why) {
     if (G.over) return;
     G.over = true; if (won) forget();
     var mm = G.mission, d = mm.def;
@@ -146,10 +158,11 @@
       RP.writeSave();
     }
     var rows = (won || d.more) && d.rate ? d.rate(mm) : [];
-    $('resTitle').textContent = d.job ? (won ? 'Job done' : d.lost || 'Job failed') : won ? 'Mission complete' : 'Mission failed';
+    $('resTitle').textContent = title || (d.job ? (won ? 'Job done' : d.lost || 'Job failed') : won ? 'Mission complete' : 'Mission failed');
     $('resName').textContent = d.title;
     $('resRows').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + (r[1] === true ? 'Yes' : r[1] === false ? 'No' : r[1]) + '</b></div>'; }).join('');
-    if (!won && !d.job && d.tips) { var tp = d.tips[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % d.tips.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
+    if (why) $('resRows').innerHTML = '<p class="tip">' + RP.t(why) + '</p>';
+    else if (!won && !d.job && d.tips) { var tp = d.tips[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % d.tips.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
     if (RP.Goals) RP.Goals.finished(won);
     if (RP.Locker) RP.Locker.finished(won, d, mm, !mm.from, $('resRows').parentNode);
     $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : 'Retry');
@@ -245,7 +258,7 @@
     mapFrom = from; G.paused = true; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
     showScreen('map'); unlockPointer(); RP.Map.open();
   }
-  function pauseText() { $('pObj').textContent = RP.again(RP.HUD.obj.text); $('pHint').textContent = RP.again(RP.HUD.obj.sub); }
+  function pauseText() { $('pObj').textContent = RP.again(RP.HUD.obj.text); $('pHint').textContent = RP.again(RP.HUD.obj.sub); if (RP.Goals) RP.Goals.paused(); }
   RP.on('wantPause', function () { pause(true); });
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
   document.addEventListener('backroom:lang', function () { offer(); listMissions(); if (G.running) pauseText(); });
