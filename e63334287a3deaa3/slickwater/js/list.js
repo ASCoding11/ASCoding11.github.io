@@ -136,6 +136,8 @@
       city/landmarks/midwest-cakes
       city/landmarks/midwest8
       city/landmarks/midwest9
+      city/landmarks/midwest-towers
+      city/landmarks/midwest10
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2

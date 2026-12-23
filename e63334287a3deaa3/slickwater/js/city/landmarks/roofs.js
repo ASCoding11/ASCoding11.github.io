@@ -1,12 +1,12 @@
 /*
  * No solid box stands up in the air over a lower roof. Most files make a building with setbacks solid with one box as high as its tower, and on the roof of
  * the lower part one walked into nothing (131 of them). So when a shell has been built, each large box is held against the roofs drawn inside it: where they lie
- * more than 3 m under its top it is cut into a low box over everything and narrower ones on top, along the roofs' own edges. What is open above
+ * more than 1.5 m under its top it is cut into a low box over everything and narrower ones on top, along the roofs' own edges. What is open above
  * (no roof drawn) keeps its height. o.roofs: false in L.add leaves one alone. tests/landmarks-air.js lists what is still wrong.
  */
 (function () {
   'use strict';
-  var L = RP.Landmarks, GAP = 3, LEVELS = 5;
+  var L = RP.Landmarks, GAP = 1.5, LEVELS = 6;
   function lines(q, h) {   // the edges found along one axis of the box; too many (a round tower): even steps
     q.sort(function (a, b) { return a - b; }); var o = [-h], i; for (i = 0; i < q.length; i++) if (q[i] - o[o.length - 1] > 0.5 && q[i] < h - 0.5) o.push(q[i]);
     if (o.length > 22) { var n = Math.min(22, Math.ceil(h)); o = []; for (i = 0; i < n; i++) o.push(-h + 2 * h * i / n); } o.push(h); return o;
