@@ -135,11 +135,30 @@
   };
 
   // paved ground between tall houses: planters, somewhere to sit, a tree or two
+  // (one block, one paving: squares that touch match)
   USE.court = function (f) {
-    var w = f.w / 2, d = f.d / 2, i, n; f.slab(f.pick(f.tall > 40 ? ['pavers', 'stone', 'pavers', 'ashlar'] : ['pavers', 'hex', 'concrete']), 0, 0, f.w, f.d, 0, { c: f.pick(['#bdb9b1', '#b3b0aa', '#b8b1a5', '#a9a7a3']) });
-    if (f.d > 7 && f.w > 7) { n = Math.floor(f.w / 7); for (i = 0; i < n; i++) { var x = -w + (i + 0.5) * f.w / n; if (!f.free(x, 0, 1.4)) continue; f.K.push(['add', 'planter', x, 0, 0, { s: 1.25, sy: 1.5 }]); f.take(x, 0, 1.3); if (f.rnd() < 0.5) f.K.push(['add', 'bush', x - 0.6, 0, i, { y: 0.4, s: 0.75 }], ['add', 'bush', x + 0.6, 0, i * 2, { y: 0.4, s: 0.7 }]); else f.prop(0, x, 0, i, f.pick([1, 4, 5]), 2 + f.rnd() * 3); f.bench(x, 2.0, 0); if (f.rnd() < 0.5) f.bench(x, -2.0, PI); } }
-    else for (i = 0; i < Math.max(f.w, f.d) / 9; i++) { var u = (f.rnd() - 0.5) * 0.9; f.put('planter', f.w > f.d ? u * f.w : -w + 0.9, f.w > f.d ? -d + 0.9 : u * f.d, f.w > f.d ? 0 : HP, 0.9); }
-    if (f.area > 300) f.streetlamp(-w + 1, -d + 1, 0.8); if (f.B === 2 && f.F !== 1) { f.put('dumpster', w - 1.6, -d + 1.1, 0, 1.0, { tint: '#2f5a45' }); f.put('bags', w - 3.6, -d + 0.9, 0, 0.6); }
+    var w = f.w / 2, d = f.d / 2, along = f.w >= f.d, A = along ? f.w : f.d, V = along ? f.d : f.w, b = hash(Math.floor(f.x / 90), Math.floor(f.z / 90)), P1 = [['pavers', '#c6cdd4'], ['hex', '#b4b9bd'], ['pavers', '#aeb3b8'], ['setts', '#b9bcbe']][Math.floor(b * 4)], i, k, n, u, v, q, self = f, c = f.seed * 7 % 1;
+    function at(u, v) { return along ? [u, v] : [v, -u]; } function face(s) { return along ? (s > 0 ? 0 : PI) : (s > 0 ? HP : -HP); }   // (face: looking towards +v or -v)
+    var gl = f.L === 1 ? 0 : 0.8, gr = f.R === 1 ? 0 : 0.8, gb = f.B === 1 ? 0 : 0.8, gf = f.F === 1 ? 0 : 0.8, y = 0.006 + f.seed * 0.005; f.slab(P1[0], (gr - gl) / 2, (gf - gb) / 2, f.w + gl + gr, f.d + gf + gb, 0, { c: P1[1], y: y });
+    if (V > 7) { q = b > 0.75 ? '#d2d4d4' : '#8e9499'; n = Math.max(1, Math.round(A / 7.5)); for (i = 0; i <= n; i++) { u = -A / 2 + 0.3 + i * (A - 0.6) / n; k = at(u, 0); f.slab(b > 0.75 ? 'pavers' : 'setts', k[0], k[1], along ? 0.45 : V, along ? V : 0.45, 0, { c: q, y: y + 0.004 }); } [-1, 1].forEach(function (s) { k = at(0, s * (V / 2 - 0.3)); f.slab(b > 0.75 ? 'pavers' : 'setts', k[0], k[1], along ? A : 0.45, along ? 0.45 : A, 0, { c: q, y: y + 0.005 }); }); }
+    function green(x, z, yaw) { if (!f.free(x, z, 1.3)) return; f.take(x, z, 1.4); f.K.push(['add', 'pzbox', x, z, yaw]); var C = Math.cos(yaw), Z = Math.sin(yaw), l = f.pick([['bush', 'bush', 'bush'], ['bush', 'bedWhite', 'bush'], ['bedPink', 'bush', 'bedPink'], ['bedYellow', 'bedRed', 'bedYellow']]); for (var j = -1; j < 2; j++) f.K.push(['add', l[j + 1], x + j * 0.85 * C, z - j * 0.85 * Z, f.rnd() * 6, { y: 0.4, s: l[j + 1] === 'bush' ? 0.62 : 0.85 }]); }
+    function tree(x, z, big) { if (f.roofed(x, z) || !f.free(x, z, 1.2)) return false; f.take(x, z, 1.2); f.K.push(['add', 'pzpit', x, z, 0]); f.prop(0, x, z, Math.floor(f.rnd() * 4) * HP, Math.floor(b * 40) % 6, 2 + f.rnd() * (big || 3)); return true; }
+    if (V < 5) { n = Math.max(1, Math.round(A / 7)); for (i = 0; i < n; i++) { u = -A / 2 + (i + 0.5) * A / n; v = V > 3.2 ? ((along ? f.B : f.L) === 2 ? -V / 2 + 0.95 : V / 2 - 0.95) : 0; k = at(u, v); if (V > 2.6) green(k[0], k[1], along ? 0 : HP); } if (f.B === 2 && f.F !== 1 && f.w > 9) { f.put('dumpster', w - 1.6, -d + 1.1, 0, 1.0, { tint: '#2f5a45' }); f.put('bags', w - 3.6, -d + 0.9, 0, 0.6); } return; }
+    // the middle, if it is a real square
+    var mid = V >= 13 && A >= 13; if (mid) {
+      if (c < 0.22) f.put('pzball', 0, 0, 0, 2.7); else if (c < 0.62) f.put(['pzhoops', 'pzstones', 'pzribbon'][Math.floor(f.rnd() * 3)], 0, 0, f.rnd() * 6, 1.4);
+      else if (c < 0.82) { k = at(0, -V * 0.12); if (f.put('pzkiosk', k[0], k[1], face(1), 1.9)) { var C2 = Math.cos(face(1)), S2 = Math.sin(face(1)); f.K.push(['sign', 'pzcoffee', k[0] + S2 * 1.11, 2.42, k[1] + C2 * 1.11, 2.1, 0.4, face(1)]); } for (i = 0; i < 6; i++) { k = at(-4.2 + (i % 3) * 4.2, -V * 0.12 + 4 + Math.floor(i / 3) * 2.8 + f.rnd() * 0.5); if (f.put('pzcafe', k[0], k[1], f.rnd() * 6, 1.1) && i % 2 === 0) f.K.push(['add', 'parasol', k[0], k[1], f.rnd() * 6]); } }
+      else for (i = 0; i < Math.min(5, A / 9); i++) { k = at((i - (Math.min(5, Math.floor(A / 9)) - 1) / 2) * 7, 0); if (!f.free(k[0], k[1], 1.7)) continue; f.take(k[0], k[1], 1.8); f.K.push(['add', 'pzring', k[0], k[1], 0]); f.prop(0, k[0], k[1], i, Math.floor(b * 40) % 6, 4 + f.rnd() * 4, 0.55); }
+    }
+    // trees in a row along the long sides, a bench between two of them, green boxes and lamps
+    var rows = V >= 10 ? [-1, 1] : [(along ? f.B : f.L) === 2 ? -1 : 1]; n = Math.max(1, Math.round(A / 7.5)); rows.forEach(function (s) {
+      var e = V / 2 - (V >= 10 ? 2.1 : 1.6), doors = s > 0 ? (along ? f.F : f.R) === 2 : (along ? f.B : f.L) === 2;
+      for (i = 0; i < n; i++) { u = -A / 2 + (i + 0.5) * A / n; k = at(u, s * e); if (doors && f.rnd() < 0.45) green(k[0], k[1], along ? 0 : HP); else tree(k[0], k[1], V > 18 ? 6 : 3); if (i < n - 1) { k = at(u + A / n / 2, s * e); if ((i + (s > 0 ? 1 : 0)) % 3 === 1) f.streetlamp(k[0], k[1], face(-s)); else f.bench(k[0], k[1], face(-s)); } }
+    });
+    if (V > 26 && A > 26) [-0.27, 0.27].forEach(function (t) { for (i = -1; i < 2; i += 2) { k = at(i * A * 0.27, t * V); green(k[0], k[1], along ? 0 : HP); k = at(i * A * 0.27, t * V + (t > 0 ? -1.6 : 1.6)); f.bench(k[0], k[1], face(t > 0 ? -1 : 1)); } });
+    // at the street: flags before a tall house, posts, a rack for bicycles, a bin
+    if (f.F === 1) { if (f.tall > 35 && f.w > 16 && f.d > 9) for (i = -1; i < 2; i++) f.put('pzflag', w * 0.55 + i * 2.6, d - 3.6, 0.3, 0.5); if (f.w > 9) { if (f.free(-w + 2, d - 0.8, 0.5)) { f.take(-w + 2, d - 0.8, 0.5); f.prop(4, -w + 2, d - 0.8, 0); } if (f.free(-w + 4.5, d - 0.9, 0.9)) { f.take(-w + 4.5, d - 0.9, 0.9); f.prop(12, -w + 4.5, d - 0.9, 0); } for (i = 0; i < f.w / 2.4 && f.seed < 0.5; i++) f.put('pzpost', -w + 1 + i * 2.4, d - 0.25, 0, 0.15); } }
+    if (f.B === 2 && f.F !== 1) f.put('dumpster', w - 1.6, -d + 1.1, 0, 1.0, { tint: '#2f5a45' });
   };
 
   // the front of a house, a narrow strip along the street
