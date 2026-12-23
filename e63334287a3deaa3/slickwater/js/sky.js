@@ -151,7 +151,7 @@
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
     SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.CityLight.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
     SC.lights_fragment_maps += [
-      '', '#ifdef USE_FOG', '\tfloat roomK = roomLight( cameraPosition + vFogDir ); { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); roomK *= cityK; }',
+      '', '#ifdef USE_FOG', '\tvec3 roomK = vec3( roomLight( cameraPosition + vFogDir ) ); { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); roomK *= cityK * mix( vec3( 1.22, 1.0, 0.74 ), vec3( 1.0 ), cityK ); }',
       '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
@@ -231,11 +231,11 @@
     // how thick the cloud is at p (metres; y above the sea)
     'float dens(vec3 p, bool fine){ float h = (p.y - uC.z) / uC.w; if (h < 0.0 || h > 1.0) return 0.0; vec2 q = p.xz + uWind;',
     '  float big = texture(tN, vec3(q / 23000.0, 0.31)).g * 0.62 + texture(tN, vec3(q / 9000.0, 0.72)).g * 0.38, cov = uC.x;',
-    '  float c = smoothstep(1.0 - cov - 0.10, 1.0 - cov + 0.22, big); if (c <= 0.10) return 0.0; c = (c - 0.10) / 0.90;',
+    '  float c = smoothstep(1.0 - cov - 0.10, 1.0 - cov + 0.22, big); if (c <= 0.16) return 0.0; c = (c - 0.16) / 0.84;',
     '  float shape = smoothstep(0.0, 0.10, h) * (1.0 - smoothstep(0.35 * c + 0.1, 1.0 * c + 0.08, h));',
     '  float d = remap(n3(vec3(q.x, p.y * 1.25, q.y) / 3600.0) * shape, 0.62 - 0.34 * c, 1.0) ; if (d <= 0.0) return 0.0;',
     '  if (fine) { float e = n3(vec3(q.x, p.y - uWind.x * 0.2, q.y) / 760.0); float e2 = n3(vec3(q.x, p.y, q.y) / 210.0); d = remap(d, (1.0 - e * 0.72 - e2 * 0.28) * 0.52 * (1.0 - 0.35 * c), 1.0); }',
-    '  return d * uC.y; }',
+    '  return d * uC.y * smoothstep(0.02, 0.30, c); }',
     'float hg(float c, float g){ return (1.0 - g * g) / (12.566 * pow(1.0 + g * g - 2.0 * g * c, 1.5)); }',
     'void main(){',
     '  float a = vUv.x * 6.2831853 - 3.1415927, e = ((vUv.y * 0.9 + 0.55) * (vUv.y * 0.9 + 0.55) - 0.3025) / 1.8 * 1.5707963; vec3 d = vec3(cos(a) * cos(e), sin(e), sin(a) * cos(e));',
@@ -257,7 +257,7 @@
     '        t += ds; }',
     '      if (w > 0.0) { float f = exp(-(far / w) * uC2.z / 26000.0) ; col = mix(bg * w, col, f); tr = min(tr, 1.0); }',
     '    } }',
-    '  gl_FragColor = vec4(bg * tr + col, open * tr);',
+    '  float thin = smoothstep(0.04, 0.35, 1.0 - tr); gl_FragColor = vec4(mix(bg, bg * tr + col, thin), open * mix(1.0, tr, thin));',
     '}'].join('\n');
   var NOISE_FS = [   // red: billowy 3D noise for the clouds' shape; green: the same at large scale, for where there are any. Both repeat
     'uniform float uZ; varying vec2 vUv;',
@@ -300,12 +300,13 @@
         'float h(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }',
         'void main(){ vec3 d = normalize(vD); vec2 uv = skyUV(d);',
         // the picture is a few times coarser than the screen: small noise pushes its edges about, which reads as wisps
-        '  vec4 s = at(uv); if (s.a < 0.985) { vec3 q = d * 9.0; vec2 n = vec2(texture(tN, q).r, texture(tN, q.zxy + 0.4).r) - 0.5, m = vec2(texture(tN, q * 3.1).r, texture(tN, q.yzx * 3.1 + 0.2).r) - 0.5; s = at(uv + (n * 5.0 + m * 2.6) / uSize); }',
+        '  vec4 s = at(uv); if (s.a < 0.985) { vec3 q = d * 9.0; vec2 n = vec2(texture(tN, q).r, texture(tN, q.zxy + 0.4).r) - 0.5, m = vec2(texture(tN, q * 3.1).r, texture(tN, q.yzx * 3.1 + 0.2).r) - 0.5; s = at(uv + (n * 5.0 + m * 2.2) * smoothstep(0.05, 0.6, 1.0 - s.a) / uSize); }',
         '  vec3 c = s.rgb; float a = s.a * s.a;',
         '  float x = dot(d, uSunD), g = max(1.0 - x, 0.0); c += uSunK * a * (smoothstep(0.0000135, 0.0000095, g) * 60.0 + 0.5 * exp(-g * 9000.0) + 0.05 * exp(-g * 700.0));',
         '  float mg = 1.0 - dot(d, uMoonD); if (mg < 0.0004) { vec3 mx = normalize(cross(uMoonD, vec3(0.0, 1.0, 0.0))), my = cross(mx, uMoonD); vec2 q = vec2(dot(d, mx), dot(d, my)) / 0.0052; float r = length(q); float mare = texture(tN, vec3(q * 0.11 + 0.3, 0.4)).r; c += uMoonC * a * (smoothstep(1.0, 0.94, r) * (0.55 + 0.6 * mare) * 9.0 + 0.12 * exp(-r * 0.9)); }',
         '  if (uStar > 0.0 && d.y > 0.05) { vec3 q = d * 190.0, i = floor(q); float k = h(i); if (k > 0.9965) { vec3 o = fract(q) - 0.5; c += vec3(0.9, 0.95, 1.0) * uStar * a * smoothstep(0.12, 0.0, length(o)) * (k - 0.9965) * 290.0 * smoothstep(0.05, 0.4, d.y); } }',
         '  c = mix(c, hazeAt(d), 1.0 - exp(-uHazeRing[32].z * uHazeRing[32].x / (uHazeRing[32].y * max(d.y, 0.004))));',
+        '  c *= mix(1.0, 0.14, smoothstep(-0.006, -0.03, d.y) * smoothstep(40.0, 12.0, cameraPosition.y));',   // (from the street, what shows below the horizon is a hairline gap between two pieces of ground: as dark as they are)
         '  gl_FragColor = vec4(min(c, vec3(60.0)), 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'].join('\n')
     });
     mat.customProgramCacheKey = function () { return 'gb-dome'; };

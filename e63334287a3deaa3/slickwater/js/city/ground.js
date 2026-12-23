@@ -53,7 +53,7 @@
     G.table = { value: table() }; G.time = { value: 0 };
     // ---- the ground
     G.mat = build('ground', 'attribute vec4 aP; attribute vec3 aN; flat varying vec4 vG; varying vec3 vGN;',
-      'vec3 transformed = aP.xyz / 64.0; { float k = aP.w < 0.0 ? aP.w + 65536.0 : aP.w; float a = mod(k, 256.0) / 2.8 * 0.0174533; vG = vec4(floor(k / 256.0), cos(a), sin(a), 0.0); }', 'vec3 objectNormal = normalize(aN + vec3(0.0, 1e-4, 0.0)); vGN = objectNormal;',
+      'vec3 transformed = aP.xyz / 64.0; if (abs(aN.y) < 0.5) transformed.y += transformed.y > 0.1 ? 0.006 : -0.03; { float k = aP.w < 0.0 ? aP.w + 65536.0 : aP.w; float a = mod(k, 256.0) / 2.8 * 0.0174533; vG = vec4(floor(k / 256.0), cos(a), sin(a), 0.0); }', 'vec3 objectNormal = normalize(aN + vec3(0.0, 1e-4, 0.0)); vGN = objectNormal;',
       'flat varying vec4 vG; varying vec3 vGN;',
       [
         'int cl = int(vG.x + 0.5); vec4 A = texelFetch(tGK, ivec2(0, cl), 0), B = texelFetch(tGK, ivec2(1, cl), 0), C = texelFetch(tGK, ivec2(2, cl), 0); gN = normalize(vGN); bool up = gN.y > 0.5;',
@@ -61,7 +61,7 @@
         'vec4 t = texture(uSA, vec3(uv, A.x)); vec3 c = t.rgb * B.rgb; float hgt = t.a; gRough = A.z;',
         'float n1 = vn(P.xz * 0.045), n2 = vn(P.xz * 0.31 + 7.0);',
         '#ifdef RELIEF', 'vec3 nb = texture(uSB, vec3(uv, A.x)).xyz; vec2 nn = (nb.xy * 2.0 - 1.0) * B.w; gRough = clamp(nb.z * C.w, 0.05, 1.0);', '#else', 'vec2 nn = vec2(0.0);', '#endif',
-        '{ float fl = 1.0 / (1.0 + w * w * 900.0); gRough = sqrt(min(1.0, gRough * gRough + dot(nn, nn) * 0.35 * (1.0 - fl) + 0.30 * (1.0 - fl))); nn *= fl; }',   // (bumps too small for the pixel make it rougher instead of glittering)
+        '{ if (A.w == 2.0) nn *= 0.45; if (!up) nn *= 0.35; float fl = 1.0 / (1.0 + w * w * 4000.0); gRough = sqrt(min(1.0, gRough * gRough + dot(nn, nn) * 0.35 * (1.0 - fl) + 0.30 * (1.0 - fl))); nn *= fl; }',   // (bumps too small for the pixel make it rougher instead of glittering)
         'c = mix(C.rgb, c, A.w == 2.0 ? 0.55 : 0.9);',
         'if (A.w == 2.0) {',                                          // asphalt: worn and patched differently from one stretch to the next
         '  vec4 t2 = texture(uSA, vec3(q / 6.0 + 0.37, SCAN_patchy)); float k = smoothstep(0.42, 0.8, n1 + (t2.a - 0.5) * 0.3); c = mix(c, mix(C.rgb, t2.rgb * C.rgb / vec3(0.0441, 0.0432, 0.0396), 0.6), k * 0.55); hgt = mix(hgt, t2.a, k);',

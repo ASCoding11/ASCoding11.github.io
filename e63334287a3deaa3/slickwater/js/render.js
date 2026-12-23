@@ -95,19 +95,18 @@
     R.camera.aspect = w / h; R.camera.updateProjectionMatrix();
   };
 
-  // Low draws straight to the canvas, so the final pass's curve and an average of the grades run inside every
+  // Low draws straight to the canvas, so the final pass's own steps, with an average of the grades, run inside every
   // material as three's custom tone mapping: a few sums a pixel, no extra pass
   function lowToneMapping() {
     var tm = [
       'vec3 CustomToneMapping( vec3 color ) {',
-      '\tvec3 x = color * toneMappingExposure;',
-      '\tfloat l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tx *= mix( 1.2, 1.0, smoothstep( 0.012, 0.09, l0 ) );',
-      '\tvec3 c = clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 );',
-      '\tfloat l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tc = mix( vec3( l ), c, 1.1 );',
-      '\tc += vec3( -0.012, 0.003, 0.024 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
-      '\tc *= mix( vec3( 1.0 ), vec3( 1.05, 1.0, 0.92 ), smoothstep( 0.45, 1.0, l ) );',
+      '\tvec3 x = color * toneMappingExposure; float l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
+      '\tx *= mix( 1.12, 1.0, smoothstep( 0.012, 0.09, l0 ) ); x = max( mix( vec3( l0 ), x, 1.08 ), 0.0 );',
+      '\tfloat m = max( x.r, max( x.g, x.b ) ); vec4 y = vec4( x, m ), k = clamp( ( y * ( 2.51 * y + 0.03 ) ) / ( y * ( 2.43 * y + 0.59 ) + 0.14 ), 0.0, 1.0 );',
+      '\tvec3 c = mix( k.rgb, x / max( m, 1e-5 ) * k.a, 0.4 ); float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
+      '\tc = mix( vec3( l ), c, 1.0 - 0.22 * smoothstep( 0.6, 1.0, l ) ); c += vec3( -0.003, 0.002, 0.008 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
+      '\tc *= mix( vec3( 1.0 ), vec3( 1.04, 1.0, 0.95 ), smoothstep( 0.45, 1.0, l ) );',
+      '\tc = clamp( ( sqrt( max( c, 0.0 ) ) - 0.5 ) * 1.1 + 0.5, 0.0, 1.0 ); c *= c;',   // (the contrast, on the picture as seen: a square root stands in for the screen's curve)
       '\treturn clamp( c, 0.0, 1.0 );',
       '}'].join('\n');
     var tp = T.ShaderChunk.tonemapping_pars_fragment, ti = tp.indexOf('vec3 CustomToneMapping'), te = ti >= 0 ? tp.indexOf('}', ti) : -1;
@@ -390,7 +389,7 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.8;
+    var eye = (_look.exp || 1) * (1 + 0.55 * RP.Sky.inside); if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.9;
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it

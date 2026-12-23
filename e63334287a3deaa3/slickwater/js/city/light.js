@@ -94,7 +94,7 @@
     for (var i = 0; i < NT * NT; i++) own.push(null);
     L.on = true; L.U.uCity.value[3] = 1;
   };
-  L.debug = function () { return { front: front, HT: HT, NS: NS, dir: dir, tall: tall }; };
+
   function mod(a, n) { return ((a % n) + n) % n; }
   function put(tx, tz, data) {   // one tile of the height picture; null: nothing there
     if (data) { var hi = 0, e; for (e = 0; e < data.length; e += 3) if (data[e] > hi) hi = data[e]; hi = T.DataUtils.fromHalfFloat(hi); if (hi > tall) tall = hi; }
