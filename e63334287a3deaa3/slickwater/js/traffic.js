@@ -534,11 +534,11 @@
       if (keep.length < 2) keep = wide > 5.4 && l.length > 1 ? [c + wide * 0.27, c + wide * 0.76] : [c + wide / 2]; todo.push([e, null, dir, keep.map(function (q) { return q * dir; })]);
     });
     todo.forEach(function (q) { var e = q[0]; X.divided++; if (q[1] === true) e.r = []; else if (q[1] === false) e.f = []; else if (q[2] > 0) e.f = q[3]; else e.r = q[3]; });
-    // (and a wide one-way street that lies partly on a two-way one gives up the lanes that run against it there)
+    // (and a wide one-way street that lies partly on another gives up the lanes that run against it there)
     E.forEach(function (e) {
       if (!e.ok || e.kind === 'park' || e.f.length > 0 === e.r.length > 0 || e.L < 8) return; var dir = e.f.length ? 1 : -1, l = dir > 0 ? e.f : e.r; if (l.length < 2) return; var n = Math.max(3, Math.min(20, Math.round(e.L / 15))), hits = l.map(function () { return 0; }), some = false;
-      for (var i = -3; i < n; i++) { if (i === 0 && !some) return; var s = e.L * (i < 0 ? 0.2 - i * 0.2 - 0.1 : 0.1 + 0.8 * i / (n - 1)), a = R().at(e, s, 0, _p), w = a.yaw + (dir > 0 ? 0 : Math.PI), y = a.y, L = R().near(a.x, a.z, 22).filter(function (h) { return h.e !== e && h.e.ok && h.e.f.length && h.e.r.length && h.s > 0.5 && h.s < h.e.L - 0.5; }); if (!L.length) continue;
-        l.forEach(function (off, k) { R().at(e, s, off, _p); var x = _p.x, z = _p.z; if (L.some(function (h) { return [1, -1].some(function (d) { return (d > 0 ? h.e.f : h.e.r).some(function (q) { R().at(h.e, h.s, q, _p); return Math.abs(_p.y - y) < 3 && Math.cos(_p.yaw + (d > 0 ? 0 : Math.PI) - w) < -0.9 && Math.hypot(_p.x - x, _p.z - z) < 2.2; }); }); })) { some = true; if (i >= 0) hits[k]++; } }); }
+      for (var i = -3; i < n; i++) { if (i === 0 && !some) return; var s = e.L * (i < 0 ? 0.2 - i * 0.2 - 0.1 : 0.1 + 0.8 * i / (n - 1)), a = R().at(e, s, 0, _p), w = a.yaw + (dir > 0 ? 0 : Math.PI), y = a.y, L = R().near(a.x, a.z, 22).filter(function (h) { return h.e !== e && h.e.ok && h.e.kind !== 'park' && h.s > 0.5 && h.s < h.e.L - 0.5; }); if (!L.length) continue;
+        l.forEach(function (off, k) { R().at(e, s, off, _p); var x = _p.x, z = _p.z; if (L.some(function (h) { return [1, -1].some(function (d) { return (d > 0 ? h.e.f : h.e.r).some(function (q) { R().at(h.e, h.s, q, _p); return Math.abs(_p.y - y) < 3 && Math.cos(_p.yaw + (d > 0 ? 0 : Math.PI) - w) < -0.85 && Math.hypot(_p.x - x, _p.z - z) < 2.2; }); }); })) { some = true; if (i >= 0) hits[k]++; } }); }
       var keep = l.filter(function (o, k) { return hits[k] < n * 0.2; }); if (keep.length === l.length || !keep.length) return; X.divided++; if (dir > 0) e.f = keep; else e.r = keep;
     });
   }
