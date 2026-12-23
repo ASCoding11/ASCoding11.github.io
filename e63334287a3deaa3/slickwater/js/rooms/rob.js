@@ -65,7 +65,7 @@
   }
   // ------------------------------------------------------------------ the clerk
   function hire(o) {
-    var at = o.r.points[o.c.clerk.at || 'clerk']; if (!at || !RP.AI || !RP.Chars.ready && RP.Chars.ready !== undefined) return; var c = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw }, { kind: o.c.clerk.kind || 'guest', wander: 0 }); c.keep = true; c.room = o.r.id; o.clerk = c; o.home = at;
+    var at = o.r.points[o.c.clerk.at || 'clerk']; if (!at || !RP.AI || !RP.Chars.ready && RP.Chars.ready !== undefined) return; var c = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw }, { kind: o.c.clerk.kind || 'guest', body: o.c.clerk.body, wander: 0 }); c.keep = true; c.room = o.r.id; o.clerk = c; o.home = at;
     c.scare = function () { threat(o); }; c.takeDamage = function () { threat(o); if (!o.hit) { o.hit = true; crime('assault', o, 15); } };
   }
   function bye(o) { var c = o.clerk; o.clerk = null; c.alive = false; ['ents', 'civilians'].forEach(function (k) { var L = RP.G[k], i = L ? L.indexOf(c) : -1; if (i >= 0) L.splice(i, 1); }); if (c.actor.dispose) c.actor.dispose(); }

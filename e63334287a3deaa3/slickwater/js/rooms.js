@@ -312,7 +312,7 @@
     r.fronts.forEach(function (h) { if (r.walls.some(function (w) { return w.h === h; })) return; var w = findWall(r, h); if (w) { r.walls.push(w); r.found++; } else if (++r.lost === 80) console.warn('room ' + r.id + ': no wall at ' + h.x + ', ' + h.z); });
     if (r.walls.length > n) { r.walls = r.walls.filter(function (w) { return !w.inner || w.cut; }); inner(r).forEach(function (w) { r.walls.push(w); }); r.hole = true; tiles(r).forEach(cutTile); cutBox(r); if (RP.W.nav) RP.W.navStale = true; }
   }
-  // the hand-made houses (js/city/landmarks) stand in for the city's own and bring walls of their own, at any time: those get the same hole. A solid block starts over the room instead
+  // the hand-made houses (js/city/landmarks) stand in for the city's own and bring walls of their own, at any time: those get the same hole. A solid block starts over the whole room instead
   var _hn = [];
   function houses(r) {
     if (r.noWall || r.def.landmark) return; var W = RP.W, L = r.house = r.house || [], gone = function (o) { return W.boxes[o.b.id] !== o.b; };
@@ -323,7 +323,7 @@
         var b = _hn[i]; if (b.kind !== 'building' || b.live || b.room || b.y0 > r.fl + 1 || b.y1 < r.fl + 1) continue;
         var dx = c.x - b.x, dz = c.z - b.z, u = dx * b.c - dz * b.s, v = dx * b.s + dz * b.c, w = h.w / 2, thick = b.hx > 1 && b.hz > 1, t = Math.abs(Math.sin(r.yaw + h.yaw - b.yaw)), N = []; if (Math.abs(u) > b.hx - 0.02 || Math.abs(v) > b.hz + 0.4 || !thick && t > 0.1) continue;
         var add = function (a, e, y0) { if (e - a > 0.05 && b.y1 - y0 > 0.1) N.push(W.addBox({ x: b.x + b.c * (a + e) / 2, z: b.z - b.s * (a + e) / 2, hx: (e - a) / 2, hz: b.hz, y0: y0, y1: b.y1, yaw: b.yaw, mat: b.mat, kind: 'building', face: b.face, room: r.id })); };
-        if (thick) add(-b.hx, b.hx, h.h + FLOOR); else { add(-b.hx, u - w, b.y0); add(u - w, u + w, h.h + FLOOR); add(u + w, b.hx, b.y0); }
+        if (thick) add(-b.hx, b.hx, Math.max(h.h, r.bbox.max.y) + FLOOR); else { add(-b.hx, u - w, b.y0); add(u - w, u + w, h.h + FLOOR); add(u + w, b.hx, b.y0); }
         b.off = true; L.push({ b: b, n: N }); W.navStale = true; if (r.nav) RP.Inside.stale(r);
       }
     });

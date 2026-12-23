@@ -11,7 +11,7 @@
   RP.on('lights', function (id, on) { if (id === 'noodle' && room) room.light(on ? 1 : 0.02, on ? 0.6 : 0.05, 0.3); });
   RP.Rooms.add({
     id: 'nine', at: { x: 1256.80, z: 4646.565, yaw: 0.0808 }, flights: [{ line: [[3.09, 6.75], [3.09, 11.35]], y: [0, UP] }],
-    rob: { clerk: { kind: 'guest', name: 'Auntie' }, till: { cash: [140, 310] }, snack: 9, meal: 'Eat a bowl of noodles', enjoy: 'Sit. Slurp. It means you like it.', hey: 'Kitchen is for people who can cook.', bell: 7, staff: function (q) { return q.z > 9.2 && q.x < 2.5 && q.y < 2; }, things: { box: { cash: [420, 760], sec: 1.6, label: 'Take the cash box' } } },
+    rob: { clerk: { kind: 'guest', body: 'nyf10', name: 'Auntie' }, till: { cash: [140, 310] }, snack: 9, meal: 'Eat a bowl of noodles', enjoy: 'Sit. Slurp. It means you like it.', hey: 'Kitchen is for people who can cook.', bell: 7, staff: function (q) { return q.z > 9.2 && q.x < 2.5 && q.y < 2; }, things: { box: { cash: [420, 760], sec: 1.6, label: 'Take the cash box' } } },
     use: function (r) {
       var p = r.points, d = r.parts.roofdoor; ids = []; room = r; d.lock('Locked'); r.parts.back.lock('Out to the alley');
       function use(id, u) { u.id = 'nine.' + id; ids.push(u.id); RP.Use.add(u); }

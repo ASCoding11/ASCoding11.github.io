@@ -25,6 +25,7 @@
     'Biscuit? What is it now?': '¿Galleta? ¿Y ahora qué?', 'Quiet, Biscuit.': 'Calla, Galleta.', 'Front desk? Send the police up to nine. And coffee.': '¿Portería? Manden a la policía al nueve. Y un café.', 'Take the painting': 'Llevarte el cuadro', 'Empty the watch drawer': 'Vaciar el cajón de relojes',
     'Take the elevator down': 'Bajar en el ascensor', 'Take the service elevator down': 'Bajar en el montacargas', 'Take the elevator to nine': 'Subir en ascensor al nueve', 'Take the service elevator to nine': 'Subir en montacargas al nueve', 'Tradesmen': 'Solo proveedores', 'Doorman': 'Portero',
     'Evening. Who are we visiting? Nobody? Then we stay down here.': 'Buenas. ¿A quién visitamos? ¿A nadie? Entonces nos quedamos aquí abajo.',
+    'The office isn’t part of the show.': 'La oficina no es parte de la muestra.', 'It’s insured! Take the bricks!': '¡Está asegurado! ¡Llévate los ladrillos!', 'Take the small painting': 'Llevarte el cuadro pequeño', 'Draw the bolt': 'Correr el cerrojo',
     'Number Nine Noodle': 'Fideos Número Nueve', 'Auntie': 'La Tía', 'Eat a bowl of noodles': 'Comer un tazón de fideos', 'Sit. Slurp. It means you like it.': 'Siéntate. Sorbe. Eso es que te gusta.', 'Kitchen is for people who can cook.': 'La cocina es para quien sabe cocinar.', 'Take the cash box': 'Llevarte la caja del dinero', 'Out to the alley': 'Salir al callejón', 'Out to the roof': 'Salir a la azotea', 'Pick the kitchen lock': 'Forzar la puerta de la cocina'
   });
 })();

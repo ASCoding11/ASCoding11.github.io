@@ -109,7 +109,7 @@
     }
   }
   function frame(h) {
-    var c = h.man; if (!c) return; var a = c.actor; if (h.mode === 'asleep') { var b = h.r.points.bed; c.pos.set(b.x, b.y, b.z); c.speed = 0; c.yaw = b.yaw; a.root.rotation.order = 'YXZ'; a.root.rotation.x = -Math.PI / 2; } else { if (a.root.rotation.x) a.root.rotation.x = 0; if (h.mode === 'in' && a.act) a.act('sit'); }
+    var c = h.man; if (!c) return; var a = c.actor; if (h.mode === 'asleep') { var b = h.r.points.bed; c.pos.set(b.x + Math.sin(b.yaw) * 0.98, b.y - 0.23, b.z + Math.cos(b.yaw) * 0.98); c.speed = 0; c.yaw = b.yaw; a.root.rotation.order = 'YXZ'; a.root.rotation.x = -Math.PI / 2 + 0.145; } else { if (a.root.rotation.x) a.root.rotation.x = 0; if (h.mode === 'in' && a.act) a.act('sit'); }
   }
 
   // ------------------------------------------------------------------ the houses
