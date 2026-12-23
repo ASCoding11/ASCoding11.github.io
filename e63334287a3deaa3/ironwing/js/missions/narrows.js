@@ -24,7 +24,7 @@
     M.say('Hale', 'They have us on the radar! The guns on the rim are waking up. Get back down!');
   };
   IW.missions.register({
-    id: 'narrows', num: 8, title: 'The Narrows', kind: 'Fjord run', mood: 'north', aircraft: 'jet', aa: 0.6, regular: IW.GENTLE,   // the masts have to be flown at again and again, straight into their guns
+    id: 'narrows', num: 8, title: 'The Narrows', kind: 'Fjord run', mood: 'north', aircraft: 'jet', aa: 0.6, regular: IW.GENTLE, veteran: { aiAim: 0.6, aiTurn: 0.58, aaAim: 0.58, dmgTaken: 0.67 },   // the masts have to be flown at again and again, straight into their guns
     line: 'Up the fjord in the Whistler, under the radar. Blind it.',
     briefing: [
       'Their carrier, the Hadrun, lies in the northern anchorage behind Skarn Island, and Skarn\'s radar sees everything that comes within sixty kilometres. Before the fleet can strike her, that radar has to go dark.',
@@ -33,6 +33,7 @@
       'Two masts stand at the head of the fjord. Rockets will do it. Their jets will be up before you are out: fight them or outrun them, and get clear to the south.'
     ],
     loadout: { bombs: 2, rockets: 8 },
+    par: 600,
     medals: [
       { text: 'Reach the radar unseen', ok: (s, M) => !M.flags.seen },
       { text: 'Shoot down two Wraiths yourself', ok: (s, M) => (M.flags.wraith || 0) >= 2 },

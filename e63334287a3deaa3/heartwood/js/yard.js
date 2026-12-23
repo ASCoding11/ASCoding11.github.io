@@ -501,6 +501,6 @@
   // frees a model that was made for one place (a building in old colours, a pet): its shapes leave the graphics card
   function drop(g) { g.traverse(function (o) { if (!o.isMesh) return; if (o.userData.once) { o.material.map.dispose(); o.material.dispose(); } if (o.userData.once || o.geometry.userData.shape) o.geometry.dispose(); }); }
 
-  var put = { sawmill: sawmill, workshop: workshop, market: market, counter: counter, forklift: forklift, coffeeStand: coffeeStand, bench: bench, greenhouse: greenhouse, kiln: kiln, carving: carving, lodge: lodge, item: item, pallet: pallet, coin: coin, bills: bills, fence: fence, bridge: bridge, stone: stone, pet: pet, drop: drop };
+  var put = { sawmill: sawmill, workshop: workshop, market: market, counter: counter, forklift: forklift, coffeeStand: coffeeStand, bench: bench, greenhouse: greenhouse, kiln: kiln, carving: carving, lodge: lodge, item: item, pallet: pallet, coin: coin, bills: bills, fence: fence, bridge: bridge, stone: stone, pet: pet, drop: drop, pane: pane, door: door };
   for (var k in put) M[k] = put[k];
 })();

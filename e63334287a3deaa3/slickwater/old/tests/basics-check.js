@@ -15,7 +15,7 @@ async function open(b, o) {
   const ctx = await b.newContext(Object.assign({ viewport: { width: 640, height: 360 } }, o.ctx)); const p = await ctx.newPage(), errs = [];
   p.on('pageerror', (e) => errs.push(String(e)));
   await p.addInitScript(clock); if (o.init) await p.addInitScript(o.init); if (o.save) await p.addInitScript((s) => { if (!localStorage.getItem('slickwater:save')) localStorage.setItem('slickwater:save', s); }, typeof o.save === 'string' ? o.save : JSON.stringify(o.save));
-  await p.goto(BASE + '/e63334287a3deaa3/slickwater/?low' + (o.q || '')); await p.waitForFunction('window.__ready', null, { timeout: 90000 });
+  await p.goto(BASE + '/e63334287a3deaa3/slickwater/?low' + (o.q || '')); await p.waitForFunction('window.__ready', null, { timeout: 90000, polling: 100 });
   await p.evaluate(() => { SW.R.draw = () => {}; __tick(16.6667, 2); SW.game.start(); __tick(16.6667, 4); });
   return { p, ctx, errs };
 }

@@ -83,10 +83,11 @@
     g.drawImage(mapStatic, 0, 0);
     g.textAlign = 'center'; g.font = '600 15px ' + UI; g.lineJoin = 'round';
     const label = (t, x, y, colr) => { g.strokeStyle = 'rgba(226,219,202,.9)'; g.lineWidth = 4; g.strokeText(t, x, y); g.fillStyle = colr; g.fillText(t, x, y); };
-    for (const t of MO.level.targets) { if (t.hidden && t.hidden(MO.mission)) continue; const x = ms(t.x, N), y = ms(t.z, N), done = t.destroyed, opt = t.optional && !done;
+    if (!MO.mp) for (const t of MO.level.targets) { if (t.hidden && t.hidden(MO.mission)) continue; const x = ms(t.x, N), y = ms(t.z, N), done = t.destroyed, opt = t.optional && !done;
       g.strokeStyle = done ? '#77726a' : opt ? '#8a5a2a' : '#b3261e'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke();
       label(MO.T(t.label), x, y - 11, done ? '#77726a' : '#7a1610'); }
     if (MO.mission.exitOpen && MO.mission.exitOpen()) { const x = ms(MO.level.exit.x, N), y = ms(MO.level.exit.z, N); g.strokeStyle = '#1f4f8a'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 9, 0, 6.283); g.stroke(); label(MO.T(MO.missions.current.exitLabel || 'Exit'), x, y - 13, '#1f4f8a'); }
+    for (const q of marks) if (q.m.col) { const x = ms(q.m.x, N), y = ms(q.m.z, N); g.strokeStyle = '#3a3326'; g.lineWidth = 2; g.fillStyle = q.m.cls === 'f' ? 'rgba(46,120,199,.55)' : q.m.cls === 'e' ? 'rgba(190,60,35,.55)' : 'rgba(90,84,70,.35)'; g.beginPath(); g.arc(x, y, ms(MO.mp.hold.r, N) - ms(0, N), 0, 6.283); g.fill(); g.stroke(); label(q.m.label, x, y + 5, '#2a2619'); }      // (Warzone's strongpoints)
     if (H.pingAt) { g.fillStyle = '#2e78c7'; g.beginPath(); g.arc(ms(H.pingAt.x, N), ms(H.pingAt.z, N), 6, 0, 6.283); g.fill(); }
     const P = MO.player, px = ms(P.pos.x, N), pz = ms(P.pos.z, N); g.save(); g.translate(px, pz); g.rotate(-P.yaw); g.fillStyle = '#d9ad4e'; g.strokeStyle = '#2a2619'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(0, -12); g.lineTo(8, 9); g.lineTo(0, 4); g.lineTo(-8, 9); g.closePath(); g.fill(); g.stroke(); g.restore();
@@ -213,7 +214,7 @@
     for (const q of marks) { const m = q.m; if (m.hide) continue; const p = rpt(m.x, m.z, P, k, R, cs, sn), far = p.d > R - 7 * pr, s = (far ? 3.4 : 4.4) * pr;      // targets: on the rim when further off
       if (far) { PT.x = R + (PT.x - R) / p.d * (R - 7 * pr); PT.y = R + (PT.y - R) / p.d * (R - 7 * pr); }
       g.globalAlpha = far ? 0.75 : 1; g.beginPath(); g.moveTo(PT.x, PT.y - s); g.lineTo(PT.x + s, PT.y); g.lineTo(PT.x, PT.y + s); g.lineTo(PT.x - s, PT.y); g.closePath();
-      g.fillStyle = m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'; g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); } g.globalAlpha = 1;
+      g.fillStyle = m.col || (m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'); g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); if (m.col && !far) { g.font = '600 ' + Math.round(9 * pr) + 'px ' + UI; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(m.label, PT.x, PT.y - 8 * pr); } } g.globalAlpha = 1;
     g.fillStyle = '#f0c96a'; g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.beginPath(); g.moveTo(R, R - 6 * pr); g.lineTo(R + 4.4 * pr, R + 5 * pr); g.lineTo(R, R + 2.6 * pr); g.lineTo(R - 4.4 * pr, R + 5 * pr); g.closePath(); g.fill(); g.stroke();
   }
   function radar(dt) {
@@ -261,17 +262,21 @@
     const K = MO.uiK || 1, vw = MO.R.vw / K, vh = MO.R.vh / K;      // (the HUD is scaled as a whole: its own pixels are K screen pixels)
     const cm = [];
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
-      cm.push({ x: w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, t: m.label + ' ' + Math.round(Math.hypot(dx, dz)) + 'm' }); }
+      cm.push({ x: w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, t: m.label + ' ' + Math.round(Math.hypot(dx, dz)) + 'm', col: m.col }); }
     cm.sort((a, b) => a.x - b.x); cctx.fillStyle = '#d9ad4e'; cctx.font = '600 11px ' + SMALL;
     const ends = [-1e9, -1e9]; for (const c of cm) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
       const tw = cctx.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, row = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
-      cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
-    for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
+      cctx.fillStyle = c.col || '#d9ad4e'; cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
+    const seen = []; for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
       const dx = m.x - P.pos.x, dz = m.z - P.pos.z, dist = Math.hypot(dx, dz);
       v.set(m.x, m.y || 1.6, m.z).project(cam); const behind = v.z > 1;
       if (behind || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist < 3) { k.d.style.display = 'none'; continue; }
+      if (m.cls !== undefined && k.cl !== m.cls) { k.cl = m.cls; k.d.classList.remove('f', 'e'); if (m.cls) k.d.classList.add(m.cls); }
       k.d.style.display = ''; k.d.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw - 20).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK);
-      const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; } }
+      const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
+      if (!m.col) seen.push({ k: k, x: (v.x * 0.5 + 0.5) * vw, y: (-v.y * 0.5 + 0.5) * vh, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
+    // two that would be printed over each other: the nearer keeps its name and distance (an optional one gives way first), the other only its diamond (not Warzone's letters, which have a colour)
+    seen.sort((a, b) => a.r - b.r); for (let i = 0; i < seen.length; i++) { const a = seen[i]; let bare = false; for (let j = 0; j < i && !bare; j++) { const b = seen[j]; bare = !b.bare && Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < 50; } a.bare = bare; if (a.k.bare !== bare) { a.k.bare = bare; a.k.d.classList.toggle('bare', bare); } }
     // the squad: a name over each of ours when he is near and in view, so you know who not to worry about
     const sq = MO.squad.list; if (tags.length !== sq.length) { tags.forEach((d) => d.remove()); tags = sq.map((f) => { const d = document.createElement('div'); d.className = 'h-tag'; d.textContent = f.name; el.marks.appendChild(d); return d; }); }
     for (let i = 0; i < sq.length; i++) { const f = sq[i], d = tags[i], dist = Math.hypot(f.x - P.pos.x, f.z - P.pos.z); v.set(f.x, f.y + 2.02 - f.crouch * 0.45, f.z).project(cam);

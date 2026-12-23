@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#ccd}canvas{display:block}</style><body>
+<script src="/lib/three/r187/three.min.js"></script><script src="/lib/three/r187/three-addons.min.js"></script>
+<script src="../motionkit.js"></script><script src="../figure.js"></script>
+<script>
+// draws a grid of moments: window.sheet({rows:[{move,set,body,props}], cols:8, w,h, view:'side'|'front'|'three', t0,t1})
+var T=THREE,R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});document.body.appendChild(R.domElement);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;
+var S=new T.Scene();S.background=new T.Color(0xd8dee8).convertSRGBToLinear();S.add(new T.HemisphereLight(0xffffff,0x8a8474,.55));var L=new T.DirectionalLight(0xfff1dd,1.0);L.position.set(3,6,5);L.castShadow=true;L.shadow.mapSize.set(1024,1024);var c=L.shadow.camera;c.left=c.bottom=-3;c.right=c.top=3;S.add(L);var L2=new T.DirectionalLight(0xbcd4ff,.35);L2.position.set(-4,3,-4);S.add(L2);
+var fl=new T.Mesh(new T.PlaneGeometry(30,30),new T.MeshStandardMaterial({color:new T.Color(0xc3cad6).convertSRGBToLinear(),roughness:1}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);var gr=new T.GridHelper(30,60,0x9aa4b4,0xb2bac8);gr.position.y=.001;S.add(gr);
+var figs={};async function body(b,p,l){var k=b+JSON.stringify([p||{},l||{}]);if(!figs[k]){figs[k]=await MotionFigure.body(b,p,l);}return figs[k];}
+window.sheet=async function(o){var cols=o.cols||8,w=o.w||200,h=o.h||240,n=o.rows.length,dt=1/60;R.setPixelRatio(1);R.setSize(cols*w,n*h);R.setScissorTest(true);var info=[];
+ for(var r=0;r<n;r++){var row=o.rows[r];if(typeof row==='string')row={move:row};if(/=/.test(row.move)){var rc=MotionKit.recipe.read(row.move);row=Object.assign({},row,{move:rc.move,sliders:Object.assign({},row.sliders,rc.sliders),body:rc.body||row.body});}var f=await body(row.body||row.person||o.body||'hero',row.props,row.looks);S.add(f.group);var p=new MotionKit.Player(f.body);p.looping=false;p.clock=1.5;p.play(row.move,row.sliders||row.set||o.sliders||o.set||{}, {blend:0});var D=p.duration,t0=(row.t0!==undefined?row.t0:o.t0||0),t1=row.t1||o.t1||D,z=(o.head?f.headR*o.head:0)||o.zoom||f.height*1.32,view=row.view||o.view||'three';
+  for(var i=0;i<cols;i++){var t=p.clip.loop?t0+(t1-t0)*i/cols:t0+(t1-t0)*i/(cols-1);p.seek(Math.min(t,D));f.apply(p.pose);for(var k=0;k<20;k++)f.trails.forEach(x=>x.step(f,1/60));var a={face:[-.35,.08,1],side:[-1,.1,0],front:[0,.1,1],back:[0,.1,-1],three:[-.75,.25,.75],close:[-.4,.1,.9]}[view],P=o.head?f.place('head').toArray():p.pose.p,cy=o.head?P[1]+f.headR*.7:o.cy!==undefined?o.cy:z*.44,C=new T.OrthographicCamera(-z*w/h/2,z*w/h/2,z/2,-z/2,.1,40);C.position.set(P[0]+a[0]*8,cy+a[1]*8,P[2]+a[2]*8);C.lookAt(P[0],cy,P[2]);R.setViewport(i*w,(n-1-r)*h,w,h);R.setScissor(i*w,(n-1-r)*h,w,h);R.render(S,C);}
+  S.remove(f.group);info.push(row.move+' '+D.toFixed(2));}
+ return info;};
+window.ready=(async()=>{await MotionKit.load('../clips/');await MotionKit.loadAll();await new Promise(a=>{var s=document.createElement("script");s.src="../moves.js";s.onload=a;document.body.appendChild(s)});return true;})();
+</script><script src="../meshopt_decoder.js"></script>
