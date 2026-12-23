@@ -75,18 +75,20 @@
       c.mesh.position.copy(chestP).addScaledVector(cz, h.z).setY(carS.y.x + h.y + .13 * S.crK); q0.setFromAxisAngle(cyv, y); c.mesh.quaternion.copy(q0); if (h.pitch) c.mesh.rotateX(h.pitch); var k = S.carryK; ['l', 'r'].forEach(function (s, i) { var sg = i ? -1 : 1; hands[s].p.copy(c.mesh.position).addScaledVector(cx, sg * h.x).addScaledVector(cz, h.gz == null ? -.02 : h.gz); hands[s].p.y += h.gy == null ? -.1 : h.gy; hands[s].w = k; hands[s].q = null; });
     }
 
+    // in deep shadow a breath of cold light falls on Kit from behind, so the player never loses them. No guard sees by it
+    var dim = F.hold({ pos: new V3(), k: 0, col: [.42, .62, 1], r: 3.4, first: true });
     var gv = new V3(), dots = 16;
     P.draw = function (al, dt) {
       var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); S.crK = M.damp(S.crK, P.crouch ? 1 : 0, 9, dt); P.cpos.set(pos.x, pos.y + .95 - .3 * S.crK, pos.z); P.mid = .95 - .3 * S.crK; var before = bodyYaw; bodyYaw = M.dampAngle(bodyYaw, P.yaw, 22, dt); actor.root.rotation.y = bodyYaw; var tr = dt > 0 ? M.wrap(bodyYaw - before) / dt : 0;
       var sp = P.spd, mv = sp > .2 ? Math.atan2(P.v.x, P.v.z) : bodyYaw, aiming = S.aim > .2; actor.drive({ speed: sp, dir: M.wrap(mv - bodyYaw), strafe: aiming ? 1 : 0, ready: 0, stealth: S.crK, sprint: sp > 4.2 ? 1 : 0, turnRate: tr, accel: 0 }); actor.noHabits = S.bench > .05 || slumpL.w > .05 || !!P.carrying || G.cine || P.still;
       S.bench = M.approach(S.bench, S.benchTo || 0, 2.4, dt); benchL.to = S.bench > .5 ? 1 : 0; var rel = M.wrap(Cam.yaw - bodyYaw); if (P.look) { actor.setAim(P.look[0], P.look[1]); } else actor.setAim(S.bench > .3 ? 0 : M.clamp(Cam.pitch * .5, -.6, .5), S.bench > .3 ? 0 : M.clamp(rel, -1.2, 1.2) * (Math.abs(rel) > 2.2 ? 0 : .7));
-      actor.update(dt); carryPose(dt); F.blob(pos.x, P.pos.y, pos.z, 1);
+      actor.update(dt); carryPose(dt); F.blob(pos.x, P.pos.y, pos.z, 1); dim.k = M.damp(dim.k, G.cine || S.bench > .3 ? 0 : .32 * (1 - M.smooth(M.inv(.02, .42, P.lit || 0))), 4, dt); var cs = Math.sin(Cam.yaw), cc = Math.cos(Cam.yaw); dim.pos.set(pos.x - cs * .95 - cc, pos.y + 2.15 - .5 * S.crK, pos.z - cc * .95 + cs);
       // the throw's way through the air
       if (aiming) { actor.bones.hand_l.getWorldPosition(v1); arc(gv).multiplyScalar(1); v2.copy(v1); var st = .055, done = false; for (var i = 0; i < 26 && !done; i++) { v0.copy(v2); gv.y -= 20 * st; v2.addScaledVector(gv, st); var d = v0.distanceTo(v2), h = W.ray(v0.x, v0.y, v0.z, (v2.x - v0.x) / d, (v2.y - v0.y) / d, (v2.z - v0.z) / d, d); if (h) { v2.set(h.x, h.y, h.z); done = true; F.ring(h.x + h.nx * .03, h.y + h.ny * .03, h.z + h.nz * .03, .26, .27, .04, [1.2, 1.0, .5], { a: .8 * S.aim }); } if (i & 1) continue; F.line(v0, v2, .012, [1.4, 1.15, .6], .5 * S.aim * (1 - i / 34), 0); } }
       if (!P.camMode) Cam.mode = S.bench > .5 ? 'bench' : aiming ? 'throw' : P.crouch ? 'sneak' : 'foot'; Cam.look = aiming ? .7 : 1; SR.R.speed = M.damp(SR.R.speed, 0, 6, dt);
     };
     actor.onStep = function (s, at, sp) { if (P.spd < .3) return; var r = P.crouch ? NZ.sneak : P.spd > 3.2 ? NZ.run : NZ.walk; if (P.carrying) r *= P.crouch ? 1.1 : 1.35; P.noiseAt(r, P.pos); if (SR.Audio) { var fl = W.floor(at.x, at.y + .4, at.z); SR.Audio.play('step' + (S.surface ? S.surface(at, fl) : 'Stone'), { vol: P.crouch ? .10 : P.spd > 3.2 ? .5 : .27, rate: M.rnd(.92, 1.08) }); } };
-    P.dispose = function () { P.carry(null); if (inHand) SR.R.scene.remove(inHand); actor.dispose(); };
+    P.dispose = function () { P.carry(null); F.drop(dim); if (inHand) SR.R.scene.remove(inHand); actor.dispose(); };
     return P;
   };
 })();

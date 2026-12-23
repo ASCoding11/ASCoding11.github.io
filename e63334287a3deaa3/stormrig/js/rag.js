@@ -74,7 +74,8 @@
   };
   // drawn along by something that has hold of it: every joint goes at v (k: how completely)
   Rg.drag = function (actor, v, k) { var rag = actor.rag; if (!rag) return; rag.still = 0; rag.t = Math.min(rag.t, 1); J.forEach(function (j) { _a.copy(rag.p[j]).addScaledVector(v, -1 / 60); rag.o[j].lerp(_a, k); }); };
-  var _nb = [];
+  var _nb = [], slam = { v: 0, x: 0, z: 0, on: false };   // the hardest run into a wall this step (m/s) and the way the wall faces
+  function wall(p, o, nx, nz) { if (!slam.on) return; var v = ((o.x - p.x) * nx + (o.z - p.z) * nz) * 60; if (v > slam.v) { slam.v = v; slam.x = nx; slam.z = nz; } }
   function collide(p, o, rad) {
     var g = W.ground(p.x, p.z, p.y + 0.3, 0.6), sea = SR.Water ? SR.Water.height(p.x, p.z) - 0.12 : -1e9;
     if (g.y < sea && p.y < sea) { p.y += (sea - p.y) * 0.12; o.x += (p.x - o.x) * 0.06; o.z += (p.z - o.z) * 0.06; o.y += (p.y - o.y) * 0.2; return; }   // afloat
@@ -99,7 +100,13 @@
       if (ey < ex && ey < ez) { p.y = top + rad; continue; }   // out by the nearest way: up through the top...
       var w = _w;
       if (ex < ez) W.toWorldDir(b, Math.sign(loc.x) * ex, 0, w); else W.toWorldDir(b, 0, Math.sign(loc.z) * ez, w);   // ...or the nearer side
-      p.x += w.x; p.z += w.z;
+      var wl = Math.hypot(w.x, w.z); if (wl > 1e-6) wall(p, o, w.x / wl, w.z / wl); p.x += w.x; p.z += w.z;
+    }
+    // tunnels: the rock on both sides and overhead
+    if (W.cave) {
+      var cd = W.caveD(p.x, p.z), R = rad + 0.05;
+      if (cd < R) { var gx = W.caveD(p.x + 0.2, p.z) - W.caveD(p.x - 0.2, p.z), gz = W.caveD(p.x, p.z + 0.2) - W.caveD(p.x, p.z - 0.2), gl = Math.hypot(gx, gz) || 1e-6; gx /= gl; gz /= gl; wall(p, o, gx, gz); p.x += gx * (R - cd); p.z += gz * (R - cd); }
+      var cl = W.ceiling(p.x, p.z) - R; if (p.y > cl && cl > g.y + 0.5) p.y = cl;
     }
   }
   function step(rag, dt) {
@@ -113,6 +120,7 @@
     }
     // which way the chest faces (1 up at the sky, -1 down at the ground)
     var P = rag.p, faceY = _v.subVectors(P.shL, P.shR).cross(_v2.subVectors(P.chest, P.pelvis)).normalize().y || 0;
+    slam.v = 0;
     for (var it = 0; it < 6; it++) {
       for (i = 0; i < LINKS.length; i++) {
         var a = rag.p[LINKS[i][0]], b = rag.p[LINKS[i][1]], L0 = rag.len[i];
@@ -125,8 +133,9 @@
         _v.subVectors(b, a); L = _v.length() || 1e-4;
         if (L < MINL[i][2]) { diff = (L - MINL[i][2]) / L * 0.5; a.addScaledVector(_v, diff); b.addScaledVector(_v, -diff); }
       }
-      for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); }
+      for (i = 0; i < J.length; i++) { k = J[i]; slam.on = it === 0 && i < 3; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); }
     }
+    if (slam.v > (rag.wall || 0)) { rag.wall = slam.v; rag.wx = slam.x; rag.wz = slam.z; }   // whoever owns the body reads it and sets it back to 0
     rag.still = moving < 1e-6 * J.length ? rag.still + dt : 0;
   }
   function setWorldQuat(bone, q) {

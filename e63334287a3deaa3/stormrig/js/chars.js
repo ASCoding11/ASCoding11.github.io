@@ -70,7 +70,7 @@
       if (!o.isMesh) return;
       var hair = o.name === 'Hair', L = /^LOD(\d)/.exec(o.name);
       o.castShadow = !hair; o.receiveShadow = true;
-      o.userData.lods = hair ? [1, 1, 0] : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
+      o.userData.lods = o.name === 'Feet' ? [0, 0, 0] : hair ? [1, 1, 0] : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
       // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: a roll
       // then showed a bald head. One sphere that holds any pose does for every mesh.
       o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone();
@@ -373,6 +373,7 @@
       if (!o.isMesh) return;
       meshes.push(o); o.visible = !!o.userData.lods[0];
     });
+    this.feet = meshes.filter(function (m) { return m.name === 'Feet'; })[0] || null;   // in socks: shown by whoever takes the boots off (SR.Build.statue)
     this.lodLevel = 0;
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
     this.sc = tpl.userData.sc || 1;

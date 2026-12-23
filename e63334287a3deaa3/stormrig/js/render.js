@@ -22,7 +22,7 @@
     high:   { pr: 1.5,  shadow: 2048, post: true,  msaa: 4, sea: 2, far: 4600, lod: [15, 42], fx: 1,    small: false, rain: 3200, lights: 4, aniso: 12, coat: true, detail: 2 }
   };
   var R = SR.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, time: 0, stats: { calls: 0, tris: 0 },
-    flash: new T.Vector3(), hurt: 0, low: 0, speed: 0, charge: 0, wet: { value: 0 }, bolts: [], lodSwap: [] };
+    flash: new T.Vector3(), hurt: 0, low: 0, speed: 0, speedK: 1, charge: 0, wet: { value: 0 }, bolts: [], lodSwap: [] };
 
   R.pick = function () {
     var qm = /[?&]q=(low|medium|high)/.exec(location.search), name = qm ? qm[1] : SR.settings.quality;
@@ -307,7 +307,7 @@
       P.pre.uniforms.tA.value = P.hdr.texture; P.pre.uniforms.uPx.value.set(1 / w, 1 / h); P.blit(P.pre, P.bl[0]);
       for (i = 1; i < LEVELS; i++) { P.down.uniforms.tA.value = P.bl[i - 1].texture; P.down.uniforms.uPx.value.set(1 / P.bl[i - 1].width, 1 / P.bl[i - 1].height); P.blit(P.down, P.bl[i]); }
       r.autoClear = false; for (i = LEVELS - 1; i > 0; i--) { P.up.uniforms.tA.value = P.bl[i].texture; P.up.uniforms.uPx.value.set(1 / P.bl[i].width, 1 / P.bl[i].height); P.blit(P.up, P.bl[i - 1]); } r.autoClear = true;
-      var u = P.fin.uniforms; u.tA.value = P.hdr.texture; u.tB.value = P.bl[0].texture; u.uTime.value = (R.frame % 97) / 97; u.uHurt.value = R.hurt; u.uLow.value = R.low; u.uSpeed.value.z = SR.settings.shake ? R.speed : R.speed * 0.3; u.uCharge.value = R.charge; P.blit(P.fin, null);
+      var u = P.fin.uniforms; u.tA.value = P.hdr.texture; u.tB.value = P.bl[0].texture; u.uTime.value = (R.frame % 97) / 97; u.uHurt.value = R.hurt; u.uLow.value = R.low; u.uSpeed.value.z = R.speed * R.speedK * (SR.settings.shake ? 1 : 0.3); u.uCharge.value = R.charge; P.blit(P.fin, null);
     }
     R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
   };

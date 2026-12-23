@@ -62,7 +62,7 @@
     }
     var asp = cam.aspect; if (asp < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.45 + .6 * M.smooth(cinK), 1.05 / asp)) * 180 / Math.PI);   // an upright phone sees taller, not narrower; scenes and jobs, framed for a wide screen, wider still
     if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); hold = 0;
-    if (R.post) { var u3 = R.post.fin.uniforms.uSpeed.value; tmp.copy(P.v); if (tmp.lengthSq() > 100 && !C.cine) { tmp.normalize().multiplyScalar(100).add(cam.position).project(cam); if (tmp.z < 1) { u3.x = M.damp(u3.x, M.clamp(tmp.x * .5 + .5, .25, .75), 6, dt); u3.y = M.damp(u3.y, M.clamp(tmp.y * .5 + .5, .25, .75), 6, dt); } } }
+    if (R.post) { var u3 = R.post.fin.uniforms.uSpeed.value; var sx = .5, sy = .5; tmp.copy(P.v); if (tmp.lengthSq() > 100 && !C.cine) { tmp.transformDirection(cam.matrixWorldInverse); if (tmp.z < -.05) { sx = M.clamp(.5 - .5 * tmp.x / tmp.z * cam.projectionMatrix.elements[0], .25, .75); sy = M.clamp(.5 - .5 * tmp.y / tmp.z * cam.projectionMatrix.elements[5], .25, .75); } else { sx = u3.x; sy = u3.y; } } u3.x = M.damp(u3.x, sx, 6, dt); u3.y = M.damp(u3.y, sy, 6, dt); R.speedK = C.cine ? (C.cine.cut ? .2 : M.damp(R.speedK, .2, 5, dt)) : M.damp(R.speedK, 1, 5, dt); }   // where the speed blur opens from; scenes get only a breath of it
   };
   C.dirs();
 })();

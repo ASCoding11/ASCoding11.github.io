@@ -20,13 +20,15 @@
   function midOf(d) { return d.midV || (d.midV = Array.isArray(d.mid) ? new V3().fromArray(d.mid) : d.mid.clone()); }
   B.statue = function (name, x, y, z, yaw, o) {
     o = o || {}; var a = SR.Chars.spawn('kitsuit', {}), s = SR.Suit.wear(a, name, { livery: SR.save.livery }), st = { actor: a, suit: s, by: s.rig.by, fx: [], pos: new V3(x, y, z) }; a.noHabits = true; a.noFootIK = true; SR.R.scene.add(a.root); a.root.position.set(x, y, z); a.root.rotation.y = yaw || 0; a.isPlayer = true; s.want.visor = 0;
-    a.root.traverse(function (m) { if (m.isMesh && !s.rig.meshes.includes(m)) { m.userData.body = 1; m.visible = !!o.body; } }); st.body = function (on) { a.root.traverse(function (m) { if (m.userData.body) m.visible = on; }); };
+    a.root.traverse(function (m) { if (m.isMesh && !s.rig.meshes.includes(m)) { m.userData.body = 1; m.visible = !!o.body && !!m.userData.lods[0]; } }); st.bodyOn = !!o.body; st.body = function (on) { st.bodyOn = on; a.root.traverse(function (m) { if (m.userData.body) m.visible = on && !!m.userData.lods[0]; }); };
+    // Kit's own feet, until both boots are on and home
+    var boots = ['boot_l', 'boot_r', 'toe_l', 'toe_r'].map(function (n) { return s.rig.by[n]; }).filter(Boolean); function shod() { return boots.every(function (p) { return p.on && p.scale > .99 && p.pos.lengthSq() < 1e-5; }); }
     a.layer('stand', { pose: SR.Poses.P.stand || SR.Poses.P.bench, rate: 9 }).to = o.pose === false ? 0 : 1;
     s.rig.plates.forEach(function (p) { p.on = !!o.whole; }); st.hide = function (l) { (l || s.rig.plates.map(function (p) { return p.def.name; })).forEach(function (n) { if (st.by[n]) st.by[n].on = false; }); };
     // plates come on one at a time, from a little way out, and knock home
     st.show = function (l, now, gap) { l.forEach(function (n, i) { var p = st.by[n]; if (!p) return; p.on = true; if (!now) st.fx.push({ p: p, t: -i * (gap || .07), n: n }); }); };
     var keep = s.build; s.build = function (su, dt) { if (keep) keep(su, dt); for (var i = st.fx.length - 1; i >= 0; i--) { var f = st.fx[i], p = f.p; f.t += dt; p.on = f.t > 0; if (f.t <= 0) continue; var k = M.sat(f.t / .34), u = 1 - M.inCubic(k), m = midOf(p.def); v0.set(m.x, m.y - 1.1, m.z).normalize(); p.pos.copy(v0).multiplyScalar(.42 * u); if (f.t >= .34) { p.pos.set(0, 0, 0); st.fx.splice(i, 1); s.at(f.n, m, v1); F.sparks(v1.x, v1.y, v1.z, v0.x, .4, v0.z, 5, { speed: 3 }); if (SR.Audio) SR.Audio.at('clank', v1, { vol: .5, rate: M.rnd(.75, 1.15) }); } } };
-    st.draw = function (al, dt) { if (a.root.visible === false) return; var cd = SR.R.camera.position.distanceTo(st.pos); s.rig.group.visible = cd < 150 && s.rig.plates.some(function (p) { return p.on; }); if (cd > 150) return; a.drive({ speed: 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 }); a.update(dt); F.blob(x, y, z, 1.2); };
+    st.draw = function (al, dt) { if (a.root.visible === false) return; var cd = SR.R.camera.position.distanceTo(st.pos); s.rig.group.visible = cd < 150 && s.rig.plates.some(function (p) { return p.on; }); if (cd > 150) return; a.drive({ speed: 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 }); a.update(dt); if (a.feet) a.feet.visible = st.bodyOn && !shod(); F.blob(x, y, z, 1.2); };
     s.far = 9; st.dispose = function () { st.gone = true; a.dispose(); }; G.actors.push(st); a.update(1 / 60); return st;
   };
   // some of a rig's plates lying on a bench: built once, moved as one thing

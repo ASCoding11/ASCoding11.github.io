@@ -10,14 +10,17 @@ def load(k):
 rk, K, tk = load('kit'); ru, U, tu = load('under'); names = [j['name'] for j in ru['joints']]; J = {j['name']: np.linalg.inv(np.array(j['ibm']).reshape(4, 4).T)[:3, 3] for j in ru['joints']}
 imk = Image.open(f'{RAW}/kit/color.webp').convert('RGB'); nmk = Image.open(f'{RAW}/kit/normal.webp').convert('RGB'); W, H = imk.size; split = 2 / 3
 head = tk[(K['uv'][tk][:, :, 0] > split).all(1)]; body = tu[(U['uv'][tu][:, :, 0] < split).all(1)]
-main = U['jnt'][np.arange(len(U['pos'])), U['wgt'].argmax(1)]; foot = np.isin(main, [names.index(x) for x in names if x.startswith(('ball', 'foot'))]) & (U['pos'][:, 1] < .10); body = body[~foot[body].all(1)]
+main = U['jnt'][np.arange(len(U['pos'])), U['wgt'].argmax(1)]; foot = np.isin(main, [names.index(x) for x in names if x.startswith(('ball', 'foot'))]) & (U['pos'][:, 1] < .10); feet = body[foot[body].all(1)]; body = body[~foot[body].all(1)]
 neck = tu[(U['uv'][tu][:, :, 0] > split).all(1) & (U['pos'][tu][:, :, 1] < 1.56).all(1)] # the bare chest above the base body's shirt: closed in with plain cloth
 hv = K['uv'][np.unique(head)]; v0, v1 = np.floor(hv[:, 1].min() * 2 + .02) / 2, np.ceil(hv[:, 1].max() * 2 - .02) / 2; print('head', len(head), 'body', len(body), 'atlas', W, H, 'head tile', v0, v1)
 B, HT = 512, int(round(W * (1 - split)))                # new atlas: a small body tile, the head as sharp as Kit's own
+# the feet are a mesh of their own, seen only until the boots go on: a snug sock instead of the base body's shoe, joined to the shin at the ankle
+fv = np.unique(feet); p = U['pos'][fv]; k = np.clip((.098 - p[:, 1]) / .035, 0, 1); k = k * k * (3 - 2 * k); s = np.sign(p[:, 0]); cx = .115 + np.clip(p[:, 2], -.06, .2) * .26; cx = cx * s
+sock = np.column_stack([cx + (p[:, 0] - cx) * .80, np.maximum(p[:, 1] * .90 - .004, 0), -.02 + (p[:, 2] + .02) * .93]); U['pos'][fv] = p + (sock - p) * k[:, None]
 # ---- paint: texel -> place on the body
 N = B; C = np.zeros((N, N, 3)); Z = np.zeros((N, N)); done = np.zeros((N, N), bool); bw = W * split; P = np.zeros((N, N, 3)); JW = np.zeros((N, N), int)
 uv = U['uv'] * [B / split, B]
-for t in body:
+for t in np.vstack([body, feet]):
     a, b, c = uv[t]; lo = np.floor(np.minimum(np.minimum(a, b), c)).astype(int) - 1; hi = np.ceil(np.maximum(np.maximum(a, b), c)).astype(int) + 1; lo = np.maximum(lo, 0); hi = np.minimum(hi, [N, N])
     if (hi <= lo).any(): continue
     X, Y = np.meshgrid(np.arange(lo[0], hi[0]) + .5, np.arange(lo[1], hi[1]) + .5); d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
@@ -32,19 +35,20 @@ rib = .5 + .5 * np.cos(along * 2 * np.pi / .0125); k = np.clip((joint - .35) / .
 h = rib * k + (1 - k) * (.75 - quilt * .5); base = np.array([20, 25, 34.]); hi_ = np.array([34, 41, 54.]); C = base + (hi_ - base) * (.25 + .55 * h)[..., None]
 glove = np.isin(JW, [names.index(n) for n in names if any(q in n for q in ('hand', 'index', 'middle', 'ring', 'pinky', 'thumb'))]) & arm; C[glove] = [22, 24, 28]
 piping = arm & (np.abs(tb - Lb + .012) < .004); C[piping] = [200, 78, 28]
-C[~done] = base; gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * .5; gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * .5; s = 1.1; nn = np.dstack([-gx * s, gy * s, np.ones_like(h)]); nn /= np.linalg.norm(nn, axis=2, keepdims=True); nn[~done] = [0, 0, 1]
+sole = ~arm & done & (P[..., 1] < .012) & np.isin(JW, [names.index(n) for n in names if n.startswith(('foot', 'ball'))]); C[sole] = [15, 16, 18]; C[~done] = base; gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * .5; gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * .5; s = 1.1; nn = np.dstack([-gx * s, gy * s, np.ones_like(h)]); nn /= np.linalg.norm(nn, axis=2, keepdims=True); nn[~done] = [0, 0, 1]
 AW, AH = B + HT, max(B, HT); im = np.zeros((AH, AW, 3), 'u1') + 24; nm = np.zeros((AH, AW, 3), 'u1') + 128; nm[..., 2] = 255
 box = (int(W * split), int(H * v0), W, int(H * v1)); im[:HT, B:] = np.asarray(imk.crop(box).resize((HT, HT), Image.LANCZOS)); w2, h2 = nmk.size; nm[:HT, B:] = np.asarray(nmk.crop((int(w2 * split), int(h2 * v0), w2, int(h2 * v1))).resize((HT, HT), Image.LANCZOS))
 im[:B, :B] = np.clip(C, 0, 255); nm[:B, :B] = np.clip(nn * 127.5 + 127.5, 0, 255); nm = np.array(Image.fromarray(nm).resize((AW // 2, AH // 2), Image.LANCZOS))
 U['uv'] = U['uv'] * [B / split / AW, B / AH]; U['uv'][np.unique(neck)] = [2.5 / AW, 2.5 / AH]; im[:6, :6] = [27, 33, 44]; nm[:3, :3] = [128, 128, 255]; body = np.vstack([body, neck]); K['uv'] = np.column_stack([(B + (K['uv'][:, 0] - split) / (1 - split) * HT) / AW, (K['uv'][:, 1] - v0) / (v1 - v0) * HT / AH])
 out = f'{RAW}/kitsuit'; os.makedirs(out, exist_ok=True); Image.fromarray(im).save(out + '/color.webp', quality=86, method=6); Image.fromarray(nm).save(out + '/normal.webp', quality=88, method=6)
-# ---- one mesh
-parts = []; off = 0; idx = []
-for A, t in ((U, body), (K, head)):
-    use = np.unique(t); m = np.full(len(A['pos']), -1); m[use] = np.arange(len(use)) + off; idx.append(m[t]); q = {k: v[use] for k, v in A.items()}
-    if A is U: q['mat'][:] = [0, .22, 0, 0]
-    parts.append(q); off += len(use)
-blob = b''; at = {}
-for k, ty in (('pos', 'f4'), ('nrm', 'f4'), ('uv', 'f4'), ('mat', 'f4'), ('jnt', 'u4'), ('wgt', 'f4')): at[k] = len(blob); blob += np.concatenate([p[k] for p in parts]).astype(ty).tobytes()
-at['idx'] = len(blob); I = np.concatenate(idx); blob += I.astype('u4').tobytes()
-r = dict(rk); r['kind'] = 'kitsuit'; r['meshes'] = [dict(rk['meshes'][0], n=off, tris=len(I), at=at)]; open(out + '/raw.bin', 'wb').write(blob); json.dump(r, open(out + '/raw.json', 'w')); print('kitsuit', off, len(I))
+# ---- one mesh, and the feet
+blob = b''
+def mesh(name, pieces):
+    global blob; parts = []; off = 0; idx = []; at = {}
+    for A, t in pieces:
+        use = np.unique(t); m = np.full(len(A['pos']), -1); m[use] = np.arange(len(use)) + off; idx.append(m[t]); q = {k: v[use] for k, v in A.items()}
+        if A is U: q['mat'][:] = [0, .22, 0, 0]
+        parts.append(q); off += len(use)
+    for k, ty in (('pos', 'f4'), ('nrm', 'f4'), ('uv', 'f4'), ('mat', 'f4'), ('jnt', 'u4'), ('wgt', 'f4')): at[k] = len(blob); blob += np.concatenate([p[k] for p in parts]).astype(ty).tobytes()
+    at['idx'] = len(blob); I = np.concatenate(idx); blob += I.astype('u4').tobytes(); print('kitsuit', name, off, len(I)); return dict(rk['meshes'][0], name=name, n=off, tris=len(I), at=at)
+r = dict(rk); r['kind'] = 'kitsuit'; r['meshes'] = [mesh('Body', ((U, body), (K, head))), mesh('Feet', ((U, feet),))]; open(out + '/raw.bin', 'wb').write(blob); json.dump(r, open(out + '/raw.json', 'w'))

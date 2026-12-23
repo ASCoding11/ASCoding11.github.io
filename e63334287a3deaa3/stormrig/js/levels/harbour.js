@@ -373,7 +373,7 @@
         // toward the wall
         var y = Math.atan2(150 - p.x, -1150 - p.z), b = p.clone(); P.place(b.x, b.y - .95, b.z, y); Cam.snap(y, .02); P.frozen = false; P.S.stun = 0; P.auto = { x: 0, y: 1, sprint: 1 }; P.can.fly = true; shot(vec(b.x - Math.sin(y) * 7 + 2.4, b.y + 1.1, b.z - Math.cos(y) * 7), function () { return P1.copy(P.cpos); }, 60); snd('sonic', { vol: .8 }); yield 1.6; SR.fade(1, .8); yield .9;
       });
-      SR.fade(1, .02); P.auto = null; P.frozen = true; yield .4; SR.Menu.done([['Wreckers out cold', stat.ko], ['The Marigold, off the rocks', stat.gap ? stat.gap.toFixed(1) + ' m' : '–']]);
+      SR.fade(1, .02); P.auto = null; P.frozen = true; yield .4; SR.Menu.done([['Wreckers out cold', SR.Menu.kos || stat.ko], ['The Marigold, off the rocks', stat.gap ? stat.gap.toFixed(1) + ' m' : '–']]);
     }
 
     function story(cp) { return function* () { if (cp < 1) yield* quay(); if (cp < 2) yield* square(); if (cp < 3) yield* gunboats(); if (cp < 4) yield* marigold(); if (cp < 5) yield* chase(); if (cp < 6) yield* limp(); yield* glass(); yield* fill(); }; }

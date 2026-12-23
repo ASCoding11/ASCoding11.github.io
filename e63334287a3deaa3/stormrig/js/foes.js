@@ -60,19 +60,25 @@
   MP.step = function (dt) {
     this.t += dt; this.pp.copy(this.pos); this.wait -= dt; this.stag -= dt; this.fireT -= dt;
     if (this.rag) { this.stepRag(dt); return; } if (!this.alive) return;
-    if (this.upT > 0) { this.upT -= dt; this.vel.set(0, 0, 0); this.speed = 0; } else { this.brain(this, dt); if (this.rag || !this.alive) return; this.steer(dt); }
+    if (this.upT > 0) { this.upT -= dt; this.vel.set(0, 0, 0); this.speed = 0; v0.copy(this.pos); W.move(v0, 0, 0, .32, 1.7); v0.y = this.pos.y; this.pos.lerp(v0, 1 - Math.exp(-6 * dt)); } else { this.brain(this, dt); if (this.rag || !this.alive) return; this.steer(dt); }
     this.c.set(this.pos.x, this.pos.y + .95 - .28 * this.crouch, this.pos.z); this.aim.set(this.pos.x, this.pos.y + 1.28 - .42 * this.crouch, this.pos.z);
     if (SR.Water && SR.Water.on && this.pos.y < SR.Water.level - .7) this.throwBy(v1.set(0, 1, 0));
   };
   MP.stepRag = function (dt) {
     var r = this.a.rag; if (!r) { this.rag = false; return; } this.c.copy(r.p.pelvis); this.aim.copy(r.p.chest); this.pos.copy(r.p.pelvis); this.down += dt;
     var wet = SR.Water && SR.Water.on && r.p.pelvis.y < SR.Water.height(r.p.pelvis.x, r.p.pelvis.z) + .2; if (wet && !this.wet) { this.wet = true; F.splash(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 1.5); snd('splashM', r.p.pelvis); if (this.alive) this.out({ kind: 'sea' }, true); }
+    if (r.wall > 6 && !this.hitW) { this.hitW = true; splat(this, r); } r.wall = 0;
     if (!this.hitG && this.down > .12 && r.p.pelvis.y - W.ground(r.p.pelvis.x, r.p.pelvis.z, r.p.pelvis.y + .3, .5).y < .32) { this.hitG = true; F.puff(r.p.pelvis.x, r.p.pelvis.y, r.p.pelvis.z, 3, { s0: .3, s1: 1.3, speed: 1.4, a: .4 }); snd('bodyfall', r.p.pelvis); }
     if (this.alive && SR.Rag.settled(this.a) && this.down > (this.D.stout ? 1.2 : 1.7)) { var u = SR.Rag.release(this.a); this.pos.set(u.x, W.ground(u.x, u.z, r.p.pelvis.y + .5, .5).y, u.z); this.pp.copy(this.pos); this.yaw = this.want = u.yaw; this.rag = false; var m = this.a.move('getUp'); this.upT = m ? m.dur * .95 : 1; this.stop(); this.fall = 0; if (this.gun && !this.gun.parent) this.a.hold(this.gun); }
   };
+  // thrown against something solid: it shows, it is heard, and it counts
+  function splat(m, r) {
+    var k = M.sat((r.wall - 6) / 10), p = r.p.chest, x = p.x - r.wx * .15, z = p.z - r.wz * .15; F.puff(x, p.y, z, 4 + k * 6, { s0: .3, s1: 1.3 + k, speed: 1.5 + k * 2, a: .5 }); F.chips(x, p.y, z, r.wx, .25, r.wz, 3 + k * 8, [.40, .33, .26]); snd('thud', p, { vol: .8 + k * .5, rate: .9 - k * .15 }); snd('bodyfall', p, { vol: .5 + k * .5 }); if (k > .2) SR.Cam.quake(p, 1.6 + k * 1.8);
+    if (!m.alive) return; m.hp -= 10 + 26 * k; if (m.hp <= 0) m.out({ kind: 'wall', dir: v1.set(r.wx, .3, r.wz).clone(), at: p.clone() });
+  }
   // thrown: v (m/s) added to how it was moving
   MP.throwBy = function (v, at) {
-    this.a._vel = this.vel.clone(); if (this.a.rag) { SR.Rag.push(this.a, v, at); return; } this.a.root.position.copy(this.pos); this.a.root.rotation.y = this.yaw; this.a.weaponPitch = null; this.a.lhWant = null; SR.Rag.start(this.a, v, at, { dead: !this.alive }); this.rag = true; this.down = 0; this.hitG = false; this.aimT = 0; this.burst = 0; drop(tokens, this); if (this.a.rag) this.a.rag.alive = this.alive;
+    this.hitW = false; this.a._vel = this.vel.clone(); if (this.a.rag) { SR.Rag.push(this.a, v, at); return; } this.a.root.position.copy(this.pos); this.a.root.rotation.y = this.yaw; this.a.weaponPitch = null; this.a.lhWant = null; SR.Rag.start(this.a, v, at, { dead: !this.alive }); this.rag = true; this.down = 0; this.hitG = false; this.aimT = 0; this.burst = 0; drop(tokens, this); if (this.a.rag) this.a.rag.alive = this.alive;
   };
   function drop(l, x) { var i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }
   // how hard each kind of blow throws people (m/s), and how much of it goes up
@@ -106,8 +112,10 @@
   E.toss = function (m, v, life, o) { var d = Object.assign({ m: m, v: v.clone(), w: new V3(M.rnd(-1, 1), M.rnd(-1, 1), M.rnd(-1, 1)).normalize(), ws: M.rnd(5, 14), t: 0, life: life || 10, r: .06, still: false }, o); loose.push(d); if (loose.length > 40) kill(loose.shift()); return d; };
   function kill(d) { if (d.end) d.end(d); if (d.m.parent) d.m.parent.remove(d.m); }
   E.stepLoose = function (dt) {
-    for (var i = loose.length - 1; i >= 0; i--) { var d = loose[i], p = d.m.position; d.t += dt; if (d.t > d.life && (!inView(p) || d.t > d.life + 8)) { kill(d); loose.splice(i, 1); continue; } if (d.still) continue; d.v.y -= 20 * dt; p.addScaledVector(d.v, dt); d.m.quaternion.premultiply(qs.setFromAxisAngle(d.w, d.ws * dt)); if (d.each) d.each(d, dt); W.floor(p.x, p.y + .4, p.z, fl); if (p.y < fl.y + d.r) { if (fl.water) { F.splash(p.x, fl.y, p.z, Math.min(3, .5 + d.r * 1.2)); kill(d); loose.splice(i, 1); continue; } p.y = fl.y + d.r; var im = -d.v.y; d.v.y *= -.32; d.v.x *= .62; d.v.z *= .62; d.ws *= .55; if (im > 2.5) { if (d.land) d.land(d, im); else snd('clank', p, { vol: Math.min(.7, im * .06) }); if (d.r > .5) F.puff(p.x, p.y - d.r, p.z, 4, { s1: 2.5 * d.r }); } if (im < 1.2) { d.still = true; } } }
+    for (var i = loose.length - 1; i >= 0; i--) { var d = loose[i], p = d.m.position; d.t += dt; if (d.t > d.life && (!inView(p) || d.t > d.life + 8)) { kill(d); loose.splice(i, 1); continue; } if (d.still) continue; d.v.y -= 20 * dt; p.addScaledVector(d.v, dt); d.m.quaternion.premultiply(qs.setFromAxisAngle(d.w, d.ws * dt)); if (d.each) d.each(d, dt); if (W.cave && !d.free) rock(d, p); W.floor(p.x, p.y + .4, p.z, fl); if (p.y < fl.y + d.r) { if (fl.water) { F.splash(p.x, fl.y, p.z, Math.min(3, .5 + d.r * 1.2)); kill(d); loose.splice(i, 1); continue; } p.y = fl.y + d.r; var im = -d.v.y; d.v.y *= -.32; d.v.x *= .62; d.v.z *= .62; d.ws *= .55; if (im > 2.5) { if (d.land) d.land(d, im); else snd('clank', p, { vol: Math.min(.7, im * .06) }); if (d.r > .5) F.puff(p.x, p.y - d.r, p.z, 4, { s1: 2.5 * d.r }); } if (im < 1.2) { d.still = true; } } }
   };
+  // off the tunnel's wall
+  function rock(d, p) { var R = d.r + .04, c = W.caveD(p.x, p.z); if (c >= R || c < -2) return; var gx = W.caveD(p.x + .2, p.z) - W.caveD(p.x - .2, p.z), gz = W.caveD(p.x, p.z + .2) - W.caveD(p.x, p.z - .2), l = Math.hypot(gx, gz) || 1e-6; gx /= l; gz /= l; p.x += gx * (R - c); p.z += gz * (R - c); var vn = d.v.x * gx + d.v.z * gz; if (vn < 0) { d.v.x -= gx * vn * 1.35; d.v.z -= gz * vn * 1.35; if (vn < -3) snd('clank', p, { vol: Math.min(.6, -vn * .05) }); } }
   E.clearLoose = function () { E.cast = {}; loose.forEach(kill); loose.length = 0; bodies.length = 0; tokens.length = 0; };
 
   // ================================================================== the head: a fight

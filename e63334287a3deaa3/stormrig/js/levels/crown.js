@@ -25,7 +25,7 @@
     }
     function* story() {
       yield .15; yield* scene(function* () { yield* out(); yield* strike(); yield* boats(); }); ready(); yield* letGo(); yield* down(); yield* found();
-      SR.Menu.done([['Knocked cold', Lv.cold == null ? '–' : Lv.cold]]);
+      SR.Menu.done([['Knocked cold', SR.Menu.kos || '–']]);
     }
 
     // ================================================================ out

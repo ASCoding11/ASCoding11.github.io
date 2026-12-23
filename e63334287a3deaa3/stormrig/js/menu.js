@@ -47,7 +47,7 @@
 
   N.play = function (id, cp) {
     if (busy) return; busy = true; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); var lv = mk(); home(false); curtain(1, typeof id === 'number' && !lv.quiet ? id : '', lv.quiet ? SR.GAME_NAME : id === 'patrol' ? 'Patrol' : N.CH[id][0]); bar(0);
-    if (typeof id === 'number') { SR.save.cpc = id; SR.save.cp = cp || 0; SR.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; G.cine = false; G.noPause = false;
+    if (typeof id === 'number') { SR.save.cpc = id; SR.save.cp = cp || 0; SR.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; N.kos = cp ? N.kos || 0 : 0; G.cine = false; G.noPause = false;
     return SR.Main.start(lv, { cp: cp || 0 }, bar).then(function () { busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(oops);
   };
   N.checkpoint = function (i) { if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = i; SR.writeSave(); } N.cp = i; if (SR.Hud && i) SR.Hud.toast('Saved', 1); };
@@ -56,6 +56,7 @@
     if (busy) return; busy = true; N.time = fresh ? 0 : (N.time || 0) + G.time; N.cp = cp; if (typeof N.id === 'number') { SR.save.cpc = N.id; SR.save.cp = cp; SR.writeSave(); } SR.hush(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } bar(0); var late = setTimeout(function () { if (busy) curtain(1, N.id, N.CH[N.id][0]); }, 2500);
     setTimeout(function () { SR.Main.start(SR.Levels[N.id](), { cp: cp }, bar).then(function () { clearTimeout(late); busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(oops); }, 0);   // not from inside a step: the world it is standing in goes away
   };
+  SR.on('ko', function (f) { if (f.D && !f.friend) N.kos = (N.kos || 0) + 1; });   // everyone laid out since the chapter began, falls included
   // nobody picks the player up (a chapter that did not think of it): back to the last save point after a while
   SR.on('playerDown', function () { var L = G.level; setTimeout(function () { if (G.level === L && G.player && G.player.dead && !N.failing && !busy) N.fail('The rig is down'); }, 9000); });
   N.retry = function () { N.play(N.id, N.cp || 0); };
