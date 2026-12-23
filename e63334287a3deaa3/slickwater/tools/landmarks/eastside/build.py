@@ -4,8 +4,8 @@ one line for each: skin, colour, foot, top, balconies).
     python3 -B tools/landmarks/eastside/build.py <db.pkl> <edges.shops.json> [least height x area] [new]
 
 db.pkl: every building of the quarter: our tiles joined to the City's lots (MapPLUTO, 64uk-42ks) and footprints (5zhs-2jue) by place; edges.shops.json: what the game's
-own shops.bin has on each of its fronts. (Made from the tiles of d5e8e112. Wings those tiles lack though the scan has them were put back in db.pkl from the older outline,
-and ten towers with balconies had their body cut back to the old outline: the scan had taken the balconies for wall.) D.<id> = { c: the point to cut at, f: floors in the City's record, y: year, a: address, t: [[from, to, outline, holes] ...], s: [[side, x, z, metres,
+own shops.bin has on each of its fronts. (Made from the tiles of d5e8e112. Read with tile.py of 02e24269 or later: before, roofs with a hole lost a piece. And
+ten towers with balconies had their body cut back to the old outline: the scan had taken the balconies for wall.) D.<id> = { c: the point to cut at, f: floors in the City's record, y: year, a: address, t: [[from, to, outline, holes] ...], s: [[side, x, z, metres,
 the lobby's middle from the left end or -1, its width, 1 if it has shops] ...] }"""
 import collections, json, os, pickle, re, sys
 import numpy as np, shapely

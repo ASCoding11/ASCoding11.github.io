@@ -451,6 +451,7 @@
 {"area": "eastside", "name": "The garage at the end of 23rd", "at": [2005, 1.7, 1722, 90, 10]},
 {"area": "eastside", "name": "Engine 16, Ladder 7", "at": [1366, 1.7, 1270, 180, 8]},
 {"area": "eastside", "name": "St Illuminator's, 27th", "at": [1300, 1.7, 1438, 10, 15]},
+{"area": "eastside", "name": "The silk trade's clock, Park Avenue South", "at": [889, 1.7, 1058, 300, 25]},
 {"area": "midtown east", "name": "Second and 54th, red bands on the tower", "at": [1420, 1.8, -740, 240, 20]},
 {"area": "midtown east", "name": "Second and 51st, glass and bronze", "at": [1405, 1.8, -480, 60, 22]},
 {"area": "midtown east", "name": "Second and 53rd, orange brick over pale stone", "at": [1425, 1.8, -590, 310, 24]},

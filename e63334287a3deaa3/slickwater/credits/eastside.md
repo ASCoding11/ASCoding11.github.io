@@ -24,10 +24,10 @@
   I had put them; on 76 the scan shows none, and they are gone. 39 houses now have them where the scan has them (side, place, width, depth, height). A few by hand from the plan of the points: 157 E 32, 134 E 22, 34 E 47,
   319 E 24, 105 Lexington, 290 Third, 151 E 31. The finder misses about one in four, so some houses still lack a few. Low houses of the fifties and sixties: what stands out there is taken for a fire escape (judged by its depth).
   The kind of rail (glass, bars) is still a guess, and so is every balcony on what was built after 2017. Balconies set back INTO the wall don't show in this reading.
-- **Lost wings:** the tiles of December 23, 2026 (d5e8e112) lack 55 pieces of buildings here that the scan shows standing. In my own houses they are back: outline from the older City footprint, height from the scan.
-- **Stuyvesant Town and Peter Cooper Village** (`STUY` in `chelsea-east.js`, written by `tools/landmarks/eastside/stuy.py`): roofs, lower wings and lift houses from the tiles; three arms of Peter Cooper Village put back from the older
-  outline at the scan's height. One low piece of about 300 m2 at First Avenue (240 First) is still missing.
+- **Stuyvesant Town and Peter Cooper Village** (`STUY` in `chelsea-east.js`, written by `tools/landmarks/eastside/stuy.py`): roofs, lower wings and lift houses from the tiles.
 - **Bellevue** (same file): heights of the 1973 tower (95 m, was 103), the brick pavilions and the low yard buildings from the tiles; the plan of the pavilions is still simplified to rectangles.
+- **470 Park Avenue South** (`eastside-own.js`): two lofts, outlines and heights from the tiles; the white wall and the bronze clock after one street photograph on Panoramax (jmapb, March 2026, CC BY-SA 4.0), looked at only. The clock's
+  figures and relief are our own. That the white foot goes round both houses, the number of floors and the colour of the brick above are guesses.
 - **Con Edison's tower** (`chelsea-union.js`), **Baruch's vertical campus** (`chelsea-more.js`), **the two copper towers and St. George's** (`chelsea-east.js`), **145 East 39th** (`mideast-reg.js`): plan and heights corrected to the scan or the tiles
   made from it; their looks are by whoever made them. New on Con Edison: the colonnade 14 m high at the corner (its height and plan are measured, the columns are from memory) and the storey set back on the wings.
   Checked and left as they were, a few metres off: the Tudor City towers (3 m too high) and Washington Irving's school (3 m too low).
