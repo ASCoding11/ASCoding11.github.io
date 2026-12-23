@@ -15,12 +15,15 @@ python3 $S/survey.py pr                                                         
 python3 $S/build.py pr out && cp out/* /path/to/repo/explore/princeton/                        # 5. the files
 ```
 
-For the University of Chicago (`ch`) the survey is `USGS_LPC_IL_4County_Cook_2017_LAS_2019`, round -87.5997 41.7886.
+For the University of Chicago (`ch`) the survey is `USGS_LPC_IL_4County_Cook_2017_LAS_2019`, round -87.5997 41.7886. For the National Mall (`ma`) it is `USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015`.
 
 - A place has a short name (`pr`), used for its files and its table. Its centre goes in `PLACE` in `common.py` and its edges in `WORLD` in `survey.py`.
 - `table_<short name>.py` holds what the data can't know, building by building: the style (`FA` in `explore/js/surfaces.js` lists them), a height for a building newer than the survey, a tower, a building left out because it is modelled by hand, or walls cut back so that a passage goes through.
 - `PARTS` in the same table splits a building that the map draws as one shape but that has several heights (International House at Chicago is 16 parts). Each part is a rectangle, a box cut from the outline, or `None` for whatever is left, with its own style and height.
 - Princeton's heights are from the 2015 Delaware Valley survey, so anything built since (the new Art Museum, for one) has its height in the table. Chicago's are from 2017.
+- **A view beyond the map** (optional): `far.py ma out` makes `far.json` and `far.webp`, the land, buildings, trees and streets out to `FAR` in the table. It needs a wider `fetch_map.py` and a coarser `fetch_lidar.py` first. `place.js` then sets `far` to how many metres you can see.
+- **Water:** `JOIN` in the table joins sheets of water that the map draws a few metres apart (under a bridge, say). `FLAT` levels the ground where something modelled by hand stands, and `NOTREE` clears trees the survey saw in a statue or a pinnacle.
+- **Statues** (optional): `sculpt_ma.py out` makes `statues.bin`. `clay.py` is the clay (balls, bones and slabs that melt into one another) and `people.py` has the heads, hands and clothes; `sculpt_ma.py out lincoln` makes one figure and a picture of it to check. It needs `pip install fast-simplification`. `P.mesh` in `parts.js` puts a figure in its place, and `place.js` sets `statues: true`.
 - `look.py` draws the laser heights with the outlines on top, to check a building.
 - Overture takes old releases down after a couple of months, so put the newest date in `fetch_map.py` first.
 - After building, run `node explore/tests/places.test.mjs`.
