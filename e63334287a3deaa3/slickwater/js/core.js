@@ -84,13 +84,14 @@
   SW.low = false;               // low quality: phones and ?low (render.js)
 
   /* ---- settings and save. localStorage 'slickwater:save' =
-       { v: 1, settings: {quality, sens, vol, invertY, reduceMotion, farCam}, missions: {id: {done, best}}, cash,
+       { v: 1, settings: {quality, sens, vol, invertY, reduceMotion, farCam, music, radio}, missions: {id: {done, best}}, cash,
          hints: {id: 1},                       the first-run tips already shown
+         left: {id, hot},                      only while a job is going on: the one to offer again if the page is closed in the middle (mission.js)
          orders: {n, best},                    car orders delivered, the most one has paid (orders.js)
          garage: {owned: {slot: [n]}, worn: {slot: n}} }       (garage.js)
      Older v: 1 saves have fewer fields; every field is checked here, so a missing or damaged one gets its default. */
   const KEY = 'slickwater:save';
-  const DEF = { quality: 'auto', sens: 1, vol: 0.8, invertY: false, reduceMotion: false, farCam: false };
+  const DEF = { quality: 'auto', sens: 1, vol: 0.8, invertY: false, reduceMotion: false, farCam: false, music: 0.7, radio: 'brine' };
   const S = SW.save = { v: 1, settings: Object.assign({}, DEF), missions: {}, cash: 0, hints: {}, orders: { n: 0, best: 0 }, garage: { owned: {}, worn: {} } };
   const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
   try {
@@ -100,6 +101,7 @@
       if (isObj(j.missions)) S.missions = j.missions;
       if (typeof j.cash === 'number' && isFinite(j.cash)) S.cash = Math.round(SW.clamp(j.cash, 0, 1e9));
       if (isObj(j.hints)) S.hints = j.hints;
+      if (isObj(j.left) && typeof j.left.id === 'string') S.left = { id: j.left.id, hot: j.left.hot === true };
       const whole = (n) => (typeof n === 'number' && isFinite(n) && n > 0 ? Math.floor(Math.min(n, 1e9)) : 0);
       if (isObj(j.orders)) { S.orders.n = whole(j.orders.n); S.orders.best = whole(j.orders.best); }
       if (isObj(j.garage)) {
@@ -109,6 +111,8 @@
       }
     }
   } catch (e) {}
+  if (!(S.settings.music >= 0 && S.settings.music <= 1)) S.settings.music = DEF.music;
+  if (['brine', 'bilge', 'ferry', 'off'].indexOf(S.settings.radio) < 0) S.settings.radio = DEF.radio;
   SW.settings = S.settings;
   SW.store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   /* Touch controls only where a finger is the main pointer. A laptop or Chromebook with a touch screen has a trackpad

@@ -12,7 +12,7 @@
   const G = HK.Game = { paused: false, manual: false };
   const STEP = 1 / 60;
   let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0, lastSim = 0;
-  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0;
+  let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0, seeC = null, seeK = 0;
   const keys = {}, edge = {};
   let mouseL = false, mouseR = false;
   // sprinting: W tapped twice (the second press within WW_GAP ms of the first) and kept held; letting go of W stops it
@@ -133,7 +133,7 @@
       const id = M.id, tips = HK.isTouch
         ? ['Hit swings. Block raises your guard: raise it just as a swing comes in and you parry.', 'Use picks things up and climbs trees. Log is the logbook: check it before you eat anything.', 'Map shows the fog wall. Stay inside it.']
         : ['Click to swing. Hold Shift (or the right button) to raise your guard: raise it just as a swing comes in and you parry.', 'Tap W twice and keep it held to sprint. E picks things up and climbs trees.', 'L is the logbook: check it before you eat anything. M shows the fog wall: stay inside it.'];
-      tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(HK.t(t)); }, 600 + i * 3400));
+      tips.forEach((t, i) => setTimeout(() => { if (M.id === id && M.phase !== 'menu') UI.msg(HK.t(t), '', 4.6); }, 600 + i * 4400));
     }
   }
   G.enter = enter;
@@ -187,9 +187,9 @@
       else if (c === 'KeyR') edge.eat = true;
       else if (c === 'KeyZ') edge.sleep = true;
       else if (c === 'KeyF') edge.heavy = true;
+      else if (UI.logOpen && (c === 'ArrowUp' || c === 'ArrowDown')) UI.logScroll(c === 'ArrowUp' ? -120 : 120);
       else if (c === 'KeyL' || c === 'ArrowUp') UI.toggleLog();
       else if (c === 'KeyM') UI.toggleMap();
-      else if (c === 'ArrowDown') UI.toggleLog(false);
       else if (c === 'ArrowLeft') UI.logFlip(-1);
       else if (c === 'ArrowRight') UI.logFlip(1);
       else if (/^Digit[1-4]$/.test(c) && me && me.alive) me.select(+c.slice(5) - 1);
@@ -217,7 +217,8 @@
     });
     canvas.addEventListener('wheel', e => {
       const me = M.me;
-      if (me && me.alive && !UI.screen) me.select((me.sel + (e.deltaY > 0 ? 1 : 3)) % 4);
+      if (UI.logOpen && !UI.screen) UI.logScroll(e.deltaY * (e.deltaMode === 1 ? 30 : 1));      // (the book, while it is open)
+      else if (me && me.alive && !UI.screen) me.select((me.sel + (e.deltaY > 0 ? 1 : 3)) % 4);
       e.preventDefault();
     }, { passive: false });
     document.addEventListener('pointerlockchange', () => {
@@ -420,7 +421,11 @@
       const ts = W.ray(pivot.x, pivot.y, pivot.z, right.x, 0, right.z, side + 0.3, 0.12, 0.1, true);
       pivot.addScaledVector(right, Math.max(0, Math.min(side, ts - 0.3)));
     }
-    let d = W.ray(pivot.x, pivot.y, pivot.z, -dir.x, -dir.y, -dir.z, wantDist, 0.24, 0.1, true);
+    let d = W.ray(pivot.x, pivot.y, pivot.z, -dir.x, -dir.y, -dir.z, wantDist, 0.24, 0.1, 2);
+    // a tall stone at your back would press the lens against your head: the boom goes through it, and it fades from view
+    const see = W.raySee; if (see && (see === seeC || seeK < 0.05)) seeC = see;
+    seeK = damp(seeK, see && see === seeC ? 1 : 0, 12, dt); if (seeK < 0.01) { seeK = 0; seeC = null; }
+    W.seeThrough(seeC, seeK);
     d = Math.max(0.3, d - 0.1);
     camDist = d < camDist ? d : damp(camDist, d, 5, dt);
     camera.position.copy(pivot).addScaledVector(dir, -camDist);

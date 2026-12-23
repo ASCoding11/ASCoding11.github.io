@@ -118,6 +118,8 @@
     } else if (this.act.type === 'guard' || this.act.type === 'draw') C.idle(this);
     C.tick(this, dt);
     // ---- movement ----
+    // forward, still held from climbing a tree, does nothing up on the branches until it is let go: it used to walk you off the far side
+    if (this.upHeld) { if (this.onPlat && inp.mz > 0.3) inp.mz = 0; else this.upHeld = false; }
     if (this.climb) this.climbStep(dt, inp);
     else this.walk(dt, inp);
     this.animate(dt);
@@ -299,6 +301,7 @@
       const la = W.limbAt(t, c.ang, pr), a = Math.abs(la - c.ang) < 0.35 ? la : c.ang;
       this.pos.set(t.x + Math.cos(a) * pr, t.perchY, t.z + Math.sin(a) * pr);
       this.climb = null; this.grounded = true; this.onPlat = true;
+      this.upHeld = this.isLocal;      // (still holding forward from the climb: see step)
       if (this.isLocal) HK.emit('msg', HK.t('You are up in the branches. Wolves can\'t reach you here.'));
     } else if (c.h <= 0.02) { this.pos.y = t.y; this.climb = null; this.grounded = true; this.onPlat = false; }
     else if (inp.jump) {
