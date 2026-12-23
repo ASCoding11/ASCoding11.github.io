@@ -71,7 +71,7 @@
     var tx = new T.DataTexture(D, W2, H2, T.RGBAFormat); tx.minFilter = T.LinearMipmapLinearFilter; tx.magFilter = T.LinearFilter; tx.generateMipmaps = true; tx.needsUpdate = true;
     return tx;
   }
-  var ATLAS = null, _vm = null;
+  var ATLAS = null, _vm = null, PIX = { value: 0.001 };   // (PIX: how wide a dot of the picture is, 1 m off)
   // the light on dust and smoke: the sun and its way in the camera's frame, the sky and the ground (every frame, from the scene's own)
   var LIGHT = { dir: { value: new T.Vector3() }, sun: { value: new T.Vector3() }, sky: { value: new T.Vector3() }, gnd: { value: new T.Vector3() } };
   function relight() {
@@ -88,6 +88,10 @@
     var D = R.sunDir; _sl.x = x; _sl.y = y; _sl.z = z; _sl.t = now;
     return (_sl.v = RP.W.ray(x + D.x * 0.25, y + D.y * 0.25 + 0.1, z + D.z * 0.25, D.x, D.y, D.z, 160, { noWater: true }) ? 0.06 : 1);
   }
+  // Low draws straight to the screen, where light added up clips to flat white and, thinned before the picture's grading, turns blue at
+  // its edges. So there how much light there is decides how much of the picture it covers and how white it is; its colour is graded
+  // at full strength, and thinned after that. In: vec3 e (the light), float a (how thick); out: gl_FragColor (before the grading), a
+  var SHINE = 'float m = max(e.r, max(e.g, e.b)), q = m * a; gl_FragColor = vec4(mix(pow(e / m, vec3(1.35)), vec3(1.0, 0.9, 0.74), clamp(q * 0.4, 0.0, 0.75)) * (0.95 + 1.3 * q), 1.0); a = 1.0 - exp(-2.4 * q);', THIN = '  gl_FragColor = vec4(gl_FragColor.rgb, 0.85) * a;';
   function makePool(n, additive) {
     var g = new T.InstancedBufferGeometry();
     g.setAttribute('position', new T.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3));
@@ -100,34 +104,34 @@
     g.setAttribute('iFl', new T.InstancedBufferAttribute(E, 2));    // the ground under it (it fades out where it meets that), and how hot it still is
     g.instanceCount = 0;
     var mat = new T.ShaderMaterial({
-      uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, uHazeRing: RP.Sky.fogU, uSunV: LIGHT.dir, uSun: LIGHT.sun, uSky: LIGHT.sky, uGnd: LIGHT.gnd },
+      uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, uPix: PIX, uHazeRing: RP.Sky.fogU, uSunV: LIGHT.dir, uSun: LIGHT.sun, uSky: LIGHT.sky, uGnd: LIGHT.gnd },
       // (a flash adds its light to the picture; a flame also covers part of what is behind it, or it would be nothing but a glare
-      // against a bright sky. Low draws straight to the screen, where light added up clips to flat white: there everything covers, and
-      // the picture's grading comes before the see-through part, or faint edges turn blue)
+      // against a bright sky. On Low everything covers: see SHINE)
       transparent: true, depthWrite: false, blending: additive ? T.CustomBlending : T.NormalBlending, blendSrc: additive ? T.OneFactor : T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor,
       vertexShader: [
-        'attribute vec4 iPos; attribute vec4 iCol; attribute vec4 iSt; attribute vec2 iFl; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt; varying vec4 vTurn; varying float vHot; varying float vTile;',
-        'void main(){ vUv = (uv * 0.94 + 0.03 + vec2(mod(iSt.z, 2.0), floor(iSt.z * 0.5))) * vec2(0.5, 1.0 / 3.0); vCol = iCol; vTile = iSt.z;',
+        'attribute vec4 iPos; attribute vec4 iCol; attribute vec4 iSt; attribute vec2 iFl; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt; varying vec4 vTurn; varying float vHot; varying float vTile; uniform float uPix;',
+        'void main(){ vUv = (uv * 0.94 + 0.03 + vec2(mod(iSt.z, 2.0), floor(iSt.z * 0.5))) * vec2(0.5, 1.0 / 3.0); vCol = iCol; vTile = iSt.z + (iSt.z < 0.5 && iPos.w > 1.0 ? 0.5 : 0.0);',   // (.5: a glow metres wide)
         '  vec4 mv = viewMatrix * vec4(iPos.xyz, 1.0);',
-        '  float c = cos(iSt.x), s = sin(iSt.x); vec2 p = position.xy; p.y *= iSt.y; p = vec2(c*p.x - s*p.y, s*p.x + c*p.y);',
-        '  mv.xy += p * iPos.w; vAt = mv.xyz * mat3(viewMatrix); vTurn = vec4(c, s, iSt.w, (vAt.y + cameraPosition.y - iFl.x) / max(0.02, min(0.7, iPos.w * 0.3))); vHot = iFl.y;',
+        '  float c = cos(iSt.x), s = sin(iSt.x); vec2 p = position.xy * vec2(1.0, iSt.y) * iPos.w;',
+        additive ? '  float w = max(iPos.w, -mv.z * uPix * 2.2); if (w > iPos.w) { p = position.xy * max(vec2(w), vec2(1.0, iSt.y) * iPos.w); vCol.a *= max(0.4, iPos.w / w); }' : '',   // (a spark never falls between the pixels)
+        '  mv.xy += vec2(c*p.x - s*p.y, s*p.x + c*p.y); vAt = mv.xyz * mat3(viewMatrix); vTurn = vec4(c, s, iSt.w, (vAt.y + cameraPosition.y - iFl.x) / max(0.02, min(0.7, iPos.w * 0.3))); vHot = iFl.y;',
         '  gl_Position = projectionMatrix * mv; }'
       ].join('\n'),
       fragmentShader: [
         'uniform sampler2D tMap; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt; varying vec4 vTurn; varying float vHot; varying float vTile;', RP.Sky.HAZE_GLSL,
         'uniform vec3 uSunV, uSun, uSky, uGnd;',
         'void main(){ vec4 t = texture2D(tMap, vUv); float a = t.a * vCol.a * clamp(vTurn.w, 0.0, 1.0); if (a < 0.004) discard;',
-        '  float f = hazeOver(vAt);',
-        (additive ? (R.q.post ? '  gl_FragColor = vec4(vCol.rgb * a * (1.0 - f), 0.0); if (vTile > 3.5) gl_FragColor *= vec4(mix(vec3(0.38, 0.19, 0.08), vec3(0.62, 0.46, 0.34), smoothstep(0.55, 1.0, a)), 1.0), gl_FragColor.a = a * 0.72;' : '  a *= 1.0 - f; gl_FragColor = vec4(vCol.rgb * (vTile > 3.5 ? mix(vec3(0.34, 0.15, 0.04), vec3(0.42, 0.55, 0.8), smoothstep(0.55, 1.0, a)) : vec3(0.4)), 1.0);') : [
+        '  float f = hazeOver(vAt);', additive ? '  if (vTile > 0.3 && vTile < 0.7) a *= t.a * t.a;' : '',   // (all core and no rim, or it is a dome)
+        (additive ? (R.q.post ? '  gl_FragColor = vec4(vCol.rgb * a * (1.0 - f), 0.0); if (vTile > 3.5) gl_FragColor *= vec4(mix(vec3(0.38, 0.19, 0.08), vec3(0.62, 0.46, 0.34), smoothstep(0.55, 1.0, a)), 1.0), gl_FragColor.a = a * 0.72;' : '  a *= 1.0 - f; if (vTile > 3.5) gl_FragColor = vec4(vCol.rgb * mix(vec3(0.34, 0.15, 0.04), vec3(0.42, 0.55, 0.8), smoothstep(0.55, 1.0, a)), 1.0); else { vec3 e = vCol.rgb * 0.36; ' + SHINE + ' }') : [
           // lit like a cloud: which way each part of the puff faces, the sky above it and the ground below; the sun wraps
           // round it, and shines through where it is thin when it stands between the camera and the sun
           '  vec2 q = t.rg * 2.0 - 1.0; q = vec2(vTurn.x*q.x - vTurn.y*q.y, vTurn.y*q.x + vTurn.x*q.y); vec3 n = vec3(q, sqrt(max(0.0, 1.0 - dot(q, q))));',
           '  float up = dot(n, viewMatrix[1].xyz), sn = dot(n, uSunV), thr = max(0.0, dot(normalize(vAt), uSunV * mat3(viewMatrix)));',
           '  vec3 L = mix(uGnd, uSky, 0.5 + 0.5 * up) + uSun * vTurn.z * (0.16 + 0.72 * max(0.0, sn * 0.62 + 0.38) + 0.5 * pow(thr, 9.0) * (1.0 - 0.75 * t.a));',
           // fire is smoke that is still burning: it cools from the outside in, yellow to orange to a dull red in the folds
-          '  float h = clamp(vHot * 1.5 - (t.b - 0.5) * 1.15, 0.0, 1.0) * step(0.001, vHot); vec3 glow = vec3(5.4, 3.1, 1.4) * ' + (R.q.post ? 'vec3(pow(h, 1.35), pow(h, 3.2), pow(h, 6.0));' : 'vec3(pow(h, 1.35) * 0.36, h * h * 0.25, pow(h, 4.4) * 0.2);'),
+          '  float h = clamp(vHot * 1.5 - (t.b - 0.5) * 1.15, 0.0, 1.0) * step(0.001, vHot); vec3 glow = vec3(5.4, 3.1, 1.4) * ' + (R.q.post ? 'vec3(pow(h, 1.35), pow(h, 3.2), pow(h, 6.0));' : '(vec3(pow(h, 1.35) * 0.36, h * h * 0.25, pow(h, 4.4) * 0.2) + pow(h, 8.0) * 0.28);'),
           '  gl_FragColor = vec4(mix(vCol.rgb * L * t.b + glow, hazeAt(normalize(vAt)), f), a);'].join('\n')),
-        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', additive && !R.q.post ? '  gl_FragColor = vec4(gl_FragColor.rgb, 1.0) * a;' : '',
+        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', additive && !R.q.post ? THIN : '',
         '}'
       ].join('\n')
     });
@@ -192,7 +196,7 @@
     g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     g.setAttribute('iA', new T.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new T.InstancedBufferAttribute(B, 4)); g.instanceCount = 0;   // tail and how bright; head and whose (0 theirs, 1 yours)
     var m = new T.Mesh(g, new T.ShaderMaterial({
-      uniforms: { uPix: { value: 0.001 } }, transparent: true, depthWrite: false, side: T.DoubleSide,
+      uniforms: { uPix: PIX }, transparent: true, depthWrite: false, side: T.DoubleSide,
       blending: R.q.post ? T.AdditiveBlending : T.CustomBlending, blendSrc: R.q.post ? T.SrcAlphaFactor : T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
       vertexShader: [
         'attribute vec4 iA; attribute vec4 iB; uniform float uPix; varying vec3 vP; varying vec3 vC;',
@@ -205,8 +209,8 @@
       fragmentShader: [
         'varying vec3 vP; varying vec3 vC;',
         'void main(){ float a = 1.0 - vP.x * vP.x; a *= vP.y * vP.y * smoothstep(1.0, 0.96, vP.y) * vP.z; if (a < 0.004) discard;',
-        '  gl_FragColor = ' + (R.q.post ? 'vec4(vC, a);' : 'vec4(vC * 0.6, 1.0);'),
-        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', R.q.post ? '}' : '  gl_FragColor = vec4(gl_FragColor.rgb, 1.0) * a; }'].join('\n')
+        R.q.post ? '  gl_FragColor = vec4(vC, a);' : '  vec3 e = vC * 0.95; ' + SHINE,
+        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', R.q.post ? '}' : THIN + ' }'].join('\n')
     }));
     m.frustumCulled = false; m.renderOrder = 6; R.scene.add(m); F.streaks = { g: g, A: A, B: B, mesh: m }; F.tracers = [];
   }
@@ -218,8 +222,8 @@
       S.A[a] = t.x + t.dx * u; S.A[a + 1] = t.y + t.dy * u; S.A[a + 2] = t.z + t.dz * u; S.A[a + 3] = t.k;
       S.B[a] = t.x + t.dx * h; S.B[a + 1] = t.y + t.dy * h; S.B[a + 2] = t.z + t.dz * h; S.B[a + 3] = t.own;
     }
+    PIX.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / M.clamp(R.renderer.domElement.height, 420, 900);   // (a small picture needs a wider one: on a phone it was thinner than a dot)
     L.length = k; S.g.instanceCount = k; S.mesh.visible = k > 0; if (!k) return;
-    S.mesh.material.uniforms.uPix.value = 2 * Math.tan(R.camera.fov * Math.PI / 360) / M.clamp(R.renderer.domElement.height, 420, 900);   // (a small picture needs a wider one: on a phone it was thinner than a dot)
     S.g.attributes.iA.needsUpdate = S.g.attributes.iB.needsUpdate = true;
   }
 
