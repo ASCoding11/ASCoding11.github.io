@@ -20,7 +20,7 @@
   // ------------------------------------------------------------------ the Haughwout Building (1857): a Venetian palace in iron, with a clock
   var HA = [902.5, 4064.3, 927.5, 4066.1, 927.1, 4071.8, 933.3, 4072.3, 932.5, 4084, 901.1, 4084.5], haw = [{ a: [902.5, 4064.3], b: [901.1, 4084.5], n: 9 }, { a: [901.1, 4084.5], b: [932.5, 4084], n: 14 }];
   haw.forEach(function (o) { o.H = 23.4; o.h = 1.9; o.st = 5; o.g = 4.7; o.t = 'v'; o.c = 'cream'; o.e = 0.5; });
-  V.GRAND = haw.slice();   // fronts with a building of their own whose street floors have shops too (shopfront.js puts them in)
+  V.GRAND = (V.GRAND || []).concat(haw);   // fronts with a building of their own whose street floors have shops too (shopfront.js puts them in)
   L.add('haughwout', { local: true, x: 916, z: 4075, near: 170, cut: V.cut(916, 4075),
     shell: function (k) { var P = L.wound(HA), f = [V.facing(P, 896, 4074), V.facing(P, 916, 4092)]; V.body(k, P, 23.4, { fronts: f, par: 0.2, top: [[924, 4075, 5, 4, 2.6, -0.07]] }); haw.forEach(function (o) { V.iron(k, o, false); }); },
     detail: [function (k) { V.iron(k, haw[0], true); V.clock(k, 10.05, 8.2, 0.78, 0.42, { rim: 'icreamP' }); }, function (k) { V.iron(k, haw[1], true); V.escape(k, 26.9, 3.6, [5, 9.1, 13.3, 17.5], { s: 'icreamP' }); }]

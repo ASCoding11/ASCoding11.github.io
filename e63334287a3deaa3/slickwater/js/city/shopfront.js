@@ -172,18 +172,22 @@
     r.initTexture(t); var one = function (i) { return fetch('assets/tex/signs' + i + (low ? '.low' : '') + '.webp?v=' + VERSION).then(function (q) { if (!q.ok) throw new Error('signs' + i); return q.blob(); }).then(function (B) {   // decoded in the background, an eighth at a time
       return S8.reduce(function (p, k) { return p.then(function () { return createImageBitmap(B, 0, k * h, N, h, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }).then(function (m) { up(i, k, m); m.close(); return rest(); }); }, Promise.resolve()).catch(function () { return slow(i, B); });
     }); };
-    return [0, 1, 2, 3, 4, 5].reduce(function (p, i) { return p.then(function () { return one(i); }); }, Promise.resolve()).then(function () { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tSigns.value = t; });
+    return function (i) { return one(i).then(function () { r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tSigns.value = t; }); };   // (a sheet that isn't there yet is empty: plain boards)
   }
   function bytes(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); if (typeof DecompressionStream === 'function') return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'js/city/inflate.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); }).then(function () { return r.arrayBuffer(); }).then(function (b) { return self.inflateGzip(new Uint8Array(b)).buffer; }); }); }
   S.data = function () { return bytes('assets/city/shops.bin?v=' + VERSION).then(read).catch(function (e) { console.warn('shops', e); }); };   // which shops there are: before the first tile
-  S.load = function () { return sheets().catch(function (e) { console.warn('signs', e); }).then(goods).catch(function (e) { console.warn('windows', e); }); };   // the lettering: can come after the title (plain boards until then)
+  // the lettering and the goods: after the title, plain boards until then. Each sheet is a job of its own, so that other parts' pictures come in between
+  S.load = function () {
+    var put = sheets(), one = function (i) { return function () { return put(i).catch(function (e) { console.warn('signs' + i, e); }); }; };
+    for (var i = 1; i < 6; i++) RP.sys.later('signs' + i, one(i), 5 + i); RP.sys.later('goods', function () { return goods().catch(function (e) { console.warn('windows', e); }); }, 11); return one(0)();
+  };
 
   // SoHo's iron fronts are built by hand (V.IRON, villages.js) and their plain buildings left out of the tiles, but which shops they have is in shops.bin all the
   // same. Each becomes a front of its tile again, without walls (wall: -1) and with `iron`: { n bays, e: the width of the end piers, d: which bays have doors, c: its paint }.
   var irons = null;
   function hand(t, D) {
     var V = RP.Villages; if (!V || !V.IRON) return;
-    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g, e: o.e }); }); }
+    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g || 5, e: o.e || 0.42 }); }); }
     irons.forEach(function (h) {
       var mx = (h.x + h.x1) / 2 - t.x0 - 128, mz = (h.z + h.z1) / 2 - t.z0 - 128, L = Math.hypot(h.x1 - h.x, h.z1 - h.z), f = null, best = 3; if (Math.abs(mx) > 150 || Math.abs(mz) > 150) return;
       D.f.forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } }); if (!f) return;
