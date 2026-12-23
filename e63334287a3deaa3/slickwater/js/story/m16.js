@@ -22,7 +22,9 @@
   }
   var DO = { up: function (v) { mem().up = v; }, why: function (v) { mem().why = v; }, down: function (v) { mem().down = v; }, noise: function (n) { K.now.slips = (K.now.slips || 0) + +n; } };
   function street(f, r) { return K.spot('tower.x', H, f, r); }
-  function squad(mm, pre, n, f0) { for (var i = 0; i < n; i++) K.rouse(K.guard(mm, pre + i, street(f0 + (i % 4) * 2.6, 5 + (i >> 2) * 2 + i % 2), { type: i % 3 === 2 ? 'enforcer' : 'sentry' })); }
+  // a delivery van left across the sidewalk between you and them, and a health box behind it
+  function shelter(mm, f, r) { var at = Object.assign(street(f, r), { yaw: K.curb(H).yaw + Math.PI / 2 }), v = K.car(mm, 'shelter', 'van', at, '#c9c4b6'); if (v) { v.tough = 1; K.put(v, at); K.halt(v); } K.heal(mm, 'box' + f, street(f - 4, r + 2)); }
+  function squad(mm, pre, n, f0) { n = Math.max(3, n - K.tries()); for (var i = 0; i < n; i++) K.rouse(K.guard(mm, pre + i, street(f0 + (i % 4) * 2.6, 5 + (i >> 2) * 2 + i % 2), { type: i % 3 === 2 ? 'enforcer' : 'sentry' })); }
   function creep(m, to, dt, v) { var dx = to.x - m.pos.x, dz = to.z - m.pos.z, r = Math.hypot(dx, dz); m.yaw = Math.atan2(dx, dz); if (r > 1.1) { m.pace = v; if (RP.AI.stepCivs) { m.wait = 9; m.path = [{ x: to.x - dx / r, z: to.z - dz / r }]; m.pathI = 0; m.stuckT = 0; } else { m.pos.x += dx / r * v * dt; m.pos.z += dz / r * v * dt; } } else m.path = null; return r; }
   function along() { return K.river().s; }
 
@@ -73,7 +75,7 @@
           if (mm.turns < 8 || mm.goalH - mm.h > 0.1 || !mm.said.out1) return false; K.meter(null); return true;
         } },
       { id: 'upfront', plan: 'upfront', text: 'Get to the elevator', at: function () { return street(8, 9); }, checkpoint: true,
-        enter: function (mm) { out(mm); K.lock(false); K.be('jonah', street(-14, 6)); K.person(mm, 'mara', street(-15, 7)); squad(mm, 'g', 7 - (mm.m.why === 'block' ? 2 : 1) - (mm.m.kit.kitup ? 2 : 0), 3); K.both(mm, true); K.say(mm, 'front1'); K.use(mm, 'lift', street(8, 9), 'Call the elevator', 1.2, function () { mm.called = true; K.say(mm, 'front2'); }, function () { return K.up(mm, 'g') === 0; }); },
+        enter: function (mm) { out(mm); K.lock(false); K.be('jonah', street(-14, 6)); K.person(mm, 'mara', street(-15, 7)); shelter(mm, -10.5, 6.5); squad(mm, 'g', 7 - (mm.m.why === 'block' ? 2 : 1) - (mm.m.kit.kitup ? 2 : 0), 3); K.both(mm, true); K.say(mm, 'front1'); K.use(mm, 'lift', street(8, 9), 'Call the elevator', 1.2, function () { mm.called = true; K.say(mm, 'front2'); }, function () { return K.up(mm, 'g') === 0; }); },
         check: function (mm, dt) { K.along(mm, K.who() === 'jonah' ? 'mara' : 'jonah', dt, 3); if (!mm.said.front2) return false; K.both(mm, false); return true; } },
 
       // ---------------------------------------------------------------- the top
@@ -138,7 +140,7 @@
           if (!mm.in || !mm.said.shaft1) return false; mm.fall += dt / (mm.m.kit.kitdown ? 7 : 5); if (mm.fall >= 1) { mm.jolt++; mm.fall = 0.1; K.bark('brakelate'); RP.emit('rumble', true); } mm.h -= dt * (0.6 + mm.fall * 5.5); K.meter(RP.t('Floor {n}', { n: Math.max(1, Math.floor(mm.h)) }), mm.fall, mm.fall > 0.62); if (mm.h < 32) K.once(mm, 'shaft2'); if (mm.h > 1) return false; K.meter(null); return true;
         } },
       { id: 'dnfront', plan: 'dnfront', text: 'Out through the lobby', at: function () { return K.curb(H); }, checkpoint: true,
-        enter: function (mm) { out(mm); mm.in = false; K.fade(function () { A.show('white', false); RP.emit('music', 'chase'); K.be('jonah', street(-22, 9)); K.person(mm, 'mara', street(-23, 8)); K.both(mm, true); squad(mm, 'g', 9 - (mm.m.kit.kitdown ? 3 : 0), -12); K.say(mm, 'lobby1'); mm.in = true; }); },
+        enter: function (mm) { out(mm); mm.in = false; K.fade(function () { A.show('white', false); RP.emit('music', 'chase'); K.be('jonah', street(-22, 9)); K.person(mm, 'mara', street(-23, 8)); K.both(mm, true); shelter(mm, -18, 8.5); squad(mm, 'g', 9 - (mm.m.kit.kitdown ? 3 : 0), -12); K.say(mm, 'lobby1'); mm.in = true; }); },
         check: function (mm, dt) { if (!mm.in) return false; K.along(mm, K.who() === 'jonah' ? 'mara' : 'jonah', dt, 3); if (!mm.said.lobby1 || K.up(mm, 'g') > 1 || !K.near(K.curb(H), 14)) return false; K.both(mm, false); return true; } },
 
       // ---------------------------------------------------------------- after

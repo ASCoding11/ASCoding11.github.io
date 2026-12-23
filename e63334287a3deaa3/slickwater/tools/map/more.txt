@@ -690,7 +690,7 @@ l:vanderbiltPlaza|p|2|Vanderbilt Plaza|Plaza Vanderbilt|A street that lost its c
 l:sniffenCourt|h|1|Sniffen Court|Patio Sniffen|Ten stables round a lane. You can look in, but the gate stays shut.|Diez establos en un callejón. Puedes mirar, pero la reja no se abre.|1864|
 l:mewsGate|h|1|Washington Mews||Horses lived here once. Now it is professors.|Antes vivían caballos. Ahora, profesores.||
 l:alleyN0|h|2|MacDougal Alley|Callejón MacDougal|Stables that sculptors moved into, for the big doors.|Establos a los que se mudaron escultores, por los portones.||
-l:armenianCathedral|c|1|St Vartan Cathedral|Catedral de San Vartán|A gold dome, sharp as a pencil, in the Armenian way.|Una cúpula dorada, afilada como lápiz, al modo armenio.|1968|Steinmann, Cain & White
+l:armenianCathedral|c|1|St Vartan Cathedral|Catedral de San Vartán|A gold dome, sharp as a pencil, in the Armenian way.|Una cúpula dorada, afilada como lápiz, al modo armenio.|1968|
 l:epiphany|c|3|Church of the Epiphany|Iglesia de la Epifanía|||1967|Belfatto & Pavarini
 l:guardianAngel|c|2|Guardian Angel|Ángel de la Guarda|The dockers' church, striped like a church in Sicily.|La iglesia de los estibadores, a rayas como una siciliana.|1930|John Van Pelt
 l:francisXavier|c|2|St Francis Xavier|San Francisco Javier|||1882|Patrick C. Keely
@@ -779,7 +779,7 @@ l:third605|w|3|605 Third Avenue|Tercera Avenida 605|||1963|Emery Roth & Sons
 l:madison515|w|3|515 Madison Avenue|Avenida Madison 515|An early television mast still stands on the roof.|En el techo sigue una antena de los inicios de la televisión.|1931|J. E. R. Carpenter
 l:third622|w|3|622 Third Avenue|Tercera Avenida 622||||
 l:park515|h|2|515 Park Avenue|Park Avenue 515|||2000|Frank Williams
-l:e55_65|w|3|65 East 55th Street|65 de la calle 55 Este|||1986|Edward Larrabee Barnes
+l:e55_65|w|3|65 East 55th Street|65 de la calle 55 Este|||1986|Helmut Jahn
 l:madison330|w|3|330 Madison Avenue|Avenida Madison 330|||1965|Kahn & Jacobs
 l:park399|w|2|399 Park Avenue|Park Avenue 399|||1961|Carson, Lundin & Shaw
 l:third633|w|3|633 Third Avenue|Tercera Avenida 633||||
