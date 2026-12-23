@@ -3,12 +3,20 @@
 // One part a mission: stands at its start, its goals and beside its guards, looks round in twelve directions through the game's own camera and
 // counts. Cars and people come and go, so the limits leave them some room. crowns: every plant and rock in the picture is drawn exactly once;
 // whole: nothing in the picture is left out.
+// Every run looks at the same picture: who is on the street, their clothes, the cars and where they are come from Math.random, so it runs from a
+// fixed seed here (SEED=2 node ... for another); the late people are waited for; and the game's clock for "enough work for this frame"
+// stands still, so ground that a slow machine puts off to the next frame is there too.
 const { ok, page, run } = require('./lib'), CALLS = 150, TRIS = 310000, OVER = 0.12;
+const SEED = +process.env.SEED || 1;
+const same = async b => {
+  const p = await page(b); await p.waitForFunction('window.__late', null, { timeout: 180000 });
+  await p.evaluate(seed => { Math.random = RP.M.rng(seed); window.realNow = performance.now.bind(performance); performance.now = () => 0; }, SEED); return p;
+};
 const look = id => async b => {
-  const p = await page(b), r = await p.evaluate(id => {
+  const p = await same(b), r = await p.evaluate(id => {
     const t = __RP__, G = RP.G, out = [], pts = [], S = RP.R.stats; t.start(id); RP._noDraw = true; t.step(40); RP.AI.step = () => {}; RP.Alert.step = () => {}; const P = G.player; P.hp = 1e9;
     pts.push([P.pos.x, P.pos.y, P.pos.z]); RP.missions.list[id].steps.forEach(s => { if (s.at) pts.push([s.at.x, s.at.y || RP.W.terrainH(s.at.x, s.at.z), s.at.z]); }); G.guards.forEach(g => pts.push([g.pos.x + 1.5, g.pos.y, g.pos.z]));
-    for (const q of pts) for (let a = 0; a < 12; a++) { const put = () => { P.pos.set(q[0], q[1], q[2]); RP.Cam.yaw = a * Math.PI / 6; RP.Cam.pitch = 0; }; put(); RP._noDraw = true; t.step(3); put(); RP._noDraw = false; const t0 = performance.now(); t.step(1); RP.R.renderer.getContext().readPixels(0, 0, 1, 1, 6408, 5121, new Uint8Array(4)); out.push([S.calls, S.tris, performance.now() - t0, q.map(Math.round).join() + ' at ' + a * 30]); }
+    for (const q of pts) for (let a = 0; a < 12; a++) { const put = () => { P.pos.set(q[0], q[1], q[2]); RP.Cam.yaw = a * Math.PI / 6; RP.Cam.pitch = 0; }; put(); RP._noDraw = true; t.step(3); put(); RP._noDraw = false; const t0 = realNow(); t.step(1); RP.R.renderer.getContext().readPixels(0, 0, 1, 1, 6408, 5121, new Uint8Array(4)); out.push([S.calls, S.tris, realNow() - t0, q.map(Math.round).join() + ' at ' + a * 30]); }
     const top = k => out.reduce((m, o) => o[k] > m[k] ? o : m), med = k => out.map(o => o[k]).sort((a, b) => a - b)[out.length >> 1]; return { n: out.length, calls: top(0), tris: top(1), over: out.filter(o => o[0] > 115 || o[1] > 285000).length, ms: med(2), mid: med(1) };
   }, id);
   console.log(id + ': ' + r.n + ' views, most calls ' + r.calls[0] + ', most triangles ' + r.tris[1] + ' (middle ' + r.mid + '), over the budget ' + r.over + ', middle frame ' + r.ms.toFixed(1) + ' ms here');
@@ -18,7 +26,7 @@ run({
   villa: look('villa'), piazza: look('piazza'), chase: look('chase'), free: look('free'),
   // every plant and scanned rock in the picture is drawn, once, and the near ones in their finer shapes (flora.js)
   async crowns(b) {
-    const p = await page(b), r = await p.evaluate(() => {
+    const p = await same(b), r = await p.evaluate(() => {
       const t = __RP__, G = RP.G, cam = RP.R.camera, F = RP.Flora, bad = [], fr = new THREE.Frustum(), pm = new THREE.Matrix4(), s = new THREE.Sphere(); let seen = 0, near = 0; t.start('free'); RP._noDraw = true; RP.AI.step = () => {};
       for (const [x, z] of [[-146, -4], [0, 16], [640, -16], [644, -30], [630, -60], [1458, -56], [700, -10], [-133, 18], [880, 16]]) for (const a of [0, 2.1, 4.2]) {
         G.player.pos.set(x, RP.W.ground(x, z, 200).y, z); RP.Cam.yaw = a; RP.Cam.pitch = 0; t.step(4); F.stream(cam); fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -37,7 +45,7 @@ run({
   },
   // Low draws its scenery in pieces, only those in the picture (B.low in build.js): the same view with nothing left out must look the same
   async whole(b) {
-    const p = await page(b), r = await p.evaluate(() => {
+    const p = await same(b), r = await p.evaluate(() => {
       const t = __RP__, P0 = RP.map.driveLine, cam = RP.R.camera, FP = THREE.Frustum.prototype, cut = FP.intersectsBox, rnd = RP.M.rng(11), gl = RP.R.renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, bad = []; t.start('free'); RP._noDraw = true; t.step(20); RP.AI.step = () => {}; const P = RP.G.player; P.hp = 1e9;
       const draw = () => { RP.B.stream(cam); RP.R.draw(0); const a = new Uint8Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, a); return a; };
       for (let i = 0; i < 30; i++) {

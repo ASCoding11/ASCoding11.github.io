@@ -14,3 +14,4 @@
 - `radio.py assets/sound songs [name ...]`, `talk [station ...]` or `score` makes the files. Runs for different names can go side by side.
 - `cut.py average(x)` is loudness as broadcasters measure it (checked against ffmpeg); `loud(x)` is the loudest tenth of a second, for shots and steps. Songs are at about -16.5, speech -19 in one ear.
 - A new station: songs in `songs.py`, words in `words.py`, one entry in `STATIONS` in `js/radio.js`. Check with `node tests/play.js tests/radio.js`.
+- `street.py assets/sound` makes the `voices` pack: guards, the City Patrol, passers-by, drivers, the patrol's radio. In the game: `RP.Audio.say('police.stop', { pos, who, sub: 'Officer' })`. Spanish subtitles: `js/es/sound.js`.

@@ -18,21 +18,21 @@
  *   P.frame(camera)                          once a frame: lists what is in view and which level it shows
  *
  * Two levels overlap for a stretch round each line and dissolve into each other, so nothing jumps. Far trees are pictures of
- * themselves (P.bake, P.farPut): one quad each, from sixteen sides, lit by the sun like the real ones.
+ * themselves (tools/streets/far.js, P.farPut): one quad each, from sixteen sides, lit by the sun like the real ones.
  */
 (function () {
   'use strict';
-  var T = THREE, P = RP.Pool = {}, TAU = Math.PI * 2, DIR = 'assets/streets/', VERSION = 2;
+  var T = THREE, P = RP.Pool = {}, TAU = Math.PI * 2, DIR = 'assets/streets/', VERSION = 6, OFF = typeof document === 'undefined';   // OFF: we are in the worker (grow.js), which has no page and no graphics card
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   // ------------------------------------------------------------------ pictures: one array, a layer each
   // 0 to 15 leaves (tools/streets/leaves.py), then the surfaces (surf.py), then what props.js prints itself (P.print)
   P.LAYER = { plane: 0, locust: 1, pear: 2, oak: 3, ginkgo: 4, cherry: 5, elm: 6, box: 7, ivy: 8, umbel: 9, grass: 10, straw: 11, fern: 12, yew: 13, herb: 14, blossom: 15,
     bplane: 16, bfurrow: 17, bsmooth: 18, bgrey: 19, paint: 20, film: 21, boards: 22, print: 23, ads: 24, ads2: 25, ads3: 26, ads4: 27, print2: 28, spare: 29, names: 30 };   // ads: eight posters over four layers, a thing's slot says which; names: P.word
-  var NL = 30, SURF = 7;
+  var NL = 30, SURF = 7, CELL = 96;
   P.SCAN = 40;   // layer 40 + n: surface n of RP.Scans (concrete, setts, dirt ...); hard pool only
   P.MEAN = [];   // the average colour of each surface, by which it is divided
-  [[0.42, 0.3976, 0.2983], [0.3261, 0.2956, 0.2383], [0.42, 0.3373, 0.2774], [0.42, 0.3203, 0.2458], [0.42, 0.42, 0.42], [0.42, 0.42, 0.42], [0.42, 0.4038, 0.3837]].forEach(function (m, i) { P.MEAN[16 + i] = m; });
+  [[0.42, 0.4013, 0.2999], [0.3261, 0.2956, 0.2383], [0.42, 0.3373, 0.2774], [0.42, 0.3203, 0.2458], [0.42, 0.42, 0.42], [0.42, 0.42, 0.42], [0.42, 0.4038, 0.3837]].forEach(function (m, i) { P.MEAN[16 + i] = m; });
   P.uA = { value: null }; P.uB = { value: null };
   function make(N, fmt, srgb) {
     var t = new T.DataArrayTexture(null, N, N, NL); t.format = fmt; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter;
@@ -41,30 +41,71 @@
   function withTex(t, fn) { var r = RP.R.renderer, gl = r.getContext(); r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); fn(gl); r.state.unbindTexture(); }
   function put(t, layer, N, px, two) { withTex(t, function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, N, N, 1, two ? gl.RG : gl.RGBA, gl.UNSIGNED_BYTE, px); }); }
   function mips(t) { withTex(t, function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); }
-  function picture(u) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(u)); }; im.src = u + '?v=' + VERSION; }); }
+  function canvas(n) { if (OFF) return new OffscreenCanvas(n, n); var c = document.createElement('canvas'); c.width = c.height = n; return c; }
+  function picture(u) {
+    u += '?v=' + VERSION; if (OFF) return fetch(P.base + DIR + u).then(function (q) { if (!q.ok) throw new Error(u); return q.blob(); }).then(function (b) { return createImageBitmap(b); });
+    return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(u)); }; im.src = DIR + u; });
+  }
   var cv, cx, PN;
+  function size(low) { P.low = low; PN = P.size = low ? 256 : 512; cv = canvas(PN); cx = cv.getContext('2d', { willReadFrequently: true }); }
   function cellOf(im, x, y, n) { cx.setTransform(1, 0, 0, -1, 0, PN); cx.clearRect(0, 0, PN, PN); cx.drawImage(im, x, y, n, n, 0, 0, PN, PN); return cx.getImageData(0, 0, PN, PN).data; }   // (upside down: v runs up)
-  P.load = function () {
-    var low = RP.R.qname === 'low', N = PN = P.size = low ? 256 : 512; P.low = low; cv = document.createElement('canvas'); cv.width = cv.height = N; cx = cv.getContext('2d', { willReadFrequently: true });
-    P.uA.value = make(N, T.RGBAFormat, true); if (!low) P.uB.value = make(N, T.RGFormat, false);
-    return Promise.all([picture(DIR + (low ? 'leaves.low.webp' : 'leaves.2048.webp')), picture(DIR + (low ? 'surf.low.webp' : 'surf.512.webp'))]).then(function (I) {
-      var W = N * 4, i, k, px = new Uint8Array(N * N * 4), rg = new Uint8Array(N * N * 2);
+  // The picture files, taken apart: out('A', layer, pixels) for colour, out('B', layer, pixels) for relief, and the far trees'
+  // out('far', { w, h, c: [level, ...], n: [level, ...] }). Runs in the worker; in the page only where a worker can't
+  P.pictures = function (low, out) {
+    if (!cx || P.low !== low) size(low); var N = PN;
+    return Promise.all([picture(low ? 'leaves.low.webp' : 'leaves.2048.webp').then(function (I) {
+      var W = N * 4, i, k, px, rg, col;
       for (i = 0; i < 16; i++) {
-        var x = i % 4 * N, y = Math.floor(i / 4) * N, cut = cellOf(I[0], x, y, N), col;
-        if (!low) { col = cellOf(I[0], x, y + W, N); for (k = 0; k < N * N; k++) { rg[k * 2] = col[k * 4]; rg[k * 2 + 1] = col[k * 4 + 1]; } put(P.uB.value, i, N, rg, true); }
-        col = cellOf(I[0], x, y + W * (low ? 1 : 2), N); for (k = 0; k < N * N; k++) { px[k * 4] = col[k * 4]; px[k * 4 + 1] = col[k * 4 + 1]; px[k * 4 + 2] = col[k * 4 + 2]; px[k * 4 + 3] = cut[k * 4]; } put(P.uA.value, i, N, px);
+        var x = i % 4 * N, y = Math.floor(i / 4) * N, cut = cellOf(I, x, y, N); px = new Uint8Array(N * N * 4);
+        if (!low) { col = cellOf(I, x, y + W, N); rg = new Uint8Array(N * N * 2); for (k = 0; k < N * N; k++) { rg[k * 2] = col[k * 4]; rg[k * 2 + 1] = col[k * 4 + 1]; } out('B', i, rg); }
+        col = cellOf(I, x, y + W * (low ? 1 : 2), N); for (k = 0; k < N * N; k++) { px[k * 4] = col[k * 4]; px[k * 4 + 1] = col[k * 4 + 1]; px[k * 4 + 2] = col[k * 4 + 2]; px[k * 4 + 3] = cut[k * 4]; } out('A', i, px);
       }
-      for (i = 0; i < SURF; i++) {
-        put(P.uA.value, 16 + i, N, new Uint8Array(cellOf(I[1], i * N, 0, N).buffer));
-        if (!low) { col = cellOf(I[1], i * N, N, N); for (k = 0; k < N * N; k++) { rg[k * 2] = col[k * 4]; rg[k * 2 + 1] = col[k * 4 + 1]; } put(P.uB.value, 16 + i, N, rg, true); }
+    }), picture(low ? 'surf.low.webp' : 'surf.512.webp').then(function (I) {
+      for (var i = 0; i < SURF; i++) {
+        out('A', 16 + i, new Uint8Array(cellOf(I, i * N, 0, N).buffer)); if (low) continue;
+        var col = cellOf(I, i * N, N, N), rg = new Uint8Array(N * N * 2); for (var k = 0; k < N * N; k++) { rg[k * 2] = col[k * 4]; rg[k * 2 + 1] = col[k * 4 + 1]; } out('B', 16 + i, rg);
       }
-      if (!low) { rg.fill(128); for (i = 16 + SURF; i < NL; i++) put(P.uB.value, i, N, rg, true); }
-      mips(P.uA.value); if (!low) mips(P.uB.value);
-    });
+    }), P.noFar ? null : picture('far.webp').then(function (I) { out('far', 0, farPics(I)); })]);
+  };
+  // far.webp: colour, direction and cut-out one above the other. Smaller pictures are made cell by cell, each with as much leaf left
+  // as the full one has (a plain average would let a tree thin out, or fill in, with distance)
+  function farPics(I) {
+    var w = I.width, h = I.height / 3, c0 = canvas(w); c0.height = I.height; var x0 = c0.getContext('2d', { willReadFrequently: true }); x0.drawImage(I, 0, 0); var d = x0.getImageData(0, 0, w, h * 3).data, n = w * h, i, c = [new Uint8Array(n * 4)], nn = [new Uint8Array(d.buffer.slice(n * 4, n * 8))], m = n * 8;
+    c[0].set(d.subarray(0, n * 4)); for (i = 0; i < n; i++) c[0][i * 4 + 3] = d[m + i * 4];
+    var C = CELL, W = w, H = h, cover = [], CUT = 102;
+    for (var l = 0; l < 6; l++) {
+      if (l) { c.push(half(c[l - 1], W, H, true)); nn.push(half(nn[l - 1], W, H)); W /= 2; H /= 2; C /= 2; }
+      for (var gy = 0, q = 0; gy < H; gy += C) for (var gx = 0; gx < W; gx += C, q++) {
+        var a = c[l], hist = new Uint32Array(256), x, y; for (y = 0; y < C; y++) for (x = 0; x < C; x++) hist[a[((gy + y) * W + gx + x) * 4 + 3]]++;
+        if (!l) { var s = 0; for (i = CUT; i < 256; i++) s += hist[i]; cover[q] = s / (C * C); continue; }
+        var need = cover[q] * C * C, t = 255, sum = hist[255]; while (t > 1 && sum < need) sum += hist[--t]; var k = Math.min(3, CUT / t); if (Math.abs(k - 1) > 0.01) for (y = 0; y < C; y++) for (x = 0; x < C; x++) { i = ((gy + y) * W + gx + x) * 4 + 3; a[i] = Math.min(255, a[i] * k + 0.5); }
+      }
+    }
+    return { w: w, h: h, c: c, n: nn };
+  }
+  function half(a, w, h, cut) {   // (colours weigh as much as there is leaf in them)
+    var W = w / 2, H = h / 2, o = new Uint8Array(W * H * 4);
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) { var s = [0, 0, 0], t = 0, al = 0, e = (y * W + x) * 4; for (var k = 0; k < 4; k++) { var i = ((y * 2 + (k >> 1)) * w + x * 2 + (k & 1)) * 4, v = cut ? a[i + 3] + 1 : 1; s[0] += a[i] * v; s[1] += a[i + 1] * v; s[2] += a[i + 2] * v; t += v; al += a[i + 3]; } o[e] = s[0] / t + 0.5; o[e + 1] = s[1] / t + 0.5; o[e + 2] = s[2] / t + 0.5; o[e + 3] = cut ? al / 4 + 0.5 : 255; }
+    return o;
+  }
+  // The start: pictures and trees come from the worker, a piece at a time, while the page does other things
+  P.load = function () {
+    var low = RP.R.qname === 'low'; size(low); P.uA.value = make(PN, T.RGBAFormat, true); if (!low) P.uB.value = make(PN, T.RGFormat, false);
+    if (!low) { var rg = new Uint8Array(PN * PN * 2).fill(128); for (var i = 16 + SURF; i < NL; i++) put(P.uB.value, i, PN, rg, true); }
+    function out(k, i, px) { if (k === 'far') P.farPx = px; else put(k === 'A' ? P.uA.value : P.uB.value, i, PN, px, k === 'B'); }
+    return new Promise(function (ok, no) {
+      var w = null, grown = null; function here(e) { if (w) w.terminate(); w = null; console.warn('Streets: no worker (' + (e && e.message || e) + '), growing trees in the page'); P.pictures(low, out).then(function () { ok(null); }, no); }
+      try { if (P.noWorker) throw 'switched off'; w = new Worker('js/city/grow.js?v=' + VERSION); } catch (e) { here(e); return; }
+      w.onerror = function (e) { if (w) here(e); };
+      w.onmessage = function (e) { if (!w) return; var d = e.data; if (d.bad) return here(d.bad); if (d.models) grown = d.models; else if (d.done) { w.terminate(); w = null; P.helped = true; ok(grown); } else out(d.k, d.i, d.px); };
+      w.postMessage({ q: RP.R.qname, noFar: !!P.noFar });
+    }).then(function (g) { if (!low) mips(P.uB.value); return g; });
   };
   // P.print('ads', function (ctx, n) { ... draw on an n by n canvas ... }); P.printed() once after the last one
   P.print = function (name, fn) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, PN, PN); cx.save(); fn(cx, PN); cx.restore(); var d = cx.getImageData(0, 0, PN, PN).data, o = new Uint8Array(d.length), y; for (y = 0; y < PN; y++) o.set(d.subarray(y * PN * 4, (y + 1) * PN * 4), (PN - 1 - y) * PN * 4); put(P.uA.value, P.LAYER[name], PN, o); };
-  P.printed = function () { mips(P.uA.value); };
+  var late = []; P.later = function (fn) { late.push(fn); if (P.ready) lateNext(); };   // work that can wait: once everything is in, one piece every tenth of a second
+  function lateNext() { if (late.length) setTimeout(function () { var f = late.shift(); if (f) f(); lateNext(); }, 100); }
+  P.printed = function () { if (P.ready) mips(P.uA.value); };   // (before that, finish() does it once for everything)
 
   // ------------------------------------------------------------------ building models
   // What a corner is made of: MAT gives roughness, metalness, relief and glow (times the night, or always if negative)
@@ -94,10 +135,11 @@
   // ------------------------------------------------------------------ the pools
   var ST = 12;   // numbers an instance: x y z yaw · scale, height scale, chunk, colour · in line, out line, lean or slot, which way it leans
   function Pool(name, nq) { this.name = name; this.nq = nq; this.src = []; this.chunks = 0; this.tex = { value: null }; this.out = []; }
-  Pool.prototype.add = function (g) { var c0 = this.chunks, n = Math.ceil(g.i.length / 4 / this.nq); this.src.push([c0, g]); this.chunks += n; return { p: this, c0: c0, n: n, tris: g.i.length / 2 }; };
+  P.pack = function (g, nq) { var n = Math.ceil(g.i.length / 4 / nq), A = new Float32Array(n * nq * 32), o = 0, i; for (i = 0; i < g.i.length; i++, o += 8) pack(A, o, g.d, g.i[i] * S15); return { A: A, n: n, tris: g.i.length / 2 }; };
+  Pool.prototype.add = function (g) { if (g.A) { this.src.push([this.chunks, g]); this.chunks += g.n; return { p: this, c0: this.chunks - g.n, n: g.n, tris: g.tris }; } var c0 = this.chunks, n = Math.ceil(g.i.length / 4 / this.nq); this.src.push([c0, g]); this.chunks += n; return { p: this, c0: c0, n: n, tris: g.i.length / 2 }; };
   Pool.prototype.upload = function () {
     var W = 2048, nv = this.chunks * this.nq * 4, H = Math.max(1, Math.ceil(nv * 2 / W)), A = new Float32Array(W * H * 4), nq = this.nq;
-    this.src.forEach(function (s) { var o = s[0] * nq * 4 * 8, I = s[1].i, d = s[1].d; for (var i = 0; i < I.length; i++, o += 8) pack(A, o, d, I[i] * S15); }); this.src = [];
+    this.src.forEach(function (s) { if (s[1].A) { A.set(s[1].A, s[0] * nq * 32); return; } var o = s[0] * nq * 4 * 8, I = s[1].i, d = s[1].d; for (var i = 0; i < I.length; i++, o += 8) pack(A, o, d, I[i] * S15); }); this.src = [];
     var t = this.tex.value; if (t) t.dispose(); t = this.tex.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; RP.R.renderer.initTexture(t); t.image = { data: null, width: W, height: H }; this.verts = nv;
   };
   // a mesh that draws a list of this pool's chunks. list: { a: numbers, n }
@@ -152,18 +194,18 @@
     '  return normalize(A * (t.x * k) + B * (t.y * k) + N * sqrt(max(0.15, 1.0 - dot(t, t)))); }'].join('\n');
   P.matU = { value: null }; P.sigU = { value: 0 };
   // which lamp is lit (roads.js, R.signal and R.walk, as a shader), and the stairs down to the subway: a flat opening through which
-  // you see steps, tiled walls and the light of the station (u: metres from its middle, v: metres from the top step)
+  // you see steps, tiled walls and the light of the station (u: metres from its middle, v: metres from the top step; the corner's colour holds half its width and a quarter of its length)
   var M0 = P.MID.sigR, MS = P.MID.stair, SIG = [
     'float sigOn(int m, float slot){ if (slot < 50.0 || slot > 1000.0) return 0.0; float c = floor(slot / 100.0), k = mod(uSig - (slot - c * 100.0), 90.0); bool one = c < 1.5;',
     '  if (m == ' + M0 + ') return one ? step(48.0, k) : 1.0 - step(50.0, k) * step(k, 88.0); if (m == ' + (M0 + 1) + ') return one ? step(45.0, k) * step(k, 48.0) : step(85.0, k) * step(k, 88.0); if (m == ' + (M0 + 2) + ') return one ? step(k, 45.0) : step(50.0, k) * step(k, 85.0);',
     '  float wk = one ? step(50.0, k) * step(k, 62.0) : step(k, 27.0), fl = one ? step(62.0, k) * step(k, 85.0) : step(27.0, k) * step(k, 45.0); if (m == ' + (M0 + 3) + ') return wk; return fl > 0.5 ? step(0.5, fract(k)) : 1.0 - wk; }',
-    'vec3 stairs(vec2 uv, vec3 P, vec3 N, out vec3 glow){',
+    'vec3 stairs(vec2 uv, vec2 size, vec3 P, vec3 N, out vec3 glow){',
     '  vec3 q0 = dFdx(P), q1 = dFdy(P); vec2 s0 = dFdx(uv), s1 = dFdy(uv); float det = s0.x * s1.y - s0.y * s1.x; det = abs(det) < 1e-12 ? 1e-12 : det; vec3 U = (q0 * s1.y - q1 * s0.y) / det, V = (q1 * s0.x - q0 * s1.x) / det, E = normalize(P);',
-    '  vec3 d = vec3(dot(E, U), dot(E, V), dot(E, N)), o = vec3(uv, 0.0); d.z = min(d.z, -0.01); float hw = 0.72, best = 1e3, t; vec3 c = vec3(0.04), h;',
-    '  t = ((d.x > 0.0 ? hw : -hw) - o.x) / d.x; if (t > 0.0) { h = o + d * t; best = t; vec2 g = vec2(h.y, h.z) / vec2(0.15, 0.075); g.x += 0.5 * mod(floor(g.y), 2.0); vec2 f = abs(fract(g) - 0.5); float jt = smoothstep(0.40, 0.5, max(f.x, f.y)) * clamp(1.0 - t * 0.12, 0.0, 1.0); c = mix(vec3(0.42, 0.41, 0.37), vec3(0.17), jt * 0.7); if (abs(h.z + h.y * 0.62 + 0.25) < 0.05) c = vec3(0.03, 0.14, 0.09); }',
+    '  vec3 d = vec3(dot(E, U), dot(E, V), dot(E, N)), o = vec3(uv, 0.0); d.z = min(d.z, -0.01); float hw = size.x, best = 1e3, t; vec3 c = vec3(0.04), h;',
+    '  t = ((d.x > 0.0 ? hw : -hw) - o.x) / d.x; if (t > 0.0) { h = o + d * t; best = t; vec2 g = vec2(h.y, h.z) / vec2(0.15, 0.075); g.x += 0.5 * mod(floor(g.y), 2.0); vec2 f = abs(fract(g) - 0.5); float jt = smoothstep(0.40, 0.5, max(f.x, f.y)) * clamp(1.0 - t * 0.12, 0.0, 1.0); c = mix(vec3(0.33, 0.32, 0.285), vec3(0.13), jt * 0.7); if (abs(h.z + h.y * 0.62 + 0.25) < 0.05) c = vec3(0.03, 0.14, 0.09); }',
     '  for (int i = 0; i < 15; i++) { float v = float(i) * 0.28, z1 = -float(i + 1) * 0.175; t = (v - o.y) / d.y; if (d.y > 0.0 ? false : (t > 0.0 && t < best)) { h = o + d * t; if (h.z < z1 + 0.175 && h.z > z1) { best = t; c = vec3(0.13, 0.125, 0.115); } }',
     '    t = z1 / d.z; if (t > 0.0 && t < best) { h = o + d * t; if (h.y >= v && (h.y < v + 0.28 || i == 14)) { best = t; c = h.y < v + 0.045 ? vec3(0.42, 0.33, 0.05) : vec3(0.21, 0.205, 0.19); } } }',
-    '  if (d.y > 0.0) { t = (4.2 - o.y) / d.y; h = o + d * t; if (t < best && h.z > -0.34) { best = t; c = vec3(0.17, 0.165, 0.15); } }',
+    '  if (d.y > 0.0) { t = (size.y * 4.0 - o.y) / d.y; h = o + d * t; if (t < best && h.z > -0.34) { best = t; c = vec3(0.17, 0.165, 0.15); } }',
     '  h = o + d * best; float dk = exp(h.z * 1.15 - 0.1); if (h.y > 4.0) dk *= exp(-(h.y - 4.0) * 0.4); glow = c * vec3(1.0, 0.93, 0.78) * (0.05 + 0.30 * smoothstep(-0.6, -2.6, h.z)); return c * dk; }'].join('\n');
   // short texts, sixty-four at a time (street names, stops): P.word(slot 1 to 64, fn(ctx, 256, 64)) draws one
   P.uN = { value: null }; var ncv, ncx;
@@ -221,7 +263,7 @@
           'else if (ly > 29.5) { float w = floor(vK.z + 0.5) - 1.0; vec2 nu = (uv + vec2(mod(w, 4.0), 15.0 - floor(w / 4.0))) * vec2(0.25, 0.0625); s = texture(uSignT, nu); if (w < -0.5 || w > 63.5) s = vec4(0.012, 0.11, 0.06, 1.0); }',
           'else { if (ly > 23.5 && ly < 27.5 && vK.z < 8.5) { float w = floor(vK.z + 0.5); uv.x += 0.5 * mod(w, 2.0); ly += floor(w * 0.5); } s = texture(uPA, vec3(uv, ly)); s.rgb /= pMean(ly); float wear = ly == 20.0 ? (gM.y > 0.5 ? 0.12 : 0.4) : 1.0; if (ly == 20.0) s.rgb = mix(vec3(1.0), s.rgb, wear);', '#ifdef RELIEF', 'gT = (texture(uPB, vec3(uv, ly)).xy * 2.0 - 1.0) * gM.z * (ly == 20.0 ? wear * 0.6 : 1.0);', '#endif', '}',
           glass ? '' : 'if (ly > 22.5 && ly < 38.5) s.rgb = mix(vec3(1.0), s.rgb, s.a);',   // (prints: where nothing is drawn, the thing's own colour)
-          'diffuseColor.rgb *= vC * s.rgb; gE = diffuseColor.rgb * (gM.w > 0.0 ? gM.w * uNightK : -gM.w); int mi = int(vU.w + 0.5); if (mi >= ' + M0 + ' && mi < ' + MS + ') { float on = sigOn(mi, vK.z); gE = diffuseColor.rgb * on * 2.2; diffuseColor.rgb *= 0.10; } else if (mi == ' + MS + ') diffuseColor.rgb = stairs(vU.xy, -vViewPosition, normalize(vNormal), gE);' + (glass ? ' float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.0); diffuseColor.a = clamp(0.16 + 0.6 * fr, 0.0, 1.0);' : ''), '}'].join('\n'))
+          'diffuseColor.rgb *= vC * s.rgb; gE = diffuseColor.rgb * (gM.w > 0.0 ? gM.w * uNightK : -gM.w); int mi = int(vU.w + 0.5); if (mi >= ' + M0 + ' && mi < ' + MS + ') { float on = sigOn(mi, vK.z); gE = diffuseColor.rgb * on * 2.2; diffuseColor.rgb *= 0.10; } else if (mi == ' + MS + ') diffuseColor.rgb = stairs(vU.xy, vC.xy, -vViewPosition, normalize(vNormal), gE);' + (glass ? ' float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.0); diffuseColor.a = clamp(0.16 + 0.6 * fr, 0.0, 1.0);' : ''), '}'].join('\n'))
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gM.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gM.y;')
         .replace('#include <normal_fragment_maps>', '#ifdef RELIEF\nif (gM.z > 0.0) { gT *= min(1.0, 0.9 / max(length(gT), 1e-3)); normal = pBump(normal, gT, vU.xy, -vViewPosition); }\n#endif')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += gE;');
@@ -232,18 +274,18 @@
   // ------------------------------------------------------------------ models
   var MODELS = P.models = []; P.id = {};
   P.model = function (name, o) {
-    var m = { name: name, lv: o.levels.map(function (l) { return (Array.isArray(l) ? l : [[P.hard, l]]).map(function (e) { return e[0].add(e[1]); }); }), lines: o.lines.slice(), rad: o.rad || 1, cy: o.cy || 0, cast: o.cast == null ? Math.min(1, o.levels.length - 1) : o.cast, wide: o.wide == null ? -1 : o.wide, far: -1 };
+    var m = { name: name, lv: o.levels.map(function (l) { return (Array.isArray(l) ? l : [[P.hard, l]]).map(function (e) { return e[0].add(e[1]); }); }), lines: o.lines.slice(), rad: o.rad || 1, cy: o.cy || 0, cast: o.cast == null ? Math.min(1, o.levels.length - 1) : o.cast, wide: o.wide == null ? -1 : o.wide, far: -1, H: o.H, w: o.w, r: o.r };
     m.max = m.lines[m.lines.length - 1]; m.tris = m.lv.map(function (l) { return l.reduce(function (a, e) { return a + e.tris; }, 0); }); P.id[name] = MODELS.length; MODELS.push(m); return m;
   };
   P.ready = false;
   P.finish = function () {   // every model is in: on to the graphics card
-    if (!P.uN.value) P.word(1); var U = Object.keys(P.MAT).map(function (k) { return new T.Vector4().fromArray(P.MAT[k]); }); P.matU.value = U; var R = RP.R;
+    mips(P.uA.value); if (!P.uN.value) P.word(1); var U = Object.keys(P.MAT).map(function (k) { return new T.Vector4().fromArray(P.MAT[k]); }); P.matU.value = U; var R = RP.R;
     POOLS.forEach(function (p) {
       if (!p.chunks) return; p.upload(); if (!p.mat) p.mat = p === P.leaf ? leafMaterial() : hardMaterial(p === P.glass);
       if (p.main) return; p.main = p.mesh(p.mat); p.main.receiveShadow = R.q.shadow > 0; if (p === P.glass) p.main.renderOrder = 5; R.scene.add(p.main);
       if (R.q.shadow > 0 && p !== P.glass) { p.depth = depthMaterial(p); p.sh = p.mesh(p.mat, p.depth); p.sh.castShadow = true; p.sh.layers.set(2); R.scene.add(p.sh); if (R.q.wide && p === P.leaf) { p.wd = p.mesh(p.mat, p.depth); p.wd.castShadow = true; p.wd.layers.set(1); R.scene.add(p.wd); } }
     });
-    P.ready = true; P.dirty();
+    P.ready = true; P.dirty(); lateNext();
   };
 
   // ------------------------------------------------------------------ what stands where
@@ -325,10 +367,12 @@
 
   // ------------------------------------------------------------------ far trees: pictures of themselves
   // Each kind is photographed from eight sides at eye level and eight from above (colour and which way it faces), and stands in
-  // the distance as one quad that turns to you. The list only changes when tiles do.
-  var CELL = 96, farN = 0, farList = {}, farMesh = null, farStale = false, FS = 8; P.farU = { tFC: { value: null }, tFN: { value: null }, uLine: { value: 180 } };
-  P.bake = function (names, level) {
-    var r = RP.R.renderer, W2 = CELL * 16, H2 = CELL * names.length, opt = { depthBuffer: true, generateMipmaps: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }, A = new T.WebGLRenderTarget(W2, H2, opt), B = new T.WebGLRenderTarget(W2, H2, opt), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 200), old = r.getRenderTarget(), cc = r.getClearColor(new T.Color()), ca = r.getClearAlpha(), ac = r.autoClear;
+  // the distance as one quad that turns to you. The list only changes when tiles do. The pictures are a file (far.webp): when a
+  // tree, a leaf or a bark changes, run tools/streets/far.js, which calls P.bake; the game itself never does.
+  P.WOODS = 0.6;
+  var farN = 0, farList = {}, farMesh = null, farStale = false, FS = 8; P.farU = { tFC: { value: null }, tFN: { value: null }, uLine: { value: 180 } };
+  P.bake = function (names, level, X) {
+    var r = RP.R.renderer, CL = CELL * X, W2 = CL * 16, H2 = CL * names.length, opt = { depthBuffer: true, generateMipmaps: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }, A = new T.WebGLRenderTarget(W2, H2, opt), B = new T.WebGLRenderTarget(W2, H2, opt), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 200), old = r.getRenderTarget(), cc = r.getClearColor(new T.Color()), ca = r.getClearAlpha(), ac = r.autoClear;
     var u = {}, sh = { uniforms: u }; uniforms(sh, P.leaf); u.uMode = { value: 0 }; u.uWind = { value: 0 };
     var mat = new T.ShaderMaterial({ uniforms: u, side: T.DoubleSide, toneMapped: false, vertexShader: VERT(P.leaf.nq) + '\nvarying vec3 vN, vViewPosition; void main(){ getPart(); vN = gNw; vec4 q = modelViewMatrix * vec4(gP, 1.0); vViewPosition = -q.xyz; gl_Position = projectionMatrix * q; }',
       fragmentShader: HEAD + '\nvarying vec3 vN, vViewPosition; uniform float uMode; void main(){\n' + LEAF + '\nif (pM < 2 && lf.a < 0.35) discard; if (pM == 0) lf.rgb = mix(vec3(dot(lf.rgb, vec3(0.3, 0.6, 0.1))), lf.rgb, 0.80) * vec3(1.06, 0.95, 0.98); vec3 c = lf.rgb * vC; if (pM >= 2) c = vC * 1.0; gl_FragColor = uMode < 0.5 ? vec4(sqrt(clamp(c, 0.0, 1.0)), 1.0) : vec4(normalize(vN) * 0.5 + 0.5, 1.0); }' });
@@ -337,18 +381,17 @@
     [A, B].forEach(function (rt, mode) {
       r.setRenderTarget(rt); rt.scissorTest = false; rt.viewport.set(0, 0, W2, H2); r.clear(); u.uMode.value = mode;
       names.forEach(function (nm, row) {
-        var m = MODELS[P.id[nm]], R0 = m.rad * 1.04; m.far = row; mesh.list.n = 0; AX = AZ = 0; m.lv[level].forEach(function (e) { if (e.p === P.leaf) emit(mesh, e, [0, 0, 0, 0, 1, 1, P.WHITE, 0, 0, 0], 0, 0, 1e6); }); sent(mesh, 0, 0); cam.left = -R0; cam.right = R0; cam.top = R0; cam.bottom = -R0; cam.updateProjectionMatrix();
-        for (var i = 0; i < 16; i++) { var az = i % 8 / 8 * TAU, el = i < 8 ? 0.06 : 0.85; cam.position.set(Math.sin(az) * Math.cos(el) * 60, m.cy + Math.sin(el) * 60, Math.cos(az) * Math.cos(el) * 60); cam.lookAt(0, m.cy, 0); cam.updateMatrixWorld(); rt.viewport.set(i * CELL, row * CELL, CELL, CELL); r.setRenderTarget(rt); r.render(sc, cam); }
+        var m = MODELS[P.id[nm]], R0 = m.rad * 1.04; mesh.list.n = 0; AX = AZ = 0; m.lv[level].forEach(function (e) { if (e.p === P.leaf) emit(mesh, e, [0, 0, 0, 0, 1, 1, P.WHITE, 0, 0, 0], 0, 0, 1e6); }); sent(mesh, 0, 0); cam.left = -R0; cam.right = R0; cam.top = R0; cam.bottom = -R0; cam.updateProjectionMatrix();
+        for (var i = 0; i < 16; i++) { var az = i % 8 / 8 * TAU, el = i < 8 ? 0.06 : 0.85; cam.position.set(Math.sin(az) * Math.cos(el) * 60, m.cy + Math.sin(el) * 60, Math.cos(az) * Math.cos(el) * 60); cam.lookAt(0, m.cy, 0); cam.updateMatrixWorld(); rt.viewport.set(i * CL, row * CL, CL, CL); r.setRenderTarget(rt); r.render(sc, cam); }
       });
     });
     r.setRenderTarget(old); r.setClearColor(cc, ca); r.autoClear = ac; mesh.geometry.dispose(); mat.dispose();
-    // read them back once, let the leaves' colour run out into the empty pixels and make proper smaller pictures of them
-    function back(rt, srgb) {
-      var n = W2 * H2, px = new Uint8Array(n * 4), i, k, x, y, pass; r.readRenderTargetPixels(rt, 0, 0, W2, H2, px); rt.dispose();
-      for (pass = 0; pass < 6; pass++) { var o = px.slice(); for (y = 1; y < H2 - 1; y++) for (x = 1; x < W2 - 1; x++) { i = (y * W2 + x) * 4; if (o[i + 3] || o[i] || o[i + 1]) continue; var s0 = 0, s1 = 0, s2 = 0, c = 0; for (k = 0; k < 4; k++) { var j = i + [4, -4, W2 * 4, -W2 * 4][k]; if (o[j] || o[j + 1]) { s0 += o[j]; s1 += o[j + 1]; s2 += o[j + 2]; c++; } } if (c) { px[i] = s0 / c; px[i + 1] = s1 / c; px[i + 2] = s2 / c; } } }
-      var t = new T.DataTexture(px, W2, H2, T.RGBAFormat); t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; r.initTexture(t); t.image = { data: null, width: W2, height: H2 }; return t;
-    }
-    P.farU.tFC.value = back(A); P.farU.tFN.value = back(B); P.farRows = names.length; farMake();
+    return [A, B].map(function (rt) { var px = new Uint8Array(W2 * H2 * 4); r.readRenderTargetPixels(rt, 0, 0, W2, H2, px); rt.dispose(); return px; });
+  };
+  P.farInit = function (names) {
+    var d = P.farPx, r = RP.R.renderer; if (!d) return; P.farPx = null; P.farRows = d.h / CELL; names.forEach(function (n, i) { P.models[P.id[n]].far = i; });
+    function tex(l) { var t = new T.DataTexture(l[0], d.w, d.h, T.RGBAFormat); t.mipmaps = l.map(function (a, i) { return { data: a, width: d.w >> i, height: d.h >> i }; }); t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; r.initTexture(t); t.mipmaps = []; t.image = { data: null, width: d.w, height: d.h }; return t; }
+    P.farU.tFC.value = tex(d.c); P.farU.tFN.value = tex(d.n); farMake();
   };
   function farMake() {
     var g = new T.InstancedBufferGeometry(), low = P.low; g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(12), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = 0;
@@ -356,15 +399,15 @@
     m.onBeforeCompile = function (s) {
       Object.assign(s.uniforms, P.farU, { uEye: P.eyeU });
       s.vertexShader = 'attribute vec4 iA; attribute vec4 iB; uniform vec3 uEye; uniform float uLine; varying vec2 vQ; varying vec3 vT; varying vec2 vY; varying float vD;\n' + s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);').replace('#include <begin_vertex>', [
-        // iA: middle of its foot, yaw · iB: scale, height scale, colour, row + radius / 64 (cy in the row's own number)
-        'float row = floor(iB.w), R0 = fract(iB.w) * 64.0; vec3 w0 = iA.xyz + vec3(modelMatrix[3].x, 0.0, modelMatrix[3].z), mid = w0 + vec3(0.0, uCy[int(row)] * iB.y, 0.0), v = uEye - mid; float d = length(uEye - w0), h = length(v.xz), el = atan(v.y, h), up = step(0.42, el); float az = atan(v.x, v.z) - iA.w, side = floor(az / 0.785398 + 0.5); side = mod(side, 8.0);',
+        // iA: middle of its foot, yaw · iB: scale, height scale, colour, row + 1 + radius / 64, below 0 for the trees of a wood, whose pictures begin at WOODS of the way
+        'float row = floor(abs(iB.w) - 1.0), R0 = fract(abs(iB.w)) * 64.0; vec3 w0 = iA.xyz + vec3(modelMatrix[3].x, 0.0, modelMatrix[3].z), mid = w0 + vec3(0.0, uCy[int(row)] * iB.y, 0.0), v = uEye - mid; float d = length(uEye - w0), h = length(v.xz), el = atan(v.y, h), up = step(0.42, el); float az = atan(v.x, v.z) - iA.w, side = floor(az / 0.785398 + 0.5); side = mod(side, 8.0);',
         'vec3 f = v / max(length(v), 0.01), r = vec3(f.z, 0.0, -f.x); r /= max(length(r), 1e-3); vec3 u = cross(f, r); if (up < 0.5) { u = vec3(0.0, 1.0, 0.0); }',
-        'float L = uLine * iB.x; vD = clamp((d - L * 0.92) / (L * 0.16), 0.0, 1.0); vec3 transformed = d < L * 0.92 ? vec3(0.0, -1e4, 0.0) : iA.xyz + vec3(0.0, uCy[int(row)] * iB.y, 0.0) + (r * position.x * iB.x + u * position.y * iB.y) * R0;',
+        'float L = uLine * iB.x * (iB.w < 0.0 ? ' + P.WOODS.toFixed(3) + ' : 1.0); vD = clamp((d - L * 0.92) / (L * 0.16), 0.0, 1.0); vec3 transformed = d < L * 0.92 ? vec3(0.0, -1e4, 0.0) : iA.xyz + vec3(0.0, uCy[int(row)] * iB.y, 0.0) + (r * position.x * iB.x + u * position.y * iB.y) * R0;',
         'vQ = vec2((side + up * 8.0 + 0.5 + position.x * 0.49) / 16.0, (row + 0.5 + position.y * 0.49) / uRows); vec3 t = vec3(mod(iB.z, 256.0), mod(floor(iB.z / 256.0), 256.0), floor(iB.z / 65536.0)) / 127.5; vT = t * t; vY = vec2(cos(iA.w), sin(iA.w));'].join('\n'))
         .replace('#include <common>', '#include <common>\nuniform float uCy[16]; uniform float uRows;');
       s.uniforms.uCy = { value: P.farCy }; s.uniforms.uRows = { value: P.farRows };
       s.fragmentShader = 'varying vec2 vQ; varying vec3 vT; varying vec2 vY; varying float vD; uniform sampler2D tFC; uniform sampler2D tFN;\n' + s.fragmentShader
-        .replace('#include <color_fragment>', 'if (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) >= vD) discard; vec2 dx = dFdx(vQ) * vec2(' + (CELL * 16) + '.0, 0.0), dy = dFdy(vQ) * vec2(0.0, ' + CELL + '.0 * float(' + P.farRows + ')); float mp = max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy)))); vec4 fc = texture2D(tFC, vQ); diffuseColor.rgb *= fc.rgb * fc.rgb * vT; diffuseColor.a = fc.a * (1.0 + 0.25 * mp);')
+        .replace('#include <color_fragment>', 'if (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) >= vD) discard; vec4 fc = texture2D(tFC, vQ); diffuseColor.rgb *= fc.rgb * fc.rgb * vT; diffuseColor.a = fc.a;')
         .replace('#include <normal_fragment_maps>', 'vec3 fn = texture2D(tFN, vQ).xyz * 2.0 - 1.0; fn = vec3(fn.x * vY.x + fn.z * vY.y, fn.y, fn.z * vY.x - fn.x * vY.y); normal = normalize((viewMatrix * vec4(fn, 0.0)).xyz);')
         .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS > 0\n{ vec3 sL = directLight.direction, eV = normalize(vViewPosition); float thr = max(0.0, -dot(normal, sL)); reflectedLight.directDiffuse += directLight.color * BRDF_Lambert(diffuseColor.rgb * vec3(1.12, 1.0, 0.62)) * ((0.42 * thr + 0.06) * (1.0 + 1.1 * pow(max(0.0, -dot(eV, sL)), 3.0))); }\n#endif');
     };
@@ -373,7 +416,7 @@
     farMesh = P.farMesh = new T.Mesh(g, m); farMesh.frustumCulled = false; farMesh.matrixAutoUpdate = false; farMesh.visible = false; RP.R.scene.add(farMesh);
   }
   // the far pictures of a set's trees (those whose model was photographed)
-  P.farPut = function (key, s) { var o = [], i, a = s.a; for (i = 0; i < s.n; i++) { var w = i * N, m = MODELS[a[w + 7]]; if (m.far >= 0) o.push(a[w], a[w + 1], a[w + 2], a[w + 3], a[w + 4], a[w + 5], a[w + 6], m.far + m.rad * 1.04 / 64); } farList[key] = new Float32Array(o); farStale = true; };
+  P.farPut = function (key, s) { var o = [], i, a = s.a; for (i = 0; i < s.n; i++) { var w = i * N, m = MODELS[a[w + 7]]; if (m.far >= 0) o.push(a[w], a[w + 1], a[w + 2], a[w + 3], a[w + 4], a[w + 5], a[w + 6], (m.far + 1 + m.rad * 1.04 / 64) * (m.woods ? -1 : 1)); } farList[key] = new Float32Array(o); farStale = true; };
   P.farDrop = function (key) { if (farList[key]) { delete farList[key]; farStale = true; } };
   P.farFrame = function () {
     if (!farStale || !farMesh) return; farStale = false; var n = 0, k, i, a, o = 0; for (k in farList) n += farList[k].length / FS; var x0 = Math.round(P.eyeU.value.x / 256) * 256, z0 = Math.round(P.eyeU.value.z / 256) * 256, g = farMesh.geometry;

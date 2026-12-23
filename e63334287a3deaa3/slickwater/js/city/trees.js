@@ -22,7 +22,7 @@
   // finely it is built, tile metres of bark a repeat, flare how far the foot spreads into roots, knob lumpiness, pow
   // where along it the taper happens, layer the bark
   var _c = new T.Vector3(), _d = new T.Vector3(), _a = new T.Vector3(), _b = new T.Vector3();
-  function wood(g, pts, r0, r1, o) {
+  function wood(g, pts, r0, r1, o) {   // (o.fork: above it the bark stands in the shade of the crown)
     var cv = new T.CatmullRomCurve3(pts.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); })), rad = o.rad || 5, tub = o.tub || 2, tile = o.tile || 1.4, len = cv.getLength();
     var na = Math.max(1, Math.round(TAU * (r0 + r1) * 0.5 / tile * (o.uk || 1.6))), base = g.k, roots = [], i, j, k;
     if (o.flare) for (k = 0; k < 5; k++) roots.push([(k + h3(k, pts[1][1], 3.1) * 0.6) * TAU / 5, 0.55 + 0.45 * h3(k, 7.7, pts[1][1])]);
@@ -33,7 +33,7 @@
         var th = k % rad / rad * TAU, ca = Math.cos(th), sa = Math.sin(th), nx = _a.x * ca + _b.x * sa, ny = _a.y * ca + _b.y * sa, nz = _a.z * ca + _b.z * sa, r = lerp(r0, r1, Math.pow(t, o.pow || 1));
         if (o.flare) { var f = Math.exp(-Math.max(0, _c.y + 0.1) / (o.fh || 0.34)), L = 0, wa = Math.atan2(nz, nx); for (i = 0; i < 5; i++) { var q = wa - roots[i][0]; q -= TAU * Math.round(q / TAU); L = Math.max(L, roots[i][1] * Math.exp(-q * q / 0.16)); } r *= 1 + f * (0.22 + o.flare * L); }
         if (o.knob) r *= 1 + o.knob * (h3(j * 1.7, k % rad * 2.3, 5.1) - 0.5);
-        g.v(_c.x + nx * r, _c.y + ny * r, _c.z + nz * r, nx, ny, nz, o.c, (0.9 + 0.2 * h3(j, k % rad, 7)) * (o.ground === false ? 1 : 0.6 + 0.4 * clamp(_c.y / 0.7, 0, 1)), k / rad * na, t * len / tile, o.layer || LY.bfurrow, 'bark', 0);
+        g.v(_c.x + nx * r, _c.y + ny * r, _c.z + nz * r, nx, ny, nz, o.c, (0.9 + 0.2 * h3(j, k % rad, 7)) * (o.ground === false ? 1 : 0.6 + 0.4 * clamp(_c.y / 0.7, 0, 1)) * (o.fork ? 1 - 0.62 * clamp((_c.y - o.fork * 0.6) / (o.fork * 0.5), 0, 1) : 1), k / rad * na, t * len / tile, o.layer || LY.bfurrow, 'bark', 0);
       }
     }
     for (j = 0; j < tub; j++) for (k = 0; k < rad; k++) { var a = base + j * (rad + 1) + k; g.q(a, a + 1, a + rad + 2, a + rad + 1); }
@@ -122,7 +122,7 @@
   // its outline (0 its foot to 1 its top, times w), n how many clouds of leaves and how large (cr), limbs: how many and how steep
   // (rise: 0 level, 1 upright), lead: the trunk runs on up through the crown (or it forks), dens cards a cloud, s half a card
   var KIND = F.KIND = {
-    plane: { H: 17, fork: 4.6, r: 0.33, w: 6.0, n: 46, cr: 1.75, limbs: 8, rise: 0.62, lead: 0.55, cell: 'plane', bark: 'bplane', bc: [0.40, 0.385, 0.29], s: 0.62, dens: 1.0, wild: 0.34, env: function (t) { return Math.sin(Math.pow(t * 0.94 + 0.05, 0.72) * Math.PI) * 1.02 + 0.06; }, lo: [0.42, 0.46, 0.42], hi: [1.35, 1.30, 1.15] },
+    plane: { H: 17, fork: 4.6, r: 0.33, w: 6.0, n: 46, cr: 1.75, limbs: 8, rise: 0.62, lead: 0.55, cell: 'plane', bark: 'bplane', bt: 0.75, bc: [0.185, 0.165, 0.112], s: 0.62, dens: 1.0, wild: 0.34, env: function (t) { return Math.sin(Math.pow(t * 0.94 + 0.05, 0.72) * Math.PI) * 1.02 + 0.06; }, lo: [0.42, 0.46, 0.42], hi: [1.35, 1.30, 1.15] },
     locust: { H: 13.5, fork: 3.4, r: 0.21, w: 5.2, n: 36, cr: 1.5, limbs: 7, rise: 0.75, lead: 0.4, cell: 'locust', bark: 'bfurrow', bc: [0.17, 0.145, 0.115], s: 0.62, dens: 0.72, flat: 0.55, wild: 0.4, env: function (t) { return 0.35 + 0.72 * Math.pow(t, 0.7) * (t > 0.75 ? 1 - Math.pow((t - 0.75) / 0.25, 2) * 0.55 : 1); }, lo: [0.6, 0.62, 0.5], hi: [1.35, 1.28, 1.1] },
     pear: { H: 11, fork: 2.5, r: 0.17, w: 3.1, n: 34, cr: 1.12, limbs: 9, rise: 0.82, lead: 0.7, cell: 'pear', bark: 'bgrey', bc: [0.17, 0.15, 0.13], s: 0.48, dens: 1.1, wild: 0.16, env: function (t) { return Math.pow(Math.sin(Math.pow(t * 0.96 + 0.04, 0.6) * Math.PI), 0.8); }, lo: [0.42, 0.46, 0.42], hi: [1.5, 1.42, 1.25] },
     oak: { H: 16, fork: 3.4, r: 0.27, w: 4.9, n: 44, cr: 1.45, limbs: 12, rise: 0.12, lead: 0.92, cell: 'oak', bark: 'bgrey', bc: [0.15, 0.135, 0.12], s: 0.55, dens: 1.0, wild: 0.24, env: function (t) { return t < 0.16 ? 0.7 + t * 1.9 : Math.pow(1 - (t - 0.16) / 0.88, 0.75) + 0.04; }, lo: [0.42, 0.46, 0.42], hi: [1.45, 1.38, 1.2] },
@@ -143,20 +143,20 @@
     var C = new Crown(R, { cell: K.cell, lo: K.lo, hi: K.hi, s: K.s * 0.8, c: [tp(K.fork + Hc * 0.45)[0], K.fork + Hc * 0.36, tp(K.fork + Hc * 0.45)[2]], fine: true, up: 0.12, thick: 0.8, fold: 0, keep: [1, 0.3, 0.115, 0.042] });
     L.forEach(function (l) { var n = Math.round(K.dens * 6.4 * l[3] * l[3] / (K.s * K.s * 0.64)); C.ball(l[0], l[1], l[2], l[3], l[4], n, { avoid: L, self: l, tilt: 0.95, r0: 0.55, r1: 1.08 }); });
     // wood
-    if (lod < 3 || K.H > 0) wood(g, [[0, -0.25, 0], tp(K.fork * 0.5), tp(K.fork), tp((K.fork + top) / 2), tp(top)], K.r, K.r * (K.lead > 0.6 ? 0.14 : 0.42), { rad: [12, 8, 5, 3][lod], tub: [12, 7, 4, 2][lod], flare: lod < 2 ? 0.32 : 0, fh: 0.28 + K.r * 0.5, knob: lod ? 0 : 0.07, c: K.bc, tile: 1.3, layer: ly, uk: 1.2, pow: K.lead > 0.6 ? 0.95 : 1.2 });
+    if (lod < 3 || K.H > 0) wood(g, [[0, -0.25, 0], tp(K.fork * 0.5), tp(K.fork), tp((K.fork + top) / 2), tp(top)], K.r, K.r * (K.lead > 0.6 ? 0.14 : 0.42), { rad: [12, 8, 5, 3][lod], tub: [12, 7, 4, 2][lod], flare: lod < 2 ? 0.32 : 0, fh: 0.28 + K.r * 0.5, knob: lod ? 0 : 0.07, fork: K.fork, c: K.bc, tile: K.bt || 1.3, layer: ly, uk: 1.2, pow: K.lead > 0.6 ? 0.95 : 1.2 });
     if (lod < 3) {
       var G = [], nl = lod === 2 ? Math.min(5, K.limbs) : K.limbs, own = L.map(function () { return -1; });
       for (i = 0; i < nl; i++) {   // each limb reaches for the clouds round it
         a = i * 2.39996 + 0.7; t = (i + 0.4) / nl; var b0 = tp(lerp(K.fork, top, K.lead > 0.6 ? t * 0.86 : t * 0.5)), yt = lerp(b0[1], K.H, 0.25 + 0.42 * K.rise), tt = clamp((yt - K.fork) / Hc, 0, 1), re = K.env(tt) * K.w * 0.62, o2 = tp(yt), e2 = [o2[0] + Math.cos(a) * re, yt, o2[2] + Math.sin(a) * re];
         if (K.rise < 0.2) e2[1] = b0[1] + re * (t - 0.32) * 0.9;   // (a pin oak's lowest limbs hang, its highest reach up)
         var m = [lerp(b0[0], e2[0], 0.45) + (R() - 0.5) * 0.4, lerp(b0[1], e2[1], K.rise > 0.5 ? 0.4 : 0.58), lerp(b0[2], e2[2], 0.45) + (R() - 0.5) * 0.4], r1 = K.r * (K.lead > 0.6 ? 0.36 - 0.16 * t : 0.52 - 0.16 * t);
-        wood(g, [b0, m, e2], r1, r1 * 0.4, { rad: [7, 5, 3][lod], tub: [6, 3, 2][lod], c: K.bc, tile: 1.2, layer: ly, ground: false, knob: lod ? 0 : 0.08 }); G.push([b0, m, e2, r1]);
+        wood(g, [b0, m, e2], r1, r1 * 0.4, { rad: [7, 5, 3][lod], tub: [6, 3, 2][lod], fork: K.fork, c: K.bc, tile: 1.2, layer: ly, ground: false, knob: lod ? 0 : 0.08 }); G.push([b0, m, e2, r1]);
       }
       if (lod < 2) L.forEach(function (l, n) {   // and a branch goes from the nearest limb to each cloud, with twigs into it
         if (lod && n % 2) return; var best = 0, bd = 1e9, bt = 0.5, f, d; G.forEach(function (q, j) { for (var u = 0.3; u <= 1.01; u += 0.175) { var p = u < 0.5 ? lerp3(q[0], q[1], u * 2) : lerp3(q[1], q[2], u * 2 - 1), dd = Math.hypot(p[0] - l[0], (p[1] - l[1]) * 1.2 + 0.4, p[2] - l[2]); if (dd < bd) { bd = dd; best = j; bt = u; } } });
         var q = G[best]; f = bt < 0.5 ? lerp3(q[0], q[1], bt * 2) : lerp3(q[1], q[2], bt * 2 - 1); d = [l[0], l[1] + l[3] * 0.2, l[2]]; var mm = [lerp(f[0], d[0], 0.5) + (R() - 0.5) * 0.3, lerp(f[1], d[1], 0.42), lerp(f[2], d[2], 0.5) + (R() - 0.5) * 0.3], rb = Math.min(q[3] * 0.4, 0.028 + bd * 0.012);
-        wood(g, [f, mm, d], rb, rb * 0.3, { rad: lod ? 3 : 4, tub: lod ? 2 : 4, c: K.bc, tile: 1, layer: ly, ground: false });
-        if (!lod) for (var k = 0; k < 3; k++) { var a3 = R() * TAU, b3 = (R() - 0.35) * 1.2, d3 = l[3] * 0.85; wood(g, [lerp3(mm, d, 0.4 + R() * 0.6), [l[0] + Math.cos(a3) * Math.cos(b3) * d3, l[1] + Math.sin(b3) * d3 * l[4], l[2] + Math.sin(a3) * Math.cos(b3) * d3]], rb * 0.4, 0.006, { rad: 3, tub: 1, c: K.bc, tile: 1, layer: ly, ground: false }); }
+        wood(g, [f, mm, d], rb, rb * 0.3, { rad: lod ? 3 : 4, tub: lod ? 2 : 4, fork: K.fork, c: K.bc, tile: 1, layer: ly, ground: false });
+        if (!lod) for (var k = 0; k < 3; k++) { var a3 = R() * TAU, b3 = (R() - 0.35) * 1.2, d3 = l[3] * 0.85; wood(g, [lerp3(mm, d, 0.4 + R() * 0.6), [l[0] + Math.cos(a3) * Math.cos(b3) * d3, l[1] + Math.sin(b3) * d3 * l[4], l[2] + Math.sin(a3) * Math.cos(b3) * d3]], rb * 0.4, 0.006, { rad: 3, tub: 1, fork: K.fork, c: K.bc, tile: 1, layer: ly, ground: false }); }
       });
     }
     C.build(g, lod); return g.sway(function (x, y, z) { return 0.0022 * y * Math.sqrt(y) + 0.006 * Math.hypot(x, z); });
@@ -166,9 +166,9 @@
   F.kinds = ['plane', 'locust', 'pear', 'oak', 'ginkgo', 'cherry'];
   function trees() {
     var ln = LINES[RP.R.qname], names = [], jobs = [];
-    F.kinds.concat(['elm']).forEach(function (k) { [[k, KIND[k]], [k + '1', young(KIND[k])]].forEach(function (e) { if (e[0] === 'elm1') return; jobs.push(function () {
+    F.kinds.concat(['elm']).forEach(function (k) { [[k, KIND[k]], [k + '1', young(KIND[k])]].forEach(function (e) { if (e[0] === 'elm1') return; names.push(e[0]); jobs.push(function () {
       var K = e[1], c = 0.5 * K.H, s = Math.pow(K.H / 14, 0.7), lv = [0, 1, 2, 3].map(function (l) { return [[P.leaf, ln[l] ? grow(e[0], K, l) : new Geo()]]; });
-      var m = P.model(e[0], { levels: lv, lines: ln.map(function (v, i) { return i === 3 ? v : v * s; }), rad: Math.max(K.H * 0.55, K.w * 1.12), cy: c, cast: RP.R.qname === 'high' ? 1 : 2, wide: 3 }); m.H = K.H; m.w = K.w; m.r = K.r; names.push(e[0]);
+      P.model(e[0], { levels: lv, lines: ln.map(function (v, i) { return i === 3 ? v : v * s; }), rad: Math.max(K.H * 0.55, K.w * 1.12), cy: c, cast: RP.R.qname === 'high' ? 1 : 2, wide: 3, H: K.H, w: K.w, r: K.r });
     }); }); });
     F.treeNames = names; return jobs;
   }
@@ -206,8 +206,8 @@
   };
   // a street tree's height from its trunk's width (m): thick quickly, then taller slowly
   F.height = function (kind, dbh) { var K = KIND[F.kinds[kind]]; return K.H * clamp(0.36 + 0.64 * Math.pow(dbh / (K.r * 1.9), 0.75), 0.34, 1.28); };
-  F.addTree = function (set, kind, x, y, z, yaw, H, dark) {
-    var K = KIND[kind], big = H > K.H * 0.72, m = big || kind === 'elm' ? kind : kind + '1', Hm = P.models[P.id[m]].H, s = H / Hm, v = hh(x, z, 1) - 0.5, w = hh(x, z, 2) - 0.5, l = (1 + w * 0.28) * (dark || 1); return set.add(m, x, y, z, yaw, s * (1 + (hh(x, z, 3) - 0.5) * 0.12), s, P.tint(l * (1 + v * 0.22), l, l * (1 - v * 0.2)));
+  F.addTree = function (set, kind, x, y, z, yaw, H, dark, wood) {
+    var K = KIND[kind], big = H > K.H * 0.72, m = big || kind === 'elm' ? kind : kind + '1', Hm = P.models[P.id[m]].H, s = H / Hm, v = hh(x, z, 1) - 0.5, w = hh(x, z, 2) - 0.5, l = (1 + w * 0.28) * (dark || 1); return set.add(m + (wood || ''), x, y, z, yaw, s * (1 + (hh(x, z, 3) - 0.5) * 0.12), s, P.tint(l * (1 + v * 0.22), l, l * (1 - v * 0.2)));
   };
   function tile(t) {
     var S = P.set(), A = t.props[0], i, C = RP.City;
@@ -240,7 +240,9 @@
     P.model('guard', { levels: [guard(false, 0), guard(false, 1)], lines: [16 * k, 48 * k], rad: 1.3, cy: 0.25, cast: 0 }); P.model('guardHoop', { levels: [guard(true, 0), guard(true, 1)], lines: [16 * k, 48 * k], rad: 1.3, cy: 0.25, cast: 1 });
   }
 
-  F.jobs = function () { return trees().concat([small, pits]); };
+  // (plants: what the worker does, grow.js, and the page only if there is none. grown: what came from it)
+  F.plants = function () { return trees().concat([small]); };
+  F.jobs = function (grown) { var l = F.plants(); return (grown ? [function () { grown.forEach(function (m) { m.o.levels = m.o.levels.map(function (a) { return a.map(function (g) { return [P.leaf, g]; }); }); P.model(m.name, m.o); }); }] : l).concat([pits]); };
   F.wideSun = P.wideSun;   // (render.js calls it when the sun's wide shadow map moves)
   F.grow = grow; F.Crown = Crown; F.wood = wood; F.bush = bush; F.hash = hh;
   F.init = function () { P.farU.uLine.value = LINES[RP.R.qname][3]; RP.City.on('tile', tile); RP.City.on('drop', function (t) { P.drop('tree ' + t.k); P.farDrop(t.k); }); };

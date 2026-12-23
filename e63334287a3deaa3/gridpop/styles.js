@@ -20,7 +20,7 @@ window.GridpopStyles = function (X) {
 const { C, store, $ } = X;
 const GAME = 'gridpop';
 const SLOTS = [['blocks', 'b', 'Blocks'], ['board', 'w', 'Boards']];
-const LIST = {}; for (const [s] of SLOTS) LIST[s] = C.gameItems(GAME, s);
+const LIST = {}; for (const [s] of SLOTS) LIST[s] = window.GameShop ? GameShop.mine(C.gameItems(GAME, s)) : C.gameItems(GAME, s);   // while the shop is open, only what this player has won (../gameshop.js)
 const MAX_WELL_L = 0.012;   // the wells are at most this bright (relative luminance; the game's own are 0.006 and 0.009)
 const WH = a => 'rgba(255,255,255,' + a + ')', BK = a => 'rgba(0,0,0,' + a + ')';
 const line = (g, w, col, pts) => { g.beginPath(); g.moveTo(pts[0], pts[1]); for (let k = 2; k < pts.length; k += 2) g.lineTo(pts[k], pts[k + 1]); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
@@ -105,7 +105,7 @@ function buildUI() {
     const anchor = $(near).closest('.row2') || $(near); anchor.insertAdjacentElement('afterend', b); b.addEventListener('click', open);
   }
   const sec = document.createElement('div'); sec.id = 'gpSt'; sec.className = 'ov'; sec.hidden = true;
-  sec.innerHTML = '<div class="panel" role="dialog" aria-modal="true" aria-labelledby="gpStH"><h2 id="gpStH">Styles<span class="cap">Captains</span></h2>' +
+  sec.innerHTML = '<div class="panel" role="dialog" aria-modal="true" aria-labelledby="gpStH"><h2 id="gpStH">Styles<span class="cap gs-cap">Captains</span></h2>' +
     '<div class="tabs" id="gpStTabs" role="group"></div><div class="grid" id="gpStGrid"></div><p class="desc" id="gpStDesc"></p><div class="btns"><button class="cta" id="gpStDone" type="button">Done</button></div></div>';
   $('helpOv').parentNode.appendChild(sec);
   for (const [s, , label] of SLOTS) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ghost'; bt.dataset.s = s; bt.textContent = label; bt.addEventListener('click', () => { tab = s; render(); }); $('gpStTabs').appendChild(bt); }
@@ -137,6 +137,7 @@ function render() {
   $('gpStDesc').textContent = cur ? cur.name + ': ' + (cur.desc || '') : NONE[tab] + ': ' + NONE_DESC[tab];
 }
 function access() {
+  worn = readLook();
   const show = on();
   if (show) buildUI();
   for (const id of ['stylesHelp', 'stylesPause']) { const el = $(id); if (el) el.hidden = !show; }

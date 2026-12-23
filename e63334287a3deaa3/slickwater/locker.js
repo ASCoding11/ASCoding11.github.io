@@ -581,7 +581,7 @@
   // whether this player has a look, by lockerkit.js's own rules (the kit does not say so itself): captains have them all
   function has(it) {
     const B = window.BackRoomCaptains, C = window.BackRoomCosmetics; if (!Lk.kit.on()) return false; if (B && (B.captain() || B.test('locker', 'slickwater:locker'))) return true;
-    try { return it.earn ? it.at() >= it.of : !!C && C.owned().items.indexOf(it.id) >= 0; } catch (e) { return false; }
+    try { return it.earn ? it.at() >= it.of : !!(window.GameShop && GameShop.OPEN && GameShop.can(it.id)) || !!C && C.owned().items.indexOf(it.id) >= 0; } catch (e) { return false; }
   }
   Lk.won = (el) => { if (Lk.kit) Lk.kit.won(el); };
   function make() {

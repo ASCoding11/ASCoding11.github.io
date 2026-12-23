@@ -498,6 +498,7 @@ body.touch.playing #touch{display:block}
   --kb-backdrop:rgba(9,10,22,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="rimshot" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="rimshot" data-name="Rimshot" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
@@ -755,22 +756,23 @@ body.touch.playing #touch{display:block}
   // Nine original ballers, all men. st: speed, jump (and dunk range), shooting (green window), handles (steal
   // resistance), defence (reach, blocks, contests), physicality (body contact: driving into a set defender, or holding
   // your ground against a drive), 1 to 5, and the six always add up to exactly BUDGET (20), the same as a player made
-  // in Create player (the page checks this at load). h: height in metres, which also counts (reach, blocks, dunk
-  // height); the numbers were checked in bot-vs-bot round robins (see README). Nav is the slow big body: 2 in speed
-  // and jump. bulk: how wide the body is drawn (1 if missing). beard: drawn with a beard (hair colour).
+  // in Create player (the page checks this at load). h: height in metres, which counts for a lot (a higher release,
+  // rebounds, blocks, dunks: about a point of win rate a centimetre) and isn't part of the 20; the numbers were checked
+  // in bot-vs-bot round robins (see README; an old number changed here goes into the page's OLD_NUM for online matches).
+  // Nav is the big body who hardly jumps. bulk: how wide the body is drawn (1 if missing). beard: drawn with a beard (hair colour).
   // A player made in Create player has tighter limits (MK_MAX, MK_SJ), because a point of speed or jump is worth far
   // more than one of the others in a match: with up to 5 anywhere, a well-rounded fast build beat every baller here.
   var BUDGET = 20, ST_MIN = 1, ST_MAX = 5, MK_MAX = 4, MK_SJ = 6;
   var CHARS = [
-    { id: 'juno', n: 'Jax', tag: 'Jet', h: 1.84, skin: '#8a5a3b', hair: 'crop', hc: '#20140f', jersey: '#ff5b3a', trim: '#ffd166', shorts: '#1f2a44', shoe: '#ffffff', sole: '#ff5b3a', num: 3, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 2, phy: 3 } },
-    { id: 'otis', n: 'Otis', tag: 'The Wall', h: 2.08, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#f2f2f2', jersey: '#2f4f9e', trim: '#f2f2f2', shorts: '#2f4f9e', shoe: '#1d1d1f', sole: '#f2f2f2', num: 44, st: { spd: 2, jmp: 4, sht: 3, hnd: 3, def: 5, phy: 3 } },
+    { id: 'juno', n: 'Jax', tag: 'Jet', h: 1.86, skin: '#8a5a3b', hair: 'crop', hc: '#20140f', jersey: '#ff5b3a', trim: '#ffd166', shorts: '#1f2a44', shoe: '#ffffff', sole: '#ff5b3a', num: 3, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 2, phy: 3 } },
+    { id: 'otis', n: 'Otis', tag: 'The Wall', h: 1.94, bulk: 1.2, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#f2f2f2', jersey: '#2f4f9e', trim: '#f2f2f2', shorts: '#2f4f9e', shoe: '#1d1d1f', sole: '#f2f2f2', num: 44, st: { spd: 3, jmp: 4, sht: 2, hnd: 3, def: 5, phy: 3 } },
     { id: 'mara', n: 'Marco', tag: 'Splash', h: 1.88, skin: '#f1c7a5', hair: 'crop', hc: '#c9772f', jersey: '#11a39a', trim: '#e9fffb', shorts: '#0b5f5a', shoe: '#f7f2e9', sole: '#11a39a', num: 11, st: { spd: 3, jmp: 3, sht: 5, hnd: 3, def: 3, phy: 3 } },
-    { id: 'dez', n: 'Dez', tag: 'Hops', h: 1.96, skin: '#7a4b31', hair: 'flat', hc: '#17100c', jersey: '#7b3fe4', trim: '#ffcf4a', shorts: '#7b3fe4', shoe: '#ffcf4a', sole: '#3b1d73', num: 23, st: { spd: 3, jmp: 5, sht: 3, hnd: 3, def: 3, phy: 3 } },
-    { id: 'kai', n: 'Kai', tag: 'Handles', h: 1.82, skin: '#d9a27a', hair: 'cap', hc: '#1a1a1a', cap: '#e8483b', jersey: '#ffc531', trim: '#1c1c1c', shorts: '#1c1c1c', shoe: '#e8483b', sole: '#ffffff', num: 1, st: { spd: 4, jmp: 3, sht: 3, hnd: 5, def: 2, phy: 3 } },
+    { id: 'dez', n: 'Dez', tag: 'Hops', h: 1.92, skin: '#7a4b31', hair: 'flat', hc: '#17100c', jersey: '#7b3fe4', trim: '#ffcf4a', shorts: '#7b3fe4', shoe: '#ffcf4a', sole: '#3b1d73', num: 23, st: { spd: 3, jmp: 5, sht: 3, hnd: 3, def: 3, phy: 3 } },
+    { id: 'kai', n: 'Kai', tag: 'Handles', h: 1.87, skin: '#d9a27a', hair: 'cap', hc: '#1a1a1a', cap: '#e8483b', jersey: '#ffc531', trim: '#1c1c1c', shorts: '#1c1c1c', shoe: '#e8483b', sole: '#ffffff', num: 1, st: { spd: 4, jmp: 3, sht: 3, hnd: 5, def: 2, phy: 3 } },
     { id: 'rosa', n: 'Ross', tag: 'Glue', h: 1.9, skin: '#c58b62', hair: 'buzz', beard: 1, hc: '#2b1710', jersey: '#3aa655', trim: '#ffffff', shorts: '#ffffff', shoe: '#3aa655', sole: '#ffffff', num: 8, st: { spd: 3, jmp: 3, sht: 3, hnd: 4, def: 4, phy: 3 } },
-    { id: 'bo', n: 'Bo', tag: 'Bulldozer', h: 2.02, skin: '#e9b98f', hair: 'buzz', hc: '#5a3b22', jersey: '#d63a6b', trim: '#ffe3ec', shorts: '#5c1430', shoe: '#ffffff', sole: '#d63a6b', num: 50, st: { spd: 3, jmp: 3, sht: 2, hnd: 3, def: 4, phy: 5 } },
-    { id: 'pip', n: 'Pip', tag: 'Spark', h: 1.76, skin: '#f3d2b5', hair: 'mohawk', hc: '#2ec4ff', jersey: '#151515', trim: '#2ec4ff', shorts: '#151515', shoe: '#2ec4ff', sole: '#151515', num: 0, st: { spd: 5, jmp: 3, sht: 4, hnd: 3, def: 2, phy: 3 } },
-    { id: 'nav', n: 'Nav', tag: 'Big Body', h: 1.94, bulk: 1.3, skin: '#a8714f', hair: 'flat', hc: '#1a120d', jersey: '#5b6472', trim: '#ff9a2e', shorts: '#2c313a', shoe: '#2c313a', sole: '#ff9a2e', num: 99, st: { spd: 2, jmp: 2, sht: 5, hnd: 3, def: 5, phy: 3 } }
+    { id: 'bo', n: 'Bo', tag: 'Bulldozer', h: 1.97, skin: '#e9b98f', hair: 'buzz', hc: '#5a3b22', jersey: '#d63a6b', trim: '#ffe3ec', shorts: '#5c1430', shoe: '#ffffff', sole: '#d63a6b', num: 50, st: { spd: 4, jmp: 2, sht: 2, hnd: 3, def: 4, phy: 5 } },
+    { id: 'pip', n: 'Pip', tag: 'Spark', h: 1.82, skin: '#f3d2b5', hair: 'mohawk', hc: '#2ec4ff', jersey: '#151515', trim: '#2ec4ff', shorts: '#151515', shoe: '#2ec4ff', sole: '#151515', num: 0, st: { spd: 5, jmp: 3, sht: 5, hnd: 3, def: 2, phy: 2 } },
+    { id: 'nav', n: 'Nav', tag: 'Big Body', h: 1.94, bulk: 1.3, skin: '#a8714f', hair: 'flat', hc: '#1a120d', jersey: '#5b6472', trim: '#ff9a2e', shorts: '#2c313a', shoe: '#2c313a', sole: '#ff9a2e', num: 99, st: { spd: 3, jmp: 2, sht: 4, hnd: 3, def: 5, phy: 3 } }
   ];
 
   // Six heroes (December 2026), all men, each with the same 20 skill points as the ballers and one power in place of
@@ -778,8 +780,8 @@ body.touch.playing #touch{display:block}
   // below); cape, mask, emblem, glow: how he is drawn. They sit after Create player in the page's list (indexes 10 to
   // 15), so the nine ballers and your own player keep their places in saves and online rooms.
   var HEROES = [
-    { id: 'voltrex', n: 'Voltrex', tag: 'Overdrive', hero: 1, pw: 'volt', h: 1.83, skin: '#c58b62', hair: 'spiky', hc: '#1a1a2e', mask: '#1a1a2e', emblem: 'bolt', glow: '#ffe14a',
-      jersey: '#ffd21f', trim: '#1a1a2e', shorts: '#1a1a2e', shoe: '#ffe14a', sole: '#1a1a2e', num: 7, st: { spd: 5, jmp: 3, sht: 3, hnd: 4, def: 2, phy: 3 } },
+    { id: 'voltrex', n: 'Voltrex', tag: 'Overdrive', hero: 1, pw: 'volt', h: 1.94, skin: '#c58b62', hair: 'spiky', hc: '#1a1a2e', mask: '#1a1a2e', emblem: 'bolt', glow: '#ffe14a',
+      jersey: '#ffd21f', trim: '#1a1a2e', shorts: '#1a1a2e', shoe: '#ffe14a', sole: '#1a1a2e', num: 7, st: { spd: 5, jmp: 3, sht: 5, hnd: 2, def: 2, phy: 3 } },
     { id: 'skyburst', n: 'Skyburst', tag: 'Rocket Hops', hero: 1, pw: 'rocket', h: 1.95, skin: '#8a5a3b', hair: 'buzz', hc: '#17100c', mask: '#16306e', emblem: 'star', glow: '#7cc4ff', cape: '#e8483b',
       jersey: '#2f7cf6', trim: '#ffffff', shorts: '#1c3f8f', shoe: '#ffffff', sole: '#e8483b', num: 1, st: { spd: 3, jmp: 5, sht: 3, hnd: 3, def: 3, phy: 3 } },
     { id: 'lodestar', n: 'Lodestar', tag: 'Magnet Hands', hero: 1, pw: 'magnet', h: 1.88, skin: '#f1c7a5', hair: 'crop', hc: '#3b2416', mask: '#0e3b3a', emblem: 'magnet', glow: '#5ff2e0', cape: '#0e3b3a',
@@ -787,13 +789,13 @@ body.touch.playing #touch{display:block}
     { id: 'glacier', n: 'Glacier', tag: 'Deep Freeze', hero: 1, pw: 'freeze', h: 2.0, skin: '#e9b98f', hair: 'mohawk', hc: '#dff6ff', mask: '#1d3c66', emblem: 'flake', glow: '#aef0ff', cape: '#eaf8ff',
       jersey: '#7fd3f7', trim: '#ffffff', shorts: '#1d3c66', shoe: '#ffffff', sole: '#7fd3f7', num: 32, st: { spd: 3, jmp: 3, sht: 3, hnd: 3, def: 5, phy: 3 } },
     { id: 'cinder', n: 'Cinder', tag: 'Fireball', hero: 1, pw: 'fire', h: 1.86, skin: '#a8714f', hair: 'mohawk', hc: '#ff7a1a', mask: '#1b1b1b', emblem: 'flame', glow: '#ff8a2a',
-      jersey: '#ff4a1c', trim: '#ffcf3a', shorts: '#1b1b1b', shoe: '#ffcf3a', sole: '#ff4a1c', num: 9, st: { spd: 4, jmp: 3, sht: 4, hnd: 3, def: 3, phy: 3 } },
+      jersey: '#ff4a1c', trim: '#ffcf3a', shorts: '#1b1b1b', shoe: '#ffcf3a', sole: '#ff4a1c', num: 9, st: { spd: 3, jmp: 4, sht: 4, hnd: 3, def: 3, phy: 3 } },
     { id: 'bulwark', n: 'Bulwark', tag: 'Force Field', hero: 1, pw: 'shield', h: 2.04, bulk: 1.18, skin: '#5b3a29', hair: 'bald', hc: '#120c09', band: '#ffd24a', mask: '#0f3d24', emblem: 'hex', glow: '#7dffb0', cape: '#ffd24a',
       jersey: '#25a85f', trim: '#ffd24a', shorts: '#0f3d24', shoe: '#ffd24a', sole: '#25a85f', num: 55, st: { spd: 2, jmp: 3, sht: 3, hnd: 3, def: 4, phy: 5 } }
   ];
   // How long each power lasts, in seconds (freeze: how long the other player is frozen; fire: how long the next shot
   // stays a fireball). Numbers checked in bot-vs-bot round robins (see README).
-  var POW = { volt: 4, rocket: 5, magnet: 6, freeze: 1.6, freezeR: 4.5, fire: 6, shield: 5 };
+  var POW = { volt: 4, rocket: 5, magnet: 6, freeze: 1.6, freezeR: 4.5, fire: 6, shield: 7 };
 
   // how much a bot likes a step-back by his speed: the quickest do better driving past, and the slow don't get the room
   var STEP_SPD = [1, 0.5, 0.5, 1, 0.8, 0.4];
@@ -3076,7 +3078,7 @@ function maskTails(c, r, ch, an, lw) {
 var RGB = {};
 function rgbOf(hex) { if (RGB[hex]) return RGB[hex]; var n = parseInt(hex.slice(1), 16); return (RGB[hex] = (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255)); }
 var POWD = { volt: 'Power: 4 s of extra speed, and dashes with no wait', rocket: 'Power: 5 s of higher jumps and dunks from far out', magnet: 'Power: 6 s of shots pulled into the rim and loose balls pulled to his hands',
-  freeze: 'Power: freezes a nearby player in ice', fire: 'Power: his next shot is a fireball that can’t be blocked', shield: 'Power: 5 s force field: no steals, no ankle-breakers, a bigger block' };
+  freeze: 'Power: freezes a nearby player in ice', fire: 'Power: his next shot is a fireball that can’t be blocked', shield: 'Power: 7 s force field: no steals, no ankle-breakers, a bigger block' };
 var POWN = { volt: 'OVERDRIVE', rocket: 'ROCKET HOPS', magnet: 'MAGNET HANDS', freeze: 'DEEP FREEZE', fire: 'FIREBALL', shield: 'FORCE FIELD' };
 function powDur(p) { return R.POW[p.pw] || 4; }
 // a hero's cape: hangs down his back when he stands, streams out behind as he runs and jumps, with a scalloped hem that
@@ -4707,7 +4709,8 @@ KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
 //   n, c, x, z, h, ts   what the shared rules require (n name, c seat colour, x z h always 0, ts server time)
 //   j   join time        ch  their baller        rd  1 when ready in the lobby
 //   cc  only when ch is their own baller (Create player): his look and skills, as saved under rimshot:custom
-//   rv  2: this page knows the house rules (see roomRules)
+//   rv  3: this page knows the house rules (from 2, see roomRules) and the ballers' numbers of late December 2026 (from
+//     3, see oldBaller)
 //   host only: cf { len, court, gold, clear, to, one, make, foul } (the room's settings, from the host's menu); m, the match being played
 //     ({ id, seed, c: [baller, baller], cc: [own baller or 0, own baller or 0], the same settings as cf, gu: the guest's uid }); while it runs g, a snapshot
 //     of the match (about 16 a second), and e, what happened in the last 1.5 s (for sounds and words on screen)
@@ -4734,7 +4737,27 @@ var NET_BLOCKED = 'Couldn’t reach the game server. If you’re on a school or 
 var ST_C = ['stand', 'air', 'shoot', 'fake', 'swipe', 'lock', 'cross', 'dunk', 'hang', 'layup', 'down', 'getup', 'stumble', 'step', 'hesi'];
 var BM_C = ['hold', 'pass', 'shot', 'loose', 'dead'], PH_C = ['check', 'live', 'made', 'dead', 'over', 'ft'], DK_C = ['one', 'two', 'wind', 'pump'];
 var STATS = ['pts', 'fga', 'fgm', 'tpa', 'tpm', 'dunks', 'stl', 'blk', 'reb', 'perf', 'tov'], STATS2 = ['orb', 'fta', 'ftm', 'pf'];   // STATS2 go after everything else, so an older page's places don't move
-var RULES_V = 2;   // sent as rv: this page knows the house rules (first to a score, 1s and 2s, make it take it, fouls)
+var RULES_V = 3;   // sent as rv. 2: this page knows the house rules (first to a score, 1s and 2s, make it take it, fouls); 3: the new numbers below
+// The height and six skills (speed, jump, shooting, handles, defence, physicality) of the ballers whose numbers changed
+// in the balance pass of late December 2026, as they were before. The guest's page moves its own baller and runs its shot
+// meter from these numbers, so a match with a page from before (rv under 3) is played with the old ones on both sides.
+var OLD_NUM = {
+  juno: [1.84, 5, 3, 3, 4, 2, 3],
+  otis: [2.08, 2, 4, 3, 3, 5, 3],
+  kai: [1.82, 4, 3, 3, 5, 2, 3],
+  bo: [2.02, 3, 3, 2, 3, 4, 5],
+  dez: [1.96, 3, 5, 3, 3, 3, 3],
+  pip: [1.76, 5, 3, 4, 3, 2, 3],
+  nav: [1.94, 2, 2, 5, 3, 5, 3],
+  voltrex: [1.83, 5, 3, 3, 4, 2, 3],
+  cinder: [1.86, 4, 3, 4, 3, 3, 3]
+};
+function oldBaller(ch) {
+  var o = OLD_NUM[ch.id], a = {}; if (!o) return ch;
+  for (var k in ch) a[k] = ch[k];
+  a.h = o[0]; a.st = {}; SKN.forEach(function (k, i) { a.st[k] = o[i + 1]; });
+  return a;
+}
 var NET = { ready: false, uid: null, db: null, relay: false, offset: 0, room: '', refs: null, j: 0, others: {}, host: null, amHost: false, pubT: 0, tickT: 0, rd: 0, m: null, mid: 0 };
 function netNow() { return Date.now() + NET.offset; }
 function isNet() { return !!(G.cfg && G.cfg.mode === 'online' && G.S && !G.demo); }
@@ -4782,9 +4805,9 @@ function people() {
   return a.sort(function (p, q) { return p.j - q.j || (p.uid < q.uid ? -1 : 1); }).slice(0, 2);
 }
 // the host's settings for the room. The other player's page may be an older copy that doesn't know the house rules (it
-// sends no rv): then the match is a timed one by the old rules, which that page can show.
+// sends no rv, or one under 2): then the match is a timed one by the old rules, which that page can show.
 function roomRules(opp) {
-  var nw = !opp || !!(opp.v && opp.v.rv >= RULES_V);
+  var nw = !opp || !!(opp.v && opp.v.rv >= 2);
   return { len: save.len, court: save.court, gold: save.gold ? 1 : 0, clear: save.clear ? 1 : 0, to: nw ? save.to : 0, one: nw && save.one ? 1 : 0, make: nw && save.make ? 1 : 0, foul: nw && save.foul ? 1 : 0 };
 }
 function nodeOf() {
@@ -4890,6 +4913,7 @@ function netTick() {
   if (NET.amHost && G.mode === 'lobby' && opp && opp.rd && NET.rd) {
     NET.m = { id: Math.round(netNow()) % 1e9, seed: (Math.random() * 4294967296) >>> 0, c: [save.c1, opp.ch], cc: [save.c1 === CUSTOM ? custom : 0, opp.cc || 0], gu: opp.uid };
     var rr1 = roomRules(opp); for (var rk in rr1) NET.m[rk] = rr1[rk];
+    NET.m.nb = opp.v.rv >= 3 ? 1 : 0;      // both pages have the new numbers
     netBegin(NET.m, 0);
   }
   if (G.mode === 'lobby') drawLobby(pp);
@@ -4959,7 +4983,7 @@ try { $('name').value = cleanName(localStorage.getItem(NAME_KEY) || ''); } catch
 // ---------- starting a match ----------
 function netBegin(m, me) {
   var k0 = clamp(m.c[0] | 0, 0, CH.length - 1), k1 = clamp(m.c[1] | 0, 0, CH.length - 1);
-  var cc = arr(m.cc), own = function (k, s) { if (k !== CUSTOM) return CH[k]; var o = mkClean(cc[s]); if (o) o.made = 1; return o ? mkChar(o) : CH[0]; };
+  var cc = arr(m.cc), own = function (k, s) { if (k !== CUSTOM) return m.nb ? CH[k] : oldBaller(CH[k]); var o = mkClean(cc[s]); if (o) o.made = 1; return o ? mkChar(o) : CH[0]; };
   var c0 = own(k0, 0), c1 = own(k1, 1);
   if (k0 === k1 && c0.jersey === c1.jersey) c1 = away(c1);
   var pp = people(), opp = pp.filter(function (p) { return !p.me; })[0];

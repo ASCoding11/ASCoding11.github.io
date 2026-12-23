@@ -6,6 +6,7 @@
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Garage while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="slipstream" data-name="Slipstream" data-locker="#garageBtn" data-items="ss-sponsor ss-livery ss-helmet ss-effect ss-smoke ss-podium"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Slipstream</title>
 <meta name="robots" content="index,follow">
@@ -174,6 +175,8 @@ body.touch #lights{top:22%}
   body.touch #mini{top:130px;right:10px;width:90px;height:90px}
   body.touch #lapbox #times{display:none}   /* as on an upright phone: with the three times showing, the lap box ran down behind the buttons and the map */
 }
+/* on the shorter ones the dash reached over the timing tower */
+@media (max-height:500px) and (min-width:561px) and (max-width:740px){body.touch #tower{width:calc(50vw - 162px)}body.touch #tower li{gap:5px;padding-right:6px}}
 
 /* ---------- Menus ---------- */
 .screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:24px clamp(16px,5vw,64px);overflow:auto;background:linear-gradient(90deg,rgba(5,7,11,.9) 0%,rgba(5,7,11,.55) 48%,rgba(5,7,11,0) 75%)}
@@ -472,7 +475,7 @@ const QUIZ_V=4;   // bump with every Quizstream change: it is in quiz.js's addre
 // flags, for one player. The file is fetched when one of them is opened. Its sessions run in mode 'gp' and have race.gp;
 // every hook here is `if(race.gp)` or reads a number only weekend.js sets on a car (c.tg tyre grip, c.pit in the pit lane,
 // c.blue letting a leader by), so a race of any other kind drives, times and records exactly as it did without it.
-let GP=null;const GP_V=1;   // bump with every change to weekend.js (it is in the file's address), so no browser runs an old copy
+let GP=null;const GP_V=2;   // bump with every change to weekend.js (it is in the file's address), so no browser runs an old copy
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;

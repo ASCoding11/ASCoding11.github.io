@@ -126,16 +126,20 @@ T.earned = async (b) => {
   const t = await n.evaluate(() => { const e = document.querySelector('.lk-note'); return e && e.innerText; }); res('finishing a job says so once on the result card', /Brine Diner Whites/.test(t || ''), t); await n.click('.lk-note button'); res('and Wear it wears it', await n.evaluate(() => SW.Locker.kit.wire()) === 'o62'); await clean(n, 'note');
 };
 
-// with the catalogue live, a player who is not a captain: look, ask, not now, buy
+// with the catalogue live, a player who is not a captain: look, see the odds, open the shop, wear what they won
 T.shop = async (b) => {
-  const p = await L.open(b, { live: true, q: 'cosmetics=1', storage: MINE }); await p.waitForFunction('window.BackRoomWallet', null, { timeout: 20000 }); await p.waitForSelector('.scr-title .sw-locker-btn', { timeout: 10000 });
-  await p.evaluate(() => { while (BackRoomWallet.balance() < 6000) if (BackRoomWallet.earn(200, 'test') === false) throw new Error('the wallet would not take the test money'); }); const bal = () => p.evaluate(() => BackRoomWallet.balance()), wire = () => p.evaluate(() => SW.Locker.kit.wire()), had = await bal();
+  const p = await L.open(b, { live: true, open: true, q: 'cosmetics=1', storage: MINE }); await p.waitForFunction('window.BackRoomWallet', null, { timeout: 20000 }); await p.waitForSelector('.scr-title .sw-locker-btn', { timeout: 10000 });
+  const wire = () => p.evaluate(() => SW.Locker.kit.wire());
   await p.click('.scr-title .sw-locker-btn'); await p.click('#locker [data-slot=livery]'); await p.click('.lk-t[data-no="4"]'); await p.waitForTimeout(600); res('a look not owned is tried on, not worn', await wire() === '' && /Trying on/.test(await p.innerText('.lk-tag')), await p.innerText('.lk-tag')); await shot(p, 'try-on');
-  await p.click('#lockerBuy'); res('buying asks first', await p.isVisible('#lockerYes') && await bal() === had); await shot(p, 'ask'); await p.click('#lockerNo'); res('Not now costs nothing', await bal() === had && await wire() === '');
-  await p.click('#lockerBuy'); await p.waitForFunction('!document.getElementById("lockerYes").disabled'); await p.click('#lockerYes'); await p.waitForFunction('SW.Locker.kit.wire() === "l4"', null, { timeout: 8000 }).catch(() => {}); res('buying takes the price and wears it', await wire() === 'l4' && await bal() < had, [await wire(), had, await bal()]);
-  await p.click('.lk-t[data-no="61"]'); res('an earned look says how, and is not for sale', /Drive 5 km in a row/.test(await p.innerText('.lk-info')) && !(await p.locator('#lockerBuy').count()) && await wire() === 'l4'); await p.click('#lockerDone');
-  await p.evaluate(() => { __sw.start(); __sw.step(5); __sw.step(5); }); res('their own car wears it, and only what they have is on the garage list', await p.evaluate(() => SW.garage.own.mesh.userData.paint.material.name === 'locker-car' && SW.garage.items('livery').map((i) => i.n).join() === '104' && !SW.garage.item('paint', 101)));
-  await p.reload(); await p.waitForFunction('window.__ready && SW.Locker.kit && SW.Locker.kit.wire() === "l4"', null, { timeout: 30000 }).catch(() => {}); res('and it is still worn after a reload', await wire() === 'l4'); await clean(p, 'shop');
+  const say = (await p.innerText('.lk-info')).replace(/\s+/g, ' '); res('it says the chance, the drop and what a drop costs', /\d% chance in .+ emeralds? .*to open/.test(say), say);
+  await p.click('#lockerShop'); await p.waitForSelector('#gameShop iframe'); res('the button opens this game’s shop, and nothing is sold here', await p.evaluate(() => { const s = document.querySelector('#gameShop iframe').src; GameShop.close(); return /shop\/\?in=slickwater/.test(s); }) && await wire() === '');
+  const id = await p.evaluate(() => SW.Locker.kit.items.livery.find((i) => i.no === 4).id);
+  await p.route('https://ascoding11.com/api/owned*', (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ players: { winner1: [id] } }) }));
+  await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction((id) => GameShop.can(id), id, { timeout: 10000 });
+  await p.evaluate((id) => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id }, cancelable: true })), id); res('a look just won is put on from the shop', await wire() === 'l4', await wire());
+  await p.click('.lk-t[data-no="61"]'); res('an earned look says how, and is not for sale', /Drive 5 km in a row/.test(await p.innerText('.lk-info')) && !(await p.locator('#lockerShop').count()) && await wire() === 'l4'); await p.click('#lockerDone');
+  await p.evaluate(() => { __sw.start(); __sw.step(5); __sw.step(5); }); res('their own car wears it, and only what they have is on the garage list', await p.evaluate(() => SW.garage.own.mesh.userData.paint.material.name === 'locker-car' && SW.garage.items('livery').map((i) => i.n).join() === '104' && !SW.garage.item('paint', 101)), await p.evaluate(() => [SW.garage.own.mesh.userData.paint.material.name, SW.garage.items('livery').map((i) => i.n).join(), !!SW.garage.item('paint', 101), SW.Locker.kit.wire()]));
+  await p.reload(); await p.waitForFunction('window.__ready && window.__captains', null, { timeout: 60000 }); await p.evaluate(() => window.__captains.as('winner1')); await p.waitForFunction('SW.Locker.kit && SW.Locker.kit.wire() === "l4"', null, { timeout: 30000 }).catch(() => {}); res('and it is still worn after a reload', await wire() === 'l4'); await clean(p, 'shop');
 };
 
 // the screen: fits, keys, every word in Spanish

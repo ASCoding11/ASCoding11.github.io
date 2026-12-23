@@ -10,6 +10,10 @@
  *               (detail may be a list of functions), and thrown away when you leave. k.far(true) marks parts of the shell that give
  *               way to the detail
  *
+ *   local: true   for everything that isn't seen over the roofs from more than a kilometre away. Such a landmark is there only while its
+ *               square of the city (256 m) is: its shell is built when the square comes in, together with the square's other ones into one
+ *               mesh, and further off the skyline (far.js) shows the plain building. Its x and z must lie in the square of the building it cuts
+ *
  *   L.add('empireState', { x, z, near: 300, cut: [[x, z, r]...], shell: fn, detail: fn or [fn...], solid: [[outline], y0, y1]... })
  *
  * The kit (k): outlines are flat lists [x, z, x, z ...] in either direction, heights are metres above the road, o is optional:
@@ -26,12 +30,12 @@
  *   k.poly(points, style, o)          a flat piece in space (o.n: the way it faces) · k.quad(a, b, c, d, style, o)
  *   k.at(x, z, yaw, y)                from here on x and z are measured from there (+z is its front); k.at() ends it
  *   k.flood = [colour, at the foot, at the top, y0, y1]     the floodlights at night on what follows (null: none)
- *   k.solid(x, z, hx, hz, y0, y1, yaw) something to bump into
+ *   k.solid(x, z, hx, hz, y0, y1, yaw) something to bump into (in the world's x and z, whatever k.at says; in a shell or a detail)
  */
 (function () {
   'use strict';
   var T = THREE, R = RP.R, L = RP.Landmarks = { list: [], by: {}, S: {}, tris: 0 };
-  var MAXN = 256;
+  var MAXN = 512;          // how many with a detail can be here at once (a quarter as many vec4 in the vertex shader, where 256 are certain)
 
   // ------------------------------------------------------------------ styles
   // bay fh: metres from bay to bay and floor to floor (walls are stretched a little so whole ones fit) · w h sill: the opening, and how
@@ -41,13 +45,23 @@
   // bn bh: a band every bn floors · e: blank at corners · wall, sp, mu, gl: colours of wall, panel, mullions and frames, glass
   var D = { bay: 3, fh: 3.6, w: 1.4, h: 1.8, sill: 0.8, n: 1, mw: 0.12, dep: 0.2, px: 1, py: 2, fr: 0.06, kind: 1, span: 0, tex: 'stone', rough: 0.8, metal: 0, jw: 0, jh: 0, bl: 0.4, f0: 0.08, lit: 0.8, bn: 0, bh: 0.3, e: 0.8, grit: 0.85,
     wall: '#c4baa7', sp: '#6d6c69', mu: '#8b8c8c', gl: '#ffffff', glow: 1, tiny: 0 };
-  var names = [];
-  L.style = function (name, o, from) { var s = {}, b = from ? L.S[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k]; if (!L.S[name]) { s.i = names.length; names.push(name); } else s.i = L.S[name].i; L.S[name] = s; return name; };
+  // A style belongs to the file it stands in: a name that another file uses already is kept beside it, seen by this file's landmarks (and by those of the
+  // files that share its first word: chelsea, chelsea-mile). So nobody repaints anybody else's buildings; the same name twice in one file is a mistake (made from itself, S('a', { ... }, 'a'), it is a change)
+  var rows = [], KIN = {}, OWN = {}; L.STYLES = 65536; L.twice = [];
+  function here() { var c = document.currentScript; return c ? c.src.replace(/[?#].*$/, '').replace(/^.*\//, '').replace(/\.js$/, '') : ''; }
+  function kin(f) { return f.replace(/-.*$/, '').replace(/(kit|data|s|\d)+$/, ''); }
+  function scope(f) { if (!f) return L.S; var m = kin(f); return OWN[f] || (OWN[f] = Object.create(KIN[m] || (KIN[m] = Object.create(L.S)))); }
+  L.style = function (name, o, from) {
+    var f = here(), W = scope(f), was = W[name], s = { file: f }, b = from ? W[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k];
+    if (was && (!f || was.file === f)) { if (from !== name) { L.twice.push(name); console.warn('landmarks: ' + (f || 'one file') + ' has two styles called ' + name); } s.i = was.i; rows[s.i] = s; } else { s.i = rows.length; rows.push(s); }
+    if (!f || !L.S[name] || L.S[name].file === f) L.S[name] = s; else { W[name] = s; if (kin(L.S[name].file) !== kin(f) && !Object.prototype.hasOwnProperty.call(KIN[kin(f)], name)) KIN[kin(f)][name] = s; }
+    return name;
+  };
   var tS = { value: null }, uNear = { value: new Float32Array(MAXN) }, uFar = { value: 4000 };
   function table() {
-    var W = 16, H = 256, A = new Float32Array(W * H * 4), S = RP.Scans;
-    names.forEach(function (nm, j) {
-      var s = L.S[nm], q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = (j * W + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
+    var W = 16, H = Math.max(256, rows.length), A = new Float32Array(W * H * 4), S = RP.Scans;
+    rows.forEach(function (s, j) {
+      if (S.id[s.tex] == null) { console.error('landmarks: ' + s.file + ' asks for a surface that is not there: ' + s.tex); s.tex = 'stucco'; } var q = S.id[s.tex], l = S.L[q], put = function (i, a, b, c, d) { var o = (j * W + i) * 4; A[o] = a; A[o + 1] = b; A[o + 2] = c; A[o + 3] = d || 0; }, col = function (i, h, a) { var c = RP.col(h); put(i, c.r, c.g, c.b, a); };
       put(0, s.bay, s.fh, s.w, s.h); put(1, s.sill, s.dep, s.kind, s.span); put(2, s.px, s.py, s.fr, s.n); put(3, q, 1 / l[1], s.rough, s.metal); put(4, s.f0, s.bl, s.lit, s.mw); put(5, s.jw, s.jh, s.grit, s.glow); put(6, 1 / l[2], 1 / l[3], 1 / l[4], 1 / l[5]); put(7, s.bn, s.bh, s.tiny, 0);
       col(8, s.wall); col(9, s.sp); col(10, s.mu); col(11, s.gl);
     });
@@ -57,7 +71,7 @@
 
   // ------------------------------------------------------------------ the kit
   function Kit(lm, index) {
-    this.lm = lm; this.i = index; this.P = []; this.N = []; this.U = []; this.Q = []; this.F = []; this.X = []; this.n = 0; this.flood = null; this.isFar = 0; this.solids = []; this.m = null; this.seed = 7;
+    this.lm = lm; this.own = scope(lm && lm.file); this.i = index; this.P = []; this.N = []; this.U = []; this.Q = []; this.F = []; this.X = []; this.n = 0; this.flood = null; this.isFar = 0; this.solids = []; this.m = null; this.seed = 7;
   }
   var K = Kit.prototype;
   K.at = function (x, z, yaw, y) { this.m = x == null ? null : [x, z, Math.cos(yaw || 0), Math.sin(yaw || 0), y || 0]; return this; };
@@ -65,12 +79,12 @@
   // one corner; nx..: which way it faces
   K.v = function (x, y, z, nx, ny, nz, u, v, s, flag) {
     var m = this.m; if (m) { var a = x * m[2] + z * m[3], b = -x * m[3] + z * m[2]; x = m[0] + a; z = m[1] + b; y += m[4]; a = nx * m[2] + nz * m[3]; nz = -nx * m[3] + nz * m[2]; nx = a; }
-    this.P.push(x, y, z); this.N.push(nx * 127, ny * 127, nz * 127, 0); this.U.push(u, v); this.Q.push(L.S[s].i, this.seed & 255, this.i, flag | this.isFar);
+    this.P.push(x, y, z); this.N.push(nx * 127, ny * 127, nz * 127, 0); this.U.push(u, v); this.Q.push(this.own[s].i, this.seed & 255, this.i, flag | this.isFar);
     var f = this.flood; if (f) { var c = f.c || (f.c = RP.col(f[0])), t = Math.max(0, Math.min(1, (y - f[3]) / (f[4] - f[3]))), k = (f[1] + (f[2] - f[1]) * Math.pow(t, f[5] || 0.6)) * 0.25; this.F.push(c.r * 255, c.g * 255, c.b * 255, Math.min(255, k * 255)); } else this.F.push(0, 0, 0, 0);
     return this.n++;
   };
   K.t = function (a, b, c) { this.X.push(a, b, c); };
-  function st(s) { var o = L.S[s]; if (!o) throw new Error('no style ' + s); return o; }
+  K.style = function (s) { var o = this.own[s]; if (!o) throw new Error('no style ' + s); return o; };
 
   // a, b, c, d go round; the first edge is its foot from left to right as seen from outside. u0, v0: where its picture starts
   K.quad = function (a, b, c, d, s, o) {
@@ -83,7 +97,7 @@
   L.cross = cross; L.norm = norm;
 
   K.wall = function (x0, z0, x1, z1, y0, y1, s, o) {
-    o = o || {}; var S = st(s), dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz); if (len < 0.01 || y1 - y0 < 0.01) return this; dx /= len; dz /= len;
+    o = o || {}; var S = this.style(s), dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz); if (len < 0.01 || y1 - y0 < 0.01) return this; dx /= len; dz /= len;
     var nx = dz, nz = -dx, e = o.e == null ? S.e : o.e, t = o.t || 0, b = o.b || 0, self = this, win = S.kind === 1 || S.kind === 5 || S.kind === 2, v0 = o.v0 == null ? y0 + b : o.v0;
     if (len - 2 * e < S.w * 0.9 || o.plain) win = false;
     // d: metres from the left-hand end (seen from outside), so u grows to the right
@@ -189,7 +203,7 @@
         [[0, u], [dd, u], [dd, u + L2], [0, u + L2]].forEach(function (t, m) { self.v(P[m][0], P[m][1], P[m][2], nn[0], nn[1], nn[2], t[0], t[1], o.edge || s, 1); }); self.t(k, k + 1, k + 2); self.t(k, k + 2, k + 3); u += L2; }
     }
     if (deep) { holes.forEach(function (h) { edge(h, true); }); if (o.rim !== false) edge(O, false); }
-    if (o.fill) holes.forEach(function (h) { var b2 = self.n, u0 = 1e9, u1 = -1e9, v0 = 1e9; for (var i = 0; i < h.length; i += 2) { u0 = Math.min(u0, h[i]); u1 = Math.max(u1, h[i]); v0 = Math.min(v0, h[i + 1]); } var S = st(o.fill), w = S.kind === 1 || S.kind === 5, k = w ? Math.max(1, Math.round((u1 - u0) / S.bay)) * S.bay / (u1 - u0) : 1;
+    if (o.fill) holes.forEach(function (h) { var b2 = self.n, u0 = 1e9, u1 = -1e9, v0 = 1e9; for (var i = 0; i < h.length; i += 2) { u0 = Math.min(u0, h[i]); u1 = Math.max(u1, h[i]); v0 = Math.min(v0, h[i + 1]); } var S = self.style(o.fill), w = S.kind === 1 || S.kind === 5, k = w ? Math.max(1, Math.round((u1 - u0) / S.bay)) * S.bay / (u1 - u0) : 1;
       for (i = 0; i < h.length; i += 2) { var p = pt(h[i], h[i + 1], deep); self.v(p[0], p[1], p[2], nx, 0, nz, (h[i] - u0) * k, h[i + 1] - v0, o.fill, w ? 0 : 1); } tri2(h).forEach(function (f) { self.tn(b2 + f[0], b2 + f[1], b2 + f[2], h, f[0], f[1], f[2]); }); });
     return this;
   };
@@ -206,7 +220,7 @@
   };
   K.solid = function (x, z, hx, hz, y0, y1, yaw) { this.solids.push({ x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, yaw: yaw || 0, mat: 'stone' }); return this; };
   K.geometry = function () {
-    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N), 4, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.U), 2)); g.setAttribute('aS', new T.BufferAttribute(new Uint8Array(this.Q), 4)); g.setAttribute('aL', new T.BufferAttribute(new Uint8Array(this.F), 4, true));
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N), 4, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.U), 2)); g.setAttribute('aS', new T.BufferAttribute(new Uint16Array(this.Q), 4)); g.setAttribute('aL', new T.BufferAttribute(new Uint8Array(this.F), 4, true));
     g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.X) : new Uint16Array(this.X), 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
   };
   L.Kit = Kit;
@@ -289,39 +303,76 @@
   }
 
   // ------------------------------------------------------------------ all of them
-  L.add = function (id, o) { o.id = id; o.i = L.list.length; o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
+  L.add = function (id, o) { if (L.by[id]) console.warn('landmark ' + id + ' twice'); o.id = id; o.file = here(); o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
   function mesh(k, cast) { var m = new T.Mesh(k.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
+  L.uFar = uFar;
+  // a number for the shader's list of who is seen from near; only those with a detail need one, and local ones give it back
+  var free = []; for (var fi = 0; fi < MAXN - 1; fi++) free.push(MAXN - 2 - fi);
+  function number(o) { o.i = o.detail && free.length ? free.pop() : MAXN - 1; }
+  function shell(k, o, j) {
+    var n = k.X.length; number(o); k.lm = o; k.own = scope(o.file); k.i = o.i; k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + j * 13;
+    try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } o.tris = (k.X.length - n) / 3; o.on = true;
+  }
+  // what is solid, by squares of 128 m
+  function cells(list) {
+    var Q = {}, l = []; list.forEach(function (o) { (o.boxes || []).forEach(function (b) { var x = Math.floor(b.x / 128), z = Math.floor(b.z / 128), q = x + '_' + z; if (!Q[q]) l.push(Q[q] = { x: x * 128 + 64, z: z * 128 + 64, b: [], in: null }); Q[q].b.push(b); }); }); return l;
+  }
+  function drop(m) { L.root.remove(m); m.geometry.dispose(); }
+  function away(o) { if (o.mesh) drop(o.mesh); o.mesh = null; if (o.near_in) RP.W.drop(o.near_in); o.near_in = null; }   // a detail, and what was solid in it
   L.init = function () {
     table(); material(); L.root = new T.Group(); L.root.name = 'landmarks'; L.root.matrixAutoUpdate = false; R.scene.add(L.root);
-    var only = /[?&]lm=([^&]+)/.exec(location.search), k = new Kit(null, 0); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });
+    var only = /[?&]lm=([^&]+)/.exec(location.search); only = only && only[1].split(','); (L.before || []).forEach(function (f) { try { f(); } catch (e) { console.error('landmarks', e); } });
     // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
-    var G = {}; L.shells = []; L.tris = 0; void k;
-    L.list.forEach(function (o) {
-      if (only && only.indexOf(o.id) < 0) return; (o.cut || []).forEach(function (c, j) { RP.City.cut('lm-' + o.id + j, c[0], c[1], c[2] || 2); });
-      var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { k: new Kit(null, 0), seen: 0 }), k = g.k; g.seen = Math.max(g.seen, o.seen || 1e9);
-      var n = k.X.length; k.lm = o; k.i = o.i; k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + o.i * 13;
-      try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } o.tris = (k.X.length - n) / 3; o.on = true;
+    var G = {}, C = RP.City; L.shells = []; L.tris = 0; L.squares = {};
+    L.list.forEach(function (o, j) {
+      o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2); if (o.local) C.cuts[id].local = true; });
+      if (o.local) { var q = C.key(o.x, o.z); (L.squares[q] = L.squares[q] || { k: q, x: o.x, z: o.z, list: [], state: 0, mesh: null, cells: [] }).list.push(o); return; }
+      var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { k: new Kit(null, 0), seen: 0 }); g.seen = Math.max(g.seen, o.seen || 1e9); shell(g.k, o, j);
     });
     for (var key in G) { var g = G[key], m; if (!g.k.n) continue; m = mesh(g.k); m.name = 'landmarks ' + key; m.userData.seen = g.seen; L.shells.push(m); L.tris += g.k.X.length / 3; } L.shell = L.shells[0];
-    var Q = {}; L.cells = []; L.list.forEach(function (o) { (o.boxes || []).forEach(function (b) { var x = Math.floor(b.x / 128), z = Math.floor(b.z / 128), q = x + '_' + z; if (!Q[q]) L.cells.push(Q[q] = { x: x * 128 + 64, z: z * 128 + 64, b: [], in: null }); Q[q].b.push(b); }); });
+    L.cells = cells(L.list.filter(function (o) { return o.on; }));
+    C.on('tile', function (t) { var q = L.squares[t.k]; if (q && !q.state) q.state = 1; }); C.on('drop', function (t) { var q = L.squares[t.k]; if (q) leave(q); });
+    for (key in C.tiles) if (L.squares[key]) L.squares[key].state = 1;
   };
+  // the local ones of a square: state 0 not here, 1 wanted, 2 there
   var job = null;
+  function leave(q) {
+    if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) job = null;
+    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { uNear.value[o.i] = 0; free.push(o.i); } o.i = null; o.on = false; o.boxes = null; });
+    if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
+  }
+  // true while a landmark near here is still to come
+  L.busy = function (x, z, d) { for (var k in L.squares) { var q = L.squares[k]; if (q.state === 1 && Math.hypot(q.x - x, q.z - z) < (d || 300)) return true; } return false; };
+  function work() {   // one step of the job in hand
+    var o = job.o, k = job.k, q = job.q;
+    if (q) {
+      if (job.n < q.list.length) { o = q.list[job.n++]; shell(k, o, o.j); return; }
+      if (k.n) { q.mesh = mesh(k); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; job = null; return;
+    }
+    if (job.n < job.F.length) { try { k.at(); k.flood = null; job.F[job.n].call(o, k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; return; }
+    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true); else o.detail = null; if (o.i < MAXN - 1) uNear.value[o.i] = 1; o.dtris = k.X.length / 3; job = null;
+  }
   L.frame = function () {
-    var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null;
+    var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null, sq = null, sd = 1e9;
     for (i = 0; i < L.shells.length; i++) { o = L.shells[i]; if (o.userData.seen < 1e8) { d = o.geometry.boundingSphere; o.visible = Math.hypot(d.center.x - f.x, d.center.z - f.z) - d.radius < o.userData.seen; } }
-    // what is solid, by squares of 128 m: in within 170 m, out beyond 260
+    // solid things: in within 170 m, out beyond 260
     if (RP.W && RP.W.boxes) for (i = 0; i < L.cells.length; i++) { o = L.cells[i]; d = Math.hypot(Math.max(0, Math.abs(o.x - f.x) - 64), Math.max(0, Math.abs(o.z - f.z) - 64)); if (d < 170 && !o.in) o.in = o.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (d > 260 && o.in) { RP.W.drop(o.in); o.in = null; } }
+    for (i in L.squares) { o = L.squares[i]; if (o.state === 1) { d = Math.hypot(o.x - f.x, o.z - f.z); if (d < sd) { sd = d; sq = o; } } }
     for (i = 0; i < L.list.length; i++) {
       o = L.list[i]; if (!o.on) continue; d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))); o.d = d;
-      if (d > o.near + 70 && o.mesh) { L.root.remove(o.mesh); o.mesh.geometry.dispose(); o.mesh = null; uNear.value[i] = 0; }
+      if (d > o.near + 70 && o.mesh) { away(o); if (o.i < MAXN - 1) uNear.value[o.i] = 0; }
       if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }
-    if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.i * 13; }
-    if (job) {
-      var t0 = performance.now(); o = job.o;
-      do { if (job.n < job.F.length) { try { job.k.at(); job.k.flood = null; job.F[job.n](job.k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; }
-        else { if (job.k.n) o.mesh = mesh(job.k, true); else o.detail = null; uNear.value[o.i] = 1; o.dtris = job.k.X.length / 3; job = null; } } while (job && (L.now || performance.now() - t0 < 1.5));
-    }
+    if (!job && sq) job = { q: sq, k: new Kit(null, 0), n: 0 };
+    if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.j * 13; }
+    if (job) { var t0 = performance.now(); do work(); while (job && (L.now || performance.now() - t0 < 1.5)); }
+  };
+  // builds one by itself and throws it away: { shell, detail: triangles, ms: the slowest piece, error }; tests/landmarks-each.js asks it of all
+  L.weigh = function (o) {
+    var r = { id: o.id, local: !!o.local, shell: 0, detail: 0, ms: 0, error: null }, k; [[o.shell], [].concat(o.detail || [])].forEach(function (F, n) {
+      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn.call(o, k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3; if (n) r.solids = k.solids;
+      for (var i = 0; i < k.P.length; i++) if (!isFinite(k.P[i])) { r.error = r.error || 'a corner that is not a number'; break; }
+    }); return r;
   };
   RP.sys.add('landmarks', { order: 12, init: L.init, frame: L.frame });
 })();

@@ -1,7 +1,8 @@
 /*
  * Hunger Trials: personal goals. Eight things to try that ask for a different match each (win without a bow, stay out of the middle, live through a
  * night...), listed on the menu with how far you are. Each gives a title to stand beside your own name on the menu and the end screen. Titles are earned
- * only: nothing here is sold, costs anything or makes anyone stronger, and nobody else is sent them.
+ * only: nothing here is sold, costs anything or makes anyone stronger. Online the others see your title in the room's list and on the end screen: only the
+ * goal's id is sent, at the end of your look's line (HK.lookOf in core.js), and an id that is not in HK.TITLES there is ignored.
  *
  * Kept in this browser: localStorage 'hemlock:goals' = { v: 1, n: { <id>: how far }, t: '<id of the title worn, or empty>' }. Anything missing or odd
  * reads as nought. (Apart from 'hemlock:record', so a page from before this keeps the record and leaves the goals alone.)
@@ -37,6 +38,7 @@
   G.state = () => { const o = G.load(); return LIST.map(g => { const c = count(g, o.n[g.id]); return { id: g.id, say: g.say, title: g.title, n: c, of: g.of, done: c >= g.of, worn: o.t === g.id }; }); };
   // the title you wear, in the language of the moment ('' for none)
   G.title = () => { const g = get(G.load().t); return g ? HK.t(g.title) : ''; };
+  G.titleOf = id => { const g = get(HK.titleOf(id)); return g ? HK.t(g.title) : ''; };
   G.wear = id => { const o = G.load(), g = get(id); if (!g || count(g, o.n[id]) < g.of) return; o.t = o.t === id ? '' : id; save(o); };
   // k more towards a goal (for the levels: that level's bit; for the wild foods: the most in one match)
   function add(id, k) {

@@ -5,5 +5,16 @@ Needs Python 3 with numpy and Pillow. All sources are CC0 (`credits/streets.md`)
     mkdir src && cd src && python3 -I ../fetch.py && cd ..     # downloads the photographs (about 100 MB, not kept in the repo)
     python3 -I leaves.py src out [cells]                       # 16 cells of leaves: assets/streets/leaves.2048.webp, leaves.low.webp
     python3 -I surf.py src out                                 # barks, paint, film, boards: assets/streets/surf.512.webp, surf.low.webp
+    node far.js && python3 -I far.py                           # the far trees' pictures: assets/streets/far.webp (needs the web server, see far.js)
+
+`far.webp` is photographed from the game's own trees. Run its two commands again, and raise `VERSION` in `js/city/pool.js`, whenever a tree in `js/city/trees.js`, its leaves or its bark change, or trees will change as they go into the distance.
+
+While the game loads, a worker (`js/city/grow.js`) takes these files apart and grows the trees with the same `pool.js` and `trees.js` as the page. So neither file may touch the page while it loads, and `trees()` and `small()` may use only `P`, `RP.M.rng` and `RP.R.qname`. Without a worker the page does it itself, as before (about half a second more of script).
 
 The cells of the leaf sheet, in order: plane, locust, pear, oak, ginkgo, cherry, elm, box, ivy, umbel, grass, straw, fern, yew, herb, blossom. `js/city/trees.js` and `js/city/park.js` use them by name.
+
+`surf.py` prints the average colour of every surface. When one changes, copy its line into `P.MEAN` in `js/city/pool.js` and raise `VERSION` there, or barks and paint come out in the wrong colour.
+
+Where the woods of Central Park are, and how thick, is `RP.Park.wood(x, z)` in `js/city/park.js` (`LAWN` and `THICK` list the open lawns and the thickets).
+
+`python3 subway.py <folder>` (needs numpy, shapely and pyproj) downloads the State's and the City's records and writes `assets/streets/subway.json`; what the numbers mean stands at its top. Raise `?v=` in `js/city/subway.js` when it changes.
