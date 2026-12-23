@@ -3,7 +3,7 @@
 # which are 157 m above the sea. The whole complex was laid out as one drawing, so it is built from the published measures and not
 # from the map, which has the tomb, the pool and the gate a few metres out of line with each other.
 import math,zlib
-from shapely.geometry import Polygon,box
+from shapely.geometry import Polygon,Point,box
 from shapely.ops import unary_union
 WORLD=(-480,480,-660,760); ASL=157.0; ZERO=0.0      # heights are not measured from the ground under the middle of the map, as they are elsewhere, but from the garden's walks
 rect=lambda a,b,c,d:[(a,c),(b,c),(b,d),(a,d)]      # x from a to b, y from c to d
@@ -43,6 +43,9 @@ ARM=(TANK+1.2,HG[1]-EDGE+0.4,HG[0]-EDGE-8.4); POOL=8.6; BATH=(74.0,82.0,-5.5,5.5
 WATER=[(rect(-CH,CH,*sorted((CY+s*ARM[0],CY+s*ARM[1]))),-0.14) for s in (1,-1)]+[(rect(*sorted((s*ARM[0],s*ARM[2])),CY-CH,CY+CH),-0.14) for s in (1,-1)]+[(rect(-POOL,POOL,CY-POOL,CY+POOL),1.02)]+[(rect(*sorted((s*BATH[0],s*BATH[1])),*BATH[2:]),TERRACE-0.16) for s in (1,-1)]
 AREAS+=[['water',[[[round(x,2),round(y,2)] for x,y in r]],z] for r,z in WATER]
 LAY+=[(rect(a-0.7,b+0.7,c-0.7,d+0.7),z-1.3) for r,z in WATER if abs(z)<0.5 or z>1.05 for a,b,c,d in [(r[0][0],r[1][0],r[0][1],r[2][1])]]
+_in=box(-HX,FY0,HX,TY1).difference(unary_union([g.buffer(0) for g in lawns()+beds()]+[Polygon(r) for r in FLAWN+CLAWN]))      # stone everywhere else inside the walls
+AREAS=[['paved',[[[round(x,2),round(y,2)] for x,y in r.coords[:-1]] for r in [_in.exterior,*_in.interiors]]]]+AREAS
+LAY+=[(rect(-19,19,373,411),-6.6)]      # round the dry pool across the river
 # ---- the town: brick and plaster, two to four floors, packed close
 def rnd(b,k=0): c=b['g'].centroid; return zlib.crc32(f'{c.x:.1f} {c.y:.1f} {k}'.encode())/4294967296
 def hand(b): return CLEAR.contains(b['g'].centroid)
@@ -72,7 +75,8 @@ def areas(A):      # nothing the map says about the complex itself; bare earth a
                 if q.geom_type=='Polygon' and q.area>20: out.append([a[0],[[[round(x,1),round(y,1)] for x,y in r.coords[:-1]] for r in [q.exterior,*q.interiors]],*a[2:]])
         else: out.append(a)
     return out+mine+DIRT
-DIRT=[]
+# sand and mud on both banks of the river
+DIRT=[['dirt',[r]] for r in ([[-480,58],[-300,64],[-150,79],[0,95],[157,119],[290,152],[480,215],[480,120],[290,100],[200,60],[157,56.5],[-157,56.5],[-300,40],[-480,30]],[[-480,268],[-300,234],[-175,220],[-90,223],[110,255],[175,281],[225,310],[300,358],[480,481],[480,560],[300,440],[165,372],[140,345],[-139,345],[-260,362],[-480,372]])]
 def trees(t): return t
 def EXTRA(load):
     w=[]
@@ -87,5 +91,5 @@ def _height(a,x,y,seen):
     import numpy as np; r=np.modf(np.abs(np.sin(x*12.9898+y*78.233)*43758.5453))[0]; r2=np.modf(np.abs(np.sin(x*3.71+y*9.17)*9358.5453))[0]
     n=np.where(a<70,1+1.6*r,np.where(a<160,1.6+2*r,np.where(a<420,2+2.6*r,np.where(a<1500,2+3.4*r*r2,1+3*r)))); return np.round(n)*3.05+0.9
 def _look(x,h,k,a): r=(k*7919)%100; return 4 if a>3000 else 8 if r<40 else 9 if r<68 else 13
-FORT=(-1500,1330,470)      # Agra Fort is built by hand (agra.js)
-FAR=dict(dem=('tajdem.npy',28,77,157.0),box=(-7600,7600,-7600,7600),every=100,px=8,near=1500,city=9000,trees=9000,town=lambda x,y:x>-1e9,skip=[],height=_height,look=_look,open=('farmland','orchard','park','garden','golf_course'))
+FORT=Polygon([(-1766,194),(-1765,312),(-1803,312),(-1812,331),(-1817,444),(-1810,462),(-1776,473),(-1782,482),(-1801,478),(-1807,546),(-1816,553),(-1845,664),(-1854,799),(-1865,850),(-1862,903),(-1907,898),(-1917,931),(-1937,921),(-2042,944),(-2058,926),(-2150,883),(-2176,867),(-2245,818),(-2269,816),(-2267,795),(-2316,738),(-2339,733),(-2337,647),(-2358,647),(-2359,662),(-2372,670),(-2400,650),(-2392,626),(-2402,547),(-2350,542),(-2363,465),(-2341,458),(-2287,386),(-2287,364),(-2261,360),(-2177,316),(-2163,287),(-2108,271),(-1982,148),(-1922,162),(-1896,174),(-1812,171),(-1805,197)])      # Agra Fort, built by hand (agra.js)
+FAR=dict(dem=('tajdem.npy',28,77,157.0),box=(-7600,7600,-7600,7600),every=100,px=8,near=1500,city=9000,trees=9000,town=lambda x,y:x>-1e9,skip=[FORT,Point(-2568,795).buffer(60),Point(-1099,1983).buffer(45)],height=_height,look=_look,open=('farmland','orchard','park','garden','golf_course'))

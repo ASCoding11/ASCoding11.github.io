@@ -82,7 +82,7 @@
 
   /* ---------- the platform ---------- */
   const NB = 5.35, NC = 8;      // the eight-sided foot of each minaret
-  const ST = TB.STAIR = { x: 11.4, z: S + 3.1, in: 1.55, t0: S + 0.55, t1: S + 2.55, run: 8.9 };      // the stairs on the south side: two flights, left and right of one door
+  const ST = TB.STAIR = { x: 12.1, z: S + 3.1, in: 1.55, t0: S + 0.55, t1: S + 2.55, run: 8.9 };      // the stairs on the south side: two flights, left and right of one door
   X.push(T => {
     const b = J.cell(T, 'plinth'), det = T.detail, Hh = H0 - TP;
     // the top: one patterned floor, with holes where the tomb stands and where the stairs come up
@@ -96,6 +96,8 @@
     const rail = (x0, x1, z) => { white(b, 0.98); b.box(x0, 0, z - 0.34, x1, 0.12, z, 'yxX'); b.set('jali').tint(0.698, 0.691, 0.673); b.box(x0, 0.12, z - 0.26, x1, 0.62, z - 0.08, 'yYxX'); white(b); b.box(x0, 0.62, z - 0.32, x1, 0.76, z - 0.02, 'xX'); const n = Math.max(1, Math.round((x1 - x0) / 2.6)); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; b.box(x - 0.11, 0, z - 0.35, x + 0.11, 0.92, z + 0.01, 'y'); } };
     FR.forEach((deg, k) => { const e = S - NB * 0.93; P.stand(b, 0, 0, H0, deg); if (k) rail(-e, e, S); else { rail(-e, -ST.x, S); rail(ST.x, e, S); rail(-ST.x, ST.x, ST.z); } b.pop(); }); for (const s of [-1, 1]) { P.stand(b, s * ST.x, -S, H0, s > 0 ? 90 : 270); b.push(); b.move(s > 0 ? -3.1 : 0, 0, 0); rail(0, 3.1, 0); b.pop(); b.pop(); }
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (let i = 0; i < NC; i++) { const deg = i * 45, u = Math.sin(deg * PI / 180) * sx + Math.cos(deg * PI / 180) * sy; if (u < -0.1) continue; const len = 2 * NB * Math.sin(PI / 8); P.stand(b, sx * S, sy * S, H0, deg); rail(-len / 2, len / 2, NB * Math.cos(PI / 8)); b.pop(); }
+    // the corner towers' feet join the rail with half a side each
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const [deg, q] of [[sx > 0 ? 270 : 90, sx > 0 ? -sy : sy], [sy > 0 ? 180 : 0, sy > 0 ? sx : -sx]]) { const len = NB * Math.sin(PI / 8); P.stand(b, sx * S, sy * S, H0, deg); rail(q > 0 ? 0 : -len, q > 0 ? len : 0, NB * Math.cos(PI / 8)); b.pop(); }
     // the block the stairs run in: a doorway in the middle, steps going up both ways behind the wall
     P.stand(b, 0, 0, TP, 180); const da = arch(2.3, 3.5, 0, 0); b.push(); b.move(0, 0, ST.z); white(b); b.extrude(rect(-ST.x, 0, ST.x, Hh), [K.openingPts(da, 10)], -(ST.z - ST.t1), 0, { sides: false, holeTint: 0.9 }); white(b, 0.985); J.archRim(b, da, 0.16, 0.09, 10); frame(b, -2.1, 0, 2.1, 4.75, 0.2, 0.09, 0); J.spandrels(T, b, da, 'spand', 0.012, 80); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const x = s * (3.7 + i * 3.0); frame(b, x - 1.38, 0.62, x + 1.38, Hh - 0.5, 0.13, 0.06, 0.1); if (det > 0) { b.extrude(rect(x - 1.14, 0.72, x + 1.14, Hh - 0.72), [J.lobes(1.86, Hh - 1.75, x, 0.76, det > 1 ? 9 : 5)], 0, 0.055, { holeTint: 0.9 }); J.art(T, b, 'plant', x, 2.05, 0.02, 1.3, 1.9, 60); } } b.box(-ST.x, 0, 0, -1.2, 0.42, 0.24, 'yzxX'); b.box(1.2, 0, 0, ST.x, 0.42, 0.24, 'yzxX'); b.box(-ST.x, Hh - 0.12, 0, ST.x, Hh, 0.26, 'zxX'); b.pop();
     for (const s of [-1, 1]) { b.push(); b.move(s * ST.x, 0, 0); b.turn(s * PI / 2); white(b); s > 0 ? b.quad(-ST.z, 0, 0, -S, 0, 0, -S, Hh, 0, -ST.z, Hh, 0) : b.quad(S, 0, 0, ST.z, 0, 0, ST.z, Hh, 0, S, Hh, 0); b.pop(); }
@@ -107,7 +109,7 @@
     for (const s of [-1, 1]) P.deck(T, s * ST.in, -(ST.t0 + ST.t1) / 2, s > 0 ? 90 : 270, -1.0, 1.0, 0, ST.run, TP, H0); D.push({ p: [[[-ST.in, -ST.z - 0.6], [ST.in, -ST.z - 0.6], [ST.in, -ST.t0], [-ST.in, -ST.t0]]], h: TP + 0.02 });
     const W = T.solidWalls, up = [H0 - 0.6, H0 + 2.2], lo = [TP - 1.5, H0 - 0.7], e = S - NB * 0.93, wall = (a, c, q) => W.push([a[0], a[1], c[0], c[1], q[0], q[1]]), both = (a, c) => { wall(a, c, up); wall(a, c, lo); };
     both([-e, S], [e, S]); both([S, -e], [S, e]); both([-S, -e], [-S, e]); for (const s of [-1, 1]) { both([s * e, -S], [s * ST.x, -S]); both([s * ST.x, -S], [s * ST.x, -ST.z]); wall([s * ST.x, -ST.z], [s * 1.15, -ST.z], lo); wall([s * 1.15, -ST.z], [s * 1.15, -ST.t1], lo); wall([s * 1.15, -ST.t1], [s * (ST.in + ST.run), -ST.t1], [TP - 1, H0 + 2.2]); } wall([-ST.x, -ST.z], [ST.x, -ST.z], up); wall([-ST.in - ST.run, -ST.t0], [ST.in + ST.run, -ST.t0], [TP - 1, H0 + 2.2]);
-    for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const o = oct(sx * S, sy * S, NB), m = oct(sx * S, sy * S, 3.1); for (let i = 0; i < 8; i++) { const p = o[i], q = o[(i + 1) % 8], mx = (p[0] + q[0]) / 2 - sx * S, my = (p[1] + q[1]) / 2 - sy * S; if (mx * sx + my * sy > -0.5) both(p, q); wall(m[i], m[(i + 1) % 8], [H0 - 1, H0 + 45]); } }
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const o = oct(sx * S, sy * S, NB), m = oct(sx * S, sy * S, 3.1); for (let i = 0; i < 8; i++) { const p = o[i], q = o[(i + 1) % 8], mx = (p[0] + q[0]) / 2 - sx * S, my = (p[1] + q[1]) / 2 - sy * S; if (mx * sx + my * sy > -0.5) both(p, q); else if (Math.abs(mx) < 0.1 || Math.abs(my) < 0.1) { const c = Math.abs(mx) < 0.1 ? 0 : 1, far = (c ? p[1] * sy > q[1] * sy : p[0] * sx > q[0] * sx) ? p : q; both([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], far); } wall(m[i], m[(i + 1) % 8], [H0 - 1, H0 + 45]); } }
   });
 
   /* ---------- the minarets ---------- */

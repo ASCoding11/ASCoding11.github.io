@@ -38,9 +38,9 @@
 
   /* ---------- the terrace ---------- */
   X.push(T => {
-    const b = J.cell(T, 'terrace'), D = T.decks = T.decks || [], W = T.solidWalls, det = T.detail, B = [74, 82, 5.5], bath = s => rect(...[s * B[0], s * B[1]].sort((p, q) => p - q), 0, 0).map((q, i) => [q[0], i < 2 ? -B[2] : B[2]]), out = rect(-HX, J.TY0, HX, J.TY1), x1 = 51.6;
+    const b = J.cell(T, 'terrace'), D = T.decks = T.decks || [], W = T.solidWalls, det = T.detail, B = [74, 82, 5.5], bath = s => rect(Math.min(s * B[0], s * B[1]), -B[2], Math.max(s * B[0], s * B[1]), B[2]), out = rect(-HX, J.TY0, HX, J.TY1), x1 = 51.6;
     // starry paving round the tomb, plain slabs further out
-    floor(b, 'starpave', [1, 1, 1], TP, rect(-x1, J.TY0, x1, J.TY1), [rect(-S + 1, -S + 1, S - 1, S - 1)]); for (const s of [-1, 1]) { const r = rect(...[s * x1, s * HX].sort((p, q) => p - q), J.TY0, J.TY1); r.forEach((q, i) => { q[1] = i < 2 ? J.TY0 : J.TY1; }); floor(b, 'flagred', [0.98, 0.96, 0.95], TP, r, [bath(s)]); }
+    floor(b, 'starpave', [1, 1, 1], TP, rect(-x1, J.TY0, x1, J.TY1), [rect(-S + 1, -S + 1, S - 1, S - 1)]); for (const s of [-1, 1]) { const r = rect(Math.min(s * x1, s * HX), J.TY0, Math.max(s * x1, s * HX), J.TY1); floor(b, 'flagred', [0.98, 0.96, 0.95], TP, r, [bath(s)]); }
     D.push({ p: [out, bath(-1), bath(1)], h: TP });
     // the tanks for washing before prayer: a stone kerb with a scalloped inner edge, and fountains
     for (const s of [-1, 1]) { P.stand(b, s * 78, 0, TP, 90); const w = B[2], d = 4; red(b, 1.04); [[-w - 0.7, -d - 0.7, w + 0.7, -d], [-w - 0.7, d, w + 0.7, d + 0.7], [-w - 0.7, -d, -w, d], [w, -d, w + 0.7, d]].forEach(q => b.box(q[0], 0, q[1], q[2], 0.17, q[3], 'y')); red(b, 0.7); b.quad(-w, -1.2, d, w, -1.2, d, w, -1.2, -d, -w, -1.2, -d); [[0, d], [PI / 2, w], [PI, d], [-PI / 2, w]].forEach(([a, e], i) => { const l = i % 2 ? d : w; b.push(); b.turn(a); b.quad(l, -1.2, -e + 0, -l, -1.2, -e, -l, 0, -e, l, 0, -e); b.pop(); }); for (const [x, z] of [[-3.4, 0], [0, 0], [3.4, 0]]) { b.push(); b.move(x, -0.5, z); white(b, 0.95); J.bud(b); b.pop(); } b.pop(); const o = bath(s); o.forEach((q, i) => { const r = o[(i + 1) % 4]; W.push([q[0], q[1], r[0], r[1], TP - 2, TP + 1.6]); }); }
