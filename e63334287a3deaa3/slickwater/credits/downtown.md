@@ -47,3 +47,4 @@ The Seaport (js/city/landmarks/fultonstreet.js, downtownrows.js): Schermerhorn R
 478 Broadway (js/city/landmarks/downtownmore.js): SoHo-Cast Iron Historic District designation report (LP-0768, 1973), New York City Landmarks Preservation Commission.
 
 The Commons (four buildings in downtownrows.js): African Burial Ground & The Commons Historic District, NYC Open Data gpmc-yuvp.
+Barclay-Vesey Building and 60 Hudson Street (downtowntowers.js): Landmarks Preservation Commission designation reports LP-1745 (1991) and LP-1749 (1991), texts, plans and photographs used as reference only.

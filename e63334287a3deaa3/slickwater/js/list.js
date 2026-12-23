@@ -141,6 +141,7 @@
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
+      city/landmarks/downtowntowers
       city/landmarks/fultonstreet
       city/landmarks/bridgefoot
       city/beyond

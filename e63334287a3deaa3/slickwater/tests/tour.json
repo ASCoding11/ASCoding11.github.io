@@ -368,5 +368,8 @@
 {"area": "chelsea", "name": "The seminary's West Building", "at": [-705, 1.7, 1995, 330, 12]},
 {"area": "chelsea", "name": "The professors' houses on 20th Street", "at": [-668, 1.7, 1995, 40, 12]},
 {"area": "chelsea", "name": "The brick block on Sixth at 22nd", "at": [268, 1.7, 1775, 125, 14]},
+{"area": "downtown", "name": "The walk under the arches of Vesey Street", "at": [330, 1.7, 5433.5, 95, 10]},
+{"area": "downtown", "name": "Barclay-Vesey Building from Washington Street", "at": [430, 2, 5404, 275, 14]},
+{"area": "tribeca", "name": "60 Hudson Street: the folded brick screen", "at": [410, 2, 4850, 85, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

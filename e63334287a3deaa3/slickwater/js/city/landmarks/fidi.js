@@ -338,18 +338,8 @@
   L.walkSteps = function (k, x, z, hw, y, run) { var n = Math.ceil(y / 0.36), i; for (i = 0; i < n; i++) k.solid2(x, z + run * (i + 0.5) / n, hw, run / n / 2, 0, y * (n - i) / n); };
   L.town('goldman', { local: false, near: 0, shell: function (k) { k.mass('goldman', { s: 'dGlass', base: [11, 'dLobby', { fl: 2 }, false], lip: 'dSilver' }); } });
 
-  // ------------------------------------------------------------------ the Barclay-Vesey Building (1926): the first deco skyscraper, a brown brick mountain; you walk under its arches on Vesey Street
+  // ------------------------------------------------------------------ the Barclay-Vesey Building (1926): the first deco skyscraper, a brown brick mountain; the building itself: downtowntowers.js
   S('dBrown', { tex: 'brickbuff', wall: '#a08061', sp: '#6e5a48', mu: '#3c3732', bay: 2.7, w: 1.5, fh: 3.95 }, 'dLimV'); S('dBrownP', { kind: 0 }, 'dBrown');
-  L.town('barclayVesey', {
-    local: false, near: 200, high: 90,
-    shell: function (k) {
-      var P = L.wound(D.barclayVesey.l[0][2]), f = L.wallOf(P, 0.02, 1), n = 4, i, inn; f.i %= n; k.mass('barclayVesey', { s: 'dBrown', lip: 'dLim' + 'P2', solid: false, from: 52.2 }); k.prism(P, 13, 52.1, 'dBrown', { t: 1.2 }); k.cap(P, 52.1, 'gravel'); k.parapet(P, 52.1, 1.6, 'limeP', 0.5); k.cornice(P, 12.6, [[0, 0], [0.4, 0.2], [0.4, 0.9], [0, 1]], 'limeP');
-      k.prism(P, 0, 13, 'dArch', { fl: 1, each: function (q) { return q === f.i ? false : null; } }); k.at(f.x, f.z, f.yaw); var w = f.len, H = [], m = 12; for (i = 0; i < m; i++) H.push(k.arch(1.5 + (i + 0.5) * (w - 3) / m, 0, 4.6, 5.2, 10)); k.face(-w / 2, 0, w / 2, 0, 0, [0, 0, w, 0, w, 13, 0, 13], H, 'lime', { deep: 1.1, rim: false });
-      k.quad([-w / 2, 0, -5.4], [w / 2, 0, -5.4], [w / 2, 9, -5.4], [-w / 2, 9, -5.4], 'dStore'); k.flood = ['#ffd9a0', 0.9, 0.9, 0, 9]; k.cap([-w / 2, -5.4, w / 2, -5.4, w / 2, -0.9, -w / 2, -0.9], 8.4, 'dBuffP', { down: true }); k.flood = null; k.cap([-w / 2, -5.4, w / 2, -5.4, w / 2, 0, -w / 2, 0], 0.15, 'granite');
-      for (i = 0; i <= m; i++) k.solid2(-w / 2 + 1.5 + i * (w - 3) / m, -0.55, (w - 3) / m / 2 - 2.3, 0.55, 0, 13); k.solid2(0, -2.6, w / 2, 2.6, 8.6, 52); k.at(); inn = P.slice(); var a = f.i * 2, b = (a + 2) % 8, s = [Math.sin(f.yaw) * 5.4, Math.cos(f.yaw) * 5.4]; inn[a] -= s[0]; inn[a + 1] -= s[1]; inn[b] -= s[0]; inn[b + 1] -= s[1]; k.hull(inn, 0, 52);
-      var T = D.barclayVesey.l.filter(function (l) { return l[0] > 139; })[0][2], o = k.on(T, 0, 1); k.flood = ['#ffe6bd', 0.6, 0.9, 120, 152]; k.box(0, 0, o.w - 3, o.d - 3, 148.6, 152, 'dBrownP'); L.four(1, [0], function () {}); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { k.box(c[0] * o.w / 2, c[1] * o.d / 2, 3, 3, 138, 151, 'limeP'); }); k.flood = null;
-    }
-  });
   S('dLimP2', { kind: 0, tex: 'stone', wall: '#c8bda8', jh: 0.9 }, 'dLim');
 
   // ------------------------------------------------------------------ 90 West Street (1907): cream terracotta, thin gothic shafts, and a green mansard with a crowd of dormers
