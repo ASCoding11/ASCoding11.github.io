@@ -46,6 +46,7 @@
       city/subway
       city/paint
       city/props
+      city/dining
       city/fronts
       city/park
       city/medians
