@@ -18,7 +18,7 @@
   var cam = { x: n('x', 0), y: n('y', 1.7), z: n('z', 20), yaw: n('yaw', 0) * Math.PI / 180, pitch: n('pitch', 0) * Math.PI / 180, vx: 0, vz: 0 }, keys = {}, still = 0;
   window.__cam = cam; window.__ready = false; window.__go = function (o) { for (var k in o) cam[k] = k === 'yaw' || k === 'pitch' ? o[k] * Math.PI / 180 : o[k]; still = 0; window.__ready = false; placed = false; };
   var id = P.get('room') || 'garage', placed = false; function place() { var r = RP.Rooms.all[id]; if (placed || P.get('world')) return; placed = true; var a = r.at(cam.x, cam.y, cam.z); cam.x = a.x; cam.y = a.y; cam.z = a.z; cam.yaw = Math.PI - (cam.yaw + r.yaw); }
-  s.src = 'js/list.js'; s.setAttribute('data-with', P.get('with') || 'base light city streets rooms'); s.onload = function () { SCRIPTS.then(go).catch(function (e) { console.error(e && e.stack || e); }); }; document.head.appendChild(s);
+  s.src = 'js/list.js'; s.setAttribute('data-with', P.get('with') || 'base light city landmarks streets rooms'); s.onload = function () { SCRIPTS.then(go).catch(function (e) { console.error(e && e.stack || e); }); }; document.head.appendChild(s);
   function go() {
     var R = RP.R; R.init(document.getElementById('view')); R.renderer.debug.checkShaderErrors = true; RP.G.focus = cam;
     return RP.sys.load().then(function () {

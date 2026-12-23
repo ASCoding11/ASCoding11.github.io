@@ -475,6 +475,7 @@
       if (mv.d < 0.8 || g.stuckT > 3) { g.pi = (g.pi + 1) % g.patrol.length; g.wait = wp.wait == null ? 2 + Math.random() * 3 : wp.wait; g.path = null; g.stuckT = 0; return; }
       moveBody(g, mv.dx, mv.dz, TU.walk * 0.9, dt, true);
     } else {
+      if (!isFinite(g.post.yaw)) g.post.yaw = isFinite(g.yaw) ? g.yaw : 0;   // (a post given as a place only: he turned to nowhere, his gun fell to nowhere, and the sound of that took the game down)
       var d = Math.hypot(g.post.x - g.pos.x, g.post.z - g.pos.z);
       if (d > 1 && g.stuckT > 3) { g.post.x = g.pos.x; g.post.z = g.pos.z; g.stuckT = 0; g.path = null; }   // can't get back to his post: this is his post now
       else if (d > 1) { var m2 = goTo(g, g.post.x, g.post.z, dt); moveBody(g, m2.dx, m2.dz, TU.walk, dt, true); }

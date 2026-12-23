@@ -21,3 +21,5 @@ What is painted on the road (`assets/streets/paint.json`, made by `tools/streets
 The words, bicycles and arrows (`assets/streets/paint.png`) are our own drawing (`tools/streets/paintsym.py`).
 
 Where the trees stand and how thick their trunks are comes from the City's street tree census: see `credits/city.md`.
+
+Which corners have brown street signs and old lamps (`assets/streets/old.json`, made by `tools/streets/districts.py`): **NYC Open Data**, https://data.cityofnewyork.us/d/skyk-mpzq : "Historic Districts" (Landmarks Preservation Commission).

@@ -24,7 +24,7 @@ PARKS = {
   # ---- small squares, where a triangle of trees and benches was won from the traffic
   'herald': dict(of=[1121582607], base='hexa', trees=MIX, fence='fence', edge=('fence', 1.1), lamps=13, benches=0.5),
   'greeley': dict(of=[1121932385], base='hexa', trees=MIX, fence='fence', edge=('fence', 1.1), lamps=13, benches=0.5),
-  'worth': dict(of=[1500206154], base='hexa', trees=MIX, fence='fence', edge=('fence', 1.1), lamps=13, benches=0.5),
+  'worth': dict(of=[1500206154], base='hexa', trees=[['locust', 6]], fence='fence', edge=('fence', 1.1), lamps=13, benches=0.5),
   'christopher': dict(of=[30657456], base='hexa', trees=MIX, fence='fence', edge=('fence', 1.1), lamps=13, benches=0.5),
   'sheridan': dict(of=[30657462], base='bed', paths=2.2, pave='brick', trees=MIX, rim=('iron', 1.5), plant=8, lamps=12, benches=0.5),
   'jackson': dict(of=[22961817], base='hexa', trees=MIX, fence='fence', edge=('fence', 1.1), lamps=13, benches=0.5),
@@ -150,7 +150,11 @@ PARKS = {
   'east2': dict(river=True, long=ERP, of=[108235842], clip=[2600, 3400, 3200, 3880], base='hexa', trees=MIX, edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
   'east3': dict(river=True, long=ERP, of=[108235842], clip=[2600, 3880, 3200, 4350], base='hexa', trees=MIX, edge=('low', 0.45), lamps=19, benches=0.35, bed='grasses', skirt=0),
   'eastway0': dict(river=True, of=[16066428], clip=[1100, 6000, 1600, 6600], base='hexa', trees=[['locust', 9]], lamps=18, benches=0.35, bed='grasses', skirt=0),
-  'eastway1': dict(river=True, of=[16066428], clip=[1300, 5500, 1750, 6000], base='hexa', trees=[['locust', 9]], lamps=18, benches=0.35, bed='grasses', skirt=0),
+  # Pier 15 (its upper decks and stairs: js/city/parks/eastriver.js), the piers of the Seaport
+  'pier15': dict(river=True, poly=[[1483.2, 5856.0, 1633.4, 5911.2, 1623.9, 5937.0, 1473.7, 5881.8]], base='hexa', trees=[['locust', 6]], noTrees=True, drop=[328241589, 328241590, 328241591, 328241688], benches=0.1, nobench=[[1400, 5800, 1602, 5960]], norail=[[1400, 5800, 1700, 6000]], skirt=0,
+    steps=[(1509.6, 5889.6, 1508.8, 5892.0, 18.1, 0, 5.9, 36), (1540.9, 5885.6, 1541.7, 5883.5, 11.7, 3.3, 5.9, 16), (1560.6, 5889.1, 1561.5, 5886.8, 9.1, 0, 3.3, 20)]),
+  'seaport': dict(river=True, poly=[[1497, 5803, 1500, 5797, 1509, 5752, 1525, 5716, 1537, 5694, 1549, 5662, 1562, 5630, 1700, 5630, 1700, 5870, 1600, 5870]], base='slab', trees=[['locust', 7]], add=[('wood', [1499, 5801, 1524, 5789, 1562, 5794.5, 1600, 5806, 1660, 5832, 1640, 5862, 1600, 5850])], houses=False, noWater=True, lamps=20, benches=0.35, skirt=0),
+  'eastway1': dict(minus=[[1483.2, 5856.0, 1633.4, 5911.2, 1623.9, 5937.0, 1473.7, 5881.8]], river=True, of=[16066428], clip=[1300, 5500, 1750, 6000], base='hexa', trees=[['locust', 9]], lamps=18, benches=0.35, bed='grasses', skirt=0),
   'eastway2': dict(river=True, of=[16066428], clip=[1600, 5100, 2000, 5500], base='hexa', trees=[['locust', 9]], lamps=18, benches=0.35, bed='grasses', skirt=0),
   'eastway3': dict(river=True, of=[16066428], clip=[1800, 4740, 2500, 5100], base='hexa', trees=[['locust', 9]], lamps=18, benches=0.35, bed='grasses', skirt=0),
   'little': dict(noWater=True, of=[833335529], poly=[[-987, 2518, -914, 2493.5, -911.5, 2499, -960, 2516.5, -975, 2522.5, -987, 2524]], box=[[-945, 2583.5, -905, 2589.5]], base='pave', pave='hexa', grid=3, trees=[['locust', 7], ['cherry', 5], ['oak', 8], ['oak', 6]], lamps=0, benches=0, bed='grasses', skirt=0, houses=False),

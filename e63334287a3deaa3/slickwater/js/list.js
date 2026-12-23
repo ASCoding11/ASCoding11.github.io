@@ -68,7 +68,8 @@
       city/parks/central
       city/parks/memorial
       city/parks/through
-      city/parks/piers`,
+      city/parks/piers
+      city/parks/eastriver`,
 
     landmarks: `
       city/landmarks
@@ -111,7 +112,9 @@
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
+      city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
+      city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
       city/landmarks/villagesmore
@@ -187,10 +190,17 @@
     rooms: `
       rooms
       rooms/rob
+      rooms/lift
       rooms/garage
       rooms/diner
       rooms/deli
       rooms/jewel
+      rooms/bank
+      rooms/auction
+      rooms/precinct
+      rooms/loan
+      rooms/records
+      rooms/law
       es/rooms`,
 
     yards: `
@@ -272,8 +282,7 @@
       story/favours
       story/street
       story/recap
-      es/story
-    `,
+      es/story`,
 
     screens: `
       prefs
