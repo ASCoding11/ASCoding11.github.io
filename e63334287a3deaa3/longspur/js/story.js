@@ -158,7 +158,8 @@ story.begin = function (fresh) {
   if (fresh) { const set = S().set; LS.save = LS.fresh(); LS.save.set = set; }
   const s = S(); cur = null; stage = -1; story.job = null; clearUses(); life.clearGang(); if (story.coach) dropCoach(); setBottles(false); LS.resetAll(); LS.time.scale = 1;
   const q = s.at || spot('start'); pl.spawn(q.x, q.z, s.at ? q.a : PI / 2); if (s.horse) { let hx = s.horse.x, hz = s.horse.z; if (hx == null) { hx = q.x + 3; hz = q.z + 3; let bd = 150; for (const h of LS.town.spots.hitch || []) { const d = Math.hypot(h.x - q.x, h.z - q.z); if (d < bd) { bd = d; hx = h.x + 1.6; hz = h.z + 2.2; } } } pl.giveHorse(s.horse.coat, hx, hz, 0); } else if (pl.horse && !pl.horse.gone) { pl.horse.remove(); pl.horse = null; }
-  life.named('sheriff', { seed: 21, woman: 1, star: 1, hat: '#3a2c20', shirt: '#5d6a7d', name: 'Sheriff Brandt' }, spot('sheriff')); life.named('rancher', { seed: 31, hat: '#b9a888', stout: 1 }, spot('rancher')); life.named('foreman', { seed: 51, hat: 0, vest: '#3a2e23' }, spot('pay')); life.named('agent', { seed: 61, hat: '#1f1b18' }, spot('agent'));
+  life.named('sheriff', { seed: 21, woman: 1, star: 1, hat: '#3a2c20', vest: '#3a2e23', pants: '#3a3530', body: 'coatf', head: 'sheriff', name: 'Sheriff Brandt' }, spot('sheriff')); life.named('rancher', { seed: 31, hat: '#b9a888', body: 'tweed', head: 'tweed', moves: 'stout' }, spot('rancher'));
+  life.named('foreman', { seed: 51, hat: 0, shirt: '#8a7a62', body: 'work', head: 'vest' }, spot('pay')); life.named('agent', { seed: 61, hat: '#1f1b18', hatKind: 'derby', body: 'suit', head: 'linen' }, spot('agent'));
   refresh(); LS.state = 'play'; LS.emit('began', fresh);
   if (s.story === 0) { start(JOBS[0]); if (fresh) { say('You', 'Longspur. End of the line, and the Sheriff\'s wire said to come armed.'); } }
 };
