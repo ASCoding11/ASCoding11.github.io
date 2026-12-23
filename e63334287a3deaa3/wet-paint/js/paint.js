@@ -210,7 +210,7 @@
   function title() { $('eTitle').textContent = ART.title(cur.id); }
   function tell() {
     fine(cur); wash(); show(); var n = Math.floor(cur.like * 100 + 0.001); if (n + cur.flaw === seen) return; seen = n + cur.flaw; var ok = cur.like >= ENOUGH; $('eLike').textContent = n + '%'; $('eBar').style.transform = 'scaleX(' + n / 100 + ')'; box.classList.toggle('ok', ok); $('eDone').disabled = !ok; $('eDone').textContent = ok ? 'Done' : 'Keep painting';
-    $('eHold').textContent = cur.flaw ? flaw(cur.flaw) : L.t(ok ? 'It will hold for about {n} s.' : n > 15 && !cur.all ? 'Some colours are still missing.' : 'Pick a colour, then tap the shaded shapes.').replace('{n}', Math.round(cur.holds / 5) * 5); $('eHold').classList.toggle('off', !!cur.flaw);
+    $('eHold').textContent = cur.flaw ? flaw(cur.flaw) : L.t(ok ? 'It will hold for about {n} s.' : n > 15 && !cur.all ? 'Some colours are still missing.' : 'Pick a colour, then tap the shaded shapes.').replace('{n}', Math.round(cur.holds * (WP.easel.lasts || 1) / 5) * 5); $('eHold').classList.toggle('off', !!cur.flaw);
   }
   function tabs() {
     var t = $('eTabs'); while (t.firstChild) t.removeChild(t.firstChild); t.hidden = list.length < 2;

@@ -483,7 +483,19 @@
       if (MAP.door[c]) { d = MAP.DOORS[MAP.door[c] - 1]; return archY(d, Math.max(0, Math.min(1, ((d.ew ? x : z) - d.at[0]) / d.w))); }
       R = MAP.at(x, z); return R && !R.out ? R.h : 60;
     }
-    return { see: see, shown: shown, rooms: rooms, pictures: pictures, stats: stats, warm: warm, ready: ready, ceiling: ceiling, FLOORS: FLOORS };
+    // the lights go out in one room (null: on again everywhere): its walls and floor here, everything else in it through WP.Figure.dark. lit(id): what a plain material there is multiplied by
+    var NIGHT = new T.Color(0.2, 0.23, 0.36), DAY = new T.Color(1, 1, 1), out = null, nightFloor = null;
+    function dark(id) {
+      id = id || null; if (out === id) return; if (out) gloom(out, false); out = id; if (out) gloom(out, true); var b = WP.Figure.dark, r = out ? MAP.room[out].r : [0, 0, 0, 0]; b.box.value.set(r[0], r[1], r[2], r[3]); b.tint.value.copy(out ? NIGHT : DAY);
+    }
+    function gloom(id, on) {
+      rooms[id].group.children.forEach(function (m) {
+        var n = m.name.split('-')[0]; if (n === 'walls') m.material.color.copy(on ? NIGHT : DAY); else if (n === 'glow') m.visible = !on;
+        else if (n === 'floor') { if (on) { m.__day = m.material; nightFloor = m.material = m.material.clone(); m.material.color.copy(NIGHT); } else { m.material = m.__day; nightFloor.dispose(); } }
+      });
+    }
+    function lit(id) { return id && id === out ? NIGHT : null; }
+    return { dark: dark, lit: lit, see: see, shown: shown, rooms: rooms, pictures: pictures, stats: stats, warm: warm, ready: ready, ceiling: ceiling, FLOORS: FLOORS };
   };
   WP.world.FLOORS = FLOORS;
 })();

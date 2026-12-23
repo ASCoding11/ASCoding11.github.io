@@ -96,7 +96,7 @@
     R = { r: r, id: r.id, side: side, log: [], keys: {}, st: tally(r, []), bodies: {}, names: {}, art: {}, done: false, sentAt: 0, sent: '', changed: 0, tick: 0, paint: 0, n: 0, missing: {}, card: 0 };
     N.here().forEach(function (p) { R.names[p.uid] = p.n; }); i = uids(r, side).indexOf(me);
     at = side === 'g' ? [[22.5, 30.6, PI], [21.1, 31.4, PI], [23.9, 31.4, PI], [22.5, 32.4, PI], [20.2, 30.4, PI], [24.8, 30.4, PI], [21.4, 28.8, PI]][i % 7] : quiet(hash(r.id + me), []);
-    job.join({ side: side === 'g' ? 'guard' : 'thief', look: firstLook(r, me), ids: r.ids, shuts: r.close, at: at, rogues: null, crowd: { visitors: VISITORS, guards: 0, seed: r.seed | 0, time: Math.max(0, secs(N.now())), clock: function () { return R ? secs(N.now()) : START; } },
+    job.join({ side: side === 'g' ? 'guard' : 'thief', look: firstLook(r, me), ids: r.ids, tw: r.tw || '', shuts: r.close, at: at, rogues: null, crowd: { visitors: VISITORS, guards: 0, seed: r.seed | 0, time: Math.max(0, secs(N.now())), clock: function () { return R ? secs(N.now()) : START; } },
       need: need(r), thieves: uids(r, 't').length, LOCK: LOCK, RUN: RUN, time: function () { return R ? Math.max(0, (N.now() - R.r.t0) / 1000) : 0; }, step: step, did: did, painted: painted, arrest: arrest, freed: freed, mine: mine, busy: busy, next: next, lost: lost, prog: prog, tags: tags, marks: marks, quit: quit,
       caught: function () { return R ? R.st.caught : 0; }, age: function (f) { return f.hung ? Math.max(0, (N.now() - f.hung) / 1000) : 0; }, seed: function (w) { return hash(r.id + w.id) % 1000003; } });
     Object.keys(r.sides).forEach(function (id) { if (id !== me) body(id); });
@@ -145,7 +145,7 @@
     st.w.forEach(function (q, i) {
       var w = job.wanted[i], o = was.w[i]; w.by = q.by; if (q.step < 3 && w.fake && (w.fake.done || q.step < 2)) job.putBack(w); else if (q.step === 1 && w.step > 1) { w.step = 1; w.copy = null; }
       w.step = q.step; if (q.step === 2 && q.v !== w.v) { w.v = q.v; w.copy = null; picture(w); }
-      if (q.step > 2) { if (!w.fake) job.hang(w); if (!w.fake.done) { w.fake.done = true; w.fake.show(1); w.fake.roll.visible = false; } w.fake.hung = q.hung; w.fake.holds = q.holds; if (q.seen && !w.fake.noticed) w.fake.noticed = true; }
+      if (q.step > 2) { if (!w.fake) job.hang(w); if (!w.fake.done) { w.fake.done = true; w.fake.show(1); w.fake.roll.visible = false; } w.fake.hung = q.hung; w.fake.holds = job.lasting(q.holds); if (q.seen && !w.fake.noticed) w.fake.noticed = true; }
       if (old || q.step === o.step && q.seen === o.seen) return;
       if (q.step === 3 && o.step === 2 && thief && q.by !== me) job.toast(fill('{name} has a painting. Cover for them!', { name: nameOf(q.by) }));
       if (q.step === 4 && o.step === 3 && !st.over) { job.toast(thief ? (st.w.filter(function (z) { return z.step === 4; }).length > 1 ? 'Two pictures are out of the building.' : 'One picture is out of the building.') : 'A picture has left the building.', !thief); WP.sound.play(thief ? 'swap' : 'lost'); }
@@ -196,7 +196,7 @@
     if (R.side === 't') { if (job.act() === 'paint') { R.paint += dt; if (R.paint > 7) { R.paint = 0; heard('paint'); } } else R.paint = 0; } else witnesses();
     if (now > R.r.t0 + R.r.close * 1000 + 1200) { R.st.over = closing(R.st); finish(); return; }
     if ((R.tick += dt) > 1) { R.tick = 0; look(); }
-    if (view === 'brief') { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) play(); else { put($('netReady'), fill('Ready', {}) + ' \u00b7 ' + i); } } else if (!R.started) { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) { R.started = true; job.toast('Go!'); WP.sound.play('swap'); } else if (R.count !== i) { R.count = i; job.toast(fill('Starts in {n}', { n: i })); } }
+    if (view === 'brief') { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) play(); else { put($('netReady'), fill('Ready', {}) + ' \u00b7 ' + i); } } else if (!R.started) { i = Math.ceil((R.r.t0 - now) / 1000); if (i <= 0) { R.started = true; WP.twist.count(); if (!job.today('Go!')) job.toast('Go!'); WP.sound.play('swap'); } else if (R.count !== i) { R.count = i; job.toast(fill('Starts in {n}', { n: i })); } }
   }
   function at(p) { return M.world.pictures.some(function (q) { var x = p.x - q.x, z = p.z - q.z, off = x * q.nx + z * q.nz; return off > 0.3 && off < 3 && Math.abs(x * q.nz - z * q.nx) < q.w / 2 + 0.5; }); }
   function send(now) {
@@ -241,7 +241,7 @@
   function wait(on) { busyNow = on; ['netMake', 'netJoin'].forEach(function (id) { $(id).disabled = on; }); put($('netMake'), on ? 'Connecting\u2026' : 'Make a room'); }
   function enter(code) {                               // no code: a room of your own
     if (busyNow) return; error(''); wait(true); remember();
-    N.ready().then(function () { return code || spare(0); }).then(function (c) { side = 't'; return N.join(c, { n: name() || saved(), sd: side, wr: WP.guardWear() }); }).then(function () {
+    N.ready().then(function () { return code || spare(0); }).then(function (c) { side = 't'; return N.join(c, { n: name() || saved(), sd: side, wr: WP.guardWear(), nw: WP.twist.green() ? 1 : null }); }).then(function () {
       wait(false); try { history.replaceState(null, '', location.pathname + location.search + '#wp-' + N.room); } catch (e) {} var l = N.here(), t = l.filter(function (p) { return p.sd === 't' && !p.me; }).length, g = l.filter(function (p) { return p.sd === 'g'; }).length; if (t > g) { side = 'g'; N.set({ sd: 'g' }); }
       if (!R) { view = 'room'; show(); }
     }).catch(function (e) { wait(false); error(e && e.message || 'Could not reach the game server. A school or work network may be blocking it.'); });
@@ -261,12 +261,12 @@
 
   function start() {
     var l = N.here(), sides = {}, n = 0; if (!N.host() || going(N.round)) return; l.forEach(function (p) { sides[p.uid] = p.sd; if (p.sd === 't') n++; }); if (!n || n === l.length) return; WP.sound.play('tap');
-    N.start({ id: Math.random().toString(36).slice(2, 10), t0: Math.round(N.now()) + SOON, seed: Math.floor(Math.random() * 1e9), ids: job.pick().map(function (p) { return p.id; }), close: SHUTS[Math.min(n, SHUTS.length - 1)], sides: sides }).catch(function () {});
+    N.start({ id: Math.random().toString(36).slice(2, 10), t0: Math.round(N.now()) + SOON, seed: Math.floor(Math.random() * 1e9), tw: WP.twist.green() || l.some(function (p) { return p.nw; }) ? '' : WP.twist.pick(N.round && N.round.tw), ids: job.pick().map(function (p) { return p.id; }), close: SHUTS[Math.min(n, SHUTS.length - 1)], sides: sides }).catch(function () {});
   }
   function pics(box, end) { empty(box); job.wanted.forEach(function (w, i) { var f = el('figure', end ? ((R.st.w[i].step === 4) === (R.side === 't') ? 'got' : 'not') : ''), p = el('div', 'pic'), c = el('figcaption'), t = el('b', '', WP.ART.title(w.id)); t.setAttribute('data-noi18n', ''); p.appendChild(job.thumb(w.id, 240, 180)); f.appendChild(p); c.appendChild(t); c.appendChild(el('span', '', MAP.room[w.p.room].name)); f.appendChild(c); box.appendChild(f); }); }
   function brief() {
     var t = R.side === 't', with_ = uids(R.r, R.side).filter(function (id) { return id !== N.uid; }).map(nameOf); title(t ? 'You are a thief' : 'You are a guard', t ? 'Steal these three before the museum shuts. You look like any other visitor.' : 'Somebody is going to steal these. Catch the thieves, not the visitors.');
-    pics($('netPics')); var ul = empty($('netTold')); (t ? [fill('You are wearing: {look}', { look: L.t(job.LOOKS[lookOf(N.uid)]) }), L.t('Two out when the museum shuts is enough to win.')] : [fill('Catches to win: {n}. Wrong arrests allowed: {m}.', { n: R.st.need, m: WRONG - 1 }), L.t('If two are gone when the museum shuts, the thieves win.')]).concat(with_.length ? [fill('With you: {names}', { names: with_.join(', ') })] : []).forEach(function (s) { ul.appendChild(el('li', '', s)); }); $('netReady').focus({ preventScroll: true });
+    pics($('netPics')); var ul = empty($('netTold')); if (job.twist) { var tw = el('li', 'today', job.twist.line()); tw.setAttribute('data-noi18n', ''); ul.appendChild(tw); } (t ? [fill('You are wearing: {look}', { look: L.t(job.LOOKS[lookOf(N.uid)]) }), L.t('Two out when the museum shuts is enough to win.')] : [fill('Catches to win: {n}. Wrong arrests allowed: {m}.', { n: R.st.need, m: WRONG - 1 }), L.t('If two are gone when the museum shuts, the thieves win.')]).concat(with_.length ? [fill('With you: {names}', { names: with_.join(', ') })] : []).forEach(function (s) { ul.appendChild(el('li', '', s)); }); $('netReady').focus({ preventScroll: true });
   }
   function play() { if (view !== 'brief') return; view = 'play'; job.shut(); job.hud(); if (!document.body.classList.contains('touch')) job.go(); }
   function results() {
@@ -275,7 +275,7 @@
     uids(R.r, 't').forEach(function (id) { var li = el('li'), n = el('b', '', nameOf(id)), c = R.st.times[id] || 0, k = R.st.took[id] || 0; n.setAttribute('data-noi18n', ''); li.appendChild(n); li.appendChild(el('span', '', (k ? fill('out with {n}', { n: k }) + ', ' : '') + (c ? c === 1 ? L.t('caught once') : fill('caught {n} times', { n: c }) : L.t('never caught')))); ul.appendChild(li); }); $('netAgain').focus({ preventScroll: true });
   }
   // back to the lobby, on the other side
-  function lobby() { if (R) { side = R.side === 't' ? 'g' : 't'; stop(); } N.follow(null); N.set({ rid: null, s: null, sd: side }); view = 'room'; job.list(); job.open(card); show(); }
+  function lobby() { if (R) { side = R.side === 't' ? 'g' : 't'; stop(); } N.follow(null); N.set({ rid: null, s: null, sd: side, nw: WP.twist.green() ? 1 : null }); view = 'room'; job.list(); job.open(card); show(); }
   function quit() { if (R && !R.done) say({ k: 'gn', p: N.uid }); stop(); N.leave(); view = 'door'; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (guest) { location.href = '/e63334287a3deaa3/'; return; } job.list(); }
   function open(code) { view = N.room ? 'room' : 'door'; if (!$('netName').value) $('netName').value = saved(); error(''); job.open(card); show(); if (code) { $('netCode').value = code; enter(code); } else if (view === 'door') $('netMake').focus({ preventScroll: true }); }
 

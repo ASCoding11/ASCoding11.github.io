@@ -248,10 +248,13 @@
     '  float h = saturate( dot( geometryNormal, normalize( directLight.direction + geometryViewDir ) ) );',
     '  softSpec += directLight.color * w * ( softGloss * softGloss * 0.5 * pow( h, 90.0 ) + softGloss * 0.10 * pow( h, 14.0 ) );',
     '}'].join('\n'));
+  var DARK = Fig.dark = { box: { value: new T.Vector4(0, 0, 0, 0) }, tint: { value: new T.Color(1, 1, 1) } };      // a room without light, [west, north, east, south], and what is left of the colours there (js/world.js)
   function softShader(sh) {
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n#ifdef SOFT_BAKED\nattribute vec2 soft;\n#endif\nvarying vec2 vSoft;')
+    sh.uniforms.uDark = DARK.box; sh.uniforms.uDarkTint = DARK.tint;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n#ifdef SOFT_BAKED\nattribute vec2 soft;\n#endif\nvarying vec2 vSoft; varying vec2 vFloor;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvFloor = ( modelMatrix * vec4( transformed, 1.0 ) ).xz;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef SOFT_BAKED\nvSoft = soft;\n#else\nvSoft = vec2( 1.0, SOFT_GLOSS );\n#endif');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', 'varying vec2 vSoft;\n' + LAMBERT)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', 'varying vec2 vSoft; varying vec2 vFloor; uniform vec4 uDark; uniform vec3 uDarkTint;\n' + LAMBERT)
       .replace('#include <lights_lambert_fragment>', '#include <lights_lambert_fragment>\n\tsoftGloss = vSoft.y;')
       .replace('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;', [
         'float sky = vSoft.x, edge = 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ); edge *= edge * edge;',
@@ -259,7 +262,8 @@
         // the shaded side stays rich instead of going grey, and the rim picks up the room
         'float dim = saturate( 1.0 - dot( outgoingLight, vec3( 0.333 ) ) / max( 0.02, dot( diffuseColor.rgb, vec3( 0.333 ) ) ) );',
         'outgoingLight *= mix( vec3( 1.0 ), pow( max( diffuseColor.rgb, vec3( 0.02 ) ), vec3( 0.35 ) ) / max( 0.05, dot( pow( max( diffuseColor.rgb, vec3( 0.02 ) ), vec3( 0.35 ) ), vec3( 0.333 ) ) ), dim * 0.7 );',
-        'outgoingLight += softSpec * sky + diffuseColor.rgb * edge * 0.22 * sky;'].join('\n\t'));
+        'outgoingLight += softSpec * sky + diffuseColor.rgb * edge * 0.22 * sky;',
+        'if ( vFloor.x > uDark.x && vFloor.x < uDark.z && vFloor.y > uDark.y && vFloor.y < uDark.w ) outgoingLight *= uDarkTint;'].join('\n\t'));
   }
   function soft(o) {
     var p = {}, k, m; for (k in o) if (k !== 'baked' && k !== 'gloss') p[k] = o[k];

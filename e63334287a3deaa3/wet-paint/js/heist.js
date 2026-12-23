@@ -26,6 +26,8 @@
  * THE GUARD'S SIDE: the player is the guard, two of the computer's thieves are among the visitors (js/rogues.js), after the
  * same three pictures. Hold the action key close to somebody to arrest them. Win by catching both.
  *
+ * THE TWIST (js/twists.js): after a player's first two rounds, one thing about the museum is different in each, told on the card and as the round starts.
+ *
  * ONLINE (js/online.js) the same steps are played by people on both sides: job.join(r) starts such a round with r, its side of
  * things (`net` in here; null in a round for one). There are no computer guards or thieves then, everything that counts goes through r (r.did(),
  * r.arrest()), and what comes back, from anybody, is put into job.wanted by js/online.js. Everything else here runs in this browser only. Stored: the best time for all three, localStorage 'wetpaint:best' (seconds), the guard's quickest
@@ -117,7 +119,7 @@
     var guards = [], net = null; roster();
     function roster() { guards.length = 0; crowd.people.forEach(function (p) { if (p.guard && !p.net) guards.push({ p: p, i: guards.length, sus: 0, mode: 'round', why: '', sees: false, lost: 0, wait: 0, stops: [], path: null, k: 0, gx: 0, gz: 0, ask: 0, vx: 0, vz: 0 }); }); }
     // who has eyes for a thief: the computer's guards, or the people playing guards
-    function watching(far) { return net ? crowd.people.some(function (p) { return p.net && p.guard && sees(p, pos.x, pos.z, far, 1.05) > 0; }) : guards.some(function (g) { return !g.p.gone && sees(g.p, pos.x, pos.z, far, 1.05) > 0; }); }
+    function watching(far) { far *= dim(pos.x, pos.z); return net ? crowd.people.some(function (p) { return p.net && p.guard && sees(p, pos.x, pos.z, far, 1.05) > 0; }) : guards.some(function (g) { return !g.p.gone && sees(g.p, pos.x, pos.z, far, 1.05) > 0; }); }
     var heat = 0, wary = false, last = { x: 0, z: 0, vx: 0, vz: 0 }, blend = false, act = '', brush = 0, over = 0, next = null, painting = false, slip = 0, ring = [], halos = [], rogues = null;       // act: 'swap', 'sketch', 'paint' or 'lock' while the hands are at it
 
     // ------------------------------------------------------------------ the list
@@ -160,24 +162,55 @@
     // the sketches of the three are worked out while the list is on the screen, one at a time
     function prepare() { var w = job.wanted.filter(function (q) { return !q.copy; })[0]; if (w && (job.state === 'list' || job.state === 'on')) { ART.when(w.id, function () { if (!w.copy) w.copy = WP.easel.copy(w.id); setTimeout(prepare, 60); }); } }
     function copyOf(w) { if (w.copy) return w.copy; var c = WP.easel.copy(w.id); if (ART.loaded(w.id)) w.copy = c; return c; }       // before its picture has arrived there is nothing to copy yet: don't keep that one
-    function list(again) { if (net) part(); var was = job.wanted; clear(); job.wanted = again ? was.map(function (w) { return work(w.p); }) : pick().map(work); job.state = 'list'; o.put(22.5, 35.1, PI); openList(); hud(); setTimeout(prepare, 250); }
+    // ---- the twist of this round (js/twists.js): `twist`, or null. turn(id, seed) sets the museum up for it, and puts right what the last one changed
+    var twist = null, dog = null, signs = [], drawn = '', TURNS = 25;
+    WP.twist.pictures = world.pictures;
+    function turn(id, seed) {
+      var ids = job.wanted.map(function (w) { return w.id; }), was = !net && twist && twist.id, key; if (dog) dog.free(); dog = null; signs.forEach(function (s) { s.free(); }); signs = []; if (seed === undefined) seed = Math.floor(Math.random() * 1e6);
+      twist = job.twist = id && ids.length === 3 ? WP.twist.make(id, ids, seed) || (id === 'closed' ? WP.twist.make(was === 'dark' ? 'free' : 'dark', ids, seed) : null) : null; world.dark(twist && twist.dark); WP.easel.lasts = twist ? twist.holds : 1;
+      if (twist && twist.dog) dog = WP.Dog(o.scene, kennel(twist.room, seed));
+      if (twist && twist.shut) MAP.room[twist.shut].doors.forEach(function (d) { var R = MAP.room[twist.shut], s = d.ew ? (d.z > R.cz ? 1 : -1) : d.x > R.cx ? 1 : -1, e = d.w / 2 - 0.34; signs.push(WP.Sign(o.scene, d.ew ? d.x - e : d.x + s * 0.62, d.ew ? d.z + s * 0.62 : d.z - e, d.ew ? 0 : PI / 2, L.t('Closed today'))); });
+      if (twist && twist.id === 'free') signs.push(WP.Sign(o.scene, 19.9, 34.6, 0, L.t('Free entry')));
+      if (net) return; key = JSON.stringify(twist && twist.crowd || ''); if (key === (drawn || '""')) return; drawn = key; crowd.open(crew(o.people())); roster();
+    }
+    function crew(q) { var c = twist && twist.crowd, k, r = {}; for (k in q) r[k] = q[k]; if (c) for (k in c) r[k] = c[k]; r.party = c && c.party ? { room: c.party.room, share: c.party.share } : null; if (c && c.more) r.visitors = Math.round(r.visitors * c.more); return r; }
+    // the dog's blanket: by a wall near one of the room's doorways, out of everybody's way
+    function kennel(id, seed) {
+      var R = MAP.room[id], doors = R.doors.filter(function (d) { return !d.staff; }), d = doors[seed % doors.length], best = null, bs = -1e9, x, z, s, i; function solid(x, z) { return MAP.blocked(x, z) ? 1 : 0; }
+      for (z = R.r[1] + 0.6; z < R.r[3] - 0.5; z += 0.25) for (x = R.r[0] + 0.6; x < R.r[2] - 0.5; x += 0.25) {
+        s = Math.sqrt((x - d.x) * (x - d.x) + (z - d.z) * (z - d.z)); if (s < d.w / 2 + 0.7 || s > 5) continue; s = -Math.abs(s - 2.2); for (i = 0; i < 8; i++) { if (solid(x + Math.sin(i * PI / 4) * 0.5, z + Math.cos(i * PI / 4) * 0.5)) { s = -99; break; } if (solid(x + Math.sin(i * PI / 4) * 0.8, z + Math.cos(i * PI / 4) * 0.8)) s += 1; } if (s < -50) continue;
+        floor.places.concat(floor.posts).forEach(function (q) { var e = Math.sqrt((q.x - x) * (q.x - x) + (q.z - z) * (q.z - z)); if (q.room === id && e < 1) s -= (1 - e) * 5; }); if (s > bs) { bs = s; best = { x: x, z: z }; }
+      }
+      best = best || { x: R.cx, z: R.cz }; best.a = Math.atan2(R.cx - best.x, R.cz - best.z); return best;
+    }
+    // it wakes when anybody runs close by, and everybody hears it: a guard comes to see
+    function kennels(dt) {
+      if (!dog) return; dog.group.visible = !!world.shown[twist.room]; dog.step(dt); var dx = pos.x - dog.x, dz = pos.z - dog.z, d = Math.sqrt(dx * dx + dz * dz), me, who; if (d < 0.62 && d > 0.01) MAP.move(pos, dx / d * (0.62 - d), dz / d * (0.62 - d), o.radius());
+      if (job.state !== 'on' || dog.awake > 0 || (dog.rest = (dog.rest || 0) - dt) > 0) return; me = o.speed() > 2.3 && woken(pos); who = me ? null : crowd.people.filter(function (p) { return !p.gone && p.ctl && p.go > 2.3 && woken(p); })[0]; if (!me && !who) return;
+      dog.awake = 3.4; dog.rest = TURNS; toast('The dog is barking in the {room}!', true, MAP.room[twist.room].name); WP.sound.play('bark'); if (net) return; if (side === 'thief' ? me : !me && rogues.of(who)) send(dog.x, dog.z, 1); if (side === 'guard' && !me) job.tip = { room: twist.room, x: dog.x, z: dog.z, till: job.time + 12 };
+    }
+    function woken(p) { return (p.x - dog.x) * (p.x - dog.x) + (p.z - dog.z) * (p.z - dog.z) < 16 && line(p.x, p.z, dog.x, dog.z); }
+    function dim(x, z) { var R = twist && twist.dark ? MAP.at(x, z) : null; return R && R.id === twist.dark ? WP.twist.DIM : 1; }
+    function lasting(t) { return twist ? t * twist.holds : t; }
+    function tell(more) { if (!twist) return false; toast('Go!'); toastEl.__said = ''; toastEl.textContent = (more ? L.t(more) + ' ' : '') + twist.line(); toastFor = 6; return true; }
+    function list(again) { if (net) part(); var was = job.wanted; clear(); job.wanted = again ? was.map(function (w) { return work(w.p); }) : pick().map(work); turn(WP.twist.green() ? '' : WP.twist.pick(twist && twist.id)); job.state = 'list'; o.put(22.5, 35.1, PI); openList(); hud(); setTimeout(prepare, 250); }
     function start() {
       clear(); job.wanted = job.wanted.map(function (w) { var n = work(w.p); n.copy = w.copy && !w.copy.like ? w.copy : null; return n; }); job.state = 'on'; shut(); world.ready(job.wanted.map(function (w) { return w.p.room; })); stored('wetpaint:side', side); o.become(side);
       guards.forEach(function (g, i) { crowd.gone(g.p, side === 'guard' ? i > 1 : i >= guards.length - (rules.short || 0)); });                    // on the guards' side you take somebody's place
       if (side === 'thief') { job.wanted.forEach(function (w) { halos.push(w.halo = halo(w.p)); }); o.put(22.5, 35.1, PI); }
-      else { o.put(22.5, 31.2, PI); rogues = WP.rogues({ level: rules, job: job, crowd: crowd, world: world, floor: floor, pos: pos, o: o, go: go, walk: walk, face: face, line: line, sees: sees, watched: watched, within: within, OUT: OUT, hang: hang, putBack: putBack, copyOf: copyOf, guards: guards, radio: tellAll, tip: tip, clue: witness, gone: stolen, hud: hud }); }
-      WP.sound.play('swap'); hud(); if (side === 'guard') toast('Look for a sketchbook, an easel or hands on a picture.'); o.go();
+      else { o.put(22.5, 31.2, PI); rogues = WP.rogues({ level: rules, job: job, crowd: crowd, world: world, floor: floor, pos: pos, o: o, go: go, walk: walk, face: face, line: line, sees: sees, watched: watched, within: within, OUT: OUT, hang: hang, putBack: putBack, copyOf: copyOf, guards: guards, shut: twist ? twist.shut : '', slow: twist ? twist.hang : 1, radio: tellAll, tip: tip, clue: witness, gone: stolen, hud: hud }); }
+      WP.twist.count(); WP.sound.play('swap'); hud(); if (!tell() && side === 'guard') toast('Look for a sketchbook, an easel or hands on a picture.'); o.go();
     }
     // ---- an online round: r = { side, look, ids: the three, shuts, at: [x, z, yaw], crowd: what WP.crowd's open() wants }
     function join(r) {
-      clear(); net = r; side = r.side; rules = { shuts: r.shuts }; crowd.open(r.crowd); roster(); job.wanted = r.ids.map(function (id) { return work(world.pictures.filter(function (p) { return p.id === id; })[0]); }); job.state = 'on'; world.ready(job.wanted.map(function (w) { return w.p.room; })); o.become(side, r.look);
+      clear(); net = r; side = r.side; rules = { shuts: r.shuts }; job.wanted = r.ids.map(function (id) { return work(world.pictures.filter(function (p) { return p.id === id; })[0]); }); turn(r.tw, r.crowd.seed); drawn = '*'; crowd.open(crew(r.crowd)); roster(); job.state = 'on'; world.ready(job.wanted.map(function (w) { return w.p.room; })); o.become(side, r.look);
       if (side === 'thief') job.wanted.forEach(function (w) { halos.push(w.halo = halo(w.p)); }); else rogues = r.rogues; o.put(r.at[0], r.at[1], r.at[2]); ask(false); hud(); setTimeout(prepare, 250);
     }
     // back to a museum of one's own
-    function part() { clear(); rogues = null; net = null; side = stored('wetpaint:side') === 'guard' ? 'guard' : 'thief'; lvl = saved[side + 'At']; rules = LEVELS[side][lvl]; crowd.open(o.people()); roster(); o.become('thief'); ask(false); }
+    function part() { clear(); rogues = null; net = null; side = stored('wetpaint:side') === 'guard' ? 'guard' : 'thief'; lvl = saved[side + 'At']; rules = LEVELS[side][lvl]; drawn = '*'; turn(''); o.become('thief'); ask(false); }
     // somebody has you by the collar
     function grabbed(p) { o.closeMap(); end('nabbed', 2.2, { anim: 'caught', yaw: Math.atan2(p.x - pos.x, p.z - pos.z) }); next = lockUp; hud(); WP.sound.play('caught'); }
-    function wander() { clear(); job.state = 'free'; job.wanted = []; shut(); guards.forEach(function (g) { crowd.gone(g.p, false); }); o.become('thief'); o.put(22.5, 31.2, PI); hud(); o.go(); }
+    function wander() { clear(); job.state = 'free'; job.wanted = []; turn(''); shut(); guards.forEach(function (g) { crowd.gone(g.p, false); }); o.become('thief'); o.put(22.5, 31.2, PI); hud(); o.go(); }
     function count(step) { return job.wanted.filter(function (w) { return w.step === step; }).length; }
     function got() { return count(3) + count(4); }
     function end(state, wait, pose) { job.state = state; over = wait; next = openEnd; job.pose = pose || null; WP.easel.shut(); WP.sound.chase(false); guards.forEach(function (g) { if (!pose || pose.anim !== 'caught') g.sus = 0; }); }
@@ -259,6 +292,7 @@
       if (heat > 0 && !blend) return [0.9, 'They know your face'];
       if (heat > 0 && d < 2) return [0.35, 'They know your face'];
       if (R && R.staff && slip <= 0) return [0.55, 'Staff only'];
+      if (R && twist && twist.shut === R.id && slip <= 0) return [0.4, 'This room is closed'];
       if (o.speed() > 2.3 && crowd.wild <= 0) return [0.38, 'No running in here'];
       if (act === 'sketch') return [0.24, 'What are you drawing?'];
       if (wary && !blend && d < 4.5 && slip <= 0) return [0.25, 'They know your face'];
@@ -266,7 +300,7 @@
     }
     function mind(g, dt) {
       if (g.p.gone) return; if (g.mode === 'nab') { g.wait += dt; walk(g, 0, 0, dt); face(g, Math.atan2(g.who.x - g.p.x, g.who.z - g.p.z), dt); if (g.wait > 2.6) { crowd.back(g.who); g.who = null; set(g, 'round'); } return; }
-      var p = g.p, v = sees(p, pos.x, pos.z, g.mode === 'chase' ? 15 : rules.sight || SIGHT, g.mode === 'chase' ? 2.2 : 1.05), d = Math.sqrt(near(g)), b = v ? bother(v, d) : null, s; g.sees = v > 0;
+      var p = g.p, v = sees(p, pos.x, pos.z, (g.mode === 'chase' ? 15 : rules.sight || SIGHT) * dim(pos.x, pos.z), g.mode === 'chase' ? 2.2 : 1.05), d = Math.sqrt(near(g)), b = v ? bother(v, d) : null, s; g.sees = v > 0;
       if (g.mode === 'chase') {
         if (v && blend && d > MELT) v = 0;                                // among the visitors, and not close enough to be sure which one is you
         if (v) { g.lost = 0; last.x = pos.x; last.z = pos.z; last.vx = o.vel.x; last.vz = o.vel.z; heat = HEAT; } else g.lost += dt;
@@ -313,7 +347,7 @@
     function noted(f) { toast('A fake has been noticed!', true); if (f && f.flaw && f.k < 0.1) { toastEl.__said = ''; toastEl.textContent = WP.easel.flaw(f.flaw) + ' ' + L.t('It is a fake!'); toastFor = 5; } }
     function send(x, z, n) { guards.filter(function (g) { return !g.p.gone && (g.mode === 'round' || g.mode === 'look'); }).sort(function (a, b) { return Math.abs(a.p.x - x) + Math.abs(a.p.z - z) - Math.abs(b.p.x - x) - Math.abs(b.p.z - z); }).slice(0, n).forEach(function (g) { set(g, 'search'); g.stops = [{ x: x, z: z, t: 4, fake: true }]; }); }
     function alarm(f) { if (net) { f.noticed = true; net.did('nt', job.wanted.filter(function (w) { return w.fake === f; })[0]); return; } f.noticed = true; wary = true; noted(f); WP.sound.play('found'); send(f.p.x + f.p.nx * 1.3, f.p.z + f.p.nz * 1.3, 2); hud(); }
-    function hang(w) { w.fake = new Fake(o.scene, w.p, net ? net.seed(w) : 7 + Math.floor(Math.random() * 1e6), copyOf(w), side === 'thief' && WP.locker ? WP.locker.paint : null); job.fakes.push(w.fake); return w.fake; }
+    function hang(w) { w.fake = new Fake(o.scene, w.p, net ? net.seed(w) : 7 + Math.floor(Math.random() * 1e6), copyOf(w), side === 'thief' && WP.locker ? WP.locker.paint : null, world.lit(w.p.room)); w.fake.holds = lasting(w.fake.holds); job.fakes.push(w.fake); return w.fake; }
 
     // ------------------------------------------------------------------ the thief's hands
     function target() {
@@ -349,7 +383,7 @@
         if (w.drawn >= 1 && ART.loaded(w.id)) { if (net) net.did('sk', w); w.step = 1; copyOf(w); o.keys.act = false; job.pose = task = null; act = ''; toast('Sketched. Now paint it in a quiet corner.'); WP.sound.play('tap'); hud(); }
       } else if (w && w.step === 2) {
         if (!net) move(w, dt); task = { icon: 'swap', label: 'Hold to swap in your fake', k: w.prog }; if (!net && !w.prog && watched(w)) { task.label = 'Somebody is looking at it'; task.no = true; }
-        else if (down) { if (!w.fake) hang(w); act = 'swap'; w.prog += dt / SWAP; scratch(dt, 'brush', 0.42); job.pose = { anim: 'reach', yaw: facing(w.p) }; }
+        else if (down) { if (!w.fake) hang(w); act = 'swap'; w.prog += dt / SWAP / (twist ? twist.hang : 1); scratch(dt, 'brush', 0.42); job.pose = { anim: 'reach', yaw: facing(w.p) }; }
       } else if (todo.length) { task = { icon: 'brush', label: todo.length > 1 ? 'Paint your copies' : 'Paint your copy', k: 0 }; if (watching(rules.sight || SIGHT)) { task.label = 'Not here: a guard can see you'; task.no = true; } else if (tap) { o.keys.act = false; easel(todo); return; } }
       settle(w, dt);
       if (w && w.prog >= 1 && w.step === 2) {
@@ -416,7 +450,7 @@
 
     // ------------------------------------------------------------------ one step
     job.step = function (dt) {
-      if (dt <= 0) return; flight(dt); if (WP.locker) WP.locker.step(dt); if (net) { job.time = net.time(); net.step(dt); if (!net) return; } drying(job.state === 'on' ? dt : 0);
+      if (dt <= 0) return; flight(dt); if (WP.locker) WP.locker.step(dt); if (net) { job.time = net.time(); net.step(dt); if (!net) return; } kennels(dt); drying(job.state === 'on' ? dt : 0);
       if (net && job.state === 'on') {
         if (side === 'guard') { collar(dt); listen(); settle(null, dt); } else { hands(dt); halos.forEach(function (m, i) { m.material.opacity = 0.62 + 0.3 * Math.sin(job.time * 3); m.visible = job.wanted[i].step < 3 && !!world.shown[job.wanted[i].p.room]; }); }
       } else if (job.state === 'on' && side === 'guard') { job.time += dt; collar(dt); listen(); if (job.state === 'on') { rogues.step(dt); guards.forEach(function (g) { if (g.mode === 'search') search(g, dt); }); } crowd.gawp(null); }
@@ -541,18 +575,19 @@
       job.wanted.forEach(function (w) { var f = el('figure', end ? ((w.step === 4) === (side === 'thief') ? 'got' : 'not') : ''), c = el('figcaption'), t = el('b', '', title(w.id)), r = el('span', '', MAP.room[w.p.room].name), pic = el('div', 'pic'); t.setAttribute('data-noi18n', ''); if (!w.big) w.big = thumb(w.id, 240, 180); pic.appendChild(w.big); f.appendChild(pic); c.appendChild(t); c.appendChild(r); f.appendChild(c); pics.appendChild(f); });
     }
     // what started the chase that ended it
-    var GAVE = { 'Hands off the pictures': 'A guard saw your hands on a picture.', 'No painting in here': 'A guard saw you painting.', 'Staff only': 'A guard saw you in the staff rooms.', 'No running in here': 'A guard saw you running.', 'What are you drawing?': 'A guard saw you drawing.', 'They know your face': 'Somebody noticed a fake, and then a guard knew your face.', known: 'A guard knew your face from before.' };
+    var GAVE = { 'Hands off the pictures': 'A guard saw your hands on a picture.', 'No painting in here': 'A guard saw you painting.', 'Staff only': 'A guard saw you in the staff rooms.', 'This room is closed': 'A guard saw you in the closed room.', 'No running in here': 'A guard saw you running.', 'What are you drawing?': 'A guard saw you drawing.', 'They know your face': 'Somebody noticed a fake, and then a guard knew your face.', known: 'A guard knew your face from before.' };
     function clock(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + t % 60; }
     function words() {                                  // the list, told to a thief or to a guard
       var thief = side === 'thief'; card.className = 'list ' + side; say($('cardT'), thief ? 'Steal these 3 paintings' : 'Protect these 3 paintings'); say($('cardS'), thief ? 'Swap each one for a fake you paint yourself. Act like a visitor.' : 'Two of the visitors are thieves. Catch them both.'); say($('go'), 'Play'); say($('other'), 'Other paintings'); say($('looks'), thief ? 'Change character' : 'Change uniform');
-      sides[0].setAttribute('aria-pressed', thief); sides[1].setAttribute('aria-pressed', !thief); steps();
+      sides[0].setAttribute('aria-pressed', thief); sides[1].setAttribute('aria-pressed', !thief); steps(); today(true);
     }
+    function today(on) { var t = $('twist'); t.hidden = !on || !twist; if (twist) t.textContent = twist.line(); }
     function openList() { open(); words(); fill(false); $('go').focus({ preventScroll: true }); }
     sides.forEach(function (b, i) { b.addEventListener('click', function () { WP.sound.play('tap'); var was = side, far = rules.far; side = i ? 'guard' : 'thief'; if (was !== side) { lvl = saved[side + 'At']; rules = LEVELS[side][lvl]; } if (job.state === 'list') { if (!far !== !rules.far) list(); else words(); } }); });
     function best(key) { var v = parseFloat(stored(key)); return v > 0 && isFinite(v) ? v : 0; }        // a damaged time counts as none
     function openEnd() {
       var thief = side === 'thief', n = count(4), seen = job.fakes.filter(function (f) { return f.noticed; }).length, ok = job.state === 'away' || job.state === 'won', key = thief ? 'wetpaint:best' : 'wetpaint:best-guard', all = ok && (thief ? n === 3 : true), old = best(key), was = saved[side][lvl], rec = all && (!was || job.time < was), on = got(), t, s; calm(); job.pose = null;
-      if (all && (!old || job.time < old)) stored(key, job.time.toFixed(1)); opened = false; if (rec) { opened = lvl < 3 && !unlocked(saved, side, lvl + 1); saved[side][lvl] = Math.round(job.time * 10) / 10; level(lvl); } open(); card.className = (ok ? 'end ' : 'end bad ') + side;
+      if (all && (!old || job.time < old)) stored(key, job.time.toFixed(1)); opened = false; if (rec) { opened = lvl < 3 && !unlocked(saved, side, lvl + 1); saved[side][lvl] = Math.round(job.time * 10) / 10; level(lvl); } open(); today(false); card.className = (ok ? 'end ' : 'end bad ') + side;
       if (job.state === 'shut') { t = 'Closing time'; s = 'The museum shut with you still inside. You had {n} of the three.'; n = on; } else if (thief) { t = !ok ? 'Caught!' : all && !seen && !wary ? 'Away clean' : 'You got away'; s = !ok ? 'That was their last arrest. You had {n} of the three.' : job.fired ? 'The guards spent their last arrest on the wrong person. You leave with {n} of the three.' : all ? (seen || wary ? 'All three. They know by now, but you are gone.' : 'All three, and nobody noticed a thing.') : 'You left with {n} of the three.'; n = ok ? n : on; }
       else { t = ok ? 'Case closed' : n === 3 ? 'They got away' : 'Out of arrests'; s = ok ? (n ? 'Both thieves. {n} of the three pictures got out first.' : 'Both thieves, and all three pictures are here.') : n === 3 ? 'All three pictures are gone.' : 'There was still a thief in the building.'; }
       job.fired = false; say($('cardT'), t); $('cardS').__said = ''; say($('cardS'), (job.state === 'caught' && GAVE[job.gave] ? L.t(GAVE[job.gave]) + ' ' : '') + L.t(s).replace('{n}', n) + (opened ? ' ' + L.t('Level {n} is open.').replace('{n}', lvl + 2) : '')); fill(true);
@@ -569,7 +604,7 @@
     leave.addEventListener('click', function () { if ((job.state === 'on' || job.state === 'nabbed') && !sure) { ask(true); return; } ask(false); o.closeMap(); if (net) net.quit(); else list(); });
     $('friends').addEventListener('click', function () { WP.sound.play('tap'); WP.online.open(); });
     job.mapShut = function () { ask(false); };
-    document.addEventListener('backroom:lang', function () { hud(); if (job.card) { fill(/\bend\b/.test(card.className)); steps(); } });
+    document.addEventListener('backroom:lang', function () { hud(); if (job.card) { fill(/\bend\b/.test(card.className)); steps(); today(job.state === 'list'); } });
 
     // ------------------------------------------------------------------ on the map
     job.marks = function (g, X, Z, r) {
@@ -579,7 +614,7 @@
       if (net) net.marks(g, X, Z, r);
       if (got() || side === 'guard') OUT.forEach(function (q) { var x = X(q.x), y = Z(q.z), s = r * 1.5, d = q.room === 'yard' ? -1 : 1; g.fillStyle = P.brass; g.strokeStyle = P.ink; g.lineWidth = r * 0.4; g.beginPath(); g.moveTo(x - s, y - d * s * 0.6); g.lineTo(x + s, y - d * s * 0.6); g.lineTo(x, y + d * s); g.closePath(); g.fill(); g.stroke(); });
     };
-    job.start = start; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.LOOKS = LOOKS; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.noted = noted; job.barsUp = barsUp;
+    job.start = start; job.turn = turn; job.today = tell; job.lasting = lasting; job.dog = function () { return dog; }; job.list = list; job.wander = wander; job.guards = guards; job.OUT = OUT; job.LOOKS = LOOKS; job.fit = fit; job.hud = hud; job.alarm = alarm; job.toast = toast; job.noted = noted; job.barsUp = barsUp;
     job.side = function (s) { if (s) { side = s; if (job.state === 'list') words(); } return side; }; job.rogues = function () { return rogues; }; job.nab = nab; job.caught = caught; job.hang = hang;
     job.join = join; job.part = part; job.grabbed = grabbed; job.putBack = putBack; job.open = open; job.shut = shut; job.thumb = thumb; job.pick = pick; job.witness = witness; job.forget = function () { job.known = []; job.clues = []; job.heard = null; }; job.tell = tip; job.line = line; job.go = o.go; job.put = o.put; job.become = o.become; job.fade = fade;
     job.act = function () { return act; }; job.at = function () { return act === 'swap' || act === 'sketch' ? job.wanted.indexOf(target()) : act === 'paint' ? job.wanted.filter(function (w) { return w.copy && w.copy === WP.easel.now(); }).map(function (w) { return job.wanted.indexOf(w); })[0] : -1; };

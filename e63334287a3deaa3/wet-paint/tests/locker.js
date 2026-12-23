@@ -23,7 +23,7 @@ async function open(o = {}) {
   p.on('pageerror', e => p.errors.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.errors.push(m.text()); }); p.on('request', r => p.urls.push(r.url()));
   await ctx.addInitScript(o => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); for (const k in o.save) localStorage.setItem(k, o.save[k]); } if (o.hand) window.requestAnimationFrame = () => 0; if (o.seed) { let s = o.seed; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; } }, { save: Object.assign({ 'lang:v1': o.lang || 'en' }, o.save), hand: !!o.hand, seed: o.seed || 0 });
   for (const [glob, fn] of o.patch || []) await ctx.route(glob, async r => { const res = await r.fetch(); r.fulfill({ response: res, body: fn(await res.text()) }); });
-  await p.goto(URL0 + (o.page || '') + (o.off ? '' : '?locker=1'), { waitUntil: 'load' }); if (!o.page) await p.waitForFunction(() => window.WP && WP.museum); if (!o.page) await p.evaluate(() => Promise.all(Object.keys(WP.PAINTINGS).map(id => new Promise(r => WP.ART.when(id, r))))); if (!o.off) await p.waitForFunction(() => WP.locker && document.getElementById('lkOpen')); p.done = () => b.close(); return p;
+  await p.goto(URL0 + (o.page || '') + (o.off ? '' : '?locker=1'), { waitUntil: 'load' }); if (!o.page) await p.waitForFunction(() => window.WP && WP.museum); if (!o.page) await p.evaluate(() => { WP.twist.only = 'none'; }); if (!o.page) await p.evaluate(() => Promise.all(Object.keys(WP.PAINTINGS).map(id => new Promise(r => WP.ART.when(id, r))))); if (!o.off) await p.waitForFunction(() => WP.locker && document.getElementById('lkOpen')); p.done = () => b.close(); return p;
 }
 const T = {};
 T.gate = async () => {
