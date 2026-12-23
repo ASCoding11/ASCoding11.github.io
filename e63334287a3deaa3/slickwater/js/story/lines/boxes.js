@@ -37,9 +37,9 @@ walter tape: Biggest banks in the world on this street, and not one of them has 
 walter tape: A place that doesn't want you to sit down is hiding something. That's free advice.
   > Un lugar que no quiere que te sientes algo esconde. Ese consejo es gratis.
 
-== domino story
-walter tape: My father carried sugar out of this place for thirty years. He never took a spoonful.
-  > Mi padre cargó azúcar aquí durante treinta años. Nunca se llevó ni una cucharada.
+== eastRiverPark story
+walter tape: My father carried sugar off the boats on this river for thirty years. He never took a spoonful.
+  > Mi padre descargó azúcar de los barcos de este río durante treinta años. Nunca se llevó ni una cucharada.
 walter tape: I've thought about that more than any safe.
   > He pensado en eso más que en cualquier caja fuerte.
 

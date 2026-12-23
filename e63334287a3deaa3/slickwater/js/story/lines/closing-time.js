@@ -12,8 +12,8 @@ mara: And?
 odell: He said, thank you, Mister Odell, we shan't be needing you after tonight.
   > Dijo: gracias, señor Odell, después de esta noche ya no lo vamos a necesitar.
 [wait 1]
-fenn radio: Eleven vans on Water Street. One of them's got a lectern.
-  > Once camionetas en Water Street. Una trae un atril.
+fenn radio: Eleven vans on Madison Street. One of them's got a lectern.
+  > Once camionetas en Madison Street. Una trae un atril.
 mara: How long?
   > ¿Cuánto tenemos?
 fenn radio: Two minutes. He's putting his glasses on.
@@ -92,8 +92,8 @@ mara: Here they come. Big door!
 fenn radio: They're on the roof. I can hear them being polite to a pigeon.
   > Están en el techo. Los oigo tratar con cortesía a una paloma.
 == wave3 story
-nell: River side! Behind you!
-  > ¡Por el lado del río! ¡Atrás!
+nell: The back way! Behind you!
+  > ¡Por atrás! ¡Detrás de ustedes!
 == slip bark any cool=6
 guard: Form six! Form SIIIX!
   > ¡Formato seis! ¡Formato SEEEIS!
@@ -161,14 +161,14 @@ jonah: In the tow truck. Come on. Up.
   > En la grúa. Ándale. Arriba.
 
 == out story
-mara: That's it. We can't hold it. Everybody to the water!
-  > Se acabó. No podemos aguantar. ¡Todos al agua!
+mara: That's it. We can't hold it. Everybody to Nell's!
+  > Se acabó. No podemos aguantar. ¡Todos a la fonda de Nell!
 nell: My pot!
   > ¡Mi olla!
-mara: Leave the pot, Nell!
-  > ¡Deja la olla, Nell!
-nell: I will NOT.
-  > De ninguna manera.
+mara: You've got nine pots at the diner, Nell!
+  > ¡Tienes nueve ollas en la fonda, Nell!
+nell: Not like this one.
+  > Como esta, ninguna.
 == sign chat
 [wait 0.6]
 jonah: They're taking the sign down.

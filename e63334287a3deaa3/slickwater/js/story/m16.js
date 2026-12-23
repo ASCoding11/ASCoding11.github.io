@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, H = 'haleMeridian', DARK = '#2f5a45', A = K.tower, CASH = 57000, LOADS = 8, DEEDS = [40, 25, 25, 25, 25, 24, 24, 24], INSIDE = 105;
-  var OVER = { x: 3000, z: 5800 }, DECK = [1060, 5222, 2926, 5806];
+  var FOOT = K.RIVER.from, PARK = { x: 2979, z: 3870 };                     // the way home at dawn: down the raised road by the river, from the park to its foot
   var LIT = 12;                 // up there nothing has a window: it's noon as far as the light goes, or people would be black shapes at 4 a.m.
   var FROM = 'flatiron';          // the drive starts here, not at the diner: 9 km of night traffic is six minutes with nothing in them
   var KITUP = { lift: ['koreatown', 'Fetch the overalls'], out: ['empireState', 'Fetch the climbing gloves'], front: ['garden', 'Fetch the dustbin lids'] };
@@ -24,7 +24,7 @@
   function street(f, r) { return K.spot('tower.x', H, f, r); }
   function squad(mm, pre, n, f0) { for (var i = 0; i < n; i++) K.rouse(K.guard(mm, pre + i, street(f0 + (i % 4) * 2.6, 5 + (i >> 2) * 2 + i % 2), { type: i % 3 === 2 ? 'enforcer' : 'sentry' })); }
   function creep(m, to, dt, v) { var dx = to.x - m.pos.x, dz = to.z - m.pos.z, r = Math.hypot(dx, dz); m.yaw = Math.atan2(dx, dz); if (r > 1.1) { m.pace = v; if (RP.AI.stepCivs) { m.wait = 9; m.path = [{ x: to.x - dx / r, z: to.z - dz / r }]; m.pathI = 0; m.stuckT = 0; } else { m.pos.x += dx / r * v * dt; m.pos.z += dz / r * v * dt; } } else m.path = null; return r; }
-  function along() { var h = RP.G.player.car ? RP.G.player.car.pos : RP.G.player.pos, dx = DECK[2] - DECK[0], dz = DECK[3] - DECK[1], l = Math.hypot(dx, dz), s = ((h.x - DECK[0]) * dx + (h.z - DECK[1]) * dz) / l, w = ((h.x - DECK[0]) * dz - (h.z - DECK[1]) * dx) / l; return Math.abs(w) < 60 ? s : -1; }
+  function along() { return K.river().s; }
 
   K.mission({
     id: 'the-quiet-room', num: 16, title: 'The Quiet Room', kind: 'heist', who: 'jonah', giver: 'mara', at: 'diner', needs: ['the-viewing'], pay: 0,
@@ -146,9 +146,9 @@
           out(mm); mm.in = false; K.meter(null); K.fade(function () { A.clear(); K.load(0); if (RP.Clock) RP.Clock.set(6); var v = wheels(mm); K.put(v, K.curb(H)); K.be('jonah', { x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }); K.sit(v); K.lock(true); T.as.mara = v; v.car = v; K.face(K.person(mm, 'marlow', street(4, 3.4))); K.say(mm, 'street', { then: function () { mm.gone = true; } }); });
         },
         check: function (mm) { if (!mm.gone) return false; K.lock(false); return true; } },
-      { id: 'dawn', text: 'Home', sub: 'Over the bridge.', at: function () { return K.curb(OVER); }, checkpoint: true,
-        enter: function (mm) { out(mm); mm.in = false; K.fade(function () { if (RP.Clock) RP.Clock.set(6.6); RP.emit('music', 'on'); var v = wheels(mm, K.curb({ x: 1000, z: 5190 })); K.put(v, K.curb({ x: 1000, z: 5190 })); K.be('jonah', { x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }); K.sit(v); T.as.mara = v; v.car = v; mm.in = true; }); },
-        check: function (mm) { if (!mm.in) return false; if (along() > 350) K.once(mm, 'dawn'); return !!mm.said.dawn && (K.near(K.curb(OVER), 45) || along() > 700); } },
+      { id: 'dawn', text: 'Home', sub: 'Down the river.', at: function () { return K.curb(FOOT, -0.45); }, checkpoint: true,
+        enter: function (mm) { out(mm); mm.in = false; K.fade(function () { if (RP.Clock) RP.Clock.set(6.6); RP.emit('music', 'on'); var c = K.curb(PARK, 0), v = wheels(mm, c); K.put(v, c); K.be('jonah', { x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }); K.sit(v); T.as.mara = v; v.car = v; mm.in = true; mm.off = 0; }); },
+        check: function (mm, dt) { if (!mm.in) return false; if (K.speed() > 5) mm.off += dt; if (mm.off > 14) K.once(mm, 'dawn'); var s = along(); return !!mm.said.dawn && (s >= 0 && s < 900 || K.near(K.curb(FOOT, -0.45), 45) || mm.off > 100); } },
       { id: 'tin', text: '', at: null, checkpoint: true,
         enter: function (mm) {
           T.set('all', mm.deeds >= 212); T.set('most', mm.deeds < 212 && mm.deeds > 110); T.set('few', mm.deeds <= 110); K.halt(K.car0()); K.room('diner', function () { if (RP.Clock) RP.Clock.set(12); K.be('mara', K.spot('diner.booth', 'diner', 0, 5)); K.lock(true); [['jonah', 'booth2'], ['nell', 'counter'], ['marlow', 'till'], ['odell', 'back']].forEach(function (q, i) { K.face(K.person(mm, q[0], K.spot('diner.' + q[1], 'diner', 1.5 + i, 6))); }); K.say(mm, 'tin', { then: function () { mm.over = true; } }); });

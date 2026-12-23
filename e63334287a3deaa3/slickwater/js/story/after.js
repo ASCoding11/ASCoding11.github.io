@@ -32,14 +32,15 @@
       loud: ['Two ducks and an open gate at bank', 'The ducks are helping with enquiries. The bank says one box is empty and will not say whose.'], clever: ['Bank customer rents box, takes the one beside it', 'Staff called the pair “very ordinary”, which is now the official description.'], quiet: ['Bank wall leaks bricks', 'Six of them, all since Monday. The bank blames the subway. The subway blames the bank.']
     }, 'Plasters. Tea, a lot. No charge for the sitting up. That’s ${n} so far.', 45],
     'three-stories': [['Bastion raids an empty address', 'Forty guards surrounded nobody for an hour. Nobody has not been arrested.'], 'Coffee, Odell, one. That’s ${n} so far.', 2],
-    'closing-time': [['Garage in Dumbo closed for “improvements”', 'Neighbours say a man read aloud to it for some time first.'], 'Camp beds, five. Soup, thrown. Pot, dented. That’s ${n} so far.', 140],
+    'closing-time': [['Garage under the bridge closed for “improvements”', 'Neighbours say a man read aloud to it for some time first.'], 'Camp beds, five. Soup, thrown. Pot, dented. That’s ${n} so far.', 140],
     'the-viewing': [['Zurich heiress charms Hale Meridian', 'Zurich has been asked and does not know her.'], 'Coat, two days. “Zurich.” That’s ${n} so far.', 89],
-    'the-quiet-room': [['Forty buildings wake up belonging to themselves', 'The papers came by hand, before breakfast. Corwin Hale has no comment. He asked for a chair.'], null, 0]
+    'the-quiet-room': [['Forty buildings wake up belonging to themselves', 'The papers came by hand, before breakfast. Corwin Hale has no comment. He asked for a chair.'], null, 0],
+    'bridges': [['Bridges were fine all along', 'Hale Meridian signed the order that shut them. Gus, 71, has his old job back and will open them when he has looked at every rivet.'], null, 0]
   };
   K.AFTER = A;
   K.bill = function () { return S().bill; };
   function calm() { return !RP.Run.cur && !G.over && !G.loading && !G.paused && G.player && !RP.Talk.busy() && !(RP.Alert && RP.Alert.level > 0) && !(RP.Police && RP.Police.level > 0) && !(RP.Phone && RP.Phone.up); }
-  K.after = function (id) { var s = S(); if (!A[id] || s.told[id]) return; s.ring = id; s.papers.push(id); quiet = 0; RP.writeSave(); };
+  K.after = function (id) { var s = S(); if (!A[id] || s.told[id]) return; s.ring = id; s.papers.push(id); if (id === 'the-quiet-room') s.papers.push('bridges'); quiet = 0; RP.writeSave(); };
   function paper(id) { var n = A[id][0]; if (!Array.isArray(n)) n = n[S().how[id]] || n.quiet; if (RP.Phone) RP.Phone.news(n[0], n[1]); }
   function owe(id) {
     var s = S(), a = A[id]; s.bill += a[2]; if (!RP.Phone) return;

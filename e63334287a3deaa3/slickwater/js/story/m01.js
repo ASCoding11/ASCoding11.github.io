@@ -1,4 +1,4 @@
-/* 1. Borrowed Time (BIBLE.md, part 4 and mission 1): out of the tow pound in Walter's car, away from two kinds of trouble, over the bridge. */
+/* 1. Borrowed Time (BIBLE.md, part 4 and mission 1): out of the tow pound in Walter's car, away from two kinds of trouble, then the way Walter wrote down for his own funeral: Broadway, City Hall, Trinity, the Seaport, and home under the shut bridge. */
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk, DUST = '#77756f', GREEN = '#1f3d2e';
@@ -10,7 +10,14 @@
   // a retry puts you back in her, whole, where the step begins
   function back(mm, at) { mm.left = 0; if (!mm.retry) return; var d = lady(mm); K.put(d, K.curb(at)); K.paint(d, mm.washed ? GREEN : DUST); K.sit(d); }
 
-  function over(v) { return v.pos.x > 1700 && v.pos.z > 4480 && RP.Roads.deck(v.pos.x, v.pos.z, 100) != null; }          // on the bridge, whichever one it is
+  // the way he wrote down, a goal at a time (Broadway only goes downtown, and South Street brings you back)
+  var HALL = { x: 813, z: 5215, r: 16 }, TRINITY = { x: 776, z: 5925, r: 16 }, SOUTH = { x: 1470, z: 5768, r: 16 }, SLIP = { x: 1970, z: 5043, r: 16 };
+  var hoots = 0; RP.on('horn', function () { hoots++; });
+  function leg(o) {
+    return { id: o.id, text: o.text, sub: o.sub, at: function () { return K.at(o.at); }, checkpoint: true,
+      enter: function (mm) { if (mm.retry) mm.washed = mm.toured = true; back(mm, o.from); mm.chat = mm.t + 3; mm.still = 0; hoots = 0; if (o.enter) o.enter(mm); },
+      check: function (mm, dt) { mind(mm, dt); if (K.in(mm.cars.duchess) && K.heat() === 0 && mm.t > mm.chat) o.talk(mm, dt); return o.done ? o.done(mm, dt) : K.in(mm.cars.duchess) && K.near(o.at, 24); }, fail: wreck };
+  }
 
   K.mission({
     id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400,
@@ -30,7 +37,7 @@
         },
         check: function (mm, dt) {
           var t = mm.cars.truck; mind(mm, dt); mm.truckT += dt; if (mm.truckT > 12) K.bark('ram'); mm.farT = K.off(t) > 110 ? (mm.farT || 0) + dt : 0;
-          if (t.dead || mm.farT > 2.5 || mm.truckT > 75) { K.halt(t); K.say(mm, 'truckdone'); return true; } return false;       // (after 75 s Pete manages it by himself)
+          if (!mm.shook && (t.dead || mm.farT > 2.5 || mm.truckT > 75)) { mm.shook = true; K.halt(t); T.hush(); K.say(mm, 'truckdone'); } return !!mm.said.truckdone;       // (after 75 s Pete manages it by himself)
         }, fail: wreck },
 
       { id: 'patrol', text: 'Get away from City Patrol', sub: 'They are looking for a grey coupe. Get out of sight, or wash her on Allen Street.', at: null, checkpoint: true,
@@ -45,16 +52,27 @@
           if (mm.washing || K.heat() > 0) return false; K.unmark(mm, 'wash'); if (!mm.washed) K.say(mm, 'lost'); return true;
         }, fail: wreck },
 
-      { id: 'bridge', text: 'Take the Duchess to the garage', sub: 'Over the Manhattan Bridge, in Dumbo', at: function () { var g = RP.PLACES.garage; return { x: g.x, z: g.z, r: 11 }; }, checkpoint: true,
-        enter: function (mm) { if (mm.retry) mm.washed = true; back(mm, WASH); mm.chat = mm.t + 5; },
-        check: function (mm, dt) {
-          mind(mm, dt); var d = mm.cars.duchess; if (K.in(d) && K.heat() === 0 && mm.t > mm.chat) { K.once(mm, 'streets'); if (over(d)) K.once(mm, 'bridge'); if (mm.said.bridge && !over(d)) K.once(mm, 'dumbo'); }
-          if (!K.near('garage', 13)) return false; if (K.heat() > 0) { K.bark('heat'); return false; } return K.in(d) && K.speed() < 3;
-        }, fail: wreck },
+      leg({ id: 'hall', text: 'Drive the way Walter wrote down', sub: { keys: 'First down Broadway, past City Hall. It says to hoot: H.', pad: 'First down Broadway, past City Hall. It says to hoot.', touch: 'First down Broadway, past City Hall. It says to hoot.' }, at: HALL, from: WASH,
+        talk: function (mm, dt) { K.once(mm, 'plan'); K.fill(mm, dt, 9, mm.said.clock ? 'hands' : mm.said.streets ? 'clock' : 'streets'); },
+        done: function (mm, dt) {
+          var d = mm.cars.duchess; if (!K.in(d)) return false; if (K.near(HALL, 130) && hoots) mm.hooted = true; if (!K.near(HALL, 26) && !(mm.by && !K.near(HALL, 60))) return false; mm.by = true;
+          if (!mm.hooted && K.near(HALL, 60)) { mm.byT = (mm.byT || 0) + dt; if (mm.byT < 2.5) return false; }                    // (a moment to do it yourself; a phone has no horn, so then Jonah does it)
+          T.set('hooted', !!mm.hooted); if (!mm.hooted && RP.Audio) RP.Audio.horn(d.pos, 0.5, true); T.hush(); K.say(mm, 'hoot'); return true;
+        } }),
+
+      leg({ id: 'trinity', text: 'Straight down Broadway', sub: 'Past Trinity Church. Hats off.', at: TRINITY, from: HALL, talk: function (mm, dt) { K.fill(mm, dt, 8, 'broadway'); } }),
+
+      leg({ id: 'south', text: 'Round to the Seaport', sub: 'Bowling Green, then the river.', at: SOUTH, from: TRINITY, talk: function (mm, dt) { K.once(mm, 'church'); K.fill(mm, dt, 7, mm.said.loan ? 'five' : 'loan'); } }),
+
+      leg({ id: 'river', text: 'Up South Street', sub: 'Under the raised road, with the windows down.', at: SLIP, from: SOUTH, talk: function (mm, dt) { K.once(mm, 'fish'); K.fill(mm, dt, 5, 'shut'); } }),
+
+      leg({ id: 'home', text: 'Take the Duchess to the garage', sub: 'It is under the Manhattan Bridge.', at: function () { var g = K.curb('garage'); return { x: g.x, z: g.z, r: 9 }; }, from: SLIP,
+        talk: function (mm, dt) { K.once(mm, 'sister'); K.fill(mm, dt, 3, 'last'); },
+        done: function (mm) { if (!K.near(K.curb('garage'), 11)) return false; if (K.heat() > 0) { K.bark('heat'); return false; } return K.in(mm.cars.duchess) && K.speed() < 3; } }),
 
       { id: 'arrive', text: '', checkpoint: true,
         enter: function (mm) {
-          if (mm.retry) mm.washed = true; back(mm, 'garage'); K.lock(true); var g = K.curb('garage'), s = Math.sin(g.yaw), c = Math.cos(g.yaw), at = function (f, r) { return { x: g.x + s * f - c * r, y: g.y, z: g.z + c * f + s * r, yaw: g.yaw + Math.PI }; };
+          if (mm.retry) mm.washed = true; back(mm, 'garage'); K.lock(true); T.hush(); var g = K.curb('garage'), s = Math.sin(g.yaw), c = Math.cos(g.yaw), at = function (f, r) { return { x: g.x + s * f - c * r, y: g.y, z: g.z + c * f + s * r, yaw: g.yaw + Math.PI }; };
           var d = mm.cars.duchess; if (d.hp < 75) T.set('dented'); mm.hp = d.hp; K.person(mm, 'odell', at(4, 3)); K.person(mm, 'nell', at(6, 4.5)); K.person(mm, 'mara', at(8, 2.2));
           for (var i = 0; i < 8; i++) K.person(mm, 'mourner' + i, at(9 + (i >> 2) * 1.3, 3.5 + (i % 4) * 0.9), 'guest');
           K.say(mm, 'arrive', { do: { people: function () { RP.emit('scene', 'arrive'); }, mara: function () { K.face(mm.men.mara); }, tin: function () { RP.emit('scene', 'tin'); } }, then: function () { K.lock(false); mm.over = true; } });
@@ -63,7 +81,7 @@
     ],
     medals: [
       { id: 'presentable', text: 'Presentable: the Duchess hardly dented', test: function (mm) { return mm.hp >= 85; } },
-      { id: 'late', text: 'Late, but not that late: under 6:30', test: function (mm) { return mm.t < 390; } },
+      { id: 'late', text: 'Late, but not that late: under 9:00', test: function (mm) { return mm.t < 540; } },
       { id: 'scenic', text: 'Never seen by City Patrol after the first report', test: function (mm) { return !mm.touched; } }
     ]
   });
