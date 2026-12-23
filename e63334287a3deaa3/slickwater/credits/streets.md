@@ -22,6 +22,8 @@ The words, bicycles and arrows (`assets/streets/paint.png`) are our own drawing 
 
 Where the trees stand and how thick their trunks are comes from the City's street tree census: see `credits/city.md`.
 
+Where the kiosks with screens, the bus shelters and the newsstands stand (`assets/streets/records.json`, made by `tools/streets/records.py`): **NYC Open Data**, https://data.cityofnewyork.us : "LinkNYC Kiosk Locations" (s4kf-3yrf), "Bus Stop Shelters" (t4f2-8md7), "NewsStands" (w9zq-xm8b), read on 23 December 2026. Only the places are used; what stands there is ours.
+
 Which corners have brown street signs and old lamps (`assets/streets/old.json`, made by `tools/streets/districts.py`): **NYC Open Data**, https://data.cityofnewyork.us/d/skyk-mpzq : "Historic Districts" (Landmarks Preservation Commission).
 
 Where restaurants have tables in the parking lane or on the sidewalk (`assets/streets/dining.json`, made by `tools/streets/dining.py`): **NYC Open Data**, https://data.cityofnewyork.us/d/fpeh-f7ci : "Dining Out NYC Locations". Only the places are used, no restaurant's name; what they look like is our own.

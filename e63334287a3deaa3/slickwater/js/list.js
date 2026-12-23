@@ -46,6 +46,7 @@
       city/notrees
       city/furniture
       city/subway
+      city/records
       city/paint
       city/props
       city/dining
