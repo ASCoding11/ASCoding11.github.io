@@ -15,13 +15,13 @@
 
     // top bar and buttons
     'Back to the Back Room': 'Volver al Back Room', 'Sound on or off': 'Sonido sí o no', 'Sound on or off (M)': 'Sonido sí o no (M)', 'On': 'Sí', 'Off': 'No', 'Settings': 'Ajustes', 'Shop': 'Tienda',
-    'Get cash': 'Conseguir dinero', '2x boost': 'Impulso 2x', 'Close': 'Cerrar', 'Done': 'Listo',
+    'Get cash': 'Conseguir dinero', '2x boost': 'Potenciador 2x', 'Close': 'Cerrar', 'Done': 'Listo',
 
     // the goal pill and the tutorial
     'Bring the logs to the sawmill': 'Lleva los troncos al aserradero', 'Pick up the planks': 'Recoge los tablones', 'Chop until your arms are full': 'Tala hasta llenarte los brazos',
     'Sell the planks at the market': 'Vende los tablones en el mercado', 'Collect your money': 'Recoge tu dinero',
     'Stand on a yellow pad to build': 'Párate en una placa amarilla para construir',
-    'Next: {n}': 'Siguiente: {n}', 'Then: {n}': 'Después: {n}', 'Ready! Stand on its pad': '¡Listo! Párate en su placa', 'Step off, then back on': 'Sal de la placa y vuelve a pisarla', '{m} to go': 'Faltan {m}',
+    'Next: {n}': 'Siguiente: {n}', 'Then: {n}': 'Después: {n}', 'Ready! Stand still on its pad': '¡Listo! Quédate quieto en su placa', 'Step off, then back on': 'Sal de la placa y vuelve a pisarla', '{m} to go': 'Faltan {m}',
     'Order for {w}': 'Pedido para {w}', 'Order for {w} done: +{m}': 'Pedido para {w} listo: +{m}',
     'the school': 'la escuela', 'the bakery': 'la panadería', 'the boat yard': 'el astillero', 'the farm': 'la granja', 'the hotel': 'el hotel', 'the fire station': 'los bomberos', 'the library': 'la biblioteca', 'the music shop': 'la tienda de música',
     'Keep the camp growing': 'Sigue haciendo crecer el campamento',
@@ -59,8 +59,8 @@
     // Legacy
     'Time for a new camp!': '¡Hora de un campamento nuevo!', 'Purple button under your cash: start fresh, and everything sells for {x}x': 'Botón morado bajo tu dinero: empiezas de cero y todo se vende a x{x}',
     'Treehouse: {p}': 'Casa del árbol: {p}', '{p}: {a}/{b} logs': '{p}: {a}/{b} troncos', 'Treehouse {a}/{b}: more pieces tomorrow': 'Casa del árbol {a}/{b}: mañana, más piezas', 'Treehouse: +{p}% on every sale': 'Casa del árbol: +{p}% en cada venta',
-    'Build a treehouse!': '¡Construye una casa del árbol!', 'Bring logs to the old maple in the Autumn Hills. Any wood: you pick the colors': 'Lleva troncos al arce viejo de las Colinas de Otoño. De la madera que quieras: tú eliges los colores',
-    'New treehouse pieces to build: {n}': 'Piezas nuevas para la casa del árbol: {n}', 'Now nail it on: walk to each hammer': 'Ahora clávala: ve a cada martillo', 'The treehouse is finished!': '¡La casa del árbol está terminada!', 'Stand at the foot of the ladder and hold on!': '¡Ponte al pie de la escalera y agárrate!',
+    'Build a treehouse!': '¡Construye una casa del árbol!', 'By the old maple in the Autumn Hills. Every piece is a different job': 'Junto al arce viejo de las Colinas de Otoño. Cada pieza es un trabajo distinto',
+    'New treehouse pieces to build: {n}': 'Piezas nuevas para la casa del árbol: {n}', 'The treehouse is finished!': '¡La casa del árbol está terminada!', 'Stand at the foot of the ladder and hold on!': '¡Ponte al pie de la escalera y agárrate!',
     'Floor': 'Suelo', 'Ladder': 'Escalera', 'Railing': 'Barandilla', 'Walls': 'Paredes', 'Front door': 'Puerta', 'Roof': 'Tejado', 'Swing': 'Columpio', 'Lanterns': 'Farolillos', 'Lookout': 'Mirador', 'Zip line': 'Tirolina', 'Slide': 'Tobogán',
     'Flower boxes': 'Jardineras', 'Flag': 'Bandera', 'Rope bridge': 'Puente de cuerda', 'Little hut': 'Cabañita', 'Hammock': 'Hamaca', 'Bell': 'Campana', 'Telescope': 'Telescopio', 'Bird house': 'Casita de pájaros', 'Climbing net': 'Red para trepar', 'Weather vane': 'Veleta', 'Star on top': 'Estrella en lo alto',
     'Start a new camp': 'Empezar un campamento nuevo', 'Purple button under your cash: +{p}% sales': 'Botón morado bajo tu dinero: +{p}% en ventas',
@@ -69,8 +69,12 @@
       'Empieza un campamento nuevo y quédate con lo que este te enseñó: cada venta paga más, para siempre.',
     'Sales now': 'Ventas ahora', 'In a new camp': 'En un campamento nuevo',
     'You also get {n} seeds for the upgrades below.': 'También recibes {n} semillas para las mejoras de abajo.',
-    'Your cash, pads and helpers start over. Legacy, seeds, upgrades, passes and boosts stay.':
-      'Tu dinero, tus placas y tus ayudantes vuelven a empezar. El Legado, las semillas, las mejoras, los pases y los impulsos se quedan.',
+    // the question before a new camp starts
+    'Start a new camp now?': '¿Empezar un campamento nuevo ahora?', 'Not yet': 'Todavía no', 'You keep': 'Te quedas con', 'You start over': 'Empiezas de cero',
+    'Legacy, seeds and their upgrades': 'El Legado, las semillas y sus mejoras', 'Your treehouse: +{p}% on every sale': 'Tu casa del árbol: +{p}% en cada venta', 'Your Great Lodge: +{p}% on every sale': 'Tu Gran Refugio: +{p}% en cada venta',
+    "Today's jobs and boosts": 'Las tareas de hoy y los potenciadores', 'Your boosts': 'Tus potenciadores', 'What you bought in the shop': 'Lo que compraste en la tienda',
+    'Your cash: {m}': 'Tu dinero: {m}', 'Every pad and building': 'Todas las placas y los edificios', 'Every helper and their training': 'Todos los ayudantes y su entrenamiento',
+    'Logs, planks and furniture': 'Troncos, tablones y muebles', "The Makers' House and who lives in it": 'La Casa de los Artesanos y quienes viven en ella',
     'Tip: the longer this camp runs, the more Legacy it gives.': 'Consejo: mientras más dure este campamento, más Legado da.',
     'Earn {m} in one camp and you can start a new one with Legacy: every sale pays more, for good.':
       'Gana {m} en un campamento y podrás empezar uno nuevo con Legado: cada venta paga más, para siempre.',
@@ -82,13 +86,30 @@
     'A new camp!': '¡Un campamento nuevo!', 'Everything sells for {x}x now': 'Ahora todo se vende a x{x}',
     'Legacy at {m} earned this run': 'Legado al ganar {m} en esta partida', 'Legacy: {n} points, income +{p}%': 'Legado: {n} puntos, ingresos +{p}%',
     'A fresh start': 'Un nuevo comienzo',
-    'Head start': 'Ventaja inicial', 'A new camp begins with {v} in cash': 'Un campamento nuevo empieza con {v} en dinero',
-    'Old friends': 'Viejos amigos', 'A new camp begins with helpers already hired': 'Un campamento nuevo empieza con ayudantes ya contratados',
+    'Head start': 'Ventaja inicial', 'You get {v} now, and in every new camp': 'Recibes {v} ahora, y en cada campamento nuevo',
+    'Old friends': 'Viejos amigos', 'A lumberjack, a carrier, a cashier: one more each level, now and in every new camp': 'Un leñador, un cargador, un cajero: uno más con cada nivel, ahora y en cada campamento nuevo',
     'Strong arms': 'Brazos fuertes', 'Your axe hits 50% harder and you carry 4 more': 'Tu hacha pega 50% más fuerte y cargas 4 más',
     'Seasoned crew': 'Equipo con oficio', 'Helpers work 20% faster': 'Los ayudantes trabajan 20% más rápido',
     'Deep roots': 'Raíces hondas', 'Trees grow back 20% faster': 'Los árboles vuelven a crecer 20% más rápido',
     'Word of mouth': 'De boca en boca', 'Customers arrive 20% sooner': 'Los clientes llegan 20% antes',
     'Good name': 'Buena fama', 'Everything sells for 25% more': 'Todo se vende 25% más caro',
+
+    // the Makers' House (js/data.js MAKERS)
+    "Makers' House": 'Casa de los Artesanos', 'One more floor: you choose who moves in and what they are good at': 'Un piso más: tú eliges quién se muda y qué se le da bien',
+    "Makers' House: choose who moves in": 'Casa de los Artesanos: elige quién se muda', "The Makers' House stands!": '¡La Casa de los Artesanos está en pie!', "The Makers' House has a new floor!": '¡La Casa de los Artesanos tiene un piso nuevo!',
+    'Who moves in?': '¿Quién se muda?', 'Decide later': 'Decidir después', 'Move in': 'Que se mude', 'The {n} moved in!': '¡{n}: ya vive aquí!', 'Lives here': 'Vive aquí',
+    'Floor {n} is ready. Choose one: they stay until you start a new camp.': 'El piso {n} está listo. Elige a uno: se queda hasta que empieces un campamento nuevo.',
+    'Carver': 'Tallador', 'Furniture sells for {v}% more': 'Los muebles se venden un {v}% más caros', 'Right now furniture is {p}% of what you sell': 'Ahora los muebles son el {p}% de lo que vendes',
+    'Fiddler': 'Violinista', 'Customers you serve yourself pay {v}% more': 'Los clientes que atiendes tú pagan un {v}% más', 'Right now you serve {p} of every 100 customers': 'Ahora atiendes a {p} de cada 100 clientes',
+    'Night guard': 'Guardia nocturno', 'You earn {v}% more while you are away': 'Ganas un {v}% más mientras no estás', 'Right now you earn {p}% of normal while away': 'Ahora ganas el {p}% de lo normal mientras no estás',
+    'Gardener': 'Jardinero', 'Trees grow back twice as fast': 'Los árboles vuelven a crecer el doble de rápido', 'Right now {a} of your {b} trees are growing back': 'Ahora {a} de tus {b} árboles están volviendo a crecer',
+    'Clerk': 'Encargado de pedidos', 'Big orders pay double': 'Los pedidos grandes pagan el doble', 'Your order pays {a}. With the Clerk: {b}': 'Tu pedido paga {a}. Con el encargado: {b}',
+
+    // the treehouse: a different job for each piece
+    'Pick a paint': 'Elige una pintura', '{p}: pick a paint': '{p}: elige una pintura', '{p}: {a}/{b} {w}': '{p}: {a}/{b} {w}', '{p}: {a}/{b} planks': '{p}: {a}/{b} tablones', '{p}: {a}/{b} chairs': '{p}: {a}/{b} sillas', '{p}: {a}/{b} nails': '{p}: {a}/{b} clavos', '{p}: {a}/{b} painted': '{p}: {a}/{b} pintados',
+    'Pink': 'Rosa', 'Yellow': 'Amarillo', 'Sky blue': 'Celeste', 'Purple': 'Morado', 'Red': 'Rojo', 'Orange': 'Naranja',
+    'This piece takes logs': 'Esta pieza lleva troncos', 'This piece takes {w}': 'Esta pieza lleva {w}', 'This piece takes planks': 'Esta pieza lleva tablones', 'This piece takes chairs': 'Esta pieza lleva sillas',
+    'Take these logs to the sawmill': 'Lleva estos troncos al aserradero', 'Take these planks to the workshop, or to Serve': 'Lleva estos tablones al taller, o a Atender', 'Take these chairs to Serve': 'Lleva estas sillas a Atender',
 
     // the far lands and what sells
     'Open Frost Ridge': 'Abrir la Cresta Helada', 'Open Ember Canyon': 'Abrir el Cañón de Brasas', 'Plant starwood trees': 'Planta árboles estelares',
@@ -144,6 +165,7 @@
     'Counted: {t} ({h} h max).': 'Contado: {t} (máx. {h} h).',
 
     // the counter and its customers
+    'Customers are waiting!': '¡Hay clientes esperando!', 'Stand at the counter to serve them. Later on a cashier can do it': 'Párate en el mostrador para atenderlos. Más adelante lo hará un cajero', 'Step closer': 'Acércate más',
     'Stand at the counter to serve customers': 'Párate en el mostrador para atender a los clientes', 'Serve customers': 'Atiende clientes',
     'Serve': 'Atender', 'TIMBER!': '¡ÁRBOL VA!', 'Stock {n}': 'Stock {n}', 'Serving speed': 'Atención rápida', 'Bigger sign': 'Letrero más grande', 'Advertising': 'Publicidad',
     'Serving customers': 'Atendiendo clientes', 'Waiting: the shelf is full': 'Esperando: el estante está lleno',
@@ -151,8 +173,8 @@
     // rewarded ads (tycoon-ads.js)
     'Collect!': '¡Recoge!', 'Level {l}!': '¡Nivel {l}!', '+1 helper': '+1 ayudante', 'Buy now': 'Comprar ya',
     'YOUR GEAR': 'TUS HERRAMIENTAS', 'SHOP': 'TIENDA', 'CREW': 'EQUIPO',
-    'Free cash': 'Dinero gratis', '2x for 3 min': '2x por 3 min', 'AD': 'ANUNCIO', 'Watch ad: +25%': 'Ver anuncio: +25%',
-    'Watch an ad for free cash': 'Ver un anuncio para dinero gratis', 'Watch an ad: 2x for 3 minutes': 'Ver un anuncio: 2x por 3 minutos',
+    '2x for 3 min': '2x por 3 min', 'AD': 'ANUNCIO', 'Watch ad: +25%': 'Ver anuncio: +25%',
+    'Watch an ad: 2x for 3 minutes': 'Ver un anuncio: 2x por 3 minutos',
 
     // today's jobs (js/jobs.js; the words every tycoon game shares are in ../tycoon-jobs.js)
     "Today's jobs (J)": 'Tareas de hoy (J)', 'Open': 'Abrir',

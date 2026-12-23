@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Explore: walk into the Great Pyramid": "Explore: entra en la Gran Pirámide",
+    "Explore": "Explore",
+    "Go to the pyramids": "Ir a las pirámides",
+    "Walk the plateau of Giza, with nine pyramids laid block by block and more than 600 tombs in their rows.": "Recorre la meseta de Guiza, con nueve pirámides puestas bloque a bloque y más de 600 tumbas en sus filas.",
+    "Go inside the Great Pyramid: squeeze up the low passage, climb the Grand Gallery and stand in the King’s Chamber.": "Entra en la Gran Pirámide: sube agachado por el pasadizo, trepa por la Gran Galería y ponte en la Cámara del Rey.",
+    "Stand between the paws of the Sphinx and read what a prince’s dream had carved there.": "Ponte entre las patas de la Esfinge y descubre qué hizo grabar allí el sueño de un príncipe.",
+    "Come back after dark, when floodlights come on over the stones and Cairo lights up on the horizon.": "Vuelve de noche, cuando los focos iluminan las piedras y El Cairo se enciende en el horizonte.",
+    "Trees in every place look better too: leaves no longer tear as you walk past.": "Los árboles de todos los lugares también se ven mejor: las hojas ya no se rompen al pasar a su lado.",
+    "Explore: climb the Eiffel Tower, girder by girder": "Explore: sube a la Torre Eiffel, viga a viga",
+    "Explore": "Explore",
+    "Climb the tower": "Subir a la torre",
+    "Take the stairs up the south leg on foot, or ride the lift to all three floors and look down through the glass one.": "Sube a pie por las escaleras de la pata sur, o toma el ascensor a las tres plantas y mira hacia abajo por el suelo de cristal.",
+    "Find Gustave Eiffel’s own room at the very top, with him and Thomas Edison still sitting in it.": "Encuentra la habitación de Gustave Eiffel en lo más alto, con él y Thomas Edison todavía sentados dentro.",
+    "See the rooftops of Paris out to the horizon, and pick out Notre-Dame, the Arc de Triomphe and Sacré-Cœur.": "Mira los tejados de París hasta el horizonte y busca Notre-Dame, el Arco de Triunfo y el Sacré-Cœur.",
+    "Cross the Seine to the Trocadéro, where twenty water cannons fire at the tower. Then come back at sunset.": "Cruza el Sena hasta el Trocadéro, donde veinte cañones de agua disparan hacia la torre. Y vuelve al atardecer.",
     "Explore: stand on the Statue of Liberty’s torch": "Explore: sube a la antorcha de la Estatua de la Libertad",
     "Explore": "Explore",
     "Climb the statue": "Subir a la estatua",

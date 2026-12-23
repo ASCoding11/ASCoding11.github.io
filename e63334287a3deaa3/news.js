@@ -117,6 +117,19 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.182', title: 'Explore: walk into the Great Pyramid', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to the pyramids', href: '/explore/giza/'}, items: [
+      'Walk the plateau of Giza, with nine pyramids laid block by block and more than 600 tombs in their rows.',
+      'Go inside the Great Pyramid: squeeze up the low passage, climb the Grand Gallery and stand in the King’s Chamber.',
+      'Stand between the paws of the Sphinx and read what a prince’s dream had carved there.',
+      'Come back after dark, when floodlights come on over the stones and Cairo lights up on the horizon.',
+      'Trees in every place look better too: leaves no longer tear as you walk past.']},
+    {date: '2026-12-23', version: '2.181', title: 'Explore: climb the Eiffel Tower, girder by girder', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Climb the tower', href: '/explore/eiffel-tower/'}, items: [
+      'Take the stairs up the south leg on foot, or ride the lift to all three floors and look down through the glass one.',
+      'Find Gustave Eiffel’s own room at the very top, with him and Thomas Edison still sitting in it.',
+      'See the rooftops of Paris out to the horizon, and pick out Notre-Dame, the Arc de Triomphe and Sacré-Cœur.',
+      'Cross the Seine to the Trocadéro, where twenty water cannons fire at the tower. Then come back at sunset.']},
     {date: '2026-12-23', version: '2.180', title: 'Explore: stand on the Statue of Liberty’s torch', kind: 'feature',
      tags: ['Explore'], link: {text: 'Climb the statue', href: '/explore/statue-of-liberty/'}, items: [
       'Go up to the torch, closed to visitors since 1916, and look out over all of New York Harbor.',

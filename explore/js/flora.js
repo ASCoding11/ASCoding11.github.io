@@ -21,9 +21,13 @@
     { id: 'small', sheet: 5, sp: broad({ h: 7, trunk: 0.13, fork: 0.2, spread: [0.75, 0.7, 0.8], levels: 3, kids: [6, 4, 3], ratio: 0.68, droop: 0.05, leaves: 7, card: 0.85 }) },
     { id: 'pine', sheet: 4, fir: { h: 17, r: 3.4 } }
   ];
+  // kinds only some places have: place.js names all the kinds it wants, in order (kinds: ['palm', ...])
+  F.MORE = [{ id: 'palm', sheet: 6, palm: { h: 11, r: 3.6 } }];
+  F.use = ids => { const all = F.KINDS.concat(F.MORE); if (ids) F.KINDS = ids.map(id => all.find(k => k.id === id)); };
+  F.lone = k => !!(F.KINDS[k].fir || F.KINDS[k].palm);      // keeps its own shape however wide the survey says it is, and drops no leaves
   // the colours of a kind in a season: [colour, share]
   F.SEASONS = {
-    autumn: {
+    autumn: { palm: [[[0.10, 0.125, 0.05], 2], [[0.13, 0.14, 0.06], 1]],
       maple: [[[0.50, 0.17, 0.02], 3], [[0.56, 0.26, 0.03], 3], [[0.42, 0.07, 0.02], 2], [[0.50, 0.34, 0.05], 2], [[0.17, 0.21, 0.04], 1]],
       elm: [[[0.48, 0.34, 0.06], 4], [[0.38, 0.33, 0.07], 3], [[0.17, 0.23, 0.05], 3], [[0.42, 0.24, 0.05], 1]],
       oak: [[[0.30, 0.14, 0.04], 3], [[0.36, 0.20, 0.05], 3], [[0.15, 0.19, 0.045], 3], [[0.38, 0.11, 0.035], 1]],
@@ -31,12 +35,12 @@
       small: [[[0.44, 0.09, 0.03], 2], [[0.50, 0.28, 0.05], 2], [[0.16, 0.22, 0.05], 3], [[0.35, 0.17, 0.06], 1]],
       pine: [[[0.055, 0.095, 0.045], 1], [[0.07, 0.11, 0.05], 1]], grass: [1.0, 0.8, 0.86], leafy: 1
     },
-    summer: {
+    summer: { palm: [[[0.10, 0.125, 0.05], 2], [[0.13, 0.14, 0.06], 1]],
       maple: [[[0.10, 0.18, 0.03], 3], [[0.13, 0.21, 0.035], 2], [[0.17, 0.045, 0.04], 0.25]], elm: [[[0.12, 0.20, 0.04], 1], [[0.10, 0.17, 0.035], 1]], oak: [[[0.085, 0.15, 0.03], 1], [[0.11, 0.18, 0.035], 1]],
       cherry: [[[0.11, 0.19, 0.04], 3], [[0.09, 0.155, 0.035], 2]],
       small: [[[0.13, 0.21, 0.045], 3], [[0.10, 0.16, 0.04], 2], [[0.2, 0.06, 0.06], 0.4]], pine: [[[0.055, 0.10, 0.045], 1], [[0.07, 0.115, 0.05], 1]], grass: [0.84, 0.86, 0.8], leafy: 0
     },
-    spring: {
+    spring: { palm: [[[0.10, 0.125, 0.05], 2], [[0.13, 0.14, 0.06], 1]],
       maple: [[[0.20, 0.27, 0.05], 3], [[0.24, 0.26, 0.06], 2]], elm: [[[0.19, 0.27, 0.06], 1], [[0.16, 0.25, 0.05], 1]], oak: [[[0.21, 0.24, 0.07], 1], [[0.17, 0.23, 0.05], 1]],
       cherry: [[[0.66, 0.53, 0.55], 4], [[0.68, 0.59, 0.59], 4], [[0.61, 0.41, 0.46], 2]],
       small: [[[0.58, 0.37, 0.41], 3], [[0.64, 0.57, 0.55], 3], [[0.58, 0.28, 0.38], 1]], pine: [[[0.06, 0.105, 0.045], 1], [[0.075, 0.12, 0.05], 1]], grass: [0.9, 0.95, 0.8], leafy: 0
@@ -79,12 +83,24 @@
     for (let i = 0; i < n; i++) { const a = R() * TAU, y = 1 - R() * 0.95, r = Math.sqrt(1 - y * y * 0.9), d = 0.62 + 0.38 * Math.sqrt(R()), x = Math.cos(a) * r * d * 0.5, z = Math.sin(a) * r * d * 0.5, h = (0.12 + y * 0.8) * (0.55 + 0.45 * d), nl = Math.hypot(x, h * 0.6 + 0.15, z), s = (0.45 + 0.6 * d) * (0.8 + 0.4 * R()) * (0.45 + 0.55 * h); card(b, x, h, z, lod ? 0.55 : 0.3, x / nl, (h * 0.6 + 0.15) / nl, z / nl, R, 4, [s, s, s]); }
     b.tint(1);
   }
+  // a date palm: a rough straight trunk, a head of long fronds that arch over, the oldest hanging dry against it
+  function palm(K, b, o, seed, lod) {
+    const R = K.RNG(seed), H = o.h, bend = (R() - 0.5) * 0.9, at = f => [bend * f * f, H * f, bend * 0.6 * Math.sin(f * 2)], rings = [], m = lod > 1 ? 3 : lod ? 7 : 26; for (let i = 0; i <= m; i++) { const f = i / m; rings.push({ p: at(f), r: (0.21 + 0.10 * Math.pow(1 - f, 6) + (f > 0.9 ? 0.07 : 0)) * (lod ? 1 : i % 2 ? 1.1 : 0.93) }); } b.set('bark'); b.tint(0.92, 0.82, 0.68); b.loft(rings, lod > 1 ? 5 : lod ? 7 : 11, { capEnd: true });
+    b.set('leaf'); const [cx, cy, cz] = at(1), n = lod > 1 ? 18 : lod ? 30 : 46, S = lod > 1 ? 3 : lod ? 4 : 7;
+    for (let i = 0; i < n; i++) {
+      const f = (i + 0.5) / n, a = i * 2.39996 + R() * 0.3, el = 1.42 - 1.75 * Math.pow(f, 1.15) + (R() - 0.5) * 0.16, L = o.r * (0.82 + 0.3 * R()) * (f < 0.12 ? 0.8 : 1), dry = f > 0.86, sag = (dry ? 0.5 : 0.95) + 0.5 * R(), w = 0.46 + 0.10 * R(), c = Math.cos(a), s = Math.sin(a), cell = dry ? 3 : Math.floor(R() * 3), cu = (cell % 2) * 0.5, cv = Math.floor(cell / 2) * 0.5, tw = (R() - 0.5) * 0.7, k = dry ? [2.3, 1.45, 0.7] : [0.78 + 0.35 * R(), 0.80 + 0.35 * R(), 0.8];
+      let x = 0.12, y = 0, P = []; for (let j = 0; j <= S; j++) { const e = el - sag * Math.pow(j / S, 1.5); P.push([x, y, e]); x += Math.cos(e) * L / S; y += Math.sin(e) * L / S; }
+      const pt = (j, q) => { const [r, h, e] = P[j], u = q * w * (1 + 0.25 * Math.sin(j / S * 3)), up = -Math.abs(q) * 0.13, tz = Math.cos(tw) * u, ty = Math.sin(tw) * u + up * Math.cos(e), rr = r - up * Math.sin(e); return [cx + c * rr - s * tz, cy + h + ty, cz + s * rr + c * tz]; };
+      for (let j = 0; j < S; j++) { const v0 = cv + 0.5 * j / S, v1 = cv + 0.5 * (j + 1) / S, sh = 0.62 + 0.38 * (j / S); for (const q of [-1, 1]) { const A = pt(j, 0), B = pt(j, q), C = pt(j + 1, q), D = pt(j + 1, 0), e = P[j][2], nx = -Math.sin(e) * c - s * q * 0.35, ny = Math.cos(e) + 0.35, nz = -Math.sin(e) * s + c * q * 0.35, l = Math.hypot(nx, ny, nz), N = [nx / l, ny / l, nz / l], um = cu + 0.25, uq = cu + 0.25 + q * 0.25; b.tint(k[0] * sh, k[1] * sh, k[2] * sh); [[A, um, v0], [B, uq, v0], [C, uq, v1], [A, um, v0], [C, uq, v1], [D, um, v1]].forEach(t => b.vert(...t[0], ...N, t[1], t[2])); } }
+    }
+    b.tint(1);
+  }
   F.grow = function (K, detail) {
     const out = [], transfer = [], pack = (b, name, o) => { const f = K.finish(b), q = f.buckets; out.push(Object.assign({ name, bark: q.bark, leaf: q.leaf || q.leafX }, o)); transfer.push(...f.transfer); };
     F.KINDS.forEach((kd, ki) => {
       for (let v = 0; v < 2; v++) for (let lod = 0; lod < 3; lod++) {
         const b = new K.Builder(lod === 0 ? Math.min(2, detail + 1) : 0); let r = 0;
-        if (kd.fir) fir(K, b, kd.fir, 40 + v * 9, lod);
+        if (kd.fir) fir(K, b, kd.fir, 40 + v * 9, lod); else if (kd.palm) palm(K, b, kd.palm, 60 + v * 9, lod);
         else {
           const sp = Object.assign({}, kd.sp);
           if (lod === 0 && detail < 2) { sp.leaves *= 0.8; sp.card *= 1.12; }

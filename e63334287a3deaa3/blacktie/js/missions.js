@@ -30,7 +30,7 @@
     tips: ['Tip: guards are much slower to notice you when you sneak, and quicker when you aim a gun.', 'Tip: the first guard to see you needs a moment to call it in. Stop him in time and nobody else will know.', 'Tip: guards can\'t see through leaves or smoke. Neither can you, so check the small map.'],
     atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, out: { x: -178, z: 84 }, alert: true, armour: 75, shooters: 2,
     reinforce: [['sentry', 'sentry'], ['sentry', 'enforcer']],
-    loadout: { knife: 0, corsa: 45, vespa: 96, smoke: 2, frag: 1, _start: 'corsa' },
+    loadout: { knife: 0, corsa: 45, vespa: 96, smoke: 2, frag: 1, _start: 'corsa', _throw: 'smoke' },
     spawns: [{ x: -128, z: 31 }, { x: -150, z: -10 }, { x: -92, z: 35 }, { x: -176, z: 2 }],
     setup: function (m) {
       if (RP.settings.difficulty !== 'hard') m.reinforce = m.reinforce.slice(0, 1);   // (the second group only comes on Hard)
@@ -67,7 +67,7 @@
       { text: 'Get out by the cliff steps', sub: 'The steps go down from the west end of the terrace to the landing.', at: V(-178, 84, 3), checkpoint: true, enter: function (m) { RP.Run.interact = null; ledger(m); m.book.visible = false; },
         check: function (m) { var p = RP.G.player; return p.pos.z > 74 && Math.abs(p.pos.x + 178) < 5; } }
     ],
-    rate: function (m) { return [['Ghost (never seen)', m.unseen], ['Takedowns', RP.Run.stats.takedowns], ['Time', RP.Run.time()]]; }
+    rate: function (m) { return [['Ghost (never seen)', m.unseen], ['Guards down', RP.G.player.kills], ['Time', RP.Run.time()]]; }
   });
 
   // ------------------------------------------------------------------ 2. Piazza Duomo: the firefight
@@ -86,9 +86,9 @@
         [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 27.5, -36, 13, 29.6, -15.6]],   // (the marksman: behind the north terrace's balustrade or between two of the porch's columns, whichever you are not beside)
         [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 31.2, -20, 13], ['elite', 20, -12, 9.5]]
       ];
-      m.waves[0].late = 3; m.waves[2].late = 2;   // (these fights build up: the second half of them comes once the first has been met)
+      m.waves[0].late = 3; m.waves[1].late = m.waves[2].late = 2; m.waves[1].gap = 14; m.waves[2].gap = 22;   // (the fights build up: the second half of them comes `gap` s after the first, or once the first are nearly all down)
       // with you up at the porch already, they come for it across the square instead
-      m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]]; m.waves[2].alt.late = 2;
+      m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]]; m.waves[2].alt.late = 2; m.waves[2].alt.gap = 22;
       pickup('armour', -14, 12, 2.6); pickup('mod:grip', 3.2, 12.5, 2.6); pickup('mod:extmag', -2.4, 12.5, 2.6); pickup('ammo', -16, -10, 5); pickup('health', 9, -40, 5); pickup('ammo', 12, -6, 5);
     },
     steps: [
@@ -115,7 +115,7 @@
   function spawnWave(m, i) {
     var P = RP.G.player.pos, L = m.waves[i]; m.waveGuards = m.waveGuards || [];
     if (L.alt && L.some(function (w) { return Math.hypot(w[1] - P.x, w[2] - P.z) < 16 && Math.abs((w[3] || P.y) - P.y) < 5; })) L = L.alt;
-    var n = L.length - (L.late || 0); m.waveGuards[i] = L.slice(0, n).map(comes); m.late = L.late ? { t: 11, men: L.slice(n) } : null;
+    var n = L.length - (L.late || 0); m.waveGuards[i] = L.slice(0, n).map(comes); m.late = L.late ? { t: L.gap || 11, men: L.slice(n) } : null;
     RP.Alert.set(Math.max(RP.Alert.level, 2 + i));
   }
   // a breath between two fights: time to reload, heal and find a place before the next men come
@@ -165,6 +165,7 @@
     id: 'chase', num: 3, title: 'Coast Road', where: 'Amalfi to the far town · early evening',
     blurb: 'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.',
     tips: ['Tip: ease off before the bends. A scrape along the wall costs less than a crash.', 'Tip: you can shoot from the car. Aim for the driver.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
+    footTips: ['Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
     atmos: 'golden', start: { x: 23, z: 18.4, y: 2.6, yaw: 1.7 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true, quiet: 90,
     // Halcyon's two road blocks (js/roadblock.js): one past the belvedere, one at the top of the long climb
     blocks: [

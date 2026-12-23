@@ -22,6 +22,12 @@ for(const b of inp){
     const off=Math.abs((p[0]-mx)*(c[0]-a[0])+(p[1]-my)*(c[1]-a[1]))/L; if(off>L*0.12)return;
     V[t[0]]=[mx,my,p[2]]; gables.push(i); gab++;
   });
+  // ends that stand against a neighbour (stand: their two corners) go straight up, wherever the peak is
+  if(b.stand)F.forEach((f,i)=>{
+    const g=f.filter(v=>V[v][2]<1e-6),t=f.filter(v=>V[v][2]>=1e-6); if(g.length!==2||t.length!==1||use[t[0]].length!==3)return;
+    const a=V[g[0]],c=V[g[1]],p=V[t[0]],near=(u,w)=>Math.hypot(u[0]-w[0],u[1]-w[1])<0.12; if(!b.stand.some(e=>near(e[0],a)&&near(e[1],c)||near(e[0],c)&&near(e[1],a)))return;
+    const L2=(c[0]-a[0])**2+(c[1]-a[1])**2,s=((p[0]-a[0])*(c[0]-a[0])+(p[1]-a[1])*(c[1]-a[1]))/L2; if(s<0||s>1)return; V[t[0]]=[a[0]+(c[0]-a[0])*s,a[1]+(c[1]-a[1])*s,p[2]]; gables.push(i);
+  });
   const faces=F.map((f,i)=>({v:f.map(k=>V[k].map(x=>+x.toFixed(2))),g:gables.includes(i)?1:0}));
   out[b.id]=faces;
 }

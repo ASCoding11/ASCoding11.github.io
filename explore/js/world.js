@@ -8,7 +8,7 @@
 (function (G) {
   'use strict';
   const EX = G.EX = G.EX || {}, D = G.document;
-  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '5';   // raise with the ?v= numbers on the places' pages
+  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '7';   // raise with the ?v= numbers on the places' pages
   const ALL = ['lime', 'trim', 'sand', 'schist', 'slate', 'tile', 'lead', 'wood', 'paint', 'iron', 'bronze', 'gold', 'brick', 'brown', 'concrete', 'marble', 'stucco', 'clap', 'shingle', 'gravel', 'granite', 'panel', 'glass', 'pane', 'bark', 'lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'leaves'];
 
   const ringArea = r => { let a = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a += r[i][0] * q[1] - q[0] * r[i][1]; } return a / 2; };
@@ -21,7 +21,7 @@
     R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.shadowMap.enabled = false; R.info.autoReset = false; R.setPixelRatio(1);
     W.scene = new T.Scene(); W.scene.matrixAutoUpdate = false;
     const NEAR = PL.far > 8000 ? 0.32 : PL.far ? 0.2 : 0.12, cam = W.camera = new T.PerspectiveCamera(62, 1, NEAR, PL.far || 2600), shScene = new T.Scene(); cam.rotation.order = 'YXZ';
-    const drop = function () { this.array = null; };
+    const drop = function () { this.array = null; }; if (PL.kinds) EX.flora.use(PL.kinds);
     let place = null, ground = null, X0, X1, Y0, Y1, gx, gy, gs;
 
     const kindAt = (x, y, h, r) => { const k = PL.kind && PL.kind(x, y, h, r); return k === undefined ? EX.flora.kindOf(x, y, h, r) : k; };
@@ -35,7 +35,7 @@
     W.floor = (x, y, z) => { let g = W.ground(x, y); const up = (z === undefined ? 1e5 : z) + 1.1; for (const d of (W.built && W.built.decks) || []) { if (d.p) { if (d.h > g && d.h < up && within(d.p, x, y)) g = d.h; continue; } const dx = x - d[0], dy = y - d[1]; if (d.length === 4) { if (dx * dx + dy * dy < d[2] * d[2] && d[3] < up) g = Math.max(g, d[3]); continue; } const far = d[10] || 40; if (Math.abs(dx) > far || Math.abs(dy) > far) continue; const u = d[2] * dy - d[3] * dx, v = d[2] * dx + d[3] * dy; if (u >= d[4] && u <= d[5] && v >= d[6] && v <= d[7]) { const h = d[8] + (d[9] - d[8]) * (v - d[6]) / (d[7] - d[6]); if (h < up) g = Math.max(g, h); } } return g; };
     // the sheet of water a point is too deep in to wade, if any: those the map gives a level to, away from their bridges
     const within = (rings, x, y) => { let c = false; rings.forEach(r => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; }); return c; };
-    let deeps = null; W.deep = (x, y) => { if (!deeps) deeps = place.areas.filter(a => a[0] === 'water' && a[2] !== undefined && Math.abs(ringArea(a[1][0])) > 5000).map(a => { const r = a[1][0], xs = r.map(p => p[0]), ys = r.map(p => p[1]); return { r: a[1], z: a[2], b: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] }; }); for (const q of deeps) if (x > q.b[0] && x < q.b[1] && y > q.b[2] && y < q.b[3] && within(q.r, x, y) && W.floor(x, y) < q.z - 0.3) return q; return null; };
+    let deeps = null; W.deep = (x, y, z) => { if (!deeps) deeps = place.areas.filter(a => a[0] === 'water' && a[2] !== undefined && Math.abs(ringArea(a[1][0])) > 5000).map(a => { const r = a[1][0], xs = r.map(p => p[0]), ys = r.map(p => p[1]); return { r: a[1], z: a[2], b: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] }; }); for (const q of deeps) if (x > q.b[0] && x < q.b[1] && y > q.b[2] && y < q.b[3] && within(q.r, x, y) && W.floor(x, y, z) < q.z - 0.3) return q; return null; };
 
     /* ---------- loading ---------- */
     const unzip = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
@@ -51,8 +51,8 @@
       step(0.1);
       const three = new URL(opts.three, location.href).href, sets = (opts.sets || []).map(s => new URL(s, location.href).href + '?v=' + VER);
       let fa = 0, fb = 0; const both = () => step(0.1 + 0.55 * (fa * 0.75 + fb * 0.25));
-      const jobs = Promise.all([work({ job: 'place', three, base: BASE, v: '?v=' + VER, names: SURFACES, sets, place: pj, ground, detail: Q, far: far && { b: far.b, br: far.br }, statues: stat }, f => { fa = f * 0.9; both(); }).then(r => { fa = 1; both(); return r; }), work({ job: 'trees', three, base: BASE, v: '?v=' + VER, detail: Q }).then(r => { fb = 1; both(); return r; })]);
-      S.rooms(T, PL.rooms); S.init(T, R, Q, SURFACES); if (PL.paving) S.gu.uPaveT.value.set(...PL.paving); mark('surfaces');
+      const jobs = Promise.all([work({ job: 'place', three, base: BASE, v: '?v=' + VER, names: SURFACES, sets, place: pj, ground, detail: Q, far: far && { b: far.b, br: far.br }, statues: stat }, f => { fa = f * 0.9; both(); }).then(r => { fa = 1; both(); return r; }), work({ job: 'trees', three, base: BASE, v: '?v=' + VER, detail: Q, kinds: PL.kinds }).then(r => { fb = 1; both(); return r; })]);
+      S.rooms(T, PL.rooms); S.walk = PL.walk || 'pave'; S.flags = PL.flags; S.earth = PL.earth; S.lamplit = PL.lamplit; S.init(T, R, Q, SURFACES); if (PL.paving) S.gu.uPaveT.value.set(...PL.paving); mark('surfaces');
       U.uWorld.value = new T.Vector4(X0, -Y1, 1 / (X1 - X0), 1 / (Y1 - Y0));
       const sky = new T.DataTexture(new Uint8Array(sb), pj.sky[0], pj.sky[1], T.RedFormat, T.UnsignedByteType); sky.minFilter = sky.magFilter = T.LinearFilter; sky.unpackAlignment = 1; sky.needsUpdate = true; const sk = new Uint8Array(sb), smx = pj.sky[0], smy = pj.sky[1]; W.open = (x, y) => { const i = Math.round((x - X0) / 4), j = Math.round((Y1 - y) / 4); return i < 0 || j < 0 || i >= smx || j >= smy ? 1 : sk[j * smx + i] / 255; }; U.uSkyMap.value = sky;
       const hf = new Uint16Array(gx * gy); for (let i = 0; i < hf.length; i++) hf[i] = T.DataUtils.toHalfFloat(ground[i]); const ht = new T.DataTexture(hf, gx, gy, T.RedFormat, T.HalfFloatType); ht.minFilter = ht.magFilter = T.LinearFilter; ht.unpackAlignment = 2; ht.needsUpdate = true; U.uHgt.value = ht;
@@ -60,13 +60,14 @@
       paintGround(); mark('map');
       const [b, t] = await jobs; mark('built'); step(0.68);
       W.built = b.built; addBuildings(b.built); addNotes(); addTerrain(); mark('uploaded'); step(0.74);
-      W.trees = new Forest(t.trees); if (Q > 0) W.grass = new Grass(); addWater(); if (V) { V.labels(b.built.labels); V.flags(b.built.flags); V.jets(b.built.jets); } mark('forest'); step(0.8);
+      W.trees = new Forest(t.trees); if (Q > 0 && !PL.earth) W.grass = new Grass(); addWater(); if (V) { V.labels(b.built.labels); V.flags(b.built.flags); V.jets(b.built.jets); } mark('forest'); step(0.8);
       W.setTime(opts.hours || 15.6, opts.decl === undefined ? -10 : opts.decl); if (PL.live) W.live = PL.live(W, T);
       return W;
     };
 
     /* ---------- buildings ---------- */
     const shMat = new T.MeshBasicMaterial({ side: T.DoubleSide, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.6, polygonOffsetUnits: 3 });
+    let shLace = null;
     function addBuildings(built) {
       W.tris = 0; W.movers = {};   // what T.mover() made: drawn where place.js's live() puts it
       built.cells.forEach(c => {
@@ -74,7 +75,7 @@
           const o = c[q[0]]; if (!o) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(o.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(o.nrm, q[0] === 'walls' ? 4 : 4, true)); g.setAttribute('color', new T.BufferAttribute(o.col, 4, true));
           if (q[0] === 'walls') { g.setAttribute('aF', new T.BufferAttribute(o.f, 4)); g.setAttribute('aS', new T.BufferAttribute(o.s, 2)); } else { g.setAttribute('uv', new T.BufferAttribute(o.uv, 2)); g.setAttribute('aL', new T.BufferAttribute(o.layer, 1)); }
           g.setIndex(new T.BufferAttribute(o.idx, 1)); g.computeBoundingSphere(); W.tris += o.idx.length / 3; for (const k in g.attributes) g.attributes[k].onUpload(drop); g.index.onUpload(drop);
-          const m = new T.Mesh(g, S.material(c.id === 'clear' ? 'clear' : q[0] === 'solid' && c.id.startsWith('front:') ? 'front' : q[1])); m.matrixAutoUpdate = false; if (c.id === 'clear') m.renderOrder = 6; m.name = c.id + q[1]; W.scene.add(m); if (c.id.startsWith('move:')) { (W.movers[c.id.slice(5)] = W.movers[c.id.slice(5)] || []).push(m); return; } if (c.far) return; const s = new T.Mesh(g, shMat); s.matrixAutoUpdate = false; shScene.add(s);
+          const lace = c.id.startsWith('lace:'), m = new T.Mesh(g, S.material(c.id === 'clear' ? 'clear' : lace ? 'lace' : q[0] === 'solid' && c.id.startsWith('front:') ? 'front' : q[1])); m.matrixAutoUpdate = false; if (c.id === 'clear') m.renderOrder = 6; m.name = c.id + q[1]; W.scene.add(m); if (c.id.startsWith('move:')) { (W.movers[c.id.slice(5)] = W.movers[c.id.slice(5)] || []).push(m); return; } if (c.far) return; const s = new T.Mesh(g, lace ? shLace || (shLace = S.laceShade(T)) : shMat); s.matrixAutoUpdate = false; shScene.add(s);
         });
       });
     }
@@ -126,7 +127,7 @@
       place.ways.forEach(q => { if (q[3]) return; const m = q[1], onB = m === 4; line(onB ? b : a, q[4], q[2] * (q[0] === 'f' ? 1.05 : 1), COL[m]); });
       if (opts.paint) opts.paint({ a, b, l, poly, line });
       const t = place.trees, rad = l.createRadialGradient(0, 0, 0, 0, 0, 1); rad.addColorStop(0, '#c00'); rad.addColorStop(0.6, '#800'); rad.addColorStop(1, '#000'); l.fillStyle = rad;
-      for (let i = 0; i < t.length; i += 4) { if (kindAt(t[i], t[i + 1], t[i + 2], t[i + 3]) === 4) continue; const r = t[i + 3] * 1.7 + 1; l.save(); l.translate(t[i], t[i + 1]); l.scale(r, r); l.globalAlpha = 0.7; l.beginPath(); l.arc(0, 0, 1, 0, 7); l.fill(); l.restore(); }
+      for (let i = 0; i < t.length; i += 4) { if (EX.flora.lone(kindAt(t[i], t[i + 1], t[i + 2], t[i + 3]))) continue; const r = t[i + 3] * 1.7 + 1; l.save(); l.translate(t[i], t[i + 1]); l.scale(r, r); l.globalAlpha = 0.7; l.beginPath(); l.arc(0, 0, 1, 0, 7); l.fill(); l.restore(); }
       const tex = c => { const x = new T.CanvasTexture(c); x.flipY = false; x.wrapS = x.wrapT = T.ClampToEdgeWrapping; x.minFilter = T.LinearMipmapLinearFilter; x.magFilter = T.LinearFilter; x.generateMipmaps = true; x.anisotropy = Math.min(Q > 1 ? 8 : 4, R.capabilities.getMaxAnisotropy()); R.initTexture(x); c.width = c.height = 1; return x; };
       S.gu.uMapA.value = tex(ca); S.gu.uMapB.value = tex(cb); S.gu.uMapL.value = tex(cl);
     }
@@ -147,19 +148,19 @@
       kinds.forEach(k => { geo[k.name + k.lod] = Object.assign({}, k, { bark: k.bark && mkGeo(k.bark), leaf: mkGeo(k.leaf) }); });
       // where every tree stands: the surveyed ones, then woods beyond the edge of the survey
       const add = (x, y, h, r, z) => {   // place.js can say what grows where (kind) and give a patch its own colours (tone)
-        const k = kindAt(x, y, h, r), rnd = EX.kit.RNG(Math.round(x * 131 + y * 7919) + 5), v = rnd() < 0.5 ? 0 : 1, g = geo[F.KINDS[k].id + v + 0], sy = h / g.h * 1.02, sw = Math.max(sy * 0.62, Math.min(sy * 1.3, (r * 1.18 + 0.4) / g.w, k === 4 ? h * 0.23 / g.w : 1e3)), yaw = rnd() * 6.283;
+        const k = kindAt(x, y, h, r), rnd = EX.kit.RNG(Math.round(x * 131 + y * 7919) + 5), v = rnd() < 0.5 ? 0 : 1, g = geo[F.KINDS[k].id + v + 0], sy = h / g.h * 1.02, sw = Math.max(F.KINDS[k].palm ? sy * 0.8 : sy * 0.62, Math.min(sy * 1.3, (r * 1.18 + 0.4) / g.w, F.KINDS[k].palm ? sy * 1.02 : F.KINDS[k].fir ? h * 0.23 / g.w : 1e3)), yaw = rnd() * 6.283;
         list.push({ t: PL.tone && PL.tone(x, y, k), x, y: (z === undefined ? W.ground(x, y) : z) - 0.12, z: -y, k, v, sy, sw, c: Math.cos(yaw), s: Math.sin(yaw), yaw, u: rnd(), b: rnd() });
       };
       const t = place.trees; for (let i = 0; i < t.length; i += 4) add(t[i], t[i + 1], t[i + 2], t[i + 3]); L.surveyed = list.length;
       const rn = EX.kit.RNG(99), mean = W.ground((X0 + X1) / 2, (Y0 + Y1) / 2), cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2; let h0 = 0; for (let i = 0; i < 40; i++) h0 += W.ground(X0 + (X1 - X0) * i / 40, i % 2 ? Y0 : Y1) / 40;
       const want = Q > 1 ? 9000 : Q > 0 ? 5200 : 2400; if (V && V.far) { const q = V.far.t, st = Q > 0 ? 3 : 6; for (let i = 0; i < q.length; i += st) { const x = q[i], y = q[i + 1], d = Math.max(X0 - x, x - X1, Y0 - y, y - Y1); add(x, y, q[i + 2], Math.max(q[i + 2] * 0.27, d < 450 ? 4.2 : d < 1000 ? 6 : d < 1900 ? 9 : 15), V.height(x, y)); } } else if (opts.woods !== false) for (let i = 0; i < want; i++) { const d = 6 + Math.pow(rn(), 1.6) * 750, s = rn() * 4, f = rn() * 1.5 - 0.25, x = s < 1 ? X0 - d : s < 2 ? X1 + d : X0 + (X1 - X0) * f, y = s >= 3 ? Y0 - d : s >= 2 ? Y1 + d : Y0 + (Y1 - Y0) * f; if (EX.kit.vnoise(x * 0.009, y * 0.009) < 0.3) continue; const g = W.ground(Math.max(X0, Math.min(X1, x)), Math.max(Y0, Math.min(Y1, y))), h = 13 + rn() * 13; add(x, y, h, h * 0.26, g + (h0 - g) * Math.min(1, d / 420)); }
       L.list = list;
-      L.season = name => { const s = F.SEASONS[name] || F.SEASONS.autumn; W.season = name; list.forEach(e => { const p = e.t && s[e.t] || s[F.KINDS[e.k].id]; let n = 0; p.forEach(q => { n += q[1]; }); let u = e.u * n, c = p[0][0]; for (const q of p) { if (u < q[1]) { c = q[0]; break; } u -= q[1]; } const v = 0.82 + 0.36 * e.b; e.col = [c[0] * v * 1.45, c[1] * v * 1.45, c[2] * v * 1.45]; }); S.gu.uGrassT.value.set(...s.grass); S.gu.uLeafy.value = s.leafy; if (W.grass) W.grass.tint(s.grass); L.at = null; petal.value = name === 'spring' ? 1 : 0; [['l50', 0], ['l51', 1], ['s5', 1]].forEach(q => { if (mats[q[0]]) mats[q[0]].map = leafOf(5, q[1]); }); };
+      L.season = name => { const s = F.SEASONS[name] || F.SEASONS.autumn; W.season = name; list.forEach(e => { const p = e.t && s[e.t] || s[F.KINDS[e.k].id]; let n = 0; p.forEach(q => { n += q[1]; }); let u = e.u * n, c = p[0][0]; for (const q of p) { if (u < q[1]) { c = q[0]; break; } u -= q[1]; } const v = 0.82 + 0.36 * e.b; e.col = [c[0] * v * 1.45, c[1] * v * 1.45, c[2] * v * 1.45]; }); S.gu.uGrassT.value.set(...(PL.earth ? PL.earth.tint || [1, 1, 1] : s.grass)); S.gu.uLeafy.value = s.leafy; if (W.grass) W.grass.tint(s.grass); L.at = null; petal.value = name === 'spring' ? 1 : 0; [['l50', 0], ['l51', 1], ['s5', 1]].forEach(q => { if (mats[q[0]]) mats[q[0]].map = leafOf(5, q[1]); }); };
       // materials: leaves and bark for each of the two grains near by, faded in and out by distance
       // (the plainer one is there in full before the finer one goes, so nothing thins out in between)
       const fades = [[-2, -1, near, near + band], [near ? near - band : -2, near ? near : -1, mid, mid + band], [mid - band, mid, 1e5, 1e6]].map(a => new T.Vector4(...a)), mats = {};
       const petal = { value: W.season === 'spring' ? 1 : 0 };
-      const leafOf = (sheet, lod) => S.crown(sheet === 5 && W.season !== 'spring' ? 0 : sheet, lod), leafMat = (sheet, lod) => { const id = 'l' + sheet + lod; if (mats[id]) return mats[id]; const m = new T.MeshStandardMaterial({ map: leafOf(sheet, lod), roughness: 0.62, metalness: 0, vertexColors: true, side: T.DoubleSide, alphaTest: 0.42 }); return (mats[id] = S.patch(m, { crown: sheet === 4 ? 0.18 : sheet === 5 ? 0.7 : 0.62, edge: sheet === 4 ? 0 : 0.45, cut: Q > 0 ? 1024 : 512, sway: lod ? 1 : 2, fade: 1, spec: 0.5, petal: sheet === 5 ? petal : null, uniforms: { uFade: { value: fades[lod] } } })); };
+      const leafOf = (sheet, lod) => S.crown(sheet === 5 && W.season !== 'spring' ? 0 : sheet, lod), leafMat = (sheet, lod) => { const id = 'l' + sheet + lod; if (mats[id]) return mats[id]; const m = new T.MeshStandardMaterial({ map: leafOf(sheet, lod), roughness: 0.62, metalness: 0, vertexColors: true, side: T.DoubleSide, alphaTest: 0.42 }); return (mats[id] = S.patch(m, { crown: sheet === 4 ? 0.18 : sheet === 6 ? 0.4 : sheet === 5 ? 0.7 : 0.62, edge: sheet === 4 || sheet === 6 ? 0 : 0.45, cut: Q > 0 ? 1024 : 512, sway: lod ? 1 : 2, fade: 1, spec: 0.5, petal: sheet === 5 ? petal : null, uniforms: { uFade: { value: fades[lod] } } })); };
       const barkMat = lod => mats['b' + lod] || (mats['b' + lod] = S.patch(new T.MeshStandardMaterial({ roughness: 1, metalness: 0, vertexColors: true }), { mode: 'bark', sway: 1, fade: 1, uniforms: { uFade: { value: fades[lod] }, uBarkL: { value: S.layer.bark } } }));
       const cap = Q > 1 ? [90, 900] : [50, 420], sets = [];
       const inst = (g, m, n, col) => { const x = new T.InstancedMesh(g, m, n); x.instanceMatrix.setUsage(T.DynamicDrawUsage); if (col) { x.instanceColor = new T.InstancedBufferAttribute(new Float32Array(n * 3), 3); x.instanceColor.setUsage(T.DynamicDrawUsage); } x.frustumCulled = false; x.count = 0; x.matrixAutoUpdate = false; return x; };

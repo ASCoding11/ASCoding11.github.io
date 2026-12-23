@@ -130,7 +130,7 @@
     L.sun = new T.DirectionalLight(0xffffff, 1); W.scene.add(L.sun, L.sun.target, L.sky);
     const pm = new T.PMREMGenerator(W.renderer), sc = new T.Scene(); L.env = null; L.dir = new T.Vector3();
     // where the sun stands: hours of the day by the sun (12 = highest), and how far it has swung north or south
-    L.place = (hours, decl) => { const la = W.lat * Math.PI / 180, d = decl * Math.PI / 180, h = (hours - 12) * Math.PI / 12, se = Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(h), e = -Math.cos(d) * Math.sin(h), n = Math.cos(la) * Math.sin(d) - Math.sin(la) * Math.cos(d) * Math.cos(h); return { el: Math.asin(se) * 180 / Math.PI, e, n, u: se }; };
+    L.place = (hours, decl) => { const la = W.lat * Math.PI / 180, d = decl * Math.PI / 180, h = (hours - 12) * Math.PI / 12, se = Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(h), e = -Math.cos(d) * Math.sin(h), n = Math.cos(la) * Math.sin(d) - Math.sin(la) * Math.cos(d) * Math.cos(h); const up = ((W.opts.place && W.opts.place.up) || 0) * Math.PI / 180; return { el: Math.asin(se) * 180 / Math.PI, e: e * Math.cos(up) - n * Math.sin(up), n: e * Math.sin(up) + n * Math.cos(up), u: se }; };   // up: which way the top of a turned map looks
     L.set = (hours, decl) => {
       const p = L.place(hours, decl), k = lookAt(p.el), q = L.uni; L.look = k; L.el = p.el; L.hours = hours;
       L.dir.set(p.e, p.u, -p.n).normalize(); q.uSunDir.value.copy(L.dir);
