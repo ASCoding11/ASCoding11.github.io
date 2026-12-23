@@ -364,12 +364,14 @@
   // upper body on the move. hand/foot: the striking limb, pulled onto a victim in reach (actor.strikeAt) around the
   // contact. hips: how much of the clip's own hip turn to keep while the legs walk. keepWeapon: the hands stay on the
   // gun through it. fit: kept above the ground. reach: draw and holster (where the hand goes, see REACH). in/out: fades.
+  // A blow asked for with `wind` (s) is drawn back first and held (COCK), so that it can be seen coming; its own time runs
+  // from -wind to 0 meanwhile. cock: where in the clip it waits, if not at c0.
   var MOVES = {
     jab: { dur: 0.42, hit: [0.1, 0.18], clip: 'jab', c0: 0.03, c1: 0.7, mask: 'strike', hand: 'l', fist: true, hips: 0.5, in: 0.05 },
     cross: { dur: 0.5, hit: [0.14, 0.24], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.05 },
     hook: { dur: 0.6, hit: [0.2, 0.3], clip: 'hook', c0: 0.04, c1: 0.8, mask: 'strike', hand: 'l', fist: true, hips: 0.4 },
     uppercut: { dur: 0.62, hit: [0.22, 0.32], clip: 'uppercut', c0: 0.06, c1: 0.75, mask: 'strike', hand: 'r', fist: true, hips: 0.4 },
-    kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, mask: 'full', foot: 'r', in: 0.06 },
+    kick: { dur: 0.72, hit: [0.26, 0.38], clip: 'kick', c0: 0.12, c1: 1.05, cock: 0.3, mask: 'full', foot: 'r', in: 0.06 },
     runPunch: { dur: 0.55, hit: [0.14, 0.26], push: 1.2, clip: 'hookR', c0: 0, c1: 0.85, mask: 'upper', hand: 'r', fist: true },
     stomp: { dur: 0.7, hit: [0.3, 0.4], proc: 'stomp' },
     gunWhip: { dur: 0.6, hit: [0.2, 0.3], clip: 'slash', c0: 0.1, c1: 0.8, mask: 'strike', hand: 'r', hips: 0.3 },
@@ -522,6 +524,7 @@
     o = o || {};
     if (!o.stack) this.moves = this.moves.filter(function (m) { return m.hold && m.name !== name; });
     var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0 };
+    if (o.wind && def.hit) { m.wind = o.wind; m.t = -o.wind; }
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
       m.c = A.clips[left ? def.clipL : def.clip]; if (!m.c) return null;
@@ -768,8 +771,8 @@
 
   // ---- 1: times and weights
   function envOf(m) {
-    var d = m.def, tin = d.in != null ? d.in : 0.08, tout = d.out != null ? d.out : 0.15, e = m.w;
-    if (tin > 0) e *= M.smooth((m.t + m.laps * m.dur) / tin);
+    var d = m.def, tin = m.wind ? 0.16 : d.in != null ? d.in : 0.08, tout = d.out != null ? d.out : 0.15, e = m.w;
+    if (tin > 0) e *= M.smooth((m.t + (m.wind || 0) + m.laps * m.dur) / tin);
     if (!m.hold && tout > 0) e *= 1 - M.smooth((m.t - (m.dur - tout)) / tout);
     if (m.fadeOut > 0) e *= Math.max(0, 1 - m.fadeT / m.fadeOut);
     return e;
@@ -779,6 +782,7 @@
   // the clip time of a move at move time t: the clip's own contact lands on the contact
   function clipTime(m) {
     var d = m.def, t = Math.min(m.t, m.dur), c0 = d.c0 || 0, c1 = d.c1 != null ? Math.min(d.c1, m.c.dur) : m.c.dur;
+    if (m.wind) { if (d.cock != null) c0 = d.cock; if (t < 0) return c0 * M.smooth((t + m.wind) / (m.wind * 0.7)); }
     if (d.hit && m.c.hit != null) {
       var hm = contactT(d), at = m.c.hit;
       return t < hm ? c0 + (at - c0) * t / hm : at + (c1 - at) * (t - hm) / Math.max(1e-3, m.dur - hm);
@@ -803,7 +807,7 @@
     var MF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
-      m.t += dt * m.speed;
+      m.t = m.t < 0 ? Math.min(0, m.t + dt) : m.t + dt * m.speed;
       if (m.fadeOut > 0) { m.fadeT += dt; if (m.fadeT >= m.fadeOut) { m.done = true; continue; } }
       if (d.loop && m.t >= m.dur) { m.t %= m.dur; m.laps++; }
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
@@ -1186,7 +1190,7 @@
     if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
-    drop = (drop - (this._dkP || 0)) * free;
+    drop = (drop - (this._dkP || 0) - 0.055 * (this._coiled || 0)) * free;
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (!changed) return;
     for (i = 0; i < 2; i++) {
@@ -1202,8 +1206,23 @@
 
   // ---- 5: strikes reaching a victim, the stomp, two hands on a bat
   var _sp = new T.Vector3(), _sh = new T.Vector3(), _se = new T.Vector3(), _st = new T.Vector3(), _sq = new T.Quaternion();
+  // Drawn back for a blow that is coming, for each: where the fist waits (character frame for a 1.8 m body [x out to its own
+  // side, y up, z forward]), the elbow's pole, how far that shoulder goes back and the body leans off (radians)
+  var COCK = {
+    jab: [[0.27, 1.38, 0.06], [0.6, 1.1, -0.35], 0.3, 0.06], cross: [[0.27, 1.45, -0.04], [0.7, 1.3, -0.6], 0.62, 0.1], hook: [[0.42, 1.38, -0.04], [0.95, 1.45, -0.4], 0.6, 0.06],
+    uppercut: [[0.28, 1, -0.06], [0.5, 1, -0.7], 0.5, -0.12], kick: [null, null, 0, 0.16], gunWhip: [[0.3, 1.66, -0.1], [0.75, 1.45, -0.5], 0.62, 0.1], gunButt: [null, null, 0, 0.08]
+  }, _ck = new T.Vector3(), _cp = new T.Vector3();
+  function coilOf(m) { return !m.wind ? 0 : m.t < 0 ? M.smooth((m.t + m.wind) / Math.min(0.26, m.wind * 0.75)) : 1 - M.smooth(m.t / (contactT(m.def) * 0.8)); }
+  AP._coil = function (m, k) {
+    var c = COCK[m.name], d = m.def, b = this.bones, rq = this.root.quaternion, s = d.hand === 'l' ? 1 : -1, side = d.hand === 'l' ? 'l' : 'r'; if (!c) return;
+    var u = s * c[2] * k; if (u) { rotWorld(b.spine_01, _q.setFromAxisAngle(UP, u * 0.3)); rotWorld(b.spine_02, _q.setFromAxisAngle(UP, u * 0.35)); rotWorld(b.spine_03, _q.setFromAxisAngle(UP, u * 0.35)); }
+    rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, -c[3] * k)); if (u && b.Head) rotWorld(b.neck_01, _q.setFromAxisAngle(UP, -u * 0.8));   // (his eyes stay on you)
+    if (!c[0]) return;
+    _ck.set(c[0][0] * s, c[0][1], c[0][2]).multiplyScalar(this.hs).applyQuaternion(rq).add(this.root.position); _cp.set(c[1][0] * s, c[1][1], c[1][2]).multiplyScalar(this.hs).applyQuaternion(rq).add(this.root.position);
+    ikPole(b['upperarm_' + side], b['lowerarm_' + side], b['hand_' + side], _ck, _cp, k);
+  };
   AP._strikes = function (dt) {
-    var b = this.bones; this._twoW = 0;
+    var b = this.bones; this._twoW = 0; this._coiled = 0;
     if (this.dead || !b.upperarm_r) return;
     var hs = this.hs, rq = this.root.quaternion;
     for (var i = 0; i < this.moves.length; i++) {
@@ -1225,6 +1244,7 @@
         ikPole(b.thigh_r, b.calf_r, b.foot_r, _sp, _se, k1);
         continue;
       }
+      if (m.wind && this.lodLevel < 2) { var ck = coilOf(m) * w; if (ck > 0.01) { this._coil(m, ck); this._coiled = Math.max(this._coiled, ck); } }
       // the striking limb onto a victim in reach around the contact
       if (this.strikeAt && d.hit && (d.hand || d.foot)) {
         var hm = contactT(d), rw = M.smooth((m.t - (hm - 0.12)) / 0.12) * (1 - M.smooth((m.t - d.hit[1]) / 0.14)) * w;
@@ -1254,7 +1274,9 @@
     for (var i = 1; i < 8; i++) _bk[i] = a[i] + (c[i] - a[i]) * u;
     return _bk;
   }
-  AP._buttTurn = function () { var m = this.moveOf('gunButt'); return m ? buttAt(m.t)[7] * D : 0; };
+  // (drawn back and held first when it is wound up)
+  function buttT(m) { return !m.wind ? m.t : m.t < 0 ? 0.13 * M.smooth((m.t + m.wind) / Math.min(0.3, m.wind * 0.75)) : m.t < 0.22 ? 0.13 + m.t * 0.09 / 0.22 : m.t; }
+  AP._buttTurn = function () { var m = this.moveOf('gunButt'); return m ? buttAt(buttT(m))[7] * D : 0; };
   // ---- 6: the weapon and the hands
   // The weapon in the right hand: its frame (X its left, Y up, Z the barrel, origin at the grip) in the hand bone's
   // own frame, from the shape of the hand: along it (the wrist to the middle knuckle), the knuckle line (pinky to
@@ -1392,7 +1414,7 @@
         _me.copy(S).add(rv(rq, -0.4, -0.8, -0.45, _v));
         break;
       case 'butt':
-        var bm = this.moveOf('gunButt'), bk = buttAt(bm ? bm.t : 9);
+        var bm = this.moveOf('gunButt'), bk = buttAt(bm ? buttT(bm) : 9);
         _mp.copy(S).add(rv(rq, bk[1] * hs, bk[2] * hs, bk[3] * hs, _v));
         gunQ(_mq, rv(rq, bk[4], bk[5], bk[6], _v), rv(rq, 0, 1, 0.05, _v2));
         _me.copy(S).add(rv(rq, -0.5, -0.45, 0, _v));

@@ -380,7 +380,7 @@
       if (lob) pr = t(p.lob.me ? 'Too close to you' : 'Let go to throw') + keyCap('reload') + t('Put it away');
       else if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) pr = keyCap('interact') + esc(H.interact);
-      else if (d.melee && RP.AI.squad.brawl) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');
+      else if (d.melee && RP.AI.squad.brawl && RP.G.time - RP.AI.squad.brawl < 5) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');
       else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
       else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + t('Reload');
       if (pr && H._pr !== pr) { H._pr = pr; e.prompt.innerHTML = pr; }
@@ -391,7 +391,7 @@
     if (H._dev !== RP.In.lastDevice) newDevice();
     if (o.swapT > 0) { o.swapT -= dt; if (o.swapT <= 0 && o.next) setObjective(o.next.text, o.next.sub); }
     else if (o.hintT > 0) { o.hintT -= dt; if (o.hintT <= 4.5) cls(e.objective, 'new', false); if (o.hintT <= 0) cls(e.objective, 'calm', true); }
-    if (H.cardT > 0.01 && (p.aiming || p.hipT > 0)) H.cardT = 0.01;   // the mission's title gets out of the way of a fight
+    if (H.cardT > 0.01 && (p.aiming || p.hipT > 0 || RP.AI.squad.brawl)) H.cardT = 0.01;   // the mission's title gets out of the way of a fight
     if (H.cardT > 0) { H.cardT -= dt; if (H.cardT <= 0) cls(e.card, 'on', false); }
     if (H.callT > 0) H.callT -= dt;
     if (H.calls.length && !(H.callT > 0.7)) callout(H.calls.shift()); else if (H.callT <= 0) cls(e.callout, 'on', false);
@@ -488,10 +488,11 @@
     var box = H.el.heads, n = 0, cam = RP.R.camera, ui = RP.uiScale || 1, L = RP.G.guards;
     if (p.alive && !RP.G.over && !RP.Cam.scoped) for (var i = 0; i < L.length && n < 5; i++) {
       var g = L[i]; if (!g.alive || g.down || g.ghost) continue;
-      var blow = g.blow && !g.blow.done ? M.clamp(g.blow.t / g.blow.h, 0, 1) : -1, call = g.callT > 0, ask = g.state === 'suspicious';
+      var blow = g.blow && !g.blow.done ? g.blow.k : -1, call = g.callT > 0, ask = g.state === 'suspicious';
       if ((blow < 0 && !call && !ask) || g.pos.distanceTo(p.pos) > 45) continue;
-      g.actor.head(_om); _om.y += blow < 0 ? 0.3 : 0.05; _om.applyMatrix4(cam.matrixWorldInverse); if (_om.z > -0.3) continue;
-      _om.applyMatrix4(cam.projectionMatrix); if (Math.abs(_om.x) > 1 || Math.abs(_om.y) > 0.96) continue;
+      g.actor.head(_om); _om.y += blow < 0 ? 0.3 : 0.05; _om.applyMatrix4(cam.matrixWorldInverse); var vx = _om.x, out = _om.z > -0.3;
+      if (!out) { _om.applyMatrix4(cam.projectionMatrix); out = Math.abs(_om.x) > (blow < 0 ? 1 : 0.94) || Math.abs(_om.y) > 0.96; }
+      if (out) { if (blow < 0) continue; _om.x = vx < 0 ? -0.86 : 0.86; _om.y = 0; }   // a blow coming from outside the view: at the edge, on his side
       var d = box.children[n]; if (!d) { d = document.createElement('div'); d.innerHTML = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18"/></svg><b></b>'; box.appendChild(d); }
       n++; css(d, 'transform', 'translate(' + ((_om.x * 0.5 + 0.5) * window.innerWidth / ui).toFixed(1) + 'px,' + ((0.5 - _om.y * 0.5) * window.innerHeight / ui).toFixed(1) + 'px)');
       cls(d, 'blow', blow >= 0); cls(d, 'call', blow < 0 && call); css(d, 'opacity', '1');

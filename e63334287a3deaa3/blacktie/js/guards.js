@@ -51,12 +51,15 @@
     supp: { near: 1.2, add: 0.35, fall: 0.5, duck: 0.6 },
     nade: { range: [8, 26], camp: 5, wait: [16, 26], flee: 6, see: [0.4, 1.2] },
     fist: {
-      start: 3.4, end: 6, ring: 2.9, solo: 2.1, rest: { sentry: [1, 1.7], enforcer: [0.8, 1.3], elite: [0.6, 1.1] }, gap: [0.25, 0.7], pace: { easy: 1.35, normal: 1, hard: 0.8 },
-      block: { sentry: 0.12, enforcer: 0.28, elite: 0.3, marksman: 0 },
-      // sp: the clip's own pace, which is the warning; at: how near he steps for it; reach: how far off it still lands
+      start: 3.4, end: 6, ring: 2.9, solo: 2.1, rest: { sentry: [0.7, 1.3], enforcer: [0.55, 1], elite: [0.4, 0.8] }, gap: [0.15, 0.45], pace: { easy: 1.35, normal: 1, hard: 0.8 },
+      block: { sentry: 0.12, enforcer: 0.24, elite: 0.28, marksman: 0 }, wise: 0.18,   // (and so much more for each blow he has just taken)
+      // wind: how long he draws it back first (s), which is the warning, and then for a blow that follows another; sp: the clip's
+      // own pace; at: how near he steps for it; reach: how far off it still lands. Past `sure` of the way a light blow of yours
+      // no longer stops his
+      warn: { easy: 1.35, normal: 1, hard: 0.8 }, sure: 0.3,
       blows: {
-        jab: { dmg: 7, knock: 0.8, sp: 0.59, at: 0.8, reach: 1.15 }, cross: { dmg: 10, knock: 1, sp: 0.51, at: 0.8, reach: 1.15 }, hook: { dmg: 13, knock: 1.4, sp: 0.8, at: 0.78, reach: 1.1 },
-        kick: { dmg: 14, knock: 1.6, sp: 0.7, at: 1, reach: 1.4 }, gunWhip: { dmg: 16, knock: 1.4, sp: 0.7, at: 0.95, reach: 1.3 }
+        jab: { dmg: 7, knock: 0.8, wind: [0.4, 0.3], sp: 0.85, at: 0.8, reach: 1.15 }, cross: { dmg: 10, knock: 1, wind: [0.46, 0.3], sp: 0.85, at: 0.8, reach: 1.15 }, hook: { dmg: 13, knock: 1.4, wind: [0.5, 0.36], sp: 0.95, at: 0.78, reach: 1.1 },
+        kick: { dmg: 14, knock: 1.6, wind: [0.44, 0.38], sp: 0.85, at: 1, reach: 1.4 }, gunWhip: { dmg: 16, knock: 1.4, wind: [0.5, 0.4], sp: 0.85, at: 0.95, reach: 1.3 }
       },
       combos: { bare: [['jab'], ['jab', 'cross'], ['cross'], ['hook'], ['jab', 'jab', 'cross'], ['jab', 'hook'], ['kick']], gun: [['gunWhip'], ['kick', 'gunWhip'], ['gunWhip', 'kick'], ['kick']] }
     }
@@ -718,27 +721,31 @@
     if (on) { g.actor.setBack(g.weapon); g.actor.hold(null); } else { g.actor.setBack(null); g.actor.hold(g.model); }
   }
   AI.sling = sling;
-  function strike(g, name, left) {
-    var B = TN.fist.blows[name], mv = RP.Chars.MOVES[name];
-    g.blow = { name: name, b: B, h: mv.hit[0], dur: mv.dur, sp: B.sp * (level() === 'easy' ? 0.85 : 1), t: 0, left: left || [], done: false };
-    g.actor.move(name, { speed: g.blow.sp, side: 1 }); g.burst = 0;
+  function strike(g, name, left, next) {
+    var B = TN.fist.blows[name], mv = RP.Chars.MOVES[name], wind = B.wind[next ? 1 : 0] * TN.fist.warn[level()];
+    // t: -wind..0 while he draws it back (s), then along the clip; k: 0..1 how far it is to landing
+    g.blow = { name: name, b: B, h: mv.hit[0], dur: mv.dur, sp: B.sp, t: -wind, wind: wind, k: 0, left: left || [], done: false };
+    g.actor.move(name, { speed: B.sp, side: 1, wind: wind }); g.burst = 0; RP.Audio.mech('rustle', g.pos);
   }
   function blow(g, p, dt) {
-    var b = g.blow, d = flat(g.pos, p.pos), before = b.h - b.t; b.t += dt * b.sp;
-    if (before > b.h * 0.3) faceTo(g, p.pos, dt, 7);        // he follows you until the blow is on its way; after that it goes where it was aimed, and a step aside beats it
-    if (before > 0 && d > b.b.at) moveBody(g, Math.sin(g.yaw), Math.cos(g.yaw), Math.min(3.8, (d - b.b.at) / Math.max(0.04, before / b.sp)), dt, false); else g.speed = M.approach(g.speed, 0, 14, dt);
+    var b = g.blow, d = flat(g.pos, p.pos), eta = b.t < 0 ? -b.t + b.h / b.sp : (b.h - b.t) / b.sp; b.t = b.t < 0 ? Math.min(0, b.t + dt) : b.t + dt * b.sp;
+    b.k = M.clamp(1 - eta / (b.wind + b.h / b.sp), 0, 1);
+    if (eta > 0.16) faceTo(g, p.pos, dt, 8);        // he follows you until the blow is on its way; after that it goes where it was aimed, and a step aside beats it
+    // (drawing back he only creeps nearer; the last step comes with the blow)
+    if (eta > 0 && d > b.b.at) moveBody(g, Math.sin(g.yaw), Math.cos(g.yaw), Math.min(eta > 0.3 ? 1.2 : 4.2, (d - b.b.at) / Math.max(0.04, eta)), dt, false); else g.speed = M.approach(g.speed, 0, 14, dt);
     var s = g.actor.strikeAt || (g.actor.strikeAt = new T.Vector3()); if (b.name === 'jab' || b.name === 'cross') p.actor.head(s); else p.actor.chest(s);
-    if (!b.swung && before < b.h * 0.45) { b.swung = true; RP.Audio.mech('swing', g.pos); }
+    if (!b.swung && b.t >= 0) { b.swung = true; RP.Audio.mech('swing', g.pos); }
     if (!b.done && b.t >= b.h + 0.01) {
       b.done = true; p.countered = false;
-      if (p.alive && p.state !== 'roll' && p.state !== 'ragdoll' && p.state !== 'takedown' && d < b.b.reach + 0.35 && Math.abs(M.wrap(Math.atan2(p.pos.x - g.pos.x, p.pos.z - g.pos.z) - g.yaw)) < 0.85) {
+      // stepped out of its way in time: he is past you and off his balance, and yours for a moment
+      if (p.alive && p.state === 'dodge' && d < 3.4) { RP.Player.slipped(p, g); g.stagger = 0.45; g.openT = 0.95; b.left = []; }
+      else if (p.alive && p.state !== 'roll' && p.state !== 'ragdoll' && p.state !== 'takedown' && d < b.b.reach + 0.35 && Math.abs(M.wrap(Math.atan2(p.pos.x - g.pos.x, p.pos.z - g.pos.z) - g.yaw)) < 0.85) {
         RP.Combat.melee(g, b.b.reach, 100, b.b.dmg * RP.diff().aggr, { knock: b.b.knock });
-        if (p.countered) { g.stagger = 0.45; g.openT = 0.95; b.left = []; }    // past you: he is off his balance
       }
     }
     if (b.t < b.dur * (b.left.length ? 0.72 : 1)) return;
     g.actor.strikeAt = null; g.blow = null; var next = b.left.shift();
-    if (next && p.alive && d < 1.9 && p.state !== 'ragdoll') return strike(g, next, b.left);
+    if (next && p.alive && d < 1.9 && p.state !== 'ragdoll') return strike(g, next, b.left, true);
     var R = TN.fist.rest[g.ty.kind] || TN.fist.rest.enforcer; g.meleeCd = rng(R) * TN.fist.pace[level()]; if (SQ.turn === g) { SQ.turn = null; SQ.turnGap = RP.G.time + rng(TN.fist.gap) * TN.fist.pace[level()]; }
   }
   function fists(g, p, dt, dP) {
@@ -811,20 +818,25 @@
       RP.Rag.start(g.actor, info.dir ? info.dir.clone().multiplyScalar(info.force || 3).setY(info.explosion ? 3.5 : 1.2) : new T.Vector3(0, 1, 0), info.point); g.down = true; g.downT = 2 + Math.random() * 0.9; g.act = null; g.path = null; g.crouch = 0; RP.emit('guardFloored', g, info);
     } else if (info.melee) {
       var mv = his && p.melee ? p.melee.move : '', long = { jab: 0.3, cross: 0.38 }[mv] || 0.62;
-      g.blow = null; g.actor.strikeAt = null; g.stagger = Math.max(g.stagger, long * (g.openT > 0 ? 1.4 : 1)); g.actor.playFull(long > 0.5 ? 'stagger' : mv === 'jab' ? 'hitHead' : 'hit', { fade: 0.05, speed: long > 0.5 ? 1.35 : 1.25 });
+      g.blows = lately(g) + 1; g.blowsT = now;
+      if (g.blow && !g.blow.done && g.blow.k > TN.fist.sure && long < 0.5 && !(g.openT > 0)) return;       // his own is on its way: he takes this one and it comes all the same
+      g.blow = null; g.actor.strikeAt = null; g.actor.endMove(/^(jab|cross|hook|kick|gunWhip|gunButt)$/); g.stagger = Math.max(g.stagger, long * (g.openT > 0 ? 1.4 : 1)); g.actor.playFull(long > 0.5 ? 'stagger' : mv === 'jab' ? 'hitHead' : 'hit', { fade: 0.05, speed: long > 0.5 ? 1.35 : 1.25 });
       if (info.dir) g.kb = { x: info.dir.x, z: info.dir.z, t: 0.16, v: 1.3 + (info.force || 1) * 1.1 };
-      g.blows = (now - (g.blowsT || -9) < 2.5 ? g.blows : 0) + 1; g.blowsT = now; if (SQ.turn === g) { SQ.turn = null; SQ.turnGap = now + 0.5; }
+      // his go is over; while you are busy with him the next man steps in
+      if (SQ.turn === g) SQ.turn = null;
+      if (!SQ.turn) SQ.turnGap = SQ.men.some(function (o) { return o !== g && o.alive && o.inFist && !o.down && !(o.stagger > 0); }) ? Math.min(SQ.turnGap, now + 0.12) : now + 0.5;
       if (g.blows >= 3 && g.ty.kind !== 'sentry') { g.blows = 0; g.backT = 0.45; }      // the tougher ones get clear after three
     } else if (amt > 28 || g.lately > 45) { g.lately = 0; g.stagger = 0.5; g.actor.playFull('hit', { fade: 0.05 }); g.throwT = 0; }
-    if (g.hp < g.maxHp * 0.38 && !g.hurtT && !g.ty.stay) { g.hurtT = now + 7; g.coverT = Math.min(g.coverT, 0.4); if (g.act === 'push') g.pushT = 0; say(g, 'hurt'); }
+    if (g.hp < g.maxHp * 0.38 && !g.hurtT && !g.ty.stay) { g.hurtT = now + 7; g.coverT = Math.min(g.coverT, 0.4); if (g.act === 'push') g.pushT = 0; if (!g.inFist) say(g, 'hurt'); }
   };
+  function lately(g) { return RP.G.time - (g.blowsT || -9) < 2.5 ? g.blows || 0 : 0; }   // blows he has just taken, one after another
   // a blow he sees coming: blocked, or for the best of them slipped altogether
   function meleeAway(g, p, info) {
     if (g.stagger > 0 || g.blow || g.openT > 0 || g.state !== 'combat' || g.react > 0 || !p.melee || p.melee.move === 'uppercut' || p.melee.move === 'runPunch') return false;
     if (Math.abs(M.wrap(Math.atan2(p.pos.x - g.pos.x, p.pos.z - g.pos.z) - g.yaw)) > 1) return false;
     var r = Math.random(), hard = level() === 'hard' ? 1.25 : level() === 'easy' ? 0.5 : 1;
     if (g.ty.kind === 'elite' && r < 0.2 * hard) { g.stagger = 0; g.dodgeT = 0.42; info.stopped = 'dodge'; g.actor.move('dodge'); var s = Math.random() < 0.5 ? 1 : -1; g.kb = { x: Math.cos(g.yaw) * s, z: -Math.sin(g.yaw) * s, t: 0.34, v: 2.4 }; return true; }
-    if (r > (TN.fist.block[g.ty.kind] || 0) * hard + (g.ty.kind === 'elite' ? 0.2 * hard : 0)) return false;
+    if (r > ((TN.fist.block[g.ty.kind] || 0) + TN.fist.wise * Math.min(3, lately(g))) * hard + (g.ty.kind === 'elite' ? 0.2 * hard : 0)) return false;
     g.blockT = 0.42; info.stopped = 'block'; g.hp -= Math.min(g.hp - 1, 3); g.actor.flinch(-info.dir.x, -info.dir.z, 0.35); g.meleeCd = 0.12; if (!SQ.turn || SQ.turn === g) { SQ.turn = g; SQ.turnEnd = RP.G.time + 1.6; }
     return true;
   }

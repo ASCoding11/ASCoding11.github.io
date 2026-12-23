@@ -134,6 +134,7 @@
     if (I.down('sprint')) { if (I.pressed('sprint') && (I.lastDevice !== 'touch' || p.sprintOff > 0.25)) p.sprintNew = true; p.sprintOff = 0; }
     else { p.sprintNew = false; p.sprintOff = Math.min(9, (p.sprintOff == null ? 9 : p.sprintOff) + dt); }
     var d = def(p), busy = p.state !== 'move' && p.state !== 'cover' && p.state !== 'air';
+    if (d.melee && RP.AI.squad.brawl) p.guardT = Math.max(p.guardT, 0.4);   // somebody means to fight: he puts his hands up
     // ---- toggles
     if (I.pressed('stealth') && (p.state === 'move' || p.state === 'cover')) { p.stealth = !p.stealth; RP.emit('stealth', p.stealth); }
     if (I.pressed('prev') && !busy) equip(p, p.inv[p.prevW] ? p.prevW : 'fists');
@@ -276,7 +277,7 @@
     // Space: roll (aiming + direction), dodge (fist fight), vault / climb / jump
     if (I.pressed('jump')) {
       if (p.aiming && mag > 0.3 && p.rollCd <= 0 && !d.melee) startRoll(p, wish);
-      else if ((d.melee) && (p.guardT > 0 || p.aiming) && p.dodgeCd <= 0) startDodge(p, mag > 0.3 ? wish : fwdOf(p.yaw + Math.PI));
+      else if (d.melee && (p.guardT > 0 || p.aiming || RP.AI.squad.brawl)) { if (p.dodgeCd <= 0) startDodge(p, mag > 0.3 ? wish : fwdOf(p.yaw + Math.PI)); }
       else traverseOrJump(p, mag > 0.2 ? wish : fwdOf(p.yaw));
     }
     // Q: cover
@@ -447,8 +448,11 @@
   function startDodge(p, dir) {
     setState(p, 'dodge'); p.rollDir = dir.clone().normalize(); p.dodgeCd = TU.dodgeCooldown + TU.dodgeTime;
     p.counterT = TU.dodgeTime + 0.25;   // an attack that misses during the dodge opens a counter
+    p.melee = null; p.actor.strikeAt = null; p.guardT = Math.max(p.guardT, 2);   // (his own blow is broken off for it)
     p.actor.move('dodge', { speed: 0.42 / TU.dodgeTime });
   }
+  // a blow slipped (guards.js): the next one of his own goes to that man, from further off, and hits twice as hard
+  P.slipped = function (p, g) { p.countered = true; p.counterT = 0.95; p.slip = g; RP.emit('callout', 'Counter'); };
   function stepRoll(p, dt) {
     var dur = p.state === 'roll' ? TU.rollTime : TU.dodgeTime, sp = p.state === 'roll' ? TU.rollSpeed : TU.dodgeSpeed;
     var u = p.st / dur, k = u < 0.75 ? 1 : 1 - (u - 0.75) / 0.25 * 0.8;   // recovery: slow down at the end
@@ -817,7 +821,8 @@
     // arm's length (up to 2 m) while the arm comes round, and the blow waits for the step rather than hit the air
     // (towards whoever the stick is pushed at, or, standing, whoever you look at; with nobody there, straight ahead)
     var pushed = Math.hypot(I.move.x, I.move.y) > 0.3 && !p.aiming, way = pushed ? (wishDir(_v), Math.atan2(_v.x, _v.z)) : camYaw(), stand = move === 'kick' ? 1.05 : d.unarmed || withGun ? 0.82 : Math.max(0.85, reach * 0.7);
-    var tgt = move === 'stomp' ? down : foeFor(p, stand + 2, way, 1.9), gap = tgt ? Math.hypot(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z) - stand : 9;
+    var ctr = p.countered && p.counterT > 0 && p.slip && p.slip.alive && !p.slip.down ? p.slip : null;
+    var tgt = move === 'stomp' ? down : ctr && ctr.pos.distanceTo(p.pos) < stand + 3 ? ctr : foeFor(p, stand + 2, way, 1.9), gap = tgt ? Math.hypot(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z) - stand : 9;
     if (tgt && gap > 0 && md.hit) speed = Math.max(speed * 0.5, Math.min(speed, md.hit[0] / (gap / 8.5)));
     p.melee = { move: move, def: md, t: 0, face: way, turn: 14, speed: speed, dmg: dmg, reach: reach, knock: knock, hit: false, blade: !!(d.id === 'knife' || d.id === 'machete'), weapon: d, withGun: !!withGun, tgt: tgt, stand: stand };
     p.actor.move(move, { speed: speed, side: 1 });
@@ -930,8 +935,7 @@
     if (!p.alive || p.godT > 0) return;
     if (p.state === 'roll' && info && info.bullet) amt *= 0.5;   // rolling is harder to hit cleanly
     if (info && info.from && info.from !== p && !info.fall) amt *= RP.diff().dmgTaken * RP.Run.mercy();
-    // a melee attack during a dodge misses and opens a counter
-    if (info && info.melee && p.state === 'dodge') { p.countered = true; p.counterT = 0.9; RP.emit('callout', 'Counter'); return; }
+    if (info && info.melee && p.state === 'dodge') return;
     if (p.armour > 0 && info && info.region === 'torso' && !info.fall) { var ab = Math.min(p.armour, amt * 0.66); p.armour -= ab; amt -= ab; }
     p.hp -= amt; p.lastHit = RP.G.time;
     RP.emit('hurt', p, info);
@@ -942,6 +946,7 @@
     // big hits knock you over (a blast only from near by: further out it rocks you, and you stay on your feet)
     if (info && ((info.explosion && !(info.force < 11)) || (info.melee && info.force > 2.4) || info.car) && p.state !== 'ragdoll') startRagdoll(p, info.dir ? info.dir.clone().multiplyScalar(info.force || 4).setY(info.explosion ? 4 : 1.5) : null);
     else if (info && info.melee && info.force > 1.2 && p.state === 'move') { p.actor.playFull('stagger', { fade: 0.08, speed: 1.4 }); p.speed = 0; }
+    else if (info && info.melee && p.state === 'move' && !p.melee) p.actor.playFull('hitHead', { fade: 0.05, speed: 1.3 });
   }
   P.tumble = function (p, imp) { startRagdoll(p, imp); };
   function startRagdoll(p, imp) {
