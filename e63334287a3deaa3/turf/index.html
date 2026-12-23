@@ -162,6 +162,14 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
 #won{margin-top:10px;display:grid;gap:6px}
 #won div{display:flex;align-items:center;gap:10px;background:#ffe7a8;border-radius:13px;padding:5px 12px 5px 6px;font:700 15px/1.2 var(--f)}
 #won canvas{width:44px;height:44px}
+.next{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--cream-2);border-radius:13px;padding:5px 12px 6px 6px}
+.next[hidden]{display:none}
+.next canvas{width:44px;height:44px;flex:none}
+.next span{flex:1;min-width:0;display:grid;gap:3px}
+.next b{font:800 15px/1.1 var(--f)} .next small{font:600 13px/1.15 var(--f);color:var(--ink-2)}
+.next em{display:block;height:8px;border-radius:4px;background:#fff;overflow:hidden} .next i{display:block;height:100%;border-radius:4px;background:var(--go)}
+#more{position:sticky;bottom:-1px;z-index:2;display:block;width:100%;border:0;border-top:2px dashed var(--line);background:var(--cream);color:var(--ink);font:800 15px/1 var(--f);padding:9px 0 8px;cursor:pointer}
+#more[hidden]{display:none}
 #end .row{margin-top:14px}
 #end .cta{flex:1;width:auto;min-width:170px}
 
@@ -233,12 +241,12 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
 }
 @media (max-height:480px) and (min-width:560px){
   #menu .panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:22px;width:min(780px,100%);margin:auto auto 58px}
-  #menu .panel>*{grid-column:1/-1} #menu .panel>h1{grid-area:1/1} #menu .panel>.sub{grid-area:2/1;font-size:15px;margin-bottom:8px} #menu .panel>.who{grid-area:3/1/span 2;margin:0}
+  #menu .panel>*{grid-column:1/-1} #menu .panel>#more{display:none} #menu .panel>h1{grid-area:1/1} #menu .panel>.sub{grid-area:2/1;font-size:15px;margin-bottom:8px} #menu .panel>.who{grid-area:3/1/span 2;margin:0}
   #menu .panel>.modes{grid-area:1/2;align-self:center} #menu .panel>.opts{grid-area:2/2/span 2;margin-bottom:10px;align-content:center} #menu .panel>#play{grid-area:4/2;padding:12px 18px 10px}
   .modes canvas{height:32px;width:50px} .opts .lbl{min-width:42px} .who canvas{width:72px;height:72px}
 }
 @media (max-height:480px) and (min-width:560px) and (max-width:760px){#menu .panel>.sub{display:none} #menu .panel>.who{grid-area:2/1/span 3;align-self:center} #menu .panel{column-gap:16px} #menu .panel>.opts{gap:5px 18px} #lookN{display:none}}
-@media (max-height:340px){.modes small{display:none}}
+@media (max-height:360px){.modes small{display:none} #menu .logo{width:74%;margin:-4px auto 0} #menu .modes canvas{display:none} #menu .who canvas{width:60px;height:60px} #menu .who .text{height:34px} #menu .who .btn{padding:5px 12px} #end .panel>h2{font-size:22px}}
 @media (max-height:600px) and (max-width:480px){.modes small,#menu .panel>.sub,#lookN{display:none}}
 /* On short or narrow screens a card scrolls inside itself and stops above the site's Ranked and Leaderboard buttons. */
 @media (max-width:760px),(max-height:480px){
@@ -246,8 +254,14 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
   #menu .panel,#ward .panel,#end .panel{margin:auto;max-height:100%;overflow:auto;overscroll-behavior:contain}
   #menu .panel::before,#ward .panel::before,#end .panel::before{display:none}
 }
-#end .row{position:sticky;bottom:0;background:var(--cream);padding:8px 0 6px;margin-bottom:-6px;z-index:1}
+#end .panel{padding-bottom:0} #end .row{position:sticky;bottom:0;background:var(--cream);padding:8px 0 18px;z-index:1} #end .adbox{margin-bottom:18px}
 @media (max-height:430px){#tl,.modes small{display:none} .modes canvas{height:28px} #menu .panel>#play{padding:9px 18px 7px}}
+@media (max-height:430px){
+  #menu .panel>.sub{display:none} #menu .panel>.who{grid-area:2/1/span 3;align-self:center}
+  #menu .panel{padding:10px 20px 8px} #menu .logo{margin-top:-4px} #menu .panel>.opts{margin-bottom:7px;gap:4px 18px} #menu .net{margin-top:9px;padding-top:7px} #menu .net h3{margin-bottom:5px}
+  #end .panel{padding-top:12px} #standings{grid-template-columns:1fr 1fr;margin-top:6px} #end .nums{margin:7px 0} #end .nums div{padding:5px 9px 4px} #end .nums b{font-size:20px}
+  #won{display:grid;grid-template-columns:1fr 1fr;gap:6px} .next{margin-top:6px;padding:3px 10px 3px 6px} .next canvas{width:36px;height:36px} .next span{gap:2px}
+}
 @media (max-height:480px){#end .panel{width:min(620px,100%)} .nums{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:761px) and (min-height:481px) and (max-height:740px){
   #menu,#ward,#end{overflow:hidden} #menu .panel,#ward .panel,#end .panel{max-height:100%;overflow:auto;overscroll-behavior:contain}
@@ -320,6 +334,7 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
       </details>
       <div class="adbox" id="adMenu" hidden><span class="ad-lbl">Advertisement</span><ins class="adsbygoogle"></ins></div>
       <div class="foot"><span>Best land: <b id="pbMenu" data-noi18n>–</b></span><span data-lang-toggle></span><a href="/privacy.html">Privacy</a></div>
+      <button id="more" type="button" hidden><span>Play with people</span> <span aria-hidden="true">▾</span></button>
     </div>
   </section>
 
@@ -345,6 +360,7 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
     <div class="nums" id="eNums" data-noi18n></div>
     <canvas id="tl" width="1016" height="264" role="img" aria-label="Your land through the round"></canvas>
     <div id="kos" data-noi18n></div><div id="won" data-noi18n></div>
+    <div class="next" id="nextE" data-noi18n hidden><canvas></canvas><span><b></b><small></small><em><i></i></em></span></div>
     <div class="row"><button class="cta" id="again" type="button">Play again</button><button class="btn" id="toMenu" type="button">Menu</button></div>
     <div class="adbox" id="adEnd" hidden><span class="ad-lbl">Advertisement</span><ins class="adsbygoogle"></ins></div>
   </div></section>
@@ -415,7 +431,7 @@ function maskOf(shape) {
 }
 
 // ---------- match ----------
-/* cfg: { calm (seconds of safety after a start), shape, mode: 'endless'|'match'|'team', seed, time (seconds, match and team), respawn (seconds) } */
+/* cfg: { calm (seconds of safety after a start), lift (bigger patches for late starts), shape, mode: 'endless'|'match'|'team', seed, time (seconds, match and team), respawn (seconds) } */
 function newMatch(cfg) {
   const m = maskOf(cfg.shape || 'round');
   const S = {
@@ -423,7 +439,7 @@ function newMatch(cfg) {
     W: m.W, org: m.org, total: m.total, grid: m.grid.slice(), lock: null,
     count: new Int32Array(64), box: [], bodies: [], ev: [], rnd: rng((cfg.seed >>> 0) || 1),
     left: cfg.mode === 'endless' || !cfg.mode ? Infinity : (cfg.time || 180), respawn: cfg.respawn == null ? 3 : cfg.respawn,
-    calm: cfg.calm || 0, over: false, level: cfg.level == null ? .4 : cfg.level, press: 0, sh: null
+    calm: cfg.calm || 0, lift: !!cfg.lift, over: false, level: cfg.level == null ? .4 : cfg.level, press: 0, sh: null
   };
   for (let i = 0; i < 64; i++) S.box.push(null);
   S.mark = new Uint8Array(S.W * S.W); S.stack = new Int32Array(S.W * S.W + 8); S.comp = new Int32Array(S.W * S.W);
@@ -493,13 +509,19 @@ const bodyOf = (S, id) => S.bodies.find(b => b.id === id) || null;
 const enemies = (a, b) => a !== b && a.land !== b.land;
 
 // ---------- spawning ----------
-function spotFor(S, b, force) {
+// With S.lift on, a start against someone big gets a bigger patch: up to half as wide again once the leader holds a quarter.
+function startR(S, b) {
+  if (!S.lift || S.mode === 'team') return SPAWN_R;
+  let n = 0; for (const e of S.bodies) if (e !== b && e.alive && S.count[e.land] > n) n = S.count[e.land];
+  return SPAWN_R * (1 + .5 * Math.min(1, n / S.total * 4));
+}
+function spotFor(S, b, force, R) {
   const s = SHAPES[S.shape].half; let best = null, bs = -1e9;
   for (let n = 0; n < (force ? 140 : 60); n++) {
     const x = (S.rnd() * 2 - 1) * s, y = (S.rnd() * 2 - 1) * s;
-    if (edge(S.shape, x, y) > -SPAWN_R - 26) continue;
+    if (edge(S.shape, x, y) > -R - 26) continue;
     let taken = 0, bad = false;
-    disc(S, x, y, SPAWN_R + 10, k => { const o = S.grid[k]; if (o) { taken++; if (S.count[o] < 600 || (S.lock && S.lock[k])) bad = true; } });
+    disc(S, x, y, R + 10, k => { const o = S.grid[k]; if (o) { taken++; if (S.count[o] < 600 || (S.lock && S.lock[k])) bad = true; } });
     if (bad || (taken && !force)) continue;
     let near = 700;
     for (const e of S.bodies) {
@@ -517,10 +539,11 @@ function spawn(S, b, at) {
   let p = at;
   if (S.mode === 'team') { const c = S.bases[b.land], a = S.rnd() * TAU, r = S.rnd() * BASE_R * .6; p = p || { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r }; }
   else {
-    p = p || spotFor(S, b, false) || (b.bot ? null : spotFor(S, b, true));
+    let R = p ? SPAWN_R : startR(S, b);
+    if (!p && !(p = spotFor(S, b, false, R))) { R = SPAWN_R; p = spotFor(S, b, false, R) || (b.bot ? null : spotFor(S, b, true, R)); }
     if (!p) return false;
     const hurt = new Set(), cells = [];
-    disc(S, p.x, p.y, SPAWN_R, k => { const o = S.grid[k]; if (o === b.land) return; if (o) hurt.add(o); give(S, k, b.land); cells.push(k); });
+    disc(S, p.x, p.y, R, k => { const o = S.grid[k]; if (o === b.land) return; if (o) hurt.add(o); give(S, k, b.land); cells.push(k); });
     S.ev.push({ k: 'land', land: b.land, cells, why: 'spawn', by: b.id });
     const bits = []; for (const v of hurt) bits.push(...tidy(S, v, 0));
     if (bits.length) S.ev.push({ k: 'land', land: 0, cells: bits, why: 'bits' });
@@ -1277,6 +1300,8 @@ const NEED={
     ['Snip 100 rivals',()=>ST.kos/100],['Win 10 rounds',()=>(ST.wins+ST.tw)/10],['Hold 50% of an arena',()=>ST.best/50],['Take a whole arena',()=>ST.best/99]],
   rb:[null,null,['Claim 1 hoop of land in all',()=>hoops()],['Hold 10% of an arena',()=>ST.best/10],['Snip 10 rivals',()=>ST.kos/10],['Win a team match',()=>ST.tw],['Hold 35% of an arena',()=>ST.best/35],['Claim 20 hoops of land in all',()=>hoops()/20]]
 };
+// The thing you are closest to earning: { k, i, goal, p (0..1) }, or null when you have it all.
+function nextGoal(){let best=null;for(const k of['cr','rb'])NEED[k].forEach((n,i)=>{if(!n)return;const p=n[1]();if(p<1&&(!best||p>best.p))best={k,i,goal:n[0],p}});return best}
 const earned=(k,i)=>!NEED[k][i]||NEED[k][i][1]()>=1;
 // For testers, only while the game is a preview (TURF_PREVIEW at the top): wear anything. It has its own key and never touches turf:stats.
 let allOpen=!!window.TURF_PREVIEW&&store.get('testall',0)===1;
@@ -1316,11 +1341,12 @@ function resetFx(){sparks.length=0;floats.length=0;waves.length=0;ghosts.length=
 
 function mkView(s){return{shape:s.shape,mode:s.mode,W:s.W,org:s.org,total:s.total,grid:s.grid,lock:s.lock,count:s.count,box:s.box,calm:s.calm,mark:s.mark,stack:s.stack,comp:s.comp,bodies:new Map(),left:s.left}}
 const botName=()=>{const used=new Set([...(V?V.bodies.values():[])].map(b=>b.name));const f=BOT_NAMES.filter(n=>!used.has(n));return f[Math.floor(Math.random()*f.length)]||'Scrap'};
-const botLook=()=>encLook({cr:1+Math.floor(Math.random()*(CRS.length-1)),rb:Math.random()<.6?0:1+Math.floor(Math.random()*4),col:freeCol()});
+// A bot never looks like one of the people playing (no).
+const botLook=(no=[look.cr])=>{const f=[...CRS.keys()].filter(i=>i&&!no.includes(i));return encLook({cr:f[Math.floor(Math.random()*f.length)]||1,rb:Math.random()<.6?0:1+Math.floor(Math.random()*4),col:freeCol()})};
 const CALM=5;                              // seconds of safety after each start; a new player's first rounds get four more
 function startLocal(m,attract){
   online=false;resetFx();clock=0;over=null;
-  S=P.newMatch({shape:attract?'round':setup.shape,mode:m,seed:(Math.random()*4294967296)>>>0,time:180,respawn:3,calm:attract?0:ST.rounds<4?CALM+4:CALM,level:attract?.5:LEVELS[setup.level]});
+  S=P.newMatch({shape:attract?'round':setup.shape,mode:m,seed:(Math.random()*4294967296)>>>0,time:180,respawn:3,calm:attract?0:ST.rounds<4?CALM+4:CALM,lift:true,level:attract?.5:LEVELS[setup.level]});
   V=mkView(S);me=null;
   if(!attract){const b=P.addBody(S,{id:'me',name:myName||LT('You'),look:encLook(look),team:1});b.auto=m!=='endless';addView(b);P.spawn(S,b);me=V.bodies.get('me')}
   for(let i=0,n=m==='team'?7:BOTS;i<n;i++){const b=P.addBody(S,{id:'b'+i,bot:true,name:botName(),look:botLook()});addView(b);P.spawn(S,b)}
@@ -1345,7 +1371,7 @@ function stepLocal(dt){
 }
 
 // ---------- your round: numbers for the end card ----------
-function newRun(){run={t:0,peak:0,big:0,kills:0,claimed:0,tl:[[0,0]],marks:[],who:[],unl:unlockedKeys(),done:false,nextT:0,rank:99};ST.rounds++;saveST()}
+function newRun(){run={t:0,peak:0,big:0,kills:0,claimed:0,tl:[[0,0]],marks:[],who:[],unl:unlockedKeys(),done:false,nextT:0,rank:99,seen:new Set(),leadT:0,lead:false};ST.rounds++;saveST()}
 const unlockedKeys=()=>{const s=new Set();for(const k of['cr','rb'])NEED[k].forEach((n,i)=>{if(n&&earned(k,i))s.add(k+i)});return s};
 function stat(fn,k,v){if(!TEST&&window.BackRoomStats)try{BackRoomStats[fn](k,v)}catch(e){}}
 const myShare=()=>me?pct(V.count[me.land]):0;
@@ -1365,10 +1391,10 @@ function onEvent(e){
       const p=pct(e.cells.length),mine=b===me,on=near(e.x,e.y);
       if(on||state==='menu'){const w=wave(e.cells,e,0);w.mine=mine;waves.push(w);if(waves.length>10)waves.shift()}
       if(mine){
-        run.claimed+=e.cells.length;ST.cells+=e.cells.length;if(p>run.big)run.big=p;if(p>ST.big)ST.big=p;
+        run.claimed+=e.cells.length;ST.cells+=e.cells.length;if(p>run.big)run.big=p;if(p>ST.big){if(ST.big>1&&p>=2)cheer(LT('Your biggest loop yet!'),'big');ST.big=p}
         sfx('claim',p);cam.k=Math.min(1,cam.k+.12+p*.05);b.sq=.45;shake(p>4?.35:p>1.5?.18:0);
         if(p>=1.2)threads(e.cells,p);popMine(p);
-        if(p>=.15)floats.push({x:e.x,y:e.y-64,s:'+'+fmt(p),t:0,b:clamp(p/6,0,1)});
+        if(p>=.15)if(mine)hush=clock+1.5;floats.push({x:e.x,y:e.y-64,s:'+'+fmt(p),t:0,b:clamp(p/6,0,1)});
         if(pct(e.cut)>=1)toast(LT('Cut off {p} more!',{p:fmt(pct(e.cut))}));
         if(p>3)run.marks.push({t:run.t,k:'big',p});
         tipDone(1);
@@ -1429,6 +1455,15 @@ function scraps(x,y,b,tr){
   if(tr)for(let i=0;i<tr.length;i+=Math.max(2,2*Math.ceil(tr.length/60)))add(tr[i],tr[i+1],60);
 }
 let toastT=0;
+// Good moments in a round, each said once and never over another message.
+const cheers=[];let hush=0;                    // hush: wait for the +% over your head to clear first
+function cheer(s,k){if(!run||run.seen.has(k))return;run.seen.add(k);cheers.push(s);if(cheers.length>2)cheers.shift()}
+function moments(s,rank){
+  if(run.t<4||V.mode==='team')return;
+  if(rank===1&&!run.lead&&s>=2&&run.t>run.leadT){run.leadT=run.t+25;run.seen.delete('lead');cheer(LT("You're in the lead!"),'lead')}run.lead=rank===1;
+  for(const m of[10,25,50,75])if(s>=m&&!run.seen.has(m)){for(const q of[10,25,50])if(q<m)run.seen.add(q);cheer(LT('{n}% of the arena!',{n:m}),m)}
+  if(ST.best>=3&&s>ST.best+.05)cheer(LT('Past your best: {p}!',{p:fmt(ST.best)}),'best');
+}
 function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');toastT=1.7}
 function feed(b,by,why,mine){
   const d=document.createElement('div');if(mine)d.className='mine';const a=by&&by!==b?by.name:'',n=b.name;
@@ -1523,6 +1558,10 @@ function render(dt){
     if(b===lead){const y=b.y-bob-r*(CRS[b.cr].e==='long'?2.1:1.62);g.fillStyle='#f4bd2e';g.strokeStyle=INK;g.lineWidth=2;g.lineJoin='round';g.beginPath();g.moveTo(b.x-10,y);g.lineTo(b.x-12,y-11);g.lineTo(b.x-5,y-6);g.lineTo(b.x,y-14);g.lineTo(b.x+5,y-6);g.lineTo(b.x+12,y-11);g.lineTo(b.x+10,y);g.closePath();g.stroke();g.fill()}
   }
   for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.t+=dt;if(s.t<0)continue;if(s.t>s.T){sparks.splice(i,1);continue}s.vx*=1-3*dt;s.vy*=1-3*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=s.w*dt;const k=s.s*(1-s.t/s.T*.6);g.save();g.translate(s.x,s.y);g.rotate(s.r);g.globalAlpha=Math.min(1,(1-s.t/s.T)*2.5);g.fillStyle=s.c;g.fillRect(-k/2,-k*.35,k,k*.7);g.restore()}
+  if(me&&me.alive&&state==='play'){                       // always over your own creature, so you never lose yourself among team-mates
+    const F=COLS[colOf(me.land)],y=me.y-R0*(CRS[me.cr].e==='long'?2.6:2.05)-(me===lead?15:0)-Math.abs(Math.sin(clock*3.2))*4,x=me.x;
+    g.lineJoin='round';g.beginPath();g.moveTo(x-9,y-11);g.lineTo(x+9,y-11);g.lineTo(x,y);g.closePath();g.strokeStyle=INK;g.lineWidth=8;g.stroke();g.strokeStyle='#fff';g.lineWidth=4.5;g.stroke();g.fillStyle=F.c;g.fill();
+  }
   // names and floating numbers, in screen pixels so they stay readable at any zoom
   g.setTransform(DPR,0,0,DPR,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   const sx=x=>(x-cam.x-ox)*cam.z+W/2,sy=y=>(y-cam.y-oy)*cam.z+H/2;
@@ -1554,6 +1593,7 @@ const setTx=(el,s)=>{if(el.textContent!==s)el.textContent=s};
 let hudT=0,lastSec=99;
 function hud(dt){
   if(toastT>0&&(toastT-=dt)<=0)$('toast').classList.remove('on');
+  if(state!=='play')cheers.length=0;else if(cheers.length&&toastT<=0&&clock>hush){toast(cheers.shift());sfx('unlock')}
   if(tip>=2&&tip<4&&state==='play'){tipT+=dt;if(tipT>7){tip++;tipT=0;showTip()}}
   if(state==='play'||state==='dead'){if(me&&!$('back').hidden)setTx($('backN'),String(Math.max(1,Math.ceil(me.wait||0))))}
   hudT-=dt;if(hudT>0)return;hudT=.2;
@@ -1561,7 +1601,7 @@ function hud(dt){
   if(run&&state==='play'){run.lastPct=s;if(s>run.peak)run.peak=s;if(run.t>=run.nextT){run.nextT=run.t+(run.t>240?3:1);run.tl.push([run.t,s])}}
   const box=$('rank');let rows;
   if(V.mode==='team')rows=[...V.bodies.values()].sort((a,b)=>b.kills-a.kills||a.slot-b.slot).map(b=>({c:colOf(b.land),n:b.name,v:String(b.kills),me:b===me}));
-  else{const r=rankRows();rows=r.map((q,i)=>({c:colOf(q.land),n:(i+1)+'. '+q.name,v:fmt(pct(q.n)),me:me&&q.id===me.id}));if(me&&state==='play'){const i=r.findIndex(q=>q.id===me.id);if(i+1<run.rank)run.rank=i+1}}
+  else{const r=rankRows();rows=r.map((q,i)=>({c:colOf(q.land),n:(i+1)+'. '+q.name,v:fmt(pct(q.n)),me:me&&q.id===me.id}));if(me&&state==='play'){const i=r.findIndex(q=>q.id===me.id);if(i+1<run.rank)run.rank=i+1;moments(s,i+1)}}
   while(box.children.length<rows.length){const d=document.createElement('div');d.innerHTML='<i></i><span class="n"></span><span class="v"></span>';box.append(d)}while(box.children.length>rows.length)box.lastChild.remove();
   rows.forEach((r,i)=>{const d=box.children[i];const c=COLS[r.c].c;if(d.dataset.c!==c){d.dataset.c=c;d.firstChild.style.background=c}setTx(d.children[1],r.n);setTx(d.children[2],r.v);d.classList.toggle('me',!!r.me)});
   const timed=V.mode!=='endless';$('clock').hidden=!timed;$('tug').hidden=V.mode!=='team';
@@ -1675,6 +1715,7 @@ function showEnd(){
   const ks=$('kos');ks.textContent='';for(const k of run.who.slice(0,8)){const s=document.createElement('span'),c=document.createElement('canvas');c.width=c.height=52;creature(c.getContext('2d'),26,30,16,k.cr,k.col,{dead:true});s.append(c,document.createTextNode(k.n));ks.append(s)}if(run.who.length>8){const s=document.createElement('span');s.style.paddingLeft='9px';s.textContent='+'+(run.who.length-8);ks.append(s)}
   const wn=$('won');wn.textContent='';const now=unlockedKeys();for(const k of now)if(!run.unl.has(k)){const kind=k.slice(0,2),i=+k.slice(2),d=document.createElement('div'),c=document.createElement('canvas');c.width=c.height=88;kind==='cr'?creature(c.getContext('2d'),44,52,25,i,look.col,{}):rbSample(c,i,look.col);d.append(c,document.createTextNode(LT(kind==='cr'?'New creature: {n}':'New ribbon: {n}',{n:LT(kind==='cr'?CRS[i].n:RBS[i].n)})));wn.append(d)}
   if(wn.children.length)sfx('unlock');
+  paintNext('nextE');
   const w8=online&&ended;$('again').disabled=w8;$('again').textContent=w8?'':LT('Play again');if(w8)nextIn();
   $('end').hidden=false;$('tip').hidden=true;$('end').scrollTop=0;drawTimeline();showAd('adEnd');
 }
@@ -1705,6 +1746,16 @@ function paintWard(){
 if(window.TURF_PREVIEW){const b=document.createElement('button');b.type='button';b.className='btn';b.id='testAll';b.dataset.noi18n='';b.style.cssText='display:block;margin:0 0 12px';
   const t=()=>{b.textContent='Unlock everything: '+(allOpen?'on':'off');b.setAttribute('aria-pressed',allOpen)};t();
   b.onclick=()=>{allOpen=!allOpen;store.set('testall',allOpen?1:0);if(!has('cr',look.cr))look.cr=1;if(!has('rb',look.rb))look.rb=0;store.set('look',look);t();paintWard()};document.querySelector('#ward .wtop').after(b)}
+// What you are closest to earning, with how far along you are.
+function paintNext(id){
+  const e=$(id),n=nextGoal();e.hidden=!n;if(!n)return;const c=e.querySelector('canvas'),pc=Math.floor(n.p*100);c.width=c.height=88;const g=c.getContext('2d');
+  n.k==='cr'?creature(g,44,52,25,n.i,look.col,{}):rbSample(c,n.i,look.col);
+  e.querySelector('b').textContent=LT('Next: {n}',{n:LT(n.k==='cr'?CRS[n.i].n:RBS[n.i].n)});e.querySelector('small').textContent=LT(n.goal)+' · '+pc+'%';e.querySelector('i').style.width=pc+'%';
+}
+// On short screens the menu goes on below: say so, and go there when tapped.
+{const p=document.querySelector('#menu .panel'),m=$('more'),up=()=>{m.hidden=!(p.scrollHeight>p.clientHeight+20&&document.querySelector('#menu .net .row').getBoundingClientRect().bottom>p.getBoundingClientRect().bottom)};
+  p.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);const ro=new ResizeObserver(up);ro.observe(p);for(const c of p.children)if(c!==m)ro.observe(c);
+  m.onclick=()=>p.scrollBy({top:document.querySelector('#menu .net').getBoundingClientRect().top-p.getBoundingClientRect().top-6,behavior:calm.matches?'auto':'smooth'})}
 function openWard(){initAudio();paintWard();$('ward').hidden=false;$('wDone').focus({preventScroll:true});$('ward').scrollTop=0}
 function closeWard(){$('ward').hidden=true;paintMenu();$('lookBtn').focus()}
 function patchCard(g,x,y,w,h,r,col,s){g.save();g.translate(x,y);g.scale(s||1,s||1);g.fillStyle=COLS[col].d;g.beginPath();g.roundRect(0,5,w,h,r);g.fill();g.fillStyle=COLS[col].c;g.beginPath();g.roundRect(0,0,w,h,r);g.fill();g.fillStyle=feltFill(g,col,2);g.fill();g.strokeStyle=CREAM;g.globalAlpha=.85;g.lineWidth=2;g.lineCap='round';g.setLineDash([5,6]);g.beginPath();g.roundRect(5,5,w-10,h-10,Math.max(2,r-4));g.stroke();g.restore()}
@@ -1945,7 +1996,7 @@ const Net={
   // Pick the match up from this browser's own copy of it.
   carryOn(){
     const H=this.H,s=this.sObj,now=this.now();this.unguess();this.cfg={m:s.m,h:s.h,f:s.f};
-    const S1=P.newMatch({shape:s.h,mode:s.m,seed:(Math.random()*4e9)>>>0,time:Math.max(1,V.left===Infinity?1:V.left),calm:CALM,level:.42});S1.grid.set(V.A);P.recount(S1);H.S=S1;H.t0=now-H.D;
+    const S1=P.newMatch({shape:s.h,mode:s.m,seed:(Math.random()*4e9)>>>0,time:Math.max(1,V.left===Infinity?1:V.left),calm:CALM,lift:true,level:.42});S1.grid.set(V.A);P.recount(S1);H.S=S1;H.t0=now-H.D;
     for(const v of V.bodies.values()){const b=P.addBody(S1,{id:v.id,slot:v.slot,team:v.land,name:v.name,look:v.lk,bot:v.bot,driven:!v.bot});b.land=v.land;b.spawn=Math.max(0,v.sp);b.born=-Math.round((clock-v.born)*60);b.kills=v.kills;b.x=v.x;b.y=v.y;b.h=b.want=v.h;b.alive=v.alive;b.auto=s.m!=='endless'&&!v.bot;
       if(!v.alive){b.wait=S1.t+Math.round((v.wait>0?v.wait:1)*60);continue}
       if(v.out&&v.tr.length>=4){b.out=true;b.tr=v.tr.slice();b.t0=Math.round((v.t0-H.t0)/1000/P.TICK);const q=b.tb=[1e9,1e9,-1e9,-1e9];for(let i=0;i<b.tr.length;i+=2){q[0]=Math.min(q[0],b.tr[i]);q[1]=Math.min(q[1],b.tr[i+1]);q[2]=Math.max(q[2],b.tr[i]);q[3]=Math.max(q[3],b.tr[i+1])}}
@@ -1953,7 +2004,7 @@ const Net={
     H.seq=this.seq;H.first=true;
   },
   newMatch(){
-    const H=this.H,c=this.cfg,now=this.now();this.rid=Math.round(now);for(const q of H.evs)H.out['e/'+q[0]]=null;H.evs=[];H.loc=[];H.S=P.newMatch({shape:c.h,mode:c.m,seed:(Math.random()*4e9)>>>0,time:180,respawn:3,calm:CALM,level:.42});H.t0=now-H.D;H.over=0;H.seq=0;this.seq=0;H.first=true;H.minePt=0;
+    const H=this.H,c=this.cfg,now=this.now();this.rid=Math.round(now);for(const q of H.evs)H.out['e/'+q[0]]=null;H.evs=[];H.loc=[];H.S=P.newMatch({shape:c.h,mode:c.m,seed:(Math.random()*4e9)>>>0,time:180,respawn:3,calm:CALM,lift:true,level:.42});H.t0=now-H.D;H.over=0;H.seq=0;this.seq=0;H.first=true;H.minePt=0;
     this.newRound({r:this.rid,h:c.h,m:c.m});this.seq=0;this.people();
   },
   // Bodies follow who is really here: people in and out, bots making up the numbers.
@@ -1967,7 +2018,7 @@ const Net={
       let team;if(S1.mode==='team'){const n=[0,0,0];for(const b of S1.bodies)if(!b.bot)n[b.land]++;team=n[1]<=n[2]?1:2;if(S1.bodies.filter(b=>b.land===team).length>=4)room(team)}else if(S1.bodies.length>=FILL)room();
       const b=P.addBody(S1,{id:k,name:o.name,look:fix(o.look),team,driven:true});b.auto=S1.mode!=='endless';P.spawn(S1,b)}
     const bots=S1.bodies.filter(b=>b.bot),fill=this.cfg.f?Math.max(0,FILL-want.size):0;
-    if(bots.length<fill){const id='b'+Math.floor(Math.random()*1e6).toString(36),b=P.addBody(S1,{id,bot:true,name:botNameFor(S1),look:fix(botLook())});P.spawn(S1,b);if(bots.length+1<fill)this.people()}
+    if(bots.length<fill){const id='b'+Math.floor(Math.random()*1e6).toString(36),b=P.addBody(S1,{id,bot:true,name:botNameFor(S1),look:fix(botLook(S1.bodies.filter(b=>!b.bot).map(b=>decLook(b.look).cr)))});P.spawn(S1,b);if(bots.length+1<fill)this.people()}
     else if(bots.length>fill)room();
   },
   run(now){
