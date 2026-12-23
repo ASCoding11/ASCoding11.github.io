@@ -1,0 +1,5 @@
+// builds every landmark by itself and weighs it (node tests/play.js tests/landmarks-each.js): errors, triangles, the slowest piece. Famous towers may have 2,500 in the shell, others 1,200; detail 6,000, seldom 12,000 (MANHATTAN.md, 3)
+const all = await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); return RP.Landmarks.list.map(RP.Landmarks.weigh); });
+const bad = all.filter(o => o.error), sum = (l, k) => Math.round(l.reduce((a, o) => a + o[k], 0)), loc = all.filter(o => o.local), top = (k, n) => all.slice().sort((a, b) => b[k] - a[k]).slice(0, n).map(o => o.id + ' ' + Math.round(o[k])).join(', ');
+log(all.length, 'landmarks,', loc.length, 'local; shells always there', sum(all.filter(o => !o.local), 'shell'), 'triangles, local', sum(loc, 'shell')); log('heaviest shells:', top('shell', 14)); log('heaviest details:', top('detail', 10)); log('slowest piece (ms):', top('ms', 8));
+bad.forEach(o => log(o.id, o.error)); ok('every landmark builds', !bad.length); ok('no detail over 14,000 (the High Line: 15,000 for each 100 m of it)', !all.some(o => o.detail > (/^highLine/.test(o.id) ? 15000 : 14000)));
