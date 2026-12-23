@@ -12,6 +12,7 @@
   /* a line that names a key, and the same line for somebody playing by touch: IW.byTouch(keys, touch) gives back the first and
      remembers the second; IW.words(line) picks the one to show. (tests/play.js touch fails when a phone is shown a key) */
   const TOUCH = IW.TOUCH = {}; IW.byTouch = (keys, touch) => { TOUCH[keys] = touch; return keys; }; IW.words = s => (IW.touch && TOUCH[s]) || s;
+  IW.num = n => window.BackRoomLang ? BackRoomLang.num(n) : Number(n).toLocaleString('en-US');
   IW.t = (s, vars) => window.BackRoomLang ? BackRoomLang.t(s, vars) : vars ? String(s).replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m) : s;
   IW.touch = matchMedia('(pointer: coarse)').matches && 'ontouchstart' in window;
   IW.err = function (msg) { const e = IW.$('err'); if (!e) return; e.hidden = false; e.textContent += msg + '\n'; };
@@ -75,10 +76,12 @@
       // aiTurn: how hard enemy fighters turn; onYou: how many of them attack you at once; hitYou: what your rounds do to an
       // enemy fighter; hitWing: what your wingmen's do to any enemy aircraft (so most of the kills are yours to take)
       // seek: how near you look to them beside your wingmen (1: they take whoever is nearest; less: they come for you); react: how soon one
-      // breaks away with somebody on its tail (chance a second). Veteran is far harder than Regular without them, so it keeps 1 and 0.35
+      // breaks away with somebody on its tail (chance a second). Veteran is harder than Regular without them, so it keeps 1 and 0.35.
+      // What makes Veteran hard is mostly what is not here: a third fighter on you, no wingman who covers you or leaves you the finish
+      // (units.js), and more fighters late in some missions. With enemies that also shot and hit much harder (1.05, 1.45) hardly anybody won
       { aiAim: 0.45, dmgTaken: 0.5, aiTurn: 0.5, seek: 1, react: 0.35, onYou: 1, hitYou: 1.8, hitWing: 0.5, aaAim: 0.42, assist: 1.4 },
       { aiAim: 0.74, dmgTaken: 0.65, aiTurn: 0.66, seek: 0.5, react: 0.6, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.6, assist: 1 },
-      { aiAim: 1.05, dmgTaken: 1.45, aiTurn: 0.85, seek: 1, react: 0.35, onYou: 3, hitYou: 1, hitWing: 0.8, aaAim: 1.1, assist: 0.6 }
+      { aiAim: 0.78, dmgTaken: 0.7, aiTurn: 0.7, seek: 1, react: 0.35, onYou: 3, hitYou: 1.7, hitWing: 0.7, aaAim: 0.65, assist: 0.6 }
     ],
     cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7 },  // m behind, m above, degrees, degrees at top speed, 1/s
     autoland: { range: 9000, clear: 2200, speed: 52, cut: 900, again: 550 },   // m, m (no enemy planes nearer), m/s on finals, m from touchdown where the picture comes back (and after the first one of a mission)
@@ -99,10 +102,11 @@
     gLimit: 8,                         // g, the stick eases off above this (the propeller fighter never reaches it for long)
     sit: 0                             // degrees nose-up on its wheels (a nose wheel sits level; the tail-wheel fighter: 6)
   });
-  /* the numbers in force. A mission can have its own for some of them on Regular (`regular`): GENTLE where the better enemy pilots
-     would be too much, in Flight School, Dawn Strike and The Narrows. Recruit and Veteran are the same in every mission. */
+  /* the numbers in force. A mission can have its own for some of them on Regular (`regular`) and on Veteran (`veteran`): GENTLE where
+     the better enemy pilots would be too much, in Flight School, Dawn Strike and The Narrows. Recruit is the same in every mission.
+     Scramble puts a row of its own in M.row, one for each wave. */
   IW.GENTLE = { aiAim: 0.52, aiTurn: 0.52, seek: 1, react: 0.35, aaAim: 0.55 };
-  IW.diff = () => { const M = IW.mission, D = M.def, d = IW.TUNING.diff[M.diff]; return M.diff === 1 && D && D.regular ? D.regRow || (D.regRow = Object.assign({}, d, D.regular)) : d; };
+  IW.diff = () => { const M = IW.mission, D = M.def, d = M.row || IW.TUNING.diff[M.diff]; if (M.row) return d; const own = D && (M.diff === 1 ? D.regular : M.diff === 2 ? D.veteran : null); if (!own) return d; const k = M.diff === 1 ? 'regRow' : 'vetRow'; return D[k] || (D[k] = Object.assign({}, d, own)); };
   IW.DIFF_NAMES = ['Recruit', 'Regular', 'Veteran'];
 
   // ---------------------------------------------------------------- maths
@@ -139,7 +143,8 @@
   IW.emit = (k, a, b) => { (subs[k] || []).forEach(f => { try { f(a, b); } catch (e) { console.error(e); } }); };
 
   // ---------------------------------------------------------------- save
-  // localStorage 'ironwing:save' = { v: 2, diff, missions: { id: { done, medal, best, diff } }, settings: {...},
+  // localStorage 'ironwing:save' = { v: 2, diff, missions: { id: { done, medal, best, diff, score: { 0: n, 1: n, 2: n } } }, settings: {...},
+  //   (score: the best at each difficulty, none in a save from before there were scores; missions.scramble has only { score, wave: { 0: n, 1: n, 2: n } })
   //   cp: { mission, diff, idx, data }, seen: { id: 1 } (opening films already watched), last: id (the mission last started) }
   const KEY = 'ironwing:save';
   const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, music: 0.5, motion: false, mute: false };
@@ -170,15 +175,21 @@
   if (IW.params.has('q')) IW.S.quality = IW.clamp(+IW.params.get('q') | 0, 0, 2);
 
   // ---------------------------------------------------------------- missions registry
+  // list: the missions of the story, in order. An `endless` one (Scramble) is not among them: only in byId, open when its own `open()` says so
   IW.missions = { list: [], byId: {} };
-  IW.missions.register = function (def) { IW.missions.list.push(def); IW.missions.list.sort((a, b) => a.num - b.num); IW.missions.byId[def.id] = def; };
+  IW.missions.register = function (def) { if (def.endless) { IW.missions.byId[def.id] = def; return; } IW.missions.list.push(def); IW.missions.list.sort((a, b) => a.num - b.num); IW.missions.byId[def.id] = def; };
   // as in WWII: Frontline: a mission opens when the one before it is done. Flight School and the first mission are open
   // from the start, a mission you have finished stays open, and ?unlock opens everything (for testing).
   IW.unlocked = function (id) {
     if (IW.params.has('unlock')) return true;
+    const own = IW.missions.byId[id]; if (own && own.open) return !!own.open();
     const L = IW.missions.list, i = L.findIndex(d => d.id === id), done = k => !!(IW.save.missions[L[k].id] || {}).done;
     return i <= 1 || done(i) || done(i - 1);
   };
+  // the best score for a mission at a difficulty (0: none yet)
+  IW.best = function (id, diff) { const r = IW.save.missions[id], n = r && r.score && r.score[diff]; return typeof n === 'number' && n > 0 && isFinite(n) ? n : 0; };
+  // (Scramble) the furthest wave beaten at a difficulty
+  IW.bestWave = function (id, diff) { const r = IW.save.missions[id], n = r && r.wave && r.wave[diff]; return typeof n === 'number' && n > 0 && isFinite(n) ? n : 0; };
   // the saved checkpoint, if its mission can be flown (one left in a mission that is still locked is kept, but never offered)
   IW.missions.cp = function () { const c = IW.save.cp; return c && IW.missions.byId[c.mission] && IW.unlocked(c.mission) ? c : null; };
   // the mission the title screen offers: the one with a checkpoint, else the one last started if it is still to do,
@@ -187,7 +198,7 @@
     const L = IW.missions.list, by = IW.missions.byId, S = IW.save, done = d => !!(S.missions[d.id] || {}).done;
     if (IW.params.get('m') && by[IW.params.get('m')]) return by[IW.params.get('m')];
     if (IW.missions.cp()) return by[S.cp.mission];
-    if (S.last && by[S.last] && IW.unlocked(S.last) && !done(by[S.last])) return by[S.last];
+    if (S.last && by[S.last] && !by[S.last].endless && IW.unlocked(S.last) && !done(by[S.last])) return by[S.last];
     let far = -1; L.forEach((d, i) => { if (done(d)) far = i; });
     const next = L[far + 1];
     return (next && IW.unlocked(next.id) ? next : null) || L.find(d => IW.unlocked(d.id) && !done(d)) || L[L.length - 1];

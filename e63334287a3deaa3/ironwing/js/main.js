@@ -63,7 +63,7 @@
     await stage('Starting engines…');
     IW.camera.frame(1 / 60); W.frame(0, P.render); IW.fx.warm(); W.warmShaders();
     await L.done();
-    IW.save.last = id; IW.persist();
+    if (!def.endless) IW.save.last = id; IW.persist();
     // the opening film: the first time a mission is started from its beginning, or when asked for (Watch the film)
     const film = !cp && IW.cine.wanted(def, o && o.film);
     if (film) { UI.hideAll(); IW.input.clear(); acc = 0; state = 'film'; IW.cine.play(film, () => play()); }
@@ -92,7 +92,7 @@
   };
   app.resume = function () { if (state !== 'paused') return; UI.hideAll(); state = 'play'; document.body.classList.add('playing'); acc = 0; if (ending && ending.due) { finish(); return; } if (!IW.touch) IW.input.requestLock(); };
   app.toMenu = function () { state = 'menu'; ending = null; $('fade').style.opacity = 0; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); backdrop(); };
-  app.quit = function () { app.toMenu(); UI.campaign(); };
+  app.quit = function () { M.bank(); app.toMenu(); UI.campaign(); };
   IW.on('escape', () => {
     if (state === 'film') { IW.cine.key(); return; }
     if (state === 'play') app.pause();
@@ -203,7 +203,7 @@
           enemies: U.planes.filter(e => !e.isPlayer && e.team === 'red').map(e => e.role + ':' + (e.alive ? 'up' : 'down') + ':' + e.st) };
       }
     };
-    const dmg0 = P.damage; P.damage = function (a, f) { if (P._god) return; return dmg0.call(P, a, f); };
+    const dmg0 = P.damage; P.damage = function (a, f, how) { if (P._god) return; return dmg0.call(P, a, f, how); };
   }
   addEventListener('error', e => { if (IW.test) IW.err('Error: ' + e.message + ' ' + (e.filename || '').split('/').pop() + ':' + e.lineno); });
   boot().catch(e => { IW.err(IW.GAME_NAME + ' could not start: ' + e.message); console.error(e); L.fail(); });

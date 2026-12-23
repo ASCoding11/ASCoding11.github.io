@@ -19,9 +19,9 @@ const BASE = process.env.BASE || 'http://localhost:8123', URL0 = BASE + '/e63334
 let bad = 0, n = 0; const ok = (c, m, x) => { n++; if (!c) { bad++; console.log('  FAIL ' + m, x === undefined ? '' : JSON.stringify(x)); } };
 async function open(o = {}) {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const ctx = await b.newContext({ viewport: { width: o.w || 480, height: o.h || 320 }, hasTouch: !!o.touch, isMobile: !!o.touch, serviceWorkers: 'block', reducedMotion: o.calm ? 'reduce' : 'no-preference' }), p = await ctx.newPage(); p.errors = []; p.urls = [];
+  const ctx = await b.newContext({ viewport: { width: o.w || 480, height: o.h || 320 }, hasTouch: !!o.touch, isMobile: !!o.touch, serviceWorkers: 'block', reducedMotion: o.calm ? 'reduce' : 'no-preference' }), p = await ctx.newPage(); { const wait = p.waitForFunction.bind(p); p.waitForFunction = (f, a, w) => wait(f, a, Object.assign({ polling: 100 }, w)); } p.errors = []; p.urls = [];      // (it looks on a timer: `hand` stops the frames it would wait for)
   p.on('pageerror', e => p.errors.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.errors.push(m.text()); }); p.on('request', r => p.urls.push(r.url()));
-  await ctx.addInitScript(o => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); for (const k in o.save) localStorage.setItem(k, o.save[k]); } if (o.shop) window.__gameshopOpen = true; if (o.hand) window.requestAnimationFrame = () => 0; if (o.seed) { let s = o.seed; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; } }, { save: Object.assign({ 'lang:v1': o.lang || 'en' }, o.save), hand: !!o.hand, shop: !!o.shop, seed: o.seed || 0 });
+  await ctx.addInitScript(o => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); for (const k in o.save) localStorage.setItem(k, o.save[k]); } if (o.shop) window.__gameshopOpen = true; if (o.hand) { window.__raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = () => 0; } if (o.seed) { let s = o.seed; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; } }, { save: Object.assign({ 'lang:v1': o.lang || 'en' }, o.save), hand: !!o.hand, shop: !!o.shop, seed: o.seed || 0 });
   for (const [glob, fn] of o.patch || []) await ctx.route(glob, async r => { const res = await r.fetch(); r.fulfill({ response: res, body: fn(await res.text()) }); });
   await p.goto(URL0 + (o.page || '') + (o.off ? '' : '?locker=1'), { waitUntil: 'load' }); if (!o.page) await p.waitForFunction(() => window.WP && WP.museum); if (!o.page) await p.evaluate(() => { WP.twist.only = 'none'; }); if (!o.page) await p.evaluate(() => Promise.all(Object.keys(WP.PAINTINGS).map(id => new Promise(r => WP.ART.when(id, r))))); if (!o.off) await p.waitForFunction(() => WP.locker && document.getElementById('lkOpen')); p.done = () => b.close(); return p;
 }
@@ -71,7 +71,8 @@ T.fair = async () => {
 };
 T.earn = async () => {
   const p = await open({ hand: true, save: { 'wetpaint:best': '92.4' } });          // a time from before copies were painted: it must not count
-  const job = (n, o = {}) => p.evaluate(([n, o]) => {
+  // (the browser draws once between rounds: without that it keeps every drawing on a canvas for later, twice as much each round, until it runs out of memory)
+  const job = async (n, o = {}) => { await p.evaluate(() => new Promise(r => window.__raf(() => window.__raf(r)))); return p.evaluate(([n, o]) => {
     const M = WP.museum, J = M.job, say = () => ({ c: WP.locker.test.career(), card: J.card, title: document.getElementById('cardT').textContent, won: document.getElementById('lkWon').hidden ? '' : document.getElementById('lkWon').textContent });
     J.list(); document.getElementById(o.guard ? 'sideGuard' : 'sideThief').click();
     if (o.ids) J.wanted = J.fit.slice(o.ids[0], o.ids[1]).map(p => ({ p, id: p.id, step: 0, copy: null, fake: null, prog: 0, drawn: 0 })); J.start();
@@ -84,7 +85,7 @@ T.earn = async () => {
     }
     J.wanted.forEach((w, i) => { if (i < n) w.step = 3; }); J.time = o.time || 400; J.shook = o.shook || 0; M.put(J.OUT[0].x, J.OUT[0].z); J.guards.forEach(g => { g.p.x = -99; });
     for (let i = 0; i < 120 && !J.card; i++) { M.keys.act = n < 3; J.step(1 / 20); } M.keys.act = false; return say();
-  }, [n, o]);
+  }, [n, o]); };
   let r = await job(3); ok(r.card && r.c.all === 1 && r.c.clean === 1 && r.c.works.length === 3 && !r.won, 'a full, clean round counts once', r);
   r = await job(2); ok(r.card && r.c.all === 1 && r.c.clean === 1 && r.c.works.length >= 4, 'leaving with two counts the two pictures only', r); r = await job(3, { shook: 2 }); ok(r.c.shook === 1 && r.c.all === 2, 'two chases in one round count as one', r);
   for (let i = 0; i < 2; i++) r = await job(3); ok(!r.won && r.c.all === 4, 'nothing before the fifth', r); r = await job(3); ok(/Forger/.test(r.won), 'Forger\u2019s Green on the fifth', r); r = await job(3); ok(!r.won, 'said once', r.won);

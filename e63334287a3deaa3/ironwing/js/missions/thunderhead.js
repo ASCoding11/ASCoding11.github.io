@@ -18,7 +18,7 @@
   };
   let field = null;
   IW.missions.register({
-    id: 'thunderhead', num: 7, title: 'Thunderhead', kind: 'Escorting the jets', mood: 'storm',
+    id: 'thunderhead', num: 7, veteran: { aiAim: 0.95, aiTurn: 0.8, hitWing: 0.38, hitYou: 1.3 }, title: 'Thunderhead', kind: 'Escorting the jets', mood: 'storm',
     line: 'Four new jets are coming in under the storm, unarmed. Bring them home.',
     briefing: [
       'We have a jet of our own. Four Whistlers are being flown in to Kestrel Field this afternoon, straight off the supply ships: no guns fitted yet, and just enough fuel to arrive.',
@@ -84,7 +84,7 @@
       at(146, () => {
         const l = lead(); if (l) IW.weather.strike(l.pos.clone().add(new V3(500, 700, 900)), true, 1.5);
         M.say('Hale', 'Those are not ours. Jets, from the west, and they are fast!');
-        bandits(2, new V3(4600, 150, 900), { kind: 'ejet', skill: 1.1 }); bandits(M.diff > 0 ? 3 : 2, new V3(600, 200, 5000));
+        bandits(2, new V3(4600, 150, 900), { kind: 'ejet', skill: 1.1 }); bandits(2 + M.diff, new V3(600, 200, 5000));
       });
       at(214, () => M.say('Ferry One', 'Field in sight. Gear coming down. Keep them off us a minute longer.'));
     }
