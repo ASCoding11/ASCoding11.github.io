@@ -560,8 +560,8 @@
       a.root.position.copy(g.rpos || g.pos); a.root.rotation.y = g.ryaw != null ? g.ryaw : g.yaw;
       if (!g.alive || g.down) { if (a.rag || a.dead || g.ko) a.update(dt); return; }
       var rel = M.wrap(g.moveYaw - g.yaw);
-      // a pistol stays down at the side until there is trouble (on post or on patrol the arms hang and swing)
-      var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? null : 'holdPistol';
+      // a pistol is carried ready in one hand until there is trouble
+      var up = g.actor._up || 'holdRifle'; if (g.def.oneHand) up = /aim/i.test(up) ? 'aimPistol' : g.state === 'idle' || g.state === 'patrol' ? 'readyPistol' : 'holdPistol';
       a.setUpper(up, 0.25);
       var up2 = g.state === 'combat' && !g.running, low = g.crouch && g.speed < 0.3;
       a.setIdle(low ? 'hide' : null);

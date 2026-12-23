@@ -434,7 +434,7 @@
       L.exit = { x: BOAT.x, z: BOAT.z };
       // ammunition: a stack in the crew room, another on the post's roof (see SUP)
       for (const s of SUP) for (let k = 0; k < 2; k++) b.box('paint_olive', 0.5, 0.26, 0.3, s.x + k * 0.06, s.y + 0.13 + k * 0.26, s.z, { ch: 0.02, ry: k * 0.2 });
-      L.targets = CX.map((c, i) => ({ id: 'G' + (i + 1), label: 'Gun ' + (i + 1), kind: 'coastGun', x: c, z: GUN_Z, reach: 2.6, fuse: 14, big: 1.6, cp: { x: c, z: G0 + 1.5, yaw: -PI / 2 } }));
+      L.targets = CX.map((c, i) => ({ id: 'G' + (i + 1), label: 'Gun ' + (i + 1), kind: 'coastGun', later: (M) => phase(M.state_()) < 2, x: c, z: GUN_Z, reach: 2.6, fuse: 14, big: 1.6, cp: { x: c, z: G0 + 1.5, yaw: -PI / 2 } }));
       // the flare pistol on the post's roof: there to be fired once the four guns are done (counted with them, see objective)
       L.targets.push({ id: 'F', label: 'Flare', kind: 'flareBox', x: 71.2, z: 23.0, y0: OP.top, my: OP.top + 1.3, ry: PI, instant: true, reach: 2.2, verb: 'Hold to fire the flare', foot: { x: 75.5, z: 21.5 },      // (foot: where its stair starts)
        

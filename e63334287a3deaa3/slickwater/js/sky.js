@@ -153,6 +153,10 @@
     SC.lights_fragment_maps += [
       '', '#ifdef USE_FOG', '\tvec3 roomK = vec3( roomLight( cameraPosition + vFogDir ) ); { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); roomK *= cityK * mix( vec3( 1.22, 1.0, 0.74 ), vec3( 1.0 ), cityK ); }',
       '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + cityLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ) + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
+    // rain on everything that doesn't do its own (walls, ground and landmarks do: MIRROR_N): what is rough soaks it up and darkens, all of it shines more, tops more than sides, nothing indoors
+    SC.lights_physical_fragment += [
+      '', '#if defined( USE_FOG ) && ! defined( MIRROR_N )', '\tif ( uNK.z > 0.0 ) { float up = inverseTransformDirection( normal, viewMatrix ).y, wetK = uNK.z * smoothstep( 0.8, 1.0, roomLight( cameraPosition + vFogDir ) ) * smoothstep( - 0.8, 0.0, up ) * mix( 0.6, 1.0, smoothstep( 0.0, 0.7, up ) );',
+      '\t\tfloat soak = 1.0 - 0.42 * wetK * smoothstep( 0.35, 0.8, material.roughness ) * ( 1.0 - material.metalness ); material.diffuseColor *= soak; material.diffuseContribution *= soak; material.roughness = max( 0.045, material.roughness * ( 1.0 - 0.5 * wetK ) ); }', '#endif'].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
       '\tvec3 fCol = hazeAt( normalize( vFogDir ) );',

@@ -486,6 +486,8 @@ Then the diner, the notebook, salt cellars for guards, and **the board**.
 
 **Medals:** *It took two* (neither of you let go) · *Every box* · *With a view* (went down by the cradle).
 
+**As built (12 to 16):** 13's three addresses are Tompkins Square, the Seaport and Little Italy. 14 is two minutes of getting ready, three waves, and Odell. 15's lobby is the street in front of the tower until there is a room for it; its terrace is the real walkway round the crown. In 16 the drive starts at the Flatiron (from the diner it is 9 km), the white room, the vault, the lift and the cradle are built by `js/story/tower.js` at their real height, and each of the seven things found in 15 does something: `lift` `cradle` `power` `desk` open choices, `guards` takes a guard away, `next` starts you half way across, `stairs` gives 20 s more inside.
+
 ## 7. Side work
 
 Each kind asks a different question, takes 2 to 6 minutes, never runs out, and says something about the place it's in. Each has a person in it.
@@ -500,16 +502,20 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 | **Races** | 4 | The river or the avenues? | Six courses, open traffic, no invisible walls; the rivals crash |
 | **Bounties** (Nell) | 6 | Fists, talk or a car door? | People who owe the block. You bring them in *alive and embarrassed* |
 | **Marlow's favours** | 8 | How much do you tell her? | She can't ask you, so she doesn't. She leaves a file on a bench |
-| **Walter's boxes** (12 to find) | 1 | Can you open it? | He hid a small safe in twelve famous places, each a different lock with a line of his voice. Eight are enough for the reward |
+| **Walter's boxes** (12 to find) | 1 | Can you open it? | *Built* (`js/story/boxes.js`): a small safe in a grey street cabinet marked OUT OF ORDER in twelve famous places, each a different lock with a line of his voice. Eight are enough for the reward |
 | **Views** (24) | 1 | How do you get up there? | A roof, ledge or bridge tower each. They're also the best places to look at the city from |
 
 **Small things in the street,** one in ten minutes at most, all skippable: a purse snatched, a van's back door open, a tourist with a map the wrong way up, a man who wants his own car stolen (insurance), a proposal that needs a distraction, Pete from Bastion on his day off.
 
 **Money.** Early missions pay hundreds, the first heist $9,000, the last up to $400,000. Side work should always be worth about $400 to $800 a minute's attention late on and $100 early. Nothing in the story ever *needs* money: it buys nicer ways to do things. (The $58,000 in mission 9 comes from the mission.)
 
+*Built so far:* cab fares (twelve) and Nell's deliveries (eight), both in `js/story/errands.js`, and Walter's boxes. Not yet: car orders, shops, burglaries, races, bounties, Marlow's favours, views, the small things in the street.
+
 ## 8. The city answers
 
 After each mission: one **call** (within two minutes, never while you're being chased), one **news** line on the radio and the screens in Times Square, one thing people in the street may **say**, and Nell's **bill**. Written per mission with the dialogue. The way you did it matters: loud, clever or quiet each gets its own.
+
+*Built* (`js/story/after.js`, `lines/calls.js`): the call, the paper, which knows how a heist was done, and the bill. Not yet: what people in the street say.
 
 Messages arrive when quiet. Nobody rings twice about the same thing. Nobody ever rings to ask you to go bowling.
 

@@ -5,8 +5,62 @@
 
 They need Python 3 with `numpy` and `shapely`.
 
+- `tiers.py` makes clean outlines, tier by tier, for `js/city/landmarks/mideast-data.js` from `mideast.json`
+
+- `aerial.py <x> <z> <half-width> <out.jpg>` a place from above, turned as in the game, with a grid of the world's metres (needs pyproj and pillow; for looking at only)
+- `camd.js` a camera on the real game that stays open and reads a changed landmark file again in seconds; how to ask it for pictures is at its top
 - `highline.py` the High Line's middle line and outline from the City's parks data (needs pyproj)
 - `under.py` what lies under each East River bridge, metre by metre: land, water or no data (where its towers and piers can stand)
 - `onroad.py` which of the City's buildings stand through a bridge's or viaduct's deck (they are cut in `js/city/bridges.js`)
+- `plans.py who <x> <z>` lists the buildings round a point; `plans.py <id> <x> <z> ... [-t tolerance] [-s metres]` prints their outlines level by level, in decimetres from the middle, ready for `L.plans` in `js/city/landmarks/fidi.js` and `civic.js`
+- `ground.py <x> <z> <r> <n>` what the ground is made of round a point (road, sidewalk, lot, plaza, grass) and the outline of each piece
 
-Checks in the real game: `node tests/play.js tests/landmarks-check.js` (built, budget, walking over the Brooklyn Bridge) and `node tests/play.js tests/landmarks-drive.js` (a car over every bridge, the ramps round Grand Central).
+Checks in the real game: `node tests/play.js tests/landmarks-check.js` (built, budget, walking over the Brooklyn Bridge), `node tests/play.js tests/landmarks-solid.js` (walls you could walk through) and `node tests/play.js tests/landmarks-drive.js` (a car over every bridge, the ramps round Grand Central). `node tests/play.js tests/downtown-check.js`: Downtown's triangles, the walk through the Municipal Building's arch, up the courthouse steps and into Castle Clinton, and the memorial's parapet (`ONLY=arch,steps` does some of them).
+
+`ads.md` tells how the advertisements of Times Square are drawn. `beyond.py` makes the land beyond the map (`assets/landmarks/beyond.bin`): what to download stands at its top.
+
+# How to make a landmark, from the outline to the finished building
+
+The kit, line by line, stands at the top of `js/city/landmarks.js`. This is the order of work, an example, and the mistakes already made.
+
+1. **Which.** `python3 -B known.py chelsea A todo`. Use the id it prints. Where it says `check`, the place was found by a neighbour's house number: look first.
+2. **What stands there.** `python3 -B tile.py <x> <z> 40 6` lists the buildings: `c` is the point to cut at. A big one is often several (a tower, its wing, its mechanical floor): cut each. `sect.py <x> <z> 30 2 1.5` prints the outline at every height. Never draw an outline from memory. Heights in the City's data can be badly wrong for buildings newer than the survey (45 m for a tower of 268): compare with a published one.
+3. **Shell**, then look, then **detail**, then look again by day, at night and on Low.
+
+```js
+S('stud',  { bay: 4.6, fh: 6.6, w: 3.3, h: 5.2, sill: 0.8, n: 2, px: 3, py: 5, tex: 'brickbuff', wall: '#84675c', mu: '#4b3f35' });   // bays of 4.6 m, floors of 6.6
+S('studP', { kind: 0, tex: 'stucco', wall: '#c4b092' }, 'stud');                       // the same, but plain, for cornices
+L.add('west40_80', {                                                                   // the id from known.py, written out
+  x: 302, z: 419, near: 140, local: true, cut: [[298.3, 421.5, 2]],                    // cut: c from sect.py and 2 m round it
+  shell: function (k) {
+    var A = k.rect(287.4, 409.9, 317.6, 428);                                          // x0, z0, x1, z1
+    k.prism(A, 0, 7, 'studP', { plain: true }); k.prism(A, 7, 48.8, 'stud', { t: 1.6 });
+    k.cornice(A, 47.4, [[0, 0], [0.3, 0.2], [0.5, 0.8], [1.2, 1.2], [1.2, 1.7], [0, 2]], 'studP'); k.cap(A, 49, 'gravel');
+    k.solid(302.5, 419, 15.1, 9, 0, 48);                                               // middle and HALF its size. The cut took the old walls with it
+  },
+  detail: function (k) {                                                               // only within 140 m
+    k.at(302.5, 409.9, Math.PI); k.quad([-1.2, 0.05, 0.2], [1.2, 0.05, 0.2], [1.2, 3, 0.2], [-1.2, 3, 0.2], 'door'); k.at();
+  }
+});
+```
+
+- **`local: true`** for everything that isn't seen over the roofs from a kilometre away: it costs nothing while you are elsewhere. Its x and z must lie in the same square of 256 m as the building it cuts.
+- **Which way things face.** +z is downtown, +x is east. `k.at(x, z, yaw)`: 0 faces downtown, `Math.PI` uptown, `Math.PI / 2` east, `-Math.PI / 2` west. In the test cameras it is different: 0 looks uptown, 90 east.
+- **Landmarks added in a loop**: write `// made: id1 id2` in the file, or known.py doesn't count them.
+
+Look and measure (a server on the repo's root first: `python3 -m http.server 8971`):
+
+- `PAGE=landmarks.html node tests/shot.js "q=medium" /tmp/a_ "front:275,1.7,392,140,20"`: x, y, z, yaw, pitch. `&dark=1` is ten at night, `q=low` a slow laptop.
+- `node tests/play.js tests/landmarks-each.js`: builds and weighs every landmark, and fails when two styles share a name. In the page, `RP.Landmarks.weigh(RP.Landmarks.by.west40_80)` weighs one.
+- `node tests/play.js tests/landmarks-local.js`: they come and go. `tests/landmarks-check.js`: the budget.
+
+Mistakes already made:
+
+- **Two styles with one name.** Styles are shared by all files, and the later one repaints the earlier one's buildings: Rockefeller Center turned black granite this way. Begin yours with letters of your area (`chBrick`). The console warns.
+- **Too much colour.** The brick and tar scans come out far stronger than the hex you write. Pick a greyer, darker one and look.
+- **Windows gone.** `k.face` laid over a wall of the shell needs `deep` around -0.1 to -0.15, or the glass in its openings lies behind that wall.
+- **A picture that is all brick or all black**: the camera stands inside a house. Take a point in the street.
+- **k.solid counts in the world's metres**, whatever `k.at` says, and takes half sizes.
+- **Flat bands on a wall** must lie clear of it (0.1 to 0.3 m), or they flicker from afar or vanish on a curve.
+- **`k.box` with `plain: true`** unless you want windows in a pillar.
+- **Beauty in the wrong place.** The outline, the colour, the rhythm of the windows and the one odd thing decide whether a New Yorker knows it. The door handles don't.

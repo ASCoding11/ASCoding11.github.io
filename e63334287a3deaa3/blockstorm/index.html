@@ -6,6 +6,7 @@
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="blockstorm" data-name="Blockstorm" data-items="bs-outfit bs-hat bs-gun" data-locker="#kitOpen" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Blockstorm</title>
 <meta name="robots" content="index,follow">
@@ -196,10 +197,6 @@ h3{font-family:var(--f-display);font-size:11px;margin:0 0 10px;color:var(--mute)
 #podium div.p2{padding-bottom:24px}
 #podium b{display:block;font-family:var(--f-display);font-size:18px;color:var(--sun);margin-bottom:6px}
 #podium span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#loading{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:var(--night);font-family:var(--f-display);font-size:12px;color:var(--sun)}
-#loading .bar{width:220px;height:14px;border:3px solid #fff}
-#loading .bar i{display:block;height:100%;width:30%;background:var(--sun);animation:load 1s infinite alternate}
-@keyframes load{to{width:100%}}
 .invite{display:flex;gap:8px;margin:10px 0}
 .invite input{flex:1;min-width:0;background:#0b1024;border:3px solid var(--line);color:var(--sun);border-radius:6px;padding:8px 10px;font-family:var(--f-body);font-size:15px}
 .lobby-list{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:6px;text-align:left}
@@ -313,10 +310,25 @@ body.touch #death p{font-size:15px;text-align:center;padding:0 16px}
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body>
+<script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
+<script>
+LoadScreen.open({
+  game: 'blockstorm', name: 'Blockstorm', line: 'Sky tower brawl',
+  art: 'load.webp', spot: '76% 50%', spotUp: '80% 50%',
+  tiny: 'data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoYAA8APxF0sVCsJqSisAgBgCIJZAABHrf6VCL7k8EEvpEQAP76XYCqwLMF3pZCF7Bu6mrV+ppcQzVVIsh6f1fd1F/qsFS4fRI0wUKNBK3NfoylImUXCVgejgAAAA==',
+  kb: 440, say: 'Riding the lift up', steps: 1,
+  keys: [['W A S D', 'Move'], ['Mouse', 'Look and fire'], ['Shift', 'Aim'], ['Space', 'Jump'], ['F', 'Shove'], ['R', 'Reload']],
+  touch: [['Left stick', 'Move'], ['Right thumb', 'Look around'], ['Fire', 'Shoot'], ['Shove', 'Push them off the edge']],
+  tips: ['Near an edge, a shove beats any gun.', 'The storm core on the middle tower gives a full shield and more damage.', 'Everyone starts with the same guns. Kills unlock better ones.'],
+  css: '#ls{--ls-bg:#0b1024;--ls-ink:#f4f7ff;--ls-dim:#c3ccf0;--ls-hot:#ffd21f;--ls-track:rgba(244,247,255,.22);--ls-big:"Press Start 2P","Courier New",monospace;--ls-text:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;--ls-size:clamp(26px,4.4vw,62px);--ls-r:0;--ls-bar-r:0;--ls-key:#1d2550;--ls-key-ink:#fff;--ls-key-line:#4a5bb0;--ls-btn-ink:#0b1024}#ls .ls-bar{height:12px}#ls .ls-name{line-height:1.25;letter-spacing:-.02em;text-shadow:0 5px 0 rgba(0,0,0,.45)}' +
+    '#ls .ls-shade{background:radial-gradient(70% 85% at 100% 100%,rgba(11,16,36,.82),rgba(11,16,36,.5) 55%,rgba(11,16,36,0)),linear-gradient(90deg,rgba(11,16,36,.9),rgba(11,16,36,.55) 34%,rgba(11,16,36,0) 58%),linear-gradient(0deg,rgba(11,16,36,.92),rgba(11,16,36,0) 58%)}',
+  es: { 'Sky tower brawl': 'Pelea en las torres', 'Riding the lift up': 'Subiendo en el ascensor', 'Building the city': 'Construyendo la ciudad', 'Mouse': 'Ratón', 'Look and fire': 'Mirar y disparar', 'Aim': 'Apuntar', 'Space': 'Espacio', 'Move': 'Moverse', 'Jump': 'Saltar', 'Shove': 'Empujar', 'Reload': 'Recargar',
+    'Left stick': 'Palanca izquierda', 'Right thumb': 'Pulgar derecho', 'Look around': 'Mirar alrededor', 'Fire': 'Fuego', 'Shoot': 'Disparar', 'Push them off the edge': 'Tíralos por el borde',
+    'Near an edge, a shove beats any gun.': 'Cerca del borde, un empujón gana a cualquier arma.', 'The storm core on the middle tower gives a full shield and more damage.': 'El núcleo de la torre central da escudo completo y más daño.', 'Everyone starts with the same guns. Kills unlock better ones.': 'Todos empiezan con las mismas armas. Las bajas desbloquean mejores.' }
+});
+</script>
 
 <canvas id="game"></canvas>
-
-<div id="loading"><div>BUILDING THE CITY…</div><div class="bar"><i></i></div></div>
 
 <div id="hud" hidden>
   <!-- touch screens only: a move stick, drag anywhere else to look, and a button for each key -->
@@ -3567,6 +3579,7 @@ function renderSettings() {
 /* ================= boot ================= */
 async function boot() {
   try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); } catch (e) { }
+  LoadScreen.step('Building the city'); await LoadScreen.painted();   // on screen before the build holds the page
   HI = !touchUI && profile.settings.quality > 0;
   // a computer that had to drop to a blurry picture to keep up (../autores.js remembers) gets the plainer look from its next visit on,
   // which it can draw sharply. Choosing Graphics in Settings tries the full look again
@@ -3587,15 +3600,14 @@ async function boot() {
   // an invite (#bs-<code>, from the home page's invite link or party.js) fills in the room: press Play in room to join
   const inv = /^#bs-([a-z0-9-]{1,17})$/.exec(location.hash);
   if (inv) { invited = inv[1]; $('#room').value = inv[1]; }
-  $('#loading').remove();
   $('#menu').hidden = false; camera.fov = 70; camera.updateProjectionMatrix();
   showScreen('main'); updateBadge();
   addEventListener('pagehide', () => netLeave());
-  frame();
+  frame(); LoadScreen.done();
   kitSync(); if (CAPTAINS) CAPTAINS.onChange(kitSync);
   if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS, SPAWNS, CATALOG, CORE, FLAG_SPOTS, SKY, FIG, TEX, makeLook, makeGunModel, spawnChar, step, updateWeather, updateRain, updateViewmodel, buildViewmodels, applyTier, animChar, drawFace, gunThumb, vm: () => [vmScene, vmCam] };
 }
-boot().catch(e => { console.error(e); const l = $('#loading'); if (l) l.innerHTML = '<div>COULD NOT START: ' + esc(e.message) + '</div>'; });
+boot().catch(e => { console.error(e); LoadScreen.fail(); });
 
 </script>
 <script src="/analytics/tracker.js" data-site="blockstorm" defer></script>

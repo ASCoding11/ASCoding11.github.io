@@ -22,7 +22,7 @@ def desk(y, lufs=-18.5):
     return y
 def index(out, **new):
     ix = out + '/index.json'
-    with open(ix + '.lock', 'w') as l: fcntl.flock(l, fcntl.LOCK_EX); X = json.load(open(ix)); [X.setdefault(k, {}).update(v) if k == 'songs' else X.__setitem__(k, v) for k, v in new.items()]; json.dump(X, open(ix, 'w'), separators=(',', ':'))
+    with open('/tmp/sound-index.lock', 'w') as l: fcntl.flock(l, fcntl.LOCK_EX); X = json.load(open(ix)); [X.setdefault(k, {}).update(v) if k == 'songs' else X.__setitem__(k, v) for k, v in new.items()]; json.dump(X, open(ix, 'w'), separators=(',', ':'))
 def crc(p): return zlib.crc32(open(p, 'rb').read()) % 100000
 if __name__ == '__main__':
     out, what, names = sys.argv[1], sys.argv[2], sys.argv[3:]

@@ -131,28 +131,9 @@
     }
     return null;
   }
-  function out(u0, u1, y0, y1, dep, id) { q.u0 = u0; q.u1 = u1; q.y0 = y0; q.y1 = y1; q.dep = dep; q.key = w.t.k + '.' + w.b + '.' + w.si + '.' + Math.round(w.x0 + w.z0 * 3) + '.' + id; return q.u > u0 && q.u < u1 && q.y > y0 && q.y < y1 ? q : null; }
-  K.pane = function (x, y, z, dx, dy, dz) {
-    if (!wallAt(x, y, z)) return null; var F = RP.Fronts, s = w.st, L2 = w.L, u = L2 - w.off - w.s, seed = w.sd + w.si * 7, g = w.gh, into = Math.max(0.15, -(dx * w.nx + dz * w.nz)), al = -(dx * w.dx + dz * w.dz) / into, dn = dy / into, foot = !!(w.wf & 128), k, n, sw, sx, i, j, a, b;
-    function go(d) { q.u = u + al * d; q.y = y + dn * d; }
-    if (foot && y < g) {
-      if (w.bf & 1 && w.wf & 16) {     // a shop window, or the glass of its door
-        n = Math.max(1, Math.floor(L2 / 6.2 + 0.5)); sw = L2 / n; k = M.clamp(Math.floor(u / sw), 0, n - 1); var id = k * 13 + seed, r2 = F.h11(id + 2.3), r3 = F.h11(id + 6.1), pier = 0.32, sy0 = g - 0.22 - Math.min(0.95, g * 0.24), kick = 0.38 + 0.25 * r2, doorX = r3 > 0.3 && r3 < 0.6 ? sw * 0.5 : r3 < 0.5 ? pier + 0.7 : sw - pier - 0.7;
-        var H = RP.Clock ? RP.Clock.h : 12, da = F.h11(id + 8.8), off = 6.6 + 3 * da + (r2 >= 0.5 ? 3.2 : 0), on = 19.2 + 2.6 * (da * 7.3 % 1); if (H < off || H >= on) if (da < 0.94 && F.h11(id + 5.2) > 0.45) return 'metal';     // the shutter is down
-        go(0.22); sx = q.u - k * sw; if (Math.abs(sx - doorX) < 0.5 && q.y < 2.3) return out(k * sw + doorX - 0.4, k * sw + doorX + 0.4, 0.25, 2.2, 0.22, 'd' + k);
-        n = Math.max(1, Math.floor((sw - 2 * pier) / 1.9)); a = (sw - 2 * pier) / n; j = M.clamp(Math.floor((sx - pier) / a), 0, n - 1); return out(k * sw + pier + j * a + 0.05, k * sw + pier + (j + 1) * a - 0.05, kick, sy0 - 0.1, 0.22, 's' + k + '.' + j);
-      }
-      if (L2 < 2.4) return null; var base = s.base, B0 = s.bay; if (base === 4) return null; b = Math.min(s.edge, L2 * 0.12); var gb = base === 3 ? 3.1 : base === 2 ? 3.3 : (L2 - 2 * b) / Math.max(1, Math.floor((L2 - 2 * b) / B0 + 0.5));
-      n = Math.max(1, Math.floor((L2 - 0.8) / gb + 0.5)); sw = (L2 - 0.8) / n; k = M.clamp(Math.floor((u - 0.4) / sw), 0, n - 1); if (base === 0 && F.h11(k * 7 + seed) >= 0.6) return null; var dk = (w.wf & 12) || (w.wf & 3) === 1 ? Math.floor(n * (base === 1 ? (F.h11(seed + 1) < 0.5 ? 0.02 : 0.98) : 0.5)) : -9; if (k === dk && L2 > 3.5) return null;
-      var ow = base === 3 ? sw - 0.3 : base === 2 ? Math.min(2.1, sw - 0.9) : Math.min(1.05, sw - 0.6), oh = base === 3 ? g - 0.55 : base === 2 ? Math.min(3, g - 0.75) : 1.75, os = base === 3 ? 0.12 : base === 2 ? 0.55 : Math.max(0.9, g - oh - 0.7), dp = base === 3 ? 0.35 : 0.22, nx = base === 3 ? 2 : base === 2 ? 3 : 1, ny = base === 3 ? 1 : base === 2 ? 3 : 2; if (ow < 0.3) return null;
-      go(dp); a = q.u - (0.4 + (k + 0.5) * sw - ow / 2); b = q.y - os; if (a < 0 || a > ow || b < 0 || b > oh) return null; i = Math.min(nx - 1, Math.floor(a / ow * nx)); j = Math.min(ny - 1, Math.floor(b / oh * ny)); a = 0.4 + (k + 0.5) * sw - ow / 2; return out(a + i * ow / nx + 0.04, a + (i + 1) * ow / nx - 0.04, os + j * oh / ny + 0.04, os + (j + 1) * oh / ny - 0.04, dp, 'g' + k + '.' + i + '.' + j);
-    }
-    // the windows above
-    if (!s.type || s.type === 7 || L2 < 2.3) return null; var edge = Math.min(s.edge, L2 * 0.12), nb2 = Math.max(1, Math.floor((L2 - 2 * edge) / s.bay + 0.5)), bw = (L2 - 2 * edge) / nb2, bi = M.clamp(Math.floor((u - edge) / bw), 0, nb2 - 1), fh = w.fh, fit = (w.H - g) / Math.max(1, Math.floor((w.H - g) / fh + 0.5)); if (fit > fh * 0.85 && fit < fh * 1.18) fh = fit;
-    var fl = Math.floor((y - g) / fh), corH = s.cor > 0 && w.wf & 64 ? s.ch : 0, room = w.H - corH * 0.7 - (g + fl * fh), wide = s.type === 5 || s.type === 4, ww = Math.min(s.w * Math.min(bw / s.bay, 1.25), bw - (wide ? 0 : 0.34)), wh = Math.min(s.h, fh - s.sill - 0.25); if (room < s.sill + wh + 0.1) { wh = room - s.sill - 0.1; if (wh < 0.85) return null; }
-    if ((w.wf & 3) === 0 && !wide && w.si !== 23 && F.h11(w.id + seed) < 0.8) return null;     // (a wall at the back: half of them have none)
-    go(s.dep); a = q.u - (edge + (bi + 0.5) * bw - ww / 2); b = q.y - g - fl * fh - s.sill; if (a < 0 || a > ww || b < 0 || b > wh) return null; var cx = Math.max(1, s.px), cy = Math.max(1, s.py); i = Math.min(cx - 1, Math.floor(a / ww * cx)); j = Math.min(cy - 1, Math.floor(b / wh * cy)); a = edge + (bi + 0.5) * bw - ww / 2; b = g + fl * fh + s.sill;
-    return out(a + i * ww / cx + 0.05, a + (i + 1) * ww / cx - 0.05, b + j * wh / cy + 0.05, b + (j + 1) * wh / cy - 0.05, s.dep, 'w' + bi + '.' + fl + '.' + i + '.' + j);
+  K.pane = function (x, y, z, dx, dy, dz) {     // (where the panes are: RP.Facade.pane)
+    if (!wallAt(x, y, z)) return null; var into = Math.max(0.15, -(dx * w.nx + dz * w.nz)), p = RP.Facade.pane(w, w.L - w.off - w.s, y, -(dx * w.dx + dz * w.dz) / into, dy / into, q);
+    if (p && p !== 'metal') p.key = w.t.k + '.' + w.b + '.' + w.si + '.' + Math.round(w.x0 + w.z0 * 3) + '.' + p.id; return p;
   };
   function ptOf(u, y, dep, v) { var s = w.L - w.off - u; return v.set(w.x0 + w.dx * s - w.nx * dep, y, w.z0 + w.dz * s - w.nz * dep); }
   function onPane(p, heavy, dx, dy, dz) {

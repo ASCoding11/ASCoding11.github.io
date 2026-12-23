@@ -48,14 +48,11 @@ function half(v) {
 // A run is a line of walls that carry straight on (a facade cut up by its neighbours' heights): windows are spaced over
 // the whole run, so they line up.
 // (a building that a hand-made one stands in for, D.cut, keeps its place in the list but gets no walls and no roof. A cut is one
-// building, { x, z: its tile from this one, b: its number }, or every building whose middle is in a circle, { x, z, r }, from this tile's middle)
+// building, { x, z: its tile from this one, b: its number }, or every building whose middle (bX, its footprint's) is in a circle, { x, z, r }, from this tile's middle)
 function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return true; } return false; }
 function skipped(t, D) {
-  var S = null, at = 0, b, i; if (!D.cut || !D.cut.length) return null;
-  for (b = 0; b < t.n_bI; b++) {
-    var n = t.bC[b * 2], x = 0, z = 0; for (i = at; i < at + n; i++) { x += t.wX[i * 4]; z += t.wX[i * 4 + 1]; } at += n; if (!n) continue;
-    if (gone(D, 0, 0, b, x / n * Q, z / n * Q)) (S = S || {})[b] = 1;
-  }
+  var S = null, b; if (!D.cut || !D.cut.length) return null;
+  for (b = 0; b < t.n_bI; b++) if (gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q)) (S = S || {})[b] = 1;
   return S;
 }
 function walls(t, D) {
@@ -90,7 +87,8 @@ function walls(t, D) {
   return buf;
 }
 
-// ------------------------------------------------------------------ roofs, undersides: 12 bytes a corner: i16x4 x y z (code), u8x4 kind tint seed facing
+// ------------------------------------------------------------------ roofs, undersides: 12 bytes a corner: i16x4 x y z (code), u8x4 colour (the root of twice the albedo), then 1 it
+// looks up + 2 its places are in 1/32 m + 4 * its kind: 0 felt, 1 white or silver paint, 2 tiles or a deck, 3 gravel, 4 planted
 function roofs(t, D) {
   var nv = 0, ni = 0, i, j, b;
   for (i = 0; i < t.n_rC; i++) { nv += t.rC[i * 2]; ni += t.rC[i * 2 + 1]; }
@@ -102,14 +100,14 @@ function roofs(t, D) {
     if (D.skip && D.skip[b]) m = 0;   // (its corners stay, unused)
     for (j = 0; j < m; j += 3) { X[x++] = v + t.rI[ri + j]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 1 : 2)]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 2 : 1)]; }
     m = t.rC[r * 2 + 1];
-    for (j = 0; j < n; j++, v++) { I[v * 6] = t.rX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.rX[(rv + j) * 2 + 1]; B[v * 12 + 8] = t.bI[b * 8 + 7]; B[v * 12 + 9] = t.bI[b * 8 + 1]; B[v * 12 + 10] = t.bI[b * 8 + 2]; B[v * 12 + 11] = D.far ? 3 : 1; }
+    for (j = 0; j < n; j++, v++) { I[v * 6] = t.rX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.rX[(rv + j) * 2 + 1]; B[v * 12 + 8] = t.rK[r * 4 + 1]; B[v * 12 + 9] = t.rK[r * 4 + 2]; B[v * 12 + 10] = t.rK[r * 4 + 3]; B[v * 12 + 11] = (D.far ? 3 : 1) + 4 * t.rK[r * 4]; }
     rv += n; ri += m;
   }
   rv = ri = 0;
   for (i = 0; i < t.n_sC; i++) {
     n = t.sC[i * 2]; m = t.sC[i * 2 + 1]; y = t.sY[i] >> 1; cr = area(t.sX, rv, t.sI[ri], t.sI[ri + 1], t.sI[ri + 2]);
     for (j = 0; j < m; j += 3) { X[x++] = v + t.sI[ri + j]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 2 : 1)]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 1 : 2)]; }
-    for (j = 0; j < n; j++, v++) { I[v * 6] = t.sX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.sX[(rv + j) * 2 + 1]; B[v * 12 + 8] = 9; B[v * 12 + 11] = 0; }
+    for (j = 0; j < n; j++, v++) { I[v * 6] = t.sX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.sX[(rv + j) * 2 + 1]; B[v * 12 + 8] = 177; B[v * 12 + 9] = 175; B[v * 12 + 10] = 171; B[v * 12 + 11] = 0; }
     rv += n; ri += m;
   }
   return { v: buf, i: x < X.length ? X.slice(0, x) : X, n: nv };

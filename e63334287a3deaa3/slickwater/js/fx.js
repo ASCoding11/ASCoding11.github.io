@@ -71,7 +71,7 @@
     var now = RP.G.time || 0, dx = x - _sl.x, dy = y - _sl.y, dz = z - _sl.z;
     if (Math.abs(now - _sl.t) < 0.25 && dx * dx + dy * dy + dz * dz < 1) return _sl.v;
     var D = R.sunDir; _sl.x = x; _sl.y = y; _sl.z = z; _sl.t = now;
-    return (_sl.v = RP.W.ray(x + D.x * 0.25, y + D.y * 0.25 + 0.1, z + D.z * 0.25, D.x, D.y, D.z, 160, { noWater: true }) ? 0.06 : 1);
+    return (_sl.v = RP.W.ray(x + D.x * 0.25, y + D.y * 0.25 + 0.1, z + D.z * 0.25, D.x, D.y, D.z, 160, SUNRAY) ? 0.06 : 1);
   }
   function makePool(n, additive) {
     var g = new T.InstancedBufferGeometry();
@@ -236,7 +236,7 @@
     for (var i = 0; i < 9 * R.q.particles; i++) emit(F.add, { x: x, y: y, z: z, vx: nx * rnd(0.5, 3) + rnd(-1, 1), vy: rnd(-0.5, 2.5), vz: nz * rnd(0.5, 3) + rnd(-1, 1), max: rnd(0.5, 1.1), size0: rnd(0.012, 0.024), size1: 0.008, r: 1.2, g: 1.4, b: 1.5, a0: 0.9, a1: 0.4, grav: 9.8, spin: rnd(-12, 12), floor: RP.W.terrainH(x, z), tile: 3 });
   };
   // the surface reaction to a bullet: by material
-  var _at = new T.Vector3();
+  var _at = new T.Vector3(), SUNRAY = { noWater: true, res: {} };   // (its own result: the bullet's is still being read, and lost what it had hit)
   F.impact = function (h, dx, dy, dz, opts) {
     var x = h.x, y = h.y, z = h.z, nx = h.nx || 0, ny = h.ny || 1, nz = h.nz || 0, mat = h.mat || 'stone';
     var heavy = opts && opts.heavy ? 1.6 : 1, dn = dx * nx + dy * ny + dz * nz;

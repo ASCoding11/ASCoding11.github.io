@@ -1,0 +1,10 @@
+// Pause, Settings and Controls: nothing cut off, every button reachable, pictures of each.   OUT=/tmp/s_ node tests/play.js tests/screens/sheets.js
+const is = (n, ok, x) => log((ok ? 'ok   ' : 'BAD  ') + n + (x == null ? '' : '  ' + JSON.stringify(x)));
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); __RP__.sim(10); RP.Game.pause(true); });
+for (const [n, b] of [['pause', null], ['settings', 'pSettings'], ['controls', 'pControls']]) {
+  await ev(b => { RP.Game.pause(true); if (b) { const q = document.getElementById(b); if (q) q.click(); } }, b); await p.waitForTimeout(400); await shot(n);
+  const r = await ev(() => { const s = [...document.querySelectorAll('.screen')].find(e => !e.hidden), out = [], L = [...s.querySelectorAll('button,input,select')].filter(e => e.offsetParent); let small = 0; L.forEach(e => { e.scrollIntoView({ block: 'nearest' }); const q = e.getBoundingClientRect(); if (q.left < -1 || q.right > innerWidth + 1 || q.top < -1 || q.bottom > innerHeight + 1) out.push(e.id || e.textContent.trim().slice(0, 20)); if (document.body.classList.contains('touch') && q.height < 40 && e.type !== 'checkbox' && e.type !== 'range') small++; }); const lists = [...s.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY)).map(e => [e.id || e.className, e.clientHeight, e.scrollHeight]); return { id: s.id, n: L.length, out, small, lists, wide: document.documentElement.scrollWidth > innerWidth }; });
+  is(n + ': every button can be reached', !r.out.length && !r.wide, r);
+  is(n + ': a list that goes on says so', await ev(async () => { const s = [...document.querySelectorAll('.screen')].find(e => !e.hidden), b = s.querySelector('.body'); if (!b) return true; const w = () => new Promise(r => setTimeout(r, 150)); b.scrollTop = 0; await w(); const long = b.scrollHeight > b.clientHeight + 6, a = b.classList.contains('more') === long; b.scrollTop = 9999; await w(); const z = !b.classList.contains('more'); b.scrollTop = 0; return a && z; }));
+  is(n + ': big enough for a thumb', !r.small, r.small);
+}

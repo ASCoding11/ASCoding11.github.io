@@ -59,9 +59,9 @@
   }
   /* where to go when nobody is in sight: where he last saw one, or towards the nearest of the others (not straight to him: a little to one side) */
   let searched = false; function plan(b, L) {
-    if (searched) return; searched = true; let x, z; if (MO.time - b.seenT < 6) { x = b.seenX; z = b.seenZ; b.seenT = -99; } else { let m = null, bd = 1e9; for (const q of L) if (q.up && q.tm !== b.tm) { const d = Math.hypot(q.x - b.x, q.z - b.z) * (0.8 + R() * 0.5); if (d < bd) { bd = d; m = q; } }
+    if (searched) return; searched = true; let x, z; const H = MP.hold && MP.hold.on() ? MP.hold : null, g = H && (MO.time - b.seenT > 6 || R() < 0.65) ? H.goal(b, B.list) : null; if (g) { x = g.x; z = g.z; } else if (MO.time - b.seenT < 6) { x = b.seenX; z = b.seenZ; b.seenT = -99; } else { let m = null, bd = 1e9; for (const q of L) if (q.up && q.tm !== b.tm) { const d = Math.hypot(q.x - b.x, q.z - b.z) * (0.8 + R() * 0.5); if (d < bd) { bd = d; m = q; } }
       const e = m || { x: 0, z: 0 }, w = Math.min(16, bd * 0.35 || 16); x = e.x + (R() - 0.5) * 2 * w; z = e.z + (R() - 0.5) * 2 * w; }
-    b.path = MO.phys.path(b.x, b.z, clamp(x, -70, 70), clamp(z, -74, 74)) || null; b.pathT = 5 + R() * 3; b.stuck = 0;
+    b.path = MO.phys.path(b.x, b.z, clamp(x, -70, 70), clamp(z, -74, 74)) || null; b.pathT = g ? 3 + R() * 3 : 5 + R() * 3; b.stuck = 0;
   }
   function step(b, dx, dz, v, dt) {      // one step, along a wall if it must
     const l = Math.hypot(dx, dz); if (l < 1e-4) return false; const W = MO.phys.walkable, m = v * dt / l, x = b.x + dx * m, z = b.z + dz * m;

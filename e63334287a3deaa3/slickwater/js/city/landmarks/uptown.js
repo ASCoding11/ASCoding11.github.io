@@ -34,7 +34,7 @@
   });
 
   // ------------------------------------------------------------------ Columbus Circle: the column (1892)
-  L.add('columbus', {
+  L.add('columbus', { local: true,
     x: -278, z: -1138, near: 200,
     shell: function (k) {
       k.at(-278, -1138, 0); k.flood = ['#fff2da', 0.6, 0.5, 0, 24]; k.lathe(0, 0, [[9, 0.1], [9, 0.55], [7.6, 0.55], [7.6, 1], [6.2, 1], [6.2, 1.45], [0, 1.45]], 8, 'granite', { flat: true }); k.box(0, 0, 4.4, 4.4, 1.4, 6.2, 'marbleP'); k.cornice([-2.2, -2.2, 2.2, -2.2, 2.2, 2.2, -2.2, 2.2], 5.6, [[0, 0], [0.35, 0.2], [0.35, 0.6], [0, 0.7]], 'marbleP');
@@ -45,7 +45,7 @@
 
   // ------------------------------------------------------------------ the Guggenheim (1959)
   S('gugg', { kind: 0, tex: 'stucco', wall: '#d3cec2', rough: 0.75, grit: 0.5 }); S('guggGap', { kind: 1, bay: 1.6, fh: 1.4, w: 1.5, h: 1.3, sill: 0.04, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.05, wall: '#6b675e', mu: '#8a867c', bl: 0, lit: 5, e: 0, tex: 'stucco', grit: 0.2 }); S('guggTower', { kind: 1, bay: 2.9, fh: 3.9, w: 1.5, h: 1.5, sill: 1.2, n: 1, dep: 0.25, px: 2, py: 1, tex: 'stone', wall: '#c4bba8', mu: '#6a665d', jw: 1.45, jh: 1.95, bl: 0.5 });
-  L.add('guggenheim', {
+  L.add('guggenheim', { local: true,
     x: 614, z: -3525, near: 200, cut: [[612.8, -3524.3, 3]],
     shell: function (k) {
       k.flood = ['#fff4e2', 0.35, 0.5, 0, 32]; k.prism([619.8, -3560.8, 636.1, -3560.8, 636.1, -3511.2, 626, -3511.2, 626, -3530.6, 619.8, -3530.6], 0, 47.6, 'guggTower', { top: 'gravel', t: 1.4, b: 1.2 });
@@ -93,7 +93,7 @@
 
   // ------------------------------------------------------------------ Madison Square Garden (1968)
   S('drum', { kind: 2, bay: 4.35, fh: 40, h: 0.01, w: 1, mw: 0.45, tex: 'concrete', wall: '#a99f90', sp: '#a99f90', mu: '#6f675c', rough: 0.85, e: 0 }); S('drumP', { kind: 0 }, 'drum'); S('drumGlass', { kind: 1, bay: 3, fh: 6, w: 2.8, h: 5.4, sill: 0.2, n: 1, px: 1, py: 2, fr: 0.08, dep: 0.1, wall: '#3a3835', mu: '#3a3835', bl: 0, lit: 5, e: 0, tex: 'stucco' });
-  L.add('garden', {
+  L.add('garden', { local: true,
     x: -184, z: 1041, near: 200, high: 40, cut: [[-182.6, 1040.2, 3]],
     shell: function (k) {
       k.prism([-258.5, 1000, -240, 982, -130, 982, -112, 1000, -83.4, 1000, -83.4, 1090, -258.5, 1100], 0, 7.4, 'drumGlass', { fl: 1, t: 1 }); k.cap([-258.5, 1000, -240, 982, -130, 982, -112, 1000, -83.4, 1000, -83.4, 1090, -258.5, 1100], 7.4, 'gravel');

@@ -79,7 +79,7 @@
 
       { id: 'end', text: '',
         enter: function (mm) {
-          K.fade(function () { if (mm.cars.patrol) K.halt(mm.cars.patrol); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); var c = K.curb('garage'); K.car(mm, 'duchess', 'coupe', c, '#2f5a45'); K.face(K.person(mm, 'mara', K.spot('garage.duchess', 'garage', 1.8, 5))); });
+          K.room('garage', function () { if (mm.cars.patrol) K.halt(mm.cars.patrol); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); var c = K.curb('garage'); K.car(mm, 'duchess', 'coupe', c, '#2f5a45'); K.face(K.person(mm, 'mara', K.spot('garage.duchess', 'garage', 1.8, 5))); });
           K.say(mm, 'end', { do: { torch: function () { RP.emit('torch', 'duchess.clock'); } }, then: function () { mm.over = true; T.save('notebook'); if (!mm.lies) T.save('marlowtrue'); if (mm.hat) T.save('hat'); } });
         },
         check: function (mm) { return mm.over; } }

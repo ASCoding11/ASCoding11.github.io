@@ -1,0 +1,12 @@
+// Who walks and what drives, district by district and hour by hour (node tests/play.js tests/districts-check.js). SHOTS=1 for a picture of each
+const V = [['midtown', 20, 40, 8.5, 3], ['midtown', 20, 40, 14, 7], ['midtown', 20, 40, 3, 3], ['finance', 880, 5700, 8.5, 3], ['finance', 880, 5700, 11, 7], ['village', -100, 3070, 21, 5], ['china', 1250, 4350, 12, 3], ['uptown', 980, -1700, 7, 3]], W = {};
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Events.off = true; for (let i = 0; i < 90 && RP.Chars.KINDS.guest.length < 20; i++) { __RP__.sim(6); await new Promise(r => setTimeout(r, 150)); } });
+for (const [k, x, z, h, day] of V) {
+  const o = await ev(async ([x, z, h, day]) => { RP.Clock.day = day; RP.Clock.set(h); RP.Clock.day = day; const e = RP.Roads.near(x, z, 110).map(o => o.e).filter(e => e.kind === 'street' && e.ok && e.L > 60)[0], a = RP.Roads.at(e, 20, e.wr + 1.6); await __RP__.go(a.x, a.z, a.yaw); __RP__.sim(2); RP.sys.get('traffic').clear(); RP.sys.get('crowd').clear(); RP.sys.get('traffic').start(); RP.sys.get('crowd').start(); __RP__.sim(60);
+    const c = { suit: 0, work: 0, med: 0, sport: 0 }, act = { mate: 0, stand: 0 }, w = {}; let n = 0, sp = 0, m1 = 0; for (const m of RP.Peds.list) { n++; const t = m.h && RP.Peds.WEAR[m.h.body]; if (t) c[t]++; if (m.state === 'mate') act.mate++; if (m.state === 'act') act.stand++; if (m.state === 'go') { sp += m.top; m1++; } } for (const c of RP.Traffic.cars) w[c.kind || (c.v && c.v.kind)] = (w[c.kind || (c.v && c.v.kind)] || 0) + 1;
+    return { at: RP.Traffic.district(a.x, a.z), people: n, want: RP.Peds.want(), ...c, ...act, pace: +(sp / m1).toFixed(2), cars: RP.Traffic.cars.length, w }; }, [x, z, h, day]);
+  const id = k + h + (day % 7 ? '' : 'sun'); W[id] = o; log(id, JSON.stringify(o)); if (process.env.SHOTS) await shot('d_' + id);
+}
+ok('midtown: 3 in the morning hardly anybody', W.midtown3.people < W['midtown8.5'].people * 0.3);
+ok('Wall Street: suits on a working morning', W['finance8.5'].suit / W['finance8.5'].people > 0.3); ok('Wall Street: quiet on Sunday', W.finance11sun.people < W['finance8.5'].people * 0.6);
+ok('faster in the rush than on Sunday', W['midtown8.5'].pace > W.midtown14sun.pace * 1.08); ok('the Village in the evening: many in twos', W.village21.mate / W.village21.people > 0.12); ok('all the right district', V.every(v => W[v[0] + v[3] + (v[4] % 7 ? '' : 'sun')].at === v[0]));

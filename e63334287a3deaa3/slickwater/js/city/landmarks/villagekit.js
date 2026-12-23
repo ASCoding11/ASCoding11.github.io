@@ -1,0 +1,197 @@
+/*
+ * The pieces the Villages, SoHo and the Lower East Side are made of (RP.Villages, `V`), on top of the kit in landmarks.js.
+ *
+ * A front is worked on in its own frame: V.front(k, a, b) puts x = 0 at its left end as you stand before it, +x to the right, +z toward you,
+ * and gives back its length. a and b are [x, z] on the ground. Everything below is measured in that frame.
+ *
+ *   V.body(k, P, H, o)      a building's plain part: every side of the outline but the fronts (o.fronts: numbers of the sides, in L.wound order),
+ *                           its flat roof, a parapet and what stands on the roof (o.top: [x, z, w, d, height, yaw])
+ *   V.iron(k, o, near)      a whole cast-iron front (see there): call it from shell (near false) and from detail (near true)
+ *   V.run(k, x0, x1, y, profile, style)   a moulding along the front, closed at its ends · V.slab(k, x0, x1, y0, y1, z1, style) a flat piece standing out to z1
+ *   V.half(k, x, r, y0, y1, style, o)     a column standing half out of the wall · V.ring(k, x, y, w, t, d, style) the moulding round an arch
+ *   V.escape(k, x, w, ys, o)              fire stairs: ys are the landings' heights from the bottom up
+ *   V.stoop(k, x, w, h, o)                a brownstone's front steps with railings · V.rails(k, x0, x1, z, y, h) an iron fence
+ *   V.awning(k, x0, x1, y, d, style)      an awning · V.canopy, V.banner, V.lantern
+ *   V.text(k, words, x, y, h, z, style, o)   letters out of flat strokes (o.neon: a radius, glowing tubes; o.up: one under the other; o.w: weight)
+ *   V.disc(k, x, y, r, z, style) · V.clock(k, x, y, r, z)
+ */
+(function () {
+  'use strict';
+  var L = RP.Landmarks, S = L.style, PI = Math.PI, V = RP.Villages = {};
+
+  // ------------------------------------------------------------------ materials they share
+  S('vBrick', { kind: 0, tex: 'brick', wall: '#7d584d', rough: 0.9 }); S('vBrickD', { wall: '#634842' }, 'vBrick'); S('vBrickT', { tex: 'brickbuff', wall: '#a98f6c' }, 'vBrick'); S('vParty', { tex: 'brickold', wall: '#7d5a48' }, 'vBrick');
+  S('vRear', { kind: 1, bay: 3, fh: 3.8, w: 1.2, h: 2.1, sill: 0.8, py: 2, dep: 0.15, tex: 'brickold', wall: '#7d5a48', mu: '#5b5a55', bl: 0.5 });
+  S('vBrown', { kind: 0, tex: 'stone', wall: '#6d564c', rough: 0.85 }); S('vLime', { kind: 0, tex: 'stone', wall: '#c4b9a3', rough: 0.8 }); S('vWhite', { kind: 0, tex: 'stucco', wall: '#d9d6cd', rough: 0.6, grit: 0.4 }); S('vCream', { wall: '#d3c8b0' }, 'vWhite');
+  S('vBlack', { kind: 0, tex: 'stucco', wall: '#1d1f20', rough: 0.45, grit: 0.3, metal: 0.1 }); S('vIron', { wall: '#2a2c2c' }, 'vBlack'); S('vGreen', { wall: '#22402f' }, 'vBlack'); S('vRed', { wall: '#8f2018', rough: 0.7 }, 'vBlack'); S('vSteel', { wall: '#9aa0a2', metal: 0.7, rough: 0.35 }, 'vBlack');
+  S('vGold', { kind: 0, tex: 'stucco', wall: '#c8962f', metal: 0.75, rough: 0.32, grit: 0.2 }); S('vCopper', { kind: 0, tex: 'stucco', wall: '#6d9482', rough: 0.7, grit: 0.7 }); S('vSlate', { kind: 0, tex: 'tar', wall: '#4d5257', rough: 0.75, jw: 0.5, jh: 0.28 }); S('vTar', { kind: 0, tex: 'tar', wall: '#4a4845', rough: 0.95 }); S('vWood', { kind: 0, tex: 'planks', wall: '#6b4a30', rough: 0.7 });
+  S('vDoor', { kind: 1, bay: 1.1, fh: 2.5, w: 0.98, h: 2.4, sill: 0.02, px: 1, py: 1, fr: 0.13, dep: 0.06, wall: '#2b2320', mu: '#33261d', tex: 'stucco', grit: 0.3, bl: 0, lit: 2.2, e: 0 }); S('vPane', { kind: 1, bay: 2, fh: 3, w: 1.96, h: 2.96, sill: 0.02, px: 1, py: 1, fr: 0.05, dep: 0.05, wall: '#26282a', mu: '#2c2e30', tex: 'stucco', grit: 0.2, bl: 0, lit: 3, e: 0 });
+  S('vSash', { bay: 1, fh: 2, w: 0.98, h: 1.96, py: 2, fr: 0.05, wall: '#d8d6ce', mu: '#d8d6ce', bl: 0.45, lit: 0.9 }, 'vPane'); S('vSashK', { mu: '#24282a', wall: '#24282a' }, 'vSash'); S('vFace', { kind: 4, tex: 'stucco', wall: '#fff4d8', sp: '#e9e4d3', glow: 0.9, grit: 0 });
+  function neon(n, c, day) { S('neon' + n, { kind: 4, tex: 'stucco', wall: c, sp: day || c, glow: 2.6, grit: 0, rough: 0.4 }); }
+  neon('Red', '#ff3a22', '#d8482f'); neon('Pink', '#ff4f9a', '#d9688f'); neon('Blue', '#4aa0ff', '#7fa6cf'); neon('Green', '#46ff8a', '#79b88f'); neon('White', '#fff1d6', '#e8e2d3'); neon('Yellow', '#ffc53a', '#d9b34c'); neon('Warm', '#ffc98a', '#cfc3ab');
+
+  // ------------------------------------------------------------------ a front's frame
+  V.front = function (k, a, b) { var dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz); k.at(a[0], a[1], Math.atan2(-dz, dx)); return l; };
+  // side i of an outline wound the kit's way, as a front: [left, right] seen from outside
+  V.side = function (P, i) { P = L.wound(P); var n = P.length / 2, j = (i + 1) % n; return [[P[j * 2], P[j * 2 + 1]], [P[i * 2], P[i * 2 + 1]]]; };
+  // which side of an outline faces a point best
+  V.facing = function (P, x, z) { P = L.wound(P); var n = P.length / 2, best = 0, bd = 1e9; for (var i = 0; i < n; i++) { var j = (i + 1) % n, dx = P[j * 2] - P[i * 2], dz = P[j * 2 + 1] - P[i * 2 + 1], l = Math.hypot(dx, dz); if (l < 2.5) continue; var t = Math.max(0, Math.min(1, ((x - P[i * 2]) * dx + (z - P[i * 2 + 1]) * dz) / l / l)), d = Math.hypot(P[i * 2] + dx * t - x, P[i * 2 + 1] + dz * t - z); if (((x - P[i * 2]) * dz - (z - P[i * 2 + 1]) * dx) < 0) d += 50; if (d < bd) { bd = d; best = i; } } return best; };
+
+  V.body = function (k, P, H, o) {
+    o = o || {}; P = L.wound(P); var n = P.length / 2, i, f = o.fronts || [];
+    for (i = 0; i < n; i++) { if (f.indexOf(i) >= 0) continue; var j = (i + 1) % n, back = (o.rear || []).indexOf(i) >= 0; k.wall(P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1], 0, H, back ? o.rearS || 'vRear' : o.s || 'vParty', back ? { b: 4 } : null); }
+    k.cap(P, H, o.roof || 'vTar'); if (o.par !== 0) k.parapet(P, H, o.par || 0.7, o.s || 'vParty', 0.3); (o.top || []).forEach(function (t) { k.box(t[0], t[1], t[2], t[3], H, H + t[4], t[6] || o.s || 'vParty', { yaw: t[5] || 0, plain: true, top: 'vTar' }); }); return P;
+  };
+
+  // ------------------------------------------------------------------ small pieces, in the front's frame
+  V.slab = function (k, x0, x1, y0, y1, z1, s, o) {   // from the wall (or o.z0) out to z1: its face, its two ends, its top and (o.under) its underside
+    o = o || {}; var z0 = o.z0 || 0, p = { plain: true }; k.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], s, o.win ? { u: 0 } : p);
+    if (!o.noEnds) { k.quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], s, p); k.quad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], s, p); }
+    if (o.top !== false) k.quad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], s, p); if (o.under) k.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], s, p); return k;
+  };
+  V.run = function (k, x0, x1, y, prof, s) {
+    k.cornice([x1, 0, x0, 0], y, prof, s, { open: true }); var n = prof.length, A = [[0, prof[0][1]]].concat(prof, [[0, prof[n - 1][1]]]).filter(function (p, i, q) { return !i || Math.hypot(p[0] - q[i - 1][0], p[1] - q[i - 1][1]) > 1e-3; });
+    if (A.length > 2) [[x0, -1], [x1, 1]].forEach(function (e) { k.poly(A.map(function (p) { return [e[0], y + p[1], p[0]]; }), s, { n: [e[1], 0, 0] }); }); return k;
+  };
+  // the height of a cornice h from its foot, standing out by d: a frieze, a bed moulding, a corona, a gutter
+  V.crown = function (h, d) { return [[0.05, 0], [0.05, h * 0.42], [d * 0.22, h * 0.52], [d * 0.24, h * 0.62], [d * 0.8, h * 0.66], [d * 0.84, h * 0.82], [d, h * 0.94], [d, h], [0, h]]; };
+  V.belt = function (h, d) { return [[0, 0], [d * 0.35, h * 0.1], [d * 0.4, h * 0.45], [d, h * 0.6], [d, h], [0, h]]; };
+  V.half = function (k, x, r, y0, y1, s, o) {
+    o = o || {}; var c = o.cap || r * 2, b = o.foot == null ? r * 1.1 : o.foot, n = o.n || 4, z = o.z || 0, t = r * 0.86, a = PI / 2; if (o.whole) a = PI;
+    var P = b ? [[r * 1.35, y0], [r * 1.35, y0 + b * 0.55], [r, y0 + b], [t, y1 - c]] : [[r, y0], [t, y1 - c]];
+    if (o.lite) { k.lathe(x, z, [[r * 1.35, y0], [r, y0 + b], [t, y1 - c], [t * 1.6, y1 - c * 0.12]], n, s, { a0: -a, a1: a }); V.slab(k, x - t * 1.75, x + t * 1.75, y1 - c * 0.16, y1, z + t * 1.75, s, { under: true, top: false }); return k; }
+    k.lathe(x, z, P.concat(o.cor ? [[t * 1.12, y1 - c * 0.96], [t * 1.3, y1 - c * 0.55], [t * 1.15, y1 - c * 0.5], [t * 1.65, y1 - c * 0.12]] : [[t * 1.25, y1 - c * 0.45], [t * 1.35, y1 - c * 0.25]]), o.whole ? n * 2 : n, s, { a0: -a, a1: a });
+    V.slab(k, x - t * 1.75, x + t * 1.75, y1 - c * 0.16, y1, z + t * 1.75, s, { under: true, top: false, z0: o.whole ? z - t * 1.75 : 0 }); return k;
+  };
+  V.ring = function (k, x, y, w, t, d, s, o) {   // round the arch whose opening is w wide and springs at y
+    o = o || {}; var n = o.n || 8, i, r = w / 2, rise = (o.rise == null ? r : o.rise) / r, p = function (a, q) { return [x - Math.cos(a) * q, y + Math.sin(a) * q * (q > r ? (rise * r + t) / (r + t) : rise)]; };
+    for (i = 0; i < n; i++) { var a = PI * i / n, b = PI * (i + 1) / n, A = p(a, r), B = p(b, r), C = p(b, r + t), D = p(a, r + t), m = (a + b) / 2, z0 = o.z0 || 0; k.quad([A[0], A[1], d], [B[0], B[1], d], [C[0], C[1], d], [D[0], D[1], d], s, { n: [0, 0, 1], plain: true }); k.quad([C[0], C[1], z0], [D[0], D[1], z0], [D[0], D[1], d], [C[0], C[1], d], s, { n: [-Math.cos(m), Math.sin(m), 0], plain: true }); if (o.inner !== false) { k.quad([A[0], A[1], z0], [B[0], B[1], z0], [B[0], B[1], d], [A[0], A[1], d], s, { n: [Math.cos(m), -Math.sin(m), 0], plain: true }); } }
+    if (o.key) V.slab(k, x - t * 0.7, x + t * 0.7, y + rise * r - t * 0.3, y + rise * r + t * 1.5, d + 0.06, s, { under: true }); return k;
+  };
+  function flip(k) { var X = k.X, n = X.length; for (var i = n - 6; i < n; i += 3) { var t = X[i + 1]; X[i + 1] = X[i + 2]; X[i + 2] = t; } }   // the last four corners went round the other way
+  V.flip = flip;
+  V.disc = function (k, x, y, r, z, s, n) { var P = [], i; n = n || 20; for (i = 0; i < n; i++) P.push([x + Math.cos(i * 2 * PI / n) * r, y + Math.sin(i * 2 * PI / n) * r, z]); k.poly(P, s, { n: [0, 0, 1] }); return k; };
+  V.stroke = function (k, x0, y0, x1, y1, w, z, s) { var dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1, a = -dy / l * w / 2, b = dx / l * w / 2, e = dx / l * w * 0.45, f = dy / l * w * 0.45; k.quad([x0 - e - a, y0 - f - b, z], [x1 + e - a, y1 + f - b, z], [x1 + e + a, y1 + f + b, z], [x0 - e + a, y0 - f + b, z], s, { n: [0, 0, 1], plain: true }); return k; };
+  V.clock = function (k, x, y, r, z, o) {
+    o = o || {}; V.disc(k, x, y, r * 1.12, z, o.rim || 'vIron', 24); V.disc(k, x, y, r, z + 0.03, o.face || 'vFace', 24); var i, h = o.at || [10, 9]; for (i = 0; i < 12; i++) { var a = i * PI / 6, c = Math.sin(a), d = Math.cos(a); V.stroke(k, x + c * r * 0.76, y + d * r * 0.76, x + c * r * 0.9, y + d * r * 0.9, r * (i % 3 ? 0.05 : 0.1), z + 0.05, 'vBlack'); }
+    [[(h[0] + h[1] / 60) * PI / 6, 0.5, 0.09], [h[1] * PI / 30, 0.78, 0.06]].forEach(function (q) { V.stroke(k, x - Math.sin(q[0]) * r * 0.12, y - Math.cos(q[0]) * r * 0.12, x + Math.sin(q[0]) * r * q[1], y + Math.cos(q[0]) * r * q[1], r * q[2], z + 0.06, 'vBlack'); }); return k;
+  };
+  // ------------------------------------------------------------------ letters: strokes on a field 4 wide and 6 high
+  var G = { A: '0,0 2,6 4,0|0.8,2.2 3.2,2.2', B: '0,0 0,6 2.8,6 3.7,5.2 3.7,3.9 2.8,3.2 0,3.2|2.8,3.2 4,2.4 4,0.9 3,0 0,0', C: '4,4.9 3,6 1,6 0,4.9 0,1.1 1,0 3,0 4,1.1', D: '0,0 0,6 2.6,6 4,4.6 4,1.4 2.6,0 0,0', E: '3.8,0 0,0 0,6 3.8,6|0,3.1 3,3.1', F: '0,0 0,6 3.8,6|0,3.1 3,3.1', G: '4,4.9 3,6 1,6 0,4.9 0,1.1 1,0 3,0 4,1.1 4,2.8 2.4,2.8', H: '0,0 0,6|4,0 4,6|0,3.1 4,3.1', I: '2,0 2,6', J: '3.4,6 3.4,1.1 2.5,0 1,0 0.2,1.1', K: '0,0 0,6|4,6 0,2.6|1.4,3.8 4,0', L: '0,6 0,0 3.7,0', M: '0,0 0,6 2,2 4,6 4,0', N: '0,0 0,6 4,0 4,6', O: '1,0 0,1.1 0,4.9 1,6 3,6 4,4.9 4,1.1 3,0 1,0', P: '0,0 0,6 3,6 4,5 4,3.8 3,2.8 0,2.8', Q: '1,0 0,1.1 0,4.9 1,6 3,6 4,4.9 4,1.1 3,0 1,0|2.5,1.6 4.2,-0.4', R: '0,0 0,6 3,6 4,5 4,4 3,3 0,3|2.2,3 4,0', S: '3.9,5 3,6 1,6 0,5 0,4 1,3.2 3,2.8 4,2 4,1 3,0 1,0 0,1', T: '0,6 4,6|2,6 2,0', U: '0,6 0,1.1 1,0 3,0 4,1.1 4,6', V: '0,6 2,0 4,6', W: '-0.4,6 0.8,0 2,4.4 3.2,0 4.4,6', X: '0,0 4,6|0,6 4,0', Y: '0,6 2,3 4,6|2,3 2,0', Z: '0,6 4,6 0,0 4,0',
+    0: '1,0 0,1.1 0,4.9 1,6 3,6 4,4.9 4,1.1 3,0 1,0', 1: '0.8,4.8 2.2,6 2.2,0', 2: '0,5 1,6 3,6 4,5 4,3.9 0,0 4,0', 3: '0,5.2 1,6 3,6 3.8,5.2 3.8,3.9 2.9,3.2 1.6,3.2|2.9,3.2 4,2.3 4,0.9 3,0 1,0 0,0.9', 4: '3,0 3,6 0,1.8 4.2,1.8', 5: '3.8,6 0.4,6 0.2,3.4 2.8,3.7 4,2.6 4,1.1 3,0 1,0 0,0.8', 6: '3.6,5.4 2.8,6 1.1,6 0,4.6 0,1.1 1,0 3,0 4,1.1 4,2.5 3,3.5 1,3.5 0,2.6', 7: '0,6 4,6 1.4,0', 8: '1,3.2 0.2,4 0.2,5.1 1,6 3,6 3.8,5.1 3.8,4 3,3.2 1,3.2 0,2.2 0,1 1,0 3,0 4,1 4,2.2 3,3.2', 9: '4,3.4 3,2.5 1,2.5 0,3.5 0,4.9 1,6 3,6 4,4.9 4,1.4 2.9,0 1,0', '&': '4,0 0.8,4.4 0.8,5.4 1.5,6 2.4,6 3,5.3 2.8,4.2 0.4,2.4 0,1.2 0.8,0 2.2,0 4,2.4', '.': '1.9,0.1 2.1,0.1', "'": '2.1,6 1.8,4.8', '-': '0.8,3 3.2,3', '!': '2,6 2,1.8|2,0.1 2,0.2', ':': '2,1.4 2,1.5|2,4.2 2,4.3' }, NARROW = { I: 1.4, '.': 1.2, "'": 1.2, '!': 1.4, ' ': 2.4, 1: 3, ':': 1.2 };
+  V.glyphs = {}; Object.keys(G).forEach(function (c) { V.glyphs[c] = G[c].split('|').map(function (l) { return l.split(' ').map(function (p) { return p.split(',').map(Number); }); }); });
+  V.width = function (t, h, sp) { var w = 0; t.toUpperCase().split('').forEach(function (c) { w += (NARROW[c] || 4) + (sp || 1.7); }); return (w - (sp || 1.7)) * h / 6; };
+  V.text = function (k, t, x, y, h, z, s, o) {   // centred on x, standing on y, letters h high
+    o = o || {}; var u = h / 6, sp = o.sp || 1.7, q = o.nx || 1, X = o.up ? x : x - V.width(t, h, sp) * q / 2, Y = y; t = t.toUpperCase(); if (o.up) Y = y + (t.length - 1) * h * 1.28;
+    t.split('').forEach(function (c) { var n = NARROW[c] || 4, off = o.up ? -2 : (n - 4) / 2; (V.glyphs[c] || []).forEach(function (l) { if (o.neon) k.tube(l.map(function (p) { return [X + (p[0] + off) * u * q, Y + p[1] * u, z]; }), o.neon, 4, s); else for (var i = 0; i + 1 < l.length; i++) V.stroke(k, X + (l[i][0] + off) * u * q, Y + l[i][1] * u, X + (l[i + 1][0] + off) * u * q, Y + l[i + 1][1] * u, u * (o.w || 1), z, s); }); if (o.up) Y -= h * 1.28; else X += (n + sp) * u * q; }); return k;
+  };
+  // a sign board with words on it
+  V.sign = function (k, x0, x1, y0, y1, z, board, words, ink, o) { o = o || {}; V.slab(k, x0, x1, y0, y1, z, board, { under: true, z0: o.z0 }); var h = o.h || (y1 - y0) * 0.5, w = V.width(words, h), m = (x1 - x0) * 0.92; if (w > m) h *= m / w; V.text(k, words, (x0 + x1) / 2, (y0 + y1 - h) / 2, h, z + 0.02, ink, o); return k; };
+  // ------------------------------------------------------------------ stairs, rails, awnings
+  V.rails = function (k, x0, x1, z, y, h, o) { o = o || {}; var s = o.s || 'vIron', n = Math.max(1, Math.round((x1 - x0) / (o.gap || 0.24))), i; k.quad([x0, y + h - 0.05, z], [x1, y + h - 0.05, z], [x1, y + h, z], [x0, y + h, z], s); k.quad([x1, y + h - 0.05, z], [x0, y + h - 0.05, z], [x0, y + h, z], [x1, y + h, z], s); for (i = 0; i <= n; i++) k.tube([[x0 + (x1 - x0) * i / n, y, z], [x0 + (x1 - x0) * i / n, y + h + (o.spike ? 0.12 : 0), z]], 0.014, 3, s); return k; };
+  // a fence from one point of the frame to another
+  V.fence = function (k, x0, z0, x1, z1, y, h, o) { o = o || {}; var s = o.s || 'vIron', l = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(l / (o.gap || 0.22))), i, r = o.r || 0.013; [y + 0.12, y + h * 0.9].forEach(function (Y) { k.tube([[x0, Y, z0], [x1, Y, z1]], 0.018, 3, s); }); for (i = 0; i <= n; i++) { var t = i / n, big = i % (o.post || 1e9) === 0; k.tube([[x0 + (x1 - x0) * t, y, z0 + (z1 - z0) * t], [x0 + (x1 - x0) * t, y + h + (big ? 0.15 : 0), z0 + (z1 - z0) * t]], big ? 0.04 : r, 3, s); } return k; };
+  V.escape = function (k, x, w, ys, o) {
+    o = o || {}; var s = o.s || 'vIron', d = o.d || 1.0, x0 = x - w / 2, x1 = x + w / 2, i, j, p = { plain: true };
+    ys.forEach(function (y, i) {
+      k.quad([x0, y, d], [x1, y, d], [x1, y, 0.05], [x0, y, 0.05], 'vGrate', p); k.quad([x0, y - 0.04, 0.05], [x1, y - 0.04, 0.05], [x1, y - 0.04, d], [x0, y - 0.04, d], 'vGrate', p); V.slab(k, x0, x1, y - 0.08, y, d, s, { top: false, z0: d - 0.04 });
+      [y + 0.45, y + 0.92].forEach(function (Y) { k.tube([[x0, Y, 0], [x0, Y, d], [x1, Y, d], [x1, Y, 0]], 0.02, 3, s); }); var n = Math.round(w / (o.bars || 0.3)); for (j = 0; j <= n; j++) k.tube([[x0 + w * j / n, y, d], [x0 + w * j / n, y + 0.92, d]], 0.012, 3, s);
+      [x0 + 0.2, x1 - 0.2].forEach(function (q) { k.tube([[q, y - 0.05, d - 0.1], [q, y - 0.7, 0.02]], 0.022, 3, s); });
+      if (i + 1 < ys.length) { var h = ys[i + 1] - y, f = i % 2 ? 1 : -1, a = x - f * (w / 2 - 0.6), b = a + f * Math.min(w - 1.2, h * 0.8); [0.16, 0.62].forEach(function (z) { k.quad([Math.min(a, b), f > 0 ? y : y + h, z], [Math.max(a, b), f > 0 ? y + h : y, z], [Math.max(a, b), (f > 0 ? y + h : y) + 0.2, z], [Math.min(a, b), (f > 0 ? y : y + h) + 0.2, z], s, { n: [0, 0, 1], plain: true }); }); for (j = 1; j < 11; j++) { var q = j / 11, X = a + (b - a) * q; k.quad([X - 0.1, y + h * q + 0.1, 0.62], [X + 0.1, y + h * q + 0.1, 0.62], [X + 0.1, y + h * q + 0.1, 0.16], [X - 0.1, y + h * q + 0.1, 0.16], s, p); } k.tube([[a, y + 0.95, 0.64], [b, y + h + 0.95, 0.64]], 0.016, 3, s); }
+    });
+    if (o.ladder !== false) { var y = ys[0], X = x1 - 0.5; [-0.2, 0.2].forEach(function (q) { k.tube([[X + q, y - 1.9, d + 0.04], [X + q, y + 1.1, d + 0.04]], 0.018, 3, s); }); for (j = 0; j < 9; j++) k.tube([[X - 0.2, y - 1.8 + j * 0.32, d + 0.04], [X + 0.2, y - 1.8 + j * 0.32, d + 0.04]], 0.012, 3, s); } return k;
+  };
+  S('vGrate', { kind: 2, bay: 0, fh: 0.12, h: 0.05, mw: 0, wall: '#3a3c3b', sp: '#17191a', tex: 'stucco', grit: 0.2, e: 0 });
+  // steps up to a door h above the walk. o.s: stone, o.run: one tread, o.rail: style of the railing (false: none), o.land: the landing's depth
+  V.stoop = function (k, x, w, h, o) {
+    o = o || {}; var s = o.s || 'vBrown', n = Math.max(1, Math.round(h / 0.18)), r = o.run || 0.28, l = o.land == null ? 0.9 : o.land, i, out = l + n * r, m = { plain: true }, y0 = o.y0 == null ? 0.15 : o.y0; h -= y0;
+    for (i = 0; i < n; i++) { var y = y0 + h * (n - i) / n, a = i ? l + i * r : 0, b = l + (i + 1) * r; k.quad([x - w / 2, y - h / n, b], [x + w / 2, y - h / n, b], [x + w / 2, y, b], [x - w / 2, y, b], s, m); k.quad([x - w / 2, y, b], [x + w / 2, y, b], [x + w / 2, y, a], [x - w / 2, y, a], s, m); }
+    [-1, 1].forEach(function (q) { var X = x + q * w / 2, P = [[X, y0, 0], [X, y0, out], [X, y0 + h / n, out], [X, y0 + h, l + r], [X, y0 + h, 0]]; k.poly(P, s, { n: [q, 0, 0] });
+      if (o.rail !== false) { var R = o.rail || 'vIron', nb = Math.round(out / 0.22), j; if (o.solid) { k.poly(P.map(function (p, i) { return [X + q * 0.28, p[1] + (i > 1 ? 0.5 : 0), p[2]]; }), s, { n: [q, 0, 0] }); k.quad([X - 0, y0 + h + 0.5, l + r], [X + q * 0.28, y0 + h + 0.5, l + r], [X + q * 0.28, y0 + h / n + 0.5, out], [X, y0 + h / n + 0.5, out], s, { n: L.norm([0, n * r, h]), plain: true }); if (q > 0) flip(k); }
+        k.tube([[X, y0 + h + 0.92, 0], [X, y0 + h + 0.92, l], [X, y0 + 0.98, out - 0.1], [X, y0 + 0.9, out + 0.1]], 0.03, 4, R); for (j = 1; j <= nb; j++) { var z = out * j / nb - 0.08, yy = z < l ? y0 + h : y0 + h * (1 - (z - l) / (n * r)); k.tube([[X, yy, z], [X, yy + 0.92, z]], 0.012, 3, R); } k.lathe(X, out, [[0.1, y0], [0.1, y0 + 0.1], [0.055, y0 + 0.2], [0.055, y0 + 0.95], [0.1, y0 + 1.0], [0.06, y0 + 1.12], [0, y0 + 1.18]], 6, R); } });
+    return out;
+  };
+  // solid boxes for it, in the world: call from shell with the same frame
+  V.solid = function (k, x0, x1, z0, z1, y0, y1) { var m = k.m || [0, 0, 1, 0, 0], x = (x0 + x1) / 2, z = (z0 + z1) / 2; k.solid(m[0] + x * m[2] + z * m[3], m[1] - x * m[3] + z * m[2], Math.abs(x1 - x0) / 2, Math.abs(z1 - z0) / 2, y0, y1, Math.atan2(m[3], m[2])); return k; };
+  V.stoopSolid = function (k, x, w, h, o) { o = o || {}; var r = o.run || 0.28, l = o.land == null ? 0.9 : o.land, n = Math.max(1, Math.round(h / 0.18)), m = Math.ceil(n / 2), i; for (i = 0; i < m; i++) V.solid(k, x - w / 2, x + w / 2, i ? l + (2 * i - 1) * r : 0, l + (2 * i + 1) * r, 0, 0.15 + (h - 0.15) * (1 - 2 * i / n)); };
+  V.awning = function (k, x0, x1, y, d, s, o) { o = o || {}; var h = o.h || d * 0.55, f = o.fall || 0.25; k.quad([x0, y - h, d], [x1, y - h, d], [x1, y, 0.03], [x0, y, 0.03], s, { plain: !o.win }); k.quad([x1, y - h, d], [x0, y - h, d], [x0, y, 0.03], [x1, y, 0.03], s, { plain: true }); k.quad([x0, y - h - f, d], [x1, y - h - f, d], [x1, y - h, d], [x0, y - h, d], s, { plain: true }); [[x0, -1], [x1, 1]].forEach(function (e) { k.poly([[e[0], y - h, d], [e[0], y, 0.03], [e[0], y - h, 0.03]], s, { n: [e[1], 0, 0] }); }); if (o.words) V.text(k, o.words, (x0 + x1) / 2, y - h - f + f * 0.18, f * 0.64, d + 0.02, o.ink || 'vWhite', o); return k; };
+  V.lantern = function (k, x, y, z, h, s, glow) { k.lathe(x, z, [[0, y], [h * 0.14, y + h * 0.06], [h * 0.26, y + h * 0.7]], 6, glow || 'neonWarm', { flat: true }); k.lathe(x, z, [[h * 0.32, y + h * 0.7], [h * 0.1, y + h * 0.92], [0, y + h * 1.05]], 6, s || 'vIron', { flat: true }); k.lathe(x, z, [[h * 0.03, y - h * 0.15], [h * 0.12, y + h * 0.06]], 6, s || 'vIron'); return k; };
+  V.banner = function (k, x, y, z, w, h, s) { k.quad([x, y, z], [x, y, z + w], [x, y + h, z + w], [x, y + h, z], s, { n: [-1, 0, 0], plain: true }); k.quad([x, y, z + w], [x, y, z], [x, y + h, z], [x, y + h, z + w], s, { n: [1, 0, 0], plain: true }); k.tube([[x, y + h, 0], [x, y + h, z + w]], 0.03, 4, 'vIron'); return k; };
+  V.flag = function (k, x, y, z, w, h, stripes, tilt) {   // on a pole leaning out of the wall; stripes from the top down
+    var t = tilt || 0.75, l = h + 1.6, c = Math.cos(t), s = Math.sin(t); k.tube([[x, y, z], [x, y + l * c, z + l * s]], 0.03, 4, 'vSteel'); stripes.forEach(function (q, i) { var a = (l - h * i / stripes.length), b = (l - h * (i + 1) / stripes.length), A = [x, y + a * c, z + a * s], B = [x, y + b * c, z + b * s]; k.leaf([[A[0], A[1], A[2]], [B[0], B[1], B[2]], [B[0] + 0.12, B[1] - w, B[2] + 0.1], [A[0] + 0.12, A[1] - w, A[2] + 0.1]], q); }); return k;
+  };
+
+  // ------------------------------------------------------------------ cast iron
+  // Each paint has five looks: W tall windows, A round-headed ones, T wide ones in threes, G the shop floor, P the bare iron
+  V.paint = function (n, wall, frame) {
+    var f = frame || '#2f3231'; S(n + 'W', { kind: 1, bay: 2.5, fh: 4, w: 1.94, h: 3.0, sill: 0.42, n: 1, dep: 0.42, px: 1, py: 2, fr: 0.07, tex: 'stucco', wall: wall, mu: f, rough: 0.6, grit: 0.75, bl: 0.3, lit: 0.9, e: 0.45 });
+    S(n + 'S', { w: 1.6, h: 2.8, sill: 0.55, px: 2 }, n + 'W'); S(n + 'A', { kind: 5, w: 1.5, h: 3.0, sill: 0.62 }, n + 'W'); S(n + 'T', { bay: 6, w: 5.3, h: 2.7, sill: 0.6, n: 3, mw: 0.26, dep: 0.36, mu: f }, n + 'W');
+    S(n + 'G', { fh: 5, w: 2.1, h: 3.7, sill: 0.5, py: 1, dep: 0.5, bl: 0, lit: 3, fr: 0.06 }, n + 'W'); S(n + 'P', { kind: 0 }, n + 'W'); return n;
+  };
+  ['cream #c9bfa9', 'white #cbc9c1', 'grey #9c9d9b', 'blue #a3a9ac', 'tan #a89a80', 'dark #4a4d4e', 'black #2c2d2e', 'olive #63675a', 'red #5f3329', 'sand #b9ac92'].forEach(function (c) { c = c.split(' '); V.paint('i' + c[0], c[1], /dark|black/.test(c[0]) ? '#1f2121' : c[0] === 'cream' || c[0] === 'sand' ? '#5a4c3b' : null); });
+  /*
+   * V.iron(k, o, near): o.a, o.b its ends (left, right) · o.H to the top of the cornice · o.st storeys, the street floor counted · o.g height of the street floor ·
+   * o.n bays · o.c paint ('cream' ...) · o.t kind of front:
+   *   'v' Venetian: arches on little columns between big ones, a balustrade at each floor · 'c' columns between tall windows, a moulding at each floor ·
+   *   'p' flat pilasters (neo-Grec, from about 1878) · 'w' heavy piers, wide windows in threes (from about 1885) · 's' two floors under one arch ("sperm candle", 1860)
+   * o.e: width of the piers at the ends · o.k: every how many bays a heavier pier (0: none) · o.ped: a pediment over the cornice, metres wide · o.h: height of the cornice
+   */
+  V.SHOPS = ['MERCER & SONS', 'NORTH LIGHT', 'OBJECTS', 'SALT', 'PLAIN GOODS', 'STUDIO NINE', 'VERY SMALL BAG', 'LINEN', 'FORM', 'WHITE ROOM', 'THE GOOD CHAIR', 'HALF PRICE NOTHING'];
+  V.iron = function (k, o, near) {
+    var len = V.front(k, o.a, o.b), n = o.n, t = o.t || 'c', c = 'i' + (o.c || 'cream'), P = c + 'P', e = o.e || 0.42, hc = o.h || 1.25, g = o.g || 5, bw = (len - 2 * e) / n, top = o.H - hc, f = (top - g) / (o.st - 1), i, j, y, x, W = c + (t === 'v' ? 'A' : t === 's' ? 'S' : t === 'w' ? 'T' : 'W'), nb = t === 'w' ? Math.max(1, Math.round(n / 3)) : n;
+    if (!near) {
+      k.wall(len, 0, 0, 0, 0, g, c + 'G', { n: n, e: e, fl: 1, t: 0.7 });
+      if (t === 's') { for (i = 1; i < o.st; i += 2) { var up = Math.min(2, o.st - i); k.wall(len, 0, 0, 0, g + (i - 1) * f, g + (i - 1 + up) * f, W, { n: n, e: e, fl: up }); } } else k.wall(len, 0, 0, 0, g, top, W, { n: nb, e: e, fl: o.st - 1 });
+      k.wall(len, 0, 0, 0, top, o.H, P); V.run(k, 0, len, o.H - hc, V.crown(hc, 0.95), P); for (i = 1; i < o.st; i++) if (t !== 's' || i % 2) V.run(k, 0, len, g + (i - 1) * f - 0.3, V.belt(0.42, i === 1 ? 0.5 : 0.3), P);
+      if (o.ped) { x = o.pedx || len / 2; k.poly([[x - o.ped / 2, o.H, 0.7], [x + o.ped / 2, o.H, 0.7], [x, o.H + o.ped * 0.2, 0.7]], P); k.poly([[x + o.ped / 2, o.H, 0.3], [x - o.ped / 2, o.H, 0.3], [x, o.H + o.ped * 0.2, 0.3]], P); k.quad([x - o.ped / 2 - 0.2, o.H, 0.85], [x, o.H + o.ped * 0.2 + 0.1, 0.85], [x, o.H + o.ped * 0.2 + 0.1, 0.2], [x - o.ped / 2 - 0.2, o.H, 0.2], P, { plain: true }); k.quad([x, o.H + o.ped * 0.2 + 0.1, 0.85], [x + o.ped / 2 + 0.2, o.H, 0.85], [x + o.ped / 2 + 0.2, o.H, 0.2], [x, o.H + o.ped * 0.2 + 0.1, 0.2], P, { plain: true }); }
+      return len;
+    }
+    var heavy = function (i) { return o.heavy ? o.heavy.indexOf(i) >= 0 : o.k && i % o.k === 0; }, pier = function (x, w, y0, y1, d) { V.slab(k, x - w / 2, x + w / 2, y0, y1, d, P, { top: false }); }, X = function (i) { return e + i * bw; };
+    // the street floor: columns, a moulding, bulkheads and doors, the iron step
+    for (i = 0; i <= n; i++) { x = i === 0 ? e / 2 : i === n ? len - e / 2 : X(i); if (i === 0 || i === n || heavy(i)) { pier(x, e * 0.94, 0, g - 0.7, 0.22); V.slab(k, x - e * 0.6, x + e * 0.6, 0, 0.6, 0.3, P); V.slab(k, x - e * 0.6, x + e * 0.6, g - 1.1, g - 0.7, 0.32, P, { under: true }); } else V.half(k, x, 0.17, 0.15, g - 0.7, P, { cor: t !== 'p' && t !== 'w', cap: 0.5, foot: 0.4 }); }
+    for (i = 0; i < n; i++) { x = X(i + 0.5); if ((i + (o.d || 0)) % 3 === 1 || n < 3 && i === n - 1) { k.quad([x - 0.62, 0.32, 0.06], [x + 0.62, 0.32, 0.06], [x + 0.62, 2.9, 0.06], [x - 0.62, 2.9, 0.06], 'vDoor'); V.slab(k, x - 0.95, x + 0.95, 0.1, 0.32, 0.75, 'vIron'); } }
+    if (o.shop) { var sh = o.shop; if (sh % 3 === 0 && n > 2) { V.text(k, sh === 0 ? 'ATELIER' : V.SHOPS[sh % V.SHOPS.length], len / 2, g - 0.56, 0.3, 0.1, /dark|black|olive|red/.test(c) ? 'vWhite' : 'vIron', { sp: 2.6, w: 0.8 }); } else if (sh % 3 === 1) { x = X(1) + 0.02; k.box(x, 0.62, 0.06, 0.95, g - 1.75, g - 1.0, sh % 2 ? 'vBlack' : 'vWhite', { plain: true, under: true }); k.tube([[x, g - 0.92, 0], [x, g - 0.92, 1.15]], 0.02, 3, 'vIron'); } else V.awning(k, X(0) + 0.2, X(Math.min(n, 3)) - 0.2, g - 0.9, 1.3, sh % 4 ? 'vBlack' : 'vCream', { h: 0.75, fall: 0.2 }); }
+    // fire stairs, as many have them
+    if (o.esc) V.escape(k, X(Math.floor(n / 2) + (n % 2 ? 0.5 : 0)), Math.min(3.4, len * 0.45), Array.apply(null, Array(o.st - 1)).map(function (v, i) { return g + i * f + 0.32; }), { s: P, bars: 0.4 });
+    // the floors above
+    var hb = 0.42, rep = t === 'w' ? nb : n, ww = (len - 2 * e) / rep, two = t === 's';
+    for (j = 1; j < o.st; j += two ? 2 : 1) {
+      var y0 = g + (j - 1) * f + 0.12, y1 = g + (j - 1 + (two ? Math.min(2, o.st - j) : 1)) * f - 0.3; if (y1 > top - 0.3 && j + (two ? 2 : 1) >= o.st) y1 = top;
+      for (i = 0; i <= rep; i++) {
+        x = i === 0 ? e / 2 : i === rep ? len - e / 2 : e + i * ww; var end = i === 0 || i === rep, big = end || heavy(i);
+        if (big && t !== 'v') { pier(x, end ? e * 0.94 : 0.5, y0, y1, 0.2); V.slab(k, x - 0.29, x + 0.29, y1 - 0.36, y1, 0.3, P, { under: true, top: false }); if (o.q) for (var m = 0; m < 5; m++) V.slab(k, x - e * 0.55, x + e * 0.55, y0 + 0.2 + m * (y1 - y0 - 0.6) / 5, y0 + 0.2 + (m + 0.62) * (y1 - y0 - 0.6) / 5, 0.29, P); }
+        else if (t === 'p') { pier(x, 0.3, y0, y1, 0.2); V.slab(k, x - 0.23, x + 0.23, y1 - 0.62, y1 - 0.2, 0.28, P, { under: true }); }
+        else if (t === 'w') { pier(x, 0.72, y0, y1, 0.3); V.slab(k, x - 0.46, x + 0.46, y1 - 0.5, y1, 0.42, P, { under: true, top: false }); }
+        else V.half(k, x, two ? 0.13 : t === 'v' ? 0.2 : 0.16, y0 + (t === 'v' ? 0.62 : 0.05), y1, P, { cor: o.cor, lite: t === 'v', cap: 0.42, foot: 0.24 });
+        if (t === 'v') V.slab(k, x - 0.27, x + 0.27, y0 - 0.02, y0 + 0.62, 0.34, P);
+      }
+      for (i = 0; i < rep; i++) {
+        x = e + (i + 0.5) * ww;
+        if (t === 'v') { var aw = ww * 0.6, sp = y0 - 0.12 + f * 0.905 - aw / 2; V.ring(k, x, sp, aw, 0.15, 0.17, P, { key: true, n: 6, inner: false }); [-1, 1].forEach(function (q) { var cx = x + q * (aw / 2 + 0.12); k.lathe(cx, 0, [[0.09, y0 + 0.62], [0.08, sp - 0.24], [0.13, sp]], 3, P, { a0: -PI / 2, a1: PI / 2 }); V.slab(k, cx - 0.14, cx + 0.14, sp - 0.05, sp + 0.03, 0.17, P, { top: false, noEnds: true }); }); V.slab(k, x - ww / 2 + 0.26, x + ww / 2 - 0.26, y0 + 0.5, y0 + 0.62, 0.3, P, { noEnds: true, under: true }); for (m = 0; m < 5; m++) { var bx = x + (m - 2) * (ww - 0.6) / 5; k.quad([bx - 0.055, y0, 0.2], [bx + 0.055, y0, 0.2], [bx + 0.055, y0 + 0.5, 0.2], [bx - 0.055, y0 + 0.5, 0.2], P, { plain: true }); } }
+        else if (two) V.ring(k, x, y1 - 0.25 - ww * 0.36, ww * 0.64, 0.1, 0.1, P, { n: 6, inner: false });
+        else if (t === 'c') { var q0 = x - ww * 0.388, q1 = x + ww * 0.388, yt = g + (j - 1) * f + f * 0.856; [[q0, 1], [q1, -1]].forEach(function (q) { k.poly([[q[0], yt + 0.02, 0.02], [q[0], yt - 0.42, 0.02], [q[0] + q[1] * 0.09, yt - 0.16, 0.02], [q[0] + q[1] * 0.4, yt + 0.02, 0.02]], P, { n: [0, 0, 1] }); }); V.slab(k, q0, q1, y0 + 0.12, y0 + 0.27, 0.12, P, { noEnds: true }); }
+        else if (t === 'w') [-1, 1].forEach(function (q) { V.half(k, x + q * ww * 0.147, 0.09, y0 + 0.3, y1 - 0.45, P, { n: 4, cap: 0.24, foot: 0.14 }); });
+        else V.slab(k, x - ww * 0.36, x + ww * 0.36, y0 + 0.02, y0 + 0.24, 0.1, P, { noEnds: true });
+      }
+    }
+    // brackets under the cornice, a big one over each pier
+    var N = Math.max(2, Math.round((len - 0.4) / Math.max(0.9, bw / 2))); for (i = 0; i <= N; i++) { x = 0.2 + (len - 0.4) * i / N; m = i === 0 || i === N ? 0.2 : 0.1; V.slab(k, x - m, x + m, o.H - hc * (m > 0.15 ? 0.95 : 0.6), o.H - hc * 0.34, m > 0.15 ? 0.82 : 0.7, P, { under: true, top: false }); }
+    return len;
+  };
+})();
+(function () {
+  'use strict';
+  var V = RP.Villages, PI = Math.PI;
+  // a pointed arch for face(): middle, foot, width, height to the springing, how steep (1: as high as it is wide)
+  V.pointed = function (u, v, w, h, n, q) { q = q || 1; n = n || 5; var P = [u - w / 2, v, u + w / 2, v], i, a; for (i = 0; i <= n; i++) { a = i / n * PI / 3; P.push(u - w / 2 + Math.cos(a) * w, v + h + Math.sin(a) * w * q); } for (i = n - 1; i >= 0; i--) { a = i / n * PI / 3; P.push(u + w / 2 - Math.cos(a) * w, v + h + Math.sin(a) * w * q); } return P; };
+  // a window (or a door) of any outline laid on the wall at z
+  V.pane = function (k, P, z, s) { var r = [], u = 1e9, v = 1e9, i; for (i = 0; i < P.length; i += 2) { r.push([P[i], P[i + 1], z]); u = Math.min(u, P[i]); v = Math.min(v, P[i + 1]); } k.poly(r, s, { win: true, u: u, v: v, n: [0, 0, 1] }); return k; };
+  // its moulding, d out from the wall, t wide
+  V.hood = function (k, u, y, w, t, d, s, n, q) { var A = V.pointed(u, y, w, 0, n, q).slice(4), B = V.pointed(u, y, w + 2 * t, 0, n, q).slice(4), i; for (i = 0; i + 3 < A.length; i += 2) { k.quad([B[i], B[i + 1], d], [B[i + 2], B[i + 3], d], [A[i + 2], A[i + 3], d], [A[i], A[i + 1], d], s, { n: [0, 0, 1], plain: true }); var dx = B[i + 2] - B[i], dy = B[i + 3] - B[i + 1], l = Math.hypot(dx, dy) || 1; k.quad([B[i], B[i + 1], 0], [B[i + 2], B[i + 3], 0], [B[i + 2], B[i + 3], d], [B[i], B[i + 1], d], s, { n: [dy / l, -dx / l, 0], plain: true }); } return k; };
+  // stone bars in it: n lights with their own small arches, a ring or two in the head
+  V.tracery = function (k, u, y, w, h, n, d, s, t) { t = t || 0.12; var i, b = w / n, q; for (i = 1; i < n; i++) V.slab(k, u - w / 2 + i * b - t / 2, u - w / 2 + i * b + t / 2, y, y + h, d, s, { top: false }); for (i = 0; i < n; i++) V.hood(k, u - w / 2 + (i + 0.5) * b, y + h - b * 0.2, b - t, t * 0.7, d, s, 3, 1); if (n > 1) V.loop(k, u, y + h + w * 0.36, w * 0.17, t * 0.8, d, s, 10); return k; };
+  V.loop = function (k, x, y, r, t, d, s, n) { n = n || 12; for (var i = 0; i < n; i++) { var a = i * 2 * PI / n, b = (i + 1) * 2 * PI / n, c = function (a, r) { return [x + Math.cos(a) * r, y + Math.sin(a) * r, d]; }; k.quad(c(a, r), c(a, r + t), c(b, r + t), c(b, r), s, { n: [0, 0, 1], plain: true }); } return k; };
+  // a pinnacle · a cross
+  V.pinnacle = function (k, x, z, w, y0, y1, y2, s) { k.box(x, z, w, w, y0, y1, s, { plain: true }); k.lathe(x, z, [[w * 0.85, y1], [w * 0.85, y1 + w * 0.2], [w * 0.55, y1 + w * 0.5], [0, y2]], 4, s, { flat: true, a0: PI / 4 }); return k; };
+  V.cross = function (k, x, y, z, h, s, t) { t = t || h * 0.1; k.box(x, z, t, t, y, y + h, s, { plain: true }); k.box(x, z, h * 0.55, t, y + h * 0.6, y + h * 0.6 + t, s, { plain: true, under: true }); return k; };
+})();

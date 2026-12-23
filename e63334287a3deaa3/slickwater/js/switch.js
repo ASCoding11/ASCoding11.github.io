@@ -68,7 +68,6 @@
     them = state(w); var g = RP.PLACES.garage; return S.to(w, them.at || { x: g.door[0], z: g.door[1], yaw: g.door[2] });
   };
   function no(t) { RP.emit('callout', RP.t(t)); return false; }
-  addEventListener('keydown', function (e) { if (e.code !== 'KeyN' || e.repeat || !G.running || G.paused || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return; S.asked = true; });
 
   // ------------------------------------------------------------------ the picture: up from one, down to the other
   // kinds: 'slide' (they are a few steps apart: straight across), 'lift' (up, over, down), 'cut' (a ceiling in the way: at once, with a small push)
