@@ -14,6 +14,15 @@
     opts = opts || {}; var z = name === 'kettle' ? KET : {}, lv = name === 'kittiwake' && S.LIVERY[opts.livery || 0]; if (lv && lv.shell != null) z = { 0: { c: lv.shell }, 2: { c: lv.trim }, 1: { c: lv.under } };
     var m = Rig.material({ coat: R.q.coat && name !== 'kettle', zones: z, dirt: name === 'kettle' ? .6 : .3, patch: R.light, key: 'v' }); m.userData.u.uWet = R.wet; return m;
   };
+  // whoever is inside the Kettle is a size bigger than they were: shoulders and hips set out, and padded canvas under the plate
+  var PUFF = { thigh: .046, calf: .036, upperarm: .034, lowerarm: .022, spine: .034, pelvis: .036, clavicle: .02 };
+  S.bulk = function (actor, k) {
+    var b = actor.bones, r = actor.root, p = new T.Vector3(); r.updateMatrixWorld(true); [['upperarm_l', .042, .014], ['upperarm_r', -.042, .014], ['thigh_l', .03, 0], ['thigh_r', -.03, 0]].forEach(function (e) { var q = b[e[0]]; r.worldToLocal(q.getWorldPosition(p)); p.x += e[1]; p.y += e[2]; q.parent.worldToLocal(r.localToWorld(p)); q.position.copy(p); }); r.scale.setScalar(k);
+    actor.meshes.forEach(function (m) {
+      var g = m.geometry, q = g.userData.puffed; if (!q) { q = g.clone(); var P = q.attributes.position, N = q.attributes.normal, J = q.attributes.skinIndex, X = q.attributes.skinWeight, w = m.skeleton.bones.map(function (o) { return PUFF[o.name.split('_')[0]] || 0; }), i, j; P = P.clone(); for (i = 0; i < P.count; i++) { var d = 0; for (j = 0; j < 4; j++) d += X.getComponent(i, j) * w[J.getComponent(i, j)]; d *= .8 + .2 * Math.sin(P.getY(i) * 95); P.setXYZ(i, P.getX(i) + N.getX(i) * d, P.getY(i) + N.getY(i) * d, P.getZ(i) + N.getZ(i) * d); } q.setAttribute('position', P); g.userData.puffed = q; } m.geometry = q;
+      var a = m.material, c = a.userData.canvas; if (!c) { c = a.userData.canvas = a.clone(); c.onBeforeCompile = a.onBeforeCompile; c.customProgramCacheKey = a.customProgramCacheKey; c.color.setRGB(12, 6.6, 2.3); c.roughness = 1; } m.material = c;
+    });
+  };
   // the axes a hinge turns about and the values it moves between: [plate, open angle, quickness, damping]
   var SPR = {
     kittiwake: { vane: [17, .62], pod: [12, .8], fork: [26, .6], visor: [18, .75], shade: [20, .7], flap: [22, .7], hatch: [20, .7] },

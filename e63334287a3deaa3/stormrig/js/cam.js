@@ -26,6 +26,8 @@
   C.turn = function (look) { if (!C.free) return; var k = C.look; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
   // cine: { pos, at (Vector3s or functions), fov, roll, ease } takes the camera over until C.cine = null
   var want = new V3(), at = new V3(), tmp = new V3(), q = new T.Quaternion(), camQ = new T.Quaternion(), m4 = new T.Matrix4(), UP = new V3(0, 1, 0), cinK = 0, cinP = new V3(), cinQ = new T.Quaternion(), pivS = new V3(), pv = new V3(), velS = new V3();
+  // the camera never ends up inside a big machine either (f.big: tells which of its parts are in the way)
+  function clear(o, d, t) { for (var i = 0, L = SR.G.foes; i < L.length; i++) { var f = L[i]; if (!f.big) continue; var h = f.trace(o, d, t, .35, f.big); if (h && h.t < t) t = h.t; } return t; }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
     var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'aim' || C.mode === 'throw' ? 9 : 4.6)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; C.dirs();
@@ -34,11 +36,12 @@
     if (dt > 0) { M.spring(lag.x, -pv.x * L * 2.2, 9, .9, dt); M.spring(lag.y, -pv.y * L * 1.7, 9, .9, dt); M.spring(lag.z, -pv.z * L * 2.2, 9, .9, dt); M.spring(kp, 0, 15, .55, dt); M.spring(ky, 0, 15, .55, dt); M.spring(kf, 0, 8, .8, dt); M.spring(kz, 0, 11, .5, dt); }
     if (hold) pivS.copy(P.cpos); var fy = P.floorY; pivS.x = P.cpos.x; pivS.z = P.cpos.z; pivS.y = hold ? P.cpos.y : M.damp(pivS.y, P.cpos.y, fy ? 14 : 40, dt); if (Math.abs(pivS.y - P.cpos.y) > .5) pivS.y = P.cpos.y - Math.sign(P.cpos.y - pivS.y) * .5;
     C.piv.copy(pivS); C.piv.y += cur.h - (P.mid || .95);   // cpos is the body's middle, h is measured from the feet
-    tmp.set(M.clamp(lag.x.x, -2.4, 2.4), M.clamp(lag.y.x, -1.8, 1.8), M.clamp(lag.z.x, -2.4, 2.4)); at.copy(C.piv).add(tmp);
+    tmp.set(M.clamp(lag.x.x, -2.4, 2.4), M.clamp(lag.y.x, -1.8, 1.8), M.clamp(lag.z.x, -2.4, 2.4)); at.copy(C.piv); var ll = tmp.length(); if (ll > .02) { tmp.divideScalar(ll); var hl = SR.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, ll + .3); if (hl) ll = Math.max(0, hl.t - .3); at.addScaledVector(tmp, ll); }
     // out to the shoulder first, then back: neither goes through a wall
-    var side = cur.side * (C.sideK == null ? 1 : C.sideK); want.copy(at).addScaledVector(C.right, side).addScaledVector(UP, cur.up); tmp.subVectors(want, at); var sl = tmp.length(); if (sl > .01) { tmp.divideScalar(sl); var h0 = SR.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, sl + .25); if (h0) want.copy(at).addScaledVector(tmp, Math.max(0, h0.t - .25)); }
-    var back = cur.back * (C.distK || 1), d = back; tmp.copy(C.fwd).negate(); var h1 = SR.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .3); if (h1) d = Math.max(.35, h1.t - .28);
-    dNow = hold ? d : d < dNow ? M.damp(dNow, d, 28, dt) : M.damp(dNow, d, 5, dt); C.dist = dNow; C.pos.copy(want).addScaledVector(tmp, dNow);
+    var side = cur.side * (C.sideK == null ? 1 : C.sideK); want.copy(at).addScaledVector(C.right, side).addScaledVector(UP, cur.up); tmp.subVectors(want, at); var sl = tmp.length(); if (sl > .01) { tmp.divideScalar(sl); var h0 = SR.W.ray(at.x, at.y, at.z, tmp.x, tmp.y, tmp.z, sl + .25); if (h0) sl = Math.max(0, h0.t - .25); var s1 = clear(at, tmp, sl); if (h0 || s1 < sl) want.copy(at).addScaledVector(tmp, Math.max(0, s1)); }
+    var back = cur.back * (C.distK || 1), d = back; tmp.copy(C.fwd).negate(); var h1 = SR.W.ray(want.x, want.y, want.z, tmp.x, tmp.y, tmp.z, back + .3), nearest = M.lerp(1.3, .4, M.sat(want.distanceTo(at) / .7)); if (h1) d = h1.t - .36; d = clear(want, tmp, Math.min(d, back)); if (d < nearest) d = h1 ? Math.min(nearest, Math.max(d, h1.t - .2)) : nearest;
+    dNow = hold ? d : d < dNow ? M.damp(dNow, d, 28, dt) : M.damp(dNow, d, 5, dt); if (h1) dNow = Math.min(dNow, Math.max(.1, h1.t - .22)); C.dist = dNow;   // it eases in, but never through a wall
+    C.pos.copy(want).addScaledVector(tmp, dNow);
     if (!SR.W.cave) { var g = SR.W.floor(C.pos.x, C.pos.y + 2, C.pos.z).y + .35; if (C.pos.y < g) C.pos.y = g; }
     // shake: noise on the angles, never the place; the square of trauma, so small knocks stay small
     C.trauma = Math.max(0, C.trauma - dt * 1.15); noiseT += dt * 24; var s = C.trauma * C.trauma * (SR.settings.shake ? 1 : .2), fast = (P.fast || 0) * (SR.settings.shake ? 1 : .2), nx = M.noise2(noiseT, 1) - .5, ny = M.noise2(noiseT, 9) - .5, nz = M.noise2(noiseT, 17) - .5;

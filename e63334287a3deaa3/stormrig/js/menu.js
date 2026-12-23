@@ -37,7 +37,7 @@
   function time(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
 
   N.play = function (id, cp) {
-    if (busy) return; busy = true; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); N.id = id; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); curtain(1, typeof id === 'number' ? id : '', id === 'patrol' ? 'Patrol' : N.CH[id][0]); bar(0);
+    if (busy) return; busy = true; var mk = SR.Levels[id]; if (!mk) { busy = false; return; } if (SR.Audio && SR.Audio.init) SR.Audio.init(); show(null); N.id = id; N.cp = cp || 0; SR.resetLines(); if (SR.Hud) { SR.Hud.show(false); SR.Hud.clear(); } SR.In.lock(); curtain(1, typeof id === 'number' ? id : '', id === 'patrol' ? 'Patrol' : N.CH[id][0]); bar(0);
     if (typeof id === 'number') { SR.save.cpc = id; SR.save.cp = cp || 0; SR.writeSave(); } t0 = cp && N.time ? t0 : 0; N.time = cp ? N.time || 0 : 0; G.cine = false; G.noPause = false;
     return SR.Main.start(mk(), { cp: cp || 0 }, bar).then(function () { busy = false; curtain(0); if (SR.Hud) SR.Hud.show(true); }).catch(oops);
   };

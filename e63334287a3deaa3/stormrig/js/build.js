@@ -15,7 +15,7 @@
 
   // ---------------------------------------------------------------- a rig on a stand
   var GROUPS = B.GROUPS = {
-    body: ['chest', 'needle', 'belly', 'flank_l', 'flank_r', 'backplate', 'belt', 'skirt_f', 'skirt_l', 'skirt_r'], legs: ['cuisse_l', 'cuisse_r', 'knee_l', 'knee_r', 'greave_l', 'greave_r', 'boot_l', 'boot_r', 'toe_l', 'toe_r'],
+    body: ['chest', 'needle', 'belly', 'flank_l', 'flank_r', 'backplate', 'belt', 'skirt_f', 'skirt_b', 'skirt_l', 'skirt_r'], legs: ['cuisse_l', 'cuisse_r', 'knee_l', 'knee_r', 'greave_l', 'greave_r', 'boot_l', 'boot_r', 'toe_l', 'toe_r'],
     arms: ['pauldron_l', 'pauldron_r', 'sleeve_l', 'sleeve_r', 'winch', 'hook', 'ram', 'ram_head', 'mitt_l', 'mitt_r'], helm: ['corselet', 'helm', 'port', 'lamp'], boiler: ['boiler', 'chimney_l', 'chimney_r'] };
   function midOf(d) { return d.midV || (d.midV = Array.isArray(d.mid) ? new V3().fromArray(d.mid) : d.mid.clone()); }
   B.statue = function (name, x, y, z, yaw, o) {

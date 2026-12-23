@@ -154,7 +154,7 @@
     CMX = new T.Mesh(g, m); CMX.frustumCulled = false; CMX.renderOrder = 19; R.scene.add(CMX);
   }
   // c = F.cone({ pos, dir (Vector3s, kept by reference), len, spread (radius per metre), col [r,g,b], k }); c.k = 0 hides it; F.drop(c)
-  F.coneK = 1; SR.on('atmos', function (a) { F.coneK = a.beams == null ? 1 : a.beams; });   // how much a beam shows in this air
+  F.coneK = 1; SR.on('atmos', function (a) { F.coneK = a.beams == null ? 1 : a.beams; F.lightK = a.flashK || 1; }); F.lightK = 1;   // how much a beam shows in this air
   F.cone = function (o) { o.k = o.k == null ? 1 : o.k; cones.push(o); return o; };
   F.drop = function (c) { var i = cones.indexOf(c); if (i >= 0) cones.splice(i, 1); i = halos.indexOf(c); if (i >= 0) halos.splice(i, 1); i = holds.indexOf(c); if (i >= 0) holds.splice(i, 1); };
   function drawCones() { var n = 0, cam_ = R.camera.position; for (var i = 0; i < cones.length && n < CN; i++) { var c = cones[i]; if (c.k < 0.004) continue; var o = n * 12, ex = cam_.x - c.pos.x, ey = cam_.y - c.pos.y, ez = cam_.z - c.pos.z, ea = ex * c.dir.x + ey * c.dir.y + ez * c.dir.z, er = Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - ea * ea)), out = ea > c.len ? 9 : ea < 0 ? Math.sqrt(er * er + ea * ea) : er - ea * c.spread, near = M.smooth((out - .05) / Math.min(1.7, c.len * .1)); if (near < .01) continue; // from inside it, or right beside it, a beam has no shape
@@ -193,7 +193,7 @@
   // ================================================================== moving lights: a few, shared
   var lamps = [], flashes = [], holds = [];
   function buildLights() { for (var i = 0; i < R.q.lights; i++) { var l = new T.PointLight(0xffffff, 0, 20, 2); l.position.set(0, -500, 0); R.scene.add(l); lamps.push(l); } }
-  F.light = function (pos, k, dur, col, range) { flashes.push({ pos: pos.clone(), k: k, t: 0, dur: dur, col: col || [1, 0.7, 0.4], r: range || 22 }); if (flashes.length > 14) flashes.shift(); };
+  F.light = function (pos, k, dur, col, range) { flashes.push({ pos: pos.clone(), k: k * F.lightK, t: 0, dur: dur, col: col || [1, 0.7, 0.4], r: range || 22 }); if (flashes.length > 14) flashes.shift(); };
   // a light that stays: { pos (by reference), k, col, r }. It gets a real lamp when it matters more than the others
   F.hold = function (o) { holds.push(o); return o; };
   var _lc = [];

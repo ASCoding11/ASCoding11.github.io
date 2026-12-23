@@ -79,7 +79,7 @@
   function lowToneMapping() {
     var tm = ['vec3 CustomToneMapping( vec3 color ) {', '\tvec3 x = color * toneMappingExposure;', '\tfloat l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );', '\tx *= mix( 1.25, 1.0, smoothstep( 0.012, 0.09, l0 ) );',
       '\tvec3 c = clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 );', '\tfloat l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );', '\tc = mix( vec3( l ), c, 1.1 );',
-      '\tc += vec3( -0.012, 0.004, 0.024 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );', '\tc *= mix( vec3( 1.0 ), vec3( 1.05, 1.0, 0.92 ), smoothstep( 0.45, 1.0, l ) );', '\treturn clamp( c, 0.0, 1.0 );', '}'].join('\n');
+      '\tc += vec3( -0.012, 0.004, 0.024 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) ) * smoothstep( 0.0, 0.03, l );', '\tc *= mix( vec3( 1.0 ), vec3( 1.05, 1.0, 0.92 ), smoothstep( 0.45, 1.0, l ) );', '\treturn clamp( c, 0.0, 1.0 );', '}'].join('\n');
     var tp = T.ShaderChunk.tonemapping_pars_fragment, ti = tp.indexOf('vec3 CustomToneMapping'), te = ti >= 0 ? tp.indexOf('}', ti) : -1;
     if (te > 0) { T.ShaderChunk.tonemapping_pars_fragment = tp.slice(0, ti) + tm + tp.slice(te + 1); R.renderer.toneMapping = T.CustomToneMapping; }
   }
@@ -195,7 +195,7 @@
       cloud: { cov: 0.62, soft: 0.2, scale: 0.8, k: 0.8, lit: [1.7, 1.3, 1.08], dark: [0.5, 0.46, 0.56] }, ceil: [900, 0.95], rain: 0, wet: 0.35, sea: { swell: 0.5, deep: '#0f3b4e', shallow: '#3d9a93', foam: 0.7 }, env: 1,
       look: { exp: 0.98, lift: 1.25, sat: 1.1, cool: [-0.012, 0.003, 0.022], warm: [1.05, 1.0, 0.94], con: 1.06, vig: 0.26, bloom: 0.1, glow: 1.2 } },
     // under the sea bed: no sky at all. The lamps are in the light volume; this is only what leaks
-    mine: { beams: 1, sun: [0.2, 0.9, 0.3], sunCol: '#8fb0c8', sunI: 0, zenith: '#04070a', horizon: '#0a1114', ground: '#020304', hemiSky: '#3c5560', hemiGround: '#1c1712', hemiI: 0.16, fog: '#0b1316', fogD: 0.011, fogH: 60, haze: 0, inside: true,
+    mine: { beams: 1, flashK: .3, sun: [0.2, 0.9, 0.3], sunCol: '#8fb0c8', sunI: 0, zenith: '#04070a', horizon: '#0a1114', ground: '#020304', hemiSky: '#3c5560', hemiGround: '#1c1712', hemiI: 0.16, fog: '#0b1316', fogD: 0.011, fogH: 60, haze: 0, inside: true,
       cloud: { cov: 0.9, soft: 0.1, scale: 1, k: 0, lit: [0, 0, 0], dark: [0, 0, 0] }, ceil: [600, 1], rain: 0, wet: 0.35, sea: { swell: 0.02, deep: '#06181b', shallow: '#0e3a3a', foam: 0 }, env: 0.5,
       look: { exp: 1.5, lift: 1.5, sat: 1.08, cool: [-0.012, 0.006, 0.026], warm: [1.08, 1.0, 0.86], con: 1.08, vig: 0.42, bloom: 0.17, glow: 0.85 } }
   };

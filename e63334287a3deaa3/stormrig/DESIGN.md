@@ -48,7 +48,7 @@ targets), the **Big Light** (the chest lens at full power: a huge beam), a punch
 3. **The Penny Light.** Home. Build Kittiwake (press the shell, wind the coil, seat the lens), the long suit-up, then learn
    to fly over the islands and catch a bolt on purpose.
 4. **False Light.** The Wreckers raid Porthveor under a storm. Land hard on the quay, clear it, sink the gunboats, push the
-   ferry *Merrin* off the rocks, chase the false light home. It answers in a voice Kit knows.
+   ferry *Marigold* off the rocks, chase the false light home. It answers in a voice Kit knows.
 5. **The Eye.** Through the storm wall to the Storm Engine. Break its three masts, then Vane stands up inside the
    **Breakwater**: a harbour crane, a dredger and half a ship on two legs. Three phases, finished with the lightning she made.
 * **Patrol** (after chapter 3): fly the coast freely; light gates against the clock; Storm Watch waves.
@@ -74,3 +74,43 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
 * Saves: `localStorage` `stormrig:save` `{ v:1, ch, done:{}, best:{}, livery }`, settings in `stormrig:settings`.
 * `?test` exposes `window.__sr` for the checks in `tests/`.
+
+## Chapters 2 to 5, beat by beat
+
+The lines are in `js/lines.js` (ids in brackets) and already recorded.
+
+* **2 Boiling Point** (mine). Dark; "There's something here." The Kettle lights itself. Workshop fight (ram, slam), the gate comes off
+  its runners, the haulage way (rivets, hook), the cells, the iron door (charge it twice), the great stope: hold the lift (Boil Over),
+  the Hermit (legs first, then the fire behind its doors), the sea comes in, one shot of steam up the shaft. Cut to the coast: the storm,
+  lightning fills the rig, the fall, the lifeboat's searchlight.
+* **3 The Penny Light** (coast, evening). Boathouse: Tern's forecast to nobody; Vane visits, kind, and says "forty" (nobody underlines it).
+  Three building jobs: press the shell, wind the coil, seat the lens. The long suit-up, feet to helmet, Tern calling the parts. The doors
+  open. Rise and hover; eight channel lights, each flown through; boost; sparkcasters on old buoys; sprats; the Big Light on the wreck on
+  Gannet Rock; the storm comes; catch a bolt on purpose. A light at Porthveor where there is none.
+* **4 False Light** (coast, storm). Land hard on the quay; paint the six holding the harbour crew and drop them at once; the square; three
+  gunboats; push the *Marigold* off the Teeth; chase the false light out among the stacks; it is Vane's launch. The rig goes dark. Home:
+  Vane takes the lens. Kit wakes, puts the Kettle's lamp in the breast ("ten minutes"), and fills it from the storm.
+* **5 The Eye** (coast, storm then eye). Through the storm wall; quiet; three masts; the Breakwater stands up. Arms (chains at the shoulders),
+  the feeding mast on her back, the lamp on top (our lens). Last blow: hold the other end of the bolt. Kit pulls Vane out of the sea.
+  Dawn on the quay: "That was me." Tern's last forecast.
+
+## The coast (tools/world/coast.py, assets/world/coast.*)
+
+One world for chapters 3 to 5, Patrol and the end of chapter 2. The land is on the **+Z** side, the open sea and the storms on **-Z**
+(the swell runs toward +Z). Sea level y = 0. Bounds x -1500..1500, z -1650..1350; the land carries on past them, only to be seen.
+
+| Place | Where (x, z) | What |
+|---|---|---|
+| Mainland | coastline near z 640..760 | cliffs 40..75 m, moor behind, coves, a beach or two |
+| **Porthveor** | harbour round (420, 640), quay along z 700, town up the valley to z 900 | mole, quay 3.2 m above the sea, fish market, crane, square, 45 to 60 houses climbing in terraces, church on the hill, lit windows |
+| **The Penny Light** | island at (-300, 120), about 170 x 120 m, top 24 m | white tower with a lantern gallery near y 58, cottage, wall, steps down to the **boathouse** |
+| Boathouse | at the foot, doors and slip facing -Z | 20 x 11 m inside, open rafters: bench, press, coil winder, lens stand, gantry the rig hangs in, the Kettle's corner, table, stove, bunk, lifeboat gear |
+| The Sisters | (-180,-180) (-120,-260) (-60,-210) | three stacks, 40 to 65 m |
+| The Needle's Eye | (-420,-330) | arch, about 55 m tall, hole 30 wide and 35 high |
+| Long Merrin | (-820,-250) | ridge 420 x 120 m, 60 m high, with the Gut, a slot 28 to 36 m wide, right through it lengthways |
+| Gannet Rock | (150,-470) | slab 38 m high with a wrecked coaster on its ledge (pieces that can fly) |
+| The Teeth | (640..760, 430..500) | two rows of rocks outside the harbour |
+| Wheal Sorrow | cliff at (-900, 760) | three engine houses, chimneys, the shaft's headframe |
+| **The Storm Engine** | reef round (150,-1150), radius 230, flat at y -6 | three masts (62 m) on rock bases at radius 125; the middle 70 m clear for the Breakwater |
+
+Skerries and small stacks between, so there is always something to fly past.
