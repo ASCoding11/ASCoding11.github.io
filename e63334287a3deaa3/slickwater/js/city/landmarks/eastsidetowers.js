@@ -73,7 +73,7 @@
     es23e403: 'k white W | Grey 5 | office', es23e403b: 'k tan W | Grey 5 | office', es24e220: 'k red WS | Grey 4.4 |', es24e340: 'b #a8a59b #6c7070 | Grey 5 | flats',
     es24e214: 'k brown WS | Grey 4.4 | bal=n:.5', es23e149: 'k lime P | Lime 2 | crown=.8 office', esThird309: 'k brown WSW | Gran 4.6 | bal=wn:.12,.88', esThird316: 'k buff NWN | Glass 5 | bal=es:.2,.8g belt=2,-3',
     es23e225: 'k tan T | Lime 6 | crown belt=1', es23e225b: 'k buff NWN | Grey 5 | fresh', esFirst401: 'k brown WNW | Grey 5 | bal=nw:.2,.8s',
-    esFirst401b: 'k brown WNW | Grey 5 | bal=es:.5s', esFirst401c: 'k brown WNW | Grey 5 | bal=s:.5s', esMarginal: 'd #a9a394 #5d6161 | Grey 4 |', esFirst394: 'k red T | Lime 5 | crown belt=1',
+    esFirst401b: 'k brown WNW | Grey 5 | bal=es:.5s', esFirst401c: 'k brown WNW | Grey 5 | bal=s:.5s', esMarginal: 'o #aba596 #6d6b64 | Grey 3.6 | blank f=4', esFirst394: 'k red T | Lime 5 | crown belt=1',
     es23e215: 'k red WS | Black 5 | belt=2,-2', es23e201: 'p pale N | Glass 5 | fresh', es23e340: 'g #828b8f #a9b1b4 #cbd7dc #5d676b | Glass 6 | flats bal=n:.1,.9g',
     es23e150: 'g #7a7f80 #3c4143 #cfd8db | Glass 5 | flats', esThird397: 'd #b9b2a3 #3e4244 | Glass 5 | flats', es23e320: 'k red WSW | Black 4.4 |', esFirst385: 'k buff NWN | Black 5 | bal=ne:.5',
     es23e234: 'd #3f4244 #2b2e30 | Glass 5 | flats', es23e300: 'g #8c9da4 #b4bfc3 #cfe2ea #687a82 | Glass 5 | flats bal=wn:.15,.85g', es23e310: 'k red W | Rust 6 | crown=1.1 belt=1,-2 tank', es23e220: 'k tan W | Rust 6 | belt=2,-2 tank old',
@@ -81,7 +81,7 @@
     esSecond382: 'k white WSW | Black 4.4 | bal=ws:.15,.85', esSecond381: 'k tan WSW | Lime 5 | belt=1,3,-2,-4 corner tank trim=Stripe', esThird280: 'k red NWN | Black 5 | belt=2,-3', esLexington7: 'k red WSW | Marb 4.4 |',
     es22e220: 'k red DSD | Lime 5 |', es22e320: 'k red DSD | Grey 4 |', esFirst342: 'k red DW | Grey 3.4 |', esFirst342b: 'k red DW | Grey 3.4 |',
     esFirst342c: 'k red DW | Grey 3.4 |', esSecond374: 'k tan W | Rust 5 | crown belt=1,-2 tank', esThird267: 'k white WSW | Black 4.6 | bal=sw:.2,.8',
-    esSecond362: 'k red SDS | Lime 5 | crown belt=2,-2 tank', 
+    esSecond362: 'k red SDS | Lime 5 | crown belt=2,-2 tank',
     esGramercypark39: 'k red WSW | Marb 4.4 | bal=s:.5', esSecond371: 'k red SDS | Lime 5 | belt=2,-2 crown tank', es21e214: 'k tan W | Rust 5 | crown tank', es21e200: 'p pale N | Lime 5 | fresh belt=2,-4',
     es21e250: 'k pale NN | Black 5 | bal=e:.5g',
     // 20th to 14th Street
@@ -100,7 +100,7 @@
     esLexington349: 'k lime D | Rust 5.6 | crown belt=1,-2 tank', es40e104: 'k red DS | Rust 5 | crown=.9 belt=1 tank', es40e144: 'k tan S | Rust 5 | crown=.7 belt=1', es40e114: 'k red DS | Rust 5 | crown=.9 belt=1 tank', es40e238: 'k buff S | Lime 5 | crown=.5 office',
     es39e135: 'k tan SDS | Rust 5 | crown=.7 belt=1', es39e23: 'd #b4afa4 #4b4f51 | Glass 5 | flats', es39e24: 'k tan DSD | Rust 5 | crown=.9 belt=1 tank', esPark71: 'k red DSD | Lime 6 | crown belt=2,-2 tank', es38e325: 'k tan T | Rust 5.6 | crown belt=1,-2 tank',
     esLexington309: 'k red SDDS | Lime 5 | crown=.9 belt=2,-2 tank', esSecond699: 'k red WS | Black 4.4 |', esMadison240: 'k tan W | Lime 5.6 | crown belt=1,-2 tank', es38e14: 'k tan T | Rust 5.6 | crown belt=1,-2 tank', es38e210: 'k red SDS | Rust 5 | crown=.7 belt=1',
-    esLexington305: 'k buff SDDS | Rust 5 | crown=.9 belt=2,-2 tank', esPark56: 'g #77736b #b7a27c #cfd8d8 #8b8a83 | Glass 6 | office', es37e417: 'k buff P | Grey 5 | blank office', esPark56b: 'g #77736b #b7a27c #cfd8d8 #8b8a83 | Glass 6 | office', esMadison240b: 'k lime T | Rust 5.6 | crown belt=1,-2 tank',
+    esLexington305: 'k buff SDDS | Rust 5 | crown=.9 belt=2,-2 tank', esPark56: 'g #77736b #b7a27c #cfd8d8 #8b8a83 | Glass 6 | office', es37e417: 'o #a39a88 #6d6b64 | Grey 4 | blank f=4', esPark56b: 'g #77736b #b7a27c #cfd8d8 #8b8a83 | Glass 6 | office', esMadison240b: 'k lime T | Rust 5.6 | crown belt=1,-2 tank',
     esPark52: 'g #8f9698 #5c6467 #d2dfe3 | Glass 5 | flats', es37e207: 'k tan S | Rust 5 | crown=.7 belt=1', esSecond685: 'k brown SDS | Lime 5 | crown=.7 belt=1', esPark55: 'k tan DS | Lime 6 | crown belt=2,-2 tank', es37e213: 'k buff DSD | Rust 5 | crown=.9 belt=2,-2 tank',
     es37e9: 'k tan W | Rust 5.6 | crown belt=1,-2 tank', es37e117: 'k red WSW | Gran 4.4 |', es37e148: 'k white WSW | Gran 4.4 |', es37e156: 'k red DSD | Rust 5 | crown=.9 belt=1 tank', esLexington288: 'k red WSW | Grey 4.4 | bal=nswe:.5',
     es36e15: 'k red SDDS | Rust 5 | crown=.7 belt=1', esSecond657: 'k beige WS | Grey 4.4 |', es36e138: 'k tan DS | Rust 5 | crown=.9 belt=1 tank', es36e110: 'k beige WSW | Black 4.4 |', es36e144: 'k red SDDS | Rust 5 | crown=.9 belt=1 tank',
@@ -125,6 +125,9 @@
     es21e329: 'k buff P | Grey 5 | blank office', es21e311: 'k red WSW | Grey 4.4 |', es21e207: 'k brown SDS | Lime 5 | crown=.7 belt=1', esThird247: 'k buff D | Lime 5.6 | crown belt=1', esSecond345: 'k grey N | Glass 5 | office',
     es20e304: 'k white WSW | Gran 4.4 |', es20e332: 'k red P | Grey 3 | bare', es19e216: 'b #a9a89f #6e7678 | Black 5 |', es18e157: 'k red WSW | Black 4.4 |', es18e232: 'k buff DS | Rust 5 | crown=.7 belt=1',
     es18e350: 'k grey N | Glass 5 |', es17e143: 'k red P | Grey 3 | bare', es17e135: 'k red WS | Gran 4.4 |', esThird179: 'k white WSW | Black 4.4 |', es17e140: 'k red S | Rust 5 | crown=.7 belt=1',
-    esThird147: 'k red WSW | Black 4.4 |', es15e207: 'k buff SDS | Rust 5 | crown=.7 belt=1', es15e338: 'k buff DSD | Rust 5 | crown=.7 belt=1', es15e244: 'k buff P | Lime 3 | blank', es14e235: 'k red NW | Gran 4.4 | bal=nswe:.5'
+    esThird147: 'k red WSW | Black 4.4 |', es15e207: 'k buff SDS | Rust 5 | crown=.7 belt=1', es15e338: 'k buff DSD | Rust 5 | crown=.7 belt=1', es15e244: 'k buff P | Lime 3 | blank', es14e235: 'k red NW | Gran 4.4 | bal=nswe:.5',
+    // small houses one at a time: the 1891 Romanesque corner at Third and 16th, the inn in two houses of 1834 on Irving Place, side-street oddments
+    esThird167: 'k red DS | Rust 5 | crown=1 belt=1,-1', esIrving56: 'k salmon S | Rust 1.2 | old bare noshops', esIrving56b: 'k salmon S | Rust 1.2 | old bare', es40e134: 'k beige WSW | Gran 4 |', es39e142: 'k red S | Lime 4 | crown=.6 old', es39e144: 'k maroon S | Lime 3.9 | crown=.6 old',
+    es32e207: 'k tan D | Rust 4.6 | crown=.7 belt=1', es31e215: 'k red S | Rust 3.6 | crown=.6 old', es31e221: 'k brown S | Rust 3.8 | crown=.6 old', es29e203: 'k buff S | Lime 3.6 | crown=.6 old',
   });
 })();

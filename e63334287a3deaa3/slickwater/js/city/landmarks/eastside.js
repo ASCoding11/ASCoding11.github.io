@@ -2,7 +2,7 @@
  * The East Side from 14th to 42nd Street (list `eastside`, see MANHATTAN.md): the bigger buildings between the famous ones, each known by its address. ONE LINE EACH in T:
  *
  *   id: 'skin colour rhythm | foot height | what else'
- *     skin    k brick with windows in groups · p stone or concrete panels with holes · g glass from edge to edge · b bands of windows · v piers that run up · d windows deep in a concrete grid
+ *     skin    k brick with windows in groups · p stone or concrete panels with holes · g glass from edge to edge · b bands of windows · v piers that run up · d windows deep in a concrete grid · o the open decks of a garage
  *     colour  a name in C, or a hex number
  *     rhythm  (k, p) the windows of a front from its corner to its middle, the other half mirrored: W wide · D a pair · S one sash · T three small-paned · N floor to ceiling · B a bathroom's
  *     foot    a name in FEET and its height in metres
@@ -31,7 +31,8 @@
   };
   var KIN = {
     g: { bay: 1.5, fh: 3.85, w: 1.45, h: 3.6, sill: 0.14, dep: 0.04, fr: 0.03, tex: 'stucco', f0: 0.2, bl: 0.12, metal: 0.4, rough: 0.3, grit: 0.12, lit: 0.8 }, b: { bay: 1.5, fh: 3.7, w: 1.5, h: 1.95, sill: 0.95, mw: 0.06, dep: 0.08, fr: 0.04, tex: 'stucco', f0: 0.13, bl: 0.3, rough: 0.5, grit: 0.4, lit: 0.9 },
-    v: { bay: 1.5, fh: 3.7, w: 1.12, h: 2.5, sill: 0.75, dep: 0.26, span: 1, fr: 0.03, tex: 'stucco', f0: 0.15, bl: 0.25, metal: 0.25, rough: 0.45, grit: 0.3, lit: 0.9 }, d: { bay: 2.7, fh: 3.75, w: 1.95, h: 2.3, sill: 0.75, dep: 0.8, tex: 'concrete', bl: 0.25, grit: 0.7 }
+    v: { bay: 1.5, fh: 3.7, w: 1.12, h: 2.5, sill: 0.75, dep: 0.26, span: 1, fr: 0.03, tex: 'stucco', f0: 0.15, bl: 0.25, metal: 0.25, rough: 0.45, grit: 0.3, lit: 0.9 }, d: { bay: 2.7, fh: 3.75, w: 1.95, h: 2.3, sill: 0.75, dep: 0.8, tex: 'concrete', bl: 0.25, grit: 0.7 },
+    o: { bay: 5.4, fh: 3, w: 5.05, h: 1.55, sill: 1.15, dep: 0.5, px: 1, py: 1, fr: 0.01, tex: 'concrete', gl: '#1c1d1d', bl: 0, f0: 0.01, rough: 0.95, lit: 0, grit: 0.8 }
   };
   // ------------------------------------------------------------------ the foot: what the lowest floors are made of
   var foot = { kind: 1, bay: 4.4, fh: 4.6, w: 3.2, h: 3.1, sill: 0.75, n: 2, mw: 0.08, dep: 0.25, px: 1, py: 1, fr: 0.06, bl: 0.25, e: 0.6, lit: 2, f0: 0.08 };
@@ -75,7 +76,7 @@
   O.front = function (k, s) { return E.front(k, s[0], s[1], s[2]); };
   O.along = function (s, x) { return s[0] === 's' ? s[1] + x : s[0] === 'n' ? s[1] - x : s[0] === 'w' ? s[2] + x : s[2] - x; };   // x to the right in the front's frame -> the world's x or z
   O.slab = function (k, x0, x1, y0, y1, z1, s, o) { V.slab(k, x0, x1, y0, y1, z1, s, o); };
-  O.balcony = function (k, x, w, y, d, rail) { V.slab(k, x - w / 2, x + w / 2, y - 0.2, y, d, 'esSlab', { under: true }); if (rail === 'solid') V.slab(k, x - w / 2, x + w / 2, y, y + 1.02, d, 'esSlab', { z0: d - 0.12 }); else V.slab(k, x - w / 2, x + w / 2, y + 0.1, y + 1.05, d + 0.02, rail, { z0: d - 0.03 }); [-1, 1].forEach(function (q) { k.quad([x + q * w / 2, y + 0.1, q > 0 ? d : 0], [x + q * w / 2, y + 0.1, q > 0 ? 0 : d], [x + q * w / 2, y + 1.05, q > 0 ? 0 : d], [x + q * w / 2, y + 1.05, q > 0 ? d : 0], rail === 'solid' ? 'esSlab' : rail, P0); }); };
+  O.balcony = function (k, x, w, y, d, rail) { V.slab(k, x - w / 2, x + w / 2, y - 0.2, y, d, 'esSlab', { under: true }); if (rail === 'solid') V.slab(k, x - w / 2, x + w / 2, y, y + 1.02, d, 'esSlab', { z0: d - 0.12 }); else V.slab(k, x - w / 2, x + w / 2, y + 0.1, y + 1.05, d + 0.02, rail, { z0: d - 0.03, top: false, noEnds: true }); [-1, 1].forEach(function (q) { k.quad([x + q * w / 2, y + 0.1, q > 0 ? d : 0], [x + q * w / 2, y + 0.1, q > 0 ? 0 : d], [x + q * w / 2, y + 1.05, q > 0 ? 0 : d], [x + q * w / 2, y + 1.05, q > 0 ? d : 0], rail === 'solid' ? 'esSlab' : rail, P0); }); };
   O.tank = function (k, x, z, y, r) { [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) { k.box(x + a * r * 0.6, z + b * r * 0.6, 0.18, 0.18, y, y + 2.6, 'esBronze', { plain: true, top: null }); }); }); k.cap([x - r, z - r, x + r, z - r, x + r, z + r, x - r, z + r], y + 2.6, 'esBronze', { down: true }); k.lathe(x, z, [[r, y + 2.6], [r * 0.97, y + 6.2], [r * 1.08, y + 6.2], [0, y + 7.9]], 10, 'esTank'); };
   O.shops = function (id, rows, c, w) { var n = E.ROWS.length; E.shopRow(id, rows, c, w); V.GRAND = (V.GRAND || []).concat(E.ROWS.slice(n)); };
 
@@ -131,7 +132,7 @@
   // ------------------------------------------------------------------ a line of T becomes a building
   O.read = function (id, line) {
     var d = DATA[id], p = line.split('|').map(function (s) { return s.trim(); }), a = p[0].split(/\s+/), b = p[1].split(/\s+/), q = { id: id, a: d.a, o: {}, main: 0 }, t0 = d.t[0]; (p[2] || '').split(/\s+/).forEach(function (w) { if (w) { var i = w.indexOf('='); if (i < 0) q.o[w] = '1'; else q.o[w.slice(0, i)] = w.slice(i + 1); } });
-    q.old = !!q.o.old || d.y > 1800 && d.y < 1946 && !q.o.fresh; q.fresh = !!q.o.fresh || d.y > 1994; q.office = !!q.o.office || /[gbvd]/.test(a[0]) && !q.o.flats; q.gh = Math.min(+b[1] || 5, t0[1] > 6 ? t0[1] : 99); q.foot = 'esf' + b[0]; q.footP = q.foot + 'P'; if (q.o.blank) q.foot = q.footP; if (q.o.f) d.f = +q.o.f; var F = O.floors(d, q.gh); q.f = F.f; q.top = F.top; q.n = F.n;
+    q.old = !!q.o.old || d.y > 1800 && d.y < 1946 && !q.o.fresh; q.fresh = !!q.o.fresh || d.y > 1994; q.office = !!q.o.office || /[gbvdo]/.test(a[0]) && !q.o.flats; q.gh = Math.min(+b[1] || 5, t0[1] > 6 ? t0[1] : 99); q.foot = 'esf' + b[0]; q.footP = q.foot + 'P'; if (q.o.blank) q.foot = q.footP; if (q.o.f) d.f = +q.o.f; var F = O.floors(d, q.gh); q.f = F.f; q.top = F.top; q.n = F.n;
     if (/[kp]/.test(a[0])) { q.s = { k: 1, c: a[1], pat: a[2] || 'S', age: q.fresh ? 'n' : q.old ? 'o' : 'm' }; q.plain = O.win(a[1], 'P', q.s.age); (q.s.pat + (q.o.corner ? 'W' : '') + (q.o.sides || '').replace(/[a-z=,]/g, '')).split('').forEach(function (t) { O.win(a[1], t, q.s.age); }); /* (all looks have to be there before the table is made) */ if (q.o.sides) { q.s.sides = {}; q.o.sides.split(',').forEach(function (u) { q.s.sides[u[0]] = u.slice(1); }); } } else { var c = tone(a[1]), n = 'est_' + id; S(n, Object.assign({ kind: 1, n: 1, px: 1, py: 1, e: 0.3, wall: c[1] }, KIN[a[0]], C[a[1]] && !/g/.test(a[0]) ? { tex: c[0] } : {}, { mu: a[2] || c[1] }, a[3] ? { gl: a[3] } : {}, a[4] ? { sp: a[4] } : {}, q.o.bay ? { bay: +q.o.bay, w: q.o.bay * KIN[a[0]].w / KIN[a[0]].bay } : {})); q.plain = n + 'P'; S(q.plain, { kind: 0 }, n); q.s = { st: n, plain: q.plain }; } if (q.o.bare) q.foot = q.footP = q.plain;
     if (q.o.on) { var u = q.o.on.split(':'), m = 'eso_' + id; S(m, Object.assign({}, KIN[u[1]], { kind: 1 }), q.s.st); q.s.on = {}; u[0].split('').forEach(function (c) { q.s.on[c] = m; }); }
     q.s.plain = q.plain; q.s.par = q.old ? 1.2 : 1; q.trim = q.o.trim ? q.o.trim === 'self' ? q.plain : 'es' + q.o.trim : q.old ? 'esStone' : q.plain; q.lo = +q.o.lo || 1;

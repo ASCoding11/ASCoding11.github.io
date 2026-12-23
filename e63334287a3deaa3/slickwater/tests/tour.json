@@ -443,5 +443,13 @@
 {"area": "chelsea", "name": "The empty hotel lot opposite the station", "at": [6, 1.7, 1002, 90, 4]},
 {"area": "chelsea", "name": "The empty hotel lot from the air", "at": [-20, 45, 1050, 55, -28]},
 {"area": "central park", "name": "From the Mall through the arcade to the angel", "at": [216.6, 1.8, -2133, -13, 1]},
+{"area": "eastside", "name": "The mouth of the Midtown Tunnel", "at": [1500, 1.7, 680, 90, 8]},
+{"area": "eastside", "name": "The ferry landing and the heliport, 34th", "at": [1900, 30, 800, 170, -10]},
+{"area": "eastside", "name": "Curry Hill, Lexington and 28th", "at": [1050, 1.7, 1345, 90, 12]},
+{"area": "eastside", "name": "Third and 16th, 1891", "at": [1213, 1.7, 2292, 40, 18]},
+{"area": "eastside", "name": "The inn on Irving Place", "at": [1050, 1.7, 2198, 75, 10]},
+{"area": "eastside", "name": "The garage at the end of 23rd", "at": [2005, 1.7, 1722, 90, 10]},
+{"area": "eastside", "name": "Engine 16, Ladder 7", "at": [1366, 1.7, 1270, 180, 8]},
+{"area": "eastside", "name": "St Illuminator's, 27th", "at": [1300, 1.7, 1438, 10, 15]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

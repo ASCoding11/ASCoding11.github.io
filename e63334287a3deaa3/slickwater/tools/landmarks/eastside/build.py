@@ -13,7 +13,7 @@ from shapely.ops import unary_union
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, '..')]
 from tiers import snapper, clean
 from sect import rings
-SKIP = {'es41e325'}   # somebody else's under another name (essex41)
+SKIP = {'es41e325', 'es23e143', 'esGramercypark45', 'esGramercypark44', 'esLexington1', 'es23e135'}   # somebody else's under another name (essex41, steppedHotel, parkNorth45, parkNorth44, lexFirst, collegeHotel)
 ORD = {'1': 'First', '2': 'Second', '3': 'Third'}
 def name(a):
     a = a.lower().replace('avenue', 'av').replace('street', 'st'); m = re.match(r'([\d-]+)\s+(east|west|e)\s+(\d+)', a)
@@ -40,7 +40,8 @@ def tiers(P, tol, step, mn, same):
         if len(e) >= 6: out.append([a, b, e] + ([h] if h else []))
     return out
 # smaller ones that have a face: churches, libraries, firehouses, a school ... (where they stand)
-PICK = [(1307.7, 1404.2), (1354, 1144.1), (1104.1, 1244.7), (1178.7, 1136), (1326.7, 1785.4), (1363.5, 1304.2), (1351.7, 427.3), (1154.3, 1807.1), (1131.4, 916.9), (1549.3, 2009.9), (1395.4, 2396.6), (863.3, 592.5), (858.3, 600.9), (1273, 1729.3), (1255.5, 1728.2), (1270.2, 1298.2), (1155.9, 2192.2), (1398.4, 1973.7), (1116.7, 1335.8)]
+PICK = [(1307.7, 1404.2), (1354, 1144.1), (1104.1, 1244.7), (1178.7, 1136), (1326.7, 1785.4), (1363.5, 1304.2), (1351.7, 427.3), (1154.3, 1807.1), (1131.4, 916.9), (1549.3, 2009.9), (1395.4, 2396.6), (863.3, 592.5), (858.3, 600.9), (1273, 1729.3), (1255.5, 1728.2), (1270.2, 1298.2), (1155.9, 2192.2), (1398.4, 1973.7), (1116.7, 1335.8),
+        (1233.2, 2271.4), (1250, 1263.8), (1118.8, 497.9), (1125.2, 502.2), (1093.4, 420.7), (1281.5, 1094.8), (1296.7, 1103.5), (1257.6, 1010.2), (1077.6, 2185.2), (1081.5, 2191.8)]
 def wanted(r):
     v = r['H'] * r['A']; c = r['cls'][:1]
     return v >= least or any(abs(r['x'] - x) < .2 and abs(r['z'] - z) < .2 for x, z in PICK) or v >= 8000 and c not in ('M', 'Y', 'P', 'J') and (r['yr'] >= 1918 or c and c in 'OHIWDR' and r['H'] > 24)
