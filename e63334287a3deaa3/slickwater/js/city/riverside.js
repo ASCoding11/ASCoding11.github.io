@@ -34,7 +34,7 @@
     for (k in t.props) { if (+k > 16 && +k < 23) continue; var B = t.props[k]; for (i = 0; i < B.length; i += 6) put(B[i], B[i + 2], +k === 3 ? 2.2 : 0.7); } yield;
     var box = function (b) { if (b.y0 > 2.2 || b.y1 < 0.3 || b.x < t.x0 - 40 || b.x > t.x0 + 296 || b.z < t.z0 - 40 || b.z > t.z0 + 296) return; W.push([b.x, b.z, Math.cos(b.yaw || 0), Math.sin(b.yaw || 0), b.hx, b.hz]); };
     o.parks.forEach(function (p) { (p.cells || []).forEach(function (c) { c.b.forEach(box); }); }); yield;
-    (RP.Landmarks && RP.Landmarks.list || []).forEach(function (l) { if (l.boxes && Math.abs(l.x - t.x0 - 128) < 260 && Math.abs(l.z - t.z0 - 128) < 260) l.boxes.forEach(box); }); yield;
+    (RP.Landmarks ? RP.Landmarks.housesBy(t.x0 + 128, t.z0 + 128, 368) : []).forEach(function (l) { if (l.boxes && Math.abs(l.x - t.x0 - 128) < 260 && Math.abs(l.z - t.z0 - 128) < 260) l.boxes.forEach(box); }); yield;
     var KEEP = RP.Yards && RP.Yards.keep || [], L = o.L, S = o.S;
     function free(x, z, r) {
       if (x < t.x0 || z < t.z0 || x >= t.x0 + 256 || z >= t.z0 + 256) return false; var a, b, q, i, k, u, v; for (i = 0; i < 5; i++) { u = x + (i === 1 ? r : i === 2 ? -r : 0) * 0.8; v = z + (i === 3 ? r : i === 4 ? -r : 0) * 0.8; if (!PAVED[kind(t, u, v)]) return false; }

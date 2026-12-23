@@ -343,8 +343,10 @@
     return c.pk;
   }
   var TOP = 30;   // so many of the nearest are looked at closely
+  // how far off he likes to fight. Without it a pistol guard went from car to car away from you and shot from 35 m, where you hardly saw him
+  function comfort(g) { var d = g.def; return d.scope ? 60 : d.pellets ? 11 : d.cat === 'pistol' || d.cat === 'smg' ? 16 : 22; }
   function pickCover(g, kp) {
-    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null;
+    var pts = W.coverNear(g.pos.x, g.pos.z, g.retreat ? 30 : 22, _cl), range = g.def.range ? Math.min(28, g.def.range[1] * 0.7) : 20, i, k, n = 0, y = RP.G.player.yaw, fx = Math.sin(y), fz = Math.cos(y), me = Math.hypot(kp.x - g.pos.x, kp.z - g.pos.z), rm = RP.Rooms && RP.Rooms.of(g.pos.x, g.pos.z, g.pos.y + 0.5), rid = rm ? rm.id : null, cf = comfort(g);
     for (i = 0; i < pts.length; i++) {
       var c = pts[i], near = rid || c.room ? 2.4 : 3.5, nice = rid || c.room ? 4.5 : 7; if (rid && !g.retreat ? c.room !== rid : c.room && c.room !== rid) continue;     // (indoors: he doesn't leave the room to look for something to hide behind)
       if (c.taken && c.taken !== g && c.taken.alive && !c.taken.ko || c === g.badCover || Math.abs(c.y - g.pos.y) > 4) continue;
@@ -352,6 +354,7 @@
       var dSelf = Math.hypot(c.x - g.pos.x, c.z - g.pos.z), s = protect * 3 - dSelf * 0.2;
       if (dpc > range) s -= (dpc - range) * 0.25; if (dpc < nice) s -= (nice - dpc) * 0.9;
       if (((c.x - g.pos.x) * (kp.x - g.pos.x) + (c.z - g.pos.z) * (kp.z - g.pos.z)) > me * me * 0.8 && dSelf > me * 0.8) s -= 6;   // (never past you)
+      if (g.retreat) { if (dpc > cf * 1.4) s -= (dpc - cf * 1.4) * 0.8; } else if (dpc > cf) s -= (dpc - cf) * 0.3 + Math.max(0, dpc - Math.max(cf, me)) * 0.7;   // (never far out, and hardly ever further than he is)
       if (g.retreat) s += dpc * 0.22; else s -= Math.abs(dpc - range * 0.55) * 0.06 * g.ty.aggr;
       if (g.flank) s += (1 - Math.abs((c.x - kp.x) * fx + (c.z - kp.z) * fz) / dpc) * 5;                       // to your side, out of what you are looking at
       if (g.crowd) s -= g.crowd(c);
@@ -365,7 +368,9 @@
       no = false; c = _top[i].c; var q = c.pk, sc = _top[i].s; if (W.los(c.x, c.y + (c.low ? 0.8 : 1.4), c.z, kp.x, kp.y + 1.4, kp.z)) sc -= 4; if (!W.los(q.x, q.y + 1.5, q.z, kp.x, kp.y + 1.2, kp.z)) { sc -= g.retreat ? 3 : sit ? 5 : 9; no = true; }   // (somebody alone never does)
       if (sc > bs) { bs = sc; best = c; blind = no; }
     }
-    g.noShot = blind; return bs > -8 ? best : null;
+    // nothing here he could fire from, and he sees you now: better on his feet and moving than behind something useless
+    if (blind && g.sees && !g.retreat && !g.mate && !g.flank && me < cf * 1.6 && !(g.sup >= 40)) { g.noShot = false; return null; }
+    g.noShot = blind && bs > -8; return bs > -8 ? best : null;
   }
 
   // ------------------------------------------------------------------ squads: everybody on one side who is in the fight
@@ -530,8 +535,8 @@
     }
     // cover: choose, or choose again when you got round it
     g.coverT -= dt;
-    if (!g.cover || g.coverT <= 0 || g.atCover && broken(g, kp)) {
-      var old = g.cover; drop(g); g.cover = g.ty.stay ? null : pickCover(g, kp); if (g.cover) g.cover.taken = g; g.coverT = 7 + Math.random() * 7; g.atCover = !!old && old === g.cover; if (!g.atCover) { g.path = null; if (g.cover && seen && Math.random() < 0.12) shoutWhere(g, p); }
+    if (!g.cover && (now >= (g.openT || 0) || g.duckT > 0 && now >= g.openT - 1.6) || g.cover && (g.coverT <= 0 || g.atCover && broken(g, kp))) {
+      var old = g.cover; drop(g); g.cover = g.ty.stay ? null : pickCover(g, kp); if (g.cover) g.cover.taken = g; else g.openT = now + 2 + Math.random() * 1.5; g.coverT = 7 + Math.random() * 7; g.atCover = !!old && old === g.cover; if (!g.atCover) { g.path = null; if (g.cover && seen && Math.random() < 0.12) shoutWhere(g, p); }
     }
     var fire = false, c = g.cover; g.crouch = 0;
     if (c && !g.atCover) {

@@ -87,4 +87,22 @@ face(x0 + 2 * w, z1 - d, 0, 4, w, ['', '', '', '', '12.1']); face(x1 - w, z0 + 2
     RP.City.on('tile', function (t) { if (!RP.Pool || !RP.Flora || !RP.Flora.addTree) return; var M = G.filter(function (g) { return Math.floor(g[1] / 256) === t.tx && Math.floor(g[2] / 256) === t.tz; }); if (!M.length) return; var A = RP.Pool.set(); M.forEach(function (g) { var yaw = g[1] * 7.3 % 6.28; if (g[5]) RP.Flora.addTree(A, g[0], g[1], g[4], g[2], yaw, g[3]); else A.add(g[0], g[1], g[4], g[2], yaw, g[3], g[3]); }); RP.Pool.put('church garden ' + t.k, A); });
     RP.City.on('drop', function (t) { if (RP.Pool && RP.Pool.drop && G.some(function (g) { return Math.floor(g[1] / 256) === t.tx && Math.floor(g[2] / 256) === t.tz; })) RP.Pool.drop('church garden ' + t.k); });
   });
+
+  // ------------------------------------------------------------------ Seventh Avenue, 32nd to 33rd: the great hotel opposite the station was pulled down in 2023; the lot stands empty behind its fence, the stumps of the columns boxed in plywood
+  S('plFence', { kind: 0, tex: 'stucco', wall: '#2f4a3a', rough: 0.8 }); S('plPly', { kind: 0, tex: 'stucco', wall: '#a98a5c', rough: 0.9 }); S('plSlab', { kind: 0, tex: 'stucco', wall: '#85827b', rough: 0.95 });
+  L.add('pennLot', {
+    x: 69.6, z: 1002.5, near: 160, high: 5, cut: [[69.6, 1002.5, 3]],
+    each: function (fn) { for (var i = 0; i < 13; i++) for (var j = 0; j < 6; j++) if ((i * 7 + j * 5) % 11 !== 3 && !(i < 3 && j > 1 && j < 4)) fn(25.6 + i * 8.5, 978 + j * 9.6, 1.1 + ((i * 5 + j * 3) % 4) * 0.35); },   // where the stumps are
+    shell: function (k) {
+      var x0 = 17.6, x1 = 135.3, z0 = 972, z1 = 1031.9, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0;
+      k.cap([x0, z0, x1, z0, x1, z1, x0, z1], 0.12, 'plSlab');
+      [[cx, z0, w, 0.16], [cx, z1, w, 0.16], [x1, cz, 0.16, d], [x0, z0 + d * 0.21, 0.16, d * 0.42], [x0, z1 - d * 0.21, 0.16, d * 0.42]].forEach(function (f) { k.box(f[0], f[1], f[2], f[3], 0, 2.5, 'plFence', { plain: true }); k.solid(f[0], f[1], f[2] / 2, f[3] / 2, 0, 2.5); });   // the gate on the avenue stands open
+      this.each(function (x, z, h) { k.solid(x, z, 0.65, 0.65, 0, h); });
+    },
+    detail: function (k) {   // posts and rails behind the boards, a heap of rubble, two cabins for the watchmen
+      this.each(function (x, z, h) { k.box(x, z, 1.3, 1.3, 0.1, h, 'plPly', { plain: true }); });
+      var i, q; for (i = 0; i <= 24; i++) { q = 18 + i * 4.85; [972.2, 1031.7].forEach(function (z) { k.box(q, z, 0.1, 0.24, 0, 2.7, 'plPly', { plain: true }); }); }
+      [[120, 985, 3.4, 2.2], [124, 989, 2.4, 1.5], [117, 990, 2, 1.1]].forEach(function (r) { k.lathe(r[0], r[1], [[r[2], 0.1], [r[2] * 0.6, r[3] * 0.7], [0, r[3]]], 7, 'plSlab', { flat: true }); });
+    }
+  });
 })();

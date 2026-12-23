@@ -12,6 +12,8 @@ SAID = dict(guard=dict(G['guard'], out=['You can\'t be in here.', 'This floor is
     crowd=dict(G['crowd'], fright=['Somebody call the police!', 'Oh my God, run!', 'Get inside! Get inside!'], gun=['They\'ve got a gun!', 'Okay, okay, take it easy!'], car=['Are you out of your mind?', 'This is a sidewalk!'], rob=['Hey! That\'s mine!', 'Stop, thief!']),
     driver=dict(horn=['Come on, move it!', 'It\'s green, pal! Green!', 'Pick a lane!'], hit=['My car! Look at my car!', 'You better have insurance!'], taken=['Hey! That\'s my car!', 'What are you doing? Get off!']))
 CALM = {'see', 'hear', 'lost', 'calm', 'out', 'chat', 'see_crooks', 'hear_crooks', 'lost_crooks', 'calm_crooks'}
+# said faster than this, a speech recognizer hears 'Do close', 'A turnaround', 'Screen pal'
+SLOW = {'Too close, too close!': .84, 'Hey! Turn around!': .92, "It's green, pal! Green!": .84}
 def words(t): return re.sub(r'[^.!?]*\{p\}[^.!?]*[.!?]?', '', t).replace('\u2019', "'").replace('Un-be-lievable', 'Unbelievable').strip()      # (a street in a shout is left out: nobody recorded three hundred of them shouting)
 NTH = 'zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split(); TEN = 'x x twent thirt fort fift sixt sevent eight'.split()
 def nth(n): return NTH[n] if n < 20 else TEN[n // 10] + 'ieth' if n % 10 == 0 else TEN[n // 10] + 'y-' + NTH[n % 10]
@@ -40,7 +42,7 @@ def shout(y, loud):
 def walkie(y): y = filt(filt(y, 'highpass', 420), 'lowpass', 3000); r = np.sqrt((y ** 2).mean()); return np.tanh(y / r * .7)      # (the set's hiss lies under the whole sentence: js/audio.js)
 def one(a):
     import speak; from band import limiter; g, k, t, v = a; crooks = 'crooks' in k; who, sp = WHO['crooks' if crooks else g][v]
-    w = speak.say(t, who, 1.4 if t in ('East', 'West') and g == 'radio' else sp * (.94 if k in CALM else 1), threads=1)
+    w = speak.say(t, who, 1.4 if t in ('East', 'West') and g == 'radio' else sp * (.94 if k in CALM else SLOW.get(t, 1)), threads=1)
     if t == 'East' and g == 'radio': w = w[:-3360].copy(); w[-240:] *= np.linspace(1, 0, 240)      # (its t let go sounds like 'Easter Fifty-third Street': cut off before that)
     y = S.resample_poly(w, 147, 80)[:, None]; y = walkie(y) if g == 'radio' else shout(y, k not in CALM)
     for _ in range(2): y = limiter(y * 10 ** ((-18 - average(np.concatenate([y, y]) if len(y) < SR * .5 else y)) / 20))

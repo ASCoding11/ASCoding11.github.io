@@ -54,6 +54,10 @@
   });
   S('pkGranDk', { kind: 0, tex: 'stone', wall: '#5f5a53', rough: 0.55, jw: 1.5, jh: 0 }); S('muSoil', { kind: 0, tex: 'dirt', wall: '#4a4233', rough: 0.95 });
 
+  // ------------------------------------------------------------------ Wall Street at Broad Street, and Broad Street down to Exchange Place: Belgian block from curb to curb (it runs under the sidewalk's edge)
+  if (K) K.add('broadWall', { box: [844, 5942, 904, 6058], near: 60, J: { b: [844, 5942, 904, 6058], l: [], t: [], e: [], p: {}, n: [], r: [], s: [], g: [] }, build: [],
+    ground: [[846, 5948.5, 874.5, 5952.5, 874.5, 5964, 846, 5956], [874.5, 5952.5, 901, 5959, 901, 5968.5, 889.5, 5969.5, 873.5, 5966.5], [873.5, 5966.5, 889.5, 5969.5, 896.2, 6054, 880, 6054]].map(function (q) { return ['setts', -0.137, q, true]; }) });
+
   // ------------------------------------------------------------------ the ball court on the other side of West Street: a painted wall under its fence
   L.add('courtMural', { x: 233, z: 5064, near: 110, local: true, shell: function (k) {
     [[[207.4, 5063.2], [225.6, 5063.8]], [[229.2, 5063.95], [237.2, 5064.25]], [[237.2, 5064.25], [257.6, 5065.25]]].forEach(function (s) { var l = V.front(k, s[0], s[1]); k.box(l / 2, -0.25, l, 0.5, 0, 0.98, 'muS0', { plain: true }); k.solid2(l / 2, -0.25, l / 2, 0.25, 0, 0.98); }); k.at();
