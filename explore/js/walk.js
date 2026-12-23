@@ -10,7 +10,7 @@
   const EX = G.EX = G.EX || {}, { clamp, lerp } = EX.util, D = G.document, EYE = 1.68, BODY = 0.36, HASH = 8;
   EX.Walk = function (W, stage, opts) {
     const A = this, cam = W.camera, keys = {}, hash = new Map(), solid = W.built.solid, touch = { move: null, look: null, mx: 0, my: 0 };
-    A.x = 0; A.y = 0; A.z = 0; A.yaw = 0; A.pitch = 0; A.fly = false; A.on = false; A.speed = 0; A.dist = 0; A.fov = 62; A.sens = 1; let vx = 0, vy = 0, vz = 0, bob = 0, h = 0, flight = null, tyaw = 0, tpitch = 0;
+    A.x = 0; A.y = 0; A.z = 0; A.yaw = 0; A.pitch = 0; A.fly = false; A.on = false; A.speed = 0; A.dist = 0; A.fov = 62; A.sens = 1; let vx = 0, vy = 0, vz = 0, bob = 0, h = 0, flight = null, tyaw = 0, tpitch = 0, eye = EYE;
     // walls and trunks, kept by the square they stand in
     const put = (i, j, v) => { const k = i * 100003 + j, a = hash.get(k); if (a) a.push(v); else hash.set(k, [v]); };
     for (let n = 0; n < solid.length; n += 4) { const x0 = solid[n], y0 = solid[n + 1], x1 = solid[n + 2], y1 = solid[n + 3], a = Math.floor(Math.min(x0, x1) / HASH - 0.1), b = Math.floor(Math.max(x0, x1) / HASH + 0.1), c = Math.floor(Math.min(y0, y1) / HASH - 0.1), d = Math.floor(Math.max(y0, y1) / HASH + 0.1); for (let i = a; i <= b; i++) for (let j = c; j <= d; j++) put(i, j, n); }
@@ -27,7 +27,11 @@
       }
       return [x, y];
     }
-    A.put = (x, y, yaw, pitch, z) => { flight = null; h = W.floor(x, y, z); [A.x, A.y] = push(x, y); A.yaw = tyaw = yaw; A.pitch = tpitch = pitch || 0; h = W.floor(A.x, A.y, z); A.z = h + EYE; vx = vy = vz = 0; A.fly = false; place(); };
+    // place.js may say how high your eyes can be somewhere low (stoop), and what flyers have to go round (hulls): pyramids, each
+    // { x, y, a, b: half its sides, g: the level of its foot, h: how high its sides would meet, top: how high it stands }
+    const PL = EX.place || {}, stoop = (x, y, z) => PL.stoop && PL.stoop(x, y, z) || EYE, roof = (x, y, z) => PL.roofed && PL.roofed(x, y, z);
+    const keepOut = () => { for (const q of PL.hulls || []) { const z = A.z - q.g - 1.6; if (z > q.top) continue; const f = Math.max(0, 1 - Math.max(0, z) / q.h), a = q.a * f + 1.5, b = q.b * f + 1.5, dx = A.x - q.x, dy = A.y - q.y; if (Math.abs(dx) >= a || Math.abs(dy) >= b) continue; if (a - Math.abs(dx) < b - Math.abs(dy)) A.x = q.x + (dx < 0 ? -a : a); else A.y = q.y + (dy < 0 ? -b : b); } };
+    A.put = (x, y, yaw, pitch, z) => { flight = null; h = W.floor(x, y, z); [A.x, A.y] = push(x, y); A.yaw = tyaw = yaw; A.pitch = tpitch = pitch || 0; h = W.floor(A.x, A.y, z); A.z = h + (eye = stoop(A.x, A.y, h)); vx = vy = vz = 0; A.fly = false; place(); };
     const place = () => { cam.position.set(A.x, A.z, -A.y); cam.rotation.set(A.pitch, -A.yaw, 0); };
     // a slow flight along a few points, each [x, y, height above the ground] looking at another, for looking at a sight
     A.glide = (from, at, secs, done) => { const V = q => new G.THREE.Vector3(q[0], (W.opts.place && W.opts.place.level ? 0 : W.ground(q[0], q[1])) + q[2], -q[1]); flight = { p: from.map(V), a: at.map(V), t: 0, secs, done }; flight.cp = new G.THREE.CatmullRomCurve3(flight.p, false, 'centripetal'); flight.ca = flight.a.length > 1 ? new G.THREE.CatmullRomCurve3(flight.a, false, 'centripetal') : null; };
@@ -38,7 +42,7 @@
     const typing = e => e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
     const kd = e => { if (typing(e) || e.ctrlKey || e.metaKey || e.altKey) return; const k = code[e.code]; if (k && A.on) { keys[k] = true; e.preventDefault(); } if (A.on && e.code === 'KeyF' && !e.repeat) A.toggleFly(); }, ku = e => { const k = code[e.code]; if (k) keys[k] = false; }, clear = () => { for (const k in keys) keys[k] = false; touch.mx = touch.my = 0; };
     D.addEventListener('keydown', kd); D.addEventListener('keyup', ku); G.addEventListener('blur', clear);
-    A.toggleFly = () => { A.fly = !A.fly; if (!A.fly) h = W.floor(A.x, A.y, A.z - EYE + 0.4); vz = A.fly ? 5 : 0; opts.onFly && opts.onFly(A.fly); };
+    A.toggleFly = () => { if (!A.fly && roof(A.x, A.y, h)) return; A.fly = !A.fly; if (!A.fly) h = W.floor(A.x, A.y, A.z - EYE + 0.4); vz = A.fly ? 5 : 0; opts.onFly && opts.onFly(A.fly); };
     const turn = (dx, dy, k) => { tyaw += dx * k * A.sens; tpitch = clamp(tpitch - dy * k * A.sens, -1.5, 1.5); };
     let drag = null;
     stage.addEventListener('click', () => { if (A.on && !A.touch && D.pointerLockElement !== stage && stage.requestPointerLock) { const p = stage.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } });
@@ -62,12 +66,12 @@
       const k = 1 - Math.exp(-dt * 26); A.yaw += (tyaw - A.yaw) * k; A.pitch += (tpitch - A.pitch) * k; const sy = Math.sin(A.yaw), cy = Math.cos(A.yaw);
       if (A.fly) {
         const v = run ? 42 : 15, sp = Math.sin(A.pitch), cp = Math.cos(A.pitch), a = 1 - Math.exp(-dt * 3.5); vx += ((sy * cp * f + cy * s) * v - vx) * a; vy += ((cy * cp * f - sy * s) * v - vy) * a; vz += ((sp * f + u) * v - vz) * a; A.x += vx * dt; A.y += vy * dt; A.z += vz * dt;
-        const w = W.place.world; A.x = clamp(A.x, w[0] - 60, w[1] + 60); A.y = clamp(A.y, w[2] - 60, w[3] + 60); A.z = clamp(A.z, W.ground(A.x, A.y) + 1.2, W.ground(A.x, A.y) + (EX.place.ceiling || 260)); A.speed = 0;
+        const w = W.place.world; A.x = clamp(A.x, w[0] - 60, w[1] + 60); A.y = clamp(A.y, w[2] - 60, w[3] + 60); A.z = clamp(A.z, W.ground(A.x, A.y) + 1.2, W.ground(A.x, A.y) + (EX.place.ceiling || 260)); A.speed = 0; if (PL.hulls) keepOut();
       } else {
         const v = run ? 6.4 : 2.15, a = 1 - Math.exp(-dt * 9); vx += ((sy * f + cy * s) * v - vx) * a; vy += ((cy * f - sy * s) * v - vy) * a; const x0 = A.x, y0 = A.y, n = Math.max(1, Math.ceil(Math.hypot(vx, vy) * dt / 0.25)); for (let i = 0; i < n; i++) [A.x, A.y] = push(A.x + vx * dt / n, A.y + vy * dt / n);
         if (W.deep(A.x, A.y, h) && !W.deep(x0, y0, h)) { A.x = x0; A.y = y0; vx = vy = 0; }
         const w = W.place.world; A.x = clamp(A.x, w[0] + 12, w[1] - 12); A.y = clamp(A.y, w[2] + 12, w[3] - 12); const moved = Math.hypot(A.x - x0, A.y - y0); A.speed = dt > 0 ? moved / dt : 0; A.dist += moved; h += (W.floor(A.x, A.y, h) - h) * (1 - Math.exp(-dt * 14)); bob += moved * (run ? 1.9 : 3.3);
-        const b = A.still ? 0 : Math.min(1, A.speed / 2) * (run ? 0.034 : 0.02), goal = h + EYE + Math.sin(bob * 2) * b; A.z = A.z > goal + 0.6 ? A.z - Math.min(A.z - goal, dt * 26) : goal; if (Math.floor(bob / Math.PI) !== A.stepNo) { A.stepNo = Math.floor(bob / Math.PI); if (A.speed > 0.4 && opts.onStep) opts.onStep(A.x, A.y, run); }
+        const b = A.still ? 0 : Math.min(1, A.speed / 2) * (run ? 0.034 : 0.02), goal = h + (eye += (stoop(A.x, A.y, h) - eye) * (1 - Math.exp(-dt * 7))) + Math.sin(bob * 2) * b; A.z = A.z > goal + 0.6 ? A.z - Math.min(A.z - goal, dt * 26) : goal; if (Math.floor(bob / Math.PI) !== A.stepNo) { A.stepNo = Math.floor(bob / Math.PI); if (A.speed > 0.4 && opts.onStep) opts.onStep(A.x, A.y, run); }
       }
       if (Math.abs(cam.fov - A.fov) > 0.05) { cam.fov += (A.fov - cam.fov) * Math.min(1, dt * 12); cam.updateProjectionMatrix(); }
       place();

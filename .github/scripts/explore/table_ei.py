@@ -88,9 +88,9 @@ def EXTRA(load):
             if l.geom_type in('LineString','LinearRing') and l.length>2: k.append([[round(a,1),round(b,1)] for a,b in l.simplify(0.2).coords])
     return dict(genus={k:GENUS.get(v,1) for k,v in g.items()},lamps=lamps,seats=bench,hedges=hedge,fences=fence,walls=wall)
 
-# ---- far off (paris_far.py). town: inside the old city, roughly; skip: landmarks that skyline.js models by hand
+# ---- far off (city_far.py). town: inside the old city, roughly; skip: landmarks that skyline.js models by hand
 def _at(lon,lat): from common import Loc,PLACE; q=PLACE['ei']; x,y=Loc(q['lon'],q['lat'],q['up']).f(lon,lat)[:2]; return float(x),float(y)
 def _town(x,y):
     import numpy as np; a=math.radians(314.24); e=np.asarray(x)*math.cos(a)+np.asarray(y)*math.sin(a); n=-np.asarray(x)*math.sin(a)+np.asarray(y)*math.cos(a); return ((e-3520)/5700)**2+((n+190)/4700)**2<1
 MARKS=dict(arc=(2.29503,48.87379,48),montparnasse=(2.32200,48.84213,45),sacre=(2.34308,48.88668,60),invalides=(2.31255,48.85506,34),notredame=(2.34990,48.85296,75),pantheon=(2.34612,48.84622,58),grandpalais=(2.31253,48.86618,125),defense=(2.23610,48.89265,75),madeleine=(2.32452,48.87005,55),opera=(2.33163,48.87197,90))
-FAR=dict(box=(-9600,9600,-9600,9600),every=100,px=8,near=1500,city=15000,trees=9500,town=_town,skip=[(*_at(o,a),r) for o,a,r in MARKS.values()])
+FAR=dict(dem=('cop.npy',49,2,33.5),box=(-9600,9600,-9600,9600),every=100,px=8,near=1500,city=15000,trees=9500,town=_town,skip=[(*_at(o,a),r) for o,a,r in MARKS.values()])
