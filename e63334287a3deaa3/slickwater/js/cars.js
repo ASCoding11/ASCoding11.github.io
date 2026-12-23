@@ -273,7 +273,11 @@
   function paint(h) { var c = RP.col(h.hex || '#888888'), a = h.num + M.clamp(h.dirty, 0, 0.98); c.r *= 0.72; c.g *= 0.72; c.b *= 0.72; /* half of what lacquered paint gives back is the sky's */ row(h.i, 0, c.r, c.g, c.b, a); if (h.w) h.w.forEach(function (i) { row(i, 0, c.r, c.g, c.b, a); }); }
   C.color = function (h, hex) { h.hex = hex; paint(h); }; C.dirt = function (h, d) { h.dirty = d; paint(h); };
   C.free = function (h) { if (!h || h.i < 0) return; C.lod(h, 4); free.push(h.i); h.i = -1; C.count--; };
-  C.lodAt = function (d, was) { var i = 0; for (; i < 4; i++) if (d < REACH[i] * (was <= i ? 1.08 : 1)) return i < 3 || d < FAR[RP.R.qname] * (was <= 3 ? 1.06 : 1) ? i : 3.5; return 4; };
+  // through a scope a car a hundred metres off fills the picture like one at twenty: it is as near as it looks, but no nearer than level 2 (no wheels
+  // or shade of its own, which are few)
+  C.view = function () { var c = RP.R.camera; return M.clamp(Math.tan(c.fov * Math.PI / 360) / 0.6, 0.15, 1); };
+  C.lodAt = function (d, was) { var l = level(d, was), z = l > 2 ? C.view() : 1; return z < 0.85 ? Math.max(2, level(d * z, was)) : l; };
+  function level(d, was) { var i = 0; for (; i < 4; i++) if (d < REACH[i] * (was <= i ? 1.08 : 1)) return i < 3 || d < FAR[RP.R.qname] * (was <= 3 ? 1.06 : 1) ? i : 3.5; return 4; }
   C.lod = function (h, l) {
     if (h.lvl === l) return; h.lvl = l; var D = GEO[h.kind], on = l < 4, k; if (on) { O.setGeometryIdAt(h.i, l === 3.5 ? D.far : D.o[l]); if (l < 3.5) G.setGeometryIdAt(h.i, D.c[l]); } O.setVisibleAt(h.i, on); G.setVisibleAt(h.i, l < 3.5);
     if (l < 2) {   // wheels of its own, near enough to see them turn

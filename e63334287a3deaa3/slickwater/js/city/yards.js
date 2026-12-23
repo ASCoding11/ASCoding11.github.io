@@ -31,7 +31,8 @@
   Q.wx = function (x, z) { return this.x + x * this.c + z * this.s; }; Q.wz = function (x, z) { return this.z + z * this.c - x * this.s; };
   // is there room: nothing of the city's there, nothing of ours, no place a mission needs, and open ground under it
   Q.free = function (x, z, r) {
-    var X = this.wx(x, z), Z = this.wz(x, z), i, o, k; for (i = 0; i < this.O.length; i += 3) { o = this.O; if (Math.hypot(o[i] - X, o[i + 1] - Z) < o[i + 2] + r) return false; }
+    var X = this.wx(x, z), Z = this.wz(x, z), i, o, k; if (RP.Rooms && RP.Rooms.front && RP.Rooms.front(X, Z, 9)) return false;   // (nothing stands before a room's front: a car has to get in)
+    for (i = 0; i < this.O.length; i += 3) { o = this.O; if (Math.hypot(o[i] - X, o[i + 1] - Z) < o[i + 2] + r) return false; }
     for (i = 0; i < KEEP.length; i += 2) if (Math.abs(KEEP[i] - X) < 5 + r && Math.abs(KEEP[i + 1] - Z) < 5 + r) return false;
     for (i = 0; i < 5; i++) { k = kindAt(this.t, X + (i === 1 ? r : i === 2 ? -r : 0) * 0.7, Z + (i === 3 ? r : i === 4 ? -r : 0) * 0.7); if (k > 17 || k < 3 || !FLAT[k]) return false; } return true;
   };

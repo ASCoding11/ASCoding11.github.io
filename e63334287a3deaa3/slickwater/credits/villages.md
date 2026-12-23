@@ -13,3 +13,5 @@ Looked at and read, never copied into the game (everything is drawn by our own c
 The sculpture before the Mercer Street towers is our own, of the size of the one that stands there; the figure on the roof of 250 East Houston Street likewise.
 
 Shops, bars, hotels and brands have names of our own.
+
+The flats, apartment houses, stables, garages, shops and lofts of `villageblocksdata.js`: address, date, style, material and kind from the Landmarks Preservation Commission's building records (NYC Open Data), outlines and heights from the City's 3D model. Storeys, windows, doors, signs and many wall colours are ours.
