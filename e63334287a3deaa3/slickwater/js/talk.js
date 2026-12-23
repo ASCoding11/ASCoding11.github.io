@@ -113,7 +113,10 @@
     if (!T.run) T.run = r; else if (r.prio > T.run.prio) { cut(); if (T.run.prio) T.wait.unshift(T.run); else close(T.run); T.run = r; } else { T.wait.push(r); T.wait.sort(function (a, b) { return b.prio - a.prio; }); }
     return r;
   };
-  T.bark = function (name) { var m = RP.G.mission && RP.G.mission.id, k = m && T.S[m + '/' + name] ? m + '/' + name : 'any/' + name; if (!T.S[k]) return null; return T.play(k, { prio: 0 }); };
+  // (the mission's own before anybody's; <name>m is Mara's, when you are her)
+  T.bark = function (name) {
+    var m = RP.G.mission && RP.G.mission.id, her = RP.G.player && RP.G.player.who === 'mara', k = [m && her && m + '/' + name + 'm', m && m + '/' + name, her && 'any/' + name + 'm', 'any/' + name].filter(function (q) { return q && T.S[q]; })[0]; return k ? T.play(k, { prio: 0 }) : null;
+  };
   T.busy = function (min) { return !!(T.run && T.run.prio >= (min || 0)); };
   // the old HUD keeps up to two subtitles: take ours down when the next line comes, or when the talk stops
   function unsub() { var L = RP.HUD && !RP.HUD.line && RP.HUD.subs; if (L && T.shown) L.forEach(function (s) { if (s.text === T.shown) s.t = 0; }); T.shown = ''; }
@@ -126,6 +129,9 @@
 
   // ------------------------------------------------------------------ one line after another
   function where(id) { var a = T.as[id]; if (!a) return null; return a.pos || a.position || (a.root && a.root.position) || null; }
+  // (somebody of ours whom you have driven away from doesn't wait to be come back to: they ring you up and go on)
+  var OURS = { nell: 1, odell: 1, fenn: 1, dov: 1, jonah: 1, mara: 1 };
+  function rings(l) { var p = RP.G.player, w = l.via || !OURS[l.who] || !p || !p.car || p.who === l.who ? null : where(l.who); return !!w && !(T.as[l.who].car && T.as[l.who].car === p.car) && Math.hypot(w.x - p.pos.x, w.z - p.pos.z) > FAR * 1.5; }
   function near(l) {
     var p = RP.G.player, w = l.via ? null : where(l.who); if (!w || !p || p.who === l.who) return true; if (p.car && T.as[l.who].car === p.car) return true;
     var dx = w.x - p.pos.x, dz = w.z - p.pos.z; return dx * dx + dz * dz < FAR * FAR;
@@ -138,7 +144,7 @@
     var text = RP.t(l.en), v = voice(r.sc.of, l), dur = v ? v.dur : Math.max(LEAST, text.length / READ + 0.55), tail = /—$/.test(l.en) ? -0.12 : 0.28;
     var n = T.now = { of: r, l: l, i: r.i - 1, t: 0, dur: dur, len: dur + tail, src: v ? sound(v, l) : null }, a = T.as[l.who];
     if (a) { var ac = a.actor || a; if (ac.say) try { ac.say(dur, l.mood); } catch (e) { console.error(e); } }
-    var o = { who: l.who, name: RP.t(T.NAMES[l.who] || l.who), text: text, via: l.via, mood: l.mood, dur: dur }; RP.emit('line', o); RP.emit('speech', true);
+    var o = { who: l.who, name: RP.t(T.NAMES[l.who] || l.who), text: text, via: l.via || (rings(l) ? 'phone' : l.via), mood: l.mood, dur: dur }; RP.emit('line', o); RP.emit('speech', true);
     if (!(RP.HUD && RP.HUD.line)) { unsub(); T.shown = o.name + ': ' + text; RP.emit('sub', T.shown, dur + 0.3); } T.said = (T.said || 0) + 1; return n;
   }
   function act(r, l) {
@@ -157,8 +163,8 @@
       var l = r.L[r.i++]; if (!ok(l.when)) continue;
       if (l.ask) { ask(r, l); return; }
       if (l.act) { act(r, l); if (T.hold > 0) return; continue; }
-      if (!near(l) && (r.lone = (r.lone || 0) + 0.25) < 25) { r.i--; T.hold = 0.25; return; }          // they are too far away: wait for you, but not for ever
-      r.lone = 0; say(r, l); return;
+      if (!near(l) && !rings(l) && (r.lone = (r.lone || 0) + 0.25) < (r.tired ? 1 : 12)) { r.i--; T.hold = 0.25; return; }          // they are too far away: wait for you, but not for ever, and only once in a conversation
+      if (r.lone > 3) RP.emit('waited', l.who, r.sc.key, r.lone); if (r.lone >= 12) r.tired = true; r.lone = 0; say(r, l); return;
     }
   }
   T.step = function (dt) {

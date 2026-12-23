@@ -15,6 +15,16 @@
   'use strict';
   var W = RP.W, M = RP.M, V = RP.Vehicles, B = RP.Boats = {}, _r = { y: 0, pitch: 0, roll: 0 }, _g = {};
   V.HANDLING.speedboat = { kg: 1500, kw: 186, a0: 4.4, top: 24, mu: 1, drive: 'r', cg: 0.4, hz: 1, damp: 0.5, gears: 1 };
+  // The game ends in the middle of the East River (RP.Roads.over) and at the outer ends of the map. limit(): metres past the nearest end
+  // (below 0: still in), and in B.out the way back in. hold(): the fastest you may still go outward is what you could stop from before the
+  // line at `ease` m/s²; past it you are carried back
+  var out = B.out = { x: 0, z: 0 };
+  function past(x, z) { var a = RP.Roads && RP.Roads.over ? RP.Roads.over(x, z) : -1e9; return Math.max(a, -2180 - x, -5260 - z, z - 7060); }
+  B.limit = function (x, z) { var d = past(x, z); if (d > -300) { var gx = past(x + 4, z) - past(x - 4, z), gz = past(x, z + 4) - past(x, z - 4), l = Math.hypot(gx, gz) || 1; out.x = -gx / l; out.z = -gz / l; } return d; };
+  B.hold = function (v, from, ease, dt) {
+    var d = B.limit(v.pos.x, v.pos.z); if (d < -from) { v.edge = 0; return 0; } var go = -(v.vx * out.x + v.vz * out.z), may = d < 0 ? Math.sqrt(2 * ease * -d) * M.clamp(-d / 6, 0, 1) : -Math.min(9, 2 + d * 0.5), over = go - may, k = M.clamp(1 + d / from, 0, 1);
+    var push = Math.max(over > 0 ? Math.min(over, ease * 2.2 * dt) : 0, k * k * 1.2 * dt); v.vx += out.x * push; v.vz += out.z * push; if (d > -from * 0.3 && (go > -1 || d > 0)) { var a = M.wrap(Math.atan2(out.x, out.z) - v.yaw); v.w += M.clamp(a, -1, 1) * 2.4 * dt; } v.edge = k; return k;
+  };
   function bell(x) { return Math.exp(-x * x); }
 
   B.sail = function (v, dt) {
@@ -36,6 +46,7 @@
     var k = Math.min(1, (wet ? 5.5 : 1.2) * dt); v.pitch += (_r.pitch * chop - 0.10 * hump - 0.035 * plane - M.clamp(v.ax, -3, 3) * 0.008 - v.pitch) * k; v.roll += (_r.roll * chop - M.clamp(v.w * vf * 0.042, -0.36, 0.36) - v.roll) * k;
     v.v = v.vx * Math.sin(v.yaw) + v.vz * Math.cos(v.yaw); v.slip = sp > 2 ? Math.atan2(vl, Math.abs(vf)) : 0; v.gear = 1; v.screech = 0; v.rpm += ((q && !v.dead ? 0.12 + 0.55 * Math.abs(thr) + 0.33 * M.clamp(sp / t.top, 0, 1) + (wet ? 0 : 0.2) : 0) - v.rpm) * Math.min(1, 4 * dt); v.load += (Math.abs(thr) - v.load) * Math.min(1, 6 * dt); v.asleep = false;
     v.pos.x += v.vx * dt; v.pos.z += v.vz * dt;
+    if (B.hold(v, 40, 7.2, dt) && q && v.driver === RP.G.player && !v.told) { v.told = true; RP.emit('callout', RP.t('The current is too strong here')); } else if (!v.edge) v.told = false;
     if (v.moor && !q) { var m = v.moor; v.vx += (m[0] - v.pos.x) * 0.8 * dt - v.vx * 0.9 * dt; v.vz += (m[1] - v.pos.z) * 0.8 * dt - v.vz * 0.9 * dt; v.w += M.wrap(m[2] - v.yaw) * 0.6 * dt; v.w *= 1 - dt; }
     if (sp > 1.2 && S && S.wake) S.wake(v); var F = RP.FX, f = RP.G.focus || v.pos; if (F && F.spray && wet && vf > 5 && Math.abs(f.x - v.pos.x) + Math.abs(f.z - v.pos.z) < 130) { v.sprT = (v.sprT || 0) - dt; if (v.sprT <= 0) { v.sprT = 0.05; F.spray(v, M.clamp((vf - 4) / 12, 0.2, 1.1) * (1 + Math.abs(v.w) * 0.5)); } }
     if (slap && F && F.splash) { F.splash(v.pos.x + s * 1.6, W.water, v.pos.z + c * 1.6, 1.4); if (RP.Audio && RP.Audio.impact) RP.Audio.impact('water', v.pos, 1); }
@@ -69,7 +80,7 @@
 
   // ------------------------------------------------------------------ moorings
   B.AT = [
-    [-1236, 2083, -1.047, '#16324f'], [2691, 4654, 2.356, '#e9e7e0'], [294, 6418, 0.524, '#8c1a1c'], [3015, 1027, 0, '#1f5b52'], [-498, 4267, 0.524, '#20242a'], [3576, 2914, 1.309, '#e9e7e0'], [4110, 4975, 1.309, '#8c1a1c'], [4137, 349, 1.833, '#1f5b52'], [1647, 5497, 2.618, '#20242a'], [1821, 577, 2.88, '#16324f'], [2373, 2107, -1.833, '#e9e7e0'], [-693, 3136, 0.262, '#8c1a1c']
+    [-1236, 2083, -1.047, '#16324f'], [2691, 4654, 2.356, '#e9e7e0'], [294, 6418, 0.524, '#8c1a1c'], [-498, 4267, 0.524, '#20242a'], [1647, 5497, 2.618, '#20242a'], [1821, 577, 2.88, '#16324f'], [2373, 2107, -1.833, '#e9e7e0'], [-693, 3136, 0.262, '#8c1a1c']
   ];
   var lie = [], last = [], wait = 0;
   function keep(dt) {

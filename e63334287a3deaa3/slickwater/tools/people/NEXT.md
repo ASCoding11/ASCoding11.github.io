@@ -1,7 +1,6 @@
 # People: where it stands, and what to do next
 
-Paused on the lead's word: the map comes first, and new skills for animation are on their way. No new clips, retargeting, moving faces or
-hair until then.
+Animation is open again: `MOVES.md` has what was compared with MotionKit, what was chosen and what is still wrong.
 
 ## Animation: start here
 
@@ -31,6 +30,6 @@ passed the jump check but have not all been looked at.
 
 ## Speed
 
-- 100 people on Medium add about 40 calls and 230k triangles, near the whole budget of 250k: a lighter near shape, or fewer full actors.
+- Times Square in the rush (`tests/crowd-check.js`): 35k triangles for 67 people on Low, 215k for 155 on Medium. A lighter near shape would help Medium.
 - Taking up a new body costs up to 14 ms, about 25 times on Medium, mostly near the start: spread it, or do it while loading.
 - Never measured on a real graphics card or a phone.

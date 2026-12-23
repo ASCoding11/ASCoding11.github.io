@@ -235,27 +235,48 @@
     if (RP.Scars) RP.Scars.shards(x, y, z, nx * 1.6, 0.4, nz * 1.6, 12);
     for (var i = 0; i < 9 * R.q.particles; i++) emit(F.add, { x: x, y: y, z: z, vx: nx * rnd(0.5, 3) + rnd(-1, 1), vy: rnd(-0.5, 2.5), vz: nz * rnd(0.5, 3) + rnd(-1, 1), max: rnd(0.5, 1.1), size0: rnd(0.012, 0.024), size1: 0.008, r: 1.2, g: 1.4, b: 1.5, a0: 0.9, a1: 0.4, grav: 9.8, spin: rnd(-12, 12), floor: RP.W.terrainH(x, z), tile: 3 });
   };
+  // the parts of a hit: a flash of two frames; a narrow jet of dust, fast off the wall and at once held up by the air; the puff that stays
+  function flash(x, y, z, nx, ny, nz, s, r, g, b) { emit(F.add, { x: x + nx * 0.04, y: y + ny * 0.04, z: z + nz * 0.04, vx: 0, vy: 0, vz: 0, max: 0.045, size0: s * rnd(0.8, 1.3), size1: s * 0.7, r: r, g: g, b: b, a0: 1, a1: 0.2, tile: 1 }); }
+  function jet(x, y, z, nx, ny, nz, colHex, n, size, speed, a0) {
+    var c = RP.col(colHex); n = Math.max(1, Math.round(n * R.q.particles));
+    for (var i = 0; i < n; i++) { var v = speed * (0.35 + 1.25 * (i + Math.random()) / n), w = speed * 0.16; emit(F.alpha, { x: x + nx * 0.03, y: y + ny * 0.03, z: z + nz * 0.03, vx: nx * v + rnd(-w, w), vy: ny * v + rnd(-w, w) + 0.2, vz: nz * v + rnd(-w, w), max: rnd(0.45, 0.95), size0: size * 0.4, size1: size * rnd(2.6, 3.8), grow: 0.16, r: c.r, g: c.g, b: c.b, a0: a0, a1: 0, drag: 6.5, grav: 0.25, tile: 2, spin: rnd(-1.4, 1.4) }); }
+  }
+  function hang(x, y, z, nx, ny, nz, colHex, size, a0) { if (R.q.particles < 0.4) return; var c = RP.col(colHex); emit(F.alpha, { x: x + nx * 0.16, y: y + ny * 0.16, z: z + nz * 0.16, vx: nx * 0.5 + WIND.x * 0.25, vy: ny * 0.4 + 0.12, vz: nz * 0.5 + WIND.z * 0.25, max: rnd(1.5, 2.4), size0: size * 0.5, size1: size * 2.1, grow: 0.45, r: c.r, g: c.g, b: c.b, a0: a0, a1: 0, fadeIn: 0.06, drag: 1.3, grav: -0.03, tile: 2, spin: rnd(-0.4, 0.4) }); }
   // the surface reaction to a bullet: by material
   var _at = new T.Vector3(), SUNRAY = { noWater: true, res: {} };   // (its own result: the bullet's is still being read, and lost what it had hit)
   F.impact = function (h, dx, dy, dz, opts) {
-    var x = h.x, y = h.y, z = h.z, nx = h.nx || 0, ny = h.ny || 1, nz = h.nz || 0, mat = h.mat || 'stone';
+    var x = h.x, y = h.y, z = h.z, nx = h.nx || 0, ny = h.ny == null ? 1 : h.ny, nz = h.nz || 0, mat = h.mat || 'stone';
     var heavy = opts && opts.heavy ? 1.6 : 1, dn = dx * nx + dy * ny + dz * nz;
     if (RP.Scars && mat !== 'flesh' && !(opts && opts.noDecal)) { mat = RP.Scars.hit(h, dx, dy, dz, heavy > 1); if (mat === 'air') return; var on = RP.Scars.last; if (on) { x = on.x; y = on.y; z = on.z; } }
     // what flies off goes the way a ball would bounce, not straight back
     nx = nx * 0.75 + (dx - 2 * dn * nx) * 0.45; ny = ny * 0.75 + (dy - 2 * dn * ny) * 0.45; nz = nz * 0.75 + (dz - 2 * dn * nz) * 0.45;
+    // far off, fewer bits: nobody sees them. Close by a hit has its layers: a flash, what is knocked off, a jet of dust along the way it glances, and
+    // for stone, earth and wood a thin puff that stays a while (after WWII: Frontline, whose hits read better than ours did)
+    var cd = R.camera.position.distanceToSquared(_at.set(x, y, z)), k = heavy * (cd > 2500 ? 0.35 : cd > 500 ? 0.65 : 1), q = R.q.particles, i, a, s;
     switch (mat) {
-      case 'metal': case 'car': F.sparks(x, y, z, nx, ny, nz, 12 * heavy); F.dust(x, y, z, nx, ny, nz, '#6f6a66', 2, 0.15, 1); break;
-      case 'glass': F.glassBurst(x, y, z, -dx, -dz); break;
-      case 'wood': F.chunks(x, y, z, nx, ny, nz, '#8a6a48', 7 * heavy); F.dust(x, y, z, nx, ny, nz, '#a08466', 3, 0.15, 1.2); break;
-      case 'water': F.splash(x, y, z, 0.6 * heavy); break;
-      case 'dirt': case 'sand': F.dust(x, y, z, nx, ny, nz, mat === 'sand' ? '#d4c29a' : '#8a7a5e', 7 * heavy, 0.22, 2.2); F.chunks(x, y, z, nx, ny, nz, '#6d5f48', 3); break;
+      case 'metal': case 'car':
+        flash(x, y, z, nx, ny, nz, 0.3 * heavy, 7, 4.8, 2.2); F.sparks(x, y, z, nx, ny, nz, 15 * k);
+        emit(F.add, { x: x + nx * 0.012, y: y + ny * 0.012, z: z + nz * 0.012, vx: 0, vy: 0, vz: 0, max: 0.4, size0: 0.06, size1: 0.035, r: 3.2, g: 1.1, b: 0.25, a0: 1, a1: 0 });   // the struck spot glows a moment
+        jet(x, y, z, nx, ny, nz, '#6f6d6b', 2 * k, 0.12, 1.6, 0.35); break;
+      case 'glass': flash(x, y, z, nx, ny, nz, 0.12, 2.4, 2.9, 3.4); F.glassBurst(x, y, z, -dx, -dz); break;
+      case 'wood': jet(x, y, z, nx, ny, nz, '#a98b66', 3 * k, 0.12, 2.4, 0.5); hang(x, y, z, nx, ny, nz, '#a98b66', 0.26, 0.2);
+        for (i = 0; i < 8 * k * q; i++) { a = rnd(0.7, 1.15); emit(F.alpha, { x: x, y: y, z: z, vx: nx * rnd(1, 4.5) + rnd(-1.3, 1.3), vy: ny * rnd(1, 4) + rnd(0.3, 2.6), vz: nz * rnd(1, 4.5) + rnd(-1.3, 1.3), max: rnd(0.6, 1.1), size0: rnd(0.02, 0.034), size1: 0.02, r: 0.66 * a, g: 0.49 * a, b: 0.31 * a, a0: 1, a1: 1, grav: 9.8, drag: 0.5, spin: rnd(-14, 14), stretch: rnd(2.5, 5), floor: RP.W.terrainH(x, z), tile: 3 }); }   // splinters, long and thin
+        break;
+      case 'water': s = 0.6 * heavy; F.splash(x, y, z, s);   // a thin column up the middle, and a crown of drops round it
+        for (i = 0; i < 4 * k * q; i++) emit(F.alpha, { x: x, y: y, z: z, vx: rnd(-0.2, 0.2), vy: rnd(4, 7) * s, vz: rnd(-0.2, 0.2), max: rnd(0.45, 0.75), size0: 0.05, size1: 0.12, r: 0.88, g: 0.94, b: 0.97, a0: 0.8, a1: 0, grav: 9.8, drag: 0.4, stretch: 2.6, align: true });
+        break;
+      case 'dirt': case 'sand': case 'grass':
+        s = mat === 'sand' ? '#d9c8a0' : '#a58f6c'; jet(x, y, z, nx * 0.4, 1, nz * 0.4, s, 5 * k, 0.17, 3.2, 0.7); hang(x, y, z, 0, 1, 0, s, 0.34, 0.24);
+        F.chunks(x, y, z, nx * 0.5, 1, nz * 0.5, mat === 'sand' ? '#b7a47c' : '#75624a', 8 * k); break;
       case 'cloth': F.dust(x, y, z, nx, ny, nz, '#e8e2d6', 4, 0.12, 1); break;
       case 'flesh':
         if (RP.settings.blood) F.dust(x, y, z, -dx, 0.3, -dz, '#7a1010', 5, 0.1, 1.5);
         else F.dust(x, y, z, -dx, 0.3, -dz, '#8b8478', 4, 0.12, 1.2);
         return;
-      default: F.dust(x, y, z, nx, ny, nz, mat === 'plaster' ? '#e8dfcf' : '#c9bfae', 8 * heavy, 0.2, 2.6); F.chunks(x, y, z, nx, ny, nz, '#bfb5a4', 4 * heavy);
-        emit(F.alpha, { x: x + nx * 0.04, y: y + ny * 0.04, z: z + nz * 0.04, vx: nx * 5, vy: ny * 5, vz: nz * 5, max: 0.16, size0: 0.1, size1: 0.5 * heavy, r: 0.93, g: 0.9, b: 0.84, a0: 0.75, a1: 0, drag: 9, tile: 2 });
+      default: s = mat === 'plaster' ? '#ddd5c6' : '#aca596';
+        flash(x, y, z, nx, ny, nz, 0.17 * heavy, 6, 4.2, 2.2); if (mat !== 'plaster') F.sparks(x, y, z, nx, ny, nz, 5 * k);
+        jet(x, y, z, nx, ny, nz, s, 5 * k, 0.13, 4.2, 0.75); hang(x, y, z, nx, ny, nz, s, 0.36 * heavy, 0.3);
+        F.chunks(x, y, z, nx, ny, nz, mat === 'plaster' ? '#e4ddd0' : '#7f786c', 6 * k);
     }
     if (!(opts && opts.quiet)) RP.Audio.impact(mat, _at.set(x, y, z));
   };
