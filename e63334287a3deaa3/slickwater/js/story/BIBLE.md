@@ -232,24 +232,24 @@ Odell unscrews the base. A small flat key. Number 219. No name on it. Everyone l
 
 *Walter kept a list for the job he never did. It's in his handwriting. "Taxi. Something armoured. Rubbish truck. Milk."*
 
-**Places:** any order. The taxi: anywhere. The armoured van: a Bastion yard at `navyYard`. The rubbish truck: working its round in `soho`. **People:** Gus, a fare who won't get out.
+**Places:** in this order, the last with a cut to it, or it's twelve kilometres of driving. The taxi: outside Nell's. The armoured van: a Bastion yard at `navyYard`. The rubbish truck: working its round a few streets from Nell's (which is why the tin ends up in it in mission 10). **People:** Gus, a fare who won't get out.
 
 - **The taxi** has a passenger, Gus, who's late for the airport and has views. Drop him, drive with him, or ask his opinion: he's a retired bridge inspector, and what he says about Brooklyn Bridge is true in mission 12.
 - **The armoured van** is behind a fence with six guards. Drive in and out, sneak and hot-wire it, or phone Bastion as Bastion and have it delivered (Fenn; only if you own the big radio from 4).
 - **The rubbish truck** is moving, slowly, with a crew who'll swap it for lunch from Nell's. You can also simply take it, and then they're cross, and the crew comes back in 10.
 - **The milk** is milk. Any shop. If you forget it, Odell notices, and there's no medal.
 
-No clock. Two of the three hidden in the garage by the time you're done; the third is hidden where you like, and that's where it'll be in 9.
+No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the van to the garage.
 
 **Goes wrong:** all three vehicles are remarkable. Every one you bring in, Patrol's description of the *last* one is still running.
 **Medals:** *Milk* · *Whole list* (no dents above a scratch) · *They gave it to me* (no force used).
-**Changes:** the fence and the car boot. What you stole is what you'll use in 9. City notices: "Rubbish not collected in SoHo."
+**Changes:** the fence and the car boot. What you stole is what you'll use in 9. City notices: "Rubbish not collected on the Lower East Side."
 
 #### 7. Keep It Running · Jonah · about 9 minutes
 
 *Nell's cousin Dov is an accountant at Hale's bank. Today is his last day. He's giving notice at noon.*
 
-**Places:** `diner`, `stockExchange`, the South Street viaduct, `seaport`. **People:** Dov. **Vehicle:** the player's own; Nell's blue hatchback if they have none; a dull white pickup, waiting.
+**Places:** `diner`, `stockExchange`, the South Street viaduct (at Market Slip), `seaport`. **People:** Dov. **Vehicle:** the player's own; Nell's blue hatchback if they have none; a dull white pickup, waiting.
 
 1. **Outside at noon.** Park, engine on. Two minutes of a street at lunchtime; a parking officer wants you to move (talk, tip, or go round the block). Then a chair comes out of a third-floor window. Then Dov, by the door. "I've handed in my notice."
 2. **Away, hard.** The biggest chase so far: Patrol at 2, Bastion too. Dov has a box file, and reads out his own crimes in order of size.
