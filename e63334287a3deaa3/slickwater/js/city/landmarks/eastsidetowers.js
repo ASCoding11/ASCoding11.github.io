@@ -24,7 +24,7 @@
     // 38th to 34th Street
     esLexington315: 'p salmon S | Lime 6 | belt=-3', esPark67: 'k tan SDS | Lime 8 | crown belt=6,-2 tank', es38e35: 'k beige WNW | Marb 4.4 |', esPark70: 'k beige SSD | Lime 6 | crown belt=3,-3 tank',
     es38e9: 'k buff W | Lime 7 | crown belt=2,-3 tank', esThird573: 'k white WS | Black 5 |', esFirst656: 'k tan W | Grey 4.4 | office', es38e10: 'p lime W | Lime 7 | crown belt=2 tank',
-    esPark64: 'p #75574c S | Gran 6 | fresh belt=3', esPark59: 'k lime P | Lime 5 | crown=.5 office blank', esMadison241: 'k tan SSS | Lime 6 | crown belt=3,-3 tank', esMadison242: 'p lime W | Lime 9 | crown=1.3 belt=3,-3 tank',
+    esPark64: 'p #75574c S | Gran 6 | fresh belt=3', esPark59: 'k lime P | Lime 5 | crown=.5 office blank', esMadison241: 'k tan SSS | Lime 6 | crown belt=3,-3 tank', esMadison242: 'p lime W | Lime 9 | crown=1 belt=3,-3 tank',
     es38e308: 'k pink WSW | Gran 5 |', es37e221: 'k sand W | Lime 6 | office belt=2,-2', esThird560: 'k beige NWN | Gran 5 |', esLexington302: 'k pink WSW | Grey 5.8 | f=14',
     es37e415: 'k pink NWSWN | Gran 6 | belt=2', es38e240: 'g #a3b0b3 #c6cfd1 #cfe0e6 #7f8f94 | Glass 6 | office screen', esMadison237: 'k buff S | Lime 6 | crown belt=3,-3 tank', esSecond686: 'k red DSD | Rust 4 |',
     esLexington303: 'k tan SSD | Lime 6 | crown belt=2,-2 tank', esThird561: 'k beige WSW | Gran 4.1 |', es37e31: 'k pink WSW | Lime 5 | tank', esFirst650: 'k red W | Rust 5 | crown',
@@ -123,11 +123,11 @@
     es23e226: 'k lime S | Lime 7.4 | crown office blank f=5', es22e151: 'k brown P | Grey 3 | bare', esLexington17b: 'b #b5ab98 #61696b | Grey 5 |', es22e145: 'k red DS | Lime 5 | crown=.7 belt=1', es22e312: 'k red DSD | Lime 5 | crown=.9 belt=1 tank',
     es22e134: 'k tan WNW | Gran 4.4 | bal=nswe:.5', es22e152: 'k brown DS | Lime 5 | crown=.7 belt=1', es22e210: 'k salmon WS | Gran 4.4 |', es22e144: 'k red DS | Lime 5 | crown=.7 belt=1', es22e316: 'k tan DSD | Rust 5 | crown=.7 belt=1',
     es21e329: 'k salmon P | Grey 5 | blank office', es21e311: 'k red WSW | Grey 4.4 |', es21e207: 'k brown SDS | Lime 5 | crown=.7 belt=1', esThird247: 'k salmon D | Lime 5.6 | crown belt=1', esSecond345: 'k white N | Glass 5 | office',
-    es20e304: 'k white WSW | Gran 4.4 |', es20e332: 'k red P | Grey 3 | bare', es19e216: 'b #b39a84 #6e7678 | Black 4.1 | f=8', es18e157: 'k beige WSW | Black 4.4 |', es18e232: 'k buff DS | Rust 5 | crown=.7 belt=1',
+    es20e304: 'k white WSW | Gran 4.4 |', es20e332: 'k red P | Grey 3 | bare', es19e216: 'b #b39a84 #6e7678 | Black 4.1 | f=8', es18e157: 'k beige WSW | Black 4.4 |',
     es18e350: 'k grey N | Glass 5 |', es17e143: 'k red P | Grey 3 | bare', es17e135: 'k red WS | Gran 4.4 |', esThird179: 'k pink WSW | Black 5.7 | f=6', es17e140: 'k red S | Rust 5 | crown=.7 belt=1',
     esThird147: 'k pink WSW | Black 6.1 | f=6', es15e207: 'k buff SDS | Rust 5 | crown=.7 belt=1', es15e338: 'k buff DSD | Rust 5 | crown=.7 belt=1', es15e244: 'k buff P | Lime 3 | blank', es14e235: 'k beige NW | Gran 4.4 |',
     // small houses one at a time: the 1891 Romanesque corner at Third and 16th, the inn in two houses of 1834 on Irving Place, side-street oddments
-    esThird167: 'k red DS | Rust 5 | crown=1 belt=1,-1', esIrving56: 'k salmon S | Rust 3.8 | old bare noshops', esIrving56b: 'k salmon S | Rust 1.2 | old bare', es40e134: 'k beige WSW | Gran 4 |', es39e142: 'k red S | Lime 4 | crown=.6 old', es39e144: 'k maroon S | Lime 3.9 | crown=.6 old',
+    esIrving56: 'k salmon S | Rust 3.8 | old bare noshops', esIrving56b: 'k salmon S | Rust 1.2 | old bare', es40e134: 'k beige WSW | Gran 4 |', es39e142: 'k red S | Lime 4 | crown=.6 old', es39e144: 'k maroon S | Lime 3.9 | crown=.6 old',
     es32e207: 'k beige D | Rust 4.6 | crown=.7 belt=1', es31e215: 'k red S | Rust 3.6 | crown=.6 old', es31e221: 'k brown S | Rust 3.8 | crown=.6 old', es29e203: 'k buff S | Lime 3.6 | crown=.6 old',
   });
 })();
