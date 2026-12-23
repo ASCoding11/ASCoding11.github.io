@@ -27,7 +27,7 @@ Curb Club (Back Room), an original arcade skateboarding game: two-minute runs wi
 - Keep every storage path, room prefix, localStorage key, stats/leaderboard id and saved-data format working exactly as it is, so players' saved progress, settings, ratings and invite links carry over. Old names mentioned above (folder, keys, ids) are kept on purpose: never "tidy" them.
 - Don't change Firebase security rules or the Firebase config, and don't create a new Firebase project. If a change needs storage the rules don't allow, stop and say so instead.
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
-- The page is indexed (`index,follow`, a canonical link, an entry in `sitemap.xml`), like every released Back Room game. Its public write-up is `/play/curb-club/`, made from `play/games.json`.
+- **Preview, admin page only.** It is gated behind a preview flag set from the admin page, with no card, phone row, typed address, Games page, What's new entry or leaderboard. Keep it that way until an owner opens it; `e63334287a3deaa3/new-games-launch.md` has the steps.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 
 ## How to work
