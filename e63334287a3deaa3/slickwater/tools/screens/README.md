@@ -1,6 +1,8 @@
 # The adverts of Times Square
 
 `node tools/screens/make.js PICS` draws every advert, wordmark and lit sign and packs them on the sheets `assets/screens/0.webp ...` (2048 x 2048), and
+
+Signs that no longer fit on the numbered sheets go on `assets/screens/more.webp`, a strip of at most 384 rows, which screens.js puts under the running words; when that is full too, make.js says so.
 writes `js/city/screens-map.js`, which says where each one lies. Needs the web server at the repo's root and a network (Google Fonts).
 
 - `ads.json`: the adverts. `ads`: with a picture, `text`: words only; `c`: colours of the ground, the name, the line under it; `at`: which part of the

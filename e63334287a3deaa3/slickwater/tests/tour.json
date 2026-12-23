@@ -2277,5 +2277,137 @@
 283,
 4
 ]
+},
+{
+"area": "midtown west",
+"name": "Eighth Avenue neon, uptown from 42nd",
+"at": [
+-266,
+1.7,
+215,
+-22,
+8
+]
+},
+{
+"area": "midtown west",
+"name": "The two-slab hotel, Eighth and 45th",
+"at": [
+-290,
+1.7,
+-20,
+125,
+28
+]
+},
+{
+"area": "midtown west",
+"name": "Holy Cross, 42nd Street",
+"at": [
+-430,
+1.7,
+244,
+0,
+12
+]
+},
+{
+"area": "midtown west",
+"name": "Theatre Row, 42nd west of Ninth",
+"at": [
+-592,
+1.7,
+236,
+165,
+8
+]
+},
+{
+"area": "midtown west",
+"name": "Manhattan Plaza and its bubble",
+"at": [
+-600,
+70,
+290,
+-55,
+-18
+]
+},
+{
+"area": "midtown west",
+"name": "The Hellinger, 51st Street",
+"at": [
+-150,
+1.7,
+-477,
+-30,
+12
+]
+},
+{
+"area": "midtown west",
+"name": "The diner at 51st and Broadway",
+"at": [
+-82,
+1.7,
+-492,
+140,
+10
+]
+},
+{
+"area": "midtown west",
+"name": "Seventh Avenue from 49th",
+"at": [
+-3,
+1.7,
+-300,
+18,
+16
+]
+},
+{
+"area": "midtown west",
+"name": "The hotel slab, Seventh and 53rd",
+"at": [
+-3,
+1.7,
+-650,
+150,
+22
+]
+},
+{
+"area": "midtown west",
+"name": "The Broadway, 53rd Street",
+"at": [
+-84,
+1.7,
+-626,
+-92,
+12
+]
+},
+{
+"area": "midtown west",
+"name": "The Gallo, 54th Street",
+"at": [
+-200,
+1.7,
+-728,
+-150,
+16
+]
+},
+{
+"area": "midtown west",
+"name": "Restaurant Row from Ninth",
+"at": [
+-520,
+1.7,
+-86,
+70,
+6
+]
 }
 ]

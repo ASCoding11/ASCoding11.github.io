@@ -39,7 +39,7 @@
 (function () {
   'use strict';
   var T = THREE, S = RP.Screens = { list: [], groups: [], on: 0, tris: 0 }, M = RP.ScreenMap, R = RP.R;
-  var KIND = { ad: 0, news: 1, stocks: 1, sign: 2, bulbs: 3, glow: 4, shops: 5, poster: 7, rim: 8 }, NW = 8, MAXS = 1024, TICK = M.layers, ROW = 64, NEWSROWS = 14;
+  var KIND = { ad: 0, news: 1, stocks: 1, sign: 2, bulbs: 3, glow: 4, shops: 5, poster: 7, rim: 8 }, NW = 8, MAXS = 1536, TICK = M.layers, ROW = 64, NEWSROWS = 14;
   var LISTS = S.LISTS = {
     big: ['fizz', 'express', 'nimbus', 'kerb', 'pigeon', 'burger', 'band', 'goat'],
     big2: ['band', 'hush', 'tide', 'toys', 'fluff', 'air', 'gloss', 'donut'],
