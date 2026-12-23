@@ -348,5 +348,9 @@
 {"area": "midtown east", "name": "Bronze tower's plaza, Park at 53rd", "at": [912, 3, -585, 110, -2]},
 {"area": "midtown east", "name": "Park Avenue lobbies, 48th Street", "at": [907, 1.8, -245, 60, 5]},
 {"area": "midtown east", "name": "Third Avenue, 48th to 55th", "at": [1212, 14, -200, 0, 0]},
+{"area": "chelsea", "name": "The Gunther building's round corner, Broome and Greene", "at": [733, 1.7, 4080, 215, 22]},
+{"area": "chelsea", "name": "The painted wall at Greene and Prince", "at": [758, 1.7, 3764, 235, 20]},
+{"area": "chelsea", "name": "Steel and coloured glass, Grand and Mercer", "at": [795, 1.7, 4214, 60, 24]},
+{"area": "chelsea", "name": "West 27th Street under the college's bridge", "at": [-6, 1.7, 1436, 270, 4]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
