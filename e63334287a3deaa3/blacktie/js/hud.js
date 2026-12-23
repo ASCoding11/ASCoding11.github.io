@@ -434,7 +434,7 @@
   function room(r) { var ui = RP.uiScale || 1; return [r.left - 22 * ui, r.top - 30 * ui, r.right + 22 * ui, r.bottom + 16 * ui]; }   // the diamond has its distance under it
   function marker(p) {
     var ob = RP.G.objPos, om = H.el.objMark, on = false;
-    if (ob && p.alive && !RP.G.over && !RP.Cam.scoped) {
+    if (ob && p.alive && !RP.G.over && !RP.Cam.scoped && !(H.cardT > 0)) {   // (not through the title while that is up)
       var cam = RP.R.camera, ui = RP.uiScale || 1, sw = window.innerWidth, sh = window.innerHeight, mg = 40 * ui;
       var dist = Math.hypot(ob.x - p.pos.x, ob.y - p.pos.y, ob.z - p.pos.z);
       if (dist > 3) {

@@ -35,6 +35,7 @@
     p.suppress = function (k) { p.suppressT = Math.max(p.suppressT || 0, k); };
     a.root.position.copy(p.pos); a.root.rotation.y = p.yaw;
     RP.G.player = p; RP.G.ents.push(p);
+    if (loadout && loadout._throw) p.throwId = loadout._throw;
     equip(p, loadout && loadout._start ? loadout._start : bestWeapon(p), true);
     return p;
   };

@@ -199,7 +199,7 @@
     $('resName').textContent = d.title;
     $('resRows').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + (r[1] === true ? 'Yes' : r[1] === false ? 'No' : r[1]) + '</b></div>'; }).join('');
     if (why) $('resRows').innerHTML = '<p class="tip">' + RP.t(why) + '</p>';
-    else if (!won && !d.job && d.tips) { var tp = d.tips[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % d.tips.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
+    else if (!won && !d.job && d.tips) { var tl = d.footTips && !G.player.vehicle ? d.footTips : d.tips, tp = tl[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % tl.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
     if (RP.Goals) RP.Goals.finished(won);
     if (RP.Locker) RP.Locker.finished(won, d, mm, !mm.from, $('resRows').parentNode);
     $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : 'Retry');
