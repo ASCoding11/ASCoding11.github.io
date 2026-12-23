@@ -18,7 +18,7 @@
 
   var RING = null, SHAPE = {};   // (one ring and one shape a kind of pickup, shared: a new one each time would stay on the graphics card)
   function ring(col) {
-    var m = new T.Mesh(RING || (RING = new T.RingGeometry(0.36, 0.42, 28)), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(1.6), transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false, forceSinglePass: true }));   // (flat: one pass draws both sides)
+    var m = new T.Mesh(RING || (RING = new T.RingGeometry(0.385, 0.415, 40)), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(1.6), transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false, forceSinglePass: true }));   // (flat: one pass draws both sides)
     m.rotation.x = -Math.PI / 2; m.position.y = 0.015; m.renderOrder = 4; return m;
   }
   // a pickup's parts as one mesh, their colours in its vertices; one material a kind, as rough and as metal as the parts were
@@ -193,7 +193,7 @@
         continue;
       }
       var act = IT.action(p, it);
-      if (it.hl) it.hl.visible = dist < 8 && it.rest;
+      if (it.hl) { it.hl.visible = dist < 7 && it.rest; it.hl.material.opacity = 0.42 * M.clamp((7 - dist) / 3.5, 0, 1); }   // (the ring comes up as you come near: the gun is what should be seen)
       if (dist < TOUCH_R && act.what === 'ammo') { takeAmmo(p, it); continue; }
       if (dist < TOUCH_R && act.what === 'take' && it.rest && !it.noAuto) { takeWeapon(p, it); continue; }
       if ((act.what === 'swap' || act.what === 'take' && it.noAuto) && it.rest && dist < PROMPT_R && dist < bd) { best = it; bd = dist; }
