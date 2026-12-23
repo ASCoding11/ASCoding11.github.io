@@ -18,7 +18,9 @@ PARKS = {
       (316, 385, 321, 385, 3.4, 0, 1.5, 10), (346, 385, 361, 385, 3.4, 0, 1.5, 10), (408, 385, 411, 385, 3.4, 0, 1.5, 10), (431, 384.4, 440, 384.4, 4, 0, 2, 13), (291.6, 376, 296, 376, 3.4, 0, 1.5, 10),   # 40th Street
       (344.6, 284.4, 348, 284.4, 1.0, 1, 1.5, 3), (381, 284.4, 385, 284.4, 1.0, 1, 1.5, 3), (348, 355, 344.6, 355, 1.0, 1, 1.5, 3), (385, 355, 381, 355, 1.0, 1, 1.5, 3), (321.8, 305.2, 321.8, 300.4, 1.0, 1, 1.5, 3), (321.8, 339.6, 321.8, 334.8, 1.0, 1, 1.5, 3),   # down to the lawn
       (422.8, 304, 422.8, 334.6, 2.0, 1, 2, 6), (422.6, 265.4, 422.6, 271, 1.0, 1.5, 2, 3), (422.6, 368.2, 422.6, 375, 1.0, 1.5, 2, 3)]),
-  'union': dict(poly=[[771, 2236, 882, 2236, 882, 2431, 771, 2431]], base='hexa', trees=MIX + ELM, fence='low', edge=('low', 0.45), lamps=16, benches=0.3, add=[('asph', [771, 2236, 882, 2256]), ('conc', [834, 2262, 27])]),
+  # (its south end stands a metre above 14th Street, two flights of four steps round the general: the heights are in js/city/parks/union.js)
+  'union': dict(poly=[[771, 2236, 881.5, 2236, 881.5, 2384, 880, 2393, 878, 2401, 875.2, 2409, 871.7, 2417.3, 864.6, 2431.6, 858.8, 2442.7, 856.9, 2445.1, 853.3, 2447.2, 849, 2447.9, 773, 2447.8, 771.4, 2446.6, 771, 2445]], base='hexa', grid=6, rings=[(834.1, 2397.5, r) for r in (19.5, 20.9, 34.5, 35.9)],
+    off=[[769, 2234, 884, 2386], [769, 2386, 879, 2400], [769, 2400, 872, 2416], [769, 2416, 864, 2434], [769, 2434, 857, 2449.4]], trees=MIX + ELM, fence='low', edge=('low', 0.45), lamps=16, benches=0.3, add=[('asph', [771, 2236, 882, 2256]), ('conc', [834, 2262, 27])]),
   'madison': dict(of=[22899286], base='hexa', trees=MIX + ELM, fence='low', edge=('low', 0.45), lamps=17, benches=0.4, noWater=True),
   'washington': dict(of=[22899302], houses=False, base='hexa', trees=ELM + MIX, fence='fence', edge=('low', 0.4), noWater=True),
   # ---- small squares, where a triangle of trees and benches was won from the traffic

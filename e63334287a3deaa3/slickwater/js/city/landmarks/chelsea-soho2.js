@@ -9,6 +9,8 @@
   V.glass = glass; glass('nvS', '#3a4045'); S('nvBlue', { gl: '#274f8c', bl: 0 }, 'nvS'); S('nvRed', { gl: '#8c2f28', bl: 0 }, 'nvS'); glass('mwW', '#a9aca8'); glass('mwZ', '#575b5c', null, { bay: 2.6, w: 2.0, h: 2.7, sill: 0.45 }); glass('pvW', '#c9c8c2', null, { bay: 2.8, fh: 5.4, w: 2.66, h: 4.9, bl: 0, lit: 3 });
   // ------------------------------------------------------------------ Grand Street from Broadway to Mercer Street (2006): a dark steel frame as regular as the iron fronts around it, big sheets of glass, some blue, some red
   var B = [870.3, 4185.4, 868.9, 4206.4, 808.4, 4202.2, 809.8, 4181.2], T = [[[857.2, 4184.4, 856.5, 4194.3, 817.7, 4191.6, 818.4, 4181.8], 53.2, 9], [[866.9, 4185.1, 866.2, 4195, 856.5, 4194.3, 857.2, 4184.4], 45.5, 7], [[818.4, 4181.8, 817.7, 4191.6, 813.8, 4191.3, 814.4, 4181.5], 49.2, 8]];
+  // its shops on all three streets (shopfront.js), a door in every third sheet of glass
+  var BS = [[[808.4, 4202.2], [868.9, 4206.4], 19], [[809.8, 4181.2], [808.4, 4202.2], 7], [[868.9, 4206.4], [870.3, 4185.4], 7]]; V.GRAND = V.GRAND || []; BS.forEach(function (s) { V.GRAND.push({ a: s[0], b: s[1], H: 22.3, g: 5, n: s[2], d: 0, c: 'dark', e: 0.1 }); });
   function tint(k, P, y0, y1, fl, seed) {   // coloured sheets in front of some of the windows
     var n = P.length / 2, i, j, f; for (i = 0; i < n; i++) { var a = [P[i * 2], P[i * 2 + 1]], q = (i + 1) % n, b = [P[q * 2], P[q * 2 + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.round(l / 3.1); if (l < 9) continue; var ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, w = l / m, h = (y1 - y0) / fl; for (j = 0; j < m; j++) for (f = 0; f < fl; f++) { var r = (j * 7 + f * 13 + i * 5 + seed) % 11; if (r > 1) continue; var s = j * w, e = s + w; k.wall(a[0] + ux * s + uz * 0.06, a[1] + uz * s - ux * 0.06, a[0] + ux * e + uz * 0.06, a[1] + uz * e - ux * 0.06, y0 + f * h, y0 + (f + 1) * h, r ? 'nvRed' : 'nvBlue', { n: 1, fl: 1 }); } }
   }
@@ -19,7 +21,7 @@
       D.block(k, P, 22);
     },
     detail: function (k) {
-      var P = L.wound(B); tint(k, P, 5, 22.3, 5, 3); T.forEach(function (t, i) { tint(k, L.wound(t[0]), 22.3, t[1], t[2], i); });
+      var P = L.wound(B); BS.forEach(function (s, q) { var l = V.front(k, s[0], s[1]); for (var i = 1; i < s[2]; i += 3) V.ironDoor(k, 0.1 + (l - 0.2) * (i + 0.5) / s[2], 0.16, 'nvSP', q ? 5 : 0); }); k.at(); tint(k, P, 5, 22.3, 5, 3); T.forEach(function (t, i) { tint(k, L.wound(t[0]), 22.3, t[1], t[2], i); });
       D.along(k, P, 6.2, function () { k.box(0, 0.12, 0.34, 0.24, 0, 22, 'nvSP', P0); }, { ends: true, e: 0.3 });
     } });
   // ------------------------------------------------------------------ two houses back to back (2009): pale steel and glass on West Broadway, narrow grey bays on Wooster Street
