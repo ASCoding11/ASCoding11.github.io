@@ -53,7 +53,8 @@
     afk: 90,                    // seconds without touching anything before you are taken out of a match with others
     afkRoom: 180,               // the same, out of a Quick match room
     practice: 4,                // soldiers to practice on while nobody else is in the match
-    head: { rifle: 200, smg: 60 },      // a round in the head: the rifle kills, the Thompson takes two
+    limb: 90,                   // the scoped rifle in an arm or a leg: not enough by itself (anywhere else on the body it is)
+    head: { rifle: 200, smg: 60, scope: 200 },      // a round in the head: the rifle kills, the Thompson takes two
     melee: [90, 200],           // the rifle butt: from the front, from behind
     blast: 1.6,                 // a grenade against the campaign's (95 at its middle, nothing at 6 m): here it kills a whole man within about 2 m
     maxHit: 200                 // no single hit takes more than this, whatever the message says
@@ -257,6 +258,7 @@
   /* the computer soldiers (bots.js): kept apart from `others`, so that nothing that asks who is in the room can take one for a player.
      An entry is made like a player's, from the rows the judge's page sends. */
   const bots = new Map(), who = (uid) => others.get(uid) || bots.get(uid), isBot = (uid) => /^b[0-7]$/.test(uid), drawn = function* () { yield* others; yield* bots; };
+  let scoped = store('rifle') === 'scope';      // your second gun: the M1, or the scoped rifle (this player's own choice; the Thompson is the first either way)
   let botsOn = store('bots') !== '0';      // do they fill the sides? The host's choice, followed by the rest
   const teamOf = (uid) => (uid === Net.uid ? me.tm : (who(uid) || {}).tm);
   const nameOf = (uid) => (uid === Net.uid ? me.name : (who(uid) || {}).n || '?');
@@ -314,15 +316,15 @@
   }
   /* no faster than it can be done: `n` at once, then `rate` a second */
   function often(o, key, n, rate) { const B = o.bk = o.bk || {}, t = performance.now(), b = B[key] = B[key] || { v: n, t: t }; b.v = Math.min(n, b.v + (t - b.t) / 1000 * rate); b.t = t; if (b.v < 1) return false; b.v--; return true; }
-  const GUN = { smg: { max: 26, n: 10, rate: 12.5 }, rifle: { max: 85, n: 4, rate: 5.5 } };      // weapon.js's damage and rate of fire, with room for a few arriving together
-  const worthOf = (v) => { const gun = v.gn === 'rifle' ? 'rifle' : 'smg'; return v.kd === 'melee' ? (+v.d >= 999 ? TV.melee[1] : TV.melee[0]) : v.hd ? TV.head[gun] : clamp(+v.d || 0, 0, GUN[gun].max); }, howOf = (v) => (v.kd === 'melee' ? 'melee' : v.hd ? 'head' : v.gn === 'rifle' ? 'rifle' : 'smg');
+  const GUN = { smg: { max: 26, n: 10, rate: 12.5 }, rifle: { max: 85, n: 4, rate: 5.5 }, scope: { max: 150, n: 2, rate: 1.3 } }, gunOf = (v) => (v.gn === 'rifle' || v.gn === 'scope' ? v.gn : 'smg');      // weapon.js's damage and rate of fire, with room for a few arriving together
+  const worthOf = (v) => { const gun = gunOf(v); return v.kd === 'melee' ? (+v.d >= 999 ? TV.melee[1] : TV.melee[0]) : v.hd ? TV.head[gun] : clamp(+v.d || 0, 0, GUN[gun].max); }, howOf = (v) => (v.kd === 'melee' ? 'melee' : v.hd ? 'head' : gunOf(v) === 'smg' ? 'smg' : 'rifle');
   /* a hit he says he made on you (or on a computer soldier, asked by the page that runs them): the health it takes, or 0 */
   function allowed(o, v) {
     const to = v.to === Net.uid ? null : bots.get(v.to), ls = to && to.snaps[to.snaps.length - 1]; if (v.to !== Net.uid && !ls) return 0;
     if (o.tm === (to ? to.tm : me.tm) || !inMatch(o) || !Net.live(o) || !((o.f & 16) || Net.now() - (o.downAt || 0) < 700)) return 0;      // (his last round may land just after he falls)
     const s = o.snaps[o.snaps.length - 1], P = ls || MO.player.pos, far = s ? Math.hypot(s.x - P.x, s.z - P.z) : 999;
     if (v.kd === 'melee') return far < 4.5 && often(o, 'm', 2, 1.5) ? worthOf(v) : 0;
-    const gun = v.gn === 'rifle' ? 'rifle' : 'smg', G = GUN[gun]; if (far > 200 || !often(o, gun, G.n, G.rate)) return 0;
+    const gun = gunOf(v), G = GUN[gun]; if (far > 200 || !often(o, gun, G.n, G.rate)) return 0;
     return worthOf(v);
   }
   function onEv(from, o, v) {
@@ -391,9 +393,10 @@
     const zone = head ? 'head' : w.kind === 'blast' ? 'blast' : w.zone || 'chest', show = Math.min(dmg, 90);
     if (Wd && !w.fx) Wd.struck(this, show, head, dx, dz, w, zone);
     this.react(zone, dx, dz, show, w); this.flinch = 0.6;
+    const sc = !!MO.weapon.scope && w.gun === 'rifle' && w.kind !== 'melee', gn = sc ? 'scope' : w.gun || ''; if (sc && !head && zone !== 'chest' && zone !== 'gut') dmg = Math.min(dmg, TV.limb);
     if (w.kind === 'blast') return false;      // (a blast: every player works out his own, MP.blast)
-    if (this.net.bot && Net.judge()) { const v = { d: Math.min(Math.round(dmg), 999), hd: head ? 1 : 0, gn: w.gun || '', kd: w.kind || '' }; if (protectT > 0) protectT = 0; MP.bots.hurt(this.net.uid, worthOf(v), Net.uid, howOf(v)); return false; }
-    Net.ev({ k: 'h', r: round.id, to: this.net.uid, d: Math.min(Math.round(dmg), 999), hd: head ? 1 : 0, gn: w.gun || '', kd: w.kind || '', x: r2(P.pos.x), z: r2(P.pos.z) });
+    if (this.net.bot && Net.judge()) { const v = { d: Math.min(Math.round(dmg), 999), hd: head ? 1 : 0, gn: gn, kd: w.kind || '' }; if (protectT > 0) protectT = 0; MP.bots.hurt(this.net.uid, worthOf(v), Net.uid, howOf(v)); return false; }
+    Net.ev({ k: 'h', r: round.id, to: this.net.uid, d: Math.min(Math.round(dmg), 999), hd: head ? 1 : 0, gn: gn, kd: w.kind || '', x: r2(P.pos.x), z: r2(P.pos.z) });
     if (protectT > 0) protectT = 0;
     return false;
   }
@@ -434,7 +437,7 @@
     const u = { rid: round ? round.id : '', k: me.k, d: me.d, s: [r2(P.pos.x), r2(P.pos.y), r2(P.pos.z), r3(P.yaw), r3(P.pitch), f, Math.round(P.hp), W.name.indexOf('THOMPSON') >= 0 ? 0 : 1, (W.shotN || 0) & 0xffff, r2(W.shotX || 0), r2(W.shotY || 0), r2(W.shotZ || 0), me.life] };
     if (Net.evNew) { Net.evNew = false; u.e = Net.evs.slice(); } Net.upd(u);
   }
-  function comeIn() { const P = MO.player; me.life++; P.reset(spawnAt(me.tm)); MO.weapon.reset(); MO.R.hideWeapon = false; protectT = TV.protect; respawnT = 0; lastBy = null; shotSeen = MO.weapon.shotN || 0; MO.input.reset(); UI.mark(); }
+  function comeIn() { const P = MO.player; me.life++; P.reset(spawnAt(me.tm)); MO.weapon.reset([0, scoped ? 2 : 1]); MO.R.hideWeapon = false; protectT = TV.protect; respawnT = 0; lastBy = null; shotSeen = MO.weapon.shotN || 0; MO.input.reset(); UI.mark(); }
   /* into the match the host started (or one already going) */
   function enter() {
     if (MP.state === 'match' || !round) return; note(''); actT = performance.now(); doneAt = 0; if (MO.locker && MO.screen === 'locker') MO.locker.close(); const M = MO.mission, A = MO.audio; MP.state = 'match'; MP.menu = false; endSent = false;
@@ -590,6 +593,7 @@
     $('mp-map').hidden = $('mp-bt').hidden = !isHost || on || Net.pub; $('mp-bt').textContent = T(botsOn ? 'Bots: on' : 'Bots: off'); $('mp-bt').classList.toggle('sel', botsOn); $('mp-bt').setAttribute('aria-pressed', String(botsOn)); $('mp-map-l').textContent = T(MAPS[MAP].name);
     $('mp-size-l').textContent = T('{n} against {n}. First to {k}.', { n: size, k: on && round ? round.lim : fill ? goal(size) : goal(Math.max(n[0], n[1]) - (n[0] && n[1] ? 0 : list.length > 1 ? 1 : 0)) });
     for (let i = 1; i <= TV.perTeam; i++) { const b = $('mp-sz' + i); b.hidden = !isHost || on || Net.pub; b.classList.toggle('sel', i === size); }
+    drawRifle();
     $('mp-start').hidden = on || !isHost || (Net.pub && list.length > 1); $('mp-fight').hidden = !on; $('mp-swap').disabled = n[1 - me.tm] >= size;
     $('mp-wait').textContent = on ? T('A match is going on in this room.') : Net.pub ? T(list.length < 2 ? 'Nobody else is here yet. The match starts by itself when someone comes in.' : 'The match starts by itself in a moment.') : isHost ? (list.length < 2 && fill ? T('Bots fill the empty places, so you can start now. Send the link to bring friends in.') : list.length < 2 ? T('You can start alone to look round the map. Send the link to bring friends in.') : over ? T('A side has too many players for this size: someone must switch, or pick a bigger match.') : T(fill && list.every((r) => r.tm === me.tm) ? 'You are all on one side: you will fight the bots together.' : 'Everyone here goes in when you start.')) : T('Waiting for {n} to start the match.', { n: nameOf(host) });
     const mv = isHost && !on && !Net.pub && !fill ? evenOut(present()) : [], eb = $('mp-even'); if (!mv.length) evenOn = false; eb.hidden = !mv.length; eb.classList.toggle('sel', evenOn); eb.setAttribute('aria-pressed', String(evenOn));
@@ -599,6 +603,7 @@
     $('mp-start').disabled = over && !evenOn;
   }
   const err = (t) => { $('mp-err').textContent = t || ''; }, note = (t) => { const e = $('mp-note'); if (e) { e.textContent = t ? T(t) : ''; e.hidden = !t; } };
+  const drawRifle = () => { [['mp-r1', !scoped], ['mp-r2', scoped]].forEach(([id, on]) => { $(id).classList.toggle('sel', on); $(id).setAttribute('aria-pressed', String(on)); }); };
   const leaveRoom = () => { if (MP.state === 'over' || MP.state === 'match') UI.toTitle(); Net.leave(); round = null; size = clamp(parseInt(store('size'), 10) || TV.perTeam, 1, TV.perTeam); botsOn = store('bots') !== '0'; note(''); MP.state = 'join'; lobby(); };
   /* THE OTHER MAP: the host's button. His entry says so (`mp`), every page in the room opens again on it, and each comes back by itself to the
      same room and side, with its old time of joining, so the host is still the host. `ironveil:mpback` (this tab only) carries that over, for three minutes. */
@@ -636,7 +641,7 @@
 .mp-code{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:2px 0 12px;font-family:var(--f-ui);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .mp-code b{font-family:var(--f-num);font-weight:600;font-size:34px;line-height:1;letter-spacing:.12em;color:var(--brass-hot)}
 .mp-code .btn,.mp-size .btn{min-height:34px;padding:0 14px;font-size:12px}
-.mp-size{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}.mp-size span{flex:1;min-width:150px;font-family:var(--f-ui);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}.mp-size .btn{padding:0 12px;letter-spacing:.08em}.mp-size .btn.sel{background:var(--lit);color:#0c0d0e;text-shadow:none}
+.mp-size{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}.mp-size span{flex:1;min-width:150px;font-family:var(--f-ui);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}.mp-size .btn{padding:0 12px;letter-spacing:.08em}.mp-gun{flex-wrap:nowrap}.mp-gun span{min-width:0}.mp-gun .btn{white-space:nowrap}.mp-size .btn.sel{background:var(--lit);color:#0c0d0e;text-shadow:none}
 .mp-teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mp-col{border-top:3px solid var(--faint);padding-top:8px;min-width:0}.mp-col.f{border-top-color:#8fc8ff}.mp-col.e{border-top-color:#ff8a70}
 .mp-col h3{font-family:var(--f-ui);font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -672,7 +677,7 @@ body.touch:has(#mp-board.on) #touch{opacity:.15}
 body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
 #mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 134px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}
 #mp-prac{left:auto;right:var(--gr);transform:none;top:calc(var(--gt) + 112px);font-size:11px;letter-spacing:.08em}#mp-safe{top:calc(var(--gt) + 98px)}#mp-net{font-size:12px;top:calc(env(safe-area-inset-top) + 200px)}}
-@media (max-height:460px){#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}#mp-lobby .card>p{display:none}.mp-size{margin-bottom:6px}.mp-size .btn,.mp-code .btn{min-height:28px}#mp-lobby .card{padding-top:10px;padding-bottom:10px}#mp-lobby .t-btns .btn{min-height:36px}#mp-lobby .card h2{font-size:26px;margin-bottom:6px}.mp-code{margin-bottom:8px}.mp-code b{font-size:26px}.mp-r{min-height:24px;font-size:14px}#mp-wait{margin-top:8px}#mp-lobby .t-btns,#mp-over .t-btns{margin-top:10px}#mp-lobby .row{padding:6px 0}}
+@media (max-height:460px){#mp-room{position:relative}.mp-gun{position:absolute;right:0;top:-36px;margin:0}.mp-gun span{letter-spacing:.06em;margin-right:4px;white-space:nowrap}#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}#mp-lobby .card>p{display:none}.mp-size{margin-bottom:6px}.mp-size .btn,.mp-code .btn{min-height:28px}#mp-lobby .card{padding-top:10px;padding-bottom:10px}#mp-lobby .t-btns .btn{min-height:36px}#mp-lobby .card h2{font-size:22px;line-height:28px;margin-bottom:6px}.mp-code{margin-bottom:8px}.mp-code b{font-size:26px}.mp-r{min-height:24px;font-size:14px}#mp-wait{margin-top:8px}#mp-lobby .t-btns,#mp-over .t-btns{margin-top:10px}#mp-lobby .row{padding:6px 0}}
 @media (prefers-reduced-motion:reduce){#mp-feed div{animation:none}}`;
     document.head.appendChild(css); document.body.classList.add('mp'); document.body.classList.toggle('mp-day', MAPS[MAP].mood === 'day');
     const app = $('app'), h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
@@ -691,6 +696,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
         <div class="mp-code"><span id="mp-code-k" data-noi18n></span><b id="mp-code-l" data-noi18n></b><button class="btn" id="mp-copy">Copy invite link</button></div>
         <div class="mp-size mp-mapr"><span id="mp-map-l" data-noi18n></span><button class="btn" id="mp-bt" data-noi18n></button><button class="btn" id="mp-map" data-noi18n></button></div>
         <div class="mp-size"><span id="mp-size-l" data-noi18n></span><button class="btn" id="mp-sz1" data-noi18n>1v1</button><button class="btn" id="mp-sz2" data-noi18n>2v2</button><button class="btn" id="mp-sz3" data-noi18n>3v3</button><button class="btn" id="mp-sz4" data-noi18n>4v4</button></div>
+        <div class="mp-size mp-gun"><span>Your rifle</span><button class="btn" id="mp-r1">M1</button><button class="btn" id="mp-r2">Scoped</button></div>
         <div class="mp-teams" data-noi18n><div id="mp-t0"></div><div id="mp-t1"></div></div>
         <p id="mp-wait" aria-live="polite" data-noi18n></p>
         <div class="t-btns"><button class="btn go" id="mp-start" data-noi18n>Start the match</button><button class="btn go" id="mp-fight" hidden>Join the fight</button><button class="btn" id="mp-even" aria-pressed="false" hidden>Even the sides</button><button class="btn" id="mp-swap">Switch sides</button><button class="btn" id="mp-set2">Settings</button><button class="btn" id="mp-ctl2">Controls</button><button class="btn" id="mp-leave">Leave</button></div>
@@ -708,6 +714,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
     ['mp-set1', 'mp-set2'].forEach((id) => on(id, () => $('b-settings').click())); ['mp-ctl1', 'mp-ctl2'].forEach((id) => on(id, () => $('b-controls').click()));
     on('mp-leave', () => { click(); leaveRoom(); });
     for (let i = 1; i <= TV.perTeam; i++) on('mp-sz' + i, () => { if (!Net.host() || size === i) return; click(); size = i; store('size', String(i)); MP.lk = ''; lobby(); });
+    [['mp-r1', false], ['mp-r2', true]].forEach(([id, sc]) => on(id, () => { if (scoped === sc) return; click(); scoped = sc; store('rifle', sc ? 'scope' : 'm1'); drawRifle(); }));
     on('mp-swap', () => { click(); me.tm = 1 - me.tm; Net.upd({ tm: me.tm }); MP.lk = ''; lobby(); });
     $('mp-map').textContent = T('Play {m}', { m: T(MAPS[other].name) }); on('mp-map', () => { click(); changeMap(); });
     on('mp-bt', () => { if (!Net.host() || going()) return; click(); botsOn = !botsOn; store('bots', botsOn ? '1' : '0'); MP.lk = ''; lobby(); });
