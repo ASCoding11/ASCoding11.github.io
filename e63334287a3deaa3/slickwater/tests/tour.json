@@ -373,5 +373,18 @@
 {"area": "midtown west", "name": "Fifth and 47th, the tower going up", "at": [592, 1.7, -172, 245, 14]},
 {"area": "midtown west", "name": "Eighth and 42nd, the northwest corner", "at": [-262, 1.7, 250, 300, 14]},
 {"area": "midtown west", "name": "Seventh and 50th, the northwest corner", "at": [8, 1.7, -385, 310, 14]},
+{"area": "midtown east", "name": "First Avenue and 54th, the white corner house", "at": [1650, 2.6, -873, 65, 12]},
+{"area": "midtown east", "name": "First Avenue and 55th, the grey house with quoins", "at": [1650, 2.6, -967, 65, 12]},
+{"area": "midtown east", "name": "First Avenue below 56th, white and brown", "at": [1649, 2.6, -1006, 65, 12]},
+{"area": "midtown east", "name": "First Avenue and 57th, the tan row", "at": [1648, 2.6, -1052, 65, 12]},
+{"area": "midtown east", "name": "First Avenue and 58th, the brick arcade", "at": [1654, 2.6, -1106, 80, 4]},
+{"area": "midtown east", "name": "First Avenue and 59th, the market under the bridge", "at": [1647, 2.6, -1129, 65, 8]},
+{"area": "midtown east", "name": "Under the bridge's upper road", "at": [1716, 12.8, -1178, 90, 2]},
+{"area": "midtown east", "name": "450 Lexington, the old post office from 45th", "at": [1056, 1.8, -20, 235, 18]},
+{"area": "midtown east", "name": "501 Lexington, the brick hotel at 47th", "at": [1048, 1.8, -160, 30, 24]},
+{"area": "midtown east", "name": "541 Lexington at 49th", "at": [1042, 1.8, -330, 30, 18]},
+{"area": "midtown east", "name": "560 Lexington at 50th", "at": [1056, 1.8, -395, 315, 14]},
+{"area": "midtown east", "name": "750 Lexington at 59th", "at": [1040, 1.8, -1135, 340, 10]},
+{"area": "midtown east", "name": "Lexington's round tower from the south", "at": [1052, 45, -1040, 340, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
