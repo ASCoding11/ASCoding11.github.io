@@ -302,6 +302,7 @@
 {"area": "downtown", "name": "The Equitable's arch on Broadway", "at": [762, 1.7, 5838, 92, 20]},
 {"area": "downtown", "name": "100 Broadway, the porch of columns", "at": [773, 1.7, 5893, 85, 18]},
 {"area": "downtown", "name": "71 and 65 Broadway from the churchyard corner", "at": [778, 1.7, 5975, 240, 28]},
+{"area": "downtown", "name": "The ferry terminal on Pier 11", "at": [1430, 20, 6215, -20, -18]},
 {"area": "villages", "name": "The Brown Building, Washington Place", "at": [805, 1.7, 3134, -48, 22]},
 {"area": "villages", "name": "The Bowery Bank at Grand", "at": [1437, 1.7, 4212, -55, 14]},
 {"area": "villages", "name": "The old savings bank at Cooper Square", "at": [1204, 1.7, 3014, 55, 14]},

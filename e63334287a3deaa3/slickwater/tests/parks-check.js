@@ -13,6 +13,8 @@ const WAYS = {
   knoll: [346, -1238, Math.PI, 700, r => r.max > 1.8 && r.d > 30],
   // round Belvedere Castle's front door (its wall must stop you), and over the rock under its terrace
   castle: [44, -2769.5, 1.57, 200, r => r.d < 5 && r.max < 0.5], vista: [63.5, -2786, 0.35, 420, r => r.max > 1.2 && r.d > 8],
+  // Pier 11: in at one end of the ferry hall and out at the other, on to the head of the pier
+  ferry: [1398.7, 6147.7, 1.219, 1500, r => r.max < 0.4 && r.d > 60],
   // up to the garden on the roof; out of a skate bowl; from the shore onto the barge; over the rocks' deck
   acre: [1234.7, 6340.5, 2.81, 700, r => r.max > 10.2 && r.end > 10.2 && r.d > 30], bowl: [-1283, 1866, 1.57, 420, r => r.max > 1.0 && r.d > 15], barge: [-1366, 1516.5, -1.57, 1080, r => r.end > 0.3 && r.d > 60], tide: [-272, 4777.6, -0.73, 260, r => r.d > 12 && r.end > 0]
 };
