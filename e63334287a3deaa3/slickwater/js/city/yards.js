@@ -30,7 +30,7 @@
   Q.pick = function (a) { return a[Math.floor(this.rnd() * a.length)]; };
   Q.wx = function (x, z) { return this.x + x * this.c + z * this.s; }; Q.wz = function (x, z) { return this.z + z * this.c - x * this.s; };
   // x, z, half sizes: here a landmark's own walls stand on what the map calls open ground (tests/courts-check.js finds such places)
-  var WALLED = [181, 2102, 31, 28, -319, 1551, 9, 18, -761, 1710, 14, 15, 785, 697, 9, 12, 638, 654, 12, 16, 444, 3226, 32, 30];
+  var WALLED = [181, 2102, 31, 28, -319, 1551, 9, 18, -761, 1710, 14, 15, 785, 697, 9, 12, 638, 654, 12, 16];
   // is there room: nothing of the city's there, nothing of ours, no place a mission needs, and open ground under it
   Q.free = function (x, z, r) {
     var X = this.wx(x, z), Z = this.wz(x, z), i, o, k; if (RP.Rooms && RP.Rooms.front && RP.Rooms.front(X, Z, 9)) return false;   // (nothing stands before a room's front: a car has to get in)
@@ -336,14 +336,19 @@
   }
   function within(A, x, z, m) { for (var i = 0; i < A.length; i += 6) { var dx = x - A[i], dz = z - A[i + 1]; if (Math.abs(dx) > 70 || Math.abs(dz) > 70) continue; if (Math.abs(dx * A[i + 2] - dz * A[i + 3]) < A[i + 4] + m && Math.abs(dx * A[i + 3] + dz * A[i + 2]) < A[i + 5] + m) return true; } return false; }
   function stuck(A, f, c) { if (within(A, f.wx(c[2], c[3]), f.wz(c[2], c[3]), 0.1)) return true; var S = Y.SOLID[c[1]], k, v; if (!S || !S.cx && !S.cz) return false; k = Math.cos(c[4] || 0); v = Math.sin(c[4] || 0); var x = c[2] + (S.cx || 0) * k + (S.cz || 0) * v, z = c[3] + (S.cz || 0) * k - (S.cx || 0) * v; return within(A, f.wx(x, z), f.wz(x, z), 0); }   // (a fence's origin is at its end)
-  function waits(o, now) { var q = RP.Landmarks && RP.Landmarks.squares && RP.Landmarks.squares[o.t.k]; if (!q || q.state === 2) return false; o.since = o.since || now; return now - o.since < 8000; }   // (not for ever: a square that never comes must not keep the yards away)
+  // the squares whose hand-made houses can stand on this tile: its own, and the neighbors' with a house at the line. Their walls have to be known before a yard is laid out behind them
+  function squares(t) { var S = RP.Landmarks && RP.Landmarks.squares, A = [], i, j, q; if (!S) return A; for (i = -1; i < 2; i++) for (j = -1; j < 2; j++) { q = S[C.key(t.x0 + 128 + i * 256, t.z0 + 128 + j * 256)]; if (q && (!i && !j || q.list.some(function (l) { return l.x > t.x0 - 60 && l.x < t.x0 + 316 && l.z > t.z0 - 60 && l.z < t.z0 + 316; }))) A.push(q); } return A; }
+  function waits(o, now, d) {
+    if (!o.sq) o.sq = squares(o.t); if (o.sq.every(function (q) { return q.state === 2; })) return false; if (d > 420) return true;   // (nothing of a yard is drawn from there)
+    o.since = o.since || now; return now - o.since < 12000;   // (not for ever: a square that never comes must not keep the yards away)
+  }
   function build(o, end) {
     if (!o.wall) o.wall = walled(o.t);
     while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else if (o.wall.length && (c[0] === 'add' && stuck(o.wall, f, c) || c[0] === 'solid' && within(o.wall, f.wx(c[1].x, c[1].z), f.wz(c[1].x, c[1].z), 0))) continue; else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;
   }
   U.busy = 0;
   function frame() {
-    var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0; for (k in U.tiles) { o = U.tiles[k]; if (o.done) continue; n++; if (!U.fast && waits(o, t0)) continue; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return;
+    var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0; for (k in U.tiles) { o = U.tiles[k]; if (o.done) continue; n++; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (!U.fast && waits(o, t0, d)) { if (d > 420) n--; continue; } if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return;
     var ok = build(best, t0 + (U.fast ? 60 : 2)); best.bms += performance.now() - t0; if (!ok) return; if (performance.now() - t0 > 1 && !U.fast) return; best.done = true; var t1 = performance.now(); best.L.done(); best.dms = performance.now() - t1; if (best.t.near) best.L.near(true);
   }
   function drop(t) { var o = U.tiles[t.k]; if (!o) return; if (o.done) o.L.drop(); delete U.tiles[t.k]; }
