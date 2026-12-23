@@ -1,6 +1,6 @@
 /* What happens between the clips: starts, stops and turns as js/player.js drives them, as film strips.
  *   node tests/moves.js out.jpg '{"rows":[["start","mara",[[0,3.4,0]],0,0.7],["stop","mara",[[0,3.4,0],[1.5,0,0]],1.45,2.4]],"cols":10}'
- * A row: name, body, steps ([second, speed wanted, way wanted in degrees, 1: sprinting, or 'startle', or what setIdle knows, as 'handsUp']), from, to, stairs (1 up, -1 down, or nothing).   Else as strip.js:
+ * A row: name, body, steps ([second, speed wanted, way wanted in degrees, 1: sprinting, or 'startle', 'dive' (as js/peds.js does it), or what setIdle knows, as 'handsUp']), from, to, stairs (1 up, -1 down, or nothing).   Else as strip.js:
  *   node tests/strip.js out.jpg '{"rows":[["walk","civm1"],["t0","civm1",0,1.1,"MotionKit run"]],"cols":9,"lib":"/tmp/x","turn":70}'
  * A row: clip, body, from, to (seconds), label. lib: one more library (tools/people/kit.js try). turn: 0 from the front, 90 from their left. w, h: one picture. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../../..');

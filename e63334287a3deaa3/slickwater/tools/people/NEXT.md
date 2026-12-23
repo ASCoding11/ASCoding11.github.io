@@ -12,7 +12,8 @@ Weakest first:
 1. `startle` and `handsUp` are posed by arithmetic on the finished skeleton (`flinch`, `surrender` in `js/motion.js`), as no capture has either. Everybody's hands go up
    their own way; everybody of the crowd near a loud shot or a crash flinches when the sound gets there (`RP.Motion.fright`). Check: `tests/flinch-check.js`.
    Guards and City Patrol do not flinch. Far away (no actor) nobody does.
-2. Jumping out of the way of a car is the fighters' roll (`js/peds.js`: `dive`), too skilled for a passer-by.
+2. Out of the way of a car a passer-by lunges and nearly falls (`trip` in roles.txt, given instead of the fighters' roll in `RP.Motion.own`): one take for everybody, and nobody ever does fall.
+   Its `lunge=` takes out the ground js/peds.js covers itself (6.6 m/s, gone after 0.55 s): change both together.
 3. `lean`, `leanText`: standing takes with the hips moved back to a wall by arithmetic. No foot up on the wall, no pushing off it.
 4. `photo` (filming): a loop of about a second and a half, played slowly.
 5. `phone`, `cower`: one take for everybody. `chat`: one each for men and women in the crowd.

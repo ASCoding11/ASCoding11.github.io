@@ -82,7 +82,10 @@
   K.take = function (a) { var i = roleClip(a, 'idle'); if (i) a._idleN = i; a.gait('own'); };
   // a blow or a jump of their own instead of the library's: the part of the clip used is moved along with its moment of contact, so the game's own timing stays
   var OWNS = { jab: 'punch', cross: 'punch1', hook: 'punch2', uppercut: 'punch3', jump: 'leap' }, DEFS = {};
+  // (a passer-by does not roll like a fighter: they throw themselves forward and only just stay on their feet)
+  var TRIP = { dur: 0.95, clip: 'trip', c1: 1.22, mask: 'full', fit: true, in: 0.09, out: 0.25 };
   K.own = function (a, m) {
+    if (m.name === 'roll') { if ((a.kind === 'guest' || /^ny/.test(a.body)) && A.clips['trip']) { m.def = TRIP; m.c = A.clips['trip']; m.dur = TRIP.dur; } return; } if (!a.role) return;
     var n = OWNS[m.name] && roleClip(a, OWNS[m.name]), c = n && A.clips[n], o = m.c, d = m.def; if (!c) return; m.c = c; if (c.hit == null || o.hit == null) return;
     var k = n + '/' + m.name; if (!DEFS[k]) { var c1 = d.c1 != null ? Math.min(d.c1, o.dur) : o.dur; DEFS[k] = Object.assign({}, d, { c0: c.hit * (d.c0 || 0) / o.hit, c1: c.hit + (c1 - o.hit) * (c.dur - c.hit) / (o.dur - o.hit), hand: c.hand || d.hand }); } m.def = DEFS[k];
   };
