@@ -326,6 +326,7 @@
   // ------------------------------------------------------------------ far trees: pictures of themselves
   // Each kind is photographed from eight sides at eye level and eight from above (colour and which way it faces), and stands in
   // the distance as one quad that turns to you. The list only changes when tiles do.
+  P.WOODS = 0.6;
   var CELL = 96, farN = 0, farList = {}, farMesh = null, farStale = false, FS = 8; P.farU = { tFC: { value: null }, tFN: { value: null }, uLine: { value: 180 } };
   P.bake = function (names, level) {
     var r = RP.R.renderer, W2 = CELL * 16, H2 = CELL * names.length, opt = { depthBuffer: true, generateMipmaps: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter }, A = new T.WebGLRenderTarget(W2, H2, opt), B = new T.WebGLRenderTarget(W2, H2, opt), sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 200), old = r.getRenderTarget(), cc = r.getClearColor(new T.Color()), ca = r.getClearAlpha(), ac = r.autoClear;
@@ -356,10 +357,10 @@
     m.onBeforeCompile = function (s) {
       Object.assign(s.uniforms, P.farU, { uEye: P.eyeU });
       s.vertexShader = 'attribute vec4 iA; attribute vec4 iB; uniform vec3 uEye; uniform float uLine; varying vec2 vQ; varying vec3 vT; varying vec2 vY; varying float vD;\n' + s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);').replace('#include <begin_vertex>', [
-        // iA: middle of its foot, yaw · iB: scale, height scale, colour, row + radius / 64 (cy in the row's own number)
-        'float row = floor(iB.w), R0 = fract(iB.w) * 64.0; vec3 w0 = iA.xyz + vec3(modelMatrix[3].x, 0.0, modelMatrix[3].z), mid = w0 + vec3(0.0, uCy[int(row)] * iB.y, 0.0), v = uEye - mid; float d = length(uEye - w0), h = length(v.xz), el = atan(v.y, h), up = step(0.42, el); float az = atan(v.x, v.z) - iA.w, side = floor(az / 0.785398 + 0.5); side = mod(side, 8.0);',
+        // iA: middle of its foot, yaw · iB: scale, height scale, colour, row + 1 + radius / 64, below 0 for the trees of a wood, whose pictures begin at WOODS of the way
+        'float row = floor(abs(iB.w) - 1.0), R0 = fract(abs(iB.w)) * 64.0; vec3 w0 = iA.xyz + vec3(modelMatrix[3].x, 0.0, modelMatrix[3].z), mid = w0 + vec3(0.0, uCy[int(row)] * iB.y, 0.0), v = uEye - mid; float d = length(uEye - w0), h = length(v.xz), el = atan(v.y, h), up = step(0.42, el); float az = atan(v.x, v.z) - iA.w, side = floor(az / 0.785398 + 0.5); side = mod(side, 8.0);',
         'vec3 f = v / max(length(v), 0.01), r = vec3(f.z, 0.0, -f.x); r /= max(length(r), 1e-3); vec3 u = cross(f, r); if (up < 0.5) { u = vec3(0.0, 1.0, 0.0); }',
-        'float L = uLine * iB.x; vD = clamp((d - L * 0.92) / (L * 0.16), 0.0, 1.0); vec3 transformed = d < L * 0.92 ? vec3(0.0, -1e4, 0.0) : iA.xyz + vec3(0.0, uCy[int(row)] * iB.y, 0.0) + (r * position.x * iB.x + u * position.y * iB.y) * R0;',
+        'float L = uLine * iB.x * (iB.w < 0.0 ? ' + P.WOODS.toFixed(3) + ' : 1.0); vD = clamp((d - L * 0.92) / (L * 0.16), 0.0, 1.0); vec3 transformed = d < L * 0.92 ? vec3(0.0, -1e4, 0.0) : iA.xyz + vec3(0.0, uCy[int(row)] * iB.y, 0.0) + (r * position.x * iB.x + u * position.y * iB.y) * R0;',
         'vQ = vec2((side + up * 8.0 + 0.5 + position.x * 0.49) / 16.0, (row + 0.5 + position.y * 0.49) / uRows); vec3 t = vec3(mod(iB.z, 256.0), mod(floor(iB.z / 256.0), 256.0), floor(iB.z / 65536.0)) / 127.5; vT = t * t; vY = vec2(cos(iA.w), sin(iA.w));'].join('\n'))
         .replace('#include <common>', '#include <common>\nuniform float uCy[16]; uniform float uRows;');
       s.uniforms.uCy = { value: P.farCy }; s.uniforms.uRows = { value: P.farRows };
@@ -373,7 +374,7 @@
     farMesh = P.farMesh = new T.Mesh(g, m); farMesh.frustumCulled = false; farMesh.matrixAutoUpdate = false; farMesh.visible = false; RP.R.scene.add(farMesh);
   }
   // the far pictures of a set's trees (those whose model was photographed)
-  P.farPut = function (key, s) { var o = [], i, a = s.a; for (i = 0; i < s.n; i++) { var w = i * N, m = MODELS[a[w + 7]]; if (m.far >= 0) o.push(a[w], a[w + 1], a[w + 2], a[w + 3], a[w + 4], a[w + 5], a[w + 6], m.far + m.rad * 1.04 / 64); } farList[key] = new Float32Array(o); farStale = true; };
+  P.farPut = function (key, s) { var o = [], i, a = s.a; for (i = 0; i < s.n; i++) { var w = i * N, m = MODELS[a[w + 7]]; if (m.far >= 0) o.push(a[w], a[w + 1], a[w + 2], a[w + 3], a[w + 4], a[w + 5], a[w + 6], (m.far + 1 + m.rad * 1.04 / 64) * (m.woods ? -1 : 1)); } farList[key] = new Float32Array(o); farStale = true; };
   P.farDrop = function (key) { if (farList[key]) { delete farList[key]; farStale = true; } };
   P.farFrame = function () {
     if (!farStale || !farMesh) return; farStale = false; var n = 0, k, i, a, o = 0; for (k in farList) n += farList[k].length / FS; var x0 = Math.round(P.eyeU.value.x / 256) * 256, z0 = Math.round(P.eyeU.value.z / 256) * 256, g = farMesh.geometry;

@@ -15,7 +15,7 @@
 
     city: 'world city/city city/roads city/collide city/water',
 
-    streets: 'city/pool city/shapes city/trees city/furniture city/props city/fronts city/streets',
+    streets: 'city/pool city/shapes city/trees city/furniture city/props city/fronts city/park city/streets',
 
     landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown',
 
