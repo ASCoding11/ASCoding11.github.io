@@ -440,5 +440,7 @@
 {"area": "chelsea", "name": "Gramercy Park from the air", "at": [1062, 70, 2060, 0, -20]},
 {"area": "downtown", "name": "Broadway above Bowling Green, looking uptown", "at": [755, 1.7, 6190, 5, 28]},
 {"area": "downtown", "name": "401 Broadway from the air", "at": [900, 90, 4560, 315, -10]},
+{"area": "downtown", "name": "2 Rector Street under its copper roof", "at": [690, 1.7, 6035, 325, 34]},
+{"area": "downtown", "name": "The savings bank on Church Street", "at": [655, 1.7, 5672, 35, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
