@@ -28,7 +28,7 @@
     $('carNote').textContent = note ? t(note) : keep ? t(full ? 'Six cars are all you have room for. Give one up first.' : 'Keep it, and you can have it brought to you wherever you are.') : c && !v ? t(sitting() ? 'It is somewhere else. Get out of this one to have it brought.' : 'It is somewhere else in town.') : '';
   }
   function look() {   // where to stand: the front quarter with the most room
-    var v = shown(), best = -1; if (!v) return; [0.7, -0.7, 2.4, -2.4, 1.5, -1.5].forEach(function (d) { var a = v.yaw + d, r = 0, s; for (s = 2; s <= 7; s += 0.5) { if (RP.W.ray(v.pos.x + Math.sin(a) * 2.6, v.pos.y + 1.6, v.pos.z + Math.cos(a) * 2.6, Math.sin(a), 0, Math.cos(a), s)) break; r = s; } r -= Math.abs(d) * 0.3; if (r > best) { best = r; cam.a = a; } });
+    var v = shown(), best = -99; if (!v) return; [0.7, -0.7, 2.4, -2.4, 1.5, -1.5, 0.25, -0.25].forEach(function (d) { var a = v.yaw + d, r = 0, s; for (s = 2; s <= 7; s += 0.5) { if (RP.W.ray(v.pos.x + Math.sin(a) * 2.6, v.pos.y + 1.6, v.pos.z + Math.cos(a) * 2.6, Math.sin(a), 0, Math.cos(a), s)) break; r = s; } var ex = v.pos.x + Math.sin(a) * 6.6, ez = v.pos.z + Math.cos(a) * 6.6; V.list.forEach(function (q) { if (q === v) return; for (var k = 0.45; k <= 1.05; k += 0.2) if (Math.hypot(v.pos.x + (ex - v.pos.x) * k - q.pos.x, v.pos.z + (ez - v.pos.z) * k - q.pos.z) < 2.4) { r -= 3; break; } }); r -= Math.abs(d) * 0.3; if (r > best) { best = r; cam.a = a; } });
   }
   function bring() {
     var p = G.player.pos, h = RP.Roads.snap(p.x, p.z), v = null, k; if (!h) return false;
