@@ -170,10 +170,10 @@ def one(o):
     except Exception as e: return o[0],None,str(e)[:80]
     return o[0],q,None
 if __name__=='__main__':
-    warnings.simplefilter('ignore'); A=pickle.load(open(CITY+'all.pkl','rb')); a=sys.argv[1:]
+    warnings.simplefilter('ignore'); from foot import table; A=table(CITY+'all.pkl'); a=sys.argv[1:]
     if a[0]=='all':
         B=[(o['id'],o['poly']) for o in A if o['poly'].centroid.y>-1140 and o['poly'].centroid.y<7180 and -1490<o['poly'].centroid.x<2890]; B=B[:int(a[1])] if len(a)>1 else B; t=time.time(); out={}; bad=0
-        with Pool(3) as P:
+        with Pool(int(os.environ.get('N',3))) as P:
             for n,(i,q,e) in enumerate(P.imap_unordered(one,B,chunksize=20)):
                 if q: out[i]=q
                 else: bad+=1; e and bad<20 and print(i,e,flush=True)

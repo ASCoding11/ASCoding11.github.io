@@ -30,11 +30,11 @@ def job(b):
     if q: B=drawn([(h,[p]+g) for h,p,g in q[0]],x0,z0,i1-i0,j1-j0); r['new']=f(B); r['k']=len(q[0]); r['cb']=[(float(np.median(A[m])) if (m:=shapely.contains_xy(sg.Polygon(p,g),xx,zz)).any() else 0.) if h<2.2 else 0. for h,p,g in q[0]]   # (what the City has where the scan has nothing: built since)
     return b['id'],r
 if __name__=='__main__':
-    t=time.time(); MA=pickle.load(open(D+'mass.pkl','rb')); B=[]
-    for f in glob.glob(CITY+'st3/*.pkl'): B+=[dict(id=int(b['id'] or 0),poly=b['poly'],roofs=b['roofs'],src=b['src'],h=b['h']) for b in pickle.load(open(f,'rb')) if int(b['id'] or 0) in MA]
+    from foot import move,table; t=time.time(); MA=pickle.load(open(D+'mass.pkl','rb')); B=[]
+    for f in glob.glob(CITY+'st3/*.pkl'): B+=[dict(id=int(b['id'] or 0),poly=move(b['poly']),roofs=b['roofs'],src=b['src'],h=b['h']) for b in pickle.load(open(f,'rb')) if int(b['id'] or 0) in MA]
     print(len(B),'buildings %.0f s'%(time.time()-t),flush=True)
     with Pool(3) as p: O={i:r for i,r in p.imap_unordered(job,B,chunksize=50) if r}
-    pickle.dump(O,open(D+'choose.pkl','wb')); print('done %.0f s'%(time.time()-t),len(O)); A={o['id']:o for o in pickle.load(open(CITY+'all.pkl','rb'))}; out={}; C=collections.Counter(); from under import Under,rooms; U_=Under(); RO=rooms()
+    pickle.dump(O,open(D+'choose.pkl','wb')); print('done %.0f s'%(time.time()-t),len(O)); A={o['id']:o for o in table(CITY+'all.pkl')}; out={}; C=collections.Counter(); from under import Under,rooms; U_=Under(); RO=rooms()
     for i,r in O.items():
         if 'new' not in r: C['none']+=1; continue
         (c,cm),(n,nm)=r['city'],r['new']; y=int(A[i]['yr'] or 0); res=MA[i][0]
