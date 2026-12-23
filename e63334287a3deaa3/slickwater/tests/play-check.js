@@ -1,6 +1,8 @@
 // Pools and running tracks (node tests/play.js tests/play-check.js): each is built, no model throws a shadow it hasn't got, gates are open, a pool is waded
 await ev(async () => { await __RP__.start('new'); if (RP.Run && RP.Run.cur) RP.Run.quit(); RP.Yards.fast = true; });
 let r = await ev(() => { const bad = []; let k = 0; for (const n in RP.Pool.id) { const m = RP.Pool.models[RP.Pool.id[n]]; k++; if (m.cast >= 0 && !m.lv[m.cast]) bad.push(n); } return { bad, k }; }); log(JSON.stringify(r)); ok('every shadow has its level', r.bad.length === 0 && r.k > 100);
+// (two models of one name: the one made last wins, and the other's owner sees a stranger in its place)
+r = await ev(() => [RP.Pool.models.length, Object.keys(RP.Pool.id).length]); log(r.join(' ')); ok('no two models share a name', r[0] === r[1]);
 // (a material that isn't one makes its part vanish without a word)
 r = await ev(() => { const bad = []; let k = 0; const old = RP.Pool.Geo.prototype.v, seen = new Set(); let now = ''; RP.Pool.Geo.prototype.v = function (...a) { if (a[11] && RP.Pool.MID[a[11]] == null) seen.add(now + ':' + a[11]); return old.apply(this, a); }; const model = RP.Pool.model; RP.Pool.model = n => { k++; }; RP.Yard.jobs.forEach((f, i) => { now = 'job ' + i; f(); }); RP.Pool.model = model; RP.Pool.Geo.prototype.v = old; return { k, bad: [...seen] }; }); log('models', r.k, JSON.stringify(r.bad)); ok('every material exists', r.k > 60 && !r.bad.length);
 for (const [n, x, z] of [['pool', 2385, -2425], ['track', 2829, 3078], ['projects pool', -654, -5200]]) {
