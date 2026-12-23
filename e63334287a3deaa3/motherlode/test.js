@@ -3,6 +3,7 @@
 const T = require('../tycoon.js');
 const D = require('./js/data.js');
 const MLCore = require('./js/core.js');
+require('../tycoon-jobs.js').now = () => new Date(2026, 11, 20, 12).getTime();   // today's jobs change with the date; a test must not
 
 let pass = 0, fail = 0;
 function ok(cond, name) { if (cond) pass++; else { fail++; console.log('FAIL', name); } }
@@ -760,6 +761,47 @@ function longGame(perks, seed, days) {
   const hand = Object.keys(ES).filter(k => /hired hand/i.test(k)); ok(hand.length >= 4 && hand.every(k => /pe[oó]n/i.test(ES[k]) && !/ayudante/i.test(ES[k])) && es('Helpers') === 'Ayudantes', 'and hired hands are not called the same as the helpers');
   const shop = read('../tycoon-shop.js'), named = p => (shop.match(new RegExp("'" + p + "': '([^']+)'")) || [])[1] || '?';
   ok([['Auto-Run', 'Auto-Run is on: every part runs by itself and nobody slacks.'], ['Idle Pro', 'Idle Pro: away earnings at 100%, up to {h} hours.']].every(([p, k]) => es(k).includes(named(p))), 'and passes have the name the shop sells them under');
+}
+
+// ---- today's jobs (js/jobs.js, ../tycoon-jobs.js)
+{
+  const Daily = require('../tycoon-jobs.js'), ES = {}; new Function('window', 'BackRoomLang', require('fs').readFileSync(__dirname + '/es.js', 'utf8'))({ BackRoomLang: 1 }, { add: o => Object.assign(ES, o) });
+  const make = o => MLCore.create(o, { random: Math.random }), save = c => JSON.parse(JSON.stringify(c.save()));
+  const parts = (c, m) => c.S.mines[m].shafts.map((s, i) => ['shaft', i]).concat([['lift', 0], ['yard', 0]]), hire = (c, m) => parts(c, m).forEach(x => c.hire(m, x[0], x[1]));
+  const early = () => { const c = fresh(); c.S.cash = 1e300; for (let i = 0; i < 4; i++) c.build(0); hire(c, 0); c.S.cash = 1e5; const o = save(c); o.jobs = { t: Daily.WAIT, d: 0, j: [], p: [], b: 0 }; return o; };
+  // every helper at work: the Foreman spending, the Supervisor waking, the planner setting off powers
+  const helped = c => { c.S.fore = { L: 6, on: true, mode: 'all' }; c.S.plan = { L: 1, on: false }; c.S.sup = 1; };
+  const late = () => { const c = fresh(); c.S.cash = 1e300; for (let m = 1; m < 4; m++) c.openMine(m); for (let m = 0; m < 4; m++) { while (c.build(m)); hire(c, m); parts(c, m).forEach(x => c.buyUp(m, x[0], x[1], 100)); } c.S.cash = 1e30; c.S.starEarn = 1e18; c.S.stars = 40; helped(c); const o = save(c); o.jobs = { t: 9e4, d: 0, j: [], p: [], b: 0 }; return o; };
+  // hands: five presses a second, at whatever the job asks for
+  function hands(c, id) {
+    let t = 0; const d = c.jobs.def(id), S = c.S, open = S.mines.map((M, m) => m).filter(m => S.mines[m].open), J = () => c.jobs.today().find(j => j.i === id), need = (j, k) => !(j.s && j.s[k] >= (d.per || 1));
+    for (; t < 900 && J() && !J().d; t += 0.2) {
+      const j = J(), mine = D.MINES.findIndex(M => M.id === j.a); if (mine >= 0) S.cur = mine; else if (/tour$/.test(id)) S.cur = open.find(m => need(j, m)); else S.cur = open[open.length - 1];
+      const m = S.cur;
+      if (d.on === 'crystal') c.tapCrystal(); else if (d.on === 'nugget') c.tapShaft(m, id === 'digall' ? S.mines[m].shafts.findIndex((s, i) => need(j, m + '.shaft.' + i)) : 0);
+      else if (d.on === 'lift') c.tapLift(m); else if (d.on === 'cart') c.tapYard(m); else if (d.on === 'wake') open.some(k => { const s = c.slackers(k)[0]; return s && c.wake(k, s.kind, s.i); });
+      else if (d.on === 'power') open.some(k => parts(c, k).some(x => c.ability(k, x[0], x[1]))); else open.some(k => parts(c, k).some(x => need(j, k + '.' + x[0] + '.' + x[1]) && c.buyUp(k, x[0], x[1], 1)));
+      run(c, 0.2);
+    }
+    return t;
+  }
+  const took = require('../tycoon-jobs-test.js')({ ok, make, early, late, step: run, hands, es: ES, away: (c, sec) => { c.touch(1.7e12); c.offline(1.7e12 + sec * 1000); }, coin: c => c.S.stars, gain: c => c.starsFor(), on: c => c.S.boosts.some(b => b.id === 'job' && b.m === 2 && b.t > c.jobs.mins * 50) });
+  // what helpers do while a job of the same kind is on: the Foreman buys, the planner sets powers off, the Supervisor wakes
+  const c = make(late()); c.jobs.now = () => 1.7e12; c.jobs.only(['levels', 'power', 'wake']); c.S.plan.on = true; let ev = {}; c.on(e => { const k = e.k + (e.by || (e.auto ? 'auto' : '')); ev[k] = (ev[k] || 0) + 1; }); const js = c.S.jobs.j.slice(); run(c, 240);
+  ok(ev.upfore > 0 && ev.abilityplan > 0 && ev.wakeauto > 0 && js.every(j => j.n === 0), 'jobs: levels, powers and wake-ups by helpers happen and are not counted ' + JSON.stringify(ev));
+  // the crystal: only on a day that asks for one, in the mine on view, and it pays what the same taps on the shaft pay
+  const k = make(late()); k.jobs.now = () => 1.7e12; k.jobs.only(['dig', 'lift', 'cart']); run(k, 5); ok(!k.crystal && k.tapCrystal() === 0, 'jobs: no crystal without a crystal job');
+  k.jobs.only(['crystal']); run(k, 3); const x = k.crystal, a = make(save(k)), b = make(save(k)); ok(x && x.m === k.S.cur && x.i < k.S.mines[x.m].shafts.length, 'jobs: the crystal is in a shaft of the mine on view');
+  a.crystal = Object.assign({}, x); let ca = 0, cb = 0; const HP = require('./js/jobs.js').HP; for (let i = 0; i < HP; i++) { ca += a.tapCrystal(); cb += b.tapShaft(x.m, x.i); } ok(ca > 0 && near(ca, cb) && !a.crystal && a.S.jobs.j[0].n === 1, 'jobs: ' + HP + ' taps break it, and pay the nuggets those taps are worth');
+  // no job is a sore finger: the most taps any crystal or digging job can ask for
+  const MJ = require('./js/jobs.js'), many = MJ.LIST.filter(d => d.g === 'rock' || d.g === 'dig').map(d => [d.id, (typeof d.n === 'function' ? d.n(k) : d.n) * (d.per || 1) * (d.g === 'rock' ? MJ.HP : 1)]), most = many.filter(x => !(x[1] <= MJ.MAX_TAPS));
+  ok(many.length === 10 && !most.length, 'jobs: none asks for more than ' + MJ.MAX_TAPS + ' taps ' + JSON.stringify(most));
+  k.S.cur = 0; run(k, 0.1); ok(!k.crystal || k.crystal.m === 0, 'jobs: it follows the player to another mine');
+  // a cash-in in the middle of the day: what is done stays done, what can't be done now is swapped
+  const p = make(late()); p.jobs.now = () => 1.7e12; p.jobs.only(['crysmine', 'digtour', 'cart']); p.S.jobs.j[2].n = 1e9; p.jobs.look(); p.S.starEarn = 1e30; p.prestige(); run(p, 2); const now = p.jobs.today();
+  ok(now.length === 3 && now.some(j => j.i === 'cart' && j.d) && !now.some(j => /crysmine|digtour/.test(j.i)) && p.jobs.kept() === 1, 'jobs: a cash-in keeps the done job and the boost, and swaps the jobs that need other mines (' + now.map(j => j.i) + ')');
+  console.log('jobs done by hand at five presses a second, seconds: ' + Object.keys(took).map(i => i + ' ' + Math.round(took[i])).join(', '));
+  ok(/<script src="\.\.\/tycoon-jobs\.js"><\/script>\s*<script src="js\/jobs\.js"><\/script>\s*<script src="js\/core\.js">/.test(require('fs').readFileSync(__dirname + '/index.html', 'utf8')), 'jobs: the page loads them before core.js');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

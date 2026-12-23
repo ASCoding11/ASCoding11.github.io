@@ -39,6 +39,7 @@
   var CRATE = { x: 128, w: 56, h: 34 };
   var WALK0 = 226, FACE = 488;                            // miners walk between here and the rock face
   var UPB = { x: 292, y: 22, w: 140, h: 52 };             // a shaft's level button, with its output under the level (relative to the row)
+  var CRYS = FACE + 30;                                   // the middle of a crystal job's crystal, in the rock face
   var MGR = { x: 162, y: 52, r: 27 };                     // a shaft's manager slot
   var LIFTB = { x: 8, y: -330, w: 124, h: 52 }, LIFTM = { x: 168, y: -306 };
   var YARDB = { x: 274, y: -258, w: 134, h: 52 }, YARDM = { x: 440, y: -232 };
@@ -67,6 +68,7 @@
   // ---------------------------------------------------------------- canvases and layout
   var view = document.getElementById('view'), fx = document.getElementById('fx'), fxb = document.getElementById('fxb');
   var g = view.getContext('2d'), gf = fx.getContext('2d'), gb = fxb.getContext('2d');
+  var jobLn = q('#jobLn');                                // the line of today's jobs, under the goal
   var VW = 0, VH = 0, DPR = 1, SC = 1, OX = 0, OX0 = 0, camY = -SURF, vy = 0, trauma = 0;
   // Reduced motion (a setting of the device): no shaking, flashes or confetti here, no pulsing in the page's own styles.
   var calmQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -88,7 +90,7 @@
     DPR = gfx() === 'low' ? 1 : gfx() === 'med' ? Math.min(1.5, dp) : Math.min(2, dp);
     [view, fx, fxb].forEach(function (c) { c.width = Math.round(VW * DPR); c.height = Math.round(VH * DPR); });
     var land = VH < 500;
-    TOPPAD = land ? 52 : VW < 700 ? 118 : 124;
+    TOPPAD = land ? 52 : VW < 700 ? (jobLn && !jobLn.hidden ? 156 : 118) : 124;
     BOTPAD = land ? 10 : 92;
     SC = Math.max(0.5, Math.min(VW / WW, (VH - TOPPAD - BOTPAD) / (SURF + 2 * ROW - 60), 1.2));
     if (land) SC = Math.max(0.45, Math.min((VW - 90) / WW, (VH - TOPPAD) / 520, 1));
@@ -268,6 +270,19 @@
         if (starsOn && !modalEl.hidden) renderStars(e.id);
         break;
       case 'boost': AU.play('power'); party(24); break;
+      // today's jobs (js/jobs.js): a tap on the crystal, the crystal in pieces, a job finished
+      case 'chip': if (e.m === m) { V('crys').hit = 1; burst(CRYS, e.i * ROW + 86, 5, ['#fff', '#7df0ff', '#c79bff'], 190); } break;
+      case 'crystal':
+        if (e.m !== m) return;
+        AU.play('big'); buzz(25); kick(0.3);
+        ring(CRYS, e.i * ROW + 86, '#7df0ff'); burst(CRYS, e.i * ROW + 86, 26, ['#fff', '#7df0ff', '#c79bff', '#ff9ad5'], 340);
+        var cj = core.jobs.wants('crystal'); floatText(CRYS - 70, e.i * ROW + 60, cj ? core.jobs.count(cj) : L('Finished'), '#c8fbff', 30);
+        break;
+      case 'daily':
+        if (e.first) { toast(L("Today's jobs"), TycoonJobs.says(e, core.jobs)[0], 'gold'); break; }
+        AU.play('trophy'); party(e.all ? 110 : 45); buzz(30);
+        var ds = TycoonJobs.says(e, core.jobs); toast('✓ ' + e.title, ds[0], 'gold'); if (ds[1]) toast('⭐ ' + ds[1], L('They count like any other Stars.'), 'gold');
+        updateHud(true); break;
       case 'grant': AU.play('cash'); flyCoins(WW / 2, camY + 300 / SC, 14); party(30); break;
     }
   }
@@ -445,6 +460,7 @@
       g.fillStyle = lg; g.fillRect(bx - 60, y0 + 0, 132, 110);
       A.circ(g, bx + 6, y0 + 44, 6); g.fillStyle = '#fff3a0'; g.fill(); g.lineWidth = 2.5; g.stroke();
     });
+    var cry = core.crystal; cry = cry && cry.m === m && cry.i === i ? cry : null;
     // the rock face with ore
     g.save(); A.rr(g, tx, y0 + 20, tw, 132, 18); g.clip();
     g.fillStyle = D.MINES[m].pal.rock[1];
@@ -483,6 +499,7 @@
     // slacking: a thought bubble, and the whole tunnel wakes them
     if (slk) { var v2 = V('slk' + 'shaft' + i); v2.pop = Math.max(0, (v2.pop || 0) - dt * 3); A.bubble(g, WALK0 + 30, y0 + 78, s.sk, tNow + i, 1 + (v2.pop || 0) * 0.4); }
     wakeGlow('shaft', i, tx + 3, y0 + 23, tw - 6, 126, dt);
+    if (cry) drawCrystal(cry, y0, dt);
     // tap hint for a shaft with no manager
     var auto = core.isAuto(m, i);
     if (!auto && !slk && s.ph === 'idle' && s.q === 0) {
@@ -492,6 +509,7 @@
     }
     // whole tunnel is a tap area
     addHit(tx, y0 + 20, tw, 132, function () { tapShaft(m, i); }, 0);
+    if (cry) addHit(CRYS - 62, y0 + 20, WW - CRYS + 62, 132, tapCrystal, 1);
     // level button
     var inf = core.upInfo(m, 'shaft', i, 1), can = inf && inf.can;
     var bx = UPB.x, by = y0 + UPB.y;
@@ -508,6 +526,33 @@
     drawMgrSlot(m, 'shaft', i, MGR.x, y0 + MGR.y);
     // power on: glow
     if (s.ab > 0) { g.strokeStyle = 'rgba(111,224,255,' + (0.5 + 0.3 * Math.sin(tNow * 10)) + ')'; g.lineWidth = 6; A.rr(g, tx + 3, y0 + 23, tw - 6, 126, 16); g.stroke(); }
+  }
+  // The crystal of a crystal job (js/jobs.js): three shards in the rock face that lose a piece at every other tap, with a
+  // soft light round them so it can be found while scrolling. It sits still for people who ask for less motion.
+  function drawCrystal(c, y0, dt) {
+    var v = V('crys'), y = y0 + 130, quiet = calm(); if (v.id !== c.id) { v.id = c.id; v.hit = 0; v.in = quiet ? 1 : 0; }
+    v.in = Math.min(1, (v.in || 0) + dt * 4); v.hit = Math.max(0, (v.hit || 0) - dt * 6);
+    var pul = quiet ? 0.8 : 0.72 + 0.28 * Math.sin(tNow * 3.2), sh = quiet ? 0 : Math.sin(tNow * 70) * 4 * v.hit, k = backOut(v.in) * (1 + 0.08 * v.hit);
+    var gl = g.createRadialGradient(CRYS, y - 42, 6, CRYS, y - 42, 92); gl.addColorStop(0, 'rgba(160,245,255,' + (0.85 * pul) + ')'); gl.addColorStop(0.5, 'rgba(190,140,255,' + (0.38 * pul) + ')'); gl.addColorStop(1, 'rgba(190,140,255,0)');
+    g.fillStyle = gl; g.fillRect(CRYS - 92, y0 + 22, WW - CRYS + 92, 128);
+    g.save(); g.translate(CRYS + sh, y); g.scale(k, k); g.lineJoin = 'round';
+    var left = Math.ceil(c.hp / c.max * 4);   // 4 whole ... 1 nearly gone
+    [[-24, -0.5, 46, 15, '#b98cff', '#e6d4ff', 3], [23, 0.45, 52, 16, '#ff9ad5', '#ffe0f2', 2], [0, 0, 82, 22, '#5fe3ff', '#e2fcff', 1]].forEach(function (s) {
+      if (left < s[6]) return;
+      var h = s[6] === 1 ? s[2] * (0.62 + 0.38 * c.hp / c.max) : s[2], w = s[3];
+      g.save(); g.translate(s[0] * 0.55, 0); g.rotate(s[1]);
+      g.beginPath(); g.moveTo(-w * 0.7, 6); g.lineTo(-w, -h * 0.68); g.lineTo(0, -h); g.lineTo(w, -h * 0.68); g.lineTo(w * 0.7, 6); g.closePath();
+      g.fillStyle = s[4]; g.fill(); g.lineWidth = 4; g.strokeStyle = A.INK; g.stroke();
+      g.beginPath(); g.moveTo(-w * 0.55, 2); g.lineTo(-w * 0.72, -h * 0.64); g.lineTo(-2, -h * 0.9); g.lineTo(-w * 0.05, 2); g.closePath(); g.fillStyle = s[5]; g.fill();
+      g.restore();
+    });
+    // cracks, more of them the fewer taps are left
+    var cr = c.max - c.hp; g.strokeStyle = A.INK; g.lineWidth = 2.5; g.beginPath();
+    if (cr > 0) { g.moveTo(-8, -44); g.lineTo(2, -34); g.lineTo(-4, -24); }
+    if (cr > 2) { g.moveTo(2, -34); g.lineTo(13, -38); }
+    if (cr > 4) { g.moveTo(-4, -24); g.lineTo(6, -12); g.lineTo(0, 0); }
+    g.stroke(); g.restore();
+    if (!quiet) for (var j = 0; j < 3; j++) { var a = (tNow * 0.7 + j / 3) % 1; A.star4(g, CRYS - 34 + j * 32, y - 30 - a * 70, 7 * Math.sin(a * Math.PI), '#fff'); }
   }
   // Every level button in the mine looks the same: the level on top, a short line under it, an arrow when affordable.
   // share (shafts only, 0..1): a slim strip along the bottom, filled by how much of the mine's ore this shaft digs.
@@ -750,6 +795,16 @@
       gb.restore();
       edgeHits.push({ x: ex, y: a[2], wy: o.wy });
     });
+    // the crystal of a crystal job, when it is off the screen: which way to scroll
+    var c = core.crystal; if (!c || c.m !== m) return;
+    var cy = c.i * ROW + 86, sy = toScreen(0, cy).y, d = sy < topY ? -1 : sy > botY + 10 ? 1 : 0; if (!d) return;
+    var cx = Math.max(44, Math.min(VW - 44, OX + (LX + LW + 210) * SC)), y1 = d < 0 ? topY + 28 : botY - 28;
+    gb.save(); gb.translate(cx, y1);
+    gb.beginPath(); gb.moveTo(-11, d * 20); gb.lineTo(0, d * 34); gb.lineTo(11, d * 20); gb.closePath(); gb.fillStyle = '#5fe3ff'; gb.fill(); gb.lineWidth = 3; gb.strokeStyle = A.INK; gb.stroke();
+    gb.beginPath(); gb.arc(0, 0, 23, 0, Math.PI * 2); gb.fillStyle = '#fff'; gb.fill(); gb.stroke();
+    gb.beginPath(); gb.moveTo(-7, 11); gb.lineTo(-9, -5); gb.lineTo(0, -14); gb.lineTo(9, -5); gb.lineTo(7, 11); gb.closePath(); gb.fillStyle = '#5fe3ff'; gb.fill(); gb.lineWidth = 2.5; gb.stroke();
+    gb.restore();
+    edgeHits.push({ x: cx, y: y1, wy: cy });
   }
   var fxDirty = { t: true, b: true };
   function drawFx(dt) {
@@ -784,6 +839,11 @@
     AU.play('pick', Math.random()); buzz(8);
     burst(FACE - 10, i * ROW + 100, 3, [oreOf(m, i).col, '#fff'], 160);
     if (!got) floatText(WALK0 + 40, i * ROW + 70, L('Dig!'), '#fff', 20);
+  }
+  function tapCrystal() {
+    var x = core.crystal; if (!x) return;
+    var was = S().mines[x.m].shafts[x.i].slk > 0;
+    core.tapCrystal(); if (!was) { AU.play('pick', Math.random()); buzz(8); }
   }
   function tapLift(m) {
     var r = core.tapLift(m), l = S().mines[m].lift;
@@ -893,6 +953,7 @@
     else if (e.key === 'Home') { camGoal = homeCam(); }
     else if ((e.key === 'c' || e.key === 'C') && !e.repeat) { openCrew(); }
     else if ((e.key === 'm' || e.key === 'M') && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
+    else if (e.key === ' ' && core.crystal && onScreen(core.crystal.i * ROW + 86)) { if (!e.repeat) tapCrystal(); e.preventDefault(); }
     else if (e.key === ' ') { var m = S().cur, M = S().mines[m]; for (var i = 0; i < M.shafts.length; i++) if (!core.isAuto(m, i)) { tapShaft(m, i); break; } e.preventDefault(); }
   });
   ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { AU.start(); }, { once: false, passive: true }); });
@@ -1247,11 +1308,17 @@
       }).join('') + '</div>';
     openModal(L('Trophies'), html);
   }
+  // Today's jobs: the card is drawn by ../tycoon-jobs.js.
+  function openJobs() {
+    openModal(L("Today's jobs"), core.jobs.card(), true);
+    TycoonJobs.wire(mbody, core.jobs, function () { save(); openJobs(); q('#mclose').focus(); });
+  }
   // The menu: everything that isn't the mine itself, in one place.
   function openMenu() {
     var can = core.canPrestige(), nt = core.trophies(), ready = core.starReady();
     var item = function (id, ic, name, line, hot) { return '<button class="mi' + (hot ? ' hot' : '') + '" data-mi="' + id + '"><span class="ci">' + ic + '</span><span class="cn"><b>' + esc(name) + '</b><span>' + esc(line) + '</span></span></button>'; };
-    var html = '<div class="menu">' +
+    var jd = core.jobs.today(), html = '<div class="menu">' +
+      (core.jobs.ready() ? item('jobs', '📋', L("Today's jobs") + ' · ' + jd.filter(function (j) { return j.d; }).length + '/' + jd.length, core.jobs.kept() ? core.jobs.keptTx() : L('Three small jobs, each with a prize')) : '') +
       item('stars', '⭐', L('Stars') + ' · ' + T.fmt(S().stars), can ? L('Cash in: +{n} Stars, income x{x}', { n: T.fmt(core.starsFor()), x: multTx(core.starGainMult()) }) : L('Each Star: +{p}% income for good', { p: Math.round(core.starVal() * 100) }), ready) +
       item('troph', '🏆', L('Trophies') + ' · ' + nt + '/' + D.TROPHIES.length, L('Each trophy: +2% income for good')) +
       item('mines', '🗺️', L('Mines'), L('{n} of {t} open', { n: S().mines.filter(function (M) { return M.open; }).length, t: D.MINES.length })) +
@@ -1260,7 +1327,7 @@
       '<a class="mi" href="../"><span class="ci">⬅️</span><span class="cn"><b>' + esc(L('Back to the Back Room')) + '</b><span>' + esc(store.ok ? L('Your mine is saved') : L('More games')) + '</span></span></a></div>';
     openModal(L('Menu'), html, true);
     [].forEach.call(mbody.querySelectorAll('[data-mi]'), function (b) {
-      b.addEventListener('click', function () { var w = b.getAttribute('data-mi'); if (w === 'stars') openStars(); else if (w === 'troph') openTrophies(); else if (w === 'mines') openMines(); else if (w === 'mute') { mute(!set.mute); openMenu(); } else openSettings(); });
+      b.addEventListener('click', function () { var w = b.getAttribute('data-mi'); if (w === 'jobs') openJobs(); else if (w === 'stars') openStars(); else if (w === 'troph') openTrophies(); else if (w === 'mines') openMines(); else if (w === 'mute') { mute(!set.mute); openMenu(); } else openSettings(); });
     });
   }
   // Sound: two sliders in Settings, and one switch over both of them (the menu, or M).
@@ -1384,6 +1451,7 @@
   q('#crewBtn').addEventListener('click', openCrew);
   q('#menuBtn').addEventListener('click', openMenu);
   q('#starBtn').addEventListener('click', openStars);
+  jobLn.addEventListener('click', openJobs);
   q('#goal').addEventListener('click', function () {
     var gl = core.goal(), m = S().cur, M = S().mines[m];
     if (gl.kind === 'shafts') scrollTo(M.shafts.length * ROW + 60);
@@ -1408,6 +1476,8 @@
     q('#gtx').textContent = L(gl.text, { c: money(gl.c || gl.n), n: gl.n });
     q('#gbar').style.width = Math.max(3, (gl.at != null ? gl.at : pr) * 100) + '%';
     q('#grw').textContent = '+' + money(core.goalReward(gl));
+    TycoonJobs.line(jobLn, core.jobs);
+    if (document.body.classList.contains('jobln') === jobLn.hidden) { document.body.classList.toggle('jobln', !jobLn.hidden); resize(); }
     // the Stars chip: shown once Stars exist (or the first are close); gold with the multiplier once cashing in is worth it
     var sb = q('#starBtn'), ready = core.starReady(), gainS = core.starsFor();
     sb.hidden = !(S().stars > 0 || gainS > 0 || S().stats.prest > 0);
@@ -1526,7 +1596,7 @@
     skipTime: function (s) { return core.skipTime(s); }, settled: function () { return core.settled(); }, offlineCap: function () { return core.offlineCap(); }, offlineEff: function () { return core.offlineEff(); },
     get S() { return core.S; }, get redeemed() { return core.redeemed; } };
   window.Motherlode = { core: core, save: save, store: store, openPanel: openPanel, openMines: openMines, openSettings: openSettings, openStars: openStars, openTrophies: openTrophies,
-    openCrew: openCrew, openMenu: openMenu, welcome: welcome, cine: cine, slackPos: slackPos, trainX: trainX,
+    openCrew: openCrew, openJobs: openJobs, openMenu: openMenu, welcome: welcome, cine: cine, slackPos: slackPos, trainX: trainX,
     scrollTo: function (y) { camGoal = null; vy = 0; camY = y; clampCam(); }, toScreen: toScreen, world: { ROW: ROW, UPB: UPB, MGR: MGR, LIFTB: LIFTB, YARDB: YARDB, LIFTM: LIFTM, YARDM: YARDM, RAIL0: RAIL0, RAIL1: RAIL1, RAILY: RAILY }, setPerks: function (p) { core.setPerks(p); save(); }, toast: toast };
   addEventListener('resize', function () { resize(); });
   resize(); camY = homeCam();

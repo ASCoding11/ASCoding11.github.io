@@ -183,7 +183,7 @@
     if (anyOverlay()) { if (!$('title').hidden && (k === 'enter' || k === ' ')) { e.preventDefault(); begin(); } return; }
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'tab'].indexOf(k) >= 0) e.preventDefault();
     if (k === 'tab') { tabHeld = true; freeMouse(); }
-    if (!keys[k]) { if (k === 'e') ePressed = true; if (k === 'f' && P.mode === 'drive') exitCar(); if (k === 'r' && P.mode === 'drive') resetCar(); if (k === 'b') openPanel('biz'); if (k === 'c') openPanel('cars'); if (k === 'h') openPanel('staff'); if (k === 'm') { SET.mute = !SET.mute; applyVol(); toast(SET.mute ? tr('Sound off') : tr('Sound on')); } if (k === ' ' && P.mode === 'walk') jump(); }
+    if (!keys[k]) { if (k === 'e') ePressed = true; if (k === 'f' && P.mode === 'drive') exitCar(); if (k === 'r' && P.mode === 'drive') resetCar(); if (k === 'b') openPanel('biz'); if (k === 'c') openPanel('cars'); if (k === 'h') openPanel('staff'); if (k === 'j' && tabOpen('jobs')) openJobs(); if (k === 'm') { SET.mute = !SET.mute; applyVol(); toast(SET.mute ? tr('Sound off') : tr('Sound on')); } if (k === ' ' && P.mode === 'walk') jump(); }
     keys[k] = true; if (k === 'e') eHeld = true;
     Au.start();
   });
@@ -338,6 +338,7 @@
     s.extra = life.carCircles();
     var prev = { x: s.x, z: s.z };
     GH.Cars.step(s, CARX.st, inp, dt, world);
+    core.jobs.drove(dt, { uid: CARX.uid, x: s.x, z: s.z, speed: s.speed, slip: s.slip, impact: s.impact });
     if (s.impact > 4 && thud <= 0) { Au.sfx('thud', s.impact); shake = Math.max(shake, Math.min(1, 0.3 + s.impact * 0.05)); thud = 0.3; }
     thud -= dt;
     place();
@@ -419,12 +420,13 @@
       var b = L.BAYS[i];
       if (Math.abs(P.x - b.x) < 3.2 && P.z > b.z - 3.4 && P.z < b.z + 7.2) {
         if (!bl[i].cust || !life.arrived(i)) return { kind: 'info', text: tr('Bay {n}: waiting for a car', { n: i + 1 }) };
-        if (bl[i].staffed) return { kind: 'info', text: tr('A mechanic is on this one') };
+        if (bl[i].staffed && !core.jobs.wants('fix')) return { kind: 'info', text: tr('A mechanic is on this one') };   // (for a job of today they step back)
         return { kind: 'work', bay: i, cust: bl[i].cust };
       }
     }
     if (core.has('resto') && near(L.RESTO.x, L.RESTO.z + 2, 5)) {
       if (S.resto && !core.restoreReady()) return { kind: 'restore' };
+      if (core.jobs.wants('stage') && S.auto.resto && core.staffCount('restorer')) return { kind: 'info', text: tr('The next wreck is on its way') };   // (no panel in the middle of a job of today)
       return { kind: 'panel', tab: 'resto', text: S.resto ? tr('Finish the restoration') : tr('Buy a wreck to restore') };
     }
     var buyer = life.buyerNear(P.x, P.z, 2.6);
@@ -435,8 +437,15 @@
     return null;
   }
   function jobName(id) { var j = D.JOBS.filter(function (x) { return x.id === id; })[0]; return j ? tr(j.name) : id; }
+  // where the player is working by hand: for a job of today the crew steps back there (js/jobs.js)
+  function mine() {
+    if (P.mode === 'drive') return '';
+    for (var i = 0; i < core.bays(); i++) { var b = L.BAYS[i]; if (Math.abs(P.x - b.x) < 3.2 && P.z > b.z - 3.4 && P.z < b.z + 7.2) return 'bay:' + i; }
+    if (core.has('resto') && near(L.RESTO.x, L.RESTO.z + 2, 5)) return 'resto';
+    return core.has('show') && (near(L.DESK.x, L.DESK.z, 20) || life.buyerNear(P.x, P.z, 14)) ? 'show' : '';
+  }
   function doActions(dt) {
-    act = findAction();
+    act = findAction(); core.mine = mine();
     P.work = false;
     var wasDrive = P.mode === 'drive';
     var txt = '', prog = -1, short = false;
@@ -576,7 +585,7 @@
     box.appendChild(t); while (box.children.length > 2) box.removeChild(box.firstChild);
     setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = 0; setTimeout(function () { t.remove(); }, 420); }, 2600);
   }
-  var floats = [], fv = new THREE.Vector3(), offLimits = [];   // offLimits: the cards on screen that money pops stay out of (hud)
+  var floats = [], fv = new THREE.Vector3(), jobLn = $('jobLn'), offLimits = [];   // offLimits: the cards on screen that money pops stay out of (hud)
   // cls: true or 'gold' for staff/till money, 'big' for your own pay, 'lucky' for a lucky tip
   function floatText(text, x, y, z, cls) {
     if ((cls === true || cls === 'crew') && (floats.length >= 5 || (P.x - x) * (P.x - x) + (P.z - z) * (P.z - z) > 26 * 26)) return;
@@ -666,8 +675,9 @@
     var x2 = bs.filter(function (x) { return x.mult >= 2; }).reduce(function (m, x) { return Math.max(m, x.left); }, 0), bt = x2 > 0 ? T.time(x2) : '';
     if ($('mBoostT').textContent !== bt) $('mBoostT').textContent = bt;
     document.body.classList.toggle('racing', !!race.run);
+    TycoonJobs.line(jobLn, core.jobs, !!race.run); document.body.classList.toggle('jobln', !jobLn.hidden);
     guide(); goalSub();
-    offLimits = [$('obj'), $('goal'), $('guide'), document.querySelector('.tl-bar')].filter(function (e) { return e && e.offsetWidth; }).map(function (e) { return e.getBoundingClientRect(); }).sort(function (p, q) { return p.top - q.top; });
+    offLimits = [$('obj'), $('goal'), jobLn, $('guide'), document.querySelector('.tl-bar')].filter(function (e) { return e && e.offsetWidth; }).map(function (e) { return e.getBoundingClientRect(); }).sort(function (p, q) { return p.top - q.top; });
     // menu dots: something to buy in Business, a contract to pick
     var canHire = D.STAFF.some(function (r) { return S.staff[r.id] < core.staffCap(r.id) && S.cash >= core.hireCost(r.id); }) || core.slackers().length > 0;
     var conNew = S.contracts.active.length === 0 && S.contracts.offer.length > 0 && S.stats.serve >= 5;
@@ -713,7 +723,9 @@
   // the guide arrow and the glowing trail on the ground: the place the goal is about, or the pad core.aim() names (goalSub says which)
   function guide() {
     var o = core.objective(), t = null; aim = core.aim();
+    var dp = core.jobs.drop(), jb = dp && P.mode === 'drive';   // the next box of parts (js/jobs.js)
     if (race.run) t = race.target();
+    else if (jb) t = dp;
     else if (o) {
       if (o.id === 'serve1' || o.id === 'serve10' || o.id === 'combo' || o.id === 'lucky') { var bl = core.bayList().filter(function (b) { return b.cust && !b.staffed && (o.id !== 'lucky' || b.cust.lucky); })[0]; if (bl) t = L.BAYS[bl.i]; }
       if (o.id === 'gift') t = core.gift && world.giftAt ? world.giftAt : null;
@@ -738,6 +750,21 @@
     var ang = Math.atan2(dx, dz) - (cam.yaw + Math.PI);
     $('gArr').style.transform = 'rotate(' + (-ang * 180 / Math.PI) + 'deg)';
     $('gTxt').textContent = Math.round(d) + ' m';
+  }
+
+  // the pink light where the next box of parts goes, and a cheer when it gets there
+  var dropG = null, dropAt = null, dropN = 0;
+  function dropTick(dt) {
+    var d = core.jobs.drop(), j = core.jobs.wants('drop'); if (!d && !dropG) return;
+    if (!dropG) {
+      var bm = function (o) { return new THREE.MeshBasicMaterial({ color: 0xff2d8a, transparent: true, opacity: o, side: THREE.DoubleSide, depthWrite: false }); };
+      dropG = new THREE.Group(); var ring = new THREE.Mesh(new THREE.RingGeometry(5.6, 7.4, 40), bm(0.75)); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.06;
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 50, 20, 1, true), bm(0.45)); pole.position.y = 25; dropG.add(ring, pole); scene.add(dropG);
+    }
+    if (dropAt && (!d || d.x !== dropAt.x || d.z !== dropAt.z) && P.mode === 'drive' && Math.hypot(P.x - dropAt.x, P.z - dropAt.z) < 12) {
+      Au.sfx('cp'); buzz(25); world.confetti(dropAt.x, 2, dropAt.z, 30, 4); world.sparkle(dropAt.x, 1.5, dropAt.z, 16); if (j) floatText(core.jobs.count(j), dropAt.x, 3, dropAt.z, 'big');
+    }
+    dropAt = d; dropG.visible = !!d; if (d) { dropG.position.set(d.x, 0, d.z); if (!reduced) { dropN += dt; dropG.children[0].scale.setScalar(1 + 0.06 * Math.sin(dropN * 4)); } }
   }
 
   // ---------- core events
@@ -779,6 +806,7 @@
         if (fo) { floatText('📋 ' + un, fo.x, 3, fo.z, 'crew'); world.sparkle(fo.x, 2, fo.z, 8); }
         dirtyPanel = true;
       }
+      if (e.t === 'job') { Au.sfx('win'); dirtyPanel = true; var js = TycoonJobs.says(e, core.jobs); toast(e.first ? '📋 ' + js[0] : '✓ ' + e.title, 'gold'); if (!e.first) js.forEach(function (x) { toast(x, 'gold'); }); buzz(30); save(); }
       if (e.t === 'boostEnd') toast(tr('A boost ran out'));
       if (e.t === 'perks') applyPerks();
     });
@@ -786,7 +814,7 @@
 
   // ---------- panels
   var tab = 'biz', dirtyPanel = false, buyMode = 1;
-  var TABS = { biz: renderBiz, staff: renderStaff, cars: renderCars, deal: renderDeal, resto: renderResto, cust: renderCust, con: renderCon, found: renderFound, ach: renderAch, set: renderSet };
+  var TABS = { biz: renderBiz, staff: renderStaff, cars: renderCars, deal: renderDeal, resto: renderResto, cust: renderCust, con: renderCon, jobs: function () { return '<h2>' + esc(tr("Today's jobs")) + '</h2>' + core.jobs.card(); }, found: renderFound, ach: renderAch, set: renderSet };
   // switching language redraws the words drawn on canvases and in code
   document.addEventListener('backroom:lang', function () {
     lastObj = -1; for (var id in world.pads) { world.pads[id].txt = null; } world.sync(core);
@@ -800,15 +828,18 @@
   document.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { openPanel(b.getAttribute('data-tab')); }); });
   $('mAll').onclick = function () { openPanel(tab); };
   $('found').onclick = function () { openPanel('found'); };
+  function openJobs() { openPanel('jobs'); if (!$('panel').hidden) $('pClose').focus(); }   // Tab goes on to the Start button
+  jobLn.onclick = openJobs;
   // tabs for parts of the business you don't have yet stay out of the way until you build them
   var TAB_OPEN = {
+    jobs: function () { return core.jobs.ready(); },
     deal: function () { return core.has('show') || S.stock.length > 0; }, resto: function () { return core.has('resto'); }, cust: function () { return core.has('custom'); },
     con: function () { return S.stats.serve >= 5 || S.contracts.active.length > 0; }, found: function () { return S.fp > 0 || S.stats.prestige > 0 || S.cycle >= 2e5; }
   };
   function tabOpen(t) { return !TAB_OPEN[t] || TAB_OPEN[t](); }
   var shownTab = '';
   function renderPanel() {
-    dirtyPanel = false;
+    dirtyPanel = false; var on = document.activeElement, onStart = on && on.hasAttribute('data-tj') && $('pBody').contains(on);
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.hidden = !tabOpen(b.getAttribute('data-tab')); });
     if (!tabOpen(tab)) tab = 'biz';
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
@@ -818,6 +849,8 @@
     body.scrollTop = y;
     body.querySelectorAll('[data-do]').forEach(function (b) { b.addEventListener('click', function () { doPanel(b.getAttribute('data-do'), b.getAttribute('data-a'), b.getAttribute('data-b')); }); });
     if (tab === 'set') wireSettings();
+    if (tab === 'jobs' && onStart) { var sb = body.querySelector('[data-tj]'); if (sb) sb.focus(); }   // drawn again under your finger: stay on the button
+    if (tab === 'jobs') TycoonJobs.wire(body, core.jobs, function () { Au.sfx('level'); toast(tr('x2 income is on!'), 'gold'); save(); renderPanel(); var b = body.querySelector('[data-tj]'); (b && !b.disabled ? b : $('pClose')).focus(); });
   }
   function btn(label, act, a, b, cls, dis) { return '<button class="btn ' + (cls || '') + '" type="button" data-do="' + act + '"' + (a != null ? ' data-a="' + esc(a) + '"' : '') + (b != null ? ' data-b="' + esc(b) + '"' : '') + (dis ? ' disabled' : '') + '>' + label + '</button>'; }
   function silhouette(id, col) {   // a little side view of the car's body for the book
@@ -1311,7 +1344,7 @@
     if (adPlaying) return;   // an ad is playing: everything waits
     t += dt;
     econ(Math.min(0.5, real));
-    events();
+    events(); dropTick(dt);
     padSyncT -= dt; if (padSyncT <= 0) { padSyncT = 0.25; world.sync(core); }
     var paused = !$('panel').hidden || !$('dlg').hidden || !$('title').hidden;
     // movement in small steps, so a slow frame never lets anything pass through a wall

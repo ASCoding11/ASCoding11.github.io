@@ -69,7 +69,7 @@
   // ---------------------------------------------------------------- input
   var keys = {}, stick = null, mouse = null, started = false, everMoved = false, legacyBusy = false;
   var KEYMAP = { KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
-  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('legacy').hidden || !$('crew').hidden || legacyBusy || shopIsOpen() || adOpen(); }
+  function overlayOpen() { return !$('title').hidden || !$('welcome').hidden || !$('settings').hidden || !$('legacy').hidden || !$('crew').hidden || !$('jobs').hidden || legacyBusy || shopIsOpen() || adOpen(); }
   function shopIsOpen() { return !!(window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()); }
   function adOpen() { return !!(window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen()); }
   addEventListener('keydown', function (e) {
@@ -78,8 +78,9 @@
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     var k = KEYMAP[e.code];
     if (k) { keys[k] = true; e.preventDefault(); }
-    if (e.code === 'Escape') { if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) $('legacy').hidden = true; else if (!$('crew').hidden) closeCrew(); }
-    if (e.code === 'KeyC' && !e.repeat && $('title').hidden && $('welcome').hidden && $('settings').hidden && $('legacy').hidden && !legacyBusy) { if ($('crew').hidden) openCrew(); else closeCrew(); }
+    if (e.code === 'Escape') { if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) $('legacy').hidden = true; else if (!$('crew').hidden) closeCrew(); else if (!$('jobs').hidden) closeJobs(); }
+    if (e.code === 'KeyC' && !e.repeat && $('title').hidden && $('welcome').hidden && $('settings').hidden && $('legacy').hidden && $('jobs').hidden && !legacyBusy) { if ($('crew').hidden) openCrew(); else closeCrew(); }
+    if (e.code === 'KeyJ' && !e.repeat && core.jobs.ready()) { if (!$('jobs').hidden) closeJobs(); else if (!overlayOpen()) openJobs(); }
     if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) setMute(!S().set.mute);
     if ((e.code === 'Enter' || e.code === 'Space') && !$('title').hidden) { e.preventDefault(); startGame(); }
     A.init();
@@ -95,7 +96,12 @@
     A.suspend(adPlaying || document.hidden);
     if (!adPlaying) { last = performance.now(); save(); }
   });
-  canvas.addEventListener('pointerdown', function (e) {
+  // the line of today's jobs is in the goal pill, right where a thumb walks on a phone: a tap there opens the card, a drag walks
+  var jobLn = $('jobLn'), tapJob = 0;
+  jobLn.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { pressDown(e); tapJob = stick ? performance.now() : 0; } });
+  jobLn.addEventListener('click', openJobs);
+  canvas.addEventListener('pointerdown', pressDown);
+  function pressDown(e) {
     A.init();
     if (overlayOpen()) return;
     if (e.pointerType === 'touch' || e.pointerType === 'pen') {
@@ -105,18 +111,19 @@
       var j = $('joy'); j.hidden = false; j.style.left = e.clientX + 'px'; j.style.top = e.clientY + 'px'; $('joyK').style.transform = '';
     } else if (e.button === 0) mouse = { id: e.pointerId, x: e.clientX, y: e.clientY };
     try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
-  });
+  }
   canvas.addEventListener('pointermove', function (e) {
     if (stick && e.pointerId === stick.id) {
       stick.x = e.clientX; stick.y = e.clientY;
       var dx = stick.x - stick.x0, dy = stick.y - stick.y0, d = Math.hypot(dx, dy), R = 50;
+      if (d > 10) tapJob = 0;
       if (d > R * 1.6) { stick.x0 += dx / d * (d - R * 1.6); stick.y0 += dy / d * (d - R * 1.6); var j = $('joy'); j.style.left = stick.x0 + 'px'; j.style.top = stick.y0 + 'px'; dx = stick.x - stick.x0; dy = stick.y - stick.y0; d = Math.hypot(dx, dy); }
       var k = Math.min(1, R / Math.max(d, 1e-3));
       $('joyK').style.transform = 'translate(' + (dx * Math.min(1, k)) + 'px,' + (dy * Math.min(1, k)) + 'px)';
     } else if (mouse && e.pointerId === mouse.id) { mouse.x = e.clientX; mouse.y = e.clientY; }
   });
   function endPtr(e) {
-    if (stick && e.pointerId === stick.id) { stick = null; $('joy').hidden = true; }
+    if (stick && e.pointerId === stick.id) { stick = null; $('joy').hidden = true; if (tapJob && e.type === 'pointerup' && performance.now() - tapJob < 500) openJobs(); tapJob = 0; }
     if (mouse && e.pointerId === mouse.id) mouse = null;
   }
   canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
@@ -255,6 +262,8 @@
     // under it, the big order (core.js D.ORDER): something that is always finished within a visit
     var o = s.tut < TUT.length ? null : s.ord, ord = o ? '📦 ' + t('Order for {w}', { w: t(D.ORDER.who[o.w]) }) + ': ' + Math.min(o.got, o.n) + '/' + o.n + (o.pay > 0 ? ' · +' + money(o.pay) : '') : '';
     if ($('gOrd').textContent !== ord) { $('gOrd').textContent = ord; $('gOrd').hidden = !ord; }
+    TycoonJobs.line(jobLn, core.jobs);
+    if (document.body.classList.contains('jobln') === jobLn.hidden) document.body.classList.toggle('jobln', !jobLn.hidden);
     var key = [ico, txt, sub, then, bar >= 0 ? Math.round(bar * 100) : -1, lang()].join('|');
     if (key !== goalKey) {
       goalKey = key;
@@ -521,6 +530,13 @@
     if (short > 0 && shopAvail()) quickBuy(id, short);
   });
 
+  // ---------------------------------------------------------------- today's jobs: the card (what is on it is ../tycoon-jobs.js)
+  function drawJobs() { $('jbBody').innerHTML = core.jobs.card(); TycoonJobs.wire($('jbBody'), core.jobs, function () { toast('⚡ ' + esc(t('2x sales boost on!')), true); A.milestone(); save(); drawJobs(); $('jbClose').focus(); }); }
+  function openJobs() { A.init(); A.ui(); drawJobs(); $('jobs').hidden = false; keys = {}; $('jbClose').focus(); }
+  function closeJobs() { $('jobs').hidden = true; $('jbClose').blur(); }
+  $('jbClose').addEventListener('click', closeJobs);
+  $('sJobs').addEventListener('click', function () { closeSettings(); openJobs(); });
+
   // ---------------------------------------------------------------- the shop's buttons in the game
   function shopAvail() {
     try { if (window.TycoonShop && TycoonShop.available) return !!TycoonShop.available(); } catch (e) {}
@@ -638,7 +654,7 @@
         if (e.by < 0) { buzz(15); var ft = D.TREES[e.tree]; float(t('TIMBER!'), ft.x, W.treeTop(e.tree) * 0.8, ft.z, 'timber'); }
         break;
       case 'full': A.full(); fullFlash = 1.2; break;
-      case 'boost': if (e.id !== 'paid2x' && e.id !== 'ad') toast(esc(t('2x sales boost on!')), true); shopKey = ''; break;   // the shop and the ads say it themselves
+      case 'boost': if (e.id !== 'paid2x' && e.id !== 'ad' && e.id !== 'job') toast(esc(t('2x sales boost on!')), true); shopKey = ''; break;   // the shop, the ads and today's jobs say it themselves
       case 'slack':
         var sh = core.H[e.h]; if (!sh) break;
         var near = Math.hypot(sh.x - S().p.x, sh.z - S().p.z) < 12;
@@ -655,6 +671,11 @@
       case 'order':
         toast('📦 ' + esc(t('Order for {w} done: +{m}', { w: t(D.ORDER.who[e.w]), m: money(e.pay) })), true); A.milestone(); buzz(40);
         var go = $('gOrd'); go.classList.remove('done'); void go.offsetWidth; go.classList.add('done'); save();
+        break;
+      case 'job':
+        if (e.first) { toast('📋 ' + esc(TycoonJobs.says(e, core.jobs)[0]), true); break; }
+        toast('✓ ' + esc(e.title), true); TycoonJobs.says(e, core.jobs).forEach(function (s) { toast(esc(s)); });
+        A.milestone(); buzz(40); save();
         break;
       case 'legacy': cashShown = S().cash; chipKey = ''; break;
       case 'served':
@@ -793,6 +814,7 @@
     [].forEach.call($('sNum').children, function (b) { b.classList.toggle('on', (b.dataset.n === '1') === !!s.sci); });
     $('sSfx').value = s.sfx; $('sMus').value = s.mus;
     [].forEach.call($('sSnd').children, function (b) { b.classList.toggle('on', (b.dataset.s === '0') === !!s.mute); });
+    $('sJobRow').hidden = !core.jobs.ready();
     $('sLegacy').textContent = S().legacy ? t('Legacy: {n} points, income +{p}%', { n: S().legacy, p: Math.round(S().legacy * D.LEGACY.per * 100) }) : '';
   }
   function closeSettings() { $('settings').hidden = true; $('sText').hidden = true; $('sImpRow').hidden = true; save(); }
@@ -822,7 +844,7 @@
     resetArmed = false; var set = S().set; store.wipe(); core.reset(false); S().set = set; cashShown = 0; W.resetPeople(); W.snap(); save(); closeSettings(); toast(esc(t('A fresh start')));
   });
   $('sFull').addEventListener('click', function () { var el = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(function () {}); });
-  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; lgKey = ''; chipKey = ''; syncSettings(); });
+  document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; lgKey = ''; chipKey = ''; if (!$('jobs').hidden) drawJobs(); syncSettings(); });
 
   // ---------------------------------------------------------------- saving and coming back
   document.addEventListener('visibilitychange', function () {
