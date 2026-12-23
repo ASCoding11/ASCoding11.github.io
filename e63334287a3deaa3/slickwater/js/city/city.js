@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, C = RP.City = { tiles: {}, count: 0, root: null };
-  var DIR = 'assets/city/', TILE = 256, VERSION = 1, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {};
+  var DIR = 'assets/city/', TILE = 256, VERSION = 2, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {};
   // how far whole tiles reach, and how far road paint is drawn (m), by quality
   var REACH = { low: [420, 90], medium: [900, 200], high: [1400, 320] };
   C.TILE = TILE;

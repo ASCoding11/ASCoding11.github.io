@@ -1,5 +1,5 @@
 /* The cars' words in Spanish (makes of car stay as they are; what is a plain word is translated). */
-BackRoomLang.add({
+if (window.BackRoomLang) BackRoomLang.add({
   'Drive the {v}': 'Conducir: {v}',
   'Take the {v}': 'Llevarte: {v}',
   'Pick the lock': 'Forzar la cerradura',

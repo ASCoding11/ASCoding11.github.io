@@ -88,7 +88,8 @@
     return new Promise(function (res) { new T.TextureLoader().load(RP.Shopfront.SIGNS, function (t) { t.anisotropy = R.aniso || 4; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.premultiplyAlpha = false; F.U.tSigns.value = t; res(); }, undefined, function () { res(); }); });
   };
   F.U = { tSt: { value: null }, tSigns: { value: null }, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
-  F.HASH = 'float h11(float n){ return fract(sin(n * 127.1) * 43758.5453); }';
+  // dice without a sine: graphics cards round a sine each in its own way, and fronts.js has to throw the very same numbers as the shader (h11 there)
+  F.HASH = 'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }';
 
   // paint and brick a city has breathed on: less colour, a little darker
   function aged(hex, k) { var c = RP.col(hex), l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return { r: (l + (c.r - l) * k) * 0.9, g: (l + (c.g - l) * k) * 0.9, b: (l + (c.b - l) * k) * 0.9 }; }
@@ -121,15 +122,56 @@
   // where a wall's windows are, as the shader lays them out, for whatever is built onto it. L: the length of its run, H: its height without the parapet, fh gh: from the tile,
   // front: it faces a street, foot: it stands on the ground. Gives fh (stretched), nfl floors over the street floor, bfl cfl of them base and crown, nb bays bw wide from edge on,
   // G windows each, ww wide, wh high, ws over the floor; win(b, j): the middle of window j of bay b, from the wall's left end; out(o): the same object again, filled in
-  F.lay = function (si, L, H, fh, gh, front, foot, out) {
+  F.lay = function (si, L, H, fh, gh, front, foot, out, own) {   // own: a glass tower's seed, when it has a rhythm of its own
     var s = F.STYLES[si], o = out || {}, bay = s.bay, w = s.w, h = s.h, sill = s.sill, G = s.grp, plain = !front && s.back; if (plain) { bay = REAR[0]; w = REAR[1]; h = REAR[2]; sill = REAR[3]; G = 1; }
+    if (own != null) { var r = Math.floor(RP.Fronts.h11(own + 91) * 3.999); if (r === 1) { bay *= 1.9; w *= 1.9; } else if (r === 2) { h = Math.min(h, 1.8); sill = 0.95; } }
     var n = Math.max(1, Math.floor((H - gh) / fh + 0.5)), f = (H - gh) / n, pmin = s.type === 5 || s.type === 4 ? 0 : 0.34; if (f > fh * 0.85 && f < fh * 1.18) fh = f;
     o.fh = fh; o.gh = gh; o.nfl = n; o.bfl = front && foot ? Math.min(s.bf, Math.floor(n * 0.28 + 0.1)) : 0; o.cfl = front ? Math.min(s.cf, Math.max(0, Math.floor(n * 0.28 - 0.3))) : 0;
     o.edge = Math.min(s.edge, L * 0.12); o.nb = Math.max(1, Math.floor((L - 2 * o.edge) / bay + 0.5)); o.bw = (L - 2 * o.edge) / o.nb;
     o.G = G = Math.min(G, Math.max(1, Math.floor((o.bw - pmin + s.gap) / (w * 0.8 + s.gap)))); o.ww = Math.min(w * Math.min(o.bw / bay, 1.25), (o.bw - pmin - (G - 1) * s.gap) / G); o.gw = G * o.ww + (G - 1) * s.gap; o.gap = s.gap;
     o.ws = sill; o.wh = Math.min(h, fh - sill - 0.25); return o;
   };
+  // the street floor of a wall without shops, as shopfront.js lays it out. o: from F.lay, seed: F.seed. Gives n openings sw wide from ed on, dk the door's (-1: none), du its middle,
+  // rise: how far the door is up (the stoop), dw dh: the door
+  F.seed = function (si, sd, bf) { return sd + si * 7 + (bf >> 4 & 7) * 37; };
+  F.rise = function (si, bf, wf) { return bf & 128 && wf & 12 && F.STYLES[si].base === 1 ? si === 1 ? 1.55 : si === 22 ? 0.95 : 0.36 : 0; };
+  F.street = function (si, bf, wf, L, o, seed, out) {
+    var b = F.STYLES[si].base, q = out || {}, h = RP.Fronts.h11, gb = b === 5 ? L : b === 3 ? 3.1 : b === 4 ? 4.6 : b === 2 ? 3.3 : o.bw, ed = q.ed = b === 1 ? o.edge : 0.4, main = (wf & 12) !== 0 || b !== 1 && (wf & 3) === 1, ends = si === 1 || si === 22 || h(seed + 9) < 0.35;
+    q.n = Math.max(1, Math.floor((L - 2 * ed) / gb + 0.5)); q.sw = (L - 2 * ed) / q.n; q.dk = main && L > 3.5 && b !== 5 ? Math.floor(q.n * (b === 1 && ends ? (h(seed + 1) < 0.5 ? 0.02 : 0.98) : 0.5)) : -1; q.du = ed + (q.dk + 0.5) * q.sw;
+    q.rise = F.rise(si, bf, wf); q.dw = b === 1 ? 1.25 : b === 4 ? Math.min(3.4, q.sw - 0.8) : Math.min(2.4, q.sw - 0.5); q.dh = Math.min(b === 1 ? 2.75 : 2.9, o.gh - q.rise - 0.35); return q;
+  };
   F.win = function (o, b, j) { return o.edge + (b + 0.5) * o.bw - o.gw / 2 + (j + 0.5) * o.ww + j * o.gap; };
+  // which pane of glass is at a place of a wall, as the shader draws them (js/scars.js breaks them). q: { si, sd, bf, wf: the wall's bytes, L: its run's length, H: its height
+  // without the parapet, fh, gh, id: its last byte }, u y: where a round meets its face, al dn: how far the round goes along and up for each metre it goes in.
+  // Gives out: u y where it meets the glass, dep metres behind the face, u0 u1 y0 y1 the pane, id · 'metal': a shutter that is down · null: no glass there
+  var PL = {}, PS = {};
+  F.pane = function (q, u, y, al, dn, out) {
+    var s = F.STYLES[q.si], h11 = RP.Fronts.h11, h21 = RP.Fronts.h21, L = q.L, g = q.gh, wf = q.wf, bf = q.bf, face = wf & 3, front = face === 1 || face === 2, foot = !!(wf & 128), seed = F.seed(q.si, q.sd, bf), own = q.si === 11 && !(bf & 8), o = F.lay(q.si, L, q.H, q.fh, g, front, foot, PL, own ? seed : null), k, n, sw, id, sx;
+    function pane(a0, a1, b0, b1, nx, ny, dep, id) {
+      var x = u + al * dep, v = y + dn * dep, w = (a1 - a0) / nx, h = (b1 - b0) / ny, i = Math.floor((x - a0) / w), j = Math.floor((v - b0) / h); if (i < 0 || j < 0 || i >= nx || j >= ny) return null;
+      out.u = x; out.y = v; out.dep = dep; out.u0 = a0 + i * w + 0.04; out.u1 = a0 + (i + 1) * w - 0.04; out.y0 = b0 + j * h + 0.04; out.y1 = b0 + (j + 1) * h - 0.04; out.id = id + '.' + i + '.' + j; return x > out.u0 && x < out.u1 && v > out.y0 && v < out.y1 ? out : null;
+    }
+    if (foot && y < g) {
+      if (bf & 1 && wf & 16) {     // a shop: its windows, and the glass in its door
+        n = Math.max(1, Math.floor(L / 6.2 + 0.5)); sw = L / n; k = Math.min(n - 1, Math.max(0, Math.floor(u / sw))); id = k * 13 + seed; var r2 = h11(id + 2.3), r3 = h11(id + 6.1), pier = 0.32, top = g - 0.22 - Math.min(0.95, g * 0.24), kick = 0.38 + 0.25 * r2, door = r3 > 0.3 && r3 < 0.6 ? sw * 0.5 : r3 < 0.5 ? pier + 0.7 : sw - pier - 0.7;
+        if (RP.Night && !RP.Night.shopOpen(h11(id + 8.8), r2 <= 0.5) && h11(id + 5.2) > 0.45) return 'metal';
+        sx = u + al * 0.22 - k * sw; if (Math.abs(sx - door) < 0.5 && y + dn * 0.22 < 2.3) return pane(k * sw + door - 0.4, k * sw + door + 0.4, 0.25, 2.2, 1, 1, 0.22, 'd' + k);
+        return pane(k * sw + pier, (k + 1) * sw - pier, kick, top - 0.1, Math.max(1, Math.floor((sw - 2 * pier) / 1.9)), 1, 0.22, 's' + k);
+      }
+      var b = s.base, D, ow, oh, os, up; if (L < 2.4 || b === 4 || b === 5) return null; D = F.street(q.si, bf, wf, L, o, seed, PS); k = Math.min(D.n - 1, Math.max(0, Math.floor((u - D.ed) / D.sw))); up = D.rise; if (k === D.dk || b === 0 && h11(k * 7 + seed) >= 0.6) return null;
+      ow = b === 3 ? D.sw - 0.3 : b === 2 ? Math.min(2.1, D.sw - 0.9) : Math.min(1.05, D.sw - 0.6); if (ow < 0.3) return null;
+      if (up && y < up) { if (up < 0.8) return null; oh = up - 0.5; os = 0.22; } else { g -= up; oh = b === 3 ? g - 0.55 : b === 2 ? Math.min(3, g - 0.75) : up > 0.8 ? Math.min(2.3, g - 0.8) : 1.75; os = up + (b === 3 ? 0.12 : b === 2 ? 0.55 : up > 0.8 ? 0.5 : Math.max(0.9, g - oh - 0.7)); }
+      sx = D.ed + (k + 0.5) * D.sw; return pane(sx - ow / 2, sx + ow / 2, os, os + oh, b === 3 ? 2 : b === 2 ? 3 : 1, b === 3 ? 1 : b === 2 ? 3 : 2, b === 3 ? 0.35 : 0.22, 'g' + k + (up && y < up ? 'u' : ''));
+    }
+    // the windows above
+    var rear = !front && s.back, ty = rear ? 1 : s.type; if (!ty || ty > 6 || L < 2.3) return null; var fl = Math.floor((y - g) / o.fh), at = fl - o.bfl, ws = o.ws, wh = o.wh, dep = rear ? 0.12 : s.dep, room = q.H - (s.cor > 0.5 && wf & 64 ? s.ch * 0.7 : 0) - (g + fl * o.fh), bi = Math.min(o.nb - 1, Math.max(0, Math.floor((u - o.edge) / o.bw))), r; if (fl < 0) return null;
+    if (!rear && at >= 0 && at < o.nfl - o.bfl - o.cfl && (front || s.all)) dep += s.pd;
+    if (bf & 4 && face && L > 6 && o.nb > 1 && fl > 0) { r = h11(seed + 91); if (r < 0.4 ? (bi + Math.floor(h11(seed + 93) * 2)) % 2 : r < 0.65 ? Math.min(bi, o.nb - 1 - bi) < 0.5 : r < 0.85 ? (bi + 1) % 4 >= 1.5 : true) { wh = Math.min(o.fh - 0.42, Math.max(wh + ws - 0.08, 2.05)); ws = 0.08; } }
+    if (room < ws + wh + 0.1) { wh = room - ws - 0.1; if (wh < 0.85) return null; }
+    sx = u + al * dep; var j = Math.min(o.G - 1, Math.max(0, Math.floor((sx - (o.edge + (bi + 0.5) * o.bw - o.gw / 2) + o.gap / 2) / (o.ww + o.gap)))), c = F.win(o, bi, j);
+    if (!face && !s.all) { r = h11(q.id + seed); if (r < 0.5 || r < 0.85 && h21((bi * o.G + j) * 1.7 + 3, seed) < 0.55) return null; }     // (a wall at the back: half of them have none)
+    return pane(c - o.ww / 2, c + o.ww / 2, g + fl * o.fh + ws, g + fl * o.fh + ws + wh, rear ? 1 : Math.max(1, s.px), rear ? 2 : Math.max(1, s.py), dep, 'w' + bi + '.' + j + '.' + fl);
+  };
   var REAR = [2.35, 0.95, 1.62, 0.8];   // the windows of a plain rear wall: bay, width, height, sill
 
   var VHEAD = [
@@ -197,7 +239,7 @@
     '    cW = texelFetch(tSt, ivec2(3, r), 0).rgb; cT = texelFetch(tSt, ivec2(4 + (sd & 3), r), 0).rgb; cD = texelFetch(tSt, ivec2(8 + ((sd >> 2) & 3), r), 0).rgb;',
     '  }',
     '  if (plain) { P0 = REAR; P1 = vec4(0.12, 1.0, 1.0, 2.0); P2 = vec4(1.0, 0.18, 1.0, 0.0); P3.z = 0.0; K0 = vec4(1.0, 0.0, 0.0, 0.0); K1 = vec4(0.0); }',
-    '  float seed = vA.z + vA.x * 7.0, u = vU.x, y = vU.y, L = vD.x, fh = vB.x, gh = vB.y, top = vC.y;',
+    '  float seed = vA.z + vA.x * 7.0 + float((bf >> 4) & 7) * 37.0, u = vU.x, y = vU.y, L = vD.x, fh = vB.x, gh = vB.y, top = vC.y;',
     '  vec3 Tn = vec3(vD.z, 0.0, vD.w), N = vec3(-vD.w, 0.0, vD.z), P = cameraPosition + vFogDir, V = -vFogDir; float dist = length(V); V /= dist;',
     '  vec2 w = max(vec2(length(vec2(dFdx(u), dFdy(u))), length(vec2(dFdx(y), dFdy(y)))), vec2(1e-4));',
     '  vec3 v = vec3(dot(V, Tn), V.y, max(dot(V, N), 0.02)), sn = vec3(dot(uSunDir, Tn), uSunDir.y, dot(uSunDir, N)); fSun = 1.0; fOcc = 1.0; fEmi = vec3(0.0); fMetal = P6.z;',
@@ -213,7 +255,7 @@
     '  vec3 tS = P3.x < 4.0 ? vec3(0.62 + 0.40 * big) : 0.55 + 0.45 * tex, wall = cZ * mix(vec3(1.0), tex, 0.85) * (0.72 + 0.28 * big) * (0.80 + 0.20 * streak); fRough = P5.w; vec2 nt = vec2(0.0);',
     '#ifdef RELIEF', '  { vec4 nb4 = texture(uSB, vec3(uv, P3.x)); nt = (nb4.rg * 2.0 - 1.0); fRough = clamp(P5.w * nb4.b * P6.w, 0.05, 1.0); }', '#endif',
     '  if (P5.y > 0.0) {',                                              // stone joints
-    '    float row = floor(y / P5.y), ux = u + (P5.x > 0.0 ? fract(row * 0.5) * P5.x : 0.0), jt = low ? 0.034 : 0.018, j = grid(y, P5.y, jt, w.y); if (P5.x > 0.0) j = max(j, grid(ux, P5.x, jt, w.x) * (low ? 0.6 : 1.0));',
+    '    float row = floor(y / P5.y), ux = u + (P5.x > 0.0 ? fract(row * 0.5) * P5.x : 0.0), jt = low ? 0.030 : 0.011, j = grid(y, P5.y, jt, w.y); if (P5.x > 0.0) j = max(j, grid(ux, P5.x, jt, w.x) * (low ? 0.6 : 1.0)); if (!low) j *= 0.75;',
     '    wall *= (1.0 - 0.45 * j) * (0.93 + 0.14 * h21(vec2(P5.x > 0.0 ? floor(ux / P5.x) : 0.0, row) + seed) * smoothstep(0.5, 0.1, w.y)); }',
     // age: stretches of brick laid again in another batch, soot washed down in runs, splashes at the foot
     '  float age = K2.w > 0.5 ? 0.12 : 0.35 + 0.65 * h11(seed + 77.0);',

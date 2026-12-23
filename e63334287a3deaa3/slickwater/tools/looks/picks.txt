@@ -504,3 +504,6 @@
 230134 intl blackmetal # One State Street Plaza
 406519 stripe concretelight # One Battery Park Plaza
 45678 glass greenglass # 39 Whitehall
+# ---- towers newer than the City's register, which still tells of the house before them (seen on the 2024 aerial photo)
+1292118 newloft greyglazed # 290 5 Av
+1268430 postwar tan # 225 E 23, corner of 2 Av

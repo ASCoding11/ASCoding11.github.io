@@ -14,8 +14,9 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   // the shader's own dice, in single precision as there
   function fract(v) { return v - Math.floor(v); }
-  function h11(n) { return fract(fr(Math.sin(fr(n * 127.1)) * 43758.5453)); }
-  function h21(x, y) { x = fr(fract(fr(x * 0.1031))); y = fr(fract(fr(y * 0.1030))); var d = fr(x * (y + 33.33) + y * (x + 33.33)); x = fr(x + d); y = fr(y + d); return fract(fr((x + y) * x)); }
+  var K1 = fr(0.1031), K2 = fr(0.1030), K3 = fr(33.33);
+  function h11(p) { p = fr(fr(p) * K1); p = fr(p - Math.floor(p)); p = fr(p * fr(p + K3)); p = fr(p * fr(p + p)); return fr(p - Math.floor(p)); }
+  function h21(x, y) { x = fr(fract(fr(fr(x) * K1))); y = fr(fract(fr(fr(y) * K2))); var d = fr(x * (y + 33.33) + y * (x + 33.33)); x = fr(x + d); y = fr(y + d); return fract(fr((x + y) * x)); }
   B.h11 = h11; B.h21 = h21;
 
   // ------------------------------------------------------------------ models. x along the wall (to the right, seen from the street), +z out from it
@@ -107,6 +108,26 @@
       [-1, 1].forEach(function (s) { var x = s * (w / 2 - 0.06), k = F.geo.IRON; rail(g, [x, 0.06], [x, 0.8], 0.35, 1.25, l ? 2 : 6, 0.017, k); S.tube(g, [[x, 1.25, 0.8], [x, 1.08, 1.16], [x, 0.175, 1.18]], 0.024, l ? 3 : 5, k, 'paint'); if (!l) { S.ball(g, x, 1.3, 0.8, 0.05, 6, 4, k, 'paint'); S.ball(g, x, 1.1, 1.17, 0.05, 6, 4, k, 'paint'); } });
     });
   };
+  // the flight up to a house's door. rise: how high, n risers, land: the landing's depth, w: its width; the cheeks at its sides are stone, the railings iron with a newel at the foot
+  B.STOOP = { stoop0: { rise: 1.55, n: 8, tread: 0.27, land: 0.62, w: 1.9 }, stoop1: { rise: 0.95, n: 5, tread: 0.28, land: 0.72, w: 1.6 } };
+  J.stoop = function (id) {
+    var o = B.STOOP[id], h = o.rise / o.n, end = o.land + (o.n - 1) * o.tread, IR = F.geo.IRON;
+    return lv(3, function (g, l) {
+      var c = W, i, w = o.w, x = w / 2, k = 0.17, m = l > 1 ? 3 : o.n;   // (from far three big steps do)
+      for (i = 0; i < m; i++) { var y0 = o.rise * i / m, y1 = o.rise * (i + 1) / m, z = i === m - 1 ? o.land : end - i * (end - o.land) / (m - 1); box(g, 0, y0, z / 2, w - 2 * k, y1 - y0, z, c, 'stone', { skip: 'bklr' }); if (!l) box(g, 0, y1 - 0.045, z + 0.012, w - 2 * k, 0.045, 0.024, [1.06, 1.06, 1.06], 'stone', { skip: 'klrb' }); }
+      [-1, 1].forEach(function (s) {   // the cheek: level beside the landing, then down with the steps, a coping on it
+        var a = s * x, b = s * (x - k), zs = [0, o.land, end + 0.04], ys = [o.rise + 0.1, o.rise + 0.1, h + 0.1], j; for (j = 0; j < 2; j++) {
+          var p = [zs[j], ys[j]], q = [zs[j + 1], ys[j + 1]], f = function (X, out) { var A = [X, 0, p[0]], B2 = [X, 0, q[0]], C2 = [X, q[1], q[0]], D = [X, p[1], p[0]]; if ((out > 0) === (s > 0)) S.panel(g, [B2[0], 0, B2[2]], [A[0], 0, A[2]], D, C2, c, 'stone'); else S.panel(g, A, B2, C2, D, c, 'stone'); };
+          f(a, 1); if (l < 2) f(b, -1); var L0 = [Math.min(a, b) - 0.02, p[1], p[0]], R0 = [Math.max(a, b) + 0.02, p[1], p[0]], L1 = [Math.min(a, b) - 0.02, q[1], q[0]], R1 = [Math.max(a, b) + 0.02, q[1], q[0]]; S.panel(g, L1, R1, R0, L0, [1.05, 1.05, 1.05], 'stone');
+        }
+        box(g, s * (x - k / 2), 0, end + 0.04, k + 0.06, h + 0.16, 0.16, c, 'stone', { skip: 'b' }); if (l > 1) { S.tube(g, [[s * (x - k / 2), o.rise + 0.95, 0.02], [s * (x - k / 2), o.rise + 0.95, o.land], [s * (x - k / 2), 1.1, end]], 0.03, 3, IR, 'paint'); return; }
+        var X = s * (x - k / 2), top = function (z) { return z < o.land ? o.rise + 0.1 : o.rise + 0.1 + (h - o.rise) * (z - o.land) / (end + 0.04 - o.land); }, H = 0.84, nb = l ? 6 : 17, z2;
+        S.tube(g, [[X, o.rise + 0.1 + H, 0.02], [X, o.rise + 0.1 + H, o.land], [X, top(end) + H, end]], 0.028, l ? 4 : 6, IR, 'paint'); S.tube(g, [[X, o.rise + 0.2, 0.02], [X, o.rise + 0.2, o.land], [X, top(end) + 0.1, end]], 0.016, 3, IR, 'paint');
+        for (i = 0; i < nb; i++) { z2 = 0.06 + (end - 0.14) * i / (nb - 1); box(g, X, top(z2) + 0.06, z2, l ? 0.03 : 0.02, H - 0.06, l ? 0.03 : 0.02, IR, 'paint', { skip: 'tb' }); }
+        S.lathe(g, X, end + 0.04, [[0.075, h + 0.16], [0.075, h + 0.3], [0.05, h + 0.34], [0.045, h + 0.95], [0.07, h + 1.0], [0.07, h + 1.06], [0.03, h + 1.1], [0.055, h + 1.17], [0.0001, h + 1.25]], l ? 5 : 8, IR, 'paint');
+      });
+    });
+  };
   // a balcony 3 m wide, 1.45 deep, its floor at 0; kind 0 bars, 1 glass, 2 a solid front
   J.balcony = function (kind) {
     return lv(3, function (g, l) {
@@ -119,12 +140,12 @@
   B.jobs = function () {
     var q = RP.R.qname, k = q === 'high' ? 1.4 : q === 'low' ? 0.5 : 1;
     return [['fe0', 'escape', 0, [17, 48, 260], 2.6, 1.6, 1], ['fe1', 'escape', 1, [17, 48, 260], 2.8, 1.6, 1], ['fe2', 'escape', 2, [17, 48, 260], 2.9, 1.2, 1], ['cor0', 'cornice', 0, [26, 70, 230], 1.2, 0.5, 2], ['cor1', 'cornice', 1, [26, 70, 230], 1.2, 0.5, 2], ['acu', 'unit', 0, [20, 110], 0.6, 0.2, 1],
-      ['awn0', 'awning', 0, [18, 50, 170], 2.9, -0.4, 2], ['awn1', 'awning', 1, [18, 50, 170], 2.9, -0.4, 2], ['canopy', 'canopy', 0, [16, 45, 170], 2.7, 1.8, 2], ['poles', 'poles', 0, [16, 120], 2.7, 1.2, 1], ['railing', 'railing', 0, [10, 28, 80], 0.8, 0.5, 1], ['steps', 'steps', 0, [12, 35, 110], 1.3, 0.5, 1], ['bal0', 'balcony', 0, [14, 46, 300], 1.9, 0.4, 1], ['bal1', 'balcony', 1, [14, 46, 300], 1.9, 0.4, 1], ['bal2', 'balcony', 2, [14, 46, 300], 1.9, 0.4, 1]
+      ['awn0', 'awning', 0, [18, 50, 170], 2.9, -0.4, 2], ['awn1', 'awning', 1, [18, 50, 170], 2.9, -0.4, 2], ['canopy', 'canopy', 0, [16, 45, 170], 2.7, 1.8, 2], ['poles', 'poles', 0, [16, 120], 2.7, 1.2, 1], ['railing', 'railing', 0, [10, 28, 80], 0.8, 0.5, 1], ['steps', 'steps', 0, [12, 35, 110], 1.3, 0.5, 1], ['stoop0', 'stoop', 'stoop0', [16, 46, 190], 2.6, 1.0, 1], ['stoop1', 'stoop', 'stoop1', [16, 46, 170], 2.0, 0.8, 1], ['bal0', 'balcony', 0, [14, 46, 300], 1.9, 0.4, 1], ['bal1', 'balcony', 1, [14, 46, 300], 1.9, 0.4, 1], ['bal2', 'balcony', 2, [14, 46, 300], 1.9, 0.4, 1]
     ].map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: d[4], cy: d[5], cast: q === 'low' ? -1 : d[6] }); }; });
   };
 
   // ------------------------------------------------------------------ how the shader lays a wall out
-  var IRONS = null, CLOTH = null, SEEN = {}, LY = {};
+  var IRONS = null, CLOTH = null, SEEN = {}, LY = {}, DR = {};
   function lin(hex, k, m) { var c = RP.col(hex), l = c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722; return P.tint((l + (c.r - l) * k) * m, (l + (c.g - l) * k) * m, (l + (c.b - l) * k) * m); }
   function colours() {
     IRONS = [[0.022, 0.023, 0.025], [0.022, 0.023, 0.025], [0.03, 0.045, 0.036], [0.075, 0.03, 0.022], [0.05, 0.05, 0.05], [0.3, 0.27, 0.21]].map(function (c) { return P.tint(c[0], c[1], c[2]); });
@@ -138,13 +159,13 @@
     var I = j.I, U = j.U, b = j.B, o = i * 16, e = i * 32, dx = (I[o + 2] - I[o]) / 64, dz = (I[o + 3] - I[o + 1]) / 64, wl = Math.sqrt(dx * dx + dz * dz); if (wl < 0.3) return null;
     q.x0 = t.x0 + 128 + I[o] / 64; q.z0 = t.z0 + 128 + I[o + 1] / 64; q.dx = dx / wl; q.dz = dz / wl; q.wl = wl; q.y0 = U[o + 4] / 64; q.par = b[e + 28] * 0.1; q.y1 = U[o + 5] / 64 + q.par; q.off = U[o + 12] / 64; q.L = Math.max(U[o + 13] / 64, wl);
     q.si = b[e + 16]; q.tint = b[e + 17]; q.sd = b[e + 18]; q.bf = b[e + 19]; q.fh = b[e + 20] * 0.02 + 2; q.gh = b[e + 21] * 0.1; q.wf = b[e + 23]; q.ws = b[e + 31]; q.b = b[e + 30];
-    q.yaw = Math.atan2(q.dz, -q.dx); q.nx = q.dz; q.nz = -q.dx; q.st = RP.Facade.STYLES[q.si]; q.seed = q.sd + q.si * 7; return q.st ? q : null;
+    q.yaw = Math.atan2(q.dz, -q.dx); q.nx = q.dz; q.nz = -q.dx; q.st = RP.Facade.STYLES[q.si]; q.seed = RP.Facade.seed(q.si, q.sd, q.bf); return q.st ? q : null;
   }
   function at(u) { var s = q.L - q.off - u; q.s = s; q.px = q.x0 + q.dx * s; q.pz = q.z0 + q.dz * s; return s >= 0 && s <= q.wl; }   // the point u metres along the run; false: on another wall of it
   function clear(d, w) {   // sidewalk all the way out to d metres, w to either side
     var C = RP.City, k, a, x, z; for (a = -1; a <= 1; a++) for (k = 0.7; k <= d; k += 0.8) { x = q.px + q.nx * k - q.dx * a * w; z = q.pz + q.nz * k - q.dz * a * w; var v = C.kind(x, z); if (v !== 1 && v !== 6 && v !== 3 && !(v === 255 && k < 1) || k > 1.1 && C.height(x, z) > 1) return false; } return true;
   }
-  function solid(j, x, z, hx, hz, y0, y1, yaw, mat) { j.L.push({ x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, yaw: yaw, mat: mat, kind: 'street' }); }
+  function solid(j, x, z, hx, hz, y0, y1, yaw, mat, ramp, see) { var b = { x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, yaw: yaw, mat: mat, kind: 'street' }; if (ramp) b.ramp = ramp; if (see) b.see = true; j.L.push(b); }
 
   // balconies, where the shader has a door for them: before every second bay, the outer ones, pairs, or all of them
   function balconies(j, H, foot, front) {
@@ -174,7 +195,7 @@
       var a0 = Math.max(0, Math.floor((q.L - q.off - q.wl - edge) / bw)), a1 = Math.min(nb - 1, Math.floor((q.L - q.off - edge) / bw)), f1 = Math.min(nf, 9), w; for (k = 0; k < f1; k++) for (n = a0; n <= a1; n++) for (w = 0; w < o.G; w++) { if (h21(n * o.G + w + q.seed * 0.71, k + q.seed * 0.71) >= s.ac || !at(RP.Facade.win(o, n, w))) continue; y = q.gh + k * q.fh + s.sill; if (y < q.y0 || y > H - 0.5) continue; S.add('acu', q.px - q.nx * 0.1, y, q.pz - q.nz * 0.1, q.yaw); }
     }
     if (!foot || q.y0 > 1) return;
-    var shed = q.y1 > 16 && q.wl > 7 && hh(t.tx * 311 + q.b, t.tz * 97 + q.sd, 7) < 0.055;
+    var shed = q.y1 > 16 && q.wl > 7 && !(q.bf & 128) && hh(t.tx * 311 + q.b, t.tz * 97 + q.sd, 7) < 0.055;
     if (shed) {   // scaffolding over the sidewalk, while the front is mended
       n = Math.floor(q.wl / 3); var g0 = (q.wl - n * 3) / 2; for (k = 0; k < n; k++) { var ss = g0 + (k + 1) * 3; q.px = q.x0 + q.dx * (ss - 1.5); q.pz = q.z0 + q.dz * (ss - 1.5); if (!clear(2.7, 1.4)) continue; q.px = q.x0 + q.dx * ss; q.pz = q.z0 + q.dz * ss; S.add('shed', q.px, 0.15, q.pz, q.yaw); [0.25, 2.5].forEach(function (d) { solid(j, q.px + q.nx * d, q.pz + q.nz * d, 0.07, 0.07, 0.15, 3.1, q.yaw, 'metal'); }); }
     }
@@ -184,12 +205,20 @@
       return;
     }
     // the front door
-    if (s.base === 5) return; var gb = s.base === 3 ? 3.1 : s.base === 4 ? 4.6 : s.base === 2 ? 3.3 : bw, main = q.wf & 12 || face === 1; n = Math.max(1, Math.floor((q.L - 0.8) / gb + 0.5)); sw = (q.L - 0.8) / n; if (!main || q.L <= 3.5) return;
-    var dk = Math.floor(n * (s.base === 1 ? (h11(q.seed + 1) < 0.5 ? 0.02 : 0.98) : 0.5)), du = 0.4 + (dk + 0.5) * sw, here = at(du);
+    var D = RP.Facade.street(q.si, q.bf, q.wf, q.L, o, q.seed, DR); if (D.dk < 0) return; var du = D.du, here = at(du), rise = D.rise;
     if (here && s.base === 2 && (q.si === 4 || q.si === 5 || q.si === 40 || q.si === 41) && !shed && hh(q.sd, q.b, 9) < 0.5 && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
-    if (q.si === 1 && !shed) {   // a brownstone: steps to the door, a railing round the area in front
-      if (here && clear(2.6, 0.8)) { S.add('steps', q.px, 0, q.pz, q.yaw, 1, 1, C.step); solid(j, q.px + q.nx * 0.42, q.pz + q.nz * 0.42, 0.85, 0.42, -0.2, 0.35, q.yaw, 'stone'); solid(j, q.px + q.nx * 1.04, q.pz + q.nz * 1.04, 0.85, 0.2, -0.2, 0.18, q.yaw, 'stone'); }
-      n = Math.floor(q.wl / 1.2); for (k = 0; k < n; k++) { var sm = (q.wl - n * 1.2) / 2 + (k + 0.5) * 1.2; u = q.L - q.off - sm; if (Math.abs(u - du) < 1.42) continue; at(u); if (!clear(3.4, 0.5)) continue; S.add('railing', q.px + q.nx * 1.15, 0.15, q.pz + q.nz * 1.15, q.yaw); solid(j, q.px + q.nx * 1.15, q.pz + q.nz * 1.15, 0.6, 0.06, 0.1, 1.1, q.yaw, 'metal'); }
+    // a house: the flight up to its door (its foot stands on the sidewalk), a railing round the area in front
+    var id2 = rise > 1.2 ? 'stoop0' : rise > 0.8 ? 'stoop1' : rise ? 'steps' : null, st = B.STOOP[id2], out = 1.15;
+    if (st) {
+      var end = st.land + (st.n - 1) * st.tread, G2 = 0.15, hx = st.w / 2; out = end - 0.75;
+      if (here) {
+        S.add(id2, q.px, G2, q.pz, q.yaw, 1, (st.rise - G2) / st.rise, C.step); var slab = function (x, z0, z1, w, y1, ramp, see, mat) { solid(j, q.px + q.nx * (z0 + z1) / 2 - q.dx * x, q.pz + q.nz * (z0 + z1) / 2 - q.dz * x, w, (z1 - z0) / 2, -0.2, y1, q.yaw, mat || 'stone', ramp, see); };
+        slab(0, -0.1, st.land, hx, st.rise, null); slab(0, st.land, end + 0.1, hx, st.rise, [st.rise, 0.2]);
+        [-1, 1].forEach(function (g) { slab(g * (hx - 0.08), 0, st.land, 0.07, st.rise + 0.9, null, true, 'metal'); slab(g * (hx - 0.08), st.land, end, 0.07, st.rise + 0.9, [st.rise + 0.9, 1.1], true, 'metal'); });
+      }
+    } else if (id2 && here) { S.add('steps', q.px, 0, q.pz, q.yaw, 1, 1, C.step); solid(j, q.px + q.nx * 0.42, q.pz + q.nz * 0.42, 0.85, 0.42, -0.2, 0.35, q.yaw, 'stone'); solid(j, q.px + q.nx * 1.04, q.pz + q.nz * 1.04, 0.85, 0.2, -0.2, 0.18, q.yaw, 'stone'); }
+    if ((q.si === 1 || q.si === 22) && (st || q.si === 1) && !shed) {
+      n = Math.floor(q.wl / 1.2); for (k = 0; k < n; k++) { var sm = (q.wl - n * 1.2) / 2 + (k + 0.5) * 1.2; u = q.L - q.off - sm; if (Math.abs(u - du) < (st ? st.w / 2 + 0.62 : 1.42)) continue; at(u); if (!clear(out + 1.6, 0.5)) continue; S.add('railing', q.px + q.nx * out, 0.15, q.pz + q.nz * out, q.yaw); solid(j, q.px + q.nx * out, q.pz + q.nz * out, 0.6, 0.06, 0.1, 1.1, q.yaw, 'metal', null, true); }
     }
   }
 

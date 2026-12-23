@@ -114,14 +114,18 @@
         'else if (k == 19) { a = 0.9; c = vec3(0.040, 0.040, 0.041) * (0.8 + 0.4 * s.r / 0.0441) ; float e = min(min(l, L - l), hw - abs(x)); c = mix(vec3(0.012), c, smoothstep(0.02, 0.06, e + (s.a - 0.5) * 0.05)); wear = 0.0; gRough = 0.8; }',
         'a *= 1.0 - wear; if (a < 0.004) discard; float kk = 0.0; vec3 cc = c * (k < 16 ? 0.72 + 0.35 * vn(P.xz * 0.9) : 1.0); wetDown(cc, gRough, gN, 0.6, P, 0.4); diffuseColor = vec4(cc, a);'].join('\n'),
       { transparent: true, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-    // ---- roofs: tar, silver paint, gravel, white membrane, and the undersides of overhangs
-    G.roofMat = build('roofs', 'attribute vec4 aP; attribute vec4 aK; flat varying vec4 vK;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0); if (aK.w > 2.5) transformed.xz *= 2.0; vK = aK;', 'vec3 objectNormal = vec3(0.0, aK.w > 0.5 ? 1.0 : -1.0, 0.0);', 'flat varying vec4 vK;',
+    // ---- roofs, each in its own colour (from the aerial photo, tools/city/roofcol.py): felt, silver or white paint, tiles or a deck, gravel, planted; and the undersides of overhangs
+    G.roofMat = build('roofs', 'attribute vec4 aP; attribute vec4 aK; flat varying vec4 vK;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0); if ((int(aK.w + 0.5) & 2) != 0) transformed.xz *= 2.0; vK = aK;', 'vec3 objectNormal = vec3(0.0, (int(aK.w + 0.5) & 1) != 0 ? 1.0 : -1.0, 0.0);', 'flat varying vec4 vK;',
       [
-        'int k = int(vK.x + 0.5); float r1 = vK.z / 255.0, tn = vK.y / 7.0; gN = vec3(0.0, vK.w > 0.5 ? 1.0 : -1.0, 0.0); vec2 q = P.xz * mat2(0.94, 0.34, -0.34, 0.94) + r1 * 50.0; float w = length(fwidth(q)) + 1e-4;',
-        'vec4 t = texture(uSA, vec3(q / 2.2, SCAN_tar)); vec3 rel = t.rgb / vec3(0.0478, 0.0422, 0.0349); float n1 = vn(q * 0.17), n2 = vn(q * 0.8 + 3.0); vec3 c;',
-        'if (k == 0) c = mix(vec3(0.050, 0.048, 0.046), vec3(0.105, 0.098, 0.090), tn); else if (k == 1) c = mix(vec3(0.36, 0.36, 0.35), vec3(0.24, 0.24, 0.24), tn); else if (k == 2) c = vec3(0.17, 0.085, 0.060); else if (k == 3) c = mix(vec3(0.20, 0.185, 0.165), vec3(0.13, 0.125, 0.12), tn); else if (k == 4) c = vec3(0.155, 0.155, 0.158); else c = vec3(0.24, 0.235, 0.225);',
-        'c *= mix(vec3(1.0), rel, k == 9 ? 0.2 : 0.7) * (0.82 + 0.20 * n1 + 0.14 * n2); if (k < 9 && k != 3) c *= 1.0 - 0.25 * grid(q.x, 0.95, 0.03, w);',            // laps of the felt
-        'c = mix(c, c * 0.72, smoothstep(0.50, 0.85, vn(q * 0.23 + 11.0)) * 0.6);', 'gRough = k == 1 || k == 4 ? 0.55 : 0.92; if (vK.w > 0.5) wetDown(c, gRough, gN, t.a, P, 0.6); else gOcc = 0.55; diffuseColor.rgb = c;'].join('\n'), { side: T.DoubleSide });
+        'int fk = int(vK.w + 0.5), k = fk >> 2; bool up = (fk & 1) != 0; vec3 c = vK.rgb / 255.0; float r1 = fract(dot(c, vec3(17.3, 31.7, 47.1))); c *= c * 0.5; gN = vec3(0.0, up ? 1.0 : -1.0, 0.0); vec2 q = P.xz * mat2(0.94, 0.34, -0.34, 0.94) + r1 * 50.0; float w = length(fwidth(q)) + 1e-4;',
+        'vec4 t = texture(uSA, vec3(q / 2.2, SCAN_tar)); vec3 rel = t.rgb / vec3(0.0478, 0.0422, 0.0349); float n1 = vn(q * 0.17), n2 = vn(q * 0.8 + 3.0), n3 = vn(q * 0.23 + 11.0);',
+        'c *= mix(vec3(1.0), rel, !up ? 0.2 : k == 1 ? 0.35 : k == 3 ? 0.9 : 0.6) * (0.84 + 0.18 * n1 + 0.12 * n2);',
+        'if (up && k < 2) c *= 1.0 - (k == 1 ? 0.14 : 0.24) * grid(q.x, 0.95, 0.03, w);',                                      // laps of the felt
+        'if (up && k == 0) { c = mix(c, c * 0.70, smoothstep(0.52, 0.85, n3) * 0.6); c = mix(c, vec3(0.040, 0.038, 0.036), step(0.86, vn(floor(q / vec2(0.95, 3.1)) * 3.7)) * 0.7 * smoothstep(0.8, 0.2, w)); }',   // where it was mended
+        'if (up && k == 1) c = mix(c, c * vec3(0.66, 0.63, 0.58), smoothstep(0.50, 0.88, n3) * 0.7 + 0.35 * smoothstep(0.62, 0.95, n2));',   // puddles dry on it
+        'if (up && k == 2) c *= (1.0 - 0.40 * max(grid(q.x, 0.61, 0.012, w), grid(q.y, 0.61, 0.012, w))) * (0.90 + 0.2 * vn(floor(q / 0.61) * 5.3));',
+        'if (up && k == 4) c = mix(c * vec3(0.75, 0.85, 0.55), c * vec3(1.35, 1.25, 1.0), smoothstep(0.35, 0.75, 0.6 * n2 + 0.4 * vn(q * 3.1)));',
+        'gRough = k == 1 ? 0.55 : k == 0 && t.a > 0.6 ? 0.75 : 0.92; if (up) wetDown(c, gRough, gN, t.a, P, 0.6); else gOcc = 0.55; diffuseColor.rgb = c;'].join('\n'), { side: T.DoubleSide });
     G.roofMat.shadowSide = T.DoubleSide;
     var dep = function (vh, vb) { var d = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide }); d.customProgramCacheKey = function () { return 'gb-dep' + vh; }; d.onBeforeCompile = function (s) { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + vh).replace('#include <begin_vertex>', vb); }; return d; };
     G.roofDepth = dep('attribute vec4 aP;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0);');

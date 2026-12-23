@@ -359,7 +359,7 @@
   // builds one by itself and throws it away: { shell, detail: triangles, ms: the slowest piece, error }; tests/landmarks-each.js asks it of all
   L.weigh = function (o) {
     var r = { id: o.id, local: !!o.local, shell: 0, detail: 0, ms: 0, error: null }, k; [[o.shell], [].concat(o.detail || [])].forEach(function (F, n) {
-      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn(k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3;
+      k = new Kit(o, 0); F.forEach(function (fn) { var t = performance.now(); try { k.at(); k.flood = null; fn.call(o, k); } catch (e) { r.error = r.error || String(e && e.stack || e).slice(0, 300); } r.ms = Math.max(r.ms, performance.now() - t); }); r[n ? 'detail' : 'shell'] = k.X.length / 3;
       for (var i = 0; i < k.P.length; i++) if (!isFinite(k.P[i])) { r.error = r.error || 'a corner that is not a number'; break; }
     }); return r;
   };

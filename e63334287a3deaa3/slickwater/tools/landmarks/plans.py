@@ -18,7 +18,7 @@ def all_in(tx, tz):
         nw, nr = t['bC'][b][0], t['bC'][b][1]; W = t['wX'][at:at + nw] / 64. + [ox, oz, ox, oz]; at += nw; ys = t['rY'].reshape(-1)[ry:ry + nr] / 64.; roofs = []
         for k in range(nr): n = t['rC'][ry + k][0]; roofs.append((float(ys[k]), t['rX'][rv:rv + n] / 64. + [ox, oz])); rv += n
         ry += nr
-        if nw: R.append(dict(k=(tx, tz, b), c=W[:, :2].mean(0), top=t['bH'][b][1] / 64., style=int(t['bI'][b][0]), roofs=roofs))
+        if nw: R.append(dict(k=(tx, tz, b), c=t['bX'][b] / 64. + [ox, oz], top=t['bH'][b][1] / 64., style=int(t['bI'][b][0]), roofs=roofs))
     for q in R:
         P = [Polygon(p).buffer(0) for y, p in q['roofs'] if len(p) > 2]; q['g'] = unary_union([p.buffer(.12) for p in P]).buffer(-.12) if P else Point(0, 0)
     T[tx, tz] = R; return R

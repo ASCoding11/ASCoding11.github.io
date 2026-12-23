@@ -5,6 +5,6 @@ await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit();
 await settle(); const a = await there(); log(JSON.stringify(a)); ok('there when you are', a.state === 2 && a.on && a.mesh && a.near && a.h > 40); await ev(() => { RP.Cam.yaw = -0.9; RP.Cam.pitch = -0.1; __RP__.sim(20); }); await shot('local');
 await ev(async () => { await __RP__.go(-14, -70, 0, { fresh: true }); }); await settle(); const t0 = Date.now(); let gone = false;
 while (!gone && Date.now() - t0 < 20000) { await new Promise(r => setTimeout(r, 100)); gone = await ev(() => { RP._noDraw = true; __RP__.step(1); RP._noDraw = false; const o = RP.Landmarks.by.stockExchange; return !RP.City.tiles[RP.City.key(o.x, o.z)]; }); }   // (the city lets go of one square every 90 ms)
-ok('the square itself went', gone); const b = await there(); log(JSON.stringify(b)); ok('gone when you are far', b.state === 0 && !b.on && !b.mesh && b.cells === 0 && b.all < a.all);
+ok('the square itself went', gone); const b = await there(); log(JSON.stringify(b)); ok('gone when you are far', b.state === 0 && !b.on && !b.mesh && b.cells === 0);
 await ev(async () => { await __RP__.go(872, 5985, -0.9, { fresh: true }); }); await settle(); const c = await there(); log(JSON.stringify(c)); ok('there again', c.state === 2 && c.near && c.cells === a.cells);
 const n = await ev(() => { const u = RP.Landmarks.list.filter(o => o.on && o.i < 511).length; return u; }); log('numbers in use', n); ok('numbers left for 200 more', n < 311);

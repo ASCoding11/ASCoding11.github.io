@@ -66,8 +66,10 @@
   function v(x, y, z, n, u, w, i) { P.push(x, y, z); N.push(n[0] * 127, n[1] * 127, n[2] * 127, 0); U.push(u, w); A.push(i); return P.length / 3 - 1; }
   function quad(a, b, c, d, n, u0, u1, i, n2) { var q = v(a[0], a[1], a[2], n, u0, 0, i); v(b[0], b[1], b[2], n2 || n, u1, 0, i); v(c[0], c[1], c[2], n2 || n, u1, 1, i); v(d[0], d[1], d[2], n, u0, 1, i); X.push(q, q + 1, q + 2, q, q + 2, q + 3); }
   var rim = null;
+  // (every screen is known before the first picture; whoever builds a landmark again later, as tests/landmarks-each.js does, gets a dummy)
+  function late(y0, y1) { return { x: 0, z: 0, nx: 0, nz: 1, y0: y0, y1: y1, w: 1, h: 1, ads: [], o: {}, i: -1, kind: -1 }; }
   S.add = function (L, y0, y1, o) {
-    o = o || {}; var n = L.length / 2, D = [], len = 0, i, off = o.off == null ? 0.3 : o.off, dep = o.rim == null ? Math.min(off, 0.3) : o.rim, Q = [];
+    if (!P) return late(y0, y1); o = o || {}; var n = L.length / 2, D = [], len = 0, i, off = o.off == null ? 0.3 : o.off, dep = o.rim == null ? Math.min(off, 0.3) : o.rim, Q = [];
     for (i = 0; i + 1 < n; i++) { var dx = L[i * 2 + 2] - L[i * 2], dz = L[i * 2 + 3] - L[i * 2 + 1], l = Math.hypot(dx, dz); D.push([dx / l, dz / l, l]); }
     for (i = 0; i < n; i++) { var a = D[Math.max(0, i - 1)], b = D[Math.min(n - 2, i)], nx = -a[1] - b[1], nz = a[0] + b[0], k = 1 / Math.max(0.3, 1 + a[0] * b[0] + a[1] * b[1]); Q.push([L[i * 2] + nx * k * off, L[i * 2 + 1] + nz * k * off, nx * k, nz * k]); }
     for (i = 0; i + 1 < n; i++) { D[i][2] = Math.hypot(Q[i + 1][0] - Q[i][0], Q[i + 1][1] - Q[i][1]); len += D[i][2]; }
@@ -88,7 +90,7 @@
   };
   function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
   S.piece = function (a, b, c, d, o) {
-    var e = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], f = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = norm([e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]), s = rec(o || {}, Math.hypot(e[0], e[1], e[2]), Math.hypot(f[0], f[1], f[2]));
+    if (!P) return late(a[1], c[1]); var e = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], f = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = norm([e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]), s = rec(o || {}, Math.hypot(e[0], e[1], e[2]), Math.hypot(f[0], f[1], f[2]));
     quad(a, b, c, d, n, 0, 1, s.i); s.x = (a[0] + c[0]) / 2; s.z = (a[2] + c[2]) / 2; s.y0 = Math.min(a[1], c[1]); s.y1 = Math.max(a[1], c[1]); s.nx = n[0]; s.nz = n[2]; return s;
   };
 

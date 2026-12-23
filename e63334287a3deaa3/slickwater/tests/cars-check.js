@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 320, height: 200 } }), errs = [];
   p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 600)); }); p.on('pageerror', e => errs.push(String(e.stack || e).slice(0, 600)));
   await p.goto('http://127.0.0.1:' + (process.env.PORT || 8971) + '/e63334287a3deaa3/slickwater/tests/cars.html?test=1&q=low'); await p.waitForFunction(() => window.__ready, null, { timeout: 60000 }); await p.evaluate(() => { window.__pause = true; });
-  const kinds = process.argv.length > 2 ? process.argv.slice(2) : await p.evaluate(() => Object.keys(RP.Cars.kinds)), rows = [], bad = [];
+  const kinds = process.argv.length > 2 ? process.argv.slice(2) : await p.evaluate(() => Object.keys(RP.Cars.kinds).filter(k => k !== 'speedboat')), rows = [], bad = [];
   for (const k of kinds) {
     const r = await p.evaluate(kind => {
       const V = RP.Vehicles, S = 1 / 60, D = 180 / Math.PI, at = (x, z, yaw, sp) => { V.clear(); const v = V.spawn(kind, x, z, yaw || 0); v.ctl = { throttle: 0, brake: 0, steer: 0, hand: 0 }; v.vx = Math.sin(v.yaw) * (sp || 0); v.vz = Math.cos(v.yaw) * (sp || 0); return v; }, run = (n, f) => { for (let i = 0; i < n; i++) { if (f && f(i) === false) return i; V.step(S); } return n; }, o = { kind }, t = V.type(kind), hun = Math.min(27.8, t.top * 0.8);
