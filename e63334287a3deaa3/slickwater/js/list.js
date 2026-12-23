@@ -321,6 +321,7 @@
       menu
       locker
       mycars
+      roofads
       credits
       here
       hints
