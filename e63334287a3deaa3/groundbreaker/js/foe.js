@@ -56,7 +56,7 @@
   var K = GB.FOES = {
     collector: { hp: 300, r: .62, half: .8, scale: 1.26, speed: 16, mass: 1, reach: 2.4, dmg: 17, launch: 42, wind: .62, rest: [1.1, 2], acts: ['palm', 'palm', 'reckon', 'levy'], poise: 60 },
     clerk: { hp: 85, r: .5, half: .75, scale: 1.05, speed: 21, mass: .8, reach: 2.1, dmg: 9, launch: 12, wind: .5, rest: [1.2, 2.4], acts: ['palm', 'mark', 'mark'], poise: 16, body: 'hush' },
-    assessor: { hp: 900, r: 1.5, half: 2.2, scale: 2.7, speed: 13, mass: 2.6, reach: 4.6, dmg: 30, launch: 64, wind: .85, rest: [1.2, 2.2], acts: ['reckon', 'palm', 'mark', 'levy'], poise: 190 },
+    assessor: { hp: 1100, r: 1.5, half: 2.2, scale: 2.7, speed: 13, mass: 2.6, reach: 4.6, dmg: 30, launch: 64, wind: .85, rest: [1.2, 2.2], acts: ['reckon', 'palm', 'mark', 'levy'], poise: 190 },
   };
   var turns = 0;   // only so many of them attack at once; the others wait their turn, politely
   GB.Foe = function (kind, o) {

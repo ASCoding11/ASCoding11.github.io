@@ -29,7 +29,7 @@
     raf = requestAnimationFrame(frame); var t0 = performance.now(), real = Math.min(.1, (now - last) / 1000 || 0); last = now; if (document.hidden) return; H.real = real; H.fps = M.damp(H.fps, 1 / Math.max(.001, real), 2, real); GB.In.update(real); tick(real); H.ms = M.damp(H.ms, performance.now() - t0, 3, real);
   }
   function tick(real) {
-    var L = G.level, In = GB.In; if (In.take('pause')) GB.emit('pauseKey'); if (GB.Menu && GB.Menu.frame) GB.Menu.frame(real); if (!L || !G.running) { In.clearEdges(); return; }
+    var L = G.level, In = GB.In; if (In.take('pause')) GB.emit('pauseKey'); if (GB.Menu && GB.Menu.frame) GB.Menu.frame(real); if (GB.Touch) GB.Touch.update(); if (!L || !G.running) { In.clearEdges(); return; }
     // slow motion eases back by itself; a hitstop all but stops the world for a few frames
     var sc = 1; if (G.paused) sc = 0; else { if (G.slowT > 0) { G.slowT -= real; var u = M.sat(G.slowT / Math.min(.35, G.slowD)); sc = M.lerp(1, G.slowK, M.smooth(u)); } if (G.hit > 0) { G.hit -= real; sc *= .04; } } G.scale = sc;
     var dt = real * sc; if (!G.paused) { GB.Cam.turn(In.look); acc += dt; var n = 0; while (acc >= STEP && n++ < 8) { step(STEP); acc -= STEP; In.clearEdges(); } if (n > 8) acc = 0; }

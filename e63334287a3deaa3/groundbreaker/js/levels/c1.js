@@ -79,7 +79,7 @@
   // ------------------------------------------------------------------ 5: soup
   function* soup(P, l) {
     var t = GB.Map.terrace, g; P.frozen = true; yield* S.jump({ at: [t.x - 1.35, t.y, t.z, Math.PI / 2], atmos: 'gold', go: function () { S.begin(); g = S.person('marisol', { x: t.x + 1.35, y: t.y, z: t.z, yaw: -Math.PI / 2, who: 'mari', pose: 'sit' }); P.pose = 'sit'; P.face = Math.PI / 2; } });
-    A().music('home'); S.two(P, g, 1, 3.6); var pp = H().paper({ day: 'Evening edition', head: 'Groundbreaker!', sub: 'Girl in red saves crane man, ruins street, roof, other roof, billboard', body: 'City engineers have counted ' + Math.max(19, C.count + 11) + ' new holes. “She is very brave,” said a spokesman, “and we would like her to look down.”', t: 6 }); yield pp; yield* S.talk(['c1_ines22', 'c1_mari15', 1, 'c1_ines23', 'c1_mari16', 'c1_ines24', 'c1_mari17'], { ines: P, mari: g }, { n: 1, side: 1 });
+    A().music('home'); S.two(P, g, 1, 3.6); var pp = H().paper({ day: 'Evening edition', head: 'Groundbreaker!', sub: 'Girl in red saves crane man, ruins street, roof, other roof, billboard', body: GB.t('City engineers have counted {n} new holes. “She is very brave,” said a spokesman, “and we would like her to look down.”', { n: Math.max(19, C.count + 11) }), t: 6 }); yield pp; yield* S.talk(['c1_ines22', 'c1_mari15', 1, 'c1_ines23', 'c1_mari16', 'c1_ines24', 'c1_mari17'], { ines: P, mari: g }, { n: 1, side: 1 });
     Cam.cine = { pos: V(t.x - 6, t.y + 3.4, t.z + 9), at: V(t.x + 2, t.y - .2, t.z - 8), fov: 46, ease: 3 }; yield 2.6; yield GB.fade(1, 1.4); P.pose = null; P.face = null;
   }
   GB.Levels[1] = GB.chapter({
