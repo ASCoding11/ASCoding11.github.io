@@ -156,7 +156,7 @@
     // ---------------- HUD ----------------
     'New objective': 'Nuevo objetivo', 'Sneaking': 'En sigilo', 'Alert': 'Alerta', 'Searching': 'Te buscan', 'You lost them': 'Los perdiste', 'kn': 'nudos', 'km/h': 'km/h',
     'Takedown': 'Noquear', 'Get out': 'Bajar', 'Leave cover': 'Salir de la cobertura', 'Vault': 'Saltar por encima',
-    'No cover nearby': 'No hay dónde cubrirse', 'Counter': 'Contraataque', 'Get alongside a quay first': 'Primero acércate a un muelle', 'Flooded': 'Motor inundado', 'Hold a gun it fits first': 'Primero empuña un arma compatible',
+    'No cover nearby': 'No hay dónde cubrirse', 'Out of ammo': 'Sin munición', 'Counter': 'Contraataque', 'Get alongside a quay first': 'Primero acércate a un muelle', 'Flooded': 'Motor inundado', 'Hold a gun it fits first': 'Primero empuña un arma compatible',
     'Drive the {v}': 'Conducir: {v}', 'Take the {v}': 'Tomar: {v}', 'The {v} is finished': '{v}: fuera de servicio',
     'Picked up {w}': 'Recogiste: {w}', 'Dropped {w}': 'Soltaste: {w}', 'Pick up {w}': 'Recoger: {w}', 'Swap {a} for {b}': 'Cambiar {a} por {b}', 'Drop the {w}': 'Soltar: {w}', '{w} ready': 'Listo: {w}', '+ {w}': '+ {w}', '+ {w} ammo': '+ Munición: {w}', '{m} fitted to {w}': '{m}: montado en {w}',
     '+ Health': '+ Salud', '+ Armour': '+ Blindaje', '+ Ammo': '+ Munición',
