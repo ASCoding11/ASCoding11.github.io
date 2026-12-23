@@ -5,7 +5,16 @@
 - **Looks:** no pictures were copied or traced. There is hardly any openly licensed street photo of this quarter, so skins, window rhythms, balconies and colours are from memory of the
   buildings and from their age, use and size. No company's name or logo is used; only public buildings, churches and historic houses keep theirs.
 
+## Compared with aerial photos (National Agriculture Imagery Program, U.S. Department of Agriculture, public domain; flights of 2019, 2022 and 2023, looked at with `tools/photos/air.py`)
+
+- Every house in the table was looked for from every flight; where a taller neighbour stands in the way was worked out from the heights, and those points were left out. 300 of 476 show enough of a wall to measure
+  a colour. Each measured colour that differed was then judged by eye: about 150 houses got another brick, among them many this file used to call sure (330 E 39, 604 and 747 Second, 34 E 47, 368 Third, East Midtown Plaza).
+- Not changed: 25 or so houses from before 1946 whose photo shows only the plain side wall and not the front, and all that no flight shows (about 175). Those colours are still guesses.
+- The photos have about 0.6 pixels a metre here: good for colour and big stripes, NOT for counting windows or balconies. Those stay judged.
+
 ## How sure the looks are
+
+(This is about character and balconies; for colour the photos above come first.)
 
 - **From memory of the real one (material and character meant to be right, details simplified):** 655 and 630 Third, 214 E 42, 222 E 41, 235 and 250 E 40, 300 E 40, 330 E 39, 260/261/270/285 Madison,
   591 Third, 560 Third, 45, 64 and 77 Park, 630 First, 415 E 37, 155 E 34, 200 Madison, 10 Park, 604 Second, 400 E 35, 151 E 31, 200 E 32, the N.Y.U. hospital blocks, 516 and 520 First, 430 E 29,
