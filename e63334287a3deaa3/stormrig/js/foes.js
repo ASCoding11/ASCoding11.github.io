@@ -32,8 +32,11 @@
   E.cast = {}; E.friend = function (name, x, y, z, o) {
     KINDS[name] = KINDS[name] || { hp: 1e6, w: null, walk: 1.35, run: 4.3, acc: 0, range: 1, dmg: 0, mass: 1 }; var m = E.man(name, x, y, z, Object.assign({ brain: E.IDLE }, o)); G.foes.splice(G.foes.indexOf(m), 1); G.allies.push(m); m.team = 'ours'; m.friend = true; if (m.cone && !(o && o.lamp)) { F.drop(m.cone); F.drop(m.halo); m.cone = null; } E.cast[(o && o.say) || name] = m; return m;
   };
-  E.IDLE = function (m, dt) { if (m.script && m.script(m, dt)) return; if (m.watch) { var p = typeof m.watch === 'function' ? m.watch() : m.watch; if (!m.path) m.turnTo(p.x, p.z); m.aimYaw = M.clamp(M.wrap(Math.atan2(p.x - m.pos.x, p.z - m.pos.z) - m.yaw), -.9, .9); } };
-  SR.on('line', function (id, who) { for (var k in E.cast) { var m = E.cast[k]; if (m.gone || !m.alive || m.rag) continue; var on = k === who; if (on !== !!m.talking) { m.talking = on; m.a.setIdle(on ? (/^(morwenna|vane|tamsin)$/.test(m.kind) ? 'talkF' : Math.random() < .5 ? 'talk' : 'talk2') : m.idle || null, .3); } } }); SR.on('begin', function () { }); 
+  E.IDLE = function (m, dt) { if (m.script && m.script(m, dt)) return; var p = typeof m.watch === 'function' ? m.watch() : m.watch; if (p) { var at = p.pos || p; if (!m.path) m.turnTo(at.x, at.z); var w = m.a.toward(p); m.aimYaw = M.clamp(w[1], -.95, .95); m.aimP = M.clamp(w[0], -.5, .5); } m.a.attend = M.damp(m.a.attend || 0, m.watch && !m.path ? .7 : 0, 4, dt); };
+  SR.on('line', function (id, who) { for (var k in E.cast) { var m = E.cast[k]; if (m.gone || !m.alive || m.rag) continue; var on = k === who; if (on !== !!m.talking) { m.talking = on; m.a.setIdle(on ? (/^(morwenna|vane|tamsin)$/.test(m.kind) ? 'talkF' : Math.random() < .5 ? 'talk' : 'talk2') : m.idle || null, .3); } }
+    // Kit's hands talk too, in a scene, when they have nothing else to do
+    var P = G.player; if (P && P.actor && (P.gab || G.cine && who === 'kit' && !P.still && !P.carrying)) { P.gab = who === 'kit' && G.cine; P.actor.setIdle(P.gab ? id.charCodeAt(id.length - 1) & 1 ? 'talk' : 'talk2' : null, .35); }
+  }); SR.on('begin', function () { }); 
 
   // ------------------------------------------------------------------ walking
   MP.go = function (x, z, speed, near) { // a new way there (or the same one again, cheaply)

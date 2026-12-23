@@ -88,14 +88,15 @@
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
   // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
+  // Wet through (a.soak(k), k 0..1: out of the sea) cloth goes dark and shines, skin shines, hair does both; rain alone only puts a shine on things.
   function shade(m) {
-    m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
+    m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) }; m.userData.soak = { value: 0 };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uRim = SR.R.rimU; sh.uniforms.uFar = SR.R.farU; sh.uniforms.uFoe = SR.R.foeU; sh.uniforms.uTint = m.userData.tint; SR.R.light(sh);
+      sh.uniforms.uRim = SR.R.rimU; sh.uniforms.uFar = SR.R.farU; sh.uniforms.uFoe = SR.R.foeU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uSoak = m.userData.soak; sh.uniforms.uRainK = SR.R.rainU; SR.R.light(sh);
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
-      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform float uFar; uniform vec4 uFoe; varying vec4 vMat;\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', '#include <map_fragment>\n float inMouth = clamp(2.0 - abs(vMat.z * 4.0 - 2.0), 0.0, 1.0), eyeK = vMat.z * (1.0 - inMouth);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, eyeK);')
+      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform float uFar; uniform vec4 uFoe; uniform float uSoak; uniform float uRainK; varying vec4 vMat;\n' + sh.fragmentShader
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float inMouth = clamp(2.0 - abs(vMat.z * 4.0 - 2.0), 0.0, 1.0), eyeK = vMat.z * (1.0 - inMouth);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);\n float dry = max(inMouth, eyeK), soakK = uSoak * (1.0 - dry), wetK = max(soakK, uRainK * 0.42 * (1.0 - dry)); diffuseColor.rgb *= 1.0 - soakK * mix(0.52, 0.10, vMat.x);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(mix(roughnessFactor, mix(0.50, 0.37, vMat.x) + 0.10 * diffuseColor.g, wetK), 0.1, eyeK);')
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
           '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), cloth = (1.0 - vMat.x) * (1.0 - eyeK);',
@@ -110,7 +111,7 @@
           '  reflectedLight.indirectSpecular += vec3(1.5, 0.5, 0.08) * pow(1.0 - nv, 2.2) * uFoe.w * (1.0 - smoothstep(1.0, 1.35, distance(-vViewPosition, uFoe.xyz)));',
           // no sky is seen, or mirrored, from inside a mouth
           '  reflectedLight.indirectSpecular *= 1.0 - inMouth; reflectedLight.directSpecular *= 1.0 - 0.7 * inMouth; reflectedLight.indirectDiffuse *= 1.0 - 0.35 * inMouth; }'].join('\n'))
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, eyeK), vMat.y));');
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, eyeK), max(vMat.y, wetK * 0.35)));');
     };
     m.customProgramCacheKey = function () { return 'sr-person'; };
   }
@@ -118,10 +119,11 @@
   // of the skull, which must not flip on a card seen from behind. And they cast no shadow, because at a shadow map's
   // resolution each card drew a hard black patch on the next one and on the forehead (the head under them still does).
   function shadeHair(m) {
-    m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(SR.R.q && SR.R.q.msaa);
+    m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(SR.R.q && SR.R.q.msaa); m.userData.soak = { value: 0 };
     m.onBeforeCompile = function (sh) {
-      SR.R.light(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
+      sh.uniforms.uSoak = m.userData.soak; SR.R.light(sh); sh.fragmentShader = 'uniform float uSoak;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), vec3(0.42, 0.38, 0.36), uSoak);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.36, uSoak);').replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35 + 0.65 * uSoak; material.specularF90 = 0.12 + 0.5 * uSoak;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
     m.customProgramCacheKey = function () { return 'sr-hair'; };
   }
@@ -413,7 +415,7 @@
     if (this.bones.Head) {
       this.root.updateMatrixWorld(true);
       var hq0 = this.bones.Head.getWorldQuaternion(new T.Quaternion()), rq0 = this.root.getWorldQuaternion(new T.Quaternion());
-      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
+      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize(); this._headUp = new T.Vector3(0, 1, 0).applyQuaternion(hq0).normalize();
     }
     this.face = SR.Face && SR.Face.has(bones) ? new SR.Face(this) : null;   // (js/face.js)
     this._snap = true; this.update(0); this._snap = false;
@@ -480,7 +482,15 @@
     // hit FROM direction (world): bend away from it
     var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw);
     var lx = fx * c - fz * s, lz = fx * s + fz * c;
-    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1;
+    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1; if (this.face) this.face.jolt(.5 + .5 * k);
+  };
+  // whose eyes are meant: a man, the player (or their pos), a point, or a function giving one of these. false: nobody
+  C.headOf = function (t, out) {
+    var P = SR.G.player, a, b; if (typeof t === 'function') t = t(); if (!t) return false; a = P && (t === P || t === P.pos) ? P.actor : t.a && t.a.bones ? t.a : null; b = a && (a.bones.eye_l || a.bones.Head); if (b) b.getWorldPosition(out); else out.copy(t.pos || t); return out;
+  };
+  // how far up and round this body has to turn its head to look at that: [pitch, yaw], for setAim
+  var _tw = new T.Vector3(), _th = new T.Vector3(); AP.toward = function (t) {
+    if (!C.headOf(t, _tw) || !this.bones.Head) return [0, 0]; this.bones.Head.getWorldPosition(_th); _tw.sub(_th); var y = Math.atan2(_tw.x, _tw.z) - this.root.rotation.y; y = Math.atan2(Math.sin(y), Math.cos(y)); return [Math.max(-.7, Math.min(.7, Math.atan2(_tw.y - .06, Math.hypot(_tw.x, _tw.z)))), Math.max(-1.15, Math.min(1.15, y))];
   };
   // the ragdoll takes over: drop every layer
   AP.resetAnim = function () { this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
@@ -975,8 +985,8 @@
     }
     // the eyes on the aim: with a weapon up or the fists up the face turns to where the weapon points, wherever the chest
     // is turned; behind a rifle the neck comes forward and the cheek down onto the stock. At ease the clips' own looking
-    // about is left alone.
-    var hw = free * Math.max(aimNow, gd, we.blind) * (1 - this._strikeW * 0.5);
+    // about is left alone, unless there is somebody to attend to (a.attend, 0..1)
+    var hw = free * Math.max(aimNow, gd, we.blind, this.attend || 0) * (1 - this._strikeW * 0.5);
     if (lod < 2 && b.Head && this._headFwd && hw > 0.01) {
       if (we.shoulder > 0.01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.26 * we.shoulder));
       var ya = this.root.rotation.y + this.aimY, wp = this.aimP - 0.04;
@@ -984,6 +994,11 @@
       _q.setFromUnitVectors(_hv, _wv); var ang = 2 * Math.acos(M.clamp(Math.abs(_q.w), 0, 1)), lk = hw * (ang > 1.1 ? 1.1 / ang : 1);
       _rq.identity().slerp(_q, lk * 0.35); rotWorld(b.neck_01, _rq);
       b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _q.setFromUnitVectors(_hv, _wv); _rq.identity().slerp(_q, lk); rotWorld(b.Head, _rq);
+      // somebody listening or talking holds the head nearly level: of a clip's leaning to one side past eight degrees or so only a little is kept
+      if (this.attend > .05 && !(aimNow > .3) && this._headUp) {
+        b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _pv.copy(this._headUp).applyQuaternion(_pq); _wv.set(_hv.z, 0, -_hv.x).normalize(); var rl = Math.asin(M.clamp(_pv.dot(_wv), -1, 1)), over = Math.abs(rl) - 0.14;
+        if (over > 0) rotWorld(b.Head, _q.setFromAxisAngle(_hv, (rl < 0 ? -1 : 1) * over * 0.8 * hw));
+      }
       if (lod === 0 && we.shoulder > 0.01) { _wv.y = 0; rotWorld(b.Head, _q.setFromAxisAngle(_wv.normalize(), 0.17 * we.shoulder)); }
     }
     // every shot rocks the shoulders back
@@ -1485,6 +1500,8 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
+  // wet through or dry again: everybody with this body (nobody in the crowd scenes ever is)
+  AP.soak = function (k) { this.root.traverse(function (o) { var s = o.isMesh && o.material && o.material.userData.soak; if (s) s.value = k; }); return this; };
   AP.dispose = function () { var li = C.live.indexOf(this); if (li >= 0) C.live.splice(li, 1); if (this.root.parent) this.root.parent.remove(this.root); this.root.traverse(function (o) { if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); }); };   // the bones live in a texture of their own
 
   // a hand's own directions (in its bone's frame): along the fingers, across the knuckles to the index, out of the palm
@@ -1497,8 +1514,11 @@
 
   C.spawn = function (kind, opts) {
     opts = opts || {}; if (!TEMPLATES[kind]) throw new Error('no such person: ' + kind);
-    var a = new Actor(kind, opts);
+    var a = new Actor(kind, opts); a.soak(0);
     return a;
   };
+  // the turn of a hand whose fingers point along fd and whose palm faces pm (both in the world, for a.handAt's q)
+  var palms = {}, _hb = new T.Matrix4(), _hx = new T.Vector3(), _hy = new T.Vector3(), _hz = new T.Vector3(), _hq1 = new T.Quaternion(); function handTurn(out, f, p) { _hz.copy(f).normalize(); _hx.crossVectors(p, _hz).normalize(); _hy.crossVectors(_hx, _hz); return out.setFromRotationMatrix(_hb.makeBasis(_hz, _hy, _hx)); }
+  C.handQ = function (kind, side, fd, pm, out) { var g = palms[kind + side] || (palms[kind + side] = palmOf(kind, side)); handTurn(_hq1, g.fd, g.palm); return handTurn(out, fd, pm).multiply(_hq1.invert()); };
   C.KINDS = KINDS; C.BODIES = BODIES; C.Actor = Actor; C.palmOf = palmOf; C.setHandWorld = setHandWorld; C.setWorldQ = setWorldQ; C.ikPole = ikPole; C.MASK = MASK; C.mixUpper = mixUpper; C.gunQ = gunQ;
 })();

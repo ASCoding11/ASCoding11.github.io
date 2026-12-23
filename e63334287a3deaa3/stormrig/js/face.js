@@ -3,10 +3,11 @@
  * a.face and steps it last in the body's frame, close up only; further off a face rests.
  *   a.face.say(line id | null)      the mouth speaks that line (js/mouths.js has when each sound comes). The 'line' event does this
  *                                   for Kit, for whoever is in SR.Foes.cast, and for the nearest Wrecker when one of them shouts
- *   a.face.mood = 'worry'           null, worry, anger, smile, sad, pain, effort, awe, asleep, dead; a.face.k: how much of it (1)
+ *   a.face.mood = 'worry'           null, worry, anger, smile, sad, pain, effort, focus, awe, asleep, dead; a.face.k: how much of it (1).
+ *                                   Most lines bring their own while they last (SR.FEEL in js/lines.js), and a Wrecker's comes from the fight
  *   a.face.look = V3 | function | null     what the eyes are on (without it: whatever the man watches). They get there before the
  *                                   head does, stay on it while the head turns, and are never quite still
- *   a.face.jolt(k)                  a short wince
+ *   a.face.jolt(k)                  a short wince (a.flinch does it)
  * A mouth is where the sounds round this moment put it, each by how much it matters: lips have to meet for an m, but an l takes the
  * shape of its neighbours. It runs a little ahead of the sound, as mouths do.
  */
@@ -19,7 +20,7 @@
     s: [.09, .5, 0, 0, 0, .5, 1.4], l: [.24, .2, 0, 0, 0, .15, .6], k: [.34, .1, 0, 0, 0, .1, .5], r: [.24, 0, .5, 0, 0, .05, .9], _: [0, 0, 0, 0, 0, 0, .8] };
   //              brow: middle, ends; lids: upper, lower; corners: out, up; lips: pressed, upper up; jaw
   var MOOD = { worry: [.95, -.15, -.10, .10, 0, -.35, .1, 0, 0], anger: [-1, -.35, .16, .35, 0, -.35, .35, 0, 0], smile: [.1, .25, .05, .55, .75, .95, 0, .15, .03], sad: [.8, -.6, .26, .1, -.1, -.6, .1, 0, 0], pain: [-.75, -.7, .62, .8, .8, -.1, 0, .7, .16],
-    effort: [-.9, -.55, .3, .6, .6, -.15, .5, .3, .04], awe: [.6, .95, -.2, 0, 0, 0, 0, .05, .24], asleep: [0, 0, 1, 0, 0, 0, 0, 0, .05], dead: [0, 0, .74, 0, 0, -.2, 0, 0, .22] }, NONE = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    effort: [-.9, -.55, .3, .6, .6, -.15, .5, .3, .04], focus: [-.45, -.12, .1, .28, 0, -.06, .3, 0, 0], awe: [.6, .95, -.2, 0, 0, 0, 0, .05, .24], asleep: [0, 0, 1, 0, 0, 0, 0, 0, .05], dead: [0, 0, .74, 0, 0, -.2, 0, 0, .22] }, NONE = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 
   // a line's sounds: their shapes, when each starts, which are stressed. Read once per line
   var read = {}; function sounds(id) {
@@ -34,20 +35,25 @@
     this.bT = M.rnd(.4, 4); this.b = 0; this.bs = 0; this.gx = this.gy = this.wx = this.wy = this.dx = this.dy = 0; this.gT = 0; this.away = 0; this.brow = this.browW = 0; this.nod = this.nodW = 0; this.hurt = 0; this.rest = true;
   }
   var FP = Face.prototype; SR.Face = Face; Face.has = function (b) { return !!(b.jaw && b.lid_l); };
-  FP.say = function (id, time) { this.id = id && sounds(id) ? id : null; this.time = time || null; this.i = 0; };
+  FP.say = function (id, time) { this.id = id && sounds(id) ? id : null; this.time = time || null; this.i = 0; if (id) { this.said = SR.FEEL && SR.FEEL[id] || null; this.saidT = (this.id ? sounds(id).dur : 1.5) + .6; } };
+  // what shows on it: how the line is meant, or what the scene has asked for, or how the fight is going for him
+  FP.feel = function (dt) {
+    var a = this.a, m = a.man; this.kk = 1; if (a.dead || a.rag) return 'dead'; if (this.said) { if ((this.saidT -= dt) > 0) { this.kk = this.said[1]; return this.said[0]; } this.said = null; }
+    this.kk = this.k; if (this.mood || !m || m.friend) return this.mood; if (m.asleep || m.gm === 'nap') return 'asleep'; if (m.gm) { this.kk = m.gm === 'chase' ? .9 : .4; return m.gm === 'chase' ? 'anger' : m.gm === 'round' ? null : 'focus'; } this.kk = .85; return m.hp < m.hpMax * .35 ? 'worry' : 'anger';
+  };
   FP.jolt = function (k) { this.hurt = Math.max(this.hurt, k == null ? 1 : k); };
 
   // where the eyes should be, as angles in the head's own upright frame; false: nothing to look at, or it is behind
   FP.aim = function (dt) {
-    var a = this.a, t = this.look, man = a.man, P = SR.G.player; if (typeof t === 'function') t = t(); if (!t && man && man.watch && !man.asleep) t = typeof man.watch === 'function' ? man.watch() : man.watch; if (!t || a.dead) return false;
-    if (P && (t === P.pos || t === P) && P.actor && P.actor.bones.Head) P.actor.bones.Head.getWorldPosition(w).setY(w.y + .09); else if (t.a && t.a.bones && t.a.bones.Head) t.a.bones.Head.getWorldPosition(w).setY(w.y + .09); else w.set(t.x, t.y == null ? a.root.position.y + 1.62 : t.y - a.root.position.y < .5 && !this.look ? t.y + 1.62 : t.y, t.z);
+    var a = this.a, t = this.look, man = a.man, P = SR.G.player; if (typeof t === 'function') t = t(); if (!t && a.isPlayer && P && P.actor === a) t = P.watch; if (!t && man && man.watch && !man.asleep) t = typeof man.watch === 'function' ? man.watch() : man.watch; if (!t || a.dead) return false;
+    if (!SR.Chars.headOf(t, w)) return false; if (!this.look && w.y - a.root.position.y < .5) w.y += 1.62;                 // (a man told to watch a spot on the floor means whoever stands there)
     var el = this.by.eye_l; el.o.getWorldPosition(v); a.bones.Head.getWorldQuaternion(qh).multiply(el.q); w.sub(v).applyQuaternion(q.copy(qh).invert()); var y = Math.atan2(w.x, w.z), p = Math.atan2(w.y, Math.hypot(w.x, w.z)); if (Math.abs(y) > 1.15) return false; this.wx = M.clamp(y, -.6, .6); this.wy = M.clamp(p, -.45, .36); return true;
   };
 
   FP.still = function () { if (this.rest) return; this.rest = true; this.j.forEach(function (j) { j.o.position.copy(j.p); j.o.quaternion.copy(j.q); }); };
   FP.step = function (dt, lod) {
     if (lod > 0) { this.still(); return; } this.rest = false; dt = Math.min(dt, .1);
-    var a = this.a, by = this.by, s = this.s, i, k, n, tgt, talk = this.id && sounds(this.id), t = 0, m = this.m, mood = MOOD[a.dead || a.rag ? 'dead' : this.mood] || NONE, now = this.now, kk = a.dead || a.rag ? 1 : this.k, asleep = mood === MOOD.asleep || mood === MOOD.dead;
+    var a = this.a, by = this.by, s = this.s, i, k, n, tgt, talk = this.id && sounds(this.id), t = 0, m = this.m, mood = MOOD[this.feel(dt)] || NONE, now = this.now, kk = this.kk, asleep = mood === MOOD.asleep || mood === MOOD.dead;
     // ---- the mouth
     for (i = 0; i < 6; i++) m[i] *= Math.exp(-dt * 18);
     if (talk) {

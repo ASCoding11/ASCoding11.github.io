@@ -51,7 +51,7 @@
           ' vec3 tn = vTint.rgb * vTint.rgb * 4.0; tx *= tn; float grime = clamp( ( 1.0 - wAO ) * 1.1 + ( nz.r - 0.5 ) * 0.7, 0.0, 1.0 ); tx *= mix( vec3( 1.0 ), vec3( 0.50, 0.45, 0.40 ), grime * 0.75 ); tx *= 0.82 + 0.36 * nz2.g;',
           ' float wet = clamp( max( vMat.y / 255.0, uWetW * smoothstep( -0.4, 0.6, vNw.y ) ), 0.0, 1.0 ), pud = wet * smoothstep( 0.55, 0.75, nz.g + 0.14 * wet ) * smoothstep( 0.9, 0.99, vNw.y ); tx *= mix( 1.0, 0.52, wet * ( 0.6 + 0.4 * nz2.r ) );',
           ' diffuseColor.rgb = tx;'].join('\n'))
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( nr.b * mix( 1.0, 0.45, wet ), 0.06, 1.0 ); roughnessFactor = mix( roughnessFactor, 0.07, pud );')
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( nr.b * mix( 1.0, 0.45, wet ), 0.06, 1.0 ); roughnessFactor = mix( sqrt( min( 1.0, roughnessFactor * roughnessFactor + 0.24 * clamp( length( fwidth( vTile ) ) * 14.0, 0.0, 1.0 ) ) ), 0.07, pud );'   /* stones too small to be seen one by one still scatter the light: no sheet of sun on far wet paving */)
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = lay > 15.5 && lay < 18.5 ? 0.35 * ( 1.0 - grime ) : 0.0;')
         .replace('#include <normal_fragment_maps>', 'normal = bumped( normal, - vViewPosition, vTile, ( nr.rg * 2.0 - 1.0 ) * ( 1.0 - pud ) * 1.1 );')
         .replace('#include <emissivemap_fragment>', 'float gl = vMat.z / 255.0; totalEmissiveRadiance += tn * gl * gl * 9.0 * uGlowK;')

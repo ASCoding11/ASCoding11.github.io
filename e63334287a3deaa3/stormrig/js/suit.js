@@ -37,6 +37,7 @@
     var tpl = SR.Chars.template(actor.body), rest = this.rest = {}, b = {}; tpl.updateMatrixWorld(true); tpl.traverse(function (o) { if (o.isBone) b[o.name] = o; }); for (var n in b) rest[n] = new M4().copy(b[n].matrixWorld).invert();
     this.jm = {}; this.stamp = 0; this.want = {}; this.s = {}; var sp = SPR[name]; for (var k in sp) { this.want[k] = 0; this.s[k] = { x: 0, v: 0 }; } this.t = Math.random() * 9; this.lodN = 0; this.shake = 0;
     var me = this; this.joints = function (j, d) { return me.joint(j, d); }; actor.sole = this.lift; actor.after = function (dt) { me.update(dt); }; actor.onLod = function (l) { me.lod(Math.min(l, 1)); };
+    if (name === 'kittiwake') { b = this.rig.by; b.cheek_l.def.slide = [.020, -.004, -.076]; b.cheek_r.def.slide = [-.020, -.004, -.076]; b.chin.def.slide = [0, -.031, -.034]; }
     this.lens = new T.Vector3(); this.chestF = new T.Vector3(); this.fist = { l: new T.Vector3(), r: new T.Vector3() }; this.jet = { l: new T.Vector3(), r: new T.Vector3(), bl: new T.Vector3(), br: new T.Vector3() }; this.jetD = { l: new T.Vector3(), r: new T.Vector3(), bl: new T.Vector3(), br: new T.Vector3() };
   }
   var SP = Suit.prototype, _inv = new M4(), _a = new T.Vector3(), _b = new T.Vector3(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _p1 = new T.Vector3(), _p2 = new T.Vector3(), _m = new M4(), _mk = new M4(), _s1 = new T.Vector3(1, 1, 1), _sc = new T.Vector3();
@@ -72,7 +73,8 @@
       set(by, 'flapin' + e, .62 * s.flap.x); set(by, 'flapout' + e, .62 * s.flap.x);
       for (var f = 0; f < 3; f++) set(by, FEATHERS[f] + e, 0);
     }
-    set(by, 'brow', -1.05 * s.visor.x); set(by, 'cheek_l', .35 * s.visor.x); set(by, 'cheek_r', .35 * s.visor.x); set(by, 'chin', .5 * s.visor.x);
+    // the helmet opens: the brow and its glass go up, the cheeks swing out and run back along the jaw till the whole face is free from the side too
+    v = s.visor.x; set(by, 'brow', -1.05 * v); set(by, 'cheek_l', .30 * v); set(by, 'cheek_r', .30 * v); set(by, 'chin', .36 * v); by.cheek_l.slide = by.cheek_r.slide = by.chin.slide = v;
   };
   SP.kettle = function (by, s, dt) {
     var t = this.t, c = Math.sin(t * (9 + 8 * (this.heat || 0))) * (.012 + .02 * (this.heat || 0)); this.ram = this.ram || { x: 0, v: 0 }; if (dt > 0) M.spring(this.ram, this.ramTo || 0, 38, .55, Math.min(dt, 1 / 30));

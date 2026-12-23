@@ -78,6 +78,20 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   sound's own clock. **After any change to a line and its recording run `tools/audio/mouths.py`.** Between lines they blink, and their eyes jump, hold and
   glance away. A scene says what is felt and who is looked at: `a.face.mood` (worry, anger, smile, sad, pain, effort, awe, asleep; `a.face.k` how much),
   `a.face.look` (a point, a function or `null`: whom `m.watch` names), `a.face.jolt(k)` for a wince. Only within twelve metres of the camera.
+* **Which line is said how** is in `SR.FEEL` (lines.js): a mood and its strength for every line that has one, so a scene only names moods between lines.
+* **People look at each other's eyes.** `m.watch` and `P.watch` take a person, the player, a point or a function giving one of these; a person means the eyes,
+  a bare position means exactly that place (give it `kit.pos` and everybody studies Kit's boots). Head, neck and eyes turn together, within what a neck can do.
+* **Films of people are made with three helpers** (`Lv.tools`, mine.js), so nobody has to be framed by hand: `face(m, {to, side, d, fov})` is the speaker from in
+  front, a little to one side of whoever they look at, coming slowly nearer; it goes to the other side or closer when a wall is in the way, and with `ride` it takes
+  part in most of a boat's or a hover's up and down. `over(a, b)` looks over a's shoulder at b. `pair(a, b)` has both from the side. Keep one side of the line
+  between two people through a whole conversation (`side` + for one means − for the other). The speaker's face is in the picture while they speak: `tests` cannot
+  see that, so after changing a scene take a picture in the middle of every line and look at them all.
+* **A scene's camera never goes under water** (cam.js): on a low shot it rides up over a passing wave. On a boat, place people by its real deck: the lifeboat's
+  raised foredeck is at 2.1 m, its bow at 1.5 m, its side decks at 1.1 m.
+* **Kit's body in scenes** has poses of its own: `P.pose = 'ease'` (standing easy, feet apart), `'fall'` and `'jolt'`; `P.back` with `P.adrift` lays the body on its back in the
+  air; `P.reach = {l, r: {p, w, fd, pm}}` puts a hand somewhere, fingers along `fd`, palm facing `pm` (`SR.Chars.handQ`); `P.tuck` folds the wings away and dims the lamp for
+  somebody held in front of it. Whatever a scene sets beside `P.watch`, `P.gab` and `'ease'` it also has to put back.
+* **Out of the sea people are wet**: `a.soak(0..1)` darkens cloth and hair and makes them and the skin shine; rain only adds the shine by itself.
 * A rig is one skinned mesh whose "bones" are its **plates** (`SR.Rig`): every plate follows a body joint, and can be moved by
   itself (suit-up, shutters, vanes, forks, pods, damage) without another draw call.
 * Quality: `low`, `medium`, `high` (`SR.QUALITY`); `../autores.js` handles slow frames on top.
