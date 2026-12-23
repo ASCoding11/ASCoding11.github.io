@@ -397,6 +397,7 @@
       C.lift = M.damp(C.lift || 0, lf, 5, dt); want.y += C.lift;
       want.y -= C.dip;
       pushOut(want, CAM_R * 0.9);
+      var low = RP.Rooms && RP.Rooms.low ? RP.Rooms.low(p.pos, want) : 0; if (low && want.y > low) want.y = low;   // (in a workshop: below its beams and the raised shutter)
       // round a corner the way out over the shoulder and back can be clear while the straight line to his head isn't:
       // nothing solid may ever stand between the two
       _to.subVectors(want, cur); L = _to.length();

@@ -67,7 +67,7 @@
     shell: function (k) {
       k.at(896.3, 5949.6, -0.1304); k.flood = ['#fff0d6', 0.7, 0.4, 0, 20]; k.prism([-13.6, -54, 13.6, -54, 13.6, -6, -13.6, -6], 0, 14.6, 'fedSide', { sides: [1, 2, 3], fl: 1, b: 3, e: 1.2 }); k.box(0, -27.5, 29, 56, 0, 3.2, 'marble', { plain: true });
       k.beam(-14.4, 14.4, -0.4, 53.4, 14.2, 2.6, 'marbleP'); k.at(896.3, 5949.6, -0.1304 - PI / 2); k.gable(-54, -0.8, -14.6, 14.6, 16.8, 20.4, 'slate', null, 0.2); k.at(896.3, 5949.6, -0.1304); k.pediment(0, 16.8, -0.8, 29.2, 3.6, 0.7, 'marbleP');
-      k.far(true); for (var i = -4; i < 4; i++) k.box((i + 0.5) * 3.74, -2, 1.5, 1.5, 3.2, 14.2, 'marbleP', { plain: true }); k.far(false); k.steps(0, 0.4, 27, 3.2, 18, 'granite', 0.34); k.flood = null; k.solid(896.3 + 3.8, 5949.6 - 29, 14.5, 25, 0, 17, -0.1304);
+      k.far(true); for (var i = -4; i < 4; i++) k.box((i + 0.5) * 3.74, -2, 1.5, 1.5, 3.2, 14.2, 'marbleP', { plain: true }); k.far(false); k.steps(0, 0.4, 27, 3.2, 18, 'granite', 0.34); k.flood = null; k.solid(896.3 + 3.8, 5949.6 - 29, 14.5, 25, 0, 17, -0.1304); k.solid2(0, -2, 14.5, 2.5, 0, 3.2); for (i = 0; i < 18; i++) k.solid2(0, 0.4 + 0.34 * (i + 0.5), 13.5, 0.17, 0, 3.2 * (18 - i) / 18); k.solid2(0, 3.4, 1.2, 1.2, 0, 3.6); for (i = -4; i < 4; i++) k.solid2((i + 0.5) * 3.74, -2, 0.8, 0.8, 0, 14);   // (the porch and the steps: people walk up them)
     },
     detail: function (k) {
       k.at(896.3, 5949.6, -0.1304); k.flood = ['#fff0d6', 0.7, 0.4, 0, 20]; for (var i = -4; i < 4; i++) { var x = (i + 0.5) * 3.74; k.lathe(x, -2, [[0.92, 3.2], [0.88, 7], [0.72, 13.2]], 16, 'marbleF', { ru: 0.92, win: 20 }); k.lathe(x, -2, [[0.72, 13.2], [1.05, 13.7], [1.05, 13.75]], 16, 'marbleP'); k.box(x, -2, 2.1, 2.1, 13.75, 14.2, 'marbleP', { under: true }); }

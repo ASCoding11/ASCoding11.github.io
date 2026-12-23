@@ -15,7 +15,7 @@ if (window.BackRoomLang && BackRoomLang.add) BackRoomLang.add({
   'Wedding off. Bride said to be opening a bakery': 'Se cancela la boda. Dicen que la novia abre una pastelería',
   'Bastion van missing. Bastion "would rather not say"': 'Falta una camioneta de Bastion. Bastion "prefiere no comentar"',
   'Golden gull leaves auction early. Nobody saw it fly': 'La gaviota dorada deja la subasta temprano. Nadie la vio volar',
-  'Taxi, rubbish truck and armoured van all gone in one day': 'Un taxi, un camión de basura y un blindado, robados el mismo día',
+  'Taxi, rubbish truck and armored van all gone in one day': 'Un taxi, un camión de basura y un blindado, robados el mismo día',
   'Accountant resigns through third-floor window. By chair': 'Un contador renuncia por la ventana del tercer piso. Con una silla',
   'Police station missing one notebook and one police car': 'A una comisaría le faltan un cuaderno y una patrulla',
   'The wedding ring robbery: happy couple sought on 47th Street': 'El robo de los anillos: buscan a una feliz pareja en la calle 47',

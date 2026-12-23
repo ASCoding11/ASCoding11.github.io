@@ -34,6 +34,9 @@
   };
   // a flight of steps coming down toward +z from height y at z0; w wide
   K.steps = function (x, z0, w, y, n, s, run) { run = run || 0.34; for (var i = 0; i < n; i++) this.box(x, z0 + run * (i + 0.5), w, run, 0, y * (n - i) / n, s, { plain: true, top: s }); return this; };
+  // something solid, placed like a box (where k.at() stands); climb: steps you can walk up
+  K.hard = function (x, z, w, d, y0, y1) { var m = this.m || [0, 0, 1, 0, 0]; return this.solid(m[0] + x * m[2] + z * m[3], m[1] - x * m[3] + z * m[2], w / 2, d / 2, m[4] + y0, m[4] + y1, Math.atan2(m[3], m[2])); };
+  K.climb = function (x, z0, w, y, n, s, run) { run = run || 0.34; this.steps(x, z0, w, y, n, s, run); for (var i = 0; i < n; i++) this.hard(x, z0 + run * (i + 1) / 2, w, run * (i + 1), i ? y * (n - i - 1) / n : 0, y * (n - i) / n); return this; };
   // columns at the given x along the line z
   K.row = function (xs, z, r, y0, y1, s, o) { var self = this; xs.forEach(function (x) { self.column(x, z, r, y0, y1, s, o); }); return this; };
   // an entablature over them: from x0 to x1, front at z, d deep, h high

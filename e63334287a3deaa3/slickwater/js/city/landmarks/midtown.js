@@ -111,11 +111,11 @@
       k.box(0, -3.4, 29.4, 6.8, 21, 24.6, 'marbleP', { plain: true }); k.cornice([-14.7, -6.5, 14.7, -6.5, 14.7, 0, -14.7, 0], 17.2, [[0, 0], [0.9, 0.3], [1.9, 0.9], [2.1, 1.7], [0.6, 1.9], [0.6, 5.4], [0.9, 5.7], [0.9, 6.3], [0, 6.6]], 'marbleP');
       k.far(true); [-14, -11, -3.9, -1.0 + 5, 11, 14].forEach(function (x) { k.box(x, 0.9, 1.3, 1.4, 2.2, 17.2, 'marbleP', { plain: true }); }); k.far(false);
       [-52.4, 52.4].forEach(function (x) { k.at(538.6, 320.9 - x, PI / 2); k.box(0, 0.6, 12.6, 1.2, 0, 18.6, 'lib', { e: 4.4, top: null }); k.pediment(0, 21.6, 1.2, 13, 2.8, 0.6, 'marbleP'); }); k.at(); k.flood = null;
-      k.solid(498, 321.1, 40.6, 59, 0, 21); k.solid(541, 321, 3.5, 14.7, 0, 24);
+      k.solid(498, 321.1, 40.6, 59, 0, 21); k.solid(541.3, 321, 3.7, 14.7, 0, 24);
     },
     detail: [function (k) {
       k.at(545, 320.9, PI / 2); k.flood = ['#ffe9c8', 0.8, 0.3, 1, 24]; [[-13.6, -10.3], [-4.1, -1.0 + 0], [4.1, 1.0 + 0], [13.6, 10.3]].forEach(function (p, i) { if (i === 1 || i === 2) p = [i === 1 ? -3.9 : 3.9]; k.row(p, 1.5, 0.72, 2.9, 17.2, 'marbleP', { order: 1, fluted: 'marbleF', n: 14 }); }); [-13.6, -10.3, -3.9, 3.9, 10.3, 13.6].forEach(function (x) { k.box(x, 1.5, 2.1, 2.1, 1.6, 2.9, 'marbleP'); });
-      k.flood = null; k.steps(0, 2.6, 27, 1.7, 10, 'marbleP', 0.36); k.box(0, 1.3, 31, 2.7, 0, 1.7, 'marbleP');
+      k.flood = null; k.climb(0, 2.6, 27, 1.7, 10, 'marbleP', 0.36); k.box(0, 1.3, 31, 2.7, 0, 1.7, 'marbleP'); k.hard(0, 1.3, 31, 2.7, 0, 1.7);
       // the two lions
       [-15.8, 15.8].forEach(function (x) { k.box(x, 6.4, 2.5, 6.4, 0, 0.5, 'granite', { plain: true }); k.box(x, 6.4, 2.1, 5.8, 0.5, 2.3, 'marbleP', { plain: true }); k.cornice([x - 1.05, 3.5, x + 1.05, 3.5, x + 1.05, 9.3, x - 1.05, 9.3], 2.0, [[0, 0], [0.2, 0.12], [0.2, 0.32], [0, 0.32]], 'marbleP'); k.lion(x, 2.3, 6.4, 4.4, 'marbleP'); });
     }, function (k) {
@@ -135,7 +135,7 @@
   S('libDoor', { kind: 1, bay: 2.2, fh: 4.4, w: 2.0, h: 4.2, sill: 0.1, n: 1, px: 2, py: 2, fr: 0.1, dep: 0.1, wall: '#5a4a2e', mu: '#6b5732', sp: '#3a3024', tex: 'stucco', metal: 0.5, rough: 0.45, lit: 3, bl: 0, e: 0 });
 
   // ------------------------------------------------------------------ St Patrick's Cathedral (1879), spires 100 m
-  S('gothic', { kind: 5, bay: 7.4, fh: 14, w: 3.4, h: 11, sill: 2.4, n: 1, dep: 0.7, px: 3, py: 5, fr: 0.12, tex: 'stucco', wall: '#cfcbc0', mu: '#b9b4a8', jw: 1.2, jh: 0.5, rough: 0.7, grit: 0.85, bl: 0, e: 1.2, lit: 2.5, gl: '#b8b0e8' }); S('gothicP', { kind: 0 }, 'gothic'); S('gothicS', { jw: 0, jh: 0 }, 'gothicP');
+  S('gothic', { kind: 5, bay: 7.4, fh: 14, w: 3.4, h: 11, sill: 2.4, n: 1, dep: 0.7, px: 3, py: 5, fr: 0.12, tex: 'stucco', wall: '#b9b5aa', mu: '#c4c0b4', jw: 1.2, jh: 0.5, rough: 0.7, grit: 0.85, bl: 0, e: 1.2, lit: 2.5, gl: '#b8b0e8' }); S('gothicP', { kind: 0 }, 'gothic'); S('gothicS', { jw: 0, jh: 0, wall: '#cbc7bc' }, 'gothicP'); S('gothicD', { jw: 0, jh: 0, wall: '#6f6c66' }, 'gothicP');
   S('gothicT', { bay: 4.6, fh: 16, w: 2.2, h: 13, sill: 1.6, px: 2, py: 6, e: 1.3 }, 'gothic');
   function pinnacle(k, x, z, y, r, h) { k.box(x, z, r * 2, r * 2, y - h * 0.35, y, 'gothicS'); k.lathe(x, z, [[r * 1.45, y], [r * 0.18, y + h * 0.9], [r * 0.4, y + h * 0.93], [0, y + h]], 4, 'gothicS', { flat: true, turn: PI / 4 }); }
   L.add('stPatricks', {
@@ -149,7 +149,7 @@
       k.prism([95, -18.6, 101.6, -10, 101.6, 10, 95, 18.6], 0, 14.5, 'gothicT', { fl: 1 }); k.cap([95, -18.6, 101.6, -10, 101.6, 10, 95, 18.6], 14.5, 'slate'); k.lathe(101.6, 0, [[8.6, 14.5], [8.6, 25], [0, 34]], 8, 'gothicP', { flat: true }); k.prism([101.6, -5, 114, -5, 117, -2, 117, 2, 114, 5, 101.6, 5], 0, 11, 'gothicT', { fl: 1 }); k.gable(101.6, 115, -5, 5, 11, 17.5, 'slate', 'gothicP');
       for (i = 0; i < 12; i++) { var x = 14 + i * 7.4; if (x > 40 && x < 76) continue; for (q = -1; q < 2; q += 2) { k.box(x, q * 19.2, 1.1, 1.6, 0, 15.5, 'gothicP'); pinnacle(k, x, q * 19, 17, 0.5, 4.6); } }
       // the west front: gable, rose, and the twin towers with their open spires
-      k.at(605.4, -444.7, -PI / 2); k.face(-7.6, 0.3, 7.6, 0.3, 0, [0, 0, 15.2, 0, 15.2, 25, 7.6, 36, 0, 25], [round(7.6, 20, 4.3, 20), k.arch(7.6, 0.6, 5.2, 7.4, 10, 4.4)], 'gothicP', { deep: 1.3, fill: 'stained', noFoot: true });
+      k.at(605.4, -444.7, -PI / 2); k.face(-7.6, 0.3, 7.6, 0.3, 0, [0, 0, 15.2, 0, 15.2, 25, 7.6, 36, 0, 25], [round(7.6, 20, 4.3, 20), k.arch(7.6, 0.6, 5.2, 6, 10, 4)], 'gothicP', { deep: 1.3, fill: 'stained', noFoot: true });
       for (q = -1; q < 2; q += 2) {
         var cx = q * 12.9, cz = -5.2; k.prism([cx - 5.2, cz - 5.2, cx + 5.2, cz - 5.2, cx + 5.2, cz + 5.2, cx - 5.2, cz + 5.2], 0, 14.5, 'gothicP'); k.prism([cx - 5.0, cz - 5, cx + 5, cz - 5, cx + 5, cz + 5, cx - 5, cz + 5], 14.5, 32, 'gothicT', { fl: 1, e: 1.6 }); k.prism([cx - 4.8, cz - 4.8, cx + 4.8, cz - 4.8, cx + 4.8, cz + 4.8, cx - 4.8, cz + 4.8], 32, 47, 'gothicT', { fl: 1, e: 2 });
         k.cap([cx - 5, cz - 5, cx + 5, cz - 5, cx + 5, cz + 5, cx - 5, cz + 5], 47, 'gothicS'); [14.5, 32, 46.4].forEach(function (y) { k.cornice([cx - 5, cz - 5, cx + 5, cz - 5, cx + 5, cz + 5, cx - 5, cz + 5], y - 0.5, [[0, 0], [0.4, 0.3], [0.4, 0.8], [0, 1]], 'gothicS'); });
@@ -157,14 +157,50 @@
         for (i = 0; i < 4; i++) { var a = PI / 4 + i * PI / 2; pinnacle(k, cx + Math.sin(a) * 6.1, cz + Math.cos(a) * 6.1, 49, 0.75, 11); pinnacle(k, cx + Math.sin(a) * 7.1, cz + Math.cos(a) * 7.1, 33, 0.7, 6); }
         for (i = 0; i < 8; i++) { a = i * PI / 4; k.at(605.4, -444.7, -PI / 2); var gx = cx + Math.sin(a) * 4.45, gz = cz + Math.cos(a) * 4.45, t = [Math.cos(a), -Math.sin(a)]; k.poly([[gx - t[0] * 1.7, 57, gz - t[1] * 1.7], [gx + t[0] * 1.7, 57, gz + t[1] * 1.7], [gx, 62.5, gz]], 'gothicS', { n: [Math.sin(a), 0, Math.cos(a)] }); }
       }
+      // buttresses in steps with pinnacles, at the towers' corners and beside the middle door, and the steep gable over it
+      [-7.5, 7.5, -18.1, 18.1].forEach(function (u) { k.box(u, 1.1, 1.7, 2.2, 0, 12.6, 'gothicP'); k.box(u, 0.8, 1.45, 1.6, 12.6, 23.4, 'gothicP'); k.box(u, 0.5, 1.2, 1, 23.4, 32, 'gothicP'); pinnacle(k, u, 1.5, 14.2, 0.5, 4.6); pinnacle(k, u, 1.0, 25, 0.45, 5); });
+      [-18.6, 18.6].forEach(function (u) { [-1.2, -9.4].forEach(function (z) { k.box(u, z, 2, 1.6, 0, 14, 'gothicP'); k.box(u - Math.sign(u) * 0.3, z, 1.4, 1.4, 14, 26, 'gothicP'); pinnacle(k, u, z, 15.6, 0.5, 5); }); });
       k.at(); k.flood = null; k.solid(653, -444.7, 48, 18.8, 0, 25); k.solid(664, -445, 15.5, 23, 0, 25); k.solid(712, -445, 11, 5.5, 0, 17);
     },
-    detail: function (k) {
-      k.at(605.4, -444.7, -PI / 2); k.steps(0, 0.5, 34, 1.2, 7, 'granite', 0.36); var q, i;
-      for (q = -1; q < 2; q++) { var x = q * 12.9, w = q ? 3.6 : 5.6, h = q ? 5 : 7.4, y0 = q ? 0.02 : 0.32; for (i = 0; i < 3; i++) { var r = 0.55 * i, O = k.arch(w / 2 + r + 1, 1.2, w + r * 2, h, 10, w * 0.8 + r).slice(4), pts = []; for (var j = 0; j < O.length; j += 2) pts.push([x + O[j] - (w / 2 + r + 1), O[j + 1], y0 + 0.45 - i * 0.02 + i * 0.28]); pts.unshift([x + w / 2 + r, 1.2, pts[0][2]]); pts.push([x - w / 2 - r, 1.2, pts[0][2]]); k.tube(pts, 0.24, 6, 'gothicS'); } k.pediment(x, h + w * 0.42 + (q ? 0.6 : 0.2), y0 + 0.7, w + 4.2, q ? 4.6 : 4.4, 0.35, 'gothicS'); if (!q) { k.box(0, -0.75, 5.2, 0.5, 1.2, 5.6, 'gothDoor'); k.box(0, -0.5, 0.3, 0.3, 1.2, 5.6, 'gothicS'); k.box(0, -0.6, 5.2, 0.6, 5.6, 6.1, 'gothicS'); } if (q) { k.quad([x - w / 2, 1.2, 0.06], [x + w / 2, 1.2, 0.06], [x + w / 2, 5.4, 0.06], [x - w / 2, 5.4, 0.06], 'gothDoor'); } }
-      [-7.4, 7.4, -18.2, 18.2].forEach(function (u) { k.box(u, 0.8, 1.3, 1.6, 0, 24, 'gothicP'); pinnacle(k, u, 0.8, 26, 0.65, 7); });
-    }
+    detail: [function (k) {   // the portals: a steep gable on each with leaves up its edges, moulding within moulding, bronze doors with saints
+      k.at(605.4, -444.7, -PI / 2); k.climb(0, 2.2, 38, 1.2, 7, 'granite', 0.36); k.box(0, 1.1, 38, 2.2, 0, 1.2, 'granite', { plain: true }); k.hard(0, 1.1, 38, 2.2, 0, 1.2); var q, i, j;
+      for (q = -1; q < 2; q++) {
+        var x = q * 12.9, w = q ? 3.6 : 5.6, h = q ? 4.2 : 6, up = q ? 2.9 : 4, hw = w / 2 + 1.35, W = hw + (q ? 0.9 : 1.2), top = q ? 13.8 : 16.8, foot = q ? 6 : 7.4, A = pointed(w + 2.7, h, up + 1.1, 7), O = [W, 0, W, foot, 0, top, -W, foot, -W, 0].concat(A);
+        k.face(x, 0, x + 1, 0, 1.2, O.map(function (v, n) { return n % 2 ? Math.max(0, v - 1.2) : v; }), [], 'gothicP', { off: 1.25, deep: 0, noFoot: true });
+        for (i = 0; i < 3; i++) { var r = 0.42 * i, P = pointed(w + r * 2 + 0.3, h, up + r, 5), pts = []; for (j = 0; j < P.length; j += 2) pts.push([x + P[j], Math.max(1.2, P[j + 1]), 0.3 + i * 0.34]); k.tube(pts, 0.17, 5, 'gothicS'); }
+        [-1, 1].forEach(function (s) { k.tube([[x + s * W, foot, 1.3], [x, top, 1.3]], 0.2, 4, 'gothicS'); crockets(k, [x + s * W, foot, 1.3], [x, top, 1.3], q ? 7 : 10, 0.24); k.box(x + s * (W - 0.25), 0.8, 0.7, 1.3, 1.2, foot, 'gothicS'); pinnacle(k, x + s * (W + 0.05), 1.2, foot + 0.6, 0.3, 3.2); });
+        cross(k, x, top, 1.3, q ? 1.1 : 1.5); trefoil(k, x, top - (q ? 2.9 : 3.3), 1.32, q ? 0.62 : 0.72);
+        k.quad([x - w / 2, 1.2, 0.08], [x + w / 2, 1.2, 0.08], [x + w / 2, q ? 5.2 : 6, 0.08], [x - w / 2, q ? 5.2 : 6, 0.08], 'gothDoor'); k.box(x, 0.18, w + 0.2, 0.36, q ? 5.2 : 6, q ? 5.7 : 6.6, 'gothicS', { plain: true, under: true }); k.box(x, 0.16, 0.12, 0.12, 1.2, q ? 5.2 : 6, 'gothBronze', { plain: true });
+        for (i = 0; i < (q ? 2 : 4); i++) for (j = 0; j < (q ? 2 : 3); j++) { var dx = x + (i - (q ? 0.5 : 1.5)) * w / (q ? 2 : 4), y = 1.5 + j * (q ? 1.85 : 1.5); k.box(dx, 0.14, w / (q ? 2 : 4) - 0.3, 0.08, y - 0.1, y, 'gothBronze', { plain: true }); if (!q) k.lathe(dx, 0.16, [[0.17, y], [0.11, y + 0.62], [0.18, y + 0.92], [0.05, y + 1.0], [0.1, y + 1.1], [0, y + 1.22]], 6, 'gothBronze', { sq: 0.6 }); }
+      }
+      // the gallery: a saint in each niche, between the doors and the rose
+      [-6.2, -4.9, -3.6, 3.6, 4.9, 6.2].forEach(function (u) { lancet(k, u, 13.1, 1.05, 2.5, 0.42, 0.09, 'gothicD'); k.lathe(u, 0.62, [[0.26, 13.2], [0.2, 14.2], [0.26, 14.6], [0.1, 14.8], [0.14, 14.98], [0, 15.12]], 6, 'gothicS'); }); k.box(0, 0.5, 14, 0.5, 12.7, 13, 'gothicS', { plain: true, under: true });
+    }, function (k) {   // the rose, the great gable, the towers' windows and the leaves up the spires
+      k.at(605.4, -444.7, -PI / 2); var i, j, q, a, P = [], Q = [], z = -0.25;
+      for (i = 0; i <= 24; i++) { a = i / 24 * PI * 2; P.push([Math.cos(a) * 4.15, 20 + Math.sin(a) * 4.15, z + 0.3]); } k.tube(P, 0.24, 5, 'gothicS'); for (i = 0; i <= 10; i++) { a = i / 10 * PI * 2; Q.push([Math.cos(a) * 0.85, 20 + Math.sin(a) * 0.85, z]); } k.tube(Q, 0.13, 4, 'gothicS');
+      for (i = 0; i < 12; i++) { a = i / 12 * PI * 2; k.tube([[Math.cos(a) * 0.85, 20 + Math.sin(a) * 0.85, z], [Math.cos(a) * 2.75, 20 + Math.sin(a) * 2.75, z]], 0.09, 4, 'gothicS'); a += PI / 12; ring(k, Math.cos(a) * 3.2, 20 + Math.sin(a) * 3.2, z, 0.74, 8, 0.09); }
+      var F = pointed(10.6, 20, 6.8, 7), M = []; for (i = 0; i < F.length; i += 2) if (F[i + 1] > 13) M.push([F[i], F[i + 1], 0.5]); k.tube(M, 0.26, 5, 'gothicS');
+      [-1, 1].forEach(function (s) { k.tube([[s * 7.4, 25.4, 0.5], [0, 36.2, 0.5]], 0.24, 4, 'gothicS'); crockets(k, [s * 7.4, 25.4, 0.5], [0, 36.2, 0.5], 12, 0.3); }); cross(k, 0, 36.2, 0.4, 2.4); [-2.2, -1.1, 0, 1.1, 2.2].forEach(function (u) { lancet(k, u, 27.8, 0.85, 4.6 - Math.abs(u) * 1.1, 0.34, 0.08, 'gothicD'); });
+      for (q = -1; q < 2; q += 2) {
+        var cx = q * 12.9;
+        [[0, 0.04, 16.2, 13], [0, -0.35, 33.6, 12]].forEach(function (b) {   // in each window two lights under a ring; louvres in the belfry
+          var y = b[2], h = b[3], f = b[1]; lancet(k, cx, y, 2.5, h, f + 0.1, 0.17); [-0.55, 0.55].forEach(function (d) { lancet(k, cx + d, y, 1, h - 2.4, f - 0.25, 0.08); }); ring(k, cx, y + h - 1.75, f - 0.25, 0.52, 8, 0.08);
+          [-3.4, -2.35, 2.35, 3.4].forEach(function (d) { lancet(k, cx + d, y + 0.4, 0.85, h * 0.44, f + 0.1, 0.07, 'gothicD'); lancet(k, cx + d, y + h * 0.52, 0.85, h * 0.44, f + 0.1, 0.07, 'gothicD'); });
+          if (y > 30) for (i = 0; i < 9; i++) k.box(cx, f - 0.4, 1.9, 0.5, y + 0.5 + i * 0.95, y + 0.66 + i * 0.95, 'gothicS', { plain: true, under: true });
+        });
+        k.pediment(cx, 45.6, 0.0, 4.2, 3.4, 0.3, 'gothicS'); crockets(k, [cx - 2.4, 45.7, 0.2], [cx, 49.6, 0.2], 5, 0.22); crockets(k, [cx + 2.4, 45.7, 0.2], [cx, 49.6, 0.2], 5, 0.22);
+        for (i = 0; i < 8; i++) { a = i * PI / 4 + PI / 8; var c = Math.sin(a), d = Math.cos(a); k.lathe(cx + c * 4.9, -5.2 + d * 4.9, [[0.32, 56], [0.32, 59.4], [0.5, 59.6], [0, 63.4]], 4, 'gothicS', { flat: true, turn: a }); crockets(k, [cx + c * 4.1, 59, -5.2 + d * 4.1], [cx + c * 2.25, 77, -5.2 + d * 2.25], 7, 0.34); crockets(k, [cx + c * 2.2, 78, -5.2 + d * 2.2], [cx + c * 0.4, 96, -5.2 + d * 0.4], 7, 0.28); }
+      }
+    }]
   });
+  // half an outline of a pointed arch, from its left foot over the point to its right foot: w wide, straight up to h, the point another up
+  function pointed(w, h, up, n) { var P = [-w / 2, 0], i, t; for (i = 0; i <= n; i++) { t = i / n; P.push(-w / 2 * (1 - t * (0.45 + 0.55 * t)), h + up * Math.sin(t * PI / 2) * (0.92 + 0.08 * t)); } for (i = n - 1; i >= 0; i--) P.push(-P[(i + 1) * 2], P[(i + 1) * 2 + 1]); P.push(w / 2, 0); return P; }
+  function lancet(k, x, y, w, h, z, r, back) { var P = pointed(w, h - w * 0.85, w * 0.85, 3), T = [], i; for (i = 0; i < P.length; i += 2) T.push([x + P[i], y + P[i + 1], z]); if (back) k.poly(T.slice().reverse().map(function (p) { return [p[0], p[1], z - 0.02]; }), back, { n: [0, 0, 1] }); k.tube(T, r, 4, 'gothicS'); }
+  function ring(k, x, y, z, r, n, t) { var P = [], i, a; for (i = 0; i <= n; i++) { a = i / n * PI * 2; P.push([x + Math.cos(a) * r, y + Math.sin(a) * r, z]); } k.tube(P, t, 4, 'gothicS'); }
+  function trefoil(k, x, y, z, r) { for (var i = 0; i < 3; i++) ring(k, x + Math.sin(i * PI * 2 / 3) * r * 0.75, y + Math.cos(i * PI * 2 / 3) * r * 0.75, z, r * 0.6, 7, 0.07); }
+  function crockets(k, a, b, n, r) { for (var i = 1; i < n; i++) { var t = i / n, y = a[1] + (b[1] - a[1]) * t; k.lathe(a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t, [[r * 0.4, y], [r, y + r * 1.3], [0, y + r * 2.1]], 4, 'gothicS', { flat: true }); } }
+  function cross(k, x, y, z, h) { k.box(x, z, h * 0.16, h * 0.16, y, y + h, 'gothicS', { plain: true }); k.box(x, z, h * 0.62, h * 0.16, y + h * 0.56, y + h * 0.72, 'gothicS', { plain: true, under: true }); }
+  S('gothBronze', { kind: 0, tex: 'stucco', wall: '#8a6b3e', metal: 0.7, rough: 0.4, grit: 0.3 });
   function round(u, v, r, n) { var P = [], i; for (i = 0; i < n; i++) P.push(u + Math.cos(i / n * PI * 2) * r, v + Math.sin(i / n * PI * 2) * r); return P; }
   S('gothDoor', { kind: 0, tex: 'stucco', wall: '#4c3a26', metal: 0.6, rough: 0.5 });
   S('stained', { kind: 1, bay: 0.86, fh: 1.3, w: 0.8, h: 1.24, sill: 0.03, n: 1, px: 1, py: 1, fr: 0.05, mu: '#b9b4a8', wall: '#8f8b82', gl: '#7a86e0', bl: 0, lit: 3, e: 0 }, 'gothic');
