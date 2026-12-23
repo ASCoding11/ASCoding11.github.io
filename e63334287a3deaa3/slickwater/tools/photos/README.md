@@ -23,7 +23,7 @@ The City counted its street trees in 2015: 25,000 below 59th Street, their kind 
    A tree nobody has named gets a kind that fits its height, its shape and its place (back yards here are mostly tree of heaven, which has the locust's feathered leaf).
 5. `tools/city/treesbin.py` writes them to `assets/city/trees.bin` (54,000 trees, 266 KB). The streets, the yards and the parks all draw from it (`js/city/worker.js`, `js/city/parks.js`).
 
-Checked by eye against the photographs at nine places, from Turtle Bay's gardens to Seward Park. What it can't do: tell a tree from the one that grew into it, or see a tree under a bigger one.
+Checked by eye against the photographs at five places, from Turtle Bay's gardens to Seward Park. What it can't do: tell a tree from the one that grew into it, or see a tree under a bigger one.
 
 To run it again: `WORK=<folder for 20 GB>`, with `gcache/` (from `tools/yards/ground.js`), `naip/` (the flights, from `colour/get.py`) and `lidar/ept.json` in it, then the scripts in the order above.
 
