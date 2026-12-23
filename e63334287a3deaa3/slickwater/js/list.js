@@ -29,7 +29,7 @@
 
     life: 'traffic peds police events es/life',
 
-    rooms: 'rooms rooms/rob rooms/garage rooms/diner rooms/deli rooms/jewel rooms/bank rooms/auction rooms/precinct es/rooms',
+    rooms: 'rooms rooms/rob rooms/garage rooms/diner rooms/deli rooms/jewel rooms/bank rooms/auction rooms/precinct rooms/loan rooms/records es/rooms',
 
     yards: 'sets/kit sets/models sets/outdoor sets/plaza sets sets/pound sets/carwash sets/bastion sets/auction sets/roofs sets/wedding city/yards city/edges city/play es/yards',
 

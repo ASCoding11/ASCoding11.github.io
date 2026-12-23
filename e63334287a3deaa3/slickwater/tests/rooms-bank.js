@@ -1,7 +1,7 @@
 // The bank opposite Federal Hall, played:  node tests/play.js tests/rooms-bank.js
 // In by the staff door on foot, the power off, through the manager's office to the vault, its dial by ear, out with the money and nobody the wiser; then the teller's drawer, seen.
 await ev(async () => { await __RP__.start('new'); RP.Rooms.now = true; const r = RP.Rooms.all.bank, a = r.points.staff; await __RP__.go(a.x, a.z, a.yaw, { fresh: true }); for (let i = 0; i < 300 && r.st !== 'in'; i++) { __RP__.step(1); await new Promise(k => setTimeout(k, 60)); } });
-await ev(() => { window.SWING = n => { const r = RP.Rooms.all.bank; for (let i = 0; i < n; i++) { r.partL.forEach(q => q.step(1 / 60)); if (r.def.frame) r.def.frame(r, 1 / 60); } }; });   // doors move when a picture is drawn; the test draws few
+await ev(() => { window.SWING = n => { const r = RP.Rooms.all.bank; for (let i = 0; i < n; i++) { if (n > 4) { RP._noDraw = true; __RP__.step(1); } r.partL.forEach(q => q.step(1 / 60)); if (r.def.frame) r.def.frame(r, 1 / 60); } }; });   // doors move when a picture is drawn; the test draws few
 ok('the bank is there', await ev(() => RP.Rooms.all.bank.st === 'in'));
 const at = () => ev(() => { const p = RP.G.player, q = RP.Rooms.all.bank.loc(p.pos.x, p.pos.z); return [q.x, p.pos.y - .15, q.z].map(v => +v.toFixed(2)); });
 const open = n => ev(n => { RP.Rooms.all.bank.parts[n].open(1, RP.G.player); __RP__.sim(20); SWING(70); }, n);

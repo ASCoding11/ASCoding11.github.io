@@ -1,11 +1,11 @@
-"""Thrift & Harbor Savings, opposite Federal Hall: a banking hall of 1926. Columns, a coffered ceiling with lit glass, a run of tellers' cages, a harbour painted
+"""Thrift & Harbor Savings, on Pine Street, round the corner from Federal Hall: a banking hall of 1926. Columns, a coffered ceiling with lit glass, a run of tellers' cages, a harbour painted
 over the back wall, and under it the way to a round vault door. Ways in: the front; the staff door on the side street, which leads by the manager's office
 to the vault without crossing the hall; the tellers' side, through the counting room. The fuse box is by the staff door."""
 from kit import *; from stuff import *; from grand import *
-W0 = 9.1; WX = 9.41; H = 5.45; C = 7.2; ZS = 18.0; ZI = 18.15; V = 22.6; LW = 3.2; HB = 3.4; ZV = V + .75; ZE = 29.4; XC = 9.25; SA = -1.6546; WAL = '#6a4326'; PLA = '#d2c9b4'; MAR = '#8f8672'
+W0 = 9.1; WX = 9.41; H = 5.45; C = 7.2; ZS = 18.0; ZI = 18.15; V = 22.6; LW = 3.2; HB = 3.4; ZV = V + .75; ZE = 29.4; XC = 9.25; SA = -1.5116; WAL = '#6a4326'; PLA = '#d2c9b4'; MAR = '#8f8672'
 def make():
-    R = Room('bank', at=(867.065, 5934.32, -1.69254), props=['garage', 'home', 'food'], h=C, name='Thrift & Harbor Savings'); r = R.rng
-    R.hole = dict(w=18.82, h=H); R.side(13.80, 22.5, SA, 6.4, H); R.inside = (np.array([-W0 + .05, .05, .35]), np.array([13.5, C - .05, ZE - .05])); R.probe = (0, 2.0, 9.0)
+    R = Room('bank', at=(903.532, 5882.332, 2.97865), props=['garage', 'home', 'food'], h=C, name='Thrift & Harbor Savings'); r = R.rng
+    R.hole = dict(w=18.82, h=H); R.side(13.80, 22.5, SA, 6.4, H); R.inside = (np.array([-W0 + .05, .05, .35]), np.array([13.55, C - .05, ZE - .05])); R.probe = (0, 2.0, 9.0)
     ob = ('out:granite', '#b8ad98'); jam = ('brass', BRONZE); wy = (1.05, 4.2); dr = (-1.15, 1.15); wins = [(2.35, 4.75), (5.75, 8.15), (-4.75, -2.35), (-8.15, -5.75)]
     # ---- the front: pale stone, bronze windows, a frieze with the name
     R.wall((W0, .3), (-W0, .3), 'plaster', PLA, th=.3, back=ob, jamb=('marble', MAR), holes=[(W0 - dr[1], W0 - dr[0], 0, 4.2)] + [(W0 - b, W0 - a, *wy, 'win') for a, b in wins], dado=(1.05, 'marble', MAR, '#c9b88f'), crown=(.2, GILT))
@@ -116,7 +116,7 @@ def make():
     R.box(4.0, 0, V - .3, .8, 1.5, .5, 'walnut', WAL, bevel=.01, solid='wood', cover=True); books(R, 4.0, 1.5, V - .3, PI, .7, 5)
     door(R, 'back', XC - .075, sum(od) / 2, PI / 2, .93, 2.13, 'panel', WAL, 'walnut', side=1, swing=1.5); frame(R, XC - .075, sum(od) / 2, PI / 2, .95, 2.15, .15, WAL, 'walnut')
     # ---- the staff passage and its door on the side street
-    z0, z1 = 19.4, 25.6; hp = 3.0; R.wall((XC, V), (XC, z1), *brk, h=hp, th=.1); R.wall((XC, z1), (13.75, z1), *brk, h=hp); R.wall((14.1, z0), (XC, z0), *brk, h=hp); R.poly([(XC - .16, z0), (14.05, z0), (13.53, z1), (XC - .16, z1)], 0, 'oldtiles', '#8b8a78'); R.poly([(XC, z0), (13.8, z0), (13.3, z1), (XC, z1)], hp, 'plaster', '#b9b6aa', up=False)
+    z0, z1 = 19.4, 25.6; hp = 3.0; R.wall((XC, V), (XC, z1), *brk, h=hp, th=.1); R.wall((XC, z1), (13.95, z1), *brk, h=hp); R.wall((13.6, z0), (XC, z0), *brk, h=hp); R.poly([(XC - .16, z0), (13.61, z0), (13.98, z1), (XC - .16, z1)], 0, 'oldtiles', '#8b8a78'); R.poly([(XC, z0), (13.36, z0), (13.73, z1), (XC, z1)], hp, 'plaster', '#b9b6aa', up=False)
     with R.frame(13.80, 0, 22.5, SA):
         sd = (-.55, .55); R.wall((3.3, .3), (-3.3, .3), *brk, h=hp, th=.3, back=ob, jamb=('steel', None), holes=[(3.3 - sd[1], 3.3 - sd[0], 0, 2.25)]); S2 = lambda *a, **k: slab(*a, **k)
         for a, b in ((-3.19, sd[0]), (sd[1], 3.19)): slab(a, b, 0, .1, '#6b6559', -.05, .1); slab(a, b, .1, 1.05, '#a89d88'); [slab(a, b, y, min(y + .525, 5.2), ('#b8ad98', '#b1a68f', '#bdb39f')[int(r.integers(3))]) for y in np.arange(1.05, 5.2, .525)]
@@ -133,7 +133,7 @@ def make():
     R.prop('korean_fire_extinguisher_01', 9.5, 0, 22.0, .4); switch(R, 13.42, 1.3, 21.6, SA)
     # ---- eyes
     camera(R, 'cam1', W0 - .02, 5.0, 1.2, -PI / 2 - .6, tilt=.45); camera(R, 'cam2', -W0 + .02, 5.0, 16.8, PI / 2 + .7, tilt=.45); camera(R, 'cam3', -2.9, 3.0, ZI + .05, .6, tilt=.4)
-    stain(R, tracks(256, 512, 4, .16), 0, 3.0, 2.0, 5.0); stain(R, tracks(256, 512, 9, .3), 11.6, 22.6, 1.4, 3.4, yaw=PI / 2); footdirt(R, (XC, V), (XC, z1)); footdirt(R, (14.0, z0), (XC, z0))
+    stain(R, tracks(256, 512, 4, .16), 0, 3.0, 2.0, 5.0); stain(R, tracks(256, 512, 9, .3), 11.6, 22.6, 1.4, 3.4, yaw=PI / 2); footdirt(R, (XC, V), (XC, z1)); footdirt(R, (13.6, z0), (XC, z0))
     for n_, x, z, q, k in (('counter', tx + .75, 8.2, -PI / 2, 'stand'), ('clerk', tx - .75, 8.2, PI / 2, 'stand'), ('till', tx - .72, 5.3, PI / 2, 'till'), ('door', 0, 1.0, 0, 'stand'), ('in', 0, 2.2, 0, 'stand'), ('outside', 0, -1.8, 0, 'street'), ('out', 0, -1.4, PI, 'street'), ('gate', 0, 17.2, 0, 'stand'), ('lobby', 0, 20.0, 0, 'stand'), ('safe', .1, V - 1.0, 0, 'stand'), ('loot', 0, 24.75, 0, 'stand'), ('manager', 5.6, 19.4, 0, 'stand'), ('counting', -6.2, 19.7, 0, 'stand'), ('desk', 6.95, 5.7, PI / 2, 'stand'), ('staffin', 12.6, 22.5, SA, 'stand'), ('staff', 14.9, 22.6, SA, 'street')): R.point(n_, x, 0, z, q, kind=k)
     R.point('fuse', XC + .5, 1.4, 23.6, -PI / 2, kind='switch'); R.point('light', 13.0, 1.2, 21.6, SA + PI, kind='switch'); return R
 def _tr(x, z): m = np.eye(4); m[0, 3] = x; m[2, 3] = z; return m

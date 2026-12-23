@@ -161,6 +161,25 @@
     });
     return best;
   }
+  // what the floor lies within: [nx, nz, d], nx * x + nz * z < d. A room that isn't square to its street has more of them in its def (`plan`)
+  function sides(r) { var lo = r.bbox.min, hi = r.bbox.max, sd = r.side; return [[-1, 0, -lo.x], [1, 0, hi.x], [0, -1, -0.25], [0, 1, hi.z]].concat(sd && sd[2] < 1e5 ? [[sd[0], sd[1], sd[2] - 0.25]] : [], r.def.plan || []); }
+  X.inside = function (r, x, z, g) { return sides(r).every(function (q) { return x * q[0] + z * q[1] < q[2] - (g || 0); }); };
+  // what else of the city's walls stands inside the room (an air shaft, the back of a neighbour): it starts over the ceiling instead. The same cut as a front's
+  function inner(r) {
+    var C = RP.City, lo = r.bbox.min, hi = r.bbox.max, seen = [], out = [], G = 0.02, P = sides(r);
+    [[lo.x, 1], [hi.x, 1], [lo.x, hi.z], [hi.x, hi.z]].forEach(function (q) { var a = r.at(q[0], 0, q[1]), t = C.at(a.x, a.z); if (t && t.wallBuf && seen.indexOf(t) < 0) seen.push(t); });
+    seen.forEach(function (t) {
+      var I = new Int16Array(t.wallBuf), Y = new Uint16Array(t.wallBuf), n = I.length / 16, k, ox = t.x0 + 128, oz = t.z0 + 128;
+      for (k = 0; k < n; k++) {
+        var o = k * 16, x0 = ox + I[o] / 64, z0 = oz + I[o + 1] / 64, dx = I[o + 2] / 64 - I[o] / 64, dz = I[o + 3] / 64 - I[o + 1] / 64, L = Math.hypot(dx, dz), h = Math.min(hi.y + 0.1, Y[o + 5] / 64 - FLOOR - 0.1);
+        if (L < 0.1 || Y[o + 4] / 64 > h || r.walls.some(function (w) { return w.t === t && w.k === k; })) continue;
+        var a = r.loc(x0, z0), b = r.loc(x0 + dx, z0 + dz), s0 = 0, s1 = 1, clip = function (p, q) { if (p < 0 && q < 0) s1 = -1; else if (p < 0) s0 = Math.max(s0, p / (p - q)); else if (q < 0) s1 = Math.min(s1, p / (p - q)); };
+        P.forEach(function (q) { clip(q[2] - G - a.x * q[0] - a.z * q[1], q[2] - G - b.x * q[0] - b.z * q[1]); });
+        if ((s1 - s0) * L < 0.1) continue; out.push({ h: { w: (s1 - s0) * L, h: h }, t: t, k: k, s: (s0 + s1) / 2 * L, L: L, x0: x0, z0: z0, dx: dx / L, dz: dz / L, inner: true });
+      }
+    });
+    return out;
+  }
   function spans(H) { var p = 0; return H.map(function (w) { return [w.s - w.h.w / 2, w.s + w.h.w / 2, w.h.h]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (q) { q[0] = Math.max(p, q[0]); q[1] = p = Math.max(q[0], Math.min(H[0].L, q[1])); return q; }).filter(function (q) { return q[1] - q[0] > 0.05; }); }   // the holes in one wall, along it: from, to, height
   // every tile's walls, with a hole for each room of `X.list` that stands in it
   function cutTile(t) {
@@ -267,12 +286,12 @@
   function tiles(r) { var L = []; r.walls.forEach(function (w) { if (L.indexOf(w.t) < 0) L.push(w.t); }); return L; }
   // each of its fronts in the city's walls. A tile may come after its room (a slow line, a jump across town), so what isn't there yet is looked for again
   function openWall(r) {
-    if (r.noWall || r.walls.length === r.fronts.length) return; var n = r.walls.length;
-    r.fronts.forEach(function (h) { if (r.walls.some(function (w) { return w.h === h; })) return; var w = findWall(r, h); if (w) r.walls.push(w); else if (++r.lost === 80) console.warn('room ' + r.id + ': no wall at ' + h.x + ', ' + h.z); });
-    if (r.walls.length > n) { r.hole = true; tiles(r).forEach(cutTile); cutBox(r); if (RP.W.nav) RP.W.navStale = true; }
+    if (r.noWall || r.found === r.fronts.length) return; var n = r.walls.length;
+    r.fronts.forEach(function (h) { if (r.walls.some(function (w) { return w.h === h; })) return; var w = findWall(r, h); if (w) { r.walls.push(w); r.found++; } else if (++r.lost === 80) console.warn('room ' + r.id + ': no wall at ' + h.x + ', ' + h.z); });
+    if (r.walls.length > n) { r.walls = r.walls.filter(function (w) { return !w.inner || w.cut; }); inner(r).forEach(function (w) { r.walls.push(w); }); r.hole = true; tiles(r).forEach(cutTile); cutBox(r); if (RP.W.nav) RP.W.navStale = true; }
   }
   function stand(r) {   // the wall opens, and there it is
-    r.lost = 0; openWall(r);
+    r.lost = r.found = 0; openWall(r);
     r.root.visible = true; r.boxes = []; r.head.solids.forEach(function (q) {
       var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + FLOOR, y1: q.y1 + FLOOR, hx: q.hx, hz: q.hz, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; else if (b.y1 - b.y0 < 0.62) b.deck = true; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
     r.partL.forEach(function (p) { p.ready(); }); r.st = 'in'; if (RP.W.nav) RP.W.navStale = true; if (r.def.use) r.def.use(r); RP.emit('roomin', r.id);
@@ -367,7 +386,7 @@
     });
   }
   // is this stretch of a wall a room's own front? Then the street puts no awning, sign or stall there (js/city/)
-  X.front = function (x, z) { return X.list.some(function (r) { if (!r.box || Math.abs(x - r.x) + Math.abs(z - r.z) > 80) return false; var q = r.loc(x, z); return r.box.fronts.some(function (f) { var c = Math.cos(f.yaw), s = Math.sin(f.yaw), dx = q.x - f.x, dz = q.z - f.z; return Math.abs(dx * c - dz * s) < f.w / 2 && Math.abs(dx * s + dz * c) < 1.5; }); }); };
+  X.front = function (x, z, d) { return X.list.some(function (r) { if (!r.box || Math.abs(x - r.x) + Math.abs(z - r.z) > 80) return false; var q = r.loc(x, z); return r.box.fronts.some(function (f) { var c = Math.cos(f.yaw), s = Math.sin(f.yaw), dx = q.x - f.x, dz = q.z - f.z; return Math.abs(dx * c - dz * s) < f.w / 2 && Math.abs(dx * s + dz * c) < (d || 1.5); }); }); };
   // ms a frame for bringing rooms in: more as you come up to the door, and all of it if you are already where the floor should be (one long frame beats an empty shell)
   function hurry(f) { var k = 1.5; X.list.forEach(function (r) { if (r.st !== 'coming' || !r.box) return; var q = r.loc(f.x, f.z), b = r.box; if (q.x > b.lo[0] && q.x < b.hi[0] && q.z > -1 && q.z < b.hi[2]) k = 400; else if (r.d < 45 && k < 3) k = 3; }); return k; }
   // may somebody be put down here? Not in a room that is still coming, nor in the street before one (RP.Game.go waits for this, with the picture dark)

@@ -11,7 +11,7 @@ def front(R, xa, xb, H, C0, wins, dr, wall=('paint', '#d8d2c2'), stone=('out:mar
     slab(R, x, e1, 0, wy[0], base, s=stone[0]); slab(R, x, e1, wy[0], top, stone[1], s=stone[0]); [slab(R, a, b, 0, wy[0], base, s=stone[0]) for a, b in wins]; m = (e0 + e1) / 2; w = e1 - e0
     slab(R, e0, e1, top, H - .02, band, -.05, .1, 'out:paint'); [R.box(m, y, -.1, w, .07, .2, 'out:' + msurf, trim, bevel=.008) for y in (top - .04, H - .1)]
     if sign is not None:
-        h = H - .14 - top - .04; k = h * sign.width / sign.height; f = R.decal(sign, (m + k / 2, top + .05, -.103), (m - k / 2, top + .05, -.103), (m - k / 2, top + .05 + h, -.103), (m + k / 2, top + .05 + h, -.103), size=(min(1000, int(k * 120)), int(h * 120)), glow=.3); f.out = True
+        h = H - .14 - top - .04; k = h * sign.width / sign.height; k, h = min(k, w - .1), min(h, (w - .1) * sign.height / sign.width); f = R.decal(sign, (m + k / 2, top + .05, -.103), (m - k / 2, top + .05, -.103), (m - k / 2, top + .05 + h, -.103), (m + k / 2, top + .05 + h, -.103), size=(min(1000, int(k * 120)), int(h * 120)), glow=.3); f.out = True
     for a, b in wins:
         m_ = (a + b) / 2
         for i in range(n + 1): x = a + (b - a) * i / n; R.box(x, wy[0], .15, .045, top - wy[0], .07, msurf, metal, bevel=.004); R.box(x, wy[0], .1, .045, top - wy[0], .012, 'out:' + msurf, metal, bevel=0)

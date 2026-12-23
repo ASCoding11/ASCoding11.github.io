@@ -13,11 +13,6 @@ def desk(R, x, z, yaw, seed=1, lamp=False):   # a detective's: steel, untidy
         R.box(.3, .75, -.2, .42, .025, .15, 'plastic', '#a8a28c', yaw=a, bevel=.005); [R.box(-.35 + r.random() * .1, .75 + i * .025, .05 + r.random() * .06, .24, .024, .31, 'paper', ('#d8b878', '#e8dfc8', '#c9a868')[i % 3], yaw=(r.random() - .5) * .5, bevel=.002) for i in range(int(r.integers(2, 7)))]; mug(R, -.05, .75, -.12 + r.random() * .1, ('#ece6d8', '#2b3a55', '#8e1c1a')[seed % 3])
         if lamp: desk_lamp(R, -.6, .75, .2, 2.0)
 def chair(R, x, z, yaw): R.prop('SchoolChair_01', x, 0, z, yaw)
-def cabinet(R, x, z, yaw, n=1, tint='#68736b', h=1.32):
-    with R.frame(x, 0, z, yaw):
-        for i in range(n):
-            u = (i - (n - 1) / 2) * .47; R.box(u, 0, .3, .455, h, .6, 'paint', tint, bevel=.005); [(R.box(u, .04 + k * h / 4, .606, .42, h / 4 - .03, .014, 'paint', tint, bevel=.004), R.box(u, .04 + k * h / 4 + .2, .62, .1, .02, .018, 'steel', bevel=0), R.box(u, .04 + k * h / 4 + .1, .614, .08, .04, .004, 'paper', '#efe9da', bevel=0)) for k in range(4)]
-        R.solid(0, 0, .3, n * .47, h, .6, 0, 'metal', cover=True)
 def notice(w, h, seed):   # a cork board full of paper
     r = np.random.default_rng(seed); im, d = pic(w, h, '#a87c4a'); [d.point((int(r.integers(w)), int(r.integers(h))), fill='#7d5930') for _ in range(w * h // 8)]
     for i in range(int(w * h / 5200)): x, y = r.integers(4, max(5, w - 70)), r.integers(4, max(5, h - 80)); a, b = int(r.integers(38, 66)), int(r.integers(44, 76)); d.rectangle([x, y, x + a, y + b], fill=('#f2eee2', '#f2e6a8', '#dfe8ee', '#f0d6cc')[int(r.integers(4))]); [d.line([x + 5, y + 10 + k * 6, x + int(a * (.5 + .4 * r.random())), y + 10 + k * 6], fill='#5a5650', width=1) for k in range(int(b / 6) - 2)]; d.ellipse([x + a // 2 - 2, y + 2, x + a // 2 + 3, y + 7], fill='#c22a2a')

@@ -122,3 +122,8 @@ def safebox(R, x, z, yaw, y=0):   # a small safe with a dial, its back to the wa
             im, d = pic(200, 200, '#16181a'); d.ellipse([4, 4, 196, 196], fill='#e9e6dc'); d.ellipse([52, 52, 148, 148], fill='#26292b')
             for k in range(50): a = k * 2 * PI / 50; q = 92; p = 78 if k % 5 == 0 else 85; d.line([100 + q * math.sin(a), 100 - q * math.cos(a), 100 + p * math.sin(a), 100 - p * math.cos(a)], fill='#111111', width=3)
             R.tube([(.03, .36, .436), (.03, .36, .456)], .058, 'chrome', n=20); R.decal(im, (-.02, .31, .4575), (.08, .31, .4575), (.08, .41, .4575), (-.02, .41, .4575), size=(100, 100))
+def cabinet(R, x, z, yaw, n=1, tint='#68736b', h=1.32):
+    with R.frame(x, 0, z, yaw):
+        for i in range(n):
+            u = (i - (n - 1) / 2) * .47; R.box(u, 0, .3, .455, h, .6, 'paint', tint, bevel=.005); [(R.box(u, .04 + k * h / 4, .606, .42, h / 4 - .03, .014, 'paint', tint, bevel=.004), R.box(u, .04 + k * h / 4 + .2, .62, .1, .02, .018, 'steel', bevel=0), R.box(u, .04 + k * h / 4 + .1, .614, .08, .04, .004, 'paper', '#efe9da', bevel=0)) for k in range(4)]
+        R.solid(0, 0, .3, n * .47, h, .6, 0, 'metal', cover=True)
