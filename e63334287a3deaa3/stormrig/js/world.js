@@ -128,9 +128,12 @@
       var top = topAt(b, _l.z);
       if (top <= yRef + step && top > best) { best = top; bb = b; }
     }
+    // the top of a carved rock is ground too
+    var vm = null, y0 = Math.min(yRef + step, 110), vh = W.vols.length && y0 > best + 0.25 ? volRay(x, y0, z, 0, -1, 0, y0 - best) : null;
+    if (vh) { best = y0 - vh.t; bb = null; vm = vh.ny > 0.8 && best > 7 ? 'grass' : 'stone'; }
     out.y = best; out.box = bb; out.water = best < W.water;
-    if (out instanceof GroundHit) { out._x = x; out._z = z; out._m = null; }
-    else out.mat = bb ? bb.mat : (W.surfaceMat ? W.surfaceMat(x, z) : 'dirt');
+    if (out instanceof GroundHit) { out._x = x; out._z = z; out._m = vm; }
+    else out.mat = vm || (bb ? bb.mat : (W.surfaceMat ? W.surfaceMat(x, z) : 'dirt'));
     return out;
   };
 

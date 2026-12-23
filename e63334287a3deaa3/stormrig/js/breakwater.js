@@ -61,13 +61,13 @@
   // is the player in the way of this arm? The forearm and what is on the end of it
   BW.armOn = function (a, P, r) { if (!P || P.dead) return false; this.hand(a, a1); a2.copy(a.sh); this.toWorld(a2); a2.y += this.lift; a3.subVectors(a1, a2); var L = a3.length(); a3.divideScalar(L); a0.subVectors(P.cpos, a2); var t = M.clamp(a0.dot(a3), L * .45, L + 3.4); return a0.addScaledVector(a3, -t).length() < r; };
   // something the size of a house meets the sea
-  BW.plunge = function (x, z, k, h) { var y = sea(x, z); F.surge(x, y, z, 6.5 * k, h || 9 * Math.sqrt(k)); a0.set(x, y, z); snd('splashL', a0, { vol: 1, rate: M.clamp(1.1 - .22 * k, .5, 1) }); };
+  BW.plunge = function (x, z, k, h) { if (this.dry) { F.puff(x, this.floorY, z, 12, { s0: 1.5, s1: 8, speed: 6, col: [.30, .27, .23], area: 3 }); return; } var y = sea(x, z); F.surge(x, y, z, 6.5 * k, h || 9 * Math.sqrt(k)); a0.set(x, y, z); snd('splashL', a0, { vol: 1, rate: M.clamp(1.1 - .22 * k, .5, 1) }); };
   // a wall of water going out across the sea: be higher than it
   BW.wave = function (x, z, max, dmg) { this.waves.push({ x: x, z: z, r: 3, max: max, dmg: dmg, hit: false }); F.ring(x, .6, z, 3, max, max / 34, [.62, .7, .72], { look: 1, a: .8 }); };
 
   // ================================================================== what it does
   var MODE = {
-    sleep: function () { this.fwd = this.rate = 0; }, dead: function (P, dt) { this.dying(P, dt); },
+    sleep: function () { this.fwd = this.rate = 0; }, act: function (P, dt) { this.fwd = this.rate = 0; if (this.lead) this.lead(P, dt); },   // act: a scene leads it (b.lead) dead: function (P, dt) { this.dying(P, dt); },
     // up out of the sea: the lamp first, then the ship, pouring
     rise: function (P, dt) {
       var T0 = this.riseT, u = M.sat(this.mt / T0); this.fwd = 0; this.rate = 0; this.lift = M.lerp(-44, 0, M.smooth(M.smooth(u))); this.liftTo = this.lift; this.jit = .012 * (1 - u); this.L.on = M.sat((u - .06) * 6); this.pitTo = -.10 * M.bell(u); this.arms.l.to.set(9.5, 6 + 6 * u, 5); this.arms.r.to.set(-9.5, 6 + 6 * u, 5); if (!this.said && u > .3) { this.said = true; snd('bwHorn', this.c); }
@@ -193,7 +193,7 @@
 
   // ================================================================== the simulation
   BW.step = function (dt) {
-    if (this.gone) return; this.base(dt); var P = G.player, p = this.pos, me = this, S = this.sp, i, k, a; this.mt += dt; if (P) { this.d = Math.hypot(P.cpos.x - p.x, P.cpos.z - p.z); this.b = M.wrap(Math.atan2(P.cpos.x - p.x, P.cpos.z - p.z) - this.yaw); this.alt = P.cpos.y - sea(P.cpos.x, P.cpos.z); } if (this.mode !== 'stagger' && this.mode !== 'rise' && this.mode !== 'dead') this.L.on = 1;
+    if (this.gone) return; this.base(dt); var P = G.player, p = this.pos, me = this, S = this.sp, i, k, a; this.mt += dt; if (P) { this.d = Math.hypot(P.cpos.x - p.x, P.cpos.z - p.z); this.b = M.wrap(Math.atan2(P.cpos.x - p.x, P.cpos.z - p.z) - this.yaw); this.alt = P.cpos.y - sea(P.cpos.x, P.cpos.z); } if (this.mode !== 'stagger' && this.mode !== 'rise' && this.mode !== 'dead') this.L.on = this.unlit ? 0 : 1;
     MODE[this.mode].call(this, P, dt);
     // it turns and walks as fast as its feet can follow
     this.turn = M.damp(this.turn, this.rate, 2.2, dt); this.yaw = M.wrap(this.yaw + this.turn * dt); this.spd = M.damp(this.spd, this.fwd, this.fast ? 7 : 1.6, dt); p.x += Math.sin(this.yaw) * this.spd * dt; p.z += Math.cos(this.yaw) * this.spd * dt; this.vel.set((p.x - this.pp.x) / dt, 0, (p.z - this.pp.z) / dt); if (this.mode !== 'rise') this.lift = M.damp(this.lift, this.liftTo, this.mode === 'slam' && this.mt > 1 ? 14 : 4, dt); if (this.alive || this.mode !== 'dead') this.tread(dt);
@@ -203,11 +203,11 @@
     this.c.set(0, 14.6, .5); this.toWorld(this.c); this.c.y += this.lift; if (this.wet > 0) this.wet -= dt * .12;
     // whichever weak place is nearest the middle of the view is the one the shots lean toward
     var best = null, ba = 9; this.weak.forEach(function (w) { if (!w.alive || !w.open) return; a0.subVectors(w.c, Cam.pos).normalize(); var an = Math.acos(M.clamp(a0.dot(Cam.fwd), -1, 1)); if (an < ba) { ba = an; best = w; } }); this.nearest = best; this.aim.copy(best ? best.c : this.c); if (this.mode === 'last' && this.inv) this.pt('light', LAMP, this.aim);
-    stepLamp(this, P, dt); stepStrikes(this, P, dt); stepWaves(this, P, dt); if (P && !P.dead && this.mode !== 'held' && this.lift > -40) this.shove(P);
+    stepLamp(this, P, dt); stepStrikes(this, P, dt); stepWaves(this, P, dt); if (P && !P.dead && this.mode !== 'held' && this.mode !== 'act' && this.lift > -40) this.shove(P);
   };
   // two feet the size of lorries. One moves at a time, up out of the water and down hard
   BW.tread = function (dt) {
-    var me = this, m = this.mover, dur = this.fast ? .34 : M.clamp(1.25 - .06 * this.rage - Math.abs(this.spd) * .03, .7, 1.3); if (m) { m.u = Math.min(1, m.u + dt / dur); m.home(a0); m.to.lerp(a0, 1 - Math.exp(-6 * dt * (1 - m.u))); m.ty = this.yaw + this.turn * .3; var e = M.smooth(m.u); m.foot.lerpVectors(m.from, m.to, e); m.foot.y = this.floorY + 6.6 * Math.pow(Math.sin(Math.PI * Math.pow(m.u, .82)), 1.15); m.yaw = m.fy + M.wrap(m.ty - m.fy) * e; m.pt = m.u < .5 ? .35 * M.bell(m.u * 2) : -.18 * M.bell(m.u * 2 - 1); if (Math.random() < dt * 26 && this.lift > -20) { var y = sea(m.foot.x, m.foot.z); F.spray(m.foot.x + M.rnd(-2.5, 2.5), y, m.foot.z + M.rnd(-2.5, 2.5), M.rnd(-3, 3), 6, M.rnd(-3, 3), 1.9, 1); F.foam(m.foot.x, y, m.foot.z, 5, 2.4); } if (m.u >= 1) { m.foot.y = this.floorY; m.pt = 0; m.fy = m.yaw; this.side = m.side; this.mover = null; this.footfall(m); } return; }
+    var me = this, m = this.mover, dur = this.fast ? .34 : M.clamp(1.25 - .06 * this.rage - Math.abs(this.spd) * .03, .7, 1.3); if (m) { m.u = Math.min(1, m.u + dt / dur); m.home(a0); m.to.lerp(a0, 1 - Math.exp(-6 * dt * (1 - m.u))); m.ty = this.yaw + this.turn * .3; var e = M.smooth(m.u); m.foot.lerpVectors(m.from, m.to, e); m.foot.y = this.floorY + 6.6 * Math.pow(Math.sin(Math.PI * Math.pow(m.u, .82)), 1.15); m.yaw = m.fy + M.wrap(m.ty - m.fy) * e; m.pt = m.u < .5 ? .35 * M.bell(m.u * 2) : -.18 * M.bell(m.u * 2 - 1); if (Math.random() < dt * 26 && this.lift > -20 && !this.dry) { var y = sea(m.foot.x, m.foot.z); F.spray(m.foot.x + M.rnd(-2.5, 2.5), y, m.foot.z + M.rnd(-2.5, 2.5), M.rnd(-3, 3), 6, M.rnd(-3, 3), 1.9, 1); F.foam(m.foot.x, y, m.foot.z, 5, 2.4); } if (m.u >= 1) { m.foot.y = this.floorY; m.pt = 0; m.fy = m.yaw; this.side = m.side; this.mover = null; this.footfall(m); } return; }
     var pick = null, pe = 0; this.legs.forEach(function (L) { L.home(a0); var er = Math.hypot(a0.x - L.foot.x, a0.z - L.foot.z) + Math.abs(M.wrap(me.yaw - L.yaw)) * 9; if (L.side === me.side) er *= .72; if (er > pe) { pe = er; pick = L; } }); if (pick && pe > (Math.abs(this.spd) > 1 ? 4.2 : 3.2) && this.lift > -20 && !(pick.up > 0)) { this.mover = pick; pick.u = 0; pick.from.copy(pick.foot); pick.home(pick.to); pick.fy = pick.yaw; }
   };
   BW.footfall = function (L) { var f = L.foot; this.plunge(f.x, f.z, .85); snd('bwStep', f, { rate: M.rnd(.93, 1.07) }); Cam.quake(f, 13); this.sp.sy.v -= 2.6; this.sp.pit.v += .10; var P = G.player; if (P && !P.dead && Math.hypot(P.cpos.x - f.x, P.cpos.z - f.z) < 7 && this.alt < 6) { this.hitP = false; this.whack(P, 10, f, 18, 8); } };

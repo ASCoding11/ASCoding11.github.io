@@ -89,6 +89,8 @@
     if (tw) { _v.subVectors(tw, m.p); var L = _v.length() || 1; ah = Math.min(ah, L - 2.5); _v.divideScalar(L); } else _v.copy(_d); if (ah < 1) return; var h = W.ray(m.p.x, m.p.y, m.p.z, _d.x, _d.y, _d.z, ah, NW); if (!h) return;
     var n = _v.x * h.nx + _v.y * h.ny + _v.z * h.nz, s = m.sl || (m.sl = new V3()); s.set(_v.x - h.nx * n, _v.y - h.ny * n, _v.z - h.nz * n); if (s.lengthSq() < .3) { var q = Math.sin(m.wob * 7) > 0 ? .5 : -.5; s.x += -h.nz * q; s.z += h.nx * q; s.y += .8; } s.normalize(); s.x += h.nx * .55; s.y += h.ny * .55 + .12; s.z += h.nz * .55; s.normalize(); m.sk = 1; m.sn = 1 - h.t / ah;
   }
+  // a sprat with no powder in it, for when there are people standing next to the one it is meant for: it only knocks him down
+  function dart(m, foe) { _d.copy(m.v).normalize(); F.glow(m.p.x, m.p.y, m.p.z, 1.5, [2.4, 4.2, 8], .12); F.arcs(m.p.x, m.p.y, m.p.z, .9, 5); F.sparks(m.p.x, m.p.y, m.p.z, -_d.x, .5, -_d.z, 9, { speed: 6 }); F.light(m.p, 14, .16, [.55, .78, 1], 9); if (SR.Audio) SR.Audio.at('zapFoe', m.p); if (foe && foe.alive) C.hit(foe, m.dmg, { kind: 'sprat', from: m.p.clone(), dir: _d.clone(), at: m.p.clone(), force: 8 }); }
   function stepMissiles(dt) {
     for (var i = C.missiles.length - 1; i >= 0; i--) {
       var m = C.missiles[i]; m.t += dt; var boom = m.t > m.life || m.shot, foe = null; if (m.shot) { m.trail.end(); F.drop(m.glow); C.missiles.splice(i, 1); F.boom(m.p, m.r * .8, { noMark: true }); if (SR.Audio) SR.Audio.at('boomS', m.p, { vol: .8 }); SR.emit('rocketShot', m.p); continue; }
@@ -101,7 +103,7 @@
       } else m.v.y += (m.mine ? 9 : 2) * dt;
       var len = m.v.length() * dt; _d.copy(m.v).normalize(); var h = W.ray(m.p.x, m.p.y, m.p.z, _d.x, _d.y, _d.z, len + .2); if (h && m.t > .06) { m.p.addScaledVector(_d, h.t); boom = true; } else { if (m.mine) { var f = rayFoes(m.p, _d, len, .3); if (f) { m.p.addScaledVector(_d, f.t); boom = true; foe = f.foe; } } if (!foe) m.p.addScaledVector(_d, len); } if (SR.Water && SR.Water.on && m.p.y < SR.Water.height(m.p.x, m.p.z)) boom = true;
       m.trail.add(m.p.x, m.p.y, m.p.z, 1);
-      if (boom) { m.trail.end(); F.drop(m.glow); C.missiles.splice(i, 1); F.boom(m.p, m.r * (m.mine ? .95 : .72), { noMark: false }); C.blast(m.p, m.r, m.dmg, { kind: m.mine ? 'sprat' : 'rocket', mine: m.mine, force: 8 }); }
+      if (boom) { m.trail.end(); F.drop(m.glow); C.missiles.splice(i, 1); if (m.dart) { dart(m, foe); continue; } F.boom(m.p, m.r * (m.mine ? .95 : .72), { noMark: false }); C.blast(m.p, m.r, m.dmg, { kind: m.mine ? 'sprat' : 'rocket', mine: m.mine, force: 8 }); }
     }
   }
   // the Big Light and anything like it: what a thick ray meets, all of it (it goes through people, not through stone)

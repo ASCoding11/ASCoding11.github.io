@@ -49,6 +49,8 @@
   SP.dirAt = function (n, v, out) { return out.copy(v).transformDirection(this.rig.by[n].m).transformDirection(this.a.root.matrixWorld); };
   function set(by, n, v) { var p = by[n]; if (p) p.turn = v; }
   SP.update = function (dt) {
+    // seen from a way off, the plain model will do
+    if (this.a.isPlayer && this.rig.meshes.length > 1) { var cd = SR.R.camera.position.distanceTo(this.a.root.position), ln = cd > (this.far || 17) ? 1 : 0; if (ln !== this.lodN) this.lod(ln); }
     var by = this.rig.by, w = this.want, s = this.s, k; this.t += dt; this.stamp++; _inv.copy(this.a.root.matrixWorld).invert();
     for (k in s) { var c = SPR[this.name][k]; if (dt > 0) M.spring(s[k], w[k], c[0], c[1], Math.min(dt, 1 / 30)); }
     if (this.name === 'kittiwake') this.bird(by, s); else this.kettle(by, s, dt);

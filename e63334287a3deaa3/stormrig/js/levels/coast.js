@@ -17,21 +17,21 @@
         L.lv.nav = o.nav; SR.Mat.use(L.lv); if (SR.Audio) SR.Audio.space('sea');
         // the boathouse doors: shut until somebody opens them
         L.door = [-302.4, -297.6].map(function (x) { return W.addBox({ x: x, z: 61.6, y0: 3.6, y1: 11.5, hx: 2.5, hz: .16, mat: 'wood' }); }); L.doors(o.doors ? 1 : 0); L.gantry(o.gantry == null ? 0 : o.gantry);
-        L.lv.data.lamps.forEach(function (l) { if (!l.show) return; F.halo({ pos: vec(l.p[0], l.p[1], l.p[2]), s: l.big ? 1.6 : .55, col: l.col.map(function (c) { return c * 2.6; }), k: .8, far: .012, max: l.big ? 6 : 3, flick: l.room ? .03 : 0 }); });
+        L.halos = []; L.lv.data.lamps.forEach(function (l) { if (!l.show) return; L.halos.push(F.halo({ pos: vec(l.p[0], l.p[1], l.p[2]), s: l.big ? 1.6 : .55, col: l.col.map(function (c) { return c * 2.6; }), k: .8, far: .012, max: l.big ? 6 : 3, flick: l.room ? .03 : 0 })); });
         if (SR.Audio) { L.sea = SR.Audio.loop('sea', { bus: 'amb' }); L.wind = SR.Audio.loop('wind', { bus: 'amb' }); L.gale = SR.Audio.loop('storm', { bus: 'amb' }); L.rainS = SR.Audio.loop('rain', { bus: 'amb' }); L.wind.set(0); L.gale.set(0); L.rainS.set(0); }
         if (o.make) o.make(L); },
       // 0 shut .. 1 open
       doors: function (k) { var d = L.X.doors; L.doorK = k; L.dyn.doorL.rotation.y = d.L * k; L.dyn.doorR.rotation.y = d.R * k; L.door.forEach(function (b) { b.off = k > .5; }); },
       gantry: function (k) { var d = L.X.doors; L.dyn.gantryL.rotation.y = d.gantryL * k; L.dyn.gantryR.rotation.y = d.gantryR * k; },
       begin: function () { o.begin(L); }, step: function (dt) { if (o.step) o.step(L, dt); }, end: function () { (L.off || []).forEach(function (f) { f(); }); if (SR.Build.cur) SR.Build.stop(); SR.Hud.over = null; F.rain = 0; F.roof = 0; if (o.end) o.end(L); },
-      draw: function (dt, real) { SR.Mat.lod(L.lv, SR.R.camera); air(dt, real); if (o.draw) o.draw(L, dt, real); }
+      draw: function (dt, real, al) { SR.Mat.lod(L.lv, SR.R.camera); air(dt, real); if (o.draw) o.draw(L, dt, real, al); }
     }, o.level);
     L.on = function (n, f) { (L.off = L.off || []).push(SR.on(n, f)); };
     // the lighthouse turns, chimneys smoke, it thunders, and the ear is indoors or out
     var beam = null, th = 0, sm = 0, inside = 0, bang = 3, late = [];
     function air(dt, real) {
-      var c = SR.R.camera.position, l = L.spots.lantern, A = SR.R.atmos; th += dt * .62; if (!beam) beam = [0, 1].map(function () { return F.cone({ pos: vec(l[0], l[1], l[2]), dir: vec(0, 0, 1), len: 420, spread: .035, col: [2.2, 1.75, .95], k: .5 }); }); beam.forEach(function (b, i) { var a = th + i * PI; b.dir.set(Math.sin(a), -.035, Math.cos(a)); b.k = M.damp(b.k, L.penny ? .5 : 0, 2, real); });
-      sm -= dt; if (sm <= 0) { sm = .16; var S = L.X.smoke, i = Math.floor(Math.random() * S.length), s = S[i]; if (s && Math.hypot(s[0] - c.x, s[2] - c.z) < 420) F.p({ x: s[0], y: s[1], z: s[2], vx: .6, vy: 1.1, vz: .9, life: 7, s0: .5, s1: 4.6, r: .32, g: .31, b: .32, a: .22, look: 1, wind: 1, tile: F.TILE.PUFF }); }
+      var c = SR.R.camera.position, l = L.spots.lantern, A = SR.R.atmos; th += dt * .62; if (!beam) beam = [0, 1].map(function () { return F.cone({ pos: vec(l[0], l[1], l[2]), dir: vec(0, 0, 1), len: 420, spread: .035, col: [2.2, 1.75, .95], k: .5 }); }); beam.forEach(function (b, i) { var a = th + i * PI; b.dir.set(Math.sin(a), -.035, Math.cos(a)); b.k = M.damp(b.k, L.penny ? L.penny === true ? .5 : L.penny : 0, 2, real); }); L.beamAt = th;
+      sm -= dt; if (sm <= 0) { sm = .16; var S = L.X.smoke, i = Math.floor(Math.random() * S.length), s = S[i]; if (s && Math.hypot(s[0] - c.x, s[2] - c.z) < 420) F.p({ x: s[0], y: s[1], z: s[2], vx: .6, vy: 1.1, vz: .9, life: 7, s0: .5, s1: 4.6, r: .32, g: .31, b: .32, a: .22, look: 1, wind: 1, tile: F.TILE.SMOKE }); }
       var r = A.rain || 0, room = W.zoneAt && W.zoneAt(c.x, c.y, c.z); if (room === undefined) { var z = L.lv.data.zones[0]; room = z && c.x > z.x0 && c.x < z.x1 && c.z > z.z0 && c.z < z.z1 && c.y > z.y0 && c.y < z.y1; } var to = room ? 1 : 0; if (to !== L.room) { L.room = to; if (SR.Audio) SR.Audio.space(to ? 'room' : 'sea'); } inside = M.damp(inside, to, 4, real); F.rain = r; F.roof = to; var P = G.player, v = P ? P.vel.length() : 0;
       if (r > .3 && dt > 0) { bang -= dt; if (bang <= 0) { bang = M.rnd(3.5, 10); var a = Math.random() * 6.28, d = M.rnd(300, 900), k = M.lerp(.7, .25, (d - 300) / 600); P1.set(c.x + Math.sin(a) * d, A.ceil[0] * .8, c.z + Math.cos(a) * d); SR.R.strike(P0.subVectors(P1, c), k); if (d < 750) F.bolt(P1, P2.set(P1.x + M.rnd(-60, 60), 0, P1.z + M.rnd(-60, 60)), { w: 1.1, life: .32, fork: 4, k: 1.2, flick: .05 }); late.push({ t: d / 340, k: k }); } }
       for (var j = late.length - 1; j >= 0; j--) { late[j].t -= dt; if (late[j].t <= 0) { snd('thunder', { vol: late[j].k * .8, rate: M.rnd(.75, 1.05) }); late.splice(j, 1); } }
@@ -52,9 +52,23 @@
   };
   // the false light: a lamp as big as a lighthouse's, in the wrong place, sweeping the sea and calling ships in. q.on: lit
   K.light = function (L, p) {
-    var q = { p: p, on: 0, k: 0, a: -2.4, wide: .55, h: F.halo({ pos: p, s: 7, col: [9, 6.2, 2.4], k: 0, far: .034, max: 46 }), c: F.cone({ pos: p, dir: vec(-.7, 0, -.7), len: 760, spread: .05, col: [4.4, 3.1, 1.3], k: 0 }), w: { p: [p.x, p.y, p.z], col: [1.6, 1.05, .42], k: 0 }, t: 0 }; SR.Water.lamps.push(q.w);
+    var q = { p: p, on: 0, k: 0, a: -2.4, wide: .55, h: F.halo({ pos: p, s: 4.6, col: [8, 5.5, 2.1], k: 0, far: .022, max: 27 }), c: F.cone({ pos: p, dir: vec(-.7, 0, -.7), len: 760, spread: .042, col: [1.5, 1.02, .42], k: 0 }), w: { p: [p.x, p.y, p.z], col: [1.6, 1.05, .42], k: 0 }, t: 0 }; SR.Water.lamps.push(q.w);
     q.draw = function (dt) { q.t += dt; q.k = M.damp(q.k, q.on ? 1 : 0, q.on ? 2.6 : 9, dt); var a = q.a + Math.sin(q.t * .55) * q.wide, c = SR.R.camera.position, f = 1; q.c.dir.set(Math.sin(a), -.012, Math.cos(a)); P3.subVectors(c, p).normalize(); f = Math.pow(M.sat(P3.dot(q.c.dir)), 30); q.h.k = q.k * (.75 + .06 * Math.sin(q.t * 23) + f * 1.5); q.c.k = q.k * .8; q.w.k = q.k * 26; };
     q.end = function () { F.drop(q.h); F.drop(q.c); var i = SR.Water.lamps.indexOf(q.w); if (i >= 0) SR.Water.lamps.splice(i, 1); }; return q;
+  };
+  // lightning called down on places: a ring closes on the water, then the bolt. st.call(x, z, { t: how long the warning is, r, dmg, after })
+  K.strikes = function () {
+    var l = [], q = { list: l }, up = vec(0, 0, 0), dn = vec(0, 0, 0);
+    q.call = function (x, z, o) { o = o || {}; var s = { x: x, z: z, t: -(o.after || 0), T: (o.t || 1.1) / (SR.settings.difficulty === 'hard' ? 1.15 : 1), r: o.r || 8.5, dmg: o.dmg == null ? 24 : o.dmg, on: false, y: o.y }; l.push(s); return s; };
+    q.step = function (dt) {
+      var P = G.player; for (var i = l.length - 1; i >= 0; i--) {
+        var s = l[i], y = s.y == null ? SR.Water.height(s.x, s.z) : s.y; s.t += dt; if (s.t < 0) continue; if (!s.on) { s.on = true; F.ring(s.x, y + .5, s.z, s.r, s.r * .8, s.T, [.9, 1.6, 3.4], { a: .8 }); F.ring(s.x, y + .5, s.z, s.r * 1.7, .5, s.T, [.6, 1.1, 2.4], { a: .5 }); at('lightningNear', P1.set(s.x, y + 10, s.z), { vol: .4, rate: 1.7 }); }
+        // a thread of sparks climbs from the ring, so it can be seen from low over the water at speed
+        if (Math.random() < dt * 30) { up.set(s.x + M.rnd(-s.r, s.r) * .7, y, s.z + M.rnd(-s.r, s.r) * .7); dn.set(up.x * .5 + s.x * .5, y + M.rnd(8, 34) * M.sat(s.t / s.T), up.z * .5 + s.z * .5); F.bolt(up, dn, { w: .09, life: .11, k: .8 }); } if (s.t < s.T) continue; l.splice(i, 1);
+        up.set(s.x + M.rnd(-40, 40), Math.min(320, SR.R.atmos.ceil[0] * .8), s.z + M.rnd(-40, 40)); dn.set(s.x, y, s.z); F.bolt(up, dn, { w: 1.0, life: .32, fork: 4, k: 1.6, col: [1.6, 2.6, 5], flick: .05 }); F.light(dn.setY(y + 3), 130, .35, [.65, .8, 1], 60); if (s.y == null) { F.splash(s.x, y, s.z, 3); F.steam(s.x, y, s.z, P0.set(0, 9, 0), 8, 4); } else F.boom(dn, 4); F.ring(s.x, y + .4, s.z, 1, s.r * 1.6, .4, [1.1, 2.3, 5.5], { a: .7 }); SR.R.strike(P0.subVectors(dn, Cam.pos).setY(Math.abs(P0.y) + 5), .8); at('lightningBig', dn, { k: 4 }); Cam.quake(dn, 12);
+        if (P && !P.dead && P.hurt && Math.hypot(P.cpos.x - s.x, P.cpos.z - s.z) < s.r) { if (P.S && P.S.storm > 0 && P.S.drink <= 0) { P.stormT = 0; P.S.stormT = Math.max(P.S.stormT, 1.04); } else { P.hurt(s.dmg, { kind: 'arc', from: dn.clone(), dir: P0.set(P.cpos.x - s.x, 4, P.cpos.z - s.z).normalize().clone(), at: P.cpos.clone(), force: 8 }); if (P.safe <= 0 && P.vel) P.vel.y += 4; } }
+      }
+    }; return q;
   };
   // an old marker buoy that nobody needs any more
   K.buoy = function (L, x, z) {
@@ -63,7 +77,7 @@
     f.hurt = function (d, h) { f.hp -= d; if (f.hp > 0) return; f.alive = false; F.boom(p, 2.8, { noMark: true }); F.splash(x, 0, z, 2.4); at('boomS', p, { k: 3 }); SR.Foes.toss(g, vec(M.rnd(-5, 5), M.rnd(13, 19), M.rnd(-5, 5)).addScaledVector(h.dir || P0.set(0, 0, 0), 7), 6, { r: .6 }); f.team = 'gone'; SR.emit('ko', f, h); SR.emit('target', f); }; f.float(0); return f;
   };
   // marks over everybody still standing. K.marks(tag): called each frame; forgets those that fell
-  K.marks = function (list) { var n = 0; list.forEach(function (f, i) { var id = 'f' + i; if (f.alive) { n++; if (!SR.Hud.marks[id]) SR.Hud.mark(id, function () { return f.aim || f.c; }, { kind: 'foe' }); } else if (SR.Hud.marks[id]) SR.Hud.unmark(id); }); return n; };
+  K.marks = function (list, far) { var n = 0, P = G.player; list.forEach(function (f, i) { var id = 'f' + i; if (f.alive) { n++; if (far && P && P.cpos.distanceTo(f.aim || f.c) > far) { if (SR.Hud.marks[id]) SR.Hud.unmark(id); return; } if (!SR.Hud.marks[id]) SR.Hud.mark(id, function () { return f.aim || f.c; }, { kind: 'foe' }); } else if (SR.Hud.marks[id]) SR.Hud.unmark(id); }); return n; };
   K.unmark = function () { Object.keys(SR.Hud.marks).forEach(function (k) { if (/^f\d+$/.test(k)) SR.Hud.unmark(k); }); };
   // Kit in the air somewhere, for a scene
   K.pose = function (P, x, y, z, yaw) { P.place(x, y, z, yaw); Cam.snap(yaw, 0); P.vel.set(0, 0, 0); };

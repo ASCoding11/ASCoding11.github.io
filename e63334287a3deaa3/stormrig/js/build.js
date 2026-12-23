@@ -5,7 +5,7 @@
  *   g = SR.Build.play('hammer' | 'weld' | 'bolts' | 'boil' | 'press' | 'wind' | 'lens', { at: Vector3, yaw, ... }) -> g.done when finished
  *   st = SR.Build.statue('kettle', x, y, z, yaw) · st.show(['chest', ...], now) · st.hide(names) · st.group
  * hammer: strike when the ring closes on the mark · weld: hold and follow the chalk line · bolts, press: hold, let go in the gold ·
- * boil: keep the needle in the gold · wind: go round and round · lens: bring the two rings together and hold them there
+ * boil: keep the needle in the gold · wind: go round and round · lens: bring the two rings together and hold them there (make: fn -> the glass to seat)
  */
 (function () {
   'use strict';
@@ -26,8 +26,8 @@
     // plates come on one at a time, from a little way out, and knock home
     st.show = function (l, now, gap) { l.forEach(function (n, i) { var p = st.by[n]; if (!p) return; p.on = true; if (!now) st.fx.push({ p: p, t: -i * (gap || .07), n: n }); }); };
     var keep = s.build; s.build = function (su, dt) { if (keep) keep(su, dt); for (var i = st.fx.length - 1; i >= 0; i--) { var f = st.fx[i], p = f.p; f.t += dt; p.on = f.t > 0; if (f.t <= 0) continue; var k = M.sat(f.t / .34), u = 1 - M.inCubic(k), m = midOf(p.def); v0.set(m.x, m.y - 1.1, m.z).normalize(); p.pos.copy(v0).multiplyScalar(.42 * u); if (f.t >= .34) { p.pos.set(0, 0, 0); st.fx.splice(i, 1); s.at(f.n, m, v1); F.sparks(v1.x, v1.y, v1.z, v0.x, .4, v0.z, 5, { speed: 3 }); if (SR.Audio) SR.Audio.at('clank', v1, { vol: .5, rate: M.rnd(.75, 1.15) }); } } };
-    st.draw = function (al, dt) { if (a.root.visible === false) return; s.rig.group.visible = s.rig.plates.some(function (p) { return p.on; }); a.drive({ speed: 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 }); a.update(dt); F.blob(x, y, z, 1.2); };
-    st.dispose = function () { st.gone = true; a.dispose(); }; G.actors.push(st); a.update(1 / 60); return st;
+    st.draw = function (al, dt) { if (a.root.visible === false) return; var cd = SR.R.camera.position.distanceTo(st.pos); s.rig.group.visible = cd < 150 && s.rig.plates.some(function (p) { return p.on; }); if (cd > 150) return; a.drive({ speed: 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 }); a.update(dt); F.blob(x, y, z, 1.2); };
+    s.far = 9; st.dispose = function () { st.gone = true; a.dispose(); }; G.actors.push(st); a.update(1 / 60); return st;
   };
   // some of a rig's plates lying on a bench: built once, moved as one thing
   B.piece = function (name, plates, scale) {
@@ -152,7 +152,7 @@
 
   // ---- lens: two rings of light; bring them together
   games.lens = { tail: 2.4,
-    start: function (g) { g.x = .85; g.y = -.6; g.vx = 0; g.vy = 0; g.hold = 0; g.lens = B.piece(g.o.rig || 'kittiwake', g.o.plates || ['core', 'shade_l', 'shade_r']); g.ly = g.o.up || .30; g.lz = g.o.back || 0; g.lens.position.set(0, g.ly, g.lz); g.lens.rotation.y = Math.PI; g.lens.scale.setScalar(1.7); g.grp.add(g.lens); g.junk.push(g.lens); g.camP = g.o.eye || g.p(.02, .42, -.95); g.camA = g.o.see || g.p(0, .30, 0); g.fov = 36; g.loop = SR.Audio ? SR.Audio.loop('coilHum') : null; g.glow = g.lens.mat.userData.u.uGlow.value[0]; g.g0 = g.glow.w; },
+    start: function (g) { g.x = .85; g.y = -.6; g.vx = 0; g.vy = 0; g.hold = 0; g.lens = g.o.make ? g.o.make() : B.piece(g.o.rig || 'kittiwake', g.o.plates || ['core', 'shade_l', 'shade_r']); g.ly = g.o.up || .30; g.lz = g.o.back || 0; g.lens.position.set(0, g.ly, g.lz); g.lens.rotation.y = Math.PI; g.lens.scale.setScalar(1.7); g.grp.add(g.lens); g.junk.push(g.lens); g.camP = g.o.eye || g.p(.02, .42, -.95); g.camA = g.o.see || g.p(0, .30, 0); g.fov = 36; g.loop = SR.Audio ? SR.Audio.loop('coilHum') : null; g.glow = g.lens.mat.userData.u.uGlow.value[0]; g.g0 = g.glow.w; },
     step: function (g, dt) { g.vx += (In.look.x * 2.6 / Math.max(dt, .008) + In.move.x * 1.6 - g.vx) * Math.min(1, 9 * dt); g.vy += (-In.look.y * 2.6 / Math.max(dt, .008) + In.move.y * 1.6 - g.vy) * Math.min(1, 9 * dt); var dr = .20 * (1 - g.hold); g.x = M.clamp(g.x + (g.vx * .30 + Math.sin(g.t * .9) * dr) * dt, -1, 1); g.y = M.clamp(g.y + (g.vy * .30 + Math.cos(g.t * 1.3) * dr) * dt, -1, 1); var d = Math.hypot(g.x, g.y); g.near = 1 - M.sat(d / .9); g.hold = M.sat(g.hold + dt * (d < .17 ? .62 : -.6)); this.pose(g, dt); if (g.loop) g.loop.set(.1 + .5 * g.near, .5 + .9 * g.near); if (g.hold >= 1) { win(g); snd('beamFire', { vol: .6 }); snd('jobDone'); Cam.shake(.4); if (SR.settings.flashes) SR.R.flash.set(.24, .2, .12); F.light(g.p(0, g.ly, g.lz - .3, v0), 9, 1.2, [1, .8, .45], 9); F.ring(v0.x, v0.y, v0.z, .1, 3, .6, [4, 3, 1.4], { n: g.F, a: .8 }); } },
     pose: function (g, dt) { g.lens.rotation.x = -g.y * .5; g.lens.rotation.y = Math.PI + g.x * .6; g.glow.w = g.win ? M.damp(g.glow.w, 7, 6, dt) : .4 + 2.4 * g.near * g.near; }, after: function (g, dt) { g.x = M.damp(g.x, 0, 8, dt); g.y = M.damp(g.y, 0, 8, dt); this.pose(g, dt); g.p(0, g.ly, g.lz - .12, v0); F.glow(v0.x, v0.y, v0.z, .42 + .06 * Math.sin(g.t * 20), [2.2, 1.5, .6], .04); },
     hud: function (g, c, W, H, U) { SR.Hud.proj(g.p(0, g.ly, g.lz, v0), v1); var R = 78 * U, x = v1.x, y = v1.y; if (g.win) return; ring(c, x, y, R, 4 * U, 'rgba(246,237,220,.85)'); ring(c, x + g.x * 210 * U, y - g.y * 210 * U, R, 4 * U, g.near > .8 ? GOLD : ICE); if (g.hold > 0) ring(c, x, y, R + 12 * U, 7 * U, GOLD, -Math.PI / 2, -Math.PI / 2 + TAU * g.hold); key(c, 'look', 'Bring the two rings together, and hold', W / 2, low(.92, H, W), U); }

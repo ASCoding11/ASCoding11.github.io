@@ -87,9 +87,13 @@ The lines are in `js/lines.js` (ids in brackets) and already recorded.
   Three building jobs: press the shell, wind the coil, seat the lens. The long suit-up, feet to helmet, Tern calling the parts. The doors
   open. Rise and hover; eight channel lights, each flown through; boost; sparkcasters on old buoys; sprats; the Big Light on the wreck on
   Gannet Rock; the storm comes; catch a bolt on purpose. A light at Porthveor where there is none.
-* **4 False Light** (coast, storm). Land hard on the quay; paint the six holding the harbour crew and drop them at once; the square; three
-  gunboats; push the *Marigold* off the Teeth; chase the false light out among the stacks; it is Vane's launch. The rig goes dark. Home:
-  Vane takes the lens. Kit wakes, puts the Kettle's lamp in the breast ("ten minutes"), and fills it from the storm.
+* **4 False Light** (coast, storm). Porthveor: the Wreckers have the harbour crew up on the sheerlegs in a fish cage. The brake is cut, so
+  get under it and set it down. Six rifles on the quay: mark all six and let go once. The square; three gunboats; push the *Marigold* off
+  the Teeth and, when the charge is gone, call the lightning through the rig and into her hull; chase the false light out among the stacks:
+  it is Vane's launch ("I sank eleven. Go home, dear."). Limping home, a bolt puts the Penny Light out with eleven boats running for it. Kit
+  takes the lens out of the breast and seats it in the great lamp, and they turn. Then the Breakwater comes up out of the sea and takes the
+  whole lantern off the tower. The boathouse: a bull's-eye off the old light, 140 years old and cracked ("I would give it ten minutes").
+  Drag the dead rig to the stand, seat the glass, fill it from the storm.
 * **5 The Eye** (coast, storm then eye). Through the storm wall; quiet; three masts; the Breakwater stands up. Arms (chains at the shoulders),
   the feeding mast on her back, the lamp on top (our lens). Last blow: hold the other end of the bolt. Kit pulls Vane out of the sea.
   Dawn on the quay: "That was me." Tern's last forecast.

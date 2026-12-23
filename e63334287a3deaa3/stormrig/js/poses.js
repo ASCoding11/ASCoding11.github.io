@@ -52,6 +52,8 @@
     dive: { back: [-2, 10, 0], head: [-24, -6, 0], armR: arm([-.14, .965, .22], [.02, .995, .08], [0, .99, .1], [.9, 0, -.4], 28), armL: arm([.36, -.90, -.24], [.10, -.98, -.16], [.05, -.98, -.2], [-.9, 0, -.4], 0), l: leg([.05, -.98, -.18], [.01, -.90, -.44], [.02, -.95, -.3]), r: leg([-.06, -.96, .26], [-.02, -.82, -.57], [-.02, -.95, -.3]) },
     // both palms out: the heavy blast (the arms themselves are aimed by the player's code)
     brace: { back: [-3, 0, 0], head: [0, 0, 0], arm: arm([.34, -.30, .89], [-.02, .02, .999], [0, .55, .83], [0, -.5, .86], 10), l: leg([.18, -.90, .40], [.04, -.93, -.36], [.12, -.6, .79]), r: leg([-.18, -.97, -.16], [-.05, -.84, -.53], [-.14, -.80, .58]) },
+    // shoving at something forty times your size: flat out behind both palms, chin up, one knee driving
+    push: { back: [-9, 0, 0], head: [-42, 0, 0], arm: arm([.52, .56, .64], [-.12, .93, .34], [.02, .45, -.89], [0, .89, .46], 14), l: leg([.10, -.985, .14], [.03, -.94, -.34], [.04, -.30, .95]), r: leg([-.14, -.78, .61], [-.05, -.97, -.24], [-.04, -.24, .97]) },
     // standing inside the frame while the suit goes on: arms out from the sides, feet apart, chin level
     stand: { back: [0, 0, 0], head: [0, 0, 0], arm: arm([.74, -.67, 0], [.66, -.74, .10], [.62, -.77, .14], [-.1, -.3, -.95], 0), l: leg([.15, -.989, 0], [.10, -.99, -.06], [.2, 0, .98]), r: leg([-.15, -.989, 0], [-.10, -.99, -.06], [-.2, 0, .98]) },
     // Kettle: how a tonne and a half of boiler makes you stand. Mixed in lightly over the captured walks (arms and spine)

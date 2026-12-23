@@ -179,23 +179,23 @@
   // look: exp exposure, lift, sat, cool (shadows), warm (highlights), con, vig, bloom, glow (how bright a thing must be to bloom)
   R.ATMOS = {
     // the evening Kit comes home: the sun low under the edge of the cloud, everything gold on one side and slate on the other
-    home: { beams: .15, sun: [-0.66, 0.2, 0.5], sunCol: '#ffc07e', sunI: 3.3, zenith: '#3b5f8f', horizon: '#f2c795', ground: '#37424c', hemiSky: '#9db4d2', hemiGround: '#6d6a5a', hemiI: 0.95, fog: '#d8bfa4', fogD: 0.00034, fogH: 260, haze: 1.7,
+    home: { disc: 1, beams: .15, sun: [-0.66, 0.2, 0.5], sunCol: '#ffc07e', sunI: 3.3, zenith: '#3b5f8f', horizon: '#f2c795', ground: '#37424c', hemiSky: '#9db4d2', hemiGround: '#6d6a5a', hemiI: 0.95, fog: '#d8bfa4', fogD: 0.00034, fogH: 260, haze: 1.7,
       cloud: { cov: 0.5, soft: 0.22, scale: 1, k: 0.95, lit: [1.7, 1.16, 0.72], dark: [0.26, 0.27, 0.36] }, ceil: [620, 0.95], rain: 0, wet: 0.25, sea: { swell: 0.75, deep: '#0d3040', shallow: '#2f7f7c', foam: 0.8 }, env: 1,
       look: { exp: 1.02, lift: 1.3, sat: 1.1, cool: [-0.016, 0.003, 0.028], warm: [1.07, 1.0, 0.9], con: 1.08, vig: 0.3, bloom: 0.12, glow: 1.1 } },
     // the raid: storm at dusk. Slate blue, a sulphur break low in the west, every lamp a warm hole in it
-    storm: { beams: .6, sun: [-0.66, 0.24, 0.42], sunCol: '#c99c5c', sunI: 1.05, zenith: '#0e1622', horizon: '#74613a', ground: '#0a0f14', hemiSky: '#6a84aa', hemiGround: '#262e38', hemiI: 1.0, fog: '#26313b', fogD: 0.0008, fogH: 220, haze: 0.34,
+    storm: { disc: 0, beams: .6, sun: [-0.66, 0.24, 0.42], sunCol: '#c99c5c', sunI: 1.05, zenith: '#0e1622', horizon: '#74613a', ground: '#0a0f14', hemiSky: '#6a84aa', hemiGround: '#262e38', hemiI: 1.0, fog: '#26313b', fogD: 0.0008, fogH: 220, haze: 0.34,
       cloud: { cov: 0.09, soft: 0.45, scale: 1.25, k: 1, lit: [0.125, 0.14, 0.17], dark: [0.013, 0.019, 0.031] }, ceil: [430, 0.8], rain: 0.85, wet: 1, sea: { swell: 1.9, deep: '#0a1d26', shallow: '#2a4f50', foam: 1.3 }, env: 0.9,
       look: { exp: 1.32, lift: 1.12, sat: 1.08, cool: [-0.018, 0.004, 0.036], warm: [1.08, 1.0, 0.88], con: 1.1, vig: 0.36, bloom: 0.16, glow: 0.9 } },
     // inside the storm: walls of cloud all round and one tall well of pale light down the middle
-    eye: { beams: .5, sun: [0.18, 0.93, 0.3], sunCol: '#e8e6c6', sunI: 1.9, zenith: '#56707a', horizon: '#3d4a50', ground: '#10171c', hemiSky: '#9fb6b8', hemiGround: '#2c3a40', hemiI: 0.9, fog: '#5f6f73', fogD: 0.00125, fogH: 300, haze: 0.7,
+    eye: { disc: 0, beams: .5, sun: [0.18, 0.93, 0.3], sunCol: '#e8e6c6', sunI: 1.9, zenith: '#56707a', horizon: '#3d4a50', ground: '#10171c', hemiSky: '#9fb6b8', hemiGround: '#2c3a40', hemiI: 0.9, fog: '#5f6f73', fogD: 0.00125, fogH: 300, haze: 0.7,
       cloud: { cov: 0.18, soft: 0.45, scale: 1.1, k: 1, lit: [0.62, 0.66, 0.6], dark: [0.05, 0.065, 0.085] }, ceil: [520, 0.35], rain: 0.5, wet: 1, sea: { swell: 2.4, deep: '#08191f', shallow: '#305a58', foam: 1.5 }, env: 0.95,
       look: { exp: 1.3, lift: 1.3, sat: 1.04, cool: [-0.016, 0.008, 0.03], warm: [1.05, 1.01, 0.9], con: 1.1, vig: 0.34, bloom: 0.16, glow: 0.95 } },
     // the morning after
-    dawn: { beams: .15, sun: [0.72, 0.17, 0.5], sunCol: '#ffd3a6', sunI: 3.1, zenith: '#5a86b8', horizon: '#f7d9c0', ground: '#4b5660', hemiSky: '#b7c9de', hemiGround: '#8a8272', hemiI: 1.0, fog: '#ecd6c6', fogD: 0.0003, fogH: 260, haze: 1.6,
+    dawn: { disc: 1, beams: .15, sun: [0.72, 0.17, 0.5], sunCol: '#ffd3a6', sunI: 3.1, zenith: '#5a86b8', horizon: '#f7d9c0', ground: '#4b5660', hemiSky: '#b7c9de', hemiGround: '#8a8272', hemiI: 1.0, fog: '#ecd6c6', fogD: 0.0003, fogH: 260, haze: 1.6,
       cloud: { cov: 0.62, soft: 0.2, scale: 0.8, k: 0.8, lit: [1.7, 1.3, 1.08], dark: [0.5, 0.46, 0.56] }, ceil: [900, 0.95], rain: 0, wet: 0.35, sea: { swell: 0.5, deep: '#0f3b4e', shallow: '#3d9a93', foam: 0.7 }, env: 1,
       look: { exp: 0.98, lift: 1.25, sat: 1.1, cool: [-0.012, 0.003, 0.022], warm: [1.05, 1.0, 0.94], con: 1.06, vig: 0.26, bloom: 0.1, glow: 1.2 } },
     // under the sea bed: no sky at all. The lamps are in the light volume; this is only what leaks
-    mine: { beams: 1, flashK: .3, fireK: .26, sun: [0.2, 0.9, 0.3], sunCol: '#8fb0c8', sunI: 0, zenith: '#04070a', horizon: '#0a1114', ground: '#020304', hemiSky: '#3c5560', hemiGround: '#1c1712', hemiI: 0.16, fog: '#0b1316', fogD: 0.011, fogH: 60, haze: 0, inside: true,
+    mine: { disc: 0, beams: 1, flashK: .3, fireK: .26, sun: [0.2, 0.9, 0.3], sunCol: '#8fb0c8', sunI: 0, zenith: '#04070a', horizon: '#0a1114', ground: '#020304', hemiSky: '#3c5560', hemiGround: '#1c1712', hemiI: 0.16, fog: '#0b1316', fogD: 0.011, fogH: 60, haze: 0, inside: true,
       cloud: { cov: 0.9, soft: 0.1, scale: 1, k: 0, lit: [0, 0, 0], dark: [0, 0, 0] }, ceil: [600, 1], rain: 0, wet: 0.35, sea: { swell: 0.02, deep: '#06181b', shallow: '#0e3a3a', foam: 0 }, env: 0.5,
       look: { exp: 1.5, lift: 1.5, sat: 1.08, cool: [-0.012, 0.006, 0.026], warm: [1.08, 1.0, 0.86], con: 1.08, vig: 0.42, bloom: 0.17, glow: 0.85 } }
   };
@@ -207,7 +207,7 @@
     R.atmos = a;
     R.sunDir.set(a.sun[0], a.sun[1], a.sun[2]).normalize();
     var u = R.skyU; u.uSunDir.value.copy(R.sunDir); u.uZenith.value.copy(SR.col(a.zenith)); u.uHorizon.value.copy(SR.col(a.horizon)); u.uSunCol.value.copy(SR.col(a.sunCol)); if (a.inside) u.uSunCol.value.setScalar(0); u.uGround.value.copy(SR.col(a.ground)); u.uHaze.value = a.haze;
-    var cu = R.cloudU, cl = a.cloud; cu.uCloud.value.set(cl.cov, cl.soft, cl.scale, cl.k); cu.uCloudLit.value.fromArray(cl.lit); cu.uCloudDark.value.fromArray(cl.dark); cu.uCeil.value.set(a.ceil[0], a.ceil[1], 0, 0);
+    var cu = R.cloudU, cl = a.cloud; cu.uCloud.value.set(cl.cov, cl.soft, cl.scale, cl.k); cu.uCloudLit.value.fromArray(cl.lit); cu.uCloudDark.value.fromArray(cl.dark); cu.uCeil.value.set(a.ceil[0], a.ceil[1], 0, 0); cu.uDisc.value = a.disc;
     R.sun.color.copy(SR.col(a.sunCol)); R.sun.intensity = R.sunI = a.sunI; R.sun.visible = a.sunI > 0; R.hemi.color.copy(SR.col(a.hemiSky)); R.hemi.groundColor.copy(SR.col(a.hemiGround)); R.hemi.intensity = R.hemiI = a.hemiI;
     R.fog.color.copy(SR.col(a.fog)); R.fog.density = a.fogD; R.rimU.value.copy(R.hemi.color).multiplyScalar(a.hemiI * 0.34); R.wet.value = a.wet;
     var f = R.fogU.value, z = u.uZenith.value, hz = u.uHorizon.value, sc = u.uSunCol.value;

@@ -70,20 +70,38 @@
           ' if ( rgC.z == 1. || rgC.z == 4. ) hh += wB.g * .0011 + rgW.g * .0008 + rgW.b * .00012;',
           ' if ( fd > 0. ) { vec3 r1 = cross( dpy, normal ), r2 = cross( normal, dpx ); float dt = dot( dpx, r1 ); vec3 gr = sign( dt ) * ( dFdx( hh ) * r1 + dFdy( hh ) * r2 ); normal = normalize( mix( normal, normalize( abs( dt ) * normal + gr ), fd ) ); } }'].join('\n'))
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\n material.clearcoat = rgCoat;\n#endif')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += rgGlow + vec3( .6, .8, 1. ) * uFlash;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += rgGlow' + (opts.facet ? ' * ( .10 + 1.7 * pow( 1. - saturate( dot( normal, normalize( vViewPosition ) ) ), 1.5 ) + .5 * smoothstep( .012, .0, length( vRo.xy ) ) )' : '') + ' + vec3( .6, .8, 1. ) * uFlash;')
         .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n { float a = vRg.y; float am = mix( a, 1., .1 ); reflectedLight.indirectDiffuse *= am; reflectedLight.indirectSpecular *= mix( a * a, 1., .08 ); reflectedLight.directDiffuse *= mix( a, 1., .55 ); reflectedLight.directSpecular *= mix( a, 1., .4 ); float hv = saturate( dot( normal, normalize( vViewPosition ) ) ); reflectedLight.indirectSpecular += uHero * ( pow( 1. - hv, 2.6 ) * smoothstep( 0., .25, hv ) * ( .3 + .7 * a ) + .05 * a * diffuseColor.rgb );\n#ifdef USE_CLEARCOAT\n clearcoatSpecularIndirect *= mix( a * a, 1., .08 ); clearcoatSpecularDirect *= mix( a, 1., .4 );\n#endif\n }');
       Rig.oneBone(s); SR.R.light(s);
       if (opts.patch) opts.patch(s);
     };
-    m.customProgramCacheKey = function () { return 'sr-rig-' + (coat ? 'c' : 's') + (opts.key || ''); };
+    m.customProgramCacheKey = function () { return 'sr-rig-' + (coat ? 'c' : 's') + (opts.key || '') + (opts.facet ? 'f' : ''); };
     return m;
   };
+  // something small made here rather than in Blender, in the same paint: parts = [[geometry, zone, x, y, z, turn x, turn y, turn z, edge wear 0..1], ...]
+  Rig.bake = function (parts) {
+    var P = [], N = [], U = [], K = [], I = [], m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(0, 0, 0, 'YXZ'), v = new T.Vector3(), n = new T.Vector3(), nm = new T.Matrix3(), one = new T.Vector3(1, 1, 1), base = 0;
+    parts.forEach(function (p, k) {
+      var g = p[0], a = g.attributes.position, b = g.attributes.normal, z = g.attributes._zone, i; m.compose(v.set(p[2] || 0, p[3] || 0, p[4] || 0), p[5] && p[5].isQuaternion ? p[5] : q.setFromEuler(e.set(p[5] || 0, p[6] || 0, p[7] || 0)), one); nm.getNormalMatrix(m);
+      for (i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); n.fromBufferAttribute(b, i); var ax = Math.abs(n.x), ay = Math.abs(n.y), az = Math.abs(n.z); U.push((ax > ay && ax > az ? v.z : v.x) / 16, (ay > ax && ay > az ? v.z : v.y) / 16); v.applyMatrix4(m); n.applyMatrix3(nm).normalize(); P.push(v.x, v.y, v.z); N.push(n.x, n.y, n.z); K.push(z ? z.getX(i) : p[1], Math.round((p[8] == null ? .35 : p[8]) * 255), 238, k % 251); }
+      if (g.index) for (i = 0; i < g.index.count; i++) I.push(g.index.getX(i) + base); else for (i = 0; i < a.count; i++) I.push(i + base); base += a.count;
+    });
+    var o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); o.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); o.setAttribute('_mat', new T.Uint8BufferAttribute(K, 4)); o.setIndex(I); o.computeBoundingSphere(); return o;
+  };
+  // a round bar from one point to another, for the same
+  Rig.bar = function (a, b, r0, r1, zone, sides) { var d = new T.Vector3().subVectors(b, a), L = d.length(), g = new T.CylinderGeometry(r1 == null ? r0 : r1, r0, L, sides || 8, 1); return [g, zone, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()), 0, 0, .2]; };
   // every vertex belongs to exactly one plate, so fetch one matrix rather than blend four
   Rig.oneBone = function (s) { s.vertexShader = s.vertexShader.replace('#include <skinbase_vertex>', '#ifdef USE_SKINNING\n mat4 boneMatX = getBoneMatrix( skinIndex.x );\n#endif').replace('#include <skinning_vertex>', '#ifdef USE_SKINNING\n transformed = ( bindMatrixInverse * ( boneMatX * ( bindMatrix * vec4( transformed, 1.0 ) ) ) ).xyz;\n#endif'); };
   Rig.depthMaterial = function () { var m = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }); m.onBeforeCompile = Rig.oneBone; m.customProgramCacheKey = function () { return 'sr-rig-depth'; }; return m; };
 
   // ---------------------------------------------------------------- loading
   Rig.protos = {};
+  // the fine one and the plain one in one geometry: the picture draws the first, its shadow only needs the second
+  function flat(p) { if (!p.isInterleavedBufferAttribute) return p; var d = p.data, s = p.itemSize, x = new d.array.constructor(p.count * s), i, j; for (i = 0; i < p.count; i++) for (j = 0; j < s; j++) x[i * s + j] = d.array[i * d.stride + p.offset + j]; return { array: x, itemSize: s, normalized: p.normalized }; }
+  function both(a, b) {
+    var g = new T.BufferGeometry(), na = a.attributes.position.count, k, x, i; for (k in a.attributes) { var p = a.attributes[k], q = b.attributes[k]; if (!q) continue; p = flat(p); q = flat(q); if (p.array.constructor !== q.array.constructor || p.itemSize !== q.itemSize || p.normalized !== q.normalized) return null; x = new p.array.constructor(p.array.length + q.array.length); x.set(p.array); x.set(q.array, p.array.length); g.setAttribute(k, new T.BufferAttribute(x, p.itemSize, p.normalized)); }
+    x = new Uint32Array(a.index.count + b.index.count); x.set(a.index.array); for (i = 0; i < b.index.count; i++) x[a.index.count + i] = b.index.array[i] + na; g.setIndex(new T.BufferAttribute(x, 1)); g.boundingSphere = a.boundingSphere; g.n0 = a.index.count; g.n1 = b.index.count; return g;
+  }
   Rig.parse = function (gltf, name) {
     var P = { name: name, lods: [], plates: null, extra: {} };
     gltf.scene.traverse(function (o) {
@@ -92,6 +110,7 @@
       for (var i = 0; i < n; i++) { si[i * 4] = a.getW(i); sw[i * 4] = 255; }
       g.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(sw, 4, true)); g.boundingSphere = new T.Sphere(new V3(0, 1, 0), 2.6); P.lods.push(g);
     });
+    if (P.lods.length > 1) P.both = both(P.lods[0], P.lods[1]);
     P.index = {}; P.plates.forEach(function (p, i) { P.index[p.name] = i; p.pivot = new V3().fromArray(p.pivot); if (p.axis) p.axis = new V3().fromArray(p.axis).normalize(); p.out = new V3().fromArray(p.out || [0, 0, 1]); });
     return Rig.protos[name] = P;
   };
@@ -102,7 +121,7 @@
     o = o || {}; var n = P.plates.length, bones = []; for (var i = 0; i < n; i++) bones.push(dummy);
     var sk = new T.Skeleton(bones, bones.map(function () { return I4; })); sk.update = function () { if (sk.boneTexture) sk.boneTexture.needsUpdate = true; }; // plates write the matrices themselves
     var mk = function (g) { var m = new T.SkinnedMesh(g, mat); m.bindMode = 'detached'; m.bind(sk, I4); m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true; m.customDepthMaterial = Rig.depth || (Rig.depth = Rig.depthMaterial()); return m; };
-    var R = { proto: P, mat: mat, u: mat.userData.u, skeleton: sk, meshes: P.lods.map(mk), group: new T.Group(), plates: [], by: {} };
+    var R = { proto: P, mat: mat, u: mat.userData.u, skeleton: sk, meshes: P.lods.map(mk), group: new T.Group(), plates: [], by: {} }, B = P.both; if (B) { R.meshes[0].geometry = B; R.meshes[0].onBeforeRender = function () { B.setDrawRange(0, B.n0); }; R.meshes[0].onBeforeShadow = function () { B.setDrawRange(B.n0, B.n1); }; }
     R.meshes.forEach(function (m, i) { m.visible = i === 0; R.group.add(m); });
     P.plates.forEach(function (p, i) { var q = { i: i, def: p, joint: p.joint, on: true, pos: new V3(), rot: new Q4(), turn: 0, slide: 0, scale: 1, free: null, m: new M4() }; R.plates.push(q); R.by[p.name] = q; });
     R.lod = function (k) { R.meshes.forEach(function (m, i) { m.visible = i === k; }); };
