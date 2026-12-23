@@ -174,7 +174,7 @@
   V.near = function (p) {
     var best = null, bd = 2.3;
     V.list.forEach(function (v) {
-      if (v.driver || v.dead || (v.traffic && Math.abs(v.v) > 3)) return;
+      if (v.driver || v.dead || (v.ai && !v.ai.out) || (v.traffic && Math.abs(v.v) > 3)) return;
       var d = Math.min(doorPoint(v, _dp).distanceTo(p.pos), Math.hypot(v.pos.x - p.pos.x, v.pos.z - p.pos.z) - v.ty.wid / 2);
       if (Math.abs(v.pos.y - p.pos.y) < (v.ty.water ? 2.6 : 1.8) && d < bd) { bd = d; best = v; }   // (a launch rides 1.7 m under a quay and bobs)
     });
@@ -389,7 +389,7 @@
       var cd = cam.position.distanceTo(v.pos);
       setLod(v, v.driver === p || cd < farD ? 0 : cd < hideD ? 1 : 2);
       if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
-      else if (v.ai) stepAI(v, dt);
+      else if (v.ai && !v.driver) stepAI(v, dt);   // (a saloon the player has taken is theirs to drive)
       else if (!v.driver && (Math.abs(v.v) > 0.05 || v.air)) { drive(v, dt, 0, 0, true); hitPeople(v); v.hit = 0; }   // rolls to a stop
       else if (!v.driver && v.ty.water && cd < 200) float(v, dt, 0, 0);   // lies at its berth
       if (v.dead && !v.ty.water) { v.smokeT = (v.smokeT || 0) - dt; if (v.smokeT <= 0) { v.smokeT = 0.14; RP.FX.dust(v.pos.x + Math.sin(v.yaw) * 1.3, v.pos.y + 0.9, v.pos.z + Math.cos(v.yaw) * 1.3, 0, 1, 0, '#2b2b2b', 1, 1.1, 0.8); } }
