@@ -138,10 +138,11 @@ CHAIN = {s['words'] for s in SF if sum(q['words'] == s['words'] for q in SF) > 1
 # ---------------------------------------------------------------- front by front
 OUT = collections.defaultdict(list); stat = collections.Counter(); kinds = collections.Counter(); LOOKS = [l.split()[0] for l in re.search(r"KINDS = \[(.*?)\]\.map", open(ROOT + '/js/city/shopfront.js').read(), re.S)[1].replace("'", '').replace(',', '').split('\n') if l.strip()]
 def look(k): return LOOKS.index(k)
-BUSY = set('ct can li kt j47 stm curry flo soho nolita tsq fifth mad 34 eastv les vil garment bow'.split())
+BUSY = set('hk stm chelsea gram ct can li kt j47 stm curry flo soho nolita tsq fifth mad 34 eastv les vil garment bow'.split())
 # streets where every ground floor is a shop, whatever the data has missed
+LONOF = {id(f): LON[i] for i, f in enumerate(FR)}
 def always(f, ar, la):
-    a = set(ar); return f.name == 'broadway' and 40.7185 < la < 40.7480 or 'soho' in a and f.name in ('princest', 'springst', 'wbroadway', 'greenest', 'woosterst', 'mercerst', 'broomest', 'grandst') or a & {'can', 'j47', 'li'} != set() or f.name in ('mottst', 'baxterst', 'bayardst', 'elizabethst') and 'ct' in a or f.name == '5av' and 40.7365 < la < 40.7640
+    a = set(ar); return f.name == 'broadway' and 40.7185 < la < 40.7480 or 'soho' in a and f.name in ('princest', 'springst', 'wbroadway', 'greenest', 'woosterst', 'mercerst', 'broomest', 'grandst') or a & {'can', 'j47', 'li'} != set() or f.name in ('mottst', 'baxterst', 'bayardst', 'elizabethst') and 'ct' in a or f.name == '5av' and 40.7365 < la < 40.7640 or f.name in ('8av', '9av') and 40.7530 < la < 40.7665 or f.name == '2av' and 40.7220 < la < 40.7345 or f.name == 'stmarkspl' or f.name in ('w14st', 'e14st', 'w34st', 'w23st', 'e23st') and -74.0010 < LONOF.get(id(f), 0) < -73.9840
 def lay(f, i):
     ar = area(f, LAT[i], LON[i]); sd = h(round(f.x * 4), round(f.z * 4), 7); seed = int(sd * 1e9); f.ar = ar; typ = next((TYPICAL[a] for a in ar if a in TYPICAL), TYPICAL['*']).split()
     if f.stoop or f.L < 2.6 or f.gh < 2.5: return None
