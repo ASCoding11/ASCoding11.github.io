@@ -486,6 +486,8 @@ Then the diner, the notebook, salt cellars for guards, and **the board**.
 
 **Medals:** *It took two* (neither of you let go) · *Every box* · *With a view* (went down by the cradle).
 
+**As built (12 to 16):** 13's three addresses are Tompkins Square, the Seaport and Little Italy. 14 is two minutes of getting ready, three waves, and Odell. 15's lobby is the street in front of the tower until there is a room for it; its terrace is the real walkway round the crown. In 16 the drive starts at the Flatiron (from the diner it is 9 km), the white room, the vault, the lift and the cradle are built by `js/story/tower.js` at their real height, and each of the seven things found in 15 does something: `lift` `cradle` `power` `desk` open choices, `guards` takes a guard away, `next` starts you half way across, `stairs` gives 20 s more inside.
+
 ## 7. Side work
 
 Each kind asks a different question, takes 2 to 6 minutes, never runs out, and says something about the place it's in. Each has a person in it.

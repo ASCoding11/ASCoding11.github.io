@@ -7,6 +7,7 @@
   'use strict';
   var K = RP.Story, T = RP.Talk, H = 'haleMeridian', DARK = '#2f5a45', A = K.tower, CASH = 57000, LOADS = 8, DEEDS = [40, 25, 25, 25, 25, 24, 24, 24], INSIDE = 105;
   var OVER = { x: 3000, z: 5800 }, DECK = [1060, 5222, 2926, 5806];
+  var LIT = 12;                 // up there nothing has a window: it's noon as far as the light goes, or people would be black shapes at 4 a.m.
   var FROM = 'flatiron';          // the drive starts here, not at the diner: 9 km of night traffic is six minutes with nothing in them
   var KITUP = { lift: ['koreatown', 'Fetch the overalls'], out: ['empireState', 'Fetch the climbing gloves'], front: ['garden', 'Fetch the dustbin lids'] };
   var KITDN = { cradle: ['bryantPark', 'Fetch a new rope'], shaft: ['timesSquare', 'Fetch the brake pads'], front: ['rockefeller', 'Fetch forty umbrellas'] };
@@ -48,13 +49,13 @@
         fail: function (mm) { return mm.cars.duchess.dead ? 'Not the Duchess. Not tonight' : null; } },
 
       { id: 'sandwich', text: '', at: null, checkpoint: true,
-        enter: function (mm) { K.unmark(mm, 'kitup'); K.unmark(mm, 'kitdown'); K.halt(K.car0()); K.fade(function () { if (RP.Clock) RP.Clock.set(2.67); K.be('jonah', street(-8, 12)); K.lock(true); K.face(K.person(mm, 'mara', street(-9.4, 11))); K.face(K.person(mm, 'nell', street(-7, 10.4))); K.say(mm, 'sandwich', { then: function () { mm.ate = true; } }); }); },
+        enter: function (mm) { K.unmark(mm, 'kitup'); K.unmark(mm, 'kitdown'); K.halt(K.car0()); K.fade(function () { if (RP.Clock) RP.Clock.set(2.67); K.be('jonah', Object.assign(street(-8, -11), { yaw: Math.PI })); K.lock(true); K.face(K.person(mm, 'mara', street(-6.4, -11.6))); K.face(K.person(mm, 'nell', street(-9.3, -12.4))); K.say(mm, 'sandwich', { then: function () { mm.ate = true; } }); }); },
         check: function (mm) { if (!mm.ate) return false; K.lock(false); return true; } },
 
       // ---------------------------------------------------------------- up, one of three
       { id: 'uplift', plan: 'uplift', text: 'Ride up with the cleaning', sub: 'Say something a cleaner would say.', at: null, checkpoint: true,
         enter: function (mm) {
-          out(mm); mm.fl = 1; mm.want = 20; mm.stop = 0; K.fade(function () { A.show('car'); K.be('jonah', A.at('car')); K.lock(true); K.face(K.person(mm, 'mara', A.at('car2'))); K.face(K.person(mm, 'guard', A.at('car3'), 'guard')); mm.in = true; });
+          out(mm); mm.fl = 1; mm.want = 20; mm.stop = 0; K.fade(function () { A.show('car'); if (RP.Clock) RP.Clock.set(LIT); K.be('jonah', A.at('car')); K.lock(true); K.face(K.person(mm, 'mara', A.at('car2'))); K.face(K.person(mm, 'guard', A.at('car3'), 'guard')); mm.in = true; });
         },
         check: function (mm, dt) {
           if (!mm.in) return false; if (mm.fl < mm.want) { mm.fl = Math.min(mm.want, mm.fl + dt * 4.2); K.meter(RP.t('Floor {n}', { n: Math.floor(mm.fl) }), mm.fl / 94); return false; }
@@ -75,10 +76,10 @@
         check: function (mm, dt) { K.along(mm, K.who() === 'jonah' ? 'mara' : 'jonah', dt, 3); if (!mm.said.front2) return false; K.both(mm, false); return true; } },
 
       // ---------------------------------------------------------------- the top
-      { id: 'white', text: 'Cross the white room', sub: 'They listen. Keep low, and stay away from them.', at: function () { return A.at('door'); }, checkpoint: true,
+      { id: 'white', text: 'Cross the white room', sub: 'To the round door. They listen: keep low, and stay away from them.', at: null, checkpoint: true,
         enter: function (mm) {
           out(mm); mm.noise = 0; mm.in = false; K.meter(null); RP.emit('music', 'none');
-          K.fade(function () { A.show('cradle', false); A.show('car', false); A.show('white'); A.door(0); var e = A.at('entry'), f = found(); if (f.next) e.z -= 4; if (RP.Clock) RP.Clock.set(3.9); K.be('jonah', e); K.person(mm, 'mara', { x: e.x + 1, y: e.y, z: e.z + 0.8, yaw: e.yaw }); var n = 4 - (f.guards ? 1 : 0) - (mm.m.why === 'form' ? 1 : 0); for (var i = 0; i < n; i++) K.person(mm, 'w' + i, A.at('guard' + (3 - i)), 'guard'); K.say(mm, 'shoes'); mm.in = true; });
+          K.fade(function () { A.show('cradle', false); A.show('car', false); A.show('white'); A.door(0); var e = A.at('entry'), f = found(); if (f.next) e.z -= 4; if (RP.Clock) RP.Clock.set(LIT); K.be('jonah', e); K.person(mm, 'mara', { x: e.x + 1, y: e.y, z: e.z + 0.8, yaw: e.yaw }); var n = 4 - (f.guards ? 1 : 0) - (mm.m.why === 'form' ? 1 : 0); for (var i = 0; i < n; i++) K.person(mm, 'w' + i, A.at('guard' + (3 - i)), 'guard'); K.say(mm, 'shoes'); mm.in = true; });
         },
         check: function (mm, dt) {
           if (!mm.in) return false; K.along(mm, 'mara', dt, 1.8); var s = K.speed(), near = 9, k; for (k in mm.men) if (k[0] === 'w') { var g = mm.men[k], a = A.at('guard' + (3 - +k.slice(1))); near = Math.min(near, K.to(g.pos)); g.yaw = a.yaw + Math.sin((mm.t || 0) * 0.5 + +k[1] * 2) * 1.1; }
@@ -88,14 +89,14 @@
 
       { id: 'four', text: '', at: null, checkpoint: true,
         enter: function (mm) {
-          out(mm); K.meter(null); K.fade(function () { A.show('white'); A.door(0); if (RP.Clock) RP.Clock.set(4); var c = A.at('chair'); K.be('jonah', { x: c.x - 1, y: c.y, z: c.z + 1.8, yaw: Math.PI }); K.lock(true); K.person(mm, 'mara', { x: c.x + 0.4, y: c.y, z: c.z + 2.2, yaw: Math.PI }); K.person(mm, 'hale', { x: c.x + 0.3, y: c.y, z: c.z, yaw: 0 });
+          out(mm); K.meter(null); K.fade(function () { A.show('white'); A.door(0); if (RP.Clock) RP.Clock.set(LIT); var c = A.at('chair'); K.be('jonah', { x: c.x - 1, y: c.y, z: c.z + 1.8, yaw: Math.PI }); K.lock(true); K.person(mm, 'mara', { x: c.x + 0.4, y: c.y, z: c.z + 2.2, yaw: Math.PI }); K.person(mm, 'hale', { x: c.x + 0.3, y: c.y, z: c.z, yaw: 0 });
             K.say(mm, 'four', { do: DO, then: function () { K.say(mm, 'four2', { then: function () { mm.sat = true; } }); } }); });
         },
         check: function (mm) { if (!mm.sat) return false; K.lock(false); return true; } },
 
       { id: 'locks', text: 'Turn it, and hold', sub: 'Both of you. Whatever comes through the door.', at: null, checkpoint: true,
         enter: function (mm) {
-          A.show('white'); A.door(0); if (RP.Clock) RP.Clock.set(4.17); out(mm); mm.turn = -1; mm.opened = false; K.person(mm, 'hale', A.at('chair')); K.say(mm, 'wake'); mm.next = function () {
+          A.show('white'); A.door(0); if (RP.Clock) RP.Clock.set(LIT); out(mm); mm.turn = -1; mm.opened = false; K.person(mm, 'hale', A.at('chair')); K.say(mm, 'wake'); mm.next = function () {
             mm.turn++; var t = TURNS[mm.turn], o = t && (t.who === 'mara' ? 'jonah' : 'mara'), k; for (k in mm.men) if (k !== 'hale') K.gone(mm, k); if (!t) { mm.holds = true; K.say(mm, 'opened', { then: function () { mm.opened = true; } }); return; }
             K.be(t.who, A.at(t.at)); K.person(mm, o, A.at(t.at === 'lockA' ? 'lockB' : 'lockA')); for (k = 0; k < t.men; k++) { var a = A.at('far'); K.person(mm, 'm' + k, { x: a.x - k * 0.5, y: a.y, z: a.z + (k % 2) * 1.2, yaw: a.yaw }, 'guard'); } K.say(mm, t.say); hold(mm, t, o);
           }; mm.next();
@@ -107,7 +108,7 @@
 
       { id: 'boxes', text: 'Take what you can carry', sub: 'Eight armfuls. Nobody will tell you of what.', at: null, checkpoint: true,
         enter: function (mm) {
-          A.show('white'); A.door(1); out(mm); mm.m.letgo = mm.letgo; mm.loads = mm.deeds = mm.cash = mm.nd = 0; mm.look = false; mm.time = mm.full = INSIDE + (found().stairs ? 20 : 0); K.be('jonah', A.at('inside')); K.person(mm, 'mara', Object.assign(A.at('inside'), { x: A.at('inside').x + 1.2 })); K.say(mm, 'inside');
+          A.show('white'); A.door(1); if (RP.Clock) RP.Clock.set(LIT); out(mm); mm.m.letgo = mm.letgo; mm.loads = mm.deeds = mm.cash = mm.nd = 0; mm.look = false; mm.time = mm.full = INSIDE + (found().stairs ? 20 : 0); K.be('jonah', A.at('inside')); K.person(mm, 'mara', Object.assign(A.at('inside'), { x: A.at('inside').x + 1.2 })); K.say(mm, 'inside');
           for (var i = 0; i < 8; i++) shelf(mm, i); (function bag() { K.use(mm, 'cash', { x: 210.6, y: 380, z: -1029.4 }, 'Take an armful of money', 1.6, function () { mm.loads++; mm.cash += CASH; RP.emit('take', mm.cash); K.bark('cash'); K.load(mm.loads * 4); if (mm.loads < LOADS) bag(); }, function () { return room(mm); }); })();
         },
         check: function (mm, dt) {
@@ -129,7 +130,7 @@
         } },
       { id: 'dnshaft', plan: 'dnshaft', text: 'Fall slowly', sub: 'Shout to Dov when the bar is in the red.', at: null, checkpoint: true,
         enter: function (mm) {
-          out(mm); mm.in = false; mm.h = 94; mm.fall = 0; mm.jolt = 0; K.fade(function () { A.show('white', false); A.show('car'); RP.emit('music', 'chase'); K.be('jonah', A.at('car')); K.person(mm, 'mara', A.at('car2')); K.say(mm, 'shaft1'); mm.in = true;
+          out(mm); mm.in = false; mm.h = 94; mm.fall = 0; mm.jolt = 0; K.fade(function () { A.show('white', false); A.show('car'); if (RP.Clock) RP.Clock.set(LIT); RP.emit('music', 'chase'); K.be('jonah', A.at('car')); K.person(mm, 'mara', A.at('car2')); K.say(mm, 'shaft1'); mm.in = true;
             (function brake() { K.use(mm, 'brake', A.at('car'), 'Shout "Brake!"', 0, function () { if (mm.fall > 0.62) { mm.fall = 0.08; K.bark('brake'); RP.emit('rumble', true); } else { K.bark('brakelate'); mm.fall = Math.min(1, mm.fall + 0.1); } brake(); }, function () { return mm.fall > 0.3; }); })(); });
         },
         check: function (mm, dt) {

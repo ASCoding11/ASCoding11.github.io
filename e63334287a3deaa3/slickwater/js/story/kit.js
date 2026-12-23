@@ -140,13 +140,15 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     if (d.back > 0) { d.back -= dt; d.stuck = 0; c.throttle = -0.7; c.brake = 0; c.steer = -Math.sign(w || 1); return; }
     c.steer = Math.max(-1, Math.min(1, w * 1.9)); c.throttle = want > sp ? Math.min(1, (want - sp) * 0.5 + 0.12) : 0; c.brake = want < sp - 0.8 ? Math.min(1, (sp - want) * 0.25) : 0; c.hand = 0;
   }
-  // a way can have a tiny loop where a street meets the wide end of a bridge (200 degrees of turning within 45 m, or 160 within 20): take out the points
+  // a way can have a tiny loop where a street meets the wide end of a bridge (200 degrees of turning within 45 m, 160 within 20, or nearly a full turn within 75, as at the Brooklyn Bridge): take out the points
   // that make it, but never the last one before a long straight: that's the one on the bridge
   function bend(P, a, b, c) { var ux = P[b] - P[a], uz = P[b + 1] - P[a + 1], wx = P[c] - P[b], wz = P[c + 1] - P[b + 1]; return Math.hypot(ux, uz) < 0.5 || Math.hypot(wx, wz) < 0.5 ? 0 : Math.abs(Math.atan2(ux * wz - uz * wx, ux * wx + uz * wz)); }
-  function hook(sum, len) { return sum > 3.5 && len <= 45 || sum > 2.8 && len <= 20 && len > 0; }
+  function hook(sum, len) { return sum > 3.5 && len <= 45 || sum > 2.8 && len <= 20 && len > 0 || sum > 5 && len <= 75; }
+  // the foot of the Brooklyn Bridge: the map's streets meet there in a knot (and its ramp has walls): up Centre Street and sharp right
+  function foot(P) { for (var i = 2; i < P.length - 6; i += 2) if (Math.hypot(P[i] - 1067, P[i + 1] - 5221) < 3 && Math.hypot(P[i + 2] - 1059, P[i + 3] - 5228) < 3) { var a = i; while (a > 2 && Math.hypot(P[a - 2] - 1070, P[a - 1] - 5267) < 12) a -= 2; P.splice(a, i + 4 - a, 1050, 5263, 1052, 5243, 1057, 5232, 1066, 5230); break; } return P; }
   function iron(P) {
-    P = P.slice(); for (var go = 0, i = 2; i < P.length - 2 && go < 60; i += 2) {
-      var sum = 0, len = 0, j = i; for (; j < P.length - 2; j += 2) { if (j > i) { len += Math.hypot(P[j] - P[j - 2], P[j + 1] - P[j - 1]); if (len > 45) break; } sum += bend(P, j - 2, j, j + 2); if (hook(sum, len)) break; }
+    P = foot(P.slice()); for (var go = 0, i = 2; i < P.length - 2 && go < 60; i += 2) {
+      var sum = 0, len = 0, j = i; for (; j < P.length - 2; j += 2) { if (j > i) { len += Math.hypot(P[j] - P[j - 2], P[j + 1] - P[j - 1]); if (len > 75) break; } sum += bend(P, j - 2, j, j + 2); if (hook(sum, len)) break; }
       if (!hook(sum, len) || j >= P.length - 2) continue;
       var best = -1, k, cut = i; for (k = i; k <= j; k += 2) { if (k === j && j > i && Math.hypot(P[j + 2] - P[j], P[j + 3] - P[j + 1]) > 30) break;      // the one the way gets straightest without
         var a = k - 4, d = k + 4, was = bend(P, k - 2, k, k + 2) + (a >= 0 ? bend(P, a, k - 2, k) : 0) + (d < P.length ? bend(P, k, k + 2, d) : 0), now = (a >= 0 ? bend(P, a, k - 2, k + 2) : 0) + (d < P.length ? bend(P, k - 2, k + 2, d) : 0);
@@ -198,7 +200,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   K.mark = function (mm, id, at, name, icon) { id = mm.id + '.' + id; if (mm.marks.indexOf(id) < 0) mm.marks.push(id); var o = { id: id, name: name, icon: icon || 'dot' }; if (typeof at === 'function') o.at = at; else { at = K.at(at); o.x = at.x; o.z = at.z; } RP.Marks.add(o); };
   K.unmark = function (mm, id) { id = mm.id + '.' + id; RP.Marks.del(id); var i = mm.marks.indexOf(id); if (i >= 0) mm.marks.splice(i, 1); };
   K.tip = function (en) { RP.emit('toast', en); };
-  K.meter = function (name, v, warn) { K.metered = name ? [name, v, !!warn] : null; if (RP.HUD && RP.HUD.meter) RP.HUD.meter(name, v, warn); else bar(name, v, warn); };
+  K.meter = function (name, v, warn) { if (name && K.metered && K.metered[0] !== name && RP.HUD && RP.HUD.meter) RP.HUD.meter(K.metered[0], null); K.metered = name ? [name, v, !!warn] : null; if (RP.HUD && RP.HUD.meter) RP.HUD.meter(name, v, warn); else bar(name, v, warn); };
   K.fade = function (fn) {                                                                              // dark, fn, light again (Screens' own once RP.HUD.fade is a function)
     if (RP.HUD && typeof RP.HUD.fade === 'function') return RP.HUD.fade(fn); var f = typeof document !== 'undefined' && document.getElementById && document.getElementById('fade'); if (f && f.classList) { f.classList.add('on'); RP.after(0.5, function () { f.classList.remove('on'); }); } fn();
   };

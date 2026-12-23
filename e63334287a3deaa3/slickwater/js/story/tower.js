@@ -41,7 +41,7 @@
     wall: function (x, y, z, sx, sy, sz) { this.b.push(RP.W.addBox({ x: x, z: z, y0: y, y1: y + sy, hx: sx / 2, hz: sz / 2, yaw: 0, mat: 'metal', see: true, kind: 'room' })); },       // felt, not seen
     go: function () { RP.W.drop(this.b); RP.R.scene.remove(this.g); this.d.forEach(function (q) { q.dispose(); }); }
   };
-  var W1 = '#e4e8ea', W2 = '#d6dbde', GREY = '#8d969c', DK = '#4b5359';
+  var W1 = '#c3c9cd', W2 = '#b2b9be', GREY = '#767f85', DK = '#3d454a';
   var MAKE = {
     white: function (s) {
       var w = 26, d0 = CZ + 10, d1 = CZ - 10, d2 = CZ - 19.6, i, z;
@@ -58,7 +58,7 @@
       // the vault: small, grey shelves on both sides
       s.box(CX, Y - 0.4, (d1 + d2) / 2 - 0.4, 9, 0.4, d1 - d2, '#b9bfc3', { map: 'floor' }); s.box(CX, Y + 3.2, (d1 + d2) / 2 - 0.4, 9, 0.3, d1 - d2, '#a9b0b5', { map: 'floor' }); s.box(CX, Y, d2 - 0.5, 9, 3.2, 0.3, '#b4bbc0', { map: 'wall' }); [-1, 1].forEach(function (q) { s.box(CX + q * 4.6, Y, (d1 + d2) / 2 - 0.4, 0.3, 3.2, d1 - d2, '#b4bbc0', { map: 'wall' }); });
       s.box(CX, Y + 3.1, (d1 + d2) / 2, 0.3, 0.1, 7, '#fff3d6', { soft: true }); shelves = [];
-      for (i = 0; i < 8; i++) { var X = CX + (i % 2 ? 4.12 : -4.12), g = []; z = SPOT['shelf' + i][2]; s.box(X, Y, z, 0.62, 2.5, 1.8, '#7f888e', { map: 'wall' }); for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) g.push(s.box(X + (i % 2 ? -0.32 : 0.32), Y + 0.2 + r * 0.58, z - 0.63 + c * 0.42, 0.1, 0.42, 0.34, (r * 3 + c * 5 + i) % 4 ? '#a7aeb2' : '#9aa2a7', { soft: true })); shelves.push(g); }
+      for (i = 0; i < 8; i++) { var X = CX + (i % 2 ? 4.12 : -4.12), g = []; z = SPOT['shelf' + i][2]; s.box(X, Y, z, 0.62, 2.5, 1.8, '#7f888e', { map: 'wall' }); for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) g.push(s.box(X + (i % 2 ? -0.32 : 0.32), Y + 0.2 + r * 0.58, z - 0.63 + c * 0.42, 0.1, 0.42, 0.34, (r * 3 + c * 5 + i) % 4 ? '#6f7a82' : '#5f6a72', { soft: true })); shelves.push(g); }
       s.box(CX, Y, d2 + 1.6 - 1.4, 1.5, 0.8, 0.8, '#7f9a80', { map: 'wall' }); s.box(CX, Y + 1.0, d2 - 0.2, 2.6, 0.06, 0.4, '#7f888e', {});      // the shelf they leave him on
       // the round door, on its hinge at the left; what Walter scratched is on the inside
       var disc = new THREE.CylinderGeometry(1.62, 1.62, 0.6, 48), ring = new THREE.TorusGeometry(1.2, 0.07, 10, 48), ma = new THREE.MeshBasicMaterial({ color: '#b6bdc2', fog: false }), mb = new THREE.MeshBasicMaterial({ color: '#c79a45', fog: false }), mc = new THREE.MeshBasicMaterial({ color: '#dfe4e6', fog: false }), hub = new THREE.CylinderGeometry(0.34, 0.4, 0.2, 24), face = new THREE.CylinderGeometry(1.45, 1.45, 0.02, 48);
@@ -67,7 +67,7 @@
       var pl = new THREE.PlaneGeometry(1.7, 0.85), pc = document.createElement('canvas'), px, pt, pm; pc.width = 512; pc.height = 256; px = pc.getContext('2d'); px.strokeStyle = '#f2f5f6'; px.fillStyle = '#eef2f4'; px.font = 'italic 62px Georgia, serif'; px.textAlign = 'center'; px.translate(256, 128); px.rotate(-0.05); [RP.t('Told you'), RP.t('it took two.')].forEach(function (q, n) { px.fillText(q, n * 8, n * 76 - 18); px.globalAlpha = 0.35; px.fillText(q, n * 8 + 2, n * 76 - 16); px.globalAlpha = 1; });
       pt = new THREE.CanvasTexture(pc); pt.colorSpace = 'srgb'; pm = new THREE.MeshBasicMaterial({ map: pt, transparent: true, fog: false }); var p5 = new THREE.Mesh(pl, pm); p5.position.set(1.7, 0, -0.32); p5.rotation.y = PI; doorM.add(p5); doorM.position.set(CX - 1.7, Y + 1.6, d1 - 0.1); s.g.add(doorM); s.d.push(disc, ring, hub, face, ma, mb, mc, pl, pt, pm); s.d = s.d.concat(sp); doorB = RP.W.addBox({ x: CX, z: d1 - 0.3, y0: Y, y1: Y + 3.2, hx: 1.7, hz: 0.35, yaw: 0, mat: 'metal', kind: 'room' }); s.b.push(doorB);
     },
-    terrace: function (s) { s.box(CX, 397.6, -985.2, 30, 0.42, 5.4, '#6d6a64', { lit: true, rough: 0.9 }); s.wall(CX, 398, -982.3, 31, 3, 0.3); s.wall(CX, 398, -988.2, 31, 3, 0.3); s.wall(195.6, 398, -985.2, 0.3, 3, 6); s.wall(225.6, 398, -985.2, 0.3, 3, 6); s.box(CX, 398, -982.75, 30, 1.05, 0.08, '#3c342a', { lit: true, metal: 0.6, rough: 0.35, soft: true }); },
+    terrace: function (s) { s.box(CX, 397.6, -985.2, 30, 0.42, 5.4, '#3b3935', { lit: true, rough: 0.9 }); s.wall(CX, 398, -982.3, 31, 3, 0.3); s.wall(CX, 398, -988.2, 31, 3, 0.3); s.wall(195.6, 398, -985.2, 0.3, 3, 6); s.wall(225.6, 398, -985.2, 0.3, 3, 6); s.box(CX, 398, -982.75, 30, 1.05, 0.08, '#3c342a', { lit: true, metal: 0.6, rough: 0.35, soft: true }); },
     car: function (s) {
       var c = SPOT.car, x = c[0], y = c[1], z = c[2], w = 3.4; s.box(x, y - 0.2, z, w, 0.2, w, '#5a5149', { map: 'floor' }); s.box(x, y + 2.7, z, w, 0.2, w, '#d8d2c6', { map: 'floor' }); s.box(x, y + 2.66, z, w * 0.6, 0.05, w * 0.6, '#fff6e2', { soft: true });
       [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(function (q) { s.box(x + q[0] * w / 2, y, z + q[1] * w / 2, q[0] ? 0.1 : w, 2.7, q[0] ? w : 0.1, q[1] === 1 ? '#c2a878' : '#a98d62', { map: 'wall' }); }); s.box(x, y, z + w / 2 - 0.07, 0.03, 2.4, 0.03, '#3a3026', { soft: true }); s.box(x, y + 1, z - w / 2 + 0.12, w - 0.3, 0.06, 0.06, '#e0c48c', { soft: true });
