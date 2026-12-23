@@ -24,7 +24,7 @@
 
   /* ---------- paint ---------- */
   // the yellow-brown of the coat begun in 2019, as Eiffel had it in 1907; darker at the foot than at the top, so that it looks even against the sky
-  const paint = h => { const k = 0.80 + 0.42 * Math.max(0, Math.min(1, h / 290)); return [0.475 * k, 0.262 * k, 0.094 * k]; }, DARK = [0.10, 0.055, 0.03];
+  const paint = h => { const k = 0.80 + 0.42 * Math.max(0, Math.min(1, h / 290)); return [0.385 * k, 0.222 * k, 0.092 * k]; }, DARK = [0.10, 0.055, 0.03];
   const turn = (k, p) => k === 0 ? p : k === 1 ? [-p[1], p[0], p[2]] : k === 2 ? [-p[0], -p[1], p[2]] : [p[1], -p[0], p[2]], w3 = (k, p) => { const q = turn(k, p); return [q[0], q[2], -q[1]]; };
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b, s) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(a[0], a[1], a[2]), unit = a => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], mid = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
@@ -70,7 +70,7 @@
           if (det > 0) [[a1, 1], [c1, -1]].forEach(([o, g]) => { const f = add(o, nn, e), z = 1.5 * w / 0.8, q = [[0, -z], [z * g, -z * 0.55], [z * g, z * 0.55], [0, z]].map(v => add(add(f, s, v[0]), t, v[1])); const c = cross(sub(q[1], q[0]), sub(q[3], q[0])); if (dot(c, nn) < 0) q.reverse(); I.plate(...q, tn); });
         });
         // braces across the inside of the leg
-        const c = [0, 1, 2, 3].map(i => node(i, h1)); I.girder(c[0], c[2], [0, 0, 1], w * 0.7, d * 0.7, tn, sh * 1.2); I.girder(c[1], c[3], [0, 0, 1], w * 0.7, d * 0.7, tn, sh * 1.2);
+        const c = [0, 1, 2, 3].map(i => node(i, h1)); if (k !== 2) I.girder(c[0], c[2], [0, 0, 1], w * 0.7, d * 0.7, tn, sh * 1.2); if (k !== 2) I.girder(c[1], c[3], [0, 0, 1], w * 0.7, d * 0.7, tn, sh * 1.2);
       }
     };
     panels(A, LOW, 0.92, 0.74, 0.115, true); panels(M, MID, 0.78, 0.62, 0.125, false);
@@ -81,19 +81,29 @@
   }
 
   /* ---------- the walls round the feet ---------- */
-  const B0 = 36.2, B1 = 61.8;
+  const B0 = 36.2, B1 = 61.8, WAY = [46.8, 51.2, 2.9];
   function base(T, k) {
     const I = new Iron(T, 'tw-base' + k, k), b = I.b, s1 = [0.92, 0.85, 0.74], s2 = [0.80, 0.735, 0.63], q = [[B0, B0], [B1, B0], [B1, B1], [B0, B1]], c = (B0 + B1) / 2;
-    const ring = (o, y0, y1, tn, key, o2) => { o2 = o2 === undefined ? o : o2; for (let i = 0; i < 4; i++) { const f = (e, d, y) => [c + (e[0] - c) * (1 + d / 12.8), c + (e[1] - c) * (1 + d / 12.8), y], a = q[i], e = q[(i + 1) % 4]; I.plate(f(a, o, y0), f(e, o, y0), f(e, o2, y1), f(a, o2, y1), tn, key || 'lime'); } }, flat = (o, i, y) => { for (let n = 0; n < 4; n++) { const f = (e, d) => [c + (e[0] - c) * (1 + d / 12.8), c + (e[1] - c) * (1 + d / 12.8), y], a = q[n], e = q[(n + 1) % 4]; I.plate(f(a, o), f(e, o), f(e, i), f(a, i), s1, 'pale'); } };
-    ring(0.35, -0.5, 0.75, s2, 'granite'); ring(0.35, 0.75, 0.85, s2, 'granite', 0); ring(0, 0.85, 3.35, s1); ring(0, 3.35, 3.5, s1, 'pale', 0.35); ring(0.35, 3.5, 3.8, s1, 'pale'); ring(0.35, 3.8, 3.95, s1, 'pale', 0.2); flat(0.2, -4.2, 3.95); ring(-4.2, 3.95, 3.4, s1, 'pale');
+    // walls all the way round, o metres out from the middle of the stone; in the south leg (k = 2) with a way through to the stairs, WAY[0] to WAY[1] along the side that faces the middle and WAY[2] high
+    const ring = (o, y0, y1, tn, key, o2) => {
+      o2 = o2 === undefined ? o : o2; for (let i = 0; i < 4; i++) {
+        const f = (e, d, y) => [c + (e[0] - c) * (1 + d / 12.8), c + (e[1] - c) * (1 + d / 12.8), y], a = q[i], e = q[(i + 1) % 4], put = (g, h, z0, z1) => { const p = (t, d, y) => { const u = f(a, d, y), v = f(e, d, y); if (t === null) return u; if (t === 1) return v; return [t, u[1], y]; }, m = (z0 - y0) / (y1 - y0), n = (z1 - y0) / (y1 - y0), d0 = o + (o2 - o) * m, d1 = o + (o2 - o) * n; I.plate(p(g, d0, z0), p(h, d0, z0), p(h, d1, z1), p(g, d1, z1), tn, key || 'lime'); };
+        if (k !== 2 || i || y0 >= WAY[2]) put(null, 1, y0, y1); else { const t = Math.min(y1, WAY[2]); put(null, WAY[0], y0, t); put(WAY[1], 1, y0, t); if (y1 > t) put(null, 1, t, y1); }
+      }
+    }, flat = (o, i, y) => { for (let n = 0; n < 4; n++) { const f = (e, d) => [c + (e[0] - c) * (1 + d / 12.8), c + (e[1] - c) * (1 + d / 12.8), y], a = q[n], e = q[(n + 1) % 4]; I.plate(f(a, o), f(e, o), f(e, i), f(a, i), s1, 'pale'); } };
+    ring(0.35, -0.5, 0.75, s2, 'granite'); ring(0.35, 0.75, 0.85, s2, 'granite', 0); ring(0, 0.85, 3.35, s1); ring(0, 3.35, 3.5, s1, 'pale', 0.35); ring(0.35, 3.5, 3.8, s1, 'pale'); ring(0.35, 3.8, 3.95, s1, 'pale', 0.2); flat(0.2, -4.2, 3.95);
+    if (k !== 2) ring(-4.2, 3.95, 3.4, s1, 'pale'); else {   // the yard the stairs start in, and the passage to it
+      for (let i = 0; i < 4; i++) { const m = 8.6, r = [[-m, -m], [m, -m], [m, m], [-m, m]].map(v => [c + v[0], c + v[1]]), a = r[(i + 1) % 4], e = r[i]; if (i) I.plate([...a, -0.4], [...e, -0.4], [...e, 3.95], [...a, 3.95], s2, 'lime'); else { I.plate([...a, -0.4], [WAY[1], a[1], -0.4], [WAY[1], a[1], 3.95], [...a, 3.95], s2, 'lime'); I.plate([WAY[0], a[1], -0.4], [...e, -0.4], [...e, 3.95], [WAY[0], a[1], 3.95], s2, 'lime'); I.plate([WAY[1], a[1], WAY[2]], [WAY[0], a[1], WAY[2]], [WAY[0], a[1], 3.95], [WAY[1], a[1], 3.95], s2, 'lime'); I.wall([a[0], a[1]], [WAY[1], a[1]]); I.wall([WAY[0], a[1]], [e[0], e[1]]); } if (i) I.wall(a, e); }
+      const y0 = B0 - 0.35, y1 = c - 8.6; I.plate([WAY[0], y0, -0.4], [WAY[0], y1, -0.4], [WAY[0], y1, WAY[2]], [WAY[0], y0, WAY[2]], s2, 'lime'); I.plate([WAY[1], y1, -0.4], [WAY[1], y0, -0.4], [WAY[1], y0, WAY[2]], [WAY[1], y1, WAY[2]], s2, 'lime'); I.plate([WAY[0], y0, WAY[2]], [WAY[0], y1, WAY[2]], [WAY[1], y1, WAY[2]], [WAY[1], y0, WAY[2]], s1, 'pale'); [0, 1].forEach(i => I.wall([WAY[i], y0], [WAY[i], y1]));
+    }
     // raised joints down each wall, and the arched ways in on the two sides that face the middle
-    for (let i = 0; i < 4; i++) { const a = q[i], e = q[(i + 1) % 4], n = [(e[1] - a[1]) / 25.6, -(e[0] - a[0]) / 25.6, 0], t = [(e[0] - a[0]) / 25.6, (e[1] - a[1]) / 25.6, 0]; const door = i === 0 || i === 3, at = (u, z, o) => [a[0] + t[0] * u + n[0] * o, a[1] + t[1] * u + n[1] * o, z];
+    for (let i = 0; i < 4; i++) { const a = q[i], e = q[(i + 1) % 4], n = [(e[1] - a[1]) / 25.6, -(e[0] - a[0]) / 25.6, 0], t = [(e[0] - a[0]) / 25.6, (e[1] - a[1]) / 25.6, 0]; const door = i === 0 || i === 3; if (k === 2 && !i) continue; const at = (u, z, o) => [a[0] + t[0] * u + n[0] * o, a[1] + t[1] * u + n[1] * o, z];
       [0.6, 6.2, 19.4, 25].forEach(u => { [[u - 0.55, u + 0.55]].forEach(([x0, x1]) => { const o = 0.14; I.plate(at(x0, 0.8, o), at(x1, 0.8, o), at(x1, 3.4, o), at(x0, 3.4, o), s1, 'pale'); I.plate(at(x0, 0.8, 0), at(x0, 0.8, o), at(x0, 3.4, o), at(x0, 3.4, 0), s1, 'pale'); I.plate(at(x1, 0.8, o), at(x1, 0.8, 0), at(x1, 3.4, 0), at(x1, 3.4, o), s1, 'pale'); }); });
       const gl = (x0, x1, y0, y1) => { I.plate(at(x0 - 0.18, y0 - 0.1, 0.03), at(x1 + 0.18, y0 - 0.1, 0.03), at(x1 + 0.18, y1 + 0.18, 0.03), at(x0 - 0.18, y1 + 0.18, 0.03), s1, 'pale'); I.plate(at(x0, y0, 0.05), at(x1, y0, 0.05), at(x1, y1, 0.05), at(x0, y1, 0.05), [1, 1, 1], 'pane'); for (let x = x0; x < x1 + 0.01; x += (x1 - x0) / 4) I.bar(at(x, y0, 0.07), at(x, y1, 0.07), n, 0.05, 0.05, DARK, 'iron'); };
       if (door) { gl(9.6, 16, 0.1, 2.9); [[7.6, 9], [16.6, 18]].forEach(v => gl(v[0], v[1], 1.0, 2.7)); } else [[2.2, 4.6], [8, 11], [14.6, 17.6], [21, 23.4]].forEach(v => gl(v[0], v[1], 1.3, 2.7)); }
-    const e = 0.35 / 12.8 * 12.8, a = B0 - e, d = B1 + e; [[[a, a], [d, a]], [[d, a], [d, d]], [[d, d], [a, d]], [[a, d], [a, a]]].forEach(v => I.wall(v[0], v[1], -5, 4.2));
+    const e = 0.35 / 12.8 * 12.8, a = B0 - e, d = B1 + e; [[[a, a], [d, a]], [[d, a], [d, d]], [[d, d], [a, d]], [[a, d], [a, a]]].forEach((v, i) => { if (k === 2 && !i) { I.wall(v[0], [WAY[0], a], -5, 4.2); I.wall([WAY[1], a], v[1], -5, 4.2); } else I.wall(v[0], v[1], -5, 4.2); });
     // inside the walls: planting round the machine rooms
-    I.plate([B0 + 4, B0 + 4, 3.42], [B1 - 4, B0 + 4, 3.42], [B1 - 4, B1 - 4, 3.42], [B0 + 4, B1 - 4, 3.42], [0.5, 0.5, 0.5], 'gravel');
+    if (k !== 2) I.plate([B0 + 4, B0 + 4, 3.42], [B1 - 4, B0 + 4, 3.42], [B1 - 4, B1 - 4, 3.42], [B0 + 4, B1 - 4, 3.42], [0.5, 0.5, 0.5], 'gravel');
   }
 
   /* ---------- a side: the arch, the deep belts, the galleries ---------- */
@@ -184,11 +194,10 @@
       // the open deck above: a rail, and a cage of fine net that leans in overhead
       I.rail(P3(0, E3B, 0.985), P3(1, E3B, 0.985), 1.2, tn, 0.12, 0.18); I.net(P3(0, E3B + 1.2, 0.985), P3(1, E3B + 1.2, 0.985), P3(1, E3B + 2.9, 0.9), P3(0, E3B + 2.9, 0.9), 0.075, 0.075, tn); const s = Math.max(2, Math.round(l / 2.4)); for (let j = 0; j < s; j++) { I.bar(P3(j / s, E3B, 0.985), P3(j / s, E3B + 1.2, 0.985), [0, 1, 0], 0.07, 0.07, tn); I.bar(P3(j / s, E3B + 1.2, 0.985), P3(j / s, E3B + 2.9, 0.9), [0, 1, 0], 0.05, 0.05, tn); } I.bar(P3(0, E3B + 2.9, 0.9), P3(1, E3B + 2.9, 0.9), [0, 0, 1], 0.06, 0.06, tn);
       I.wall([a[0] * 0.955, a[1] * 0.955], [c[0] * 0.955, c[1] * 0.955], 275, 284);
-      I.plate([0, 0, 279.68], lift(c, 279.68), lift(a, 279.68), [0, 0, 279.68], [0.62, 0.5, 0.34], 'paint');
     });
     // rooms in the middle of both floors
-    const box = (r, h0, h1, t, key) => { I.plate([-r, r, h0], [r, r, h0], [r, r, h1], [-r, r, h1], t, key || 'paint'); }; box(3.6, E3, 279.7, [0.40, 0.26, 0.13]); box(3.7, E3B, 283.2, tn, 'rivet'); I.plate([-4.1, 4.1, 283.2], [4.1, 4.1, 283.2], [4.1, 4.1, 283.6], [-4.1, 4.1, 283.6], tn); I.plate([4.1, 4.1, 283.2], [-4.1, 4.1, 283.2], [0, 0, 283.2], [0, 0, 283.2], tn); I.plate([-4.1, 4.1, 283.6], [4.1, 4.1, 283.6], [0, 0, 283.75], [0, 0, 283.75], tn, 'steel'); I.wall([-3.75, 3.75], [3.75, 3.75], 275, 284);
-    [-2.4, 0, 2.4].forEach(x => { I.plate([x - 0.75, 3.74, E3B + 0.1], [x + 0.75, 3.74, E3B + 0.1], [x + 0.75, 3.74, E3B + 2.2], [x - 0.75, 3.74, E3B + 2.2], [1, 1, 1], 'pane'); I.plate([x - 0.75, 3.64, E3 + 0.1], [x + 0.75, 3.64, E3 + 0.1], [x + 0.75, 3.64, E3 + 2.1], [x - 0.75, 3.64, E3 + 2.1], [1, 1, 1], 'pane'); });
+    const box = (r, h0, h1, t, key) => { I.plate([-r, r, h0], [r, r, h0], [r, r, h1], [-r, r, h1], t, key || 'paint'); }; box(3.6, E3, 279.7, [0.40, 0.26, 0.13]); if (k !== 2) box(3.7, E3B, 283.2, tn, 'rivet'); I.plate([-4.1, 4.1, 283.2], [4.1, 4.1, 283.2], [4.1, 4.1, 283.6], [-4.1, 4.1, 283.6], tn); I.plate([4.1, 4.1, 283.2], [-4.1, 4.1, 283.2], [0, 0, 283.2], [0, 0, 283.2], tn); I.plate([-4.1, 4.1, 283.6], [4.1, 4.1, 283.6], [0, 0, 283.75], [0, 0, 283.75], tn, 'steel'); I.wall([-3.75, 3.75], [3.75, 3.75], 275, 284);
+    [-2.4, 0, 2.4].forEach(x => { if (k !== 2) I.plate([x - 0.75, 3.74, E3B + 0.1], [x + 0.75, 3.74, E3B + 0.1], [x + 0.75, 3.74, E3B + 2.2], [x - 0.75, 3.74, E3B + 2.2], [1, 1, 1], 'pane'); I.plate([x - 0.75, 3.64, E3 + 0.1], [x + 0.75, 3.64, E3 + 0.1], [x + 0.75, 3.64, E3 + 2.1], [x - 0.75, 3.64, E3 + 2.1], [1, 1, 1], 'pane'); });
     I.rail([-4.0, 4.0, 283.7], [4.0, 4.0, 283.7], 1.0, tn, 0.14, 0.18);
     // the four arches of the lantern, corner to corner, and the drum they hold up
     { let p = null; for (let j = 0; j <= 12; j++) { const a = j / 12 * PI / 2 * 0.93, r = 1.3 + 3.9 * Math.cos(a), h = 283.6 + 12.2 * Math.sin(a), q = [r * 0.72, r * 0.72, h]; if (p) { I.girder(p, q, [1, 1, 0.3], 0.7, 0.55, tn, 0.15); } p = q; } }

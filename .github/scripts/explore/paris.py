@@ -25,6 +25,7 @@ L=np.interp(gy,[-1040,-900,-560,-300,-70,60,140,200],[1.6,1.4,1.0,0.6,0.0,0.0,0.
 north=gy>250; up=np.where(north,R,L); wall=np.where(north,gy>rw(gx),gy<lw(gx)); dem=np.where(wall,up,T.QUAY)
 for ring,how in T.LAY:      # terraces and the like, laid by hand on top
     m=shapely.contains(Polygon(ring),pts); dem[m]=how(gx[m],gy[m],dem[m]) if callable(how) else how
+bed=shapely.contains(river.buffer(1.4),pts); dem[bed]=T.WL-2.4      # the bed of the river, dropped behind the face of the quay wall (around.js builds that, with a coping over the gap)
 for x,y,r,h in T.MOUNDS: d=np.hypot(gx-x,gy-y)/r; dem+=np.where(d<1,h*(0.5+0.5*np.cos(np.minimum(d,1)*np.pi)),0)
 def ground(x,y): return nd.map_coordinates(dem,[(by1-np.atleast_1d(y))-0.5,(np.atleast_1d(x)-bx0)-0.5],order=1,mode='nearest')
 print('ground at the tower',ground(0,0),'Champ de Mars',ground(0,-600),'Place du Trocadéro',ground(0,745),'fountain',ground(60,450))

@@ -469,21 +469,37 @@
   function box(r) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; r.forEach(q => { a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]); }); return [a, b, c, d]; }
   Object.assign(EX, { Walls, ringArea, inside, edgeDist, edgeAngle, box });
 
+  // an outline drawn in by d all round, or null where it is too narrow for that
+  function drawnIn(r, d) {
+    const n = r.length, o = []; for (let i = 0; i < n; i++) { const a = r[(i + n - 1) % n], p = r[i], c = r[(i + 1) % n], l = Math.hypot(p[0] - a[0], p[1] - a[1]) || 1, m = Math.hypot(c[0] - p[0], c[1] - p[1]) || 1, ax = -(p[1] - a[1]) / l, ay = (p[0] - a[0]) / l, bx = -(c[1] - p[1]) / m, by = (c[0] - p[0]) / m, k = d / Math.max(0.35, 1 + ax * bx + ay * by); o.push([p[0] + (ax + bx) * k, p[1] + (ay + by) * k]); }
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; if ((r[j][0] - r[i][0]) * (o[j][0] - o[i][0]) + (r[j][1] - r[i][1]) * (o[j][1] - o[i][1]) < 0) return null; }
+    return ringArea(o) > ringArea(r) * 0.3 ? o : null;
+  }
+
   /* ---------- beyond the edge ---------- */
   // the buildings of the city past the survey (far.json), as plain blocks: [foot, height, style, outline as steps], in half metres
   TP.beyond = function (list, bridges) {
-    const T = this, ST = ['federal', 'limemodern', 'glass', 'brickmodern', 'concrete'], big = list.reduce((m, q) => Math.max(m, Math.abs(q[3] / 2), Math.abs(q[4] / 2)), 0) > 6000, C2 = big ? 2400 : 700, cells = {};   // a whole city goes into fewer, bigger pieces
-    if (T.detail < 1 && list.length > 4500) list = list.slice(0, 4500);   // the ones that matter most come first
+    const T = this, ST = ['federal', 'limemodern', 'glass', 'brickmodern', 'concrete', 'haussmann', 'annexe', 'plain30s'], big = list.reduce((m, q) => Math.max(m, Math.abs(q[3] / 2), Math.abs(q[4] / 2)), 0) > 6000, C2 = big ? 2400 : 700, cells = {};   // a whole city goes into fewer, bigger pieces
+    const most = T.detail < 1 ? 4500 : T.detail < 2 ? 12000 : 1e9; if (list.length > most) list = list.slice(0, most);   // the ones that matter most come first
     list.forEach((q, no) => {
-      const base = q[0] / 2, h = q[1] / 2, ring = []; let x = 0, y = 0; for (let i = 3; i < q.length; i += 2) { x += q[i] / 2; y += q[i + 1] / 2; ring.push([x, y]); } const r = ringArea(ring) < 0 ? ring.reverse() : ring;
+      const base = q[0] / 2, h = q[1] / 2, ring = [], yards = []; let x = 0, y = 0, to = ring; for (let i = 3; i < q.length; i += 2) { if (q[i] === null) { yards.push(to = []); i++; } x += q[i] / 2; y += q[i + 1] / 2; to.push([x, y]); } const r = ringArea(ring) < 0 ? ring.reverse() : ring;   // after a null: a courtyard
       if (q[2] >= 10) {   // the spire (10 + 1) or dome (10 + 2) on a tower: its outline, drawn in to a point
         const c = cells['far' + Math.floor(x / C2) + '_' + Math.floor(y / C2)] || (cells['far' + Math.floor(x / C2) + '_' + Math.floor(y / C2)] = T.cells['far' + Math.floor(x / C2) + '_' + Math.floor(y / C2)] = { w: new Walls(), b: new K.Builder(0), far: true }), b = c.b, m = q[2] === 12 ? 5 : 1; let cx = 0, cy = 0; r.forEach(p => { cx += p[0] / r.length; cy += p[1] / r.length; }); b.set(q[2] === 12 ? 'lead' : no % 3 ? 'slate' : 'patina'); b.tint(q[2] === 12 ? 1 : 0.9);
         for (let k = 0; k < m; k++) { const f = t => m > 1 ? Math.cos(t / m * Math.PI / 2) : 1 - t, z = t => base + h * (m > 1 ? Math.sin(t / m * Math.PI / 2) : t), a = f(k), e = f(k + 1), ya = z(k), ye = z(k + 1), P = (p, s, y) => [cx + (p[0] - cx) * s, y, -(cy + (p[1] - cy) * s)]; r.forEach((p, i) => { const s = r[(i + 1) % r.length]; if (e < 0.02) b.tri(...P(p, a, ya), ...P(s, a, ya), cx, ye, -cy); else b.quad(...P(p, a, ya), ...P(s, a, ya), ...P(s, e, ye), ...P(p, e, ye)); }); }
         return;
       }
       const id = 'far' + Math.floor(x / C2) + '_' + Math.floor(y / C2), c = cells[id] || (cells[id] = T.cells[id] = { w: new Walls(), b: new K.Builder(0), far: true }), R = K.RNG(no * 7919 + 5), st = ST[q[2]], sid = S.styleId(st), A = S.FA[st], v = R.range(0.58, 0.92), tint = A.wall === 'brick' ? R.pick(BRICKS).map((k, i) => k * v * 1.15 * (big ? [0.88, 1.03, 1.12][i] : 1)) : [v, v * R.range(0.95, 1), v * R.range(0.86, 0.98)], seed = R();
-      r.forEach((p, i) => { const e = r[(i + 1) % r.length], L = Math.hypot(e[0] - p[0], e[1] - p[1]); if (L < 0.4) return; const LL = L < 3 ? 0 : L; c.w.poly([[p[0], base - 3, -p[1]], [e[0], base - 3, -e[1]], [e[0], base + h, -e[1]], [p[0], base + h, -p[1]]], [(e[1] - p[1]) / L, 0, (e[0] - p[0]) / L], [[0, -3, LL, h], [L, -3, LL, h], [L, h, LL, h], [0, h, LL, h]], sid, seed, tint); });
-      c.b.set(A.roof); c.b.tint(0.85 + 0.25 * seed); T.lid(c.b, [r], base + h - 0.4);
+      yards.forEach(g => { if (ringArea(g) > 0) g.reverse(); });
+      const inn = q[2] === 5 && h > 9 ? drawnIn(r, 1.7) : null, up = inn ? h - 3.4 : h;   // a Paris house: a steep slate or zinc skirt under a low zinc roof
+      [r, ...yards].forEach((g, gi) => g.forEach((p, i) => { const e = g[(i + 1) % g.length], L = Math.hypot(e[0] - p[0], e[1] - p[1]), top = gi ? h : up; if (L < 0.4) return; const LL = L < 3 ? 0 : L; c.w.poly([[p[0], base - 3, -p[1]], [e[0], base - 3, -e[1]], [e[0], base + top, -e[1]], [p[0], base + top, -p[1]]], [(e[1] - p[1]) / L, 0, (e[0] - p[0]) / L], [[0, -3, LL, top], [L, -3, LL, top], [L, top, LL, top], [0, top, LL, top]], sid, seed, tint); }));
+      if (inn) {
+        const z = R.range(0.86, 1.12), slate = seed < 0.6, near = T.detail > 1 && Math.hypot(r[0][0], r[0][1]) < 3000; c.b.set(slate ? 'slate' : 'zinc'); c.b.tint(slate ? 1.0 : z); inn.forEach((v, i) => { const n = (i + 1) % r.length, p = r[i], e = r[n], w = inn[n]; c.b.quad(p[0], base + up, -p[1], e[0], base + up, -e[1], w[0], base + h, -w[1], v[0], base + h, -v[1]); });
+        c.b.set('zinc'); c.b.tint(z); T.lid(c.b, [inn, ...yards], base + h);
+        // the chimney walls between one house and the next
+        if (near) { let long = 0, dir = [1, 0]; r.forEach((p, i) => { const e = r[(i + 1) % r.length], L = Math.hypot(e[0] - p[0], e[1] - p[1]); if (L > long) { long = L; dir = [(e[0] - p[0]) / L, (e[1] - p[1]) / L]; } }); let k = 0; inn.forEach((p, i) => { const e = inn[(i + 1) % inn.length], L = Math.hypot(e[0] - p[0], e[1] - p[1]); if (L < 4.5 || k > 7) return; const n = Math.abs(((e[0] - p[0]) * dir[0] + (e[1] - p[1]) * dir[1]) / L) < 0.4 ? 1 : L > 26 ? Math.min(3, Math.floor(L / 16)) : 0; for (let j = 0; j < n; j++) { const f = n > 1 ? (j + 0.5) / n : R.range(0.35, 0.65), t = n > 1 ? Math.PI / 2 : 0, l = R.range(1.2, 2.4), hh = R.range(1.4, 2.7), v = R.range(0.75, 1); k++; const nx = -(e[1] - p[1]) / L, ny = (e[0] - p[0]) / L, o = n > 1 ? l : 0.35; c.b.push(); c.b.move(p[0] + (e[0] - p[0]) * f + nx * o, base + h - 0.5, -(p[1] + (e[1] - p[1]) * f + ny * o)); c.b.turn(Math.atan2(e[1] - p[1], e[0] - p[0]) + t); c.b.set('stucco'); c.b.tint(0.9 * v, 0.82 * v, 0.71 * v); c.b.box(-l, 0, -0.3, l, hh, 0.3, 'y'); c.b.set('brown'); c.b.tint(1.2 * v, 0.62 * v, 0.42 * v); c.b.box(-l + 0.15, hh, -0.11, l - 0.15, hh + 0.4, 0.11, 'y'); c.b.pop(); } }); }
+        return;
+      }
+      c.b.set(A.roof); c.b.tint(0.85 + 0.25 * seed); T.lid(c.b, [r, ...yards], base + h - 0.4);
       const a = Math.abs(ringArea(r)); if (a > 500 && h > 14) { let cx = 0, cy = 0; r.forEach(p => { cx += p[0] / r.length; cy += p[1] / r.length; }); if (inside(cx, cy, [r])) { c.b.push(); c.b.move(cx, base + h, -cy); c.b.turn(edgeAngle(r)); const s = Math.min(9, Math.sqrt(a) * 0.17); c.b.set('concrete'); c.b.tint(0.85); c.b.box(-s, -1, -s * 0.6, s, 3.4, s * 0.6, 'y'); c.b.pop(); } }
     });
     // bridges: a flat deck on piers, from one bank to the other

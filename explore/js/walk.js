@@ -62,7 +62,7 @@
       const k = 1 - Math.exp(-dt * 26); A.yaw += (tyaw - A.yaw) * k; A.pitch += (tpitch - A.pitch) * k; const sy = Math.sin(A.yaw), cy = Math.cos(A.yaw);
       if (A.fly) {
         const v = run ? 42 : 15, sp = Math.sin(A.pitch), cp = Math.cos(A.pitch), a = 1 - Math.exp(-dt * 3.5); vx += ((sy * cp * f + cy * s) * v - vx) * a; vy += ((cy * cp * f - sy * s) * v - vy) * a; vz += ((sp * f + u) * v - vz) * a; A.x += vx * dt; A.y += vy * dt; A.z += vz * dt;
-        const w = W.place.world; A.x = clamp(A.x, w[0] - 60, w[1] + 60); A.y = clamp(A.y, w[2] - 60, w[3] + 60); A.z = clamp(A.z, W.ground(A.x, A.y) + 1.2, W.ground(A.x, A.y) + 260); A.speed = 0;
+        const w = W.place.world; A.x = clamp(A.x, w[0] - 60, w[1] + 60); A.y = clamp(A.y, w[2] - 60, w[3] + 60); A.z = clamp(A.z, W.ground(A.x, A.y) + 1.2, W.ground(A.x, A.y) + (EX.place.ceiling || 260)); A.speed = 0;
       } else {
         const v = run ? 6.4 : 2.15, a = 1 - Math.exp(-dt * 9); vx += ((sy * f + cy * s) * v - vx) * a; vy += ((cy * f - sy * s) * v - vy) * a; const x0 = A.x, y0 = A.y, n = Math.max(1, Math.ceil(Math.hypot(vx, vy) * dt / 0.25)); for (let i = 0; i < n; i++) [A.x, A.y] = push(A.x + vx * dt / n, A.y + vy * dt / n);
         if (W.deep(A.x, A.y) && !W.deep(x0, y0)) { A.x = x0; A.y = y0; vx = vy = 0; }

@@ -18,7 +18,7 @@ _r=lambda a,b,c,d:[(a,c),(b,c),(b,d),(a,d)]; _two=lambda a,b,c,d,h:[(_r(a,b,c,d)
 LAY=[(_r(-46,46,401.5,546),_bowl),(_r(-46,46,392,401.5),0.9),(_r(-31,31,504,513.4),1.9),(_r(-30.4,30.4,513.4,538.6),8.4),(_r(-46,46,543.4,572.6),11.0),(_r(-22,22,572.6,586),12.0),(_r(-12,12,538.6,543.4),lambda x,y,z:8.4+(y-538.6)*0.54),
   *_two(46,54.6,405,572.6,lambda x,y,z:3.5+(y-407)*0.0528),*_two(42,56,572.6,587,15.5),*_two(22,42,572.6,586,lambda x,y,z:12+(abs(x)-22)/20*3.5),
   *_two(42.6,56,587,600.5,lambda x,y,z:15.1+(y-587)/13.5*6.8),(_r(-56,56,600.5,617.4),22.3),(_r(-43,43,588,601),22.3),*_two(27.5,70,617.4,634,22.3),(_r(-27.5,27.5,617.4,630.5),23.4),(_r(-27.5,27.5,630.5,690),24.5)]
-MOUNDS=[(-84,44,20,2.6),(84,46,20,2.4),(-62,-34,15,1.6),(104,-32,16,1.9),(-120,40,14,1.4),(122,8,12,1.3)]      # the little hills round the ponds beside the tower
+MOUNDS=[(-84,44,20,2.6),(84,46,20,2.4),(-92,-52,14,1.3),(104,-32,16,1.9),(-120,40,14,1.4),(122,8,12,1.3)]      # the little hills round the ponds beside the tower
 # which way the map's names for trees go: 0 maple and plane, 1 elm and lime, 2 oak and chestnut, 3 small, 4 needles
 GENUS={**dict.fromkeys(('Platanus','Acer','Liquidambar','Liriodendron','Paulownia','Catalpa'),0),**dict.fromkeys(('Aesculus','Quercus','Juglans','Pterocarya','Fagus','Castanea','Ailanthus'),2),**dict.fromkeys(('Prunus','Malus','Crataegus','Cercis','Magnolia','Morus','Pyrus','Lagerstroemia','Koelreuteria','Ficus','Diospyros','Ilex','Laburnum','Parrotia','Olea'),3),**dict.fromkeys(('Taxus','Pinus','Cedrus','Sequoia','Sequoiadendron','Abies','Picea','Cupressus','Chamaecyparis','Taxodium','Metasequoia','Calocedrus','Thuja','X','Araucaria','Ginkgo'),4)}
 # ---- the buildings
@@ -93,4 +93,4 @@ def _at(lon,lat): from common import Loc,PLACE; q=PLACE['ei']; x,y=Loc(q['lon'],
 def _town(x,y):
     import numpy as np; a=math.radians(314.24); e=np.asarray(x)*math.cos(a)+np.asarray(y)*math.sin(a); n=-np.asarray(x)*math.sin(a)+np.asarray(y)*math.cos(a); return ((e-3520)/5700)**2+((n+190)/4700)**2<1
 MARKS=dict(arc=(2.29503,48.87379,48),montparnasse=(2.32200,48.84213,45),sacre=(2.34308,48.88668,60),invalides=(2.31255,48.85506,34),notredame=(2.34990,48.85296,75),pantheon=(2.34612,48.84622,58),grandpalais=(2.31253,48.86618,125),defense=(2.23610,48.89265,75),madeleine=(2.32452,48.87005,55),opera=(2.33163,48.87197,90))
-FAR=dict(box=(-9600,9600,-9600,9600),every=100,px=6,near=1500,city=15000,trees=9500,town=_town,skip=[(*_at(o,a),r) for o,a,r in MARKS.values()])
+FAR=dict(box=(-9600,9600,-9600,9600),every=100,px=8,near=1500,city=15000,trees=9500,town=_town,skip=[(*_at(o,a),r) for o,a,r in MARKS.values()])
