@@ -157,7 +157,7 @@ mara: Good.
   > Overoles. El mío dice «Brenda».
 {?upout} jonah: Gloves. And I got us a thermos. It's Nell's soup. Obviously.
   > Guantes. Y traje un termo. Es la sopa de Nell. Obvio.
-{?upfront} jonah: Two dustbin lids. Don't laugh. They're good lids.
+{?upfront} jonah: Two trash can lids. Don't laugh. They're good lids.
   > Dos tapas de basura. No te rías. Son buenas tapas.
 == kitdown chat
 {?dncradle} mara: One new rope. That's fifty per cent new ropes.
@@ -301,7 +301,7 @@ jonah (whisper): I'm being a CLOUD.
 hale: Two coffees. I did say.
   > Dos cafés. Se los dije.
 [wait 1.4]
-hale: Please. I shan't call anyone. Not yet. I've waited eleven years to see it open.
+hale: Please. I won't call anyone. Not yet. I've waited eleven years to see it open.
   > Por favor. No voy a llamar a nadie. Todavía no. Llevo once años esperando verla abierta.
 jonah: You're not going to stop us?
   > ¿No nos va a detener?
@@ -541,9 +541,9 @@ marlow: It was on a shelf in a crime scene. This isn't evidence. It's coffee.
   > ¿Todavía hay cuenta?
 {?most} nell: There's always a bill, sweetheart.
   > Siempre hay cuenta, corazón.
-{?few} nell: That's four hundred and twelve dollars. I've itemised it.
+{?few} nell: That's four hundred and twelve dollars. I've itemized it.
   > Son cuatrocientos doce dólares. Va desglosada.
-{?few} jonah: You never itemise it.
+{?few} jonah: You never itemize it.
   > Tú nunca la desglosas.
 {?few} nell: Well. You can afford it.
   > Bueno. Ahora puedes pagarla.
