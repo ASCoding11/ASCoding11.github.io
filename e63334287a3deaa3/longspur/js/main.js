@@ -8,11 +8,11 @@
 (function () {
 'use strict';
 const LS = window.LS, q = new URLSearchParams(location.search);
-let plate = null, bar = null, shown = 0;
-LS.say = function (v) {   // loading progress: a number 0..1 from the land, or a system's name
-  if (!plate) { plate = document.createElement('div'); plate.id = 'loading'; plate.innerHTML = '<div class="ld"><h1>Longspur</h1><p>' + LS.t('Saddling up') + '</p><div class="ldbar"><i></i></div></div>'; document.getElementById('screens').appendChild(plate); bar = plate.querySelector('i'); }
-  if (typeof v === 'number') shown = Math.max(shown, v * 0.6); else { const i = LS.sys.findIndex((s) => s.name === v); if (i >= 0) shown = Math.max(shown, 0.6 + 0.4 * i / LS.sys.length); }
-  bar.style.width = Math.round(shown * 100) + '%';
+// The shared loading screen (../loadscreen.js, opened at the top of the page) shows three stages after the download.
+const Load = window.LoadScreen && window.LoadScreen.up ? window.LoadScreen : null, STAGE = { land: 'Shaping the land', render: 'Raising the town', folk: 'Saddling up' };
+LS.say = function (v) {   // loading progress: a number 0..1 from the land as it is shaped, or the name of the system about to be built
+  if (!Load) return; if (typeof v === 'number') { Load.part(v); return; }
+  if (STAGE[v]) { Load.step(STAGE[v]); return Load.painted(); }      // (wait for the new words to be on screen before the work holds the page)
 };
 LS.system({ name: 'main', order: 98, always: true,
   frame() {
@@ -21,12 +21,12 @@ LS.system({ name: 'main', order: 98, always: true,
   }
 });
 async function start() {
-  LS.boot(); LS.say(0);
-  try { await LS.initAll(LS.say); } catch (e) { console.error(e); if (plate) plate.querySelector('p').textContent = LS.t('Something went wrong loading the game. Try reloading the page.'); return; }
-  LS.gfx.resize(); if (plate) { plate.classList.add('out'); setTimeout(() => plate && plate.remove(), 700); }
+  LS.boot();
+  try { await LS.initAll(LS.say); } catch (e) { console.error(e); if (Load) Load.fail(/WebGL/i.test(e && e.message) ? 'This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.' : 'Something went wrong loading the game. Try reloading the page.'); return; }
+  LS.gfx.resize();
   if (LS.TEST) window.__ls = LS;
   if (LS.byName.hud && LS.hud) LS.hud.title(); else LS.state = 'play';
-  LS.run(); window.__lsReady = true;
+  LS.run(); if (Load) await Load.done(); window.__lsReady = true;
 }
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
 })();

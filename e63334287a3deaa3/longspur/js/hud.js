@@ -146,7 +146,7 @@ hud.title = function () {
   const col = el('div', 'menu'); w.appendChild(col);
   if (has) col.appendChild(btn(t('Continue'), 'go', () => begin(false)));
   col.appendChild(btn(t('New game'), has ? '' : 'go', (b) => { if (has && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = t('Start over? This replaces your saved game'); b.classList.add('warn'); return; } begin(true); }));
-  col.appendChild(btn(t('How to play'), '', () => how('title'))); col.appendChild(btn(t('Settings'), '', () => settings('title')));
+  col.appendChild(btn(t('How to play'), '', () => how('title'))); const sb = btn(t('Settings'), '', () => settings('title')); sb.dataset.act = 'settings'; col.appendChild(sb);      // (the Back Room's Shop button goes after this one: gameshop.js)
   const a = el('a', 'btn link', esc(t('Back Room'))); a.href = '/e63334287a3deaa3/'; col.appendChild(a);
   w.appendChild(el('p', 'fine', esc(t('Preview. Saves in this browser.'))));
 };
@@ -265,7 +265,8 @@ LS.system({ name: 'hud', order: 60, always: true,
     LS.on('shop', shop); LS.on('map', () => { if (LS.state === 'play') map(); }); LS.on('pause', () => { if (LS.state === 'play') pause(); }); LS.on('fade', fade); LS.on('down', down);
     LS.on('mounted', () => toast(LS.COARSE ? t('Push the stick to ride. Run makes your horse gallop.') : t('W rides forward, Shift gallops, C slows to a walk. H whistles your horse to you.'), 'ridehow'));
     LS.on('roused', () => toast(LS.COARSE ? t('Aim, then tap the hourglass to steady your hand: time slows.') : t('Hold aim and press Q to steady your hand: time slows.'), 'steadyhow'));
-    document.addEventListener('backroom:lang', () => { last = {}; H.letters.forEach((s, i) => { s.textContent = t(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][i]); }); mapPic = null; if (hud.open === 'title') hud.title(); else if (hud.open === 'pause') pause(); else if (hud.open === 'settings') settings(LS.state === 'title' ? 'title' : 'pause'); });
+    document.addEventListener('backroom:lang', () => { last = {}; const gs = document.getElementById('gameShopBtn'); if (gs && gs.lastChild) gs.lastChild.textContent = t('Shop');      // (the Back Room's Shop button sits in our menu, which translates itself)
+      H.letters.forEach((s, i) => { s.textContent = t(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][i]); }); mapPic = null; if (hud.open === 'title') hud.title(); else if (hud.open === 'pause') pause(); else if (hud.open === 'settings') settings(LS.state === 'title' ? 'title' : 'pause'); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && LS.state === 'play' && !LS.TEST) pause(); });
   },
   frame

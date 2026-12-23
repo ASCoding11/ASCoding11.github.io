@@ -28,6 +28,27 @@ window.LS_PREVIEW = true;
 <script>if (!window.LS_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Zilla+Slab:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css">');</script>
 </head>
 <body>
+<script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
+<script>
+if (!window.LS_LOCKED) LoadScreen.open({
+  game: 'longspur', name: 'Longspur', line: 'A horse, a six-gun and a whole basin to ride.',
+  art: 'load.webp', spot: '62% 55%', spotUp: '62% 60%',
+  tiny: 'data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoYAA8APxFysFAsJqSisAgBgCIJQBUehDuN2KS41268KAD3pB0rGVGuU3ruxHHZU0u5sWSB4ZP1VjUd0dAUkdytCC8Oj+W06cj3kR5zDNS7Wk2AOhEIAOZ21LTOQpkscjk6Jot3QJgAAA==',
+  kb: 520, say: 'Fetching the basin', steps: 3,      // steps: Shaping the land, Raising the town, Saddling up (js/main.js)
+  keys: [['W A S D', 'Walk, or steer your horse'], ['Mouse', 'Look around'], ['Shift', 'Run, or gallop'], ['E', 'Mount up, talk, open'], ['Right_click', 'Aim'], ['Left_click', 'Fire'], ['Q', 'Steady your hand'], ['M', 'Map']],
+  touch: [['Left thumb', 'Walk or ride'], ['Right thumb', 'Look around'], ['Aim', 'Raise your gun'], ['Fire', 'Shoot'], ['Use', 'Mount up, talk, open']],
+  tips: ['Whistle and your horse comes to you, wherever you left it.', 'Steady your hand while you aim and time slows. A clean head shot gives some of it back.', 'Keep moving in a fight. A standing target is the easy one.', 'The repeater reaches three times as far as the revolver. The gunsmith sells it.', 'A tonic mends you on the spot. The general store and the doctor sell them.'],
+  css: '#ls{--ls-bg:#1d1712;--ls-ink:#efe6d2;--ls-dim:rgba(239,230,210,.86);--ls-hot:#e0a83a;--ls-track:rgba(239,230,210,.26);--ls-big:Rye,Georgia,serif;--ls-text:"Zilla Slab",Georgia,serif;--ls-size:clamp(46px,7.6vw,112px);--ls-r:0px;--ls-key:#3a2e23;--ls-key-line:rgba(239,230,210,.42);' +
+    '--ls-shade:linear-gradient(90deg,rgba(29,23,18,.9),rgba(29,23,18,.6) 28%,rgba(29,23,18,0) 52%),linear-gradient(0deg,rgba(29,23,18,.92),rgba(29,23,18,.45) 34%,rgba(29,23,18,0) 58%),radial-gradient(70% 80% at 100% 100%,rgba(29,23,18,.6),rgba(29,23,18,0) 70%)}#ls .ls-name{font-weight:400;letter-spacing:.02em}#ls .ls-say,#ls kbd{font-weight:600}',
+  es: { 'A horse, a six-gun and a whole basin to ride.': 'Un caballo, un revólver y toda una cuenca por recorrer.', 'Fetching the basin': 'Trayendo la cuenca', 'Shaping the land': 'Dando forma a la tierra', 'Raising the town': 'Levantando el pueblo', 'Saddling up': 'Ensillando',
+    'Walk, or steer your horse': 'Caminar o guiar tu caballo', 'Look around': 'Mirar alrededor', 'Run, or gallop': 'Correr o galopar', 'Mount up, talk, open': 'Montar, hablar, abrir', 'Aim': 'Apuntar', 'Fire': 'Disparar', 'Steady your hand': 'Pulso firme', 'Map': 'Mapa',
+    'Left thumb': 'Pulgar izquierdo', 'Right thumb': 'Pulgar derecho', 'Walk or ride': 'Caminar o cabalgar', 'Raise your gun': 'Levantar el arma', 'Shoot': 'Disparar', 'Use': 'Usar',
+    'Whistle and your horse comes to you, wherever you left it.': 'Silba y tu caballo viene a ti, lo hayas dejado donde lo hayas dejado.', 'Steady your hand while you aim and time slows. A clean head shot gives some of it back.': 'Usa el pulso firme al apuntar y el tiempo se frena. Un tiro limpio a la cabeza te devuelve un poco.',
+    'Keep moving in a fight. A standing target is the easy one.': 'No te quedes quieto en una pelea. El blanco fácil es el que no se mueve.', 'The repeater reaches three times as far as the revolver. The gunsmith sells it.': 'El rifle de repetición llega tres veces más lejos que el revólver. Lo vende el armero.',
+    'A tonic mends you on the spot. The general store and the doctor sell them.': 'Un tónico te cura al instante. Los venden el almacén y el doctor.',
+    'Something went wrong loading the game. Try reloading the page.': 'Algo salió mal al cargar el juego. Prueba a recargar la página.', 'This browser has 3D graphics switched off, so the game can\'t draw. Try another browser or device.': 'Este navegador tiene los gráficos 3D apagados, así que el juego no puede dibujar. Prueba con otro navegador o dispositivo.' }
+});
+</script>
 <div id="app" data-noi18n>
   <canvas id="view" tabindex="0"></canvas>
   <div id="hud"></div>
@@ -43,8 +64,9 @@ else {
   /* Load order matters: core and the land first, then the picture, then each system, then main.js, which boots.
      ?only=terrain,flora keeps just those systems (land, render, sky, show and main always run), so one can be tested
      alone: every system copes with the others missing. */
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../scenery.js', 'js/core.js', 'js/land.js', 'js/gfx.js', 'js/sky.js', 'js/terrain.js', 'js/flora.js', 'js/trees.js', 'js/build.js', 'js/animals.js', 'js/folk.js', 'js/player.js', 'js/guns.js', 'js/life.js', 'js/story.js', 'js/hud.js', 'js/audio.js', 'js/main.js'];
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../scenery.js', 'js/core.js', 'js/land.js', 'js/gfx.js', 'js/sky.js', 'js/terrain.js', 'js/flora.js', 'js/trees.js', 'js/build.js', 'js/animals.js', 'js/folk.js', 'js/player.js', 'js/guns.js', 'js/life.js', 'js/story.js', 'js/hud.js', 'js/audio.js', 'js/main.js', '/e63334287a3deaa3/gameshop.js'];
+  var shop = ' data-game="longspur" data-name="Longspur" data-label="' + (window.BackRoomLang && BackRoomLang.lang === 'es' ? 'Tienda' : 'Shop') + '" data-after=".scr.title [data-act=settings]" defer';      // the shop in this game (gameshop.js): its button goes after Settings on the title
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"' + (/gameshop/.test(files[i]) ? shop : '') + '><\/script>');
 }
 </script>
 </body>

@@ -5,7 +5,7 @@
  *   BASE=http://127.0.0.1:8977 node e63334287a3deaa3/longspur/tests/play-check.js [story] [menus] [touch]
  *
  * story   a scripted player takes all five jobs and one poster from start to finish (about 4 minutes)
- * menus   the title, a shop, a night at the hotel, the train, going down, saving and Continue, through the real buttons
+ * menus   the loading screen, the title, a shop, a night at the hotel, the train, going down, saving and Continue, through the real buttons
  * touch   a phone-sized screen with real touches and the game's own draw loop: stick, look, aim, fire, Use, pause, map
  *
  * The story run steps the game itself (window.__lsStop stops the page's loop; LS.skipDraw skips the picture) so it
@@ -19,7 +19,7 @@ let failed = 0; const ok = (what, pass, got) => { if (!pass) failed++; console.l
 async function open(b, o) {
   const ctx = await b.newContext({ viewport: { width: o.w || 640, height: o.h || 360 }, hasTouch: !!o.touch, isMobile: !!o.touch }), p = await ctx.newPage(); p.errs = [];
   p.on('pageerror', (e) => p.errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/GPU stall|favicon/.test(m.text())) p.errs.push(m.text()); });
-  await p.addInitScript((stop) => { try { localStorage.setItem('longspur:preview', '1'); localStorage.removeItem('longspur:v1'); } catch (e) {} window.__lsStop = stop; }, !o.loop);
+  await p.addInitScript((stop) => { try { localStorage.setItem('longspur:preview', '1'); localStorage.removeItem('longspur:v1'); } catch (e) {} window.__lsStop = stop; window.__gameshopOpen = true; window.__lsSaid = []; new MutationObserver(() => { const e = document.querySelector('#ls .ls-say span'), w = e && e.textContent; if (w && window.__lsSaid[window.__lsSaid.length - 1] !== w) window.__lsSaid.push(w); }).observe(document, { subtree: true, childList: true, characterData: true }); }, !o.loop);
   await p.goto(BASE + '/e63334287a3deaa3/longspur/'); await p.waitForFunction('window.__lsReady', null, { timeout: 240000 }); p.ctx = ctx; return p;
 }
 // helpers that run in the page
@@ -57,13 +57,14 @@ async function story(b) {
   ok('a poster can be taken and collected', r.poster === 'bounty' && r.posterLeft === 0 && r.done.length === 6, r); ok('the shotgun is given by the mine', r.guns.shot === 1, r); ok('no single moment took the scripted player from 70 health to nothing', r.downs === 0, r.downs); ok('no errors on the page', !p.errs.length, p.errs); console.log('     ' + r.done.join(' | ')); await p.ctx.close();
 }
 async function menus(b) {
-  const p = await open(b, {}), r = await p.evaluate(`(async () => { ${KIT} const out = {}; out.title = [...document.querySelectorAll('.scr .btn')].map((x) => x.textContent); click('New game'); await wait(700); LS.skipDraw = true; run(1); out.began = [LS.state, LS.hud.open];
+  const p = await open(b, {}); await p.waitForTimeout(1400); const r = await p.evaluate(`(async () => { ${KIT} const out = {}; out.said = window.__lsSaid; out.lifted = !document.getElementById('ls'); const sh = document.getElementById('gameShopBtn'); out.shopBtn = !!sh && sh.previousElementSibling && sh.previousElementSibling.dataset.act; out.title = [...document.querySelectorAll('.scr .btn')].map((x) => x.textContent); click('New game'); await wait(700); LS.skipDraw = true; run(1); out.began = [LS.state, LS.hud.open];
     LS.save.cash = 200; LS.emit('shop', 'guns'); out.shop = LS.hud.open; document.querySelector('.item .btn').click(); out.bought = [LS.save.cash, LS.save.guns.rifle]; click('Leave'); out.left = [LS.state, LS.hud.open];
     LS.emit('shop', 'hotel'); document.querySelector('.item .btn').click(); await wait(1000); out.slept = [LS.state, +LS.sky.hour.toFixed(1), LS.save.cash]; LS.emit('shop', 'depot'); document.querySelector('.item .btn').click(); await wait(1000); out.train = [Math.round(pl.a.x), Math.round(pl.a.z)];
     run(0.5); const cash = LS.save.cash; pl.a.hp = 1; pl.a.hurt(999, null); LS.tick(1 / 30); for (let i = 0; i < 100; i++) LS.tick(1 / 30); LS.draw(0.1); out.down = [LS.state, LS.hud.open]; click('Get up'); await wait(1000); for (let i = 0; i < 20; i++) LS.tick(1 / 30); out.up = [LS.state, pl.a.dead, Math.round(pl.a.hp), cash - LS.save.cash, S.job && S.job.id];
     LS.emit('pause'); out.pause = LS.hud.open; click('Map'); out.map = [LS.hud.open, !!document.querySelector('.mapbox canvas')]; click('Close'); click('Settings'); out.settings = document.querySelectorAll('.row').length; click('Back'); click('How to play'); out.how = document.querySelectorAll('.kr').length; click('Back');
     click('Save and leave'); await wait(700); out.title2 = [LS.state, [...document.querySelectorAll('.scr .btn')].map((x) => x.textContent)[0]]; const at = JSON.parse(localStorage.getItem('longspur:v1')).at; click('Continue'); await wait(700); out.cont = [LS.state, Math.abs(pl.a.x - at.x) < 1 && Math.abs(pl.a.z - at.z) < 1, LS.save.guns.rifle];
     BackRoomLang.set('es'); LS.emit('pause'); out.es = document.querySelector('.scr h2').textContent; BackRoomLang.set('en'); return out; })()`);
+  ok('the loading screen names its three stages and lifts', r.lifted && ['Shaping the land', 'Raising the town', 'Saddling up'].every((w) => r.said.indexOf(w) >= 0), r.said); ok('the Shop button sits after Settings on the title', r.shopBtn === 'settings', r.shopBtn);
   ok('the title offers a new game', r.title[0] === 'New game' && r.began[0] === 'play' && !r.began[1], r); ok('a shop opens, sells and closes', r.shop === 'shop' && r.bought[0] === 140 && r.bought[1] === 1 && r.left[0] === 'play', r); ok('a night at the hotel ends at seven', r.slept[0] === 'play' && r.slept[1] === 7 && r.slept[2] === 137, r);
   ok('the train goes to Dry Wells', Math.abs(r.train[0] + 1150) < 15 && Math.abs(r.train[1] - 1179) < 15, r); ok('going down shows the doctor and costs a tenth of your cash', r.down[1] === 'down' && r.up[0] === 'play' && !r.up[1] && r.up[2] >= 60 && r.up[3] === 13, r); ok('the first job starts again after going down', r.up[4] === 'hat', r);
   ok('pause, map, settings and how to play open', r.pause === 'pause' && r.map[0] === 'map' && r.map[1] && r.settings >= 7 && r.how >= 12, r); ok('Save and leave, then Continue, puts you back where you were', r.title2[0] === 'title' && r.title2[1] === 'Continue' && r.cont[0] === 'play' && r.cont[1] && r.cont[2] === 1, r);

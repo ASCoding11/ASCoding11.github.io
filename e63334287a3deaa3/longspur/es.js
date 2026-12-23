@@ -20,7 +20,7 @@
   'Look speed': 'Velocidad de la mirada', 'Sound': 'Sonido', 'Music': 'Música', 'Graphics': 'Gráficos', 'Automatic': 'Automático', 'Low': 'Bajo', 'Medium': 'Medio', 'High': 'Alto', 'Look up and down the other way': 'Invertir mirar arriba y abajo',
   'Hold the button to aim': 'Mantener el botón para apuntar', 'Camera shake': 'Sacudida de cámara', 'Language': 'Idioma',
   // HUD
-  'Revolver': 'Revólver', 'Repeater': 'Repetición', 'Shotgun': 'Escopeta', 'N': 'N', 'NE': 'NE', 'E': 'E', 'SE': 'SE', 'S': 'S', 'SW': 'SO', 'W': 'O', 'NW': 'NO',
+  'Shop': 'Tienda', 'Revolver': 'Revólver', 'Repeater': 'Repetición', 'Shotgun': 'Escopeta', 'N': 'N', 'NE': 'NE', 'E': 'E', 'SE': 'SE', 'S': 'S', 'SW': 'SO', 'W': 'O', 'NW': 'NO',
   'New job': 'Trabajo nuevo', 'Job done': 'Trabajo hecho', 'Job lost': 'Trabajo perdido', 'Paid {m}': 'Pagado: {m}', 'You reached your marker.': 'Llegaste a tu marca.',
   'The Cinder Basin': 'La cuenca del Cinder', 'Cinder River': 'Río Cinder', 'You': 'Tú', 'Your job': 'Tu trabajo', 'Your horse': 'Tu caballo', 'Tap the map to set a marker': 'Toca el mapa para poner una marca', 'Click the map to set a marker': 'Haz clic en el mapa para poner una marca',
   'You have {m}': 'Tienes {m}', 'Sell for {m}': 'Vender por {m}', 'Down, but not out': 'Caído, pero no vencido', 'Someone hauled you to Doc Pruitt. His bill came to {m}.': 'Alguien te cargó hasta el doctor Pruitt. Su cuenta fue de {m}.',

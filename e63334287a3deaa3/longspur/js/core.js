@@ -103,7 +103,7 @@ LS.boot = function () {
   if (only.length) LS.sys = LS.sys.filter((s) => only.indexOf(s.name) >= 0 || ['land', 'render', 'sky', 'show', 'main'].indexOf(s.name) >= 0);
   ready = true;
 };
-LS.initAll = async function (say) { for (const s of LS.sys) if (s.init) { if (say) say(s.name); await s.init(); await new Promise((r) => setTimeout(r, 0)); } LS.emit('ready'); };
+LS.initAll = async function (say) { for (const s of LS.sys) if (s.init) { if (say) await say(s.name); await s.init(); await new Promise((r) => setTimeout(r, 0)); } LS.emit('ready'); };
 LS.resetAll = function () { for (const s of LS.sys) if (s.reset) s.reset(); };
 LS.tick = function (dt) {
   const tm = LS.time; let left = Math.min(dt, 0.1) * tm.scale, n = Math.max(1, Math.ceil(left / (1 / 30))); const h = left / n;
