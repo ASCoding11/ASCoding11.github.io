@@ -601,6 +601,8 @@
       [['row3', O], ['row2', O], ['row8', O], ['row5', J, O], ['row6', J], ['row15', J, E], ['row9', J], ['row12', E], ['row13', E, J]].forEach(function (r, i) { L.house(k, r[0], { f: r[1], back: r[2], s: i % 3 === 1 ? 'dRowB' : 'dRow' }); });
     }
   });
+  // Stone Street, Mill Lane and the alley that ends there are for walking: cars that drive by themselves keep out of the tables (ok: false, see traffic.js)
+  RP.sys.add('stoneStreet', { order: 10, init: function () { RP.Roads.E.forEach(function (e) { if (e.name !== 'Stone St' && e.name !== 'Mill Ln' && e.name !== 'Coenties Alley') return; for (var P = e.P, i = 0; i < P.length; i += 2) if (P[i] > 1025 && P[i] < 1085 && P[i + 1] > 6140 && P[i + 1] < 6275) e.ok = false; }); } });
   // Stone Street: two rows of low houses with their backs to Pearl and South William Streets, tables down the middle
   L.add('stone', {
     x: 1056, z: 6214, near: 130, local: true, cut: cuts('stone1 stone2 stone3 stone4 stone5 stone6 stone7 stone8 stone9 stone10'.split(' ')),
