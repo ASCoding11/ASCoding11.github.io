@@ -99,6 +99,10 @@ body.racing #goal{display:none}
 .float.gold{color:var(--gold-2)}
 #vipTag{display:none}
 
+/* today's jobs (../tycoon-jobs.js): one line under the goal, and the Jobs tab */
+#hud,#panel{--tj-ink:var(--ink);--tj-dim:var(--ink-2);--tj-row:var(--card-2);--tj-font:var(--f-b)}
+#jobLn{border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,30,50,.16);background:rgba(255,255,255,.95)}
+
 /* panels */
 .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,22,38,.42);padding:max(12px,var(--st)) max(12px,var(--sr)) max(12px,var(--sb)) max(12px,var(--sl));touch-action:pan-y;z-index:5}
 .card{background:var(--card);border-radius:22px;box-shadow:0 24px 60px rgba(10,20,40,.35);width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
@@ -343,6 +347,7 @@ b.red,.ds b.red{color:#e8455b}
   #hObj{top:auto;bottom:calc(160px + var(--sb));width:calc(100vw - 24px - var(--sl) - var(--sr));max-width:420px}
   #hObj #goal,#hObj #obj{width:100%}
   #guide{order:-1}
+  #jobLn{width:100%}
   body:not(.touch) #hObj{bottom:calc(84px + var(--sb))}
   body.touch.drive #hObj{bottom:calc(192px + var(--sb))}
   body.touch.drive.canact #hObj{left:calc(12px + var(--sl));transform:none;width:calc(100vw - 112px - var(--sl) - var(--sr))}   /* beside the Use button at a race's start */
@@ -370,6 +375,7 @@ b.red,.ds b.red{color:#e8455b}
   #goal .gt{font-size:12px}
   #goal .bar{height:7px}
   #guide{font-size:12px;padding:1px 8px}
+  #jobLn{font-size:12px;min-height:28px;padding:2px 8px}
   #combo b{font-size:16px}
   #toasts{top:calc(118px + var(--st))}
   #banner .b1{font-size:34px}
@@ -401,6 +407,16 @@ b.red,.ds b.red{color:#e8455b}
 #found i{font-style:normal;font-size:15px;color:#fff;text-shadow:0 1px 0 rgba(150,70,0,.6)}
 #found.hot{background:linear-gradient(180deg,#ff8ae0,#9a4dff);color:#fff}
 @keyframes fpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+/* with the line of today's jobs showing, what sits under (or over) the goal moves along by its height */
+body.jobln #toasts{top:calc(192px + var(--st))}
+@media (max-width:700px){body.jobln #toasts{top:calc(232px + var(--st))}}
+@media (max-height:500px){body.jobln #toasts{top:calc(154px + var(--st))}}
+@media (orientation:portrait) and (max-width:700px){
+  body.jobln #toasts{top:36%}
+  body.jobln.touch #prompt{bottom:calc(338px + var(--sb))}
+  body.jobln.touch.drive.canact #prompt{bottom:calc(412px + var(--sb))}
+  body.jobln:not(.touch) #prompt{bottom:calc(262px + var(--sb))}
+}
 body.bn #toasts{top:58%}
 .inc{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid var(--line,#e6e9f2);border-radius:14px;padding:10px 12px}
 .inc .ir{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr auto 46px;gap:10px;align-items:center;font-size:13.5px}
@@ -458,6 +474,7 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
     <div id="hObj">
       <div class="chip" id="obj"><div class="k"><span>Next step</span><span id="objN" data-noi18n></span></div><div id="objList" data-noi18n></div></div>
       <div class="chip" id="goal" hidden data-noi18n><div class="gt"><span id="goalX"></span><b id="goalP">0%</b></div><div class="bar"><i id="goalBar"></i></div></div>
+      <button id="jobLn" class="tj-line" type="button" title="Today's jobs (J)" data-no-ad-refresh data-noi18n hidden></button>
       <div class="chip" id="guide" hidden data-noi18n><svg viewBox="0 0 24 24" id="gArr"><path d="M12 2l7 18-7-4-7 4z" fill="#1d2b44"/></svg><span id="gTxt"></span></div>
     </div>
     <div id="hTR">
@@ -500,6 +517,7 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
         <button data-tab="deal" type="button">Dealer</button>
         <button data-tab="resto" type="button">Restore</button>
         <button data-tab="cust" type="button">Customize</button>
+        <button data-tab="jobs" type="button">Jobs</button>
         <button data-tab="con" type="button">Contracts</button>
         <button data-tab="found" type="button">Founder</button>
         <button id="tShop" data-tycoon-shop hidden type="button">Shop</button>
@@ -534,6 +552,8 @@ body.drive #found{display:none}   /* at the wheel the left column stays short, c
 <script src="../tycoon-shop.js"></script>
 <script src="../tycoon-ads.js"></script>
 <script src="js/data.js"></script>
+<script src="../tycoon-jobs.js"></script>
+<script src="js/jobs.js"></script>
 <script src="js/core.js"></script>
 <script src="js/models.js"></script>
 <script src="js/world.js"></script>

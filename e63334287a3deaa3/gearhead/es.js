@@ -273,6 +273,23 @@
     'Company {n}': 'Empresa {n}', 'New company founded': 'Empresa nueva fundada', 'Everything you build now earns x{n}. The early stages will go by fast.': 'Todo lo que construyas ahora gana x{n}. Las primeras etapas pasarán rápido.', 'Open the doors': 'Abrir las puertas',
     'Fix your first car (hold USE at the bay)': 'Arregla tu primer auto (mantén USAR en el puesto)', 'Drive your old Kettle (tap USE next to it)': 'Maneja tu viejo Kettle (toca USAR al lado)',
     'Hold USE at the restoration bay to work on it, or hire restorers in the Staff panel. Each stage buys its parts when it starts.': 'Mantén USAR en el taller de restauración para trabajar en él, o contrata restauradores en el panel de Personal. Cada etapa compra sus piezas al empezar.',
-    'Off: tap USE on a pad to buy. Big buildings always ask first.': 'No: toca USAR sobre una placa para comprar. Los edificios grandes siempre preguntan antes.'
+    'Off: tap USE on a pad to buy. Big buildings always ask first.': 'No: toca USAR sobre una placa para comprar. Los edificios grandes siempre preguntan antes.',
+    // today's jobs (js/jobs.js; the words every tycoon shares are in ../tycoon-jobs.js)
+    'Jobs': 'Tareas', 'The next wreck is on its way': 'La siguiente chatarra viene en camino', 'x2 income is on!': '¡Ingresos x2 activados!', '+1 Founder Point': '+1 punto de fundador', '+{n} Founder Points': '+{n} puntos de fundador',
+    'Fix {n} cars yourself': 'Arregla {n} autos tú mismo', 'Work at any bay with your own hands. The mechanic steps back while you are there.': 'Trabaja en cualquier puesto con tus manos. El mecánico se aparta mientras estés ahí.',
+    'Fix {n} cars in a row': 'Arregla {n} autos seguidos', 'Each one within {s} seconds of the last. Stay in your bay: the mechanic steps back while you are there.': 'Cada uno antes de {s} segundos del anterior. Quédate en tu puesto: el mecánico se aparta mientras estés ahí.',
+    'Do {n} restoration steps yourself': 'Haz {n} etapas de restauración tú mismo', 'Work at the restoration bay, on any wreck. The restorers step back while you are there.': 'Trabaja en el taller de restauración, con cualquier chatarra. Los restauradores se apartan mientras estés ahí.',
+    'Restore {n} {w} wrecks yourself': 'Restaura {n} {w} tú mismo', 'All five steps of each one must be yours. The restorers step back while you are there.': 'Las cinco etapas de cada uno deben ser tuyas. Los restauradores se apartan mientras estés ahí.',
+    'Town Sprint in {q} seconds, {n} times': 'Sprint del pueblo en {q} segundos, {n} veces', 'Ridge Circuit in {q} seconds, {n} times': 'Circuito Ridge en {q} segundos, {n} veces',
+    'Drive into its start arch to begin. Every run inside the time counts.': 'Maneja hasta su arco de salida para empezar. Cuenta cada carrera dentro del tiempo.',
+    'Finish {n} races': 'Termina {n} carreras', 'Any race and any time. Drive into a start arch to begin.': 'Cualquier carrera, con cualquier tiempo. Maneja hasta un arco de salida para empezar.',
+    'Finish {n} races without a crash': 'Termina {n} carreras sin chocar', 'Go through every gate and hit nothing on the way. A slow run is fine.': 'Pasa por todas las puertas sin golpear nada. No importa si vas despacio.',
+    'Deliver parts to {n} places by car': 'Lleva piezas a {n} lugares en auto', 'Get in your car and follow the arrow to the pink light. The next place shows as soon as you arrive.': 'Sube a tu auto y sigue la flecha hasta la luz rosa. Al llegar aparece el siguiente lugar.',
+    'Drift for {n} seconds in all': 'Derrapa {n} segundos en total', 'Go fast, steer hard and hold Drift (Space on a keyboard). Short slides and long ones all add up.': 'Ve rápido, gira a fondo y mantén Drift (Espacio en un teclado). Suman los derrapes cortos y los largos.',
+    'Drive {n} m without a crash': 'Maneja {n} m sin chocar', 'Hit something and the count starts again. Crawling along does not count.': 'Si golpeas algo, la cuenta vuelve a empezar. Ir a paso de tortuga no cuenta.',
+    'Drive {p} m in each of {n} cars': 'Maneja {p} m en {n} autos distintos', 'Take any of your cars out. The Cars menu brings the next one round.': 'Saca cualquiera de tus autos. El menú Autos te trae el siguiente.',
+    'Open {n} gift boxes': 'Abre {n} cajas de regalo', 'They land on the lot sooner than usual. Run: a box does not stay for long.': 'Caen en el terreno antes que de costumbre. Corre: una caja no dura mucho.',
+    'Sell {n} cars yourself': 'Vende {n} autos tú mismo', 'Meet the buyers beside the cars on show. The salespeople step back while you are there.': 'Atiende a los compradores junto a los autos en exposición. Los vendedores se apartan mientras estés ahí.',
+    'Change {n} different things on your cars': 'Cambia {n} cosas distintas de tus autos', 'Paint, wheels, stripes and more, in the studio. Each kind of part counts once.': 'Pintura, llantas, franjas y más, en el estudio. Cada tipo de pieza cuenta una vez.'
   });
 })();
