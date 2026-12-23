@@ -16,7 +16,7 @@
     K.say(mm, 'wave' + n); for (var i = 0; i < many; i++) { var a = at(i); K.rouse(K.guard(mm, 'w' + n + i, { x: a.x + (i % 2) * 0.9, y: a.y, z: a.z + (i >> 1) * 0.9, yaw: a.yaw }, { type: n > 1 && i === 1 ? 'enforcer' : 'sentry' })); }
     if (n === 2 && d.window && T.flag('bearhome')) K.bark('beargot');
   }
-  function pages(mm, dt) { mm.read += dt; var p = Math.min(4, 1 + Math.floor(mm.read / (READ / 4))); if (mm.read < READ) K.meter('Page ' + p + ' of 4', (mm.read % (READ / 4)) / (READ / 4), p === 4); else K.meter(null); if (p > mm.page && !T.busy(2)) { mm.page = p; K.say(mm, 'page' + p); } }
+  function pages(mm, dt) { mm.read += dt; var p = Math.min(4, 1 + Math.floor(mm.read / (READ / 4))); if (mm.read < READ) K.meter(RP.t('Page {n} of 4', { n: p }), (mm.read % (READ / 4)) / (READ / 4), p === 4); else K.meter(null); if (p > mm.page && !T.busy(2)) { mm.page = p; K.say(mm, 'page' + p); } }
   function first(mm, pre) { for (var k in mm.men) if (k[0] === pre && mm.men[k].alive && !mm.men[k].ko) return mm.men[k]; return null; }
 
   K.mission({

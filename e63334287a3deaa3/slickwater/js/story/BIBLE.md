@@ -502,7 +502,7 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 | **Races** | 4 | The river or the avenues? | Six courses, open traffic, no invisible walls; the rivals crash |
 | **Bounties** (Nell) | 6 | Fists, talk or a car door? | People who owe the block. You bring them in *alive and embarrassed* |
 | **Marlow's favours** | 8 | How much do you tell her? | She can't ask you, so she doesn't. She leaves a file on a bench |
-| **Walter's boxes** (12 to find) | 1 | Can you open it? | He hid a small safe in twelve famous places, each a different lock with a line of his voice. Eight are enough for the reward |
+| **Walter's boxes** (12 to find) | 1 | Can you open it? | *Built* (`js/story/boxes.js`): a small safe in a grey street cabinet marked OUT OF ORDER in twelve famous places, each a different lock with a line of his voice. Eight are enough for the reward |
 | **Views** (24) | 1 | How do you get up there? | A roof, ledge or bridge tower each. They're also the best places to look at the city from |
 
 **Small things in the street,** one in ten minutes at most, all skippable: a purse snatched, a van's back door open, a tourist with a map the wrong way up, a man who wants his own car stolen (insurance), a proposal that needs a distraction, Pete from Bastion on his day off.
@@ -512,6 +512,8 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 ## 8. The city answers
 
 After each mission: one **call** (within two minutes, never while you're being chased), one **news** line on the radio and the screens in Times Square, one thing people in the street may **say**, and Nell's **bill**. Written per mission with the dialogue. The way you did it matters: loud, clever or quiet each gets its own.
+
+*Built* (`js/story/after.js`, `lines/calls.js`): the call, the paper, which knows how a heist was done, and the bill. Not yet: what people in the street say.
 
 Messages arrive when quiet. Nobody rings twice about the same thing. Nobody ever rings to ask you to go bowling.
 
