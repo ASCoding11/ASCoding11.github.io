@@ -123,5 +123,5 @@
       if (on && !s[b.id] && !RP.Run.cur && d < 260) { if (!RP.Marks.all[id]) RP.Marks.add({ id: id, x: b.x, z: b.z, icon: 'dot', name: 'A box of Walter’s', near: 260 }); } else if (RP.Marks.all[id]) RP.Marks.del(id);
     });
   } });
-  RP.on('mission', function (id, st) { if (id === 'borrowed-time' && st === 'done' && RP.Phone) RP.after(140, function () { if (!B.found()) RP.Phone.text('odell', 'Your dad hid twelve little safes round town, in the grey boxes on the pavement that say OUT OF ORDER. He said you’d both hate it.'); }); });
+  RP.on('mission', function (id, st) { if (id === 'borrowed-time' && st === 'done' && RP.Phone) RP.after(140, function () { if (!B.found()) RP.Phone.text('odell', 'Your dad hid twelve little safes around town, in the gray boxes on the sidewalk that say OUT OF ORDER. He said you’d both hate it.'); }); });
 })();

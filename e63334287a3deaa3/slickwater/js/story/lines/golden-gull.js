@@ -11,11 +11,11 @@ mara: And we want it back because you miss it.
 odell phone: Because your father asked to borrow it the week before. He never borrowed anything ugly.
   > Porque tu padre me la pidió prestada una semana antes. Y él nunca pedía prestado nada feo.
 [wait 0.6]
-odell phone: Look round. Take pictures. We can only use what you bring back.
+odell phone: Look around. Take pictures. We can only use what you bring back.
   > Mira bien. Toma fotos. Solo podemos usar lo que traigas.
 
 == piclift chat
-mara: Service lift. Goes from the loading bay to the third floor. Slowly.
+mara: Service elevator. Goes from the loading bay to the third floor. Slowly.
   > Montacargas. Va del andén de carga al tercer piso. Despacio.
 odell phone: Big enough for a gull?
   > ¿Cabe una gaviota?
@@ -54,7 +54,7 @@ mara: I've seen worse. Not often.
 hale: Fourteen kilos of brass. I bought her because nobody else was being kind to her.
   > Catorce kilos de latón. La compré porque nadie más la trataba bien.
 [wait 0.5]
-hale: You're Walter's girl. I was so sorry to hear. Would you like a biscuit?
+hale: You're Walter's girl. I was so sorry to hear. Would you like a cookie?
   > Tú eres la hija de Walter. Lo sentí mucho, de verdad. ¿Quieres una galleta?
 mara: You knew him?
   > ¿Lo conocía?
@@ -65,11 +65,11 @@ hale: Do take two. They only throw them away.
   > Toma dos. Total, las tiran.
 
 == enough chat
-odell phone: That'll do to work with. Get more if you like. Van's round the corner.
+odell phone: That'll do to work with. Get more if you like. Van's around the corner.
   > Con eso ya hay para trabajar. Trae más si quieres. La camioneta está a la vuelta.
 
 == plan story
-jonah: He gave you a biscuit?
+jonah: He gave you a cookie?
   > ¿Te dio una galleta?
 mara: Two.
   > Dos.
@@ -96,18 +96,18 @@ jonah: The loading bay's got a shutter.
   > El andén de carga tiene cortina de metal.
 mara: The van's got a front.
   > La camioneta tiene un frente.
-odell phone: Not for long it hasn't. There's a fella on Second Avenue who'll weld a bar on. Tell him it's for a farm.
+odell phone: Not for long it doesn't. There's a fella on Second Avenue who'll weld a bar on. Tell him it's for a farm.
   > No por mucho. Hay un señor en la Segunda Avenida que suelda defensas. Dile que es para una granja.
 [do plan loud]
 
 == goclever story
 jonah: I bid, I win, and then I don't pay.
   > Pujo, gano y luego no pago.
-mara: And while they look for your money, I'm in the lift with a gull and a spare.
+mara: And while they look for your money, I'm in the elevator with a gull and a spare.
   > Y mientras buscan tu dinero, yo estoy en el montacargas con una gaviota y una de repuesto.
 jonah: We've got a spare?
   > ¿Tenemos una de repuesto?
-odell phone: Garden centre. Concrete. I've had it sprayed. Don't let anyone lick it.
+odell phone: Garden center. Concrete. I've had it sprayed. Don't let anyone lick it.
   > Es de jardín. De cemento. La mandé pintar. Que nadie la lama.
 [do plan clever]
 
@@ -148,7 +148,7 @@ seller: Sir would like something that says "money".
 jonah: Sir would like something that says "ask him later".
   > El señor quiere algo que diga «pregúntele después».
 ? 0
-- The grey one
+- The gray one
   > El gris
 - The green velvet one -> velvet
   > El de terciopelo verde
@@ -163,11 +163,11 @@ jonah: Then nobody's described it to the police.
   > Entonces nadie se lo ha descrito a la policía.
 
 == rope story
-mara: Forty metres. Good knots. Somebody here has been a sailor or a worrier.
+mara: Forty yards. Good knots. Somebody here has been a sailor or a worrier.
   > Cuarenta metros. Buenos nudos. Aquí alguien fue marinero o muy nervioso.
 odell phone: Leave them something.
   > Déjales algo.
-mara: I left two biscuits.
+mara: I left two cookies.
   > Les dejé dos galletas.
 
 # --- loud
@@ -177,12 +177,29 @@ jonah: Bar's on. Mara, are you strapped in?
 mara: I'm lying on the floor. Go.
   > Estoy acostada en el piso. Dale.
 
+== ram1 chat
+mara: Jonah. You know your blinker's on.
+  > Jonah. Llevas puesta la direccional.
+jonah: I'm turning.
+  > Voy a doblar.
+mara: We're about to drive through a wall.
+  > Estamos por atravesar una pared.
+jonah: On the left. Yes.
+  > A la izquierda. Sí.
+== ram2 chat
+mara: How thin did you say this shutter was?
+  > ¿Qué tan delgada dijiste que era esa cortina?
+jonah: It wobbled in the wind.
+  > Se movía con el viento.
+mara: How much wind?
+  > ¿Cuánto viento?
+
 == inside story
 guard: You can't park there!
   > ¡No se puede estacionar ahí!
 jonah: Two minutes!
   > ¡Dos minutitos!
-mara radio: Ninety seconds. Then it's Patrol. Lift, third floor, go.
+mara radio: Ninety seconds. Then it's Patrol. Elevator, third floor, go.
   > Noventa segundos. Luego llega la Patrulla. Montacargas, tercer piso, corre.
 
 == gotloud story
@@ -193,7 +210,7 @@ mara radio: Forty seconds. Bring her down.
 
 == stuck story
 [wait 0.6]
-jonah: Mara? The lift's stopped.
+jonah: Mara? The elevator's stopped.
   > ¿Mara? Se paró el montacargas.
 mara radio: Where?
   > ¿Dónde?
@@ -330,7 +347,7 @@ auctioneer loud: I'm afraid he can.
 == smile
 [do bid 500]
 [do nerve -2]
-jonah: Three and a half. He gave my sister a biscuit, you know. Lovely man.
+jonah: Three and a half. He gave my sister a cookie, you know. Lovely man.
   > Tres mil quinientos. Le dio una galleta a mi hermana, ¿saben? Un encanto.
 hale: ... Your sister.
   > ... Su hermana.
@@ -358,7 +375,7 @@ hale: Forgive me. Would somebody check that gentleman's bank? And his face?
   > Disculpen. ¿Alguien puede revisar el banco de ese caballero? ¿Y su cara?
 jonah: Mara, I'm being looked at.
   > Mara, me están mirando.
-mara radio: Then be quick about being arrested. I'm at the lift.
+mara radio: Then be quick about being arrested. I'm at the elevator.
   > Entonces que te arresten rápido. Estoy en el montacargas.
 
 == swap story

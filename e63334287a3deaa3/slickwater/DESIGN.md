@@ -17,7 +17,7 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 |---|---|---|
 | `mara` | Mara Quill, 34. Locks, climbing, planning. Dry, careful, hates being rushed. **Player** | dark hair tied back, work jacket, jeans, boots |
 | `jonah` | Jonah Vale, 38. Former stunt driver and boxer. Warm, impulsive, funny. **Player** | short hair, stubble, bomber jacket over a T-shirt |
-| `odell` | Odell Price, 61. Ran with Walter; owns the garage in Dumbo under the Manhattan Bridge | grey beard, overalls |
+| `odell` | Odell Price, 61. Ran with Walter; owns the garage on Henry Street, under the Manhattan end of the Manhattan Bridge | grey beard, overalls |
 | `nell` | Nell Haskins, 57. Owns the diner on the Lower East Side; hears everything | short silver hair, apron |
 | `dov` | Dov Rell, 45. Inside man, brilliant with paperwork, bad nerves | rumpled suit, glasses |
 | `fenn` | Fenn Adair, 26. Radios, cameras, computers. Uses they/them | hoodie, headphones round the neck |
@@ -43,13 +43,13 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 ## 3. The world
 
 - **Metres, seconds, radians.** +X is crosstown east, +Z is downtown, −Z is uptown, +Y is up. The avenues run exactly along Z and the numbered streets along X. The middle of Times Square is (0, 0). `yaw` 0 faces +Z, and grows toward +X; forward is `(sin yaw, 0, cos yaw)`.
-- **What is there:** Manhattan from the Battery (z ≈ 6,700) to 110th Street (z ≈ −5,300), Central Park (z −5,278 to −1,155), and the Brooklyn and Queens waterfront as far as x ≈ 4,600. The land is flat: road at 0, sidewalks and lots 0.15, lakes drawn at −0.35 (you wade: the floor is −0.85), pools drawn at 0.05, the rivers and harbour at `RP.City.SEA` (−1.9; `js/city/water.js`), sea walls down to −3. Tunnels are closed. The rest of the city is scenery. The data covers x −1,792 to 4,864 and z −5,376 to 7,168: to the west it ends in open river, to the north, east and south in land that is cut off.
+- **What is there:** Manhattan from the Battery (z ≈ 6,700) to 110th Street (z ≈ −5,300), Central Park (z −5,278 to −1,155), and the Brooklyn and Queens waterfront as far as x ≈ 4,600, to look at. **The game is played on Manhattan only**: it ends in the middle of the East River. `RP.Roads.over(x, z)` says how many metres past that line a place is (below 0: ours), `RP.Roads.cuts` where the four bridges are shut (barriers and City Patrol stand there), and the way there never crosses it (streets beyond have `e.far`). Put nothing to do on the other side; a swimmer is carried back (`js/shore.js`), boats and helicopters are turned round. The land is flat: road at 0, sidewalks and lots 0.15, lakes drawn at −0.35 (you wade: the floor is −0.85), pools drawn at 0.05, the rivers and harbour at `RP.City.SEA` (−1.9; `js/city/water.js`), sea walls down to −3. Tunnels are closed. The rest of the city is scenery. The data covers x −1,792 to 4,864 and z −5,376 to 7,168: to the west it ends in open river, to the north, east and south in land that is cut off.
 - **Named places:** see `js/places.js` (`RP.PLACES.<id>` = `{ x, z, door: [x, z, yaw], name }`; `door` is where you stand in the street in front of it). Add places there (one line each, keep it sorted), run `node tools/city/doors.js`, which finds the `door` of new ones, and use them instead of bare numbers.
 - **A day** lasts 48 minutes (2 minutes an hour); one block between streets is about 80 m, between avenues 150 to 280 m.
 
 ### The city (`RP.City`, lead)
 
-1,100 tiles of 256 m stream in round the player: 58,872 real buildings (position, height, shape and roof from the City's 3D model; style from their real age, use and district), real sidewalks, curbs, crossings and lane paint, and 387,000 street things from the City's own lists.
+1,100 tiles of 256 m stream in round the player: 58,872 real buildings (position, height, shape and roof from the City's 3D model; form, material and colour from its records: `tools/looks/`), real sidewalks, curbs, crossings and lane paint, and 387,000 street things from the City's own lists. About 1,600 buildings south of 59th Street are made by hand instead (`js/city/landmarks.js`; MANHATTAN.md says who makes which). **The tiles are not made again** for small changes: one export adds 40 MB to the repo for ever.
 
 | Call | What it gives |
 |---|---|
@@ -66,7 +66,7 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 
 ### Roads (`RP.Roads`, lead)
 
-The real street network, 10,800 pieces between 6,900 junctions, with directions, lanes, lights, names and the bridges' decks: `snap(x, z, yaw)` (nearest lane), `at(e, s, off, out)`, `lane`, `next`, `route(x0, z0, x1, z1)` (the way there by car), `signal(n, e, t)` and `walk` (the lights), `ends`, `name(x, z)`, `corner(x, z)`. The top of `js/city/roads.js` has them all.
+The real street network, 10,800 pieces between 6,900 junctions, with directions, lanes, lights, names and the bridges' decks: `snap(x, z, yaw, r, y)` (nearest lane; give your height `y` where one road runs over another), `at(e, s, off, out)`, `lane`, `next`, `route(x0, z0, x1, z1, y0, y1)` (the way there by car), `signal(n, e, t)` and `walk` (the lights), `ends`, `name(x, z)`, `corner(x, z)`. The top of `js/city/roads.js` has them all.
 
 ### What you bump into (`RP.W`, lead)
 

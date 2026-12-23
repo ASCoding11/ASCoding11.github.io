@@ -7,11 +7,11 @@ RP.Talk.write('the-viewing', `
 == open story
 jonah: So who are you?
   > ¿Y tú quién eres?
-mara: Madame Ottoline Lift. Of Zurich.
-  > Madame Ottoline Lift. De Zúrich.
-jonah: ... Lift.
-  > ... Lift. Como un elevador.
-mara: I panicked. There was a lift.
+mara: Madame Ottoline Elevata. Of Zurich.
+  > Madame Ottoline Elevata. De Zúrich.
+jonah: ... Elevata.
+  > ... Elevata. Como un elevador.
+mara: I panicked. There was an elevator.
   > Me puse nerviosa. Había un elevador.
 jonah: It's harder than it looks, isn't it?
   > Es más difícil de lo que parece, ¿verdad?
@@ -43,24 +43,24 @@ mara: They arrive.
   > Llega.
 
 == meet story
-{?smooth} hale: Madame Lift. What a graceful arrival. Corwin Hale.
-  > Madame Lift. Qué llegada tan elegante. Corwin Hale.
-{?!smooth} hale: Madame Lift. What an... energetic arrival. Corwin Hale.
-  > Madame Lift. Qué llegada tan... enérgica. Corwin Hale.
+{?smooth} hale: Madame Elevata. What a graceful arrival. Corwin Hale.
+  > Madame Elevata. Qué llegada tan elegante. Corwin Hale.
+{?!smooth} hale: Madame Elevata. What an... energetic arrival. Corwin Hale.
+  > Madame Elevata. Qué llegada tan... enérgica. Corwin Hale.
 hale: May I offer you something? Water? Coffee? A building?
   > ¿Le ofrezco algo? ¿Agua? ¿Café? ¿Un edificio?
 mara: The building.
   > El edificio.
-hale: Wonderful. And what is it you do, Madame Lift?
-  > Maravilloso. ¿Y a qué se dedica, Madame Lift?
+hale: Wonderful. And what is it you do, Madame Elevata?
+  > Maravilloso. ¿Y a qué se dedica, Madame Elevata?
 ? 12
 - Nothing. It's exhausting -> nothing
   > A nada. Es agotador
 - I own some hills -> hills
   > Tengo unas montañas
-* I'm in lifts -> inlifts
+* I'm in elevators -> inlifts
   > Me dedico a los elevadores
-hale: Do look round. I'll be right beside you. All the time.
+hale: Do look around. I'll be right beside you. All the time.
   > Mire con confianza. Yo voy a estar a su lado. Todo el tiempo.
 
 == nothing
@@ -75,8 +75,8 @@ mara: The ones at the back.
   > Las de atrás.
 == inlifts
 [do caught]
-hale: Madame Lift is in lifts. ... Of course she is.
-  > Madame Lift, de los elevadores. ... Pero claro.
+hale: Madame Elevata is in elevators. ... Of course she is.
+  > Madame Elevata, de los elevadores. ... Pero claro.
 
 # --- reasons for him to look the other way
 == faint story
@@ -101,7 +101,7 @@ hale: Nobody has ever asked. It's magnificent. Look up. No, further up.
 hale: Lost something, Madame?
   > ¿Perdió algo, Madame?
 == watching~2
-hale: That's only a cupboard, Madame.
+hale: That's only a closet, Madame.
   > Eso es solo un armario, Madame.
 == watching~3
 hale: You're very thorough. For Zurich.
@@ -114,7 +114,7 @@ hale: Forgive me. You have my full attention again.
   > Disculpe. Ya tiene otra vez toda mi atención.
 
 == seelift chat
-mara: Third lift. There's no button for ninety-four. There's a keyhole.
+mara: Third elevator. There's no button for ninety-four. There's a keyhole.
   > Tercer elevador. No hay botón para el noventa y cuatro. Hay una cerradura.
 == seeguards chat
 mara: They change at four. All of them at once. Somebody was saving on forms.
@@ -123,7 +123,7 @@ mara: They change at four. All of them at once. Somebody was saving on forms.
 mara: Window cleaners' cradle. Two ropes. One of them looks tired.
   > La canastilla de los limpiavidrios. Dos cuerdas. Una se ve cansada.
 == seenext chat
-mara: The Quiet Room's next to a broom cupboard. Dad would've loved that.
+mara: The Quiet Room's next to a broom closet. Dad would've loved that.
   > El Cuarto Silencioso está junto al armario de las escobas. A papá le habría encantado.
 == seepower chat
 mara: Its own cable, thick as my arm. Stone cold. Until ten past four.
@@ -186,8 +186,8 @@ mara: You should get out more.
   > Debería salir más.
 
 == knew story
-hale: Going down, Madame Lift. You'll like this part. It's a lift.
-  > Bajamos, Madame Lift. Esta parte le va a gustar. Es un elevador.
+hale: Going down, Madame Elevata. You'll like this part. It's an elevator.
+  > Bajamos, Madame Elevata. Esta parte le va a gustar. Es un elevador.
 [wait 1.6]
 hale: Nine dollars, isn't it? In the account.
   > Son nueve dólares, ¿verdad? En la cuenta.
@@ -196,7 +196,7 @@ mara: When did you know?
   > ¿Cuándo lo supo?
 hale: In the lobby. You looked at my locks before you looked at my chandelier.
   > En el vestíbulo. Miró mis cerraduras antes que mi candelabro.
-mara: Then why show me round?
+mara: Then why show me around?
   > ¿Y entonces por qué me enseñó todo?
 hale: Because I've never seen it opened. Do come. I mean it. I'd make coffee.
   > Porque nunca la he visto abierta. Vengan. Se lo digo en serio. Yo hago el café.
@@ -220,7 +220,7 @@ mara: That's a shame.
 marlow: Forty would be nicer. Good evening, Madame.
   > Cuarenta serían mejor. Buenas noches, Madame.
 == norun bark any cool=5
-guard: No running, madam. It's marble.
+guard: No running, ma'am. It's marble.
   > No corra, señora. Es mármol.
 == norun~2
 guard: Slowly, please. He's watching. He's enjoying it.
@@ -239,7 +239,7 @@ nell: The pepper's pepper. Put it back.
   > Siete cosas. Es todo lo que había. Me das un poco de miedo.
 {?!seven} fenn: It's enough. It isn't everything, but it's enough.
   > Alcanza. No es todo, pero alcanza.
-mara: Ten past four. It wakes for one minute. Two locks, nine metres apart, and they have to turn together.
+mara: Ten past four. It wakes for one minute. Two locks, thirty feet apart, and they have to turn together.
   > Cuatro y diez. Despierta un minuto. Dos cerraduras, a nueve metros, y tienen que girar juntas.
 [wait 1]
 jonah: He built a door that takes two people.
