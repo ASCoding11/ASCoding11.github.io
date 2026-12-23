@@ -85,7 +85,7 @@
   M.update = function (dt) {
     var A = RP.Audio, ctx = A.ctx, want, i, t; if (!A.ok) return;
     if (!vol()) { if (run) { run.disconnect(); run = band = null; } return; }
-    if (!bus) { bus = ctx.createGain(); bus.gain.value = vol(); bus.connect(A.master); }
+    if (!bus) { bus = ctx.createGain(); bus.gain.value = vol(); bus.connect(A.music || A.master); }
     t = ctx.currentTime; if (!band) { run = ctx.createGain(); run.connect(bus); band = Band(ctx, run); next = t + 0.12; fade(0.6); }
     want = M.read(); if (want >= M.mood) { quiet = 0; if (want > M.mood) turn(want, 0.12); } else if ((quiet += dt) > HOLD[M.mood]) { quiet = 0; turn(M.mood - 1, 1.2); }
     if (RP.G.over && !over) { over = true; run.gain.setTargetAtTime(0, t, 0.5); }
