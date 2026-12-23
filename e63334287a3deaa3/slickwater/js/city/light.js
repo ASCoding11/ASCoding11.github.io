@@ -32,7 +32,7 @@
     'float cityH(vec2 xz, float lod){ return textureLod(tCityH, xz * uCity.z, lod).r; }',
     'float citySun(vec3 p, vec3 n){',
     '  if (uCity.w < 0.5) return 1.0;',
-    '  p += uSunDir * (uCity2.x * 1.5 / max(length(uSunDir.xz), 0.05)); vec2 uv = (p.xz + n.xz * uCity2.x * 1.5 - uCity.xy) * uCity.z, e = abs(uv - 0.5); float edge = max(e.x, e.y); if (edge > 0.5) return p.y < 0.0 ? 1.0 : mix(0.45, 1.0, smoothstep(4.0, 45.0, p.y));',
+    '  p += uSunDir * (uCity2.x * 1.5 / max(length(uSunDir.xz), 0.05)); vec2 uv = (p.xz + n.xz * uCity2.x * 1.5 - uCity.xy) * uCity.z, e = abs(uv - 0.5); float edge = max(e.x, e.y); if (edge > 0.5) return p.y < -0.4 ? 1.0 : mix(0.45, 1.0, smoothstep(4.0, 45.0, p.y));',
     '  #ifdef CITY_SOFT',   // (Low: one look; the others compare the four nearest spots first and mix the answers, or every shadow would grow by a step)
     '  vec4 s = textureLod(tCityS, uv, 0.0); vec2 w = 0.22 + s.ga * uCity2.y, k = smoothstep(-w, w, p.y + 0.2 - s.rb);',
     '  #else',
@@ -44,7 +44,7 @@
     '}',
     'bool cityOut(vec2 xz){ vec2 e = abs((xz - uCity.xy) * uCity.z - 0.5); return max(e.x, e.y) > 0.5; }',   // outside the picture of the heights: the skyline (far.js), where only how high you are counts
     'float citySky(vec3 p, vec3 n){',
-    '  if (uCity.w < 0.5) return 1.0; if (cityOut(p.xz)) return p.y < 0.0 ? 1.0 : 1.0 / (1.0 + uCity2.z * max(26.0 - p.y, 0.0) * 0.03);',
+    '  if (uCity.w < 0.5) return 1.0; if (cityOut(p.xz)) return p.y < -0.4 ? 1.0 : 1.0 / (1.0 + uCity2.z * max(26.0 - p.y, 0.0) * 0.03);',
     '  vec2 u = (p.xz + n.xz * 7.0) * uCity.z; float l = -log2(uCity2.x);',
     '  float a = textureLod(tCityH, u, 3.0 + l).r - p.y, b = textureLod(tCityH, u, 4.6 + l).r - p.y, c = textureLod(tCityH, u, 6.0 + l).r - p.y;',
     '  return 1.0 / (1.0 + uCity2.z * (max(a, 0.0) * 0.022 + max(b, 0.0) * 0.012 + max(c, 0.0) * 0.006));',
@@ -94,7 +94,7 @@
     keep = mat('uniform sampler2D tF; uniform vec2 uO; uniform float uK; void main(){ ivec2 p = ivec2(gl_FragCoord.xy) + ivec2(uO), m = textureSize(tF, 0); if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, m))) { gl_FragColor = vec4(-40.0, 0.0, 0.0, 1.0); return; } vec4 s = texelFetch(tF, p, 0); gl_FragColor = vec4(uK > 0.5 ? s.rg : s.ba, 0.0, 1.0); }', { tF: { value: null }, uO: { value: new T.Vector2() }, uK: { value: 1 } });
     quad = new T.Mesh(g, march); quad.frustumCulled = false; scene = new T.Scene(); scene.add(quad); cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     for (var i = 0; i < NT * NT; i++) own.push(null);
-    L.on = true; L.U.uCity.value[3] = 1;
+    L.on = true;   // (uCity.w stays 0, everything in the open, until the first shadow picture is there)
   };
 
   function mod(a, n) { return ((a % n) + n) % n; }
@@ -120,10 +120,12 @@
     if (fade < 1) fade = L.now ? 1 : Math.min(1, fade + (dt || 0.016) / 1.8); L.U.uCity2.value[3] = fade * fade * (3 - 2 * fade);
     if (step < 0 && fade >= 1 && dir.dot(R.sunDir) < 0.999991) dirty = true;
     var x = Math.round(p.x / TILE) - NT / 2, z = Math.round(p.z / TILE) - NT / 2, i, j, any = false, n = 0;
-    if (Math.abs(p.x - (cx + NT / 2) * TILE) > TILE * 0.75 || Math.abs(p.z - (cz + NT / 2) * TILE) > TILE * 0.75) { cx = x; cz = z; dirty = true; }
+    if (Math.abs(p.x - (cx + NT / 2) * TILE) > TILE * 0.75 || Math.abs(p.z - (cz + NT / 2) * TILE) > TILE * 0.75) {
+      if (Math.max(Math.abs(x - cx), Math.abs(z - cz)) > NT / 2) { L.passes = 0; step = -1; L.U.uCity.value[3] = 0; }   // a jump across the city: what we have belongs to another place, so start afresh, all in one go (its picture and its heights would leave the new place dark and streaked for seconds)
+      cx = x; cz = z; dirty = true; }
     for (j = cz; j < cz + NT; j++) for (i = cx; i < cx + NT; i++) {
       var s = mod(j, NT) * NT + mod(i, NT), key = i + ',' + j, d = get(i, j), want = d ? key : '';
-      if (own[s] !== want && n < 12) { put(i, j, d); own[s] = want; any = true; n++; }
+      if (own[s] !== want && (n < 12 || !L.passes)) { put(i, j, d); own[s] = want; any = true; n++; }
     }
     if (any) { mips(); dirty = true; }
     if (dirty && step < 0 && !((L.now ? RP.City.missing : !L.passes && RP.City.nearMissing))) { step = 0; dirty = false; }   // (the first one waits until the streets round you are in)
@@ -139,7 +141,7 @@
     if (step === ROWS) {
       var U = L.U.uCity.value, f = NS / SPAN; keep.uniforms.tF.value = front.texture; keep.uniforms.uO.value.set((sx * TILE - U[0]) * f, (sz * TILE - U[1]) * f); keep.uniforms.uK.value = fade; quad.material = keep; r.setRenderTarget(B); r.render(scene, cam);
       copy.uniforms.tS.value = A.texture; copy.uniforms.tO.value = B.texture; quad.material = copy; r.setRenderTarget(front); r.render(scene, cam); fade = L.now || !L.passes ? 1 : 0; L.U.uCity2.value[3] = fade;
-      U[0] = sx * TILE; U[1] = sz * TILE; step = -1; L.passes = (L.passes || 0) + 1;
+      U[0] = sx * TILE; U[1] = sz * TILE; U[3] = 1; step = -1; L.passes = (L.passes || 0) + 1;
     }
     r.setRenderTarget(old); r.autoClear = ac;
   }
