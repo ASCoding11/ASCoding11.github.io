@@ -522,5 +522,8 @@
 {"area": "chelsea", "name": "Glass splinters, Park Avenue South", "at": [905, 1.7, 1350, 215, 38]},
 {"area": "chelsea", "name": "Glass splinters from above", "at": [940, 130, 1290, 218, -8]},
 {"area": "chelsea", "name": "Banded hotel from the west", "at": [300, 130, 1460, 40, -10]},
+{"area": "downtown", "name": "Church Street at Vesey Street", "at": [640, 1.7, 5475, 35, 28]},
+{"area": "downtown", "name": "Lawns on the roofs of Barclay Street", "at": [560, 110, 5400, 310, -30]},
+{"area": "downtown", "name": "Stone Street under its strings of lights", "at": [1041, 1.7, 6239, 22, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
