@@ -1,0 +1,55 @@
+list: y_lifen_trains
+# Name a kind of train or something else that runs on rails or tracks
+
+[said]
+Train
+Subway
+Roller coaster
+--- 3
+Bullet train
+Freight train
+Steam train
+Trolley
+Monorail
+Passenger train
+Tram
+--- 10
+Toy train
+Amtrak
+Polar Express
+Thomas the Tank Engine
+Minecart
+Electric train
+Light rail
+Coal train
+Cable car
+Hogwarts Express
+Streetcar
+Commuter train
+Caboose
+Diesel train
+Trolley car
+Maglev
+Hyperloop
+Zoo train
+Orient Express
+Locomotive
+--- 30
+
+[lure]
+Eurostar
+Circus train
+Tank car
+Christmas train
+Lionel train
+The Little Engine That Could
+
+[gem]
+Funicular
+Handcar
+Boxcar
+Sleeper train
+Cog railway
+Trans-Siberian Express
+Elevated train
+Shinkansen

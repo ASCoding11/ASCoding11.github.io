@@ -1,0 +1,47 @@
+list: y_sc_sunthing
+# Name something to do with the Sun
+
+[said]
+hot
+light
+yellow
+--- 3
+sunscreen
+star
+sunglasses
+summer
+sunburn
+sunrise
+sunset
+--- 10
+day
+solar system
+solar power
+beach
+fire
+sunflower
+tan
+eclipse
+morning
+warm
+vitamin D
+rays
+sky
+shadow
+planets
+energy
+bright
+gravity
+rainbow
+gas
+--- 30
+
+[gem]
+corona
+photosynthesis
+sundial
+Helios
+Teletubbies baby
+nuclear fusion
+northern lights
+summer solstice

@@ -1,0 +1,57 @@
+list: y_lf_vacation
+# Name somewhere people go on vacation
+
+[said]
+Hawaii
+Beach
+Florida
+--- 3
+Disney World
+Mexico
+Paris
+California
+New York
+Bahamas
+Las Vegas
+--- 10
+Italy
+Miami
+London
+Europe
+Disneyland
+Jamaica
+Caribbean
+France
+Japan
+Texas
+Mountains
+Aruba
+Spain
+Puerto Rico
+A cruise
+Greece
+Orlando
+Grand Canyon
+Lake
+Bora Bora
+--- 30
+
+[lure]
+Costa Rica
+Myrtle Beach
+Dominican Republic
+Yellowstone
+Alaska
+Colorado
+Rome
+Bali
+
+[gem]
+Grandma's house
+Bermuda
+Fiji
+Outer Banks
+Branson
+Niagara Falls
+Machu Picchu
+Mackinac Island

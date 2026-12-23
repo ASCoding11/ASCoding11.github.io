@@ -1,0 +1,38 @@
+prompt: 1407 | Name an animal with exactly nine letters in its name
+
+[said]
+Alligator
+Crocodile
+Porcupine
+--- 3
+Butterfly
+Chameleon
+Armadillo
+Orangutan
+Jellyfish
+Groundhog
+Centipede
+--- 10
+Swordfish
+Cockroach
+Dragonfly
+Dromedary
+Wolverine
+Earthworm
+Razorback
+Tarantula
+Angelfish
+Dalmatian
+Chihuahua
+Blackbird
+Barracuda
+Greyhound
+Honey bee
+Clownfish
+
+[gem]
+Binturong
+sea perch
+tomistoma
+scops owl
+black rat

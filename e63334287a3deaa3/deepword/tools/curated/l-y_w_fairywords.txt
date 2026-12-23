@@ -1,0 +1,47 @@
+list: y_w_fairywords
+# Name a word you would find in a fairy tale (like CASTLE)
+
+[said]
+Princess
+Prince
+Castle
+--- 3
+Dragon
+Magic
+Once upon a time
+Witch
+Fairy
+King
+Queen
+--- 10
+Knight
+Happily ever after
+Fairy godmother
+Wizard
+Wolf
+Spell
+Forest
+Kingdom
+Unicorn
+Glass slipper
+Ogre
+Giant
+Prince Charming
+Frog
+Elf
+Crown
+Curse
+Troll
+Goblin
+Wand
+--- 30
+
+[gem]
+Beanstalk
+Spinning wheel
+Enchanted
+Cauldron
+Huntsman
+Woodcutter
+Damsel
+Gingerbread house

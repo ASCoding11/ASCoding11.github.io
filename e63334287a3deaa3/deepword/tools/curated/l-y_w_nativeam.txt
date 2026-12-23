@@ -1,0 +1,47 @@
+list: y_w_nativeam
+# Name an English word that came from a Native American language (like "chocolate")
+
+[said]
+Chocolate
+Moccasin
+Raccoon
+--- 3
+Avocado
+Tomato
+Canoe
+Skunk
+Kayak
+Toboggan
+Moose
+--- 10
+Potato
+Chipmunk
+Squash
+Hurricane
+Tepee
+Barbecue
+Coyote
+Hammock
+Igloo
+Massachusetts
+Chili
+Pecan
+Wigwam
+Totem
+Chia
+Parka
+Caribou
+Guacamole
+Hickory
+Powwow
+--- 30
+
+[gem]
+Woodchuck
+Persimmon
+Succotash
+Poncho
+Terrapin
+Bayou
+Quinoa
+Ocelot

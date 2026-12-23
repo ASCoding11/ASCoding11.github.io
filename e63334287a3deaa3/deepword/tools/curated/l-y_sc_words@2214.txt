@@ -1,0 +1,44 @@
+prompt: 2214 | Name a science word that starts with C
+
+[said]
+chemistry
+cell
+chemical
+--- 3
+carbon
+cloud
+climate
+compound
+carbon dioxide
+calcium
+cytoplasm
+--- 10
+chromosome
+copper
+chlorine
+core
+crust
+comet
+conductor
+circuit
+cancer
+clone
+chlorophyll
+consumer
+carnivore
+conclusion
+current
+chloroplast
+condensation
+Celsius
+cobalt
+charge
+--- 30
+
+[gem]
+cumulonimbus
+coelacanth
+circadian rhythm
+Coriolis effect
+centrifuge
+cryogenics

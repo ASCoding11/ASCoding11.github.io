@@ -1,0 +1,47 @@
+list: y_sp_mls
+# Name a soccer player who has played in Major League Soccer (MLS)
+
+[said]
+Lionel Messi
+David Beckham
+Luis Suárez
+--- 3
+Zlatan Ibrahimović
+Wayne Rooney
+Landon Donovan
+Clint Dempsey
+Sergio Busquets
+Jordi Alba
+Thierry Henry
+--- 10
+Carlos Vela
+Javier Hernández
+Son Heung-min
+Tim Howard
+Kaká
+Didier Drogba
+Freddy Adu
+Andrea Pirlo
+David Villa
+Josef Martínez
+Lorenzo Insigne
+Gareth Bale
+Steven Gerrard
+Frank Lampard
+Sebastian Giovinco
+Bastian Schweinsteiger
+Jozy Altidore
+Thomas Müller
+Marco Reus
+Alexi Lalas
+--- 30
+
+[gem]
+Carlos Valderrama
+Cobi Jones
+Jorge Campos
+Cuauhtémoc Blanco
+Lothar Matthäus
+Hristo Stoichkov
+Chris Wondolowski
+Cavan Sullivan

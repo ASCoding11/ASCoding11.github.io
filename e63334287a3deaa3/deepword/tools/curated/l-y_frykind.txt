@@ -1,0 +1,46 @@
+list: y_frykind
+# Name a kind of french fry
+
+[said]
+curly
+waffle
+sweet potato
+--- 3
+crinkle cut
+cheese
+steak
+shoestring
+regular
+loaded
+cajun
+--- 10
+mcdonald's
+seasoned
+chili cheese
+garlic
+wedges
+truffle
+tater tots
+animal style
+skinny
+long
+nacho fries
+frozen
+salty
+thick
+crispy
+chick-fil-a
+five guys
+wendy's
+garlic parmesan
+bacon cheese
+--- 30
+
+[gem]
+poutine
+disco
+belgian
+carne asada
+tornado
+zucchini
+old bay

@@ -1,0 +1,46 @@
+list: y_squeezefood
+# Name something you squeeze out of a bottle, tube or packet
+
+[said]
+ketchup
+mustard
+mayo
+--- 3
+ranch
+honey
+chocolate syrup
+syrup
+bbq sauce
+hot sauce
+jelly
+--- 10
+frosting
+lemon juice
+sour cream
+caramel
+soy sauce
+go-gurt
+mio
+relish
+applesauce
+taco sauce
+honey mustard
+guacamole
+whipped cream
+duck sauce
+chick-fil-a sauce
+tartar sauce
+salad dressing
+strawberry syrup
+lime juice
+butter
+--- 30
+
+[gem]
+tomato paste
+wasabi
+anchovy paste
+harissa
+kewpie mayo
+condensed milk
+agave

@@ -1,0 +1,41 @@
+prompt: 2224 | Name a part of the body that starts with S
+
+[said]
+stomach
+shoulder
+skin
+--- 3
+shin
+spine
+skull
+scalp
+spleen
+small intestine
+shoulder blade
+--- 10
+sternum
+spinal cord
+sideburns
+sinus
+soles
+saliva glands
+stem cells
+sweat glands
+sockets
+six-pack
+stubble
+septum
+skeleton
+sides
+
+[gem]
+stapes
+sartorius
+solar plexus
+sacrum
+soleus
+stirrup
+
+[add]
+sockets
+stirrup

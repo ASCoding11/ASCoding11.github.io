@@ -1,0 +1,41 @@
+list: y_carriers
+# Name an animal that people ride, or that pulls or carries things for us
+
+[said]
+Horse
+Donkey
+Camel
+--- 3
+Elephant
+Mule
+Ox
+Llama
+Dog
+Bull
+Pony
+--- 10
+Reindeer
+Cow
+Buffalo
+Goat
+Ostrich
+Yak
+Zebra
+Alpaca
+Stallion
+Clydesdale
+Alaskan malamute
+Pigeon
+Mare
+Mustang
+Sheep
+
+[gem]
+Zebu
+Bactrian camel
+Shire horse
+Percheron
+Dzo
+Belgian draft
+Moose
+Giant tortoise

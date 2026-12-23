@@ -1,0 +1,47 @@
+list: y_sp_left
+# Name an athlete who is left-handed or left-footed
+
+[said]
+Lionel Messi
+Rafael Nadal
+Babe Ruth
+--- 3
+Phil Mickelson
+Manny Pacquiao
+James Harden
+Diego Maradona
+Clayton Kershaw
+Shohei Ohtani
+Tua Tagovailoa
+--- 10
+John McEnroe
+Martina Navratilova
+Steve Young
+Mohamed Salah
+Lamine Yamal
+Barry Bonds
+Jalen Brunson
+Zion Williamson
+Sandy Koufax
+Jimmy Connors
+Manu Ginobili
+Randy Johnson
+Bryce Harper
+Oscar De La Hoya
+Gareth Bale
+Ben Shelton
+Freddie Freeman
+Bubba Watson
+Tim Tebow
+Ken Griffey Jr
+--- 30
+
+[gem]
+Rod Laver
+Marvin Hagler
+Goran Ivanisevic
+Lefty Grove
+Bill Russell
+Arjen Robben
+Boomer Esiason
+Ichiro Suzuki

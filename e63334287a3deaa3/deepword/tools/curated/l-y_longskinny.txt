@@ -1,0 +1,47 @@
+list: y_longskinny
+# Name an animal that is long and skinny
+
+[said]
+Snake
+Worm
+Eel
+--- 3
+Weasel
+Ferret
+Giraffe
+Caterpillar
+Centipede
+Lizard
+Dachshund
+--- 10
+Stick bug
+Alligator
+Python
+Anaconda
+Otter
+Millipede
+Greyhound
+Cheetah
+Mongoose
+Praying mantis
+Flamingo
+Heron
+Crane
+Monkey
+Squid
+Leech
+Inchworm
+Gecko
+Salamander
+Dragonfly
+--- 30
+
+[gem]
+Mink
+Moray eel
+Garter snake
+Oarfish
+Trumpetfish
+Needlefish
+Pipefish
+Tapeworm

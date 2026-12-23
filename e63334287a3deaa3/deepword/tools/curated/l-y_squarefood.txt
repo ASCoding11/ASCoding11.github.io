@@ -1,0 +1,45 @@
+list: y_squarefood
+# Name a food that is square or shaped like a box
+
+[said]
+waffles
+crackers
+bread
+--- 3
+brownies
+cheez-its
+cheese
+sandwich
+starburst
+pizza
+graham crackers
+--- 10
+chocolate
+ravioli
+lasagna
+cake
+pop tarts
+ice cubes
+chex
+rice krispies treats
+caramel
+butter
+french toast
+tofu
+cinnamon toast crunch
+marshmallows
+jello
+ritz bits
+fudge
+ice cream sandwich
+triscuits
+wendy's burger
+--- 30
+
+[gem]
+white castle burger
+matzo
+petit fours
+bouillon cube
+sugar cubes
+square watermelon

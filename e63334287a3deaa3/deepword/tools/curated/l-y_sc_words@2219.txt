@@ -1,0 +1,46 @@
+prompt: 2219 | Name a science word that starts with P
+
+[said]
+planet
+proton
+photosynthesis
+--- 3
+physics
+plant
+periodic table
+protein
+plasma
+potassium
+pressure
+--- 10
+potential energy
+plastic
+phosphorus
+Pluto
+pulley
+pollution
+pollen
+predator
+prey
+producer
+precipitation
+pH
+petri dish
+particle
+prism
+pollination
+population
+phenotype
+platinum
+plutonium
+--- 30
+
+[gem]
+Pangaea
+photon
+permafrost
+placebo
+paleontology
+pancreas
+phototropism
+polymer

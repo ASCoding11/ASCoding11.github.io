@@ -1,0 +1,47 @@
+list: y_g_roadtrip
+# Name something you might see out the car window on a road trip
+
+[said]
+Trees
+Cows
+Mountains
+--- 3
+Billboards
+Other Cars
+Gas Station
+Trucks
+Road Signs
+Houses
+Farm
+--- 10
+Horses
+Birds
+Clouds
+McDonald's
+Deer
+Roadkill
+Cornfield
+Rest Stop
+Bridge
+River
+Lake
+Police Car
+Motorcycle
+Sheep
+Buildings
+License Plate
+Hotel
+Restaurant
+Train
+Traffic
+--- 30
+
+[gem]
+Water Tower
+Weigh Station
+Wind Turbine
+Hay Bales
+Toll Booth
+Hitchhiker
+Tumbleweed
+Grain Silo

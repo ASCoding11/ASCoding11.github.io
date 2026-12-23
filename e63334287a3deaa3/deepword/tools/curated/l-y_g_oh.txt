@@ -1,0 +1,37 @@
+list: y_g_oh
+# Name a city or town in Ohio
+
+[said]
+Columbus
+Cleveland
+Cincinnati
+--- 3
+Toledo
+Akron
+Dayton
+Canton
+Youngstown
+Sandusky
+Dublin
+--- 10
+Springfield
+Mansfield
+Athens
+Mason
+Parma
+Lima
+Westerville
+Hamilton
+Oxford
+Lakewood
+Kent
+Bowling Green
+Lorain
+Zanesville
+
+[gem]
+Yellow Springs
+Chillicothe
+Wapakoneta
+Put-in-Bay
+Sugarcreek

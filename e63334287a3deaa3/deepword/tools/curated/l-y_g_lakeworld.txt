@@ -1,0 +1,38 @@
+list: y_g_lakeworld
+# Name a lake in Africa, Asia or South America
+
+[said]
+Lake Victoria
+Lake Titicaca
+Caspian Sea
+--- 3
+Dead Sea
+Lake Tanganyika
+Lake Baikal
+Aral Sea
+Lake Chad
+Lake Malawi
+Sea of Galilee
+--- 10
+Lake Nasser
+Lake Maracaibo
+Lake Volta
+Lake Turkana
+Lake Toba
+Lake Biwa
+Lake Kariba
+Lake Albert
+Lake Van
+Lake Tana
+West Lake
+Lake Balkhash
+Lake Kivu
+Tonle Sap
+
+[gem]
+Laguna Colorada
+Lake Natron
+Issyk-Kul
+Lake Poopo
+Inle Lake
+Taal Lake

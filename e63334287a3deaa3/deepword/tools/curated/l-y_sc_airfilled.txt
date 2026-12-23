@@ -1,0 +1,44 @@
+list: y_sc_airfilled
+# Name something that needs air inside it to work
+
+[said]
+balloon
+tire
+basketball
+--- 3
+football
+bounce house
+soccer ball
+bike tire
+air mattress
+volleyball
+pool float
+--- 10
+beach ball
+hot air balloon
+lungs
+raft
+life jacket
+bubble
+inner tube
+airbag
+kiddie pool
+blimp
+whoopee cushion
+scuba tank
+bubble wrap
+dodgeball
+exercise ball
+kickball
+bagpipes
+inflatable Santa
+
+[gem]
+accordion
+tube man
+Goodyear Blimp
+pufferfish
+Macy's Thanksgiving Day Parade balloon
+paddleboard
+Nike Air Max
+diving bell

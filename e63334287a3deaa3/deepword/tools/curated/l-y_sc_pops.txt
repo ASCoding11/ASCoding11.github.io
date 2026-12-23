@@ -1,0 +1,44 @@
+list: y_sc_pops
+# Name something that pops
+
+[said]
+balloon
+bubble
+popcorn
+--- 3
+bubble wrap
+gum
+pimple
+Pop It
+toast
+knuckles
+soda
+--- 10
+ears
+Pop Rocks
+jack-in-the-box
+tire
+fireworks
+wheel
+popsicle
+ball
+Rice Krispies
+corn
+weasel
+confetti popper
+corn kernel
+joints
+tab
+collar
+grease
+Whac-A-Mole
+
+[gem]
+egg in the microwave
+Snapple lid
+pop-up book
+pop-up ad
+seed pods
+button
+bouncy castle
+Mentos and Coke

@@ -1,0 +1,47 @@
+list: y_w_startfire
+# Name a word or phrase that starts with FIRE (like FIREWORK)
+
+[said]
+Firefighter
+Fire truck
+Firework
+--- 3
+Fireplace
+Fireman
+Firefly
+Fire alarm
+Fire extinguisher
+Fire hydrant
+Fire station
+--- 10
+Fireball
+Fire drill
+Fire pit
+Fire department
+Firewood
+Fire ant
+Fire dragon
+Fire exit
+Firebird
+Fire hose
+Fire breathing
+Fire escape
+Fire engine
+Firestorm
+Firestick
+Fire starter
+Firefox
+Firecracker
+Fire hazard
+Fireside
+--- 30
+
+[gem]
+Fire salamander
+Fireproof
+Firewall
+Firebrand
+Fire opal
+Firebreak
+Fire tower
+Firedamp

@@ -1,0 +1,47 @@
+list: y_sc_bypound
+# Name something you buy by the pound, the gallon, the dozen or another amount
+
+[said]
+milk
+eggs
+gas
+--- 3
+meat
+donuts
+bananas
+apples
+chicken
+ground beef
+paint
+--- 10
+ice cream
+water
+cheese
+turkey
+grapes
+potatoes
+steak
+candy
+butter
+sugar
+flour
+rice
+roses
+orange juice
+coffee
+tomatoes
+fish
+ham
+cookies
+bagels
+--- 30
+
+[gem]
+fudge
+lunch meat
+trail mix
+pencils
+golf balls
+fabric
+propane
+lobster

@@ -1,0 +1,47 @@
+list: y_w_signwords
+# Name a word you would see on a sign (like STOP)
+
+[said]
+Stop
+Go
+Yield
+--- 3
+Exit
+Open
+Closed
+Wet floor
+For sale
+Caution
+Do not enter
+--- 10
+Danger
+Speed limit
+Warning
+Welcome
+Slow
+One way
+No parking
+Push
+Pull
+Enter
+Restroom
+Sale
+Keep out
+Merge
+No trespassing
+Beware of dog
+No smoking
+Beware
+Railroad crossing
+Street
+--- 30
+
+[gem]
+Detour
+Pedestrian crossing
+Deer crossing
+Wrong way
+Rest area
+Vacancy
+Dead end
+Toll

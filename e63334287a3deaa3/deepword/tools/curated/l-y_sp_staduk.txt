@@ -1,0 +1,47 @@
+list: y_sp_staduk
+# Name a stadium in the United Kingdom
+
+[said]
+Wembley Stadium
+Old Trafford
+Anfield
+--- 3
+Emirates Stadium
+Stamford Bridge
+Etihad Stadium
+Tottenham Hotspur Stadium
+Goodison Park
+St James' Park
+London Stadium
+--- 10
+Villa Park
+Twickenham
+Celtic Park
+Ibrox Stadium
+Racecourse Ground
+Hampden Park
+Elland Road
+Principality Stadium
+Craven Cottage
+Selhurst Park
+King Power Stadium
+Lord's
+Molineux
+Murrayfield
+Stadium of Light
+St Mary's Stadium
+White Hart Lane
+Turf Moor
+The Oval
+Hill Dickinson Stadium
+--- 30
+
+[gem]
+The New Lawn
+Crystal Palace National Sports Centre
+Kenilworth Road
+Portman Road
+The Valley
+Tannadice Park
+Windsor Park
+Cardiff City Stadium

@@ -1,0 +1,46 @@
+list: y_emergencyfood
+# Name a food or drink to stock up on for a storm or a camping trip
+
+[said]
+water
+canned food
+bread
+--- 3
+milk
+chips
+canned beans
+soup
+granola bars
+eggs
+rice
+--- 10
+peanut butter
+ramen
+beef jerky
+crackers
+canned tuna
+cereal
+fruit
+nuts
+gatorade
+pasta
+protein bars
+candy
+cookies
+apples
+juice
+trail mix
+toilet paper
+pop tarts
+soda
+hot dogs
+--- 30
+
+[gem]
+spam
+vienna sausages
+powdered milk
+mre
+hardtack
+pemmican
+shelf-stable milk

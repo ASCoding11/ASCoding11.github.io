@@ -1,0 +1,47 @@
+list: y_sc_engineer
+# Name a kind of engineer
+
+[said]
+civil engineer
+mechanical engineer
+electrical engineer
+--- 3
+train engineer
+software engineer
+computer engineer
+chemical engineer
+aerospace engineer
+robotics engineer
+environmental engineer
+--- 10
+biomedical engineer
+car engineer
+structural engineer
+sound engineer
+nuclear engineer
+architect
+construction engineer
+industrial engineer
+mechanic
+rocket engineer
+bridge engineer
+game engineer
+airplane engineer
+roller coaster engineer
+plane engineer
+programmer
+design engineer
+flight engineer
+network engineer
+marine engineer
+--- 30
+
+[gem]
+petroleum engineer
+genetic engineer
+agricultural engineer
+sanitation engineer
+traffic engineer
+lighting engineer
+Imagineer
+geotechnical engineer

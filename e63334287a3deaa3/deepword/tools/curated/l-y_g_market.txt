@@ -1,0 +1,42 @@
+list: y_g_market
+# Name a famous market or shopping street where people sell from stalls
+
+[said]
+Pike Place Market
+Grand Bazaar
+Chelsea Market
+--- 3
+Covent Garden
+Borough Market
+Camden Market
+Portobello Road
+Quincy Market
+Reading Terminal Market
+Eastern Market
+--- 10
+Grand Central Market
+Tsukiji
+French Market
+Fulton Fish Market
+La Boqueria
+Farmers Market
+Spice Bazaar
+Findlay Market
+Lexington Market
+Queen Victoria Market
+Khan el-Khalili
+St. Lawrence Market
+Granville Island Market
+Union Square Greenmarket
+Chatuchak
+West Side Market
+
+[gem]
+Damnoen Saduak Floating Market
+Mercado de San Miguel
+Naschmarkt
+Smorgasburg
+Spitalfields
+Ben Thanh Market
+Jemaa el-Fnaa
+Viktualienmarkt

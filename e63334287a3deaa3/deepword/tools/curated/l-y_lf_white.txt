@@ -1,0 +1,57 @@
+list: y_lf_white
+# Name something that is usually white
+
+[said]
+Snow
+Paper
+Cloud
+--- 3
+Milk
+Teeth
+Sheep
+Polar bear
+Eggs
+Rice
+Wedding dress
+--- 10
+Salt
+Sugar
+Bones
+Toilet
+Whiteboard
+Marshmallow
+Cotton
+Toilet paper
+Bread
+Swan
+Moon
+Wall
+Socks
+Shirt
+Refrigerator
+Paint
+Chalk
+Snowman
+Ghost
+Flour
+--- 30
+
+[lure]
+Snowflake
+Vanilla ice cream
+Tissue
+Golf ball
+Piano keys
+Lily
+Pearl
+Igloo
+
+[gem]
+Albino alligator
+Beluga whale
+White House
+Dandruff
+Ivory
+Surrender flag
+Iceberg
+Moby Dick

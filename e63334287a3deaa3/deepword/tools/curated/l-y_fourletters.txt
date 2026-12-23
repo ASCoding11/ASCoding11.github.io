@@ -1,0 +1,47 @@
+list: y_fourletters
+# Name a food with only four letters in its name (like corn)
+
+[said]
+corn
+cake
+rice
+--- 3
+meat
+soup
+taco
+beef
+fish
+pear
+kiwi
+--- 10
+lime
+pork
+plum
+milk
+tuna
+bean
+eggs
+ribs
+chip
+kale
+lamb
+okra
+peas
+nuts
+beet
+stew
+wrap
+cola
+oreo
+mint
+--- 30
+
+[gem]
+brie
+poke
+naan
+miso
+leek
+feta
+taro
+ziti

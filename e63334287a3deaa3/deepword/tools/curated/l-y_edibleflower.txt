@@ -1,0 +1,46 @@
+list: y_edibleflower
+# Name a flower or part of a flower that people eat or drink
+
+[said]
+rose
+lavender
+dandelion
+--- 3
+hibiscus
+broccoli
+cauliflower
+sunflower
+honeysuckle
+chamomile
+daisy
+--- 10
+tulip
+violet
+artichoke
+jasmine
+saffron
+petals
+pansy
+marigold
+cherry blossom
+orchid
+mint
+clover
+lily
+squash blossom
+nectar
+stem
+lilac
+basil flowers
+orange blossom
+seeds
+--- 30
+
+[gem]
+nasturtium
+capers
+borage
+elderflower
+cloves
+banana blossom
+butterfly pea

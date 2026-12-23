@@ -1,0 +1,46 @@
+list: y_greenfoodall
+# Name something green to eat or drink
+
+[said]
+broccoli
+lettuce
+apples
+--- 3
+grapes
+green beans
+kiwi
+spinach
+avocado
+peas
+celery
+--- 10
+cucumber
+pickles
+kale
+lime
+asparagus
+cabbage
+mountain dew
+green peppers
+guacamole
+mint chocolate chip ice cream
+salad
+green eggs and ham
+brussels sprouts
+green tea
+honeydew
+pears
+zucchini
+jalapenos
+key lime pie
+pistachios
+--- 30
+
+[gem]
+wasabi
+shamrock shake
+pesto
+colcannon
+seaweed
+tomatillos
+pandan

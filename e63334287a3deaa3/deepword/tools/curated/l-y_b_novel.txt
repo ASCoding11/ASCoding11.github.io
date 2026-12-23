@@ -1,0 +1,43 @@
+list: y_b_novel
+# Name a novel (a long made-up story in a book)
+
+[said]
+Harry Potter and the Sorcerer's Stone
+The Hunger Games
+Percy Jackson
+--- 3
+To Kill a Mockingbird
+The Great Gatsby
+Wonder
+Holes
+Divergent
+The Hobbit
+The Outsiders
+--- 10
+Twilight
+Charlotte's Web
+Hatchet
+The Giver
+Little Women
+Animal Farm
+Lord of the Flies
+Nineteen Eighty-Four
+The Maze Runner
+Matilda
+Frankenstein
+Pride and Prejudice
+Dracula
+The Fault in Our Stars
+The Lord of the Rings
+Treasure Island
+The Lion, the Witch and the Wardrobe
+Bridge to Terabithia
+Moby-Dick
+
+[gem]
+Don Quixote
+Fahrenheit 451
+The Phantom Tollbooth
+Watership Down
+Anne of Green Gables
+Number the Stars

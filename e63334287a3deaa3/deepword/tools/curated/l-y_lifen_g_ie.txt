@@ -1,0 +1,53 @@
+list: y_lifen_g_ie
+# Name an Irish, Scottish or Welsh first name (like Sean)
+
+[said]
+Patrick
+Liam
+Connor
+--- 3
+Ryan
+Aidan
+Brian
+Kevin
+Finn
+Seamus
+Ian
+--- 10
+Erin
+Kelly
+Molly
+Colin
+Declan
+Megan
+Bridget
+Duncan
+Siobhan
+Logan
+Angus
+Fiona
+Shannon
+Rory
+Caitlin
+Dylan
+Owen
+Riley
+Shane
+Saoirse
+--- 30
+
+[lure]
+Colleen
+Maeve
+Malcolm
+Rhys
+
+[gem]
+Tadhg
+Niamh
+Lachlan
+Oisin
+Hamish
+Angharad
+Alasdair
+Grainne

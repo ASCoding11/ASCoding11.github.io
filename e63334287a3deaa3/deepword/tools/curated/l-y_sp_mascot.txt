@@ -1,0 +1,47 @@
+list: y_sp_mascot
+# Name a sports team mascot, the kind in a costume
+
+[said]
+Gritty
+Phillie Phanatic
+Benny the Bull
+--- 3
+Mr. Met
+Wally the Green Monster
+KC Wolf
+Swoop
+Rocky the Mountain Lion
+Big Red
+Rowdy
+--- 10
+Miles
+San Diego Chicken
+Boomer
+Clark the Cub
+Billy the Marlin
+Stuff the Magic Dragon
+Pirate Parrot
+Bernie Brewer
+Orbit
+Hugo the Hornet
+Crunch
+Go the Gorilla
+Harry the Hawk
+Brutus Buckeye
+Bevo
+Uga
+Mike the Tiger
+Sparty
+Sourdough Sam
+Iceburgh
+--- 30
+
+[gem]
+Youppi!
+Bernie the St. Bernard
+Stanley C. Panther
+Al the Octopus
+Slugger
+Poe
+Sir Purr
+Steely McBeam

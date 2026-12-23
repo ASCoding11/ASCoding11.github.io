@@ -1,0 +1,47 @@
+list: y_camouflaged
+# Name an animal that uses camouflage to hide
+
+[said]
+Chameleon
+Octopus
+Lizard
+--- 3
+Snake
+Frog
+Zebra
+Tiger
+Leopard
+Polar bear
+Arctic fox
+--- 10
+Stick bug
+Cuttlefish
+Deer
+Owl
+Butterfly
+Praying mantis
+Jaguar
+Moth
+Rabbit
+Cheetah
+Spider
+Snow leopard
+Lion
+Squid
+Giraffe
+Fish
+Leaf bug
+Flounder
+Crocodile
+Toad
+--- 30
+
+[gem]
+Stonefish
+Potoo
+Leafy seadragon
+Dead leaf butterfly
+Tawny frogmouth
+Copperhead
+Pygmy seahorse
+Katydid

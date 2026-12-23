@@ -1,0 +1,47 @@
+list: y_sc_leaves
+# Name a leaf you can eat, or a plant with famous leaves
+
+[said]
+lettuce
+spinach
+maple
+--- 3
+kale
+mint
+basil
+cabbage
+tea
+poison ivy
+four-leaf clover
+--- 10
+oak
+aloe vera
+fern
+arugula
+palm
+parsley
+cilantro
+lily pad
+romaine
+monstera
+bay leaf
+collard greens
+ivy
+Swiss chard
+dandelion greens
+grape leaf
+pine needle
+seaweed
+bamboo
+Venus flytrap
+--- 30
+
+[gem]
+banana leaf
+mistletoe
+eucalyptus
+holly
+ginkgo
+olive branch
+radicchio
+watercress

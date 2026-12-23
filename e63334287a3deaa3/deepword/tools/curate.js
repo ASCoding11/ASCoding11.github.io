@@ -194,6 +194,8 @@ function compile(g, C, key) {
   let mapA = map0; // what an [add] line is looked up in: the list after the drops (the game drops first, then adds)
   const hand = new Map(); for (const e of g.listEntries(key)) hand.set(e.n, new Set(e.al)); // what prompts.js itself has
   const pall = g.makePrompt({ q: '\u0001curate', L: key, f: '' });
+  // only 'exact' and 'same' matches are asked of it, so its guesses (level B, the slow part) are switched off
+  Object.defineProperty(pall, 'kx', { configurable: true, get: () => ({ cn: new Map(), by: {} }), set() {} });
   if (words && own) for (const s of ['said', 'lure', 'gem', 'deep', 'show']) if (own.sec[s] && own.sec[s].length) E(own, own.sec[s][0].ln, 'the word list takes only [add] and [drop] (a word is scored by its own tier and familiarity; gems go in a prompt file)');
   // ---- adds, drops and shown names: this file's, then the inherited lists' (quietly: their own check reports them)
   const addTok = [], addOwner = new Map(), dropTok = [], shown = {};

@@ -1,0 +1,39 @@
+list: y_c_magicobj
+# Name a magic object from a story, movie, show or game
+
+[said]
+wand
+magic lamp
+Elder Wand
+--- 3
+The One Ring
+magic carpet
+Invisibility Cloak
+Excalibur
+Magic Mirror
+Sorting Hat
+crystal ball
+--- 10
+Infinity Gauntlet
+Golden Snitch
+Thor's hammer
+Ruby slippers
+broomstick
+Infinity Stones
+Triforce
+magic beans
+Dragon Balls
+Time-Turner
+Marauder's Map
+Master Sword
+potion
+poisoned apple
+Power Star
+spinning wheel
+enchanted rose
+
+[gem]
+Lasso of Truth
+Heart of Te Fiti
+Deluminator
+Pandora's box

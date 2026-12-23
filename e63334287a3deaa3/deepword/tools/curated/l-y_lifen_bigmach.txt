@@ -1,0 +1,54 @@
+list: y_lifen_bigmach
+# Name a big machine used on a farm or a building site (like a tractor)
+
+[said]
+Tractor
+Bulldozer
+Crane
+--- 3
+Excavator
+Dump truck
+Forklift
+Backhoe
+Combine
+Cement truck
+Steamroller
+--- 10
+Plow
+Jackhammer
+Wrecking ball
+Front loader
+Skid steer
+Drill
+Truck
+Harvester
+Lawn mower
+Cherry picker
+Hay baler
+Chainsaw
+Scissor lift
+Road roller
+Milking machine
+Tiller
+Seeder
+Generator
+Wood chipper
+Trailer
+--- 30
+
+[lure]
+ATV
+Boom lift
+Earth mover
+Conveyor belt
+Cotton picker
+
+[gem]
+Grader
+Pile driver
+Trencher
+Cotton gin
+Manure spreader
+Thresher
+Paver
+Tunnel boring machine

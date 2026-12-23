@@ -1,0 +1,57 @@
+list: y_lf_nighthear
+# Name something you might hear at night when you're lying in bed
+
+[said]
+Crickets
+Owl
+Snoring
+--- 3
+Wind
+Rain
+Dogs barking
+Cars
+TV
+Fan
+Thunder
+--- 10
+Music
+Clock ticking
+People talking
+Creaking
+Footsteps
+Coyotes
+Sirens
+Silence
+Air conditioner
+Train
+Cat
+Baby crying
+Phone buzzing
+Frogs
+Bugs
+Mice
+Water dripping
+Toilet flushing
+Heater
+Alarm
+--- 30
+
+[lure]
+Wolves
+Ghost
+Pipes
+Airplane
+Dishwasher
+Garage door
+Motorcycle
+Breathing
+
+[gem]
+Your own heartbeat
+Your stomach growling
+The ice maker
+Neighbors arguing
+Tree branch scratching the window
+A smoke detector chirping
+Raccoon in the trash
+The refrigerator humming

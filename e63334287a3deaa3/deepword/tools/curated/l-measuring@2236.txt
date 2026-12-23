@@ -1,0 +1,61 @@
+prompt: 2236 | Name an instrument or gadget whose name ends in -meter, -scope or -graph
+
+[said]
+thermometer
+microscope
+telescope
+--- 3
+speedometer
+stethoscope
+barometer
+seismograph
+periscope
+kaleidoscope
+odometer
+--- 10
+pedometer
+voltmeter
+gyroscope
+altimeter
+telegraph
+phonograph
+anemometer
+hydrometer
+photometer
+endoscope
+oscilloscope
+ammeter
+polygraph
+parking meter
+water meter
+spectrometer
+multimeter
+light meter
+accelerometer
+
+[gem]
+otoscope
+bathymeter
+stereoscope
+
+[add]
+periscope
+kaleidoscope
+telegraph
+phonograph
+endoscope
+theodolite
+stereoscope
+applausemeter|applause meter
+postage meter
+laparoscope
+bronchoscope
+space telescope
+reflecting telescope
+refracting telescope
+mimeograph
+pantograph
+cardiograph
+radiograph
+photograph
+spirograph

@@ -1,0 +1,45 @@
+list: y_g_lakeus
+# Name a lake in the United States
+
+[said]
+Lake Michigan
+Lake Superior
+Lake Erie
+--- 3
+Lake Huron
+Lake Ontario
+Lake Tahoe
+Great Salt Lake
+Crater Lake
+Lake Okeechobee
+Lake Mead
+--- 10
+Lake Champlain
+Lake Powell
+Lake Travis
+Lake Placid
+Lake Havasu
+Lake Washington
+Lake George
+Lake Pontchartrain
+Lake Winnebago
+Lake Norman
+Mono Lake
+Lake of the Ozarks
+Big Bear Lake
+Lake Winnipesaukee
+Lake Lanier
+Salton Sea
+Finger Lakes
+Lake Texoma
+Yellowstone Lake
+Lake Chelan
+--- 30
+
+[gem]
+Lake Chargoggagoggmanchauggagoggchaubunagungamaugg
+Lake Itasca
+Moosehead Lake
+Flathead Lake
+Seneca Lake
+Lake Coeur d'Alene

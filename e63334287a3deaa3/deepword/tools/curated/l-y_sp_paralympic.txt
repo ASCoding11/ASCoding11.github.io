@@ -1,0 +1,43 @@
+list: y_sp_paralympic
+# Name a sport or event that is, or has been, in the Paralympics
+
+[said]
+wheelchair basketball
+swimming
+wheelchair racing
+--- 3
+track
+wheelchair tennis
+wheelchair rugby
+sitting volleyball
+table tennis
+goalball
+cycling
+--- 10
+sled hockey
+archery
+skiing
+blind football
+badminton
+rowing
+wheelchair curling
+boccia
+judo
+powerlifting
+snowboarding
+triathlon
+fencing
+equestrian
+taekwondo
+long jump
+shot put
+marathon
+canoeing
+biathlon
+--- 30
+
+[gem]
+club throw
+cross country skiing
+tandem cycling
+frame running

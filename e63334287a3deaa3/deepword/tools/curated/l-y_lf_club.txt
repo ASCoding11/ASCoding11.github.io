@@ -1,0 +1,57 @@
+list: y_lf_club
+# Name a club or team you could join at school
+
+[said]
+Chess club
+Soccer
+Basketball
+--- 3
+Drama club
+Band
+Math club
+Football
+Art club
+Robotics
+Choir
+--- 10
+Book club
+Science club
+Student council
+Cheerleading
+Volleyball
+Debate club
+Track
+Baseball
+Dance team
+Spanish club
+Swim team
+Yearbook
+Coding club
+Anime club
+Gaming club
+Tennis
+Wrestling
+Music club
+Orchestra
+Gardening club
+--- 30
+
+[lure]
+Newspaper club
+Photography club
+Cooking club
+Lego club
+Environmental club
+Dungeons & Dragons club
+Esports team
+Cross country
+
+[gem]
+Quiz bowl
+Model UN
+Science Olympiad
+Future Farmers of America
+Step team
+Mock trial
+FBLA
+Quidditch club

@@ -1,0 +1,47 @@
+list: y_sp_fishword
+# Name a fishing word
+
+[said]
+rod
+hook
+bait
+--- 3
+worm
+line
+reel
+fish
+lure
+boat
+net
+--- 10
+cast
+catch
+bobber
+tackle box
+lake
+sinker
+bass
+river
+bite
+trout
+pond
+ocean
+catch and release
+salmon
+dock
+fly fishing
+license
+ice fishing
+bucket
+cooler
+--- 30
+
+[gem]
+angler
+chum
+waders
+swivel
+spinner
+the one that got away
+jig
+fathom

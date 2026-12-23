@@ -1,0 +1,47 @@
+list: y_stateanimals
+# Name an animal that is an official symbol of a US state (state bird, mammal, fish, insect and so on)
+
+[said]
+Cardinal
+Grizzly bear
+Bald eagle
+--- 3
+Blue crab
+Bison
+Mockingbird
+Robin
+Black bear
+Honeybee
+Monarch butterfly
+--- 10
+Bluebird
+Moose
+Goldfinch
+White-tailed deer
+Horse
+Alligator
+Armadillo
+Longhorn
+Roadrunner
+Beaver
+Panther
+Salmon
+Lobster
+Chickadee
+Ladybug
+Owl
+Brown pelican
+Orca
+Manatee
+Bighorn sheep
+--- 30
+
+[gem]
+Nene
+Hermit thrush
+Diamondback terrapin
+Ring-tailed cat
+Humuhumunukunukuapuaa
+Sage grouse
+Walleye
+Cactus wren

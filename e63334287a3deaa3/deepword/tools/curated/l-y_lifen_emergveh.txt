@@ -1,0 +1,54 @@
+list: y_lifen_emergveh
+# Name a vehicle that helps in an emergency (like a fire truck)
+
+[said]
+Fire truck
+Ambulance
+Police car
+--- 3
+Helicopter
+Tow truck
+Police motorcycle
+Lifeboat
+Police helicopter
+Coast Guard boat
+SWAT truck
+--- 10
+Boat
+Police truck
+Motorcycle
+Fire helicopter
+Snowplow
+Undercover cop car
+Fire boat
+Life flight
+Sheriff car
+Plane
+Army truck
+Police van
+Ladder truck
+Bus
+School bus
+Firefighting plane
+Police bike
+Car
+Truck
+Jet ski
+--- 30
+
+[lure]
+Hook and ladder
+Crane
+Bulldozer
+ATV
+Ecto-1
+
+[gem]
+Bomb squad truck
+Hazmat truck
+Mobile hospital
+Mobile command center
+Pumper truck
+Tanker truck
+Snowmobile
+Hovercraft

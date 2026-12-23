@@ -1,0 +1,44 @@
+list: y_albums
+# Name a famous album
+
+[said]
+1989
+Thriller
+Abbey Road
+--- 3
+Midnights
+Lover
+Reputation
+Red
+Folklore
+Evermore
+Sour
+--- 10
+Guts
+Lemonade
+25
+21
+30
+Purpose
+Sweetener
+Thank U, Next
+The Dark Side of the Moon
+Nevermind
+Back in Black
+Short n' Sweet
+Hit Me Hard and Soft
+The Tortured Poets Department
+The Life of a Showgirl
+Rumours
+Sgt. Pepper's Lonely Hearts Club Band
+Speak Now
+Fearless
+Renaissance
+--- 30
+
+[gem]
+Pet Sounds
+Tapestry
+Off the Wall
+Random Access Memories
+The Joshua Tree

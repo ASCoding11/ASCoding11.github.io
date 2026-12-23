@@ -1,0 +1,47 @@
+list: y_storyanimals
+# Name an animal from a nursery rhyme, a fable, a fairy tale or a classic kids' book
+
+[said]
+Three Little Pigs
+Big Bad Wolf
+Ugly Duckling
+--- 3
+Three Bears
+Tortoise
+Hare
+Peter Rabbit
+Winnie the Pooh
+Lamb
+Itsy Bitsy Spider
+--- 10
+Cat in the Hat
+Three Blind Mice
+Mother Goose
+Very Hungry Caterpillar
+Little Red Hen
+Cow
+Puss in Boots
+Frog Prince
+Black sheep
+Billy Goats Gruff
+White Rabbit
+Cheshire Cat
+Piglet
+Tigger
+Eeyore
+Wilbur
+Charlotte
+Curious George
+Chicken Little
+Golden goose
+--- 30
+
+[gem]
+Dormouse
+Rikki-Tikki-Tavi
+Frog and Toad
+Dog in the manger
+Bremen Town Musicians
+Town mouse and country mouse
+Templeton
+Jemima Puddle-Duck

@@ -1,0 +1,52 @@
+list: y_lf_purse
+# Name something people carry in a purse
+
+[said]
+Wallet
+Money
+Phone
+--- 3
+Makeup
+Keys
+Lipstick
+Gum
+Tissues
+Chapstick
+Credit card
+--- 10
+Lip gloss
+Mirror
+Perfume
+Candy
+Pen
+Hair tie
+Hand sanitizer
+Lotion
+Pads
+Sunglasses
+Coins
+Glasses
+ID
+Brush
+Charger
+Mascara
+Receipts
+Headphones
+Snacks
+Medicine
+--- 30
+
+[lure]
+Checkbook
+Coupons
+Band-Aids
+Nail file
+Umbrella
+
+[gem]
+Safety pin
+Sewing kit
+Tide pen
+Pepper spray
+Stamps
+Tweezers

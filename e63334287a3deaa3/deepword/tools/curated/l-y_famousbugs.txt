@@ -1,0 +1,43 @@
+list: y_famousbugs
+# Name a famous bug or spider, real or made up
+
+[said]
+Jiminy Cricket
+Charlotte
+Barry
+--- 3
+Flik
+Anansi
+Maya the Bee
+Very Hungry Caterpillar
+Aragog
+Antz's Z
+Itsy Bitsy Spider
+--- 10
+Hopper
+Heimlich
+Miss Spider
+Buzz
+Princess Atta
+Dot
+Francis
+Lucas the Spider
+Honey Nut Cheerios Bee
+Caterpie
+Mothra
+Butterfree
+Slim
+Ray
+Beedrill
+Archie
+Grouchy Ladybug
+
+[gem]
+Shelob
+Zorak
+Ungoliant
+Evinrude
+Archy
+Gregor Samsa
+Chester Cricket
+Boris

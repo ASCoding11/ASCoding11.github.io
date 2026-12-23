@@ -1,0 +1,44 @@
+list: y_growlers
+# Name an animal that hisses, growls or roars
+
+[said]
+Lion
+Snake
+Cat
+--- 3
+Tiger
+Bear
+Dog
+Goose
+Wolf
+Alligator
+Leopard
+--- 10
+Lizard
+Panther
+Jaguar
+Raccoon
+Mountain lion
+Possum
+Cheetah
+Swan
+Cobra
+Rattlesnake
+Turtle
+Hippo
+Gorilla
+Coyote
+Hissing cockroach
+Fox
+Iguana
+Komodo dragon
+
+[gem]
+Barn owl
+Tasmanian devil
+Tarantula
+Red deer
+Sea lion
+Wolverine
+Bearded dragon
+Vulture

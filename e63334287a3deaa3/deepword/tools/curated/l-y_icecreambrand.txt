@@ -1,0 +1,47 @@
+list: y_icecreambrand
+# Name a brand of ice cream or a frozen treat brand
+
+[said]
+ben & jerry's
+haagen-dazs
+breyers
+--- 3
+dairy queen
+blue bell
+baskin robbins
+blue bunny
+cold stone
+dreyer's
+drumstick
+--- 10
+klondike
+talenti
+halo top
+dippin' dots
+turkey hill
+popsicle
+magnum
+tillamook
+good humor
+marble slab
+carvel
+friendly's
+mcdonald's
+jeni's
+dove
+nestle
+oreo
+outshine
+great value
+ample hills
+--- 30
+
+[gem]
+graeter's
+braum's
+bruster's
+hudsonville
+perry's
+salt & straw
+yasso
+mayfield

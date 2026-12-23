@@ -1,0 +1,47 @@
+list: y_cuteanimals
+# Name a cute animal
+
+[said]
+Dog
+Cat
+Rabbit
+--- 3
+Panda
+Koala
+Penguin
+Hamster
+Otter
+Red panda
+Fox
+--- 10
+Duck
+Bear
+Guinea pig
+Hedgehog
+Squirrel
+Dolphin
+Seal
+Turtle
+Pig
+Monkey
+Elephant
+Deer
+Lamb
+Bird
+Horse
+Mouse
+Chick
+Raccoon
+Axolotl
+Cow
+--- 30
+
+[gem]
+Quokka
+Fennec fox
+Capybara
+Pygmy marmoset
+Harp seal
+Sea otter
+Pika
+Sugar glider

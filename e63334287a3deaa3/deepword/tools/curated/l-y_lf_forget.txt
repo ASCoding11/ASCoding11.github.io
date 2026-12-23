@@ -1,0 +1,53 @@
+list: y_lf_forget
+# Name something people forget to do or bring
+
+[said]
+Homework
+Keys
+Phone
+--- 3
+Lunch
+Wallet
+Brush teeth
+Money
+Birthday
+Water bottle
+Jacket
+--- 10
+Pencil
+Shoes
+Chores
+Glasses
+Charger
+Books
+Backpack
+Umbrella
+Feed the dog
+Wash hands
+Turn off the lights
+Take out the trash
+Deodorant
+Take medicine
+Sunscreen
+Flush
+Make the bed
+Lock the door
+Passport
+Pay bills
+--- 30
+
+[lure]
+Turn in homework
+Charge their phone
+Laptop
+Swimsuit
+Hat
+
+[gem]
+Turn off the oven
+Anniversary
+Reusable bags
+Password
+Change the clocks
+Permission slip
+Thank-you note

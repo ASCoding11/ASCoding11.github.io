@@ -1,0 +1,35 @@
+prompt: 1399 | Name an animal whose name ends in G
+
+[said]
+Dog
+Frog
+Pig
+--- 3
+Hedgehog
+Warthog
+Tree frog
+Prairie dog
+Groundhog
+Bullfrog
+Slug
+--- 10
+Bug
+Wild dog
+Stink bug
+Herring
+Starling
+Guinea pig
+Ladybug
+Bulldog
+Bedbug
+Sea slug
+Duckling
+Banana slug
+June bug
+
+[gem]
+Redwing
+Lapwing
+doodlebug
+moor frog
+bushpig

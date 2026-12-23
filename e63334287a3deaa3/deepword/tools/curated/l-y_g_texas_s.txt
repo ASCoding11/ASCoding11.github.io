@@ -1,0 +1,46 @@
+list: y_g_texas_s
+# Name a place to visit in Texas
+
+[said]
+The Alamo
+Six Flags
+NASA
+--- 3
+San Antonio River Walk
+AT&T Stadium
+Dallas
+Houston
+Austin
+SeaWorld
+San Antonio
+--- 10
+Galveston
+Big Bend
+South Padre Island
+Fort Worth Stockyards
+Houston Zoo
+Texas State Capitol
+Schlitterbahn
+Dallas Zoo
+Buc-ee's
+Fort Worth
+Guadalupe Mountains
+Waco
+Dealey Plaza
+Enchanted Rock
+American Airlines Center
+Corpus Christi
+Barton Springs
+Fiesta Texas
+Reunion Tower
+Kemah Boardwalk
+--- 30
+
+[gem]
+Cadillac Ranch
+Marfa
+Palo Duro Canyon
+Hamilton Pool
+Natural Bridge Caverns
+Bishop's Palace
+Mission San Jose

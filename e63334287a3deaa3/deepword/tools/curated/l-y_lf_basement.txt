@@ -1,0 +1,52 @@
+list: y_lf_basement
+# Name something you'd find in a basement
+
+[said]
+Boxes
+Spider
+Washing machine
+--- 3
+Dryer
+TV
+Couch
+Toys
+Tools
+Stairs
+Water heater
+--- 10
+Furnace
+Lights
+Christmas decorations
+Freezer
+Bugs
+Furniture
+Ghost
+Treadmill
+Pool table
+Dust
+Mice
+Bed
+Food
+Pipes
+Water
+Computer
+Monsters
+Games
+Old clothes
+Ping pong table
+--- 30
+
+[lure]
+Laundry
+Bar
+Workbench
+Drum set
+Mold
+
+[gem]
+Sump pump
+Root cellar
+Foosball table
+Breaker box
+Dehumidifier
+Dartboard

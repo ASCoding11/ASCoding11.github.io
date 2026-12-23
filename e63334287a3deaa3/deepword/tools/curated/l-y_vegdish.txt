@@ -1,0 +1,46 @@
+list: y_vegdish
+# Name a meal or food with no meat in it
+
+[said]
+salad
+mac and cheese
+pasta
+--- 3
+pizza
+grilled cheese
+pancakes
+pb&j
+tofu
+veggie burger
+soup
+--- 10
+rice
+eggs
+fruit
+oatmeal
+quesadilla
+beans
+vegetables
+cereal
+bean burrito
+french fries
+bread
+waffles
+yogurt
+avocado toast
+fettuccine alfredo
+ravioli
+noodles
+hummus
+falafel
+stir fry
+--- 30
+
+[gem]
+ratatouille
+chana masala
+palak paneer
+eggplant parmesan
+caprese salad
+tempeh
+seitan

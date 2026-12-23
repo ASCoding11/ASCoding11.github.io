@@ -1,0 +1,40 @@
+list: y_c_cat
+# Name a famous cat, real or made-up
+
+[said]
+Garfield
+Tom
+Hello Kitty
+--- 3
+Puss in Boots
+Cat in the Hat
+Cheshire Cat
+Pete the Cat
+Felix the Cat
+Sylvester
+Tigger
+--- 10
+Grumpy Cat
+Nyan Cat
+Salem
+Pink Panther
+Figaro
+Lucifer
+Meowth
+Crookshanks
+Top Cat
+Duchess
+Marie
+Luna
+Bagheera
+Scratchy
+Nermal
+Hobbes
+
+[gem]
+Bastet
+Heathcliff
+Si and Am
+Jiji
+Maru
+Macavity

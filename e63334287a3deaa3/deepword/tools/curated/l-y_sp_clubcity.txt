@@ -1,0 +1,36 @@
+list: y_sp_clubcity
+# Name a soccer club with "City" or "Town" in its name
+
+[said]
+Manchester City
+New York City FC
+Leicester City
+--- 3
+Orlando City
+Sporting Kansas City
+Norwich City
+Birmingham City
+Cardiff City
+Swansea City
+Hull City
+--- 10
+Stoke City
+Bristol City
+Coventry City
+Ipswich Town
+Luton Town
+Huddersfield Town
+St. Louis City SC
+Exeter City
+Lincoln City
+Bradford City
+
+[gem]
+Swindon Town
+Northampton Town
+Shrewsbury Town
+Fleetwood Town
+Cape Town City
+Melbourne City
+Mumbai City
+Cork City

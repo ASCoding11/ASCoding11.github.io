@@ -1,0 +1,43 @@
+list: y_sc_makesheat
+# Name something that gets hot when you turn it on or use it
+
+[said]
+stove
+oven
+iron
+--- 3
+heater
+curling iron
+toaster
+microwave
+computer
+hair dryer
+phone
+--- 10
+car
+light bulb
+grill
+Xbox
+fireplace
+hot tub
+dryer
+candle
+TV
+shower
+air fryer
+coffee maker
+griddle
+charger
+campfire
+furnace
+lighter
+sauna
+
+[gem]
+soldering iron
+hot glue gun
+tea kettle
+easy bake oven
+motorcycle exhaust
+pottery kiln
+drill bit

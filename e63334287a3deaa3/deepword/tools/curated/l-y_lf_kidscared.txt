@@ -1,0 +1,57 @@
+list: y_lf_kidscared
+# Name something kids are scared of
+
+[said]
+The dark
+Monsters
+Spiders
+--- 3
+Clowns
+Ghosts
+The monster under the bed
+Snakes
+Thunder
+Shots
+Bugs
+--- 10
+The dentist
+The doctor
+Scary movies
+Heights
+The boogeyman
+Dogs
+Bears
+Zombies
+Halloween
+Bees
+Sharks
+The closet
+Loud noises
+Witches
+Strangers
+The basement
+Dolls
+Getting in trouble
+Water
+Being alone
+--- 30
+
+[lure]
+Haunted houses
+Pennywise
+Mascots
+Coyotes
+A bad report card
+Fireworks
+Bullies
+Vampires
+
+[gem]
+The vacuum cleaner
+An automatic toilet
+The bathtub drain
+Santa Claus
+Being the last one picked
+The principal
+Their own shadow
+Quicksand

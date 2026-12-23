@@ -1,0 +1,45 @@
+list: y_song_oneword
+# Name a song with a one-word title (not counting The)
+
+[said]
+Espresso
+Thriller
+Umbrella
+--- 3
+Firework
+Hello
+Happy
+Baby
+Levitating
+Dynamite
+Royals
+--- 10
+Golden
+Toxic
+Roar
+Closer
+Flowers
+Believer
+Yellow
+Havana
+Sorry
+Halo
+Circles
+Unwritten
+Radioactive
+Imagine
+September
+Vampire
+Africa
+Butter
+Photograph
+Complicated
+--- 30
+
+[gem]
+Kokomo
+Zombie
+Fireflies
+Riptide
+Respect
+Waterloo

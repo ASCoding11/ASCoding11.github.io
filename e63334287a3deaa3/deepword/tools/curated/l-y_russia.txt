@@ -1,0 +1,38 @@
+list: y_russia
+# Name a Russian or Ukrainian food
+
+[said]
+borscht
+caviar
+beef stroganoff
+--- 3
+dumplings
+chicken kiev
+pierogi
+blini
+potatoes
+cabbage rolls
+rye bread
+--- 10
+soup
+beets
+pickles
+salad
+sour cream
+cabbage
+kvass
+sausage
+honey cake
+pirozhki
+tea
+russian tea cakes
+shashlik
+buckwheat
+sunflower seeds
+
+[gem]
+okroshka
+syrniki
+pastila
+herring under a fur coat
+pryaniki

@@ -1,0 +1,57 @@
+list: y_lf_thin
+# Name something long and thin
+
+[said]
+Pencil
+Snake
+Spaghetti
+--- 3
+Stick
+Straw
+String
+Rope
+Pen
+Worm
+Ruler
+--- 10
+Hair
+Pole
+Hot dog
+Broom
+Needle
+Giraffe's neck
+Pretzel stick
+Paper
+Giraffe
+Fishing pole
+Chopstick
+French fry
+Finger
+Wire
+Branch
+Toothpick
+Licorice
+Celery
+Carrot
+Nail
+--- 30
+
+[lure]
+Eel
+Tail
+Flagpole
+Tightrope
+Chain
+Jump rope
+Candle
+Bookmark
+
+[gem]
+Knitting needle
+Asparagus
+Baguette
+Limousine
+Stilts
+Javelin
+Uncooked spaghetti
+Violin bow

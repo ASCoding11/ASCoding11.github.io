@@ -1,0 +1,42 @@
+list: y_swimbirds
+# Name a bird that is a good swimmer
+
+[said]
+Penguin
+Duck
+Swan
+--- 3
+Goose
+Seagull
+Pelican
+Emperor penguin
+Puffin
+Mallard
+King penguin
+--- 10
+Loon
+Cormorant
+Canada goose
+Adelie penguin
+Rockhopper penguin
+Black swan
+African penguin
+Gentoo penguin
+Albatross
+Macaroni penguin
+Little blue penguin
+Mute swan
+Chinstrap penguin
+Wood duck
+Coot
+Duckling
+
+[gem]
+Galapagos penguin
+Hoatzin
+Great crested grebe
+American dipper
+Anhinga
+Razorbill
+Smew
+Great auk

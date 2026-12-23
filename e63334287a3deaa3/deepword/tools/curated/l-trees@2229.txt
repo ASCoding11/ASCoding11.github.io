@@ -1,0 +1,44 @@
+prompt: 2229 | Name a tree whose name starts with B, C or P
+
+[said]
+pine
+palm
+cherry
+--- 3
+birch
+cedar
+pear
+peach
+plum
+coconut tree
+cherry blossom
+--- 10
+cypress
+poplar
+pecan
+banyan
+beech
+cottonwood
+baobab
+Christmas tree
+cacao tree
+blue spruce
+bamboo
+bonsai
+crepe myrtle
+chestnut
+balsa
+banana tree
+pistachio
+pomegranate
+bald cypress
+Bradford pear
+--- 30
+
+[gem]
+bristlecone pine
+pawpaw
+camphor tree
+
+[add]
+banana tree

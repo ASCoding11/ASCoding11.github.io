@@ -1,0 +1,47 @@
+list: y_mixeddogs
+# Name a mixed or "designer" dog (like Labradoodle)
+
+[said]
+Labradoodle
+Goldendoodle
+Puggle
+--- 3
+Cockapoo
+Cavapoo
+Maltipoo
+Bernedoodle
+Yorkipoo
+Pomsky
+Aussiedoodle
+--- 10
+Chiweenie
+Shihpoo
+Schnoodle
+Morkie
+Sheepadoodle
+Mutt
+Jug
+Shorkie
+Whoodle
+Cavachon
+Chug
+Peekapoo
+Goberian
+Pitsky
+Huskador
+Corgidor
+Gerberian Shepsky
+Pomchi
+Borador
+Dorgi
+--- 30
+
+[gem]
+Beaglier
+Saint Berdoodle
+Horgi
+Jackshund
+Cheagle
+Zuchon
+Mastador
+Frenchton

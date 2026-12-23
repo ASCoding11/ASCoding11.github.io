@@ -1,0 +1,41 @@
+list: y_g_gone
+# Name an empire, kingdom or civilization from history (like the Roman Empire)
+
+[said]
+Roman Empire
+Ottoman Empire
+Byzantine Empire
+--- 3
+Mongol Empire
+Aztec Empire
+Inca Empire
+Persian Empire
+Austria-Hungary
+Babylon
+Mesopotamia
+--- 10
+Holy Roman Empire
+British Empire
+Mayan Empire
+Ancient Egypt
+Ancient Greece
+Sparta
+Carthage
+Assyria
+Macedonia
+Constantinople
+Russian Empire
+Spanish Empire
+Troy
+Kingdom of Hawaii
+Mughal Empire
+Han Dynasty
+Ming Dynasty
+Zulu Kingdom
+
+[gem]
+Sumer
+Songhai Empire
+Khmer Empire
+Kingdom of Kush
+Phoenicia

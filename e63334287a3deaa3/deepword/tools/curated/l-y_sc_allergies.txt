@@ -1,0 +1,47 @@
+list: y_sc_allergies
+# Name something people are allergic to
+
+[said]
+peanuts
+pollen
+cats
+--- 3
+dogs
+nuts
+bees
+milk
+shellfish
+gluten
+dust
+--- 10
+eggs
+grass
+shrimp
+pets
+strawberries
+wheat
+fish
+latex
+soy
+cashews
+penicillin
+mold
+cheese
+flowers
+lactose
+peanut butter
+almonds
+poison ivy
+crab
+perfume
+--- 30
+
+[gem]
+red dye
+kiwi
+sesame
+ragweed
+nickel
+horses
+cockroaches
+sunscreen

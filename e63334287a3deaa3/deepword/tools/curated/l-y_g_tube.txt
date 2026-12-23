@@ -1,0 +1,47 @@
+list: y_g_tube
+# Name a London Underground (Tube) station
+
+[said]
+King's Cross
+Baker Street
+Piccadilly Circus
+--- 3
+Paddington
+Oxford Circus
+Waterloo
+Westminster
+Victoria
+Covent Garden
+Leicester Square
+--- 10
+Liverpool Street
+London Bridge
+Heathrow
+Euston
+Camden Town
+Notting Hill Gate
+Charing Cross
+Bank
+Green Park
+Hyde Park Corner
+Tower Hill
+Wembley Park
+Marble Arch
+Bond Street
+South Kensington
+Wimbledon
+Knightsbridge
+Canary Wharf
+Stratford
+Greenwich
+--- 30
+
+[gem]
+Mornington Crescent
+Cockfosters
+Elephant & Castle
+Mudchute
+Theydon Bois
+Mansion House
+Barking
+Swiss Cottage

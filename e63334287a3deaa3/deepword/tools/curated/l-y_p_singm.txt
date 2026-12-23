@@ -1,0 +1,43 @@
+list: y_p_singm
+# Name a man who is a famous singer
+
+[said]
+Justin Bieber
+Bruno Mars
+Ed Sheeran
+--- 3
+Harry Styles
+Michael Jackson
+The Weeknd
+Drake
+Elvis Presley
+Post Malone
+Shawn Mendes
+--- 10
+Justin Timberlake
+Bad Bunny
+Benson Boone
+Freddie Mercury
+Elton John
+Usher
+Charlie Puth
+Morgan Wallen
+John Legend
+Nick Jonas
+Adam Levine
+Luke Combs
+Frank Sinatra
+Khalid
+Jason Derulo
+Stevie Wonder
+Lewis Capaldi
+Prince
+Pitbull
+
+[gem]
+George Michael
+Michael Bublé
+Lionel Richie
+Josh Groban
+Seal
+Jack Johnson

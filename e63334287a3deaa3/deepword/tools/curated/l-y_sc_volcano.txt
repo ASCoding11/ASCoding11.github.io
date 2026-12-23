@@ -1,0 +1,47 @@
+list: y_sc_volcano
+# Name something to do with volcanoes
+
+[said]
+lava
+magma
+eruption
+--- 3
+ash
+mountain
+smoke
+fire
+Hawaii
+heat
+rock
+--- 10
+explosion
+crater
+Pompeii
+Mount Vesuvius
+Mount St. Helens
+gas
+Yellowstone
+dinosaurs
+baking soda and vinegar
+science fair
+Mount Fuji
+earthquake
+Ring of Fire
+steam
+Krakatoa
+obsidian
+tectonic plates
+danger
+pumice
+The Floor Is Lava
+--- 30
+
+[gem]
+caldera
+Pele
+pyroclastic flow
+geyser
+magma chamber
+Kilauea
+black sand beach
+Vulcan

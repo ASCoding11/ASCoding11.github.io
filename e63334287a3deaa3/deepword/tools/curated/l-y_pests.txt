@@ -1,0 +1,47 @@
+list: y_pests
+# Name a pest (an animal or bug people try to get rid of)
+
+[said]
+Rat
+Mouse
+Cockroach
+--- 3
+Ant
+Mosquito
+Fly
+Termite
+Raccoon
+Spider
+Bedbug
+--- 10
+Pigeon
+Flea
+Squirrel
+Tick
+Wasp
+Gnat
+Mole
+Lice
+Rabbit
+Moth
+Gopher
+Bee
+Groundhog
+Snake
+Fruit fly
+Locust
+Stink bug
+Possum
+Seagull
+Beetle
+--- 30
+
+[gem]
+Weevil
+Aphid
+Cane toad
+Silverfish
+Spotted lanternfly
+Colorado potato beetle
+Boll weevil
+Nutria

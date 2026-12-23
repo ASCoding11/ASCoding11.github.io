@@ -1,0 +1,52 @@
+list: y_lf_laundry
+# Name something you'd find in a laundry room
+
+[said]
+Washing machine
+Dryer
+Clothes
+--- 3
+Detergent
+Dryer sheets
+Socks
+Basket
+Bleach
+Iron
+Ironing board
+--- 10
+Fabric softener
+Hangers
+Lint
+Towels
+Water
+Stain remover
+Shirts
+Pants
+Sink
+Shelves
+Underwear
+Sheets
+Lint roller
+Drying rack
+Clothesline
+Broom
+Tide pods
+Blankets
+Lint trap
+Light
+--- 30
+
+[lure]
+Quarters
+Litter box
+Folding table
+Vacuum
+Spare buttons
+
+[gem]
+Lost sock
+Dryer balls
+Washboard
+Clothespins
+Scent beads
+Mesh laundry bag

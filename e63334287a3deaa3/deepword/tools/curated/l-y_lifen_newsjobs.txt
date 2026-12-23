@@ -1,0 +1,53 @@
+list: y_lifen_newsjobs
+# Name a job in news, TV or radio (like reporter)
+
+[said]
+Reporter
+News anchor
+Weatherman
+--- 3
+Cameraman
+Journalist
+Editor
+Producer
+Director
+Writer
+Host
+--- 10
+Photographer
+Actor
+Interviewer
+Sportscaster
+Radio host
+Talk show host
+Makeup artist
+Announcer
+Broadcaster
+Sound guy
+Newspaper boy
+Video editor
+Commentator
+Columnist
+Publisher
+Traffic reporter
+Lighting technician
+Game show host
+Podcaster
+Script writer
+--- 30
+
+[lure]
+Hair stylist
+Cue card holder
+Paparazzi
+Food critic
+
+[gem]
+Foreign correspondent
+Copy editor
+Teleprompter operator
+Boom operator
+Cartoonist
+Fact checker
+Sideline reporter
+Helicopter traffic reporter

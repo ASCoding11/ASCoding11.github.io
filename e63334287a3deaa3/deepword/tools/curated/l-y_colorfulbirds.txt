@@ -1,0 +1,39 @@
+list: y_colorfulbirds
+# Name a colorful bird
+
+[said]
+Parrot
+Peacock
+Macaw
+--- 3
+Toucan
+Flamingo
+Hummingbird
+Blue jay
+Parakeet
+Cardinal
+Kingfisher
+--- 10
+Cockatoo
+Mandarin duck
+Lovebird
+Goldfinch
+Bluebird
+Canary
+Wood duck
+Rainbow lorikeet
+Oriole
+Bird of paradise
+Robin
+Painted bunting
+Quetzal
+Pheasant
+Rooster
+
+[gem]
+Lilac-breasted roller
+Gouldian finch
+Turquoise-browed motmot
+Indian pitta
+Himalayan monal
+Paradise tanager

@@ -1,0 +1,47 @@
+list: y_beaks
+# Name an animal with a beak or a bill (it does not have to be a bird)
+
+[said]
+Bird
+Duck
+Toucan
+--- 3
+Platypus
+Eagle
+Parrot
+Chicken
+Penguin
+Pelican
+Octopus
+--- 10
+Owl
+Flamingo
+Hawk
+Turtle
+Crow
+Woodpecker
+Goose
+Hummingbird
+Swan
+Puffin
+Macaw
+Ostrich
+Squid
+Rooster
+Pigeon
+Seagull
+Vulture
+Robin
+Swordfish
+Cardinal
+--- 30
+
+[gem]
+Shoebill
+Hornbill
+Spoonbill
+Echidna
+Parrotfish
+Keel-billed toucan
+Cuttlefish
+Kiwi

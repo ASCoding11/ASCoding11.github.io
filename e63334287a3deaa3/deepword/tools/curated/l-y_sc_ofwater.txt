@@ -1,0 +1,47 @@
+list: y_sc_ofwater
+# Name something made mostly of water
+
+[said]
+ocean
+watermelon
+human body
+--- 3
+ice
+lake
+river
+soda
+juice
+soup
+jellyfish
+--- 10
+pool
+cucumber
+Earth
+rain
+tea
+coffee
+puddle
+snow
+Gatorade
+milk
+lemonade
+waterfall
+popsicle
+cloud
+lettuce
+blood
+tomato
+Pacific Ocean
+tears
+pond
+--- 30
+
+[gem]
+celery
+sweat
+Lake Superior
+brain
+aquarium
+saliva
+iceberg
+egg white

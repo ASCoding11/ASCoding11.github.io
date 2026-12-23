@@ -1,0 +1,43 @@
+list: y_sc_doctors
+# Name a doctor, nurse or medical hero from real life
+
+[said]
+Florence Nightingale
+Clara Barton
+Dr. Fauci
+--- 3
+Louis Pasteur
+Jonas Salk
+Alexander Fleming
+Dr. Oz
+Hippocrates
+Elizabeth Blackwell
+Edward Jenner
+--- 10
+Sigmund Freud
+Mae Jemison
+Ben Carson
+Dr. Phil
+Dr. Mike
+Mary Seacole
+Joseph Lister
+Marie Curie
+Charles Drew
+Galen
+Mother Teresa
+Walt Whitman
+Daniel Hale Williams
+Dr. Pimple Popper
+William Mayo
+Benjamin Spock
+Virginia Apgar
+
+[gem]
+Arthur Conan Doyle
+Christiaan Barnard
+Rebecca Lee Crumpler
+Imhotep
+Mary Edwards Walker
+Rene Laennec
+Ignaz Semmelweis
+Ken Jeong

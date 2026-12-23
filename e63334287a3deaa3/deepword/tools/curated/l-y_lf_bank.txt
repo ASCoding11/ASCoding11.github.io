@@ -1,0 +1,52 @@
+list: y_lf_bank
+# Name something you'd find in a bank
+
+[said]
+Money
+Tellers
+Vault
+--- 3
+ATM
+Coins
+People
+Security guard
+Pens
+Checks
+Computers
+--- 10
+Desk
+Robber
+Line
+Cameras
+Chairs
+Gold
+Lollipops
+Credit cards
+Phone
+Papers
+Keys
+Windows
+Safe deposit box
+Manager
+Door
+Signs
+Drive-thru
+Calculator
+Printer
+Money counter
+--- 30
+
+[lure]
+Silent alarm
+Bills
+Clipboard
+Free pens
+Receipts
+
+[gem]
+Deposit slip
+Pneumatic tube
+Coin wrappers
+Dye pack
+Loan officer
+Bulletproof glass

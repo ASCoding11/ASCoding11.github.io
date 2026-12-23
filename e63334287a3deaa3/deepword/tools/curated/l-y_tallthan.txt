@@ -1,0 +1,35 @@
+list: y_tallthan
+# Name an animal that can be taller than a grown-up
+
+[said]
+Giraffe
+Elephant
+Horse
+--- 3
+Bear
+Ostrich
+Camel
+Moose
+Gorilla
+Kangaroo
+Dinosaur
+--- 10
+Emu
+Llama
+Rhino
+Buffalo
+Elk
+Deer
+Cow
+Zebra
+Ox
+
+[gem]
+Eland
+Gaur
+Woolly mammoth
+Cassowary
+Sarus crane
+Red kangaroo
+Brachiosaurus
+Clydesdale
