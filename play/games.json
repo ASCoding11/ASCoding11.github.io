@@ -401,28 +401,6 @@
   ]
  },
  {
-  "slug": "curb-club",
-  "folder": "skate",
-  "name": "Curb Club",
-  "cat": "Sports",
-  "players": "1 to 8, online or against bots",
-  "tag": "Arcade skateboarding: two-minute runs and very long combos.",
-  "about": "Curb Club is an original arcade skateboarding game. You get two minutes in one of four spots: a school yard after the last bell, a downtown plaza with a drained fountain, a warehouse full of plywood, and a park with two bowls above the bay. Flips, grabs, grinds and lip tricks all join into one combo if you link them with manuals and reverts, and every trick raises the multiplier. Fall, and the whole combo is gone. Each spot has ten goals, and goals open new spots, skaters, boards and outfits.",
-  "how": [
-   "Hold the ollie button to crouch and let go to jump. A longer hold is a higher jump.",
-   "Flip or grab in the air, and hold grind near a rail or ledge to snap onto it.",
-   "Hold manual as you land to keep the combo alive, then do another trick.",
-   "Put the board down flat to bank the points before you lose your balance."
-  ],
-  "controls": "WASD or arrow keys to steer, Space to ollie, J flip, K grab, L grind, I manual, O signature trick. All of them can be changed. Gamepads and touch work too.",
-  "tips": [
-   "Repeating a trick is worth less each time, so use the direction keys to vary it.",
-   "On a ramp, let go of the ollie right at the top for the most height, and hold manual as you come down to revert.",
-   "Short on balance? Bank early: a small combo you keep beats a big one you drop.",
-   "Turn on Help balancing in Settings while you learn."
-  ]
- },
- {
   "slug": "blitzline",
   "folder": "blitzline",
   "name": "Blitzline",
@@ -724,27 +702,6 @@
   "tips": [
    "Stay away from big snakes' heads.",
    "Eat what a crashed snake leaves behind, but watch for others doing the same."
-  ]
- },
- {
-  "slug": "patch-attack",
-  "folder": "turf",
-  "name": "Patch Attack",
-  "cat": "Arcade",
-  "players": "Up to 8 people plus bots, online, or alone against bots",
-  "tag": "Loop a ribbon around land to claim it, and snip rivals who stray.",
-  "about": "Patch Attack is a land-grabbing arena game sewn out of felt. You start on a small patch. Steer off it and a ribbon follows you; get back home and everything inside the loop becomes yours, even land that belonged to someone else. The catch is that while your ribbon is out, any rival who touches it snips you, and so do you if you cross it yourself.",
-  "how": [
-   "Steer out of your patch to start a ribbon, then head home to claim everything inside the loop.",
-   "Cross a rival's ribbon while they are out to snip them.",
-   "Cut someone's patch in two and you keep the smaller piece.",
-   "Play Endless until you are snipped, a 3-minute match for the most land, or 4 against 4 teams."
-  ],
-  "controls": "Mouse, WASD or the arrow keys to steer, or a gamepad. On a phone, drag a finger anywhere.",
-  "tips": [
-   "Small loops are safe loops: a long ribbon gives rivals more to cross.",
-   "Rivals look away sometimes. Wait on your own land until one wanders out, then go for the middle of the ribbon.",
-   "Claiming from the arena's edge means one side can't be attacked."
   ]
  },
  {
