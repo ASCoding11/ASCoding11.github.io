@@ -55,6 +55,21 @@ function skipped(t, D) {
   for (b = 0; b < t.n_bI; b++) if (gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q)) (S = S || {})[b] = 1;
   return S;
 }
+// the roofs of what a hand-made one stands in for, so that it gets the same: eight numbers each: x, z of its middle, height, m2, what it is covered with, its colour (landmarks.js)
+function tops(t, D, ox, oz) {
+  var A = [], b, k, i, j, r = 0, rv = 0, ri = 0; if (!D.skip) return new Float32Array(0);
+  for (b = 0; b < t.n_bI; b++) for (k = 0; k < t.bC[b * 2 + 1]; k++, r++) {
+    var n = t.rC[r * 2], m = t.rC[r * 2 + 1], a = 0, x = 0, z = 0;
+    if (D.skip[b]) {
+      for (i = 0; i < m; i += 3) { var p = (rv + t.rI[ri + i]) * 2, q = (rv + t.rI[ri + i + 1]) * 2, s = (rv + t.rI[ri + i + 2]) * 2, w = Math.abs((t.rX[q] - t.rX[p]) * (t.rX[s + 1] - t.rX[p + 1]) - (t.rX[q + 1] - t.rX[p + 1]) * (t.rX[s] - t.rX[p])) / 2; a += w; x += w * (t.rX[p] + t.rX[q] + t.rX[s]) / 3; z += w * (t.rX[p + 1] + t.rX[q + 1] + t.rX[s + 1]) / 3; }
+      if (a * Q * Q > 6) A.push(ox + x / a * Q, oz + z / a * Q, t.rY[r] * Q, a * Q * Q, t.rK[r * 4], t.rK[r * 4 + 1], t.rK[r * 4 + 2], t.rK[r * 4 + 3]);
+    }
+    rv += n; ri += m;
+  }
+  return new Float32Array(A);
+}
+// what was put right after the tiles were made (assets/city/seen.bin): S = 5 bytes a building: its number, material, form, flags; nr: where a number stands in t.bI
+function repaint(t, S, nr) { if (S) for (var i = 0; i < S.length; i += 5) { var b = S[i] | S[i + 1] << 8, k; if (nr) b = nr[b]; if (b == null || b >= t.n_bI) continue; k = b * 8; t.bI[k + 1] = S[i + 2]; t.bI[k] = S[i + 3]; t.bI[k + 3] = S[i + 4]; } }
 function walls(t, D) {
   var N = t.n_wX, buf = new ArrayBuffer(N * 32), I = new Int16Array(buf), U = new Uint16Array(buf), B = new Uint8Array(buf), at = 0, ry = 0, b, i, j, k;
   for (b = 0; b < t.n_bI; b++) {
@@ -93,11 +108,11 @@ function roofs(t, D) {
   var nv = 0, ni = 0, i, j, b;
   for (i = 0; i < t.n_rC; i++) { nv += t.rC[i * 2]; ni += t.rC[i * 2 + 1]; }
   for (i = 0; i < t.n_sC; i++) { nv += t.sC[i * 2]; ni += t.sC[i * 2 + 1]; }
-  var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), B = new Uint8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0, r = 0;
+  var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), B = new Uint8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0, r = 0, gone = [];   // gone: roofs of buildings taken out, as triangles
   for (b = 0; b < t.n_bI; b++) for (var k = 0; k < t.bC[b * 2 + 1]; k++, r++) {
     var n = t.rC[r * 2], m = t.rC[r * 2 + 1], y = Math.min(32767, t.rY[r] >> 1);   // heights here in 1/32 m
     var a0 = t.rI[ri], a1 = t.rI[ri + 1], a2 = t.rI[ri + 2], cr = area(t.rX, rv, a0, a1, a2);
-    if (D.skip && D.skip[b]) m = 0;   // (its corners stay, unused)
+    if (D.skip && D.skip[b]) { if (t.n_sC) for (j = 0; j < m; j += 3) gone.push(rv + t.rI[ri + j], rv + t.rI[ri + j + 1], rv + t.rI[ri + j + 2]); m = 0; }   // (its corners stay, unused)
     for (j = 0; j < m; j += 3) { X[x++] = v + t.rI[ri + j]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 1 : 2)]; X[x++] = v + t.rI[ri + j + (cr < 0 ? 2 : 1)]; }
     m = t.rC[r * 2 + 1];
     for (j = 0; j < n; j++, v++) { I[v * 6] = t.rX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.rX[(rv + j) * 2 + 1]; B[v * 12 + 8] = t.rK[r * 4 + 1]; B[v * 12 + 9] = t.rK[r * 4 + 2]; B[v * 12 + 10] = t.rK[r * 4 + 3]; B[v * 12 + 11] = (D.far ? 3 : 1) + 4 * t.rK[r * 4]; }
@@ -106,11 +121,18 @@ function roofs(t, D) {
   rv = ri = 0;
   for (i = 0; i < t.n_sC; i++) {
     n = t.sC[i * 2]; m = t.sC[i * 2 + 1]; y = t.sY[i] >> 1; cr = area(t.sX, rv, t.sI[ri], t.sI[ri + 1], t.sI[ri + 2]);
-    for (j = 0; j < m; j += 3) { X[x++] = v + t.sI[ri + j]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 2 : 1)]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 1 : 2)]; }
+    if (!under(t, rv, ri, m, gone)) for (j = 0; j < m; j += 3) { X[x++] = v + t.sI[ri + j]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 2 : 1)]; X[x++] = v + t.sI[ri + j + (cr < 0 ? 1 : 2)]; }
     for (j = 0; j < n; j++, v++) { I[v * 6] = t.sX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.sX[(rv + j) * 2 + 1]; B[v * 12 + 8] = 177; B[v * 12 + 9] = 175; B[v * 12 + 10] = 171; B[v * 12 + 11] = 0; }
     rv += n; ri += m;
   }
   return { v: buf, i: x < X.length ? X.slice(0, x) : X, n: nv };
+}
+// is this underside one of a building taken out? (the middle of its largest triangle lies under one of that building's roofs)
+function under(t, o, ri, m, gone) {
+  if (!gone.length) return false; var S = t.sX, R = t.rX, j, k, a, best = -1, x = 0, z = 0;
+  for (j = 0; j < m; j += 3) { var p = o + t.sI[ri + j], q = o + t.sI[ri + j + 1], s = o + t.sI[ri + j + 2]; a = Math.abs(area(S, 0, p, q, s)); if (a > best) { best = a; x = (S[p * 2] + S[q * 2] + S[s * 2]) / 3; z = (S[p * 2 + 1] + S[q * 2 + 1] + S[s * 2 + 1]) / 3; } }
+  for (j = 0; j < gone.length; j += 3) { var pos = 0, neg = 0; for (k = 0; k < 3; k++) { var g = gone[j + k] * 2, h = gone[j + (k + 1) % 3] * 2, d = (R[h] - R[g]) * (z - R[g + 1]) - (R[h + 1] - R[g + 1]) * (x - R[g]); if (d > 0) pos++; else if (d < 0) neg++; } if (!pos || !neg) return true; }
+  return false;
 }
 function area(X, o, a, b, c) { var ax = X[(o + a) * 2], az = X[(o + a) * 2 + 1]; return (X[(o + b) * 2] - ax) * (X[(o + c) * 2 + 1] - az) - (X[(o + b) * 2 + 1] - az) * (X[(o + c) * 2] - ax); }
 
@@ -272,7 +294,9 @@ function far(m) {
       if (o >= all.byteLength) { self.postMessage({ id: m.id, end: 1 }); return; }
       var x = V.getInt8(o), z = V.getInt8(o + 1), n = V.getUint32(o + 4, true), part = all.slice(o + 8, o + 8 + n); o += 8 + n;
       return gunzip(new Response(part)).then(function (buf) {
-        var t = unpack(buf), W = walls(t, m), R = roofs(t, m), rn = new Uint32Array(t.n_bI), b, k, r = 0; for (b = 0; b < t.n_bI; b++) for (k = 0; k < t.bC[b * 2 + 1]; k++, r++) rn[b] += t.rC[r * 2 + 1];
+        var t = unpack(buf), nr = [], q; for (q = 0; q < t.n_bI; q++) (nr[t.bK[q] >> 12] = nr[t.bK[q] >> 12] || {})[t.bK[q] & 4095] = q;
+        for (q = 0; q < 16; q++) if (nr[q] && m.seen) repaint(t, m.seen[(x * 4 + (q & 3)) + '_' + (z * 4 + (q >> 2))], nr[q]);
+        var W = walls(t, m), R = roofs(t, m), rn = new Uint32Array(t.n_bI), b, k, r = 0; for (b = 0; b < t.n_bI; b++) for (k = 0; k < t.bC[b * 2 + 1]; k++, r++) rn[b] += t.rC[r * 2 + 1];
         self.postMessage({ id: m.id, x: x, z: z, walls: W, roofs: R, nb: t.n_bI, bC: t.bC, rn: rn, bH: t.bH, bK: t.bK, bX: t.bX }, [W, R.v, R.i.buffer, rn.buffer]);
         return new Promise(function (ok) { setTimeout(ok, 15); });
       }).then(next);
@@ -284,9 +308,9 @@ self.onmessage = function (ev) {
   var m = ev.data; if (m.far) { far(m); return; }
   if (m.file) { fetch(m.file).then(function (r) { if (!r.ok) throw 0; return gunzip(r); }).then(function (b) { self.postMessage({ id: m.id, buf: b }, [b]); }, function () { self.postMessage({ id: m.id, buf: null }); }); return; }
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
-    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K;
+    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; repaint(t, m.seen);
     m.skip = skipped(t, m); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(kinds(t), H.h, H.cut); G = ground(t, K);
-    var bld = new Uint8Array(t.bI), msg = { id: m.id, walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
+    var bld = new Uint8Array(t.bI), msg = { id: m.id, tops: tops(t, m, ox, oz), walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
     var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, H.own.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer);
     self.postMessage(msg, tr);
   }).catch(function (e) { self.postMessage({ id: m.id, error: String(e && e.message || e) }); });

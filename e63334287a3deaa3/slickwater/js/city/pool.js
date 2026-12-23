@@ -223,6 +223,8 @@
   // you see steps, tiled walls and the light of the station (u: metres from its middle, v: metres from the top step; the corner's colour holds half its width and a quarter of its length)
   var M0 = P.MID.sigR, MS = P.MID.stair, SIG = [
     'float sigOn(int m, float slot){ if (slot < 50.0 || slot > 1000.0) return 0.0; float c = floor(slot / 100.0), k = mod(uSig - (slot - c * 100.0), 90.0); bool one = c < 1.5;',
+    '  if (c > 2.5) { one = c < 3.5; if (m == ' + M0 + ') return one ? step(65.0, k) : 1.0 - step(67.0, k) * step(k, 88.0); if (m == ' + (M0 + 1) + ') return one ? step(62.0, k) * step(k, 65.0) : step(85.0, k) * step(k, 88.0); if (m == ' + (M0 + 2) + ') return one ? step(k, 62.0) : step(67.0, k) * step(k, 85.0);',
+    '    float w = one ? step(67.0, k) * step(k, 74.0) : step(k, 44.0), f = one ? step(74.0, k) * step(k, 85.0) : step(44.0, k) * step(k, 62.0); if (m == ' + (M0 + 3) + ') return w; return f > 0.5 ? step(0.5, fract(k)) : 1.0 - w; }',   // (a circle)
     '  if (m == ' + M0 + ') return one ? step(48.0, k) : 1.0 - step(50.0, k) * step(k, 88.0); if (m == ' + (M0 + 1) + ') return one ? step(45.0, k) * step(k, 48.0) : step(85.0, k) * step(k, 88.0); if (m == ' + (M0 + 2) + ') return one ? step(k, 45.0) : step(50.0, k) * step(k, 85.0);',
     '  float wk = one ? step(50.0, k) * step(k, 62.0) : step(k, 27.0), fl = one ? step(62.0, k) * step(k, 85.0) : step(27.0, k) * step(k, 45.0); if (m == ' + (M0 + 3) + ') return wk; return fl > 0.5 ? step(0.5, fract(k)) : 1.0 - wk; }',
     'vec3 stairs(vec2 uv, vec2 size, vec3 P, vec3 N, out vec3 glow){',

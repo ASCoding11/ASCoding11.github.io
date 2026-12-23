@@ -31,7 +31,7 @@
   function out() { if (!bus || bus.context !== A.ctx) { bus = A.ctx.createGain(); bus.gain.value = vol() * (1 - M.radio); bus.connect(A.music || A.master); L = null; } return bus; }
   function stop(k) { if (!L) return; var t = A.ctx.currentTime; L.forEach(function (l) { l.g.gain.setTargetAtTime(0, t, k); l.s.stop(t + k * 6); }); L = null; now = ''; }
   function begin() {
-    out(); t0 = A.ctx.currentTime + 0.1; L = WHO.map(function (n) { var c = A.clips['score.' + n][0], s = A.ctx.createBufferSource(), g = A.ctx.createGain(); s.buffer = c.b; s.loop = true; s.loopStart = c.t + 0.12; s.loopEnd = s.loopStart + c.loop; g.gain.value = 0; s.connect(g); g.connect(bus); s.start(t0, s.loopStart); return { s: s, g: g, v: 0 }; }); now = 'none'; M.booked++;
+    out(); t0 = A.ctx.currentTime + 0.1; L = WHO.map(function (n) { var g = A.ctx.createGain(); g.gain.value = 0; g.connect(bus); var s = A.track('score.' + n, g, { at: t0, from: 0.12, loop: true, exact: true }); return { s: s, g: g, v: 0 }; }); now = 'none'; M.booked++;
   }
   // who plays from the next beat (or bar) on
   function play(k, grid, slow) {

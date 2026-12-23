@@ -120,7 +120,7 @@
     if (J.sig) {
       // for everybody who drives up to it: a light on an arm from the far right corner, another on the post at the far left
       A.forEach(function (a) {
-        if (!a.into || a.c !== 1 && a.c !== 2) return; var tx = -a.ux, tz = -a.uz, right = -1, left = -1, br = 0.5, bl = 0.5, face = Math.atan2(a.ux, a.uz), slot = a.c * 100 + J.off % 90;
+        if (!a.into || a.c !== 1 && a.c !== 2) return; var tx = -a.ux, tz = -a.uz, right = -1, left = -1, br = 0.5, bl = 0.5, face = Math.atan2(a.ux, a.uz), slot = RP.Roads.lamp(J, a.e, a.c);
         K.forEach(function (c, i) { var f = (c.x - J.x) * tx + (c.z - J.z) * tz, r = (c.x - J.x) * -tz + (c.z - J.z) * tx; if (f < 1) return; if (r > br) { br = r; right = i; } if (-r > bl) { bl = -r; left = i; } });
         if (right >= 0 && !(K[right].post && K[right].post.big)) { var yaw = Math.atan2(tz, -tx), short = br < 6.2, l = short ? 3.55 : 5.45, c = K[right]; post(right, true, yaw, short); add('sighead', c.x + Math.sin(yaw) * l + Math.sin(face) * 0.12, y + 5.1, c.z + Math.cos(yaw) * l + Math.cos(face) * 0.12, face, 1, 1, null, slot); if (!short && a.r + a.l > 13) add('sighead', c.x + Math.sin(yaw) * 2.6 + Math.sin(face) * 0.12, y + 4.95, c.z + Math.cos(yaw) * 2.6 + Math.cos(face) * 0.12, face, 1, 1, null, slot); a.done = right; }
         else left = left >= 0 ? left : right;
@@ -128,7 +128,7 @@
       });
       (J.more || []).forEach(function (q) { var c = K[q[0]]; if (!c.post) post(q[0], true, Math.atan2(-c.dx, -c.dz), true); if (c.post.big) c.post.head = true; if (c.post.big) add('sighead', c.x + Math.sin(q[1]) * 0.3, y + 3.5, c.z + Math.cos(q[1]) * 0.3, q[1], 0.92, 0.92, null, q[2]); }); J.more = null;
       // for people on foot: one faces each crossing from its far side
-      K.forEach(function (c, i) { [[c.i, 1], [c.j, -1]].forEach(function (q, h) { var a = q[0], fx = a.uz * q[1], fz = -a.ux * q[1]; if (a.c !== 1 && a.c !== 2) return; post(i, false); add('pedhead', c.x + fx * 0.2, y + 2.35 + (h ? 0.02 : 0), c.z + fz * 0.2, Math.atan2(fx, fz), 1, 1, null, a.c * 100 + J.off % 90); }); });
+      K.forEach(function (c, i) { [[c.i, 1], [c.j, -1]].forEach(function (q, h) { var a = q[0], fx = a.uz * q[1], fz = -a.ux * q[1]; if (a.c !== 1 && a.c !== 2) return; post(i, false); add('pedhead', c.x + fx * 0.2, y + 2.35 + (h ? 0.02 : 0), c.z + fz * 0.2, Math.atan2(fx, fz), 1, 1, null, RP.Roads.lamp(J, a.e, a.c)); }); });
     }
     // stop signs: on the right of whoever has to stop
     A.forEach(function (a) { if (a.c !== 3 || !a.into) return; var r = a.l + 0.75, s = a.s + 1.6, x = J.x + a.ux * s + a.uz * r, z = J.z + a.uz * s - a.ux * r, k = RP.City.kind(x, z); if (k !== 1 && k !== 6 && k !== 2) { r += 0.8; x = J.x + a.ux * s + a.uz * r; z = J.z + a.uz * s - a.ux * r; k = RP.City.kind(x, z); if (k !== 1 && k !== 6) return; } add('stop', x, y, z, Math.atan2(a.ux, a.uz)); posts.push({ x: x, z: z }); });
