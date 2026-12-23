@@ -227,6 +227,7 @@
       cars
       vehicles
       parked
+      doors
       boats
       helis
       tops
