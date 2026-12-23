@@ -158,6 +158,8 @@
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
+      city/landmarks/chelsearoofs
+      city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
       city/landmarks/villagesabc
       city/landmarks/villagesgarden
