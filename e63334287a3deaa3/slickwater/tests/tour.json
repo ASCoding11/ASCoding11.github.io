@@ -507,5 +507,9 @@
 {"area": "villages", "name": "Second Avenue and St Mark's Place, the corner newsstand", "at": [1416, 1.8, 2943, 235, 8]},
 {"area": "villages", "name": "Second Avenue and 9th Street, the diner", "at": [1430, 1.8, 2856, 150, 6]},
 {"area": "villages", "name": "Avenue A and 7th Street, the painted wall", "at": [1880, 1.8, 3009, 165, 8]},
+{"area": "lower east side", "name": "Baxter Street, Most Precious Blood", "at": [1152, 1.7, 4452, 60, 16]},
+{"area": "lower east side", "name": "Broome Street, San Salvatore and Engine 55", "at": [1300, 1.7, 4086, 170, 16]},
+{"area": "lower east side", "name": "Forsyth Street, St Barbara", "at": [1632, 1.7, 4518, 78, 14]},
+{"area": "lower east side", "name": "Pitt Street, Our Lady of Sorrows", "at": [2356, 1.7, 3626, -105, 16]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
