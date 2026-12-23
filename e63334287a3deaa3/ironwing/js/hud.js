@@ -146,7 +146,7 @@
     if (P.bombs > 0 && !P.grounded && P.state === 'fly') {
       const b = IW.combat.predictBomb(P);
       if (b && b.t < 18) {
-        const p = proj(b.p), size = IW.clamp(900 / Math.max(80, b.p.distanceTo(W().camera.position)), 6, 30) * k;
+        const p = proj(b.show), size = IW.clamp(900 / Math.max(80, b.show.distanceTo(W().camera.position)), 6, 30) * k;
         if (p.on) { g.strokeStyle = b.ship && b.ship.team !== 'blue' ? COL.brass : 'rgba(228,224,210,.8)'; g.lineWidth = b.ship ? 2.5 : 1.6; g.beginPath(); g.arc(p.x, p.y, size, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.moveTo(p.x - size * 0.4, p.y); g.lineTo(p.x + size * 0.4, p.y); g.moveTo(p.x, p.y - size * 0.4); g.lineTo(p.x, p.y + size * 0.4); g.stroke(); if (gc.on) { g.setLineDash([2, 6]); g.strokeStyle = 'rgba(228,224,210,.3)'; g.beginPath(); g.moveTo(gc.x, gc.y); g.lineTo(p.x, p.y); g.stroke(); g.setLineDash([]); } txt(b.t.toFixed(1) + ' s', p.x + size + 6, p.y + 5, 13, COL.dim); }
       }
     }
@@ -163,18 +163,25 @@
     if (label) txt(label, e.x - Math.cos(e.ang) * 22 * k, e.y - Math.sin(e.ang) * 22 * k + 4, 12, col, 'center');
   }
   const LETTER = { raider: 'F', fighter: 'F', bomber: 'B', torpedo: 'T', dive: 'D', jet: 'J', destroyer: 'DD', cruiser: 'CA', carrier: 'CV', tanker: 'AO' };
+  // the nearest of a kind: how far and, on a base with several kinds of target, what it is. From far off, or all behind you, they
+  // stand close together: a line that would lie over one already there is left out
+  const clearOf = (lines, x, y, w) => !lines.some(l => Math.abs(l[1] - y) < 16 * Math.max(1, k) && Math.abs(l[0] - x) < w + l[2]) && lines.push([x, y, w]);
+  function name(t, d, p, lines) {
+    const s = (t.isGround && d < 4000 ? T(IW.mission.nameOf(t)) + ' ' : '') + fmtD(d), y = p.y + 20 * k; if (clearOf(lines, p.x, y, s.length * 4 * Math.max(1, k) + 4)) txt(s, p.x, y, 12, COL.brass, 'center');
+  }
   function markers(P, M) {
-    const cam = W().camera.position, objs = new Set();
+    const cam = W().camera.position, objs = new Set(), lines = [];
     // objective markers
     for (const o of M.objs) {
       if (o.state !== 'active' || !o.marker) continue;
       let m = o.marker(); if (!m) continue; if (!Array.isArray(m)) m = [m];
       let near = null, nd = 1e12; for (const t of m) { const d = (t.pos || t).distanceTo(P.pos); if (d < nd) { nd = d; near = t; } }
+      const told = target && target.alive && m.includes(target) && proj(target.pos).on;      // your target is one of them and in sight: its own number, under its bracket, is the only one
       for (const t of m) {
         const pos = t.pos ? t.pos : t; if (t.pos) objs.add(t);
         const p = proj(t.isShip ? pos.clone().setY(t.deckY + 6) : pos), d = pos.distanceTo(P.pos);
-        if (p.on) { diamond(p.x, p.y, 7 * k, COL.brass); if (t === near) txt(fmtD(d), p.x, p.y + 20 * k, 12, COL.brass, 'center'); }
-        else if (t === near) arrow(edge(pos, 40 * k), COL.brass, fmtD(d));
+        if (p.on) { diamond(p.x, p.y, 7 * k, COL.brass); if (t === near && !told) name(t, d, p, lines); }
+        else if (t === near) { const e = edge(pos, 40 * k); arrow(e, COL.brass, clearOf(lines, e.x - Math.cos(e.ang) * 22 * k, e.y - Math.sin(e.ang) * 22 * k + 4, 28 * Math.max(1, k)) && fmtD(d)); }
       }
     }
     // aircraft and ships
@@ -183,7 +190,7 @@
       const d = e.pos.distanceTo(cam); const foe = e.team !== 'blue';
       if (d > (foe ? 7000 : 3500)) continue;
       const p = proj(e.pos); if (!p.on) { if (foe && d < 1200 && e.tgt === P) arrow(edge(e.pos, 30 * k), COL.foe, ''); continue; }
-      if (foe) { const s = IW.clamp(2600 / d, 6, 18) * k; bracket(p.x, p.y, s, e.lame ? COL.brass : e === target ? COL.foe : 'rgba(255,138,92,.75)', d < 2500 || e === target ? LETTER[e.jet ? 'jet' : e.role === 'fighter' ? 'raider' : e.role] || '' : '', e === target ? 2.2 : 1.4); if (e === target) txt(fmtD(d), p.x, p.y + 26 * k, 12, COL.foe, 'center'); }
+      if (foe) { const s = IW.clamp(2600 / d, 6, 18) * k; bracket(p.x, p.y, s, e.lame ? COL.brass : e === target ? COL.foe : 'rgba(255,138,92,.75)', d < 2500 || e === target ? LETTER[e.jet ? 'jet' : e.role === 'fighter' ? 'raider' : e.role] || '' : '', e === target ? 2.2 : 1.4); if (e === target) txt(fmtD(e.pos.distanceTo(P.pos)), p.x, p.y + 26 * k, 12, COL.foe, 'center'); }
       else { g.fillStyle = COL.ally; g.beginPath(); g.arc(p.x, p.y, 3 * k, 0, 7); g.fill(); if (d < 1500 && e.name) txt(T(e.name), p.x, p.y - 8 * k, 11, COL.ally, 'center'); }
     }
     for (const s of IW.units.ships) {
@@ -269,6 +276,8 @@
     const f = P.fwd(), hd = ((Math.atan2(f.x, f.z) / deg) % 360 + 360) % 360;   // 0 = north (+Z), 90 = west (+X) in this world
     const heading = (360 - hd) % 360, cx = Wd / 2, y = 22 * k + (IW.touch ? 0 : 0), w = 300 * k;
     g.save(); g.beginPath(); g.rect(cx - w / 2, y - 14 * k, w, 38 * k); g.clip();
+    // a dark strip behind it, like the panels', fading out at both ends: on a bright sky the pale figures could not be read
+    const strip = g.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0), DK = 'rgba(8,12,16,'; strip.addColorStop(0, DK + '0)'); strip.addColorStop(0.2, DK + '.42)'); strip.addColorStop(0.8, DK + '.42)'); strip.addColorStop(1, DK + '0)'); g.fillStyle = strip; g.fillRect(cx - w / 2, y - 14 * k, w, 38 * k);
     for (let a = -60; a <= 60; a += 5) {
       const v = Math.round(heading / 5) * 5 + a, dx = (v - heading) * w / 120, x = cx + dx, m = ((v % 360) + 360) % 360;
       g.strokeStyle = COL.dim; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + (m % 15 === 0 ? 9 : 5) * k); g.stroke();
@@ -347,12 +356,16 @@
     const touch = IW.touch;
     if (P.state === 'rearm') return prompt(null, 'Refuel, rearm, repair', P.rearmT / IW.TUNING.rearm);
     if (P.state === 'autoland') return prompt(touch ? '' : 'L', touch ? 'Landing for you. Tap Land to take over' : 'Landing for you. Press to take over');
-    if (P.grounded && P.throttle < 0.9 && P.speed < 6) return prompt(touch ? '' : 'W', touch ? 'Push the throttle bar up to launch' : 'Full throttle to launch');
+    // (how fast she rolls over the deck: the ship itself does 12 m/s)
+    if (P.grounded && !P.landed && P.throttle < 0.9 && P.speed - (P.deck ? P.deck.vel.length() : 0) < 6) return prompt(touch ? '' : 'W', touch ? 'Push the throttle bar up to launch' : 'Full throttle to launch');
     if (P.grounded && P.landed && !P.arrest && P.deck && P.deck.wires && P.speed > 34) return prompt(null, 'Missed the wires: full throttle, go round');
     if (P.grounded && P.speed > 20 && P.speed < 40) return prompt(null, 'Keep her straight…');
-    if (!P.grounded && P.gear > 0.9 && P.pos.y > 150 && !IW.mission.objs.some(o => o.id === 'land' && o.state === 'active')) return prompt(touch ? '' : 'G', touch ? 'Tap Gear to raise it' : 'Raise the gear');
+    const home = IW.mission.objs.some(o => o.id === 'land' && o.state === 'active'), raise = () => prompt(touch ? '' : 'G', touch ? 'Tap Gear to raise it' : 'Raise the gear');
+    if (P.launched && !home && !P.low()) return raise();      // just off the deck: the wheels first, never the way straight back down
     const d = P.state === 'fly' && P.canAutoland();
-    if (d && d !== 'enemy' && (P.gear > 0.5 || IW.mission.objs.some(o => o.id === 'land' && o.state === 'active'))) return prompt(touch ? '' : 'L', T(touch ? 'Hold Land to auto-land on {deck}' : 'Hold to auto-land on {deck}', { deck: T(d.name || 'the deck') }));
+    if (d && d !== 'enemy' && !P.launched && P.ammo <= 0 && !P.bombs && P.gearWant < 0.5 && !home) return prompt(touch ? '' : 'L', touch ? 'Out of rounds: hold Land to land and rearm' : 'Out of rounds: hold to land and rearm');
+    if (d && d !== 'enemy' && (P.gear > 0.5 && !P.launched || home)) return prompt(touch ? '' : 'L', T(touch ? 'Hold Land to auto-land on {deck}' : 'Hold to auto-land on {deck}', { deck: T(d.name || 'the deck') }));
+    if (!P.grounded && P.gear > 0.9 && P.pos.y > 150 && !home) return raise();
     prompt(null);
   }
 })();
