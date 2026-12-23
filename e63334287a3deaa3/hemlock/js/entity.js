@@ -361,8 +361,8 @@
     const d = HK.ITEMS[s.type];
     this.takeFromSlot(g, a.slot, 1);
     if (d.kind === 'food') {
-      if (this.isLocal) HK.emit('ate', s.type, tox, !!d.forage);
       const tox = d.forage ? (HK.Match.toxic[s.type] || 0) : 0;
+      if (this.isLocal) HK.emit('ate', a.what, tox, !!d.forage);
       this.hunger = Math.min(100, this.hunger + d.hunger);
       if (d.heal) this.hp = Math.min(T.HP, this.hp + d.heal);
       if (tox === 2) { this.poison = { t: T.POISON_DEADLY_TIME, dps: T.POISON_DEADLY_DPS, by: d.name }; if (this.isLocal) HK.emit('msg', HK.t('{food} — that was poisonous. Find charcoal root, fast.', { food: HK.t(d.name) }), 'bad'); }
