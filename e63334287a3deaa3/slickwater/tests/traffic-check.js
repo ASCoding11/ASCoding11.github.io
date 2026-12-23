@@ -6,6 +6,7 @@
  */
 const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..'), PLACES = { times: [0, -12], village: [-100, 3070], brooklyn: [1037, 5238], wall: [880, 5900], fdr: [1900, 1200] };
 const who = process.argv[2], MIN = +(process.argv[3] || 10);
+if (/^-?\d+,-?\d+$/.test(who || '')) PLACES[who] = who.split(',').map(Number);   // (or any x,z)
 if (!PLACES[who]) {
   const { spawn } = require('child_process'); let bad = 0, left = 0, q = Object.keys(PLACES); const next = () => { const k = q.shift(); if (!k) return; left++; let o = ''; const c = spawn(process.execPath, [__filename, k, MIN, process.argv[4] || 1]); c.stdout.on('data', d => o += d); c.stderr.on('data', d => o += d); c.on('close', r => { console.log(o.trim()); if (r) bad++; if (!--left && !q.length) process.exit(bad ? 1 : 0); next(); }); }; for (let i = 0; i < 4; i++) next(); return;
 }

@@ -10,7 +10,7 @@
     load: function () {
       return Promise.all([P.load(), RP.Subway.load(), RP.Paint.load()]).then(function (q) {
         var grown = q[0];
-        var jobs = RP.Flora.jobs(grown); [RP.Props, RP.Fronts, RP.Shops, RP.Park].forEach(function (q) { if (q && q.jobs) jobs = jobs.concat(q.jobs()); });
+        var jobs = RP.Flora.jobs(grown); [RP.Props, RP.Fronts, RP.Shops, RP.Park, RP.Medians].forEach(function (q) { if (q && q.jobs) jobs = jobs.concat(q.jobs()); });
         var i = 0, t0 = performance.now(); return (function next() { var t = performance.now(); while (i < jobs.length && performance.now() - t < 12) jobs[i++](); if (i < jobs.length) return tick().then(next); P.buildMs = performance.now() - t0; })();
       });
     },

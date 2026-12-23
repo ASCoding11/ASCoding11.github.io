@@ -43,7 +43,7 @@ def mat(t, c):
     if N == 'bare_rock': return 'rock', 2
     if N == 'wood': return 'wood_', 2
     if U in ('grass', 'recreation_ground', 'meadow', 'village_green') or N == 'grassland': return s if s in ('turf',) else 'lawn', 2
-    if L == 'pitch': return s if s in ('turf', 'track', 'lawn') else 'court', 2
+    if L == 'pitch': return 'conc' if t.get('sport') == 'skateboard' else s if s in ('turf', 'track', 'lawn', 'sand') else 'court', 2
     if L == 'dog_park': return s or 'gravel', 2
     if L == 'playground': return s if s and s != 'pave' else 'play', 1
     if N in ('sand', 'beach'): return 'gravel' if c.get('sandIsGravel') else 'sand', 2
@@ -212,7 +212,7 @@ def main():
             F.append((kind, h, q))
         for k, h, g in c.get('lines', []): F.append((k, h, sg.LineString(np.array(g, float).reshape(-1, 2))))
         have = so.unary_union([q for k, h, q in F] or [sg.Polygon()]).buffer(0.9)
-        if c.get('river') and c.get('shore', 'rail'): F.append((c.get('shore', 'rail'), 1.1, LAND.buffer(-0.8, join_style='mitre').boundary.intersection(O.buffer(0.1)).difference(have.buffer(1))))
+        if c.get('river') and c.get('shore', 'rail'): F.append((c.get('shore', 'rail'), 1.1, LAND.buffer(-0.8, join_style='mitre').boundary.intersection(O.buffer(0.1)).difference(have.buffer(1)).difference(so.unary_union([sg.box(*q) for q in c.get('norail', [])]))))
         if c.get('edge') and not green.is_empty:
             k, h = c['edge']; e = shapely.simplify(green, 0.08).buffer(-0.12).boundary; e = e.difference(have)
             if c.get('edgeAll') is None: e = e.intersection(O.buffer(-0.5))
@@ -281,7 +281,7 @@ def main():
                 while j < L2 - 1:
                     p = q.interpolate(j); a, b = q.interpolate(j - 0.9), q.interpolate(j + 0.9); dx, dz = b.x - a.x, b.y - a.y; l = math.hypot(dx, dz) or 1; nx, nz = -dz / l, dx / l
                     if green.contains(sg.Point(p.x + nx * 0.8, p.y + nz * 0.8)): nx, nz = -nx, -nz
-                    if l > 1.7 and far(LP, p.x, p.y, 1.6) and far(B, p.x, p.y, 1.9) and j % 22 < 22 * c['benches'] and not green.contains(sg.Point(p.x + nx * 2.2, p.y + nz * 2.2)): bench(p.x, p.y, math.degrees(math.atan2(nx, nz)))
+                    if l > 1.7 and not any(q[0] < p.x < q[2] and q[1] < p.y < q[3] for q in c.get('nobench', [])) and far(LP, p.x, p.y, 1.6) and far(B, p.x, p.y, 1.9) and j % 22 < 22 * c['benches'] and not green.contains(sg.Point(p.x + nx * 2.2, p.y + nz * 2.2)): bench(p.x, p.y, math.degrees(math.atan2(nx, nz)))
                     j += 2.15
         if c.get('ring'):                      # a row of trees inside the edge
             for q in lines(O.buffer(-c.get('ringIn', 2.4)).boundary):

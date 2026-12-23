@@ -31,9 +31,9 @@ fenn radio: It's Fenn.
 [wait 0.6]
 fenn radio: That was a test. We both failed.
   > Era una prueba. Reprobamos los dos.
-fenn radio: I've got ears in three places. Bring him past each one and keep him there a bit.
+fenn radio: I've got ears in three places. Bring him past each one and keep him there a while.
   > Tengo oídos en tres lugares. Pásalo por cada uno y mantenlo ahí un ratito.
-jonah: How long's a bit?
+jonah: How long's a while?
   > ¿Cuánto es un ratito?
 fenn radio: Till I say. He talks to himself. It helps.
   > Hasta que yo diga. Habla solo. Eso ayuda.
@@ -144,7 +144,7 @@ fenn radio: So's the fire escape.
 fenn radio: Or the front door. If you're the front door type.
   > O la puerta principal. Si eres de los de la puerta principal.
 
-== more chat
+== more bark
 guard: What's going on down there? I'd just got the chopsticks working!
   > ¿Qué pasa allá abajo? ¡Ya les había agarrado el modo a los palillos!
 
