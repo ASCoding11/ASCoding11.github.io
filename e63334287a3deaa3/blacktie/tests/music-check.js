@@ -35,7 +35,7 @@ run({
     await p.evaluate(() => RP.emit('wantPause')); await wait(400); const a = await go(20); await wait(300); const z = await go(20); ok(a.state === 'suspended' && z.t === a.t && z.booked === a.booked, 'paused: not a note, and the clock stands still', [a, z]);
     await p.evaluate(() => document.getElementById('pResume').click()); await wait(300); s = await go(30); ok(s.state === 'running' && s.booked > z.booked, 'and on again after', s);
     await guards('combat', true, 0); await go(3); await p.evaluate(() => __RP__.start('villa')); ok(await p.evaluate(() => RP.Music.name === 'calm'), 'starting over starts calm');
-    await p.evaluate(() => { RP.emit('wantPause'); document.getElementById('pQuit').click(); }); await wait(400); ok(await p.evaluate(() => RP.Audio.ctx.state === 'suspended'), 'the title is silent');
+    await p.evaluate(() => { RP.emit('wantPause'); document.getElementById('pQuit').click(); document.getElementById('pYes').click(); }); await wait(400); ok(await p.evaluate(() => RP.Audio.ctx.state === 'suspended'), 'the title is silent');
   },
   async setting(b) {
     const p = await page(b, { init: () => localStorage.setItem('blacktie:settings', JSON.stringify({ music: 0, volume: 0.8 })) }); await play(p); await p.evaluate(() => __RP__.step(60, 1 / 30));

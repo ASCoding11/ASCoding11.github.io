@@ -42,7 +42,7 @@
   C.hitEnts = function (o, d, maxT, ignore) {
     var best = null, bt = maxT, ents = RP.G.ents;
     for (var i = 0; i < ents.length; i++) {
-      var e = ents[i]; if (e === ignore || e.ghost) continue;
+      var e = ents[i]; if (e === ignore || e.ghost || (ignore && ignore.team === 'guard' && e.team === 'guard' && e.actor)) continue;   // (guards' rounds pass their own men)
       if (e.hitSphere) {   // big simple targets (the helicopter)
         if (!e.alive) continue;
         var ts = raySphere(o, d, e.hitSphere.c, e.hitSphere.r); if (ts > 0 && ts < bt) { bt = ts; best = { ent: e, t: ts, region: 'body', mult: 1 }; }
@@ -67,11 +67,18 @@
     return best;
   };
 
+  // Bullets go through balustrades and railings, as you can see through them, both ways; only the one the player has taken cover
+  // behind still keeps other people's out. (Feet, thrown and launched things and the camera meet them as before.) For W.ray's skip
+  C.through = function (b, shooter) {
+    var p = RP.G.player; return (b.kind === 'balustrade' || b.kind === 'railing') && !(p && p.cover && p.cover.box === b && shooter !== p);
+  };
+  C.theirs = { noWater: true, skip: function (b) { return C.through(b, null); } }; C.yours = { noWater: true, skip: function (b) { return C.through(b, RP.G.player); } };
+
   // ------------------------------------------------------------------ bullets
-  // C.fire(shooter, origin, dir (unit), def, opts) -> {point, ent?} ; opts.aimPoint: where the shooter's sight says
+  // C.fire(shooter, origin, dir (unit), def, opts) -> {point, ent?} ; opts.muzzle: where the tracer starts, when not at origin
   C.fire = function (shooter, origin, dir, def, opts) {
     opts = opts || {};
-    var pellets = def.pellets || 1, last = null;
+    var pellets = def.pellets || 1, last = null, gaps = { skip: function (b) { return C.through(b, shooter); } };
     for (var p = 0; p < pellets; p++) {
       var d = dir.clone();
       if (pellets > 1 || opts.spread) {
@@ -81,13 +88,13 @@
         d.addScaledVector(u, Math.cos(a) * r).addScaledVector(v, Math.sin(a) * r).normalize();
       }
       var maxT = def.range ? def.range[1] * 2.2 : 300;
-      var wh = W.ray(origin.x, origin.y, origin.z, d.x, d.y, d.z, maxT);
+      var wh = W.ray(origin.x, origin.y, origin.z, d.x, d.y, d.z, maxT, gaps);
       var eh = C.hitEnts(origin, d, wh ? wh.t : maxT, shooter);
       var end;
       if (eh) {
         end = eh.point;
         var dist = eh.t, fall = def.range ? M.clamp((dist - def.range[0]) / Math.max(1, def.range[1] - def.range[0]), 0, 1) : 0;
-        var dmg = def.dmg * (1 - fall * (1 - (def.minFrac || 0.5))) * eh.mult * (opts.dmgMul || 1);
+        var dmg = def.dmg * (1 - fall * (1 - (def.minFrac || 0.5))) * (eh.region === 'head' ? eh.ent.headMult || eh.mult : eh.mult) * (opts.dmgMul || 1);
         eh.ent.takeDamage(dmg, { from: shooter, dir: d, point: end, region: eh.region, weapon: def, bullet: true, force: (def.pellets ? 1.4 : def.dmg > 80 ? 4 : 1.8) });
         RP.FX.impact({ x: end.x, y: end.y, z: end.z, nx: -d.x, ny: -d.y, nz: -d.z, mat: eh.ent.hitMat || 'flesh' }, d.x, d.y, d.z);
         last = { point: end, ent: eh.ent, region: eh.region };
@@ -100,9 +107,10 @@
         end = origin.clone().addScaledVector(d, Math.min(maxT, 220));
         last = { point: end };
       }
-      if (p === 0 || Math.random() < 0.3) RP.FX.tracer(origin, end);
-      // near-miss: a crack past the player's head
+      if (p === 0) RP.FX.tracer(opts.muzzle || origin, end, shooter);
       var pl = RP.G.player;
+      if (p === 0 && shooter === pl && RP.AI.nearMiss) RP.AI.nearMiss(origin, d, end.distanceTo(origin));   // (a guard it goes past, or lands by, ducks or wakes up)
+      // near-miss: a crack past the player's head
       if (pl && shooter !== pl && pl.alive && !(eh && eh.ent === pl)) {
         var hp = pl.pos.clone(); hp.y += 1.6;
         var tt = hp.clone().sub(origin).dot(d);
@@ -138,8 +146,10 @@
     if (best) {
       var dir = best.pos.clone().sub(attacker.pos).setY(0).normalize();
       var p = best.pos.clone(); p.y += 1.3;
-      best.takeDamage(dmg, { from: attacker, dir: dir, point: p, region: 'torso', melee: true, force: opts.knock || 1, weapon: opts.weapon });
-      RP.Audio.punch(p, opts.blade ? 0.7 : 1);
+      var info = { from: attacker, dir: dir, point: p, region: 'torso', melee: true, force: opts.knock || 1, weapon: opts.weapon };
+      best.takeDamage(dmg, info); C.stopped = info.stopped || null;   // ('block' or 'dodge': it did not get through)
+      if (C.stopped === 'dodge') return best;
+      RP.Audio.punch(p, C.stopped ? 'block' : opts.blade ? 'slash' : dmg >= 20 ? 'punch.hard' : 'punch');
       RP.FX.dust(p.x, p.y, p.z, dir.x, 0.2, dir.z, '#d9d1c2', 3, 0.1, 1);
       C.noise(attacker.pos, opts.quiet ? 4 : 10, 'fight', attacker);
     }
@@ -158,9 +168,12 @@
       if (d > radius) return;
       // walls shield
       if (!W.los(pos.x, pos.y + 0.4, pos.z, c.x, c.y, c.z)) return;
-      var k = 1 - d / radius;
+      // the full force over the inner third, then less and less out to the edge (it fell off so fast that a grenade had to
+      // land within a metre and a half of a man to put him down); the guards' own are filled lighter, and so is a wreck coming
+      // down; your own costs you half
+      var k = 1 - d / radius, hurt = Math.min(1, 1.5 * k) * (!owner || owner.team === 'guard' ? 0.6 : owner === e ? 0.5 : 1);
       var dir = c.clone().sub(pos).normalize();
-      if (e.team !== 'civ') e.takeDamage(dmg * k * k + 5, { from: owner, dir: dir, point: c, region: 'torso', explosion: true, force: 6 + 10 * k });
+      if (e.team !== 'civ') e.takeDamage(dmg * hurt + 5, { from: owner, dir: dir, point: c, region: 'torso', explosion: true, force: 6 + 10 * k });
       else if (e.scare) e.scare(pos, 3);
     });
     if (RP.Cam) RP.Cam.shake(Math.max(0, 1 - pos.distanceTo(RP.R.camera.position) / (radius * 6)) * 1.4);
@@ -206,7 +219,7 @@
               var n = new T.Vector3(h.nx, h.ny, h.nz), vn = p.v.dot(n);
               p.v.addScaledVector(n, -1.45 * vn).multiplyScalar(0.55);
               p.p.addScaledVector(n, 0.04);
-              if (p.bounces++ < 4 && Math.abs(vn) > 1.5) RP.Audio.impact(h.mat === 'water' ? 'water' : 'metal', p.p.clone(), 0.4);
+              if (p.bounces++ < 4 && Math.abs(vn) > 1.5) { if (h.mat === 'water') RP.Audio.impact('water', p.p, 0.8); else RP.Audio.mech('clink', p.p); }
               if (h.water) { p.v.multiplyScalar(0.2); }
             }
           } else p.p.add(step);
@@ -222,7 +235,7 @@
       else if (!p.stuck) { p.m.rotation.x += dt * 8; p.m.rotation.z += dt * 5; }
       if (p.fuse && p.t >= p.fuse) p.boom = true;
       if (p.boom || p.t > 30) {
-        if (p.kind === 'smoke') { RP.FX.smokeCloud(p.p, p.def.radius, 20); RP.Audio.impact('dirt', p.p, 1); C.noise(p.p, 14, 'smoke', p.owner); }
+        if (p.kind === 'smoke') { RP.FX.smokeCloud(p.p, p.def.radius, 20); RP.Audio.puff(p.p); C.noise(p.p, 14, 'smoke', p.owner); }
         else C.explode(p.p.clone().add(new T.Vector3(0, 0.15, 0)), p.def.radius || 5, p.def.dmg || 100, p.owner);
         RP.R.scene.remove(p.m); C.projs.splice(i, 1);
       }

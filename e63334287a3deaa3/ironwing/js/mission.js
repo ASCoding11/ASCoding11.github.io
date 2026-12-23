@@ -23,7 +23,7 @@
     M.finished = M.failed = false; M.markers = []; M.wards = []; M.alert = null; M.far = false; farT = 0; M.cp = cp || 0; M.cpData = data || null;
     M.stats = Object.assign(freshStats(), data && data.stats || {});
     M.killed = new Set(data && data.dead || []);
-    M.opening = M.score = M.row = null; M.loading = true;  // a radio line said while the mission is being set up waits for play to begin (main.js says it)
+    M.opening = M.score = M.row = null; M.flew = false; M.loading = true;  // a radio line said while the mission is being set up waits for play to begin (main.js says it)
     W.setMood(def.mood, def.sky);        // def.sky: this mission's own changes laid over the mood (sun, cloud, sea)
     IW.player.create(def.aircraft);      // 'jet' for the Whistler missions; the Kestrel otherwise
     IW.player.loadout = Object.assign({ bombs: 0, rockets: 0 }, def.loadout || {});
@@ -72,11 +72,12 @@
   };
   // an endless one is never won: its score counts whenever it ends, also when you give up
   M.bank = function () {
-    if (!M.def || !M.def.endless || M.score) return;
+    if (!M.def || !M.def.endless || M.score) return; if (!M.flew) M.flags.beaten = M.flags.clean = 0;      // nothing counts for somebody who never left the deck
     M.stats.time = M.time; M.score = IW.debrief.waves(M.stats, M.flags); M.was = IW.debrief.keep(M.def.id, M.score.total, M.flags.beaten | 0); IW.persist();
   };
   M.complete = function () {
-    if (M.finished || M.failed) return; M.finished = true;
+    if (M.finished || M.failed) return; if (!M.flew) return M.fail('You never took off.');      // no win, no medal and no score without having flown
+    M.finished = true;
     const s = M.stats, shut = !IW.unlocked('scramble'); s.time = M.time;
     const crit = M.def.medals.map(m => ({ text: m.text, ok: !!m.ok(s, M) })), n = crit.filter(c => c.ok).length;
     const medal = n === 3 ? 'gold' : n === 2 ? 'silver' : n === 1 ? 'bronze' : '';
@@ -135,7 +136,7 @@
     const out = [], dir = (o.dir || (o.toward ? o.toward.clone().sub(o.pos).setY(0) : new V3(0, 0, 1))).clone().normalize(), side = new V3().crossVectors(dir, new V3(0, 1, 0)).normalize();
     for (let i = 0; i < o.n; i++) {
       const row = Math.ceil(i / 2), s = i === 0 ? 0 : (i % 2 ? 1 : -1), p = o.pos.clone().addScaledVector(side, s * row * 90).addScaledVector(dir, -row * 70); p.y = Math.max(140, p.y + row * 25);
-      out.push(IW.units.spawnPlane({ kind: o.kind || 'raider', team: 'red', role: 'fighter', pos: p, dir, tag: o.tag || 'bandit', skill: o.skill || 1, home: o.home, hpK: o.hpK || 1, hunt: o.hunt, speed: o.kind === 'ejet' ? 200 : 0 }));
+      out.push(IW.units.spawnPlane({ kind: o.kind || 'raider', team: 'red', role: 'fighter', pos: p, dir, raid: o.raid, tag: o.tag || 'bandit', skill: o.skill || 1, home: o.home, hpK: o.hpK || 1, hunt: o.hunt, speed: o.kind === 'ejet' ? 200 : 0 }));
     }
     return out;
   };
@@ -151,7 +152,7 @@
   // ---------------------------------------------------------------- per step
   M.step = function (dt) {
     if (!M.def || M.finished || M.failed) return;
-    M.time += dt;
+    M.time += dt; if (!M.flew && !IW.player.grounded) M.flew = true;
     for (let i = timers.length - 1; i >= 0; i--) if (M.time >= timers[i].t) { const t = timers[i]; timers.splice(i, 1); t.fn(); if (M.finished || M.failed) return; }
     for (let i = conds.length - 1; i >= 0; i--) { let ok = false; try { ok = conds[i].cond(); } catch (e) { console.error(e); } if (ok) { const c = conds[i]; conds.splice(i, 1); c.fn(); if (M.finished || M.failed) return; } }
     if (M.def.step) M.def.step(M, dt);
@@ -178,11 +179,16 @@
       if (v.isShip) M.stats.sunk++; if (v.isGround) M.stats.destroyed++;
       say(v.isShip ? 'You sank a {what}' : v.isGround ? 'You destroyed a {what}' : 'You shot down a {what}');
       IW.hud.killMark();
-    } else if (k && k.tag === 'wing') say('{who} got a {what}', true, k.name);
-    else say(v.isShip ? 'Sunk: {what}' : v.isGround ? 'Destroyed: {what}' : 'Down: {what}');
+    } else if (k && k.team === 'blue') say('{who} got a {what}', true, whoIs(k));
+    else say(v.isShip ? 'Sunk: {what}' : v.isGround ? 'Destroyed: {what}' : 'A {what} crashed');
   });
-  // an enemy your side has crippled and left to you (units.js, lame): its smoke and the brass mark on the HUD say so too
-  IW.on('lame', (v, by) => { if (M.def) IW.hud.feed(IW.t(by.tag === 'wing' ? '{who} hit a {what}: finish it' : 'Hit a {what}: finish it', { who: by.name, what: IW.t(NAMES[v.kind] || 'aircraft') }), true); });
+  const whoIs = k => k.name || (k.isShip ? 'Ship\'s guns' : k.isGround ? 'Ground guns' : 'A wingman');
+  // an enemy your side has crippled and left to you (units.js, lame): its smoke and the brass mark on the HUD say so too. It is
+  // only yours to finish when you are flying and near enough to try; otherwise you are just told who hit it
+  IW.on('lame', (v, by) => {
+    if (!M.def) return; const P = IW.player, you = P.alive && !P.safe && !P.grounded && v.pos && v.pos.distanceTo(P.pos) < 6000;
+    IW.hud.feed(IW.t(!you ? '{who} hit a {what}' : by.tag === 'wing' ? '{who} hit a {what}: finish it' : 'Hit a {what}: finish it', { who: IW.t(whoIs(by)), what: IW.t(NAMES[v.kind] || 'aircraft') }), true);
+  });
   IW.on('touchdown', e => { if (e.byHand) M.stats.landedByHand++; else M.stats.autolands++; });
   IW.on('playerDown', why => { M.fail(why || 'Shot down.'); });
 })();

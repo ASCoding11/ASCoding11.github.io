@@ -34,10 +34,15 @@
     hurt: 0, low: 0 };        // the red edge of a hit, and how near death (0..1): hud.js sets them
 
   // ------------------------------------------------------------------ renderer
+  // ChromeOS, or little memory or few cores by the browser's own account (what it doesn't say counts as enough)
+  function weak() {
+    var n = navigator, u = n.userAgentData;
+    return /\bCrOS\b/.test(n.userAgent) || !!u && /^(Chrome OS|Chromium OS)$/.test(u.platform) || n.deviceMemory <= 4 || n.hardwareConcurrency <= 2;
+  }
   R.init = function (canvas) {
     var name = RP.settings.quality, qm = /[?&]q=(low|medium|high)/.exec(location.search);
     if (qm) name = qm[1];
-    if (!Q[name]) name = RP.touch ? 'low' : 'medium';
+    if (!Q[name]) name = RP.touch || weak() ? 'low' : 'medium';   // (never chosen)
     R.qname = name; R.q = Q[name];
     var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));

@@ -5,13 +5,12 @@
 //     - goes where the card sends them (the radio, then a witness, then the room the witness named), otherwise walks between the three paintings
 //     - follows wet footprints it can see within 8 m, to the newest one
 //     - knows only the telltales the hints name: drawing, painting, hands on a picture, running, a staff room
-//     - sees them up to 8 m off and takes about 1.7 seconds to notice (the practised one: 12 m, 0.8 s); what the game marks (job.spots, first level) as fast as the practised one
+//     - sees them up to 8 m off and takes about 1.7 seconds to notice (the practised one: 12 m, 0.8 s); what the game marks (job.spots, first two levels) as fast as the practised one
 //     - arrests nobody they haven't seen at it
-//     - checks that the prompt names the right clothes before arresting, so only somebody dressed the same can fool them
 //   LAG=0.5: sees everybody where they were half a second ago, as somebody with slow hands does; WALK=1: walks up to them instead of running
 //   NEW=2: the same, but arrests the first person in the clothes the witness named, in that room, until told that this proves nothing (once a round)
-//   When this was written, December 2026, level 1 with TWIST=none: NEW=1 79%, NEW=2 69%, practised 93%; level 2: NEW=1 45%. Before the ! and the hints a newcomer won 6%.
-//   Level 1, NEW=1, 60 rounds each: LAG=0.5 78%, LAG=1 50%; with WALK=1 72% and 63%. Too few to tell walking from running
+//   Both of them check that the prompt names the right clothes before arresting, so only somebody dressed the same can fool them
+//   December 2026, TWIST=none, NEW=1, 60 rounds a level: LAG=1 100%, 75%, 43%, 17%; LAG=0.5 on levels 2 and 3 90%, 72%. Before the !, the hints and the footprints, a newcomer who sees everybody at once won 6% on level 1
 //   TWIST=party (js/twists.js) plays every round with that twist, TWIST=none without any; DEAF=1: one who never asks a witness, like somebody who hasn't understood them yet
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8123', N = +process.argv[2] || 10, LV = +process.argv[3] || 0, SEED = +process.argv[4] || 1;
 (async () => {
@@ -25,7 +24,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     for (let g = 0; g < N; g++) {
       await new Promise(r => setTimeout(r, 20));      // let the browser tidy up between rounds
       sd = SEED * 1000 + g; WP.twist.only = TW || 'none'; J.list(); document.getElementById('sideGuard').click(); document.querySelectorAll('#levels button')[LV].click(); J.start();
-      const tw = J.twist, dark = tw && tw.dark, shut = tw && tw.shut; let path = null, k = 1, tx = 99, tz = 99, old = 0, at = 0, wait = 0, who = null, lost = 0, t = 0, there = 0, yaw = Math.PI, tip = null, guess = null;
+      const tw = J.twist, dark = tw && tw.dark, shut = tw && tw.shut; let path = null, k = 1, tx = 99, tz = 99, old = 0, at = 0, wait = 0, who = null, lost = 0, t = 0, there = 0, yaw = Math.PI, tip = null, guess = null, had = null;
       const walk = (x, z, run) => { if (Math.hypot(tx - x, tz - z) > 0.5 || old++ > 30) { tx = x; tz = z; old = 0; const w = F.route('guard', M.pos.x, M.pos.z, x, z); path = w && w.pts; k = 1; } let q = [x, z]; if (path) { while (k < path.length - 1 && Math.hypot(path[k][0] - M.pos.x, path[k][1] - M.pos.z) < 0.4) k++; if (k < path.length - 1) q = path[k]; } yaw = Math.atan2(q[0] - M.pos.x, q[1] - M.pos.z); K.up = true; K.run = !!run; return Math.hypot(x - M.pos.x, z - M.pos.z); };
       const see = p => { const d = Math.hypot(p.x - M.pos.x, p.z - M.pos.z), here = MAP.at(p.x, p.z), far = 12 * (dark && here && here.id === dark ? WP.twist.DIM : 1); return d < far && (d < 1.2 || Math.abs(wrap(Math.atan2(p.x - M.pos.x, p.z - M.pos.z) - yaw)) < 0.8) && J.line(M.pos.x, M.pos.z, p.x, p.z); };
       const guilty = p => { const h = MAP.at(p.x, p.z); return p.pad || p.easel || (p.ctl && p.ctl.anim === 'reach') || (h && (h.staff || h.id === shut)) || (p.ctl && p.go > 2.4 && M.crowd.wild <= 0) || !!(J.prints && J.prints.on(p)); };
@@ -37,13 +36,13 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
         if (!who || (who !== guess && !guilty(who) && !(who.go > 2.4))) { const s = V.filter(p => guilty(p) && see(p) && (!NEW || Math.hypot(p.x - M.pos.x, p.z - M.pos.z) < 8 || J.spots.some(q => q.p === p))).sort((a, b) => Math.hypot(a.x - M.pos.x, a.z - M.pos.z) - Math.hypot(b.x - M.pos.x, b.z - M.pos.z))[0]; if (s && rnd() < (NEW && !J.spots.some(q => q.p === s) ? 0.03 : 0.06)) { who = s; lost = 0; } }      // it takes a moment to notice
         // the newcomer, in the room the witness named: the nearest one in those clothes will do
         if (NEW === 2 && !guess && !who && J.heard && J.time - J.heard.heard < 25 && J.arrests > 1 && there > 1) { const s = V.filter(p => p.id === J.heard.id && see(p) && (MAP.at(p.x, p.z) || {}).id === J.heard.at).sort((a, b) => Math.hypot(a.x - M.pos.x, a.z - M.pos.z) - Math.hypot(b.x - M.pos.x, b.z - M.pos.z))[0]; if (s) { who = s; lost = 0; there = 9; guess = s; } }
-        if (who) { const at = PAST(who); if (see(who)) lost = 0; else lost += dt; const d = walk(at.x, at.z, !WALK || Math.hypot(who.x - M.pos.x, who.z - M.pos.z) > 8.5 || who.go > 2.4); if (d < 1.4) { yaw = Math.atan2(at.x - M.pos.x, at.z - M.pos.z); K.act = !NEW || !J.hands || J.hands.id === who.id; if (d < 0.9) K.up = false; } if (lost > 2.2) who = null; }
+        if (who) { const at = PAST(who); if (see(who)) lost = 0; else lost += dt; const d = walk(at.x, at.z, !WALK || Math.hypot(who.x - M.pos.x, who.z - M.pos.z) > 8.5 || who.go > 2.4); if (d < 1.4) { yaw = Math.atan2(at.x - M.pos.x, at.z - M.pos.z); K.act = (!J.hands || J.hands.id === who.id) && (!had || !J.hands || J.hands === had); if (d < 0.9) K.up = false; } if (lost > 2.2) who = null; }
         else if (fresh()) { const q = fresh(); walk(q.x, q.z, true); }      // wet footprints: along them, to the newest in sight
         else if (J.tip && J.tip.till > J.time && !(tip === J.tip && wait > 1)) { if (tip !== J.tip) { tip = J.tip; wait = 0; } const m = F.places.filter(q => q.room === tip.room && !q.shut)[0] || F.posts.filter(q => q.room === tip.room)[0] || tip; if (walk(m.x, m.z, true) < 1) { K.up = false; wait += dt; yaw += dt * 3; } }
         else if (ASK && J.clues.some(c => !c.p.gone && Math.hypot(c.p.x - M.pos.x, c.p.z - M.pos.z) < 15 && J.time - c.t > 1.5)) { const c = J.clues.filter(c => !c.p.gone).sort((a, b) => Math.hypot(a.p.x - M.pos.x, a.p.z - M.pos.z) - Math.hypot(b.p.x - M.pos.x, b.p.z - M.pos.z))[0]; walk(c.p.x, c.p.z, true); there = 0; }
         else if (ASK && J.heard && J.time - J.heard.heard < 25 && there < 4) { const m = F.places.filter(q => q.room === J.heard.at && !q.shut)[2] || F.places[0]; if (walk(m.x, m.z, true) < 1 || old > 29) { K.up = false; there += dt; yaw += dt * 2.4; } }
         else { const w = J.wanted[at % 3], s = F.places.filter(q => q.room === w.p.room && !q.shut)[(at * 7) % 5] || F.places[0]; if (walk(s.x, s.z, false) < 0.6 || old > 29) { K.up = false; wait += dt; yaw += dt * 1.6; if (wait > 4) { wait = 0; at++; } } }
-        M.face(yaw, 0); M.step(dt);
+        had = J.hands; M.face(yaw, 0); M.step(dt);
       }
       K.act = K.up = K.run = false; R.n++; if (J.state === 'won') R.win++; R.time += J.time; R.wrong += 3 - J.arrests - J.rogues().list.filter(q => q.caught).length; R.stolen += J.info().out;
     }
