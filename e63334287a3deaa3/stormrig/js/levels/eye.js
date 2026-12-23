@@ -224,7 +224,8 @@
     }
 
     // ================================================================ 1  three masts
-    function names() { towers.forEach(function (t) { if (t.alive) SR.Hud.mark('mast' + t.i, t.mid, { label: 'Storm mast', near: 120 }); else SR.Hud.unmark('mast' + t.i); }); }
+    // each mast by name from far off, each of its coils from close by
+    function names() { var l = []; towers.forEach(function (t) { var id = 'mast' + t.i, by = t.alive && P.cpos.distanceTo(t.mid) < 150; if (!t.alive || by) SR.Hud.unmark(id); else if (!SR.Hud.marks[id]) SR.Hud.mark(id, t.mid, { label: 'Storm mast', near: 120 }); if (by) t.coils.forEach(function (k) { l.push(k.f); }); }); K.marks(l); }
     function wisps(n, x, y, z, r) { for (var i = 0; i < n; i++) { var a = i / n * 6.283 + M.rnd(-.3, .3); guards.push(SR.Foes.wisp(x + Math.cos(a) * r, y + M.rnd(-6, 8), z + Math.sin(a) * r, {})); } }
     function boats(n) { for (var i = 0; i < n; i++) { var a = i * PI + 1.2, ring = [0, 1, 2, 3, 4, 5].map(function (j) { var q = a - j * PI / 3; return [WC.x + Math.sin(q) * 196, WC.z + Math.cos(q) * 196]; }); guards.push(SR.Foes.boat(WC.x + Math.sin(a + .7) * 292, WC.z + Math.cos(a + .7) * 292, { route: ring, yaw: a + PI, speed: 13 })); } }
     // two men on every deck, who would all rather be somewhere else
@@ -232,7 +233,7 @@
     function* masts() {
       var first = true; W.nav = null; watch(); wisps(4, 150, 60, -1190, 40); music('eye', 1.5); heat(0); names(); SR.Hud.goal('Break the storm masts', { n: 0, of: 3 }); SR.Hud.tip('Three coils on every mast. Blast them, or sweep the Big Light across them', 9); call = 9;
       while (up().length) {
-        var n = up().length; yield function () { return up().length < n; }; n = up().length; names(); SR.Hud.goal('Break the storm masts', { n: 3 - n, of: 3 }); wall.fury = [6, 3.6, 2, 1][n]; heat([1, .75, .4][n]); var t = towers.filter(function (q) { return q.state === 1; })[0]; for (var i = 0; i < 5; i++) wall.flick(null, null, 1.2);
+        var n = up().length; yield function () { return up().length < n; }; n = up().length; if (!n) names(); SR.Hud.goal('Break the storm masts', { n: 3 - n, of: 3 }); wall.fury = [6, 3.6, 2, 1][n]; heat([1, .75, .4][n]); var t = towers.filter(function (q) { return q.state === 1; })[0]; for (var i = 0; i < 5; i++) wall.flick(null, null, 1.2);
         if (first && t) { first = false; yield .5; yield* scene(function* () { var o = t.out, s = vec(o.z, 0, -o.x), c = t.foot.clone().addScaledVector(o, 34).addScaledVector(s, 74).setY(9); P.god = true; P.frozen = true; shot(c, function () { t.g.localToWorld(P1.set(0, 40, 0)); return P1.lerp(P2.copy(t.foot).addScaledVector(o, 30), .35); }, 58); yield function () { return t.state === 2 && t.tm > 1.5; }; }); P.god = false; P.frozen = false; }
         if (n === 2) { say('c5_07', { soft: 1 }); boats(2); call = 6; } else if (n === 1) { say('c5_08', { soft: 1 }); wisps(5, 150, 70, -1150, 60); call = 4; } else { SR.Hud.goal(null); yield function () { return t.state === 2 && t.tm > 1.2; }; }
       }
@@ -326,7 +327,7 @@
     function draw(L_, dt, real, al) {
       al = al == null ? 1 : al; if (wall) wall.draw(dt); if (junk && tube) junk.draw(al, dt); if (cloud && tube) cloud.draw(dt, road.s); if (tube && dt > 0) { puffT += dt * (P.mode === 'fly' ? 15 : 8); while (puffT > 1) { puffT--; billow(M.rnd(70, 130)); } }
       fleet.forEach(function (h) { if (!h.g.visible) return; h.draw(al); h.g.localToWorld(h.halo.pos.set(0, 5.4, .4)); }); if (boat) { boat.draw(al); boat.g.localToWorld(boat.lamp.pos.set(0, 3.55, .9)); boat.lamp.dir.copy(P.cpos).sub(boat.lamp.pos).normalize(); } if (P && P.led) P.led();
-      if (where === 'eye' && !G.cine && towers.length) { var list = []; towers.forEach(function (t) { if (t.alive) t.coils.forEach(function (k) { list.push(k.f); }); }); }
+      if (where === 'eye' && !G.cine && P && up().length) names();
     }
     L.peek = function () { return { road: road, junk: junk, posts: posts, towers: towers, wall: wall, b: b, guards: guards, stat: stat, where: where, tube: tube, vane: vane, boat: boat, crew: crew, fleet: fleet }; };   // for the test pilots
     L.scenes = { approach: approach, through: through, out: out, masts: masts, rise: rise, fight: fight, fallen: fallen, saved: saved, dawn: dawn }; return L;

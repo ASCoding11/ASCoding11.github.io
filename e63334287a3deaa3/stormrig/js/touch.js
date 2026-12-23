@@ -35,7 +35,7 @@
     job: [ ['fire', 'press', 'Press', 84, 88, 112, { show: function () { var k = SR.Build.cur.kind; return k !== 'wind' && k !== 'lens'; } }] ],
     cine: [ ['jump', 'skip', 'Skip', 54, 46, 64, { k: function () { return SR.In.held('jump') / .7; } }] ]
   };
-  var TOP = [ ['pause', 'pause', '', 34, 34, 46, {}], ['objective', 'flag', '', 90, 34, 46, { show: function (P) { return P.kind === 'foot'; } }] ];
+  var TOP = [ ['pause', 'pause', '', 34, 34, 46, {}], ['objective', 'flag', '', 90, 34, 46, { show: function () { return !!SR.Hud.marks.goal; } }] ];
   function button(d, top) {
     var b = document.createElement('button'), o = d[6]; b.type = 'button'; b.className = 'tb hide'; b.setAttribute('data-act', d[0]); b.setAttribute('data-no-ad-refresh', ''); b.tabIndex = -1; b.setAttribute('aria-label', SR.t(d[2] || (d[0] === 'pause' ? 'Pause' : 'Show the way')));
     b.innerHTML = (o.k ? '<svg class="rg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47.5" pathLength="100"/></svg>' : '') + '<svg class="ic" viewBox="0 0 24 24">' + ICON[d[1]] + '</svg>' + (d[2] ? '<span>' + SR.t(d[2]) + '</span>' : '');

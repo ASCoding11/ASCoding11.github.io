@@ -148,7 +148,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   as often. `tests/camera.js` measures it; run it after touching cam.js.
 * **What stands in front of you gives way.** Posts, loose boards and beams do not stop the camera, so they can end up before the lens. Whatever is between the
   eye and the hero opens in a fine pattern of dots, as wide as the hero, never the floor (`R.giveWay` in render.js, in the mine's materials and in
-  those of the machines in `GIVES`, machine.js). In whole runs of chapters 1 and 2 at least half of the hero could be seen at every moment.
+  those of the machines in `GIVES`, machine.js). In a whole run of chapter 1 all of the hero could be seen
+  at every look; in chapter 2, at 967 of 968 looks more than 60%, and once 46%.
 * **The Kettle goes through things.** A charge starts where the camera looks. Whatever takes away nearly half of its speed is a crash (kettle.js), at any
   angle: dust and stone, the suit thrown back on its heels, and Shift has to be let go before the next one. Timber does not stop it.
 * **Wood breaks into its own boards.** Every wooden box in the mine the size of a crate can be smashed by a charge, a ram, a slam, a blast or the Hermit
@@ -166,6 +167,19 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Paint** (`S.LIVERY` in suit.js, the Paint page in menu.js): Lifeboat for finishing chapter 4, Deep Water for chapter 5, Night Boat for 6
   patrol lamps, Salvage for 15.
 * **Light is what gives you away** on foot (`P.lit`, 0 to 1). In the darkest corners a faint cold light shows Kit to the player only.
+* **Crouching is always the better way** (guard.js): seen from half as far, and across a room a man needs a good two seconds to be sure and half a second
+  more to believe it. Nobody is grabbed before they could have known. Kit drops the part when caught, and it lies there: the way already done is not lost.
+  Measured with a test player that follows the lamps (below) blindly, 10 starts of the second theft: crouched 7 home, walking 2, and crouched while stopping
+  for whoever is looking 9 of 9 unseen.
+* **Tab shows the way** (`SR.Way`, way.js; the flag on a phone): a line of small lamps along the floor to the gold marker, round every corner, for four and a half
+  seconds, and the view turns to it. In the air only the view turns. It uses the walkers' map; a chapter with a door that map does not know gives its own points
+  (`L.way`, the three crawls in mine.js). After 38 seconds without getting any nearer the game says that Tab is there.
+* **A tip stays until it has been done.** `Hud.tip(text, seconds, until, foe)`: with an `until` it goes as soon as that is true, and if its seconds run out first it
+  comes back every quarter of a minute (with `foe`, only while there is somebody near to try it on). `SR.In.tried('melee')` is the usual one. Weapons are
+  taught while there are people left to use them on: in the first fight two of the four stand off until the other two are down. **On a phone the same tip is
+  worded for thumbs** (`THUMB` in hud.js); a new tip that names the stick, looking or sweeping needs a line there too.
+* **What a lesson tells you to hit can be hit from there.** The buoys for the sprats stand in one sweep of the head and inside their range; anything too far
+  says "Too far" under the crosshair. Red marks sit on what has to be hit, not above it, and the Big Light bends up to three degrees toward it.
 * **Spanish** is in `js/es.js`: every word on the screen and every subtitle; the voices stay English. `tools/es-check.py` fails on a
   string without Spanish.
 
@@ -184,7 +198,8 @@ The lines are in `js/lines.js` (ids in brackets) and already recorded.
   open. Rise and hover; a flowing course of thirteen channel lights round the Sisters; boost; sparkcasters on old buoys; sprats; the Big Light on the wreck on
   Gannet Rock; the storm comes; catch a bolt on purpose. A light at Porthveor where there is none.
 * **4 False Light** (coast, storm). Porthveor: the Wreckers have the harbour crew up on the sheerlegs in a fish cage. The brake is cut, so
-  get under it and set it down. Six rifles on the quay: mark all six and let go once. The square; three gunboats; push the *Marigold* off
+  get under it and set it down (miss it, and it hangs by one last strand for two and a half seconds; miss that, and it winds itself back, with nobody
+  the worse for it). Six rifles on the quay: mark all six and let go once. The square; three gunboats; push the *Marigold* off
   the Teeth and, when the charge is gone, call the lightning through the rig and into her hull; chase the false light out among the stacks:
   it is Vane's launch ("I sank eleven. Go home, dear."). Limping home, a bolt puts the Penny Light out with eleven boats running for it. Kit
   takes the lens out of the breast and seats it in the great lamp, and they turn. Then the Breakwater comes up out of the sea and takes the

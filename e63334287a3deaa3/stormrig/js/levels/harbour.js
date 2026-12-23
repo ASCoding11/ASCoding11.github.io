@@ -53,11 +53,14 @@
     o.step = function (dt) {
       o.t += dt; o.pp.copy(o.p); o.pq.copy(o.q); var t = o.t;
       if (o.mode === 'hang') { var a = .075 * Math.sin(t * .92) + .03 * Math.sin(t * 2.1), b = .06 * Math.sin(t * .71 + 1); o.p.set(x + Math.sin(a) * 8.6, o.y0, z - 12.65 + Math.sin(b) * 8.6); o.tz = -a * .8; o.tx = b * .8; o.yaw += dt * .10 * Math.sin(t * .4); }
+      else if (o.mode === 'strand') { o.v.y += ((o.y1 - o.p.y) * 90 - o.v.y * 7) * dt; o.p.y += o.v.y * dt; o.tx = M.damp(o.tx, .10 + .05 * Math.sin(t * 3.1), 3, dt); o.tz = M.damp(o.tz, -.12 + .06 * Math.sin(t * 2.3), 3, dt); }   // the last strand of the rope
       else if (o.mode === 'fall') { o.v.y -= 9.8 * dt; o.p.addScaledVector(o.v, dt); o.tx = M.damp(o.tx, .20, 1.1, dt); o.tz = M.damp(o.tz, -.16, 1.1, dt); }
       else if (o.mode === 'held') { o.v.y = M.damp(o.v.y, M.clamp((o.to.y - o.p.y) * 3, -9, 6), 6, dt); o.p.y += o.v.y * dt; o.p.x = M.damp(o.p.x, o.to.x, 1.6, dt); o.p.z = M.damp(o.p.z, o.to.z, 1.6, dt); o.tx = M.damp(o.tx, .03 * Math.sin(t * 5), 5, dt); o.tz = M.damp(o.tz, .03 * Math.sin(t * 4.1), 5, dt); }
       else { o.tx = M.damp(o.tx, 0, 12, dt); o.tz = M.damp(o.tz, 0, 12, dt); }
       o.q.setFromEuler(eu.set(o.tx, o.yaw, o.tz)); o.M.compose(o.p, o.q, ONE); o.at(.9, 2.0, .7, o.light.pos); o.halo.pos.copy(o.light.pos); };
-    o.draw = function (al, dt) { cg.position.lerpVectors(o.pp, o.p, al); cg.quaternion.slerpQuaternions(o.pq, o.q, al); hinge.rotation.y = M.damp(hinge.rotation.y, -o.open * 2.0, 4, dt); if (o.mode === 'hang') lay(rope, P2.set(0, 3.3, 0).applyQuaternion(cg.quaternion).add(cg.position).clone(), head); else { rope2.visible = false; rope.visible = o.mode === 'fall'; if (rope.visible) { P2.set(0, 3.3, 0).applyQuaternion(cg.quaternion).add(cg.position); lay(rope, P2.clone(), P3.set(P2.x + Math.sin(o.t * 9) * 1.4, P2.y + 9, P2.z + Math.cos(o.t * 7) * 1.4).clone()); } } };
+    o.draw = function (al, dt) { cg.position.lerpVectors(o.pp, o.p, al); cg.quaternion.slerpQuaternions(o.pq, o.q, al); hinge.rotation.y = M.damp(hinge.rotation.y, -o.open * 2.0, 4, dt); if (o.mode === 'hang' || o.mode === 'strand') { lay(rope, P2.set(0, 3.3, 0).applyQuaternion(cg.quaternion).add(cg.position).clone(), head); if (o.mode === 'strand') rope.scale.x = rope.scale.z = .4; rope.visible = rope2.visible = true; } else { rope2.visible = false; rope.visible = o.mode === 'fall'; if (rope.visible) { P2.set(0, 3.3, 0).applyQuaternion(cg.quaternion).add(cg.position); lay(rope, P2.clone(), P3.set(P2.x + Math.sin(o.t * 9) * 1.4, P2.y + 9, P2.z + Math.cos(o.t * 7) * 1.4).clone()); } } };
+    // the strand gives a little more
+    o.jerk = function (k) { o.y1 -= .3 * k; o.v.y -= 2.4 * k; F.sparks(head.x, head.y, head.z, 0, -1, 0, 7, { speed: 5 }); snd('woodCreak', { rate: M.rnd(1.3, 1.7), vol: .8 }); snd('ratchet', { rate: .7, vol: .7 }); };
     o.end = function () { lamps.forEach(F.drop); F.drop(o.light); F.drop(o.halo); }; return o;
   }
   // somebody standing in the cage, holding on
@@ -120,24 +123,35 @@
         P.god = true; P.frozen = true; SR.fade(0, .5); drift(vec(441, 2.6, 668), vec(436, 8, 672), vec(420, 13, 694), vec(420, 19.5, 691), 6.5, 44); SR.Hud.card('Chapter 4', 'False Light', 5); yield 1.2; yield say('c4_01'); yield .2; shot(vec(424.6, 20.6, 684.6), function () { return c.at(0, 1.35, 0, P1).clone(); }, 34); yield say('c4_02'); yield .2;
         P.frozen = false; P.place(150, 78, 20, .335); Cam.snap(.335, -.08); P.auto = { x: 0, y: 1, sprint: 1 }; P.S.liftT = 0; shot(function () { return P0.set(P.cpos.x + 3.4, P.cpos.y - .5, P.cpos.z + 5.2); }, function () { return P1.set(P.cpos.x, P.cpos.y + .1, P.cpos.z); }, 46); yield 1.4;
       });
-      if (P.pos.z > 330 || P.pos.z < 10) P.place(255, 66, 318, .416); P.auto = null; P.god = false; P.frozen = false; Cam.snap(.416, -.08); goal('Get to the harbour crew', cage, { label: 'The harbour crew', near: 0 }); SR.Hud.tip('Hold {sprint} to fly', 6);
+      if (P.pos.z > 330 || P.pos.z < 10) P.place(255, 66, 318, .416); P.auto = null; P.god = false; P.frozen = false; Cam.snap(.416, -.08); goal('Get to the harbour crew', cage, { label: 'The harbour crew', near: 0 }); SR.Hud.tip('Hold {sprint} to fly', 6, function () { return P.mode === 'fly'; });
       yield function () { return P.cpos.distanceTo(c.p) < 104 || P.pos.z > 650; };
       // they have seen you. So have the men on the winch
       yield* scene(function* () {
         P.god = true; P.frozen = true; P.place(392, 22, 627, .416); Cam.snap(.416, 0); var f = six[0]; drift(vec(418.2, 4.5, 713.6), vec(418.8, 4.55, 713.0), vec(402, 16, 640), vec(400, 18, 636), 3, 40); yield .5; yield say('c4_03'); shot(vec(424.1, 4.7, 707.9), head(f, -.05), 29); yield say('c4_04'); f.a.move && f.a.move('chop', { speed: .55 }); shot(vec(422.9, 4.5, 707.2), function () { return P1.set(420.6, 4.5, 709.0); }, 40); say('c4_09'); yield 1.5;
-        for (var i = 0; i < 3; i++) F.sparks(c.drum.x, c.drum.y - .1, c.drum.z, 0, 1, -.4, 9, { speed: 7 }); F.chips(c.drum.x, c.drum.y, c.drum.z, 0, 1, -.3, 10, [.4, .33, .22], { speed: 6 }); snd('ratchet'); snd('bwChain', { rate: 1.4, vol: .8 }); Cam.shake(.25); yield .35; c.mode = 'fall'; c.v.set(0, -1, 0); SR.slow(.4, .7); shot(vec(427.6, 9.5, 683.2), function () { return P1.copy(c.p).setY(c.p.y + 1.4).clone(); }, 50); yield .55;
+        for (var i = 0; i < 3; i++) F.sparks(c.drum.x, c.drum.y - .1, c.drum.z, 0, 1, -.4, 9, { speed: 7 }); F.chips(c.drum.x, c.drum.y, c.drum.z, 0, 1, -.3, 10, [.4, .33, .22], { speed: 6 }); snd('ratchet'); snd('bwChain', { rate: 1.4, vol: .8 }); Cam.shake(.25); yield .35; c.mode = 'fall'; c.v.set(0, -1, 0); SR.slow(.4, .7); shot(vec(427.6, 9.5, 683.2), function () { return P1.copy(c.p).setY(c.p.y + 1.4).clone(); }, 50); yield .45;
+        c.y1 = 16.4; c.mode = 'strand'; c.jerk(1); snd('bwChain', { rate: .8 }); Cam.shake(.45); yield .6;
       });
-      if (c.mode !== 'fall') { c.mode = 'fall'; c.v.set(0, -5, 0); } c.p.y = Math.max(c.p.y, 15.5); c.v.y = Math.max(c.v.y, -5); P.place(392, 21, 627, .416); P.frozen = false; Cam.snap(Math.atan2(c.p.x - P.pos.x, c.p.z - P.pos.z), -.04); P.charge = P.chargeMax; yield* catching(c); yield* down(c, six);
+      yield* catching(c); yield* down(c, six);
     }
-    // time runs slower the less of it there is
+    // One strand is left. It holds until the player goes, or gives by itself; then time runs slower the less of it there is. Whoever misses is back
+    // before it broke at once, and it holds a little longer
     function* catching(c) {
-      goal('Catch them!', function () { return P4.copy(c.p).setY(c.p.y); }, { label: 'The harbour crew', near: 0 }); SR.Hud.tip('Hold {sprint}: get under it', 9); music('kettle', .2); heat(1); snd('woodCreak', { rate: 1.6 }); var easy = SR.settings.difficulty === 'easy', got = false, T0 = c.p.y;
-      yield function (dt) {
-        var d = P.cpos.distanceTo(P4.copy(c.p)), left = c.p.y - .6, slow = M.lerp(.16, .34, M.sat(left / T0)); if (easy && left < 5) slow *= .5; SR.slow(slow, .2); // the view leans toward them while they fly at it
-        if (SR.In.down('sprint')) { var y = Math.atan2(c.p.x - P.cpos.x, c.p.z - P.cpos.z), dh = Math.hypot(c.p.x - P.cpos.x, c.p.z - P.cpos.z), pt = Math.atan2(c.p.y - .5 - dh * .10 - P.cpos.y, dh); if (Math.abs(M.wrap(y - Cam.yaw)) < .7) { var k = 5 * dt / Math.max(.1, G.scale); Cam.yaw = M.dampAngle(Cam.yaw, y, 1.6, k / 1.6); Cam.pitch = M.damp(Cam.pitch, pt, 1.6, k / 1.6); } }
-        if (d < 5.2 || Math.hypot(c.p.x - P.cpos.x, c.p.z - P.cpos.z) < 4.2 && Math.abs(c.p.y - P.cpos.y) < 5) got = true; return got || c.p.y < .5;
-      };
-      SR.Hud.tip(null); goal(null); if (got) return; F.splash(c.p.x, 0, c.p.z, 5); snd('splashL'); snd('boomS'); Cam.shake(.6); P.frozen = true; SR.Menu.fail('The cage went in', 1.6); yield function () { return false; };
+      var D = SR.settings.difficulty, x0 = c.p.x, z0 = c.p.z, T0 = 15, n = 0;
+      for (; ;) {
+        c.mode = 'strand'; c.y1 = 15.6; c.p.set(x0, 15.8, z0); c.v.set(0, 0, 0); c.yaw = .35; c.step(1 / 60); c.pp.copy(c.p); c.pq.copy(c.q); P.god = false; P.place(392, 21, 627, .416); P.frozen = false; P.charge = P.chargeMax; Cam.snap(Math.atan2(x0 - P.pos.x, z0 - P.pos.z), -.04);
+        goal('Catch them!', function () { return P4.copy(c.p).setY(c.p.y); }, { label: 'The harbour crew', near: 0 }); SR.Hud.tip('Hold {sprint}: get under it', 15); music('kettle', .2); heat(1);
+        var hold = (D === 'easy' ? 4 : D === 'hard' ? 1.6 : 2.6) + .6 * n, went = false, got = false, jerk = .3;
+        yield function (dt) {
+          var left = M.sat((c.p.y - .6) / T0), yours = dt / Math.max(.05, G.scale), dx = c.p.x - P.cpos.x, dz = c.p.z - P.cpos.z, dh = Math.hypot(dx, dz); if (SR.In.down('sprint') || P.vel.lengthSq() > 50) went = true;
+          if (c.mode === 'strand') { SR.slow(.5, .2); hold -= yours; if ((jerk -= dt) <= 0) { jerk = M.rnd(.2, .4); c.jerk(.6); } if (went || hold <= 0) { c.mode = 'fall'; c.v.set(0, -1.5, 0); snd('bwChain', { rate: 1.6 }); snd('whooshS', { rate: .6 }); F.sparks(c.head.x, c.head.y, c.head.z, 0, -1, 0, 16, { speed: 8 }); Cam.shake(.3); } }
+          else SR.slow((went ? M.lerp(.19, .36, left) : .1) * (D === 'easy' ? .8 : 1), .2);
+          // the view leans toward them while they fly at it
+          if (SR.In.down('sprint')) { var y = Math.atan2(dx, dz), pt = Math.atan2(c.p.y - .5 - dh * .10 - P.cpos.y, dh); if (Math.abs(M.wrap(y - Cam.yaw)) < .7) { Cam.yaw = M.dampAngle(Cam.yaw, y, 1.6, 5 * yours / 1.6); Cam.pitch = M.damp(Cam.pitch, pt, 1.6, 5 * yours / 1.6); } }
+          got = P.cpos.distanceTo(P4.copy(c.p)) < 5.2 || dh < 4.2 && Math.abs(c.p.y - P.cpos.y) < 5; return got || c.p.y < .5;
+        };
+        SR.Hud.tip(null); goal(null); if (got) return;
+        n++; F.splash(c.p.x, 0, c.p.z, 5); snd('splashL'); snd('boomS'); Cam.shake(.6); P.frozen = true; P.god = true; SR.Hud.lost(true); SR.Hud.card('', 'The cage went in', 2); yield .9; yield SR.fade(1, .5); SR.Hud.lost(false); SR.fade(0, .5);
+      }
     }
     function under(c) { c.at(0, -1.14, 0, P.push.p); c.at(.52, -.04, .1, P.push.hl); c.at(-.52, -.04, .1, P.push.hr); P.push.yaw = c.yaw; }
     function* down(c, six) {
@@ -197,7 +211,7 @@
       yield* scene(function* () {
         P.god = true; drift(vec(441, 4.6, 566), vec(431, 4.2, 568), vec(414, 3.4, 524), vec(420, 3.4, 524), 5, 46); var k = 0; SR.run(function* () { while (k++ < 5) { var b = boats[k % 3]; b.pt('gun', P3.set(0, 1.48, 4.2), P1); F.glow(P1.x, P1.y, P1.z, 3.4, [7, 4, 1.4], .1); F.light(P1, 30, .12, [1, .75, .4], 26); at('boatGun', P1, { k: 4 }); yield .45; P2.set(M.rnd(380, 450), 0, M.rnd(672, 694)); F.splash(P2.x, 0, P2.z, 3.5); at('splashL', P2, { k: 3 }); Cam.shake(.16); yield .35; } }, 'shells'); yield say('c4_10');
       });
-      P.god = false; boats.forEach(function (b) { b.o.hush = false; }); heat(.8); goal('Sink the gunboats', null, { n: { n: 0, of: 3 } }); SR.Hud.tip('Aim for the gun, or give them the Big Light: {beam}', 10); yield until(function () { return boats; }, 1, 'Sink the gunboats', 3); swarm(4, 60); yield until(function () { return boats; }, 0, 'Sink the gunboats', 3); heat(0); goal(null); yield 1.0; yield say('c4_11'); var t = 0, w = wisps; yield function (dt) { t += dt; return K.marks(w) <= 0 || t > 9; }; w.forEach(function (x) { if (x.alive) { x.o.home = vec(700, 60, -200); x.o.hush = true; } }); K.unmark(); SR.Menu.checkpoint(3);
+      P.god = false; boats.forEach(function (b) { b.o.hush = false; }); heat(.8); goal('Sink the gunboats', null, { n: { n: 0, of: 3 } }); SR.Hud.tip('Aim for the gun, or give them the Big Light: {beam}', 10, SR.In.tried('beam')); yield until(function () { return boats; }, 1, 'Sink the gunboats', 3); swarm(4, 60); yield until(function () { return boats; }, 0, 'Sink the gunboats', 3); heat(0); goal(null); yield 1.0; yield say('c4_11'); var t = 0, w = wisps; yield function (dt) { t += dt; return K.marks(w) <= 0 || t > 9; }; w.forEach(function (x) { if (x.alive) { x.o.home = vec(700, 60, -200); x.o.hush = true; } }); K.unmark(); SR.Menu.checkpoint(3);
     }
 
     // ================================================================ 3  the Marigold
@@ -299,7 +313,7 @@
       var t = 0; yield function (dt) { t += dt; P.hp = Math.min(P.hp, 60); return t > 6.6 && !SR.talking || Math.hypot(P.pos.x + 300, P.pos.z - 58) < 95; };
       // and the light goes out
       var a = S('lantern'); setSail(); for (var i = 0; i < 3; i++) F.bolt(P0.set(a[0] + M.rnd(-50, 50), 320, a[2] + M.rnd(-50, 50)), P1.set(a[0], 65.6, a[2]), { w: 1.7 - i * .4, life: .6, fork: 6, k: 1.7, col: [1.7, 2.6, 5], flick: .04 }); F.boom(P1, 5, { noMark: true }); F.light(P1, 220, .8, [.7, .8, 1], 120); SR.R.strike(P2.subVectors(P1, Cam.pos).normalize(), 1.2); if (SR.settings.flashes) SR.R.flash.set(.32, .36, .5); snd('lightningBig'); snd('lampsOut'); Cam.shake(.5); power(false); yield .7; say('c4_27'); say('c4_28'); say('c4_29');
-      goal('Get to the Penny Light', sp('gallery', 1), { label: 'The lamp gallery', near: 5 }); SR.Hud.tip('Hold {jump} to climb', 8); music('home', 3); yield function () { P.hp = Math.min(P.hp, 60); return P.cpos.distanceTo(sp('gallery', 1)) < 8.5; }; goal(null); SR.Hud.tip(null);
+      goal('Get to the Penny Light', sp('gallery', 1), { label: 'The lamp gallery', near: 5 }); SR.Hud.tip('Hold {jump} to climb', 8, SR.In.tried('jump')); music('home', 3); yield function () { P.hp = Math.min(P.hp, 60); return P.cpos.distanceTo(sp('gallery', 1)) < 8.5; }; goal(null); SR.Hud.tip(null);
       yield* relight(); yield* claw(); SR.Menu.checkpoint(6);
     }
     var C0 = vec(-332, 59.58, 130), hold1 = null;

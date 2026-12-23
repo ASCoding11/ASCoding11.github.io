@@ -14,7 +14,7 @@
   SR.TUNING = {
     gravity: 22, stepUp: 0.45, radius: 0.32, sens: 0.0023,
     camFov: 62,
-    foot: { sneak: 1.7, walk: 2.6, run: 4.9, accel: 11, decel: 14, turn: 10, jump: 5.4 },
+    foot: { sneak: 2.1, walk: 2.6, run: 4.9, accel: 11, decel: 14, turn: 10, jump: 5.4 },
     // the Kettle: a tonne and a half of boiler. Slow to start, slower to stop, and nothing on two legs stops it
     kettle: { walk: 2.4, run: 4.4, charge: 11.5, accel: 5.5, decel: 8, turn: 5.2, hp: 300, radius: 0.62, jump: 7.5,
       punch: 60, slam: 80, slamR: 6.5, rivet: 14, rivetRate: 9, steamRegen: 7, boil: 45, boilR: 8, chargeCost: 14, hookLen: 26 },

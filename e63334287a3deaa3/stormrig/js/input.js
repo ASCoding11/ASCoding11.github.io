@@ -31,6 +31,8 @@
   I.released = function (a) { return !!edgeR[a]; };
   I.held = function (a) { return now[a] ? since[a] || 0 : 0; };
   I.take = function (a) { if (edgeP[a]) { edgeP[a] = false; return true; } return false; };
+  // has this been pressed (n times) since now? For the tips: they go once a thing has been tried
+  var times = {}; I.tried = function (a, n) { var l = [].concat(a), c = function () { return l.reduce(function (s, k) { return s + (times[k] || 0); }, 0); }, c0 = c(); return function () { return c() >= c0 + (n || 1); }; };
   I.want = function (a, s) { return clock - (asked[a] == null ? -9 : asked[a]) < (s || .3); };
   I.spend = function (a) { asked[a] = -9; };
   I.forget = function () { asked = {}; };
@@ -71,9 +73,9 @@
       I.dev = 'touch';
       for (var i = 0; i < e.changedTouches.length; i++) {
         var t = e.changedTouches[i], b = t.target.closest && t.target.closest('[data-act]'), look = !b;
-        if (b) { var a = b.getAttribute('data-act'); if (b.hasAttribute('data-latch')) { setLatch(b, !touch.latch[a]); if (touch.latch[a]) tapped[a] = true; } else { touch.held[t.identifier] = { act: a, el: b }; tapped[a] = true; b.classList.add('on'); look = a === 'fire' || a === 'aim' || a === 'sprat'; } SR.haptic('tick'); }
+        if (b) { var a = b.getAttribute('data-act'); if (b.hasAttribute('data-latch')) { setLatch(b, !touch.latch[a]); if (touch.latch[a]) tapped[a] = true; } else { touch.held[t.identifier] = { act: a, el: b }; tapped[a] = true; b.classList.add('on'); look = a === 'fire' || a === 'aim' || a === 'sprat' || a === 'beam'; } SR.haptic('tick'); }
         else if (t.clientX < window.innerWidth * 0.42 && !touch.stick) { touch.stick = { id: t.identifier, x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY }; look = false; tEl.stick.style.left = (t.clientX - 60) + 'px'; tEl.stick.style.top = (t.clientY - 60) + 'px'; tEl.stick.classList.add('on'); }
-        if (look && !touch.look) touch.look = { id: t.identifier, x: t.clientX, y: t.clientY };
+        if (look && !touch.look) touch.look = { id: t.identifier, x: t.clientX, y: t.clientY, t: e.timeStamp };
       }
       if (e.cancelable && !(e.target.closest && e.target.closest('[data-tap]'))) e.preventDefault();
     }, { passive: false });
@@ -81,7 +83,8 @@
       for (var i = 0; i < e.changedTouches.length; i++) {
         var t = e.changedTouches[i];
         if (touch.stick && t.identifier === touch.stick.id) { touch.stick.x = t.clientX; touch.stick.y = t.clientY; var dx = t.clientX - touch.stick.x0, dy = t.clientY - touch.stick.y0, L = Math.hypot(dx, dy), m = Math.min(L, 55); tEl.knob.style.transform = 'translate(' + (L ? dx / L * m : 0) + 'px,' + (L ? dy / L * m : 0) + 'px)'; tEl.stick.classList.toggle('run', L > 72); }
-        if (touch.look && t.identifier === touch.look.id) { I.mouseDX += (t.clientX - touch.look.x) * 2.3; I.mouseDY += (t.clientY - touch.look.y) * 2.3; touch.look.x = t.clientX; touch.look.y = t.clientY; }
+        // (a slow drag aims finely, a quick swipe turns twice as far)
+        if (touch.look && t.identifier === touch.look.id) { var q = touch.look, qx = t.clientX - q.x, qy = t.clientY - q.y, sp = Math.hypot(qx, qy) / Math.max(4, e.timeStamp - q.t), f = 2.6 + 2.8 * SR.M.smooth((sp - .25) / .8); I.mouseDX += qx * f; I.mouseDY += qy * f; q.x = t.clientX; q.y = t.clientY; q.t = e.timeStamp; }
       }
       if (e.cancelable) e.preventDefault();
     }, { passive: false });
@@ -110,9 +113,10 @@
       for (var b in PAD) { var btn = gp.buttons[b]; if (btn && (btn.pressed || btn.value > 0.35)) { now[PAD[b]] = true; I.dev = 'pad'; } }
       if (now.use && I.dev === 'pad') now.storm = true;
     }
+    var go = Math.hypot(mx, my) > .4; if (go && !I.going) times.move = (times.move || 0) + 1; I.going = go;
     I.pad = !!gp; I.move.x = mx; I.move.y = my; I.look.x = lx; I.look.y = ly;
     if (I.fake && I.fake.look) { I.look.x += I.fake.look[0]; I.look.y += I.fake.look[1]; } if (I.fake && I.fake.stick) { I.move.x = I.fake.stick[0]; I.move.y = I.fake.stick[1]; }
-    for (k in now) { since[k] = prev[k] ? (since[k] || 0) + dt : 0; if (!prev[k]) { edgeP[k] = true; asked[k] = clock; I.hitAt = clock; } } I.clock = clock; for (k in prev) if (!now[k]) edgeR[k] = true;
+    for (k in now) { since[k] = prev[k] ? (since[k] || 0) + dt : 0; if (!prev[k]) { edgeP[k] = true; asked[k] = clock; times[k] = (times[k] || 0) + 1; I.hitAt = clock; } } I.clock = clock; for (k in prev) if (!now[k]) edgeR[k] = true;
   };
   // what to call a key on screen, for the device in the player's hands
   var NAMES = { kbm: { use: 'E', jump: 'Space', crouch: 'C', sprint: 'Shift', fire: 'Left mouse', aim: 'Right mouse', sprat: 'Q', beam: 'F', melee: 'V', storm: 'R', objective: 'Tab', move: 'W A S D' }, pad: { use: 'Y', jump: 'A', crouch: 'B', sprint: 'L3', fire: 'RT', aim: 'LT', sprat: 'LB', beam: 'RB', melee: 'X', storm: 'Y', objective: 'D-pad down', move: 'Left stick' } };

@@ -28,8 +28,12 @@
     var Cm = SR.Cam, o = _o.copy(Cm.pos), d = Cm.fwd, st = Math.max(.4, _v.subVectors(P.cpos, o).dot(d) + .5), A = C.aim; maxT = maxT || 900; o.addScaledVector(d, st); var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT, NW), t = h ? h.t : maxT; if (SR.Water && SR.Water.on && d.y < 0) { var tw = (o.y - SR.Water.level) / -d.y; if (tw > 0 && tw < t) t = tw; }
     var f = rayFoes(o, d, t, .15); A.foe = f ? f.foe : null; A.part = f ? f.part : null; if (f) t = f.t; A.p.copy(o).addScaledVector(d, t); A.t = t; A.dir.copy(d);
     // a little help: the nearest foe to the middle of the view within a few degrees takes the shot
-    A.lock = null; if (!A.foe) { var cone = SR.In.dev === 'kbm' ? (SR.In.assist() ? .035 : 0) : .085, bd = cone; if (cone) for (var i = 0; i < G.foes.length; i++) { var e = G.foes[i]; if (!e.alive || e.ghost || e.far === false) continue; _v.subVectors(e.aim || e.c, o); var L = _v.length(); if (L > 420 || L < 1) continue; var a = Math.acos(M.clamp(_v.dot(d) / L, -1, 1)) - (e.r * .6) / L; if (a < bd && !W.los(o.x, o.y, o.z, (e.aim || e.c).x, (e.aim || e.c).y, (e.aim || e.c).z) === false) { bd = a; A.lock = e; } } }
-    return A;
+    A.lock = A.foe ? null : C.near(SR.In.dev === 'kbm' ? .035 : .085); return A;
+  };
+  // the foe nearest to the middle of the view, no more than so many radians off it (nobody when the player has turned aim help off)
+  C.near = function (cone) {
+    if (!SR.In.assist()) return null; var Cm = SR.Cam, d = Cm.fwd, P = G.player, bd = cone, out = null; _o.copy(Cm.pos).addScaledVector(d, Math.max(.4, _v.subVectors(P.cpos, Cm.pos).dot(d) + .5));
+    for (var i = 0; i < G.foes.length; i++) { var e = G.foes[i], q = e.aim || e.c; if (!e.alive || e.ghost || e.far === false) continue; _v.subVectors(q, _o); var L = _v.length(); if (L > 420 || L < 1) continue; var a = Math.acos(M.clamp(_v.dot(d) / L, -1, 1)) - (e.r * .6) / L; if (a < bd && W.los(_o.x, _o.y, _o.z, q.x, q.y, q.z)) { bd = a; out = e; } } return out;
   };
   // where to send a shot of this speed from a point so it meets the aim (leading a locked foe that moves)
   C.lead = function (from, speed, out) { var A = C.aim, e = A.foe || A.lock; if (!e) return out.copy(A.p); out.copy(A.foe ? A.p : e.aim || e.c); if (e.vel) { var t = from.distanceTo(out) / speed; out.addScaledVector(e.vel, Math.min(t, 2)); } return out; };

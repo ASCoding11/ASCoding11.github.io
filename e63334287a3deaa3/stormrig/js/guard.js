@@ -1,6 +1,7 @@
 /*
  * Wreckers on watch (SR.Guard): the brain for chapter 1. They walk their rounds, look about, listen, and see by lamplight:
- * how far off they notice Kit depends on how brightly Kit is lit, how low Kit is, and how fast Kit moves.
+ * how far off they notice Kit depends on how brightly Kit is lit, how low Kit is (crouched, half as far), and how fast Kit moves. From across a room
+ * it takes a man a good two seconds to be sure, and another half to believe it: time to step back into the dark.
  *
  *   m = SR.Foes.man('lampman', x, y, z, { brain: SR.Guard.brain, route: [[x, z, wait, yaw], ...], sight: 1 })
  *   m.see 0..1 how sure he is · m.gm 'round' | 'hm' (heard or half saw something) | 'look' (searching) | 'chase' | 'post'
@@ -12,11 +13,11 @@
   // how sure of it he gets in a second (0: cannot see Kit at all)
   Gd.sight = function (m, P) {
     if (P.dead || P.unseen || Gd.calm) return 0; var dx = P.pos.x - m.pos.x, dz = P.pos.z - m.pos.z, d = Math.hypot(dx, dz), dy = P.pos.y - m.pos.y; if (d > 24 || Math.abs(dy) > 5) return 0;
-    var lk = m.yaw + (m.lookA || 0), a = Math.abs(M.wrap(Math.atan2(dx, dz) - lk)), half = d < 2.2 ? 1.9 : 1.02; if (a > half) return 0; var lit = P.lit, R = (2.6 + 15 * lit) * (P.crouch ? .72 : 1) * (P.spd > 3 ? 1.25 : P.spd < .2 ? .85 : 1) * (m.o.sight || 1) * (m.gm === 'look' ? 1.25 : m.gm === 'chase' ? 1.8 : 1); if (d > R) return 0;
-    var hy = P.crouch ? .75 : 1.45; if (!W.los(m.pos.x, m.pos.y + 1.62, m.pos.z, P.pos.x, P.pos.y + hy, P.pos.z)) return 0; var near = 1 - d / R; return (.24 + 2.7 * near * near) * (a > .7 ? .5 : 1) * SR.diff().acc / SR.diff().react * SR.ease() * (d < 1.6 ? 3 : 1);
+    var lk = m.yaw + (m.lookA || 0), a = Math.abs(M.wrap(Math.atan2(dx, dz) - lk)), half = d < 2.2 ? 1.9 : 1.02; if (a > half) return 0; var lit = P.lit, R = (2.6 + 15 * lit) * (P.crouch ? .5 : 1) * (P.spd > 3 ? 1.25 : P.spd < .2 ? .85 : 1) * (m.o.sight || 1) * (m.gm === 'look' ? 1.25 : m.gm === 'chase' ? 1.8 : 1); if (d > R) return 0;
+    var hy = P.crouch ? .75 : 1.45; if (!W.los(m.pos.x, m.pos.y + 1.62, m.pos.z, P.pos.x, P.pos.y + hy, P.pos.z)) return 0; var near = 1 - d / R, up = (.24 + 2.7 * near * near) * (a > .7 ? .5 : 1); if (d > 1.8) up = Math.min(up, M.lerp(1.5, .42, M.sat((d - 2) / 4))); return up * SR.diff().acc / SR.diff().react * SR.ease() * (d < 1.6 ? 3 : 1);
   };
   function goto(m, x, z, sp, near) { return m.go(x, z, sp, near); }
-  function set(m, g) { if (m.gm === g) return; m.gm = g; m.gt = 0; }
+  function set(m, g) { if (m.gm === g) return; if (m.gm === 'round' || m.gm === 'nap') m.hmAt = G.time; m.gm = g; m.gt = 0; }
   Gd.brain = function (m, dt) {
     var P = G.player, D = m.D; m.gt = (m.gt || 0) + dt; m.aimP = -.08; if (!m.gm) { m.gm = 'round'; m.ri = 0; m.see = 0; m.lookT = 0; }
     if (G.cine || !P || P.kind !== 'foot') { m.see = 0; m.lookA = M.damp(m.lookA || 0, 0, 4, dt); m.aimYaw = m.lookA; if (m.script) m.script(m, dt); return; }
@@ -28,8 +29,9 @@
     else if (m.gm === 'hm') { m.armed = 0; m.lookA = M.damp(m.lookA || 0, 0, 5, dt); if (m.gt < .9) { m.stop(); m.turnTo(m.sx, m.sz); m.strafe = true; } else { m.strafe = false; if (!m.path && !m.there) { m.there = goto(m, m.sx, m.sz, D.walk * 1.15, 1.0) ? 1 : 2; } if (!m.path && m.there) { m.there = 0; set(m, 'look'); m.lookN = 0; m.stop(); } } }
     else if (m.gm === 'look') { look(m, dt, .62); if (!m.path && m.lookT <= 0) { if (m.lookN++ < 2) { var a = Math.random() * 6.28, r = M.rnd(2, 5); if (!goto(m, m.pos.x + Math.sin(a) * r, m.pos.z + Math.cos(a) * r, D.walk)) m.stop(); m.lookT = M.rnd(1.6, 2.6); } else { set(m, 'round'); SR.emit('lost', m, 'bored'); } } else if (!m.path) m.lookT -= dt; }
     else if (m.gm === 'chase') {
-      m.strafe = false; m.lookA = 0; var d = Math.hypot(P.pos.x - m.pos.x, P.pos.z - m.pos.z), seen = G.time - (m.lastSee || 0) < .35; if (seen || m.gt < .8) { m.sx = P.pos.x; m.sz = P.pos.z; } m.cT = (m.cT || 0) - dt; if (m.cT <= 0) { m.cT = .22; goto(m, m.sx, m.sz, D.run, .6); }
-      if (d < 1.15 && Math.abs(P.pos.y - m.pos.y) < 1.4 && !P.unseen) { SR.emit('caught', m); m.stop(); return; } if (!seen && G.time - (m.lastSee || 0) > 1.2 && !m.path) { set(m, 'look'); m.lookN = 0; m.lookT = 1; m.see = .6; SR.emit('lost', m, 'hid'); }
+      m.strafe = false; m.lookA = 0; var d = Math.hypot(P.pos.x - m.pos.x, P.pos.z - m.pos.z), seen = G.time - (m.lastSee || 0) < .35; if (seen || m.gt < .8) { m.sx = P.pos.x; m.sz = P.pos.z; } m.cT = (m.cT || 0) - dt; if (m.gt < .5 && d > 2 && !(G.level && G.level.alarm)) { m.stop(); m.turnTo(m.sx, m.sz); m.cT = 0; } else if (m.cT <= 0) { m.cT = .22; goto(m, m.sx, m.sz, D.run, .6); }
+      if (d < 1.15 && Math.abs(P.pos.y - m.pos.y) < 1.4 && !P.unseen && G.time - (m.hmAt || 0) > 1.3 * SR.diff().react) {   // (nobody is grabbed before they could have known)
+        SR.emit('caught', m); m.stop(); return; } if (!seen && G.time - (m.lastSee || 0) > 1.2 && !m.path) { set(m, 'look'); m.lookN = 0; m.lookT = 1; m.see = .6; SR.emit('lost', m, 'hid'); }
     }
     m.aimYaw = m.lookA || 0;
   };
