@@ -332,7 +332,8 @@
       '  float l1 = hz ? s : w, l2 = hz ? n : e, g1 = abs(l1 - m), g2 = abs(l2 - m), st = hz ? uPx.y : uPx.x, av; if (g1 >= g2) { st = -st; av = 0.5 * (l1 + m); } else av = 0.5 * (l2 + m);',
       '  vec2 c = uv + (hz ? vec2(0.0, st) : vec2(st, 0.0)) * 0.5, o = hz ? vec2(uPx.x, 0.0) : vec2(0.0, uPx.y), p1 = c, p2 = c; float g = max(g1, g2) * 0.25, e1 = 0.0, e2 = 0.0; bool d1 = false, d2 = false;',
       '  for (int i = 0; i < 7; i++) { float k = i < 2 ? 1.0 : i < 5 ? 2.0 : 4.0; if (!d1) { p1 -= o * k; e1 = lumAt(p1) - av; d1 = abs(e1) >= g; } if (!d2) { p2 += o * k; e2 = lumAt(p2) - av; d2 = abs(e2) >= g; } if (d1 && d2) break; }',
-      '  float a1 = hz ? uv.x - p1.x : uv.y - p1.y, a2 = hz ? p2.x - uv.x : p2.y - uv.y; bool near1 = a1 < a2; bool good = ((near1 ? e1 : e2) < 0.0) != (m < av);',
+      // (an edge that turns the same way at both ends is the side of a box, not a staircase: smoothing it would round the corners)
+      '  float a1 = hz ? uv.x - p1.x : uv.y - p1.y, a2 = hz ? p2.x - uv.x : p2.y - uv.y; bool near1 = a1 < a2; bool good = ((near1 ? e1 : e2) < 0.0) != (m < av) && ((e1 < 0.0) != (e2 < 0.0) || a1 + a2 < 3.0 * abs(hz ? uPx.x : uPx.y));',
       '  float off = good ? 0.5 - min(a1, a2) / (a1 + a2) : 0.0, sub = clamp(abs((2.0 * (n + s + e + w) + ne + nw + se + sw) / 12.0 - m) / ct, 0.0, 1.0); sub = smoothstep(0.0, 1.0, sub); off = max(off, sub * sub * 0.5);',
       '  return aaI(aaT(texture2D(tA, uv + (hz ? vec2(0.0, st) : vec2(st, 0.0)) * off).rgb));',
       '}',
