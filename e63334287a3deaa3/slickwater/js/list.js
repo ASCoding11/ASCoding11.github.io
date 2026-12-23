@@ -25,6 +25,7 @@
       clock
       city/shopfront
       city/walls
+      city/hidden
       city/facade
       city/ground
       city/grass

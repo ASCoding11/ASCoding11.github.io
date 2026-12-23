@@ -262,7 +262,7 @@
   // the ball round everything it draws (o.x is where it says it is, which for some is a corner), and how high it goes
   function ball(o, P, X) {
     var a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9], i, j, v; for (i = 0; i < X.length; i++) for (j = 0; j < 3; j++) { v = P[X[i] * 3 + j]; if (v < a[j]) a[j] = v; if (v > b[j]) b[j] = v; }
-    o.ball = X.length ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 2 + 1, b[1]] : null; o.out = false;
+    o.ball = X.length ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 2 + 1, b[1], Math.hypot(b[0] - a[0], b[2] - a[2]) / 2 + 0.5] : null; o.out = false;
   }
   // narrow strips that share an edge and nearly face the same way
   function join(k, S) {
@@ -289,18 +289,18 @@
     var g = h.m.geometry; g.index.clearUpdateRanges(); g.index.addUpdateRange(0, n); g.index.needsUpdate = true; g.setDrawRange(0, n); h.near.setDrawRange(0, near); h.n = n;
   }
 
-  // Those out of the picture are left out of the list. Looked at when the camera has turned by TURN or moved by 12 m since the last time, with
+  // Those out of the picture, or wholly behind the houses near you (hidden.js), are left out of the list. Looked at when the camera has turned by TURN or moved by 12 m since the last time, with
   // MARGIN to spare on every side, so what comes into the picture is there before you see it. facade.js calls it just before each picture is
   // drawn, so a cut to another camera is right from its first picture.
   var TURN = 0.18, MARGIN = 0.32, was = { x: 1e9, y: 0, z: 0, dx: 0, dy: 0, dz: 0, w: 0 };
   L.cull = true;   // (tests/walls-facing.js turns it off to compare)
   L.view = function (cam) {
     var e = cam.matrixWorld.elements, x = e[12], y = e[13], z = e[14], fx = -e[8], fy = -e[9], fz = -e[10], V = Math.atan(1 / cam.projectionMatrix.elements[5]), H = Math.atan(1 / cam.projectionMatrix.elements[0]), i, o, d, on = L.cull && !L.whole;
-    if (on === was.on && was.n === L.seen && H <= was.w + 0.05 && fx * was.dx + fy * was.dy + fz * was.dz > Math.cos(TURN) && Math.hypot(x - was.x, y - was.y, z - was.z) < 12) return;
-    was.on = on; was.n = L.seen; was.w = H; was.x = x; was.y = y; was.z = z; was.dx = fx; was.dy = fy; was.dz = fz; H += MARGIN; V += MARGIN; var ch = Math.cos(H), sh = Math.sin(H), cv = Math.cos(V), sv = Math.sin(V);
+    var g = RP.Hidden ? RP.Hidden.gen : 0; if (on === was.on && was.g === g && was.n === L.seen && H <= was.w + 0.05 && fx * was.dx + fy * was.dy + fz * was.dz > Math.cos(TURN) && Math.hypot(x - was.x, y - was.y, z - was.z) < 12) return;
+    was.on = on; was.g = g; was.n = L.seen; was.w = H; was.x = x; was.y = y; was.z = z; was.dx = fx; was.dy = fy; was.dz = fz; H += MARGIN; V += MARGIN; var ch = Math.cos(H), sh = Math.sin(H), cv = Math.cos(V), sv = Math.sin(V);
     for (i = 0; i < L.list.length; i++) {
       o = L.list[i]; if (!o.on || !o.home || !o.ball) continue; var b = o.ball, X = b[0] - x, Y = b[1] - y, Z = b[2] - z, r = b[3] + 12, f = X * fx + Y * fy + Z * fz; d = X * X + Y * Y + Z * Z;
-      var out = on && d > r * r && (Math.abs(X * e[0] + Y * e[1] + Z * e[2]) * ch - f * sh > r || Math.abs(X * e[4] + Y * e[5] + Z * e[6]) * cv - f * sv > r); if (out !== o.out) { o.out = out; o.home.turn = true; }
+      var out = on && d > r * r && (Math.abs(X * e[0] + Y * e[1] + Z * e[2]) * ch - f * sh > r || Math.abs(X * e[4] + Y * e[5] + Z * e[6]) * cv - f * sv > r || g && RP.Hidden.behind(b[0], b[2], b[5], b[4])); if (out !== o.out) { o.out = out; o.home.turn = true; }
     }
     for (i = 0; i < thins.length; i++) if (thins[i].turn) { thins[i].turn = false; compose(thins[i]); }
   };
