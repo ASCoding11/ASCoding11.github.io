@@ -15,6 +15,7 @@
   function make(id, o) {
     var P = o.P, m = P.length / 2, F = o.F, near = function (k, fn) { F.forEach(function (f, i) { var s = V.side(P, f[0]), l = V.front(k, s[0], s[1]); fn(l, f[1], i, f); }); k.at(); };
     var RUNS = [], e; F.forEach(function (f, i) { if (!i || (F[i - 1][0] + 1) % m !== f[0]) RUNS.push([]); var R = RUNS[RUNS.length - 1]; e = (f[0] + 1) % m; if (!R.length) R.push(P[f[0] * 2], P[f[0] * 2 + 1]); R.push(P[e * 2], P[e * 2 + 1]); });   // fronts side by side share their cornices round the corner
+    (V.tierFloors = V.tierFloors || {})[id] = o;   // (shops.js puts the goods into the shop windows)
     L.add(id, { local: true, x: o.x, z: o.z, near: 130, high: o.high || 45, cut: [[o.x, o.z, 1.5]],
       shell: function (k) {
         V.body(k, P, o.H, { fronts: F.map(function (f) { return f[0]; }), par: 0.8, s: o.back || 'lfredP' });
