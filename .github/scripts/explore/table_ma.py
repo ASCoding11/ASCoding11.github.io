@@ -14,6 +14,9 @@ for n,h in {'Lincoln Memorial':'lincoln','Washington Monument':'wamo','Pacific P
 AT=[((533,-890),dict(s='temple',hand='jefferson',h=3))]
 DROP=[(27,-717),(-71,-672),(-18,-707),(-807,-104),(-589,-13),(-839,-17),(-442,-173),(-426,197),(866,149)]      # a building site, a plaza, a field of statues, a wall, an awning and the Roosevelt memorial's rooms, drawn as buildings
 AT+=[(p,dict(drop=True)) for p in DROP]
+AT+=[(p,dict(s='kiosk',roof='pitch',notower=True,h=3.2)) for p in [(-114,333),(-133,332),(728,-122),(437,-1021),(-583,-371)]]      # trees over a small roof: the survey takes the tree for the roof
+TABLE['Vietnam Veterans Memorial Information']['h']=3.4
+for d in TABLE.values(): d.update(nobed=True) if d.get('hand') else None
 NOPASS={'federal','kiosk','limemodern','brick','tilestucco','schisthouse','granite','temple','concrete','brickmodern'}
 def default(b):
     a=b['g'].area; c=b['g'].centroid
@@ -23,7 +26,7 @@ def default(b):
     return dict(s='kiosk',roof='pitch' if a<400 else 'flat',notower=True)
 def walk(s,g): return 1
 _in=lambda q,b:b[0]<q[0]<b[1] and b[2]<q[1]<b[3]
-NOTREE=[(149,262,-60,60),(610,682,-28,44),(487,580,-937,-798),(-493,-428,120,214),(-436,-355,150,214),(-160,-118,-372,-332),(-80,-58,-212,-189),(-411,-384,-199,-173),(-462,-406,-190,-146),(-677,-606,-54,27),(-610,-478,-36,10)]
+NOTREE=[(149,262,-60,60),(610,682,-28,44),(487,580,-937,-798),(-493,-428,120,214),(-436,-355,150,214),(-160,-118,-372,-332),(-80,-58,-212,-189),(-411,-384,-199,-173),(-462,-406,-190,-146),(-677,-606,-54,27),(-610,-478,-36,10),(-507,-489,322,344),(-832,-798,-116,-60),(-830,-800,34,82),(318,340,-1116,-1098)]
 FDR=[(73,-764),(62.8,-760.2),(45.3,-749),(33,-743.8),(21.6,-733.3),(16.8,-725.2),(6.6,-723.4),(-6.5,-711.3),(-25.6,-714.1),(-36,-705),(-47.6,-698.5),(-53,-693),(-63.3,-681),(-72.6,-680.6),(-79.4,-674.3),(-84,-660),(-97,-642),(-116,-629)]      # the back walls of the Franklin Roosevelt Memorial
 _plaza=[(-90,-634),(-72,-651),(-52,-668),(-33,-675),(-9,-694),(4,-705),(18,-715),(31,-706),(42,-717),(47,-727),(62,-741),(74,-749)]
 def fdr_floor(x): import numpy as np; return np.interp(x,[-112,-70,-45,-20,0,30,55,75],[.62,.55,.32,.38,.42,.02,-.40,-.42])

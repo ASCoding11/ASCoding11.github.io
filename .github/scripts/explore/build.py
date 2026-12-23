@@ -87,6 +87,7 @@ for bi,b in enumerate(B):
     if pitched: e['t']=R2(tan); roofin.append(dict(id=str(len(out)),rings=[[*map(list,g.exterior.coords)]]+[[*map(list,h.coords)] for h in g.interiors if Polygon(h).area>6],gmin=3.5,gmax=ov.get('gmax',17),gable=ov.get('gable',True)));
     if cap and pitched: e['c']=R1(cap)
     if ov.get('hand'): e['hand']=ov['hand']
+    if ov.get('nobed'): e['nobed']=1      # no shrubs round it
     e['fl']=fl
     # towers and raised blocks: what stands well above the roof the outline alone would give
     if not b['new'] and not ov.get('notower') and not ov.get('hand') and 'tw' not in ov:

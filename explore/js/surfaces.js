@@ -156,7 +156,7 @@
       '  s.h = n * 0.0008 + r * 0.0006; s.col = mix(vec3(0.012, 0.012, 0.014) * (0.7 + 0.6 * n), lin(vec3(0.33, 0.17, 0.09)), r * 0.5); s.rough = 0.42 + 0.3 * n + r * 0.3; s.metal = 0.0; s.ao = 1.0; return s; }'
     ],
     bronze: [
-      'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 9.0, vec2(9.0)), f = fbm(uv * 60.0, vec2(60.0)), p = smoothstep(0.46, 0.82, 0.55 * fbm(uv * vec2(14.0, 4.0) + 9.0, vec2(14.0, 4.0)) + 0.45 * fbm(uv * 26.0, vec2(26.0)));',
+      'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 9.0, vec2(9.0)), f = fbm(uv * 60.0, vec2(60.0)), p = smoothstep(0.50, 0.92, 0.55 * fbm(uv * vec2(14.0, 4.0) + 9.0, vec2(14.0, 4.0)) + 0.45 * fbm(uv * 26.0, vec2(26.0)));',
       '  s.h = f * 0.0012 + n * 0.001; vec3 c = mix(lin(vec3(0.34, 0.235, 0.13)), lin(vec3(0.20, 0.145, 0.09)), n); c = mix(c, lin(vec3(0.30, 0.42, 0.37)), p * 0.55);',
       '  s.col = c; s.rough = mix(0.36, 0.7, p) + 0.12 * f; s.metal = mix(0.95, 0.35, p); s.ao = 1.0; return s; }'
     ],
@@ -741,7 +741,7 @@
         const nn = 'vec3 nW = normalize(vWN) * (gl_FrontFacing ? 1.0 : -1.0); frameOf(nW); gCol = vec3(0.0); gN = vec2(0.0); gRough = 1.0; gMetal = 0.0; gAO = 1.0; gSun = 1.0; gEmis = 0.0;\n';
         const main = o.mode === 'facade' ? 'facade();' : o.mode === 'ground' ? 'ground();' :
           o.mode === 'bark' ? 'lay(uBarkL, vQ, dFdx(vQ), dFdy(vQ), 1.0); gCol *= vColor.rgb;' :
-          'lay(floor(vL + 0.5), vQ, dFdx(vQ), dFdy(vQ), 1.0); gCol *= vColor.rgb; if (abs(gWN.y) < 0.6) weather(0.75); gEmis = vColor.a > 0.99 ? 0.0 : 0.0;';
+          'lay(floor(vL + 0.5), vQ, dFdx(vQ), dFdy(vQ), 1.0); gCol *= vColor.rgb; ' + (ROOMS.length ? 'asRoom(vWPos, gWN); ' : 'const float gRoom = 1.0; ') + 'if (abs(gWN.y) < 0.6) weather(0.75 * smoothstep(0.55, 1.0, gRoom)); gEmis = vColor.a > 0.99 ? 0.0 : 0.0;';
         f = rep(f, '#include <map_fragment>', pre + nn + main + '\ndiffuseColor.rgb = gCol;');
         f = rep(f, '#include <color_fragment>', '');
         f = rep(f, '#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(gRough, 0.04, 1.0);');
