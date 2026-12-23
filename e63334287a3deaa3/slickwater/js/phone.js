@@ -203,7 +203,10 @@
     body = pageEl.querySelector('.list'); body.scrollTop = o.end && !keep ? 1e5 : keep; var at = body.querySelector('.sel'); if (at && !o.end) { var a = at.offsetTop - body.offsetTop, z = a + at.offsetHeight; if (sel === 0 && !o.raw) body.scrollTop = 0; else if (a < body.scrollTop) body.scrollTop = a - 8; else if (z > body.scrollTop + body.clientHeight) body.scrollTop = z - body.clientHeight + 8; }
   }
   function apps() { return RP.Radio ? APPS.slice(0, 5).concat([['radio', 'Radio']], APPS.slice(5)) : APPS; }
-  if (!PAGE.radio) PAGE.radio = function () { var R = RP.Radio, L = (R.list || []).map(function (s) { return { icon: 'music', t: t(s.name), s: t(s.kind || ''), sel: R.on === s.id, fn: function () { R.play(s.id); dirty = true; } }; }); L.push({ icon: 'close', t: t('Off'), sel: !R.on, fn: function () { R.off(); dirty = true; } }); return { title: 'Radio', rows: L }; };
+  if (!PAGE.radio) PAGE.radio = function () {   // the stations of js/radio.js; they play in the car you are in
+    var R = RP.Radio, S = R.STATIONS || {}, v = G.player && G.player.vehicle, can = !!v && !v.ty.water && !v.ty.two, now = R.now && R.now(), L = Object.keys(S).map(function (id) { var on = R.station === id; return { icon: 'music', t: S[id].at + '  ' + S[id].name, s: on && can && now && now.title ? now.title + ' · ' + now.by : t(S[id].what), sel: on, dim: !can, fn: function () { if (can) R.tune(id); dirty = true; } }; });
+    L.push({ icon: 'close', t: t('Radio off'), sel: R.station === 'off', dim: !can, fn: function () { if (can) R.tune('off'); dirty = true; } }); return { title: 'Radio', sub: can ? '' : t('Plays when you are in a car'), rows: L };
+  };
 
   // ------------------------------------------------------------------ keys, wheel, pad, fingers: up down left right, choose, back
   function nav(k) {
