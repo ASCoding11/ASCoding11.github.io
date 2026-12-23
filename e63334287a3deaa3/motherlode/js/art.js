@@ -509,7 +509,8 @@
     rr(c, x, y, w, h, 6); fs(c, '#e8a050', 3.5);
     c.strokeStyle = '#a8602a'; c.lineWidth = 3;
     c.beginPath(); c.moveTo(x + 4, y + h / 2); c.lineTo(x + w - 4, y + h / 2); c.moveTo(x + 6, y + 5); c.lineTo(x + w - 6, y + h - 5); c.stroke();
-    if (full) { rr(c, x + w / 2 - 22, y - 46, 44, 20, 8); fs(c, '#ff4f5e', 3); c.fillStyle = '#fff'; c.font = '700 13px Fredoka,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(A.L('FULL'), x + w / 2, y - 36); }
+    // (the FULL tag goes on the crate's front: above it is the manager's round picture, which would cover it)
+    if (full) { rr(c, x + w / 2 - 23, y + h / 2 - 11, 46, 21, 8); fs(c, '#ff4f5e', 3); c.fillStyle = '#fff'; c.font = '700 13px Fredoka,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(A.L('FULL'), x + w / 2, y + h / 2); }
   };
   A.pile = function (c, x, y, w, fill, ore) {
     var hh = 8 + Math.min(1, fill) * 46;
@@ -626,6 +627,14 @@
   A.plainText = function (c, s, x, y, size, fill, align, weight) {
     c.font = (weight || 700) + ' ' + size + 'px Fredoka,ui-rounded,system-ui,sans-serif';
     c.textAlign = align || 'center'; c.textBaseline = 'middle'; c.fillStyle = fill || INK; c.fillText(s, x, y);
+  };
+  // "HIRE" in the round slot of a manager still to be hired (x, y: the word's centre). A word too long for the circle, like
+  // the Spanish one, gets a white label of its own, so its ends aren't lost on the dark tunnel around it.
+  A.hireWord = function (c, s, x, y) {
+    c.font = '700 11px Fredoka,ui-rounded,system-ui,sans-serif';
+    var w = c.measureText(s).width, big = w > 44;
+    if (big) { rr(c, x - w / 2 - 6, y - 8, w + 12, 17, 7); fs(c, '#fff', 2.5); }
+    A.plainText(c, s, x, y + (big ? 1 : 0), 11, INK);
   };
   A.coin = function (c, x, y, r, spin) {
     var sx = Math.max(0.15, Math.abs(Math.cos(spin || 0)));

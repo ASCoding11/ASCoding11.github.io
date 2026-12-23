@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.152.2', title: 'Quarry worlds always open', kind: 'fix',
+     tags: ['Quarry', 'Archive'], items: [
+      'Starting a world right after opening Quarry no longer gets stuck on "Building terrain".']},
     {date: '2026-12-22', version: '2.152.1', title: 'Slipstream: the skyline shows up', kind: 'fix',
      tags: ['Slipstream'], items: [
       'Twelve circuits, Monaco, Singapore and Baku among them, now have a skyline of buildings beyond the barriers. It was missing before.']},

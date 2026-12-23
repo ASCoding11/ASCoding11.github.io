@@ -91,7 +91,9 @@
     hamlet: { base: 'nightdrop', name: 'The hamlet, night', mood: 'nightmp', mid: [18, -9.5], zone: [[-46, 46, 52, 72], [-46, 46, -72, -52], [-30, 46, 22, 36], [-30, 46, -56, -42]] },
     crossroads: { base: 'crossroads', name: 'The crossroads, day', mood: 'day', mid: [0, 0], zone: [[-46, 46, 52, 72], [-46, 46, -72, -56], [-44, 44, 28, 46], [-44, 44, -50, -30]] }
   };
-  const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'hamlet', other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
+  /* The day map comes first (22 December 2026: easier to see on for a first match); until then an address without ?map= meant the hamlet, and so did
+     a room whose host says no map (Net.join, onNode), which it still does. So links and reopened pages always name their map now. */
+  const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'crossroads', other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
   /* LEAVES BY DAY. The campaign's leaves are painted for the night (the mass inside a crown nearly black, so a tree is a shape against the sky);
      under a day's sky that made every crown a black boulder from below. On the day map they are lighter, and some of the light comes through them,
      and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one). */
@@ -175,14 +177,14 @@
       if (best && best[0] < 600) this.offset = Math.round(best[1]); if (this.refs) this.refs.me.child('t').remove().catch(() => {}); },
     async join(code, pub, res) {
       const room = PREFIX + '-' + code, ref = this.db.ref('rooms/' + room);
-      const snap = await timeout(ref.child('players').once('value'), 10000, BLOCKED); let n = 0, tm = [0, 0], hj = Infinity, hs = 0, hm = '';
+      const snap = await timeout(ref.child('players').once('value'), 10000, BLOCKED); let n = 0, tm = [0, 0], hj = Infinity, hs = 0, hm = '', beside = -1;
       const own = snap.val() && snap.val()[this.uid]; if (own && !res && own.j && this.now() - (+own.ts || 0) < 6000) throw new Error('This browser is already in a room. Use that tab, or close it and try again in a few seconds.');      // (one sign-in for all its tabs: they would share one soldier)
-      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; if ((+v.j || 0) < hj) { hj = +v.j || 0; hs = v.sz | 0; hm = v.mp === undefined ? 'hamlet' : mapOf(v.mp) || '?'; } } });
+      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; if ((+v.j || 0) < hj) { hj = +v.j || 0; hs = v.sz | 0; beside = v.bt && (v.tm === 0 || v.tm === 1) ? v.tm : -1; hm = v.mp === undefined ? 'hamlet' : mapOf(v.mp) || '?'; } } });
       if (n) size = clamp(hs || TV.perTeam, 1, TV.perTeam); if (pub) size = TV.perTeam;      // (an empty room: yours, at the size you last chose)
       if (n && !res && !pub && hm === '?') throw new Error('This match needs the newest version. Reload the page.');
       if (n && !res && !pub && hm !== MAP) { reopen(hm, { c: code }); return false; }      // (his room is on the other map: this page opens again on it, and comes straight in)
       if (n >= size * 2) throw new Error(T('That room is full. Try another code.'));
-      this.alone = !n; this.room = room; this.code = code; this.pub = !!pub; this.gone = false; this.looseT = performance.now() + 10000; round = null; this.others.clear(); this.j = res && res.j ? res.j : Math.round(this.now()); me.tm = res && res.j ? (res.tm ? 1 : 0) : tm[1] < tm[0] ? 1 : 0;
+      this.alone = !n; this.room = room; this.code = code; this.pub = !!pub; this.gone = false; this.looseT = performance.now() + 10000; round = null; this.others.clear(); this.j = res && res.j ? res.j : Math.round(this.now()); me.tm = res && res.j ? (res.tm ? 1 : 0) : !pub && beside >= 0 && tm[beside] < size ? beside : tm[1] < tm[0] ? 1 : 0;      // (against bots a friend starts beside the host, if there is room; without them the sides are evened. Either can switch)
       this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: MAP === 'hamlet' ? ref.child('round') : ref.child('round').child(MAP) };      // (a match on another map stands one step further in: a page opened before there were two maps sees no match there, and waits in the room instead of walking the wrong map)
       await timeout(this.put(), 10000, BLOCKED);
       // (your own entry without its time of joining: the relay has opened the room again, empty, and there is only what you have sent since. Nobody
@@ -569,7 +571,7 @@
   let came = false;
   MP.screen = (name) => { if (name === 'lobby') { if (!came) { came = true; setTimeout(comeBack, 0); } if (MP.state === 'boot') MP.state = 'join'; if (MP.state === 'match' || MP.state === 'over') MP.state = Net.refs ? 'lobby' : 'join'; show('mp-lobby'); lobby(); } else if (name || MP.state !== 'over') show(''); };
   MP.ui = (u) => { UI = u; build(); findSpawns(); };
-  const link = () => location.origin + PATH + (MAP === 'hamlet' ? '' : '?map=' + MAP) + '#' + Net.room;
+  const link = () => location.origin + PATH + '?map=' + MAP + '#' + Net.room;
   function lobby() {
     MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) return;
     const host = Net.hostId(), list = [{ uid: Net.uid, n: me.name, tm: me.tm, j: Net.j, me: true }]; for (const [uid, o] of others) if (Net.here(o)) list.push({ uid: uid, n: o.n, tm: o.tm, j: o.j, in: inMatch(o) && round && round.st === 'play' });
@@ -601,7 +603,7 @@
      same room and side, with its old time of joining, so the host is still the host. `ironveil:mpback` (this tab only) carries that over, for three minutes. */
   let backT = 0;
   function reopen(map, o) { if (MP.leaving) return; MP.leaving = true; err(T('Loading the map...')); note('Loading the map...'); try { sessionStorage.setItem('ironveil:mpback', JSON.stringify(Object.assign({ t: Date.now() }, o))); } catch (e) {}
-    const u = new URL(location.href); if (map === 'hamlet') u.searchParams.delete('map'); else u.searchParams.set('map', map); u.hash = 'mo-' + o.c; location.replace(u.toString()); }
+    const u = new URL(location.href); u.searchParams.set('map', map); u.hash = 'mo-' + o.c; location.replace(u.toString()); }
   function changeMap() { if (!Net.host() || going() || Net.pub || MP.leaving) return; Net.upd({ mp: other }); note('Loading the map...'); setTimeout(() => { if (Net.refs) reopen(other, { c: Net.code, j: Net.j, tm: me.tm }); }, 1000); }      // (a second, so the others have read it before his entry goes)
   function comeBack() { let r = null; try { r = JSON.parse(sessionStorage.getItem('ironveil:mpback')); sessionStorage.removeItem('ironveil:mpback'); } catch (e) {} if (!r || Date.now() - r.t > 180000 || !/^[a-z0-9]{1,8}$/.test(r.c)) return; $('mp-code').value = r.c; backT = performance.now() + 12000;
     ['pointerdown', 'keydown'].forEach((k) => addEventListener(k, () => MO.audio.init(), { once: true, capture: true })); join(false, r); }      // (nobody has clicked on this page yet, so the browser holds the sound back until they do)
