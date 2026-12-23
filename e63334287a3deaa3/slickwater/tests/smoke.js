@@ -1,6 +1,7 @@
 // The quick check (node tests/play.js tests/smoke.js): start, walk, run, aim, shoot, take a car, drive, save, go on
 const S = o => o && o.state ? `${o.state} (${o.pos}) ${o.speed} m/s ${o.weapon} ${o.mag}/${o.reserve} ${o.car || 'on foot'} ${o.kmh} km/h, ${o.calls} calls ${Math.round(o.tris / 1000)}k tris` : JSON.stringify(o);
-let a = await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); return __RP__.sim(30); }), b; log(S(a)); ok('started', a.state && a.hp === 100); await shot('1start');
+let a = await ev(async () => { await __RP__.start('new'); return __RP__.sim(90); }), b; log(S(a)); ok('started' + (a.mission ? ', in ' + a.mission + ' / ' + a.step : ''), a.state && a.hp === 100); await shot('1start');
+a = await ev(async () => { if (RP.Run.cur) RP.Run.quit(); await __RP__.go(2686, 5354, 0); return __RP__.sim(30); });
 const to = (o, d) => Math.hypot(o.pos[0] - d.pos[0], o.pos[2] - d.pos[2]);
 b = await ev(() => { __RP__.move(0, 1); return __RP__.sim(120); }); log(S(b)); ok('walks', to(a, b) > 3);
 a = await ev(() => { __RP__.press('sprint', true); const s = __RP__.sim(150); __RP__.press('sprint', false); __RP__.move(0, 0); __RP__.sim(30); return s; }); log(S(a)); ok('runs', to(a, b) > 8); await shot('2run');
