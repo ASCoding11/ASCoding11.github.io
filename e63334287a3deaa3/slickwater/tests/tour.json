@@ -790,5 +790,49 @@
 -125,
 34
 ]
+},
+{
+"area": "villages",
+"name": "Mulberry Street, the lights",
+"at": [
+1201,
+1.7,
+4185,
+-10,
+10
+]
+},
+{
+"area": "villages",
+"name": "Sixth Avenue, the cinema",
+"at": [
+285,
+1.7,
+3265,
+-65,
+12
+]
+},
+{
+"area": "villages",
+"name": "Washington Mews",
+"at": [
+738,
+1.7,
+2985,
+-90,
+5
+]
+},
+{
+"area": "villages",
+"name": "Sullivan Street, St Anthony's",
+"at": [
+448,
+1.7,
+3622,
+95,
+20
+]
 }
 ]
