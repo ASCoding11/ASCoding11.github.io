@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '3', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '1';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '4', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '1';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -294,9 +294,10 @@
           '#ifdef CURL',
           '  { vec2 c0 = floor(q / 0.0042), o = h3(c0 + 91.0).xy; float a = f * 7.0 + o.x * 6.28; q += vec2(cos(a), sin(a)) * 0.0011 * smoothstep(0.0, 0.3, f); furD = vec2(-sin(a), cos(a)); run = furD * 0.0016; }',
           '#endif',
-          '  float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float inside = 1.02 * smoothstep(-0.0035, 0.0085, (vMat.y - 0.5) * 0.04 + (h3(floor(q / 0.005) + 31.0).x - 0.5) * 0.004); if (inside <= 0.0) discard;',
+          '  float solid = smoothstep(0.0007, 0.0022, px); /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), (vMat.y - 0.5) * 0.04 + (h3(floor(q / 0.005) + 31.0).x - 0.5) * 0.004); if (inside <= 0.0) discard;',
           '  for (int i = -3; i <= 3; i++) for (int j = 0; j < 2; j++) { vec2 id = floor(p - furD * float(i) * 0.333 * (S + 0.3) + sd * (float(j) - 0.5) * 0.6); vec3 r = h3(id + 200.0); vec2 d = p - id - 0.2 - 0.6 * r.xy;',
-          '    float len = (LEN0 + (1.05 - LEN0) * fract(r.z * 7.31)) * (1.0 - LOCKS * h3(floor(id * cell / 0.0065 + r.xy * 0.5) + 77.0).x), th = 0.42 * (1.0 - 0.65 * pow(f / len, 2.0)); if (r.z < inside && f <= len && abs(dot(d, furD)) < S + 0.45 && abs(dot(d, sd)) < th && len > best) { best = len; furR = fract(r.z * 31.7); } }',
+          '    float len = (mix(LEN0, 0.92, solid * 0.75) + (1.05 - mix(LEN0, 0.92, solid * 0.75)) * fract(r.z * 7.31)) * (1.0 - LOCKS * (1.0 - 0.6 * solid) * h3(floor(id * cell / 0.0065 + r.xy * 0.5) + 77.0).x), th = 0.42 * (1.0 - 0.65 * pow(f / len, 2.0)) + solid * 0.6; if (r.z < inside && f <= len && abs(dot(d, furD)) < S + 0.45 && abs(dot(d, sd)) < th && len > best) { best = len; furR = fract(r.z * 31.7); } }',
+          '  furR = mix(furR, 0.5, 0.7 * solid);',
           '  if (best < 0.0) discard;',
           '  float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix((0.30 + 0.75 * f) * (0.70 + 0.75 * furR), (0.46 + 0.34 * f) * (0.72 + 0.50 * furR), pale); hairC = diffuseColor.rgb; }'].join('\n'))
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
