@@ -18,7 +18,7 @@ from fixes import FORMS, MATS
 P = sys.argv[1:5]; V = '-v' in sys.argv; F = fronts.Fronts(P[3]); ML = {m: fronts.lab(seen.MAT[m]) for m in seen.NAMES if m not in seen.GLASS}; MASON = re.compile('red|brick|brown|tan$|buff|cream$|ochre|salmon|maroon|stone$|lime|marble|granite|travertine|precast|terra|stucco|concrete')
 def near(h): c = fronts.lab(h); return min(ML, key=lambda m: np.linalg.norm(c - ML[m]) + (0 if MASON.search(m) else 3))
 if P[0] != '-':
-    A = pickle.load(open(P[0], 'rb')); L0, L = (pickle.load(open(f, 'rb')) for f in P[1:3]); T = cKDTree([(o['cx'], o['cz']) for o in A]); fix = [q for f in sorted(glob.glob(HERE + '/fixes/*.json')) for q in json.load(open(f)) if 'at' in q and not q.get('tiers') and ('mat' in q or 'form' in q)]
+    A = pickle.load(open(P[0], 'rb')); L0, L = (pickle.load(open(f, 'rb')) for f in P[1:3]); T = cKDTree([(o['cx'], o['cz']) for o in A]); BB = np.array([o['poly'].bounds for o in A]); fix = [q for f in sorted(glob.glob(HERE + '/fixes/*.json')) for q in json.load(open(f)) if 'at' in q and not q.get('tiers') and ('mat' in q or 'form' in q)]
     X = cKDTree([q['at'] for q in fix]); new = cKDTree([q['at'] for f in glob.glob(HERE + '/fixes/*.json') for q in json.load(open(f)) if q.get('tiers')])
 else: old = tile.over()
 used = set(); one = b''; two = b''; n = m = k1 = k2 = far = 0
@@ -38,20 +38,24 @@ for tx, tz in sorted(tuple(map(int, os.path.basename(f)[:-4].split('_'))) for f 
     for b in range(len(t['bI'])):
         nw = int(t['bC'][b][0]); W, Y, wF = t['wX'][at:at + nw] / 64. + np.r_[o, o], t['wY'][at:at + nw] / 64., t['wF'][at:at + nw].ravel(); at += nw
         nr = int(t['bC'][b][1]); c = t['bX'][b] / 64. + o
+        nv = int(t['rC'][r0:r0 + nr, 0].sum()); X_ = np.concatenate([t['rX'][v0:v0 + nv].reshape(-1, 2) / 64. + o, W[:, :2], W[:, 2:]])
         if any(np.hypot(*(np.array(BIG[i][:2]) - c)) < BIG[i][2] for i in BT.query_ball_point(c, 60)): tops += roofs(t, b, r0, v0, i0, o)
         v0 += int(t['rC'][r0:r0 + nr, 0].sum()); i0 += int(t['rC'][r0:r0 + nr, 1].sum()); r0 += nr; was = tuple(int(v) for v in t['bI'][b][[1, 0, 3]]); t2, f2, g2 = tint, form, fl = was
         if P[0] == '-': t2, f2, g2 = old.get((tx, tz), {}).get(b, was)
         else:
-            d, i = T.query(c); any_ = X.query_ball_point(c, .15)
+            any_ = X.query_ball_point(c, .15); q = np.array(T.query_ball_point(c, 80)); sure = 0       # (whose outline is it? the point a building goes by can lie well away from its middle)
+            if len(q) and len(X_):
+                (x0, z0), (x1, z1) = X_.min(0), X_.max(0); w = BB[q]; both = np.clip(np.minimum(w[:, 2], x1) - np.maximum(w[:, 0], x0), 0, None) * np.clip(np.minimum(w[:, 3], z1) - np.maximum(w[:, 1], z0), 0, None)
+                same = both / ((w[:, 2] - w[:, 0]) * (w[:, 3] - w[:, 1]) + (x1 - x0) * (z1 - z0) - both + 1e-6); i = q[same.argmax()]; sure = same.max()
             for w in any_:
                 used.add(w); q = fix[w]
                 if 'mat' in q: t2 = MATS.index(q['mat']) + 8
                 if 'form' in q: f2 = FORMS.index(q['form'])
                 g2 = g2 & ~15 | q.get('trim', g2) & 3 | (q.get('dark', g2 >> 2) & 3) << 2
-            if not any_ and new.query(c)[0] > .15 and d < 6 and abs(A[i]['hm'] - t['bH'][b][0] / 64.) < 12 and A[i]['id'] in L:
+            if not any_ and new.query(c)[0] > .15 and (sure > .85 or sure > .5 and abs(A[i]['hm'] - t['bH'][b][0] / 64.) < 12) and A[i]['id'] in L:
                 l = L[A[i]['id']]
-                if tint - 8 == L0[A[i]['id']]['mat'] and l['mat'] != tint - 8:        # (the building of this record, and something new)
-                    t2 = l['mat'] + 8; f2 = l['form'] if form in (1, 5, 22) else form; g2 = g2 & ~15 | l['trim'] & 3 | (l['dark'] & 3) << 2
+                if tint - 8 == L0[A[i]['id']]['mat'] and (l['mat'] != tint - 8 or form == 14 and l['form'] != 14):        # (the building of this record, and something new)
+                    t2 = l['mat'] + 8; f2 = l['form'] if form in (1, 5, 14, 22) else form; g2 = g2 & ~15 | l['trim'] & 3 | (l['dark'] & 3) << 2
         if (t2, f2, g2) != was:
             if V: print('%.0f,%.0f' % tuple(c), 'h %.0f' % (t['bH'][b][0] / 64.), 'form', FORMS[form], FORMS[f2], 'mat', MATS[tint - 8] if tint > 7 else tint, MATS[t2 - 8], 'flags', fl, g2)
             e1 += struct.pack('<HBBB', b, t2, f2, g2); n += 1

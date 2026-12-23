@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '3', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '1';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '4', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '1';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -139,6 +139,36 @@
     return ASKED[n] || (ASKED[n] = C.load().then(function () { return TEMPLATES[n] || bring(n); }).then(function () { ASKED[n] = null; return n; }, function (e) { ASKED[n] = null; throw e; }));     // (at once, beside whatever else is on its way)
   };
   C.need = function () { var L = []; [].concat.apply([], arguments).forEach(function (k) { L = L.concat(KINDS[k] && k !== 'guest' && k !== 'party' && k !== 'waiter' ? KINDS[k] : BODIES[k] ? [k] : []); }); return Promise.all(L.map(C.fetch)); };
+  // The shapes of a face (a blink, a smile: 19 of them) come with a number for every vertex, though a blink moves only the lids: two thirds of all the memory
+  // the people took. Kept here is only what moves, as finely as it is in the file (16384ths of a metre). three.js reads it when a face is first drawn and
+  // makes a picture for the card from it, four bytes a number, and would keep a copy of that too: halfway() gives the card two bytes and keeps nothing.
+  var SHAPES = {};
+  function sparse(g) {
+    var P = g.morphAttributes.position, Q = g.morphAttributes.normal, N = g.attributes.position.count, most = 0;
+    function read(at, a, n, k) { var i = 0; return { itemSize: 3, normalized: false, isBufferAttribute: true, name: at.name, count: n ? a.ix[n - 1] + 1 : 0, sparse: a,
+      seek: function (v) { var ix = a.ix; if (i >= n || ix[i] > v) i = 0; if (ix[i] < v && ix[i + 1] < v) { var lo = i, hi = n; while (lo < hi) { var m = lo + hi >> 1; if (ix[m] < v) lo = m + 1; else hi = m; } i = lo; } else if (ix[i] < v) i++; return i < n && ix[i] === v ? i * 3 : -1; },
+      getX: function (v) { var j = this.seek(v); return j < 0 ? 0 : k[j] * this.unit; }, getY: function (v) { var j = this.seek(v); return j < 0 ? 0 : k[j + 1] * this.unit; }, getZ: function (v) { var j = this.seek(v); return j < 0 ? 0 : k[j + 2] * this.unit; }, getW: function () { return 0; } }; }
+    var A = [], B = [];
+    P.forEach(function (p, s) {
+      var q = Q && Q[s], list = [], i, c; for (i = 0; i < N; i++) if (Math.abs(p.getX(i)) + Math.abs(p.getY(i)) + Math.abs(p.getZ(i)) > 1e-5 || q && Math.abs(q.getX(i)) + Math.abs(q.getY(i)) + Math.abs(q.getZ(i)) > 0.012) list.push(i);
+      var n = list.length, a = { ix: new Uint16Array(list), p: new Int16Array(n * 3), n: new Int8Array(n * 3) }; most += n;
+      for (i = 0; i < n; i++) { var v = list[i], u = [p.getX(v), p.getY(v), p.getZ(v)], w = q ? [q.getX(v), q.getY(v), q.getZ(v)] : [0, 0, 0]; for (c = 0; c < 3; c++) { a.p[i * 3 + c] = Math.round(u[c] * 16384); a.n[i * 3 + c] = Math.round(w[c] * 127); } }
+      var x = read(p, a, n, a.p); x.unit = 1 / 16384; A.push(x); if (q) { x = read(q, a, n, a.n); x.unit = 1 / 127; B.push(x); }
+    });
+    g.morphAttributes.position = A; if (Q) g.morphAttributes.normal = B; var most3 = RP.R.renderer.capabilities.maxTextureSize, w = N * (Q ? 2 : 1), h = 1; if (w > most3) { h = Math.ceil(w / most3); w = most3; }
+    SHAPES[w + ' ' + h + ' ' + A.length] = 1; halfway();
+  }
+  function halfway() {
+    var D = T.DataArrayTexture.prototype; if (halfway.on || !T.DataUtils) return; halfway.on = true; var old = Object.getOwnPropertyDescriptor(T.Texture.prototype, 'needsUpdate');
+    Object.defineProperty(D, 'needsUpdate', { configurable: true, set: function (v) {
+      var im = this.image, t = this; if (v && im && im.data instanceof Float32Array && this.type === T.FloatType && SHAPES[im.width + ' ' + im.height + ' ' + im.depth]) {
+        var full = im.data, half = null; t.type = T.HalfFloatType;
+        t.image = { width: im.width, height: im.height, depth: im.depth, get data() { if (!half && full) { half = new Uint16Array(full.length); for (var i = 0; i < full.length; i++) if (full[i]) half[i] = T.DataUtils.toHalfFloat(full[i]); full = null; } return half || new Uint16Array(this.width * this.height * this.depth * 4); } };     // (asked again only if the card lost everything: then a face stays still)
+        t.onUpdate = function () { t.onUpdate = null; half = full = null; };
+      }
+      old.set.call(this, v);
+    } });
+  }
   C.has = function (kind) { return (KINDS[kind] || [kind]).every(function (n) { return !!TEMPLATES[n]; }); };
   function lateOnes() {
     var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late && n !== C.first(); }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x, P = [];
@@ -162,11 +192,12 @@
       if (!o.isMesh) return;
       var hair = /^Hair/.test(o.name), L = /^LOD(\d)/.exec(o.name);
       o.castShadow = !hair; o.receiveShadow = true;
-      o.userData.lods = o.name === 'Hair1' ? [0, 1, 1] : hair ? (BODIES[name].own ? [1, 0, 0] : [1, 1, 0]) : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
+      o.userData.lods = /^HairT?1$/.test(o.name) ? [0, 1, 1] : hair ? (BODIES[name].own ? [1, 0, 0] : [1, 1, 0]) : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
       // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: a roll
       // then showed a bald head. One sphere that holds any pose does for every mesh.
       o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone();
-      if (o.name === 'Face') o.material = o.material.clone(); if (hair && BODIES[name].own) { o.material = strandsOf(o.userData.hair || rootHair(root)); return; }
+      if (o.geometry.morphAttributes.position) sparse(o.geometry);
+      if (o.name === 'Face') o.material = o.material.clone(); if (hair && BODIES[name].own) { o.material = strandsOf(o.userData.hair || rootHair(root), /^HairT/.test(o.name) ? null : rootHair(root, 'fur')); return; }
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
       if (low) { m.normalMap = null; if (!m.map.userData.packed && jobs.indexOf(m.map) < 0) jobs.push(m.map); }
       m.map.anisotropy = low ? 2 : 6; if (m.normalMap) m.normalScale.set(1, 1);
@@ -214,7 +245,8 @@
     ' { float nl = dot(geometryNormal, directLight.direction); irradiance = clamp((nl + 0.35) / 1.35, 0.0, 1.0) * directLight.color; vec3 hv = normalize(directLight.direction + geometryViewDir);',
     '  vec3 t1 = normalize(hairT + geometryNormal * 0.10), t2 = normalize(hairT - geometryNormal * 0.16); float a = dot(t1, hv), b = dot(t2, hv), s1 = pow(sqrt(max(0.0, 1.0 - a * a)), 130.0), s2 = pow(sqrt(max(0.0, 1.0 - b * b)), 26.0);',
     '  float lit = smoothstep(-0.05, 0.5, nl) * vMat.x * vMat.x; reflectedLight.directSpecular += directLight.color * lit * (s1 * 0.030 * vec3(1.0) + s2 * 0.34 * (hairC + 0.010)); }',
-    '#endif'].join('\n'));
+    '#endif'].join('\n')).split('directLight.color').join('lampC').replace('vec3 irradiance = dotNL * lampC;', 'float lampL = dot(directLight.color, vec3(0.3, 0.55, 0.15)), lampS = 1.0 - min(directLight.color.b, directLight.color.r) / max(max(directLight.color.r, directLight.color.b), 1e-4); vec3 lampC = mix(directLight.color, vec3(lampL * 1.04, lampL, lampL * 0.94), 0.62 * smoothstep(0.30, 0.62, lampS)); vec3 irradiance = dotNL * lampC;');
+  // (a street lamp's light is so yellow that skin in it is orange on a screen; an eye that stands in that street gets used to it, so people are lit by a paler one)
   var PORE = null;
   function pores() {                                                     // a small tile of skin close up: pores and fine creases, as a normal map
     if (PORE) return PORE; var N = 128, h = new Float32Array(N * N), d = new Uint8Array(N * N * 4), i, x, y, r = M.rng ? M.rng(7) : Math.random;
@@ -246,8 +278,35 @@
   // the hair (0 dark to 1 on top), a number of the card's own, and how far along it. The light on hair is a band across the strands,
   // not a spot: one band the light's colour, one deeper in the hair's own.
   var STRANDS = null, STRANDM = {};
-  function rootHair(root) { var c = null; root.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') c = o.userData.hair; }); return c || '#241a14'; }
-  function strandsOf(hex) {
+  function rootHair(root, what) { var c = null; root.traverse(function (o) { if (o.userData && typeof o.userData[what || 'hair'] === 'string') c = o.userData[what || 'hair']; }); return c || (what ? null : '#241a14'); }
+  // Short hair is fur (groom.py, fur): the scalp a dozen times, each layer a little further out. A pixel asks which hairs grow about here (one in every cell of a
+  // net 0.8 mm wide, somewhere in it, as long and as light as chance has it), whether they reach this layer, and whether it is on one. From further off the
+  // cells are 1.6 mm, then 3.2: a hair is never thinner than a pixel or two, so it neither shimmers nor runs together with the next.
+  function furOf(hex, curl) {
+    var k = hex + curl; if (STRANDM[k]) return STRANDM[k]; var m = new T.MeshStandardMaterial({ color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.5, roughness: 0.7, metalness: 0 }); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1; m.defines.USE_UV = 1; m.defines.LEN0 = curl === 'curl' ? 0.78 : 0.5; m.defines.LOCKS = curl === 'curl' ? '0.34' : '0.20'; if (curl === 'curl') m.defines.CURL = 1;     // (locks: some stand out further than the next, or it is a helmet)
+   
+    m.onBeforeCompile = function (sh) {
+      sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
+      sh.fragmentShader = 'varying vec4 vMat; vec3 hairT; vec3 hairC; vec2 furD; float furR;\nvec3 h3(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yxz + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }\n' + sh.fragmentShader
+        .replace('#include <lights_physical_pars_fragment>', OWNLIT)
+        .replace('#include <map_fragment>', [
+          '{ vec2 q = (vUv - 0.5) * 0.6, run = (vMat.zw - 0.5) * 0.016; float f = vMat.x, px = max(length(dFdx(q)), length(dFdy(q))); furD = normalize(run + vec2(1e-6));',
+          '#ifdef CURL',
+          '  { vec2 c0 = floor(q / 0.0042), o = h3(c0 + 91.0).xy; float a = f * 7.0 + o.x * 6.28; q += vec2(cos(a), sin(a)) * 0.0011 * smoothstep(0.0, 0.3, f); furD = vec2(-sin(a), cos(a)); run = furD * 0.0016; }',
+          '#endif',
+          '  float solid = smoothstep(0.0007, 0.0022, px); /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), (vMat.y - 0.5) * 0.04 + (h3(floor(q / 0.005) + 31.0).x - 0.5) * 0.004); if (inside <= 0.0) discard;',
+          '  for (int i = -3; i <= 3; i++) for (int j = 0; j < 2; j++) { vec2 id = floor(p - furD * float(i) * 0.333 * (S + 0.3) + sd * (float(j) - 0.5) * 0.6); vec3 r = h3(id + 200.0); vec2 d = p - id - 0.2 - 0.6 * r.xy;',
+          '    float len = (mix(LEN0, 0.92, solid * 0.75) + (1.05 - mix(LEN0, 0.92, solid * 0.75)) * fract(r.z * 7.31)) * (1.0 - LOCKS * (1.0 - 0.6 * solid) * h3(floor(id * cell / 0.0065 + r.xy * 0.5) + 77.0).x), th = 0.42 * (1.0 - 0.65 * pow(f / len, 2.0)) + solid * 0.6; if (r.z < inside && f <= len && abs(dot(d, furD)) < S + 0.45 && abs(dot(d, sd)) < th && len > best) { best = len; furR = fract(r.z * 31.7); } }',
+          '  furR = mix(furR, 0.5, 0.7 * solid);',
+          '  if (best < 0.0) discard;',
+          '  float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix((0.30 + 0.75 * f) * (0.70 + 0.75 * furR), (0.46 + 0.34 * f) * (0.72 + 0.50 * furR), pale); hairC = diffuseColor.rgb; }'].join('\n'))
+        .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
+    };
+    m.customProgramCacheKey = function () { return 'gb-fur' + curl; }; return (STRANDM[k] = m);
+  }
+  function strandsOf(hex, fur) {
+    if (fur) return furOf(hex, fur);
     if (STRANDM[hex]) return STRANDM[hex];
     if (!STRANDS) { STRANDS = new T.TextureLoader().load(OWN + 'strands.webp?v=' + VERSION); STRANDS.flipY = false; STRANDS.anisotropy = 4; STRANDS.wrapS = STRANDS.wrapT = T.ClampToEdgeWrapping; }
     var m = new T.MeshStandardMaterial({ map: STRANDS, color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.42, roughness: 0.62, metalness: 0 }); m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1;
@@ -257,13 +316,14 @@
       sh.fragmentShader = 'varying vec4 vMat; vec3 hairT; vec3 hairC;\n' + sh.fragmentShader
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
         // (small copies of the picture lose the thin strands: they are given back some of their width with distance)
-        .replace('#include <map_fragment>', 'vec4 hs = texture2D(map, vMapUv); vec2 hd = fwidth(vMapUv) * vec2(1024.0, 512.0); float hl = clamp(0.5 * log2(max(dot(hd, hd) * 0.5, 1.0)), 0.0, 5.0); hs.a *= 1.0 + hl * 0.32; float hk = hs.r * 1.25 + 0.25; float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix(hk * (0.42 + 0.68 * vMat.x) * (0.9 + 0.35 * vMat.z), 0.34 + 0.34 * hs.r + 0.16 * vMat.x, pale) * (0.94 + 0.12 * vMat.y); diffuseColor.a = hs.a;'
+        .replace('#include <map_fragment>', 'vec4 hs = texture2D(map, vMapUv); vec2 hd = fwidth(vMapUv) * vec2(1024.0, 512.0); float hl = clamp(0.5 * log2(max(dot(hd, hd) * 0.5, 1.0)), 0.0, 5.0); hs.a *= 1.0 + hl * 0.32; float hk = hs.r * 1.25 + 0.25; float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix(hk * (0.60 + 0.46 * vMat.x) * (0.9 + 0.35 * vMat.z), 0.34 + 0.34 * hs.r + 0.16 * vMat.x, pale) * (0.94 + 0.12 * vMat.y); diffuseColor.a = hs.a;'
           // a tuft of short hair is a few pixels wide: its strands run together into one leaf. So it is parted into streaks two or three pixels wide, each as long and as light as chance has it
           + ' { float cu = vMapUv.x * 16.0, pw = 1.0 / max(length(vec2(dFdx(cu), dFdy(cu))), 1e-4), ns = exp2(clamp(floor(log2(pw * 0.42)), 0.0, 4.0)), id = floor(fract(cu) * ns) + floor(vMat.y * 977.0) * 17.0; vec2 rn = fract(sin(vec2(id, id + 41.3) * 12.9898) * 43758.5453);'
-          + ' float few = smoothstep(1.0, 3.0, ns); diffuseColor.a *= 1.0 - few * smoothstep(-0.06, 0.06, vMat.z - (0.38 + 0.66 * rn.x)); diffuseColor.rgb *= 1.0 + few * (rn.y - 0.5) * mix(0.75, 0.36, pale); } hairC = diffuseColor.rgb;')
-        .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = dFdx(vViewPosition), py = dFdy(vViewPosition); vec3 t = px * dFdy(vMapUv.x) - py * dFdx(vMapUv.x); hairT = normalize(t + vec3(1e-7)); hairT = normalize(hairT + normal * ((vMat.y - 0.5) * 0.12 + (hs.r - 0.5) * 0.35)); }')
+          + ' float few = smoothstep(1.0, 3.0, ns); diffuseColor.a *= 1.0 - few * (1.0 - smoothstep(-0.02, 0.02, vMat.z - 0.16 * fract(rn.x * 5.3 + rn.y))); diffuseColor.a *= 1.0 - few * smoothstep(-0.06, 0.06, vMat.z - (0.38 + 0.66 * rn.x)); diffuseColor.rgb *= 1.0 + few * (rn.y - 0.5) * mix(0.75, 0.36, pale); } hairC = diffuseColor.rgb;')
+        .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = dFdx(vViewPosition), py = dFdy(vViewPosition); vec3 t = px * dFdy(vMapUv.x) - py * dFdx(vMapUv.x); hairT = normalize(t + vec3(1e-9)); vec3 dn = (viewMatrix * vec4(0.0, -1.0, 0.0, 0.0)).xyz; dn -= normal * dot(dn, normal); float dl = length(dn); dn /= max(dl, 1e-4); hairT = normalize(hairT * (dot(hairT, dn) < 0.0 ? -1.0 : 1.0) * 0.45 + dn * smoothstep(0.1, 0.5, dl)); hairT = normalize(hairT + normal * ((vMat.y - 0.5) * 0.08 + (hs.r - 0.5) * 0.35)); }')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.12; material.specularF90 = 0.06;');
     };
+    // (each flat piece of a card would catch the light as a block of its own: loose hair runs downhill over the head, and that is one smooth direction for all of them)
     m.customProgramCacheKey = function () { return 'gb-strands'; };
     return (STRANDM[hex] = m);
   }

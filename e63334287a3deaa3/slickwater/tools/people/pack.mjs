@@ -57,7 +57,7 @@ for (const m of man.meshes) {
 const ibm = new Float32Array(67 * 16); man.joints.forEach((j, i) => ibm.set(j.ibm, i * 16)); const bv0 = push(ibm); views.push({ buffer: 0, byteOffset: bv0, byteLength: ibm.byteLength }); acc.push({ bufferView: views.length - 1, componentType: 5126, count: 67, type: 'MAT4' }); const ibmA = acc.length - 1;
 const images = ['color', 'normal'].map(f => { const b = fs.readFileSync(`${dir}/${f}.webp`); const o = push(b); views.push({ buffer: 0, byteOffset: o, byteLength: b.length }); return { bufferView: views.length - 1, mimeType: 'image/webp', name: f }; });
 man.joints.forEach((j, i) => { const n = { name: j.name, translation: j.t, rotation: j.q }; const c = man.joints.map((k, q) => k.parent === i ? q : -1).filter(q => q >= 0); if (c.length) n.children = c; nodes.push(n); });
-const top = [0]; meshes.forEach((m, i) => { nodes.push({ name: m.name, mesh: i, skin: 0 }); top.push(nodes.length - 1); }); nodes.push({ name: 'Armature', children: top, extras: { h: man.height, eyes: man.eyes, hair: man.hairU || undefined } });
+const top = [0]; meshes.forEach((m, i) => { nodes.push({ name: m.name, mesh: i, skin: 0 }); top.push(nodes.length - 1); }); nodes.push({ name: 'Armature', children: top, extras: { h: man.height, eyes: man.eyes, hair: man.hairU || undefined, fur: man.fur || undefined } });
 while (len % 4) { chunks.push(Buffer.alloc(1)); len++; }
 const hair = false;
 const js = { asset: { version: '2.0', generator: 'Grand Burglary tools/people', copyright: 'Body (c) 2020 Microsoft, MIT License; head: MakeHuman, CC0; face: Synthetic Identity Faces, CC BY 4.0' }, scene: 0, scenes: [{ nodes: [nodes.length - 1] }], nodes, meshes,
