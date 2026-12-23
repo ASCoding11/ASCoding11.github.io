@@ -1,0 +1,279 @@
+/*
+ * Effects (TW.FX). Built so a big fight costs the processor almost nothing:
+ *
+ *   particles   one instanced draw. A particle is written once when it is born (24 numbers) and its whole flight, growth, fade
+ *               and colour are worked out by the graphics chip from its age. Fire cools into smoke in the same particle
+ *   ribbons     one draw: lightning, engine and missile trails, tracers, the Big Light. Strips of points turned to face the eye
+ *   cones       one draw: light you can see in the air (lamps on heads, the lighthouse, searchlights)
+ *   marks       one draw: scorches and soft shadows on the ground     rain   one draw, wrapped round the camera
+ *   lights      a fixed few point lights, given to whatever matters most near the camera
+ *
+ * All of it blends "premultiplied" (light added, smoke laid over), so one draw can hold both. Colours are linear and may be
+ * far over 1: that is what the bloom picks up. Time is the game's own, so slow motion slows the sparks as well.
+ */
+(function () {
+  'use strict';
+  var T = THREE, M = TW.M, R = TW.R, F = TW.FX = { on: false }, rnd = M.rnd;
+  var V = function (x, y, z) { return new T.Vector3(x || 0, y || 0, z || 0); };
+
+  // tiles of the sheet (tools/fx/atlas.py)
+  var GLOW = 0, FLASH = 1, SMOKE = 2, CHIP = 4, RING = 5, SHOCK = 6, SPLASH = 7, BILLOW = 8, STREAK = 10, ARC = 11, SCORCH = 12, FOAM = 13, RIPPLE = 14, EMBER = 15;
+  // how it lies: 0 faces the eye, 1 stretched along its flight, 2 flat on the ground, 3 facing along its velocity (which then does not move it)
+  // what it is: 0 light, 1 lit smoke or dust or spray, 2 fire that cools to smoke, 3 solid chip
+  F.TILE = { GLOW: GLOW, FLASH: FLASH, SMOKE: SMOKE, CHIP: CHIP, RING: RING, SHOCK: SHOCK, SPLASH: SPLASH, BILLOW: BILLOW, STREAK: STREAK, ARC: ARC, SCORCH: SCORCH, FOAM: FOAM, RIPPLE: RIPPLE, EMBER: EMBER };
+
+  var HAZE = ['uniform vec3 uSkyFog[5]; uniform float uFogD;', 'float hazeF(vec3 d){ float fy = d.y * uSkyFog[4].y; float k = abs(fy) > 0.002 ? (1.0 - exp(-fy)) / fy : 1.0; return 1.0 - exp(-uFogD * length(d) * min(1.6, exp((uSkyFog[4].z - cameraPosition.y) * uSkyFog[4].y)) * k); }',
+    'vec3 hazeC(vec3 dv){ vec3 d = normalize(dv); vec3 c = mix(uSkyFog[0], uSkyFog[1], pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0)); return c + uSkyFog[2] * (pow(max(dot(d, uSkyFog[3]), 0.0), 6.0) * 0.28) + vec3(0.55, 0.62, 0.8) * uSkyFog[4].x; }'].join('\n');
+  F.HAZE = HAZE;
+  var OUT = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
+  function uni(o) { return Object.assign({ uSkyFog: R.fogU, uFogD: F.fogD, tNoise: { value: R.noise } }, o); }
+  function blend(m) { m.transparent = true; m.depthWrite = false; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendEquation = T.AddEquation; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; m.premultipliedAlpha = true; return m; }
+
+  // ================================================================== particles
+  var PN, PD, PB, pI = 0, pLo, pHi, pWrap, PM, time = 0, S = 24;
+  function buildParticles() {
+    PN = Math.round(7000 * R.q.fx); PD = new Float32Array(PN * S); for (var i = 0; i < PN; i++) PD[i * S + 3] = -99;
+    var g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+    PB = new T.InstancedInterleavedBuffer(PD, S); PB.setUsage(T.DynamicDrawUsage);
+    for (i = 0; i < 6; i++) g.setAttribute('a' + i, new T.InterleavedBufferAttribute(PB, 4, i * 4)); g.instanceCount = PN;
+    var m = blend(new T.ShaderMaterial({ uniforms: uni({ tMap: { value: F.sheet }, uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() }, uSunV: { value: V(0, 1, 0) }, uWind: { value: V() } }),
+      vertexShader: ['attribute vec4 a0; attribute vec4 a1; attribute vec4 a2; attribute vec4 a3; attribute vec4 a4; attribute vec4 a5;', 'uniform float uT; uniform vec3 uWind; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR;',
+        'void main(){ float t = uT - a0.w, u = t / a1.w; if (t < 0.0 || u >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }',
+        ' float tile = mod(a4.w, 16.0), mode = mod(floor(a4.w / 16.0), 4.0), look = floor(a4.w / 64.0);',
+        ' float k = max(a4.x, 0.05), e = exp(-k * t); vec3 g = vec3(0.0, -a4.y, 0.0) + uWind * k * a5.z; vec3 v0 = mode > 2.5 ? vec3(0.0) : a1.xyz; vec3 p = a0.xyz + g * t / k + (v0 - g / k) * (1.0 - e) / k; vec3 v = g / k + (v0 - g / k) * e;',
+        ' if (a5.y > -900.0 && p.y < a5.y) { p.y = a5.y + abs(p.y - a5.y) * 0.18 * (1.0 - u); }',
+        ' float s = mix(a3.x, a3.y, look > 0.5 ? u * (2.0 - u) : u); vec4 mv; vec2 q = position.xy; float ro = a3.z + a3.w * t; float c = cos(ro), sn = sin(ro);',
+        ' if (mode < 0.5) { mv = viewMatrix * vec4(p, 1.0); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv.xy += r * s; }',
+        ' else if (mode < 1.5) { mv = viewMatrix * vec4(p, 1.0); vec4 tl = viewMatrix * vec4(p - v * a4.z, 1.0); vec2 d = mv.xy - tl.xy; float L = length(d); vec2 dn = L > 1e-4 ? d / L : vec2(0.0, 1.0); vec2 n = vec2(-dn.y, dn.x); vec4 a = mix(tl, mv, q.y + 0.5); a.xy += n * q.x * s + dn * q.y * s; mv = a; c = 1.0; sn = 0.0; }',
+        ' else if (mode < 2.5) { vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + vec3(r.x, 0.0, r.y) * s, 1.0); }',
+        ' else { vec3 n = normalize(a1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + (b * r.x + w * r.y) * s, 1.0); }',
+        ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z);',
+        ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * pow(1.0 - u, look > 0.5 ? 1.15 : 1.5); vC = vec4(a2.rgb, al * mix(1.0, nearK, step(0.5, look))); vK = vec4(look, u, a5.w, 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
+      fragmentShader: ['uniform sampler2D tMap; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR;', HAZE,
+        'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; float d = tx.r * vC.a; if (d < 0.004) discard; float f = hazeF(vD); vec3 rgb; float a;',
+        ' if (vK.x < 0.5) { rgb = vC.rgb * d * (1.0 - f); a = 0.0; }',
+        ' else { vec2 n2 = tx.gb * 2.0 - 1.0; n2 = vec2(vR.x * n2.x - vR.y * n2.y, vR.y * n2.x + vR.x * n2.y); float nz = sqrt(max(0.0, 1.0 - dot(n2, n2))); float li = clamp(dot(vec3(n2, nz), uSunV) * 0.6 + 0.4, 0.0, 1.0);',
+        '  if (vK.x < 1.5) { rgb = vC.rgb * (uAmb + uSun * li); a = d; }',
+        // fire: hot where it is thick and young, then red, then only its smoke
+        '  else if (vK.x < 2.5) { float h = clamp(tx.r * 1.25 * (1.0 - vK.y * vK.z) - vK.y * 0.35 + (n2.y * 0.12), 0.0, 1.0); vec3 fire = vec3(7.0, 2.1, 0.42) * h * h + vec3(5.0, 4.2, 2.6) * h * h * h * h; float sm = 1.0 - smoothstep(0.02, 0.5, h); rgb = fire * (1.0 - f) + vC.rgb * (uAmb + uSun * li) * sm; a = mix(0.35, 1.0, sm); rgb *= d; rgb = mix(rgb, hazeC(vD) * a * d, f * sm); gl_FragColor = vec4(rgb, a * d);', OUT, ' return; }',
+        '  else { rgb = vC.rgb * (uAmb + uSun * clamp(li * 1.3, 0.0, 1.0)); a = smoothstep(0.3, 0.6, tx.r) * step(0.01, vC.a); } rgb = mix(rgb, hazeC(vD), f) * a; }',
+        ' gl_FragColor = vec4(rgb, a);', OUT, '}'].join('\n') }));
+    PM = new T.Mesh(g, m); PM.frustumCulled = false; PM.renderOrder = 20; R.scene.add(PM); PM.onAfterRender = function () { pLo = 1e9; pHi = -1; pWrap = false; };   // only once they have reached the graphics card: a step is not always drawn
+  }
+  // p({ x, y, z, vx, vy, vz, life, s0, s1, r, g, b, a, drag, grav, tile, mode, look, rot, spin, stretch, fade, floor, wind, cool })
+  function p(o) {
+    var i = pI * S, d = PD; pI = (pI + 1) % PN; if (pI === 0) pWrap = true;
+    d[i] = o.x; d[i + 1] = o.y; d[i + 2] = o.z; d[i + 3] = time + (o.delay || 0); d[i + 4] = o.vx || 0; d[i + 5] = o.vy || 0; d[i + 6] = o.vz || 0; d[i + 7] = o.life; d[i + 8] = o.r; d[i + 9] = o.g; d[i + 10] = o.b; d[i + 11] = o.a == null ? 1 : o.a;
+    d[i + 12] = o.s0; d[i + 13] = o.s1 == null ? o.s0 : o.s1; d[i + 14] = o.rot == null ? Math.random() * 6.28 : o.rot; d[i + 15] = o.spin || 0; d[i + 16] = o.drag || 0; d[i + 17] = o.grav || 0; d[i + 18] = o.stretch || 0; d[i + 19] = (o.tile || 0) + 16 * (o.mode || 0) + 64 * (o.look || 0);
+    d[i + 20] = o.fade || 0; d[i + 21] = o.floor == null ? -999 : o.floor; d[i + 22] = o.wind || 0; d[i + 23] = o.cool || 1.4; if (i < pLo) pLo = i; if (i > pHi) pHi = i;
+  }
+  F.p = p;
+
+  // ================================================================== ribbons
+  // a strip: points with a width and a colour. look 0: a soft glowing line · 1: the Big Light (churning core) · 2: smoke · 3: hard-cored lightning
+  var RV = 5200, RD, RB, rN = 0, RG, RX, rI = 0, RSM, RS = 14;
+  function buildRibbons() {
+    RD = new Float32Array(RV * RS); RB = new T.InterleavedBuffer(RD, RS); RB.setUsage(T.DynamicDrawUsage); RG = new T.BufferGeometry(); RG.setAttribute('position', new T.InterleavedBufferAttribute(RB, 3, 0)); RG.setAttribute('aDir', new T.InterleavedBufferAttribute(RB, 3, 3)); RG.setAttribute('aCol', new T.InterleavedBufferAttribute(RB, 4, 6)); RG.setAttribute('aSd', new T.InterleavedBufferAttribute(RB, 4, 10));
+    RX = new Uint16Array(RV * 3); RG.setIndex(new T.BufferAttribute(RX, 1)); RG.index.setUsage(T.DynamicDrawUsage);
+    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time, uSun: { value: new T.Color() }, uAmb: { value: new T.Color() } }),
+      vertexShader: ['attribute vec3 aDir; attribute vec4 aCol; attribute vec4 aSd; varying vec4 vC; varying vec4 vS; varying vec3 vD;', 'void main(){ vec4 mv = viewMatrix * vec4(position, 1.0); vec3 d = mat3(viewMatrix) * aDir; vec3 sd = cross(d, mv.xyz); float l = length(sd); sd = l > 1e-5 ? sd / l : vec3(1.0, 0.0, 0.0);',
+        ' float w = max(aSd.y, -mv.z * 0.0011); mv.xyz += sd * aSd.x * w; vC = aCol; vC.a *= aSd.y / w; vS = aSd; vD = position - cameraPosition; gl_Position = projectionMatrix * mv; }'].join('\n'),
+      fragmentShader: ['uniform float uT; uniform sampler2D tNoise; uniform vec3 uSun; uniform vec3 uAmb; varying vec4 vC; varying vec4 vS; varying vec3 vD;', HAZE,
+        'void main(){ float u = abs(vS.x), f = hazeF(vD), a = 0.0; vec3 c;',
+        ' if (vS.w < 0.5) { float g = 1.0 - u; g *= g; c = vC.rgb * g * vC.a * (1.0 - f); }',
+        ' else if (vS.w < 1.5) { float n = texture2D(tNoise, vec2(vS.z * 0.013 - uT * 2.1, vS.x * 0.22 + uT * 0.13)).r, n2 = texture2D(tNoise, vec2(vS.z * 0.04 - uT * 4.7, vS.x * 0.5 - uT * 0.31)).g; float core = smoothstep(0.42 + n * 0.12, 0.10, u), g = pow(max(0.0, 1.0 - u), 2.2); c = (vC.rgb * g * (0.45 + 1.1 * n * n2 * 2.0) + (vC.rgb * 0.45 + 3.2) * core * (0.75 + 0.5 * n2)) * vC.a * (1.0 - f * 0.7); }',
+        ' else if (vS.w < 2.5) { float n = texture2D(tNoise, vec2(vS.z * 0.09, vS.x * 0.18 + vS.z * 0.013)).r; a = smoothstep(0.0, 0.75, (1.0 - u) - (1.0 - n) * 0.45) * vC.a; c = mix(vC.rgb * (uAmb + uSun * (0.55 + 0.3 * vS.x)), hazeC(vD), f) * a; }',
+        ' else { float core = smoothstep(0.24, 0.05, u), g = 1.0 - u; g = g * g * g; c = (vC.rgb * g * 0.5 + (vC.rgb * 0.5 + 2.4) * core) * vC.a * (1.0 - f * 0.6); }',
+        ' gl_FragColor = vec4(c, a);', OUT, '}'].join('\n') }));
+    RSM = new T.Mesh(RG, m); RSM.frustumCulled = false; RSM.renderOrder = 21; R.scene.add(RSM);
+  }
+  // strip(points, n, width(i) or number, colour [r,g,b], alpha(i) or number, look): points is a flat array x,y,z,x,y,z...
+  function strip(P, n, w, col, al, look, s0) {
+    if (n < 2 || rN + n * 2 > RV) return; var b = rN, len = s0 || 0, wf = typeof w === 'function', af = typeof al === 'function';
+    for (var i = 0; i < n; i++) {
+      var a = Math.max(0, i - 1) * 3, c = Math.min(n - 1, i + 1) * 3, k = i * 3, dx = P[c] - P[a], dy = P[c + 1] - P[a + 1], dz = P[c + 2] - P[a + 2], ww = wf ? w(i) : w, aa = af ? al(i) : al; if (i) len += Math.hypot(P[k] - P[k - 3], P[k + 1] - P[k - 2], P[k + 2] - P[k - 1]);
+      for (var s = -1; s < 2; s += 2) { var o = rN * RS, d = RD; d[o] = P[k]; d[o + 1] = P[k + 1]; d[o + 2] = P[k + 2]; d[o + 3] = dx; d[o + 4] = dy; d[o + 5] = dz; d[o + 6] = col[0]; d[o + 7] = col[1]; d[o + 8] = col[2]; d[o + 9] = aa; d[o + 10] = s; d[o + 11] = ww; d[o + 12] = len; d[o + 13] = look; rN++; }
+      if (i) { var v = b + i * 2; RX[rI++] = v - 2; RX[rI++] = v - 1; RX[rI++] = v; RX[rI++] = v - 1; RX[rI++] = v + 1; RX[rI++] = v; }
+    }
+  }
+  F.strip = strip;
+  var _two = new Float32Array(6);
+  F.line = function (a, b, w, col, al, look) { _two[0] = a.x; _two[1] = a.y; _two[2] = a.z; _two[3] = b.x; _two[4] = b.y; _two[5] = b.z; strip(_two, 2, w, col, al, look || 0); };
+
+  // a flame or jet: wide at a, gone at b
+  var _fl = new Float32Array(18); F.flame = function (a, b, w, col, al, look) { for (var i = 0; i < 6; i++) { var u = i / 5; _fl[i * 3] = a.x + (b.x - a.x) * u; _fl[i * 3 + 1] = a.y + (b.y - a.y) * u; _fl[i * 3 + 2] = a.z + (b.z - a.z) * u; } strip(_fl, 6, function (i) { var u = i / 5; return w * (0.55 + 0.6 * Math.min(1, u * 5)) * (1 - 0.72 * u); }, col, function (i) { var u = i / 5; return al * (i ? 1 : 0.4) * (1 - u) * (1 - u * 0.3); }, look || 0); };
+
+  // ---- trails: a line left behind something. t = F.trail({ col, w, life, n, look, a }); t.add(x, y, z, k); t.end() lets it fade away
+  var trails = [];
+  F.trail = function (o) {
+    var n = o.n || 26, t = { P: new Float32Array(n * 3), B: new Float32Array(n), K: new Float32Array(n), c: 0, n: n, o: o, live: true, gap: o.gap || 0.02, last: -9, x: 0, y: 0, z: 0 };
+    t.add = function (x, y, z, k) { // the newest point always sits on the thing itself; a new one is kept when the last is old enough
+      var keep = time - t.last > t.gap || !t.c; if (keep) { if (t.c >= n) { t.P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; } t.c++; t.last = time; } var i = t.c - 1; t.P[i * 3] = x; t.P[i * 3 + 1] = y; t.P[i * 3 + 2] = z; t.B[i] = time; t.K[i] = k == null ? 1 : k; };
+    t.end = function () { t.live = false; }; t.cut = function () { t.c = 0; }; trails.push(t); return t;
+  };
+  function drawTrails() {
+    for (var i = trails.length - 1; i >= 0; i--) {
+      var t = trails[i], o = t.o, L = o.life; while (t.c && time - t.B[0] > L) { t.P.copyWithin(0, 3); t.B.copyWithin(0, 1); t.K.copyWithin(0, 1); t.c--; } if (!t.c && !t.live) { trails.splice(i, 1); continue; } if (t.c < 2) continue;
+      strip(t.P, t.c, function (j) { var u = (time - t.B[j]) / L; return o.look === 2 ? o.w * (0.35 + 1.9 * u) : o.w * (1 - u * 0.75) * (0.3 + 0.7 * t.K[j]); }, o.col, function (j) { var u = (time - t.B[j]) / L; return (o.a == null ? 1 : o.a) * t.K[j] * (1 - u) * (o.look === 2 ? Math.min(1, u * 14) : 1); }, o.look || 0);
+    }
+  }
+
+  // ---- lightning. F.bolt(a, b, { w, life, col, jag, fork, flick }): a to b, broken by halving; forks peel off it
+  var bolts = [], _bp = V(), _bq = V(), _br = V();
+  function jagged(a, b, jag, lev) {
+    var n = (1 << lev) + 1, P = new Float32Array(n * 3), i, st; P[0] = a.x; P[1] = a.y; P[2] = a.z; P[(n - 1) * 3] = b.x; P[(n - 1) * 3 + 1] = b.y; P[(n - 1) * 3 + 2] = b.z; var L = a.distanceTo(b) * jag;
+    for (st = n - 1; st > 1; st >>= 1, L *= 0.52) for (i = 0; i + st < n; i += st) { var m = i + (st >> 1), p0 = i * 3, p1 = (i + st) * 3; P[m * 3] = (P[p0] + P[p1]) / 2 + rnd(-L, L); P[m * 3 + 1] = (P[p0 + 1] + P[p1 + 1]) / 2 + rnd(-L, L); P[m * 3 + 2] = (P[p0 + 2] + P[p1 + 2]) / 2 + rnd(-L, L); } return P;
+  }
+  F.bolt = function (a, b, o) { o = o || {}; if (bolts.length > 40) bolts.shift(); var B = { a: a.clone(), b: b.clone(), w: o.w || 0.16, life: o.life || 0.16, col: o.col || [1.1, 2.0, 4.2], jag: o.jag || 0.16, fork: o.fork || 0, flick: o.flick || 0.045, lev: o.lev || (a.distanceTo(b) > 60 ? 6 : 4), t: 0, nt: 0, S: [], k: o.k || 1 }; bolts.push(B); return B; };
+  function drawBolts(dt) {
+    for (var i = bolts.length - 1; i >= 0; i--) {
+      var B = bolts[i]; B.t += dt; if (B.t > B.life) { bolts.splice(i, 1); continue; }
+      if (B.t >= B.nt) { B.nt = B.t + B.flick; B.S = [{ P: jagged(B.a, B.b, B.jag, B.lev), w: 1 }]; var P = B.S[0].P, n = P.length / 3; for (var f = 0; f < B.fork; f++) { var j = 1 + Math.floor(Math.random() * (n - 2)); _bp.set(P[j * 3], P[j * 3 + 1], P[j * 3 + 2]); _bq.subVectors(B.b, B.a); var L = _bq.length(); _bq.normalize().add(_br.set(rnd(-1, 1), rnd(-0.7, 0.5), rnd(-1, 1))).normalize().multiplyScalar(L * rnd(0.12, 0.34)).add(_bp); B.S.push({ P: jagged(_bp, _bq, B.jag * 1.2, Math.max(2, B.lev - 2)), w: 0.45 }); } }
+      var al = B.k * (1 - B.t / B.life) * rnd(0.75, 1.1); for (var s = 0; s < B.S.length; s++) { var q = B.S[s], m = q.P.length / 3, fk = s > 0; strip(q.P, m, fk ? function (j) { return B.w * 0.5 * (1 - j / m * 0.8); } : B.w, B.col, fk ? function (j) { return al * 0.7 * (1 - j / m); } : al, 3); }
+    }
+  }
+  // ---- tracers: short bright darts that really cross the air
+  var darts = [];
+  F.dart = function (a, b, o) { o = o || {}; var L = a.distanceTo(b); if (L < 0.5) return; darts.push({ a: a.clone(), d: b.clone().sub(a).divideScalar(L), L: L, t: 0, sp: o.speed || 260, len: o.len || 5, w: o.w || 0.05, col: o.col || [6, 3.6, 1.3] }); if (darts.length > 60) darts.shift(); };
+  function drawDarts(dt) { for (var i = darts.length - 1; i >= 0; i--) { var d = darts[i]; d.t += dt * d.sp; var h = Math.min(d.L, d.t), t = Math.max(0, d.t - d.len); if (t >= d.L) { darts.splice(i, 1); continue; } _bp.copy(d.a).addScaledVector(d.d, t); _bq.copy(d.a).addScaledVector(d.d, h); F.line(_bp, _bq, d.w, d.col, 1, 0); } }
+
+  // ================================================================== light in the air: cones, and halos round lamps
+  var CN = 48, CG, CP, cones = [], CMX = 0;
+  function buildCones() {
+    // the shell only says where the eye enters the beam; what is seen is the light added up along the way through it
+    var seg = 28, g = new T.InstancedBufferGeometry(), v = [], ix = [], i; for (i = 0; i <= seg; i++) { var a = i / seg * 6.2832; v.push(Math.cos(a), Math.sin(a), 0, Math.cos(a), Math.sin(a), 1); if (i) { var k = i * 2; ix.push(k - 2, k - 1, k, k - 1, k + 1, k); } }
+    g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setIndex(ix); CP = new Float32Array(CN * 12); var b = new T.InstancedInterleavedBuffer(CP, 12); b.setUsage(T.DynamicDrawUsage); for (i = 0; i < 3; i++) g.setAttribute('c' + i, new T.InterleavedBufferAttribute(b, 4, i * 4)); g.instanceCount = 0; CG = g; CG.buf = b;
+    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time }),
+      vertexShader: ['attribute vec4 c0; attribute vec4 c1; attribute vec4 c2; varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS;', 'void main(){ vec3 n = normalize(c1.xyz), b = normalize(cross(abs(n.y) > 0.95 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); float r = c1.w * (position.z + 0.004) * 1.004; vec3 o = (b * position.x + w * position.y); vec3 q = n * position.z + o * r; vec3 p = c0.xyz + q * c0.w;',
+        ' vN = o - n * c1.w; vP = p - cameraPosition; vO = q; vA = n; vS = vec2(c1.w, c0.w); vC = c2.rgb; vW = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }'].join('\n'),
+      fragmentShader: ['varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS; uniform sampler2D tNoise; uniform float uT;', HAZE,
+        'void main(){ vec3 d = normalize(vP), n = normalize(vA); if (dot(d, vN) > 0.0) discard; float K = 1.0 + vS.x * vS.x, dn = dot(d, n), on = dot(vO, n), A = 1.0 - K * dn * dn, B = dot(vO, d) - K * on * dn;',   // everything in lengths of the beam
+        ' float s = A > 1e-4 ? max(0.0, -2.0 * B / A) : 9.0; if (dn > 1e-3) s = min(s, (1.0 - on) / dn); s = min(s, 2.0); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5), sum = 0.0;',
+        ' for (int i = 0; i < 8; i++) { vec3 q = vO + d * s * (float(i) + 0.15 + 0.7 * j) / 8.0; float a = clamp(dot(q, n), 0.001, 1.0), r2 = max(0.0, dot(q, q) - a * a) / (vS.x * vS.x * a * a); float e = max(0.0, 1.0 - r2); sum += e * sqrt(e) * (1.0 - a) * (1.0 - a) / (a * a + 0.05 * a + 0.004); }',
+        ' float k = sum / 8.0 * s / vS.x * 0.17; k = k / (1.0 + k * 0.35); float w = texture2D(tNoise, vW.xz * 0.021 + vec2(uT * 0.013, vW.y * 0.03)).r; gl_FragColor = vec4(vC * k * (0.55 + 0.9 * w) * (1.0 - hazeF(vP) * 0.5), 0.0);', OUT, '}'].join('\n') }));
+    CMX = new T.Mesh(g, m); CMX.frustumCulled = false; CMX.renderOrder = 19; R.scene.add(CMX);
+  }
+  // c = F.cone({ pos, dir (Vector3s, kept by reference), len, spread (radius per metre), col [r,g,b], k }); c.k = 0 hides it; F.drop(c)
+  F.coneK = 1; TW.on('atmos', function (a) { F.coneK = a.beams == null ? 1 : a.beams; F.lightK = a.flashK || .24; }); F.lightK = .24;   // how much a beam shows in this air
+  F.cone = function (o) { o.k = o.k == null ? 1 : o.k; cones.push(o); return o; };
+  F.drop = function (c) { var i = cones.indexOf(c); if (i >= 0) cones.splice(i, 1); i = halos.indexOf(c); if (i >= 0) halos.splice(i, 1); i = holds.indexOf(c); if (i >= 0) holds.splice(i, 1); };
+  function drawCones() { var n = 0, cam_ = R.camera.position; for (var i = 0; i < cones.length && n < CN; i++) { var c = cones[i]; if (c.k < 0.004) continue; var o = n * 12, ex = cam_.x - c.pos.x, ey = cam_.y - c.pos.y, ez = cam_.z - c.pos.z, ea = ex * c.dir.x + ey * c.dir.y + ez * c.dir.z, er = Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - ea * ea)), out = ea > c.len ? 9 : ea < 0 ? Math.sqrt(er * er + ea * ea) : er - ea * c.spread, near = M.smooth((out - .05) / Math.min(1.7, c.len * .1)); if (near < .01) continue; // from inside it, or right beside it, a beam has no shape
+      CP[o] = c.pos.x; CP[o + 1] = c.pos.y; CP[o + 2] = c.pos.z; CP[o + 3] = c.len; CP[o + 4] = c.dir.x; CP[o + 5] = c.dir.y; CP[o + 6] = c.dir.z; CP[o + 7] = c.spread; var ck = c.k * F.coneK * near; CP[o + 8] = c.col[0] * ck; CP[o + 9] = c.col[1] * ck; CP[o + 10] = c.col[2] * ck; n++; } CG.instanceCount = n; CMX.visible = n > 0; CG.buf.needsUpdate = true; }
+
+  var HN = 220, HG, HP, HM, halos = [];
+  function buildHalos() {
+    var g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); HP = new Float32Array(HN * 8); var b = new T.InstancedInterleavedBuffer(HP, 8); b.setUsage(T.DynamicDrawUsage); g.setAttribute('h0', new T.InterleavedBufferAttribute(b, 4, 0)); g.setAttribute('h1', new T.InterleavedBufferAttribute(b, 4, 4)); g.instanceCount = 0; HG = g; HG.buf = b;
+    // drawn a little toward the eye, so the lamp it belongs to does not cut it in half
+    var m = blend(new T.ShaderMaterial({ uniforms: uni({ tMap: { value: F.sheet } }), vertexShader: 'attribute vec4 h0; attribute vec4 h1; varying vec2 vU; varying vec3 vC; varying vec3 vD; void main(){ vec4 mv = viewMatrix * vec4(h0.xyz, 1.0); float z = -mv.z; mv.xyz *= max(0.2, 1.0 - 0.45 * h0.w / max(z, 0.1)); float s = h0.w * (1.0 + z * h1.w); mv.xy += position.xy * s; vU = position.xy * 2.0; vC = h1.rgb; vD = h0.xyz - cameraPosition; gl_Position = projectionMatrix * mv; }',
+      fragmentShader: ['varying vec2 vU; varying vec3 vC; varying vec3 vD;', HAZE, 'void main(){ float r = length(vU); if (r > 1.0) discard; float g = exp(-r * r * 26.0) * 1.6 + pow(1.0 - r, 3.0) * 0.34; gl_FragColor = vec4(vC * g * (1.0 - hazeF(vD) * 0.75), 0.0);', OUT, '}'].join('\n') }));
+    HM = new T.Mesh(g, m); HM.frustumCulled = false; HM.renderOrder = 18; R.scene.add(HM);
+  }
+  // h = F.halo({ pos, s: size, col, k, far: how much it grows with distance, flick }): a lamp's glow
+  F.halo = function (o) { o.k = o.k == null ? 1 : o.k; halos.push(o); return o; };
+  function drawHalos() { var n = 0, c = R.camera.position; for (var i = 0; i < halos.length && n < HN; i++) { var h = halos[i]; if (h.k < 0.004) continue; var dx = h.pos.x - c.x, dz = h.pos.z - c.z; if (h.max && dx * dx + dz * dz > h.max * h.max) continue; var k = h.k; if (h.flick) k *= 1 - h.flick * M.noise2(time * 9 + i * 7.3, i * 3.1); var o = n * 8; HP[o] = h.pos.x; HP[o + 1] = h.pos.y; HP[o + 2] = h.pos.z; HP[o + 3] = h.s; HP[o + 4] = h.col[0] * k; HP[o + 5] = h.col[1] * k; HP[o + 6] = h.col[2] * k; HP[o + 7] = h.far || 0; n++; } HG.instanceCount = n; HM.visible = n > 0; HG.buf.needsUpdate = true; }
+
+  // ================================================================== marks on the ground
+  var MN = 96, MG, MPb, MM, mI = 0;
+  function buildMarks() {
+    var g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); MPb = new Float32Array(MN * 12); for (var i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; var b = new T.InstancedInterleavedBuffer(MPb, 12); b.setUsage(T.DynamicDrawUsage); for (i = 0; i < 3; i++) g.setAttribute('m' + i, new T.InterleavedBufferAttribute(b, 4, i * 4)); g.instanceCount = MN; MG = g; MG.buf = b;
+    var m = blend(new T.ShaderMaterial({ polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: uni({ tMap: { value: F.sheet }, uT: F.time }),
+      vertexShader: ['attribute vec4 m0; attribute vec4 m1; attribute vec4 m2; uniform float uT; varying vec2 vU; varying vec4 vK; varying vec3 vD;', 'void main(){ float t = uT - m1.w; vec3 n = normalize(m1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); float c = cos(m2.x), s = sin(m2.x); vec2 q = vec2(c * position.x - s * position.y, s * position.x + c * position.y); vec3 p = m0.xyz + (b * q.x + w * q.y) * m0.w; float tile = m2.y; vU = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + position.xy * 0.96 + 0.5) * 0.25; vK = vec4(t, m2.z, m2.w, 0.0); vD = p - cameraPosition; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); if (t < 0.0 || t > m2.z) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }'].join('\n'),
+      fragmentShader: ['uniform sampler2D tMap; varying vec2 vU; varying vec4 vK; varying vec3 vD;', HAZE, 'void main(){ float d = texture2D(tMap, vU).r, a = d * (vK.z < 0.0 ? -vK.z : 0.82) * (1.0 - smoothstep(0.7, 1.0, vK.x / vK.y)) * (1.0 - hazeF(vD)); vec3 hot = vec3(5.0, 1.3, 0.2) * d * d * exp(-vK.x * 1.7) * max(0.0, vK.z); gl_FragColor = vec4(hot + vec3(0.008, 0.007, 0.006) * a, a);', OUT, '}'].join('\n') }));
+    MM = new T.Mesh(g, m); MM.frustumCulled = false; MM.renderOrder = 3; R.scene.add(MM);
+  }
+  F.mark = function (x, y, z, nx, ny, nz, size, hot, life) { var o = mI * 12, d = MPb; mI = (mI + 1) % MN; d[o] = x + nx * 0.02; d[o + 1] = y + ny * 0.02; d[o + 2] = z + nz * 0.02; d[o + 3] = size; d[o + 4] = nx; d[o + 5] = ny; d[o + 6] = nz; d[o + 7] = time; d[o + 8] = Math.random() * 6.28; d[o + 9] = SCORCH; d[o + 10] = life || 26; d[o + 11] = hot == null ? 1 : hot; MG.buf.needsUpdate = true; };
+
+  // ---- a soft shadow under whoever is near the ground (Low has no sun shadow; in the air it says how high you are)
+  var BN = 40, BM, _bm = new T.Matrix4(), _bqn = new T.Quaternion(), _bs = V(); F.blobs = [];
+  function buildBlobs() { var g = new T.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.55, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); BM = new T.InstancedMesh(g, new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, opacity: R.q.shadow ? 0.34 : 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), BN); BM.count = 0; BM.frustumCulled = false; BM.renderOrder = 2; R.scene.add(BM); }
+  // F.blob(x, y (ground), z, size, k): asked for every frame by whoever wants one
+  F.blob = function (x, y, z, s) { F.blobs.push(x, y, z, s); };
+  function drawBlobs() { var n = Math.min(BN, F.blobs.length / 4); for (var i = 0; i < n; i++) { _bm.compose(_bs.set(F.blobs[i * 4], F.blobs[i * 4 + 1] + 0.03, F.blobs[i * 4 + 2]), _bqn, _bp.set(F.blobs[i * 4 + 3], 1, F.blobs[i * 4 + 3])); BM.setMatrixAt(i, _bm); } BM.count = n; BM.visible = n > 0; if (n) BM.instanceMatrix.needsUpdate = true; F.blobs.length = 0; }
+
+  // ================================================================== moving lights: a few, shared
+  var lamps = [], flashes = [], holds = [];
+  function buildLights() { for (var i = 0; i < R.q.lights; i++) { var l = new T.PointLight(0xffffff, 0, 20, 2); l.position.set(0, -500, 0); R.scene.add(l); lamps.push(l); } }
+  F.light = function (pos, k, dur, col, range) { flashes.push({ pos: pos.clone(), k: k * F.lightK, t: 0, dur: dur, col: col || [1, 0.7, 0.4], r: range || 22 }); if (flashes.length > 14) flashes.shift(); };
+  // a light that stays: { pos (by reference), k, col, r }. It gets a real lamp when it matters more than the others
+  F.hold = function (o) { holds.push(o); return o; };
+  var _lc = [];
+  function driveLights(dt) {
+    var c = R.camera.position, i; _lc.length = 0;
+    for (i = flashes.length - 1; i >= 0; i--) { var f = flashes[i]; f.t += dt; if (f.t >= f.dur) { flashes.splice(i, 1); continue; } var u = 1 - f.t / f.dur; f.now = f.k * u * u; f.w = f.now * f.r / (8 + c.distanceTo(f.pos)); _lc.push(f); }
+    for (i = 0; i < holds.length; i++) { var h = holds[i]; if (!(h.k > 0.01)) continue; h.now = h.k; h.w = h.k * h.r / (8 + c.distanceTo(h.pos)) * (h.first ? 6 : 1); _lc.push(h); }
+    _lc.sort(function (a, b) { return b.w - a.w; });
+    for (i = 0; i < lamps.length; i++) { var l = lamps[i], q = _lc[i]; if (!q) { l.intensity = 0; continue; } l.position.copy(q.pos); l.color.setRGB(q.col[0], q.col[1], q.col[2]); l.intensity = q.now * Math.PI * 0.5; l.distance = q.r; }
+  }
+
+  // ================================================================== rain
+  var RNM, rainU;
+  function buildRain() {
+    var n = R.q.rain, g = new T.InstancedBufferGeometry(), sd = new Float32Array(n * 3), rr = M.rng(3), i; for (i = 0; i < n * 3; i++) sd[i] = rr(); g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('sd', new T.InstancedBufferAttribute(sd, 3)); g.instanceCount = n;
+    rainU = { uT: F.time, uCam: { value: V() }, uOff: { value: V() }, uVel: { value: V(0, -20, 0) }, uK: { value: 0 }, uAmb: { value: new T.Color() }, uSkyFog: R.fogU };
+    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: rainU, vertexShader: ['attribute vec3 sd; uniform vec3 uCam; uniform vec3 uOff; uniform vec3 uVel; uniform float uK; varying float vA; varying float vX;', 'void main(){ vec3 box = vec3(46.0, 34.0, 46.0); vec3 p = mod(sd * box + uOff, box) - box * 0.5; float r = length(p); vec3 w = uCam + p; vec3 a = w - uVel * (0.012 + 0.010 * sd.x); vec4 h = viewMatrix * vec4(w, 1.0), t = viewMatrix * vec4(a, 1.0); vec2 d = h.xy / max(0.1, -h.z) - t.xy / max(0.1, -t.z); vec2 q = normalize(vec2(-d.y, d.x) + 1e-6); vec4 mv = mix(t, h, position.y); mv.xy += q * position.x * (0.0035 + 0.00075 * -mv.z); vA = uK * step(sd.y, uK * 1.2) * smoothstep(23.0, 12.0, r) * smoothstep(0.7, 3.0, r) * (position.y * 0.8 + 0.2); vX = position.x; gl_Position = (h.z > -0.3 || t.z > -0.3) ? vec4(2.0) : projectionMatrix * mv; }'].join('\n'),
+      fragmentShader: ['uniform vec3 uAmb; uniform vec3 uSkyFog[5]; varying float vA; varying float vX;', 'void main(){ float a = vA * (1.0 - vX * vX); gl_FragColor = vec4((uAmb * 0.9 + vec3(0.5, 0.56, 0.7) * uSkyFog[4].x) * a * 0.5, a * 0.16);', OUT, '}'].join('\n') }));
+    RNM = new T.Mesh(g, m); RNM.frustumCulled = false; RNM.renderOrder = 22; RNM.visible = false; R.scene.add(RNM);
+  }
+  F.rain = 0; F.roof = 0; F.wind = V(6, 0, 3);     // F.rain 0..1, set by the level; F.roof 1 when the camera is indoors
+  var camV = V(), camP = V(), rainV = V();
+  function driveRain(dt, real) {
+    var c = R.camera.position; if (real > 0) { camV.lerp(_bp.subVectors(c, camP).divideScalar(real).clampLength(0, 130), 1 - Math.exp(-real * 10)); } camP.copy(c); var k = F.rain * (1 - F.roof); rainU.uK.value = M.damp(rainU.uK.value, k, 4, real || 0.016); RNM.visible = rainU.uK.value > 0.01; if (!RNM.visible) return;
+    rainV.set(F.wind.x * 0.8, -24, F.wind.z * 0.8); rainU.uOff.value.addScaledVector(rainV, dt).addScaledVector(camV, -real); rainU.uOff.value.set(rainU.uOff.value.x % 46, rainU.uOff.value.y % 34, rainU.uOff.value.z % 46); rainU.uCam.value.copy(c); rainU.uVel.value.copy(rainV).addScaledVector(camV, -0.75);
+    rainU.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * 0.55);
+  }
+
+  // ================================================================== recipes
+  var amt = function (n) { n *= R.q.fx; return Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); }, i;
+  F.glow = function (x, y, z, size, col, life, grow) { p({ x: x, y: y, z: z, life: life || 0.12, s0: size, s1: size * (grow || 1.4), r: col[0], g: col[1], b: col[2], tile: GLOW }); };
+  F.sparks = function (x, y, z, nx, ny, nz, n, o) { // hot metal: gold by default, falls and bounces
+    o = o || {}; var c = o.col || [9, 4.4, 1.3], sp = o.speed || 9, sprd = o.spread == null ? 0.7 : o.spread; n = amt(n || 12); var fl = o.floor == null ? (TW.W && TW.W.bounds ? TW.W.floor(x, y + 0.5, z).y : -999) : o.floor;
+    for (i = 0; i < n; i++) { var s = sp * rnd(0.25, 1.15); p({ x: x, y: y, z: z, vx: (nx + rnd(-sprd, sprd)) * s, vy: (ny + rnd(-sprd * 0.6, sprd)) * s, vz: (nz + rnd(-sprd, sprd)) * s, life: rnd(0.18, 0.7) * (o.life || 1), s0: rnd(0.018, 0.045) * (o.size || 1), s1: 0.006, r: c[0], g: c[1], b: c[2], drag: 1.1, grav: o.grav == null ? 12 : o.grav, tile: STREAK, mode: 1, stretch: 0.028, floor: fl }); }
+  };
+  F.arcs = function (x, y, z, k, n) { // a crackle of electricity
+    k = k || 1; n = n || 3; for (i = 0; i < n; i++) p({ x: x + rnd(-0.2, 0.2) * k, y: y + rnd(-0.2, 0.2) * k, z: z + rnd(-0.2, 0.2) * k, life: rnd(0.05, 0.13), delay: i * 0.02, s0: rnd(0.6, 1.3) * k, r: 1.4, g: 2.7, b: 6, tile: ARC }); p({ x: x, y: y, z: z, life: 0.1, s0: 1.3 * k, s1: 0.5 * k, r: 0.9, g: 1.8, b: 4, tile: GLOW });
+  };
+  F.puff = function (x, y, z, n, o) { // smoke, dust, steam: colour is what the light falls on
+    o = o || {}; var c = o.col || [0.5, 0.48, 0.45], sp = o.speed || 1.2, d = o.dir; n = amt(n);
+    for (i = 0; i < n; i++) p({ x: x + rnd(-1, 1) * (o.area || 0.1), y: y + rnd(0, 1) * (o.area || 0.1), z: z + rnd(-1, 1) * (o.area || 0.1), vx: rnd(-1, 1) * sp + (d ? d.x : 0), vy: rnd(0.1, 1) * sp + (d ? d.y : 0), vz: rnd(-1, 1) * sp + (d ? d.z : 0), life: rnd(0.7, 1.4) * (o.life || 1), s0: (o.s0 || 0.3) * rnd(0.7, 1.2), s1: (o.s1 || 1.6) * rnd(0.7, 1.3), r: c[0], g: c[1], b: c[2], a: o.a == null ? 0.6 : o.a, drag: o.drag == null ? 2.2 : o.drag, grav: o.grav == null ? -0.4 : o.grav, tile: SMOKE + (Math.random() < 0.5 ? 1 : 0), look: 1, spin: rnd(-0.7, 0.7), fade: o.fade == null ? 0.06 : o.fade, wind: o.wind == null ? 0.6 : o.wind });
+  };
+  F.steam = function (x, y, z, d, n, k) { k = k || 1; n = amt(n || 5); for (i = 0; i < n; i++) p({ x: x, y: y, z: z, vx: d.x * rnd(0.6, 1.2) + rnd(-0.6, 0.6) * k, vy: d.y * rnd(0.6, 1.2) + rnd(-0.3, 0.8) * k, vz: d.z * rnd(0.6, 1.2) + rnd(-0.6, 0.6) * k, life: rnd(0.5, 1.2), s0: 0.14 * k, s1: rnd(1.2, 2.4) * k, r: 0.86, g: 0.88, b: 0.9, a: 0.42, drag: 2.6, grav: -1.4, tile: SMOKE + (i & 1), look: 1, spin: rnd(-1, 1), fade: 0.03, wind: 0.7 }); };
+  F.chips = function (x, y, z, nx, ny, nz, n, col, o) { o = o || {}; n = amt(n); var fl = TW.W && TW.W.bounds ? TW.W.floor(x, y + 0.5, z).y : -999, sp = o.speed || 6; for (i = 0; i < n; i++) p({ x: x, y: y, z: z, vx: nx * sp * rnd(0.3, 1) + rnd(-1, 1) * sp * 0.45, vy: ny * sp * rnd(0.3, 1) + rnd(0, 1) * sp * 0.5, vz: nz * sp * rnd(0.3, 1) + rnd(-1, 1) * sp * 0.45, life: rnd(0.6, 1.5), s0: rnd(0.05, 0.16) * (o.size || 1), s1: rnd(0.04, 0.12) * (o.size || 1), r: col[0], g: col[1], b: col[2], drag: 0.35, grav: 14, tile: CHIP, look: 3, spin: rnd(-14, 14), floor: fl }); };
+  F.ring = function (x, y, z, r0, r1, life, col, o) { o = o || {}; p({ x: x, y: y, z: z, vx: o.n ? o.n.x : 0, vy: o.n ? o.n.y : 0, vz: o.n ? o.n.z : 0, life: life, s0: r0 * 2, s1: r1 * 2, r: col[0], g: col[1], b: col[2], a: o.a == null ? 1 : o.a, tile: o.tile == null ? SHOCK : o.tile, mode: o.n ? 3 : o.face ? 0 : 2, look: o.look || 0, delay: o.delay || 0 }); };
+  F.splash = function (x, y, z, k, dx, dz) { // into the sea: a crown, a column, a white patch left behind
+    k = k || 1; dx = dx || 0; dz = dz || 0; var n = amt(9 * Math.min(k, 3)); for (i = 0; i < n; i++) { var a = rnd(0, 6.28), s = rnd(1.4, 4) * Math.sqrt(k); p({ x: x + Math.cos(a) * 0.3 * k, y: y, z: z + Math.sin(a) * 0.3 * k, vx: Math.cos(a) * s + dx, vy: rnd(3, 8) * Math.sqrt(k), vz: Math.sin(a) * s + dz, life: rnd(0.5, 1), s0: 0.35 * k, s1: rnd(1, 2) * k, r: 0.8, g: 0.86, b: 0.88, a: 0.75, drag: 0.9, grav: 11, tile: i % 3 ? SPLASH : SMOKE, look: 1, wind: 0.2 }); }
+    p({ x: x, y: y + 0.08, z: z, life: 2.4, s0: 1.2 * k, s1: 5 * k, r: 0.75, g: 0.82, b: 0.84, a: 0.55, tile: FOAM, mode: 2, look: 1, spin: rnd(-0.1, 0.1) }); F.ring(x, y + 0.06, z, 0.4 * k, 4.5 * k, 0.9, [0.6, 0.68, 0.7], { tile: RIPPLE, look: 1, a: 0.35 });
+  };
+  F.spray = function (x, y, z, vx, vy, vz, k, n) { n = amt(n || 2); for (i = 0; i < n; i++) p({ x: x + rnd(-0.5, 0.5) * k, y: y, z: z + rnd(-0.5, 0.5) * k, vx: vx + rnd(-2, 2), vy: vy * rnd(0.5, 1.2), vz: vz + rnd(-2, 2), life: rnd(0.4, 0.95), s0: 0.4 * k, s1: rnd(1.6, 3) * k, r: 0.8, g: 0.87, b: 0.9, a: 0.42, drag: 1.5, grav: 8, tile: Math.random() < 0.5 ? SMOKE : SPLASH, look: 1, wind: 0.4 }); };
+  F.foam = function (x, y, z, s, life) { p({ x: x, y: y + 0.07, z: z, life: life || 2.2, s0: s * 0.5, s1: s * 1.7, r: 0.75, g: 0.82, b: 0.84, a: 0.4, tile: FOAM, mode: 2, look: 1 }); };
+  // an explosion of radius r. kind 'spark': blue and electric instead of fire
+  F.boom = function (pos, r, o) {
+    o = o || {}; var x = pos.x, y = pos.y, z = pos.z, k = r / 5, g = TW.W && TW.W.bounds ? TW.W.floor(x, y + 1, z) : { y: y, water: false }, low = y - g.y < r * 0.8, n, a, s;
+    p({ x: x, y: y, z: z, life: 0.11, s0: r * 1.3, s1: r * 2.3, r: 9, g: 6.4, b: 3.4, tile: FLASH }); p({ x: x, y: y, z: z, life: 0.3, s0: r * 3, s1: r * 3.8, r: 2.4, g: 1.2, b: 0.45, tile: GLOW });
+    n = amt(13 + 7 * Math.min(2, k)); for (i = 0; i < n; i++) { a = rnd(0, 6.28); s = rnd(2, 9) * k; p({ x: x + rnd(-0.4, 0.4) * k, y: y + rnd(-0.2, 0.6) * k, z: z + rnd(-0.4, 0.4) * k, vx: Math.cos(a) * s, vy: rnd(-0.1, 1.2) * 6 * k, vz: Math.sin(a) * s, life: rnd(0.7, 1.7) * (0.8 + 0.3 * k), s0: rnd(1.1, 2.1) * k, s1: rnd(3.4, 5.8) * k, r: 0.10, g: 0.095, b: 0.09, a: 0.95, drag: 3.4, grav: -2.2, tile: BILLOW + (i & 1), look: 2, spin: rnd(-1.1, 1.1), cool: rnd(1.5, 2.6), wind: 0.5 }); }
+    n = amt(7 * Math.min(2, k)); for (i = 0; i < n; i++) p({ x: x + rnd(-1, 1) * k, y: y + rnd(0, 1.4) * k, z: z + rnd(-1, 1) * k, vx: rnd(-1.6, 1.6) * k, vy: rnd(1.4, 4) * k, vz: rnd(-1.6, 1.6) * k, life: rnd(2, 4.4), delay: 0.12, s0: rnd(1.4, 2.4) * k, s1: rnd(5, 9) * k, r: 0.13, g: 0.125, b: 0.12, a: 0.62, drag: 1.4, grav: -0.9, tile: SMOKE + (i & 1), look: 1, fade: 0.35, spin: rnd(-0.4, 0.4), wind: 1 });
+    F.sparks(x, y, z, 0, 0.5, 0, 26 * Math.min(1.6, k), { speed: 21 * Math.sqrt(k), spread: 1, life: 1.5, size: 1.3 });
+    F.ring(x, y, z, r * 0.25, r * 1.9, 0.26, [2.6, 1.9, 1.2], { face: true, a: 0.55 });
+    if (low) { if (g.water) { F.splash(x, g.y, z, 1.8 * k); } else { F.ring(x, g.y + 0.12, z, r * 0.3, r * 2.1, 0.55, [0.42, 0.38, 0.33], { look: 1, a: 0.5 }); F.chips(x, g.y + 0.2, z, 0, 1, 0, 12 * Math.min(1.6, k), [0.16, 0.14, 0.12], { speed: 10 * Math.sqrt(k), size: 1.3 }); if (!o.noMark) F.mark(x, g.y, z, 0, 1, 0, r * 1.7, 1); } }
+    F.light(pos, 60 * k, 0.5, [1, 0.6, 0.27], 16 + r * 6); var dc = R.camera.position.distanceTo(pos); if (TW.settings.flashes && R.flash.x < 0.3) R.flash.add(_bp.set(0.34, 0.2, 0.09).multiplyScalar(Math.max(0, 1 - dc / (r * 5)))); if (TW.Cam) TW.Cam.quake(pos, r); if (TW.Audio) TW.Audio.at('boom', pos, { k: k });
+  };
+
+  // ================================================================== the frame
+  F.time = { value: 0 }; F.fogD = { value: 0.001 };
+  F.init = function (sheet) {
+    F.sheet = sheet; sheet.minFilter = T.LinearMipmapLinearFilter; sheet.generateMipmaps = true; sheet.needsUpdate = true;
+    buildParticles(); buildRibbons(); buildCones(); buildHalos(); buildMarks(); buildBlobs(); buildLights(); buildRain(); pLo = 1e9; pHi = -1; F.on = true;
+  };
+  F.clear = function () { for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = flashes.length = holds.length = 0; F.rain = 0; F.roof = 0; };
+  F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, holds: holds.length }; };
+  // dt: the game's own seconds since the last frame (0 when held) · real: the player's
+  F.update = function (dt, real) {
+    time += dt; F.time.value = time; F.fogD.value = R.fog.density;
+    rN = 0; rI = 0; TW.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; }
+    drawCones(); drawHalos(); drawBlobs(); driveLights(dt); driveRain(dt, real == null ? dt : real);
+    if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; }
+    var u = PM.material.uniforms, a = R.atmos; if (a) {
+      u.uSun.value.copy(R.sun.color).multiplyScalar(a.sunI * 0.42); u.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * 0.5); u.uAmb.value.r += R.hemi.groundColor.r * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.g += R.hemi.groundColor.g * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.b += R.hemi.groundColor.b * R.hemi.intensity * 0.12 + 0.01;
+      u.uSunV.value.copy(R.sunDir).transformDirection(R.camera.matrixWorldInverse); u.uWind.value.copy(F.wind).multiplyScalar(0.8); RSM.material.uniforms.uSun.value.copy(u.uSun.value); RSM.material.uniforms.uAmb.value.copy(u.uAmb.value);
+    }
+  };
+})();
