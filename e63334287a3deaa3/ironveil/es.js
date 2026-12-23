@@ -436,9 +436,9 @@
     'Able and Baker': 'Able y Baker', 'Two stars, one for each side.': 'Dos estrellas, una por cada bando.', 'Win five matches for Able and five for Baker.': 'Gana cinco partidas con Able y cinco con Baker.',
     'Steady Hand': 'Pulso firme', 'A gold target with a red middle.': 'Una diana dorada con el centro rojo.', 'Win 50 fights with a headshot.': 'Gana 50 combates con un tiro a la cabeza.',
     'Fifty Wins': 'Cincuenta victorias', 'A laurel round the number 50.': 'Un laurel alrededor del número 50.', 'Win 50 matches.': 'Gana 50 partidas.',
-    'Wear': 'Ponértelo', 'Take off': 'Quitártelo', 'Buy': 'Comprar', 'Buying': 'Comprando', 'Cancel': 'Cancelar', 'Open the shop': 'Abrir la tienda', 'Not on sale yet.': 'Aún no está a la venta.', 'Done.': 'Hecho.',
-    '{n} for {p}.': '{n} por {p}.', 'You have {b}.': 'Tienes {b}.', 'That is not enough yet.': 'Todavía no es suficiente.', 'Only you see this one.': 'Este solo lo ves tú.',
-    'It is yours, and you are wearing it.': 'Ya es tuyo y lo llevas puesto.', 'You do not have enough emeralds.': 'No tienes suficientes esmeraldas.', 'That did not go through. Nothing was taken.': 'No se ha completado. No se ha cobrado nada.',
+    'Wear': 'Ponértelo', 'Take off': 'Quitártelo', 'Cancel': 'Cancelar', 'Open the shop': 'Abrir la tienda', '{p}% chance in {drop}, {n} to open.': '{p} % de probabilidad en {drop}; abrirlo cuesta {n}.', 'Not on sale yet.': 'Aún no está a la venta.', 'Done.': 'Hecho.',
+    'Only you see this one.': 'Este solo lo ves tú.',
+    
     'Earned: {n}.': 'Ganado: {n}.', 'There are looks for your gun in the Locker.': 'En la taquilla hay aspectos para tu arma.', 'See it': 'Verlo',
     'Looks for your guns and sleeves: some you earn, and none change how you fight.': 'Aspectos para tus armas y mangas: algunos se ganan y ninguno cambia cómo combates.',
     'Olive Drab': 'Verde oliva', 'Flat olive paint over steel and wood, rubbed bright at the edges.': 'Pintura oliva mate sobre acero y madera, gastada en los bordes.',

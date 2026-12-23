@@ -330,24 +330,12 @@
   }
   function looksHost() {
     return { core: G.core, L: L, esc: esc, svg: svg, on: looksOn, all: function () { return allPasses(G.game); }, has: function (id) { return SV.owned.indexOf(id) >= 0; },
-      sure: sureStr, words: function (m) { return m % MPE ? mgStr(m) : emStr(m / MPE); }, chip: function (m) { return m % MPE ? MANGO + ' ' + m : GEM + ' ' + m / MPE; },
-      say: say, render: render, close: close, open: function (s) { api.open(s); }, buy: buyLook };
+      say: say, render: render, close: close, open: function (s) { api.open(s); }, drops: openDrops };
   }
-  function buyLook(id, price) {
-    if (busy || !G || !(price > 0)) return;
-    if (SV.signedIn === false) return signIn('look:' + id);
-    busy = true; render(); msg(L('Buying…'));
-    call('wallet/buy', { what: 'item:' + id, req: rid(), expect: price }).then(function (d) {
-      busy = false; if (d.state) adopt(d.state);
-      TycoonLooks.bought(id); render(); msg(L('Done. Thanks for supporting the site!'));
-    }, function (e) {
-      busy = false;
-      if (e.reason === 'price' && e.data && Object.prototype.hasOwnProperty.call(e.data, 'prices')) { LIVE = e.data.prices; reprice(LIVE); lookPrices(); }
-      if (e.reason === 'signin') SV.signedIn = false;
-      render();
-      msg(e.reason === 'funds' ? L('You need {n} more. Tap + for emeralds.', { n: balStr((e.data && e.data.need) || 0) }) : e.message, true);
-    });
-  }
+  // The looks' drops: the site's shop on this game's own tab, over the game (gameshop.js). What was won there is read back.
+  function openDrops(tab) { if (window.GameShop && GameShop.on()) { close(); GameShop.open(typeof tab === 'string' ? tab : 'game'); } }
+  document.addEventListener('gameshop', function (e) { if (e.detail && !e.detail.open && G) refresh(); });
+  document.addEventListener('gameshop:wear', function (e) { var t = window.TycoonLooks, id = e.detail && e.detail.id; if (!t || !G) return; e.preventDefault(); refresh().then(function () { t.wear(id); }); });
 
   // ---------------------------------------------------------------- the panel
   var ICONS = {

@@ -15,9 +15,10 @@
  *              'pr:<game>:<id>': dollars      a product's (Golf Tour's XP packs; a LADDER price)
  *              'ty:<game>:<pass>': dollars    a tycoon game's pass (in that game)
  *              'ty:<product>': dollars        a tycoon product (in every tycoon game) } }
- * Anything not named keeps the code's price. Chests, the duplicate refund and the emerald packs (Stripe prices) can't be
- * changed here: every item and product price stays a LADDER price, $0.29 or more, so a duplicate refund (28 mangos) stays
- * below every price and no loop of buys and gifts can make mangos.
+ * Anything not named keeps the code's price. Items are never sold on their own: an item's price is what the drops it is in
+ * are priced from (dropCost), so a change here moves those. The skin chest, the refund share and the emerald packs (Stripe
+ * prices) can't be changed here. A drop always costs more than twice what a duplicate pays back, so opening drops can never
+ * make mangos.
  *
  * Firestore (written only here, with the service account; the pages can't read or write it, so no rules change):
  *   prices/live         { r, sig, t }   the changes in force (missing: the code's prices)
@@ -63,11 +64,35 @@ function rowUsd(O, ri, ix) {
 // An item's price with the live changes O (null: none): in dollars, and in whole mangos (what the wallet charges).
 export function itemUsd(O, id) { const it = ITEMS[id], o = liveUsd(O, 'item:' + id); return o !== null ? o : rowUsd(O, it[6], RIX[it[0]]); }
 export function itemCost(O, id) { return O ? usdToMangos(itemUsd(O, id)) : ITEMS[id][4]; }
-// A pack costs the sum of its items' prices; chests keep theirs.
-export function packCost(O, p) {
-  const its = p.contents && p.contents.items;
-  return O && its && its.length ? its.reduce((t, id) => t + itemCost(O, id), 0) : p.price;
+// The drops (cosmetics.js, Drops): DROPS[id] = { id, name, base (the code's price), items, groups { rarity: [ids] }, total }.
+// Pools and prices are worked out the same way as makeDrop and priceDrop there; the server tests compare every one.
+const W = {}; CATALOG.RARITY.forEach(r => { W[r.id] = r.w; });
+export const RARITIES = CATALOG.RARITY.map(r => r.id);
+export const DROPS = {};
+{
+  const pool = {}, add = (k, id) => { (pool[k] = pool[k] || []).push(id); };
+  for (const id of Object.keys(ITEMS)) {
+    const it = ITEMS[id]; if (it[3] || it[5]) continue;
+    if (it[1] === 's') add('draw', id); else if (it[1] === 'a') add('drop:acc', id);
+    else if (it[7]) { add('drop:' + it[7].split(':')[0], id); add('drop:' + it[7], id); }
+  }
+  for (const id of Object.keys(CATALOG.DROPS)) {
+    const d = { id, name: CATALOG.DROPS[id][0], base: CATALOG.DROPS[id][1], items: pool[id] || [], groups: {}, total: 0 };
+    d.items.forEach(x => { (d.groups[ITEMS[x][0]] = d.groups[ITEMS[x][0]] || []).push(x); });
+    RARITIES.forEach(r => { if (d.groups[r]) d.total += W[r]; });
+    DROPS[id] = d;
+  }
 }
+// One drop's price with the live changes O: a share of what its average roll is worth, at a store price. The skin chest
+// keeps its own.
+export function dropCost(O, d) {
+  if (!O || d.id === 'draw') return d.base;
+  let avg = 0;
+  for (const r of RARITIES) { const g = d.groups[r]; if (g) avg += W[r] / d.total * g.reduce((t, id) => t + itemUsd(O, id), 0) / g.length; }
+  return usdToMangos(snapUsd(avg * CATALOG.DROP_SHARE));
+}
+// What an item already owned pays back, from the drop's price.
+export function dropRefund(price) { return Math.round(price * CATALOG.REFUND_SHARE); }
 // A tycoon pass (kind 'pass', in one game) or product (in every tycoon game); base is the code's price in mangos.
 export function tycoonCost(O, game, id, kind, base) { const o = liveUsd(O, kind === 'pass' ? 'ty:' + game + ':' + id : 'ty:' + id); return o !== null ? usdToMangos(o) : base; }
 // A product from a catalogue file (Golf Tour's XP packs): its amount in its currency, on the LADDER like an item.

@@ -38,18 +38,19 @@
  *                it charges for the same kind of thing, by slot and rarity, in that game's own currency (V-Bucks, Robux,
  *                Rocket League credits...) turned into dollars at its smallest pack, rounded to a store price and then
  *                to emeralds and mangos (itemPrice; 17 mangos = 1 emerald). The Back Room's own skins and accessories
- *                use the Roblox Avatar Shop. PRICE_SCALE (0.6: 40% off) scales everything at once. Every item can be bought on its
- *                own (buy('item:<id>')), and packs cost the sum of their items' prices.
+ *                use the Roblox Avatar Shop. PRICE_SCALE (0.6: 40% off) scales everything at once. Nothing is sold on its own: an item's
+ *                price is its list price, which sets what the drop it comes from costs (see Drops).
  *   Back end     shop/catalog/<game>.js: one file per game with items that are priced and on the server's list but not
  *                on sale yet (SOON_ITEMS), because no game draws them yet. No page loads those files yet; see addCatalog.
- *   Chests       (the internal names still say draw: pack ids draw-1/5/10, kind 'draws', draw(), got.draws.) A chest costs
- *                CHEST_PRICE mangos (71) and gives one skin at the RARITY odds: common 60%, uncommon 20%, rare 12.5%,
- *                epic 5%, legendary 2.5% (weights out of 10,000, picked with an unbiased whole-number roll: crypto in play,
- *                a seeded generator in tests). Every skin of a rarity is equally likely. A skin you already own gives back
- *                DUP_REFUND mangos (40% of a chest, rounded: 28). Chests are bought with emeralds only, never with money.
- *   PACKS        Everything bought with emeralds: chests (1, 5, 10; no discount), accessory packs, themed skin packs and
- *                game item packs. Prices are whole mangos. buy(packId) checks the wallet, takes the mangos and fills the
- *                locker. Emerald packs (real money) are wallet.js's EMERALD_PACKS, not here.
+ *   Drops        Every look is won by chance (the owners' rule, Dec 2026: nobody picks the item they get). A drop holds a pool
+ *                of items and gives one of them: the skin chest and the accessory chest here, and for each game a drop with
+ *                everything it sells plus one per kind of item it has plenty of (the Boostball Drop, the Boostball Decals
+ *                Drop, ...). The odds are the RARITY weights: common 60%, uncommon 20%, rare 12.5%, epic 5%, legendary 2.5%,
+ *                shared out again when a pool has no item of some rarity; every item of a rarity is equally likely. The roll is
+ *                an unbiased whole-number one (crypto in play, a seeded generator in tests). An item you already own pays back
+ *                the drop's refund, 40% of its price. A drop costs a fifth of what its average roll is worth. See Drops below.
+ *   Rerolls      (the server wallet only) One a month, never saved up: a drop you bought in the last 30 days goes back and is
+ *                rolled again (reroll() below; functions/_wallet.js walletReroll).
  *
  * Saved in this browser under localStorage 'cosmetics:v1' = { v: 1, s: [skin ids owned], a: [accessory ids owned],
  * e: { skin: id or '', hat: id or '', glasses, cape, trail, aura, pet } }. When signed in with Google, wallet.js mirrors the
@@ -113,8 +114,8 @@
   //   our price   = the nearest LADDER price to (real price × PRICE_SCALE), never below $0.29
   //   in the shop = usdToMangos(our price): whole emeralds from $0.99 up, whole mangos below
   // PRICE_SCALE 0.6 is 40% below real-game prices; 1 is their own prices; every item follows it (tycoon-shop.js's SCALE and
-  // CHEST_USD below are set to match). The cheapest price is $0.29 (35 mangos) on purpose: a duplicate pays back DUP_REFUND
-  // (28 mangos), which must stay below every price.
+  // CHEST_USD below are set to match). The cheapest price is $0.29 (35 mangos) on purpose: a drop is priced from these too
+  // (see Drops), and a price of 0 would make it free.
   // After changing anything here, run node e63334287a3deaa3/shop/tools/server-data.js and commit functions/_catalog.js
   // (the server only charges what that file lists). shop/PRICING.md has every table beside its benchmark. Games whose
   // items are still only on the back end bring their own rows in their catalogue file (shop/catalog/<game>.js, `prices`),
@@ -290,7 +291,7 @@
   Object.keys(RARITY_IX).forEach(function (r) { PRICE_USD[r] = priceUsd({ rarity: r }); PRICE[r] = usdToMangos(PRICE_USD[r]); });
   var CHEST_USD = 0.59;                       // 40% below the $0.99 it was until 23 Dec 2026, like everything else
   var CHEST_PRICE = usdToMangos(CHEST_USD);   // 71 mangos (4 emeralds 3 mangos) for one chest
-  var DUP_REFUND = Math.round(CHEST_PRICE * 40 / 100);   // 28 mangos: 40% of a chest, back for a skin (or pack item) already owned
+  var DUP_REFUND = Math.round(CHEST_PRICE * 40 / 100);   // 28 mangos: 40% of a chest, back for a skin already owned (other drops: their own refund, see Drops)
   var SLOTS = ['hat', 'glasses', 'cape', 'trail', 'aura', 'pet'];
   var SLOT_NAMES = { hat: 'Hat', glasses: 'Glasses', cape: 'Cape', trail: 'Trail', aura: 'Aura', pet: 'Pet' };
   var SLOT_LETTER = { skin: 's', hat: 'h', glasses: 'g', cape: 'c', trail: 't', aura: 'a', pet: 'p' };
@@ -720,7 +721,6 @@
   var SKINS_BY_ID = {}, ACC_BY_ID = {}, SKIN_BY_NO = {}, ACC_BY_NO = {};
   SKINS.forEach(function (s) { SKINS_BY_ID[s.id] = s; SKIN_BY_NO[s.no] = s; });
   ACCESSORIES.forEach(function (a) { ACC_BY_ID[a.id] = a; ACC_BY_NO[a.no] = a; });
-  var BY_RARITY = {}; RARITY.forEach(function (r) { BY_RARITY[r.id] = SKINS.filter(function (s) { return s.rarity === r.id; }); });
 
   // ---------------- Game items ----------------
   // Looks worn inside one game instead of on the avatar. Each belongs to a game (its folder name, as in stats.js's data-game)
@@ -2629,11 +2629,8 @@
   // is worn) or 'earned' (the game grants it when it is won). grant(id), below, only adds these.
   GAME_ITEMS.forEach(function (it) { if (it.game !== 'slipstream') return; if (it.slot === 'sponsor' || (it.slot === 'helmet' && it.no <= 8)) it.give = 'free'; else if (it.slot === 'livery' && it.no > 8 && / colours\. Earned by finishing its challenges\.$/.test(it.desc)) it.give = 'earned'; });   // only sponsors' liveries are earned
   function gameItems(game, slot) { return GAME_ITEMS.filter(function (it) { return it.game === game && (!slot || it.slot === slot); }); }
-  function itemIds(names) { return names.map(function (n) { if (!ITEM_BY_ID[n]) throw new Error('cosmetics: no item ' + n); return n; }); }
-  function itemPack(id, game, name, desc, ids) { ids = itemIds(ids); return { id: id, kind: 'items', game: game, name: name, desc: desc, price: sumPrice(ids), contents: { items: ids } }; }
-  // Any skin, accessory or game item by id, and the sum of their prices (whole mangos).
+  // Any skin, accessory or game item by id.
   function anyItem(id) { return SKINS_BY_ID[id] || ACC_BY_ID[id] || ITEM_BY_ID[id] || null; }
-  function sumPrice(ids) { return ids.reduce(function (t, id) { return t + itemPrice(anyItem(id)); }, 0); }
 
   // ---------------- Items on the back end: shop/catalog/<game>.js ----------------
   // Every game has a catalogue file there with more items: priced by the price book and on the server's list, but not on
@@ -2771,7 +2768,7 @@
         var it = { game: g, slot: slot, no: from + i, id: prefix + '-' + slot + '-' + slug(x.name), name: x.name, rarity: x.rarity,
           c1: x.c1 || cc[0], c2: x.c2 || x.c1 || cc[1], desc: '' };
         if (ITEM_BY_ID[it.id] || SOON_BY_ID[it.id] || SKINS_BY_ID[it.id] || ACC_BY_ID[it.id]) throw new Error('catalog: two items share the id ' + it.id);
-        if (B.live) { GAME_ITEMS.push(it); ITEM_BY_ID[it.id] = it; } else { it.soon = true; SOON_ITEMS.push(it); SOON_BY_ID[it.id] = it; }
+        if (B.live) { GAME_ITEMS.push(it); ITEM_BY_ID[it.id] = it; DROPS = null; } else { it.soon = true; SOON_ITEMS.push(it); SOON_BY_ID[it.id] = it; }
       });
       if (B.live) {
         var G = GAMES[g] || (GAMES[g] = { name: B.name, prefix: prefix, slots: [] });
@@ -2787,108 +2784,84 @@
   function productPrice(p) { return usdToMangos(productUsd(p)); }
   function catalogProducts(game) { var B = BACKEND[game]; return B ? B.products.slice() : []; }
 
-  // ---------------- Packs ----------------
-  // kind: 'draws' (chests: contents.draws), 'skins' (contents.skins), 'accessories' (contents.acc), 'items' (contents.items:
-  // game items, see above; game says which game). price: whole mangos; for skin, accessory and item packs it is the sum of
-  // the items' PRICE. Emerald packs (real money) are wallet.js's EMERALD_PACKS. One item on its own is offered as
-  // 'item:<id>' (pack(), below), kind 'one'.
-  // Both list only the first wave (skins 1-30, accessories 1-23), so the packs from before 19 Nov 2026 keep exactly what they held;
-  // the wave 2 packs below name their items.
-  function skinIds(theme, rarities) { return SKINS.filter(function (s) { return s.no <= 30 && s.theme === theme && rarities.indexOf(s.rarity) >= 0; }).map(function (s) { return s.id; }); }
-  function accIds(slot) { return ACCESSORIES.filter(function (a) { return a.no <= 23 && a.slot === slot && a.rarity !== 'legendary'; }).map(function (a) { return a.id; }); }
-  var CR = ['common', 'uncommon', 'rare'];
-  var PACKS = [
-    { id: 'draw-1', kind: 'draws', name: 'One chest', desc: 'One skin at the chest odds.', price: CHEST_PRICE, contents: { draws: 1 } },
-    { id: 'draw-5', kind: 'draws', name: 'Five chests', desc: 'Five skins at the chest odds.', price: 5 * CHEST_PRICE, contents: { draws: 5 } },
-    { id: 'draw-10', kind: 'draws', name: 'Ten chests', desc: 'Ten skins at the chest odds.', price: 10 * CHEST_PRICE, contents: { draws: 10 } },
-    { id: 'skins-space', kind: 'skins', name: 'Launch Bay', desc: 'Two space suits for the trip up.', price: 0, contents: { skins: skinIds('space', CR) } },
-    { id: 'skins-ocean', kind: 'skins', name: 'Deep End', desc: 'Two looks for the beach and the reef.', price: 0, contents: { skins: skinIds('ocean', CR) } },
-    { id: 'skins-neon', kind: 'skins', name: 'After Dark', desc: 'Two glowing looks for the night.', price: 0, contents: { skins: skinIds('neon', CR) } },
-    { id: 'skins-candy', kind: 'skins', name: 'Sweet Tooth', desc: 'Three sugary looks.', price: 0, contents: { skins: skinIds('candy', CR) } },
-    { id: 'skins-robot', kind: 'skins', name: 'Workshop', desc: 'Two robots, freshly oiled.', price: 0, contents: { skins: skinIds('robot', CR) } },
-    { id: 'skins-animals', kind: 'skins', name: 'Wild Things', desc: 'A cat, a bear, a bunny and a fox.', price: 0, contents: { skins: skinIds('animals', CR) } },
-    { id: 'skins-seasons', kind: 'skins', name: 'All Year Round', desc: 'One look for every season.', price: 0, contents: { skins: skinIds('seasons', CR) } },
-    { id: 'skins-wild', kind: 'skins', name: 'Far Lands', desc: 'Desert wanderer and lava walker.', price: 0, contents: { skins: SKINS.filter(function (s) { return s.theme === 'desert' || s.theme === 'volcano'; }).map(function (s) { return s.id; }) } },
-    { id: 'acc-hats', kind: 'accessories', name: 'Hat Box', desc: 'Five hats for any head.', price: 0, contents: { acc: accIds('hat') } },
-    { id: 'acc-glasses', kind: 'accessories', name: 'Eyewear Case', desc: 'Four ways to look at things.', price: 0, contents: { acc: accIds('glasses') } },
-    { id: 'acc-capes', kind: 'accessories', name: 'Cape Rack', desc: 'Three capes that flap nicely.', price: 0, contents: { acc: accIds('cape') } },
-    { id: 'acc-trails', kind: 'accessories', name: 'Trail Kit', desc: 'Three things to leave behind you.', price: 0, contents: { acc: accIds('trail') } },
-    { id: 'acc-auras', kind: 'accessories', name: 'Glow Jar', desc: 'Three auras to float around you.', price: 0, contents: { acc: accIds('aura') } },
-    { id: 'acc-pets', kind: 'accessories', name: 'Pet Carrier', desc: 'Four little friends to follow you about.', price: 0, contents: { acc: accIds('pet') } },
-    { id: 'acc-drake', kind: 'accessories', name: 'Dragon Egg', desc: 'Hatches into the Baby Drake. Legendary.', price: 0, contents: { acc: ['baby-drake'] } },
-    itemPack('bb-decals-speed', 'boostball', 'Speed Shop', 'Five decals for going fast.', ['bb-decal-flames', 'bb-decal-racing-stripes', 'bb-decal-lightning-bolts', 'bb-decal-checkered-flag', 'bb-decal-carbon-fiber']),
-    itemPack('bb-decals-wild', 'boostball', 'Wild Side', 'Five decals with teeth, stripes or spots.', ['bb-decal-shark-mouth', 'bb-decal-tiger-stripes', 'bb-decal-dragon-scales', 'bb-decal-cow-print', 'bb-decal-skeleton-ribs']),
-    itemPack('bb-decals-tech', 'boostball', 'Late Night', 'Five decals from space and the workshop.', ['bb-decal-galaxy', 'bb-decal-constellations', 'bb-decal-circuit-board', 'bb-decal-wireframe', 'bb-decal-pixel-camo']),
-    itemPack('bb-decals-art', 'boostball', 'Art Class', 'Five decals in loud colours.', ['bb-decal-graffiti-drips', 'bb-decal-comic-book-dots', 'bb-decal-topographic-lines', 'bb-decal-stained-glass', 'bb-decal-honeycomb']),
-    itemPack('bb-decals-weather', 'boostball', 'Hot and Cold', 'Five decals the weather made.', ['bb-decal-lava-cracks', 'bb-decal-frost', 'bb-decal-autumn-leaves', 'bb-decal-rust-bucket', 'bb-decal-wood-paneling']),
-    itemPack('bb-decals-jobs', 'boostball', 'Odd Jobs', 'Six decals for cars with something to do.', ['bb-decal-duct-tape-patches', 'bb-decal-donut-sprinkles', 'bb-decal-bubble-wrap', 'bb-decal-taxi', 'bb-decal-police-cruiser', 'bb-decal-ice-cream-truck']),
-    itemPack('bb-trails-burn', 'boostball', 'Afterburners', 'Six trails that mean business.', ['bb-trail-classic-flame', 'bb-trail-blue-plasma', 'bb-trail-lightning', 'bb-trail-lava', 'bb-trail-water-jet', 'bb-trail-laser-beam']),
-    itemPack('bb-trails-party', 'boostball', 'Party Bag', 'Five trails for a celebration.', ['bb-trail-rainbow', 'bb-trail-confetti', 'bb-trail-hearts', 'bb-trail-music-notes', 'bb-trail-sparkles']),
-    itemPack('bb-trails-weather', 'boostball', 'Light and Fluffy', 'Six trails that float.', ['bb-trail-bubbles', 'bb-trail-snowflakes', 'bb-trail-autumn-leaves', 'bb-trail-feathers', 'bb-trail-soap-suds', 'bb-trail-smoke-rings']),
-    itemPack('bb-trails-odd', 'boostball', 'Odds and Ends', 'Five trails nobody asked for.', ['bb-trail-popcorn', 'bb-trail-rubber-ducks', 'bb-trail-toast-slices', 'bb-trail-dollar-bills', 'bb-trail-slime']),
-    itemPack('bb-trails-night', 'boostball', 'Night Shift', 'Five trails for after dark.', ['bb-trail-stardust', 'bb-trail-pixel-blocks', 'bb-trail-ink', 'bb-trail-ones-and-zeros', 'bb-trail-bats']),
-    itemPack('bb-goals-bang', 'boostball', 'Big Bangs', 'Five loud ways to score.', ['bb-goal-fireworks', 'bb-goal-supernova', 'bb-goal-lightning-strike', 'bb-goal-meteor', 'bb-goal-volcano']),
-    itemPack('bb-goals-party', 'boostball', 'Party Time', 'Five goal parties.', ['bb-goal-confetti-cannon', 'bb-goal-disco-ball-drop', 'bb-goal-pinata-burst', 'bb-goal-popcorn-pop', 'bb-goal-money-rain']),
-    itemPack('bb-goals-science', 'boostball', 'Strange Science', 'Five things that should not happen to a ball.', ['bb-goal-black-hole', 'bb-goal-tornado', 'bb-goal-freeze-and-shatter', 'bb-goal-pixel-shatter', 'bb-goal-flock-of-birds']),
-    itemPack('bb-goals-giant', 'boostball', 'Giant Trouble', 'Six very big surprises.', ['bb-goal-giant-foot-stomp', 'bb-goal-ufo-abduction', 'bb-goal-shark-attack', 'bb-goal-giant-airhorn', 'bb-goal-pumpkin-splat', 'bb-goal-goal-letters']),
-    itemPack('bb-toppers', 'boostball', 'Aerial Shop', 'Six things to stick on your aerial.', ['bb-topper-tennis-ball', 'bb-topper-gold-star', 'bb-topper-bath-duck', 'bb-topper-mini-pumpkin', 'bb-topper-pennant', 'bb-topper-eyeball']),
-    itemPack('bb-hats', 'boostball', 'Roof Rack', 'Six hats for a car.', ['bb-hat-traffic-cone', 'bb-hat-top-hat', 'bb-hat-crown', 'bb-hat-propeller-beanie', 'bb-hat-cowboy-hat', 'bb-hat-chef-hat']),
-    itemPack('bb-wheels', 'boostball', 'Tyre Fitter', 'Four sets of wheels.', ['bb-wheels-five-spoke', 'bb-wheels-discs', 'bb-wheels-cross', 'bb-wheels-gold-rims']),
-    itemPack('bb-engines', 'boostball', 'Under the Bonnet', 'Four engine sounds. Only you hear yours.', ['bb-engine-purr', 'bb-engine-buzz', 'bb-engine-rumble', 'bb-engine-whirr']),
-    itemPack('ss-liveries-classic', 'slipstream', 'Paint Shop', 'Four liveries in your team colours.', ['ss-livery-two-tone-classic', 'ss-livery-retro-stripes', 'ss-livery-pastel', 'ss-livery-checkered']),
-    itemPack('ss-liveries-loud', 'slipstream', 'Show Car', 'Four liveries that get looked at.', ['ss-livery-matte-black-with-neon', 'ss-livery-chrome', 'ss-livery-carbon', 'ss-livery-flames']),
-    itemPack('ss-helmets-fast', 'slipstream', 'Helmet Rack', 'Four helmets that look quick.', ['ss-helmet-flames-helmet', 'ss-helmet-checkered-helmet', 'ss-helmet-lightning-helmet', 'ss-helmet-chrome-visor']),
-    itemPack('ss-helmets-wild', 'slipstream', 'Wild Lids', 'Five helmets with a face.', ['ss-helmet-shark-helmet', 'ss-helmet-skull-helmet', 'ss-helmet-tiger-helmet', 'ss-helmet-eyeball', 'ss-helmet-cat-ears']),
-    itemPack('ss-helmets-odd', 'slipstream', 'Odd Lids', 'Six helmets that are really something else.', ['ss-helmet-galaxy-helmet', 'ss-helmet-disco-ball', 'ss-helmet-watermelon-helmet', 'ss-helmet-eight-ball', 'ss-helmet-pumpkin-helmet', 'ss-helmet-pizza-helmet']),
-    itemPack('ss-effects-air', 'slipstream', 'Clean Air', 'Four boost effects.', ['ss-effect-white-air-streaks', 'ss-effect-vapor-trail', 'ss-effect-flames', 'ss-effect-sparks']),
-    itemPack('ss-effects-show', 'slipstream', 'Light Show', 'Four brighter boost effects.', ['ss-effect-electric-arcs', 'ss-effect-rainbow', 'ss-effect-confetti', 'ss-effect-purple-plasma']),
-    itemPack('ss-extras', 'slipstream', 'Pit Wall Party', 'Five tyre smoke colours and two podium celebrations.', ['ss-smoke-pink-tyre-smoke', 'ss-smoke-blue-tyre-smoke', 'ss-smoke-green-tyre-smoke', 'ss-smoke-purple-tyre-smoke', 'ss-smoke-gold-tyre-smoke', 'ss-podium-confetti-podium', 'ss-podium-fireworks-podium']),
-    // Wave 2 packs (19 Nov 2026): skins of the new themes (common to rare; epic and legendary come from chests) and accessories.
-    { id: 'skins-team', kind: 'skins', name: 'Kickoff', desc: 'Six team-sport kits: soccer, hoops, gridiron, baseball, hockey and tennis.', price: 0, contents: { skins: ['striker', 'point-guard', 'lineman', 'slugger', 'puck-chaser', 'baseline-ace'] } },
-    { id: 'skins-solo', kind: 'skins', name: 'Personal Best', desc: 'Six looks for track, pool, golf, skatepark, surf and snow.', price: 0, contents: { skins: ['sprinter', 'lap-swimmer', 'fairway-pro', 'skate-rat', 'surf-rider', 'slope-racer'] } },
-    { id: 'skins-sideline', kind: 'skins', name: 'Sideline', desc: 'The referee, the coach, the cheer captain and the hawk mascot.', price: 0, contents: { skins: ['referee', 'coach', 'cheer-captain', 'hawk-mascot'] } },
-    { id: 'skins-ring', kind: 'skins', name: 'Ring and Mat', desc: 'A boxer, a black belt, a fencer and a wrestling champ.', price: 0, contents: { skins: ['prizefighter', 'black-belt', 'fencer', 'title-belt'] } },
-    { id: 'skins-pros', kind: 'skins', name: 'Pro Tour', desc: 'A racing driver and a goalkeeper.', price: 0, contents: { skins: ['pole-position', 'safe-hands'] } },
-    { id: 'skins-pirates', kind: 'skins', name: 'Jolly Crew', desc: 'Six pirates, from the deckhand to the captain. Eye patches included.', price: 0, contents: { skins: ['deckhand', 'sea-dog', 'lookout', 'first-mate', 'buccaneer', 'pirate-captain'] } },
-    { id: 'skins-office', kind: 'skins', name: 'Corner Office', desc: 'A suit and tie, a banker and a tracksuit tough guy.', price: 0, contents: { skins: ['nine-to-five', 'banker', 'tracksuit-tough'] } },
-    { id: 'skins-speakeasy', kind: 'skins', name: 'Speakeasy', desc: 'Pinstripes, a detective, a bodyguard, a tuxedo and a secret agent.', price: 0, contents: { skins: ['roaring-twenties', 'gumshoe', 'bodyguard', 'black-tie', 'secret-agent'] } },
-    { id: 'skins-scrap', kind: 'skins', name: 'Scrap Heap', desc: 'Four new robots, from tin toy to android.', price: 0, contents: { skins: ['retro-tin-bot', 'vacuum-bot', 'junkyard-bot', 'sleek-android'] } },
-    { id: 'skins-tales', kind: 'skins', name: 'Tall Tales', desc: 'Two wizards, a ninja, a mummy, a hero and a rock star.', price: 0, contents: { skins: ['apprentice-wizard', 'wise-wizard', 'night-ninja', 'wrapped-up', 'bolt-guardian', 'rock-star'] } },
-    { id: 'skins-everyday', kind: 'skins', name: 'Day Job', desc: 'An astronaut, a chef, a firefighter and a DJ.', price: 0, contents: { skins: ['mission-specialist', 'head-chef', 'firefighter', 'turntable-dj'] } },
-    { id: 'skins-critters', kind: 'skins', name: 'Critters and Snacks', desc: 'A panda, a penguin, a tiger, a pizza slice, a pumpkin and a snow day.', price: 0, contents: { skins: ['panda', 'penguin', 'tiger', 'pizza-slice', 'pumpkin-patch', 'snow-day'] } },
-    { id: 'acc-kitbag', kind: 'accessories', name: 'Kit Bag', desc: 'Sports headgear, eye black and two ball trails.', price: 0, contents: { acc: ['ball-cap', 'sweatband', 'hockey-helmet', 'football-helmet', 'racing-helmet', 'eye-black', 'soccer-trail', 'football-trail', 'number-cape'] } },
-    { id: 'acc-pirate', kind: 'accessories', name: 'Pirate Kit', desc: 'Eye patch, bandana, tricorn, a parrot and a trail of gold coins.', price: 0, contents: { acc: ['eye-patch', 'bandana', 'tricorn', 'parrot', 'doubloon-trail'] } },
-    { id: 'acc-sharp', kind: 'accessories', name: 'Sharp Dresser', desc: 'Fedora, bowler, flat cap, fur hat, bow tie, gold chain and shades.', price: 0, contents: { acc: ['fedora', 'bowler', 'flat-cap', 'fur-hat', 'bow-tie', 'gold-chain', 'dark-shades', 'aviators'] } },
-    { id: 'acc-stage', kind: 'accessories', name: 'Showtime', desc: 'Spotlight, confetti, camera flashes, headphones and a music trail.', price: 0, contents: { acc: ['spotlight', 'confetti-pop', 'camera-flash', 'dj-headphones', 'music-trail'] } },
-    { id: 'acc-gadgets', kind: 'accessories', name: 'Gadget Box', desc: 'A cyborg eye, a robot pup, a drone and a penguin chick who came along anyway.', price: 0, contents: { acc: ['cyborg-eye', 'robo-pup', 'drone-buddy', 'penguin-chick'] } },
-    { id: 'acc-kraken', kind: 'accessories', name: 'Message in a Bottle', desc: 'Uncorks the Pocket Kraken. Legendary.', price: 0, contents: { acc: ['pocket-kraken'] } }
-  ];
-  // Skin and accessory packs cost the sum of their items' prices, like the game item packs.
-  PACKS.forEach(function (p) { if (p.kind === 'skins' || p.kind === 'accessories') p.price = sumPrice(p.contents.skins || p.contents.acc); });
-  var PACKS_BY_ID = {}; PACKS.forEach(function (p) { PACKS_BY_ID[p.id] = p; });
-  // A pack by id, or one item on its own as 'item:<id>' (at its price-book price, itemPrice). Items a game hands over itself
-  // (give) are not sold, and nor are the items still on the back end (SOON_ITEMS). Emerald pack ids (wallet.js) give null here.
-  var ONE = {};
-  function pack(id) {
-    if (PACKS_BY_ID[id]) return PACKS_BY_ID[id];
-    var m = /^item:(.+)$/.exec(String(id || '')), it = m && anyItem(m[1]);
-    if (!it || it.give) return null;
-    if (!ONE[id]) {
-      var c = SKINS_BY_ID[it.id] ? { skins: [it.id] } : ACC_BY_ID[it.id] ? { acc: [it.id] } : { items: [it.id] };
-      ONE[id] = { id: id, kind: 'one', game: it.game, name: it.name, desc: it.desc, price: itemPrice(it), contents: c };
+  // ---------------- Drops ----------------
+  // Everything bought with emeralds is a drop: a pool of items (each as likely as RARITY says) that gives one at random.
+  //   'draw'                  the skin chest: every Back Room skin. CHEST_PRICE, whatever its skins cost
+  //   'drop:acc'              the accessory chest: every accessory
+  //   'drop:<game>'           everything on sale in one game
+  //   'drop:<game>:<slot>'    one kind of thing in it, for a slot with at least KIND_MIN items of KIND_RARITIES rarities
+  //                           (not when it is the game's only slot). Fewer things in the pool, so a better chance at each.
+  // A drop's price is DROP_SHARE of the average item's list price (itemPrice, weighted by the odds), at a LADDER price and
+  // never below the lowest; the refund for an item already owned is REFUND_SHARE of the drop's price, so opening drops can
+  // never make mangos. functions/_prices.js works out the same numbers for the server, live price changes included
+  // (server-data.js and the server tests compare them): change both together.
+  // A drop: { id, game ('' for the Back Room's own), slot ('' for a whole game), name, desc, items [ids], groups { rarity:
+  // [ids] }, total (the weights in play), price, refund (mangos), odds [{ id, name, color, items, pct }] }.
+  // What is bought is a pack: one drop, or 5 or 10 at once ('draw-1', 'draw-5', 'draw-10'; 'drop:boostball',
+  // 'drop:boostball*5', ...), no discount: { id, kind: 'draws', drop, name, desc, price, refund, contents: { draws } }.
+  // Emerald packs (real money) are wallet.js's EMERALD_PACKS; their ids give null here, and so does 'item:<id>'.
+  var DROP_SHARE = 0.2, REFUND_SHARE = 0.4, KIND_MIN = 8, KIND_RARITIES = 3, DROP_COUNTS = [1, 5, 10];
+  var DROPS = null, DROPS_BY_ID = null;
+  function makeDrop(id, game, slot, name, desc, items) {
+    var d = { id: id, game: game, slot: slot, name: name, desc: desc, items: items.map(function (it) { return it.id; }), groups: {}, total: 0, price: 0, refund: 0, odds: [] };
+    items.forEach(function (it) { (d.groups[it.rarity] = d.groups[it.rarity] || []).push(it.id); });
+    RARITY.forEach(function (r) { if (d.groups[r.id]) d.total += r.w; });
+    d.odds = RARITY.filter(function (r) { return d.groups[r.id]; }).map(function (r) { return { id: r.id, name: r.name, color: r.color, items: d.groups[r.id].length, pct: r.w * 100 / d.total }; });
+    return d;
+  }
+  function priceDrop(d) {
+    if (d.id === 'draw') d.price = CHEST_PRICE;
+    else {
+      var avg = 0;
+      RARITY.forEach(function (r) { var g = d.groups[r.id]; if (!g) return; var t = 0; g.forEach(function (id) { t += priceUsd(anyItem(id)); }); avg += r.w / d.total * t / g.length; });
+      d.price = usdToMangos(snapUsd(avg * DROP_SHARE));
     }
-    return ONE[id];
+    d.refund = Math.round(d.price * REFUND_SHARE);
+  }
+  function sold(it) { return !it.give; }
+  function allDrops() {
+    if (DROPS) return DROPS;
+    DROPS = [makeDrop('draw', '', 'skin', 'Skin Chest', 'One skin for your avatar.', SKINS.filter(sold)), makeDrop('drop:acc', '', '', 'Accessory Chest', 'One hat, pair of glasses, cape, trail, aura or pet.', ACCESSORIES.filter(sold))];
+    Object.keys(GAMES).forEach(function (g) {
+      var all = gameItems(g).filter(sold), G = GAMES[g]; if (!all.length) return;
+      DROPS.push(makeDrop('drop:' + g, g, '', G.name + ' Drop', 'One thing to wear or use in ' + G.name + '.', all));
+      var slots = G.slots.filter(function (sl) { return all.some(function (it) { return it.slot === sl[0]; }); });
+      if (slots.length > 1) slots.forEach(function (sl) {
+        var its = all.filter(function (it) { return it.slot === sl[0]; }), rar = {}; its.forEach(function (it) { rar[it.rarity] = 1; });
+        if (its.length >= KIND_MIN && Object.keys(rar).length >= KIND_RARITIES) DROPS.push(makeDrop('drop:' + g + ':' + sl[0], g, sl[0], G.name + ': ' + sl[1], 'Only ' + sl[1].toLowerCase() + '.', its));
+      });
+    });
+    DROPS_BY_ID = {};
+    DROPS.forEach(function (d) { priceDrop(d); DROPS_BY_ID[d.id] = d; });
+    return DROPS;
+  }
+  function drop(id) { allDrops(); return Object.prototype.hasOwnProperty.call(DROPS_BY_ID, id) ? DROPS_BY_ID[id] : null; }
+  // The drops of one game ('' or nothing: the Back Room's own two).
+  function drops(game) { return allDrops().filter(function (d) { return d.game === (game || ''); }); }
+  // Every drop that can give this item, the narrowest pool (the best chance) first.
+  function dropsWith(itemId) { return allDrops().filter(function (d) { return d.items.indexOf(itemId) >= 0; }).sort(function (a, b) { return a.items.length - b.items.length; }); }
+  // The chance (0 to 1) that one roll of d gives this item.
+  function chance(d, itemId) { var it = anyItem(itemId), g = it && d.groups[it.rarity]; return g && g.indexOf(itemId) >= 0 ? RARITY_BY_ID[it.rarity].w / d.total / g.length : 0; }
+  // How to get one item, for a locker that shows a look nobody can simply buy: { id, name, pct (the chance per opening, as
+  // text without the %), price (mangos) } of the drop with the best chance of it. null: it is in no drop that is on sale.
+  function pctText(x) { return String(+x.toFixed(x >= 0.95 ? 1 : 2)); }
+  function odds(itemId) { var d = dropsWith(itemId)[0]; return d ? { id: d.id, name: d.name, pct: pctText(chance(d, itemId) * 100), price: d.price } : null; }
+  function packId(dropId, n) { return dropId === 'draw' ? 'draw-' + (n || 1) : dropId + (n > 1 ? '*' + n : ''); }
+  function pack(id) {
+    id = String(id || '');
+    var m = /^(draw)-(\d+)$/.exec(id) || /^(drop:[a-z0-9-]+(?::[a-z0-9]+)?)(?:\*(\d+))?$/.exec(id), n = m ? +(m[2] || 1) : 0, d = m && DROP_COUNTS.indexOf(n) >= 0 ? drop(m[1]) : null;
+    if (!d || packId(d.id, n) !== id) return null;
+    return { id: id, kind: 'draws', drop: d, game: d.game, name: n > 1 ? n + ' × ' + d.name : d.name, desc: d.desc, price: n * d.price, refund: d.refund, contents: { draws: n } };
   }
   // Live prices (see LIVE above): O as the server sends it (the wallet's state.prices), or null for the prices written here.
-  // Works every price out again (PRICE, PRICE_USD, packs, single items) and tells the page with a 'backroom:prices' event.
+  // Works every price out again (PRICE, PRICE_USD, the drops) and tells the page with a 'backroom:prices' event.
   // -> true when anything changed.
   function setPrices(O) {
     var next = O && typeof O === 'object' && O.k === 'prices' && O.v === 1 ? O : null;
     if (JSON.stringify(next) === JSON.stringify(LIVE)) return false;
     LIVE = next;
     Object.keys(RARITY_IX).forEach(function (r) { PRICE_USD[r] = priceUsd({ rarity: r }); PRICE[r] = usdToMangos(PRICE_USD[r]); });
-    PACKS.forEach(function (p) { var ids = p.contents.skins || p.contents.acc || p.contents.items; if (ids) p.price = sumPrice(ids); });
-    ONE = {};
+    if (DROPS) DROPS.forEach(priceDrop);
     try { document.dispatchEvent(new CustomEvent('backroom:prices')); } catch (e) {}
     return true;
   }
@@ -2910,13 +2883,14 @@
     do { x = next(); } while (x >= lim);
     return x % n;
   }
-  // One draw: { rarity, skin } at the RARITY weights, then one skin of that rarity, all equally likely.
-  function roll(next) {
-    next = next || sharedCrypto || (sharedCrypto = cryptoNext());
-    var r = below(next, RARITY_TOTAL), acc = 0, rar = RARITY[RARITY.length - 1];
-    for (var i = 0; i < RARITY.length; i++) { acc += RARITY[i].w; if (r < acc) { rar = RARITY[i]; break; } }
-    var list = BY_RARITY[rar.id];
-    return { rarity: rar.id, skin: list[below(next, list.length)].id };
+  // One roll of a drop (the skin chest without one): { rarity, item } at the RARITY weights of the rarities its pool has, then
+  // one item of that rarity, all equally likely.
+  function roll(next, d) {
+    next = next || sharedCrypto || (sharedCrypto = cryptoNext()); d = d || drop('draw');
+    var here = RARITY.filter(function (r) { return d.groups[r.id]; }), r = below(next, d.total), acc = 0, rar = here[here.length - 1];
+    for (var i = 0; i < here.length; i++) { acc += here[i].w; if (r < acc) { rar = here[i]; break; } }
+    var list = d.groups[rar.id];
+    return { rarity: rar.id, item: list[below(next, list.length)] };
   }
 
   // ---------------- Locker ----------------
@@ -3070,17 +3044,18 @@
 
   // ---------------- Buying ----------------
   function W() { return window.BackRoomWallet && window.BackRoomWallet.spend ? window.BackRoomWallet : null; }
-  // What buying a pack would give, before paying: how many of its items are already owned (skin and accessory packs).
-  function preview(packId) {
-    var p = pack(packId); if (!p) return null;
-    var L = load(), items = (p.contents.skins || []).concat(p.contents.acc || [], p.contents.items || []);
-    var have = items.filter(function (id) { return L.s.indexOf(id) >= 0 || L.a.indexOf(id) >= 0 || L.g.indexOf(id) >= 0; }).length;
-    return { pack: p, items: items.length, have: have, all: items.length > 0 && have === items.length };
+  // What a drop still has for this player, before paying: { pack, items (in its pool), have (owned already), all }.
+  function preview(id) {
+    var p = pack(id); if (!p) return null;
+    var L = load(), own = {}; L.s.concat(L.a, L.g).forEach(function (x) { own[x] = 1; });
+    var have = p.drop.items.filter(function (x) { return own[x]; }).length;
+    return { pack: p, items: p.drop.items.length, have: have, all: have === p.drop.items.length };
   }
-  // buy(packId, opts) → { ok, reason?, spent (mangos), got: { skins: [], acc: [], items: [], draws: [{ rarity, skin, dup }] }, refund (mangos), balance }
-  // packId: a PACKS id, or 'item:<id>' for one item. opts.next: a random-number source for chests (tests). Reasons: off,
-  // unknown, money (emerald packs: wallet.js EMERALD_PACKS and PAYMENTS), owned (you already own everything in it),
-  // wallet (no wallet.js), funds (not enough mangos).
+  // buy(packId, opts) → { ok, reason?, spent (mangos), got: { draws: [{ rarity, item, dup, roll }] }, refund (mangos), balance }
+  // packId: see Drops ('draw-1', 'drop:boostball', 'drop:boostball:decal*5'). opts.next: a random-number source (tests).
+  // roll: the server's id for that roll, for reroll(). Reasons: off, unknown, chance ('item:<id>': nothing is sold on its
+  // own), money (emerald packs: wallet.js EMERALD_PACKS and PAYMENTS), wallet (no wallet.js), funds (not enough mangos).
+  // A pool the player already owns in full is still sold when asked for (the shop's buttons say Complete and stay shut).
   function emeraldPack(id) { var w = W(); return w && w.EMERALD_PACKS ? w.EMERALD_PACKS.filter(function (e) { return e.id === id; })[0] : null; }
   // With the server wallet buy() returns a PROMISE of the same answer (the server buys, rolls and fills the locker;
   // extra reasons: signin, closed, server, duplicate, with a message). Callers: Promise.resolve(buy(id)).then(...).
@@ -3089,9 +3064,7 @@
     if (!on()) return { ok: false, reason: 'off' };
     if (server()) return serverBuy(p, packId);
     if (!p && emeraldPack(packId)) return { ok: false, reason: 'money', checkout: W().PAYMENTS.checkout(packId) };
-    if (!p) return { ok: false, reason: 'unknown' };
-    var pv = preview(packId);
-    if (pv.all) return { ok: false, reason: 'owned' };
+    if (!p) return { ok: false, reason: /^item:/.test(packId) ? 'chance' : 'unknown' };
     var w = W(); if (!w) return { ok: false, reason: 'wallet' };
     var free = !!(w.unlimited && w.unlimited());     // a captain: never charged (wallet.js spend() takes nothing)
     if (!free && w.balance() < p.price) return { ok: false, reason: 'funds', need: p.price - w.balance() };
@@ -3102,33 +3075,39 @@
   }
   function serverBuy(p, packId) {
     if (!p && emeraldPack(packId)) return Promise.resolve({ ok: false, reason: 'money' });
-    if (!p) return Promise.resolve({ ok: false, reason: 'unknown' });
-    if (preview(packId).all) return Promise.resolve({ ok: false, reason: 'owned' });
+    if (!p) return Promise.resolve({ ok: false, reason: /^item:/.test(packId) ? 'chance' : 'unknown' });
     var w = W(); if (!w || !w._buy) return Promise.resolve({ ok: false, reason: 'wallet' });
-    var dm = /^draw-(\d+)$/.exec(p.id);
-    return (dm ? w._chest(+dm[1]) : w._buy(p.id)).then(function (r) {
+    return w._buy(p.id).then(function (r) {
       if (!r || !r.ok) return r || { ok: false, reason: 'server' };
-      var got = { skins: (r.got && r.got.skins) || [], acc: (r.got && r.got.acc) || [], items: (r.got && r.got.items) || [], draws: (r.got && r.got.draws) || [] };
-      var L = load(), first = got.skins[0] || (got.draws[0] && got.draws[0].skin);
-      if (!L.e.skin && first && L.s.indexOf(first) >= 0) { L.e.skin = first; save(L); }
+      var got = { draws: (r.got && r.got.draws) || [] };
+      wearFirst(got);
       return { ok: true, pack: p.id, spent: r.spent, got: got, refund: r.refund || 0, balance: r.balance };
     });
   }
-  // Put what a pack (or one item, or chests) holds into the real locker, opening chests here. Pays nothing: the caller
-  // pays the refund for duplicates (buy() above, or wallet.js's grant() for a gift). -> { got, dups, refund }
+  // The first skin ever won is worn straight away, so there is something to see.
+  function wearFirst(got) {
+    var L = load(); if (L.e.skin) return;
+    var first = got.draws.filter(function (x) { return SKINS_BY_ID[x.item] && L.s.indexOf(x.item) >= 0; })[0];
+    if (first) { L.e.skin = first.item; save(L); }
+  }
+  // Swap one roll for another at the same odds: rollId is a bought roll's id (buy()'s got.draws[].roll, or wallet.js rolls()).
+  // The old item goes back (or the mangos its duplicate paid), and the new roll is never the same item. The server wallet
+  // only: one a month, never saved up. A promise of { ok, reason?, message?, from (item id), got, refund, balance }.
+  function reroll(rollId) {
+    var w = W(); if (!on() || !server() || !w || !w._reroll) return Promise.resolve({ ok: false, reason: 'off' });
+    return w._reroll(rollId).then(function (r) { if (r && r.ok) wearFirst(r.got); return r || { ok: false, reason: 'server' }; });
+  }
+  // Roll a pack's drops into the real locker. Pays nothing: the caller pays the refund for duplicates (buy() above, or
+  // wallet.js's grant() for a gift). -> { got, dups, refund }
   function fill(p, opts) {
-    var L = load(true), got = { skins: [], acc: [], items: [], draws: [] }, dups = 0, next = opts && opts.next;
-    (p.contents.items || []).forEach(function (id) { if (L.g.indexOf(id) < 0) { L.g.push(id); got.items.push(id); } else dups++; });
-    (p.contents.skins || []).forEach(function (id) { if (L.s.indexOf(id) < 0) { L.s.push(id); got.skins.push(id); } else dups++; });
-    (p.contents.acc || []).forEach(function (id) { if (L.a.indexOf(id) < 0) { L.a.push(id); got.acc.push(id); } else dups++; });
-    for (var i = 0; i < (p.contents.draws || 0); i++) {
-      var r = roll(next), dup = L.s.indexOf(r.skin) >= 0;
-      if (dup) dups++; else L.s.push(r.skin);
-      got.draws.push({ rarity: r.rarity, skin: r.skin, dup: dup });
+    var L = load(true), got = { draws: [] }, dups = 0, next = opts && opts.next;
+    for (var i = 0; i < p.contents.draws; i++) {
+      var r = roll(next, p.drop), list = SKINS_BY_ID[r.item] ? L.s : ACC_BY_ID[r.item] ? L.a : L.g, dup = list.indexOf(r.item) >= 0;
+      if (dup) dups++; else list.push(r.item);
+      got.draws.push({ rarity: r.rarity, item: r.item, dup: dup });
     }
-    if (!L.e.skin && L.s.length) L.e.skin = (got.skins[0] || (got.draws[0] && got.draws[0].skin) || L.s[0]);
-    save(L);
-    return { got: got, dups: dups, refund: dups * DUP_REFUND };
+    save(L); wearFirst(got);
+    return { got: got, dups: dups, refund: dups * p.refund };
   }
   // A gift arriving (wallet.js's grant('gift'), the only caller): fill the locker with what packId holds, free.
   function receive(packId, opts) { var p = pack(packId); if (!on() || server() || !p) return null; var f = fill(p, opts); f.pack = p; return f; }
@@ -3574,6 +3553,24 @@
       case 'helmet': d = P('M10 38 C10 14 54 14 54 38 L54 46 L10 46 Z', a, INK, 2) + R(30, 28, 24, 10, 4, b, ' stroke="' + INK + '" stroke-width="1.5"'); break;
       case 'effect': case 'smoke': d = C(50, 32, 9, a) + C(36, 32, 7, a, ' opacity=".8"') + C(24, 32, 5.5, b, ' opacity=".8"') + C(14, 32, 4, b, ' opacity=".6"') + C(7, 32, 2.6, b, ' opacity=".4"') + C(50, 32, 4, WH, ' opacity=".7"'); break;
       case 'podium': d = star(32, 32, 27, a, 10, .55) + star(32, 32, 17, b, 8, .5) + C(32, 32, 6, WH); break;
+      case 'outfit': case 'skin': case 'driver': case 'costume': case 'kit': case 'seat': case 'dance': case 'emote': case 'premium': case 'colour': case 'pattern': case 'pants':   // a player
+        d = P('M10 60 C10 40 20 35 32 35 C44 35 54 40 54 60 Z', a, INK, 2) + P('M26 36 L32 46 L38 36 Z', b) + C(32, 21, 12, '#F1C9A0', ' stroke="' + INK + '" stroke-width="2"') + P('M20 20 C20 6 44 6 44 20 C38 15 26 15 20 20 Z', b, INK, 1.5); break;
+      case 'alien': d = P('M10 60 C10 44 20 38 32 38 C44 38 54 44 54 60 Z', b, INK, 2) + P('M32 6 C48 6 52 20 46 32 C42 40 36 43 32 43 C28 43 22 40 18 32 C12 20 16 6 32 6 Z', a, INK, 2) + '<ellipse cx="25" cy="25" rx="4.5" ry="7" fill="' + INK + '"/><ellipse cx="39" cy="25" rx="4.5" ry="7" fill="' + INK + '"/>'; break;
+      case 'kart': case 'car': d = P('M4 42 L7 32 L18 29 L26 19 L42 19 L49 29 L60 33 L60 42 Z', a, INK, 2) + P('M24 28 L30 22 L40 22 L44 28 Z', b) + C(18, 43, 7, INK) + C(47, 43, 7, INK) + C(18, 43, 3, '#C8D2DC') + C(47, 43, 3, '#C8D2DC'); break;
+      case 'color': case 'animal': case 'design': case 'object': case 'head': d = P('M10 48 C22 58 24 38 34 40 C46 42 48 28 44 20', null, INK, 15) + P('M10 48 C22 58 24 38 34 40 C46 42 48 28 44 20', null, a, 11) + P('M12 50 C22 55 25 39 34 40 C43 42 46 30 44 24', null, b, 3, ' stroke-dasharray="4 5"') + C(43, 17, 9, a, ' stroke="' + INK + '" stroke-width="2"') + C(40, 15, 2.4, WH) + C(47, 15, 2.4, WH) + C(40, 15, 1.1, INK) + C(47, 15, 1.1, INK); break;
+      case 'pack': d = R(16, 16, 32, 40, 9, a, ' stroke="' + INK + '" stroke-width="2"') + P('M24 16 C24 6 40 6 40 16', null, INK, 3) + R(21, 36, 22, 14, 4, b, ' stroke="' + INK + '" stroke-width="1.5"'); break;
+      case 'glider': d = P('M6 34 C8 10 56 10 58 34 C50 28 44 28 41 34 C36 28 28 28 23 34 C20 28 14 28 6 34 Z', a, INK, 2) + P('M23 34 C24 20 28 14 32 13 C36 14 40 20 41 34 C36 28 28 28 23 34 Z', b) + P('M32 32 L32 54', null, INK, 3); break;
+      case 'gun': case 'wrap': d = P('M4 24 L58 24 L58 32 L38 32 L34 40 L26 40 L22 54 L10 54 L14 36 L4 34 Z', a, INK, 2) + P('M18 24 L28 24 L22 34 L14 34 Z', b) + P('M36 24 L44 24 L44 32 L36 32 Z', b); break;
+      case 'tool': case 'pick': d = P('M14 54 L40 24', null, INK, 9) + P('M14 54 L40 24', null, b, 5) + P('M30 14 C40 8 54 16 54 30 L46 34 L28 20 Z', a, INK, 2); break;
+      case 'egg': d = P('M32 5 C48 5 54 28 54 38 C54 51 44 59 32 59 C20 59 10 51 10 38 C10 28 16 5 32 5 Z', a, INK, 2) + P('M11 40 L19 34 L26 41 L33 34 L40 41 L47 34 L53 40', null, b, 4); break;
+      case 'face': d = C(32, 32, 25, '#F1C9A0', ' stroke="' + INK + '" stroke-width="2"') + R(12, 23, 18, 12, 5, a, ' stroke="' + INK + '" stroke-width="2"') + R(34, 23, 18, 12, 5, a, ' stroke="' + INK + '" stroke-width="2"') + P('M22 45 C28 50 36 50 42 45', null, b, 4); break;
+      case 'banner': d = P('M14 6 L14 60', null, '#C8D2DC', 4) + P('M16 9 L56 14 L46 25 L56 37 L16 40 Z', a, INK, 2) + C(30, 25, 7, b); break;
+      case 'lantern': case 'flame': d = P('M32 5 C48 22 52 32 48 44 C45 54 39 59 32 59 C25 59 19 54 16 44 C12 32 20 26 26 16 C28 13 31 9 32 5 Z', a, INK, 2) + P('M32 28 C40 38 41 43 39 49 C37 54 35 55 32 55 C29 55 26 53 25 49 C23 43 28 38 32 28 Z', b); break;
+      case 'nose': d = P('M8 32 C8 20 30 12 54 22 L54 42 C30 52 8 44 8 32 Z', a, INK, 2) + P('M54 22 C46 26 46 38 54 42 Z', b) + C(9, 32, 4, b); break;
+      case 'paint': case 'fruit': case 'blocks': case 'tiles': case 'build': d = [[8, 8, a], [34, 8, b], [8, 34, b], [34, 34, a]].map(function (q) { return R(q[0], q[1], 22, 22, 5, q[2], ' stroke="' + INK + '" stroke-width="2"') + R(q[0] + 4, q[1] + 3, 14, 4, 2, WH, ' opacity=".35"'); }).join(''); break;
+      case 'board': case 'wall': case 'felt': case 'back': case 'tunnel': d = R(6, 8, 52, 48, 8, a, ' stroke="' + INK + '" stroke-width="2"') + R(13, 15, 38, 34, 5, b) + R(13, 15, 38, 34, 5, 'none', ' stroke="' + WH + '" stroke-width="1.5" opacity=".4"') + P('M22 15 L13 26 M40 15 L13 47 M51 24 L27 49 M51 42 L44 49', null, a, 3, ' opacity=".55"'); break;
+      case 'burst': case 'boom': case 'splash': case 'poof': case 'wreck': case 'win': case 'clear': case 'pop': case 'cheer': case 'victory': case 'elim': case 'celebrate': case 'caught': case 'crack': case 'reward':
+        d = star(32, 32, 27, a, 10, .55) + star(32, 32, 17, b, 8, .5) + C(32, 32, 6, WH); break;
       default: d = P('M10 26 L22 26 L34 14 L34 50 L22 38 L10 38 Z', a, INK, 2) + P('M41 22 C47 28 47 36 41 42 M47 16 C57 26 57 38 47 48', null, b, 3);
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="' + (size || 64) + '" height="' + (size || 64) + '" aria-hidden="true" focusable="false">' + d + '</svg>';
@@ -3645,7 +3642,8 @@
     // Only the captains' preview on a hub page is on: wallet.js then asks the server nothing (the chip shows ∞ anyway).
     hubPreview: function () { return hubPreview() && !payments() && !api.ENABLED; },
     SKINS: SKINS, ACCESSORIES: ACCESSORIES, SKINS_BY_ID: SKINS_BY_ID, ACCESSORIES_BY_ID: ACC_BY_ID, SLOTS: SLOTS, SLOT_NAMES: SLOT_NAMES,
-    RARITY: RARITY, RARITY_BY_ID: RARITY_BY_ID, RARITY_TOTAL: RARITY_TOTAL, PACKS: PACKS, PACKS_BY_ID: PACKS_BY_ID,
+    RARITY: RARITY, RARITY_BY_ID: RARITY_BY_ID, RARITY_TOTAL: RARITY_TOTAL,
+    drops: drops, drop: drop, dropsWith: dropsWith, chance: chance, odds: odds, pctText: pctText, packId: packId, item: anyItem, DROP_COUNTS: DROP_COUNTS, DROP_SHARE: DROP_SHARE, REFUND_SHARE: REFUND_SHARE,
     PRICE: PRICE, PRICE_USD: PRICE_USD, CHEST_USD: CHEST_USD, usdToMangos: usdToMangos, CHEST_PRICE: CHEST_PRICE, DUP_REFUND: DUP_REFUND, pack: pack,
     roll: roll, seeded: seeded, below: below,
     owned: function () { if (!on()) return { skins: [], accessories: [], items: [] }; var L = load(); return { skins: L.s.slice(), accessories: L.a.slice(), items: L.g.slice() }; },
@@ -3658,9 +3656,8 @@
     setPrices: setPrices, livePrices: function () { return LIVE; },
     grant: grant,
     equip: equip, unequip: unequip, equipped: equipped,
-    preview: preview, buy: buy, _receive: receive, captain: cap,
-    // The skin and accessory ids an account's mirrored locker (wallet.js's cleaned w: s and a bitmasks) holds.
-    _owns: function (r) { return fromMask(r && r.s).map(function (n) { return SKIN_BY_NO[n]; }).concat(fromMask(r && r.a).map(function (n) { return ACC_BY_NO[n]; })).filter(Boolean).map(function (x) { return x.id; }); }, draw: function (n, opts) { return buy('draw-' + (n === 5 || n === 10 ? n : 1), opts); },
+    preview: preview, buy: buy, reroll: reroll, _receive: receive, captain: cap,
+    draw: function (n, opts) { return buy('draw-' + (n === 5 || n === 10 ? n : 1), opts); },
     avatarSvg: avatarSvg, texture: texture,
     _mirror: function () { return on() ? mirror() : null; }, _join: join, _adopt: adopt
   };

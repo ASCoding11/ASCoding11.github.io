@@ -89,9 +89,11 @@ function wireOf(k){if(!k)return '';const w=SLOTS.map(s=>((k[s]|0)>=1&&(k[s]|0)<=
 // ---------------- what this player wears ----------------
 const cat=()=>{const C=window.BackRoomCosmetics;return C&&C.gameItems?C:null};
 const FREE=()=>{const C=cat();return !(C&&C.on&&C.on())};
+const can=(slot,no)=>!window.GameShop||GameShop.has(slot,no);   // while the shop is open, only what this player has won (../gameshop.js)
+const ownOf=k=>{for(const s of SLOTS)if(k[s]&&!can(s,k[s]))k[s]=0;return k};
 function mine(){
   if(!X.on)return parse('');
-  if(FREE())return parse(String(store.get('kit','')));
+  if(FREE())return ownOf(parse(String(store.get('kit',''))));
   const e=cat().gameEquipped(GAME)||{},k=parse('');
   for(const s of SLOTS)if(e[s]&&e[s].no>=1&&e[s].no<=N[s])k[s]=e[s].no;
   return k;
@@ -99,7 +101,7 @@ function mine(){
 let myKit=parse(''),myWire='';
 function refreshMine(){myKit=mine();myWire=wireOf(myKit)}
 function wear(slot,no){
-  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot])return false;
+  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot]||!can(slot,no))return false;
   if(FREE()){const k=parse(String(store.get('kit','')));k[slot]=no;store.set('kit',wireOf(k)||'')}
   else{const C=cat(),it=no?C.gameItems(GAME,slot).find(i=>i.no===no):null;
     if(it){if(C.owned().items.indexOf(it.id)<0)return false;C.equip(it.id)}else C.unequip(GAME+':'+slot)}
@@ -456,14 +458,14 @@ function css(){
 function build(){
   if(ui)return ui;css();
   const row=document.createElement('div');row.id='kitRow';
-  row.innerHTML='<button class="btn alt sm" id="kitOpen" type="button">Paint Shop</button><small>Paints, noses, trails and shoot-down effects. Captains only for now.</small>';
+  row.innerHTML='<button class="btn alt sm" id="kitOpen" type="button">Paint Shop</button><small class="gs-cap">Paints, noses, trails and shoot-down effects. Captains only for now.</small>';
   $('swatches').insertAdjacentElement('afterend',row);
   const sec=document.createElement('section');sec.id='kitShop';sec.className='overlay center';sec.hidden=true;sec.setAttribute('role','dialog');sec.setAttribute('aria-label','Paint Shop');
   sec.innerHTML='<div class="card kit-card"><div class="kit-head"><h2>Paint Shop</h2><div class="seg" id="kitTabs" role="group" aria-label="Paint Shop section">'+
     TABS.map(t=>'<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><button class="btn alt sm kit-x" id="kitClose" type="button">Done</button></div>'+
     '<div class="kit-body"><div class="kit-pv"><div class="kit-stage"><canvas id="kitCv" width="300" height="300" aria-hidden="true"></canvas></div><p class="kit-info" id="kitInfo"></p></div>'+
     '<div class="kit-grid" id="kitGrid" role="group" aria-label="Items"></div></div>'+
-    '<p class="kit-note">Everything is free to wear while the Paint Shop is captains only. Looks only: every plane is the same size with the same hit sphere, and in 2v2 planes keep their team colour.</p></div>';
+    '<p class="kit-note gs-cap">Everything is free to wear while the Paint Shop is captains only. Looks only: every plane is the same size with the same hit sphere, and in 2v2 planes keep their team colour.</p></div>';
   $('menu').insertAdjacentElement('afterend',sec);
   $('kitOpen').addEventListener('click',open);$('kitClose').addEventListener('click',close);
   sec.addEventListener('click',e=>{if(e.target===sec)close()});
@@ -485,7 +487,7 @@ function info(slot,no){const it=no?items(slot).find(i=>i.no===no):null;const el=
 function draw(){
   if(!ui)return;for(const b of $('kitTabs').children)b.classList.toggle('on',b.dataset.t===tab);
   const grid=$('kitGrid');grid.textContent='';const worn=myKit[tab]|0;
-  const list=[{no:0,name:'Plain',rarity:''}].concat(items(tab));
+  const list=[{no:0,name:'Plain',rarity:''}].concat(items(tab).filter(i=>can(tab,i.no)));
   for(const it of list){const b=document.createElement('button');b.type='button';b.className='kit-tile';b.setAttribute('aria-pressed',String(it.no===worn));b.title=it.desc?TX(it.desc):'';
     const img=document.createElement('img');img.alt='';img.src=thumb(tab,it.no);const n=document.createElement('span');n.textContent=TX(it.name);b.append(img,n);
     if(it.rarity){const r=document.createElement('i');r.style.setProperty('--rc',RAR[it.rarity]||'#7d8ea3');r.textContent=TX(it.rarity);b.append(r)}
