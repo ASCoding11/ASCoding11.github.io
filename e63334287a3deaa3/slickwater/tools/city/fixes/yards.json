@@ -1,4 +1,8 @@
 [
  {"name":"W 39 St, the Lincoln Tunnel's ventilation tower on the river (buff brick, tall narrow openings, no arched windows)","at":[-1445.6,488.4],"form":"church","mat":"buff","floors":5,"ground":9,"storey":9,"trim":0,"dark":1},
- {"name":"Pier 79, the ferry terminal at W 39 St (glass and white steel)","at":[-1495.7,488.1],"form":"glass","mat":"aluminium","floors":1,"ground":7}
+ {"name":"Pier 79, the ferry terminal at W 39 St (glass and white steel)","at":[-1495.7,488.1],"form":"glass","mat":"aluminium","floors":1,"ground":7},
+ {"name":"Pier 88, cruise terminal (pale concrete panels, long bands of openings)","at":[-1461.3,-245.4],"form":"ribbon","mat":"concretelight","trim":0,"dark":0},
+ {"name":"Pier 90, cruise terminal","at":[-1485.2,-404.0],"form":"ribbon","mat":"concretelight","trim":0,"dark":0},
+ {"name":"Pier 92, cruise terminal","at":[-1507.5,-570.4],"form":"ribbon","mat":"concretelight","trim":0,"dark":0},
+ {"name":"Pier 92, its house by the street","at":[-1382.3,-561.0],"form":"ribbon","mat":"concretelight","trim":0,"dark":0}
 ]
