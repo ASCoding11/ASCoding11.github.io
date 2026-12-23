@@ -204,6 +204,8 @@
 
   // ------------------------------------------------------------------ a contact: who decides, and what each side does
   C.claim = function (att, tgt, cl) {
+    // (the same bot can't strike the same person again at once: HK.LEVELS)
+    if (cl.kind === 'melee' && HK.AI.waits(att, tgt) > 0) return;
     if (att.ai && att.isChar) { const s = HK.AI.softer(att, tgt); if (s < 1) { cl.dmg = Math.round(cl.dmg * s * 10) / 10; if (cl.cost) cl.cost *= s; } }      // (Easy bots)
     const M = HK.Match;
     // (where it struck, as seen from the one hit: across them to their right, up from their feet and ahead of them, and
@@ -216,11 +218,13 @@
     }
     if (tgt.owned) {
       const out = C.resolve(tgt, cl);
+      HK.AI.landed(att, tgt, cl, out);
       C.outcome(att, cl, out);
       M.sendResult(cl, out, tgt);
     } else {
       // someone else's character: act on a best guess now, their browser sends the real answer (C.result)
       const pred = C.predict(tgt, cl);
+      HK.AI.landed(att, tgt, cl, pred);
       att.pending = att.pending || {};
       att.pending[cl.seq + ':' + cl.tid] = pred;
       C.outcome(att, cl, pred);

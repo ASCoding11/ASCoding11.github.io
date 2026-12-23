@@ -83,10 +83,15 @@
     UI.init();
     UI.show('menu');
     // G.endInfo: [title, line, can watch]; the title and line are worded when shown, so a language switch re-words them
-    HK.on('died', (text, place, say) => { endTimer = 2.4; const n = M.chars.length; G.endInfo = [() => HK.t('You fell'), () => HK.t('{line}. You placed {p} of {n}.', { line: say ? say() : text, p: place, n }), true]; });
+    // (second and third are something to be pleased with, and say so)
+    const fellTitle = (p, n) => () => HK.t(p === 2 && n > 3 ? 'Second place!' : p === 3 && n > 3 ? 'Third place!' : 'You fell');
+    HK.on('died', (text, place, say) => { endTimer = 2.4; const n = M.chars.length; G.endInfo = [fellTitle(place, n), () => HK.t('{line}. You placed {p} of {n}.', { line: say ? say() : text, p: place, n }), true]; if (place <= 3 && n > 3) HK.Sfx.play('win'); });
     HK.on('matchEnd', (w, mine) => {
       if (mine) { endTimer = 3.5; const n = M.me ? M.me.kills : 0; G.endInfo = [() => HK.t('Last one standing'), () => HK.t('The forest is yours. {n} felled.', { n }), false]; HK.Sfx.play('win'); }
-      else if (M.me && !M.me.alive) { const wn = w && w.name; G.endInfo = [() => HK.t('You fell'), () => (wn ? HK.t('{name} is the last one standing.', { name: wn }) : HK.t('Nobody walked out.')), true]; if (UI.screen === 'end' || !UI.screen) endTimer = Math.max(endTimer, UI.screen ? 0.5 : 3.5); }
+      else if (M.me && !M.me.alive) {
+        // (your own place stays on the screen beside who won)
+        const wn = w && w.name, p = M.placed ? M.placed.p : 0, n = M.chars.length;
+        G.endInfo = [fellTitle(p, n), () => (p ? HK.t('You placed {p} of {n}.', { p, n }) + ' ' : '') + (wn ? HK.t('{name} is the last one standing.', { name: wn }) : HK.t('Nobody walked out.')), true]; if (UI.screen === 'end' || !UI.screen) endTimer = Math.max(endTimer, UI.screen ? 0.5 : 3.5); }
     });
     // Feedback in three sizes, so the whole game stays in proportion: a little shake for small things, shake and a
     // short freeze for a solid hit, more of both for the big moments. Shake is "trauma": hits add to it, it drains away
