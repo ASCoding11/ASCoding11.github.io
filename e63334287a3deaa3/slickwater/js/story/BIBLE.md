@@ -288,7 +288,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
 
 *The loan falls due on Friday: $58,000. Lustre House, on 47th Street, keeps two sets of books. Hale's cleaner of money, Sylvan Pike, insures stones that don't exist and sells ones that do.*
 
-**Places:** `jewelStreet`: a shop below, a workshop above, a bakery next door; `bryantPark` to start. **People:** Pike; customers; Marlow's own officers two streets away.
+**Places:** `jewelStreet`: a shop below, a workshop above, a bakery next door. **People:** Pike; customers; Marlow's own officers two streets away.
 
 **Scout** (Jonah, buying a ring, with Mara as the bride; neither wanted this). While Pike talks, find: the alarm box, which cases are real (Pike's hand hovers), the back stairs.
 
