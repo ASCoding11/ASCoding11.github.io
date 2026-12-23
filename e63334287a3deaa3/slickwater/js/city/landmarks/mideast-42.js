@@ -56,6 +56,7 @@
 
   // ------------------------------------------------------------------ Chanin Building (1929)
   S('chF', { kind: 0, tex: 'rock', wall: '#c9b48c', rough: 0.6, grit: 1 }); S('chB', { kind: 0, tex: 'stucco', wall: '#7d6238', rough: 0.4, metal: 0.8, grit: 0.7 });
+  E.shopRow('chanin', [['e', 1038.8, 282.9, 59.8, -1, 0, [-4.8, 4.8]], ['n', 1020.1, 253, 37.3, -1, 0, [-4.8, 4.8]]], 'black');
   L.add('chanin', {
     x: 1016, z: 286, near: 210, high: 70, cut: [[1019.7, 284.1, 3]],
     shell: function (k) {
@@ -66,30 +67,37 @@
     },
     detail: [function (k) {
       // the terracotta band: curling leaves of our own, over the bronze one
-      [['n', 1020, 252.8, 18.4], ['e', 1038.9, 282.8, 29.6]].forEach(function (f) { E.front(k, f[0], f[1], f[2]); for (var x = -f[3] + 1; x < f[3] - 1; x += 3.1) { var P = [], i; for (i = 0; i <= 9; i++) { var a = -0.6 + i * 0.62, r = 0.25 + i * 0.13; P.push([x + 1.2 + Math.cos(a) * r, 15.2 + Math.sin(a) * r * 1.2, 0.32]); } k.tube(P, [0.1, 0.16, 0.2, 0.22, 0.22, 0.22, 0.2, 0.18, 0.14, 0.05], 5, 'chF'); k.leaf([[x, 12.9, 0.3], [x + 0.5, 14.4, 0.55], [x, 16.6, 0.3], [x - 0.4, 14.4, 0.5]], 'chF'); } });
-    }, function (k) { E.front(k, 'n', 1020, 252.8); k.box(0, 0.4, 9, 1, 0, 7.6, 'blackstone', { plain: true }); E.doors(k, 0, 6.4, 3.4, 'door', 0.95); E.pane(k, -3.2, 3.2, 3.6, 6.8, 0.95, 'walGr'); E.front(k, 'e', 1038.8, 283); k.box(0, 0.4, 9, 1, 0, 7.6, 'blackstone', { plain: true }); E.doors(k, 0, 6.4, 3.4, 'door', 0.95); E.pane(k, -3.2, 3.2, 3.6, 6.8, 0.95, 'walGr'); }]
+      [['n', 1020, 252.8, 18.4], ['e', 1038.9, 282.8, 29.6]].forEach(function (f) { E.front(k, f[0], f[1], f[2]); for (var x = -f[3] + 1; x < f[3] - 1; x += 3.1) { var P = [], i; for (i = 0; i <= 9; i++) { var a = -0.6 + i * 0.62, r = 0.25 + i * 0.13; P.push([x + 1.2 + Math.cos(a) * r, 15.2 + Math.sin(a) * r * 1.2, 0.32]); } k.tube(P, [0.1, 0.16, 0.2, 0.22, 0.22, 0.22, 0.2, 0.18, 0.14, 0.05], 5, 'chF'); k.leaf([[x, 12.9, 0.3], [x + 0.5, 14.4, 0.55], [x, 16.6, 0.3], [x - 0.4, 14.4, 0.5]], 'chF'); }
+        // the bronze band: life beginning in the waves, then fish, then birds (our own drawing of the idea)
+        var n = Math.round(f[3] / 1.3), w = 2 * f[3] / n, j; for (j = 0; j < n; j++) { var u = -f[3] + (j + 0.5) * w, p = j / n, W = []; for (i = 0; i <= 6; i++) W.push([u - w / 2 + i * w / 6, 5.72 + Math.sin(i / 6 * PI * 2) * 0.11, 0.2]); k.tube(W, 0.06, 4, 'brass');
+          if (p < 0.3) k.tube([0, 1, 2, 3, 4, 5].map(function (a) { return [u + Math.cos(a * 1.1) * (0.12 + a * 0.08), 6.55 + Math.sin(a * 1.1) * (0.12 + a * 0.08), 0.2]; }), [0.05, 0.07, 0.09, 0.1, 0.09, 0.04], 4, 'brass');
+          else if (p < 0.65) { k.leaf([[u - 0.75, 6.5, 0.16], [u, 6.2, 0.26], [u + 0.6, 6.5, 0.18], [u, 6.85, 0.26]], 'brass'); k.leaf([[u + 0.5, 6.5, 0.18], [u + 0.95, 6.15, 0.22], [u + 0.8, 6.5, 0.18], [u + 0.95, 6.85, 0.22]], 'brass'); }
+          else { k.leaf([[u - 0.9, 6.45, 0.16], [u, 6.35, 0.26], [u + 0.7, 6.5, 0.18], [u, 6.55, 0.26]], 'brass'); k.leaf([[u - 0.15, 6.45, 0.24], [u + 0.5, 7.2, 0.2], [u + 0.35, 6.5, 0.24]], 'brass'); k.leaf([[u - 0.1, 6.45, 0.24], [u + 0.75, 5.95, 0.2], [u + 0.35, 6.45, 0.24]], 'brass'); } } });
+    }, function (k) { E.shopDraw(k, 'chanin', 'blackstone'); E.front(k, 'n', 1020, 252.8); k.box(0, 0.4, 9, 1, 0, 7.6, 'blackstone', { plain: true }); E.doors(k, 0, 6.4, 3.4, 'door', 0.95); E.pane(k, -3.2, 3.2, 3.6, 6.8, 0.95, 'walGr'); E.front(k, 'e', 1038.8, 283); k.box(0, 0.4, 9, 1, 0, 7.6, 'blackstone', { plain: true }); E.doors(k, 0, 6.4, 3.4, 'door', 0.95); E.pane(k, -3.2, 3.2, 3.6, 6.8, 0.95, 'walGr'); }]
   });
 
   // ------------------------------------------------------------------ Graybar Building (1927): Lexington Avenue's back door to Grand Central, with rats on the canopy's struts
+  E.shopRow('graybar', [['e', 1038.6, 107.1, 75.5, -1, 0, [-14.6, 14.6]]], 'dark');
   L.add('graybar', {
     x: 997, z: 107, near: 170, local: true, cut: [[1008.2, 112, 3]],
     shell: function (k) { var T = D.graybar; E.stack(k, T, function (a, b) { return a < 1 ? ['baseL', { b: 7 }] : a > 118 ? null : 'brB'; }, { par: 'brLP' }); E.solid(k, T, 90); },
     detail: function (k) {
-      E.front(k, 'e', 1038.6, 107.3); [-9.5, 0, 9.5].forEach(function (x, j) { k.face(x - 4.6, 0, x + 4.6, 0, 0, [0, 0, 9.2, 0, 9.2, 11, 0, 11], [[1.6, 0, 7.6, 0, 7.6, 8.4, 1.6, 8.4]], 'brLP', { off: 0.9, deep: 0, noFoot: true }); E.pane(k, x - 3, x + 3, 3.8, 8.4, 0.08, 'walGr'); E.doors(k, x, 6, 3.6, 'door', 0.1); E.canopy(k, x, 6.6, 3, 4.6, 'darkmetal', { t: 0.4 });
+      E.front(k, 'e', 1038.6, 107.3); [-9.5, 0, 9.5].forEach(function (x, j) { k.face(x - 4.6, 0, x + 4.6, 0, 0, [0, 0, 9.2, 0, 9.2, 11, 0, 11], [[1.6, 0, 7.6, 0, 7.6, 8.4, 1.6, 8.4]], 'brLP', { off: 0.9, deep: 0, noFoot: true }); E.pane(k, x - 3, x + 3, 3.6, 8.4, 0.22, 'walGr'); E.doors(k, x, 6, 3.6, 'door', 0.22); E.canopy(k, x, 6.6, 3, 4.6, 'darkmetal', { t: 0.4 });
         [-2.6, 2.6].forEach(function (d) { k.tube([[x + d, 9.6, 0.5], [x + d, 5, 2.9]], 0.06, 5, 'darkmetal'); k.lathe(x + d, 0.55, [[0, 9.3], [0.34, 9.5], [0.34, 9.8], [0, 10]], 8, 'darkmetal'); if (j === 1 || d < 0) { var u = [0.52, 7.65, 1.6]; k.lathe(x + d, u[2], [[0.34, u[1] - 0.05], [0.34, u[1]], [0.05, u[1] + 0.12]], 8, 'darkmetal'); k.tube([[x + d, 7.2, 1.9], [x + d, 7.45, 1.82], [x + d, 7.75, 1.72], [x + d, 7.98, 1.62], [x + d, 8.1, 1.52]], [0.04, 0.13, 0.12, 0.08, 0.02], 6, 'darkmetal'); k.tube([[x + d, 7.2, 1.9], [x + d + 0.16, 6.9, 2.05], [x + d - 0.05, 6.6, 2.15]], 0.02, 4, 'darkmetal'); } }); });
-      for (var x = -36; x <= 36; x += 6) if (Math.abs(x) > 15) { E.pane(k, x - 2.5, x + 2.5, 0.4, 5.4, 0.06, 'shop'); if (x % 12) E.awning(k, x, 5, 3.6, 1.2, 'clothG'); }
+      E.shopDraw(k, 'graybar', 'brLP');
     }
   });
 
   // ------------------------------------------------------------------ Socony-Mobil Building (1956): seven thousand panels of embossed steel
   S('soc', { kind: 1, bay: 1.75, fh: 3.66, w: 0.92, h: 1.75, sill: 0.95, n: 1, dep: 0.06, px: 1, py: 2, fr: 0.05, tex: 'rock', wall: '#a7abac', mu: '#7f8485', metal: 0.75, rough: 0.42, jw: 1.75, jh: 0, bl: 0.4, e: 0.4, grit: 0.8 }); S('socP', { kind: 0, jh: 1.83 }, 'soc'); S('socB', { kind: 1, bay: 3.4, fh: 5, w: 3.3, h: 3.1, sill: 0.9, n: 1, dep: 0.08, tex: 'stucco', wall: '#33424b', mu: '#a9afb1', rough: 0.25, bl: 0.1, e: 0, grit: 0.2, lit: 2 }, 'soc');
+  E.shopRow('socony', [['n', 1126, 253, 127.5, -1, 0, [-9.8, 9.8]], ['w', 1062.3, 282.6, 59.5, 27, 5]], 'dark');
   L.add('socony', {
     x: 1126, z: 282, near: 190, high: 60, cut: [[1123.9, 286.6, 3]],
     shell: function (k) { var T = D.socony; k.prism(L.grow(L.wound(T[0][2]), 0.06), 0, 5.6, 'shop', { fl: 1 }); k.prism(L.grow(L.wound(T[0][2]), 0.12), 5.6, 7, 'chrome'); E.stack(k, T, function (a, b) { return a < 1 ? ['socB', { b: 7 }] : a > 170 ? 'socP' : 'soc'; }, { par: 'socP' }); E.solid(k, T, 160); },
     detail: function (k) {
       // relief: pyramids stamped into the lower panels, where one can see them
       E.front(k, 'n', 1126, 268.95); for (var i = 0; i < 6; i++) for (var j = 0; j < 14; j++) { var x = -36 + j * 5.55, y = 19 + i * 3.66; k.poly([[x - 0.42, y - 0.42, 0.02], [x + 0.42, y - 0.42, 0.02], [x, y, 0.3]], 'socP'); k.poly([[x + 0.42, y - 0.42, 0.02], [x + 0.42, y + 0.42, 0.02], [x, y, 0.3]], 'socP'); k.poly([[x + 0.42, y + 0.42, 0.02], [x - 0.42, y + 0.42, 0.02], [x, y, 0.3]], 'socP'); k.poly([[x - 0.42, y + 0.42, 0.02], [x - 0.42, y - 0.42, 0.02], [x, y, 0.3]], 'socP'); }
-      E.front(k, 'n', 1126, 253); E.pane(k, -9, 9, 0.1, 9.6, 0.1, 'lobby'); k.poly([[-9.6, 6.6, 0.1], [9.6, 6.6, 0.1], [9.6, 6, 5], [-9.6, 6, 5]], 'chrome', { n: [0, 1, 0] }); k.poly([[-9.6, 6.55, 0.1], [9.6, 6.55, 0.1], [9.6, 5.95, 5], [-9.6, 5.95, 5]], 'glow', { n: [0, -1, 0] }); k.box(0, 5, 19.2, 0.12, 5.7, 6.4, 'chrome', { plain: true }); E.doors(k, 0, 10, 3.2, 'glassDoor', 0.16);
+      E.front(k, 'n', 1126, 253); E.pane(k, -9.8, 9.8, 0.1, 9.6, 0.2, 'lobby'); k.poly([[-9.6, 6.6, 0.1], [9.6, 6.6, 0.1], [9.6, 6, 5], [-9.6, 6, 5]], 'chrome', { n: [0, 1, 0] }); k.poly([[-9.6, 6.55, 0.1], [9.6, 6.55, 0.1], [9.6, 5.95, 5], [-9.6, 5.95, 5]], 'glow', { n: [0, -1, 0] }); k.box(0, 5, 19.2, 0.12, 5.7, 6.4, 'chrome', { plain: true }); E.doors(k, 0, 10, 3.2, 'glassDoor', 0.26); E.shopDraw(k, 'socony', 'socP', true);
     }
   });
 

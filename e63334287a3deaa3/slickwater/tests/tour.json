@@ -293,5 +293,6 @@
 {"area": "chelsea", "name": "The college's old building, 23rd and Lexington", "at": [1036, 1.7, 1741, 135, 24]},
 {"area": "midtown east", "name": "Shops under the office towers, Third Avenue at 52nd", "at": [1196, 1.8, -575, 315, 4]},
 {"area": "midtown east", "name": "Shops under the office towers, Third Avenue at 42nd", "at": [1198, 1.8, 180, 240, 4]},
+{"area": "midtown east", "name": "The Chanin corner, 42nd and Lexington: shops, bronze band, leaves", "at": [1048, 1.8, 235, 215, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
