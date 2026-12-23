@@ -372,7 +372,7 @@
     p.pos.set(v.pos.x + se[0] * c + se[2] * s, v.pos.y + se[1] - 0.63 * (p.actor.height / 1.8) * 1.04, v.pos.z - se[0] * s + se[2] * c);   // seat height is where the hips sit (the sitting clip's hips are 0.63 m above its root)
     p.yaw = v.yaw; p.speed = 0; p.vel.set(Math.sin(v.yaw) * v.v, 0, Math.cos(v.yaw) * v.v); p.onGround = true;
     p.noise = Math.abs(v.v) > 2 ? 22 : 8;
-    if (I.pressed('enter') || I.pressed('interact')) V.exit(p, true);
+    if (I.pressed('enter') || I.pressed('interact') && !(RP.Use && RP.Use.best)) V.exit(p, true);   // (E does what the prompt says when there is one; F always gets out)
   };
   // level of detail by camera distance: 0 the full car, 1 one mesh, 2 not drawn
   var FAR_D = { low: 30, medium: 50, high: 80 };
@@ -391,6 +391,7 @@
       setLod(v, v.driver === p || cd < farD ? 0 : cd < hideD ? 1 : 2);
       if (v.traffic && RP.Traffic) RP.Traffic.step(v, dt);
       else if (v.ai) stepAI(v, dt);
+      else if (v.ctl && !v.driver) { var u = v.ctl; drive(v, dt, u.brake > 0 && v.v > 0.4 ? -u.brake : u.brake > 0 ? 0 : u.throttle || 0, u.steer || 0, !!u.hand || u.brake >= 1 && Math.abs(v.v) < 0.5); hitPeople(v); v.hit = 0; }   // a mission drives it (js/story/kit.js)
       else if (!v.driver && (Math.abs(v.v) > 0.05 || v.air)) { drive(v, dt, 0, 0, true); hitPeople(v); v.hit = 0; }   // rolls to a stop
       else if (!v.driver && v.ty.water && cd < 200) float(v, dt, 0, 0);   // lies at its berth
       if (v.dead && !v.ty.water) { v.smokeT = (v.smokeT || 0) - dt; if (v.smokeT <= 0) { v.smokeT = 0.14; RP.FX.dust(v.pos.x + Math.sin(v.yaw) * 1.3, v.pos.y + 0.9, v.pos.z + Math.cos(v.yaw) * 1.3, 0, 1, 0, '#2b2b2b', 1, 1.1, 0.8); } }
