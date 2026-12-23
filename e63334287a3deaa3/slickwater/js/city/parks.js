@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 2, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
+  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 3, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
   K.add = function (id, o) { K.own[id] = Object.assign(K.own[id] || {}, o); };
 
   // ------------------------------------------------------------------ what lies there
@@ -38,6 +38,7 @@
   row('sand', 11, ['dirt', '#c4b08a', 0.98, 0, 0.6]);
   row('pale', 6, ['pavers', '#b3ada1', 0.7, 0, 0.7]);           // granite, light
   row('line', 13, ['pavers', '#c9c8c0', 0.8, 0, 3]);            // paint on a court
+  row('yline', 5, ['pavers', '#c8a02c', 0.8, 0, 3]);           // the line down a bicycle path
   row('dark', 6, ['pavers', '#6b6a67', 0.7, 0, 0.8]);           // granite, dark
 
   // ------------------------------------------------------------------ a park's data
@@ -51,6 +52,14 @@
       fill([[s[0], s[1], s[2], s[3], s[2] + nx * r, s[3] + nz * r, s[0] + nx * r, s[1] + nz * r]], w, h, function (i) { var x = (i % w + 0.5) * 50, z = (Math.floor(i / w) + 0.5) * 50, t = ((x - s[0]) * nx + (z - s[1]) * nz) / r; R[i] = 6; Y[i] = s[6] + (s[5] - s[6]) * Math.max(0, Math.min(1, t)); I[i] = 0; });
     });
     (p.own.ground || []).forEach(function (g) { if (g[3]) return; var c = MAT[g[0]][1]; fill([g[2].map(function (v, i) { return (v - b[i & 1]) * 100; })], w, h, function (i) { R[i] = c; Y[i] = g[1] * 100; if (g[1]) p.hilly = true; }); });
+    hills(p);
+  }
+  function hills(p) { var H = p.own.h, b = p.b, i; if (!H) return; p.hilly = true; for (i = 0; i < p.R.length; i++) if (p.R[i] !== 255) p.Y[i] += Math.round(H(b[0] + (i % p.w + 0.5) / 2, b[1] + (Math.floor(i / p.w) + 0.5) / 2) * 100); }
+  // the city's own ground (and its walls) inside [x0, z0, x1, z1] goes away: the park stands on something else there
+  function erase(t, p) {
+    var g = t.ground && t.ground.geometry, l = p.own.erase; if (!l || !g || !g.index) return; var A = g.attributes.aP, X = g.index.array, i, j, hit = false, x, z;
+    for (i = 0; i < X.length; i += 3) { x = (A.getX(X[i]) + A.getX(X[i + 1]) + A.getX(X[i + 2])) / 192 + t.x0 + 128; z = (A.getZ(X[i]) + A.getZ(X[i + 1]) + A.getZ(X[i + 2])) / 192 + t.z0 + 128; for (j = 0; j < l.length; j++) if (x > l[j][0] && z > l[j][1] && x < l[j][2] && z < l[j][3]) { X[i + 1] = X[i + 2] = X[i]; hit = true; } } if (hit) g.index.needsUpdate = true;
+    for (j = 0; j < l.length; j++) for (z = Math.max(l[j][1], t.z0) * 2; z < Math.min(l[j][3], t.z0 + 256) * 2; z++) for (x = Math.max(l[j][0], t.x0) * 2; x < Math.min(l[j][2], t.x0 + 256) * 2; x++) if (p.R[p.cell(x / 2 + 0.1, z / 2 + 0.1)] === 255 || p.cell(x / 2 + 0.1, z / 2 + 0.1) < 0) t.kinds[(z - t.z0 * 2) * 512 + x - t.x0 * 2] = 255;
   }
   // every cell whose middle lies inside the rings (even-odd), a line at a time
   function fill(rings, w, h, fn) {
@@ -68,7 +77,7 @@
   function patch(t, p) {
     var b = p.b, x0 = Math.max(b[0], t.x0), x1 = Math.min(b[2], t.x0 + 256), z0 = Math.max(b[1], t.z0), z1 = Math.min(b[3], t.z0 + 256); if (x0 >= x1 || z0 >= z1) return;
     for (var z = z0 * 2; z < z1 * 2; z++) for (var x = x0 * 2; x < x1 * 2; x++) { var c = p.R[(z - b[1] * 2) * p.w + x - b[0] * 2], o = (z - t.z0 * 2) * 512 + x - t.x0 * 2; if (c !== 255 && t.kinds[o] !== 254) t.kinds[o] = c; }
-    if (p.hilly) (t.gbHills = t.gbHills || []).push(p);
+    erase(t, p); if (p.hilly) (t.gbHills = t.gbHills || []).push(p);
   }
   var floor0 = C.floor;
   C.floor = function (x, z) {
@@ -79,7 +88,7 @@
   // ------------------------------------------------------------------ the ground
   function ground(p) {
     var b = p.J.b, cx = Math.round((b[0] + b[2]) / 2), cz = Math.round((b[1] + b[3]) / 2), V = [], X = [], n = 0, ang = p.J.ang || 0;
-    function vert(x, y, z, k, nx, ny, nz) { V.push(x, y, z, k, nx, ny, nz); return n++; }
+    var H = p.own.h; function vert(x, y, z, k, nx, ny, nz) { if (H) { var u = H(x + cx, z + cz); if (ny) { nx = u - H(x + cx + 0.6, z + cz); nz = u - H(x + cx, z + cz + 0.6); var nl = Math.hypot(nx, 0.6, nz); nx /= nl; nz /= nl; ny = 0.6 / nl; } y += u; } V.push(x, y, z, k, nx, ny, nz); return n++; }
     function piece(m, y, rings, raw) {
       var c = MAT[m] || MAT.conc, k = c[0] * 256 + Math.round(ang / 90 * 252), outer = [], holes = [], all = [], base = n, Y = 0.15 + y + (raw ? 0 : 0.016);
       rings.forEach(function (r, j) { var q = []; for (var i = 0; i < r.length; i += 2) { var v = new T.Vector2(raw ? r[i] - cx : r[i] / 100 + b[0] - cx, raw ? r[i + 1] - cz : r[i + 1] / 100 + b[1] - cz); q.push(v); all.push(v); } if (j) holes.push(q); else outer = q; });
@@ -92,7 +101,7 @@
     }
     p.J.g.forEach(function (g) { if (g[0] !== 'none') piece(g[0], g[1] / 100, g.slice(2)); }); (p.own.ground || []).forEach(function (g) { piece(g[0], g[1], [g[2]], true); }); (p.paint || []).forEach(function (g) { piece('line', g[1], [g[0]], true); });
     if (!n) return; var buf = new ArrayBuffer(n * 12), S = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf); for (var i = 0; i < n; i++) { for (var j = 0; j < 3; j++) { S[i * 6 + j] = Math.round(V[i * 7 + j] * 64); N[i * 12 + 8 + j] = Math.round(V[i * 7 + 4 + j] * 127); } U[i * 6 + 3] = V[i * 7 + 3]; }
-    var r = Math.max(b[2] - b[0], b[3] - b[1]) / 2 + 4, m = G.ground({ v: buf, i: n > 65535 ? new Uint32Array(X) : new Uint16Array(X), n: n }, new T.Box3(new T.Vector3(-r, -4, -r), new T.Vector3(r, 12, r)));
+    var r = Math.max(b[2] - b[0], b[3] - b[1]) / 2 + 4, m = G.ground({ v: buf, i: n > 65535 ? new Uint32Array(X) : new Uint16Array(X), n: n }, new T.Box3(new T.Vector3(-r, -4, -r), new T.Vector3(r, 24, r)));
     m.material = groundMat(); m.name = 'park ' + p.id; m.position.set(cx, 0, cz); m.updateMatrix(); C.root.add(m); m.updateMatrixWorld(true); p.ground = m; p.tris = X.length / 3;
   }
   // (the tiles' own material, drawn a hair nearer, so that it lies on their ground at any distance)
@@ -117,7 +126,7 @@
       for (i = 0; i < q.length; i += 2) { x0 = Math.min(x0, q[i]); x1 = Math.max(x1, q[i]); z0 = Math.min(z0, q[i + 1]); z1 = Math.max(z1, q[i + 1]); }
       for (var z = z0 + st * 0.4; z < z1; z += st) for (var x = x0 + st * 0.4; x < x1; x += st) {
         var a = b[0] + (x + (h(x, z, 1) - 0.5) * st * 0.8) / 100, c = b[1] + (z + (h(z, x, 2) - 0.5) * st * 0.8) / 100, o = p.cell(a, c); if (o < 0 || p.I[o] !== p.job + 1 || p.I[p.cell(a + 0.35, c)] !== p.job + 1 || p.I[p.cell(a - 0.35, c)] !== p.job + 1 || p.I[p.cell(a, c + 0.35)] !== p.job + 1 || p.I[p.cell(a, c - 0.35)] !== p.job + 1) continue;
-        var u = h(a, c, 3), n = 1; while (n < B.length - 1 && u > B[n][1]) { u -= B[n][1]; n++; } var e = B[n]; if (!e) continue; var s = e[2] * (1 - e[3] / 2 + e[3] * h(a, c, 4)), v = 0.85 + 0.3 * h(a, c, 5); S.add(e[0], a, y, c, h(a, c, 6) * TAU, s, s, P.tint(v * (0.94 + 0.12 * h(a, c, 7)), v, v * 0.95));
+        var u = h(a, c, 3), n = 1; while (n < B.length - 1 && u > B[n][1]) { u -= B[n][1]; n++; } var e = B[n]; if (!e) continue; var s = e[2] * (1 - e[3] / 2 + e[3] * h(a, c, 4)), v = 0.85 + 0.3 * h(a, c, 5); S.add(e[0], a, p.own.h ? p.y(a, c) : y, c, h(a, c, 6) * TAU, s, s, P.tint(v * (0.94 + 0.12 * h(a, c, 7)), v, v * 0.95));
       }
     }
     return true;
@@ -218,7 +227,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   }
   K.styles = function () {
     var S = RP.Landmarks.style, D = function (n, o) { S(n, Object.assign({ kind: 0 }, o)); };
-    D('pkGranite', { tex: 'stone', wall: '#9a948a', rough: 0.75, jw: 1.5, jh: 0 }); D('pkIvy', { tex: 'stucco', wall: '#2c4422', rough: 0.95, grit: 1 }); D('pkRiser', { tex: 'stone', wall: '#5e5a54', rough: 0.9 }); D('pkKerb', { tex: 'stone', wall: '#8d8983', rough: 0.8, jw: 1.2 }); D('pkBrown', { tex: 'stone', wall: '#8f7355', rough: 0.85, jw: 1.2, jh: 0.45 }); D('pkPink', { tex: 'stone', wall: '#a88577', rough: 0.55, jw: 1.4 }); D('pkSchist', { tex: 'rock', wall: '#6f6a60', rough: 0.95, jw: 0.7, jh: 0.35 });
+    D('pkGranite', { tex: 'stone', wall: '#9a948a', rough: 0.75, jw: 1.5, jh: 0 }); D('pkRust', { tex: 'stucco', wall: '#5b3d2c', rough: 0.8, metal: 0.4, grit: 0.8 }); D('pkSleeper', { tex: 'planks', wall: '#5e4f3e', rough: 0.95 }); D('pkIvy', { tex: 'stucco', wall: '#2c4422', rough: 0.95, grit: 1 }); D('pkRiser', { tex: 'stone', wall: '#5e5a54', rough: 0.9 }); D('pkKerb', { tex: 'stone', wall: '#8d8983', rough: 0.8, jw: 1.2 }); D('pkBrown', { tex: 'stone', wall: '#8f7355', rough: 0.85, jw: 1.2, jh: 0.45 }); D('pkPink', { tex: 'stone', wall: '#a88577', rough: 0.55, jw: 1.4 }); D('pkSchist', { tex: 'rock', wall: '#6f6a60', rough: 0.95, jw: 0.7, jh: 0.35 });
     D('pkGraniteP', { tex: 'stone', wall: '#9a948a', rough: 0.7 }); D('pkMarble', { tex: 'stucco', wall: '#d6d0c2', rough: 0.55, grit: 0.7 }); D('pkBronze', { tex: 'stucco', wall: '#3d4a40', rough: 0.45, metal: 0.55, grit: 0.7 }); D('pkBronzeD', { tex: 'stucco', wall: '#3a3128', rough: 0.38, metal: 0.7, grit: 0.5 }); D('pkGold', { tex: 'stucco', wall: '#e0b04c', rough: 0.32, metal: 1, grit: 0.25 });
     D('pkGreen', { tex: 'stucco', wall: '#22412f', rough: 0.45, grit: 0.4 }); D('pkIron', { tex: 'stucco', wall: '#1c1f1e', rough: 0.5, metal: 0.3, grit: 0.4 }); D('pkWhite', { tex: 'stucco', wall: '#e6e3da', rough: 0.6, grit: 0.5 }); D('pkWood', { tex: 'planks', wall: '#8a6b4a', rough: 0.85 }); D('pkTeak', { tex: 'planks', wall: '#a08a6c', rough: 0.85 }); D('pkSlate', { tex: 'tar', wall: '#4b5054', rough: 0.8 }); D('pkCopper', { tex: 'stucco', wall: '#6f9484', rough: 0.7, grit: 0.8 }); D('pkRed', { tex: 'stucco', wall: '#8c2f27', rough: 0.5, grit: 0.4 }); D('pkCream', { tex: 'stucco', wall: '#dccfae', rough: 0.55, grit: 0.4 }); D('pkBlue', { tex: 'stucco', wall: '#3f5f7a', rough: 0.5, grit: 0.4 }); D('pkSteel', { tex: 'stucco', wall: '#a9adae', rough: 0.35, metal: 0.9, grit: 0.35 }); D('pkConc', { tex: 'concrete', wall: '#a8a49a', rough: 0.85 }); D('pkBrick', { tex: 'brick', wall: '#8a4d3b', rough: 0.9 }); D('pkRock', { tex: 'rock', wall: '#75706a', rough: 0.95 });
     S('pkGlow', { kind: 4, sp: '#e9dcc0', tex: 'stucco', wall: '#ffe2b0', glow: 2.2, grit: 0 }); S('pkGlass', { kind: 1, bay: 1.4, fh: 3, w: 1.34, h: 2.9, sill: 0.05, n: 1, mw: 0.05, dep: 0.03, px: 1, py: 1, fr: 0.03, wall: '#2b2e2c', mu: '#2b2e2c', tex: 'stucco', e: 0, bl: 0, lit: 2.5, f0: 0.1, grit: 0.3 }); S('pkWin', { kind: 1, bay: 2.2, fh: 3.2, w: 1.2, h: 2.1, sill: 0.8, px: 2, py: 2, wall: '#cfc5b1', mu: '#26332b', tex: 'stone', jw: 1.2, jh: 0.45, e: 0.4, bl: 0.1 });
@@ -228,7 +237,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   function dist(p, f) { var b = p.b; return Math.hypot(Math.max(0, b[0] - f.x, f.x - b[2]), Math.max(0, b[1] - f.z, f.z - b[3])); }
   function tilesIn(p) { for (var x = Math.floor(p.b[0] / 256); x * 256 < p.b[2]; x++) for (var z = Math.floor(p.b[1] / 256); z * 256 < p.b[3]; z++) if (C.listed(x * 256 + 1, z * 256 + 1) && !C.at(x * 256 + 1, z * 256 + 1) && far(x * 256, z * 256) < C.reach[0]) return false; return true; }
   function far(x, z) { var f = RP.G.focus; return Math.hypot(Math.max(0, x - f.x, f.x - x - 256), Math.max(0, z - f.z, f.z - z - 256)); }   // (a tile out of reach never comes)
-  function fetchIt(p) { p.state = 1; fetch(DIR + p.id + '.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (J) { p.J = J; p.own = K.own[p.id] || {}; raster(p); for (var k in C.tiles) patch(C.tiles[k], p); if (RP.Park && RP.Park.stale) RP.Park.stale(); p.state = 2; }, function (e) { p.state = 9; console.error('park ' + p.id, e); }); }
+  function fetchIt(p) { p.state = 1; p.own = K.own[p.id] || {}; if (p.own.J) { p.J = p.own.J; raster(p); p.state = 2; return; } fetch(DIR + p.id + '.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (J) { p.J = J; p.own = K.own[p.id] || {}; raster(p); for (var k in C.tiles) patch(C.tiles[k], p); if (RP.Park && RP.Park.stale) RP.Park.stale(); p.state = 2; }, function (e) { p.state = 9; console.error('park ' + p.id, e); }); }
   function away(p) {   // its drawn part; the data stay
     if (p.ground) { C.root.remove(p.ground); p.ground.geometry.dispose(); p.ground = null; } P.drop('pk ' + p.id); P.farDrop('pk ' + p.id); undo(p); for (var i = 0; i < p.cells.length; i++) if (p.cells[i].on) RP.W.drop(p.cells[i].on); p.cells = []; p.boxes = []; p.seats = []; p.state = 2;
     for (var k in C.tiles) if (C.tiles[k].gbLit) delete C.tiles[k].gbLit[p.id];
@@ -273,7 +282,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
   if (RP.Park && RP.Park.jobs) { var jobs0 = RP.Park.jobs; RP.Park.jobs = function () { return jobs0().concat(K.models ? K.models() : []); }; }
   RP.sys.add('parks', {
     order: 13,
-    load: function () { if (RP.Landmarks) K.styles(); return fetch(DIR + 'index.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (I) { for (var id in I) { var p = new Park(id, I[id]); p.cells = []; p.seats = []; list.push(p); K.by[id] = p; (p.own.cut || []).concat(p.cut).forEach(function (c, i) { C.cut('pk-' + id + i, c[0], c[1], c[2] || 3); }); if (RP.Park && RP.Park.OFF) p.off.forEach(function (o) { RP.Park.OFF.push(o); }); } }); },
+    load: function () { if (RP.Landmarks) K.styles(); return fetch(DIR + 'index.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (I) { if (K.quietDeck) K.quietDeck(); for (var o in K.own) if (K.own[o].box) I[o] = K.own[o].box.concat([[], []]); for (var id in I) { var p = new Park(id, I[id]); p.cells = []; p.seats = []; list.push(p); K.by[id] = p; (p.own.cut || []).concat(p.cut).forEach(function (c, i) { C.cut('pk-' + id + i, c[0], c[1], c[2] || 3); }); if (RP.Park && RP.Park.OFF) p.off.forEach(function (o) { RP.Park.OFF.push(o); }); } }); },
     frame: frame
   });
 })();

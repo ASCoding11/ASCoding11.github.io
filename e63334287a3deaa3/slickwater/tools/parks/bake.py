@@ -50,13 +50,39 @@ def mat(t, c):
     if H in ('pedestrian', 'footway', 'path', 'cycleway') and t.get('area') == 'yes': return (s if s and s != 'pave' else None) or c.get('pave', 'hexa'), 0
     if t.get('man_made') == 'pier': return s or 'conc', 0
     return None, 0
+def long(c, O, L, LAND):
+    """A park along a river that the map doesn't know yet: a promenade by the water, a path that winds, ways across, fields where 'long' says: [z, how far across 0..1, kind, length, width]"""
+    x0, z0, x1, z1 = O.bounds; E = c.get('side', 1); f = {}
+    def ends(z):
+        z = min(max(z, z0 + 1), z1 - 1); k = round(z)
+        if k not in f: g = O.intersection(sg.LineString([(x0 - 5, k), (x1 + 5, k)])).bounds; f[k] = (g[0], g[2]) if g and g[0] == g[0] else (x0, x1)
+        return f[k]
+    at = lambda z, t: (ends(z)[0] + (ends(z)[1] - ends(z)[0]) * t, z)
+    L.append((0, -1e6, 'lawn', O)); shore = LAND.boundary.intersection(O.buffer(3)); L.append((5, 0, 'hexa', shore.buffer(8.5).intersection(O)))
+    main = sg.LineString([at(z, 0.42 + 0.2 * math.sin(z / 61) + 0.06 * math.sin(z / 23)) for z in np.arange(z0 + 4, z1 - 3, 6)]); w = [main.buffer(2.3)]; w.append(sg.LineString([at(z, 0.06) for z in np.arange(z0 + 4, z1 - 3, 12)]).buffer(1.9))
+    for z in np.arange(z0 + 30, z1 - 20, 88): w.append(sg.LineString([at(z + 9 * math.sin(t * 3 + z), t) for t in np.linspace(0, 1, 9)]).buffer(1.7))
+    P = []
+    for z, t, m, l, b in c['long']:
+        if not z0 < z < z1: continue
+        a = at(z - 20, t); e = at(z + 20, t); r = math.degrees(math.atan2(e[1] - a[1], e[0] - a[0])); x, z = at(z, t); g = sg.box(-l / 2, -b / 2, l / 2, b / 2)
+        if m == 'track':
+            g = sg.LineString([(-(l - b) / 2, 0), ((l - b) / 2, 0)]); g = [('track', g.buffer(b / 2)), ('turf', g.buffer(b / 2 - 8.6))]
+        elif m == 'bed': g = [('bed', shapely.affinity.scale(sg.Point(0, 0).buffer(1, 16), l / 2, b / 2))]
+        elif m == 'ball': g = [('turf', sg.box(-l / 2, -b / 2, l / 2, b / 2)), ('dirt', sg.Point(-l / 2, -b / 2).buffer(29, 16).intersection(sg.box(-l / 2, -b / 2, l / 2, b / 2)))]
+        else: g = [(m, g)]
+        mv = lambda q: shapely.affinity.translate(shapely.affinity.rotate(q, r, origin=(0, 0)), x, z).intersection(O); P.append(mv(g[0][1]).buffer(2.4) if m != 'bed' else mv(g[0][1]))
+        for i, (k, q) in enumerate(g): L.append((7 + i, 0, k, mv(q)))
+        J_LONG.append([m, x, z, r, l, b])
+    w = so.unary_union(w).intersection(O); U = so.unary_union([p for p in P if p.area > 500] or [sg.Polygon()]); L.append((6, 0, 'hexa', so.unary_union([w.difference(U), U])))
+J_LONG = []
 def main():
     src, out = sys.argv[1], sys.argv[2]; want = sys.argv[3:]
     P, W, R = pickle.load(open(os.path.join(src, 'osm.pkl'), 'rb')); byid = {i: w for w, t, i in W}; os.makedirs(out, exist_ok=True)
     Wb = [(w[:, 0].min(), w[:, 1].min(), w[:, 0].max(), w[:, 1].max()) for w, t, i in W]
     Px = np.array([p[0] for p in P]); Pz = np.array([p[1] for p in P]); index = {}; rel = {i: (o, n, t) for o, n, t, i in R}
     f = os.path.join(out, 'index.json')
-    if os.path.exists(f) and want: index = json.load(open(f))
+    if os.path.exists(f) and want: index = {k: v for k, v in json.load(open(f)).items() if k in PARKS}
+    LAND = None
     for id, c in PARKS.items():
         if want and id not in want: continue
         # ---- its outline
@@ -67,7 +93,17 @@ def main():
         for q in c.get('box', []): o.append(sg.box(*q))
         for q in c.get('poly', []): o.append(poly(np.array(q, float).reshape(-1, 2)))
         O = so.unary_union(o)
+        if c.get('clip'): O = O.intersection(sg.box(*c['clip']))
         for q in c.get('minus', []): O = O.difference(sg.box(*q))
+        if c.get('river'):                     # by the water: only where the city has land (land.json), and the river itself isn't a pond
+            LAND = LAND or so.unary_union([sg.Polygon(np.array(q[0]).reshape(-1, 2), [np.array(h).reshape(-1, 2) for h in q[1:]]).buffer(0) for q in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'land.json')))])
+            if c.get('bike'):                  # the bicycle path beside it, with its dashes
+                rd = so.unary_union([sg.LineString(w).buffer({'motorway': 9, 'trunk': 9, 'primary': 8, 'secondary': 8}.get(t['highway'], 5)) for w, t, n in W if len(w) > 1 and t.get('highway') in ('motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential') and abs(w[:, 1].mean() - (c['clip'][1] + c['clip'][3]) / 2) < 700 and w[0, 0] < 400])
+                bk = [sg.LineString(w).intersection(sg.box(*c['clip'])) for w, t, n in W if len(w) > 1 and t.get('highway') == 'cycleway' and not t.get('tunnel')]; bk = [q for q in bk if not q.is_empty and q.distance(O) < 26 and q.length > 25]
+                BIKE = so.unary_union([q.buffer(2.0, cap_style='flat') for q in bk] or [sg.Polygon()]).difference(rd.buffer(-2)); O = so.unary_union([O, BIKE]); DASH = [ln for q in bk for ln in lines(q)]
+            else: BIKE = None
+            O = so.unary_union(polys(O.intersection(LAND.buffer(-0.35, join_style='mitre'))))
+        else: BIKE = None
         if O.is_empty: print('no outline', id); continue
         x0, z0, x1, z1 = O.bounds; x0 = math.floor(x0) - 2; z0 = math.floor(z0) - 2; x1 = math.ceil(x1) + 2; z1 = math.ceil(z1) + 2
         near = [i for i, b in enumerate(Wb) if b[0] < x1 and b[2] > x0 and b[1] < z1 and b[3] > z0]
@@ -83,7 +119,7 @@ def main():
             m, tier = mat(t, c); m = c.get('as', {}).get(n, m)
             if not m: continue
             q = poly(w).intersection(O)
-            if q.area < 0.5: continue
+            if q.area < 0.5 or (m == 'water' and c.get('river') and poly(w).area > 3000): continue
             if m == 'rock': rocks.append(q); continue
             L.append((tier, -q.area, m, q))
         for om, im, t, n in R:
@@ -94,7 +130,14 @@ def main():
             if not q.intersects(O): continue
             h = so.unary_union([p for p in so.polygonize(so.unary_union([sg.LineString(k) for k in im]))]) if im else sg.Polygon()
             q = q.difference(h).intersection(O)
-            if q.area > 0.5: L.append((tier, -q.area, m, q))
+            if q.area > 0.5 and not (m == 'water' and c.get('river') and h.area + q.area > 3000): L.append((tier, -q.area, m, q))
+        if c.get('long'): long(c, O, L, LAND)
+        if BIKE is not None and not BIKE.is_empty:
+            L.append((12, 0, 'asph', BIKE.intersection(O)))
+            for ln in DASH:
+                for a in np.arange(2, ln.length - 3, 8.5):
+                    q = so.substring(ln, a, a + 2.8).buffer(0.09, cap_style='flat')
+                    if BIKE.buffer(-0.5).contains(q): L.append((13, 0, 'yline', q))
         for m, g in c.get('add', []): L.append((9, 0, m, (sg.box(*g) if len(g) == 4 else sg.Point(g[0], g[1]).buffer(g[2], 24) if len(g) == 3 else poly(np.array(g, float).reshape(-1, 2))).intersection(O)))
         if c.get('paths'):       # paths we only know the middle of
             for w, t in walks:
@@ -125,6 +168,8 @@ def main():
                 k = p.intersection(g); p = p.difference(g)
                 H += [(m, y, q) for q in polys(k) if q.area > 0.1]
             H += [(m, 0, q) for q in polys(p) if q.area > 0.1]
+        if c.get('grid'):                      # a hilly one: its ground in small pieces, so that it can follow
+            e = c['grid']; C2 = [sg.box(x, z, x + e, z + e) for x in np.arange(x0, x1, e) for z in np.arange(z0, z1, e)]; H = [(m, y, r) for m, y, q in H for b in C2 if q.intersects(b) for r in polys(q.intersection(b)) if r.area > 0.03]
         def yat(x, z):
             pt = sg.Point(x, z)
             for g, y in reversed(lv):
@@ -136,7 +181,7 @@ def main():
             q = shapely.simplify(q.buffer(0.012, join_style='mitre'), 0.012)
             for q in polys(q):
                 q = sg.polygon.orient(q)
-                if q.area > 0.2 and not (y and q.buffer(-0.1).is_empty): J['g'].append([m, n(y), flat(q.exterior)] + [flat(h) for h in q.interiors if poly(np.array(h.coords)).area > 0.1])
+                if q.area > (0.2 if m != 'cell' else 0.01) and not (y and q.buffer(-0.1).is_empty): J['g'].append([m, n(y), flat(q.exterior)] + [flat(h) for h in q.interiors if poly(np.array(h.coords)).area > 0.1])
         for q in rocks:
             q = shapely.simplify(q, 0.15)
             for q in polys(q):
@@ -159,6 +204,7 @@ def main():
             F.append((kind, h, q))
         for k, h, g in c.get('lines', []): F.append((k, h, sg.LineString(np.array(g, float).reshape(-1, 2))))
         have = so.unary_union([q for k, h, q in F] or [sg.Polygon()]).buffer(0.9)
+        if c.get('river') and c.get('shore', 'rail'): F.append((c.get('shore', 'rail'), 1.1, LAND.buffer(-0.8, join_style='mitre').boundary.intersection(O.buffer(0.1)).difference(have.buffer(1))))
         if c.get('edge') and not green.is_empty:
             k, h = c['edge']; e = shapely.simplify(green, 0.08).buffer(-0.12).boundary; e = e.difference(have)
             if c.get('edgeAll') is None: e = e.intersection(O.buffer(-0.5))
