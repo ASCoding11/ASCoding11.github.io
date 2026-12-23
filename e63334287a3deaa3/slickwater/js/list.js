@@ -27,7 +27,7 @@
 
     action: 'gunmodels weapons items fx combat player camera ai',
 
-    life: 'traffic walkers peds',
+    life: 'traffic walkers peds police',
 
     rooms: 'rooms rooms/garage',
 

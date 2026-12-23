@@ -32,8 +32,12 @@
     '  vec3 dyed = dye * (0.22 + 0.78 * clamp(lum / max(ref, 0.004), 0.0, 1.9)); diffuseColor.rgb = mix(diffuseColor.rgb, dyed, clo * on * 0.94);',
     '  diffuseColor.rgb *= mix(vec3(1.0), dS, vMat.x * (1.0 - vMat.z)); diffuseColor.rgb *= mix(1.0, dT.a, vDye.y * (1.0 - vMat.x) * (1.0 - vMat.z) * (1.0 - vMat.w)); }'].join('\n');
   // on a full actor: its own copy of the body's material (one shader for all), then only numbers change
-  C.wear = function (a, look, fit) {
-    var k = KIND[look], f = fit.a; if (!k) return; if (!a._dye) {
+  // the same for anybody else (an officer): C.dress(actor, top, trousers), as '#rrggbb'
+  var REF = {};
+  C.dress = function (a, top, bot) { var me = null; a.root.traverse(function (o) { if (o.isSkinnedMesh && o.name === 'LOD2') me = o; }); if (!me || !me.geometry.attributes._mat) return; var id = me.geometry.uuid, r = REF[id]; if (!r) { var s = new Set(me.geometry.index.array); r = REF[id] = cloth(me, Array.from(s)); } var t = rgb(top), b = rgb(bot); wear(a, { lt: r[0], lb: r[1] }, [t[0], t[1], t[2], 1, b[0], b[1], b[2], 1, 1, 1]); };
+  C.wear = function (a, look, fit) { if (KIND[look]) wear(a, KIND[look], fit.a); };
+  function wear(a, k, f) {
+    if (!a._dye) {
       var U = a._dye = { dT: { value: new T.Vector4() }, dB: { value: new T.Vector3() }, dS: { value: new T.Vector3() }, uRef: { value: new T.Vector2() } }, made = new Map(); a._hairs = [];
       a.root.traverse(function (o) {
         if (!o.isMesh || !o.material || Array.isArray(o.material)) return; var m = o.material, c = made.get(m); if (!c) { c = m.clone(); made.set(m, c); if (/^Hair/.test(o.name)) { c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; c.userData = m.userData; a._hairs.push(c); }
@@ -41,7 +45,7 @@
       });
     }
     var u = a._dye; u.dT.value.set(f[0], f[1], f[2], f[3]); u.dB.value.set(f[4], f[5], f[6]); u.dS.value.set(f[7], f[8], f[9]); u.uRef.value.set(k.lt, k.lb); for (var i = 0; i < a._hairs.length; i++) a._hairs[i].color.setScalar(f[3]);
-  };
+  }
   // how light the cloth is above and below the waist, from the picture itself
   function cloth(me, src) {
     var c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(me.material.map.image, 0, 0, 256, 256); var d = x.getImageData(0, 0, 256, 256).data, g = me.geometry.attributes, t = [0, 0, 0, 0]; function fr(v) { return Math.min(255, Math.floor((v - Math.floor(v)) * 256)); } function li(v) { return Math.pow(v / 255, 2.2); }
