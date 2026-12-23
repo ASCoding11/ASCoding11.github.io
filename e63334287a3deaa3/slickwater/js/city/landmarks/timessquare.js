@@ -670,7 +670,7 @@
     }
   });
   // the Winter Garden: two floors of posters as large as houses along Broadway, the marquee under them
-  L.add('winterGarden', { x: -62, z: -438, near: 240, high: 22, cut: [[-35.8, -428, 4]],
+  L.add('winterGardenTheatre', { x: -62, z: -438, near: 240, high: 22, cut: [[-35.8, -428, 4]],
     shell: function (k) {
       var A = [-66.8, -461.6, -63, -413.5, -17, -413.5, -17.5, -457]; solid(k, [-64, -461, -17.5, -413.5], 20); k.flood = WARM; k.prism(A, 0, 16, 'thBack', { top: 'tsRoof' }); k.flood = null; shops(k, [-67, -461.6, -63.2, -413.5], 5, ['lobby', 'lobby', 'chowder', 'lobby', 'slurp'], { open: true, b: 9 }); shops(k, [-17, -413.6, -17.4, -457], 5.6, ['burger', 'donut', 'sublet', 'goat', 'tap'], { open: true });
       k.prism([-67, -461.6, -63.2, -413.5, -62.2, -413.5, -66, -461.6], 5, 22, 'tsDark', { top: 'tsDark' }); scr([-66.9, -460.6, -65.2, -438.5], 7.2, 21.4, { kind: 'poster', ads: ['chowder'], k: 1 }); scr([-65.1, -437.5, -63.4, -414.5], 7.2, 21.4, { ads: ['chowder', 'baritone', 'automat'], t: 12 });
