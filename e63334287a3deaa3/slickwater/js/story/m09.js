@@ -73,7 +73,7 @@
         check: function (mm, dt) { if (mm.said.out && K.heat() === 0) K.fill(mm, dt, 14, 'road'); mm.clear = K.heat() === 0 && K.to(J) > CLEAR && K.car0() ? mm.clear + dt : 0; return mm.clear > 1.5 && !T.busy(1); } },
 
       { id: 'end', text: '',
-        enter: function (mm) { K.fade(function () { var v = K.car0(); if (v) K.halt(v); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; T.save('loanback'); if (mm.freed) T.save('pikefree'); } }); },
+        enter: function (mm) { K.room('garage', function () { var v = K.car0(); if (v) K.halt(v); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; T.save('loanback'); if (mm.freed) T.save('pikefree'); } }); },
         check: function (mm) { return mm.over; } }
     ],
     reward: function (mm) { return Math.max(5000, mm.take); },

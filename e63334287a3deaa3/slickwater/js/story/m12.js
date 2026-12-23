@@ -29,7 +29,7 @@
         check: function (mm, dt) { K.along(mm, 'dov', dt, 2); return !!mm.said.seeall; } },
 
       { id: 'plan', text: 'Choose how, and who waits outside', at: null, checkpoint: true,
-        enter: function (mm) { out(mm); T.hush(); K.fade(function () { K.be('mara', K.spot('diner.booth', 'diner', 0, 5)); ['jonah', 'nell', 'odell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('diner.' + n, 'diner', 1.6 + i * 1.1, 6))); }); K.lock(true); K.say(mm, 'plan', { do: DO, then: function () { K.say(mm, 'friend', { do: DO, then: function () { mm.set = true; } }); } }); }); },
+        enter: function (mm) { out(mm); T.hush(); K.room('diner', function () { K.be('mara', K.spot('diner.booth', 'diner', 0, 5)); ['jonah', 'nell', 'odell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('diner.' + n, 'diner', 1.6 + i * 1.1, 6))); }); K.lock(true); K.say(mm, 'plan', { do: DO, then: function () { K.say(mm, 'friend', { do: DO, then: function () { mm.set = true; } }); } }); }); },
         check: function (mm) { if (!mm.set) return false; K.lock(false); flags(mm); return true; } },
 
       { id: 'masks', plan: 'loud', text: 'Get into the vault', sub: 'Two guards. One gate. Two ducks.', at: function () { return sp('gate', 14, 6); }, checkpoint: true,

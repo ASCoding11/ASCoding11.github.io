@@ -14,7 +14,7 @@
  *   K.use(mm, id, place, label, hold, fn, when)   an E prompt · K.mark(mm, id, place, name) a second mark on the map · K.unmark
  *   K.wanted({ level, car, color, x, z, easy })   City Patrol gets a description · K.heat() · K.forget('car' | 'clothes' | 'face')
  *   K.who() 'mara' or 'jonah' · K.be('mara', place) switch · K.both(mm, on) may the player switch by themselves
- *   K.meter('Room', 0..1, warn) or K.meter(null) · K.lock(on) no moving for a moment · K.fade(fn) a cut
+ *   K.meter('Room', 0..1, warn) or K.meter(null) · K.lock(on) no moving for a moment · K.fade(fn) a cut · K.room('garage', fn) a cut to a room
  *
  *   K.dark(0..1) lamps out, below 0 too bright · K.load(14) the player carries so many kilos · a step with plan: 'loud' is only for mm.plan === 'loud'
  *
@@ -54,8 +54,10 @@
   function here() { var v = car(); return v ? v.pos : G.player.pos; }
   K.at = function (p) { if (typeof p === 'function') p = p(); if (typeof p !== 'string') return p; var o = RP.Rooms && RP.Rooms.spot && RP.Rooms.spot(p) || RP.PLACES[p]; if (!o) throw new Error('no place ' + p); return o; };
   K.to = function (p) { p = K.at(p); var h = here(); return Math.hypot(h.x - p.x, h.z - p.z); };
+  // what my scenes call a place, and what the room calls it
+  var SAME = { 'diner.nell': 'diner.counter', 'diner.jonah': 'diner.booth2', 'diner.odell': 'diner.till', 'diner.dov': 'diner.booth2', 'diner.door': 'diner.in', 'garage.jonah': 'garage.crew1', 'garage.dov': 'garage.crew0', 'garage.car': 'garage.mara', 'garage.seat': 'garage.odell', 'garage.door': 'garage.in', 'garage.duchess': 'garage.bay1' };
   // a spot inside a room (RP.Rooms), or, while there is no such room, f metres along and r metres right of the street in front of `base`
-  K.spot = function (name, base, f, r) { var o = RP.Rooms && RP.Rooms.spot && RP.Rooms.spot(name); if (o) return o; var c = K.curb(base), s = Math.sin(c.yaw), k = Math.cos(c.yaw); f = f || 0; r = r == null ? 4.5 : r; return { x: c.x + s * f - k * r, y: c.y, z: c.z + k * f + s * r, yaw: c.yaw + Math.PI / 2 }; };
+  K.spot = function (name, base, f, r) { var o = RP.Rooms && RP.Rooms.spot && (RP.Rooms.spot(name) || SAME[name] && RP.Rooms.spot(SAME[name])); if (o) return o; var c = K.curb(base), s = Math.sin(c.yaw), k = Math.cos(c.yaw); f = f || 0; r = r == null ? 4.5 : r; return { x: c.x + s * f - k * r, y: c.y, z: c.z + k * f + s * r, yaw: c.yaw + Math.PI / 2 }; };
   K.near = function (p, r) { return K.to(p) < r; };
   K.off = function (v) { return Math.hypot(here().x - v.pos.x, here().z - v.pos.z); };
   K.by = function (p, dx, dz) { p = K.at(p); return { x: p.x + dx, z: p.z + dz, yaw: p.yaw || 0 }; };
@@ -173,6 +175,8 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   K.guard = function (mm, id, at, o) {
     var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) e.foe = true; return e;
   };
+  K.rouse = function (g) { if (g && g.pos && RP.AI.alertGuard && G.player.pos.clone) RP.AI.alertGuard(g, G.player.pos, false); return g; };      // he knows you're here, and comes
+  K.floor = function (g) { if (!g || !g.alive || g.ko) return; if (RP.AI.takenDown && g.actor && g.actor.playFull) RP.AI.takenDown(g, { yaw: g.yaw }); if (g.alive) { g.ko = true; g.alive = false; } };   // down, without the player
   K.up = function (mm, pre) { var n = 0; for (var k in mm.men) if (k.indexOf(pre) === 0 && mm.men[k] && mm.men[k].alive && !mm.men[k].ko) n++; return n; };
   K.gone = function (mm, id) { var e = mm.men[id]; if (!e) return; delete mm.men[id]; if (T.as[id] === e) delete T.as[id]; e.alive = false; ['ents', 'guards', 'civilians'].forEach(function (k) { var L = G[k]; if (L) { var i = L.indexOf(e); if (i >= 0) L.splice(i, 1); } }); if (e.actor && e.actor.dispose) e.actor.dispose(); };
   // somebody who comes along on foot, `gap` metres behind: walks, or runs when you do; left far behind, turns up again behind your back
@@ -181,7 +185,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     if (r > 32) { m.pos.x = p.pos.x - Math.sin(p.yaw) * 3; m.pos.z = p.pos.z - Math.cos(p.yaw) * 3; if (W && W.ground) m.pos.y = W.ground(m.pos.x, m.pos.z, p.pos.y + 1).y; m.path = null; return; }
     if (!RP.AI.stepCivs || !W || !W.path) { if (r > gap) { var s = Math.min(6, r - gap + 1) * dt; m.pos.x += dx / r * s; m.pos.z += dz / r * s; } return; }
     m.lagT = (m.lagT || 0) - dt; m.wait = 9; m.pace = r > 7 ? 5.6 : r > gap + 1.4 ? 3.6 : 1.7; if (r < gap) { m.path = null; if (r > 0.3) m.yaw += wrap(Math.atan2(dx, dz) - m.yaw) * Math.min(1, dt * 4); return; }
-    if (m.lagT <= 0) { m.lagT = 0.35; var P = W.path(m.pos.x, m.pos.z, p.pos.x, p.pos.z, 2500, m.pos.y); m.path = P && P.length > 1 ? P : [{ x: p.pos.x, z: p.pos.z }]; m.pathI = P && P.length > 1 && !P.snapped ? 1 : 0; m.stuckT = 0; }
+    if (m.lagT <= 0) { m.lagT = 0.35; var P = p.pos.y > 90 ? null : W.path(m.pos.x, m.pos.z, p.pos.x, p.pos.z, 2500, m.pos.y); m.path = P && P.length > 1 ? P : [{ x: p.pos.x, z: p.pos.z }]; m.pathI = P && P.length > 1 && !P.snapped ? 1 : 0; m.stuckT = 0; }
   };
   K.face = function (e, at) { if (!e) return; at = at || here(); e.yaw = Math.atan2(at.x - e.pos.x, at.z - e.pos.z); };
   // ------------------------------------------------------------------ talk, prompts, marks
@@ -204,6 +208,12 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     if (!shade) { shade = document.createElement('div'); shade.style.cssText = 'position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s'; document.body.appendChild(shade); }
     if (k) shade.style.background = k > 0 ? 'radial-gradient(circle at 50% 55%,rgba(4,8,20,.72),rgba(2,4,10,.98) 70%)' : '#fff6dc'; shade.style.opacity = String(Math.min(1, Math.abs(k)));
   };
+  // a cut to a room: dark, there, wait until the room stands (its spots are only known then), fn, light
+  var blind = null; function cover(on) { if (typeof document === 'undefined' || !document.body || !document.body.appendChild || !blind && !on) return; if (!blind) { blind = document.createElement('div'); blind.style.cssText = 'position:fixed;inset:0;z-index:5;pointer-events:none;background:#000;transition:opacity .3s'; document.body.appendChild(blind); } blind.style.opacity = on ? '1' : '0'; }
+  K.room = function (id, fn) {
+    var mm = K.now; K.fade(function () { if (K.now !== mm) return; var R = RP.Rooms; cover(true); trip(K.curb(id), function () { if (!R || !R.all || !R.all[id] || R.ready(id)) { cover(false); return fn(); } K.going = { room: id, t: 0, fn: fn, mm: mm }; }); });
+  };
+  function roomStep(dt) { var g = K.going; g.t += dt; if (K.now !== g.mm) { K.going = null; cover(false); return; } if (!RP.Rooms.ready(g.room) && g.t < 15) return; K.going = null; cover(false); g.fn(); }
   K.load = function (kg) { if (G.player) G.player.load = kg || 0; };                                    // what they carry: the action part makes them slower for it
   K.lock = function (on) { K.locked = !!on; if (G.player) G.player.locked = !!on; };
   var el = null; function bar(name, v, warn) {
@@ -230,7 +240,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   RP.on('switched', function (w) { delete T.as[w]; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
-    var mm = K.now, i; if (!mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (!mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();

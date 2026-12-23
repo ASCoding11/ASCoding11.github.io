@@ -61,7 +61,7 @@
       // the cut is the point: nobody drives anywhere with that in their hand
       { id: 'garage', text: '', at: null, checkpoint: true,
         enter: function (mm) {
-          for (var k in mm.men) K.gone(mm, k); K.fade(function () {
+          for (var k in mm.men) K.gone(mm, k); K.room('garage', function () {
             if (RP.Clock) RP.Clock.set(23.5); var v = K.car(mm, 'duchess', 'coupe', K.curb('garage'), DARK); K.put(v, K.curb('garage')); K.be('mara', K.spot('garage.car', 'garage', 1, 3.4)); K.lock(true); K.person(mm, 'odell', K.spot('garage.seat', 'garage', -0.6, 3)); K.person(mm, 'jonah', K.spot('garage.door', 'garage', -6, 6)); K.face(mm.men.jonah, mm.men.odell.pos); K.face(mm.men.odell); RP.emit('music', 'none');
             K.say(mm, 'garage', { do: DO, then: function () { mm.over = true; } });
           });

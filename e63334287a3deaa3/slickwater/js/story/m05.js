@@ -124,7 +124,7 @@
 
       { id: 'end', text: '',
         enter: function (mm) {
-          if (mm.bear) T.set('bear'); K.fade(function () { if (mm.cars.van) K.halt(mm.cars.van); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); if (RP.Clock) RP.Clock.set(19); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); });
+          if (mm.bear) T.set('bear'); K.room('garage', function () { if (mm.cars.van) K.halt(mm.cars.van); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); if (RP.Clock) RP.Clock.set(19); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); });
           K.say(mm, 'end', { then: function () { mm.over = true; T.save('key219'); if (mm.bear) T.save('bearhome'); } });
         },
         check: function (mm) { return mm.over; } }

@@ -6,7 +6,7 @@
  * What it can't tell: whether it's fun, whether walls are in the way, how guards fight. Play that.
  */
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), dir = path.join(__dirname, '..'), want = process.argv[2], loud = process.argv.includes('-v');
-const IDS = ['borrowed-time', 'lunch-rush', 'wedding-cake', 'slow-tail', 'golden-gull', 'shopping-list', 'keep-it-running', 'evidence', 'forty-seven', 'dust-to-dust', 'last-stop', 'safe-deposit', 'three-stories'];
+const IDS = ['borrowed-time', 'lunch-rush', 'wedding-cake', 'slow-tail', 'golden-gull', 'shopping-list', 'keep-it-running', 'evidence', 'forty-seven', 'dust-to-dust', 'last-stop', 'safe-deposit', 'three-stories', 'closing-time', 'the-viewing', 'the-quiet-room'];
 if (!want) {
   Promise.all(IDS.map(id => new Promise(ok => { let s = ''; const c = spawn(process.execPath, [__filename, id]); c.stdout.on('data', d => s += d); c.stderr.on('data', d => s += d); c.on('close', code => { console.log(s.trim()); ok(code); }); }))).then(r => { console.log(r.some(Boolean) ? 'FAILED' : 'all well'); process.exit(r.some(Boolean) ? 1 : 0); });
   return;
@@ -25,7 +25,7 @@ RP.Vehicles = {
 };
 const man = (team, at) => ({ team, actor: { dispose() {} }, pos: vec(at.x, at.y || 0, at.z), yaw: at.yaw || 0, alive: true, state: 'idle', hp: 100 });
 RP.AI = { spawnCiv(at) { const e = man('civ', at); G.ents.push(e); return e; }, spawnGuard(t, at) { const e = man('guard', at); G.ents.push(e); return e; }, alertGuard() {} }; G.guards = []; G.civilians = [];
-RP.writeSave = () => {}; load('talk'); fs.readdirSync(path.join(dir, 'js/story/lines')).forEach(f => load('story/lines/' + f.slice(0, -3))); load('story/kit'); fs.readdirSync(path.join(dir, 'js/story')).filter(f => /^m\d+\.js$/.test(f)).forEach(f => load('story/' + f.slice(0, -3)));
+RP.writeSave = () => {}; load('talk'); fs.readdirSync(path.join(dir, 'js/story/lines')).forEach(f => load('story/lines/' + f.slice(0, -3))); load('story/kit'); load('story/tower'); fs.readdirSync(path.join(dir, 'js/story')).filter(f => /^m\d+\.js$/.test(f)).forEach(f => load('story/' + f.slice(0, -3)));
 const K = RP.Story, T = RP.Talk, DT = 1 / 30; RP.on('line', l => { if (l) said.push(l); });
 function cars(dt) { for (const v of RP.Vehicles.list) { const c = v.ctl; if (!c) continue; if (c.brake > 0) v.v -= Math.sign(v.v) * Math.min(Math.abs(v.v), 9 * c.brake * dt); v.v += (c.throttle || 0) * 5 * dt; v.v *= 1 - 0.02 * dt; const r = Math.min(1.1, 7 / Math.max(4, Math.abs(v.v))); v.yaw += (c.steer || 0) * r * Math.min(1, Math.abs(v.v) / 3) * Math.sign(v.v || 1) * dt; v.vel.x = Math.sin(v.yaw) * v.v; v.vel.z = Math.cos(v.yaw) * v.v; v.pos.x += v.vel.x * dt; v.pos.z += v.vel.z * dt; } const p = G.player; if (p.car) { p.pos.set(p.car.pos.x, 0, p.car.pos.z); p.vel.set(p.car.vel.x, 0, p.car.vel.z); p.yaw = p.car.yaw; } }
 require('./story-bot.js'); const Bot = STORYBOT({ G, K, T, RP, DT }), { BOT, PICK } = Bot;
@@ -61,6 +61,8 @@ function play(id, from, o) {
     if (id === 'last-stop') ['stairs', 'train'].forEach(x => { Bot.way = x; const w = play(id, 0, { pick: [2] }); if (w.bad) bad.push(x + ': ' + w.bad); else out.push('   by ' + x + ': ' + Math.round(w.t) + ' s, ' + w.medals.join(' ')); });
     if (id === 'safe-deposit') [['clever, Nell, turns by himself', [1, 2, 0], true], ['quiet, Odell', [2, 1], false]].forEach(x => { Bot.greed = 'all'; Bot.turn = x[2]; const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s, $' + w.pay + ', ' + w.medals.join(' ')); });
     if (id === 'three-stories') [['Odell told the Seaport, steals the phone, sits', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0], 'steal'], ['the captain sees through it', [1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 2, 1], 'ask']].forEach(x => { Bot.way = x[2]; const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s, ' + w.medals.join(' ')); });
+    if (id === 'the-quiet-room') [['up the outside, down the shaft', [1, 1, 1]], ['front and front', [2, 2, 2]]].forEach(x => { const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s, ' + w.medals.join(' ')); });
+    if (id === 'the-viewing') [['says what she thinks', [2, 2]]].forEach(x => { const w = play(id, 0, { pick: x[1] }); if (w.bad) bad.push(x[0] + ': ' + w.bad); else out.push('   ' + x[0] + ': ' + Math.round(w.t) + ' s, ' + w.medals.join(' ')); });
     if (id === 'slow-tail') { const w = play(id, 5, { pick: [0, 2] }); out.push('   a bad Pete: ' + (w.bad || w.medals)); } }
   console.log((bad.length ? 'FAIL ' : 'ok   ') + out.join('\n') + (bad.length ? '\n   ' + bad.join('\n   ') : '') + '\n   checked in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s'); process.exit(bad.length ? 1 : 0);
 })();
