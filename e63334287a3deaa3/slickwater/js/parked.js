@@ -37,7 +37,7 @@
   // ------------------------------------------------------------------ each frame a part of them is looked at
   function look(c, cam) {
     if (c.gone) return; var dx = c.x - cam.x, dz = c.z - cam.z, d = Math.sqrt(dx * dx + dz * dz + (c.y - cam.y) * (c.y - cam.y)), l = C.lodAt(d, c.h ? c.h.lvl : 4);
-    if (l > 3) { if (c.h) { C.free(c.h); c.h = null; P.shown--; } }
+    if (l > 3.5) { if (c.h) { C.free(c.h); c.h = null; P.shown--; } }
     else { if (!c.h) { c.h = C.add(c.k, C.colour(c.k, c.q), c.q * 65535 | 0); if (!c.h) return; P.shown++; C.dirt(c.h, 0.1 + c.r * c.r * 0.75); C.wheels(c.h, (c.q - 0.5) * 0.5 * (c.r > 0.6 ? 1 : 0.15), c.q * 6); C.put(c.h, c.x, c.y, c.z, c.yaw, 0, 0); } if (c.h.lvl !== l) C.lod(c.h, l); }
     var f = RP.G.focus || cam, e = Math.hypot(c.x - f.x, c.z - f.z); if (e < SOLID) { if (!c.box) solid(c); } else if (c.box && e > SOLID + 12) soft(c);
   }
