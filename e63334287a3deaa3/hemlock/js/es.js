@@ -151,6 +151,7 @@
     '<b>Footsteps carry.</b> Running is heard a long way off, walking closer by. Creep up crouched and nobody hears you until you are at their back.':
       '<b>Los pasos se oyen.</b> Si corres, te oyen desde lejos; si caminas, más de cerca. Acércate agachándote y nadie te oirá hasta que estés a su espalda.',
     'They heard you coming. Running is heard a long way off; crouch to creep up on someone.': 'Te oyeron llegar. Si corres, te oyen desde lejos; agáchate para acercarte sin que te oigan.',
+    '← → turn the page · ↑ ↓ or wheel: read on · L: close': '← → pasar página · ↑ ↓ o rueda: seguir leyendo · L: cerrar', 'in the logbook: turn the page, read on': 'en el diario: pasar página, seguir leyendo',
     'Page {p} of {n}': 'Página {p} de {n}', 'Previous page': 'Página anterior', 'Next page': 'Página siguiente',
 
     // ---------------- the map ----------------

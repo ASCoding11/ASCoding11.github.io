@@ -65,7 +65,7 @@
       // somewhere they can be before the guard, and not past the guard on the way
       var kd = kind(t), a = floor.on(kd, t.p.x, t.p.z), b = floor.on(kd, pos.x, pos.z), q = pickFrom(doors, function (q) { var f = floor.field(kd, q), m = f[a] / 50, g = f[b] / 50; return f[a] === 65535 ? -99 : Math.min(8, g - m) * 2.5 + Math.min(14, away(q)) * 0.5 - Math.abs(m - 16) * 0.3 + rnd(0, 4); }); if (t.w && t.w.step === 2 && t.w.fake) roll(t.w, 0); head(t, 'flee', q); t.hot = NERVE; t.left = long || rnd(8, 13); t.roams = 1 + Math.round(Math.random());
     }
-    function roll(w, to) { w.prog = to; if (w.fake) { w.fake.show(to); w.fake.group.visible = to > 0 && !!k.world.shown[w.p.room]; } }
+    function roll(w, to) { w.prog = to; if (w.fake) { w.fake.show(to); w.fake.group.visible = to > 0 && k.world.seen(w.p); } }
 
     function act(t, dt) {
       var p = t.p, w = t.w, q = t.to, d, seen, ok; t.breath = Math.min(WIND, t.breath + dt * 0.6); t.hot -= dt;
@@ -106,7 +106,7 @@
           // you, running straight at somebody who has something to hide
           if (t.plan !== 'flee' && t.breath > 3 && k.o.speed() > 2.3 && (t.hot > 0 || t.carry || t.p.pad || t.p.easel || (t.w && t.w.prog > 0)) && away(t.p) < 8 && eyed(t, 8.5)) flee(t);
         });
-        job.wanted.forEach(function (w) { if (w.fake && w.step < 3) w.fake.group.visible = w.prog > 0 && !!k.world.shown[w.p.room]; });
+        job.wanted.forEach(function (w) { if (w.fake && w.step < 3) w.fake.group.visible = w.prog > 0 && k.world.seen(w.p); });
       },
       of: function (p) { return list.filter(function (t) { return t.p === p && !t.caught; })[0] || null; },
       catch: function (t) { t.caught = true; t.p.jailed = true; if (t.carry) { k.putBack(t.carry); t.carry.told = false; } else if (t.w && t.w.step === 2 && t.w.fake) k.putBack(t.w); t.carry = t.w = null; k.hud(); return list.filter(function (u) { return !u.caught; }).length; },

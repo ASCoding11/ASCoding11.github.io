@@ -117,6 +117,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.154', title: 'Find any game faster: new tabs and a smarter search', kind: 'feature',
+     items: [
+      'Three new tabs: All, Sports and Fighting.',
+      'All has every game A to Z. Pick online with friends, solo, co-op, daily or two on one computer.',
+      'Search shows games with pictures as you type. Press Enter to play the top one.',
+      'Typos are fine: “slpstr” still finds Slipstream, and “raceing” finds the racing games.',
+      'Try “2 player”, “co-op” or a game\'s old name.']},
+    {date: '2026-12-22', version: '2.153.3', title: 'Spire, Turbo Trail and Escapade: blocky again', kind: 'fix',
+     tags: ['Spire', 'Turbo Trail', 'Escapade'], items: [
+      'The box people are back in all three games, with square heads, arms and legs.',
+      'Blocks, towers, desks and scenery are plain and chunky again too.',
+      'Your levels, times, hats and stars are just as you left them.']},
     {date: '2026-12-22', version: '2.153.2', title: 'Backrooms 1v1–4v4: blocky again', kind: 'fix',
      tags: ['Backrooms 1v1–4v4'], items: [
       'The box people are back: square hazmat suits, chunky guns and a square-headed Entity.',

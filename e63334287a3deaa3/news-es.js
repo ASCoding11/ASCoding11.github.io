@@ -7,6 +7,19 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Find any game faster: new tabs and a smarter search": "Encuentra juegos más rápido: pestañas nuevas y un buscador más listo",
+    "Three new tabs: All, Sports and Fighting.": "Tres pestañas nuevas: Todos, Deportes y Peleas.",
+    "All has every game A to Z. Pick online with friends, solo, co-op, daily or two on one computer.": "En Todos están todos los juegos de la A a la Z. Elige en línea con amigos, solo, cooperativo, diario o dos en una computadora.",
+    "Search shows games with pictures as you type. Press Enter to play the top one.": "El buscador muestra juegos con su imagen mientras escribes. Pulsa Intro para jugar el primero.",
+    "Typos are fine: “slpstr” still finds Slipstream, and “raceing” finds the racing games.": "No importan los errores al escribir: “slpstr” encuentra Slipstream y “raceing” encuentra los juegos de carreras.",
+    "Try “2 player”, “co-op” or a game's old name.": "Prueba con “2 jugadores”, “cooperativo” o el nombre antiguo de un juego.",
+    "Spire, Turbo Trail and Escapade: blocky again": "Spire, Turbo Trail y Escapade: otra vez en bloques",
+    "Spire": "Spire",
+    "Turbo Trail": "Turbo Trail",
+    "Escapade": "Escapade",
+    "The box people are back in all three games, with square heads, arms and legs.": "Vuelven los personajes de bloques en los tres juegos, con cabeza, brazos y piernas cuadrados.",
+    "Blocks, towers, desks and scenery are plain and chunky again too.": "Los bloques, las torres, los pupitres y el paisaje también vuelven a ser sencillos y macizos.",
+    "Your levels, times, hats and stars are just as you left them.": "Tus niveles, tiempos, gorros y estrellas siguen como los dejaste.",
     "Backrooms 1v1–4v4: blocky again": "Backrooms 1v1–4v4: otra vez en bloques",
     "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
     "The box people are back: square hazmat suits, chunky guns and a square-headed Entity.": "Vuelven los personajes de bloques: trajes cuadrados, armas toscas y una Entidad de cabeza cuadrada.",
