@@ -35,21 +35,21 @@
     hunt: { easy: 7, normal: 5, hard: 3.2 },   // how long you can stay out of sight before one comes to look
     call: 1.7, shout: 30, shoutIn: [0.35, 0.8], radio: 90, radioIn: [1, 3.5], lose: 8, wary: 60,
     fire: {
-      tokens: { easy: 2, normal: 3, hard: 3 }, close: 8, hold: 3.5, rest: [0.8, 1.5], dmg: 0.62,
-      heat: 0.45, miss: 0.3, from: 0.5,   // how fast their aim settles on you once they fire (a second), below which every round goes past, and what part of his best a man starts from
-      still: 1.3, walk: 0.9, jog: 0.62, sprint: 0.4, roll: 0.25, cover: 0.45, near: 4, pace: { easy: 1.25, normal: 1, hard: 0.85 }
+      tokens: { easy: 2, normal: 3, hard: 3 }, close: 8, hold: 3.5, rest: [0.8, 1.5], dmg: 0.5,
+      heat: 0.38, miss: 0.3, from: 0.5,   // how fast their aim settles on you once they fire (a second), below which every round goes past, and what part of his best a man starts from
+      still: 1.3, walk: 0.9, jog: 0.62, sprint: 0.4, roll: 0.25, down: 0.3, cover: 0.25, peek: 0.6, near: 4, pace: { easy: 1.25, normal: 1, hard: 0.85 }
     },
     // what each gun is good for: the distance he wants (from, best, to), rounds in a burst, the pause after one (dmg: its own share of the gun's damage, in place of fire.dmg)
     guns: {
-      vespa: { d: [7, 13, 20], burst: [4, 6], pause: [0.7, 1.3] }, tern: { d: [9, 17, 28], burst: [3, 5], pause: [0.7, 1.3] }, gale: { d: [11, 20, 34], burst: [3, 4], pause: [0.7, 1.2], dmg: 0.5 },
-      breaker: { d: [4, 7, 12], burst: [1, 1], pause: [0.95, 1.4], spread: 4.6 }, twinbore: { d: [4, 7, 11], burst: [1, 2], pause: [1.1, 1.6], spread: 5.5 }, mauler: { d: [13, 20, 32], burst: [8, 14], pause: [1, 1.7], dmg: 0.42 },
-      corsa: { d: [6, 12, 20], burst: [2, 3], pause: [0.6, 1.1], gap: 0.24 }, bastion: { d: [6, 13, 24], burst: [1, 2], pause: [0.8, 1.3], gap: 0.6 }, longreach: { dmg: 0.5, d: [15, 45, 90], burst: [1, 1], pause: [2.6, 3.6] }
+      vespa: { d: [7, 13, 20], burst: [4, 6], pause: [0.7, 1.3] }, tern: { d: [9, 17, 28], burst: [3, 5], pause: [0.7, 1.3] }, gale: { d: [11, 20, 34], burst: [3, 4], pause: [0.7, 1.2], dmg: 0.42 },
+      breaker: { d: [4, 7, 12], burst: [1, 1], pause: [0.95, 1.4], spread: 4.6 }, twinbore: { d: [4, 7, 11], burst: [1, 2], pause: [1.1, 1.6], spread: 5.5 }, mauler: { d: [13, 20, 32], burst: [8, 14], pause: [1, 1.7], dmg: 0.35 },
+      corsa: { d: [6, 12, 20], burst: [2, 3], pause: [0.6, 1.1], gap: 0.24 }, bastion: { d: [6, 13, 24], burst: [1, 2], pause: [0.8, 1.3], gap: 0.6 }, longreach: { dmg: 0.38, d: [15, 45, 90], burst: [1, 1], pause: [3.2, 4.4] }
     },
     // bold: nobody has shot at them for a while: hidden this much of the time, out this much longer, and a burst more
     cover: { far: 24, flank: 30, keep: [9, 17], hide: [1, 2.4], out: [1.7, 2.9], near: 5, apart: 5, bold: { after: 2.5, hide: 0.4, out: 1.5, bursts: 1 } },
     run: 4.4, rush: 5.3, push: 2.9, step: 2.5,
     supp: { near: 1.2, add: 0.35, fall: 0.5, duck: 0.6 },
-    nade: { range: [8, 26], camp: 5, wait: [13, 22], flee: 6, see: [0.4, 1.2] },
+    nade: { range: [8, 26], camp: 5, wait: [16, 26], flee: 6, see: [0.4, 1.2] },
     fist: {
       start: 3.4, end: 6, ring: 2.9, solo: 2.1, rest: { sentry: [1, 1.7], enforcer: [0.8, 1.3], elite: [0.6, 1.1] }, gap: [0.25, 0.7], pace: { easy: 1.35, normal: 1, hard: 0.8 },
       block: { sentry: 0.12, enforcer: 0.28, elite: 0.3, marksman: 0 },
@@ -64,6 +64,8 @@
   var HEAT = { sentry: 0.8, enforcer: 1, shotgunner: 1, elite: 1.2, gunner: 0.9, marksman: 1 };
   // how good a shot he is from d metres: his best up close, half of it at the far end of what his gun is for, less beyond
   function atRange(gun, d) { var a = gun.d[1] * 0.6, b = gun.d[2]; return d <= a ? 1 : d <= b ? 1 - 0.5 * (d - a) / (b - a) : Math.max(0.16, 0.5 - 0.4 * (d - b) / b); }
+  // kept down behind something you are nearly safe, whatever part of you shows; leaning out to shoot you are not
+  function behind(p) { return p.state !== 'cover' ? 1 : p.cover && p.cover.peek > 0.3 ? TN.fire.peek : TN.fire.cover; }
   function gunOf(g) { return TN.guns[g.weapon] || TN.guns.tern; }
   // how many may shoot at you at once; a mission may ask for fewer (def.shooters), except on Hard
   function shooters() { var n = TN.fire.tokens[level()], m = RP.G.mission && RP.G.mission.def.shooters; return m && level() !== 'hard' ? Math.min(n, m) : n; }
@@ -502,7 +504,7 @@
       parts(p); _to.copy(g.seesChest || !g.seesHead ? _ch : _hd);
       var h = SQ.heat * HEAT[g.type] * (0.7 + 0.3 * g.settle);
       if (h >= F.miss) pk = g.ty.acc * df.acc * M.lerp(F.from, 1, M.clamp((h - F.miss) / (1 - F.miss), 0, 1)) * atRange(gun, dP) * (p.speed > 5 ? F.sprint : p.speed > 2.5 ? F.jog : p.speed > 0.6 ? F.walk : F.still)
-        * (p.state === 'roll' || p.state === 'dodge' ? F.roll : 1) * (p.state === 'cover' ? F.cover : 1) * (g.act === 'push' ? 0.7 : 1) * (g.supp > TN.supp.duck ? 0.5 : 1);
+        * (p.state === 'roll' || p.state === 'dodge' ? F.roll : p.state === 'ragdoll' || p.state === 'getup' ? F.down : 1) * behind(p) * (g.act === 'push' ? 0.7 : 1) * (g.supp > TN.supp.duck ? 0.5 : 1);
       if (dP < F.near) pk = Math.max(pk, 0.5);
       if (Math.random() >= pk) {   // past him: beside, or over the head; never so far off that it doesn't count as a warning
         var sx = p.pos.z - g.pos.z, sz = g.pos.x - p.pos.x, sl = Math.hypot(sx, sz) || 1, off = rnd(0.5, 1.1) * (Math.random() < 0.5 ? 1 : -1);
@@ -649,7 +651,7 @@
     glint(g, S.t < 0.8 ? 1 - S.t / 0.8 : 0);
     if (S.t > 0) return;
     // where you are when he fires, less sure the faster you go: stop and he has you, sprint or roll and he misses
-    parts(p); _to.copy(g.seesChest ? _ch : _hd); var hit = 0.85 * RP.diff().acc * (p.vehicle ? 0.4 : p.speed > 5 ? 0.35 : p.speed > 2.5 ? 0.6 : p.speed > 0.6 ? 0.8 : 1) * (p.state === 'roll' || p.state === 'dodge' ? 0 : 1) * (p.state === 'cover' ? 0.7 : 1);
+    parts(p); _to.copy(g.seesChest ? _ch : _hd); var hit = 0.85 * RP.diff().acc * (p.vehicle ? 0.4 : p.speed > 5 ? 0.35 : p.speed > 2.5 ? 0.6 : p.speed > 0.6 ? 0.8 : 1) * (p.state === 'roll' || p.state === 'dodge' ? 0 : p.state === 'ragdoll' || p.state === 'getup' ? TN.fire.down : 1) * (p.state === 'cover' ? behind(p) * 1.2 : 1);
     if (Math.random() >= hit) { var sx = p.pos.z - g.pos.z, sz = g.pos.x - p.pos.x, sl = Math.hypot(sx, sz) || 1, o = rnd(0.45, 0.9) * (Math.random() < 0.5 ? 1 : -1); _to.x += sx / sl * o; _to.z += sz / sl * o; _to.y += rnd(-0.1, 0.4); }
     var mz = muzzleOf(g).clone(), eye = shotFrom(g).clone(), dir = _to.clone().sub(eye).normalize(); g.mag--; S.t = 0.85; g.fireCd = rng(gunOf(g).pause) * TN.fire.pace[level()]; glint(g, 0);
     RP.Combat.fire(g, eye, dir, g.def, { spread: 0.05, dmgMul: gunOf(g).dmg || TN.fire.dmg, muzzle: mz }); RP.FX.muzzle(mz, dir, true); RP.Audio.shot(g.def.snd, mz.clone(), { gain: 1 }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.2 }); g.actor.playUpper('boltCycle', { fade: 0.1, speed: 1 });

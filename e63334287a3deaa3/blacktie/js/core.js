@@ -42,9 +42,10 @@
     dodgeTime: 0.38, dodgeSpeed: 5.2, dodgeCooldown: 0.55,
     // health
     maxHealth: 100, maxArmour: 100,
-    regenTo: 0.5,              // regenerates up to half health only
+    regenTo: 0.5,              // regenerates up to half health only while anybody is fighting you
     regenDelay: 5,             // s after the last hit
     regenRate: 6,              // hp/s
+    calmDelay: 3, calmRate: 16,   // with nobody fighting you: all of it, and faster
     // camera
     camDist: 3.1, camHeight: 1.62, camShoulder: 0.62, camFov: 62,
     aimDist: 1.55, aimShoulder: 0.58, aimFov: 46, aimHeight: 1.7,   // (high enough to look over the arms at the gun)

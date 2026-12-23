@@ -75,6 +75,15 @@
     return add({ kind: kind, g: g, rest: true, t: 0 });
   };
 
+  // every other man in body armour leaves a plate of it beside him (a quarter of a full set): a reason to go forward
+  var plates = 0;
+  RP.on('guardDown', function (g) {
+    if (!(g.ty.armour > 0) || plates++ % 2) return;
+    var L = IT.list.filter(function (it) { return it.amount && !it.gone; }), x = g.pos.x, z = g.pos.z, y = g.pos.y; if (L.length > 5) remove(L[0]);
+    for (var k = 0; k < 8; k++) { var a = g.yaw + 1.57 + k * 0.785, st = W.navOk(g.pos.x + Math.sin(a) * 0.9, g.pos.z + Math.cos(a) * 0.9) && W.ground(g.pos.x + Math.sin(a) * 0.9, g.pos.z + Math.cos(a) * 0.9, g.pos.y + 0.6); if (st && Math.abs(st.y - g.pos.y) < 0.5) { x = g.pos.x + Math.sin(a) * 0.9; z = g.pos.z + Math.cos(a) * 0.9; y = st.y; break; } }
+    var it = IT.pickup('armour', x, z, y); it.amount = 25; it.g.scale.setScalar(0.72);
+  });
+
   // ---- inventory rules
   IT.slotOf = function (p, cat) {
     for (var id in p.inv) { var d = WP.DEFS[id]; if (d && d.cat === cat && !d.unarmed) return id; }
@@ -210,7 +219,7 @@
       remove(it); return;
     }
     if (it.kind === 'health') { if (p.hp >= TU.maxHealth) return; p.hp = Math.min(TU.maxHealth, p.hp + 50); RP.emit('toast', '+ Health'); }
-    if (it.kind === 'armour') { if (p.armour >= TU.maxArmour) return; p.armour = TU.maxArmour; RP.emit('toast', '+ Armour'); }
+    if (it.kind === 'armour') { if (p.armour >= TU.maxArmour) return; p.armour = Math.min(TU.maxArmour, p.armour + (it.amount || TU.maxArmour)); RP.emit('toast', '+ Armour'); }
     if (it.kind === 'ammo') { Object.keys(p.inv).forEach(function (id) { var d = WP.DEFS[id]; if (d.reserve && d.cat !== 'throw') p.inv[id].reserve = Math.min(d.reserve * 2, p.inv[id].reserve + Math.ceil(d.mag * 2)); }); RP.emit('toast', '+ Ammo'); }
     RP.Audio.ui('ok'); remove(it);
   }

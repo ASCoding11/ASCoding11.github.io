@@ -164,7 +164,8 @@
     if (upperFree && !p.wheelOpen) { stepWeapon(p, dt); stepThrow(p, dt); }
     if (p.melee) stepMelee(p, dt);
     // ---- health regen, stamina, noise, visibility
-    if (RP.G.time - p.lastHit > TU.regenDelay && p.hp < TU.maxHealth * TU.regenTo) p.hp = Math.min(TU.maxHealth * TU.regenTo, p.hp + TU.regenRate * dt);
+    var calm = !RP.AI.squad.on, upTo = TU.maxHealth * (calm ? 1 : TU.regenTo);
+    if (p.hp < upTo && RP.G.time - p.lastHit > (calm ? TU.calmDelay : TU.regenDelay)) p.hp = Math.min(upTo, p.hp + (calm ? TU.calmRate : TU.regenRate) * dt);
     p.recoilP = M.approach(p.recoilP, 0, (d.recover || 15) * D2R * (p.fireHeld ? 0.25 : 1), dt);
     p.recoilY = M.approach(p.recoilY, 0, (d.recover || 15) * D2R, dt);
     p.bloom = M.approach(p.bloom, 0, 3, dt);
@@ -883,8 +884,8 @@
     if (info && info.dir) p.actor.flinch(-info.dir.x, -info.dir.z, Math.min(1, amt / 25));
     if (RP.Cam) RP.Cam.shake(Math.min(0.5, amt / 60));
     if (p.hp <= 0) { p.hp = 0; die(p, info); return; }
-    // big hits knock you over
-    if (info && (info.explosion || (info.melee && info.force > 2.4) || info.car) && p.state !== 'ragdoll') startRagdoll(p, info.dir ? info.dir.clone().multiplyScalar(info.force || 4).setY(info.explosion ? 4 : 1.5) : null);
+    // big hits knock you over (a blast only from near by: further out it rocks you, and you stay on your feet)
+    if (info && ((info.explosion && !(info.force < 11)) || (info.melee && info.force > 2.4) || info.car) && p.state !== 'ragdoll') startRagdoll(p, info.dir ? info.dir.clone().multiplyScalar(info.force || 4).setY(info.explosion ? 4 : 1.5) : null);
     else if (info && info.melee && info.force > 1.2 && p.state === 'move') { p.actor.playFull('stagger', { fade: 0.08, speed: 1.4 }); p.speed = 0; }
   }
   P.tumble = function (p, imp) { startRagdoll(p, imp); };

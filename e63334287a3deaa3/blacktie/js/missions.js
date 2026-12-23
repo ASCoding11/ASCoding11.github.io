@@ -98,10 +98,10 @@
         enter: function (m) { spawnWave(m, 0); },
         check: function (m, dt) { return waveDone(m, 0, dt); } },
       { text: 'More of them from the main street', sub: 'Wave 2 of 3 · watch the cathedral porch', at: null, checkpoint: true,
-        enter: function (m) { spawnWave(m, 1); RP.AI.say(m.waveGuards[1][0], 'push'); },
+        enter: function (m) { nextWave(m, 1); },
         check: function (m, dt) { return waveDone(m, 1, dt); } },
       { text: 'The elite squad holds the steps', sub: 'Wave 3 of 3', at: V(19, -20, 9), checkpoint: true,
-        enter: function (m) { spawnWave(m, 2); },
+        enter: function (m) { nextWave(m, 2); },
         check: function (m, dt) { return waveDone(m, 2, dt); } },
       { text: 'Reach your contact in the cathedral porch', at: V(30, -20, 13),
         enter: function (m) { m.contact = RP.AI.spawnCiv({ x: 31.2, z: -20, y: 13, yaw: -Math.PI / 2 }, { wander: 0 }); m.contact.scare = function () {}; },
@@ -118,6 +118,8 @@
     var n = L.length - (L.late || 0); m.waveGuards[i] = L.slice(0, n).map(comes); m.late = L.late ? { t: 11, men: L.slice(n) } : null;
     RP.Alert.set(Math.max(RP.Alert.level, 2 + i));
   }
+  // a breath between two fights: time to reload, heal and find a place before the next men come
+  function nextWave(m, i) { m.next = { i: i, t: m.from === i + 1 ? 2.5 : 5 }; }
   // they run in from somewhere you can't see, the marksman to a post of his own (one of two: never the one beside you)
   function comes(w) {
     var P = RP.G.player.pos, far = w[4] == null ? 1 : Math.hypot(w[1] - P.x, w[2] - P.z) - Math.hypot(w[4] - P.x, w[5] - P.z), other = w[4] != null && (Math.abs(far) > 12 ? far < 0 : Math.random() < 0.5);
@@ -125,6 +127,7 @@
   }
   // done when they are all down; how many are left stands under the objective, and the marker leads to the last two
   function waveDone(m, i, dt) {
+    if (m.next) { if ((m.next.t -= dt || 0) <= 0) { var ni = m.next.i; m.next = null; spawnWave(m, ni); RP.AI.say(m.waveGuards[ni][0], 'push'); } return false; }
     var L = m.waveGuards && m.waveGuards[i]; if (!L) return false;
     var up = L.filter(function (g) { return g.alive; }), late = m.late; if (late && ((late.t -= dt || 0) <= 0 || up.length < 2)) { m.late = null; late.men.map(comes).forEach(function (g) { L.push(g); up.push(g); }); RP.AI.say(up[up.length - 1], 'push'); }
     var left = up.length + (m.late ? m.late.men.length : 0), k = i + ':' + left; if (!left) return true;
