@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slipstream: a new view on every track": "Slipstream: nuevas vistas en cada circuito",
+    "New scenery everywhere!": "¡Paisajes nuevos en todos!",
+    "Slipstream": "Slipstream",
+    "Race past neon hotels in Las Vegas, yachts in Monaco, windmills in Zandvoort and snowy peaks in Spielberg.": "Corre junto a hoteles de neón en Las Vegas, yates en Mónaco, molinos en Zandvoort y picos nevados en Spielberg.",
+    "Long straights now lead your eye to something: a tower, a castle, a big wheel or an island.": "Las rectas largas ahora apuntan a algo que mirar: una torre, un castillo, una noria o una isla.",
+    "Bigger grandstands with cheering fans, team garages, footbridges, hot-air balloons and boats on the water.": "Tribunas más grandes con público que anima, boxes de los equipos, pasarelas, globos y barcos en el agua.",
+    "Same tracks and same cars, so your lap times and ghosts still count.": "Los mismos circuitos y los mismos coches: tus tiempos y tus fantasmas siguen valiendo.",
+    "Every track has its own place around it now: city skylines, snowy mountains or a red canyon, with landmarks to spot as you race.": "Ahora cada circuito tiene su propio lugar alrededor: ciudades, montañas nevadas o un cañón rojo, con monumentos que ver mientras corres.",
+    "Bed Battles: knockouts, arrows and footsteps feel finished": "Bed Battles: noqueos, flechas y pasos bien acabados",
+    "Bed Battles": "Bed Battles",
+    "Knocked-out players now fall over and go up in a puff instead of vanishing.": "Los jugadores noqueados ahora caen y desaparecen en una nube en vez de esfumarse.",
+    "Arrows stick in the blocks they hit, and you can see other players draw their bows.": "Las flechas se clavan en los bloques y puedes ver a los demás tensar el arco.",
+    "Footsteps you can hear: sneak to stay silent and hide your name behind walls.": "Se oyen los pasos: agáchate para ir en silencio y ocultar tu nombre tras las paredes.",
+    "Press V twice to see yourself from the front.": "Pulsa V dos veces para verte de frente.",
+    "Fixed: the win sound plays, and the camera no longer ends up inside your head.": "Arreglado: suena la melodía de victoria y la cámara ya no acaba dentro de tu cabeza.",
     "Quarry worlds always open": "Los mundos de Quarry siempre se abren",
     "Quarry": "Quarry",
     "Archive": "Archivo",

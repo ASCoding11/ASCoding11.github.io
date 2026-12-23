@@ -117,6 +117,20 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.153', title: 'Slipstream: a new view on every track', kind: 'feature',
+     cover: 'New scenery everywhere!', tags: ['Slipstream'], items: [
+      'Every track has its own place around it now: city skylines, snowy mountains or a red canyon, with landmarks to spot as you race.',
+      'Race past neon hotels in Las Vegas, yachts in Monaco, windmills in Zandvoort and snowy peaks in Spielberg.',
+      'Long straights now lead your eye to something: a tower, a castle, a big wheel or an island.',
+      'Bigger grandstands with cheering fans, team garages, footbridges, hot-air balloons and boats on the water.',
+      'Same tracks and same cars, so your lap times and ghosts still count.']},
+    {date: '2026-12-22', version: '2.152.3', title: 'Bed Battles: knockouts, arrows and footsteps feel finished', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Knocked-out players now fall over and go up in a puff instead of vanishing.',
+      'Arrows stick in the blocks they hit, and you can see other players draw their bows.',
+      'Footsteps you can hear: sneak to stay silent and hide your name behind walls.',
+      'Press V twice to see yourself from the front.',
+      'Fixed: the win sound plays, and the camera no longer ends up inside your head.']},
     {date: '2026-12-22', version: '2.152.2', title: 'Quarry worlds always open', kind: 'fix',
      tags: ['Quarry', 'Archive'], items: [
       'Starting a world right after opening Quarry no longer gets stuck on "Building terrain".']},
