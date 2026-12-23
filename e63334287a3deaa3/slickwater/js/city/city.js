@@ -92,4 +92,11 @@
     for (k in asked) if (dist(k, x, z) < 200) C.nearMissing++;
   };
   C.heights = function (tx, tz) { var t = C.tiles[tx + '_' + tz]; return t ? t.hf : null; };
+
+  // the city is built round RP.G.focus: the player, or the camera of a test page { x, y, z, vx, vz }
+  var _v = { x: 0, z: 0 };
+  RP.sys.add('city', {
+    order: 10, load: C.init,
+    frame: function () { var f = RP.G.focus; if (!f) return; _v.x = f.vx || 0; _v.z = f.vz || 0; C.focus(f, _v); RP.CityLight.update(f, C.heights); }
+  });
 })();

@@ -16,7 +16,7 @@
 (function () {
   'use strict';
   var T = THREE, M = RP.M, F = RP.Flora = {}, TAU = Math.PI * 2;
-  var DIR = 'assets/tex/', VERSION = 3;
+  var DIR = '../blacktie/assets/tex/', VERSION = 3;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function lerp3(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }

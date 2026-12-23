@@ -189,8 +189,6 @@
     RP.CityLight.atmos(a);
     R.renderer.toneMappingExposure = a.look.exp * 0.8;   // (Low: with no shadows everything stands in full sun)
     if (R.post) R.post.look(a.look);
-    if (RP.Open) RP.Open.U.uLit.value = a.lit || 0;
-    if (RP.Sea) RP.Sea.atmos();
   };
 
   // the sun's shadow camera follows a point, snapped to shadow texels in light space so edges don't swim
@@ -224,8 +222,7 @@
     w.target.position.copy(_ax).multiplyScalar(a).addScaledVector(_ay, b).addScaledVector(D, _wm.dot(D));
     w.position.copy(w.target.position).addScaledVector(D, 800);
     w.target.updateMatrixWorld();
-    if (RP.B.wideSun) RP.B.wideSun(_ax, _ay, a, b, X, Y);
-    if (RP.Flora.wideSun) RP.Flora.wideSun(_ax, _ay, a, b, X, Y);
+    if (RP.Flora && RP.Flora.wideSun) RP.Flora.wideSun(_ax, _ay, a, b, X, Y);
     w.shadow.needsUpdate = true; R.wideDraws = (R.wideDraws || 0) + 1;
   }
 

@@ -29,13 +29,14 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 
 ## 2. Rules for working together
 
-1. **Own your files.** Section 8 says which files are whose. Change only yours. If you need something from another part, or this plan is wrong, ask the lead (send a message to the lead session) and carry on with something else; for a one-line bug in someone else's file, fix it, say so in the pull request and tell the lead.
-2. **Small pull requests, often**, straight to `main`: one step that works, not a week of work. Pull `main` into your branch before each one. The game is an unlisted preview, so half-finished is fine; **broken is not**: the preview must start and play after every merge. Follow `/CLAUDE.md` (test, open the pull request, merge it). Title: `Grand Burglary (preview): …`; label `no-news`; first lines in plain English; say that players can't see it yet.
+1. **Own your files.** Section 8 says which files are whose. Change only yours. If you need something from another part, or this plan is wrong, ask the lead (send a message to the lead session) and carry on with something else; for a one-line bug in someone else's file, fix it and tell the lead.
+2. **Small steps, often, on your own branch.** The game comes together on one branch, `claude/peaceful-cori-5rai6h`, which the lead looks after. You work on yours (`claude/gb-<part>`): begin each step by taking in the game's branch (`git fetch origin claude/peaceful-cori-5rai6h && git merge --no-edit FETCH_HEAD`), make one thing that works, test it, commit, push your branch, and tell the lead what is new, how you checked it and what isn't good yet. The lead merges it into the game. **Nobody but the lead opens a pull request or merges anything into `main`** (this replaces the usual rule in `/CLAUDE.md` for this game). Half-finished is fine; **broken is not**: the game must start and play after every step.
+   Commit big files (models, sound, pictures) only when they're nearly final: every version stays in the repo for ever.
 3. **Never add outside scripts, trackers or ads. Never change** Firebase, workflows, `sitemap.xml`, `robots.txt` or another game. Agent 00X's assets are used by path (`../blacktie/assets/…`): read them, never edit them; if you need a changed one, put your own copy in our `assets/`.
-4. **Everything that isn't ours has a licence** that allows a public website: CC0, public domain, MIT or CC BY. Write each source into `credits/<part>.md` (what, who, link, licence) in the same pull request. Nothing from other games, no ripped models, textures, sounds or music.
+4. **Everything that isn't ours has a licence** that allows a public website: CC0, public domain, MIT or CC BY. Write each source into `credits/<part>.md` (what, who, link, licence) in the same step. Nothing from other games, no ripped models, textures, sounds or music.
 5. **Look at it.** A change to what is seen isn't done until you've looked at pictures of it in the game (not only on a grey floor) by day, at dusk and at night, near and far, on Medium and Low, and compared them with how the real thing looks. Write down what still looks wrong and fix the worst first. A change to how something plays isn't done until a script has played it and you've checked the numbers.
 6. **Keep notes for whoever comes next**: each file starts with a comment that says what it does and how to use it. Keep your part's notes in this file true. Tools you wrote to make assets live in `tools/<part>/` with a short README, so anything can be made again.
-7. Words players see go through `RP.t('English')`, and their Spanish goes in `js/es/<part>.js` in the same pull request (`BackRoomLang.add({ 'English': 'Español' })`, "tú", neutral Latin American).
+7. Words players see go through `RP.t('English')`, and their Spanish goes in `js/es/<part>.js` in the same step (`BackRoomLang.add({ 'English': 'Español' })`, "tú", neutral Latin American).
 8. No console errors, no `alert`, no `Math.random()` for things that must be the same each time (use `RP.M.rng(seed)`).
 
 ## 3. The world
@@ -74,7 +75,7 @@ Boxes, ground, rays: see the top of `js/world.js`. Building walls come from the 
 - **Never do much in one frame.** Nothing may take more than 4 ms at once while playing: spread building over frames, or do it in a Worker. Make no garbage per frame (reuse vectors and arrays).
 - **Save:** `RP.part('yourpart', { defaults })`, then `RP.writeSave()`. Keep the old fields (`missions`, `cash`, `garage`, `gold`, …): players' first-version saves must still load.
 - **Prompts** (press E): `RP.Use.add({ id, at, r, label, hold, when, fn })`. **Marks** on the maps and the way there: `RP.Marks.add({ id, x, z, icon, name, goal })`. **Money:** `RP.Cash.add/pay`.
-- **State:** `RP.G.player` (`pos, yaw, vel, hp, armour, state, car, room, who: 'mara'|'jonah', mask`), `RP.G.ents` (everyone alive or down near you: `{ actor, pos, yaw, team: 'player'|'crew'|'guard'|'crook'|'police'|'civ', alive, hp, radius, takeDamage(amount, info) }`), `RP.G.time`, `RP.Vehicles.list`.
+- **State:** `RP.G.focus` (`{x, y, z, vx, vz}`: where the city is built round: the player, or a test page's camera; use it for what to stream and which detail to draw), `RP.G.player` (`pos, yaw, vel, hp, armour, state, car, room, who: 'mara'|'jonah', mask`), `RP.G.ents` (everyone alive or down near you: `{ actor, pos, yaw, team: 'player'|'crew'|'guard'|'crook'|'police'|'civ', alive, hp, radius, takeDamage(amount, info) }`), `RP.G.time`, `RP.Vehicles.list`.
 - **Events** (`RP.on(name, fn)`, `RP.emit(name, …)`). Send the ones that happen in your part; listen to anyone's:
 
 | Event | With | Means |
@@ -96,7 +97,7 @@ Boxes, ground, rays: see the top of `js/world.js`. Building walls come from the 
 - three.js r187 behind the site's r128 layer: the global `THREE`, `WebGLRenderer`, WebGL 2, **colour management off**. Author colours as sRGB hex and pass them through `RP.col('#aabbcc')`. Pictures with colour are tagged `texture.encoding = THREE.sRGBEncoding`. One place tone maps (the last pass; the renderer on Low).
 - **Give every material you patch its own `customProgramCacheKey`.** three.js shares one compiled shader between materials whose patch text looks the same, and then one of them draws nonsense. This has already cost us an afternoon.
 - **Sun, sky and haze are done for you.** Any lit material with fog on gets the whole city's sun shadows, the dimmer sky light at the bottom of a street and the haze (`js/city/light.js`, `js/sky.js` patch three's own shader chunks). Don't add lights: there is one sun, one sky, and a small fixed pool of point lights in `RP.FX.light`. Things that glow use emissive colour times `RP.night` (0 by day, 1 at night; a shared uniform `RP.nightU`).
-- `RP.windU` (a clock for wind), `RP.Weather.wet` (0 dry to 1 soaked, uniform `RP.wetU`), `RP.R.qname` (`low`, `medium`, `high`), `RP.R.q` (its numbers).
+- `RP.windU` (a clock for wind; every plant, flag and awning uses it), `RP.wetU` (0 dry to 1 soaked; scripts read `RP.Weather.wet`), `RP.R.qname` (`low`, `medium`, `high`), `RP.R.q` (its numbers).
 - **Many of a thing is one draw call:** `InstancedMesh`, merged geometry, texture arrays. Three or four levels of detail, swapped by distance with a little overlap so nothing flickers on the line, and nothing pops into view closer than 60 m.
 - Shadows close to the player come from a 34 m map (`castShadow`, or a light stand-in on layer 2); everything further away is lit by the city's own shadow picture, which only knows buildings.
 
@@ -126,16 +127,17 @@ python3 -m http.server 8971                      # in the repo's root, once
 W=1120 H=630 node e63334287a3deaa3/slickwater/tests/shot.js "q=medium&reach=300" /tmp/shots/a_ "vill:-549,1.7,3164,-129,4"
 ```
 
-- `tests/shot.js` takes pictures anywhere in the city through `tests/fly.html` (its comments list the options). Good street spots, as `x, z, yaw`: Village −549, 3164, −129 · SoHo 58, 4088, −21 · FiDi 500, 5908, −90 · Brooklyn Heights 2367, 6340, 171 · Upper West Side −900, −2997, −90 · East Village 1400, 3314, 90 · Lower East Side 1542, 4295, −7 · Dumbo 2531, 5451, 151 · Fifth Avenue 300, −723, −90 · Chelsea −700, 1916, −90 · Times Square 0, 20, 0. From the air: `240,330,1290,0,-60` and, with `reach=900`, `300,420,1500,-10,-22`.
+- `tests/shot.js` takes pictures anywhere in the city through `tests/fly.html` (its comments list the options: quality, hour, weather, which parts to load). It runs every system's `load`, `init` and `frame`, so what you registered with `RP.sys.add` shows there, and it prints draw calls and triangles; without `test=1` it also shows each system's milliseconds (`RP.sys.cost()`). Its yaw is the camera's own, in degrees: 0 looks uptown, 90 east. Good street spots, as `x, z, yaw`: Village −549, 3164, −129 · SoHo 58, 4088, −21 · FiDi 500, 5908, −90 · Brooklyn Heights 2367, 6340, 171 · Upper West Side −900, −2997, −90 · East Village 1400, 3314, 90 · Lower East Side 1542, 4295, −7 · Dumbo 2531, 5451, 151 · Fifth Avenue 300, −723, −90 · Chelsea −700, 1916, −90 · Times Square 0, 20, 0. From the air: `240,330,1290,0,-60` and, with `reach=900`, `300,420,1500,-10,-22`.
 - Make your own page `tests/<part>.html` for the thing you're building (a person on a turntable, a car on a skid pad, a room), with `window.__ready` and `window.__go`, so `PAGE=<part>.html node tests/shot.js …` can photograph it. Then look at it in the city as well.
 - The game itself: `index.html?test` gives scripts `window.__RP__` (start, step, press, move, look, state). Write a check for each thing that must keep working: `tests/<part>-check.js`, under a minute, says what it checked and exits with 1 when something is wrong.
 - Run things side by side when they don't depend on each other, but no more than four at once.
 
 ## 7. The files
 
-`index.html` is the page: the menus' markup and the list of scripts, one line for each part. Add your files to your own line.
+`index.html` is the page: the menus' markup and styles. `js/list.js` is the list of scripts, one line for each part: add your files to your own line. (`index.html` still opens the first version until the lead's first playable build is in.)
 
 ```
+js/list.js                                        everyone: your own line
 js/core.js sys.js main.js world.js places.js      lead: names, numbers, saves · systems · loop · collisions · places
 js/city/city.js worker.js collide.js roads.js     lead: streaming · unpacking · walls to bump into · the street network
 js/city/light.js facade.js ground.js              light: sun and shade over the city · building fronts · roads and paving
@@ -156,7 +158,7 @@ assets/city assets/tex                            lead and light · assets/<part
 
 ## 8. The parts
 
-Each part is one session. "Done" is what to aim for; go in the order given, and merge as you go. After that, keep making your part better: play the game, find what looks or feels worst in it, fix that.
+Each part is one session. Go in the order given and hand over each step as it works. After that, keep making your part better: play the game, find what looks or feels worst in it, fix that.
 
 ### Lead (map data, the loop, putting it together)
 Streaming, collisions, roads, the main loop, the mission runner, saves, places, README. Merges the parts into one game, plays it, tells each part what to fix, keeps this file true, and in the end compares the result with Agent 00X and WWII: Frontline and carries the best of each across.
@@ -241,16 +243,16 @@ Streaming, collisions, roads, the main loop, the mission runner, saves, places, 
 5. Phone calls, messages and news that react to what you've done.
 **Owns:** `js/story/`, `js/talk.js`, `assets/story/`. **Skills:** missions-and-scripted-moments, dialogue-systems, level-design, game-docs.
 
-### 9. Action (moving, guns, fights)  — starts when the first playable build is on `main`
+### 9. Action (moving, guns, fights)  — starts when the first playable build is in
 **Now:** Agent 00X's player (walk, sprint, sneak, cover, vault, climb, roll, takedowns, fists), its weapons, aim help, guards who take cover and flank, ragdolls and effects, made for a small town.
 **Do, in order:** movement and camera with the research numbers (weight, quick answers, no fighting the camera in a doorway or an alley); guns that feel different from each other and hit where you aim (kick, sound, flash, casings, reload you can see, hit marks, shots that just miss counted kindly); cover from the real city's walls, cars and street things; parkour up fire escapes and over fences and roofs; guards and robbers who talk, flank, give up and run; melee; disarming; non-lethal ways to do it all; glass, dust and holes that stay. WWII: Frontline (`../ironveil/`) has the site's best gun feel: study it.
 **Owns:** `js/{player,camera,weapons,gunmodels,combat,ai,items,fx}.js`. **Skills:** gunplay-and-ballistics, shooter-enemy-ai, camera-systems, game-feel, destruction-and-bullet-damage, explosions-smoke-and-fire.
 
-### 10. Street life (traffic, crowds, City Patrol)  — starts when roads and the first playable build are on `main`
+### 10. Street life (traffic, crowds, City Patrol)  — starts when the roads and the first playable build are in
 **Do, in order:** traffic that knows lanes, lights, gaps and each other, with horns, double parking, cabs that stop for people, buses; a crowd that walks to places, waits at crossings, talks, sits, films, reacts (0.1 to 0.6 s late, look, then act) and gets out of the way; City Patrol that works on clues (a face, clothes, a car, a weapon, footage), hears about a crime when somebody reports it, searches where you were last seen and can be shaken by changing what they know about you; chases that are close and always leave a way out; arrests. Numbers: `research/craft.md` and `research/README.md`.
 **Owns:** `js/{traffic,peds,police}.js`. **Skills:** traffic-and-crowds, game-ai, ai-behavior-trees-utility-ai.
 
-### 11. Screens (HUD, map, phone, menus, controls)  — starts when the first playable build is on `main`
+### 11. Screens (HUD, map, phone, menus, controls)  — starts when the first playable build is in
 **Do, in order:** a HUD that is quiet until it matters; the small map with real streets and the way to the goal (and marks in the street itself); the big map with places and street names; the phone (contacts, jobs, messages, camera, map, news, settings); title, pause, map, settings, wardrobe and shop screens in one look of our own; first-minute hints; gamepad and touch, sideways and upright; Spanish that fits.
 **Owns:** `js/{hud,map,phone,input,gps,menu}.js` and the markup and styles in `index.html`. **Skills:** shooter-hud-and-menus, game-hud-and-feel, game-ui-graphic-design, game-ui-ux, input-systems.
 

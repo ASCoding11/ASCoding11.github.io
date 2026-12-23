@@ -189,6 +189,17 @@
     return m;
   };
 
+  // several plain geometries (position, normal, uv, index) as one
+  RP.B = { mergeGeos: function (list) {
+    var T = THREE, pos = [], nrm = [], uv = [], idx = [], base = 0, i;
+    list.forEach(function (g) {
+      var P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, I = g.index;
+      for (i = 0; i < P.count; i++) { pos.push(P.getX(i), P.getY(i), P.getZ(i)); nrm.push(N.getX(i), N.getY(i), N.getZ(i)); uv.push(U ? U.getX(i) : 0, U ? U.getY(i) : 0); }
+      for (i = 0; i < (I ? I.count : P.count); i++) idx.push(base + (I ? I.getX(i) : i)); base += P.count;
+    });
+    var o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(nrm, 3)); o.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); o.setIndex(idx); return o;
+  } };
+
   // ------------------------------------------------------------------ registries
   RP.maps = { list: {}, register: function (m) { this.list[m.id] = m; } };
   RP.missions = { list: {}, order: [], register: function (m) { this.list[m.id] = m; this.order.push(m.id); } };
@@ -221,7 +232,8 @@
   RP.G = {
     time: 0,          // s of simulation since the mission started
     scale: 1,         // time scale (the weapon wheel slows time)
-    player: null, actors: [], guards: [], civilians: [], mission: null, map: null, paused: true
+    player: null, ents: [], actors: [], guards: [], civilians: [], mission: null, map: null, paused: true,
+    focus: null       // { x, y, z, vx, vz }: the place the city is built round (the player, or a test page's camera)
   };
   // numbers every shader and part may read (DESIGN.md, 5): the wind's clock, how dark it is (0 day, 1 night), how wet the street is
   RP.windU = { value: 0 }; RP.nightU = { value: 0 }; RP.wetU = { value: 0 };

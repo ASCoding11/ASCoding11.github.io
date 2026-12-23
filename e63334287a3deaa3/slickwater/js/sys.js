@@ -25,7 +25,14 @@
     var s = o.name + '.' + fn + ': ' + (e && e.stack || e); if (S.errors.length < 60) S.errors.push(s);
     if (o.bad++ < 3) console.error('[' + o.name + '.' + fn + ']', e); if (o.bad === 30) { o.off = true; console.error('[' + o.name + '] switched off'); }
   }
-  S.run = function (fn, a, b, c) { for (var i = 0; i < L.length; i++) { var o = L[i]; if (!o[fn] || o.off) continue; try { o[fn](a, b, c); } catch (e) { fail(o, fn, e); } } };
+  // (S.cost(): how many milliseconds of script each system takes in a frame, a slow average, and its worst: 'city 0.2/3.1 …')
+  S.run = function (fn, a, b, c) {
+    for (var i = 0; i < L.length; i++) {
+      var o = L[i]; if (!o[fn] || o.off) continue; var t = performance.now(); try { o[fn](a, b, c); } catch (e) { fail(o, fn, e); }
+      t = performance.now() - t; if (fn === 'step' || fn === 'frame') o.t = (o.t || 0) + t; if (fn === 'frame') { o.ms = (o.ms || 0) * 0.97 + o.t * 0.03; if (o.t > (o.max || 0)) o.max = o.t; o.t = 0; }
+    }
+  };
+  S.cost = function (reset) { var s = L.filter(function (o) { return o.ms > 0.02 || o.max > 1; }).map(function (o) { return o.name + ' ' + (o.ms || 0).toFixed(1) + '/' + (o.max || 0).toFixed(1); }).join('  '); if (reset) L.forEach(function (o) { o.max = 0; }); return s; };
   S.load = function (tell) {
     var n = 0, k = 0; return Promise.all(L.filter(function (o) { return o.load; }).map(function (o) { n++; return Promise.resolve().then(function () { return o.load(); }).catch(function (e) { fail(o, 'load', e); o.off = true; }).then(function () { k++; if (tell) tell(k / n); }); }));
   };

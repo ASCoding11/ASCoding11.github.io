@@ -57,7 +57,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var ASSETS = 'assets/', VERSION = '2', ANIM_VERSION = '2';
+  var ASSETS = '../blacktie/assets/', VERSION = '2', ANIM_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who

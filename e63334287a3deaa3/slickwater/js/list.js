@@ -1,0 +1,50 @@
+/*
+ * The game's scripts, in the order they load. Every page (the game, tests/*.html) loads this one file and says which lines it wants:
+ *
+ *   <script src="js/list.js" data-with="base light city streets"></script>        data-with="all": the whole game
+ *   <script> SCRIPTS.then(function () { ... everything is here ... }); </script>
+ *
+ * One line for each part (DESIGN.md, 7): add your files to your own line, in the order they need. A file may use, while it loads,
+ * only what stands above it; anything else it looks up later (in init, step, frame).
+ */
+(function () {
+  var LIST = {
+    base: 'core sys places',
+
+    light: 'render city/light sky scans clock city/facade city/ground',
+
+    city: 'world city/city city/roads city/collide',
+
+    streets: 'city/trees',
+
+    landmarks: '',
+
+    sound: 'audio music',
+
+    people: 'anim chars ragdoll',
+
+    cars: 'cars vehicles',
+
+    action: 'gunmodels weapons items fx combat player camera ai',
+
+    life: '',
+
+    rooms: '',
+
+    story: '',
+
+    screens: 'input hud map',
+
+    main: 'main'
+  };
+  var me = document.currentScript, want = (me && me.getAttribute('data-with') || 'all').split(' '), base = me ? me.src.replace(/[^\/]*$/, '') : 'js/', files = [];
+  for (var k in LIST) if ((want[0] === 'all' || want.indexOf(k) >= 0) && LIST[k]) files = files.concat(LIST[k].split(' '));
+  window.SCRIPTS = new Promise(function (ok, no) {
+    if (!files.length) ok();
+    files.forEach(function (f, i) {
+      var s = document.createElement('script'); s.src = base + f + '.js'; s.async = false;   // (async = false: fetched side by side, run in order)
+      s.onerror = function () { no(new Error('js/' + f + '.js did not load')); }; if (i === files.length - 1) s.onload = function () { ok(); };
+      document.head.appendChild(s);
+    });
+  });
+})();
