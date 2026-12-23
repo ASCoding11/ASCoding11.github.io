@@ -130,6 +130,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .btn.cta:hover{background:#e6bc5f}
 .btn.ghost{border-color:transparent;color:var(--ink-dim)}
 .btn.sel{border-color:var(--brass);color:var(--brass)}
+/* the three difficulties, each with what it changes: side by side, or one under the other on an upright phone */
+.diffs{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px 8px;align-items:stretch}
+.diffs .k{grid-column:1/-1;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+.diffs .btn{padding:6px 12px 8px;text-align:left}.diffs .btn.ghost{align-self:center}
+.diffs [data-diff]{display:flex;flex-direction:column}.diffs b{display:block;font-weight:600}.diffs small{display:block;font-size:14px;font-weight:400;line-height:1.2;letter-spacing:.01em;text-transform:none;color:var(--ink-dim)}
+@media (max-width:560px){.diffs{grid-template-columns:1fr}.diffs [data-diff]{display:grid;grid-template-columns:84px 1fr;align-items:baseline;gap:8px}.diffs .btn.ghost{justify-self:start}}
 .missions{display:flex;flex-direction:column;gap:6px;margin:6px 0 16px}
 .ms{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;background:rgba(228,224,210,.03);border:1px solid var(--line);padding:7px 14px;color:var(--ink);flex:0 0 auto}
 .ms:not(:disabled):hover{border-color:var(--brass);background:rgba(216,172,78,.09)}
@@ -171,7 +177,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .crit li.no{color:var(--ink-dim)}
 .set{display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:12px 16px;align-items:center;margin:0 0 18px;font-size:18px}
 .set select,.set input[type=range]{width:100%;font:inherit;font-size:17px;background:#111a22;color:var(--ink);border:1px solid var(--line);padding:4px 8px}
-.set .lng svg{display:none}.set .lng-opts{border-radius:0;background:#111a22}.set .lng-opts button{color:var(--ink)}.set .lng-opts button[aria-checked="true"]{background:var(--brass);color:#16130b}
+:is(.set,.foot) .lng svg{display:none}:is(.set,.foot) .lng-opts{border-radius:0;background:#111a22}:is(.set,.foot) .lng-opts button{color:var(--ink)}:is(.set,.foot) .lng-opts button[aria-checked="true"]{background:var(--brass);color:#16130b}
 .set .note{grid-column:2;margin-top:-6px;font-size:15px;line-height:1.25;color:var(--brass)}
 .set input[type=checkbox]{width:22px;height:22px;justify-self:start;accent-color:var(--brass)}
 body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with keys and a mouse, only by touch */
@@ -182,10 +188,26 @@ body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with
 .res b{display:block;font-size:24px}
 .res span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim)}
 .big-medal{display:flex;gap:16px;align-items:center;margin:8px 0 16px}
-.big-medal .m{width:64px;height:64px;border-radius:50%;border:3px solid rgba(228,224,210,.25)}
+.big-medal .m{flex:0 0 auto;width:64px;height:64px;border-radius:50%;border:3px solid rgba(228,224,210,.25)}
 .big-medal .m.gold{background:radial-gradient(circle at 35% 30%,#ffe9a0,#c89a2c 60%,#7b5a12);border-color:#e7c56a}
 .big-medal .m.silver{background:radial-gradient(circle at 35% 30%,#fff,#b8bec4 60%,#666c72);border-color:#d6dade}
 .big-medal .m.bronze{background:radial-gradient(circle at 35% 30%,#f2c39a,#a8642e 60%,#5e3414);border-color:#c98a56}
+.score{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.score .k{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim)}
+.score b{font-family:var(--f-stencil);font-weight:800;font-size:44px;letter-spacing:.04em;line-height:1;color:var(--khaki)}
+.score .best{font-size:15px;color:var(--ink-dim)}
+.score .best.new{color:#16130b;background:var(--brass);padding:2px 10px;font-weight:700;letter-spacing:.04em;animation:newbest .5s ease-out}
+.over .score{margin:0 0 10px;align-items:flex-start;text-align:left}.over .score .best.new{margin-top:4px;transform-origin:0 50%}
+@media (max-width:560px){.big-medal{gap:12px}.big-medal .m{width:52px;height:52px}.big-medal .best.new{font-size:13px;letter-spacing:0;padding:2px 7px;white-space:nowrap}}
+@keyframes newbest{0%{transform:scale(1.5);opacity:0}100%{transform:none;opacity:1}}
+.tally{margin:0 0 16px;font-size:17px}
+.tally div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:2px 14px;align-items:baseline;padding:4px 2px;border-bottom:1px solid var(--line)}
+.tally i{font-style:normal;color:var(--ink-dim);font-size:16px}.tally b{text-align:right;min-width:52px;font-variant-numeric:tabular-nums}
+.opened{border-left:3px solid var(--brass);background:rgba(216,172,78,.12);padding:8px 12px;margin:0 0 12px}
+.ms .top{letter-spacing:.06em;color:var(--khaki);font-size:14px;white-space:nowrap}
+#failed .why{font-size:21px;font-weight:600;margin:2px 0 14px}
+.tip{border-left:3px solid var(--brass);background:rgba(216,172,78,.08);padding:10px 16px 12px;margin:0 0 18px;font-size:18px;line-height:1.35}
+.tip b{display:block;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:3px}
 #gate .panel{width:min(560px,100%)}
 
 /* ---------------- Films (js/cine.js): two black bars, the place and time, the narrator's line, Skip ---------------- */
@@ -207,12 +229,14 @@ body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with
 #cSkip kbd{font:600 11px var(--f-ui);letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}
 body.touch #cSkip kbd{display:none}
 @media (max-height:460px){#cine{--cb:9vh}#cCap{padding:5px 12px 6px;font-size:15px}#cSlug{top:calc(var(--cb) + 10px)}}
+/* with Scramble open the menu has one item more: two columns wherever six rows would not fit */
+@media (min-width:700px) and (min-height:721px) and (max-height:850px){#title .menu.six{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}}
 /* a short window on a computer (a small laptop with the browser's bars): the name on one line and the menu in two columns, so all of it shows */
 @media (min-width:700px) and (min-height:461px) and (max-height:720px){
   #title .col{gap:14px}
   #title .logo{font-size:clamp(56px,13vh,84px);white-space:nowrap}
   #title .menu{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
-  #title .mi.pri{grid-column:1/-1}
+  #title .menu:not(.six) .mi.pri{grid-column:1/-1}
 }
 /* a short screen (a phone held sideways): the title in less height, panels with less padding */
 @media (max-height:460px){
@@ -223,16 +247,19 @@ body.touch #cSkip kbd{display:none}
   .now .t{font-size:24px}
   #title .menu{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
   #title .mi{font-size:19px;padding:7px 12px}
-  #title .mi.pri{grid-column:1/-1}
+  #title .menu:not(.six) .mi.pri{grid-column:1/-1}
   .panel{padding:12px 14px}
   .panel h2{font-size:22px}
   .panel .sub{margin-bottom:8px;font-size:14px}
-  #campaign .sub{display:none}
+  #campaign .sub,.diffs .k{display:none}
+  .diffs .btn{padding:4px 10px 5px}.diffs small{font-size:13px}
   .ms{padding:5px 12px}.ms .n{font-size:21px}.ms .t{font-size:17px}.ms .l{font-size:13px}
   .btn{padding:7px 14px;font-size:16px}
   .brief{font-size:15px;padding:12px 14px}
   .story p{font-size:15px}
   .big-medal{margin:4px 0 10px}.big-medal .m{width:44px;height:44px}
+  .score b{font-size:32px}.score .best{font-size:14px}.tally{font-size:15px}.tally div{padding:2px}.tally i{font-size:14px}
+  .over{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px}.over .tally{margin-bottom:8px}#failed .why{margin-bottom:8px}.tip{padding:7px 14px 8px;margin-bottom:10px;font-size:16px}   /* Scramble's end: the score beside its lines, so the advice is in view as well */
   .crit li{font-size:15px}
 }
 #err{position:absolute;left:12px;right:12px;bottom:12px;background:#3a0f0a;color:#ffd9cf;padding:10px 14px;font:14px/1.4 monospace;white-space:pre-wrap;z-index:50}
@@ -291,7 +318,7 @@ body.touch #feed div:nth-child(n+3){display:none}
 #portrait{flex-direction:column;gap:14px;background:rgba(6,10,14,.94);text-align:center;z-index:40}
 #portrait svg{width:64px;height:64px;animation:rot 2.4s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-@media (prefers-reduced-motion:reduce){#portrait svg{animation:none}#obj .o.new{animation:none}#cSlug.on{animation:none;opacity:1}#cCap{transition:none}}
+@media (prefers-reduced-motion:reduce){#portrait svg{animation:none}#obj .o.new,.score .best.new{animation:none}#cSlug.on{animation:none;opacity:1}#cCap{transition:none}}
 </style>
 </head>
 <body>
@@ -367,14 +394,15 @@ if (!window.IW_LOCKED) {
     <div class="col">
       <div><h1 class="logo" id="logo"></h1><p class="tag">Carrier fighters, the open sea and the islands. A WWII: Frontline story.</p></div>
       <div class="now"><div class="k" id="tNowK"></div><div class="t" id="tNowT"></div><div class="l" id="tNowL"></div><div class="pips" id="tPips" aria-hidden="true"></div></div>
-      <div class="menu">
+      <div class="menu" id="tMenu">
         <button class="mi pri" id="mContinue"><span id="mContinueLb">Deploy</span> <small id="mContinueTx"></small></button>
+        <button class="mi" id="mScramble" hidden>Scramble <small id="mScrambleTx"></small></button>
         <button class="mi" data-go="campaign">Missions</button>
         <button class="mi" data-go="story">Story</button>
         <button class="mi" data-go="settings">Settings</button>
         <button class="mi" data-go="controls">Controls</button>
       </div>
-      <div class="foot"><a href="/e63334287a3deaa3/">← Back Room</a><span id="previewTag"></span></div>
+      <div class="foot"><a href="/e63334287a3deaa3/">← Back Room</a><span data-lang-toggle></span><span id="previewTag"></span></div>
     </div>
   </div>
 
@@ -383,9 +411,9 @@ if (!window.IW_LOCKED) {
       <h2>Flight plan</h2>
       <p class="sub">One story, ten missions: each one opens the next. Medals: meet all three goals for gold, two for silver, one for bronze.</p>
       <div class="missions scroll" id="missionList"></div>
-      <div class="row"><span style="font-size:16px;color:var(--ink-dim)">Difficulty</span>
-        <button class="btn" data-diff="0">Recruit</button><button class="btn" data-diff="1">Regular</button><button class="btn" data-diff="2">Veteran</button>
-        <span style="flex:1"></span><button class="btn ghost" data-go="title">Back</button></div>
+      <div class="diffs" role="group" aria-label="Difficulty"><span class="k">Difficulty</span>
+        <button class="btn" data-diff="0"><b>Recruit</b><small>One fighter at a time. Hits hurt least.</small></button><button class="btn" data-diff="1"><b>Regular</b><small>Two at a time, and better shots.</small></button><button class="btn" data-diff="2"><b>Veteran</b><small>Three at a time. Nobody covers you.</small></button>
+        <button class="btn ghost" data-go="title">Back</button></div>
     </div>
   </div>
 
@@ -483,18 +511,22 @@ if (!window.IW_LOCKED) {
   <div id="results" class="screen dimc" hidden>
     <div class="panel fx">
       <h2 id="rTitle">Mission complete</h2>
-      <div class="big-medal"><div class="m" id="rMedal"></div><div><div id="rMedalTx" style="font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase"></div><div id="rDiff" style="color:var(--ink-dim)"></div></div></div>
-      <div class="scroll"><div class="brief" id="rStory" hidden></div>
-      <ul class="crit" id="rCrit"></ul>
+      <div class="big-medal"><div class="m" id="rMedal"></div><div><div id="rMedalTx" style="font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase"></div><div id="rDiff" style="color:var(--ink-dim)"></div></div>
+        <div class="score"><span class="k">Score</span><b id="rScore"></b><span id="rBest"></span></div></div>
+      <div class="scroll"><p class="opened" id="rOpen" hidden></p><ul class="crit" id="rCrit"></ul>
+      <div class="tally" id="rTally"></div>
+      <div class="brief" id="rStory" hidden></div>
       <div class="res" id="rStats"></div></div>
       <div class="row"><button class="btn cta" id="rNext">Continue</button><button class="btn" id="rRetry">Replay</button><button class="btn ghost" data-go="campaign">Flight plan</button></div>
     </div>
   </div>
 
   <div id="failed" class="screen dimc" hidden>
-    <div class="panel" style="width:min(560px,100%)">
-      <h2>Mission failed</h2>
-      <p class="sub" id="fWhy"></p>
+    <div class="panel fx" style="width:min(560px,100%)">
+      <h2 id="fTitle">Mission failed</h2>
+      <div class="scroll"><div class="over" id="fOver" hidden><div class="score"><span class="k">Score</span><b id="fScore"></b><span id="fBest"></span></div><div class="tally" id="fTally"></div></div>
+      <p class="why" id="fWhy"></p>
+      <div class="tip" id="fTip" hidden><b>Next time</b><span id="fTipTx"></span></div></div>
       <div class="row"><button class="btn cta" id="fCp">From checkpoint</button><button class="btn" id="fRestart">Restart</button><button class="btn ghost" data-go="campaign">Flight plan</button></div>
     </div>
   </div>
@@ -517,9 +549,9 @@ if (!window.IW_LOCKED) {
 (function () {
   if (window.IW_LOCKED) { document.getElementById('iwLocked').style.display = 'grid'; document.getElementById('app').hidden = true; return; }
   var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', '../ironveil/assets/lib/meshopt_decoder.js',
-    'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/world.js', 'js/sky.js', 'js/clouds.js', 'js/ocean.js', 'js/terrain.js', 'js/render.js', 'js/art.js', 'js/fx.js', 'js/weather.js', 'js/flight.js', 'js/combat.js', 'js/units.js', 'js/mission.js',
+    'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/world.js', 'js/sky.js', 'js/clouds.js', 'js/ocean.js', 'js/terrain.js', 'js/render.js', 'js/art.js', 'js/fx.js', 'js/weather.js', 'js/flight.js', 'js/combat.js', 'js/units.js', 'js/mission.js', 'js/debrief.js',
     'js/missions/school.js', 'js/missions/dawnstrike.js', 'js/missions/atoll.js', 'js/missions/longreach.js', 'js/missions/fleetshield.js', 'js/missions/reefraid.js',
-    'js/missions/blackwater.js', 'js/missions/thunderhead.js', 'js/missions/narrows.js', 'js/missions/lastlight.js',
+    'js/missions/blackwater.js', 'js/missions/thunderhead.js', 'js/missions/narrows.js', 'js/missions/lastlight.js', 'js/missions/scramble.js',
     'js/story.js', 'js/cine.js', 'js/films.js',
     'js/hud.js', 'js/touch.js', 'js/menus.js', 'js/main.js', '/analytics/tracker.js'];
   if (!window.IW_PREVIEW) L.unshift('/e63334287a3deaa3/stats.js');

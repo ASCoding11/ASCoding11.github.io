@@ -879,6 +879,7 @@ function longGame(perks, seed, days) {
     ok(/var sm = core\.saleMult\(\) \* core\.fullMult\(p\.m\)/.test(g) && /core\.saleMult\(\) \* core\.fullMult\(m\);/.test(g), 'panels: a finished mine shows what it really earns'); }
 
   // one box, and its second line
+  ok(/body\.panel #goal :is\(#gTwo,#jobLn\)\{display:none\}/.test(h) && /body\.panel #goal \.gt span\{white-space:normal/.test(h), 'box: on a sideways phone with a panel open it is only the goal, in full');
   { ok(!/id="gcol"/.test(h) && /<div id="goal"[^>]*>\s*<button id="goalB"[\s\S]*?<\/button>\s*<button id="gTwo"[^\n]*\s*<button id="jobLn"[^\n]*\s*<\/div>/.test(h) && /TycoonJobs\.line\(jobLn, core\.jobs, what !== 'job'\)/.test(g), 'box: the goal, the jobs and the dig are one box, and only one of the last two shows');
     const src = g.match(/var boxB = 0, second = ''[\s\S]*?\n  function secondLine\(\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6; const w = { b: { n: 0, got: 0 }, j: { i: 'dig', n: 0 }, seen: false };
     const f = new Function('core', 'performance', 'w', src + 'return function () { digSeen = w.seen; return secondLine(); };')({ dig: { now: () => w.b }, jobs: { line: () => w.j ? 'x' : '', today: () => w.j ? [w.j] : [] } }, { now: () => clock }, w), says = [];

@@ -49,10 +49,10 @@
 
   // ---- sprint from the keyboard: tap W, then press it again at once, and you sprint until W is let go
   var wDownT = -9, wUpT = -9, kbSprint = false;
-  function wDown() { var t = performance.now() / 1000; if (wUpT - wDownT < TAP && t - wUpT < TAP) { kbSprint = true; letGoOfAim(); } wDownT = t; }
+  function wDown() { var t = performance.now() / 1000; if (wUpT - wDownT < TAP && t - wUpT < TAP) { kbSprint = edgeP.sprint = true; letGoOfAim(); } wDownT = t; }
   function wUp() { wUpT = performance.now() / 1000; kbSprint = false; }
   // ---- sprint from the pad: a click of the left stick sprints until the stick comes back to the middle
-  var padSprint = false;
+  var padSprint = false, padClick = false;
 
   I.down = function (a) { return !!now[a]; };
   I.pressed = function (a) { return !!edgeP[a]; };
@@ -201,7 +201,8 @@
       var gm = deadZone(gp.axes[0] || 0, gp.axes[1] || 0);
       if (gm) { mx = _sx; my = -_sy; I.lastDevice = 'pad'; }
       var b10 = gp.buttons[10] && gp.buttons[10].pressed;
-      if (b10) padSprint = true; else if (gm < 0.2) padSprint = false;
+      if (b10 && !padClick) edgeP.sprint = true;   // (a new click is a new sprint, even while the last one is still on)
+      padClick = b10; if (b10) padSprint = true; else if (gm < 0.2) padSprint = false;
       if (padSprint && gm) now.sprint = true;
       var rm = deadZone(gp.axes[2] || 0, gp.axes[3] || 0);
       if (rm) { lx += _sx * rm * 3.2 * dt * RP.settings.sens; ly += _sy * rm * 2.4 * dt * RP.settings.sens * inv; I.lastDevice = 'pad'; }
